@@ -294,6 +294,47 @@ class ScenariosTest {
         assertTrue(Scenarios.LISTE.sumOf { it.estimeS }.toString(), Scenarios.LISTE.sumOf { it.estimeS } <= Scenarios.DUREE_COMPLET_MAX_S)
     }
 
+    // --- The parties of BenStudio Test 0.23 -----------------------------------------------------------
+
+    /** The scenarios [ids] of the pack [paquet] played as the robot plays them, and their results. */
+    private fun playedIn(s: Studio, paquet: String, vararg ids: String, build: (Studio, Carnet) -> Scenarios = { st, c -> scenarios(st, c, paquet) }): List<Scenarios.Companion.Resultat> {
+        val c = carnet()
+        Passage(c, build(s, c).etapes().filter { it.name in ids }, crashText = { null }).run()
+        return Scenarios.resultats(c.lines()).filter { it.scenario.id in ids }
+    }
+
+    @Test
+    fun partOneCoversEveryBugFixedSince0221AndPartTwoEveryLevel() {
+        val one = Scenarios.liste(Scenarios.PARTIE_1).map { it.id }
+        assertTrue(
+            one.toString(),
+            one.containsAll(
+                listOf(
+                    "p1_export_lecture_3x", "p1_annuler_paire", "p1_gris_jamais", "p1_lufs_drop", "p1_live_compteur_arrete",
+                    "p1_live_noms_taille", "p1_sons_entete", "p1_structure_pistes", "p1_lumieres_images", "p1_latence_chemin",
+                    "p1_style_relance_reggaeton", "p1_style_relance_lofi", "p1_export_m4a_grime", "p1_export_m4a_disco",
+                    "p1_export_m4a_uk_garage", "p1_effet_freq_shift", "p1_partie_retirer",
+                ),
+            ),
+        )
+        val two = Scenarios.liste(Scenarios.PARTIE_2)
+        for (level in listOf(Scenarios.NIVEAU_CURIEUX, Scenarios.NIVEAU_MOTIVE, Scenarios.NIVEAU_MOYEN, Scenarios.NIVEAU_CONFIRME, Scenarios.NIVEAU_PRO)) {
+            assertTrue(level, two.any { it.niveau == level })
+        }
+        val all = Scenarios.liste(Scenarios.PARTIE_1) + two
+        // New ids only (the logbook keys every line by its step), each with its work and its precise oracle.
+        assertEquals(all.size, (all.map { it.id } + Scenarios.LISTE.map { it.id }).toSet().size - Scenarios.LISTE.size)
+        for (s in all) assertTrue(s.id, s.oracle.isNotBlank() && s.estimeS > 0 && s.estimeS * 1000L <= s.maxMs)
+        assertEquals(emptyList<String>(), scenarios(Studio()).sansTravail())
+        assertEquals(one, scenarios(Studio(), paquet = Scenarios.PARTIE_1).etapes().map { it.name })
+        assertTrue(Scenarios.PARTIE_1 in Scenarios.PAQUETS && Scenarios.PARTIE_2 in Scenarios.PAQUETS)
+        // A logbook of a part reads back as that part (not the full list).
+        val c = carnet()
+        Passage(c, scenarios(Studio(), c, Scenarios.PARTIE_2).etapes().take(1), crashText = { null }).run()
+        assertEquals(Scenarios.PARTIE_2, Scenarios.paquet(c.lines()))
+        assertEquals(two.map { it.id }, Scenarios.resultats(c.lines()).map { it.scenario.id })
+    }
+
     // --- The project kept ----------------------------------------------------------------------------
 
     @Test

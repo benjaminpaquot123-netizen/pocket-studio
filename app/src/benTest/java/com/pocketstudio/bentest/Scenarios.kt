@@ -1366,6 +1366,16 @@ class Scenarios(
         const val NIVEAU_MOYEN = "moyen"
         const val NIVEAU_PRO = "pro"
         const val NIVEAU_MESURE = "mesure"
+        /** PLAN-NIVEAUX's five levels (the parties of BenStudio Test 0.23): curious, motivated beginner, confirmed. */
+        const val NIVEAU_CURIEUX = "curieux"
+        const val NIVEAU_MOTIVE = "débutant motivé"
+        const val NIVEAU_CONFIRME = "confirmé"
+
+        /** The parties of BenStudio Test 0.23: « partie 1 » replays every bug fixed since 0.22.1, « partie 2 » new zones, every level. */
+        const val PARTIE_1 = "partie1"
+        const val PARTIE_2 = "partie2"
+        val PARTIE_1_LISTE: List<Scenario> = emptyList()
+        val PARTIE_2_LISTE: List<Scenario> = emptyList()
 
         /** The beginner's song (a common one: the heavy styles are « Tout tester »'s). */
         const val STYLE = "house"

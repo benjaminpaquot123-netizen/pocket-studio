@@ -13,6 +13,18 @@ string(REGEX REPLACE "(for\\(int i=0; i<)\\(tableLength\\+4\\)(; i\\+\\+\\)[ \t\
 if(_wt_patched STREQUAL _wt_content)
     message(FATAL_ERROR "Open303 patch no longer applies: check rosic_MipMappedWaveTable.cpp")
 endif()
+# Second patch: generateMipMap() kept its spectrum and loop indices in function statics, shared by every
+# wavetable of the process. Two engines built at once (an export on its own thread, the live engine)
+# scribbled over each other: wrong tables, or a native crash (report 0.22.1). Plain locals instead
+# (16 KiB on the stack, construction only: never on the audio thread).
+set(_wt_before "${_wt_patched}")
+string(REGEX REPLACE "static double spectrum\\[tableLength\\];" "double spectrum[tableLength];" _wt_patched "${_wt_patched}")
+string(REGEX REPLACE "static int t, i;" "int t, i;" _wt_patched "${_wt_patched}")
+string(FIND "${_wt_patched}" "static double spectrum" _wt_left)
+string(FIND "${_wt_patched}" "static int t, i;" _wt_left_i)
+if(_wt_patched STREQUAL _wt_before OR NOT _wt_left EQUAL -1 OR NOT _wt_left_i EQUAL -1)
+    message(FATAL_ERROR "Open303 generateMipMap patch no longer applies: check rosic_MipMappedWaveTable.cpp")
+endif()
 set(_patched_dir ${CMAKE_CURRENT_BINARY_DIR}/open303_patched)
 file(WRITE ${_patched_dir}/rosic_MipMappedWaveTable.cpp "${_wt_patched}")
 list(REMOVE_ITEM OPEN303_SOURCES ${_wt})

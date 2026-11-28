@@ -886,8 +886,10 @@ private fun Counter(ui: LiveScreenUi) {
     val ring = if (step < 0) 0f else (step % q) / q.toFloat()
     val bar = step / p.stepsPerBar + 1
     val beat = step % p.stepsPerBar / 4 + 1
-    val text = if (step < 0) "–" else "$bar.$beat"
+    // Report 0.22.1: stopped, « – » over « mesure » read as a « − mesure » button; stopped, it says « ■ Arrêté ».
+    val text = if (step < 0) "■" else "$bar.$beat"
     val unit = tr("mesure")
+    val under = if (step < 0) tr("Arrêté") else unit
     val said = if (step < 0) unit.replaceFirstChar { it.titlecase() } + " · " + tr("Arrêté") else tr("Mesure %d", bar) + " · " + tr("temps") + " " + beat
     val accent = if (waiting) Neon.Cyan else Neon.Outline
     val track = Neon.SurfaceHigh
@@ -912,11 +914,11 @@ private fun Counter(ui: LiveScreenUi) {
         verticalArrangement = Arrangement.Center,
     ) {
         com.pocketstudio.ui.FitText(
-            text, style = MonoStyle.copy(fontSize = 16.sp, fontWeight = FontWeight.Bold, lineHeight = 18.sp), color = Neon.TextPrimary, maxLines = 1,
+            text, style = MonoStyle.copy(fontSize = 16.sp, fontWeight = FontWeight.Bold, lineHeight = 18.sp), color = if (step < 0) Neon.TextSecondary else Neon.TextPrimary, maxLines = 1,
         )
         // Without the small labels' wide spacing: « compasso », « Schlag » fit at a big font size.
         com.pocketstudio.ui.FitText(
-            unit, style = MaterialTheme.typography.labelSmall.copy(lineHeight = 12.sp, letterSpacing = 0.sp), color = Neon.TextSecondary, maxLines = 1, min = 7.sp,
+            under, style = MaterialTheme.typography.labelSmall.copy(lineHeight = 12.sp, letterSpacing = 0.sp), color = Neon.TextSecondary, maxLines = 1, min = 7.sp,
         )
     }
 }

@@ -632,6 +632,17 @@ private class AppliReelle(private val app: Application, private val main: MainTh
 
     override fun latenceEchec(): String = latencyFailure
 
+    override fun latenceMode(): String = runCatching {
+        val s = NativeEngine.streamInfo()
+        val out = listOfNotNull(
+            "${s.framesPerBurst} x ${if (s.framesPerBurst > 0) s.bufferSize / s.framesPerBurst else 0} échantillons",
+            if (s.exclusive) "exclusive" else "partagée",
+            if (s.mmap) "MMAP" else null,
+            s.outputLatencyMs.takeIf { it > 0 }?.let { "estimée ${String.format(java.util.Locale.ROOT, "%.2f", it)} ms" },
+        )
+        "micro ${NativeEngine.inputDescription()} ; sortie ${out.joinToString(", ")}"
+    }.getOrDefault("")
+
     override fun microAutorise(): Boolean? = runCatching {
         app.checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) == android.content.pm.PackageManager.PERMISSION_GRANTED
     }.getOrNull()

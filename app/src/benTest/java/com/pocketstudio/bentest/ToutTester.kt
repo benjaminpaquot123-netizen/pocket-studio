@@ -250,9 +250,13 @@ class ToutTester(
             )
         }
         val median = values.sorted()[values.size / 2]
+        // Report 0.22.1: which microphone mode and speaker buffer took the time, so a slow phone is told from a slow path.
+        val mode = appli.latenceMode()
+        if (mode.isNotEmpty()) carnet.add(Carnet.NOTE, "latence", "mode;$mode")
         feu("latence", Feux.latence(median).let { it to if (it == Feu.VERT) "" else "${fmt(median)} ms" })
         seuils("latence", listOfNotNull(Feux.depasseLatence(median)))
-        return "${fmt(median)} ms (mesures : ${values.joinToString(", ") { fmt(it) }}" + (if (fails.isEmpty()) ")" else ", ${fails.size} ratée(s))")
+        return "${fmt(median)} ms (mesures : ${values.joinToString(", ") { fmt(it) }}" + (if (fails.isEmpty()) ")" else ", ${fails.size} ratée(s))") +
+            (if (mode.isEmpty()) "" else " ; $mode")
     }
 
     /**

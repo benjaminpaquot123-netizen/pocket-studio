@@ -101,10 +101,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.snap
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.Spring
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -478,7 +475,7 @@ private fun DrumPad(name: String, color: Color, selected: Boolean, lit: () -> Bo
     val lit by com.pocketstudio.ui.rememberChangesOf(read = lit)
     // Lights at once, fades in a quarter second: read only where drawn (the pad's colours, its name, its strip), so the
     // fade draws the pad again at each frame without composing it (tour 5 « jank »).
-    val glowState = animateFloatAsState(if (lit || pressed) 1f else 0f, if (lit || pressed) snap<Float>() else tween<Float>(260), label = "pad-glow")
+    val glowState = com.pocketstudio.ui.rememberMovingFade(if (lit || pressed) 1f else 0f, 0, 260) // report 0.22.1: ~30 steps a second
     val light = com.pocketstudio.ui.rememberPadLight()
     val surface = Neon.Surface
     val rest = if (selected) 0.42f else 0.24f

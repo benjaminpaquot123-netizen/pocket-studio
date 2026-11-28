@@ -102,9 +102,13 @@ class ToutTester(
         return "lecture par $by : ${b.text()}" + (if (heat.isNotEmpty()) " ; $heat" else "")
     }
 
-    /** « Créer maintenant », then the new song's Guide ready: TODO */
+    /**
+     * « Créer maintenant », then the new song's Guide ready. The assistant gone first: the song before's « ready »
+     * card can stand behind it (report 0.22.1, reggaeton: « Écouter le drop » touched under the assistant).
+     */
     internal fun creerMaintenant() {
         j.createNow()
+        j.awaitGone("wizard", 300_000)
         j.await("guide_card_start.ready", 300_000)
     }
 

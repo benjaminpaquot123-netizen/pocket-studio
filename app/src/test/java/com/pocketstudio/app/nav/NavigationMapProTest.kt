@@ -62,7 +62,7 @@ class NavigationMapProTest(private val name: String, private val root: String, p
             p("Plus › Signaler un bug", listOf("launch_continue", "tab_Plus", "plus_bug"), listOf("bug_sheet")),
             p("Tempo", listOf("launch_continue", "top_tempo"), listOf("tempo_sheet")),
             p("Partager (export, master)", listOf("launch_continue", "top_share"), listOf("share_sheet", "share_go")),
-            p("Annuler", listOf("launch_continue"), listOf("top_undo")),
+            p("Annuler", listOf("launch_continue"), listOf("top_undo", "thumb_undo")),
             // Audit ultra round 1 (n° 30): the ● asks what to record (keys, pads, the microphone).
             p("Enregistrer", listOf("launch_continue", "top_record", "record_choice_pads"), listOf("record_running", "record_stop", "record_bar")),
             p("Mes projets (accueil)", listOf("launch_projects"), listOf("projects")),

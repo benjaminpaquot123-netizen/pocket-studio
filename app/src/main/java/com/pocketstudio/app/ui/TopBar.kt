@@ -341,7 +341,11 @@ private fun TopBarRow(ui: TopBarUi, actions: TopBarActions, onRename: () -> Unit
     val rowWidth = (if (ui.undo) maxWidth else maxWidth + BUTTON) - (partRoom - BUTTON)
     // A narrow bar (the keys on a small phone at 130 %): « ▶ le morceau » goes up to the name's line, at its end.
     val songOnTop = ui.songButton && rowWidth - songRoom - PLAY_GAP - (if (ui.redoFirst) BUTTON else 0.dp) < ALWAYS_SHOWN + PROJECT_ICON
-    val fitted = topBarLayout(if (songOnTop || !ui.songButton) rowWidth else rowWidth - songRoom - PLAY_GAP, ui.scene != null, modeChip = ui.mode?.let(::modeChipRoom), redoFirst = ui.redoFirst, fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale)
+    val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
+    fun fit(w: Dp) = topBarLayout(if (songOnTop || !ui.songButton) w else w - songRoom - PLAY_GAP, ui.scene != null, modeChip = ui.mode?.let(::modeChipRoom), redoFirst = ui.redoFirst, fontScale = fontScale)
+    // Report 0.22.1: ↶ at the thumb and no room for ↷ here: ↶ is not shown up here either, its 48 dp go to the rest
+    // (on Sons the name had gone to a line of its own). ↷ stays at the thumb with it.
+    val fitted = fit(rowWidth).let { if (ui.undo && ui.undoAtThumb && !(it.showRedo && ui.redo)) fit(rowWidth + BUTTON).copy(showRedo = false) else it }
     // Tour 9, F107: the name keeps its place in the row (a line of its own took the screens' height, the keys and
     // the labels lying down); « Sauvegardé » is tried smaller before its tick is left alone (SavedWord).
     val barWidth = maxWidth

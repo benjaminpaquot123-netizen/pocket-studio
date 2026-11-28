@@ -2,7 +2,7 @@
 
 > **PAUSE (2026-11-28 19 h 20, Benjamin : « Mets tout en pause »)** : chantier des sons arrêté, aucune discussion ouverte, rien d'intégré. eq/son-integration (e12457be2) non fusionnée ; sauvegarde 7a46fad10 ; fils ouverts : kicks absents et parasites dans les rendus, acidcore, sons-packs-8 (brouillon), catalogue remis sur sons-packs-6 (75/75 liens OK) et correctif « lien disparu » (keep_published.py) fusionné le 2026-11-28 20 h 35, CI verte. Ne rien relancer sans Benjamin.
 
-> **DÉBOGAGE 0.22.1 (2026-11-28 21 h)** : lot A (eq/debug-0.22.1, 8e2d5601, CI 46179281618 verte) fusionné : tables Open303 par instance (export pendant lecture), banc trouve ↷ dans la barre du pouce ; « tenté » tant que non constaté sur téléphone. Lot B en cours : session_014RxrDMbLADZ667FwnAjVES sur eq/debug-0.22.1-b (latence, images, LUFS, visuels, ↷ en haut, rapports -b et -c, scénarios). Ensuite : BenStudio Test (partie 1 = bugs corrigés, puis scénarios neufs) ; Benjamin : « Ne compile rien » tant qu'il teste. Correctif liens des packs fusionné (CI 46177259257).
+> **DÉBOGAGE 0.22.1 (2026-11-28 23 h 55)** : lot A (8e2d5601, CI 46179281618) et lot B + scénarios BenStudio Test (eq/debug-0.22.1-b 8fbe69a50, CI 46194783352 verte) fusionnés : Open303 par instance, ↶/↷ par paire, LUFS Drop, compteur Live, noms Live/Sons/Structure, lumières à chaque image, latence nommée ; 17 scénarios « Partie 1 : bugs corrigés » + 5 « Partie 2 : tous les niveaux ». Tout « tenté » tant que non constaté sur téléphone. Ensuite : BenStudio Test compilée en local depuis 8fbe69a50 et envoyée à Benjamin.
 
 
 Page courte, lue par le chef à chaque début de session. Tout ce qui date d'avant le 19 novembre 2026 est dans `docs/archive/PROGRESS-2026-10-18-a-2026-11-18.md` (historique, ne se suit pas).

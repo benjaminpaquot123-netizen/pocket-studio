@@ -1,0 +1,6 @@
+# Alertes (FLAG) — avant (7a46fad10, sons-packs-6) / après (a1ddf0efc, packs neufs)
+avant:
+  aucune (10/10 sans alerte)
+après:
+  aucune (10/10 sans alerte)
+styles bloqués: aucun

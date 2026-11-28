@@ -178,6 +178,36 @@ class PackCatalogTest {
     }
 
     /**
+     * Blind review (2026-11-28): a recipe names a library sound by its slug ("sel_boom_bap:kick") while the
+     * built file is "<kind>_<slug>_NN.flac" (library_pack.py). Every named drum sound, vocal chop, loop and
+     * layer of every style is found in a pack built that way, so the style plays that very sound.
+     */
+    @Test
+    fun everyNamedLibrarySoundOfTheStylesIsFoundInItsBuiltPack() {
+        val libs = Json.parseToJsonElement(File("../scripts/packs/libraries.json").readText()).jsonObject
+        val built = libs["packs"]!!.jsonArray.map { it.jsonObject }.map { p ->
+            val id = p["id"]!!.jsonPrimitive.content
+            val sounds = p["rules"]!!.jsonArray.map { it.jsonObject }.flatMap { r ->
+                val kind = r["kind"]!!.jsonPrimitive.content
+                val slug = r["slug"]!!.jsonPrimitive.content
+                (1..2).map { n -> PackSound("${kind}_${slug}_%02d.flac".format(n), kind, "$slug $n") }
+            }
+            PackManifest(id, id, sounds = sounds)
+        }
+        val libraryIds = built.map { it.id }.toSet()
+        val refs = STYLE_RECIPES.flatMap { s ->
+            s.kitSounds.values + listOfNotNull(s.vocalSample) +
+                s.lines.flatMap { it.layers }.filter { it.startsWith("lib:") }.map { it.removePrefix("lib:") }
+        }.filter { it.substringBefore(':') in libraryIds }
+        assertTrue("named library sounds: ${refs.size}", refs.size >= 10)
+        val lost = refs.filter { PackRefs.resolve(it, built) == null }.distinct()
+        assertTrue("not found: $lost", lost.isEmpty())
+        val kick = PackRefs.resolve("sel_boom_bap:kick", built)!!
+        assertEquals("kick", kick.sound.kind)
+        assertTrue(kick.sound.file, kick.sound.file.endsWith("_kick_01.flac"))
+    }
+
+    /**
      * Audit ultra tour 0 (seat b, English): « 808 modernes » in the English library. Each generated pack's
      * name is translated in every language, but a machine's or a genre's own name, the same everywhere.
      */

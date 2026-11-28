@@ -8,6 +8,8 @@ set(OPEN303_INCLUDES ${OPEN303_ROOT})
 # tableLength+4 entries of a tableLength array (4 doubles written past its end, found by UBSan).
 set(_wt ${OPEN303_ROOT}/rosic_MipMappedWaveTable.cpp)
 file(READ ${_wt} _wt_content)
+# Re-run the configure (and so the patches) when the pinned source changes.
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${_wt})
 string(REGEX REPLACE "(for\\(int i=0; i<)\\(tableLength\\+4\\)(; i\\+\\+\\)[ \t\r\n]*prototypeTable\\[i\\] = 0\\.0;)"
        "\\1tableLength\\2" _wt_patched "${_wt_content}")
 if(_wt_patched STREQUAL _wt_content)
@@ -19,10 +21,11 @@ endif()
 # (16 KiB on the stack, construction only: never on the audio thread).
 set(_wt_before "${_wt_patched}")
 string(REGEX REPLACE "static double spectrum\\[tableLength\\];" "double spectrum[tableLength];" _wt_patched "${_wt_patched}")
-string(REGEX REPLACE "static int t, i;" "int t, i;" _wt_patched "${_wt_patched}")
+string(REGEX REPLACE "static[ \t]+int[ \t]+t[ \t]*,[ \t]*i[ \t]*;" "int t, i;" _wt_patched "${_wt_patched}")
 string(FIND "${_wt_patched}" "static double spectrum" _wt_left)
-string(FIND "${_wt_patched}" "static int t, i;" _wt_left_i)
-if(_wt_patched STREQUAL _wt_before OR NOT _wt_left EQUAL -1 OR NOT _wt_left_i EQUAL -1)
+string(FIND "${_wt_patched}" "int t, i;" _wt_has_i)
+string(REGEX MATCH "static[ \t]+int[ \t]+t[ \t]*," _wt_left_i "${_wt_patched}")
+if(_wt_patched STREQUAL _wt_before OR NOT _wt_left EQUAL -1 OR _wt_left_i OR _wt_has_i EQUAL -1)
     message(FATAL_ERROR "Open303 generateMipMap patch no longer applies: check rosic_MipMappedWaveTable.cpp")
 endif()
 set(_patched_dir ${CMAKE_CURRENT_BINARY_DIR}/open303_patched)

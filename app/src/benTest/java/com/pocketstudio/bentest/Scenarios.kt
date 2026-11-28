@@ -51,6 +51,10 @@ class Scenarios(
     private val courtMs: Long = 3_000,
     /** Scrolls the screen's lists back to their top ([InAppDriver.enHaut]): the Mix left scrolled down on the export settings. */
     private val enHaut: () -> Unit = {},
+    /** The text of the node tagged [tag] ([InAppDriver.texte]); null: no such node (or not on the phone). */
+    private val texte: (String) -> String? = { null },
+    /** The font size (sp) of the node tagged [tag] ([InAppDriver.taillePolice]); null: no such node, no text. */
+    private val taillePolice: (String) -> Float? = { null },
 ) {
     private val e = EssaiEclair(j, sonde, appli, carnet, captures, ecouteMs, ecran)
     private val t = ToutTester(j, sonde, appli, carnet, captures, ecouteMs, ecran)
@@ -89,10 +93,23 @@ class Scenarios(
         STYLE_DUBSTEP to { ts.style(STYLE_DUBSTEP, "dubstep") },
         STYLE_DNB to { ts.style(STYLE_DNB, "dnb") },
         GUIDE to { t.guide("house") },
+        P1_EXPORT_3X to { exportTroisFois() },
+        P1_ANNULER_PAIRE to { annulerPaire() },
+        P1_GRIS to { grisJamais() },
+        P1_LUFS to { lufsDrop() },
+        P1_COMPTEUR to { compteurArrete() },
+        P1_NOMS_LIVE to { nomsLive() },
+        P1_SONS to { enteteSons() },
+        P1_PISTES to { pistesStructure() },
+        P1_IMAGES to { t.images(P1_IMAGES) },
+        P1_LATENCE to { t.latence(P1_LATENCE) },
+        P2_AIDE to { aide() },
+        P2_LIVE to { liveCompteur() },
+        P2_STEMS to { stems() },
     )
 
     /** The scenarios of [LISTE] without a work of their own (none: a test checks it). */
-    internal fun sansTravail(): List<String> = LISTE.filter { travail(it) == null }.map { it.id }
+    internal fun sansTravail(): List<String> = TOUTES.filter { travail(it) == null }.map { it.id }
 
     fun etapes(): List<Etape> = liste(paquet).map { s ->
         etape(s.id, s.label, s.maxMs) { (travail(s) ?: error("scénario sans travail : ${s.id}"))() }
@@ -125,6 +142,7 @@ class Scenarios(
                 else -> null
             }
             "guide" -> { { t.guide(a) } }
+            "relance" -> { { relanceStyle(id, a) } }
             else -> null
         }
     }
@@ -437,6 +455,245 @@ class Scenarios(
     }
 
     // --- The scenarios added on 2026-11-22 -------------------------------------------------------------
+
+    // --- Partie 1 of BenStudio Test 0.23: each bug fixed since 0.22.1, replayed ---------------------------
+
+    /**
+     * Report 0.22.1: three exports in a row while the song plays gave three different files. Oracle: the same
+     * acid techno song exported three times while playing, the three files read back within [ECART_S] s and [ECART_DB] dB.
+     */
+    private fun exportTroisFois(): String {
+        val step = P1_EXPORT_3X
+        ts.style(step, "acid_techno")
+        val lus = ArrayList<Relecture.Relu>()
+        try {
+            repeat(3) {
+                e.lancerLecture()
+                t.export("m4a", step)
+                lus += t.dernier?.second ?: error("export ${it + 1} illisible")
+            }
+        } finally {
+            runCatching { e.arreter() }
+        }
+        val dureeEcart = lus.maxOf { it.secondes } - lus.minOf { it.secondes }
+        val creteEcart = lus.maxOf { it.creteDbtp } - lus.minOf { it.creteDbtp }
+        bilan(step, "ecart_s" to fmt(dureeEcart), "ecart_db" to fmt(creteEcart))
+        val ok = memesFichiers(lus)
+        feu(step, (if (ok) Feu.VERT else Feu.ROUGE) to if (ok) "" else "trois exports différents")
+        check(ok) { "trois exports en jouant, trois fichiers différents : durées ${lus.joinToString { fmt(it.secondes) }} s, crêtes ${lus.joinToString { fmt(it.creteDbtp) }} dBTP" }
+        return "acid techno exporté 3 fois en jouant : même durée (écart ${fmt(dureeEcart)} s), même crête (écart ${fmt(creteEcart)} dB)"
+    }
+
+    /** A change that ↶ can undo: a break after part [PARTIE]; false: the break did not come. */
+    private fun unBreak(): Boolean {
+        val before = lu().parties
+        if (!j.exists("part_sheet")) j.tap("tab_Structure")
+        try {
+            j.partIntent(PARTIE, "part_break_4")
+        } finally {
+            fermerFeuilles()
+        }
+        return attendre(5_000) { lu().parties == before + 1 }
+    }
+
+    /** Report 0.22.1: ↶ without its ↷ beside it. Oracle: wherever a ↶ is shown (top bar, thumb's bar), its ↷ is there too. */
+    private fun annulerPaire(): String {
+        val step = P1_ANNULER_PAIRE
+        auStudio()
+        check(unBreak()) { "le break ne s'ajoute pas au morceau" }
+        val vus = UNDO.filter { j.exists(it) }
+        if (vus.isEmpty()) return nonMesure(step, "pas de bouton « Annuler » dans la barre (réglage de l'appli)")
+        val seuls = vus.filter { !j.exists(redo(it)) }
+        bilan(step, "annuler" to vus.joinToString("+"), "sans_retablir" to seuls.joinToString("+"))
+        toucherAnnuler()
+        check(seuls.isEmpty()) { "« Annuler » sans « Rétablir » à côté : ${seuls.joinToString()}" }
+        return "↶ et ↷ ensemble : ${vus.joinToString { "$it + ${redo(it)}" }}"
+    }
+
+    private fun redo(undo: String) = undo.replace("undo", "redo")
+
+    /**
+     * Report 0.22.1: the robot touched a greyed ↷. Oracle: before any change ↶ is greyed, after one it takes the
+     * touch; after « Annuler » ↷ takes it, after « Rétablir » ↷ is greyed again; only active buttons are touched.
+     */
+    private fun grisJamais(): String {
+        val step = P1_GRIS
+        auStudio()
+        e.arreter()
+        check(unBreak()) { "le break ne s'ajoute pas au morceau" }
+        val undo = UNDO.firstOrNull { j.enabledHere(it) } ?: run {
+            return if (annuler() == null) nonMesure(step, "pas de bouton « Annuler » dans la barre (réglage de l'appli)")
+            else error("« Annuler » reste grisé après un changement")
+        }
+        j.tap(undo)
+        val redo = runCatching { j.awaitEnabled(redo(undo), timeoutMs = 5_000) }.getOrNull()
+        check(redo != null) { "« Rétablir » reste grisé après « Annuler »" }
+        j.tap(redo)
+        val grise = attendre(5_000) { !j.enabledHere(redo) }
+        bilan(step, "annuler" to undo, "retablir" to redo, "retablir_grise_apres" to grise)
+        check(grise) { "« Rétablir » reste actif alors qu'il n'y a plus rien à rétablir" }
+        return "↶ et ↷ touchés seulement actifs ($undo, $redo) ; ↷ grisé après « Rétablir », pas touché"
+    }
+
+    /**
+     * Report 0.22.1: « −9,0 LUFS intégrés » then « −10,6 LUFS au lieu de −9 » read as one song measured twice.
+     * Oracle: when the target aims at the Drop, the « au lieu de » line starts with « Drop ».
+     */
+    private fun lufsDrop(): String {
+        val step = P1_LUFS
+        val text = t.export("m4a", step)
+        val v = appli.export()
+        val phrase = v.bilan.firstOrNull { "LUFS au lieu de" in it }
+        bilan(step, "phrase" to phrase?.replace(';', ','), "cible_morceau" to v.cibleMorceau)
+        if (v.cibleMorceau == null) return nonMesure(step, "le bilan de l'export ne se lit pas ici")
+        if (phrase == null) return nonMesure(step, "cible atteinte : pas de phrase « au lieu de » à lire ($text)")
+        val oracle = phraseLufsJuste(phrase, v.cibleMorceau)
+        check(oracle) { "la phrase ne dit pas de quoi elle parle : « $phrase » (cible ${if (v.cibleMorceau) "le morceau" else "le Drop"})" }
+        return "« $phrase »"
+    }
+
+    /** Report 0.22.1: the Live's counter stopped read « – mesure ». Oracle: stopped, it says « Arrêté ». */
+    private fun compteurArrete(): String {
+        val step = P1_COMPTEUR
+        auStudio()
+        e.arreter()
+        j.tap("tab_Live")
+        j.await("live_screen")
+        val lu = texte("live_counter")
+        runCatching { j.tap("tab_Structure") }
+        if (lu == null) return nonMesure(step, "le texte du compteur ne se lit pas ici")
+        bilan(step, "compteur" to lu.replace(';', ','))
+        check("Arrêté" in lu) { "le compteur à l'arrêt dit « $lu » au lieu de « Arrêté »" }
+        return "compteur à l'arrêt : « $lu »"
+    }
+
+    /** Report 0.22.1: the Live's column names in two sizes. Oracle: every name drawn at one size (within [ECART_SP] sp). */
+    private fun nomsLive(): String {
+        val step = P1_NOMS_LIVE
+        auStudio()
+        j.tap("tab_Live")
+        j.await("live_screen")
+        val tailles = j.tagsMatching(Regex("live_col_name_.+")).mapNotNull { tag -> taillePolice(tag)?.let { tag to it } }
+        runCatching { j.tap("tab_Structure") }
+        if (tailles.size < 2) return nonMesure(step, "moins de deux noms de colonnes lus (${tailles.size})")
+        bilan(step, "noms" to tailles.size, "min_sp" to fmt(tailles.minOf { it.second }.toDouble()), "max_sp" to fmt(tailles.maxOf { it.second }.toDouble()))
+        check(memeTaille(tailles.map { it.second })) { "noms du Live en plusieurs tailles : ${tailles.joinToString { "${it.first.removePrefix("live_col_name_")} ${fmt(it.second.toDouble())} sp" }}" }
+        return "${tailles.size} noms du Live, une seule taille (${fmt(tailles.first().second.toDouble())} sp)"
+    }
+
+    /** Report 0.22.1: the Sons screen kept the song's line over its own header. Oracle: on Sons, no project line. */
+    private fun enteteSons(): String {
+        val step = P1_SONS
+        auStudio()
+        j.tap("tab_Sons")
+        val ligne = attendre(1_500) { j.exists("top_project_line") }
+        runCatching { j.tap("tab_Structure") }
+        bilan(step, "ligne_projet" to ligne)
+        check(!ligne) { "la ligne du projet reste au-dessus de l'en-tête de Sons" }
+        return "Sons : son propre en-tête, sans la ligne du projet"
+    }
+
+    /** Report 0.22.1: the timeline's automation lanes repeated the track's name. Oracle: no lane says a track's name again. */
+    private fun pistesStructure(): String {
+        val step = P1_PISTES
+        auStudio()
+        j.tap("tab_Structure")
+        if (j.exists("structure_parts") && j.exists("structure_timeline")) runCatching { j.tap("structure_timeline") }
+        val pistes = j.tagsMatching(Regex("timeline_name_.+")).mapNotNull { texte(it)?.trim() }.filter { it.isNotEmpty() }.toSet()
+        val lignes = j.tagsMatching(Regex("timeline_lane_\\d+")).mapNotNull { texte(it)?.trim() }
+        runCatching { if (j.exists("structure_parts")) j.tap("structure_parts") }
+        if (pistes.isEmpty() || lignes.isEmpty()) return nonMesure(step, "ligne du temps sans pistes ou sans courbes lues ici (${pistes.size} pistes, ${lignes.size} courbes)")
+        val doubles = lignes.filter { it in pistes }
+        bilan(step, "pistes" to pistes.size, "courbes" to lignes.size, "doublons" to doubles.size)
+        check(doubles.isEmpty()) { "courbes qui répètent le nom de la piste : ${doubles.joinToString()}" }
+        return "${lignes.size} courbes, aucune ne répète le nom d'une piste"
+    }
+
+    /** Report 0.22.1: after a relaunch, a style's new song came out of another style. Oracle: studio relaunched, then the style's song plays (the style scenario's oracle). */
+    private fun relanceStyle(step: String, style: String): String {
+        auStudio()
+        e.arreter()
+        if (!appli.relancerStudio()) return nonMesure(step, "le studio ne se ferme et ne se rouvre pas d'ici")
+        j.awaitAny("intro", "welcome", "launch", *EssaiEclair.STUDIO, timeoutMs = 60_000)
+        j.awaitGone("intro", 60_000)
+        return "studio relancé ; " + ts.style(step, style)
+    }
+
+    // --- Partie 2: zones the earlier packs did not cover, one at least per level ------------------------
+
+    /** Curious: the help page opens from « Plus », then « retour » brings the studio back. */
+    private fun aide(): String {
+        val step = P2_AIDE
+        auStudio()
+        j.tap("tab_Plus")
+        j.tap("tool_Aide")
+        j.await("help_page")
+        appli.retour()
+        val back = attendre(10_000) { !j.exists("help_page") }
+        bilan(step, "aide_fermee" to back)
+        check(back) { "« retour » ne ferme pas la page d'aide" }
+        runCatching { if (j.exists("plus_back")) j.tap("plus_back") }
+        return "page d'aide ouverte depuis « Plus », refermée par « retour »"
+    }
+
+    /** Motivated beginner: the Live played, its counter moves off « Arrêté », then says it again once stopped. */
+    private fun liveCompteur(): String {
+        val step = P2_LIVE
+        auStudio()
+        e.arreter()
+        j.tap("tab_Live")
+        j.await("live_screen")
+        j.tap("live_play")
+        val joue = attendre(liveMs) { sonde.lire().playing }
+        val enJeu = texte("live_counter")
+        if (sonde.lire().playing) runCatching { j.tap("live_play") }
+        val arrete = attendre(liveMs) { !sonde.lire().playing }
+        val apres = if (arrete) attendre(2_000) { texte("live_counter")?.contains("Arrêté") != false }.let { texte("live_counter") } else null
+        runCatching { j.tap("tab_Structure") }
+        check(joue) { "le Live ne démarre pas : ▶ touché, le moteur ne joue pas" }
+        check(arrete) { "le Live ne s'arrête pas" }
+        if (enJeu == null || apres == null) return nonMesure(step, "le texte du compteur ne se lit pas ici")
+        bilan(step, "en_jeu" to enJeu.replace(';', ','), "arrete" to apres.replace(';', ','))
+        check("Arrêté" !in enJeu) { "le compteur dit « $enJeu » pendant que le Live joue" }
+        check("Arrêté" in apres) { "le compteur dit « $apres » une fois le Live arrêté" }
+        return "compteur « $enJeu » en jouant, « $apres » à l'arrêt"
+    }
+
+    /** Pro: the stems exported: one file per strip, all of one length (within [ECART_S] s). */
+    private fun stems(): String {
+        val step = P2_STEMS
+        val started = System.currentTimeMillis()
+        auStudio()
+        e.arreter()
+        j.tap("tab_Mix")
+        j.await("mixer")
+        if (!j.exists("export_what_Stems")) return nonMesure(step, "pas de choix « Pistes séparées » dans l'export ici")
+        j.tap("export_what_Stems")
+        j.tap("export_format_Wav")
+        j.tap("export")
+        fun mine(v: Appli.ExportVu) = v.files.filter { it.lastModified() >= started - 2_000 }
+        var v = appli.export()
+        val by = System.currentTimeMillis() + 15_000
+        while (!v.running && mine(v).isEmpty()) {
+            check(v.error == null) { "export : ${v.error}" }
+            check(System.currentTimeMillis() < by) { "l'export n'a pas démarré 15 s après « Exporter »" }
+            j.idle(250)
+            v = appli.export()
+        }
+        while (v.running) {
+            check(v.error == null) { "export : ${v.error}" }
+            j.idle(250)
+            v = appli.export()
+        }
+        runCatching { j.tap("export_what_Loop") }
+        val files = mine(v)
+        if (files.size < 2) return nonMesure(step, "${files.size} fichier lu après l'export des pistes")
+        val lus = files.map { appli.relire(it) ?: error("piste « ${it.name} » illisible") }
+        val ecart = lus.maxOf { it.secondes } - lus.minOf { it.secondes }
+        bilan(step, "fichiers" to files.size, "ecart_s" to fmt(ecart))
+        check(ecart <= ECART_S) { "pistes de longueurs différentes : ${lus.joinToString { fmt(it.secondes) }} s" }
+        return "${files.size} pistes exportées, même longueur (écart ${fmt(ecart)} s)"
+    }
 
     /** Neither passed nor failed: the phone cannot play this scenario ([why]); a grey light and the note the report reads. */
     private fun nonMesure(step: String, why: String): String {
@@ -1267,7 +1524,7 @@ class Scenarios(
         /** « Refaire les ratés »: the scenarios failed or not measured in the 2026-11-22 run (sound cut, Android Auto). */
         const val RATES = "rates"
         val RATES_IDS = setOf("annuler_retablir", "pads_live", "arriere_plan", "latence", "lecture_longue", "images", "style_techno", "style_detroit", "style_acid_techno", "style_hard_techno", "style_industrial_techno", "style_retro_techno", "style_acidcore", "style_deep_house", "style_tech_house", "style_acid_house", "style_uk_garage", "style_jump_up", "style_minimal", "style_gabber", "style_afro_house", "style_speed_garage", "style_amapiano", "style_disco", "style_liquid_dnb", "style_neurofunk", "style_jungle", "style_riddim", "style_trap", "style_drill", "style_phonk", "style_boom_bap", "style_grime", "style_jersey_club", "style_lofi", "style_reggaeton", "style_afrobeats", "style_synthwave", "style_pop", "effet_compressor", "effet_saturation", "effet_chorus", "effet_filter", "effet_pump", "effet_flanger", "effet_phaser", "effet_gate", "effet_tremolo", "effet_widener", "effet_bitcrusher", "effet_param_eq", "effet_robot", "effet_wah", "effet_vinyl", "effet_radio", "effet_chopper", "effet_distortion", "effet_echo", "effet_ping_pong", "effet_reverb", "effet_auto_pan", "effet_ott", "effet_freq_shift", "effet_tape_stop", "effet_wobble", "effet_clipper", "effet_bass_exciter", "tempo_bas", "partie_retirer", "partie_dupliquer", "partie_montee", "pad_2", "pad_3", "pad_4", "pad_5", "pad_6", "pad_7", "pad_8")
-        val PAQUETS = listOf(RAPIDE, COMPLET, RATES)
+        val PAQUETS = listOf(RAPIDE, COMPLET, RATES, PARTIE_1, PARTIE_2)
         const val DUREE_COMPLET_MAX_S = 65 * 60
         private const val PAQUET = "paquet"
 
@@ -1275,12 +1532,14 @@ class Scenarios(
         fun liste(paquet: String): List<Scenario> = when (paquet) {
             RAPIDE -> LISTE.filter { it.geste == null }
             RATES -> LISTE.filter { it.id in RATES_IDS }
+            PARTIE_1 -> PARTIE_1_LISTE
+            PARTIE_2 -> PARTIE_2_LISTE
             else -> LISTE
         }
 
         /** The pack the logbook's last scenarios were played in (none noted: the full list). */
         fun paquet(lines: List<Carnet.Ligne>): String {
-            val ids = LISTE.map { it.id }.toSet()
+            val ids = TOUTES.map { it.id }.toSet()
             return lines.lastOrNull { it.step in ids && it.kind == Carnet.NOTE && it.text.startsWith("$PAQUET;") }?.text?.substringAfter(';')?.takeIf { it in PAQUETS } ?: COMPLET
         }
 
@@ -1319,6 +1578,9 @@ class Scenarios(
             NIVEAU_DEBUTANT -> "Débutant"
             NIVEAU_MOYEN -> "Moyen"
             NIVEAU_PRO -> "Pro"
+            NIVEAU_CURIEUX -> "Curieux"
+            NIVEAU_MOTIVE -> "Débutant motivé"
+            NIVEAU_CONFIRME -> "Confirmé"
             else -> "Mesure"
         }
 
@@ -1374,8 +1636,61 @@ class Scenarios(
         /** The parties of BenStudio Test 0.23: « partie 1 » replays every bug fixed since 0.22.1, « partie 2 » new zones, every level. */
         const val PARTIE_1 = "partie1"
         const val PARTIE_2 = "partie2"
-        val PARTIE_1_LISTE: List<Scenario> = emptyList()
-        val PARTIE_2_LISTE: List<Scenario> = emptyList()
+        const val P1_EXPORT_3X = "p1_export_lecture_3x"
+        const val P1_ANNULER_PAIRE = "p1_annuler_paire"
+        const val P1_GRIS = "p1_gris_jamais"
+        const val P1_LUFS = "p1_lufs_drop"
+        const val P1_COMPTEUR = "p1_live_compteur_arrete"
+        const val P1_NOMS_LIVE = "p1_live_noms_taille"
+        const val P1_SONS = "p1_sons_entete"
+        const val P1_PISTES = "p1_structure_pistes"
+        const val P1_IMAGES = "p1_lumieres_images"
+        const val P1_LATENCE = "p1_latence_chemin"
+        const val P2_AIDE = "p2_aide_curieux"
+        const val P2_LIVE = "p2_live_compteur"
+        const val P2_STEMS = "p2_export_pistes"
+
+        /** Three exports of one song are the same file within this length (s) and peak (dB); Live names one size within this (sp). */
+        const val ECART_S = 0.05
+        const val ECART_DB = 0.5
+        const val ECART_SP = 0.5f
+
+        /** The three exports read back are one file (same length, same peak). */
+        internal fun memesFichiers(lus: List<Relecture.Relu>): Boolean = lus.size >= 2 &&
+            lus.maxOf { it.secondes } - lus.minOf { it.secondes } <= ECART_S && lus.maxOf { it.creteDbtp } - lus.minOf { it.creteDbtp } <= ECART_DB
+
+        /** The « au lieu de » line says what it measured: « Drop : … » when the target aims at the Drop, a plain one for the whole song. */
+        internal fun phraseLufsJuste(phrase: String, cibleMorceau: Boolean): Boolean = phrase.trimStart().startsWith("Drop") != cibleMorceau
+
+        /** Every size within [ECART_SP] of the others. */
+        internal fun memeTaille(sizes: List<Float>): Boolean = sizes.isNotEmpty() && sizes.max() - sizes.min() <= ECART_SP
+
+        val PARTIE_1_LISTE: List<Scenario> = listOf(
+            Scenario(P1_EXPORT_3X, "Partie 1 : exporter 3 fois en jouant, le même acid", NIVEAU_MOYEN, 600_000, 150, "les trois fichiers relus : même durée (±0,05 s), même crête (±0,5 dB)"),
+            Scenario(P1_ANNULER_PAIRE, "Partie 1 : ↶ et ↷ ensemble, en haut et sous le pouce", NIVEAU_DEBUTANT, 90_000, 15, "chaque ↶ affiché a son ↷ à côté (barre du haut, barre du pouce)"),
+            Scenario(P1_GRIS, "Partie 1 : un ↶/↷ grisé n'est jamais touché", NIVEAU_DEBUTANT, 90_000, 15, "↶ actif après un changement, ↷ actif après « Annuler », ↷ grisé après « Rétablir »"),
+            Scenario(P1_LUFS, "Partie 1 : la phrase LUFS dit « Drop »", NIVEAU_PRO, 300_000, 45, "la ligne « au lieu de » du bilan commence par « Drop » quand la cible vise le Drop"),
+            Scenario(P1_COMPTEUR, "Partie 1 : le compteur du Live à l'arrêt", NIVEAU_DEBUTANT, 60_000, 10, "le texte du compteur contient « Arrêté »"),
+            Scenario(P1_NOMS_LIVE, "Partie 1 : les noms du Live d'une seule taille", NIVEAU_MOYEN, 60_000, 10, "la taille de police de chaque nom de colonne, toutes égales (±0,5 sp)"),
+            Scenario(P1_SONS, "Partie 1 : l'en-tête de Sons", NIVEAU_MOYEN, 60_000, 8, "pas de ligne du projet sur l'écran Sons"),
+            Scenario(P1_PISTES, "Partie 1 : les noms des courbes de la Structure", NIVEAU_PRO, 60_000, 10, "aucune courbe de la ligne du temps ne répète le nom d'une piste"),
+            Scenario(P1_IMAGES, "Partie 1 : les lumières de lecture fluides", NIVEAU_MESURE, 120_000, 25, "images par seconde et images sautées pendant la lecture"),
+            Scenario(P1_LATENCE, "Partie 1 : le chemin de la latence", NIVEAU_MESURE, 120_000, 20, "trois allers-retours haut-parleur → micro, leur médiane en ms"),
+            Scenario("p1_style_relance_reggaeton", "Partie 1 : reggaeton après une relance", NIVEAU_MOYEN, 300_000, 60, "studio relancé, puis le morceau reggaeton joue (son, ni NaN)", "relance:reggaeton"),
+            Scenario("p1_style_relance_lofi", "Partie 1 : lofi après une relance", NIVEAU_MOYEN, 300_000, 60, "studio relancé, puis le morceau lofi joue (son, ni NaN)", "relance:lofi"),
+            Scenario("p1_export_m4a_grime", "Partie 1 : un morceau grime en M4A", NIVEAU_MOYEN, 600_000, 75, "le fichier relu : durée, crête, temps pris", "export:grime:m4a"),
+            Scenario("p1_export_m4a_disco", "Partie 1 : un morceau disco en M4A", NIVEAU_MOYEN, 600_000, 75, "le fichier relu : durée, crête, temps pris", "export:disco:m4a"),
+            Scenario("p1_export_m4a_uk_garage", "Partie 1 : un morceau uk garage en M4A", NIVEAU_MOYEN, 600_000, 75, "le fichier relu : durée, crête, temps pris", "export:uk_garage:m4a"),
+            Scenario("p1_effet_freq_shift", "Partie 1 : l'effet freq shift sur une piste", NIVEAU_PRO, 120_000, 14, "l'effet dans le projet et sur le disque ; le son sans NaN", "effet:FREQ_SHIFT"),
+            Scenario("p1_partie_retirer", "Partie 1 : retirer une partie puis annuler", NIVEAU_MOYEN, 90_000, 12, "une partie de moins (projet, disque), puis comme avant", "partie:part_remove_$PARTIE:-1"),
+        )
+        val PARTIE_2_LISTE: List<Scenario> = listOf(
+            Scenario(P2_AIDE, "Curieux : ouvrir l'aide puis revenir", NIVEAU_CURIEUX, 60_000, 10, "la page d'aide à l'écran, puis fermée par « retour »"),
+            Scenario(P2_LIVE, "Débutant motivé : jouer le Live et lire son compteur", NIVEAU_MOTIVE, 60_000, 12, "le compteur sans « Arrêté » en jouant, avec « Arrêté » à l'arrêt"),
+            Scenario("p2_export_video_house", "Moyen : une vidéo 9:16 d'un morceau house", NIVEAU_MOYEN, 600_000, 90, "le MP4 relu : durée, crête, debout en 9:16", "export:house:video"),
+            Scenario("p2_montee_confirme", "Confirmé : une montée avant le Drop, puis annuler", NIVEAU_CONFIRME, 90_000, 12, "une courbe de montée (projet, disque), autant de parties, puis comme avant", "montee:part_buildup_4"),
+            Scenario(P2_STEMS, "Pro : exporter les pistes séparées", NIVEAU_PRO, 600_000, 90, "un fichier par piste, tous de la même longueur (±0,05 s)"),
+        )
 
         /** The beginner's song (a common one: the heavy styles are « Tout tester »'s). */
         const val STYLE = "house"
@@ -1423,6 +1738,9 @@ class Scenarios(
             Scenario(STYLE_DNB, "Style lourd : drum and bass, décrochages", NIVEAU_MESURE, 360_000, 60, "les décrochages et le pire bloc d'un style lourd"),
             Scenario(GUIDE, "Débutant : le Guide jusqu'au bout", NIVEAU_DEBUTANT, 480_000, 150, "« Tout est fait » à l'écran du Guide"),
         ) + tables()
+
+        /** Every scenario the bench knows: the full pack's, then the two parts of 0.23's (their ids are their own). */
+        val TOUTES: List<Scenario> get() = LISTE + PARTIE_1_LISTE + PARTIE_2_LISTE
 
         /** [LISTE] as steps without work (to read a logbook). */
         /** The screens a scenario starts from: the studio (its bar, or its rail lying down), the welcome, the projects. */
@@ -1591,13 +1909,13 @@ class Scenarios(
 
         /** The phone's sound the last scenario began with: « coupé » or « allumé »; null: unknown. */
         fun son(lines: List<Carnet.Ligne>): String? {
-            val ids = LISTE.map { it.id }.toSet()
+            val ids = TOUTES.map { it.id }.toSet()
             return lines.lastOrNull { it.step in ids && it.kind == Carnet.NOTE && it.text.startsWith("$SON;") }?.text?.split(';')?.getOrNull(1)
         }
 
         /** From the first scenario's beginning to the last line of one. */
         private fun duree(lines: List<Carnet.Ligne>): Long? {
-            val ids = LISTE.map { it.id }.toSet()
+            val ids = TOUTES.map { it.id }.toSet()
             val mine = lines.filter { it.step in ids }
             val begin = mine.firstOrNull { it.kind == Carnet.DEBUT } ?: return null
             return (mine.last().atMs - begin.atMs) / 1000

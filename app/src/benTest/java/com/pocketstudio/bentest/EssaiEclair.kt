@@ -85,7 +85,11 @@ interface Appli {
     }
 
     /** [seconds]: the length the app measured on its file (null: none). */
-    data class ExportVu(val running: Boolean, val files: List<File>, val error: String?, val seconds: Double? = null)
+    data class ExportVu(
+        val running: Boolean, val files: List<File>, val error: String?, val seconds: Double? = null,
+        /** The export's summary lines under « Exporter » (level, file, target), and whether its target is the whole song's (false: the Drop's). */
+        val bilan: List<String> = emptyList(), val cibleMorceau: Boolean? = null,
+    )
 
     // T1 (« Tout tester »): what the robot reads of the phone and the app besides the screens. The defaults: nothing known.
 

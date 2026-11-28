@@ -832,4 +832,23 @@ class ScenariosTest {
         assertEquals(Scenarios.RATES_IDS, Scenarios.liste(Scenarios.RATES).map { it.id }.toSet())
         assertTrue("debutant" !in Scenarios.RATES_IDS)
     }
+
+    @Test
+    fun partOneOraclesTellTheFixedBugsFromTheOldOnes() {
+        fun relu(s: Double, db: Double) = Relecture.Relu(s, db, 1080, 1920)
+        // Three exports while playing: one file (0.22.1 gave three lengths).
+        assertTrue(Scenarios.memesFichiers(listOf(relu(30.0, -1.0), relu(30.02, -1.2), relu(30.01, -1.1))))
+        assertFalse(Scenarios.memesFichiers(listOf(relu(30.0, -1.0), relu(28.4, -1.0), relu(30.0, -1.0))))
+        assertFalse(Scenarios.memesFichiers(listOf(relu(30.0, -1.0), relu(30.0, -3.0))))
+        assertFalse(Scenarios.memesFichiers(listOf(relu(30.0, -1.0))))
+        // The LUFS line names the Drop when the target aims at it, and only then.
+        assertTrue(Scenarios.phraseLufsJuste("Drop : −10,6 LUFS au lieu de −9 : plus fort, le son s'écraserait.", cibleMorceau = false))
+        assertFalse(Scenarios.phraseLufsJuste("−10,6 LUFS au lieu de −9 : plus fort, le son s'écraserait.", cibleMorceau = false))
+        assertTrue(Scenarios.phraseLufsJuste("−15,2 LUFS au lieu de −14 : plus fort, le son s'écraserait.", cibleMorceau = true))
+        assertFalse(Scenarios.phraseLufsJuste("Drop : −15,2 LUFS au lieu de −14 : plus fort, le son s'écraserait.", cibleMorceau = true))
+        // The Live's names: one size (0.22.1: 13 and 11 sp side by side).
+        assertTrue(Scenarios.memeTaille(listOf(12f, 12f, 12.2f)))
+        assertFalse(Scenarios.memeTaille(listOf(13f, 11f, 13f)))
+        assertFalse(Scenarios.memeTaille(emptyList()))
+    }
 }

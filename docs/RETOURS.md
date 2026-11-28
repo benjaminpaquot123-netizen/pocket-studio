@@ -263,3 +263,4 @@ Format : `- [ ] AAAA-MM-JJ · écran / capture · ce que dit Benjamin` ; `- [x]`
 - 2026-11-28 20 h 10 : (sans capture, rapport 0.22.1) « les moments dans son c'est moi donc n'y tiens pas compte » : les silences du rapport viennent de Benjamin, pas un défaut ; transmis au lot de débogage.
 - 2026-11-28 20 h 20 : (sans capture) « Ne compile rien. J'ai encore 3 test à passer dans benstudio test » : aucune nouvelle version BenStudio Test ni APK tant qu'il n'a pas fini ses 3 tests ; les CI de vérification (rien sur le téléphone) continuent.
 - 2026-11-28 20 h 35 : (sans capture, rapport 0.22.1-b) « J'ai quitté vers la fin pour aller dans family link » : les échecs de fin de rapport liés à cette sortie ne sont pas des défauts ; transmis au lot de débogage.
+- 2026-11-28 20 h 40 : (sans capture, 3e rapport 0.22.1) « Dès que tous les correctifs sont faits renvoie benstudio test avec autant de scénarios que nécessaire » : promesse notée ; rapport transmis au lot de débogage.

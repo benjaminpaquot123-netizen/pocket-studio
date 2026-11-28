@@ -47,4 +47,4 @@
 - [ ] 2026-11-28 : refaire les mesures sur les phrases de basse, boucles, kicks, stabs, plucks, nappes, accords, sub et reese (au plus proche de ses packs), puis une page privée avec une multitude de variantes adaptées à chaque style.
 - [x] 2026-11-28 : sons IA dubstep et drum and bass (wobbles, growls, reese, sons gras, effets qui partent dans tous les sens) sur une page à part. (Tenu le 2026-11-28 à 13 h 16 belge : https://claude.ai/artifact/1hEEjqKZSLUUXGrozbMLFo)
 - [ ] 2026-11-28 : acidcore (style préféré de Benjamin) reçoit de nouveaux sons mélodiques (acid 303, leads), avec avant/après sur une page.
-- [ ] 2026-11-28 : remettre le catalogue des packs comme dans la dernière appli de Benjamin (tous les liens vérifiés) et porter le correctif « un lien qui disparaît ne casse plus rien ».
+- [x] 2026-11-28 : remettre le catalogue des packs comme dans la dernière appli de Benjamin (tous les liens vérifiés) et porter le correctif « un lien qui disparaît ne casse plus rien ». Tenu le 2026-11-28 : catalogue = sons-packs-6 (75/75 liens OK), correctif fusionné (CI 46177259257 verte).

@@ -513,7 +513,7 @@ class Scenarios(
     private fun redo(undo: String) = undo.replace("undo", "redo")
 
     /**
-     * Report 0.22.1: the robot touched a greyed ↷. Oracle: before any change ↶ is greyed, after one it takes the
+     * Report 0.22.1: the robot touched a greyed ↷. Oracle: after a change ↶ takes the
      * touch; after « Annuler » ↷ takes it, after « Rétablir » ↷ is greyed again; only active buttons are touched.
      */
     private fun grisJamais(): String {
@@ -531,6 +531,8 @@ class Scenarios(
         j.tap(redo)
         val grise = attendre(5_000) { !j.enabledHere(redo) }
         bilan(step, "annuler" to undo, "retablir" to redo, "retablir_grise_apres" to grise)
+        // « Rétablir » put the break back: undone, so the song is as it was for the next scenario.
+        runCatching { toucherAnnuler() }
         check(grise) { "« Rétablir » reste actif alors qu'il n'y a plus rien à rétablir" }
         return "↶ et ↷ touchés seulement actifs ($undo, $redo) ; ↷ grisé après « Rétablir », pas touché"
     }
@@ -544,11 +546,11 @@ class Scenarios(
         val text = t.export("m4a", step)
         val v = appli.export()
         val phrase = v.bilan.firstOrNull { "LUFS au lieu de" in it }
-        bilan(step, "phrase" to phrase?.replace(';', ','), "cible_morceau" to v.cibleMorceau)
-        if (v.cibleMorceau == null) return nonMesure(step, "le bilan de l'export ne se lit pas ici")
+        bilan(step, "phrase" to phrase?.replace(';', ','), "cible_drop" to v.cibleDrop)
+        if (v.cibleDrop == null) return nonMesure(step, "le bilan de l'export ne se lit pas ici")
         if (phrase == null) return nonMesure(step, "cible atteinte : pas de phrase « au lieu de » à lire ($text)")
-        val oracle = phraseLufsJuste(phrase, v.cibleMorceau)
-        check(oracle) { "la phrase ne dit pas de quoi elle parle : « $phrase » (cible ${if (v.cibleMorceau) "le morceau" else "le Drop"})" }
+        val oracle = phraseLufsJuste(phrase, v.cibleDrop)
+        check(oracle) { "la phrase ne dit pas de quoi elle parle : « $phrase » (cible ${if (v.cibleDrop) "le Drop" else "le morceau"})" }
         return "« $phrase »"
     }
 
@@ -598,10 +600,12 @@ class Scenarios(
         val step = P1_PISTES
         auStudio()
         j.tap("tab_Structure")
-        if (j.exists("structure_parts") && j.exists("structure_timeline")) runCatching { j.tap("structure_timeline") }
+        // Where the screen was (parts' list or timeline), given back at the end.
+        val surParties = j.exists("part_menu_$PARTIE")
+        runCatching { j.tap("structure_timeline") }
         val pistes = j.tagsMatching(Regex("timeline_name_.+")).mapNotNull { texte(it)?.trim() }.filter { it.isNotEmpty() }.toSet()
         val lignes = j.tagsMatching(Regex("timeline_lane_\\d+")).mapNotNull { texte(it)?.trim() }
-        runCatching { if (j.exists("structure_parts")) j.tap("structure_parts") }
+        if (surParties) runCatching { j.tap("structure_parts") }
         if (pistes.isEmpty() || lignes.isEmpty()) return nonMesure(step, "ligne du temps sans pistes ou sans courbes lues ici (${pistes.size} pistes, ${lignes.size} courbes)")
         val doubles = lignes.filter { it in pistes }
         bilan(step, "pistes" to pistes.size, "courbes" to lignes.size, "doublons" to doubles.size)
@@ -645,6 +649,8 @@ class Scenarios(
         j.await("live_screen")
         j.tap("live_play")
         val joue = attendre(liveMs) { sonde.lire().playing }
+        // The counter turns at the first beat: a moment after the engine starts.
+        if (joue) attendre(2_000) { "Arrêté" !in (texte("live_counter") ?: "") }
         val enJeu = texte("live_counter")
         if (sonde.lire().playing) runCatching { j.tap("live_play") }
         val arrete = attendre(liveMs) { !sonde.lire().playing }
@@ -667,7 +673,9 @@ class Scenarios(
         e.arreter()
         j.tap("tab_Mix")
         j.await("mixer")
-        if (!j.exists("export_what_Stems")) return nonMesure(step, "pas de choix « Pistes séparées » dans l'export ici")
+        // « Piste par piste » sits in the « Avancé » fold (closed unless stems or FLAC were chosen).
+        if (!j.exists("export_what_Stems") && j.exists("export_advanced")) j.tap("export_advanced")
+        if (!attendre(2_000) { j.exists("export_what_Stems") }) return nonMesure(step, "pas de choix « Pistes séparées » dans l'export ici")
         j.tap("export_what_Stems")
         j.tap("export_format_Wav")
         j.tap("export")
@@ -1534,6 +1542,7 @@ class Scenarios(
             RATES -> LISTE.filter { it.id in RATES_IDS }
             PARTIE_1 -> PARTIE_1_LISTE
             PARTIE_2 -> PARTIE_2_LISTE
+            TOUS -> TOUTES
             else -> LISTE
         }
 
@@ -1636,6 +1645,8 @@ class Scenarios(
         /** The parties of BenStudio Test 0.23: « partie 1 » replays every bug fixed since 0.22.1, « partie 2 » new zones, every level. */
         const val PARTIE_1 = "partie1"
         const val PARTIE_2 = "partie2"
+        /** Every scenario ([TOUTES]): a retest may pick any of them; not a pack of its own on the screen. */
+        const val TOUS = "tous"
         const val P1_EXPORT_3X = "p1_export_lecture_3x"
         const val P1_ANNULER_PAIRE = "p1_annuler_paire"
         const val P1_GRIS = "p1_gris_jamais"
@@ -1660,7 +1671,7 @@ class Scenarios(
             lus.maxOf { it.secondes } - lus.minOf { it.secondes } <= ECART_S && lus.maxOf { it.creteDbtp } - lus.minOf { it.creteDbtp } <= ECART_DB
 
         /** The « au lieu de » line says what it measured: « Drop : … » when the target aims at the Drop, a plain one for the whole song. */
-        internal fun phraseLufsJuste(phrase: String, cibleMorceau: Boolean): Boolean = phrase.trimStart().startsWith("Drop") != cibleMorceau
+        internal fun phraseLufsJuste(phrase: String, cibleDrop: Boolean): Boolean = phrase.trimStart().startsWith("Drop") == cibleDrop
 
         /** Every size within [ECART_SP] of the others. */
         internal fun memeTaille(sizes: List<Float>): Boolean = sizes.isNotEmpty() && sizes.max() - sizes.min() <= ECART_SP

@@ -842,10 +842,10 @@ class ScenariosTest {
         assertFalse(Scenarios.memesFichiers(listOf(relu(30.0, -1.0), relu(30.0, -3.0))))
         assertFalse(Scenarios.memesFichiers(listOf(relu(30.0, -1.0))))
         // The LUFS line names the Drop when the target aims at it, and only then.
-        assertTrue(Scenarios.phraseLufsJuste("Drop : −10,6 LUFS au lieu de −9 : plus fort, le son s'écraserait.", cibleMorceau = false))
-        assertFalse(Scenarios.phraseLufsJuste("−10,6 LUFS au lieu de −9 : plus fort, le son s'écraserait.", cibleMorceau = false))
-        assertTrue(Scenarios.phraseLufsJuste("−15,2 LUFS au lieu de −14 : plus fort, le son s'écraserait.", cibleMorceau = true))
-        assertFalse(Scenarios.phraseLufsJuste("Drop : −15,2 LUFS au lieu de −14 : plus fort, le son s'écraserait.", cibleMorceau = true))
+        assertTrue(Scenarios.phraseLufsJuste("Drop : −10,6 LUFS au lieu de −9 : plus fort, le son s'écraserait.", cibleDrop = true))
+        assertFalse(Scenarios.phraseLufsJuste("−10,6 LUFS au lieu de −9 : plus fort, le son s'écraserait.", cibleDrop = true))
+        assertTrue(Scenarios.phraseLufsJuste("−15,2 LUFS au lieu de −14 : plus fort, le son s'écraserait.", cibleDrop = false))
+        assertFalse(Scenarios.phraseLufsJuste("Drop : −15,2 LUFS au lieu de −14 : plus fort, le son s'écraserait.", cibleDrop = false))
         // The Live's names: one size (0.22.1: 13 and 11 sp side by side).
         assertTrue(Scenarios.memeTaille(listOf(12f, 12f, 12.2f)))
         assertFalse(Scenarios.memeTaille(listOf(13f, 11f, 13f)))

@@ -196,7 +196,7 @@ object Robot {
                 TOUT -> ToutTester(Journey(driver), NativeSonde, appli, c, shots, ecran = driver::ecran).etapes().let { tout ->
                     // A retest may have chosen scenarios: they run in the same list.
                     if (retest(app) == null) tout
-                    else Retest.avecScenarios(tout, Scenarios(Journey(driver), NativeSonde, appli, c, shots, ecran = driver::ecran, saisir = driver::saisir, regler = driver::regler, paquet = Scenarios.COMPLET, enHaut = driver::enHaut, texte = driver::texte, taillePolice = driver::taillePolice).etapes())
+                    else Retest.avecScenarios(tout, Scenarios(Journey(driver), NativeSonde, appli, c, shots, ecran = driver::ecran, saisir = driver::saisir, regler = driver::regler, paquet = Scenarios.TOUS, enHaut = driver::enHaut, texte = driver::texte, taillePolice = driver::taillePolice).etapes())
                 }
                 OREILLE -> {
                     val essai = EssaiEclair(Journey(driver), NativeSonde, appli, c, shots, ecran = driver::ecran)
@@ -451,7 +451,7 @@ private class AppliReelle(private val app: Application, private val main: MainTh
     override fun export(): Appli.ExportVu = main.run {
         val a = tracker.studio as? ComponentActivity ?: return@run Appli.ExportVu(true, emptyList(), null)
         val e = ViewModelProvider(a)[RhythmViewModel::class.java].export.value
-        Appli.ExportVu(e.running, e.files, e.error, e.seconds, e.bilan?.lines().orEmpty(), e.bilan?.wholeSong)
+        Appli.ExportVu(e.running, e.files, e.error, e.seconds, e.bilan?.lines().orEmpty(), e.bilan?.let { b -> !b.wholeSong && (b.loudLufs ?: -200.0) > -100.0 })
     }
 
     override fun studioDevant(): Boolean = tracker.devant

@@ -1242,3 +1242,6 @@ Lecteur neuf, base `origin/main...e74dc1200` (210 commits ; 16 fichiers Kotlin d
 - `app/src/test/java/com/pocketstudio/app/human/TutoAnchor.kt:16,26` : `built()` saute en silence une étape impossible (`skipped = {}` par défaut).
 - `Tour8PlusRowsFitTest.kt:59` (même forme dans `Tour8NewPartShownTest`, `Tour8RepeatsHelpTest`) : `if (reachTag(t) != null) tap(t)` saute une étape de l'assistant sans échec.
 - `settings.gradle.kts` : miroir Google de Maven Central ajouté en premier (voulu, faux 404).
+
+## eq/debug-0.22.1-b : relecture neuve (2026-11-28)
+Rien de grave. Restes : chaque lumière a sa propre attente de 30 ms (pas d'horloge commune, plusieurs pads allumés peuvent encore redessiner plus souvent) ; la respiration voit le temps jusqu'à 33 ms en retard ; `InAppDriver.enabled` lève si un tag est en double (`one`) là où `ComposeRuleDriver` prend le dernier.

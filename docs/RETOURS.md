@@ -260,3 +260,4 @@ Format : `- [ ] AAAA-MM-JJ · écran / capture · ce que dit Benjamin` ; `- [x]`
 - 2026-11-28 19 h 05 : (sans capture) « Acid core faudra pas l'oublier c'est un de mes styles préféré » : l'acidcore n'a pas encore de nouveau son mélodique, à traiter en priorité au prochain lot de sons.
 - 2026-11-28 19 h 10 : (sans capture, page Musiques recréées) « J'ai aucun kick dans les sons c'est atroces avant ou après » : aucun kick audible dans les rendus avant ni après.
 - 2026-11-28 19 h 20 : (sans capture) « Le son est tout parasité aussi. Mais je me demande si ça sert vraiment à quelque chose ce qu'on fait. Objectif était de créé le programme pas de fourtine les sons. Mets tout en pause » : rendus parasités ; tout le chantier des sons mis en pause.
+- 2026-11-28 20 h 10 : (sans capture, rapport 0.22.1) « les moments dans son c'est moi donc n'y tiens pas compte » : les silences du rapport viennent de Benjamin, pas un défaut ; transmis au lot de débogage.

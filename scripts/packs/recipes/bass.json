@@ -25,25 +25,25 @@
    {
     "role": "snare",
     "pattern": "....X..o.o..X.....o.X..o....X.2.",
-    "source": "dnb",
+    "source": "lib:sel_dnb:snare",
     "tip_fr": "Caisse claire sèche sur les temps 2 et 4. Autour, de petits coups très doux (des « notes fantômes ») font rouler le rythme, et un double coup à la fin relance la boucle."
    },
    {
     "role": "hat",
     "pattern": "o.x.o.x.o.x.o...o.x.o.x.o.x.o...",
-    "source": "dnb",
+    "source": "lib:sel_dnb:hat",
     "tip_fr": "Un charley deux fois par temps, plus fort entre les temps : il donne la vitesse sans charger."
    },
    {
     "role": "open_hat",
     "pattern": "..............x...............x.",
-    "source": "dnb",
+    "source": "lib:sel_dnb:open_hat",
     "tip_fr": "Un charley ouvert juste avant chaque mesure : il aspire vers le coup de grosse caisse suivant."
    },
    {
     "role": "perc",
     "pattern": "..o...o...o...o...o...o...o..oo.",
-    "source": "dnb",
+    "source": "lib:sel_dnb:perc",
     "tip_fr": "Petites percussions discrètes qui imitent un « break » : un bout de batterie de vieux disque funk, découpé et accéléré."
    },
    {
@@ -95,12 +95,12 @@
    "rhythm": "X---------------",
    "voicing": "seventh",
    "octave": 4,
-   "sound": "Nappe"
+   "sound": "pack:sel_dnb:pad|Nappe"
   },
   "bass": {
    "pattern": "R-------..R-----R-------..R--/O-R-------..R-----R---5---..R-3-..",
    "octave": 2,
-   "sound": "Basse reese",
+   "sound": "pack:sel_dnb:bass|Basse reese",
    "glide": true,
    "sub": true,
    "variation": "R-------..R-----R-------..R--/O-R---R---..R-----O-------..5-R-.."
@@ -167,7 +167,11 @@
    "lead",
    "hat",
    "perc"
-  ]
+  ],
+  "loop": {
+   "sound": "sel_dnb:break",
+   "bars": 4
+  }
  },
  {
   "id": "liquid_dnb",
@@ -191,26 +195,27 @@
    {
     "role": "snare",
     "pattern": "....X..o....X.......X..o....X.o.",
-    "source": "liquid_dnb",
+    "source": "lib:sel_dnb:snare",
     "tip_fr": "Caisse claire sur 2 et 4, entourée de petits coups très doux (des « notes fantômes ») qui la rendent souple et funky."
    },
    {
     "role": "hat",
     "pattern": "xoxoxoxoxoxoxoxoxoxoxoxoxoxoxoxo",
-    "source": "liquid_dnb",
+    "source": "lib:sel_dnb:hat",
     "tip_fr": "Un charley quatre fois par temps, fort puis doux, qui ondule comme une vieille batterie soul accélérée."
    },
    {
     "role": "open_hat",
     "pattern": "..............x...............x.",
-    "source": "liquid_dnb",
+    "source": "lib:sel_dnb:open_hat",
     "tip_fr": "Un charley ouvert en fin de mesure pour respirer avant le temps suivant."
    },
    {
     "role": "perc",
     "pattern": "..o...o...o..o....o...o...o...oo",
     "voice": "shaker",
-    "tip_fr": "Un shaker léger, en plus du charley : il imite le « break » de vieux disque soul qu'on glisse sous la batterie en liquid."
+    "tip_fr": "Un shaker léger, en plus du charley : il imite le « break » de vieux disque soul qu'on glisse sous la batterie en liquid.",
+    "source": "lib:sel_dnb:perc"
    },
    {
     "role": "ride",
@@ -261,14 +266,14 @@
    "rhythm": "X-----X-----X---",
    "voicing": "rootless9",
    "octave": 3,
-   "sound": "Rhodes FM",
+   "sound": "pack:sel_dnb:keys|Rhodes FM",
    "voice_lead": true,
    "layer": "Nappe"
   },
   "bass": {
    "pattern": "R-------..R---5-R-------.5..R-3-",
    "octave": 2,
-   "sound": "Basse ronde",
+   "sound": "pack:sel_dnb:808|Basse ronde",
    "glide": false,
    "sub": true,
    "variation": "R-------..R---5-R-------.5..R-3-R-------..R---5-O-----7-..5-3-.."
@@ -350,6 +355,10 @@
   "counter": {
    "sound": "Cloche FM",
    "rhythm": "..X.....X...X..."
+  },
+  "loop": {
+   "sound": "sel_dnb:break",
+   "bars": 4
   }
  },
  {
@@ -374,19 +383,19 @@
    {
     "role": "snare",
     "pattern": "....X.......X.......X.......X..o",
-    "source": "neurofunk",
+    "source": "lib:sel_dnb:snare",
     "tip_fr": "Une caisse claire tranchante sur 2 et 4, sans fioritures : c'est elle qui tient tout le morceau."
    },
    {
     "role": "hat",
     "pattern": "o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.",
-    "source": "neurofunk",
+    "source": "lib:sel_dnb:hat",
     "tip_fr": "Un charley discret, plus fort entre les temps : il donne la vitesse sans gêner la basse."
    },
    {
     "role": "perc",
     "pattern": "...o.....o.........o.....o...o..",
-    "source": "neurofunk",
+    "source": "lib:sel_dnb:perc",
     "tip_fr": "Quelques petits bruits secs et décalés pour le côté machine."
    }
   ],
@@ -433,12 +442,12 @@
    "rhythm": "X---------------",
    "voicing": "sus2",
    "octave": 4,
-   "sound": "Essaim"
+   "sound": "pack:sel_dnb:pad|Essaim"
   },
   "bass": {
    "pattern": "R-.R--.R-.......R-.R--.R-...R-O-",
    "octave": 2,
-   "sound": "pack:neurofunk:bass|Basse qui parle",
+   "sound": "pack:sel_dnb:bass|Basse qui parle",
    "glide": false,
    "sub": true,
    "variation": "R-.R--.R-.......R-.R--.R-...R-O-R-.R--.R-.......R-.R--.R-.5.R-..",
@@ -493,7 +502,11 @@
    "lead",
    "hat",
    "perc"
-  ]
+  ],
+  "loop": {
+   "sound": "sel_dnb:break",
+   "bars": 4
+  }
  },
  {
   "id": "jungle",
@@ -519,19 +532,19 @@
    {
     "role": "snare",
     "pattern": "....X..o.x..X..o....X..o.3....X.",
-    "source": "jungle",
+    "source": "lib:sel_dnb:snare",
     "tip_fr": "La caisse claire de l'Amen avec ses petits coups en cascade et un roulement ; dans la 2e mesure, le dernier coup arrive en retard : c'est la signature."
    },
    {
     "role": "hat",
     "pattern": "x.x.x.x.x.x.x.x.x.x.x.x.x...x.x.",
-    "source": "jungle",
+    "source": "lib:sel_dnb:hat",
     "tip_fr": "Le charley deux fois par temps, régulier, comme le batteur du disque d'origine."
    },
    {
     "role": "open_hat",
     "pattern": "..........................x.....",
-    "source": "jungle",
+    "source": "lib:sel_dnb:open_hat",
     "tip_fr": "Un charley ouvert à la fin du break pour relancer la boucle."
    },
    {
@@ -583,12 +596,12 @@
    "rhythm": "X---------------",
    "voicing": "seventh",
    "octave": 4,
-   "sound": "Nappe chaude"
+   "sound": "pack:sel_dnb:pad|Nappe chaude"
   },
   "bass": {
    "pattern": "R-------..R---5-R-----3-..5---7-",
    "octave": 2,
-   "sound": "Basse ronde",
+   "sound": "pack:sel_dnb:808|Basse ronde",
    "glide": false,
    "sub": true
   },
@@ -654,7 +667,11 @@
    "chords",
    "lead",
    "hat"
-  ]
+  ],
+  "loop": {
+   "sound": "sel_dnb:break",
+   "bars": 4
+  }
  },
  {
   "id": "jump_up",
@@ -682,24 +699,25 @@
    {
     "role": "snare",
     "pattern": "....X.......X.......X.......X.2.",
-    "source": "dnb",
+    "source": "lib:sel_dnb:snare",
     "tip_fr": "Une caisse claire énorme sur 2 et 4 : c'est elle qui fait sauter la salle. Un petit roulement à la fin de la 2e mesure relance la boucle."
    },
    {
     "role": "clap",
     "pattern": "....X.......X...",
-    "tip_fr": "Un clap pile sur la caisse claire : les deux ensemble font un « clac » plus épais et plus large."
+    "tip_fr": "Un clap pile sur la caisse claire : les deux ensemble font un « clac » plus épais et plus large.",
+    "source": "lib:sel_dnb:clap"
    },
    {
     "role": "hat",
     "pattern": "o.x.o.x.o.x.o.xo",
-    "source": "dnb",
+    "source": "lib:sel_dnb:hat",
     "tip_fr": "Un charley deux fois par temps, plus fort entre les temps : il donne la vitesse sans gêner la basse."
    },
    {
     "role": "perc",
     "pattern": "......o.......o.......o....o..o.",
-    "source": "dnb",
+    "source": "lib:sel_dnb:perc",
     "tip_fr": "Quelques petits coups discrets entre les temps : ils font rouler le rythme."
    }
   ],
@@ -746,7 +764,7 @@
    "rhythm": "X---------------",
    "voicing": "triad",
    "octave": 4,
-   "sound": "Nappe"
+   "sound": "pack:sel_dnb:pad|Nappe"
   },
   "bass": {
    "pattern": "R-.R..R-..R-....R-.R..R-..R--/O-R-.R..5-..3-....R-..............",
@@ -827,7 +845,11 @@
      1.0
     ]
    }
-  ]
+  ],
+  "loop": {
+   "sound": "sel_dnb:break",
+   "bars": 4
+  }
  },
  {
   "id": "dubstep",
@@ -846,7 +868,7 @@
    {
     "role": "kick",
     "pattern": "X.........x.....X.....x...x.....",
-    "source": "dubstep",
+    "source": "lib:sel_dubstep:kick",
     "tip_fr": "Une grosse caisse sur le 1, un rappel après la caisse claire ; dans la 2e mesure, un coup en plus qui bouscule. Peu de coups, chacun pèse lourd."
    },
    {
@@ -921,7 +943,7 @@
   "bass": {
    "pattern": "R-------..R---O-R-----------2-..R---R---..R-5---R-------....3-O-",
    "octave": 2,
-   "sound": "Basse wobble",
+   "sound": "pack:sel_dubstep:bass|Basse wobble",
    "glide": false,
    "sub": true
   },
@@ -1017,7 +1039,7 @@
    {
     "role": "kick",
     "pattern": "X.......o.......",
-    "source": "riddim",
+    "source": "lib:sel_dubstep:kick",
     "tip_fr": "Grosse caisse sur le 1, et une plus douce cachée sous la caisse claire pour qu'elle frappe plus fort."
    },
    {
@@ -1092,7 +1114,7 @@
   "bass": {
    "pattern": "R--.R--.....O-..R--.R--...3-O-..",
    "octave": 2,
-   "sound": "Basse wobble",
+   "sound": "pack:sel_dubstep:bass|Basse wobble",
    "glide": false,
    "variation": "R--.R--.....O-..R--.R--...3-O-..R--.R--.....O-..R--.R--.....O-5-",
    "switch": "Basse growl"
@@ -1256,7 +1278,7 @@
    "rhythm": "X---------------",
    "voicing": "seventh",
    "octave": 3,
-   "sound": "Arpège",
+   "sound": "pack:sel_synthwave:stab|Arpège",
    "arp": {
     "pattern": [
      0,
@@ -1448,13 +1470,13 @@
    "rhythm": "X-.X-.X--.X-.X-.",
    "voicing": "seventh",
    "octave": 3,
-   "sound": "gm:Acoustic Grand Piano",
+   "sound": "pack:sel_pop:stab",
    "voice_lead": true
   },
   "bass": {
    "pattern": "R---r-O-R---r-5-",
    "octave": 2,
-   "sound": "Basse ronde",
+   "sound": "pack:sel_pop:808|Basse ronde",
    "glide": false
   },
   "lead": {

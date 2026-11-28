@@ -18,13 +18,13 @@
    {
     "role": "kick",
     "pattern": "X.....X...X.....X.x.......X..x..",
-    "source": "boom_bap",
+    "source": "lib:sel_boom_bap:kick",
     "tip_fr": "Le kick tape sur le 1 et rebondit juste après le 2 et le 3 : c'est le « boum »."
    },
    {
     "role": "snare",
     "pattern": "....X.......X.......X......oX..o",
-    "source": "sp1200",
+    "source": "lib:sel_boom_bap:snare",
     "tip_fr": "Caisse claire sèche doublée d'un clap sur les temps 2 et 4 : c'est le « bap ». Deux petites notes fantômes la font rouler.",
     "layers": [
      "kit:clap"
@@ -97,13 +97,13 @@
    "rhythm": "X------.X---.X-.X--.X---..X---..",
    "voicing": "rootless7",
    "octave": 3,
-   "sound": "Piano électrique",
+   "sound": "pack:sel_boom_bap:stab|Piano électrique",
    "double": "octave"
   },
   "bass": {
    "pattern": "R-----R-..R---..",
    "octave": 2,
-   "sound": "pack:boom_bap:bass",
+   "sound": "pack:sel_boom_bap:808",
    "glide": false
   },
   "lead": {
@@ -166,7 +166,10 @@
  },
  {
   "id": "trap",
-  "vocal": {"type": "stab", "sample": "voix_adlib:yeah"},
+  "vocal": {
+   "type": "stab",
+   "sample": "voix_adlib:yeah"
+  },
   "references": [
    "Travis Scott – FE!N (2023)",
    "Future – Mask Off (2017)",
@@ -266,7 +269,7 @@
    "rhythm": "X-------........",
    "voicing": "triad",
    "octave": 3,
-   "sound": "Cordes"
+   "sound": "pack:sel_trap:stab|Cordes"
   },
   "bass": {
    "pattern": "R------R-/O-----R------R-/5---..",
@@ -321,7 +324,12 @@
    {
     "on": "lead",
     "insert": "FILTER",
-    "params": [0.85, 0.1, 0.0, 1.0]
+    "params": [
+     0.85,
+     0.1,
+     0.0,
+     1.0
+    ]
    }
   ],
   "notes": "Half-time: 140 BPM but one clap per bar on beat 3, so it feels like 70. Modern trap (Mask Off, Metro Boomin): room to breathe, the 808 carries the song. It hits with the kick and slides up an octave into its 3rd note ('/', glide), pumped by the kick (mix pump); 'Croustillant' saturates it a little. Beat 3 stacks the clap with a dry 808 snare and a finger snap; a rare perc before the turn. Hat rolls: accents and softer hits, a 1/32 triplet on 3-e of bar 1, then 2, 3 and 4 hits per sixteenth on the 4th beat of bar 2. The strings hold half a bar out of two (holes); no counter-melody. The dark melody leaves rests (2-bar cell), on the VSCO-2 flute (sustain vibrato, short release, low-passed near 7 kHz, a 2 s plate: the Mask Off loop); the FM bell when the flute is not installed. Ad-lib « yeah » from the CC0 voice pack. For a darker modern 808 use pack:modern_808:808.",
@@ -357,7 +365,7 @@
    {
     "role": "snare",
     "pattern": "........X...................X...",
-    "source": "drill",
+    "source": "lib:sel_drill:snare",
     "tip_fr": "Caisse claire sur le 3 de la 1re mesure, puis sur le 4 de la 2e : ce décalage fait tout le style.",
     "layers": [
      "kit:clap"
@@ -366,7 +374,7 @@
    {
     "role": "hat",
     "pattern": "X..x..x.X..x..x.X..x..x.X.33t.x.",
-    "source": "drill",
+    "source": "lib:sel_drill:hat",
     "tip_fr": "Charleys en « 3-3-2 » avec de petites rafales et un triolet (trois coups sur deux cases) : ça sautille."
    },
    {
@@ -420,12 +428,12 @@
    "rhythm": "X---------------",
    "voicing": "triad",
    "octave": 3,
-   "sound": "Cordes"
+   "sound": "pack:sel_drill:pad|Cordes"
   },
   "bass": {
    "pattern": "R-------..R--/O-..R---/5----..R/",
    "octave": 1,
-   "sound": "pack:drill:808",
+   "sound": "pack:sel_drill:808",
    "glide": true
   },
   "lead": {
@@ -469,7 +477,10 @@
   ],
   "notes": "Two-bar pocket is the whole identity: snare on beat 3 of bar 1, then on beat 4 of bar 2 (UK drill). Hats are really triplets and skips; the 16th grid approximates them with 3-hit rolls. The 808 slides once per bar ('/', glide), timed with a kick: up to the octave in bar 1, to the fifth in bar 2. Dark mood in harmonic minor (i-VI-iv-V with a major V): the sinister drill colour. Cold piano melody is the signature; strings join in the chorus. Modern body (Central Cee, Pop Smoke): the sliding 808 stays the signature and is ducked by the kick; the late snare is stacked with a clap; dark bells answer the piano in the Drop; full body (texture, doubled strings).",
   "riser": true,
-  "vocal": {"type": "stab", "sample": "voix_adlib:brrr"},
+  "vocal": {
+   "type": "stab",
+   "sample": "voix_adlib:brrr"
+  },
   "body": true,
   "counter": {
    "sound": "Cloche FM"
@@ -569,13 +580,13 @@
    "rhythm": "X-------x-----X-------X---x...X-",
    "voicing": "ninth",
    "octave": 3,
-   "sound": "Rhodes FM",
+   "sound": "pack:sel_lofi:stab|Rhodes FM",
    "double": "octave"
   },
   "bass": {
    "pattern": "R---------R-5---",
    "octave": 2,
-   "sound": "pack:lofi:bass",
+   "sound": "pack:sel_lofi:808",
    "glide": false
   },
   "lead": {
@@ -636,7 +647,10 @@
  },
  {
   "id": "phonk",
-  "vocal": {"type": "crush", "sample": "voix_adlib:skrrt"},
+  "vocal": {
+   "type": "crush",
+   "sample": "voix_adlib:skrrt"
+  },
   "references": [
    "Kordhell – Murder in My Mind (2022)",
    "DVRST – Close Eyes (2021)",
@@ -820,7 +834,8 @@
    {
     "role": "snare",
     "pattern": "....X.......X...",
-    "tip_fr": "La caisse claire sous le clap sur les temps 2 et 4 : le coup claque sec, à la londonienne."
+    "tip_fr": "La caisse claire sous le clap sur les temps 2 et 4 : le coup claque sec, à la londonienne.",
+    "source": "lib:sel_drill:snare"
    },
    {
     "role": "perc",
@@ -833,7 +848,8 @@
     "role": "hat",
     "pattern": "x.x.x.x.x.x.x.x.x.x.x.x.x.x.33x.",
     "build": "x...x...x...x...",
-    "tip_fr": "Des charleys à la croche qui tiennent le tempo : plus nus au couplet, complets au refrain."
+    "tip_fr": "Des charleys à la croche qui tiennent le tempo : plus nus au couplet, complets au refrain.",
+    "source": "lib:sel_drill:hat"
    }
   ],
   "progressions": {
@@ -879,13 +895,14 @@
    "rhythm": "X.....X.............X.....X...X.",
    "voicing": "octave",
    "octave": 3,
-   "sound": "Lead carré"
+   "sound": "pack:sel_drill:stab|Lead carré"
   },
   "bass": {
    "pattern": "R-.R-.R---5---3-R-.R-.R---2---R.",
    "octave": 2,
-   "sound": "Lead carré",
-   "glide": false, "sub": true
+   "sound": "pack:sel_drill:808",
+   "glide": false,
+   "sub": true
   },
   "lead": {
    "type": "riff",
@@ -945,7 +962,10 @@
  },
  {
   "id": "jersey_club",
-  "vocal": {"type": "answer", "sample": "voix_adlib:kick_it"},
+  "vocal": {
+   "type": "answer",
+   "sample": "voix_adlib:kick_it"
+  },
   "references": [
    "Lil Uzi Vert – Just Wanna Rock (2022)",
    "Drake – Sticky (2022)",
@@ -1192,7 +1212,7 @@
    "rhythm": "X--x--X-X--x--X-",
    "voicing": "seventh",
    "octave": 3,
-   "sound": "Orgue"
+   "sound": "pack:sel_reggaeton:stab|Orgue"
   },
   "bass": {
    "pattern": "R---..R-R---..5-R---..R-R--/O---",
@@ -1237,6 +1257,10 @@
     "808"
    ],
    "bus_drive": 0.2
+  },
+  "loop": {
+   "sound": "sel_reggaeton:percus",
+   "bars": 4
   }
  },
  {
@@ -1257,7 +1281,9 @@
    {
     "role": "kick",
     "pattern": "X.....X.X.....x.",
-    "layers": ["kit:kick2"],
+    "layers": [
+     "kit:kick2"
+    ],
     "source": "afrobeats",
     "tip_fr": "Kick sur le 1, puis un coup décalé juste avant le 3 : c'est ce qui donne l'élan."
    },
@@ -1331,7 +1357,7 @@
    "rhythm": "X-.X-.X--.X-.X-.",
    "voicing": "seventh",
    "octave": 3,
-   "sound": "Piano électrique"
+   "sound": "pack:sel_reggaeton:stab|Piano électrique"
   },
   "bass": {
    "pattern": "R-----R-R---5-6-R-----R-R-..R5-6",
@@ -1392,8 +1418,14 @@
   },
   "body": true,
   "mix": {
-   "pump": ["808"],
+   "pump": [
+    "808"
+   ],
    "glue_blend": 0.5
+  },
+  "loop": {
+   "sound": "sel_reggaeton:percus",
+   "bars": 4
   }
  }
 ]

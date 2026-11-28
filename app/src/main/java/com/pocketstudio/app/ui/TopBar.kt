@@ -121,6 +121,11 @@ class TopBarUi(
      */
     val undo: Boolean = true,
     /**
+     * Report 0.22.1: the thumb's bar right under the page holds ↶ and ↷. Up here ↶ then shows only with ↷ beside it
+     * (on a narrow phone ↷ has no room: ↶ alone looked like « Rétablir » was gone).
+     */
+    val undoAtThumb: Boolean = false,
+    /**
      * Tour 5, chantier 4 (Benjamin's 2B): the top ▶ is « ▶ cette partie » (the part open, looped); it shows ■ while that
      * part loops. Defaults to [playing] (one ▶ for whatever plays, as before).
      */

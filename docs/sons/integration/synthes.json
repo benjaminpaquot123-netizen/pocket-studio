@@ -1,0 +1,4037 @@
+{
+ "famille": "synthes",
+ "format": "WAV float 32 bits, 48 kHz, stéréo, crête ≤ -1 dBFS, silence de début coupé (2 ms gardées avant l'attaque ; les sources démarrent déjà sur la note, rien à couper), fondu d'entrée 0,5 ms si le premier échantillon n'est pas à zéro (anti-clic), fondu de fin 5 ms",
+ "source_des_choix": "docs/sons/CHOIX-PAGES-2026-11-28.md (eq/choix-pages @064dbab8, relevés 1 et 2) + docs/sons/libres-synthes.md (eq/synthes-libres @cd9e69c6)",
+ "nombre": 162,
+ "sons": [
+  {
+   "id": "cible-synthes/boom-bap-nappe-01",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "boom-bap",
+   "tempo_bpm": 90,
+   "tonalite": "A mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/boom-bap-nappe-01.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/boom-bap/cible-synthes-boom-bap-nappe-01.wav",
+   "duree_s": 10.667,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/boom-bap-nappe-02",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "boom-bap",
+   "tempo_bpm": 90,
+   "tonalite": "A mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/boom-bap-nappe-02.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/boom-bap/cible-synthes-boom-bap-nappe-02.wav",
+   "duree_s": 10.667,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/boom-bap-nappe-03",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "boom-bap",
+   "tempo_bpm": 90,
+   "tonalite": "A mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/boom-bap-nappe-03.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/boom-bap/cible-synthes-boom-bap-nappe-03.wav",
+   "duree_s": 10.667,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/boom-bap-nappe-04",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "boom-bap",
+   "tempo_bpm": 90,
+   "tonalite": "A mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/boom-bap-nappe-04.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "Génial p",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/boom-bap/cible-synthes-boom-bap-nappe-04.wav",
+   "duree_s": 10.667,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/boom-bap-nappe-05",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "boom-bap",
+   "tempo_bpm": 90,
+   "tonalite": "A mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/boom-bap-nappe-05.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/boom-bap/cible-synthes-boom-bap-nappe-05.wav",
+   "duree_s": 10.667,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/boom-bap-nappe-06",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "boom-bap",
+   "tempo_bpm": 90,
+   "tonalite": "A mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/boom-bap-nappe-06.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/boom-bap/cible-synthes-boom-bap-nappe-06.wav",
+   "duree_s": 10.667,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/boom-bap-nappe-07",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "boom-bap",
+   "tempo_bpm": 90,
+   "tonalite": "A mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/boom-bap-nappe-07.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/boom-bap/cible-synthes-boom-bap-nappe-07.wav",
+   "duree_s": 10.667,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/boom-bap-nappe-08",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "boom-bap",
+   "tempo_bpm": 90,
+   "tonalite": "A mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/boom-bap-nappe-08.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/boom-bap/cible-synthes-boom-bap-nappe-08.wav",
+   "duree_s": 10.667,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/boom-bap-pluck-01",
+   "famille": "synthes",
+   "type": "pluck",
+   "style": "boom-bap",
+   "tempo_bpm": 90,
+   "tonalite": "A mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/boom-bap-pluck-01.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/boom-bap/cible-synthes-boom-bap-pluck-01.wav",
+   "duree_s": 10.667,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/boom-bap-pluck-02",
+   "famille": "synthes",
+   "type": "pluck",
+   "style": "boom-bap",
+   "tempo_bpm": 90,
+   "tonalite": "A mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/boom-bap-pluck-02.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/boom-bap/cible-synthes-boom-bap-pluck-02.wav",
+   "duree_s": 10.667,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/boom-bap-pluck-04",
+   "famille": "synthes",
+   "type": "pluck",
+   "style": "boom-bap",
+   "tempo_bpm": 90,
+   "tonalite": "A mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/boom-bap-pluck-04.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/boom-bap/cible-synthes-boom-bap-pluck-04.wav",
+   "duree_s": 10.667,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/boom-bap-pluck-05",
+   "famille": "synthes",
+   "type": "pluck",
+   "style": "boom-bap",
+   "tempo_bpm": 90,
+   "tonalite": "A mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/boom-bap-pluck-05.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/boom-bap/cible-synthes-boom-bap-pluck-05.wav",
+   "duree_s": 10.667,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/boom-bap-pluck-06",
+   "famille": "synthes",
+   "type": "pluck",
+   "style": "boom-bap",
+   "tempo_bpm": 90,
+   "tonalite": "A mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/boom-bap-pluck-06.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/boom-bap/cible-synthes-boom-bap-pluck-06.wav",
+   "duree_s": 10.667,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/boom-bap-pluck-07",
+   "famille": "synthes",
+   "type": "pluck",
+   "style": "boom-bap",
+   "tempo_bpm": 90,
+   "tonalite": "A mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/boom-bap-pluck-07.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/boom-bap/cible-synthes-boom-bap-pluck-07.wav",
+   "duree_s": 10.667,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/boom-bap-stab-01",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "boom-bap",
+   "tempo_bpm": 90,
+   "tonalite": "A mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/boom-bap-stab-01.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/boom-bap/cible-synthes-boom-bap-stab-01.wav",
+   "duree_s": 10.667,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/boom-bap-stab-02",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "boom-bap",
+   "tempo_bpm": 90,
+   "tonalite": "A mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/boom-bap-stab-02.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/boom-bap/cible-synthes-boom-bap-stab-02.wav",
+   "duree_s": 10.667,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/boom-bap-stab-04",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "boom-bap",
+   "tempo_bpm": 90,
+   "tonalite": "A mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/boom-bap-stab-04.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/boom-bap/cible-synthes-boom-bap-stab-04.wav",
+   "duree_s": 10.667,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/boom-bap-stab-05",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "boom-bap",
+   "tempo_bpm": 90,
+   "tonalite": "A mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/boom-bap-stab-05.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/boom-bap/cible-synthes-boom-bap-stab-05.wav",
+   "duree_s": 10.667,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/dnb-accords-01",
+   "famille": "synthes",
+   "type": "accords",
+   "style": "dnb",
+   "tempo_bpm": 174,
+   "tonalite": "E mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/dnb-accords-01.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/dnb/cible-synthes-dnb-accords-01.wav",
+   "duree_s": 5.517,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/dnb-accords-02",
+   "famille": "synthes",
+   "type": "accords",
+   "style": "dnb",
+   "tempo_bpm": 174,
+   "tonalite": "E mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/dnb-accords-02.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/dnb/cible-synthes-dnb-accords-02.wav",
+   "duree_s": 5.517,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/dnb-accords-04",
+   "famille": "synthes",
+   "type": "accords",
+   "style": "dnb",
+   "tempo_bpm": 174,
+   "tonalite": "E mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/dnb-accords-04.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/dnb/cible-synthes-dnb-accords-04.wav",
+   "duree_s": 5.517,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/dnb-accords-05",
+   "famille": "synthes",
+   "type": "accords",
+   "style": "dnb",
+   "tempo_bpm": 174,
+   "tonalite": "E mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/dnb-accords-05.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/dnb/cible-synthes-dnb-accords-05.wav",
+   "duree_s": 5.517,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/dnb-accords-06",
+   "famille": "synthes",
+   "type": "accords",
+   "style": "dnb",
+   "tempo_bpm": 174,
+   "tonalite": "E mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/dnb-accords-06.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/dnb/cible-synthes-dnb-accords-06.wav",
+   "duree_s": 5.517,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/dnb-accords-07",
+   "famille": "synthes",
+   "type": "accords",
+   "style": "dnb",
+   "tempo_bpm": 174,
+   "tonalite": "E mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/dnb-accords-07.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/dnb/cible-synthes-dnb-accords-07.wav",
+   "duree_s": 5.517,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/dnb-accords-08",
+   "famille": "synthes",
+   "type": "accords",
+   "style": "dnb",
+   "tempo_bpm": 174,
+   "tonalite": "E mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/dnb-accords-08.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/dnb/cible-synthes-dnb-accords-08.wav",
+   "duree_s": 5.517,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/dnb-nappe-01",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "dnb",
+   "tempo_bpm": 174,
+   "tonalite": "E mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/dnb-nappe-01.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/dnb/cible-synthes-dnb-nappe-01.wav",
+   "duree_s": 5.517,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/dnb-nappe-02",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "dnb",
+   "tempo_bpm": 174,
+   "tonalite": "E mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/dnb-nappe-02.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/dnb/cible-synthes-dnb-nappe-02.wav",
+   "duree_s": 5.517,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/dnb-nappe-03",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "dnb",
+   "tempo_bpm": 174,
+   "tonalite": "E mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/dnb-nappe-03.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/dnb/cible-synthes-dnb-nappe-03.wav",
+   "duree_s": 5.517,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/dnb-nappe-04",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "dnb",
+   "tempo_bpm": 174,
+   "tonalite": "E mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/dnb-nappe-04.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/dnb/cible-synthes-dnb-nappe-04.wav",
+   "duree_s": 5.517,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/dnb-nappe-05",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "dnb",
+   "tempo_bpm": 174,
+   "tonalite": "E mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/dnb-nappe-05.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/dnb/cible-synthes-dnb-nappe-05.wav",
+   "duree_s": 5.517,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/dnb-nappe-06",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "dnb",
+   "tempo_bpm": 174,
+   "tonalite": "E mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/dnb-nappe-06.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/dnb/cible-synthes-dnb-nappe-06.wav",
+   "duree_s": 5.517,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/dnb-nappe-07",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "dnb",
+   "tempo_bpm": 174,
+   "tonalite": "E mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/dnb-nappe-07.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/dnb/cible-synthes-dnb-nappe-07.wav",
+   "duree_s": 5.517,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/dnb-nappe-08",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "dnb",
+   "tempo_bpm": 174,
+   "tonalite": "E mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/dnb-nappe-08.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/dnb/cible-synthes-dnb-nappe-08.wav",
+   "duree_s": 5.517,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/dnb-pluck-03",
+   "famille": "synthes",
+   "type": "pluck",
+   "style": "dnb",
+   "tempo_bpm": 174,
+   "tonalite": "E mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/dnb-pluck-03.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/dnb/cible-synthes-dnb-pluck-03.wav",
+   "duree_s": 5.517,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/dnb-pluck-04",
+   "famille": "synthes",
+   "type": "pluck",
+   "style": "dnb",
+   "tempo_bpm": 174,
+   "tonalite": "E mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/dnb-pluck-04.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/dnb/cible-synthes-dnb-pluck-04.wav",
+   "duree_s": 5.517,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/dnb-stab-01",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "dnb",
+   "tempo_bpm": 174,
+   "tonalite": "E mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/dnb-stab-01.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "Génial j'adore haha",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/dnb/cible-synthes-dnb-stab-01.wav",
+   "duree_s": 5.517,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/dnb-stab-02",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "dnb",
+   "tempo_bpm": 174,
+   "tonalite": "E mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/dnb-stab-02.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/dnb/cible-synthes-dnb-stab-02.wav",
+   "duree_s": 5.517,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/dnb-stab-04",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "dnb",
+   "tempo_bpm": 174,
+   "tonalite": "E mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/dnb-stab-04.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/dnb/cible-synthes-dnb-stab-04.wav",
+   "duree_s": 5.517,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/dnb-stab-05",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "dnb",
+   "tempo_bpm": 174,
+   "tonalite": "E mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/dnb-stab-05.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/dnb/cible-synthes-dnb-stab-05.wav",
+   "duree_s": 5.517,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/dnb-stab-06",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "dnb",
+   "tempo_bpm": 174,
+   "tonalite": "E mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/dnb-stab-06.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "J'adore aussi",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/dnb/cible-synthes-dnb-stab-06.wav",
+   "duree_s": 5.517,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/dnb-stab-07",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "dnb",
+   "tempo_bpm": 174,
+   "tonalite": "E mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/dnb-stab-07.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/dnb/cible-synthes-dnb-stab-07.wav",
+   "duree_s": 5.517,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/dnb-stab-08",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "dnb",
+   "tempo_bpm": 174,
+   "tonalite": "E mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/dnb-stab-08.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/dnb/cible-synthes-dnb-stab-08.wav",
+   "duree_s": 5.517,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/drill-nappe-01",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "drill",
+   "tempo_bpm": 142,
+   "tonalite": "G# mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/drill-nappe-01.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/drill/cible-synthes-drill-nappe-01.wav",
+   "duree_s": 6.761,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/drill-nappe-03",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "drill",
+   "tempo_bpm": 142,
+   "tonalite": "G# mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/drill-nappe-03.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/drill/cible-synthes-drill-nappe-03.wav",
+   "duree_s": 6.761,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/drill-nappe-04",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "drill",
+   "tempo_bpm": 142,
+   "tonalite": "G# mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/drill-nappe-04.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/drill/cible-synthes-drill-nappe-04.wav",
+   "duree_s": 6.761,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/drill-nappe-05",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "drill",
+   "tempo_bpm": 142,
+   "tonalite": "G# mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/drill-nappe-05.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/drill/cible-synthes-drill-nappe-05.wav",
+   "duree_s": 6.761,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/drill-nappe-06",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "drill",
+   "tempo_bpm": 142,
+   "tonalite": "G# mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/drill-nappe-06.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/drill/cible-synthes-drill-nappe-06.wav",
+   "duree_s": 6.761,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/drill-nappe-07",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "drill",
+   "tempo_bpm": 142,
+   "tonalite": "G# mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/drill-nappe-07.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/drill/cible-synthes-drill-nappe-07.wav",
+   "duree_s": 6.761,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/drill-nappe-08",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "drill",
+   "tempo_bpm": 142,
+   "tonalite": "G# mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/drill-nappe-08.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/drill/cible-synthes-drill-nappe-08.wav",
+   "duree_s": 6.761,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/drill-pluck-01",
+   "famille": "synthes",
+   "type": "pluck",
+   "style": "drill",
+   "tempo_bpm": 142,
+   "tonalite": "G# mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/drill-pluck-01.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/drill/cible-synthes-drill-pluck-01.wav",
+   "duree_s": 6.761,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/drill-pluck-02",
+   "famille": "synthes",
+   "type": "pluck",
+   "style": "drill",
+   "tempo_bpm": 142,
+   "tonalite": "G# mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/drill-pluck-02.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/drill/cible-synthes-drill-pluck-02.wav",
+   "duree_s": 6.761,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/drill-pluck-03",
+   "famille": "synthes",
+   "type": "pluck",
+   "style": "drill",
+   "tempo_bpm": 142,
+   "tonalite": "G# mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/drill-pluck-03.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/drill/cible-synthes-drill-pluck-03.wav",
+   "duree_s": 6.761,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/drill-pluck-04",
+   "famille": "synthes",
+   "type": "pluck",
+   "style": "drill",
+   "tempo_bpm": 142,
+   "tonalite": "G# mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/drill-pluck-04.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/drill/cible-synthes-drill-pluck-04.wav",
+   "duree_s": 6.761,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/drill-stab-01",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "drill",
+   "tempo_bpm": 142,
+   "tonalite": "G# mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/drill-stab-01.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/drill/cible-synthes-drill-stab-01.wav",
+   "duree_s": 6.761,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/drill-stab-02",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "drill",
+   "tempo_bpm": 142,
+   "tonalite": "G# mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/drill-stab-02.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/drill/cible-synthes-drill-stab-02.wav",
+   "duree_s": 6.761,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/drill-stab-03",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "drill",
+   "tempo_bpm": 142,
+   "tonalite": "G# mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/drill-stab-03.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/drill/cible-synthes-drill-stab-03.wav",
+   "duree_s": 6.761,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/drill-stab-04",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "drill",
+   "tempo_bpm": 142,
+   "tonalite": "G# mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/drill-stab-04.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/drill/cible-synthes-drill-stab-04.wav",
+   "duree_s": 6.761,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/drill-stab-05",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "drill",
+   "tempo_bpm": 142,
+   "tonalite": "G# mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/drill-stab-05.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/drill/cible-synthes-drill-stab-05.wav",
+   "duree_s": 6.761,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/drill-stab-06",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "drill",
+   "tempo_bpm": 142,
+   "tonalite": "G# mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/drill-stab-06.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/drill/cible-synthes-drill-stab-06.wav",
+   "duree_s": 6.761,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/drill-stab-07",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "drill",
+   "tempo_bpm": 142,
+   "tonalite": "G# mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/drill-stab-07.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/drill/cible-synthes-drill-stab-07.wav",
+   "duree_s": 6.761,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/edm-nappe-01",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "edm",
+   "tempo_bpm": 128,
+   "tonalite": "D mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/edm-nappe-01.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/edm/cible-synthes-edm-nappe-01.wav",
+   "duree_s": 7.5,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/edm-nappe-02",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "edm",
+   "tempo_bpm": 128,
+   "tonalite": "D mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/edm-nappe-02.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/edm/cible-synthes-edm-nappe-02.wav",
+   "duree_s": 7.5,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/edm-nappe-03",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "edm",
+   "tempo_bpm": 128,
+   "tonalite": "D mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/edm-nappe-03.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/edm/cible-synthes-edm-nappe-03.wav",
+   "duree_s": 7.5,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/edm-nappe-05",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "edm",
+   "tempo_bpm": 128,
+   "tonalite": "D mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/edm-nappe-05.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/edm/cible-synthes-edm-nappe-05.wav",
+   "duree_s": 7.5,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/edm-pluck-01",
+   "famille": "synthes",
+   "type": "pluck",
+   "style": "edm",
+   "tempo_bpm": 128,
+   "tonalite": "D mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/edm-pluck-01.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/edm/cible-synthes-edm-pluck-01.wav",
+   "duree_s": 7.5,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/edm-pluck-04",
+   "famille": "synthes",
+   "type": "pluck",
+   "style": "edm",
+   "tempo_bpm": 128,
+   "tonalite": "D mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/edm-pluck-04.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/edm/cible-synthes-edm-pluck-04.wav",
+   "duree_s": 7.5,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/edm-pluck-05",
+   "famille": "synthes",
+   "type": "pluck",
+   "style": "edm",
+   "tempo_bpm": 128,
+   "tonalite": "D mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/edm-pluck-05.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/edm/cible-synthes-edm-pluck-05.wav",
+   "duree_s": 7.5,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/edm-stab-04",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "edm",
+   "tempo_bpm": 128,
+   "tonalite": "D mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/edm-stab-04.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/edm/cible-synthes-edm-stab-04.wav",
+   "duree_s": 7.5,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/edm-stab-05",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "edm",
+   "tempo_bpm": 128,
+   "tonalite": "D mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/edm-stab-05.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/edm/cible-synthes-edm-stab-05.wav",
+   "duree_s": 7.5,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/edm-stab-07",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "edm",
+   "tempo_bpm": 128,
+   "tonalite": "D mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/edm-stab-07.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/edm/cible-synthes-edm-stab-07.wav",
+   "duree_s": 7.5,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/edm-stab-08",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "edm",
+   "tempo_bpm": 128,
+   "tonalite": "D mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/edm-stab-08.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/edm/cible-synthes-edm-stab-08.wav",
+   "duree_s": 7.5,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/house-nappe-01",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "house",
+   "tempo_bpm": 124,
+   "tonalite": "F mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/house-nappe-01.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/house/cible-synthes-house-nappe-01.wav",
+   "duree_s": 7.742,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/house-nappe-02",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "house",
+   "tempo_bpm": 124,
+   "tonalite": "F mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/house-nappe-02.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/house/cible-synthes-house-nappe-02.wav",
+   "duree_s": 7.742,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/house-nappe-03",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "house",
+   "tempo_bpm": 124,
+   "tonalite": "F mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/house-nappe-03.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/house/cible-synthes-house-nappe-03.wav",
+   "duree_s": 7.742,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/house-nappe-04",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "house",
+   "tempo_bpm": 124,
+   "tonalite": "F mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/house-nappe-04.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/house/cible-synthes-house-nappe-04.wav",
+   "duree_s": 7.742,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/house-nappe-05",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "house",
+   "tempo_bpm": 124,
+   "tonalite": "F mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/house-nappe-05.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/house/cible-synthes-house-nappe-05.wav",
+   "duree_s": 7.742,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/house-nappe-06",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "house",
+   "tempo_bpm": 124,
+   "tonalite": "F mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/house-nappe-06.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/house/cible-synthes-house-nappe-06.wav",
+   "duree_s": 7.742,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/house-nappe-07",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "house",
+   "tempo_bpm": 124,
+   "tonalite": "F mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/house-nappe-07.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/house/cible-synthes-house-nappe-07.wav",
+   "duree_s": 7.742,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/house-nappe-08",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "house",
+   "tempo_bpm": 124,
+   "tonalite": "F mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/house-nappe-08.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/house/cible-synthes-house-nappe-08.wav",
+   "duree_s": 7.742,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/house-pluck-01",
+   "famille": "synthes",
+   "type": "pluck",
+   "style": "house",
+   "tempo_bpm": 124,
+   "tonalite": "F mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/house-pluck-01.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/house/cible-synthes-house-pluck-01.wav",
+   "duree_s": 7.742,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/house-pluck-02",
+   "famille": "synthes",
+   "type": "pluck",
+   "style": "house",
+   "tempo_bpm": 124,
+   "tonalite": "F mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/house-pluck-02.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/house/cible-synthes-house-pluck-02.wav",
+   "duree_s": 7.742,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/house-pluck-03",
+   "famille": "synthes",
+   "type": "pluck",
+   "style": "house",
+   "tempo_bpm": 124,
+   "tonalite": "F mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/house-pluck-03.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/house/cible-synthes-house-pluck-03.wav",
+   "duree_s": 7.742,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/house-pluck-05",
+   "famille": "synthes",
+   "type": "pluck",
+   "style": "house",
+   "tempo_bpm": 124,
+   "tonalite": "F mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/house-pluck-05.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/house/cible-synthes-house-pluck-05.wav",
+   "duree_s": 7.742,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/house-stab-01",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "house",
+   "tempo_bpm": 124,
+   "tonalite": "F mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/house-stab-01.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/house/cible-synthes-house-stab-01.wav",
+   "duree_s": 7.742,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/house-stab-02",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "house",
+   "tempo_bpm": 124,
+   "tonalite": "F mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/house-stab-02.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/house/cible-synthes-house-stab-02.wav",
+   "duree_s": 7.742,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/house-stab-03",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "house",
+   "tempo_bpm": 124,
+   "tonalite": "F mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/house-stab-03.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/house/cible-synthes-house-stab-03.wav",
+   "duree_s": 7.742,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/house-stab-04",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "house",
+   "tempo_bpm": 124,
+   "tonalite": "F mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/house-stab-04.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/house/cible-synthes-house-stab-04.wav",
+   "duree_s": 7.742,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/house-stab-05",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "house",
+   "tempo_bpm": 124,
+   "tonalite": "F mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/house-stab-05.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/house/cible-synthes-house-stab-05.wav",
+   "duree_s": 7.742,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/house-stab-06",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "house",
+   "tempo_bpm": 124,
+   "tonalite": "F mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/house-stab-06.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/house/cible-synthes-house-stab-06.wav",
+   "duree_s": 7.742,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/house-stab-07",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "house",
+   "tempo_bpm": 124,
+   "tonalite": "F mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/house-stab-07.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/house/cible-synthes-house-stab-07.wav",
+   "duree_s": 7.742,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/house-stab-08",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "house",
+   "tempo_bpm": 124,
+   "tonalite": "F mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/house-stab-08.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/house/cible-synthes-house-stab-08.wav",
+   "duree_s": 7.742,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/lo-fi-nappe-01",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "lo-fi",
+   "tempo_bpm": 82,
+   "tonalite": "D majeur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/lo-fi-nappe-01.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/lo-fi/cible-synthes-lo-fi-nappe-01.wav",
+   "duree_s": 11.707,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/lo-fi-nappe-02",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "lo-fi",
+   "tempo_bpm": 82,
+   "tonalite": "D majeur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/lo-fi-nappe-02.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/lo-fi/cible-synthes-lo-fi-nappe-02.wav",
+   "duree_s": 11.707,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/lo-fi-nappe-03",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "lo-fi",
+   "tempo_bpm": 82,
+   "tonalite": "D majeur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/lo-fi-nappe-03.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/lo-fi/cible-synthes-lo-fi-nappe-03.wav",
+   "duree_s": 11.707,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/lo-fi-nappe-04",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "lo-fi",
+   "tempo_bpm": 82,
+   "tonalite": "D majeur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/lo-fi-nappe-04.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/lo-fi/cible-synthes-lo-fi-nappe-04.wav",
+   "duree_s": 11.707,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/lo-fi-nappe-05",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "lo-fi",
+   "tempo_bpm": 82,
+   "tonalite": "D majeur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/lo-fi-nappe-05.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/lo-fi/cible-synthes-lo-fi-nappe-05.wav",
+   "duree_s": 11.707,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/lo-fi-nappe-06",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "lo-fi",
+   "tempo_bpm": 82,
+   "tonalite": "D majeur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/lo-fi-nappe-06.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/lo-fi/cible-synthes-lo-fi-nappe-06.wav",
+   "duree_s": 11.707,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/lo-fi-nappe-07",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "lo-fi",
+   "tempo_bpm": 82,
+   "tonalite": "D majeur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/lo-fi-nappe-07.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/lo-fi/cible-synthes-lo-fi-nappe-07.wav",
+   "duree_s": 11.707,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/lo-fi-nappe-08",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "lo-fi",
+   "tempo_bpm": 82,
+   "tonalite": "D majeur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/lo-fi-nappe-08.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/lo-fi/cible-synthes-lo-fi-nappe-08.wav",
+   "duree_s": 11.707,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/lo-fi-stab-01",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "lo-fi",
+   "tempo_bpm": 82,
+   "tonalite": "D majeur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/lo-fi-stab-01.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/lo-fi/cible-synthes-lo-fi-stab-01.wav",
+   "duree_s": 11.707,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/lo-fi-stab-03",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "lo-fi",
+   "tempo_bpm": 82,
+   "tonalite": "D majeur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/lo-fi-stab-03.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/lo-fi/cible-synthes-lo-fi-stab-03.wav",
+   "duree_s": 11.707,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/lo-fi-stab-04",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "lo-fi",
+   "tempo_bpm": 82,
+   "tonalite": "D majeur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/lo-fi-stab-04.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/lo-fi/cible-synthes-lo-fi-stab-04.wav",
+   "duree_s": 11.707,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/lo-fi-stab-06",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "lo-fi",
+   "tempo_bpm": 82,
+   "tonalite": "D majeur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/lo-fi-stab-06.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/lo-fi/cible-synthes-lo-fi-stab-06.wav",
+   "duree_s": 11.707,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/lo-fi-stab-07",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "lo-fi",
+   "tempo_bpm": 82,
+   "tonalite": "D majeur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/lo-fi-stab-07.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/lo-fi/cible-synthes-lo-fi-stab-07.wav",
+   "duree_s": 11.707,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/pop-nappe-01",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "pop",
+   "tempo_bpm": 110,
+   "tonalite": "C majeur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/pop-nappe-01.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/pop/cible-synthes-pop-nappe-01.wav",
+   "duree_s": 8.727,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/pop-nappe-02",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "pop",
+   "tempo_bpm": 110,
+   "tonalite": "C majeur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/pop-nappe-02.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/pop/cible-synthes-pop-nappe-02.wav",
+   "duree_s": 8.727,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/pop-nappe-03",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "pop",
+   "tempo_bpm": 110,
+   "tonalite": "C majeur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/pop-nappe-03.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/pop/cible-synthes-pop-nappe-03.wav",
+   "duree_s": 8.727,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/pop-nappe-04",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "pop",
+   "tempo_bpm": 110,
+   "tonalite": "C majeur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/pop-nappe-04.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/pop/cible-synthes-pop-nappe-04.wav",
+   "duree_s": 8.727,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/pop-nappe-05",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "pop",
+   "tempo_bpm": 110,
+   "tonalite": "C majeur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/pop-nappe-05.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/pop/cible-synthes-pop-nappe-05.wav",
+   "duree_s": 8.727,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/pop-nappe-07",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "pop",
+   "tempo_bpm": 110,
+   "tonalite": "C majeur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/pop-nappe-07.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/pop/cible-synthes-pop-nappe-07.wav",
+   "duree_s": 8.727,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/pop-stab-01",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "pop",
+   "tempo_bpm": 110,
+   "tonalite": "C majeur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/pop-stab-01.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/pop/cible-synthes-pop-stab-01.wav",
+   "duree_s": 8.727,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/pop-stab-02",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "pop",
+   "tempo_bpm": 110,
+   "tonalite": "C majeur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/pop-stab-02.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/pop/cible-synthes-pop-stab-02.wav",
+   "duree_s": 8.727,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/pop-stab-03",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "pop",
+   "tempo_bpm": 110,
+   "tonalite": "C majeur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/pop-stab-03.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/pop/cible-synthes-pop-stab-03.wav",
+   "duree_s": 8.727,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/pop-stab-04",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "pop",
+   "tempo_bpm": 110,
+   "tonalite": "C majeur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/pop-stab-04.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/pop/cible-synthes-pop-stab-04.wav",
+   "duree_s": 8.727,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/pop-stab-05",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "pop",
+   "tempo_bpm": 110,
+   "tonalite": "C majeur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/pop-stab-05.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/pop/cible-synthes-pop-stab-05.wav",
+   "duree_s": 8.727,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/pop-stab-06",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "pop",
+   "tempo_bpm": 110,
+   "tonalite": "C majeur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/pop-stab-06.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/pop/cible-synthes-pop-stab-06.wav",
+   "duree_s": 8.727,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/pop-stab-07",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "pop",
+   "tempo_bpm": 110,
+   "tonalite": "C majeur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/pop-stab-07.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/pop/cible-synthes-pop-stab-07.wav",
+   "duree_s": 8.727,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/pop-stab-08",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "pop",
+   "tempo_bpm": 110,
+   "tonalite": "C majeur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/pop-stab-08.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/pop/cible-synthes-pop-stab-08.wav",
+   "duree_s": 8.727,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/reggaeton-afro-stab-01",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "reggaeton-afro",
+   "tempo_bpm": 100,
+   "tonalite": "G mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/reggaeton-afro-stab-01.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/reggaeton-afro/cible-synthes-reggaeton-afro-stab-01.wav",
+   "duree_s": 9.6,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/reggaeton-afro-stab-02",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "reggaeton-afro",
+   "tempo_bpm": 100,
+   "tonalite": "G mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/reggaeton-afro-stab-02.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/reggaeton-afro/cible-synthes-reggaeton-afro-stab-02.wav",
+   "duree_s": 9.6,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/reggaeton-afro-stab-03",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "reggaeton-afro",
+   "tempo_bpm": 100,
+   "tonalite": "G mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/reggaeton-afro-stab-03.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/reggaeton-afro/cible-synthes-reggaeton-afro-stab-03.wav",
+   "duree_s": 9.6,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/reggaeton-afro-stab-05",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "reggaeton-afro",
+   "tempo_bpm": 100,
+   "tonalite": "G mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/reggaeton-afro-stab-05.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/reggaeton-afro/cible-synthes-reggaeton-afro-stab-05.wav",
+   "duree_s": 9.6,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/reggaeton-afro-stab-06",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "reggaeton-afro",
+   "tempo_bpm": 100,
+   "tonalite": "G mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/reggaeton-afro-stab-06.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/reggaeton-afro/cible-synthes-reggaeton-afro-stab-06.wav",
+   "duree_s": 9.6,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/reggaeton-afro-stab-07",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "reggaeton-afro",
+   "tempo_bpm": 100,
+   "tonalite": "G mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/reggaeton-afro-stab-07.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/reggaeton-afro/cible-synthes-reggaeton-afro-stab-07.wav",
+   "duree_s": 9.6,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/reggaeton-afro-stab-08",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "reggaeton-afro",
+   "tempo_bpm": 100,
+   "tonalite": "G mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/reggaeton-afro-stab-08.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/reggaeton-afro/cible-synthes-reggaeton-afro-stab-08.wav",
+   "duree_s": 9.6,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/rnb-nappe-01",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "rnb",
+   "tempo_bpm": 76,
+   "tonalite": "A# majeur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/rnb-nappe-01.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/rnb/cible-synthes-rnb-nappe-01.wav",
+   "duree_s": 12.632,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/rnb-nappe-02",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "rnb",
+   "tempo_bpm": 76,
+   "tonalite": "A# majeur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/rnb-nappe-02.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/rnb/cible-synthes-rnb-nappe-02.wav",
+   "duree_s": 12.632,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/rnb-nappe-03",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "rnb",
+   "tempo_bpm": 76,
+   "tonalite": "A# majeur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/rnb-nappe-03.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/rnb/cible-synthes-rnb-nappe-03.wav",
+   "duree_s": 12.632,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/rnb-nappe-04",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "rnb",
+   "tempo_bpm": 76,
+   "tonalite": "A# majeur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/rnb-nappe-04.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/rnb/cible-synthes-rnb-nappe-04.wav",
+   "duree_s": 12.632,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/rnb-nappe-07",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "rnb",
+   "tempo_bpm": 76,
+   "tonalite": "A# majeur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/rnb-nappe-07.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/rnb/cible-synthes-rnb-nappe-07.wav",
+   "duree_s": 12.632,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/rnb-nappe-08",
+   "famille": "synthes",
+   "type": "nappe",
+   "style": "rnb",
+   "tempo_bpm": 76,
+   "tonalite": "A# majeur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/rnb-nappe-08.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/rnb/cible-synthes-rnb-nappe-08.wav",
+   "duree_s": 12.632,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/rnb-stab-02",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "rnb",
+   "tempo_bpm": 76,
+   "tonalite": "A# majeur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/rnb-stab-02.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/rnb/cible-synthes-rnb-stab-02.wav",
+   "duree_s": 12.632,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/rnb-stab-04",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "rnb",
+   "tempo_bpm": 76,
+   "tonalite": "A# majeur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/rnb-stab-04.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/rnb/cible-synthes-rnb-stab-04.wav",
+   "duree_s": 12.632,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/rnb-stab-05",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "rnb",
+   "tempo_bpm": 76,
+   "tonalite": "A# majeur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/rnb-stab-05.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "Génial",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/rnb/cible-synthes-rnb-stab-05.wav",
+   "duree_s": 12.632,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/rnb-stab-08",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "rnb",
+   "tempo_bpm": 76,
+   "tonalite": "A# majeur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/rnb-stab-08.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/rnb/cible-synthes-rnb-stab-08.wav",
+   "duree_s": 12.632,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/synthwave-stab-01",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "synthwave",
+   "tempo_bpm": 100,
+   "tonalite": "A mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/synthwave-stab-01.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/synthwave/cible-synthes-synthwave-stab-01.wav",
+   "duree_s": 9.6,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/synthwave-stab-03",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "synthwave",
+   "tempo_bpm": 100,
+   "tonalite": "A mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/synthwave-stab-03.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/synthwave/cible-synthes-synthwave-stab-03.wav",
+   "duree_s": 9.6,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/synthwave-stab-04",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "synthwave",
+   "tempo_bpm": 100,
+   "tonalite": "A mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/synthwave-stab-04.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/synthwave/cible-synthes-synthwave-stab-04.wav",
+   "duree_s": 9.6,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/synthwave-stab-05",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "synthwave",
+   "tempo_bpm": 100,
+   "tonalite": "A mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/synthwave-stab-05.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/synthwave/cible-synthes-synthwave-stab-05.wav",
+   "duree_s": 9.6,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/synthwave-stab-06",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "synthwave",
+   "tempo_bpm": 100,
+   "tonalite": "A mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/synthwave-stab-06.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/synthwave/cible-synthes-synthwave-stab-06.wav",
+   "duree_s": 9.6,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/synthwave-stab-07",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "synthwave",
+   "tempo_bpm": 100,
+   "tonalite": "A mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/synthwave-stab-07.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/synthwave/cible-synthes-synthwave-stab-07.wav",
+   "duree_s": 9.6,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/synthwave-stab-08",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "synthwave",
+   "tempo_bpm": 100,
+   "tonalite": "A mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/synthwave-stab-08.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/synthwave/cible-synthes-synthwave-stab-08.wav",
+   "duree_s": 9.6,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/techno-pluck-01",
+   "famille": "synthes",
+   "type": "pluck",
+   "style": "techno",
+   "tempo_bpm": 128,
+   "tonalite": "G mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/techno-pluck-01.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/techno/cible-synthes-techno-pluck-01.wav",
+   "duree_s": 7.5,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/techno-pluck-02",
+   "famille": "synthes",
+   "type": "pluck",
+   "style": "techno",
+   "tempo_bpm": 128,
+   "tonalite": "G mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/techno-pluck-02.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/techno/cible-synthes-techno-pluck-02.wav",
+   "duree_s": 7.5,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/techno-pluck-03",
+   "famille": "synthes",
+   "type": "pluck",
+   "style": "techno",
+   "tempo_bpm": 128,
+   "tonalite": "G mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/techno-pluck-03.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/techno/cible-synthes-techno-pluck-03.wav",
+   "duree_s": 7.5,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/techno-pluck-04",
+   "famille": "synthes",
+   "type": "pluck",
+   "style": "techno",
+   "tempo_bpm": 128,
+   "tonalite": "G mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/techno-pluck-04.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/techno/cible-synthes-techno-pluck-04.wav",
+   "duree_s": 7.5,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/techno-pluck-05",
+   "famille": "synthes",
+   "type": "pluck",
+   "style": "techno",
+   "tempo_bpm": 128,
+   "tonalite": "G mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/techno-pluck-05.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/techno/cible-synthes-techno-pluck-05.wav",
+   "duree_s": 7.5,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/techno-stab-01",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "techno",
+   "tempo_bpm": 128,
+   "tonalite": "G mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/techno-stab-01.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/techno/cible-synthes-techno-stab-01.wav",
+   "duree_s": 7.5,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/techno-stab-02",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "techno",
+   "tempo_bpm": 128,
+   "tonalite": "G mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/techno-stab-02.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/techno/cible-synthes-techno-stab-02.wav",
+   "duree_s": 7.5,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/techno-stab-03",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "techno",
+   "tempo_bpm": 128,
+   "tonalite": "G mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/techno-stab-03.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/techno/cible-synthes-techno-stab-03.wav",
+   "duree_s": 7.5,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/techno-stab-04",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "techno",
+   "tempo_bpm": 128,
+   "tonalite": "G mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/techno-stab-04.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/techno/cible-synthes-techno-stab-04.wav",
+   "duree_s": 7.5,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/techno-stab-06",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "techno",
+   "tempo_bpm": 128,
+   "tonalite": "G mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/techno-stab-06.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/techno/cible-synthes-techno-stab-06.wav",
+   "duree_s": 7.5,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/techno-stab-07",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "techno",
+   "tempo_bpm": 128,
+   "tonalite": "G mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/techno-stab-07.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/techno/cible-synthes-techno-stab-07.wav",
+   "duree_s": 7.5,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/techno-stab-08",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "techno",
+   "tempo_bpm": 128,
+   "tonalite": "G mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/techno-stab-08.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/techno/cible-synthes-techno-stab-08.wav",
+   "duree_s": 7.5,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/trap-stab-02",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "trap",
+   "tempo_bpm": 140,
+   "tonalite": "A mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/trap-stab-02.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/trap/cible-synthes-trap-stab-02.wav",
+   "duree_s": 6.857,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/trap-stab-03",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "trap",
+   "tempo_bpm": 140,
+   "tonalite": "A mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/trap-stab-03.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/trap/cible-synthes-trap-stab-03.wav",
+   "duree_s": 6.857,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/trap-stab-07",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "trap",
+   "tempo_bpm": 140,
+   "tonalite": "A mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/trap-stab-07.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "Génial",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/trap/cible-synthes-trap-stab-07.wav",
+   "duree_s": 6.857,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "cible-synthes/trap-stab-08",
+   "famille": "synthes",
+   "type": "stab",
+   "style": "trap",
+   "tempo_bpm": 140,
+   "tonalite": "A mineur",
+   "origine": {
+    "branche": "eq/son-cible-c",
+    "commit": "8def77b2",
+    "chemin": "docs/sons/cible/c/mp3/trap-stab-08.mp3",
+    "note": "MP3 seul : WAV de rendu non conservé, réglages pycma perdus, décodé depuis le MP3 écouté par Benjamin"
+   },
+   "licence": "GPL-3.0-or-later (Surge XT, presets inclus)",
+   "choix_benjamin": {
+    "verdict": "garder",
+    "note": "Génial",
+    "page": "Synthés 1"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/trap/cible-synthes-trap-stab-08.wav",
+   "duree_s": 6.857,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "libre/freesound-794524",
+   "famille": "synthes",
+   "type": "orchestra hit",
+   "style": "tous",
+   "tempo_bpm": null,
+   "tonalite": null,
+   "origine": {
+    "branche": "eq/synthes-libres",
+    "commit": "cd9e69c6",
+    "chemin": "docs/sons/libres/mp3/freesound-794524.mp3",
+    "source": "https://freesound.org/s/794524/",
+    "note": "MP3 seul (fichier libre téléchargé en MP3)"
+   },
+   "licence": "CC0-1.0",
+   "choix_benjamin": {
+    "verdict": "ajout libre CC0 (fiche du chef)",
+    "note": "classé devant nos stabs ; type manquant",
+    "page": "libres-synthes.md"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/tous/libre-freesound-794524.wav",
+   "duree_s": 0.581,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "libre/wyzowl-faller-4s-strong",
+   "famille": "synthes",
+   "type": "effet de synthé (descente)",
+   "style": "tous",
+   "tempo_bpm": null,
+   "tonalite": null,
+   "origine": {
+    "branche": "eq/synthes-libres",
+    "commit": "cd9e69c6",
+    "chemin": "docs/sons/libres/mp3/wyzowl-faller-4s-strong.mp3",
+    "source": "wyzowl (CC0)",
+    "note": "MP3 seul (fichier libre téléchargé en MP3)"
+   },
+   "licence": "CC0-1.0",
+   "choix_benjamin": {
+    "verdict": "ajout libre CC0 (fiche du chef)",
+    "note": "classé devant en lo-fi et rnb",
+    "page": "libres-synthes.md"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/tous/libre-wyzowl-faller-4s-strong.wav",
+   "duree_s": 3.87,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "libre/freesound-484756",
+   "famille": "synthes",
+   "type": "arpège",
+   "style": "tous",
+   "tempo_bpm": null,
+   "tonalite": null,
+   "origine": {
+    "branche": "eq/synthes-libres",
+    "commit": "cd9e69c6",
+    "chemin": "docs/sons/libres/mp3/freesound-484756.mp3",
+    "source": "https://freesound.org/s/484756/",
+    "note": "MP3 seul (fichier libre téléchargé en MP3)"
+   },
+   "licence": "CC0-1.0",
+   "choix_benjamin": {
+    "verdict": "ajout libre CC0 (fiche du chef)",
+    "note": "classé devant en rnb",
+    "page": "libres-synthes.md"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/tous/libre-freesound-484756.wav",
+   "duree_s": 1.714,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  },
+  {
+   "id": "libre/freesound-806082",
+   "famille": "synthes",
+   "type": "cloche FM",
+   "style": "tous",
+   "tempo_bpm": null,
+   "tonalite": null,
+   "origine": {
+    "branche": "eq/synthes-libres",
+    "commit": "cd9e69c6",
+    "chemin": "docs/sons/libres/mp3/freesound-806082.mp3",
+    "source": "https://freesound.org/s/806082/",
+    "note": "MP3 seul (fichier libre téléchargé en MP3)"
+   },
+   "licence": "CC0-1.0",
+   "choix_benjamin": {
+    "verdict": "ajout libre CC0 (fiche du chef)",
+    "note": "type manquant",
+    "page": "libres-synthes.md"
+   },
+   "fichier": "app/src/main/assets/sons/synthes/tous/libre-freesound-806082.wav",
+   "duree_s": 2.397,
+   "crete_dbfs": -1.01,
+   "debut_coupe_ms": 0.0
+  }
+ ],
+ "choisis_sans_audio": [
+  {
+   "id": "synthes/dnb-accords-02",
+   "verdict": "garder",
+   "raison": "audio introuvable : page « Nouveaux sons » supprimée, aucun fichier sur les branches, réglages non conservés"
+  },
+  {
+   "id": "synthes/dnb-accords-03",
+   "verdict": "garder",
+   "raison": "audio introuvable : page « Nouveaux sons » supprimée, aucun fichier sur les branches, réglages non conservés"
+  },
+  {
+   "id": "synthes/dnb-pad-01",
+   "verdict": "garder",
+   "raison": "audio introuvable : page « Nouveaux sons » supprimée, aucun fichier sur les branches, réglages non conservés"
+  },
+  {
+   "id": "synthes/dnb-pluck-02",
+   "verdict": "garder",
+   "raison": "audio introuvable : page « Nouveaux sons » supprimée, aucun fichier sur les branches, réglages non conservés"
+  },
+  {
+   "id": "synthes/dnb-pluck-03",
+   "verdict": "garder",
+   "raison": "audio introuvable : page « Nouveaux sons » supprimée, aucun fichier sur les branches, réglages non conservés"
+  },
+  {
+   "id": "synthes/dnb-stab-03",
+   "verdict": "garder",
+   "raison": "audio introuvable : page « Nouveaux sons » supprimée, aucun fichier sur les branches, réglages non conservés"
+  },
+  {
+   "id": "synthes/edm-accords-02",
+   "verdict": "garder",
+   "raison": "audio introuvable : page « Nouveaux sons » supprimée, aucun fichier sur les branches, réglages non conservés"
+  },
+  {
+   "id": "synthes/edm-arp-03",
+   "verdict": "garder",
+   "raison": "audio introuvable : page « Nouveaux sons » supprimée, aucun fichier sur les branches, réglages non conservés"
+  },
+  {
+   "id": "synthes/edm-lead-01",
+   "verdict": "garder",
+   "raison": "audio introuvable : page « Nouveaux sons » supprimée, aucun fichier sur les branches, réglages non conservés"
+  },
+  {
+   "id": "synthes/edm-lead-02",
+   "verdict": "garder",
+   "raison": "audio introuvable : page « Nouveaux sons » supprimée, aucun fichier sur les branches, réglages non conservés"
+  },
+  {
+   "id": "synthes/edm-pad-01",
+   "verdict": "garder",
+   "raison": "audio introuvable : page « Nouveaux sons » supprimée, aucun fichier sur les branches, réglages non conservés"
+  },
+  {
+   "id": "synthes/edm-pluck-01",
+   "verdict": "garder",
+   "raison": "audio introuvable : page « Nouveaux sons » supprimée, aucun fichier sur les branches, réglages non conservés"
+  },
+  {
+   "id": "synthes/edm-pluck-03",
+   "verdict": "garder",
+   "raison": "audio introuvable : page « Nouveaux sons » supprimée, aucun fichier sur les branches, réglages non conservés"
+  },
+  {
+   "id": "synthes/edm-stab-01",
+   "verdict": "garder",
+   "raison": "audio introuvable : page « Nouveaux sons » supprimée, aucun fichier sur les branches, réglages non conservés"
+  },
+  {
+   "id": "synthes/edm-stab-03",
+   "verdict": "garder",
+   "raison": "audio introuvable : page « Nouveaux sons » supprimée, aucun fichier sur les branches, réglages non conservés"
+  },
+  {
+   "id": "synthes/techno-accords-01",
+   "verdict": "garder",
+   "raison": "audio introuvable : page « Nouveaux sons » supprimée, aucun fichier sur les branches, réglages non conservés"
+  },
+  {
+   "id": "synthes/techno-accords-03",
+   "verdict": "garder",
+   "raison": "audio introuvable : page « Nouveaux sons » supprimée, aucun fichier sur les branches, réglages non conservés"
+  },
+  {
+   "id": "synthes/techno-arp-01",
+   "verdict": "garder",
+   "raison": "audio introuvable : page « Nouveaux sons » supprimée, aucun fichier sur les branches, réglages non conservés"
+  },
+  {
+   "id": "synthes/techno-arp-02",
+   "verdict": "garder",
+   "raison": "audio introuvable : page « Nouveaux sons » supprimée, aucun fichier sur les branches, réglages non conservés"
+  },
+  {
+   "id": "synthes/techno-lead-01",
+   "verdict": "garder",
+   "raison": "audio introuvable : page « Nouveaux sons » supprimée, aucun fichier sur les branches, réglages non conservés"
+  },
+  {
+   "id": "synthes/techno-pluck-03",
+   "verdict": "garder",
+   "raison": "audio introuvable : page « Nouveaux sons » supprimée, aucun fichier sur les branches, réglages non conservés"
+  },
+  {
+   "id": "synthes/techno-stab-01",
+   "verdict": "garder",
+   "raison": "audio introuvable : page « Nouveaux sons » supprimée, aucun fichier sur les branches, réglages non conservés"
+  },
+  {
+   "id": "synthes/dnb-arp-03",
+   "verdict": "bof (aucun garder pour ce cas)",
+   "raison": "audio introuvable : page « Nouveaux sons » supprimée, aucun fichier sur les branches, réglages non conservés"
+  }
+ ],
+ "exclus": [
+  {
+   "id": "synthes/techno-pad-01",
+   "raison": "bof avec la note « Craquement » de Benjamin : écarté, la case Techno × nappe reste vide"
+  },
+  {
+   "id": "cible-synthes/techno-accords-01..04, boom-bap-pluck-08, pop-nappe-06, reggaeton-afro-stab-04, synthwave-stab-02, techno-pluck-07",
+   "raison": "bof alors qu'un garder existe pour le même style × type"
+  },
+  {
+   "id": "synthes/dnb-pad-02, edm-accords-01, techno-lead-02",
+   "raison": "bof alors qu'un garder existe pour le même style × type"
+  }
+ ],
+ "remarques": [
+  "Page Synthés 2 : aucun choix relevé, rien n'entre.",
+  "Effets EDM (montée, impact, balayage) de la page Claviers : famille Claviers, pas ici.",
+  "Hoover : aucun libre CC0 trouvé, type vide.",
+  "Libres non repris : stab « Shock » 578380 (pas devant), vocal chop (voix), reese (basses)."
+ ]
+}

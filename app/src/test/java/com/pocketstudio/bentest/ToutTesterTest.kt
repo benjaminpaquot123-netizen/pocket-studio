@@ -268,4 +268,32 @@ class ToutTesterTest {
         val none = Ecoute.bilan(reads(5) { steady(it).copy(lufs = Float.NaN) }, 3).text()
         assertTrue(none, !none.contains("pire bloc vrai") && !none.contains("LUFS"))
     }
+
+    @Test
+    fun `rouge - the new song's guide is awaited once the assistant has left, not the old song's behind it`() {
+        // Report 0.22.1 (reggaeton): the song before's « ready » card stood behind the assistant still open, the run
+        // took it for the new one and touched « Écouter le drop » under the assistant.
+        var polls = 0
+        val clicks = ArrayList<String>()
+        val driver = object : JourneyDriver {
+            fun tagsNow() = buildSet {
+                add("guide_card_start.ready"); add("guide_option_drop")
+                if ("wizard_create_now" !in clicks || polls < 20) { add("wizard"); add("wizard_create_now") }
+            }
+            override fun count(tag: String, merged: Boolean): Int { if ("wizard_create_now" in clicks) polls++; return if (tag in tagsNow()) 1 else 0 }
+            override fun bounds(tag: String) = Rect(0f, 0f, 10f, 10f)
+            override fun scrollTo(tag: String) = Unit
+            override fun click(tag: String) { if ("wizard" in tagsNow() && tag == "guide_option_drop") clicks += "UNDER:$tag" else clicks += tag }
+            override fun idle(ms: Long) = Unit
+            override fun tags(pattern: Regex) = tagsNow().filter { pattern.matches(it) }
+        }
+        val t = ToutTester(Journey(driver), Still, object : Appli {
+            override fun ouvrirStudio() = Unit
+            override fun export() = Appli.ExportVu(false, emptyList(), null)
+            override fun capture(file: File) = false
+            override fun demander(question: String, maxMs: Long): Boolean? = null
+        }, Carnet(File(tmp.root, "w.tsv")), tmp.root)
+        t.creerMaintenant()
+        assertTrue("the assistant is still open: $clicks", !Journey(driver).exists("wizard"))
+    }
 }

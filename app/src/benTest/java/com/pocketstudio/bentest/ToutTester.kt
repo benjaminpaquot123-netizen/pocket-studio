@@ -88,8 +88,7 @@ class ToutTester(
     /** The assistant's song of [style] made, played [ecouteMs] and heard: its light from the dropouts, the worst block, the alerts. */
     fun style(step: String, style: String): String {
         e.versCreer(style)
-        j.createNow()
-        j.await("guide_card_start.ready", 300_000)
+        creerMaintenant()
         val heat = chaleur(step)
         val by = e.lancerLecture()
         val b = ecouter(step, ecouteMs)
@@ -101,6 +100,12 @@ class ToutTester(
         check(b.playing * 2 >= b.reads) { "la lecture s'est arrêtée toute seule : ${b.text()}" }
         check(b.secondes.any { it.peakDb > Ecoute.SILENCE_DB }) { "silence : ${b.text()}" }
         return "lecture par $by : ${b.text()}" + (if (heat.isNotEmpty()) " ; $heat" else "")
+    }
+
+    /** « Créer maintenant », then the new song's Guide ready: TODO */
+    internal fun creerMaintenant() {
+        j.createNow()
+        j.await("guide_card_start.ready", 300_000)
     }
 
     /** [ms] of what plays, read 4 times a second ([Ecoute.Lu] each in the logbook), then the level of each second. */

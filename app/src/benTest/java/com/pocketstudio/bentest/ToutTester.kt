@@ -145,7 +145,7 @@ class ToutTester(
     fun export(format: String, step: String = "export_$format"): String {
         val started = System.currentTimeMillis()
         e.auStudioPro()
-        if (format == "video") return video(started)
+        if (format == "video") return video(started, step)
         j.tap("tab_Mix")
         j.await("mixer")
         j.tap("export_what_Loop")
@@ -180,7 +180,7 @@ class ToutTester(
     }
 
     /** Partager › « Vidéo pour les réseaux » › Créer: the MP4 read back (9:16 standing), then the share menu it opens left. */
-    private fun video(started: Long): String {
+    private fun video(started: Long, step: String = "export_video"): String {
         if (!j.exists("top_share")) j.tap("tab_Structure")
         j.tap("top_share")
         j.await("share_video", 30_000)
@@ -207,11 +207,16 @@ class ToutTester(
         j.awaitAny(*EssaiEclair.STUDIO, "video_sheet", timeoutMs = 30_000)
         if (j.exists("video_close")) runCatching { j.tap("video_close") }
         if (j.exists("share_close")) runCatching { j.tap("share_close") }
-        return relu("export_video", "Vidéo 9:16", v.file!!, took, v.seconds?.toDouble(), PREVU.getValue("video"), video = true)
+        return relu(step, "Vidéo 9:16", v.file!!, took, v.seconds?.toDouble(), PREVU.getValue("video"), video = true)
     }
+
+    /** The last file an export read back, and what it read (null: unreadable); the « partie 1 » compares three of them. */
+    var dernier: Pair<File, Relecture.Relu?>? = null
+        private set
 
     private fun relu(step: String, label: String, file: File, took: Double, attendu: Double?, prevuParSeconde: Double, video: Boolean = false): String {
         val r = appli.relire(file)
+        dernier = file to r
         if (r == null) {
             feu(step, Feu.ROUGE to "fichier illisible")
             error("$label : fichier de ${file.length() / 1024} Ko illisible")
@@ -229,12 +234,12 @@ class ToutTester(
     }
 
     /** Three round trips (the speaker heard by the microphone), their median for the light. */
-    fun latence(): String {
+    fun latence(step: String = "latence"): String {
         // Through the speaker and the microphone: with the sound cut, a « measure » is the room's noise (the Xiaomi's 501.71 ms).
-        appli.volume()?.takeIf { it.coupe() }?.let { return nonMesure("latence", "$SON_COUPE (${it.text()})") }
+        appli.volume()?.takeIf { it.coupe() }?.let { return nonMesure(step, "$SON_COUPE (${it.text()})") }
         // Tour 9, C5: without RECORD_AUDIO the engine answers MicUnavailable; that is the phone's setting, not a fault.
         if (appli.microAutorise() == false) {
-            return nonMesure("latence", "micro non autorisé : touche « Autoriser le micro » sur l'écran de BenStudio Test pour mesurer la latence")
+            return nonMesure(step, "micro non autorisé : touche « Autoriser le micro » sur l'écran de BenStudio Test pour mesurer la latence")
         }
         e.auStudioPro()
         val values = ArrayList<Double>()
@@ -242,28 +247,28 @@ class ToutTester(
         repeat(3) {
             val ms = appli.latence()
             if (ms != null) values += ms else fails += appli.latenceEchec()
-            carnet.add(Carnet.MESURE, "latence", "ms=${ms?.let(::fmt) ?: ""}")
+            carnet.add(Carnet.MESURE, step, "ms=${ms?.let(::fmt) ?: ""}")
             j.idle(500)
         }
         if (values.isEmpty() && fails.all { "MicUnavailable" in it }) {
-            return nonMesure("latence", "micro occupé ou indisponible : le moteur n'a pas pu l'ouvrir (${fails.distinct().joinToString(" ; ")})")
+            return nonMesure(step, "micro occupé ou indisponible : le moteur n'a pas pu l'ouvrir (${fails.distinct().joinToString(" ; ")})")
         }
         if (values.isEmpty()) {
-            feu("latence", Feu.ROUGE to "aucune mesure")
+            feu(step, Feu.ROUGE to "aucune mesure")
             error("aucune mesure : ${fails.distinct().joinToString(" ; ")}")
         }
         if (fails.size * 2 > values.size + fails.size) {
             return nonMesure(
-                "latence",
+                step,
                 "${fails.size} mesures ratées sur ${values.size + fails.size}, ce n'est pas une mesure (lu : ${values.joinToString(", ") { fmt(it) }} ms ; ${fails.distinct().joinToString(" ; ")})",
             )
         }
         val median = values.sorted()[values.size / 2]
         // Report 0.22.1: which microphone mode and speaker buffer took the time, so a slow phone is told from a slow path.
         val mode = appli.latenceMode()
-        if (mode.isNotEmpty()) carnet.add(Carnet.NOTE, "latence", "mode;$mode")
-        feu("latence", Feux.latence(median).let { it to if (it == Feu.VERT) "" else "${fmt(median)} ms" })
-        seuils("latence", listOfNotNull(Feux.depasseLatence(median)))
+        if (mode.isNotEmpty()) carnet.add(Carnet.NOTE, step, "mode;$mode")
+        feu(step, Feux.latence(median).let { it to if (it == Feu.VERT) "" else "${fmt(median)} ms" })
+        seuils(step, listOfNotNull(Feux.depasseLatence(median)))
         return "${fmt(median)} ms (mesures : ${values.joinToString(", ") { fmt(it) }}" + (if (fails.isEmpty()) ")" else ", ${fails.size} ratée(s))") +
             (if (mode.isEmpty()) "" else " ; $mode")
     }
@@ -341,7 +346,7 @@ class ToutTester(
     }
 
     /** Each screen of [EssaiEclair.SCREENS] 5 s with the song playing: its frames, the slow ones; then the app's memory. */
-    fun images(): String {
+    fun images(step: String = "images"): String {
         e.auStudioPro()
         e.lancerLecture()
         val parts = ArrayList<String>()
@@ -368,14 +373,14 @@ class ToutTester(
             feux += f
             if (f != Feu.VERT) why += "$name ${pctD(part)}"
             parts += "$name ${pctD(part)} ($n images)"
-            carnet.add(Carnet.MESURE, "images", "ecran=$name;images=$n;lentes=$slow")
+            carnet.add(Carnet.MESURE, step, "ecran=$name;images=$n;lentes=$slow")
         }
         j.tap("projects_back")
         j.tap("launch_continue")
         e.arreter()
         val mem = appli.memoireMo()
-        carnet.add(Carnet.MESURE, "images", "memoire_mo=${mem ?: ""}")
-        feu("images", Feu.pire(feux) to why.joinToString(", "))
+        carnet.add(Carnet.MESURE, step, "memoire_mo=${mem ?: ""}")
+        feu(step, Feu.pire(feux) to why.joinToString(", "))
         return "images lentes : ${parts.joinToString(", ")} ; mémoire ${mem?.let { "$it Mo" } ?: "inconnue"}"
     }
 

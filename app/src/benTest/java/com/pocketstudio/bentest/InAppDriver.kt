@@ -96,6 +96,22 @@ class InAppDriver(
     }.also { if (it) main.pause(FRAME_MS * 4) }
 
     /** Every vertical list of the top window back at its top (its own accessibility action, as TalkBack's scroll). */
+    /** The text of the node tagged [tag] (its words, else its description); null: no such node. */
+    fun texte(tag: String): String? = main.run {
+        tagged(tag, true).lastOrNull()?.node?.config?.let { c ->
+            c.getOrNull(SemanticsProperties.Text)?.joinToString(" ") { it.text } ?: c.getOrNull(SemanticsProperties.ContentDescription)?.joinToString(" ")
+        }
+    }
+
+    /** The font size (sp) the node tagged [tag] draws its text with; null: no such node or no text laid out. */
+    fun taillePolice(tag: String): Float? = main.run {
+        val f = tagged(tag, false).lastOrNull() ?: tagged(tag, true).lastOrNull() ?: return@run null
+        val get = f.node.config.getOrNull(SemanticsActions.GetTextLayoutResult)?.action ?: return@run null
+        val out = ArrayList<androidx.compose.ui.text.TextLayoutResult>()
+        if (get(out) != true) return@run null
+        out.firstOrNull()?.layoutInput?.style?.fontSize?.value
+    }
+
     fun enHaut() {
         main.run {
             val top = roots().lastOrNull() ?: return@run

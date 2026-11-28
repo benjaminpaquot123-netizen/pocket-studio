@@ -82,6 +82,8 @@ class BenTestActivity : ComponentActivity() {
                         startScenarios = { Robot.start(application, Robot.SCENARIOS, paquet = Scenarios.RAPIDE) },
                         startScenariosComplets = { Robot.start(application, Robot.SCENARIOS, paquet = Scenarios.COMPLET) },
                         startRates = { Robot.start(application, Robot.SCENARIOS, paquet = Scenarios.RATES) },
+                        startPartie1 = { Robot.start(application, Robot.SCENARIOS, paquet = Scenarios.PARTIE_1) },
+                        startPartie2 = { Robot.start(application, Robot.SCENARIOS, paquet = Scenarios.PARTIE_2) },
                         startRetest = { ids -> Robot.start(application, Robot.TOUT, ids) },
                         startOreille = { Robot.start(application, Robot.OREILLE) },
                         startGuides = { Robot.start(application, Robot.GUIDES) },
@@ -138,6 +140,10 @@ class BenTestActions(
     val startScenariosComplets: () -> Unit = {},
     /** « Refaire les ratés »: only the scenarios failed or not measured last time. */
     val startRates: () -> Unit = {},
+    /** « Partie 1 »: every bug fixed since 0.22.1, replayed. */
+    val startPartie1: () -> Unit = {},
+    /** « Partie 2 »: zones the earlier packs did not cover, one at least per level. */
+    val startPartie2: () -> Unit = {},
     /** « Retester les corrections »: the chosen steps' ids. */
     val startRetest: (Set<String>) -> Unit = {},
     /** « Questions à l'oreille » (T3). */
@@ -259,6 +265,10 @@ fun BenTestScreen(etat: Robot.Etat, granted: List<Triple<String, String, Boolean
                     Button(onClick = actions.startTout, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("bentest_tout")) { Text("Tout tester") }
                     Text("Refaire les ratés : ${Scenarios.liste(Scenarios.RATES).size} scénarios ratés ou non mesurés la dernière fois. Son allumé, volume à moitié, sans couper ni quitter l'appli.", color = Neon.TextSecondary)
                     Button(onClick = actions.startRates, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("bentest_rates")) { Text("Refaire les ratés") }
+                    Text("Partie 1 : ${Scenarios.liste(Scenarios.PARTIE_1).size} scénarios, environ ${Scenarios.liste(Scenarios.PARTIE_1).sumOf { it.estimeS } / 60} minutes. Le robot rejoue chaque bug corrigé depuis la 0.22.1.", color = Neon.TextSecondary)
+                    OutlinedButton(onClick = actions.startPartie1, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("bentest_partie1")) { Text("Partie 1 : les bugs corrigés") }
+                    Text("Partie 2 : ${Scenarios.liste(Scenarios.PARTIE_2).size} scénarios, environ ${Scenarios.liste(Scenarios.PARTIE_2).sumOf { it.estimeS } / 60} minutes. Le robot joue comme un curieux, un débutant motivé, un moyen, un confirmé et un pro.", color = Neon.TextSecondary)
+                    OutlinedButton(onClick = actions.startPartie2, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("bentest_partie2")) { Text("Partie 2 : tous les niveaux") }
                     Text("Scénarios rapides : ${Scenarios.liste(Scenarios.RAPIDE).size} scénarios, environ 7 minutes, sans rien toucher. Le robot joue comme un débutant, un moyen et un pro : morceau, projet enregistré, break, effet, Live, export, latence, décrochages.", color = Neon.TextSecondary)
                     OutlinedButton(onClick = actions.startScenarios, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("bentest_scenarios")) { Text("Scénarios rapides") }
                     Text("Scénarios complets : ${Scenarios.LISTE.size} scénarios, de 30 minutes à 1 heure, chargeur branché. En plus : tous les styles, chaque effet, chaque piste, les pads, les tempos extrêmes, les répétitions, le Guide sur 3 styles.", color = Neon.TextSecondary)

@@ -53,6 +53,12 @@ class ScenariosTest {
         /** Report 0.22.1: on a narrow phone ↷ (and in Mode simple ↶ too) lives in the thumb's bar, not in the top bar. */
         var redoAtThumb = false
         var undoAtThumb = false
+        /** Report 0.22.1, Pro: ↶ and ↷ always shown, greyed while there is nothing to undo or redo; a greyed one takes no touch. */
+        var greyedShown = false
+        val greyedTaps = ArrayList<String>()
+        /** The bar redraws a few frames after the project changed: ↶/↷ stay greyed for this many looks. */
+        var greyLag = 0
+        private var stale = 0
         var undoWorks = true
         var pads = true
         var copies = true
@@ -86,6 +92,7 @@ class ScenariosTest {
         }
 
         private fun change(work: () -> Unit) {
+            stale = greyLag
             undo += Triple(parties, effets, montee)
             redo.clear()
             work()
@@ -94,6 +101,7 @@ class ScenariosTest {
 
         private fun back(from: ArrayList<Triple<Int, List<List<String>>, Int>>, to: ArrayList<Triple<Int, List<List<String>>, Int>>) {
             if (!undoWorks || from.isEmpty()) return
+            stale = greyLag
             to += Triple(parties, effets, montee)
             val (p, e, m) = from.removeAt(from.size - 1)
             parties = p; effets = e; montee = m
@@ -115,7 +123,7 @@ class ScenariosTest {
                     addAll(listOf("space_bar", "tab_Mix", "tab_Live", "tab_Structure"))
                     if (tab != "Live") addAll(listOf("top_projects", "thumb_play"))
                     if (undoShown) add(if (undoAtThumb) "thumb_undo" else "top_undo")
-                    if (undoShown && redo.isNotEmpty()) add(if (redoAtThumb || undoAtThumb) "thumb_redo" else "top_redo")
+                    if (undoShown && (greyedShown || redo.isNotEmpty())) add(if (redoAtThumb || undoAtThumb) "thumb_redo" else "top_redo")
                     when (tab) {
                         "Mix" -> {
                             add("mixer")
@@ -145,8 +153,16 @@ class ScenariosTest {
         override fun idle(ms: Long) = Thread.sleep(minOf(ms, 5))
         override fun tags(pattern: Regex) = screen().filter { pattern.matches(it) }
 
+        private val UNDO_REDO = setOf("top_undo", "thumb_undo", "top_redo", "thumb_redo")
+
+        override fun enabled(tag: String) = when (tag) {
+            "top_undo", "thumb_undo", "top_redo", "thumb_redo" -> if (stale > 0) { stale--; false } else if (tag.endsWith("undo")) undo.isNotEmpty() else redo.isNotEmpty()
+            else -> true
+        }
+
         override fun click(tag: String) {
             touched += tag
+            if (tag in UNDO_REDO && (stale > 0 || !enabled(tag))) { greyedTaps += tag; return }
             when {
                 tag.startsWith("tab_") -> { tab = tag.removePrefix("tab_"); sheet = ""; picker = false }
                 tag == "top_projects" -> where = "projects"
@@ -513,6 +529,19 @@ class ScenariosTest {
         val fx = Studio()
         assertTrue(scenarios(fx).annulerEffet().contains("COMPRESSOR ajouté à la piste 2 puis annulé"))
         assertEquals(listOf("PUMP"), fx.disque!!.effets[1])
+    }
+
+    /** Report 0.22.1: in Pro ↶ and ↷ show greyed; the five places that undo touch only a live one, top bar or thumb's bar. */
+    @Test
+    fun theFivePlacesThatUndoNeverTouchAGreyedButton() {
+        val ids = arrayOf(Scenarios.ANNULER, Scenarios.ANNULER_EFFET, Scenarios.EFFETS, "partie_inserer", "partie_montee")
+        for (atThumb in listOf(false, true)) {
+            val s = Studio().apply { greyedShown = true; undoAtThumb = atThumb; greyLag = 3 }
+            played(s, *ids).forEach { assertEquals("thumb=$atThumb " + it.scenario.id + " : " + it.detail, Scenarios.PASSE, it.resultat) }
+            assertEquals("thumb=$atThumb", emptyList<String>(), s.greyedTaps)
+            assertTrue(s.touched.toString(), s.touched.any { it == (if (atThumb) "thumb_redo" else "top_redo") })
+            assertTrue(s.touched.toString(), s.touched.any { it == (if (atThumb) "thumb_undo" else "top_undo") })
+        }
     }
 
     @Test

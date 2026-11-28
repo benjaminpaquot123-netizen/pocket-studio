@@ -118,6 +118,8 @@ class InAppDriver(
 
     override fun bounds(tag: String): Rect = main.run { one(tag).node.boundsInWindow }
 
+    override fun enabled(tag: String): Boolean = main.run { !one(tag).node.config.contains(SemanticsProperties.Disabled) }
+
     override fun tags(pattern: Regex): List<String> =
         main.run { nodes(merged = false).mapNotNull { it.node.config.getOrNull(SemanticsProperties.TestTag) }.filter { pattern.matches(it) } }
 

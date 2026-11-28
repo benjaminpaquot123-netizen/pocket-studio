@@ -18,6 +18,19 @@ class Journey(private val driver: JourneyDriver, private val log: (String) -> Un
         awaitAny(tag, timeoutMs = timeoutMs)
     }
 
+    /** Something tagged [tag] is on screen and takes a touch (not greyed). */
+    fun enabledHere(tag: String): Boolean = exists(tag) && runCatching { driver.enabled(tag) }.getOrDefault(false)
+
+    /** Waits for one of [tags] on screen and not greyed; the first one. */
+    fun awaitEnabled(vararg tags: String, timeoutMs: Long = 15_000): String {
+        val end = System.currentTimeMillis() + timeoutMs
+        while (true) {
+            tags.firstOrNull { enabledHere(it) }?.let { return it }
+            check(System.currentTimeMillis() < end) { "nothing enabled tagged ${tags.joinToString(" or ")} after $timeoutMs ms" }
+            idle(50)
+        }
+    }
+
     /** Waits for one of [tags]; the first one there. */
     fun awaitAny(vararg tags: String, timeoutMs: Long = 15_000): String {
         val end = System.currentTimeMillis() + timeoutMs

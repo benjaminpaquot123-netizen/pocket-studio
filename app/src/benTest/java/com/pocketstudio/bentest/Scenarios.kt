@@ -500,9 +500,11 @@ class Scenarios(
     private fun annulerPaire(): String {
         val step = P1_ANNULER_PAIRE
         auStudio()
+        // Read before the change: with no ↶ the break could not be taken back, the song would keep it.
+        if (annuler() == null) return nonMesure(step, "pas de bouton « Annuler » dans la barre (réglage de l'appli)")
         check(unBreak()) { "le break ne s'ajoute pas au morceau" }
         val vus = UNDO.filter { j.exists(it) }
-        if (vus.isEmpty()) return nonMesure(step, "pas de bouton « Annuler » dans la barre (réglage de l'appli)")
+        check(vus.isNotEmpty()) { "« Annuler » disparaît après le changement" }
         val seuls = vus.filter { !j.exists(redo(it)) }
         bilan(step, "annuler" to vus.joinToString("+"), "sans_retablir" to seuls.joinToString("+"))
         toucherAnnuler()

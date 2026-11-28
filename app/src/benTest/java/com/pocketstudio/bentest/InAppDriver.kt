@@ -109,7 +109,24 @@ class InAppDriver(
         val get = f.node.config.getOrNull(SemanticsActions.GetTextLayoutResult)?.action ?: return@run null
         val out = ArrayList<androidx.compose.ui.text.TextLayoutResult>()
         if (get(out) != true) return@run null
-        out.firstOrNull()?.layoutInput?.style?.fontSize?.value
+        out.firstOrNull()?.let(::tailleDessinee)
+    }
+
+    /**
+     * The size the text is drawn with: its layout keeps the size asked for, an auto-sized text (FitText) is drawn
+     * smaller; that size is the asked one times the width its lines take over the width it would take at that size.
+     */
+    private fun tailleDessinee(r: androidx.compose.ui.text.TextLayoutResult): Float? {
+        val asked = r.layoutInput.style.fontSize.takeIf { it.isSp }?.value ?: return null
+        val text = r.layoutInput.text
+        if (text.isEmpty()) return asked
+        val measurer = androidx.compose.ui.text.TextMeasurer(r.layoutInput.fontFamilyResolver, r.layoutInput.density, r.layoutInput.layoutDirection)
+        fun natural(t: String) = measurer.measure(t, r.layoutInput.style, softWrap = false, maxLines = 1).multiParagraph.maxIntrinsicWidth
+        val space = (natural("a a") - natural("aa")).coerceAtLeast(0f)
+        val drawn = (0 until r.lineCount).sumOf { (r.getLineRight(it) - r.getLineLeft(it)).toDouble() }.toFloat() + space * (r.lineCount - 1)
+        val whole = natural(text.text)
+        if (whole <= 0f || r.isLineEllipsized(r.lineCount - 1)) return asked
+        return asked * (drawn / whole).coerceAtMost(1f)
     }
 
     fun enHaut() {

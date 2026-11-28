@@ -496,6 +496,11 @@ private fun PackList(ui: LibraryUi, actions: LibraryActions, show: (String) -> U
                         }
                     }
                 }
+                // Some packs' sounds come out of Stable Audio Open: its licence asks for the mention.
+                Text(
+                    "Powered by Stability AI · Stable Audio Open, " + tr("licence Stability AI Community."),
+                    style = MaterialTheme.typography.labelSmall, color = Neon.TextSecondary, modifier = Modifier.testTag("library_powered"),
+                )
             }
         }
     }

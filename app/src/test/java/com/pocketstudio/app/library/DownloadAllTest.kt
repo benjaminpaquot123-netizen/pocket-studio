@@ -72,6 +72,13 @@ class DownloadAllTest {
         assertEquals(listOf("house"), updates)
     }
 
+    /** Sound integration (2026-11-28): some packs come out of Stable Audio Open, whose licence asks for the mention. */
+    @Test
+    fun thePackListCarriesThePoweredByStabilityMention() {
+        show(PacksUi(IndexState.Ready(index), listOf(house)), actions = LibraryActions())
+        compose.onNodeWithTag("library_powered").performScrollTo().assertTextContains("Powered by Stability AI", substring = true)
+    }
+
     @Test
     fun nothingNewNoBadge() {
         val all = listOf(house.copy(version = 2), snaps, PackManifest("jazz", "Jazz", sounds = house.sounds))

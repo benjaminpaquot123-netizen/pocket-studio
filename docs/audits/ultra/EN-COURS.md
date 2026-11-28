@@ -2,6 +2,8 @@
 
 > **PAUSE (2026-11-28 19 h 20, Benjamin : « Mets tout en pause »)** : chantier des sons arrêté, aucune discussion ouverte, rien d'intégré. eq/son-integration (e12457be2) non fusionnée ; sauvegarde 7a46fad10 ; fils ouverts : kicks absents et parasites dans les rendus, acidcore, sons-packs-8 (brouillon), catalogue sur sons-packs-7. Ne rien relancer sans Benjamin.
 
+> **DÉBOGAGE 0.22.1 (2026-11-28 21 h)** : lot A (eq/debug-0.22.1, 8e2d5601, CI 46179281618 verte) fusionné : tables Open303 par instance (export pendant lecture), banc trouve ↷ dans la barre du pouce ; « tenté » tant que non constaté sur téléphone. Lot B en cours : session_014RxrDMbLADZ667FwnAjVES sur eq/debug-0.22.1-b (latence, images, LUFS, visuels, ↷ en haut, rapports -b et -c, scénarios). Ensuite : BenStudio Test (partie 1 = bugs corrigés, puis scénarios neufs) ; Benjamin : « Ne compile rien » tant qu'il teste. Correctif liens des packs fusionné (CI 46177259257).
+
 
 Tenu par le chef d'orchestre (méthode v3, `docs/audits/AUDIT-ULTRA.md` §13.7). Une page, mise à jour à chaque événement. C'est aussi la fiche de reprise : qui reprend le rôle de chef lit ce fichier, puis `docs/PROGRESS.md`. L'histoire du 13 au 19 novembre (tours 6, 7 et 8) est dans `docs/archive/EN-COURS-2026-11-13-a-19.md` : elle ne se suit pas.
 

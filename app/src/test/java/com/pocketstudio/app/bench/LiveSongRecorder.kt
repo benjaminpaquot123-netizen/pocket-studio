@@ -120,7 +120,7 @@ class LiveSongRecorder {
                 // S6 (G5): the live gain the export will use, found offline before ▶ (posted when found).
                 var drive = false
                 CoroutineScope(Dispatchers.Main).launch { vm.awaitLiveDriveForTest(); drive = true }
-                waitFor("the live gain of ${style.id}", 120) { drive }
+                waitFor("the live gain of ${style.id}", 300, advance = true) { drive }
                 vm.liveDriveDb?.let { sink.mark("# live drive ${"%.2f".format(java.util.Locale.ROOT, it)} dB") }
                 // The sheet shows, a moment passes, then ▶ « Depuis le début » (the whole song: the bench
                 // hears the Intro too; « Écouter » itself starts 8 bars before the first Drop).

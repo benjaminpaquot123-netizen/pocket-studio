@@ -43,11 +43,16 @@ import java.time.Duration
 class LiveSongRecorder {
     private val app = ApplicationProvider.getApplicationContext<Application>()
 
-    private fun waitFor(what: String, seconds: Int = 60, condition: () -> Boolean) {
+    /**
+     * [advance]: the app's clock moves as the wait lasts (Robolectric's stands still otherwise). The tempo fit of a
+     * pack's loops and an instrument still being read wait on it (`delay`): with a still clock they never end, and a
+     * style whose pack has loops or a multizone instrument « waited too long » for its sounds, every time.
+     */
+    private fun waitFor(what: String, seconds: Int = 60, advance: Boolean = false, condition: () -> Boolean) {
         val until = System.currentTimeMillis() + seconds * 1000L
         while (!condition()) {
             check(System.currentTimeMillis() < until) { "waited too long for $what" }
-            shadowOf(Looper.getMainLooper()).idle()
+            if (advance) shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(5)) else shadowOf(Looper.getMainLooper()).idle()
             Thread.sleep(5)
         }
     }
@@ -105,7 +110,7 @@ class LiveSongRecorder {
                 val vm = ViewModelProvider(store, ViewModelProvider.AndroidViewModelFactory(app))[RhythmViewModel::class.java]
                 var loaded = false
                 CoroutineScope(Dispatchers.Main).launch { vm.awaitSoundsLoadedForTest(); loaded = true }
-                waitFor("the sounds of ${style.id}") { loaded }
+                waitFor("the sounds of ${style.id}", 300, advance = true) { loaded }
                 val p = vm.project.value
                 sink.mark("SONG bpm=${p.tempoBpm} parts=${p.song.size}")
                 // The voices a measure renders alone (the mixer channel soloed in ps_live).

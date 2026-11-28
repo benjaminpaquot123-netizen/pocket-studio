@@ -206,6 +206,23 @@ class ToutTesterTest {
     }
 
     @Test
+    fun `rouge - a slow round trip says which microphone and speaker path it went through`() {
+        // Report 0.22.1: 83.48 ms against 70, and nothing said whether the microphone or the speaker took the time.
+        val c = Carnet(File(tmp.root, "m.tsv"))
+        val t = ToutTester(Journey(Screen(setOf("space_bar", "tab_Mix"))), Still, object : Appli {
+            override fun ouvrirStudio() = Unit
+            override fun export() = Appli.ExportVu(false, emptyList(), null)
+            override fun capture(file: File) = false
+            override fun demander(question: String, maxMs: Long): Boolean? = null
+            override fun latence(): Double? = 83.48
+            override fun latenceMode() = "micro brut, exclusif ; sortie 192 x 2 échantillons, exclusive, MMAP, estimée 21.30 ms"
+        }, c, tmp.root)
+        val said = t.latence()
+        assertTrue(said, "micro brut, exclusif" in said && "estimée 21.30 ms" in said)
+        assertTrue(c.lines().any { it.kind == Carnet.NOTE && it.text == "mode;micro brut, exclusif ; sortie 192 x 2 échantillons, exclusive, MMAP, estimée 21.30 ms" })
+    }
+
+    @Test
     fun `vert - the true worst block and the longest gap light a played song`() {
         fun light(w: Float, g: Float) = Feux.style(Ecoute.bilan(reads(5) { i -> steady(i).copy(cpuWorst = if (i == 3) w else 0.2f, gapWorst = if (i == 4) g else 1f) }, 3))
         assertEquals(Feu.VERT, light(0.69f, 1f).first)

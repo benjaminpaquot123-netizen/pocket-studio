@@ -104,6 +104,9 @@ interface Appli {
     /** What the last failed [latence] said. */
     fun latenceEchec(): String = ""
 
+    /** The path the last [latence] went through: the microphone's mode and the speaker's buffer and estimate. */
+    fun latenceMode(): String = ""
+
     /** Whether the app may record from the microphone (RECORD_AUDIO); null: unknown. */
     fun microAutorise(): Boolean? = null
 

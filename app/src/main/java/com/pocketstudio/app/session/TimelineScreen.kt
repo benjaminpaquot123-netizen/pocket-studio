@@ -1051,7 +1051,8 @@ private fun LaneHeader(lane: TimelineLane, color: Color, colors: TimelinePalette
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Icon(Icons.AutoMirrored.Filled.ShowChart, contentDescription = null, tint = color, modifier = Modifier.size(16.dp))
-        com.pocketstudio.ui.FitText(lane.label, Modifier.weight(1f), style = MaterialTheme.typography.labelMedium, color = Neon.TextSecondary)
+        // One line, read whole: a long curve name (« 303 Coupure » at 130 %) gets smaller, down to 7 sp, before it is cut.
+        com.pocketstudio.ui.FitText(lane.label, Modifier.weight(1f), style = MaterialTheme.typography.labelMedium, color = Neon.TextSecondary, min = 7.sp)
     }
 }
 

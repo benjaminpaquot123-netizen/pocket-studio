@@ -59,7 +59,7 @@ class PadLight internal constructor(private val scope: CoroutineScope) {
         rippling = scope.launch {
             // Report 0.22.1: in steps of awaitMovingFrame (about 30 a second), not at every frame.
             val start = withFrameNanos { it }
-            while (ripple.floatValue < 1f) ripple.floatValue = ((awaitMovingFrame() - start) / 1e6f / RIPPLE_MS).coerceIn(0f, 1f)
+            while (ripple.floatValue < 1f) withMovingFrame { t -> ripple.floatValue = ((t - start) / 1e6f / RIPPLE_MS).coerceIn(0f, 1f) }
         }
     }
 

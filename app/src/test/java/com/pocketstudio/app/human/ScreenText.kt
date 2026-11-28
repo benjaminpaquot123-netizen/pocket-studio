@@ -344,7 +344,8 @@ internal class ScreenText(private val compose: ComposeTestRule, private val scre
         val held = lambda.javaClass.declaredFields.sortedBy { it.name.filter(Char::isDigit).toIntOrNull() ?: 0 }
             .map { f -> runCatching { f.isAccessible = true; f.get(lambda) }.getOrNull() }
         if (held.none { it?.javaClass?.name == "com.pocketstudio.ui.PadLight" }) return null
-        val lit = held.firstNotNullOfOrNull { v -> v?.takeIf { it.javaClass.simpleName == "AnimationState" }?.let { call(it, "getValue") as? Float } } ?: 0f
+        // Report 0.22.1: the light fades in steps of awaitMovingFrame (a plain State), no longer an AnimationState.
+        val lit = held.firstNotNullOfOrNull { v -> (v as? androidx.compose.runtime.State<*>)?.value as? Float } ?: 0f
         val waiting = held.firstNotNullOfOrNull { it as? Boolean } ?: false
         return when {
             lit > 0.5f -> "allumé"

@@ -2182,7 +2182,7 @@ open class ScreenshotTest {
         p = p.withAudioTrack(p.audioTracks[0].copy(clip = com.pocketstudio.model.AudioClip("v.wav", "Prise", 9.0, start = 64, song = true)))
         val rows = com.pocketstudio.app.ui.timelineRows(p)
         return com.pocketstudio.app.session.TimelineUi(
-            p, rows, listOf(com.pocketstudio.app.session.TimelineLane(0, "acid", "303 Coupure · Acid 303")),
+            p, rows, listOf(com.pocketstudio.app.session.TimelineLane(0, "acid", "303 Coupure")),
             playing = true, songIndex = 2, upcoming = 3, songStep = { 100 }, loop = 2..3, canUndo = true,
         )
     }

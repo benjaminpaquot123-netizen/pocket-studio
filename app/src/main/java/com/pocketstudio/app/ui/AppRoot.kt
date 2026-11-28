@@ -4556,9 +4556,12 @@ fun timelineLanes(p: Project): List<com.pocketstudio.app.session.TimelineLane> {
     val keys = p.partKeys
     return (keys + listOf<String?>(null)).flatMap { key ->
         p.songLanesOf(key).map { i ->
-            com.pocketstudio.app.session.TimelineLane(
-                i, key, com.pocketstudio.app.mixer.automationLabel(p.automation[i].target, p.mixer.channels, p.mixer.master, strips),
-            )
+            val target = p.automation[i].target
+            val full = com.pocketstudio.app.mixer.automationLabel(target, p.mixer.channels, p.mixer.master, strips)
+            // Report 0.22.1: under its track a curve does not repeat the track (« Volume · Batterie » under Batterie).
+            val track = if (key == null) null else strips.firstOrNull { it.ch == target.ch }?.name?.let { com.pocketstudio.model.DefaultNames.shown(it) }
+            val label = track?.let { full.removeSuffix(" · $it").removePrefix("$it · ").trim() }?.takeIf { it.isNotEmpty() } ?: full
+            com.pocketstudio.app.session.TimelineLane(i, key, label)
         }
     }
 }

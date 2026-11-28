@@ -1051,7 +1051,7 @@ private fun LaneHeader(lane: TimelineLane, color: Color, colors: TimelinePalette
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Icon(Icons.AutoMirrored.Filled.ShowChart, contentDescription = null, tint = color, modifier = Modifier.size(16.dp))
-        Text(lane.label, style = MaterialTheme.typography.labelMedium, color = Neon.TextSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis, lineHeight = 14.sp)
+        com.pocketstudio.ui.FitText(lane.label, Modifier.weight(1f), style = MaterialTheme.typography.labelMedium, color = Neon.TextSecondary)
     }
 }
 

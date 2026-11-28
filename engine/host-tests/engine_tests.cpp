@@ -830,6 +830,39 @@ ps::AcidStep note(int n, bool accent = false, bool slide = false) {
     return s;
 }
 
+// Report 0.22.1 (28/11): a native crash in Open303's MipMappedWaveTable::generateMipMap, reached from an export's
+// Engine built on its own thread. generateMipMap kept its spectrum and loop indices in function statics, shared by
+// every voice of the process: two exports (or the live engine and an export) built at once scribbled over each other.
+// Acid tracks built on many threads at once must each sound exactly like one built alone.
+void testAcidBuiltOnManyThreadsSoundsTheSame() {
+    auto play = [] {
+        ps::AcidTrack acid;
+        acid.prepare(kRate);
+        acid.setLength(16);
+        for (int s = 0; s < 16; s += 2) acid.setStep(s, note(s % 12, (s & 4) != 0, (s & 8) != 0));
+        return renderAcid(acid, 16);
+    };
+    const auto reference = play();
+    constexpr int kThreads = 8, kRounds = 6;
+    std::atomic<int> mismatches{0}, done{0};
+    std::atomic<bool> go{false};
+    std::vector<std::thread> threads;
+    for (int t = 0; t < kThreads; ++t) {
+        threads.emplace_back([&] {
+            while (!go.load()) std::this_thread::yield();
+            for (int r = 0; r < kRounds; ++r) {
+                if (play() != reference) mismatches.fetch_add(1);
+                done.fetch_add(1);
+            }
+        });
+    }
+    go.store(true);
+    for (auto& th : threads) th.join();
+    std::printf("  %d acid tracks built on %d threads, %d sound different from one built alone\n", done.load(), kThreads, mismatches.load());
+    CHECK(done.load() == kThreads * kRounds);
+    CHECK(mismatches.load() == 0);
+}
+
 void testAcidStepPacking() {
     for (int n = 0; n <= 12; ++n) {
         for (int o = -1; o <= 2; ++o) {
@@ -8221,6 +8254,7 @@ int main(int argc, char** argv) {
         {"kicks_are_punchy", testKicksArePunchy},
         {"toms_have_body", testTomsHaveBody},
         {"acid_step_packing", testAcidStepPacking},
+        {"acid_built_on_many_threads", testAcidBuiltOnManyThreadsSoundsTheSame},
         {"acid_notes_on_step", testAcidNotesStartOnTheStep},
         {"acid_live_note", testAcidLiveNoteHoldsOverRests},
         {"acid_accent", testAcidAccentIsLouder},

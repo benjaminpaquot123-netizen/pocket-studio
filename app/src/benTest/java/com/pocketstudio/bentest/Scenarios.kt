@@ -563,17 +563,24 @@ class Scenarios(
             fermerFeuilles()
         }
         check(attendre(5_000) { lu().parties == before + 1 }) { "le break ne s'ajoute pas au morceau : ${lu().parties} parties (avant : $before)" }
-        if (!j.exists("top_undo")) return nonMesure(ANNULER, "pas de bouton « Annuler » dans la barre (réglage de l'appli)")
-        j.tap("top_undo")
+        if (annuler() == null) return nonMesure(ANNULER, "pas de bouton « Annuler » dans la barre (réglage de l'appli)")
+        j.tap(annuler()!!)
         check(attendre(5_000) { lu().parties == before }) { "« Annuler » ne retire pas le break : ${lu().parties} parties (attendu : $before)" }
-        check(runCatching { j.await("top_redo", 5_000) }.isSuccess) { "pas de « Rétablir » après « Annuler »" }
-        j.tap("top_redo")
+        val retablir = runCatching { j.awaitAny("top_redo", "thumb_redo", timeoutMs = 5_000) }.getOrNull()
+        check(retablir != null) { "pas de « Rétablir » après « Annuler »" }
+        j.tap(retablir)
         check(attendre(5_000) { lu().parties == before + 1 }) { "« Rétablir » ne remet pas le break : ${lu().parties} parties (attendu : ${before + 1})" }
         val d = surDisque { it.parties == before + 1 }
         check(d?.parties == before + 1) { "après « Rétablir », ${d?.parties ?: "aucun fichier"} parties sur le disque (attendu : ${before + 1})" }
         bilan(ANNULER, "parties" to before + 1)
         return "break ajouté ($before puis ${before + 1} parties), annulé ($before), rétabli (${before + 1}), enregistré"
     }
+
+    /**
+     * The « Annuler » button on screen: the top bar's, else the thumb's bar's (report 0.22.1: in the Mode simple with the
+     * thumb's bar, ↶ is only there; on a narrow phone ↷ too). Null: neither.
+     */
+    private fun annuler(): String? = listOf("top_undo", "thumb_undo").firstOrNull { j.exists(it) }
 
     /** [types] added one by one to strip [ch] by its sheet's list: each one in the project before the next. */
     private fun ajouter(ch: Int, types: List<String>) {
@@ -606,9 +613,9 @@ class Scenarios(
         fun clean(fx: List<List<String>>) = fx.getOrNull(ch).orEmpty().sorted() == was
         repeat(fois) {
             if (clean(lu().effets)) return@repeat
-            if (!j.exists("top_undo")) return null
+            if (annuler() == null) return null
             val n = lu().effets.getOrNull(ch).orEmpty().size
-            j.tap("top_undo")
+            j.tap(annuler()!!)
             attendre(5_000) { lu().effets.getOrNull(ch).orEmpty().size < n }
         }
         return attendre(5_000) { clean(lu().effets) } && surDisque { clean(it.effets) }?.let { clean(it.effets) } == true
@@ -649,8 +656,8 @@ class Scenarios(
         val ch = place(1) ?: return nonMesure(ANNULER_EFFET, "aucune des $PISTES_MAX premières pistes n'a de place libre")
         val before = lu().effets[ch].sorted()
         ajouter(ch, listOf(EFFET_ANNULE))
-        if (!j.exists("top_undo")) return nonMesure(ANNULER_EFFET, "pas de bouton « Annuler » dans la barre (réglage de l'appli)")
-        j.tap("top_undo")
+        if (annuler() == null) return nonMesure(ANNULER_EFFET, "pas de bouton « Annuler » dans la barre (réglage de l'appli)")
+        j.tap(annuler()!!)
         check(attendre(5_000) { lu().effets[ch].sorted() == before }) { "« Annuler » ne retire pas l'effet : ${lu().effets[ch].joinToString(", ")} sur la piste ${ch + 1}" }
         val d = surDisque { it.effets.getOrNull(ch).orEmpty().sorted() == before }
         check(d != null && d.effets.getOrNull(ch).orEmpty().sorted() == before) { "l'effet annulé reste sur le disque (piste ${ch + 1})" }
@@ -984,8 +991,8 @@ class Scenarios(
         check(attendre(5_000) { lu().parties == before + delta }) { "${lu().parties} parties après le geste (avant : $before, attendu : ${before + delta})" }
         val d = surDisque { it.parties == before + delta }
         check(d?.parties == before + delta) { "${d?.parties ?: "aucun fichier"} parties sur le disque (attendu : ${before + delta})" }
-        if (!j.exists("top_undo")) return nonMesure(step, "pas de bouton « Annuler » dans la barre (réglage de l'appli)")
-        j.tap("top_undo")
+        if (annuler() == null) return nonMesure(step, "pas de bouton « Annuler » dans la barre (réglage de l'appli)")
+        j.tap(annuler()!!)
         check(attendre(5_000) { lu().parties == before }) { "« Annuler » ne remet pas le morceau : ${lu().parties} parties (attendu : $before)" }
         bilan(step, "parties_avant" to before, "parties_apres" to before + delta)
         return "$before parties, puis ${before + delta}, enregistré, puis $before après « Annuler »"
@@ -1014,8 +1021,8 @@ class Scenarios(
         check(after.parties == before.parties) { "${after.parties} parties après la montée (avant : ${before.parties}) : une montée ajoute une courbe, pas une partie" }
         val d = surDisque { it.montee == after.montee }
         check(d?.montee == after.montee) { "${d?.montee ?: "aucun fichier"} points de montée sur le disque (attendu : ${after.montee})" }
-        if (!j.exists("top_undo")) return nonMesure(step, "pas de bouton « Annuler » dans la barre (réglage de l'appli)")
-        j.tap("top_undo")
+        if (annuler() == null) return nonMesure(step, "pas de bouton « Annuler » dans la barre (réglage de l'appli)")
+        j.tap(annuler()!!)
         check(attendre(5_000) { lu().montee == before.montee }) { "« Annuler » ne retire pas la montée : ${lu().montee} points (attendu : ${before.montee})" }
         bilan(step, "montee_avant" to before.montee, "montee_apres" to after.montee, "parties" to before.parties)
         return "courbe de montée : ${before.montee} points, puis ${after.montee}, enregistrée, ${before.parties} parties avant et après, puis ${before.montee} après « Annuler »"

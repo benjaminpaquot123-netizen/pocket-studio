@@ -50,6 +50,9 @@ class ScenariosTest {
         var tempoMoves = true
         var mutes = true
         var undoShown = true
+        /** Report 0.22.1: on a narrow phone ↷ (and in Mode simple ↶ too) lives in the thumb's bar, not in the top bar. */
+        var redoAtThumb = false
+        var undoAtThumb = false
         var undoWorks = true
         var pads = true
         var copies = true
@@ -111,8 +114,8 @@ class ScenariosTest {
                 else -> {
                     addAll(listOf("space_bar", "tab_Mix", "tab_Live", "tab_Structure"))
                     if (tab != "Live") addAll(listOf("top_projects", "thumb_play"))
-                    if (undoShown) add("top_undo")
-                    if (undoShown && redo.isNotEmpty()) add("top_redo")
+                    if (undoShown) add(if (undoAtThumb) "thumb_undo" else "top_undo")
+                    if (undoShown && redo.isNotEmpty()) add(if (redoAtThumb || undoAtThumb) "thumb_redo" else "top_redo")
                     when (tab) {
                         "Mix" -> {
                             add("mixer")
@@ -165,8 +168,8 @@ class ScenariosTest {
                 tag == "tempo_minus" -> if (tempoMoves) { tempo -= 1; save() }
                 tag.startsWith("sheet_mute_") -> if (mutes) { val ch = tag.removePrefix("sheet_mute_").toInt(); muets = muets.mapIndexed { i, m -> if (i == ch) !m else m }; save() }
                 tag.startsWith("sheet_solo_") -> if (mutes) { val ch = tag.removePrefix("sheet_solo_").toInt(); solos = solos.mapIndexed { i, m -> if (i == ch) !m else m }; save() }
-                tag == "top_undo" -> back(undo, redo)
-                tag == "top_redo" -> back(redo, undo)
+                tag == "top_undo" || tag == "thumb_undo" -> back(undo, redo)
+                tag == "top_redo" || tag == "thumb_redo" -> back(redo, undo)
                 tag.startsWith("live_pad_") -> playing = true
                 tag == "live_stop_all" -> playing = false
                 tag.startsWith("project_menu_") -> menu = tag.removePrefix("project_menu_")
@@ -502,6 +505,11 @@ class ScenariosTest {
         val c = carnet()
         assertTrue(scenarios(Studio().apply { undoShown = false }, c).annulerRetablir().startsWith("non mesuré"))
         assertTrue(c.lines().any { it.kind == Carnet.NOTE && it.text.startsWith(ToutTester.NON_MESURE) })
+        // Report 0.22.1: ↷ in the thumb's bar (a narrow phone), then ↶ and ↷ both there (Mode simple): found and used.
+        assertTrue(scenarios(Studio().apply { redoAtThumb = true }).annulerRetablir().contains("rétabli (5), enregistré"))
+        assertTrue(scenarios(Studio().apply { undoAtThumb = true }).annulerRetablir().contains("rétabli (5), enregistré"))
+        val thumbFx = Studio().apply { undoAtThumb = true }
+        assertTrue(scenarios(thumbFx).annulerEffet().contains("puis annulé"))
         val fx = Studio()
         assertTrue(scenarios(fx).annulerEffet().contains("COMPRESSOR ajouté à la piste 2 puis annulé"))
         assertEquals(listOf("PUMP"), fx.disque!!.effets[1])

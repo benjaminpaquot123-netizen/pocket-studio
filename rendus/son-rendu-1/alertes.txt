@@ -1,0 +1,10 @@
+son-rendu-1 : alertes du banc d'écoute en direct (live-bench + ps_live, 70 s)
+Avant = 7a46fad10 + packs sons-packs-6 ; après = eq/son-integration a1ddf0ef + packs neufs.
+Les deux avec le correctif local du banc LiveSongRecorder (commits 00d1edf0 + 41ce2cdd de ccr-79ac8db3-ws9vin).
+
+Lignes FLAG : aucune (report.md avant et après : 0 alerte ; ps_live : « OK: 0 flags over 70 s » pour les 21 rendus).
+Styles bloqués : aucun après le correctif du banc.
+  - Sans le correctif, l'avant bloquait sur liquid_dnb, boom_bap, pop (« waited too long for the sounds »)
+    et l'après sur dnb (même message) puis jump_up (« waited too long for the live gain »).
+trap : pas d'« avant » (consigne), MP3 = 40 s après seulement.
+Chaque MP3 : secondes 25 à 65 avant + 1 s de silence + secondes 25 à 65 après.

@@ -27,9 +27,9 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  TAG: sons-packs-7
+  TAG: sons-packs-8
   # Packs already built there are reused (and extended when styles.json asks for more).
-  PREVIOUS: sons-packs-6
+  PREVIOUS: sons-packs-7
   # Fixed release whose index.json the app reads first (PackStore.CATALOGUE).
   CATALOGUE: sons-packs
   MODEL: https://github.com/benjaminpaquot123-netizen/pocket-studio/releases/download/modele-stable-audio-open-small-1
@@ -159,7 +159,25 @@ jobs:
           python-version: '3.13'
       - run: pip install -q -r scripts/packs/requirements.txt
       - name: Build
-        run: python scripts/packs/library_pack.py scripts/packs/libraries.json ${{ matrix.pack }} out/${{ matrix.pack }} --cache "$RUNNER_TEMP/sources"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PACK: ${{ matrix.pack }}
+        run: |
+          if python scripts/packs/library_pack.py scripts/packs/libraries.json "$PACK" "out/$PACK" --cache "$RUNNER_TEMP/sources"; then
+            exit 0
+          fi
+          # A source site gone (a page without its zip, a dead link): the pack last published is kept,
+          # from the newest sons-packs-N release that has it, so the catalogue never loses a pack.
+          rm -rf "out/$PACK" prev
+          for rel in $(gh release list --limit 100 --json tagName --jq '.[].tagName' | grep -E '^sons-packs-[0-9]+$' | sort -t- -k3 -rn); do
+            if gh release download "$rel" -p "$PACK.zip" -D prev 2>/dev/null &&
+               mkdir -p "out/$PACK" && unzip -q "prev/$PACK.zip" -d "out/$PACK" && test -f "out/$PACK/pack.json"; then
+              echo "::warning::$PACK: source unreachable, reused from $rel"
+              exit 0
+            fi
+            rm -rf "out/$PACK" prev
+          done
+          exit 1
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: pack-${{ matrix.pack }}

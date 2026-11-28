@@ -1165,7 +1165,7 @@ private fun ColumnHeader(c: LiveColumn, muted: Boolean, width: Dp, height: Dp, t
         val oneWord = c.name.none { it.isWhitespace() || it.code >= 0x2E80 }
         com.pocketstudio.ui.FitText(
             // Lines a little closer than the style's: two of them fit over a short M (a header 56 dp high).
-            c.name, Modifier.fillMaxWidth().weight(1f).padding(horizontal = 2.dp, vertical = 1.dp), style = MaterialTheme.typography.labelMedium.copy(lineHeight = 15.sp),
+            c.name, Modifier.fillMaxWidth().weight(1f).padding(horizontal = 2.dp, vertical = 1.dp).testTag("live_col_name_${c.key}"), style = MaterialTheme.typography.labelMedium.copy(lineHeight = 15.sp),
             maxLines = if (oneWord) 1 else 2, min = if (oneWord) 7.sp else 8.sp, textAlign = TextAlign.Center,
         )
         // Under the name: a finger that misses it does not land on a pad (which would launch a

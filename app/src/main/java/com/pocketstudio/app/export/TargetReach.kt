@@ -35,7 +35,7 @@ object TargetReach {
     }
 
     /** « −10,6 LUFS au lieu de −9 : plus fort, le son s'écraserait. » */
-    fun words(reached: Double, targetLufs: Double): String =
+    fun words(reached: Double, targetLufs: Double, drop: Boolean = false): String =
         tr("%1\$s LUFS au lieu de %2\$s : plus fort, le son s'écraserait.", LoudnessTargets.format(reached), LoudnessTargets.formatTarget(targetLufs.toFloat()))
 
     /** What it means, under the line. */

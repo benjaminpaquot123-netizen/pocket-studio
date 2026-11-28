@@ -1028,7 +1028,8 @@ private fun LiveGrid(ui: LiveScreenUi, columns: List<LiveColumn>, actions: LiveA
                     )
                 }
                 Box {
-                    ScrolledRow(h, gap) { columns.forEach { c -> ColumnHeader(c, c.key in ui.muted, cellW, header) { actions.toggleMute(c.key) } } }
+                    val nameSize = sharedNameSize(columns, cellW, header)
+                    ScrolledRow(h, gap) { columns.forEach { c -> ColumnHeader(c, c.key in ui.muted, cellW, header, nameSize) { actions.toggleMute(c.key) } } }
                     // Over the last name (never over an M): more tracks wait to the right.
                     if (h.canScrollForward) MoreColumns(h, Modifier.align(Alignment.TopEnd).padding(top = 3.dp))
                 }
@@ -1154,7 +1155,7 @@ private fun MuteButton(c: LiveColumn, muted: Boolean, toggleMute: () -> Unit, mo
 
 /** A column's head: the track's colour, its name, then its M (a full 48 dp when there is room). */
 @Composable
-private fun ColumnHeader(c: LiveColumn, muted: Boolean, width: Dp, height: Dp, toggleMute: () -> Unit) {
+private fun ColumnHeader(c: LiveColumn, muted: Boolean, width: Dp, height: Dp, nameSize: androidx.compose.ui.unit.TextUnit, toggleMute: () -> Unit) {
     Column(
         Modifier.width(width).height(height).clip(RoundedCornerShape(10.dp)).background(GridLook.Panel),
     ) {
@@ -1162,10 +1163,13 @@ private fun ColumnHeader(c: LiveColumn, muted: Boolean, width: Dp, height: Dp, t
         // A narrow column (six tracks on a phone): the name gets smaller before it is cut; R1 (« Souffle mo… » at 130 %):
         // a name of two words that no size fits on one line goes on two. One word (« Syntezator ») is never split over
         // two lines: it stays on one, smaller still (Chinese, Japanese and Korean break between any two signs).
-        val oneWord = c.name.none { it.isWhitespace() || it.code >= 0x2E80 }
+        // Report 0.22.1 (« Batterie » small, « Acid 303 » big on two lines, « Souffle montant » small): every name at the
+        // size the hardest one needs ([sharedNameSize]), so the row of heads reads as one.
+        val oneWord = oneWord(c.name)
         com.pocketstudio.ui.FitText(
             // Lines a little closer than the style's: two of them fit over a short M (a header 56 dp high).
-            c.name, Modifier.fillMaxWidth().weight(1f).padding(horizontal = 2.dp, vertical = 1.dp).testTag("live_col_name_${c.key}"), style = MaterialTheme.typography.labelMedium.copy(lineHeight = 15.sp),
+            c.name, Modifier.fillMaxWidth().weight(1f).padding(horizontal = NAME_PAD_H, vertical = NAME_PAD_V).testTag("live_col_name_${c.key}"),
+            style = nameStyle().copy(fontSize = nameSize, lineHeight = nameSize * NAME_LINE),
             maxLines = if (oneWord) 1 else 2, min = if (oneWord) 7.sp else 8.sp, textAlign = TextAlign.Center,
         )
         // Under the name: a finger that misses it does not land on a pad (which would launch a
@@ -1174,6 +1178,63 @@ private fun ColumnHeader(c: LiveColumn, muted: Boolean, width: Dp, height: Dp, t
             c, muted, toggleMute,
             Modifier.fillMaxWidth().height(if (height < HEADER_HEIGHT) 30.dp else 48.dp).padding(start = 4.dp, end = 4.dp, bottom = 4.dp),
         )
+    }
+}
+
+/** One word (« Syntezator »): never split over two lines (Chinese, Japanese and Korean break between any two signs). */
+private fun oneWord(name: String) = name.none { it.isWhitespace() || it.code >= 0x2E80 }
+
+@Composable
+private fun nameStyle() = MaterialTheme.typography.labelMedium
+
+private val NAME_PAD_H = 2.dp
+private val NAME_PAD_V = 1.dp
+/** How much smaller (sp) all names go to keep a two-word name on one line. */
+private const val ONE_LINE_GIVE = 2f
+/** A name's line height over its size (15 sp lines for a 13 sp name). */
+private const val NAME_LINE = 15f / 13f
+
+/**
+ * The one size every column name is written at: the largest at which each name stands whole in its head (one line for
+ * one word, two at most for more, never a word cut), down to [FitText]'s floors.
+ */
+@Composable
+private fun sharedNameSize(columns: List<LiveColumn>, width: Dp, height: Dp): androidx.compose.ui.unit.TextUnit {
+    val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val base = nameStyle()
+    return androidx.compose.runtime.remember(columns.map { it.name }, width, height, base, density) {
+        val top = base.fontSize.value
+        with(density) {
+            val w = (width - NAME_PAD_H * 2).roundToPx().coerceAtLeast(1)
+            val mute = if (height < HEADER_HEIGHT) 30.dp else 48.dp
+            val h = (height - 3.dp - mute - NAME_PAD_V * 2).toPx()
+            fun fits(name: String, size: Float, oneLine: Boolean = false): Boolean {
+                val style = base.copy(fontSize = size.sp, lineHeight = (size * NAME_LINE).sp)
+                val one = oneLine || oneWord(name)
+                val words = if (one) listOf(name) else name.split(Regex("\\s+")).filter { it.isNotEmpty() }
+                if (!one && name.none { it.code >= 0x2E80 } && words.any { measurer.measure(it, style, maxLines = 1, softWrap = false).size.width > w }) return false
+                val r = measurer.measure(
+                    name, style, maxLines = if (one) 1 else 2, softWrap = !one,
+                    constraints = androidx.compose.ui.unit.Constraints(maxWidth = w),
+                )
+                return !r.hasVisualOverflow && r.size.height <= h + 0.5f
+            }
+            val floor = if (columns.all { oneWord(it.name) }) 7f else 8f
+            fun largest(name: String, oneLine: Boolean = false): Float {
+                var s = top
+                while (s > floor && !fits(name, s, oneLine)) s -= 0.5f
+                return s
+            }
+            var shared = columns.minOfOrNull { largest(it.name) } ?: top
+            // A short name of two words (« Acid 303 ») that a little smaller keeps on one line: all go that little smaller
+            // rather than it alone on two lines among names on one.
+            columns.filter { !oneWord(it.name) }.forEach { c ->
+                val line = largest(c.name, oneLine = true)
+                if (line < shared && line >= shared - ONE_LINE_GIVE) shared = line
+            }
+            shared.sp
+        }
     }
 }
 

@@ -159,7 +159,13 @@ jobs:
           python-version: '3.13'
       - run: pip install -q -r scripts/packs/requirements.txt
       - name: Build
-        run: python scripts/packs/library_pack.py scripts/packs/libraries.json ${{ matrix.pack }} out/${{ matrix.pack }} --cache "$RUNNER_TEMP/sources"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PACK: ${{ matrix.pack }}
+        run: |
+          # A source site gone (a page without its zip, a dead link): the pack last published is kept.
+          python scripts/packs/library_pack.py scripts/packs/libraries.json "$PACK" "out/$PACK" --cache "$RUNNER_TEMP/sources" ||
+            { rm -rf "out/$PACK"; python scripts/packs/keep_published.py "$PACK" "out/$PACK" "$TAG"; }
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: pack-${{ matrix.pack }}
@@ -186,7 +192,12 @@ jobs:
       - name: Build
         env:
           GIT_LFS_SKIP_SMUDGE: '1'
-        run: python scripts/packs/instrument_pack.py scripts/packs/instruments.json ${{ matrix.instrument }} out/${{ matrix.instrument }} --cache "$RUNNER_TEMP/sources"
+          GH_TOKEN: ${{ github.token }}
+          PACK: ${{ matrix.instrument }}
+        run: |
+          # A source repository gone: the instrument last published is kept.
+          python scripts/packs/instrument_pack.py scripts/packs/instruments.json "$PACK" "out/$PACK" --cache "$RUNNER_TEMP/sources" ||
+            { rm -rf "out/$PACK"; python scripts/packs/keep_published.py "$PACK" "out/$PACK" "$TAG"; }
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: pack-${{ matrix.instrument }}

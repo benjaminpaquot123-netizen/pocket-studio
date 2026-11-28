@@ -2449,6 +2449,8 @@ fun AppRoot() {
                     redoFirst = !thumbBarUp && topRedo && undoable,
                     // Audit ultra round 2 (n° 15): the Mode simple's ↶ at the thumb only, its room to the name and « Sauvegardé ».
                     undo = !(simple && thumbBarUp),
+                    // Report 0.22.1: the thumb's bar has ↶ and ↷: up here ↶ only beside ↷.
+                    undoAtThumb = thumbBarUp,
                     saved = saveError == null && !topUnsaved,
                     recordInto = topRecordInto?.let { topProject.sceneTitle(it) },
                     partPlaying = plays.part, songPlaying = plays.song,

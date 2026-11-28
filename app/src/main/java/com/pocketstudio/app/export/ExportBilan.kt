@@ -49,7 +49,7 @@ data class ExportBilan(
         val song = lufs ?: return null
         // Under the target because louder would crush the song (decision 1A).
         TargetReach.short(target, song, if (wholeSong) null else loudLufs, lossDb)?.let { r ->
-            return TargetReach.words(r, target) + " " + TargetReach.why()
+            return TargetReach.words(r, target, drop = !wholeSong && loudLufs != null && loudLufs > -100.0) + " " + TargetReach.why()
         }
         val drop = loudLufs
         if (!wholeSong && drop != null && abs(drop - target) <= TOLERANCE_LU && abs(song - target) > TOLERANCE_LU) {

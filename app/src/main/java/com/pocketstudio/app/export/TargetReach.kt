@@ -34,9 +34,16 @@ object TargetReach {
         return reached.takeIf { it < target - SHORT_LU && loss >= cap - AT_CAP }
     }
 
-    /** « −10,6 LUFS au lieu de −9 : plus fort, le son s'écraserait. » */
-    fun words(reached: Double, targetLufs: Double, drop: Boolean = false): String =
-        tr("%1\$s LUFS au lieu de %2\$s : plus fort, le son s'écraserait.", LoudnessTargets.format(reached), LoudnessTargets.formatTarget(targetLufs.toFloat()))
+    /**
+     * « −10,6 LUFS au lieu de −9 : plus fort, le son s'écraserait. »; [drop]: the value is the Drop's, said so (report 0.22.1:
+     * « −9,0 LUFS intégrés » right above read as the same song measured twice).
+     */
+    fun words(reached: Double, targetLufs: Double, drop: Boolean = false): String {
+        val r = LoudnessTargets.format(reached)
+        val t = LoudnessTargets.formatTarget(targetLufs.toFloat())
+        return if (drop) tr("Drop : %1\$s LUFS au lieu de %2\$s : plus fort, le son s'écraserait.", r, t)
+        else tr("%1\$s LUFS au lieu de %2\$s : plus fort, le son s'écraserait.", r, t)
+    }
 
     /** What it means, under the line. */
     fun why(): String = tr("Le master s'arrête avant d'écraser les coups : le morceau garde son punch, un peu moins fort que la cible.")

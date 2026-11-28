@@ -52,6 +52,7 @@
   "Avec les envois, chaque piste garde sa réverbe et son écho. Sans, ils sont dans des fichiers à part : tu les règles toi-même dans l'autre logiciel.": "Met de sends houdt elk spoor zijn galm en echo. Zonder staan ze in aparte bestanden: je stelt ze zelf in in de andere software.",
   "D'autres sons pour le même pad, selon la force du coup : les coups doux gardent le son du pad, les coups forts en jouent un autre. La batterie sonne plus vivante.": "Andere geluiden voor dezelfde pad, afhankelijk van hoe hard je slaat: zachte slagen houden het geluid van de pad, harde spelen een ander. De drums klinken levendiger.",
   "%1$s LUFS au lieu de %2$s : plus fort, le son s'écraserait.": "%1$s LUFS in plaats van %2$s: luider zou de klank geplet worden.",
+  "Drop : %1$s LUFS au lieu de %2$s : plus fort, le son s'écraserait.": "Drop: %1$s LUFS in plaats van %2$s: luider zou de klank geplet worden.",
   "Le master s'arrête avant d'écraser les coups : le morceau garde son punch, un peu moins fort que la cible.": "De master stopt voordat hij de klappen plet: het nummer houdt zijn punch, iets zachter dan het doel.",
   "Gros pads": "Grote pads",
   "Projets retrouvés dans la sauvegarde du téléphone : %d. Leurs sons n'y étaient pas : choisis-les à nouveau sur les pads et les pistes.": "Projecten teruggevonden in de back-up van de telefoon: %d. Hun geluiden zaten er niet in: kies ze opnieuw op de pads en sporen."

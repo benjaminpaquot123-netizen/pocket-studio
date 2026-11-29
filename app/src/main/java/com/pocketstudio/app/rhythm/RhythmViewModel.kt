@@ -673,7 +673,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      */
     private suspend fun awaitMovingStep(every: Int = 1) {
         // Rounded up: the reading lands just after the step starts, never just before it (twice in one step).
-        kotlinx.coroutines.delay((com.pocketstudio.ui.nanosToMovingStep(every = every) + 999_999L) / 1_000_000L)
+        // The main Handler counts whole ms and can wake up to 1 ms early: 2 ms of margin keeps the wake in the new step.
+        kotlinx.coroutines.delay((com.pocketstudio.ui.nanosToMovingStep(every = every) + 999_999L) / 1_000_000L + 2L)
     }
 
     /** The meters' pace (20 readings a second, as before: two steps of the grid in three), on the grid all the same. */

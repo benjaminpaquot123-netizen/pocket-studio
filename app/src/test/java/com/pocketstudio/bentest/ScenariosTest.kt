@@ -41,8 +41,9 @@ class ScenariosTest {
         var lostTouches = 0
         var chipShown = true
         var liveSound = true
-        /** The peaks the engine reads in turn while it sounds (a pad's attack starts low), then 0.5. */
+        /** The peaks the engine reads in turn while it sounds (a pad's attack starts low), then [level]. */
         val peaks = ArrayDeque<Float>()
+        var level = 0.5f
         /** The engine reads NaN while it plays. */
         var nan = false
         /** The engine stops by itself after this many readings while the Live plays (tour 9, C2); null: never. */
@@ -214,7 +215,7 @@ class ScenariosTest {
             if (behind && stopsBehind) playing = false
             if (playing && tab == "Live" && liveStopsAfter != null && ++liveReads > liveStopsAfter!!) playing = false
             val sound = playing && (tab != "Live" || liveSound)
-            return Sonde.Lecture(xruns, 0.2f, if (sound) peaks.removeFirstOrNull() ?: 0.5f else 0f, playing && nan, true, playing, cpuWorst = 0.3f, gapWorst = 1f)
+            return Sonde.Lecture(xruns, 0.2f, if (sound) peaks.removeFirstOrNull() ?: level else 0f, playing && nan, true, playing, cpuWorst = 0.3f, gapWorst = 1f)
         }
 
         override fun ouvrirStudio() = Unit
@@ -612,7 +613,7 @@ class ScenariosTest {
         assertTrue(scenarios(Studio().apply { pads = false }).pads().startsWith("non mesuré"))
         fails("aucun son ne sort") { scenarios(Studio().apply { liveSound = false }).pads() }
         // The peak said is the pad's loudest, not the first read above the threshold (report 0.22.1-3: « crête 0.00 »).
-        val soft = Studio().apply { peaks.addAll(listOf(0.003f, 0.2f, 0.45f, 0.1f)) }
+        val soft = Studio().apply { peaks.addAll(listOf(0.003f, 0.2f, 0.45f)); level = 0.1f }
         val said = scenarios(soft).pads()
         assertTrue(said, said.contains("crête 0.450"))
     }

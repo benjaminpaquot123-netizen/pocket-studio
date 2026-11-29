@@ -870,6 +870,9 @@ class Scenarios(
 
     private val UNDO = arrayOf("top_undo", "thumb_undo")
 
+    /** How long a pad heard is listened to more for its peak. */
+    private val PAD_ECOUTE_MS = 1_000L
+
     /** [types] added one by one to strip [ch] by its sheet's list: each one in the project before the next. */
     private fun ajouter(ch: Int, types: List<String>) {
         bandeau(ch)
@@ -981,13 +984,17 @@ class Scenarios(
         val started = attendre(liveMs) { sonde.lire().playing }
         var peak = 0f
         val heard = started && attendre(liveMs) { peak = maxOf(peak, sonde.lire().peak); peak > EssaiEclair.NIVEAU_MIN }
+        // Heard: listened to a little longer, so the peak said is the pad's loudest, not the first read above the
+        // threshold (report 0.22.1-3: « crête 0.00 » for a pad that sounds).
+        if (heard) attendre(minOf(liveMs, PAD_ECOUTE_MS)) { peak = maxOf(peak, sonde.lire().peak); false }
         runCatching { if (j.exists("live_stop_all")) j.tap("live_stop_all") }
         runCatching { j.tap("tab_Structure") }
         e.arreter()
         check(started) { "pad $pad touché, le moteur ne joue pas" }
-        check(heard) { "pad $pad touché, le moteur joue mais aucun son ne sort : crête ${fmt(peak)}" }
-        bilan(step, "crete" to fmt(peak))
-        return "pad $pad : le son sort (crête ${fmt(peak)})"
+        val crete = String.format(Locale.ROOT, "%.3f", peak)
+        check(heard) { "pad $pad touché, le moteur joue mais aucun son ne sort : crête $crete" }
+        bilan(step, "crete" to crete)
+        return "pad $pad : le son sort (crête $crete)"
     }
 
     private fun versProjets() {

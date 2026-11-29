@@ -77,8 +77,8 @@ class Tour9TutoPlainWordsT7Test {
                     val (c, i) = at
                     val shown = TutoUi(TutoProgress(style, TutoLevel.Facile, current = chapters[c].steps[i].id), chapters, c, i)
                     PocketStudioTheme {
-                        TutoPanel(shown, canShow = true, actions = TutoActions(), reducedMotion = true, map = tutoMap(style),
-                            kit = { Text("Kit", modifier = Modifier.testTag("tuto_kit")) })
+                        // No kit card: since T15 it shows on its first step only; under it the lines stay folded (TutoBigFontTest).
+                        TutoPanel(shown, canShow = true, actions = TutoActions(), reducedMotion = true, map = tutoMap(style))
                     }
                 }
             }

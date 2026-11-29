@@ -488,6 +488,9 @@ fun PianoRoll(
                     )
                 }
                 BarRuler(clip, hScroll, stepWidth, keysWidth, if (selection.isNotEmpty() || selectMode) targetBar else -1, barSteps) { bar ->
+                    // Tour 9, T8: while the tutorial waits for dotted notes, a bar touched does not choose its notes (the
+                    // selection's tools would push the line and the grid down under the finger).
+                    if (tutoOn && !selectMode && selection.isEmpty() && hints.any { h -> clip.notes.none { n -> n.pitch == h.pitch && n.start == h.start } }) return@BarRuler
                     // A bar touched: its notes chosen (Copier, Supprimer…), and the bar a paste goes on.
                     targetBar = bar
                     selection = NoteEdits.inBar(clip, bar, barTicks)
@@ -1121,6 +1124,13 @@ private fun Grid(
                                 return@awaitEachGesture
                             }
                             val note: Note = found
+                            // Tour 9, T8 (blocker): while the tutorial waits for dotted notes, a written note is not chosen
+                            // by a touch: the selection's tools (two rows, three on a tablet) took the one-row tool line's
+                            // place and the line, the bar numbers and the grid jumped down; the next taps missed the dotted
+                            // notes. A tap writes the dotted note in its reach (if any); a long press opens the note's menu.
+                            val tutoLeft = if (selection.isEmpty() && com.pocketstudio.app.tuto.TutoHints.active && hints.isNotEmpty())
+                                hints.filter { h -> clip.notes.none { it.pitch == h.pitch && it.start == h.start } } else emptyList()
+                            val keepStill = tutoLeft.isNotEmpty()
                             down.consume()
                             val nearEnd = down.position.x > note.end / TICK.toFloat() * stepPx - stepPx * 0.35f
                             var moved = false
@@ -1161,8 +1171,12 @@ private fun Grid(
                                 }
                                 held > 450 -> {
                                     haptics.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
-                                    select(selection + note)
+                                    if (!keepStill) select(selection + note)
                                     menu = note to down.position
+                                }
+                                keepStill -> tutoTapTarget(tickAt(down.position.x), pitchAt(down.position.y), tutoLeft)?.let { dotted ->
+                                    val chord = dottedTouch(dotted, hints, clip, chordMode)
+                                    if (chord.size > 1) actions.replaceClip(chord.fold(clip) { c, n -> c.add(n) }, null) else actions.add(dotted)
                                 }
                                 else -> select(if (note in selection) selection - note else selection + note)
                             }

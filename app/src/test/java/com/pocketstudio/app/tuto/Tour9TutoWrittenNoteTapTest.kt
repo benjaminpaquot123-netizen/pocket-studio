@@ -95,6 +95,14 @@ class Tour9TutoWrittenNoteTapTest {
     }
 
     @Test
+    @Config(qualifiers = "w800dp-h1280dp")
+    fun onATabletATapOnAWrittenNoteKeepsTheGridStill() = aTapOnAWrittenNoteKeepsTheGridStill()
+
+    @Test
+    @Config(fontScale = 2.0f)
+    fun atTwiceTheFontATapOnAWrittenNoteKeepsTheGridStill() = aTapOnAWrittenNoteKeepsTheGridStill()
+
+    @Test
     fun aLongPressOnAWrittenNoteOpensItsMenuWithoutMovingTheGrid() {
         show()
         val line = bounds("tuto_notes_left")

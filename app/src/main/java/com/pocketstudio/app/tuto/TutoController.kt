@@ -387,7 +387,13 @@ class TutoController(
             return
         }
         val i = (at + by).coerceIn(0, flat.lastIndex)
+        // Tour 9, series 3 (N2): the second « Suivant » on a step to make, not made, went on without a word; the next
+        // step says the one left stays to do (the end lists it).
+        val leftUndone = by > 0 && skipSaid == u.current.id && u.current.id !in u.progress.done
         save(u.progress.copy(current = flat[i].id))
+        if (leftUndone && _ui.value?.current?.id == flat[i].id && _ui.value?.made == null) {
+            _ui.value = _ui.value?.copy(made = com.pocketstudio.model.i18n.tr("Étape passée sans la faire : elle reste à faire, la fin du tuto te la rappellera."))
+        }
     }
 
     /** « Il te reste… » closed: back to the step shown. */

@@ -105,7 +105,8 @@ class TutoLot5ControllerTest {
         assertTrue("the panel open to read it", c.ui.value!!.open)
         c.next(); idle()
         assertEquals("key", c.ui.value!!.current.id)
-        assertNull("said no more on the next step", c.ui.value!!.made)
+        // Tour 9, series 3 (N2): the next step says only that the one left stays to do (no more of the first warning).
+        assertEquals("the next step says the one left stays to do", com.pocketstudio.model.i18n.tr("Étape passée sans la faire : elle reste à faire, la fin du tuto te la rappellera."), c.ui.value!!.made)
         // A step done, or one to listen to, goes on at once.
         c.goTo(0, 0); idle()
         c.next(); idle()

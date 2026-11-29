@@ -1,0 +1,8 @@
+lang=es
+device=phone
+font=200
+fresh=reel
+gestes.max=300
+mission=tuto-facile
+timeout.minutes=120
+niveau=0

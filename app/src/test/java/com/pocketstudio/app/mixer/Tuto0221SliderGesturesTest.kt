@@ -129,6 +129,28 @@ class Tuto0221SliderGesturesTest {
         assertTrue("the send in the dialog did not follow the bench's finger from $thumbX,$y: $changes", changes.isNotEmpty() && changes.last() > 0.3f)
     }
 
+    /**
+     * Seat d #190/#191: the bench's line put the send's « poignée » at the slider's node edge (51 px at 0 %), where
+     * the 28 dp thumb is not drawn and a finger is not taken. The cap is drawn half a thumb inside the edge.
+     */
+    @Test
+    fun t10_theBenchsSwipeFromThePoigneeTheReadingGivesMovesTheSend() {
+        sendInADialog()
+        changes.clear()
+        val m = InstrumentationRegistry.getInstrumentation().targetContext.resources.displayMetrics
+        val b = com.pocketstudio.app.human.BenchWindows.drawnBounds(compose.onNodeWithTag("send").fetchSemanticsNode(), m)
+        val lines = com.pocketstudio.app.human.ScreenText(compose, m, reads = true, rtl = false).read().lines
+        val line = lines.firstOrNull { "poignée @" in it && "Envoi" in it } ?: lines.firstOrNull { "poignée @" in it }
+        assertTrue("no line gives the send's poignée: $lines", line != null)
+        val g = Regex("poignée @ (\\d+),(\\d+)").find(line!!)!!.groupValues
+        val x = g[1].toFloat()
+        val y = g[2].toFloat()
+        assertTrue("the poignée of a 0 % send ($x) is not on its drawn thumb (${b.left + 14 * m.density}): $line",
+            kotlin.math.abs(x - (b.left + 14 * m.density)) <= 2f)
+        benchSwipe(x, y, b.left + b.width * 0.45f, y)
+        assertTrue("the send did not follow the bench's finger from its poignée $x,$y: $changes", changes.isNotEmpty() && changes.last() > 0.3f)
+    }
+
     private val volumes = mutableListOf<Pair<Int, Float>>()
 
     private fun showPro() {

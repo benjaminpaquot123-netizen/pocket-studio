@@ -1,0 +1,48 @@
+Écran 140 (588x1278)
+bouton (dossier ouvert) ✓ « マイプロジェクト 1 » @ 107,42
+bouton « プロ » @ 242,42
+bouton « A » ▾ @ 318,42
+bouton ● @ 393,42
+bouton ▶ « このパート » @ 468,42
+icône (trois points reliés) @ 543,42
+bouton « 132  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « リミックス 分離 » [coupé] @ 47,186
+bouton « ベース Plaits » @ 137,186
+bouton « コード プラック » @ 262,186
+bouton « メロディ フィルターリード » ⋮ @ 449,186
+image ← @ 10,187
+image → @ 577,187
+texte « パート：A » @ 69,249
+bouton « 鍵盤 » [coupé] @ 64,281
+bouton « ノート » [coupé, sélectionné] @ 175,281
+icône (poubelle et traits) «  空にする » [coupé] @ 493,284
+texte « トラックの音を設定 ↓ » @ 144,355
+bouton ● «  メロディを録音 » @ 217,445
+icône (chronomètre) «  1 » @ 471,445
+bouton « ? » @ 548,448
+icône (liste) « チャプター » @ 444,533
+icône ⌄ @ 531,533
+texte « リフ チャプター 7/16 · ステップ 3/3 · プロ » @ 207,533
+texte « あなたの番：メロディトラックで「トラックの音を設定 ↓」をタップしよう。このボタンはノートのページのいちばん上、「鍵盤」と「ノート」のすぐ下にある（見えないときはページを上にスクロール）。それから「カットオフ」と「レゾナンス」をそれぞれ 15 以上上げよう。リフが鋭く鳴って噛みつく。 » [coupé] @ 294,632
+texte « ▸ なぜ？ » @ 294,692
+icône « 続きを読む » ⌄ @ 294,741
+bouton (doigt qui touche) «   自分でやる » @ 294,813
+bouton ▶ «  例を聴く » @ 154,897
+bouton (œil) «  見せて » @ 433,897
+icône ← «  前へ » @ 77,978
+icône « 次へ  » → @ 511,978
+icône ↶ « 元に戻す » @ 72,1062
+icône ↷ « やり直す » [désactivé] @ 180,1062
+bouton ▶ « 曲 » @ 288,1062
+texte « 132 テンポ » @ 402,1062
+icône (trois points reliés) « シェア » @ 516,1062
+onglet (ligne brisée et points) « 構成 » @ 54,1158
+onglet (touches de piano) « サウンド » [sélectionné] @ 174,1158
+onglet (curseurs) « ミックス » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋯ « その他 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

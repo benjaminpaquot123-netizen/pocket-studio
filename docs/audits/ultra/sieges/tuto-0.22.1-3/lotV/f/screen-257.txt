@@ -1,0 +1,49 @@
+Écran 257 (616x1371)
+icône (dossier ouvert) ✓ « 내 프로젝트 1 저장됨 » @ 164,42
+texte « 프로 » @ 355,42
+bouton ● @ 427,42
+bouton ▶ « 이 파트 » @ 499,42
+icône (trois points reliés) @ 571,42
+bouton « 122  BPM » @ 73,114
+icône « 드롭 2 마디 65/96 » ▾ @ 222,114
+bouton (flèches en boucle) « 루프 » [état « 꺼짐 »] @ 474,114
+bouton « ? » @ 571,114
+image (courbe) @ 0,0
+texte « 새 곡선: 아래에 그려 보세요. » @ 176,171
+texte « 비우기 » @ 430,232
+texte « 코드 » @ 105,215
+icône (poubelle) @ 526,232
+texte « 필터 컷오프 » @ 104,252
+texte « 소리를 열거나 (밝게) 닫아요 (먹먹하게): 필터 스윕. » @ 416,310
+bouton (curseurs) «  설정 보기 » @ 147,388
+bouton « 루프 » [sélectionné] @ 98,469
+bouton « 파트별 » @ 204,469
+bouton « 곡 » @ 303,469
+texte « 루프가 돌 때마다 같은 곡선 (64스텝). » @ 201,528
+texte « 곡의 일부에서 이 설정을 바꾸려면 (시작에서 더 크게…) “곡”을 고르세요. » @ 308,578
+bouton (pinceau) « 그리기 » [sélectionné] @ 119,651
+bouton (courbe) « 직선 » @ 250,651
+texte « 다듬기 » @ 362,651
+icône (loupe −) [désactivé] @ 90,729
+icône (loupe +) @ 190,729
+texte « ×1 » @ 140,729
+texte « 손가락으로 그리세요. 빠르게 두 번 탭하면 포인트가 지워져요. “다듬기”는 떨린 선을 부드럽게, “실행 취소”는 되돌려요. » @ 308,828
+texte « 18.0 kHz » @ 94,902
+icône (liste) « 챕터 » @ 487,971
+texte « 이펙트 14/17장 · 2/2단계 · 프로 » @ 236,971
+icône ⌃ @ 559,971
+icône « 직접 해 보세요: 빌드업에서 “코드” 트랙 필터의 “컷오프”를 오토메이션하세요. “설정 오토메이션”, “코드”, “필터 (스윕)”, “파트별”, 그리고 올라가는 곡선. 읽기 » ⌃ @ 308,1070
+icône ↶ « 실행 취소 » @ 77,1155
+icône ↷ « 다시 실행 » [désactivé] @ 189,1155
+bouton ▶ « 곡 » @ 302,1155
+texte « 122 템포 » @ 421,1155
+icône (trois points reliés) « 공유 » @ 539,1155
+onglet (ligne brisée et points) « 구성 » @ 56,1251
+onglet (touches de piano) « 사운드 » @ 181,1251
+onglet (curseurs) « 믹스 » [sélectionné] @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « 더보기 » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  메모 » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « 피드백 모드 » @ 176,1341

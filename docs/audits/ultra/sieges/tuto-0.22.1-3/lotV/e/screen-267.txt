@@ -1,0 +1,50 @@
+Écran 267 (900x1509)
+icône (dossier ouvert) ✓ « Phrygian Drop » @ 127,42
+bouton « Pro » @ 283,42
+bouton « D · Drop » ▾ @ 406,42
+icône ↶ @ 526,42
+bouton ● @ 598,42
+bouton ▶ « dieser Teil » @ 677,42
+bouton ▶ « der Song » @ 775,42
+icône (trois points reliés) @ 855,42
+bouton « 132  BPM » @ 83,123
+icône « Intro Takt 1/128 » ▾ @ 264,123
+bouton (flèches en boucle) « Loop » [état « aus »] @ 743,123
+bouton « ? » @ 855,123
+onglet « Drums 16 Pads » @ 87,204
+onglet « Vocals Mikrofon » @ 253,204
+onglet « Remix Trennen » @ 423,204
+bouton « Akkorde Pluck » @ 589,204
+bouton « Bass Runder » ⋮ @ 762,204
+icône « Sound » ♪ [coupé] @ 868,205
+image → @ 889,205
+texte « Teil: D · Drop » @ 107,273
+texte « A♭ » [coupé] @ 84,311
+texte « G » @ 84,343
+texte « G♭ » @ 84,385
+texte « F » @ 84,427
+texte « E » @ 84,469
+texte « E♭ » @ 84,511
+texte « D » @ 84,553
+texte « D♭ » @ 84,595
+texte « C2 » [coupé] @ 84,626
+dessin [coupé] @ 492,468
+texte « Velocity » @ 84,661
+texte « Kästchen antippen: Note hinzufügen. Note antippen: auswählen. Lang drücken: ihr Menü (kopieren, löschen…). Ziehen: verschieben, am Ende: verlängern. Zahlen oben: ein ganzer Takt. Untere Leiste: ziehen, um die Velocity einzustellen. » [coupé] @ 450,791
+texte « Teile deinen Track Kapitel 16/16 · Schritt 2/2 · Pro » @ 366,895
+icône (liste) « Kapitel » @ 759,896
+icône ⌄ @ 843,896
+texte « Du bist dran: Tippe auf „Teilen“ und schick deinen Track. „kein Solo vergessen“: Keine Spur ist auf Solo geblieben und spielt allein. » @ 450,1030
+texte « ▸ Warum? » @ 450,1128
+bouton (doigt qui touche) «   Bring mich hin » @ 450,1197
+icône ← «  Zurück » @ 105,1281
+icône « Weiter  » → @ 798,1281
+onglet (ligne brisée et points) « Struktur » @ 85,1389
+onglet (touches de piano) « Sounds » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋯ « Mehr » @ 815,1389
+texte « ●  REC » @ 652,1479
+texte « ✎  Notieren » @ 758,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback-Modus » @ 308,1479

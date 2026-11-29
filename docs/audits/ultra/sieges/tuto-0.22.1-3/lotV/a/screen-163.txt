@@ -1,0 +1,65 @@
+Écran 163 (616x1371)
+icône (dossier ouvert) ✓ « Mój projekt 1 Zapisano » @ 149,42
+bouton « Prosty » @ 340,42
+bouton ● @ 427,42
+bouton ▶ « ta część » @ 499,42
+icône ⋮ @ 571,42
+bouton « 132  Tempo » @ 83,114
+icône « Intro takt 1/128 » ▾ @ 244,114
+bouton « ? » @ 571,114
+icône « Część: F · Build-up » ▾ @ 132,180
+bouton « Wszystkie pady » [coupé] @ 148,228
+texte « Takt » @ 64,301
+bouton « ? » @ 107,300
+texte « ◀ » @ 174,300
+bouton « 1 » @ 255,300
+bouton « 2 » @ 336,300
+bouton « 3 » @ 417,300
+bouton « 4 » [sélectionné] @ 498,300
+texte « ▶ » [désactivé] @ 78,381
+bouton « Podążaj » @ 189,381
+texte « Takt 4/4 » @ 98,449
+texte « Klaśnięcie » @ 112,478
+bouton « 1 » [état « uderzenie, siła 90 % »] @ 73,552
+bouton [état « uderzenie, siła 91 % »] @ 141,552
+bouton [état « uderzenie, siła 92 % »] @ 208,551
+bouton [état « uderzenie, siła 93 % »] @ 275,551
+bouton « 2 » [état « uderzenie, siła 93 % »] @ 342,551
+bouton [état « uderzenie, siła 94 % »] @ 409,551
+bouton [état « uderzenie, siła 95 % »] @ 476,551
+bouton [état « uderzenie, siła 96 % »] @ 543,551
+bouton « 3 » [état « uderzenie, siła 97 % »] @ 73,636
+bouton [état « uderzenie, siła 98 % »] @ 141,636
+bouton [état « uderzenie, siła 98 % »] @ 208,635
+bouton [état « uderzenie, siła 99 % »] @ 275,635
+bouton « 4 » [état « pusty »] @ 342,635
+bouton [état « pusty »] @ 409,635
+bouton [état « pusty »] @ 476,635
+bouton [état « pusty »] @ 543,635
+texte « wszystko » @ 189,723
+texte « 1/2 » @ 290,723
+texte « 1/4 » @ 365,723
+texte « Wypełnij » @ 83,723
+texte « ⇠ » @ 209,795
+texte « ⇢ » @ 284,795
+texte « Wyczyść » @ 382,795
+texte « Przesunięcie » @ 110,795
+texte « Wyczyść · Takt 4 » @ 141,867
+texte « Przejścia: od jednej części do następnej Rozdział 12/15 · Krok 1/2 · Łatwy » @ 221,964
+icône (liste) « Rozdziały » @ 472,965
+icône ⌃ @ 559,965
+icône (rond coché) « Udało się Następny krok » → @ 308,1071
+icône ↶ « Cofnij » @ 77,1155
+image ↷ @ 189,1145
+bouton ▶ « utwór » @ 302,1155
+texte « 132 Tempo » @ 421,1155
+icône ⋮ « Więcej » @ 539,1155
+onglet (lignes et note) « Mój utwór » @ 56,1251
+onglet (quatre carrés) « Rytm » [sélectionné] @ 181,1251
+onglet (touches de piano) « Klawiatura » @ 307,1251
+onglet (curseurs) « Miks » @ 433,1251
+onglet (trois points reliés) « Udostępnij » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Zanotuj » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Tryb uwag » @ 176,1341

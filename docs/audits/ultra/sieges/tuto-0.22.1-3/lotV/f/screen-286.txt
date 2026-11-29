@@ -1,0 +1,19 @@
+Écran 286 (616x1371)
+texte « A부터 Z까지 튜토리얼 » @ 272,60
+icône ✕ @ 556,60
+bouton « 5 베이스 » (rond coché) [coupé] @ 308,115
+bouton « 6 저음과 펌핑 » (rond coché) @ 308,168
+bouton « 7 피아노 스탭 » (rond coché) @ 308,249
+bouton « 8 아르페지오 » (rond coché) @ 308,330
+bouton « 9 첫 번째 파트: 그루브, 기본 루프 » (rond coché) @ 308,411
+bouton « 10 파트 이해하기 » (rond coché) @ 308,492
+bouton « 11 파트를 만들어 보세요 » (rond coché) @ 308,573
+bouton « 12 파트를 정리하세요 » (rond coché) @ 308,654
+bouton « 13 트랜지션 » (rond coché) @ 308,735
+bouton « 14 이펙트 » (rond coché) @ 308,816
+bouton « 15 믹스 » (rond coché) @ 308,897
+bouton « 16 마스터링 » (rond coché) @ 308,978
+bouton « 17 곡을 공유하세요 0/1 » @ 308,1059
+bouton « 쉬움으로 돌아가기 » @ 308,1143
+bouton ↺ «  튜토리얼 다시 시작 (빈 새 프로젝트) » @ 308,1227
+texte « 튜토리얼 나가기 (나중에 이어 할 수 있어요) » @ 308,1311

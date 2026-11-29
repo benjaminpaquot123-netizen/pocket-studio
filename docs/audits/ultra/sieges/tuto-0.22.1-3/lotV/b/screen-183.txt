@@ -1,0 +1,53 @@
+Écran 183 (588x1278)
+icône (dossier ouvert) ✓ @ 123,42
+bouton « Basit » @ 291,42
+bouton ● @ 381,42
+bouton ▶ « bu bölüm » @ 462,42
+icône ⋮ @ 543,42
+bouton « 132 Tempo » @ 83,144
+icône « Giriş ölçü 1/128 » ▾ @ 292,144
+bouton « ? » @ 543,144
+icône « Bölüm: D · Drop » ▾ @ 183,240
+texte « Zil » @ 81,312
+bouton « 1 » [allumé, état « vuruş, güç %100 »] @ 70,395
+bouton [état « boş »] @ 133,395
+bouton [état « boş »] @ 197,396
+bouton [état « boş »] @ 261,396
+bouton « 2 » [état « boş »] @ 325,396
+bouton [état « boş »] @ 389,396
+bouton [état « boş »] @ 453,396
+bouton [état « boş »] @ 517,396
+bouton « 3 » [état « boş »] @ 70,474
+bouton [état « boş »] @ 133,474
+bouton [état « boş »] @ 197,475
+bouton [état « boş »] @ 261,475
+bouton « 4 » [état « boş »] @ 325,475
+bouton [état « boş »] @ 389,475
+bouton [état « boş »] @ 453,475
+bouton [état « boş »] @ 517,475
+texte « Doldur » @ 102,560
+texte « tümü » @ 226,560
+texte « 1/2 » @ 331,560
+texte « 1/4 » @ 416,560
+texte « Kayma » @ 112,632
+texte « ⇠ » @ 212,632
+texte « ⇢ » @ 287,632
+texte « Temizle » @ 412,632
+texte « Vuruş eklemek için bir kutuya dokun, birkaç tane boyamak için parmağını kaydır. Bir vuruşa uzun bas: güç ve roll'lar (×2 ile ×8). » [coupé] @ 294,754
+icône (coupe) « Bravo, aşama bitti! » @ 136,921
+icône « Sonraki aşama » → @ 373,921
+icône ⌃ @ 531,921
+bouton ▶ « şarkı » @ 294,1047
+texte « 132 Tempo » @ 409,1046
+icône ↶ « Geri al » @ 69,1046
+image ↷ @ 188,1026
+icône ⋮ « Diğer » @ 527,1046
+onglet (lignes et note) « Şarkım » @ 54,1158
+onglet (quatre carrés) « Ritim » [sélectionné] @ 174,1158
+onglet (touches de piano) « Klavye » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Paylaş » @ 534,1158
+texte « ●  REC » @ 310,1248
+texte « ✎  Not al » @ 435,1248
+texte « ⋯ » @ 540,1248
+texte « Geri bildirim modu » @ 133,1248

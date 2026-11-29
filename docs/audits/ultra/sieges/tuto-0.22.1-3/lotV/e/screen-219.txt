@@ -1,0 +1,54 @@
+Écran 219 (900x1509)
+icône (dossier ouvert) ✓ « Mein Projekt 1 » @ 224,42
+bouton « Pro » @ 478,42
+icône ↶ @ 553,42
+icône ↷ [désactivé] @ 625,42
+bouton ● @ 697,42
+bouton ▶ « dieser Teil » @ 776,42
+icône (trois points reliés) @ 855,42
+bouton « 132  BPM » @ 83,123
+icône « Intro Takt 1/128 » ▾ @ 264,123
+bouton (flèches en boucle) « Loop » [état « aus »] @ 743,123
+bouton « ? » @ 855,123
+image (courbe) @ 0,0
+bouton « Über den ganzen Teil · 4 Takte » [coupé] @ 274,162
+texte « Steps von Teil D (jeder Teil hat seine eigenen). » @ 321,202
+texte « Um diese Einstellung über einen Teil des Songs zu ändern (lauter am Anfang…), wähl „Song“. » @ 450,265
+bouton (pinceau) « Zeichnen » [sélectionné] @ 142,346
+bouton (courbe) « Linie » @ 321,346
+texte « Glätten » @ 467,346
+icône (loupe −) [désactivé] @ 580,346
+icône (loupe +) @ 688,346
+texte « ×1 » @ 634,346
+texte « Zeichne mit dem Finger; zweimal schnell tippen löscht einen Punkt. „Glätten“ macht eine zittrige Linie weich, „Rückgängig“ nimmt sie zurück. » @ 450,463
+texte « 18,0 kHz » @ 81,555
+texte « 849 Hz » @ 82,642
+texte « 40 Hz » @ 82,732
+texte « Schlag » @ 81,786
+texte « 1 » @ 134,786
+texte « 2 » @ 319,786
+texte « 3 » @ 503,786
+texte « 4 » @ 686,786
+titre « MASTER-AUSGANG » [état « Aufgeklappt »] @ 214,886
+bouton « ? » @ 363,886
+texte « Lautstärke: — » @ 136,938
+texte « Master-Lautstärke » [coupé] @ 397,1015
+texte « −6,0 dB » [coupé] @ 805,1018
+texte « Die Effekte Kapitel 13/16 · Schritt 2/2 · Pro » @ 366,1083
+icône (liste) « Kapitel » @ 759,1084
+icône ⌃ @ 843,1084
+icône « Du bist dran: Automatisiere den Filter der Spur „Melodie“ im Drop: „Eine Einstellung automatisieren“, „Melodie“, „Filter Cutoff“, „Pro Teil“, und zeichne auf den Loop des Drops (1 Takt) eine Kurve, die bis zur Mitte steigt und dann wieder fällt: Der Filter öffnet und schließt sich in jedem Takt. Lesen » ⌃ @ 450,1196
+icône ↶ « Rückgängig » @ 127,1292
+icône ↷ « Wiederholen » [désactivé] @ 317,1292
+bouton ▶ « der Song » @ 494,1292
+texte « 132 Tempo » @ 650,1292
+icône (trois points reliés) « Teilen » @ 796,1292
+onglet (ligne brisée et points) « Struktur » @ 85,1389
+onglet (touches de piano) « Sounds » @ 268,1389
+onglet (curseurs) « Mix » [sélectionné] @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋯ « Mehr » @ 815,1389
+texte « ●  REC » @ 652,1479
+texte « ✎  Notieren » @ 758,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback-Modus » @ 308,1479

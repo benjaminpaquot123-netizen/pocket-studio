@@ -1,0 +1,47 @@
+Écran 19 (588x1278)
+bouton (dossier ouvert) ✓ « マイプロジェクト 1 » @ 107,42
+bouton « プロ » @ 242,42
+bouton « A » ▾ @ 318,42
+bouton ● @ 393,42
+bouton ▶ « このパート » @ 468,42
+icône (trois points reliés) @ 543,42
+bouton « 132  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « ドラム 16パッド » [sélectionné] @ 79,183
+onglet « ボーカル マイク » @ 225,183
+onglet « リミックス 分離 » @ 384,183
+bouton «  トラック » + [coupé] @ 520,183
+image → @ 577,184
+texte « パート：A » @ 69,243
+bouton « エフェクト » [coupé] @ 116,272
+texte « スウィング » @ 102,319
+bouton « ? » @ 183,318
+texte « 0% » @ 528,318
+texte « 目標: 7% » @ 82,366
+texte « − » [désactivé] @ 85,428
+curseur [état « 0% », à 0 %, poignée @ 135,428] @ 294,428
+texte « + » @ 502,428
+icône (liste) « チャプター » @ 444,554
+texte « テンポとキー チャプター 1/16 · ステップ 4/4 · プロ » @ 207,554
+icône ⌄ @ 531,554
+texte « あなたの番：スウィングをほんの少し（7 %。4〜10 % ならOK）入れよう：細かいハイハットがかすかに遅れて、リズムがよろけずに息をする。 » @ 294,671
+texte « ▸ なぜ？ » @ 294,749
+bouton (doigt qui touche) «   自分でやる » @ 294,813
+bouton ▶ «  例を聴く » @ 154,897
+bouton (œil) «  見せて » @ 433,897
+icône ← «  前へ » @ 77,978
+icône « 次へ  » → @ 511,978
+icône ↶ « 元に戻す » @ 72,1062
+icône ↷ « やり直す » [désactivé] @ 180,1062
+bouton ▶ « 曲 » @ 288,1062
+texte « 132 テンポ » @ 402,1062
+icône (trois points reliés) « シェア » @ 516,1062
+onglet (ligne brisée et points) « 構成 » @ 54,1158
+onglet (touches de piano) « サウンド » [sélectionné] @ 174,1158
+onglet (curseurs) « ミックス » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋯ « その他 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

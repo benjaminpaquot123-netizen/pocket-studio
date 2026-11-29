@@ -1,0 +1,28 @@
+Écran 14 (540x1170)
+dessin @ 270,55
+texte « Kunci nada lagu » @ 212,127
+texte « Tutup » @ 458,127
+texte « Nada dasar lagu: tidak ada » @ 201,198
+texte « Tangga nada » @ 111,254
+bouton « Mayor » @ 86,326
+bouton « Minor » @ 216,326
+bouton « Dorian » @ 349,326
+bouton « Penta minor » @ 126,407
+bouton « Penta mayor » @ 344,407
+bouton « Blues » @ 81,488
+bouton « Frigia » @ 204,488
+bouton « Minor harmonik » @ 152,569
+texte « Kunci nada » @ 99,640
+bouton « C » @ 63,712
+bouton « C♯ » @ 150,712
+bouton « D » @ 237,712
+bouton « E♭ » @ 324,712
+bouton « E » @ 411,712
+bouton « F » @ 63,793
+bouton « F♯ » @ 150,793
+bouton « G » @ 237,793
+bouton « A♭ » @ 324,793
+bouton « A » @ 411,793
+bouton « B♭ » @ 63,874
+bouton « B » @ 150,874
+image (rond coché) @ 58,983

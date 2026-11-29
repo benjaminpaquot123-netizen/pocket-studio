@@ -1,0 +1,49 @@
+Écran 97 (616x1371)
+icône (dossier ouvert) ✓ « 내 프로젝트 1 저장됨 » @ 125,42
+texte « 프로 » @ 277,42
+bouton « A » ▾ @ 352,42
+bouton ● @ 427,42
+bouton ▶ « 이 파트 » @ 499,42
+icône (trois points reliés) @ 571,42
+bouton « 122  BPM » @ 73,114
+bouton « ? » @ 571,114
+onglet « 드럼 16패드 » [sélectionné] @ 68,183
+onglet « 보컬 마이크 » @ 188,183
+onglet « 리믹스 분리 » @ 308,183
+bouton + «  트랙 » @ 446,183
+texte « 파트: A » @ 51,243
+bouton « 메트로놈 » @ 105,342
+bouton « 카운트인 » @ 243,342
+bouton « ? » @ 339,342
+bouton « 이펙트 » @ 523,342
+texte « 스윙 » @ 64,412
+bouton « ? » @ 107,411
+texte « 0% » @ 556,411
+texte « 목표: 33% » @ 86,459
+texte « − » [désactivé] @ 85,521
+curseur [état « 0% », à 0 %, poignée @ 135,521] @ 308,521
+texte « + » @ 530,521
+icône (liste) « 챕터 » @ 487,647
+texte « 하이햇, 북 테두리, 스윙 4/17장 · 4/5단계 · 프로 » @ 236,647
+icône ⌄ @ 559,647
+texte « 직접 해 보세요: 스윙을 33%로 맞추세요. 짝수 16분음표가 조금 늦게 와요. 시카고 하우스(MPC 기준 55-60%)와 뉴욕 하우스(MPC 기준 70-80%) 사이예요. » @ 308,764
+texte « ▸ 왜요? » @ 308,842
+bouton (doigt qui touche) «   직접 할게요 » @ 308,906
+bouton ▶ «  예시 듣기 » @ 161,990
+bouton (œil) «  보여 주세요 » @ 454,990
+icône ← «  이전 » @ 75,1071
+icône « 다음  » → @ 541,1071
+icône ↶ « 실행 취소 » @ 77,1155
+icône ↷ « 다시 실행 » [désactivé] @ 189,1155
+bouton ▶ « 곡 » @ 302,1155
+texte « 122 템포 » @ 421,1155
+icône (trois points reliés) « 공유 » @ 539,1155
+onglet (ligne brisée et points) « 구성 » @ 56,1251
+onglet (touches de piano) « 사운드 » [sélectionné] @ 181,1251
+onglet (curseurs) « 믹스 » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « 더보기 » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  메모 » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « 피드백 모드 » @ 176,1341

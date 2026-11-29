@@ -1,0 +1,43 @@
+Écran 177 (616x1371)
+icône (dossier ouvert) ✓ « Mój projekt 1 Zapisano » @ 149,42
+bouton « Prosty » @ 340,42
+bouton ● @ 427,42
+bouton ▶ « ta część » @ 499,42
+icône ⋮ @ 571,42
+bouton « 132  Tempo » @ 83,114
+icône « Intro takt 1/128 » ▾ @ 244,114
+bouton « ? » @ 571,114
+bouton « ↺ Wszystko od nowa » @ 151,180
+texte « Twoja kolej: podgłośnij to, co ma być słychać, przycisz to, co przeszkadza. Dotknij ▶, by posłuchać ścieżki osobno. » @ 311,285
+bouton « Perkusja ▸ » [état « zamknięte »] @ 75,393
+curseur [coupé, état « Normalnie », à 80 %, poignée @ 100,450] @ 84,450
+texte « Bas » @ 216,393
+curseur [coupé, état « Normalnie », à 80 %, poignée @ 232,450] @ 216,450
+texte « Akordy » @ 339,393
+curseur [coupé, état « −5 », à 59 %, poignée @ 344,450] @ 339,450
+texte « Melodia » @ 462,393
+curseur [coupé, état « −5 », à 59 %, poignée @ 467,450] @ 462,450
+curseur [coupé, état « −6 », à 60 %, poignée @ 549,446] @ 549,450
+icône (liste) « Rozdziały » @ 472,516
+texte « Udostępnij swój utwór Rozdział 15/15 · Krok 1/1 · Łatwy » @ 221,516
+icône ⌄ @ 559,516
+texte « Twoja kolej: dotknij „Udostępnij”: aplikacja robi z utworu plik dźwiękowy do wysłania. „M4A” daje lekki plik dla znajomych, „WAV” zachowuje jakość studyjną. Potem „Poziom” mówi, czy utwór brzmi głośno, czy cicho („−14”: tak głośno jak muzyka w serwisach streamingowych), a „Bez przesterowania” znaczy, że nie trzeszczy, „żadne solo nie jest włączone” – że żadna ścieżka nie gra sama. » [coupé] @ 308,705
+texte « ▸ Dlaczego? » @ 308,855
+icône « Czytaj dalej » ⌄ @ 308,903
+bouton (doigt qui touche) «   Zrobię to » @ 308,987
+icône ← «  Wstecz » @ 93,1071
+icône « Dalej  » → @ 534,1071
+icône ↶ « Cofnij » @ 77,1155
+image ↷ @ 189,1145
+bouton ▶ « utwór » @ 302,1155
+texte « 132 Tempo » @ 421,1155
+icône ⋮ « Więcej » @ 539,1155
+onglet (lignes et note) « Mój utwór » @ 56,1251
+onglet (quatre carrés) « Rytm » @ 181,1251
+onglet (touches de piano) « Klawiatura » @ 307,1251
+onglet (curseurs) « Miks » [sélectionné] @ 433,1251
+onglet (trois points reliés) « Udostępnij » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Zanotuj » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Tryb uwag » @ 176,1341

@@ -1,0 +1,54 @@
+Écran 119 (616x1371)
+icône (dossier ouvert) ✓ « 내 프로젝트 1 저장됨 » @ 125,42
+texte « 프로 » @ 277,42
+bouton « A » ▾ @ 352,42
+bouton ● @ 427,42
+bouton ■ « 이 파트 » @ 499,42
+icône (trois points reliés) @ 571,42
+bouton « 122  BPM » @ 73,114
+icône (flèches en boucle) « A 마디 8/8 » [désactivé] @ 218,114
+bouton « ? » @ 571,114
+onglet « 드럼 16패드 » [coupé] @ 66,186
+onglet « 보컬 마이크 » @ 175,186
+onglet « 리믹스 분리 » @ 295,186
+bouton « 베이스 라운드 » @ 413,186
+bouton « 서브 순수 » ⋮ @ 534,186
+image ← @ 10,187
+image → @ 605,187
+texte « 파트: A » @ 51,249
+bouton « 서브 · 4/8마디 점선 노트를 모두 놓았어요 » @ 308,307
+texte « 마디 » @ 69,366
+bouton « 4 » @ 335,376
+dessin [coupé] @ 69,410
+dessin @ 69,426
+dessin @ 69,456
+dessin @ 69,486
+dessin @ 69,516
+dessin @ 69,546
+dessin @ 69,576
+dessin [coupé] @ 69,595
+dessin [coupé] @ 335,504
+icône (liste) « 챕터 » @ 487,647
+texte « 저음과 펌핑 6/17장 · 1/2단계 · 프로 » @ 236,647
+icône ⌄ @ 559,647
+image (coupe) @ 57,752
+texte « 잘했어요, 성공이에요! » @ 184,737
+texte « 결과를 들어 보고, 준비되면 “다음 단계”를 탭하세요. » @ 291,767
+icône ← @ 57,1071
+bouton ■ «  정지 » @ 181,1071
+bouton ▶ «  예시 듣기 » @ 349,1071
+bouton « 다음 단계  » → @ 509,1071
+icône ↶ « 실행 취소 » @ 77,1155
+icône ↷ « 다시 실행 » [désactivé] @ 189,1155
+bouton ■ « 곡 » @ 302,1155
+texte « 122 템포 » @ 421,1155
+icône (trois points reliés) « 공유 » @ 539,1155
+onglet (ligne brisée et points) « 구성 » @ 56,1251
+onglet (touches de piano) « 사운드 » [sélectionné] @ 181,1251
+onglet (curseurs) « 믹스 » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « 더보기 » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  메모 » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « 피드백 모드 » @ 176,1341

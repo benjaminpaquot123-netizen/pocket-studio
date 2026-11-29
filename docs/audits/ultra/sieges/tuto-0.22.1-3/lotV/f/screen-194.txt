@@ -1,0 +1,43 @@
+Écran 194 (616x1371)
+icône (dossier ouvert) ✓ « 내 프로젝트 1 저장됨 » @ 164,42
+texte « 프로 » @ 355,42
+bouton ● @ 427,42
+bouton ▶ « 이 파트 » @ 499,42
+icône (trois points reliés) @ 571,42
+bouton « 122  BPM » @ 73,114
+bouton « ? » @ 571,114
+onglet « 타임라인 » [désactivé] @ 84,186
+onglet « 파트 » [sélectionné] @ 185,186
+titre « 곡 » [état « 펼쳐짐 »] @ 96,279
+bouton « ? » @ 128,279
+texte « 타임라인은 파트를 순서대로 놓아요. 각각 마디 단위 길이가 있어요. 순서대로 추가하세요. » @ 308,340
+texte « 추가: » @ 64,395
+bouton « + A · 그루브 » @ 133,459
+bouton « + B · 인트로 » @ 325,459
+bouton « + C · 빌드업 » @ 133,541
+bouton « + D · 드롭 » @ 316,541
+bouton « + E · 브레이크 » [coupé] @ 142,614
+icône (liste) « 챕터 » @ 487,683
+texte « 파트를 만들어 보세요 11/17장 · 5/6단계 · 프로 » @ 236,683
+icône ⌄ @ 559,683
+texte « 직접 해 보세요: 드롭 2를 만드세요. 예시의 드럼(4마디, 프레이즈 끝에 필인) 위에 전부. » @ 308,782
+texte « ▸ 왜요? » @ 308,842
+bouton ⊕ «   “드롭 2” 파트 만들기 » @ 308,906
+bouton ▶ «  예시 듣기 » @ 161,990
+bouton (œil) «  보여 주세요 » @ 454,990
+icône ← «  이전 » @ 75,1071
+icône « 다음  » → @ 541,1071
+icône ↶ « 실행 취소 » @ 77,1155
+icône ↷ « 다시 실행 » [désactivé] @ 189,1155
+bouton ▶ « 곡 » @ 302,1155
+texte « 122 템포 » @ 421,1155
+icône (trois points reliés) « 공유 » @ 539,1155
+onglet (ligne brisée et points) « 구성 » [sélectionné] @ 56,1251
+onglet (touches de piano) « 사운드 » @ 181,1251
+onglet (curseurs) « 믹스 » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « 더보기 » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  메모 » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « 피드백 모드 » @ 176,1341

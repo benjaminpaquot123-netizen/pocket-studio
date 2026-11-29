@@ -1,0 +1,22 @@
+Écran 42 (540x1170)
+texte « Pukulan 16 » @ 234,126
+icône ✕ @ 486,126
+texte « Velocity » @ 74,191
+bouton « Kuat » [sélectionné] @ 74,257
+bouton « Sedang » @ 212,257
+bouton « Lembut » @ 371,257
+texte « Geser pukulan 16 » @ 228,322
+texte « +0 ms » @ 480,323
+curseur [état « +0 ms », à 50 %, poignée @ 270,388] @ 270,388
+texte « Roll » @ 43,453
+bouton « ×1 » [sélectionné] @ 58,519
+bouton « ×2 » @ 148,519
+bouton « ×3 » @ 240,519
+bouton « ×4 » @ 334,519
+bouton « ×6 » @ 427,519
+bouton « ×8 » @ 61,591
+texte « Triplet » @ 62,656
+bouton « 3 dalam 2 kotak » [désactivé] @ 150,722
+bouton « ↗ Naik » [désactivé] @ 87,803
+bouton « Rata » [désactivé, sélectionné] @ 218,803
+bouton « ↘ Turun » [désactivé] @ 358,803

@@ -1,0 +1,59 @@
+Écran 107 (616x1371)
+icône (dossier ouvert) ✓ « Mój projekt 1 Zapisano » @ 149,42
+bouton « Prosty » @ 340,42
+bouton ● @ 427,42
+bouton ▶ « ta część » @ 499,42
+icône ⋮ @ 571,42
+bouton « 132  Tempo » @ 83,114
+bouton « ? » @ 571,114
+bouton « Bas Plaits » @ 62,186
+bouton « Akordy Krótki dźwięk » @ 212,186
+bouton « Melodia Filtrowana » ⋮ @ 403,186
+icône ♪ « Dźwięk » [coupé] @ 550,186
+image → @ 605,187
+icône « Część: A » ▾ @ 80,264
+bouton « Melodia · takt 2/8 Wszystkie kropkowane nuty są położone » @ 308,336
+texte « takt » @ 69,393
+bouton « 2 » @ 335,405
+dessin @ 69,443
+dessin @ 69,453
+dessin @ 69,463
+dessin @ 69,473
+dessin @ 69,483
+dessin @ 69,493
+dessin @ 69,503
+dessin @ 69,513
+dessin @ 69,523
+dessin @ 69,533
+dessin @ 69,543
+dessin @ 69,553
+dessin @ 69,563
+dessin @ 69,573
+dessin @ 69,583
+dessin @ 69,593
+dessin [coupé] @ 69,599
+dessin [coupé] @ 335,519
+texte « Riff Rozdział 7/15 · Zrobione · Łatwy » @ 221,648
+icône (liste) « Rozdziały » @ 472,648
+icône ⌄ @ 559,648
+image (coupe) @ 57,779
+texte « Brawo, rozdział ukończony! » @ 232,738
+texte « Posłuchaj swojego utworu w obecnej postaci, a potem przejdź do następnego rozdziału: „Twoja pierwsza część: Groove, twoja podstawowa pętla”. » @ 333,793
+icône ← @ 57,1068
+bouton ▶ «  Posłuchaj mojego utworu » @ 181,1068
+bouton ▶ «  Posłuchaj przykładu » @ 349,1068
+bouton → « Następny rozdział  » @ 516,1068
+icône ↶ « Cofnij » @ 77,1155
+image ↷ @ 189,1145
+bouton ▶ « utwór » @ 302,1155
+texte « 132 Tempo » @ 421,1155
+icône ⋮ « Więcej » @ 539,1155
+onglet (lignes et note) « Mój utwór » @ 56,1251
+onglet (quatre carrés) « Rytm » @ 181,1251
+onglet (touches de piano) « Klawiatura » [sélectionné] @ 307,1251
+onglet (curseurs) « Miks » @ 433,1251
+onglet (trois points reliés) « Udostępnij » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Zanotuj » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Tryb uwag » @ 176,1341

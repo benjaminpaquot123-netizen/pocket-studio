@@ -1,0 +1,53 @@
+Écran 256 (900x1509)
+icône (dossier ouvert) ✓ « Phrygian Drop » @ 224,42
+bouton « Pro » @ 478,42
+icône ↶ @ 553,42
+icône ↷ [désactivé] @ 625,42
+bouton ● @ 697,42
+bouton ▶ « dieser Teil » @ 776,42
+icône (trois points reliés) @ 855,42
+bouton « 132  BPM » @ 83,123
+icône « Intro Takt 1/128 » ▾ @ 264,123
+bouton (flèches en boucle) « Loop » [état « aus »] @ 743,123
+bouton « ? » @ 855,123
+image (courbe) @ 0,0
+texte « Laut wie im Club (−8 LUFS), gemessen an der lautesten Stelle. Der Ausgang steigt sanft dorthin; der Export kommt so nah heran, wie es geht, ohne den Klang zu zerdrücken. » [coupé] @ 450,164
+texte « Fade-out » @ 103,198
+bouton « Keiner » @ 111,267
+bouton « Kurz (3 s) » [sélectionné] @ 279,267
+bouton « Lang (8 s) » @ 471,267
+bouton « Erweitert Spur für Spur · FLAC · MIDI · 48 kHz · 24 Bit » ⌄ @ 450,362
+bouton « Song-Datei erstellen » @ 450,458
+texte « Gespeichert in Musik › BenStudio: Phrygian-Drop-song-club-20261129-142522.m4a » @ 450,542
+texte « ✓ Bereit zum Teilen » @ 177,610
+texte « Dauer: 3 min 53 s » @ 148,652
+texte « Pegel: am Ziel (Club) » @ 167,691
+texte « Spitze: unter dem Limit, keine Übersteuerung » @ 314,730
+texte « M4A, 48 kHz, 256 kbit/s » @ 188,769
+texte « −8,0 LUFS integriert · Spitze −3,6 dBTP » @ 277,822
+bouton « ? » @ 535,821
+texte « Ziel: Club · −8 LUFS » @ 162,873
+texte « Der Bass Kapitel 5/16 · Schritt 1/4 · Pro » @ 366,941
+icône (liste) « Kapitel » @ 759,942
+icône ⌄ @ 843,942
+texte « Schon da! » @ 88,1027
+texte « Diesen Schritt hast du schon gemacht. » @ 253,1066
+texte « ▸ Warum? » @ 450,1113
+bouton ▶ «  Dein Ergebnis anhören » @ 228,1193
+bouton ▶ «  Beispiel anhören » @ 490,1193
+bouton → « Nächster Schritt  » @ 752,1193
+icône ← @ 57,1193
+icône ↶ « Rückgängig » @ 127,1292
+icône ↷ « Wiederholen » [désactivé] @ 317,1292
+bouton ▶ « der Song » @ 494,1292
+texte « 132 Tempo » @ 650,1292
+icône (trois points reliés) « Teilen » @ 796,1292
+onglet (ligne brisée et points) « Struktur » @ 85,1389
+onglet (touches de piano) « Sounds » @ 268,1389
+onglet (curseurs) « Mix » [sélectionné] @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋯ « Mehr » @ 815,1389
+texte « ●  REC » @ 652,1479
+texte « ✎  Notieren » @ 758,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback-Modus » @ 308,1479

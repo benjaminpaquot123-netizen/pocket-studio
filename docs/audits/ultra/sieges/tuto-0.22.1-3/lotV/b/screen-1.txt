@@ -1,0 +1,12 @@
+Écran 1 (588x1278)
+bouton « 🇹🇷   Türkçe » ⌄ @ 418,78
+texte « BenStudio » @ 277,178
+texte « Müzik stüdyon, cebinde. » @ 348,275
+texte « Hoş geldin! Müziğini cihazında yap. Nereden başlayalım? » @ 294,449
+bouton (étincelles) « Bana bir parça yap Uygulama besteler, sen dinler ve değiştirirsin. » @ 294,746
+bouton (chapeau de diplômé) « Öğreniyorum Bütün parçayı adım adım kendin yaparsın: ben anlatırım ve kontrol ederim. » [coupé] @ 294,1035
+bouton « ↓ 7 tane daha » @ 407,1164
+texte « ●  REC » @ 310,1248
+texte « ✎  Not al » @ 435,1248
+texte « ⋯ » @ 540,1248
+texte « Geri bildirim modu » @ 133,1248

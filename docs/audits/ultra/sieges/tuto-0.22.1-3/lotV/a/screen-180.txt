@@ -1,0 +1,7 @@
+Écran 180 (616x1371)
+texte « Udostępnij mój utwór · Mój-utwór-20261129-141334.m4a » @ 308,506
+bouton « WhatsApp » @ 308,589
+bouton « Messages » @ 308,661
+bouton « Gmail » @ 308,733
+bouton « Drive » @ 308,805
+bouton « Files » @ 308,877

@@ -1,0 +1,30 @@
+Écran 16 (616x1371)
+dessin @ 308,507
+texte « Zamknij » @ 532,579
+texte « Tonacja utworu » @ 248,579
+texte « Tonacja utworu: F · Frygijska » @ 166,645
+texte « Skala » @ 52,690
+bouton « Durowa » @ 85,756
+bouton « Molowa » @ 218,756
+bouton « Dorycka » @ 354,756
+bouton « Penta mol » @ 502,756
+bouton « Penta dur » @ 96,837
+bouton « Blues » @ 227,837
+bouton ✓ « Frygijska » [sélectionné] @ 373,837
+bouton « Molowa harmoniczna » @ 162,918
+texte « Tonacja » @ 64,984
+bouton « C » @ 63,1050
+bouton « C♯ » @ 150,1050
+bouton « D » @ 237,1050
+bouton « E♭ » @ 324,1050
+bouton « E » @ 411,1050
+bouton ✓ « F » [sélectionné] @ 499,1050
+bouton « F♯ » @ 63,1131
+bouton « G » @ 150,1131
+bouton « A♭ » @ 237,1131
+bouton « A » @ 324,1131
+bouton « B♭ » @ 411,1131
+bouton « B » @ 498,1131
+image (rond coché) @ 58,1212
+texte « Udało się! Barwa utworu jest wybrana. » @ 313,1212
+bouton « Wróć do samouczka » @ 308,1296

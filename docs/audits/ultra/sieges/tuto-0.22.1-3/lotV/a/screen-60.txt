@@ -1,0 +1,59 @@
+Écran 60 (616x1371)
+icône (dossier ouvert) ✓ « Mój projekt 1 Zapisano » @ 149,42
+bouton « Prosty » @ 340,42
+bouton ● @ 427,42
+bouton ▶ « ta część » @ 499,42
+icône ⋮ @ 571,42
+bouton « 132  Tempo » @ 83,114
+bouton « ? » @ 571,114
+icône « Część: A » ▾ @ 80,180
+bouton « Wszystkie pady » [coupé] @ 148,228
+texte « Obręcz bębna » @ 130,300
+bouton « 1 » [état « pusty »] @ 73,387
+bouton [état « pusty »] @ 141,387
+bouton [état « pusty »] @ 208,386
+bouton [état « uderzenie, siła 100 % »] @ 275,386
+bouton « 2 » [état « pusty »] @ 342,386
+bouton [état « pusty »] @ 409,386
+bouton [état « uderzenie, siła 100 % »] @ 476,386
+bouton [état « pusty »] @ 543,386
+bouton « 3 » [état « pusty »] @ 73,471
+bouton [état « pusty »] @ 141,471
+bouton [état « uderzenie, siła 100 % »] @ 208,470
+bouton [état « pusty »] @ 275,470
+bouton « 4 » [état « pusty »] @ 342,470
+bouton [état « uderzenie, siła 100 % »] @ 409,470
+bouton [état « pusty »] @ 476,470
+bouton [état « pusty »] @ 543,470
+texte « wszystko » @ 189,558
+texte « 1/2 » @ 290,558
+texte « 1/4 » @ 365,558
+texte « Wypełnij » @ 83,558
+texte « ⇠ » [coupé] @ 209,618
+texte « ⇢ » [coupé] @ 284,618
+texte « Wyczyść » [coupé] @ 382,618
+texte « Przesunięcie » [coupé] @ 110,626
+texte « Hi-haty Rozdział 4/15 · Zrobione · Łatwy » @ 221,684
+icône (liste) « Rozdziały » @ 472,684
+icône ⌄ @ 559,684
+image (rond coché) @ 36,762
+texte « Posłuchaj całej swojej perkusji przez kilka sekund, potem tej z przykładu. » @ 327,783
+texte « ▸ Dlaczego? » @ 308,843
+icône ← @ 57,1068
+bouton ▶ «  Posłuchaj mojego utworu » @ 181,1068
+bouton ▶ «  Posłuchaj przykładu » @ 349,1068
+bouton → « Następny rozdział  » @ 516,1068
+icône ↶ « Cofnij » @ 77,1155
+image ↷ @ 189,1145
+bouton ▶ « utwór » @ 302,1155
+texte « 132 Tempo » @ 421,1155
+icône ⋮ « Więcej » @ 539,1155
+onglet (lignes et note) « Mój utwór » @ 56,1251
+onglet (quatre carrés) « Rytm » [sélectionné] @ 181,1251
+onglet (touches de piano) « Klawiatura » @ 307,1251
+onglet (curseurs) « Miks » @ 433,1251
+onglet (trois points reliés) « Udostępnij » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Zanotuj » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Tryb uwag » @ 176,1341

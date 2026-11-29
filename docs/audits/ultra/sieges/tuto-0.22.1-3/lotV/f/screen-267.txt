@@ -1,0 +1,59 @@
+Écran 267 (616x1371)
+icône (dossier ouvert) ✓ « 내 프로젝트 1 저장됨 » @ 164,42
+texte « 프로 » @ 355,42
+bouton ● @ 427,42
+bouton ▶ « 이 파트 » @ 499,42
+icône (trois points reliés) @ 571,42
+bouton « 122  BPM » @ 73,114
+icône « 드롭 2 마디 65/96 » ▾ @ 222,114
+bouton (flèches en boucle) « 루프 » [état « 꺼짐 »] @ 474,114
+bouton « ? » @ 571,114
+image (courbe) @ 0,0
+texte « 볼륨 » @ 55,164
+bouton « ? » @ 95,165
+icône (étincelles) «  패드 이펙트 » @ 502,165
+texte « 페이더를 밀면 볼륨, 트랙 이름을 탭하면 이펙트와 곡선이에요. » @ 274,206
+texte « 베이스 » [coupé] @ 60,286
+bouton (haut-parleur et ondes) [coupé, allumé, état « 켜짐 »] @ 33,361
+bouton (casque) [état « 꺼짐 »] @ 79,361
+curseur [coupé, état « +0.0 dB », à 80 %, poignée @ 56,439] @ 56,499
+texte « 서브 » @ 172,286
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 145,361
+bouton (casque) [état « 꺼짐 »] @ 199,361
+curseur [coupé, état « +0.0 dB », à 80 %, poignée @ 172,439] @ 172,499
+texte « 코드 » @ 292,286
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 265,361
+bouton (casque) [état « 꺼짐 »] @ 319,361
+curseur [coupé, état « -3.6 dB », à 64 %, poignée @ 292,469] @ 292,499
+texte « 멜로디 » @ 412,286
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 385,361
+bouton (casque) [état « 꺼짐 »] @ 439,361
+curseur [coupé, état « -3.6 dB », à 64 %, poignée @ 412,469] @ 412,499
+texte « 리믹스 » @ 532,286
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 505,361
+bouton (casque) [état « 꺼짐 »] @ 559,361
+curseur [coupé, état « +0.0 dB », à 80 %, poignée @ 532,439] @ 532,499
+icône (liste) « 챕터 » @ 487,647
+texte « 믹스 15/17장 · 완료 · 프로 » @ 236,647
+icône ⌄ @ 559,647
+image (coupe) @ 57,765
+texte « 잘했어요, 챕터 완료! » @ 177,737
+texte « 지금 상태의 곡을 들어 보고 다음 챕터로 넘어가세요: “마스터링”. » @ 333,780
+icône ← @ 57,1071
+bouton ▶ «  내 곡 듣기 » @ 181,1071
+bouton ▶ «  예시 듣기 » @ 349,1071
+bouton « 다음 챕터  » → @ 509,1071
+icône ↶ « 실행 취소 » @ 77,1155
+icône ↷ « 다시 실행 » [désactivé] @ 189,1155
+bouton ▶ « 곡 » @ 302,1155
+texte « 122 템포 » @ 421,1155
+icône (trois points reliés) « 공유 » @ 539,1155
+onglet (ligne brisée et points) « 구성 » @ 56,1251
+onglet (touches de piano) « 사운드 » @ 181,1251
+onglet (curseurs) « 믹스 » [sélectionné] @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « 더보기 » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  메모 » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « 피드백 모드 » @ 176,1341

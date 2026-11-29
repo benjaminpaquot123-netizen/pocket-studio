@@ -1,0 +1,43 @@
+Écran 146 (616x1371)
+icône (dossier ouvert) ✓ « Mój projekt 1 Zapisano » @ 149,42
+bouton « Prosty » @ 340,42
+bouton ● @ 427,42
+bouton ▶ « ta część » @ 499,42
+icône ⋮ @ 571,42
+bouton « 132  Tempo » @ 83,114
+bouton « ? » @ 571,114
+texte « Dodaj: » @ 74,165
+bouton « + A · Groove » @ 141,228
+bouton « + B · Intro » @ 336,228
+bouton « + C · Intro 2 » @ 137,309
+bouton « + D · Drop » @ 329,309
+bouton « + E · Break » @ 133,390
+bouton « + F · Build-up » @ 338,390
+bouton « + G · Drop 2 » @ 139,471
+bouton « + H · Koniec » @ 343,471
+bouton « + Nowa część (kopia H · Koniec) » @ 244,552
+bouton « + Nowa pusta część » [coupé] @ 182,600
+texte « Zbuduj swoje części Rozdział 10/15 · Zrobione · Łatwy » @ 221,651
+icône (liste) « Rozdziały » @ 472,651
+icône ⌄ @ 559,651
+image (coupe) @ 57,768
+texte « Brawo, rozdział ukończony! » @ 232,741
+texte « Utworzono część „Koniec” (kopia Groove): bez Niskie dudnienie, Klaśnięcie, Bas, Akordy, Melodia. » @ 333,783
+icône ← @ 57,1068
+bouton ▶ «  Posłuchaj mojego utworu » @ 181,1068
+bouton ▶ «  Posłuchaj przykładu » @ 349,1068
+bouton → « Następny rozdział  » @ 516,1068
+icône ↶ « Cofnij » @ 77,1155
+image ↷ @ 189,1145
+bouton ▶ « utwór » @ 302,1155
+texte « 132 Tempo » @ 421,1155
+icône ⋮ « Więcej » @ 539,1155
+onglet (lignes et note) « Mój utwór » [sélectionné] @ 56,1251
+onglet (quatre carrés) « Rytm » @ 181,1251
+onglet (touches de piano) « Klawiatura » @ 307,1251
+onglet (curseurs) « Miks » @ 433,1251
+onglet (trois points reliés) « Udostępnij » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Zanotuj » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Tryb uwag » @ 176,1341

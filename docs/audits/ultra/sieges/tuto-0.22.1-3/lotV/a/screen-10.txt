@@ -1,0 +1,30 @@
+Écran 10 (616x1371)
+dessin @ 308,457
+texte « Zamknij » @ 532,529
+texte « Tempo » @ 79,529
+bouton « ? » @ 156,529
+icône − @ 60,623
+texte « 13 » @ 279,623
+icône + @ 556,623
+texte «  BPM » @ 351,633
+texte « Od 40 do 300 » @ 308,696
+bouton « 70 » @ 64,765
+bouton « 90 » @ 153,765
+bouton « 120 » @ 250,765
+bouton « 140 » @ 355,765
+bouton « 174 » @ 460,765
+bouton « ½ » @ 553,765
+bouton « ×2 » @ 63,846
+bouton « 1 » @ 116,939
+bouton « 2 » @ 308,939
+bouton « 3 » @ 500,939
+bouton « 4 » @ 116,1026
+bouton « 5 » @ 308,1026
+bouton « 6 » @ 500,1026
+bouton « 7 » @ 116,1113
+bouton « 8 » @ 308,1113
+bouton « 9 » @ 500,1113
+bouton ⌫ @ 116,1200
+bouton « 0 » @ 308,1200
+bouton « OK » [désactivé] @ 500,1200
+bouton (doigt qui touche) « Wystukaj tempo Dotykaj tu na każde uderzenie: tempo się dopasuje. » @ 308,1302

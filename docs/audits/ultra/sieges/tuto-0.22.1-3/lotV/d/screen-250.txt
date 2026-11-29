@@ -1,0 +1,58 @@
+Écran 250 (588x1278)
+icône (dossier ouvert) ✓ « マイプロジェクト 1 保存しました » @ 146,42
+bouton « プロ » @ 320,42
+bouton ● @ 393,42
+bouton ▶ « このパート » @ 468,42
+icône (trois points reliés) @ 543,42
+bouton « 132  BPM » @ 73,114
+icône « イントロ 小節 1/128 » ▾ @ 224,114
+bouton (flèches en boucle) [état « オフ »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+texte « 音量 » @ 57,164
+bouton « ? » @ 99,165
+icône (étincelles) «  パッドのエフェクト » @ 429,165
+texte « フェーダーをスライドで音量。トラック名をタップでエフェクトとカーブ。 » @ 294,219
+texte « Acid 303 » [coupé] @ 46,313
+bouton (haut-parleur et ondes) [coupé, allumé, état « オン »] @ 19,388
+bouton (casque) [état « オフ »] @ 51,388
+curseur [coupé, état « +0.0 dB », à 80 %, poignée @ 43,448] @ 42,448
+texte « ベース » @ 144,313
+bouton (haut-parleur et ondes) [allumé, état « オン »] @ 117,388
+bouton (casque) [état « オフ »] @ 171,388
+curseur [coupé, état « +0.0 dB », à 80 %, poignée @ 156,448] @ 144,448
+texte « コード » @ 264,313
+bouton (haut-parleur et ondes) [allumé, état « オン »] @ 237,388
+bouton (casque) [état « オフ »] @ 291,388
+curseur [coupé, état « -3.6 dB », à 65 %, poignée @ 270,448] @ 264,448
+texte « メロディ » @ 384,313
+bouton (haut-parleur et ondes) [allumé, état « オン »] @ 357,388
+bouton (casque) [état « オフ »] @ 411,388
+curseur [coupé, état « -2.3 dB », à 70 %, poignée @ 392,448] @ 384,448
+texte « リミックス » @ 504,313
+bouton (haut-parleur et ondes) [allumé, état « オン »] @ 477,388
+bouton (casque) [état « オフ »] @ 531,388
+curseur [coupé, état « +0.0 dB », à 80 %, poignée @ 516,448] @ 504,448
+icône (liste) « チャプター » @ 444,518
+texte « ミックス チャプター 14/16 · ステップ 3/3 · プロ » @ 207,518
+icône ⌄ @ 531,518
+texte « バランスの目安：キックがいちばん前、ランブルとベースはそのすぐ下、クラップはしっかり、スタブとリフは数 dB 後ろ。例の曲と比べてみよう。 » @ 294,653
+texte « ▸ なぜ？ » @ 294,749
+bouton ✓ «   わかった » @ 294,813
+bouton ▶ «  例を聴く » @ 294,897
+icône ← «  前へ » @ 77,978
+icône « 次へ  » → @ 511,978
+icône ↶ « 元に戻す » @ 72,1062
+icône ↷ « やり直す » [désactivé] @ 180,1062
+bouton ▶ « 曲 » @ 288,1062
+texte « 132 テンポ » @ 402,1062
+icône (trois points reliés) « シェア » @ 516,1062
+onglet (ligne brisée et points) « 構成 » @ 54,1158
+onglet (touches de piano) « サウンド » @ 174,1158
+onglet (curseurs) « ミックス » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋯ « その他 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

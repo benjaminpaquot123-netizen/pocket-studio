@@ -1,0 +1,30 @@
+Écran 8 (616x1371)
+dessin @ 308,462
+texte « 템포 » @ 54,534
+bouton « ? » @ 106,534
+texte « 닫기 » @ 548,534
+texte « 1 » @ 278,628
+icône − @ 60,628
+icône + @ 556,628
+texte «  BPM » @ 329,638
+texte « 40~300 사이 » @ 308,701
+bouton « 70 » @ 64,771
+bouton « 90 » @ 153,771
+bouton « 120 » @ 250,771
+bouton « 140 » @ 355,771
+bouton « 174 » @ 460,771
+bouton « ½ » @ 553,771
+bouton « ×2 » @ 63,852
+bouton « 1 » @ 116,945
+bouton « 2 » @ 308,945
+bouton « 3 » @ 500,945
+bouton « 4 » @ 116,1032
+bouton « 5 » @ 308,1032
+bouton « 6 » @ 500,1032
+bouton « 7 » @ 116,1119
+bouton « 8 » @ 308,1119
+bouton « 9 » @ 500,1119
+bouton ⌫ @ 116,1206
+bouton « 0 » @ 308,1206
+bouton « 확인 » [désactivé] @ 500,1206
+bouton (doigt qui touche) « 박자에 맞춰 탭 박마다 여기를 탭하세요. 템포가 따라와요. » @ 308,1305

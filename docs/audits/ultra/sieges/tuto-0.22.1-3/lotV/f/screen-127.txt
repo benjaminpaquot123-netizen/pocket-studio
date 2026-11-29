@@ -1,0 +1,51 @@
+Écran 127 (616x1371)
+— au-dessus : dialogue —
+image (rond coché) @ 207,49
+texte « 잘했어요, 성공이에요! » @ 328,48
+— dessous —
+dessin @ 308,36
+texte « 베이스 » @ 273,108
+texte « 닫기 » @ 548,108
+bouton « 뮤트 » @ 68,189
+bouton « 솔로 » @ 168,189
+texte « 볼륨 » @ 267,258
+texte « +0.0 dB » @ 551,258
+curseur [état « +0.0 dB », à 80 %, poignée @ 474,327] @ 308,327
+texte « 팬 » @ 35,400
+bouton « ? » @ 67,399
+texte « 센터 » @ 573,399
+curseur [état « 센터 », à 50 %, poignée @ 308,472] @ 308,472
+bouton (barres de son) «  재생 중인 것 » @ 163,559
+bouton (courbe) «  곡선 » @ 453,559
+texte « 이펙트 » @ 52,625
+texte « 적용된 이펙트: 8개 중 1개 » @ 135,671
+icône ⏻ @ 340,729
+icône ⌃ [désactivé] @ 412,729
+icône ⌄ [désactivé] @ 484,729
+icône ✕ @ 556,729
+bouton « 1. 펌핑 » @ 164,729
+bouton + «   이펙트 추가 » @ 308,807
+texte « 기성 분위기 » @ 75,891
+bouton « ? » @ 147,891
+bouton « 대상: 베이스 » [sélectionné] @ 102,961
+bouton ★ « 즐겨찾기 » @ 264,961
+bouton « 앰비언스 » @ 411,961
+bouton « 색상 » @ 527,961
+bouton « 더트 » [coupé] @ 586,961
+bouton « 애시드 » @ 144,1045
+bouton « Techno » @ 270,1045
+bouton « DnB » @ 388,1045
+bouton « 덥스텝 » @ 496,1045
+bouton « House » [coupé] @ 575,1045
+texte « 스타일: » @ 53,1045
+bouton « 팻 베이스 » @ 89,1129
+bouton « 그로울 » @ 217,1129
+bouton « 덥스텝 웝 » @ 345,1129
+bouton « DnB 리스 » @ 487,1129
+bouton « EDM 펌핑 » @ 94,1201
+bouton « 펌핑 » [sélectionné] @ 217,1201
+bouton « 크런치 » @ 323,1201
+bouton « 디스토션 » @ 449,1201
+bouton « 이펙트 없음 » @ 99,1273
+texte « 킥마다 소리가 작아졌다 다시 올라와요: 숨 쉬는 “하우스” 효과. » [coupé] @ 272,1350
+icône ☆ [coupé] @ 556,1349

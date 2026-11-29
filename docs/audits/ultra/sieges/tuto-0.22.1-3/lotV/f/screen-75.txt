@@ -1,0 +1,71 @@
+Écran 75 (616x1371)
+icône (dossier ouvert) ✓ « 내 프로젝트 1 저장됨 » @ 125,42
+texte « 프로 » @ 277,42
+bouton « A » ▾ @ 352,42
+bouton ● @ 427,42
+bouton ▶ « 이 파트 » @ 499,42
+icône (trois points reliés) @ 571,42
+bouton « 122  BPM » @ 73,114
+bouton « ? » @ 571,114
+onglet « 드럼 16패드 » [sélectionné] @ 68,183
+onglet « 보컬 마이크 » @ 188,183
+onglet « 리믹스 분리 » @ 308,183
+bouton + «  트랙 » @ 446,183
+texte « 파트: A » @ 51,243
+bouton « 따라가기 » [coupé] @ 105,279
+texte « 2/2마디 » @ 91,338
+texte « 하이햇 · 여기 점선 칸이 10개 남았어요 » @ 222,367
+bouton « 1 » [état « 히트, 세기 100 % »] @ 73,441
+bouton [état « 히트, 세기 100 % »] @ 141,441
+bouton [état « 비어 있음 »] @ 208,440
+bouton [état « 비어 있음, 점선: 눌러요 »] @ 275,440
+bouton « 2 » [état « 비어 있음, 점선: 눌러요 »] @ 342,440
+bouton [état « 비어 있음, 점선: 눌러요 »] @ 409,440
+bouton [état « 비어 있음 »] @ 476,440
+bouton [état « 비어 있음, 점선: 눌러요 »] @ 543,440
+bouton « 3 » [état « 비어 있음, 점선: 눌러요 »] @ 73,525
+bouton [état « 비어 있음, 점선: 눌러요 »] @ 141,525
+bouton [état « 비어 있음 »] @ 208,524
+bouton [état « 비어 있음, 점선: 눌러요 »] @ 275,524
+bouton « 4 » [état « 비어 있음, 점선: 눌러요 »] @ 342,524
+bouton [état « 비어 있음, 점선: 눌러요 »] @ 409,524
+bouton [état « 비어 있음 »] @ 476,524
+bouton [état « 비어 있음, 점선: 눌러요 »] @ 543,524
+bouton « 히트 » [sélectionné] @ 86,612
+bouton « 롤 » @ 172,612
+bouton « 팬 » @ 250,612
+bouton « 피치 » @ 336,612
+bouton « 벨로시티 » @ 449,612
+texte « 채우기 » @ 68,696
+texte « 전체 » @ 134,696
+texte « 1/2 » @ 209,696
+texte « 1/4 » @ 284,696
+texte « 시프트 » @ 358,696
+texte « ⇠ » @ 424,696
+texte « ⇢ » @ 499,696
+texte « 지우기 » @ 83,768
+texte « 비우기 · 2마디 » @ 204,768
+texte « 칸을 탭하면 히트가 들어가고, 손가락을 밀면 여러 개를 그려요. 히트를 길게 누르면: 세기와 롤 (×2~×8). » @ 308,843
+bouton « 1마디 » [coupé] @ 137,909
+bouton « 2 » [coupé, sélectionné] @ 231,909
+bouton « 3 » [coupé] @ 312,909
+bouton « 4 » [coupé] @ 393,909
+texte « 길이 » [coupé] @ 61,913
+icône (liste) « 챕터 » @ 487,971
+texte « 하이햇, 북 테두리, 스윙 4/17장 · 2/5단계 · 프로 » @ 236,971
+icône ⌃ @ 559,971
+icône « 직접 해 보세요: 클로즈드 하이햇을 놓으세요. 박 위는 더 세게, 주변은 더 약하게, 오픈 하이햇 아래는 비워요. 읽기 » ⌃ @ 308,1070
+icône ↶ « 실행 취소 » @ 77,1155
+icône ↷ « 다시 실행 » [désactivé] @ 189,1155
+bouton ▶ « 곡 » @ 302,1155
+texte « 122 템포 » @ 421,1155
+icône (trois points reliés) « 공유 » @ 539,1155
+onglet (ligne brisée et points) « 구성 » @ 56,1251
+onglet (touches de piano) « 사운드 » [sélectionné] @ 181,1251
+onglet (curseurs) « 믹스 » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « 더보기 » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  메모 » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « 피드백 모드 » @ 176,1341

@@ -1,0 +1,54 @@
+Écran 135 (900x1509)
+icône (dossier ouvert) ✓ « Mein Projekt 1 » @ 171,42
+bouton « Pro » @ 372,42
+bouton « A » ▾ @ 450,42
+icône ↶ @ 526,42
+bouton ● @ 598,42
+bouton ▶ « dieser Teil » @ 677,42
+bouton ▶ « der Song » @ 775,42
+icône (trois points reliés) @ 855,42
+bouton « 132  BPM » @ 83,123
+bouton « ? » @ 855,123
+onglet « Vocals Mikrofon » [coupé] @ 67,204
+onglet « Remix Trennen » @ 201,204
+bouton « Akkorde Pluck » @ 367,204
+bouton « Bass Runder » @ 522,204
+bouton « Melodie Gefilterter Lead » ⋮ @ 739,204
+image ← @ 10,205
+image → @ 889,205
+texte « Teil: A » @ 62,273
+bouton « Melodie · Takt 2/8 Hier tippen Noch 4 gestrichelte Noten, weiter hinten → » [coupé] @ 450,323
+texte « Takt » @ 84,371
+bouton « 1 » @ 486,379
+bouton « 2 » [coupé] @ 853,379
+texte « D♭ » [coupé] @ 84,428
+texte « C5 » @ 84,465
+texte « H » @ 84,507
+texte « B » @ 84,549
+texte « A » @ 84,591
+texte « A♭ » @ 84,633
+texte « G » @ 84,675
+texte « G♭ » @ 84,717
+texte « F » @ 84,759
+texte « E » @ 84,801
+texte « E♭ » @ 84,843
+texte « D » @ 84,885
+texte « D♭ » @ 84,927
+texte « C4 » @ 84,969
+texte « H » @ 84,1011
+texte « B » @ 84,1053
+texte « A » [coupé] @ 84,1090
+dessin [coupé] @ 492,759
+texte « Das Riff Kapitel 7/16 · Schritt 2/3 · Pro » @ 366,1157
+icône (liste) « Kapitel » @ 759,1158
+icône ⌃ @ 843,1158
+icône « Du bist dran: Erstell die Melodie-Spur (Sound „Gefilterter Lead“) und schreib das 2-taktige Riff: tiefes F, hohes F, tiefes F, dann dasselbe, mit A♭ am Schluss. „Auf die nächsten Takte kopieren“. Lesen » ⌃ @ 450,1270
+onglet (ligne brisée et points) « Struktur » @ 85,1389
+onglet (touches de piano) « Sounds » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋯ « Mehr » @ 815,1389
+texte « ●  REC » @ 652,1479
+texte « ✎  Notieren » @ 758,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback-Modus » @ 308,1479

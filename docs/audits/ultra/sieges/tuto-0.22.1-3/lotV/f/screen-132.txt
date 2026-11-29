@@ -1,0 +1,59 @@
+Écran 132 (616x1371)
+icône (dossier ouvert) ✓ « 내 프로젝트 1 저장됨 » @ 125,42
+texte « 프로 » @ 277,42
+bouton « A » ▾ @ 352,42
+bouton ● @ 427,42
+bouton ■ « 이 파트 » @ 499,42
+icône (trois points reliés) @ 571,42
+bouton « 122  BPM » @ 73,114
+icône (flèches en boucle) « A 마디 4/8 » [désactivé] @ 218,114
+bouton « ? » @ 571,114
+onglet « 보컬 마이크 » [coupé] @ 53,186
+onglet « 리믹스 분리 » @ 151,186
+bouton « 베이스 라운드 » @ 269,186
+bouton « 서브 순수 » @ 372,186
+bouton « 코드 FM 피아노 » ⋮ @ 509,186
+image ← @ 10,187
+image → @ 605,187
+texte « 파트: A » @ 51,249
+bouton « 코드 · 1/8마디 탭할 점선 코드: 3 » @ 308,307
+texte « 마디 » @ 69,366
+bouton « 1 » @ 335,376
+dessin [coupé] @ 69,410
+dessin @ 69,426
+dessin @ 69,456
+dessin @ 69,486
+texte « C5 » @ 69,516
+dessin @ 69,546
+dessin @ 69,576
+dessin @ 69,606
+dessin @ 69,636
+dessin @ 69,666
+dessin @ 69,696
+dessin @ 69,726
+dessin @ 69,756
+dessin @ 69,786
+dessin @ 69,816
+dessin @ 69,846
+texte « C4 » @ 69,876
+dessin @ 69,906
+dessin [coupé] @ 69,922
+dessin [coupé] @ 335,666
+icône (liste) « 챕터 » @ 487,971
+texte « 피아노 스탭 7/17장 · 2/3단계 · 프로 » @ 236,971
+icône ⌃ @ 559,971
+icône « 직접 해 보세요: 코드 트랙을 만들고 근음 없이(베이스가 맡아요) 스탭을 쓰세요. Am9 = C E G B (1-2마디), D9 = C E F♯ A (3-4마디). 두 노트는 남고 두 노트는 움직여요: 피아니스트의 “보이스 리딩”이에요. 리듬은 첫 박을 피하고, 4마디는 프레이즈를 닫으려고 바뀌어요. 읽기 » ⌃ @ 308,1070
+icône ↶ « 실행 취소 » @ 77,1155
+icône ↷ « 다시 실행 » [désactivé] @ 189,1155
+bouton ■ « 곡 » @ 302,1155
+texte « 122 템포 » @ 421,1155
+icône (trois points reliés) « 공유 » @ 539,1155
+onglet (ligne brisée et points) « 구성 » @ 56,1251
+onglet (touches de piano) « 사운드 » [sélectionné] @ 181,1251
+onglet (curseurs) « 믹스 » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « 더보기 » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  메모 » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « 피드백 모드 » @ 176,1341

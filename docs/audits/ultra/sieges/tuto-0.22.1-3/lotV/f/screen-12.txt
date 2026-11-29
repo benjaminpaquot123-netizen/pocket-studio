@@ -1,0 +1,52 @@
+Écran 12 (616x1371)
+icône (dossier ouvert) ✓ « 내 프로젝트 1 저장됨 » @ 125,42
+texte « 프로 » @ 277,42
+bouton « A » ▾ @ 352,42
+bouton ● @ 427,42
+bouton ▶ « 이 파트 » @ 499,42
+icône (trois points reliés) @ 571,42
+bouton « 122  BPM » @ 73,114
+bouton « ? » @ 571,114
+onglet « 드럼 16패드 » [sélectionné] @ 68,183
+onglet « 보컬 마이크 » @ 188,183
+onglet « 리믹스 분리 » @ 308,183
+bouton + «  트랙 » @ 446,183
+texte « 파트: A » @ 51,243
+bouton « 스튜디오 킥 FX » @ 87,325
+bouton « 킥 2 » @ 235,325
+bouton « 스네어 » @ 382,325
+bouton « 스네어 2 » @ 529,325
+bouton « 클랩 FX » @ 87,415
+bouton « 하이햇 L 30 » @ 235,415
+bouton « 오픈 하이햇 R 30 » @ 382,415
+bouton « 로우 탐 » @ 529,415
+bouton « 미드 탐 R 45 » [coupé] @ 87,463
+bouton « 하이 탐 » [coupé] @ 235,463
+bouton « 림 R 50 » [coupé] @ 382,463
+bouton « 카우벨 » [coupé] @ 529,463
+texte « 템포와 키 1/17장 · 3/3단계 · 프로 » @ 236,512
+icône (liste) « 챕터 » @ 487,512
+icône ⌄ @ 559,512
+texte « 직접 해 보세요: 키를 A 도리안으로 맞추세요. 장6도(F♯)가 있는 마이너로, IV가 메이저가 돼요. 피아노 하우스의 색깔이에요. “직접 할게요”를 누르면 “곡의 키” 시트가 열려요. » @ 308,647
+bouton « House 킷 다운로드 (4 MB) » @ 261,776
+texte « 나중에 » @ 542,776
+texte « ▸ 왜요? » @ 308,842
+bouton (doigt qui touche) «   직접 할게요 » @ 308,906
+bouton ▶ «  예시 듣기 » @ 161,990
+bouton (œil) «  보여 주세요 » @ 454,990
+icône ← «  이전 » @ 75,1071
+icône « 다음  » → @ 541,1071
+icône ↶ « 실행 취소 » @ 77,1155
+icône ↷ « 다시 실행 » [désactivé] @ 189,1155
+bouton ▶ « 곡 » @ 302,1155
+texte « 122 템포 » @ 421,1155
+icône (trois points reliés) « 공유 » @ 539,1155
+onglet (ligne brisée et points) « 구성 » @ 56,1251
+onglet (touches de piano) « 사운드 » [sélectionné] @ 181,1251
+onglet (curseurs) « 믹스 » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « 더보기 » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  메모 » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « 피드백 모드 » @ 176,1341

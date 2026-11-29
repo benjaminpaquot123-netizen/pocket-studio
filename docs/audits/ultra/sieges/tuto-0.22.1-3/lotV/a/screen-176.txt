@@ -1,0 +1,55 @@
+Écran 176 (616x1371)
+icône (dossier ouvert) ✓ « Mój projekt 1 Zapisano » @ 149,42
+bouton « Prosty » @ 340,42
+bouton ● @ 427,42
+bouton ▶ « ta część » @ 499,42
+icône ⋮ @ 571,42
+bouton « 132  Tempo » @ 83,114
+icône « Intro takt 1/128 » ▾ @ 244,114
+bouton « ? » @ 571,114
+bouton « ↺ Wszystko od nowa » @ 151,180
+texte « Twoja kolej: podgłośnij to, co ma być słychać, przycisz to, co przeszkadza. Dotknij ▶, by posłuchać ścieżki osobno. » @ 311,285
+bouton « Perkusja ▸ » [état « zamknięte »] @ 75,393
+curseur [état « Normalnie », à 80 %, poignée @ 84,487] @ 84,570
+texte « Normalnie » @ 84,727
+bouton (haut-parleur et ondes) [allumé, état « wł. »] @ 58,787
+bouton ▶ @ 118,777
+texte « Bas » @ 216,393
+curseur [état « Normalnie », à 80 %, poignée @ 216,487] @ 216,570
+texte « Normalnie » @ 216,727
+bouton (haut-parleur et ondes) [allumé, état « wł. »] @ 199,787
+bouton ▶ @ 250,777
+texte « Akordy » @ 339,393
+curseur [état « −5 », à 59 %, poignée @ 339,543] @ 339,570
+texte « −5 » @ 339,727
+bouton (haut-parleur et ondes) [allumé, état « wł. »] @ 322,787
+bouton ▶ @ 373,777
+texte « Melodia » @ 462,393
+curseur [état « −5 », à 59 %, poignée @ 462,543] @ 462,570
+texte « −5 » @ 462,727
+bouton (haut-parleur et ondes) [allumé, état « wł. »] @ 445,787
+bouton ▶ @ 496,777
+curseur [coupé, état « −6 », à 60 %, poignée @ 549,542] @ 549,570
+texte « Naciśnij ▶ » [coupé] @ 546,747
+bouton › @ 574,596
+texte « ⚠️ „Obręcz bębna” zagłusza resztę. » @ 212,882
+texte « Ścisz trochę » [coupé] @ 120,915
+texte « Miks: głośności Rozdział 14/15 · Zrobione · Łatwy » @ 221,972
+icône (liste) « Rozdziały » @ 472,972
+icône ⌃ @ 559,972
+icône (coupe) « Brawo, rozdział ukończony! » @ 186,1071
+icône « Następny rozdział » → @ 473,1071
+icône ↶ « Cofnij » @ 77,1155
+image ↷ @ 189,1145
+bouton ▶ « utwór » @ 302,1155
+texte « 132 Tempo » @ 421,1155
+icône ⋮ « Więcej » @ 539,1155
+onglet (lignes et note) « Mój utwór » @ 56,1251
+onglet (quatre carrés) « Rytm » @ 181,1251
+onglet (touches de piano) « Klawiatura » @ 307,1251
+onglet (curseurs) « Miks » [sélectionné] @ 433,1251
+onglet (trois points reliés) « Udostępnij » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Zanotuj » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Tryb uwag » @ 176,1341

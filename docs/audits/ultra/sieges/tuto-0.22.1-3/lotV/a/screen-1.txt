@@ -1,0 +1,15 @@
+Écran 1 (616x1371)
+bouton « 🇵🇱   Polski » ⌄ @ 499,78
+texte « BenStudio » @ 242,168
+texte « Twoje studio muzyczne w kieszeni. » @ 313,213
+texte « Witaj! Twórz muzykę na swoim urządzeniu. Od czego zaczynamy? » @ 308,288
+bouton (étincelles) « Zrób mi utwór Aplikacja komponuje, ty słuchasz i zmieniasz. » @ 308,426
+bouton (chapeau de diplômé) « Uczę się Cały utwór robisz sam, krok po kroku: ja tłumaczę i sprawdzam. » @ 308,606
+bouton (casque) « Posłuchaj demo Gotowy utwór, żeby odkryć, co możesz zrobić. » @ 308,786
+bouton + « Zacznij od zera Jeszcze bez nut: perkusja, Acid 303 i syntezator czekają na twoje. » @ 308,966
+bouton (tête qui parle) « Wyodrębnij wokal z piosenki Wybierz piosenkę z telefonu: aplikacja oddzieli wokal, perkusję, bas i resztę. » [coupé] @ 308,1141
+bouton « ↓ jeszcze 4 » @ 506,1257
+texte « ●  REC » @ 388,1341
+texte « ✎  Zanotuj » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Tryb uwag » @ 176,1341

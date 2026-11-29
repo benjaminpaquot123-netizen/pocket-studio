@@ -1,0 +1,46 @@
+Écran 200 (588x1278)
+icône (dossier ouvert) ✓ « マイプロジェクト 1 保存しました » @ 146,42
+bouton « プロ » @ 320,42
+bouton ● @ 393,42
+bouton ▶ « このパート » @ 468,42
+icône (trois points reliés) @ 543,42
+bouton « 132  BPM » @ 73,114
+icône « イントロ 小節 1/24 » ▾ @ 218,114
+bouton (flèches en boucle) [état « オフ »] @ 462,114
+bouton « ? » @ 543,114
+onglet « タイムライン » @ 108,186
+onglet « パート » [sélectionné] @ 246,186
+icône ▶ @ 78,258
+texte « D · ドロップ × 1  ·  8 小節 » @ 222,258
+icône − [désactivé] @ 366,258
+icône + @ 438,258
+icône ⋮ @ 510,258
+texte « − / + ：リピート回数。灰色：長さ固定（おすすめ・Live）か1回のみ。 » @ 294,339
+texte « 追加： » @ 73,394
+bouton « + A · グルーヴ » @ 147,458
+bouton « + B · イントロ » @ 365,458
+bouton « + C · イントロ 2 » @ 156,540
+bouton « + D · ドロップ » @ 384,540
+bouton « + E · ブレイク » @ 145,622
+bouton « + F · ビルドアップ » @ 382,622
+bouton « + G · ドロップ 2 » @ 156,704
+bouton « + H · エンディング » @ 406,704
+bouton « + 新しいパート（H · エンディングのコピー） » @ 294,786
+icône (liste) « チャプター » @ 444,878
+texte « パートを並べよう チャプター 11/16 · ステップ 1/2 · プロ » @ 207,878
+icône ⌃ @ 531,878
+icône « あなたの番：「構成」で、イントロ、イントロ 2、ドロップ、ブレイク、ビルドアップ、ドロップ 2、エンディングの順に追加しよう（どれもループの長さで入る。8小節、ビルドアップは4。長さは次のステップで決める）。 読む » ⌃ @ 294,977
+icône ↶ « 元に戻す » @ 72,1062
+icône ↷ « やり直す » [désactivé] @ 180,1062
+bouton ▶ « 曲 » @ 288,1062
+texte « 132 テンポ » @ 402,1062
+icône (trois points reliés) « シェア » @ 516,1062
+onglet (ligne brisée et points) « 構成 » [sélectionné] @ 54,1158
+onglet (touches de piano) « サウンド » @ 174,1158
+onglet (curseurs) « ミックス » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋯ « その他 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

@@ -1,0 +1,22 @@
+Écran 42 (616x1371)
+icône ✕ @ 520,519
+texte « Uderzenie 16 » @ 275,519
+texte « Siła » @ 87,579
+bouton « Mocno » [sélectionné] @ 127,639
+bouton « Średni » @ 251,639
+bouton « Miękki » @ 373,639
+texte « Przesunięcie uderzenia 16 » @ 279,699
+texte « +0 ms » @ 523,699
+curseur [état « +0 ms », à 50 %, poignée @ 311,759] @ 311,759
+texte « Roll » @ 87,819
+bouton « ×1 » [sélectionné] @ 103,879
+bouton « ×2 » @ 184,879
+bouton « ×3 » @ 267,879
+bouton « ×4 » @ 351,879
+bouton « ×6 » @ 434,879
+bouton « ×8 » @ 517,879
+texte « Triola » @ 97,939
+bouton « 3 na 2 pola » [désactivé] @ 147,999
+bouton « ↗ Rosnąco » [désactivé] @ 147,1080
+bouton « Równo » [désactivé, sélectionné] @ 293,1080
+bouton « ↘ Malejąco » [désactivé] @ 442,1080

@@ -1,0 +1,27 @@
+Écran 145 (540x1170)
+dessin @ 270,36
+texte « Bagian 2 · A · Groove » @ 207,96
+texte « Tutup » @ 458,113
+texte « 8 birama  ·  dimainkan 2 kali » @ 212,137
+texte « Dimainkan 2 kali di lagu. Edit: » @ 218,189
+bouton (étincelles) « Yang ini saja » @ 144,278
+bouton (crayon) « Semua 2 » @ 396,267
+bouton (barres de son) « Fill di akhir » @ 144,388
+bouton ❚❚ « Break sesudah · 4 birama » @ 396,397
+bouton ❚❚ « Break sesudah · 8 birama » @ 144,514
+bouton (courbe qui monte) « Build-up sebelum · 4 birama » @ 396,514
+bouton (courbe qui monte) « Build-up sebelum · 8 birama » @ 144,631
+bouton (haut-parleur et ondes) « Fade-in » @ 396,622
+bouton (haut-parleur et une onde) « Fade-out » @ 144,739
+bouton (drapeau) « Tambah penutup » @ 396,750
+texte « Energi: 3 » @ 84,838
+bouton « 1 · pad » @ 92,910
+bouton « 2 · + bass » @ 259,910
+bouton « 3 · + drum » [sélectionné] @ 118,991
+bouton « 4 · full » @ 288,991
+texte « Panjang » @ 78,1062
+champ « birama » contenu « 8 » [coupé] @ 268,1134
+icône ✕ [coupé] @ 315,1150
+icône − [désactivé, coupé] @ 60,1146
+icône + [coupé] @ 141,1146
+texte « OK » [désactivé, coupé] @ 403,1145

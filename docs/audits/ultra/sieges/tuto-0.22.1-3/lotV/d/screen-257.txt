@@ -1,0 +1,27 @@
+Écran 257 (588x1278)
+dessin @ 294,74
+texte « シェアの準備はいい？ » @ 258,146
+icône ✕ @ 522,146
+champ « 曲名（プロジェクト名にもなります） » contenu « マイソング » @ 294,249
+icône ✕ @ 522,256
+texte « 3:53 » @ 66,336
+texte « 7 パート » @ 157,340
+bouton ▶ «  試聴 » @ 484,373
+texte « 音量：−8.0、大きめ、クラブ音楽並み » @ 214,370
+texte « 詳細 » @ 326,407
+bouton « ? » @ 376,407
+interrupteur « 「シェア」でプロジェクト「マイプロジェクト 1」の名前も変わります。 » [coché] @ 294,484
+bouton « ストリーミング » @ 284,574
+bouton « クラブ » [sélectionné] @ 448,574
+texte « 目標ラウドネス » @ 103,574
+bouton « オート（スタイル） » @ 150,655
+bouton « ? » @ 300,655
+texte (rond coché) « 準備OK：ソロの消し忘れも、ミュートしたトラックもありません。 » @ 294,739
+bouton (clap de cinéma) «   SNS 用の動画 · 30秒 » @ 294,824
+bouton (notes sur une pile) « ほかのファイル トラックごと、MIDI、FLAC…はミックスで » › @ 272,921
+bouton « ? » @ 536,921
+bouton « M4A · シェア向け » [sélectionné] @ 140,1036
+bouton « WAV · 最高品質 » @ 363,1036
+bouton (trois points reliés) «   シェア » @ 294,1132
+bouton (dossier) « マイファイル 探してもう一度送る：M4A、WAV、動画、.zip » › @ 272,1235
+bouton « ? » @ 536,1235

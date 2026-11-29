@@ -1,0 +1,48 @@
+Écran 288 (616x1371)
+icône (dossier ouvert) ✓ « 내 곡 저장됨 » @ 164,42
+texte « 프로 » @ 355,42
+bouton ● @ 427,42
+bouton ▶ « 이 파트 » @ 499,42
+icône (trois points reliés) @ 571,42
+bouton « 122  BPM » @ 73,114
+icône « 드롭 2 마디 65/96 » ▾ @ 222,114
+bouton (flèches en boucle) « 루프 » [état « 꺼짐 »] @ 474,114
+bouton « ? » @ 571,114
+image (courbe) @ 0,0
+bouton « 없음 » [coupé] @ 86,162
+bouton « 짧게 (3초) » [coupé, sélectionné] @ 209,162
+bouton « 길게 (8초) » [coupé] @ 359,162
+bouton « 고급 트랙별로 · FLAC · MIDI · 48 kHz · 24비트 » ⌄ @ 308,242
+bouton « 곡 파일 만들기 » @ 308,329
+texte « 음악 › BenStudio에 저장됨: 내-곡-클럽-20261129-142615.m4a » @ 305,391
+texte « ✓ 공유 준비 완료 » @ 116,432
+texte « 길이: 3분 9초 » @ 97,465
+texte « 레벨: 목표에 맞음 (클럽) » @ 137,496
+texte « 피크: 한계 아래, 클리핑 없음 » @ 152,527
+texte « M4A, 48 kHz, 256 kb/s » @ 146,557
+texte « 통합 −8.0 LUFS · 피크 −3.1 dBTP » @ 182,605
+bouton « ? » @ 343,604
+texte « 목표: 클럽 · −8 LUFS » @ 129,652
+bouton « 공유 » @ 308,714
+texte « 곡을 공유하세요 17/17장 · 1/1단계 · 프로 » @ 236,798
+icône (liste) « 챕터 » @ 487,798
+icône ⌄ @ 559,798
+texte « 직접 해 보세요: “공유”를 탭하고 곡을 보내세요. » @ 258,879
+texte « ▸ 왜요? » @ 308,921
+bouton (doigt qui touche) «   직접 할게요 » @ 308,987
+icône ← «  이전 » @ 75,1071
+icône « 다음  » → @ 541,1071
+icône ↶ « 실행 취소 » @ 77,1155
+icône ↷ « 다시 실행 » [désactivé] @ 189,1155
+bouton ▶ « 곡 » @ 302,1155
+texte « 122 템포 » @ 421,1155
+icône (trois points reliés) « 공유 » @ 539,1155
+onglet (ligne brisée et points) « 구성 » @ 56,1251
+onglet (touches de piano) « 사운드 » @ 181,1251
+onglet (curseurs) « 믹스 » [sélectionné] @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « 더보기 » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  메모 » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « 피드백 모드 » @ 176,1341

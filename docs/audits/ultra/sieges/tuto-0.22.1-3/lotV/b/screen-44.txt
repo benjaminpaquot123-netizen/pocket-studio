@@ -1,0 +1,22 @@
+Écran 44 (588x1278)
+texte « Vuruş 16 » @ 258,126
+icône ✕ @ 534,126
+texte « Güç » @ 57,199
+bouton « Güçlü » [sélectionné] @ 98,272
+bouton « Orta » @ 251,272
+bouton « Yumuşak » @ 436,272
+texte « 16. vuruşun kayması » @ 236,345
+texte « +0 ms » @ 512,345
+curseur [état « +0 ms », à 50 %, poignée @ 294,418] @ 294,418
+texte « Roll » @ 53,491
+bouton « ×1 » [sélectionné] @ 64,564
+bouton « ×2 » @ 166,564
+bouton « ×3 » @ 272,564
+bouton « ×4 » @ 380,564
+bouton « ×6 » @ 487,564
+bouton « ×8 » @ 68,636
+texte « Triole » @ 72,709
+bouton « 2 hücreye 3 » [désactivé] @ 155,782
+bouton « ↗ Yükselen » [désactivé] @ 151,863
+bouton « Eşit » [désactivé, sélectionné] @ 349,863
+bouton « ↘ Alçalan » [désactivé] @ 133,935

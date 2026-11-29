@@ -1,0 +1,38 @@
+Écran 209 (900x1509)
+texte « Effekte · Pad 5 (Techno · Clap) » @ 328,62
+bouton « Punch » @ 118,168
+bouton « EDM-Pump » @ 297,168
+bouton « Knusprig » @ 494,168
+bouton « Lo-Fi Tape » @ 686,168
+bouton « Kleiner Raum » @ 166,240
+bouton « Rumble » @ 365,240
+bouton « Ohne Effekt » @ 556,240
+texte « Tippe auf einen Vibe, um ihn auszuprobieren: Mit Rückgängig kommst du immer zurück. » @ 450,324
+texte « Halte den Finger auf einem Vibe, um ihn zu hören; lass los, dein Sound kommt zurück. » @ 450,408
+texte « XY-Pad, oben-unten: » @ 178,479
+bouton « ? » @ 337,478
+bouton « Raum » [sélectionné] @ 114,549
+bouton « Dreck » @ 251,549
+bouton « Bewegung » @ 423,549
+texte « ↑ Fern » @ 450,613
+texte « ← Dunkel » @ 216,906
+texte « ↓ Trocken » @ 450,906
+texte « Hell → » @ 683,906
+texte « Wisch mit dem Finger, um den Sound live zu verbiegen. Zweimal tippen: zurück zum Ausgangssound. » @ 450,970
+curseur [état « Neutral », à 50 %, poignée @ 151,1057] @ 151,1057
+texte « Farbe » @ 151,1115
+texte « Neutral » @ 151,1149
+curseur [état « 0 », à 0 %, poignée @ 332,1057] @ 350,1057
+texte « Dreck » @ 350,1115
+texte « 0 » @ 349,1149
+curseur [état « 0 », à 0 %, poignée @ 531,1057] @ 549,1057
+texte « Bewegung » @ 549,1115
+texte « 0 » @ 549,1149
+curseur [état « 0 », à 0 %, poignée @ 731,1057] @ 749,1057
+texte « Raum » @ 749,1115
+texte « 0 » @ 749,1149
+texte « Gemeinsames Reverb und Echo » @ 267,1198
+texte « Reverb-Send » @ 423,1263
+texte « 0 % » @ 813,1264
+curseur [état « 0 % », à 0 %, poignée @ 72,1320] @ 450,1320
+texte « Schließen » @ 762,1437

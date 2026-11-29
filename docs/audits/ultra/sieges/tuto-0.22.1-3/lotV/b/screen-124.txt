@@ -1,0 +1,37 @@
+Écran 124 (588x1278)
+icône (dossier ouvert) ✓ @ 123,42
+bouton « Basit » @ 291,42
+bouton ● @ 381,42
+bouton ▶ « bu bölüm » @ 462,42
+icône ⋮ @ 543,42
+bouton « 132 Tempo » @ 83,144
+bouton « ? » @ 543,144
+texte « Ekle: » [coupé] @ 85,216
+texte « Bölümleri anlamak Aşama 9/15 · Adım 4/7 · Kolay » @ 199,320
+icône (liste) « Aşamalar » @ 436,320
+icône ⌄ @ 531,320
+texte « Drop'u dinle: zil ve riff geliyor, her şey çalıyor. » @ 294,490
+texte « Enerji » @ 78,586
+texte « Giriş » [coupé] @ 73,676
+texte « Giriş 2 » [coupé] @ 200,676
+texte « Drop » [coupé] @ 340,676
+texte « Break » [coupé] @ 471,676
+texte « ▸ Neden? » @ 294,716
+icône « Devamını oku » ⌄ @ 294,779
+bouton ■ «  Dinlemeyi durdur » @ 294,854
+icône ← «  Önceki » @ 125,943
+icône « İleri  » → @ 494,943
+bouton ▶ « şarkı » @ 294,1047
+texte « 132 Tempo » @ 409,1046
+icône ↶ « Geri al » @ 69,1046
+image ↷ @ 188,1026
+icône ⋮ « Diğer » @ 527,1046
+onglet (lignes et note) « Şarkım » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Ritim » @ 174,1158
+onglet (touches de piano) « Klavye » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Paylaş » @ 534,1158
+texte « ●  REC » @ 310,1248
+texte « ✎  Not al » @ 435,1248
+texte « ⋯ » @ 540,1248
+texte « Geri bildirim modu » @ 133,1248

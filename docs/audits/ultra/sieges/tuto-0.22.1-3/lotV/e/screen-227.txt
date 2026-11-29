@@ -1,0 +1,64 @@
+Écran 227 (900x1509)
+icône (dossier ouvert) ✓ « Mein Projekt 1 » @ 224,42
+bouton « Pro » @ 478,42
+icône ↶ @ 553,42
+icône ↷ [désactivé] @ 625,42
+bouton ● @ 697,42
+bouton ▶ « dieser Teil » @ 776,42
+icône (trois points reliés) @ 855,42
+bouton « 132  BPM » @ 83,123
+icône « Intro Takt 1/128 » ▾ @ 264,123
+bouton (flèches en boucle) « Loop » [état « aus »] @ 743,123
+bouton « ? » @ 855,123
+image (courbe) @ 0,0
+texte « Lautstärken » [coupé] @ 117,180
+bouton « ? » [coupé] @ 220,181
+icône (étincelles) «  Pad-Effekte » [coupé] @ 754,183
+texte « Schieb einen Fader für die Lautstärke; tippe auf einen Spurnamen für Effekte und Kurven. » @ 450,246
+texte « Drums » @ 84,348
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 57,423
+bouton (casque) [état « aus »] @ 111,423
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 84,507] @ 84,576
+texte « Acid 303 » @ 204,348
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 177,423
+bouton (casque) [état « aus »] @ 231,423
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 204,507] @ 204,576
+texte « Akkorde » @ 324,348
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 297,423
+bouton (casque) [état « aus »] @ 351,423
+curseur [coupé, état « -2,3 dB », à 70 %, poignée @ 324,530] @ 324,576
+texte « Bass » @ 444,348
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 417,423
+bouton (casque) [état « aus »] @ 471,423
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 444,507] @ 444,576
+texte « Melodie » @ 564,348
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 537,423
+bouton (casque) [état « aus »] @ 591,423
+curseur [coupé, état « -2,3 dB », à 70 %, poignée @ 564,530] @ 564,576
+texte « Remix » @ 684,348
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 657,423
+bouton (casque) [état « aus »] @ 711,423
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 684,507] @ 684,576
+texte « Der Mix Kapitel 14/16 · Schritt 3/3 · Pro » @ 366,740
+icône (liste) « Kapitel » @ 759,741
+icône ⌄ @ 843,741
+texte « Anhaltspunkte für die Balance: die Kick vor allem, Rumble und Bass knapp darunter, der Clap präsent, Stab und Riff ein paar dB dahinter. Vergleich mit dem Beispiel-Track. » @ 450,875
+texte « ▸ Warum? » @ 450,973
+bouton ✓ «   Verstanden » @ 450,1042
+bouton ▶ «  Beispiel anhören » @ 450,1126
+icône ← «  Zurück » @ 105,1207
+icône « Weiter  » → @ 798,1207
+icône ↶ « Rückgängig » @ 127,1292
+icône ↷ « Wiederholen » [désactivé] @ 317,1292
+bouton ▶ « der Song » @ 494,1292
+texte « 132 Tempo » @ 650,1292
+icône (trois points reliés) « Teilen » @ 796,1292
+onglet (ligne brisée et points) « Struktur » @ 85,1389
+onglet (touches de piano) « Sounds » @ 268,1389
+onglet (curseurs) « Mix » [sélectionné] @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋯ « Mehr » @ 815,1389
+texte « ●  REC » @ 652,1479
+texte « ✎  Notieren » @ 758,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback-Modus » @ 308,1479

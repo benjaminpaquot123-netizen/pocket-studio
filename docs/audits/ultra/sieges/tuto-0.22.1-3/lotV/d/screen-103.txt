@@ -1,0 +1,66 @@
+Écran 103 (588x1278)
+bouton (dossier ouvert) ✓ « マイプロジェクト 1 » @ 107,42
+bouton « プロ » @ 242,42
+bouton « A » ▾ @ 318,42
+bouton ● @ 393,42
+bouton ▶ « このパート » @ 468,42
+icône (trois points reliés) @ 543,42
+bouton « 132  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « ボーカル マイク » [coupé] @ 67,186
+onglet « リミックス 分離 » @ 202,186
+bouton « ベース Plaits » @ 345,186
+bouton « コード プラック » ⋮ @ 488,186
+image ← @ 10,187
+image → @ 577,187
+texte « パート：A » @ 69,249
+dessin [coupé] @ 69,273
+dessin @ 69,282
+dessin @ 69,295
+dessin @ 69,308
+dessin @ 69,321
+dessin @ 69,334
+dessin @ 69,347
+dessin @ 69,360
+dessin @ 69,373
+dessin @ 69,386
+dessin @ 69,399
+dessin @ 69,412
+dessin @ 69,425
+dessin @ 69,438
+dessin @ 69,451
+dessin @ 69,464
+dessin @ 69,477
+dessin @ 69,490
+dessin @ 69,503
+dessin @ 69,516
+dessin @ 69,529
+dessin @ 69,542
+dessin @ 69,555
+dessin @ 69,568
+dessin @ 69,581
+dessin @ 69,594
+dessin @ 69,607
+dessin @ 69,620
+dessin @ 69,633
+dessin [coupé] @ 321,455
+texte « ベロシティ » @ 69,661
+texte « マスをタップ：ノートを追加。ノートをタップ：選択。長押し：メニュー（コピー、削除…）。ドラッグ：移動、端をドラッグ：長さ。上の数字：1小節まるごと。下のレーン：ドラッグでベロシティ。 » [coupé] @ 294,786
+icône (liste) « チャプター » @ 444,878
+texte « スタブ（コード） チャプター 6/16 · ステップ 1/2 · プロ » @ 207,878
+icône ⌃ @ 531,878
+icône « あなたの番：コードトラックを作り（音は「プラック」で短いプラック、ダブエコー）、1小節目を書こう：F マイナーのスタブを2つ、拍からずらして（ステップ 4 と 11）。 読む » ⌃ @ 294,977
+icône ↶ « 元に戻す » @ 72,1062
+icône ↷ « やり直す » [désactivé] @ 180,1062
+bouton ▶ « 曲 » @ 288,1062
+texte « 132 テンポ » @ 402,1062
+icône (trois points reliés) « シェア » @ 516,1062
+onglet (ligne brisée et points) « 構成 » @ 54,1158
+onglet (touches de piano) « サウンド » [sélectionné] @ 174,1158
+onglet (curseurs) « ミックス » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋯ « その他 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

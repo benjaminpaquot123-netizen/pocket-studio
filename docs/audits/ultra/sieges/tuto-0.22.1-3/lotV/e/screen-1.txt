@@ -1,0 +1,16 @@
+Écran 1 (900x1509)
+bouton « 🇩🇪   Deutsch » ⌄ @ 752,78
+texte « BenStudio » @ 245,169
+texte « Dein Musikstudio, in deiner Tasche. » @ 374,220
+texte « Willkommen! Mach deine Musik auf deinem Gerät. Womit fangen wir an? » @ 450,311
+bouton (étincelles) « Mach mir einen Track Die App komponiert, du hörst zu und änderst. » @ 450,459
+bouton (chapeau de diplômé) « Ich lerne Du baust den ganzen Track selbst, Schritt für Schritt: Ich erkläre und prüfe. » @ 450,653
+bouton (casque) « Demo anhören Ein fertiger Song, um zu entdecken, was alles geht. » @ 450,840
+bouton + « Bei null anfangen Noch keine Noten: Ein Schlagzeug, eine Acid 303 und ein Synthesizer warten auf deine. » @ 450,1028
+bouton (tête qui parle) « Die Stimme aus einem Song holen Wähle einen Song auf dem Handy: Die App trennt Stimme, Schlagzeug, Bass und den Rest. » @ 450,1236
+bouton « Pad Live NEU Spielbereite Pads, deine Sounds, Live-Effekte. Es klingt sofort. » (quatre vagues) → [coupé] @ 450,1352
+bouton « ↓ 3 weitere » @ 771,1395
+texte « ●  REC » @ 652,1479
+texte « ✎  Notieren » @ 758,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback-Modus » @ 308,1479

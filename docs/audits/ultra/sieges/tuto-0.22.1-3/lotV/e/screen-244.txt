@@ -1,0 +1,48 @@
+Écran 244 (900x1509)
+icône (dossier ouvert) ✓ « Phrygian Drop » @ 224,42
+bouton « Pro » @ 478,42
+icône ↶ @ 553,42
+icône ↷ [désactivé] @ 625,42
+bouton ● @ 697,42
+bouton ▶ « dieser Teil » @ 776,42
+icône (trois points reliés) @ 855,42
+bouton « 132  BPM » @ 83,123
+icône « Intro Takt 1/128 » ▾ @ 264,123
+bouton (flèches en boucle) « Loop » [état « aus »] @ 743,123
+bouton « ? » @ 855,123
+image (courbe) @ 0,0
+bouton « Keiner » @ 111,186
+bouton « Kurz (3 s) » [sélectionné] @ 279,186
+bouton « Lang (8 s) » @ 471,186
+bouton « Erweitert Spur für Spur · FLAC · MIDI · 48 kHz · 24 Bit » ⌄ @ 450,281
+bouton « Song-Datei erstellen » @ 450,377
+texte « Gespeichert in Musik › BenStudio: Phrygian-Drop-song-club-20261129-142522.m4a » @ 450,461
+texte « ✓ Bereit zum Teilen » @ 177,529
+texte « Dauer: 3 min 53 s » @ 148,571
+texte « Pegel: am Ziel (Club) » @ 167,610
+texte « Spitze: unter dem Limit, keine Übersteuerung » @ 314,649
+texte « M4A, 48 kHz, 256 kbit/s » @ 188,688
+bouton « ? » @ 535,740
+texte « −8,0 LUFS integriert · Spitze −3,6 dBTP » @ 277,741
+texte « Ziel: Club · −8 LUFS » @ 162,793
+bouton « Teilen » @ 450,859
+bouton (dossier) « Meine Dateien Finden und erneut senden: M4A, WAV, Video, .zip » › @ 427,949
+bouton « ? » @ 835,949
+texte « Teile deinen Track Kapitel 16/16 · Schritt 2/2 · Pro » @ 366,1083
+icône (liste) « Kapitel » @ 759,1084
+icône ⌃ @ 843,1084
+icône « Du bist dran: Tippe auf „Teilen“ und schick deinen Track. „kein Solo vergessen“: Keine Spur ist auf Solo geblieben und spielt allein. Lesen » ⌃ @ 450,1196
+icône ↶ « Rückgängig » @ 127,1292
+icône ↷ « Wiederholen » [désactivé] @ 317,1292
+bouton ▶ « der Song » @ 494,1292
+texte « 132 Tempo » @ 650,1292
+icône (trois points reliés) « Teilen » @ 796,1292
+onglet (ligne brisée et points) « Struktur » @ 85,1389
+onglet (touches de piano) « Sounds » @ 268,1389
+onglet (curseurs) « Mix » [sélectionné] @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋯ « Mehr » @ 815,1389
+texte « ●  REC » @ 652,1479
+texte « ✎  Notieren » @ 758,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback-Modus » @ 308,1479

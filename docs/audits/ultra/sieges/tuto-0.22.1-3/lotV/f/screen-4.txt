@@ -1,0 +1,50 @@
+Écran 4 (616x1371)
+icône (dossier ouvert) ✓ « 내 프로젝트 1 저장됨 » @ 125,42
+texte « 프로 » @ 277,42
+bouton « A » ▾ @ 352,42
+bouton ● @ 427,42
+bouton ▶ « 이 파트 » @ 499,42
+icône (trois points reliés) @ 571,42
+bouton « 100  BPM » @ 73,114
+bouton « ? » @ 571,114
+onglet « 드럼 16패드 » [sélectionné] @ 68,183
+onglet « 보컬 마이크 » @ 188,183
+onglet « 리믹스 분리 » @ 308,183
+bouton + «  트랙 » @ 446,183
+texte « 파트: A » @ 51,243
+bouton « 스튜디오 킥 FX » @ 87,325
+bouton « 킥 2 » @ 235,325
+bouton « 스네어 » @ 382,325
+bouton « 스네어 2 » @ 529,325
+bouton « 클랩 FX » @ 87,415
+bouton « 하이햇 L 30 » @ 235,415
+bouton « 오픈 하이햇 R 30 » @ 382,415
+bouton « 로우 탐 » @ 529,415
+bouton « 미드 탐 R 45 » [coupé] @ 87,493
+bouton « 하이 탐 » [coupé] @ 235,493
+bouton « 림 R 50 » [coupé] @ 382,493
+bouton « 카우벨 » [coupé] @ 529,493
+icône (liste) « 챕터 » @ 487,572
+texte « 템포와 키 1/17장 · 1/3단계 · 프로 » @ 236,572
+icône ⌄ @ 559,572
+texte « 완성된 하우스를 잠깐 들어 보세요: 빌드업, 그다음 피아노와 오르간 베이스까지 전부 연주하는 드롭. 이걸 만들 거예요. » @ 308,689
+bouton « House 킷 다운로드 (4 MB) » @ 261,800
+texte « 나중에 » @ 542,800
+texte « ▸ 왜요? » @ 308,866
+bouton ▶ «  예시 듣기 » @ 308,987
+icône ← «  이전 » [désactivé] @ 75,1071
+icône « 다음  » → @ 541,1071
+icône ↶ « 실행 취소 » [désactivé] @ 77,1155
+icône ↷ « 다시 실행 » [désactivé] @ 189,1155
+bouton ▶ « 곡 » @ 302,1155
+texte « 100 템포 » @ 421,1155
+icône (trois points reliés) « 공유 » @ 539,1155
+onglet (ligne brisée et points) « 구성 » @ 56,1251
+onglet (touches de piano) « 사운드 » [sélectionné] @ 181,1251
+onglet (curseurs) « 믹스 » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « 더보기 » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  메모 » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « 피드백 모드 » @ 176,1341

@@ -1,0 +1,48 @@
+Écran 104 (588x1278)
+icône (dossier ouvert) ✓ @ 123,42
+bouton « Basit » @ 291,42
+bouton ● @ 381,42
+bouton ▶ « bu bölüm » @ 462,42
+icône ⋮ @ 543,42
+bouton « 132 Tempo » @ 83,144
+bouton « ? » @ 543,144
+bouton « Bas Plaits » [coupé] @ 72,262
+bouton « Akorlar Kısa ses » @ 238,262
+bouton « Melodi Filtreli » ⋮ @ 460,262
+image ← @ 10,263
+image → @ 577,263
+bouton « Melodi · ölçü 2/8 Dokunulacak 4 noktalı nota daha var » @ 294,400
+texte « ölçü » @ 69,513
+bouton « 2 » @ 321,513
+dessin [coupé] @ 69,547
+dessin @ 69,559
+dessin @ 69,579
+dessin @ 69,599
+dessin @ 69,619
+dessin @ 69,639
+texte « Do3 » @ 69,659
+dessin @ 69,679
+dessin @ 69,699
+dessin @ 69,719
+dessin @ 69,739
+dessin @ 69,759
+dessin @ 69,779
+dessin @ 69,799
+dessin @ 69,819
+dessin [coupé] @ 321,687
+icône « Sıra sende: 2. ölçünün 4 notasını yaz, sonra “Sonraki ölçülere kopyala”ya dokun. Oku » ⌃ @ 258,921
+icône ⌃ @ 531,921
+bouton ▶ « şarkı » @ 294,1047
+texte « 132 Tempo » @ 409,1046
+icône ↶ « Geri al » @ 69,1046
+image ↷ @ 188,1026
+icône ⋮ « Diğer » @ 527,1046
+onglet (lignes et note) « Şarkım » @ 54,1158
+onglet (quatre carrés) « Ritim » @ 174,1158
+onglet (touches de piano) « Klavye » [sélectionné] @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Paylaş » @ 534,1158
+texte « ●  REC » @ 310,1248
+texte « ✎  Not al » @ 435,1248
+texte « ⋯ » @ 540,1248
+texte « Geri bildirim modu » @ 133,1248

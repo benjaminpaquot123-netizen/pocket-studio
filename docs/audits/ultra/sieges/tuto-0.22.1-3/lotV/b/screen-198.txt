@@ -1,0 +1,9 @@
+Écran 198 (588x1278)
+texte « Hazır » @ 104,268
+texte « Şarkım-şarkı-20261129-141400.m4a, bir kopyası da Müzik › BenStudio içinde. » @ 294,412
+texte « Süre: 3 dk 53 sn » @ 181,528
+texte « Seviye: streaming müziği gibi (−14) » @ 294,612
+texte « Doyma yok. » @ 141,696
+texte « M4A dosyası: hafif, her cihazda çalar. » @ 294,780
+texte « Tamam » @ 464,908
+texte « Dosyalarımı gör » @ 384,1006

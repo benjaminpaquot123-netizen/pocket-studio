@@ -1,0 +1,51 @@
+Écran 260 (616x1371)
+icône (dossier ouvert) ✓ « 내 프로젝트 1 저장됨 » @ 164,42
+texte « 프로 » @ 355,42
+bouton ● @ 427,42
+bouton ▶ « 이 파트 » @ 499,42
+icône (trois points reliés) @ 571,42
+bouton « 122  BPM » @ 73,114
+icône « 드롭 2 마디 65/96 » ▾ @ 222,114
+bouton (flèches en boucle) « 루프 » [état « 꺼짐 »] @ 474,114
+bouton « ? » @ 571,114
+image (courbe) @ 0,0
+bouton (pinceau) « 그리기 » [coupé, sélectionné] @ 107,160
+bouton (courbe) « 직선 » [coupé] @ 238,160
+texte « 다듬기 » [coupé] @ 350,166
+icône (loupe −) [désactivé] @ 78,231
+icône (loupe +) @ 178,231
+texte « ×1 » @ 128,231
+texte « 손가락으로 그리세요. 빠르게 두 번 탭하면 포인트가 지워져요. “다듬기”는 떨린 선을 부드럽게, “실행 취소”는 되돌려요. » @ 308,330
+texte « 18.0 kHz » @ 82,404
+texte « 849 Hz » @ 85,494
+texte « 40 Hz » @ 91,585
+texte « 마디 » @ 81,635
+texte « 1 » @ 133,634
+texte « 2 » @ 247,634
+texte « 3 » @ 359,634
+texte « 4 » @ 471,634
+titre « 마스터 출력 » [état « 펼쳐짐 »] @ 137,733
+bouton « ? » @ 210,733
+texte « 볼륨: — » @ 77,782
+texte « 마스터 볼륨 » @ 267,858
+texte « −6.0 dB » @ 533,858
+curseur [coupé, état « −6.0 dB », à 60 %, poignée @ 360,913] @ 308,913
+icône (liste) « 챕터 » @ 487,971
+texte « 이펙트 14/17장 · 완료 · 프로 » @ 236,971
+icône ⌃ @ 559,971
+icône (coupe) « 잘했어요, 챕터 완료! » @ 236,1070
+icône « 다음 챕터 » → @ 523,1070
+icône ↶ « 실행 취소 » @ 77,1155
+icône ↷ « 다시 실행 » [désactivé] @ 189,1155
+bouton ▶ « 곡 » @ 302,1155
+texte « 122 템포 » @ 421,1155
+icône (trois points reliés) « 공유 » @ 539,1155
+onglet (ligne brisée et points) « 구성 » @ 56,1251
+onglet (touches de piano) « 사운드 » @ 181,1251
+onglet (curseurs) « 믹스 » [sélectionné] @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « 더보기 » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  메모 » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « 피드백 모드 » @ 176,1341

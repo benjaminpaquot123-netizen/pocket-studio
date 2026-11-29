@@ -1,0 +1,50 @@
+Écran 116 (900x1509)
+icône (dossier ouvert) ✓ « Mein Projekt 1 » @ 171,42
+bouton « Pro » @ 372,42
+bouton « A » ▾ @ 450,42
+icône ↶ @ 526,42
+bouton ● @ 598,42
+bouton ▶ « dieser Teil » @ 677,42
+bouton ▶ « der Song » @ 775,42
+icône (trois points reliés) @ 855,42
+bouton « 132  BPM » @ 83,123
+bouton « ? » @ 855,123
+onglet « Drums 16 Pads » @ 87,204
+onglet « Vocals Mikrofon » @ 253,204
+onglet « Remix Trennen » @ 423,204
+bouton « Akkorde Pluck » ⋮ @ 610,204
+icône ♪ « Sound » @ 792,205
+bouton « Bass Runder » [coupé] @ 877,204
+image → @ 889,205
+texte « Teil: A » @ 62,273
+texte « D♭ » [coupé] @ 84,307
+texte « C4 » @ 84,336
+texte « H » @ 84,378
+texte « B » @ 84,420
+texte « A » [coupé] @ 84,444
+dessin [coupé] @ 492,373
+texte « Velocity » @ 84,472
+texte « Kästchen antippen: Note hinzufügen. Note antippen: auswählen. Lang drücken: ihr Menü (kopieren, löschen…). Ziehen: verschieben, am Ende: verlängern. Zahlen oben: ein ganzer Takt. Untere Leiste: ziehen, um die Velocity einzustellen. » @ 450,621
+icône − [coupé] @ 627,783
+icône + [coupé] @ 822,783
+texte « Oktave 4 » @ 724,792
+titre « TASTATUR » [état « Aufgeklappt »] @ 133,792
+texte « Der Stab (Akkorde) Kapitel 6/16 · Schritt 2/2 · Pro » @ 366,860
+icône (liste) « Kapitel » @ 759,861
+icône ⌄ @ 843,861
+texte « Du bist dran: „Auf die nächsten Takte kopieren“, dann schreib Takt 4 auf G♭-Dur (die ♭II) und nochmal „Kopieren“. » @ 450,972
+texte « ▸ Warum? » @ 450,1047
+bouton ⊕ «   Auf die nächsten Takte kopieren » @ 450,1116
+bouton ▶ «  Beispiel anhören » @ 232,1200
+bouton (œil) «  Zeig's mir » @ 667,1200
+icône ← «  Zurück » @ 105,1281
+icône « Weiter  » → @ 798,1281
+onglet (ligne brisée et points) « Struktur » @ 85,1389
+onglet (touches de piano) « Sounds » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋯ « Mehr » @ 815,1389
+texte « ●  REC » @ 652,1479
+texte « ✎  Notieren » @ 758,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback-Modus » @ 308,1479

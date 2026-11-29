@@ -1,0 +1,58 @@
+Écran 115 (616x1371)
+icône (dossier ouvert) ✓ « 내 프로젝트 1 저장됨 » @ 125,42
+texte « 프로 » @ 277,42
+bouton « A » ▾ @ 352,42
+bouton ● @ 427,42
+bouton ■ « 이 파트 » @ 499,42
+icône (trois points reliés) @ 571,42
+bouton « 122  BPM » @ 73,114
+icône (flèches en boucle) « A 마디 4/8 » [désactivé] @ 218,114
+bouton « ? » @ 571,114
+onglet « 드럼 16패드 » @ 68,186
+onglet « 보컬 마이크 » @ 188,186
+onglet « 리믹스 분리 » @ 308,186
+bouton « 베이스 라운드 » ⋮ @ 444,186
+icône ♪ « 사운드 » [coupé] @ 559,186
+image → @ 605,187
+texte « 파트: A » @ 51,249
+bouton « 코드 » @ 86,322
+bouton « 고스트 베이스 » @ 217,322
+texte « 박자 맞춤 50% » @ 391,322
+texte « 100% » @ 527,322
+bouton « 베이스 · 4/8마디 탭할 점선 노트가 1개 남았어요 » @ 308,403
+texte « 마디 » @ 69,462
+bouton « 4 » @ 335,472
+dessin [coupé] @ 69,512
+dessin @ 69,534
+texte « C3 » @ 69,564
+dessin @ 69,594
+dessin @ 69,624
+dessin @ 69,654
+dessin @ 69,684
+dessin @ 69,714
+dessin @ 69,744
+dessin @ 69,774
+dessin @ 69,804
+dessin @ 69,834
+dessin @ 69,864
+dessin @ 69,894
+texte « C2 » [coupé] @ 69,916
+dessin [coupé] @ 335,714
+icône (liste) « 챕터 » @ 487,971
+texte « 베이스 5/17장 · 2/2단계 · 프로 » @ 236,971
+icône ⌃ @ 559,971
+icône « 직접 해 보세요: 베이스 트랙을 만들고 1마디(A, 옥타브 점프)를 쓰세요. “복사”(2마디는 A, 3마디는 IV인 D로 옮김), 그다음 A로 돌아가는 E–G 턴어라운드가 있는 4마디. 읽기 » ⌃ @ 308,1070
+icône ↶ « 실행 취소 » @ 77,1155
+icône ↷ « 다시 실행 » [désactivé] @ 189,1155
+bouton ■ « 곡 » @ 302,1155
+texte « 122 템포 » @ 421,1155
+icône (trois points reliés) « 공유 » @ 539,1155
+onglet (ligne brisée et points) « 구성 » @ 56,1251
+onglet (touches de piano) « 사운드 » [sélectionné] @ 181,1251
+onglet (curseurs) « 믹스 » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « 더보기 » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  메모 » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « 피드백 모드 » @ 176,1341

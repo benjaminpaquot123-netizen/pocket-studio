@@ -1,0 +1,29 @@
+Écran 289 (616x1371)
+dessin @ 308,197
+texte « 공유할 준비 됐나요? » @ 272,269
+icône ✕ @ 550,269
+champ « 곡 이름 (프로젝트 이름도) » contenu « 내 곡 » @ 308,372
+icône ✕ @ 550,379
+texte « 3:09 » @ 66,459
+texte « 파트 6개 (반복 포함: 7) » @ 219,463
+bouton ▶ «  듣기 » @ 514,496
+texte « 볼륨: −8.0, 크게, 클럽 음악처럼 » @ 230,493
+texte « 자세히 » @ 350,530
+bouton « ? » @ 408,530
+interrupteur « 프로젝트 이름도 바꾸기 » [coché] @ 308,607
+bouton « 스트리밍 » @ 184,697
+bouton « 클럽 » [sélectionné] @ 300,697
+bouton « 자동 (스타일) » @ 436,697
+texte « 목표 음량 » @ 71,697
+bouton « ? » @ 550,697
+texte (rond coché) « 준비 완료: 켜진 솔로도, 뮤트된 트랙도 없어요. » @ 308,767
+bouton (clap de cinéma) «   SNS용 영상 · 30초 » @ 308,837
+bouton (notes sur une pile) « 다른 파일 트랙별, MIDI, FLAC… 믹스에서 » › @ 286,933
+bouton « ? » @ 564,933
+bouton (boîte, flèche vers le bas) « 프로젝트 공유 (.zip) 다른 기기용 또는 백업용 » › @ 286,1035
+bouton « ? » @ 564,1035
+bouton « M4A · 공유용 » [sélectionné] @ 116,1131
+bouton « WAV · 최고 품질 » @ 313,1131
+bouton (trois points reliés) «   공유 » @ 308,1227
+bouton (dossier) « 내 파일 찾아서 다시 보내기: M4A, WAV, 영상, .zip » › @ 286,1329
+bouton « ? » @ 564,1329

@@ -1,0 +1,30 @@
+Écran 15 (616x1371)
+dessin @ 308,504
+texte « 곡의 키 » @ 264,576
+texte « 닫기 » @ 548,576
+texte « 곡의 키: A · 도리안 » @ 106,642
+texte « 스케일 » @ 52,688
+bouton « 메이저 » @ 75,755
+bouton « 마이너 » @ 186,755
+bouton ✓ « 도리안 » [sélectionné] @ 312,755
+bouton « 마이너 펜타 » @ 463,755
+bouton « 메이저 펜타 » @ 100,836
+bouton « 블루스 » @ 237,836
+bouton « 프리지안 » @ 359,836
+bouton « 하모닉 마이너 » @ 111,917
+texte « 키 » @ 33,983
+bouton « C » @ 63,1050
+bouton « C♯ » @ 150,1050
+bouton « D » @ 237,1050
+bouton « E♭ » @ 324,1050
+bouton « E » @ 411,1050
+bouton « F » @ 498,1050
+bouton « F♯ » @ 63,1131
+bouton « G » @ 150,1131
+bouton « A♭ » @ 237,1131
+bouton ✓ « A » [sélectionné] @ 327,1131
+bouton « B♭ » @ 417,1131
+bouton « B » @ 504,1131
+image (rond coché) @ 58,1212
+texte « 성공! 곡의 색깔을 골랐어요. » @ 224,1212
+bouton « 튜토리얼로 돌아가기 » @ 308,1296

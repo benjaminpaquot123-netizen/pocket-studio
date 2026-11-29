@@ -1,0 +1,30 @@
+Écran 9 (540x1170)
+dessin @ 270,259
+texte « Tutup » @ 458,331
+texte « Tempo » @ 86,331
+bouton « ? » @ 170,331
+icône − @ 60,425
+texte « 1 » @ 232,425
+icône + @ 480,425
+texte «  BPM » @ 291,430
+texte « Antara 40 dan 300 » @ 270,503
+bouton « 70 » @ 67,572
+bouton « 90 » @ 162,572
+bouton « 120 » @ 266,572
+bouton « 140 » @ 380,572
+bouton « 174 » @ 76,653
+bouton « ½ » @ 175,653
+bouton « ×2 » @ 264,653
+bouton « 1 » @ 103,737
+bouton « 2 » @ 270,737
+bouton « 3 » @ 437,737
+bouton « 4 » @ 103,818
+bouton « 5 » @ 270,818
+bouton « 6 » @ 437,818
+bouton « 7 » @ 103,899
+bouton « 8 » @ 270,899
+bouton « 9 » @ 437,899
+bouton ⌫ @ 103,980
+bouton « 0 » @ 270,980
+bouton « OK » [désactivé] @ 437,980
+bouton (doigt qui touche) « Tap sesuai irama Sentuh di sini tiap ketukan: temponya ikut. » @ 270,1087

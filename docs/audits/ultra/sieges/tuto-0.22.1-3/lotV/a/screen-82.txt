@@ -1,0 +1,50 @@
+Écran 82 (616x1371)
+icône (dossier ouvert) ✓ « Mój projekt 1 Zapisano » @ 149,42
+bouton « Prosty » @ 340,42
+bouton ● @ 427,42
+bouton ▶ « ta część » @ 499,42
+icône ⋮ @ 571,42
+bouton « 132  Tempo » @ 83,114
+bouton « ? » @ 571,114
+bouton « Bas Plaits » ⋮ @ 80,186
+icône ♪ « Dźwięk » @ 226,186
+bouton + «  Ścieżka » @ 397,186
+icône « Część: A » ▾ @ 80,264
+texte « takt » @ 69,312
+bouton « 4 » @ 335,324
+dessin @ 69,370
+dessin @ 69,399
+dessin @ 69,429
+dessin @ 69,459
+dessin @ 69,489
+dessin @ 69,519
+dessin @ 69,549
+texte « C3 » @ 69,579
+dessin @ 69,609
+dessin @ 69,639
+dessin [coupé] @ 69,661
+dessin [coupé] @ 335,513
+icône (liste) « Rozdziały » @ 472,717
+texte « Stab (krótki akord) Rozdział 6/15 · Krok 1/3 · Łatwy » @ 221,717
+icône ⌄ @ 559,717
+texte « Twoja kolej: dotknij „Utwórz ścieżkę Akordy”. » @ 277,798
+texte « ▸ Dlaczego? » @ 308,840
+bouton ⊕ «   Utwórz ścieżkę Akordy » @ 308,906
+bouton ▶ «  Posłuchaj przykładu » @ 161,990
+bouton (œil) «  Pokaż mi » @ 454,990
+icône ← «  Wstecz » @ 93,1071
+icône « Dalej  » → @ 534,1071
+icône ↶ « Cofnij » @ 77,1155
+image ↷ @ 189,1145
+bouton ▶ « utwór » @ 302,1155
+texte « 132 Tempo » @ 421,1155
+icône ⋮ « Więcej » @ 539,1155
+onglet (lignes et note) « Mój utwór » @ 56,1251
+onglet (quatre carrés) « Rytm » @ 181,1251
+onglet (touches de piano) « Klawiatura » [sélectionné] @ 307,1251
+onglet (curseurs) « Miks » @ 433,1251
+onglet (trois points reliés) « Udostępnij » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Zanotuj » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Tryb uwag » @ 176,1341

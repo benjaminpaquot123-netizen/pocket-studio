@@ -1,0 +1,13 @@
+Écran 1 (540x1170)
+bouton « 🇮🇩   Bahasa Indonesia » ⌄ @ 327,78
+texte « BenStudio » @ 245,169
+texte « Studio musikmu, di dalam saku. » @ 324,241
+texte « Selamat datang! Bikin musikmu di perangkatmu. Mulai dari mana? » @ 270,352
+bouton (étincelles) « Buatkan aku lagu Aplikasi menggubah, kamu mendengar dan mengubah. » @ 270,534
+bouton (chapeau de diplômé) « Aku belajar Kamu membuat seluruh lagu sendiri, langkah demi langkah: aku menjelaskan dan memeriksa. » @ 270,824
+bouton « Dengar demo Lagu siap jadi, untuk lihat apa saja yang bisa dibuat. » (casque) [coupé] @ 270,1008
+bouton « ↓ 6 lagi » @ 438,1056
+texte « ●  REC » @ 312,1140
+texte « ✎  Catat » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode masukan » @ 138,1140

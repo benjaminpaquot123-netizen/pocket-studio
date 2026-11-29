@@ -1,0 +1,54 @@
+Écran 282 (616x1371)
+icône (dossier ouvert) ✓ « 내 곡 저장됨 » @ 164,42
+texte « 프로 » @ 355,42
+bouton ● @ 427,42
+bouton ▶ « 이 파트 » @ 499,42
+icône (trois points reliés) @ 571,42
+bouton « 122  BPM » @ 73,114
+icône « 드롭 2 마디 65/96 » ▾ @ 222,114
+bouton (flèches en boucle) « 루프 » [état « 꺼짐 »] @ 474,114
+bouton « ? » @ 571,114
+image (courbe) @ 0,0
+bouton « 없음 » [coupé] @ 86,162
+bouton « 짧게 (3초) » [coupé, sélectionné] @ 209,162
+bouton « 길게 (8초) » [coupé] @ 359,162
+bouton « 고급 트랙별로 · FLAC · MIDI · 48 kHz · 24비트 » ⌄ @ 308,242
+bouton « 곡 파일 만들기 » @ 308,329
+texte « 음악 › BenStudio에 저장됨: 내-곡-클럽-20261129-142615.m4a » [coupé] @ 305,385
+texte « 파트 이해하기 10/17장 · 5/5단계 · 프로 » @ 236,441
+icône (liste) « 챕터 » @ 487,441
+icône ⌄ @ 559,441
+texte « 맵을 보세요: 칸마다 파트 하나이고, 마디 단위 길이가 있어요. 인트로(16마디)와 빌드업(8마디)을 합치면 24마디예요. 브레이크(16마디)와 그다음 빌드업(8마디)도 마찬가지예요. » @ 308,576
+texte « 에너지 » @ 48,671
+texte « 인트로 » @ 67,766
+texte « 16 » @ 67,792
+texte « 빌드업 » @ 150,766
+texte « 8 » @ 150,792
+texte « 드롭 » @ 233,766
+texte « 16 » @ 233,792
+texte « 브레이크 » @ 329,766
+texte « 16 » @ 329,792
+texte « 빌드업 » @ 412,766
+texte « 8 » @ 412,792
+texte « 드롭 2 » @ 496,766
+texte « 16 » @ 495,792
+texte « 끝 » [coupé] @ 68,831
+texte « ▸ 왜요? » @ 308,866
+icône « 계속 읽기 » ⌄ @ 308,915
+bouton ✓ «   알겠어요 » @ 308,987
+icône ← «  이전 » @ 75,1071
+icône « 다음  » → @ 541,1071
+icône ↶ « 실행 취소 » @ 77,1155
+icône ↷ « 다시 실행 » [désactivé] @ 189,1155
+bouton ▶ « 곡 » @ 302,1155
+texte « 122 템포 » @ 421,1155
+icône (trois points reliés) « 공유 » @ 539,1155
+onglet (ligne brisée et points) « 구성 » @ 56,1251
+onglet (touches de piano) « 사운드 » @ 181,1251
+onglet (curseurs) « 믹스 » [sélectionné] @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « 더보기 » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  메모 » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « 피드백 모드 » @ 176,1341

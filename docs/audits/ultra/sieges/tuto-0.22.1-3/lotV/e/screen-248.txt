@@ -1,0 +1,44 @@
+Écran 248 (900x1509)
+icône (dossier ouvert) ✓ « Phrygian Drop » @ 224,42
+bouton « Pro » @ 478,42
+icône ↶ @ 553,42
+icône ↷ [désactivé] @ 625,42
+bouton ● @ 697,42
+bouton ▶ « dieser Teil » @ 776,42
+icône (trois points reliés) @ 855,42
+bouton « 132  BPM » @ 83,123
+icône « Intro Takt 1/128 » ▾ @ 264,123
+bouton (flèches en boucle) « Loop » [état « aus »] @ 743,123
+bouton « ? » @ 855,123
+image (courbe) @ 0,0
+texte « Laut wie im Club (−8 LUFS), gemessen an der lautesten Stelle. Der Ausgang steigt sanft dorthin; der Export kommt so nah heran, wie es geht, ohne den Klang zu zerdrücken. » [coupé] @ 450,164
+texte « Fade-out » @ 103,198
+bouton « Keiner » @ 111,267
+bouton « Kurz (3 s) » [sélectionné] @ 279,267
+bouton « Lang (8 s) » @ 471,267
+bouton « Erweitert Spur für Spur · FLAC · MIDI · 48 kHz · 24 Bit » ⌄ @ 450,362
+bouton « Song-Datei erstellen » @ 450,458
+texte « Teile deinen Track Fast fertig! · Pro » @ 366,556
+icône (liste) « Kapitel » @ 759,557
+icône ⌄ @ 843,557
+texte « Noch 6 Schritte. Tippe auf einen, um hinzugehen: » @ 351,644
+bouton « Kapitel 5/16 · Der Bass Du bist dran: „Auf die nächsten Takte kopieren“, dann schreib Takt 4: G♭ (die kleine Sekunde) und das F eine Oktave höher, um die Phrase abzuschließen. Nochmal „Kopieren“. » → @ 450,721
+bouton « Kapitel 9/16 · Die Teile verstehen Ein Baustein ist der Loop eines einzigen Instruments (die Kick, der Bass). Ein Teil sind mehrere Bausteine, die zusammen spielen. » → @ 450,825
+bouton « Kapitel 14/16 · Der Mix Anhaltspunkt: Während des Drops dürfen die VU-Meter im Mixer nicht im Roten bleiben. Wird eine Spur rot, zieh ihren Fader runter. » → @ 450,929
+bouton « Kapitel 14/16 · Der Mix Anhaltspunkte für die Balance: die Kick vor allem, Rumble und Bass knapp darunter, der Clap präsent, Stab und Riff ein paar dB dahinter. Vergleich mit dem Beispiel-Track. » → @ 450,1033
+texte « … und 2 weitere (Liste ≡) » @ 203,1126
+bouton ← «  Zurück zum Schritt » @ 450,1207
+icône ↶ « Rückgängig » @ 127,1292
+icône ↷ « Wiederholen » [désactivé] @ 317,1292
+bouton ▶ « der Song » @ 494,1292
+texte « 132 Tempo » @ 650,1292
+icône (trois points reliés) « Teilen » @ 796,1292
+onglet (ligne brisée et points) « Struktur » @ 85,1389
+onglet (touches de piano) « Sounds » @ 268,1389
+onglet (curseurs) « Mix » [sélectionné] @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋯ « Mehr » @ 815,1389
+texte « ●  REC » @ 652,1479
+texte « ✎  Notieren » @ 758,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback-Modus » @ 308,1479

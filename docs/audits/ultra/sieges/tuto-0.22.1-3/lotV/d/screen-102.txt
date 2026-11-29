@@ -1,0 +1,51 @@
+Écran 102 (588x1278)
+bouton (dossier ouvert) ✓ « マイプロジェクト 1 » @ 107,42
+bouton « プロ » @ 242,42
+bouton « A » ▾ @ 318,42
+bouton ● @ 393,42
+bouton ▶ « このパート » @ 468,42
+icône (trois points reliés) @ 543,42
+bouton « 132  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « ボーカル マイク » [coupé] @ 67,186
+onglet « リミックス 分離 » @ 202,186
+bouton « ベース Plaits » @ 345,186
+bouton « コード プラック » ⋮ @ 488,186
+image ← @ 10,187
+image → @ 577,187
+texte « パート：A » @ 69,249
+dessin [coupé] @ 69,273
+dessin @ 69,281
+dessin @ 69,294
+dessin @ 69,307
+dessin @ 69,320
+dessin @ 69,333
+dessin @ 69,346
+dessin @ 69,359
+dessin @ 69,372
+dessin @ 69,385
+dessin [coupé] @ 321,331
+texte « ベロシティ » @ 69,413
+texte « マスをタップ：ノートを追加。ノートをタップ：選択。長押し：メニュー（コピー、削除…）。ドラッグ：移動、端をドラッグ：長さ。上の数字：1小節まるごと。下のレーン：ドラッグでベロシティ。 » @ 294,548
+titre « ノートをインポート » [état « 開いた状態 »] @ 154,684
+texte « メロディを歌う、口笛、演奏する（または録音や MIDI ファイルを選ぶ）と、そのノートがピアノロールのノートと入れ替わります。取り消しで戻せます。 » @ 294,755
+bouton (micro) «   マイク » [coupé] @ 165,822
+bouton (feuille et flèche) «   音 » [coupé] @ 423,822
+icône (liste) « チャプター » @ 444,878
+texte « スタブ（コード） チャプター 6/16 · ステップ 1/2 · プロ » @ 207,878
+icône ⌃ @ 531,878
+icône « あなたの番：コードトラックを作り（音は「プラック」で短いプラック、ダブエコー）、1小節目を書こう：F マイナーのスタブを2つ、拍からずらして（ステップ 4 と 11）。 読む » ⌃ @ 294,977
+icône ↶ « 元に戻す » @ 72,1062
+icône ↷ « やり直す » [désactivé] @ 180,1062
+bouton ▶ « 曲 » @ 288,1062
+texte « 132 テンポ » @ 402,1062
+icône (trois points reliés) « シェア » @ 516,1062
+onglet (ligne brisée et points) « 構成 » @ 54,1158
+onglet (touches de piano) « サウンド » [sélectionné] @ 174,1158
+onglet (curseurs) « ミックス » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋯ « その他 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

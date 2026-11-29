@@ -1,0 +1,68 @@
+Écran 127 (588x1278)
+bouton (dossier ouvert) ✓ « マイプロジェクト 1 » @ 107,42
+bouton « プロ » @ 242,42
+bouton « A » ▾ @ 318,42
+bouton ● @ 393,42
+bouton ▶ « このパート » @ 468,42
+icône (trois points reliés) @ 543,42
+bouton « 132  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « ボーカル マイク » [coupé] @ 67,186
+onglet « リミックス 分離 » @ 202,186
+bouton « ベース Plaits » @ 345,186
+bouton « コード プラック » ⋮ @ 488,186
+image ← @ 10,187
+image → @ 577,187
+texte « パート：A » @ 69,249
+dessin [coupé] @ 69,276
+dessin @ 69,287
+dessin @ 69,300
+dessin @ 69,313
+dessin @ 69,326
+dessin @ 69,339
+dessin @ 69,352
+dessin @ 69,365
+dessin @ 69,378
+dessin @ 69,391
+dessin @ 69,404
+dessin @ 69,417
+dessin @ 69,430
+dessin @ 69,443
+dessin @ 69,456
+dessin @ 69,469
+dessin @ 69,482
+dessin @ 69,495
+dessin @ 69,508
+dessin @ 69,521
+dessin @ 69,534
+dessin @ 69,547
+dessin @ 69,560
+dessin @ 69,573
+dessin @ 69,586
+dessin @ 69,599
+dessin @ 69,612
+dessin [coupé] @ 69,621
+dessin [coupé] @ 321,447
+texte « リフ チャプター 7/16 · ステップ 1/3 · プロ » @ 207,671
+icône (liste) « チャプター » @ 444,671
+icône ⌄ @ 531,671
+image (rond coché) @ 36,749
+texte « お手本のリフをベースといっしょに聴こう：これをこれから書く。 » @ 313,770
+texte « ▸ なぜ？ » @ 294,830
+icône ← @ 57,978
+bouton ▶ «  例を聴く » @ 216,978
+bouton « 次のステップ  » → @ 434,978
+icône ↶ « 元に戻す » @ 72,1062
+icône ↷ « やり直す » [désactivé] @ 180,1062
+bouton ▶ « 曲 » @ 288,1062
+texte « 132 テンポ » @ 402,1062
+icône (trois points reliés) « シェア » @ 516,1062
+onglet (ligne brisée et points) « 構成 » @ 54,1158
+onglet (touches de piano) « サウンド » [sélectionné] @ 174,1158
+onglet (curseurs) « ミックス » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋯ « その他 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

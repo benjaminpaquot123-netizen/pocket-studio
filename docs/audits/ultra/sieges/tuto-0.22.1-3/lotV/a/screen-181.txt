@@ -1,0 +1,9 @@
+Écran 181 (616x1371)
+texte « Gotowe » @ 103,523
+texte « Mój-utwór-20261129-141334.m4a, kopia jest też w Muzyka › BenStudio. » @ 308,601
+texte « Długość: 3 min 53 s » @ 126,650
+texte « Poziom: jak muzyka w streamingu (−14) » @ 218,683
+texte « Bez przesterowania. » @ 129,716
+texte « Plik M4A: lekki, działa na każdym urządzeniu. » @ 244,749
+texte « Zobacz moje pliki » @ 371,835
+texte « OK » @ 536,835

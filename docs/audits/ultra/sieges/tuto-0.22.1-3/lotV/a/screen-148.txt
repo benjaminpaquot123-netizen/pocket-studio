@@ -1,0 +1,41 @@
+Écran 148 (616x1371)
+icône (dossier ouvert) ✓ « Mój projekt 1 Zapisano » @ 149,42
+bouton « Prosty » @ 340,42
+bouton ● @ 427,42
+bouton ▶ « ta część » @ 499,42
+icône ⋮ @ 571,42
+bouton « 132  Tempo » @ 83,114
+bouton « ? » @ 571,114
+titre « UTWÓR » [état « Rozwinięte »] @ 125,179
+bouton « ? » @ 187,179
+texte « Oś czasu układa twoje części po kolei, każdą z jej długością w taktach. Dodaj je po kolei. » @ 308,240
+texte « Dodaj: » @ 74,294
+bouton « + A · Groove » @ 141,357
+bouton « + B · Intro » @ 336,357
+bouton « + C · Intro 2 » @ 137,438
+bouton « + D · Drop » @ 329,438
+bouton « + E · Break » @ 133,519
+bouton « + F · Build-up » @ 338,519
+bouton « + G · Drop 2 » @ 139,600
+bouton « + H · Koniec » @ 343,600
+bouton « + Nowa część (kopia H · Koniec) » @ 244,681
+bouton « + Nowa pusta część » @ 182,762
+bouton (barres de son) «   Co gra w utworze » @ 308,846
+texte « Ułóż swoje części Rozdział 11/15 · Krok 1/2 · Łatwy » @ 221,972
+icône (liste) « Rozdziały » @ 472,972
+icône ⌃ @ 559,972
+icône « Twoja kolej: w „Mój utwór”, pod „Dodaj”, dotknij po kolei Intro, Intro 2, Drop, Break, Build-up, Drop 2 i Koniec. Czytaj » ⌃ @ 308,1071
+icône ↶ « Cofnij » @ 77,1155
+image ↷ @ 189,1145
+bouton ▶ « utwór » @ 302,1155
+texte « 132 Tempo » @ 421,1155
+icône ⋮ « Więcej » @ 539,1155
+onglet (lignes et note) « Mój utwór » [sélectionné] @ 56,1251
+onglet (quatre carrés) « Rytm » @ 181,1251
+onglet (touches de piano) « Klawiatura » @ 307,1251
+onglet (curseurs) « Miks » @ 433,1251
+onglet (trois points reliés) « Udostępnij » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Zanotuj » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Tryb uwag » @ 176,1341

@@ -1,0 +1,40 @@
+Écran 253 (588x1278)
+icône (dossier ouvert) ✓ « マイプロジェクト 1 保存しました » @ 146,42
+bouton « プロ » @ 320,42
+bouton ● @ 393,42
+bouton ▶ « このパート » @ 468,42
+icône (trois points reliés) @ 543,42
+bouton « 132  BPM » @ 73,114
+icône « イントロ 小節 1/128 » ▾ @ 224,114
+bouton (flèches en boucle) [état « オフ »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+texte « 目標ラウドネス » @ 115,159
+bouton « ? » [coupé] @ 210,162
+bouton « オート（スタイル） · −9 LUFS » @ 213,228
+bouton « クラブ · −8 LUFS » @ 150,309
+bouton « ストリーミング · −14 LUFS » @ 197,390
+bouton « Apple Music · −16 LUFS » @ 187,471
+bouton « フリー » @ 397,471
+bouton « オフ » [sélectionné] @ 88,552
+texte « 音量は設定したまま。出力は音割れから守られるだけです。 » @ 294,627
+bouton « 詳細: プロのマスター 上限 −1.0 dB · アタックとリリース · 低音をモノラルに · A/B 試聴 · リファレンス » ⌄ @ 294,719
+bouton « エフェクト なし » ⌄ [coupé] @ 294,806
+icône (liste) « チャプター » @ 444,878
+texte « マスタリング チャプター 15/16 · ステップ 1/1 · プロ » @ 207,878
+icône ⌃ @ 531,878
+icône « マスター出力には内蔵リミッターがあって、いつもチェーンの最後にいる（「エフェクト」には出てこない）。音が上限を超えないようにしてくれる。ここでは OTT（小さい音を大きい音に近づける、とても強いコンプレッサー）はなし：キックのアタックをつぶしてしまうから。あなたの番：「マスター出力」で「目標ラウドネス」を「クラブ」にしよう：−8 LUFS（LUFS は耳に聞こえる音の大きさ。0 に近いほど大きい。配信は −14）。曲がクラブ並みの音圧になる。 読む » ⌃ @ 294,977
+icône ↶ « 元に戻す » @ 72,1062
+icône ↷ « やり直す » [désactivé] @ 180,1062
+bouton ▶ « 曲 » @ 288,1062
+texte « 132 テンポ » @ 402,1062
+icône (trois points reliés) « シェア » @ 516,1062
+onglet (ligne brisée et points) « 構成 » @ 54,1158
+onglet (touches de piano) « サウンド » @ 174,1158
+onglet (curseurs) « ミックス » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋯ « その他 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

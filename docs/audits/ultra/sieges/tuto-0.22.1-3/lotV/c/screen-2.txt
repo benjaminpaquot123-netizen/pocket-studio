@@ -1,0 +1,10 @@
+Écran 2 (540x1170)
+icône ← @ 54,48
+texte « Simpel atau Pro? » @ 306,48
+texte « Mode juga menentukan level tutorial. Kamu bisa ganti mode kapan saja lewat label di atas. » @ 270,171
+bouton « Simpel Untuk mulai: 5 tab, tombol besar, dan kata sehari-hari. Dengan tutorial Mudah » @ 270,642
+bouton « Pro Untuk lebih jauh: semua alat, struktur, suara, mix, dan live. Dengan tutorial Pro » @ 270,952
+texte « ●  REC » @ 312,1140
+texte « ✎  Catat » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode masukan » @ 138,1140

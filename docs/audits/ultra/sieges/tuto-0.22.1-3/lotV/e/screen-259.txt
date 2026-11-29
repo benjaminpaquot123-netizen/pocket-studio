@@ -1,0 +1,69 @@
+Écran 259 (900x1509)
+icône (dossier ouvert) ✓ « Phrygian Drop » @ 127,42
+bouton « Pro » @ 283,42
+bouton « D · Drop » ▾ @ 406,42
+icône ↶ @ 526,42
+bouton ● @ 598,42
+bouton ▶ « dieser Teil » @ 677,42
+bouton ▶ « der Song » @ 775,42
+icône (trois points reliés) @ 855,42
+bouton « 132  BPM » @ 83,123
+icône « Intro Takt 1/128 » ▾ @ 264,123
+bouton (flèches en boucle) « Loop » [état « aus »] @ 743,123
+bouton « ? » @ 855,123
+onglet « Drums 16 Pads » @ 87,204
+onglet « Vocals Mikrofon » @ 253,204
+onglet « Remix Trennen » @ 423,204
+bouton « Akkorde Pluck » @ 589,204
+bouton « Bass Runder » ⋮ @ 762,204
+icône « Sound » ♪ [coupé] @ 868,205
+image → @ 889,205
+texte « Teil: D · Drop » @ 107,273
+icône − @ 627,379
+icône + @ 822,379
+texte « Oktave 4 » @ 724,379
+titre « TASTATUR » [état « Aufgeklappt »] @ 133,379
+bouton « C » @ 71,517
+bouton @ 100,482
+dessin [désactivé, état « Außerhalb der Tonleiter des Songs »] @ 129,517
+bouton @ 158,482
+dessin [désactivé, état « Außerhalb der Tonleiter des Songs »] @ 187,517
+bouton @ 245,517
+bouton @ 274,482
+dessin [désactivé, état « Außerhalb der Tonleiter des Songs »] @ 303,517
+bouton @ 333,482
+dessin [désactivé, état « Außerhalb der Tonleiter des Songs »] @ 361,517
+bouton @ 391,482
+dessin [désactivé, état « Außerhalb der Tonleiter des Songs »] @ 419,517
+bouton « C » @ 477,517
+bouton @ 508,482
+dessin [désactivé, état « Außerhalb der Tonleiter des Songs »] @ 535,517
+bouton @ 566,482
+dessin [désactivé, état « Außerhalb der Tonleiter des Songs »] @ 593,517
+bouton @ 651,517
+bouton @ 682,482
+dessin [désactivé, état « Außerhalb der Tonleiter des Songs »] @ 709,517
+bouton @ 741,482
+dessin [désactivé, état « Außerhalb der Tonleiter des Songs »] @ 767,517
+bouton @ 799,482
+dessin [désactivé, état « Außerhalb der Tonleiter des Songs »] @ 825,517
+titre « NOTEN IMPORTIEREN » [état « Aufgeklappt »] @ 204,688
+texte « Der Bass Kapitel 5/16 · Schritt 3/4 · Pro » @ 366,768
+icône (liste) « Kapitel » @ 759,769
+icône ⌄ @ 843,769
+texte « Du bist dran: „Auf die nächsten Takte kopieren“, dann schreib Takt 4: G♭ (die kleine Sekunde) und das F eine Oktave höher, um die Phrase abzuschließen. Nochmal „Kopieren“. » @ 450,926
+texte « ▸ Warum? » @ 450,1047
+bouton ⊕ «   Auf die nächsten Takte kopieren » @ 450,1116
+bouton ▶ «  Beispiel anhören » @ 232,1200
+bouton (œil) «  Zeig's mir » @ 667,1200
+icône ← «  Zurück » @ 105,1281
+icône « Weiter  » → @ 798,1281
+onglet (ligne brisée et points) « Struktur » @ 85,1389
+onglet (touches de piano) « Sounds » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋯ « Mehr » @ 815,1389
+texte « ●  REC » @ 652,1479
+texte « ✎  Notieren » @ 758,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback-Modus » @ 308,1479

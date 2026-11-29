@@ -1,0 +1,6 @@
+Écran 181 (540x1170)
+texte « Menyiapkan lagumu… » @ 244,427
+texte « Membuat suara, lalu mengompresnya ke M4A. » @ 270,519
+texte «   25% » @ 465,592
+texte « Lalu pilih aplikasi untuk mengirimnya. » @ 260,643
+bouton « Batal » @ 433,733

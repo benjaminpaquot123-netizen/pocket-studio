@@ -1,0 +1,48 @@
+Écran 88 (616x1371)
+icône (dossier ouvert) ✓ « Mój projekt 1 Zapisano » @ 149,42
+bouton « Prosty » @ 340,42
+bouton ● @ 427,42
+bouton ▶ « ta część » @ 499,42
+icône ⋮ @ 571,42
+bouton « 132  Tempo » @ 83,114
+bouton « ? » @ 571,114
+bouton « Bas Plaits » @ 62,186
+bouton « Akordy Krótki dźwięk » ⋮ @ 230,186
+icône ♪ « Dźwięk » @ 415,186
+bouton + «  Ścieżka » [coupé] @ 544,186
+image → @ 605,187
+icône « Część: A » ▾ @ 80,264
+bouton « Akordy · takt 4/8 Kropkowane akordy do dotknięcia: 2 » @ 308,336
+texte « takt » @ 69,393
+bouton « 4 » @ 335,405
+dessin @ 69,451
+dessin @ 69,480
+dessin @ 69,510
+dessin [coupé] @ 69,529
+dessin [coupé] @ 335,486
+texte « Stab (krótki akord) Rozdział 6/15 · Krok 3/3 · Łatwy » @ 221,582
+icône (liste) « Rozdziały » @ 472,582
+icône ⌄ @ 559,582
+texte « Twoja kolej: dotknij dolnej nuty każdego kropkowanego akordu w takcie 4 (stopień wyżej) i znów „Kopiuj”. » @ 308,699
+texte « • Takt: jedno okrążenie rytmu, cztery miary; liczysz „1, 2, 3, 4”. » @ 305,775
+texte « • Akord: kilka nut zagranych razem. » @ 184,805
+texte « ▸ Dlaczego? » @ 308,843
+bouton (doigt qui touche) «   Zrobię to » @ 308,906
+bouton ▶ «  Posłuchaj przykładu » @ 161,990
+bouton (œil) «  Pokaż mi » @ 454,990
+icône ← «  Wstecz » @ 93,1071
+icône « Dalej  » → @ 534,1071
+icône ↶ « Cofnij » @ 77,1155
+image ↷ @ 189,1145
+bouton ▶ « utwór » @ 302,1155
+texte « 132 Tempo » @ 421,1155
+icône ⋮ « Więcej » @ 539,1155
+onglet (lignes et note) « Mój utwór » @ 56,1251
+onglet (quatre carrés) « Rytm » @ 181,1251
+onglet (touches de piano) « Klawiatura » [sélectionné] @ 307,1251
+onglet (curseurs) « Miks » @ 433,1251
+onglet (trois points reliés) « Udostępnij » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Zanotuj » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Tryb uwag » @ 176,1341

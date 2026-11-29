@@ -1,0 +1,9 @@
+Écran 183 (540x1170)
+texte « Sudah siap » @ 140,355
+texte « Laguku-lagu-20261129-141405.m4a, salinannya juga ada di Music › BenStudio. » @ 270,467
+texte « Durasi: 3 mnt 53 dtk » @ 157,553
+texte « Level: seperti musik streaming (−14) » @ 253,595
+texte « Tidak ada distorsi. » @ 145,637
+texte « File M4A: ringan, bisa diputar di semua perangkat. » @ 270,697
+texte « Lihat file-ku » @ 304,805
+texte « OK » @ 460,805

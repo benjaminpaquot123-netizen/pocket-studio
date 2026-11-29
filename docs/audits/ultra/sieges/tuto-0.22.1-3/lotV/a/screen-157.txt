@@ -1,0 +1,65 @@
+Écran 157 (616x1371)
+icône (dossier ouvert) ✓ « Mój projekt 1 Zapisano » @ 149,42
+bouton « Prosty » @ 340,42
+bouton ● @ 427,42
+bouton ▶ « ta część » @ 499,42
+icône ⋮ @ 571,42
+bouton « 132  Tempo » @ 83,114
+icône « Intro takt 1/128 » ▾ @ 244,114
+bouton « ? » @ 571,114
+bouton « Akordy utworu B · Intro Fm  Fm  Fm  Fm  Fm  Fm  Fm  Fm C · Intro 2 Fm  Fm  Fm  G♭  Fm  Fm  Fm  G♭ D · Drop Fm  Fm  Fm  G♭  Fm  Fm  Fm  G♭ E · Break Fm  Fm  Fm  G♭  Fm  Fm  Fm  G♭ F · Build-up Fm  Fm  Fm  G♭ G · Drop 2 Fm  Fm  Fm  G♭  Fm  Fm  Fm  G♭ … i jeszcze 1 część Dotknij, żeby zmienić akordy całego utworu. » [coupé] @ 308,162
+icône ▶ @ 78,234
+texte « B · Intro 16 taktów » @ 236,234
+icône − [désactivé] @ 394,234
+icône + [désactivé] @ 466,234
+icône ⋮ @ 538,234
+icône ▶ @ 78,330
+texte « C · Intro 2 16 taktów » @ 236,330
+icône − [désactivé] @ 394,330
+icône + [désactivé] @ 466,330
+icône ⋮ @ 538,330
+icône ▶ @ 78,426
+texte « D · Drop 32 takty » @ 236,426
+icône − [désactivé] @ 394,426
+icône + [désactivé] @ 466,426
+icône ⋮ @ 538,426
+icône ▶ @ 78,522
+texte « E · Break 12 taktów » @ 236,522
+icône − [désactivé] @ 394,522
+icône + [désactivé] @ 466,522
+icône ⋮ @ 538,522
+icône ▶ @ 78,618
+texte « F · Build-up 4 takty » @ 236,618
+icône − [désactivé] @ 394,618
+icône + [désactivé] @ 466,618
+icône ⋮ @ 538,618
+icône ▶ @ 78,714
+texte « G · Drop 2 32 takty » @ 236,714
+icône − [désactivé] @ 394,714
+icône + [désactivé] @ 466,714
+icône ⋮ @ 538,714
+icône ▶ [coupé] @ 78,771
+texte « H · Koniec 16 taktów » [coupé] @ 236,771
+icône (liste) « Rozdziały » @ 472,822
+texte « Ułóż swoje części Rozdział 11/15 · Zrobione · Łatwy » @ 221,822
+icône ⌄ @ 559,822
+image (coupe) @ 57,953
+texte « Brawo, rozdział ukończony! » @ 232,912
+texte « Posłuchaj swojego utworu w obecnej postaci, a potem przejdź do następnego rozdziału: „Przejścia: od jednej części do następnej”. » @ 333,967
+icône ← @ 57,1068
+bouton ▶ «  Posłuchaj mojego utworu » @ 223,1068
+bouton « Następny rozdział  » → @ 474,1068
+icône ↶ « Cofnij » @ 77,1155
+image ↷ @ 189,1145
+bouton ▶ « utwór » @ 302,1155
+texte « 132 Tempo » @ 421,1155
+icône ⋮ « Więcej » @ 539,1155
+onglet (lignes et note) « Mój utwór » [sélectionné] @ 56,1251
+onglet (quatre carrés) « Rytm » @ 181,1251
+onglet (touches de piano) « Klawiatura » @ 307,1251
+onglet (curseurs) « Miks » @ 433,1251
+onglet (trois points reliés) « Udostępnij » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Zanotuj » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Tryb uwag » @ 176,1341

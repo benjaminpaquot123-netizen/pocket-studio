@@ -1,0 +1,11 @@
+Écran 3 (588x1278)
+texte « Öğreniyorum » @ 266,48
+icône ← @ 60,48
+texte « Bütün parçayı adım adım kendin yaparsın: ben anlatırım ve kontrol ederim. » @ 294,193
+texte « Tarzını seç » @ 135,334
+bouton « Techno 132 BPM » → @ 294,459
+bouton « Detroit techno 126 BPM » → @ 294,625
+bouton « Acid techno 138 BPM » → @ 294,791
+bouton « Hard techno 150 BPM » → @ 294,957
+bouton « Endüstriyel techno 136 BPM » → @ 294,1123
+bouton → « Retro techno 128 BPM » [coupé] @ 294,1238

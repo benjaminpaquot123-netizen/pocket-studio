@@ -1,0 +1,47 @@
+Écran 230 (900x1509)
+icône (dossier ouvert) ✓ « Mein Projekt 1 » @ 224,42
+bouton « Pro » @ 478,42
+icône ↶ @ 553,42
+icône ↷ [désactivé] @ 625,42
+bouton ● @ 697,42
+bouton ▶ « dieser Teil » @ 776,42
+icône (trois points reliés) @ 855,42
+bouton « 132  BPM » @ 83,123
+icône « Intro Takt 1/128 » ▾ @ 264,123
+bouton (flèches en boucle) « Loop » [état « aus »] @ 743,123
+bouton « ? » @ 855,123
+image (courbe) @ 0,0
+texte « Ziel-Lautheit » [coupé] @ 126,179
+bouton « ? » [coupé] @ 232,180
+bouton « Auto (Stil) · −9 LUFS » @ 204,246
+bouton « Club · −8 LUFS » [sélectionné] @ 501,246
+bouton « Streaming · −14 LUFS » @ 213,327
+bouton « Apple Music · −16 LUFS » @ 579,327
+bouton « Frei » @ 92,408
+bouton « Aus » @ 202,408
+texte « Laut wie im Club (−8 LUFS), gemessen an der lautesten Stelle. Der Ausgang steigt sanft dorthin; der Export kommt so nah heran, wie es geht, ohne den Klang zu zerdrücken. » @ 450,510
+bouton « Erweitert: Pro-Master Obergrenze −1,0 dB · Attack und Release · Bass in Mono · A/B-Hören · Referenz » ⌄ @ 450,641
+bouton « Effekte Keiner » ⌄ @ 450,766
+bouton « Spektrumanalyse » @ 185,862
+titre « REVERB UND ECHO » [état « Aufgeklappt »] @ 213,983
+bouton « ? » @ 361,983
+texte « Gemeinsam für alle Kanäle: Stell in den Effekten ein, wie viel jeder Kanal hierhin schickt. Das Echo folgt dem Tempo. » [coupé] @ 450,1025
+texte « Das Mastering Kapitel 15/16 · Erledigt · Pro » @ 366,1083
+icône (liste) « Kapitel » @ 759,1084
+icône ⌃ @ 843,1084
+icône (coupe) « Bravo, Kapitel geschafft! » @ 328,1196
+icône « Nächstes Kapitel » → @ 757,1196
+icône ↶ « Rückgängig » @ 127,1292
+icône ↷ « Wiederholen » [désactivé] @ 317,1292
+bouton ▶ « der Song » @ 494,1292
+texte « 132 Tempo » @ 650,1292
+icône (trois points reliés) « Teilen » @ 796,1292
+onglet (ligne brisée et points) « Struktur » @ 85,1389
+onglet (touches de piano) « Sounds » @ 268,1389
+onglet (curseurs) « Mix » [sélectionné] @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋯ « Mehr » @ 815,1389
+texte « ●  REC » @ 652,1479
+texte « ✎  Notieren » @ 758,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback-Modus » @ 308,1479

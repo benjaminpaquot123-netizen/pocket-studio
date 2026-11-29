@@ -1,0 +1,60 @@
+Écran 19 (616x1371)
+icône (dossier ouvert) ✓ « 내 프로젝트 1 저장됨 » @ 125,42
+texte « 프로 » @ 277,42
+bouton « A » ▾ @ 352,42
+bouton ● @ 427,42
+bouton ▶ « 이 파트 » @ 499,42
+icône (trois points reliés) @ 571,42
+bouton « 122  BPM » @ 73,114
+bouton « ? » @ 571,114
+onglet « 드럼 16패드 » [sélectionné] @ 68,183
+onglet « 보컬 마이크 » @ 188,183
+onglet « 리믹스 분리 » @ 308,183
+bouton + «  트랙 » @ 446,183
+texte « 파트: A » @ 51,243
+texte « 스튜디오 킥 · 여기 점선 칸이 4개 남았어요 » @ 239,304
+bouton « 1 » [état « 비어 있음, 점선: 눌러요 »] @ 73,392
+bouton [état « 비어 있음 »] @ 141,392
+bouton [état « 비어 있음 »] @ 208,391
+bouton [état « 비어 있음 »] @ 275,391
+bouton « 2 » [état « 비어 있음, 점선: 눌러요 »] @ 342,391
+bouton [état « 비어 있음 »] @ 409,391
+bouton [état « 비어 있음 »] @ 476,391
+bouton [état « 비어 있음 »] @ 543,391
+bouton « 3 » [état « 비어 있음, 점선: 눌러요 »] @ 73,476
+bouton [état « 비어 있음 »] @ 141,476
+bouton [état « 비어 있음 »] @ 208,475
+bouton [état « 비어 있음 »] @ 275,475
+bouton « 4 » [état « 비어 있음, 점선: 눌러요 »] @ 342,475
+bouton [état « 비어 있음 »] @ 409,475
+bouton [état « 비어 있음 »] @ 476,475
+bouton [état « 비어 있음 »] @ 543,475
+bouton « 히트 » [coupé, sélectionné] @ 86,558
+bouton « 롤 » [coupé] @ 172,558
+bouton « 팬 » [coupé] @ 250,558
+bouton « 피치 » [coupé] @ 336,558
+bouton « 벨로시티 » [coupé] @ 449,558
+icône (liste) « 챕터 » @ 487,626
+texte « 킥: 큰북 2/17장 · 2/2단계 · 프로 » @ 236,626
+icône ⌄ @ 559,626
+texte « 직접 해 보세요: 2마디에 걸쳐 마디마다 4번 놓고, 2마디 15스텝에 약한 히트를 놓으세요. 시카고의 “jack”이에요. » @ 308,725
+texte « ▸ 왜요? » @ 308,785
+bouton ⊕ «   2마디로 바꾸기 » @ 308,906
+bouton ▶ «  예시 듣기 » @ 161,990
+bouton (œil) «  보여 주세요 » @ 454,990
+icône ← «  이전 » @ 75,1071
+icône « 다음  » → @ 541,1071
+icône ↶ « 실행 취소 » @ 77,1155
+icône ↷ « 다시 실행 » [désactivé] @ 189,1155
+bouton ▶ « 곡 » @ 302,1155
+texte « 122 템포 » @ 421,1155
+icône (trois points reliés) « 공유 » @ 539,1155
+onglet (ligne brisée et points) « 구성 » @ 56,1251
+onglet (touches de piano) « 사운드 » [sélectionné] @ 181,1251
+onglet (curseurs) « 믹스 » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « 더보기 » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  메모 » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « 피드백 모드 » @ 176,1341

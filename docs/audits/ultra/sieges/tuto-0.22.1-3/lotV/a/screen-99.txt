@@ -1,0 +1,86 @@
+Écran 99 (616x1371)
+icône (dossier ouvert) ✓ « Mój projekt 1 Zapisano » @ 149,42
+bouton « Prosty » @ 340,42
+bouton ● @ 427,42
+bouton ▶ « ta część » @ 499,42
+icône ⋮ @ 571,42
+bouton « 132  Tempo » @ 83,114
+bouton « ? » @ 571,114
+bouton « Bas Plaits » @ 62,186
+bouton « Akordy Krótki dźwięk » @ 212,186
+bouton « Melodia Filtrowana » ⋮ @ 403,186
+icône ♪ « Dźwięk » [coupé] @ 550,186
+image → @ 605,187
+icône « Część: A » ▾ @ 80,264
+bouton « Melodia · takt 1/8 Jeszcze 1 kropkowana nuta do dotknięcia » @ 308,336
+texte « takt » @ 69,393
+bouton « 1 » @ 335,405
+dessin [coupé] @ 69,439
+dessin @ 69,445
+dessin @ 69,455
+dessin @ 69,465
+dessin @ 69,475
+dessin @ 69,485
+dessin @ 69,495
+dessin @ 69,505
+dessin @ 69,515
+dessin @ 69,525
+dessin @ 69,535
+dessin @ 69,545
+dessin @ 69,555
+dessin @ 69,565
+dessin @ 69,575
+dessin @ 69,585
+dessin @ 69,595
+dessin @ 69,605
+dessin @ 69,615
+dessin @ 69,625
+dessin @ 69,635
+dessin @ 69,645
+dessin @ 69,655
+dessin @ 69,665
+dessin @ 69,675
+dessin @ 69,685
+dessin @ 69,695
+dessin @ 69,705
+dessin @ 69,715
+dessin @ 69,725
+dessin @ 69,735
+dessin @ 69,745
+dessin @ 69,755
+dessin @ 69,765
+dessin @ 69,775
+dessin @ 69,785
+dessin @ 69,795
+dessin @ 69,805
+dessin @ 69,815
+dessin @ 69,825
+dessin @ 69,835
+dessin @ 69,845
+dessin @ 69,855
+dessin @ 69,865
+dessin @ 69,875
+dessin @ 69,885
+dessin @ 69,895
+dessin @ 69,905
+dessin @ 69,915
+dessin [coupé] @ 69,922
+dessin [coupé] @ 335,681
+texte « Riff Rozdział 7/15 · Krok 2/3 · Łatwy » @ 221,972
+icône (liste) « Rozdziały » @ 472,972
+icône ⌃ @ 559,972
+icône « Twoja kolej: dotknij 3 kropkowanych nut w takcie 1. Riff ma ich 3 w takcie 1 i 4 w takcie 2. Czytaj » ⌃ @ 308,1071
+icône ↶ « Cofnij » @ 77,1155
+image ↷ @ 189,1145
+bouton ▶ « utwór » @ 302,1155
+texte « 132 Tempo » @ 421,1155
+icône ⋮ « Więcej » @ 539,1155
+onglet (lignes et note) « Mój utwór » @ 56,1251
+onglet (quatre carrés) « Rytm » @ 181,1251
+onglet (touches de piano) « Klawiatura » [sélectionné] @ 307,1251
+onglet (curseurs) « Miks » @ 433,1251
+onglet (trois points reliés) « Udostępnij » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Zanotuj » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Tryb uwag » @ 176,1341

@@ -1,0 +1,63 @@
+Écran 195 (900x1509)
+icône (dossier ouvert) ✓ « Mein Projekt 1 » @ 224,42
+bouton « Pro » @ 478,42
+icône ↶ @ 553,42
+icône ↷ [désactivé] @ 625,42
+bouton ● @ 697,42
+bouton ▶ « dieser Teil » @ 776,42
+icône (trois points reliés) @ 855,42
+bouton « 132  BPM » @ 83,123
+icône « Intro Takt 1/128 » ▾ @ 264,123
+bouton (flèches en boucle) « Loop » [état « aus »] @ 743,123
+bouton « ? » @ 855,123
+onglet « Timeline » @ 106,204
+onglet « Teile » [sélectionné] @ 244,204
+bouton « Song-Akkorde B · Intro Fm  Fm  Fm  Fm  Fm  Fm  Fm  Fm C · Intro 2 Fm  Fm  Fm  G♭  Fm  Fm  Fm  G♭ D · Drop Fm  Fm  Fm  G♭  Fm  Fm  Fm  G♭ E · Break Fm  Fm  Fm  G♭  Fm  Fm  Fm  G♭ F · Build-up Fm  Fm  Fm  G♭ G · Drop 2 Fm  Fm  Fm  G♭  Fm  Fm  Fm  G♭ … und 1 weiterer Teil Tippe, um die Akkorde des ganzen Songs zu ändern. » [coupé] @ 450,252
+icône ▶ @ 78,324
+texte « B · Intro 16 Takte » @ 378,324
+icône − [désactivé] @ 678,324
+icône + [désactivé] @ 750,324
+icône ⋮ @ 822,324
+icône ▶ @ 78,420
+texte « C · Intro 2 16 Takte » @ 378,420
+icône − [désactivé] @ 678,420
+icône + [désactivé] @ 750,420
+icône ⋮ @ 822,420
+icône ▶ @ 78,516
+texte « D · Drop 32 Takte » @ 378,516
+icône − [désactivé] @ 678,516
+icône + [désactivé] @ 750,516
+icône ⋮ @ 822,516
+icône ▶ @ 78,612
+texte « E · Break 12 Takte » @ 378,612
+icône − [désactivé] @ 678,612
+icône + [désactivé] @ 750,612
+icône ⋮ @ 822,612
+icône ▶ [coupé] @ 78,678
+texte « F · Build-up 4 Takte » [coupé] @ 378,678
+icône − [désactivé, coupé] @ 678,684
+icône + [désactivé, coupé] @ 750,684
+icône ⋮ [coupé] @ 822,684
+texte « Ordne deine Teile Kapitel 11/16 · Erledigt · Pro » @ 366,740
+icône (liste) « Kapitel » @ 759,741
+icône ⌄ @ 843,741
+image (coupe) @ 57,893
+texte « Bravo, Kapitel geschafft! » @ 259,838
+texte « Hör dir deinen Song so an, wie er jetzt ist, dann geht es zum nächsten Kapitel: „Die Übergänge: von einem Teil zum nächsten“. » @ 475,913
+icône ← @ 57,1207
+bouton ▶ «  Meinen Song anhören » @ 294,1207
+bouton « Nächstes Kapitel  » → @ 645,1207
+icône ↶ « Rückgängig » @ 127,1292
+icône ↷ « Wiederholen » [désactivé] @ 317,1292
+bouton ▶ « der Song » @ 494,1292
+texte « 132 Tempo » @ 650,1292
+icône (trois points reliés) « Teilen » @ 796,1292
+onglet (ligne brisée et points) « Struktur » [sélectionné] @ 85,1389
+onglet (touches de piano) « Sounds » @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋯ « Mehr » @ 815,1389
+texte « ●  REC » @ 652,1479
+texte « ✎  Notieren » @ 758,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback-Modus » @ 308,1479

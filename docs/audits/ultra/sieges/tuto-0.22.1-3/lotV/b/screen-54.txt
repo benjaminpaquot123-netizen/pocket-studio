@@ -1,0 +1,51 @@
+Écran 54 (588x1278)
+icône (dossier ouvert) ✓ @ 123,42
+bouton « Basit » @ 291,42
+bouton ● @ 381,42
+bouton ▶ « bu bölüm » @ 462,42
+icône ⋮ @ 543,42
+bouton « 132 Tempo » @ 83,144
+bouton « ? » @ 543,144
+icône « Bölüm: A » ▾ @ 121,240
+texte « Davul kenarı · Burada 3 noktalı kutu daha var » [coupé] @ 298,286
+bouton « 1 » [état « boş »] @ 70,344
+bouton [état « boş »] @ 133,344
+bouton [état « boş »] @ 197,345
+bouton [état « vuruş, güç %100 »] @ 261,345
+bouton « 2 » [état « boş »] @ 325,345
+bouton [état « boş »] @ 389,345
+bouton [état « boş, noktalı: dokun »] @ 453,345
+bouton [état « boş »] @ 517,345
+bouton « 3 » [état « boş »] @ 70,423
+bouton [état « boş »] @ 133,423
+bouton [état « boş, noktalı: dokun »] @ 197,424
+bouton [état « boş »] @ 261,424
+bouton « 4 » [état « boş »] @ 325,424
+bouton [état « boş, noktalı: dokun »] @ 389,424
+bouton [état « boş »] @ 453,424
+bouton [état « boş »] @ 517,424
+texte « Doldur » @ 102,509
+texte « tümü » @ 226,509
+texte « 1/2 » @ 331,509
+texte « 1/4 » @ 416,509
+texte « Kayma » @ 112,581
+texte « ⇠ » @ 212,581
+texte « ⇢ » @ 287,581
+texte « Temizle » @ 412,581
+texte « Vuruş eklemek için bir kutuya dokun, birkaç tane boyamak için parmağını kaydır. Bir vuruşa uzun bas: güç ve roll'lar (×2 ile ×8). » [coupé] @ 294,729
+icône « Sıra sende: “Davul kenarı” pad'inde noktalı kutulara dokun: vuruşların yanına, kaydırılmış. Oku » ⌃ @ 258,921
+icône ⌃ @ 531,921
+bouton ▶ « şarkı » @ 294,1047
+texte « 132 Tempo » @ 409,1046
+icône ↶ « Geri al » @ 69,1046
+image ↷ @ 188,1026
+icône ⋮ « Diğer » @ 527,1046
+onglet (lignes et note) « Şarkım » @ 54,1158
+onglet (quatre carrés) « Ritim » [sélectionné] @ 174,1158
+onglet (touches de piano) « Klavye » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Paylaş » @ 534,1158
+texte « ●  REC » @ 310,1248
+texte « ✎  Not al » @ 435,1248
+texte « ⋯ » @ 540,1248
+texte « Geri bildirim modu » @ 133,1248

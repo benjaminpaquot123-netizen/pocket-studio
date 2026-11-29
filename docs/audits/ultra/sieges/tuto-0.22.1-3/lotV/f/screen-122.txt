@@ -1,0 +1,39 @@
+Écran 122 (616x1371)
+texte « 이펙트 · 서브 » @ 147,63
+texte « 적용된 이펙트: 8개 중 1개 » @ 162,129
+icône ⏻ @ 313,187
+icône ⌃ [désactivé] @ 385,187
+icône ⌄ [désactivé] @ 457,187
+icône ✕ @ 529,187
+bouton « 1. 펌핑 » @ 164,187
+bouton + «   이펙트 추가 » @ 308,265
+texte « 기성 분위기 » @ 102,337
+bouton « ? » @ 174,337
+bouton « 대상: 베이스 » [sélectionné] @ 129,407
+bouton ★ « 즐겨찾기 » @ 291,407
+bouton « 앰비언스 » @ 438,407
+bouton « 색상 » [coupé] @ 537,407
+bouton « 애시드 » @ 171,491
+bouton « Techno » @ 297,491
+bouton « DnB » @ 415,491
+bouton « 덥스텝 » [coupé] @ 517,491
+texte « 스타일: » @ 80,491
+bouton « 팻 베이스 » @ 116,575
+bouton « 그로울 » @ 244,575
+bouton « 덥스텝 웝 » @ 372,575
+bouton « DnB 리스 » @ 118,647
+bouton « EDM 펌핑 » @ 265,647
+bouton « 펌핑 » [sélectionné] @ 388,647
+bouton « 크런치 » @ 494,647
+bouton « 디스토션 » @ 114,719
+bouton « 이펙트 없음 » @ 261,719
+icône ☆ @ 529,803
+texte « 킥마다 소리가 작아졌다 다시 올라와요: 숨 쉬는 “하우스” 효과. » @ 272,803
+texte « 분위기에 손가락을 대고 있으면 들리고, 떼면 원래 소리로 돌아와요. » @ 308,878
+texte « XY 패드, 위아래: » @ 118,940
+bouton « ? » @ 215,939
+bouton « 스페이스 » [sélectionné] @ 114,1009
+bouton « 더트 » @ 230,1009
+bouton « 모션 » @ 327,1009
+texte « ↑ 멀리 » @ 308,1071
+texte « 닫기 » @ 521,1299

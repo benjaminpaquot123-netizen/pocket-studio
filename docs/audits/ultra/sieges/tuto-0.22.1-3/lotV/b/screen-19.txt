@@ -1,0 +1,44 @@
+Écran 19 (588x1278)
+icône (dossier ouvert) ✓ @ 123,42
+bouton « Basit » @ 291,42
+bouton ● @ 381,42
+bouton ▶ « bu bölüm » @ 462,42
+icône ⋮ @ 543,42
+bouton « 132 Tempo » @ 83,144
+bouton « ? » @ 543,144
+icône « Bölüm: A » ▾ @ 121,240
+bouton « Stüdyo büyük davulu FX » @ 84,336
+bouton « Büyük davul 2 » @ 224,336
+bouton « Trampet » @ 364,336
+bouton « Derin gümbürtü FX » @ 504,336
+bouton « El çırpma FX » @ 84,426
+bouton « Hi-hat L 30 » @ 224,426
+bouton « Açık hi-hat R 30 » @ 364,426
+bouton « Pes tom » @ 504,426
+bouton « Orta tom R 45 » @ 84,516
+bouton « Tiz tom » @ 224,516
+bouton « Davul kenarı FX R 50 » @ 364,516
+bouton « Çan » @ 504,516
+bouton « Zil R 40 » @ 84,606
+bouton « Marakas L 50 » @ 224,606
+bouton « Conga » @ 364,606
+bouton « Lazer » @ 504,606
+texte « Pad'ler ses çıkarır, kutular vuruşları saklar. Uzun bas: sesi değiştir. » [coupé] @ 443,741
+bouton « Kit: Stüdyo » ▾ [coupé] @ 161,801
+icône (coupe) « Bravo, aşama bitti! » @ 136,921
+icône « Sonraki aşama » → @ 373,921
+icône ⌃ @ 531,921
+bouton ▶ « şarkı » @ 294,1047
+texte « 132 Tempo » @ 409,1046
+icône ↶ « Geri al » @ 69,1046
+image ↷ @ 188,1026
+icône ⋮ « Diğer » @ 527,1046
+onglet (lignes et note) « Şarkım » @ 54,1158
+onglet (quatre carrés) « Ritim » [sélectionné] @ 174,1158
+onglet (touches de piano) « Klavye » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Paylaş » @ 534,1158
+texte « ●  REC » @ 310,1248
+texte « ✎  Not al » @ 435,1248
+texte « ⋯ » @ 540,1248
+texte « Geri bildirim modu » @ 133,1248

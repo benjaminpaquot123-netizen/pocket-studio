@@ -1,0 +1,70 @@
+Écran 107 (900x1509)
+icône (dossier ouvert) ✓ « Mein Projekt 1 » @ 171,42
+bouton « Pro » @ 372,42
+bouton « A » ▾ @ 450,42
+icône ↶ @ 526,42
+bouton ● @ 598,42
+bouton ▶ « dieser Teil » @ 677,42
+bouton ▶ « der Song » @ 775,42
+icône (trois points reliés) @ 855,42
+bouton « 132  BPM » @ 83,123
+bouton « ? » @ 855,123
+onglet « Drums 16 Pads » @ 87,204
+onglet « Vocals Mikrofon » @ 253,204
+onglet « Remix Trennen » @ 423,204
+bouton « Bass Runder » ⋮ @ 596,204
+icône ♪ « Sound » @ 765,205
+bouton « Effekte » [coupé] @ 863,205
+image → @ 889,205
+texte « Teil: A » @ 62,273
+titre « SOUND-EINSTELLUNGEN » [état « Aufgeklappt »] @ 227,359
+texte « Wellenform » @ 118,409
+bouton (dents de scie) « Säge » [sélectionné] @ 115,478
+bouton (créneaux) « Rechteck » @ 299,478
+bouton (zigzag) « Dreieck » @ 500,478
+dessin @ 240,555
+texte « Cutoff » @ 92,555
+texte « 1,3 kHz » @ 376,556
+curseur [état « 1,3 kHz », à 61 %, poignée @ 281,612] @ 240,612
+dessin @ 660,546
+texte « Resonanz » @ 527,546
+texte « 35 % » @ 822,547
+curseur [état « 35 % », à 35 %, poignée @ 602,615] @ 660,615
+dessin @ 240,689
+texte « Filter-Hüllkurve » @ 145,689
+texte « 50 % » @ 402,690
+dessin @ 660,689
+texte « Attack » @ 504,689
+texte « 1 ms » @ 825,690
+curseur [état « 50 % », à 50 %, poignée @ 240,758] @ 240,758
+curseur [état « 1 ms », à 0 %, poignée @ 468,758] @ 660,758
+dessin @ 240,826
+texte « Release » @ 94,826
+texte « 5 ms » @ 405,827
+dessin @ 660,826
+texte « Dicke (Verstimmung) » @ 601,826
+texte « 30 % » @ 822,827
+curseur [état « 5 ms », à 20 %, poignée @ 124,895] @ 240,895
+curseur [état « 30 % », à 30 %, poignée @ 583,895] @ 660,895
+dessin @ 240,963
+texte « Sub-Bass » @ 106,963
+texte « 60 % » @ 402,964
+dessin @ 660,994
+texte « 1 Stimme » @ 818,994
+texte « Unisono (Supersaw) » @ 598,994
+bouton « ? » @ 756,994
+curseur [état « 60 % », à 60 %, poignée @ 278,1032] @ 240,1032
+curseur [coupé, état « 1 Stimme », à 0 %, poignée @ 468,1089] @ 660,1089
+texte « Der Bass Kapitel 5/16 · Schritt 4/4 · Pro » @ 366,1157
+icône (liste) « Kapitel » @ 759,1158
+icône ⌃ @ 843,1158
+icône (rond coché) « Geschafft Nächster Schritt » → @ 450,1270
+onglet (ligne brisée et points) « Struktur » @ 85,1389
+onglet (touches de piano) « Sounds » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋯ « Mehr » @ 815,1389
+texte « ●  REC » @ 652,1479
+texte « ✎  Notieren » @ 758,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback-Modus » @ 308,1479

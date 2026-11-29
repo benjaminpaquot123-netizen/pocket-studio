@@ -1,0 +1,10 @@
+Écran 2 (588x1278)
+texte « Basit mi Pro mu? » @ 330,48
+icône ← @ 54,48
+texte « Mod, eğitimin seviyesini de belirler. Üstteki etiketle istediğin zaman mod değiştirebilirsin. » @ 294,228
+bouton « Basit Başlamak için: 5 sekme, büyük düğmeler ve günlük kelimeler. Kolay eğitimle » @ 294,610
+bouton « Pro Daha ileri gitmek için: tüm araçlar, yapı, sesler, miks ve canlı. Pro eğitimle » [coupé] @ 294,1033
+texte « ●  REC » @ 310,1248
+texte « ✎  Not al » @ 435,1248
+texte « ⋯ » @ 540,1248
+texte « Geri bildirim modu » @ 133,1248

@@ -1,0 +1,57 @@
+Écran 12 (616x1371)
+icône (dossier ouvert) ✓ « Mój projekt 1 Zapisano » @ 149,42
+bouton « Prosty » @ 340,42
+bouton ● @ 427,42
+bouton ▶ « ta część » @ 499,42
+icône ⋮ @ 571,42
+bouton « 132  Tempo » @ 83,114
+bouton « ? » @ 571,114
+icône « Część: A » ▾ @ 80,180
+bouton « Bęben basowy studyjny FX » @ 87,276
+bouton « Bęben basowy 2 » @ 235,276
+bouton « Werbel » @ 382,276
+bouton « Niskie dudnienie FX » @ 529,276
+bouton « Klaśnięcie FX » @ 87,366
+bouton « Hi-hat L 30 » @ 235,366
+bouton « Otwarty hi-hat P 30 » @ 382,366
+bouton « Niski tom » @ 529,366
+bouton « Średni tom P 45 » @ 87,456
+bouton « Wysoki tom » @ 235,456
+bouton « Obręcz bębna FX P 50 » @ 382,456
+bouton « Dzwonek » @ 529,456
+bouton « Talerz P 40 » @ 87,546
+bouton « Marakasy L 50 » @ 235,546
+bouton « Conga » @ 382,546
+bouton « Laser » @ 529,546
+bouton « Zestaw: Studio » ▾ @ 134,635
+texte « Pady grają dźwięk, komórki trzymają uderzenia. Przytrzymaj: zmień dźwięk. » @ 430,634
+titre « KROKI: BĘBEN BASOWY STUDYJNY » [état « Rozwinięte »] @ 308,732
+bouton « ? » @ 474,732
+bouton « Wszystkie pady » @ 148,790
+texte « Bęben basowy studyjny » @ 183,874
+bouton « 1 » [coupé, état « pusty »] @ 73,923
+bouton [coupé, état « pusty »] @ 141,923
+bouton [coupé, état « pusty »] @ 208,923
+bouton [coupé, état « pusty »] @ 275,923
+bouton « 2 » [coupé, état « pusty »] @ 342,923
+bouton [coupé, état « pusty »] @ 409,923
+bouton [coupé, état « pusty »] @ 476,923
+bouton [coupé, état « pusty »] @ 543,923
+texte « Prędkość i kolor utworu Rozdział 1/15 · Krok 2/3 · Łatwy » @ 221,972
+icône (liste) « Rozdziały » @ 472,972
+icône ⌃ @ 559,972
+icône (rond coché) « Udało się Następny krok » → @ 308,1071
+icône ↶ « Cofnij » @ 77,1155
+image ↷ @ 189,1145
+bouton ▶ « utwór » @ 302,1155
+texte « 132 Tempo » @ 421,1155
+icône ⋮ « Więcej » @ 539,1155
+onglet (lignes et note) « Mój utwór » @ 56,1251
+onglet (quatre carrés) « Rytm » [sélectionné] @ 181,1251
+onglet (touches de piano) « Klawiatura » @ 307,1251
+onglet (curseurs) « Miks » @ 433,1251
+onglet (trois points reliés) « Udostępnij » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Zanotuj » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Tryb uwag » @ 176,1341

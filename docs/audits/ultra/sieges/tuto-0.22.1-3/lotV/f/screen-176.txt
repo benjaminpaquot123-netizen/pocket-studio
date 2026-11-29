@@ -1,0 +1,57 @@
+Écran 176 (616x1371)
+icône (dossier ouvert) ✓ « 내 프로젝트 1 저장됨 » @ 125,42
+texte « 프로 » @ 277,42
+bouton « A » ▾ @ 352,42
+bouton ● @ 427,42
+bouton ▶ « 이 파트 » @ 499,42
+icône (trois points reliés) @ 571,42
+bouton « 122  BPM » @ 73,114
+bouton « ? » @ 571,114
+onglet « 리믹스 분리 » [coupé] @ 42,186
+bouton « 베이스 라운드 » @ 124,186
+bouton « 서브 순수 » @ 227,186
+bouton « 코드 FM 피아노 » @ 346,186
+bouton « 멜로디 아르페지오 » ⋮ @ 509,186
+image ← @ 10,187
+image → @ 605,187
+texte « 파트: A » @ 51,249
+texte « 마디 » @ 69,285
+bouton « 2 » @ 335,295
+texte « C5 » [coupé] @ 69,329
+dessin @ 69,345
+dessin @ 69,375
+dessin @ 69,405
+dessin @ 69,435
+dessin @ 69,465
+dessin @ 69,495
+dessin @ 69,525
+dessin @ 69,555
+dessin @ 69,585
+dessin @ 69,615
+dessin @ 69,645
+texte « C4 » [coupé] @ 69,664
+dessin [coupé] @ 335,498
+icône (liste) « 챕터 » @ 487,717
+texte « 첫 번째 파트: 그루브, 기본 루프 9/17장 · 1/2단계 · 프로 » @ 236,717
+icône ⌄ @ 559,717
+image (rond coché) @ 36,795
+texte « 루프를 몇 초 들어 보고, 예시도 들어 보세요. » @ 278,798
+texte « ▸ 왜요? » @ 308,840
+icône ← @ 57,1071
+bouton ▶ «  내 결과 듣기 » @ 181,1071
+bouton ▶ «  예시 듣기 » @ 349,1071
+bouton « 다음 단계  » → @ 509,1071
+icône ↶ « 실행 취소 » @ 77,1155
+icône ↷ « 다시 실행 » [désactivé] @ 189,1155
+bouton ▶ « 곡 » @ 302,1155
+texte « 122 템포 » @ 421,1155
+icône (trois points reliés) « 공유 » @ 539,1155
+onglet (ligne brisée et points) « 구성 » @ 56,1251
+onglet (touches de piano) « 사운드 » [sélectionné] @ 181,1251
+onglet (curseurs) « 믹스 » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « 더보기 » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  메모 » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « 피드백 모드 » @ 176,1341

@@ -1,0 +1,15 @@
+Écran 3 (616x1371)
+icône ← @ 60,48
+texte « 배울래요 » @ 162,48
+texte « 곡 전체를 직접 한 단계씩 만들어요. 제가 설명하고 확인해 드려요. » @ 308,135
+texte « 스타일을 고르세요 » @ 115,204
+bouton « Techno 132 BPM » → @ 308,289
+bouton « Detroit techno 126 BPM » → @ 308,403
+bouton « Acid techno 138 BPM » → @ 308,517
+bouton « Hard techno 150 BPM » → @ 308,631
+bouton « Industrial techno 136 BPM » → @ 308,745
+bouton « Retro techno 128 BPM » → @ 308,859
+bouton « Acidcore 185 BPM » → @ 308,973
+bouton « Trance 138 BPM » → @ 308,1087
+bouton « House 122 BPM » → @ 308,1201
+bouton « Deep house 120 BPM » → @ 308,1311

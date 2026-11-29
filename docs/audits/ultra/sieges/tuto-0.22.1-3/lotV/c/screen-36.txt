@@ -1,0 +1,53 @@
+Écran 36 (540x1170)
+bouton (dossier ouvert) ✓ @ 100,42
+bouton « Simpel » @ 245,42
+bouton ● @ 335,42
+bouton ▶ « bagian ini » @ 415,42
+icône ⋮ @ 495,42
+bouton « 132 Tempo » @ 60,123
+bouton « ? » @ 495,123
+icône « Bagian: A » ▾ @ 100,198
+texte « Tepuk tangan · Masih 3 kotak bergaris putus di sini » [coupé] @ 274,249
+bouton « 1 » [état « kosong »] @ 67,314
+bouton [état « kosong »] @ 124,314
+bouton [état « kosong »] @ 182,314
+bouton [état « kosong »] @ 240,314
+bouton « 2 » [état « kosong, bertitik: sentuh »] @ 298,314
+bouton [état « kosong »] @ 356,314
+bouton [état « kosong »] @ 414,314
+bouton [état « kosong »] @ 472,314
+bouton « 3 » [état « kosong »] @ 67,385
+bouton [état « kosong »] @ 124,385
+bouton [état « kosong »] @ 182,385
+bouton [état « kosong »] @ 240,385
+bouton « 4 » [état « kosong, bertitik: sentuh »] @ 298,385
+bouton [état « kosong »] @ 356,385
+bouton [état « kosong »] @ 414,385
+bouton [état « kosong, bertitik: sentuh »] @ 472,385
+texte « Isi » @ 56,466
+texte « semua » @ 131,466
+texte « 1/2 » @ 228,466
+texte « 1/4 » @ 303,466
+texte « Geser » @ 87,538
+texte « ⇠ » [désactivé] @ 163,538
+texte « ⇢ » [désactivé] @ 238,538
+texte « Hapus » [désactivé] @ 333,538
+texte « Sentuh kotak untuk menambah pukulan, geser jari untuk mengecat beberapa. Tekan lama pukulan: kekuatan dan roll (×2 sampai ×8). » [coupé] @ 270,622
+texte « Clap Bab 3/15 · Langkah 1/2 · Mudah » @ 198,726
+icône (liste) « Bab » @ 411,727
+icône ⌃ @ 483,727
+icône « Giliranmu: di pad “Tepuk tangan”, sentuh kotak bergaris putus: ketukan 2 dan 4, dan kotak terakhir. Baca » ⌃ @ 270,857
+icône ↶ « Urungkan » @ 71,953
+image ↷ @ 179,940
+bouton ▶ « lagu » @ 274,953
+texte « 132 Tempo » @ 375,953
+icône ⋮ « Lainnya » @ 478,953
+onglet (lignes et note) « Laguku » @ 49,1050
+onglet (quatre carrés) « Ritme » [sélectionné] @ 160,1050
+onglet (touches de piano) « Keyboard » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Bagikan » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Catat » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode masukan » @ 138,1140

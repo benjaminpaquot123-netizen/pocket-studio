@@ -1,0 +1,61 @@
+Écran 45 (616x1371)
+icône (dossier ouvert) ✓ « Mój projekt 1 Zapisano » @ 149,42
+bouton « Prosty » @ 340,42
+bouton ● @ 427,42
+bouton ▶ « ta część » @ 499,42
+icône ⋮ @ 571,42
+bouton « 132  Tempo » @ 83,114
+bouton « ? » @ 571,114
+icône « Część: A » ▾ @ 80,180
+bouton « Wszystkie pady » [coupé] @ 148,228
+texte « Otwarty hi-hat · Jeszcze 4 kropkowane pola tutaj » @ 312,300
+bouton « 1 » [état « pusty »] @ 73,387
+bouton [état « pusty »] @ 141,387
+bouton [état « puste, kropkowane: dotknij »] @ 208,386
+bouton [état « pusty »] @ 275,386
+bouton « 2 » [état « pusty »] @ 342,386
+bouton [état « pusty »] @ 409,386
+bouton [état « puste, kropkowane: dotknij »] @ 476,386
+bouton [état « pusty »] @ 543,386
+bouton « 3 » [état « pusty »] @ 73,471
+bouton [état « pusty »] @ 141,471
+bouton [état « puste, kropkowane: dotknij »] @ 208,470
+bouton [état « pusty »] @ 275,470
+bouton « 4 » [état « pusty »] @ 342,470
+bouton [état « pusty »] @ 409,470
+bouton [état « puste, kropkowane: dotknij »] @ 476,470
+bouton [état « pusty »] @ 543,470
+texte « wszystko » @ 189,558
+texte « 1/2 » @ 290,558
+texte « 1/4 » @ 365,558
+texte « Wypełnij » @ 83,558
+texte « ⇠ » [désactivé] @ 209,630
+texte « ⇢ » [désactivé] @ 284,630
+texte « Wyczyść » [désactivé] @ 382,630
+texte « Przesunięcie » @ 110,630
+texte « Dotknij komórki, żeby dodać uderzenie, przesuń palec, żeby namalować kilka. Przytrzymaj uderzenie: siła i rolki (×2 do ×8). » @ 308,718
+bouton « 1 takt » [sélectionné] @ 183,807
+bouton « 2 » @ 279,807
+bouton « 3 » @ 360,807
+bouton « 4 » @ 441,807
+texte « Długość » @ 82,807
+titre « DŹWIĘK PADA » [coupé, état « Rozwinięte »] @ 159,913
+bouton « ? » [coupé] @ 254,913
+texte « Hi-haty Rozdział 4/15 · Krok 1/3 · Łatwy » @ 221,972
+icône (liste) « Rozdziały » @ 472,972
+icône ⌃ @ 559,972
+icône « Twoja kolej: na padzie „Otwarty hi-hat” dotknij kropkowanych pól: między kickami, na offbeatach. Czytaj » ⌃ @ 308,1071
+icône ↶ « Cofnij » @ 77,1155
+image ↷ @ 189,1145
+bouton ▶ « utwór » @ 302,1155
+texte « 132 Tempo » @ 421,1155
+icône ⋮ « Więcej » @ 539,1155
+onglet (lignes et note) « Mój utwór » @ 56,1251
+onglet (quatre carrés) « Rytm » [sélectionné] @ 181,1251
+onglet (touches de piano) « Klawiatura » @ 307,1251
+onglet (curseurs) « Miks » @ 433,1251
+onglet (trois points reliés) « Udostępnij » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Zanotuj » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Tryb uwag » @ 176,1341

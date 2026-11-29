@@ -1,0 +1,61 @@
+Écran 180 (588x1278)
+icône (dossier ouvert) ✓ @ 123,42
+bouton « Basit » @ 291,42
+bouton ● @ 381,42
+bouton ▶ « bu bölüm » @ 462,42
+icône ⋮ @ 543,42
+bouton « 132 Tempo » @ 83,144
+icône « Giriş ölçü 1/128 » ▾ @ 292,144
+bouton « ? » @ 543,144
+icône « Bölüm: F · Yükseliş » ▾ @ 216,240
+texte « Ölçü » [coupé] @ 84,291
+bouton « ? » [coupé] @ 156,292
+texte « ◀ » [coupé] @ 232,291
+bouton « 1 » [coupé] @ 313,290
+bouton « 2 » [coupé] @ 394,290
+bouton « 3 » [coupé] @ 477,290
+bouton « 4 » [sélectionné] @ 79,358
+texte « ▶ » [désactivé] @ 162,358
+bouton « Takip et » @ 307,358
+texte « Ölçü 4/4 » @ 138,432
+texte « El çırpma » @ 143,484
+bouton « 1 » [état « vuruş, güç %90 »] @ 70,557
+bouton [état « vuruş, güç %91 »] @ 133,557
+bouton [état « vuruş, güç %92 »] @ 197,558
+bouton [état « vuruş, güç %93 »] @ 261,558
+bouton « 2 » [état « vuruş, güç %93 »] @ 325,558
+bouton [état « vuruş, güç %94 »] @ 389,558
+bouton [état « vuruş, güç %95 »] @ 453,558
+bouton [état « vuruş, güç %96 »] @ 517,558
+bouton « 3 » [état « vuruş, güç %97 »] @ 70,636
+bouton [état « vuruş, güç %98 »] @ 133,636
+bouton [état « vuruş, güç %98 »] @ 197,637
+bouton [état « vuruş, güç %99 »] @ 261,637
+bouton « 4 » [état « boş »] @ 325,637
+bouton [état « boş »] @ 389,637
+bouton [état « boş »] @ 453,637
+bouton [état « boş »] @ 517,637
+texte « Doldur » @ 102,722
+texte « tümü » @ 226,722
+texte « 1/2 » @ 331,722
+texte « 1/4 » @ 416,722
+texte « Kayma » @ 112,794
+texte « ⇠ » @ 212,794
+texte « ⇢ » @ 287,794
+texte « Temizle » @ 412,794
+icône (rond coché) → « Başarıldı Sonraki adım » @ 258,921
+icône ⌃ @ 531,921
+bouton ▶ « şarkı » @ 294,1047
+texte « 132 Tempo » @ 409,1046
+icône ↶ « Geri al » @ 69,1046
+image ↷ @ 188,1026
+icône ⋮ « Diğer » @ 527,1046
+onglet (lignes et note) « Şarkım » @ 54,1158
+onglet (quatre carrés) « Ritim » [sélectionné] @ 174,1158
+onglet (touches de piano) « Klavye » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Paylaş » @ 534,1158
+texte « ●  REC » @ 310,1248
+texte « ✎  Not al » @ 435,1248
+texte « ⋯ » @ 540,1248
+texte « Geri bildirim modu » @ 133,1248

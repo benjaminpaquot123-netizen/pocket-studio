@@ -1,0 +1,79 @@
+Écran 224 (900x1509)
+icône (dossier ouvert) ✓ « Mein Projekt 1 » @ 224,42
+bouton « Pro » @ 478,42
+icône ↶ @ 553,42
+icône ↷ [désactivé] @ 625,42
+bouton ● @ 697,42
+bouton ▶ « dieser Teil » @ 776,42
+icône (trois points reliés) @ 855,42
+bouton « 132  BPM » @ 83,123
+icône « Intro Takt 1/128 » ▾ @ 264,123
+bouton (flèches en boucle) « Loop » [état « aus »] @ 743,123
+bouton « ? » @ 855,123
+texte « Lautstärken » [coupé] @ 117,180
+bouton « ? » [coupé] @ 220,181
+icône (étincelles) «  Pad-Effekte » [coupé] @ 754,183
+texte « Drums » @ 84,270
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 57,345
+bouton (casque) [état « aus »] @ 111,345
+curseur [état « +0,0 dB », à 80 %, poignée @ 84,436] @ 84,514
+texte « +0,0 » @ 84,668
+image (étincelles) @ 74,708
+texte « 3 » @ 96,708
+texte « Acid 303 » @ 204,270
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 177,345
+bouton (casque) [état « aus »] @ 231,345
+curseur [état « +0,0 dB », à 80 %, poignée @ 204,436] @ 204,514
+texte « +0,0 » @ 204,668
+texte « Akkorde » @ 324,270
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 297,345
+bouton (casque) [état « aus »] @ 351,345
+curseur [état « -2,3 dB », à 70 %, poignée @ 324,462] @ 324,514
+texte « -2,3 » @ 324,668
+image (étincelles) @ 317,708
+texte « 1 » @ 336,708
+texte « Bass » @ 444,270
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 417,345
+bouton (casque) [état « aus »] @ 471,345
+curseur [état « +0,0 dB », à 80 %, poignée @ 444,436] @ 444,514
+texte « +0,0 » @ 444,668
+texte « Melodie » @ 564,270
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 537,345
+bouton (casque) [état « aus »] @ 591,345
+curseur [état « +0,0 dB », à 80 %, poignée @ 564,436] @ 564,514
+texte « +0,0 » @ 564,668
+image (étincelles) @ 538,708
+texte « 1 » @ 557,708
+image (courbe) @ 576,708
+texte « 1 » @ 595,708
+texte « Remix » @ 684,270
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 657,345
+bouton (casque) [état « aus »] @ 711,345
+curseur [état « +0,0 dB », à 80 %, poignée @ 684,436] @ 684,514
+texte « +0,0 » @ 684,668
+image (courbe) @ 60,825
+texte « Kurven und Effekte » @ 232,807
+texte « 1 Einstellung bewegt sich von selbst. » @ 312,848
+bouton « Kurven ansehen » @ 243,914
+bouton « Was spielt » @ 657,914
+bouton ● « Aufnehmen » [coupé] @ 735,1029
+titre « KURVEN » [coupé, état « Aufgeklappt »] @ 327,1030
+texte « ? » [coupé] @ 219,1030
+texte « Der Mix Kapitel 14/16 · Schritt 1/3 · Pro » @ 366,1083
+icône (liste) « Kapitel » @ 759,1084
+icône ⌃ @ 843,1084
+icône « Du bist dran: Zieh in Mix den Fader der Spur „Akkorde“ um etwa 2 dB runter, dann den der Spur „Melodie“. Lesen » ⌃ @ 450,1196
+icône ↶ « Rückgängig » @ 127,1292
+icône ↷ « Wiederholen » [désactivé] @ 317,1292
+bouton ▶ « der Song » @ 494,1292
+texte « 132 Tempo » @ 650,1292
+icône (trois points reliés) « Teilen » @ 796,1292
+onglet (ligne brisée et points) « Struktur » @ 85,1389
+onglet (touches de piano) « Sounds » @ 268,1389
+onglet (curseurs) « Mix » [sélectionné] @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋯ « Mehr » @ 815,1389
+texte « ●  REC » @ 652,1479
+texte « ✎  Notieren » @ 758,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback-Modus » @ 308,1479

@@ -1,0 +1,45 @@
+Écran 11 (616x1371)
+icône (dossier ouvert) ✓ « 내 프로젝트 1 저장됨 » @ 125,42
+texte « 프로 » @ 277,42
+bouton « A » ▾ @ 352,42
+bouton ● @ 427,42
+bouton ▶ « 이 파트 » @ 499,42
+icône (trois points reliés) @ 571,42
+bouton « 122  BPM » @ 73,114
+bouton « ? » @ 571,114
+onglet « 드럼 16패드 » [sélectionné] @ 68,183
+onglet « 보컬 마이크 » @ 188,183
+onglet « 리믹스 분리 » @ 308,183
+bouton + «  트랙 » @ 446,183
+texte « 파트: A » @ 51,243
+bouton « 스튜디오 킥 FX » @ 87,325
+bouton « 킥 2 » @ 235,325
+bouton « 스네어 » @ 382,325
+bouton « 스네어 2 » @ 529,325
+bouton « 클랩 FX » @ 87,414
+bouton « 하이햇 L 30 » @ 235,414
+bouton « 오픈 하이햇 R 30 » @ 382,414
+bouton « 로우 탐 » @ 529,414
+texte « 템포와 키 1/17장 · 2/3단계 · 프로 » @ 236,504
+icône (liste) « 챕터 » @ 487,504
+icône ⌄ @ 559,504
+image (coupe) @ 57,609
+texte « 잘했어요, 성공이에요! » @ 184,594
+texte « 예시를 듣지 않고 건너뛰었어요. » @ 212,624
+icône ← @ 57,1071
+bouton ▶ «  예시 듣기 » @ 223,1071
+bouton « 다음 단계  » → @ 425,1071
+icône ↶ « 실행 취소 » @ 77,1155
+icône ↷ « 다시 실행 » [désactivé] @ 189,1155
+bouton ▶ « 곡 » @ 302,1155
+texte « 122 템포 » @ 421,1155
+icône (trois points reliés) « 공유 » @ 539,1155
+onglet (ligne brisée et points) « 구성 » @ 56,1251
+onglet (touches de piano) « 사운드 » [sélectionné] @ 181,1251
+onglet (curseurs) « 믹스 » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « 더보기 » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  메모 » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « 피드백 모드 » @ 176,1341

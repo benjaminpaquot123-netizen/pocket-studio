@@ -1,0 +1,53 @@
+Écran 17 (616x1371)
+icône (dossier ouvert) ✓ « 내 프로젝트 1 저장됨 » @ 125,42
+texte « 프로 » @ 277,42
+bouton « A » ▾ @ 352,42
+bouton ● @ 427,42
+bouton ▶ « 이 파트 » @ 499,42
+icône (trois points reliés) @ 571,42
+bouton « 122  BPM » @ 73,114
+bouton « ? » @ 571,114
+onglet « 드럼 16패드 » [sélectionné] @ 68,183
+onglet « 보컬 마이크 » @ 188,183
+onglet « 리믹스 분리 » @ 308,183
+bouton + «  트랙 » @ 446,183
+texte « 파트: A » @ 51,243
+bouton « 스튜디오 킥 FX » @ 87,325
+bouton « 킥 2 » @ 235,325
+bouton « 스네어 » @ 382,325
+bouton « 스네어 2 » @ 529,325
+bouton « 클랩 FX » @ 87,415
+bouton « 하이햇 L 30 » @ 235,415
+bouton « 오픈 하이햇 R 30 » @ 382,415
+bouton « 로우 탐 » @ 529,415
+bouton « 미드 탐 R 45 » @ 87,505
+bouton « 하이 탐 » @ 235,505
+bouton « 림 R 50 » @ 382,505
+bouton « 카우벨 » @ 529,505
+bouton « 심벌 R 40 » @ 87,595
+bouton « 셰이커 L 50 » @ 235,595
+bouton « 콩가 » @ 382,595
+bouton « 잽 » @ 529,595
+bouton ▾ « 킷: 스튜디오 » [coupé] @ 109,643
+texte « 킥: 큰북 2/17장 · 1/2단계 · 프로 » @ 236,692
+icône (liste) « 챕터 » @ 487,692
+icône ⌄ @ 559,692
+texte « 시작하기 전에: 패드에는 앱의 드럼 사운드가 이 스타일에 맞게 들어 있어요. 스타일의 킷은 아직 패드에 없어요. 뒤에서 킷 카드가 나오면 “나중에”로 충분해요. 튜토리얼은 이 사운드로 진행돼요. 설정할 건 없어요. » @ 308,827
+texte « ▸ 왜요? » @ 308,923
+bouton ✓ «   알겠어요 » @ 308,987
+icône ← «  이전 » @ 75,1071
+icône « 다음  » → @ 541,1071
+icône ↶ « 실행 취소 » @ 77,1155
+icône ↷ « 다시 실행 » [désactivé] @ 189,1155
+bouton ▶ « 곡 » @ 302,1155
+texte « 122 템포 » @ 421,1155
+icône (trois points reliés) « 공유 » @ 539,1155
+onglet (ligne brisée et points) « 구성 » @ 56,1251
+onglet (touches de piano) « 사운드 » [sélectionné] @ 181,1251
+onglet (curseurs) « 믹스 » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « 더보기 » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  메모 » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « 피드백 모드 » @ 176,1341

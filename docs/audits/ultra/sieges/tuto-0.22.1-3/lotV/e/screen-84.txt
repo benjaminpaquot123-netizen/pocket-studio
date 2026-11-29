@@ -1,0 +1,15 @@
+Écran 84 (900x1509)
+texte « Spur hinzufügen » @ 238,96
+bouton (étincelles) «   Schreib mir eine Melodie » @ 450,174
+texte « Eine Melodie-Spur mit 4 Takten, schon in der Tonart des Songs geschrieben. „Rückgängig“ entfernt sie. » @ 450,264
+bouton (vagues) « Acid 303 Der quietschende Bass des Acid House, Kästchen für Kästchen » @ 450,363
+texte « Oder eine Spur, die du selbst füllst, mit dem passenden Sound: » @ 450,468
+bouton (éclair) « Melodie (Lead) Ein hoher Sound für eine kleine Melodie » @ 450,572
+bouton (nuage) « Akkorde (Pad) Gehaltene Akkorde für die Stimmung » @ 450,675
+bouton (vagues) « Bass Die tiefen Töne unter den Drums » @ 450,778
+bouton (vagues) « 808-Bass Der Trap-Bass, der von Note zu Note gleitet » @ 450,881
+bouton (points épars) « Arpeggio Halte einen Akkord: seine Töne einzeln » @ 450,984
+bouton (points épars) « Pluck / perkussiv Ein kurzer, knackiger Sound » @ 450,1087
+bouton (micro) «   Vocals (Mikro): über den Song singen oder rappen » @ 450,1204
+texte « Leere Spur (Grundsound) » @ 450,1311
+texte « Abbrechen » @ 450,1401

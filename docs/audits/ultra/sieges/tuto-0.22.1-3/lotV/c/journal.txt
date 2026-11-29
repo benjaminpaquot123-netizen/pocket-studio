@@ -1,0 +1,945 @@
+#0 SIEGE lang=id device=phone360 font=130 mode=- theme=- fresh=reel gestes.max=300 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=11.3 simule_s=2.4 jvm_s=23.3 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE 619e813a35 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 270 824
+#1 DOIGT welcome_learn « Aku belajar »
+#2 ROUTE mode_step | MODE simple | EMPREINTE a3892844a0 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 270 642
+#2 DOIGT mode_card_simple « Simpel »
+#3 ROUTE dialogue:tuto_chooser | MODE simple | EMPREINTE eed1c1856e | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 270 375
+#3 DOIGT tuto_style_techno « Techno »
+#4 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 9a037ad287 | project=p-50642dab tuto=techno/Facile active=true step=ref done=0 chapters=- playing=false
+#4 SON Son : rien ne joue.
+#4 > touche 270 784
+#4 DOIGT tuto_listen «  Dengar contohnya »
+#5 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE a1232db8b3 | project=p-50642dab tuto=techno/Facile active=true step=ref done=0 chapters=- playing=false
+#5 SON Son : l'exemple du tuto joue (encore 7 s).
+#5 > touche 464 556
+#5 DOIGT tuto_kit_later « Nanti »
+#6 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 24efb4424f | project=p-50642dab tuto=techno/Facile active=true step=ref done=1 chapters=- playing=false
+#6 SON Son : l'exemple du tuto joue (encore 6 s).
+#6 > touche 417 854
+#6 DOIGT tuto_next_big « Langkah berikutnya  »
+#7 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE a021665b1c | project=p-50642dab tuto=techno/Facile active=true step=tempo done=1 chapters=- playing=false
+#7 SON Son : rien ne joue.
+#7 > touche 60 123
+#7 DOIGT top_tempo « Tempo: 120 ketukan per menit »
+#8 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE 098bdf925a | project=p-50642dab tuto=techno/Facile active=true step=tempo done=1 chapters=- playing=false
+#8 SON Son : rien ne joue.
+#8 LAYOUT OVERLAP « Tempo » over the touchable « Tutup sheet » (82 x 32 dp)
+#8 LAYOUT OVERLAP « ? » over the touchable « Tutup sheet » (9 x 19 dp)
+#8 LAYOUT OVERLAP « Tutup » over the touchable « Tutup sheet » (52 x 27 dp)
+#8 LAYOUT OVERLAP « 120 » over the touchable « Tutup sheet » (86 x 53 dp)
+#8 LAYOUT OVERLAP «  BPM » over the touchable « Tutup sheet » (50 x 31 dp)
+#8 LAYOUT OVERLAP « Antara 40 dan 300 » over the touchable « Tutup sheet » (168 x 27 dp)
+#8 LAYOUT OVERLAP « 70 » over the touchable « Tutup sheet » (25 x 24 dp)
+#8 LAYOUT OVERLAP « 90 » over the touchable « Tutup sheet » (25 x 24 dp)
+#8 LAYOUT OVERLAP « 120 » over the touchable « Tutup sheet » (38 x 24 dp)
+#8 LAYOUT OVERLAP « 140 » over the touchable « Tutup sheet » (38 x 24 dp)
+#8 LAYOUT OVERLAP « 174 » over the touchable « Tutup sheet » (38 x 24 dp)
+#8 LAYOUT OVERLAP « ½ » over the touchable « Tutup sheet » (17 x 31 dp)
+#8 LAYOUT OVERLAP « ×2 » over the touchable « Tutup sheet » (26 x 31 dp)
+#8 LAYOUT OVERLAP « 1 » over the touchable « Tutup sheet » (16 x 30 dp)
+#8 LAYOUT OVERLAP « 2 » over the touchable « Tutup sheet » (16 x 30 dp)
+#8 LAYOUT OVERLAP « 3 » over the touchable « Tutup sheet » (16 x 30 dp)
+#8 LAYOUT OVERLAP « 4 » over the touchable « Tutup sheet » (16 x 30 dp)
+#8 LAYOUT OVERLAP « 5 » over the touchable « Tutup sheet » (16 x 30 dp)
+#8 LAYOUT OVERLAP « 6 » over the touchable « Tutup sheet » (16 x 30 dp)
+#8 LAYOUT OVERLAP « 7 » over the touchable « Tutup sheet » (16 x 30 dp)
+#8 LAYOUT OVERLAP « 8 » over the touchable « Tutup sheet » (16 x 30 dp)
+#8 LAYOUT OVERLAP « 9 » over the touchable « Tutup sheet » (16 x 30 dp)
+#8 LAYOUT OVERLAP « 0 » over the touchable « Tutup sheet » (16 x 30 dp)
+#8 LAYOUT OVERLAP « OK » over the touchable « Tutup sheet » (37 x 30 dp)
+#8 LAYOUT OVERLAP « Tap sesuai irama » over the touchable « Tutup sheet » (162 x 31 dp)
+#8 LAYOUT OVERLAP « Sentuh di sini tiap ketukan: temponya ikut. » over the touchable « Tutup sheet » (215 x 48 dp)
+#8 > touche 103 737
+#8 DOIGT tempo_key_1 « 1 »
+#9 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE 20e74d9610 | project=p-50642dab tuto=techno/Facile active=true step=tempo done=1 chapters=- playing=false
+#9 SON Son : rien ne joue.
+#9 LAYOUT OVERLAP « 1 » over the touchable « Tutup sheet » (29 x 53 dp)
+#9 > touche 437 737
+#9 DOIGT tempo_key_3 « 3 »
+#10 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE 0132d0c3ee | project=p-50642dab tuto=techno/Facile active=true step=tempo done=1 chapters=- playing=false
+#10 SON Son : rien ne joue.
+#10 LAYOUT OVERLAP « 13 » over the touchable « Tutup sheet » (57 x 53 dp)
+#10 > touche 270 737
+#10 DOIGT tempo_key_2 « 2 »
+#11 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE 0dce95f243 | project=p-50642dab tuto=techno/Facile active=true step=tempo done=1 chapters=- playing=false
+#11 SON Son : rien ne joue.
+#11 LAYOUT OVERLAP « 132 » over the touchable « Tutup sheet » (86 x 53 dp)
+#11 > touche 437 980
+#11 DOIGT tempo_key_ok « OK »
+#12 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 6547552f53 | project=p-50642dab tuto=techno/Facile active=true step=tempo done=2 chapters=- playing=false
+#12 SON Son : rien ne joue.
+#12 > touche 417 854
+#12 DOIGT tuto_next_big « Langkah berikutnya  »
+#13 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE aa2391a9bc | project=p-50642dab tuto=techno/Facile active=true step=key done=2 chapters=- playing=false
+#13 SON Son : rien ne joue.
+#13 > touche 270 675
+#13 DOIGT tuto_do «   Aku yang buat »
+#14 ROUTE dialogue:tuto_key_sheet | MODE simple | EMPREINTE fc7364af00 | project=p-50642dab tuto=techno/Facile active=true step=key done=2 chapters=- playing=false
+#14 SON Son : rien ne joue.
+#14 LAYOUT OVERLAP « Kunci nada lagu » over the touchable « Tutup sheet » (188 x 32 dp)
+#14 LAYOUT OVERLAP « Nada dasar lagu: tidak ada » over the touchable « Tutup sheet » (237 x 27 dp)
+#14 LAYOUT OVERLAP « Tangga nada » over the touchable « Tutup sheet » (116 x 27 dp)
+#14 LAYOUT OVERLAP « Mayor » over the touchable « Tutup sheet » (59 x 31 dp)
+#14 LAYOUT OVERLAP « Minor » over the touchable « Tutup sheet » (54 x 31 dp)
+#14 LAYOUT OVERLAP « Dorian » over the touchable « Tutup sheet » (62 x 31 dp)
+#14 LAYOUT OVERLAP « Penta minor » over the touchable « Tutup sheet » (113 x 31 dp)
+#14 LAYOUT OVERLAP « Penta mayor » over the touchable « Tutup sheet » (118 x 31 dp)
+#14 LAYOUT OVERLAP « Blues » over the touchable « Tutup sheet » (52 x 31 dp)
+#14 LAYOUT OVERLAP « Frigia » over the touchable « Tutup sheet » (52 x 31 dp)
+#14 LAYOUT OVERLAP « Minor harmonik » over the touchable « Tutup sheet » (147 x 31 dp)
+#14 LAYOUT OVERLAP « Kunci nada » over the touchable « Tutup sheet » (99 x 27 dp)
+#14 LAYOUT OVERLAP « C » over the touchable « Tutup sheet » (15 x 31 dp)
+#14 LAYOUT OVERLAP « C♯ » over the touchable « Tutup sheet » (26 x 31 dp)
+#14 LAYOUT OVERLAP « D » over the touchable « Tutup sheet » (15 x 31 dp)
+#14 LAYOUT OVERLAP « E♭ » over the touchable « Tutup sheet » (19 x 31 dp)
+#14 LAYOUT OVERLAP « E » over the touchable « Tutup sheet » (12 x 31 dp)
+#14 LAYOUT OVERLAP « F » over the touchable « Tutup sheet » (12 x 31 dp)
+#14 LAYOUT OVERLAP « F♯ » over the touchable « Tutup sheet » (23 x 31 dp)
+#14 LAYOUT OVERLAP « G » over the touchable « Tutup sheet » (15 x 31 dp)
+#14 LAYOUT OVERLAP « A♭ » over the touchable « Tutup sheet » (21 x 31 dp)
+#14 LAYOUT OVERLAP « A » over the touchable « Tutup sheet » (14 x 31 dp)
+#14 LAYOUT OVERLAP « B♭ » over the touchable « Tutup sheet » (20 x 31 dp)
+#14 LAYOUT OVERLAP « B » over the touchable « Tutup sheet » (13 x 31 dp)
+#14 LAYOUT OVERLAP « Berhasil! Warna lagu sudah dipilih. » over the touchable « Tutup sheet » (266 x 61 dp)
+#14 LAYOUT OVERLAP « Kembali ke tutorial » over the touchable « Tutup sheet » (173 x 27 dp)
+#14 > touche 63 793
+#14 DOIGT tuto_root_5 « F »
+#15 ROUTE dialogue:tuto_key_sheet | MODE simple | EMPREINTE 643e2ef571 | project=p-50642dab tuto=techno/Facile active=true step=key done=2 chapters=- playing=false
+#15 SON Son : rien ne joue.
+#15 > touche 204 488
+#15 DOIGT tuto_scale_Phrygian « Frigia »
+#16 ROUTE dialogue:tuto_key_sheet | MODE simple | EMPREINTE f4c895bb91 | project=p-50642dab tuto=techno/Facile active=true step=key done=3 chapters=1 playing=false
+#16 SON Son : rien ne joue.
+#16 LAYOUT OVERLAP « Nada dasar lagu: F · Frigia » over the touchable « Tutup sheet » (233 x 27 dp)
+#16 LAYOUT OVERLAP « Frigia » over the touchable « Tutup sheet » (54 x 31 dp)
+#16 > touche 270 1095
+#16 DOIGT tuto_key_continue « Kembali ke tutorial »
+#17 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE d523068b6e | project=p-50642dab tuto=techno/Facile active=true step=key done=3 chapters=1 playing=false
+#17 SON Son : rien ne joue.
+#17 LAYOUT CUT « Drum bas studio » ellipsized (« … »)
+#17 LAYOUT CUT « Gemuruh rendah » ellipsized (« … »)
+#17 > touche 397 857
+#17 DOIGT tuto_chapter_next_folded « Bab berikutnya »
+#18 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 6ce9b91337 | project=p-50642dab tuto=techno/Facile active=true step=ready done=3 chapters=1 playing=false
+#18 SON Son : rien ne joue.
+#18 > touche 270 784
+#18 DOIGT tuto_mark «   Paham »
+#19 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 10322bd247 | project=p-50642dab tuto=techno/Facile active=true step=kick_hear done=4 chapters=1 playing=false
+#19 SON Son : rien ne joue.
+#19 > touche 410 868
+#19 DOIGT tuto_next « Berikutnya  »
+#20 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 8e11fdfd4f | project=p-50642dab tuto=techno/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#20 SON Son : rien ne joue.
+#20 LAYOUT CONTRAST « Drum bas studio · Masih 4 kotak bergaris putus di sini » 2.62:1 (needs 3.0:1, 14 sp)
+#20 > touche 270 603
+#20 DOIGT tuto_text_more « Baca selanjutnya »
+#21 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 04e45e643f | project=p-50642dab tuto=techno/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#21 SON Son : rien ne joue.
+#21 LAYOUT CUT « Bagian: A » lines cut (taller than its box)
+#21 LAYOUT TARGET « Bagian: A Ganti bagian » 109 x 4 dp (touch 109 x 48)
+#21 > touche 270 675
+#21 DOIGT tuto_do «   Aku yang buat »
+#22 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE c38f4e18fa | project=p-50642dab tuto=techno/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#22 SON Son : rien ne joue.
+#22 LAYOUT CUT « Giliranmu: di pad “Drum bas studio”, sentuh kotak bergaris putus: satu di tiap ketukan. » ellipsized (« … »)
+#22 LAYOUT CONTRAST « Drum bas studio · Masih 4 kotak bergaris putus di sini » 2.03:1 (needs 3.0:1, 14 sp)
+#22 LAYOUT CONTRAST « 1 » 2.75:1 (needs 4.5:1, 12 sp)
+#22 LAYOUT CONTRAST « 2 » 4.16:1 (needs 4.5:1, 12 sp)
+#22 LAYOUT CONTRAST « 3 » 4.18:1 (needs 4.5:1, 12 sp)
+#22 LAYOUT CONTRAST « 4 » 4.18:1 (needs 4.5:1, 12 sp)
+#22 > touche 124 314
+#22 DOIGT step_1 « Step 2 »
+#23 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE f891a0398d | project=p-50642dab tuto=techno/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#23 SON Son : rien ne joue.
+#23 > touche 124 314
+#23 DOIGT step_1 « Step 2 »
+#24 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE c38f4e18fa | project=p-50642dab tuto=techno/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#24 SON Son : rien ne joue.
+#24 LAYOUT CONTRAST « 1 » 3.58:1 (needs 4.5:1, 12 sp)
+#24 > touche 67 314
+#24 DOIGT step_0 « Step 1 »
+#25 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 9bf5c7058a | project=p-50642dab tuto=techno/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#25 SON Son : rien ne joue.
+#25 LAYOUT CONTRAST « Drum bas studio · Masih 3 kotak bergaris putus di sini » 2.03:1 (needs 3.0:1, 14 sp)
+#25 LAYOUT CONTRAST « 2 » 3.58:1 (needs 4.5:1, 12 sp)
+#25 > touche 298 314
+#25 DOIGT step_4 « Step 5 »
+#26 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE c2a76bb4e4 | project=p-50642dab tuto=techno/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#26 SON Son : rien ne joue.
+#26 LAYOUT CONTRAST « Drum bas studio · Masih 2 kotak bergaris putus di sini » 2.03:1 (needs 3.0:1, 14 sp)
+#26 LAYOUT CONTRAST « 3 » 3.58:1 (needs 4.5:1, 12 sp)
+#26 > touche 67 385
+#26 DOIGT step_8 « Step 9 »
+#27 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE c64fe91fdc | project=p-50642dab tuto=techno/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#27 SON Son : rien ne joue.
+#27 LAYOUT CONTRAST « Drum bas studio · Masih 1 kotak bergaris putus di sini » 2.03:1 (needs 3.0:1, 14 sp)
+#27 LAYOUT CONTRAST « 4 » 3.58:1 (needs 4.5:1, 12 sp)
+#27 > touche 298 385
+#27 DOIGT step_12 « Step 13 »
+#28 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 924b64c7a1 | project=p-50642dab tuto=techno/Facile active=true step=kick_do done=6 chapters=1 playing=false
+#28 SON Son : rien ne joue.
+#28 > touche 270 857
+#28 DOIGT tuto_next_folded « Berhasil »
+#29 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 1eb28d44ee | project=p-50642dab tuto=techno/Facile active=true step=rumble_do done=6 chapters=1 playing=false
+#29 SON Son : rien ne joue.
+#29 > touche 67 288
+#29 DOIGT step_0 « Step 1 »
+#30 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE a844cb46c4 | project=p-50642dab tuto=techno/Facile active=true step=rumble_do done=6 chapters=1 playing=false
+#30 SON Son : rien ne joue.
+#30 > touche 298 288
+#30 DOIGT step_4 « Step 5 »
+#31 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE effa55635f | project=p-50642dab tuto=techno/Facile active=true step=rumble_do done=6 chapters=1 playing=false
+#31 SON Son : rien ne joue.
+#31 > touche 270 675
+#31 DOIGT tuto_do «   Aku yang buat »
+#32 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 0c531eb77a | project=p-50642dab tuto=techno/Facile active=true step=rumble_do done=6 chapters=1 playing=false
+#32 SON Son : rien ne joue.
+#32 LAYOUT CUT « Giliranmu: di pad “Gemuruh rendah”, sentuh kotak bergaris putus: sama dengan kick, satu di tiap ketukan. » ellipsized (« … »)
+#32 LAYOUT CONTRAST « Gemuruh rendah · Masih 2 kotak bergaris putus di sini » 2.03:1 (needs 3.0:1, 14 sp)
+#32 LAYOUT CONTRAST « 3 » 2.43:1 (needs 4.5:1, 12 sp)
+#32 LAYOUT CONTRAST « 4 » 3.51:1 (needs 4.5:1, 12 sp)
+#32 > touche 67 385
+#32 DOIGT step_8 « Step 9 »
+#33 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 7821a979bc | project=p-50642dab tuto=techno/Facile active=true step=rumble_do done=6 chapters=1 playing=false
+#33 SON Son : rien ne joue.
+#33 LAYOUT CONTRAST « Gemuruh rendah · Masih 1 kotak bergaris putus di sini » 2.03:1 (needs 3.0:1, 14 sp)
+#33 LAYOUT CONTRAST « 4 » 2.43:1 (needs 4.5:1, 12 sp)
+#33 > touche 298 385
+#33 DOIGT step_12 « Step 13 »
+#34 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 29a5c82e00 | project=p-50642dab tuto=techno/Facile active=true step=rumble_do done=7 chapters=1,2 playing=false
+#34 SON Son : rien ne joue.
+#34 > touche 397 857
+#34 DOIGT tuto_chapter_next_folded « Bab berikutnya »
+#35 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE c5baa2463c | project=p-50642dab tuto=techno/Facile active=true step=clap_do done=7 chapters=1,2 playing=false
+#35 SON Son : rien ne joue.
+#35 > touche 270 675
+#35 DOIGT tuto_do «   Aku yang buat »
+#36 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE a2989228e7 | project=p-50642dab tuto=techno/Facile active=true step=clap_do done=7 chapters=1,2 playing=false
+#36 SON Son : rien ne joue.
+#36 LAYOUT CUT « Giliranmu: di pad “Tepuk tangan”, sentuh kotak bergaris putus: ketukan 2 dan 4, dan kotak terakhir. » ellipsized (« … »)
+#36 LAYOUT CONTRAST « Tepuk tangan · Masih 3 kotak bergaris putus di sini » 2.03:1 (needs 3.0:1, 14 sp)
+#36 LAYOUT CONTRAST « 2 » 2.42:1 (needs 4.5:1, 12 sp)
+#36 > touche 298 314
+#36 DOIGT step_4 « Step 5 »
+#37 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE b66651b1d7 | project=p-50642dab tuto=techno/Facile active=true step=clap_do done=7 chapters=1,2 playing=false
+#37 SON Son : rien ne joue.
+#37 LAYOUT CONTRAST « Tepuk tangan · Masih 2 kotak bergaris putus di sini » 2.03:1 (needs 3.0:1, 14 sp)
+#37 > touche 298 385
+#37 DOIGT step_12 « Step 13 »
+#38 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 9f447e5cfd | project=p-50642dab tuto=techno/Facile active=true step=clap_do done=7 chapters=1,2 playing=false
+#38 SON Son : rien ne joue.
+#38 LAYOUT CONTRAST « Tepuk tangan · Masih 1 kotak bergaris putus di sini » 2.03:1 (needs 3.0:1, 14 sp)
+#38 > touche 472 385
+#38 DOIGT step_15 « Step 16 »
+#39 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE f858494aee | project=p-50642dab tuto=techno/Facile active=true step=clap_do done=8 chapters=1,2 playing=false
+#39 SON Son : rien ne joue.
+#39 > touche 270 857
+#39 DOIGT tuto_next_folded « Berhasil »
+#40 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 8e48c186b1 | project=p-50642dab tuto=techno/Facile active=true step=clap_2 done=8 chapters=1,2 playing=false
+#40 SON Son : rien ne joue.
+#40 > touche 270 675
+#40 DOIGT tuto_do «   Aku yang buat »
+#41 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 852f5e0bb2 | project=p-50642dab tuto=techno/Facile active=true step=clap_2 done=8 chapters=1,2 playing=false
+#41 SON Son : rien ne joue.
+#41 LAYOUT CUT « Giliranmu: jadikan pukulan terakhir di pad “Tepuk tangan” ini “Lembut”. » ellipsized (« … »)
+#41 > appui-long 472 385
+#41 DOIGT step_15 « Step 16 »
+#42 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE 13c9ac5606 | project=p-50642dab tuto=techno/Facile active=true step=clap_2 done=8 chapters=1,2 playing=false
+#42 SON Son : rien ne joue.
+#42 > touche 371 257
+#42 DOIGT roll_force_2 « Lembut »
+#43 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 4cfb2cbe3e | project=p-50642dab tuto=techno/Facile active=true step=clap_2 done=9 chapters=1,2,3 playing=false
+#43 SON Son : rien ne joue.
+#43 > touche 397 857
+#43 DOIGT tuto_chapter_next_folded « Bab berikutnya »
+#44 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 3c57748ce2 | project=p-50642dab tuto=techno/Facile active=true step=open_hat_do done=9 chapters=1,2,3 playing=false
+#44 SON Son : rien ne joue.
+#44 > touche 270 675
+#44 DOIGT tuto_do «   Aku yang buat »
+#45 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 9ea70c0cd1 | project=p-50642dab tuto=techno/Facile active=true step=open_hat_do done=9 chapters=1,2,3 playing=false
+#45 SON Son : rien ne joue.
+#45 LAYOUT CUT « Giliranmu: di pad “Hi-hat terbuka”, sentuh kotak bergaris putus: di antara kick, di offbeat. » ellipsized (« … »)
+#45 LAYOUT CONTRAST « Hi-hat terbuka · Masih 4 kotak bergaris putus di sini » 2.03:1 (needs 3.0:1, 14 sp)
+#45 > touche 182 314
+#45 DOIGT step_2 « Step 3 »
+#46 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE e0b602dc2b | project=p-50642dab tuto=techno/Facile active=true step=open_hat_do done=9 chapters=1,2,3 playing=false
+#46 SON Son : rien ne joue.
+#46 LAYOUT CONTRAST « Hi-hat terbuka · Masih 3 kotak bergaris putus di sini » 2.03:1 (needs 3.0:1, 14 sp)
+#46 > touche 414 314
+#46 DOIGT step_6 « Step 7 »
+#47 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 6e7d5ac29f | project=p-50642dab tuto=techno/Facile active=true step=open_hat_do done=9 chapters=1,2,3 playing=false
+#47 SON Son : rien ne joue.
+#47 LAYOUT CONTRAST « Hi-hat terbuka · Masih 2 kotak bergaris putus di sini » 2.03:1 (needs 3.0:1, 14 sp)
+#47 > touche 182 385
+#47 DOIGT step_10 « Step 11 »
+#48 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE c6b1d47414 | project=p-50642dab tuto=techno/Facile active=true step=open_hat_do done=9 chapters=1,2,3 playing=false
+#48 SON Son : rien ne joue.
+#48 LAYOUT CONTRAST « Hi-hat terbuka · Masih 1 kotak bergaris putus di sini » 2.03:1 (needs 3.0:1, 14 sp)
+#48 > touche 414 385
+#48 DOIGT step_14 « Step 15 »
+#49 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE f9cca263d3 | project=p-50642dab tuto=techno/Facile active=true step=open_hat_do done=10 chapters=1,2,3 playing=false
+#49 SON Son : rien ne joue.
+#49 > touche 270 857
+#49 DOIGT tuto_next_folded « Berhasil »
+#50 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 7646b220b3 | project=p-50642dab tuto=techno/Facile active=true step=perc_do done=10 chapters=1,2,3 playing=false
+#50 SON Son : rien ne joue.
+#50 > touche 270 675
+#50 DOIGT tuto_do «   Aku yang buat »
+#51 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 25a6a99862 | project=p-50642dab tuto=techno/Facile active=true step=perc_do done=10 chapters=1,2,3 playing=false
+#51 SON Son : rien ne joue.
+#51 LAYOUT CUT « Giliranmu: di pad “Pinggir drum”, sentuh kotak bergaris putus: di samping ketukan, bergeser. » ellipsized (« … »)
+#51 LAYOUT CONTRAST « Pinggir drum · Masih 4 kotak bergaris putus di sini » 2.03:1 (needs 3.0:1, 14 sp)
+#51 > touche 67 314
+#51 DOIGT step_0 « Step 1 »
+#52 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 3a6691d84a | project=p-50642dab tuto=techno/Facile active=true step=perc_do done=10 chapters=1,2,3 playing=false
+#52 SON Son : rien ne joue.
+#52 > touche 240 314
+#52 DOIGT step_3 « Step 4 »
+#53 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 3369ce144a | project=p-50642dab tuto=techno/Facile active=true step=perc_do done=10 chapters=1,2,3 playing=false
+#53 SON Son : rien ne joue.
+#53 LAYOUT CONTRAST « Pinggir drum · Masih 3 kotak bergaris putus di sini » 2.03:1 (needs 3.0:1, 14 sp)
+#53 > touche 414 314
+#53 DOIGT step_6 « Step 7 »
+#54 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 0d6abddd63 | project=p-50642dab tuto=techno/Facile active=true step=perc_do done=10 chapters=1,2,3 playing=false
+#54 SON Son : rien ne joue.
+#54 LAYOUT CONTRAST « Pinggir drum · Masih 2 kotak bergaris putus di sini » 2.03:1 (needs 3.0:1, 14 sp)
+#54 > touche 182 385
+#54 DOIGT step_10 « Step 11 »
+#55 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE b6102175a5 | project=p-50642dab tuto=techno/Facile active=true step=perc_do done=10 chapters=1,2,3 playing=false
+#55 SON Son : rien ne joue.
+#55 LAYOUT CONTRAST « Pinggir drum · Masih 1 kotak bergaris putus di sini » 2.03:1 (needs 3.0:1, 14 sp)
+#55 > touche 356 385
+#55 DOIGT step_13 « Step 14 »
+#56 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 9bfa2b5f2d | project=p-50642dab tuto=techno/Facile active=true step=perc_do done=10 chapters=1,2,3 playing=false
+#56 SON Son : rien ne joue.
+#56 LAYOUT CONTRAST « Pinggir drum · 1 ketukan kelebihan di sini (dicoret) » 2.13:1 (needs 3.0:1, 14 sp)
+#56 > touche 67 314
+#56 DOIGT step_0 « Step 1 »
+#57 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE c30e2b4e36 | project=p-50642dab tuto=techno/Facile active=true step=perc_do done=11 chapters=1,2,3 playing=false
+#57 SON Son : rien ne joue.
+#57 > touche 270 857
+#57 DOIGT tuto_next_folded « Berhasil »
+#58 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE c2a3ece5ad | project=p-50642dab tuto=techno/Facile active=true step=drums_hear done=11 chapters=1,2,3 playing=false
+#58 SON Son : rien ne joue.
+#58 > touche 270 703
+#58 DOIGT tuto_play_mine «   Dengar hasilmu »
+#59 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 3e71a8dc7b | project=p-50642dab tuto=techno/Facile active=true step=drums_hear done=11 chapters=1,2,3 playing=true
+#59 SON Son : la musique du projet joue en boucle.
+#59 > attends 4
+#60 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 3e71a8dc7b | project=p-50642dab tuto=techno/Facile active=true step=drums_hear done=11 chapters=1,2,3 playing=true
+#60 SON Son : la musique du projet joue en boucle.
+#60 > touche 270 787
+#60 DOIGT tuto_listen «  Dengar contohnya »
+#61 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 65c80fbecb | project=p-50642dab tuto=techno/Facile active=true step=drums_hear done=11 chapters=1,2,3 playing=false
+#61 SON Son : l'exemple du tuto joue (encore 3 s).
+#61 > attends 4
+#62 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE fc1c781d1f | project=p-50642dab tuto=techno/Facile active=true step=drums_hear done=12 chapters=1,2,3,4 playing=false
+#62 SON Son : rien ne joue.
+#62 LAYOUT CUT « Bab berikutnya  » wider than its box (by 1.3 dp)
+#62 > touche 396 868
+#62 DOIGT tuto_next_big « Bab berikutnya  »
+#63 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 15cfae7ccc | project=p-50642dab tuto=techno/Facile active=true step=bass_hear done=12 chapters=1,2,3,4 playing=false
+#63 SON Son : rien ne joue.
+#63 > touche 270 784
+#63 DOIGT tuto_listen «  Dengar contohnya »
+#64 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 4d006c8bc7 | project=p-50642dab tuto=techno/Facile active=true step=bass_hear done=12 chapters=1,2,3,4 playing=false
+#64 SON Son : l'exemple du tuto joue (encore 3 s).
+#64 > attends 8
+#65 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 1efa868d2b | project=p-50642dab tuto=techno/Facile active=true step=bass_hear done=13 chapters=1,2,3,4 playing=false
+#65 SON Son : rien ne joue.
+#65 > touche 417 854
+#65 DOIGT tuto_next_big « Langkah berikutnya  »
+#66 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 4877790185 | project=p-50642dab tuto=techno/Facile active=true step=bass_do done=13 chapters=1,2,3,4 playing=false
+#66 SON Son : rien ne joue.
+#66 > touche 270 675
+#66 DOIGT tuto_need «   Buat trek Bass »
+#67 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 0a5994107a | project=p-50642dab tuto=techno/Facile active=true step=bass_do done=13 chapters=1,2,3,4 playing=false
+#67 SON Son : rien ne joue.
+#67 LAYOUT CUT « Giliranmu: sentuh not bergaris putus di birama 1: dua not kecil setelah tiap kick. » ellipsized (« … »)
+#67 LAYOUT TARGET « G2 Putar » 36 x 20 dp (touch 48 x 48)
+#67 LAYOUT TARGET « G♭2 Putar » 36 x 20 dp (touch 48 x 48)
+#67 LAYOUT TARGET « F2 Putar » 36 x 20 dp (touch 48 x 48)
+#67 LAYOUT TARGET « E2 Putar » 36 x 20 dp (touch 48 x 48)
+#67 LAYOUT TARGET « E♭2 Putar » 36 x 20 dp (touch 48 x 48)
+#67 > touche 133 578
+#67 DOIGT rien
+#68 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 3dcaa7ee99 | project=p-50642dab tuto=techno/Facile active=true step=bass_do done=13 chapters=1,2,3,4 playing=false
+#68 SON Son : 1 note du synthé.
+#68 > touche 172 578
+#68 DOIGT rien
+#69 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE cd52d06db0 | project=p-50642dab tuto=techno/Facile active=true step=bass_do done=13 chapters=1,2,3,4 playing=false
+#69 SON Son : 1 note du synthé.
+#69 > touche 235 578
+#69 DOIGT rien
+#70 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 47919380bf | project=p-50642dab tuto=techno/Facile active=true step=bass_do done=13 chapters=1,2,3,4 playing=false
+#70 SON Son : 1 note du synthé.
+#70 > touche 272 578
+#70 DOIGT rien
+#71 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE fcdce0db67 | project=p-50642dab tuto=techno/Facile active=true step=bass_do done=13 chapters=1,2,3,4 playing=false
+#71 SON Son : 1 note du synthé.
+#71 > touche 335 578
+#71 DOIGT rien
+#72 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE ae7f5c85fc | project=p-50642dab tuto=techno/Facile active=true step=bass_do done=13 chapters=1,2,3,4 playing=false
+#72 SON Son : 1 note du synthé.
+#72 > touche 372 578
+#72 DOIGT rien
+#73 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 60b1a1dca3 | project=p-50642dab tuto=techno/Facile active=true step=bass_do done=13 chapters=1,2,3,4 playing=false
+#73 SON Son : 1 note du synthé.
+#73 > touche 435 578
+#73 DOIGT rien
+#74 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 7eec99d62a | project=p-50642dab tuto=techno/Facile active=true step=bass_do done=13 chapters=1,2,3,4 playing=false
+#74 SON Son : 1 note du synthé.
+#74 > touche 472 578
+#74 DOIGT rien
+#75 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 46e2083d3b | project=p-50642dab tuto=techno/Facile active=true step=bass_do done=14 chapters=1,2,3,4 playing=false
+#75 SON Son : 1 note du synthé.
+#75 > touche 270 857
+#75 DOIGT tuto_next_folded « Berhasil »
+#76 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 4cc01c248f | project=p-50642dab tuto=techno/Facile active=true step=bass_end done=14 chapters=1,2,3,4 playing=false
+#76 SON Son : rien ne joue.
+#76 > touche 270 675
+#76 DOIGT tuto_need «   Salin ke birama berikutnya »
+#77 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE a8e3f50545 | project=p-50642dab tuto=techno/Facile active=true step=bass_end done=15 chapters=1,2,3,4 playing=false
+#77 SON Son : rien ne joue.
+#77 > touche 396 854
+#77 DOIGT tuto_next_big « Langkah berikutnya  »
+#78 ROUTE tuto_panel/tab_simple_Clavier | MODE simple | EMPREINTE cdd22d6b0a | project=p-50642dab tuto=techno/Facile active=true step=bass_end_2 done=15 chapters=1,2,3,4 playing=false
+#78 SON Son : rien ne joue.
+#78 LAYOUT CUT «  Trek » lines cut (taller than its box)
+#78 > touche 270 675
+#78 DOIGT tuto_do «   Aku yang buat »
+#79 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE e5e3db16a8 | project=p-50642dab tuto=techno/Facile active=true step=bass_end_2 done=15 chapters=1,2,3,4 playing=false
+#79 SON Son : rien ne joue.
+#79 LAYOUT CUT « Giliranmu: sentuh not di birama 4 (akhirnya naik satu tingkat, lalu melompat ke atas), lalu “Salin” lagi. » ellipsized (« … »)
+#79 LAYOUT TARGET « F3 Putar » 36 x 7 dp (touch 48 x 48)
+#79 LAYOUT TARGET « E3 Putar » 36 x 7 dp (touch 48 x 48)
+#79 LAYOUT TARGET « E♭3 Putar » 36 x 7 dp (touch 48 x 48)
+#79 LAYOUT TARGET « D3 Putar » 36 x 7 dp (touch 48 x 48)
+#79 LAYOUT TARGET « D♭3 Putar » 36 x 7 dp (touch 48 x 48)
+#79 LAYOUT TARGET « C3 Putar » 36 x 7 dp (touch 48 x 48)
+#79 LAYOUT TARGET « B2 Putar » 36 x 7 dp (touch 48 x 48)
+#79 LAYOUT TARGET « B♭2 Putar » 36 x 7 dp (touch 48 x 48)
+#79 LAYOUT TARGET « A2 Putar » 36 x 7 dp (touch 48 x 48)
+#79 LAYOUT TARGET « A♭2 Putar » 36 x 7 dp (touch 48 x 48)
+#79 LAYOUT TARGET « G2 Putar » 36 x 7 dp (touch 48 x 48)
+#79 LAYOUT TARGET « G♭2 Putar » 36 x 7 dp (touch 48 x 48)
+#79 LAYOUT TARGET « F2 Putar » 36 x 7 dp (touch 48 x 48)
+#79 LAYOUT TARGET « E2 Putar » 36 x 7 dp (touch 48 x 48)
+#79 > touche 435 630
+#79 DOIGT rien
+#80 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 2a1b0416a7 | project=p-50642dab tuto=techno/Facile active=true step=bass_end_2 done=15 chapters=1,2,3,4 playing=false
+#80 SON Son : 1 note du synthé.
+#80 > touche 470 510
+#80 DOIGT rien
+#81 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE f2403a9a25 | project=p-50642dab tuto=techno/Facile active=true step=bass_end_2 done=15 chapters=1,2,3,4 playing=false
+#81 SON Son : 1 note du synthé.
+#81 > touche 270 857
+#81 DOIGT tuto_need_folded « Salin ke birama berikutnya »
+#82 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE f57a314c24 | project=p-50642dab tuto=techno/Facile active=true step=bass_end_2 done=16 chapters=1,2,3,4,5 playing=false
+#82 SON Son : rien ne joue.
+#82 LAYOUT TARGET « E♭2 Putar » 36 x 7 dp (touch 48 x 48)
+#82 LAYOUT TARGET « D2 Putar » 36 x 7 dp (touch 48 x 48)
+#82 LAYOUT TARGET « D♭2 Putar » 36 x 7 dp (touch 48 x 48)
+#82 > touche 397 857
+#82 DOIGT tuto_chapter_next_folded « Bab berikutnya »
+#83 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 6b4b5a0375 | project=p-50642dab tuto=techno/Facile active=true step=pad_do done=16 chapters=1,2,3,4,5 playing=false
+#83 SON Son : rien ne joue.
+#83 > touche 270 675
+#83 DOIGT tuto_need «   Buat trek Akor »
+#84 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 995c730a65 | project=p-50642dab tuto=techno/Facile active=true step=pad_do done=16 chapters=1,2,3,4,5 playing=false
+#84 SON Son : rien ne joue.
+#84 LAYOUT CUT « Giliranmu: untuk 2 akor di birama 1, sentuh not bawah yang bergaris putus: seluruh akor terpasang. Ini dua stab (akor pendek dan kering). » ellipsized (« … »)
+#84 LAYOUT TARGET « D4 Putar » 36 x 7 dp (touch 48 x 48)
+#84 LAYOUT TARGET « D♭4 Putar » 36 x 7 dp (touch 48 x 48)
+#84 LAYOUT TARGET « C4 Putar » 36 x 7 dp (touch 48 x 48)
+#84 LAYOUT TARGET « B3 Putar » 36 x 7 dp (touch 48 x 48)
+#84 LAYOUT TARGET « B♭3 Putar » 36 x 7 dp (touch 48 x 48)
+#84 LAYOUT TARGET « A3 Putar » 36 x 7 dp (touch 48 x 48)
+#84 LAYOUT TARGET « A♭3 Putar » 36 x 7 dp (touch 48 x 48)
+#84 LAYOUT TARGET « G3 Putar » 36 x 7 dp (touch 48 x 48)
+#84 LAYOUT TARGET « G♭3 Putar » 36 x 7 dp (touch 48 x 48)
+#84 > touche 183 533
+#84 DOIGT rien
+#85 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 5a307ef05e | project=p-50642dab tuto=techno/Facile active=true step=pad_do done=16 chapters=1,2,3,4,5 playing=false
+#85 SON Son : rien ne joue.
+#85 > touche 358 610
+#85 DOIGT rien
+#86 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 64060a2bd8 | project=p-50642dab tuto=techno/Facile active=true step=pad_do done=17 chapters=1,2,3,4,5 playing=false
+#86 SON Son : rien ne joue.
+#86 > touche 270 857
+#86 DOIGT tuto_next_folded « Berhasil »
+#87 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE f30045ac2f | project=p-50642dab tuto=techno/Facile active=true step=pad_end done=17 chapters=1,2,3,4,5 playing=false
+#87 SON Son : rien ne joue.
+#87 > touche 270 675
+#87 DOIGT tuto_need «   Salin ke birama berikutnya »
+#88 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 467d7fda5b | project=p-50642dab tuto=techno/Facile active=true step=pad_end done=18 chapters=1,2,3,4,5 playing=false
+#88 SON Son : rien ne joue.
+#88 > touche 396 854
+#88 DOIGT tuto_next_big « Langkah berikutnya  »
+#89 ROUTE tuto_panel/tab_simple_Clavier | MODE simple | EMPREINTE 0825819ef5 | project=p-50642dab tuto=techno/Facile active=true step=pad_end_2 done=18 chapters=1,2,3,4,5 playing=false
+#89 SON Son : rien ne joue.
+#89 > touche 270 675
+#89 DOIGT tuto_do «   Aku yang buat »
+#90 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE e03d2cd062 | project=p-50642dab tuto=techno/Facile active=true step=pad_end_2 done=18 chapters=1,2,3,4,5 playing=false
+#90 SON Son : rien ne joue.
+#90 LAYOUT CUT « Giliranmu: sentuh not bawah yang bergaris putus dari tiap akor di birama 4 (satu tingkat lebih tinggi), lalu “Salin” lagi. » ellipsized (« … »)
+#90 > touche 183 600
+#90 DOIGT rien
+#91 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE f0aa1d7fca | project=p-50642dab tuto=techno/Facile active=true step=pad_end_2 done=18 chapters=1,2,3,4,5 playing=false
+#91 SON Son : rien ne joue.
+#91 > touche 358 600
+#91 DOIGT rien
+#92 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 9df2518fb9 | project=p-50642dab tuto=techno/Facile active=true step=pad_end_2 done=18 chapters=1,2,3,4,5 playing=false
+#92 SON Son : rien ne joue.
+#92 > touche 270 857
+#92 DOIGT tuto_need_folded « Salin ke birama berikutnya »
+#93 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE dd019632fb | project=p-50642dab tuto=techno/Facile active=true step=pad_end_2 done=19 chapters=1,2,3,4,5,6 playing=false
+#93 SON Son : rien ne joue.
+#93 > touche 397 857
+#93 DOIGT tuto_chapter_next_folded « Bab berikutnya »
+#94 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 9dbd8cdbc3 | project=p-50642dab tuto=techno/Facile active=true step=lead_hear done=19 chapters=1,2,3,4,5,6 playing=false
+#94 SON Son : rien ne joue.
+#94 > touche 270 784
+#94 DOIGT tuto_listen «  Dengar contohnya »
+#95 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE c6cff4bf73 | project=p-50642dab tuto=techno/Facile active=true step=lead_hear done=19 chapters=1,2,3,4,5,6 playing=false
+#95 SON Son : l'exemple du tuto joue (encore 3 s).
+#95 > attends 8
+#96 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE a7749d6868 | project=p-50642dab tuto=techno/Facile active=true step=lead_hear done=20 chapters=1,2,3,4,5,6 playing=false
+#96 SON Son : rien ne joue.
+#96 > touche 417 854
+#96 DOIGT tuto_next_big « Langkah berikutnya  »
+#97 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE f905f2eb45 | project=p-50642dab tuto=techno/Facile active=true step=lead_do done=20 chapters=1,2,3,4,5,6 playing=false
+#97 SON Son : rien ne joue.
+#97 > touche 270 675
+#97 DOIGT tuto_need «   Buat trek Melodi »
+#98 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 82f2b74851 | project=p-50642dab tuto=techno/Facile active=true step=lead_do done=20 chapters=1,2,3,4,5,6 playing=false
+#98 SON Son : rien ne joue.
+#98 LAYOUT CUT « Giliranmu: sentuh 3 not bergaris putus di birama 1. Riff-nya punya 3 not di birama 1 dan 4 di birama 2. » ellipsized (« … »)
+#98 LAYOUT TARGET « F4 Putar » 36 x 7 dp (touch 48 x 48)
+#98 LAYOUT TARGET « E4 Putar » 36 x 7 dp (touch 48 x 48)
+#98 LAYOUT TARGET « E♭4 Putar » 36 x 7 dp (touch 48 x 48)
+#98 > touche 120 636
+#98 DOIGT rien
+#99 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 734ac59e3b | project=p-50642dab tuto=techno/Facile active=true step=lead_do done=20 chapters=1,2,3,4,5,6 playing=false
+#99 SON Son : 1 note du synthé.
+#99 > touche 222 505
+#99 DOIGT rien
+#100 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE d8e6b3fb67 | project=p-50642dab tuto=techno/Facile active=true step=lead_do done=20 chapters=1,2,3,4,5,6 playing=false
+#100 SON Son : 1 note du synthé.
+#100 > touche 322 636
+#100 DOIGT rien
+#101 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE ed42683e79 | project=p-50642dab tuto=techno/Facile active=true step=lead_do done=21 chapters=1,2,3,4,5,6 playing=false
+#101 SON Son : 1 note du synthé.
+#101 > touche 270 857
+#101 DOIGT tuto_next_folded « Berhasil »
+#102 ROUTE tuto_panel/tab_simple_Clavier | MODE simple | EMPREINTE 75aaf12c8d | project=p-50642dab tuto=techno/Facile active=true step=lead_2 done=21 chapters=1,2,3,4,5,6 playing=false
+#102 SON Son : rien ne joue.
+#102 > touche 270 675
+#102 DOIGT tuto_do «   Aku yang buat »
+#103 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 215bde7396 | project=p-50642dab tuto=techno/Facile active=true step=lead_2 done=21 chapters=1,2,3,4,5,6 playing=false
+#103 SON Son : rien ne joue.
+#103 LAYOUT CUT « Giliranmu: tulis 4 not di birama 2, lalu sentuh “Salin ke birama berikutnya”. » ellipsized (« … »)
+#103 > touche 120 636
+#103 DOIGT rien
+#104 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE e5a081411a | project=p-50642dab tuto=techno/Facile active=true step=lead_2 done=21 chapters=1,2,3,4,5,6 playing=false
+#104 SON Son : 1 note du synthé.
+#104 > touche 222 505
+#104 DOIGT rien
+#105 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 6b8ec29e8e | project=p-50642dab tuto=techno/Facile active=true step=lead_2 done=21 chapters=1,2,3,4,5,6 playing=false
+#105 SON Son : 1 note du synthé.
+#105 > touche 322 636
+#105 DOIGT rien
+#106 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 4d0f9ba7d0 | project=p-50642dab tuto=techno/Facile active=true step=lead_2 done=21 chapters=1,2,3,4,5,6 playing=false
+#106 SON Son : 1 note du synthé.
+#106 > touche 422 603
+#106 DOIGT rien
+#107 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 2123f80e46 | project=p-50642dab tuto=techno/Facile active=true step=lead_2 done=21 chapters=1,2,3,4,5,6 playing=false
+#107 SON Son : 1 note du synthé.
+#107 > touche 270 857
+#107 DOIGT tuto_need_folded « Salin ke birama berikutnya »
+#108 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 6b98aef084 | project=p-50642dab tuto=techno/Facile active=true step=lead_2 done=22 chapters=1,2,3,4,5,6,7 playing=false
+#108 SON Son : rien ne joue.
+#108 > touche 397 857
+#108 DOIGT tuto_chapter_next_folded « Bab berikutnya »
+#109 ROUTE tuto_panel/tab_simple_Clavier | MODE simple | EMPREINTE a613a9bdf4 | project=p-50642dab tuto=techno/Facile active=true step=groove_hear done=22 chapters=1,2,3,4,5,6,7 playing=false
+#109 SON Son : rien ne joue.
+#109 > touche 410 868
+#109 DOIGT tuto_next « Berikutnya  »
+#110 ROUTE tuto_panel/tab_simple_Clavier | MODE simple | EMPREINTE 31fa851502 | project=p-50642dab tuto=techno/Facile active=true step=groove_name done=23 chapters=1,2,3,4,5,6,7 playing=false
+#110 SON Son : rien ne joue.
+#110 LAYOUT CUT « Plaits » drawn past its parent's edge (down, 18 dp shown of 21)
+#110 LAYOUT CUT « Suara pendek » drawn past its parent's edge (down, 18 dp shown of 21)
+#110 LAYOUT CUT « terfilter » drawn past its parent's edge (down, 18 dp shown of 21)
+#110 > touche 270 675
+#110 DOIGT tuto_need «   Beri nama bagian “Groove” »
+#111 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 7353dfc515 | project=p-50642dab tuto=techno/Facile active=true step=groove_name done=24 chapters=1,2,3,4,5,6,7,8 playing=false
+#111 SON Son : rien ne joue.
+#111 > touche 396 868
+#111 DOIGT tuto_next_big « Bab berikutnya  »
+#112 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE b79b3f0a0d | project=p-50642dab tuto=techno/Facile active=true step=brick done=24 chapters=1,2,3,4,5,6,7,8 playing=false
+#112 SON Son : rien ne joue.
+#112 > touche 270 784
+#112 DOIGT tuto_mark «   Paham »
+#113 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 0ba6018a98 | project=p-50642dab tuto=techno/Facile active=true step=map_intro done=25 chapters=1,2,3,4,5,6,7,8 playing=false
+#113 SON Son : rien ne joue.
+#113 LAYOUT CONTRAST « Intro » 4.15:1 (needs 4.5:1, 12 sp)
+#113 LAYOUT CONTRAST « 16 » 2.79:1 (needs 4.5:1, 12 sp)
+#113 > touche 270 784
+#113 DOIGT tuto_listen «  Dengar contohnya »
+#114 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 85ef2fccd6 | project=p-50642dab tuto=techno/Facile active=true step=map_intro done=25 chapters=1,2,3,4,5,6,7,8 playing=false
+#114 SON Son : l'exemple du tuto joue (encore 3 s).
+#114 > touche 410 868
+#114 DOIGT tuto_next « Berikutnya  »
+#115 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE ab0fe27b82 | project=p-50642dab tuto=techno/Facile active=true step=map_intro2 done=26 chapters=1,2,3,4,5,6,7,8 playing=false
+#115 SON Son : rien ne joue.
+#115 LAYOUT CONTRAST « Intro 2 » 3.15:1 (needs 4.5:1, 12 sp)
+#115 > touche 410 868
+#115 DOIGT tuto_next « Berikutnya  »
+#116 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE aa7f0a69b9 | project=p-50642dab tuto=techno/Facile active=true step=map_drop done=27 chapters=1,2,3,4,5,6,7,8 playing=false
+#116 SON Son : rien ne joue.
+#116 LAYOUT CONTRAST « Drop » 4.19:1 (needs 4.5:1, 12 sp)
+#116 > touche 410 868
+#116 DOIGT tuto_next « Berikutnya  »
+#117 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 16da81ee5a | project=p-50642dab tuto=techno/Facile active=true step=map_break done=28 chapters=1,2,3,4,5,6,7,8 playing=false
+#117 SON Son : rien ne joue.
+#117 > touche 410 868
+#117 DOIGT tuto_next « Berikutnya  »
+#118 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 6c43d3508e | project=p-50642dab tuto=techno/Facile active=true step=map_montee done=29 chapters=1,2,3,4,5,6,7,8 playing=false
+#118 SON Son : rien ne joue.
+#118 > touche 410 868
+#118 DOIGT tuto_next « Berikutnya  »
+#119 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 3cc11c75f1 | project=p-50642dab tuto=techno/Facile active=true step=map_phrases done=30 chapters=1,2,3,4,5,6,7,8 playing=false
+#119 SON Son : rien ne joue.
+#119 > touche 270 784
+#119 DOIGT tuto_mark «   Paham »
+#120 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE be47e60bfc | project=p-50642dab tuto=techno/Facile active=true step=map_phrases done=31 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#120 SON Son : rien ne joue.
+#120 > touche 417 854
+#120 DOIGT tuto_next_big « Bab berikutnya  »
+#121 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE f985102689 | project=p-50642dab tuto=techno/Facile active=true step=make_intro done=31 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#121 SON Son : rien ne joue.
+#121 > touche 270 675
+#121 DOIGT tuto_need «   Buat bagian “Intro” »
+#122 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 14c3fb8f94 | project=p-50642dab tuto=techno/Facile active=true step=make_intro done=32 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#122 SON Son : rien ne joue.
+#122 > touche 396 854
+#122 DOIGT tuto_next_big « Langkah berikutnya  »
+#123 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE eeabbcb6e7 | project=p-50642dab tuto=techno/Facile active=true step=make_intro2 done=32 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#123 SON Son : rien ne joue.
+#123 > touche 270 675
+#123 DOIGT tuto_need «   Buat bagian “Intro 2” »
+#124 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE a662349278 | project=p-50642dab tuto=techno/Facile active=true step=make_intro2 done=33 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#124 SON Son : rien ne joue.
+#124 > touche 396 854
+#124 DOIGT tuto_next_big « Langkah berikutnya  »
+#125 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 28d86841e2 | project=p-50642dab tuto=techno/Facile active=true step=make_drop done=33 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#125 SON Son : rien ne joue.
+#125 > touche 270 675
+#125 DOIGT tuto_need «   Buat bagian “Drop” »
+#126 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE c03af18b7a | project=p-50642dab tuto=techno/Facile active=true step=make_drop done=34 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#126 SON Son : rien ne joue.
+#126 > touche 396 854
+#126 DOIGT tuto_next_big « Langkah berikutnya  »
+#127 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 958185933d | project=p-50642dab tuto=techno/Facile active=true step=make_break done=34 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#127 SON Son : rien ne joue.
+#127 > touche 270 675
+#127 DOIGT tuto_need «   Buat bagian “Break” »
+#128 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 282ed7c07a | project=p-50642dab tuto=techno/Facile active=true step=make_break done=35 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#128 SON Son : rien ne joue.
+#128 > touche 396 854
+#128 DOIGT tuto_next_big « Langkah berikutnya  »
+#129 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE f2f732c1a8 | project=p-50642dab tuto=techno/Facile active=true step=make_montee done=35 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#129 SON Son : rien ne joue.
+#129 > touche 270 675
+#129 DOIGT tuto_need «   Buat bagian “Build-up” »
+#130 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 0a8beb331a | project=p-50642dab tuto=techno/Facile active=true step=make_montee done=36 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#130 SON Son : rien ne joue.
+#130 > touche 396 854
+#130 DOIGT tuto_next_big « Langkah berikutnya  »
+#131 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE b42d65c011 | project=p-50642dab tuto=techno/Facile active=true step=make_drop2 done=36 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#131 SON Son : rien ne joue.
+#131 > touche 270 675
+#131 DOIGT tuto_need «   Buat bagian “Drop 2” »
+#132 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 774cdc2d8b | project=p-50642dab tuto=techno/Facile active=true step=make_drop2 done=37 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#132 SON Son : rien ne joue.
+#132 > touche 396 854
+#132 DOIGT tuto_next_big « Langkah berikutnya  »
+#133 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE bd4a1e34f7 | project=p-50642dab tuto=techno/Facile active=true step=make_fin done=37 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#133 SON Son : rien ne joue.
+#133 > touche 270 675
+#133 DOIGT tuto_need «   Buat bagian “Akhir” »
+#134 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 660a24757b | project=p-50642dab tuto=techno/Facile active=true step=make_fin done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#134 SON Son : rien ne joue.
+#134 > touche 396 868
+#134 DOIGT tuto_next_big « Bab berikutnya  »
+#135 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 67b0be0a2b | project=p-50642dab tuto=techno/Facile active=true step=song_order done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#135 SON Son : rien ne joue.
+#135 > touche 270 675
+#135 DOIGT tuto_do «   Aku yang buat »
+#136 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE c210e18a22 | project=p-50642dab tuto=techno/Facile active=true step=song_order done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#136 SON Son : rien ne joue.
+#136 LAYOUT CUT « Giliranmu: di “Laguku”, di bawah “Tambah”, sentuh berurutan Intro, Intro 2, Drop, Break, Build-up, Drop 2, dan Akhir. » ellipsized (« … »)
+#136 LAYOUT CONTRAST « + A · Groove » 3.33:1 (needs 4.5:1, 14 sp)
+#136 LAYOUT CONTRAST « + B · Intro » 3.33:1 (needs 4.5:1, 14 sp)
+#136 LAYOUT CONTRAST « + C · Intro 2 » 3.38:1 (needs 4.5:1, 14 sp)
+#136 LAYOUT CONTRAST « + D · Drop » 3.38:1 (needs 4.5:1, 14 sp)
+#136 LAYOUT CONTRAST « + E · Break » 3.43:1 (needs 4.5:1, 14 sp)
+#136 LAYOUT CONTRAST « + F · Build-up » 3.49:1 (needs 4.5:1, 14 sp)
+#136 LAYOUT CONTRAST « + G · Drop 2 » 3.49:1 (needs 4.5:1, 14 sp)
+#136 > touche 395 251
+#136 DOIGT add_part_1 « + B · Intro »
+#137 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE c709259b3b | project=p-50642dab tuto=techno/Facile active=true step=song_order done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#137 SON Son : rien ne joue.
+#137 LAYOUT CONTRAST « + A · Groove » 3.47:1 (needs 4.5:1, 14 sp)
+#137 LAYOUT CONTRAST « + B · Intro » 3.47:1 (needs 4.5:1, 14 sp)
+#137 LAYOUT CONTRAST « + C · Intro 2 » 3.49:1 (needs 4.5:1, 14 sp)
+#137 LAYOUT CONTRAST « + D · Drop » 3.49:1 (needs 4.5:1, 14 sp)
+#137 LAYOUT CONTRAST « + E · Break » 3.49:1 (needs 4.5:1, 14 sp)
+#137 > touche 158 343
+#137 DOIGT rien (texte « − / + : ulangan. Abu: durasi tetap (sara »)
+#138 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE c709259b3b | project=p-50642dab tuto=techno/Facile active=true step=song_order done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#138 SON Son : rien ne joue.
+#138 LAYOUT CONTRAST « + B · Intro » 4.21:1 (needs 4.5:1, 14 sp)
+#138 > touche 387 343
+#138 DOIGT rien (texte « − / + : ulangan. Abu: durasi tetap (sara »)
+#139 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE c709259b3b | project=p-50642dab tuto=techno/Facile active=true step=song_order done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#139 SON Son : rien ne joue.
+#139 RIEN NE CHANGE (3 écrans identiques)
+#139 > touche 151 435
+#139 DOIGT add_part_0 « + A · Groove »
+#140 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 5ad2f6dcec | project=p-50642dab tuto=techno/Facile active=true step=song_order done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#140 SON Son : rien ne joue.
+#140 > touche 169 527
+#140 DOIGT add_part_0 « + A · Groove »
+#141 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE adc933af6d | project=p-50642dab tuto=techno/Facile active=true step=song_order done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#141 SON Son : rien ne joue.
+#141 LAYOUT CONTRAST « + A · Groove » 4.34:1 (needs 4.5:1, 14 sp)
+#141 > touche 159 619
+#141 DOIGT add_part_2 « + C · Intro 2 »
+#142 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 192e1948c4 | project=p-50642dab tuto=techno/Facile active=true step=song_order done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#142 SON Son : rien ne joue.
+#142 LAYOUT CONTRAST « + A · Groove » 4.31:1 (needs 4.5:1, 14 sp)
+#142 > glisse 270 300 270 600
+#142 DOIGT part_open_3 « C · Intro 2 »
+#143 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE e6226255d0 | project=p-50642dab tuto=techno/Facile active=true step=song_order done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#143 SON Son : rien ne joue.
+#143 > glisse 270 250 270 650
+#143 DOIGT part_open_1 « A · Groove »
+#144 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE ebecececee | project=p-50642dab tuto=techno/Facile active=true step=song_order done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#144 SON Son : rien ne joue.
+#144 LAYOUT CUT « Fm  Fm  Fm  Fm  Fm  Fm  Fm  Fm » ellipsized (« … »)
+#144 LAYOUT CUT « Fm  Fm  Fm  G♭  Fm  Fm  Fm  G♭ » ellipsized (« … »)
+#144 > touche 460 580
+#144 DOIGT part_menu_1
+#144 DIALOGUE 0.5 s
+#145 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE dd711d385f | project=p-50642dab tuto=techno/Facile active=true step=song_order done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#145 SON Son : rien ne joue.
+#145 LAYOUT OVERLAP « Bagian 2 · A · Groove » over the touchable « Tutup sheet » (243 x 32 dp)
+#145 LAYOUT OVERLAP « 8 birama  ·  dimainkan 2 kali » over the touchable « Tutup sheet » (251 x 23 dp)
+#145 LAYOUT OVERLAP « Dimainkan 2 kali di lagu. Edit: » over the touchable « Tutup sheet » (259 x 27 dp)
+#145 LAYOUT OVERLAP « Yang ini saja » over the touchable « Tutup sheet » (72 x 55 dp)
+#145 LAYOUT OVERLAP « Semua 2 » over the touchable « Tutup sheet » (79 x 27 dp)
+#145 LAYOUT OVERLAP « Fill di akhir » over the touchable « Tutup sheet » (96 x 27 dp)
+#145 LAYOUT OVERLAP « Break sesudah · 4 birama » over the touchable « Tutup sheet » (111 x 52 dp)
+#145 LAYOUT OVERLAP « Break sesudah · 8 birama » over the touchable « Tutup sheet » (111 x 52 dp)
+#145 LAYOUT OVERLAP « Build-up sebelum · 4 birama » over the touchable « Tutup sheet » (111 x 52 dp)
+#145 LAYOUT OVERLAP « Build-up sebelum · 8 birama » over the touchable « Tutup sheet » (111 x 52 dp)
+#145 LAYOUT OVERLAP « Fade-in » over the touchable « Tutup sheet » (69 x 27 dp)
+#145 LAYOUT OVERLAP « Fade-out » over the touchable « Tutup sheet » (83 x 27 dp)
+#145 LAYOUT OVERLAP « Tambah penutup » over the touchable « Tutup sheet » (75 x 55 dp)
+#145 LAYOUT OVERLAP « Energi: 3 » over the touchable « Tutup sheet » (80 x 27 dp)
+#145 LAYOUT OVERLAP « 1 · pad » over the touchable « Tutup sheet » (58 x 27 dp)
+#145 LAYOUT OVERLAP « 2 · + bass » over the touchable « Tutup sheet » (87 x 27 dp)
+#145 LAYOUT OVERLAP « 3 · + drum » over the touchable « Tutup sheet » (92 x 27 dp)
+#145 LAYOUT OVERLAP « 4 · full » over the touchable « Tutup sheet » (57 x 27 dp)
+#145 LAYOUT OVERLAP « Panjang » over the touchable « Tutup sheet » (73 x 27 dp)
+#145 LAYOUT OVERLAP « birama » over the touchable « Tutup sheet » (54 x 24 dp)
+#145 LAYOUT OVERLAP « OK » over the touchable « Tutup sheet » (28 x 25 dp)
+#145 > touche 458 113
+#145 DOIGT part_sheet_close « Tutup »
+#145 DIALOGUE 0.2 s
+#146 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE ebecececee | project=p-50642dab tuto=techno/Facile active=true step=song_order done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#146 SON Son : rien ne joue.
+#146 > touche 70 960
+#146 DOIGT thumb_undo « Urungkan »
+#147 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE cc65720613 | project=p-50642dab tuto=techno/Facile active=true step=song_order done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#147 SON Son : rien ne joue.
+#147 > touche 70 960
+#147 DOIGT thumb_undo « Urungkan »
+#148 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 148f01cf98 | project=p-50642dab tuto=techno/Facile active=true step=song_order done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#148 SON Son : rien ne joue.
+#148 > touche 70 960
+#148 DOIGT thumb_undo « Urungkan »
+#149 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 48b89e7d27 | project=p-50642dab tuto=techno/Facile active=true step=song_order done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#149 SON Son : rien ne joue.
+#149 > touche 158 645
+#149 DOIGT add_part_2 « + C · Intro 2 »
+#150 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE f6aa4bf093 | project=p-50642dab tuto=techno/Facile active=true step=song_order done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#150 SON Son : rien ne joue.
+#150 > touche 387 600
+#150 DOIGT add_part_3 « + D · Drop »
+#151 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE b6cf245601 | project=p-50642dab tuto=techno/Facile active=true step=song_order done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#151 SON Son : rien ne joue.
+#151 > touche 151 635
+#151 DOIGT add_part_4 « + E · Break »
+#152 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 8bfe2854ae | project=p-50642dab tuto=techno/Facile active=true step=song_order done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#152 SON Son : rien ne joue.
+#152 > glisse 270 550 270 300
+#152 DOIGT add_part_2 « + C · Intro 2 »
+#153 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 08b89699ca | project=p-50642dab tuto=techno/Facile active=true step=song_order done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#153 SON Son : rien ne joue.
+#153 > touche 169 502
+#153 DOIGT add_part_5 « + F · Build-up »
+#154 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE bbc09c5b54 | project=p-50642dab tuto=techno/Facile active=true step=song_order done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#154 SON Son : rien ne joue.
+#154 > glisse 270 550 270 250
+#154 DOIGT rien
+#155 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 32c1b05bb0 | project=p-50642dab tuto=techno/Facile active=true step=song_order done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#155 SON Son : rien ne joue.
+#155 > touche 159 588
+#155 DOIGT add_part_6 « + G · Drop 2 »
+#156 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE f678a12067 | project=p-50642dab tuto=techno/Facile active=true step=song_order done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#156 SON Son : rien ne joue.
+#156 > glisse 270 550 270 250
+#156 DOIGT rien
+#157 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE e3d5b0f840 | project=p-50642dab tuto=techno/Facile active=true step=song_order done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#157 SON Son : rien ne joue.
+#157 LAYOUT CONTRAST « + G · Drop 2 » 4.42:1 (needs 4.5:1, 14 sp)
+#157 > touche 150 643
+#157 DOIGT rien
+#158 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE e3d5b0f840 | project=p-50642dab tuto=techno/Facile active=true step=song_order done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#158 SON Son : rien ne joue.
+#158 > touche 150 656
+#158 DOIGT add_part_7 « + H · Akhir »
+#159 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE ee1824db02 | project=p-50642dab tuto=techno/Facile active=true step=song_order done=39 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#159 SON Son : rien ne joue.
+#159 > touche 270 857
+#159 DOIGT tuto_next_folded « Berhasil »
+#160 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 79273a047c | project=p-50642dab tuto=techno/Facile active=true step=song_phrases done=39 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#160 SON Son : rien ne joue.
+#160 > touche 270 689
+#160 DOIGT tuto_need «   Pakai durasi yang disarankan »
+#161 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 27248ee41a | project=p-50642dab tuto=techno/Facile active=true step=song_phrases done=40 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#161 SON Son : rien ne joue.
+#161 > touche 417 854
+#161 DOIGT tuto_next_big « Bab berikutnya  »
+#162 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE da310b452d | project=p-50642dab tuto=techno/Facile active=true step=gap done=40 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#162 SON Son : rien ne joue.
+#162 > touche 270 675
+#162 DOIGT tuto_need «   Pergi ke bagian “Build-up” »
+#163 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 0bd03be7c5 | project=p-50642dab tuto=techno/Facile active=true step=gap done=40 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#163 SON Son : rien ne joue.
+#163 LAYOUT CUT « Giliranmu: di akhir Build-up, hapus 4 pukulan pad “Tepuk tangan” di ketukan terakhir. » ellipsized (« … »)
+#163 > touche 298 584
+#163 DOIGT step_60 « Step 13 »
+#164 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE e3ec5e84d9 | project=p-50642dab tuto=techno/Facile active=true step=gap done=40 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#164 SON Son : rien ne joue.
+#164 > touche 356 584
+#164 DOIGT step_61 « Step 14 »
+#165 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE f7f44168f5 | project=p-50642dab tuto=techno/Facile active=true step=gap done=40 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#165 SON Son : rien ne joue.
+#165 > touche 414 584
+#165 DOIGT step_62 « Step 15 »
+#166 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE dec4846db5 | project=p-50642dab tuto=techno/Facile active=true step=gap done=40 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#166 SON Son : rien ne joue.
+#166 > touche 472 584
+#166 DOIGT step_63 « Step 16 »
+#167 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 2f14a011dc | project=p-50642dab tuto=techno/Facile active=true step=gap done=41 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#167 SON Son : rien ne joue.
+#167 > touche 270 857
+#167 DOIGT tuto_next_folded « Berhasil »
+#168 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE f61f786d87 | project=p-50642dab tuto=techno/Facile active=true step=crash done=41 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#168 SON Son : rien ne joue.
+#168 > touche 270 675
+#168 DOIGT tuto_need «   Pergi ke bagian “Drop” »
+#169 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 341507ce41 | project=p-50642dab tuto=techno/Facile active=true step=crash done=41 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#169 SON Son : rien ne joue.
+#169 LAYOUT CUT « Giliranmu: di bagian “Drop”, sentuh kotak paling pertama di pad simbal. » ellipsized (« … »)
+#169 LAYOUT CONTRAST « Simbal · Masih 1 kotak bergaris putus di sini » 1.97:1 (needs 3.0:1, 14 sp)
+#169 LAYOUT CONTRAST « 1 » 3.22:1 (needs 4.5:1, 12 sp)
+#169 > touche 67 314
+#169 DOIGT step_0 « Step 1 »
+#170 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 03a01608c5 | project=p-50642dab tuto=techno/Facile active=true step=crash done=42 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#170 SON Son : rien ne joue.
+#170 > touche 397 857
+#170 DOIGT tuto_chapter_next_folded « Bab berikutnya »
+#171 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 3edf4ec633 | project=p-50642dab tuto=techno/Facile active=true step=reverb_hear done=42 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#171 SON Son : rien ne joue.
+#171 > touche 410 868
+#171 DOIGT tuto_next « Berikutnya  »
+#172 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE ae47f8a674 | project=p-50642dab tuto=techno/Facile active=true step=filter_hear done=43 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#172 SON Son : rien ne joue.
+#172 > touche 410 868
+#172 DOIGT tuto_next « Berikutnya  »
+#173 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE ac4197e9a0 | project=p-50642dab tuto=techno/Facile active=true step=filter_hear done=44 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#173 SON Son : rien ne joue.
+#173 > touche 396 868
+#173 DOIGT tuto_next_big « Bab berikutnya  »
+#174 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 5ec84386c5 | project=p-50642dab tuto=techno/Facile active=true step=levels done=44 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#174 SON Son : rien ne joue.
+#174 > touche 381 1060
+#174 DOIGT tab_simple_Mix « Mix »
+#175 ROUTE tab_simple_Mix | MODE simple | EMPREINTE 466877f7b7 | project=p-50642dab tuto=techno/Facile active=true step=levels done=44 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#175 SON Son : rien ne joue.
+#175 LAYOUT CUT « Giliranmu: di tab “Mix”, turunkan sedikit slider trek “Akor” dan “Melodi”. » ellipsized (« … »)
+#175 > glisse 270 550 270 250
+#175 DOIGT rien (texte « Giliranmu: naikkan yang harus terdengar, »)
+#176 ROUTE tab_simple_Mix | MODE simple | EMPREINTE 5610db96a3 | project=p-50642dab tuto=techno/Facile active=true step=levels done=44 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#176 SON Son : rien ne joue.
+#176 > glisse 339 440 339 490
+#176 DOIGT mix_fader_5 « Volume Akor »
+#177 ROUTE tab_simple_Mix | MODE simple | EMPREINTE 065a5be841 | project=p-50642dab tuto=techno/Facile active=true step=levels done=44 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#177 SON Son : rien ne joue.
+#177 > glisse 444 440 444 490
+#177 DOIGT mix_fader_6 « Volume Melodi »
+#178 ROUTE tab_simple_Mix | MODE simple | EMPREINTE 38dcdf96bd | project=p-50642dab tuto=techno/Facile active=true step=levels done=45 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#178 SON Son : rien ne joue.
+#178 LAYOUT CONTRAST « −5 » 3.54:1 (needs 4.5:1, 12 sp)
+#178 > touche 397 857
+#178 DOIGT tuto_chapter_next_folded « Bab berikutnya »
+#179 ROUTE tab_simple_Mix | MODE simple | EMPREINTE 31a3e39d2e | project=p-50642dab tuto=techno/Facile active=true step=share done=45 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#179 SON Son : rien ne joue.
+#179 LAYOUT CUT « Giliranmu: sentuh “Bagikan”: aplikasi membuat file suara dari lagumu, untuk dikirim. “M4A” membuat file ringan untuk teman-temanmu, “WAV” menjaga kualitas studio. Lalu “Level” memberi tahu apakah lagumu terdengar keras atau pelan (“−14”: sekeras musik di layanan streaming), dan “Tidak ada distorsi” artinya suaranya tidak kresek-kresek, “tidak ada solo yang tertinggal” artinya tidak ada trek yang main sendirian. » ellipsized (« … »)
+#179 > touche 491 1050
+#179 DOIGT tab_simple_Envoyer « Bagikan »
+#180 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE ac7dc181ef | project=p-50642dab tuto=techno/Facile active=true step=share done=45 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#180 SON Son : rien ne joue.
+#180 > touche 270 514
+#180 DOIGT share_go «   Bagikan »
+#181 ROUTE dialogue:share_progress | MODE simple | EMPREINTE 1021eeb656 | project=p-50642dab tuto=techno/Facile active=true step=share done=45 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#181 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#181 > attends 30
+#181 PARTAGE Laguku-lagu-20261129-141405.m4a
+#182 ROUTE dialogue:« Bagikan laguku · Laguku-lagu-2 » | MODE simple | EMPREINTE 65ff23a547 | project=p-50642dab tuto=techno/Facile active=true step=share done=46 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#182 SON Son : rien ne joue.
+#182 > touche 270 495
+#182 DOIGT vue « WhatsApp »
+#183 ROUTE dialogue:share_bilan | MODE simple | EMPREINTE 125fe6f9a6 | project=p-50642dab tuto=techno/Facile active=true step=share done=46 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#183 SON Son : rien ne joue.
+#183 LAYOUT CUT « Laguku-lagu-20261129-141405.m4a, salinannya juga ada di Music › BenStudio. » a word split over two lines
+#183 > touche 460 805
+#183 DOIGT share_bilan_ok « OK »
+#184 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE 017e08ca93 | project=p-50642dab tuto=techno/Facile active=true step=share done=46 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#184 SON Son : rien ne joue.
+#184 > touche 270 857
+#184 DOIGT tuto_end_folded « Tutorial selesai: hebat! »
+#185 ROUTE tuto_panel/tab_simple_Envoyer | MODE simple | EMPREINTE f6b98de5d4 | project=p-50642dab tuto=techno/Facile active=true step=share done=46 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#185 SON Son : rien ne joue.
+#185 > touche 270 706
+#185 DOIGT tuto_end_play «  Dengarkan laguku »
+#186 ROUTE tuto_panel/tab_simple_Envoyer | MODE simple | EMPREINTE 337b075964 | project=p-50642dab tuto=techno/Facile active=true step=share done=46 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=true
+#186 SON Son : le morceau joue (partie « B »).
+#186 > attends 5
+#187 ROUTE tuto_panel/tab_simple_Envoyer | MODE simple | EMPREINTE dde85cf9a0 | project=p-50642dab tuto=techno/Facile active=true step=share done=46 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=true
+#187 SON Son : le morceau joue (partie « B »).
+#187 > fin
+#187 BENCH-VERDICT ok where=seat.fin
+#187 FIN : fin

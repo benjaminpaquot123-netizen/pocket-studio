@@ -1,0 +1,86 @@
+Écran 203 (900x1509)
+icône (dossier ouvert) ✓ « Mein Projekt 1 » @ 116,42
+bouton « Pro » @ 262,42
+bouton « F · Build-up » ▾ @ 409,42
+icône ↶ @ 553,42
+icône ↷ [désactivé] @ 625,42
+bouton ● @ 697,42
+bouton ▶ « dieser Teil » @ 776,42
+icône (trois points reliés) @ 855,42
+bouton « 132  BPM » @ 83,123
+icône « Intro Takt 1/128 » ▾ @ 264,123
+bouton (flèches en boucle) « Loop » [état « aus »] @ 743,123
+bouton « ? » @ 855,123
+onglet « Drums 16 Pads » [sélectionné] @ 87,204
+onglet « Vocals Mikrofon » @ 253,204
+onglet « Remix Trennen » @ 423,204
+bouton « Akkorde Pluck » @ 589,204
+bouton « Bass Runder » @ 744,204
+bouton « Melodie Gefilterter Lead » [coupé] @ 850,204
+image → @ 889,205
+texte « Teil: F · Build-up » @ 132,273
+texte « Takt » [coupé] @ 70,310
+bouton « ? » [coupé] @ 120,311
+texte « ◀ » [coupé] @ 188,315
+bouton « 1 » [coupé] @ 269,312
+bouton « 2 » [coupé] @ 350,312
+bouton « 3 » [coupé] @ 431,312
+bouton « 4 » [coupé, sélectionné] @ 512,312
+texte « ▶ » [désactivé, coupé] @ 593,315
+bouton « Folgen » [coupé] @ 709,312
+texte « Takt 4/4 » @ 109,372
+texte « Hi-Hat · 1 Schlag zu viel hier (durchgestrichen) » @ 380,410
+bouton « 1 » [état « Schlag, Stärke 100 % »] @ 90,486
+bouton [état « Schlag, Stärke 100 % »] @ 192,486
+bouton [état « leer »] @ 294,486
+bouton [état « Schlag, Stärke 100 % »] @ 397,486
+bouton « 2 » [état « Schlag, Stärke 100 % »] @ 500,486
+bouton [état « Schlag, Stärke 100 % »] @ 603,486
+bouton [état « leer »] @ 706,486
+bouton [état « Schlag, Stärke 100 % »] @ 809,486
+bouton « 3 » [état « Schlag, Stärke 100 % »] @ 90,567
+bouton [état « Schlag, Stärke 100 % »] @ 192,567
+bouton [état « leer »] @ 294,567
+bouton [état « Schlag, Stärke 100 % »] @ 397,567
+bouton « 4 » [état « leer »] @ 500,567
+bouton [état « leer »] @ 603,567
+bouton [état « leer »] @ 706,567
+bouton [état « Schlag, Stärke 100 %, durchgestrichen: wegnehmen »] @ 809,567
+bouton « Schläge » [sélectionné] @ 122,653
+bouton « Rolls » @ 265,653
+bouton « Panorama » @ 421,653
+bouton « Tonhöhe » @ 604,653
+bouton « Velocity » @ 774,653
+texte « Füllen » @ 79,737
+texte « alles » @ 163,737
+texte « 1/2 » @ 246,737
+texte « 1/4 » @ 321,737
+texte « Versatz » @ 414,737
+texte « ⇠ » @ 499,737
+texte « ⇢ » @ 574,737
+texte « Löschen » @ 684,737
+texte « Leeren · Takt 4 » @ 157,809
+texte « Tippe auf ein Kästchen, um einen Schlag hinzuzufügen, wisch mit dem Finger, um mehrere zu malen. Lang auf einen Schlag drücken: Stärke und Rolls (×2 bis ×8). » @ 450,911
+bouton « 1 Takt » @ 196,1011
+bouton « 2 » @ 305,1011
+bouton « 3 » @ 386,1011
+bouton « 4 » [sélectionné] @ 467,1011
+texte « Länge » @ 83,1013
+texte « Die Übergänge: von einem Teil zum nächsten Kapitel 12/16 · Schritt 2/3 · Pro » @ 366,1083
+icône (liste) « Kapitel » @ 759,1084
+icône ⌃ @ 843,1084
+icône « Du bist dran: Lösch im Teil „Build-up“, letzter Takt, die 3 Schläge des Pads „Hi-Hat“ auf dem letzten Schlag (tippe auf die 3 roten Kreuze): ein Schlag Stille direkt vor Drop 2. Das ist ein Übergang (die kleine Stelle, die den nächsten Teil ankündigt). Lesen » ⌃ @ 450,1196
+icône ↶ « Rückgängig » @ 127,1292
+icône ↷ « Wiederholen » [désactivé] @ 317,1292
+bouton ▶ « der Song » @ 494,1292
+texte « 132 Tempo » @ 650,1292
+icône (trois points reliés) « Teilen » @ 796,1292
+onglet (ligne brisée et points) « Struktur » @ 85,1389
+onglet (touches de piano) « Sounds » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋯ « Mehr » @ 815,1389
+texte « ●  REC » @ 652,1479
+texte « ✎  Notieren » @ 758,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback-Modus » @ 308,1479

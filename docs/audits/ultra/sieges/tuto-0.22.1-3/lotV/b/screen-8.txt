@@ -1,0 +1,32 @@
+Écran 8 (588x1278)
+icône (dossier ouvert) ✓ @ 123,42
+bouton « Basit » @ 291,42
+bouton ● @ 381,42
+bouton ▶ « bu bölüm » @ 462,42
+icône ⋮ @ 543,42
+bouton « 120 Tempo » @ 83,144
+bouton « ? » @ 543,144
+icône « Bölüm: A » ▾ @ 121,216
+image (rond coché) @ 36,256
+texte « Bitmiş bir techno parçasından bir kesit dinle: Giriş, basın gelişi, sonra Drop. Her vuruşta hiç durmayan bir kick: kuracağın şey bu. » @ 313,430
+bouton « Techno kitini indir (4 MB) » @ 242,676
+texte « Sonra » @ 509,676
+texte « ▸ Neden? » @ 294,755
+icône « Küçült » ⌃ @ 294,818
+bouton ▶ «  Örneği dinle » @ 216,918
+bouton → « Sonraki adım  » @ 453,918
+icône ← [désactivé] @ 57,918
+bouton ▶ « şarkı » @ 294,1047
+texte « 120 Tempo » @ 409,1046
+icône ↶ « Geri al » [désactivé] @ 69,1046
+image ↷ @ 188,1026
+icône ⋮ « Diğer » @ 527,1046
+onglet (lignes et note) « Şarkım » @ 54,1158
+onglet (quatre carrés) « Ritim » [sélectionné] @ 174,1158
+onglet (touches de piano) « Klavye » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Paylaş » @ 534,1158
+texte « ●  REC » @ 310,1248
+texte « ✎  Not al » @ 435,1248
+texte « ⋯ » @ 540,1248
+texte « Geri bildirim modu » @ 133,1248

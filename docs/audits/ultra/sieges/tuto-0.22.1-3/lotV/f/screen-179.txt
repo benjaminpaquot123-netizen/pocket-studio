@@ -1,0 +1,58 @@
+Écran 179 (616x1371)
+icône (dossier ouvert) ✓ « 내 프로젝트 1 저장됨 » @ 164,42
+texte « 프로 » @ 355,42
+bouton ● @ 427,42
+bouton ▶ « 이 파트 » @ 499,42
+icône (trois points reliés) @ 571,42
+bouton « 122  BPM » @ 73,114
+bouton « ? » @ 571,114
+onglet « 타임라인 » [désactivé] @ 84,186
+onglet « 파트 » [sélectionné] @ 185,186
+titre « 곡 » [état « 펼쳐짐 »] @ 96,279
+bouton « ? » @ 128,279
+texte « 타임라인은 파트를 순서대로 놓아요. 각각 마디 단위 길이가 있어요. 순서대로 추가하세요. » @ 308,340
+texte « 추가: » @ 64,395
+texte « 파트 이해하기 10/17장 · 1/5단계 · 프로 » @ 236,470
+icône (liste) « 챕터 » @ 487,470
+icône ⌄ @ 559,470
+texte « 인트로를 들어 보세요: 베이스와 피아노 없이 드럼 혼자. 맵의 브레이크는 곡의 쉬어 가는 부분이에요. » @ 308,569
+texte « 에너지 » @ 48,628
+texte « 인트로 » @ 67,723
+texte « 16 » @ 67,749
+texte « 빌드업 » @ 150,723
+texte « 8 » @ 150,749
+texte « 드롭 » @ 233,723
+texte « 16 » @ 233,749
+texte « 브레이크 » @ 329,723
+texte « 16 » @ 329,749
+texte « 빌드업 » @ 412,723
+texte « 8 » @ 412,749
+texte « 드롭 2 » @ 496,723
+texte « 16 » @ 495,749
+texte « 끝 » @ 68,792
+texte « 16 » @ 67,818
+texte «  인트로 » @ 65,854
+texte «  빌드업 » @ 153,854
+texte «  드롭 » @ 232,854
+texte «  브레이크 » @ 321,854
+texte «  드롭 2 » @ 418,854
+texte «  끝 » @ 490,854
+texte « 각 숫자: 파트의 길이(마디). » @ 127,885
+texte « ▸ 왜요? » @ 308,923
+bouton ▶ «  예시 듣기 » @ 308,987
+icône ← «  이전 » @ 75,1071
+icône « 다음  » → @ 541,1071
+icône ↶ « 실행 취소 » @ 77,1155
+icône ↷ « 다시 실행 » [désactivé] @ 189,1155
+bouton ▶ « 곡 » @ 302,1155
+texte « 122 템포 » @ 421,1155
+icône (trois points reliés) « 공유 » @ 539,1155
+onglet (ligne brisée et points) « 구성 » [sélectionné] @ 56,1251
+onglet (touches de piano) « 사운드 » @ 181,1251
+onglet (curseurs) « 믹스 » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « 더보기 » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  메모 » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « 피드백 모드 » @ 176,1341

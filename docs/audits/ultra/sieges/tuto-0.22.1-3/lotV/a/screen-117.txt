@@ -1,0 +1,62 @@
+Écran 117 (616x1371)
+icône (dossier ouvert) ✓ « Mój projekt 1 Zapisano » @ 149,42
+bouton « Prosty » @ 340,42
+bouton ● @ 427,42
+bouton ▶ « ta część » @ 499,42
+icône ⋮ @ 571,42
+bouton « 132  Tempo » @ 83,114
+bouton « ? » @ 571,114
+bouton › « Melodia Zmień dźwięk » [coupé] @ 192,157
+bouton ▶ « Słuchaj
+solo » [coupé] @ 422,154
+icône (curseurs) [coupé] @ 538,151
+titre « UTWÓR » [état « Rozwinięte »] @ 125,257
+bouton « ? » @ 187,257
+texte « Oś czasu układa twoje części po kolei, każdą z jej długością w taktach. Dodaj je po kolei. » @ 308,318
+texte « Dodaj: » @ 74,372
+bouton « + A · Groove » [coupé] @ 141,420
+icône (liste) « Rozdziały » @ 472,483
+texte « Zrozumieć części Rozdział 9/15 · Krok 2/7 · Łatwy » @ 221,483
+icône ⌄ @ 559,483
+texte « Posłuchaj Intro: sama perkusja, bez clapa i basu. » @ 296,564
+texte « Energia » @ 58,603
+texte « Intro » @ 56,696
+texte « 16 » @ 56,720
+texte « Intro 2 » @ 132,696
+texte « 16 » @ 132,720
+texte « Drop » @ 242,696
+texte « 32 » @ 243,720
+texte « Break » @ 349,696
+texte « 12 » @ 349,720
+texte « Build-up » @ 434,696
+texte « 4 » @ 434,720
+texte « Drop 2 » @ 91,765
+texte « 32 » @ 91,789
+texte « Koniec » @ 203,765
+texte « 16 » @ 203,789
+texte «  Intro » @ 61,826
+texte «  Intro 2 » @ 149,826
+texte «  Drop » @ 237,826
+texte «  Break » @ 322,826
+texte «  Build-up » @ 425,826
+texte «  Drop 2 » @ 532,826
+texte «  Koniec » @ 71,856
+texte « Każda liczba: długość części w taktach. » @ 204,886
+texte « ▸ Dlaczego? » @ 308,924
+bouton ■ «  Stop odsłuchu » @ 308,987
+icône ← «  Wstecz » @ 93,1071
+icône « Dalej  » → @ 534,1071
+icône ↶ « Cofnij » @ 77,1155
+image ↷ @ 189,1145
+bouton ▶ « utwór » @ 302,1155
+texte « 132 Tempo » @ 421,1155
+icône ⋮ « Więcej » @ 539,1155
+onglet (lignes et note) « Mój utwór » [sélectionné] @ 56,1251
+onglet (quatre carrés) « Rytm » @ 181,1251
+onglet (touches de piano) « Klawiatura » @ 307,1251
+onglet (curseurs) « Miks » @ 433,1251
+onglet (trois points reliés) « Udostępnij » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Zanotuj » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Tryb uwag » @ 176,1341

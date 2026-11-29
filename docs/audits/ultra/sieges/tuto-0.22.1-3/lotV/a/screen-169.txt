@@ -1,0 +1,61 @@
+Écran 169 (616x1371)
+icône (dossier ouvert) ✓ « Mój projekt 1 Zapisano » @ 149,42
+bouton « Prosty » @ 340,42
+bouton ● @ 427,42
+bouton ▶ « ta część » @ 499,42
+icône ⋮ @ 571,42
+bouton « 132  Tempo » @ 83,114
+icône « Intro takt 1/128 » ▾ @ 244,114
+bouton « ? » @ 571,114
+icône « Część: D · Drop » ▾ @ 114,180
+bouton « Wszystkie pady » [coupé] @ 148,217
+texte « Talerz » @ 90,279
+bouton « 1 » [état « uderzenie, siła 100 % »] @ 73,366
+bouton [état « pusty »] @ 141,366
+bouton [état « pusty »] @ 208,365
+bouton [état « pusty »] @ 275,365
+bouton « 2 » [état « pusty »] @ 342,365
+bouton [état « pusty »] @ 409,365
+bouton [état « pusty »] @ 476,365
+bouton [état « pusty »] @ 543,365
+bouton « 3 » [état « pusty »] @ 73,450
+bouton [état « pusty »] @ 141,450
+bouton [état « pusty »] @ 208,449
+bouton [état « pusty »] @ 275,449
+bouton « 4 » [état « pusty »] @ 342,449
+bouton [état « pusty »] @ 409,449
+bouton [état « pusty »] @ 476,449
+bouton [état « pusty »] @ 543,449
+texte « wszystko » @ 189,537
+texte « 1/2 » @ 290,537
+texte « 1/4 » @ 365,537
+texte « Wypełnij » @ 83,537
+texte « ⇠ » @ 209,609
+texte « ⇢ » @ 284,609
+texte « Wyczyść » @ 382,609
+texte « Przesunięcie » @ 110,609
+texte « Dotknij komórki, żeby dodać uderzenie, przesuń palec, żeby namalować kilka. Przytrzymaj uderzenie: siła i rolki (×2 do ×8). » [coupé] @ 308,669
+texte « Efekty Rozdział 13/15 · Krok 1/2 · Łatwy » @ 221,729
+icône (liste) « Rozdziały » @ 472,729
+icône ⌄ @ 559,729
+image (rond coché) @ 36,807
+texte « Posłuchaj pogłosu: clap i stab, najpierw bez, potem z. Dźwięk zajmuje miejsce, jak w hangarze. » @ 327,846
+texte « • Stab: bardzo krótki akord, jak uderzenie. » @ 212,922
+texte « ▸ Dlaczego? » @ 308,960
+icône ← @ 57,1068
+bouton ▶ «  Posłuchaj przykładu » @ 223,1068
+bouton « Następny krok  » → @ 460,1068
+icône ↶ « Cofnij » @ 77,1155
+image ↷ @ 189,1145
+bouton ▶ « utwór » @ 302,1155
+texte « 132 Tempo » @ 421,1155
+icône ⋮ « Więcej » @ 539,1155
+onglet (lignes et note) « Mój utwór » @ 56,1251
+onglet (quatre carrés) « Rytm » [sélectionné] @ 181,1251
+onglet (touches de piano) « Klawiatura » @ 307,1251
+onglet (curseurs) « Miks » @ 433,1251
+onglet (trois points reliés) « Udostępnij » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Zanotuj » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Tryb uwag » @ 176,1341

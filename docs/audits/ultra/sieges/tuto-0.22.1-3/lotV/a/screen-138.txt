@@ -1,0 +1,43 @@
+Écran 138 (616x1371)
+icône (dossier ouvert) ✓ « Mój projekt 1 Zapisano » @ 149,42
+bouton « Prosty » @ 340,42
+bouton ● @ 427,42
+bouton ▶ « ta część » @ 499,42
+icône ⋮ @ 571,42
+bouton « 132  Tempo » @ 83,114
+bouton « ? » @ 571,114
+titre « UTWÓR » [état « Rozwinięte »] @ 125,165
+bouton « ? » @ 187,165
+texte « Oś czasu układa twoje części po kolei, każdą z jej długością w taktach. Dodaj je po kolei. » @ 308,225
+texte « Dodaj: » @ 74,279
+bouton « + A · Groove » @ 141,342
+bouton « + B · Intro » @ 336,342
+bouton « + C · Intro 2 » @ 137,423
+bouton « + D · Drop » @ 329,423
+bouton « + Nowa część (kopia D · Drop) » @ 233,504
+bouton « + Nowa pusta część » @ 182,585
+bouton (barres de son) «   Co gra w utworze » @ 308,669
+texte « Zbuduj swoje części Rozdział 10/15 · Krok 3/7 · Łatwy » @ 221,795
+icône (liste) « Rozdziały » @ 472,795
+icône ⌄ @ 559,795
+image (coupe) @ 57,939
+texte « Brawo, udało się! » @ 179,885
+texte « Utworzono część „Drop”: gra w niej cały Groove. W środku: Bęben basowy studyjny, Niskie dudnienie, Klaśnięcie, Otwarty hi-hat, Obręcz bębna, Bas, Akordy, Melodia. » @ 333,954
+icône ← @ 57,1068
+bouton ▶ «  Posłuchaj swojego wyniku » @ 181,1068
+bouton ▶ «  Posłuchaj przykładu » @ 349,1068
+bouton → « Następny krok  » @ 516,1068
+icône ↶ « Cofnij » @ 77,1155
+image ↷ @ 189,1145
+bouton ▶ « utwór » @ 302,1155
+texte « 132 Tempo » @ 421,1155
+icône ⋮ « Więcej » @ 539,1155
+onglet (lignes et note) « Mój utwór » [sélectionné] @ 56,1251
+onglet (quatre carrés) « Rytm » @ 181,1251
+onglet (touches de piano) « Klawiatura » @ 307,1251
+onglet (curseurs) « Miks » @ 433,1251
+onglet (trois points reliés) « Udostępnij » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Zanotuj » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Tryb uwag » @ 176,1341

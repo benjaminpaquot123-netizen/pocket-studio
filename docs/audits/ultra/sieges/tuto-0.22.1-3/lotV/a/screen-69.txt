@@ -1,0 +1,51 @@
+Écran 69 (616x1371)
+icône (dossier ouvert) ✓ « Mój projekt 1 Zapisano » @ 149,42
+bouton « Prosty » @ 340,42
+bouton ● @ 427,42
+bouton ▶ « ta część » @ 499,42
+icône ⋮ @ 571,42
+bouton « 132  Tempo » @ 83,114
+bouton « ? » @ 571,114
+bouton « Bas Plaits » ⋮ @ 80,186
+icône ♪ « Dźwięk » @ 226,186
+bouton + «  Ścieżka » @ 397,186
+icône « Część: A » ▾ @ 80,264
+texte « Do rytmu 50% » @ 412,351
+texte « 100% » [coupé] @ 541,351
+bouton « Akordy » @ 103,351
+bouton « Bas-duch » @ 242,351
+bouton « Bas · takt 1/8 Jeszcze 4 kropkowane nuty do dotknięcia » @ 308,432
+texte « takt » @ 69,489
+bouton « 1 » @ 335,501
+dessin @ 69,549
+dessin @ 69,579
+dessin @ 69,609
+dessin @ 69,639
+dessin @ 69,669
+dessin @ 69,699
+dessin @ 69,729
+dessin @ 69,759
+dessin @ 69,789
+dessin @ 69,819
+dessin @ 69,849
+texte « C2 » @ 69,879
+dessin @ 69,909
+dessin [coupé] @ 335,729
+texte « Bas Rozdział 5/15 · Krok 2/4 · Łatwy » @ 221,972
+icône (liste) « Rozdziały » @ 472,972
+icône ⌃ @ 559,972
+icône « Twoja kolej: dotknij kropkowanych nut w takcie 1: dwie małe nuty po każdym kicku. Czytaj » ⌃ @ 308,1071
+icône ↶ « Cofnij » @ 77,1155
+image ↷ @ 189,1145
+bouton ▶ « utwór » @ 302,1155
+texte « 132 Tempo » @ 421,1155
+icône ⋮ « Więcej » @ 539,1155
+onglet (lignes et note) « Mój utwór » @ 56,1251
+onglet (quatre carrés) « Rytm » @ 181,1251
+onglet (touches de piano) « Klawiatura » [sélectionné] @ 307,1251
+onglet (curseurs) « Miks » @ 433,1251
+onglet (trois points reliés) « Udostępnij » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Zanotuj » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Tryb uwag » @ 176,1341

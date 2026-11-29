@@ -1,0 +1,44 @@
+Écran 22 (588x1278)
+bouton (dossier ouvert) ✓ « マイプロジェクト 1 » @ 107,42
+bouton « プロ » @ 242,42
+bouton « A » ▾ @ 318,42
+bouton ● @ 393,42
+bouton ▶ « このパート » @ 468,42
+icône (trois points reliés) @ 543,42
+bouton « 132  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « ドラム 16パッド » [sélectionné] @ 79,183
+onglet « ボーカル マイク » @ 225,183
+onglet « リミックス 分離 » @ 384,183
+bouton «  トラック » + [coupé] @ 520,183
+image → @ 577,184
+texte « パート：A » @ 69,243
+bouton « エフェクト » [coupé] @ 116,278
+texte « スウィング » @ 102,332
+bouton « ? » @ 183,331
+texte « 7% » @ 528,331
+texte « − » @ 85,401
+texte « + » @ 502,401
+curseur [état « 7% », à 7 %, poignée @ 157,401] @ 294,401
+texte « キックとうなり チャプター 2/16 · ステップ 1/4 · プロ » @ 207,527
+icône (liste) « チャプター » @ 444,527
+icône ⌄ @ 531,527
+texte « 準備OK：「曲を作って」のテクノの音（F にチューニングしたキック、ランブル）、音量とエフェクト（「FX」バッジ）。テクノのキットのカードはこのスタイル本来のドラムの音をダウンロードする。「あとで」なら今の音のまま。これから作るトラックにも、おすすめの音が入っているよ。 » @ 294,698
+texte « ▸ なぜ？ » @ 294,830
+bouton ✓ «   わかった » @ 294,894
+icône ← «  前へ » @ 77,978
+icône « 次へ  » → @ 511,978
+icône ↶ « 元に戻す » @ 72,1062
+icône ↷ « やり直す » [désactivé] @ 180,1062
+bouton ▶ « 曲 » @ 288,1062
+texte « 132 テンポ » @ 402,1062
+icône (trois points reliés) « シェア » @ 516,1062
+onglet (ligne brisée et points) « 構成 » @ 54,1158
+onglet (touches de piano) « サウンド » [sélectionné] @ 174,1158
+onglet (curseurs) « ミックス » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋯ « その他 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

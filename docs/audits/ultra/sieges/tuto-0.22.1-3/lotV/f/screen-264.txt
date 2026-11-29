@@ -1,0 +1,69 @@
+Écran 264 (616x1371)
+icône (dossier ouvert) ✓ « 내 프로젝트 1 저장됨 » @ 164,42
+texte « 프로 » @ 355,42
+bouton ● @ 427,42
+bouton ▶ « 이 파트 » @ 499,42
+icône (trois points reliés) @ 571,42
+bouton « 122  BPM » @ 73,114
+icône « 드롭 2 마디 65/96 » ▾ @ 222,114
+bouton (flèches en boucle) « 루프 » [état « 꺼짐 »] @ 474,114
+bouton « ? » @ 571,114
+texte « 볼륨 » @ 55,164
+bouton « ? » @ 95,165
+icône (étincelles) «  패드 이펙트 » @ 502,165
+texte « 베이스 » [coupé] @ 60,252
+bouton (haut-parleur et ondes) [coupé, allumé, état « 켜짐 »] @ 33,327
+bouton (casque) [état « 꺼짐 »] @ 79,327
+curseur [état « +0.0 dB », à 80 %, poignée @ 56,408] @ 56,472
+texte « +0.0 » @ 52,598
+image (étincelles) @ 46,630
+texte « 1 » @ 64,630
+texte « 서브 » @ 172,252
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 145,327
+bouton (casque) [état « 꺼짐 »] @ 199,327
+curseur [état « +0.0 dB », à 80 %, poignée @ 172,408] @ 172,472
+texte « +0.0 » @ 172,598
+image (étincelles) @ 166,630
+texte « 1 » @ 184,630
+texte « 코드 » @ 292,252
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 265,327
+bouton (casque) [état « 꺼짐 »] @ 319,327
+curseur [état « -3.6 dB », à 64 %, poignée @ 292,440] @ 292,472
+texte « -3.6 » @ 292,598
+image (étincelles) @ 268,630
+texte « 1 » @ 286,630
+image (courbe) @ 304,630
+texte « 1 » @ 322,630
+texte « 멜로디 » @ 412,252
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 385,327
+bouton (casque) [état « 꺼짐 »] @ 439,327
+curseur [état « +0.0 dB », à 80 %, poignée @ 412,408] @ 412,472
+texte « +0.0 » @ 412,598
+texte « 리믹스 » @ 532,252
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 505,327
+bouton (casque) [état « 꺼짐 »] @ 559,327
+curseur [état « +0.0 dB », à 80 %, poignée @ 532,408] @ 532,472
+texte « +0.0 » @ 532,598
+image (courbe) @ 60,734
+texte « 곡선과 이펙트 » @ 162,720
+texte « 설정 1개가 저절로 움직여요. » @ 202,752
+bouton « 곡선 보기 » @ 172,814
+bouton « 재생 중인 것 » @ 444,814
+icône (liste) « 챕터 » @ 487,971
+texte « 믹스 15/17장 · 1/2단계 · 프로 » @ 236,971
+icône ⌃ @ 559,971
+icône « 직접 해 보세요: 믹스에서 코드의 페이더와 멜로디의 페이더를 조금 내리세요. 읽기 » ⌃ @ 308,1070
+icône ↶ « 실행 취소 » @ 77,1155
+icône ↷ « 다시 실행 » [désactivé] @ 189,1155
+bouton ▶ « 곡 » @ 302,1155
+texte « 122 템포 » @ 421,1155
+icône (trois points reliés) « 공유 » @ 539,1155
+onglet (ligne brisée et points) « 구성 » @ 56,1251
+onglet (touches de piano) « 사운드 » @ 181,1251
+onglet (curseurs) « 믹스 » [sélectionné] @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « 더보기 » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  메모 » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « 피드백 모드 » @ 176,1341

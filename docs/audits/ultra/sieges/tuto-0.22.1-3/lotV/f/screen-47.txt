@@ -1,0 +1,66 @@
+Écran 47 (616x1371)
+icône (dossier ouvert) ✓ « 내 프로젝트 1 저장됨 » @ 125,42
+texte « 프로 » @ 277,42
+bouton « A » ▾ @ 352,42
+bouton ● @ 427,42
+bouton ▶ « 이 파트 » @ 499,42
+icône (trois points reliés) @ 571,42
+bouton « 122  BPM » @ 73,114
+bouton « ? » @ 571,114
+onglet « 드럼 16패드 » [sélectionné] @ 68,183
+onglet « 보컬 마이크 » @ 188,183
+onglet « 리믹스 분리 » @ 308,183
+bouton + «  트랙 » @ 446,183
+texte « 파트: A » @ 51,243
+bouton « 따라가기 » @ 105,304
+texte « 2/2마디 » @ 91,372
+texte « 오픈 하이햇 · 여기 점선 칸이 4개 남았어요 » @ 239,401
+bouton « 1 » [état « 비어 있음 »] @ 73,475
+bouton [état « 비어 있음 »] @ 141,475
+bouton [état « 비어 있음, 점선: 눌러요 »] @ 208,474
+bouton [état « 비어 있음 »] @ 275,474
+bouton « 2 » [état « 비어 있음 »] @ 342,474
+bouton [état « 비어 있음 »] @ 409,474
+bouton [état « 비어 있음, 점선: 눌러요 »] @ 476,474
+bouton [état « 비어 있음 »] @ 543,474
+bouton « 3 » [état « 비어 있음 »] @ 73,559
+bouton [état « 비어 있음 »] @ 141,559
+bouton [état « 비어 있음, 점선: 눌러요 »] @ 208,558
+bouton [état « 비어 있음 »] @ 275,558
+bouton « 4 » [état « 비어 있음 »] @ 342,558
+bouton [état « 비어 있음 »] @ 409,558
+bouton [état « 비어 있음, 점선: 눌러요 »] @ 476,558
+bouton [état « 비어 있음 »] @ 543,558
+bouton « 히트 » [sélectionné] @ 86,646
+bouton « 롤 » @ 172,646
+bouton « 팬 » @ 250,646
+bouton « 피치 » @ 336,646
+bouton « 벨로시티 » @ 449,646
+texte « 전체 » @ 134,730
+texte « 1/2 » @ 209,730
+texte « 1/4 » @ 284,730
+texte « ⇠ » @ 424,730
+texte « ⇢ » @ 499,730
+texte « 채우기 » @ 68,730
+texte « 시프트 » @ 358,730
+texte « 지우기 » @ 83,802
+texte « 비우기 · 2마디 » [désactivé] @ 204,802
+texte « 칸을 탭하면 히트가 들어가고, 손가락을 밀면 여러 개를 그려요. 히트를 길게 누르면: 세기와 롤 (×2~×8). » @ 308,877
+icône (liste) « 챕터 » @ 487,971
+texte « 하이햇, 북 테두리, 스윙 4/17장 · 1/5단계 · 프로 » @ 236,971
+icône ⌃ @ 559,971
+icône « 직접 해 보세요: 오픈 하이햇을 업비트마다 놓으세요. 읽기 » ⌃ @ 308,1070
+icône ↶ « 실행 취소 » @ 77,1155
+icône ↷ « 다시 실행 » [désactivé] @ 189,1155
+bouton ▶ « 곡 » @ 302,1155
+texte « 122 템포 » @ 421,1155
+icône (trois points reliés) « 공유 » @ 539,1155
+onglet (ligne brisée et points) « 구성 » @ 56,1251
+onglet (touches de piano) « 사운드 » [sélectionné] @ 181,1251
+onglet (curseurs) « 믹스 » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « 더보기 » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  메모 » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « 피드백 모드 » @ 176,1341

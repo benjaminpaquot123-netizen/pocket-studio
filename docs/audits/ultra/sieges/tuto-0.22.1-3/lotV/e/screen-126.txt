@@ -1,0 +1,56 @@
+Écran 126 (900x1509)
+icône (dossier ouvert) ✓ « Mein Projekt 1 » @ 171,42
+bouton « Pro » @ 372,42
+bouton « A » ▾ @ 450,42
+icône ↶ @ 526,42
+bouton ● @ 598,42
+bouton ▶ « dieser Teil » @ 677,42
+bouton ▶ « der Song » @ 775,42
+icône (trois points reliés) @ 855,42
+bouton « 132  BPM » @ 83,123
+bouton « ? » @ 855,123
+onglet « Drums 16 Pads » @ 87,204
+onglet « Vocals Mikrofon » @ 253,204
+onglet « Remix Trennen » @ 423,204
+bouton « Akkorde Pluck » ⋮ @ 610,204
+icône ♪ « Sound » @ 792,205
+bouton « Bass Runder » [coupé] @ 877,204
+image → @ 889,205
+texte « Teil: A » @ 62,273
+bouton « Akkorde · Takt 4/8 Alle gestrichelten Noten sind gesetzt » [coupé] @ 450,315
+texte « Takt » @ 84,355
+bouton « 4 » @ 486,363
+bouton « 5 » [coupé] @ 853,363
+texte « A♭ » [coupé] @ 84,408
+texte « G » @ 84,441
+texte « G♭ » @ 84,483
+texte « F » @ 84,525
+texte « E » @ 84,567
+texte « E♭ » @ 84,609
+texte « D » @ 84,651
+texte « D♭ » @ 84,693
+texte « C4 » @ 84,735
+texte « H » @ 84,777
+texte « B » @ 84,819
+texte « A » @ 84,861
+texte « A♭ » @ 84,903
+texte « G » @ 84,945
+texte « G♭ » @ 84,987
+texte « F » @ 84,1029
+texte « E » @ 84,1071
+texte « E♭ » [coupé] @ 84,1099
+dessin [coupé] @ 492,751
+texte « Der Stab (Akkorde) Kapitel 6/16 · Erledigt · Pro » @ 366,1157
+icône (liste) « Kapitel » @ 759,1158
+icône ⌃ @ 843,1158
+icône (coupe) « Bravo, Kapitel geschafft! » @ 328,1270
+icône « Nächstes Kapitel » → @ 757,1270
+onglet (ligne brisée et points) « Struktur » @ 85,1389
+onglet (touches de piano) « Sounds » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋯ « Mehr » @ 815,1389
+texte « ●  REC » @ 652,1479
+texte « ✎  Notieren » @ 758,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback-Modus » @ 308,1479

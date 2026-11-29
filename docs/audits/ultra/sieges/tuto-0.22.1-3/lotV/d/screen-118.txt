@@ -1,0 +1,78 @@
+Écran 118 (588x1278)
+bouton (dossier ouvert) ✓ « マイプロジェクト 1 » @ 107,42
+bouton « プロ » @ 242,42
+bouton « A » ▾ @ 318,42
+bouton ● @ 393,42
+bouton ▶ « このパート » @ 468,42
+icône (trois points reliés) @ 543,42
+bouton « 132  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « ボーカル マイク » [coupé] @ 67,186
+onglet « リミックス 分離 » @ 202,186
+bouton « ベース Plaits » @ 345,186
+bouton « コード プラック » ⋮ @ 488,186
+image ← @ 10,187
+image → @ 577,187
+texte « パート：A » @ 69,249
+dessin [coupé] @ 69,282
+dessin @ 69,294
+dessin @ 69,307
+dessin @ 69,320
+dessin @ 69,333
+dessin @ 69,346
+dessin @ 69,359
+dessin @ 69,372
+dessin @ 69,385
+dessin @ 69,398
+dessin @ 69,411
+dessin @ 69,424
+dessin @ 69,437
+dessin @ 69,450
+dessin @ 69,463
+dessin @ 69,476
+dessin @ 69,489
+dessin @ 69,502
+dessin @ 69,515
+dessin @ 69,528
+dessin @ 69,541
+dessin @ 69,554
+dessin @ 69,567
+dessin @ 69,580
+dessin @ 69,593
+dessin @ 69,606
+dessin @ 69,619
+dessin @ 69,632
+dessin @ 69,645
+dessin @ 69,658
+dessin @ 69,671
+dessin @ 69,684
+dessin @ 69,697
+dessin @ 69,710
+dessin @ 69,723
+dessin @ 69,736
+dessin @ 69,749
+dessin @ 69,762
+dessin @ 69,775
+dessin @ 69,788
+dessin @ 69,801
+dessin @ 69,814
+dessin [coupé] @ 69,825
+dessin [coupé] @ 321,553
+icône (liste) « チャプター » @ 444,878
+texte « スタブ（コード） チャプター 6/16 · ステップ 2/2 · プロ » @ 207,878
+icône ⌃ @ 531,878
+bouton « 次の小節にコピー » → @ 294,977
+icône ↶ « 元に戻す » @ 72,1062
+icône ↷ « やり直す » [désactivé] @ 180,1062
+bouton ▶ « 曲 » @ 288,1062
+texte « 132 テンポ » @ 402,1062
+icône (trois points reliés) « シェア » @ 516,1062
+onglet (ligne brisée et points) « 構成 » @ 54,1158
+onglet (touches de piano) « サウンド » [sélectionné] @ 174,1158
+onglet (curseurs) « ミックス » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋯ « その他 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

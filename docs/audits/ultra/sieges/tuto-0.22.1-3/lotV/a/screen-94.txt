@@ -1,0 +1,73 @@
+Écran 94 (616x1371)
+icône (dossier ouvert) ✓ « Mój projekt 1 Zapisano » @ 149,42
+bouton « Prosty » @ 340,42
+bouton ● @ 427,42
+bouton ▶ « ta część » @ 499,42
+icône ⋮ @ 571,42
+bouton « 132  Tempo » @ 83,114
+bouton « ? » @ 571,114
+bouton « Bas Plaits » @ 62,186
+bouton « Akordy Krótki dźwięk » ⋮ @ 230,186
+icône ♪ « Dźwięk » @ 415,186
+bouton + «  Ścieżka » [coupé] @ 544,186
+image → @ 605,187
+icône « Część: A » ▾ @ 80,264
+texte « takt » @ 69,312
+bouton « 4 » @ 335,324
+dessin @ 69,362
+dessin @ 69,372
+dessin @ 69,382
+dessin @ 69,392
+dessin @ 69,402
+dessin @ 69,412
+dessin @ 69,422
+dessin @ 69,432
+dessin @ 69,442
+dessin @ 69,452
+dessin @ 69,462
+dessin @ 69,472
+dessin @ 69,482
+dessin @ 69,492
+dessin @ 69,502
+dessin @ 69,512
+dessin @ 69,522
+dessin @ 69,532
+dessin @ 69,542
+dessin @ 69,552
+dessin @ 69,562
+dessin @ 69,572
+dessin @ 69,582
+dessin @ 69,592
+dessin @ 69,602
+dessin @ 69,612
+dessin @ 69,622
+dessin @ 69,632
+dessin @ 69,642
+dessin @ 69,652
+dessin @ 69,662
+dessin @ 69,672
+dessin [coupé] @ 69,679
+dessin [coupé] @ 335,519
+texte « Riff Rozdział 7/15 · Krok 1/3 · Łatwy » @ 221,729
+icône (liste) « Rozdziały » @ 472,729
+icône ⌄ @ 559,729
+texte « Posłuchaj riffu z przykładu, z jego basem: to właśnie zapiszesz. » @ 308,828
+texte « • Riff: krótka melodia, która ciągle wraca. » @ 209,886
+texte « ▸ Dlaczego? » @ 308,924
+bouton ■ «  Stop odsłuchu » @ 308,987
+icône ← «  Wstecz » @ 93,1071
+icône « Dalej  » → @ 534,1071
+icône ↶ « Cofnij » @ 77,1155
+image ↷ @ 189,1145
+bouton ▶ « utwór » @ 302,1155
+texte « 132 Tempo » @ 421,1155
+icône ⋮ « Więcej » @ 539,1155
+onglet (lignes et note) « Mój utwór » @ 56,1251
+onglet (quatre carrés) « Rytm » @ 181,1251
+onglet (touches de piano) « Klawiatura » [sélectionné] @ 307,1251
+onglet (curseurs) « Miks » @ 433,1251
+onglet (trois points reliés) « Udostępnij » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Zanotuj » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Tryb uwag » @ 176,1341

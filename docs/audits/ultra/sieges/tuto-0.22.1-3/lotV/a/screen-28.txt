@@ -1,0 +1,55 @@
+Écran 28 (616x1371)
+icône (dossier ouvert) ✓ « Mój projekt 1 Zapisano » @ 149,42
+bouton « Prosty » @ 340,42
+bouton ● @ 427,42
+bouton ▶ « ta część » @ 499,42
+icône ⋮ @ 571,42
+bouton « 132  Tempo » @ 83,114
+bouton « ? » @ 571,114
+icône « Część: A » ▾ @ 80,180
+bouton « Wszystkie pady » [coupé] @ 148,228
+texte « Niskie dudnienie · Jeszcze 4 kropkowane pola tutaj » @ 312,300
+bouton « 1 » [état « puste, kropkowane: dotknij »] @ 73,387
+bouton [état « pusty »] @ 141,387
+bouton [état « pusty »] @ 208,386
+bouton [état « pusty »] @ 275,386
+bouton « 2 » [état « puste, kropkowane: dotknij »] @ 342,386
+bouton [état « pusty »] @ 409,386
+bouton [état « pusty »] @ 476,386
+bouton [état « pusty »] @ 543,386
+bouton « 3 » [état « puste, kropkowane: dotknij »] @ 73,471
+bouton [état « pusty »] @ 141,471
+bouton [état « pusty »] @ 208,470
+bouton [état « pusty »] @ 275,470
+bouton « 4 » [état « puste, kropkowane: dotknij »] @ 342,470
+bouton [état « pusty »] @ 409,470
+bouton [état « pusty »] @ 476,470
+bouton [état « pusty »] @ 543,470
+texte « wszystko » [coupé] @ 189,547
+texte « 1/2 » [coupé] @ 290,547
+texte « 1/4 » [coupé] @ 365,547
+texte « Wypełnij » [coupé] @ 83,556
+texte « Kick i dudnienie Rozdział 2/15 · Krok 4/4 · Łatwy » @ 221,615
+icône (liste) « Rozdziały » @ 472,615
+icône ⌄ @ 559,615
+texte « Twoja kolej: na padzie „Niskie dudnienie” dotknij kropkowanych pól: tych samych co kick, po jednym na każdą ćwierćnutę. » @ 308,732
+texte « ▸ Dlaczego? » @ 308,810
+bouton (doigt qui touche) «   Zrobię to » @ 308,906
+bouton ▶ «  Posłuchaj przykładu » @ 161,990
+bouton (œil) «  Pokaż mi » @ 454,990
+icône ← «  Wstecz » @ 93,1071
+icône « Dalej  » → @ 534,1071
+icône ↶ « Cofnij » @ 77,1155
+image ↷ @ 189,1145
+bouton ▶ « utwór » @ 302,1155
+texte « 132 Tempo » @ 421,1155
+icône ⋮ « Więcej » @ 539,1155
+onglet (lignes et note) « Mój utwór » @ 56,1251
+onglet (quatre carrés) « Rytm » [sélectionné] @ 181,1251
+onglet (touches de piano) « Klawiatura » @ 307,1251
+onglet (curseurs) « Miks » @ 433,1251
+onglet (trois points reliés) « Udostępnij » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Zanotuj » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Tryb uwag » @ 176,1341

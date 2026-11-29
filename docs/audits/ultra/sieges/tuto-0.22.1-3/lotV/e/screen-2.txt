@@ -1,0 +1,10 @@
+Écran 2 (900x1509)
+icône ← @ 54,48
+texte « Einfach oder Pro? » @ 486,48
+texte « Der Modus legt auch die Stufe des Tutorials fest. Du kannst den Modus jederzeit oben mit dem Umschalter ändern. » @ 450,148
+bouton « Einfach Zum Einstieg: 5 Tabs, große Knöpfe und Alltagswörter. Mit dem leichten Tutorial » @ 229,1247
+bouton « Pro Für mehr: alle Werkzeuge, Struktur, Sounds, Mix und Live. Mit dem Pro-Tutorial » @ 670,1247
+texte « ●  REC » @ 652,1479
+texte « ✎  Notieren » @ 758,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback-Modus » @ 308,1479

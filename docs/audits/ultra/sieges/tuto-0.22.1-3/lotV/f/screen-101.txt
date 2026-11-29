@@ -1,0 +1,53 @@
+Écran 101 (616x1371)
+icône (dossier ouvert) ✓ « 내 프로젝트 1 저장됨 » @ 125,42
+texte « 프로 » @ 277,42
+bouton « A » ▾ @ 352,42
+bouton ● @ 427,42
+bouton ▶ « 이 파트 » @ 499,42
+icône (trois points reliés) @ 571,42
+bouton « 122  BPM » @ 73,114
+bouton « ? » @ 571,114
+onglet « 드럼 16패드 » [sélectionné] @ 68,183
+onglet « 보컬 마이크 » @ 188,183
+onglet « 리믹스 분리 » @ 308,183
+bouton + «  트랙 » @ 446,183
+texte « 파트: A » @ 51,243
+bouton (dossier ouvert) «  가져오기 » @ 172,299
+bouton (micro) «  마이크 » @ 444,299
+texte « 폴더 » @ 443,383
+texte « .zip » @ 530,383
+texte « 다음 패드에 팩 넣기: » @ 221,383
+texte « 1마디 » @ 197,467
+texte « 2마디 » @ 294,467
+texte « 4마디 » @ 393,467
+texte « 곡 전체 캡처: » @ 93,467
+texte « 이 패드에 나만의 사운드를 넣어요: 기기 파일 (MP3, WAV, FLAC, M4A…) 또는 마이크. » @ 308,542
+bouton « 메트로놈 » @ 105,666
+bouton « 카운트인 » @ 243,666
+bouton « ? » @ 339,666
+bouton « 이펙트 » @ 523,666
+texte « 스윙 » @ 64,736
+bouton « ? » @ 107,735
+texte « 33% » @ 549,735
+texte « 목표: 33% » @ 86,783
+texte « − » @ 85,845
+curseur [état « 33% », à 33 %, poignée @ 249,845] @ 308,845
+texte « + » @ 530,845
+icône (liste) « 챕터 » @ 487,971
+texte « 하이햇, 북 테두리, 스윙 4/17장 · 4/5단계 · 프로 » @ 236,971
+icône ⌃ @ 559,971
+icône (rond coché) « 성공 다음 단계 » → @ 308,1070
+icône ↶ « 실행 취소 » @ 77,1155
+icône ↷ « 다시 실행 » [désactivé] @ 189,1155
+bouton ▶ « 곡 » @ 302,1155
+texte « 122 템포 » @ 421,1155
+icône (trois points reliés) « 공유 » @ 539,1155
+onglet (ligne brisée et points) « 구성 » @ 56,1251
+onglet (touches de piano) « 사운드 » [sélectionné] @ 181,1251
+onglet (curseurs) « 믹스 » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « 더보기 » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  메모 » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « 피드백 모드 » @ 176,1341

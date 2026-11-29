@@ -1,0 +1,47 @@
+Écran 7 (616x1371)
+icône (dossier ouvert) ✓ « Mój projekt 1 Zapisano » @ 149,42
+bouton « Prosty » @ 340,42
+bouton ● @ 427,42
+bouton ▶ « ta część » @ 499,42
+icône ⋮ @ 571,42
+bouton « 120  Tempo » @ 83,114
+bouton « ? » @ 571,114
+icône « Część: A » ▾ @ 80,180
+bouton « Bęben basowy studyjny FX » @ 87,276
+bouton « Bęben basowy 2 » @ 235,276
+bouton « Werbel » @ 382,276
+bouton « Niskie dudnienie FX » @ 529,276
+bouton « Klaśnięcie FX » @ 87,366
+bouton « Hi-hat L 30 » @ 235,366
+bouton « Otwarty hi-hat P 30 » @ 382,366
+bouton « Niski tom » @ 529,366
+bouton « Średni tom P 45 » @ 87,454
+bouton « Wysoki tom » @ 235,454
+bouton « Obręcz bębna FX P 50 » @ 382,454
+bouton « Dzwonek » @ 529,454
+texte « Prędkość i kolor utworu Rozdział 1/15 · Krok 2/3 · Łatwy » @ 221,543
+icône (liste) « Rozdziały » @ 472,543
+icône ⌄ @ 559,543
+texte « Twoja kolej: ustaw tempo (prędkość utworu) na 132 BPM, czyli 132 uderzenia na minutę. „Zrobię to” otwiera kartę Tempo. » @ 308,660
+texte « Nowy utwór zaczyna od 120 BPM: to ty nadajesz mu tempo stylu. » @ 308,753
+texte « • BPM: szybkość utworu, w uderzeniach na minutę. » @ 255,805
+texte « ▸ Dlaczego? » @ 308,843
+bouton (doigt qui touche) «   Zrobię to » @ 308,906
+bouton ▶ «  Posłuchaj przykładu » @ 161,990
+bouton (œil) «  Pokaż mi » @ 454,990
+icône ← «  Wstecz » @ 93,1071
+icône « Dalej  » → @ 534,1071
+icône ↶ « Cofnij » [désactivé] @ 77,1155
+image ↷ @ 189,1145
+bouton ▶ « utwór » @ 302,1155
+texte « 120 Tempo » @ 421,1155
+icône ⋮ « Więcej » @ 539,1155
+onglet (lignes et note) « Mój utwór » @ 56,1251
+onglet (quatre carrés) « Rytm » [sélectionné] @ 181,1251
+onglet (touches de piano) « Klawiatura » @ 307,1251
+onglet (curseurs) « Miks » @ 433,1251
+onglet (trois points reliés) « Udostępnij » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Zanotuj » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Tryb uwag » @ 176,1341

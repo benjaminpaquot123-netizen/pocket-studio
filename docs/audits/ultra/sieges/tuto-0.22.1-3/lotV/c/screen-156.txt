@@ -1,0 +1,39 @@
+Écran 156 (540x1170)
+bouton (dossier ouvert) ✓ @ 100,42
+bouton « Simpel » @ 245,42
+bouton ● @ 335,42
+bouton ▶ « bagian ini » @ 415,42
+icône ⋮ @ 495,42
+bouton « 132 Tempo » @ 60,123
+icône « Intro birama 1/44 » ▾ @ 226,123
+bouton « ? » @ 495,123
+texte « G · Drop 2 × 1  ·  8 birama » @ 198,240
+icône ▶ @ 78,240
+icône − [désactivé] @ 318,240
+icône + @ 390,240
+icône ⋮ @ 462,240
+texte « − / + : ulangan. Abu: durasi tetap (saran atau Live) atau 1 kali. » @ 270,366
+texte « Tambah: » @ 100,434
+bouton « + A · Groove » @ 163,508
+bouton « + B · Intro » @ 395,508
+bouton « + C · Intro 2 » @ 158,600
+bouton « + D · Drop » @ 387,600
+bouton « + E · Break » [coupé] @ 151,657
+texte « Susun bagian-bagianmu Bab 11/15 · Langkah 1/2 · Mudah » @ 198,726
+icône (liste) « Bab » @ 411,727
+icône ⌃ @ 483,727
+icône « Giliranmu: di “Laguku”, di bawah “Tambah”, sentuh berurutan Intro, Intro 2, Drop, Break, Build-up, Drop 2, dan Akhir. Baca » ⌃ @ 270,857
+icône ↶ « Urungkan » @ 71,953
+image ↷ @ 179,940
+bouton ▶ « lagu » @ 274,953
+texte « 132 Tempo » @ 375,953
+icône ⋮ « Lainnya » @ 478,953
+onglet (lignes et note) « Laguku » [sélectionné] @ 49,1050
+onglet (quatre carrés) « Ritme » @ 160,1050
+onglet (touches de piano) « Keyboard » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Bagikan » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Catat » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode masukan » @ 138,1140

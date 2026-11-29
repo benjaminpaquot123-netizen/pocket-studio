@@ -1,0 +1,49 @@
+Écran 114 (900x1509)
+icône (dossier ouvert) ✓ « Mein Projekt 1 » @ 171,42
+bouton « Pro » @ 372,42
+bouton « A » ▾ @ 450,42
+icône ↶ @ 526,42
+bouton ● @ 598,42
+bouton ▶ « dieser Teil » @ 677,42
+bouton ▶ « der Song » @ 775,42
+icône (trois points reliés) @ 855,42
+bouton « 132  BPM » @ 83,123
+bouton « ? » @ 855,123
+onglet « Drums 16 Pads » @ 87,204
+onglet « Vocals Mikrofon » @ 253,204
+onglet « Remix Trennen » @ 423,204
+bouton « Akkorde Pluck » ⋮ @ 610,204
+icône ♪ « Sound » @ 792,205
+bouton « Bass Runder » [coupé] @ 877,204
+image → @ 889,205
+texte « Teil: A » @ 62,273
+texte « E » [coupé] @ 84,315
+texte « E♭ » @ 84,352
+texte « D » @ 84,394
+texte « D♭ » @ 84,436
+texte « C4 » @ 84,478
+texte « H » @ 84,520
+texte « B » @ 84,562
+texte « A » @ 84,604
+texte « A♭ » @ 84,646
+texte « G » @ 84,688
+texte « G♭ » @ 84,730
+texte « F » @ 84,772
+texte « E » @ 84,814
+texte « E♭ » [coupé] @ 84,846
+dessin [coupé] @ 492,579
+texte « Velocity » @ 84,883
+texte « Kästchen antippen: Note hinzufügen. Note antippen: auswählen. Lang drücken: ihr Menü (kopieren, löschen…). Ziehen: verschieben, am Ende: verlängern. Zahlen oben: ein ganzer Takt. Untere Leiste: ziehen, um die Velocity einzustellen. » @ 450,1032
+texte « Der Stab (Akkorde) Kapitel 6/16 · Schritt 1/2 · Pro » @ 366,1157
+icône (liste) « Kapitel » @ 759,1158
+icône ⌃ @ 843,1158
+icône (rond coché) « Geschafft Nächster Schritt » → @ 450,1270
+onglet (ligne brisée et points) « Struktur » @ 85,1389
+onglet (touches de piano) « Sounds » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋯ « Mehr » @ 815,1389
+texte « ●  REC » @ 652,1479
+texte « ✎  Notieren » @ 758,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback-Modus » @ 308,1479

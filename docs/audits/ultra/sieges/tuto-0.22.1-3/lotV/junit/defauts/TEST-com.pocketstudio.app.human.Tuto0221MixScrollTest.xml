@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.human.Tuto0221MixScrollTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-11-29T14:02:27.641Z" hostname="vm" time="9.088">
+  <properties/>
+  <testcase name="aSidewaysSlideOverTheStripsNamesScrollsTheMix" classname="com.pocketstudio.app.human.Tuto0221MixScrollTest" time="7.4"/>
+  <testcase name="aSidewaysSlideStartedOnTheMoreTracksTabScrollsTheMix" classname="com.pocketstudio.app.human.Tuto0221MixScrollTest" time="0.575"/>
+  <testcase name="aSidewaysSlideOverTheDbScrollsTheMix" classname="com.pocketstudio.app.human.Tuto0221MixScrollTest" time="0.59"/>
+  <system-out><![CDATA[T11-MIX-TAB: known defect still there (a slide started on the « › » tab did not scroll the Mix: strip 1 at 204.0 then 204.0 (tab Rect.fromLTRB(474.0, 408.0, 522.0, 492.0)))
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

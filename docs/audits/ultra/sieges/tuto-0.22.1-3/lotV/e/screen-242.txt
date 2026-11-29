@@ -1,0 +1,46 @@
+Écran 242 (900x1509)
+icône (dossier ouvert) ✓ « Phrygian Drop » @ 224,42
+bouton « Pro » @ 478,42
+icône ↶ @ 553,42
+icône ↷ [désactivé] @ 625,42
+bouton ● @ 697,42
+bouton ▶ « dieser Teil » @ 776,42
+icône (trois points reliés) @ 855,42
+bouton « 132  BPM » @ 83,123
+icône « Intro Takt 1/128 » ▾ @ 264,123
+bouton (flèches en boucle) « Loop » [état « aus »] @ 743,123
+bouton « ? » @ 855,123
+image (courbe) @ 0,0
+bouton « Auto (Stil) · −9 LUFS » [coupé] @ 204,174
+bouton « Aus » [coupé] @ 426,174
+texte « Laut wie im Club (−8 LUFS), gemessen an der lautesten Stelle. Der Ausgang steigt sanft dorthin; der Export kommt so nah heran, wie es geht, ohne den Klang zu zerdrücken. » @ 450,258
+texte « Fade-out » @ 103,344
+bouton « Keiner » @ 111,413
+bouton « Kurz (3 s) » [sélectionné] @ 279,413
+bouton « Lang (8 s) » @ 471,413
+bouton « Erweitert Spur für Spur · FLAC · MIDI · 48 kHz · 24 Bit » ⌄ @ 450,508
+bouton « Song-Datei erstellen » @ 450,604
+texte « Gespeichert in Musik › BenStudio: Phrygian-Drop-song-club-20261129-142522.m4a » @ 450,688
+texte « ✓ Bereit zum Teilen » [coupé] @ 177,753
+texte « Teile deinen Track Kapitel 16/16 · Schritt 2/2 · Pro » @ 366,821
+icône (liste) « Kapitel » @ 759,822
+icône ⌄ @ 843,822
+texte « Du bist dran: Tippe auf „Teilen“ und schick deinen Track. „kein Solo vergessen“: Keine Spur ist auf Solo geblieben und spielt allein. » @ 450,956
+texte « ▸ Warum? » @ 450,1054
+bouton (doigt qui touche) «   Bring mich hin » @ 450,1123
+icône ← «  Zurück » @ 105,1207
+icône « Weiter  » → @ 798,1207
+icône ↶ « Rückgängig » @ 127,1292
+icône ↷ « Wiederholen » [désactivé] @ 317,1292
+bouton ▶ « der Song » @ 494,1292
+texte « 132 Tempo » @ 650,1292
+icône (trois points reliés) « Teilen » @ 796,1292
+onglet (ligne brisée et points) « Struktur » @ 85,1389
+onglet (touches de piano) « Sounds » @ 268,1389
+onglet (curseurs) « Mix » [sélectionné] @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋯ « Mehr » @ 815,1389
+texte « ●  REC » @ 652,1479
+texte « ✎  Notieren » @ 758,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback-Modus » @ 308,1479

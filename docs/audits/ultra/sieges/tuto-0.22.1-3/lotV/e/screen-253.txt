@@ -1,0 +1,58 @@
+Écran 253 (900x1509)
+icône (dossier ouvert) ✓ « Phrygian Drop » @ 224,42
+bouton « Pro » @ 478,42
+icône ↶ @ 553,42
+icône ↷ [désactivé] @ 625,42
+bouton ● @ 697,42
+bouton ▶ « dieser Teil » @ 776,42
+icône (trois points reliés) @ 855,42
+bouton « 132  BPM » @ 83,123
+icône « Intro Takt 1/128 » ▾ @ 264,123
+bouton (flèches en boucle) « Loop » [état « aus »] @ 743,123
+bouton « ? » @ 855,123
+image (courbe) @ 0,0
+texte « Laut wie im Club (−8 LUFS), gemessen an der lautesten Stelle. Der Ausgang steigt sanft dorthin; der Export kommt so nah heran, wie es geht, ohne den Klang zu zerdrücken. » [coupé] @ 450,164
+texte « Fade-out » @ 103,198
+bouton « Keiner » @ 111,267
+bouton « Kurz (3 s) » [sélectionné] @ 279,267
+bouton « Lang (8 s) » @ 471,267
+bouton « Erweitert Spur für Spur · FLAC · MIDI · 48 kHz · 24 Bit » ⌄ @ 450,362
+bouton « Song-Datei erstellen » @ 450,458
+texte « Gespeichert in Musik › BenStudio: Phrygian-Drop-song-club-20261129-142522.m4a » [coupé] @ 450,515
+texte « Die Teile verstehen Kapitel 9/16 · Schritt 1/7 · Pro » @ 366,574
+icône (liste) « Kapitel » @ 759,575
+icône ⌄ @ 843,575
+texte « Ein Baustein ist der Loop eines einzigen Instruments (die Kick, der Bass). Ein Teil sind mehrere Bausteine, die zusammen spielen. » @ 450,709
+texte « Energie » @ 69,803
+texte « Intro » @ 74,898
+texte « 16 » @ 74,930
+texte « Intro 2 » @ 182,898
+texte « 16 » @ 182,930
+texte « Drop » @ 342,898
+texte « 32 » @ 342,930
+texte « Break » @ 491,898
+texte « 12 » @ 491,930
+texte « Build-up » @ 596,898
+texte « 4 » @ 596,930
+texte « Drop 2 » @ 764,898
+texte « 32 » @ 764,930
+texte « Ende » [coupé] @ 73,961
+texte « ▸ Warum? » @ 450,997
+icône « Weiterlesen » ⌄ @ 450,1051
+bouton ✓ «   Verstanden » @ 450,1123
+icône ← «  Zurück » @ 105,1207
+icône « Weiter  » → @ 798,1207
+icône ↶ « Rückgängig » @ 127,1292
+icône ↷ « Wiederholen » [désactivé] @ 317,1292
+bouton ▶ « der Song » @ 494,1292
+texte « 132 Tempo » @ 650,1292
+icône (trois points reliés) « Teilen » @ 796,1292
+onglet (ligne brisée et points) « Struktur » @ 85,1389
+onglet (touches de piano) « Sounds » @ 268,1389
+onglet (curseurs) « Mix » [sélectionné] @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋯ « Mehr » @ 815,1389
+texte « ●  REC » @ 652,1479
+texte « ✎  Notieren » @ 758,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback-Modus » @ 308,1479

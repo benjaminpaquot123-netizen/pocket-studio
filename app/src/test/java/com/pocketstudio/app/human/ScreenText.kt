@@ -36,6 +36,9 @@ import java.security.MessageDigest
  * Also, for the journal: the route (the dialog on top, or the page and the tab), the node under a
  * finger, and the texts to grey out on the image.
  */
+/** Half of ProSlider's thumb box (28 dp): where a lying curseur's cap is drawn at 0 % and at 100 %. */
+private const val LYING_THUMB_HALF_DP = 14f
+
 internal class ScreenText(private val compose: ComposeTestRule, private val screen: DisplayMetrics, private val reads: Boolean, private val rtl: Boolean) {
     class Snapshot(val lines: List<String>, val route: String, val small: List<Rect>, val texts: Set<String>) {
         val fingerprint: String get() = fingerprintOf(lines)
@@ -233,7 +236,13 @@ internal class ScreenText(private val compose: ComposeTestRule, private val scre
                 if (span > 0f && p.current.isFinite()) {
                     val f = ((p.current - p.range.start) / span).coerceIn(0f, 1f)
                     val cap = if (r.height > r.width) Offset(r.center.x, r.bottom - f * r.height)
-                    else Offset(if (rtl) r.right - f * r.width else r.left + f * r.width, r.center.y)
+                    else {
+                        // Lot banc-tuto 0.22.1 (T10, seat d #190): a lying curseur is a Material slider whose thumb
+                        // (ProSlider's 28 dp box) travels half a thumb inside the node, its edges taking no finger.
+                        val inset = minOf(LYING_THUMB_HALF_DP * screen.density, r.width / 2f)
+                        val travel = r.width - 2f * inset
+                        Offset(if (rtl) r.right - inset - f * travel else r.left + inset + f * travel, r.center.y)
+                    }
                     add("poignée @ ${cap.x.toInt()},${cap.y.toInt()}")
                 }
             }

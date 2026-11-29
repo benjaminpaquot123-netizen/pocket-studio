@@ -476,6 +476,7 @@ TutoScreenshotTest.chapters	CONTRAST	11	premier passage 2026-11-04 : texte sous 
 TutoScreenshotTest.chooser	HELP	10	premier passage 2026-11-04 : pas encore trié « évident / à expliquer » (agent léger du tour 0, AUDIT-ULTRA §1)
 TutoScreenshotTest.demoCaption	HELP	8	premier passage 2026-11-04 : pas encore trié « évident / à expliquer » (agent léger du tour 0, AUDIT-ULTRA §1)
 TutoScreenshotTest.keySheet	HELP	20	premier passage 2026-11-04 : pas encore trié « évident / à expliquer » (agent léger du tour 0, AUDIT-ULTRA §1)
+TutoScreenshotTest.keySheetChosen	HELP	21	tour 9 T25 (2026-11-29) : la même feuille que keySheet (20 puces de gamme et de tonique) une fois la tonalité choisie, plus « Revenir au tuto » ; pas de « ? » sur cette feuille, comme keySheet
 TutoScreenshotTest.kitOffer	HELP	10	premier passage 2026-11-04 : pas encore trié « évident / à expliquer » (agent léger du tour 0, AUDIT-ULTRA §1)
 TutoScreenshotTest.kitOffer	TARGET	1	premier passage 2026-11-04 : cible sous 48 dp au toucher ou 24 dp vue, à revoir écran par écran
 TutoScreenshotTest.listenedNext	HELP	8	premier passage 2026-11-04 : pas encore trié « évident / à expliquer » (agent léger du tour 0, AUDIT-ULTRA §1)

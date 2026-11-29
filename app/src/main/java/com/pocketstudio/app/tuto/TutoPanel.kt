@@ -598,6 +598,12 @@ fun TutoPanel(
      * Folded over it, the chapter's head gives its room (a progress bar and one row: the folded line, « Déplier »).
      */
     ceiling: androidx.compose.ui.unit.Dp = androidx.compose.ui.unit.Dp.Infinity,
+    /**
+     * Tour 9, T24 (seat lotT/e, German at 130 % and 200 % on 360 dp): the height between the panel's bottom and the app's
+     * top bar. Unfolded (not « Lire la suite », not a reason opened), the panel stays under it: the « 120 BPM » chip the
+     * step asks to touch was under the panel, its kit offer pinned.
+     */
+    room: androidx.compose.ui.unit.Dp = androidx.compose.ui.unit.Dp.Infinity,
 ) {
     val step = ui.current
     val chapter = ui.chapters[ui.chapter]
@@ -721,7 +727,7 @@ fun TutoPanel(
         // Tour 9 F003 (seats t9-11, t9-29, t9-41, t9-56): at 200 % the unfolded panel covered the whole work area (the
         // piano under it gone). Upright, it takes at most [PANEL_MAX_SHARE] of the screen's height; the words scroll in
         // what is left (their room is weighted below), the buttons stay whole.
-        modifier = modifier.fillMaxWidth().then(if (readAll) Modifier else panelCap((whyOpen && why != null) || (chapter.map && map.isNotEmpty() && ui.demo == null && !ui.bravo),if (kitShown) with(LocalDensity.current) { (kitTall + kitMissing).toDp() + 6.dp } else 0.dp)).border(2.dp, Neon.Cyan.copy(alpha = 0.6f), shape).guideEdge(beat, Neon.Cyan).testTag("tuto_panel")
+        modifier = modifier.fillMaxWidth().then(if (readAll) Modifier else panelCap((whyOpen && why != null) || (chapter.map && map.isNotEmpty() && ui.demo == null && !ui.bravo),if (kitShown) with(LocalDensity.current) { (kitTall + kitMissing).toDp() + 6.dp } else 0.dp, room)).border(2.dp, Neon.Cyan.copy(alpha = 0.6f), shape).guideEdge(beat, Neon.Cyan).testTag("tuto_panel")
             .onGloballyPositioned { val b = it.boundsInWindow().bottom; if (b != bottomPx) bottomPx = b },
     ) {
         Column(
@@ -1604,10 +1610,11 @@ internal const val PANEL_REASON_SHARE = 0.85f
  * every step: the map keeps the height it has without the offer), within [PANEL_REASON_SHARE].
  */
 @Composable
-private fun panelCap(reasonOpen: Boolean = false, kit: androidx.compose.ui.unit.Dp = 0.dp): Modifier {
+private fun panelCap(reasonOpen: Boolean = false, kit: androidx.compose.ui.unit.Dp = 0.dp, room: androidx.compose.ui.unit.Dp = androidx.compose.ui.unit.Dp.Infinity): Modifier {
     val conf = androidx.compose.ui.platform.LocalConfiguration.current
     val most = conf.screenHeightDp * PANEL_REASON_SHARE
-    return if (conf.screenHeightDp >= conf.screenWidthDp) Modifier.heightIn(max = if (reasonOpen) most.dp else minOf(conf.screenHeightDp * PANEL_MAX_SHARE + kit.value, most).dp) else Modifier
+    // Tour 9, T24: [room], what lies under the app's top bar; the cap never takes the panel over it (the tempo chip).
+    return if (conf.screenHeightDp >= conf.screenWidthDp) Modifier.heightIn(max = if (reasonOpen) most.dp else minOf(minOf(conf.screenHeightDp * PANEL_MAX_SHARE + kit.value, most).dp, room)) else Modifier
 }
 
 /** The secondary buttons' inner room: their words on one line on a phone, two at 130 %. */

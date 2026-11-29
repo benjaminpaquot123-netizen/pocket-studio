@@ -45,6 +45,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.first
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -2040,8 +2041,16 @@ fun AppRoot() {
     LaunchedEffect(tutoReveal) {
         val ids = tutoReveal ?: return@LaunchedEffect
         tutoPlace = ids
-        kotlinx.coroutines.delay(100)
-        com.pocketstudio.app.learn.revealAndCheck(spots, ids)
+        // Tour 9, series 4 (T3, jump_up « Drop 2 »): a reveal asked for the screen shown that only started once the
+        // user had gone to another one (« Créer la piste » opening the keyboard) looked there for the song's buttons.
+        // Leaving the screen ends it: there is nothing of it to bring into view any more.
+        val from = tab
+        kotlinx.coroutines.coroutineScope {
+            val reveal = launch { kotlinx.coroutines.delay(100); com.pocketstudio.app.learn.revealAndCheck(spots, ids) }
+            val left = launch { androidx.compose.runtime.snapshotFlow { tab }.first { it != from }; reveal.cancel() }
+            reveal.join()
+            left.cancel()
+        }
         tutoReveal = null
     }
     if (tutoKeySheet) {

@@ -119,7 +119,7 @@ class SpotRegistry {
         val node = match?.owner as? SpotNode ?: return false
         // What it names to keep in sight with it, above it (the drum grid's bar pages and tuto line over its cells).
         val tops = if (!withHead) emptyList() else node.revealFrom.mapNotNull { (spots[it]?.owner as? SpotNode)?.windowTop }.filter { it < node.windowTop }
-        val above = tops.minOrNull()?.let { node.windowTop - it } ?: 0f
+        val above = maxOf(tops.minOrNull()?.let { node.windowTop - it } ?: 0f, node.roomAbovePx)
         // Lot rouges3: the nearest of them (the tuto's line right over the cells), what a very big font keeps with the first row.
         val near = tops.maxOrNull()?.let { node.windowTop - it } ?: 0f
         node.reveal(roomBelow(REVEAL_MARGIN_PX), above, near)
@@ -158,16 +158,19 @@ val LocalSpots = staticCompositionLocalOf<SpotRegistry?> { null }
  * This control is [id] for the missions, and [label] (a few words, already translated) in the
  * « ? » labels of the screen. Does nothing outside the app's registry (tests, previews).
  */
-fun Modifier.spot(id: String, label: String? = null, revealFrom: List<String> = emptyList()): Modifier = this then SpotElement(id, label, revealFrom)
+fun Modifier.spot(id: String, label: String? = null, revealFrom: List<String> = emptyList(), roomAbove: androidx.compose.ui.unit.Dp = 0.dp): Modifier =
+    this then SpotElement(id, label, revealFrom, roomAbove)
 
 /** [spot] as a modifier node: it reads the registry where it is attached and leaves it when detached. */
-private data class SpotElement(val id: String, val label: String?, val revealFrom: List<String>) : androidx.compose.ui.node.ModifierNodeElement<SpotNode>() {
-    override fun create() = SpotNode(id, label, revealFrom)
+private data class SpotElement(val id: String, val label: String?, val revealFrom: List<String>, val roomAbove: androidx.compose.ui.unit.Dp) :
+    androidx.compose.ui.node.ModifierNodeElement<SpotNode>() {
+    override fun create() = SpotNode(id, label, revealFrom, roomAbove)
     override fun update(node: SpotNode) {
         if (node.id != id) node.leave()
         node.id = id
         node.label = label
         node.revealFrom = revealFrom
+        node.roomAbove = roomAbove
     }
 }
 
@@ -175,7 +178,11 @@ private data class SpotElement(val id: String, val label: String?, val revealFro
  * [revealFrom]: the spots above this one that a reveal keeps in sight with it (from the highest of
  * those there), when the screen has room for both; else from them down, as far as it goes.
  */
-internal class SpotNode(var id: String, var label: String?, var revealFrom: List<String> = emptyList()) : Modifier.Node(),
+internal class SpotNode(
+    var id: String, var label: String?, var revealFrom: List<String> = emptyList(),
+    /** Room a reveal keeps free over it (the song's add buttons: the part an add puts right above them). */
+    var roomAbove: androidx.compose.ui.unit.Dp = 0.dp,
+) : Modifier.Node(),
     androidx.compose.ui.node.GlobalPositionAwareModifierNode,
     androidx.compose.ui.node.CompositionLocalConsumerModifierNode {
     private var registry: SpotRegistry? = null
@@ -190,6 +197,9 @@ internal class SpotNode(var id: String, var label: String?, var revealFrom: List
 
     /** [REVEAL_TOP] in pixels: what a reveal keeps free over it. */
     internal val fadePx: Float get() = if (isAttached) with(currentValueOf(androidx.compose.ui.platform.LocalDensity)) { REVEAL_TOP.toPx() } else 0f
+
+    /** [roomAbove] in pixels. */
+    internal val roomAbovePx: Float get() = if (isAttached) with(currentValueOf(androidx.compose.ui.platform.LocalDensity)) { roomAbove.toPx() } else 0f
 
     override fun onGloballyPositioned(coordinates: androidx.compose.ui.layout.LayoutCoordinates) {
         width = coordinates.size.width.toFloat()
@@ -241,6 +251,11 @@ internal class SpotNode(var id: String, var label: String?, var revealFrom: List
                     if (r != null && now != null && r.windowHeight > 0f && r.coverTop < r.windowHeight && now.bottom < windowTop + height - 1f &&
                         now.bottom >= r.coverTop - 1f && height <= r.coverTop - (now.top - fade)
                     ) bringIntoView { Rect(0f, 0f, width, height + (r.windowHeight - r.coverTop)) }
+                    // Tour 9, series 4, T3 (ch. 12, phone360 over the tuto's panel): the song's add buttons, taller than the room,
+                    // came with their top on the page's edge; the part an add puts right above them could not show while they
+                    // stayed under the finger. The room asked over it ([roomAbove]) comes first then. A no-op without it.
+                    val room = roomAbovePx
+                    if (room > 0f) bringIntoView { Rect(0f, -room - fade, width, minOf(height, 1f)) }
                 } else bringIntoView()
             }
         }

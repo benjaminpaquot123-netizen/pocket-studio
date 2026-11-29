@@ -4417,7 +4417,26 @@ def missions_of_round_1(d):
     write(os.path.join(c, "etat", "prefs", "tuto.xml"), f"<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<map>\n    <string name=\"p-3\">{prefs}</string>\n</map>\n")
     write(os.path.join(c, "etat", "resume.json"), json.dumps({"projects": [], "shared": [], "prefs": {"simpleMode": False}}))
     out = run(os.path.join(HERE, "seat-metrics.py"), c)
-    check("mission=reussie" in out and "3 chapitre(s) entier(s)" in out, "three whole chapters in Pro:\n" + out)
+    # Lot banc 0.22.1 (B1, seats e and f): whole chapters without the course's « Bravo » are not the mission done.
+    check("mission=partielle" in out and "3 chapitre(s) entier(s)" in out and "sans Bravo" in out,
+          "three whole chapters in Pro, no Bravo: partial:\n" + out)
+    # The whole course in Pro (its listening steps aside, as the app's « Tuto fini : bravo ! » counts them): done.
+    with open(os.path.join(os.path.dirname(os.path.dirname(HERE)), "project-model", "src", "main", "resources", "tutos", "jump_up.json"), encoding="utf-8") as f:
+        course = json.load(f)
+    pro = [s for ch in course["chapters"] if "p" in (ch.get("levels") or "p")
+           for s in ch["steps"] if "p" in (s.get("levels") or "p")]
+    every = [s["id"] for s in pro if s.get("check") != "listen"]
+    prefs = json.dumps({"style": "jump_up", "level": "Pro", "done": every, "current": "share"}).replace('"', "&quot;")
+    write(os.path.join(c, "etat", "prefs", "tuto.xml"), f"<map><string name=\"p-3\">{prefs}</string></map>")
+    out = run(os.path.join(HERE, "seat-metrics.py"), c)
+    check("mission=reussie" in out and "Bravo" in out and "sans Bravo" not in out, "the whole course in Pro, Bravo:\n" + out)
+    # All but the last step (seat e: 9 chapters of 16, « Fast fertig! »): partial.
+    prefs = json.dumps({"style": "jump_up", "level": "Pro", "done": every[:-1], "current": "share"}).replace('"', "&quot;")
+    write(os.path.join(c, "etat", "prefs", "tuto.xml"), f"<map><string name=\"p-3\">{prefs}</string></map>")
+    out = run(os.path.join(HERE, "seat-metrics.py"), c)
+    check("mission=partielle" in out and "sans Bravo" in out, "one step left, no Bravo: partial:\n" + out)
+    prefs = json.dumps({"style": "jump_up", "level": "Pro", "done": done, "current": "hat_do"}).replace('"', "&quot;")
+    write(os.path.join(c, "etat", "prefs", "tuto.xml"), f"<map><string name=\"p-3\">{prefs}</string></map>")
     out = run(os.path.join(HERE, "seat-metrics.py"), c, "--mission", "tuto-facile")
     check("mission=partielle" in out and "niveau demandé : Facile" in out, "the course done in Pro is not the Facile one:\n" + out)
     # Two steps only, Facile (the store leaves the default level out): partial.

@@ -794,7 +794,9 @@ internal object Crash : TutoKind {
             q?.let { inScene(it, part) { r -> r.copy(drums = r.drums.copy(lanes = r.drums.lanes.mapIndexed { i, l -> if (i == CRASH_LANE) l.copy(hits = l.hits + (0 to Hit(1f))) else l })) } ?: it }
         }?.takeIf { it != p }
     }
-    override fun workPart(step: TutoStep, p: Project) = partsOf(step).firstOrNull { sceneLabelled(p, it) >= 0 } ?: partsOf(step).first()
+    // U24 (tour 9): the first part still without its cymbal, so the button moves on to the Drop 2 once the Drop has it.
+    override fun workPart(step: TutoStep, p: Project) = partsOf(step).filter { sceneLabelled(p, it) >= 0 }
+        .let { there -> there.firstOrNull { !crashed(p, it) } ?: there.firstOrNull() } ?: partsOf(step).first()
     override fun cited(step: TutoStep) = partsOf(step)
     override val defaultParts get() = DROPS
 }

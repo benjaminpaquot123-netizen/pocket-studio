@@ -50,6 +50,8 @@ import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import kotlinx.coroutines.launch
 import androidx.compose.material3.Icon
@@ -219,12 +221,14 @@ fun MixerScreen(
     val automationCard = androidx.compose.runtime.remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
     val masterCard = androidx.compose.runtime.remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
     val busesCard = androidx.compose.runtime.remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+    val exportTitle = androidx.compose.runtime.remember { WholeTitle() }
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     androidx.compose.runtime.LaunchedEffect(focus) {
         when (focus) {
             Where.Master -> masterCard.bringIntoView()
             Where.Buses -> busesCard.bringIntoView()
-            Where.Export -> exportCard.bringIntoView()
+            // Tour 9, T35: brought in by its foot, the card left « Avancé » cut in half under the tempo bar.
+            Where.Export -> { exportCard.bringIntoView(); exportTitle.reveal() }
             // The lane itself is brought into view by the automation card.
             is Where.Lane -> automationCard.bringIntoView()
             else -> return@LaunchedEffect
@@ -287,7 +291,7 @@ fun MixerScreen(
         }
         androidx.compose.foundation.layout.Box(Modifier.bringIntoViewRequester(busesCard)) { BusesCard(buses, actions) }
         ExportCard(export, actions, hasSong, Modifier.bringIntoViewRequester(exportCard),
-            target = TargetPick(target, styleLufs, freeLufs, styleName), stale = exportStale, stemSkips = stemSkips)
+            target = TargetPick(target, styleLufs, freeLufs, styleName), stale = exportStale, stemSkips = stemSkips, title = exportTitle)
     }
     val firstPane = androidx.compose.runtime.remember {
         androidx.compose.runtime.movableContentWithReceiverOf<androidx.compose.foundation.layout.ColumnScope> { firstNow.value(this) }
@@ -613,6 +617,22 @@ private fun EffectsToggle(summary: String, open: Boolean, modifier: Modifier = M
 }
 
 /**
+ * Tour 9, lot « tuto-fix-0.22.1 » (T35, seat d, screen 225): a title a scroll to its card leaves cut by the list's top edge
+ * (under the tempo bar) is brought in whole; one wholly out of sight or wholly seen stays where it is.
+ */
+internal class WholeTitle {
+    val requester = androidx.compose.foundation.relocation.BringIntoViewRequester()
+    var coords: androidx.compose.ui.layout.LayoutCoordinates? = null
+
+    suspend fun reveal() {
+        androidx.compose.runtime.withFrameNanos { }
+        val c = coords?.takeIf { it.isAttached } ?: return
+        val seen = c.boundsInWindow().height
+        if (seen > 0.5f && seen < c.size.height - 0.5f) requester.bringIntoView()
+    }
+}
+
+/**
  * What « Avancé » of the export card holds, said on it closed (chantier 2, G4): « Piste par piste · FLAC · sans limiteur ·
  * MIDI · 48 kHz · 24 bits », a choice made (not the default one) marked to be drawn in orange.
  */
@@ -637,6 +657,8 @@ internal fun ExportCard(
     stale: Boolean = false,
     /** Audit ultra round 3 (n° 12, seat F d 54): the tracks « Piste par piste » gives no file, and why. */
     stemSkips: List<String> = emptyList(),
+    /** Tour 9, T35: the « Avancé » title, shown whole when a scroll to the card leaves it cut. */
+    title: WholeTitle = androidx.compose.runtime.remember { WholeTitle() },
 ) {
     val chipColors = pillColors(Neon.Acid)
     NeonCard(modifier, accent = Neon.Acid) {
@@ -719,7 +741,8 @@ internal fun ExportCard(
         // Advanced: separate tracks, FLAC, the notes as MIDI. Open by itself when one is in use.
         var advanced by rememberSaveable { mutableStateOf(export.what == ExportWhat.Stems || export.format == ExportFormat.Flac) }
         // Chantier 2 (G4, recette tel-06): the shared fold, closed it says what it holds (a changed value in orange).
-        com.pocketstudio.ui.Disclosure(tr("Avancé"), advancedSummary(export), advanced, { advanced = !advanced }, Modifier.testTag("export_advanced"))
+        com.pocketstudio.ui.Disclosure(tr("Avancé"), advancedSummary(export), advanced, { advanced = !advanced },
+            Modifier.bringIntoViewRequester(title.requester).onGloballyPositioned { title.coords = it }.testTag("export_advanced"))
         if (advanced) {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 FilterChip(
@@ -821,7 +844,7 @@ internal fun ExportCard(
         val resultInView = androidx.compose.runtime.remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
         val filesAtOpen = androidx.compose.runtime.remember { export.files }
         androidx.compose.runtime.LaunchedEffect(export.files) {
-            if (export.files.isNotEmpty() && export.files != filesAtOpen) { kotlinx.coroutines.delay(60); resultInView.bringIntoView() }
+            if (export.files.isNotEmpty() && export.files != filesAtOpen) { kotlinx.coroutines.delay(60); resultInView.bringIntoView(); title.reveal() }
         }
         if (export.files.isNotEmpty()) Column(Modifier.bringIntoViewRequester(resultInView).testTag("export_result"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             // Audit ultra round 2 (n° 10): where the file is, in every report (a WAV said « Prêt : » alone).

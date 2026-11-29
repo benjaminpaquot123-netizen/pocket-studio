@@ -70,7 +70,9 @@ class Tour9TutoKickCellsTest : HumanTester("t38kick") {
         tap("tuto_do")
         act("attends 1")
         var guard = 0
-        while (tuto() == "swing" && guard++ < 40) tap("swing_plus")
+        // Up to the style's swing, not past it: past it the step is no longer done (series 4, a step taken back is to do again).
+        val ticked = { com.pocketstudio.app.tuto.PrefsTutoStore(app).load(rhythm()!!.projectId)?.done?.contains("swing") == true }
+        while (tuto() == "swing" && !ticked() && guard++ < 40) tap("swing_plus")
         // On to « kick_do »: each step's way forward (the kit put off when it is offered).
         guard = 0
         while (tuto() != "kick_do" && guard++ < 20) {

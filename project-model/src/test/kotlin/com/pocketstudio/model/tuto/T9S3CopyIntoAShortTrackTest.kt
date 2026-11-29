@@ -12,7 +12,7 @@ import org.junit.Test
  * one-bar clip, « Takt 1/1 »), its bar 1 written, « Auf die nächsten Takte kopieren » then « Kopieren » three times: nothing
  * changed, the counter stayed 1/1 (seat d, whose track came from the step's own button, long enough, was not stopped).
  * Acceptance: « Copier remplit les mesures suivantes, même sur une piste que j'ai créée moi-même. » Every style and level:
- * the first « Copier » step on a track, that track one bar long with its bar 1 written: « Copier » fills the next bars,
+ * the first « Copier » step on a track, that track only as long as its bars written (bar 1 for most): « Copier » fills the next bars,
  * and the clip is as long as the course's line, so its last bar can be written.
  */
 class T9S3CopyIntoAShortTrackTest {
@@ -53,16 +53,17 @@ class T9S3CopyIntoAShortTrackTest {
             val role = (TutoChecks.need(step, full, target, null) as TutoNeed.Copy).role
             val id = TutoChecks.trackFor(full, role) ?: continue
             val clip = full.track(id).notes
-            // As « + Piste » makes it (one bar), its bar 1 written by hand.
-            val short = clip.copy(steps = 16, notes = clip.notes.filter { it.start < TutoChecks.BAR_TICKS })
-            if (short.notes.isEmpty()) continue
+            // As « + Piste » makes it (one bar), lengthened by hand only as far as the bars written (bar 1 alone for most).
+            val written = clip.notes.maxOfOrNull { it.start }?.let { it / TutoChecks.BAR_TICKS + 1 } ?: continue
+            val short = clip.copy(steps = 16 * written)
+            if (short.steps >= clip.steps) continue
             var p = full.withTrack(full.track(id).copy(notes = short))
             checked++
             val r = TutoChecks.fulfil(TutoNeed.Copy(role), step, p, target)?.first
             if (r == null) { bad += "$style/$level/${step.id}: « Copier » did nothing"; continue }
             p = r
             val c = p.track(id).notes
-            if (c.notes.none { it.start >= TutoChecks.BAR_TICKS && it.start < c.ticks }) bad += "$style/$level/${step.id}: nothing in bar 2 (clip ${c.steps} steps)"
+            if (c.notes.none { it.start >= short.ticks && it.start < c.ticks }) bad += "$style/$level/${step.id}: nothing past bar $written (clip ${c.steps} steps)"
             if (c.steps < clip.steps) bad += "$style/$level/${step.id}: the clip ${c.steps} steps, the course's ${clip.steps}"
         }
         assertTrue("checked $checked", checked >= 5)

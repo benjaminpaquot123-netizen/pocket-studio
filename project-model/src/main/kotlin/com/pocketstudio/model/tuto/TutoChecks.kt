@@ -1276,9 +1276,11 @@ object TutoChecks {
         val acid = role == TutoTarget.ACID
         val id = if (acid) null else trackFor(p, role) ?: return null
         val written = if (acid) acidNotes(p.acid) else p.track(id!!).notes.notes
-        val ticks = if (acid) AcidPattern.MAX_STEPS * NoteClip.TICKS_PER_STEP else p.track(id!!).notes.ticks
         val floor = target.floorOf(followRole(step))
         val bars = lineBars(lineOf(step, target) ?: return null, followKey(step, target), floor)
+        // Tour 9, series 3 (T21): a track made from « + Piste » is one bar long; « Copier » dropped every bar past it and
+        // did nothing. The clip grows to the course's line (its bars copied, its last one to write within it).
+        val ticks = if (acid) AcidPattern.MAX_STEPS * NoteClip.TICKS_PER_STEP else maxOf(p.track(id!!).notes.ticks, minOf(bars.size * BAR_TICKS, NoteClip.MAX_TICKS))
         val have = written.map { it.pitch to it.start }.toSet()
         var b = firstUndone(bars, have).takeIf { it >= 0 && bars[it].from != null } ?: return null
         val copies = ArrayList<Note>()
@@ -1315,8 +1317,9 @@ object TutoChecks {
             for (n in fresh) steps[n.start / NoteClip.TICKS_PER_STEP] = acidOf(n, mine.root)
             return p.copy(acid = mine.copy(steps = steps, length = maxOf(mine.length, want.length)).sanitized())
         }
-        val clip = p.track(id!!).notes
-        return p.withTrack(p.track(id).copy(notes = clip.copy(notes = clip.notes + fresh).sanitized()))
+        val long = p.track(id!!).notes.let { if (it.ticks < ticks) it.withSteps(ticks / NoteClip.TICKS_PER_STEP) else it }
+        val inLong = long.notes.map { it.pitch to it.start }.toSet()
+        return p.withTrack(p.track(id).copy(notes = long.copy(notes = long.notes + fresh.filter { (it.pitch to it.start) !in inLong }).sanitized()))
     }
 
     /**

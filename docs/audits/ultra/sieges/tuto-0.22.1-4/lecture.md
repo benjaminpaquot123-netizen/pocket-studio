@@ -79,7 +79,7 @@ Liste : T1 à T38, U5, U6, U7, U21, U22, U23, U24, U27, N1 à N9 (série 3).
 - T1 : non revu (c #21 « Exemplo pulado sem ouvir » suit un vrai saut : avertissement voulu).
 - T2 : encore là, grave à 200 % (c ; d « 继续阅读 » ; a Partager sous la carte).
 - T3 : encore là, bloquant chez f (ch12), aussi c #162-#172 et a (E-H cachés).
-- T4, T5 : non revus.
+- T4 : encore là (ex-N10 : e ch8, arpège, 10 notes sur 16 sous le panneau). T5 : non revu.
 - T6 : encore là (c).
 - T7 : encore là (tous).
 - T8 : encore là (c #27, e ch13).

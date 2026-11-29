@@ -1631,8 +1631,9 @@ private fun TutoNotesLeft(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         // Tour 9 (D06): at a large font « Touche ici » beside the line cut it to « ↑ Encor… », the count unread. There it
-        // goes up beside the bar, and the count gets the whole width.
-        val stacked = LocalDensity.current.fontScale > 1.3f
+        // goes up beside the bar, and the count gets the whole width. Tour 9 T2: from 130 % on (it was « > 1.3 », and 130 %
+        // went « Encore 4 notes en p… »), and the count takes a second line when the width is not enough.
+        val stacked = LocalDensity.current.fontScale >= 1.3f
         val go = copy == null && (way != null || also != null) && left.isNotEmpty()
         // Control seat Da-5 (tour 6): the line pointed away and the seat swiped ten times, never knowing a touch on the line
         // brings the note into view: said on the line while it points away.
@@ -1655,7 +1656,7 @@ private fun TutoNotesLeft(
                 else if (chords) com.pocketstudio.app.tuto.tutoChordsLeft(left.map { it.start }.distinct().size, way, also)
                 else com.pocketstudio.app.tuto.tutoNotesLeft(count, way, also),
                 style = MaterialTheme.typography.labelLarge,
-                color = if (left.isEmpty() || copy != null) Neon.Acid else Neon.Amber, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                color = if (left.isEmpty() || copy != null) Neon.Acid else Neon.Amber, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                 modifier = Modifier.testTag("tuto_notes_left_text"),
             )
         }

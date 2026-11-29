@@ -12,7 +12,7 @@ Une ligne par choix : quoi, pourquoi, retour arrière.
 - U23 : la note d'envoi dit « à régler ici » seulement dans la boîte où elle s'affiche (TutoHints.send). Retour : TutoController.kt, 0bcbe46fb.
 - T15 : la carte du kit seulement sur la première étape qui la demande, pas sur les suivantes. Retour : 79fbc5078.
 - T36 : le compteur court du chapitre seulement quand le titre tient en entier ; sinon le numéro reste et le titre est plié (200 %). Retour : 855fb63ab, cf073dc62.
-- T29 : la carte du choix dit que le tempo est un réglage à faire (« à régler »), pas une valeur imposée. Retour : d66010179.
+- T29 : annulé sur décision du propriétaire (le cours qui démarre à 120 BPM est voulu et expliqué) ; la carte garde « N BPM ». Retour : refaire d66010179.
 - T31c : le partage qui finit le cours coche l'étape et ouvre la carte de fin (atEnd). Retour : 32a8511e5.
 - T24 : le panneau ouvert ne monte jamais au-dessus de la puce du tempo (`room` comme plafond) ; exemptés : le « Pourquoi ? », les étapes avec la carte du morceau et « Lire la suite » (le texte entier reste lisible). Retour : 15472ad68.
 - T34 : la carte des parties est mesurée en entier ; si elle ne tient pas avec une ligne et demie de texte et le bouton « Pourquoi ? », elle est retirée (pas coupée) pour cette étape à cette taille. Retour : 43b13d19a.

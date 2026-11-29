@@ -1557,15 +1557,6 @@ private fun EndCard(ui: TutoUi, actions: TutoActions, names: (String) -> String 
                     fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 8.dp).testTag("tuto_finished"))
             }
             if (mine) PlayMineButton(actions, minePlaying)
-            OutlinedButton(onClick = actions.restart, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("tuto_restart_finished")) {
-                Icon(Icons.Filled.Replay, contentDescription = null, modifier = Modifier.size(18.dp))
-                Text(" " + restartTutoLabel(), maxLines = 1)
-            }
-            // Tour 6 (N13): grey words with no frame under two framed buttons said nothing touchable: framed like them.
-            OutlinedButton(onClick = actions.quit, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("tuto_end_close")) {
-                Icon(Icons.Filled.Close, contentDescription = null, modifier = Modifier.size(18.dp))
-                Text(" " + tr("Fermer le tuto"), maxLines = 1)
-            }
             return@Column
         }
         Text(tr("Presque fini !"), color = Neon.Amber, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
@@ -1591,6 +1582,19 @@ private fun EndCard(ui: TutoUi, actions: TutoActions, names: (String) -> String 
             Text(trCount(left.size - END_LIST, "… et %d autre (liste ≡)", "… et %d autres (liste ≡)"), style = MaterialTheme.typography.bodyMedium, color = Neon.Cyan)
         }
     }
+        // Tour 9, series 4, T2 (seat c: pt-BR, 200 %): « Fermer le tuto » at the bottom of the scrolling « Bravo » was cut at
+        // the panel's edge: the end's two buttons are pinned under it, whole, like « Revenir à l'étape » (F006).
+        if (left.isEmpty()) {
+            OutlinedButton(onClick = actions.restart, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("tuto_restart_finished")) {
+                Icon(Icons.Filled.Replay, contentDescription = null, modifier = Modifier.size(18.dp))
+                Text(" " + restartTutoLabel(), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+            // Tour 6 (N13): grey words with no frame under two framed buttons said nothing touchable: framed like them.
+            OutlinedButton(onClick = actions.quit, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("tuto_end_close")) {
+                Icon(Icons.Filled.Close, contentDescription = null, modifier = Modifier.size(18.dp))
+                Text(" " + tr("Fermer le tuto"), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+        }
         // N13: framed too (the end's card, one look for its buttons).
         if (ui.atEnd && left.isNotEmpty()) OutlinedButton(onClick = actions.leaveEnd, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("tuto_end_back")) {
             Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null, modifier = Modifier.size(18.dp))

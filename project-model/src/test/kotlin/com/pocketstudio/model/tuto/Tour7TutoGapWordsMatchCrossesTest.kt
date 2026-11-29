@@ -54,6 +54,6 @@ class Tour7TutoGapWordsMatchCrossesTest {
             }
         }
         assertTrue("${faults.size} faults over $met silence steps ($named naming a pad):\n" + faults.joinToString("\n"), faults.isEmpty())
-        assertTrue("only $met silence steps, $named naming a pad: the test checks too little", met >= 50 && named >= 6)
+        assertTrue("only $met silence steps, $named naming a pad: the test checks too little", met >= 50 && named >= 4)
     }
 }

@@ -769,15 +769,30 @@ fun TutoPanel(
                     // n° 38 (200 %): three lines at most, a little smaller rather than cut.
                     // Tour 9 (T36, Spanish at 200 %): the counter's line shed for the room, a short « 8/15 » stays beside the
                     // title: one still knows which chapter this is.
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        com.pocketstudio.ui.WholeWordsText(
-                            tutoText(chapter.title), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, maxLines = if (headShed >= 2) 2 else 3,
-                            modifier = Modifier.weight(1f, fill = false).testTag("tuto_chapter_title"),
-                        )
-                        if (headShed >= 1 && !end) Text(
-                            "${ui.chapter + 1}/${ui.chapters.size}", style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = 1, softWrap = false,
-                            modifier = Modifier.padding(start = 6.dp).testTag("tuto_chapter_count"),
-                        )
+                    // Only when the title still fits whole beside it (French at 200 %: « Les transitions : les passages entre
+                    // les parties » was cut by the counter): the title first.
+                    androidx.compose.foundation.layout.BoxWithConstraints {
+                        val titleLines = if (headShed >= 2) 2 else 3
+                        val count = "${ui.chapter + 1}/${ui.chapters.size}"
+                        val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+                        val density = androidx.compose.ui.platform.LocalDensity.current
+                        val titleStyle = MaterialTheme.typography.titleSmall
+                        val countStyle = MaterialTheme.typography.bodySmall
+                        val title = tutoText(chapter.title)
+                        val width = constraints.maxWidth
+                        val withCount = headShed >= 1 && !end && remember(title, count, width, density, titleLines) {
+                            countFits(measurer, density, title, titleStyle, count, countStyle, width, titleLines)
+                        }
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            com.pocketstudio.ui.WholeWordsText(
+                                title, style = titleStyle, fontWeight = FontWeight.Bold, maxLines = titleLines,
+                                modifier = Modifier.weight(1f, fill = false).testTag("tuto_chapter_title"),
+                            )
+                            if (withCount) Text(
+                                count, style = countStyle, color = Neon.TextSecondary, maxLines = 1, softWrap = false,
+                                modifier = Modifier.padding(start = COUNT_GAP).testTag("tuto_chapter_count"),
+                            )
+                        }
                     }
                     // Tour 6 (N23): the chapter's « Bravo » shown, « Chapitre 7/15 · Fait » (« Étape 1/2 » said a step left).
                     if (headShed < 1) Text(
@@ -2230,4 +2245,28 @@ private object TopCenterPopup : androidx.compose.ui.window.PopupPositionProvider
         anchorBounds: androidx.compose.ui.unit.IntRect, windowSize: androidx.compose.ui.unit.IntSize,
         layoutDirection: androidx.compose.ui.unit.LayoutDirection, popupContentSize: androidx.compose.ui.unit.IntSize,
     ) = androidx.compose.ui.unit.IntOffset((windowSize.width - popupContentSize.width) / 2, 0)
+}
+
+private val COUNT_GAP = 6.dp
+
+/**
+ * Tour 9 (T36): the short « 8/15 » beside the chapter's [title] only when the title, at the smallest size
+ * [com.pocketstudio.ui.WholeWordsText] would give it, still fits [lines] lines of [width] px less the counter, no word cut.
+ */
+private fun countFits(
+    measurer: androidx.compose.ui.text.TextMeasurer, density: androidx.compose.ui.unit.Density, title: String,
+    titleStyle: androidx.compose.ui.text.TextStyle, count: String, countStyle: androidx.compose.ui.text.TextStyle, width: Int, lines: Int,
+): Boolean {
+    if (width == androidx.compose.ui.unit.Constraints.Infinity) return true
+    val countWidth = measurer.measure(count, countStyle, maxLines = 1, softWrap = false, density = density).size.width + with(density) { COUNT_GAP.roundToPx() }
+    val room = width - countWidth
+    if (room <= 0) return false
+    val size = titleStyle.fontSize
+    if (!size.isSp) return true
+    // As WholeWords: down to 72 %, never smaller than at 130 % past it; the line height as a share of the size past 130 %.
+    val small = (size.value * 0.72f / (density.fontScale / 1.3f).coerceAtLeast(1f))
+    var style = titleStyle.copy(fontWeight = FontWeight.Bold, fontSize = androidx.compose.ui.unit.TextUnit(small, androidx.compose.ui.unit.TextUnitType.Sp))
+    if (density.fontScale > 1.3f && titleStyle.lineHeight.isSp && size.value > 0f) style = style.copy(lineHeight = (titleStyle.lineHeight.value / size.value).em)
+    val laid = measurer.measure(title, style, maxLines = lines, density = density, constraints = androidx.compose.ui.unit.Constraints(maxWidth = room))
+    return !laid.hasVisualOverflow && !com.pocketstudio.ui.splitsAWord(laid, title)
 }

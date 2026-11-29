@@ -1,0 +1,33 @@
+Écran 20 (540x1170)
+icône « Mein Projekt 1 Gespeichert » ✓ @ 274,36
+bouton « Pro » @ 492,36
+bouton (dossier ouvert) @ 115,114
+bouton « A » ▾ @ 261,114
+bouton ● @ 337,114
+bouton ▶ « dieser Teil » @ 416,114
+icône (trois points reliés) @ 495,114
+bouton « 132 BPM » @ 46,195
+bouton « ? » @ 495,195
+texte « Die Kick und das Grollen Kapitel 2/16 · Schritt 1/4 · Pro » @ 186,303
+icône (liste) « Kapitel » @ 399,303
+icône ⌄ @ 483,303
+texte « Schon bereit: die Techno-Sounds von „Mach mir einen Track“ (Kick auf F gestimmt, Rumble), ihre Lautstärken und Effekte (Abzeichen „FX“). Die Karte des Techno-Kits lädt die echten Drum-Sounds des Stils; „Später“ behält diese. Jede Spur, die du erstellst, kommt mit ihrem empfohlenen Sound. » [coupé] @ 270,499
+texte « ▸ Warum? » @ 270,620
+icône « Weiterlesen » ⌄ @ 270,674
+bouton ✓ «   Verstanden » @ 270,784
+icône ← «  Zurück » @ 105,868
+icône « Weiter  » → @ 438,868
+icône ↶ « Rückgängig » @ 64,953
+icône ↷ « Wiederholen » [désactivé] @ 176,953
+bouton ▶ « der Song » @ 287,953
+texte « 132 Tempo » @ 392,953
+icône (trois points reliés) « Teilen » @ 487,953
+onglet (ligne brisée et points) « Struktur » @ 49,1050
+onglet (touches de piano) « Sounds » [sélectionné] @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋯ « Mehr » @ 491,1050
+texte « ●  REC » @ 292,1140
+texte « ✎  Notieren » @ 398,1140
+texte « ⋯ » @ 492,1140
+texte « Feedback-Modus » @ 128,1140

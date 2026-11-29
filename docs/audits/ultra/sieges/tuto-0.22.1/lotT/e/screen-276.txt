@@ -1,0 +1,36 @@
+Écran 276 (540x1170)
+icône (dossier ouvert) ✓ « Mein Song » @ 116,42
+bouton « Pro » @ 262,42
+bouton ● @ 337,42
+bouton ▶ « dieser Teil » @ 416,42
+icône (trois points reliés) @ 495,42
+bouton « 132 BPM » @ 46,123
+icône (flèches en boucle) « Drop Takt 1/8 » ▾ @ 172,123
+bouton (flèches en boucle) « Loop » [allumé, état « an »] @ 383,123
+bouton « ? » @ 495,123
+image (courbe) @ 0,0
+texte « Gespeichert in Musik › BenStudio: Mein-Song-club-20261129-085826.m4a » [coupé] @ 270,188
+texte « Teile deinen Track Fast fertig! · Pro » @ 186,264
+icône (liste) « Kapitel » @ 399,265
+icône ⌄ @ 483,265
+texte « Fast fertig! » @ 101,353
+bouton ▶ «  Meinen Song anhören » @ 270,421
+texte « Noch 10 Schritte. Tippe auf einen, um hinzugehen: » @ 270,507
+bouton « Kapitel 5/16 · Der Bass Du bist dran: „Auf die nächsten Takte kopieren“, dann schreib Takt 4: G♭ (die kleine Sekunde) und das F eine Oktave höher, um die Phrase abzuschließen. Nochmal „Kopieren“. » → @ 270,604
+bouton « Kapitel 7/16 · Das Riff Du bist dran: Erstell die Melodie-Spur (Sound „Gefilterter Lead“) und schreib das 2-taktige Riff: tiefes F, hohes F, tiefes F, dann dasselbe, mit A♭ am Schluss. „Auf die nächsten Takte kopieren“. » → @ 270,708
+bouton « Kapitel 7/16 · Das Riff Du bist dran: Tippe auf der Melodie-Spur auf „Sound der Spur einstellen ↓“: Dieser Knopf ist ganz oben auf der Notenseite, direkt unter „Tastatur“ und „Noten“ (scroll die Seite nach oben, um ihn zu sehen). Dann dreh „Cutoff“ und „Resonanz“ jeweils um mindestens 15 auf: Das Riff pfeift und beißt. » → [coupé] @ 270,794
+bouton ← «  Zurück zum Schritt » @ 270,868
+icône ↶ « Rückgängig » @ 64,953
+icône ↷ « Wiederholen » [désactivé] @ 176,953
+bouton ▶ « der Song » @ 287,953
+texte « 132 Tempo » @ 392,953
+icône (trois points reliés) « Teilen » @ 487,953
+onglet (ligne brisée et points) « Struktur » @ 49,1050
+onglet (touches de piano) « Sounds » @ 160,1050
+onglet (curseurs) « Mix » [sélectionné] @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋯ « Mehr » @ 491,1050
+texte « ●  REC » @ 292,1140
+texte « ✎  Notieren » @ 398,1140
+texte « ⋯ » @ 492,1140
+texte « Feedback-Modus » @ 128,1140

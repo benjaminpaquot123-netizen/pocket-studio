@@ -1,0 +1,9 @@
+welcome
+mode_step
+dialogue:tuto_chooser
+tab_Sons
+dialogue:tempo_sheet
+dialogue:tuto_key_sheet
+rhythm/tab_Sons
+dialogue:roll_menu
+dialogue:track_add_sheet

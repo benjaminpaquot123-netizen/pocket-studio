@@ -1,0 +1,27 @@
+Écran 242 (540x1170)
+texte « Effekte · Pad 5 (Techno · Clap) » @ 270,89
+bouton « Raum » [coupé, sélectionné] @ 114,181
+bouton « Dreck » [coupé] @ 251,181
+bouton « Bewegung » [coupé] @ 407,181
+texte « ↑ Fern » @ 270,237
+texte « ← Dunkel » @ 126,530
+texte « ↓ Trocken » @ 270,530
+texte « Hell → » @ 413,530
+texte « Wisch mit dem Finger, um den Sound live zu verbiegen. Zweimal tippen: zurück zum Ausgangssound. » @ 270,612
+curseur [état « Neutral », à 50 %, poignée @ 106,717] @ 106,717
+texte « Farbe » @ 106,775
+texte « Neutral » @ 106,809
+curseur [état « 0 », à 0 %, poignée @ 176,717] @ 215,717
+texte « Dreck » @ 215,775
+texte « 0 » @ 214,809
+curseur [état « 0 », à 0 %, poignée @ 285,717] @ 324,717
+texte « Bewegung » @ 324,776
+texte « 0 » @ 324,810
+curseur [état « 0 », à 0 %, poignée @ 395,717] @ 434,717
+texte « Raum » @ 434,775
+texte « 0 » @ 434,809
+texte « Gemeinsames Reverb und Echo » @ 267,859
+texte « Reverb-Send » @ 243,924
+texte « 0 % » @ 453,925
+curseur [état « 0 % », à 0 %, poignée @ 51,981] @ 270,981
+texte « Schließen » @ 402,1098

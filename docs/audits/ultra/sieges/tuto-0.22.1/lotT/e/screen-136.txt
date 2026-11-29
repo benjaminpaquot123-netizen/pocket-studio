@@ -1,0 +1,47 @@
+Écran 136 (540x1170)
+icône « Mein Projekt 1 Gespeichert » ✓ @ 274,36
+bouton « Pro » @ 492,36
+bouton (dossier ouvert) @ 115,114
+bouton « A » ▾ @ 261,114
+bouton ● @ 337,114
+bouton ▶ « dieser Teil » @ 416,114
+icône (trois points reliés) @ 495,114
+bouton « 132 BPM » @ 46,195
+bouton « ? » @ 495,195
+onglet « Vocals Mikrofon » [coupé] @ 21,276
+onglet « Remix Trennen » @ 109,276
+bouton « Bass Plaits » @ 254,276
+bouton « Akkorde Pluck » ⋮ @ 420,276
+image ← @ 10,277
+image → @ 529,277
+texte « Teil: A » @ 62,345
+dessin [coupé] @ 69,379
+dessin @ 69,402
+dessin @ 69,432
+dessin @ 69,462
+texte « C4 » @ 69,492
+dessin @ 69,522
+dessin @ 69,552
+dessin @ 69,582
+dessin @ 69,612
+dessin @ 69,642
+dessin [coupé] @ 69,657
+dessin [coupé] @ 297,515
+texte « Der Stab (Akkorde) Kapitel 6/16 · Schritt 2/2 · Pro » @ 186,726
+icône (liste) « Kapitel » @ 399,727
+icône ⌃ @ 483,727
+bouton « Auf die nächsten Takte kopieren » → @ 270,857
+icône ↶ « Rückgängig » @ 64,953
+icône ↷ « Wiederholen » [désactivé] @ 176,953
+bouton ▶ « der Song » @ 287,953
+texte « 132 Tempo » @ 392,953
+icône (trois points reliés) « Teilen » @ 487,953
+onglet (ligne brisée et points) « Struktur » @ 49,1050
+onglet (touches de piano) « Sounds » [sélectionné] @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋯ « Mehr » @ 491,1050
+texte « ●  REC » @ 292,1140
+texte « ✎  Notieren » @ 398,1140
+texte « ⋯ » @ 492,1140
+texte « Feedback-Modus » @ 128,1140

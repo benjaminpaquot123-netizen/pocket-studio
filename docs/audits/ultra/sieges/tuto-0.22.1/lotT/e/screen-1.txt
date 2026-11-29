@@ -1,0 +1,12 @@
+Écran 1 (540x1170)
+bouton « 🇩🇪   Deutsch » ⌄ @ 392,78
+texte « BenStudio » @ 245,169
+texte « Dein Musikstudio, in deiner Tasche. » @ 324,241
+texte « Willkommen! Mach deine Musik auf deinem Gerät. Womit fangen wir an? » @ 270,375
+bouton (étincelles) « Mach mir einen Track Die App komponiert, du hörst zu und änderst. » @ 270,584
+bouton (chapeau de diplômé) « Ich lerne Du baust den ganzen Track selbst, Schritt für Schritt: Ich erkläre und prüfe. » @ 270,857
+bouton « ↓ 6 weitere » @ 411,1056
+texte « ●  REC » @ 292,1140
+texte « ✎  Notieren » @ 398,1140
+texte « ⋯ » @ 492,1140
+texte « Feedback-Modus » @ 128,1140

@@ -1,0 +1,28 @@
+Écran 14 (540x1170)
+dessin @ 270,36
+texte « Tonart des Tracks » @ 183,120
+texte « Schließen » @ 429,120
+texte « Tonart des Tracks: keine » @ 187,203
+texte « Tonleiter » @ 83,259
+bouton « Dur » @ 67,331
+bouton « Moll » @ 167,331
+bouton « Dorisch » @ 297,331
+bouton « Moll-Penta » @ 119,412
+bouton « Dur-Penta » @ 313,412
+bouton « Blues » @ 81,493
+bouton ✓ « Phrygisch » [sélectionné] @ 254,493
+bouton « Harmonisch Moll » @ 161,574
+texte « Grundton » @ 88,645
+bouton « C » @ 63,717
+bouton « C♯ » @ 150,717
+bouton « D » @ 237,717
+bouton « E♭ » @ 324,717
+bouton « E » @ 411,717
+bouton « F » @ 63,798
+bouton « F♯ » @ 150,798
+bouton « G » @ 237,798
+bouton « A♭ » @ 324,798
+bouton « A » @ 411,798
+bouton « B » @ 63,879
+bouton « H » @ 150,879
+image (rond coché) @ 58,988

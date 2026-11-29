@@ -1,0 +1,28 @@
+Écran 45 (540x1170)
+texte « Schlag 16 » @ 234,54
+icône ✕ @ 486,54
+texte « Velocity » @ 74,119
+bouton « Stark » [sélectionné] @ 79,185
+bouton « Mittel » @ 209,185
+bouton « Sanft » @ 339,185
+texte « Timing Schlag 16 » @ 228,250
+texte « +0 ms » @ 480,251
+curseur [état « +0 ms », à 50 %, poignée @ 270,316] @ 270,316
+texte « Roll » @ 43,381
+bouton « ×1 » [sélectionné] @ 58,447
+bouton « ×2 » @ 148,447
+bouton « ×3 » @ 240,447
+bouton « ×4 » @ 334,447
+bouton « ×6 » @ 427,447
+bouton « ×8 » @ 61,519
+texte « Triole » @ 57,584
+bouton « 3 auf 2 Felder » [désactivé] @ 136,650
+bouton « 6 auf den Schlag » [désactivé] @ 157,722
+bouton « ↗ Steigend » [désactivé] @ 118,803
+bouton « Gleich » [désactivé, sélectionné] @ 292,803
+bouton « ↘ Fallend » [désactivé] @ 106,875
+texte « Ganzer Schlag auf ×2 (1/32-Salve) » @ 270,973
+texte « Spielchance » @ 102,1055
+bouton « 100 % » [sélectionné] @ 84,1121
+bouton « 75 % » @ 216,1121
+bouton « 50 % » @ 341,1121

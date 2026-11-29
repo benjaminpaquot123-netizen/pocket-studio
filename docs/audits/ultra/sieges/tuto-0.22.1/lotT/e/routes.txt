@@ -1,0 +1,16 @@
+welcome
+mode_step
+dialogue:tuto_chooser
+tuto_panel/tab_Sons
+dialogue:tempo_sheet
+dialogue:tuto_key_sheet
+tab_Sons
+dialogue:roll_menu
+tuto_panel/tab_Structure
+tab_Structure
+dialogue:mode_switch
+dialogue:effects_box_20
+console/tab_Mix
+tuto_panel/tab_Mix
+dialogue:share_sheet
+dialogue:share_progress

@@ -1,0 +1,35 @@
+Écran 172 (540x1170)
+icône (dossier ouvert) ✓ « Mein Projekt 1 » @ 116,42
+bouton « Pro » @ 262,42
+bouton ● @ 337,42
+bouton ▶ « dieser Teil » @ 416,42
+icône (trois points reliés) @ 495,42
+bouton « 132 BPM » @ 46,123
+bouton « ? » @ 495,123
+onglet « Timeline » [désactivé] @ 106,194
+onglet « Teile » [sélectionné] @ 244,194
+texte « Die Teile verstehen Kapitel 9/16 · Schritt 7/7 · Pro » @ 186,282
+icône (liste) « Kapitel » @ 399,283
+icône ⌄ @ 483,283
+texte « Beispiel übersprungen, ohne es anzuhören. » @ 270,407
+texte « Schau dir die Karte an: Jedes Feld ist ein Teil, mit seiner Länge in Takten. Die Kurve zeigt die Energie. » @ 270,526
+texte « Energie » [coupé] @ 69,616
+texte « ▸ Warum? » @ 270,658
+icône « Weiterlesen » ⌄ @ 270,712
+bouton ✓ «   Verstanden » @ 270,784
+icône ← «  Zurück » @ 105,868
+icône « Weiter  » → @ 438,868
+icône ↶ « Rückgängig » @ 64,953
+icône ↷ « Wiederholen » [désactivé] @ 176,953
+bouton ▶ « der Song » @ 287,953
+texte « 132 Tempo » @ 392,953
+icône (trois points reliés) « Teilen » @ 487,953
+onglet (ligne brisée et points) « Struktur » [sélectionné] @ 49,1050
+onglet (touches de piano) « Sounds » @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋯ « Mehr » @ 491,1050
+texte « ●  REC » @ 292,1140
+texte « ✎  Notieren » @ 398,1140
+texte « ⋯ » @ 492,1140
+texte « Feedback-Modus » @ 128,1140

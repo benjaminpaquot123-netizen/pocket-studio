@@ -1,0 +1,46 @@
+Écran 259 (540x1170)
+icône (dossier ouvert) ✓ « Mein Projekt 1 » @ 116,42
+bouton « Pro » @ 262,42
+bouton ● @ 337,42
+bouton ▶ « dieser Teil » @ 416,42
+icône (trois points reliés) @ 495,42
+bouton « 132 BPM » @ 46,123
+icône (flèches en boucle) « Drop Takt 1/8 » ▾ @ 172,123
+bouton (flèches en boucle) « Loop » [allumé, état « an »] @ 383,123
+bouton « ? » @ 495,123
+image (courbe) @ 0,0
+texte « Schieb einen Fader für die Lautstärke; tippe auf einen Spurnamen für Effekte und Kurven. » [coupé] @ 270,183
+texte « Drums » [coupé] @ 63,270
+bouton (haut-parleur et ondes) [coupé, allumé, état « an »] @ 36,332
+bouton (casque) [coupé, état « aus »] @ 84,332
+texte « Acid 303 » @ 177,270
+bouton (haut-parleur et ondes) [coupé, allumé, état « an »] @ 150,332
+bouton (casque) [coupé, état « aus »] @ 204,332
+texte « Bass » @ 297,270
+bouton (haut-parleur et ondes) [coupé, allumé, état « an »] @ 270,332
+bouton (casque) [coupé, état « aus »] @ 324,332
+texte « Akkorde » @ 417,270
+bouton (haut-parleur et ondes) [coupé, allumé, état « an »] @ 390,332
+bouton (casque) [coupé, état « aus »] @ 444,332
+texte « Der Mix Kapitel 14/16 · Schritt 2/3 · Pro » @ 186,418
+icône (liste) « Kapitel » @ 399,419
+icône ⌄ @ 483,419
+texte « Anhaltspunkt: Während des Drops dürfen die VU-Meter im Mixer nicht im Roten bleiben. Wird eine Spur rot, zieh ihren Fader runter. » @ 270,594
+texte « ▸ Warum? » @ 270,715
+bouton ✓ «   Verstanden » @ 270,784
+icône ← «  Zurück » @ 105,868
+icône « Weiter  » → @ 438,868
+icône ↶ « Rückgängig » @ 64,953
+icône ↷ « Wiederholen » [désactivé] @ 176,953
+bouton ▶ « der Song » @ 287,953
+texte « 132 Tempo » @ 392,953
+icône (trois points reliés) « Teilen » @ 487,953
+onglet (ligne brisée et points) « Struktur » @ 49,1050
+onglet (touches de piano) « Sounds » @ 160,1050
+onglet (curseurs) « Mix » [sélectionné] @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋯ « Mehr » @ 491,1050
+texte « ●  REC » @ 292,1140
+texte « ✎  Notieren » @ 398,1140
+texte « ⋯ » @ 492,1140
+texte « Feedback-Modus » @ 128,1140

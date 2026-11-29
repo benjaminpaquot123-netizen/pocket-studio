@@ -1,0 +1,6 @@
+lang=de device=phone360 font=130
+lang=en device=phone411 font=100
+lang=en device=tablet8 font=100
+lang=es device=phone font=200
+lang=fr device=phone360 font=130
+lang=fr device=phone411 font=100

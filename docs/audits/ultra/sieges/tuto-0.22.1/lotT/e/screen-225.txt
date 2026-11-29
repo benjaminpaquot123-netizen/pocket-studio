@@ -1,0 +1,6 @@
+Écran 225 (540x1170)
+texte « Modus dieses Projekts » @ 259,152
+texte « Dein Song ändert sich nicht: nur die Bildschirme und Wörter ändern sich. Dieses Projekt behält den gewählten Modus. » @ 270,289
+bouton « Einfach Zum Einstieg: 5 Tabs, große Knöpfe und Alltagswörter. » @ 270,521
+bouton « Pro Gerade aktiv Für mehr: alle Werkzeuge, Struktur, Sounds, Mix und Live. » @ 270,807
+texte « Schließen » @ 405,1007

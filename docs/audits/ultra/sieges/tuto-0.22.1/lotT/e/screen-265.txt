@@ -1,0 +1,39 @@
+Écran 265 (540x1170)
+icône (dossier ouvert) ✓ « Mein Projekt 1 » @ 116,42
+bouton « Pro » @ 262,42
+bouton ● @ 337,42
+bouton ▶ « dieser Teil » @ 416,42
+icône (trois points reliés) @ 495,42
+bouton « 132 BPM » @ 46,123
+icône (flèches en boucle) « Drop Takt 1/8 » ▾ @ 172,123
+bouton (flèches en boucle) « Loop » [allumé, état « an »] @ 383,123
+bouton « ? » @ 495,123
+image (courbe) @ 0,0
+texte « Ziel-Lautheit » [coupé] @ 126,179
+bouton « ? » [coupé] @ 232,180
+bouton « Auto (Stil) · −9 LUFS » @ 204,246
+bouton « Club · −8 LUFS » [sélectionné] @ 168,327
+bouton « Streaming · −14 LUFS » @ 213,408
+bouton « Apple Music · −16 LUFS » @ 227,489
+bouton « Frei » @ 92,570
+bouton « Aus » @ 202,570
+texte « Laut wie im Club (−8 LUFS), gemessen an der lautesten Stelle. Der Ausgang steigt sanft dorthin; der Export kommt so nah heran, wie es geht, ohne den Klang zu zerdrücken. » [coupé] @ 270,656
+texte « Das Mastering Kapitel 15/16 · Erledigt · Pro » @ 186,744
+icône (liste) « Kapitel » @ 399,745
+icône ⌃ @ 483,745
+icône (coupe) « Bravo, Kapitel geschafft! » @ 148,857
+icône « Nächstes Kapitel » → @ 397,857
+icône ↶ « Rückgängig » @ 64,953
+icône ↷ « Wiederholen » [désactivé] @ 176,953
+bouton ▶ « der Song » @ 287,953
+texte « 132 Tempo » @ 392,953
+icône (trois points reliés) « Teilen » @ 487,953
+onglet (ligne brisée et points) « Struktur » @ 49,1050
+onglet (touches de piano) « Sounds » @ 160,1050
+onglet (curseurs) « Mix » [sélectionné] @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋯ « Mehr » @ 491,1050
+texte « ●  REC » @ 292,1140
+texte « ✎  Notieren » @ 398,1140
+texte « ⋯ » @ 492,1140
+texte « Feedback-Modus » @ 128,1140

@@ -1,0 +1,51 @@
+Écran 214 (540x1170)
+icône (dossier ouvert) ✓ « Mein Projekt 1 » @ 116,42
+bouton « Pro » @ 262,42
+bouton ● @ 337,42
+bouton ▶ « dieser Teil » @ 416,42
+icône (trois points reliés) @ 495,42
+bouton « 132 BPM » @ 46,123
+icône (flèches en boucle) « Ende Takt 1/8 » ▾ @ 172,123
+bouton (flèches en boucle) « Loop » [allumé, état « an »] @ 383,123
+bouton « ? » @ 495,123
+onglet « Timeline » @ 106,204
+onglet « Teile » [sélectionné] @ 244,204
+bouton « Song-Akkorde B · Intro Fm  Fm  Fm  Fm  Fm  Fm  Fm  Fm A · Groove Fm  Fm  Fm  G♭  Fm  Fm  Fm  G♭ C · Intro 2 Fm  Fm  Fm  G♭  Fm  Fm  Fm  G♭ D · Drop Fm  Fm  Fm  G♭  Fm  Fm  Fm  G♭ E · Break Fm  Fm  Fm  G♭  Fm  Fm  Fm  G♭ F · Build-up Fm  Fm  Fm  G♭ … und 2 weitere Teile Tippe, um die Akkorde des ganzen Songs zu ändern. » [coupé] @ 270,252
+icône ▶ @ 78,324
+texte « B · Intro 16 Takte » @ 198,324
+icône − [désactivé] @ 318,324
+icône + [désactivé] @ 390,324
+icône ⋮ @ 462,324
+texte « A · Groove 8 Takte » @ 198,439
+icône ▶ @ 78,439
+icône − [désactivé] @ 318,439
+icône + [désactivé] @ 390,439
+icône ⋮ @ 462,439
+icône ▶ @ 78,554
+texte « B · Intro 16 Takte » @ 198,554
+icône − [désactivé] @ 318,554
+icône + [désactivé] @ 390,554
+icône ⋮ @ 462,554
+texte « C · Intro 2 16 Takte » [coupé] @ 198,633
+icône ▶ [coupé] @ 78,642
+icône − [désactivé, coupé] @ 318,648
+icône + [désactivé, coupé] @ 390,648
+icône ⋮ [coupé] @ 462,648
+texte « Ordne deine Teile Kapitel 11/16 · Schritt 2/2 · Pro » @ 186,726
+icône (liste) « Kapitel » @ 399,727
+icône ⌃ @ 483,727
+icône « Du bist dran: Gib die Längen ein: Intro 16 Takte, Intro 2 16, Drop 32, Break 12, Build-up 4, Drop 2 32 und Ende 16 („Empfohlene Längen setzen“ macht alles auf einmal). Lesen » ⌃ @ 270,857
+icône ↶ « Rückgängig » @ 64,953
+icône ↷ « Wiederholen » [désactivé] @ 176,953
+bouton ▶ « der Song » @ 287,953
+texte « 132 Tempo » @ 392,953
+icône (trois points reliés) « Teilen » @ 487,953
+onglet (ligne brisée et points) « Struktur » [sélectionné] @ 49,1050
+onglet (touches de piano) « Sounds » @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋯ « Mehr » @ 491,1050
+texte « ●  REC » @ 292,1140
+texte « ✎  Notieren » @ 398,1140
+texte « ⋯ » @ 492,1140
+texte « Feedback-Modus » @ 128,1140

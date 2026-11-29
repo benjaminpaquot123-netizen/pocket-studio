@@ -1,0 +1,18 @@
+Écran 268 (540x1170)
+dessin @ 270,123
+texte « Bereit zum Teilen? » @ 234,195
+icône ✕ @ 474,195
+champ « Name des Songs (und des Projekts) » contenu « Mein Song » @ 270,304
+icône ✕ @ 474,312
+texte « 8 Teile (mit Wiederholungen: 9) » @ 200,438
+texte « 4:36 » @ 71,477
+bouton ▶ «  Anhören » @ 398,500
+texte « Lautstärke: −8,0, laut, wie Clubmusik » @ 152,536
+texte « Details » @ 176,597
+bouton « ? » @ 251,597
+interrupteur « „Teilen“ benennt auch das Projekt „Mein Projekt 1“ um. » [coché] @ 270,676
+bouton « M4A · zum Teilen » [sélectionné] @ 173,784
+bouton « WAV · max. Qualität » @ 189,865
+bouton (trois points reliés) «   Teilen » @ 270,961
+bouton (dossier) « Meine Dateien Finden und erneut senden: M4A, WAV, Video, .zip » › @ 247,1095
+bouton « ? » @ 487,1095

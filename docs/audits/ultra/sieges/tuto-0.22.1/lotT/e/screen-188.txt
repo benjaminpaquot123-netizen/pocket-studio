@@ -1,0 +1,37 @@
+Écran 188 (540x1170)
+icône (dossier ouvert) ✓ « Mein Projekt 1 » @ 116,42
+bouton « Pro » @ 262,42
+bouton ● @ 337,42
+bouton ▶ « dieser Teil » @ 416,42
+icône (trois points reliés) @ 495,42
+bouton « 132 BPM » @ 46,123
+bouton « ? » @ 495,123
+onglet « Timeline » [désactivé] @ 106,204
+onglet « Teile » [sélectionné] @ 244,204
+texte « Hinzufügen: » [coupé] @ 123,252
+bouton « + A · Groove » @ 163,323
+bouton « + B · Intro » @ 395,323
+bouton « + C · Intro 2 » @ 158,415
+bouton « + D · Drop » @ 387,415
+bouton « + E · Break » @ 151,507
+bouton « + F · Build-up » @ 169,599
+bouton « + G · Drop 2 » [coupé] @ 159,657
+bouton « + H · Ende » [coupé] @ 391,657
+texte « Ordne deine Teile Kapitel 11/16 · Schritt 1/2 · Pro » @ 186,726
+icône (liste) « Kapitel » @ 399,727
+icône ⌃ @ 483,727
+icône « Du bist dran: Füg in „Struktur“ der Reihe nach Intro, Intro 2, Drop, Break, Build-up, Drop 2 und Ende hinzu (jeder Teil kommt mit der Länge seines Loops, 8 Takte oder 4 fürs Build-up; der nächste Schritt stellt die Längen ein). Lesen » ⌃ @ 270,857
+icône ↶ « Rückgängig » @ 64,953
+icône ↷ « Wiederholen » [désactivé] @ 176,953
+bouton ▶ « der Song » @ 287,953
+texte « 132 Tempo » @ 392,953
+icône (trois points reliés) « Teilen » @ 487,953
+onglet (ligne brisée et points) « Struktur » [sélectionné] @ 49,1050
+onglet (touches de piano) « Sounds » @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋯ « Mehr » @ 491,1050
+texte « ●  REC » @ 292,1140
+texte « ✎  Notieren » @ 398,1140
+texte « ⋯ » @ 492,1140
+texte « Feedback-Modus » @ 128,1140

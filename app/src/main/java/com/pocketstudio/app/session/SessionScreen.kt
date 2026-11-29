@@ -438,13 +438,18 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
         var anchor by remember { mutableStateOf<Pair<Float, Int>?>(null) }
         var addRowY by remember { mutableStateOf(0f) }
         var added by remember { mutableStateOf(false) }
-        fun touched() { added = true; anchor = addRowY to (ui.song.size + 1) }
+        // Tour 9, T3 (ch11, a short view over the tuto's panel): set when the add's own scroll kept the buttons in place
+        // (the screen took all of it); the buttons' bring-into-view below then moved them again, away from the finger.
+        var compensated by remember { mutableStateOf(false) }
+        fun touched() { added = true; compensated = false; anchor = addRowY to (ui.song.size + 1) }
         LaunchedEffect(ui.song.size) {
             if (added) {
                 added = false
                 androidx.compose.runtime.withFrameNanos { }
                 anchor = null
-                runCatching { addRow.bringIntoView() }
+                // The buttons kept their place: bringing them into view again moved them off the finger (T3).
+                if (!compensated) runCatching { addRow.bringIntoView() }
+                compensated = false
                 // A no-op when both fit; otherwise the new part wins, the buttons start right under it.
                 runCatching { lastRow.bringIntoView() }
             }
@@ -461,7 +466,8 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
                         anchor = null
                         // Content up by what it moved down: a drag of the same length upwards, given to the screen's scroll.
                         val push = androidx.compose.ui.geometry.Offset(0f, wait.first - y)
-                        scroller.dispatchPostScroll(androidx.compose.ui.geometry.Offset.Zero, push, androidx.compose.ui.input.nestedscroll.NestedScrollSource.UserInput)
+                        val took = scroller.dispatchPostScroll(androidx.compose.ui.geometry.Offset.Zero, push, androidx.compose.ui.input.nestedscroll.NestedScrollSource.UserInput)
+                        compensated = kotlin.math.abs(took.y - push.y) < 1f
                     } else addRowY = y
                 }
                 .spot("song_add").testTag("song_add"),

@@ -1,4 +1,4 @@
-lang=pt
+lang=pt-BR
 device=phone
 font=130
 fresh=reel

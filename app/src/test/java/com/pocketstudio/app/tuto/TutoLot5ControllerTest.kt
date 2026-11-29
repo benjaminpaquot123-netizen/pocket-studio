@@ -116,6 +116,31 @@ class TutoLot5ControllerTest {
         assertEquals("key", c.ui.value!!.current.id)
     }
 
+    /**
+     * Tour 9 (T19, blocker): « Suivant » on a step only the user can tick (« Regarde la carte », a manual step) neither
+     * ticked nor warned: it stayed in what is left, chapter 9 counted missing, no « Bravo » at the end. It ticks now.
+     */
+    @Test
+    fun suivantOnAManualStepTicksIt() {
+        val techno = TutoTarget.of("techno")!!
+        val flow = MutableStateFlow(techno.blank())
+        val c = controller(flow)
+        // The seat played Pro (its examples hold nothing back): chapter 9 is then its two manual steps.
+        c.start("techno", TutoLevel.Pro)
+        idle()
+        goTo(c, "brick")
+        c.next(); idle()
+        assertTrue("brick ticked by « Suivant »", "brick" in c.ui.value!!.progress.done)
+        goTo(c, "map_phrases")
+        val chapter = c.ui.value!!.chapter
+        c.next(); idle()
+        val ui = c.ui.value!!
+        assertTrue("map_phrases ticked by « Suivant »", "map_phrases" in ui.progress.done)
+        assertFalse("map_phrases no longer left", ui.left.any { it.id == "map_phrases" })
+        assertTrue("nothing left in chapter ${chapter + 1}", ui.chapters[chapter].steps.all { ui.settled(it) })
+        assertNull("no « Exemple passé » words on a manual step", ui.made?.takeIf { "Exemple" in it })
+    }
+
     /** c/202-224: seven parts in the order shown, no second Montée, not a word; what is wrong is said. */
     @Test
     fun aWrongOrderIsSaid() {

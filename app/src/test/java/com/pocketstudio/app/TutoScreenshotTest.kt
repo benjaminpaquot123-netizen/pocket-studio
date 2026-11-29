@@ -121,6 +121,12 @@ class TutoScreenshotTest {
         com.pocketstudio.app.tuto.TutoKeySheetContent(com.pocketstudio.model.Harmony(), com.pocketstudio.model.tuto.TutoTarget.of("jump_up")!!.harmony, {}, {})
     }
 
+    /** Tour 9, T25: the key sheet with a key chosen: the chosen chips ticked, the same size as before. */
+    @Test
+    fun keySheetChosen() = shoot("key_sheet_chosen") {
+        com.pocketstudio.app.tuto.TutoKeySheetContent(com.pocketstudio.model.Harmony(root = 5, scale = com.pocketstudio.model.Scale.Phrygian, lock = true), com.pocketstudio.model.tuto.TutoTarget.of("jump_up")!!.harmony, {}, {})
+    }
+
     /** At 130 % and right to left (Arabic): the bar still reads and nothing is cut. */
     @Test
     fun barAt130Rtl() = shoot("step_130_rtl") {

@@ -65,7 +65,9 @@ internal fun PlaitsPanel(ui: InstrumentUi) {
         }
         if (asked != null) {
             // Dashed and found by the step's ring and « Montre-moi », as the synth's own knob would be.
-            Column(Modifier.fillMaxWidth().spot("synth_knob_$asked").then(com.pocketstudio.app.tuto.tutoDashed()).padding(6.dp).testTag("tuto_knob_$asked")) { body() }
+            // Tour 9, T22: the step's other knobs (« Résonance », drawn over « Coupure ») kept in sight with this one.
+            val others = com.pocketstudio.app.tuto.TutoHints.knobs.filter { it != asked }.map { "synth_knob_$it" }
+            Column(Modifier.fillMaxWidth().spot("synth_knob_$asked", revealFrom = others).then(com.pocketstudio.app.tuto.tutoDashed()).padding(6.dp).testTag("tuto_knob_$asked")) { body() }
         } else body()
     }
 }

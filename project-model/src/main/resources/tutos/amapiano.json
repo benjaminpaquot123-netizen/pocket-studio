@@ -69,7 +69,7 @@
         {
           "id": "kick_do",
           "text": "À toi : sur le pad « Kick », touche les 4 cases en pointillé : un kick doux et rond sur chaque temps.",
-          "textPro": "À toi : le kick sur les 4 temps, en « Moyen » : il laisse la place au log drum.",
+          "textPro": "À toi : le kick sur les 4 temps, en « Moyen » (appui long) : il laisse la place au log drum.",
           "check": "lane:kick",
           "spot": "rhythm.pattern",
           "target": "kick",

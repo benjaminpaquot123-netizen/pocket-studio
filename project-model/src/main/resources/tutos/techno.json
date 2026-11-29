@@ -120,7 +120,7 @@
         },
         {
           "id": "clap_2",
-          "text": "À toi : mets en « Doux » ce dernier coup du pad « Clap ».",
+          "text": "À toi : appui long sur ce dernier coup du pad « Clap », puis « Doux ».",
           "levels": "f",
           "check": "lane:clap",
           "spot": "rhythm.pattern",
@@ -513,8 +513,8 @@
         },
         {
           "id": "gap",
-          "text": "À toi : à la fin de la Montée, efface les 4 coups du pad « Clap » du dernier temps.",
-          "textPro": "À toi : dans la partie « Montée », dernière mesure, efface les 3 coups du pad « Charley » sur le dernier temps (touche les 3 croix rouges) : un temps de silence juste avant le Drop 2. C'est une transition (le petit passage qui annonce la partie suivante).",
+          "text": "À toi : à la fin de la Montée, efface les coups du dernier temps : un silence avant le Drop 2.",
+          "textPro": "À toi : dans la partie « Montée », dernière mesure, efface les coups du dernier temps (touche chaque croix rouge) : un temps de silence juste avant le Drop 2. C'est une transition (le petit passage qui annonce la partie suivante).",
           "why": "C'est une transition (le passage vers la partie suivante) : un silence juste avant le Drop 2. Un temps de rien, et le Drop 2 paraît deux fois plus fort.",
           "check": "gap",
           "spot": "rhythm.pattern",

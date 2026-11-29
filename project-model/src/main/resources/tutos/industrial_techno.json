@@ -67,7 +67,7 @@
         {
           "id": "kick_do",
           "text": "À toi : sur le pad « Kick », touche les cases en pointillé : une par temps, et deux coups doux avant les temps 2 et 4.",
-          "textPro": "À toi : le kick sur chaque temps, avec ses deux kicks fantômes (en « Doux ») avant 2 et 4.",
+          "textPro": "À toi : un kick par temps, plus deux kicks fantômes avant 2 et 4 (appui long, « Doux »).",
           "why": "Les kicks fantômes donnent le balancement d'une machine qui tourne mal.",
           "check": "lane:kick",
           "spot": "rhythm.pattern",

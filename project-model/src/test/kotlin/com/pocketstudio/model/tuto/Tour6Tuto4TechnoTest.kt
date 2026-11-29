@@ -274,6 +274,9 @@ class Tour6Tuto4TechnoTest {
             if (!TutoChecks.done(s, p, target)) p = TutoChecks.show(s, p, target) ?: error("${s.id}: no Montre-moi")
         }
         val gap = step("gap")
+        // Tour 9, T23: a gap with no target crosses out the user's own hits, which no fixed words can name
+        // (Tour7TutoGapWordsMatchCrossesTest holds that it then names no pad and no count).
+        if (gap.target.isBlank()) return
         val words = gap.textFor(TutoLevel.Pro)
         val d = p.switchScene(p.allScenes.indexOfFirst { it.label == "Montée" }).drums
         val cells = TutoChecks.gapCells(gap, target)
@@ -403,14 +406,15 @@ class Tour6Tuto4TechnoTest {
         val crosses = TutoChecks.toErase(step("gap"), p.switchScene(montee), target)!!.values.sumOf { it.size }
         if (crosses == 0) bad += "gap: nothing to erase in the Montée"
         val gap = step("gap")
-        for (fr in listOf(gap.textFor(TutoLevel.Pro))) for (t in listOf(fr) + langs.map { tr(it, fr) }) {
+        // Tour 9, T23: with no target, the crosses are the user's own hits: no fixed count (Tour7TutoGapWordsMatchCrossesTest).
+        if (gap.target.isNotBlank()) for (fr in listOf(gap.textFor(TutoLevel.Pro))) for (t in listOf(fr) + langs.map { tr(it, fr) }) {
             if (!Regex("(?<![\\d−-])$crosses(?!\\d)").containsMatchIn(t)) bad += "gap: the $crosses crosses not counted: $t"
         }
         // Tour 8 (T0c): the Facile words count theirs too (Tour7TutoGapWordsMatchCrossesTest holds the French count);
         // every translation says the same number.
         val facile = gap.textFor(TutoLevel.Facile)
         val counted = Regex("(?<![\\d−-])(\\d+)(?!\\d)").findAll(facile).map { it.value }.toList()
-        if (counted.isEmpty()) bad += "fr Facile gap: no count: $facile"
+        if (counted.isEmpty() && gap.target.isNotBlank()) bad += "fr Facile gap: no count: $facile"
         for (l in langs) tr(l, facile).let { t ->
             for (n in counted) if (!Regex("(?<![\\d−-])$n(?!\\d)").containsMatchIn(t)) bad += "${l.code} Facile gap: no « $n »: $t"
         }

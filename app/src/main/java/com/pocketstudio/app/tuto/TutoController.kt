@@ -232,6 +232,8 @@ class TutoController(
     /** The "changed:…" step's signature when it began (kept in memory: a restart takes it afresh). */
     private var baseline: Pair<String, Any?>? = null
     private var listenJob: Job? = null
+    /** Tour 9, T1: the step whose example began to play (some of it heard), so « Suivant » does not say it was skipped. */
+    private var listenedStep: String? = null
     private var demoJob: Job? = null
 
     /** The step whose « Suivant » already said what leaving it undone costs (the next touch lets it go). */
@@ -357,10 +359,14 @@ class TutoController(
         val at = flat.indexOf(u.current)
         // Tour 6 (N19, grave): an example left by « Suivant » was never counted, and the end held five of them without a
         // word. « Suivant » on an example counts it: the user chose to go on (nothing to make, nothing to check).
-        if (by > 0 && u.current.listening && u.current.id !in u.progress.done) {
+        // Tour 9 (T19, blocker): a step only the user can tick (« Regarde la carte ») left by « Suivant » stayed undone
+        // without a word: chapter 9 counted missing, no « Bravo » at the end. « Suivant » there is the user's « C'est fait ».
+        if (by > 0 && (u.current.listening || u.current.manual) && u.current.id !in u.progress.done) {
             markDone()
             // Tour 7 (D7): counted, and said so (« Weiter » on an example never heard ticked it without a word).
-            _ui.value = _ui.value?.copy(made = com.pocketstudio.model.i18n.tr("Exemple passé sans l'écouter."))
+            // Tour 9, T1: not when it plays, is being made, or began to play (« Suivant » while listening said it was skipped).
+            val heardSome = u.playing || u.preparing || listenedStep == u.current.id || player.heard() > 0
+            if (u.current.listening && !heardSome) _ui.value = _ui.value?.copy(made = com.pocketstudio.model.i18n.tr("Exemple passé sans l'écouter."))
             return
         }
         // N23: the chapter's « Bravo » on a step before its last one (done before): « Chapitre suivant » is the next chapter.
@@ -834,6 +840,7 @@ class TutoController(
             }
             _ui.value = _ui.value?.copy(preparing = false, playing = played, failed = !played)
             if (!played) return@launch
+            listenedStep = step.id
             // Ticked once half of it (or 2 s) went out to the speakers; nothing out after 3 s: said.
             val enough = minOf(frames / 2, 2L * OfflineExport.SAMPLE_RATE)
             var waited = 0L

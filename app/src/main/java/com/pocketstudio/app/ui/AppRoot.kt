@@ -2010,6 +2010,21 @@ fun AppRoot() {
             else -> Unit
         }
     }
+    // Tour 9 (T15): the kit's card came back on every step, over the words' definitions. It shows on the step it first
+    // came on; going on to another step without an answer is « Plus tard » (the built-in sounds, the card gone for good).
+    val tutoKitCardUp = tutoKitFailed || tutoKitOffer == com.pocketstudio.model.tuto.TutoKit.Offer.Ask ||
+        (tutoKitOffer as? com.pocketstudio.model.tuto.TutoKit.Offer.Download)?.missing?.isNotEmpty() == true
+    var tutoKitFirstStep by rememberSaveable(tutoKitStyle) { mutableStateOf<String?>(null) }
+    val tutoKitStepNow = tutoKitUi?.current?.id
+    LaunchedEffect(tutoKitStepNow, tutoKitCardUp) {
+        if (!tutoKitCardUp || tutoKitStepNow == null) return@LaunchedEffect
+        val first = tutoKitFirstStep
+        if (first == null) tutoKitFirstStep = tutoKitStepNow
+        else if (first != tutoKitStepNow && !tutoKitAsked) {
+            tutoKitFailed = false
+            tuto.setKit(com.pocketstudio.model.tuto.TutoProgress.KIT_BUILT_IN)
+        }
+    }
     // « Recommencer le tuto » (owner, 2A): a new empty project, the same style and level; this one is kept.
     val restartTuto: () -> Unit = { tuto.saved?.let { startTuto(it.style, it.level) } }
     // The key step's own sheet, and the control « Je le fais » rings a moment.

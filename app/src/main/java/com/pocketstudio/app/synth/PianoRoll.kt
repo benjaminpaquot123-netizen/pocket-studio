@@ -484,6 +484,7 @@ fun PianoRoll(
                         hints.filter { h -> clip.notes.none { n -> n.pitch == h.pitch && n.start == h.start } }, hScroll, stepWidth, barSteps,
                         bars = ((clip.steps + barSteps - 1) / barSteps).coerceAtLeast(1), trackName = trackName, copy = copyMotif,
                         vScroll = rollV, rowHeight = rowHeight, high = maxOf(HIGH, clip.notes.maxOfOrNull { it.pitch } ?: HIGH),
+                        low = minOf(LOW, clip.notes.minOfOrNull { it.pitch } ?: LOW),
                         sight = rollSight.value, chords = chordMode,
                     )
                 }
@@ -1561,6 +1562,8 @@ private fun TutoNotesLeft(
     left: List<Note>, hScroll: androidx.compose.foundation.ScrollState, stepWidth: androidx.compose.ui.unit.Dp, barSteps: Int, bars: Int,
     trackName: String?, copy: (() -> Unit)?,
     vScroll: androidx.compose.foundation.ScrollState? = null, rowHeight: androidx.compose.ui.unit.Dp = 0.dp, high: Int = HIGH,
+    /** The roll's lowest row (with [high], the rows drawn). */
+    low: Int = LOW,
     /** Tour 6 lot 1: the rows in sight from the roll's top (pixels; null: all of its height). */
     sight: ClosedFloatingPointRange<Float>? = null,
     /** « Accords » on: one touch writes a dotted chord (N8: the line counts touches, not notes). */
@@ -1572,7 +1575,10 @@ private fun TutoNotesLeft(
     // Tour 6 lot 1 (T4, N4): « in sight » is drawn whole in the rows above the tutorial's panel. One rule for the bar
     // and the rows ([com.pocketstudio.model.tuto.TutoRollHint]), read where it is drawn: a scroll recomposes this line only.
     // Control « tuto2 », seat a: [also], a dotted note of the time in sight out of the rows while others are in sight.
-    val ways by remember(left, rowPx, high, vScroll, sight, stepPx, barSteps) {
+    // Tour 9, T16: read off the notes a touch aims at, as the grid does ([aimedNotes]: with « Accords » on, each dotted
+    // chord's bottom note; the upper ones above the rows said « ↑ » with every chord's bottom note in sight), in the rows drawn.
+    val aimed = remember(left, chords, low, high) { aimedNotes(left, chords).filter { it.pitch in low..high } }
+    val ways by remember(aimed, rowPx, high, vScroll, sight, stepPx, barSteps) {
         androidx.compose.runtime.derivedStateOf {
             val v = vScroll
             val rows = v != null && v.viewportSize != 0
@@ -1581,11 +1587,11 @@ private fun TutoNotesLeft(
                 top = (v?.value ?: 0) + (sight?.start ?: 0f), bottom = (v?.value ?: 0) + (sight?.endInclusive ?: (v?.viewportSize ?: 0).toFloat()),
                 stepPx = stepPx, rowPx = if (rows) rowPx else 0f, high = high,
             )
-            val way = com.pocketstudio.model.tuto.TutoRollHint.way(left, shown, barSteps)
-            val also = com.pocketstudio.model.tuto.TutoRollHint.also(left, shown, barSteps)
+            val way = com.pocketstudio.model.tuto.TutoRollHint.way(aimed, shown, barSteps)
+            val also = com.pocketstudio.model.tuto.TutoRollHint.also(aimed, shown, barSteps)
             // Tour 8 T0a/T0b (seat b, ja: « あと 8 個 » over 7 in sight, the 8th below the rows): the dotted notes in
             // sight while some are, the arrow of [also] saying one more is elsewhere; all of them when none is in sight.
-            val count = com.pocketstudio.model.tuto.TutoRollHint.counted(left, shown, barSteps)
+            val count = com.pocketstudio.model.tuto.TutoRollHint.counted(aimed, shown, barSteps)
             Triple(way, also, count)
         }
     }

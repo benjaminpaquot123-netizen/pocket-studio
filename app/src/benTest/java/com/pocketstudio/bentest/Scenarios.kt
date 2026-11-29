@@ -239,6 +239,19 @@ class Scenarios(
         "crete" to fmt(b.peakMax), "secondes" to b.reads / Ecoute.READS_PER_SECOND, "alertes" to b.alertes.size,
     )
 
+    /**
+     * Touches [tag] and waits for [done]; when nothing happened and [tag] is still there, the touch was lost (the phone
+     * dropped it, report 0.22.1-3): one more touch, written in the notebook. Only for gestures that change the project
+     * by exactly one step, so a second touch never doubles a touch that worked: [done] is read first.
+     */
+    private fun toucherJusqua(tag: String, quoi: String, done: () -> Boolean) {
+        j.tap(tag)
+        if (attendre(2_500, done)) return
+        if (!j.exists(tag)) return
+        carnet.add(Carnet.NOTE, "", "$quoi : le toucher sur « $tag » n'a rien fait, essai 2")
+        j.tap(tag)
+    }
+
     private fun attendre(ms: Long, ok: () -> Boolean): Boolean {
         val end = System.currentTimeMillis() + ms
         while (true) {
@@ -380,7 +393,7 @@ class Scenarios(
             val shown = j.tagsMatching(chips).size
             j.tap("fx_add_$ch")
             j.await("fx_picker_$ch")
-            j.tap("fx_pick_${ch}_$EFFET")
+            toucherJusqua("fx_pick_${ch}_$EFFET", EFFET) { n(lu().effets) == n(before) + 1 }
             added = attendre(5_000) { n(lu().effets) == n(before) + 1 }
             chip = attendre(5_000) { j.tagsMatching(chips).size == shown + 1 }
             // The list closed, then the sheet: the studio as a user leaves it.
@@ -857,6 +870,9 @@ class Scenarios(
 
     private val UNDO = arrayOf("top_undo", "thumb_undo")
 
+    /** How long a pad heard is listened to more for its peak. */
+    private val PAD_ECOUTE_MS = 1_000L
+
     /** [types] added one by one to strip [ch] by its sheet's list: each one in the project before the next. */
     private fun ajouter(ch: Int, types: List<String>) {
         bandeau(ch)
@@ -867,7 +883,7 @@ class Scenarios(
                     j.tap("fx_add_$ch")
                     j.await("fx_picker_$ch")
                 }
-                j.tap("fx_pick_${ch}_$type")
+                toucherJusqua("fx_pick_${ch}_$type", type) { lu().effets.getOrNull(ch).orEmpty().size == n + 1 }
                 check(attendre(5_000) { lu().effets.getOrNull(ch).orEmpty().size == n + 1 }) {
                     "$type ne s'ajoute pas à la piste ${ch + 1} : ${lu().effets.getOrNull(ch).orEmpty().ifEmpty { listOf("aucun") }.joinToString(", ")}"
                 }
@@ -968,13 +984,17 @@ class Scenarios(
         val started = attendre(liveMs) { sonde.lire().playing }
         var peak = 0f
         val heard = started && attendre(liveMs) { peak = maxOf(peak, sonde.lire().peak); peak > EssaiEclair.NIVEAU_MIN }
+        // Heard: listened to a little longer, so the peak said is the pad's loudest, not the first read above the
+        // threshold (report 0.22.1-3: « crête 0.00 » for a pad that sounds).
+        if (heard) attendre(minOf(liveMs, PAD_ECOUTE_MS)) { peak = maxOf(peak, sonde.lire().peak); false }
         runCatching { if (j.exists("live_stop_all")) j.tap("live_stop_all") }
         runCatching { j.tap("tab_Structure") }
         e.arreter()
         check(started) { "pad $pad touché, le moteur ne joue pas" }
-        check(heard) { "pad $pad touché, le moteur joue mais aucun son ne sort : crête ${fmt(peak)}" }
-        bilan(step, "crete" to fmt(peak))
-        return "pad $pad : le son sort (crête ${fmt(peak)})"
+        val crete = String.format(Locale.ROOT, "%.3f", peak)
+        check(heard) { "pad $pad touché, le moteur joue mais aucun son ne sort : crête $crete" }
+        bilan(step, "crete" to crete)
+        return "pad $pad : le son sort (crête $crete)"
     }
 
     private fun versProjets() {
@@ -1256,7 +1276,8 @@ class Scenarios(
         try {
             j.openPartSheet(PARTIE)
             there = attendre(2_000) { j.exists(tag) }
-            if (there) j.tap(tag)
+            if (there && tag.startsWith("part_insert")) j.tap(tag)
+            else if (there) toucherJusqua(tag, step) { lu().parties == before + delta }
             // « Insérer » asks which part to insert: the first one offered.
             if (there && tag.startsWith("part_insert") && attendre(3_000) { j.tagsMatching(PICK).isNotEmpty() }) j.tap(j.tagsMatching(PICK).first())
         } finally {

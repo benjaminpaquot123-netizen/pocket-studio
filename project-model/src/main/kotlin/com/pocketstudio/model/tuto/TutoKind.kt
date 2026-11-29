@@ -40,6 +40,7 @@ import com.pocketstudio.model.tuto.TutoChecks.copyNeed
 import com.pocketstudio.model.tuto.TutoChecks.ensureTrack
 import com.pocketstudio.model.tuto.TutoChecks.insertsLeft
 import com.pocketstudio.model.tuto.TutoChecks.notesMatch
+import com.pocketstudio.model.tuto.TutoChecks.notesExact
 import com.pocketstudio.model.tuto.TutoChecks.notesOf
 import com.pocketstudio.model.tuto.TutoChecks.onRoot
 import com.pocketstudio.model.tuto.TutoChecks.partTrack
@@ -460,7 +461,10 @@ internal class Notes(val role: String) : TutoKind {
         ensureTrack(p, role, target)?.let { (q, id) -> (if (trackFor(p, role) == null) insertsLeft(q, id, role, target, level) else q) to id }
 
     override fun done(step: TutoStep, p: Project, target: TutoTarget, armed: Any?) = target.roleNotes(role)?.let { wanted ->
-        trackFor(p, role)?.let { id -> notesMatch(notesOf(p, id), own(step, wanted.notes)) }
+        trackFor(p, role)?.let { id ->
+            val until = if (step.length <= 0) null else step.length * NoteClip.TICKS_PER_STEP
+            notesExact(notesOf(p, id), own(step, wanted.notes), wanted.notes, until)
+        }
     } ?: false
 
     override fun shown(step: TutoStep, p: Project, target: TutoTarget, level: TutoLevel?): Project? {

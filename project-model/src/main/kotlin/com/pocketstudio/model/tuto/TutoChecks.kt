@@ -887,6 +887,16 @@ object TutoChecks {
     }
 
     /**
+     * [notesMatch], and no wrong note beside them (tour 9, series 2, U6: « mes notes tombent à côté et le tuto les
+     * accepte »): every note of [mine] that starts before [until] (ticks; all of them when null) is a note of [line].
+     */
+    internal fun notesExact(mine: List<Note>, wanted: List<Note>, line: List<Note>, until: Int?): Boolean {
+        if (!notesMatch(mine, wanted)) return false
+        val allowed = (line + wanted).map { it.pitch to it.start }.toSet()
+        return mine.all { (until != null && it.start >= until) || (it.pitch to it.start) in allowed }
+    }
+
+    /**
      * Each bar of a pattern whose 4 hats on the beats are all softer (by 0.15) than the 4 between
      * them: true, false (a bar of hats that does not swing), in bar order.
      */

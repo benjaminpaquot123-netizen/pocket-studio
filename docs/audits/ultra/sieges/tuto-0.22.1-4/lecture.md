@@ -24,8 +24,8 @@ Bravo : simple 3/3, pro 2/3. L'oracle (`mesures.json`) colle aux images : « reu
 |---|---|---|---|---|---|---|
 | 1 | Ch11/12 : après chaque ajout (« + B · Intro »), la liste « Ajouter » saute ou remonte ; chez f les boutons « Add » descendent de 204 px et les touches suivantes tombent dans le vide, siège arrêté | f, c (#162-#172), a (boutons E-H cachés sous la carte) | bloquant | app | « Je touche Ajouter, le bouton n'est plus là. » | T3 (aggravé) |
 | 2 | Partager depuis la barre Pro (`thumb_share`) : export, l'étape se coche, retour au Mix sans choix d'appli (2 essais, #263-#271) ; d par le même bouton a eu le choix d'appli | e | grave | app | « Je touche Partager, ça exporte, puis rien ne s'ouvre pour l'envoyer. » | T19 |
-| 3 | Ch5 : copie de la basse sans compteur visible (reste « बार 1/8 »), ou 2e copie muette | a (#82, #93, #113), c (#79-#95), e (#112) | grave | app | « J'ai copié, rien ne me dit si c'est fait. » | T21 |
-| 4 | « Suivant » saute une étape « J'ai compris » sans rien dire | c (#20) | grave | app | « Je suis passé à la suite sans savoir qu'il restait une étape. » | N2 |
+| 3 | Ch5 : copie de la basse sans compteur visible (reste « बार 1/8 »), ou 2e copie muette | a (#82), c (#79-#95), e (#112, 2e copie) | mineur | app | « J'ai copié, rien ne me dit si c'est fait. » | T21 |
+| 4 | « Suivant » saute une étape « J'ai compris » sans rien dire | aucun établi (c #20 : étape de texte comptée faite, done 3 → 4) | mineur | app | « Je suis passé à la suite sans savoir qu'il restait une étape. » | N2 (vu prévenu 6/6) |
 | 5 | À 200 % : texte du tuto coupé, « Continuar lendo » insuffisant, barre d'onglets illisible, consigne du ch11 invisible ; « … 继续阅读 » en zh ; bouton Partager à moitié sous la carte (a) ; « Fermer le tuto » coupé (c) | c, d, a | grave | app | « Je ne peux pas lire ce qu'on me demande. » | T2 |
 | 6 | Ch8 pro : arpège, 10 notes sur 16 cachées sous le panneau | e | grave | app | « Je ne vois pas les notes à poser. » | non |
 | 7 | Grille qui bouge de 20 à 50 px entre deux touches, toucher raté | c (#27), e (ch13, #216-223) | grave | app | « La grille bouge sous mon doigt. » | T8 |
@@ -57,7 +57,7 @@ Bravo : simple 3/3, pro 2/3. L'oracle (`mesures.json`) colle aux images : « reu
 
 ## Compte
 
-- 32 défauts uniques : 1 bloquant (n° 1, f bloqué au ch12), 7 graves, 24 mineurs.
+- 33 défauts uniques après relecture : 1 bloquant (n° 1 : bloquant pour f par la règle d'arrêt du banc, grave pour l'appli ; a et c l'ont contourné), 5 graves (T19, T2 à 200 %, T4 arpège, T8, N1), 27 mineurs (T21 et N2 descendus de grave à mineur ; ajout : e #116, « Lo faccio io » ouvre les effets de Suoni alors que le texte dit « in Mix »).
 - Tous dans l'appli. Les problèmes du banc sont à part (Incidents du banc).
 - Bravo : simple 3/3, pro 2/3 (d, e).
 
@@ -88,9 +88,9 @@ Liste : T1 à T38, U5, U6, U7, U21, U22, U23, U24, U27, N1 à N9 (série 3).
 - T13 : non revu tel quel (Phrygian laissé en anglais chez a, b).
 - T14, T15, T16, T17 : non revus.
 - T18 : encore là (a, b, d).
-- T19 : encore là (e, `thumb_share`, 2 essais) ; marche chez a, b, c (« Je le fais » puis `share_go`) et chez d, par le même `thumb_share` que e. Voir la section T19.
+- T19 : encore là (e, `thumb_share`, 2 essais) ; marche chez a, b (« Je le fais » puis `share_go`), c (onglet `tab_simple_Envoyer` #196 puis `share_go`) et chez d, par le même `thumb_share` que e. Voir la section T19.
 - T20 : non revu.
-- T21 : encore là (a, c sans compteur ; e 2e copie muette ; d montre les pointillés restants #89, #92).
+- T21 : encore là en Facile (a #82, c sans compteur) et pour la 2e copie de e ; d et f ont le bon retour (« 2 more dotted notes » puis « All placed »). Mineur.
 - T22 à T28 : non revus.
 - T29 : encore là (c écran 5 « 120 Andamento »).
 - T30 : non revu.
@@ -105,21 +105,21 @@ Liste : T1 à T38, U5, U6, U7, U21, U22, U23, U24, U27, N1 à N9 (série 3).
 - U24 : non revu (aucun siège n'a cherché Drop 2).
 - U27 : encore là (b ch6, c #93).
 - N1 : encore là (d ch13, e ch14).
-- N2 : encore là chez c (#20, sans un mot) ; prévient chez b (#8), d (#8), e (« Tocca di nuovo Avanti per saltarlo ») et c lui-même aux #21 et #30.
+- N2 : vu corrigé (tenté corrigé tant qu'un testeur neuf ne l'a pas constaté) : prévient chez les 6 sièges, a (ch3), b (#8), c (#21, #30), d (#8), e (« Tocca di nuovo Avanti per saltarlo »), f (écran 47). c #20 n'est pas un silence : étape de texte comptée faite (done 3 → 4).
 - N3 : encore là, de façon voisine (b case barrée).
 - N4, N5 : non revus.
 - N6 : encore là (b, c, f).
 - N7, N8, N9 : non revus.
 
-Bilan sur 55 : 0 corrigé franc, 19 encore là (dont 4 de façon voisine), 36 non revus. T19 et N2 vont mieux sans être corrigés (T19 : 4 partages réussis sur 5 tentés ; N2 : 1 silence sur 5 sièges qui ont touché « Suivant » trop tôt).
+Bilan sur 55 après relecture : 1 vu corrigé (N2), 18 encore là (dont T4, qui reprend l'ex-N10 ; 4 de façon voisine), 36 non revus. T19 va mieux sans être corrigé : 4 sièges sur 5 ont partagé (6 tentatives, e en a fait 2).
 
 ## Défauts neufs
 
-- N10 (n° 6) : ch8 pro, arpège, 10 notes sur 16 sous le panneau (e). Grave.
+- ~~N10~~ (n° 6) : rattaché à T4 par la relecture (notes en pointillé sous le panneau) : ch8 pro, arpège, 10 notes sur 16 cachées (e, contourné par « Tocca qui ↓ »). Grave. N16 et N19 sont de la même famille.
 - N11 (n° 20) : consigne « Je le fais » contre bouton « Tonalité du morceau » (b, c, e, f). Mineur.
 - N12 (n° 21) : Intro 8 mesures contre 16 annoncées (b, c, e). Mineur.
 - N13 (n° 22) : RTL, nombres retournés et courbe d'énergie à l'envers (b). Mineur.
-- N14 (n° 23) : tuto muet après une frappe adoucie au ch3 (b). Mineur.
+- N14 (n° 23) : tuto muet après une frappe adoucie au ch3 (b). Mineur. Voisin de N3.
 - N15 (n° 24) : l'avertissement de « Suivant » remplace la consigne (a). Mineur.
 - N16 (n° 25) : compteur de 9 accords pour 4 visibles (e, f). Mineur.
 - N17 (n° 26) : swing 33 % contre 55-80 % dans le texte (e, f). Mineur.
@@ -130,14 +130,14 @@ Bilan sur 55 : 0 corrigé franc, 19 encore là (dont 4 de façon voisine), 36 no
 - N22 (n° 31) : aucun son en posant les accords (b). Mineur.
 - N23 (n° 32) : contraste faible sur la feuille d'export (e, d). Mineur.
 
-14 neufs (1 grave, 13 mineurs).
+13 neufs après relecture (0 grave, 13 mineurs), dont N14 voisin de N3 et N16, N19 parents de T4 ; plus le mineur d'e #116 (pas numéroté).
 
 ## T19 : partage
 
-- 5 partages tentés jusqu'au bout, 4 réussis : a #187, b #174, c #197 (entrée par « Je le fais » du tuto puis `share_go`) et d #229-#230 (`thumb_share` de la barre Pro puis `share_go`). Chaque fois : export, ligne « PARTAGE » dans le journal (a #188, b #176, c #198, d #231), choix d'appli, `share_bilan`.
+- 5 partages tentés jusqu'au bout, 4 réussis : a #187, b #174, c #197 (a et b par « Je le fais » du tuto, c par l'onglet `tab_simple_Envoyer`, puis `share_go`) et d #229-#230 (`thumb_share` de la barre Pro puis `share_go`). Chaque fois : export, ligne « PARTAGE » dans le journal (a #188, b #176, c #198, d #231), choix d'appli, `share_bilan`.
 - L'échec : e #263-#264 et #267-#268, `thumb_share` puis `share_go`, export (`share_progress`), puis retour au Mix (#267, #271), sans « PARTAGE » ni `share_bilan`. L'étape se coche quand même (done 44 → 45 à #267) et le Bravo arrive.
 - Ce qui contredit la série 3 : d est passé par le même bouton `thumb_share` que e et a réussi. Le chemin d'entrée seul n'explique donc pas l'échec. Différences visibles : d est en techno, e en house ; e a attendu 2 × 30 s pendant l'export, d 15 s. En série 3 aussi, e (techno) a échoué. Aucune de ces pistes n'est prouvée.
-- Verdict : défaut de l'appli, intermittent, cause pas établie. Il faut un test sans banc qui ouvre la feuille par `thumb_share` en house pro et vérifie que l'intention de partage part après l'export.
+- Verdict (après relecture) : appli ou banc, non établi. L'appli croit avoir partagé (étape cochée sans « PARTAGE »), l'export de e dure plus de 30 s et le testeur e note lui-même « banc? peut-être ». Il faut un test sans banc qui ouvre la feuille par `thumb_share` en house pro et vérifie que l'intention de partage part après l'export.
 
 ## Incidents du banc
 
@@ -145,10 +145,11 @@ Bilan sur 55 : 0 corrigé franc, 19 encore là (dont 4 de façon voisine), 36 no
 - B2 : f s'est arrêté sur « 5 écrans identiques » : il envoyait des touches en boucle, qui sont tombées dans le vide après le saut de 204 px des boutons « Add ». C'est en partie la façon de jouer du siège, mais le saut est réel (c le voit aussi).
 - B3 : des sièges ont utilisé des outils hors human-act (ls, head, cat) : a, b. Pas d'effet visible sur les verdicts, mais c'est hors règle.
 - B4 : d, BrokenPipe sur un geste, sans suite.
-- B5 : f, premier écran au bout de plus de 10 min (file d'attente Gradle).
+- B5 : f, premier écran au bout de plus de 10 min (file d'attente Gradle) ; e aussi (premier écran à 664,5 s).
 - B6 : e, un ✕ « volé » par une fermeture toute seule du panneau.
 - B7 : l'export du banc n'est pas représentatif en taille ni en durée.
 
 ## Relecture à l'aveugle
 
-(à compléter après la relecture)
+Sous-agent neuf, chargé de contredire et de remesurer quelques chiffres. Tiennent : Bravo et résultats (a-e réussie, f partielle), gestes (172, 164, 184, 229, 261, 193), étapes, d réussi et e échoué par `thumb_share`.
+Corrections appliquées ci-dessus : entrée de c pour T19 (onglet, vérifié c.journal #196) ; verdict T19 « appli ou banc » ; N2 prévenu 6/6, c #20 étape comptée faite (vérifié screen-20 : ch2 étape 1) ; T21 limité à a, c et la 2e copie de e, mineur ; N10 rattaché à T4 ; N14 voisin de N3 ; défaut oublié e #116 ; bilan des connus recompté ; n° 1 bloquant pour f par la règle d'arrêt ; B5 aussi chez e (vérifié e/mesures.json).

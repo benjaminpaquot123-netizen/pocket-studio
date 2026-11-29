@@ -1,0 +1,8 @@
+lang=de
+device=tablet8
+font=130
+fresh=reel
+gestes.max=300
+mission=tuto-pro
+timeout.minutes=120
+niveau=4

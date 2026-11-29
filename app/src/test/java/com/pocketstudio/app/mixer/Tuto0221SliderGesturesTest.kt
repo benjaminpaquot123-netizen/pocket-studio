@@ -133,6 +133,7 @@ class Tuto0221SliderGesturesTest {
 
     private fun showPro() {
         val channels = Project().mixer.channels
+        com.pocketstudio.app.human.BenchPhoneTouch.apply(InstrumentationRegistry.getInstrumentation().targetContext)
         compose.setContent {
             PocketStudioTheme {
                 Box(Modifier.fillMaxSize()) {
@@ -143,7 +144,10 @@ class Tuto0221SliderGesturesTest {
         compose.waitForIdle()
     }
 
-    /** T11: a 16 px slide down from the cap of the pro console's fader (seat d #205: 444,409 → 444,425). */
+    /**
+     * T11: a 16 px slide down from the cap of the pro console's fader (seat d #205: 444,409 → 444,425). The bench's verdict:
+     * Robolectric waits 16 dp before a drag starts, a phone 8 dp; with the phone's slop ([BenchPhoneTouch]) the fader moves.
+     */
     @Test
     fun t11_aSixteenPixelSlideMovesTheProConsolesFader() {
         showPro()

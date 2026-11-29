@@ -838,7 +838,9 @@ private fun Grid(
     val focus = com.pocketstudio.app.tuto.TutoHints.focus
     // Tour 8, T0a: the note the touch went to while the rows fold (null: no fold under way).
     var folding by remember { mutableStateOf<Note?>(null) }
-    LaunchedEffect(focus, view, steady != null, left.isEmpty()) {
+    // Tour 9, T4: the step the rows' fold was checked for (once when a step begins, as a touch on the line checks it).
+    var foldedFor by rememberSaveable { mutableStateOf<String?>(null) }
+    LaunchedEffect(focus, view, steady != null, left.isEmpty(), step, placed) {
         if (view.width <= 0 || view.height <= 0) return@LaunchedEffect
         // Tour 6 repairs: « Je le fais » asks for the note while the roll is still under the tutorial's panel (no row in
         // sight: the note went to the roll's top edge, cut, under « plus haut ↑ »): the asking waits for rows in sight.
@@ -847,31 +849,44 @@ private fun Grid(
         if (left.isEmpty() && com.pocketstudio.app.tuto.TutoHints.active) return@LaunchedEffect
         val asked = focus != com.pocketstudio.app.tuto.TutoHints.focusSeen
         com.pocketstudio.app.tuto.TutoHints.focusSeen = focus
-        if (!asked) return@LaunchedEffect
-        // Only a touch on the line goes to a hidden note: « Je le fais » and « Copier » keep the note asked for in sight.
-        val touched = focus == com.pocketstudio.app.tuto.TutoHints.focusTouched
+        // Tour 9, T4: a step begins with the dotted notes of the time in sight too far apart for the rows (techno bass,
+        // its « Fa » an octave over the « Fa# »): the rows fold once, as at a touch on the line, before any « Touche ici ».
+        val begun = step != null && placed && foldedFor != step && left.isNotEmpty()
+        if (begun) foldedFor = step
+        if (!asked && !begun) return@LaunchedEffect
+        // Tour 9, T4: every asking is the user's (a touch on the line, « Je le fais », « Copier »): each one shows every
+        // dotted note of the time it goes to, as a touch on the line does (after « Copier » the « Fa » of bar 4 stayed
+        // above the rows, « Touche ici » once more).
+        val touched = true
         // Tour 6 lot 1 (N4): within the rows really in sight (the tutorial's panel covers the roll's bottom).
         val seen = sight?.value ?: (0f..view.height.toFloat())
-        val shown = com.pocketstudio.model.tuto.TutoRollView(
+        fun shownNow() = com.pocketstudio.model.tuto.TutoRollView(
             left = hScroll.value.toFloat(), right = hScroll.value.toFloat() + view.width, top = vScroll.value + seen.start, bottom = vScroll.value + seen.endInclusive,
             stepPx = stepPx, rowPx = rowPx, high = high,
         )
         val aimed = aimedNotes(left, chordMode)
-        com.pocketstudio.model.tuto.TutoRollHint.next(aimed, shown, barSteps) ?: return@LaunchedEffect
-        // Tour 8, T0a: the dotted notes of the time in sight too far apart for the rows (house bass, its two « La »): the
-        // rows fold so that they all fit, then the notes are framed (below), instead of going from one to the other.
-        val fold = if (touched) com.pocketstudio.model.tuto.TutoRollHint.folded(left, shown, barSteps, with(density) { MIN_ROW.dp.toPx() }) else null
-        if (fold != null) {
-            folding = com.pocketstudio.model.tuto.TutoRollHint.aside(aimed, shown, barSteps)
-            // A whole number of pixels a row ([rowHeight] rounds): a little under, never over the row that fits.
-            zoomBy(1f, (fold - 0.45f) / rowPx)
-            return@LaunchedEffect
+        // Gone along the time (another bar), the rows are framed for the notes of the time reached: a second pass.
+        for (pass in 0 until 2) {
+            val shown = shownNow()
+            com.pocketstudio.model.tuto.TutoRollHint.next(aimed, shown, barSteps) ?: return@LaunchedEffect
+            // Tour 8, T0a: the dotted notes of the time in sight too far apart for the rows (house bass, its two « La »): the
+            // rows fold so that they all fit, then the notes are framed (below), instead of going from one to the other.
+            val fold = com.pocketstudio.model.tuto.TutoRollHint.folded(left, shown, barSteps, with(density) { MIN_ROW.dp.toPx() })
+            if (fold != null) {
+                folding = com.pocketstudio.model.tuto.TutoRollHint.aside(aimed, shown, barSteps)
+                // A whole number of pixels a row ([rowHeight] rounds): a little under, never over the row that fits.
+                zoomBy(1f, (fold - 0.45f) / rowPx)
+                return@LaunchedEffect
+            }
+            // The step only beginning: its fold checked, the placement of the step is kept.
+            if (!asked) return@LaunchedEffect
+            val (dx, dy) = com.pocketstudio.model.tuto.TutoRollHint.brought(aimed, shown, barSteps, touched)
+            // The note the touch brings from out of the rows is the one lit (control « tuto2 », seat a), once in sight.
+            lit = com.pocketstudio.model.tuto.TutoRollHint.lit(aimed, shown, barSteps, touched, vScroll.value.toFloat(), (vScroll.maxValue - vScroll.value).toFloat())
+            if (dx != 0f) hScroll.animateScrollTo((hScroll.value + dx).roundToInt().coerceIn(0, hScroll.maxValue))
+            if (dy != 0f) vScroll.animateScrollTo((vScroll.value + dy).roundToInt().coerceIn(0, vScroll.maxValue))
+            if (dx == 0f) break
         }
-        val (dx, dy) = com.pocketstudio.model.tuto.TutoRollHint.brought(aimed, shown, barSteps, touched)
-        // The note the touch brings from out of the rows is the one lit (control « tuto2 », seat a), once in sight.
-        lit = com.pocketstudio.model.tuto.TutoRollHint.lit(aimed, shown, barSteps, touched, vScroll.value.toFloat(), (vScroll.maxValue - vScroll.value).toFloat())
-        if (dx != 0f) hScroll.animateScrollTo((hScroll.value + dx).roundToInt().coerceIn(0, hScroll.maxValue))
-        if (dy != 0f) vScroll.animateScrollTo((vScroll.value + dy).roundToInt().coerceIn(0, vScroll.maxValue))
     }
     // Tour 8, T0a: the rows folded, every dotted note of the time in sight framed, the one gone to lit.
     LaunchedEffect(rowPx, folding) {

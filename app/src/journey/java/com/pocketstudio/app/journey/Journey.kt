@@ -171,18 +171,23 @@ class Journey(private val driver: JourneyDriver, private val log: (String) -> Un
     fun chooseStyle(style: String, family: String) {
         await("wizard")
         if (!exists("wizard_style_$style")) tap(familyTag(family))
-        // « Choisir ce style » only shows once the card was touched (its description opened): seen first, the
-        // card touched once more if the first touch did not open it (a list still moving swallows a touch).
-        tap("wizard_style_$style")
-        if (runCatching { await("wizard_style_choose_$style", 5_000) }.isFailure) tap("wizard_style_$style")
-        tap("wizard_style_choose_$style")
+        // « Choisir ce style » only shows once the card was touched (its description opened). The card is a toggle:
+        // touched only while « Choisir » is not there, so a card slow to open is never folded by a second touch
+        // (report 0.22.1-3, Lo-fi: the card left folded), and touched again when a touch was lost, up to three times.
+        val choose = "wizard_style_choose_$style"
+        for (attempt in 0 until 3) {
+            if (exists(choose)) break
+            tap("wizard_style_$style")
+            if (runCatching { await(choose, 8_000) }.isSuccess) break
+        }
+        tap(choose)
         // The touch can be swallowed (v5, phone, Liquid DnB: « nothing tagged wizard_create_now after 15000 ms », the
         // style step still on screen): « Créer maintenant » is waited for a few seconds, and when it is not there the
         // card is opened again if it closed and « Choisir ce style » touched once more, up to three times.
         repeat(3) {
             if (runCatching { await("wizard_create_now", 4_000) }.isSuccess) return
-            if (!exists("wizard_style_choose_$style")) tap("wizard_style_$style")
-            if (runCatching { await("wizard_style_choose_$style", 5_000) }.isSuccess) tap("wizard_style_choose_$style")
+            if (!exists(choose)) tap("wizard_style_$style")
+            if (runCatching { await(choose, 8_000) }.isSuccess) tap(choose)
         }
         await("wizard_create_now")
     }

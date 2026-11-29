@@ -1,0 +1,60 @@
+Écran 178 (616x1371)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 148,42
+bouton « Simple » @ 339,42
+bouton ● @ 427,42
+bouton ▶ « this part » @ 499,42
+icône ⋮ @ 571,42
+bouton « 132  Tempo » @ 83,114
+icône « Intro bar 1/128 » ▾ @ 241,114
+bouton « ? » @ 571,114
+icône « Part: D · Drop » ▾ @ 103,180
+texte « Cymbal » @ 98,257
+bouton « 1 » [état « hit, strength 100 % »] @ 73,344
+bouton [état « empty »] @ 141,344
+bouton [état « empty »] @ 208,343
+bouton [état « empty »] @ 275,343
+bouton « 2 » [état « empty »] @ 342,343
+bouton [état « empty »] @ 409,343
+bouton [état « empty »] @ 476,343
+bouton [état « empty »] @ 543,343
+bouton « 3 » [état « empty »] @ 73,428
+bouton [état « empty »] @ 141,428
+bouton [état « empty »] @ 208,427
+bouton [état « empty »] @ 275,427
+bouton « 4 » [état « empty »] @ 342,427
+bouton [état « empty »] @ 409,427
+bouton [état « empty »] @ 476,427
+bouton [état « empty »] @ 543,427
+texte « all » @ 109,515
+texte « 1/2 » @ 184,515
+texte « 1/4 » @ 259,515
+texte « ⇠ » @ 388,515
+texte « ⇢ » @ 463,515
+texte « Fill » @ 56,515
+texte « Shift » @ 328,515
+texte « Effects Chapter 13/15 · Done · Easy » @ 224,600
+icône (liste) « Chapters » @ 475,600
+icône ⌄ @ 559,600
+image (rond coché) @ 36,678
+texte « Listen to the Drop: the riff opens little by little, then closes again, as if you were taking off a blanket and putting it back. That's the techno move. » @ 327,735
+texte « • Drop: the big moment of the song, when everything comes back at once. » @ 308,843
+texte « • Riff: a short little melody that keeps coming back. » @ 254,886
+texte « ▸ Why? » @ 308,924
+icône ← @ 57,1068
+bouton ▶ «  Listen to my song » @ 181,1068
+bouton ▶ «  Listen to the example » @ 349,1068
+bouton → « Next chapter  » @ 516,1068
+icône ↶ « Undo » @ 77,1155
+image ↷ @ 189,1145
+bouton ▶ « the song » @ 302,1155
+texte « 132 Tempo » @ 421,1155
+icône ⋮ « More » @ 539,1155
+onglet (lignes et note) « My song » @ 56,1251
+onglet (quatre carrés) « Rhythm » [sélectionné] @ 181,1251
+onglet (touches de piano) « Keyboard » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Share » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Note » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Feedback mode » @ 176,1341

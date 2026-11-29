@@ -1,0 +1,22 @@
+Écran 41 (616x1371)
+icône ✕ @ 520,562
+texte « Hit 16 » @ 275,562
+texte « Velocity » @ 109,622
+bouton « Strong » [sélectionné] @ 126,682
+bouton « Medium » @ 257,682
+bouton « Soft » @ 374,682
+texte « Hit 16 timing » @ 279,742
+texte « +0 ms » @ 523,742
+curseur [état « +0 ms », à 50 %, poignée @ 311,802] @ 311,802
+texte « Roll » @ 87,862
+bouton « ×1 » [sélectionné] @ 103,922
+bouton « ×2 » @ 184,922
+bouton « ×3 » @ 267,922
+bouton « ×4 » @ 351,922
+bouton « ×6 » @ 434,922
+bouton « ×8 » @ 517,922
+texte « Triplet » @ 100,982
+bouton « 3 over 2 cells » [désactivé] @ 159,1042
+bouton « ↗ Rising » [désactivé] @ 135,1123
+bouton « Even » [désactivé, sélectionné] @ 259,1123
+bouton « ↘ Falling » [désactivé] @ 384,1123

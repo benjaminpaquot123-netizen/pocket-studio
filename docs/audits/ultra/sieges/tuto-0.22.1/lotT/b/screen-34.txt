@@ -1,0 +1,51 @@
+Écran 34 (616x1371)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 148,42
+bouton « Simple » @ 339,42
+bouton ● @ 427,42
+bouton ▶ « this part » @ 499,42
+icône ⋮ @ 571,42
+bouton « 132  Tempo » @ 83,114
+bouton « ? » @ 571,114
+icône « Part: A » ▾ @ 70,180
+bouton « Studio bass drum FX » @ 87,276
+bouton « Bass drum 2 » @ 235,276
+bouton « Snare » @ 382,276
+bouton « Low rumble FX » @ 529,276
+bouton « Handclap FX » @ 87,366
+bouton « Hi-hat L 30 » @ 235,366
+bouton « Open hi-hat R 30 » @ 382,366
+bouton « Low tom » @ 529,366
+bouton « Mid tom R 45 » @ 87,456
+bouton « High tom » @ 235,456
+bouton « Drum rim FX R 50 » @ 382,456
+bouton « Bell » @ 529,456
+bouton « Cymbal R 40 » [coupé] @ 87,537
+bouton « Maracas L 50 » [coupé] @ 235,537
+bouton « Conga » [coupé] @ 382,537
+bouton « Laser » [coupé] @ 529,537
+texte « The clap Chapter 3/15 · Step 1/2 · Easy » @ 224,618
+icône (liste) « Chapters » @ 475,618
+icône ⌄ @ 559,618
+texte « Your turn: on the “Handclap” pad, tap the dotted cells: beats 2 and 4, and the last cell. » @ 308,717
+texte « • Beat: each “1, 2, 3, 4” of a bar, where you tap your foot. » @ 278,775
+texte « • Pad: a square you touch to play a sound. » @ 213,805
+texte « ▸ Why? » @ 308,843
+bouton (doigt qui touche) «   I'll do it » @ 308,906
+bouton ▶ «  Listen to the example » @ 161,990
+bouton (œil) «  Show me » @ 454,990
+icône ← «  Previous » @ 101,1071
+icône « Next  » → @ 536,1071
+icône ↶ « Undo » @ 77,1155
+image ↷ @ 189,1145
+bouton ▶ « the song » @ 302,1155
+texte « 132 Tempo » @ 421,1155
+icône ⋮ « More » @ 539,1155
+onglet (lignes et note) « My song » @ 56,1251
+onglet (quatre carrés) « Rhythm » [sélectionné] @ 181,1251
+onglet (touches de piano) « Keyboard » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Share » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Note » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Feedback mode » @ 176,1341

@@ -1,0 +1,53 @@
+Écran 78 (616x1371)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 148,42
+bouton « Simple » @ 339,42
+bouton ● @ 427,42
+bouton ▶ « this part » @ 499,42
+icône ⋮ @ 571,42
+bouton « 132  Tempo » @ 83,114
+bouton « ? » @ 571,114
+onglet « Acid 303 Acid loop » @ 85,186
+bouton « Bass Plaits » ⋮ @ 236,186
+icône ♪ « Sound » @ 378,186
+bouton + «  Track » [coupé] @ 523,186
+image → @ 605,187
+icône « Part: A » ▾ @ 70,264
+bouton « Bass · bar 4/8 ↑ 3 more dotted notes to tap Tap here » @ 308,336
+texte « bar » @ 69,393
+bouton « 4 » @ 335,405
+dessin @ 69,453
+dessin @ 69,483
+dessin @ 69,513
+dessin @ 69,543
+dessin @ 69,573
+dessin @ 69,603
+texte « C2 » @ 69,633
+dessin @ 69,663
+dessin @ 69,693
+dessin @ 69,723
+dessin @ 69,753
+dessin @ 69,783
+dessin @ 69,813
+dessin @ 69,843
+dessin @ 69,873
+dessin @ 69,903
+dessin [coupé] @ 69,921
+dessin [coupé] @ 335,681
+texte « The bass Chapter 5/15 · Step 4/4 · Easy » @ 224,972
+icône (liste) « Chapters » @ 475,972
+icône ⌃ @ 559,972
+icône « Your turn: tap the notes of bar 4 (the end goes up a notch, then jumps high), then “Copy” again. Read » ⌃ @ 308,1071
+icône ↶ « Undo » @ 77,1155
+image ↷ @ 189,1145
+bouton ▶ « the song » @ 302,1155
+texte « 132 Tempo » @ 421,1155
+icône ⋮ « More » @ 539,1155
+onglet (lignes et note) « My song » @ 56,1251
+onglet (quatre carrés) « Rhythm » @ 181,1251
+onglet (touches de piano) « Keyboard » [sélectionné] @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Share » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Note » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Feedback mode » @ 176,1341

@@ -1,0 +1,61 @@
+Écran 129 (616x1371)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 148,42
+bouton « Simple » @ 339,42
+bouton ● @ 427,42
+bouton ▶ « this part » @ 499,42
+icône ⋮ @ 571,42
+bouton « 132  Tempo » @ 83,114
+bouton « ? » @ 571,114
+bouton « Melody Change the sound » › [coupé] @ 202,170
+bouton ▶ « Hear
+alone » [coupé] @ 432,167
+icône (curseurs) [coupé] @ 538,164
+titre « THE SONG » [état « Expanded »] @ 140,284
+bouton « ? » @ 217,284
+texte « The timeline puts your parts in order, each with its length in bars. Add them in order. » @ 308,345
+texte « Add: » [coupé] @ 65,388
+texte « Understanding parts Chapter 9/15 · Step 4/7 · Easy » @ 224,441
+icône (liste) « Chapters » @ 475,441
+icône ⌄ @ 559,441
+texte « Listen to the Drop: the cymbal and the riff come in, everything plays. » @ 308,540
+texte « Energy » @ 55,597
+texte « Intro » @ 56,690
+texte « 16 » @ 56,714
+texte « Intro 2 » @ 132,690
+texte « 16 » @ 132,714
+texte « Drop » @ 242,690
+texte « 32 » @ 243,714
+texte « Break » @ 349,690
+texte « 12 » @ 349,714
+texte « Build-up » @ 434,690
+texte « 4 » @ 434,714
+texte « Drop 2 » @ 91,759
+texte « 32 » @ 91,783
+texte « End » @ 198,759
+texte « 16 » @ 198,783
+texte «  Intro » @ 60,820
+texte «  Intro 2 » @ 146,820
+texte «  Drop » @ 235,820
+texte «  Break » @ 321,820
+texte «  Build-up » @ 424,820
+texte «  Drop 2 » @ 531,820
+texte «  End » @ 56,850
+texte « Each number: the part's length in bars. » @ 197,880
+texte « ▸ Why? » @ 308,918
+bouton ■ «  Stop listening » @ 308,987
+icône ← «  Previous » @ 101,1071
+icône « Next  » → @ 536,1071
+icône ↶ « Undo » @ 77,1155
+image ↷ @ 189,1145
+bouton ▶ « the song » @ 302,1155
+texte « 132 Tempo » @ 421,1155
+icône ⋮ « More » @ 539,1155
+onglet (lignes et note) « My song » [sélectionné] @ 56,1251
+onglet (quatre carrés) « Rhythm » @ 181,1251
+onglet (touches de piano) « Keyboard » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Share » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Note » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Feedback mode » @ 176,1341

@@ -1,0 +1,55 @@
+Écran 113 (616x1371)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 148,42
+bouton « Simple » @ 339,42
+bouton ● @ 427,42
+bouton ▶ « this part » @ 499,42
+icône ⋮ @ 571,42
+bouton « 132  Tempo » @ 83,114
+bouton « ? » @ 571,114
+onglet « Acid 303 Acid loop » [coupé] @ 81,186
+bouton « Bass Plaits » @ 200,186
+bouton « Chords Short sound » @ 342,186
+bouton « Melody Filtered » ⋮ @ 514,186
+image ← @ 10,187
+image → @ 605,187
+icône « Part: A » ▾ @ 70,264
+bouton « Melody · bar 2/8 All the dotted notes are placed » @ 308,336
+texte « bar » @ 69,393
+bouton « 2 » @ 335,405
+dessin [coupé] @ 69,447
+dessin @ 69,471
+dessin @ 69,501
+dessin @ 69,531
+dessin @ 69,561
+dessin @ 69,591
+dessin @ 69,621
+texte « C4 » @ 69,651
+dessin @ 69,681
+dessin @ 69,711
+dessin @ 69,741
+dessin @ 69,771
+dessin @ 69,801
+dessin @ 69,831
+dessin @ 69,861
+dessin @ 69,891
+dessin [coupé] @ 69,915
+dessin [coupé] @ 335,681
+texte « The riff Chapter 7/15 · Done · Easy » @ 224,972
+icône (liste) « Chapters » @ 475,972
+icône ⌃ @ 559,972
+icône (coupe) « Well done, chapter finished! » @ 209,1071
+icône « Next chapter » → @ 496,1071
+icône ↶ « Undo » @ 77,1155
+image ↷ @ 189,1145
+bouton ▶ « the song » @ 302,1155
+texte « 132 Tempo » @ 421,1155
+icône ⋮ « More » @ 539,1155
+onglet (lignes et note) « My song » @ 56,1251
+onglet (quatre carrés) « Rhythm » @ 181,1251
+onglet (touches de piano) « Keyboard » [sélectionné] @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Share » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Note » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Feedback mode » @ 176,1341

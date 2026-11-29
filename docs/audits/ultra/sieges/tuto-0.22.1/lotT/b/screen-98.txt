@@ -1,0 +1,52 @@
+Écran 98 (616x1371)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 148,42
+bouton « Simple » @ 339,42
+bouton ● @ 427,42
+bouton ▶ « this part » @ 499,42
+icône ⋮ @ 571,42
+bouton « 132  Tempo » @ 83,114
+bouton « ? » @ 571,114
+onglet « Acid 303 Acid loop » @ 85,186
+bouton « Bass Plaits » @ 218,186
+bouton « Chords Short sound » ⋮ @ 378,186
+icône ♪ « Sound » [coupé] @ 541,186
+image → @ 605,187
+icône « Part: A » ▾ @ 70,264
+texte « bar » @ 69,312
+bouton « 4 » @ 335,324
+dessin [coupé] @ 69,360
+dessin @ 69,378
+dessin @ 69,408
+dessin @ 69,438
+dessin @ 69,468
+dessin @ 69,498
+dessin @ 69,528
+dessin @ 69,558
+dessin @ 69,588
+texte « C3 » @ 69,618
+dessin @ 69,648
+dessin [coupé] @ 69,672
+dessin [coupé] @ 335,519
+texte « The riff Chapter 7/15 · Step 1/3 · Easy » @ 224,729
+icône (liste) « Chapters » @ 475,729
+icône ⌄ @ 559,729
+texte « Listen to the example's riff, with its bass: that's what you're going to write. » @ 308,828
+texte « • Riff: a short little melody that keeps coming back. » @ 254,886
+texte « ▸ Why? » @ 308,924
+bouton ■ «  Stop listening » @ 308,987
+icône ← «  Previous » @ 101,1071
+icône « Next  » → @ 536,1071
+icône ↶ « Undo » @ 77,1155
+image ↷ @ 189,1145
+bouton ▶ « the song » @ 302,1155
+texte « 132 Tempo » @ 421,1155
+icône ⋮ « More » @ 539,1155
+onglet (lignes et note) « My song » @ 56,1251
+onglet (quatre carrés) « Rhythm » @ 181,1251
+onglet (touches de piano) « Keyboard » [sélectionné] @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Share » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Note » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Feedback mode » @ 176,1341

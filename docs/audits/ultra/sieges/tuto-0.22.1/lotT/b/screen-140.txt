@@ -1,0 +1,45 @@
+Écran 140 (616x1371)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 148,42
+bouton « Simple » @ 339,42
+bouton ● @ 427,42
+bouton ▶ « this part » @ 499,42
+icône ⋮ @ 571,42
+bouton « 132  Tempo » @ 83,114
+bouton « ? » @ 571,114
+bouton « Melody Change the sound » › [coupé] @ 202,178
+bouton ▶ « Hear
+alone » [coupé] @ 432,175
+icône (curseurs) @ 538,172
+titre « THE SONG » [état « Expanded »] @ 140,299
+bouton « ? » @ 217,299
+texte « The timeline puts your parts in order, each with its length in bars. Add them in order. » @ 308,360
+texte « Add: » @ 65,414
+bouton « + A · Groove » @ 141,477
+bouton « + B · Intro » @ 336,477
+bouton « + New part (copy of B · Intro) » @ 225,558
+bouton « + New empty part » @ 169,639
+bouton (barres de son) «   What's playing in the song » @ 308,723
+texte « Build your parts Chapter 10/15 · Step 1/7 · Easy » @ 224,849
+icône (liste) « Chapters » @ 475,849
+icône ⌄ @ 559,849
+image (coupe) @ 57,966
+texte « Well done, you did it! » @ 198,939
+texte « Part “Intro” made (a copy of the Groove): without Low rumble, Handclap, Bass, Chords, Melody. » @ 333,981
+icône ← @ 57,1068
+bouton ▶ «  Listen to your result » @ 181,1068
+bouton ▶ «  Listen to the example » @ 349,1068
+bouton « Next step  » → @ 516,1068
+icône ↶ « Undo » @ 77,1155
+image ↷ @ 189,1145
+bouton ▶ « the song » @ 302,1155
+texte « 132 Tempo » @ 421,1155
+icône ⋮ « More » @ 539,1155
+onglet (lignes et note) « My song » [sélectionné] @ 56,1251
+onglet (quatre carrés) « Rhythm » @ 181,1251
+onglet (touches de piano) « Keyboard » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Share » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Note » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Feedback mode » @ 176,1341

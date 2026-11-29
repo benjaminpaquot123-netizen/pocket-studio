@@ -1,0 +1,49 @@
+Écran 5 (616x1371)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 148,42
+bouton « Simple » @ 339,42
+bouton ● @ 427,42
+bouton ▶ « this part » @ 499,42
+icône ⋮ @ 571,42
+bouton « 120  Tempo » @ 83,114
+bouton « ? » @ 571,114
+icône « Part: A » ▾ @ 70,180
+bouton « Studio bass drum FX » @ 87,276
+bouton « Bass drum 2 » @ 235,276
+bouton « Snare » @ 382,276
+bouton « Low rumble FX » @ 529,276
+bouton « Handclap FX » @ 87,366
+bouton « Hi-hat L 30 » @ 235,366
+bouton « Open hi-hat R 30 » @ 382,366
+bouton « Low tom » @ 529,366
+bouton « Mid tom R 45 » @ 87,456
+bouton « High tom » @ 235,456
+bouton « Drum rim FX R 50 » @ 382,456
+bouton « Bell » @ 529,456
+bouton « Cymbal R 40 » [coupé] @ 87,513
+bouton « Maracas L 50 » [coupé] @ 235,513
+bouton « Conga » [coupé] @ 382,513
+bouton « Laser » [coupé] @ 529,513
+icône (liste) « Chapters » @ 475,570
+texte « The song's speed and colour Chapter 1/15 · Step 1/3 · Easy » @ 224,570
+icône ⌄ @ 559,570
+texte « Listen to a clip of a finished techno song: the Intro, the bass coming in, then the Drop. A kick on every beat, that never stops: that's what you're going to build. » @ 308,705
+bouton « Download the Techno kit (4 MB) » @ 261,834
+texte « Later » @ 542,834
+texte « ▸ Why? » @ 308,900
+bouton ■ «  Stop listening » @ 308,987
+icône ← «  Previous » [désactivé] @ 101,1071
+icône « Next  » → @ 536,1071
+icône ↶ « Undo » [désactivé] @ 77,1155
+image ↷ @ 189,1145
+bouton ▶ « the song » @ 302,1155
+texte « 120 Tempo » @ 421,1155
+icône ⋮ « More » @ 539,1155
+onglet (lignes et note) « My song » @ 56,1251
+onglet (quatre carrés) « Rhythm » [sélectionné] @ 181,1251
+onglet (touches de piano) « Keyboard » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Share » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Note » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Feedback mode » @ 176,1341

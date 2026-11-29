@@ -1,0 +1,48 @@
+Écran 114 (616x1371)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 148,42
+bouton « Simple » @ 339,42
+bouton ● @ 427,42
+bouton ▶ « this part » @ 499,42
+icône ⋮ @ 571,42
+bouton « 132  Tempo » @ 83,114
+bouton « ? » @ 571,114
+onglet « Acid 303 Acid loop » [coupé] @ 81,186
+bouton « Bass Plaits » @ 200,186
+bouton « Chords Short sound » @ 342,186
+bouton « Melody Filtered » ⋮ @ 514,186
+image ← @ 10,187
+image → @ 605,187
+icône « Part: A » ▾ @ 70,264
+texte « bar » @ 69,312
+bouton « 2 » @ 335,324
+dessin [coupé] @ 69,366
+dessin @ 69,390
+dessin @ 69,420
+dessin [coupé] @ 69,444
+dessin [coupé] @ 335,405
+texte « Your first part: the Groove, your basic loop Chapter 8/15 · Step 1/2 · Easy » @ 224,508
+icône (liste) « Chapters » @ 475,509
+icône ⌄ @ 559,509
+texte « Listen to your loop for a few seconds, then the example: it's your “Groove” (a loop that makes you want to move). That non-stop kick and that riff going round: that's techno. » @ 308,651
+texte « • Kick: the bass drum, the deep “boom” of the drums. » @ 264,745
+texte « • Riff: a short little melody that keeps coming back. » @ 254,775
+texte « • Loop: a passage that repeats without stopping. » @ 243,805
+texte « ▸ Why? » @ 308,843
+bouton ▶ «   Listen to your result » @ 308,906
+bouton ▶ «  Listen to the example » @ 308,990
+icône ← «  Previous » @ 101,1071
+icône « Next  » → @ 536,1071
+icône ↶ « Undo » @ 77,1155
+image ↷ @ 189,1145
+bouton ▶ « the song » @ 302,1155
+texte « 132 Tempo » @ 421,1155
+icône ⋮ « More » @ 539,1155
+onglet (lignes et note) « My song » @ 56,1251
+onglet (quatre carrés) « Rhythm » @ 181,1251
+onglet (touches de piano) « Keyboard » [sélectionné] @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Share » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Note » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Feedback mode » @ 176,1341

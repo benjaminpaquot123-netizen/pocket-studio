@@ -1,0 +1,58 @@
+Écran 162 (616x1371)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 148,42
+bouton « Simple » @ 339,42
+bouton ● @ 427,42
+bouton ▶ « this part » @ 499,42
+icône ⋮ @ 571,42
+bouton « 132  Tempo » @ 83,114
+icône « Intro bar 1/52 » ▾ @ 239,114
+bouton « ? » @ 571,114
+bouton « Song chords B · Intro Fm  Fm  Fm  Fm  Fm  Fm  Fm  Fm C · Intro 2 Fm  Fm  Fm  G♭  Fm  Fm  Fm  G♭ D · Drop Fm  Fm  Fm  G♭  Fm  Fm  Fm  G♭ E · Break Fm  Fm  Fm  G♭  Fm  Fm  Fm  G♭ F · Build-up Fm  Fm  Fm  G♭ G · Drop 2 Fm  Fm  Fm  G♭  Fm  Fm  Fm  G♭ … and 1 more part Tap to change the chords of the whole song. » [coupé] @ 308,162
+icône ▶ @ 78,234
+texte « B · Intro × 1  ·  8 bars » @ 236,234
+icône − [désactivé] @ 394,234
+icône + @ 466,234
+icône ⋮ @ 538,234
+icône ▶ @ 78,330
+texte « C · Intro 2 × 1  ·  8 bars » @ 236,330
+icône − [désactivé] @ 394,330
+icône + @ 466,330
+icône ⋮ @ 538,330
+icône ▶ @ 78,426
+texte « D · Drop × 1  ·  8 bars » @ 236,426
+icône − [désactivé] @ 394,426
+icône + @ 466,426
+icône ⋮ @ 538,426
+icône ▶ @ 78,522
+texte « E · Break × 1  ·  8 bars » @ 236,522
+icône − [désactivé] @ 394,522
+icône + @ 466,522
+icône ⋮ @ 538,522
+icône ▶ @ 78,618
+texte « F · Build-up × 1  ·  4 bars » @ 236,618
+icône − [désactivé] @ 394,618
+icône + @ 466,618
+icône ⋮ @ 538,618
+icône (liste) « Chapters » @ 475,717
+texte « Arrange your parts Chapter 11/15 · Step 2/2 · Easy » @ 224,717
+icône ⌄ @ 559,717
+texte « Your turn: tap “Set the suggested lengths”. » @ 264,798
+texte « ▸ Why? » @ 308,840
+bouton ⊕ «   Set the suggested lengths » @ 308,906
+bouton (œil) «  Show me » @ 308,990
+icône ← «  Previous » @ 101,1071
+icône « Next  » → @ 536,1071
+icône ↶ « Undo » @ 77,1155
+image ↷ @ 189,1145
+bouton ▶ « the song » @ 302,1155
+texte « 132 Tempo » @ 421,1155
+icône ⋮ « More » @ 539,1155
+onglet (lignes et note) « My song » [sélectionné] @ 56,1251
+onglet (quatre carrés) « Rhythm » @ 181,1251
+onglet (touches de piano) « Keyboard » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Share » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Note » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Feedback mode » @ 176,1341

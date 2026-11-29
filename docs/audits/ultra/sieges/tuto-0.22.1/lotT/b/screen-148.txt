@@ -1,0 +1,41 @@
+Écran 148 (616x1371)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 148,42
+bouton « Simple » @ 339,42
+bouton ● @ 427,42
+bouton ▶ « this part » @ 499,42
+icône ⋮ @ 571,42
+bouton « 132  Tempo » @ 83,114
+bouton « ? » @ 571,114
+texte « Add: » @ 65,165
+bouton « + A · Groove » @ 141,228
+bouton « + B · Intro » @ 336,228
+bouton « + C · Intro 2 » @ 137,309
+bouton « + D · Drop » @ 329,309
+bouton « + E · Break » @ 133,390
+bouton « + F · Build-up » @ 338,390
+bouton « + New part (copy of F · Build-up) » @ 245,471
+bouton « + New empty part » [coupé] @ 169,529
+icône (liste) « Chapters » @ 475,591
+texte « Build your parts Chapter 10/15 · Step 5/7 · Easy » @ 224,591
+icône ⌄ @ 559,591
+image (coupe) @ 57,735
+texte « Well done, you did it! » @ 198,681
+texte « Part “Build-up” made (a copy of the Groove): without Studio bass drum, Low rumble, Open hi-hat, Drum rim, Bass, Melody. Its pad “Handclap” speeds up bar after bar. » @ 333,750
+icône ← @ 57,1068
+bouton ▶ «  Listen to your result » @ 181,1068
+bouton ▶ «  Listen to the example » @ 349,1068
+bouton « Next step  » → @ 516,1068
+icône ↶ « Undo » @ 77,1155
+image ↷ @ 189,1145
+bouton ▶ « the song » @ 302,1155
+texte « 132 Tempo » @ 421,1155
+icône ⋮ « More » @ 539,1155
+onglet (lignes et note) « My song » [sélectionné] @ 56,1251
+onglet (quatre carrés) « Rhythm » @ 181,1251
+onglet (touches de piano) « Keyboard » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Share » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Note » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Feedback mode » @ 176,1341

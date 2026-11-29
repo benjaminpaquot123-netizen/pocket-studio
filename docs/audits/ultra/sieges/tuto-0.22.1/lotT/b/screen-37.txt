@@ -1,0 +1,63 @@
+Écran 37 (616x1371)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 148,42
+bouton « Simple » @ 339,42
+bouton ● @ 427,42
+bouton ▶ « this part » @ 499,42
+icône ⋮ @ 571,42
+bouton « 132  Tempo » @ 83,114
+bouton « ? » @ 571,114
+icône « Part: A » ▾ @ 70,180
+titre « STEPS: HANDCLAP » [coupé, état « Expanded »] @ 235,226
+bouton « ? » [coupé] @ 305,226
+bouton « All pads » [coupé] @ 507,228
+texte « Handclap » @ 107,300
+bouton « 1 » [état « empty »] @ 73,387
+bouton [état « empty »] @ 141,387
+bouton [état « empty »] @ 208,386
+bouton [état « empty »] @ 275,386
+bouton « 2 » [état « hit, strength 100 % »] @ 342,386
+bouton [état « empty »] @ 409,386
+bouton [état « empty »] @ 476,386
+bouton [état « empty »] @ 543,386
+bouton « 3 » [état « empty »] @ 73,471
+bouton [état « empty »] @ 141,471
+bouton [état « empty »] @ 208,470
+bouton [état « empty »] @ 275,470
+bouton « 4 » [état « hit, strength 100 % »] @ 342,470
+bouton [état « empty »] @ 409,470
+bouton [état « empty »] @ 476,470
+bouton [état « hit, strength 100 % »] @ 543,470
+texte « all » @ 109,558
+texte « 1/2 » @ 184,558
+texte « 1/4 » @ 259,558
+texte « ⇠ » @ 388,558
+texte « ⇢ » @ 463,558
+texte « Fill » @ 56,558
+texte « Shift » @ 328,558
+texte « Clear » @ 81,630
+texte « Tap a cell to add a hit, slide your finger to paint several. Long press on a hit: strength and rolls (×2 to ×8). » @ 308,705
+texte « Length » @ 76,780
+bouton « 1 bar » [sélectionné] @ 167,780
+bouton « 2 » @ 261,780
+bouton « 3 » @ 342,780
+bouton « 4 » @ 423,780
+titre « PAD SOUND » [état « Expanded »] @ 148,897
+bouton « ? » @ 232,897
+texte « The clap Chapter 3/15 · Step 1/2 · Easy » @ 224,972
+icône (liste) « Chapters » @ 475,972
+icône ⌃ @ 559,972
+icône (rond coché) « Passed Next step » → @ 308,1071
+icône ↶ « Undo » @ 77,1155
+image ↷ @ 189,1145
+bouton ▶ « the song » @ 302,1155
+texte « 132 Tempo » @ 421,1155
+icône ⋮ « More » @ 539,1155
+onglet (lignes et note) « My song » @ 56,1251
+onglet (quatre carrés) « Rhythm » [sélectionné] @ 181,1251
+onglet (touches de piano) « Keyboard » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Share » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Note » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Feedback mode » @ 176,1341

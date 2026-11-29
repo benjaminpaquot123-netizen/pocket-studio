@@ -1,0 +1,39 @@
+Écran 142 (616x1371)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 148,42
+bouton « Simple » @ 339,42
+bouton ● @ 427,42
+bouton ▶ « this part » @ 499,42
+icône ⋮ @ 571,42
+bouton « 132  Tempo » @ 83,114
+bouton « ? » @ 571,114
+texte « Add: » @ 65,165
+bouton « + A · Groove » @ 141,228
+bouton « + B · Intro » @ 336,228
+bouton « + C · Intro 2 » @ 137,309
+bouton « + New part (copy of C · Intro 2) » @ 235,390
+bouton « + New empty part » @ 169,471
+bouton (barres de son) «   What's playing in the song » @ 308,555
+texte « Build your parts Chapter 10/15 · Step 2/7 · Easy » @ 224,651
+icône (liste) « Chapters » @ 475,651
+icône ⌄ @ 559,651
+image (coupe) @ 57,768
+texte « Well done, you did it! » @ 198,741
+texte « Part “Intro 2” made (a copy of the Groove): without Melody. » @ 333,783
+icône ← @ 57,1068
+bouton ▶ «  Listen to your result » @ 181,1068
+bouton ▶ «  Listen to the example » @ 349,1068
+bouton « Next step  » → @ 516,1068
+icône ↶ « Undo » @ 77,1155
+image ↷ @ 189,1145
+bouton ▶ « the song » @ 302,1155
+texte « 132 Tempo » @ 421,1155
+icône ⋮ « More » @ 539,1155
+onglet (lignes et note) « My song » [sélectionné] @ 56,1251
+onglet (quatre carrés) « Rhythm » @ 181,1251
+onglet (touches de piano) « Keyboard » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Share » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Note » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Feedback mode » @ 176,1341

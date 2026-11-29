@@ -1,0 +1,58 @@
+Écran 17 (616x1371)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 148,42
+bouton « Simple » @ 339,42
+bouton ● @ 427,42
+bouton ▶ « this part » @ 499,42
+icône ⋮ @ 571,42
+bouton « 132  Tempo » @ 83,114
+bouton « ? » @ 571,114
+icône « Part: A » ▾ @ 70,180
+bouton « Studio bass drum FX » @ 87,276
+bouton « Bass drum 2 » @ 235,276
+bouton « Snare » @ 382,276
+bouton « Low rumble FX » @ 529,276
+bouton « Handclap FX » @ 87,366
+bouton « Hi-hat L 30 » @ 235,366
+bouton « Open hi-hat R 30 » @ 382,366
+bouton « Low tom » @ 529,366
+bouton « Mid tom R 45 » @ 87,456
+bouton « High tom » @ 235,456
+bouton « Drum rim FX R 50 » @ 382,456
+bouton « Bell » @ 529,456
+bouton « Cymbal R 40 » @ 87,546
+bouton « Maracas L 50 » @ 235,546
+bouton « Conga » @ 382,546
+bouton « Laser » @ 529,546
+bouton « Kit: Studio » ▾ @ 110,630
+texte « Tap a pad to hear it; its cells hold the hits. Long press: change the sound. » @ 406,630
+titre « STEPS: STUDIO BASS DRUM » [état « Expanded »] @ 235,737
+bouton « ? » @ 400,737
+bouton « All pads » @ 507,738
+texte « Studio bass drum » @ 149,822
+bouton « 1 » [coupé, état « empty »] @ 73,897
+bouton [coupé, état « empty »] @ 141,897
+bouton [coupé, état « empty »] @ 208,897
+bouton [coupé, état « empty »] @ 275,897
+bouton « 2 » [coupé, état « empty »] @ 342,897
+bouton [coupé, état « empty »] @ 409,897
+bouton [coupé, état « empty »] @ 476,897
+bouton [coupé, état « empty »] @ 543,897
+texte « The song's speed and colour Chapter 1/15 · Done · Easy » @ 224,972
+icône (liste) « Chapters » @ 475,972
+icône ⌃ @ 559,972
+icône (coupe) « Well done, chapter finished! » @ 209,1071
+icône « Next chapter » → @ 496,1071
+icône ↶ « Undo » @ 77,1155
+image ↷ @ 189,1145
+bouton ▶ « the song » @ 302,1155
+texte « 132 Tempo » @ 421,1155
+icône ⋮ « More » @ 539,1155
+onglet (lignes et note) « My song » @ 56,1251
+onglet (quatre carrés) « Rhythm » [sélectionné] @ 181,1251
+onglet (touches de piano) « Keyboard » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Share » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Note » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Feedback mode » @ 176,1341

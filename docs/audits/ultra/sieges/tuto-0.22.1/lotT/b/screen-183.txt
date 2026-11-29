@@ -1,0 +1,47 @@
+Écran 183 (616x1371)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 148,42
+bouton « Simple » @ 339,42
+bouton ● @ 427,42
+bouton ▶ « this part » @ 499,42
+icône ⋮ @ 571,42
+bouton « 132  Tempo » @ 83,114
+icône « Intro bar 1/128 » ▾ @ 241,114
+bouton « ? » @ 571,114
+texte « Mix » [coupé] @ 48,147
+texte «  · My project 1 » [coupé] @ 147,144
+texte « ? » [coupé] @ 237,147
+texte « ▶ Loop the part » [coupé] @ 387,154
+texte « ? » [coupé] @ 512,147
+bouton « ↺ Reset all » @ 97,210
+texte « Your turn: raise what should be heard, lower what gets in the way. Tap ▶ to hear a track on its own. » @ 311,300
+bouton « Drums ▸ » [état « closed »] @ 75,393
+curseur [coupé, état « Normal », à 80 %, poignée @ 84,453] @ 84,484
+texte « Bass » @ 216,393
+curseur [coupé, état « Normal », à 80 %, poignée @ 216,453] @ 216,484
+texte « Chords » @ 339,393
+curseur [coupé, état « −5 », à 61 %, poignée @ 339,472] @ 339,484
+texte « Melody » @ 462,393
+curseur [coupé, état « −5 », à 61 %, poignée @ 462,472] @ 462,484
+curseur [coupé, état « −6 », à 60 %, poignée @ 549,474] @ 549,484
+texte « Share your song Chapter 15/15 · Step 1/1 · Easy » @ 224,585
+icône (liste) « Chapters » @ 475,585
+icône ⌄ @ 559,585
+texte « Your turn: tap “Share”: the app makes a sound file of your song, to send. “M4A” makes a light file for your friends, “WAV” keeps studio quality. Then “Level” says whether your song sounds loud or soft (“−14”: as loud as music on streaming), and “No clipping” means it doesn't crackle, “no solo left on” that no track plays on its own. » @ 308,774
+texte « ▸ Why? » @ 308,924
+bouton (doigt qui touche) «   I'll do it » @ 308,987
+icône ← «  Previous » @ 101,1071
+icône « Next  » → @ 536,1071
+icône ↶ « Undo » @ 77,1155
+image ↷ @ 189,1145
+bouton ▶ « the song » @ 302,1155
+texte « 132 Tempo » @ 421,1155
+icône ⋮ « More » @ 539,1155
+onglet (lignes et note) « My song » @ 56,1251
+onglet (quatre carrés) « Rhythm » @ 181,1251
+onglet (touches de piano) « Keyboard » @ 307,1251
+onglet (curseurs) « Mix » [sélectionné] @ 433,1251
+onglet (trois points reliés) « Share » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Note » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Feedback mode » @ 176,1341

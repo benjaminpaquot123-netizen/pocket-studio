@@ -1,0 +1,54 @@
+Écran 131 (616x1371)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 148,42
+bouton « Simple » @ 339,42
+bouton ● @ 427,42
+bouton ▶ « this part » @ 499,42
+icône ⋮ @ 571,42
+bouton « 132  Tempo » @ 83,114
+bouton « ? » @ 571,114
+bouton « Melody Change the sound » › [coupé] @ 202,170
+bouton ▶ « Hear
+alone » [coupé] @ 432,167
+icône (curseurs) [coupé] @ 538,164
+titre « THE SONG » [état « Expanded »] @ 140,284
+bouton « ? » @ 217,284
+texte « The timeline puts your parts in order, each with its length in bars. Add them in order. » @ 308,345
+texte « Add: » [coupé] @ 65,388
+texte « Understanding parts Chapter 9/15 · Step 5/7 · Easy » @ 224,441
+icône (liste) « Chapters » @ 475,441
+icône ⌄ @ 559,441
+texte « Listen to the Break (the pause): no more kick or bass; the stab stays with the hi-hats and the “Drum rim”. » @ 308,558
+texte « Energy » @ 55,633
+texte « Intro » @ 56,726
+texte « 16 » @ 56,750
+texte « Intro 2 » @ 132,726
+texte « 16 » @ 132,750
+texte « Drop » @ 242,726
+texte « 32 » @ 243,750
+texte « Break » @ 349,726
+texte « 12 » @ 349,750
+texte « Build-up » @ 434,726
+texte « 4 » @ 434,750
+texte « Drop 2 » @ 91,795
+texte « 32 » @ 91,819
+texte « End » @ 198,795
+texte « 16 » @ 198,819
+texte « ▸ Why? » @ 308,867
+icône « Read on » ⌄ @ 308,915
+bouton ▶ «  Listen to the example » @ 308,987
+icône ← «  Previous » @ 101,1071
+icône « Next  » → @ 536,1071
+icône ↶ « Undo » @ 77,1155
+image ↷ @ 189,1145
+bouton ▶ « the song » @ 302,1155
+texte « 132 Tempo » @ 421,1155
+icône ⋮ « More » @ 539,1155
+onglet (lignes et note) « My song » [sélectionné] @ 56,1251
+onglet (quatre carrés) « Rhythm » @ 181,1251
+onglet (touches de piano) « Keyboard » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Share » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Note » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Feedback mode » @ 176,1341

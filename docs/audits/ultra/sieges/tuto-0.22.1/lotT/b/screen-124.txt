@@ -1,0 +1,62 @@
+Écran 124 (616x1371)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 148,42
+bouton « Simple » @ 339,42
+bouton ● @ 427,42
+bouton ▶ « this part » @ 499,42
+icône ⋮ @ 571,42
+bouton « 132  Tempo » @ 83,114
+bouton « ? » @ 571,114
+bouton « Melody Change the sound » › [coupé] @ 202,170
+bouton ▶ « Hear
+alone » [coupé] @ 432,167
+icône (curseurs) [coupé] @ 538,164
+titre « THE SONG » [état « Expanded »] @ 140,284
+bouton « ? » @ 217,284
+texte « The timeline puts your parts in order, each with its length in bars. Add them in order. » @ 308,345
+texte « Add: » [coupé] @ 65,391
+icône (liste) « Chapters » @ 475,447
+texte « Understanding parts Chapter 9/15 · Step 2/7 · Easy » @ 224,447
+icône ⌄ @ 559,447
+image (rond coché) @ 36,525
+texte « Listen to the Intro: the drums alone, no clap or bass. » @ 327,546
+texte « Energy » @ 55,603
+texte « Intro » @ 56,696
+texte « 16 » @ 56,720
+texte « Intro 2 » @ 132,696
+texte « 16 » @ 132,720
+texte « Drop » @ 242,696
+texte « 32 » @ 243,720
+texte « Break » @ 349,696
+texte « 12 » @ 349,720
+texte « Build-up » @ 434,696
+texte « 4 » @ 434,720
+texte « Drop 2 » @ 91,765
+texte « 32 » @ 91,789
+texte « End » @ 198,765
+texte « 16 » @ 198,789
+texte «  Intro » @ 61,826
+texte «  Intro 2 » @ 149,826
+texte «  Drop » @ 237,826
+texte «  Break » @ 322,826
+texte «  Build-up » @ 425,826
+texte «  Drop 2 » @ 532,826
+texte «  End » @ 56,856
+texte « Each number: the part's length in bars. » @ 197,886
+texte « ▸ Why? » @ 308,924
+icône ← @ 57,1068
+bouton ▶ «  Listen to the example » @ 223,1068
+bouton « Next step  » → @ 435,1068
+icône ↶ « Undo » @ 77,1155
+image ↷ @ 189,1145
+bouton ▶ « the song » @ 302,1155
+texte « 132 Tempo » @ 421,1155
+icône ⋮ « More » @ 539,1155
+onglet (lignes et note) « My song » [sélectionné] @ 56,1251
+onglet (quatre carrés) « Rhythm » @ 181,1251
+onglet (touches de piano) « Keyboard » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Share » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Note » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Feedback mode » @ 176,1341

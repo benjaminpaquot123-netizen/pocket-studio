@@ -1,0 +1,58 @@
+Écran 181 (616x1371)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 148,42
+bouton « Simple » @ 339,42
+bouton ● @ 427,42
+bouton ▶ « this part » @ 499,42
+icône ⋮ @ 571,42
+bouton « 132  Tempo » @ 83,114
+icône « Intro bar 1/128 » ▾ @ 241,114
+bouton « ? » @ 571,114
+texte « Mix » [coupé] @ 48,147
+texte «  · My project 1 » [coupé] @ 147,144
+texte « ? » [coupé] @ 237,147
+texte « ▶ Loop the part » [coupé] @ 387,154
+texte « ? » [coupé] @ 512,147
+bouton « ↺ Reset all » @ 97,210
+texte « Your turn: raise what should be heard, lower what gets in the way. Tap ▶ to hear a track on its own. » @ 311,300
+bouton « Drums ▸ » [état « closed »] @ 75,393
+curseur [état « Normal », à 80 %, poignée @ 84,487] @ 84,570
+texte « Normal » @ 84,727
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 56,787
+bouton ▶ @ 113,777
+texte « Bass » @ 216,393
+curseur [état « Normal », à 80 %, poignée @ 216,487] @ 216,570
+texte « Normal » @ 216,727
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 194,787
+bouton ▶ @ 245,777
+texte « Chords » @ 339,393
+curseur [état « −5 », à 61 %, poignée @ 339,538] @ 339,570
+texte « −5 » @ 339,727
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 317,787
+bouton ▶ @ 368,777
+texte « Melody » @ 462,393
+curseur [état « Normal », à 80 %, poignée @ 462,487] @ 462,570
+texte « Normal » @ 462,727
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 440,787
+bouton ▶ @ 491,777
+curseur [coupé, état « −6 », à 60 %, poignée @ 549,542] @ 549,570
+bouton › @ 574,596
+texte « ⚠️ “Drum rim” covers the others. » @ 196,882
+texte « Lower it a little » [coupé] @ 132,915
+texte « The mix: the volumes Chapter 14/15 · Step 1/1 · Easy » @ 224,972
+icône (liste) « Chapters » @ 475,972
+icône ⌃ @ 559,972
+icône « Your turn: in the “Mix” tab, lower the sliders of the “Chords” and “Melody” tracks a little. Read » ⌃ @ 308,1071
+icône ↶ « Undo » @ 77,1155
+image ↷ @ 189,1145
+bouton ▶ « the song » @ 302,1155
+texte « 132 Tempo » @ 421,1155
+icône ⋮ « More » @ 539,1155
+onglet (lignes et note) « My song » @ 56,1251
+onglet (quatre carrés) « Rhythm » @ 181,1251
+onglet (touches de piano) « Keyboard » @ 307,1251
+onglet (curseurs) « Mix » [sélectionné] @ 433,1251
+onglet (trois points reliés) « Share » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Note » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Feedback mode » @ 176,1341

@@ -1,0 +1,61 @@
+Écran 54 (616x1371)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 148,42
+bouton « Simple » @ 339,42
+bouton ● @ 427,42
+bouton ■ « this part » @ 499,42
+icône ⋮ @ 571,42
+bouton « 132  Tempo » @ 83,114
+icône (flèches en boucle) « A bar 1/1 » [désactivé] @ 239,114
+bouton « ? » @ 571,114
+icône « Part: A » ▾ @ 70,180
+titre « STEPS: DRUM RIM » [coupé, état « Expanded »] @ 235,226
+bouton « ? » [coupé] @ 298,226
+bouton « All pads » [coupé] @ 507,228
+texte « Drum rim » @ 106,300
+bouton « 1 » [état « empty »] @ 73,387
+bouton [état « empty »] @ 141,387
+bouton [état « empty »] @ 208,386
+bouton [état « hit, strength 100 % »] @ 275,386
+bouton « 2 » [état « empty »] @ 342,386
+bouton [état « empty »] @ 409,386
+bouton [état « hit, strength 100 % »] @ 476,386
+bouton [état « empty »] @ 543,386
+bouton « 3 » [état « empty »] @ 73,471
+bouton [état « empty »] @ 141,471
+bouton [allumé, état « hit, strength 100 % »] @ 208,470
+bouton [état « empty »] @ 275,470
+bouton « 4 » [état « empty »] @ 342,470
+bouton [état « hit, strength 100 % »] @ 409,470
+bouton [état « empty »] @ 476,470
+bouton [état « empty »] @ 543,470
+texte « all » @ 109,558
+texte « 1/2 » @ 184,558
+texte « 1/4 » @ 259,558
+texte « ⇠ » @ 388,558
+texte « ⇢ » @ 463,558
+texte « Fill » @ 56,558
+texte « Shift » @ 328,558
+texte « Clear » [coupé] @ 81,618
+texte « The hi-hats Chapter 4/15 · Step 3/3 · Easy » @ 224,684
+icône (liste) « Chapters » @ 475,684
+icône ⌄ @ 559,684
+texte « Listen to all your drums for a few seconds, then to the example's. » @ 308,783
+texte « ▸ Why? » @ 308,843
+bouton ■ «   Stop » @ 308,906
+bouton ▶ «  Listen to the example » @ 308,990
+icône ← «  Previous » @ 101,1071
+icône « Next  » → @ 536,1071
+icône ↶ « Undo » @ 77,1155
+image ↷ @ 189,1145
+bouton ■ « the song » @ 302,1155
+texte « 132 Tempo » @ 421,1155
+icône ⋮ « More » @ 539,1155
+onglet (lignes et note) « My song » @ 56,1251
+onglet (quatre carrés) « Rhythm » [sélectionné] @ 181,1251
+onglet (touches de piano) « Keyboard » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Share » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Note » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Feedback mode » @ 176,1341

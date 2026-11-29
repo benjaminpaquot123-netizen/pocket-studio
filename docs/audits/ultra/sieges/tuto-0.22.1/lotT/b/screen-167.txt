@@ -1,0 +1,66 @@
+Écran 167 (616x1371)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 148,42
+bouton « Simple » @ 339,42
+bouton ● @ 427,42
+bouton ▶ « this part » @ 499,42
+icône ⋮ @ 571,42
+bouton « 132  Tempo » @ 83,114
+icône « Intro bar 1/128 » ▾ @ 241,114
+bouton « ? » @ 571,114
+icône « Part: F · Build-up » ▾ @ 121,180
+bouton « All pads » [coupé] @ 108,228
+texte « Bar » @ 59,301
+bouton « ? » @ 97,300
+texte « ◀ » @ 164,300
+bouton « 1 » @ 245,300
+bouton « 2 » @ 326,300
+bouton « 3 » @ 407,300
+bouton « 4 » [sélectionné] @ 488,300
+texte « ▶ » [désactivé] @ 78,381
+bouton « Follow » @ 181,381
+texte « Bar 4/4 » @ 93,449
+texte « Handclap · 2 hits too many here (crossed out) » @ 294,478
+bouton « 1 » [état « hit, strength 90 % »] @ 73,552
+bouton [état « hit, strength 91 % »] @ 141,552
+bouton [état « hit, strength 92 % »] @ 208,551
+bouton [état « hit, strength 93 % »] @ 275,551
+bouton « 2 » [état « hit, strength 93 % »] @ 342,551
+bouton [état « hit, strength 94 % »] @ 409,551
+bouton [état « hit, strength 95 % »] @ 476,551
+bouton [état « hit, strength 96 % »] @ 543,551
+bouton « 3 » [état « hit, strength 97 % »] @ 73,636
+bouton [état « hit, strength 98 % »] @ 141,636
+bouton [état « hit, strength 98 % »] @ 208,635
+bouton [état « hit, strength 99 % »] @ 275,635
+bouton « 4 » [état « empty »] @ 342,635
+bouton [état « empty »] @ 409,635
+bouton [état « hit, strength 88 %, crossed out: take it away »] @ 476,635
+bouton [état « hit, strength 89 %, crossed out: take it away »] @ 543,635
+texte « all » @ 109,723
+texte « 1/2 » @ 184,723
+texte « 1/4 » @ 259,723
+texte « ⇠ » @ 388,723
+texte « ⇢ » @ 463,723
+texte « Fill » @ 56,723
+texte « Shift » @ 328,723
+texte « Clear » @ 81,795
+texte « Clear · Bar 4 » @ 199,795
+texte « Tap a cell to add a hit, slide your finger to paint several. Long press on a hit: strength and rolls (×2 to ×8). » @ 308,870
+texte « Transitions: moving from one part to the next Chapter 12/15 · Step 1/2 · Easy » @ 224,964
+icône (liste) « Chapters » @ 475,965
+icône ⌃ @ 559,965
+icône « Your turn: at the end of the Build-up, erase the 4 hits of the “Handclap” pad on the last beat. Read » ⌃ @ 308,1071
+icône ↶ « Undo » @ 77,1155
+image ↷ @ 189,1145
+bouton ▶ « the song » @ 302,1155
+texte « 132 Tempo » @ 421,1155
+icône ⋮ « More » @ 539,1155
+onglet (lignes et note) « My song » @ 56,1251
+onglet (quatre carrés) « Rhythm » [sélectionné] @ 181,1251
+onglet (touches de piano) « Keyboard » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Share » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Note » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Feedback mode » @ 176,1341

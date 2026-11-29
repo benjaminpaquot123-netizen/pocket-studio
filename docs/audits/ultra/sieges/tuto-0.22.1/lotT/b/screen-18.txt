@@ -1,0 +1,49 @@
+Écran 18 (616x1371)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 148,42
+bouton « Simple » @ 339,42
+bouton ● @ 427,42
+bouton ▶ « this part » @ 499,42
+icône ⋮ @ 571,42
+bouton « 132  Tempo » @ 83,114
+bouton « ? » @ 571,114
+icône « Part: A » ▾ @ 70,180
+bouton « Studio bass drum FX » @ 87,276
+bouton « Bass drum 2 » @ 235,276
+bouton « Snare » @ 382,276
+bouton « Low rumble FX » @ 529,276
+bouton « Handclap FX » @ 87,366
+bouton « Hi-hat L 30 » @ 235,366
+bouton « Open hi-hat R 30 » @ 382,366
+bouton « Low tom » @ 529,366
+bouton « Mid tom R 45 » @ 87,456
+bouton « High tom » @ 235,456
+bouton « Drum rim FX R 50 » @ 382,456
+bouton « Bell » @ 529,456
+bouton « Cymbal R 40 » [coupé] @ 87,523
+bouton « Maracas L 50 » [coupé] @ 235,523
+bouton « Conga » [coupé] @ 382,523
+bouton « Laser » [coupé] @ 529,523
+icône (liste) « Chapters » @ 475,591
+texte « The kick and the rumble Chapter 2/15 · Step 1/4 · Easy » @ 224,591
+icône ⌄ @ 559,591
+texte « Before you start: your pads already have sounds for techno, with their effects. On a pad, “FX” means an effect is already on it. If the Techno kit card shows up, “Later” is fine: the tutorial works with these sounds. You have nothing to set. » @ 308,744
+texte « • Pad: a square you touch to play a sound. » @ 213,856
+texte « • Effect: what changes the sound (echo, filter, distortion…). » @ 288,886
+texte « ▸ Why? » @ 308,924
+bouton ✓ «   Got it » @ 308,987
+icône ← «  Previous » @ 101,1071
+icône « Next  » → @ 536,1071
+icône ↶ « Undo » @ 77,1155
+image ↷ @ 189,1145
+bouton ▶ « the song » @ 302,1155
+texte « 132 Tempo » @ 421,1155
+icône ⋮ « More » @ 539,1155
+onglet (lignes et note) « My song » @ 56,1251
+onglet (quatre carrés) « Rhythm » [sélectionné] @ 181,1251
+onglet (touches de piano) « Keyboard » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Share » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Note » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Feedback mode » @ 176,1341

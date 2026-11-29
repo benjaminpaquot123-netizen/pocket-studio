@@ -1,0 +1,6 @@
+Écran 185 (616x1371)
+texte « Getting your song ready… » @ 260,564
+texte « Making the sound, then compressing it to M4A. » @ 270,627
+texte «   29% » @ 550,669
+texte « Then pick the app to send it with. » @ 187,709
+bouton « Cancel » @ 508,795

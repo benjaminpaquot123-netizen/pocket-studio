@@ -1,0 +1,65 @@
+Écran 163 (616x1371)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 148,42
+bouton « Simple » @ 339,42
+bouton ● @ 427,42
+bouton ▶ « this part » @ 499,42
+icône ⋮ @ 571,42
+bouton « 132  Tempo » @ 83,114
+icône « Intro bar 1/128 » ▾ @ 241,114
+bouton « ? » @ 571,114
+bouton « Song chords B · Intro Fm  Fm  Fm  Fm  Fm  Fm  Fm  Fm C · Intro 2 Fm  Fm  Fm  G♭  Fm  Fm  Fm  G♭ D · Drop Fm  Fm  Fm  G♭  Fm  Fm  Fm  G♭ E · Break Fm  Fm  Fm  G♭  Fm  Fm  Fm  G♭ F · Build-up Fm  Fm  Fm  G♭ G · Drop 2 Fm  Fm  Fm  G♭  Fm  Fm  Fm  G♭ … and 1 more part Tap to change the chords of the whole song. » [coupé] @ 308,162
+icône ▶ @ 78,234
+texte « B · Intro 16 bars » @ 236,234
+icône − [désactivé] @ 394,234
+icône + [désactivé] @ 466,234
+icône ⋮ @ 538,234
+icône ▶ @ 78,330
+texte « C · Intro 2 16 bars » @ 236,330
+icône − [désactivé] @ 394,330
+icône + [désactivé] @ 466,330
+icône ⋮ @ 538,330
+icône ▶ @ 78,426
+texte « D · Drop 32 bars » @ 236,426
+icône − [désactivé] @ 394,426
+icône + [désactivé] @ 466,426
+icône ⋮ @ 538,426
+icône ▶ @ 78,522
+texte « E · Break 12 bars » @ 236,522
+icône − [désactivé] @ 394,522
+icône + [désactivé] @ 466,522
+icône ⋮ @ 538,522
+icône ▶ @ 78,618
+texte « F · Build-up 4 bars » @ 236,618
+icône − [désactivé] @ 394,618
+icône + [désactivé] @ 466,618
+icône ⋮ @ 538,618
+icône ▶ @ 78,714
+texte « G · Drop 2 32 bars » @ 236,714
+icône − [désactivé] @ 394,714
+icône + [désactivé] @ 466,714
+icône ⋮ @ 538,714
+icône ▶ [coupé] @ 78,771
+texte « H · End 16 bars » [coupé] @ 236,771
+icône (liste) « Chapters » @ 475,822
+texte « Arrange your parts Chapter 11/15 · Done · Easy » @ 224,822
+icône ⌄ @ 559,822
+image (coupe) @ 57,953
+texte « Well done, chapter finished! » @ 235,912
+texte « Listen to your song as it is now, then go on to the next chapter: “Transitions: moving from one part to the next”. » @ 333,967
+icône ← @ 57,1068
+bouton ▶ «  Listen to my song » @ 223,1068
+bouton « Next chapter  » → @ 452,1068
+icône ↶ « Undo » @ 77,1155
+image ↷ @ 189,1145
+bouton ▶ « the song » @ 302,1155
+texte « 132 Tempo » @ 421,1155
+icône ⋮ « More » @ 539,1155
+onglet (lignes et note) « My song » [sélectionné] @ 56,1251
+onglet (quatre carrés) « Rhythm » @ 181,1251
+onglet (touches de piano) « Keyboard » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Share » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Note » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Feedback mode » @ 176,1341

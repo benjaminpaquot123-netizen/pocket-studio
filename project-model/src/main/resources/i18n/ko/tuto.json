@@ -164,5 +164,9 @@
   "303 : une petite machine à basse, son son qui couine et grogne fait l'acid.": "303: 작은 베이스 머신, 끽끽대고 으르렁대는 소리가 바로 애시드예요.",
   "Accent : une note jouée plus fort que les autres.": "악센트: 다른 음보다 세게 연주하는 음.",
   "Slide : la note glisse jusqu'à la suivante au lieu de sauter.": "슬라이드: 음이 뛰지 않고 다음 음으로 미끄러져요.",
-  "Glide : le son glisse doucement d'une note à l'autre.": "글라이드: 소리가 한 음에서 다른 음으로 부드럽게 미끄러져요."
+  "Glide : le son glisse doucement d'une note à l'autre.": "글라이드: 소리가 한 음에서 다른 음으로 부드럽게 미끄러져요.",
+  "Kit : tous les sons de batterie sur tes pads (kick, caisse claire, charley…).": "킷: 패드에 있는 모든 드럼 소리 (킥, 스네어, 하이햇…).",
+  "Vélocité : la force d'une note, du plus doux au plus fort.": "벨로시티: 음의 세기, 가장 약하게부터 가장 세게까지.",
+  "LUFS : la mesure du volume qu'on entend ; plus le chiffre est près de 0, plus c'est fort.": "LUFS: 귀로 느끼는 음량의 단위, 숫자가 0에 가까울수록 커요.",
+  "Streaming : la musique écoutée en ligne (Spotify, Deezer, YouTube…), qui baisse le son des morceaux trop forts.": "스트리밍: 온라인으로 듣는 음악 (Spotify, Deezer, YouTube…), 너무 큰 곡은 소리를 줄여요."
 }

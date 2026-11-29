@@ -66,6 +66,11 @@ internal object PlainWords {
         Term(Regex("""(?i)\baccents?\b""")) { tr("Accent : une note jouée plus fort que les autres.") },
         Term(Regex("""(?i)\bslides?\b""")) { tr("Slide : la note glisse jusqu'à la suivante au lieu de sauter.") },
         Term(Regex("""(?i)\bglides?\b""")) { tr("Glide : le son glisse doucement d'une note à l'autre.") },
+        // Tour 9, lot « tuto-fix-0.22.1 », T7: four more words of the trade the tutorial said bare.
+        Term(Regex("""(?i)\bkits?\b""")) { tr("Kit : tous les sons de batterie sur tes pads (kick, caisse claire, charley…).") },
+        Term(Regex("""(?i)\bvélocités?\b""")) { tr("Vélocité : la force d'une note, du plus doux au plus fort.") },
+        Term(Regex("""\bLUFS\b""")) { tr("LUFS : la mesure du volume qu'on entend ; plus le chiffre est près de 0, plus c'est fort.") },
+        Term(Regex("""(?i)\bstreaming\b""")) { tr("Streaming : la musique écoutée en ligne (Spotify, Deezer, YouTube…), qui baisse le son des morceaux trop forts.") },
     )
 
     /** The plain lines for the words of the trade in [french] (French keys), each once, in the list's order. */

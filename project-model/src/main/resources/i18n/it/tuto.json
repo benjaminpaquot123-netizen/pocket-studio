@@ -164,5 +164,9 @@
   "303 : une petite machine à basse, son son qui couine et grogne fait l'acid.": "303: una piccola macchina per bassi; il suo suono che stride e ringhia è l'acid.",
   "Accent : une note jouée plus fort que les autres.": "Accento: una nota suonata più forte delle altre.",
   "Slide : la note glisse jusqu'à la suivante au lieu de sauter.": "Slide: la nota scivola fino alla successiva invece di saltare.",
-  "Glide : le son glisse doucement d'une note à l'autre.": "Glide: il suono scivola dolcemente da una nota all'altra."
+  "Glide : le son glisse doucement d'une note à l'autre.": "Glide: il suono scivola dolcemente da una nota all'altra.",
+  "Kit : tous les sons de batterie sur tes pads (kick, caisse claire, charley…).": "Kit: tutti i suoni di batteria sui tuoi pad (cassa, rullante, charleston…).",
+  "Vélocité : la force d'une note, du plus doux au plus fort.": "Velocity: la forza di una nota, dalla più leggera alla più forte.",
+  "LUFS : la mesure du volume qu'on entend ; plus le chiffre est près de 0, plus c'est fort.": "LUFS: la misura del volume che si sente; più il numero è vicino a 0, più è forte.",
+  "Streaming : la musique écoutée en ligne (Spotify, Deezer, YouTube…), qui baisse le son des morceaux trop forts.": "Streaming: la musica ascoltata online (Spotify, Deezer, YouTube…), che abbassa i brani troppo forti."
 }

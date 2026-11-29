@@ -75,7 +75,7 @@
         {
           "id": "clap_do",
           "text": "À toi : sur le pad « Clap », touche les 2 cases en pointillé, sur 2 et 4.",
-          "textPro": "À toi : le clap sur 2 et 4, en « Moyen » : en deep, il ne claque pas.",
+          "textPro": "À toi : le clap sur 2 et 4, en « Moyen » (appui long) : en deep, il ne claque pas.",
           "check": "lane:clap",
           "spot": "rhythm.pattern",
           "target": "clap",

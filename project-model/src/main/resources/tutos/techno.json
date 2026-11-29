@@ -120,7 +120,7 @@
         },
         {
           "id": "clap_2",
-          "text": "À toi : mets en « Doux » ce dernier coup du pad « Clap ».",
+          "text": "À toi : appui long sur ce dernier coup du pad « Clap », puis « Doux ».",
           "levels": "f",
           "check": "lane:clap",
           "spot": "rhythm.pattern",

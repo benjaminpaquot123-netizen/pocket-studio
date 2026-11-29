@@ -3336,7 +3336,11 @@ WithPartHeader(rhythmVm, simple, shown = !rollFirst) { partModifier ->
                                     setExportBars = rhythmVm::setExportBars,
                                     export = rhythmVm::exportWav,
                                     cancelExport = rhythmVm::cancelExport,
-                                    share = { WavExporter.share(context, export.files) },
+                                    share = {
+                                        // Tour 9 (T19): Mix's « Partager » on its file is a share too (the tuto's last step ticks).
+                                        rhythmVm.shareReady(export.files, "Mix")
+                                        if (!WavExporter.share(context, export.files)) com.pocketstudio.app.report.AppLog.add("Partage (Mix) : le menu de partage n'a pas pu s'ouvrir")
+                                    },
                                     setExportWhat = rhythmVm::setExportWhat,
                                     setExportFormat = rhythmVm::setExportFormat,
                                     setExportFade = rhythmVm::setExportFade,

@@ -53,9 +53,12 @@ fun ShareSongProgress(rhythmVm: RhythmViewModel, wav: Boolean = false, simple: B
     }
     LaunchedEffect(rhythmVm, lifecycle) {
         shareWhileShown(lifecycle, rhythmVm.shareRequests) { files ->
-            // The song is exported and the share sheet is open: the last step of the card is done
-            // (not before: a cancelled export, or a sheet that could not open, leaves it to do).
-            if (WavExporter.share(context, files, tr("Partager mon morceau"))) {
+            com.pocketstudio.app.report.AppLog.add("Partage : ${files.size} fichier(s) reçus par la fenêtre de partage")
+            // The song is exported and the share sheet is open: the last step of the card is done (the export marked it
+            // already once its files were made, tour 9 T19; marking twice changes nothing).
+            val opened = WavExporter.share(context, files, tr("Partager mon morceau"))
+            if (!opened) com.pocketstudio.app.report.AppLog.add("Partage : le menu de partage d'Android n'a pas pu s'ouvrir")
+            if (opened) {
                 // G5: the Guide's « Prêt à partager ? » is decided (« C'est partagé »).
                 rhythmVm.guide.markDone("share.ready", "keep")
                 // Remix testers (Mehdi): the share ended with no word from the app; the file is said ready, and where its copy is,

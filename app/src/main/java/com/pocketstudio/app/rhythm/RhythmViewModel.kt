@@ -10908,6 +10908,19 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         if (NativeEngine.isAvailable) NativeEngine.setMasterGain(project.value.mixer.masterGain)
     }
 
+    /**
+     * Tour 9 (T19, blocker): [files] made to be shared (a share export that ended, Mix's « Partager » on its file): the
+     * Guide's « Prêt à partager ? » is done, so the tuto's « Partage ton morceau » ticks. [from]: where, for the report.
+     */
+    fun shareReady(files: List<File>, from: String) {
+        if (files.isEmpty()) {
+            AppLog.add("Partage ($from) : aucun fichier à partager")
+            return
+        }
+        guide.markDone(com.pocketstudio.model.tuto.TutoChecks.SHARED_CARD, "keep")
+        AppLog.add("Partage ($from) : ${files.size} fichier(s) prêt(s), « Prêt à partager ? » fait")
+    }
+
     /** Files of a finished « Partager mon morceau », for the share sheet (the screen opens it). */
     private val _shareRequests = kotlinx.coroutines.channels.Channel<List<File>>(kotlinx.coroutines.channels.Channel.CONFLATED)
     val shareRequests: kotlinx.coroutines.flow.Flow<List<File>> = _shareRequests.receiveAsFlow()
@@ -11622,7 +11635,13 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                 AppLog.add("Export ${settings.what} ${settings.format} : ${done.size} fichier(s), ${frames / OfflineExport.SAMPLE_RATE} s" +
                     if (share) " (partage)" else "")
                 // « Annuler » touched at the very end: no share menu opens after the window closed.
-                if (share && !exportCancelled) _shareRequests.trySend(done.toList())
+                if (share && exportCancelled) AppLog.add("Partage : annulé à la fin, menu de partage non ouvert")
+                if (share && !exportCancelled) {
+                    // Tour 9 (T19, blocker): the file is made for sharing: « Prêt à partager ? » (and the tuto's last step)
+                    // is done now, not only once the share sheet's collector opened Android's menu (it may never run).
+                    shareReady(done.toList(), "export")
+                    if (!_shareRequests.trySend(done.toList()).isSuccess) AppLog.add("Partage : fichiers non transmis au menu de partage")
+                }
             } catch (e: kotlinx.coroutines.CancellationException) {
                 done.forEach { it.delete() }
                 held.forEach { it.wav.delete() }

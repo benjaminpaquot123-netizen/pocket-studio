@@ -1,0 +1,56 @@
+Écran 22 (900x1509)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 195,42
+texte « Pro » @ 417,42
+bouton « A » ▾ @ 492,42
+icône ↶ @ 567,42
+icône ↷ [désactivé] @ 639,42
+bouton ● @ 711,42
+bouton ▶ « this part » @ 783,42
+icône (trois points reliés) @ 855,42
+bouton « 132  BPM » @ 73,114
+bouton « ? » @ 855,114
+onglet « Drums 16 pads » [sélectionné] @ 76,183
+onglet « Acid 303 Acid loop » @ 223,183
+onglet « Vocals Microphone » @ 392,183
+onglet « Remix Split » @ 545,183
+bouton + «  Track » @ 693,183
+texte « Part: A » @ 55,243
+texte « Pad pan » [coupé] @ 416,268
+texte « Centre » [coupé] @ 824,267
+curseur [état « Centre », à 50 %, poignée @ 450,320] @ 450,320
+bouton (dossier ouvert) «  Import » @ 243,404
+bouton (micro) «  Mic » @ 657,404
+texte « Folder » @ 720,488
+texte « .zip » @ 814,488
+texte « Pack onto the next pads: » @ 355,488
+texte « 1 bar » @ 316,572
+texte « 2 bars » @ 419,572
+texte « 4 bars » @ 530,572
+texte « Capture the whole song: » @ 153,572
+texte « Put your own sound on this pad: a file from your device (MP3, WAV, FLAC, M4A…) or the mic. » @ 450,647
+bouton « Metronome » [coupé] @ 125,764
+bouton « Count-in » [coupé] @ 290,764
+bouton « ? » [coupé] @ 393,766
+bouton « Effects » [coupé] @ 800,761
+texte « The kick and the rumble Chapter 2/16 · Step 1/4 · Pro » @ 366,831
+icône (liste) « Chapters » @ 759,831
+icône ⌄ @ 843,831
+texte « Already set: the techno sounds from “Make me a song” (kick tuned to F, rumble), their volumes and their effects (“FX” badge). The Techno kit card downloads the style's real drum sounds; “Later” keeps these. Every track you create will come with its suggested sound. » @ 450,966
+texte « ▸ Why? » @ 450,1062
+bouton ✓ «   Got it » @ 450,1125
+icône ← «  Previous » @ 101,1209
+icône « Next  » → @ 820,1209
+icône ↶ « Undo » @ 124,1293
+icône ↷ « Redo » [désactivé] @ 284,1293
+bouton ▶ « the song » @ 444,1293
+texte « 132 Tempo » @ 610,1293
+icône (trois points reliés) « Share » @ 776,1293
+onglet (ligne brisée et points) « Structure » @ 85,1389
+onglet (touches de piano) « Sounds » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋯ « More » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

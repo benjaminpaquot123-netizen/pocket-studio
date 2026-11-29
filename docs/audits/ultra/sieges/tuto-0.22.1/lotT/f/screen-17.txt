@@ -1,0 +1,55 @@
+Écran 17 (900x1509)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 195,42
+texte « Pro » @ 417,42
+bouton « A » ▾ @ 492,42
+icône ↶ @ 567,42
+icône ↷ [désactivé] @ 639,42
+bouton ● @ 711,42
+bouton ▶ « this part » @ 783,42
+icône (trois points reliés) @ 855,42
+bouton « 132  BPM » @ 73,114
+bouton « ? » @ 855,114
+onglet « Drums 16 pads » [sélectionné] @ 76,183
+onglet « Acid 303 Acid loop » @ 223,183
+onglet « Vocals Microphone » @ 392,183
+onglet « Remix Split » @ 545,183
+bouton + «  Track » @ 693,183
+texte « Part: A » @ 55,243
+texte « Put your own sound on this pad: a file from your device (MP3, WAV, FLAC, M4A…) or the mic. » @ 450,296
+bouton « Metronome » @ 125,419
+bouton « Count-in » @ 290,419
+bouton « Effects » @ 800,419
+bouton « ? » @ 393,419
+bouton « ? » @ 133,488
+texte « Swing » @ 77,489
+texte « 0% » @ 840,488
+texte « Target: 7% » @ 92,535
+texte « − » [désactivé] @ 85,597
+texte « + » @ 814,597
+curseur [état « 0% », à 0 %, poignée @ 114,597] @ 450,597
+texte « Tempo and key Chapter 1/16 · Step 4/4 · Pro » @ 366,723
+icône (liste) « Chapters » @ 759,723
+icône ⌄ @ 843,723
+texte « Your turn: add just a tiny bit of swing (7%; anything from 4 to 10% counts): the little hi-hats barely drag, the rhythm breathes without limping. » @ 450,822
+bouton « Download the Techno kit (4 MB) » @ 403,915
+texte « Later » @ 826,915
+texte « ▸ Why? » @ 450,981
+bouton (doigt qui touche) «   I'll do it » @ 450,1044
+bouton ▶ «  Listen to the example » @ 232,1128
+bouton (œil) «  Show me » @ 667,1128
+icône ← «  Previous » @ 101,1209
+icône « Next  » → @ 820,1209
+icône ↶ « Undo » @ 124,1293
+icône ↷ « Redo » [désactivé] @ 284,1293
+bouton ▶ « the song » @ 444,1293
+texte « 132 Tempo » @ 610,1293
+icône (trois points reliés) « Share » @ 776,1293
+onglet (ligne brisée et points) « Structure » @ 85,1389
+onglet (touches de piano) « Sounds » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋯ « More » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

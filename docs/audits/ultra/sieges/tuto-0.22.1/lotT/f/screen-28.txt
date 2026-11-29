@@ -1,0 +1,72 @@
+Écran 28 (900x1509)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 195,42
+texte « Pro » @ 417,42
+bouton « A » ▾ @ 492,42
+icône ↶ @ 567,42
+icône ↷ [désactivé] @ 639,42
+bouton ● @ 711,42
+bouton ▶ « this part » @ 783,42
+icône (trois points reliés) @ 855,42
+bouton « 132  BPM » @ 73,114
+bouton « ? » @ 855,114
+onglet « Drums 16 pads » [sélectionné] @ 76,183
+onglet « Acid 303 Acid loop » @ 223,183
+onglet « Vocals Microphone » @ 392,183
+onglet « Remix Split » @ 545,183
+bouton + «  Track » @ 693,183
+texte « Part: A » @ 55,243
+texte « Studio kick · 3 more dotted cells here » [coupé] @ 252,271
+bouton « 1 » [état « hit, strength 100 % »] @ 90,349
+bouton [état « empty »] @ 192,349
+bouton [état « empty »] @ 294,349
+bouton [état « empty »] @ 397,349
+bouton « 2 » [état « empty, dotted: tap it »] @ 500,349
+bouton [état « empty »] @ 603,349
+bouton [état « empty »] @ 706,349
+bouton [état « empty »] @ 809,349
+bouton « 3 » [état « empty, dotted: tap it »] @ 90,430
+bouton [état « empty »] @ 192,430
+bouton [état « empty »] @ 294,430
+bouton [état « empty »] @ 397,430
+bouton « 4 » [état « empty, dotted: tap it »] @ 500,430
+bouton [état « empty »] @ 603,430
+bouton [état « empty »] @ 706,430
+bouton [état « empty »] @ 809,430
+bouton « Hits » [sélectionné] @ 87,516
+bouton « Rolls » @ 189,516
+bouton « Pan » @ 290,516
+bouton « Pitch » @ 392,516
+bouton « Velocity » @ 515,516
+texte « all » @ 109,600
+texte « 1/2 » @ 184,600
+texte « 1/4 » @ 259,600
+texte « ⇠ » @ 388,600
+texte « ⇢ » @ 463,600
+texte « Clear » @ 541,600
+texte « Fill » @ 56,600
+texte « Shift » @ 328,600
+texte « Tap a cell to add a hit, slide your finger to paint several. Long press on a hit: strength and rolls (×2 to ×8). » @ 450,675
+texte « The kick and the rumble Chapter 2/16 · Step 3/4 · Pro » @ 366,765
+icône (liste) « Chapters » @ 759,765
+icône ⌄ @ 843,765
+texte « Your turn: on the “Studio kick” pad, tap the dotted cells: four-on-the-floor, one kick per beat. » @ 450,864
+texte « ▸ Why? » @ 450,924
+bouton (doigt qui touche) «   I'll do it » @ 450,1044
+bouton ▶ «  Listen to the example » @ 232,1128
+bouton (œil) «  Show me » @ 667,1128
+icône ← «  Previous » @ 101,1209
+icône « Next  » → @ 820,1209
+icône ↶ « Undo » @ 124,1293
+icône ↷ « Redo » [désactivé] @ 284,1293
+bouton ▶ « the song » @ 444,1293
+texte « 132 Tempo » @ 610,1293
+icône (trois points reliés) « Share » @ 776,1293
+onglet (ligne brisée et points) « Structure » @ 85,1389
+onglet (touches de piano) « Sounds » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋯ « More » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

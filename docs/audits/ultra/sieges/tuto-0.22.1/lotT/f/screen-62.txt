@@ -1,0 +1,15 @@
+Écran 62 (900x1509)
+texte « Add a track » @ 180,175
+bouton (étincelles) «   Write a melody for me » @ 450,250
+texte « A Melody track with 4 bars already written in the song's key. Undo removes it. » @ 444,317
+bouton (vagues) « Acid 303 The squelchy bass of acid house, box by box » @ 450,392
+texte « Or a track to fill in yourself, with the right sound: » @ 328,469
+bouton (éclair) « Melody (lead) A high sound for a little melody » @ 450,545
+bouton (nuage) « Chords (pad) Held chords for the mood » @ 450,644
+bouton (vagues) « Bass The low notes under the drums » @ 450,743
+bouton (vagues) « 808 bass The trap bass that slides from note to note » @ 450,842
+bouton (points épars) « Arpeggio Hold a chord: its notes one by one » @ 450,941
+bouton (points épars) « Pluck / percussive A short, snappy sound » @ 450,1040
+bouton (micro) «   Vocals (microphone): sing or rap over the song » @ 450,1138
+texte « Empty track (basic sound) » @ 450,1228
+texte « Cancel » @ 450,1318

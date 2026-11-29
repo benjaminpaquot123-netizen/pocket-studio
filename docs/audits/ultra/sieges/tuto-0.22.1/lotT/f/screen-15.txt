@@ -1,0 +1,31 @@
+Écran 15 (900x1509)
+dessin @ 450,754
+dessin @ 450,726
+texte « Close » @ 828,798
+texte « Song key » @ 402,798
+texte « Song key: F · Phrygian » @ 135,864
+texte « Scale » @ 52,909
+bouton « Major » @ 74,975
+bouton « Minor » @ 183,975
+bouton « Dorian » @ 298,975
+bouton « Minor penta » @ 448,975
+bouton « Major penta » @ 630,975
+bouton « Blues » @ 774,975
+bouton ✓ « Phrygian » [sélectionné] @ 110,1056
+bouton « Harmonic minor » @ 313,1056
+texte « Key » @ 43,1122
+bouton « C » @ 63,1188
+bouton « C♯ » @ 150,1188
+bouton « D » @ 237,1188
+bouton « E♭ » @ 324,1188
+bouton « E » @ 411,1188
+bouton ✓ « F » [sélectionné] @ 499,1188
+bouton « F♯ » @ 587,1188
+bouton « G » @ 674,1188
+bouton « A♭ » @ 761,1188
+bouton « A » @ 63,1269
+bouton « B♭ » @ 150,1269
+bouton « B » @ 237,1269
+image (rond coché) @ 58,1350
+texte « Done! The song's colour is chosen. » @ 293,1350
+bouton « Back to the tutorial » @ 450,1434

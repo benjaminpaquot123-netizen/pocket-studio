@@ -969,7 +969,10 @@ class TutoController(
         // back to the first step not done without a word.
         val after = flat.drop(flat.indexOf(u.current) + 1).firstOrNull { it.id !in done }
         val next = if (moveOn) after ?: u.current else u.current
-        save(u.progress.copy(done = done, current = next.id), bravo = bravo && !moveOn && u.current.id in ids, atEnd = moveOn && after == null)
+        // Tour 9, T31 (seat lotT/b): the share ticking the last step under a panel folded by « Je le fais » ended the course
+        // folded, one line « Tuto fini : bravo ! » and no way on. The tick that finishes the course opens the end's card.
+        val finishes = !u.finished && u.copy(progress = u.progress.copy(done = done)).finished
+        save(u.progress.copy(done = done, current = next.id), bravo = bravo && !moveOn && u.current.id in ids, atEnd = (moveOn && after == null) || finishes)
     }
 
     /**

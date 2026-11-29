@@ -7,6 +7,7 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import com.pocketstudio.app.nav.AppHarness
+import com.pocketstudio.model.SynthPatch
 import com.pocketstudio.model.tuto.TutoChecks
 import com.pocketstudio.model.tuto.TutoCourse
 import com.pocketstudio.model.tuto.TutoLevel
@@ -56,6 +57,47 @@ abstract class SoundButtonInSight {
 
     /** The course made up to [before] (its steps done as the course does them), the tutorial on it, « Je le fais », then on to [id]. */
     protected fun theButtonIsInSight(before: String, id: String, scale: Float) {
+        arrive(before, id, scale)
+        val b = node("synth_to_sound").boundsInRoot
+        val panel = if (has("tuto_panel")) node("tuto_panel").boundsInRoot.top else Float.MAX_VALUE
+        val top = node("synth_to_sound").let { n -> generateSequence(n.parent) { it.parent }.map { it.boundsInRoot.top }.maxOrNull() } ?: 0f
+        assertTrue("« Régler le son de la piste ↓ » at $b, its page from $top, the panel at $panel", b.height > 1f && b.top >= top - 1f && b.top >= 0f && b.bottom <= panel + 1f)
+    }
+
+    /**
+     * Tour 9, T27 and T22: the knobs the step names, whole on the screen, under the notes page's top and above the
+     * tutorial's panel (not the sound card's top, with « Coupure » still under the panel).
+     */
+    private fun knobsInSight(what: String, knobs: List<Int>) {
+        val panel = if (has("tuto_panel")) node("tuto_panel").boundsInRoot.top else Float.MAX_VALUE
+        val page = node("synth").boundsInRoot.top
+        for (k in knobs) {
+            val tag = "tuto_knob_$k"
+            assertTrue("$what: $tag not drawn", has(tag))
+            val n = node(tag)
+            val b = n.boundsInRoot
+            assertTrue("$what: $tag at $b (whole ${n.size.height} px), the page from $page, the panel at $panel",
+                b.height >= n.size.height - 1f && b.top >= page - 1f && b.bottom <= panel + 1f)
+        }
+    }
+
+    /** T27: on the step on the bass's « Coupure », « Régler le son de la piste ↓ » lands on that knob. */
+    protected fun theButtonLandsOnTheKnob(before: String, id: String, scale: Float, knobs: List<Int>) {
+        arrive(before, id, scale)
+        compose.onNodeWithTag("synth_to_sound", useUnmergedTree = true).performClick()
+        settle()
+        knobsInSight("after « Régler le son de la piste ↓ »", knobs)
+    }
+
+    /** T22: « Je le fais » on a step naming two knobs (Plaits draws « Résonance » over « Coupure »): both in sight. */
+    protected fun doItShowsEveryKnob(before: String, id: String, scale: Float, knobs: List<Int>) {
+        arrive(before, id, scale)
+        compose.onNodeWithTag(if (has("tuto_need")) "tuto_need" else "tuto_do", useUnmergedTree = true).performClick()
+        settle()
+        knobsInSight("after the step's button", knobs)
+    }
+
+    private fun arrive(before: String, id: String, scale: Float) {
         val target = TutoTarget.of("techno")!!
         val steps = TutoCourse.of("techno")!!.chaptersFor(TutoLevel.Pro).flatMap { it.steps }
         h.start(simple = false, scale = scale, build = {
@@ -84,10 +126,6 @@ abstract class SoundButtonInSight {
             }
         }
         assertTrue("not at $id: $seen", current() == id)
-        val b = node("synth_to_sound").boundsInRoot
-        val panel = if (has("tuto_panel")) node("tuto_panel").boundsInRoot.top else Float.MAX_VALUE
-        val top = node("synth_to_sound").let { n -> generateSequence(n.parent) { it.parent }.map { it.boundsInRoot.top }.maxOrNull() } ?: 0f
-        assertTrue("« Régler le son de la piste ↓ » at $b, its page from $top, the panel at $panel", b.height > 1f && b.top >= top - 1f && b.top >= 0f && b.bottom <= panel + 1f)
     }
 }
 
@@ -96,6 +134,8 @@ abstract class SoundButtonInSight {
 class Tour6TutoSoundButtonInSightTabletTest : SoundButtonInSight() {
     @Test fun bassCutoff() = theButtonIsInSight("bass_end", "bass_cutoff", 1f)
     @Test fun leadKnobs() = theButtonIsInSight("lead_do", "lead_knobs", 1f)
+    @Test fun bassCutoffButtonLandsOnKnob() = theButtonLandsOnTheKnob("bass_end", "bass_cutoff", 1f, listOf(SynthPatch.CUTOFF))
+    @Test fun leadKnobsBothInSight() = doItShowsEveryKnob("lead_do", "lead_knobs", 1f, listOf(SynthPatch.CUTOFF, SynthPatch.RESONANCE))
 }
 
 @RunWith(RobolectricTestRunner::class)
@@ -103,4 +143,14 @@ class Tour6TutoSoundButtonInSightTabletTest : SoundButtonInSight() {
 class Tour6TutoSoundButtonInSightPhoneTest : SoundButtonInSight() {
     @Test fun bassCutoff() = theButtonIsInSight("bass_end", "bass_cutoff", 1f)
     @Test fun leadKnobs() = theButtonIsInSight("lead_do", "lead_knobs", 1f)
+    @Test fun bassCutoffButtonLandsOnKnob() = theButtonLandsOnTheKnob("bass_end", "bass_cutoff", 1f, listOf(SynthPatch.CUTOFF))
+    @Test fun leadKnobsBothInSight() = doItShowsEveryKnob("lead_do", "lead_knobs", 1f, listOf(SynthPatch.CUTOFF, SynthPatch.RESONANCE))
+}
+
+/** Tour 9, T27 and T22: a phone at 130 %. */
+@RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "w392dp-h852dp-port-hdpi", fontScale = 1.3f)
+class Tour9TutoKnobsInSight130Test : SoundButtonInSight() {
+    @Test fun bassCutoffButtonLandsOnKnob() = theButtonLandsOnTheKnob("bass_end", "bass_cutoff", 1f, listOf(SynthPatch.CUTOFF))
+    @Test fun leadKnobsBothInSight() = doItShowsEveryKnob("lead_do", "lead_knobs", 1f, listOf(SynthPatch.CUTOFF, SynthPatch.RESONANCE))
 }

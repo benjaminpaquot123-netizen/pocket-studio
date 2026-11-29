@@ -89,7 +89,8 @@ class Tour9TutoMapInSightTest {
                 val panel = nodes("tuto_panel").firstOrNull()?.boundsInRoot ?: run { cut += "$where: no panel"; null } ?: continue
                 val map = nodes("tuto_map").firstOrNull() ?: run { cut += "$where: no map"; null } ?: continue
                 maps++
-                val blocks = tutoMap(style).indices.mapNotNull { i -> nodes("tuto_map_block_$i").firstOrNull()?.let { "block $i" to it } }
+                val blocks = tutoMap(style).indices.mapNotNull { i -> // The part the step is about carries « tuto_map_lit_$i » in place of its block's tag.
+                (nodes("tuto_map_block_$i").firstOrNull() ?: nodes("tuto_map_lit_$i").firstOrNull())?.let { "block $i" to it } }
                 for ((name, n) in listOf("map" to map) + blocks) {
                     val b = n.boundsInRoot
                     if (b.height < n.size.height - 1f || b.width < n.size.width - 1f) cut += "$where: $name ${b.height.toInt()} of ${n.size.height} px seen"

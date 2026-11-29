@@ -1,0 +1,1333 @@
+#0 SIEGE lang=zh-CN device=phone font=100 mode=- theme=- fresh=reel gestes.max=300 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=13.1 simule_s=2.4 jvm_s=28.0 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE 47970d20d9 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 294 575
+#1 DOIGT welcome_learn « 我要学 »
+#2 ROUTE mode_step | MODE simple | EMPREINTE 4f36dba554 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 294 1097
+#2 DOIGT mode_card_pro « 专业 »
+#3 ROUTE dialogue:tuto_chooser | MODE pro | EMPREINTE ac56812543 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 294 253
+#3 DOIGT tuto_style_techno « Techno »
+#4 ROUTE tab_Sons | MODE pro | EMPREINTE 3018ed814c | project=p-6645ecc0 tuto=techno/Pro active=true step=ref done=0 chapters=- playing=false
+#4 SON Son : rien ne joue.
+#4 LAYOUT TARGET « ▸ 为什么？ » 364 x 21 dp (touch 364 x 48)
+#4 > touche 294 894
+#4 DOIGT tuto_listen «  听示例 »
+#5 ROUTE tab_Sons | MODE pro | EMPREINTE 5de692cd34 | project=p-6645ecc0 tuto=techno/Pro active=true step=ref done=0 chapters=- playing=false
+#5 SON Son : l'exemple du tuto joue (encore 7 s).
+#5 > touche 500 978
+#5 DOIGT tuto_next « 下一步  »
+#6 ROUTE tab_Sons | MODE pro | EMPREINTE 488e7cf320 | project=p-6645ecc0 tuto=techno/Pro active=true step=tempo done=1 chapters=- playing=false
+#6 SON Son : rien ne joue.
+#6 LAYOUT CONTRAST « 低音嗵鼓 » 3.42:1 (needs 4.5:1, 14 sp)
+#6 > touche 294 650
+#6 DOIGT tuto_why « ▸ 为什么？ »
+#7 ROUTE tab_Sons | MODE pro | EMPREINTE 5ad7a72307 | project=p-6645ecc0 tuto=techno/Pro active=true step=tempo done=1 chapters=- playing=false
+#7 SON Son : rien ne joue.
+#7 LAYOUT TARGET « ▾ 为什么？ » 364 x 21 dp (touch 364 x 48)
+#7 > touche 500 978
+#7 DOIGT tuto_next « 下一步  »
+#8 ROUTE tab_Sons | MODE pro | EMPREINTE 9b4e44f692 | project=p-6645ecc0 tuto=techno/Pro active=true step=tempo done=1 chapters=- playing=false
+#8 SON Son : rien ne joue.
+#8 > touche 294 813
+#8 DOIGT tuto_do «   我来做 »
+#9 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE e908d8ee94 | project=p-6645ecc0 tuto=techno/Pro active=true step=tempo done=1 chapters=- playing=false
+#9 SON Son : rien ne joue.
+#9 LAYOUT OVERLAP « 速度 » over the touchable « 关闭工作表 » (44 x 33 dp)
+#9 LAYOUT OVERLAP « ? » over the touchable « 关闭工作表 » (7 x 15 dp)
+#9 LAYOUT OVERLAP « 关闭 » over the touchable « 关闭工作表 » (28 x 21 dp)
+#9 LAYOUT OVERLAP « 120 » over the touchable « 关闭工作表 » (86 x 53 dp)
+#9 LAYOUT OVERLAP «  BPM » over the touchable « 关闭工作表 » (39 x 24 dp)
+#9 LAYOUT OVERLAP « 40 到 300 之间 » over the touchable « 关闭工作表 » (99 x 21 dp)
+#9 LAYOUT OVERLAP « 70 » over the touchable « 关闭工作表 » (21 x 19 dp)
+#9 LAYOUT OVERLAP « 90 » over the touchable « 关闭工作表 » (21 x 19 dp)
+#9 LAYOUT OVERLAP « 120 » over the touchable « 关闭工作表 » (32 x 19 dp)
+#9 LAYOUT OVERLAP « 140 » over the touchable « 关闭工作表 » (32 x 19 dp)
+#9 LAYOUT OVERLAP « 174 » over the touchable « 关闭工作表 » (32 x 19 dp)
+#9 LAYOUT OVERLAP « ½ » over the touchable « 关闭工作表 » (14 x 24 dp)
+#9 LAYOUT OVERLAP « ×2 » over the touchable « 关闭工作表 » (21 x 24 dp)
+#9 LAYOUT OVERLAP « 1 » over the touchable « 关闭工作表 » (14 x 27 dp)
+#9 LAYOUT OVERLAP « 2 » over the touchable « 关闭工作表 » (14 x 27 dp)
+#9 LAYOUT OVERLAP « 3 » over the touchable « 关闭工作表 » (14 x 27 dp)
+#9 LAYOUT OVERLAP « 4 » over the touchable « 关闭工作表 » (14 x 27 dp)
+#9 LAYOUT OVERLAP « 5 » over the touchable « 关闭工作表 » (14 x 27 dp)
+#9 LAYOUT OVERLAP « 6 » over the touchable « 关闭工作表 » (14 x 27 dp)
+#9 LAYOUT OVERLAP « 7 » over the touchable « 关闭工作表 » (14 x 27 dp)
+#9 LAYOUT OVERLAP « 8 » over the touchable « 关闭工作表 » (14 x 27 dp)
+#9 LAYOUT OVERLAP « 9 » over the touchable « 关闭工作表 » (14 x 27 dp)
+#9 LAYOUT OVERLAP « 0 » over the touchable « 关闭工作表 » (14 x 27 dp)
+#9 LAYOUT OVERLAP « 好 » over the touchable « 关闭工作表 » (22 x 33 dp)
+#9 LAYOUT OVERLAP « 跟着节奏点击 » over the touchable « 关闭工作表 » (96 x 24 dp)
+#9 LAYOUT OVERLAP « 每一拍点一下这里：速度会跟着你。 » over the touchable « 关闭工作表 » (204 x 19 dp)
+#9 > touche 111 852
+#9 DOIGT tempo_key_1 « 1 »
+#10 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE 917a33f194 | project=p-6645ecc0 tuto=techno/Pro active=true step=tempo done=1 chapters=- playing=false
+#10 SON Son : rien ne joue.
+#10 LAYOUT OVERLAP « 1 » over the touchable « 关闭工作表 » (29 x 53 dp)
+#10 > touche 477 852
+#10 DOIGT tempo_key_3 « 3 »
+#11 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE 99996fd55d | project=p-6645ecc0 tuto=techno/Pro active=true step=tempo done=1 chapters=- playing=false
+#11 SON Son : rien ne joue.
+#11 LAYOUT OVERLAP « 13 » over the touchable « 关闭工作表 » (57 x 53 dp)
+#11 > touche 294 852
+#11 DOIGT tempo_key_2 « 2 »
+#12 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE fdb4c304fa | project=p-6645ecc0 tuto=techno/Pro active=true step=tempo done=1 chapters=- playing=false
+#12 SON Son : rien ne joue.
+#12 LAYOUT OVERLAP « 132 » over the touchable « 关闭工作表 » (86 x 53 dp)
+#12 > touche 477 1113
+#12 DOIGT tempo_key_ok « 好 »
+#13 ROUTE tab_Sons | MODE pro | EMPREINTE 9a6a67acea | project=p-6645ecc0 tuto=techno/Pro active=true step=tempo done=2 chapters=- playing=false
+#13 SON Son : rien ne joue.
+#13 > touche 294 977
+#13 DOIGT tuto_next_folded « 成功 »
+#14 ROUTE tab_Sons | MODE pro | EMPREINTE 94cddda0da | project=p-6645ecc0 tuto=techno/Pro active=true step=key done=2 chapters=- playing=false
+#14 SON Son : rien ne joue.
+#14 > touche 294 749
+#14 DOIGT tuto_why « ▸ 为什么？ »
+#15 ROUTE tab_Sons | MODE pro | EMPREINTE db63403404 | project=p-6645ecc0 tuto=techno/Pro active=true step=key done=2 chapters=- playing=false
+#15 SON Son : rien ne joue.
+#15 > touche 294 813
+#15 DOIGT tuto_do « 歌曲调性 »
+#16 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE 47fe6ecbf1 | project=p-6645ecc0 tuto=techno/Pro active=true step=key done=2 chapters=- playing=false
+#16 SON Son : rien ne joue.
+#16 LAYOUT OVERLAP « 歌曲调性 » over the touchable « 关闭工作表 » (87 x 33 dp)
+#16 LAYOUT OVERLAP « 曲子的调：无 » over the touchable « 关闭工作表 » (84 x 21 dp)
+#16 LAYOUT OVERLAP « 音阶 » over the touchable « 关闭工作表 » (28 x 21 dp)
+#16 LAYOUT OVERLAP « 大调 » over the touchable « 关闭工作表 » (32 x 24 dp)
+#16 LAYOUT OVERLAP « 小调 » over the touchable « 关闭工作表 » (32 x 24 dp)
+#16 LAYOUT OVERLAP « 多利亚 » over the touchable « 关闭工作表 » (48 x 24 dp)
+#16 LAYOUT OVERLAP « 小调五声 » over the touchable « 关闭工作表 » (64 x 24 dp)
+#16 LAYOUT OVERLAP « 大调五声 » over the touchable « 关闭工作表 » (64 x 24 dp)
+#16 LAYOUT OVERLAP « Blues » over the touchable « 关闭工作表 » (42 x 24 dp)
+#16 LAYOUT OVERLAP « 弗里几亚 » over the touchable « 关闭工作表 » (64 x 24 dp)
+#16 LAYOUT OVERLAP « 和声小调 » over the touchable « 关闭工作表 » (64 x 24 dp)
+#16 LAYOUT OVERLAP « 主音 » over the touchable « 关闭工作表 » (28 x 21 dp)
+#16 LAYOUT OVERLAP « C » over the touchable « 关闭工作表 » (12 x 24 dp)
+#16 LAYOUT OVERLAP « C♯ » over the touchable « 关闭工作表 » (21 x 24 dp)
+#16 LAYOUT OVERLAP « D » over the touchable « 关闭工作表 » (11 x 24 dp)
+#16 LAYOUT OVERLAP « E♭ » over the touchable « 关闭工作表 » (15 x 24 dp)
+#16 LAYOUT OVERLAP « E » over the touchable « 关闭工作表 » (9 x 24 dp)
+#16 LAYOUT OVERLAP « F » over the touchable « 关闭工作表 » (9 x 24 dp)
+#16 LAYOUT OVERLAP « F♯ » over the touchable « 关闭工作表 » (18 x 24 dp)
+#16 LAYOUT OVERLAP « G » over the touchable « 关闭工作表 » (12 x 24 dp)
+#16 LAYOUT OVERLAP « A♭ » over the touchable « 关闭工作表 » (17 x 24 dp)
+#16 LAYOUT OVERLAP « A » over the touchable « 关闭工作表 » (11 x 24 dp)
+#16 LAYOUT OVERLAP « B♭ » over the touchable « 关闭工作表 » (16 x 24 dp)
+#16 LAYOUT OVERLAP « B » over the touchable « 关闭工作表 » (11 x 24 dp)
+#16 LAYOUT OVERLAP « 成功！歌曲的色彩选好了。 » over the touchable « 关闭工作表 » (192 x 24 dp)
+#16 LAYOUT OVERLAP « 返回教程 » over the touchable « 关闭工作表 » (56 x 21 dp)
+#16 > touche 386 743
+#16 DOIGT tuto_scale_Phrygian « 弗里几亚 »
+#17 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE 6d0924dd03 | project=p-6645ecc0 tuto=techno/Pro active=true step=key done=2 chapters=- playing=false
+#17 SON Son : rien ne joue.
+#17 > touche 505 957
+#17 DOIGT tuto_root_5 « F »
+#18 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE e674715ba6 | project=p-6645ecc0 tuto=techno/Pro active=true step=key done=3 chapters=- playing=false
+#18 SON Son : rien ne joue.
+#18 LAYOUT OVERLAP « 曲子的调：F · 弗里几亚 » over the touchable « 关闭工作表 » (146 x 21 dp)
+#18 > touche 294 1203
+#18 DOIGT tuto_key_continue « 返回教程 »
+#19 ROUTE tab_Sons | MODE pro | EMPREINTE c821e2b3fe | project=p-6645ecc0 tuto=techno/Pro active=true step=key done=3 chapters=- playing=false
+#19 SON Son : rien ne joue.
+#19 > touche 294 977
+#19 DOIGT tuto_next_folded « 成功 »
+#20 ROUTE tab_Sons | MODE pro | EMPREINTE 75ce3da6aa | project=p-6645ecc0 tuto=techno/Pro active=true step=swing done=3 chapters=- playing=false
+#20 SON Son : rien ne joue.
+#20 > touche 294 813
+#20 DOIGT tuto_do «   我来做 »
+#21 ROUTE tab_Sons | MODE pro | EMPREINTE 163dfe938e | project=p-6645ecc0 tuto=techno/Pro active=true step=swing done=3 chapters=- playing=false
+#21 SON Son : rien ne joue.
+#21 LAYOUT CUT « 轮到你：加一点点 Swing（7%；4% 到 10% 都算）：小踩镲稍微拖后一点，节奏在呼吸，但不会瘸。 » ellipsized (« … »)
+#21 LAYOUT CONTRAST « 文件夹 » 4.02:1 (needs 4.5:1, 14 sp)
+#21 LAYOUT CONTRAST « .zip » 3.82:1 (needs 4.5:1, 14 sp)
+#21 LAYOUT CONTRAST « 目标：7% » 3.47:1 (needs 4.5:1, 13 sp)
+#21 LAYOUT CONTRAST « + » 3.53:1 (needs 4.5:1, 16 sp)
+#21 > touche 502 752
+#21 DOIGT swing_plus « Swing +1 »
+#22 ROUTE tab_Sons | MODE pro | EMPREINTE 9d2e7aa5be | project=p-6645ecc0 tuto=techno/Pro active=true step=swing done=3 chapters=- playing=false
+#22 SON Son : rien ne joue.
+#22 LAYOUT CONTRAST « − » 3.53:1 (needs 4.5:1, 16 sp)
+#22 LAYOUT CONTRAST « + » 3.08:1 (needs 4.5:1, 16 sp)
+#22 > tape 502 752 6 400
+#22 DOIGT swing_plus « Swing +1 »
+#23 ROUTE tab_Sons | MODE pro | EMPREINTE e0b1cd716a | project=p-6645ecc0 tuto=techno/Pro active=true step=swing done=4 chapters=1 playing=false
+#23 SON Son : rien ne joue.
+#23 LAYOUT CONTRAST « + » 4.12:1 (needs 4.5:1, 16 sp)
+#23 > touche 504 977
+#23 DOIGT tuto_chapter_next_folded « 下一章 »
+#24 ROUTE tab_Sons | MODE pro | EMPREINTE 39e36372ae | project=p-6645ecc0 tuto=techno/Pro active=true step=ready done=4 chapters=1 playing=false
+#24 SON Son : rien ne joue.
+#24 LAYOUT CONTRAST « 文件夹 » 4.25:1 (needs 4.5:1, 14 sp)
+#24 LAYOUT CONTRAST « .zip » 3.86:1 (needs 4.5:1, 14 sp)
+#24 > touche 294 894
+#24 DOIGT tuto_mark «   明白了 »
+#25 ROUTE tab_Sons | MODE pro | EMPREINTE bbea8988ff | project=p-6645ecc0 tuto=techno/Pro active=true step=kick_hear done=5 chapters=1 playing=false
+#25 SON Son : rien ne joue.
+#25 LAYOUT CONTRAST « 文件夹 » 4.12:1 (needs 4.5:1, 14 sp)
+#25 LAYOUT CONTRAST « .zip » 3.92:1 (needs 4.5:1, 14 sp)
+#25 > touche 294 894
+#25 DOIGT tuto_listen «  听示例 »
+#26 ROUTE tab_Sons | MODE pro | EMPREINTE 3ec3aa7fd6 | project=p-6645ecc0 tuto=techno/Pro active=true step=kick_hear done=5 chapters=1 playing=false
+#26 SON Son : l'exemple du tuto joue (encore 3 s).
+#26 > touche 500 978
+#26 DOIGT tuto_next « 下一步  »
+#27 ROUTE tab_Sons | MODE pro | EMPREINTE 676ec180bf | project=p-6645ecc0 tuto=techno/Pro active=true step=kick_do done=6 chapters=1 playing=false
+#27 SON Son : rien ne joue.
+#27 LAYOUT CONTRAST « 录音棚底鼓 · 这里还有 4 个虚线格子 » 1.47:1 (needs 3.0:1, 14 sp)
+#27 LAYOUT CONTRAST « 1 » 3.95:1 (needs 4.5:1, 12 sp)
+#27 > touche 70 348
+#27 DOIGT step_0 « 第 1 步 »
+#28 ROUTE tab_Sons | MODE pro | EMPREINTE 7275816ed8 | project=p-6645ecc0 tuto=techno/Pro active=true step=kick_do done=6 chapters=1 playing=false
+#28 SON Son : rien ne joue.
+#28 LAYOUT CONTRAST « 录音棚底鼓 · 这里还有 3 个虚线格子 » 1.47:1 (needs 3.0:1, 14 sp)
+#28 LAYOUT CONTRAST « 2 » 3.58:1 (needs 4.5:1, 12 sp)
+#28 > touche 325 349
+#28 DOIGT step_4 « 第 5 步 »
+#29 ROUTE tab_Sons | MODE pro | EMPREINTE 9e92341132 | project=p-6645ecc0 tuto=techno/Pro active=true step=kick_do done=6 chapters=1 playing=false
+#29 SON Son : rien ne joue.
+#29 LAYOUT CONTRAST « 录音棚底鼓 · 这里还有 2 个虚线格子 » 1.47:1 (needs 3.0:1, 14 sp)
+#29 LAYOUT CONTRAST « 3 » 3.95:1 (needs 4.5:1, 12 sp)
+#29 > touche 70 427
+#29 DOIGT step_8 « 第 9 步 »
+#30 ROUTE tab_Sons | MODE pro | EMPREINTE ba27b215a7 | project=p-6645ecc0 tuto=techno/Pro active=true step=kick_do done=6 chapters=1 playing=false
+#30 SON Son : rien ne joue.
+#30 LAYOUT CONTRAST « 录音棚底鼓 · 这里还有 1 个虚线格子 » 1.48:1 (needs 3.0:1, 14 sp)
+#30 LAYOUT CONTRAST « 4 » 3.58:1 (needs 4.5:1, 12 sp)
+#30 > touche 325 428
+#30 DOIGT step_12 « 第 13 步 »
+#31 ROUTE tab_Sons | MODE pro | EMPREINTE b2165f1a6f | project=p-6645ecc0 tuto=techno/Pro active=true step=kick_do done=7 chapters=1 playing=false
+#31 SON Son : rien ne joue.
+#31 LAYOUT CONTRAST « 录音棚底鼓 » 1.48:1 (needs 3.0:1, 14 sp)
+#31 LAYOUT CONTRAST « ⇠ » 4.29:1 (needs 4.5:1, 14 sp)
+#31 LAYOUT CONTRAST « ⇢ » 4.44:1 (needs 4.5:1, 14 sp)
+#31 > touche 503 978
+#31 DOIGT tuto_next_big « 下一步  »
+#32 ROUTE tab_Sons | MODE pro | EMPREINTE 9c45b73306 | project=p-6645ecc0 tuto=techno/Pro active=true step=rumble_do done=7 chapters=1 playing=false
+#32 SON Son : rien ne joue.
+#32 LAYOUT CONTRAST « Rumble · 这里还有 4 个虚线格子 » 1.40:1 (needs 3.0:1, 14 sp)
+#32 LAYOUT CONTRAST « 1 » 3.40:1 (needs 4.5:1, 12 sp)
+#32 LAYOUT CONTRAST « 打击 » 3.99:1 (needs 4.5:1, 14 sp)
+#32 LAYOUT CONTRAST « 音高 » 4.22:1 (needs 4.5:1, 14 sp)
+#32 LAYOUT CONTRAST « 力度 » 4.37:1 (needs 4.5:1, 14 sp)
+#32 > touche 70 348
+#32 DOIGT step_0 « 第 1 步 »
+#33 ROUTE tab_Sons | MODE pro | EMPREINTE dac52d5d07 | project=p-6645ecc0 tuto=techno/Pro active=true step=rumble_do done=7 chapters=1 playing=false
+#33 SON Son : rien ne joue.
+#33 LAYOUT CONTRAST « Rumble · 这里还有 3 个虚线格子 » 1.40:1 (needs 3.0:1, 14 sp)
+#33 LAYOUT CONTRAST « 2 » 3.04:1 (needs 4.5:1, 12 sp)
+#33 > touche 325 349
+#33 DOIGT step_4 « 第 5 步 »
+#34 ROUTE tab_Sons | MODE pro | EMPREINTE 40560bd398 | project=p-6645ecc0 tuto=techno/Pro active=true step=rumble_do done=7 chapters=1 playing=false
+#34 SON Son : rien ne joue.
+#34 LAYOUT CONTRAST « Rumble · 这里还有 2 个虚线格子 » 1.40:1 (needs 3.0:1, 14 sp)
+#34 LAYOUT CONTRAST « 3 » 3.40:1 (needs 4.5:1, 12 sp)
+#34 > touche 70 427
+#34 DOIGT step_8 « 第 9 步 »
+#35 ROUTE tab_Sons | MODE pro | EMPREINTE d4b83e3156 | project=p-6645ecc0 tuto=techno/Pro active=true step=rumble_do done=7 chapters=1 playing=false
+#35 SON Son : rien ne joue.
+#35 LAYOUT CONTRAST « Rumble · 这里还有 1 个虚线格子 » 1.40:1 (needs 3.0:1, 14 sp)
+#35 LAYOUT CONTRAST « 4 » 3.04:1 (needs 4.5:1, 12 sp)
+#35 > touche 325 428
+#35 DOIGT step_12 « 第 13 步 »
+#36 ROUTE tab_Sons | MODE pro | EMPREINTE 9171d7a844 | project=p-6645ecc0 tuto=techno/Pro active=true step=rumble_do done=8 chapters=1,2 playing=false
+#36 SON Son : rien ne joue.
+#36 LAYOUT CONTRAST « Rumble » 1.31:1 (needs 3.0:1, 14 sp)
+#36 > touche 481 978
+#36 DOIGT tuto_next_big « 下一章  »
+#37 ROUTE tab_Sons | MODE pro | EMPREINTE 27c85b296b | project=p-6645ecc0 tuto=techno/Pro active=true step=clap_do done=8 chapters=1,2 playing=false
+#37 SON Son : rien ne joue.
+#37 LAYOUT CONTRAST « 拍手 · 这里还有 3 个虚线格子 » 1.45:1 (needs 3.0:1, 14 sp)
+#37 > touche 325 349
+#37 DOIGT step_4 « 第 5 步 »
+#38 ROUTE tab_Sons | MODE pro | EMPREINTE 1228baa939 | project=p-6645ecc0 tuto=techno/Pro active=true step=clap_do done=8 chapters=1,2 playing=false
+#38 SON Son : rien ne joue.
+#38 LAYOUT CONTRAST « 拍手 · 这里还有 2 个虚线格子 » 1.45:1 (needs 3.0:1, 14 sp)
+#38 > touche 325 428
+#38 DOIGT step_12 « 第 13 步 »
+#39 ROUTE tab_Sons | MODE pro | EMPREINTE 7a2434e9c5 | project=p-6645ecc0 tuto=techno/Pro active=true step=clap_do done=8 chapters=1,2 playing=false
+#39 SON Son : rien ne joue.
+#39 LAYOUT CONTRAST « 拍手 · 这里还有 1 个虚线格子 » 1.61:1 (needs 3.0:1, 14 sp)
+#39 > appui-long 517 428
+#39 DOIGT step_15 « 第 16 步 »
+#40 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE a590bd299e | project=p-6645ecc0 tuto=techno/Pro active=true step=clap_do done=8 chapters=1,2 playing=false
+#40 SON Son : rien ne joue.
+#40 > touche 241 247
+#40 DOIGT roll_force_2 « 柔和 »
+#41 ROUTE tab_Sons | MODE pro | EMPREINTE 203e91855b | project=p-6645ecc0 tuto=techno/Pro active=true step=clap_do done=9 chapters=1,2,3 playing=false
+#41 SON Son : rien ne joue.
+#41 LAYOUT CONTRAST « 拍手 » 1.43:1 (needs 3.0:1, 14 sp)
+#41 > touche 481 978
+#41 DOIGT tuto_next_big « 下一章  »
+#42 ROUTE tab_Sons | MODE pro | EMPREINTE 091109ac82 | project=p-6645ecc0 tuto=techno/Pro active=true step=open_hat_do done=9 chapters=1,2,3 playing=false
+#42 SON Son : rien ne joue.
+#42 LAYOUT CONTRAST « 开镲 · 这里还有 4 个虚线格子 » 1.49:1 (needs 3.0:1, 14 sp)
+#42 > touche 197 349
+#42 DOIGT step_2 « 第 3 步 »
+#43 ROUTE tab_Sons | MODE pro | EMPREINTE a383148944 | project=p-6645ecc0 tuto=techno/Pro active=true step=open_hat_do done=9 chapters=1,2,3 playing=false
+#43 SON Son : rien ne joue.
+#43 LAYOUT CONTRAST « 开镲 · 这里还有 3 个虚线格子 » 1.49:1 (needs 3.0:1, 14 sp)
+#43 > touche 453 349
+#43 DOIGT step_6 « 第 7 步 »
+#44 ROUTE tab_Sons | MODE pro | EMPREINTE 798b6d8186 | project=p-6645ecc0 tuto=techno/Pro active=true step=open_hat_do done=9 chapters=1,2,3 playing=false
+#44 SON Son : rien ne joue.
+#44 LAYOUT CONTRAST « 开镲 · 这里还有 2 个虚线格子 » 1.49:1 (needs 3.0:1, 14 sp)
+#44 > touche 197 428
+#44 DOIGT step_10 « 第 11 步 »
+#45 ROUTE tab_Sons | MODE pro | EMPREINTE b5536a884b | project=p-6645ecc0 tuto=techno/Pro active=true step=open_hat_do done=9 chapters=1,2,3 playing=false
+#45 SON Son : rien ne joue.
+#45 LAYOUT CONTRAST « 开镲 · 这里还有 1 个虚线格子 » 1.50:1 (needs 3.0:1, 14 sp)
+#45 > touche 453 428
+#45 DOIGT step_14 « 第 15 步 »
+#46 ROUTE tab_Sons | MODE pro | EMPREINTE 8e78a44740 | project=p-6645ecc0 tuto=techno/Pro active=true step=open_hat_do done=10 chapters=1,2,3 playing=false
+#46 SON Son : rien ne joue.
+#46 LAYOUT CONTRAST « 开镲 » 1.40:1 (needs 3.0:1, 14 sp)
+#46 > touche 503 978
+#46 DOIGT tuto_next_big « 下一步  »
+#47 ROUTE tab_Sons | MODE pro | EMPREINTE 8b456d349f | project=p-6645ecc0 tuto=techno/Pro active=true step=hat_do done=10 chapters=1,2,3 playing=false
+#47 SON Son : rien ne joue.
+#47 LAYOUT CONTRAST « 踩镲 · 这里还有 12 个虚线格子 » 1.47:1 (needs 3.0:1, 14 sp)
+#47 LAYOUT CONTRAST « 1 » 3.59:1 (needs 4.5:1, 12 sp)
+#47 > touche 70 348
+#47 DOIGT step_0 « 第 1 步 »
+#48 ROUTE tab_Sons | MODE pro | EMPREINTE c74fca4f54 | project=p-6645ecc0 tuto=techno/Pro active=true step=hat_do done=10 chapters=1,2,3 playing=false
+#48 SON Son : rien ne joue.
+#48 LAYOUT CONTRAST « 踩镲 · 这里还有 11 个虚线格子 » 1.47:1 (needs 3.0:1, 14 sp)
+#48 > touche 133 348
+#48 DOIGT step_1 « 第 2 步 »
+#49 ROUTE tab_Sons | MODE pro | EMPREINTE 3ec2f1e127 | project=p-6645ecc0 tuto=techno/Pro active=true step=hat_do done=10 chapters=1,2,3 playing=false
+#49 SON Son : rien ne joue.
+#49 LAYOUT CONTRAST « 踩镲 · 这里还有 10 个虚线格子 » 1.47:1 (needs 3.0:1, 14 sp)
+#49 > touche 261 349
+#49 DOIGT step_3 « 第 4 步 »
+#50 ROUTE tab_Sons | MODE pro | EMPREINTE 8a0dadc14a | project=p-6645ecc0 tuto=techno/Pro active=true step=hat_do done=10 chapters=1,2,3 playing=false
+#50 SON Son : rien ne joue.
+#50 LAYOUT CONTRAST « 踩镲 · 这里还有 9 个虚线格子 » 1.47:1 (needs 3.0:1, 14 sp)
+#50 LAYOUT CONTRAST « 2 » 3.22:1 (needs 4.5:1, 12 sp)
+#50 > touche 325 349
+#50 DOIGT step_4 « 第 5 步 »
+#51 ROUTE tab_Sons | MODE pro | EMPREINTE 774f6225ee | project=p-6645ecc0 tuto=techno/Pro active=true step=hat_do done=10 chapters=1,2,3 playing=false
+#51 SON Son : rien ne joue.
+#51 LAYOUT CONTRAST « 踩镲 · 这里还有 8 个虚线格子 » 1.47:1 (needs 3.0:1, 14 sp)
+#51 > touche 389 349
+#51 DOIGT step_5 « 第 6 步 »
+#52 ROUTE tab_Sons | MODE pro | EMPREINTE 3497e151ba | project=p-6645ecc0 tuto=techno/Pro active=true step=hat_do done=10 chapters=1,2,3 playing=false
+#52 SON Son : rien ne joue.
+#52 LAYOUT CONTRAST « 踩镲 · 这里还有 7 个虚线格子 » 1.47:1 (needs 3.0:1, 14 sp)
+#52 > touche 517 349
+#52 DOIGT step_7 « 第 8 步 »
+#53 ROUTE tab_Sons | MODE pro | EMPREINTE 51484b19f7 | project=p-6645ecc0 tuto=techno/Pro active=true step=hat_do done=10 chapters=1,2,3 playing=false
+#53 SON Son : rien ne joue.
+#53 LAYOUT CONTRAST « 踩镲 · 这里还有 6 个虚线格子 » 1.47:1 (needs 3.0:1, 14 sp)
+#53 LAYOUT CONTRAST « 3 » 3.60:1 (needs 4.5:1, 12 sp)
+#53 > touche 70 427
+#53 DOIGT step_8 « 第 9 步 »
+#54 ROUTE tab_Sons | MODE pro | EMPREINTE c096c0eca9 | project=p-6645ecc0 tuto=techno/Pro active=true step=hat_do done=10 chapters=1,2,3 playing=false
+#54 SON Son : rien ne joue.
+#54 LAYOUT CONTRAST « 踩镲 · 这里还有 5 个虚线格子 » 1.47:1 (needs 3.0:1, 14 sp)
+#54 > touche 133 427
+#54 DOIGT step_9 « 第 10 步 »
+#55 ROUTE tab_Sons | MODE pro | EMPREINTE 5f8f71e2e0 | project=p-6645ecc0 tuto=techno/Pro active=true step=hat_do done=10 chapters=1,2,3 playing=false
+#55 SON Son : rien ne joue.
+#55 LAYOUT CONTRAST « 踩镲 · 这里还有 4 个虚线格子 » 1.47:1 (needs 3.0:1, 14 sp)
+#55 > touche 261 428
+#55 DOIGT step_11 « 第 12 步 »
+#56 ROUTE tab_Sons | MODE pro | EMPREINTE edf62123d1 | project=p-6645ecc0 tuto=techno/Pro active=true step=hat_do done=10 chapters=1,2,3 playing=false
+#56 SON Son : rien ne joue.
+#56 LAYOUT CONTRAST « 踩镲 · 这里还有 3 个虚线格子 » 1.47:1 (needs 3.0:1, 14 sp)
+#56 LAYOUT CONTRAST « 4 » 3.23:1 (needs 4.5:1, 12 sp)
+#56 > touche 325 428
+#56 DOIGT step_12 « 第 13 步 »
+#57 ROUTE tab_Sons | MODE pro | EMPREINTE 0993db73a1 | project=p-6645ecc0 tuto=techno/Pro active=true step=hat_do done=10 chapters=1,2,3 playing=false
+#57 SON Son : rien ne joue.
+#57 LAYOUT CONTRAST « 踩镲 · 这里还有 2 个虚线格子 » 1.47:1 (needs 3.0:1, 14 sp)
+#57 > touche 389 428
+#57 DOIGT step_13 « 第 14 步 »
+#58 ROUTE tab_Sons | MODE pro | EMPREINTE 4cb099256f | project=p-6645ecc0 tuto=techno/Pro active=true step=hat_do done=10 chapters=1,2,3 playing=false
+#58 SON Son : rien ne joue.
+#58 LAYOUT CONTRAST « 踩镲 · 这里还有 1 个虚线格子 » 1.49:1 (needs 3.0:1, 14 sp)
+#58 > touche 517 428
+#58 DOIGT step_15 « 第 16 步 »
+#59 ROUTE tab_Sons | MODE pro | EMPREINTE 3523330988 | project=p-6645ecc0 tuto=techno/Pro active=true step=hat_do done=11 chapters=1,2,3 playing=false
+#59 SON Son : rien ne joue.
+#59 LAYOUT CONTRAST « 踩镲 » 1.43:1 (needs 3.0:1, 14 sp)
+#59 > touche 503 978
+#59 DOIGT tuto_next_big « 下一步  »
+#60 ROUTE tab_Sons | MODE pro | EMPREINTE 15384b16ba | project=p-6645ecc0 tuto=techno/Pro active=true step=perc_do done=11 chapters=1,2,3 playing=false
+#60 SON Son : rien ne joue.
+#60 LAYOUT CONTRAST « 鼓边 · 这里还有 4 个虚线格子 » 1.52:1 (needs 3.0:1, 14 sp)
+#60 > touche 261 349
+#60 DOIGT step_3 « 第 4 步 »
+#61 ROUTE tab_Sons | MODE pro | EMPREINTE fa72de8eab | project=p-6645ecc0 tuto=techno/Pro active=true step=perc_do done=11 chapters=1,2,3 playing=false
+#61 SON Son : rien ne joue.
+#61 LAYOUT CONTRAST « 鼓边 · 这里还有 3 个虚线格子 » 1.52:1 (needs 3.0:1, 14 sp)
+#61 > touche 453 349
+#61 DOIGT step_6 « 第 7 步 »
+#62 ROUTE tab_Sons | MODE pro | EMPREINTE 6b97804f88 | project=p-6645ecc0 tuto=techno/Pro active=true step=perc_do done=11 chapters=1,2,3 playing=false
+#62 SON Son : rien ne joue.
+#62 LAYOUT CONTRAST « 鼓边 · 这里还有 2 个虚线格子 » 1.52:1 (needs 3.0:1, 14 sp)
+#62 > touche 197 428
+#62 DOIGT step_10 « 第 11 步 »
+#63 ROUTE tab_Sons | MODE pro | EMPREINTE cdb7fe3f83 | project=p-6645ecc0 tuto=techno/Pro active=true step=perc_do done=11 chapters=1,2,3 playing=false
+#63 SON Son : rien ne joue.
+#63 LAYOUT CONTRAST « 鼓边 · 这里还有 1 个虚线格子 » 1.54:1 (needs 3.0:1, 14 sp)
+#63 > touche 389 428
+#63 DOIGT step_13 « 第 14 步 »
+#64 ROUTE tab_Sons | MODE pro | EMPREINTE a30060649b | project=p-6645ecc0 tuto=techno/Pro active=true step=perc_do done=12 chapters=1,2,3 playing=false
+#64 SON Son : rien ne joue.
+#64 LAYOUT CONTRAST « 鼓边 » 1.50:1 (needs 3.0:1, 14 sp)
+#64 > touche 503 978
+#64 DOIGT tuto_next_big « 下一步  »
+#65 ROUTE tab_Sons | MODE pro | EMPREINTE d104ed22f7 | project=p-6645ecc0 tuto=techno/Pro active=true step=ride_do done=12 chapters=1,2,3 playing=false
+#65 SON Son : rien ne joue.
+#65 LAYOUT CONTRAST « 镲片 · 这里还有 8 个虚线格子 » 1.49:1 (needs 3.0:1, 14 sp)
+#65 > touche 70 348
+#65 DOIGT step_0 « 第 1 步 »
+#66 ROUTE tab_Sons | MODE pro | EMPREINTE 822aa9f925 | project=p-6645ecc0 tuto=techno/Pro active=true step=ride_do done=12 chapters=1,2,3 playing=false
+#66 SON Son : rien ne joue.
+#66 LAYOUT CONTRAST « 镲片 · 这里还有 7 个虚线格子 » 1.49:1 (needs 3.0:1, 14 sp)
+#66 > touche 197 349
+#66 DOIGT step_2 « 第 3 步 »
+#67 ROUTE tab_Sons | MODE pro | EMPREINTE 74d02e1641 | project=p-6645ecc0 tuto=techno/Pro active=true step=ride_do done=12 chapters=1,2,3 playing=false
+#67 SON Son : rien ne joue.
+#67 LAYOUT CONTRAST « 镲片 · 这里还有 6 个虚线格子 » 1.49:1 (needs 3.0:1, 14 sp)
+#67 > touche 325 349
+#67 DOIGT step_4 « 第 5 步 »
+#68 ROUTE tab_Sons | MODE pro | EMPREINTE d006ee9028 | project=p-6645ecc0 tuto=techno/Pro active=true step=ride_do done=12 chapters=1,2,3 playing=false
+#68 SON Son : rien ne joue.
+#68 LAYOUT CONTRAST « 镲片 · 这里还有 5 个虚线格子 » 1.49:1 (needs 3.0:1, 14 sp)
+#68 > touche 453 349
+#68 DOIGT step_6 « 第 7 步 »
+#69 ROUTE tab_Sons | MODE pro | EMPREINTE 4182ead28a | project=p-6645ecc0 tuto=techno/Pro active=true step=ride_do done=12 chapters=1,2,3 playing=false
+#69 SON Son : rien ne joue.
+#69 LAYOUT CONTRAST « 镲片 · 这里还有 4 个虚线格子 » 1.49:1 (needs 3.0:1, 14 sp)
+#69 > touche 70 427
+#69 DOIGT step_8 « 第 9 步 »
+#70 ROUTE tab_Sons | MODE pro | EMPREINTE 698449419e | project=p-6645ecc0 tuto=techno/Pro active=true step=ride_do done=12 chapters=1,2,3 playing=false
+#70 SON Son : rien ne joue.
+#70 LAYOUT CONTRAST « 镲片 · 这里还有 3 个虚线格子 » 1.49:1 (needs 3.0:1, 14 sp)
+#70 > touche 197 428
+#70 DOIGT step_10 « 第 11 步 »
+#71 ROUTE tab_Sons | MODE pro | EMPREINTE 584d4a104d | project=p-6645ecc0 tuto=techno/Pro active=true step=ride_do done=12 chapters=1,2,3 playing=false
+#71 SON Son : rien ne joue.
+#71 LAYOUT CONTRAST « 镲片 · 这里还有 2 个虚线格子 » 1.49:1 (needs 3.0:1, 14 sp)
+#71 > touche 325 428
+#71 DOIGT step_12 « 第 13 步 »
+#72 ROUTE tab_Sons | MODE pro | EMPREINTE f4a1d84496 | project=p-6645ecc0 tuto=techno/Pro active=true step=ride_do done=12 chapters=1,2,3 playing=false
+#72 SON Son : rien ne joue.
+#72 LAYOUT CONTRAST « 镲片 · 这里还有 1 个虚线格子 » 1.50:1 (needs 3.0:1, 14 sp)
+#72 > touche 453 428
+#72 DOIGT step_14 « 第 15 步 »
+#73 ROUTE tab_Sons | MODE pro | EMPREINTE 760bda6701 | project=p-6645ecc0 tuto=techno/Pro active=true step=ride_do done=13 chapters=1,2,3,4 playing=false
+#73 SON Son : rien ne joue.
+#73 LAYOUT CONTRAST « 镲片 » 1.43:1 (needs 3.0:1, 14 sp)
+#73 > touche 503 978
+#73 DOIGT tuto_next_big « 下一步  »
+#74 ROUTE tab_Sons | MODE pro | EMPREINTE 076d2bba47 | project=p-6645ecc0 tuto=techno/Pro active=true step=drums_hear done=13 chapters=1,2,3,4 playing=false
+#74 SON Son : rien ne joue.
+#74 > touche 294 813
+#74 DOIGT tuto_play_mine «   听你的成果 »
+#75 ROUTE tab_Sons | MODE pro | EMPREINTE e04aeb829f | project=p-6645ecc0 tuto=techno/Pro active=true step=drums_hear done=13 chapters=1,2,3,4 playing=true
+#75 SON Son : la musique du projet joue en boucle.
+#75 > touche 500 978
+#75 DOIGT tuto_next « 下一步  »
+#76 ROUTE tab_Sons | MODE pro | EMPREINTE ae6792b91b | project=p-6645ecc0 tuto=techno/Pro active=true step=drums_hear done=14 chapters=1,2,3,4 playing=true
+#76 SON Son : la musique du projet joue en boucle.
+#76 LAYOUT CONTRAST « 镲片 » 1.41:1 (needs 3.0:1, 14 sp)
+#76 > touche 481 978
+#76 DOIGT tuto_next_big « 下一章  »
+#77 ROUTE tab_Sons | MODE pro | EMPREINTE ebb1f684b2 | project=p-6645ecc0 tuto=techno/Pro active=true step=bass_hear done=14 chapters=1,2,3,4 playing=true
+#77 SON Son : la musique du projet joue en boucle.
+#77 > touche 500 978
+#77 DOIGT tuto_next « 下一步  »
+#78 ROUTE tab_Sons | MODE pro | EMPREINTE a6187196ce | project=p-6645ecc0 tuto=techno/Pro active=true step=bass_do done=15 chapters=1,2,3,4 playing=true
+#78 SON Son : la musique du projet joue en boucle.
+#78 LAYOUT CONTRAST « 镲片 » 1.39:1 (needs 3.0:1, 14 sp)
+#78 > touche 294 813
+#78 DOIGT tuto_need «   创建贝斯音轨 »
+#79 ROUTE tab_Sons | MODE pro | EMPREINTE 51dd81721f | project=p-6645ecc0 tuto=techno/Pro active=true step=bass_do done=15 chapters=1,2,3,4 playing=true
+#79 SON Son : la musique du projet joue en boucle.
+#79 LAYOUT CUT « 轮到你：创建贝斯音轨（抽吸已经加好），然后在钢琴卷帘里写第 1 小节：每两个底鼓之间两个十六分音符，全在 F 上。 » ellipsized (« … »)
+#79 LAYOUT TARGET « A2 播放 » 36 x 20 dp (touch 48 x 48)
+#79 LAYOUT TARGET « A♭2 播放 » 36 x 20 dp (touch 48 x 48)
+#79 LAYOUT TARGET « G2 播放 » 36 x 20 dp (touch 48 x 48)
+#79 LAYOUT TARGET « G♭2 播放 » 36 x 20 dp (touch 48 x 48)
+#79 LAYOUT TARGET « F2 播放 » 36 x 20 dp (touch 48 x 48)
+#79 LAYOUT TARGET « E2 播放 » 36 x 20 dp (touch 48 x 48)
+#79 LAYOUT TARGET « E♭2 播放 » 36 x 20 dp (touch 48 x 48)
+#79 LAYOUT TARGET « D2 播放 » 36 x 20 dp (touch 48 x 48)
+#79 LAYOUT TARGET « D♭2 播放 » 36 x 20 dp (touch 48 x 48)
+#79 > touche 138 667
+#79 DOIGT rien
+#80 ROUTE tab_Sons | MODE pro | EMPREINTE 145df7964c | project=p-6645ecc0 tuto=techno/Pro active=true step=bass_do done=15 chapters=1,2,3,4 playing=true
+#80 SON Son : la musique du projet joue en boucle.
+#80 LAYOUT CONTRAST « 清除 » 1.50:1 (needs 4.5:1, 14 sp)
+#80 > touche 183 667
+#80 DOIGT rien
+#81 ROUTE tab_Sons | MODE pro | EMPREINTE 8dcdd71eee | project=p-6645ecc0 tuto=techno/Pro active=true step=bass_do done=15 chapters=1,2,3,4 playing=true
+#81 SON Son : la musique du projet joue en boucle.
+#81 > touche 250 667
+#81 DOIGT rien
+#82 ROUTE tab_Sons | MODE pro | EMPREINTE e95f53d314 | project=p-6645ecc0 tuto=techno/Pro active=true step=bass_do done=15 chapters=1,2,3,4 playing=true
+#82 SON Son : la musique du projet joue en boucle.
+#82 > touche 293 667
+#82 DOIGT rien
+#83 ROUTE tab_Sons | MODE pro | EMPREINTE c193708a1c | project=p-6645ecc0 tuto=techno/Pro active=true step=bass_do done=15 chapters=1,2,3,4 playing=true
+#83 SON Son : la musique du projet joue en boucle.
+#83 > touche 363 667
+#83 DOIGT rien
+#84 ROUTE tab_Sons | MODE pro | EMPREINTE 31cf438a4a | project=p-6645ecc0 tuto=techno/Pro active=true step=bass_do done=15 chapters=1,2,3,4 playing=true
+#84 SON Son : la musique du projet joue en boucle.
+#84 > touche 405 667
+#84 DOIGT rien
+#85 ROUTE tab_Sons | MODE pro | EMPREINTE fa02a94023 | project=p-6645ecc0 tuto=techno/Pro active=true step=bass_do done=15 chapters=1,2,3,4 playing=true
+#85 SON Son : la musique du projet joue en boucle.
+#85 > touche 476 667
+#85 DOIGT rien
+#86 ROUTE tab_Sons | MODE pro | EMPREINTE 552f8b6e1e | project=p-6645ecc0 tuto=techno/Pro active=true step=bass_do done=15 chapters=1,2,3,4 playing=true
+#86 SON Son : la musique du projet joue en boucle.
+#86 > touche 518 667
+#86 DOIGT rien
+#87 ROUTE tab_Sons | MODE pro | EMPREINTE 91eefae590 | project=p-6645ecc0 tuto=techno/Pro active=true step=bass_do done=16 chapters=1,2,3,4 playing=true
+#87 SON Son : la musique du projet joue en boucle.
+#87 > touche 294 977
+#87 DOIGT tuto_next_folded « 成功 »
+#88 ROUTE tab_Sons | MODE pro | EMPREINTE 7c854aac2e | project=p-6645ecc0 tuto=techno/Pro active=true step=bass_end done=16 chapters=1,2,3,4 playing=true
+#88 SON Son : la musique du projet joue en boucle.
+#88 > touche 294 813
+#88 DOIGT tuto_need «   复制到后面的小节 »
+#89 ROUTE tab_Sons | MODE pro | EMPREINTE b4fc5b1ac3 | project=p-6645ecc0 tuto=techno/Pro active=true step=bass_end done=16 chapters=1,2,3,4 playing=true
+#89 SON Son : la musique du projet joue en boucle.
+#89 LAYOUT CUT « 轮到你：“复制到后面的小节”，然后写第 4 小节：F♯（小二度）和高八度的 F 来结束乐句。再“复制”一次。 » ellipsized (« … »)
+#89 LAYOUT TARGET « G♭3 播放 » 36 x 20 dp (touch 48 x 48)
+#89 LAYOUT TARGET « F3 播放 » 36 x 20 dp (touch 48 x 48)
+#89 LAYOUT TARGET « E3 播放 » 36 x 20 dp (touch 48 x 48)
+#89 LAYOUT TARGET « E♭3 播放 » 36 x 20 dp (touch 48 x 48)
+#89 LAYOUT TARGET « D3 播放 » 36 x 20 dp (touch 48 x 48)
+#89 LAYOUT TARGET « D♭3 播放 » 36 x 20 dp (touch 48 x 48)
+#89 LAYOUT TARGET « C3 C3 播放 » 36 x 20 dp (touch 48 x 48)
+#89 LAYOUT TARGET « B2 播放 » 36 x 20 dp (touch 48 x 48)
+#89 LAYOUT TARGET « B♭2 播放 » 36 x 20 dp (touch 48 x 48)
+#89 > touche 475 783
+#89 DOIGT rien
+#90 ROUTE tab_Sons | MODE pro | EMPREINTE 3780a601ca | project=p-6645ecc0 tuto=techno/Pro active=true step=bass_end done=16 chapters=1,2,3,4 playing=true
+#90 SON Son : la musique du projet joue en boucle.
+#90 > touche 515 453
+#90 DOIGT rien
+#91 ROUTE tab_Sons | MODE pro | EMPREINTE 59e02009ac | project=p-6645ecc0 tuto=techno/Pro active=true step=bass_end done=16 chapters=1,2,3,4 playing=true
+#91 SON Son : la musique du projet joue en boucle.
+#91 > touche 294 977
+#91 DOIGT tuto_need_folded « 复制到后面的小节 »
+#92 ROUTE tab_Sons | MODE pro | EMPREINTE 54e145c3d8 | project=p-6645ecc0 tuto=techno/Pro active=true step=bass_end done=17 chapters=1,2,3,4 playing=true
+#92 SON Son : la musique du projet joue en boucle.
+#92 > touche 294 977
+#92 DOIGT tuto_next_folded « 成功 »
+#93 ROUTE tab_Sons | MODE pro | EMPREINTE 02fef7d51e | project=p-6645ecc0 tuto=techno/Pro active=true step=bass_cutoff done=17 chapters=1,2,3,4 playing=true
+#93 SON Son : la musique du projet joue en boucle.
+#93 LAYOUT CONTRAST «  录下我的旋律 » 2.78:1 (needs 4.5:1, 14 sp)
+#93 > touche 123 355
+#93 DOIGT synth_to_sound « 设置音轨的音色 ↓ »
+#94 ROUTE tab_Sons | MODE pro | EMPREINTE 2da9b199de | project=p-6645ecc0 tuto=techno/Pro active=true step=bass_cutoff done=17 chapters=1,2,3,4 playing=true
+#94 SON Son : la musique du projet joue en boucle.
+#94 LAYOUT LABEL « plaits_knob_2 » long press without text nor description
+#94 LAYOUT LABEL « plaits_knob_3 » long press without text nor description
+#94 > glisse 222 395 330 395
+#94 DOIGT plaits_param_2 « 截止 »
+#95 ROUTE tab_Sons | MODE pro | EMPREINTE 2331b404d1 | project=p-6645ecc0 tuto=techno/Pro active=true step=bass_cutoff done=18 chapters=1,2,3,4,5 playing=true
+#95 SON Son : la musique du projet joue en boucle.
+#95 LAYOUT LABEL « plaits_knob_4 » long press without text nor description
+#95 > touche 481 978
+#95 DOIGT tuto_next_big « 下一章  »
+#96 ROUTE tab_Sons | MODE pro | EMPREINTE 9a87a6e9e5 | project=p-6645ecc0 tuto=techno/Pro active=true step=pad_do done=18 chapters=1,2,3,4,5 playing=true
+#96 SON Son : la musique du projet joue en boucle.
+#96 > touche 294 813
+#96 DOIGT tuto_need «   创建和弦音轨 »
+#97 ROUTE tab_Sons | MODE pro | EMPREINTE 1a2a096255 | project=p-6645ecc0 tuto=techno/Pro active=true step=pad_do done=18 chapters=1,2,3,4,5 playing=true
+#97 SON Son : la musique du projet joue en boucle.
+#97 LAYOUT CUT « 轮到你：创建和弦音轨（音色“Pluck”，短促的拨弦音，dub 回声），然后写第 1 小节：两个 F 小调 stab，错开拍点（第 4 步和第 11 步）。 » ellipsized (« … »)
+#97 LAYOUT TARGET « A♭1 播放 » 36 x 9 dp (touch 48 x 48)
+#97 LAYOUT TARGET « G1 播放 » 36 x 9 dp (touch 48 x 48)
+#97 LAYOUT TARGET « G♭1 播放 » 36 x 9 dp (touch 48 x 48)
+#97 LAYOUT TARGET « F1 播放 » 36 x 9 dp (touch 48 x 48)
+#97 LAYOUT TARGET « E1 播放 » 36 x 9 dp (touch 48 x 48)
+#97 LAYOUT TARGET « E♭1 播放 » 36 x 9 dp (touch 48 x 48)
+#97 LAYOUT TARGET « D1 播放 » 36 x 9 dp (touch 48 x 48)
+#97 LAYOUT TARGET « D♭1 播放 » 36 x 9 dp (touch 48 x 48)
+#97 LAYOUT TARGET « C1 播放 » 36 x 9 dp (touch 48 x 48)
+#97 > glisse 300 350 300 750
+#97 DOIGT rien
+#98 ROUTE tab_Sons | MODE pro | EMPREINTE 2084eeb415 | project=p-6645ecc0 tuto=techno/Pro active=true step=pad_do done=18 chapters=1,2,3,4,5 playing=true
+#98 SON Son : la musique du projet joue en boucle.
+#98 LAYOUT TARGET « C4 播放 » 36 x 9 dp (touch 48 x 48)
+#98 LAYOUT TARGET « B3 播放 » 36 x 9 dp (touch 48 x 48)
+#98 LAYOUT TARGET « B♭3 播放 » 36 x 9 dp (touch 48 x 48)
+#98 LAYOUT TARGET « A3 播放 » 36 x 9 dp (touch 48 x 48)
+#98 LAYOUT TARGET « A♭3 播放 » 36 x 9 dp (touch 48 x 48)
+#98 LAYOUT TARGET « G3 播放 » 36 x 9 dp (touch 48 x 48)
+#98 LAYOUT TARGET « G♭3 播放 » 36 x 9 dp (touch 48 x 48)
+#98 LAYOUT TARGET « F3 播放 » 36 x 9 dp (touch 48 x 48)
+#98 LAYOUT TARGET « E3 播放 » 36 x 9 dp (touch 48 x 48)
+#98 > glisse 300 520 300 810
+#98 DOIGT rien (texte « 点一格：添加音符。点一个音符：选中它。长按：它的菜单（复制、删除…）。拖动：移动 »)
+#99 ROUTE tab_Sons | MODE pro | EMPREINTE fbc5695673 | project=p-6645ecc0 tuto=techno/Pro active=true step=pad_do done=18 chapters=1,2,3,4,5 playing=true
+#99 SON Son : la musique du projet joue en boucle.
+#99 LAYOUT TARGET « A♭5 播放 » 36 x 9 dp (touch 48 x 48)
+#99 LAYOUT TARGET « G5 播放 » 36 x 9 dp (touch 48 x 48)
+#99 LAYOUT TARGET « G♭5 播放 » 36 x 9 dp (touch 48 x 48)
+#99 LAYOUT TARGET « F5 播放 » 36 x 9 dp (touch 48 x 48)
+#99 LAYOUT TARGET « E5 播放 » 36 x 9 dp (touch 48 x 48)
+#99 LAYOUT TARGET « E♭5 播放 » 36 x 9 dp (touch 48 x 48)
+#99 LAYOUT TARGET « D5 播放 » 36 x 9 dp (touch 48 x 48)
+#99 LAYOUT TARGET « D♭5 播放 » 36 x 9 dp (touch 48 x 48)
+#99 LAYOUT TARGET « C5 播放 » 36 x 9 dp (touch 48 x 48)
+#99 LAYOUT TARGET « B4 播放 » 36 x 9 dp (touch 48 x 48)
+#99 LAYOUT TARGET « B♭4 播放 » 36 x 9 dp (touch 48 x 48)
+#99 LAYOUT TARGET « A4 播放 » 36 x 9 dp (touch 48 x 48)
+#99 LAYOUT TARGET « A♭4 播放 » 36 x 9 dp (touch 48 x 48)
+#99 LAYOUT TARGET « G4 播放 » 36 x 9 dp (touch 48 x 48)
+#99 LAYOUT TARGET « G♭4 播放 » 36 x 9 dp (touch 48 x 48)
+#99 LAYOUT TARGET « F4 播放 » 36 x 9 dp (touch 48 x 48)
+#99 LAYOUT TARGET « E4 播放 » 36 x 9 dp (touch 48 x 48)
+#99 LAYOUT TARGET « E♭4 播放 » 36 x 9 dp (touch 48 x 48)
+#99 LAYOUT TARGET « D4 播放 » 36 x 9 dp (touch 48 x 48)
+#99 LAYOUT TARGET « D♭4 播放 » 36 x 9 dp (touch 48 x 48)
+#99 > glisse 300 300 300 750
+#99 DOIGT rien
+#100 ROUTE tab_Sons | MODE pro | EMPREINTE 061f7cadd3 | project=p-6645ecc0 tuto=techno/Pro active=true step=pad_do done=18 chapters=1,2,3,4,5 playing=true
+#100 SON Son : la musique du projet joue en boucle.
+#100 LAYOUT TARGET « C8 播放 » 36 x 9 dp (touch 48 x 48)
+#100 LAYOUT TARGET « B7 播放 » 36 x 9 dp (touch 48 x 48)
+#100 LAYOUT TARGET « B♭7 播放 » 36 x 9 dp (touch 48 x 48)
+#100 LAYOUT TARGET « A7 播放 » 36 x 9 dp (touch 48 x 48)
+#100 LAYOUT TARGET « A♭7 播放 » 36 x 9 dp (touch 48 x 48)
+#100 LAYOUT TARGET « G7 播放 » 36 x 9 dp (touch 48 x 48)
+#100 LAYOUT TARGET « G♭7 播放 » 36 x 9 dp (touch 48 x 48)
+#100 LAYOUT TARGET « F7 播放 » 36 x 9 dp (touch 48 x 48)
+#100 LAYOUT TARGET « E7 播放 » 36 x 9 dp (touch 48 x 48)
+#100 LAYOUT TARGET « E♭7 播放 » 36 x 9 dp (touch 48 x 48)
+#100 LAYOUT TARGET « D7 播放 » 36 x 9 dp (touch 48 x 48)
+#100 LAYOUT TARGET « D♭7 播放 » 36 x 9 dp (touch 48 x 48)
+#100 LAYOUT TARGET « C7 播放 » 36 x 9 dp (touch 48 x 48)
+#100 LAYOUT TARGET « B6 播放 » 36 x 9 dp (touch 48 x 48)
+#100 LAYOUT TARGET « B♭6 播放 » 36 x 9 dp (touch 48 x 48)
+#100 LAYOUT TARGET « A6 播放 » 36 x 9 dp (touch 48 x 48)
+#100 LAYOUT TARGET « A♭6 播放 » 36 x 9 dp (touch 48 x 48)
+#100 LAYOUT TARGET « G6 播放 » 36 x 9 dp (touch 48 x 48)
+#100 LAYOUT TARGET « G♭6 播放 » 36 x 9 dp (touch 48 x 48)
+#100 LAYOUT TARGET « F6 播放 » 36 x 9 dp (touch 48 x 48)
+#100 LAYOUT TARGET « E6 播放 » 36 x 9 dp (touch 48 x 48)
+#100 LAYOUT TARGET « E♭6 播放 » 36 x 9 dp (touch 48 x 48)
+#100 LAYOUT TARGET « D6 播放 » 36 x 9 dp (touch 48 x 48)
+#100 LAYOUT TARGET « D♭6 播放 » 36 x 9 dp (touch 48 x 48)
+#100 LAYOUT TARGET « C6 播放 » 36 x 9 dp (touch 48 x 48)
+#100 LAYOUT TARGET « B5 播放 » 36 x 9 dp (touch 48 x 48)
+#100 LAYOUT TARGET « B♭5 播放 » 36 x 9 dp (touch 48 x 48)
+#100 LAYOUT TARGET « A5 播放 » 36 x 9 dp (touch 48 x 48)
+#100 > touche 520 978
+#100 DOIGT tuto_folded_text « 轮到你：创建和弦音轨（音色“Pluck”，短促的拨弦音，dub 回声），然后写第 »
+#101 ROUTE tab_Sons | MODE pro | EMPREINTE dce156f74d | project=p-6645ecc0 tuto=techno/Pro active=true step=pad_do done=18 chapters=1,2,3,4,5 playing=true
+#101 SON Son : la musique du projet joue en boucle.
+#101 > touche 433 897
+#101 DOIGT tuto_show «  示范给我看 »
+#102 ROUTE tab_Sons | MODE pro | EMPREINTE 55014d4867 | project=p-6645ecc0 tuto=techno/Pro active=true step=pad_do done=18 chapters=1,2,3,4,5 playing=false
+#102 SON Son : rien ne joue.
+#102 LAYOUT CONTRAST « 停止 » 3.91:1 (needs 4.5:1, 14 sp)
+#102 LAYOUT TARGET « E♭3 播放 » 36 x 9 dp (touch 48 x 48)
+#102 LAYOUT TARGET « D3 播放 » 36 x 9 dp (touch 48 x 48)
+#102 LAYOUT TARGET « D♭3 播放 » 36 x 9 dp (touch 48 x 48)
+#102 LAYOUT TARGET « C3 播放 » 36 x 9 dp (touch 48 x 48)
+#102 LAYOUT TARGET « B2 播放 » 36 x 9 dp (touch 48 x 48)
+#102 LAYOUT TARGET « B♭2 播放 » 36 x 9 dp (touch 48 x 48)
+#102 LAYOUT TARGET « A2 播放 » 36 x 9 dp (touch 48 x 48)
+#102 LAYOUT TARGET « A♭2 播放 » 36 x 9 dp (touch 48 x 48)
+#102 LAYOUT TARGET « G2 播放 » 36 x 9 dp (touch 48 x 48)
+#102 LAYOUT TARGET « G♭2 播放 » 36 x 9 dp (touch 48 x 48)
+#102 LAYOUT TARGET « F2 播放 » 36 x 9 dp (touch 48 x 48)
+#102 LAYOUT TARGET « E2 播放 » 36 x 9 dp (touch 48 x 48)
+#102 LAYOUT TARGET « E♭2 播放 » 36 x 9 dp (touch 48 x 48)
+#102 LAYOUT TARGET « D2 播放 » 36 x 9 dp (touch 48 x 48)
+#102 LAYOUT TARGET « D♭2 播放 » 36 x 9 dp (touch 48 x 48)
+#102 LAYOUT TARGET « C2 播放 » 36 x 9 dp (touch 48 x 48)
+#102 > attends 5
+#103 ROUTE tab_Sons | MODE pro | EMPREINTE 9082bd593b | project=p-6645ecc0 tuto=techno/Pro active=true step=pad_do done=18 chapters=1,2,3,4,5 playing=false
+#103 SON Son : 6 notes du synthé.
+#103 > attends 3
+#104 ROUTE tab_Sons | MODE pro | EMPREINTE f6219a22a2 | project=p-6645ecc0 tuto=techno/Pro active=true step=pad_do done=18 chapters=1,2,3,4,5 playing=false
+#104 SON Son : rien ne joue.
+#104 > touche 194 474
+#104 DOIGT rien
+#105 ROUTE tab_Sons | MODE pro | EMPREINTE f6219a22a2 | project=p-6645ecc0 tuto=techno/Pro active=true step=pad_do done=18 chapters=1,2,3,4,5 playing=false
+#105 SON Son : rien ne joue.
+#105 > touche 194 530
+#105 DOIGT rien
+#106 ROUTE tab_Sons | MODE pro | EMPREINTE f6219a22a2 | project=p-6645ecc0 tuto=techno/Pro active=true step=pad_do done=18 chapters=1,2,3,4,5 playing=false
+#106 SON Son : rien ne joue.
+#106 > touche 194 572
+#106 DOIGT rien
+#107 ROUTE tab_Sons | MODE pro | EMPREINTE f6219a22a2 | project=p-6645ecc0 tuto=techno/Pro active=true step=pad_do done=18 chapters=1,2,3,4,5 playing=false
+#107 SON Son : rien ne joue.
+#107 RIEN NE CHANGE (3 écrans identiques)
+#107 > touche 391 474
+#107 DOIGT rien
+#108 ROUTE tab_Sons | MODE pro | EMPREINTE 3a76439183 | project=p-6645ecc0 tuto=techno/Pro active=true step=pad_do done=19 chapters=1,2,3,4,5 playing=false
+#108 SON Son : rien ne joue.
+#108 > touche 391 530
+#108 DOIGT rien
+#109 ROUTE tab_Sons | MODE pro | EMPREINTE 1ecfc9eed6 | project=p-6645ecc0 tuto=techno/Pro active=true step=pad_do done=19 chapters=1,2,3,4,5 playing=false
+#109 SON Son : rien ne joue.
+#109 LAYOUT CONTRAST « 1 » 3.62:1 (needs 4.5:1, 14 sp)
+#109 > touche 391 572
+#109 DOIGT rien
+#110 ROUTE tab_Sons | MODE pro | EMPREINTE 3a76439183 | project=p-6645ecc0 tuto=techno/Pro active=true step=pad_do done=19 chapters=1,2,3,4,5 playing=false
+#110 SON Son : rien ne joue.
+#110 > touche 495 978
+#110 DOIGT tuto_next_folded « 成功 »
+#111 ROUTE tab_Sons | MODE pro | EMPREINTE 3ade38c2f7 | project=p-6645ecc0 tuto=techno/Pro active=true step=pad_end done=19 chapters=1,2,3,4,5 playing=false
+#111 SON Son : rien ne joue.
+#111 > touche 294 813
+#111 DOIGT tuto_need «   复制到后面的小节 »
+#112 ROUTE tab_Sons | MODE pro | EMPREINTE 6916e0dfb4 | project=p-6645ecc0 tuto=techno/Pro active=true step=pad_end done=19 chapters=1,2,3,4,5 playing=false
+#112 SON Son : rien ne joue.
+#112 LAYOUT TARGET « B1 播放 » 36 x 9 dp (touch 48 x 48)
+#112 LAYOUT TARGET « B♭1 播放 » 36 x 9 dp (touch 48 x 48)
+#112 LAYOUT TARGET « A1 播放 » 36 x 9 dp (touch 48 x 48)
+#112 > touche 194 358
+#112 DOIGT rien
+#113 ROUTE tab_Sons | MODE pro | EMPREINTE 6916e0dfb4 | project=p-6645ecc0 tuto=techno/Pro active=true step=pad_end done=19 chapters=1,2,3,4,5 playing=false
+#113 SON Son : rien ne joue.
+#113 > touche 194 400
+#113 DOIGT rien
+#114 ROUTE tab_Sons | MODE pro | EMPREINTE 6916e0dfb4 | project=p-6645ecc0 tuto=techno/Pro active=true step=pad_end done=19 chapters=1,2,3,4,5 playing=false
+#114 SON Son : rien ne joue.
+#114 > touche 194 457
+#114 DOIGT rien
+#115 ROUTE tab_Sons | MODE pro | EMPREINTE 6916e0dfb4 | project=p-6645ecc0 tuto=techno/Pro active=true step=pad_end done=19 chapters=1,2,3,4,5 playing=false
+#115 SON Son : rien ne joue.
+#115 RIEN NE CHANGE (3 écrans identiques)
+#115 > touche 391 358
+#115 DOIGT rien
+#116 ROUTE tab_Sons | MODE pro | EMPREINTE 961a78f1ce | project=p-6645ecc0 tuto=techno/Pro active=true step=pad_end done=19 chapters=1,2,3,4,5 playing=false
+#116 SON Son : rien ne joue.
+#116 > touche 391 400
+#116 DOIGT rien
+#117 ROUTE tab_Sons | MODE pro | EMPREINTE 9fc910f156 | project=p-6645ecc0 tuto=techno/Pro active=true step=pad_end done=19 chapters=1,2,3,4,5 playing=false
+#117 SON Son : rien ne joue.
+#117 > touche 391 457
+#117 DOIGT rien
+#118 ROUTE tab_Sons | MODE pro | EMPREINTE 961a78f1ce | project=p-6645ecc0 tuto=techno/Pro active=true step=pad_end done=19 chapters=1,2,3,4,5 playing=false
+#118 SON Son : rien ne joue.
+#118 > touche 294 977
+#118 DOIGT tuto_need_folded « 复制到后面的小节 »
+#119 ROUTE tab_Sons | MODE pro | EMPREINTE 29f2adcdd1 | project=p-6645ecc0 tuto=techno/Pro active=true step=pad_end done=20 chapters=1,2,3,4,5,6 playing=false
+#119 SON Son : rien ne joue.
+#119 > touche 504 977
+#119 DOIGT tuto_chapter_next_folded « 下一章 »
+#120 ROUTE tab_Sons | MODE pro | EMPREINTE 38245245b7 | project=p-6645ecc0 tuto=techno/Pro active=true step=lead_hear done=20 chapters=1,2,3,4,5,6 playing=false
+#120 SON Son : rien ne joue.
+#120 > touche 294 894
+#120 DOIGT tuto_listen «  听示例 »
+#121 ROUTE tab_Sons | MODE pro | EMPREINTE 77a699c5ea | project=p-6645ecc0 tuto=techno/Pro active=true step=lead_hear done=20 chapters=1,2,3,4,5,6 playing=false
+#121 SON Son : l'exemple du tuto joue (encore 3 s).
+#121 > touche 500 978
+#121 DOIGT tuto_next « 下一步  »
+#122 ROUTE tab_Sons | MODE pro | EMPREINTE c240a6dbfc | project=p-6645ecc0 tuto=techno/Pro active=true step=lead_do done=21 chapters=1,2,3,4,5,6 playing=false
+#122 SON Son : rien ne joue.
+#122 > touche 294 813
+#122 DOIGT tuto_need «   创建旋律音轨 »
+#123 ROUTE tab_Sons | MODE pro | EMPREINTE 9acf12baeb | project=p-6645ecc0 tuto=techno/Pro active=true step=lead_do done=21 chapters=1,2,3,4,5,6 playing=false
+#123 SON Son : rien ne joue.
+#123 LAYOUT CUT « 轮到你：创建旋律音轨（“滤波 Lead”音色），写 2 小节的 Riff：低 F、高 F、低 F，然后同样的但以 A♭ 结尾。“复制到后面的小节”。 » ellipsized (« … »)
+#123 > touche 125 572
+#123 DOIGT rien
+#124 ROUTE tab_Sons | MODE pro | EMPREINTE baaaeafe17 | project=p-6645ecc0 tuto=techno/Pro active=true step=lead_do done=21 chapters=1,2,3,4,5,6 playing=false
+#124 SON Son : 1 note du synthé.
+#124 > touche 236 404
+#124 DOIGT rien
+#125 ROUTE tab_Sons | MODE pro | EMPREINTE baaaeafe17 | project=p-6645ecc0 tuto=techno/Pro active=true step=lead_do done=21 chapters=1,2,3,4,5,6 playing=false
+#125 SON Son : 1 note du synthé.
+#125 > touche 348 572
+#125 DOIGT rien
+#126 ROUTE tab_Sons | MODE pro | EMPREINTE baaaeafe17 | project=p-6645ecc0 tuto=techno/Pro active=true step=lead_do done=21 chapters=1,2,3,4,5,6 playing=false
+#126 SON Son : 1 note du synthé.
+#126 > glisse 450 650 150 650
+#126 DOIGT rien
+#127 ROUTE tab_Sons | MODE pro | EMPREINTE debba9509c | project=p-6645ecc0 tuto=techno/Pro active=true step=lead_do done=21 chapters=1,2,3,4,5,6 playing=false
+#127 SON Son : rien ne joue.
+#127 > touche 286 572
+#127 DOIGT rien
+#128 ROUTE tab_Sons | MODE pro | EMPREINTE 6bd8607035 | project=p-6645ecc0 tuto=techno/Pro active=true step=lead_do done=21 chapters=1,2,3,4,5,6 playing=false
+#128 SON Son : 1 note du synthé.
+#128 > touche 398 404
+#128 DOIGT rien
+#129 ROUTE tab_Sons | MODE pro | EMPREINTE 6bd8607035 | project=p-6645ecc0 tuto=techno/Pro active=true step=lead_do done=21 chapters=1,2,3,4,5,6 playing=false
+#129 SON Son : 1 note du synthé.
+#129 > touche 510 572
+#129 DOIGT rien
+#130 ROUTE tab_Sons | MODE pro | EMPREINTE 6bd8607035 | project=p-6645ecc0 tuto=techno/Pro active=true step=lead_do done=21 chapters=1,2,3,4,5,6 playing=false
+#130 SON Son : 1 note du synthé.
+#130 > glisse 450 650 150 650
+#130 DOIGT rien
+#131 ROUTE tab_Sons | MODE pro | EMPREINTE 65570cb3be | project=p-6645ecc0 tuto=techno/Pro active=true step=lead_do done=21 chapters=1,2,3,4,5,6 playing=false
+#131 SON Son : rien ne joue.
+#131 > touche 335 530
+#131 DOIGT rien
+#132 ROUTE tab_Sons | MODE pro | EMPREINTE 54d098cc6e | project=p-6645ecc0 tuto=techno/Pro active=true step=lead_do done=21 chapters=1,2,3,4,5,6 playing=false
+#132 SON Son : 1 note du synthé.
+#132 > touche 294 977
+#132 DOIGT tuto_need_folded « 复制到后面的小节 »
+#133 ROUTE tab_Sons | MODE pro | EMPREINTE dc8ad8462a | project=p-6645ecc0 tuto=techno/Pro active=true step=lead_do done=22 chapters=1,2,3,4,5,6 playing=false
+#133 SON Son : rien ne joue.
+#133 > touche 494 977
+#133 DOIGT tuto_next_folded « 成功 »
+#134 ROUTE tab_Sons | MODE pro | EMPREINTE 15037fbdb8 | project=p-6645ecc0 tuto=techno/Pro active=true step=lead_knobs done=22 chapters=1,2,3,4,5,6 playing=false
+#134 SON Son : rien ne joue.
+#134 > touche 531 533
+#134 DOIGT tuto_fold
+#135 ROUTE tab_Sons | MODE pro | EMPREINTE c48bc61b25 | project=p-6645ecc0 tuto=techno/Pro active=true step=lead_knobs done=22 chapters=1,2,3,4,5,6 playing=false
+#135 SON Son : rien ne joue.
+#135 LAYOUT CUT « 轮到你：在旋律音轨上点“设置音轨的音色 ↓”：这个按钮在音符页面的最上面，就在“键盘”和“音符”下方（看不到就把页面往上滑）。然后把“截止”和“共振”各至少调高 15：Riff 会嘶鸣、会咬人。 » ellipsized (« … »)
+#135 LAYOUT CONTRAST « − » 1.98:1 (needs 4.5:1, 14 sp)
+#135 LAYOUT CONTRAST « 1/8 » 4.18:1 (needs 4.5:1, 14 sp)
+#135 LAYOUT CONTRAST « 清除 » 1.51:1 (needs 4.5:1, 14 sp)
+#135 > glisse 300 350 300 750
+#135 DOIGT rien
+#136 ROUTE tab_Sons | MODE pro | EMPREINTE c250f9ca7e | project=p-6645ecc0 tuto=techno/Pro active=true step=lead_knobs done=22 chapters=1,2,3,4,5,6 playing=false
+#136 SON Son : rien ne joue.
+#136 > touche 123 412
+#136 DOIGT synth_to_sound « 设置音轨的音色 ↓ »
+#137 ROUTE tab_Sons | MODE pro | EMPREINTE 3deffe126f | project=p-6645ecc0 tuto=techno/Pro active=true step=lead_knobs done=22 chapters=1,2,3,4,5,6 playing=false
+#137 SON Son : rien ne joue.
+#137 LAYOUT LABEL « plaits_knob_1 » long press without text nor description
+#137 > glisse 339 395 430 395
+#137 DOIGT plaits_param_1 « 共振 »
+#138 ROUTE tab_Sons | MODE pro | EMPREINTE e360d4759c | project=p-6645ecc0 tuto=techno/Pro active=true step=lead_knobs done=22 chapters=1,2,3,4,5,6 playing=false
+#138 SON Son : rien ne joue.
+#138 > glisse 339 528 430 528
+#138 DOIGT plaits_param_2 « 截止 »
+#139 ROUTE tab_Sons | MODE pro | EMPREINTE 3483fb791e | project=p-6645ecc0 tuto=techno/Pro active=true step=lead_knobs done=23 chapters=1,2,3,4,5,6,7 playing=false
+#139 SON Son : rien ne joue.
+#139 > touche 504 977
+#139 DOIGT tuto_chapter_next_folded « 下一章 »
+#140 ROUTE tab_Sons | MODE pro | EMPREINTE 99ecf56515 | project=p-6645ecc0 tuto=techno/Pro active=true step=groove_hear done=23 chapters=1,2,3,4,5,6,7 playing=false
+#140 SON Son : rien ne joue.
+#140 LAYOUT CUT « 先听几秒你的循环，再听示例：这就是你的“律动”（乐手们把让人想动起来的循环叫做律动）。这个不停的底鼓和这段转个不停的 riff，就是 techno。 » ellipsized (« … »)
+#140 LAYOUT LABEL « plaits_knob_5 » long press without text nor description
+#140 > touche 531 878
+#140 DOIGT tuto_fold
+#141 ROUTE tab_Sons | MODE pro | EMPREINTE 42b1ce1cd9 | project=p-6645ecc0 tuto=techno/Pro active=true step=groove_hear done=23 chapters=1,2,3,4,5,6,7 playing=false
+#141 SON Son : rien ne joue.
+#141 > touche 294 813
+#141 DOIGT tuto_play_mine «   听你的成果 »
+#142 ROUTE tab_Sons | MODE pro | EMPREINTE 86ddf39215 | project=p-6645ecc0 tuto=techno/Pro active=true step=groove_hear done=23 chapters=1,2,3,4,5,6,7 playing=true
+#142 SON Son : la musique du projet joue en boucle.
+#142 > attends 4
+#143 ROUTE tab_Sons | MODE pro | EMPREINTE fdbb4a06d1 | project=p-6645ecc0 tuto=techno/Pro active=true step=groove_hear done=23 chapters=1,2,3,4,5,6,7 playing=true
+#143 SON Son : la musique du projet joue en boucle.
+#143 > touche 294 897
+#143 DOIGT tuto_listen «  听示例 »
+#144 ROUTE tab_Sons | MODE pro | EMPREINTE a39ce4ae76 | project=p-6645ecc0 tuto=techno/Pro active=true step=groove_hear done=23 chapters=1,2,3,4,5,6,7 playing=false
+#144 SON Son : l'exemple du tuto joue (encore 3 s).
+#144 > touche 500 978
+#144 DOIGT tuto_next « 下一步  »
+#145 ROUTE tab_Sons | MODE pro | EMPREINTE 6b95f7ca64 | project=p-6645ecc0 tuto=techno/Pro active=true step=groove_name done=24 chapters=1,2,3,4,5,6,7 playing=false
+#145 SON Son : rien ne joue.
+#145 > touche 294 813
+#145 DOIGT tuto_need «   把段落命名为“律动” »
+#146 ROUTE tab_Structure | MODE pro | EMPREINTE 93d5c389aa | project=p-6645ecc0 tuto=techno/Pro active=true step=groove_name done=25 chapters=1,2,3,4,5,6,7,8 playing=false
+#146 SON Son : rien ne joue.
+#146 > touche 481 978
+#146 DOIGT tuto_next_big « 下一章  »
+#147 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE 574ba53985 | project=p-6645ecc0 tuto=techno/Pro active=true step=brick done=25 chapters=1,2,3,4,5,6,7,8 playing=false
+#147 SON Son : rien ne joue.
+#147 LAYOUT CONTRAST « 16 » 3.85:1 (needs 4.5:1, 12 sp)
+#147 LAYOUT CONTRAST « 12 » 4.28:1 (needs 4.5:1, 12 sp)
+#147 LAYOUT CONTRAST « 4 » 3.56:1 (needs 4.5:1, 12 sp)
+#147 LAYOUT CONTRAST « 16 » 4.08:1 (needs 4.5:1, 12 sp)
+#147 > touche 294 894
+#147 DOIGT tuto_mark «   明白了 »
+#148 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE 632bd72008 | project=p-6645ecc0 tuto=techno/Pro active=true step=map_intro done=26 chapters=1,2,3,4,5,6,7,8 playing=false
+#148 SON Son : rien ne joue.
+#148 LAYOUT CONTRAST « 前奏 » 4.15:1 (needs 4.5:1, 12 sp)
+#148 LAYOUT CONTRAST « 16 » 2.79:1 (needs 4.5:1, 12 sp)
+#148 > touche 294 894
+#148 DOIGT tuto_listen «  听示例 »
+#149 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE 8642232ed2 | project=p-6645ecc0 tuto=techno/Pro active=true step=map_intro done=26 chapters=1,2,3,4,5,6,7,8 playing=false
+#149 SON Son : l'exemple du tuto joue (encore 3 s).
+#149 > touche 500 978
+#149 DOIGT tuto_next « 下一步  »
+#150 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE e0c1d72317 | project=p-6645ecc0 tuto=techno/Pro active=true step=map_intro2 done=27 chapters=1,2,3,4,5,6,7,8 playing=false
+#150 SON Son : rien ne joue.
+#150 LAYOUT CONTRAST « 前奏 2 » 3.15:1 (needs 4.5:1, 12 sp)
+#150 LAYOUT CONTRAST « 16 » 2.12:1 (needs 4.5:1, 12 sp)
+#150 > touche 294 894
+#150 DOIGT tuto_listen «  听示例 »
+#151 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE 989a857bab | project=p-6645ecc0 tuto=techno/Pro active=true step=map_intro2 done=27 chapters=1,2,3,4,5,6,7,8 playing=false
+#151 SON Son : l'exemple du tuto joue (encore 3 s).
+#151 > touche 500 978
+#151 DOIGT tuto_next « 下一步  »
+#152 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE 44a0270fa8 | project=p-6645ecc0 tuto=techno/Pro active=true step=map_drop done=28 chapters=1,2,3,4,5,6,7,8 playing=false
+#152 SON Son : rien ne joue.
+#152 LAYOUT CONTRAST « 高潮 » 4.19:1 (needs 4.5:1, 12 sp)
+#152 LAYOUT CONTRAST « 32 » 2.81:1 (needs 4.5:1, 12 sp)
+#152 > touche 294 894
+#152 DOIGT tuto_listen «  听示例 »
+#153 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE f818fd4691 | project=p-6645ecc0 tuto=techno/Pro active=true step=map_drop done=28 chapters=1,2,3,4,5,6,7,8 playing=false
+#153 SON Son : l'exemple du tuto joue (encore 3 s).
+#153 > touche 500 978
+#153 DOIGT tuto_next « 下一步  »
+#154 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE f0b56d1c6d | project=p-6645ecc0 tuto=techno/Pro active=true step=map_break done=29 chapters=1,2,3,4,5,6,7,8 playing=false
+#154 SON Son : rien ne joue.
+#154 LAYOUT CONTRAST « 间奏 » 3.78:1 (needs 4.5:1, 12 sp)
+#154 LAYOUT CONTRAST « 12 » 2.53:1 (needs 4.5:1, 12 sp)
+#154 > touche 294 894
+#154 DOIGT tuto_listen «  听示例 »
+#155 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE dc86765bf1 | project=p-6645ecc0 tuto=techno/Pro active=true step=map_break done=29 chapters=1,2,3,4,5,6,7,8 playing=false
+#155 SON Son : l'exemple du tuto joue (encore 3 s).
+#155 > touche 500 978
+#155 DOIGT tuto_next « 下一步  »
+#156 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE 59210262e9 | project=p-6645ecc0 tuto=techno/Pro active=true step=map_montee done=30 chapters=1,2,3,4,5,6,7,8 playing=false
+#156 SON Son : rien ne joue.
+#156 LAYOUT CONTRAST « 渐强段 » 2.75:1 (needs 4.5:1, 12 sp)
+#156 LAYOUT CONTRAST « 4 » 1.85:1 (needs 4.5:1, 12 sp)
+#156 > touche 294 894
+#156 DOIGT tuto_listen «  听示例 »
+#157 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE ccb11e71f9 | project=p-6645ecc0 tuto=techno/Pro active=true step=map_montee done=30 chapters=1,2,3,4,5,6,7,8 playing=false
+#157 SON Son : l'exemple du tuto joue (encore 3 s).
+#157 > touche 500 978
+#157 DOIGT tuto_next « 下一步  »
+#158 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE 2cc9431d1c | project=p-6645ecc0 tuto=techno/Pro active=true step=map_phrases done=31 chapters=1,2,3,4,5,6,7,8 playing=false
+#158 SON Son : rien ne joue.
+#158 > touche 294 894
+#158 DOIGT tuto_mark «   明白了 »
+#159 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE ae035a5c38 | project=p-6645ecc0 tuto=techno/Pro active=true step=map_phrases done=32 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#159 SON Son : rien ne joue.
+#159 > touche 402 978
+#159 DOIGT tuto_next_big « 下一章  »
+#160 ROUTE tab_Structure | MODE pro | EMPREINTE 0230e233fa | project=p-6645ecc0 tuto=techno/Pro active=true step=make_intro done=32 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#160 SON Son : rien ne joue.
+#160 > touche 294 813
+#160 DOIGT tuto_need «   创建段落“前奏” »
+#161 ROUTE tab_Structure | MODE pro | EMPREINTE 8a8a56aa06 | project=p-6645ecc0 tuto=techno/Pro active=true step=make_intro done=33 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#161 SON Son : rien ne joue.
+#161 > touche 503 978
+#161 DOIGT tuto_next_big « 下一步  »
+#162 ROUTE tab_Structure | MODE pro | EMPREINTE 3cba592624 | project=p-6645ecc0 tuto=techno/Pro active=true step=make_intro2 done=33 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#162 SON Son : rien ne joue.
+#162 > touche 294 813
+#162 DOIGT tuto_need «   创建段落“前奏 2” »
+#163 ROUTE tab_Structure | MODE pro | EMPREINTE 4cafd6da7f | project=p-6645ecc0 tuto=techno/Pro active=true step=make_intro2 done=34 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#163 SON Son : rien ne joue.
+#163 > touche 503 978
+#163 DOIGT tuto_next_big « 下一步  »
+#164 ROUTE tab_Structure | MODE pro | EMPREINTE 4cda1175c0 | project=p-6645ecc0 tuto=techno/Pro active=true step=make_drop done=34 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#164 SON Son : rien ne joue.
+#164 > touche 294 813
+#164 DOIGT tuto_need «   创建段落“高潮” »
+#165 ROUTE tab_Structure | MODE pro | EMPREINTE 8d91bc1fd2 | project=p-6645ecc0 tuto=techno/Pro active=true step=make_drop done=35 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#165 SON Son : rien ne joue.
+#165 > touche 503 978
+#165 DOIGT tuto_next_big « 下一步  »
+#166 ROUTE tab_Structure | MODE pro | EMPREINTE 13fd5dd695 | project=p-6645ecc0 tuto=techno/Pro active=true step=make_break done=35 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#166 SON Son : rien ne joue.
+#166 > touche 294 813
+#166 DOIGT tuto_need «   创建段落“间奏” »
+#167 ROUTE tab_Structure | MODE pro | EMPREINTE 5583068a84 | project=p-6645ecc0 tuto=techno/Pro active=true step=make_break done=36 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#167 SON Son : rien ne joue.
+#167 > touche 503 978
+#167 DOIGT tuto_next_big « 下一步  »
+#168 ROUTE tab_Structure | MODE pro | EMPREINTE a264819174 | project=p-6645ecc0 tuto=techno/Pro active=true step=make_montee done=36 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#168 SON Son : rien ne joue.
+#168 > touche 294 813
+#168 DOIGT tuto_need «   创建段落“渐强段” »
+#169 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE 62d2c105fc | project=p-6645ecc0 tuto=techno/Pro active=true step=make_montee done=37 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#169 SON Son : rien ne joue.
+#169 > touche 503 978
+#169 DOIGT tuto_next_big « 下一步  »
+#170 ROUTE tab_Structure | MODE pro | EMPREINTE ba1e0c41b4 | project=p-6645ecc0 tuto=techno/Pro active=true step=make_drop2 done=37 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#170 SON Son : rien ne joue.
+#170 > touche 294 813
+#170 DOIGT tuto_need «   创建段落“高潮 2” »
+#171 ROUTE tab_Structure | MODE pro | EMPREINTE debe6ca115 | project=p-6645ecc0 tuto=techno/Pro active=true step=make_drop2 done=38 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#171 SON Son : rien ne joue.
+#171 > touche 503 978
+#171 DOIGT tuto_next_big « 下一步  »
+#172 ROUTE tab_Structure | MODE pro | EMPREINTE 187506a78f | project=p-6645ecc0 tuto=techno/Pro active=true step=make_fin done=38 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#172 SON Son : rien ne joue.
+#172 > touche 294 813
+#172 DOIGT tuto_need «   创建段落“结束” »
+#173 ROUTE tab_Structure | MODE pro | EMPREINTE 0ac1d0dc2e | project=p-6645ecc0 tuto=techno/Pro active=true step=make_fin done=39 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#173 SON Son : rien ne joue.
+#173 > touche 481 978
+#173 DOIGT tuto_next_big « 下一章  »
+#174 ROUTE tab_Structure | MODE pro | EMPREINTE 6508d69a7a | project=p-6645ecc0 tuto=techno/Pro active=true step=song_order done=39 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#174 SON Son : rien ne joue.
+#174 > touche 294 813
+#174 DOIGT tuto_do «   我来做 »
+#175 ROUTE tab_Structure | MODE pro | EMPREINTE ee4e0c0392 | project=p-6645ecc0 tuto=techno/Pro active=true step=song_order done=39 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#175 SON Son : rien ne joue.
+#175 LAYOUT CUT « 轮到你：在“结构”里按顺序添加 前奏、前奏 2、高潮、间奏、渐强段、高潮 2 和 结束（每段加进来和它的循环一样长，8 小节，渐强段 4 小节；下一步再设时长）。 » ellipsized (« … »)
+#175 LAYOUT CONTRAST « + A · 律动 » 3.28:1 (needs 4.5:1, 14 sp)
+#175 LAYOUT CONTRAST « + B · 前奏 » 3.28:1 (needs 4.5:1, 14 sp)
+#175 LAYOUT CONTRAST « + C · 前奏 2 » 3.33:1 (needs 4.5:1, 14 sp)
+#175 LAYOUT CONTRAST « + D · 高潮 » 3.33:1 (needs 4.5:1, 14 sp)
+#175 LAYOUT CONTRAST « + E · 间奏 » 3.33:1 (needs 4.5:1, 14 sp)
+#175 LAYOUT CONTRAST « + F · 渐强段 » 3.33:1 (needs 4.5:1, 14 sp)
+#175 LAYOUT CONTRAST « + G · 高潮 2 » 3.38:1 (needs 4.5:1, 14 sp)
+#175 LAYOUT CONTRAST « + H · 结束 » 3.38:1 (needs 4.5:1, 14 sp)
+#175 LAYOUT CONTRAST « + 新段落（复制 H · 结束） » 4.16:1 (needs 4.5:1, 14 sp)
+#175 LAYOUT CONTRAST « + 新的空段落 » 4.18:1 (needs 4.5:1, 14 sp)
+#175 > touche 302 300
+#175 DOIGT add_part_1 « + B · 前奏 »
+#176 ROUTE tab_Structure | MODE pro | EMPREINTE 5af79a27b6 | project=p-6645ecc0 tuto=techno/Pro active=true step=song_order done=39 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#176 SON Son : rien ne joue.
+#176 LAYOUT CONTRAST « + A · 律动 » 3.38:1 (needs 4.5:1, 14 sp)
+#176 LAYOUT CONTRAST « + B · 前奏 » 3.43:1 (needs 4.5:1, 14 sp)
+#176 LAYOUT CONTRAST « + C · 前奏 2 » 3.42:1 (needs 4.5:1, 14 sp)
+#176 LAYOUT CONTRAST « + D · 高潮 » 3.42:1 (needs 4.5:1, 14 sp)
+#176 LAYOUT CONTRAST « + E · 间奏 » 3.43:1 (needs 4.5:1, 14 sp)
+#176 LAYOUT CONTRAST « + F · 渐强段 » 3.43:1 (needs 4.5:1, 14 sp)
+#176 LAYOUT CONTRAST « + G · 高潮 2 » 3.47:1 (needs 4.5:1, 14 sp)
+#176 LAYOUT CONTRAST « + H · 结束 » 3.47:1 (needs 4.5:1, 14 sp)
+#176 LAYOUT CONTRAST « + 新段落（复制 H · 结束） » 4.25:1 (needs 4.5:1, 14 sp)
+#176 > touche 135 540
+#176 DOIGT add_part_2 « + C · 前奏 2 »
+#177 ROUTE tab_Structure | MODE pro | EMPREINTE eb3786800f | project=p-6645ecc0 tuto=techno/Pro active=true step=song_order done=39 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#177 SON Son : rien ne joue.
+#177 LAYOUT CONTRAST « + C · 前奏 2 » 3.95:1 (needs 4.5:1, 14 sp)
+#177 > touche 321 540
+#177 DOIGT add_part_3 « + D · 高潮 »
+#178 ROUTE tab_Structure | MODE pro | EMPREINTE 719f1328ac | project=p-6645ecc0 tuto=techno/Pro active=true step=song_order done=39 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#178 SON Son : rien ne joue.
+#178 LAYOUT CONTRAST « + D · 高潮 » 4.16:1 (needs 4.5:1, 14 sp)
+#178 > touche 125 622
+#178 DOIGT add_part_4 « + E · 间奏 »
+#179 ROUTE tab_Structure | MODE pro | EMPREINTE 51d7b270c6 | project=p-6645ecc0 tuto=techno/Pro active=true step=song_order done=39 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#179 SON Son : rien ne joue.
+#179 > touche 310 622
+#179 DOIGT add_part_5 « + F · 渐强段 »
+#180 ROUTE tab_Structure | MODE pro | EMPREINTE 1acfa2e0d5 | project=p-6645ecc0 tuto=techno/Pro active=true step=song_order done=39 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#180 SON Son : rien ne joue.
+#180 > touche 135 704
+#180 DOIGT add_part_6 « + G · 高潮 2 »
+#181 ROUTE tab_Structure | MODE pro | EMPREINTE 568dcc5304 | project=p-6645ecc0 tuto=techno/Pro active=true step=song_order done=39 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#181 SON Son : rien ne joue.
+#181 > touche 322 704
+#181 DOIGT add_part_7 « + H · 结束 »
+#182 ROUTE tab_Structure | MODE pro | EMPREINTE a94703ba8a | project=p-6645ecc0 tuto=techno/Pro active=true step=song_order done=40 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#182 SON Son : rien ne joue.
+#182 LAYOUT CONTRAST « + G · 高潮 2 » 4.42:1 (needs 4.5:1, 14 sp)
+#182 LAYOUT CONTRAST « + H · 结束 » 4.07:1 (needs 4.5:1, 14 sp)
+#182 > touche 494 977
+#182 DOIGT tuto_next_folded « 成功 »
+#183 ROUTE tab_Structure | MODE pro | EMPREINTE 2db110c53d | project=p-6645ecc0 tuto=techno/Pro active=true step=song_phrases done=40 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#183 SON Son : rien ne joue.
+#183 > touche 294 813
+#183 DOIGT tuto_need «   使用推荐时长 »
+#184 ROUTE tab_Structure | MODE pro | EMPREINTE add876f489 | project=p-6645ecc0 tuto=techno/Pro active=true step=song_phrases done=41 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#184 SON Son : rien ne joue.
+#184 > touche 402 978
+#184 DOIGT tuto_next_big « 下一章  »
+#185 ROUTE tab_Structure | MODE pro | EMPREINTE 95bb57e4d5 | project=p-6645ecc0 tuto=techno/Pro active=true step=fill done=41 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#185 SON Son : rien ne joue.
+#185 > touche 294 813
+#185 DOIGT tuto_need «   进入段落“渐强段” »
+#186 ROUTE tab_Sons | MODE pro | EMPREINTE ac0be3d83c | project=p-6645ecc0 tuto=techno/Pro active=true step=fill done=41 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#186 SON Son : rien ne joue.
+#186 LAYOUT CUT « 轮到你：在“渐强段”段落的最后一小节，“拍手”打击垫：长按最后一拍之前的最后一下，然后选“滚奏”×3 或 ×4：一阵连发。 » ellipsized (« … »)
+#186 LAYOUT CONTRAST « 小节 » 1.57:1 (needs 4.5:1, 14 sp)
+#186 LAYOUT CONTRAST « ? » 1.34:1 (needs 4.5:1, 12 sp)
+#186 LAYOUT CONTRAST « 1 » 1.28:1 (needs 4.5:1, 14 sp)
+#186 LAYOUT CONTRAST « 2 » 1.34:1 (needs 4.5:1, 14 sp)
+#186 LAYOUT CONTRAST « 3 » 1.32:1 (needs 4.5:1, 14 sp)
+#186 LAYOUT CONTRAST « 4 » 1.94:1 (needs 4.5:1, 14 sp)
+#186 LAYOUT CONTRAST « ⇠ » 4.34:1 (needs 4.5:1, 14 sp)
+#186 > appui-long 261 592
+#186 DOIGT step_59 « 第 12 步 »
+#187 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 69e9489667 | project=p-6645ecc0 tuto=techno/Pro active=true step=fill done=41 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#187 SON Son : rien ne joue.
+#187 > touche 302 536
+#187 DOIGT roll_4 « ×4 »
+#188 ROUTE tab_Sons | MODE pro | EMPREINTE 0d5b9bae07 | project=p-6645ecc0 tuto=techno/Pro active=true step=fill done=42 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#188 SON Son : rien ne joue.
+#188 > touche 471 173
+#188 DOIGT track_0 « 贝斯 »
+#189 ROUTE tab_Sons | MODE pro | EMPREINTE 7d73e81e63 | project=p-6645ecc0 tuto=techno/Pro active=true step=fill done=42 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#189 SON Son : rien ne joue.
+#189 > touche 494 977
+#189 DOIGT tuto_next_folded « 成功 »
+#190 ROUTE tab_Sons | MODE pro | EMPREINTE 5457937d6f | project=p-6645ecc0 tuto=techno/Pro active=true step=gap done=42 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#190 SON Son : rien ne joue.
+#190 > touche 531 554
+#190 DOIGT tuto_fold
+#191 ROUTE tab_Sons | MODE pro | EMPREINTE 81e6a55a3a | project=p-6645ecc0 tuto=techno/Pro active=true step=gap done=42 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#191 SON Son : rien ne joue.
+#191 LAYOUT CUT « 轮到你：在“渐强段”段落的最后一小节，删掉最后一拍上的敲击（逐个点红叉）：高潮 2 之前留出一拍安静。这就是过渡（预告下一段的那一小段）。 » ellipsized (« … »)
+#191 > touche 90 186
+#191 DOIGT sons_Rythme « 鼓 »
+#192 ROUTE tab_Sons | MODE pro | EMPREINTE 73928418f1 | project=p-6645ecc0 tuto=techno/Pro active=true step=gap done=42 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#192 SON Son : rien ne joue.
+#192 > touche 324 593
+#192 DOIGT step_60 « 第 13 步 »
+#193 ROUTE tab_Sons | MODE pro | EMPREINTE 9ff246fc86 | project=p-6645ecc0 tuto=techno/Pro active=true step=gap done=42 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#193 SON Son : rien ne joue.
+#193 > touche 389 593
+#193 DOIGT step_61 « 第 14 步 »
+#194 ROUTE tab_Sons | MODE pro | EMPREINTE d621b94f78 | project=p-6645ecc0 tuto=techno/Pro active=true step=gap done=42 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#194 SON Son : rien ne joue.
+#194 > touche 516 593
+#194 DOIGT step_63 « 第 16 步 »
+#195 ROUTE tab_Sons | MODE pro | EMPREINTE 4f5c897c03 | project=p-6645ecc0 tuto=techno/Pro active=true step=gap done=43 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#195 SON Son : rien ne joue.
+#195 > touche 494 977
+#195 DOIGT tuto_next_folded « 成功 »
+#196 ROUTE tab_Sons | MODE pro | EMPREINTE e0770ae03e | project=p-6645ecc0 tuto=techno/Pro active=true step=crash done=43 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#196 SON Son : rien ne joue.
+#196 > touche 531 878
+#196 DOIGT tuto_fold
+#197 ROUTE tab_Sons | MODE pro | EMPREINTE 0754d27618 | project=p-6645ecc0 tuto=techno/Pro active=true step=crash done=43 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#197 SON Son : rien ne joue.
+#197 LAYOUT CONTRAST « 小节 » 1.55:1 (needs 4.5:1, 14 sp)
+#197 LAYOUT CONTRAST « ? » 1.42:1 (needs 4.5:1, 12 sp)
+#197 LAYOUT CONTRAST « 1 » 1.21:1 (needs 4.5:1, 14 sp)
+#197 LAYOUT CONTRAST « 2 » 1.29:1 (needs 4.5:1, 14 sp)
+#197 LAYOUT CONTRAST « 3 » 1.27:1 (needs 4.5:1, 14 sp)
+#197 LAYOUT CONTRAST « 4 » 2.03:1 (needs 4.5:1, 14 sp)
+#197 > touche 294 813
+#197 DOIGT tuto_need «   进入段落“高潮” »
+#198 ROUTE tab_Sons | MODE pro | EMPREINTE dae137b68e | project=p-6645ecc0 tuto=techno/Pro active=true step=crash done=43 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#198 SON Son : rien ne joue.
+#198 LAYOUT CUT « 轮到你：在“高潮”段落里，在“镲片”打击垫上点最前面那一格，它现在还空着：一切进来的那一刻打一下。 » ellipsized (« … »)
+#198 LAYOUT CONTRAST « 镲片 · 这里还有 1 个虚线格子 » 1.45:1 (needs 3.0:1, 14 sp)
+#198 > touche 70 348
+#198 DOIGT step_0 « 第 1 步 »
+#199 ROUTE tab_Sons | MODE pro | EMPREINTE e95b86575c | project=p-6645ecc0 tuto=techno/Pro active=true step=crash done=44 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#199 SON Son : rien ne joue.
+#199 > touche 504 977
+#199 DOIGT tuto_chapter_next_folded « 下一章 »
+#200 ROUTE tab_Sons | MODE pro | EMPREINTE ab03afe4b0 | project=p-6645ecc0 tuto=techno/Pro active=true step=reverb done=44 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#200 SON Son : rien ne joue.
+#200 > touche 294 813
+#200 DOIGT tuto_do «   我来做 »
+#201 ROUTE dialogue:effects_box_20 | MODE pro | EMPREINTE ec58a5ae1a | project=p-6645ecc0 tuto=techno/Pro active=true step=reverb done=44 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#201 SON Son : rien ne joue.
+#201 LAYOUT CONTRAST « ? » 3.84:1 (needs 4.5:1, 12 sp)
+#201 LAYOUT CONTRAST « 中性 » 4.44:1 (needs 4.5:1, 12 sp)
+#201 LAYOUT CONTRAST « 0 » 4.44:1 (needs 4.5:1, 12 sp)
+#201 LAYOUT CONTRAST « 公共混响和回声 » 4.44:1 (needs 4.5:1, 14 sp)
+#201 LAYOUT CONTRAST « 0% » 3.63:1 (needs 4.5:1, 14 sp)
+#201 LAYOUT CONTRAST « 关闭 » 3.63:1 (needs 4.5:1, 14 sp)
+#201 > glisse 80 1088 300 1088
+#201 DOIGT send_20_0 « 混响 发送 »
+#202 ROUTE dialogue:tuto_ticked_toast | MODE pro | EMPREINTE 13f0e727ea | project=p-6645ecc0 tuto=techno/Pro active=true step=reverb done=45 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#202 SON Son : rien ne joue.
+#202 LAYOUT CONTRAST « 48% » 3.63:1 (needs 4.5:1, 14 sp)
+#202 > touche 492 1207
+#202 DOIGT fx_close « 关闭 »
+#203 ROUTE tab_Sons | MODE pro | EMPREINTE 29cbf4da82 | project=p-6645ecc0 tuto=techno/Pro active=true step=reverb done=45 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#203 SON Son : rien ne joue.
+#203 > touche 494 977
+#203 DOIGT tuto_next_folded « 成功 »
+#204 ROUTE tab_Sons | MODE pro | EMPREINTE 4c167b7c0f | project=p-6645ecc0 tuto=techno/Pro active=true step=filter done=45 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#204 SON Son : rien ne joue.
+#204 > touche 294 813
+#204 DOIGT tuto_do «   我来做 »
+#205 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE dff0222473 | project=p-6645ecc0 tuto=techno/Pro active=true step=filter done=45 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#205 SON Son : rien ne joue.
+#205 LAYOUT CUT « 轮到你：在高潮上自动化“旋律”音轨的“截止”：“自动化一个参数”、“旋律”、“滤波器（扫频）”、“按段落”，然后在高潮的循环（1 小节）上画一条升到中间再降下来的曲线：滤波器每小节打开又关上。 » ellipsized (« … »)
+#205 LAYOUT CONTRAST « ? » 3.29:1 (needs 4.5:1, 12 sp)
+#205 LAYOUT CONTRAST « 录音 » 3.59:1 (needs 4.5:1, 14 sp)
+#205 LAYOUT CONTRAST « 让一个参数自动变化：选好它，然后画出它的曲线（用手指，或点两下画一条直线）。 » 4.06:1 (needs 4.5:1, 13 sp)
+#205 LAYOUT CONTRAST «  正在播放的内容 » 4.25:1 (needs 4.5:1, 14 sp)
+#205 LAYOUT CONTRAST « 还没有任何变化。点子：让一个 Pad 的滤波器在 8 小节里慢慢打开。 » 4.43:1 (needs 4.5:1, 13 sp)
+#205 > touche 172 404
+#205 DOIGT automation_add «  自动化一个参数 »
+#206 ROUTE dialogue:automation_picker | MODE pro | EMPREINTE 47498c3fa8 | project=p-6645ecc0 tuto=techno/Pro active=true step=filter done=45 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#206 SON Son : rien ne joue.
+#206 LAYOUT CONTRAST « 鼓 » 4.04:1 (needs 4.5:1, 14 sp)
+#206 LAYOUT CONTRAST « Acid 303 » 4.04:1 (needs 4.5:1, 14 sp)
+#206 LAYOUT CONTRAST « 贝斯 » 4.04:1 (needs 4.5:1, 14 sp)
+#206 LAYOUT CONTRAST « 和弦 » 4.04:1 (needs 4.5:1, 14 sp)
+#206 LAYOUT CONTRAST « 公共混响和回声 » 1.58:1 (needs 4.5:1, 14 sp)
+#206 LAYOUT CONTRAST « 2. “鼓”上的变化： » 4.06:1 (needs 4.5:1, 14 sp)
+#206 LAYOUT CONTRAST « 鼓 » 2.19:1 (needs 4.5:1, 16 sp)
+#206 LAYOUT CONTRAST « 给这条音轨加一个滤波器，让它打开或关上：最容易听出来的效果。 » 4.30:1 (needs 4.5:1, 13 sp)
+#206 LAYOUT CONTRAST « 音量 » 4.43:1 (needs 4.5:1, 16 sp)
+#206 > touche 104 395
+#206 DOIGT pick_track_6 « 旋律 »
+#207 ROUTE dialogue:automation_picker | MODE pro | EMPREINTE 3ff9fc728e | project=p-6645ecc0 tuto=techno/Pro active=true step=filter done=45 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#207 SON Son : rien ne joue.
+#207 LAYOUT CONTRAST « 公共混响和回声 » 1.81:1 (needs 4.5:1, 14 sp)
+#207 LAYOUT CONTRAST « 更响或更轻：淡入淡出、进入、切断。 » 3.47:1 (needs 4.5:1, 13 sp)
+#207 > touche 294 597
+#207 DOIGT pick_filter_6 « 滤波器（扫频） »
+#208 ROUTE automation/tab_Mix | MODE pro | EMPREINTE 86de632b64 | project=p-6645ecc0 tuto=techno/Pro active=true step=filter done=45 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#208 SON Son : rien ne joue.
+#208 > touche 211 469
+#208 DOIGT auto_mode_0_1 « 按段落 »
+#209 ROUTE automation/tab_Mix | MODE pro | EMPREINTE 9b02eb4726 | project=p-6645ecc0 tuto=techno/Pro active=true step=filter done=45 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#209 SON Son : rien ne joue.
+#209 > touche 531 878
+#209 DOIGT tuto_fold
+#210 ROUTE tab_Mix | MODE pro | EMPREINTE 0eb90913e7 | project=p-6645ecc0 tuto=techno/Pro active=true step=filter done=45 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#210 SON Son : rien ne joue.
+#210 > touche 294 813
+#210 DOIGT tuto_do «   我来做 »
+#211 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 94f73a4a64 | project=p-6645ecc0 tuto=techno/Pro active=true step=filter done=45 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#211 SON Son : rien ne joue.
+#211 LAYOUT CONTRAST « 让一个参数自动变化：选好它，然后画出它的曲线（用手指，或点两下画一条直线）。 » 3.95:1 (needs 4.5:1, 13 sp)
+#211 LAYOUT CONTRAST «  正在播放的内容 » 4.06:1 (needs 4.5:1, 14 sp)
+#211 LAYOUT CONTRAST « 旋律 » 4.21:1 (needs 4.5:1, 13 sp)
+#211 LAYOUT CONTRAST « 清空 » 3.33:1 (needs 4.5:1, 14 sp)
+#211 LAYOUT CONTRAST « 打开（明亮）或关上（发闷）声音：滤波器扫频。 » 4.12:1 (needs 4.5:1, 13 sp)
+#211 LAYOUT CONTRAST «  显示设置 » 4.12:1 (needs 4.5:1, 14 sp)
+#211 LAYOUT CONTRAST « 循环 » 4.16:1 (needs 4.5:1, 14 sp)
+#211 LAYOUT CONTRAST « 歌曲 » 4.16:1 (needs 4.5:1, 14 sp)
+#211 > glisse 540 750 540 300
+#211 DOIGT rien
+#212 ROUTE automation/tab_Mix | MODE pro | EMPREINTE ef15144388 | project=p-6645ecc0 tuto=techno/Pro active=true step=filter done=45 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#212 SON Son : rien ne joue.
+#212 LAYOUT OVERLAP « 滤波器 截止 » over the touchable « 速度：132 BPM 修改速度 » (63 x 4 dp)
+#212 LAYOUT OVERLAP « 滤波器 截止 » over the touchable « 从某个段落开始播放 » (4 x 4 dp)
+#212 LAYOUT OVERLAP « 清空 » over the touchable « 循环这个段落，而不是播放整首歌 关 » (9 x 4 dp)
+#212 > glisse 540 780 540 250
+#212 DOIGT rien
+#213 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE f44ab316f3 | project=p-6645ecc0 tuto=techno/Pro active=true step=filter done=45 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#213 SON Son : rien ne joue.
+#213 LAYOUT OVERLAP « 想在歌曲的一部分里改变这个设置（开头更响…），选“歌曲”。 » over the touchable « 速度：132 BPM 修改速度 » (63 x 4 dp)
+#213 LAYOUT OVERLAP « 想在歌曲的一部分里改变这个设置（开头更响…），选“歌曲”。 » over the touchable « 从某个段落开始播放 » (105 x 4 dp)
+#213 LAYOUT OVERLAP « 想在歌曲的一部分里改变这个设置（开头更响…），选“歌曲”。 » over the touchable « 循环这个段落，而不是播放整首歌 关 » (48 x 4 dp)
+#213 LAYOUT OVERLAP « 想在歌曲的一部分里改变这个设置（开头更响…），选“歌曲”。 » over the touchable « 标注界面 » (12 x 4 dp)
+#213 > glisse 130 630 335 455
+#213 DOIGT rien
+#214 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE f33fa2645c | project=p-6645ecc0 tuto=techno/Pro active=true step=filter done=45 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#214 SON Son : rien ne joue.
+#214 LAYOUT OVERLAP « 绘制 » over the touchable « 速度：132 BPM 修改速度 » (28 x 4 dp)
+#214 LAYOUT OVERLAP « 直线 » over the touchable « 从某个段落开始播放 » (28 x 4 dp)
+#214 > glisse 336 455 540 630
+#214 DOIGT rien
+#215 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 67ad83f5af | project=p-6645ecc0 tuto=techno/Pro active=true step=filter done=46 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#215 SON Son : rien ne joue.
+#215 > touche 504 977
+#215 DOIGT tuto_chapter_next_folded « 下一章 »
+#216 ROUTE tab_Mix | MODE pro | EMPREINTE 26e48beca1 | project=p-6645ecc0 tuto=techno/Pro active=true step=levels done=46 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#216 SON Son : rien ne joue.
+#216 > touche 294 813
+#216 DOIGT tuto_do «   我来做 »
+#217 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 99fb5317e4 | project=p-6645ecc0 tuto=techno/Pro active=true step=levels done=46 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#217 SON Son : rien ne joue.
+#217 LAYOUT CONTRAST « ? » 3.98:1 (needs 4.5:1, 12 sp)
+#217 LAYOUT CONTRAST « +0.0 » 3.28:1 (needs 4.5:1, 12 sp)
+#217 LAYOUT CONTRAST « 1 » 3.85:1 (needs 4.5:1, 12 sp)
+#217 > glisse 444 390 444 420
+#217 DOIGT volume_5 « 和弦 的音量 »
+#218 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE af67b365f1 | project=p-6645ecc0 tuto=techno/Pro active=true step=levels done=46 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#218 SON Son : rien ne joue.
+#218 > touche 545 375
+#218 DOIGT console_more_right « 查看其他音轨 »
+#219 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE a17e552b92 | project=p-6645ecc0 tuto=techno/Pro active=true step=levels done=46 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#219 SON Son : rien ne joue.
+#219 LAYOUT CONTRAST « +0.0 » 3.35:1 (needs 4.5:1, 12 sp)
+#219 > glisse 377 390 377 400
+#219 DOIGT volume_6 « 旋律 的音量 »
+#220 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE a17e552b92 | project=p-6645ecc0 tuto=techno/Pro active=true step=levels done=46 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#220 SON Son : rien ne joue.
+#220 > glisse 384 390 384 420
+#220 DOIGT volume_6 « 旋律 的音量 »
+#221 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 3977176787 | project=p-6645ecc0 tuto=techno/Pro active=true step=levels done=47 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#221 SON Son : rien ne joue.
+#221 > touche 494 977
+#221 DOIGT tuto_next_folded « 成功 »
+#222 ROUTE tab_Mix | MODE pro | EMPREINTE 57006ba6ee | project=p-6645ecc0 tuto=techno/Pro active=true step=meters done=47 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#222 SON Son : rien ne joue.
+#222 LAYOUT CONTRAST « ? » 3.93:1 (needs 4.5:1, 12 sp)
+#222 > touche 294 894
+#222 DOIGT tuto_mark «   明白了 »
+#223 ROUTE tab_Mix | MODE pro | EMPREINTE 744b8c400f | project=p-6645ecc0 tuto=techno/Pro active=true step=buses done=48 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#223 SON Son : rien ne joue.
+#223 > touche 294 813
+#223 DOIGT tuto_mark «   明白了 »
+#224 ROUTE tab_Mix | MODE pro | EMPREINTE 51e6daae0a | project=p-6645ecc0 tuto=techno/Pro active=true step=buses done=49 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#224 SON Son : rien ne joue.
+#224 > touche 481 978
+#224 DOIGT tuto_next_big « 下一章  »
+#225 ROUTE tuto_panel/tab_Mix | MODE pro | EMPREINTE 3fec1d813c | project=p-6645ecc0 tuto=techno/Pro active=true step=loudness done=49 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#225 SON Son : rien ne joue.
+#225 LAYOUT OVERLAP « 目标响度 » over the touchable « 速度：132 BPM 修改速度 » (56 x 4 dp)
+#225 > touche 294 813
+#225 DOIGT tuto_do «   我来做 »
+#226 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE e0a49d28c8 | project=p-6645ecc0 tuto=techno/Pro active=true step=loudness done=49 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#226 SON Son : rien ne joue.
+#226 LAYOUT CUT « 总输出带一个内置限制器，永远在链条的最后（它不会出现在“效果”里）：它防止声音过载。这里不用 OTT（一种很强的压缩器，把小声拉近大声）：它会压扁底鼓的起音。轮到你：在“总输出”里，把“目标响度”设为“俱乐部”：−8 LUFS（LUFS 是耳朵听到的响度，越接近 0 越响；流媒体在 −14），和俱乐部里一样响。 » ellipsized (« … »)
+#226 LAYOUT CONTRAST « 自动（按风格） · −9 LUFS » 3.70:1 (needs 4.5:1, 14 sp)
+#226 LAYOUT CONTRAST « 俱乐部 · −8 LUFS » 3.70:1 (needs 4.5:1, 14 sp)
+#226 LAYOUT CONTRAST « 流媒体 · −14 LUFS » 3.70:1 (needs 4.5:1, 14 sp)
+#226 LAYOUT CONTRAST « Apple Music · −16 LUFS » 3.74:1 (needs 4.5:1, 14 sp)
+#226 LAYOUT CONTRAST « 自由 » 3.74:1 (needs 4.5:1, 14 sp)
+#226 > touche 149 310
+#226 DOIGT loudness_target_CLUB « 俱乐部 · −8 LUFS »
+#227 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE a54d4f3b2e | project=p-6645ecc0 tuto=techno/Pro active=true step=loudness done=50 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#227 SON Son : rien ne joue.
+#227 LAYOUT CONTRAST « 关闭 » 3.74:1 (needs 4.5:1, 14 sp)
+#227 > touche 504 977
+#227 DOIGT tuto_chapter_next_folded « 下一章 »
+#228 ROUTE tab_Mix | MODE pro | EMPREINTE fe7edd29f7 | project=p-6645ecc0 tuto=techno/Pro active=true step=formats done=50 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#228 SON Son : rien ne joue.
+#228 LAYOUT CONTRAST « 像夜店一样响（−8 LUFS），在最响的段落测量。输出会慢慢升高去接近它；导出会在不压扁声音的前提下尽量接近。 » 4.40:1 (needs 4.5:1, 13 sp)
+#228 > touche 294 894
+#228 DOIGT tuto_mark «   明白了 »
+#229 ROUTE tab_Mix | MODE pro | EMPREINTE c8d37942fc | project=p-6645ecc0 tuto=techno/Pro active=true step=share done=51 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#229 SON Son : rien ne joue.
+#229 > touche 516 1065
+#229 DOIGT thumb_share « 分享我的歌 »
+#229 DIALOGUE 0.4 s
+#230 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE dc4d819ec4 | project=p-6645ecc0 tuto=techno/Pro active=true step=share done=51 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#230 SON Son : rien ne joue.
+#230 LAYOUT OVERLAP « 准备好分享了吗？ » over the touchable « 关闭工作表 » (175 x 33 dp)
+#230 LAYOUT OVERLAP « 歌曲名称（也是项目名称） » over the touchable « 关闭工作表 » (153 x 19 dp)
+#230 LAYOUT OVERLAP « 3:53 » over the touchable « 关闭工作表 » (48 x 27 dp)
+#230 LAYOUT OVERLAP « 7 个段落 » over the touchable « 关闭工作表 » (54 x 21 dp)
+#230 LAYOUT OVERLAP « 音量：−8.0，响，像俱乐部音乐 » over the touchable « 关闭工作表 » (181 x 19 dp)
+#230 LAYOUT OVERLAP « 详情 » over the touchable « 关闭工作表 » (17 x 11 dp)
+#230 LAYOUT OVERLAP «  试听 » over the touchable « 关闭工作表 » (32 x 21 dp)
+#230 LAYOUT OVERLAP « “分享”也会重命名项目“我的项目 1”。 » over the touchable « 关闭工作表 » (209 x 19 dp)
+#230 LAYOUT OVERLAP « 目标响度 » over the touchable « 关闭工作表 » (56 x 21 dp)
+#230 LAYOUT OVERLAP « 流媒体 » over the touchable « 关闭工作表 » (42 x 21 dp)
+#230 LAYOUT OVERLAP « 俱乐部 » over the touchable « 关闭工作表 » (42 x 21 dp)
+#230 LAYOUT OVERLAP « 自动（按风格） » over the touchable « 关闭工作表 » (99 x 21 dp)
+#230 LAYOUT OVERLAP « 一切就绪：没有忘关的独奏，没有被静音的音轨。 » over the touchable « 关闭工作表 » (308 x 21 dp)
+#230 LAYOUT OVERLAP «   社交媒体视频 · 30 秒 » over the touchable « 关闭工作表 » (67 x 21 dp)
+#230 LAYOUT OVERLAP « 更多文件 » over the touchable « 关闭工作表 » (56 x 21 dp)
+#230 LAYOUT OVERLAP « M4A · 适合分享 » over the touchable « 关闭工作表 » (100 x 21 dp)
+#230 LAYOUT OVERLAP « WAV · 最高品质 » over the touchable « 关闭工作表 » (100 x 21 dp)
+#230 LAYOUT OVERLAP «   分享 » over the touchable « 关闭工作表 » (40 x 24 dp)
+#230 LAYOUT OVERLAP « 我的文件 » over the touchable « 关闭工作表 » (56 x 21 dp)
+#230 LAYOUT OVERLAP « 找到并再次发送：M4A、WAV、视频、.zip » over the touchable « 关闭工作表 » (245 x 19 dp)
+#230 > touche 294 1134
+#230 DOIGT share_go «   分享 »
+#230 DIALOGUE 0.3 s
+#231 ROUTE dialogue:share_progress | MODE pro | EMPREINTE ea3717ab41 | project=p-6645ecc0 tuto=techno/Pro active=true step=share done=51 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#231 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#231 LAYOUT CONTRAST « 取消 » 3.35:1 (needs 4.5:1, 14 sp)
+#231 > attends 15
+#231 PARTAGE 我的歌曲-歌曲-俱乐部-20261129-162127.m4a
+#231 DIALOGUE 2.5 s
+#232 ROUTE dialogue:« 分享我的歌 · 我的歌曲-歌曲-俱乐部-20261129-1 » | MODE pro | EMPREINTE e337deb733 | project=p-6645ecc0 tuto=techno/Pro active=true step=share done=52 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#232 SON Son : rien ne joue.
+#232 > touche 294 836
+#232 DOIGT vue « Files »
+#232 DIALOGUE 0.2 s
+#233 ROUTE dialogue:share_bilan | MODE pro | EMPREINTE 289f9282d6 | project=p-6645ecc0 tuto=techno/Pro active=true step=share done=52 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#233 SON Son : rien ne joue.
+#233 > touche 508 777
+#233 DOIGT share_bilan_ok « 好 »
+#233 DIALOGUE 0.2 s
+#234 ROUTE tab_Mix | MODE pro | EMPREINTE 5d3add1155 | project=p-6645ecc0 tuto=techno/Pro active=true step=share done=52 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#234 SON Son : rien ne joue.
+#234 LAYOUT OVERLAP « 生成整首曲子的文件 » over the touchable « 从某个段落开始播放 » (70 x 4 dp)
+#234 > fin
+#234 BENCH-VERDICT ok where=seat.fin
+#234 FIN : fin

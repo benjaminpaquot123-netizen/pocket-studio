@@ -1,0 +1,32 @@
+Écran 122 (540x1170)
+texte « Effects · Bass » @ 167,60
+texte « Effects in place: 0 of 8 » @ 165,123
+texte « None yet: add an effect, or tap a ready-made vibe. » @ 270,171
+bouton + «   Add an effect » @ 270,240
+texte « Ready-made vibes » @ 147,313
+bouton « ? » @ 264,312
+bouton « For: Bass » [sélectionné] @ 123,382
+bouton ★ « Favourites » @ 295,382
+bouton « Ambience » [coupé] @ 442,382
+bouton « Acid » @ 161,466
+bouton « Techno » @ 281,466
+bouton « DnB » @ 399,466
+bouton « Dubstep » [coupé] @ 471,466
+texte « Style: » @ 77,466
+bouton « Fat bass » @ 118,550
+bouton « Growl » @ 250,550
+bouton « Dubstep wob » @ 143,622
+bouton « DnB reese » @ 320,622
+bouton « EDM pump » @ 131,694
+bouton « Pump » @ 275,694
+bouton « Crunchy » @ 407,694
+bouton « Distortion » @ 126,766
+bouton « No effect » [sélectionné] @ 282,766
+texte « The sound as it is: no more effects, macros at rest. » @ 270,841
+texte « Keep your finger on a vibe to hear it; let go and your sound comes back. » @ 270,907
+bouton « ? » @ 248,967
+texte « XY pad, up-down: » @ 134,967
+bouton « Space » [coupé, sélectionné] @ 107,1019
+bouton « Dirt » [coupé] @ 216,1019
+bouton « Motion » [coupé] @ 328,1019
+texte « Close » @ 441,1098

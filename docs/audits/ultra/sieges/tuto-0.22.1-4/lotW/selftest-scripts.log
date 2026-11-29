@@ -1,0 +1,27 @@
+tampon : ce tampon est celui d'un autre lot (lot: /tmp/tmpjy_lq2dz) : relance scripts/bench/selftest.sh /tmp/tmpjy_lq2dz/autre-lot
+tampon : les start.txt des sièges de /tmp/tmpjy_lq2dz ont changé depuis le selftest (le tampon couvre exactement les start.txt présents quand il a tourné ; présents maintenant : z ) : laisse seulement les start.txt des sièges à jouer (mets les autres de côté hors du dépôt), PUIS relance scripts/bench/selftest.sh /tmp/tmpjy_lq2dz
+tampon : le code a changé depuis le selftest (commit ou fichiers hors docs/) : relance scripts/bench/selftest.sh /tmp/tmpjy_lq2dz
+ultra bench scripts: OK
+........................................................./home/user/pocket-studio/scripts/bench/test_portail3.py:971: ResourceWarning: unclosed file <_io.BufferedReader name='/home/user/pocket-studio/scripts/bench/juge-paires-nommees.tsv'>
+  raw = open(os.path.join(root, "scripts", "bench", "juge-paires-nommees.tsv"), "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+....................
+----------------------------------------------------------------------
+Ran 77 tests in 7.486s
+
+OK
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.183s
+
+OK
+...................ss.......................................
+----------------------------------------------------------------------
+Ran 60 tests in 12.135s
+
+OK (skipped=2)
+........................................................s.......
+----------------------------------------------------------------------
+Ran 64 tests in 9.116s
+
+OK (skipped=1)

@@ -1,0 +1,38 @@
+Écran 173 (540x1170)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 126,42
+texte « Pro » @ 279,42
+bouton ● @ 351,42
+bouton ■ « this part » @ 423,42
+icône (trois points reliés) @ 495,42
+bouton « 122  BPM » @ 73,114
+icône (flèches en boucle) « Groove bar 3/8 » [désactivé] @ 218,114
+bouton « ? » @ 495,114
+onglet « Timeline » [désactivé] @ 91,186
+onglet « Parts » [sélectionné] @ 208,186
+titre « THE SONG » [état « Expanded »] @ 140,279
+bouton « ? » @ 217,279
+texte « The timeline puts your parts in order, each with its length in bars. Add them in order. » @ 270,340
+texte « Your first part: the Groove, your basic loop Chapter 9/17 · Done · Pro » @ 186,430
+icône (liste) « Chapters » @ 399,431
+icône ⌄ @ 483,431
+image (coupe) @ 57,542
+texte « Well done, chapter finished! » @ 235,528
+texte « Example skipped without listening. » @ 248,556
+bouton ■ «  Stop » @ 142,786
+bouton ▶ «  Listen to the example » @ 397,786
+icône ← «  Previous » @ 101,870
+bouton « Next chapter  » → @ 419,870
+icône ↶ « Undo » @ 64,954
+icône ↷ « Redo » [désactivé] @ 164,954
+bouton ■ « the song » @ 264,954
+texte « 122 Tempo » @ 370,954
+icône (trois points reliés) « Share » @ 476,954
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 49,1050
+onglet (touches de piano) « Sounds » @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋯ « More » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Note » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Feedback mode » @ 138,1140

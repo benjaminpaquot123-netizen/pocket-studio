@@ -1,0 +1,52 @@
+Écran 22 (588x1278)
+icône (dossier ouvert) ✓ « 我的项目 1 已保存 » @ 110,42
+bouton « 专业 » @ 248,42
+bouton « A » ▾ @ 324,42
+bouton ● @ 399,42
+bouton ▶ « 这个段落 » @ 471,42
+icône (trois points reliés) @ 543,42
+bouton « 132  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « 鼓 16 个打击垫 » [sélectionné] @ 91,183
+onglet « 人声 麦克风 » @ 236,183
+onglet « Remix 分离 » @ 359,183
+bouton + «  音轨 » @ 496,183
+image → @ 577,184
+texte « 段落：A » @ 58,243
+texte « 文件夹 » @ 408,292
+texte « .zip » @ 502,292
+texte « 把音色包放到后面的打击垫上： » @ 200,290
+texte « 1 小节 » @ 214,374
+texte « 2 小节 » @ 319,374
+texte « 4 小节 » @ 426,374
+texte « 采集整首歌： » @ 100,374
+texte « 把你自己的声音放到这个打击垫上：设备上的文件（MP3、WAV、FLAC、M4A…）或麦克风。 » @ 294,449
+bouton « 节拍器 » @ 98,573
+bouton « 倒数 » @ 213,573
+bouton « ? » @ 292,573
+bouton « 效果 » @ 502,573
+texte « Swing » @ 77,643
+bouton « ? » @ 133,642
+texte « 1% » @ 528,642
+texte « 目标：7% » @ 86,690
+texte « − » @ 85,752
+curseur [état « 1% », à 1 %, poignée @ 138,752] @ 294,752
+texte « + » @ 502,752
+icône (liste) « 章节 » @ 459,878
+texte « 速度和调性 第 1/16 章 · 第 4/4 步 · 专业 » @ 222,878
+icône ⌃ @ 531,878
+icône « 轮到你：加一点点 Swing（7%；4% 到 10% 都算）：小踩镲稍微拖后一点，节奏在呼吸，但不会瘸。 阅读 » ⌃ @ 294,977
+icône ↶ « 撤销 » @ 72,1062
+icône ↷ « 重做 » [désactivé] @ 180,1062
+bouton ▶ « 歌曲 » @ 288,1062
+texte « 132 速度 » @ 402,1062
+icône (trois points reliés) « 分享 » @ 516,1062
+onglet (ligne brisée et points) « 结构 » @ 54,1158
+onglet (touches de piano) « 音色 » [sélectionné] @ 174,1158
+onglet (curseurs) « 混音 » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋯ « 更多 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  记一笔 » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « 反馈模式 » @ 162,1248

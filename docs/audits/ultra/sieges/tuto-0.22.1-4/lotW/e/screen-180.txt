@@ -1,0 +1,57 @@
+Écran 180 (616x1371)
+icône (dossier ouvert) ✓ « Il mio progetto 1 » @ 152,42
+bouton « Pro » @ 333,42
+bouton ● @ 408,42
+bouton ▶ « questa parte » @ 489,42
+icône (trois points reliés) @ 571,42
+bouton « 122  BPM » @ 83,123
+bouton « ? » @ 571,123
+onglet « Linea del tempo » [désactivé] @ 156,204
+onglet « Parti » [sélectionné] @ 342,204
+titre « IL BRANO » [état « Espanso »] @ 149,298
+bouton « ? » @ 234,298
+texte « La timeline mette le tue parti in ordine, ognuna con la sua durata in battute. Aggiungili in ordine. » [coupé] @ 308,348
+texte « Capire le parti Capitolo 10/17 · Passo 3/5 · Pro » @ 220,414
+icône (liste) « Capitoli » @ 471,415
+icône ⌄ @ 559,415
+texte « Ascolta il Drop: suona tutto insieme. » @ 275,503
+texte « Energia » @ 68,551
+texte « Intro » @ 68,646
+texte « 16 » @ 68,678
+texte « Build-up » @ 177,646
+texte « 8 » @ 177,678
+texte « Drop » @ 286,646
+texte « 16 » @ 287,678
+texte « Break » @ 382,646
+texte « 16 » @ 383,678
+texte « Build-up » @ 492,646
+texte « 8 » @ 492,678
+texte « Drop 2 » @ 68,719
+texte « 16 » @ 69,751
+texte « Fine » @ 166,719
+texte « 16 » @ 166,751
+texte «  Intro » @ 68,791
+texte «  Build-up » @ 186,791
+texte «  Drop » @ 305,791
+texte «  Break » @ 408,791
+texte «  Drop 2 » @ 521,791
+texte «  Fine » @ 66,830
+texte « Ogni numero: la durata della parte in battute. » @ 288,869
+texte « ▸ Perché? » @ 308,916
+bouton ■ «  Ferma l'ascolto » @ 308,985
+icône ← «  Indietro » @ 109,1069
+icône « Avanti  » → @ 516,1069
+icône ↶ « Annulla » @ 69,1154
+icône ↷ « Ripristina » [désactivé] @ 184,1154
+bouton ▶ « il brano » @ 302,1154
+texte « 122 Tempo » @ 415,1154
+icône (trois points reliés) « Condividi » @ 536,1154
+onglet (ligne brisée et points) « Struttura » [sélectionné] @ 56,1251
+onglet (touches de piano) « Suoni » @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Altro » @ 559,1251
+texte « ●  REC » @ 380,1341
+texte « ✎  Annota » @ 480,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 172,1341

@@ -1,0 +1,63 @@
+Écran 113 (616x1371)
+icône (dossier ouvert) ✓ « Il mio progetto 1 » @ 112,42
+bouton « Pro » @ 254,42
+bouton « A » ▾ @ 332,42
+bouton ● @ 408,42
+bouton ▶ « questa parte » @ 489,42
+icône (trois points reliés) @ 571,42
+bouton « 122  BPM » @ 83,123
+bouton « ? » @ 571,123
+onglet « Batteria 16 pad » [coupé] @ 43,204
+onglet « Voce Microfono » @ 165,204
+onglet « Remix Separa » @ 336,204
+bouton « Basso rotondo » ⋮ @ 505,204
+image ← @ 10,205
+image → @ 605,205
+texte « Parte: A » @ 74,273
+texte « − » [coupé] @ 155,301
+texte « + » [coupé] @ 332,301
+texte « Tutto » @ 177,351
+texte « Nessuna » @ 312,351
+texte « ▲ ½ tono » @ 477,351
+texte « ▼ ½ tono » [coupé] @ 569,351
+texte « 6 note » @ 81,351
+texte « Duplica » @ 111,426
+texte « Copia » @ 242,426
+texte « Incolla batt. 1 » [désactivé] @ 411,426
+texte « Rimetti a tempo » [coupé] @ 548,426
+bouton « Basso · battuta 4/8 Tutte le note tratteggiate sono state messe » @ 308,528
+texte « batt. » @ 69,610
+bouton « 4 » @ 335,618
+texte « Do2 » [coupé] @ 69,652
+dessin @ 69,663
+dessin @ 69,684
+dessin @ 69,705
+dessin @ 69,726
+dessin @ 69,747
+dessin @ 69,768
+dessin @ 69,789
+dessin @ 69,810
+dessin @ 69,831
+dessin @ 69,852
+dessin @ 69,873
+texte « Do1 » [coupé] @ 69,889
+dessin [coupé] @ 335,773
+texte « Il basso Capitolo 5/17 · Fatto · Pro » @ 220,945
+icône (liste) « Capitoli » @ 471,946
+icône ⌃ @ 559,946
+icône (coupe) « Bravo, capitolo finito! » @ 186,1058
+icône « Capitolo successivo » → @ 473,1058
+icône ↶ « Annulla » @ 69,1154
+icône ↷ « Ripristina » [désactivé] @ 184,1154
+bouton ▶ « il brano » @ 302,1154
+texte « 122 Tempo » @ 415,1154
+icône (trois points reliés) « Condividi » @ 536,1154
+onglet (ligne brisée et points) « Struttura » @ 56,1251
+onglet (touches de piano) « Suoni » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Altro » @ 559,1251
+texte « ●  REC » @ 380,1341
+texte « ✎  Annota » @ 480,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 172,1341

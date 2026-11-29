@@ -1,0 +1,55 @@
+Écran 174 (540x1170)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 126,42
+texte « Pro » @ 279,42
+bouton ● @ 351,42
+bouton ■ « this part » @ 423,42
+icône (trois points reliés) @ 495,42
+bouton « 122  BPM » @ 73,114
+icône (flèches en boucle) « Groove bar 4/8 » [désactivé] @ 218,114
+bouton « ? » @ 495,114
+onglet « Timeline » [désactivé] @ 91,159
+onglet « Parts » [sélectionné] @ 208,159
+icône (liste) « Chapters » @ 399,210
+texte « Understanding parts Chapter 10/17 · Step 1/5 · Pro » @ 186,210
+icône ⌄ @ 483,210
+texte « Listen to the Intro: the drums alone, no bass or piano. On the map, the Break is the song's pause. » @ 270,327
+texte « Energy » @ 55,402
+texte « Intro » @ 61,495
+texte « 16 » @ 61,519
+texte « Build-up » @ 152,495
+texte « 8 » @ 152,519
+texte « Drop » @ 243,495
+texte « 16 » @ 243,519
+texte « Break » @ 326,495
+texte « 16 » @ 326,519
+texte « Build-up » @ 417,495
+texte « 8 » @ 417,519
+texte « Drop 2 » @ 61,564
+texte « 16 » @ 61,588
+texte « End » @ 144,564
+texte « 16 » @ 144,588
+texte «  Intro » @ 61,625
+texte «  Build-up » @ 160,625
+texte «  Drop » @ 258,625
+texte «  Break » @ 343,625
+texte «  Drop 2 » @ 437,625
+texte «  End » @ 56,655
+texte « Each number: the part's length in bars. » @ 197,685
+texte « ▸ Why? » @ 270,723
+bouton ▶ «  Listen to the example » @ 270,786
+icône ← «  Previous » @ 101,870
+icône « Next  » → @ 460,870
+icône ↶ « Undo » @ 64,954
+icône ↷ « Redo » [désactivé] @ 164,954
+bouton ■ « the song » @ 264,954
+texte « 122 Tempo » @ 370,954
+icône (trois points reliés) « Share » @ 476,954
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 49,1050
+onglet (touches de piano) « Sounds » @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋯ « More » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Note » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Feedback mode » @ 138,1140

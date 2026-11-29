@@ -1,0 +1,54 @@
+Écran 112 (540x1170)
+bouton (dossier ouvert) « My project 1 Saved » ✓ @ 87,42
+texte « Pro » @ 201,42
+bouton « A » ▾ @ 276,42
+bouton ● @ 351,42
+bouton ▶ « this part » @ 423,42
+icône (trois points reliés) @ 495,42
+bouton « 122  BPM » @ 73,114
+bouton « ? » @ 495,114
+onglet « Drums 16 pads » [coupé] @ 41,186
+onglet « Vocals Microphone » @ 156,186
+onglet « Remix Split » @ 309,186
+bouton « Bass Round » ⋮ @ 447,186
+image ← @ 10,187
+image → @ 529,187
+texte « Part: A » @ 55,249
+bouton « Bass · bar 4/8 1 more dotted note to tap » @ 270,306
+texte « bar » @ 69,363
+bouton « 4 » @ 297,375
+dessin [coupé] @ 69,415
+dessin @ 69,433
+dessin @ 69,454
+dessin @ 69,475
+dessin @ 69,496
+dessin @ 69,517
+dessin @ 69,538
+dessin @ 69,559
+dessin @ 69,580
+dessin @ 69,601
+dessin @ 69,622
+texte « C2 » @ 69,643
+dessin @ 69,664
+dessin @ 69,685
+dessin @ 69,706
+dessin [coupé] @ 69,720
+dessin [coupé] @ 297,565
+icône (liste) « Chapters » @ 399,771
+texte « The bass Chapter 5/17 · Step 2/2 · Pro » @ 186,771
+icône ⌃ @ 483,771
+icône « Your turn: create the Bass track and write bar 1 (A, octave jump), “Copy” (bar 2 on A, bar 3 transposed to D, the IV), then bar 4: D again, and its E–G turnaround back to A. Read » ⌃ @ 270,870
+icône ↶ « Undo » @ 64,954
+icône ↷ « Redo » [désactivé] @ 164,954
+bouton ▶ « the song » @ 264,954
+texte « 122 Tempo » @ 370,954
+icône (trois points reliés) « Share » @ 476,954
+onglet (ligne brisée et points) « Structure » @ 49,1050
+onglet (touches de piano) « Sounds » [sélectionné] @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋯ « More » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Note » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Feedback mode » @ 138,1140

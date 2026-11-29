@@ -1,0 +1,44 @@
+Écran 120 (588x1278)
+texte « Um bloco é o loop de um só instrumento (o kick, o baixo). Uma parte são vários blocos tocando juntos. » [coupé] @ 294,106
+texte « Energia » @ 95,234
+texte « Intro » @ 73,345
+texte « 16 » @ 73,393
+texte « Intro 2 » @ 198,345
+texte « 16 » @ 198,393
+texte « Drop » @ 338,345
+texte « 32 » @ 338,393
+texte « Break » @ 469,345
+texte « 12 » @ 469,393
+texte « Subida » @ 95,450
+texte « 4 » @ 95,498
+texte « Drop 2 » @ 244,450
+texte « 32 » @ 245,498
+texte « Fim » @ 360,450
+texte « 16 » @ 360,498
+texte «  Intro » @ 83,554
+texte «  Intro 2 » @ 224,554
+texte «  Drop » @ 367,554
+texte «  Break » @ 504,554
+texte «  Subida » @ 104,609
+texte «  Drop 2 » @ 269,609
+texte «  Fim » @ 404,609
+texte « Cada número: a duração da parte em compassos. » @ 294,690
+icône « Continuar lendo » ⌄ @ 294,777
+icône « Reduzir » ⌃ @ 294,838
+bouton ✓ «   Entendi » @ 294,913
+icône ← «  Anterior » @ 136,1002
+icône « Próximo  » → @ 452,1002
+texte « 132 Andamento » @ 408,1105
+icône ↶ « Desfazer » @ 42,1106
+image ↷ @ 116,1096
+icône ▶ « a música » @ 231,1106
+icône ⋮ « Mais » @ 545,1106
+onglet (lignes et note) « Minha música » [sélectionné] @ 54,1187
+onglet (quatre carrés) « Ritmo » @ 174,1187
+onglet (touches de piano) « Teclado » @ 294,1187
+onglet (curseurs) « Mix » @ 414,1187
+onglet (trois points reliés) « Compartilhar » @ 534,1187
+texte « ●  REC » @ 297,1248
+texte « ✎  Anotar » @ 428,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 127,1248

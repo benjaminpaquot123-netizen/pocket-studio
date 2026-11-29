@@ -1,0 +1,45 @@
+Écran 203 (616x1371)
+icône (dossier ouvert) ✓ « Il mio progetto 1 » @ 152,42
+bouton « Pro » @ 333,42
+bouton ● @ 408,42
+bouton ▶ « questa parte » @ 489,42
+icône (trois points reliés) @ 571,42
+bouton « 122  BPM » @ 83,123
+icône « Intro batt. 1/32 » ▾ @ 257,123
+bouton (flèches en boucle) « Loop » [état « disattivo »] @ 459,123
+bouton « ? » @ 571,123
+onglet « Linea del tempo » @ 156,204
+onglet « Parti » [sélectionné] @ 342,204
+icône ▶ @ 78,276
+texte « C · Build-up × 1  ·  4 batt. » @ 236,276
+icône − [désactivé] @ 394,276
+icône + @ 466,276
+icône ⋮ @ 538,276
+texte « − / + : ripetizioni. Grigi: durata fissa (consigliata o Live) o 1 sola volta. » @ 308,366
+texte « Aggiungi: » @ 105,434
+bouton « + A · Groove » @ 163,508
+bouton « + B · Intro » @ 395,508
+bouton « + C · Build-up » @ 171,600
+bouton « + D · Drop » @ 414,600
+bouton « + E · Break » @ 151,692
+bouton « + F · Drop 2 » @ 384,692
+bouton « + G · Fine » @ 143,784
+bouton « + Nuova parte (copia di G · Fine) » [coupé] @ 296,865
+texte « Ordina le tue parti Capitolo 12/17 · Passo 1/2 · Pro » @ 220,945
+icône (liste) « Capitoli » @ 471,946
+icône ⌃ @ 559,946
+icône « Tocca a te: in “Struttura”, sotto “Aggiungi”, tocca in ordine Intro, Build-up, Drop, Break, Build-up, Drop 2 e Fine. Leggi » ⌃ @ 308,1058
+icône ↶ « Annulla » @ 69,1154
+icône ↷ « Ripristina » [désactivé] @ 184,1154
+bouton ▶ « il brano » @ 302,1154
+texte « 122 Tempo » @ 415,1154
+icône (trois points reliés) « Condividi » @ 536,1154
+onglet (ligne brisée et points) « Struttura » [sélectionné] @ 56,1251
+onglet (touches de piano) « Suoni » @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Altro » @ 559,1251
+texte « ●  REC » @ 380,1341
+texte « ✎  Annota » @ 480,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 172,1341

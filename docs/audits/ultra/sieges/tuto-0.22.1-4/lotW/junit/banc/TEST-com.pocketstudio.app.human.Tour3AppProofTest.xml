@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.human.Tour3AppProofTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-11-29T16:02:27.846Z" hostname="vm" time="0.175">
+  <properties/>
+  <testcase name="theSongPlaysFromAPartOrATakeWithAnEngine" classname="com.pocketstudio.app.human.Tour3AppProofTest" time="0.1"/>
+  <testcase name="padLiveRowsAndStopAllGoToTheEngine" classname="com.pocketstudio.app.human.Tour3AppProofTest" time="0.043"/>
+  <testcase name="withoutAnEngineNothingPlays" classname="com.pocketstudio.app.human.Tour3AppProofTest" time="0.028"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

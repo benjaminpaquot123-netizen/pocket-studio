@@ -1,0 +1,55 @@
+Écran 144 (540x1170)
+bouton (dossier ouvert) « My project 1 Saved » ✓ @ 87,42
+texte « Pro » @ 201,42
+bouton « A » ▾ @ 276,42
+bouton ● @ 351,42
+bouton ▶ « this part » @ 423,42
+icône (trois points reliés) @ 495,42
+bouton « 122  BPM » @ 73,114
+bouton « ? » @ 495,114
+onglet « Remix Split » [coupé] @ 72,186
+bouton « Bass Round » @ 185,186
+bouton « Sub Pure » @ 293,186
+bouton « Chords FM piano » ⋮ @ 433,186
+image ← @ 10,187
+image → @ 529,187
+texte « Part: A » @ 55,249
+texte « Chords · bar 4/8 » @ 224,282
+bouton « Copy » @ 437,312
+texte « Pattern placed! Copy it to the rest: » @ 224,324
+texte « bar » @ 69,375
+bouton « 4 » @ 297,387
+dessin @ 69,430
+texte « C5 » @ 69,451
+dessin @ 69,472
+dessin @ 69,493
+dessin @ 69,514
+dessin @ 69,535
+dessin @ 69,556
+dessin @ 69,577
+dessin @ 69,598
+dessin @ 69,619
+dessin @ 69,640
+dessin @ 69,661
+dessin @ 69,682
+texte « C4 » @ 69,703
+dessin [coupé] @ 69,718
+dessin [coupé] @ 297,571
+icône (liste) « Chapters » @ 399,771
+texte « The piano stabs Chapter 7/17 · Step 3/3 · Pro » @ 186,771
+icône ⌃ @ 483,771
+bouton « Copy to the next bars » → @ 270,870
+icône ↶ « Undo » @ 64,954
+icône ↷ « Redo » [désactivé] @ 164,954
+bouton ▶ « the song » @ 264,954
+texte « 122 Tempo » @ 370,954
+icône (trois points reliés) « Share » @ 476,954
+onglet (ligne brisée et points) « Structure » @ 49,1050
+onglet (touches de piano) « Sounds » [sélectionné] @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋯ « More » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Note » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Feedback mode » @ 138,1140

@@ -1,0 +1,5 @@
+Écran 266 (616x1371)
+texte « Preparo il tuo brano… » @ 237,556
+texte « Verifica » @ 87,627
+texte « Poi scegli l'app per inviarlo. » @ 201,714
+bouton « Annulla » @ 492,804

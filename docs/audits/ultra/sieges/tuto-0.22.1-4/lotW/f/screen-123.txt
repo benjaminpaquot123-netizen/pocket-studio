@@ -1,0 +1,36 @@
+Écran 123 (540x1170)
+— au-dessus : dialogue —
+image (rond coché) @ 155,48
+texte « Well done, you did it! » @ 290,48
+— dessous —
+texte « Effects · Bass » @ 167,60
+texte « Effects in place: 1 of 8 » @ 163,123
+bouton « 1. Pump » @ 270,180
+icône ⏻ @ 237,252
+icône ⌃ [désactivé] @ 309,252
+icône ⌄ [désactivé] @ 381,252
+icône ✕ @ 453,252
+bouton + «   Add an effect » @ 270,330
+bouton « ? » @ 264,414
+texte « Ready-made vibes » @ 147,415
+bouton « For: Bass » [sélectionné] @ 123,484
+bouton ★ « Favourites » @ 295,484
+bouton « Ambience » [coupé] @ 442,484
+texte « Style: » @ 77,568
+bouton « Acid » @ 161,568
+bouton « Techno » @ 281,568
+bouton « DnB » @ 399,568
+bouton « Dubstep » [coupé] @ 471,568
+bouton « Fat bass » @ 118,652
+bouton « Growl » @ 250,652
+bouton « Dubstep wob » @ 143,724
+bouton « DnB reese » @ 320,724
+bouton « EDM pump » @ 131,796
+bouton « Pump » [sélectionné] @ 275,796
+bouton « Crunchy » @ 407,796
+bouton « Distortion » @ 126,868
+bouton « No effect » @ 282,868
+texte « The sound ducks on every kick then comes back up: the “house” effect that breathes. » @ 234,956
+icône ☆ @ 453,957
+texte « Keep your finger on a vibe to hear it; let go and your sound comes back. » [coupé] @ 270,1017
+texte « Close » @ 441,1098

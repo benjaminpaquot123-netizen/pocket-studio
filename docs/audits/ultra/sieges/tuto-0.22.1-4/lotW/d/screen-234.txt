@@ -1,0 +1,44 @@
+Écran 234 (588x1278)
+icône (dossier ouvert) ✓ « 我的歌曲 已保存 » @ 149,42
+bouton « 专业 » @ 326,42
+bouton ● @ 399,42
+bouton ▶ « 这个段落 » @ 471,42
+icône (trois points reliés) @ 543,42
+bouton « 132  BPM » @ 73,114
+icône « 前奏 小节 1/128 » ▾ @ 224,114
+bouton (flèches en boucle) [état « 关 »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+bouton « 生成整首曲子的文件 » [coupé] @ 294,156
+texte « 已保存到 音乐 › BenStudio：我的歌曲-歌曲-俱乐部-20261129-162127.m4a » @ 294,214
+texte « ✓ 可以分享了 » @ 106,269
+texte « 时长：3 分 53 秒 » @ 116,302
+texte « 电平：达到目标（俱乐部） » @ 157,333
+texte « 峰值：低于上限，没有削波 » @ 157,364
+texte « M4A，48 kHz，256 kb/s » @ 155,395
+texte « 整体 −8.0 LUFS · 峰值 −3.9 dBTP » @ 189,443
+bouton « ? » @ 357,442
+texte « 目标：俱乐部 · −8 LUFS » @ 147,490
+bouton « 分享 » @ 294,552
+texte « 分享你的曲子 教程完成：太棒了！ · 专业 » @ 222,636
+icône (liste) « 章节 » @ 459,636
+icône ⌄ @ 531,636
+image (coupe) @ 42,735
+texte « 太棒了，你的曲子完成了！你可以全部重听，继续修改。 » @ 321,735
+bouton ▶ «  听我的歌 » @ 294,816
+bouton ↺ «  重新开始教程 » @ 294,897
+bouton ✕ «  关闭教程 » @ 294,978
+icône ↶ « 撤销 » @ 72,1062
+icône ↷ « 重做 » [désactivé] @ 180,1062
+bouton ▶ « 歌曲 » @ 288,1062
+texte « 132 速度 » @ 402,1062
+icône (trois points reliés) « 分享 » @ 516,1062
+onglet (ligne brisée et points) « 结构 » @ 54,1158
+onglet (touches de piano) « 音色 » @ 174,1158
+onglet (curseurs) « 混音 » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋯ « 更多 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  记一笔 » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « 反馈模式 » @ 162,1248

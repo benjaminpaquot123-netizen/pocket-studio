@@ -1,0 +1,45 @@
+Écran 5 (540x1170)
+bouton (dossier ouvert) « My project 1 Saved » ✓ @ 87,42
+texte « Pro » @ 201,42
+bouton « A » ▾ @ 276,42
+bouton ● @ 351,42
+bouton ▶ « this part » @ 423,42
+icône (trois points reliés) @ 495,42
+bouton « 100  BPM » @ 73,114
+bouton « ? » @ 495,114
+onglet « Drums 16 pads » [sélectionné] @ 76,183
+onglet « Vocals Microphone » @ 236,183
+onglet « Remix Split » @ 389,183
+bouton «  Track » + [coupé] @ 487,183
+image → @ 529,184
+texte « Part: A » @ 55,243
+bouton « Studio kick FX » @ 78,324
+bouton « Kick 2 » @ 206,324
+bouton « Snare » @ 334,324
+bouton « Snare 2 » @ 462,324
+bouton « Clap FX » [coupé] @ 78,390
+bouton « Hi-hat L 30 » [coupé] @ 206,390
+bouton « Open hi-hat R 30 » [coupé] @ 334,390
+bouton « Low tom » [coupé] @ 462,390
+texte « Tempo and key Chapter 1/17 · Step 1/3 · Pro » @ 186,456
+icône (liste) « Chapters » @ 399,456
+icône ⌄ @ 483,456
+texte « Listen to a clip of a finished house song: the Build-up, then the Drop where everything plays, with the piano and the organ bass. That's what you're going to build. » @ 270,609
+texte « ▸ Why? » @ 270,723
+bouton ▶ «  Listen to the example » @ 270,786
+icône ← «  Previous » [désactivé] @ 101,870
+icône « Next  » → @ 460,870
+icône ↶ « Undo » [désactivé] @ 64,954
+icône ↷ « Redo » [désactivé] @ 164,954
+bouton ▶ « the song » @ 264,954
+texte « 100 Tempo » @ 370,954
+icône (trois points reliés) « Share » @ 476,954
+onglet (ligne brisée et points) « Structure » @ 49,1050
+onglet (touches de piano) « Sounds » [sélectionné] @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋯ « More » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Note » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Feedback mode » @ 138,1140

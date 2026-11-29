@@ -1,0 +1,30 @@
+Écran 167 (540x1170)
+texte « Effects · Melody » @ 191,60
+bouton « Space » [sélectionné] @ 107,150
+bouton « Dirt » @ 216,150
+bouton « Motion » @ 328,150
+texte « ↑ Distant » @ 270,210
+texte « ← Dark » @ 144,495
+texte « ↓ Dry » @ 270,495
+texte « Bright → » @ 395,495
+texte « Slide your finger to mangle the sound live. Double tap: back to the original sound. » @ 270,546
+curseur [état « Neutral », à 50 %, poignée @ 106,624] @ 106,624
+texte « Colour » @ 106,678
+texte « Neutral » @ 105,703
+curseur [état « 0 », à 0 %, poignée @ 197,624] @ 215,624
+texte « Dirt » @ 215,678
+texte « 0 » @ 215,703
+curseur [état « 0 », à 0 %, poignée @ 306,624] @ 324,624
+texte « Motion » @ 324,678
+texte « 0 » @ 324,703
+curseur [état « 0 », à 0 %, poignée @ 416,624] @ 434,624
+texte « Space » @ 434,678
+texte « 0 » @ 434,703
+texte « Shared reverb and echo » @ 172,744
+texte « reverb send » @ 252,789
+texte « 0% » @ 471,789
+curseur [état « 0% », à 0 %, poignée @ 72,855] @ 270,855
+texte « echo send » @ 252,930
+texte « 0% » @ 462,930
+curseur [état « 0% », à 0 %, poignée @ 72,981] @ 270,981
+texte « Close » @ 441,1098

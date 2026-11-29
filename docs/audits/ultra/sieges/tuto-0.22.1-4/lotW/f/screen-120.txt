@@ -1,0 +1,57 @@
+Écran 120 (540x1170)
+bouton (dossier ouvert) « My project 1 Saved » ✓ @ 87,42
+texte « Pro » @ 201,42
+bouton « A » ▾ @ 276,42
+bouton ● @ 351,42
+bouton ▶ « this part » @ 423,42
+icône (trois points reliés) @ 495,42
+bouton « 122  BPM » @ 73,114
+bouton « ? » @ 495,114
+onglet « Vocals Microphone » [coupé] @ 81,186
+onglet « Remix Split » @ 209,186
+bouton « Bass Round » @ 329,186
+bouton « Sub Pure » ⋮ @ 455,186
+image ← @ 10,187
+image → @ 529,187
+texte « Part: A » @ 55,249
+texte « bar » @ 69,282
+bouton « 4 » @ 297,294
+dessin [coupé] @ 69,328
+dessin @ 69,340
+dessin @ 69,361
+texte « C3 » @ 69,382
+dessin @ 69,403
+dessin @ 69,424
+dessin @ 69,445
+dessin @ 69,466
+dessin @ 69,487
+dessin @ 69,508
+dessin @ 69,529
+dessin @ 69,550
+dessin @ 69,571
+dessin @ 69,592
+dessin @ 69,613
+texte « C2 » @ 69,634
+dessin @ 69,655
+dessin @ 69,676
+dessin @ 69,697
+dessin [coupé] @ 69,715
+dessin [coupé] @ 297,525
+icône (liste) « Chapters » @ 399,771
+texte « The low end and the pump Chapter 6/17 · Step 2/2 · Pro » @ 186,771
+icône ⌃ @ 483,771
+icône « Your turn: in Mix, put the “Pump” effect on the Sub track, then on the Bass track: they duck at each kick (sidechain). Read » ⌃ @ 270,870
+icône ↶ « Undo » @ 64,954
+icône ↷ « Redo » [désactivé] @ 164,954
+bouton ▶ « the song » @ 264,954
+texte « 122 Tempo » @ 370,954
+icône (trois points reliés) « Share » @ 476,954
+onglet (ligne brisée et points) « Structure » @ 49,1050
+onglet (touches de piano) « Sounds » [sélectionné] @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋯ « More » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Note » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Feedback mode » @ 138,1140

@@ -1,0 +1,56 @@
+Écran 60 (616x1371)
+icône (dossier ouvert) ✓ « Il mio progetto 1 » @ 112,42
+bouton « Pro » @ 254,42
+bouton « A » ▾ @ 332,42
+bouton ● @ 408,42
+bouton ▶ « questa parte » @ 489,42
+icône (trois points reliés) @ 571,42
+bouton « 122  BPM » @ 83,123
+bouton « ? » @ 571,123
+onglet « Batteria 16 pad » [sélectionné] @ 93,204
+onglet « Voce Microfono » @ 275,204
+onglet « Remix Separa » @ 446,204
+bouton «  Traccia » + [coupé] @ 560,205
+image → @ 605,205
+texte « Parte: A » @ 74,273
+bouton « 3 » [état « colpo, forza 100 % »] @ 73,339
+bouton [état « colpo, forza 100 % »] @ 141,339
+bouton [état « vuoto »] @ 208,338
+bouton [état « colpo, forza 100 % »] @ 275,338
+bouton « 4 » [état « colpo, forza 100 % »] @ 342,338
+bouton [état « colpo, forza 100 % »] @ 409,338
+bouton [état « vuoto »] @ 476,338
+bouton [état « colpo, forza 100 % »] @ 543,338
+bouton « Colpi » [sélectionné] @ 101,426
+bouton « Rullate » @ 238,426
+bouton « Pan » @ 365,426
+bouton « Pitch » @ 481,426
+bouton « Velocity » [coupé] @ 560,426
+texte « tutto » [coupé] @ 172,485
+texte « 1/2 » [coupé] @ 256,485
+texte « 1/4 » [coupé] @ 331,485
+texte « Hi-hat, bordo del tamburo e swing Capitolo 4/17 · Passo 2/5 · Pro » @ 220,562
+icône (liste) « Capitoli » @ 471,562
+icône ⌄ @ 559,562
+texte « Tocca a te: metti gli hi-hat chiusi, più forti sui battiti, più piano intorno, con un buco sotto l'hi-hat aperto. » [coupé] @ 308,671
+texte « ▸ Perché? » @ 308,723
+icône « Continua a leggere » ⌄ @ 308,777
+bouton (doigt qui touche) «   Lo faccio io » @ 308,876
+bouton ▶ «  Ascolta l'esempio » @ 161,974
+bouton (œil) «  Mostrami » @ 454,974
+icône ← «  Indietro » @ 109,1069
+icône « Avanti  » → @ 516,1069
+icône ↶ « Annulla » @ 69,1154
+icône ↷ « Ripristina » [désactivé] @ 184,1154
+bouton ▶ « il brano » @ 302,1154
+texte « 122 Tempo » @ 415,1154
+icône (trois points reliés) « Condividi » @ 536,1154
+onglet (ligne brisée et points) « Struttura » @ 56,1251
+onglet (touches de piano) « Suoni » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Altro » @ 559,1251
+texte « ●  REC » @ 380,1341
+texte « ✎  Annota » @ 480,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 172,1341

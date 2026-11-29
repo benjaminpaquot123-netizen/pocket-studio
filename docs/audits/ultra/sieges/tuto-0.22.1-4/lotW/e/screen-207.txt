@@ -1,0 +1,51 @@
+Écran 207 (616x1371)
+icône (dossier ouvert) ✓ « Il mio progetto 1 » @ 152,42
+bouton « Pro » @ 333,42
+bouton ● @ 408,42
+bouton ▶ « questa parte » @ 489,42
+icône (trois points reliés) @ 571,42
+bouton « 122  BPM » @ 83,123
+icône « Intro batt. 1/96 » ▾ @ 257,123
+bouton (flèches en boucle) « Loop » [état « disattivo »] @ 459,123
+bouton « ? » @ 571,123
+onglet « Linea del tempo » @ 156,204
+onglet « Parti » [sélectionné] @ 342,204
+bouton « Accordi del brano B · Intro La m  La m  La m  La m  La m  La m  La m  La m C · Build-up Do  Do  La m  La m D · Drop La m  La m  Re  Re  La m  La m  Re  Re E · Break Do  Do  La m  La m  Do  Do  La m  La m F · Drop 2 La m  La m  Re  Re  La m  La m  Re  Re G · Fine La m  La m  La m  La m  La m  La m  La m  La m Tocca per cambiare gli accordi di tutto il brano. » [coupé] @ 308,252
+icône ▶ @ 78,324
+texte « B · Intro 16 batt. » @ 236,324
+icône − [désactivé] @ 394,324
+icône + [désactivé] @ 466,324
+icône ⋮ @ 538,324
+icône ▶ @ 78,420
+texte « C · Build-up 8 batt. » @ 236,420
+icône − [désactivé] @ 394,420
+icône + [désactivé] @ 466,420
+icône ⋮ @ 538,420
+icône ▶ [coupé] @ 78,490
+texte « D · Drop 16 batt. » [coupé] @ 236,490
+icône − [désactivé, coupé] @ 394,496
+icône + [désactivé, coupé] @ 466,496
+icône ⋮ [coupé] @ 538,496
+texte « Ordina le tue parti Capitolo 12/17 · Fatto · Pro » @ 220,556
+icône (liste) « Capitoli » @ 471,557
+icône ⌄ @ 559,557
+image (coupe) @ 57,709
+texte « Bravo, capitolo finito! » @ 236,654
+texte « Ascolta il tuo brano così com'è ora, poi passa al capitolo successivo: “Le transizioni”. » @ 333,729
+bouton ▶ «  Ascolta il mio brano » @ 223,1055
+bouton → « Capitolo successivo  » @ 474,1055
+icône ← @ 57,1055
+icône ↶ « Annulla » @ 69,1154
+icône ↷ « Ripristina » [désactivé] @ 184,1154
+bouton ▶ « il brano » @ 302,1154
+texte « 122 Tempo » @ 415,1154
+icône (trois points reliés) « Condividi » @ 536,1154
+onglet (ligne brisée et points) « Struttura » [sélectionné] @ 56,1251
+onglet (touches de piano) « Suoni » @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Altro » @ 559,1251
+texte « ●  REC » @ 380,1341
+texte « ✎  Annota » @ 480,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 172,1341

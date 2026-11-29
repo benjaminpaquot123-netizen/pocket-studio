@@ -1,0 +1,1000 @@
+#0 SIEGE lang=hi device=phone360 font=130 mode=- theme=- fresh=reel gestes.max=300 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=12.9 simule_s=2.4 jvm_s=27.7 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE 3947eb42c9 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 270 796
+#1 DOIGT welcome_learn « मैं सीख रहा हूँ »
+#2 ROUTE mode_step | MODE simple | EMPREINTE 5f09b45c3e | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 270 663
+#2 DOIGT mode_card_simple « सिंपल »
+#3 ROUTE dialogue:tuto_chooser | MODE simple | EMPREINTE a795941f6c | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > glisse 270 900 270 300
+#3 DOIGT tuto_style_industrial_techno « Industrial techno »
+#4 ROUTE dialogue:tuto_chooser | MODE simple | EMPREINTE 24586f0046 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > glisse 270 300 270 1000
+#4 DOIGT tuto_style_industrial_techno « Industrial techno »
+#5 ROUTE dialogue:tuto_chooser | MODE simple | EMPREINTE a795941f6c | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 270 329
+#5 DOIGT tuto_style_techno « Techno »
+#6 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE f37f6dc9fb | project=p-5371b653 tuto=techno/Facile active=true step=ref done=0 chapters=- playing=false
+#6 SON Son : rien ne joue.
+#6 LAYOUT CUT « मेरा प्रोजेक्ट 1 » ellipsized (« … »)
+#6 > touche 270 780
+#6 DOIGT tuto_listen «  उदाहरण सुनो »
+#7 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 9bab40a3af | project=p-5371b653 tuto=techno/Facile active=true step=ref done=0 chapters=- playing=false
+#7 SON Son : l'exemple du tuto joue (encore 7 s).
+#7 > attends 8
+#8 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 1d869ee9e7 | project=p-5371b653 tuto=techno/Facile active=true step=ref done=1 chapters=- playing=false
+#8 SON Son : rien ne joue.
+#8 > touche 408 850
+#8 DOIGT tuto_next_big « अगला स्टेप  »
+#9 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 5c6f92fb69 | project=p-5371b653 tuto=techno/Facile active=true step=tempo done=1 chapters=- playing=false
+#9 SON Son : rien ne joue.
+#9 LAYOUT CUT « पार्ट: A » lines cut (taller than its box)
+#9 LAYOUT TARGET « पार्ट: A पार्ट बदलो » 73 x 3 dp (touch 73 x 48)
+#9 > touche 270 699
+#9 DOIGT tuto_do «   मैं करूँगा »
+#10 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE 66c8718f72 | project=p-5371b653 tuto=techno/Facile active=true step=tempo done=1 chapters=- playing=false
+#10 SON Son : rien ne joue.
+#10 LAYOUT OVERLAP « टेम्पो » over the touchable « शीट बंद करें » (44 x 35 dp)
+#10 LAYOUT OVERLAP « ? » over the touchable « शीट बंद करें » (9 x 19 dp)
+#10 LAYOUT OVERLAP « बंद करो » over the touchable « शीट बंद करें » (55 x 27 dp)
+#10 LAYOUT OVERLAP « 120 » over the touchable « शीट बंद करें » (86 x 53 dp)
+#10 LAYOUT OVERLAP «  BPM » over the touchable « शीट बंद करें » (50 x 31 dp)
+#10 LAYOUT OVERLAP « 40 और 300 के बीच » over the touchable « शीट बंद करें » (149 x 27 dp)
+#10 LAYOUT OVERLAP « 70 » over the touchable « शीट बंद करें » (25 x 24 dp)
+#10 LAYOUT OVERLAP « 90 » over the touchable « शीट बंद करें » (25 x 24 dp)
+#10 LAYOUT OVERLAP « 120 » over the touchable « शीट बंद करें » (38 x 24 dp)
+#10 LAYOUT OVERLAP « 140 » over the touchable « शीट बंद करें » (38 x 24 dp)
+#10 LAYOUT OVERLAP « 174 » over the touchable « शीट बंद करें » (38 x 24 dp)
+#10 LAYOUT OVERLAP « ½ » over the touchable « शीट बंद करें » (17 x 31 dp)
+#10 LAYOUT OVERLAP « ×2 » over the touchable « शीट बंद करें » (26 x 31 dp)
+#10 LAYOUT OVERLAP « 1 » over the touchable « शीट बंद करें » (16 x 30 dp)
+#10 LAYOUT OVERLAP « 2 » over the touchable « शीट बंद करें » (16 x 30 dp)
+#10 LAYOUT OVERLAP « 3 » over the touchable « शीट बंद करें » (16 x 30 dp)
+#10 LAYOUT OVERLAP « 4 » over the touchable « शीट बंद करें » (16 x 30 dp)
+#10 LAYOUT OVERLAP « 5 » over the touchable « शीट बंद करें » (16 x 30 dp)
+#10 LAYOUT OVERLAP « 6 » over the touchable « शीट बंद करें » (16 x 30 dp)
+#10 LAYOUT OVERLAP « 7 » over the touchable « शीट बंद करें » (16 x 30 dp)
+#10 LAYOUT OVERLAP « 8 » over the touchable « शीट बंद करें » (16 x 30 dp)
+#10 LAYOUT OVERLAP « 9 » over the touchable « शीट बंद करें » (16 x 30 dp)
+#10 LAYOUT OVERLAP « 0 » over the touchable « शीट बंद करें » (16 x 30 dp)
+#10 LAYOUT OVERLAP « OK » over the touchable « शीट बंद करें » (37 x 30 dp)
+#10 LAYOUT OVERLAP « बीट पर टैप करो » over the touchable « शीट बंद करें » (120 x 31 dp)
+#10 LAYOUT OVERLAP « हर बीट पर यहाँ टैप करो: टेम्पो साथ चलेगा। » over the touchable « शीट बंद करें » (255 x 24 dp)
+#10 > touche 103 771
+#10 DOIGT tempo_key_1 « 1 »
+#11 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE 37392c293f | project=p-5371b653 tuto=techno/Facile active=true step=tempo done=1 chapters=- playing=false
+#11 SON Son : rien ne joue.
+#11 LAYOUT OVERLAP « 1 » over the touchable « शीट बंद करें » (29 x 53 dp)
+#11 > touche 437 771
+#11 DOIGT tempo_key_3 « 3 »
+#12 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE f0686929ea | project=p-5371b653 tuto=techno/Facile active=true step=tempo done=1 chapters=- playing=false
+#12 SON Son : rien ne joue.
+#12 LAYOUT OVERLAP « 13 » over the touchable « शीट बंद करें » (57 x 53 dp)
+#12 > touche 270 771
+#12 DOIGT tempo_key_2 « 2 »
+#13 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE bca638cb83 | project=p-5371b653 tuto=techno/Facile active=true step=tempo done=1 chapters=- playing=false
+#13 SON Son : rien ne joue.
+#13 LAYOUT OVERLAP « 132 » over the touchable « शीट बंद करें » (86 x 53 dp)
+#13 > touche 437 1014
+#13 DOIGT tempo_key_ok « OK »
+#14 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE f7cdedf1d4 | project=p-5371b653 tuto=techno/Facile active=true step=tempo done=2 chapters=- playing=false
+#14 SON Son : rien ne joue.
+#14 > touche 270 853
+#14 DOIGT tuto_next_folded « हो गया »
+#15 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE ba66869af5 | project=p-5371b653 tuto=techno/Facile active=true step=key done=2 chapters=- playing=false
+#15 SON Son : rien ne joue.
+#15 LAYOUT TARGET « पार्ट: A पार्ट बदलो » 73 x 15 dp (touch 73 x 48)
+#15 > touche 270 699
+#15 DOIGT tuto_do « गाने की स्केल »
+#16 ROUTE dialogue:tuto_key_sheet | MODE simple | EMPREINTE 0b51bf21e5 | project=p-5371b653 tuto=techno/Facile active=true step=key done=2 chapters=- playing=false
+#16 SON Son : rien ne joue.
+#16 LAYOUT OVERLAP « गाने की स्केल » over the touchable « शीट बंद करें » (126 x 35 dp)
+#16 LAYOUT OVERLAP « गाने की key: कोई नहीं » over the touchable « शीट बंद करें » (155 x 27 dp)
+#16 LAYOUT OVERLAP « स्केल » over the touchable « शीट बंद करें » (38 x 27 dp)
+#16 LAYOUT OVERLAP « मेजर » over the touchable « शीट बंद करें » (35 x 31 dp)
+#16 LAYOUT OVERLAP « माइनर » over the touchable « शीट बंद करें » (46 x 31 dp)
+#16 LAYOUT OVERLAP « Dorian » over the touchable « शीट बंद करें » (62 x 31 dp)
+#16 LAYOUT OVERLAP « माइनर पेंटा » over the touchable « शीट बंद करें » (78 x 31 dp)
+#16 LAYOUT OVERLAP « मेजर पेंटा » over the touchable « शीट बंद करें » (67 x 31 dp)
+#16 LAYOUT OVERLAP « Blues » over the touchable « शीट बंद करें » (52 x 31 dp)
+#16 LAYOUT OVERLAP « Phrygian » over the touchable « शीट बंद करें » (83 x 31 dp)
+#16 LAYOUT OVERLAP « हार्मोनिक माइनर » over the touchable « शीट बंद करें » (117 x 31 dp)
+#16 LAYOUT OVERLAP « Key » over the touchable « शीट बंद करें » (34 x 27 dp)
+#16 LAYOUT OVERLAP « C » over the touchable « शीट बंद करें » (15 x 31 dp)
+#16 LAYOUT OVERLAP « C♯ » over the touchable « शीट बंद करें » (26 x 31 dp)
+#16 LAYOUT OVERLAP « D » over the touchable « शीट बंद करें » (15 x 31 dp)
+#16 LAYOUT OVERLAP « E♭ » over the touchable « शीट बंद करें » (19 x 31 dp)
+#16 LAYOUT OVERLAP « E » over the touchable « शीट बंद करें » (12 x 31 dp)
+#16 LAYOUT OVERLAP « F » over the touchable « शीट बंद करें » (12 x 31 dp)
+#16 LAYOUT OVERLAP « F♯ » over the touchable « शीट बंद करें » (23 x 31 dp)
+#16 LAYOUT OVERLAP « G » over the touchable « शीट बंद करें » (15 x 31 dp)
+#16 LAYOUT OVERLAP « A♭ » over the touchable « शीट बंद करें » (21 x 31 dp)
+#16 LAYOUT OVERLAP « A » over the touchable « शीट बंद करें » (14 x 31 dp)
+#16 LAYOUT OVERLAP « B♭ » over the touchable « शीट बंद करें » (20 x 31 dp)
+#16 LAYOUT OVERLAP « B » over the touchable « शीट बंद करें » (13 x 31 dp)
+#16 LAYOUT OVERLAP « हो गया! गाने का रंग चुन लिया गया। » over the touchable « शीट बंद करें » (267 x 31 dp)
+#16 LAYOUT OVERLAP « ट्यूटोरियल पर वापस जाओ » over the touchable « शीट बंद करें » (193 x 27 dp)
+#16 > touche 261 534
+#16 DOIGT tuto_scale_Phrygian « Phrygian »
+#17 ROUTE dialogue:tuto_key_sheet | MODE simple | EMPREINTE 404360e78f | project=p-5371b653 tuto=techno/Facile active=true step=key done=2 chapters=- playing=false
+#17 SON Son : rien ne joue.
+#17 LAYOUT OVERLAP « Phrygian » over the touchable « शीट बंद करें » (87 x 31 dp)
+#17 > touche 63 839
+#17 DOIGT tuto_root_5 « F »
+#18 ROUTE dialogue:tuto_key_sheet | MODE simple | EMPREINTE 7c39e23303 | project=p-5371b653 tuto=techno/Facile active=true step=key done=3 chapters=1 playing=false
+#18 SON Son : rien ne joue.
+#18 LAYOUT OVERLAP « गाने की key: F · Phrygian » over the touchable « शीट बंद करें » (203 x 27 dp)
+#18 > touche 270 1095
+#18 DOIGT tuto_key_continue « ट्यूटोरियल पर वापस जाओ »
+#19 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE afc8b827b6 | project=p-5371b653 tuto=techno/Facile active=true step=key done=3 chapters=1 playing=false
+#19 SON Son : rien ne joue.
+#19 > touche 409 853
+#19 DOIGT tuto_chapter_next_folded « अगला अध्याय »
+#20 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 765e7c7bcc | project=p-5371b653 tuto=techno/Facile active=true step=ready done=3 chapters=1 playing=false
+#20 SON Son : rien ne joue.
+#20 > touche 270 780
+#20 DOIGT tuto_mark «   समझ गया »
+#21 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE ccae6f80c6 | project=p-5371b653 tuto=techno/Facile active=true step=kick_hear done=4 chapters=1 playing=false
+#21 SON Son : rien ne joue.
+#21 > touche 270 780
+#21 DOIGT tuto_listen «  उदाहरण सुनो »
+#22 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE c01f6342e5 | project=p-5371b653 tuto=techno/Facile active=true step=kick_hear done=4 chapters=1 playing=false
+#22 SON Son : l'exemple du tuto joue (encore 3 s).
+#22 > attends 8
+#23 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE e4e79501bc | project=p-5371b653 tuto=techno/Facile active=true step=kick_hear done=5 chapters=1 playing=false
+#23 SON Son : rien ne joue.
+#23 > touche 408 850
+#23 DOIGT tuto_next_big « अगला स्टेप  »
+#24 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 3f6b1647d4 | project=p-5371b653 tuto=techno/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#24 SON Son : rien ne joue.
+#24 LAYOUT CONTRAST « स्टूडियो बड़ा ढोल · यहाँ 4 डॉटेड खाने बाकी हैं » 1.67:1 (needs 3.0:1, 14 sp)
+#24 LAYOUT CONTRAST « 1 » 3.02:1 (needs 4.5:1, 12 sp)
+#24 > touche 270 699
+#24 DOIGT tuto_do «   मैं करूँगा »
+#25 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 65d1aa47f5 | project=p-5371b653 tuto=techno/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#25 SON Son : rien ne joue.
+#25 LAYOUT CONTRAST « स्टूडियो बड़ा ढोल · यहाँ 4 डॉटेड खाने बाकी हैं » 1.46:1 (needs 3.0:1, 14 sp)
+#25 LAYOUT CONTRAST « 1 » 2.75:1 (needs 4.5:1, 12 sp)
+#25 LAYOUT CONTRAST « 2 » 4.16:1 (needs 4.5:1, 12 sp)
+#25 LAYOUT CONTRAST « 3 » 4.20:1 (needs 4.5:1, 12 sp)
+#25 LAYOUT CONTRAST « 4 » 4.18:1 (needs 4.5:1, 12 sp)
+#25 > touche 67 345
+#25 DOIGT step_0 « स्टेप 1 »
+#26 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE b14e8359d1 | project=p-5371b653 tuto=techno/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#26 SON Son : rien ne joue.
+#26 LAYOUT CONTRAST « स्टूडियो बड़ा ढोल · यहाँ 3 डॉटेड खाने बाकी हैं » 1.46:1 (needs 3.0:1, 14 sp)
+#26 LAYOUT CONTRAST « 2 » 2.75:1 (needs 4.5:1, 12 sp)
+#26 > touche 298 345
+#26 DOIGT step_4 « स्टेप 5 »
+#27 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 3994a29ea7 | project=p-5371b653 tuto=techno/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#27 SON Son : rien ne joue.
+#27 LAYOUT CONTRAST « स्टूडियो बड़ा ढोल · यहाँ 2 डॉटेड खाने बाकी हैं » 1.46:1 (needs 3.0:1, 14 sp)
+#27 LAYOUT CONTRAST « 3 » 3.58:1 (needs 4.5:1, 12 sp)
+#27 > touche 67 416
+#27 DOIGT step_8 « स्टेप 9 »
+#28 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 2eec5fd70a | project=p-5371b653 tuto=techno/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#28 SON Son : rien ne joue.
+#28 LAYOUT CONTRAST « स्टूडियो बड़ा ढोल · यहाँ 1 डॉटेड खाना बाकी है » 1.46:1 (needs 3.0:1, 14 sp)
+#28 LAYOUT CONTRAST « 4 » 3.58:1 (needs 4.5:1, 12 sp)
+#28 > touche 298 416
+#28 DOIGT step_12 « स्टेप 13 »
+#29 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 789d18eca7 | project=p-5371b653 tuto=techno/Facile active=true step=kick_do done=6 chapters=1 playing=false
+#29 SON Son : rien ne joue.
+#29 > touche 270 853
+#29 DOIGT tuto_next_folded « हो गया »
+#30 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE b7808d6e0e | project=p-5371b653 tuto=techno/Facile active=true step=rumble_do done=6 chapters=1 playing=false
+#30 SON Son : rien ne joue.
+#30 LAYOUT CONTRAST « गहरी गड़गड़ाहट · यहाँ 4 डॉटेड खाने बाकी हैं » 1.67:1 (needs 3.0:1, 14 sp)
+#30 LAYOUT CONTRAST « 1 » 2.57:1 (needs 4.5:1, 12 sp)
+#30 LAYOUT CONTRAST « 2 » 3.68:1 (needs 4.5:1, 12 sp)
+#30 > touche 270 699
+#30 DOIGT tuto_do «   मैं करूँगा »
+#31 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE aee5fa50d5 | project=p-5371b653 tuto=techno/Facile active=true step=rumble_do done=6 chapters=1 playing=false
+#31 SON Son : rien ne joue.
+#31 LAYOUT CUT « तुम्हारी बारी: “गहरी गड़गड़ाहट” पैड पर डॉटेड खाने दबाओ: वही जो किक के हैं, हर बीट पर एक। » ellipsized (« … »)
+#31 LAYOUT CONTRAST « गहरी गड़गड़ाहट · यहाँ 4 डॉटेड खाने बाकी हैं » 1.46:1 (needs 3.0:1, 14 sp)
+#31 LAYOUT CONTRAST « 1 » 2.42:1 (needs 4.5:1, 12 sp)
+#31 LAYOUT CONTRAST « 2 » 3.50:1 (needs 4.5:1, 12 sp)
+#31 LAYOUT CONTRAST « 3 » 3.52:1 (needs 4.5:1, 12 sp)
+#31 LAYOUT CONTRAST « 4 » 3.51:1 (needs 4.5:1, 12 sp)
+#31 > touche 124 345
+#31 DOIGT step_1 « स्टेप 2 »
+#32 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 66bd40da47 | project=p-5371b653 tuto=techno/Facile active=true step=rumble_do done=6 chapters=1 playing=false
+#32 SON Son : rien ne joue.
+#32 > touche 124 345
+#32 DOIGT step_1 « स्टेप 2 »
+#33 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE aee5fa50d5 | project=p-5371b653 tuto=techno/Facile active=true step=rumble_do done=6 chapters=1 playing=false
+#33 SON Son : rien ne joue.
+#33 LAYOUT CONTRAST « 1 » 3.04:1 (needs 4.5:1, 12 sp)
+#33 > touche 67 345
+#33 DOIGT step_0 « स्टेप 1 »
+#34 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE b898d3184f | project=p-5371b653 tuto=techno/Facile active=true step=rumble_do done=6 chapters=1 playing=false
+#34 SON Son : rien ne joue.
+#34 LAYOUT CONTRAST « गहरी गड़गड़ाहट · यहाँ 3 डॉटेड खाने बाकी हैं » 1.46:1 (needs 3.0:1, 14 sp)
+#34 LAYOUT CONTRAST « 2 » 3.04:1 (needs 4.5:1, 12 sp)
+#34 > touche 298 345
+#34 DOIGT step_4 « स्टेप 5 »
+#35 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 728b3debb2 | project=p-5371b653 tuto=techno/Facile active=true step=rumble_do done=6 chapters=1 playing=false
+#35 SON Son : rien ne joue.
+#35 LAYOUT CONTRAST « गहरी गड़गड़ाहट · यहाँ 2 डॉटेड खाने बाकी हैं » 1.46:1 (needs 3.0:1, 14 sp)
+#35 LAYOUT CONTRAST « 3 » 3.04:1 (needs 4.5:1, 12 sp)
+#35 > touche 67 416
+#35 DOIGT step_8 « स्टेप 9 »
+#36 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 7ac09cea90 | project=p-5371b653 tuto=techno/Facile active=true step=rumble_do done=6 chapters=1 playing=false
+#36 SON Son : rien ne joue.
+#36 LAYOUT CONTRAST « गहरी गड़गड़ाहट · यहाँ 1 डॉटेड खाना बाकी है » 1.46:1 (needs 3.0:1, 14 sp)
+#36 LAYOUT CONTRAST « 4 » 3.04:1 (needs 4.5:1, 12 sp)
+#36 > touche 298 416
+#36 DOIGT step_12 « स्टेप 13 »
+#37 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE b3e18ccad6 | project=p-5371b653 tuto=techno/Facile active=true step=rumble_do done=7 chapters=1,2 playing=false
+#37 SON Son : rien ne joue.
+#37 > touche 409 853
+#37 DOIGT tuto_chapter_next_folded « अगला अध्याय »
+#38 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE c3eb1f6de1 | project=p-5371b653 tuto=techno/Facile active=true step=clap_do done=7 chapters=1,2 playing=false
+#38 SON Son : rien ne joue.
+#38 > touche 448 864
+#38 DOIGT tuto_next « अगला  »
+#39 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 44c5006bc1 | project=p-5371b653 tuto=techno/Facile active=true step=clap_do done=7 chapters=1,2 playing=false
+#39 SON Son : rien ne joue.
+#39 > touche 270 699
+#39 DOIGT tuto_do «   मैं करूँगा »
+#40 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 3a87621e59 | project=p-5371b653 tuto=techno/Facile active=true step=clap_do done=7 chapters=1,2 playing=false
+#40 SON Son : rien ne joue.
+#40 LAYOUT CUT « तुम्हारी बारी: “ताली” पैड पर डॉटेड खाने दबाओ: बीट 2 और 4, और आख़िरी खाना। » ellipsized (« … »)
+#40 LAYOUT CONTRAST « 2 » 2.42:1 (needs 4.5:1, 12 sp)
+#40 > touche 298 323
+#40 DOIGT step_4 « स्टेप 5 »
+#41 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE ca93ac5d27 | project=p-5371b653 tuto=techno/Facile active=true step=clap_do done=7 chapters=1,2 playing=false
+#41 SON Son : rien ne joue.
+#41 LAYOUT CONTRAST « 4 » 2.43:1 (needs 4.5:1, 12 sp)
+#41 > touche 298 394
+#41 DOIGT step_12 « स्टेप 13 »
+#42 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 42c177be0f | project=p-5371b653 tuto=techno/Facile active=true step=clap_do done=7 chapters=1,2 playing=false
+#42 SON Son : rien ne joue.
+#42 > touche 472 394
+#42 DOIGT step_15 « स्टेप 16 »
+#43 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 0d8daa00bb | project=p-5371b653 tuto=techno/Facile active=true step=clap_do done=8 chapters=1,2 playing=false
+#43 SON Son : rien ne joue.
+#43 > touche 270 853
+#43 DOIGT tuto_next_folded « हो गया »
+#44 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE e9c9684ac2 | project=p-5371b653 tuto=techno/Facile active=true step=clap_2 done=8 chapters=1,2 playing=false
+#44 SON Son : rien ne joue.
+#44 > touche 270 699
+#44 DOIGT tuto_do «   मैं करूँगा »
+#45 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 3fb68237e6 | project=p-5371b653 tuto=techno/Facile active=true step=clap_2 done=8 chapters=1,2 playing=false
+#45 SON Son : rien ne joue.
+#45 > appui-long 472 394
+#45 DOIGT step_15 « स्टेप 16 »
+#46 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE c7bf60533f | project=p-5371b653 tuto=techno/Facile active=true step=clap_2 done=8 chapters=1,2 playing=false
+#46 SON Son : rien ne joue.
+#46 > touche 351 257
+#46 DOIGT roll_force_2 « सॉफ़्ट »
+#47 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE af78e43ead | project=p-5371b653 tuto=techno/Facile active=true step=clap_2 done=9 chapters=1,2,3 playing=false
+#47 SON Son : rien ne joue.
+#47 > touche 409 853
+#47 DOIGT tuto_chapter_next_folded « अगला अध्याय »
+#48 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 83c83e10db | project=p-5371b653 tuto=techno/Facile active=true step=open_hat_do done=9 chapters=1,2,3 playing=false
+#48 SON Son : rien ne joue.
+#48 LAYOUT CONTRAST « ओपन हाई-हैट · यहाँ 4 डॉटेड खाने बाकी हैं » 1.43:1 (needs 3.0:1, 14 sp)
+#48 > touche 270 699
+#48 DOIGT tuto_do «   मैं करूँगा »
+#49 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE a8d287e6ef | project=p-5371b653 tuto=techno/Facile active=true step=open_hat_do done=9 chapters=1,2,3 playing=false
+#49 SON Son : rien ne joue.
+#49 LAYOUT CUT « तुम्हारी बारी: “ओपन हाई-हैट” पैड पर डॉटेड खाने दबाओ: किक के बीच, ऑफ़बीट पर। » ellipsized (« … »)
+#49 LAYOUT CONTRAST « ओपन हाई-हैट · यहाँ 4 डॉटेड खाने बाकी हैं » 1.26:1 (needs 3.0:1, 14 sp)
+#49 > touche 182 345
+#49 DOIGT step_2 « स्टेप 3 »
+#50 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE a363245947 | project=p-5371b653 tuto=techno/Facile active=true step=open_hat_do done=9 chapters=1,2,3 playing=false
+#50 SON Son : rien ne joue.
+#50 LAYOUT CONTRAST « ओपन हाई-हैट · यहाँ 3 डॉटेड खाने बाकी हैं » 1.26:1 (needs 3.0:1, 14 sp)
+#50 > touche 414 345
+#50 DOIGT step_6 « स्टेप 7 »
+#51 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 93616da033 | project=p-5371b653 tuto=techno/Facile active=true step=open_hat_do done=9 chapters=1,2,3 playing=false
+#51 SON Son : rien ne joue.
+#51 LAYOUT CONTRAST « ओपन हाई-हैट · यहाँ 2 डॉटेड खाने बाकी हैं » 1.26:1 (needs 3.0:1, 14 sp)
+#51 > touche 182 416
+#51 DOIGT step_10 « स्टेप 11 »
+#52 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 30abd9d3f2 | project=p-5371b653 tuto=techno/Facile active=true step=open_hat_do done=9 chapters=1,2,3 playing=false
+#52 SON Son : rien ne joue.
+#52 LAYOUT CONTRAST « ओपन हाई-हैट · यहाँ 1 डॉटेड खाना बाकी है » 1.26:1 (needs 3.0:1, 14 sp)
+#52 > touche 414 416
+#52 DOIGT step_14 « स्टेप 15 »
+#53 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE c5cf0025aa | project=p-5371b653 tuto=techno/Facile active=true step=open_hat_do done=10 chapters=1,2,3 playing=false
+#53 SON Son : rien ne joue.
+#53 > touche 270 853
+#53 DOIGT tuto_next_folded « हो गया »
+#54 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 6405902a45 | project=p-5371b653 tuto=techno/Facile active=true step=perc_do done=10 chapters=1,2,3 playing=false
+#54 SON Son : rien ne joue.
+#54 LAYOUT CONTRAST « ढोल का किनारा · यहाँ 4 डॉटेड खाने बाकी हैं » 1.67:1 (needs 3.0:1, 14 sp)
+#54 > touche 397 783
+#54 DOIGT tuto_show «  मुझे दिखाओ »
+#55 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 15abee1a73 | project=p-5371b653 tuto=techno/Facile active=true step=perc_do done=10 chapters=1,2,3 playing=false
+#55 SON Son : rien ne joue.
+#55 LAYOUT CONTRAST « ढोल का किनारा · यहाँ 4 डॉटेड खाने बाकी हैं » 1.46:1 (needs 3.0:1, 14 sp)
+#55 LAYOUT CONTRAST « रोको » 3.91:1 (needs 4.5:1, 14 sp)
+#55 > attends 6
+#56 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 8a03555c67 | project=p-5371b653 tuto=techno/Facile active=true step=perc_do done=10 chapters=1,2,3 playing=false
+#56 SON Son : le pad « ढोल का किनारा » sonne (4 coups).
+#56 LAYOUT CUT « लो। जैसा था वैसा वापस कर रहा हूँ… » ellipsized (« … »)
+#56 > attends 4
+#57 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 728d858fc6 | project=p-5371b653 tuto=techno/Facile active=true step=perc_do done=10 chapters=1,2,3 playing=false
+#57 SON Son : rien ne joue.
+#57 LAYOUT CUT « तुम्हारी बारी: “ढोल का किनारा” पैड पर डॉटेड खाने दबाओ: बीट्स के बगल में, खिसका हुआ। » ellipsized (« … »)
+#57 > touche 240 345
+#57 DOIGT step_3 « स्टेप 4 »
+#58 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 902f25ad62 | project=p-5371b653 tuto=techno/Facile active=true step=perc_do done=10 chapters=1,2,3 playing=false
+#58 SON Son : rien ne joue.
+#58 LAYOUT CONTRAST « ढोल का किनारा · यहाँ 3 डॉटेड खाने बाकी हैं » 1.46:1 (needs 3.0:1, 14 sp)
+#58 > touche 414 345
+#58 DOIGT step_6 « स्टेप 7 »
+#59 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE e3dc5812a0 | project=p-5371b653 tuto=techno/Facile active=true step=perc_do done=10 chapters=1,2,3 playing=false
+#59 SON Son : rien ne joue.
+#59 LAYOUT CONTRAST « ढोल का किनारा · यहाँ 2 डॉटेड खाने बाकी हैं » 1.46:1 (needs 3.0:1, 14 sp)
+#59 > touche 182 416
+#59 DOIGT step_10 « स्टेप 11 »
+#60 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE f28075144d | project=p-5371b653 tuto=techno/Facile active=true step=perc_do done=10 chapters=1,2,3 playing=false
+#60 SON Son : rien ne joue.
+#60 LAYOUT CONTRAST « ढोल का किनारा · यहाँ 1 डॉटेड खाना बाकी है » 1.46:1 (needs 3.0:1, 14 sp)
+#60 > touche 356 416
+#60 DOIGT step_13 « स्टेप 14 »
+#61 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE e7cf751a36 | project=p-5371b653 tuto=techno/Facile active=true step=perc_do done=11 chapters=1,2,3 playing=false
+#61 SON Son : rien ne joue.
+#61 > touche 270 853
+#61 DOIGT tuto_next_folded « हो गया »
+#62 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE c447d5dd69 | project=p-5371b653 tuto=techno/Facile active=true step=drums_hear done=11 chapters=1,2,3 playing=false
+#62 SON Son : rien ne joue.
+#62 > touche 270 699
+#62 DOIGT tuto_play_mine «   अपना नतीजा सुनो »
+#63 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE aa80f5a3bb | project=p-5371b653 tuto=techno/Facile active=true step=drums_hear done=11 chapters=1,2,3 playing=true
+#63 SON Son : la musique du projet joue en boucle.
+#63 > attends 5
+#64 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 97738c82aa | project=p-5371b653 tuto=techno/Facile active=true step=drums_hear done=11 chapters=1,2,3 playing=true
+#64 SON Son : la musique du projet joue en boucle.
+#64 > touche 270 699
+#64 DOIGT tuto_play_mine «   रोको »
+#65 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE c447d5dd69 | project=p-5371b653 tuto=techno/Facile active=true step=drums_hear done=11 chapters=1,2,3 playing=false
+#65 SON Son : rien ne joue.
+#65 > touche 270 783
+#65 DOIGT tuto_listen «  उदाहरण सुनो »
+#66 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE cf644a13e7 | project=p-5371b653 tuto=techno/Facile active=true step=drums_hear done=11 chapters=1,2,3 playing=false
+#66 SON Son : l'exemple du tuto joue (encore 3 s).
+#66 > attends 4
+#67 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 051e8d47ef | project=p-5371b653 tuto=techno/Facile active=true step=drums_hear done=12 chapters=1,2,3,4 playing=false
+#67 SON Son : rien ne joue.
+#67 > touche 407 864
+#67 DOIGT tuto_next_big « अगला अध्याय  »
+#68 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 4f1b0756f2 | project=p-5371b653 tuto=techno/Facile active=true step=bass_hear done=12 chapters=1,2,3,4 playing=false
+#68 SON Son : rien ne joue.
+#68 > touche 270 780
+#68 DOIGT tuto_listen «  उदाहरण सुनो »
+#69 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE f083e5c801 | project=p-5371b653 tuto=techno/Facile active=true step=bass_hear done=12 chapters=1,2,3,4 playing=false
+#69 SON Son : l'exemple du tuto joue (encore 3 s).
+#69 > attends 8
+#70 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 2ad928c0c6 | project=p-5371b653 tuto=techno/Facile active=true step=bass_hear done=13 chapters=1,2,3,4 playing=false
+#70 SON Son : rien ne joue.
+#70 > touche 408 850
+#70 DOIGT tuto_next_big « अगला स्टेप  »
+#71 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE d9e63fb420 | project=p-5371b653 tuto=techno/Facile active=true step=bass_do done=13 chapters=1,2,3,4 playing=false
+#71 SON Son : rien ne joue.
+#71 > touche 270 699
+#71 DOIGT tuto_need «   बेस ट्रैक बनाओ »
+#72 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 7c71721f5c | project=p-5371b653 tuto=techno/Facile active=true step=bass_do done=13 chapters=1,2,3,4 playing=false
+#72 SON Son : rien ne joue.
+#72 LAYOUT TARGET « G2 बजाओ » 36 x 20 dp (touch 48 x 48)
+#72 LAYOUT TARGET « G♭2 बजाओ » 36 x 20 dp (touch 48 x 48)
+#72 LAYOUT TARGET « F2 बजाओ » 36 x 20 dp (touch 48 x 48)
+#72 LAYOUT TARGET « E2 बजाओ » 36 x 20 dp (touch 48 x 48)
+#72 LAYOUT TARGET « E♭2 बजाओ » 36 x 20 dp (touch 48 x 48)
+#72 > touche 135 589
+#72 DOIGT rien
+#73 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 4a54052ed9 | project=p-5371b653 tuto=techno/Facile active=true step=bass_do done=13 chapters=1,2,3,4 playing=false
+#73 SON Son : 1 note du synthé.
+#73 > touche 172 589
+#73 DOIGT rien
+#74 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 15f1a48b38 | project=p-5371b653 tuto=techno/Facile active=true step=bass_do done=13 chapters=1,2,3,4 playing=false
+#74 SON Son : 1 note du synthé.
+#74 > touche 233 589
+#74 DOIGT rien
+#75 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 164b6270e4 | project=p-5371b653 tuto=techno/Facile active=true step=bass_do done=13 chapters=1,2,3,4 playing=false
+#75 SON Son : 1 note du synthé.
+#75 > touche 272 589
+#75 DOIGT rien
+#76 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 2dafd5ff79 | project=p-5371b653 tuto=techno/Facile active=true step=bass_do done=13 chapters=1,2,3,4 playing=false
+#76 SON Son : 1 note du synthé.
+#76 > touche 335 589
+#76 DOIGT rien
+#77 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE a9d6eb9cac | project=p-5371b653 tuto=techno/Facile active=true step=bass_do done=13 chapters=1,2,3,4 playing=false
+#77 SON Son : 1 note du synthé.
+#77 > touche 372 589
+#77 DOIGT rien
+#78 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 526d59bd1a | project=p-5371b653 tuto=techno/Facile active=true step=bass_do done=13 chapters=1,2,3,4 playing=false
+#78 SON Son : 1 note du synthé.
+#78 > touche 435 589
+#78 DOIGT rien
+#79 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE c73acac491 | project=p-5371b653 tuto=techno/Facile active=true step=bass_do done=13 chapters=1,2,3,4 playing=false
+#79 SON Son : 1 note du synthé.
+#79 > touche 472 589
+#79 DOIGT rien
+#80 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 13b899f5b0 | project=p-5371b653 tuto=techno/Facile active=true step=bass_do done=14 chapters=1,2,3,4 playing=false
+#80 SON Son : 1 note du synthé.
+#80 > touche 270 853
+#80 DOIGT tuto_next_folded « हो गया »
+#81 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 73475c0ed4 | project=p-5371b653 tuto=techno/Facile active=true step=bass_end done=14 chapters=1,2,3,4 playing=false
+#81 SON Son : rien ne joue.
+#81 > touche 270 699
+#81 DOIGT tuto_need «   अगले बार पर कॉपी करो »
+#82 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 711fc4ceff | project=p-5371b653 tuto=techno/Facile active=true step=bass_end done=15 chapters=1,2,3,4 playing=false
+#82 SON Son : rien ne joue.
+#82 > touche 425 864
+#82 DOIGT tuto_next_big « अगला स्टेप  »
+#83 ROUTE tuto_panel/tab_simple_Clavier | MODE simple | EMPREINTE 47eea3b5e6 | project=p-5371b653 tuto=techno/Facile active=true step=bass_end_2 done=15 chapters=1,2,3,4 playing=false
+#83 SON Son : rien ne joue.
+#83 LAYOUT CUT « Plaits » lines cut (taller than its box)
+#83 LAYOUT CUT «  ट्रैक » drawn past its parent's edge (down, 25 dp shown of 27)
+#83 > touche 270 699
+#83 DOIGT tuto_do «   मैं करूँगा »
+#84 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 87bbaf8cf6 | project=p-5371b653 tuto=techno/Facile active=true step=bass_end_2 done=15 chapters=1,2,3,4 playing=false
+#84 SON Son : rien ne joue.
+#84 LAYOUT CUT « तुम्हारी बारी: बार 4 के नोट्स दबाओ (आख़िर एक दर्जा ऊपर जाता है, फिर ऊपर कूदता है), फिर से “कॉपी”। » ellipsized (« … »)
+#84 LAYOUT TARGET « F3 बजाओ » 36 x 9 dp (touch 48 x 48)
+#84 LAYOUT TARGET « E3 बजाओ » 36 x 9 dp (touch 48 x 48)
+#84 LAYOUT TARGET « E♭3 बजाओ » 36 x 9 dp (touch 48 x 48)
+#84 LAYOUT TARGET « D3 बजाओ » 36 x 9 dp (touch 48 x 48)
+#84 LAYOUT TARGET « D♭3 बजाओ » 36 x 9 dp (touch 48 x 48)
+#84 LAYOUT TARGET « C3 बजाओ » 36 x 9 dp (touch 48 x 48)
+#84 LAYOUT TARGET « B2 बजाओ » 36 x 9 dp (touch 48 x 48)
+#84 LAYOUT TARGET « B♭2 बजाओ » 36 x 9 dp (touch 48 x 48)
+#84 LAYOUT TARGET « A2 बजाओ » 36 x 9 dp (touch 48 x 48)
+#84 LAYOUT TARGET « A♭2 बजाओ » 36 x 9 dp (touch 48 x 48)
+#84 LAYOUT TARGET « G2 बजाओ » 36 x 9 dp (touch 48 x 48)
+#84 LAYOUT TARGET « G♭2 बजाओ » 36 x 9 dp (touch 48 x 48)
+#84 LAYOUT TARGET « F2 बजाओ » 36 x 9 dp (touch 48 x 48)
+#84 > touche 435 657
+#84 DOIGT rien
+#85 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 24c7536864 | project=p-5371b653 tuto=techno/Facile active=true step=bass_end_2 done=15 chapters=1,2,3,4 playing=false
+#85 SON Son : 1 note du synthé.
+#85 > touche 470 504
+#85 DOIGT rien
+#86 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 2c6a74e526 | project=p-5371b653 tuto=techno/Facile active=true step=bass_end_2 done=15 chapters=1,2,3,4 playing=false
+#86 SON Son : 1 note du synthé.
+#86 > touche 270 853
+#86 DOIGT tuto_need_folded « अगले बार पर कॉपी करो »
+#87 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 89497debde | project=p-5371b653 tuto=techno/Facile active=true step=bass_end_2 done=16 chapters=1,2,3,4,5 playing=false
+#87 SON Son : rien ne joue.
+#87 > touche 409 853
+#87 DOIGT tuto_chapter_next_folded « अगला अध्याय »
+#88 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE aa9d84f3b0 | project=p-5371b653 tuto=techno/Facile active=true step=pad_do done=16 chapters=1,2,3,4,5 playing=false
+#88 SON Son : rien ne joue.
+#88 > touche 270 699
+#88 DOIGT tuto_need «   कॉर्ड्स ट्रैक बनाओ »
+#89 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE a3ac4df097 | project=p-5371b653 tuto=techno/Facile active=true step=pad_do done=16 chapters=1,2,3,4,5 playing=false
+#89 SON Son : rien ne joue.
+#89 LAYOUT CUT « तुम्हारी बारी: बार 1 के 2 कॉर्ड्स के लिए नीचे वाला डॉटेड नोट दबाओ: पूरा कॉर्ड लग जाता है। ये दो स्टैब हैं (छोटे, सूखे कॉर्ड्स)। » ellipsized (« … »)
+#89 LAYOUT TARGET « D4 बजाओ » 36 x 9 dp (touch 48 x 48)
+#89 LAYOUT TARGET « D♭4 बजाओ » 36 x 9 dp (touch 48 x 48)
+#89 LAYOUT TARGET « C4 बजाओ » 36 x 9 dp (touch 48 x 48)
+#89 LAYOUT TARGET « B3 बजाओ » 36 x 9 dp (touch 48 x 48)
+#89 LAYOUT TARGET « B♭3 बजाओ » 36 x 9 dp (touch 48 x 48)
+#89 LAYOUT TARGET « A3 बजाओ » 36 x 9 dp (touch 48 x 48)
+#89 LAYOUT TARGET « A♭3 बजाओ » 36 x 9 dp (touch 48 x 48)
+#89 LAYOUT TARGET « G3 बजाओ » 36 x 9 dp (touch 48 x 48)
+#89 LAYOUT TARGET « G♭3 बजाओ » 36 x 9 dp (touch 48 x 48)
+#89 > touche 184 630
+#89 DOIGT rien
+#90 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 6d886f731c | project=p-5371b653 tuto=techno/Facile active=true step=pad_do done=16 chapters=1,2,3,4,5 playing=false
+#90 SON Son : rien ne joue.
+#90 > touche 358 630
+#90 DOIGT rien
+#91 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE b3b8a5c74b | project=p-5371b653 tuto=techno/Facile active=true step=pad_do done=17 chapters=1,2,3,4,5 playing=false
+#91 SON Son : rien ne joue.
+#91 > touche 270 853
+#91 DOIGT tuto_next_folded « हो गया »
+#92 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 1cfad9be11 | project=p-5371b653 tuto=techno/Facile active=true step=pad_end done=17 chapters=1,2,3,4,5 playing=false
+#92 SON Son : rien ne joue.
+#92 > touche 270 699
+#92 DOIGT tuto_need «   अगले बार पर कॉपी करो »
+#93 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 9971a99ef5 | project=p-5371b653 tuto=techno/Facile active=true step=pad_end done=18 chapters=1,2,3,4,5 playing=false
+#93 SON Son : rien ne joue.
+#93 > touche 425 864
+#93 DOIGT tuto_next_big « अगला स्टेप  »
+#94 ROUTE tuto_panel/tab_simple_Clavier | MODE simple | EMPREINTE e7fab5ff35 | project=p-5371b653 tuto=techno/Facile active=true step=pad_end_2 done=18 chapters=1,2,3,4,5 playing=false
+#94 SON Son : rien ne joue.
+#94 LAYOUT CUT « बेस » lines cut (taller than its box)
+#94 LAYOUT CUT « कॉर्ड्स » lines cut (taller than its box)
+#94 LAYOUT CUT « साउंड » lines cut (taller than its box)
+#94 LAYOUT TARGET « बेस Plaits » 77 x 15 dp (touch 77 x 48)
+#94 LAYOUT TARGET « कॉर्ड्स के ऑप्शन कॉर्ड्स छोटा साउंड » 123 x 15 dp (touch 123 x 48)
+#94 LAYOUT TARGET « कॉर्ड्स का साउंड बदलो साउंड » 83 x 15 dp (touch 83 x 48)
+#94 > touche 270 699
+#94 DOIGT tuto_do «   मैं करूँगा »
+#95 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 437a153b7f | project=p-5371b653 tuto=techno/Facile active=true step=pad_end_2 done=18 chapters=1,2,3,4,5 playing=false
+#95 SON Son : rien ne joue.
+#95 LAYOUT CUT « तुम्हारी बारी: बार 4 में हर कॉर्ड का नीचे वाला डॉटेड नोट दबाओ (एक दर्जा ऊपर), फिर से “कॉपी”। » ellipsized (« … »)
+#95 > touche 184 617
+#95 DOIGT rien
+#96 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE c52df5bada | project=p-5371b653 tuto=techno/Facile active=true step=pad_end_2 done=18 chapters=1,2,3,4,5 playing=false
+#96 SON Son : rien ne joue.
+#96 > touche 358 617
+#96 DOIGT rien
+#97 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE f363ccb243 | project=p-5371b653 tuto=techno/Facile active=true step=pad_end_2 done=18 chapters=1,2,3,4,5 playing=false
+#97 SON Son : rien ne joue.
+#97 > touche 270 853
+#97 DOIGT tuto_need_folded « अगले बार पर कॉपी करो »
+#98 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 0a1067853b | project=p-5371b653 tuto=techno/Facile active=true step=pad_end_2 done=19 chapters=1,2,3,4,5,6 playing=false
+#98 SON Son : rien ne joue.
+#98 > touche 409 853
+#98 DOIGT tuto_chapter_next_folded « अगला अध्याय »
+#99 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE f055e4e42b | project=p-5371b653 tuto=techno/Facile active=true step=lead_hear done=19 chapters=1,2,3,4,5,6 playing=false
+#99 SON Son : rien ne joue.
+#99 > touche 270 780
+#99 DOIGT tuto_listen «  उदाहरण सुनो »
+#100 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 5ba6b00703 | project=p-5371b653 tuto=techno/Facile active=true step=lead_hear done=19 chapters=1,2,3,4,5,6 playing=false
+#100 SON Son : l'exemple du tuto joue (encore 3 s).
+#100 > attends 4
+#101 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 8898507be9 | project=p-5371b653 tuto=techno/Facile active=true step=lead_hear done=20 chapters=1,2,3,4,5,6 playing=false
+#101 SON Son : rien ne joue.
+#101 > touche 448 864
+#101 DOIGT tuto_next_big « अगला स्टेप  »
+#102 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 0072dc0ed7 | project=p-5371b653 tuto=techno/Facile active=true step=lead_do done=20 chapters=1,2,3,4,5,6 playing=false
+#102 SON Son : rien ne joue.
+#102 > touche 270 699
+#102 DOIGT tuto_need «   मेलोडी ट्रैक बनाओ »
+#103 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE a4efa4a087 | project=p-5371b653 tuto=techno/Facile active=true step=lead_do done=20 chapters=1,2,3,4,5,6 playing=false
+#103 SON Son : rien ne joue.
+#103 LAYOUT CUT « तुम्हारी बारी: बार 1 के 3 डॉटेड नोट्स दबाओ। रिफ़ में बार 1 में 3 और बार 2 में 4 नोट्स हैं। » ellipsized (« … »)
+#103 LAYOUT TARGET « F4 बजाओ » 36 x 9 dp (touch 48 x 48)
+#103 LAYOUT TARGET « E4 बजाओ » 36 x 9 dp (touch 48 x 48)
+#103 LAYOUT TARGET « E♭4 बजाओ » 36 x 9 dp (touch 48 x 48)
+#103 > touche 121 664
+#103 DOIGT rien
+#104 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 7dc2b61dd3 | project=p-5371b653 tuto=techno/Facile active=true step=lead_do done=20 chapters=1,2,3,4,5,6 playing=false
+#104 SON Son : 1 note du synthé.
+#104 > touche 222 499
+#104 DOIGT rien
+#105 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 6e9b6e81a9 | project=p-5371b653 tuto=techno/Facile active=true step=lead_do done=20 chapters=1,2,3,4,5,6 playing=false
+#105 SON Son : 1 note du synthé.
+#105 > touche 322 664
+#105 DOIGT rien
+#106 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE cc40db4214 | project=p-5371b653 tuto=techno/Facile active=true step=lead_do done=21 chapters=1,2,3,4,5,6 playing=false
+#106 SON Son : 1 note du synthé.
+#106 > touche 270 853
+#106 DOIGT tuto_next_folded « हो गया »
+#107 ROUTE tuto_panel/tab_simple_Clavier | MODE simple | EMPREINTE 68f3875443 | project=p-5371b653 tuto=techno/Facile active=true step=lead_2 done=21 chapters=1,2,3,4,5,6 playing=false
+#107 SON Son : rien ne joue.
+#107 > touche 270 699
+#107 DOIGT tuto_do «   मैं करूँगा »
+#108 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 1c902abad2 | project=p-5371b653 tuto=techno/Facile active=true step=lead_2 done=21 chapters=1,2,3,4,5,6 playing=false
+#108 SON Son : rien ne joue.
+#108 > touche 121 664
+#108 DOIGT rien
+#109 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE c5a46c2639 | project=p-5371b653 tuto=techno/Facile active=true step=lead_2 done=21 chapters=1,2,3,4,5,6 playing=false
+#109 SON Son : 1 note du synthé.
+#109 > touche 222 499
+#109 DOIGT rien
+#110 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 70ab3c93fd | project=p-5371b653 tuto=techno/Facile active=true step=lead_2 done=21 chapters=1,2,3,4,5,6 playing=false
+#110 SON Son : 1 note du synthé.
+#110 > touche 322 664
+#110 DOIGT rien
+#111 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 048b63aa1a | project=p-5371b653 tuto=techno/Facile active=true step=lead_2 done=21 chapters=1,2,3,4,5,6 playing=false
+#111 SON Son : 1 note du synthé.
+#111 > touche 422 622
+#111 DOIGT rien
+#112 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 8d4793d32e | project=p-5371b653 tuto=techno/Facile active=true step=lead_2 done=21 chapters=1,2,3,4,5,6 playing=false
+#112 SON Son : 1 note du synthé.
+#112 > touche 270 853
+#112 DOIGT tuto_need_folded « अगले बार पर कॉपी करो »
+#113 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE b6d848bd36 | project=p-5371b653 tuto=techno/Facile active=true step=lead_2 done=22 chapters=1,2,3,4,5,6,7 playing=false
+#113 SON Son : rien ne joue.
+#113 > touche 409 853
+#113 DOIGT tuto_chapter_next_folded « अगला अध्याय »
+#114 ROUTE tuto_panel/tab_simple_Clavier | MODE simple | EMPREINTE 13ddc73bc6 | project=p-5371b653 tuto=techno/Facile active=true step=groove_hear done=22 chapters=1,2,3,4,5,6,7 playing=false
+#114 SON Son : rien ne joue.
+#114 LAYOUT CUT « मेलोडी » lines cut (taller than its box)
+#114 LAYOUT CONTRAST « बेस » 3.10:1 (needs 4.5:1, 14 sp)
+#114 LAYOUT CONTRAST « कॉर्ड्स » 3.10:1 (needs 4.5:1, 14 sp)
+#114 LAYOUT TARGET « बेस Plaits » 77 x 3 dp (touch 77 x 48)
+#114 LAYOUT TARGET « कॉर्ड्स छोटा साउंड » 99 x 3 dp (touch 99 x 48)
+#114 LAYOUT TARGET « मेलोडी के ऑप्शन मेलोडी फ़िल्टर्ड » 104 x 3 dp (touch 104 x 48)
+#114 > touche 270 699
+#114 DOIGT tuto_play_mine «   अपना नतीजा सुनो »
+#115 ROUTE tuto_panel/tab_simple_Clavier | MODE simple | EMPREINTE 69c4ddf7fa | project=p-5371b653 tuto=techno/Facile active=true step=groove_hear done=22 chapters=1,2,3,4,5,6,7 playing=true
+#115 SON Son : la musique du projet joue en boucle.
+#115 > attends 5
+#116 ROUTE tuto_panel/tab_simple_Clavier | MODE simple | EMPREINTE 1c27738c4d | project=p-5371b653 tuto=techno/Facile active=true step=groove_hear done=22 chapters=1,2,3,4,5,6,7 playing=true
+#116 SON Son : la musique du projet joue en boucle.
+#116 > touche 270 699
+#116 DOIGT tuto_play_mine «   रोको »
+#117 ROUTE tuto_panel/tab_simple_Clavier | MODE simple | EMPREINTE 13ddc73bc6 | project=p-5371b653 tuto=techno/Facile active=true step=groove_hear done=22 chapters=1,2,3,4,5,6,7 playing=false
+#117 SON Son : rien ne joue.
+#117 > touche 270 783
+#117 DOIGT tuto_listen «  उदाहरण सुनो »
+#118 ROUTE tuto_panel/tab_simple_Clavier | MODE simple | EMPREINTE 1dc61af22a | project=p-5371b653 tuto=techno/Facile active=true step=groove_hear done=22 chapters=1,2,3,4,5,6,7 playing=false
+#118 SON Son : l'exemple du tuto joue (encore 3 s).
+#118 > attends 4
+#119 ROUTE tuto_panel/tab_simple_Clavier | MODE simple | EMPREINTE 0691090a4b | project=p-5371b653 tuto=techno/Facile active=true step=groove_hear done=23 chapters=1,2,3,4,5,6,7 playing=false
+#119 SON Son : rien ne joue.
+#119 > touche 425 864
+#119 DOIGT tuto_next_big « अगला स्टेप  »
+#120 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE ff2aae8c1e | project=p-5371b653 tuto=techno/Facile active=true step=groove_name done=23 chapters=1,2,3,4,5,6,7 playing=false
+#120 SON Son : rien ne joue.
+#120 > touche 270 699
+#120 DOIGT tuto_need «   पार्ट का नाम “ग्रूव” रखो »
+#121 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE b29dd769b5 | project=p-5371b653 tuto=techno/Facile active=true step=groove_name done=24 chapters=1,2,3,4,5,6,7,8 playing=false
+#121 SON Son : rien ne joue.
+#121 > touche 407 864
+#121 DOIGT tuto_next_big « अगला अध्याय  »
+#122 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 2b8b6dee5c | project=p-5371b653 tuto=techno/Facile active=true step=brick done=24 chapters=1,2,3,4,5,6,7,8 playing=false
+#122 SON Son : rien ne joue.
+#122 LAYOUT OVERLAP « 132 » over « अध्याय 9/15 · स्टेप 1/7 · आसान » (36 x 9 dp)
+#122 LAYOUT OVERLAP « टेम्पो » over « ईंट एक ही वाद्य का लूप है (किक, बेस)। पार्ट कई ईंटें हैं जो साथ बजती हैं। » (27 x 19 dp)
+#122 LAYOUT OVERLAP « अध्याय 9/15 · स्टेप 1/7 · आसान » over the touchable « टेम्पो: 132 थाप प्रति मिनट टेम्पो बदलो » (42 x 11 dp)
+#122 LAYOUT OVERLAP « ईंट एक ही वाद्य का लूप है (किक, बेस)। पार्ट कई ईंटें हैं जो साथ बजती हैं। » over the touchable « टेम्पो: 132 थाप प्रति मिनट टेम्पो बदलो » (42 x 21 dp)
+#122 LAYOUT OVERLAP « ईंट एक ही वाद्य का लूप है (किक, बेस)। पार्ट कई ईंटें हैं जो साथ बजती हैं। » over the touchable « स्क्रीन पर लेबल लगाओ » (19 x 20 dp)
+#122 LAYOUT CONTRAST « 16 » 3.85:1 (needs 4.5:1, 12 sp)
+#122 LAYOUT CONTRAST « 12 » 4.28:1 (needs 4.5:1, 12 sp)
+#122 LAYOUT CONTRAST « 4 » 3.56:1 (needs 4.5:1, 12 sp)
+#122 LAYOUT CONTRAST « 16 » 4.08:1 (needs 4.5:1, 12 sp)
+#122 > touche 270 780
+#122 DOIGT tuto_mark «   समझ गया »
+#123 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 06c86262a8 | project=p-5371b653 tuto=techno/Facile active=true step=map_intro done=25 chapters=1,2,3,4,5,6,7,8 playing=false
+#123 SON Son : rien ne joue.
+#123 LAYOUT OVERLAP « पार्ट्स को समझना » over the touchable « टेम्पो: 132 थाप प्रति मिनट टेम्पो बदलो » (42 x 3 dp)
+#123 LAYOUT CONTRAST « इंट्रो » 4.15:1 (needs 4.5:1, 12 sp)
+#123 LAYOUT CONTRAST « 16 » 2.79:1 (needs 4.5:1, 12 sp)
+#123 > touche 270 780
+#123 DOIGT tuto_listen «  उदाहरण सुनो »
+#124 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 75028d799e | project=p-5371b653 tuto=techno/Facile active=true step=map_intro done=25 chapters=1,2,3,4,5,6,7,8 playing=false
+#124 SON Son : l'exemple du tuto joue (encore 3 s).
+#124 > attends 5
+#125 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 4e77592fb0 | project=p-5371b653 tuto=techno/Facile active=true step=map_intro done=26 chapters=1,2,3,4,5,6,7,8 playing=false
+#125 SON Son : rien ne joue.
+#125 > touche 408 850
+#125 DOIGT tuto_next_big « अगला स्टेप  »
+#126 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 035749b916 | project=p-5371b653 tuto=techno/Facile active=true step=map_intro2 done=26 chapters=1,2,3,4,5,6,7,8 playing=false
+#126 SON Son : rien ne joue.
+#126 LAYOUT OVERLAP « 132 » over « पार्ट्स को समझना » (36 x 10 dp)
+#126 LAYOUT OVERLAP « टेम्पो » over « पार्ट्स को समझना » (27 x 17 dp)
+#126 LAYOUT OVERLAP « टेम्पो » over « अध्याय 9/15 · स्टेप 3/7 · आसान » (27 x 4 dp)
+#126 LAYOUT OVERLAP « पार्ट्स को समझना » over the touchable « टेम्पो: 132 थाप प्रति मिनट टेम्पो बदलो » (42 x 27 dp)
+#126 LAYOUT OVERLAP « अध्याय 9/15 · स्टेप 3/7 · आसान » over the touchable « टेम्पो: 132 थाप प्रति मिनट टेम्पो बदलो » (42 x 6 dp)
+#126 LAYOUT CONTRAST « इंट्रो 2 » 3.15:1 (needs 4.5:1, 12 sp)
+#126 LAYOUT CONTRAST « 16 » 2.12:1 (needs 4.5:1, 12 sp)
+#126 > touche 270 780
+#126 DOIGT tuto_listen «  उदाहरण सुनो »
+#127 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE f0166cd2d3 | project=p-5371b653 tuto=techno/Facile active=true step=map_intro2 done=26 chapters=1,2,3,4,5,6,7,8 playing=false
+#127 SON Son : l'exemple du tuto joue (encore 3 s).
+#127 > attends 5
+#128 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 722ce6af7d | project=p-5371b653 tuto=techno/Facile active=true step=map_intro2 done=27 chapters=1,2,3,4,5,6,7,8 playing=false
+#128 SON Son : rien ne joue.
+#128 > touche 408 850
+#128 DOIGT tuto_next_big « अगला स्टेप  »
+#129 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 642da2be02 | project=p-5371b653 tuto=techno/Facile active=true step=map_drop done=27 chapters=1,2,3,4,5,6,7,8 playing=false
+#129 SON Son : rien ne joue.
+#129 LAYOUT OVERLAP « 132 » over « ड्रॉप सुनो: सिम्बल और रिफ़ आ जाते हैं, सब कुछ बजता है। » (36 x 17 dp)
+#129 LAYOUT OVERLAP « टेम्पो » over « ड्रॉप सुनो: सिम्बल और रिफ़ आ जाते हैं, सब कुछ बजता है। » (27 x 21 dp)
+#129 LAYOUT OVERLAP « अध्याय 9/15 · स्टेप 4/7 · आसान » over the touchable « सिंपल मोड। मोड बदलने के लिए छुओ। मोड बदल » (65 x 17 dp)
+#129 LAYOUT OVERLAP « अध्याय » over the touchable « यह पार्ट बजाओ यह पार्ट बजाओ » (37 x 21 dp)
+#129 LAYOUT OVERLAP « ड्रॉप सुनो: सिम्बल और रिफ़ आ जाते हैं, सब कुछ बजता है। » over the touchable « टेम्पो: 132 थाप प्रति मिनट टेम्पो बदलो » (42 x 40 dp)
+#129 LAYOUT OVERLAP « ड्रॉप सुनो: सिम्बल और रिफ़ आ जाते हैं, सब कुछ बजता है। » over the touchable « स्क्रीन पर लेबल लगाओ » (16 x 39 dp)
+#129 LAYOUT CONTRAST « ड्रॉप » 4.19:1 (needs 4.5:1, 12 sp)
+#129 LAYOUT CONTRAST « 32 » 2.81:1 (needs 4.5:1, 12 sp)
+#129 > touche 270 787
+#129 DOIGT tuto_listen «  उदाहरण सुनो »
+#130 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 284bea759c | project=p-5371b653 tuto=techno/Facile active=true step=map_drop done=27 chapters=1,2,3,4,5,6,7,8 playing=false
+#130 SON Son : l'exemple du tuto joue (encore 3 s).
+#130 > attends 5
+#131 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE e85ecaa168 | project=p-5371b653 tuto=techno/Facile active=true step=map_drop done=28 chapters=1,2,3,4,5,6,7,8 playing=false
+#131 SON Son : rien ne joue.
+#131 LAYOUT OVERLAP « 132 » over « ड्रॉप सुनो: सिम्बल और रिफ़ आ जाते हैं, सब कुछ बजता है। » (10 x 17 dp)
+#131 LAYOUT OVERLAP « टेम्पो » over « ड्रॉप सुनो: सिम्बल और रिफ़ आ जाते हैं, सब कुछ बजता है। » (4 x 21 dp)
+#131 LAYOUT OVERLAP « ड्रॉप सुनो: सिम्बल और रिफ़ आ जाते हैं, सब कुछ बजता है। » over the touchable « टेम्पो: 132 थाप प्रति मिनट टेम्पो बदलो » (16 x 40 dp)
+#131 LAYOUT OVERLAP « ड्रॉप सुनो: सिम्बल और रिफ़ आ जाते हैं, सब कुछ बजता है। » over the touchable « स्क्रीन पर लेबल लगाओ » (12 x 39 dp)
+#131 > touche 408 857
+#131 DOIGT tuto_next_big « अगला स्टेप  »
+#132 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 88d11dce67 | project=p-5371b653 tuto=techno/Facile active=true step=map_break done=28 chapters=1,2,3,4,5,6,7,8 playing=false
+#132 SON Son : rien ne joue.
+#132 LAYOUT CUT « मेरा गाना » drawn past its parent's edge (down, 8 dp shown of 24)
+#132 LAYOUT CUT « रिदम » drawn past its parent's edge (down, 8 dp shown of 24)
+#132 LAYOUT CUT « कीबोर्ड » drawn past its parent's edge (down, 8 dp shown of 24)
+#132 LAYOUT CUT « मिक्स » drawn past its parent's edge (down, 8 dp shown of 24)
+#132 LAYOUT CUT « शेयर करो » drawn past its parent's edge (down, 8 dp shown of 24)
+#132 LAYOUT OVERLAP « 132 » over « ब्रेक (ठहराव) सुनो: अब न किक है न बेस; स्टैब हाई-हैट्स और “ढोल का किनारा” के साथ रहता है। » (36 x 17 dp)
+#132 LAYOUT OVERLAP « टेम्पो » over « ब्रेक (ठहराव) सुनो: अब न किक है न बेस; स्टैब हाई-हैट्स और “ढोल का किनारा” के साथ रहता है। » (27 x 21 dp)
+#132 LAYOUT OVERLAP « अध्याय 9/15 · स्टेप 5/7 · आसान » over the touchable « सिंपल मोड। मोड बदलने के लिए छुओ। मोड बदल » (65 x 17 dp)
+#132 LAYOUT OVERLAP « ब्रेक (ठहराव) सुनो: अब न किक है न बेस; स्टैब हाई-हैट्स और “ढोल का किनारा” के साथ रहता है। » over the touchable « टेम्पो: 132 थाप प्रति मिनट टेम्पो बदलो » (42 x 40 dp)
+#132 LAYOUT OVERLAP « ब्रेक (ठहराव) सुनो: अब न किक है न बेस; स्टैब हाई-हैट्स और “ढोल का किनारा” के साथ रहता है। » over the touchable « स्क्रीन पर लेबल लगाओ » (37 x 39 dp)
+#132 LAYOUT CONTRAST « ब्रेक » 3.78:1 (needs 4.5:1, 12 sp)
+#132 LAYOUT CONTRAST « 12 » 2.53:1 (needs 4.5:1, 12 sp)
+#132 > touche 270 863
+#132 DOIGT tuto_listen «  उदाहरण सुनो »
+#133 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE c6a6bb2c5d | project=p-5371b653 tuto=techno/Facile active=true step=map_break done=28 chapters=1,2,3,4,5,6,7,8 playing=false
+#133 SON Son : l'exemple du tuto joue (encore 3 s).
+#133 > attends 5
+#134 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE b4f21eedd9 | project=p-5371b653 tuto=techno/Facile active=true step=map_break done=29 chapters=1,2,3,4,5,6,7,8 playing=false
+#134 SON Son : rien ne joue.
+#134 LAYOUT OVERLAP « 132 » over « ब्रेक (ठहराव) सुनो: अब न किक है न बेस; स्टैब हाई-हैट्स और “ढोल का किनारा” के साथ रहता है। » (10 x 17 dp)
+#134 LAYOUT OVERLAP « टेम्पो » over « ब्रेक (ठहराव) सुनो: अब न किक है न बेस; स्टैब हाई-हैट्स और “ढोल का किनारा” के साथ रहता है। » (4 x 21 dp)
+#134 LAYOUT OVERLAP « ब्रेक (ठहराव) सुनो: अब न किक है न बेस; स्टैब हाई-हैट्स और “ढोल का किनारा” के साथ रहता है। » over the touchable « टेम्पो: 132 थाप प्रति मिनट टेम्पो बदलो » (16 x 40 dp)
+#134 LAYOUT OVERLAP « ब्रेक (ठहराव) सुनो: अब न किक है न बेस; स्टैब हाई-हैट्स और “ढोल का किनारा” के साथ रहता है। » over the touchable « स्क्रीन पर लेबल लगाओ » (28 x 39 dp)
+#134 > touche 408 933
+#134 DOIGT tuto_next_big « अगला स्टेप  »
+#135 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 4544c6b3cb | project=p-5371b653 tuto=techno/Facile active=true step=map_montee done=29 chapters=1,2,3,4,5,6,7,8 playing=false
+#135 SON Son : rien ne joue.
+#135 LAYOUT OVERLAP « 132 » over « अध्याय 9/15 · स्टेप 6/7 · आसान » (36 x 11 dp)
+#135 LAYOUT OVERLAP « टेम्पो » over « बिल्ड-अप सुनो: क्लैप तेज़ और तेज़ होता है, फिर एक बीट के लिए सब चुप। » (27 x 17 dp)
+#135 LAYOUT OVERLAP « अध्याय 9/15 · स्टेप 6/7 · आसान » over the touchable « टेम्पो: 132 थाप प्रति मिनट टेम्पो बदलो » (42 x 13 dp)
+#135 LAYOUT OVERLAP « बिल्ड-अप सुनो: क्लैप तेज़ और तेज़ होता है, फिर एक बीट के लिए सब चुप। » over the touchable « टेम्पो: 132 थाप प्रति मिनट टेम्पो बदलो » (42 x 19 dp)
+#135 LAYOUT OVERLAP « बिल्ड-अप सुनो: क्लैप तेज़ और तेज़ होता है, फिर एक बीट के लिए सब चुप। » over the touchable « स्क्रीन पर लेबल लगाओ » (18 x 18 dp)
+#135 LAYOUT CONTRAST « बिल्ड-अप » 2.75:1 (needs 4.5:1, 12 sp)
+#135 LAYOUT CONTRAST « 4 » 2.05:1 (needs 4.5:1, 12 sp)
+#135 > touche 270 780
+#135 DOIGT tuto_listen «  उदाहरण सुनो »
+#136 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 1210739755 | project=p-5371b653 tuto=techno/Facile active=true step=map_montee done=29 chapters=1,2,3,4,5,6,7,8 playing=false
+#136 SON Son : l'exemple du tuto joue (encore 3 s).
+#136 > attends 5
+#137 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE a19382c260 | project=p-5371b653 tuto=techno/Facile active=true step=map_montee done=30 chapters=1,2,3,4,5,6,7,8 playing=false
+#137 SON Son : rien ne joue.
+#137 LAYOUT OVERLAP « टेम्पो » over « बिल्ड-अप सुनो: क्लैप तेज़ और तेज़ होता है, फिर एक बीट के लिए सब चुप। » (4 x 17 dp)
+#137 LAYOUT OVERLAP « बिल्ड-अप सुनो: क्लैप तेज़ और तेज़ होता है, फिर एक बीट के लिए सब चुप। » over the touchable « टेम्पो: 132 थाप प्रति मिनट टेम्पो बदलो » (16 x 19 dp)
+#137 LAYOUT OVERLAP « बिल्ड-अप सुनो: क्लैप तेज़ और तेज़ होता है, फिर एक बीट के लिए सब चुप। » over the touchable « स्क्रीन पर लेबल लगाओ » (23 x 18 dp)
+#137 > touche 408 850
+#137 DOIGT tuto_next_big « अगला स्टेप  »
+#138 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 1e197c03e4 | project=p-5371b653 tuto=techno/Facile active=true step=map_phrases done=30 chapters=1,2,3,4,5,6,7,8 playing=false
+#138 SON Son : rien ne joue.
+#138 LAYOUT OVERLAP « 132 » over « अध्याय 9/15 · स्टेप 7/7 · आसान » (36 x 11 dp)
+#138 LAYOUT OVERLAP « टेम्पो » over « मैप देखो: हर खाना एक पार्ट है, उसकी लंबाई बार में। कर्व एनर्जी दिखाता है। » (27 x 17 dp)
+#138 LAYOUT OVERLAP « अध्याय 9/15 · स्टेप 7/7 · आसान » over the touchable « टेम्पो: 132 थाप प्रति मिनट टेम्पो बदलो » (42 x 13 dp)
+#138 LAYOUT OVERLAP « मैप देखो: हर खाना एक पार्ट है, उसकी लंबाई बार में। कर्व एनर्जी दिखाता है। » over the touchable « टेम्पो: 132 थाप प्रति मिनट टेम्पो बदलो » (42 x 19 dp)
+#138 LAYOUT OVERLAP « मैप देखो: हर खाना एक पार्ट है, उसकी लंबाई बार में। कर्व एनर्जी दिखाता है। » over the touchable « स्क्रीन पर लेबल लगाओ » (23 x 18 dp)
+#138 > touche 270 780
+#138 DOIGT tuto_mark «   समझ गया »
+#139 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE a0a87bbe34 | project=p-5371b653 tuto=techno/Facile active=true step=map_phrases done=31 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#139 SON Son : rien ne joue.
+#139 > touche 417 850
+#139 DOIGT tuto_next_big « अगला अध्याय  »
+#140 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE b7990158d1 | project=p-5371b653 tuto=techno/Facile active=true step=make_intro done=31 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#140 SON Son : rien ne joue.
+#140 > touche 270 699
+#140 DOIGT tuto_need «   पार्ट “इंट्रो” बनाओ »
+#141 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 6fda8ed91c | project=p-5371b653 tuto=techno/Facile active=true step=make_intro done=32 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#141 SON Son : rien ne joue.
+#141 > touche 425 864
+#141 DOIGT tuto_next_big « अगला स्टेप  »
+#142 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 6cca323b38 | project=p-5371b653 tuto=techno/Facile active=true step=make_intro2 done=32 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#142 SON Son : rien ne joue.
+#142 > touche 270 699
+#142 DOIGT tuto_need «   पार्ट “इंट्रो 2” बनाओ »
+#143 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE a0f36def16 | project=p-5371b653 tuto=techno/Facile active=true step=make_intro2 done=33 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#143 SON Son : rien ne joue.
+#143 > touche 425 864
+#143 DOIGT tuto_next_big « अगला स्टेप  »
+#144 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE a347a422c4 | project=p-5371b653 tuto=techno/Facile active=true step=make_drop done=33 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#144 SON Son : rien ne joue.
+#144 > touche 270 699
+#144 DOIGT tuto_need «   पार्ट “ड्रॉप” बनाओ »
+#145 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 0c96da1490 | project=p-5371b653 tuto=techno/Facile active=true step=make_drop done=34 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#145 SON Son : rien ne joue.
+#145 > touche 425 864
+#145 DOIGT tuto_next_big « अगला स्टेप  »
+#146 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 972be704a1 | project=p-5371b653 tuto=techno/Facile active=true step=make_break done=34 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#146 SON Son : rien ne joue.
+#146 > touche 270 699
+#146 DOIGT tuto_need «   पार्ट “ब्रेक” बनाओ »
+#147 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE de6505cb4d | project=p-5371b653 tuto=techno/Facile active=true step=make_break done=35 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#147 SON Son : rien ne joue.
+#147 > touche 425 864
+#147 DOIGT tuto_next_big « अगला स्टेप  »
+#148 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE e093101dc3 | project=p-5371b653 tuto=techno/Facile active=true step=make_montee done=35 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#148 SON Son : rien ne joue.
+#148 > touche 270 699
+#148 DOIGT tuto_need «   पार्ट “बिल्ड-अप” बनाओ »
+#149 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 1e68256745 | project=p-5371b653 tuto=techno/Facile active=true step=make_montee done=36 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#149 SON Son : rien ne joue.
+#149 > touche 425 864
+#149 DOIGT tuto_next_big « अगला स्टेप  »
+#150 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE bbc3c8502b | project=p-5371b653 tuto=techno/Facile active=true step=make_drop2 done=36 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#150 SON Son : rien ne joue.
+#150 > touche 270 699
+#150 DOIGT tuto_need «   पार्ट “ड्रॉप 2” बनाओ »
+#151 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 72a1a02384 | project=p-5371b653 tuto=techno/Facile active=true step=make_drop2 done=37 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#151 SON Son : rien ne joue.
+#151 > touche 425 864
+#151 DOIGT tuto_next_big « अगला स्टेप  »
+#152 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 87913a4f07 | project=p-5371b653 tuto=techno/Facile active=true step=make_fin done=37 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#152 SON Son : rien ne joue.
+#152 > touche 270 699
+#152 DOIGT tuto_need «   पार्ट “अंत” बनाओ »
+#153 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 2bd20497ee | project=p-5371b653 tuto=techno/Facile active=true step=make_fin done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#153 SON Son : rien ne joue.
+#153 > touche 407 864
+#153 DOIGT tuto_next_big « अगला अध्याय  »
+#154 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 66835ea65a | project=p-5371b653 tuto=techno/Facile active=true step=song_order done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#154 SON Son : rien ne joue.
+#154 > touche 270 699
+#154 DOIGT tuto_do «   मैं करूँगा »
+#155 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE d9844b19ce | project=p-5371b653 tuto=techno/Facile active=true step=song_order done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#155 SON Son : rien ne joue.
+#155 LAYOUT CUT « तुम्हारी बारी: “मेरा गाना” में, “जोड़ो:” के नीचे, क्रम से इंट्रो, इंट्रो 2, ड्रॉप, ब्रेक, बिल्ड-अप, ड्रॉप 2 और अंत दबाओ। » ellipsized (« … »)
+#155 LAYOUT CONTRAST « + A · ग्रूव » 3.33:1 (needs 4.5:1, 14 sp)
+#155 LAYOUT CONTRAST « + B · इंट्रो » 3.33:1 (needs 4.5:1, 14 sp)
+#155 LAYOUT CONTRAST « + C · इंट्रो 2 » 3.42:1 (needs 4.5:1, 14 sp)
+#155 LAYOUT CONTRAST « + D · ड्रॉप » 3.42:1 (needs 4.5:1, 14 sp)
+#155 LAYOUT CONTRAST « + E · ब्रेक » 3.47:1 (needs 4.5:1, 14 sp)
+#155 LAYOUT CONTRAST « + F · बिल्ड-अप » 3.47:1 (needs 4.5:1, 14 sp)
+#155 LAYOUT CONTRAST « + G · ड्रॉप 2 » 3.49:1 (needs 4.5:1, 14 sp)
+#155 LAYOUT CONTRAST « + H · अंत » 3.49:1 (needs 4.5:1, 14 sp)
+#155 LAYOUT CONTRAST « + नया पार्ट (H · अंत की कॉपी) » 4.30:1 (needs 4.5:1, 14 sp)
+#155 LAYOUT CONTRAST « + नया खाली पार्ट » 4.37:1 (needs 4.5:1, 14 sp)
+#155 > touche 318 234
+#155 DOIGT add_part_1 « + B · इंट्रो »
+#156 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE b8b0113dd4 | project=p-5371b653 tuto=techno/Facile active=true step=song_order done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#156 SON Son : rien ne joue.
+#156 LAYOUT CONTRAST « + A · ग्रूव » 3.49:1 (needs 4.5:1, 14 sp)
+#156 LAYOUT CONTRAST « + B · इंट्रो » 3.51:1 (needs 4.5:1, 14 sp)
+#156 LAYOUT CONTRAST « + C · इंट्रो 2 » 3.49:1 (needs 4.5:1, 14 sp)
+#156 LAYOUT CONTRAST « + D · ड्रॉप » 3.49:1 (needs 4.5:1, 14 sp)
+#156 LAYOUT CONTRAST « + E · ब्रेक » 3.53:1 (needs 4.5:1, 14 sp)
+#156 LAYOUT CONTRAST « + F · बिल्ड-अप » 3.53:1 (needs 4.5:1, 14 sp)
+#156 > touche 145 591
+#156 DOIGT add_part_2 « + C · इंट्रो 2 »
+#157 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 398b6f070c | project=p-5371b653 tuto=techno/Facile active=true step=song_order done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#157 SON Son : rien ne joue.
+#157 > touche 351 591
+#157 DOIGT add_part_3 « + D · ड्रॉप »
+#158 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 3503f7bee7 | project=p-5371b653 tuto=techno/Facile active=true step=song_order done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#158 SON Son : rien ne joue.
+#158 > touche 133 675
+#158 DOIGT add_part_4 « + E · ब्रेक »
+#159 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE becbd88aba | project=p-5371b653 tuto=techno/Facile active=true step=song_order done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#159 SON Son : rien ne joue.
+#159 > touche 357 675
+#159 DOIGT add_part_5 « + F · बिल्ड-अप »
+#160 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE deee481b95 | project=p-5371b653 tuto=techno/Facile active=true step=song_order done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#160 SON Son : rien ne joue.
+#160 > glisse 270 600 270 300
+#160 DOIGT add_part_3 « + D · ड्रॉप »
+#161 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE aab152dca7 | project=p-5371b653 tuto=techno/Facile active=true step=song_order done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#161 SON Son : rien ne joue.
+#161 LAYOUT CONTRAST « + F · बिल्ड-अप » 4.35:1 (needs 4.5:1, 14 sp)
+#161 > touche 148 531
+#161 DOIGT add_part_6 « + G · ड्रॉप 2 »
+#162 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 21bf840033 | project=p-5371b653 tuto=techno/Facile active=true step=song_order done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#162 SON Son : rien ne joue.
+#162 > glisse 270 600 270 300
+#162 DOIGT add_part_3 « + D · ड्रॉप »
+#163 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE f0a315987d | project=p-5371b653 tuto=techno/Facile active=true step=song_order done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#163 SON Son : rien ne joue.
+#163 > touche 357 487
+#163 DOIGT add_part_7 « + H · अंत »
+#164 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 5ca0141b05 | project=p-5371b653 tuto=techno/Facile active=true step=song_order done=39 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#164 SON Son : rien ne joue.
+#164 > touche 270 853
+#164 DOIGT tuto_next_folded « हो गया »
+#165 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 85994f5234 | project=p-5371b653 tuto=techno/Facile active=true step=song_phrases done=39 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#165 SON Son : rien ne joue.
+#165 > touche 270 699
+#165 DOIGT tuto_need «   सुझाई गई लंबाइयाँ दो »
+#166 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 6ff79a9a66 | project=p-5371b653 tuto=techno/Facile active=true step=song_phrases done=40 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#166 SON Son : rien ne joue.
+#166 > touche 417 850
+#166 DOIGT tuto_next_big « अगला अध्याय  »
+#167 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE c15f9b6ac0 | project=p-5371b653 tuto=techno/Facile active=true step=gap done=40 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#167 SON Son : rien ne joue.
+#167 > touche 270 699
+#167 DOIGT tuto_need «   पार्ट “बिल्ड-अप” में जाओ »
+#168 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 76962a58db | project=p-5371b653 tuto=techno/Facile active=true step=gap done=40 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#168 SON Son : rien ne joue.
+#168 LAYOUT CUT « तुम्हारी बारी: बिल्ड-अप के अंत में आख़िरी बीट के हिट्स मिटाओ: ड्रॉप 2 से पहले चुप्पी। » ellipsized (« … »)
+#168 > touche 298 576
+#168 DOIGT step_60 « स्टेप 13 »
+#169 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE d2aba04500 | project=p-5371b653 tuto=techno/Facile active=true step=gap done=40 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#169 SON Son : rien ne joue.
+#169 > touche 356 576
+#169 DOIGT step_61 « स्टेप 14 »
+#170 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE c1c39f91fe | project=p-5371b653 tuto=techno/Facile active=true step=gap done=40 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#170 SON Son : rien ne joue.
+#170 > touche 414 576
+#170 DOIGT step_62 « स्टेप 15 »
+#171 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 628ffbd6c0 | project=p-5371b653 tuto=techno/Facile active=true step=gap done=40 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#171 SON Son : rien ne joue.
+#171 > touche 472 576
+#171 DOIGT step_63 « स्टेप 16 »
+#172 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 14e11fd8ea | project=p-5371b653 tuto=techno/Facile active=true step=gap done=41 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#172 SON Son : rien ne joue.
+#172 > touche 270 853
+#172 DOIGT tuto_next_folded « हो गया »
+#173 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 66f11f82f6 | project=p-5371b653 tuto=techno/Facile active=true step=crash done=41 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#173 SON Son : rien ne joue.
+#173 LAYOUT CONTRAST « सिंबल » 1.84:1 (needs 3.0:1, 14 sp)
+#173 > touche 270 699
+#173 DOIGT tuto_need «   पार्ट “ड्रॉप” में जाओ »
+#174 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 20a29d8109 | project=p-5371b653 tuto=techno/Facile active=true step=crash done=41 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#174 SON Son : rien ne joue.
+#174 LAYOUT CONTRAST « सिंबल · यहाँ 1 डॉटेड खाना बाकी है » 1.23:1 (needs 3.0:1, 14 sp)
+#174 LAYOUT CONTRAST « 1 » 3.22:1 (needs 4.5:1, 12 sp)
+#174 > touche 67 345
+#174 DOIGT step_0 « स्टेप 1 »
+#175 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 2e449f7039 | project=p-5371b653 tuto=techno/Facile active=true step=crash done=42 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#175 SON Son : rien ne joue.
+#175 LAYOUT CONTRAST « सिंबल » 1.21:1 (needs 3.0:1, 14 sp)
+#175 > touche 409 853
+#175 DOIGT tuto_chapter_next_folded « अगला अध्याय »
+#176 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 1c59d10f71 | project=p-5371b653 tuto=techno/Facile active=true step=reverb_hear done=42 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#176 SON Son : rien ne joue.
+#176 LAYOUT CONTRAST « सिंबल » 1.27:1 (needs 3.0:1, 14 sp)
+#176 > touche 270 780
+#176 DOIGT tuto_listen «  उदाहरण सुनो »
+#177 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE b27a663964 | project=p-5371b653 tuto=techno/Facile active=true step=reverb_hear done=42 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#177 SON Son : l'exemple du tuto joue (encore 7 s).
+#177 > attends 6
+#178 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 08d088ce94 | project=p-5371b653 tuto=techno/Facile active=true step=reverb_hear done=43 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#178 SON Son : l'exemple du tuto joue (encore 1 s).
+#178 > touche 408 864
+#178 DOIGT tuto_next_big « अगला स्टेप  »
+#179 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 7b6961c4d9 | project=p-5371b653 tuto=techno/Facile active=true step=filter_hear done=43 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#179 SON Son : rien ne joue.
+#179 LAYOUT CONTRAST « सिंबल » 1.80:1 (needs 3.0:1, 14 sp)
+#179 > touche 270 780
+#179 DOIGT tuto_listen «  उदाहरण सुनो »
+#180 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 040ce7ccad | project=p-5371b653 tuto=techno/Facile active=true step=filter_hear done=43 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#180 SON Son : l'exemple du tuto joue (encore 3 s).
+#180 > attends 8
+#181 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 5f58ba13a1 | project=p-5371b653 tuto=techno/Facile active=true step=filter_hear done=44 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#181 SON Son : rien ne joue.
+#181 > touche 407 864
+#181 DOIGT tuto_next_big « अगला अध्याय  »
+#182 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 59c90bc30d | project=p-5371b653 tuto=techno/Facile active=true step=levels done=44 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#182 SON Son : rien ne joue.
+#182 LAYOUT CONTRAST « सिंबल » 1.30:1 (needs 3.0:1, 14 sp)
+#182 > touche 270 699
+#182 DOIGT tuto_do «   मैं करूँगा »
+#183 ROUTE tab_simple_Mix | MODE simple | EMPREINTE 3afa400f0d | project=p-5371b653 tuto=techno/Facile active=true step=levels done=44 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#183 SON Son : rien ne joue.
+#183 LAYOUT CONTRAST « कॉर्ड्स » 3.96:1 (needs 4.5:1, 13 sp)
+#183 > glisse 339 322 339 370
+#183 DOIGT mix_fader_5 « कॉर्ड्स का वॉल्यूम »
+#184 ROUTE tab_simple_Mix | MODE simple | EMPREINTE 937792b90a | project=p-5371b653 tuto=techno/Facile active=true step=levels done=44 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#184 SON Son : rien ne joue.
+#184 > glisse 450 322 450 370
+#184 DOIGT mix_fader_6 « मेलोडी का वॉल्यूम »
+#185 ROUTE tab_simple_Mix | MODE simple | EMPREINTE 1ddebeea61 | project=p-5371b653 tuto=techno/Facile active=true step=levels done=45 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#185 SON Son : rien ne joue.
+#185 LAYOUT CONTRAST « −5 » 3.26:1 (needs 4.5:1, 12 sp)
+#185 > touche 409 853
+#185 DOIGT tuto_chapter_next_folded « अगला अध्याय »
+#186 ROUTE tuto_panel/tab_simple_Mix | MODE simple | EMPREINTE 7eaf631c7e | project=p-5371b653 tuto=techno/Facile active=true step=share done=45 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#186 SON Son : rien ne joue.
+#186 LAYOUT CONTRAST « मेलोडी » 3.08:1 (needs 4.5:1, 13 sp)
+#186 > touche 270 780
+#186 DOIGT tuto_do «   मैं करूँगा »
+#187 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE 99734cf9b7 | project=p-5371b653 tuto=techno/Facile active=true step=share done=45 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#187 SON Son : rien ne joue.
+#187 LAYOUT CUT « तुम्हारी बारी: “शेयर करो” दबाओ: ऐप तुम्हारे गाने की एक साउंड फ़ाइल बनाता है, भेजने के लिए। “M4A” दोस्तों के लिए हल्की फ़ाइल बनाता है, “WAV” स्टूडियो क्वालिटी रखता है। फिर “वॉल्यूम” बताता है कि गाना तेज़ बजता है या धीमा (“−14”: उतना तेज़ जितना स्ट्रीमिंग पर संगीत), और “सब तैयार” का मतलब है कि कोई ट्रैक सोलो (अकेले बजना) या म्यूट पर नहीं छूटा। » ellipsized (« … »)
+#187 > touche 270 546
+#187 DOIGT share_go «   शेयर करो »
+#188 ROUTE dialogue:share_progress | MODE simple | EMPREINTE e952ad81fd | project=p-5371b653 tuto=techno/Facile active=true step=share done=45 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#188 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#188 > attends 5
+#188 PARTAGE मेरा-गाना-20261129-161920.m4a
+#189 ROUTE dialogue:« मेरा गाना शेयर करो · मेरा-गाना » | MODE simple | EMPREINTE 960a92e377 | project=p-5371b653 tuto=techno/Facile active=true step=share done=46 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#189 SON Son : rien ne joue.
+#189 > touche 129 497
+#189 DOIGT vue « WhatsApp »
+#190 ROUTE dialogue:share_bilan | MODE simple | EMPREINTE b81c23191f | project=p-5371b653 tuto=techno/Facile active=true step=share done=46 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#190 SON Son : rien ne joue.
+#190 LAYOUT CONTRAST « OK » 3.47:1 (needs 4.5:1, 14 sp)
+#190 > touche 460 787
+#190 DOIGT share_bilan_ok « OK »
+#191 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE 77ddc1f10b | project=p-5371b653 tuto=techno/Facile active=true step=share done=46 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#191 SON Son : rien ne joue.
+#191 LAYOUT CUT «   शेयर करो » lines cut (taller than its box)
+#191 > fin
+#191 BENCH-VERDICT ok where=seat.fin
+#191 FIN : fin

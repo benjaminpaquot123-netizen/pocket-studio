@@ -557,6 +557,14 @@ internal class Curve(val shape: String) : TutoKind {
     override fun shown(step: TutoStep, p: Project, target: TutoTarget, level: TutoLevel?) = curve(p, step, target)
     override fun workPart(step: TutoStep, p: Project) = partsOf(step).first()
     override fun cited(step: TutoStep) = partsOf(step)
+
+    /** N1 (tour 9, series 3): the loop curve is written on the step's part's own loop, so the show ends on that part, where it is drawn. */
+    override fun frames(step: TutoStep, p: Project, target: TutoTarget, level: TutoLevel?, end: Project): TutoFrames? {
+        if (shape != TutoChecks.LOOP_SHAPE) return TutoKind.NO_FRAMES
+        val part = namedScene(end, partsOf(step).first())
+        if (part < 0 || part == end.scene) return TutoKind.NO_FRAMES
+        return TutoFrames(listOf(end.switchScene(part)), listOf(null), whole = true)
+    }
 }
 
 /** "master": an effect on, on the master. */

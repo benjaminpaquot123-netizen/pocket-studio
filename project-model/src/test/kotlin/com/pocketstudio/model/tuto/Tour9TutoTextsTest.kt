@@ -58,7 +58,7 @@ class Tour9TutoTextsTest {
     fun t31aT32TheShareStepsReadTheShareSheetsWords() {
         for (c in listOf(house, techno)) {
             val s = step(c, "share")
-            assertTrue(s.text, "« Tout est prêt »" in s.text && "Pas de saturation" !in s.text && "« Niveau »" !in s.text && "« Volume »" in s.text)
+            assertTrue(s.text, "« Tout est prêt »" in s.text && "toute seule" in s.text && "Pas de saturation" !in s.text && "« Niveau »" !in s.text && "« Volume »" in s.text)
             everywhere(s).forEach { assertTrue(it, "(no " !in it) }
         }
         assertTrue("« Tout est prêt : aucun solo oublié »" in step(techno, "share").textPro!!)

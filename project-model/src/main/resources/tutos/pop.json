@@ -77,7 +77,7 @@
         {
           "id": "ready",
           "text": "Avant de commencer : le kit de la pop est déjà chargé, avec ses réglages. Tu n'as rien à régler, seulement à jouer.",
-          "textPro": "Déjà prêt : le kit et les réglages de « Fais-moi un morceau » pour la pop (volumes, place gauche-droite, effets des pads). Chaque piste que tu créeras arrivera avec son son conseillé.",
+          "textPro": "Déjà prêt : le kit et les réglages pour la pop (volumes, place gauche-droite, effets des pads). Chaque piste que tu créeras arrivera avec son son conseillé.",
           "check": "manual"
         },
         {

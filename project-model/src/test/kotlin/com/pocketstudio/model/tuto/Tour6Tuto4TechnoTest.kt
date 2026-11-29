@@ -179,7 +179,7 @@ class Tour6Tuto4TechnoTest {
     }
 
     /**
-     * M5 (seat D a): the fader's marks (+4, 0, −12, −∞, SimpleMix) and the export's « Niveau » and « Pas de saturation »
+     * M5 (seat D a): the fader's marks (+4, 0, −12, −∞, SimpleMix) and the share sheet's « Volume » and « Tout est prêt » (tour 9, T31a)
      * (ExportCheck) said in one simple sentence, in every language.
      */
     @Test
@@ -189,11 +189,11 @@ class Tour6Tuto4TechnoTest {
             listOf("+4", "−12", "−∞").filter { it !in t }.forEach { bad += "levels: no « $it »: $t" }
         }
         val share = step("share").text
-        listOf("Niveau", "Pas de saturation").filter { !quotes(share, it) }.forEach { bad += "fr share: no « $it »: $share" }
+        listOf("Volume", "Tout est prêt").filter { !quotes(share, it) }.forEach { bad += "fr share: no « $it »: $share" }
         for (l in langs) {
             val t = tr(l, share)
-            val level = tr(l, "Niveau : %s").split(':', '：').first().trim()
-            val clean = tr(l, "Pas de saturation.").trimEnd('.', '。', '।')
+            val level = tr(l, "Volume : —").split(':', '：').first().trim()
+            val clean = tr(l, "Tout est prêt : aucun solo oublié, aucune piste coupée.").split(':', '：').first().trim()
             listOf(level, clean).filter { !quotes(t, it) }.forEach { bad += "${l.code} share: no « $it »: $t" }
         }
         report("marks or export words not said", bad)
@@ -450,7 +450,7 @@ class Tour6Tuto4TechnoTest {
         fun form(word: String, lang: Lang): Regex = when (word) {
             "groove" -> Regex("(?i)groove|グルーヴ|그루브|律动|ग्रूव|غروف")
             "offbeat" -> Regex("(?i)contretemps|offbeat|contratiempo|controtemp|contratempo|levare|ऑफ़बीट|裏拍|엇박|업비트|反拍|معاكس|أنصاف النبضات|słab\\w* częś|ara vuruş")
-            else -> if (lang in alone) Regex("(?i)solo (olvidad|dimenticat|esquecid)") else Regex("(?i)solo|ソロ|솔로|独奏|منفرد")
+            else -> if (lang in alone) Regex("(?i)solo (olvidad|dimenticat|esquecid)|(en|in|em) solo \\(") else Regex("(?i)solo|ソロ|솔로|独奏|منفرد")
         }
         // Where each word is explained: a chapter's title (« title:<chapter> ») or a step's own text.
         val explained = mapOf("groove" to "title:groove", "offbeat" to "open_hat_do", "solo" to "share")

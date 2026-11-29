@@ -52,7 +52,8 @@ class T9S3MapWholeTest {
 
     private fun all(): List<SemanticsNode> {
         val out = ArrayList<SemanticsNode>()
-        fun walk(n: SemanticsNode) { out += n; n.children.forEach(::walk) }
+        // What is laid out only: a line the map leaves out (measured, not placed) is not on the screen.
+        fun walk(n: SemanticsNode) { out += n; n.children.filter { it.layoutInfo.isPlaced }.forEach(::walk) }
         walk(compose.onRoot(useUnmergedTree = true).fetchSemanticsNode())
         return out
     }
@@ -80,10 +81,13 @@ class T9S3MapWholeTest {
         // Where the room holds it (a tablet), the map is there: it is only left out while the panel is too small.
         if (map == null) { assertTrue("$what: no map though the room holds it", !mapWanted); return }
         val r = map.boundsInRoot
-        // Its last line (the names of the colours) inside it, wholly: a map measured shorter than itself spills out of it.
-        val names = nodes.first { tag(it) == "tuto_map_names" }
-        val nr = names.boundsInRoot
-        assertTrue("$what: the map is cut (map $r, its last line $nr of ${names.size.height} px)", nr.bottom <= r.bottom + 1f && nr.height >= names.size.height - 1f)
+        // Every line it shows inside it, wholly (the names of the colours, its last line, among them when shown): a map
+        // measured shorter than itself spills out of it.
+        for (n in nodes.filter { tag(it)?.startsWith("tuto_map_") == true }) {
+            val nr = n.boundsInRoot
+            assertTrue("$what: the map is cut (map $r, ${tag(n)} $nr of ${n.size.height} px)", nr.bottom <= r.bottom + 1f && nr.height >= n.size.height - 1f)
+        }
+        assertTrue("$what: the map without its parts", nodes.any { tag(it)?.let { t -> t.startsWith("tuto_map_block_") || t.startsWith("tuto_map_lit_") } == true })
         // Nothing of the panel's own lines drawn over the map, and « Pourquoi ? » whole under it.
         val over = nodes.filter { n ->
             val t = tag(n)

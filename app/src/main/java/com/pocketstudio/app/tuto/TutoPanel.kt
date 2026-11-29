@@ -879,6 +879,8 @@ fun TutoPanel(
                 // « Pourquoi ? » opened leaves the instruction a line at least (its first one, in sight over the reason).
                 whyLeaves = if (whyOpen) with(density) { MaterialTheme.typography.bodyLarge.lineHeight.roundToPx() } else 0,
                 whyMin = with(density) { MaterialTheme.typography.labelLarge.lineHeight.roundToPx() + (MaterialTheme.typography.bodyMedium.lineHeight * 2).roundToPx() },
+                whyButton = with(density) { MaterialTheme.typography.labelLarge.lineHeight.roundToPx() },
+                mapLeast = with(density) { (MaterialTheme.typography.bodyLarge.lineHeight * 1.5f).roundToPx() },
                 whyShort = if (!reading && whyOpen && why != null) { { if (whyShed < 3) whyShed++ } } else null,
             ) {
             Box {
@@ -983,7 +985,7 @@ fun TutoPanel(
 private fun WordsRoom(
     modifier: Modifier, holding: Boolean, most: androidx.compose.ui.unit.Dp, least: Int, mapRoom: Boolean = false, starved: () -> Unit,
     short: (() -> Unit)? = null, whyLeaves: Int = 0, whyMin: Int = 0, whyShort: (() -> Unit)? = null, kitShort: ((Int) -> Unit)? = null,
-    content: @Composable () -> Unit,
+    whyButton: Int = 0, mapLeast: Int = 0, content: @Composable () -> Unit,
 ) {
     androidx.compose.ui.layout.Layout(content, modifier) { ms, c ->
         val gap = 6.dp.roundToPx()
@@ -995,16 +997,31 @@ private fun WordsRoom(
         val bounded = c.hasBoundedHeight
         val rest = ms.drop(1)
         val sized = arrayOfNulls<androidx.compose.ui.layout.Placeable>(rest.size)
-        val order = rest.indices.sortedBy { if (rest[it].layoutId == WHY_ROOM) 1 else 0 }
+        // Tour 9, T34 (seat lotT/a, French at 130 %; Spanish at 200 %): the map of parts, measured in a sliver, spilled over
+        // « Pourquoi ? » and the words had no line left. It is measured after the others, in what they, the words' least room
+        // and the « Pourquoi ? » button leave ([SongMap] is whole in it, or empty). Decided on each measure (nothing
+        // remembered): the map comes back whole as soon as the room holds it again.
+        val order = rest.indices.sortedBy { when (rest[it].layoutId) { WHY_ROOM -> 2; MAP_ROOM -> 1; else -> 0 } }
+        val why = rest.any { it.layoutId == WHY_ROOM }
+        val mapped = maxOf(least, mapLeast)
         for (i in order) {
+            if (rest[i].layoutId == MAP_ROOM && bounded) {
+                // The map is whole in what it is given ([SongMap] leaves out what does not fit, all of it when its parts do not).
+                val left = maxOf(c.maxHeight - fixed - mapped - (if (why) whyButton + gap else 0), 0)
+                sized[i] = rest[i].measure(wide.copy(maxHeight = left)).also { if (it.height > 0) fixed += it.height + gap }
+                continue
+            }
             val left = if (bounded) maxOf(c.maxHeight - fixed - (if (rest[i].layoutId == WHY_ROOM && least > 0) minOf(least, whyLeaves) else 0), 0) else androidx.compose.ui.unit.Constraints.Infinity
             sized[i] = rest[i].measure(wide.copy(maxHeight = left)).also { fixed += it.height + gap }
             if (rest[i].layoutId == WHY_ROOM && bounded && left < whyMin) whyShort?.invoke()
         }
-        val pinned = sized.map { it!! }
+        val kept = rest.indices.toList()
+        val pinned = kept.map { sized[it]!! }
         // Tour 9, T9: the pinned map of parts ([MAP_ROOM]) adds its height to [most] too (the words keep their own room).
-        val kitRoom = if (mapRoom) ms.drop(1).zip(pinned).filter { it.first.layoutId == KIT_ROOM || it.first.layoutId == MAP_ROOM }.sumOf { it.second.height + gap } else 0
-        val cap = if (holding && c.hasBoundedHeight) c.maxHeight else minOf(c.maxHeight, maxOf(most.roundToPx() + kitRoom, if (least > 0) fixed + least else 0))
+        val kitRoom = if (mapRoom) kept.filter { rest[it].layoutId == KIT_ROOM || rest[it].layoutId == MAP_ROOM }.sumOf { sized[it]!!.height + gap } else 0
+        // Next to a map placed, the words keep [mapLeast] at least (a line and a half).
+        val wordsLeast = if (rest.any { it.layoutId == MAP_ROOM } && bounded) mapped else least
+        val cap = if (holding && c.hasBoundedHeight) c.maxHeight else minOf(c.maxHeight, maxOf(most.roundToPx() + kitRoom, if (wordsLeast > 0) fixed + wordsLeast else 0))
         if (holding && least > 0 && cap - fixed < least) starved()
         // Not held, the most the panel may take does not hold the words' least room: [short] is told.
         if (!holding && short != null && least > 0 && c.hasBoundedHeight && c.maxHeight - fixed < least) short()
@@ -1770,7 +1787,12 @@ fun SongMap(blocks: List<TutoMapBlock>, modifier: Modifier = Modifier, focus: St
     val curve = Neon.Acid
     fun lit(b: TutoMapBlock) = focus == null || b.label == focus
     val measurer = androidx.compose.ui.text.rememberTextMeasurer()
-    Column(modifier.fillMaxWidth().testTag("tuto_map"), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+    // Tour 9, series 3, T34 (seat lotT/a, French at 130 %; Spanish at 200 %): given less height than it needs, the map
+    // spilled its last lines over « Pourquoi ? » and the step's words. Now it is whole in what it is given: its parts first
+    // (each block with its name and bars), then the energy curve, the caption, the names' legend, as far as they fit whole;
+    // the rest is left out (never cut). Not even the parts fit: nothing is shown. Decided on each measure.
+    androidx.compose.ui.layout.Layout(content = {
+      Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(tr("Énergie"), style = MaterialTheme.typography.labelSmall, color = curve)
         Canvas(Modifier.fillMaxWidth().height(36.dp)) {
             val path = Path()
@@ -1786,6 +1808,7 @@ fun SongMap(blocks: List<TutoMapBlock>, modifier: Modifier = Modifier, focus: St
             drawPath(path, curve, style = Stroke(width = 3.dp.toPx()))
             drawLine(curve.copy(alpha = 0.25f), Offset(0f, size.height), Offset(size.width, size.height), strokeWidth = 1.dp.toPx())
         }
+      }
         // Tour 9 F011 (16 seats): every block shows its name and its bars whole, even at 200 % (a narrow block showed its
         // bars alone, or nothing). Each block is as wide as its bars at least, wider when its words need it; the blocks
         // go on to a next line, in the song's order, when they no longer fit on one.
@@ -1827,6 +1850,22 @@ fun SongMap(blocks: List<TutoMapBlock>, modifier: Modifier = Modifier, focus: St
             }
         }
         Text(tr("Chaque nombre : la durée de la partie en mesures."), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+    }, modifier = modifier.fillMaxWidth().testTag("tuto_map")) { ms, c ->
+        val gap = 2.dp.roundToPx()
+        val wide = androidx.compose.ui.unit.Constraints(maxWidth = c.maxWidth)
+        val all = ms.map { it.measure(wide) }
+        // 0 energy, 1 parts, 2 names' legend, 3 caption: kept in this order of need, each only when it fits whole.
+        val kept = BooleanArray(all.size)
+        var used = 0
+        for (i in listOf(1, 0, 3, 2)) {
+            val h = all[i].height + if (used > 0) gap else 0
+            if (!c.hasBoundedHeight || used + h <= c.maxHeight) { kept[i] = true; used += h } else if (i == 1) break
+        }
+        val height = used.coerceIn(c.minHeight, if (c.hasBoundedHeight) c.maxHeight else Int.MAX_VALUE)
+        layout(if (c.hasBoundedWidth) c.maxWidth else all.maxOf { it.width }, height) {
+            var y = 0
+            all.forEachIndexed { i, p -> if (kept[i]) { p.placeRelative(0, y); y += p.height + gap } }
+        }
     }
 }
 

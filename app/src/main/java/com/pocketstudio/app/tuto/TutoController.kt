@@ -479,7 +479,8 @@ class TutoController(
         val bus = c.substringAfter(':').toIntOrNull() ?: return null
         // The strips the step names, as its check reads them (tour 9, F042: house's clap and chords, not the jump up's snare).
         val chans = TutoChecks.sendChannels(p, bus, u.current).takeIf { it.size > 1 } ?: return null
-        val here = goFor(u.current, p, spot = false)?.effects
+        // Tour 9 (U23): « here » is the box the note is drawn in (the one the step opened), not the next strip to do.
+        val here = TutoHints.send?.takeIf { it.second == bus }?.first ?: goFor(u.current, p, spot = false)?.effects
         return chans.joinToString(" · ") { ch ->
             val name = stripName(p, ch)
             when {

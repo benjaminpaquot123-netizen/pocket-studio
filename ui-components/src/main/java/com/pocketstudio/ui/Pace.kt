@@ -15,6 +15,9 @@ import androidx.compose.runtime.withFrameNanos
  */
 const val MOVING_WAIT_MS = 30L
 
+/** The shared grid of what moves (rouge: not used yet). */
+const val MOVING_PERIOD_NS = 33_333_333L
+
 /** The first frame awaited is already one step on: 60 Hz and 90 Hz move every 33 ms, 120 Hz every 25 ms. */
 private const val MOVING_SLACK_NS = 15_000_000L
 

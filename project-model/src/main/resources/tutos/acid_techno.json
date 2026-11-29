@@ -23,8 +23,8 @@
         },
         {
           "id": "tempo",
-          "text": "À toi : règle le tempo (la vitesse du morceau) sur 138 BPM, 138 battements par minute. « Je le fais » ouvre la fiche Tempo.",
-          "textPro": "À toi : règle le tempo sur 138 BPM. « Je le fais » ouvre la fiche Tempo.",
+          "text": "À toi : règle le tempo (la vitesse du morceau) sur 138 BPM, 138 battements par minute. « Y aller » ouvre la fiche Tempo.",
+          "textPro": "À toi : règle le tempo sur 138 BPM. « Y aller » ouvre la fiche Tempo.",
           "check": "tempo",
           "spot": "tempo",
           "listen": "drums:kick",
@@ -32,8 +32,8 @@
         },
         {
           "id": "key",
-          "text": "À toi : choisis la couleur du morceau, sombre : La phrygien. « Je le fais » ouvre la fiche Tonalité, les bons boutons y sont entourés.",
-          "textPro": "À toi : règle la tonalité sur La phrygien : la 303 tourne sur La, son octave et la seconde mineure La#. « Je le fais » ouvre la fiche Tonalité.",
+          "text": "À toi : choisis la couleur du morceau, sombre : La phrygien. « Y aller » ouvre la fiche Tonalité, les bons boutons y sont entourés.",
+          "textPro": "À toi : règle la tonalité sur La phrygien : la 303 tourne sur La, son octave et la seconde mineure La#. « Y aller » ouvre la fiche Tonalité.",
           "why": "Phrygien : une gamme sombre. La 303 reste presque toujours sur la même note : la gamme lui donne ses quelques couleurs.",
           "check": "key",
           "spot": "tuto.key",

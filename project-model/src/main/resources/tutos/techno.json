@@ -36,8 +36,8 @@
         },
         {
           "id": "tempo",
-          "text": "À toi : règle le tempo (la vitesse du morceau) sur 132 BPM, 132 battements par minute. « Je le fais » ouvre la fiche Tempo.",
-          "textPro": "À toi : règle le tempo sur 132 BPM. « Je le fais » ouvre la fiche Tempo.",
+          "text": "À toi : règle le tempo (la vitesse du morceau) sur 132 BPM, 132 battements par minute. « Y aller » ouvre la fiche Tempo.",
+          "textPro": "À toi : règle le tempo sur 132 BPM. « Y aller » ouvre la fiche Tempo.",
           "check": "tempo",
           "spot": "tempo",
           "listen": "drums:kick",
@@ -45,8 +45,8 @@
         },
         {
           "id": "key",
-          "text": "À toi : choisis la couleur du morceau, sombre comme la techno : Fa phrygien. « Je le fais » ouvre la fiche Tonalité, les bons boutons y sont entourés.",
-          "textPro": "À toi : règle la tonalité sur Fa phrygien : un seul accord mineur qui monte parfois d'un demi-ton (Sol♭), la couleur de la techno de Berlin. Ton kick est accordé sur Fa. « Je le fais » ouvre la fiche Tonalité.",
+          "text": "À toi : choisis la couleur du morceau, sombre comme la techno : Fa phrygien. « Y aller » ouvre la fiche Tonalité, les bons boutons y sont entourés.",
+          "textPro": "À toi : règle la tonalité sur Fa phrygien : un seul accord mineur qui monte parfois d'un demi-ton (Sol♭), la couleur de la techno de Berlin. Ton kick est accordé sur Fa. « Y aller » ouvre la fiche Tonalité.",
           "why": "Phrygien : une gamme sombre ; Fa : la note de départ. Pas besoin de retenir ces mots. Toutes les notes que tu poseras ensuite suivront cette gamme : rien ne sonnera faux.",
           "check": "key",
           "spot": "tuto.key",

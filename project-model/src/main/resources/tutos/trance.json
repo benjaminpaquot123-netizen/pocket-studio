@@ -33,8 +33,8 @@
         },
         {
           "id": "tempo",
-          "text": "À toi : règle le tempo (la vitesse du morceau) sur 138 BPM, 138 battements par minute. « Je le fais » ouvre la fiche Tempo.",
-          "textPro": "À toi : règle le tempo sur 138 BPM. « Je le fais » ouvre la fiche Tempo.",
+          "text": "À toi : règle le tempo (la vitesse du morceau) sur 138 BPM, 138 battements par minute. « Y aller » ouvre la fiche Tempo.",
+          "textPro": "À toi : règle le tempo sur 138 BPM. « Y aller » ouvre la fiche Tempo.",
           "check": "tempo",
           "spot": "tempo",
           "listen": "drums:kick",
@@ -42,8 +42,8 @@
         },
         {
           "id": "key",
-          "text": "À toi : choisis la couleur du morceau, mélancolique et lumineuse : La mineur. « Je le fais » ouvre la fiche Tonalité, les bons boutons y sont entourés.",
-          "textPro": "À toi : règle la tonalité sur La mineur, grille i–VI–III–VII (La m, Fa, Do, Sol), un accord par mesure : la grille des hymnes trance. « Je le fais » ouvre la fiche Tonalité.",
+          "text": "À toi : choisis la couleur du morceau, mélancolique et lumineuse : La mineur. « Y aller » ouvre la fiche Tonalité, les bons boutons y sont entourés.",
+          "textPro": "À toi : règle la tonalité sur La mineur, grille i–VI–III–VII (La m, Fa, Do, Sol), un accord par mesure : la grille des hymnes trance. « Y aller » ouvre la fiche Tonalité.",
           "why": "Mineur : une gamme triste. Quatre accords, un par mesure, font tout le voyage : de la mélancolie à l'euphorie.",
           "check": "key",
           "spot": "tuto.key",

@@ -19,8 +19,8 @@
         },
         {
           "id": "tempo",
-          "text": "À toi : règle le tempo (la vitesse du morceau) sur 174 BPM, 174 battements par minute. « Je le fais » ouvre la fiche Tempo.",
-          "textPro": "À toi : règle le tempo sur 174 BPM. « Je le fais » ouvre la fiche Tempo.",
+          "text": "À toi : règle le tempo (la vitesse du morceau) sur 174 BPM, 174 battements par minute. « Y aller » ouvre la fiche Tempo.",
+          "textPro": "À toi : règle le tempo sur 174 BPM. « Y aller » ouvre la fiche Tempo.",
           "check": "tempo",
           "spot": "tempo",
           "listen": "drums:kick,snare,hat",
@@ -28,8 +28,8 @@
         },
         {
           "id": "key",
-          "text": "À toi : une couleur sombre. « Je le fais » ouvre la fiche Tonalité : touche « Phrygienne », puis « Fa ».",
-          "textPro": "À toi : règle la tonalité sur Fa phrygien, gamme « Phrygienne », tonique « Fa » : avec sa seconde mineure, l'un des modes les plus sombres. Ici, « Je le fais » ouvre la fiche Tonalité ; hors du tuto, elle se règle sous le piano roll de chaque piste, dans « Gamme et accords ».",
+          "text": "À toi : une couleur sombre. « Y aller » ouvre la fiche Tonalité : touche « Phrygienne », puis « Fa ».",
+          "textPro": "À toi : règle la tonalité sur Fa phrygien, gamme « Phrygienne », tonique « Fa » : avec sa seconde mineure, l'un des modes les plus sombres. Ici, « Y aller » ouvre la fiche Tonalité ; hors du tuto, elle se règle sous le piano roll de chaque piste, dans « Gamme et accords ».",
           "why": "Toutes les notes que tu poseras ensuite suivront cette gamme : rien ne sonnera faux. Pas besoin de retenir ces mots.",
           "check": "key",
           "spot": "tuto.key",

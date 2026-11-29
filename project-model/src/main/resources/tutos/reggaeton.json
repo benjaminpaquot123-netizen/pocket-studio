@@ -47,7 +47,7 @@
         },
         {
           "id": "tempo",
-          "text": "À toi : règle le tempo (la vitesse du morceau) sur 96 BPM, 96 battements par minute. « Je le fais » ouvre la fiche Tempo.",
+          "text": "À toi : règle le tempo (la vitesse du morceau) sur 96 BPM, 96 battements par minute. « Y aller » ouvre la fiche Tempo.",
           "textPro": "À toi : règle le tempo sur 96 BPM, celui de Gasolina (Daddy Yankee).",
           "why": "Un pas de danse par temps : à 96, on a le temps de rouler des hanches.",
           "check": "tempo",
@@ -57,8 +57,8 @@
         },
         {
           "id": "key",
-          "text": "À toi : « Je le fais » ouvre la fiche Tonalité : touche les deux boutons entourés.",
-          "textPro": "À toi : règle la tonalité sur Si mineur, celle de Despacito. « Je le fais » ouvre la fiche Tonalité.",
+          "text": "À toi : « Y aller » ouvre la fiche Tonalité : touche les deux boutons entourés.",
+          "textPro": "À toi : règle la tonalité sur Si mineur, celle de Despacito. « Y aller » ouvre la fiche Tonalité.",
           "why": "Toutes les notes que tu poseras ensuite suivront cette gamme : rien ne sonnera faux.",
           "check": "key",
           "spot": "tuto.key",

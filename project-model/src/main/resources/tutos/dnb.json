@@ -33,8 +33,8 @@
         },
         {
           "id": "tempo",
-          "text": "À toi : règle le tempo (la vitesse du morceau) sur 174 BPM, 174 battements par minute. « Je le fais » ouvre la fiche Tempo.",
-          "textPro": "À toi : règle le tempo sur 174 BPM. « Je le fais » ouvre la fiche Tempo.",
+          "text": "À toi : règle le tempo (la vitesse du morceau) sur 174 BPM, 174 battements par minute. « Y aller » ouvre la fiche Tempo.",
+          "textPro": "À toi : règle le tempo sur 174 BPM. « Y aller » ouvre la fiche Tempo.",
           "why": "Presque toute la drum & bass est à 174 : les DJ enchaînent les morceaux sans toucher à la vitesse.",
           "check": "tempo",
           "spot": "tempo",
@@ -43,8 +43,8 @@
         },
         {
           "id": "key",
-          "text": "À toi : une couleur un peu triste. « Je le fais » ouvre la fiche Tonalité : touche « Mineure », puis « Fa ».",
-          "textPro": "À toi : règle la tonalité sur Fa mineur, gamme « Mineure », tonique « Fa » : le Fa grave de la Sub (44 Hz) tombe là où les sound systems sonnent le mieux. Ici, « Je le fais » ouvre la fiche Tonalité ; hors du tuto, elle se règle sous le piano roll de chaque piste, dans « Gamme et accords ».",
+          "text": "À toi : une couleur un peu triste. « Y aller » ouvre la fiche Tonalité : touche « Mineure », puis « Fa ».",
+          "textPro": "À toi : règle la tonalité sur Fa mineur, gamme « Mineure », tonique « Fa » : le Fa grave de la Sub (44 Hz) tombe là où les sound systems sonnent le mieux. Ici, « Y aller » ouvre la fiche Tonalité ; hors du tuto, elle se règle sous le piano roll de chaque piste, dans « Gamme et accords ».",
           "why": "Toutes les notes que tu poseras ensuite suivront cette gamme : rien ne sonnera faux. Pas besoin de retenir ces mots.",
           "check": "key",
           "spot": "tuto.key",

@@ -23,8 +23,8 @@
         },
         {
           "id": "tempo",
-          "text": "À toi : règle le tempo (la vitesse du morceau) sur 185 BPM, 185 battements par minute. « Je le fais » ouvre la fiche Tempo.",
-          "textPro": "À toi : règle le tempo sur 185 BPM. « Je le fais » ouvre la fiche Tempo.",
+          "text": "À toi : règle le tempo (la vitesse du morceau) sur 185 BPM, 185 battements par minute. « Y aller » ouvre la fiche Tempo.",
+          "textPro": "À toi : règle le tempo sur 185 BPM. « Y aller » ouvre la fiche Tempo.",
           "check": "tempo",
           "spot": "tempo",
           "listen": "drums:kick",
@@ -32,8 +32,8 @@
         },
         {
           "id": "key",
-          "text": "À toi : choisis la couleur du morceau, très sombre : Fa♯ phrygien. « Je le fais » ouvre la fiche Tonalité, les bons boutons y sont entourés.",
-          "textPro": "À toi : règle la tonalité sur Fa♯ phrygien : la 303 tourne sur Fa♯ et son octave, la seconde mineure Sol la fait grincer. Le kick est accordé sur Fa♯. « Je le fais » ouvre la fiche Tonalité.",
+          "text": "À toi : choisis la couleur du morceau, très sombre : Fa♯ phrygien. « Y aller » ouvre la fiche Tonalité, les bons boutons y sont entourés.",
+          "textPro": "À toi : règle la tonalité sur Fa♯ phrygien : la 303 tourne sur Fa♯ et son octave, la seconde mineure Sol la fait grincer. Le kick est accordé sur Fa♯. « Y aller » ouvre la fiche Tonalité.",
           "why": "Phrygien : une gamme sombre. Le kick et la 303 partagent la même note : ils sonnent comme un seul monstre.",
           "check": "key",
           "spot": "tuto.key",

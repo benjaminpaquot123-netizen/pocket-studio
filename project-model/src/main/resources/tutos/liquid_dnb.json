@@ -33,8 +33,8 @@
         },
         {
           "id": "tempo",
-          "text": "À toi : règle le tempo (la vitesse du morceau) sur 174 BPM, 174 battements par minute. « Je le fais » ouvre la fiche Tempo.",
-          "textPro": "À toi : règle le tempo sur 174 BPM. « Je le fais » ouvre la fiche Tempo.",
+          "text": "À toi : règle le tempo (la vitesse du morceau) sur 174 BPM, 174 battements par minute. « Y aller » ouvre la fiche Tempo.",
+          "textPro": "À toi : règle le tempo sur 174 BPM. « Y aller » ouvre la fiche Tempo.",
           "why": "Le liquid garde la vitesse de la drum & bass ; c'est la douceur des sons qui change tout.",
           "check": "tempo",
           "spot": "tempo",
@@ -43,8 +43,8 @@
         },
         {
           "id": "key",
-          "text": "À toi : une couleur douce et un peu triste. « Je le fais » ouvre la fiche Tonalité : touche « Mineure », puis « La ».",
-          "textPro": "À toi : règle la tonalité sur La mineur, gamme « Mineure », tonique « La ». La grille Fa – Mi m – La m – La m est celle du refrain de Netsky – Memory Lane, transposée. Ici, « Je le fais » ouvre la fiche Tonalité.",
+          "text": "À toi : une couleur douce et un peu triste. « Y aller » ouvre la fiche Tonalité : touche « Mineure », puis « La ».",
+          "textPro": "À toi : règle la tonalité sur La mineur, gamme « Mineure », tonique « La ». La grille Fa – Mi m – La m – La m est celle du refrain de Netsky – Memory Lane, transposée. Ici, « Y aller » ouvre la fiche Tonalité.",
           "why": "Toutes les notes que tu poseras ensuite suivront cette gamme : rien ne sonnera faux. Pas besoin de retenir ces mots.",
           "check": "key",
           "spot": "tuto.key",

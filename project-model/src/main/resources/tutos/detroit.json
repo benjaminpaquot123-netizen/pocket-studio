@@ -35,8 +35,8 @@
         },
         {
           "id": "tempo",
-          "text": "À toi : règle le tempo (la vitesse du morceau) sur 126 BPM, 126 battements par minute. « Je le fais » ouvre la fiche Tempo.",
-          "textPro": "À toi : règle le tempo sur 126 BPM. « Je le fais » ouvre la fiche Tempo.",
+          "text": "À toi : règle le tempo (la vitesse du morceau) sur 126 BPM, 126 battements par minute. « Y aller » ouvre la fiche Tempo.",
+          "textPro": "À toi : règle le tempo sur 126 BPM. « Y aller » ouvre la fiche Tempo.",
           "check": "tempo",
           "spot": "tempo",
           "listen": "drums:kick",
@@ -44,8 +44,8 @@
         },
         {
           "id": "key",
-          "text": "À toi : choisis la couleur du morceau, mélancolique mais lumineuse : La dorien. « Je le fais » ouvre la fiche Tonalité, les bons boutons y sont entourés.",
-          "textPro": "À toi : règle la tonalité sur La dorien : mineur, mais avec la sixte majeure (Fa♯) qui éclaire l'accord de Ré. La couleur de Derrick May et de Jeff Mills. « Je le fais » ouvre la fiche Tonalité.",
+          "text": "À toi : choisis la couleur du morceau, mélancolique mais lumineuse : La dorien. « Y aller » ouvre la fiche Tonalité, les bons boutons y sont entourés.",
+          "textPro": "À toi : règle la tonalité sur La dorien : mineur, mais avec la sixte majeure (Fa♯) qui éclaire l'accord de Ré. La couleur de Derrick May et de Jeff Mills. « Y aller » ouvre la fiche Tonalité.",
           "why": "Dorien : une gamme mineure avec une note claire. Toutes tes notes suivront cette gamme : les cordes sonneront tristes et chaudes à la fois.",
           "check": "key",
           "spot": "tuto.key",

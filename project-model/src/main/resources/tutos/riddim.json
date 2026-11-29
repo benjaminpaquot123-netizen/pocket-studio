@@ -26,8 +26,8 @@
         },
         {
           "id": "tempo",
-          "text": "À toi : règle le tempo (la vitesse du morceau) sur 140 BPM, 140 battements par minute. « Je le fais » ouvre la fiche Tempo.",
-          "textPro": "À toi : règle le tempo sur 140 BPM. « Je le fais » ouvre la fiche Tempo.",
+          "text": "À toi : règle le tempo (la vitesse du morceau) sur 140 BPM, 140 battements par minute. « Y aller » ouvre la fiche Tempo.",
+          "textPro": "À toi : règle le tempo sur 140 BPM. « Y aller » ouvre la fiche Tempo.",
           "why": "140, comme le dubstep : la batterie à mi-vitesse fait hocher la tête.",
           "check": "tempo",
           "spot": "tempo",
@@ -36,8 +36,8 @@
         },
         {
           "id": "key",
-          "text": "À toi : une couleur un peu triste. « Je le fais » ouvre la fiche Tonalité : touche « Mineure », puis « Mi♭ ».",
-          "textPro": "À toi : règle la tonalité sur Mi♭ mineur (Ré# mineur), gamme « Mineure », tonique « Mi♭ » : la Sub joue un seul Mi♭ très grave, 39 Hz, qui se sent plus qu'il ne s'entend. Ici, « Je le fais » ouvre la fiche Tonalité.",
+          "text": "À toi : une couleur un peu triste. « Y aller » ouvre la fiche Tonalité : touche « Mineure », puis « Mi♭ ».",
+          "textPro": "À toi : règle la tonalité sur Mi♭ mineur (Ré# mineur), gamme « Mineure », tonique « Mi♭ » : la Sub joue un seul Mi♭ très grave, 39 Hz, qui se sent plus qu'il ne s'entend. Ici, « Y aller » ouvre la fiche Tonalité.",
           "why": "Toutes les notes que tu poseras ensuite suivront cette gamme : rien ne sonnera faux. Pas besoin de retenir ces mots.",
           "check": "key",
           "spot": "tuto.key",

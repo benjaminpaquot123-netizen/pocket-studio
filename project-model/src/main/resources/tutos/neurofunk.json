@@ -31,8 +31,8 @@
         },
         {
           "id": "tempo",
-          "text": "À toi : règle le tempo (la vitesse du morceau) sur 174 BPM, 174 battements par minute. « Je le fais » ouvre la fiche Tempo.",
-          "textPro": "À toi : règle le tempo sur 174 BPM. « Je le fais » ouvre la fiche Tempo.",
+          "text": "À toi : règle le tempo (la vitesse du morceau) sur 174 BPM, 174 battements par minute. « Y aller » ouvre la fiche Tempo.",
+          "textPro": "À toi : règle le tempo sur 174 BPM. « Y aller » ouvre la fiche Tempo.",
           "why": "Le neurofunk vit entre 172 et 174 : la vitesse de la drum & bass.",
           "check": "tempo",
           "spot": "tempo",
@@ -41,8 +41,8 @@
         },
         {
           "id": "key",
-          "text": "À toi : une couleur très sombre. « Je le fais » ouvre la fiche Tonalité : touche « Phrygienne », puis « Fa# ».",
-          "textPro": "À toi : règle la tonalité sur Fa# phrygien, gamme « Phrygienne », tonique « Fa# » : le Sol, juste au-dessus de la tonique, grince ; c'est la menace du neurofunk. Ici, « Je le fais » ouvre la fiche Tonalité ; hors du tuto, elle se règle sous le piano roll de chaque piste, dans « Gamme et accords ».",
+          "text": "À toi : une couleur très sombre. « Y aller » ouvre la fiche Tonalité : touche « Phrygienne », puis « Fa# ».",
+          "textPro": "À toi : règle la tonalité sur Fa# phrygien, gamme « Phrygienne », tonique « Fa# » : le Sol, juste au-dessus de la tonique, grince ; c'est la menace du neurofunk. Ici, « Y aller » ouvre la fiche Tonalité ; hors du tuto, elle se règle sous le piano roll de chaque piste, dans « Gamme et accords ».",
           "why": "Toutes les notes que tu poseras ensuite suivront cette gamme : rien ne sonnera faux. Pas besoin de retenir ces mots.",
           "check": "key",
           "spot": "tuto.key",

@@ -666,6 +666,22 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     private val triggers = IntArray(NativeEngine.LANES)
     private val litUntil = LongArray(NativeEngine.LANES)
 
+    /**
+     * Report 3, BenStudio Test 0.22.1: an engine reading is published at the start of the next step of the app's shared
+     * grid of what moves ([com.pocketstudio.ui.MOVING_PERIOD_NS], [every] steps: 1 = about 30 a second), so the frame
+     * that shows it is the one on which the lights move anyway, never a frame drawn for it alone.
+     */
+    private suspend fun awaitMovingStep(every: Int = 1) {
+        // Rounded up: the reading lands just after the step starts, never just before it (twice in one step).
+        // The main Handler counts whole ms and can wake up to 1 ms early: 2 ms of margin keeps the wake in the new step.
+        kotlinx.coroutines.delay((com.pocketstudio.ui.nanosToMovingStep(every = every) + 999_999L) / 1_000_000L + 2L)
+    }
+
+    /** The meters' pace (20 readings a second, as before: two steps of the grid in three), on the grid all the same. */
+    private suspend fun awaitMeterStep() {
+        do awaitMovingStep() while (Math.floorMod(com.pocketstudio.ui.movingStepOf(System.nanoTime()), 3L) == 2L)
+    }
+
     /** Polls the engine about 30 times a second while the screen is visible. */
     suspend fun pollLive() {
         // The lanes' triggers are the native engine's own (a test's command sink has none).
@@ -680,7 +696,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             }
             val lit = (0 until NativeEngine.LANES).filter { litUntil[it] > now }.toSet()
             _live.value = LiveUi(NativeEngine.currentStep(), lit, NativeEngine.absoluteStep(), NativeEngine.songStep())
-            kotlinx.coroutines.delay(33)
+            awaitMovingStep()
         }
     }
 
@@ -811,7 +827,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             NativeEngine.clipStatesNow(buf)
             val now = buf.take(LivePads.ALL)
             if (now != _liveStates.value) _liveStates.value = now
-            kotlinx.coroutines.delay(33)
+            awaitMovingStep()
         }
     }
 
@@ -3265,7 +3281,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         if (!NativeEngine.isAvailable) return
         while (true) {
             _playBar.value = barNow()
-            kotlinx.coroutines.delay(120)
+            awaitMovingStep(every = 4)
         }
     }
 
@@ -5043,7 +5059,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             val step = if (_transport.value.playing) NativeEngine.transportStep() else -1
             if (step != _liveClock.value) _liveClock.value = step
             if (_transport.value.playing) drainLaunches()
-            kotlinx.coroutines.delay(33)
+            awaitMovingStep()
         }
     }
 
@@ -6137,7 +6153,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         while (true) {
             // Back to song frames when a stretched copy plays.
             _stemPosition.value = NativeEngine.stemPositionNow().let { if (it < 0) it else Math.round(it / playRatio) }
-            kotlinx.coroutines.delay(33)
+            awaitMovingStep()
         }
     }
 
@@ -8215,7 +8231,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                     loudnessFresh[NativeEngine.LOUDNESS_RECENT_PEAK] = recentPeak.update(loudnessFresh[NativeEngine.LOUDNESS_RECENT_PEAK])
                     if (!loudnessFresh.contentEquals(_loudness.value)) _loudness.value = loudnessFresh.copyOf()
                 }
-                kotlinx.coroutines.delay(50)
+                awaitMeterStep()
             }
         } finally {
             if (meterPoller === me) meterPoller = null

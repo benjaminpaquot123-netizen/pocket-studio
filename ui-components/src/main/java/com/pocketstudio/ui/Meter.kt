@@ -12,8 +12,6 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.snapshotFlow
-import androidx.compose.runtime.withFrameNanos
-import kotlinx.coroutines.delay
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -222,8 +220,8 @@ fun rememberPeakHold(level: () -> Float): MutableFloatState {
                 peakState.floatValue = peak
                 var last = -1L
                 while (peak > now) {
-                    delay(MOVING_WAIT_MS) // report 0.22.1: about 30 steps a second, not every frame
-                    withFrameNanos { t ->
+                    // Report 0.22.1 / report 3: on the app's shared grid of what moves, never on a frame of its own.
+                    withMovingFrame { t ->
                         if (holdUntil < 0L) holdUntil = t + PEAK_HOLD_NANOS
                         if (t > holdUntil && last >= 0L) peak = maxOf(now, peak - PEAK_FALL_PER_SECOND * (t - last) / 1e9f)
                         last = t

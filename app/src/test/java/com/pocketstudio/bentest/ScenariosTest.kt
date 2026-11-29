@@ -37,6 +37,8 @@ class ScenariosTest {
         var saves = true
         var listed = true
         var breakAdds = true
+        /** Touches on an action (an effect chip, a part's button) that the phone loses (report 0.22.1-3). */
+        var lostTouches = 0
         var chipShown = true
         var liveSound = true
         /** The engine reads NaN while it plays. */
@@ -163,6 +165,7 @@ class ScenariosTest {
         override fun click(tag: String) {
             touched += tag
             if (tag in UNDO_REDO && (stale > 0 || !enabled(tag))) { greyedTaps += tag; return }
+            if (lostTouches > 0 && (tag.startsWith("fx_pick_") || (tag.startsWith("part_") && !tag.startsWith("part_menu_")))) { lostTouches--; return }
             when {
                 tag.startsWith("tab_") -> { tab = tag.removePrefix("tab_"); sheet = ""; picker = false }
                 tag == "top_projects" -> where = "projects"
@@ -719,6 +722,23 @@ class ScenariosTest {
         assertEquals(Scenarios.ECHOUE, played(Studio().apply { undoWorks = false }, "partie_montee").only("partie_montee").resultat)
         assertEquals(Scenarios.ECHOUE, played(Studio().apply { undoWorks = false }, "partie_fin").only("partie_fin").resultat)
         assertEquals(Scenarios.NON_MESURE, played(Studio().apply { undoShown = false }, "partie_inserer").only("partie_inserer").resultat)
+    }
+
+    @Test
+    fun aLostTouchOnAnEffectChipOrAPartButtonIsTriedOnceMore() {
+        // Report 0.22.1-3: five effects « ne s'ajoute pas » and a part « 26 parties (attendu : 25) », the app right.
+        val fx = Studio().apply { lostTouches = 1 }
+        val e = played(fx, "effet_chorus").only("effet_chorus")
+        assertEquals(e.detail, Scenarios.PASSE, e.resultat)
+        assertEquals(2, fx.touched.count { it == "fx_pick_1_CHORUS" })
+        val part = Studio().apply { lostTouches = 1 }
+        val r = played(part, "partie_retirer").only("partie_retirer")
+        assertEquals(r.detail, Scenarios.PASSE, r.resultat)
+        assertEquals(4, part.parties)
+        // A gesture that never works stays a red: one more touch, not three.
+        val never = Studio().apply { lostTouches = 5 }
+        assertEquals(Scenarios.ECHOUE, played(never, "partie_retirer").only("partie_retirer").resultat)
+        assertEquals(2, never.touched.count { it == "part_remove_1" })
     }
 
     @Test

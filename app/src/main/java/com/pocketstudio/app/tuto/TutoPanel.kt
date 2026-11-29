@@ -1362,7 +1362,13 @@ private fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine: 
         }
         Primary.DO -> Button(onClick = actions.doIt, enabled = ui.demo == null, colors = filled, modifier = big.testTag("tuto_do")) {
             Icon(Icons.Filled.TouchApp, contentDescription = null, modifier = Modifier.size(20.dp))
-            Text("  " + tr("Je le fais"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+            // Tour 9, T26 (Pro): the key step's way to its sheet said only « Je le fais », and nothing else led to the key;
+            // the button says where it goes.
+            if (step.spot == TutoController.KEY_SPOT) {
+                Spacer(Modifier.width(8.dp))
+                Text(tr("Tonalité du morceau"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.Center, modifier = Modifier.testTag("tuto_key_chip"))
+            } else Text("  " + tr("Je le fais"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
         }
         Primary.MARK -> Button(onClick = actions.markDone, colors = filled, modifier = big.testTag("tuto_mark")) {
             Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(20.dp))

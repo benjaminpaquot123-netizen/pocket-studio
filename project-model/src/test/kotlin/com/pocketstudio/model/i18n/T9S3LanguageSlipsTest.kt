@@ -17,7 +17,7 @@ class T9S3LanguageSlipsTest {
     @Test
     fun polishTutoSaysWriteInNotesNotSave() {
         val bad = tutoAreas.flatMap { a ->
-            I18n.area(Lang.PL, a).values.filter { Regex("""\b[Zz]apisz(esz)?\b(?! utwór)""").containsMatchIn(it) }.map { "$a: $it" }
+            I18n.area(Lang.PL, a).values.filter { Regex("""(?U)\b[Zz]apisz(esz)?\b(?! utwór)""").containsMatchIn(it) }.map { "$a: $it" }
         }
         assertTrue(bad.joinToString("\n"), bad.isEmpty())
     }

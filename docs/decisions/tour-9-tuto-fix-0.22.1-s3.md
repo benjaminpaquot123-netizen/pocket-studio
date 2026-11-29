@@ -1,0 +1,5 @@
+# Tour 9, tuto fix 0.22.1 series 3: decisions
+
+One line each: choice; reason; way back.
+
+- T19 (series 3, seats e and f: « Partager » made the file, no share menu): no app change; it is the bench. Seats e and f were the second seat of a reused JVM (« PREMIER ECRAN jvm_s=600.9 / 631.9 », seats a to d at 23 s), and androidx FileProvider keeps in a static cache the folders of the first Robolectric application it saw, so `getUriForFile` threw for the second seat's files and `WavExporter.share` returned false silently. Proved without the bench: two plain Robolectric tests in one JVM sharing a file of `cache/exports/` (the first opens the chooser, the second returns false; throwaway test, not kept). In the app, every entry (thumb_share, top_share, Mix's share; renamed song, Club target, tablet + de + 130 %) opens one chooser with the M4A: Tour9ShareEveryEntryTest. The seats also played 40329fc8d, which lacks 58e17ebe7 (the share step marked by the export), hence the step that never ticked. To do in a bench lot (not touched here): HumanTester clears FileProvider's static maps before each seat, as BenchShareTest and Tour5AppProofTest do. Way back: none (test only).

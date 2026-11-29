@@ -1,0 +1,11 @@
+First read and follow docs/audits/ultra/sieges/tuto-0.22.1-4/consignes-testeur.md (method v2) and write your report with EXACTLY its template.
+SEAT=docs/audits/ultra/sieges/tuto-0.22.1-4/lotW/f (seat f, lot W; lang en, device phone360, font 100, mode -, options fresh=reel, mission tuto-pro, budget 300 gestures).
+Profile (id t02214-Wf): Irish nurse, 27, small phone, font 100 %, listens to house music while running, has never made music, does not know words like bar, bass line, kick or BPM, rushes and touches before reading. Premier lancement réel : par curiosité, choisis toi-même le mode Pro quand l'appli le demande, puis le niveau le plus simple (débutant) ; quand l'appli propose un style, choisis la house. Suis le tuto du « Bienvenue » au « Bravo », jusqu'au partage du morceau compris. Act as this person (habits, patience, vocabulary).
+Mission tuto-pro; its 3 goals (ids, the bench checks them): chap1 (1er chapitre fini), chap3 (3e chapitre fini), bravo (« Bravo » du tuto).
+Promises to check, one « promesse: » line each in your report, with its id (one line per id, never twice):
+  - id=t02214-Wf-1 | 1. Du « Bienvenue » au « Bravo » du tuto sans impasse
+  - id=t02214-Wf-2 | 2. Chaque étape dit clairement quoi toucher, sans mot de musicien non expliqué
+  - id=t02214-Wf-3 | 3. « Je le fais » fait l'étape demandée sans défaire ce que j'ai déjà posé
+  - id=t02214-Wf-4 | 4. Après l'export, « Partager » ouvre le choix de l'appli et l'étape se coche
+Your report docs/audits/ultra/sieges/tuto-0.22.1-4/lotW/f/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
+Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.

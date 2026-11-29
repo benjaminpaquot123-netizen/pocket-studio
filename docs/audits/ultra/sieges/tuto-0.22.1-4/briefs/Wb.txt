@@ -1,0 +1,11 @@
+First read and follow docs/audits/ultra/sieges/tuto-0.22.1-4/consignes-testeur.md (method v2) and write your report with EXACTLY its template.
+SEAT=docs/audits/ultra/sieges/tuto-0.22.1-4/lotW/b (seat b, lot W; lang ar, device tablet8, font 100, mode -, options fresh=reel, mission tuto-facile, budget 300 gestures).
+Profile (id t02214-Wb): طالبة مغربية، 19 سنة، جهاز لوحي 8 بوصات، خط 100 %، لم تصنع موسيقى أبدًا، لا تعرف كلمات مثل الإيقاع أو الحلقة أو BPM، تلمس كل ما يلمع وتتعلم بالتجربة والخطأ. Premier lancement réel : choisis toi-même le plus simple quand l'appli le demande. Suis le tuto du « Bienvenue » au « Bravo ». Act as this person (habits, patience, vocabulary).
+Mission tuto-facile; its 3 goals (ids, the bench checks them): chap1 (1er chapitre fini), chap3 (3e chapitre fini), bravo (« Bravo » du tuto).
+Promises to check, one « promesse: » line each in your report, with its id (one line per id, never twice):
+  - id=t02214-Wb-1 | 1. Du « Bienvenue » au « Bravo » du tuto sans impasse
+  - id=t02214-Wb-2 | 2. Tous les textes vus sont en arabe, de droite à gauche, aucun en français ni coupé
+  - id=t02214-Wb-3 | 3. Sur la tablette, l'élément montré par le tuto est visible, jamais caché par le panneau
+  - id=t02214-Wb-4 | 4. Quand une étape est ratée, le tuto dit pourquoi et quoi faire
+Your report docs/audits/ultra/sieges/tuto-0.22.1-4/lotW/b/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
+Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.

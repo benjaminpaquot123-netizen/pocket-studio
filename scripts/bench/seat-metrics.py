@@ -248,23 +248,25 @@ def _at_level(item, code):
 
 
 def _chapters_done(style, level, done):
-    """(chapters of [style]'s course at [level] whose steps are all in [done], chapters at that level)."""
+    """(chapters of [style]'s course at [level] whose steps are all in [done], chapters at that level, Bravo).
+
+    Bravo: the app's « Tuto fini : bravo ! » (TutoResume.finished): every step at that level done, Pro's
+    listening steps aside."""
     try:
         with open(os.path.join(TUTOS, f"{style}.json"), encoding="utf-8") as f:
             course = json.load(f)
     except (OSError, ValueError):
-        return None, None
+        return None, None, False
     code = "p" if level == "Pro" else "f"
     chapters = [c for c in course.get("chapters", []) if _at_level(c, code)]
-    full = 0
+    full, bravo = 0, bool(chapters)
     for c in chapters:
-        steps = [s["id"] for s in c.get("steps", []) if _at_level(s, code)]
-        if steps and all(s in done for s in steps):
+        steps = [s for s in c.get("steps", []) if _at_level(s, code)]
+        if steps and all(s["id"] in done for s in steps):
             full += 1
-    return full, len(chapters)
-
-
-TUTO_CHAPTERS = 3  # « 5 chapitres au plus » a seat: 3 whole chapters is the mission done (AUDIT-ULTRA §2)
+        if not all(s["id"] in done for s in steps if not (code == "p" and s.get("check") == "listen")):
+            bravo = False
+    return full, len(chapters), bravo
 
 
 def tuto(level):
@@ -276,17 +278,18 @@ def tuto(level):
         best = None
         for p in progress:
             done = set(p.get("done", []))
-            full, total = _chapters_done(p["style"], p["level"], done)
-            key = (p.get("level") == level, full or 0, len(done))
+            full, total, bravo = _chapters_done(p["style"], p["level"], done)
+            key = (p.get("level") == level, bravo, full or 0, len(done))
             if best is None or key > best[0]:
-                best = (key, p, full, total, len(done))
-        (right, _, _), p, full, total, steps = best
+                best = (key, p, full, total, len(done), bravo)
+        (right, _, _, _), p, full, total, steps, bravo = best
         what = f"« {p['style']} » en {p['level']} : {steps} étape(s)" + (f", {full} chapitre(s) entier(s) sur {total}" if total else " (cours introuvable)")
         if not right:
             return "partielle", what + f" (niveau demandé : {level})"
-        if full is not None and full >= min(TUTO_CHAPTERS, total or TUTO_CHAPTERS):
-            return "reussie", what
-        return ("partielle", what) if steps else ("non", what)
+        # Lot banc 0.22.1 (B1): « réussie » only with the course's Bravo; whole chapters without it are partial.
+        if bravo:
+            return "reussie", what + ", Bravo"
+        return ("partielle", what + (", sans Bravo" if total else "")) if steps else ("non", what)
     return oracle
 
 
@@ -652,8 +655,8 @@ MISSIONS = {
     "reprendre": ("Reprendre un projet 3 jours après", resume_later),
     "simple": ("Tout faire en Mode simple sans passer en Pro", simple_only),
     # Round 1 (lot banc): the missions of the round that had no oracle.
-    "tuto-facile": ("Suivre un tuto en Facile (5 chapitres au plus)", tuto("Facile")),
-    "tuto-pro": ("Suivre un tuto en Pro (5 chapitres au plus)", tuto("Pro")),
+    "tuto-facile": ("Suivre un tuto en Facile jusqu'au Bravo", tuto("Facile")),
+    "tuto-pro": ("Suivre un tuto en Pro jusqu'au Bravo", tuto("Pro")),
     "synthe": ("Faire un son de A à Z au Synthé et le poser sur deux pistes", synth),
     "libre": ("Explorer librement (explorateur)", free),
     # Lot « niveaux » (tour 8, PLAN-NIVEAUX §2): the missions of the levels 2 to 4.

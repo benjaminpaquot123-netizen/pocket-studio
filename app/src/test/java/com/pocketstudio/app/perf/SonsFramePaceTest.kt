@@ -51,6 +51,7 @@ class SonsFramePaceTest {
         val frame = 16L
         var step = 0
         var lastBucket = -1L
+        var inFrame = false
         // The engine's readings, as the real poll gives them: on the grid, a sixteenth every 4 steps (~133 ms, 112 BPM),
         // two pads lit in turn, so lights rise and fall all the time on cells and pads.
         fun run(ms: Long) {
@@ -64,13 +65,15 @@ class SonsFramePaceTest {
                         live.value = LiveUi(step % 16, setOf(step % 4, (step + 1) % 4), step, step)
                     }
                 }
-                compose.mainClock.advanceTimeBy(frame)
+                inFrame = true
+                try { compose.mainClock.advanceTimeBy(frame) } finally { inFrame = false }
                 t += frame
             }
         }
         run(1500)
         val frames = HashSet<Long>()
-        val obs = Snapshot.registerApplyObserver { changed, _ -> if (changed.isNotEmpty()) frames += compose.mainClock.currentTime / frame }
+        // A write between two frames (the engine's reading) is drawn by the next frame: it counts for that frame.
+        val obs = Snapshot.registerApplyObserver { changed, _ -> if (changed.isNotEmpty()) frames += compose.mainClock.currentTime / frame + if (inFrame) 0 else 1 }
         try { run(ms) } finally { obs.dispose() }
         return frames.size to (ms / frame).toInt()
     }

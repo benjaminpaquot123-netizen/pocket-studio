@@ -3,7 +3,6 @@ package com.pocketstudio.ui
 import android.graphics.Bitmap
 import android.os.Build
 import android.provider.Settings
-import androidx.compose.animation.core.withInfiniteAnimationFrameNanos
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -28,7 +27,6 @@ import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlin.math.PI
 import kotlin.math.cos
@@ -87,8 +85,8 @@ fun rememberBreath(playing: () -> Boolean, step: () -> Int, bpm: () -> Float): B
             var beat = Int.MIN_VALUE
             var start = 0L
             while (true) {
-                delay(MOVING_WAIT_MS) // report 0.22.1: the breath moves about 30 times a second
-                withInfiniteAnimationFrameNanos { now ->
+                // Report 0.22.1 / report 3: on the app's shared grid of what moves, with every other light.
+                withInfiniteMovingFrame { now ->
                     val s = stepOf()
                     if (s < 0) {
                         breath.level.floatValue = 0f

@@ -1416,10 +1416,14 @@ private fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine: 
             Icon(Icons.Filled.TouchApp, contentDescription = null, modifier = Modifier.size(20.dp))
             // Tour 9, T26 (Pro): the key step's way to its sheet said only « Je le fais », and nothing else led to the key;
             // the button says where it goes.
+            // Series 4, N11: the step's words name « Y aller »; the button says it too, its way under it.
             if (step.spot == TutoController.KEY_SPOT) {
                 Spacer(Modifier.width(8.dp))
-                Text(tr("Tonalité du morceau"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold,
-                    textAlign = TextAlign.Center, modifier = Modifier.testTag("tuto_key_chip"))
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(tr("Y aller"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+                    Text(tr("Tonalité du morceau"), style = MaterialTheme.typography.labelMedium,
+                        textAlign = TextAlign.Center, modifier = Modifier.testTag("tuto_key_chip"))
+                }
             } else Text("  " + tr("Y aller"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
         }
         Primary.MARK -> Button(onClick = actions.markDone, colors = filled, modifier = big.testTag("tuto_mark")) {

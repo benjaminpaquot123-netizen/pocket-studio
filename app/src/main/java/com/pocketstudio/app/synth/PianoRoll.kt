@@ -1604,15 +1604,14 @@ private fun TutoNotesLeft(
             )
             val way = com.pocketstudio.model.tuto.TutoRollHint.way(aimed, shown, barSteps)
             val also = com.pocketstudio.model.tuto.TutoRollHint.also(aimed, shown, barSteps)
-            // Tour 8 T0a/T0b (seat b, ja: « あと 8 個 » over 7 in sight, the 8th below the rows): the dotted notes in
-            // sight while some are, the arrow of [also] saying one more is elsewhere; all of them when none is in sight.
-            val count = com.pocketstudio.model.tuto.TutoRollHint.counted(aimed, shown, barSteps)
-            Triple(way, also, count)
+            way to also
         }
     }
     val way = ways.first
     val also = ways.second
-    val count = if (left.isEmpty()) 0 else ways.third
+    // Tour 9 T5: every dotted note left, wherever the roll is (it said « Encore 9 » then « Encore 2 » as the roll was
+    // scrolled, nothing written); the arrows of [way] and [also] still say where the ones out of sight are.
+    val count = left.size
     // The bar at the middle of the screen (the one the eye is on); Tour 6 lot 1 (N5): the bar of the next dotted note when it
     // is in sight (« Je le fais » put the last note of bar 2 near the left edge, the line said « mesure 3/8 »).
     val bar by remember(stepPx, barSteps, bars, left) {

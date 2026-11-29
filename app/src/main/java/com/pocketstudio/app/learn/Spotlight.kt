@@ -126,6 +126,18 @@ class SpotRegistry {
         return true
     }
 
+    /**
+     * Tour 9, T22: [targets] in the order a reveal tries them. Those that keep others of [targets] in sight with them
+     * ([Modifier.spot]'s revealFrom: a step's two knobs) come first, the lowest on the screen first, so the others,
+     * above it, come along (Plaits draws « Résonance » over « Coupure »); any other order is kept as it is.
+     */
+    fun revealOrder(targets: List<String>): List<String> {
+        val linked = targets.mapNotNull { id -> (spots[id]?.owner as? SpotNode)?.takeIf { n -> n.revealFrom.any { it in targets } }?.let { id to it.windowTop } }
+        if (linked.isEmpty()) return targets
+        val first = linked.sortedByDescending { it.second }.map { it.first }
+        return first + targets.filter { it !in first }
+    }
+
     /** Where control [id] is in the window (null: not on the screen). A [id] ending with « * » matches a prefix. */
     fun find(id: String): Rect? {
         val match = if (id.endsWith("*")) spots.entries.firstOrNull { it.key.startsWith(id.dropLast(1)) }?.value else spots[id]
@@ -220,6 +232,15 @@ internal class SpotNode(var id: String, var label: String?, var revealFrom: List
                     androidx.compose.runtime.withFrameNanos { }
                     val shown = registry?.find(id)
                     if (shown != null && shown.top > windowTop + 2f) bringIntoView { Rect(0f, -fade, width, minOf(height, 1f)) }
+                    // Tour 9, T27 (a knob in the low room over the tuto's panel, phone at 130 %): with the fade and the margin
+                    // kept, its foot (the slider) stayed under the panel though it fits whole over it; then whole, its foot
+                    // right on the panel's top (part of it in the page's fade). A no-op when it is not cut by the panel or
+                    // taller than the room over it.
+                    val r = registry
+                    val now = r?.find(id)
+                    if (r != null && now != null && r.windowHeight > 0f && r.coverTop < r.windowHeight && now.bottom < windowTop + height - 1f &&
+                        now.bottom >= r.coverTop - 1f && height <= r.coverTop - (now.top - fade)
+                    ) bringIntoView { Rect(0f, 0f, width, height + (r.windowHeight - r.coverTop)) }
                 } else bringIntoView()
             }
         }
@@ -474,15 +495,25 @@ private fun androidx.compose.foundation.layout.BoxScope.BoxLayoutHalf(target: Re
  * frames to put it), then, once the scroll settled, recorded for the tests ([SpotChecks]).
  */
 suspend fun revealAndCheck(registry: SpotRegistry, targets: List<String>) {
+    val found = revealTargets(registry, targets)
+    SpotChecks.record(registry, targets, found)
+}
+
+/**
+ * [revealAndCheck] without the record: the first of [targets] there (in [SpotRegistry.revealOrder]) scrolled into view
+ * above the tuto's panel; false when none came on the screen in time. Tour 9, T27: « Régler le son de la piste ↓ »
+ * lands on the knobs a step names this way.
+ */
+suspend fun revealTargets(registry: SpotRegistry, targets: List<String>): Boolean {
     var found = false
     for (i in 0 until REVEAL_TRIES) {
-        if (targets.any { registry.reveal(it) }) { found = true; break }
+        if (registry.revealOrder(targets).any { registry.reveal(it) }) { found = true; break }
         kotlinx.coroutines.delay(REVEAL_WAIT_MS)
     }
     kotlinx.coroutines.delay(REVEAL_SETTLE_MS)
     // A screen too short for what is over the target too (the cells' line, the tuto's panel unfolded): the target alone, it comes first.
-    if (found && registry.hidden(targets) != null && targets.any { registry.reveal(it, withHead = false) }) kotlinx.coroutines.delay(REVEAL_SETTLE_MS)
-    SpotChecks.record(registry, targets, found)
+    if (found && registry.hidden(targets) != null && registry.revealOrder(targets).any { registry.reveal(it, withHead = false) }) kotlinx.coroutines.delay(REVEAL_SETTLE_MS)
+    return found
 }
 
 /** A scroll into view takes this long at most. */

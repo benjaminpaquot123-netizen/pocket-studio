@@ -34,7 +34,9 @@ internal fun PlaitsPanel(ui: InstrumentUi) {
     )
     PlaitsPatch.FAMILIES.forEach { (family, models) ->
         val look = SoundLooks.of(family)
-        FoldSection(tr(family), color = look.color, foldKey = "Plaits : $family", spacing = 8.dp, subtle = true) {
+        // Tour 9, series 3, N8: a melody's sound showed drum buttons up front; the drums start folded (open on a drum sound).
+        val drums = family == "Batterie" && p.model !in models
+        FoldSection(tr(family), color = look.color, foldKey = "Plaits : $family", spacing = 8.dp, subtle = true, startFolded = drums) {
             TileGrid(models.size) { k, m ->
                 val model = models[k]
                 SoundTile(

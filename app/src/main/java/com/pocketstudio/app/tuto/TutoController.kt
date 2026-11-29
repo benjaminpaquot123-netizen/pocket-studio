@@ -1049,7 +1049,7 @@ class TutoController(
         }
         // Tour 9, F037 (t9-42, t9-55): the step's work taken away while it is shown (Annuler took back the part it
         // made): to do again, its « Bravo » and what was made said no more, its button back.
-        else if (_ui.value?.current?.id == u.current.id && u.current.id in now.progress.done && TutoPlay.undone(u.current, p, t)) {
+        else if (_ui.value?.current?.id == u.current.id && u.current.id in now.progress.done && TutoPlay.takenBack(u.current, p, t)) {
             save(now.progress.copy(done = now.progress.done - u.current.id))
             _ui.value = _ui.value?.copy(bravo = false, already = false, made = null)
         }

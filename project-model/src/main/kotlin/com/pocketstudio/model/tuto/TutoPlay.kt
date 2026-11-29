@@ -127,7 +127,7 @@ object TutoPlay {
      * its tick ([undone]), what the steps after it changed is not undoing it.
      */
     fun takenBack(step: TutoStep, p: Project, target: TutoTarget): Boolean =
-        undone(step, p, target)
+        undone(step, p, target) || !step.check.startsWith("changed:") && asksAGesture(step) && !done(step, p, target, null)
 
     /**
      * Whether the words of [step] ask for a gesture in the project beyond its main button: not a part to make

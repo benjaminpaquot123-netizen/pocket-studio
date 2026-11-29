@@ -1,0 +1,38 @@
+Écran 98 (540x1170)
+bouton (dossier ouvert) ✓ @ 100,42
+bouton « Simple » @ 246,42
+bouton ● @ 336,42
+bouton ▶ « cette partie » @ 415,42
+icône ⋮ @ 495,42
+bouton « 132 Tempo » @ 60,123
+bouton « ? » @ 495,123
+image ← @ 10,189
+onglet « Acid 303 Boucle acide » [coupé] @ 96,188
+bouton « Basse Plaits » @ 244,188
+bouton « Accords Son court » ⋮ @ 418,188
+image → @ 529,189
+texte « Le stab (un accord court) Chapitre 6/15 · Étape 3/3 · Facile » @ 177,303
+icône (liste) « Chapitres » @ 390,303
+icône ⌄ @ 483,303
+texte « À toi : touche la note du bas de chaque accord en pointillé de la mesure 4 (un cran plus haut), puis « Copier » encore. » [coupé] @ 270,453
+texte « ▸ Pourquoi ? » @ 270,528
+icône « Lire la suite » ⌄ @ 270,582
+bouton (doigt qui touche) «   Je le fais » @ 270,675
+bouton ▶ «  Écouter l'exemple » @ 142,773
+bouton (œil) «  Montre-moi » @ 397,773
+icône ← «  Précédent » @ 127,868
+icône « Suivant  » → @ 432,868
+icône ↶ « Annuler » @ 57,953
+image ↷ @ 152,940
+bouton ▶ « le morceau » @ 267,953
+texte « 132 Tempo » @ 387,953
+icône ⋮ « Plus » @ 484,953
+onglet (lignes et note) « Mon morceau » @ 49,1050
+onglet (quatre carrés) « Rythme » @ 160,1050
+onglet (touches de piano) « Clavier » [sélectionné] @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Partager » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

@@ -1,0 +1,28 @@
+Écran 17 (588x1278)
+dessin @ 294,36
+texte « Tonalidad del tema » @ 215,139
+texte « Cerrar » @ 485,139
+texte « Tonalidad del tema: Do · Frigio » @ 294,277
+texte « Escala » @ 85,376
+bouton « Mayor » @ 105,455
+bouton « Menor » @ 277,455
+bouton « Dórico » @ 451,455
+bouton « Penta menor » @ 168,536
+bouton « Penta mayor » @ 167,617
+bouton « Blues » @ 392,617
+bouton ✓ « Frigio » [sélectionné] @ 115,698
+bouton « Menor armónica » @ 205,779
+texte « Tónica » @ 87,858
+bouton ✓ « Do » [sélectionné] @ 85,937
+bouton « Do♯ » @ 212,937
+bouton « Re » @ 321,937
+bouton « Mi♭ » @ 423,937
+bouton « Mi » @ 66,1018
+bouton « Fa » @ 159,1018
+bouton « Fa♯ » @ 263,1018
+bouton « Sol » @ 375,1018
+bouton « La♭ » @ 482,1018
+bouton « La » @ 66,1099
+bouton « Si♭ » @ 161,1099
+bouton « Si » @ 253,1099
+image (rond coché) @ 58,1256

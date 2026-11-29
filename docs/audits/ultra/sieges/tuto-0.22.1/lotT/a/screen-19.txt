@@ -1,0 +1,46 @@
+Écran 19 (540x1170)
+bouton (dossier ouvert) ✓ @ 100,42
+bouton « Simple » @ 246,42
+bouton ● @ 336,42
+bouton ▶ « cette partie » @ 415,42
+icône ⋮ @ 495,42
+bouton « 132 Tempo » @ 60,123
+bouton « ? » @ 495,123
+icône « Partie : A » ▾ @ 96,198
+bouton « Grosse caisse 1 FX » @ 78,294
+bouton « Grosse caisse 2 » @ 206,294
+bouton « Caisse » @ 334,294
+bouton « Grondement grave FX » @ 462,294
+bouton « Claquement de mains FX » @ 78,384
+bouton « Charley G 30 » @ 206,384
+bouton « Charley ouvert D 30 » @ 334,384
+bouton « Tom grave » @ 462,384
+bouton « Tom médium D 45 » @ 78,474
+bouton « Tom aigu » @ 206,474
+bouton « Bord de caisse FX D 50 » @ 334,474
+bouton « Cloche » @ 462,474
+bouton « Cymbale D 40 » @ 78,564
+bouton « Maracas G 50 » @ 206,564
+bouton « Conga » @ 334,564
+bouton « Laser » @ 462,564
+texte « Les pads sonnent, les cases gardent les coups. Appui long : changer le son. » [coupé] @ 384,632
+bouton ▾ « Kit : Perso » [coupé] @ 126,650
+texte « La vitesse et la couleur du morceau Chapitre 1/15 · Fait · Facile » @ 177,724
+icône (liste) « Chapitres » @ 390,724
+icône ⌃ @ 483,724
+icône (coupe) « Bravo, chapitre fini ! » @ 148,857
+icône « Chapitre suivant » → @ 397,857
+icône ↶ « Annuler » @ 57,953
+image ↷ @ 152,940
+bouton ▶ « le morceau » @ 267,953
+texte « 132 Tempo » @ 387,953
+icône ⋮ « Plus » @ 484,953
+onglet (lignes et note) « Mon morceau » @ 49,1050
+onglet (quatre carrés) « Rythme » [sélectionné] @ 160,1050
+onglet (touches de piano) « Clavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Partager » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

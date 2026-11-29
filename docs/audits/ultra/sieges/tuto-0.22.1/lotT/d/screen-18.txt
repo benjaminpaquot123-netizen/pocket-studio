@@ -1,0 +1,49 @@
+Écran 18 (616x1371)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 117,42
+texte « Pro » @ 262,42
+bouton « A » ▾ @ 337,42
+bouton ● @ 412,42
+bouton ▶ « cette partie » @ 491,42
+icône (trois points reliés) @ 571,42
+bouton « 132  BPM » @ 73,114
+bouton « ? » @ 571,114
+onglet « Batterie 16 pads » [sélectionné] @ 81,183
+onglet « Acid 303 Boucle acide » @ 251,183
+onglet « Voix Micro » @ 406,183
+onglet « Remix Séparer » @ 533,183
+image → @ 605,184
+texte « Partie : A » @ 67,243
+bouton « Métronome » [coupé] @ 125,276
+bouton « Décompte » [coupé] @ 296,276
+bouton « ? » [coupé] @ 406,275
+bouton « Effets » [coupé] @ 522,279
+texte « Swing » @ 77,334
+bouton « ? » @ 133,333
+texte « 7 % » @ 553,333
+texte « Cible : 7 % » @ 92,380
+texte « − » @ 85,442
+texte « + » @ 530,442
+curseur [état « 7 % », à 7 %, poignée @ 141,442] @ 308,442
+texte « Le tempo et la tonalité Chapitre 1/16 · Fait · Pro » @ 221,549
+icône (liste) « Chapitres » @ 472,549
+icône ⌄ @ 559,549
+image (coupe) @ 57,653
+texte « Bravo, chapitre fini ! » @ 194,639
+texte « Chapitre suivant : « Le kick et le grondement ». » @ 303,667
+icône ← @ 57,1068
+bouton ▶ «  Écouter l'exemple » @ 223,1068
+bouton « Chapitre suivant  » → @ 471,1068
+icône ↶ « Annuler » @ 74,1155
+icône ↷ « Rétablir » [désactivé] @ 184,1155
+bouton ▶ « le morceau » @ 302,1155
+texte « 132 Tempo » @ 426,1155
+icône (trois points reliés) « Partager » @ 542,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

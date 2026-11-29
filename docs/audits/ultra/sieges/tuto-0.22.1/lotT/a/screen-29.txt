@@ -1,0 +1,52 @@
+Écran 29 (540x1170)
+bouton (dossier ouvert) ✓ @ 100,42
+bouton « Simple » @ 246,42
+bouton ● @ 336,42
+bouton ▶ « cette partie » @ 415,42
+icône ⋮ @ 495,42
+bouton « 132 Tempo » @ 60,123
+bouton « ? » @ 495,123
+icône « Partie : A » ▾ @ 96,198
+bouton « 1 » [état « coup, force 100 % »] @ 67,292
+bouton [état « vide »] @ 124,292
+bouton [état « vide »] @ 182,292
+bouton [état « vide »] @ 240,292
+bouton « 2 » [état « coup, force 100 % »] @ 298,292
+bouton [état « vide »] @ 356,292
+bouton [état « vide »] @ 414,292
+bouton [état « vide »] @ 472,292
+bouton « 3 » [état « coup, force 100 % »] @ 67,363
+bouton [état « vide »] @ 124,363
+bouton [état « vide »] @ 182,363
+bouton [état « vide »] @ 240,363
+bouton « 4 » [état « coup, force 100 % »] @ 298,363
+bouton [état « vide »] @ 356,363
+bouton [état « vide »] @ 414,363
+bouton [état « vide »] @ 472,363
+texte « Remplir » @ 87,444
+texte « tout » @ 176,444
+texte « 1/2 » @ 255,444
+texte « 1/4 » @ 330,444
+texte « Décalage » @ 108,516
+texte « ⇠ » @ 204,516
+texte « ⇢ » @ 279,516
+texte « Effacer » @ 380,516
+texte « Touche une case pour ajouter un coup, glisse le doigt pour en peindre plusieurs. Appui long sur un coup : force et roulements (×2 à ×8). » [coupé] @ 270,590
+texte « Le kick et le grondement Chapitre 2/15 · Étape 3/4 · Facile » @ 177,706
+icône (liste) « Chapitres » @ 390,706
+icône ⌃ @ 483,706
+icône (rond coché) « Réussi Étape suivante » → @ 270,857
+icône ↶ « Annuler » @ 57,953
+image ↷ @ 152,940
+bouton ▶ « le morceau » @ 267,953
+texte « 132 Tempo » @ 387,953
+icône ⋮ « Plus » @ 484,953
+onglet (lignes et note) « Mon morceau » @ 49,1050
+onglet (quatre carrés) « Rythme » [sélectionné] @ 160,1050
+onglet (touches de piano) « Clavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Partager » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

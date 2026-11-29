@@ -1,0 +1,33 @@
+Écran 99 (588x1278)
+icône (dossier ouvert) ✓ @ 125,42
+bouton « Simple » @ 295,42
+bouton ● @ 384,42
+bouton ▶ « esta parte » @ 463,42
+icône ⋮ @ 543,42
+bouton « 132 Tempo » @ 83,144
+bouton « ? » @ 543,144
+texte « El stab (un acorde corto) Capítulo 6/15 · Paso 3/3 · Fácil » @ 200,324
+icône (liste) « Capítulos » @ 437,324
+icône ⌄ @ 531,324
+texte « Te toca: toca la nota de abajo punteada de cada acorde del compás 4 (un escalón más arriba) y luego “Copiar” otra vez. » [coupé] @ 294,490
+texte « ▸ ¿Por qué? » @ 294,559
+icône « Seguir leyendo » ⌄ @ 294,622
+bouton (doigt qui touche) «   Lo hago yo » @ 294,713
+bouton ▶ «  Escuchar el ejemplo » @ 154,816
+bouton (œil) «  Muéstramelo » @ 433,816
+icône ← «  Anterior » @ 136,919
+icône « Siguiente  » → @ 440,919
+texte « 132 Tempo » @ 428,1022
+icône ↶ « Deshacer » @ 51,1023
+image ↷ @ 140,1011
+icône ▶ « la canción » @ 274,1023
+icône ⋮ « Más » @ 537,1022
+onglet (lignes et note) « Mi canción » @ 54,1146
+onglet (quatre carrés) « Ritmo » @ 174,1146
+onglet (touches de piano) « Teclado » [sélectionné] @ 294,1146
+onglet (curseurs) « Mix » @ 414,1146
+onglet (trois points reliés) « Compartir » @ 534,1146
+texte « ●  REC » @ 297,1248
+texte « ✎  Anotar » @ 428,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 127,1248

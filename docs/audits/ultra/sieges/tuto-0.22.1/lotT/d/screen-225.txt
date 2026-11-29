@@ -1,0 +1,45 @@
+Écran 225 (616x1371)
+icône (dossier ouvert) ✓ « Mon morceau Sauvegardé » @ 156,42
+texte « Pro » @ 340,42
+bouton ● @ 412,42
+bouton ▶ « cette partie » @ 491,42
+icône (trois points reliés) @ 571,42
+bouton « 132  BPM » @ 73,114
+icône « Intro mes. 1/128 » ▾ @ 228,114
+bouton (flèches en boucle) « Boucler » [état « désactivé »] @ 453,114
+bouton « ? » @ 571,114
+image (courbe) @ 0,0
+bouton « Avancé Piste par piste · FLAC · MIDI · 48 kHz · 24 bits » ⌄ [coupé] @ 308,167
+bouton « Créer le fichier du morceau » @ 308,239
+texte « Sauvegardé dans Musique › BenStudio : Mon-morceau-club-20261129-084629.wav » @ 308,314
+texte « ✓ Prêt à partager » @ 132,368
+texte « Durée : 3 min 53 s » @ 125,399
+texte « Niveau : à la cible (Club) » @ 154,429
+texte « Crête : sous la limite, pas de saturation » @ 218,459
+texte « WAV, 48 kHz, 24 bits » @ 137,489
+bouton « ? » @ 399,536
+texte « −8,0 LUFS intégrés · crête −3,5 dBTP » @ 210,536
+texte « Cible : Club · −8 LUFS » @ 143,583
+bouton « Partager » @ 308,645
+texte « Partage ton morceau Tuto fini : bravo ! · Pro » @ 221,729
+icône (liste) « Chapitres » @ 472,729
+icône ⌄ @ 559,729
+image (coupe) @ 42,828
+texte « Bravo, ton morceau est fini ! Tu peux tout réécouter et continuer à le changer. » @ 335,828
+bouton ▶ «  Écouter mon morceau » @ 308,909
+bouton ↺ «  Recommencer le tuto » @ 308,990
+bouton ✕ «  Fermer le tuto » @ 308,1071
+icône ↶ « Annuler » @ 74,1155
+icône ↷ « Rétablir » [désactivé] @ 184,1155
+bouton ▶ « le morceau » @ 302,1155
+texte « 132 Tempo » @ 426,1155
+icône (trois points reliés) « Partager » @ 542,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » @ 181,1251
+onglet (curseurs) « Mix » [sélectionné] @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

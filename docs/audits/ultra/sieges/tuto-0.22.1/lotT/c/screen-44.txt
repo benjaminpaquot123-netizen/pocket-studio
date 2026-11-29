@@ -1,0 +1,51 @@
+Écran 44 (588x1278)
+icône (dossier ouvert) ✓ @ 125,42
+bouton « Simple » @ 295,42
+bouton ● @ 384,42
+bouton ▶ « esta parte » @ 463,42
+icône ⋮ @ 543,42
+bouton « 132 Tempo » @ 83,144
+bouton « ? » @ 543,144
+icône « Parte: A » ▾ @ 110,240
+texte « Palmada · Queda 1 casilla punteada aquí » [coupé] @ 298,285
+bouton « 1 » [état « vacío »] @ 70,342
+bouton [état « vacío »] @ 133,342
+bouton [état « vacío »] @ 197,343
+bouton [état « vacío »] @ 261,343
+bouton « 2 » [état « golpe, fuerza 100 % »] @ 325,343
+bouton [état « vacío »] @ 389,343
+bouton [état « vacío »] @ 453,343
+bouton [état « vacío »] @ 517,343
+bouton « 3 » [état « vacío »] @ 70,421
+bouton [état « vacío »] @ 133,421
+bouton [état « vacío »] @ 197,422
+bouton [état « vacío »] @ 261,422
+bouton « 4 » [état « golpe, fuerza 100 % »] @ 325,422
+bouton [état « vacío »] @ 389,422
+bouton [état « vacío »] @ 453,422
+bouton [état « vacía, punteada: mantén pulsado »] @ 517,422
+texte « Rellenar » @ 115,507
+texte « todo » @ 247,507
+texte « 1/2 » @ 346,507
+texte « 1/4 » @ 431,507
+texte « Desplazamiento » @ 194,579
+texte « ⇠ » @ 377,579
+texte « ⇢ » @ 452,579
+texte « Borrar » @ 114,651
+texte « Toca una casilla para añadir un golpe, desliza el dedo para pintar varios. Mantén pulsado un golpe: fuerza y redobles (×2 a ×8). » [coupé] @ 294,752
+icône « Te toca: pon en “Suave” este último golpe del pad “Palmada”. Leer » ⌃ @ 258,897
+icône ⌃ @ 531,897
+texte « 132 Tempo » @ 428,1022
+icône ↶ « Deshacer » @ 51,1023
+image ↷ @ 140,1011
+icône ▶ « la canción » @ 274,1023
+icône ⋮ « Más » @ 537,1022
+onglet (lignes et note) « Mi canción » @ 54,1146
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 174,1146
+onglet (touches de piano) « Teclado » @ 294,1146
+onglet (curseurs) « Mix » @ 414,1146
+onglet (trois points reliés) « Compartir » @ 534,1146
+texte « ●  REC » @ 297,1248
+texte « ✎  Anotar » @ 428,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 127,1248

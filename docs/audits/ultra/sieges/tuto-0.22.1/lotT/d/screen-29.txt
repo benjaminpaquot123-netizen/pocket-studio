@@ -1,0 +1,61 @@
+Écran 29 (616x1371)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 117,42
+texte « Pro » @ 262,42
+bouton « A » ▾ @ 337,42
+bouton ● @ 412,42
+bouton ▶ « cette partie » @ 491,42
+icône (trois points reliés) @ 571,42
+bouton « 132  BPM » @ 73,114
+bouton « ? » @ 571,114
+onglet « Batterie 16 pads » [sélectionné] @ 81,183
+onglet « Acid 303 Boucle acide » @ 251,183
+onglet « Voix Micro » @ 406,183
+onglet « Remix Séparer » @ 533,183
+image → @ 605,184
+texte « Partie : A » @ 67,243
+texte « Rumble · Encore 1 case en pointillé ici » [coupé] @ 253,271
+bouton « 1 » [état « coup, force 100 % »] @ 73,351
+bouton [état « vide »] @ 141,351
+bouton [état « vide »] @ 208,350
+bouton [état « vide »] @ 275,350
+bouton « 2 » [état « coup, force 100 % »] @ 342,350
+bouton [état « vide »] @ 409,350
+bouton [état « vide »] @ 476,350
+bouton [état « vide »] @ 543,350
+bouton « 3 » [état « coup, force 100 % »] @ 73,435
+bouton [état « vide »] @ 141,435
+bouton [état « vide »] @ 208,434
+bouton [état « vide »] @ 275,434
+bouton « 4 » [état « vide, en pointillé : à toucher »] @ 342,434
+bouton [état « vide »] @ 409,434
+bouton [état « vide »] @ 476,434
+bouton [état « vide »] @ 543,434
+bouton « Coups » [sélectionné] @ 100,522
+bouton « Roulements » @ 249,522
+bouton « Place » @ 394,522
+bouton « Hauteur » @ 513,522
+texte « Le kick et le grondement Chapitre 2/16 · Étape 4/4 · Pro » @ 221,615
+icône (liste) « Chapitres » @ 472,615
+icône ⌄ @ 559,615
+texte « À toi : sur le pad « Rumble », pose un coup sur chaque temps : un second kick long, noyé de réverbe et saturé, filtré sous 200 Hz, que la pompe baisse à chaque kick. » [coupé] @ 308,714
+texte « ▸ Pourquoi ? » @ 308,774
+icône « Lire la suite » ⌄ @ 308,822
+bouton (doigt qui touche) «   Je le fais » @ 308,906
+bouton ▶ «  Écouter l'exemple » @ 161,990
+bouton (œil) «  Montre-moi » @ 454,990
+icône ← «  Précédent » @ 107,1071
+icône « Suivant  » → @ 521,1071
+icône ↶ « Annuler » @ 74,1155
+icône ↷ « Rétablir » [désactivé] @ 184,1155
+bouton ▶ « le morceau » @ 302,1155
+texte « 132 Tempo » @ 426,1155
+icône (trois points reliés) « Partager » @ 542,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

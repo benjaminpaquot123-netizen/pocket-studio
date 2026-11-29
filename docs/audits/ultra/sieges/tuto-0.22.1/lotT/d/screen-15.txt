@@ -1,0 +1,30 @@
+Écran 15 (616x1371)
+dessin @ 308,471
+texte « Fermer » @ 537,543
+texte « Tonalité du morceau » @ 253,543
+texte « Tonalité du morceau : Fa · Phrygienne » @ 210,609
+texte « Gamme » @ 63,654
+bouton « Majeure » @ 88,720
+bouton « Mineure » @ 225,720
+bouton « Dorienne » @ 368,720
+bouton « Penta mineure » @ 123,801
+bouton « Penta majeure » @ 331,801
+bouton « Blues » @ 488,801
+bouton ✓ « Phrygienne » [sélectionné] @ 124,882
+bouton « Mineure harmonique » @ 369,882
+texte « Tonique » @ 65,948
+bouton « Do » @ 63,1014
+bouton « Do♯ » @ 151,1014
+bouton « Ré » @ 239,1014
+bouton « Mi♭ » @ 326,1014
+bouton « Mi » @ 413,1014
+bouton ✓ « Fa » [sélectionné] @ 508,1014
+bouton « Fa♯ » @ 63,1095
+bouton « Sol » @ 150,1095
+bouton « La♭ » @ 237,1095
+bouton « La » @ 324,1095
+bouton « Si♭ » @ 411,1095
+bouton « Si » @ 498,1095
+image (rond coché) @ 58,1194
+texte « Réussi ! La couleur du morceau est choisie. » @ 330,1194
+bouton « Revenir au tuto » @ 308,1296

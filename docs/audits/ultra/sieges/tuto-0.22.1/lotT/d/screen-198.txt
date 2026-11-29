@@ -1,0 +1,18 @@
+Écran 198 (616x1371)
+texte « Que veux-tu faire bouger ? » @ 280,183
+texte « 1. Choisis la piste : » @ 145,246
+bouton « Batterie » @ 122,315
+bouton « Acid 303 » @ 281,315
+bouton « Basse » @ 431,315
+bouton « Accords » @ 126,396
+bouton « Mélodie » [sélectionné] @ 283,396
+bouton « Remix » @ 429,396
+bouton « Réverbe et écho communs » @ 218,477
+texte « 2. Ce qui bouge sur « Mélodie » : » @ 216,546
+texte « Mélodie » @ 115,597
+bouton « Filtre (balayage) Ajoute un filtre à cette piste et fais-le s'ouvrir ou se fermer : l'effet qu'on entend le plus. » @ 308,678
+bouton « Volume Plus fort ou moins fort : fondus, entrées, coupures. » @ 308,784
+bouton « Envoi réverbe Plus ou moins de réverbe : de l'espace, du lointain. » @ 308,877
+bouton « Envoi écho Plus ou moins d'écho : des répétitions en rythme. » @ 308,970
+texte « Voir 1 autre réglage » @ 167,1056
+texte « Fermer » @ 510,1164

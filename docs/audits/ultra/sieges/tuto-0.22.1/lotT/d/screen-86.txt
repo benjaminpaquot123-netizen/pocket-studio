@@ -1,0 +1,53 @@
+Écran 86 (616x1371)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 117,42
+texte « Pro » @ 262,42
+bouton « A » ▾ @ 337,42
+bouton ● @ 412,42
+bouton ▶ « cette partie » @ 491,42
+icône (trois points reliés) @ 571,42
+bouton « 132  BPM » @ 73,114
+bouton « ? » @ 571,114
+onglet « Acid 303 Boucle acide » [coupé] @ 31,186
+onglet « Voix Micro » @ 105,186
+onglet « Remix Séparer » @ 235,186
+bouton « Basse Plaits » @ 363,186
+bouton « Accords Pluck » ⋮ @ 510,186
+image ← @ 10,187
+image → @ 605,187
+texte « Partie : A » @ 67,249
+dessin @ 69,285
+texte « Do3 » @ 69,315
+dessin @ 69,345
+dessin @ 69,375
+dessin @ 69,405
+dessin @ 69,435
+dessin @ 69,465
+dessin @ 69,495
+dessin @ 69,525
+dessin @ 69,555
+dessin @ 69,585
+dessin [coupé] @ 335,435
+texte « Le stab (accords) Chapitre 6/16 · Étape 2/2 · Pro » @ 221,648
+icône (liste) « Chapitres » @ 472,648
+icône ⌄ @ 559,648
+texte « À toi : « Copier sur les mesures suivantes », puis écris la mesure 4 sur Sol♭ majeur (le ♭II) et « Copier » encore. » @ 308,765
+texte « ▸ Pourquoi ? » @ 308,843
+bouton ⊕ «   Copier sur les mesures suivantes » @ 308,906
+bouton ▶ «  Écouter l'exemple » @ 161,990
+bouton (œil) «  Montre-moi » @ 454,990
+icône ← «  Précédent » @ 107,1071
+icône « Suivant  » → @ 521,1071
+icône ↶ « Annuler » @ 74,1155
+icône ↷ « Rétablir » [désactivé] @ 184,1155
+bouton ▶ « le morceau » @ 302,1155
+texte « 132 Tempo » @ 426,1155
+icône (trois points reliés) « Partager » @ 542,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

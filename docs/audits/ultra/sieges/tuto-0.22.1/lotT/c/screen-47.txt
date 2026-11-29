@@ -1,0 +1,18 @@
+Écran 47 (588x1278)
+texte « Grabar » @ 63,26
+texte « Más opciones » @ 101,52
+texte « Mis proyectos » @ 101,52
+texte « Partes y pistas » @ 101,52
+texte « Tocar, grabar » @ 101,52
+texte « Archivo o vídeo » @ 101,52
+texte « Reproducir esta parte » @ 394,139
+texte « Tempo » @ 84,229
+texte « Desliza para colocar » @ 294,487
+bouton « Ocultar las etiquetas » @ 150,865
+bouton « 🐞 Informar de un error » @ 450,865
+texte « Volúmenes » @ 414,1026
+texte « Batería » @ 174,1052
+texte « ●  REC » @ 297,1248
+texte « ✎  Anotar » @ 428,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 127,1248

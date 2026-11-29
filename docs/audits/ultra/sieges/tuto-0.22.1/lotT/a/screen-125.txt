@@ -1,0 +1,33 @@
+Écran 125 (540x1170)
+bouton (dossier ouvert) ✓ @ 100,42
+bouton « Simple » @ 246,42
+bouton ● @ 336,42
+bouton ▶ « cette partie » @ 415,42
+icône ⋮ @ 495,42
+bouton « 132 Tempo » @ 60,123
+bouton « ? » @ 495,123
+texte « Ajouter : » [coupé] @ 98,180
+texte « Comprendre les parties Chapitre 9/15 · Étape 1/7 · Facile » @ 177,303
+icône (liste) « Chapitres » @ 390,303
+icône ⌄ @ 483,303
+texte « Une brique, c'est la boucle d'un seul instrument (le kick, la basse). Une partie, ce sont plusieurs briques qui jouent ensemble. » @ 270,499
+texte « Énergie » @ 69,614
+texte « ▸ Pourquoi ? » @ 270,658
+icône « Lire la suite » ⌄ @ 270,712
+bouton ✓ «   J'ai compris » @ 270,784
+icône ← «  Précédent » @ 127,868
+icône « Suivant  » → @ 432,868
+icône ↶ « Annuler » @ 57,953
+image ↷ @ 152,940
+bouton ▶ « le morceau » @ 267,953
+texte « 132 Tempo » @ 387,953
+icône ⋮ « Plus » @ 484,953
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 49,1050
+onglet (quatre carrés) « Rythme » @ 160,1050
+onglet (touches de piano) « Clavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Partager » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

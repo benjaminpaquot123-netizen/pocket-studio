@@ -1,0 +1,57 @@
+Écran 211 (616x1371)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 156,42
+texte « Pro » @ 340,42
+bouton ● @ 412,42
+bouton ▶ « cette partie » @ 491,42
+icône (trois points reliés) @ 571,42
+bouton « 132  BPM » @ 73,114
+icône « Intro mes. 1/128 » ▾ @ 228,114
+bouton (flèches en boucle) « Boucler » [état « désactivé »] @ 453,114
+bouton « ? » @ 571,114
+image (courbe) @ 0,0
+texte « Volumes » @ 81,165
+bouton « ? » @ 148,165
+icône (étincelles) «  Effets du pad » @ 484,165
+texte « Glisse un fader pour le volume ; touche le nom d'une piste pour ses effets et ses courbes. » @ 308,219
+texte « Batterie » @ 84,312
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 57,387
+bouton (casque) [état « désactivé »] @ 111,387
+curseur [état « +0,0 dB », à 80 %, poignée @ 84,477] @ 84,553
+texte « Acid 303 » @ 204,312
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 177,387
+bouton (casque) [état « désactivé »] @ 231,387
+curseur [état « +0,0 dB », à 80 %, poignée @ 204,477] @ 204,553
+texte « Basse » @ 324,312
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 297,387
+bouton (casque) [état « désactivé »] @ 351,387
+curseur [état « +0,0 dB », à 80 %, poignée @ 324,477] @ 324,553
+texte « Accords » @ 444,312
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 417,387
+bouton (casque) [état « désactivé »] @ 471,387
+curseur [état « -1,8 dB », à 72 %, poignée @ 444,497] @ 444,553
+texte « Mélodie » [coupé] @ 531,312
+bouton (haut-parleur et ondes) [coupé, allumé, état « activé »] @ 531,387
+curseur [coupé, état « -2,7 dB », à 68 %, poignée @ 536,506] @ 536,553
+bouton › @ 574,507
+texte « Le mix Chapitre 14/16 · Étape 2/3 · Pro » @ 221,729
+icône (liste) « Chapitres » @ 472,729
+icône ⌄ @ 559,729
+texte « Repère : pendant le Drop, les vu-mètres du Mixeur ne doivent pas rester dans le rouge. Si une piste rougit, baisse son fader. » @ 308,846
+texte « ▸ Pourquoi ? » @ 308,924
+bouton ✓ «   J'ai compris » @ 308,987
+icône ← «  Précédent » @ 107,1071
+icône « Suivant  » → @ 521,1071
+icône ↶ « Annuler » @ 74,1155
+icône ↷ « Rétablir » [désactivé] @ 184,1155
+bouton ▶ « le morceau » @ 302,1155
+texte « 132 Tempo » @ 426,1155
+icône (trois points reliés) « Partager » @ 542,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » @ 181,1251
+onglet (curseurs) « Mix » [sélectionné] @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

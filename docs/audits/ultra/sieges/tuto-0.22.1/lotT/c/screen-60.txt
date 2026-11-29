@@ -1,0 +1,50 @@
+Écran 60 (588x1278)
+icône (dossier ouvert) ✓ @ 125,42
+bouton « Simple » @ 295,42
+bouton ● @ 384,42
+bouton ▶ « esta parte » @ 463,42
+icône ⋮ @ 543,42
+bouton « 132 Tempo » @ 83,144
+bouton « ? » @ 543,144
+icône « Parte: A » ▾ @ 110,240
+bouton « 1 » [état « vacío »] @ 70,327
+bouton [état « vacío »] @ 133,327
+bouton [état « vacío »] @ 197,328
+bouton [état « golpe, fuerza 100 % »] @ 261,328
+bouton « 2 » [état « vacío »] @ 325,328
+bouton [état « vacío »] @ 389,328
+bouton [état « golpe, fuerza 100 % »] @ 453,328
+bouton [état « vacío »] @ 517,328
+bouton « 3 » [état « vacío »] @ 70,406
+bouton [état « vacío »] @ 133,406
+bouton [état « golpe, fuerza 100 % »] @ 197,407
+bouton [état « vacío »] @ 261,407
+bouton « 4 » [état « vacío »] @ 325,407
+bouton [état « golpe, fuerza 100 % »] @ 389,407
+bouton [état « vacío »] @ 453,407
+bouton [état « vacío »] @ 517,407
+texte « Rellenar » @ 115,492
+texte « todo » @ 247,492
+texte « 1/2 » @ 346,492
+texte « 1/4 » @ 431,492
+texte « Desplazamiento » @ 194,564
+texte « ⇠ » @ 377,564
+texte « ⇢ » @ 452,564
+texte « Borrar » @ 114,636
+texte « Toca una casilla para añadir un golpe, desliza el dedo para pintar varios. Mantén pulsado un golpe: fuerza y redobles (×2 a ×8). » [coupé] @ 294,744
+icône (rond coché) → « Conseguido Paso siguiente » @ 258,897
+icône ⌃ @ 531,897
+texte « 132 Tempo » @ 428,1022
+icône ↶ « Deshacer » @ 51,1023
+image ↷ @ 140,1011
+icône ▶ « la canción » @ 274,1023
+icône ⋮ « Más » @ 537,1022
+onglet (lignes et note) « Mi canción » @ 54,1146
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 174,1146
+onglet (touches de piano) « Teclado » @ 294,1146
+onglet (curseurs) « Mix » @ 414,1146
+onglet (trois points reliés) « Compartir » @ 534,1146
+texte « ●  REC » @ 297,1248
+texte « ✎  Anotar » @ 428,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 127,1248

@@ -1,0 +1,45 @@
+Écran 196 (616x1371)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 156,42
+texte « Pro » @ 340,42
+bouton ● @ 412,42
+bouton ▶ « cette partie » @ 491,42
+icône (trois points reliés) @ 571,42
+bouton « 132  BPM » @ 73,114
+icône « Intro mes. 1/128 » ▾ @ 228,114
+bouton (flèches en boucle) « Boucler » [état « désactivé »] @ 453,114
+bouton « ? » @ 571,114
+image (courbe) @ 0,0
+bouton « Automatiser » [coupé] @ 172,148
+bouton « Ce qui joue » [coupé] @ 444,148
+titre « COURBES » [état « Déplié »] @ 209,252
+bouton « ? » @ 208,252
+bouton ● « Enregistrer » @ 475,252
+texte « Fais bouger un réglage tout seul : choisis-le, puis dessine sa courbe (au doigt, ou une ligne en deux touches). » @ 308,327
+bouton + «  Automatiser un réglage » @ 218,402
+bouton (vagues) «  Ce qui joue » @ 152,483
+texte « Rien ne bouge encore. Idée : le filtre d'une nappe qui s'ouvre sur 8 mesures. » @ 308,558
+titre « SORTIE GÉNÉRALE » [état « Déplié »] @ 182,669
+bouton « ? » @ 301,669
+texte « Volume : — » @ 100,715
+texte « Volume général » @ 267,788
+texte « −6,0 dB » @ 533,788
+curseur [état « −6,0 dB », à 60 %, poignée @ 364,854] @ 308,854
+texte « Pas de saturation : tout va bien. » [coupé] @ 185,913
+texte « Les effets Chapitre 13/16 · Étape 2/2 · Pro » @ 221,972
+icône (liste) « Chapitres » @ 472,972
+icône ⌃ @ 559,972
+icône « À toi : automatise la « Coupure » de la piste « Mélodie » sur le Drop : « Automatiser un réglage », « Mélodie », « Filtre (balayage) », « Par partie », et dessine sur la boucle du Drop (1 mesure) une courbe qui monte jusqu'au milieu puis redescend : le filtre s'ouvre et se ferme à chaque mesure. Lire » ⌃ @ 308,1071
+icône ↶ « Annuler » @ 74,1155
+icône ↷ « Rétablir » [désactivé] @ 184,1155
+bouton ▶ « le morceau » @ 302,1155
+texte « 132 Tempo » @ 426,1155
+icône (trois points reliés) « Partager » @ 542,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » @ 181,1251
+onglet (curseurs) « Mix » [sélectionné] @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

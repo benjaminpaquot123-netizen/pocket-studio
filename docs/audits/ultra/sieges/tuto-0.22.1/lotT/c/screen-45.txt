@@ -1,0 +1,22 @@
+Écran 45 (588x1278)
+texte « Golpe 16 » @ 258,126
+icône ✕ @ 534,126
+texte « Fuerza » @ 83,199
+bouton « Fuerte » [sélectionné] @ 104,272
+bouton « Medio » @ 280,272
+bouton « Suave » @ 453,272
+texte « Desfase del golpe 16 » @ 236,345
+texte « +0 ms » @ 512,345
+curseur [état « +0 ms », à 50 %, poignée @ 294,418] @ 294,418
+texte « Redoble » @ 96,491
+bouton « ×1 » [sélectionné] @ 64,564
+bouton « ×2 » @ 166,564
+bouton « ×3 » @ 272,564
+bouton « ×4 » @ 380,564
+bouton « ×6 » @ 487,564
+bouton « ×8 » @ 68,636
+texte « Tresillo » @ 88,709
+bouton « 3 en 2 casillas » [désactivé] @ 177,782
+bouton « ↗ Subiendo » [désactivé] @ 153,863
+bouton « Igual » [désactivé, sélectionné] @ 365,863
+bouton « ↘ Bajando » [désactivé] @ 140,935

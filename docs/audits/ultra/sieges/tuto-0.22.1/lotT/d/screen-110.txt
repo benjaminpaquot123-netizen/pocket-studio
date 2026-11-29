@@ -1,0 +1,51 @@
+Écran 110 (616x1371)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 117,42
+texte « Pro » @ 262,42
+bouton « A » ▾ @ 337,42
+bouton ● @ 412,42
+bouton ▶ « cette partie » @ 491,42
+icône (trois points reliés) @ 571,42
+bouton « 132  BPM » @ 73,114
+bouton « ? » @ 571,114
+onglet « Remix Séparer » @ 84,186
+bouton « Basse Plaits » @ 210,186
+bouton « Accords Pluck » @ 338,186
+bouton « Mélodie Lead filtré » ⋮ @ 503,186
+image ← @ 10,187
+image → @ 605,187
+texte « Partie : A » @ 67,249
+bouton « Clavier » [coupé] @ 78,280
+bouton « Notes » [coupé, sélectionné] @ 203,280
+icône (poubelle et traits) «  Vider » [coupé] @ 536,283
+texte « Régler le son de la piste ↓ » @ 170,354
+bouton ● «  Enregistrer ma mélodie » @ 231,447
+icône (chronomètre) «  1 » @ 499,447
+bouton « ? » @ 576,447
+bouton « ✏ Dessiner » [coupé, sélectionné] @ 126,559
+bouton « ⬚ Sélectionner » [coupé] @ 319,559
+bouton « Tout voir » [coupé] @ 498,559
+icône (liste) « Chapitres » @ 472,627
+texte « Le riff Chapitre 7/16 · Étape 3/3 · Pro » @ 221,627
+icône ⌄ @ 559,627
+texte « À toi : sur la piste Mélodie, touche « Régler le son de la piste ↓ » : ce bouton est tout en haut de la page des notes, juste sous « Clavier » et « Notes » (fais défiler la page vers le haut pour le voir). Puis monte la « Coupure » et la « Résonance » d'au moins 15 chacune : le riff siffle et mord. » [coupé] @ 308,726
+texte « ▸ Pourquoi ? » @ 308,786
+icône « Lire la suite » ⌄ @ 308,834
+bouton (doigt qui touche) «   Je le fais » @ 308,906
+bouton ▶ «  Écouter l'exemple » @ 161,990
+bouton (œil) «  Montre-moi » @ 454,990
+icône ← «  Précédent » @ 107,1071
+icône « Suivant  » → @ 521,1071
+icône ↶ « Annuler » @ 74,1155
+icône ↷ « Rétablir » [désactivé] @ 184,1155
+bouton ▶ « le morceau » @ 302,1155
+texte « 132 Tempo » @ 426,1155
+icône (trois points reliés) « Partager » @ 542,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

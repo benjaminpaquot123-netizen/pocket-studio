@@ -1,0 +1,51 @@
+Écran 29 (588x1278)
+icône (dossier ouvert) ✓ @ 125,42
+bouton « Simple » @ 295,42
+bouton ● @ 384,42
+bouton ▶ « esta parte » @ 463,42
+icône ⋮ @ 543,42
+bouton « 132 Tempo » @ 83,144
+bouton « ? » @ 543,144
+icône « Parte: A » ▾ @ 110,240
+texte « Bombo de estudio · Queda 1 casilla punteada aquí » [coupé] @ 298,294
+bouton « 1 » [état « golpe, fuerza 100 % »] @ 70,359
+bouton [état « vacío »] @ 133,359
+bouton [état « vacío »] @ 197,360
+bouton [état « vacío »] @ 261,360
+bouton « 2 » [état « golpe, fuerza 100 % »] @ 325,360
+bouton [état « vacío »] @ 389,360
+bouton [état « vacío »] @ 453,360
+bouton [état « vacío »] @ 517,360
+bouton « 3 » [état « golpe, fuerza 100 % »] @ 70,438
+bouton [état « vacío »] @ 133,438
+bouton [état « vacío »] @ 197,439
+bouton [état « vacío »] @ 261,439
+bouton « 4 » [état « vacía, punteada: tócala »] @ 325,439
+bouton [état « vacío »] @ 389,439
+bouton [état « vacío »] @ 453,439
+bouton [état « vacío »] @ 517,439
+texte « Rellenar » @ 115,524
+texte « todo » @ 247,524
+texte « 1/2 » @ 346,524
+texte « 1/4 » @ 431,524
+texte « Desplazamiento » @ 194,596
+texte « ⇠ » @ 377,596
+texte « ⇢ » @ 452,596
+texte « Borrar » @ 114,668
+texte « Toca una casilla para añadir un golpe, desliza el dedo para pintar varios. Mantén pulsado un golpe: fuerza y redobles (×2 a ×8). » [coupé] @ 294,760
+icône « Te toca: en el pad “Bombo de estudio”, toca las casillas punteadas: una en cada tiempo. Leer » ⌃ @ 258,897
+icône ⌃ @ 531,897
+texte « 132 Tempo » @ 428,1022
+icône ↶ « Deshacer » @ 51,1023
+image ↷ @ 140,1011
+icône ▶ « la canción » @ 274,1023
+icône ⋮ « Más » @ 537,1022
+onglet (lignes et note) « Mi canción » @ 54,1146
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 174,1146
+onglet (touches de piano) « Teclado » @ 294,1146
+onglet (curseurs) « Mix » @ 414,1146
+onglet (trois points reliés) « Compartir » @ 534,1146
+texte « ●  REC » @ 297,1248
+texte « ✎  Anotar » @ 428,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 127,1248

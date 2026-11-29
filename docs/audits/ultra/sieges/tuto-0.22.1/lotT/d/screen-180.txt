@@ -1,0 +1,75 @@
+Écran 180 (616x1371)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 117,42
+texte « Pro » @ 262,42
+bouton « F » ▾ @ 337,42
+bouton ● @ 412,42
+bouton ▶ « cette partie » @ 491,42
+icône (trois points reliés) @ 571,42
+bouton « 132  BPM » @ 73,114
+icône « Intro mes. 1/128 » ▾ @ 228,114
+bouton (flèches en boucle) « Boucler » [état « désactivé »] @ 453,114
+bouton « ? » @ 571,114
+onglet « Batterie 16 pads » [sélectionné] @ 81,183
+onglet « Acid 303 Boucle acide » @ 251,183
+onglet « Voix Micro » @ 406,183
+onglet « Remix Séparer » @ 533,183
+image → @ 605,184
+texte « Partie : F · Montée » @ 114,243
+texte « Mesure » [coupé] @ 79,272
+bouton « ? » [coupé] @ 137,275
+texte « ◀ » [coupé] @ 204,279
+bouton « 1 » [coupé] @ 285,276
+bouton « 2 » [coupé] @ 366,276
+bouton « 3 » [coupé] @ 447,276
+bouton « 4 » [coupé, sélectionné] @ 528,276
+texte « ▶ » [désactivé] @ 78,345
+bouton « Suivre » @ 180,345
+texte « Mesure 4/4 » @ 113,413
+texte « Clap » @ 81,442
+bouton « 1 » [état « coup, force 90 % »] @ 73,516
+bouton [état « coup, force 91 % »] @ 141,516
+bouton [état « coup, force 92 % »] @ 208,515
+bouton [état « coup, force 93 % »] @ 275,515
+bouton « 2 » [état « coup, force 93 % »] @ 342,515
+bouton [état « coup, force 94 % »] @ 409,515
+bouton [état « coup, force 95 % »] @ 476,515
+bouton [état « coup, force 96 % »] @ 543,515
+bouton « 3 » [état « coup, force 97 % »] @ 73,600
+bouton [état « coup, force 98 % »] @ 141,600
+bouton [état « coup, force 98 % »] @ 208,599
+bouton « ×4 » [état « coup, force 99 %, 4 répétitions »] @ 275,599
+bouton « 4 » [état « vide »] @ 342,599
+bouton [état « vide »] @ 409,599
+bouton [état « vide »] @ 476,599
+bouton [état « vide »] @ 543,599
+bouton « Coups » [sélectionné] @ 100,687
+bouton « Roulements » @ 249,687
+bouton « Place » @ 394,687
+bouton « Hauteur » @ 513,687
+texte « tout » @ 152,771
+texte « 1/2 » @ 227,771
+texte « 1/4 » @ 302,771
+texte « Remplir » @ 77,771
+texte « ⇠ » @ 179,843
+texte « ⇢ » @ 254,843
+texte « Effacer » @ 342,843
+texte « Décalage » @ 95,843
+texte « Vider · Mesure 4 » [coupé] @ 138,897
+texte « Les transitions : les passages entre les parties Chapitre 12/16 · Étape 1/3 · Pro » @ 221,964
+icône (liste) « Chapitres » @ 472,965
+icône ⌃ @ 559,965
+icône (rond coché) « Réussi Étape suivante » → @ 308,1071
+icône ↶ « Annuler » @ 74,1155
+icône ↷ « Rétablir » [désactivé] @ 184,1155
+bouton ▶ « le morceau » @ 302,1155
+texte « 132 Tempo » @ 426,1155
+icône (trois points reliés) « Partager » @ 542,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

@@ -1,0 +1,49 @@
+Écran 143 (616x1371)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 117,42
+texte « Pro » @ 262,42
+bouton « A » ▾ @ 337,42
+bouton ● @ 412,42
+bouton ▶ « cette partie » @ 491,42
+icône (trois points reliés) @ 571,42
+bouton « 132  BPM » @ 73,114
+bouton « ? » @ 571,114
+onglet « Remix Séparer » @ 84,186
+bouton « Basse Plaits » @ 210,186
+bouton « Accords Pluck » @ 338,186
+bouton « Mélodie Lead filtré » ⋮ @ 503,186
+image ← @ 10,187
+image → @ 605,187
+texte « Partie : A · Groove » @ 114,249
+bouton ◎ « Charley Charley analogique » @ 172,310
+dessin @ 308,377
+texte « Résonance » @ 294,377
+texte « 79 » @ 560,377
+curseur [état « 79 », à 79 %, poignée @ 472,440] @ 308,440
+dessin @ 308,503
+texte « Coupure » @ 294,503
+texte « 79 » @ 560,503
+curseur [état « 79 », à 79 %, poignée @ 472,566] @ 308,566
+texte « Construis tes parties Chapitre 10/16 · Étape 1/7 · Pro » @ 221,648
+icône (liste) « Chapitres » @ 472,648
+icône ⌄ @ 559,648
+texte « À toi : crée la partie « Intro » : une copie du Groove avec le kick, les charleys et le « Rim » seulement. » @ 308,765
+texte « ▸ Pourquoi ? » @ 308,843
+bouton ⊕ «   Créer la partie « Intro » » @ 308,906
+bouton ▶ «  Écouter l'exemple » @ 161,990
+bouton (œil) «  Montre-moi » @ 454,990
+icône ← «  Précédent » @ 107,1071
+icône « Suivant  » → @ 521,1071
+icône ↶ « Annuler » @ 74,1155
+icône ↷ « Rétablir » [désactivé] @ 184,1155
+bouton ▶ « le morceau » @ 302,1155
+texte « 132 Tempo » @ 426,1155
+icône (trois points reliés) « Partager » @ 542,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

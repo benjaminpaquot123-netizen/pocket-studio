@@ -1,0 +1,15 @@
+Écran 1 (616x1371)
+bouton « 🇫🇷   Français » ⌄ @ 486,78
+texte « BenStudio » @ 242,168
+texte « Ton studio de musique, dans ta poche. » @ 330,213
+texte « Bienvenue ! Fais ta musique sur ton appareil. Par quoi on commence ? » @ 308,288
+bouton (étincelles) « Fais-moi un morceau L'appli compose, tu écoutes et tu changes. » @ 308,426
+bouton (chapeau de diplômé) « J'apprends Tu fais tout le morceau toi-même, étape par étape : je t'explique et je vérifie. » @ 308,606
+bouton (casque) « Écouter une démo Un morceau déjà prêt, pour découvrir ce qu'on peut faire. » @ 308,786
+bouton + « Partir de zéro Aucune note : une batterie, une Acid 303 et un synthé attendent les tiennes. » @ 308,966
+bouton (tête qui parle) « Extraire la voix d'une chanson Choisis une chanson du téléphone : l'appli sépare la voix, la batterie, la basse et le reste. » [coupé] @ 308,1141
+bouton « ↓ 4 autres » @ 513,1257
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

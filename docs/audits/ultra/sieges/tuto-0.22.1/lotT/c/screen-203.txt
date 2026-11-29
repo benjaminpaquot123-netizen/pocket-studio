@@ -1,0 +1,7 @@
+Écran 203 (588x1278)
+texte « Compartir mi canción · Mi-canción-20261129-084504.m4a » @ 294,460
+bouton « WhatsApp » @ 294,565
+bouton « Messages » @ 294,637
+bouton « Gmail » @ 294,709
+bouton « Drive » @ 294,781
+bouton « Files » @ 294,853

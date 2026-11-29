@@ -1,0 +1,43 @@
+Écran 214 (616x1371)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 156,42
+texte « Pro » @ 340,42
+bouton ● @ 412,42
+bouton ▶ « cette partie » @ 491,42
+icône (trois points reliés) @ 571,42
+bouton « 132  BPM » @ 73,114
+icône « Intro mes. 1/128 » ▾ @ 228,114
+bouton (flèches en boucle) « Boucler » [état « désactivé »] @ 453,114
+bouton « ? » @ 571,114
+image (courbe) @ 0,0
+texte « Volume visé » @ 101,159
+bouton « ? » [coupé] @ 182,162
+bouton « Auto (style) · −9 LUFS » @ 178,228
+bouton « Club · −8 LUFS » @ 424,228
+bouton « Streaming · −14 LUFS » @ 176,309
+bouton « Apple Music · −16 LUFS » [coupé] @ 187,376
+bouton « Libre » [coupé] @ 391,376
+texte « Le mastering Chapitre 15/16 · Étape 1/1 · Pro » @ 221,435
+icône (liste) « Chapitres » @ 472,435
+icône ⌄ @ 559,435
+texte « La sortie générale a un limiteur intégré, toujours le dernier de la chaîne (il n'apparaît pas dans ses « Effets ») : il empêche le son de dépasser. Pas d'OTT (un compresseur très fort qui rapproche les sons doux des sons forts) ici : il écraserait l'attaque du kick. À toi : dans « Sortie générale », règle « Volume visé » sur « Club » : −8 LUFS (LUFS : le volume qu'on entend ; plus près de 0, plus c'est fort ; le streaming est à −14), aussi fort qu'en club. » [coupé] @ 308,624
+texte « ▸ Pourquoi ? » @ 308,774
+icône « Lire la suite » ⌄ @ 308,822
+bouton (doigt qui touche) «   Je le fais » @ 308,906
+bouton ▶ «  Écouter l'exemple » @ 161,990
+bouton (œil) «  Montre-moi » @ 454,990
+icône ← «  Précédent » @ 107,1071
+icône « Suivant  » → @ 521,1071
+icône ↶ « Annuler » @ 74,1155
+icône ↷ « Rétablir » [désactivé] @ 184,1155
+bouton ▶ « le morceau » @ 302,1155
+texte « 132 Tempo » @ 426,1155
+icône (trois points reliés) « Partager » @ 542,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » @ 181,1251
+onglet (curseurs) « Mix » [sélectionné] @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

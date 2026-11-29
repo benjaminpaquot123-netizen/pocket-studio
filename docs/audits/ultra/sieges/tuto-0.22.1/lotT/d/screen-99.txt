@@ -1,0 +1,57 @@
+Écran 99 (616x1371)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 117,42
+texte « Pro » @ 262,42
+bouton « A » ▾ @ 337,42
+bouton ● @ 412,42
+bouton ▶ « cette partie » @ 491,42
+icône (trois points reliés) @ 571,42
+bouton « 132  BPM » @ 73,114
+bouton « ? » @ 571,114
+onglet « Remix Séparer » @ 84,186
+bouton « Basse Plaits » @ 210,186
+bouton « Accords Pluck » @ 338,186
+bouton « Mélodie Lead filtré » ⋮ @ 503,186
+image ← @ 10,187
+image → @ 605,187
+texte « Partie : A » @ 67,249
+bouton « Mélodie · mesure 1/8 ↑ Encore 2 notes en pointillé à toucher Touche ici » [coupé] @ 308,279
+texte « mes. » @ 69,309
+bouton « 1 » @ 335,321
+dessin @ 69,369
+dessin @ 69,399
+texte « Do3 » @ 69,429
+dessin @ 69,459
+dessin @ 69,489
+dessin @ 69,519
+dessin @ 69,549
+dessin @ 69,579
+dessin @ 69,609
+dessin @ 69,639
+dessin @ 69,669
+dessin @ 69,699
+dessin @ 69,729
+dessin @ 69,759
+texte « Do2 » @ 69,789
+dessin @ 69,819
+dessin @ 69,849
+dessin @ 69,879
+dessin @ 69,909
+dessin [coupé] @ 335,639
+texte « Le riff Chapitre 7/16 · Étape 2/3 · Pro » @ 221,972
+icône (liste) « Chapitres » @ 472,972
+icône ⌃ @ 559,972
+icône « À toi : crée la piste Mélodie (son « Lead filtré ») et écris le riff de 2 mesures : Fa grave, Fa aigu, Fa grave, puis la même chose terminée par La♭. « Copier sur les mesures suivantes ». Lire » ⌃ @ 308,1071
+icône ↶ « Annuler » @ 74,1155
+icône ↷ « Rétablir » [désactivé] @ 184,1155
+bouton ▶ « le morceau » @ 302,1155
+texte « 132 Tempo » @ 426,1155
+icône (trois points reliés) « Partager » @ 542,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

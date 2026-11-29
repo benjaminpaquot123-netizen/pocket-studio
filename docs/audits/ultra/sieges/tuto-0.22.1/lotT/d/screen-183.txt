@@ -1,0 +1,69 @@
+Écran 183 (616x1371)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 117,42
+texte « Pro » @ 262,42
+bouton « F » ▾ @ 337,42
+bouton ● @ 412,42
+bouton ▶ « cette partie » @ 491,42
+icône (trois points reliés) @ 571,42
+bouton « 132  BPM » @ 73,114
+icône « Intro mes. 1/128 » ▾ @ 228,114
+bouton (flèches en boucle) « Boucler » [état « désactivé »] @ 453,114
+bouton « ? » @ 571,114
+onglet « Batterie 16 pads » [sélectionné] @ 81,183
+onglet « Acid 303 Boucle acide » @ 251,183
+onglet « Voix Micro » @ 406,183
+onglet « Remix Séparer » @ 533,183
+image → @ 605,184
+texte « Partie : F · Montée » @ 114,243
+texte « ▶ » [désactivé, coupé] @ 78,282
+bouton « Suivre » [coupé] @ 180,279
+texte « Mesure 4/4 » @ 113,338
+texte « Charley · 2 coups en trop ici (barrés) » @ 249,367
+bouton « 1 » [état « coup, force 100 % »] @ 73,441
+bouton [état « coup, force 100 % »] @ 141,441
+bouton [état « vide »] @ 208,440
+bouton [état « coup, force 100 % »] @ 275,440
+bouton « 2 » [état « coup, force 100 % »] @ 342,440
+bouton [état « coup, force 100 % »] @ 409,440
+bouton [état « vide »] @ 476,440
+bouton [état « coup, force 100 % »] @ 543,440
+bouton « 3 » [état « coup, force 100 % »] @ 73,525
+bouton [état « coup, force 100 % »] @ 141,525
+bouton [état « vide »] @ 208,524
+bouton [état « coup, force 100 % »] @ 275,524
+bouton « 4 » [état « vide »] @ 342,524
+bouton [état « coup, force 100 %, barré : à enlever »] @ 409,524
+bouton [état « vide »] @ 476,524
+bouton [état « coup, force 100 %, barré : à enlever »] @ 543,524
+bouton « Coups » [sélectionné] @ 100,612
+bouton « Roulements » @ 249,612
+bouton « Place » @ 394,612
+bouton « Hauteur » @ 513,612
+texte « Remplir » @ 77,696
+texte « tout » @ 152,696
+texte « 1/2 » @ 227,696
+texte « 1/4 » @ 302,696
+texte « Décalage » @ 95,768
+texte « ⇠ » @ 179,768
+texte « ⇢ » @ 254,768
+texte « Effacer » @ 342,768
+texte « Vider · Mesure 4 » @ 138,840
+texte « Touche une case pour ajouter un coup, glisse le doigt pour en peindre plusieurs. Appui long sur un coup : force et roulements (×2 à ×8). » [coupé] @ 308,898
+texte « Les transitions : les passages entre les parties Chapitre 12/16 · Étape 2/3 · Pro » @ 221,964
+icône (liste) « Chapitres » @ 472,965
+icône ⌃ @ 559,965
+icône « À toi : dans la partie « Montée », dernière mesure, efface les 3 coups du pad « Charley » sur le dernier temps (touche les 3 croix rouges) : un temps de silence juste avant le Drop 2. C'est une transition (le petit passage qui annonce la partie suivante). Lire » ⌃ @ 308,1071
+icône ↶ « Annuler » @ 74,1155
+icône ↷ « Rétablir » [désactivé] @ 184,1155
+bouton ▶ « le morceau » @ 302,1155
+texte « 132 Tempo » @ 426,1155
+icône (trois points reliés) « Partager » @ 542,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

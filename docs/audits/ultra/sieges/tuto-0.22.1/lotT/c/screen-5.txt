@@ -1,0 +1,28 @@
+Écran 5 (588x1278)
+icône (dossier ouvert) ✓ @ 125,42
+bouton « Simple » @ 295,42
+bouton ● @ 384,42
+bouton ▶ « esta parte » @ 463,42
+icône ⋮ @ 543,42
+texte « Escucha un fragmento de techno terminado: la Intro, la llegada del bajo y luego el Drop. Un kick en cada tiempo, que nunca para: eso es lo que vas a construir. » @ 294,317
+bouton « Descargar el kit Techno (4 MB) » @ 214,604
+texte « Más tarde » @ 481,604
+texte « ▸ ¿Por qué? » @ 294,692
+icône « Reducir » ⌃ @ 294,755
+bouton ▶ «  Escuchar el ejemplo » @ 294,830
+icône ← «  Anterior » [désactivé] @ 136,919
+icône « Siguiente  » → @ 440,919
+texte « 120 Tempo » @ 428,1022
+icône ↶ « Deshacer » [désactivé] @ 51,1023
+image ↷ @ 140,1011
+icône ▶ « la canción » @ 274,1023
+icône ⋮ « Más » @ 537,1022
+onglet (lignes et note) « Mi canción » @ 54,1146
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 174,1146
+onglet (touches de piano) « Teclado » @ 294,1146
+onglet (curseurs) « Mix » @ 414,1146
+onglet (trois points reliés) « Compartir » @ 534,1146
+texte « ●  REC » @ 297,1248
+texte « ✎  Anotar » @ 428,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 127,1248

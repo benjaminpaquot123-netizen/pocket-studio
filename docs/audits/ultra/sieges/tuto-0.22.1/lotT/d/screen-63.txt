@@ -1,0 +1,52 @@
+Écran 63 (616x1371)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 117,42
+texte « Pro » @ 262,42
+bouton « A » ▾ @ 337,42
+bouton ● @ 412,42
+bouton ▶ « cette partie » @ 491,42
+icône (trois points reliés) @ 571,42
+bouton « 132  BPM » @ 73,114
+bouton « ? » @ 571,114
+onglet « Acid 303 Boucle acide » [coupé] @ 100,186
+onglet « Voix Micro » @ 244,186
+onglet « Remix Séparer » @ 374,186
+bouton « Basse Plaits » ⋮ @ 522,186
+image ← @ 10,187
+image → @ 605,187
+texte « Partie : A » @ 67,249
+texte « Basse · mesure 1/8 » @ 255,291
+bouton « Copier » @ 506,306
+texte « Motif posé ! La suite se copie : » @ 213,318
+texte « mes. » @ 69,363
+bouton « 1 » @ 335,375
+dessin [coupé] @ 69,415
+dessin @ 69,438
+dessin @ 69,468
+dessin @ 69,498
+dessin @ 69,528
+dessin [coupé] @ 69,553
+dessin [coupé] @ 335,486
+texte « La basse Chapitre 5/16 · Étape 3/4 · Pro » @ 221,612
+icône (liste) « Chapitres » @ 472,612
+icône ⌄ @ 559,612
+texte « À toi : « Copier sur les mesures suivantes », puis écris la mesure 4 : Sol♭ (la seconde mineure) et le Fa de l'octave au-dessus pour fermer la phrase. « Copier » encore. » @ 308,747
+texte « ▸ Pourquoi ? » @ 308,843
+bouton ⊕ «   Copier sur les mesures suivantes » @ 308,906
+bouton ▶ «  Écouter l'exemple » @ 161,990
+bouton (œil) «  Montre-moi » @ 454,990
+icône ← «  Précédent » @ 107,1071
+icône « Suivant  » → @ 521,1071
+icône ↶ « Annuler » @ 74,1155
+icône ↷ « Rétablir » [désactivé] @ 184,1155
+bouton ▶ « le morceau » @ 302,1155
+texte « 132 Tempo » @ 426,1155
+icône (trois points reliés) « Partager » @ 542,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

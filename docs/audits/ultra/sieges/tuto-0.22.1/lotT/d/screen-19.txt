@@ -1,0 +1,47 @@
+Écran 19 (616x1371)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 117,42
+texte « Pro » @ 262,42
+bouton « A » ▾ @ 337,42
+bouton ● @ 412,42
+bouton ▶ « cette partie » @ 491,42
+icône (trois points reliés) @ 571,42
+bouton « 132  BPM » @ 73,114
+bouton « ? » @ 571,114
+onglet « Batterie 16 pads » [sélectionné] @ 81,183
+onglet « Acid 303 Boucle acide » @ 251,183
+onglet « Voix Micro » @ 406,183
+onglet « Remix Séparer » @ 533,183
+image → @ 605,184
+texte « Partie : A » @ 67,243
+bouton « Métronome » @ 125,320
+bouton « Décompte » @ 296,320
+bouton « ? » @ 406,320
+bouton « Effets » @ 522,320
+texte « Swing » @ 77,390
+bouton « ? » @ 133,389
+texte « 7 % » @ 553,389
+texte « − » @ 85,459
+texte « + » @ 530,459
+curseur [état « 7 % », à 7 %, poignée @ 141,459] @ 308,459
+texte « Le kick et le grondement Chapitre 2/16 · Étape 1/4 · Pro » @ 221,585
+icône (liste) « Chapitres » @ 472,585
+icône ⌄ @ 559,585
+texte « Déjà prêt : les sons de la techno de « Fais-moi un morceau » (kick accordé sur Fa, rumble), leurs volumes et leurs effets (badge « FX »). La carte du kit Techno télécharge les vrais sons de batterie du style ; « Plus tard » garde ceux-ci. Chaque piste que tu créeras arrivera avec son son conseillé. » @ 308,774
+texte « ▸ Pourquoi ? » @ 308,924
+bouton ✓ «   J'ai compris » @ 308,987
+icône ← «  Précédent » @ 107,1071
+icône « Suivant  » → @ 521,1071
+icône ↶ « Annuler » @ 74,1155
+icône ↷ « Rétablir » [désactivé] @ 184,1155
+bouton ▶ « le morceau » @ 302,1155
+texte « 132 Tempo » @ 426,1155
+icône (trois points reliés) « Partager » @ 542,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

@@ -1,0 +1,44 @@
+Écran 217 (616x1371)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 156,42
+texte « Pro » @ 340,42
+bouton ● @ 412,42
+bouton ▶ « cette partie » @ 491,42
+icône (trois points reliés) @ 571,42
+bouton « 132  BPM » @ 73,114
+icône « Intro mes. 1/128 » ▾ @ 228,114
+bouton (flèches en boucle) « Boucler » [état « désactivé »] @ 453,114
+bouton « ? » @ 571,114
+image (courbe) @ 0,0
+texte « Pas de saturation : tout va bien. » [coupé] @ 185,147
+texte « Détails » @ 93,198
+bouton « ? » @ 182,267
+texte « Volume visé » @ 101,268
+bouton « Auto (style) · −9 LUFS » @ 178,337
+bouton « Club · −8 LUFS » [sélectionné] @ 424,337
+bouton « Streaming · −14 LUFS » @ 176,418
+bouton « Apple Music · −16 LUFS » @ 187,499
+bouton « Libre » @ 391,499
+bouton « Désactivée » @ 123,580
+texte « Fort, comme en club (−8 LUFS), mesuré sur le passage le plus fort. La sortie monte doucement pour y arriver ; l'export s'en approche autant qu'il peut sans écraser le son. » [coupé] @ 308,654
+texte « Partage ton morceau Chapitre 16/16 · Étape 1/2 · Pro » @ 221,729
+icône (liste) « Chapitres » @ 472,729
+icône ⌄ @ 559,729
+texte « WAV pour un DJ (la qualité studio), M4A pour tes amis (un fichier léger), pistes séparées pour un remix. » @ 308,846
+texte « ▸ Pourquoi ? » @ 308,924
+bouton ✓ «   J'ai compris » @ 308,987
+icône ← «  Précédent » @ 107,1071
+icône « Suivant  » → @ 521,1071
+icône ↶ « Annuler » @ 74,1155
+icône ↷ « Rétablir » [désactivé] @ 184,1155
+bouton ▶ « le morceau » @ 302,1155
+texte « 132 Tempo » @ 426,1155
+icône (trois points reliés) « Partager » @ 542,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » @ 181,1251
+onglet (curseurs) « Mix » [sélectionné] @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

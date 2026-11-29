@@ -1,0 +1,37 @@
+Écran 121 (540x1170)
+bouton (dossier ouvert) ✓ @ 100,42
+bouton « Simple » @ 246,42
+bouton ● @ 336,42
+bouton ▶ « cette partie » @ 415,42
+icône ⋮ @ 495,42
+bouton « 132 Tempo » @ 60,123
+bouton « ? » @ 495,123
+image ← @ 10,189
+bouton « Basse Plaits » @ 80,188
+bouton « Accords Son court » @ 232,188
+bouton « Mélodie filtrée » ⋮ @ 421,188
+image → @ 529,189
+texte « Ta première partie : le Groove, ta boucle de base Chapitre 8/15 · Étape 1/2 · Facile » @ 177,323
+icône (liste) « Chapitres » @ 390,324
+icône ⌄ @ 483,324
+texte « Écoute ta boucle quelques secondes, puis l'exemple : c'est ton « Groove » (le mot des musiciens pour une boucle qui donne envie de bouger). Ce kick qui ne s'arrête pas et ce riff qui tourne, c'est la techno. » [coupé] @ 270,494
+texte « ▸ Pourquoi ? » @ 270,569
+icône « Lire la suite » ⌄ @ 270,623
+bouton ▶ «   Écouter ton résultat » @ 270,703
+bouton ■ «  Arrêter l'écoute » @ 270,787
+icône ← «  Précédent » @ 127,868
+icône « Suivant  » → @ 432,868
+icône ↶ « Annuler » @ 57,953
+image ↷ @ 152,940
+bouton ▶ « le morceau » @ 267,953
+texte « 132 Tempo » @ 387,953
+icône ⋮ « Plus » @ 484,953
+onglet (lignes et note) « Mon morceau » @ 49,1050
+onglet (quatre carrés) « Rythme » @ 160,1050
+onglet (touches de piano) « Clavier » [sélectionné] @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Partager » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

@@ -1,0 +1,56 @@
+Écran 95 (616x1371)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 117,42
+texte « Pro » @ 262,42
+bouton « A » ▾ @ 337,42
+bouton ● @ 412,42
+bouton ▶ « cette partie » @ 491,42
+icône (trois points reliés) @ 571,42
+bouton « 132  BPM » @ 73,114
+bouton « ? » @ 571,114
+onglet « Acid 303 Boucle acide » [coupé] @ 31,186
+onglet « Voix Micro » @ 105,186
+onglet « Remix Séparer » @ 235,186
+bouton « Basse Plaits » @ 363,186
+bouton « Accords Pluck » ⋮ @ 510,186
+image ← @ 10,187
+image → @ 605,187
+texte « Partie : A » @ 67,249
+dessin [coupé] @ 69,276
+dessin @ 69,295
+dessin @ 69,325
+dessin @ 69,355
+dessin @ 69,385
+texte « Do3 » @ 69,415
+dessin @ 69,445
+dessin @ 69,475
+dessin @ 69,505
+dessin @ 69,535
+dessin @ 69,565
+dessin @ 69,595
+dessin @ 69,625
+dessin @ 69,655
+dessin @ 69,685
+dessin [coupé] @ 69,708
+dessin [coupé] @ 335,495
+texte « Le riff Chapitre 7/16 · Étape 1/3 · Pro » @ 221,765
+icône (liste) « Chapitres » @ 472,765
+icône ⌄ @ 559,765
+texte « Écoute le riff de l'exemple, avec sa basse : c'est ce que tu vas écrire. » @ 308,864
+texte « ▸ Pourquoi ? » @ 308,924
+bouton ▶ «  Écouter l'exemple » @ 308,987
+icône ← «  Précédent » @ 107,1071
+icône « Suivant  » → @ 521,1071
+icône ↶ « Annuler » @ 74,1155
+icône ↷ « Rétablir » [désactivé] @ 184,1155
+bouton ▶ « le morceau » @ 302,1155
+texte « 132 Tempo » @ 426,1155
+icône (trois points reliés) « Partager » @ 542,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

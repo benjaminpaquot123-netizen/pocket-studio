@@ -1,0 +1,6 @@
+Écran 202 (588x1278)
+texte « Preparando tu canción… » @ 294,421
+texte « Creando el sonido y comprimiéndolo en M4A. » @ 294,573
+texte «   20 % » @ 491,669
+texte « Luego elige la app para enviarlo. » @ 294,761
+bouton « Cancelar » @ 430,889

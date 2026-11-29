@@ -1,0 +1,69 @@
+Écran 40 (616x1371)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 117,42
+texte « Pro » @ 262,42
+bouton « A » ▾ @ 337,42
+bouton ● @ 412,42
+bouton ▶ « cette partie » @ 491,42
+icône (trois points reliés) @ 571,42
+bouton « 132  BPM » @ 73,114
+bouton « ? » @ 571,114
+onglet « Batterie 16 pads » [sélectionné] @ 81,183
+onglet « Acid 303 Boucle acide » @ 251,183
+onglet « Voix Micro » @ 406,183
+onglet « Remix Séparer » @ 533,183
+image → @ 605,184
+texte « Partie : A » @ 67,243
+texte « Charley ouvert » @ 136,307
+bouton « 1 » [état « vide »] @ 73,394
+bouton [état « vide »] @ 141,394
+bouton [état « coup, force 100 % »] @ 208,393
+bouton [état « vide »] @ 275,393
+bouton « 2 » [état « vide »] @ 342,393
+bouton [état « vide »] @ 409,393
+bouton [état « coup, force 100 % »] @ 476,393
+bouton [état « vide »] @ 543,393
+bouton « 3 » [état « vide »] @ 73,478
+bouton [état « vide »] @ 141,478
+bouton [état « coup, force 100 % »] @ 208,477
+bouton [état « vide »] @ 275,477
+bouton « 4 » [état « vide »] @ 342,477
+bouton [état « vide »] @ 409,477
+bouton [état « coup, force 100 % »] @ 476,477
+bouton [état « vide »] @ 543,477
+bouton « Coups » [sélectionné] @ 100,565
+bouton « Roulements » @ 249,565
+bouton « Place » @ 394,565
+bouton « Hauteur » @ 513,565
+texte « tout » @ 152,649
+texte « 1/2 » @ 227,649
+texte « 1/4 » @ 302,649
+texte « Remplir » @ 77,649
+texte « ⇠ » @ 179,721
+texte « ⇢ » @ 254,721
+texte « Effacer » @ 342,721
+texte « Décalage » @ 95,721
+texte « Touche une case pour ajouter un coup, glisse le doigt pour en peindre plusieurs. Appui long sur un coup : force et roulements (×2 à ×8). » [coupé] @ 308,785
+texte « Charleys et percussions Chapitre 4/16 · Étape 1/5 · Pro » @ 221,849
+icône (liste) « Chapitres » @ 472,849
+icône ⌄ @ 559,849
+image (coupe) @ 57,966
+texte « Bravo, c'est réussi ! » @ 192,939
+texte « Écoute ton résultat, puis touche « Étape suivante » quand tu veux. » @ 333,981
+icône ← @ 57,1068
+bouton ▶ «  Écouter ton résultat » @ 181,1068
+bouton ▶ «  Écouter l'exemple » @ 349,1068
+bouton → « Étape suivante  » @ 516,1068
+icône ↶ « Annuler » @ 74,1155
+icône ↷ « Rétablir » [désactivé] @ 184,1155
+bouton ▶ « le morceau » @ 302,1155
+texte « 132 Tempo » @ 426,1155
+icône (trois points reliés) « Partager » @ 542,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

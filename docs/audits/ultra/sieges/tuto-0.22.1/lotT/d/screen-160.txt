@@ -1,0 +1,49 @@
+Écran 160 (616x1371)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 156,42
+texte « Pro » @ 340,42
+bouton ● @ 412,42
+bouton ▶ « cette partie » @ 491,42
+icône (trois points reliés) @ 571,42
+bouton « 132  BPM » @ 73,114
+icône « Intro mes. 1/24 » ▾ @ 221,114
+bouton (flèches en boucle) « Boucler » [état « désactivé »] @ 453,114
+bouton « ? » @ 571,114
+onglet « Ligne du temps » @ 125,186
+onglet « Parties » [sélectionné] @ 286,186
+icône ▶ @ 78,258
+texte « D · Drop × 1  ·  8 mes. » @ 236,258
+icône − [désactivé] @ 394,258
+icône + @ 466,258
+icône ⋮ @ 538,258
+texte « − / + : répétitions. Gris : durée fixée (conseillée ou Live) ou 1 seule fois. » @ 308,339
+texte « Ajouter : » @ 83,393
+bouton « + A · Groove » @ 141,456
+bouton « + B · Intro » @ 336,456
+bouton « + C · Intro 2 » [coupé] @ 137,517
+bouton « + D · Drop » [coupé] @ 329,517
+texte « Range tes parties Chapitre 11/16 · Étape 1/2 · Pro » @ 221,576
+icône (liste) « Chapitres » @ 472,576
+icône ⌄ @ 559,576
+texte « Encore : Break, Montée, Drop 2, Fin. » @ 200,654
+texte « À toi : dans « Structure », ajoute dans l'ordre Intro, Intro 2, Drop, Break, Montée, Drop 2 et Fin (chacune arrive avec la longueur de sa boucle, 8 mesures ou 4 pour la Montée ; l'étape suivante règle les durées). » [coupé] @ 308,714
+texte « ▸ Pourquoi ? » @ 308,774
+icône « Lire la suite » ⌄ @ 308,822
+bouton (doigt qui touche) «   Je le fais » @ 308,906
+bouton ▶ «  Écouter l'exemple » @ 161,990
+bouton (œil) «  Montre-moi » @ 454,990
+icône ← «  Précédent » @ 107,1071
+icône « Suivant  » → @ 521,1071
+icône ↶ « Annuler » @ 74,1155
+icône ↷ « Rétablir » [désactivé] @ 184,1155
+bouton ▶ « le morceau » @ 302,1155
+texte « 132 Tempo » @ 426,1155
+icône (trois points reliés) « Partager » @ 542,1155
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 56,1251
+onglet (touches de piano) « Sons » @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

@@ -1,0 +1,9 @@
+Écran 204 (588x1278)
+texte « Está listo » @ 152,263
+texte « Mi-canción-20261129-084504.m4a, también hay una copia en Música › BenStudio. » @ 294,435
+texte « Duración: 3 min 53 s » @ 219,579
+texte « Nivel: como la música en streaming (−14) » @ 294,663
+texte « Sin saturación. » @ 169,747
+texte « Archivo M4A: ligero, se reproduce en cualquier dispositivo. » @ 294,857
+texte « Ver mis archivos » @ 269,1011
+texte « OK » @ 504,1011

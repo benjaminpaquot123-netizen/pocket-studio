@@ -1,0 +1,68 @@
+Écran 207 (616x1371)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 156,42
+texte « Pro » @ 340,42
+bouton ● @ 412,42
+bouton ▶ « cette partie » @ 491,42
+icône (trois points reliés) @ 571,42
+bouton « 132  BPM » @ 73,114
+icône « Intro mes. 1/128 » ▾ @ 228,114
+bouton (flèches en boucle) « Boucler » [état « désactivé »] @ 453,114
+bouton « ? » @ 571,114
+texte « Volumes » @ 81,165
+bouton « ? » @ 148,165
+icône (étincelles) «  Effets du pad » @ 484,165
+texte « Batterie » @ 84,252
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 57,327
+bouton (casque) [état « désactivé »] @ 111,327
+curseur [état « +0,0 dB », à 80 %, poignée @ 84,409] @ 84,473
+texte « +0,0 » @ 84,600
+image (étincelles) @ 76,632
+texte « 3 » @ 96,632
+texte « Acid 303 » @ 204,252
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 177,327
+bouton (casque) [état « désactivé »] @ 231,327
+curseur [état « +0,0 dB », à 80 %, poignée @ 204,409] @ 204,473
+texte « +0,0 » @ 204,600
+texte « Basse » @ 324,252
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 297,327
+bouton (casque) [état « désactivé »] @ 351,327
+curseur [état « +0,0 dB », à 80 %, poignée @ 324,409] @ 324,473
+texte « +0,0 » @ 324,600
+image (étincelles) @ 318,632
+texte « 1 » @ 336,632
+texte « Accords » @ 444,252
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 417,327
+bouton (casque) [état « désactivé »] @ 471,327
+curseur [état « -4,7 dB », à 60 %, poignée @ 444,450] @ 444,473
+texte « -4,7 » @ 444,600
+image (étincelles) @ 438,632
+texte « 1 » @ 456,632
+texte « Mélodie » [coupé] @ 531,252
+bouton (haut-parleur et ondes) [coupé, allumé, état « activé »] @ 531,327
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 536,409] @ 536,473
+texte « +0,0 » [coupé] @ 547,600
+image (étincelles) @ 540,632
+bouton › @ 574,423
+image (courbe) @ 60,736
+texte « Courbes et effets » @ 193,722
+texte « 1 réglage bouge tout seul. » @ 210,753
+bouton « Voir les courbes » @ 172,815
+bouton « Ce qui joue » @ 444,815
+texte « Le mix Chapitre 14/16 · Étape 1/3 · Pro » @ 221,972
+icône (liste) « Chapitres » @ 472,972
+icône ⌃ @ 559,972
+icône « À toi : dans Mix, baisse d'environ 2 dB le curseur de la piste « Accords », puis celui de la piste « Mélodie ». Lire » ⌃ @ 308,1071
+icône ↶ « Annuler » @ 74,1155
+icône ↷ « Rétablir » [désactivé] @ 184,1155
+bouton ▶ « le morceau » @ 302,1155
+texte « 132 Tempo » @ 426,1155
+icône (trois points reliés) « Partager » @ 542,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » @ 181,1251
+onglet (curseurs) « Mix » [sélectionné] @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

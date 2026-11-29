@@ -1,0 +1,37 @@
+Écran 158 (540x1170)
+bouton (dossier ouvert) ✓ @ 100,42
+bouton « Simple » @ 246,42
+bouton ● @ 336,42
+bouton ▶ « cette partie » @ 415,42
+icône ⋮ @ 495,42
+bouton « 132 Tempo » @ 60,123
+bouton « ? » @ 495,123
+texte « Ajouter : » [coupé] @ 98,180
+bouton « + A · Groove » @ 163,251
+bouton « + B · Intro » @ 395,251
+bouton « + C · Intro 2 » [coupé] @ 158,320
+bouton « + D · Drop » [coupé] @ 387,320
+texte « Construis tes parties Chapitre 10/15 · Étape 7/7 · Facile » @ 177,401
+icône (liste) « Chapitres » @ 390,402
+icône ⌄ @ 483,402
+texte « À toi : touche « Créer la partie Fin ». » @ 270,531
+texte « ▸ Pourquoi ? » @ 270,606
+bouton ⊕ «   Créer la partie « Fin » » @ 270,675
+bouton ▶ «  Écouter l'exemple » @ 142,773
+bouton (œil) «  Montre-moi » @ 397,773
+icône ← «  Précédent » @ 127,868
+icône « Suivant  » → @ 432,868
+icône ↶ « Annuler » @ 57,953
+image ↷ @ 152,940
+bouton ▶ « le morceau » @ 267,953
+texte « 132 Tempo » @ 387,953
+icône ⋮ « Plus » @ 484,953
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 49,1050
+onglet (quatre carrés) « Rythme » @ 160,1050
+onglet (touches de piano) « Clavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Partager » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

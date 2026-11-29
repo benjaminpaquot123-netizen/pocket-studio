@@ -1,0 +1,39 @@
+Écran 193 (616x1371)
+— au-dessus : dialogue —
+image (rond coché) @ 199,48
+texte « Bravo, c'est réussi ! » @ 328,48
+— dessous —
+texte « Effets · pad 5 (Clap) » @ 221,60
+bouton « Lo-Fi Tape » @ 130,152
+bouton « Petite pièce » @ 302,152
+bouton « Grondement » @ 139,224
+bouton « Sans effet » @ 312,224
+texte « Touche une ambiance pour l'essayer : tu peux toujours revenir avec Annuler. » @ 308,299
+texte « Garde le doigt sur une ambiance pour l'écouter ; lâche, le son revient. » @ 308,365
+texte « Pad XY, haut-bas : » @ 136,425
+bouton « ? » @ 251,425
+bouton « Espace » [sélectionné] @ 113,495
+bouton « Saleté » @ 240,495
+bouton « Mouvement » @ 391,495
+texte « ↑ Lointain » @ 308,555
+texte « ← Sombre » @ 163,840
+texte « ↓ Sec » @ 308,840
+texte « Brillant → » @ 453,840
+texte « Glisse le doigt pour triturer le son en direct. Deux touchers : retour au son de départ. » @ 308,891
+curseur [état « Neutre », à 50 %, poignée @ 115,969] @ 115,969
+texte « Couleur » @ 115,1023
+texte « Neutre » @ 115,1048
+curseur [état « 0 », à 0 %, poignée @ 204,969] @ 243,969
+texte « Saleté » @ 243,1023
+texte « 0 » @ 243,1048
+curseur [état « 0 », à 0 %, poignée @ 333,969] @ 372,969
+texte « Mouvement » @ 371,1023
+texte « 0 » @ 372,1048
+curseur [état « 0 », à 0 %, poignée @ 462,969] @ 501,969
+texte « Espace » @ 501,1023
+texte « 0 » @ 501,1048
+texte « Réverbe et écho communs » @ 187,1089
+texte « Envoi réverbe » @ 280,1143
+texte « 48 % » @ 528,1143
+curseur [état « 48 % », à 48 %, poignée @ 298,1194] @ 308,1194
+texte « Fermer » @ 510,1299

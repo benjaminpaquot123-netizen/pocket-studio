@@ -1,0 +1,39 @@
+Écran 181 (540x1170)
+bouton (dossier ouvert) ✓ @ 100,42
+bouton « Simple » @ 246,42
+bouton ● @ 336,42
+bouton ▶ « cette partie » @ 415,42
+icône ⋮ @ 495,42
+bouton « 132 Tempo » @ 60,123
+icône « Intro mesure 1/128 » ▾ @ 240,123
+bouton « ? » @ 495,123
+bouton « Accords du morceau B · Intro Fa m  Fa m  Fa m  Fa m  Fa m  Fa m  Fa m  Fa m C · Intro 2 Fa m  Fa m  Fa m  Sol♭  Fa m  Fa m  Fa m  Sol♭ D · Drop Fa m  Fa m  Fa m  Sol♭  Fa m  Fa m  Fa m  Sol♭ E · Break Fa m  Fa m  Fa m  Sol♭  Fa m  Fa m  Fa m  Sol♭ F · Montée Fa m  Fa m  Fa m  Sol♭ G · Drop 2 Fa m  Fa m  Fa m  Sol♭  Fa m  Fa m  Fa m  Sol♭ … et 1 autre partie Touche pour changer les accords de tout le morceau. » [coupé] @ 270,180
+icône ▶ [coupé] @ 78,216
+texte « B · Intro 16 mes. » [coupé] @ 198,216
+icône − [désactivé, coupé] @ 318,222
+icône + [désactivé, coupé] @ 390,222
+icône ⋮ [coupé] @ 462,222
+texte « Les transitions : les passages entre les parties Chapitre 12/15 · Étape 1/2 · Facile » @ 177,332
+icône (liste) « Chapitres » @ 390,333
+icône ⌄ @ 483,333
+texte « À toi : touche « Aller dans la partie Montée ». » @ 270,503
+texte « ▸ Pourquoi ? » @ 270,578
+bouton ⊕ «   Aller dans la partie « Montée » » @ 270,661
+bouton ▶ «  Écouter l'exemple » @ 142,773
+bouton (œil) «  Montre-moi » @ 397,773
+icône ← «  Précédent » @ 127,868
+icône « Suivant  » → @ 432,868
+icône ↶ « Annuler » @ 57,953
+image ↷ @ 152,940
+bouton ▶ « le morceau » @ 267,953
+texte « 132 Tempo » @ 387,953
+icône ⋮ « Plus » @ 484,953
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 49,1050
+onglet (quatre carrés) « Rythme » @ 160,1050
+onglet (touches de piano) « Clavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Partager » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

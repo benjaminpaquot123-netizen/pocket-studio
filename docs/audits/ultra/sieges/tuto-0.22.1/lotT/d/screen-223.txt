@@ -1,0 +1,7 @@
+Écran 223 (616x1371)
+texte « Partager mon morceau · Mon-morceau-club-20261129-084629.wav » @ 308,506
+bouton « WhatsApp » @ 308,589
+bouton « Messages » @ 308,661
+bouton « Gmail » @ 308,733
+bouton « Drive » @ 308,805
+bouton « Files » @ 308,877

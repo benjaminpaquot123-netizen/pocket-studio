@@ -1,0 +1,49 @@
+Écran 23 (616x1371)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 117,42
+texte « Pro » @ 262,42
+bouton « A » ▾ @ 337,42
+bouton ● @ 412,42
+bouton ▶ « cette partie » @ 491,42
+icône (trois points reliés) @ 571,42
+bouton « 132  BPM » @ 73,114
+bouton « ? » @ 571,114
+onglet « Batterie 16 pads » [sélectionné] @ 81,183
+onglet « Acid 303 Boucle acide » @ 251,183
+onglet « Voix Micro » @ 406,183
+onglet « Remix Séparer » @ 533,183
+image → @ 605,184
+texte « Partie : A » @ 67,243
+texte « Mets ton propre son sur ce pad : un fichier de l'appareil (MP3, WAV, FLAC, M4A…) ou le micro. » [coupé] @ 308,284
+bouton « Métronome » @ 125,401
+bouton « Décompte » @ 296,401
+bouton « Effets » @ 522,401
+bouton « ? » @ 406,401
+bouton « ? » @ 133,470
+texte « Swing » @ 77,471
+texte « 7 % » @ 553,470
+texte « − » @ 85,540
+curseur [état « 7 % », à 7 %, poignée @ 141,540] @ 308,540
+texte « + » @ 530,540
+texte « Le kick et le grondement Chapitre 2/16 · Étape 2/4 · Pro » @ 221,666
+icône (liste) « Chapitres » @ 472,666
+icône ⌄ @ 559,666
+image (rond coché) @ 36,744
+texte « Écoute le kick de la techno, seul : un coup sec et grave sur chaque temps. » @ 327,765
+texte « ▸ Pourquoi ? » @ 308,825
+icône ← @ 57,1068
+bouton ▶ «  Écouter l'exemple » @ 223,1068
+bouton « Étape suivante  » → @ 462,1068
+icône ↶ « Annuler » @ 74,1155
+icône ↷ « Rétablir » [désactivé] @ 184,1155
+bouton ▶ « le morceau » @ 302,1155
+texte « 132 Tempo » @ 426,1155
+icône (trois points reliés) « Partager » @ 542,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

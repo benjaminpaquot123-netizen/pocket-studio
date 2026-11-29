@@ -1,0 +1,44 @@
+Écran 19 (588x1278)
+icône (dossier ouvert) ✓ @ 125,42
+bouton « Simple » @ 295,42
+bouton ● @ 384,42
+bouton ▶ « esta parte » @ 463,42
+icône ⋮ @ 543,42
+bouton « 132 Tempo » @ 83,144
+bouton « ? » @ 543,144
+icône « Parte: A » ▾ @ 110,240
+bouton « Bombo de estudio FX » @ 84,336
+bouton « Bombo 2 » @ 224,336
+bouton « Caja » @ 364,336
+bouton « Retumbo grave FX » @ 504,336
+bouton « Palmada FX » @ 84,426
+bouton « Hi-hat I 30 » @ 224,426
+bouton « Hi-hat abierto D 30 » @ 364,426
+bouton « Tom grave » @ 504,426
+bouton « Tom medio D 45 » @ 84,516
+bouton « Tom agudo » @ 224,516
+bouton « Aro del tambor FX D 50 » @ 364,516
+bouton « Campana » @ 504,516
+bouton « Platillo D 40 » @ 84,606
+bouton « Maracas I 50 » @ 224,606
+bouton « Conga » @ 364,606
+bouton « Láser » @ 504,606
+texte « Los pads suenan, las casillas guardan los golpes. Mantén pulsado: cambiar el sonido. » [coupé] @ 447,729
+bouton « Kit: Estudio » ▾ @ 165,771
+icône (coupe) « ¡Bravo, capítulo terminado! » @ 136,897
+icône « Capítulo siguiente » → @ 373,897
+icône ⌃ @ 531,897
+texte « 132 Tempo » @ 428,1022
+icône ↶ « Deshacer » @ 51,1023
+image ↷ @ 140,1011
+icône ▶ « la canción » @ 274,1023
+icône ⋮ « Más » @ 537,1022
+onglet (lignes et note) « Mi canción » @ 54,1146
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 174,1146
+onglet (touches de piano) « Teclado » @ 294,1146
+onglet (curseurs) « Mix » @ 414,1146
+onglet (trois points reliés) « Compartir » @ 534,1146
+texte « ●  REC » @ 297,1248
+texte « ✎  Anotar » @ 428,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 127,1248

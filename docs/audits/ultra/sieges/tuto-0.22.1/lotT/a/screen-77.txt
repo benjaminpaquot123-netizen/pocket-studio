@@ -1,0 +1,37 @@
+Écran 77 (540x1170)
+bouton (dossier ouvert) ✓ @ 100,42
+bouton « Simple » @ 246,42
+bouton ● @ 336,42
+bouton ▶ « cette partie » @ 415,42
+icône ⋮ @ 495,42
+bouton « 132 Tempo » @ 60,123
+bouton « ? » @ 495,123
+onglet « Acid 303 Boucle acide » @ 120,204
+bouton « Basse Plaits » ⋮ @ 320,204
+icône ♪ « Son » @ 466,205
+image → @ 529,205
+icône « Partie : A » ▾ @ 96,276
+texte « La basse Chapitre 5/15 · Étape 3/4 · Facile » @ 177,373
+icône (liste) « Chapitres » @ 390,374
+icône ⌄ @ 483,374
+image (coupe) @ 57,526
+texte « Bravo, c'est réussi ! » @ 224,489
+texte « Écoute ton résultat, puis touche « Étape suivante » quand tu veux. » @ 295,546
+bouton ▶ «  Écouter ton résultat » @ 142,773
+bouton ▶ «  Écouter l'exemple » @ 397,773
+icône ← «  Précédent » @ 127,868
+bouton « Étape suivante  » → @ 383,868
+icône ↶ « Annuler » @ 57,953
+image ↷ @ 152,940
+bouton ▶ « le morceau » @ 267,953
+texte « 132 Tempo » @ 387,953
+icône ⋮ « Plus » @ 484,953
+onglet (lignes et note) « Mon morceau » @ 49,1050
+onglet (quatre carrés) « Rythme » @ 160,1050
+onglet (touches de piano) « Clavier » [sélectionné] @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Partager » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

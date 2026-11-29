@@ -1,0 +1,46 @@
+Écran 131 (540x1170)
+bouton (dossier ouvert) ✓ @ 100,42
+bouton « Simple » @ 246,42
+bouton ● @ 336,42
+bouton ▶ « cette partie » @ 415,42
+icône ⋮ @ 495,42
+bouton « 132 Tempo » @ 60,123
+bouton « ? » @ 495,123
+texte « Ajouter : » [coupé] @ 98,180
+texte « Comprendre les parties Chapitre 9/15 · Étape 3/7 · Facile » @ 177,303
+icône (liste) « Chapitres » @ 390,303
+icône ⌄ @ 483,303
+image (rond coché) @ 36,422
+texte « Écoute l'Intro 2 : la basse et le stab arrivent. » @ 289,453
+texte « Énergie » @ 69,524
+texte « Intro » @ 56,619
+texte « 16 » @ 56,651
+texte « Intro 2 » @ 140,619
+texte « 16 » @ 140,651
+texte « Drop » @ 249,619
+texte « 32 » @ 249,651
+texte « Break » @ 353,619
+texte « 12 » @ 353,651
+texte « Montée » @ 451,619
+texte « 4 » @ 451,651
+texte « Drop 2 » [coupé] @ 81,682
+texte « Fin » [coupé] @ 174,682
+texte « ▸ Pourquoi ? » @ 270,717
+icône « Lire la suite » ⌄ @ 270,771
+bouton ▶ «  Écouter l'exemple » @ 204,854
+bouton → « Étape suivante  » @ 417,854
+icône ← @ 57,854
+icône ↶ « Annuler » @ 57,953
+image ↷ @ 152,940
+bouton ▶ « le morceau » @ 267,953
+texte « 132 Tempo » @ 387,953
+icône ⋮ « Plus » @ 484,953
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 49,1050
+onglet (quatre carrés) « Rythme » @ 160,1050
+onglet (touches de piano) « Clavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Partager » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

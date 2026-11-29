@@ -1,0 +1,56 @@
+Écran 58 (616x1371)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 117,42
+texte « Pro » @ 262,42
+bouton « A » ▾ @ 337,42
+bouton ● @ 412,42
+bouton ▶ « cette partie » @ 491,42
+icône (trois points reliés) @ 571,42
+bouton « 132  BPM » @ 73,114
+bouton « ? » @ 571,114
+onglet « Acid 303 Boucle acide » [coupé] @ 100,186
+onglet « Voix Micro » @ 244,186
+onglet « Remix Séparer » @ 374,186
+bouton « Basse Plaits » ⋮ @ 522,186
+image ← @ 10,187
+image → @ 605,187
+texte « Partie : A » @ 67,249
+bouton « Accords » @ 109,321
+bouton « Basse en fantôme » @ 296,321
+texte « En rythme 50 % » [coupé] @ 494,321
+bouton « Basse · mesure 1/8 Encore 4 notes en pointillé à toucher » @ 308,402
+texte « mes. » @ 69,459
+bouton « 1 » @ 335,471
+texte « Do2 » [coupé] @ 69,511
+dessin @ 69,534
+dessin @ 69,564
+dessin @ 69,594
+dessin @ 69,624
+dessin @ 69,654
+dessin @ 69,684
+dessin @ 69,714
+dessin @ 69,744
+dessin @ 69,774
+dessin @ 69,804
+dessin @ 69,834
+texte « Do1 » @ 69,864
+dessin @ 69,894
+dessin [coupé] @ 69,916
+dessin [coupé] @ 335,714
+texte « La basse Chapitre 5/16 · Étape 2/4 · Pro » @ 221,972
+icône (liste) « Chapitres » @ 472,972
+icône ⌃ @ 559,972
+icône « À toi : crée la piste Basse (son « Plaits », avec sa pompe déjà posée), puis écris la mesure 1 dans le piano roll : deux doubles croches entre chaque kick, toutes sur Fa. Lire » ⌃ @ 308,1071
+icône ↶ « Annuler » @ 74,1155
+icône ↷ « Rétablir » [désactivé] @ 184,1155
+bouton ▶ « le morceau » @ 302,1155
+texte « 132 Tempo » @ 426,1155
+icône (trois points reliés) « Partager » @ 542,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

@@ -1,0 +1,63 @@
+Écran 16 (616x1371)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 117,42
+texte « Pro » @ 262,42
+bouton « A » ▾ @ 337,42
+bouton ● @ 412,42
+bouton ▶ « cette partie » @ 491,42
+icône (trois points reliés) @ 571,42
+bouton « 132  BPM » @ 73,114
+bouton « ? » @ 571,114
+onglet « Batterie 16 pads » [sélectionné] @ 81,183
+onglet « Acid 303 Boucle acide » @ 251,183
+onglet « Voix Micro » @ 406,183
+onglet « Remix Séparer » @ 533,183
+image → @ 605,184
+texte « Partie : A » @ 67,243
+bouton « Kick studio FX » @ 87,324
+bouton « Kick 2 » @ 235,324
+bouton « Caisse » @ 382,324
+bouton « Rumble FX » @ 529,324
+bouton « Clap FX » @ 87,414
+bouton « Charley G 30 » @ 235,414
+bouton « Charley ouvert D 30 » @ 382,414
+bouton « Tom grave » @ 529,414
+bouton « Tom médium D 45 » @ 87,504
+bouton « Tom aigu » @ 235,504
+bouton « Rim FX D 50 » @ 382,504
+bouton « Cowbell » @ 529,504
+bouton « Cymbale D 40 » @ 87,594
+bouton « Shaker G 50 » @ 235,594
+bouton « Conga » @ 382,594
+bouton « Zap » @ 529,594
+bouton « Kit : Studio » ▾ @ 112,678
+texte « Les pads sonnent, les cases gardent les coups. Appui long : changer le son. » @ 408,678
+titre « PAS : KICK STUDIO » [état « Déplié »] @ 206,785
+bouton « ? » @ 307,785
+bouton « Tous les pads » @ 478,786
+texte « Kick studio » @ 116,870
+bouton « 1 » [coupé, état « vide »] @ 73,921
+bouton [coupé, état « vide »] @ 141,921
+bouton [coupé, état « vide »] @ 208,921
+bouton [coupé, état « vide »] @ 275,921
+bouton « 2 » [coupé, état « vide »] @ 342,921
+bouton [coupé, état « vide »] @ 409,921
+bouton [coupé, état « vide »] @ 476,921
+bouton [coupé, état « vide »] @ 543,921
+texte « Le tempo et la tonalité Chapitre 1/16 · Étape 3/4 · Pro » @ 221,972
+icône (liste) « Chapitres » @ 472,972
+icône ⌃ @ 559,972
+icône (rond coché) « Réussi Étape suivante » → @ 308,1071
+icône ↶ « Annuler » @ 74,1155
+icône ↷ « Rétablir » [désactivé] @ 184,1155
+bouton ▶ « le morceau » @ 302,1155
+texte « 132 Tempo » @ 426,1155
+icône (trois points reliés) « Partager » @ 542,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

@@ -1,0 +1,46 @@
+Écran 11 (616x1371)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 117,42
+texte « Pro » @ 262,42
+bouton « A » ▾ @ 337,42
+bouton ● @ 412,42
+bouton ▶ « cette partie » @ 491,42
+icône (trois points reliés) @ 571,42
+bouton « 132  BPM » @ 73,114
+bouton « ? » @ 571,114
+onglet « Batterie 16 pads » [sélectionné] @ 81,183
+onglet « Acid 303 Boucle acide » @ 251,183
+onglet « Voix Micro » @ 406,183
+onglet « Remix Séparer » @ 533,183
+image → @ 605,184
+texte « Partie : A » @ 67,243
+bouton « Kick studio FX » @ 87,324
+bouton « Kick 2 » @ 235,324
+bouton « Caisse » @ 382,324
+bouton « Rumble FX » @ 529,324
+bouton « Clap FX » [coupé] @ 87,400
+bouton « Charley G 30 » [coupé] @ 235,400
+bouton « Charley ouvert D 30 » [coupé] @ 382,400
+bouton « Tom grave » [coupé] @ 529,400
+texte « Le tempo et la tonalité Chapitre 1/16 · Étape 2/4 · Pro » @ 221,477
+icône (liste) « Chapitres » @ 472,477
+icône ⌄ @ 559,477
+image (coupe) @ 57,581
+texte « Bravo, c'est réussi ! » @ 192,567
+texte « Exemple passé sans l'écouter. » @ 228,595
+icône ← @ 57,1068
+bouton ▶ «  Écouter l'exemple » @ 223,1068
+bouton « Étape suivante  » → @ 462,1068
+icône ↶ « Annuler » @ 74,1155
+icône ↷ « Rétablir » [désactivé] @ 184,1155
+bouton ▶ « le morceau » @ 302,1155
+texte « 132 Tempo » @ 426,1155
+icône (trois points reliés) « Partager » @ 542,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

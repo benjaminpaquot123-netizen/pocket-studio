@@ -1,0 +1,50 @@
+Écran 34 (588x1278)
+icône (dossier ouvert) ✓ @ 125,42
+bouton « Simple » @ 295,42
+bouton ● @ 384,42
+bouton ▶ « esta parte » @ 463,42
+icône ⋮ @ 543,42
+bouton « 132 Tempo » @ 83,144
+bouton « ? » @ 543,144
+icône « Parte: A » ▾ @ 110,240
+bouton « 1 » [état « golpe, fuerza 100 % »] @ 70,311
+bouton [état « vacío »] @ 133,311
+bouton [état « vacío »] @ 197,312
+bouton [état « vacío »] @ 261,312
+bouton « 2 » [état « golpe, fuerza 100 % »] @ 325,312
+bouton [état « vacío »] @ 389,312
+bouton [état « vacío »] @ 453,312
+bouton [état « vacío »] @ 517,312
+bouton « 3 » [état « vacía, punteada: tócala »] @ 70,389
+bouton [état « vacío »] @ 133,389
+bouton [état « vacío »] @ 197,390
+bouton [état « vacío »] @ 261,390
+bouton « 4 » [état « vacía, punteada: tócala »] @ 325,390
+bouton [état « vacío »] @ 389,390
+bouton [état « vacío »] @ 453,390
+bouton [état « vacío »] @ 517,390
+texte « Rellenar » @ 115,475
+texte « todo » @ 247,475
+texte « 1/2 » @ 346,475
+texte « 1/4 » @ 431,475
+texte « Desplazamiento » @ 194,547
+texte « ⇠ » @ 377,547
+texte « ⇢ » @ 452,547
+texte « Borrar » @ 114,619
+texte « Toca una casilla para añadir un golpe, desliza el dedo para pintar varios. Mantén pulsado un golpe: fuerza y redobles (×2 a ×8). » [coupé] @ 294,736
+icône « Te toca: en el pad “Retumbo grave”, toca las casillas punteadas: las mismas que el kick, una en cada tiempo. Leer » ⌃ @ 258,897
+icône ⌃ @ 531,897
+texte « 132 Tempo » @ 428,1022
+icône ↶ « Deshacer » @ 51,1023
+image ↷ @ 140,1011
+icône ▶ « la canción » @ 274,1023
+icône ⋮ « Más » @ 537,1022
+onglet (lignes et note) « Mi canción » @ 54,1146
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 174,1146
+onglet (touches de piano) « Teclado » @ 294,1146
+onglet (curseurs) « Mix » @ 414,1146
+onglet (trois points reliés) « Compartir » @ 534,1146
+texte « ●  REC » @ 297,1248
+texte « ✎  Anotar » @ 428,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 127,1248

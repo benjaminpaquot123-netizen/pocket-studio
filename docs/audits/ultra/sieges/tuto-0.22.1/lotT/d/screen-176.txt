@@ -1,0 +1,53 @@
+Écran 176 (616x1371)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 156,42
+texte « Pro » @ 340,42
+bouton ● @ 412,42
+bouton ▶ « cette partie » @ 491,42
+icône (trois points reliés) @ 571,42
+bouton « 132  BPM » @ 73,114
+icône « Intro mes. 1/128 » ▾ @ 228,114
+bouton (flèches en boucle) « Boucler » [état « désactivé »] @ 453,114
+bouton « ? » @ 571,114
+onglet « Ligne du temps » @ 125,186
+onglet « Parties » [sélectionné] @ 286,186
+bouton « Accords du morceau B · Intro Fa m  Fa m  Fa m  Fa m  Fa m  Fa m  Fa m  Fa m C · Intro 2 Fa m  Fa m  Fa m  Sol♭  Fa m  Fa m  Fa m  Sol♭ D · Drop Fa m  Fa m  Fa m  Sol♭  Fa m  Fa m  Fa m  Sol♭ E · Break Fa m  Fa m  Fa m  Sol♭  Fa m  Fa m  Fa m  Sol♭ F · Montée Fa m  Fa m  Fa m  Sol♭ G · Drop 2 Fa m  Fa m  Fa m  Sol♭  Fa m  Fa m  Fa m  Sol♭ … et 1 autre partie Touche pour changer les accords de tout le morceau. » [coupé] @ 308,234
+icône ▶ @ 78,306
+texte « B · Intro 16 mes. » @ 236,306
+icône − [désactivé] @ 394,306
+icône + [désactivé] @ 466,306
+icône ⋮ @ 538,306
+icône ▶ @ 78,402
+texte « C · Intro 2 16 mes. » @ 236,402
+icône − [désactivé] @ 394,402
+icône + [désactivé] @ 466,402
+icône ⋮ @ 538,402
+icône ▶ @ 78,498
+texte « D · Drop 32 mes. » @ 236,498
+icône − [désactivé] @ 394,498
+icône + [désactivé] @ 466,498
+icône ⋮ @ 538,498
+icône ▶ [coupé] @ 78,558
+texte « E · Break 12 mes. » [coupé] @ 236,558
+texte « Range tes parties Chapitre 11/16 · Fait · Pro » @ 221,612
+icône (liste) « Chapitres » @ 472,612
+icône ⌄ @ 559,612
+image (coupe) @ 57,743
+texte « Bravo, chapitre fini ! » @ 194,702
+texte « Écoute ton morceau tel qu'il est maintenant, puis passe au chapitre suivant : « Les transitions : les passages entre les parties ». » @ 333,757
+icône ← @ 57,1068
+bouton ▶ «  Écouter mon morceau » @ 223,1068
+bouton « Chapitre suivant  » → @ 471,1068
+icône ↶ « Annuler » @ 74,1155
+icône ↷ « Rétablir » [désactivé] @ 184,1155
+bouton ▶ « le morceau » @ 302,1155
+texte « 132 Tempo » @ 426,1155
+icône (trois points reliés) « Partager » @ 542,1155
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 56,1251
+onglet (touches de piano) « Sons » @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

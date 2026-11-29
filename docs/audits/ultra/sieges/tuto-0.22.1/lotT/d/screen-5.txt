@@ -1,0 +1,56 @@
+Écran 5 (616x1371)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 117,42
+texte « Pro » @ 262,42
+bouton « A » ▾ @ 337,42
+bouton ● @ 412,42
+bouton ▶ « cette partie » @ 491,42
+icône (trois points reliés) @ 571,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 571,114
+onglet « Batterie 16 pads » [sélectionné] @ 81,183
+onglet « Acid 303 Boucle acide » @ 251,183
+onglet « Voix Micro » @ 406,183
+onglet « Remix Séparer » @ 533,183
+image → @ 605,184
+texte « Partie : A » @ 67,243
+bouton « Kick studio FX » @ 87,324
+bouton « Kick 2 » @ 235,324
+bouton « Caisse » @ 382,324
+bouton « Rumble FX » @ 529,324
+bouton « Clap FX » @ 87,414
+bouton « Charley G 30 » @ 235,414
+bouton « Charley ouvert D 30 » @ 382,414
+bouton « Tom grave » @ 529,414
+bouton « Tom médium D 45 » @ 87,504
+bouton « Tom aigu » @ 235,504
+bouton « Rim FX D 50 » @ 382,504
+bouton « Cowbell » @ 529,504
+bouton « Cymbale D 40 » [coupé] @ 87,562
+bouton « Shaker G 50 » [coupé] @ 235,562
+bouton « Conga » [coupé] @ 382,562
+bouton « Zap » [coupé] @ 529,562
+texte « Le tempo et la tonalité Chapitre 1/16 · Étape 1/4 · Pro » @ 221,621
+icône (liste) « Chapitres » @ 472,621
+icône ⌄ @ 559,621
+texte « Écoute un extrait de techno finie : l'Intro (la batterie pour le DJ), l'arrivée de la basse (les notes graves), puis le Drop (le moment où tout joue). Un kick (la grosse caisse) sur chaque temps, qui ne s'arrête jamais : c'est ce que tu vas construire. » [coupé] @ 308,702
+bouton « Télécharger le kit Techno (4 Mo) » @ 250,777
+texte « Plus tard » @ 531,777
+texte « ▸ Pourquoi ? » @ 308,843
+icône « Lire la suite » ⌄ @ 308,891
+bouton ■ «  Arrêter l'écoute » @ 308,987
+icône ← «  Précédent » [désactivé] @ 107,1071
+icône « Suivant  » → @ 521,1071
+icône ↶ « Annuler » [désactivé] @ 74,1155
+icône ↷ « Rétablir » [désactivé] @ 184,1155
+bouton ▶ « le morceau » @ 302,1155
+texte « 120 Tempo » @ 426,1155
+icône (trois points reliés) « Partager » @ 542,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

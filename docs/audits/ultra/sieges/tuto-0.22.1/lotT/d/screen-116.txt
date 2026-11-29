@@ -1,0 +1,45 @@
+Écran 116 (616x1371)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 117,42
+texte « Pro » @ 262,42
+bouton « A » ▾ @ 337,42
+bouton ● @ 412,42
+bouton ■ « cette partie » @ 491,42
+icône (trois points reliés) @ 571,42
+bouton « 132  BPM » @ 73,114
+icône (flèches en boucle) « A mes. 1/8 » [désactivé] @ 218,114
+bouton « ? » @ 571,114
+onglet « Remix Séparer » @ 84,186
+bouton « Basse Plaits » @ 210,186
+bouton « Accords Pluck » @ 338,186
+bouton « Mélodie Lead filtré » ⋮ @ 503,186
+image ← @ 10,187
+image → @ 605,187
+texte « Partie : A » @ 67,249
+bouton ◎ « Charley Charley analogique » @ 172,310
+dessin @ 308,377
+texte « Résonance » @ 294,377
+texte « 79 » @ 560,377
+curseur [coupé, état « 79 », à 79 %, poignée @ 472,437] @ 308,437
+texte « Ta première partie : le Groove, ta boucle de base Chapitre 8/16 · Étape 1/2 · Pro » @ 221,511
+icône (liste) « Chapitres » @ 472,512
+icône ⌄ @ 559,512
+texte « Écoute ta boucle quelques secondes, puis l'exemple : c'est ton « Groove » (le mot des musiciens pour une boucle qui donne envie de bouger). Ce kick qui ne s'arrête pas et ce riff qui tourne, c'est la techno. » @ 308,672
+texte « ▸ Pourquoi ? » @ 308,786
+bouton ■ «   Arrêter » @ 308,906
+bouton ▶ «  Écouter l'exemple » @ 308,990
+icône ← «  Précédent » @ 107,1071
+icône « Suivant  » → @ 521,1071
+icône ↶ « Annuler » @ 74,1155
+icône ↷ « Rétablir » [désactivé] @ 184,1155
+bouton ■ « le morceau » @ 302,1155
+texte « 132 Tempo » @ 426,1155
+icône (trois points reliés) « Partager » @ 542,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

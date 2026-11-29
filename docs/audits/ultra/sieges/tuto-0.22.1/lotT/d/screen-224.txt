@@ -1,0 +1,8 @@
+Écran 224 (616x1371)
+texte « C'est prêt » @ 121,540
+texte « Mon-morceau-club-20261129-084629.wav, une copie est aussi dans Musique › BenStudio. » @ 308,618
+texte « −8,0 LUFS intégrés · crête −3,5 dBTP » @ 204,667
+texte « WAV, 48 kHz, 24 bits · 3 min 53 s » @ 186,700
+texte « Cible : Club · −8 LUFS » @ 137,733
+texte « Voir mes fichiers » @ 375,819
+texte « OK » @ 536,819

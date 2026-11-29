@@ -1,0 +1,55 @@
+Écran 77 (616x1371)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 117,42
+texte « Pro » @ 262,42
+bouton « A » ▾ @ 337,42
+bouton ● @ 412,42
+bouton ▶ « cette partie » @ 491,42
+icône (trois points reliés) @ 571,42
+bouton « 132  BPM » @ 73,114
+bouton « ? » @ 571,114
+onglet « Acid 303 Boucle acide » [coupé] @ 100,186
+onglet « Voix Micro » @ 244,186
+onglet « Remix Séparer » @ 374,186
+bouton « Basse Plaits » ⋮ @ 522,186
+image ← @ 10,187
+image → @ 605,187
+texte « Partie : A » @ 67,249
+curseur [coupé, état « 30 », à 30 %, poignée @ 195,280] @ 308,280
+dessin @ 308,342
+texte « Coupure » @ 294,342
+texte « 35 » @ 551,342
+curseur [état « 35 », à 35 %, poignée @ 226,393] @ 308,393
+dessin @ 308,465
+texte « Morph » @ 294,465
+texte « 20 » @ 560,465
+curseur [état « 20 », à 20 %, poignée @ 139,528] @ 308,528
+dessin @ 308,591
+texte « Déclin » @ 294,591
+texte « 35 » @ 560,591
+curseur [état « 35 », à 35 %, poignée @ 223,654] @ 308,654
+dessin @ 308,717
+texte « Couleur » @ 294,717
+texte « 50 » @ 560,717
+curseur [état « 50 », à 50 %, poignée @ 308,780] @ 308,780
+dessin @ 308,843
+texte « Relâche » @ 294,843
+texte « 30 » @ 560,843
+curseur [état « 30 », à 30 %, poignée @ 195,904] @ 308,904
+texte « La basse Chapitre 5/16 · Étape 4/4 · Pro » @ 221,972
+icône (liste) « Chapitres » @ 472,972
+icône ⌃ @ 559,972
+icône « À toi : touche « Régler le son de la piste ↓ » : ce bouton est tout en haut de la page des notes, juste sous « Clavier » et « Notes » (fais défiler la page vers le haut pour le voir). La page descend jusqu'au son de la piste. Monte la « Coupure » d'au moins 15. La basse s'ouvre et devient plus mordante. Lire » ⌃ @ 308,1071
+icône ↶ « Annuler » @ 74,1155
+icône ↷ « Rétablir » [désactivé] @ 184,1155
+bouton ▶ « le morceau » @ 302,1155
+texte « 132 Tempo » @ 426,1155
+icône (trois points reliés) « Partager » @ 542,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

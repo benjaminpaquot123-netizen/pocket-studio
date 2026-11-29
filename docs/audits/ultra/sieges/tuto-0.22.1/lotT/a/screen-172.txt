@@ -1,0 +1,39 @@
+Écran 172 (540x1170)
+bouton (dossier ouvert) ✓ @ 100,42
+bouton « Simple » @ 246,42
+bouton ● @ 336,42
+bouton ▶ « cette partie » @ 415,42
+icône ⋮ @ 495,42
+bouton « 132 Tempo » @ 60,123
+icône « Intro mesure 1/32 » ▾ @ 231,123
+bouton « ? » @ 495,123
+icône ▶ @ 78,218
+texte « E · Break × 1  ·  8 mes. » @ 198,218
+icône − [désactivé] @ 318,218
+icône + @ 390,218
+icône ⋮ @ 462,218
+texte « − / + : répétitions. Gris : durée fixée (conseillée ou Live) ou 1 seule fois. » @ 270,322
+texte « Ajouter : » @ 98,390
+bouton « + A · Groove » @ 163,464
+bouton « + B · Intro » @ 395,464
+bouton « + C · Intro 2 » @ 158,556
+bouton « + D · Drop » @ 387,556
+bouton « + E · Break » [coupé] @ 151,635
+texte « Range tes parties Chapitre 11/15 · Étape 1/2 · Facile » @ 177,726
+icône (liste) « Chapitres » @ 390,727
+icône ⌃ @ 483,727
+icône « À toi : dans « Mon morceau », sous « Ajouter », touche dans l'ordre Intro, Intro 2, Drop, Break, Montée, Drop 2 et Fin. Lire » ⌃ @ 270,857
+icône ↶ « Annuler » @ 57,953
+image ↷ @ 152,940
+bouton ▶ « le morceau » @ 267,953
+texte « 132 Tempo » @ 387,953
+icône ⋮ « Plus » @ 484,953
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 49,1050
+onglet (quatre carrés) « Rythme » @ 160,1050
+onglet (touches de piano) « Clavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Partager » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

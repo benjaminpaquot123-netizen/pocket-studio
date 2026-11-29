@@ -1,0 +1,51 @@
+Écran 82 (616x1371)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 117,42
+texte « Pro » @ 262,42
+bouton « A » ▾ @ 337,42
+bouton ● @ 412,42
+bouton ▶ « cette partie » @ 491,42
+icône (trois points reliés) @ 571,42
+bouton « 132  BPM » @ 73,114
+bouton « ? » @ 571,114
+onglet « Acid 303 Boucle acide » [coupé] @ 31,186
+onglet « Voix Micro » @ 105,186
+onglet « Remix Séparer » @ 235,186
+bouton « Basse Plaits » @ 363,186
+bouton « Accords Pluck » ⋮ @ 510,186
+image ← @ 10,187
+image → @ 605,187
+texte « Partie : A » @ 67,249
+dessin [coupé] @ 69,277
+dessin @ 69,300
+texte « Do3 » @ 69,330
+dessin @ 69,360
+dessin @ 69,390
+dessin @ 69,420
+dessin @ 69,450
+dessin @ 69,480
+dessin @ 69,510
+dessin @ 69,540
+dessin [coupé] @ 69,558
+dessin [coupé] @ 335,416
+texte « Force » @ 69,583
+texte « Touche une case : ajoute une note. Touche une note : la choisit. Appui long : son menu (copier, supprimer…). Glisse : déplace, le bout : allonge. Numéros en haut : toute une mesure. Couloir du bas : glisse pour régler la force. » @ 308,718
+titre « IMPORTER DES NOTES » [état « Déplié »] @ 182,853
+texte « Chante, siffle ou joue une mélodie (ou choisis un enregistrement, ou un fichier MIDI) : ses notes remplacent celles du piano roll. Annuler les ramène. » [coupé] @ 308,903
+texte « Le stab (accords) Chapitre 6/16 · Étape 1/2 · Pro » @ 221,972
+icône (liste) « Chapitres » @ 472,972
+icône ⌃ @ 559,972
+icône « À toi : crée la piste Accords (son « Pluck », un pluck court, écho dub), puis écris la mesure 1 : deux stabs de Fa mineur, à côté des temps (pas 4 et 11). Lire » ⌃ @ 308,1071
+icône ↶ « Annuler » @ 74,1155
+icône ↷ « Rétablir » [désactivé] @ 184,1155
+bouton ▶ « le morceau » @ 302,1155
+texte « 132 Tempo » @ 426,1155
+icône (trois points reliés) « Partager » @ 542,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

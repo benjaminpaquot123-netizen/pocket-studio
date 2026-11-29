@@ -1,0 +1,33 @@
+Écran 201 (588x1278)
+icône (dossier ouvert) ✓ @ 125,42
+bouton « Simple » @ 295,42
+bouton ● @ 384,42
+bouton ▶ « esta parte » @ 463,42
+icône ⋮ @ 543,42
+bouton « 132 Tempo » @ 83,144
+icône « Intro 1/128 » ▾ @ 247,144
+bouton « ? » @ 543,144
+texte « ¿Listo para compartir? » @ 294,253
+champ « Nombre de la canción (y del proyecto) » contenu « Mi canción » [coupé] @ 294,365
+icône ✕ @ 522,396
+bouton « M4A · para compartir » [sélectionné] @ 256,481
+bouton « WAV · calidad máx. » @ 236,562
+bouton (trois points reliés) «   Compartir » @ 294,659
+bouton (dossier) « Mis archivos » › @ 263,763
+bouton « ? » @ 527,763
+icône « Te toca: toca “Compartir”: la app hace un archivo de sonido de tu tema, para enviarlo. “M4A” hace un archivo ligero para tus amigos, “WAV” conserva la calidad de estudio. Después, “Nivel” dice si tu tema suena fuerte o suave (“−14”: tan fuerte como la música en streaming), y “Sin saturación” quiere decir que no chisporrotea, “ningún solo olvidado” que ninguna pista suena sola. Leer » ⌃ @ 258,897
+icône ⌃ @ 531,897
+texte « 132 Tempo » @ 428,1022
+icône ↶ « Deshacer » @ 51,1023
+image ↷ @ 140,1011
+icône ▶ « la canción » @ 274,1023
+icône ⋮ « Más » @ 537,1022
+onglet (lignes et note) « Mi canción » @ 54,1146
+onglet (quatre carrés) « Ritmo » @ 174,1146
+onglet (touches de piano) « Teclado » @ 294,1146
+onglet (curseurs) « Mix » @ 414,1146
+onglet (trois points reliés) « Compartir » [sélectionné] @ 534,1146
+texte « ●  REC » @ 297,1248
+texte « ✎  Anotar » @ 428,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 127,1248

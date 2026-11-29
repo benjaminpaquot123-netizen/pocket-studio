@@ -1112,13 +1112,17 @@ private fun GrooveCard(project: Project, transport: TransportUi, actions: Rhythm
             ) { Text(tr("Effets"), maxLines = 1, softWrap = false) }
         }
         // Round 5, B c #23: the tutorials' swing step leads here (« Je le fais » brings it into view, ringed).
-        Column(Modifier.fillMaxWidth().spot(SWING_SPOT, tr("Swing")).testTag(SWING_SPOT), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(Modifier.fillMaxWidth().testTag(SWING_SPOT), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text(tr("Swing"))
                 HelpDot(Glossary.SWING)
                 Box(Modifier.weight(1f))
                 Text(percent((project.swing / Project.MAX_SWING * 100).roundToInt()), style = MonoStyle, color = Neon.Cyan)
             }
+            // Tour 9, T26: the spot (what « Y aller » brings into view, ringed) is the aim and its « − », slider and « + »:
+            // the whole setting at 200 % on a 360 dp phone was taller than the room over the tutorial's panel, and a reveal
+            // keeps a too-tall control's top: the title came in, the controls stayed under the panel.
+            Column(Modifier.fillMaxWidth().spot(SWING_SPOT, tr("Swing")), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             // F057 (tour 9): a tutorial's swing step says the value to reach, over the slider.
             val aim = com.pocketstudio.app.tuto.TutoHints.swing.takeIf { com.pocketstudio.app.tuto.TutoHints.active }
             if (aim != null) Text(tr("Cible : %s", percent(aim)), style = MaterialTheme.typography.bodySmall, color = Neon.Cyan, modifier = Modifier.testTag("swing_aim"))
@@ -1139,6 +1143,7 @@ private fun GrooveCard(project: Project, transport: TransportUi, actions: Rhythm
                     onClick = { actions.setSwing((shown + 1).coerceIn(0, 100) / 100.0 * Project.MAX_SWING) }, enabled = shown < 100,
                     modifier = Modifier.semantics { contentDescription = tr("Swing") + " +1" }.testTag("swing_plus"),
                 ) { Text("+", style = MaterialTheme.typography.titleMedium) }
+            }
             }
         }
     }

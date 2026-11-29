@@ -866,6 +866,8 @@ fun TutoPanel(
             val whole = if (readAll && words.maxValue in 1 until Int.MAX_VALUE) words.maxValue + words.viewportSize else 0
             if (whole > wholeWords) SideEffect { wholeWords = maxOf(wholeWords, whole) }
             val least = maxOf(lineAndHalf, if (readAll) wholeWords else 0)
+            // Tour 9, T34: the map of parts that does not fit whole in the panel is not there (on this step, at this size).
+            var mapGone by remember(step.id, chapter.map) { mutableStateOf(false) }
             WordsRoom(
                 if (holding) Modifier.weight(1f) else Modifier.weight(1f, fill = false), holding, most, least,
                 mapRoom = chapter.map && map.isNotEmpty(),
@@ -879,6 +881,9 @@ fun TutoPanel(
                 // « Pourquoi ? » opened leaves the instruction a line at least (its first one, in sight over the reason).
                 whyLeaves = if (whyOpen) with(density) { MaterialTheme.typography.bodyLarge.lineHeight.roundToPx() } else 0,
                 whyMin = with(density) { MaterialTheme.typography.labelLarge.lineHeight.roundToPx() + (MaterialTheme.typography.bodyMedium.lineHeight * 2).roundToPx() },
+                whyButton = with(density) { MaterialTheme.typography.labelLarge.lineHeight.roundToPx() },
+                mapLeast = with(density) { (MaterialTheme.typography.bodyLarge.lineHeight * 1.5f).roundToPx() },
+                mapGone = { mapGone = true },
                 whyShort = if (!reading && whyOpen && why != null) { { if (whyShed < 3) whyShed++ } } else null,
             ) {
             Box {
@@ -940,7 +945,7 @@ fun TutoPanel(
             // late never moves the panel's buttons under a finger).
             // Tour 9, T9 (« Regarde la carte »): the map of parts pinned under the words, measured whole before them (it was the
             // last of the scrolling words and the panel's cap cut it under « Pourquoi ? »).
-            if (chapter.map && map.isNotEmpty() && ui.demo == null && !ui.bravo) Box(Modifier.layoutId(MAP_ROOM)) { SongMap(map, focus = mapFocus(step.listen)) }
+            if (chapter.map && map.isNotEmpty() && ui.demo == null && !ui.bravo && !mapGone) Box(Modifier.layoutId(MAP_ROOM)) { SongMap(map, focus = mapFocus(step.listen)) }
             if (kitShown && kit != null) {
                 // Tour 9 F016: one child, known to [WordsRoom] (on a map step it never takes the map's room).
                 Box(Modifier.layoutId(KIT_ROOM).onSizeChanged { kitTall = it.height }) { CompositionLocalProvider(LocalKitPinned provides true) { kit() } }
@@ -981,7 +986,7 @@ fun TutoPanel(
 private fun WordsRoom(
     modifier: Modifier, holding: Boolean, most: androidx.compose.ui.unit.Dp, least: Int, mapRoom: Boolean = false, starved: () -> Unit,
     short: (() -> Unit)? = null, whyLeaves: Int = 0, whyMin: Int = 0, whyShort: (() -> Unit)? = null, kitShort: ((Int) -> Unit)? = null,
-    content: @Composable () -> Unit,
+    whyButton: Int = 0, mapLeast: Int = 0, mapGone: (() -> Unit)? = null, content: @Composable () -> Unit,
 ) {
     androidx.compose.ui.layout.Layout(content, modifier) { ms, c ->
         val gap = 6.dp.roundToPx()
@@ -993,16 +998,30 @@ private fun WordsRoom(
         val bounded = c.hasBoundedHeight
         val rest = ms.drop(1)
         val sized = arrayOfNulls<androidx.compose.ui.layout.Placeable>(rest.size)
-        val order = rest.indices.sortedBy { if (rest[it].layoutId == WHY_ROOM) 1 else 0 }
+        // Tour 9, T34 (seat lotT/a, French at 130 %; Spanish at 200 %): the map of parts, measured in a sliver, spilled over
+        // « Pourquoi ? » and the words had no line left. It is measured after the others, whole, and only placed when it fits
+        // with the words' least room and the « Pourquoi ? » button: whole or not there.
+        val order = rest.indices.sortedBy { when (rest[it].layoutId) { WHY_ROOM -> 2; MAP_ROOM -> 1; else -> 0 } }
+        val why = rest.any { it.layoutId == WHY_ROOM }
+        // Next to the map, the words keep [mapLeast] px at least (a line and a half), « Pourquoi ? » pinned or not.
+        val mapped = maxOf(least, mapLeast)
+        var dropped = -1
         for (i in order) {
+            if (rest[i].layoutId == MAP_ROOM && bounded) {
+                val whole = rest[i].measure(wide)
+                if (whole.height > c.maxHeight - fixed - mapped - (if (why) whyButton + gap else 0)) { sized[i] = whole; dropped = i; mapGone?.invoke(); continue }
+                sized[i] = whole.also { fixed += it.height + gap }
+                continue
+            }
             val left = if (bounded) maxOf(c.maxHeight - fixed - (if (rest[i].layoutId == WHY_ROOM && least > 0) minOf(least, whyLeaves) else 0), 0) else androidx.compose.ui.unit.Constraints.Infinity
             sized[i] = rest[i].measure(wide.copy(maxHeight = left)).also { fixed += it.height + gap }
             if (rest[i].layoutId == WHY_ROOM && bounded && left < whyMin) whyShort?.invoke()
         }
-        val pinned = sized.map { it!! }
+        val pinned = sized.withIndex().filter { it.index != dropped }.map { it.value!! }
         // Tour 9, T9: the pinned map of parts ([MAP_ROOM]) adds its height to [most] too (the words keep their own room).
-        val kitRoom = if (mapRoom) ms.drop(1).zip(pinned).filter { it.first.layoutId == KIT_ROOM || it.first.layoutId == MAP_ROOM }.sumOf { it.second.height + gap } else 0
-        val cap = if (holding && c.hasBoundedHeight) c.maxHeight else minOf(c.maxHeight, maxOf(most.roundToPx() + kitRoom, if (least > 0) fixed + least else 0))
+        val kitRoom = if (mapRoom) ms.drop(1).filterIndexed { i, _ -> i != dropped }.zip(pinned).filter { it.first.layoutId == KIT_ROOM || it.first.layoutId == MAP_ROOM }.sumOf { it.second.height + gap } else 0
+        val wordsLeast = if (mapRoom && dropped < 0 && rest.any { it.layoutId == MAP_ROOM }) mapped else least
+        val cap = if (holding && c.hasBoundedHeight) c.maxHeight else minOf(c.maxHeight, maxOf(most.roundToPx() + kitRoom, if (wordsLeast > 0) fixed + wordsLeast else 0))
         if (holding && least > 0 && cap - fixed < least) starved()
         // Not held, the most the panel may take does not hold the words' least room: [short] is told.
         if (!holding && short != null && least > 0 && c.hasBoundedHeight && c.maxHeight - fixed < least) short()

@@ -1,0 +1,86 @@
+Écran 215 (900x1509)
+icône (dossier ouvert) ✓ « Mi proyecto 1 Guardado » @ 149,42
+texte « Pro » @ 326,42
+bouton « C · Subida » ▾ @ 444,42
+icône ↶ @ 562,42
+icône ↷ [désactivé] @ 634,42
+bouton ● @ 706,42
+bouton ▶ « esta parte » @ 780,42
+icône (trois points reliés) @ 855,42
+bouton « 122  BPM » @ 73,114
+icône « Intro comp. 1/96 » ▾ @ 228,114
+bouton (flèches en boucle) « Bucle » [état « desactivado »] @ 748,114
+bouton « ? » @ 855,114
+onglet « Batería 16 pads » [sélectionné] @ 77,183
+onglet « Acid 303 Bucle ácido » @ 235,183
+onglet « Voz Micro » @ 384,183
+onglet « Remix Separar » @ 514,183
+bouton « Bajo redondo » @ 652,183
+bouton « Sub puro » @ 769,183
+bouton « Acordes Piano FM » [coupé] @ 851,183
+image → @ 889,184
+texte « Parte: C · Subida » @ 106,243
+texte « ? » [coupé] @ 146,264
+texte « ◀ » [coupé] @ 213,268
+bouton « 1 » [coupé] @ 294,265
+bouton « 2 » [coupé] @ 375,265
+bouton « 3 » [coupé] @ 456,265
+bouton « 4 » [coupé, sélectionné] @ 537,265
+texte « ▶ » [désactivé, coupé] @ 618,268
+bouton « Seguir » [coupé] @ 721,265
+texte « Compás 4/4 » @ 116,311
+texte « Rim » @ 77,340
+bouton « 1 » [état « vacío »] @ 90,412
+bouton [état « vacío »] @ 192,412
+bouton [état « golpe, fuerza 56 % »] @ 294,412
+bouton [état « vacío »] @ 397,412
+bouton « 2 » [état « vacío »] @ 500,412
+bouton [état « vacío »] @ 603,412
+bouton [état « golpe, fuerza 60 % »] @ 706,412
+bouton [état « vacío »] @ 809,412
+bouton « 3 » [état « vacío »] @ 90,493
+bouton [état « vacío »] @ 192,493
+bouton [état « golpe, fuerza 64 % »] @ 294,493
+bouton [état « vacío »] @ 397,493
+bouton « 4 » [état « vacío »] @ 500,493
+bouton [état « vacío »] @ 603,493
+bouton [état « vacío »] @ 706,493
+bouton [état « vacío »] @ 809,493
+bouton « Golpes » [sélectionné] @ 103,579
+bouton « Redobles » @ 242,579
+bouton « Pan » @ 365,579
+bouton « Tono » @ 466,579
+bouton « Fuerza » @ 582,579
+texte « todo » @ 156,663
+texte « 1/2 » @ 231,663
+texte « 1/4 » @ 306,663
+texte « ⇠ » @ 542,663
+texte « ⇢ » @ 617,663
+texte « Borrar » @ 700,663
+texte « Rellenar » @ 79,663
+texte « Desplazamiento » @ 428,663
+texte « Vaciar · Compás 4 » @ 148,735
+icône (liste) « Capítulos » @ 757,822
+texte « Las transiciones Capítulo 13/17 · Paso 2/4 · Pro » @ 364,822
+icône ⌄ @ 843,822
+image (coupe) @ 57,926
+texte « ¡Bravo, lo has conseguido! » @ 226,912
+texte « Escucha tu resultado y toca “Paso siguiente” cuando quieras. » @ 369,940
+bouton ▶ «  Escuchar tu resultado » @ 228,1206
+bouton ▶ «  Escuchar el ejemplo » @ 490,1206
+icône ← @ 57,1206
+bouton « Paso siguiente  » → @ 735,1206
+icône ↶ « Deshacer » @ 122,1293
+icône ↷ « Rehacer » [désactivé] @ 280,1293
+bouton ▶ « la canción » @ 441,1293
+texte « 122 Tempo » @ 609,1293
+icône (trois points reliés) « Compartir » @ 775,1293
+onglet (ligne brisée et points) « Estructura » @ 85,1389
+onglet (touches de piano) « Sonidos » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋯ « Más » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentarios » @ 318,1479

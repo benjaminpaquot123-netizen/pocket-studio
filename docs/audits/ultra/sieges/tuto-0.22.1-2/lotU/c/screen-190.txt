@@ -1,0 +1,31 @@
+Écran 190 (588x1278)
+icône (dossier ouvert) ✓ @ 125,42
+bouton « Simple » @ 295,42
+bouton ● @ 384,42
+bouton ▶ « cette partie » @ 463,42
+icône ⋮ @ 543,42
+bouton « 132 Tempo » @ 83,144
+icône « Intro mesure 1/44 » ▾ @ 310,144
+bouton « ? » @ 543,144
+bouton « + F · Montée » [coupé] @ 197,210
+bouton « + G · Drop 2 » @ 191,281
+bouton « + H · Fin » @ 157,388
+bouton « + Nouvelle partie (copie de H · Fin) » @ 294,514
+bouton « + Nouvelle partie vide » @ 287,631
+bouton (barres de son) «   Ce qui joue dans le morceau » @ 294,723
+icône « À toi : dans « Mon morceau », sous « Ajouter », touche dans l'ordre Intro, Intro 2, Drop, Break, Montée, Drop 2 et Fin. Lire » ⌃ @ 258,897
+icône ⌃ @ 531,897
+texte « 132 Tempo » @ 432,1022
+icône ↶ « Annuler » @ 49,1023
+image ↷ @ 135,1011
+icône ▶ « le morceau » @ 273,1023
+icône ⋮ « Plus » @ 539,1022
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 54,1146
+onglet (quatre carrés) « Rythme » @ 174,1146
+onglet (touches de piano) « Clavier » @ 294,1146
+onglet (curseurs) « Mix » @ 414,1146
+onglet (trois points reliés) « Partager » @ 534,1146
+texte « ●  REC » @ 314,1248
+texte « ✎  Noter » @ 437,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 135,1248

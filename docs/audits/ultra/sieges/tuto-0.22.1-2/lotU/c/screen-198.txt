@@ -1,0 +1,57 @@
+Écran 198 (588x1278)
+icône (dossier ouvert) ✓ @ 125,42
+bouton « Simple » @ 295,42
+bouton ● @ 384,42
+bouton ▶ « cette partie » @ 463,42
+icône ⋮ @ 543,42
+bouton « 132 Tempo » @ 83,144
+icône « Intro mes. 1/128 » ▾ @ 296,144
+bouton « ? » @ 543,144
+icône « Partie : F · Montée » ▾ @ 207,240
+texte « Mesure » [coupé] @ 112,298
+bouton « ? » [coupé] @ 212,299
+texte « ◀ » [coupé] @ 288,299
+bouton « 1 » [coupé] @ 369,298
+bouton « 2 » [coupé] @ 450,298
+bouton « 3 » @ 79,373
+bouton « 4 » [sélectionné] @ 162,373
+texte « ▶ » [désactivé] @ 245,373
+bouton « Suivre » @ 375,373
+texte « Mesure 4/4 » @ 164,447
+texte « Claquement de mains · 1 coup en trop ici (barré) » @ 298,525
+bouton « 1 » [état « coup, force 90 % »] @ 70,624
+bouton [état « coup, force 91 % »] @ 133,624
+bouton [état « coup, force 92 % »] @ 197,625
+bouton [état « coup, force 93 % »] @ 261,625
+bouton « 2 » [état « coup, force 93 % »] @ 325,625
+bouton [état « coup, force 94 % »] @ 389,625
+bouton [état « coup, force 95 % »] @ 453,625
+bouton [état « coup, force 96 % »] @ 517,625
+bouton « 3 » [état « coup, force 97 % »] @ 70,703
+bouton [état « coup, force 98 % »] @ 133,703
+bouton [état « coup, force 98 % »] @ 197,704
+bouton [état « coup, force 99 % »] @ 261,704
+bouton « 4 » [état « vide »] @ 325,704
+bouton [état « vide »] @ 389,704
+bouton [état « vide »] @ 453,704
+bouton [état « coup, force 89 %, barré : à enlever »] @ 517,704
+texte « Remplir » [coupé] @ 110,784
+texte « tout » [coupé] @ 232,782
+texte « 1/2 » [coupé] @ 326,782
+texte « 1/4 » [coupé] @ 411,782
+icône « À toi : à la fin de la Montée, efface les 4 coups du pad « Claquement de mains » du dernier temps. Lire » ⌃ @ 258,897
+icône ⌃ @ 531,897
+texte « 132 Tempo » @ 432,1022
+icône ↶ « Annuler » @ 49,1023
+image ↷ @ 135,1011
+icône ▶ « le morceau » @ 273,1023
+icône ⋮ « Plus » @ 539,1022
+onglet (lignes et note) « Mon morceau » @ 54,1146
+onglet (quatre carrés) « Rythme » [sélectionné] @ 174,1146
+onglet (touches de piano) « Clavier » @ 294,1146
+onglet (curseurs) « Mix » @ 414,1146
+onglet (trois points reliés) « Partager » @ 534,1146
+texte « ●  REC » @ 314,1248
+texte « ✎  Noter » @ 437,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 135,1248

@@ -1,0 +1,9 @@
+Écran 218 (588x1278)
+texte « C'est prêt » @ 162,289
+texte « Mon-morceau-20261129-104715.m4a, une copie est aussi dans Musique › BenStudio. » @ 294,461
+texte « Durée : 3 min 53 s » @ 198,605
+texte « Niveau : comme la musique en streaming (−14) » @ 294,689
+texte « Pas de saturation. » @ 197,773
+texte « Fichier M4A : léger, lu par tous les appareils. » @ 294,857
+texte « Voir mes fichiers » @ 266,985
+texte « OK » @ 504,985

@@ -1,0 +1,59 @@
+Écran 77 (900x1509)
+icône (dossier ouvert) ✓ « Mi proyecto 1 Guardado » @ 192,42
+texte « Pro » @ 412,42
+bouton « A » ▾ @ 487,42
+icône ↶ @ 562,42
+icône ↷ [désactivé] @ 634,42
+bouton ● @ 706,42
+bouton ▶ « esta parte » @ 780,42
+icône (trois points reliés) @ 855,42
+bouton « 122  BPM » @ 73,114
+bouton « ? » @ 855,114
+onglet « Batería 16 pads » [sélectionné] @ 77,183
+onglet « Acid 303 Bucle ácido » @ 235,183
+onglet « Voz Micro » @ 384,183
+onglet « Remix Separar » @ 514,183
+bouton + «  Pista » @ 667,183
+texte « Parte: A » @ 61,243
+bouton (dossier ouvert) «  Importar » @ 243,305
+bouton (micro) «  Micro » @ 657,305
+texte « Carpeta » @ 712,389
+texte « .zip » @ 814,389
+texte « Pack en los pads siguientes: » @ 347,389
+texte « 1 compás » @ 349,473
+texte « 2 comp. » @ 485,473
+texte « 4 comp. » @ 614,473
+texte « Capturar toda la canción: » @ 157,473
+texte « Pon tu propio sonido en este pad: un archivo del dispositivo (MP3, WAV, FLAC, M4A…) o el micro. » @ 450,548
+bouton « Metrónomo » @ 125,671
+bouton « Cuenta atrás » @ 310,671
+bouton « Efectos » @ 797,671
+bouton « ? » @ 433,671
+bouton « ? » @ 133,740
+texte « Swing » @ 77,741
+texte « 31 % » @ 830,740
+texte « − » @ 85,810
+curseur [état « 31 % », à 31 %, poignée @ 322,810] @ 450,810
+texte « + » @ 814,810
+texte « El bajo Capítulo 5/17 · Paso 1/2 · Pro » @ 364,936
+icône (liste) « Capítulos » @ 757,936
+icône ⌄ @ 843,936
+texte « Escucha el bajo del ejemplo con la batería. » @ 263,1017
+texte « ▸ ¿Por qué? » @ 450,1059
+bouton ▶ «  Escuchar el ejemplo » @ 450,1125
+icône ← «  Anterior » @ 97,1209
+icône « Siguiente  » → @ 795,1209
+icône ↶ « Deshacer » @ 122,1293
+icône ↷ « Rehacer » [désactivé] @ 280,1293
+bouton ▶ « la canción » @ 441,1293
+texte « 122 Tempo » @ 609,1293
+icône (trois points reliés) « Compartir » @ 775,1293
+onglet (ligne brisée et points) « Estructura » @ 85,1389
+onglet (touches de piano) « Sonidos » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋯ « Más » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentarios » @ 318,1479

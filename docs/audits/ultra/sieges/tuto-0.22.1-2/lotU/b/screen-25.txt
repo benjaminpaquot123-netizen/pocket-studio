@@ -1,0 +1,53 @@
+Écran 25 (540x1170)
+icône (dossier ouvert) ✓ « Mijn project 1 » @ 107,42
+bouton « Eenvoudig » @ 260,42
+bouton ● @ 350,42
+bouton ▶ « dit deel » @ 422,42
+icône ⋮ @ 495,42
+bouton « 132 Tempo » @ 60,123
+bouton « ? » @ 495,123
+icône « Deel: A » ▾ @ 84,198
+texte « Basdrum 1 · Nog 3 gestippelde vakjes hier » [coupé] @ 274,249
+bouton « 1 » [état « slag, kracht 100 % »] @ 67,314
+bouton [état « leeg »] @ 124,314
+bouton [état « leeg »] @ 182,314
+bouton [état « leeg »] @ 240,314
+bouton « 2 » [état « leeg, gestippeld: tik erop »] @ 298,314
+bouton [état « leeg »] @ 356,314
+bouton [état « leeg »] @ 414,314
+bouton [état « leeg »] @ 472,314
+bouton « 3 » [état « leeg, gestippeld: tik erop »] @ 67,385
+bouton [état « leeg »] @ 124,385
+bouton [état « leeg »] @ 182,385
+bouton [état « leeg »] @ 240,385
+bouton « 4 » [état « leeg, gestippeld: tik erop »] @ 298,385
+bouton [état « leeg »] @ 356,385
+bouton [état « leeg »] @ 414,385
+bouton [état « leeg »] @ 472,385
+texte « Vullen » @ 80,466
+texte « alles » @ 165,466
+texte « 1/2 » @ 248,466
+texte « 1/4 » @ 323,466
+texte « Verschuiving » @ 129,538
+texte « ⇠ » @ 246,538
+texte « ⇢ » @ 321,538
+texte « Wissen » @ 423,538
+texte « Tik op een vakje voor een slag, schuif je vinger om er meerdere te tekenen. Lang drukken op een slag: kracht en rolls (×2 tot ×8). » [coupé] @ 270,601
+texte « De kick en het gerommel Hoofdstuk 2/15 · Stap 3/4 · Makkelijk » @ 176,706
+icône (liste) « Hoofdstukken » @ 389,706
+icône ⌃ @ 483,706
+icône « Nu jij: tik op de pad ‘Basdrum 1’ de gestippelde vakjes aan: één op elke tel. Lees » ⌃ @ 270,857
+icône ↶ « Ongedaan maken » @ 57,953
+image ↷ @ 157,940
+icône ▶ « het nummer » @ 276,953
+texte « 132 Tempo » @ 396,953
+icône ⋮ « Meer » @ 489,953
+onglet (lignes et note) « Mijn nummer » @ 49,1050
+onglet (quatre carrés) « Ritme » [sélectionné] @ 160,1050
+onglet (touches de piano) « Klavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Delen » @ 491,1050
+texte « ●  REC » @ 297,1140
+texte « ✎  Noteren » @ 400,1140
+texte « ⋯ » @ 492,1140
+texte « Feedbackmodus » @ 130,1140

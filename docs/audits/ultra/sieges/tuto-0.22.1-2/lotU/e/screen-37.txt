@@ -1,0 +1,81 @@
+Écran 37 (900x1509)
+icône (dossier ouvert) ✓ « Mi proyecto 1 Guardado » @ 192,42
+texte « Pro » @ 412,42
+bouton « A » ▾ @ 487,42
+icône ↶ @ 562,42
+icône ↷ [désactivé] @ 634,42
+bouton ● @ 706,42
+bouton ■ « esta parte » @ 780,42
+icône (trois points reliés) @ 855,42
+bouton « 122  BPM » @ 73,114
+icône (flèches en boucle) « A comp. 2/2 » [désactivé] @ 218,114
+bouton « ? » @ 855,114
+onglet « Batería 16 pads » [sélectionné] @ 77,183
+onglet « Acid 303 Bucle ácido » @ 235,183
+onglet « Voz Micro » @ 384,183
+onglet « Remix Separar » @ 514,183
+bouton + «  Pista » @ 667,183
+texte « Parte: A » @ 61,243
+texte « ◀ » [désactivé] @ 213,312
+texte « ▶ » @ 456,312
+texte « Compás » @ 83,313
+bouton « ? » @ 146,312
+bouton « 1 » [sélectionné] @ 294,312
+bouton « 2 » @ 375,312
+bouton « Seguir » @ 559,312
+texte « Compás 1/2 » @ 113,379
+texte « Hi-hat abierto · Quedan 2 casillas punteadas aquí » @ 314,408
+texte « Compás 2 · 4 casillas → » @ 710,465
+bouton « 1 » [état « vacío »] @ 90,550
+bouton [état « vacío »] @ 192,550
+bouton [état « golpe, fuerza 100 % »] @ 294,550
+bouton [état « vacío »] @ 397,550
+bouton « 2 » [état « vacío »] @ 500,550
+bouton [état « vacío »] @ 603,550
+bouton [état « golpe, fuerza 100 % »] @ 706,550
+bouton [état « vacío »] @ 809,550
+bouton « 3 » [état « vacío »] @ 90,631
+bouton [état « vacío »] @ 192,631
+bouton [état « vacía, punteada: tócala »] @ 294,631
+bouton [état « vacío »] @ 397,631
+bouton « 4 » [état « vacío »] @ 500,631
+bouton [état « vacío »] @ 603,631
+bouton [état « vacía, punteada: tócala »] @ 706,631
+bouton [état « vacío »] @ 809,631
+bouton « Golpes » [sélectionné] @ 103,717
+bouton « Redobles » @ 242,717
+bouton « Pan » @ 365,717
+bouton « Tono » @ 466,717
+bouton « Fuerza » @ 582,717
+texte « todo » [coupé] @ 156,789
+texte « 1/2 » [coupé] @ 231,789
+texte « 1/4 » [coupé] @ 306,789
+texte « ⇠ » [coupé] @ 542,789
+texte « ⇢ » [coupé] @ 617,789
+texte « Borrar » [coupé] @ 700,789
+texte « Rellenar » [coupé] @ 79,797
+texte « Desplazamiento » [coupé] @ 428,797
+texte « Hi-hats, aro del tambor y swing Capítulo 4/17 · Paso 1/5 · Pro » @ 364,855
+icône (liste) « Capítulos » @ 757,855
+icône ⌄ @ 843,855
+texte « Te toca: pon el hi-hat abierto en cada contratiempo. » @ 315,936
+texte « ▸ ¿Por qué? » @ 450,978
+bouton (doigt qui touche) «   Lo hago yo » @ 450,1044
+bouton ▶ «  Escuchar el ejemplo » @ 232,1128
+bouton (œil) «  Muéstramelo » @ 667,1128
+icône ← «  Anterior » @ 97,1209
+icône « Siguiente  » → @ 795,1209
+icône ↶ « Deshacer » @ 122,1293
+icône ↷ « Rehacer » [désactivé] @ 280,1293
+bouton ■ « la canción » @ 441,1293
+texte « 122 Tempo » @ 609,1293
+icône (trois points reliés) « Compartir » @ 775,1293
+onglet (ligne brisée et points) « Estructura » @ 85,1389
+onglet (touches de piano) « Sonidos » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋯ « Más » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentarios » @ 318,1479

@@ -1,0 +1,15 @@
+Écran 220 (588x1278)
+texte « O que você quer fazer se mexer? » @ 294,204
+texte « 1. Escolha a faixa: » @ 170,301
+bouton « Bateria » [sélectionné] @ 131,376
+bouton « Acid 303 » @ 314,376
+bouton « Baixo » @ 120,457
+bouton « Acordes » @ 288,457
+bouton « Melodia » @ 137,538
+bouton « Remix » @ 307,538
+bouton « Reverb e eco compartilhados » @ 281,619
+texte « 2. O que se mexe em “Bateria”: » @ 260,693
+texte « Bateria » @ 120,755
+bouton « Filtro (varredura) Adiciona um filtro a esta faixa e o faz abrir ou fechar: o efeito que mais se ouve. » @ 294,873
+bouton « Volume Mais alto ou mais baixo: fades, entradas, cortes. » [coupé] @ 294,993
+texte « Fechar » @ 471,1091

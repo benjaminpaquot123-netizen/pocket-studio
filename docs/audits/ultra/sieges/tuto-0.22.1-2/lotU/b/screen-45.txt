@@ -1,0 +1,39 @@
+Écran 45 (540x1170)
+icône (dossier ouvert) ✓ « Mijn project 1 » @ 107,42
+bouton « Eenvoudig » @ 260,42
+bouton ● @ 350,42
+bouton ▶ « dit deel » @ 422,42
+icône ⋮ @ 495,42
+bouton « 132 Tempo » @ 60,123
+bouton « ? » @ 495,123
+icône « Deel: A » ▾ @ 84,198
+bouton « Bekken R 40 » [coupé] @ 78,257
+bouton « Maracas L 50 » [coupé] @ 206,257
+bouton « Conga » [coupé] @ 334,257
+bouton « Laser » [coupé] @ 462,257
+texte « Pads klinken, vakjes bewaren de slagen. Lang drukken: klank wijzigen. » @ 380,358
+bouton « Kit: Eigen » ▾ @ 122,358
+bouton ● «  Mijn pads opnemen » @ 116,494
+bouton (horloge et flèche) «  Bewaar wat ik net speelde » @ 423,494
+icône (chronomètre) «  1 » @ 269,494
+titre « VAKJES: HANDKLAP » [état « Uitgeklapt »] @ 270,604
+bouton « ? » @ 376,604
+bouton « Alle pads » [coupé] @ 129,648
+texte « De clap Hoofdstuk 3/15 · Stap 1/2 · Makkelijk » @ 176,726
+icône (liste) « Hoofdstukken » @ 389,727
+icône ⌃ @ 483,727
+icône « Nu jij: tik op de pad ‘Handklap’ op de gestippelde vakjes: tel 2 en 4, en het laatste vakje. Lees » ⌃ @ 270,857
+icône ↶ « Ongedaan maken » @ 57,953
+image ↷ @ 157,940
+icône ▶ « het nummer » @ 276,953
+texte « 132 Tempo » @ 396,953
+icône ⋮ « Meer » @ 489,953
+onglet (lignes et note) « Mijn nummer » @ 49,1050
+onglet (quatre carrés) « Ritme » [sélectionné] @ 160,1050
+onglet (touches de piano) « Klavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Delen » @ 491,1050
+texte « ●  REC » @ 297,1140
+texte « ✎  Noteren » @ 400,1140
+texte « ⋯ » @ 492,1140
+texte « Feedbackmodus » @ 130,1140

@@ -1,0 +1,46 @@
+Écran 159 (588x1278)
+icône (dossier ouvert) ✓ « Meu projeto 1 » @ 140,42
+bouton « Pro » @ 309,42
+bouton ● @ 384,42
+bouton ▶ « esta parte » @ 463,42
+icône (trois points reliés) @ 543,42
+bouton « 132 BPM » @ 46,123
+bouton « ? » @ 543,123
+onglet « Linha do tempo » [désactivé] @ 152,204
+onglet « Partes » [sélectionné] @ 347,204
+titre « A MÚSICA » [coupé, état « Expandido »] @ 154,284
+bouton « ? » [coupé] @ 243,284
+texte « Entender as partes Capítulo 9/16 · Etapa 1/7 · Pro » @ 202,343
+icône (liste) « Capítulos » @ 439,344
+icône ⌄ @ 531,344
+texte « Um bloco é o loop de um só instrumento (o kick, o baixo). Uma parte são vários blocos tocando juntos. » @ 294,501
+texte « Energia » @ 68,618
+texte « Intro » @ 56,713
+texte « 16 » [coupé] @ 56,733
+texte « Intro 2 » @ 140,713
+texte « 16 » [coupé] @ 140,733
+texte « Drop » @ 255,713
+texte « 32 » [coupé] @ 255,733
+texte « Break » @ 365,713
+texte « 12 » [coupé] @ 365,733
+texte « Subida » @ 459,713
+texte « 4 » [coupé] @ 459,733
+texte « ▸ Por quê? » @ 294,766
+icône « Continuar lendo » ⌄ @ 294,820
+bouton ✓ «   Entendi » @ 294,892
+icône ← «  Anterior » @ 112,976
+icône « Próximo  » → @ 475,976
+icône ↶ « Desfazer » @ 63,1061
+icône ↷ « Refazer » [désactivé] @ 166,1061
+bouton ▶ « a música » @ 269,1061
+texte « 132 Andamento » @ 392,1061
+icône (trois points reliés) « Compartilhar » @ 520,1061
+onglet (ligne brisée et points) « Estrutura » [sélectionné] @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋯ « Mais » @ 534,1158
+texte « ●  REC » @ 356,1248
+texte « ✎  Anotar » @ 454,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 160,1248

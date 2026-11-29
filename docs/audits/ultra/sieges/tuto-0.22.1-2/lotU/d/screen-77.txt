@@ -1,0 +1,61 @@
+Écran 77 (588x1278)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 111,42
+texte « Pro » @ 249,42
+bouton « A » ▾ @ 324,42
+bouton ● @ 399,42
+bouton ▶ « this part » @ 471,42
+icône (trois points reliés) @ 543,42
+bouton « 132  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Drums 16 pads » [sélectionné] @ 76,183
+onglet « Acid 303 Acid loop » @ 223,183
+onglet « Vocals Microphone » @ 392,183
+onglet « Remix Split » [coupé] @ 527,183
+image → @ 577,184
+texte « Part: A » @ 55,243
+texte « Cymbal » [coupé] @ 98,271
+bouton « 1 » [état « hit, strength 100 % »] @ 70,347
+bouton [état « empty »] @ 133,347
+bouton [état « hit, strength 100 % »] @ 197,348
+bouton [état « empty »] @ 261,348
+bouton « 2 » [allumé, état « hit, strength 100 % »] @ 325,348
+bouton [état « empty »] @ 389,348
+bouton [état « hit, strength 100 % »] @ 453,348
+bouton [état « empty »] @ 517,348
+bouton « 3 » [état « hit, strength 100 % »] @ 70,426
+bouton [état « empty »] @ 133,426
+bouton [état « hit, strength 100 % »] @ 197,427
+bouton [état « empty »] @ 261,427
+bouton « 4 » [état « hit, strength 100 % »] @ 325,427
+bouton [état « empty »] @ 389,427
+bouton [état « hit, strength 100 % »] @ 453,427
+bouton [état « empty »] @ 517,427
+bouton « Hits » [sélectionné] @ 87,512
+bouton « Rolls » @ 189,512
+bouton « Pan » @ 290,512
+bouton « Pitch » @ 392,512
+bouton « Velocity » [coupé] @ 497,512
+icône (liste) « Chapters » @ 447,591
+texte « Hi-hats and percussion Chapter 4/16 · Done · Pro » @ 210,591
+icône ⌄ @ 531,591
+image (rond coché) @ 36,669
+texte « Listen to all your drums for a few seconds, then to the example's. » @ 313,690
+texte « ▸ Why? » @ 294,750
+icône ← @ 57,975
+bouton ▶ «  Listen to my song » @ 176,975
+bouton ▶ «  Listen to the example » @ 334,975
+bouton → « Next chapter  » @ 492,975
+icône ↶ « Undo » @ 72,1062
+icône ↷ « Redo » [désactivé] @ 180,1062
+bouton ▶ « the song » @ 288,1062
+texte « 132 Tempo » @ 402,1062
+icône (trois points reliés) « Share » @ 516,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sounds » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋯ « More » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

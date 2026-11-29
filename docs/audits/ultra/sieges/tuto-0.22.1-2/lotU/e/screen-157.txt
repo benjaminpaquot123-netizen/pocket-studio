@@ -1,0 +1,59 @@
+Écran 157 (900x1509)
+— au-dessus : dialogue —
+image (rond coché) @ 307,48
+texte « ¡Bravo, lo has conseguido! » @ 470,48
+— dessous —
+dessin @ 450,36
+texte « Melodía » @ 408,108
+texte « Cerrar » @ 825,108
+bouton « Para: Melodía » [coupé, sélectionné] @ 119,163
+bouton ★ « Favoritos » [coupé] @ 307,163
+bouton « Ambiente » [coupé] @ 473,163
+bouton « Color » [coupé] @ 608,163
+bouton « Suciedad » [coupé] @ 743,163
+bouton « Movimiento » [coupé] @ 850,163
+bouton « Ácido » @ 142,233
+bouton « Techno » @ 269,233
+bouton « DnB » @ 387,233
+bouton « Dubstep » @ 509,233
+bouton « House » @ 644,233
+bouton « Lo-fi » @ 760,233
+texte « Estilo: » @ 51,233
+bouton « Lead que grita » @ 121,317
+bouton « Amplio y vivo » @ 322,317
+bouton « Dub profundo » @ 520,317
+bouton « Sueño » @ 682,317
+bouton « Distorsión » @ 102,389
+bouton « Lejano » @ 248,389
+bouton « Sin efecto » @ 392,389
+texte « Toca un ambiente para probarlo: siempre puedes volver con Deshacer. » @ 450,464
+texte « Mantén el dedo en un ambiente para escucharlo; suelta y vuelve tu sonido. » @ 365,516
+texte « Pad XY, arriba-abajo: » @ 123,563
+bouton « ? » @ 252,563
+bouton « Espacio » [sélectionné] @ 90,633
+bouton « Suciedad » @ 238,633
+bouton « Movimiento » @ 405,633
+texte « ↑ Lejano » @ 450,693
+texte « ← Oscuro » @ 217,978
+texte « ↓ Seco » @ 450,978
+texte « Brillante → » @ 682,978
+texte « Desliza el dedo para retorcer el sonido en directo. Dos toques: vuelta al sonido original. » @ 421,1015
+curseur [état « Neutro », à 50 %, poignée @ 131,1080] @ 131,1080
+texte « Color » @ 130,1137
+texte « Neutro » @ 130,1165
+curseur [état « 0 », à 0 %, poignée @ 305,1080] @ 344,1080
+texte « Suciedad » @ 343,1137
+texte « 0 » @ 344,1165
+curseur [état « 0 », à 0 %, poignée @ 518,1080] @ 557,1080
+texte « Movimiento » @ 557,1137
+texte « 0 » @ 557,1165
+curseur [état « 0 », à 0 %, poignée @ 731,1080] @ 770,1080
+texte « Espacio » @ 769,1137
+texte « 0 » @ 770,1165
+texte « Reverb y eco compartidos » @ 158,1206
+texte « Envío reverb » @ 429,1251
+texte « 0 % » @ 855,1251
+curseur [état « 0 % », à 0 %, poignée @ 9,1317] @ 450,1317
+texte « Envío eco » @ 422,1392
+texte « 34 % » @ 839,1392
+curseur [état « 34 % », à 34 %, poignée @ 319,1443] @ 450,1443

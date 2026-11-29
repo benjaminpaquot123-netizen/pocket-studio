@@ -1,0 +1,22 @@
+Écran 38 (588x1278)
+icône ✕ @ 492,470
+texte « Colpo 16 » @ 247,470
+texte « Velocity » @ 81,530
+bouton « Forte » [sélectionné] @ 90,590
+bouton « Medio » @ 203,590
+bouton « Morbido » @ 334,590
+texte « Spostamento del colpo 16 » @ 251,650
+texte « +0 ms » @ 495,650
+curseur [état « +0 ms », à 50 %, poignée @ 283,710] @ 283,710
+texte « Rullata » @ 75,770
+bouton « ×1 » [sélectionné] @ 75,830
+bouton « ×2 » @ 156,830
+bouton « ×3 » @ 239,830
+bouton « ×4 » @ 323,830
+bouton « ×6 » @ 406,830
+bouton « ×8 » @ 489,830
+texte « Terzina » @ 78,890
+bouton « 3 su 2 caselle » [désactivé] @ 134,950
+bouton « ↗ In salita » [désactivé] @ 114,1031
+bouton « Uguale » [désactivé, sélectionné] @ 256,1031
+bouton « ↘ In discesa » [désactivé] @ 410,1031

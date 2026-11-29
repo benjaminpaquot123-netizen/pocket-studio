@@ -1,0 +1,42 @@
+Écran 193 (540x1170)
+icône (dossier ouvert) ✓ « Mijn project 1 » @ 107,42
+bouton « Eenvoudig » @ 260,42
+bouton ● @ 350,42
+bouton ▶ « dit deel » @ 422,42
+icône ⋮ @ 495,42
+bouton « 132 Tempo » @ 60,123
+icône « Intro maat 1/128 » ▾ @ 222,123
+bouton « ? » @ 495,123
+icône « Deel: D · Drop » ▾ @ 128,198
+bouton « 1 » [coupé, état « slag, kracht 100 % »] @ 67,264
+bouton [coupé, état « leeg »] @ 124,264
+bouton [coupé, état « leeg »] @ 182,264
+bouton [coupé, état « leeg »] @ 240,264
+bouton « 2 » [coupé, état « leeg »] @ 298,264
+bouton [coupé, état « leeg »] @ 356,264
+bouton [coupé, état « leeg »] @ 414,264
+bouton [coupé, état « leeg »] @ 472,264
+texte « De effecten Hoofdstuk 13/15 · Stap 1/2 · Makkelijk » @ 176,337
+icône (liste) « Hoofdstukken » @ 389,338
+icône ⌄ @ 483,338
+image (rond coché) @ 36,436
+texte « Luister naar de galm: de clap en de stab, eerst zonder, dan met. Het geluid neemt ruimte in, als in een hangar. » @ 289,513
+texte « • Stab: een heel kort akkoord, als een klap. » @ 270,650
+texte « ▸ Waarom? » @ 270,715
+bouton ■ «  Stoppen met luisteren » @ 204,854
+bouton → « Volgende stap  » @ 417,854
+icône ← @ 57,854
+icône ↶ « Ongedaan maken » @ 57,953
+image ↷ @ 157,940
+icône ▶ « het nummer » @ 276,953
+texte « 132 Tempo » @ 396,953
+icône ⋮ « Meer » @ 489,953
+onglet (lignes et note) « Mijn nummer » @ 49,1050
+onglet (quatre carrés) « Ritme » [sélectionné] @ 160,1050
+onglet (touches de piano) « Klavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Delen » @ 491,1050
+texte « ●  REC » @ 297,1140
+texte « ✎  Noteren » @ 400,1140
+texte « ⋯ » @ 492,1140
+texte « Feedbackmodus » @ 130,1140

@@ -1,0 +1,11 @@
+Écran 220 (900x1509)
+texte « Parte a editar » @ 475,111
+texte « A · Groove » @ 522,168
+texte « B · Intro » @ 522,240
+texte « C · Subida » @ 522,312
+icône ✓ « D · Drop » @ 522,384
+texte « E · Break » @ 522,456
+texte « F · Drop 2 » @ 522,528
+texte « G · Fin » @ 522,600
+icône + « Nueva parte vacía » @ 522,674
+icône (crayon) « Renombrar » @ 522,746

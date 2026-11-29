@@ -1,0 +1,30 @@
+Écran 8 (588x1278)
+icône (dossier ouvert) ✓ @ 125,42
+bouton « Simple » @ 295,42
+bouton ● @ 384,42
+bouton ▶ « cette partie » @ 463,42
+icône ⋮ @ 543,42
+texte « À toi : règle le tempo (la vitesse du morceau) sur 132 BPM, 132 battements par minute. « Je le fais » ouvre la fiche Tempo. » @ 294,250
+bouton « Télécharger le kit Techno (4 Mo) » @ 222,477
+texte « Plus tard » @ 489,477
+texte « ▸ Pourquoi ? » @ 294,565
+icône « Lire la suite » ⌄ @ 294,628
+bouton (doigt qui touche) «   Je le fais » @ 294,703
+bouton ▶ «  Écouter l'exemple » @ 154,811
+bouton (œil) «  Montre-moi » @ 433,811
+icône ← «  Précédent » @ 156,919
+icône « Suivant  » → @ 458,919
+texte « 120 Tempo » @ 432,1022
+icône ↶ « Annuler » [désactivé] @ 49,1023
+image ↷ @ 135,1011
+icône ▶ « le morceau » @ 273,1023
+icône ⋮ « Plus » @ 539,1022
+onglet (lignes et note) « Mon morceau » @ 54,1146
+onglet (quatre carrés) « Rythme » [sélectionné] @ 174,1146
+onglet (touches de piano) « Clavier » @ 294,1146
+onglet (curseurs) « Mix » @ 414,1146
+onglet (trois points reliés) « Partager » @ 534,1146
+texte « ●  REC » @ 314,1248
+texte « ✎  Noter » @ 437,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 135,1248

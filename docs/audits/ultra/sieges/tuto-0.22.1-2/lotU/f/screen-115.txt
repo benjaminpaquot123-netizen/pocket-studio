@@ -1,0 +1,44 @@
+Écran 115 (588x1278)
+icône (dossier ouvert) ✓ « Meu projeto 1 » @ 100,42
+bouton « Pro » @ 230,42
+bouton « A » ▾ @ 308,42
+bouton ● @ 384,42
+bouton ▶ « esta parte » @ 463,42
+icône (trois points reliés) @ 543,42
+bouton « 132 BPM » @ 46,123
+bouton « ? » @ 543,123
+onglet « Voz Microfone » [coupé] @ 45,204
+onglet « Remix Separar » @ 154,204
+bouton « Baixo Plaits » @ 300,204
+bouton « Acordes Pluck » ⋮ @ 468,204
+image ← @ 10,205
+image → @ 577,205
+texte « Parte: A » @ 74,273
+dessin [coupé] @ 69,306
+dessin @ 69,328
+dessin [coupé] @ 69,350
+dessin [coupé] @ 321,328
+texte « O stab (acordes) Capítulo 6/16 · Etapa 2/2 · Pro » @ 202,407
+icône (liste) « Capítulos » @ 439,408
+icône ⌄ @ 531,408
+texte « Sua vez: “Copiar nos próximos compassos”, depois escreva o compasso 4 em Sol♭ maior (o ♭II) e “Copiar” de novo. » @ 294,565
+texte « ▸ Por quê? » @ 294,686
+bouton ⊕ «   Copiar nos próximos compassos » @ 294,769
+bouton ▶ «  Ouvir o exemplo » @ 154,881
+bouton (œil) «  Mostre-me » @ 433,881
+icône ← «  Anterior » @ 112,976
+icône « Próximo  » → @ 475,976
+icône ↶ « Desfazer » @ 63,1061
+icône ↷ « Refazer » [désactivé] @ 166,1061
+bouton ▶ « a música » @ 269,1061
+texte « 132 Andamento » @ 392,1061
+icône (trois points reliés) « Compartilhar » @ 520,1061
+onglet (ligne brisée et points) « Estrutura » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋯ « Mais » @ 534,1158
+texte « ●  REC » @ 356,1248
+texte « ✎  Anotar » @ 454,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 160,1248

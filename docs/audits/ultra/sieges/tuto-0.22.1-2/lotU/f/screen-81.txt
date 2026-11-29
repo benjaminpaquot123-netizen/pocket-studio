@@ -1,0 +1,52 @@
+Écran 81 (588x1278)
+icône (dossier ouvert) ✓ « Meu projeto 1 » @ 100,42
+bouton « Pro » @ 230,42
+bouton « A » ▾ @ 308,42
+bouton ● @ 384,42
+bouton ▶ « esta parte » @ 463,42
+icône (trois points reliés) @ 543,42
+bouton « 132 BPM » @ 46,123
+bouton « ? » @ 543,123
+onglet « Acid 303 Loop ácido » [coupé] @ 33,204
+onglet « Voz Microfone » @ 146,204
+onglet « Remix Separar » @ 322,204
+bouton « Baixo Plaits » ⋮ @ 487,204
+image ← @ 10,205
+image → @ 577,205
+texte « Parte: A » @ 74,273
+texte « − » [coupé] @ 155,301
+texte « + » [coupé] @ 354,301
+texte « No ritmo 50% » [coupé] @ 507,351
+bouton « Acordes » @ 123,351
+bouton « Baixo fantasma » @ 337,351
+bouton « Baixo · compasso 1/8 Faltam tocar 8 notas pontilhadas » @ 294,432
+texte « comp. » @ 69,494
+bouton « 1 » @ 321,502
+dessin @ 69,549
+dessin @ 69,578
+dessin @ 69,608
+dessin @ 69,638
+dessin @ 69,668
+dessin @ 69,698
+dessin @ 69,728
+dessin @ 69,758
+dessin @ 69,787
+dessin [coupé] @ 321,668
+texte « O baixo Capítulo 5/16 · Etapa 2/4 · Pro » @ 202,852
+icône (liste) « Capítulos » @ 439,853
+icône ⌃ @ 531,853
+icône « Sua vez: crie a faixa Baixo (som “Plaits”, com o pump já colocado) e escreva o compasso 1 no piano roll: duas semicolcheias entre cada kick, todas em Fá. Ler » ⌃ @ 294,965
+icône ↶ « Desfazer » @ 63,1061
+icône ↷ « Refazer » [désactivé] @ 166,1061
+bouton ▶ « a música » @ 269,1061
+texte « 132 Andamento » @ 392,1061
+icône (trois points reliés) « Compartilhar » @ 520,1061
+onglet (ligne brisée et points) « Estrutura » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋯ « Mais » @ 534,1158
+texte « ●  REC » @ 356,1248
+texte « ✎  Anotar » @ 454,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 160,1248

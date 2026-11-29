@@ -1,0 +1,52 @@
+Écran 240 (900x1509)
+icône (dossier ouvert) ✓ « Mi proyecto 1 Guardado » @ 231,42
+texte « Pro » @ 490,42
+icône ↶ @ 562,42
+icône ↷ [désactivé] @ 634,42
+bouton ● @ 706,42
+bouton ▶ « esta parte » @ 780,42
+icône (trois points reliés) @ 855,42
+bouton « 122  BPM » @ 73,114
+icône « Drop 2 comp. 65/96 » ▾ @ 235,114
+bouton (flèches en boucle) « Bucle » [état « desactivado »] @ 748,114
+bouton « ? » @ 855,114
+image (courbe) @ 0,0
+bouton « Automatizar » [coupé] @ 243,148
+bouton « Lo que suena » [coupé] @ 657,148
+titre « CURVAS » [état « Desplegado »] @ 372,252
+bouton « ? » @ 194,252
+bouton ● « Grabar » @ 780,252
+texte « Haz que un ajuste se mueva solo: elígelo y dibuja su curva (con el dedo, o una línea en dos toques). » @ 450,327
+bouton + «  Automatizar un ajuste » @ 211,402
+bouton (vagues) «  Lo que suena » @ 514,402
+texte « Aún no se mueve nada. Idea: el filtro de un pad que se abre en 8 compases. » @ 387,463
+titre « SALIDA GENERAL » [état « Desplegado »] @ 175,561
+bouton « ? » @ 287,561
+texte « Volumen: — » @ 103,607
+texte « Volumen general » @ 409,680
+texte « −6,0 dB » @ 817,680
+curseur [coupé, état « −6,0 dB », à 60 %, poignée @ 534,731] @ 450,731
+icône (liste) « Capítulos » @ 757,786
+texte « Los efectos Capítulo 14/17 · Paso 2/2 · Pro » @ 364,786
+icône ⌄ @ 843,786
+texte « Te toca: automatiza el “Corte” del filtro de la pista “Acordes” en la Subida: “Automatizar un ajuste”, “Acordes”, “Filtro (barrido)”, “Por parte”, y una curva que sube. » @ 450,903
+texte « ▸ ¿Por qué? » @ 450,981
+bouton ⊕ «   Ir a la parte “Subida” » @ 450,1044
+bouton ▶ «  Escuchar el ejemplo » @ 232,1128
+bouton (œil) «  Muéstramelo » @ 667,1128
+icône ← «  Anterior » @ 97,1209
+icône « Siguiente  » → @ 795,1209
+icône ↶ « Deshacer » @ 122,1293
+icône ↷ « Rehacer » [désactivé] @ 280,1293
+bouton ▶ « la canción » @ 441,1293
+texte « 122 Tempo » @ 609,1293
+icône (trois points reliés) « Compartir » @ 775,1293
+onglet (ligne brisée et points) « Estructura » @ 85,1389
+onglet (touches de piano) « Sonidos » @ 268,1389
+onglet (curseurs) « Mix » [sélectionné] @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋯ « Más » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentarios » @ 318,1479

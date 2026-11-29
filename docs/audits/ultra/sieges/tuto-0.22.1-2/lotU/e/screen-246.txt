@@ -1,0 +1,59 @@
+Écran 246 (900x1509)
+icône (dossier ouvert) ✓ « Mi proyecto 1 Guardado » @ 231,42
+texte « Pro » @ 490,42
+icône ↶ @ 562,42
+icône ↷ [désactivé] @ 634,42
+bouton ● @ 706,42
+bouton ▶ « esta parte » @ 780,42
+icône (trois points reliés) @ 855,42
+bouton « 122  BPM » @ 73,114
+icône « Drop 2 comp. 65/96 » ▾ @ 235,114
+bouton (flèches en boucle) « Bucle » [état « desactivado »] @ 748,114
+bouton « ? » @ 855,114
+image (courbe) @ 0,0
+texte « Acordes » @ 115,169
+texte « Vaciar » @ 723,186
+icône (poubelle) @ 822,186
+texte « Filtro Corte » @ 98,206
+texte « Abre (brillante) o cierra (apagado) el sonido: el barrido de filtro. » @ 558,264
+bouton (curseurs) «  Ver el ajuste » @ 157,342
+bouton « Bucle » @ 95,423
+bouton « Por parte » [sélectionné] @ 229,423
+bouton « Canción » @ 377,423
+texte « Pasos de la parte C (cada parte tiene los suyos). » @ 263,481
+bouton (pinceau) « Dibujar » [sélectionné] @ 115,540
+bouton (courbe) « Línea » @ 262,540
+texte « Suavizar » @ 399,540
+icône (loupe −) [désactivé] @ 508,540
+icône (loupe +) @ 608,540
+texte « ×1 » @ 558,540
+texte « Dibuja con el dedo; dos toques rápidos borran un punto. “Suavizar” alisa un trazo tembloroso, “Deshacer” lo quita. » @ 450,639
+texte « 18,0 kHz » @ 82,713
+texte « 849 Hz » @ 85,803
+texte « 40 Hz » @ 91,894
+texte « compás » @ 81,944
+texte « 1 » @ 133,942
+texte « 2 » @ 318,942
+texte « 3 » @ 501,942
+texte « 4 » @ 684,942
+titre « SALIDA GENERAL » [état « Desplegado »] @ 175,1041
+bouton « ? » @ 287,1041
+icône (liste) « Capítulos » @ 757,1110
+texte « Los efectos Capítulo 14/17 · Hecho · Pro » @ 364,1110
+icône ⌃ @ 843,1110
+icône (coupe) « ¡Bravo, capítulo terminado! » @ 328,1209
+icône « Capítulo siguiente » → @ 757,1209
+icône ↶ « Deshacer » @ 122,1293
+icône ↷ « Rehacer » [désactivé] @ 280,1293
+bouton ▶ « la canción » @ 441,1293
+texte « 122 Tempo » @ 609,1293
+icône (trois points reliés) « Compartir » @ 775,1293
+onglet (ligne brisée et points) « Estructura » @ 85,1389
+onglet (touches de piano) « Sonidos » @ 268,1389
+onglet (curseurs) « Mix » [sélectionné] @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋯ « Más » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentarios » @ 318,1479

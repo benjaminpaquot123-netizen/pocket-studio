@@ -1,0 +1,80 @@
+Écran 163 (900x1509)
+icône (dossier ouvert) ✓ « Mi proyecto 1 Guardado » @ 231,42
+texte « Pro » @ 490,42
+icône ↶ @ 562,42
+icône ↷ [désactivé] @ 634,42
+bouton ● @ 706,42
+bouton ▶ « esta parte » @ 780,42
+icône (trois points reliés) @ 855,42
+bouton « 122  BPM » @ 73,114
+bouton « ? » @ 855,114
+bouton « ? » @ 174,195
+icône (étincelles) «  Efectos del pad » @ 756,196
+texte « Volúmenes » @ 94,196
+texte « Desliza un fader para el volumen; toca el nombre de una pista para sus efectos y curvas. » @ 441,236
+texte « Batería » @ 84,316
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 57,391
+bouton (casque) [état « desactivado »] @ 111,391
+curseur [état « +0,0 dB », à 80 %, poignée @ 84,482] @ 84,562
+texte « +0,0 » @ 84,713
+image (étincelles) @ 76,745
+texte « 3 » @ 96,745
+texte « Acid 303 » @ 204,316
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 177,391
+bouton (casque) [état « desactivado »] @ 231,391
+curseur [état « +0,0 dB », à 80 %, poignée @ 204,482] @ 204,562
+texte « +0,0 » @ 204,713
+texte « Bajo » @ 324,316
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 297,391
+bouton (casque) [état « desactivado »] @ 351,391
+curseur [état « +0,0 dB », à 80 %, poignée @ 324,482] @ 324,562
+texte « +0,0 » @ 324,713
+image (étincelles) @ 318,745
+texte « 1 » @ 336,745
+texte « Sub » @ 444,316
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 417,391
+bouton (casque) [état « desactivado »] @ 471,391
+curseur [état « +0,0 dB », à 80 %, poignée @ 444,482] @ 444,562
+texte « +0,0 » @ 444,713
+image (étincelles) @ 438,745
+texte « 1 » @ 456,745
+texte « Acordes » @ 564,316
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 537,391
+bouton (casque) [état « desactivado »] @ 591,391
+curseur [état « +0,0 dB », à 80 %, poignée @ 564,482] @ 564,562
+texte « +0,0 » @ 564,713
+texte « Melodía » @ 684,316
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 657,391
+bouton (casque) [état « desactivado »] @ 711,391
+curseur [état « +0,0 dB », à 80 %, poignée @ 684,482] @ 684,562
+texte « +0,0 » @ 684,713
+texte « Remix » [coupé] @ 793,316
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 777,391
+bouton (casque) [coupé, état « desactivado »] @ 820,391
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 798,482] @ 798,562
+texte « +0,0 » @ 804,713
+bouton › @ 858,511
+image (courbe) @ 0,0
+texte « Tu primera parte: el Groove, tu bucle de base Capítulo 9/17 · Paso 1/2 · Pro » @ 364,855
+icône (liste) « Capítulos » @ 757,855
+icône ⌄ @ 843,855
+texte « Escucha tu bucle unos segundos y luego el ejemplo. » @ 319,936
+texte « ▸ ¿Por qué? » @ 450,978
+bouton ▶ «   Escuchar tu resultado » @ 450,1044
+bouton ■ «  Detener la escucha » @ 450,1128
+icône ← «  Anterior » @ 97,1209
+icône « Siguiente  » → @ 795,1209
+icône ↶ « Deshacer » @ 122,1293
+icône ↷ « Rehacer » [désactivé] @ 280,1293
+bouton ▶ « la canción » @ 441,1293
+texte « 122 Tempo » @ 609,1293
+icône (trois points reliés) « Compartir » @ 775,1293
+onglet (ligne brisée et points) « Estructura » @ 85,1389
+onglet (touches de piano) « Sonidos » @ 268,1389
+onglet (curseurs) « Mix » [sélectionné] @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋯ « Más » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentarios » @ 318,1479

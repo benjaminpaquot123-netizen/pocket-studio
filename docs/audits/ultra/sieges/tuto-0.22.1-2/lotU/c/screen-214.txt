@@ -1,0 +1,32 @@
+Écran 214 (588x1278)
+icône (dossier ouvert) ✓ @ 125,42
+bouton « Simple » @ 295,42
+bouton ● @ 384,42
+bouton ▶ « cette partie » @ 463,42
+icône ⋮ @ 543,42
+bouton « 132 Tempo » @ 83,144
+icône « Intro mes. 1/128 » ▾ @ 296,144
+bouton « ? » @ 543,144
+texte « Partage ton morceau Chapitre 15/15 · Étape 1/1 · Facile » @ 199,324
+icône (liste) « Chapitres » @ 436,324
+icône ⌄ @ 531,324
+texte « À toi : touche « Partager » : l'appli fait un fichier son de ton morceau, à envoyer. « M4A » fait un fichier léger pour tes amis, « WAV » garde la qualité studio. Ensuite, « Niveau » dit si ton morceau sonne fort ou doux (« −14 » : aussi fort que la musique en streaming), et « Pas de saturation » veut dire qu'il ne grésille pas, « aucun solo oublié » qu'aucune piste ne joue toute seule. » [coupé] @ 294,553
+texte « ▸ Pourquoi ? » @ 294,685
+icône « Lire la suite » ⌄ @ 294,748
+bouton (doigt qui touche) «   Je le fais » @ 294,830
+icône ← «  Précédent » @ 156,919
+icône « Suivant  » → @ 458,919
+texte « 132 Tempo » @ 432,1022
+icône ↶ « Annuler » @ 49,1023
+image ↷ @ 135,1011
+icône ▶ « le morceau » @ 273,1023
+icône ⋮ « Plus » @ 539,1022
+onglet (lignes et note) « Mon morceau » @ 54,1146
+onglet (quatre carrés) « Rythme » @ 174,1146
+onglet (touches de piano) « Clavier » @ 294,1146
+onglet (curseurs) « Mix » [sélectionné] @ 414,1146
+onglet (trois points reliés) « Partager » @ 534,1146
+texte « ●  REC » @ 314,1248
+texte « ✎  Noter » @ 437,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 135,1248

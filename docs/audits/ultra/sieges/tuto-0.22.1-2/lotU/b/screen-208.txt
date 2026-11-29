@@ -1,0 +1,33 @@
+Écran 208 (540x1170)
+icône (dossier ouvert) ✓ « Mijn nummer » @ 107,42
+bouton « Eenvoudig » @ 260,42
+bouton ● @ 350,42
+bouton ▶ « dit deel » @ 422,42
+icône ⋮ @ 495,42
+bouton « 132 Tempo » @ 60,123
+icône « Intro maat 1/128 » ▾ @ 222,123
+bouton « ? » @ 495,123
+bouton « M4A · om te delen » [sélectionné] @ 179,208
+bouton « WAV · max. kwaliteit » @ 194,289
+texte « Deel je nummer Tutorial klaar: goed gedaan! · Makkelijk » @ 176,393
+icône (liste) « Hoofdstukken » @ 389,394
+icône ⌄ @ 483,394
+image (coupe) @ 42,569
+texte « Goed gedaan, je nummer is klaar! Je kunt alles opnieuw beluisteren en blijven aanpassen. » @ 297,569
+bouton ▶ «  Mijn nummer beluisteren » @ 270,706
+bouton ↺ «  Tutorial opnieuw beginnen » @ 270,787
+bouton ✕ «  Tutorial sluiten » @ 270,868
+icône ↶ « Ongedaan maken » @ 57,953
+image ↷ @ 157,940
+icône ▶ « het nummer » @ 276,953
+texte « 132 Tempo » @ 396,953
+icône ⋮ « Meer » @ 489,953
+onglet (lignes et note) « Mijn nummer » @ 49,1050
+onglet (quatre carrés) « Ritme » @ 160,1050
+onglet (touches de piano) « Klavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Delen » [sélectionné] @ 491,1050
+texte « ●  REC » @ 297,1140
+texte « ✎  Noteren » @ 400,1140
+texte « ⋯ » @ 492,1140
+texte « Feedbackmodus » @ 130,1140

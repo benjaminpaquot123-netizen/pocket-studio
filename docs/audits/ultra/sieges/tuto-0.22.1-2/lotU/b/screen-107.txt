@@ -1,0 +1,46 @@
+Écran 107 (540x1170)
+icône (dossier ouvert) ✓ « Mijn project 1 » @ 107,42
+bouton « Eenvoudig » @ 260,42
+bouton ● @ 350,42
+bouton ■ « dit deel » @ 422,42
+icône ⋮ @ 495,42
+bouton « 132 Tempo » @ 60,123
+icône (flèches en boucle) « A maat 5/8 » [désactivé] @ 193,123
+bouton « ? » @ 495,123
+onglet « Acid 303 Acid-loop » [coupé] @ 87,204
+bouton « Bas Plaits » @ 219,204
+bouton « Akkoorden Korte klank » ⋮ @ 402,204
+image ← @ 10,205
+image → @ 529,205
+icône « Deel: A » ▾ @ 84,283
+texte « Akkoorden · maat 4/8 » @ 190,335
+bouton « Kopiëren » @ 403,356
+texte « Patroon staat erin! De rest wordt gekopieerd: » @ 190,371
+texte « mt » @ 69,417
+bouton « 4 » @ 297,425
+dessin [coupé] @ 69,460
+dessin @ 69,477
+dessin @ 69,507
+dessin @ 69,537
+dessin @ 69,567
+dessin @ 69,597
+dessin [coupé] @ 69,614
+dessin [coupé] @ 297,537
+texte « De stab (een kort akkoord) Hoofdstuk 6/15 · Stap 3/3 · Makkelijk » @ 176,706
+icône (liste) « Hoofdstukken » @ 389,706
+icône ⌃ @ 483,706
+bouton « Kopiëren naar de volgende maten » → @ 270,857
+icône ↶ « Ongedaan maken » @ 57,953
+image ↷ @ 157,940
+icône ■ « het nummer » @ 276,953
+texte « 132 Tempo » @ 396,953
+icône ⋮ « Meer » @ 489,953
+onglet (lignes et note) « Mijn nummer » @ 49,1050
+onglet (quatre carrés) « Ritme » @ 160,1050
+onglet (touches de piano) « Klavier » [sélectionné] @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Delen » @ 491,1050
+texte « ●  REC » @ 297,1140
+texte « ✎  Noteren » @ 400,1140
+texte « ⋯ » @ 492,1140
+texte « Feedbackmodus » @ 130,1140

@@ -1,0 +1,30 @@
+Écran 16 (588x1278)
+dessin @ 294,163
+texte « Tonalidade da música » @ 228,235
+texte « Fechar » @ 498,235
+texte « Tom da música: Fá · Frígio » @ 199,306
+texte « Escala » @ 68,362
+bouton « Maior » @ 82,434
+bouton « Menor » @ 212,434
+bouton « Dórico » @ 350,434
+bouton « Penta menor » @ 131,515
+bouton « Penta maior » @ 350,515
+bouton « Blues » @ 81,596
+bouton ✓ « Frígio » [sélectionné] @ 221,596
+bouton « Menor harmônica » @ 166,677
+texte « Tônica » @ 69,748
+bouton « Dó » @ 63,820
+bouton « Dó♯ » @ 157,820
+bouton « Ré » @ 252,820
+bouton « Mi♭ » @ 340,820
+bouton « Mi » @ 428,820
+bouton ✓ « Fá » [sélectionné] @ 74,901
+bouton « Fá♯ » @ 178,901
+bouton « Sol » @ 271,901
+bouton « Lá♭ » @ 360,901
+bouton « Lá » @ 448,901
+bouton « Si♭ » @ 63,982
+bouton « Si » @ 150,982
+image (rond coché) @ 58,1091
+texte « Conseguiu! A cor da música está escolhida. » @ 316,1091
+bouton « Voltar ao tutorial » @ 294,1203

@@ -1,0 +1,53 @@
+Écran 183 (540x1170)
+icône (dossier ouvert) ✓ « Mijn project 1 » @ 107,42
+bouton « Eenvoudig » @ 260,42
+bouton ● @ 350,42
+bouton ▶ « dit deel » @ 422,42
+icône ⋮ @ 495,42
+bouton « 132 Tempo » @ 60,123
+icône « Intro maat 1/128 » ▾ @ 222,123
+bouton « ? » @ 495,123
+icône « Deel: F · Opbouw » ▾ @ 151,198
+bouton « 4 » [coupé, sélectionné] @ 78,238
+texte « ▶ » [désactivé, coupé] @ 159,241
+bouton « Volgen » [coupé] @ 276,238
+texte « Maat 4/4 » @ 113,290
+texte « Handklap · 4 slagen te veel hier (doorgestreept) » @ 274,349
+bouton « 1 » [état « slag, kracht 90 % »] @ 67,440
+bouton [état « slag, kracht 91 % »] @ 124,440
+bouton [état « slag, kracht 92 % »] @ 182,440
+bouton [état « slag, kracht 93 % »] @ 240,440
+bouton « 2 » [état « slag, kracht 93 % »] @ 298,440
+bouton [état « slag, kracht 94 % »] @ 356,440
+bouton [état « slag, kracht 95 % »] @ 414,440
+bouton [état « slag, kracht 96 % »] @ 472,440
+bouton « 3 » [état « slag, kracht 97 % »] @ 67,511
+bouton [état « slag, kracht 98 % »] @ 124,511
+bouton [état « slag, kracht 98 % »] @ 182,511
+bouton [état « slag, kracht 99 % »] @ 240,511
+bouton « 4 » [état « slag, kracht 87 %, doorgestreept: weghalen »] @ 298,511
+bouton [état « slag, kracht 88 %, doorgestreept: weghalen »] @ 356,511
+bouton [état « slag, kracht 88 %, doorgestreept: weghalen »] @ 414,511
+bouton [état « slag, kracht 89 %, doorgestreept: weghalen »] @ 472,511
+texte « Vullen » [coupé] @ 80,575
+texte « alles » [coupé] @ 165,569
+texte « 1/2 » [coupé] @ 248,569
+texte « 1/4 » [coupé] @ 323,569
+texte « De overgangen: van het ene deel naar het andere Hoofdstuk 12/15 · Stap 1/2 · Makkelijk » @ 176,685
+icône (liste) « Hoofdstukken » @ 389,686
+icône ⌃ @ 483,686
+icône « Nu jij: wis aan het eind van de Opbouw de 4 slagen van de pad ‘Handklap’ op de laatste tel. Lees » ⌃ @ 270,857
+icône ↶ « Ongedaan maken » @ 57,953
+image ↷ @ 157,940
+icône ▶ « het nummer » @ 276,953
+texte « 132 Tempo » @ 396,953
+icône ⋮ « Meer » @ 489,953
+onglet (lignes et note) « Mijn nummer » @ 49,1050
+onglet (quatre carrés) « Ritme » [sélectionné] @ 160,1050
+onglet (touches de piano) « Klavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Delen » @ 491,1050
+texte « ●  REC » @ 297,1140
+texte « ✎  Noteren » @ 400,1140
+texte « ⋯ » @ 492,1140
+texte « Feedbackmodus » @ 130,1140

@@ -1,0 +1,43 @@
+Écran 96 (588x1278)
+icône (dossier ouvert) ✓ @ 125,42
+bouton « Simple » @ 295,42
+bouton ● @ 384,42
+bouton ▶ « cette partie » @ 463,42
+icône ⋮ @ 543,42
+bouton « 132 Tempo » @ 83,144
+bouton « ? » @ 543,144
+onglet « Acid 303 Boucle acide » @ 165,262
+bouton « Basse Plaits » ⋮ @ 428,262
+icône « Son » ♪ [coupé] @ 552,262
+image → @ 577,263
+bouton « Basse · mesure 4/8 Touche ici ↑ Encore 7 notes en pointillé à toucher » @ 294,380
+texte « mes. » @ 69,473
+bouton « 4 » @ 321,473
+dessin [coupé] @ 69,513
+dessin @ 69,535
+dessin @ 69,565
+dessin @ 69,595
+dessin @ 69,625
+dessin @ 69,655
+dessin @ 69,685
+dessin @ 69,715
+dessin @ 69,745
+dessin @ 69,775
+texte « Do1 » [coupé] @ 69,797
+dessin [coupé] @ 321,655
+icône « À toi : touche les notes de la mesure 4 (la fin monte d'un cran, puis saute en haut), puis « Copier » encore. Lire » ⌃ @ 258,897
+icône ⌃ @ 531,897
+texte « 132 Tempo » @ 432,1022
+icône ↶ « Annuler » @ 49,1023
+image ↷ @ 135,1011
+icône ▶ « le morceau » @ 273,1023
+icône ⋮ « Plus » @ 539,1022
+onglet (lignes et note) « Mon morceau » @ 54,1146
+onglet (quatre carrés) « Rythme » @ 174,1146
+onglet (touches de piano) « Clavier » [sélectionné] @ 294,1146
+onglet (curseurs) « Mix » @ 414,1146
+onglet (trois points reliés) « Partager » @ 534,1146
+texte « ●  REC » @ 314,1248
+texte « ✎  Noter » @ 437,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 135,1248

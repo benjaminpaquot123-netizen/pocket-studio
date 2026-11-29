@@ -1,0 +1,13 @@
+Écran 3 (588x1278)
+icône ← @ 60,48
+texte « Estou aprendendo » @ 266,48
+texte « Você faz a música inteira sozinho, passo a passo: eu explico e confiro. » @ 294,145
+texte « Escolha seu estilo » @ 155,229
+bouton « Techno 132 BPM » → @ 294,329
+bouton « Techno de Detroit 126 BPM » → @ 294,462
+bouton « Acid techno 138 BPM » → @ 294,595
+bouton « Hard techno 150 BPM » → @ 294,728
+bouton « Techno industrial 136 BPM » → @ 294,861
+bouton « Techno retrô 128 BPM » → @ 294,994
+bouton « Acidcore 185 BPM » → @ 294,1127
+bouton « Trance 138 BPM » → [coupé] @ 294,1232

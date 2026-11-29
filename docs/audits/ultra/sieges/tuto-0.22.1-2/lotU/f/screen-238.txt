@@ -1,0 +1,54 @@
+Écran 238 (588x1278)
+icône (dossier ouvert) ✓ « Meu projeto 1 » @ 140,42
+bouton « Pro » @ 309,42
+bouton ● @ 384,42
+bouton ▶ « esta parte » @ 463,42
+icône (trois points reliés) @ 543,42
+bouton « 132 BPM » @ 46,123
+icône « Intro comp. 1/128 » ▾ @ 202,123
+bouton (flèches en boucle) [état « desligado »] @ 462,123
+bouton « ? » @ 543,123
+image (courbe) @ 0,0
+texte « Deslize um fader para o volume; toque no nome de uma faixa para ver os efeitos e as curvas dela. » [coupé] @ 294,187
+texte « Acid 303 » [coupé] @ 23,279
+bouton (casque) [coupé, état « desligado »] @ 23,354
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 19,406] @ 19,425
+texte « Baixo » @ 98,279
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 71,354
+bouton (casque) [état « desligado »] @ 125,354
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 123,425] @ 98,425
+texte « Acordes » @ 218,279
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 191,354
+bouton (casque) [état « desligado »] @ 245,354
+curseur [coupé, état « -2,7 dB », à 68 %, poignée @ 233,425] @ 218,425
+texte « Melodia » @ 338,279
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 311,354
+bouton (casque) [état « desligado »] @ 365,354
+curseur [coupé, état « -2,7 dB », à 68 %, poignée @ 353,425] @ 338,425
+texte « Remix » @ 458,279
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 431,354
+bouton (casque) [état « desligado »] @ 485,354
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 483,425] @ 458,425
+bouton › [coupé] @ 546,449
+texte « A mixagem Capítulo 14/16 · Etapa 2/3 · Pro » @ 202,526
+icône (liste) « Capítulos » @ 439,527
+icône ⌄ @ 531,527
+texte « Referência: durante o Drop, os medidores do Mixer não devem ficar no vermelho. Se uma faixa ficar vermelha, abaixe o fader dela. » @ 294,702
+texte « ▸ Por quê? » @ 294,823
+bouton ✓ «   Entendi » @ 294,892
+icône ← «  Anterior » @ 112,976
+icône « Próximo  » → @ 475,976
+icône ↶ « Desfazer » @ 63,1061
+icône ↷ « Refazer » [désactivé] @ 166,1061
+bouton ▶ « a música » @ 269,1061
+texte « 132 Andamento » @ 392,1061
+icône (trois points reliés) « Compartilhar » @ 520,1061
+onglet (ligne brisée et points) « Estrutura » @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋯ « Mais » @ 534,1158
+texte « ●  REC » @ 356,1248
+texte « ✎  Anotar » @ 454,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 160,1248

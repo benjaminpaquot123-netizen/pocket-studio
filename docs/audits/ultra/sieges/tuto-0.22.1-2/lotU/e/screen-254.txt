@@ -1,0 +1,52 @@
+Écran 254 (900x1509)
+icône (dossier ouvert) ✓ « Mi proyecto 1 Guardado » @ 231,42
+texte « Pro » @ 490,42
+icône ↶ @ 562,42
+icône ↷ [désactivé] @ 634,42
+bouton ● @ 706,42
+bouton ▶ « esta parte » @ 780,42
+icône (trois points reliés) @ 855,42
+bouton « 122  BPM » @ 73,114
+icône « Drop 2 comp. 65/96 » ▾ @ 235,114
+bouton (flèches en boucle) « Bucle » [état « desactivado »] @ 748,114
+bouton « ? » @ 855,114
+image (courbe) @ 0,0
+texte « Volumen objetivo » @ 127,159
+bouton « ? » [coupé] @ 234,162
+bouton « Auto (estilo) · −9 LUFS » @ 181,228
+bouton « Club · −8 LUFS » @ 430,228
+bouton « Streaming · −14 LUFS » @ 673,228
+bouton « Apple Music · −16 LUFS » @ 187,309
+bouton « Libre » @ 391,309
+bouton « Desactivado » [sélectionné] @ 539,309
+texte « El volumen se queda como lo ajustas; la salida solo se protege contra la saturación. » @ 422,370
+bouton « Avanzado: máster pro Techo −1,0 dB · ataque y liberación · graves en mono · escucha A/B · referencia » ⌄ @ 450,433
+bouton « Efectos Ninguno » ⌄ @ 450,520
+bouton « Analizador de espectro » @ 185,606
+titre « REVERB Y ECO » [état « Desplegado »] @ 163,726
+bouton « ? » @ 262,726
+texte « Compartidos por todos los canales: ajusta cuánto envía cada canal aquí en sus efectos. El eco sigue el tempo. » [coupé] @ 450,767
+icône (liste) « Capítulos » @ 757,822
+texte « El mastering Capítulo 16/17 · Paso 1/1 · Pro » @ 364,822
+icône ⌄ @ 843,822
+texte « Te toca: en “Salida general”, pon “Volumen objetivo” en “Club”: tu tema suena tan fuerte como en un club (hacia −8 LUFS). » @ 450,921
+texte « ▸ ¿Por qué? » @ 450,981
+bouton (doigt qui touche) «   Lo hago yo » @ 450,1044
+bouton ▶ «  Escuchar el ejemplo » @ 232,1128
+bouton (œil) «  Muéstramelo » @ 667,1128
+icône ← «  Anterior » @ 97,1209
+icône « Siguiente  » → @ 795,1209
+icône ↶ « Deshacer » @ 122,1293
+icône ↷ « Rehacer » [désactivé] @ 280,1293
+bouton ▶ « la canción » @ 441,1293
+texte « 122 Tempo » @ 609,1293
+icône (trois points reliés) « Compartir » @ 775,1293
+onglet (ligne brisée et points) « Estructura » @ 85,1389
+onglet (touches de piano) « Sonidos » @ 268,1389
+onglet (curseurs) « Mix » [sélectionné] @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋯ « Más » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentarios » @ 318,1479

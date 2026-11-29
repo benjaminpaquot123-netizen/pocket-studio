@@ -1,0 +1,60 @@
+Écran 124 (900x1509)
+icône (dossier ouvert) ✓ « Mi proyecto 1 Guardado » @ 183,42
+texte « Pro » @ 393,42
+bouton « A » ▾ @ 468,42
+icône ↶ @ 543,42
+bouton ● @ 615,42
+bouton ▶ « esta parte » @ 689,42
+bouton ▶ « la canción » @ 779,42
+icône (trois points reliés) @ 855,42
+bouton « 122  BPM » @ 73,114
+bouton « ? » @ 855,114
+onglet « Batería 16 pads » [coupé] @ 23,186
+onglet « Acid 303 Bucle ácido » @ 119,186
+onglet « Voz Micro » @ 268,186
+onglet « Remix Separar » @ 398,186
+bouton « Bajo redondo » @ 536,186
+bouton « Sub puro » @ 653,186
+bouton « Acordes Piano FM » ⋮ @ 793,186
+image ← @ 10,187
+image → @ 889,187
+texte « Parte: A » @ 61,249
+bouton « Acordes » [sélectionné] @ 109,321
+bouton « Bajo fantasma » @ 278,321
+texte « A tiempo 50 % » @ 472,321
+texte « 100 % » @ 619,321
+texte « Borrar » @ 723,321
+bouton « Acordes · compás 3/8 Acordes punteados por tocar: 5 → Toca aquí » @ 450,402
+texte « comp. » @ 84,459
+bouton « 3 » @ 486,471
+bouton « 4 » [coupé] @ 853,471
+texte « Si » [coupé] @ 84,516
+texte « La♯ » @ 84,549
+texte « La » @ 84,591
+texte « Sol♯ » @ 84,633
+texte « Sol » @ 84,675
+texte « Fa♯ » @ 84,717
+texte « Fa » @ 84,759
+texte « Mi » @ 84,801
+texte « Re♯ » @ 84,843
+texte « Re » @ 84,885
+texte « Do♯ » @ 84,927
+texte « Do3 » @ 84,969
+texte « Si » @ 84,1011
+texte « La♯ » @ 84,1053
+texte « La » @ 84,1095
+texte « Sol♯ » [coupé] @ 84,1125
+dessin [coupé] @ 492,819
+icône (liste) « Capítulos » @ 757,1182
+texte « Los stabs de piano Capítulo 7/17 · Paso 3/3 · Pro » @ 364,1182
+icône ⌃ @ 843,1182
+icône « Te toca: toca “Copiar en los compases siguientes” y luego haz los compases 3 y 4: otro acorde, el de Re. Leer » ⌃ @ 450,1281
+onglet (ligne brisée et points) « Estructura » @ 85,1389
+onglet (touches de piano) « Sonidos » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋯ « Más » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentarios » @ 318,1479

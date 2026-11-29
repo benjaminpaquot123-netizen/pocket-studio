@@ -1,0 +1,37 @@
+Écran 254 (588x1278)
+icône (dossier ouvert) ✓ « Minha música » @ 140,42
+bouton « Pro » @ 309,42
+bouton ● @ 384,42
+bouton ▶ « esta parte » @ 463,42
+icône (trois points reliés) @ 543,42
+bouton « 132 BPM » @ 46,123
+icône « Intro comp. 1/128 » ▾ @ 202,123
+bouton (flèches en boucle) [état « desligado »] @ 462,123
+bouton « ? » @ 543,123
+image (courbe) @ 0,0
+texte « Forte, como na balada (−8 LUFS), medido no trecho mais forte. A saída sobe suavemente até chegar lá; a exportação chega o mais perto que puder sem esmagar o som. » [coupé] @ 294,176
+texte « Fade-out » @ 103,222
+bouton « Nenhum » @ 124,291
+bouton « Curto (3 s) » [sélectionné] @ 312,291
+bouton « Longo (8 s) » @ 143,372
+bouton « Avançado Faixa por faixa · FLAC · MIDI · 48 kHz · 24 bits » ⌄ @ 294,485
+bouton « Criar o arquivo da música » @ 294,599
+texte « Salvo em Música › BenStudio: Minha-música-club-20261129-105814.m4a » @ 294,701
+texte « Compartilhe sua música Capítulo 16/16 · Etapa 2/2 · Pro » @ 202,834
+icône (liste) « Capítulos » @ 439,835
+icône ⌃ @ 531,835
+icône « Sua vez: toque em “Compartilhar” e envie sua música. “nenhum solo esquecido”: nenhuma faixa ficou em solo, tocando sozinha. Ler » ⌃ @ 294,965
+icône ↶ « Desfazer » @ 63,1061
+icône ↷ « Refazer » [désactivé] @ 166,1061
+bouton ▶ « a música » @ 269,1061
+texte « 132 Andamento » @ 392,1061
+icône (trois points reliés) « Compartilhar » @ 520,1061
+onglet (ligne brisée et points) « Estrutura » @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋯ « Mais » @ 534,1158
+texte « ●  REC » @ 356,1248
+texte « ✎  Anotar » @ 454,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 160,1248

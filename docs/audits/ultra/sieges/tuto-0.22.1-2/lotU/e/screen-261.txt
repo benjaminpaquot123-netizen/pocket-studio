@@ -1,0 +1,53 @@
+Écran 261 (900x1509)
+icône (dossier ouvert) ✓ « Mi canción Guardado » @ 231,42
+texte « Pro » @ 490,42
+icône ↶ @ 562,42
+icône ↷ [désactivé] @ 634,42
+bouton ● @ 706,42
+bouton ▶ « esta parte » @ 780,42
+icône (trois points reliés) @ 855,42
+bouton « 122  BPM » @ 73,114
+icône « Drop 2 comp. 65/96 » ▾ @ 235,114
+bouton (flèches en boucle) « Bucle » [état « desactivado »] @ 748,114
+bouton « ? » @ 855,114
+image (courbe) @ 0,0
+texte « Calidad de estudio, la leen todos los programas. El más pesado. » @ 333,157
+texte « Volumen objetivo » @ 127,204
+bouton « ? » @ 234,203
+bouton « Streaming · −14 LUFS » @ 176,267
+bouton « Club · −8 LUFS » [sélectionné] @ 419,267
+bouton « Auto (estilo) · −9 LUFS » @ 667,267
+bouton « Desactivado » @ 130,348
+texte « Fuerte, como en un club (−8 LUFS), medido en el pasaje más fuerte. La salida sube suavemente hasta llegar; la exportación se acerca todo lo que puede sin aplastar el sonido. » @ 450,430
+texte « Fundido final » @ 106,498
+bouton « Ninguno » @ 110,561
+bouton « Corto (3 s) » [sélectionné] @ 267,561
+bouton « Largo (8 s) » @ 435,561
+bouton « Avanzado Pista por pista · FLAC · MIDI · 48 kHz · 24 bits » ⌄ @ 450,646
+bouton « Crear el archivo del tema » @ 450,732
+texte « Guardado en Música › BenStudio: Mi-canción-club-20261129-105920.m4a » @ 383,793
+texte « ✓ Listo para compartir » @ 158,834
+texte « Duración: 3 min 9 s » @ 130,865
+texte « Nivel: en el objetivo (Club) » [coupé] @ 163,885
+texte « Comparte tu tema Capítulo 17/17 · Paso 1/1 · Pro » @ 364,936
+icône (liste) « Capítulos » @ 757,936
+icône ⌄ @ 843,936
+texte « Te toca: toca “Compartir” y envía tu tema. » @ 259,1017
+texte « ▸ ¿Por qué? » @ 450,1059
+bouton (doigt qui touche) «   Lo hago yo » @ 450,1125
+icône ← «  Anterior » @ 97,1209
+icône « Siguiente  » → @ 795,1209
+icône ↶ « Deshacer » @ 122,1293
+icône ↷ « Rehacer » [désactivé] @ 280,1293
+bouton ▶ « la canción » @ 441,1293
+texte « 122 Tempo » @ 609,1293
+icône (trois points reliés) « Compartir » @ 775,1293
+onglet (ligne brisée et points) « Estructura » @ 85,1389
+onglet (touches de piano) « Sonidos » @ 268,1389
+onglet (curseurs) « Mix » [sélectionné] @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋯ « Más » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentarios » @ 318,1479

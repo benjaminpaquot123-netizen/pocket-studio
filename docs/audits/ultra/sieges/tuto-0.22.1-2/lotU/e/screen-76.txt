@@ -1,0 +1,59 @@
+Écran 76 (900x1509)
+icône (dossier ouvert) ✓ « Mi proyecto 1 Guardado » @ 192,42
+texte « Pro » @ 412,42
+bouton « A » ▾ @ 487,42
+icône ↶ @ 562,42
+icône ↷ [désactivé] @ 634,42
+bouton ● @ 706,42
+bouton ▶ « esta parte » @ 780,42
+icône (trois points reliés) @ 855,42
+bouton « 122  BPM » @ 73,114
+bouton « ? » @ 855,114
+onglet « Batería 16 pads » [sélectionné] @ 77,183
+onglet « Acid 303 Bucle ácido » @ 235,183
+onglet « Voz Micro » @ 384,183
+onglet « Remix Separar » @ 514,183
+bouton + «  Pista » @ 667,183
+texte « Parte: A » @ 61,243
+texte « Carpeta » @ 712,308
+texte « .zip » @ 814,308
+texte « Pack en los pads siguientes: » @ 347,308
+texte « 1 compás » @ 349,392
+texte « 2 comp. » @ 485,392
+texte « 4 comp. » @ 614,392
+texte « Capturar toda la canción: » @ 157,392
+texte « Pon tu propio sonido en este pad: un archivo del dispositivo (MP3, WAV, FLAC, M4A…) o el micro. » @ 450,467
+bouton « Metrónomo » @ 125,590
+bouton « Cuenta atrás » @ 310,590
+bouton « ? » @ 433,590
+bouton « Efectos » @ 797,590
+texte « Swing » @ 77,660
+bouton « ? » @ 133,659
+texte « 31 % » @ 830,659
+texte « − » @ 85,729
+texte « + » @ 814,729
+curseur [état « 31 % », à 31 %, poignée @ 322,729] @ 450,729
+texte « Hi-hats, aro del tambor y swing Capítulo 4/17 · Hecho · Pro » @ 364,855
+icône (liste) « Capítulos » @ 757,855
+icône ⌄ @ 843,855
+image (rond coché) @ 36,933
+texte « Escucha toda tu batería unos segundos y luego la del ejemplo. » @ 415,936
+texte « ▸ ¿Por qué? » @ 450,978
+bouton ▶ «  Escuchar mi canción » @ 228,1206
+bouton ▶ «  Escuchar el ejemplo » @ 490,1206
+icône ← @ 57,1206
+bouton « Capítulo siguiente  » → @ 752,1206
+icône ↶ « Deshacer » @ 122,1293
+icône ↷ « Rehacer » [désactivé] @ 280,1293
+bouton ▶ « la canción » @ 441,1293
+texte « 122 Tempo » @ 609,1293
+icône (trois points reliés) « Compartir » @ 775,1293
+onglet (ligne brisée et points) « Estructura » @ 85,1389
+onglet (touches de piano) « Sonidos » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋯ « Más » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentarios » @ 318,1479

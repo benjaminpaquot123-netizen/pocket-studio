@@ -1,0 +1,54 @@
+Écran 237 (900x1509)
+dessin @ 450,36
+texte « Acordes » @ 408,108
+texte « Cerrar » @ 825,108
+bouton « Para: Acordes » [coupé, sélectionné] @ 120,157
+bouton ★ « Favoritos » [coupé] @ 310,157
+bouton « Ambiente » [coupé] @ 476,157
+bouton « Color » [coupé] @ 611,157
+bouton « Suciedad » [coupé] @ 746,157
+bouton « Movimiento » [coupé] @ 852,157
+bouton « Ácido » @ 142,221
+bouton « Techno » @ 269,221
+bouton « DnB » @ 387,221
+bouton « Dubstep » @ 509,221
+bouton « House » @ 644,221
+bouton « Lo-fi » @ 760,221
+texte « Estilo: » @ 51,221
+bouton « Pluck ping-pong » @ 134,305
+bouton « Dub profundo » @ 349,305
+bouton « Amplio y vivo » @ 548,305
+bouton « Habitación pequeña » @ 151,377
+bouton « Lo-Fi Tape » @ 367,377
+bouton « Sin efecto » [sélectionné] @ 531,377
+texte « El sonido tal cual: sin efectos, macros en reposo. » @ 450,452
+texte « Mantén el dedo en un ambiente para escucharlo; suelta y vuelve tu sonido. » @ 365,504
+texte « Pad XY, arriba-abajo: » @ 123,551
+bouton « ? » @ 252,551
+bouton « Espacio » [sélectionné] @ 90,621
+bouton « Suciedad » @ 238,621
+bouton « Movimiento » @ 405,621
+texte « ↑ Lejano » @ 450,681
+texte « ← Oscuro » @ 217,966
+texte « ↓ Seco » @ 450,966
+texte « Brillante → » @ 682,966
+texte « Desliza el dedo para retorcer el sonido en directo. Dos toques: vuelta al sonido original. » @ 421,1003
+curseur [état « Neutro », à 50 %, poignée @ 131,1068] @ 131,1068
+texte « Color » @ 130,1125
+texte « Neutro » @ 130,1153
+curseur [état « 0 », à 0 %, poignée @ 305,1068] @ 344,1068
+texte « Suciedad » @ 343,1125
+texte « 0 » @ 344,1153
+curseur [état « 0 », à 0 %, poignée @ 518,1068] @ 557,1068
+texte « Movimiento » @ 557,1125
+texte « 0 » @ 557,1153
+curseur [état « 0 », à 0 %, poignée @ 731,1068] @ 770,1068
+texte « Espacio » @ 769,1125
+texte « 0 » @ 770,1153
+texte « Reverb y eco compartidos » @ 158,1194
+texte « Envío reverb » @ 429,1239
+texte « 0 % » @ 855,1239
+curseur [état « 0 % », à 0 %, poignée @ 9,1305] @ 450,1305
+texte « Envío eco » @ 429,1371
+texte « 0 % » @ 855,1371
+curseur [état « 0 % », à 0 %, poignée @ 9,1437] @ 450,1437

@@ -1,0 +1,47 @@
+{
+  "siege": "e",
+  "niveau": "4",
+  "options": {
+    "lang": "es",
+    "device": "tablet8",
+    "font": "100",
+    "fresh": "reel",
+    "gestes.max": "300",
+    "mission": "tuto-pro",
+    "timeout.minutes": "120",
+    "niveau": "4"
+  },
+  "mesures": {
+    "gestes": 257,
+    "images": 37,
+    "gestes_premier_son": 6,
+    "gestes_premier_partage": null,
+    "touchers_a_vide": 44,
+    "touchers_desactives": 1,
+    "retours": 0,
+    "retours_immediats": 0,
+    "ecrans": 272,
+    "ecrans_revisites": 47,
+    "defilements_sans_toucher": 5,
+    "appels_aide": 0,
+    "abandon": null,
+    "gels": 0,
+    "moteur_absent": 0,
+    "refus_pouce": 0,
+    "constats_layout": 268,
+    "plantage": false,
+    "fin": "fin",
+    "premier_ecran_s": {
+      "reel": 0.5,
+      "simule": 2.4,
+      "jvm": 629.2,
+      "travail_de_fond": false,
+      "vide": false,
+      "attente_banc": 0.0,
+      "verdict": "-"
+    }
+  },
+  "mission": "tuto-pro",
+  "resultat": "reussie",
+  "pourquoi": "« house » en Pro : 44 étape(s), 16 chapitre(s) entier(s) sur 17"
+}

@@ -1,0 +1,48 @@
+Écran 190 (900x1509)
+icône (dossier ouvert) ✓ « Mi proyecto 1 Guardado » @ 231,42
+texte « Pro » @ 490,42
+icône ↶ @ 562,42
+icône ↷ [désactivé] @ 634,42
+bouton ● @ 706,42
+bouton ▶ « esta parte » @ 780,42
+icône (trois points reliés) @ 855,42
+bouton « 122  BPM » @ 73,114
+bouton « ? » @ 855,114
+onglet « Línea de tiempo » [désactivé] @ 129,186
+onglet « Partes » [sélectionné] @ 290,186
+titre « LA CANCIÓN » [état « Desplegado »] @ 152,279
+bouton « ? » @ 240,279
+texte « La línea de tiempo pone tus partes en orden, cada una con su duración en compases. Añádelos en orden. » @ 450,340
+texte « Añadir: » @ 77,394
+bouton « + A · Groove » @ 141,457
+bouton « + B · Intro » @ 336,457
+bouton « + C · Subida » @ 529,457
+bouton « + D · Drop » @ 724,457
+bouton « + E · Break » @ 133,538
+bouton « + F · Drop 2 » @ 328,538
+bouton « + Nueva parte (copia de F · Drop 2) » @ 255,615
+bouton « + Nueva parte vacía » @ 616,615
+icône (liste) « Capítulos » @ 757,696
+texte « Construye tus partes Capítulo 11/17 · Paso 5/6 · Pro » @ 364,696
+icône ⌄ @ 843,696
+image (coupe) @ 57,813
+texte « ¡Bravo, lo has conseguido! » @ 226,786
+texte « Parte “Drop 2” creada: todo el Groove suena en ella. Dentro: Kick, Clap, Hi-hat, Hi-hat abierto, Rim, Bajo, Sub, Acordes, Melodía. » @ 475,828
+bouton ▶ «  Escuchar tu resultado » @ 228,1206
+bouton ▶ «  Escuchar el ejemplo » @ 490,1206
+icône ← @ 57,1206
+bouton « Paso siguiente  » → @ 735,1206
+icône ↶ « Deshacer » @ 122,1293
+icône ↷ « Rehacer » [désactivé] @ 280,1293
+bouton ▶ « la canción » @ 441,1293
+texte « 122 Tempo » @ 609,1293
+icône (trois points reliés) « Compartir » @ 775,1293
+onglet (ligne brisée et points) « Estructura » [sélectionné] @ 85,1389
+onglet (touches de piano) « Sonidos » @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋯ « Más » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentarios » @ 318,1479

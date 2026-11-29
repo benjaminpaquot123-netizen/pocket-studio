@@ -1,0 +1,41 @@
+Écran 200 (588x1278)
+icône (dossier ouvert) ✓ « Meu projeto 1 » @ 140,42
+bouton « Pro » @ 309,42
+bouton ● @ 384,42
+bouton ▶ « esta parte » @ 463,42
+icône (trois points reliés) @ 543,42
+bouton « 132 BPM » @ 46,123
+icône « Intro comp. 1/52 » ▾ @ 193,123
+bouton (flèches en boucle) [état « desligado »] @ 462,123
+bouton « ? » @ 543,123
+onglet « Linha do tempo » @ 152,204
+onglet « Partes » [sélectionné] @ 347,204
+bouton « Acordes da música B · Intro Fá m  Fá m  Fá m  Fá m  Fá m  Fá m  Fá m  Fá m C · Intro 2 Fá m  Fá m  Fá m  Sol♭  Fá m  Fá m  Fá m  Sol♭ D · Drop Fá m  Fá m  Fá m  Sol♭  Fá m  Fá m  Fá m  Sol♭ E · Break Fá m  Fá m  Fá m  Sol♭  Fá m  Fá m  Fá m  Sol♭ F · Subida Fá m  Fá m  Fá m  Sol♭ G · Drop 2 Fá m  Fá m  Fá m  Sol♭  Fá m  Fá m  Fá m  Sol♭ … e mais 1 parte Toque para mudar os acordes da música inteira. » [coupé] @ 294,238
+icône ▶ @ 78,297
+texte « B · Intro × 1  ·  8 comp. » @ 222,297
+icône − [désactivé] @ 366,297
+icône + @ 438,297
+icône ⋮ @ 510,297
+texte « Organize suas partes Capítulo 11/16 · Etapa 2/2 · Pro » @ 202,389
+icône (liste) « Capítulos » @ 439,390
+icône ⌄ @ 531,390
+texte « Sua vez: dê as durações: Intro 16 compassos, Intro 2 16, Drop 32, Break 12, Subida 4, Drop 2 32 e Fim 16 (“Dar as durações recomendadas” faz tudo de uma vez). » @ 294,570
+texte « ▸ Por quê? » @ 294,714
+bouton ⊕ «   Dar as durações recomendadas » @ 294,797
+bouton (œil) «  Mostre-me » @ 294,895
+icône ← «  Anterior » @ 112,976
+icône « Próximo  » → @ 475,976
+icône ↶ « Desfazer » @ 63,1061
+icône ↷ « Refazer » [désactivé] @ 166,1061
+bouton ▶ « a música » @ 269,1061
+texte « 132 Andamento » @ 392,1061
+icône (trois points reliés) « Compartilhar » @ 520,1061
+onglet (ligne brisée et points) « Estrutura » [sélectionné] @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋯ « Mais » @ 534,1158
+texte « ●  REC » @ 356,1248
+texte « ✎  Anotar » @ 454,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 160,1248

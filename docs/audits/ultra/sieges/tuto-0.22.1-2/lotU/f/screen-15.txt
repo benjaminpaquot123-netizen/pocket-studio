@@ -1,0 +1,28 @@
+Écran 15 (588x1278)
+dessin @ 294,244
+texte « Fechar » @ 498,316
+texte « Tonalidade da música » @ 228,316
+texte « Tom da música: nenhuma » @ 196,387
+texte « Escala » @ 68,443
+bouton « Maior » @ 82,515
+bouton « Menor » @ 212,515
+bouton « Dórico » @ 350,515
+bouton « Penta menor » @ 131,596
+bouton « Penta maior » @ 350,596
+bouton « Blues » @ 81,677
+bouton ✓ « Frígio » [sélectionné] @ 221,677
+bouton « Menor harmônica » @ 166,758
+texte « Tônica » @ 69,829
+bouton « Dó » @ 63,901
+bouton « Dó♯ » @ 157,901
+bouton « Ré » @ 252,901
+bouton « Mi♭ » @ 340,901
+bouton « Mi » @ 428,901
+bouton « Fá » @ 515,901
+bouton « Fá♯ » @ 68,982
+bouton « Sol » @ 161,982
+bouton « Lá♭ » @ 250,982
+bouton « Lá » @ 338,982
+bouton « Si♭ » @ 425,982
+bouton « Si » @ 512,982
+image (rond coché) @ 58,1091

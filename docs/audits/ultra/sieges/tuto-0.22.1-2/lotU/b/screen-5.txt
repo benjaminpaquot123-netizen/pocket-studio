@@ -1,0 +1,34 @@
+Écran 5 (540x1170)
+icône (dossier ouvert) ✓ « Mijn project 1 » @ 107,42
+bouton « Eenvoudig » @ 260,42
+bouton ● @ 350,42
+bouton ▶ « dit deel » @ 422,42
+icône ⋮ @ 495,42
+bouton « 120 Tempo » @ 60,123
+bouton « ? » @ 495,123
+icône « Deel: A » ▾ @ 84,188
+texte « De snelheid en de kleur van het nummer Hoofdstuk 1/15 · Stap 1/3 · Makkelijk » @ 176,303
+icône (liste) « Hoofdstukken » @ 389,303
+icône ⌄ @ 483,303
+texte « Luister naar een stukje afgewerkte techno: de Intro, de bas die binnenkomt, dan de Drop. Een kick op elke tel, die nooit stopt: dat ga je bouwen. » [coupé] @ 270,453
+bouton « Kit Techno downloaden (4 MB) » @ 222,567
+texte « Later » @ 465,567
+texte « ▸ Waarom? » @ 270,649
+icône « Verder lezen » ⌄ @ 270,703
+bouton ■ «  Stoppen met luisteren » @ 270,784
+icône ← «  Vorige » [désactivé] @ 101,868
+icône « Volgende  » → @ 418,868
+icône ↶ « Ongedaan maken » [désactivé] @ 57,953
+image ↷ @ 157,940
+icône ▶ « het nummer » @ 276,953
+texte « 120 Tempo » @ 396,953
+icône ⋮ « Meer » @ 489,953
+onglet (lignes et note) « Mijn nummer » @ 49,1050
+onglet (quatre carrés) « Ritme » [sélectionné] @ 160,1050
+onglet (touches de piano) « Klavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Delen » @ 491,1050
+texte « ●  REC » @ 297,1140
+texte « ✎  Noteren » @ 400,1140
+texte « ⋯ » @ 492,1140
+texte « Feedbackmodus » @ 130,1140

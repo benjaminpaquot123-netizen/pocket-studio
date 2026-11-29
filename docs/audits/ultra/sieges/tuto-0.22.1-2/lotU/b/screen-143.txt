@@ -1,0 +1,46 @@
+Écran 143 (540x1170)
+icône (dossier ouvert) ✓ « Mijn project 1 » @ 107,42
+bouton « Eenvoudig » @ 260,42
+bouton ● @ 350,42
+bouton ▶ « dit deel » @ 422,42
+icône ⋮ @ 495,42
+bouton « 132 Tempo » @ 60,123
+bouton « ? » @ 495,123
+texte « Toevoegen: » [coupé] @ 119,180
+texte « De delen begrijpen Hoofdstuk 9/15 · Stap 4/7 · Makkelijk » @ 176,282
+icône (liste) « Hoofdstukken » @ 389,283
+icône ⌄ @ 483,283
+image (rond coché) @ 36,381
+texte « Luister naar de Drop: het bekken en de riff komen erbij, alles speelt. » @ 289,435
+texte « Energie » @ 69,529
+texte « Intro » @ 56,624
+texte « 16 » @ 56,656
+texte « Intro 2 » @ 140,624
+texte « 16 » @ 140,656
+texte « Drop » @ 249,624
+texte « 32 » @ 249,656
+texte « Break » @ 353,624
+texte « 12 » @ 353,656
+texte « Opbouw » @ 456,624
+texte « 4 » @ 456,656
+texte « Drop 2 » [coupé] @ 81,684
+texte « Einde » [coupé] @ 185,684
+texte « ▸ Waarom? » @ 270,717
+icône « Verder lezen » ⌄ @ 270,771
+bouton ▶ «  Luister naar het voorbeeld » @ 204,854
+bouton → « Volgende stap  » @ 417,854
+icône ← @ 57,854
+icône ↶ « Ongedaan maken » @ 57,953
+image ↷ @ 157,940
+icône ▶ « het nummer » @ 276,953
+texte « 132 Tempo » @ 396,953
+icône ⋮ « Meer » @ 489,953
+onglet (lignes et note) « Mijn nummer » [sélectionné] @ 49,1050
+onglet (quatre carrés) « Ritme » @ 160,1050
+onglet (touches de piano) « Klavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Delen » @ 491,1050
+texte « ●  REC » @ 297,1140
+texte « ✎  Noteren » @ 400,1140
+texte « ⋯ » @ 492,1140
+texte « Feedbackmodus » @ 130,1140

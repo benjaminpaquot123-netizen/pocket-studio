@@ -1,0 +1,41 @@
+Écran 224 (588x1278)
+icône (dossier ouvert) ✓ « Meu projeto 1 » @ 140,42
+bouton « Pro » @ 309,42
+bouton ● @ 384,42
+bouton ▶ « esta parte » @ 463,42
+icône (trois points reliés) @ 543,42
+bouton « 132 BPM » @ 46,123
+icône « Intro comp. 1/128 » ▾ @ 202,123
+bouton (flèches en boucle) [état « desligado »] @ 462,123
+bouton « ? » @ 543,123
+image (courbe) @ 0,0
+texte « Para: Melodia » @ 127,206
+bouton « Em 1 compasso. » [sélectionné] @ 355,206
+bouton « Sobre a parte inteira · 4 comp. » @ 272,287
+texte « Passos da parte D (cada parte tem os seus). » @ 294,368
+texte « Para mudar este ajuste numa parte da música (mais alto no começo…), escolha “Música”. » @ 294,467
+bouton (pinceau) « Desenhar » [sélectionné] @ 144,566
+bouton (courbe) « Linha » @ 329,566
+texte « Suavizar » @ 119,644
+icône (loupe −) [désactivé] @ 242,644
+texte « ×1 » @ 296,644
+icône (loupe +) @ 350,644
+texte « Desenhe com o dedo; dois toques rápidos apagam um ponto. “Suavizar” acerta um traço tremido, “Desfazer” o desfaz. » [coupé] @ 294,727
+texte « Os efeitos Capítulo 13/16 · Etapa 2/2 · Pro » @ 202,834
+icône (liste) « Capítulos » @ 439,835
+icône ⌃ @ 531,835
+icône « Sua vez: automatize o “Corte” da faixa “Melodia” no Drop: “Automatizar um ajuste”, “Melodia”, “Filtro (varredura)”, “Por parte”, e no loop do Drop (1 compasso) desenhe uma curva que sobe até o meio e depois desce de novo: o filtro abre e fecha a cada compasso. Ler » ⌃ @ 294,965
+icône ↶ « Desfazer » @ 63,1061
+icône ↷ « Refazer » [désactivé] @ 166,1061
+bouton ▶ « a música » @ 269,1061
+texte « 132 Andamento » @ 392,1061
+icône (trois points reliés) « Compartilhar » @ 520,1061
+onglet (ligne brisée et points) « Estrutura » @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋯ « Mais » @ 534,1158
+texte « ●  REC » @ 356,1248
+texte « ✎  Anotar » @ 454,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 160,1248

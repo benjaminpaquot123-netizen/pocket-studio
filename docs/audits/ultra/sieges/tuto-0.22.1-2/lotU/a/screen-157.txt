@@ -1,0 +1,44 @@
+Écran 157 (588x1278)
+icône (dossier ouvert) ✓ « Il mio progetto 1 Salvato » @ 124,42
+bouton « Semplice » @ 291,42
+bouton ● @ 380,42
+bouton ▶ « questa parte » @ 461,42
+icône ⋮ @ 543,42
+bouton « 132  Tempo » @ 83,114
+icône « Intro battuta 1/52 » ▾ @ 253,114
+bouton « ? » @ 543,114
+icône ▶ @ 78,186
+texte « H · Fine × 1  ·  8 batt. » @ 222,186
+icône − [désactivé] @ 366,186
+icône + @ 438,186
+icône ⋮ @ 510,186
+texte « − / + : ripetizioni. Grigi: durata fissa (consigliata o Live) o 1 sola volta. » @ 294,267
+texte « Aggiungi: » @ 88,321
+bouton « + A · Groove » @ 141,384
+bouton « + B · Intro » @ 336,384
+bouton « + C · Intro 2 » @ 137,465
+bouton « + D · Drop » @ 329,465
+bouton « + E · Break » @ 133,546
+bouton « + F · Build-up » @ 338,546
+bouton « + G · Drop 2 » @ 139,627
+bouton « + H · Fine » @ 330,627
+bouton « + Nuova parte (copia di H · Fine) » @ 243,708
+bouton « + Nuova parte vuota » @ 182,789
+icône (liste) « Capitoli » @ 453,879
+texte « Ordina le tue parti Capitolo 11/15 · Passo 1/2 · Facile » @ 216,879
+icône ⌃ @ 531,879
+icône (rond coché) « Riuscito Passo successivo » → @ 294,978
+icône ↶ « Annulla » @ 72,1062
+image ↷ @ 180,1052
+bouton ▶ « il brano » @ 288,1062
+texte « 132 Tempo » @ 402,1062
+icône ⋮ « Altro » @ 516,1062
+onglet (lignes et note) « Il mio brano » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Ritmo » @ 174,1158
+onglet (touches de piano) « Tastiera » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Condividi » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

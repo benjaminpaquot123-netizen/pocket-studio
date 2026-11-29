@@ -1,0 +1,50 @@
+Écran 17 (588x1278)
+icône (dossier ouvert) ✓ « Meu projeto 1 » @ 100,42
+bouton « Pro » @ 230,42
+bouton « A » ▾ @ 308,42
+bouton ● @ 384,42
+bouton ▶ « esta parte » @ 463,42
+icône (trois points reliés) @ 543,42
+bouton « 132 BPM » @ 46,123
+bouton « ? » @ 543,123
+onglet « Bateria 16 pads » [sélectionné] @ 89,204
+onglet « Acid 303 Loop ácido » @ 271,204
+onglet « Voz Microfone » @ 467,204
+image → @ 577,205
+texte « Parte: A » @ 74,273
+bouton « Kick de estúdio FX » @ 84,360
+bouton « Kick 2 » @ 224,360
+bouton « Caixa » @ 364,360
+bouton « Rumble FX » @ 504,360
+bouton « Clap FX » @ 84,450
+bouton « Hi-hat E 30 » @ 224,450
+bouton « Hi-hat aberto D 30 » @ 364,450
+bouton « Tom grave » @ 504,450
+bouton « Tom médio D 45 » @ 84,540
+bouton « Tom agudo » @ 224,540
+bouton « Rim FX D 50 » @ 364,540
+bouton « Cowbell » @ 504,540
+bouton « Prato D 40 » @ 84,630
+bouton « Shaker E 50 » @ 224,630
+bouton « Conga » @ 364,630
+bouton « Zap » @ 504,630
+texte « Os pads soam, os quadrados guardam as batidas. Toque e segure: trocar o som. » [coupé] @ 416,740
+bouton « Kit: Estúdio » ▾ @ 134,750
+texte « O tempo e a tonalidade Capítulo 1/16 · Etapa 3/4 · Pro » @ 202,852
+icône (liste) « Capítulos » @ 439,853
+icône ⌃ @ 531,853
+icône (rond coché) « Feito Próxima etapa » → @ 294,965
+icône ↶ « Desfazer » @ 63,1061
+icône ↷ « Refazer » [désactivé] @ 166,1061
+bouton ▶ « a música » @ 269,1061
+texte « 132 Andamento » @ 392,1061
+icône (trois points reliés) « Compartilhar » @ 520,1061
+onglet (ligne brisée et points) « Estrutura » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋯ « Mais » @ 534,1158
+texte « ●  REC » @ 356,1248
+texte « ✎  Anotar » @ 454,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 160,1248

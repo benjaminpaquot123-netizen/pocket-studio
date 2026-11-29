@@ -1,0 +1,22 @@
+Écran 52 (540x1170)
+texte « Slag 16 » @ 234,126
+icône ✕ @ 486,126
+texte « Kracht » @ 64,191
+bouton « Sterk » [sélectionné] @ 79,257
+bouton « Middel » @ 216,257
+bouton « Zacht » @ 356,257
+texte « Verschuiving van slag 16 » @ 228,322
+texte « +0 ms » @ 480,323
+curseur [état « +0 ms », à 50 %, poignée @ 270,388] @ 270,388
+texte « Roll » @ 43,453
+bouton « ×1 » [sélectionné] @ 58,519
+bouton « ×2 » @ 148,519
+bouton « ×3 » @ 240,519
+bouton « ×4 » @ 334,519
+bouton « ×6 » @ 427,519
+bouton « ×8 » @ 61,591
+texte « Triool » @ 57,656
+bouton « 3 over 2 vakjes » [désactivé] @ 145,722
+bouton « ↗ Stijgend » [désactivé] @ 113,803
+bouton « Gelijk » [désactivé, sélectionné] @ 277,803
+bouton « ↘ Dalend » [désactivé] @ 433,803

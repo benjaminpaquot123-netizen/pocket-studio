@@ -1,0 +1,54 @@
+Écran 175 (588x1278)
+icône (dossier ouvert) ✓ « Il mio progetto 1 Salvato » @ 124,42
+bouton « Semplice » @ 291,42
+bouton ● @ 380,42
+bouton ▶ « questa parte » @ 461,42
+icône ⋮ @ 543,42
+bouton « 132  Tempo » @ 83,114
+icône « Intro battuta 1/128 » ▾ @ 260,114
+bouton « ? » @ 543,114
+icône « Parte: D · Drop » ▾ @ 109,180
+texte « Piatto » [coupé] @ 88,223
+bouton « 1 » [état « colpo, forza 100 % »] @ 70,299
+bouton [état « vuoto »] @ 133,299
+bouton [état « vuoto »] @ 197,300
+bouton [état « vuoto »] @ 261,300
+bouton « 2 » [état « vuoto »] @ 325,300
+bouton [état « vuoto »] @ 389,300
+bouton [état « vuoto »] @ 453,300
+bouton [état « vuoto »] @ 517,300
+bouton « 3 » [état « vuoto »] @ 70,375
+bouton [état « vuoto »] @ 133,375
+bouton [coupé, état « vuoto »] @ 197,375
+bouton [coupé, état « vuoto »] @ 261,375
+bouton « 4 » [coupé, état « vuoto »] @ 325,375
+bouton [coupé, état « vuoto »] @ 389,375
+bouton [coupé, état « vuoto »] @ 453,375
+bouton [coupé, état « vuoto »] @ 517,375
+texte « Il mix: i volumi Capitolo 14/15 · Passo 1/1 · Facile » @ 216,456
+icône (liste) « Capitoli » @ 453,456
+icône ⌄ @ 531,456
+texte « Tocca a te: nella scheda “Mix”, abbassa un po' gli slider delle tracce “Accordi” e “Melodia”. » @ 294,555
+texte « • Accordo: più note suonate insieme. » @ 189,613
+bouton « Scarica il kit Techno (4 MB) » @ 239,684
+texte « Più tardi » @ 506,684
+texte « ▸ Perché? » @ 294,750
+bouton (doigt qui touche) «   Lo faccio io » @ 294,813
+bouton ▶ «  Ascolta l'esempio » @ 154,897
+bouton (œil) «  Mostrami » @ 433,897
+icône ← «  Indietro » @ 95,978
+icône « Avanti  » → @ 500,978
+icône ↶ « Annulla » @ 72,1062
+image ↷ @ 180,1052
+bouton ▶ « il brano » @ 288,1062
+texte « 132 Tempo » @ 402,1062
+icône ⋮ « Altro » @ 516,1062
+onglet (lignes et note) « Il mio brano » @ 54,1158
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 174,1158
+onglet (touches de piano) « Tastiera » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Condividi » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

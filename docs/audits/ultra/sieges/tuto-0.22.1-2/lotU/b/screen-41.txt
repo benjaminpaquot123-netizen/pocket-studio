@@ -1,0 +1,10 @@
+Écran 41 (540x1170)
+bouton (étincelles) « Nieuw nummer Een stijl met één tik, of ‘Maak een nummer voor me’. » → @ 270,109
+bouton (dossier ouvert) « Mijn projecten Open een ander nummer, kopieer of hernoem het. » → @ 270,343
+bouton (quatre vagues) « Remix Sporen scheiden: drums, bas, zang en de rest. » → @ 270,577
+bouton (grille de pads) « Pad Live NIEUW Pads klaar om te spelen, je eigen geluiden, live-effecten. Het klinkt meteen. » → @ 270,811
+bouton ★ ★ ★ « Uitdagingen Luister naar een ritme, speel het na op de pads: win sterren. » → [coupé] @ 270,1025
+texte « ●  REC » @ 297,1140
+texte « ✎  Noteren » @ 400,1140
+texte « ⋯ » @ 492,1140
+texte « Feedbackmodus » @ 130,1140

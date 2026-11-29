@@ -1,0 +1,48 @@
+Écran 236 (900x1509)
+dessin @ 450,36
+texte « Acordes » @ 408,108
+texte « Cerrar » @ 825,108
+bouton « Mudo » @ 78,189
+bouton « Solo » @ 192,189
+texte « Volumen » @ 409,258
+texte « +0,0 dB » @ 835,258
+curseur [état « +0,0 dB », à 80 %, poignée @ 714,327] @ 450,327
+texte « Pan » @ 45,400
+bouton « ? » @ 87,399
+texte « Centro » @ 842,399
+curseur [état « Centro », à 50 %, poignée @ 450,472] @ 450,472
+bouton (barres de son) «  Lo que suena » @ 234,559
+bouton (courbe) «  Curvas » @ 666,559
+texte « Efectos » @ 62,625
+texte « Efectos en uso: 0 de 8 » @ 138,670
+texte « Ninguno por ahora: añade un efecto o toca un ambiente ya listo. » @ 314,704
+bouton + «   Añadir un efecto » @ 450,760
+texte « Ambientes ya listos » @ 125,833
+bouton « ? » @ 248,832
+bouton « Para: Acordes » [sélectionné] @ 120,902
+bouton ★ « Favoritos » @ 310,902
+bouton « Ambiente » @ 476,902
+bouton « Color » @ 611,902
+bouton « Suciedad » @ 746,902
+bouton « Movimiento » [coupé] @ 852,902
+bouton « Ácido » @ 142,986
+bouton « Techno » @ 269,986
+bouton « DnB » @ 387,986
+bouton « Dubstep » @ 509,986
+bouton « House » @ 644,986
+bouton « Lo-fi » @ 760,986
+texte « Estilo: » @ 51,986
+bouton « Pluck ping-pong » @ 134,1070
+bouton « Dub profundo » @ 349,1070
+bouton « Amplio y vivo » @ 548,1070
+bouton « Habitación pequeña » @ 151,1142
+bouton « Lo-Fi Tape » @ 367,1142
+bouton « Sin efecto » [sélectionné] @ 531,1142
+texte « El sonido tal cual: sin efectos, macros en reposo. » @ 450,1217
+texte « Mantén el dedo en un ambiente para escucharlo; suelta y vuelve tu sonido. » @ 365,1269
+bouton « ? » @ 252,1316
+texte « Pad XY, arriba-abajo: » @ 123,1316
+bouton « Espacio » [sélectionné] @ 90,1386
+bouton « Suciedad » @ 238,1386
+bouton « Movimiento » @ 405,1386
+texte « ↑ Lejano » @ 450,1446

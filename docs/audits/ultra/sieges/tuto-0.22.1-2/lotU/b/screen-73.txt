@@ -1,0 +1,45 @@
+Écran 73 (540x1170)
+icône (dossier ouvert) ✓ « Mijn project 1 » @ 107,42
+bouton « Eenvoudig » @ 260,42
+bouton ● @ 350,42
+bouton ▶ « dit deel » @ 422,42
+icône ⋮ @ 495,42
+bouton « 132 Tempo » @ 60,123
+bouton « ? » @ 495,123
+icône « Deel: A » ▾ @ 84,198
+bouton « 3 » [état « leeg »] @ 67,269
+bouton [état « leeg »] @ 124,269
+bouton [état « slag, kracht 100 % »] @ 182,269
+bouton [état « leeg »] @ 240,269
+bouton « 4 » [état « leeg »] @ 298,269
+bouton [état « slag, kracht 100 % »] @ 356,269
+bouton [état « leeg »] @ 414,269
+bouton [état « leeg »] @ 472,269
+texte « alles » [coupé] @ 165,327
+texte « 1/2 » [coupé] @ 248,327
+texte « 1/4 » [coupé] @ 323,327
+texte « Vullen » [coupé] @ 80,333
+texte « De bas Hoofdstuk 5/15 · Stap 2/4 · Makkelijk » @ 176,403
+icône (liste) « Hoofdstukken » @ 389,404
+icône ⌄ @ 483,404
+texte « Jouw beurt: tik op ‘Spoor Bas maken’. » @ 270,533
+texte « ▸ Waarom? » @ 270,608
+bouton ⊕ «   Spoor Bas maken » @ 270,677
+bouton ▶ «  Luister naar het voorbeeld » @ 142,774
+bouton (œil) «  Laat zien » @ 397,774
+icône ← «  Vorige » @ 101,868
+icône « Volgende  » → @ 418,868
+icône ↶ « Ongedaan maken » @ 57,953
+image ↷ @ 157,940
+icône ▶ « het nummer » @ 276,953
+texte « 132 Tempo » @ 396,953
+icône ⋮ « Meer » @ 489,953
+onglet (lignes et note) « Mijn nummer » @ 49,1050
+onglet (quatre carrés) « Ritme » [sélectionné] @ 160,1050
+onglet (touches de piano) « Klavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Delen » @ 491,1050
+texte « ●  REC » @ 297,1140
+texte « ✎  Noteren » @ 400,1140
+texte « ⋯ » @ 492,1140
+texte « Feedbackmodus » @ 130,1140

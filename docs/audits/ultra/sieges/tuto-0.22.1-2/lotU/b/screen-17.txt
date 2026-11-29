@@ -1,0 +1,45 @@
+Écran 17 (540x1170)
+icône (dossier ouvert) ✓ « Mijn project 1 » @ 107,42
+bouton « Eenvoudig » @ 260,42
+bouton ● @ 350,42
+bouton ▶ « dit deel » @ 422,42
+icône ⋮ @ 495,42
+bouton « 132 Tempo » @ 60,123
+bouton « ? » @ 495,123
+icône « Deel: A » ▾ @ 84,198
+bouton « Basdrum 1 FX » @ 78,294
+bouton « Basdrum 2 » @ 206,294
+bouton « Snare » @ 334,294
+bouton « Laag gedreun FX » @ 462,294
+bouton « Handklap FX » @ 78,384
+bouton « Hi-hat L 30 » @ 206,384
+bouton « Open hi-hat R 30 » @ 334,384
+bouton « Lage tom » @ 462,384
+bouton « Midtom R 45 » @ 78,474
+bouton « Hoge tom » @ 206,474
+bouton « Trommelrand FX R 50 » @ 334,474
+bouton « Bel » @ 462,474
+bouton « Bekken R 40 » @ 78,564
+bouton « Maracas L 50 » @ 206,564
+bouton « Conga » @ 334,564
+bouton « Laser » @ 462,564
+texte « Pads klinken, vakjes bewaren de slagen. Lang drukken: klank wijzigen. » [coupé] @ 380,614
+texte « De snelheid en de kleur van het nummer Hoofdstuk 1/15 · Klaar · Makkelijk » @ 176,706
+icône (liste) « Hoofdstukken » @ 389,706
+icône ⌃ @ 483,706
+icône (coupe) « Goed gedaan, hoofdstuk klaar! » @ 148,857
+icône « Volgend hoofdstuk » → @ 397,857
+icône ↶ « Ongedaan maken » @ 57,953
+image ↷ @ 157,940
+icône ▶ « het nummer » @ 276,953
+texte « 132 Tempo » @ 396,953
+icône ⋮ « Meer » @ 489,953
+onglet (lignes et note) « Mijn nummer » @ 49,1050
+onglet (quatre carrés) « Ritme » [sélectionné] @ 160,1050
+onglet (touches de piano) « Klavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Delen » @ 491,1050
+texte « ●  REC » @ 297,1140
+texte « ✎  Noteren » @ 400,1140
+texte « ⋯ » @ 492,1140
+texte « Feedbackmodus » @ 130,1140

@@ -1,0 +1,928 @@
+#0 SIEGE lang=it device=phone font=100 mode=- theme=- fresh=reel gestes.max=300 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=9.6 simule_s=2.4 jvm_s=19.8 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE 3f265cf969 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 294 606
+#1 DOIGT welcome_learn « Imparo »
+#2 ROUTE mode_step | MODE simple | EMPREINTE 5fc885fedd | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 294 837
+#2 DOIGT mode_card_simple « Semplice »
+#3 ROUTE dialogue:tuto_chooser | MODE simple | EMPREINTE 44ab6912d0 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 294 289
+#3 DOIGT tuto_style_techno « Techno »
+#4 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 8fb05488a6 | project=p-7dfa8e7c tuto=techno/Facile active=true step=ref done=0 chapters=- playing=false
+#4 SON Son : rien ne joue.
+#4 LAYOUT CUT « Il mio progetto 1 » ellipsized (« … »)
+#4 LAYOUT TARGET « ▸ Perché? » 364 x 20 dp (touch 364 x 48)
+#4 > touche 294 894
+#4 DOIGT tuto_listen «  Ascolta l'esempio »
+#5 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 4433ad5343 | project=p-7dfa8e7c tuto=techno/Facile active=true step=ref done=0 chapters=- playing=false
+#5 SON Son : l'exemple du tuto joue (encore 7 s).
+#5 > touche 500 978
+#5 DOIGT tuto_next « Avanti  »
+#6 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 3ab5d61fbc | project=p-7dfa8e7c tuto=techno/Facile active=true step=tempo done=1 chapters=- playing=false
+#6 SON Son : rien ne joue.
+#6 > touche 294 813
+#6 DOIGT tuto_do «   Lo faccio io »
+#7 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE 1e8f7fbeb0 | project=p-7dfa8e7c tuto=techno/Facile active=true step=tempo done=1 chapters=- playing=false
+#7 SON Son : rien ne joue.
+#7 LAYOUT OVERLAP « Tempo » over the touchable « Chiudi il foglio » (73 x 28 dp)
+#7 LAYOUT OVERLAP « ? » over the touchable « Chiudi il foglio » (7 x 15 dp)
+#7 LAYOUT OVERLAP « Chiudi » over the touchable « Chiudi il foglio » (45 x 20 dp)
+#7 LAYOUT OVERLAP « 120 » over the touchable « Chiudi il foglio » (86 x 53 dp)
+#7 LAYOUT OVERLAP «  BPM » over the touchable « Chiudi il foglio » (39 x 24 dp)
+#7 LAYOUT OVERLAP « Tra 40 e 300 » over the touchable « Chiudi il foglio » (87 x 20 dp)
+#7 LAYOUT OVERLAP « 70 » over the touchable « Chiudi il foglio » (21 x 19 dp)
+#7 LAYOUT OVERLAP « 90 » over the touchable « Chiudi il foglio » (21 x 19 dp)
+#7 LAYOUT OVERLAP « 120 » over the touchable « Chiudi il foglio » (32 x 19 dp)
+#7 LAYOUT OVERLAP « 140 » over the touchable « Chiudi il foglio » (32 x 19 dp)
+#7 LAYOUT OVERLAP « 174 » over the touchable « Chiudi il foglio » (32 x 19 dp)
+#7 LAYOUT OVERLAP « ½ » over the touchable « Chiudi il foglio » (14 x 24 dp)
+#7 LAYOUT OVERLAP « ×2 » over the touchable « Chiudi il foglio » (21 x 24 dp)
+#7 LAYOUT OVERLAP « 1 » over the touchable « Chiudi il foglio » (14 x 27 dp)
+#7 LAYOUT OVERLAP « 2 » over the touchable « Chiudi il foglio » (14 x 27 dp)
+#7 LAYOUT OVERLAP « 3 » over the touchable « Chiudi il foglio » (14 x 27 dp)
+#7 LAYOUT OVERLAP « 4 » over the touchable « Chiudi il foglio » (14 x 27 dp)
+#7 LAYOUT OVERLAP « 5 » over the touchable « Chiudi il foglio » (14 x 27 dp)
+#7 LAYOUT OVERLAP « 6 » over the touchable « Chiudi il foglio » (14 x 27 dp)
+#7 LAYOUT OVERLAP « 7 » over the touchable « Chiudi il foglio » (14 x 27 dp)
+#7 LAYOUT OVERLAP « 8 » over the touchable « Chiudi il foglio » (14 x 27 dp)
+#7 LAYOUT OVERLAP « 9 » over the touchable « Chiudi il foglio » (14 x 27 dp)
+#7 LAYOUT OVERLAP « 0 » over the touchable « Chiudi il foglio » (14 x 27 dp)
+#7 LAYOUT OVERLAP « OK » over the touchable « Chiudi il foglio » (33 x 27 dp)
+#7 LAYOUT OVERLAP « Batti a tempo » over the touchable « Chiudi il foglio » (101 x 24 dp)
+#7 LAYOUT OVERLAP « Tocca qui a ogni battito: il tempo segue. » over the touchable « Chiudi il foglio » (242 x 18 dp)
+#7 > touche 111 852
+#7 DOIGT tempo_key_1 « 1 »
+#8 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE 3b04144c93 | project=p-7dfa8e7c tuto=techno/Facile active=true step=tempo done=1 chapters=- playing=false
+#8 SON Son : rien ne joue.
+#8 LAYOUT OVERLAP « 1 » over the touchable « Chiudi il foglio » (29 x 53 dp)
+#8 > touche 477 852
+#8 DOIGT tempo_key_3 « 3 »
+#9 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE 15424f782a | project=p-7dfa8e7c tuto=techno/Facile active=true step=tempo done=1 chapters=- playing=false
+#9 SON Son : rien ne joue.
+#9 LAYOUT OVERLAP « 13 » over the touchable « Chiudi il foglio » (57 x 53 dp)
+#9 > touche 294 852
+#9 DOIGT tempo_key_2 « 2 »
+#10 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE 1a09db9a65 | project=p-7dfa8e7c tuto=techno/Facile active=true step=tempo done=1 chapters=- playing=false
+#10 SON Son : rien ne joue.
+#10 LAYOUT OVERLAP « 132 » over the touchable « Chiudi il foglio » (86 x 53 dp)
+#10 > touche 477 1113
+#10 DOIGT tempo_key_ok « OK »
+#11 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE c7a1ce42fe | project=p-7dfa8e7c tuto=techno/Facile active=true step=tempo done=2 chapters=- playing=false
+#11 SON Son : rien ne joue.
+#11 > touche 294 978
+#11 DOIGT tuto_next_folded « Riuscito »
+#12 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE fb90373fbc | project=p-7dfa8e7c tuto=techno/Facile active=true step=key done=2 chapters=- playing=false
+#12 SON Son : rien ne joue.
+#12 > touche 294 813
+#12 DOIGT tuto_do «   Lo faccio io »
+#13 ROUTE dialogue:tuto_key_sheet | MODE simple | EMPREINTE 8f80d46134 | project=p-7dfa8e7c tuto=techno/Facile active=true step=key done=2 chapters=- playing=false
+#13 SON Son : rien ne joue.
+#13 LAYOUT OVERLAP « Tonalità del brano » over the touchable « Chiudi il foglio » (189 x 28 dp)
+#13 LAYOUT OVERLAP « Tonalità del brano: nessuna » over the touchable « Chiudi il foglio » (182 x 20 dp)
+#13 LAYOUT OVERLAP « Scala » over the touchable « Chiudi il foglio » (37 x 20 dp)
+#13 LAYOUT OVERLAP « Maggiore » over the touchable « Chiudi il foglio » (72 x 24 dp)
+#13 LAYOUT OVERLAP « Minore » over the touchable « Chiudi il foglio » (52 x 24 dp)
+#13 LAYOUT OVERLAP « Dorica » over the touchable « Chiudi il foglio » (49 x 24 dp)
+#13 LAYOUT OVERLAP « Penta minore » over the touchable « Chiudi il foglio » (99 x 24 dp)
+#13 LAYOUT OVERLAP « Penta maggiore » over the touchable « Chiudi il foglio » (118 x 24 dp)
+#13 LAYOUT OVERLAP « Blues » over the touchable « Chiudi il foglio » (42 x 24 dp)
+#13 LAYOUT OVERLAP « Frigia » over the touchable « Chiudi il foglio » (42 x 24 dp)
+#13 LAYOUT OVERLAP « Minore armonica » over the touchable « Chiudi il foglio » (127 x 24 dp)
+#13 LAYOUT OVERLAP « Tonica » over the touchable « Chiudi il foglio » (46 x 20 dp)
+#13 LAYOUT OVERLAP « Do » over the touchable « Chiudi il foglio » (21 x 24 dp)
+#13 LAYOUT OVERLAP « Do♯ » over the touchable « Chiudi il foglio » (29 x 24 dp)
+#13 LAYOUT OVERLAP « Re » over the touchable « Chiudi il foglio » (19 x 24 dp)
+#13 LAYOUT OVERLAP « Mi♭ » over the touchable « Chiudi il foglio » (24 x 24 dp)
+#13 LAYOUT OVERLAP « Mi » over the touchable « Chiudi il foglio » (19 x 24 dp)
+#13 LAYOUT OVERLAP « Fa » over the touchable « Chiudi il foglio » (18 x 24 dp)
+#13 LAYOUT OVERLAP « Fa♯ » over the touchable « Chiudi il foglio » (26 x 24 dp)
+#13 LAYOUT OVERLAP « Sol » over the touchable « Chiudi il foglio » (23 x 24 dp)
+#13 LAYOUT OVERLAP « La♭ » over the touchable « Chiudi il foglio » (23 x 24 dp)
+#13 LAYOUT OVERLAP « La » over the touchable « Chiudi il foglio » (18 x 24 dp)
+#13 LAYOUT OVERLAP « Si♭ » over the touchable « Chiudi il foglio » (19 x 24 dp)
+#13 LAYOUT OVERLAP « Si » over the touchable « Chiudi il foglio » (14 x 24 dp)
+#13 LAYOUT OVERLAP « Fatto! Il colore del brano è scelto. » over the touchable « Chiudi il foglio » (261 x 24 dp)
+#13 LAYOUT OVERLAP « Torna al tutorial » over the touchable « Chiudi il foglio » (110 x 20 dp)
+#13 > touche 73 825
+#13 DOIGT tuto_scale_Phrygian « Frigia »
+#14 ROUTE dialogue:tuto_key_sheet | MODE simple | EMPREINTE 610e1ac736 | project=p-7dfa8e7c tuto=techno/Facile active=true step=key done=2 chapters=- playing=false
+#14 SON Son : rien ne joue.
+#14 LAYOUT OVERLAP « Frigia » over the touchable « Chiudi il foglio » (44 x 24 dp)
+#14 > touche 500 957
+#14 DOIGT tuto_root_5 « Fa »
+#15 ROUTE dialogue:tuto_key_sheet | MODE simple | EMPREINTE 44a142eb39 | project=p-7dfa8e7c tuto=techno/Facile active=true step=key done=3 chapters=1 playing=false
+#15 SON Son : rien ne joue.
+#15 LAYOUT OVERLAP « Tonalità del brano: Fa · Frigia » over the touchable « Chiudi il foglio » (191 x 20 dp)
+#15 > touche 294 1203
+#15 DOIGT tuto_key_continue « Torna al tutorial »
+#16 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 53dd40d035 | project=p-7dfa8e7c tuto=techno/Facile active=true step=key done=3 chapters=1 playing=false
+#16 SON Son : rien ne joue.
+#16 > touche 445 978
+#16 DOIGT tuto_chapter_next_folded « Capitolo successivo »
+#17 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 9b5b33d19c | project=p-7dfa8e7c tuto=techno/Facile active=true step=ready done=3 chapters=1 playing=false
+#17 SON Son : rien ne joue.
+#17 > touche 294 894
+#17 DOIGT tuto_mark «   Ho capito »
+#18 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE ac83fa915b | project=p-7dfa8e7c tuto=techno/Facile active=true step=kick_hear done=4 chapters=1 playing=false
+#18 SON Son : rien ne joue.
+#18 > touche 294 894
+#18 DOIGT tuto_listen «  Ascolta l'esempio »
+#19 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 1ccf6f62c6 | project=p-7dfa8e7c tuto=techno/Facile active=true step=kick_hear done=4 chapters=1 playing=false
+#19 SON Son : l'exemple du tuto joue (encore 3 s).
+#19 > attends 10
+#20 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 374ffe009a | project=p-7dfa8e7c tuto=techno/Facile active=true step=kick_hear done=5 chapters=1 playing=false
+#20 SON Son : rien ne joue.
+#20 > touche 500 978
+#20 DOIGT tuto_next_big « Passo successivo  »
+#21 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 4efc3737c8 | project=p-7dfa8e7c tuto=techno/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#21 SON Son : rien ne joue.
+#21 LAYOUT CONTRAST « 1 » 3.95:1 (needs 4.5:1, 12 sp)
+#21 > touche 70 306
+#21 DOIGT step_0 « Passo 1 »
+#22 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 95893ea5d5 | project=p-7dfa8e7c tuto=techno/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#22 SON Son : rien ne joue.
+#22 LAYOUT CONTRAST « 2 » 3.58:1 (needs 4.5:1, 12 sp)
+#22 > touche 325 307
+#22 DOIGT step_4 « Passo 5 »
+#23 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 6a1783bd6d | project=p-7dfa8e7c tuto=techno/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#23 SON Son : rien ne joue.
+#23 LAYOUT CONTRAST « 3 » 4.00:1 (needs 4.5:1, 12 sp)
+#23 > touche 70 385
+#23 DOIGT step_8 « Passo 9 »
+#24 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE c076a108cc | project=p-7dfa8e7c tuto=techno/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#24 SON Son : rien ne joue.
+#24 LAYOUT CONTRAST « 4 » 3.63:1 (needs 4.5:1, 12 sp)
+#24 > touche 325 386
+#24 DOIGT step_12 « Passo 13 »
+#25 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 99122c1bf7 | project=p-7dfa8e7c tuto=techno/Facile active=true step=kick_do done=6 chapters=1 playing=false
+#25 SON Son : rien ne joue.
+#25 LAYOUT CONTRAST « Grancassa da studio » 2.08:1 (needs 3.0:1, 14 sp)
+#25 LAYOUT CONTRAST « ⇠ » 4.36:1 (needs 4.5:1, 14 sp)
+#25 > touche 441 978
+#25 DOIGT tuto_next_big « Passo successivo  »
+#26 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE c88b9faf95 | project=p-7dfa8e7c tuto=techno/Facile active=true step=rumble_do done=6 chapters=1 playing=false
+#26 SON Son : rien ne joue.
+#26 LAYOUT CONTRAST « Rombo grave · Ancora 4 caselle tratteggiate qui » 1.33:1 (needs 3.0:1, 14 sp)
+#26 LAYOUT CONTRAST « 1 » 3.40:1 (needs 4.5:1, 12 sp)
+#26 LAYOUT TARGET « La cassa e il rumble » 261 x 20 dp (touch 261 x 48)
+#26 > touche 70 299
+#26 DOIGT step_0 « Passo 1 »
+#27 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 8bd4e62a44 | project=p-7dfa8e7c tuto=techno/Facile active=true step=rumble_do done=6 chapters=1 playing=false
+#27 SON Son : rien ne joue.
+#27 LAYOUT CONTRAST « Rombo grave · Ancora 3 caselle tratteggiate qui » 1.33:1 (needs 3.0:1, 14 sp)
+#27 LAYOUT CONTRAST « 2 » 3.04:1 (needs 4.5:1, 12 sp)
+#27 > touche 325 300
+#27 DOIGT step_4 « Passo 5 »
+#28 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 59b5ffd736 | project=p-7dfa8e7c tuto=techno/Facile active=true step=rumble_do done=6 chapters=1 playing=false
+#28 SON Son : rien ne joue.
+#28 LAYOUT CONTRAST « Rombo grave · Ancora 2 caselle tratteggiate qui » 1.33:1 (needs 3.0:1, 14 sp)
+#28 LAYOUT CONTRAST « 3 » 3.39:1 (needs 4.5:1, 12 sp)
+#28 > touche 70 378
+#28 DOIGT step_8 « Passo 9 »
+#29 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 76eb8eeee3 | project=p-7dfa8e7c tuto=techno/Facile active=true step=rumble_do done=6 chapters=1 playing=false
+#29 SON Son : rien ne joue.
+#29 LAYOUT CONTRAST « Rombo grave · Ancora 1 casella tratteggiata qui » 1.33:1 (needs 3.0:1, 14 sp)
+#29 LAYOUT CONTRAST « 4 » 3.06:1 (needs 4.5:1, 12 sp)
+#29 > touche 325 379
+#29 DOIGT step_12 « Passo 13 »
+#30 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 7630cd0453 | project=p-7dfa8e7c tuto=techno/Facile active=true step=rumble_do done=7 chapters=1,2 playing=false
+#30 SON Son : rien ne joue.
+#30 LAYOUT CONTRAST « Rombo grave » 1.29:1 (needs 3.0:1, 14 sp)
+#30 LAYOUT CONTRAST « ⇠ » 4.34:1 (needs 4.5:1, 14 sp)
+#30 LAYOUT CONTRAST « Tocca una casella per aggiungere un colpo, fai scorrere il dito per dipingerne diversi. Pressione lunga su un colpo: forza e rullate (×2 a ×8). » 4.04:1 (needs 4.5:1, 13 sp)
+#30 > touche 428 978
+#30 DOIGT tuto_next_big « Capitolo successivo  »
+#31 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 2e5a17b3c2 | project=p-7dfa8e7c tuto=techno/Facile active=true step=clap_do done=7 chapters=1,2 playing=false
+#31 SON Son : rien ne joue.
+#31 LAYOUT CONTRAST « Battimani · Ancora 3 caselle tratteggiate qui » 1.31:1 (needs 3.0:1, 14 sp)
+#31 LAYOUT TARGET « Il clap » 261 x 20 dp (touch 261 x 48)
+#31 > touche 325 300
+#31 DOIGT step_4 « Passo 5 »
+#32 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 857c3cc77d | project=p-7dfa8e7c tuto=techno/Facile active=true step=clap_do done=7 chapters=1,2 playing=false
+#32 SON Son : rien ne joue.
+#32 LAYOUT CONTRAST « Battimani · Ancora 2 caselle tratteggiate qui » 1.31:1 (needs 3.0:1, 14 sp)
+#32 > touche 325 379
+#32 DOIGT step_12 « Passo 13 »
+#33 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 4e6aff645f | project=p-7dfa8e7c tuto=techno/Facile active=true step=clap_do done=7 chapters=1,2 playing=false
+#33 SON Son : rien ne joue.
+#33 LAYOUT CONTRAST « Battimani · Ancora 1 casella tratteggiata qui » 1.31:1 (needs 3.0:1, 14 sp)
+#33 > touche 517 379
+#33 DOIGT step_15 « Passo 16 »
+#34 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE ffe95a654d | project=p-7dfa8e7c tuto=techno/Facile active=true step=clap_do done=8 chapters=1,2 playing=false
+#34 SON Son : rien ne joue.
+#34 LAYOUT CONTRAST « Battimani » 1.27:1 (needs 3.0:1, 14 sp)
+#34 > touche 441 978
+#34 DOIGT tuto_next_big « Passo successivo  »
+#35 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE ae6212194f | project=p-7dfa8e7c tuto=techno/Facile active=true step=clap_2 done=8 chapters=1,2 playing=false
+#35 SON Son : rien ne joue.
+#35 LAYOUT CONTRAST « Battimani » 1.31:1 (needs 3.0:1, 14 sp)
+#35 > touche 294 813
+#35 DOIGT tuto_do «   Lo faccio io »
+#36 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE f4662142e0 | project=p-7dfa8e7c tuto=techno/Facile active=true step=clap_2 done=8 chapters=1,2 playing=false
+#36 SON Son : rien ne joue.
+#36 LAYOUT CONTRAST « Battimani » 1.25:1 (needs 3.0:1, 14 sp)
+#36 > touche 517 379
+#36 DOIGT step_15 « Passo 16 »
+#37 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 5d7184883c | project=p-7dfa8e7c tuto=techno/Facile active=true step=clap_2 done=8 chapters=1,2 playing=false
+#37 SON Son : rien ne joue.
+#37 LAYOUT CONTRAST « Battimani · Ancora 1 casella tratteggiata qui » 1.27:1 (needs 3.0:1, 14 sp)
+#37 > appui-long 517 379
+#37 DOIGT step_15 « Passo 16 »
+#38 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE 274fd95b02 | project=p-7dfa8e7c tuto=techno/Facile active=true step=clap_2 done=8 chapters=1,2 playing=false
+#38 SON Son : rien ne joue.
+#38 > touche 334 590
+#38 DOIGT roll_force_2 « Morbido »
+#39 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 99d521b165 | project=p-7dfa8e7c tuto=techno/Facile active=true step=clap_2 done=9 chapters=1,2,3 playing=false
+#39 SON Son : rien ne joue.
+#39 > touche 445 978
+#39 DOIGT tuto_chapter_next_folded « Capitolo successivo »
+#40 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE a94cd7fb65 | project=p-7dfa8e7c tuto=techno/Facile active=true step=open_hat_do done=9 chapters=1,2,3 playing=false
+#40 SON Son : rien ne joue.
+#40 LAYOUT CONTRAST « Hi-hat aperto · Ancora 4 caselle tratteggiate qui » 1.33:1 (needs 3.0:1, 14 sp)
+#40 LAYOUT TARGET « Gli hi-hat » 261 x 20 dp (touch 261 x 48)
+#40 > touche 197 300
+#40 DOIGT step_2 « Passo 3 »
+#41 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 0f23fce898 | project=p-7dfa8e7c tuto=techno/Facile active=true step=open_hat_do done=9 chapters=1,2,3 playing=false
+#41 SON Son : rien ne joue.
+#41 LAYOUT CONTRAST « Hi-hat aperto · Ancora 3 caselle tratteggiate qui » 1.33:1 (needs 3.0:1, 14 sp)
+#41 > touche 453 300
+#41 DOIGT step_6 « Passo 7 »
+#42 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE ff0231a7bb | project=p-7dfa8e7c tuto=techno/Facile active=true step=open_hat_do done=9 chapters=1,2,3 playing=false
+#42 SON Son : rien ne joue.
+#42 LAYOUT CONTRAST « Hi-hat aperto · Ancora 2 caselle tratteggiate qui » 1.33:1 (needs 3.0:1, 14 sp)
+#42 > touche 197 379
+#42 DOIGT step_10 « Passo 11 »
+#43 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 6d60e3d116 | project=p-7dfa8e7c tuto=techno/Facile active=true step=open_hat_do done=9 chapters=1,2,3 playing=false
+#43 SON Son : rien ne joue.
+#43 LAYOUT CONTRAST « Hi-hat aperto · Ancora 1 casella tratteggiata qui » 1.33:1 (needs 3.0:1, 14 sp)
+#43 > touche 453 379
+#43 DOIGT step_14 « Passo 15 »
+#44 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 8192f7d1a6 | project=p-7dfa8e7c tuto=techno/Facile active=true step=open_hat_do done=10 chapters=1,2,3 playing=false
+#44 SON Son : rien ne joue.
+#44 LAYOUT CONTRAST « Hi-hat aperto » 1.27:1 (needs 3.0:1, 14 sp)
+#44 > touche 441 978
+#44 DOIGT tuto_next_big « Passo successivo  »
+#45 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 27817344db | project=p-7dfa8e7c tuto=techno/Facile active=true step=perc_do done=10 chapters=1,2,3 playing=false
+#45 SON Son : rien ne joue.
+#45 > touche 261 307
+#45 DOIGT step_3 « Passo 4 »
+#46 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE bb29757faf | project=p-7dfa8e7c tuto=techno/Facile active=true step=perc_do done=10 chapters=1,2,3 playing=false
+#46 SON Son : rien ne joue.
+#46 > touche 453 307
+#46 DOIGT step_6 « Passo 7 »
+#47 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 5e454053ca | project=p-7dfa8e7c tuto=techno/Facile active=true step=perc_do done=10 chapters=1,2,3 playing=false
+#47 SON Son : rien ne joue.
+#47 > touche 197 386
+#47 DOIGT step_10 « Passo 11 »
+#48 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 20cef7ee42 | project=p-7dfa8e7c tuto=techno/Facile active=true step=perc_do done=10 chapters=1,2,3 playing=false
+#48 SON Son : rien ne joue.
+#48 > touche 389 386
+#48 DOIGT step_13 « Passo 14 »
+#49 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE babfb8dbb3 | project=p-7dfa8e7c tuto=techno/Facile active=true step=perc_do done=11 chapters=1,2,3 playing=false
+#49 SON Son : rien ne joue.
+#49 LAYOUT CONTRAST « Bordo del tamburo » 2.09:1 (needs 3.0:1, 14 sp)
+#49 > touche 441 978
+#49 DOIGT tuto_next_big « Passo successivo  »
+#50 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 64399976ab | project=p-7dfa8e7c tuto=techno/Facile active=true step=drums_hear done=11 chapters=1,2,3 playing=false
+#50 SON Son : rien ne joue.
+#50 LAYOUT CONTRAST « Bordo del tamburo » 1.76:1 (needs 3.0:1, 14 sp)
+#50 > touche 294 813
+#50 DOIGT tuto_play_mine «   Ascolta il tuo risultato »
+#51 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 6994390737 | project=p-7dfa8e7c tuto=techno/Facile active=true step=drums_hear done=11 chapters=1,2,3 playing=true
+#51 SON Son : la musique du projet joue en boucle.
+#51 > attends 6
+#52 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 08908a95c1 | project=p-7dfa8e7c tuto=techno/Facile active=true step=drums_hear done=11 chapters=1,2,3 playing=true
+#52 SON Son : la musique du projet joue en boucle.
+#52 > touche 294 897
+#52 DOIGT tuto_listen «  Ascolta l'esempio »
+#53 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 229ca0cb11 | project=p-7dfa8e7c tuto=techno/Facile active=true step=drums_hear done=11 chapters=1,2,3 playing=false
+#53 SON Son : l'exemple du tuto joue (encore 3 s).
+#53 > attends 10
+#54 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE c225703155 | project=p-7dfa8e7c tuto=techno/Facile active=true step=drums_hear done=12 chapters=1,2,3,4 playing=false
+#54 SON Son : rien ne joue.
+#54 > touche 428 978
+#54 DOIGT tuto_next_big « Capitolo successivo  »
+#55 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE bdabdec8de | project=p-7dfa8e7c tuto=techno/Facile active=true step=bass_hear done=12 chapters=1,2,3,4 playing=false
+#55 SON Son : rien ne joue.
+#55 LAYOUT CONTRAST « Bordo del tamburo » 1.73:1 (needs 3.0:1, 14 sp)
+#55 > touche 294 894
+#55 DOIGT tuto_listen «  Ascolta l'esempio »
+#56 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE d37f30efa5 | project=p-7dfa8e7c tuto=techno/Facile active=true step=bass_hear done=12 chapters=1,2,3,4 playing=false
+#56 SON Son : l'exemple du tuto joue (encore 3 s).
+#56 > attends 10
+#57 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 007ffbca63 | project=p-7dfa8e7c tuto=techno/Facile active=true step=bass_hear done=13 chapters=1,2,3,4 playing=false
+#57 SON Son : rien ne joue.
+#57 > touche 500 978
+#57 DOIGT tuto_next_big « Passo successivo  »
+#58 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE d82b25ed61 | project=p-7dfa8e7c tuto=techno/Facile active=true step=bass_do done=13 chapters=1,2,3,4 playing=false
+#58 SON Son : rien ne joue.
+#58 > touche 294 813
+#58 DOIGT tuto_need «   Crea la traccia Basso »
+#59 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 643beb1560 | project=p-7dfa8e7c tuto=techno/Facile active=true step=bass_do done=13 chapters=1,2,3,4 playing=false
+#59 SON Son : rien ne joue.
+#59 LAYOUT TARGET « La1 Suona » 36 x 20 dp (touch 48 x 48)
+#59 LAYOUT TARGET « La♭1 Suona » 36 x 20 dp (touch 48 x 48)
+#59 LAYOUT TARGET « Sol1 Suona » 36 x 20 dp (touch 48 x 48)
+#59 LAYOUT TARGET « Sol♭1 Suona » 36 x 20 dp (touch 48 x 48)
+#59 LAYOUT TARGET « Fa1 Suona » 36 x 20 dp (touch 48 x 48)
+#59 LAYOUT TARGET « Mi1 Suona » 36 x 20 dp (touch 48 x 48)
+#59 LAYOUT TARGET « Mi♭1 Suona » 36 x 20 dp (touch 48 x 48)
+#59 LAYOUT TARGET « Re1 Suona » 36 x 20 dp (touch 48 x 48)
+#59 LAYOUT TARGET « Re♭1 Suona » 36 x 20 dp (touch 48 x 48)
+#59 > touche 139 682
+#59 DOIGT rien
+#60 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE b23ef35c57 | project=p-7dfa8e7c tuto=techno/Facile active=true step=bass_do done=13 chapters=1,2,3,4 playing=false
+#60 SON Son : 1 note du synthé.
+#60 > touche 181 682
+#60 DOIGT rien
+#61 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE b3ee54a265 | project=p-7dfa8e7c tuto=techno/Facile active=true step=bass_do done=13 chapters=1,2,3,4 playing=false
+#61 SON Son : 1 note du synthé.
+#61 > touche 251 682
+#61 DOIGT rien
+#62 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 44ae08ffa0 | project=p-7dfa8e7c tuto=techno/Facile active=true step=bass_do done=13 chapters=1,2,3,4 playing=false
+#62 SON Son : 1 note du synthé.
+#62 > touche 293 682
+#62 DOIGT rien
+#63 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 56f99cd72c | project=p-7dfa8e7c tuto=techno/Facile active=true step=bass_do done=13 chapters=1,2,3,4 playing=false
+#63 SON Son : 1 note du synthé.
+#63 > touche 363 682
+#63 DOIGT rien
+#64 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 39bfc4ab97 | project=p-7dfa8e7c tuto=techno/Facile active=true step=bass_do done=13 chapters=1,2,3,4 playing=false
+#64 SON Son : 1 note du synthé.
+#64 > touche 405 682
+#64 DOIGT rien
+#65 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 4c37afc840 | project=p-7dfa8e7c tuto=techno/Facile active=true step=bass_do done=13 chapters=1,2,3,4 playing=false
+#65 SON Son : 1 note du synthé.
+#65 > touche 476 682
+#65 DOIGT rien
+#66 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE fb5f9944c8 | project=p-7dfa8e7c tuto=techno/Facile active=true step=bass_do done=13 chapters=1,2,3,4 playing=false
+#66 SON Son : 1 note du synthé.
+#66 > touche 518 682
+#66 DOIGT rien
+#67 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 41d0670ee0 | project=p-7dfa8e7c tuto=techno/Facile active=true step=bass_do done=14 chapters=1,2,3,4 playing=false
+#67 SON Son : 1 note du synthé.
+#67 > touche 294 978
+#67 DOIGT tuto_next_folded « Riuscito »
+#68 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 9c0038b2e4 | project=p-7dfa8e7c tuto=techno/Facile active=true step=bass_end done=14 chapters=1,2,3,4 playing=false
+#68 SON Son : rien ne joue.
+#68 > touche 294 813
+#68 DOIGT tuto_need «   Copia sulle battute successive »
+#69 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE f1d9291efa | project=p-7dfa8e7c tuto=techno/Facile active=true step=bass_end done=15 chapters=1,2,3,4 playing=false
+#69 SON Son : rien ne joue.
+#69 > touche 441 978
+#69 DOIGT tuto_next_big « Passo successivo  »
+#70 ROUTE tuto_panel/tab_simple_Clavier | MODE simple | EMPREINTE bff3ef05c9 | project=p-7dfa8e7c tuto=techno/Facile active=true step=bass_end_2 done=15 chapters=1,2,3,4 playing=false
+#70 SON Son : rien ne joue.
+#70 > touche 294 813
+#70 DOIGT tuto_do «   Lo faccio io »
+#71 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE c0a367e9c3 | project=p-7dfa8e7c tuto=techno/Facile active=true step=bass_end_2 done=15 chapters=1,2,3,4 playing=false
+#71 SON Son : rien ne joue.
+#71 LAYOUT CUT « ↑ Ancora 7 note tratteggiate da toccare » ellipsized (« … »)
+#71 LAYOUT CUT « Tocca a te: tocca le note della battuta 4 (la fine sale di un gradino, poi salta in alto), poi di nuovo “Copia”. » ellipsized (« … »)
+#71 LAYOUT TARGET « Si1 Suona » 36 x 20 dp (touch 48 x 48)
+#71 LAYOUT TARGET « Si♭1 Suona » 36 x 20 dp (touch 48 x 48)
+#71 LAYOUT TARGET « Do1 Do1 Suona » 36 x 20 dp (touch 48 x 48)
+#71 LAYOUT TARGET « Si0 Suona » 36 x 20 dp (touch 48 x 48)
+#71 > touche 139 634
+#71 DOIGT rien
+#72 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 325a19986a | project=p-7dfa8e7c tuto=techno/Facile active=true step=bass_end_2 done=15 chapters=1,2,3,4 playing=false
+#72 SON Son : 1 note du synthé.
+#72 LAYOUT CUT « ↑ Ancora 6 note tratteggiate da toccare » ellipsized (« … »)
+#72 > touche 181 634
+#72 DOIGT rien
+#73 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE ce796fe164 | project=p-7dfa8e7c tuto=techno/Facile active=true step=bass_end_2 done=15 chapters=1,2,3,4 playing=false
+#73 SON Son : 1 note du synthé.
+#73 LAYOUT CUT « ↑ Ancora 5 note tratteggiate da toccare » ellipsized (« … »)
+#73 > touche 251 634
+#73 DOIGT rien
+#74 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 027ad9006e | project=p-7dfa8e7c tuto=techno/Facile active=true step=bass_end_2 done=15 chapters=1,2,3,4 playing=false
+#74 SON Son : 1 note du synthé.
+#74 LAYOUT CUT « ↑ Ancora 4 note tratteggiate da toccare » ellipsized (« … »)
+#74 > touche 293 634
+#74 DOIGT rien
+#75 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 32f0ee8990 | project=p-7dfa8e7c tuto=techno/Facile active=true step=bass_end_2 done=15 chapters=1,2,3,4 playing=false
+#75 SON Son : 1 note du synthé.
+#75 LAYOUT CUT « ↑ Ancora 3 note tratteggiate da toccare » ellipsized (« … »)
+#75 > touche 363 634
+#75 DOIGT rien
+#76 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 7f88ed5f3e | project=p-7dfa8e7c tuto=techno/Facile active=true step=bass_end_2 done=15 chapters=1,2,3,4 playing=false
+#76 SON Son : 1 note du synthé.
+#76 LAYOUT CUT « ↑ Ancora 2 note tratteggiate da toccare » ellipsized (« … »)
+#76 > touche 405 634
+#76 DOIGT rien
+#77 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 77fe2d1c43 | project=p-7dfa8e7c tuto=techno/Facile active=true step=bass_end_2 done=15 chapters=1,2,3,4 playing=false
+#77 SON Son : 1 note du synthé.
+#77 LAYOUT CUT « ↑ Ancora 1 nota tratteggiata da toccare » ellipsized (« … »)
+#77 > touche 475 604
+#77 DOIGT rien
+#78 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE da0b914366 | project=p-7dfa8e7c tuto=techno/Facile active=true step=bass_end_2 done=15 chapters=1,2,3,4 playing=false
+#78 SON Son : 1 note du synthé.
+#78 LAYOUT CUT « Ancora 1 nota tratteggiata, più in alto ↑ » ellipsized (« … »)
+#78 > touche 470 336
+#78 DOIGT tuto_notes_left « Basso · battuta 4/8 »
+#79 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE d9844465ad | project=p-7dfa8e7c tuto=techno/Facile active=true step=bass_end_2 done=15 chapters=1,2,3,4 playing=false
+#79 SON Son : rien ne joue.
+#79 LAYOUT TARGET « Si2 Suona » 36 x 20 dp (touch 48 x 48)
+#79 LAYOUT TARGET « Si♭2 Suona » 36 x 20 dp (touch 48 x 48)
+#79 LAYOUT TARGET « La2 Suona » 36 x 20 dp (touch 48 x 48)
+#79 LAYOUT TARGET « La♭2 Suona » 36 x 20 dp (touch 48 x 48)
+#79 LAYOUT TARGET « Sol2 Suona » 36 x 20 dp (touch 48 x 48)
+#79 LAYOUT TARGET « Sol♭2 Suona » 36 x 20 dp (touch 48 x 48)
+#79 LAYOUT TARGET « Fa2 Suona » 36 x 20 dp (touch 48 x 48)
+#79 LAYOUT TARGET « Mi2 Suona » 36 x 20 dp (touch 48 x 48)
+#79 LAYOUT TARGET « Mi♭2 Suona » 36 x 20 dp (touch 48 x 48)
+#79 LAYOUT TARGET « Re2 Suona » 36 x 20 dp (touch 48 x 48)
+#79 LAYOUT TARGET « Re♭2 Suona » 36 x 20 dp (touch 48 x 48)
+#79 LAYOUT TARGET « Do2 Do2 Suona » 36 x 20 dp (touch 48 x 48)
+#79 > touche 515 634
+#79 DOIGT rien
+#80 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE f7c6a45423 | project=p-7dfa8e7c tuto=techno/Facile active=true step=bass_end_2 done=15 chapters=1,2,3,4 playing=false
+#80 SON Son : 1 note du synthé.
+#80 > touche 294 978
+#80 DOIGT tuto_need_folded « Copia sulle battute successive »
+#81 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 39a25c0721 | project=p-7dfa8e7c tuto=techno/Facile active=true step=bass_end_2 done=16 chapters=1,2,3,4,5 playing=false
+#81 SON Son : rien ne joue.
+#81 > touche 445 978
+#81 DOIGT tuto_chapter_next_folded « Capitolo successivo »
+#82 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 5168c48913 | project=p-7dfa8e7c tuto=techno/Facile active=true step=pad_do done=16 chapters=1,2,3,4,5 playing=false
+#82 SON Son : rien ne joue.
+#82 > touche 294 813
+#82 DOIGT tuto_need «   Crea la traccia Accordi »
+#83 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 638e9de363 | project=p-7dfa8e7c tuto=techno/Facile active=true step=pad_do done=16 chapters=1,2,3,4,5 playing=false
+#83 SON Son : rien ne joue.
+#83 LAYOUT CUT « Tocca a te: per i 2 accordi della battuta 1, tocca la nota bassa tratteggiata: si mette tutto l'accordo. Sono due stab (accordi corti e secchi). » ellipsized (« … »)
+#83 LAYOUT TARGET « Re3 Suona » 36 x 20 dp (touch 48 x 48)
+#83 LAYOUT TARGET « Re♭3 Suona » 36 x 20 dp (touch 48 x 48)
+#83 LAYOUT TARGET « Do3 Do3 Suona » 36 x 20 dp (touch 48 x 48)
+#83 > touche 195 514
+#83 DOIGT rien
+#84 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 75c1264c13 | project=p-7dfa8e7c tuto=techno/Facile active=true step=pad_do done=16 chapters=1,2,3,4,5 playing=false
+#84 SON Son : rien ne joue.
+#84 > touche 391 514
+#84 DOIGT rien
+#85 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE a62d6c871c | project=p-7dfa8e7c tuto=techno/Facile active=true step=pad_do done=17 chapters=1,2,3,4,5 playing=false
+#85 SON Son : rien ne joue.
+#85 > touche 294 978
+#85 DOIGT tuto_next_folded « Riuscito »
+#86 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE bce3227816 | project=p-7dfa8e7c tuto=techno/Facile active=true step=pad_end done=17 chapters=1,2,3,4,5 playing=false
+#86 SON Son : rien ne joue.
+#86 > touche 294 813
+#86 DOIGT tuto_need «   Copia sulle battute successive »
+#87 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE b913783c54 | project=p-7dfa8e7c tuto=techno/Facile active=true step=pad_end done=18 chapters=1,2,3,4,5 playing=false
+#87 SON Son : rien ne joue.
+#87 > touche 441 978
+#87 DOIGT tuto_next_big « Passo successivo  »
+#88 ROUTE tuto_panel/tab_simple_Clavier | MODE simple | EMPREINTE b11dffe9b3 | project=p-7dfa8e7c tuto=techno/Facile active=true step=pad_end_2 done=18 chapters=1,2,3,4,5 playing=false
+#88 SON Son : rien ne joue.
+#88 LAYOUT CONTRAST « Accordi · battuta 4/8 » 3.08:1 (needs 4.5:1, 12 sp)
+#88 > touche 294 813
+#88 DOIGT tuto_do «   Lo faccio io »
+#89 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 6a51844d5e | project=p-7dfa8e7c tuto=techno/Facile active=true step=pad_end_2 done=18 chapters=1,2,3,4,5 playing=false
+#89 SON Son : rien ne joue.
+#89 LAYOUT CUT « Tocca a te: tocca la nota bassa tratteggiata di ogni accordo della battuta 4 (un gradino più su), poi di nuovo “Copia”. » ellipsized (« … »)
+#89 > touche 195 692
+#89 DOIGT rien
+#90 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE f0a413121b | project=p-7dfa8e7c tuto=techno/Facile active=true step=pad_end_2 done=18 chapters=1,2,3,4,5 playing=false
+#90 SON Son : rien ne joue.
+#90 > touche 391 692
+#90 DOIGT rien
+#91 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 7127aa1e9b | project=p-7dfa8e7c tuto=techno/Facile active=true step=pad_end_2 done=18 chapters=1,2,3,4,5 playing=false
+#91 SON Son : rien ne joue.
+#91 > touche 294 978
+#91 DOIGT tuto_need_folded « Copia sulle battute successive »
+#92 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 649ba8a4a4 | project=p-7dfa8e7c tuto=techno/Facile active=true step=pad_end_2 done=19 chapters=1,2,3,4,5,6 playing=false
+#92 SON Son : rien ne joue.
+#92 > touche 445 978
+#92 DOIGT tuto_chapter_next_folded « Capitolo successivo »
+#93 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE b80d80b725 | project=p-7dfa8e7c tuto=techno/Facile active=true step=lead_hear done=19 chapters=1,2,3,4,5,6 playing=false
+#93 SON Son : rien ne joue.
+#93 > touche 294 894
+#93 DOIGT tuto_listen «  Ascolta l'esempio »
+#94 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 263b4080d8 | project=p-7dfa8e7c tuto=techno/Facile active=true step=lead_hear done=19 chapters=1,2,3,4,5,6 playing=false
+#94 SON Son : l'exemple du tuto joue (encore 3 s).
+#94 > attends 10
+#95 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 868f02491f | project=p-7dfa8e7c tuto=techno/Facile active=true step=lead_hear done=20 chapters=1,2,3,4,5,6 playing=false
+#95 SON Son : rien ne joue.
+#95 > touche 500 978
+#95 DOIGT tuto_next_big « Passo successivo  »
+#96 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 216fa39dfa | project=p-7dfa8e7c tuto=techno/Facile active=true step=lead_do done=20 chapters=1,2,3,4,5,6 playing=false
+#96 SON Son : rien ne joue.
+#96 > touche 294 813
+#96 DOIGT tuto_need «   Crea la traccia Melodia »
+#97 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 617f54f1bb | project=p-7dfa8e7c tuto=techno/Facile active=true step=lead_do done=20 chapters=1,2,3,4,5,6 playing=false
+#97 SON Son : rien ne joue.
+#97 LAYOUT CUT « Tocca a te: tocca le 3 note tratteggiate della battuta 1. Il riff ne ha 3 nella battuta 1 e 4 nella battuta 2. » ellipsized (« … »)
+#97 > touche 127 634
+#97 DOIGT rien
+#98 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 8c84642ad9 | project=p-7dfa8e7c tuto=techno/Facile active=true step=lead_do done=20 chapters=1,2,3,4,5,6 playing=false
+#98 SON Son : 1 note du synthé.
+#98 > touche 348 634
+#98 DOIGT rien
+#99 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 22bab9b7e6 | project=p-7dfa8e7c tuto=techno/Facile active=true step=lead_do done=20 chapters=1,2,3,4,5,6 playing=false
+#99 SON Son : 1 note du synthé.
+#99 > touche 470 336
+#99 DOIGT tuto_notes_left « Melodia · battuta 1/8 »
+#100 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE d558c1e7d4 | project=p-7dfa8e7c tuto=techno/Facile active=true step=lead_do done=20 chapters=1,2,3,4,5,6 playing=false
+#100 SON Son : rien ne joue.
+#100 LAYOUT TARGET « Si3 Suona » 36 x 20 dp (touch 48 x 48)
+#100 LAYOUT TARGET « Si♭3 Suona » 36 x 20 dp (touch 48 x 48)
+#100 LAYOUT TARGET « La3 Suona » 36 x 20 dp (touch 48 x 48)
+#100 LAYOUT TARGET « La♭3 Suona » 36 x 20 dp (touch 48 x 48)
+#100 LAYOUT TARGET « Sol3 Suona » 36 x 20 dp (touch 48 x 48)
+#100 LAYOUT TARGET « Sol♭3 Suona » 36 x 20 dp (touch 48 x 48)
+#100 LAYOUT TARGET « Fa3 Suona » 36 x 20 dp (touch 48 x 48)
+#100 LAYOUT TARGET « Mi3 Suona » 36 x 20 dp (touch 48 x 48)
+#100 LAYOUT TARGET « Mi♭3 Suona » 36 x 20 dp (touch 48 x 48)
+#100 > touche 237 634
+#100 DOIGT rien
+#101 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 714c269526 | project=p-7dfa8e7c tuto=techno/Facile active=true step=lead_do done=21 chapters=1,2,3,4,5,6 playing=false
+#101 SON Son : 1 note du synthé.
+#101 > touche 294 978
+#101 DOIGT tuto_next_folded « Riuscito »
+#102 ROUTE tuto_panel/tab_simple_Clavier | MODE simple | EMPREINTE 72deb99490 | project=p-7dfa8e7c tuto=techno/Facile active=true step=lead_2 done=21 chapters=1,2,3,4,5,6 playing=false
+#102 SON Son : rien ne joue.
+#102 > touche 294 813
+#102 DOIGT tuto_do «   Lo faccio io »
+#103 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 9a5e539cc6 | project=p-7dfa8e7c tuto=techno/Facile active=true step=lead_2 done=21 chapters=1,2,3,4,5,6 playing=false
+#103 SON Son : rien ne joue.
+#103 > touche 126 634
+#103 DOIGT rien
+#104 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 867d6e99f4 | project=p-7dfa8e7c tuto=techno/Facile active=true step=lead_2 done=21 chapters=1,2,3,4,5,6 playing=false
+#104 SON Son : 1 note du synthé.
+#104 > touche 348 634
+#104 DOIGT rien
+#105 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 28040c7c3e | project=p-7dfa8e7c tuto=techno/Facile active=true step=lead_2 done=21 chapters=1,2,3,4,5,6 playing=false
+#105 SON Son : 1 note du synthé.
+#105 > touche 461 544
+#105 DOIGT rien
+#106 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE a70baa326b | project=p-7dfa8e7c tuto=techno/Facile active=true step=lead_2 done=21 chapters=1,2,3,4,5,6 playing=false
+#106 SON Son : 1 note du synthé.
+#106 > touche 470 336
+#106 DOIGT tuto_notes_left « Melodia · battuta 2/8 »
+#107 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 7dd0ba0d78 | project=p-7dfa8e7c tuto=techno/Facile active=true step=lead_2 done=21 chapters=1,2,3,4,5,6 playing=false
+#107 SON Son : rien ne joue.
+#107 > touche 237 634
+#107 DOIGT rien
+#108 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 9d0f7787ba | project=p-7dfa8e7c tuto=techno/Facile active=true step=lead_2 done=21 chapters=1,2,3,4,5,6 playing=false
+#108 SON Son : 1 note du synthé.
+#108 > touche 294 978
+#108 DOIGT tuto_need_folded « Copia sulle battute successive »
+#109 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 5684422b60 | project=p-7dfa8e7c tuto=techno/Facile active=true step=lead_2 done=22 chapters=1,2,3,4,5,6,7 playing=false
+#109 SON Son : rien ne joue.
+#109 > touche 445 978
+#109 DOIGT tuto_chapter_next_folded « Capitolo successivo »
+#110 ROUTE tuto_panel/tab_simple_Clavier | MODE simple | EMPREINTE 227ea164c7 | project=p-7dfa8e7c tuto=techno/Facile active=true step=groove_hear done=22 chapters=1,2,3,4,5,6,7 playing=false
+#110 SON Son : rien ne joue.
+#110 > touche 294 813
+#110 DOIGT tuto_play_mine «   Ascolta il tuo risultato »
+#111 ROUTE tuto_panel/tab_simple_Clavier | MODE simple | EMPREINTE 51dd50c513 | project=p-7dfa8e7c tuto=techno/Facile active=true step=groove_hear done=22 chapters=1,2,3,4,5,6,7 playing=true
+#111 SON Son : la musique du projet joue en boucle.
+#111 > attends 5
+#112 ROUTE tuto_panel/tab_simple_Clavier | MODE simple | EMPREINTE 2f33728a35 | project=p-7dfa8e7c tuto=techno/Facile active=true step=groove_hear done=22 chapters=1,2,3,4,5,6,7 playing=true
+#112 SON Son : la musique du projet joue en boucle.
+#112 > touche 294 897
+#112 DOIGT tuto_listen «  Ascolta l'esempio »
+#113 ROUTE tuto_panel/tab_simple_Clavier | MODE simple | EMPREINTE be173c16dd | project=p-7dfa8e7c tuto=techno/Facile active=true step=groove_hear done=22 chapters=1,2,3,4,5,6,7 playing=false
+#113 SON Son : l'exemple du tuto joue (encore 3 s).
+#113 > attends 10
+#114 ROUTE tuto_panel/tab_simple_Clavier | MODE simple | EMPREINTE c59d9db025 | project=p-7dfa8e7c tuto=techno/Facile active=true step=groove_hear done=23 chapters=1,2,3,4,5,6,7 playing=false
+#114 SON Son : rien ne joue.
+#114 > touche 500 978
+#114 DOIGT tuto_next_big « Passo successivo  »
+#115 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 09d270480f | project=p-7dfa8e7c tuto=techno/Facile active=true step=groove_name done=23 chapters=1,2,3,4,5,6,7 playing=false
+#115 SON Son : rien ne joue.
+#115 > touche 294 813
+#115 DOIGT tuto_need «   Dai il nome “Groove” alla parte »
+#116 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE d57cec49c9 | project=p-7dfa8e7c tuto=techno/Facile active=true step=groove_name done=24 chapters=1,2,3,4,5,6,7,8 playing=false
+#116 SON Son : rien ne joue.
+#116 > touche 429 978
+#116 DOIGT tuto_next_big « Capitolo successivo  »
+#117 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 7b5395758b | project=p-7dfa8e7c tuto=techno/Facile active=true step=brick done=24 chapters=1,2,3,4,5,6,7,8 playing=false
+#117 SON Son : rien ne joue.
+#117 LAYOUT CONTRAST « 16 » 3.85:1 (needs 4.5:1, 12 sp)
+#117 LAYOUT CONTRAST « 12 » 4.28:1 (needs 4.5:1, 12 sp)
+#117 LAYOUT CONTRAST « 4 » 3.56:1 (needs 4.5:1, 12 sp)
+#117 LAYOUT CONTRAST « 16 » 4.08:1 (needs 4.5:1, 12 sp)
+#117 > touche 294 894
+#117 DOIGT tuto_mark «   Ho capito »
+#118 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 89ffb2220f | project=p-7dfa8e7c tuto=techno/Facile active=true step=map_intro done=25 chapters=1,2,3,4,5,6,7,8 playing=false
+#118 SON Son : rien ne joue.
+#118 LAYOUT CONTRAST « Intro » 4.15:1 (needs 4.5:1, 12 sp)
+#118 LAYOUT CONTRAST « 16 » 2.79:1 (needs 4.5:1, 12 sp)
+#118 > touche 294 894
+#118 DOIGT tuto_listen «  Ascolta l'esempio »
+#119 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 3dff18733b | project=p-7dfa8e7c tuto=techno/Facile active=true step=map_intro done=25 chapters=1,2,3,4,5,6,7,8 playing=false
+#119 SON Son : l'exemple du tuto joue (encore 3 s).
+#119 > attends 10
+#120 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 238796d893 | project=p-7dfa8e7c tuto=techno/Facile active=true step=map_intro done=26 chapters=1,2,3,4,5,6,7,8 playing=false
+#120 SON Son : rien ne joue.
+#120 > touche 500 978
+#120 DOIGT tuto_next_big « Passo successivo  »
+#121 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 50b745cca8 | project=p-7dfa8e7c tuto=techno/Facile active=true step=map_intro2 done=26 chapters=1,2,3,4,5,6,7,8 playing=false
+#121 SON Son : rien ne joue.
+#121 LAYOUT CONTRAST « Intro 2 » 3.15:1 (needs 4.5:1, 12 sp)
+#121 LAYOUT CONTRAST « 16 » 2.12:1 (needs 4.5:1, 12 sp)
+#121 > touche 294 894
+#121 DOIGT tuto_listen «  Ascolta l'esempio »
+#122 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 0fd557fdc8 | project=p-7dfa8e7c tuto=techno/Facile active=true step=map_intro2 done=26 chapters=1,2,3,4,5,6,7,8 playing=false
+#122 SON Son : l'exemple du tuto joue (encore 3 s).
+#122 > attends 10
+#123 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE e413edf27c | project=p-7dfa8e7c tuto=techno/Facile active=true step=map_intro2 done=27 chapters=1,2,3,4,5,6,7,8 playing=false
+#123 SON Son : rien ne joue.
+#123 > touche 500 978
+#123 DOIGT tuto_next_big « Passo successivo  »
+#124 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 3faa917c09 | project=p-7dfa8e7c tuto=techno/Facile active=true step=map_drop done=27 chapters=1,2,3,4,5,6,7,8 playing=false
+#124 SON Son : rien ne joue.
+#124 LAYOUT CONTRAST « Drop » 4.19:1 (needs 4.5:1, 12 sp)
+#124 LAYOUT CONTRAST « 32 » 2.81:1 (needs 4.5:1, 12 sp)
+#124 > touche 294 894
+#124 DOIGT tuto_listen «  Ascolta l'esempio »
+#125 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 02111eeff6 | project=p-7dfa8e7c tuto=techno/Facile active=true step=map_drop done=27 chapters=1,2,3,4,5,6,7,8 playing=false
+#125 SON Son : l'exemple du tuto joue (encore 3 s).
+#125 > attends 10
+#126 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 84447574ae | project=p-7dfa8e7c tuto=techno/Facile active=true step=map_drop done=28 chapters=1,2,3,4,5,6,7,8 playing=false
+#126 SON Son : rien ne joue.
+#126 > touche 500 978
+#126 DOIGT tuto_next_big « Passo successivo  »
+#127 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE c15f0c35f3 | project=p-7dfa8e7c tuto=techno/Facile active=true step=map_break done=28 chapters=1,2,3,4,5,6,7,8 playing=false
+#127 SON Son : rien ne joue.
+#127 LAYOUT CONTRAST « Break » 3.78:1 (needs 4.5:1, 12 sp)
+#127 LAYOUT CONTRAST « 12 » 2.53:1 (needs 4.5:1, 12 sp)
+#127 > touche 294 894
+#127 DOIGT tuto_listen «  Ascolta l'esempio »
+#128 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE ffc950200b | project=p-7dfa8e7c tuto=techno/Facile active=true step=map_break done=28 chapters=1,2,3,4,5,6,7,8 playing=false
+#128 SON Son : l'exemple du tuto joue (encore 3 s).
+#128 > attends 10
+#129 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE ff951fc1cf | project=p-7dfa8e7c tuto=techno/Facile active=true step=map_break done=29 chapters=1,2,3,4,5,6,7,8 playing=false
+#129 SON Son : rien ne joue.
+#129 > touche 500 978
+#129 DOIGT tuto_next_big « Passo successivo  »
+#130 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 31ca95b8c6 | project=p-7dfa8e7c tuto=techno/Facile active=true step=map_montee done=29 chapters=1,2,3,4,5,6,7,8 playing=false
+#130 SON Son : rien ne joue.
+#130 LAYOUT CONTRAST « Build-up » 2.75:1 (needs 4.5:1, 12 sp)
+#130 LAYOUT CONTRAST « 4 » 1.85:1 (needs 4.5:1, 12 sp)
+#130 > touche 294 894
+#130 DOIGT tuto_listen «  Ascolta l'esempio »
+#131 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE ae193af006 | project=p-7dfa8e7c tuto=techno/Facile active=true step=map_montee done=29 chapters=1,2,3,4,5,6,7,8 playing=false
+#131 SON Son : l'exemple du tuto joue (encore 3 s).
+#131 > attends 10
+#132 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 7282efc6d3 | project=p-7dfa8e7c tuto=techno/Facile active=true step=map_montee done=30 chapters=1,2,3,4,5,6,7,8 playing=false
+#132 SON Son : rien ne joue.
+#132 > touche 500 978
+#132 DOIGT tuto_next_big « Passo successivo  »
+#133 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 9d9d18368e | project=p-7dfa8e7c tuto=techno/Facile active=true step=map_phrases done=30 chapters=1,2,3,4,5,6,7,8 playing=false
+#133 SON Son : rien ne joue.
+#133 > touche 294 894
+#133 DOIGT tuto_mark «   Ho capito »
+#134 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 00b83c1794 | project=p-7dfa8e7c tuto=techno/Facile active=true step=map_phrases done=31 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#134 SON Son : rien ne joue.
+#134 > touche 453 975
+#134 DOIGT tuto_next_big « Capitolo successivo  »
+#135 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 48982d8b0f | project=p-7dfa8e7c tuto=techno/Facile active=true step=make_intro done=31 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#135 SON Son : rien ne joue.
+#135 > touche 294 813
+#135 DOIGT tuto_need «   Crea la parte “Intro” »
+#136 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE c2d3b9c5be | project=p-7dfa8e7c tuto=techno/Facile active=true step=make_intro done=32 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#136 SON Son : rien ne joue.
+#136 > touche 441 978
+#136 DOIGT tuto_next_big « Passo successivo  »
+#137 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE d15839caca | project=p-7dfa8e7c tuto=techno/Facile active=true step=make_intro2 done=32 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#137 SON Son : rien ne joue.
+#137 > touche 294 813
+#137 DOIGT tuto_need «   Crea la parte “Intro 2” »
+#138 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 5e37491eb3 | project=p-7dfa8e7c tuto=techno/Facile active=true step=make_intro2 done=33 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#138 SON Son : rien ne joue.
+#138 > touche 441 978
+#138 DOIGT tuto_next_big « Passo successivo  »
+#139 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE c451d79618 | project=p-7dfa8e7c tuto=techno/Facile active=true step=make_drop done=33 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#139 SON Son : rien ne joue.
+#139 > touche 294 813
+#139 DOIGT tuto_need «   Crea la parte “Drop” »
+#140 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 25be1485fb | project=p-7dfa8e7c tuto=techno/Facile active=true step=make_drop done=34 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#140 SON Son : rien ne joue.
+#140 > touche 441 978
+#140 DOIGT tuto_next_big « Passo successivo  »
+#141 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE d867b0317d | project=p-7dfa8e7c tuto=techno/Facile active=true step=make_break done=34 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#141 SON Son : rien ne joue.
+#141 > touche 294 813
+#141 DOIGT tuto_need «   Crea la parte “Break” »
+#142 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 65892650a1 | project=p-7dfa8e7c tuto=techno/Facile active=true step=make_break done=35 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#142 SON Son : rien ne joue.
+#142 > touche 441 978
+#142 DOIGT tuto_next_big « Passo successivo  »
+#143 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE acab3d4cfa | project=p-7dfa8e7c tuto=techno/Facile active=true step=make_montee done=35 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#143 SON Son : rien ne joue.
+#143 > touche 294 813
+#143 DOIGT tuto_need «   Crea la parte “Build-up” »
+#144 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE a27eb6e3ea | project=p-7dfa8e7c tuto=techno/Facile active=true step=make_montee done=36 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#144 SON Son : rien ne joue.
+#144 > touche 441 978
+#144 DOIGT tuto_next_big « Passo successivo  »
+#145 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 954eeaed6c | project=p-7dfa8e7c tuto=techno/Facile active=true step=make_drop2 done=36 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#145 SON Son : rien ne joue.
+#145 > touche 294 813
+#145 DOIGT tuto_need «   Crea la parte “Drop 2” »
+#146 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 51d9ed5439 | project=p-7dfa8e7c tuto=techno/Facile active=true step=make_drop2 done=37 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#146 SON Son : rien ne joue.
+#146 > touche 441 978
+#146 DOIGT tuto_next_big « Passo successivo  »
+#147 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE b686b37f32 | project=p-7dfa8e7c tuto=techno/Facile active=true step=make_fin done=37 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#147 SON Son : rien ne joue.
+#147 > touche 294 813
+#147 DOIGT tuto_need «   Crea la parte “Fine” »
+#148 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 8d82fdf5e7 | project=p-7dfa8e7c tuto=techno/Facile active=true step=make_fin done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#148 SON Son : rien ne joue.
+#148 > touche 429 978
+#148 DOIGT tuto_next_big « Capitolo successivo  »
+#149 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 8ad91d8e9e | project=p-7dfa8e7c tuto=techno/Facile active=true step=song_order done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#149 SON Son : rien ne joue.
+#149 > touche 294 813
+#149 DOIGT tuto_do «   Lo faccio io »
+#150 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 46babb43ab | project=p-7dfa8e7c tuto=techno/Facile active=true step=song_order done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#150 SON Son : rien ne joue.
+#150 LAYOUT CUT « Tocca a te: in “Il mio brano”, sotto “Aggiungi”, tocca in ordine Intro, Intro 2, Drop, Break, Build-up, Drop 2 e Fine. » ellipsized (« … »)
+#150 LAYOUT OVERLAP « La timeline mette le tue parti in ordine, ognuna con la sua durata in battute. Aggiungili in ordine. » over the touchable « Tempo: 132 battiti al minuto Cambia il t » (77 x 4 dp)
+#150 LAYOUT OVERLAP « La timeline mette le tue parti in ordine, ognuna con la sua durata in battute. Aggiungili in ordine. » over the touchable « Etichetta la schermata » (11 x 4 dp)
+#150 LAYOUT CONTRAST « + A · Groove » 3.33:1 (needs 4.5:1, 14 sp)
+#150 LAYOUT CONTRAST « + B · Intro » 3.33:1 (needs 4.5:1, 14 sp)
+#150 LAYOUT CONTRAST « + C · Intro 2 » 3.38:1 (needs 4.5:1, 14 sp)
+#150 LAYOUT CONTRAST « + D · Drop » 3.38:1 (needs 4.5:1, 14 sp)
+#150 LAYOUT CONTRAST « + E · Break » 3.43:1 (needs 4.5:1, 14 sp)
+#150 LAYOUT CONTRAST « + F · Build-up » 3.43:1 (needs 4.5:1, 14 sp)
+#150 LAYOUT CONTRAST « + G · Drop 2 » 3.49:1 (needs 4.5:1, 14 sp)
+#150 LAYOUT CONTRAST « + H · Fine » 3.49:1 (needs 4.5:1, 14 sp)
+#150 LAYOUT CONTRAST « + Nuova parte (copia di H · Fine) » 4.30:1 (needs 4.5:1, 14 sp)
+#150 LAYOUT CONTRAST « + Nuova parte vuota » 4.37:1 (needs 4.5:1, 14 sp)
+#150 > touche 336 264
+#150 DOIGT add_part_1 « + B · Intro »
+#151 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE a5572163bb | project=p-7dfa8e7c tuto=techno/Facile active=true step=song_order done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#151 SON Son : rien ne joue.
+#151 LAYOUT CONTRAST « + A · Groove » 3.47:1 (needs 4.5:1, 14 sp)
+#151 LAYOUT CONTRAST « + B · Intro » 3.52:1 (needs 4.5:1, 14 sp)
+#151 LAYOUT CONTRAST « + C · Intro 2 » 3.49:1 (needs 4.5:1, 14 sp)
+#151 LAYOUT CONTRAST « + D · Drop » 3.49:1 (needs 4.5:1, 14 sp)
+#151 LAYOUT CONTRAST « + E · Break » 3.49:1 (needs 4.5:1, 14 sp)
+#151 LAYOUT CONTRAST « + F · Build-up » 3.49:1 (needs 4.5:1, 14 sp)
+#151 LAYOUT CONTRAST « + G · Drop 2 » 3.53:1 (needs 4.5:1, 14 sp)
+#151 LAYOUT CONTRAST « + H · Fine » 3.53:1 (needs 4.5:1, 14 sp)
+#151 LAYOUT CONTRAST « + Nuova parte (copia di H · Fine) » 4.37:1 (needs 4.5:1, 14 sp)
+#151 LAYOUT CONTRAST « + Nuova parte vuota » 4.43:1 (needs 4.5:1, 14 sp)
+#151 > touche 137 465
+#151 DOIGT add_part_2 « + C · Intro 2 »
+#152 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 992f49e6fc | project=p-7dfa8e7c tuto=techno/Facile active=true step=song_order done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#152 SON Son : rien ne joue.
+#152 > touche 329 465
+#152 DOIGT add_part_3 « + D · Drop »
+#153 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE fcb1d8a594 | project=p-7dfa8e7c tuto=techno/Facile active=true step=song_order done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#153 SON Son : rien ne joue.
+#153 > touche 133 546
+#153 DOIGT add_part_4 « + E · Break »
+#154 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 9f708ce63c | project=p-7dfa8e7c tuto=techno/Facile active=true step=song_order done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#154 SON Son : rien ne joue.
+#154 LAYOUT CONTRAST « + D · Drop » 4.35:1 (needs 4.5:1, 14 sp)
+#154 > touche 338 546
+#154 DOIGT add_part_5 « + F · Build-up »
+#155 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 065f2f5339 | project=p-7dfa8e7c tuto=techno/Facile active=true step=song_order done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#155 SON Son : rien ne joue.
+#155 LAYOUT CONTRAST « + E · Break » 4.42:1 (needs 4.5:1, 14 sp)
+#155 > touche 139 627
+#155 DOIGT add_part_6 « + G · Drop 2 »
+#156 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE ec6520eb68 | project=p-7dfa8e7c tuto=techno/Facile active=true step=song_order done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#156 SON Son : rien ne joue.
+#156 > touche 330 627
+#156 DOIGT add_part_7 « + H · Fine »
+#157 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 23565f7ac1 | project=p-7dfa8e7c tuto=techno/Facile active=true step=song_order done=39 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#157 SON Son : rien ne joue.
+#157 > touche 294 978
+#157 DOIGT tuto_next_folded « Riuscito »
+#158 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE ae23ae5a60 | project=p-7dfa8e7c tuto=techno/Facile active=true step=song_phrases done=39 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#158 SON Son : rien ne joue.
+#158 LAYOUT OVERLAP « Tocca per cambiare gli accordi di tutto il brano. » over the touchable « Tempo: 132 battiti al minuto Cambia il t » (67 x 4 dp)
+#158 LAYOUT OVERLAP « Tocca per cambiare gli accordi di tutto il brano. » over the touchable « Suona da una parte » (115 x 4 dp)
+#158 > touche 294 813
+#158 DOIGT tuto_need «   Imposta le durate consigliate »
+#159 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 5ebfd9b808 | project=p-7dfa8e7c tuto=techno/Facile active=true step=song_phrases done=40 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#159 SON Son : rien ne joue.
+#159 LAYOUT OVERLAP « Tocca per cambiare gli accordi di tutto il brano. » over the touchable « Suona da una parte » (125 x 4 dp)
+#159 > touche 453 975
+#159 DOIGT tuto_next_big « Capitolo successivo  »
+#160 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 994a95df14 | project=p-7dfa8e7c tuto=techno/Facile active=true step=gap done=40 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#160 SON Son : rien ne joue.
+#160 > touche 294 813
+#160 DOIGT tuto_need «   Vai nella parte “Build-up” »
+#161 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE abc9bf81b9 | project=p-7dfa8e7c tuto=techno/Facile active=true step=gap done=40 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#161 SON Son : rien ne joue.
+#161 LAYOUT CONTRAST « Battuta » 2.23:1 (needs 4.5:1, 14 sp)
+#161 LAYOUT CONTRAST « ? » 1.65:1 (needs 4.5:1, 12 sp)
+#161 LAYOUT CONTRAST « ◀ » 1.49:1 (needs 4.5:1, 14 sp)
+#161 LAYOUT CONTRAST « 1 » 1.70:1 (needs 4.5:1, 14 sp)
+#161 LAYOUT CONTRAST « 2 » 1.83:1 (needs 4.5:1, 14 sp)
+#161 LAYOUT CONTRAST « 3 » 1.71:1 (needs 4.5:1, 14 sp)
+#161 > touche 325 551
+#161 DOIGT step_60 « Passo 13 »
+#162 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 5514960112 | project=p-7dfa8e7c tuto=techno/Facile active=true step=gap done=40 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#162 SON Son : rien ne joue.
+#162 > touche 389 551
+#162 DOIGT step_61 « Passo 14 »
+#163 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 53901c8347 | project=p-7dfa8e7c tuto=techno/Facile active=true step=gap done=40 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#163 SON Son : rien ne joue.
+#163 > touche 453 551
+#163 DOIGT step_62 « Passo 15 »
+#164 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 327aed8c4c | project=p-7dfa8e7c tuto=techno/Facile active=true step=gap done=40 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#164 SON Son : rien ne joue.
+#164 > touche 517 551
+#164 DOIGT step_63 « Passo 16 »
+#165 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 6ece26bf9b | project=p-7dfa8e7c tuto=techno/Facile active=true step=gap done=41 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#165 SON Son : rien ne joue.
+#165 > touche 294 978
+#165 DOIGT tuto_next_folded « Riuscito »
+#166 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 11d62951b2 | project=p-7dfa8e7c tuto=techno/Facile active=true step=crash done=41 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#166 SON Son : rien ne joue.
+#166 > touche 294 813
+#166 DOIGT tuto_need «   Vai nella parte “Drop” »
+#167 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 7e8a9dfbba | project=p-7dfa8e7c tuto=techno/Facile active=true step=crash done=41 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#167 SON Son : rien ne joue.
+#167 LAYOUT CONTRAST « Piatto · Ancora 1 casella tratteggiata qui » 1.27:1 (needs 3.0:1, 14 sp)
+#167 LAYOUT CONTRAST « 1 » 3.59:1 (needs 4.5:1, 12 sp)
+#167 > touche 70 299
+#167 DOIGT step_0 « Passo 1 »
+#168 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE b39d4ca2ea | project=p-7dfa8e7c tuto=techno/Facile active=true step=crash done=42 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#168 SON Son : rien ne joue.
+#168 LAYOUT CONTRAST « Piatto » 1.25:1 (needs 3.0:1, 14 sp)
+#168 > touche 445 978
+#168 DOIGT tuto_chapter_next_folded « Capitolo successivo »
+#169 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE b46f93d9ef | project=p-7dfa8e7c tuto=techno/Facile active=true step=reverb_hear done=42 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#169 SON Son : rien ne joue.
+#169 LAYOUT CONTRAST « Piatto » 1.23:1 (needs 3.0:1, 14 sp)
+#169 > touche 294 894
+#169 DOIGT tuto_listen «  Ascolta l'esempio »
+#170 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 74025c72c1 | project=p-7dfa8e7c tuto=techno/Facile active=true step=reverb_hear done=42 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#170 SON Son : l'exemple du tuto joue (encore 8 s).
+#170 > attends 10
+#171 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 53deddb5f5 | project=p-7dfa8e7c tuto=techno/Facile active=true step=reverb_hear done=43 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#171 SON Son : rien ne joue.
+#171 > touche 500 978
+#171 DOIGT tuto_next_big « Passo successivo  »
+#172 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE d1f26748b8 | project=p-7dfa8e7c tuto=techno/Facile active=true step=filter_hear done=43 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#172 SON Son : rien ne joue.
+#172 > touche 294 894
+#172 DOIGT tuto_listen «  Ascolta l'esempio »
+#173 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 67aba03ae1 | project=p-7dfa8e7c tuto=techno/Facile active=true step=filter_hear done=43 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#173 SON Son : l'exemple du tuto joue (encore 3 s).
+#173 > attends 12
+#174 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE bcc73bf4fb | project=p-7dfa8e7c tuto=techno/Facile active=true step=filter_hear done=44 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#174 SON Son : rien ne joue.
+#174 > touche 500 978
+#174 DOIGT tuto_next_big « Capitolo successivo  »
+#175 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 3788b3112b | project=p-7dfa8e7c tuto=techno/Facile active=true step=levels done=44 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#175 SON Son : rien ne joue.
+#175 LAYOUT CONTRAST « Piatto » 1.21:1 (needs 3.0:1, 14 sp)
+#175 > touche 294 813
+#175 DOIGT tuto_do «   Lo faccio io »
+#176 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE d54e3bf424 | project=p-7dfa8e7c tuto=techno/Facile active=true step=levels done=44 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#176 SON Son : rien ne joue.
+#176 LAYOUT CUT « Tocca a te: nella scheda “Mix”, abbassa un po' gli slider delle tracce “Accordi” e “Melodia”. » ellipsized (« … »)
+#176 LAYOUT CONTRAST « Accordi » 3.90:1 (needs 4.5:1, 13 sp)
+#176 > glisse 339 397 339 450
+#176 DOIGT mix_fader_5 « Volume di Accordi »
+#177 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 81a20d7f80 | project=p-7dfa8e7c tuto=techno/Facile active=true step=levels done=44 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#177 SON Son : rien ne joue.
+#177 > glisse 462 397 462 450
+#177 DOIGT mix_fader_6 « Volume di Melodia »
+#178 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 687b1be629 | project=p-7dfa8e7c tuto=techno/Facile active=true step=levels done=45 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#178 SON Son : rien ne joue.
+#178 > touche 445 978
+#178 DOIGT tuto_chapter_next_folded « Capitolo successivo »
+#179 ROUTE tuto_panel/tab_simple_Mix | MODE simple | EMPREINTE 8ac336d666 | project=p-7dfa8e7c tuto=techno/Facile active=true step=share done=45 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#179 SON Son : rien ne joue.
+#179 > touche 294 894
+#179 DOIGT tuto_do «   Lo faccio io »
+#180 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE a12c0168e3 | project=p-7dfa8e7c tuto=techno/Facile active=true step=share done=45 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#180 SON Son : rien ne joue.
+#180 LAYOUT CUT « Tocca a te: tocca “Condividi”: l'app fa un file audio del tuo brano, da inviare. “M4A” fa un file leggero per i tuoi amici, “WAV” mantiene la qualità da studio. Poi “Livello” dice se il brano suona forte o piano (“−14”: forte come la musica in streaming), e “Nessuna saturazione” vuol dire che non gracchia, “nessun solo dimenticato” che nessuna traccia suona da sola. » ellipsized (« … »)
+#180 > touche 294 687
+#180 DOIGT share_go «   Condividi »
+#181 ROUTE dialogue:share_progress | MODE simple | EMPREINTE 7a6af095dc | project=p-7dfa8e7c tuto=techno/Facile active=true step=share done=45 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#181 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#181 > attends 15
+#181 PARTAGE Il-mio-brano-20261129-104527.m4a
+#182 ROUTE dialogue:« Condividi il mio brano · Il-mi » | MODE simple | EMPREINTE 1cf06f134a | project=p-7dfa8e7c tuto=techno/Facile active=true step=share done=46 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#182 SON Son : rien ne joue.
+#182 > touche 294 759
+#182 DOIGT vue « Drive »
+#183 ROUTE dialogue:share_bilan | MODE simple | EMPREINTE 95a09cefa7 | project=p-7dfa8e7c tuto=techno/Facile active=true step=share done=46 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#183 SON Son : rien ne joue.
+#183 LAYOUT CONTRAST « Vedi i miei file » 3.72:1 (needs 4.5:1, 14 sp)
+#183 LAYOUT CONTRAST « OK » 1.97:1 (needs 4.5:1, 14 sp)
+#183 > touche 508 789
+#183 DOIGT share_bilan_ok « OK »
+#184 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE f958722f49 | project=p-7dfa8e7c tuto=techno/Facile active=true step=share done=46 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#184 SON Son : rien ne joue.
+#184 > fin
+#184 BENCH-VERDICT ok where=seat.fin
+#184 FIN : fin

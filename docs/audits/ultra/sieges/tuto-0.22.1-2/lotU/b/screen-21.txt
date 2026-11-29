@@ -1,0 +1,33 @@
+Écran 21 (540x1170)
+icône (dossier ouvert) ✓ « Mijn project 1 » @ 107,42
+bouton « Eenvoudig » @ 260,42
+bouton ● @ 350,42
+bouton ▶ « dit deel » @ 422,42
+icône ⋮ @ 495,42
+bouton « 132 Tempo » @ 60,123
+bouton « ? » @ 495,123
+icône « Deel: A » ▾ @ 84,198
+texte « De kick en het gerommel Hoofdstuk 2/15 · Stap 2/4 · Makkelijk » @ 176,334
+icône (liste) « Hoofdstukken » @ 389,334
+icône ⌄ @ 483,334
+texte « Luister naar de technokick alleen: een droge, lage slag op elke tel. » @ 270,484
+texte « • Kick: de basdrum, de diepe ‘boem’ van de drums. » @ 270,575
+texte « • Tel: elke “1, 2, 3, 4” van een maat, waar je met je voet tikt. » @ 270,650
+texte « ▸ Waarom? » @ 270,715
+bouton ■ «  Stoppen met luisteren » @ 270,784
+icône ← «  Vorige » @ 101,868
+icône « Volgende  » → @ 418,868
+icône ↶ « Ongedaan maken » @ 57,953
+image ↷ @ 157,940
+icône ▶ « het nummer » @ 276,953
+texte « 132 Tempo » @ 396,953
+icône ⋮ « Meer » @ 489,953
+onglet (lignes et note) « Mijn nummer » @ 49,1050
+onglet (quatre carrés) « Ritme » [sélectionné] @ 160,1050
+onglet (touches de piano) « Klavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Delen » @ 491,1050
+texte « ●  REC » @ 297,1140
+texte « ✎  Noteren » @ 400,1140
+texte « ⋯ » @ 492,1140
+texte « Feedbackmodus » @ 130,1140

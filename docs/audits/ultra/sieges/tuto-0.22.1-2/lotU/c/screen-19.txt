@@ -1,0 +1,31 @@
+Écran 19 (588x1278)
+icône (dossier ouvert) ✓ @ 125,42
+bouton « Simple » @ 295,42
+bouton ● @ 384,42
+bouton ▶ « cette partie » @ 463,42
+icône ⋮ @ 543,42
+bouton « 132 Tempo » @ 83,144
+bouton « ? » @ 543,144
+texte « Le kick et le grondement Chapitre 2/15 · Étape 1/4 · Facile » @ 199,324
+icône (liste) « Chapitres » @ 436,324
+icône ⌄ @ 531,324
+texte « Avant de commencer : tes pads ont déjà des sons pour la techno, avec leurs effets. Sur un pad, « FX » veut dire qu'un effet y est déjà posé. Si la carte du kit Techno s'affiche, « Plus tard » suffit : le tuto marche avec ces sons. Tu n'as rien à régler. » [coupé] @ 294,553
+texte « ▸ Pourquoi ? » @ 294,685
+icône « Lire la suite » ⌄ @ 294,748
+bouton ✓ «   J'ai compris » @ 294,830
+icône ← «  Précédent » @ 156,919
+icône « Suivant  » → @ 458,919
+texte « 132 Tempo » @ 432,1022
+icône ↶ « Annuler » @ 49,1023
+image ↷ @ 135,1011
+icône ▶ « le morceau » @ 273,1023
+icône ⋮ « Plus » @ 539,1022
+onglet (lignes et note) « Mon morceau » @ 54,1146
+onglet (quatre carrés) « Rythme » [sélectionné] @ 174,1146
+onglet (touches de piano) « Clavier » @ 294,1146
+onglet (curseurs) « Mix » @ 414,1146
+onglet (trois points reliés) « Partager » @ 534,1146
+texte « ●  REC » @ 314,1248
+texte « ✎  Noter » @ 437,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 135,1248

@@ -1,0 +1,53 @@
+Écran 189 (540x1170)
+icône (dossier ouvert) ✓ « Mijn project 1 » @ 107,42
+bouton « Eenvoudig » @ 260,42
+bouton ● @ 350,42
+bouton ▶ « dit deel » @ 422,42
+icône ⋮ @ 495,42
+bouton « 132 Tempo » @ 60,123
+icône « Intro maat 1/128 » ▾ @ 222,123
+bouton « ? » @ 495,123
+icône « Deel: D · Drop » ▾ @ 128,198
+texte « Bekken · Nog 1 gestippeld vakje hier » [coupé] @ 274,249
+bouton « 1 » [état « leeg, gestippeld: tik erop »] @ 67,314
+bouton [état « leeg »] @ 124,314
+bouton [état « leeg »] @ 182,314
+bouton [état « leeg »] @ 240,314
+bouton « 2 » [état « leeg »] @ 298,314
+bouton [état « leeg »] @ 356,314
+bouton [état « leeg »] @ 414,314
+bouton [état « leeg »] @ 472,314
+bouton « 3 » [état « leeg »] @ 67,385
+bouton [état « leeg »] @ 124,385
+bouton [état « leeg »] @ 182,385
+bouton [état « leeg »] @ 240,385
+bouton « 4 » [état « leeg »] @ 298,385
+bouton [état « leeg »] @ 356,385
+bouton [état « leeg »] @ 414,385
+bouton [état « leeg »] @ 472,385
+texte « Vullen » @ 80,466
+texte « alles » @ 165,466
+texte « 1/2 » @ 248,466
+texte « 1/4 » @ 323,466
+texte « Verschuiving » @ 129,538
+texte « ⇠ » [désactivé] @ 246,538
+texte « ⇢ » [désactivé] @ 321,538
+texte « Wissen » [désactivé] @ 423,538
+texte « De overgangen: van het ene deel naar het andere Hoofdstuk 12/15 · Stap 2/2 · Makkelijk » @ 176,685
+icône (liste) « Hoofdstukken » @ 389,686
+icône ⌃ @ 483,686
+icône « Nu jij: tik in het deel ‘Drop’ op het allereerste vakje van de bekken-pad. Lees » ⌃ @ 270,857
+icône ↶ « Ongedaan maken » @ 57,953
+image ↷ @ 157,940
+icône ▶ « het nummer » @ 276,953
+texte « 132 Tempo » @ 396,953
+icône ⋮ « Meer » @ 489,953
+onglet (lignes et note) « Mijn nummer » @ 49,1050
+onglet (quatre carrés) « Ritme » [sélectionné] @ 160,1050
+onglet (touches de piano) « Klavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Delen » @ 491,1050
+texte « ●  REC » @ 297,1140
+texte « ✎  Noteren » @ 400,1140
+texte « ⋯ » @ 492,1140
+texte « Feedbackmodus » @ 130,1140

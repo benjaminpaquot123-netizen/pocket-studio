@@ -1,0 +1,52 @@
+Écran 233 (900x1509)
+texte « Efectos · pad 5 (Roland TR-909 · Clap) » @ 380,60
+bouton « Para: Batería » [sélectionné] @ 141,137
+bouton ★ « Favoritos » @ 324,137
+bouton « Ambiente » @ 490,137
+bouton « Color » @ 625,137
+bouton « Suciedad » @ 760,137
+bouton « Movimiento » [coupé] @ 845,137
+bouton « Ácido » @ 169,221
+bouton « Techno » @ 296,221
+bouton « DnB » @ 414,221
+bouton « Dubstep » @ 536,221
+bouton « House » @ 671,221
+bouton « Lo-fi » @ 787,221
+texte « Estilo: » @ 78,221
+bouton « Pegada » @ 114,305
+bouton « Bombeo EDM » @ 279,305
+bouton « Crujiente » @ 453,305
+bouton « Lo-Fi Tape » @ 612,305
+bouton « Habitación pequeña » @ 178,377
+bouton « Rumble » @ 378,377
+bouton « Sin efecto » @ 527,377
+texte « Toca un ambiente para probarlo: siempre puedes volver con Deshacer. » @ 450,452
+texte « Mantén el dedo en un ambiente para escucharlo; suelta y vuelve tu sonido. » @ 392,504
+texte « Pad XY, arriba-abajo: » @ 150,551
+bouton « ? » @ 279,551
+bouton « Espacio » [sélectionné] @ 117,621
+bouton « Suciedad » @ 265,621
+bouton « Movimiento » @ 432,621
+texte « ↑ Lejano » @ 450,681
+texte « ← Oscuro » @ 231,966
+texte « ↓ Seco » @ 450,966
+texte « Brillante → » @ 669,966
+texte « Desliza el dedo para retorcer el sonido en directo. Dos toques: vuelta al sonido original. » @ 448,1003
+curseur [état « Neutro », à 50 %, poignée @ 151,1068] @ 151,1068
+texte « Color » @ 150,1122
+texte « Neutro » @ 150,1147
+curseur [état « 0 », à 0 %, poignée @ 311,1068] @ 350,1068
+texte « Suciedad » @ 349,1122
+texte « 0 » @ 350,1147
+curseur [état « 0 », à 0 %, poignée @ 510,1068] @ 549,1068
+texte « Movimiento » @ 549,1122
+texte « 0 » @ 549,1147
+curseur [état « 0 », à 0 %, poignée @ 710,1068] @ 749,1068
+texte « Espacio » @ 749,1122
+texte « 0 » @ 749,1147
+texte « Reverb y eco compartidos » @ 185,1188
+texte « Clap ✓ · Acordes: ajústalo aquí » @ 208,1240
+texte « Envío reverb » @ 422,1269
+texte « 24 % » @ 812,1269
+curseur [état « 24 % », à 24 %, poignée @ 244,1320] @ 450,1320
+texte « Cerrar » @ 798,1437

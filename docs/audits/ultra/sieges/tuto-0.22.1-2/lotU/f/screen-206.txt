@@ -1,0 +1,42 @@
+Écran 206 (588x1278)
+icône (dossier ouvert) ✓ « Meu projeto 1 » @ 101,42
+bouton « Pro » @ 231,42
+bouton « F » ▾ @ 309,42
+bouton ● @ 384,42
+bouton ▶ « esta parte » @ 463,42
+icône (trois points reliés) @ 543,42
+bouton « 132 BPM » @ 46,123
+icône « Intro comp. 1/128 » ▾ @ 202,123
+bouton (flèches en boucle) [état « desligado »] @ 462,123
+bouton « ? » @ 543,123
+onglet « Bateria 16 pads » [sélectionné] @ 89,204
+onglet « Acid 303 Loop ácido » @ 271,204
+onglet « Voz Microfone » @ 467,204
+image → @ 577,205
+texte « Parte: F · Subida » @ 131,273
+texte « → Hi-hat » [coupé] @ 118,315
+texte « As transições: a passagem de uma parte para outra Capítulo 12/16 · Etapa 2/3 · Pro » @ 202,457
+icône (liste) « Capítulos » @ 439,458
+icône ⌄ @ 531,458
+texte « Sua vez: na parte “Subida”, último compasso, apague as 3 batidas do pad “Hi-hat” no último tempo (toque nos 3 x vermelhos): um tempo de silêncio logo antes do Drop 2. É uma transição (o pequeno trecho que anuncia a parte seguinte). » [coupé] @ 294,605
+texte « ▸ Por quê? » @ 294,657
+icône « Continuar lendo » ⌄ @ 294,711
+bouton (doigt qui touche) «   Eu faço » @ 294,783
+bouton ▶ «  Ouvir o exemplo » @ 154,881
+bouton (œil) «  Mostre-me » @ 433,881
+icône ← «  Anterior » @ 112,976
+icône « Próximo  » → @ 475,976
+icône ↶ « Desfazer » @ 63,1061
+icône ↷ « Refazer » [désactivé] @ 166,1061
+bouton ▶ « a música » @ 269,1061
+texte « 132 Andamento » @ 392,1061
+icône (trois points reliés) « Compartilhar » @ 520,1061
+onglet (ligne brisée et points) « Estrutura » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋯ « Mais » @ 534,1158
+texte « ●  REC » @ 356,1248
+texte « ✎  Anotar » @ 454,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 160,1248

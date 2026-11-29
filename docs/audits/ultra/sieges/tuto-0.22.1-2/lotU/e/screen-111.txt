@@ -1,0 +1,72 @@
+Écran 111 (900x1509)
+icône (dossier ouvert) ✓ « Mi proyecto 1 Guardado » @ 231,42
+texte « Pro » @ 490,42
+icône ↶ @ 562,42
+icône ↷ [désactivé] @ 634,42
+bouton ● @ 706,42
+bouton ▶ « esta parte » @ 780,42
+icône (trois points reliés) @ 855,42
+bouton « 122  BPM » @ 73,114
+bouton « ? » @ 855,114
+bouton « ? » @ 174,195
+icône (étincelles) «  Efectos del pad » @ 756,196
+texte « Volúmenes » @ 94,196
+texte « Batería » @ 84,283
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 57,358
+bouton (casque) [état « desactivado »] @ 111,358
+curseur [état « +0,0 dB », à 80 %, poignée @ 84,426] @ 84,470
+texte « +0,0 » @ 84,562
+image (étincelles) @ 76,594
+texte « 3 » @ 96,594
+texte « Acid 303 » @ 204,283
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 177,358
+bouton (casque) [état « desactivado »] @ 231,358
+curseur [état « +0,0 dB », à 80 %, poignée @ 204,426] @ 204,470
+texte « +0,0 » @ 204,562
+texte « Bajo » @ 324,283
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 297,358
+bouton (casque) [état « desactivado »] @ 351,358
+curseur [état « +0,0 dB », à 80 %, poignée @ 324,426] @ 324,470
+texte « +0,0 » @ 324,562
+image (étincelles) @ 318,594
+texte « 1 » @ 336,594
+texte « Sub » @ 444,283
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 417,358
+bouton (casque) [état « desactivado »] @ 471,358
+curseur [état « +0,0 dB », à 80 %, poignée @ 444,426] @ 444,470
+texte « +0,0 » @ 444,562
+image (étincelles) @ 438,594
+texte « 1 » @ 456,594
+texte « Remix » @ 564,283
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 537,358
+bouton (casque) [état « desactivado »] @ 591,358
+curseur [état « +0,0 dB », à 80 %, poignée @ 564,426] @ 564,470
+texte « +0,0 » @ 564,562
+image (courbe) @ 60,698
+texte « Curvas y efectos » @ 191,684
+texte « Aún no se mueve nada: haz que se abra un filtro, que suba un volumen… » @ 422,715
+bouton « Automatizar » @ 243,777
+bouton « Lo que suena » @ 657,777
+texte « Los stabs de piano Capítulo 7/17 · Paso 1/3 · Pro » @ 364,903
+icône (liste) « Capítulos » @ 757,903
+icône ⌄ @ 843,903
+image (rond coché) @ 36,981
+texte « Escucha el piano del ejemplo solo: nunca toca en el 1.er tiempo, cae entre los golpes de kick y brinca. » @ 469,1002
+texte « ▸ ¿Por qué? » @ 450,1062
+icône ← @ 57,1209
+bouton ▶ «  Escuchar el ejemplo » @ 294,1209
+bouton « Paso siguiente  » → @ 604,1209
+icône ↶ « Deshacer » @ 122,1293
+icône ↷ « Rehacer » [désactivé] @ 280,1293
+bouton ▶ « la canción » @ 441,1293
+texte « 122 Tempo » @ 609,1293
+icône (trois points reliés) « Compartir » @ 775,1293
+onglet (ligne brisée et points) « Estructura » @ 85,1389
+onglet (touches de piano) « Sonidos » @ 268,1389
+onglet (curseurs) « Mix » [sélectionné] @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋯ « Más » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentarios » @ 318,1479

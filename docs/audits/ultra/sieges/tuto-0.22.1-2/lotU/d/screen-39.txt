@@ -1,0 +1,29 @@
+Écran 39 (588x1278)
+icône ✕ @ 492,126
+texte « Hit 16 » @ 247,126
+texte « Velocity » @ 81,186
+bouton « Strong » [sélectionné] @ 98,246
+bouton « Medium » @ 229,246
+bouton « Soft » @ 346,246
+texte « Hit 16 timing » @ 251,306
+texte « +0 ms » @ 495,306
+curseur [état « +0 ms », à 50 %, poignée @ 283,366] @ 283,366
+texte « Roll » @ 59,426
+bouton « ×1 » [sélectionné] @ 75,486
+bouton « ×2 » @ 156,486
+bouton « ×3 » @ 239,486
+bouton « ×4 » @ 323,486
+bouton « ×6 » @ 406,486
+bouton « ×8 » @ 489,486
+texte « Triplet » @ 72,546
+bouton « 3 over 2 cells » [désactivé] @ 131,606
+bouton « 6 over the beat » [désactivé] @ 330,606
+bouton « ↗ Rising » [désactivé] @ 107,687
+bouton « Even » [désactivé, sélectionné] @ 231,687
+bouton « ↘ Falling » [désactivé] @ 356,687
+texte « Whole beat at ×2 (1/32 burst) » @ 206,768
+texte « Chance to play » @ 115,828
+bouton « 100% » [sélectionné] @ 93,888
+bouton « 75% » @ 201,888
+bouton « 50% » @ 304,888
+bouton « 25% » @ 407,888

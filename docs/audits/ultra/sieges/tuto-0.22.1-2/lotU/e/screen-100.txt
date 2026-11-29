@@ -1,0 +1,59 @@
+Écran 100 (900x1509)
+icône (dossier ouvert) ✓ « Mi proyecto 1 Guardado » @ 183,42
+texte « Pro » @ 393,42
+bouton « A » ▾ @ 468,42
+icône ↶ @ 543,42
+bouton ● @ 615,42
+bouton ▶ « esta parte » @ 689,42
+bouton ▶ « la canción » @ 779,42
+icône (trois points reliés) @ 855,42
+bouton « 122  BPM » @ 73,114
+bouton « ? » @ 855,114
+onglet « Batería 16 pads » @ 76,186
+onglet « Acid 303 Bucle ácido » @ 234,186
+onglet « Voz Micro » @ 383,186
+onglet « Remix Separar » @ 513,186
+bouton « Bajo redondo » @ 651,186
+bouton « Sub puro » ⋮ @ 786,186
+icône « Sonido » ♪ [coupé] @ 868,186
+image → @ 889,187
+texte « Parte: A » @ 61,249
+bouton « Acordes » @ 109,321
+bouton « Bajo fantasma » @ 278,321
+texte « A tiempo 50 % » @ 472,321
+texte « 100 % » @ 619,321
+texte « Borrar » @ 723,321
+texte « comp. » @ 84,378
+bouton « 4 » @ 486,390
+bouton « 5 » [coupé] @ 853,390
+texte « Do♯ » [coupé] @ 84,435
+texte « Do1 » @ 84,468
+texte « Si » @ 84,510
+texte « La♯ » @ 84,552
+texte « La » @ 84,594
+texte « Sol♯ » @ 84,636
+texte « Sol » @ 84,678
+texte « Fa♯ » @ 84,720
+texte « Fa » @ 84,762
+texte « Mi » @ 84,804
+texte « Re♯ » [coupé] @ 84,835
+dessin [coupé] @ 492,634
+icône (liste) « Capítulos » @ 757,894
+texte « Los graves y el bombeo Capítulo 6/17 · Paso 2/2 · Pro » @ 364,894
+icône ⌄ @ 843,894
+texte « Te toca: en Mix, pon el efecto “Bombeo” en la pista Sub y luego en la pista Bajo: bajan en cada kick (sidechain). » @ 450,993
+texte « ▸ ¿Por qué? » @ 450,1053
+bouton (doigt qui touche) «   Lo hago yo » @ 450,1116
+bouton ▶ «  Escuchar el ejemplo » @ 232,1200
+bouton (œil) «  Muéstramelo » @ 667,1200
+icône ← «  Anterior » @ 97,1281
+icône « Siguiente  » → @ 795,1281
+onglet (ligne brisée et points) « Estructura » @ 85,1389
+onglet (touches de piano) « Sonidos » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋯ « Más » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentarios » @ 318,1479

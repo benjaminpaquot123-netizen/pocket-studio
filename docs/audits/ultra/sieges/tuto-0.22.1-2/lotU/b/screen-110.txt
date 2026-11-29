@@ -1,0 +1,37 @@
+Écran 110 (540x1170)
+icône (dossier ouvert) ✓ « Mijn project 1 » @ 107,42
+bouton « Eenvoudig » @ 260,42
+bouton ● @ 350,42
+bouton ▶ « dit deel » @ 422,42
+icône ⋮ @ 495,42
+bouton « 132 Tempo » @ 60,123
+bouton « ? » @ 495,123
+onglet « Acid 303 Acid-loop » [coupé] @ 87,204
+bouton « Bas Plaits » @ 219,204
+bouton « Akkoorden Korte klank » ⋮ @ 402,204
+image ← @ 10,205
+image → @ 529,205
+icône « Deel: A » ▾ @ 84,281
+texte « De riff Hoofdstuk 7/15 · Stap 1/3 · Makkelijk » @ 176,383
+icône (liste) « Hoofdstukken » @ 389,384
+icône ⌄ @ 483,384
+texte « Luister naar de riff van het voorbeeld, met zijn bas: dat ga jij schrijven. » @ 270,536
+texte « • Riff: een kort melodietje dat steeds terugkomt. » @ 270,650
+texte « ▸ Waarom? » @ 270,715
+bouton ■ «  Stoppen met luisteren » @ 270,784
+icône ← «  Vorige » @ 101,868
+icône « Volgende  » → @ 418,868
+icône ↶ « Ongedaan maken » @ 57,953
+image ↷ @ 157,940
+icône ▶ « het nummer » @ 276,953
+texte « 132 Tempo » @ 396,953
+icône ⋮ « Meer » @ 489,953
+onglet (lignes et note) « Mijn nummer » @ 49,1050
+onglet (quatre carrés) « Ritme » @ 160,1050
+onglet (touches de piano) « Klavier » [sélectionné] @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Delen » @ 491,1050
+texte « ●  REC » @ 297,1140
+texte « ✎  Noteren » @ 400,1140
+texte « ⋯ » @ 492,1140
+texte « Feedbackmodus » @ 130,1140

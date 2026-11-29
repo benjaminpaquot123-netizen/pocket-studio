@@ -1,0 +1,53 @@
+Écran 187 (540x1170)
+icône (dossier ouvert) ✓ « Mijn project 1 » @ 107,42
+bouton « Eenvoudig » @ 260,42
+bouton ● @ 350,42
+bouton ▶ « dit deel » @ 422,42
+icône ⋮ @ 495,42
+bouton « 132 Tempo » @ 60,123
+icône « Intro maat 1/128 » ▾ @ 222,123
+bouton « ? » @ 495,123
+icône « Deel: F · Opbouw » ▾ @ 151,198
+bouton « 4 » [coupé, sélectionné] @ 78,238
+texte « ▶ » [désactivé, coupé] @ 159,241
+bouton « Volgen » [coupé] @ 276,238
+texte « Maat 4/4 » @ 113,290
+texte « Handklap » @ 123,328
+bouton « 1 » [état « slag, kracht 90 % »] @ 67,399
+bouton [état « slag, kracht 91 % »] @ 124,399
+bouton [état « slag, kracht 92 % »] @ 182,399
+bouton [état « slag, kracht 93 % »] @ 240,399
+bouton « 2 » [état « slag, kracht 93 % »] @ 298,399
+bouton [état « slag, kracht 94 % »] @ 356,399
+bouton [état « slag, kracht 95 % »] @ 414,399
+bouton [état « slag, kracht 96 % »] @ 472,399
+bouton « 3 » [état « slag, kracht 97 % »] @ 67,470
+bouton [état « slag, kracht 98 % »] @ 124,470
+bouton [état « slag, kracht 98 % »] @ 182,470
+bouton [état « slag, kracht 99 % »] @ 240,470
+bouton « 4 » [état « leeg »] @ 298,470
+bouton [état « leeg »] @ 356,470
+bouton [état « leeg »] @ 414,470
+bouton [état « leeg »] @ 472,470
+texte « alles » @ 165,548
+texte « 1/2 » @ 248,548
+texte « 1/4 » @ 323,548
+texte « Vullen » @ 80,551
+texte « De overgangen: van het ene deel naar het andere Hoofdstuk 12/15 · Stap 1/2 · Makkelijk » @ 176,685
+icône (liste) « Hoofdstukken » @ 389,686
+icône ⌃ @ 483,686
+icône (rond coché) « Gelukt Volgende stap » → @ 270,857
+icône ↶ « Ongedaan maken » @ 57,953
+image ↷ @ 157,940
+icône ▶ « het nummer » @ 276,953
+texte « 132 Tempo » @ 396,953
+icône ⋮ « Meer » @ 489,953
+onglet (lignes et note) « Mijn nummer » @ 49,1050
+onglet (quatre carrés) « Ritme » [sélectionné] @ 160,1050
+onglet (touches de piano) « Klavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Delen » @ 491,1050
+texte « ●  REC » @ 297,1140
+texte « ✎  Noteren » @ 400,1140
+texte « ⋯ » @ 492,1140
+texte « Feedbackmodus » @ 130,1140

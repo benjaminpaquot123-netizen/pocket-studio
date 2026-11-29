@@ -1,0 +1,38 @@
+Écran 127 (540x1170)
+icône (dossier ouvert) ✓ « Mijn project 1 » @ 107,42
+bouton « Eenvoudig » @ 260,42
+bouton ● @ 350,42
+bouton ■ « dit deel » @ 422,42
+icône ⋮ @ 495,42
+bouton « 132 Tempo » @ 60,123
+icône (flèches en boucle) « A maat 1/8 » [désactivé] @ 193,123
+bouton « ? » @ 495,123
+image ← @ 10,189
+bouton « Bas Plaits » [coupé] @ 61,188
+bouton « Akkoorden Korte klank » @ 206,188
+bouton « Melodie Gefilterde » ⋮ @ 415,188
+image → @ 529,189
+texte « Je eerste deel: de Groove, je basisloop Hoofdstuk 8/15 · Stap 1/2 · Makkelijk » @ 176,303
+icône (liste) « Hoofdstukken » @ 389,303
+icône ⌄ @ 483,303
+texte « Luister een paar seconden naar je loop, dan naar het voorbeeld: dat is je ‘Groove’ (een loop waarop je wilt bewegen). Die kick die nooit stopt en die riff die rondgaat: dat is techno. » [coupé] @ 270,476
+texte « ▸ Waarom? » @ 270,574
+icône « Verder lezen » ⌄ @ 270,628
+bouton ■ «   Stoppen » @ 270,703
+bouton ▶ «  Luister naar het voorbeeld » @ 270,787
+icône ← «  Vorige » @ 101,868
+icône « Volgende  » → @ 418,868
+icône ↶ « Ongedaan maken » @ 57,953
+image ↷ @ 157,940
+icône ■ « het nummer » @ 276,953
+texte « 132 Tempo » @ 396,953
+icône ⋮ « Meer » @ 489,953
+onglet (lignes et note) « Mijn nummer » @ 49,1050
+onglet (quatre carrés) « Ritme » @ 160,1050
+onglet (touches de piano) « Klavier » [sélectionné] @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Delen » @ 491,1050
+texte « ●  REC » @ 297,1140
+texte « ✎  Noteren » @ 400,1140
+texte « ⋯ » @ 492,1140
+texte « Feedbackmodus » @ 130,1140

@@ -1,0 +1,58 @@
+Écran 162 (588x1278)
+icône (dossier ouvert) ✓ « Meu projeto 1 » @ 140,42
+bouton « Pro » @ 309,42
+bouton ● @ 384,42
+bouton ▶ « esta parte » @ 463,42
+icône (trois points reliés) @ 543,42
+bouton « 132 BPM » @ 46,123
+bouton « ? » @ 543,123
+onglet « Linha do tempo » [désactivé] @ 152,204
+onglet « Partes » [sélectionné] @ 347,204
+titre « A MÚSICA » [coupé, état « Expandido »] @ 154,284
+bouton « ? » [coupé] @ 243,284
+texte « Entender as partes Capítulo 9/16 · Etapa 2/7 · Pro » @ 202,343
+icône (liste) « Capítulos » @ 439,344
+icône ⌄ @ 531,344
+image (rond coché) @ 36,424
+texte « Ouça a Intro: a bateria sozinha, sem clap nem baixo. » @ 313,455
+texte « Energia » @ 68,526
+texte « Intro » @ 56,621
+texte « 16 » @ 56,653
+texte « Intro 2 » @ 140,621
+texte « 16 » @ 140,653
+texte « Drop » @ 255,621
+texte « 32 » @ 255,653
+texte « Break » @ 365,621
+texte « 12 » @ 365,653
+texte « Subida » @ 459,621
+texte « 4 » @ 459,653
+texte « Drop 2 » @ 87,694
+texte « 32 » @ 87,726
+texte « Fim » @ 189,694
+texte « 16 » @ 189,726
+texte «  Intro » @ 69,766
+texte «  Intro 2 » @ 175,766
+texte «  Drop » @ 282,766
+texte «  Break » @ 385,766
+texte «  Subida » @ 500,766
+texte «  Drop 2 » [coupé] @ 80,791
+texte «  Fim » [coupé] @ 181,791
+texte « ▸ Por quê? » @ 294,825
+icône « Continuar lendo » ⌄ @ 294,879
+bouton ▶ «  Ouvir o exemplo » @ 216,962
+icône ← @ 57,962
+bouton → « Próxima etapa  » @ 453,962
+icône ↶ « Desfazer » @ 63,1061
+icône ↷ « Refazer » [désactivé] @ 166,1061
+bouton ▶ « a música » @ 269,1061
+texte « 132 Andamento » @ 392,1061
+icône (trois points reliés) « Compartilhar » @ 520,1061
+onglet (ligne brisée et points) « Estrutura » [sélectionné] @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋯ « Mais » @ 534,1158
+texte « ●  REC » @ 356,1248
+texte « ✎  Anotar » @ 454,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 160,1248

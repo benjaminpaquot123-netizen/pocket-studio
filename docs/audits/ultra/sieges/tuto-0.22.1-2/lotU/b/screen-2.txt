@@ -1,0 +1,10 @@
+Écran 2 (540x1170)
+icône ← @ 54,48
+texte « Eenvoudig of Pro? » @ 306,48
+texte « De modus kiest ook het niveau van de tutorial. Je kunt altijd van modus wisselen met het label bovenaan. » @ 270,194
+bouton « Eenvoudig Om te beginnen: 5 tabbladen, grote knoppen en gewone woorden. Met de makkelijke tutorial » @ 270,552
+bouton « Pro Om verder te gaan: alle gereedschappen, structuur, klanken, mix en live. Met de Pro-tutorial » @ 270,929
+texte « ●  REC » @ 297,1140
+texte « ✎  Noteren » @ 400,1140
+texte « ⋯ » @ 492,1140
+texte « Feedbackmodus » @ 130,1140

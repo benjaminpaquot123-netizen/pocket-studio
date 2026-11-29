@@ -1,0 +1,35 @@
+Écran 216 (588x1278)
+— au-dessus : dialogue —
+image (rond coché) @ 146,54
+texte « Parabéns, deu certo! » @ 315,53
+— dessous —
+texte « Efeitos · pad 5 (Clap) » @ 244,62
+texte « Toque num clima para experimentar: você sempre pode voltar com Desfazer. » [coupé] @ 294,127
+texte « Segure o dedo num clima para ouvi-lo; solte e seu som volta. » @ 294,189
+texte « Pad XY, cima-baixo: » @ 172,260
+bouton « ? » @ 325,259
+bouton « Espaço » [sélectionné] @ 125,330
+bouton « Sujeira » @ 280,330
+bouton « Movimento » [coupé] @ 449,330
+texte « ↑ Distante » @ 294,394
+texte « ← Sombrio » @ 148,687
+texte « ↓ Seco » @ 294,687
+texte « Brilhante → » @ 440,687
+texte « Deslize o dedo para distorcer o som ao vivo. Dois toques: volta ao som original. » @ 294,751
+curseur [état « Neutro », à 50 %, poignée @ 112,838] @ 112,838
+texte « Cor » @ 112,896
+texte « Neutro » @ 112,930
+curseur [état « 0 », à 0 %, poignée @ 194,838] @ 233,838
+texte « Sujeira » @ 232,896
+texte « 0 » @ 232,930
+curseur [état « 0 », à 0 %, poignée @ 315,838] @ 354,838
+texte « Movimento » @ 354,896
+texte « 0 » @ 354,930
+curseur [état « 0 », à 0 %, poignée @ 437,838] @ 476,838
+texte « Espaço » @ 476,896
+texte « 0 » @ 476,930
+texte « Reverb e eco compartilhados » @ 250,979
+texte « Envio reverb » @ 262,1044
+texte « 41% » @ 496,1045
+curseur [état « 41% », à 41 %, poignée @ 250,1101] @ 294,1101
+texte « Fechar » @ 471,1206

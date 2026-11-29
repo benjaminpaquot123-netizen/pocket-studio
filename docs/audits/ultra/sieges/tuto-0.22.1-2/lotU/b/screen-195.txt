@@ -1,0 +1,32 @@
+Écran 195 (540x1170)
+icône (dossier ouvert) ✓ « Mijn project 1 » @ 107,42
+bouton « Eenvoudig » @ 260,42
+bouton ● @ 350,42
+bouton ▶ « dit deel » @ 422,42
+icône ⋮ @ 495,42
+bouton « 132 Tempo » @ 60,123
+icône « Intro maat 1/128 » ▾ @ 222,123
+bouton « ? » @ 495,123
+icône « Deel: D · Drop » ▾ @ 128,193
+texte « De effecten Hoofdstuk 13/15 · Stap 2/2 · Makkelijk » @ 176,292
+icône (liste) « Hoofdstukken » @ 389,293
+icône ⌄ @ 483,293
+texte « Luister naar de Drop: de riff gaat beetje bij beetje open en dan weer dicht, alsof je een deken weghaalt en teruglegt. Dat is het handgebaar van techno. » @ 270,491
+texte « ▸ Waarom? » @ 270,635
+bouton ■ «  Stoppen met luisteren » @ 270,784
+icône ← «  Vorige » @ 101,868
+icône « Volgende  » → @ 418,868
+icône ↶ « Ongedaan maken » @ 57,953
+image ↷ @ 157,940
+icône ▶ « het nummer » @ 276,953
+texte « 132 Tempo » @ 396,953
+icône ⋮ « Meer » @ 489,953
+onglet (lignes et note) « Mijn nummer » @ 49,1050
+onglet (quatre carrés) « Ritme » [sélectionné] @ 160,1050
+onglet (touches de piano) « Klavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Delen » @ 491,1050
+texte « ●  REC » @ 297,1140
+texte « ✎  Noteren » @ 400,1140
+texte « ⋯ » @ 492,1140
+texte « Feedbackmodus » @ 130,1140

@@ -1,0 +1,38 @@
+Écran 246 (588x1278)
+icône (dossier ouvert) ✓ « Meu projeto 1 » @ 140,42
+bouton « Pro » @ 309,42
+bouton ● @ 384,42
+bouton ▶ « esta parte » @ 463,42
+icône (trois points reliés) @ 543,42
+bouton « 132 BPM » @ 46,123
+icône « Intro comp. 1/128 » ▾ @ 202,123
+bouton (flèches en boucle) [état « desligado »] @ 462,123
+bouton « ? » @ 543,123
+image (courbe) @ 0,0
+texte « Volume-alvo » [coupé] @ 126,179
+bouton « ? » [coupé] @ 233,180
+bouton « Auto (estilo) · −9 LUFS » @ 219,246
+bouton « Club · −8 LUFS » [sélectionné] @ 168,327
+bouton « Streaming · −14 LUFS » @ 213,408
+texte « Compartilhe sua música Capítulo 16/16 · Etapa 2/2 · Pro » @ 202,526
+icône (liste) « Capítulos » @ 439,527
+icône ⌄ @ 531,527
+texte « Sua vez: toque em “Compartilhar” e envie sua música. “nenhum solo esquecido”: nenhuma faixa ficou em solo, tocando sozinha. » @ 294,702
+texte « ▸ Por quê? » @ 294,823
+bouton (doigt qui touche) «   Eu faço » @ 294,892
+icône ← «  Anterior » @ 112,976
+icône « Próximo  » → @ 475,976
+icône ↶ « Desfazer » @ 63,1061
+icône ↷ « Refazer » [désactivé] @ 166,1061
+bouton ▶ « a música » @ 269,1061
+texte « 132 Andamento » @ 392,1061
+icône (trois points reliés) « Compartilhar » @ 520,1061
+onglet (ligne brisée et points) « Estrutura » @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋯ « Mais » @ 534,1158
+texte « ●  REC » @ 356,1248
+texte « ✎  Anotar » @ 454,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 160,1248

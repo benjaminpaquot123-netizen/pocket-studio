@@ -1,0 +1,32 @@
+Écran 18 (540x1170)
+icône (dossier ouvert) ✓ « Mijn project 1 » @ 107,42
+bouton « Eenvoudig » @ 260,42
+bouton ● @ 350,42
+bouton ▶ « dit deel » @ 422,42
+icône ⋮ @ 495,42
+bouton « 132 Tempo » @ 60,123
+bouton « ? » @ 495,123
+icône « Deel: A » ▾ @ 84,188
+texte « De kick en het gerommel Hoofdstuk 2/15 · Stap 1/4 · Makkelijk » @ 176,303
+icône (liste) « Hoofdstukken » @ 389,303
+icône ⌄ @ 483,303
+texte « Voor je begint: je pads hebben al geluiden voor techno, met hun effecten. Op een pad betekent ‘FX’ dat er al een effect op staat. Verschijnt de kaart van de Techno-kit, dan is ‘Later’ genoeg: de tutorial werkt met deze geluiden. Je hoeft niets in te stellen. » [coupé] @ 270,499
+texte « ▸ Waarom? » @ 270,620
+icône « Verder lezen » ⌄ @ 270,674
+bouton ✓ «   Begrepen » @ 270,784
+icône ← «  Vorige » @ 101,868
+icône « Volgende  » → @ 418,868
+icône ↶ « Ongedaan maken » @ 57,953
+image ↷ @ 157,940
+icône ▶ « het nummer » @ 276,953
+texte « 132 Tempo » @ 396,953
+icône ⋮ « Meer » @ 489,953
+onglet (lignes et note) « Mijn nummer » @ 49,1050
+onglet (quatre carrés) « Ritme » [sélectionné] @ 160,1050
+onglet (touches de piano) « Klavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Delen » @ 491,1050
+texte « ●  REC » @ 297,1140
+texte « ✎  Noteren » @ 400,1140
+texte « ⋯ » @ 492,1140
+texte « Feedbackmodus » @ 130,1140

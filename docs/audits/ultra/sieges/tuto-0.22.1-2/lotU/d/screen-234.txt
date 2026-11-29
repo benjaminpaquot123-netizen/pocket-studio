@@ -1,0 +1,18 @@
+Écran 234 (588x1278)
+texte « What do you want to move? » @ 289,175
+texte « 1. Choose the track: » @ 150,238
+bouton « Drums » [sélectionné] @ 117,307
+bouton « Acid 303 » @ 270,307
+bouton « Bass » @ 414,307
+bouton « Chords » @ 120,388
+bouton « Melody » @ 269,388
+bouton « Remix » @ 412,388
+bouton « Shared reverb and echo » @ 204,469
+texte « 2. What moves on “Drums”: » @ 192,538
+texte « Drums » @ 107,589
+bouton « Filter (sweep) Adds a filter to this track and makes it open or close: the effect heard most. » @ 294,670
+bouton « Volume Louder or quieter: fades, entries, cuts. » @ 294,776
+bouton « reverb send More or less reverb: space, distance. » @ 294,869
+bouton « echo send More or less echo: repeats in time. » @ 294,962
+texte « See the 18 other settings » [coupé] @ 195,1015
+texte « Close » @ 489,1091

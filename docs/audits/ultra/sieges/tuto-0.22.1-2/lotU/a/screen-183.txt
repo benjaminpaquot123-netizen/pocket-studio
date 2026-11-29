@@ -1,0 +1,9 @@
+Écran 183 (588x1278)
+texte « È pronto » @ 108,477
+texte « Il-mio-brano-20261129-104527.m4a, una copia è anche in Music › BenStudio. » @ 294,555
+texte « Durata: 3 min 53 s » @ 119,604
+texte « Livello: come la musica in streaming (−14) » @ 228,637
+texte « Nessuna saturazione. » @ 134,670
+texte « File M4A: leggero, si ascolta su tutti i dispositivi. » @ 255,703
+texte « Vedi i miei file » @ 362,789
+texte « OK » @ 508,789

@@ -1,0 +1,75 @@
+Écran 21 (900x1509)
+icône (dossier ouvert) ✓ « Mi proyecto 1 Guardado » @ 192,42
+texte « Pro » @ 412,42
+bouton « A » ▾ @ 487,42
+icône ↶ @ 562,42
+icône ↷ [désactivé] @ 634,42
+bouton ● @ 706,42
+bouton ▶ « esta parte » @ 780,42
+icône (trois points reliés) @ 855,42
+bouton « 122  BPM » @ 73,114
+bouton « ? » @ 855,114
+onglet « Batería 16 pads » [sélectionné] @ 77,183
+onglet « Acid 303 Bucle ácido » @ 235,183
+onglet « Voz Micro » @ 384,183
+onglet « Remix Separar » @ 514,183
+bouton + «  Pista » @ 667,183
+texte « Parte: A » @ 61,243
+titre « PASOS: KICK » [coupé, état « Desplegado »] @ 341,274
+bouton « ? » [coupé] @ 244,274
+bouton « Todos los pads » [coupé] @ 755,276
+texte « Kick · Quedan 3 casillas punteadas aquí » @ 264,348
+bouton « 1 » [état « golpe, fuerza 100 % »] @ 90,433
+bouton [état « vacío »] @ 192,433
+bouton [état « vacío »] @ 294,433
+bouton [état « vacío »] @ 397,433
+bouton « 2 » [état « vacía, punteada: tócala »] @ 500,433
+bouton [état « vacío »] @ 603,433
+bouton [état « vacío »] @ 706,433
+bouton [état « vacío »] @ 809,433
+bouton « 3 » [état « vacía, punteada: tócala »] @ 90,514
+bouton [état « vacío »] @ 192,514
+bouton [état « vacío »] @ 294,514
+bouton [état « vacío »] @ 397,514
+bouton « 4 » [état « vacía, punteada: tócala »] @ 500,514
+bouton [état « vacío »] @ 603,514
+bouton [état « vacío »] @ 706,514
+bouton [état « vacío »] @ 809,514
+bouton « Golpes » [sélectionné] @ 103,600
+bouton « Redobles » @ 242,600
+bouton « Pan » @ 365,600
+bouton « Tono » @ 466,600
+bouton « Fuerza » @ 582,600
+texte « todo » @ 156,684
+texte « 1/2 » @ 231,684
+texte « 1/4 » @ 306,684
+texte « ⇠ » @ 542,684
+texte « ⇢ » @ 617,684
+texte « Borrar » @ 700,684
+texte « Rellenar » @ 79,684
+texte « Desplazamiento » @ 428,684
+texte « Toca una casilla para añadir un golpe, desliza el dedo para pintar varios. Mantén pulsado un golpe: fuerza y redobles (×2 a ×8). » [coupé] @ 450,753
+icône (liste) « Capítulos » @ 757,822
+texte « El kick: el bombo Capítulo 2/17 · Paso 2/2 · Pro » @ 364,822
+icône ⌄ @ 843,822
+texte « Te toca: pon 4 golpes por compás en 2 compases, más el golpe suave del paso 15 del compás 2: el “jack” de Chicago. » @ 450,921
+texte « ▸ ¿Por qué? » @ 450,981
+bouton ⊕ «   Pasar a 2 compases » @ 450,1044
+bouton ▶ «  Escuchar el ejemplo » @ 232,1128
+bouton (œil) «  Muéstramelo » @ 667,1128
+icône ← «  Anterior » @ 97,1209
+icône « Siguiente  » → @ 795,1209
+icône ↶ « Deshacer » @ 122,1293
+icône ↷ « Rehacer » [désactivé] @ 280,1293
+bouton ▶ « la canción » @ 441,1293
+texte « 122 Tempo » @ 609,1293
+icône (trois points reliés) « Compartir » @ 775,1293
+onglet (ligne brisée et points) « Estructura » @ 85,1389
+onglet (touches de piano) « Sonidos » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋯ « Más » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentarios » @ 318,1479

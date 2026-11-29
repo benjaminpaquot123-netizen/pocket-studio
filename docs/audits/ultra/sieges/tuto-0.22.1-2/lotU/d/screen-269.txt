@@ -1,0 +1,8 @@
+Écran 269 (588x1278)
+texte « It's ready » @ 118,493
+texte « My-song-club-20261129-104934.m4a, a copy is also in Music › BenStudio. » @ 294,571
+texte « −8.0 LUFS integrated · peak −3.9 dBTP » @ 213,620
+texte « M4A, 48 kHz, 256 kb/s · 3 min 53 s » @ 195,653
+texte « Target: Club · −8 LUFS » @ 139,686
+texte « See my files » @ 372,772
+texte « OK » @ 508,772

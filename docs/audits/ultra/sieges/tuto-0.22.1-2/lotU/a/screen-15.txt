@@ -1,0 +1,30 @@
+Écran 15 (588x1278)
+dessin @ 294,414
+texte « Tonalità del brano » @ 242,486
+texte « Chiudi » @ 512,486
+texte « Tonalità del brano: Fa · Frigia » @ 167,552
+texte « Scala » @ 52,597
+bouton « Maggiore » @ 96,663
+bouton « Minore » @ 234,663
+bouton « Dorica » @ 356,663
+bouton « Penta minore » @ 116,744
+bouton « Penta maggiore » @ 325,744
+bouton « Blues » @ 490,744
+bouton ✓ « Frigia » [sélectionné] @ 90,825
+bouton « Minore armonica » @ 279,825
+texte « Tonica » @ 58,891
+bouton « Do » @ 63,957
+bouton « Do♯ » @ 151,957
+bouton « Re » @ 239,957
+bouton « Mi♭ » @ 326,957
+bouton « Mi » @ 413,957
+bouton ✓ « Fa » [sélectionné] @ 508,957
+bouton « Fa♯ » @ 63,1038
+bouton « Sol » @ 150,1038
+bouton « La♭ » @ 237,1038
+bouton « La » @ 324,1038
+bouton « Si♭ » @ 411,1038
+bouton « Si » @ 498,1038
+image (rond coché) @ 58,1119
+texte « Fatto! Il colore del brano è scelto. » @ 283,1119
+bouton « Torna al tutorial » @ 294,1203

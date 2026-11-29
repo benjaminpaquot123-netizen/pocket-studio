@@ -1,0 +1,54 @@
+Écran 193 (900x1509)
+icône (dossier ouvert) ✓ « Mi proyecto 1 Guardado » @ 231,42
+texte « Pro » @ 490,42
+icône ↶ @ 562,42
+icône ↷ [désactivé] @ 634,42
+bouton ● @ 706,42
+bouton ▶ « esta parte » @ 780,42
+icône (trois points reliés) @ 855,42
+bouton « 122  BPM » @ 73,114
+bouton « ? » @ 855,114
+onglet « Línea de tiempo » [désactivé] @ 129,186
+onglet « Partes » [sélectionné] @ 290,186
+texte « Añadir: » @ 77,237
+bouton « + A · Groove » @ 141,300
+bouton « + B · Intro » @ 336,300
+bouton « + C · Subida » @ 529,300
+bouton « + D · Drop » @ 724,300
+bouton « + E · Break » @ 133,381
+bouton « + F · Drop 2 » @ 328,381
+bouton « + G · Fin » @ 511,381
+bouton « + Nueva parte (copia de G · Fin) » @ 239,462
+bouton « + Nueva parte vacía » @ 584,462
+bouton (barres de son) «   Lo que suena en la canción » @ 450,546
+titre « AJUSTES DE LA CANCIÓN » [état « Desplegado »] @ 450,612
+texte « Al final: » @ 78,678
+bouton « detenerse » [sélectionné] @ 202,678
+bouton « volver a empezar » @ 399,678
+texte « Durante la reproducción: » @ 165,760
+bouton « seguir la canción » [coupé, sélectionné] @ 412,756
+bouton « quedarme en mi parte » [coupé] @ 670,756
+icône (liste) « Capítulos » @ 757,822
+texte « Ordena tus partes Capítulo 12/17 · Paso 1/2 · Pro » @ 364,822
+icône ⌄ @ 843,822
+texte « Te toca: en “Estructura”, bajo “Añadir”, toca en orden Intro, Subida, Drop, Break, Subida, Drop 2 y Fin. » @ 450,921
+texte « ▸ ¿Por qué? » @ 450,981
+bouton (doigt qui touche) «   Lo hago yo » @ 450,1044
+bouton ▶ «  Escuchar el ejemplo » @ 232,1128
+bouton (œil) «  Muéstramelo » @ 667,1128
+icône ← «  Anterior » @ 97,1209
+icône « Siguiente  » → @ 795,1209
+icône ↶ « Deshacer » @ 122,1293
+icône ↷ « Rehacer » [désactivé] @ 280,1293
+bouton ▶ « la canción » @ 441,1293
+texte « 122 Tempo » @ 609,1293
+icône (trois points reliés) « Compartir » @ 775,1293
+onglet (ligne brisée et points) « Estructura » [sélectionné] @ 85,1389
+onglet (touches de piano) « Sonidos » @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋯ « Más » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentarios » @ 318,1479

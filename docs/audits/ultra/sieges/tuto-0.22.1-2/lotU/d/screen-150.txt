@@ -1,0 +1,47 @@
+Écran 150 (588x1278)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 111,42
+texte « Pro » @ 249,42
+bouton « A » ▾ @ 324,42
+bouton ● @ 399,42
+bouton ▶ « this part » @ 471,42
+icône (trois points reliés) @ 543,42
+bouton « 132  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Remix Split » [coupé] @ 67,186
+bouton « Bass Plaits » @ 173,186
+bouton « Chords Pluck » @ 292,186
+bouton « Melody Filtered lead » ⋮ @ 464,186
+image ← @ 10,187
+image → @ 577,187
+texte « Part: A » @ 55,249
+bouton (rond relié à des points) « 6-op FM · bank 2 DX7 sounds, series 2 » [coupé] @ 165,277
+bouton (rond relié à des points) « 6-op FM · bank 3 DX7 sounds, series 3 » [coupé] @ 423,277
+titre « TEXTURES » [état « Expanded »] @ 294,315
+bouton (hachures) « Formants Singing vowels » @ 165,388
+bouton (hachures) « Additive Organ and harmonics » @ 423,388
+bouton (hachures) « Wavetable 80s digital sounds » @ 165,487
+bouton (hachures) « Wave terrain A wandering wave » @ 423,487
+bouton (hachures) « String machine 70s strings » @ 165,586
+bouton (hachures) « Chords A whole chord per key » @ 423,586
+bouton (hachures) « Swarm A swarm of saws, very wide » @ 165,685
+titre « PHYSICAL » [état « Expanded »] @ 294,759
+bouton (téléphone qui vibre) « Plucked string Guitar, harp, plucked strings » [coupé] @ 165,810
+bouton (téléphone qui vibre) « Modal (percussion) Marimba, bells, wood » [coupé] @ 423,810
+icône (liste) « Chapters » @ 447,879
+texte « The riff Chapter 7/16 · Step 3/3 · Pro » @ 210,879
+icône ⌃ @ 531,879
+icône « Your turn: on the Melody track, tap “Set the track's sound ↓”: this button is at the very top of the notes page, just under “Keyboard” and “Notes” (scroll the page up to see it). Then raise the “Cutoff” and the “Resonance” by at least 15 each: the riff whistles and bites. Read » ⌃ @ 294,978
+icône ↶ « Undo » @ 72,1062
+icône ↷ « Redo » [désactivé] @ 180,1062
+bouton ▶ « the song » @ 288,1062
+texte « 132 Tempo » @ 402,1062
+icône (trois points reliés) « Share » @ 516,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sounds » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋯ « More » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

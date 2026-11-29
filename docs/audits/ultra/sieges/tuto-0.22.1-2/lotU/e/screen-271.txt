@@ -1,0 +1,29 @@
+Écran 271 (900x1509)
+dessin @ 450,339
+texte « ¿Listo para compartir? » @ 414,411
+icône ✕ @ 834,411
+champ « Nombre de la canción (y del proyecto) » contenu « Mi canción » @ 450,514
+icône ✕ @ 834,521
+texte « 3:09 » @ 66,601
+texte « 6 partes (con repeticiones: 7) » @ 263,606
+bouton ▶ «  Escuchar » @ 769,636
+texte « Volumen: −8,0, fuerte, como la música de club » @ 343,634
+texte « detalles » @ 564,670
+bouton « ? » @ 634,669
+interrupteur « Renombrar también el proyecto » [coché] @ 450,745
+bouton « Streaming » @ 287,835
+bouton « Club » [sélectionné] @ 421,835
+bouton « Auto (estilo) » @ 567,835
+texte « Volumen objetivo » @ 115,835
+bouton « ? » @ 685,835
+texte (rond coché) « Todo listo: ningún solo olvidado, ninguna pista silenciada. » @ 450,905
+bouton (clap de cinéma) «   Vídeo para redes sociales · 30 s » @ 450,975
+bouton (notes sur une pile) « Más archivos Pista por pista, MIDI, FLAC… en Mix » › @ 428,1071
+bouton « ? » @ 848,1071
+bouton (boîte, flèche vers le bas) « Compartir el proyecto (.zip) Para otro dispositivo o una copia de seguridad » › @ 428,1173
+bouton « ? » @ 848,1173
+bouton « M4A · para compartir » [sélectionné] @ 163,1269
+bouton « WAV · calidad máx. » @ 431,1269
+bouton (trois points reliés) «   Compartir » @ 450,1365
+bouton (dossier) « Mis archivos Encontrar y volver a enviar: M4A, WAV, vídeo, .zip » › @ 428,1467
+bouton « ? » @ 848,1467

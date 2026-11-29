@@ -1,0 +1,11 @@
+Écran 40 (540x1170)
+bouton « Remix Sporen scheiden: drums, bas, zang en de rest. » (quatre vagues) → [coupé] @ 270,3
+bouton (grille de pads) « Pad Live NIEUW Pads klaar om te spelen, je eigen geluiden, live-effecten. Het klinkt meteen. » → @ 270,135
+bouton ★ ★ ★ « Uitdagingen Luister naar een ritme, speel het na op de pads: win sterren. » → @ 270,369
+bouton (micro) « Mijn stem of gitaar opnemen De microfoon neemt op over je muziek, precies in de maat. » → @ 270,651
+bouton (chapeau de diplômé) « Ik leer Je maakt het hele nummer zelf, stap voor stap: ik leg uit en ik controleer. » → @ 270,953
+icône (drapeau) « Mijn eerste nummer, met de Gids » [coupé] @ 270,1106
+texte « ●  REC » @ 297,1140
+texte « ✎  Noteren » @ 400,1140
+texte « ⋯ » @ 492,1140
+texte « Feedbackmodus » @ 130,1140

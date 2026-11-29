@@ -1,0 +1,12 @@
+Écran 42 (540x1170)
+texte « BenStudio » @ 169,78
+texte « Wat wil je doen? » @ 196,146
+bouton ✓ « Doorgaan Eenvoudig Mijn project 1 Loop van 1 maat Opgeslagen zojuist » → @ 270,327
+bouton (étincelles) « Nieuw nummer Een stijl met één tik, of ‘Maak een nummer voor me’. » → @ 270,585
+bouton (dossier ouvert) « Mijn projecten Open een ander nummer, kopieer of hernoem het. » → @ 270,819
+bouton (quatre vagues) → « Remix Sporen scheiden: drums, bas, zang en de rest. » [coupé] @ 270,981
+bouton « ↓ nog 6 » @ 436,1056
+texte « ●  REC » @ 297,1140
+texte « ✎  Noteren » @ 400,1140
+texte « ⋯ » @ 492,1140
+texte « Feedbackmodus » @ 130,1140

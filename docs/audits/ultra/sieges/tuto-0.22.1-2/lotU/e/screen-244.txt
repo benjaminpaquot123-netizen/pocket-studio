@@ -1,0 +1,58 @@
+Écran 244 (900x1509)
+icône (dossier ouvert) ✓ « Mi proyecto 1 Guardado » @ 231,42
+texte « Pro » @ 490,42
+icône ↶ @ 562,42
+icône ↷ [désactivé] @ 634,42
+bouton ● @ 706,42
+bouton ▶ « esta parte » @ 780,42
+icône (trois points reliés) @ 855,42
+bouton « 122  BPM » @ 73,114
+icône « Drop 2 comp. 65/96 » ▾ @ 235,114
+bouton (flèches en boucle) « Bucle » [état « desactivado »] @ 748,114
+bouton « ? » @ 855,114
+image (courbe) @ 0,0
+texte « Curva nueva: dibújala abajo. » @ 200,171
+texte « Vaciar » @ 711,231
+texte « Acordes » @ 127,214
+icône (poubelle) @ 810,231
+texte « Filtro Corte » @ 110,251
+texte « Abre (brillante) o cierra (apagado) el sonido: el barrido de filtro. » @ 558,309
+bouton (curseurs) «  Ver el ajuste » @ 169,387
+bouton « Bucle » [sélectionné] @ 107,468
+bouton « Por parte » @ 241,468
+bouton « Canción » @ 389,468
+texte « La misma curva en cada vuelta del bucle (64 pasos). » @ 296,526
+texte « Para cambiar este ajuste en una parte de la canción (más fuerte al inicio…), elige “Canción”. » @ 450,576
+bouton (pinceau) « Dibujar » [sélectionné] @ 127,648
+bouton (courbe) « Línea » @ 274,648
+texte « Suavizar » @ 411,648
+icône (loupe −) [désactivé] @ 520,648
+icône (loupe +) @ 620,648
+texte « ×1 » @ 570,648
+texte « Dibuja con el dedo; dos toques rápidos borran un punto. “Suavizar” alisa un trazo tembloroso, “Deshacer” lo quita. » @ 450,747
+texte « 18,0 kHz » @ 94,821
+texte « 849 Hz » @ 97,911
+texte « 40 Hz » @ 103,1002
+texte « compás » @ 93,1051
+texte « 1 » @ 145,1050
+texte « 2 » @ 324,1050
+texte « 3 » @ 501,1050
+texte « 4 » @ 678,1050
+icône (liste) « Capítulos » @ 757,1110
+texte « Los efectos Capítulo 14/17 · Paso 2/2 · Pro » @ 364,1110
+icône ⌃ @ 843,1110
+icône « Te toca: automatiza el “Corte” del filtro de la pista “Acordes” en la Subida: “Automatizar un ajuste”, “Acordes”, “Filtro (barrido)”, “Por parte”, y una curva que sube. Leer » ⌃ @ 450,1209
+icône ↶ « Deshacer » @ 122,1293
+icône ↷ « Rehacer » [désactivé] @ 280,1293
+bouton ▶ « la canción » @ 441,1293
+texte « 122 Tempo » @ 609,1293
+icône (trois points reliés) « Compartir » @ 775,1293
+onglet (ligne brisée et points) « Estructura » @ 85,1389
+onglet (touches de piano) « Sonidos » @ 268,1389
+onglet (curseurs) « Mix » [sélectionné] @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋯ « Más » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentarios » @ 318,1479

@@ -1,0 +1,49 @@
+Écran 65 (540x1170)
+icône (dossier ouvert) ✓ « Mijn project 1 » @ 107,42
+bouton « Eenvoudig » @ 260,42
+bouton ● @ 350,42
+bouton ■ « dit deel » @ 422,42
+icône ⋮ @ 495,42
+bouton « 132 Tempo » @ 60,123
+icône (flèches en boucle) « A maat 1/1 » [désactivé] @ 193,123
+bouton « ? » @ 495,123
+icône « Deel: A » ▾ @ 84,198
+bouton « 3 » [état « leeg »] @ 67,269
+bouton [état « leeg »] @ 124,269
+bouton [allumé, état « slag, kracht 100 % »] @ 182,269
+bouton [état « leeg »] @ 240,269
+bouton « 4 » [état « leeg »] @ 298,269
+bouton [état « slag, kracht 100 % »] @ 356,269
+bouton [état « leeg »] @ 414,269
+bouton [état « leeg »] @ 472,269
+texte « alles » @ 165,350
+texte « 1/2 » @ 248,350
+texte « 1/4 » @ 323,350
+texte « Vullen » @ 80,350
+texte « ⇠ » @ 246,422
+texte « ⇢ » @ 321,422
+texte « Wissen » @ 423,422
+texte « Verschuiving » @ 129,422
+texte « Tik op een vakje voor een slag, schuif je vinger om er meerdere te tekenen. Lang drukken op een slag: kracht en rolls (×2 tot ×8). » @ 270,542
+texte « Lengte » [coupé] @ 87,650
+bouton « 1 maat » [coupé, sélectionné] @ 210,648
+bouton « 2 » [coupé] @ 323,648
+bouton « 3 » [coupé] @ 404,648
+texte « De hi-hats Hoofdstuk 4/15 · Stap 3/3 · Makkelijk » @ 176,726
+icône (liste) « Hoofdstukken » @ 389,727
+icône ⌃ @ 483,727
+icône « Luister een paar seconden naar al je drums, dan naar die van het voorbeeld. Lees » ⌃ @ 270,857
+icône ↶ « Ongedaan maken » @ 57,953
+image ↷ @ 157,940
+icône ■ « het nummer » @ 276,953
+texte « 132 Tempo » @ 396,953
+icône ⋮ « Meer » @ 489,953
+onglet (lignes et note) « Mijn nummer » @ 49,1050
+onglet (quatre carrés) « Ritme » [sélectionné] @ 160,1050
+onglet (touches de piano) « Klavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Delen » @ 491,1050
+texte « ●  REC » @ 297,1140
+texte « ✎  Noteren » @ 400,1140
+texte « ⋯ » @ 492,1140
+texte « Feedbackmodus » @ 130,1140

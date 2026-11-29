@@ -1,0 +1,28 @@
+Écran 14 (540x1170)
+dessin @ 270,36
+texte « Toonsoort van het nummer » @ 204,120
+texte « Sluiten » @ 450,120
+texte « Toonsoort van het nummer: geen » @ 246,203
+texte « Toonladder » @ 100,259
+bouton « Majeur » @ 90,331
+bouton « Mineur » @ 233,331
+bouton « Dorisch » @ 382,331
+bouton « Mineur-penta » @ 137,412
+bouton « Majeur-penta » @ 373,412
+bouton « Blues » @ 81,493
+bouton « Frygisch » @ 226,493
+bouton « Harmonisch mineur » @ 180,574
+texte « Grondtoon » @ 96,645
+bouton « C » @ 63,717
+bouton « C♯ » @ 150,717
+bouton « D » @ 237,717
+bouton « E♭ » @ 324,717
+bouton « E » @ 411,717
+bouton « F » @ 63,798
+bouton « F♯ » @ 150,798
+bouton « G » @ 237,798
+bouton « A♭ » @ 324,798
+bouton « A » @ 411,798
+bouton « B♭ » @ 63,879
+bouton « B » @ 150,879
+image (rond coché) @ 58,988

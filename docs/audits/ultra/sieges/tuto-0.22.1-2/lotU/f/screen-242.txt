@@ -1,0 +1,39 @@
+Écran 242 (588x1278)
+icône (dossier ouvert) ✓ « Meu projeto 1 » @ 140,42
+bouton « Pro » @ 309,42
+bouton ● @ 384,42
+bouton ▶ « esta parte » @ 463,42
+icône (trois points reliés) @ 543,42
+bouton « 132 BPM » @ 46,123
+icône « Intro comp. 1/128 » ▾ @ 202,123
+bouton (flèches en boucle) [état « desligado »] @ 462,123
+bouton « ? » @ 543,123
+image (courbe) @ 0,0
+texte « Volume-alvo » [coupé] @ 126,179
+bouton « ? » [coupé] @ 233,180
+bouton « Auto (estilo) · −9 LUFS » @ 219,246
+bouton « Club · −8 LUFS » @ 168,327
+bouton « Streaming · −14 LUFS » @ 213,408
+bouton « Apple Music · −16 LUFS » @ 227,489
+bouton « Livre » @ 479,489
+bouton « Desligada » [sélectionné] @ 134,570
+texte « O volume fica do jeito que você ajustar; a saída só fica protegida contra saturação. » @ 294,654
+bouton « Avançado: master pro Teto −1,0 dB · ataque e liberação · graves em mono · escuta A/B · referência » ⌄ [coupé] @ 294,752
+texte « A masterização Capítulo 15/16 · Etapa 1/1 · Pro » @ 202,852
+icône (liste) « Capítulos » @ 439,853
+icône ⌃ @ 531,853
+icône « A saída master tem um limitador embutido, sempre o último da cadeia (ele não aparece nos “Efeitos” dela): ele impede o som de passar do limite. Nada de OTT aqui (um compressor muito forte que aproxima os sons suaves dos fortes): ele esmagaria o ataque do kick. Sua vez: em “Saída master”, ajuste o “Volume-alvo” para “Club”: −8 LUFS (LUFS: o volume que se ouve; quanto mais perto de 0, mais alto; o streaming fica em −14), tão alto quanto num clube. Ler » ⌃ @ 294,965
+icône ↶ « Desfazer » @ 63,1061
+icône ↷ « Refazer » [désactivé] @ 166,1061
+bouton ▶ « a música » @ 269,1061
+texte « 132 Andamento » @ 392,1061
+icône (trois points reliés) « Compartilhar » @ 520,1061
+onglet (ligne brisée et points) « Estrutura » @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋯ « Mais » @ 534,1158
+texte « ●  REC » @ 356,1248
+texte « ✎  Anotar » @ 454,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 160,1248

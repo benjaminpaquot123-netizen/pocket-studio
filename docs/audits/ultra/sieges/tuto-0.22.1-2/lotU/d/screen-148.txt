@@ -1,0 +1,48 @@
+Écran 148 (588x1278)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 111,42
+texte « Pro » @ 249,42
+bouton « A » ▾ @ 324,42
+bouton ● @ 399,42
+bouton ▶ « this part » @ 471,42
+icône (trois points reliés) @ 543,42
+bouton « 132  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Remix Split » [coupé] @ 67,186
+bouton « Bass Plaits » @ 173,186
+bouton « Chords Pluck » @ 292,186
+bouton « Melody Filtered lead » ⋮ @ 464,186
+image ← @ 10,187
+image → @ 577,187
+texte « Part: A » @ 55,249
+texte « The track's sound (the same for all its notes) » @ 226,289
+titre « INSTRUMENT » [état « Expanded »] @ 156,363
+bouton « ? » @ 248,363
+onglet (curseurs) « Synth » @ 107,424
+onglet (rond relié à des points) « Plaits » [sélectionné] @ 245,424
+onglet (barres de son) « Sample » @ 391,424
+onglet (touches de piano) « Real instruments » [coupé] @ 510,424
+texte « 24 synthesis models from the Plaits module (Mutable Instruments): from analog sound to DX7-style FM, from strings to percussion. » @ 294,503
+titre « ANALOG » [état « Expanded »] @ 294,574
+bouton (curseurs) « Analog The classic synth » @ 165,647
+bouton (curseurs) « Analog + filter Two oscillators and a filter » [sélectionné] @ 423,654
+bouton (curseurs) « Waveshaper Soft to very distorted » @ 165,759
+bouton (curseurs) « Phase distortion Round or biting, Casio CZ style » @ 423,766
+bouton « Chiptune 8-bit video games » (curseurs) [coupé] @ 165,829
+icône (liste) « Chapters » @ 447,879
+texte « The riff Chapter 7/16 · Step 3/3 · Pro » @ 210,879
+icône ⌃ @ 531,879
+icône « Your turn: on the Melody track, tap “Set the track's sound ↓”: this button is at the very top of the notes page, just under “Keyboard” and “Notes” (scroll the page up to see it). Then raise the “Cutoff” and the “Resonance” by at least 15 each: the riff whistles and bites. Read » ⌃ @ 294,978
+icône ↶ « Undo » @ 72,1062
+icône ↷ « Redo » [désactivé] @ 180,1062
+bouton ▶ « the song » @ 288,1062
+texte « 132 Tempo » @ 402,1062
+icône (trois points reliés) « Share » @ 516,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sounds » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋯ « More » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

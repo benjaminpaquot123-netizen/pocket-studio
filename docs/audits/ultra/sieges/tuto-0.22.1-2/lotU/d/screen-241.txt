@@ -1,0 +1,48 @@
+Écran 241 (588x1278)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 150,42
+texte « Pro » @ 327,42
+bouton ● @ 399,42
+bouton ▶ « this part » @ 471,42
+icône (trois points reliés) @ 543,42
+bouton « 132  BPM » @ 73,114
+icône « Intro bar 1/128 » ▾ @ 220,114
+bouton (flèches en boucle) [état « off »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+icône (loupe −) [désactivé, coupé] @ 78,158
+texte « ×1 » [coupé] @ 128,150
+icône (loupe +) [coupé] @ 178,158
+texte « Draw with your finger; a double tap erases a point. “Smooth” evens out a shaky line, “Undo” takes it back. » @ 294,242
+texte « 18.0 kHz » @ 82,316
+texte « 849 Hz » @ 85,406
+texte « 40 Hz » @ 91,497
+texte « beat » @ 81,547
+texte « 1 » @ 133,545
+texte « 2 » @ 240,545
+texte « 3 » @ 345,545
+texte « 4 » @ 450,545
+titre « MASTER OUTPUT » [état « Expanded »] @ 176,644
+bouton « ? » @ 289,644
+texte « Volume: — » @ 97,690
+texte « Master volume » @ 253,763
+texte « −6.0 dB » @ 505,763
+curseur [coupé, état « −6.0 dB », à 60 %, poignée @ 347,819] @ 294,819
+icône (liste) « Chapters » @ 447,879
+texte « Effects Chapter 13/16 · Done · Pro » @ 210,879
+icône ⌃ @ 531,879
+icône (coupe) « Well done, chapter finished! » @ 195,978
+icône « Next chapter » → @ 468,978
+icône ↶ « Undo » @ 72,1062
+icône ↷ « Redo » [désactivé] @ 180,1062
+bouton ▶ « the song » @ 288,1062
+texte « 132 Tempo » @ 402,1062
+icône (trois points reliés) « Share » @ 516,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sounds » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋯ « More » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

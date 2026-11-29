@@ -1,0 +1,39 @@
+Écran 182 (540x1170)
+icône (dossier ouvert) ✓ « Mijn project 1 » @ 107,42
+bouton « Eenvoudig » @ 260,42
+bouton ● @ 350,42
+bouton ▶ « dit deel » @ 422,42
+icône ⋮ @ 495,42
+bouton « 132 Tempo » @ 60,123
+icône « Intro maat 1/128 » ▾ @ 222,123
+bouton « ? » @ 495,123
+bouton « Akkoorden van het nummer B · Intro Fm  Fm  Fm  Fm  Fm  Fm  Fm  Fm C · Intro 2 Fm  Fm  Fm  G♭  Fm  Fm  Fm  G♭ D · Drop Fm  Fm  Fm  G♭  Fm  Fm  Fm  G♭ E · Break Fm  Fm  Fm  G♭  Fm  Fm  Fm  G♭ F · Opbouw Fm  Fm  Fm  G♭ G · Drop 2 Fm  Fm  Fm  G♭  Fm  Fm  Fm  G♭ … en nog 1 deel Tik om de akkoorden van het hele nummer te wijzigen. » [coupé] @ 270,179
+icône ▶ [coupé] @ 78,230
+texte « B · Intro 16 maten » [coupé] @ 198,230
+icône − [désactivé, coupé] @ 318,236
+icône + [désactivé, coupé] @ 390,236
+icône ⋮ [coupé] @ 462,236
+texte « De overgangen: van het ene deel naar het andere Hoofdstuk 12/15 · Stap 1/2 · Makkelijk » @ 176,362
+icône (liste) « Hoofdstukken » @ 389,363
+icône ⌄ @ 483,363
+texte « Jouw beurt: tik op ‘Naar deel Opbouw’. » @ 270,533
+texte « ▸ Waarom? » @ 270,608
+bouton ⊕ «   Naar deel ‘Opbouw’ » @ 270,677
+bouton ▶ «  Luister naar het voorbeeld » @ 142,774
+bouton (œil) «  Laat zien » @ 397,774
+icône ← «  Vorige » @ 101,868
+icône « Volgende  » → @ 418,868
+icône ↶ « Ongedaan maken » @ 57,953
+image ↷ @ 157,940
+icône ▶ « het nummer » @ 276,953
+texte « 132 Tempo » @ 396,953
+icône ⋮ « Meer » @ 489,953
+onglet (lignes et note) « Mijn nummer » [sélectionné] @ 49,1050
+onglet (quatre carrés) « Ritme » @ 160,1050
+onglet (touches de piano) « Klavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Delen » @ 491,1050
+texte « ●  REC » @ 297,1140
+texte « ✎  Noteren » @ 400,1140
+texte « ⋯ » @ 492,1140
+texte « Feedbackmodus » @ 130,1140

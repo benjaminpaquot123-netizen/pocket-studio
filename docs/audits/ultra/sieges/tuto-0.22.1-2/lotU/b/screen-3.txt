@@ -1,0 +1,12 @@
+Écran 3 (540x1170)
+icône ← @ 60,48
+texte « Ik leer » @ 153,48
+texte « Je maakt het hele nummer zelf, stap voor stap: ik leg uit en ik controleer. » @ 270,168
+texte « Kies je stijl » @ 103,275
+bouton « Techno 132 BPM » → @ 270,375
+bouton « Detroit techno 126 BPM » → @ 270,508
+bouton « Acid techno 138 BPM » → @ 270,641
+bouton « Hard techno 150 BPM » → @ 270,774
+bouton « Industriële techno 136 BPM » → @ 270,907
+bouton « Retro techno 128 BPM » → @ 270,1040
+bouton « Acidcore 185 BPM » → [coupé] @ 270,1134

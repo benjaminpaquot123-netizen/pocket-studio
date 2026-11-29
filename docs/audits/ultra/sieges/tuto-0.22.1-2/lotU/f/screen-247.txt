@@ -1,0 +1,23 @@
+Écran 247 (588x1278)
+dessin @ 294,150
+texte « Pronto para compartilhar? » @ 258,234
+icône ✕ @ 522,234
+champ « Nome da música (e do projeto) » contenu « Minha música » @ 294,355
+icône ✕ @ 522,363
+texte « 3:53 » @ 71,450
+texte « 7 partes » @ 181,452
+texte « Volume: −8,0, alto, como música de balada » @ 197,509
+bouton ▶ «  Ouvir » @ 467,512
+texte « detalhes » @ 256,570
+bouton « ? » @ 342,570
+interrupteur « “Compartilhar” também renomeia o projeto “Meu projeto 1”. » [coché] @ 294,649
+texte « Volume-alvo » @ 114,739
+bouton « Streaming » @ 303,739
+bouton « Club » [sélectionné] @ 463,739
+bouton « Auto (estilo) » @ 137,820
+bouton « ? » @ 276,820
+bouton « M4A · para compartilhar » [sélectionné] @ 220,928
+bouton « WAV · qualidade máx. » @ 202,1009
+bouton (trois points reliés) «   Compartilhar » @ 294,1105
+bouton (dossier) « Meus arquivos Encontrar e enviar de novo: M4A, WAV, vídeo, .zip » › @ 271,1221
+bouton « ? » @ 535,1221

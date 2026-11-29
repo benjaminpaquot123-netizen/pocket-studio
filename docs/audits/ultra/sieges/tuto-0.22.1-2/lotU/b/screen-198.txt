@@ -1,0 +1,48 @@
+Écran 198 (540x1170)
+icône (dossier ouvert) ✓ « Mijn project 1 » @ 107,42
+bouton « Eenvoudig » @ 260,42
+bouton ● @ 350,42
+bouton ▶ « dit deel » @ 422,42
+icône ⋮ @ 495,42
+bouton « 132 Tempo » @ 60,123
+icône « Intro maat 1/128 » ▾ @ 222,123
+bouton « ? » @ 495,123
+texte « Jouw beurt: zet harder wat je moet horen, zachter wat stoort. Tik op ▶ om een spoor alleen te horen. » [coupé] @ 273,169
+bouton « Drums ▸ » [état « gesloten »] @ 75,240
+curseur [état « Normaal », à 80 %, poignée @ 84,334] @ 84,417
+texte « Normaal » @ 84,578
+bouton (haut-parleur et ondes) [coupé, allumé, état « aan »] @ 61,630
+bouton ▶ @ 121,630
+texte « Bas » @ 216,240
+curseur [état « Normaal », à 80 %, poignée @ 216,334] @ 216,417
+texte « Normaal » @ 216,578
+bouton (haut-parleur et ondes) [coupé, allumé, état « aan »] @ 202,630
+bouton ▶ @ 253,630
+texte « Akkoorden » @ 339,240
+curseur [état « Normaal », à 80 %, poignée @ 339,334] @ 339,417
+texte « Normaal » @ 339,578
+bouton (haut-parleur et ondes) [coupé, allumé, état « aan »] @ 325,630
+bouton ▶ @ 376,630
+texte « Melodie » [coupé] @ 451,240
+curseur [coupé, état « Normaal », à 80 %, poignée @ 444,334] @ 444,417
+texte « Normaal » [coupé] @ 444,578
+bouton (haut-parleur et ondes) [coupé, allumé, état « aan »] @ 444,630
+bouton › @ 498,449
+texte « De mix: de volumes Hoofdstuk 14/15 · Stap 1/1 · Makkelijk » @ 176,726
+icône (liste) « Hoofdstukken » @ 389,727
+icône ⌃ @ 483,727
+icône « Nu jij: zet in het tabblad ‘Mix’ de schuiven van de sporen ‘Akkoorden’ en ‘Melodie’ een beetje lager. Lees » ⌃ @ 270,857
+icône ↶ « Ongedaan maken » @ 57,953
+image ↷ @ 157,940
+icône ▶ « het nummer » @ 276,953
+texte « 132 Tempo » @ 396,953
+icône ⋮ « Meer » @ 489,953
+onglet (lignes et note) « Mijn nummer » @ 49,1050
+onglet (quatre carrés) « Ritme » @ 160,1050
+onglet (touches de piano) « Klavier » @ 271,1050
+onglet (curseurs) « Mix » [sélectionné] @ 381,1050
+onglet (trois points reliés) « Delen » @ 491,1050
+texte « ●  REC » @ 297,1140
+texte « ✎  Noteren » @ 400,1140
+texte « ⋯ » @ 492,1140
+texte « Feedbackmodus » @ 130,1140

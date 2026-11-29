@@ -1,0 +1,51 @@
+Écran 255 (900x1509)
+icône (dossier ouvert) ✓ « Mi proyecto 1 Guardado » @ 231,42
+texte « Pro » @ 490,42
+icône ↶ @ 562,42
+icône ↷ [désactivé] @ 634,42
+bouton ● @ 706,42
+bouton ▶ « esta parte » @ 780,42
+icône (trois points reliés) @ 855,42
+bouton « 122  BPM » @ 73,114
+icône « Drop 2 comp. 65/96 » ▾ @ 235,114
+bouton (flèches en boucle) « Bucle » [état « desactivado »] @ 748,114
+bouton « ? » @ 855,114
+image (courbe) @ 0,0
+titre « SALIDA GENERAL » [état « Desplegado »] @ 175,177
+bouton « ? » @ 287,177
+texte « Volumen: — » @ 103,223
+texte « Volumen general » @ 409,296
+texte « −6,0 dB » @ 817,296
+curseur [état « −6,0 dB », à 60 %, poignée @ 534,362] @ 450,362
+texte « Sin saturación: todo bien. » @ 157,423
+texte « Detalles » @ 99,485
+bouton « ? » @ 234,554
+texte « Volumen objetivo » @ 127,555
+bouton « Auto (estilo) · −9 LUFS » @ 181,624
+bouton « Club · −8 LUFS » @ 430,624
+bouton « Streaming · −14 LUFS » @ 673,624
+bouton « Apple Music · −16 LUFS » @ 187,705
+bouton « Libre » @ 391,705
+bouton « Desactivado » [sélectionné] @ 539,705
+texte « El volumen se queda como lo ajustas; la salida solo se protege contra la saturación. » @ 422,766
+bouton « Avanzado: máster pro Techo −1,0 dB · ataque y liberación · graves en mono · escucha A/B · referencia » ⌄ @ 450,829
+bouton « Efectos Ninguno » ⌄ @ 450,916
+bouton « Analizador de espectro » @ 185,1002
+icône (liste) « Capítulos » @ 757,1110
+texte « El mastering Capítulo 16/17 · Paso 1/1 · Pro » @ 364,1110
+icône ⌃ @ 843,1110
+icône « Te toca: en “Salida general”, pon “Volumen objetivo” en “Club”: tu tema suena tan fuerte como en un club (hacia −8 LUFS). Leer » ⌃ @ 450,1209
+icône ↶ « Deshacer » @ 122,1293
+icône ↷ « Rehacer » [désactivé] @ 280,1293
+bouton ▶ « la canción » @ 441,1293
+texte « 122 Tempo » @ 609,1293
+icône (trois points reliés) « Compartir » @ 775,1293
+onglet (ligne brisée et points) « Estructura » @ 85,1389
+onglet (touches de piano) « Sonidos » @ 268,1389
+onglet (curseurs) « Mix » [sélectionné] @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋯ « Más » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentarios » @ 318,1479

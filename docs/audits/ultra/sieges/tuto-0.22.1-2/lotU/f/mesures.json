@@ -1,0 +1,47 @@
+{
+  "siege": "f",
+  "niveau": "3",
+  "options": {
+    "lang": "pt-BR",
+    "device": "phone",
+    "font": "130",
+    "fresh": "reel",
+    "gestes.max": "300",
+    "mission": "tuto-pro",
+    "timeout.minutes": "120",
+    "niveau": "3"
+  },
+  "mesures": {
+    "gestes": 238,
+    "images": 42,
+    "gestes_premier_son": 4,
+    "gestes_premier_partage": null,
+    "touchers_a_vide": 39,
+    "touchers_desactives": 0,
+    "retours": 0,
+    "retours_immediats": 0,
+    "ecrans": 260,
+    "ecrans_revisites": 55,
+    "defilements_sans_toucher": 12,
+    "appels_aide": 0,
+    "abandon": null,
+    "gels": 0,
+    "moteur_absent": 0,
+    "refus_pouce": 0,
+    "constats_layout": 263,
+    "plantage": false,
+    "fin": "fin",
+    "premier_ecran_s": {
+      "reel": 0.4,
+      "simule": 2.4,
+      "jvm": 683.0,
+      "travail_de_fond": false,
+      "vide": false,
+      "attente_banc": 0.0,
+      "verdict": "-"
+    }
+  },
+  "mission": "tuto-pro",
+  "resultat": "reussie",
+  "pourquoi": "« techno » en Pro : 51 étape(s), 15 chapitre(s) entier(s) sur 16"
+}

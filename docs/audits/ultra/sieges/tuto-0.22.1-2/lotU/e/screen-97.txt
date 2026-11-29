@@ -1,0 +1,58 @@
+Écran 97 (900x1509)
+icône (dossier ouvert) ✓ « Mi proyecto 1 Guardado » @ 183,42
+texte « Pro » @ 393,42
+bouton « A » ▾ @ 468,42
+icône ↶ @ 543,42
+bouton ● @ 615,42
+bouton ▶ « esta parte » @ 689,42
+bouton ▶ « la canción » @ 779,42
+icône (trois points reliés) @ 855,42
+bouton « 122  BPM » @ 73,114
+bouton « ? » @ 855,114
+onglet « Batería 16 pads » @ 76,186
+onglet « Acid 303 Bucle ácido » @ 234,186
+onglet « Voz Micro » @ 383,186
+onglet « Remix Separar » @ 513,186
+bouton « Bajo redondo » ⋮ @ 669,186
+icône ♪ « Sonido » [coupé] @ 819,186
+image → @ 889,187
+texte « Parte: A » @ 61,249
+bouton « Acordes » @ 109,321
+bouton « Bajo fantasma » @ 278,321
+texte « A tiempo 50 % » @ 472,321
+texte « 100 % » @ 619,321
+texte « Borrar » @ 723,321
+bouton « Bajo · compás 4/8 Todas las notas punteadas están colocadas » @ 450,402
+texte « comp. » @ 84,459
+bouton « 4 » @ 486,471
+bouton « 5 » [coupé] @ 853,471
+texte « Re♯ » @ 84,525
+texte « Re » @ 84,567
+texte « Do♯ » @ 84,609
+texte « Do2 » @ 84,651
+texte « Si » @ 84,693
+texte « La♯ » @ 84,735
+texte « La » @ 84,777
+texte « Sol♯ » @ 84,819
+texte « Sol » @ 84,861
+texte « Fa♯ » @ 84,903
+texte « Fa » @ 84,945
+texte « Mi » @ 84,987
+texte « Re♯ » @ 84,1029
+texte « Re » @ 84,1071
+texte « Do♯ » @ 84,1113
+dessin [coupé] @ 492,819
+icône (liste) « Capítulos » @ 757,1182
+texte « El bajo Capítulo 5/17 · Hecho · Pro » @ 364,1182
+icône ⌃ @ 843,1182
+icône (coupe) « ¡Bravo, capítulo terminado! » @ 328,1281
+icône « Capítulo siguiente » → @ 757,1281
+onglet (ligne brisée et points) « Estructura » @ 85,1389
+onglet (touches de piano) « Sonidos » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋯ « Más » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentarios » @ 318,1479

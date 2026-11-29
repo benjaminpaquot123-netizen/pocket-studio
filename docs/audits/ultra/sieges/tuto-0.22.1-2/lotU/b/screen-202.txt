@@ -1,0 +1,26 @@
+Écran 202 (540x1170)
+icône (dossier ouvert) ✓ « Mijn project 1 » @ 107,42
+bouton « Eenvoudig » @ 260,42
+bouton ● @ 350,42
+bouton ▶ « dit deel » @ 422,42
+icône ⋮ @ 495,42
+texte « Nu jij: tik op ‘Delen’: de app maakt een geluidsbestand van je nummer, om te versturen. ‘M4A’ maakt een licht bestand voor je vrienden, ‘WAV’ houdt studiokwaliteit. Daarna zegt ‘Niveau’ of je nummer luid of zacht klinkt (‘−14’: zo luid als muziek op streamingdiensten), en ‘Geen oversturing’ betekent dat het niet kraakt, ‘geen vergeten solo’ dat geen spoor in zijn eentje speelt. » @ 270,353
+texte « ▸ Waarom? » @ 270,658
+icône « Inklappen » ⌃ @ 270,712
+bouton (doigt qui touche) «   Ik doe het » @ 270,784
+icône ← «  Vorige » @ 101,868
+icône « Volgende  » → @ 418,868
+icône ↶ « Ongedaan maken » @ 57,953
+image ↷ @ 157,940
+icône ▶ « het nummer » @ 276,953
+texte « 132 Tempo » @ 396,953
+icône ⋮ « Meer » @ 489,953
+onglet (lignes et note) « Mijn nummer » @ 49,1050
+onglet (quatre carrés) « Ritme » @ 160,1050
+onglet (touches de piano) « Klavier » @ 271,1050
+onglet (curseurs) « Mix » [sélectionné] @ 381,1050
+onglet (trois points reliés) « Delen » @ 491,1050
+texte « ●  REC » @ 297,1140
+texte « ✎  Noteren » @ 400,1140
+texte « ⋯ » @ 492,1140
+texte « Feedbackmodus » @ 130,1140

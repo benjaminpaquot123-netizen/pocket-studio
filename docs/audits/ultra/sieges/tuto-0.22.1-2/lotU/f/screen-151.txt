@@ -1,0 +1,50 @@
+Écran 151 (588x1278)
+icône (dossier ouvert) ✓ « Meu projeto 1 » @ 100,42
+bouton « Pro » @ 230,42
+bouton « A » ▾ @ 308,42
+bouton ● @ 384,42
+bouton ▶ « esta parte » @ 463,42
+icône (trois points reliés) @ 543,42
+bouton « 132 BPM » @ 46,123
+bouton « ? » @ 543,123
+bouton « Baixo Plaits » @ 90,204
+bouton « Acordes Pluck » @ 238,204
+bouton « Melodia Lead filtrado » ⋮ @ 446,204
+image ← @ 10,205
+image → @ 577,205
+texte « Parte: A » @ 74,273
+bouton ◎ « Hi-hat Hi-hat analógico » [coupé] @ 165,314
+dessin @ 294,370
+texte « Ressonância » @ 276,370
+texte « 79 » @ 519,371
+curseur [état « 79 », à 78 %, poignée @ 441,427] @ 294,427
+dessin @ 294,513
+texte « Corte » @ 276,513
+texte « 77 » @ 519,514
+curseur [état « 77 », à 77 %, poignée @ 435,570] @ 294,570
+dessin @ 294,647
+texte « Morph » @ 276,647
+texte « 70 » @ 528,648
+curseur [état « 70 », à 70 %, poignée @ 400,716] @ 294,716
+dessin @ 294,783
+texte « Decay » @ 276,783
+texte « 70 » @ 528,785
+texte « O riff Capítulo 7/16 · Feito · Pro » @ 202,852
+icône (liste) « Capítulos » @ 439,853
+icône ⌃ @ 531,853
+icône (coupe) « Muito bem, capítulo concluído! » @ 172,965
+icône « Próximo capítulo » → @ 445,965
+icône ↶ « Desfazer » @ 63,1061
+icône ↷ « Refazer » [désactivé] @ 166,1061
+bouton ▶ « a música » @ 269,1061
+texte « 132 Andamento » @ 392,1061
+icône (trois points reliés) « Compartilhar » @ 520,1061
+onglet (ligne brisée et points) « Estrutura » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋯ « Mais » @ 534,1158
+texte « ●  REC » @ 356,1248
+texte « ✎  Anotar » @ 454,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 160,1248

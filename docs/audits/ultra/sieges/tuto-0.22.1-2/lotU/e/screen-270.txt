@@ -1,0 +1,49 @@
+Écran 270 (900x1509)
+icône (dossier ouvert) ✓ « Mi canción Guardado » @ 231,42
+texte « Pro » @ 490,42
+icône ↶ @ 562,42
+icône ↷ [désactivé] @ 634,42
+bouton ● @ 706,42
+bouton ▶ « esta parte » @ 780,42
+icône (trois points reliés) @ 855,42
+bouton « 122  BPM » @ 73,114
+icône « Drop 2 comp. 65/96 » ▾ @ 235,114
+bouton (flèches en boucle) « Bucle » [état « desactivado »] @ 748,114
+bouton « ? » @ 855,114
+image (courbe) @ 0,0
+texte « Fuerte, como en un club (−8 LUFS), medido en el pasaje más fuerte. La salida sube suavemente hasta llegar; la exportación se acerca todo lo que puede sin aplastar el sonido. » @ 450,195
+texte « Fundido final » @ 106,263
+bouton « Ninguno » @ 110,326
+bouton « Corto (3 s) » [sélectionné] @ 267,326
+bouton « Largo (8 s) » @ 435,326
+bouton « Avanzado Pista por pista · FLAC · MIDI · 48 kHz · 24 bits » ⌄ @ 450,411
+bouton « Crear el archivo del tema » @ 450,497
+texte « Guardado en Música › BenStudio: Mi-canción-club-20261129-105933.m4a » @ 383,558
+texte « ✓ Listo para compartir » @ 158,599
+texte « Duración: 3 min 9 s » @ 130,630
+texte « Nivel: en el objetivo (Club) » @ 163,660
+texte « Pico: bajo el límite, sin saturación » @ 194,690
+texte « M4A, 48 kHz, 256 kb/s » @ 146,720
+texte « −8,0 LUFS integrados · pico −3,4 dBTP » @ 219,767
+bouton « ? » @ 417,767
+texte « Objetivo: Club · −8 LUFS » @ 154,814
+bouton « Compartir » @ 450,876
+texte « ¡Casi terminado! » @ 118,942
+bouton ▶ «  Escuchar mi canción » @ 450,1005
+texte « Te queda 1 paso. Tócalo para ir: » @ 180,1065
+bouton « Capítulo 17/17 · Comparte tu tema Te toca: toca “Compartir” y envía tu tema. » → @ 450,1126
+bouton ← «  Volver al paso » @ 450,1209
+icône ↶ « Deshacer » @ 122,1293
+icône ↷ « Rehacer » [désactivé] @ 280,1293
+bouton ▶ « la canción » @ 441,1293
+texte « 122 Tempo » @ 609,1293
+icône (trois points reliés) « Compartir » @ 775,1293
+onglet (ligne brisée et points) « Estructura » @ 85,1389
+onglet (touches de piano) « Sonidos » @ 268,1389
+onglet (curseurs) « Mix » [sélectionné] @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋯ « Más » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentarios » @ 318,1479

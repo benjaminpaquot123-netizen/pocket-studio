@@ -1,0 +1,9 @@
+Écran 206 (540x1170)
+texte « Het is klaar » @ 140,337
+texte « Mijn-nummer-20261129-104616.m4a, er staat ook een kopie in Muziek › BenStudio. » @ 270,449
+texte « Duur: 3 min 53 s » @ 134,535
+texte « Niveau: zoals muziek op streamingdiensten (−14) » @ 270,595
+texte « Geen oversturing. » @ 144,655
+texte « M4A-bestand: licht, speelt op elk apparaat. » @ 270,715
+texte « Mijn bestanden bekijken » @ 220,823
+texte « OK » @ 460,823

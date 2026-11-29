@@ -1,0 +1,63 @@
+Écran 168 (900x1509)
+icône (dossier ouvert) ✓ « Mi proyecto 1 Guardado » @ 231,42
+texte « Pro » @ 490,42
+icône ↶ @ 562,42
+icône ↷ [désactivé] @ 634,42
+bouton ● @ 706,42
+bouton ▶ « esta parte » @ 780,42
+icône (trois points reliés) @ 855,42
+bouton « 122  BPM » @ 73,114
+bouton « ? » @ 855,114
+onglet « Línea de tiempo » [désactivé] @ 129,186
+onglet « Partes » [sélectionné] @ 290,186
+titre « LA CANCIÓN » [état « Desplegado »] @ 152,279
+bouton « ? » @ 240,279
+texte « La línea de tiempo pone tus partes en orden, cada una con su duración en compases. Añádelos en orden. » @ 450,340
+texte « Añadir: » @ 77,394
+bouton « + A · Groove » @ 141,457
+bouton « + Nueva parte (copia de A · Groove) » @ 468,457
+bouton « + Nueva parte vacía » @ 180,534
+texte « Entender las partes Capítulo 10/17 · Paso 1/5 · Pro » @ 364,615
+icône (liste) « Capítulos » @ 757,615
+icône ⌄ @ 843,615
+texte « Escucha la Intro: la batería sola, sin bajo ni piano. En el mapa, el Break es la pausa del tema. » @ 450,714
+texte « Energía » @ 58,771
+texte « Intro » @ 91,864
+texte « 16 » @ 91,888
+texte « Subida » @ 204,864
+texte « 8 » @ 204,888
+texte « Drop » @ 317,864
+texte « 16 » @ 317,888
+texte « Break » @ 460,864
+texte « 16 » @ 460,888
+texte « Subida » @ 573,864
+texte « 8 » @ 573,888
+texte « Drop 2 » @ 686,864
+texte « 16 » @ 686,888
+texte « Fin » @ 91,933
+texte « 16 » @ 91,957
+texte «  Intro » @ 61,994
+texte «  Subida » @ 152,994
+texte «  Drop » @ 243,994
+texte «  Break » @ 328,994
+texte «  Drop 2 » @ 422,994
+texte «  Fin » @ 504,994
+texte « Cada número: la duración de la parte en compases. » @ 256,1024
+texte « ▸ ¿Por qué? » @ 450,1062
+bouton ■ «  Detener la escucha » @ 450,1125
+icône ← «  Anterior » @ 97,1209
+icône « Siguiente  » → @ 795,1209
+icône ↶ « Deshacer » @ 122,1293
+icône ↷ « Rehacer » [désactivé] @ 280,1293
+bouton ▶ « la canción » @ 441,1293
+texte « 122 Tempo » @ 609,1293
+icône (trois points reliés) « Compartir » @ 775,1293
+onglet (ligne brisée et points) « Estructura » [sélectionné] @ 85,1389
+onglet (touches de piano) « Sonidos » @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋯ « Más » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentarios » @ 318,1479

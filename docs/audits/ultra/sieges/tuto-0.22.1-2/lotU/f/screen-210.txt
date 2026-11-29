@@ -1,0 +1,62 @@
+Écran 210 (588x1278)
+icône (dossier ouvert) ✓ « Meu projeto 1 » @ 101,42
+bouton « Pro » @ 231,42
+bouton « F » ▾ @ 309,42
+bouton ● @ 384,42
+bouton ▶ « esta parte » @ 463,42
+icône (trois points reliés) @ 543,42
+bouton « 132 BPM » @ 46,123
+icône « Intro comp. 1/128 » ▾ @ 202,123
+bouton (flèches en boucle) [état « desligado »] @ 462,123
+bouton « ? » @ 543,123
+onglet « Bateria 16 pads » [sélectionné] @ 89,204
+onglet « Acid 303 Loop ácido » @ 271,204
+onglet « Voz Microfone » @ 467,204
+image → @ 577,205
+texte « Parte: F · Subida » @ 131,273
+texte « Hi-hat » [coupé] @ 100,315
+bouton « 1 » [état « batida, intensidade 100% »] @ 70,383
+bouton [état « batida, intensidade 100% »] @ 133,383
+bouton [état « vazio »] @ 197,384
+bouton [état « batida, intensidade 100% »] @ 261,384
+bouton « 2 » [état « batida, intensidade 100% »] @ 325,384
+bouton [état « batida, intensidade 100% »] @ 389,384
+bouton [état « vazio »] @ 453,384
+bouton [état « batida, intensidade 100% »] @ 517,384
+bouton « 3 » [état « batida, intensidade 100% »] @ 70,462
+bouton [état « batida, intensidade 100% »] @ 133,462
+bouton [état « vazio »] @ 197,463
+bouton [état « batida, intensidade 100% »] @ 261,463
+bouton « 4 » [état « vazio »] @ 325,463
+bouton [état « vazio »] @ 389,463
+bouton [état « vazio »] @ 453,463
+bouton [état « vazio »] @ 517,463
+bouton « Batidas » [sélectionné] @ 117,548
+bouton « Rufos » @ 262,548
+bouton « Pan » @ 382,548
+bouton « Altura » [coupé] @ 492,548
+texte « tudo » @ 214,632
+texte « 1/2 » @ 297,632
+texte « 1/4 » @ 372,632
+texte « Preencher » @ 105,632
+texte « ⇠ » [coupé] @ 264,679
+texte « ⇢ » [coupé] @ 339,679
+texte « Limpar » [coupé] @ 437,679
+texte « As transições: a passagem de uma parte para outra Capítulo 12/16 · Etapa 2/3 · Pro » @ 202,793
+icône (liste) « Capítulos » @ 439,794
+icône ⌃ @ 531,794
+icône (rond coché) « Feito Próxima etapa » → @ 294,965
+icône ↶ « Desfazer » @ 63,1061
+icône ↷ « Refazer » [désactivé] @ 166,1061
+bouton ▶ « a música » @ 269,1061
+texte « 132 Andamento » @ 392,1061
+icône (trois points reliés) « Compartilhar » @ 520,1061
+onglet (ligne brisée et points) « Estrutura » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋯ « Mais » @ 534,1158
+texte « ●  REC » @ 356,1248
+texte « ✎  Anotar » @ 454,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 160,1248

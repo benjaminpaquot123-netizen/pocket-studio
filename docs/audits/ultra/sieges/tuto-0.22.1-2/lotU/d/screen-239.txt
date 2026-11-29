@@ -1,0 +1,49 @@
+Écran 239 (588x1278)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 150,42
+texte « Pro » @ 327,42
+bouton ● @ 399,42
+bouton ▶ « this part » @ 471,42
+icône (trois points reliés) @ 543,42
+bouton « 132  BPM » @ 73,114
+icône « Intro bar 1/128 » ▾ @ 220,114
+bouton (flèches en boucle) [état « off »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+bouton (pinceau) « Draw » [coupé, sélectionné] @ 105,148
+bouton (courbe) « Line » [coupé] @ 236,148
+texte « Smooth » [coupé] @ 362,154
+icône (loupe −) [désactivé] @ 78,206
+icône (loupe +) @ 178,206
+texte « ×1 » @ 128,206
+texte « Draw with your finger; a double tap erases a point. “Smooth” evens out a shaky line, “Undo” takes it back. » @ 294,305
+texte « 18.0 kHz » @ 82,379
+texte « 849 Hz » @ 85,469
+texte « 40 Hz » @ 91,560
+texte « beat » @ 81,610
+texte « 1 » @ 133,608
+texte « 2 » @ 240,608
+texte « 3 » @ 345,608
+texte « 4 » @ 450,608
+titre « MASTER OUTPUT » [état « Expanded »] @ 176,707
+bouton « ? » @ 289,707
+texte « Volume: — » @ 97,753
+texte « Master volume » [coupé] @ 253,819
+texte « −6.0 dB » [coupé] @ 505,822
+icône (liste) « Chapters » @ 447,879
+texte « Effects Chapter 13/16 · Step 2/2 · Pro » @ 210,879
+icône ⌃ @ 531,879
+icône « Your turn: automate the “Melody” track's “Cutoff” on the Drop: “Automate a setting”, “Melody”, “Filter (sweep)”, “Per part”, and on the Drop's loop (1 bar) draw a curve that rises until the middle, then comes back down: the filter opens and closes in every bar. Read » ⌃ @ 294,978
+icône ↶ « Undo » @ 72,1062
+icône ↷ « Redo » [désactivé] @ 180,1062
+bouton ▶ « the song » @ 288,1062
+texte « 132 Tempo » @ 402,1062
+icône (trois points reliés) « Share » @ 516,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sounds » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋯ « More » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

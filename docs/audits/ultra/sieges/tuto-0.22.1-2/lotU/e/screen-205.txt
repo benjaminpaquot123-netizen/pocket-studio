@@ -1,0 +1,63 @@
+Écran 205 (900x1509)
+icône (dossier ouvert) ✓ « Mi proyecto 1 Guardado » @ 231,42
+texte « Pro » @ 490,42
+icône ↶ @ 562,42
+icône ↷ [désactivé] @ 634,42
+bouton ● @ 706,42
+bouton ▶ « esta parte » @ 780,42
+icône (trois points reliés) @ 855,42
+bouton « 122  BPM » @ 73,114
+icône « Intro comp. 1/96 » ▾ @ 228,114
+bouton (flèches en boucle) « Bucle » [état « desactivado »] @ 748,114
+bouton « ? » @ 855,114
+onglet « Línea de tiempo » @ 129,186
+onglet « Partes » [sélectionné] @ 290,186
+bouton « Acordes de la canción B · Intro La m  La m  La m  La m  La m  La m  La m  La m C · Subida Do  Do  La m  La m D · Drop La m  La m  Re  Re  La m  La m  Re  Re E · Break Do  Do  La m  La m  Do  Do  La m  La m F · Drop 2 La m  La m  Re  Re  La m  La m  Re  Re G · Fin La m  La m  La m  La m  La m  La m  La m  La m Toca para cambiar los acordes de toda la canción. » [coupé] @ 450,234
+icône ▶ @ 78,306
+texte « B · Intro 16 comp. » @ 378,306
+icône − [désactivé] @ 678,306
+icône + [désactivé] @ 750,306
+icône ⋮ @ 822,306
+icône ▶ @ 78,402
+texte « C · Subida 8 comp. » @ 378,402
+icône − [désactivé] @ 678,402
+icône + [désactivé] @ 750,402
+icône ⋮ @ 822,402
+icône ▶ @ 78,498
+texte « D · Drop 16 comp. » @ 378,498
+icône − [désactivé] @ 678,498
+icône + [désactivé] @ 750,498
+icône ⋮ @ 822,498
+icône ▶ @ 78,594
+texte « E · Break 16 comp. » @ 378,594
+icône − [désactivé] @ 678,594
+icône + [désactivé] @ 750,594
+icône ⋮ @ 822,594
+icône ▶ @ 78,690
+texte « C · Subida 8 comp. » @ 378,690
+icône − [désactivé] @ 678,690
+icône + [désactivé] @ 750,690
+icône ⋮ @ 822,690
+icône (liste) « Capítulos » @ 757,786
+texte « Ordena tus partes Capítulo 12/17 · Hecho · Pro » @ 364,786
+icône ⌄ @ 843,786
+image (coupe) @ 57,903
+texte « ¡Bravo, capítulo terminado! » @ 230,876
+texte « Escucha tu canción tal como está ahora y luego pasa al capítulo siguiente: “Las transiciones”. » @ 475,918
+icône ← @ 57,1209
+bouton ▶ «  Escuchar mi canción » @ 294,1209
+bouton « Capítulo siguiente  » → @ 622,1209
+icône ↶ « Deshacer » @ 122,1293
+icône ↷ « Rehacer » [désactivé] @ 280,1293
+bouton ▶ « la canción » @ 441,1293
+texte « 122 Tempo » @ 609,1293
+icône (trois points reliés) « Compartir » @ 775,1293
+onglet (ligne brisée et points) « Estructura » [sélectionné] @ 85,1389
+onglet (touches de piano) « Sonidos » @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋯ « Más » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentarios » @ 318,1479

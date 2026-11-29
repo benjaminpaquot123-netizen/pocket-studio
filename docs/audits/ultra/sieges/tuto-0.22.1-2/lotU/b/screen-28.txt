@@ -1,0 +1,52 @@
+Écran 28 (540x1170)
+icône (dossier ouvert) ✓ « Mijn project 1 » @ 107,42
+bouton « Eenvoudig » @ 260,42
+bouton ● @ 350,42
+bouton ▶ « dit deel » @ 422,42
+icône ⋮ @ 495,42
+bouton « 132 Tempo » @ 60,123
+bouton « ? » @ 495,123
+icône « Deel: A » ▾ @ 84,198
+bouton « 1 » [état « slag, kracht 100 % »] @ 67,292
+bouton [état « leeg »] @ 124,292
+bouton [état « leeg »] @ 182,292
+bouton [état « leeg »] @ 240,292
+bouton « 2 » [état « slag, kracht 100 % »] @ 298,292
+bouton [état « leeg »] @ 356,292
+bouton [état « leeg »] @ 414,292
+bouton [état « leeg »] @ 472,292
+bouton « 3 » [état « slag, kracht 100 % »] @ 67,363
+bouton [état « leeg »] @ 124,363
+bouton [état « leeg »] @ 182,363
+bouton [état « leeg »] @ 240,363
+bouton « 4 » [état « slag, kracht 100 % »] @ 298,363
+bouton [état « leeg »] @ 356,363
+bouton [état « leeg »] @ 414,363
+bouton [état « leeg »] @ 472,363
+texte « Vullen » @ 80,444
+texte « alles » @ 165,444
+texte « 1/2 » @ 248,444
+texte « 1/4 » @ 323,444
+texte « Verschuiving » @ 129,516
+texte « ⇠ » @ 246,516
+texte « ⇢ » @ 321,516
+texte « Wissen » @ 423,516
+texte « Tik op een vakje voor een slag, schuif je vinger om er meerdere te tekenen. Lang drukken op een slag: kracht en rolls (×2 tot ×8). » [coupé] @ 270,590
+texte « De kick en het gerommel Hoofdstuk 2/15 · Stap 3/4 · Makkelijk » @ 176,706
+icône (liste) « Hoofdstukken » @ 389,706
+icône ⌃ @ 483,706
+icône (rond coché) « Gelukt Volgende stap » → @ 270,857
+icône ↶ « Ongedaan maken » @ 57,953
+image ↷ @ 157,940
+icône ▶ « het nummer » @ 276,953
+texte « 132 Tempo » @ 396,953
+icône ⋮ « Meer » @ 489,953
+onglet (lignes et note) « Mijn nummer » @ 49,1050
+onglet (quatre carrés) « Ritme » [sélectionné] @ 160,1050
+onglet (touches de piano) « Klavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Delen » @ 491,1050
+texte « ●  REC » @ 297,1140
+texte « ✎  Noteren » @ 400,1140
+texte « ⋯ » @ 492,1140
+texte « Feedbackmodus » @ 130,1140

@@ -1,0 +1,43 @@
+Écran 82 (540x1170)
+icône (dossier ouvert) ✓ « Mijn project 1 » @ 107,42
+bouton « Eenvoudig » @ 260,42
+bouton ● @ 350,42
+bouton ▶ « dit deel » @ 422,42
+icône ⋮ @ 495,42
+bouton « 132 Tempo » @ 60,123
+bouton « ? » @ 495,123
+onglet « Acid 303 Acid-loop » @ 101,204
+bouton « Bas Plaits » ⋮ @ 275,204
+icône ♪ « Geluid » @ 434,205
+bouton + «  Spoor » [coupé] @ 518,205
+image → @ 529,205
+icône « Deel: A » ▾ @ 84,283
+bouton « Bas · maat 1/8 Alle gestippelde noten staan erin » @ 270,355
+texte « mt » @ 69,417
+bouton « 1 » @ 297,425
+dessin [coupé] @ 69,470
+dessin @ 69,498
+dessin @ 69,528
+dessin @ 69,558
+dessin @ 69,588
+dessin @ 69,618
+dessin [coupé] @ 69,645
+dessin [coupé] @ 297,558
+texte « De bas Hoofdstuk 5/15 · Stap 2/4 · Makkelijk » @ 176,726
+icône (liste) « Hoofdstukken » @ 389,727
+icône ⌃ @ 483,727
+icône (rond coché) « Gelukt Volgende stap » → @ 270,857
+icône ↶ « Ongedaan maken » @ 57,953
+image ↷ @ 157,940
+icône ▶ « het nummer » @ 276,953
+texte « 132 Tempo » @ 396,953
+icône ⋮ « Meer » @ 489,953
+onglet (lignes et note) « Mijn nummer » @ 49,1050
+onglet (quatre carrés) « Ritme » @ 160,1050
+onglet (touches de piano) « Klavier » [sélectionné] @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Delen » @ 491,1050
+texte « ●  REC » @ 297,1140
+texte « ✎  Noteren » @ 400,1140
+texte « ⋯ » @ 492,1140
+texte « Feedbackmodus » @ 130,1140

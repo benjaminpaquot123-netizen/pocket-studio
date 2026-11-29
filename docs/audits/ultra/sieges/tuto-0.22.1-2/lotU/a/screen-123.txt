@@ -1,0 +1,59 @@
+Écran 123 (588x1278)
+icône (dossier ouvert) ✓ « Il mio progetto 1 Salvato » @ 124,42
+bouton « Semplice » @ 291,42
+bouton ● @ 380,42
+bouton ▶ « questa parte » @ 461,42
+icône ⋮ @ 543,42
+bouton « 132  Tempo » @ 83,114
+bouton « ? » @ 543,114
+texte « Aggiungi: » @ 88,165
+bouton « + A · Groove » [coupé] @ 141,202
+texte « Capire le parti Capitolo 9/15 · Passo 3/7 · Facile » @ 216,255
+icône (liste) « Capitoli » @ 453,255
+icône ⌄ @ 531,255
+image (rond coché) @ 36,333
+texte « Ascolta l'Intro 2: arrivano il basso e lo stab. » @ 304,336
+texte « • Stab: un accordo cortissimo, come un colpo. » @ 231,376
+texte « Energia » @ 58,411
+texte « Intro » @ 54,504
+texte « 16 » @ 54,528
+texte « Intro 2 » @ 128,504
+texte « 16 » @ 128,528
+texte « Drop » @ 235,504
+texte « 32 » @ 235,528
+texte « Break » @ 338,504
+texte « 12 » @ 338,528
+texte « Build-up » @ 423,504
+texte « 4 » @ 423,528
+texte « Drop 2 » @ 87,573
+texte « 32 » @ 87,597
+texte « Fine » @ 189,573
+texte « 16 » @ 189,597
+texte «  Intro » @ 60,634
+texte «  Intro 2 » @ 148,634
+texte «  Drop » @ 238,634
+texte «  Break » @ 323,634
+texte «  Build-up » @ 426,634
+texte «  Drop 2 » @ 70,664
+texte «  Fine » @ 158,664
+texte « Ogni numero: la durata della parte in battute. » @ 225,694
+bouton « Scarica il kit Techno (4 MB) » @ 239,765
+texte « Più tardi » @ 506,765
+texte « ▸ Perché? » @ 294,831
+icône ← @ 57,975
+bouton ▶ «  Ascolta l'esempio » @ 216,975
+bouton « Passo successivo  » → @ 453,975
+icône ↶ « Annulla » @ 72,1062
+image ↷ @ 180,1052
+bouton ▶ « il brano » @ 288,1062
+texte « 132 Tempo » @ 402,1062
+icône ⋮ « Altro » @ 516,1062
+onglet (lignes et note) « Il mio brano » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Ritmo » @ 174,1158
+onglet (touches de piano) « Tastiera » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Condividi » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

@@ -1,0 +1,58 @@
+Écran 13 (900x1509)
+icône (dossier ouvert) ✓ « Mi proyecto 1 Guardado » @ 192,42
+texte « Pro » @ 412,42
+bouton « A » ▾ @ 487,42
+icône ↶ @ 562,42
+icône ↷ [désactivé] @ 634,42
+bouton ● @ 706,42
+bouton ▶ « esta parte » @ 780,42
+icône (trois points reliés) @ 855,42
+bouton « 122  BPM » @ 73,114
+bouton « ? » @ 855,114
+onglet « Batería 16 pads » [sélectionné] @ 77,183
+onglet « Acid 303 Bucle ácido » @ 235,183
+onglet « Voz Micro » @ 384,183
+onglet « Remix Separar » @ 514,183
+bouton + «  Pista » @ 667,183
+texte « Parte: A » @ 61,243
+bouton « Kick FX » @ 123,318
+bouton « Kick 2 » @ 341,318
+bouton « Caja » @ 559,318
+bouton « Caja 2 » @ 777,318
+bouton « Clap FX » @ 123,396
+bouton « Hi-hat I 30 » @ 341,396
+bouton « Hi-hat abierto D 30 » @ 559,396
+bouton « Tom grave » @ 777,396
+bouton « Tom medio D 45 » @ 123,474
+bouton « Tom agudo » @ 341,474
+bouton « Rim D 50 » @ 559,474
+bouton « Cowbell » @ 777,474
+bouton « Platillo D 40 » @ 123,552
+bouton « Shaker I 50 » @ 341,552
+bouton « Conga » @ 559,552
+bouton « Zap » @ 777,552
+bouton « Kit: Roland TR-909 » ▾ @ 154,630
+texte « Los pads suenan, las casillas guardan los golpes. Mantén pulsado: cambiar el sonido. » @ 592,630
+texte « El tempo y la tonalidad Capítulo 1/17 · Paso 2/3 · Pro » @ 364,744
+icône (liste) « Capítulos » @ 757,744
+icône ⌄ @ 843,744
+image (coupe) @ 57,848
+texte « ¡Bravo, lo has conseguido! » @ 226,834
+texte « Ejemplo saltado sin escucharlo. » @ 235,862
+icône ← @ 57,1209
+bouton ▶ «  Escuchar el ejemplo » @ 294,1209
+bouton « Paso siguiente  » → @ 604,1209
+icône ↶ « Deshacer » @ 122,1293
+icône ↷ « Rehacer » [désactivé] @ 280,1293
+bouton ▶ « la canción » @ 441,1293
+texte « 122 Tempo » @ 609,1293
+icône (trois points reliés) « Compartir » @ 775,1293
+onglet (ligne brisée et points) « Estructura » @ 85,1389
+onglet (touches de piano) « Sonidos » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋯ « Más » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentarios » @ 318,1479

@@ -1,0 +1,53 @@
+Écran 84 (588x1278)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 111,42
+texte « Pro » @ 249,42
+bouton « A » ▾ @ 324,42
+bouton ● @ 399,42
+bouton ▶ « this part » @ 471,42
+icône (trois points reliés) @ 543,42
+bouton « 132  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Acid 303 Acid loop » [coupé] @ 68,186
+onglet « Vocals Microphone » @ 210,186
+onglet « Remix Split » @ 363,186
+bouton « Bass Plaits » ⋮ @ 498,186
+image ← @ 10,187
+image → @ 577,187
+texte « Part: A » @ 55,249
+bouton « Chords » @ 104,321
+bouton « Ghost bass » @ 252,321
+texte « In time 50% » @ 418,321
+texte « 100% » [coupé] @ 523,321
+bouton « Bass · bar 1/8 6 more dotted notes to tap » @ 294,402
+texte « bar » @ 69,459
+bouton « 1 » @ 321,471
+dessin @ 69,518
+dessin @ 69,547
+dessin @ 69,577
+dessin @ 69,607
+dessin @ 69,637
+dessin @ 69,667
+dessin @ 69,697
+dessin @ 69,727
+dessin @ 69,757
+dessin @ 69,787
+texte « C2 » @ 69,816
+dessin [coupé] @ 321,667
+icône (liste) « Chapters » @ 447,879
+texte « The bass Chapter 5/16 · Step 2/4 · Pro » @ 210,879
+icône ⌃ @ 531,879
+icône « Your turn: create the Bass track (“Plaits” sound, with its pump already set), then write bar 1 in the piano roll: two sixteenths between each kick, all on F. Read » ⌃ @ 294,978
+icône ↶ « Undo » @ 72,1062
+icône ↷ « Redo » [désactivé] @ 180,1062
+bouton ▶ « the song » @ 288,1062
+texte « 132 Tempo » @ 402,1062
+icône (trois points reliés) « Share » @ 516,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sounds » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋯ « More » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

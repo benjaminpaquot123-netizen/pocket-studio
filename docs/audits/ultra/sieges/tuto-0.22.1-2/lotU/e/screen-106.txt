@@ -1,0 +1,59 @@
+Écran 106 (900x1509)
+— au-dessus : dialogue —
+image (rond coché) @ 307,48
+texte « ¡Bravo, lo has conseguido! » @ 470,48
+— dessous —
+dessin @ 450,36
+texte « Bajo » @ 408,108
+texte « Cerrar » @ 825,108
+bouton « Mudo » @ 78,189
+bouton « Solo » @ 192,189
+texte « Volumen » @ 409,258
+texte « +0,0 dB » @ 835,258
+curseur [état « +0,0 dB », à 80 %, poignée @ 714,327] @ 450,327
+texte « Pan » @ 45,400
+bouton « ? » @ 87,399
+texte « Centro » @ 842,399
+curseur [état « Centro », à 50 %, poignée @ 450,472] @ 450,472
+bouton (barres de son) «  Lo que suena » @ 234,559
+bouton (courbe) «  Curvas » @ 666,559
+texte « Efectos » @ 62,625
+texte « Efectos en uso: 1 de 8 » @ 135,670
+icône ⏻ @ 624,727
+icône ⌃ [désactivé] @ 696,727
+icône ⌄ [désactivé] @ 768,727
+icône ✕ @ 840,727
+bouton « 1. Bombeo » @ 306,727
+bouton + «   Añadir un efecto » @ 450,805
+texte « Ambientes ya listos » @ 125,890
+bouton « ? » @ 248,889
+bouton « Para: Bajo » [sélectionné] @ 100,959
+bouton ★ « Favoritos » @ 270,959
+bouton « Ambiente » @ 436,959
+bouton « Color » @ 571,959
+bouton « Suciedad » @ 706,959
+bouton « Movimiento » [coupé] @ 832,959
+bouton « Ácido » @ 142,1043
+bouton « Techno » @ 269,1043
+bouton « DnB » @ 387,1043
+bouton « Dubstep » @ 509,1043
+bouton « House » @ 644,1043
+bouton « Lo-fi » @ 760,1043
+texte « Estilo: » @ 51,1043
+bouton « Bajo gordo » @ 104,1127
+bouton « Growl » @ 248,1127
+bouton « Wob dubstep » @ 404,1127
+bouton « Reese DnB » @ 585,1127
+bouton « Bombeo EDM » @ 767,1127
+bouton « Bombeo » [sélectionné] @ 91,1199
+bouton « Crujiente » @ 238,1199
+bouton « Distorsión » @ 396,1199
+bouton « Sin efecto » @ 559,1199
+texte « El sonido baja con cada kick y vuelve a subir: el efecto “house” que respira. » @ 414,1283
+icône ☆ @ 840,1283
+texte « Mantén el dedo en un ambiente para escucharlo; suelta y vuelve tu sonido. » @ 365,1344
+texte « Pad XY, arriba-abajo: » @ 123,1391
+bouton « ? » @ 252,1391
+bouton « Espacio » [sélectionné] @ 90,1461
+bouton « Suciedad » @ 238,1461
+bouton « Movimiento » @ 405,1461

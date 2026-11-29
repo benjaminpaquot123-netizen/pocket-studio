@@ -1,0 +1,59 @@
+Écran 220 (588x1278)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 111,42
+texte « Pro » @ 249,42
+bouton « F » ▾ @ 324,42
+bouton ● @ 399,42
+bouton ▶ « this part » @ 471,42
+icône (trois points reliés) @ 543,42
+bouton « 132  BPM » @ 73,114
+icône « Intro bar 1/128 » ▾ @ 220,114
+bouton (flèches en boucle) [état « off »] @ 462,114
+bouton « ? » @ 543,114
+onglet « Drums 16 pads » [sélectionné] @ 76,183
+onglet « Acid 303 Acid loop » @ 223,183
+onglet « Vocals Microphone » @ 392,183
+onglet « Remix Split » [coupé] @ 527,183
+image → @ 577,184
+texte « Part: F · Build-up » @ 106,243
+texte « → Hi-hat » @ 103,278
+bouton « 1 » [état « hit, strength 100 % »] @ 70,348
+bouton [état « hit, strength 100 % »] @ 133,348
+bouton [état « empty »] @ 197,349
+bouton [état « hit, strength 100 % »] @ 261,349
+bouton « 2 » [état « hit, strength 100 % »] @ 325,349
+bouton [état « hit, strength 100 % »] @ 389,349
+bouton [état « empty »] @ 453,349
+bouton [état « hit, strength 100 % »] @ 517,349
+bouton « 3 » [état « hit, strength 100 % »] @ 70,427
+bouton [état « hit, strength 100 % »] @ 133,427
+bouton [état « empty »] @ 197,428
+bouton [état « hit, strength 100 % »] @ 261,428
+bouton « 4 » [état « hit, strength 100 %, crossed out: take it away »] @ 325,428
+bouton [état « hit, strength 100 %, crossed out: take it away »] @ 389,428
+bouton [état « empty »] @ 453,428
+bouton [état « hit, strength 100 %, crossed out: take it away »] @ 517,428
+texte « Transitions: moving from one part to the next Chapter 12/16 · Step 2/3 · Pro » @ 210,520
+icône (liste) « Chapters » @ 447,521
+icône ⌄ @ 531,521
+texte « Your turn: in the “Build-up” part, last bar, erase the 3 hits of the “Hi-hat” pad on the last beat (tap the 3 red crosses): one beat of silence right before Drop 2. That's a transition (the little moment that announces the next part). » [coupé] @ 294,627
+texte « ▸ Why? » @ 294,687
+icône « Read on » ⌄ @ 294,735
+bouton (doigt qui touche) «   I'll do it » @ 294,807
+bouton ▶ «  Listen to the example » @ 154,894
+bouton (œil) «  Show me » @ 433,894
+icône ← «  Previous » @ 101,978
+icône « Next  » → @ 508,978
+icône ↶ « Undo » @ 72,1062
+icône ↷ « Redo » [désactivé] @ 180,1062
+bouton ▶ « the song » @ 288,1062
+texte « 132 Tempo » @ 402,1062
+icône (trois points reliés) « Share » @ 516,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sounds » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋯ « More » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

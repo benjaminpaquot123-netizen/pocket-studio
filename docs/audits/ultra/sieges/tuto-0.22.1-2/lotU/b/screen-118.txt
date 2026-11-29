@@ -1,0 +1,37 @@
+Écran 118 (540x1170)
+icône (dossier ouvert) ✓ « Mijn project 1 » @ 107,42
+bouton « Eenvoudig » @ 260,42
+bouton ● @ 350,42
+bouton ▶ « dit deel » @ 422,42
+icône ⋮ @ 495,42
+bouton « 132 Tempo » @ 60,123
+bouton « ? » @ 495,123
+image ← @ 10,189
+bouton « Bas Plaits » [coupé] @ 61,188
+bouton « Akkoorden Korte klank » @ 206,188
+bouton « Melodie Gefilterde » ⋮ @ 415,188
+image → @ 529,189
+texte « De riff Hoofdstuk 7/15 · Stap 3/3 · Makkelijk » @ 176,282
+icône (liste) « Hoofdstukken » @ 389,283
+icône ⌄ @ 483,283
+texte « Nu jij: schrijf de 4 noten van maat 2 en tik dan op ‘Kopiëren naar de volgende maten’. » @ 270,435
+texte « ▸ Waarom? » @ 270,533
+bouton (doigt qui touche) «   Ik doe het » @ 270,677
+bouton ▶ «  Luister naar het voorbeeld » @ 142,774
+bouton (œil) «  Laat zien » @ 397,774
+icône ← «  Vorige » @ 101,868
+icône « Volgende  » → @ 418,868
+icône ↶ « Ongedaan maken » @ 57,953
+image ↷ @ 157,940
+icône ▶ « het nummer » @ 276,953
+texte « 132 Tempo » @ 396,953
+icône ⋮ « Meer » @ 489,953
+onglet (lignes et note) « Mijn nummer » @ 49,1050
+onglet (quatre carrés) « Ritme » @ 160,1050
+onglet (touches de piano) « Klavier » [sélectionné] @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Delen » @ 491,1050
+texte « ●  REC » @ 297,1140
+texte « ✎  Noteren » @ 400,1140
+texte « ⋯ » @ 492,1140
+texte « Feedbackmodus » @ 130,1140

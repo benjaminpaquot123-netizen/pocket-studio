@@ -1,0 +1,76 @@
+Écran 217 (588x1278)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 111,42
+texte « Pro » @ 249,42
+bouton « F » ▾ @ 324,42
+bouton ● @ 399,42
+bouton ▶ « this part » @ 471,42
+icône (trois points reliés) @ 543,42
+bouton « 132  BPM » @ 73,114
+icône « Intro bar 1/128 » ▾ @ 220,114
+bouton (flèches en boucle) [état « off »] @ 462,114
+bouton « ? » @ 543,114
+onglet « Drums 16 pads » [sélectionné] @ 76,183
+onglet « Acid 303 Acid loop » @ 223,183
+onglet « Vocals Microphone » @ 392,183
+onglet « Remix Split » [coupé] @ 527,183
+image → @ 577,184
+texte « Part: F · Build-up » @ 106,243
+texte « Bar » [coupé] @ 59,272
+bouton « ? » [coupé] @ 97,275
+texte « ◀ » [coupé] @ 164,279
+bouton « 1 » [coupé] @ 245,276
+bouton « 2 » [coupé] @ 326,276
+bouton « 3 » [coupé] @ 407,276
+bouton « 4 » [coupé, sélectionné] @ 488,276
+texte « ▶ » [désactivé] @ 78,345
+bouton « Follow » @ 181,345
+texte « Bar 4/4 » @ 93,413
+texte « Clap » @ 81,442
+bouton « 1 » [état « hit, strength 90 % »] @ 70,512
+bouton [état « hit, strength 91 % »] @ 133,512
+bouton [état « hit, strength 92 % »] @ 197,513
+bouton [état « hit, strength 93 % »] @ 261,513
+bouton « 2 » [état « hit, strength 93 % »] @ 325,513
+bouton [état « hit, strength 94 % »] @ 389,513
+bouton [état « hit, strength 95 % »] @ 453,513
+bouton [état « hit, strength 96 % »] @ 517,513
+bouton « 3 » [état « hit, strength 97 % »] @ 70,591
+bouton [état « hit, strength 98 % »] @ 133,591
+bouton [état « hit, strength 98 % »] @ 197,592
+bouton [état « hit, strength 99 % »] @ 261,592
+bouton « 4 » [état « empty »] @ 325,592
+bouton [état « empty »] @ 389,592
+bouton [état « empty »] @ 453,592
+bouton [état « empty »] @ 517,592
+bouton « Hits » [sélectionné] @ 87,677
+bouton « Rolls » @ 189,677
+bouton « Pan » @ 290,677
+bouton « Pitch » @ 392,677
+bouton « Velocity » [coupé] @ 497,677
+texte « all » @ 109,761
+texte « 1/2 » @ 184,761
+texte « 1/4 » @ 259,761
+texte « ⇠ » @ 388,761
+texte « ⇢ » @ 463,761
+texte « Fill » @ 56,761
+texte « Shift » @ 328,761
+texte « Clear » [coupé] @ 81,809
+texte « Clear · Bar 4 » [coupé] @ 199,809
+texte « Transitions: moving from one part to the next Chapter 12/16 · Step 1/3 · Pro » @ 210,871
+icône (liste) « Chapters » @ 447,872
+icône ⌃ @ 531,872
+icône « Your turn: in the “Build-up” part, last bar, “Clap” pad: hold the last hit before the last beat, then “Roll” ×3 or ×4: a burst. Read » ⌃ @ 294,978
+icône ↶ « Undo » @ 72,1062
+icône ↷ « Redo » [désactivé] @ 180,1062
+bouton ▶ « the song » @ 288,1062
+texte « 132 Tempo » @ 402,1062
+icône (trois points reliés) « Share » @ 516,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sounds » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋯ « More » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

@@ -1,0 +1,32 @@
+Écran 229 (588x1278)
+texte « Effects · pad 5 (Clap) » @ 231,60
+bouton « No effect » [coupé] @ 122,125
+texte « Tap a vibe to try it: you can always go back with Undo. » @ 294,194
+texte « Keep your finger on a vibe to hear it; let go and your sound comes back. » @ 294,260
+bouton « ? » @ 248,320
+texte « XY pad, up-down: » @ 134,320
+bouton « Space » [sélectionné] @ 107,390
+bouton « Dirt » @ 216,390
+bouton « Motion » @ 328,390
+texte « ↑ Distant » @ 294,450
+texte « ← Dark » @ 156,735
+texte « ↓ Dry » @ 294,735
+texte « Bright → » @ 431,735
+texte « Slide your finger to mangle the sound live. Double tap: back to the original sound. » @ 294,786
+curseur [état « Neutral », à 50 %, poignée @ 112,864] @ 112,864
+texte « Colour » @ 112,918
+texte « Neutral » @ 111,943
+curseur [état « 0 », à 0 %, poignée @ 194,864] @ 233,864
+texte « Dirt » @ 233,918
+texte « 0 » @ 233,943
+curseur [état « 0 », à 0 %, poignée @ 315,864] @ 354,864
+texte « Motion » @ 354,918
+texte « 0 » @ 354,943
+curseur [état « 0 », à 0 %, poignée @ 437,864] @ 476,864
+texte « Space » @ 476,918
+texte « 0 » @ 476,943
+texte « Shared reverb and echo » @ 172,984
+texte « reverb send » @ 276,1038
+texte « 0% » @ 510,1038
+curseur [état « 0% », à 0 %, poignée @ 51,1089] @ 294,1089
+texte « Close » @ 489,1206

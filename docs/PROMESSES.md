@@ -53,5 +53,5 @@
 - [ ] 2026-11-29 : série 2 de tests du tuto (6 sièges neufs, débutant et pro), puis correction de tous les défauts du tuto (série 1 en entier + défauts neufs de la série 2).
 - [x] 2026-11-29 : série 3 de tests du tuto (6 sièges neufs, débutant et pro) sur les correctifs en cours du lot T, résultats donnés à Benjamin. (tenu : simple 3/3, pro 1/3, cause de T19 trouvée)
 - [x] 2026-11-29 : série 4 de tests du tuto, débutants uniquement (3 en simple, 3 en pro), résultats donnés à Benjamin.
-- [ ] 2026-11-29 : compte rendu des rapports BenStudio Test 0.22.1 n° 5 et 6, donné à Benjamin.
+- [x] 2026-11-29 : compte rendu des rapports BenStudio Test 0.22.1 n° 5 et 6, donné à Benjamin. Fait le 2026-11-29 (lecture sur eq/rapport-test-0.22.1-56, b4906664).
 - [ ] 2026-11-29 : réparer les vrais défauts des rapports BenStudio Test 0.22.1 n° 5 et 6 (lot de correction ouvert dès le compte rendu fini).

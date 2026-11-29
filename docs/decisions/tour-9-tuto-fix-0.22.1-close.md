@@ -1,3 +1,5 @@
 # Tour 9, tuto fix 0.22.1, closing lot
 
 - Tour9L13TutoNeverFullScreenTest: its 60 % cap contradicted T9 (decided in tour-9-tuto-fix-0.22.1-b.md: on a step of the song's map the panel may take 85 % of the screen). The test now allows 85 % on the map's chapter, 60 % elsewhere. Way back: revert the test's MAP_SHARE line.
+- L13 loop (fr 200 %, map_intro, Compose never idle since the T34 redo): « Lire la suite »'s row is set aside in the map's room whether it is shown or not (it came and went with the map). Cost: the map leaves out its caption a little sooner (one « Lire la suite » row, 32 dp). Way back: revert the « vert: the tuto panel settles » commit.
+- Tour9L14TutoPanelTest.kitLeavesTheMapWhole asked the map's whole height with the kit banner; T34 (decided) lets the map drop its curve, caption and legend where they do not fit whole. The test now asks every part whole and as many parts with the banner as without (F016's « map cut » stays covered). Way back: the old assertion on the height.

@@ -881,6 +881,7 @@ fun TutoPanel(
                 whyMin = with(density) { MaterialTheme.typography.labelLarge.lineHeight.roundToPx() + (MaterialTheme.typography.bodyMedium.lineHeight * 2).roundToPx() },
                 whyButton = with(density) { MaterialTheme.typography.labelLarge.lineHeight.roundToPx() },
                 mapLeast = with(density) { (MaterialTheme.typography.bodyLarge.lineHeight * 1.5f).roundToPx() },
+                moreRoom = if (moreHeight > 0) moreHeight else with(density) { TutoReadability.MORE_DP.dp.roundToPx() },
                 whyShort = if (!reading && whyOpen && why != null) { { if (whyShed < 3) whyShed++ } } else null,
             ) {
             Box {
@@ -954,7 +955,7 @@ fun TutoPanel(
             if (why != null && whyPinned && (shedAt < 2 || whyOpen) && (!ui.bravo || whyOpen)) Why(why, whyOpen, Modifier.layoutId(WHY_ROOM)) { whyOpen = !whyOpen; held = 0 }
             // Its room kept while the words scroll at all (shown or not, nothing moves when the end is reached).
             // Reading (D14), only once the panel has let all it could go and the words still do not fit: they page on.
-            if (scrolls && (!reading || shedAt >= 3)) MoreWords(words.canScrollForward, Modifier.onSizeChanged { moreHeight = it.height }) {
+            if (scrolls && (!reading || shedAt >= 3)) MoreWords(words.canScrollForward, Modifier.layoutId(MORE_ROOM).onSizeChanged { moreHeight = it.height }) {
                 // The first touch unfolds the whole instruction; where the screen is too short for it, the next ones page on.
                 if (!readAll) readAll = true
                 else {
@@ -985,7 +986,7 @@ fun TutoPanel(
 private fun WordsRoom(
     modifier: Modifier, holding: Boolean, most: androidx.compose.ui.unit.Dp, least: Int, mapRoom: Boolean = false, starved: () -> Unit,
     short: (() -> Unit)? = null, whyLeaves: Int = 0, whyMin: Int = 0, whyShort: (() -> Unit)? = null, kitShort: ((Int) -> Unit)? = null,
-    whyButton: Int = 0, mapLeast: Int = 0, content: @Composable () -> Unit,
+    whyButton: Int = 0, mapLeast: Int = 0, moreRoom: Int = 0, content: @Composable () -> Unit,
 ) {
     androidx.compose.ui.layout.Layout(content, modifier) { ms, c ->
         val gap = 6.dp.roundToPx()
@@ -1004,15 +1005,20 @@ private fun WordsRoom(
         val order = rest.indices.sortedBy { when (rest[it].layoutId) { WHY_ROOM -> 2; MAP_ROOM -> 1; else -> 0 } }
         val why = rest.any { it.layoutId == WHY_ROOM }
         val mapped = maxOf(least, mapLeast)
+        // Closing lot (L13, French at 200 %, map_intro): « Lire la suite » counted in the map's room made a loop (the map shown,
+        // the words scroll, « Lire la suite » comes, the map no longer fits and goes, the words fit, « Lire la suite » goes, the
+        // map comes back): Compose never got idle. Its row is set aside for the map's measure whether it is there or not.
+        var more = 0
         for (i in order) {
             if (rest[i].layoutId == MAP_ROOM && bounded) {
                 // The map is whole in what it is given ([SongMap] leaves out what does not fit, all of it when its parts do not).
-                val left = maxOf(c.maxHeight - fixed - mapped - (if (why) whyButton + gap else 0), 0)
+                val left = maxOf(c.maxHeight - (fixed - more) - maxOf(more, moreRoom + gap) - mapped - (if (why) whyButton + gap else 0), 0)
                 sized[i] = rest[i].measure(wide.copy(maxHeight = left)).also { if (it.height > 0) fixed += it.height + gap }
                 continue
             }
             val left = if (bounded) maxOf(c.maxHeight - fixed - (if (rest[i].layoutId == WHY_ROOM && least > 0) minOf(least, whyLeaves) else 0), 0) else androidx.compose.ui.unit.Constraints.Infinity
             sized[i] = rest[i].measure(wide.copy(maxHeight = left)).also { fixed += it.height + gap }
+            if (rest[i].layoutId == MORE_ROOM) more = sized[i]!!.height + gap
             if (rest[i].layoutId == WHY_ROOM && bounded && left < whyMin) whyShort?.invoke()
         }
         val kept = rest.indices.toList()
@@ -1042,6 +1048,9 @@ private fun WordsRoom(
 /** Tour 9 F016: the kit offer's place among [WordsRoom]'s pinned children. */
 private const val KIT_ROOM = "kit"
 private const val MAP_ROOM = "map"
+
+/** « Lire la suite »'s place among [WordsRoom]'s pinned children (set aside in the map's room, there or not). */
+private const val MORE_ROOM = "more"
 
 /** Tour 9 F009: « Pourquoi ? »'s place among [WordsRoom]'s pinned children (measured last). */
 private const val WHY_ROOM = "why"

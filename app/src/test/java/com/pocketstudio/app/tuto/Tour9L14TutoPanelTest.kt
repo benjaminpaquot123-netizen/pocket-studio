@@ -153,7 +153,10 @@ class Tour9L14TutoPanelTest {
 
     /**
      * F016 (t9-16 Spanish at 130 %, t9-22 foldable): on a step of the song's map, the kit banner took the map's room
-     * (pinned under the words, it took its height from them): the map of parts was cut. The map keeps its whole height.
+     * (pinned under the words, it took its height from them): the map of parts was cut. The map's parts stay, every one
+     * whole, with the kit banner. Closing lot of 0.22.1: T34 (decided, docs/decisions/tour-9-tuto-fix-0.22.1-s3.md) lets
+     * the map leave out its energy curve, caption and legend where they no longer fit whole (never cut), so the map's
+     * whole height is no longer asked for: its parts are.
      */
     @Test
     fun kitLeavesTheMapWhole() {
@@ -174,22 +177,31 @@ class Tour9L14TutoPanelTest {
                 }
             }
         }
-        fun seen(): Float {
+        // The map's parts seen: how many blocks, and whether each lies whole inside the map.
+        fun seen(): Int {
             at = ui(0, 0)
             compose.waitForIdle()
             at = ui(ch, 0)
             compose.waitForIdle()
             val n = nodes("tuto_map").fetchSemanticsNodes()
             assertTrue("the song's map is on the step", n.isNotEmpty())
-            return n[0].boundsInRoot.height
+            val map = n[0].boundsInRoot
+            var parts = 0
+            while (true) {
+                val b = nodes("tuto_map_block_$parts").fetchSemanticsNodes().firstOrNull() ?: break
+                val r = b.boundsInRoot
+                assertTrue("part $parts whole in the map ($r in $map)", r.top >= map.top - 1f && r.bottom <= map.bottom + 1f && r.height > 0f)
+                parts++
+            }
+            return parts
         }
         for (s in listOf(1f, 1.3f)) {
             scale = s; kit = null
             val whole = seen()
-            assertTrue("the map has a height", whole > 0f)
+            assertTrue("the map shows its parts", whole > 0)
             for (k in listOf(0, 1)) {
                 kit = k
-                assertEquals("font $s, kit ${if (k == 1) "downloading" else "offered"}: the map's height seen", whole, seen(), 1f)
+                assertEquals("font $s, kit ${if (k == 1) "downloading" else "offered"}: the map's parts seen", whole, seen())
             }
         }
     }

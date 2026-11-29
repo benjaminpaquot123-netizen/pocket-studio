@@ -357,10 +357,12 @@ class TutoController(
         val at = flat.indexOf(u.current)
         // Tour 6 (N19, grave): an example left by « Suivant » was never counted, and the end held five of them without a
         // word. « Suivant » on an example counts it: the user chose to go on (nothing to make, nothing to check).
-        if (by > 0 && u.current.listening && u.current.id !in u.progress.done) {
+        // Tour 9 (T19, blocker): a step only the user can tick (« Regarde la carte ») left by « Suivant » stayed undone
+        // without a word: chapter 9 counted missing, no « Bravo » at the end. « Suivant » there is the user's « C'est fait ».
+        if (by > 0 && (u.current.listening || u.current.manual) && u.current.id !in u.progress.done) {
             markDone()
             // Tour 7 (D7): counted, and said so (« Weiter » on an example never heard ticked it without a word).
-            _ui.value = _ui.value?.copy(made = com.pocketstudio.model.i18n.tr("Exemple passé sans l'écouter."))
+            if (u.current.listening) _ui.value = _ui.value?.copy(made = com.pocketstudio.model.i18n.tr("Exemple passé sans l'écouter."))
             return
         }
         // N23: the chapter's « Bravo » on a step before its last one (done before): « Chapitre suivant » is the next chapter.

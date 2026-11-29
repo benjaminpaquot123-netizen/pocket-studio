@@ -1880,7 +1880,8 @@ fun TutoChooser(start: (style: String, level: TutoLevel) -> Unit, close: () -> U
                 ) {
                     Column(Modifier.weight(1f)) {
                         Text(tutoText(s.name), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                        Text("${s.bpm.toInt()} BPM", style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+                        // Tour 9 (T29): the course opens at 120, its first chapter sets the tempo: the card says it is one to set.
+                        Text(tr("Tu régleras le tempo à %d BPM", s.bpm.toInt()), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
                     }
                     Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, tint = Neon.Cyan)
                 }

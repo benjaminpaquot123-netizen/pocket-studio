@@ -761,10 +761,18 @@ fun TutoPanel(
                 Column(Modifier.weight(1f).clickable(onClick = actions.toggle).testTag("tuto_toggle")) {
                     // The chapter's whole title (testers: « Le tempo et la ton… »), on two lines when it needs them.
                     // n° 38 (200 %): three lines at most, a little smaller rather than cut.
-                    com.pocketstudio.ui.WholeWordsText(
-                        tutoText(chapter.title), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, maxLines = if (headShed >= 2) 2 else 3,
-                        modifier = Modifier.testTag("tuto_chapter_title"),
-                    )
+                    // Tour 9 (T36, Spanish at 200 %): the counter's line shed for the room, a short « 8/15 » stays beside the
+                    // title: one still knows which chapter this is.
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        com.pocketstudio.ui.WholeWordsText(
+                            tutoText(chapter.title), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, maxLines = if (headShed >= 2) 2 else 3,
+                            modifier = Modifier.weight(1f, fill = false).testTag("tuto_chapter_title"),
+                        )
+                        if (headShed >= 1 && !end) Text(
+                            "${ui.chapter + 1}/${ui.chapters.size}", style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = 1, softWrap = false,
+                            modifier = Modifier.padding(start = 6.dp).testTag("tuto_chapter_count"),
+                        )
+                    }
                     // Tour 6 (N23): the chapter's « Bravo » shown, « Chapitre 7/15 · Fait » (« Étape 1/2 » said a step left).
                     if (headShed < 1) Text(
                         // Tour 9 F019 (t9-10, t9-18): the end, no step counter (« Étape 3/3 » under a finished tutorial).

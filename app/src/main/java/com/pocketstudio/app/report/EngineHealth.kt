@@ -70,11 +70,14 @@ object HealthMonitor {
     private var lastXruns = -1
     private var lastRestarts = -1
     private var lastNonFinite = false
+    private var lastStream: String? = null
     private val meters = FloatArray(NativeEngine.HEALTH)
 
     /** One stream poll ([info], read [elapsedMs] since boot, at [wallMs]); [readMeters] fills [NativeEngine.HEALTH] floats. */
     fun feed(info: StreamInfo, elapsedMs: Long, wallMs: Long, readMeters: (FloatArray) -> Unit = NativeEngine::healthMeters): HealthSample? = synchronized(this) {
         if (info.peak.isFinite()) windowPeak = maxOf(windowPeak, info.peak)
+        // The latency moves a little at every poll: only the stream's shape decides a new line.
+        streamText(info)?.let { text -> val shape = text.substringBefore(", latence"); if (shape != lastStream) { lastStream = shape; Journal.app(text) } }
         if (windowStart < 0) windowStart = elapsedMs
         if (elapsedMs - windowStart < PERIOD_MS) return null
         meters.fill(0f)
@@ -108,6 +111,19 @@ object HealthMonitor {
     }
 
     /**
+     * How the phone opened the playback stream (crackles on a shared or resampled output, 2026-11-30),
+     * written in the journal once, then again whenever it changes; null: no open stream.
+     */
+    internal fun streamText(i: StreamInfo): String? {
+        if (i.sampleRate <= 0 || i.framesPerBurst <= 0) return null
+        val bursts = "%.0f".format(java.util.Locale.ROOT, i.bufferSize.toDouble() / i.framesPerBurst)
+        val latency = if (i.outputLatencyMs >= 0) ", latence ${"%.0f".format(java.util.Locale.ROOT, i.outputLatencyMs)} ms" else ""
+        return "Sortie audio : ${if (i.exclusive) "exclusive" else "partagée"}, ${if (i.aaudio) "AAudio" else "OpenSL"}, " +
+            "${if (i.mmap) "MMAP" else "sans MMAP"}, ${i.sampleRate} Hz, bloc ${i.framesPerBurst}, " +
+            "tampon ${i.bufferSize} ($bursts blocs) sur ${i.bufferCapacity}$latency"
+    }
+
+    /**
      * Where the underrun came from (tour 5, Hard techno): a callback too slow (its worst block over
      * 100 %) or one started late (the longest wait between two callbacks, in callbacks); empty unknown.
      */
@@ -122,6 +138,7 @@ object HealthMonitor {
         lastXruns = -1
         lastRestarts = -1
         lastNonFinite = false
+        lastStream = null
         probe = null
     }
 }

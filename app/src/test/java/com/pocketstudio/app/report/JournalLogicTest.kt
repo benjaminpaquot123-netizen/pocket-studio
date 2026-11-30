@@ -52,7 +52,7 @@ class JournalLogicTest {
         val noMeters: (FloatArray) -> Unit = {}
         HealthMonitor.feed(shared, elapsedMs = 0, wallMs = 0, readMeters = noMeters)
         HealthMonitor.feed(shared, elapsedMs = 300, wallMs = 300, readMeters = noMeters)
-        HealthMonitor.feed(shared, elapsedMs = 600, wallMs = 600, readMeters = noMeters)
+        HealthMonitor.feed(shared.copy(outputLatencyMs = 79.1), elapsedMs = 600, wallMs = 600, readMeters = noMeters)
         val lines = Journal.events.snapshot().map { it.text }.filter { it.startsWith("Sortie audio") }
         assertEquals("said once while unchanged: $lines", 1, lines.size)
         assertEquals("Sortie audio : partagée, AAudio, sans MMAP, 48000 Hz, bloc 192, tampon 384 (2 blocs) sur 3072, latence 82 ms", lines[0])

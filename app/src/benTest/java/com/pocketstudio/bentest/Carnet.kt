@@ -113,12 +113,31 @@ class Passage(
         val lines = carnet.lines()
         val ended = lines.filter { it.kind == Carnet.REUSSI || it.kind == Carnet.ECHEC || it.kind == Carnet.PLANTAGE }.map { it.step }.toSet()
         val crashed = lines.filter { it.kind == Carnet.DEBUT && it.step !in ended }.map { it.step }.distinct()
-        crashed.forEach { step ->
-            carnet.add(Carnet.PLANTAGE, step, runCatching { crashText() }.getOrNull()?.lineSequence()?.take(12)?.joinToString("\n").orEmpty())
+        val really = crashed.filter { step ->
+            val text = runCatching { crashText() }.getOrNull()?.lineSequence()?.take(12)?.joinToString("\n").orEmpty()
+            // Report 0.22.1-9: the app left (an exit noted since the step began), then gone with no crash read: the owner
+            // closed it and started it again. The step is run again, once; a second time it is a crash, so a run always ends.
+            if (text.isBlank() && quitteeSansPlantage(lines, step)) {
+                carnet.add(Carnet.NOTE, step, REJOUEE)
+                return@filter false
+            }
+            carnet.add(Carnet.PLANTAGE, step, text)
             // Its clues never stop the run.
             runCatching { onCrash(step) }
+            true
         }
-        return crashed
+        return really
+    }
+
+    /** [step] noted an exit from the app since it last began, and was never run again for one. */
+    private fun quitteeSansPlantage(lines: List<Carnet.Ligne>, step: String): Boolean {
+        if (lines.any { it.step == step && it.kind == Carnet.NOTE && it.text == REJOUEE }) return false
+        val from = lines.indexOfLast { it.step == step && it.kind == Carnet.DEBUT }
+        return from >= 0 && lines.drop(from).any { it.step == step && it.kind == Carnet.FAUSSE }
+    }
+
+    private companion object {
+        const val REJOUEE = "interrompue par une sortie de l'appli, sans plantage lu : rejouée"
     }
 
     /** The steps still to do (none ended, in its order). */

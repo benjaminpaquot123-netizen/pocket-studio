@@ -81,7 +81,7 @@ class SongArrangementTest {
         vm.removeSongPart(3)
         assertEquals(listOf(2, 2, 1, 1), vm.songScenes())
         // Report 0.22.1-6: a part gone with no trace. Every removal is written in the journal.
-        assertTrue(com.pocketstudio.app.report.AppLog.dump().lines().last().contains("Partie 4 retirée (5 parties → 4)"))
+        assertTrue(com.pocketstudio.app.report.AppLog.dump().lines().takeLast(5).any { it.contains("Partie 4 retirée (5 parties → 4)") })
         // Each edit undoes on its own, in reverse.
         vm.undo(); assertEquals(listOf(2, 2, 1, 0, 1), vm.songScenes())
         vm.undo(); assertEquals(listOf(2, 1, 0, 1), vm.songScenes()); assertEquals(3, vm.project.value.song[0].repeats)

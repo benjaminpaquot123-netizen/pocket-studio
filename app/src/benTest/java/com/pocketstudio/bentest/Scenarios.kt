@@ -288,8 +288,10 @@ class Scenarios(
      * which brings it back at the top.
      */
     private fun mixEnHaut() {
-        if (!j.exists("mixer") || j.tagsMatching(EXPORT_CARTE).isEmpty() || j.tagsMatching(STRIP_MORE).isNotEmpty()) return
-        carnet.add(Carnet.NOTE, "", "le Mix est resté sur la carte d'export, retour en haut")
+        // On the phone every node stays in the tree when scrolled away (a plain verticalScroll): no tag tells whether the
+        // export card covers the strips, so the Mix is always brought back to its top.
+        if (!j.exists("mixer")) return
+        carnet.add(Carnet.NOTE, "", "retour en haut du Mix (la carte d'export peut couvrir les pistes)")
         j.tap("tab_Structure")
         j.idle(300)
         j.tap("tab_Mix")
@@ -1803,7 +1805,6 @@ class Scenarios(
         /** The screens a scenario starts from: the studio (its bar, or its rail lying down), the welcome, the projects. */
         /** « Insérer après la partie N »'s choices. */
         private val PICK = Regex("pick_scene_\\d+")
-        private val EXPORT_CARTE = Regex("export_.+")
         private val STRIP_MORE = Regex("strip_more_\\d+")
         private val PRET = listOf(*EssaiEclair.STUDIO, "launch", "projects", "welcome")
         private const val ESSAIS_REMISE = 4

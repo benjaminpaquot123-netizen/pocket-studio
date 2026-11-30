@@ -43,6 +43,8 @@ class MixRetapBackToTopTest : HumanTester("mix-retap-top") {
     private fun node(tag: String): SemanticsNode? =
         compose.onAllNodes(hasTestTag(tag), useUnmergedTree = true).fetchSemanticsNodes(atLeastOneRootRequired = false).firstOrNull()
 
+    private fun where(tag: String) = node(tag)?.let { com.pocketstudio.app.human.BenchWindows.drawnBounds(it, androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>().resources.displayMetrics).toString() } ?: "absent"
+
     @Test
     fun touchingMixAgainBringsTheTracksBack() {
         begin(SeatOptions(device = "phone", font = 100, simple = false))
@@ -57,12 +59,19 @@ class MixRetapBackToTopTest : HumanTester("mix-retap-top") {
         waitFor("the song's spaces") { centerOf("tab_Mix") != null }
         tap("tab_Mix")
         waitFor("the mixer's strips") { node("strip_more_0") != null }
-        // Down to the export card: the first strip's « ⋯ » is out of sight.
-        assertNotNull("no export card on the Mix\n" + screenLines().joinToString("\n"), centerOf("export_target"))
+        // Down to the export card, as a finger does: the first strip's « ⋯ » goes out of sight.
+        val m = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>().resources.displayMetrics
+        val x = m.widthPixels / 2f
+        repeat(12) {
+            if (node("export_target")?.let { shownWhole(it) } == true) return@repeat
+            act("glisse $x ${m.heightPixels * 0.7f} $x ${m.heightPixels * 0.25f}")
+            act("attends 0.5")
+        }
         act("attends 1")
-        assertFalse("the export card is not below the strips\n" + screenLines().joinToString("\n"), node("strip_more_0")?.let { shownWhole(it) } == true)
+        assertFalse("the export card is not below the strips: ${where("strip_more_0")} / ${where("export_target")}\n" + screenLines().joinToString("\n"),
+            node("strip_more_0")?.let { shownWhole(it) } == true)
         tap("tab_Mix")
         act("attends 1")
-        assertTrue("touching « Mix » again left the export card in front\n" + screenLines().joinToString("\n"), node("strip_more_0")?.let { shownWhole(it) } == true)
+        assertTrue("touching « Mix » again left the export card in front: ${where("strip_more_0")}\n" + screenLines().joinToString("\n"), node("strip_more_0")?.let { shownWhole(it) } == true)
     }
 }

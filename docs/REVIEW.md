@@ -1245,3 +1245,6 @@ Lecteur neuf, base `origin/main...e74dc1200` (210 commits ; 16 fichiers Kotlin d
 
 ## eq/debug-0.22.1-b : relecture neuve (2026-11-28)
 Rien de grave. Restes : chaque lumière a sa propre attente de 30 ms (pas d'horloge commune, plusieurs pads allumés peuvent encore redessiner plus souvent) ; la respiration voit le temps jusqu'à 33 ms en retard ; `InAppDriver.enabled` lève si un tag est en double (`one`) là où `ComposeRuleDriver` prend le dernier.
+
+## eq/debug-0.22.1-c (2026-11-29) : banc, rapport BenStudio Test 0.22.1 n° 3
+Fresh review of cdf0b07f..bc14f5ce: nothing serious. Minor, left as is: JourneyDriverTest's lost-touch half also passed before the fix (its slow-card half is the proof); chooseStyle's fallback now waits 8 s instead of 5; a NaN pad peak now reads « crête NaN » (the check fails anyway); a part sheet left open with no change (Dupliquer greyed) gets one useless second touch.

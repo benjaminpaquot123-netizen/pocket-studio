@@ -50,3 +50,8 @@
 - [x] 2026-11-28 : remettre le catalogue des packs comme dans la dernière appli de Benjamin (tous les liens vérifiés) et porter le correctif « un lien qui disparaît ne casse plus rien ». Tenu le 2026-11-28 : catalogue = sons-packs-6 (75/75 liens OK), correctif fusionné (CI 46177259257 verte).
 - [x] 2026-11-28 : dès que tous les correctifs du débogage 0.22.1 sont faits et la CI verte, renvoyer une version BenStudio Test avec autant de scénarios que nécessaire (partie 1 = tous les bugs corrigés, un scénario chacun ; parties suivantes = scénarios nouveaux). Tenu le 2026-11-29 0 h 10 : benstudio-test-v11 (0.22.1, depuis 8fbe69a50) envoyée.
 - [x] 2026-11-29 : séries de tests du tuto, débutant (3 sièges) et pro (3 sièges), sur 0.22.1 ; résultats par série et liste des défauts à Benjamin. Tenu le 2026-11-29 10 h 10 : résultats envoyés (débutant 3/3 Bravo, pro 1/3, 38 défauts) ; correction ouverte.
+- [ ] 2026-11-29 : série 2 de tests du tuto (6 sièges neufs, débutant et pro), puis correction de tous les défauts du tuto (série 1 en entier + défauts neufs de la série 2).
+- [x] 2026-11-29 : série 3 de tests du tuto (6 sièges neufs, débutant et pro) sur les correctifs en cours du lot T, résultats donnés à Benjamin. (tenu : simple 3/3, pro 1/3, cause de T19 trouvée)
+- [x] 2026-11-29 : série 4 de tests du tuto, débutants uniquement (3 en simple, 3 en pro), résultats donnés à Benjamin.
+- [x] 2026-11-29 : compte rendu des rapports BenStudio Test 0.22.1 n° 5 et 6, donné à Benjamin. Fait le 2026-11-29 (lecture sur eq/rapport-test-0.22.1-56, b4906664).
+- [ ] 2026-11-29 : réparer les vrais défauts des rapports BenStudio Test 0.22.1 n° 5 et 6 (lot de correction ouvert dès le compte rendu fini).

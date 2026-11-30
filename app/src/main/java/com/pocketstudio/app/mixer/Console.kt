@@ -8,6 +8,7 @@ import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.awaitVerticalTouchSlopOrCancellation
 import androidx.compose.foundation.gestures.verticalDrag
+import androidx.compose.foundation.gestures.scrollable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -388,8 +389,13 @@ private fun StripSheet(
 internal fun MoreTracksTab(scroll: androidx.compose.foundation.ScrollState, tag: String, modifier: Modifier = Modifier) {
     if (!scroll.canScrollForward) return
     val scope = androidx.compose.runtime.rememberCoroutineScope()
+    // Report 0.22.1-7 (T11): a sideways slide started on the tab scrolls the strips, as one started on them does.
+    val reverse = androidx.compose.foundation.gestures.ScrollableDefaults.reverseDirection(
+        androidx.compose.ui.platform.LocalLayoutDirection.current, androidx.compose.foundation.gestures.Orientation.Horizontal, false,
+    )
     Box(
         modifier.size(32.dp, 56.dp).clip(RoundedCornerShape(topStart = 12.dp, bottomStart = 12.dp)).background(Neon.Cyan.copy(alpha = 0.9f))
+            .scrollable(scroll, androidx.compose.foundation.gestures.Orientation.Horizontal, reverseDirection = reverse)
             .clickable(role = androidx.compose.ui.semantics.Role.Button) { scope.launch { scroll.animateScrollTo(scroll.maxValue) } }
             .semantics { contentDescription = tr("Voir les autres pistes") }.testTag(tag),
         contentAlignment = Alignment.Center,

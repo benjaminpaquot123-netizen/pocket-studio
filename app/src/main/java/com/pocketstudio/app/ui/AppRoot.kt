@@ -337,6 +337,7 @@ fun AppRoot() {
     // (OpeningTab, both modes). The state outlives the rebuild another project brings: [tabFor] says
     // whose screen it is, [tabAsked] that the way that opened the next project chose its screen.
     var tab by rememberSaveable { mutableStateOf(OpeningTab.of(rhythmVm.project.value)) }
+    var mixRetaps by remember { mutableIntStateOf(0) }
     var tabFor by rememberSaveable(key = "tab_for") { mutableStateOf<String?>(rhythmVm.projectId) }
     var tabAsked by rememberSaveable(key = "tab_asked") { mutableStateOf(false) }
     remember(rhythmVm.projectId) {
@@ -1424,6 +1425,9 @@ fun AppRoot() {
         }
     }
     val goSpace: (Space) -> Unit = { sp ->
+        // Report 0.22.1-5: after an export the Mix stayed on its export card, over the tracks; « Mix » touched
+        // again on the Mix brings it back to the top (the faders), as coming back from another space does.
+        if (sp == Space.Mix && tab == AppTab.Mixeur) mixRetaps++
         when (sp) {
             Space.Structure -> go(AppTab.Morceau)
             Space.Sons -> go(if (tab in SONS_TABS) tab else lastSons)
@@ -3331,7 +3335,7 @@ WithPartHeader(rhythmVm, simple, shown = !rollFirst) { partModifier ->
                             }
                         }
                         // The Mode simple's « Mix »: the same mixer, in big faders and words.
-                        AppTab.Mixeur -> if (simple) SimpleMixTab(rhythmVm) else androidx.compose.runtime.key(mixerVisit) {
+                        AppTab.Mixeur -> if (simple) SimpleMixTab(rhythmVm) else androidx.compose.runtime.key(mixerVisit, mixRetaps) {
                             val project by rhythmVm.project.collectAsStateWithLifecycle()
                             val sessionUi by rhythmVm.sessionUi.collectAsStateWithLifecycle()
                             val spectrum by rhythmVm.spectrum.collectAsStateWithLifecycle()

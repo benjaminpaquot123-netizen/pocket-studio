@@ -7,6 +7,8 @@
 #include "Pan.h"
 
 extern "C" uint32_t ps_rand_exchange(uint32_t state);  // ps_rand.c
+extern "C" int ps_rand_enter(uint32_t state);
+extern "C" uint32_t ps_rand_leave(int slot);
 
 namespace ps {
 
@@ -472,7 +474,10 @@ void DrumKit::renderTo(int numFrames, Sink&& sink) {
         // Pan gains in locals: the output buffers could alias the members, which would keep the
         // compiler from hoisting them out of the sample loop.
         float gl = gainL_[idx], gr = gainR_[idx];
-        const uint32_t sharedRand = ps_rand_exchange(randState_[idx]);
+        // The voice's own noise state, in a slot of this thread's (an export renders on another
+        // thread while the song plays: neither may draw from the other's state).
+        const int randSlot = ps_rand_enter(randState_[idx]);
+        const uint32_t sharedRand = randSlot < 0 ? ps_rand_exchange(randState_[idx]) : 0u;
         for (int i = 0; i < numFrames; ++i) {
             if (i == pending) {
                 // A noise voice waking up: its filter already running on its noise, as it always
@@ -503,7 +508,7 @@ void DrumKit::renderTo(int numFrames, Sink&& sink) {
         gainL_[idx] = gl;
         gainR_[idx] = gr;
         hitGain_[idx] = gain;
-        randState_[idx] = ps_rand_exchange(sharedRand);
+        randState_[idx] = randSlot < 0 ? ps_rand_exchange(sharedRand) : ps_rand_leave(randSlot);
         if (pending >= 0) pending_[idx] = -1;
     }
 }

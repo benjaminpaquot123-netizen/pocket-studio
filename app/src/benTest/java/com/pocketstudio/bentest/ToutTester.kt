@@ -142,6 +142,27 @@ class ToutTester(
      * Mix › Exporter › « La scène » in [format] (m4a, wav, flac), or the 9:16 video: the file read
      * back, its length against the app's, its true peak, the time it took against the time planned.
      */
+    /**
+     * Report 0.22.1-6: the first export while playing came out as the whole song (306 s) though « La partie en boucle »
+     * had been touched. Read the choice back; touch it once more if needed, then refuse rather than export the song.
+     */
+    private fun loopChoisie() {
+        fun quoi() = appli.export().quoi
+        fun attendreLoop(): Boolean {
+            val by = System.currentTimeMillis() + 2_000
+            while (true) {
+                val q = quoi() ?: return true
+                if (q == "Loop") return true
+                if (System.currentTimeMillis() >= by) return false
+                j.idle(100)
+            }
+        }
+        if (attendreLoop()) return
+        carnet.add(Carnet.NOTE, "", "l'export restait sur le morceau entier après « La partie en boucle », nouveau toucher")
+        j.tap("export_what_Loop")
+        check(attendreLoop()) { "l'export reste sur le morceau entier (${quoi()}) après deux touchers de « La partie en boucle »" }
+    }
+
     fun export(format: String, step: String = "export_$format"): String {
         val started = System.currentTimeMillis()
         e.auStudioPro()
@@ -149,6 +170,7 @@ class ToutTester(
         j.tap("tab_Mix")
         j.await("mixer")
         j.tap("export_what_Loop")
+        loopChoisie()
         when (format) {
             "m4a" -> j.tap("export_format_M4a")
             "wav" -> j.tap("export_format_Wav")

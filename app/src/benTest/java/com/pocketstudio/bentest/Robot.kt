@@ -451,7 +451,7 @@ private class AppliReelle(private val app: Application, private val main: MainTh
     override fun export(): Appli.ExportVu = main.run {
         val a = tracker.studio as? ComponentActivity ?: return@run Appli.ExportVu(true, emptyList(), null)
         val e = ViewModelProvider(a)[RhythmViewModel::class.java].export.value
-        Appli.ExportVu(e.running, e.files, e.error, e.seconds, e.bilan?.lines().orEmpty(), e.bilan?.let { b -> !b.wholeSong && (b.loudLufs ?: -200.0) > -100.0 })
+        Appli.ExportVu(e.running, e.files, e.error, e.seconds, e.bilan?.lines().orEmpty(), e.bilan?.let { b -> !b.wholeSong && (b.loudLufs ?: -200.0) > -100.0 }, e.what.name)
     }
 
     override fun studioDevant(): Boolean = tracker.devant

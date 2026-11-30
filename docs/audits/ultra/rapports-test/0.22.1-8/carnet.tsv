@@ -1,0 +1,77 @@
+1796024964124	debut	p2_aide_curieux	
+1796024964125	note	p2_aide_curieux	paquet;partie2
+1796024964126	note	p2_aide_curieux	son;coupé;volume média 10 sur 150
+1796024964135	note	p2_aide_curieux	remise à zéro : le studio n'est pas devant, il est rouvert
+1796024965259	mesure	p2_aide_curieux	bilan;aide_fermee=true
+1796024965262	reussi	p2_aide_curieux	page d'aide ouverte depuis « Plus », refermée par « retour »
+1796024965263	note	p2_aide_curieux	Test 1 sur 5 : réussi
+1796024965265	debut	p2_live_compteur	
+1796024965265	note	p2_live_compteur	paquet;partie2
+1796024965265	note	p2_live_compteur	son;coupé;volume média 10 sur 150
+1796024966176	mesure	p2_live_compteur	bilan;en_jeu=1.1 mesure;arrete=■ Arrêté
+1796024966178	reussi	p2_live_compteur	compteur « 1.1 mesure » en jouant, « ■ Arrêté » à l'arrêt
+1796024966178	note	p2_live_compteur	Test 2 sur 5 : réussi
+1796024966179	debut	p2_export_video_house	
+1796024966179	note	p2_export_video_house	paquet;partie2
+1796024966179	note	p2_export_video_house	son;allumé;volume média 40 sur 150
+1796024973005	mesure	p2_export_video_house	chaleur;batterie=30.7;statut=0;marge=0.4941854
+1796024973543	mesure	p2_export_video_house	xruns=0;cpu=0.27;peak=0.56;lufs=;drive=7.50;lane=0.62;cpuWorst=0.52;gapWorst=2.64;running=true;playing=true
+1796024973795	mesure	p2_export_video_house	xruns=0;cpu=0.31;peak=0.75;lufs=-9.99;drive=7.50;lane=0.62;cpuWorst=0.55;gapWorst=2.16;running=true;playing=true
+1796024974046	mesure	p2_export_video_house	xruns=0;cpu=0.36;peak=0.69;lufs=-10.16;drive=7.50;lane=0.62;cpuWorst=0.00;gapWorst=0.00;running=true;playing=true
+1796024974302	mesure	p2_export_video_house	xruns=0;cpu=0.40;peak=0.80;lufs=-10.11;drive=7.92;lane=0.62;cpuWorst=0.57;gapWorst=2.19;running=true;playing=true
+1796024974559	mesure	p2_export_video_house	xruns=0;cpu=0.42;peak=0.54;lufs=-10.45;drive=7.92;lane=0.62;cpuWorst=0.56;gapWorst=2.09;running=true;playing=true
+1796024974815	mesure	p2_export_video_house	xruns=0;cpu=0.43;peak=0.65;lufs=-10.35;drive=7.92;lane=0.62;cpuWorst=0.56;gapWorst=2.03;running=true;playing=true
+1796024975069	mesure	p2_export_video_house	xruns=0;cpu=0.44;peak=0.65;lufs=-10.56;drive=7.92;lane=0.62;cpuWorst=0.52;gapWorst=2.15;running=true;playing=true
+1796024975322	mesure	p2_export_video_house	xruns=0;cpu=0.45;peak=0.81;lufs=-10.37;drive=7.92;lane=0.62;cpuWorst=0.55;gapWorst=2.02;running=true;playing=true
+1796024975578	mesure	p2_export_video_house	xruns=0;cpu=0.45;peak=0.33;lufs=-10.50;drive=7.92;lane=0.62;cpuWorst=0.53;gapWorst=2.19;running=true;playing=true
+1796024975830	mesure	p2_export_video_house	xruns=0;cpu=0.45;peak=0.68;lufs=-10.32;drive=7.92;lane=0.62;cpuWorst=0.00;gapWorst=0.00;running=true;playing=true
+1796024976085	mesure	p2_export_video_house	xruns=0;cpu=0.46;peak=0.61;lufs=-10.40;drive=7.92;lane=0.62;cpuWorst=0.56;gapWorst=2.27;running=true;playing=true
+1796024976339	mesure	p2_export_video_house	xruns=0;cpu=0.47;peak=0.85;lufs=-10.47;drive=7.92;lane=0.62;cpuWorst=0.60;gapWorst=2.05;running=true;playing=true
+1796024976592	mesure	p2_export_video_house	xruns=0;cpu=0.47;peak=0.87;lufs=-10.53;drive=7.92;lane=0.62;cpuWorst=0.57;gapWorst=2.14;running=true;playing=true
+1796024976850	mesure	p2_export_video_house	xruns=0;cpu=0.47;peak=0.59;lufs=-10.42;drive=7.92;lane=0.62;cpuWorst=0.62;gapWorst=1.99;running=true;playing=true
+1796024977102	mesure	p2_export_video_house	xruns=0;cpu=0.48;peak=0.70;lufs=-10.29;drive=7.92;lane=0.62;cpuWorst=0.61;gapWorst=2.39;running=true;playing=true
+1796024977356	mesure	p2_export_video_house	xruns=0;cpu=0.48;peak=0.79;lufs=-10.27;drive=7.92;lane=0.62;cpuWorst=0.00;gapWorst=0.00;running=true;playing=true
+1796024977613	mesure	p2_export_video_house	xruns=0;cpu=0.53;peak=0.63;lufs=-10.26;drive=7.92;lane=0.62;cpuWorst=0.55;gapWorst=2.80;running=true;playing=true
+1796024977868	mesure	p2_export_video_house	xruns=0;cpu=0.55;peak=0.60;lufs=-10.27;drive=7.92;lane=0.62;cpuWorst=0.88;gapWorst=1.80;running=true;playing=true
+1796024978122	mesure	p2_export_video_house	xruns=0;cpu=0.49;peak=0.83;lufs=-10.35;drive=7.92;lane=0.62;cpuWorst=0.81;gapWorst=2.66;running=true;playing=true
+1796024978374	mesure	p2_export_video_house	xruns=0;cpu=0.48;peak=0.71;lufs=-10.30;drive=7.92;lane=0.62;cpuWorst=0.70;gapWorst=2.19;running=true;playing=true
+1796024978634	mesure	p2_export_video_house	xruns=0;cpu=0.51;peak=0.66;lufs=-10.37;drive=7.92;lane=0.62;cpuWorst=0.90;gapWorst=1.98;running=true;playing=true
+1796024978891	mesure	p2_export_video_house	xruns=0;cpu=0.54;peak=0.78;lufs=-10.44;drive=7.92;lane=0.62;cpuWorst=0.87;gapWorst=1.63;running=true;playing=true
+1796024979147	mesure	p2_export_video_house	xruns=0;cpu=0.55;peak=0.72;lufs=-10.58;drive=7.92;lane=0.62;cpuWorst=0.00;gapWorst=0.00;running=true;playing=true
+1796024979405	mesure	p2_export_video_house	xruns=0;cpu=0.56;peak=0.60;lufs=-10.66;drive=7.92;lane=0.62;cpuWorst=0.88;gapWorst=3.57;running=true;playing=true
+1796024979662	mesure	p2_export_video_house	xruns=0;cpu=0.57;peak=0.80;lufs=-10.71;drive=7.92;lane=0.62;cpuWorst=0.83;gapWorst=2.72;running=true;playing=true
+1796024979919	mesure	p2_export_video_house	xruns=0;cpu=0.57;peak=0.73;lufs=-10.74;drive=7.92;lane=0.62;cpuWorst=0.89;gapWorst=2.26;running=true;playing=true
+1796024980176	mesure	p2_export_video_house	xruns=0;cpu=0.58;peak=0.83;lufs=-10.86;drive=7.92;lane=0.62;cpuWorst=1.00;gapWorst=2.23;running=true;playing=true
+1796024980431	mesure	p2_export_video_house	xruns=0;cpu=0.55;peak=0.70;lufs=-10.86;drive=7.92;lane=0.62;cpuWorst=0.85;gapWorst=1.71;running=true;playing=true
+1796024980686	mesure	p2_export_video_house	xruns=0;cpu=0.57;peak=0.69;lufs=-10.84;drive=7.92;lane=0.62;cpuWorst=0.00;gapWorst=0.00;running=true;playing=true
+1796024980943	mesure	p2_export_video_house	xruns=0;cpu=0.57;peak=0.50;lufs=-11.25;drive=7.92;lane=0.62;cpuWorst=0.89;gapWorst=2.36;running=true;playing=true
+1796024981209	mesure	p2_export_video_house	xruns=0;cpu=0.53;peak=0.39;lufs=-11.75;drive=7.92;lane=0.62;cpuWorst=0.84;gapWorst=1.83;running=true;playing=true
+1796024981463	mesure	p2_export_video_house	xruns=0;cpu=0.55;peak=0.52;lufs=-11.92;drive=7.92;lane=0.62;cpuWorst=0.80;gapWorst=2.28;running=true;playing=true
+1796024981723	mesure	p2_export_video_house	xruns=0;cpu=0.56;peak=0.48;lufs=-12.37;drive=7.92;lane=0.63;cpuWorst=0.83;gapWorst=2.11;running=true;playing=true
+1796024981978	mesure	p2_export_video_house	xruns=0;cpu=0.57;peak=0.51;lufs=-12.48;drive=7.92;lane=0.63;cpuWorst=0.89;gapWorst=1.49;running=true;playing=true
+1796024982238	mesure	p2_export_video_house	xruns=0;cpu=0.58;peak=0.37;lufs=-13.11;drive=7.92;lane=0.63;cpuWorst=0.82;gapWorst=2.17;running=true;playing=true
+1796024982493	mesure	p2_export_video_house	xruns=0;cpu=0.59;peak=0.69;lufs=-13.17;drive=7.92;lane=0.64;cpuWorst=0.00;gapWorst=0.00;running=true;playing=true
+1796024982750	mesure	p2_export_video_house	xruns=0;cpu=0.59;peak=0.51;lufs=-13.74;drive=7.92;lane=0.64;cpuWorst=0.83;gapWorst=1.66;running=true;playing=true
+1796024983006	mesure	p2_export_video_house	xruns=0;cpu=0.59;peak=0.45;lufs=-13.93;drive=7.92;lane=0.64;cpuWorst=0.84;gapWorst=1.99;running=true;playing=true
+1796024983262	mesure	p2_export_video_house	xruns=0;cpu=0.58;peak=0.39;lufs=-14.59;drive=7.92;lane=0.65;cpuWorst=1.21;gapWorst=1.86;running=true;playing=true
+1796024983520	mesure	p2_export_video_house	xruns=0;cpu=0.59;peak=0.61;lufs=-14.54;drive=7.92;lane=0.65;cpuWorst=0.88;gapWorst=1.96;running=true;playing=true
+1796024983525	mesure	p2_export_video_house	niveaux=-1.9,-1.8,-1.4,-1.2,-1.7,-2.2,-1.6,-3.3,-3.2,-4.3
+1796024983526	mesure	p2_export_video_house	pires;cpuWorst=1.21;gapWorst=3.57
+1796024984011	feu	p2_export_video_house	orange;pire bloc vrai 121 %, plus long écart 3,6 blocs (≈ 14,3 ms ; tampon 2 blocs de 4,0 ms)
+1796025025904	mesure	p2_export_video_house	octets=4271014;secondes=39.57;duree=30.06;attendue=30.00;crete=-1.38;largeur=720;hauteur=1280
+1796025025904	feu	p2_export_video_house	vert;
+1796025025905	reussi	p2_export_video_house	lecture par guide_option_drop : 10 s (en lecture 10 s), 0 décrochage(s), charge moyenne 50 % (lissée, pour info ; pire 59 %), pire bloc vrai 121 %, plus long écart 3,6 blocs (≈ 14,3 ms ; tampon 2 blocs de 4,0 ms), niveau -10.1 LUFS, alertes : aucune ; batterie 30.7 °C, bridage aucun, marge 0.49 ; Vidéo 9:16 de 4170 Ko en 39.57 s : relu, durée 30.06 s (attendue 30.00 s), crête -1.38 dBTP, image 720 x 1280
+1796025025905	note	p2_export_video_house	Test 3 sur 5 : réussi
+1796025025905	debut	p2_montee_confirme	
+1796025025905	note	p2_montee_confirme	paquet;partie2
+1796025025906	note	p2_montee_confirme	son;allumé;volume média 80 sur 150
+1796025028193	mesure	p2_montee_confirme	bilan;montee_avant=0;montee_apres=3;parties=19
+1796025028197	reussi	p2_montee_confirme	courbe de montée : 0 points, puis 3, enregistrée, 19 parties avant et après, puis 0 après « Annuler »
+1796025028197	note	p2_montee_confirme	Test 4 sur 5 : réussi
+1796025028201	debut	p2_export_pistes	
+1796025028201	note	p2_export_pistes	paquet;partie2
+1796025028201	note	p2_export_pistes	son;allumé;volume média 80 sur 150
+1796025139301	mesure	p2_export_pistes	bilan;fichiers=8;ecart_s=0.00
+1796025139303	reussi	p2_export_pistes	8 pistes exportées, même longueur (écart 0.00 s)
+1796025139303	note	p2_export_pistes	Test 5 sur 5 : réussi
+1796025139303	fini		

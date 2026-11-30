@@ -106,6 +106,18 @@ class Scenarios(
         P2_AIDE to { aide() },
         P2_LIVE to { liveCompteur() },
         P2_STEMS to { stems() },
+        V12_P1_MIX to { mixRetouche() },
+        V12_P1_BOUCLE to { exportTrois(V12_P1_BOUCLE, null, "wav") },
+        V12_P1_EXPORT_3X to { exportTrois(V12_P1_EXPORT_3X, "acid_techno", "m4a") },
+        V12_P1_JOURNAL to { partieRetireeJournal() },
+        V12_P1_ANNULER to { annulerRetablirPartie() },
+        V12_P1_IMAGES to { t.images(V12_P1_IMAGES) },
+        V12_P2_REGARDER to { tempoRegarder() },
+        V12_P2_ALLER_RETOUR to { tempoAllerRetour() },
+        V12_P2_MUET_SOLO to { muetSolo() },
+        V12_P2_DUPLIQUER to { dupliquerDeux() },
+        V12_P2_DOUBLE to { tempoDoubleMoitie() },
+        V12_P2_WAV_FLAC to { exportWavFlac() },
     )
 
     /** The scenarios of [LISTE] without a work of their own (none: a test checks it). */
@@ -492,6 +504,323 @@ class Scenarios(
     }
 
     // --- The scenarios added on 2026-11-22 -------------------------------------------------------------
+
+    // --- BenStudio Test v12, partie 1: each fix since v11 not yet seen by a tester -------------------------
+
+    /**
+     * v11 report: the Mix left scrolled down on its export card hid every strip. Oracle: the export card scrolled into
+     * view (the strips gone off the screen), the Mix tab touched again, with no other tab between: strip 1's « ⋯ » is
+     * on the screen again within [RETOUR_MS].
+     */
+    private fun mixRetouche(): String {
+        val step = V12_P1_MIX
+        auStudio()
+        e.arreter()
+        j.tap("tab_Mix")
+        j.await("mixer")
+        j.tap("export_what_Loop")
+        j.idle(500)
+        val cache = STRIP_0 !in ecran()
+        if (!cache) return nonMesure(step, "le Mix tient à l'écran : la carte d'export ne cache pas les pistes ici")
+        j.tap("tab_Mix")
+        val revenu = attendre(RETOUR_MS) { STRIP_0 in ecran() }
+        bilan(step, "pistes_cachees_avant" to cache, "pistes_revenues" to revenu)
+        check(revenu) { "Mix retouché : les pistes restent sous la carte d'export (pas de « ⋯ » de la piste 1 à l'écran)" }
+        return "carte d'export en vue, Mix retouché : les pistes reviennent en haut"
+    }
+
+    /**
+     * Three exports of the loop in a row while the song plays, the export card's choice read back after each one.
+     * Oracle: each export says « Loop » and the three files read back are one ([memesFichiers]). [style]: a new song
+     * of that style first (null: the open song).
+     */
+    private fun exportTrois(step: String, style: String?, format: String): String {
+        if (style != null) ts.style(step, style)
+        val lus = ArrayList<Relecture.Relu>()
+        val quois = ArrayList<String?>()
+        try {
+            repeat(3) { i ->
+                e.lancerLecture()
+                t.export(format, step)
+                val r = t.dernier?.second ?: error("export ${i + 1} illisible")
+                val v = appli.export()
+                lus += r
+                quois += v.quoi
+                bilan(step, "quoi_${i + 1}" to v.quoi, "secondes_${i + 1}" to fmt(r.secondes), "attendu_${i + 1}" to v.seconds?.let(::fmt), "crete_${i + 1}" to fmt(r.creteDbtp))
+            }
+        } finally {
+            runCatching { e.arreter() }
+        }
+        val dureeEcart = lus.maxOf { it.secondes } - lus.minOf { it.secondes }
+        val creteEcart = lus.maxOf { it.creteDbtp } - lus.minOf { it.creteDbtp }
+        bilan(step, "ecart_s" to fmt(dureeEcart), "ecart_db" to fmt(creteEcart))
+        val ok = memesFichiers(lus)
+        val boucle = quois.all { it == null || it == "Loop" }
+        // Each export already wrote its own light: a GRIS « non mesuré » may not follow them, the unread choice is a note.
+        if (quois.all { it == null }) carnet.add(Carnet.NOTE, step, "le choix de l'export (boucle ou morceau) ne se lit pas ici : seuls les fichiers sont comparés")
+        feu(step, (if (ok && boucle) Feu.VERT else Feu.ROUGE) to listOfNotNull("trois exports différents".takeIf { !ok }, "pas la boucle".takeIf { !boucle }).joinToString(", "))
+        check(boucle) { "l'export n'est pas resté sur « La partie en boucle » : ${quois.joinToString { it ?: "?" }}" }
+        check(ok) { "trois exports en jouant, trois fichiers différents : durées ${lus.joinToString { fmt(it.secondes) }} s, crêtes ${lus.joinToString { fmt(it.creteDbtp) }} dBTP" }
+        return "exporté 3 fois en jouant, la boucle à chaque fois : même durée (écart ${fmt(dureeEcart)} s), même crête (écart ${fmt(creteEcart)} dB)"
+    }
+
+    /**
+     * v11: removing a part wrote nothing in the app's journal. Oracle: part [PARTIE] + 1 removed, a new line
+     * « Partie N retirée (A parties → B) » in the journal with N, A and B the true ones; then « Annuler ».
+     */
+    private fun partieRetireeJournal(): String {
+        val step = V12_P1_JOURNAL
+        auStudio()
+        val before = lu().parties
+        val avant = appli.journalFin(JOURNAL_LIGNES)
+        val deja = RETIREE.findAll(avant).count()
+        // The journal's last line before the gesture: a new line is one after it (the window of the last lines may have slid).
+        val queue = avant.lines().lastOrNull { it.isNotBlank() }.orEmpty()
+        val there = retirerPartie(step, before)
+        if (!there) return nonMesure(step, "pas de « $RETIRER » dans la feuille de la partie ${PARTIE + 1}")
+        val moins = attendre(5_000) { lu().parties == before - 1 }
+        var m: MatchResult? = null
+        var journal = ""
+        if (moins) attendre(3_000) {
+            journal = appli.journalFin(JOURNAL_LIGNES)
+            val tous = RETIREE.findAll(journal).toList()
+            val apres = if (queue.isEmpty()) -1 else journal.lastIndexOf(queue)
+            m = if (apres >= 0) tous.lastOrNull { it.range.first > apres } else tous.takeIf { it.size > deja }?.last()
+            m != null
+        }
+        val apresRetrait = lu().parties
+        if (apresRetrait < before && annuler() != null) runCatching { toucherAnnuler(); attendre(5_000) { lu().parties == before } }
+        check(moins) { "${lu().parties} parties après « Retirer » (avant : $before, attendu : ${before - 1})" }
+        val g = m?.groupValues
+        bilan(step, "ligne" to m?.value?.replace(';', ','), "parties_avant" to before, "parties_apres" to apresRetrait)
+        if (m == null && journal.isEmpty()) return nonMesure(step, "le journal de l'appli ne se lit pas ici")
+        check(g != null) { "pas de ligne « Partie ${PARTIE + 1} retirée » dans le journal après le geste" }
+        val attendu = Triple(PARTIE + 1, before, before - 1)
+        val vu = Triple(g[1].toInt(), g[2].toInt(), g[3].toInt())
+        check(vu == attendu) { "le journal dit « ${m!!.value} » (attendu : Partie ${attendu.first} retirée (${attendu.second} parties → ${attendu.third}))" }
+        return "« ${m!!.value} » dans le journal, puis remis par « Annuler »"
+    }
+
+    /** Structure › part [PARTIE]'s « ⋯ » › « Retirer »; false: no such button. */
+    private fun retirerPartie(step: String, before: Int): Boolean {
+        j.tap("tab_Structure")
+        try {
+            j.openPartSheet(PARTIE)
+            if (!attendre(2_000) { j.exists(RETIRER) }) return false
+            toucherJusqua(RETIRER, step, rouvrir = { j.openPartSheet(PARTIE) }) { lu().parties == before - 1 }
+            return true
+        } finally {
+            fermerFeuilles()
+        }
+    }
+
+    /**
+     * v11: ↶/↷ after a part removed. Oracle: one part less, ↶ gives it back, ↷ takes it again (project and disk);
+     * then ↶ to leave the song as it was.
+     */
+    private fun annulerRetablirPartie(): String {
+        val step = V12_P1_ANNULER
+        auStudio()
+        e.arreter()
+        val before = lu().parties
+        if (annuler() == null) return nonMesure(step, "pas de bouton « Annuler » dans la barre (réglage de l'appli)")
+        if (!retirerPartie(step, before)) return nonMesure(step, "pas de « $RETIRER » dans la feuille de la partie ${PARTIE + 1}")
+        check(attendre(5_000) { lu().parties == before - 1 }) { "${lu().parties} parties après « Retirer » (attendu : ${before - 1})" }
+        toucherAnnuler()
+        val rendu = attendre(5_000) { lu().parties == before }
+        check(rendu) { "« Annuler » ne rend pas la partie : ${lu().parties} parties (attendu : $before)" }
+        val retablir = runCatching { j.awaitEnabled("top_redo", "thumb_redo", timeoutMs = 5_000) }.getOrNull()
+        check(retablir != null) { "« Rétablir » reste grisé après « Annuler »" }
+        j.tap(retablir)
+        val repris = attendre(5_000) { lu().parties == before - 1 }
+        val apresRetablir = lu().parties
+        val d = if (repris) surDisque { it.parties == before - 1 } else null
+        if (lu().parties < before) runCatching { toucherAnnuler(); attendre(5_000) { lu().parties == before } }
+        bilan(step, "parties_avant" to before, "apres_annuler" to before, "apres_retablir" to apresRetablir, "disque" to d?.parties)
+        check(repris) { "« Rétablir » ne retire pas de nouveau la partie : ${lu().parties} parties (attendu : ${before - 1})" }
+        check(d?.parties == before - 1) { "après « Rétablir », ${d?.parties ?: "aucun fichier"} parties sur le disque (attendu : ${before - 1})" }
+        return "partie retirée ($before → ${before - 1}), rendue par ↶ ($before), reprise par ↷ (${before - 1}, enregistré), remise par ↶"
+    }
+
+    // --- BenStudio Test v12, partie 2: new zones, every level -------------------------------------------
+
+    /** Curious: the tempo's sheet opened, looked at, closed. Oracle: the sheet shown then gone, the tempo unchanged (project, disk). */
+    private fun tempoRegarder(): String {
+        val step = V12_P2_REGARDER
+        auStudio()
+        val before = lu().tempo
+        try {
+            ouvrirTempo()
+            j.idle(1_000)
+        } finally {
+            fermerFeuilles()
+        }
+        val ferme = attendre(3_000) { !j.exists("tempo_sheet") }
+        val d = surDisque { abs(it.tempo - before) < 0.01 }
+        bilan(step, "tempo_avant" to fmt(before), "tempo_apres" to fmt(lu().tempo), "disque" to d?.tempo?.let(::fmt))
+        check(ferme) { "la feuille du tempo reste ouverte après « Fermer »" }
+        check(abs(lu().tempo - before) < 0.01) { "regarder le tempo l'a changé : ${fmt(lu().tempo)} bpm (avant : ${fmt(before)})" }
+        check(d != null) { "le tempo sur le disque n'est plus ${fmt(before)} bpm" }
+        return "feuille du tempo ouverte puis fermée, tempo intact (${fmt(before)} bpm)"
+    }
+
+    /** Motivated beginner: « + » [FOIS_ALLER] times, then « − » as many. Oracle: up each time, then exactly back, on the disk too. */
+    private fun tempoAllerRetour(): String {
+        val step = V12_P2_ALLER_RETOUR
+        auStudio()
+        val before = lu().tempo
+        var haut = before
+        var montes = 0
+        try {
+            ouvrirTempo()
+            repeat(FOIS_ALLER) {
+                val t0 = lu().tempo
+                toucherJusqua("tempo_plus", step) { lu().tempo > t0 + 0.01 }
+                if (attendre(2_000) { lu().tempo > t0 + 0.01 }) montes++
+            }
+            haut = lu().tempo
+            // As many « − » as the tempo went up, so a lost touch never leaves the song lower than it was.
+            repeat(montes) {
+                val t0 = lu().tempo
+                toucherJusqua("tempo_minus", step) { lu().tempo < t0 - 0.01 }
+                attendre(2_000) { lu().tempo < t0 - 0.01 }
+            }
+        } finally {
+            fermerFeuilles()
+        }
+        val revenu = attendre(3_000) { abs(lu().tempo - before) < 0.01 }
+        val d = if (revenu) surDisque { abs(it.tempo - before) < 0.01 } else null
+        bilan(step, "tempo_avant" to fmt(before), "tempo_haut" to fmt(haut), "tempo_apres" to fmt(lu().tempo), "montees" to montes)
+        check(montes == FOIS_ALLER) { "« + » touché $FOIS_ALLER fois, le tempo n'est monté que $montes fois (${fmt(before)} puis ${fmt(haut)} bpm)" }
+        check(revenu) { "après autant de « − », le tempo est ${fmt(lu().tempo)} bpm (attendu : ${fmt(before)})" }
+        check(d != null) { "le tempo revenu (${fmt(before)} bpm) n'est pas enregistré sur le disque" }
+        return "tempo ${fmt(before)} → ${fmt(haut)} → ${fmt(lu().tempo)} bpm, enregistré"
+    }
+
+    /** Intermediate: strip 1 muted and strip 2 soloed together. Oracle: both on in the project and on the disk, then both off. */
+    private fun muetSolo(): String {
+        val step = V12_P2_MUET_SOLO
+        auStudio()
+        val p = lu()
+        if (p.muets.size < 2) return nonMesure(step, "le morceau a moins de 2 pistes")
+        val muet0 = p.muets[0]
+        val solo1 = p.solos[1]
+        var d: ProjetVu.Disque? = null
+        val mis: Boolean
+        val enleves: Boolean
+        try {
+            bandeau(0)
+            toucherJusqua("sheet_mute_0", step) { lu().muets[0] != muet0 }
+            fermerFeuilles()
+            bandeau(1)
+            toucherJusqua("sheet_solo_1", step) { lu().solos[1] != solo1 }
+            mis = attendre(5_000) { lu().let { it.muets[0] != muet0 && it.solos[1] != solo1 } }
+            if (mis) d = surDisque { it.muets.getOrNull(0) != muet0 && it.solos.getOrNull(1) != solo1 }
+            // Only what is on is touched again, so a lost touch never turns a strip the wrong way.
+            if (lu().solos[1] != solo1) toucherJusqua("sheet_solo_1", step) { lu().solos[1] == solo1 }
+            fermerFeuilles()
+            if (lu().muets[0] != muet0) { bandeau(0); toucherJusqua("sheet_mute_0", step) { lu().muets[0] == muet0 } }
+            enleves = attendre(5_000) { lu().let { it.muets[0] == muet0 && it.solos[1] == solo1 } }
+        } finally {
+            fermerFeuilles()
+        }
+        bilan(step, "muet_1" to !muet0, "solo_2" to !solo1, "disque" to (d != null), "enleves" to enleves)
+        check(mis) { "piste 1 en muet et piste 2 en solo : le projet a muet ${lu().muets.getOrNull(0)}, solo ${lu().solos.getOrNull(1)}" }
+        check(d != null) { "le muet de la piste 1 et le solo de la piste 2 ne sont pas tous deux sur le disque" }
+        check(enleves) { "le muet et le solo touchés de nouveau ne s'enlèvent pas tous les deux" }
+        return "piste 1 en muet et piste 2 en solo ensemble, enregistrés, puis enlevés"
+    }
+
+    /** Confirmed: part [PARTIE] + 1 duplicated twice. Oracle: two parts more (project, disk), then « Annuler » twice gives the song back. */
+    private fun dupliquerDeux(): String {
+        val step = V12_P2_DUPLIQUER
+        auStudio()
+        e.arreter()
+        val before = lu().parties
+        if (annuler() == null) return nonMesure(step, "pas de bouton « Annuler » dans la barre (réglage de l'appli)")
+        j.tap("tab_Structure")
+        val there: Boolean
+        try {
+            j.openPartSheet(PARTIE)
+            there = attendre(2_000) { j.exists(DUPLIQUER_TAG) }
+            if (there) toucherJusqua(DUPLIQUER_TAG, step, rouvrir = { j.openPartSheet(PARTIE) }) { lu().parties == before + 1 }
+        } finally {
+            fermerFeuilles()
+        }
+        if (!there) {
+            repeat(2) { runCatching { val n = lu().parties; if (n > before) { toucherAnnuler(); attendre(5_000) { lu().parties < n } } } }
+            return nonMesure(step, "pas de « $DUPLIQUER_TAG » dans la feuille de la partie ${PARTIE + 1}")
+        }
+        var deux = false
+        var apres = before
+        var d: ProjetVu.Disque? = null
+        try {
+            check(attendre(5_000) { lu().parties == before + 1 }) { "${lu().parties} parties après le premier « Dupliquer » (attendu : ${before + 1})" }
+            try {
+                j.openPartSheet(PARTIE)
+                toucherJusqua(DUPLIQUER_TAG, step, rouvrir = { j.openPartSheet(PARTIE) }) { lu().parties == before + 2 }
+            } finally {
+                fermerFeuilles()
+            }
+            deux = attendre(5_000) { lu().parties == before + 2 }
+            apres = lu().parties
+            d = if (deux) surDisque { it.parties == before + 2 } else null
+        } finally {
+            // Whatever failed, the parts added are taken back for the next scenario.
+            repeat(2) { runCatching { val n = lu().parties; if (n > before) { toucherAnnuler(); attendre(5_000) { lu().parties < n } } } }
+        }
+        val rendu = attendre(5_000) { lu().parties == before }
+        bilan(step, "parties_avant" to before, "parties_apres" to apres, "disque" to d?.parties, "apres_annuler" to lu().parties)
+        check(deux) { "${lu().parties} parties après deux « Dupliquer » (avant : $before, attendu : ${before + 2})" }
+        check(d?.parties == before + 2) { "${d?.parties ?: "aucun fichier"} parties sur le disque (attendu : ${before + 2})" }
+        check(rendu) { "deux « Annuler » ne rendent pas le morceau : ${lu().parties} parties (attendu : $before)" }
+        return "$before parties, deux fois dupliquée (${before + 2}, enregistré), puis $before après deux « Annuler »"
+    }
+
+    /** Confirmed: the tempo ×2 then ÷2. Oracle: doubled, then exactly the tempo it had (project, disk). */
+    private fun tempoDoubleMoitie(): String {
+        val step = V12_P2_DOUBLE
+        auStudio()
+        val before = lu().tempo
+        var double = before
+        val monte: Boolean
+        try {
+            ouvrirTempo()
+            if (!j.exists("tempo_double") || !j.exists("tempo_half")) return nonMesure(step, "pas de « ×2 » ou de « ÷2 » dans la feuille du tempo")
+            if (!j.enabledHere("tempo_double")) return nonMesure(step, "« ×2 » grisé à ${fmt(before)} bpm (hors de la plage de l'appli)")
+            toucherJusqua("tempo_double", step) { lu().tempo > before + 0.01 }
+            monte = attendre(3_000) { lu().tempo > before + 0.01 }
+            double = lu().tempo
+            if (monte) {
+                toucherJusqua("tempo_half", step) { lu().tempo < double - 0.01 }
+                attendre(3_000) { lu().tempo < double - 0.01 }
+            }
+        } finally {
+            fermerFeuilles()
+        }
+        val revenu = attendre(3_000) { abs(lu().tempo - before) < 0.01 }
+        val d = if (revenu) surDisque { abs(it.tempo - before) < 0.01 } else null
+        bilan(step, "tempo_avant" to fmt(before), "tempo_double" to fmt(double), "tempo_apres" to fmt(lu().tempo))
+        check(monte) { "« ×2 » touché, le tempo reste ${fmt(lu().tempo)} bpm" }
+        check(abs(double - before * 2) < 0.51) { "« ×2 » donne ${fmt(double)} bpm (attendu : ${fmt(before * 2)})" }
+        check(revenu) { "×2 puis ÷2 donne ${fmt(lu().tempo)} bpm (attendu : ${fmt(before)})" }
+        check(d != null) { "le tempo revenu (${fmt(before)} bpm) n'est pas enregistré sur le disque" }
+        return "tempo ${fmt(before)} → ${fmt(double)} → ${fmt(lu().tempo)} bpm, enregistré"
+    }
+
+    /** Pro: the loop exported in WAV, then in FLAC. Oracle: the two files read back of one length (within [ECART_S] s). */
+    private fun exportWavFlac(): String {
+        val step = V12_P2_WAV_FLAC
+        e.arreter()
+        t.export("wav", step)
+        val wav = t.dernier?.second ?: error("WAV illisible")
+        t.export("flac", step)
+        val flac = t.dernier?.second ?: error("FLAC illisible")
+        val ecart = abs(wav.secondes - flac.secondes)
+        bilan(step, "wav_s" to fmt(wav.secondes), "flac_s" to fmt(flac.secondes), "ecart_s" to fmt(ecart), "wav_crete" to fmt(wav.creteDbtp), "flac_crete" to fmt(flac.creteDbtp))
+        check(ecart <= ECART_S) { "WAV ${fmt(wav.secondes)} s, FLAC ${fmt(flac.secondes)} s : pas la même longueur" }
+        return "WAV ${fmt(wav.secondes)} s et FLAC ${fmt(flac.secondes)} s, même longueur (écart ${fmt(ecart)} s)"
+    }
 
     // --- Partie 1 of BenStudio Test 0.23: each bug fixed since 0.22.1, replayed ---------------------------
 
@@ -899,7 +1228,7 @@ class Scenarios(
     private val PAD_ECOUTE_MS = 1_000L
 
     /** [types] added one by one to strip [ch] by its sheet's list: each one in the project before the next. */
-    private fun ajouter(ch: Int, types: List<String>) {
+    private fun ajouter(ch: Int, types: List<String>, step: String = "") {
         bandeau(ch)
         try {
             for (type in types) {
@@ -908,8 +1237,12 @@ class Scenarios(
                     j.tap("fx_add_$ch")
                     j.await("fx_picker_$ch")
                 }
-                toucherJusqua("fx_pick_${ch}_$type", type) { lu().effets.getOrNull(ch).orEmpty().size == n + 1 }
-                check(attendre(5_000) { lu().effets.getOrNull(ch).orEmpty().size == n + 1 }) {
+                val ok = runCatching { toucherJusqua("fx_pick_${ch}_$type", type) { lu().effets.getOrNull(ch).orEmpty().size == n + 1 } }
+                    .map { attendre(5_000) { lu().effets.getOrNull(ch).orEmpty().size == n + 1 } }
+                // Report 0.22.1-7: freq shift failed with no clue; the fx_/strip_ tags on the screen say where the sheet was.
+                if (ok.getOrNull() != true && step.isNotEmpty()) carnet.add(Carnet.NOTE, step, "ecran;" + ecran().filter { it.startsWith("fx_") || it.startsWith("strip_") }.distinct().joinToString(",").replace(';', ','))
+                ok.getOrThrow()
+                check(ok.getOrNull() == true) {
                     "$type ne s'ajoute pas à la piste ${ch + 1} : ${lu().effets.getOrNull(ch).orEmpty().ifEmpty { listOf("aucun") }.joinToString(", ")}"
                 }
             }
@@ -1223,7 +1556,7 @@ class Scenarios(
         val ch = place(1) ?: return nonMesure(step, "aucune des $PISTES_MAX premières pistes n'a de place libre")
         val before = lu().effets[ch].sorted()
         val want = (before + type).sorted()
-        ajouter(ch, listOf(type))
+        ajouter(ch, listOf(type), step)
         check(lu().effets[ch].sorted() == want) { "la piste ${ch + 1} a ${lu().effets[ch].joinToString(", ")} (attendu : ${want.joinToString(", ")})" }
         val d = surDisque { it.effets.getOrNull(ch).orEmpty().sorted() == want }
         check(d != null && d.effets.getOrNull(ch).orEmpty().sorted() == want) { "$type n'est pas enregistré sur le disque (piste ${ch + 1})" }
@@ -1724,7 +2057,7 @@ class Scenarios(
         /** Every size within [ECART_SP] of the others. */
         internal fun memeTaille(sizes: List<Float>): Boolean = sizes.isNotEmpty() && sizes.max() - sizes.min() <= ECART_SP
 
-        val PARTIE_1_LISTE: List<Scenario> = listOf(
+        val V11_PARTIE_1_LISTE: List<Scenario> = listOf(
             Scenario(P1_EXPORT_3X, "Partie 1 : exporter 3 fois en jouant, le même acid", NIVEAU_MOYEN, 600_000, 150, "les trois fichiers relus : même durée (±0,05 s), même crête (±0,5 dB)"),
             Scenario(P1_ANNULER_PAIRE, "Partie 1 : ↶ et ↷ ensemble, en haut et sous le pouce", NIVEAU_DEBUTANT, 90_000, 15, "chaque ↶ affiché a son ↷ à côté (barre du haut, barre du pouce)"),
             Scenario(P1_GRIS, "Partie 1 : un ↶/↷ grisé n'est jamais touché", NIVEAU_DEBUTANT, 90_000, 15, "↶ actif après un changement, ↷ actif après « Annuler », ↷ grisé après « Rétablir »"),
@@ -1743,12 +2076,59 @@ class Scenarios(
             Scenario("p1_effet_freq_shift", "Partie 1 : l'effet freq shift sur une piste", NIVEAU_PRO, 120_000, 14, "l'effet dans le projet et sur le disque ; le son sans NaN", "effet:FREQ_SHIFT"),
             Scenario("p1_partie_retirer", "Partie 1 : retirer une partie puis annuler", NIVEAU_MOYEN, 90_000, 12, "une partie de moins (projet, disque), puis comme avant", "partie:part_remove_$PARTIE:-1"),
         )
-        val PARTIE_2_LISTE: List<Scenario> = listOf(
+        val V11_PARTIE_2_LISTE: List<Scenario> = listOf(
             Scenario(P2_AIDE, "Curieux : ouvrir l'aide puis revenir", NIVEAU_CURIEUX, 60_000, 10, "la page d'aide à l'écran, puis fermée par « retour »"),
             Scenario(P2_LIVE, "Débutant motivé : jouer le Live et lire son compteur", NIVEAU_MOTIVE, 60_000, 12, "le compteur sans « Arrêté » en jouant, avec « Arrêté » à l'arrêt"),
             Scenario("p2_export_video_house", "Moyen : une vidéo 9:16 d'un morceau house", NIVEAU_MOYEN, 600_000, 90, "le MP4 relu : durée, crête, debout en 9:16", "export:house:video"),
             Scenario("p2_montee_confirme", "Confirmé : une montée avant le Drop, puis annuler", NIVEAU_CONFIRME, 90_000, 12, "une courbe de montée (projet, disque), autant de parties, puis comme avant", "montee:part_buildup_4"),
             Scenario(P2_STEMS, "Pro : exporter les pistes séparées", NIVEAU_PRO, 600_000, 90, "un fichier par piste, tous de la même longueur (±0,05 s)"),
+        )
+
+        const val V12_P1_MIX = "v12_p1_mix_retouche"
+        const val V12_P1_BOUCLE = "v12_p1_export_boucle_3x"
+        const val V12_P1_EXPORT_3X = "v12_p1_export_lecture_3x"
+        const val V12_P1_JOURNAL = "v12_p1_partie_retiree_journal"
+        const val V12_P1_ANNULER = "v12_p1_annuler_retablir_partie"
+        const val V12_P1_IMAGES = "v12_p1_lumieres_images"
+        const val V12_P2_REGARDER = "v12_p2_tempo_regarder"
+        const val V12_P2_ALLER_RETOUR = "v12_p2_tempo_aller_retour"
+        const val V12_P2_MUET_SOLO = "v12_p2_muet_solo"
+        const val V12_P2_DUPLIQUER = "v12_p2_dupliquer_deux"
+        const val V12_P2_DOUBLE = "v12_p2_tempo_double_moitie"
+        const val V12_P2_WAV_FLAC = "v12_p2_export_wav_flac"
+
+        /** Strip 1's « ⋯ »: on the screen, the Mix shows its strips. How long the Mix touched again has to bring them back. */
+        const val STRIP_0 = "strip_more_0"
+        const val RETOUR_MS = 3_000L
+
+        /** Part [PARTIE] + 1's « Retirer » and « Dupliquer »; the journal's lines read; « + » then « − » touched this many times. */
+        val RETIRER get() = "part_remove_$PARTIE"
+        val DUPLIQUER_TAG get() = "part_duplicate_$PARTIE"
+        const val JOURNAL_LIGNES = 200
+        const val FOIS_ALLER = 3
+
+        /** The app's journal line for a part removed: « Partie N retirée (A parties → B) ». */
+        val RETIREE = Regex("Partie (\\d+) retirée \\((\\d+) parties → (\\d+)\\)")
+
+        /** BenStudio Test v12, partie 1: each fix since v11 not yet seen by a tester, and the three failures of report 0.22.1-7 measured better. */
+        val PARTIE_1_LISTE: List<Scenario> = listOf(
+            Scenario(V12_P1_MIX, "Partie 1 : retoucher Mix ramène les pistes en haut", NIVEAU_DEBUTANT, 60_000, 10, "carte d'export en vue, Mix retouché : le « ⋯ » de la piste 1 à l'écran en moins de 3 s"),
+            Scenario(V12_P1_BOUCLE, "Partie 1 : exporter 3 fois en jouant, la boucle reste choisie", NIVEAU_MOYEN, 600_000, 120, "après chaque export, le choix lu est « Loop » ; les trois WAV relus identiques (±0,05 s, ±0,5 dB)"),
+            Scenario(V12_P1_EXPORT_3X, "Partie 1 : 3 exports acid en jouant, mesurés un par un", NIVEAU_MOYEN, 600_000, 150, "pour chaque M4A : choix, durée, durée attendue, crête ; les trois identiques (±0,05 s, ±0,5 dB)"),
+            Scenario(V12_P1_JOURNAL, "Partie 1 : retirer une partie l'écrit au journal", NIVEAU_MOYEN, 90_000, 12, "une ligne « Partie N retirée (A parties → B) » neuve au journal, N, A et B justes"),
+            Scenario(V12_P1_ANNULER, "Partie 1 : ↶ puis ↷ après une partie retirée", NIVEAU_DEBUTANT, 90_000, 15, "parties : une de moins, ↶ la rend, ↷ la reprend (projet et disque)"),
+            Scenario(V12_P1_IMAGES, "Partie 1 : les lumières de lecture, mieux mesurées", NIVEAU_MESURE, 120_000, 25, "images par seconde, images sautées, et si la lecture jouait encore"),
+            Scenario("v12_p1_effet_freq_shift", "Partie 1 : l'effet freq shift, avec l'écran en cas d'échec", NIVEAU_PRO, 120_000, 14, "l'effet dans le projet et sur le disque ; le son sans NaN ; sinon les repères fx_ à l'écran", "effet:FREQ_SHIFT"),
+        )
+
+        /** BenStudio Test v12, partie 2: new zones (none of v11's), one level each at least. */
+        val PARTIE_2_LISTE: List<Scenario> = listOf(
+            Scenario(V12_P2_REGARDER, "Curieux : regarder le tempo sans rien changer", NIVEAU_CURIEUX, 60_000, 8, "la feuille du tempo ouverte puis fermée ; le tempo identique (projet, disque)"),
+            Scenario(V12_P2_ALLER_RETOUR, "Débutant motivé : tempo + 3 fois puis − 3 fois", NIVEAU_MOTIVE, 90_000, 15, "le tempo monte 3 fois, puis revient exactement (projet, disque)"),
+            Scenario(V12_P2_MUET_SOLO, "Moyen : une piste en muet et une en solo", NIVEAU_MOYEN, 90_000, 15, "muet de la piste 1 et solo de la piste 2 ensemble (projet, disque), puis enlevés"),
+            Scenario(V12_P2_DUPLIQUER, "Confirmé : dupliquer deux fois une partie", NIVEAU_CONFIRME, 90_000, 15, "deux parties de plus (projet, disque), puis comme avant après deux ↶"),
+            Scenario(V12_P2_DOUBLE, "Confirmé : tempo ×2 puis ÷2", NIVEAU_CONFIRME, 90_000, 12, "le tempo double, puis exactement celui d'avant (projet, disque)"),
+            Scenario(V12_P2_WAV_FLAC, "Pro : la boucle en WAV et en FLAC", NIVEAU_PRO, 600_000, 90, "les deux fichiers relus de la même longueur (±0,05 s)"),
         )
 
         /** The beginner's song (a common one: the heavy styles are « Tout tester »'s). */
@@ -1798,8 +2178,8 @@ class Scenarios(
             Scenario(GUIDE, "Débutant : le Guide jusqu'au bout", NIVEAU_DEBUTANT, 480_000, 150, "« Tout est fait » à l'écran du Guide"),
         ) + tables()
 
-        /** Every scenario the bench knows: the full pack's, then the two parts of 0.23's (their ids are their own). */
-        val TOUTES: List<Scenario> get() = LISTE + PARTIE_1_LISTE + PARTIE_2_LISTE
+        /** Every scenario the bench knows: the full pack's, then the two parts of v11's and of v12's (their ids are their own). */
+        val TOUTES: List<Scenario> get() = LISTE + V11_PARTIE_1_LISTE + V11_PARTIE_2_LISTE + PARTIE_1_LISTE + PARTIE_2_LISTE
 
         /** [LISTE] as steps without work (to read a logbook). */
         /** The screens a scenario starts from: the studio (its bar, or its rail lying down), the welcome, the projects. */

@@ -345,6 +345,32 @@ class Scenarios(
         e.auStudioPro()
     }
 
+    /**
+     * Report 0.22.1-9: the phone's song had no part at all, so part [PARTIE]'s « ⋯ » was nowhere (« annuler_retablir »
+     * failed on « part_menu_1 »). The parts a scenario on part [PARTIE] needs are first added with Structure's « + »
+     * buttons, and said in the logbook.
+     */
+    private fun partiesPretes() {
+        val avant = lu().parties
+        if (avant > PARTIE) return
+        j.tap("tab_Structure")
+        while (lu().parties <= PARTIE) {
+            // Pro shows the parts' list on an empty song, the timeline as soon as it has one part: the list again each time.
+            if (!j.exists("song_add")) {
+                j.tap("structure_parts")
+                j.awaitGone("timeline_screen")
+            }
+            j.await("song_add")
+            val n = lu().parties
+            val tag = j.tagsMatching(AJOUT_PARTIE).minByOrNull { it.removePrefix("add_part_").toInt() } ?: "add_part_new_empty"
+            j.tap(tag)
+            check(attendre(5_000) { lu().parties > n }) { "le morceau n'a que $n partie(s) et « $tag » n'en ajoute pas" }
+        }
+        carnet.add(Carnet.NOTE, "", "le morceau n'avait que $avant partie(s) : ${lu().parties - avant} ajoutée(s) par Structure avant le geste")
+    }
+
+    private val AJOUT_PARTIE = Regex("add_part_\\d+")
+
     private fun lu(): ProjetVu = appli.projet() ?: error("le projet ouvert ne se lit pas")
 
     /** Waits until the project on the disk says [ok]; the last one read (null: no file). */
@@ -393,6 +419,7 @@ class Scenarios(
     /** Intermediate: Structure › a part's « ⋯ » › « Break 4 mesures ». Oracle: one part more in the song, and on the disk. */
     fun structure(): String {
         auStudio()
+        partiesPretes()
         val before = lu().parties
         j.tap("tab_Structure")
         try {
@@ -571,6 +598,7 @@ class Scenarios(
     private fun partieRetireeJournal(): String {
         val step = V12_P1_JOURNAL
         auStudio()
+        partiesPretes()
         val before = lu().parties
         val avant = appli.journalFin(JOURNAL_LIGNES)
         val deja = RETIREE.findAll(avant).count()
@@ -621,6 +649,7 @@ class Scenarios(
     private fun annulerRetablirPartie(): String {
         val step = V12_P1_ANNULER
         auStudio()
+        partiesPretes()
         e.arreter()
         val before = lu().parties
         if (annuler() == null) return nonMesure(step, "pas de bouton « Annuler » dans la barre (réglage de l'appli)")
@@ -735,6 +764,7 @@ class Scenarios(
     private fun dupliquerDeux(): String {
         val step = V12_P2_DUPLIQUER
         auStudio()
+        partiesPretes()
         e.arreter()
         val before = lu().parties
         if (annuler() == null) return nonMesure(step, "pas de bouton « Annuler » dans la barre (réglage de l'appli)")
@@ -852,6 +882,7 @@ class Scenarios(
 
     /** A change that ↶ can undo: a break after part [PARTIE]; false: the break did not come. */
     private fun unBreak(): Boolean {
+        partiesPretes()
         val before = lu().parties
         if (!j.exists("part_sheet")) j.tap("tab_Structure")
         try {
@@ -1189,6 +1220,7 @@ class Scenarios(
     /** Beginner: a break added, « Annuler », « Rétablir ». Oracle: the parts one more, back, one more again, on the disk. */
     fun annulerRetablir(): String {
         auStudio()
+        partiesPretes()
         val before = lu().parties
         j.tap("tab_Structure")
         try {
@@ -1628,6 +1660,7 @@ class Scenarios(
      */
     private fun partie(step: String, tag: String, delta: Int): String {
         auStudio()
+        partiesPretes()
         val before = lu().parties
         j.tap("tab_Structure")
         val there: Boolean
@@ -1659,6 +1692,7 @@ class Scenarios(
      */
     private fun montee(step: String, tag: String): String {
         auStudio()
+        partiesPretes()
         val before = lu()
         j.tap("tab_Structure")
         val there: Boolean

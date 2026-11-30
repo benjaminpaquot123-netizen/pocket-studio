@@ -190,6 +190,34 @@ class ToutTesterTest {
     }
 
     @Test
+    fun `rouge - an export that stays on the whole song is retried then refused before it starts`() {
+        // Report 0.22.1-6: the first of three exports while playing came out 306 s long, the whole song, though the
+        // bench had touched « La partie en boucle ». The bench now reads the choice back before « Exporter ».
+        val clicks = mutableListOf<String>()
+        val tags = setOf("space_bar", "tab_Mix", "mixer", "export_what_Loop", "export_format_M4a", "export")
+        val driver = object : JourneyDriver {
+            override fun count(tag: String, merged: Boolean) = if (tag in tags) 1 else 0
+            override fun bounds(tag: String) = Rect(0f, 0f, 10f, 10f)
+            override fun scrollTo(tag: String) = Unit
+            override fun click(tag: String) { clicks += tag }
+            override fun idle(ms: Long) = Thread.sleep(minOf(ms, 5))
+            override fun tags(pattern: Regex) = tags.filter { pattern.matches(it) }
+        }
+        val c = Carnet(File(tmp.root, "x.tsv"))
+        val t = ToutTester(Journey(driver), Still, object : Appli {
+            override fun ouvrirStudio() = Unit
+            override fun export() = Appli.ExportVu(false, emptyList(), null, quoi = "Song")
+            override fun capture(file: File) = false
+            override fun demander(question: String, maxMs: Long): Boolean? = null
+        }, c, tmp.root)
+        val err = runCatching { t.export("m4a") }.exceptionOrNull()
+        assertTrue("$err", err?.message?.contains("morceau entier") == true)
+        assertEquals(2, clicks.count { it == "export_what_Loop" })
+        assertTrue("export" !in clicks)
+        assertTrue(c.lines().any { it.kind == Carnet.NOTE && "boucle" in it.text })
+    }
+
+    @Test
     fun theLatencyIsThreeRoundTripsAndTheirMedian() {
         val c = Carnet(File(tmp.root, "l.tsv"))
         val ms = ArrayDeque(listOf(44.5, null, 61.0))

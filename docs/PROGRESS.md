@@ -2,6 +2,8 @@
 
 > **PAUSE (2026-11-28 19 h 20, Benjamin : « Mets tout en pause »)** : chantier des sons arrêté, aucune discussion ouverte, rien d'intégré. eq/son-integration (e12457be2) non fusionnée ; sauvegarde 7a46fad10 ; fils ouverts : kicks absents et parasites dans les rendus, acidcore, sons-packs-8 (brouillon), catalogue remis sur sons-packs-6 (75/75 liens OK) et correctif « lien disparu » (keep_published.py) fusionné le 2026-11-28 20 h 35, CI verte. Ne rien relancer sans Benjamin.
 
+> **PAQUET SON CRAQUEMENTS (2026-11-30 22 h 40)** : CI 646 verte (eq/paquet-son-craquements, 0d838c69c) et fusionnée. Fondu 10 ms à l'ouverture et à la fermeture du flux audio (OutputFade), ligne « Sortie audio » (exclusive/partagée, MMAP, Hz, bloc, latence) dans le journal. Tenté : à constater par Benjamin. Reprise de 2 h 05 : lire docs/audits/ultra/REPRISE-2H05.md (eq/audit-reprise-2h05), 5 discussions au plus.
+>
 > **LOT R910 (2026-11-30 21 h 35)** : CI 643 verte (eq/fix-rapports-0.22.1-910, 22b08aacb) et fusionnée. Annuler/rétablir sur un morceau sans partie, « plantages » dus à la sortie de l'appli (étape interrompue rejouée une fois). Reste : latence 82 ms (sortie partagée, pas exclusive), piste craquements au lot son (eq/son-craquements, seule équipe).
 >
 > **PAQUET v12 + R78 (2026-11-30 11 h 45)** : CI 636 verte (eq/paquet-v12-r78, f4ddb4bc0) et fusionnée. R78 : lumières sur la grille d'images commune (LightsFramePaceTest), export 3x stable (tirages aléatoires par fil, batterie), onglet Mix du tuto visible. 13 scénarios v12 dans la BenStudio Test (ScenariosTest 48/48). BenStudio Test v12 envoyée à Benjamin. Tenté seulement : premier export de 306 s. Son toujours en pause (« radio d'à côté » rangée).

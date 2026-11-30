@@ -27,6 +27,7 @@
 #include "DrumKit.h"
 #include "Effects.h"
 #include "Mixer.h"
+#include "OutputFade.h"
 #include "PlaitsSynth.h"
 #include "PlateReverb.h"
 #include "OfflineRenderer.h"
@@ -8211,6 +8212,7 @@ void testCommandBudgetPerCallback() {
 #include "hardtechno_tests.inc"
 #include "speakerkick_tests.inc"
 #include "randrace_tests.inc"
+#include "outputfade_tests.inc"
 
 int main(int argc, char** argv) {
     const char* only = nullptr;  // a test's name: run that one alone
@@ -8226,6 +8228,7 @@ int main(int argc, char** argv) {
         PS_HARDTECHNO_TESTS
         PS_SPEAKERKICK_TESTS
         PS_RANDRACE_TESTS
+        PS_OUTPUTFADE_TESTS
         {"spsc_queue", testSpscQueue},
         {"pad_strips", testPadStrips},
         {"spsc_float_ring", testSpscFloatRing},

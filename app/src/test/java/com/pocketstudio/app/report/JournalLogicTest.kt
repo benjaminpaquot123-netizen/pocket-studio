@@ -46,6 +46,30 @@ class JournalLogicTest {
     }
 
     @Test
+    fun theJournalSaysHowThePhoneOpenedTheSoundAndWhenItChanges() {
+        val shared = StreamInfo(sampleRate = 48000, framesPerBurst = 192, bufferSize = 384, bufferCapacity = 3072,
+            exclusive = false, aaudio = true, mmap = false, lowLatency = true, outputLatencyMs = 82.4, running = true)
+        val noMeters: (FloatArray) -> Unit = {}
+        HealthMonitor.feed(shared, elapsedMs = 0, wallMs = 0, readMeters = noMeters)
+        HealthMonitor.feed(shared, elapsedMs = 300, wallMs = 300, readMeters = noMeters)
+        HealthMonitor.feed(shared.copy(outputLatencyMs = 79.1), elapsedMs = 600, wallMs = 600, readMeters = noMeters)
+        val lines = Journal.events.snapshot().map { it.text }.filter { it.startsWith("Sortie audio") }
+        assertEquals("said once while unchanged: $lines", 1, lines.size)
+        assertEquals("Sortie audio : partagée, AAudio, sans MMAP, 48000 Hz, bloc 192, tampon 384 (2 blocs) sur 3072, latence 82 ms", lines[0])
+        // Android hands an exclusive stream after a reroute: written again.
+        HealthMonitor.feed(shared.copy(exclusive = true, mmap = true, bufferSize = 576, outputLatencyMs = 12.0), elapsedMs = 900, wallMs = 900, readMeters = noMeters)
+        val after = Journal.events.snapshot().map { it.text }.filter { it.startsWith("Sortie audio") }
+        assertEquals(2, after.size)
+        assertEquals("Sortie audio : exclusive, AAudio, MMAP, 48000 Hz, bloc 192, tampon 576 (3 blocs) sur 3072, latence 12 ms", after[1])
+        // A closed stream (rate 0) says nothing.
+        HealthMonitor.feed(StreamInfo(), elapsedMs = 1200, wallMs = 1200, readMeters = noMeters)
+        assertEquals(2, Journal.events.snapshot().count { it.text.startsWith("Sortie audio") })
+        // Reopened as before (Android closed it): written again.
+        HealthMonitor.feed(shared, elapsedMs = 1500, wallMs = 1500, readMeters = noMeters)
+        assertEquals(3, Journal.events.snapshot().count { it.text.startsWith("Sortie audio") })
+    }
+
+    @Test
     fun pathsDocumentsAndAddressesNeverLeaveThePhone() {
         val line = "Son illisible /storage/emulated/0/Music/Nuit d'été v2.wav: open failed (ENOENT), " +
             "copie /data/user/0/com.pocketstudio/files/projects/abc.json; content://com.android.providers.media/document/audio%3A12 " +

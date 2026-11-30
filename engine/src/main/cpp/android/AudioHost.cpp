@@ -122,6 +122,14 @@ void AudioHost::closeLocked() {
         auto xruns = output_->getXRunCount();
         if (xruns) xrunBase_ += xruns.value();
         lastXruns_ = xrunBase_;
+        // Ramp the music down before the stream stops (a note or a tail cut on a step pops in the
+        // speaker). The callback never takes lock_; 10 ms of ramp, given up after 40 ms.
+        if (output_->getState() == oboe::StreamState::Started) {
+            fade_.requestSilence(true);
+            for (int waited = 0; waited < 40 && !fade_.silent(); ++waited) {
+                std::this_thread::sleep_for(std::chrono::milliseconds(1));
+            }
+        }
         output_->stop();
         output_->close();
         output_.reset();
@@ -140,6 +148,7 @@ void AudioHost::restoreOutputLocked() {
         return;
     }
     engine_.prepare(output_->getSampleRate());
+    fade_.reset();  // no callback yet: the first sound ramps in (no pop)
     // Revue neuve (MINEUR 1): a stream that does not start is not left open as if alive.
     if (output_->requestStart() != oboe::Result::OK) {
         closeLocked();
@@ -158,6 +167,7 @@ bool AudioHost::start() {
         return false;
     }
     engine_.prepare(output_->getSampleRate());
+    fade_.reset();  // no callback yet: the first sound ramps in (no pop)
     if (output_->requestStart() != oboe::Result::OK) {
         closeLocked();
         scheduleReviveLocked();
@@ -185,6 +195,7 @@ bool AudioHost::reopenOutputLocked() {
     if (!openOutputLocked()) return false;
     // No audio thread runs here (the stream is not started yet): the engine may be prepared.
     engine_.prepare(output_->getSampleRate());
+    fade_.reset();  // no callback yet: the first sound ramps in (no pop)
     if (output_->requestStart() != oboe::Result::OK) {
         closeLocked();
         return false;
@@ -276,6 +287,7 @@ AudioHost::LatencyStart AudioHost::startLatencyTest() {
         return LatencyStart::OutputFailed;
     }
     engine_.prepare(output_->getSampleRate());
+    fade_.reset();  // no callback yet: the first sound ramps in (no pop)
     if (output_->requestStart() != oboe::Result::OK) {
         describeLocked("haut-parleur bloqué");
         closeLocked();
@@ -370,6 +382,7 @@ oboe::DataCallbackResult AudioHost::onAudioReady(oboe::AudioStream* stream, void
         }
     }
     engine_.process(in, inFrames, 1, out, numFrames, stream->getChannelCount());
+    fade_.apply(out, numFrames, stream->getChannelCount());
     return oboe::DataCallbackResult::Continue;
 }
 

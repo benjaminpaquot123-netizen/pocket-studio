@@ -15,11 +15,13 @@
 # their K-weighted level through a 4th-order high-pass at 300 Hz (and 200 Hz) against their own, the
 # median over the seconds they play (OUT/log/<style>.bass.csv).
 #
-#   scripts/live-bench.sh [--styles a,b,c] [--out DIR] [--seconds S (150)] [--no-record] [--loop L] [--sub-layers]
+#   scripts/live-bench.sh [--styles a,b,c] [--out DIR] [--seconds S (150)] [--no-record] [--loop L] [--sub-layers] [--packs DIR]
 #
 # --loop L: the soak (docs/TESTS-REELS.md): each song made about L seconds long (cut, or its parts again
 # after it) and looped for the S seconds; ps_live also flags a loop drifting from the others.
 # --sub-layers: the bass music subs as layers of their bass (G1b, SubLayers) where they fold.
+# --packs DIR: the downloaded packs (<id>/pack.json and its FLACs) installed first, as on a phone that
+# has them: the songs then play their pack sounds, layers, loops and vocal chops (without, the kit only).
 #
 # Environment: GRADLE_ARGS (default --max-workers=1), CMAKE_EXTRA_ARGS, JOBS.
 set -euo pipefail
@@ -30,6 +32,7 @@ SECONDS_LIVE=150
 RECORD=1
 LOOP=""
 SUBLAYERS=""
+PACKS=""
 JOBS="${JOBS:-$(nproc 2>/dev/null || echo 2)}"
 while [ $# -gt 0 ]; do
     case "$1" in
@@ -39,6 +42,7 @@ while [ $# -gt 0 ]; do
         --no-record) RECORD=0; shift ;;
         --loop) LOOP="$2"; shift 2 ;;
         --sub-layers) SUBLAYERS="-Pbench.sublayers=1"; shift ;;
+        --packs) PACKS="$(cd "$2" && pwd)"; shift 2 ;;
         *) echo "unknown option $1" >&2; exit 1 ;;
     esac
 done
@@ -56,7 +60,7 @@ if [ "$RECORD" = 1 ]; then
     rm -rf "$OUT/cmds"
     (cd "$ROOT" && ./gradlew ${GRADLE_ARGS:---max-workers=1} :app:testDebugUnitTest \
         --tests 'com.pocketstudio.app.bench.LiveSongRecorder' --tests 'com.pocketstudio.app.bench.PreviewLevelBench' --rerun \
-        -Pbench.live="$OUT/cmds" -Pbench.render="$TOOLS/ps_render" -Pbench.seconds="$SECONDS_LIVE" ${STYLES:+-Pbench.styles="$STYLES"} ${LOOP:+-Pbench.loop="$LOOP"} $SUBLAYERS) > "$OUT/gradle.log" 2>&1 \
+        -Pbench.live="$OUT/cmds" -Pbench.render="$TOOLS/ps_render" -Pbench.seconds="$SECONDS_LIVE" ${STYLES:+-Pbench.styles="$STYLES"} ${LOOP:+-Pbench.loop="$LOOP"} ${PACKS:+-Pbench.packs="$PACKS"} $SUBLAYERS) > "$OUT/gradle.log" 2>&1 \
         || { tail -60 "$OUT/gradle.log"; exit 1; }
 fi
 ls "$OUT"/cmds/*.pslive > /dev/null 2>&1 || { echo "no .pslive recorded in $OUT/cmds" >&2; exit 1; }

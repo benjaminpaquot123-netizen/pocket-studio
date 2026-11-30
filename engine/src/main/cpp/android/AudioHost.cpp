@@ -248,8 +248,11 @@ void AudioHost::stop() {
 
 void AudioHost::setBufferBursts(int bursts) {
     std::lock_guard<std::mutex> guard(lock_);
-    bufferBursts_ = bursts < 1 ? 1 : (bursts > 8 ? 8 : bursts);
-    tunedBursts_ = bufferBursts_;  // the user's choice restarts the tuning
+    const int clamped = bursts < 1 ? 1 : (bursts > 8 ? 8 : bursts);
+    // A new user choice restarts the tuning; the same value sent again (every app start or
+    // rotation) keeps what the underruns taught.
+    if (clamped != bufferBursts_) tunedBursts_ = clamped;
+    bufferBursts_ = clamped;
     if (output_) output_->setBufferSizeInFrames(output_->getFramesPerBurst() * tunedBursts_);
 }
 

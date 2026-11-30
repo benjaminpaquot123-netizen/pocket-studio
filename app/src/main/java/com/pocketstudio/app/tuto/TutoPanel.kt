@@ -1671,9 +1671,11 @@ private fun panelCap(
     // left the Structure screen 0 dp between the top bar and the panel. Unfolded too, the panel leaves the screen
     // [TUTO_SCREEN_LEAST] under the top bar ([room] less it); its words scroll in what is left. Not the font-grown least
     // of the folded [ceiling]: at 200 % on a 1006 dp tablet that left the panel no head (« Chapitres » shed).
+    // CI 627: only a reason / map share on a wide screen (tablet, foldable): elsewhere that least hid a phone's map
+    // chapter words (T9S3MapWholeTest) and the kit card (BenchAmeneeLateKitCardTest); the folded [ceiling] keeps them.
     val least = if (room == androidx.compose.ui.unit.Dp.Infinity) room else (room - TUTO_SCREEN_LEAST).coerceAtLeast(0.dp)
     val cap = if (reasonOpen) most.dp else minOf(minOf(conf.screenHeightDp * PANEL_MAX_SHARE + kit.value, most).dp, room)
-    return if (conf.screenHeightDp >= conf.screenWidthDp) Modifier.heightIn(max = minOf(cap, least)) else Modifier
+    return if (conf.screenHeightDp >= conf.screenWidthDp) Modifier.heightIn(max = if (reasonOpen && conf.smallestScreenWidthDp >= 600) minOf(cap, least) else cap) else Modifier
 }
 
 /** The secondary buttons' inner room: their words on one line on a phone, two at 130 %. */

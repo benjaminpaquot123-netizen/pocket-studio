@@ -665,3 +665,6 @@ private fun SceneChip(scene: SceneChipUi, full: Boolean, maxWidth: Dp, actions: 
         }
     }
 }
+
+/** Tests: whether the record dot pulses ("pulsing") or stays still ("still"). */
+val RecPulseKey = androidx.compose.ui.semantics.SemanticsPropertyKey<String>("RecPulse")

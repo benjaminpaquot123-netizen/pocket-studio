@@ -47,7 +47,9 @@ class LiveSongRecorder {
         val until = System.currentTimeMillis() + seconds * 1000L
         while (!condition()) {
             check(System.currentTimeMillis() < until) { "waited too long for $what" }
-            shadowOf(Looper.getMainLooper()).idle()
+            // The main clock moves with the wall clock (the phone's): a delay() on Main (awaitSoundsLoaded's
+            // 50 ms poll while banks open, as with packs) never fired under idle() alone, and the bench gave up.
+            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(5))
             Thread.sleep(5)
         }
     }

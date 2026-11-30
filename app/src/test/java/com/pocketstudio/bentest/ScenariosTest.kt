@@ -43,6 +43,14 @@ class ScenariosTest {
         var closingLosses = 0
         /** The Mix left scrolled down on its export card (report 0.22.1-5): no strip's « ⋯ » on screen, a touch on « Mix » again does nothing. */
         var exportShown = false
+        /** v11: « Mix » touched again on the Mix left it on its export card (fixed since: it goes back to the top). */
+        var retapKeepsExport = false
+        /** The app's journal (AppLog), and whether a part removed writes its line there; [journalOff]: the line's numbers that far off. */
+        val journal = StringBuilder()
+        var journalLogs = true
+        var journalOff = 0
+        /** Opening the tempo's sheet nudges the tempo (a curious look must change nothing). */
+        var lookNudges = false
         var chipShown = true
         var liveSound = true
         /** The peaks the engine reads in turn while it sounds (a pad's attack starts low), then [level]. */
@@ -136,6 +144,7 @@ class ScenariosTest {
                     when (tab) {
                         "Mix" -> {
                             add("mixer")
+                            add("export_what_Loop")
                             if (exportShown) addAll(listOf("export_format_Wav", "export_target", "export_fade_None"))
                             else repeat(4) { add("strip_more_$it") }
                             if (sheet.startsWith("strip")) {
@@ -176,7 +185,8 @@ class ScenariosTest {
             if (closingLosses > 0 && tag.startsWith("part_") && !tag.startsWith("part_menu_")) { closingLosses--; sheet = ""; return }
             if (lostTouches > 0 && (tag.startsWith("fx_pick_") || (tag.startsWith("part_") && !tag.startsWith("part_menu_")))) { lostTouches--; return }
             when {
-                tag.startsWith("tab_") -> { if (tag != "tab_Mix") exportShown = false; tab = tag.removePrefix("tab_"); sheet = ""; picker = false }
+                tag == "export_what_Loop" -> exportShown = true
+                tag.startsWith("tab_") -> { if (tag != "tab_Mix" || !retapKeepsExport) exportShown = false; tab = tag.removePrefix("tab_"); sheet = ""; picker = false }
                 tag == "top_projects" -> where = "projects"
                 tag == "projects_back" -> where = "launch"
                 tag == "launch_continue" -> { where = "studio"; id = reopens }
@@ -187,10 +197,14 @@ class ScenariosTest {
                 // A Montée draws its curve before the part (buildUpBefore): no part more.
                 tag == "part_buildup_4" -> { sheet = ""; if (breakAdds) change { montee += 3 } }
                 tag in listOf("part_ending", "part_insert_1", "part_duplicate_1") -> { sheet = ""; if (breakAdds) change { parties++ } }
-                tag == "part_remove_1" -> { sheet = ""; if (breakAdds) change { parties-- } }
+                tag == "part_remove_1" -> {
+                    sheet = ""
+                    if (breakAdds) change { parties-- }
+                    if (breakAdds && journalLogs) journal.append("Partie 2 retirée (${parties + 1 + journalOff} parties → ${parties + journalOff})\n")
+                }
                 tag == "tempo_half" -> if (tempoMoves && tempo / 2 >= 30.0) { tempo /= 2; save() }
                 tag == "tempo_double" -> if (tempoMoves && tempo * 2 <= 300.0) { tempo *= 2; save() }
-                tag == "top_tempo" -> sheet = "tempo"
+                tag == "top_tempo" -> { sheet = "tempo"; if (lookNudges) { tempo += 1; save() } }
                 tag == "tempo_close" -> sheet = ""
                 tag == "tempo_plus" -> if (tempoMoves) { tempo += 1; save() }
                 tag == "tempo_minus" -> if (tempoMoves) { tempo -= 1; save() }
@@ -226,6 +240,7 @@ class ScenariosTest {
 
         override fun ouvrirStudio() = Unit
         override fun export() = Appli.ExportVu(false, emptyList(), null)
+        override fun journalFin(lignes: Int) = journal.toString()
         var shots = false
         override fun capture(file: File): Boolean = shots && runCatching { file.writeText("jpg") }.isSuccess
         override fun demander(question: String, maxMs: Long): Boolean? = null
@@ -257,8 +272,8 @@ class ScenariosTest {
 
     private fun carnet() = Carnet(tmp.newFile())
 
-    private fun scenarios(s: Studio, c: Carnet = carnet(), paquet: String = Scenarios.COMPLET) = Scenarios(
-        Journey(s), s, s, c, tmp.newFolder(), ecran = { emptyList() },
+    private fun scenarios(s: Studio, c: Carnet = carnet(), paquet: String = Scenarios.COMPLET, ecran: () -> List<String> = { emptyList() }) = Scenarios(
+        Journey(s), s, s, c, tmp.newFolder(), ecran = ecran,
         ecouteMs = 300, decrochagesMs = 300, sauvegardeMs = 300, liveMs = 300, liveEcouteMs = 60, effetEcouteMs = 60,
         styleEcouteMs = 60, longueMs = 300, fondMs = 300, saisir = { tag, text -> tag in s.tags(Regex(".*")) && run { s.typed = text; true } },
         regler = s::regler, paquet = paquet, courtMs = 60,
@@ -316,8 +331,8 @@ class ScenariosTest {
     }
 
     @Test
-    fun partOneCoversEveryBugFixedSince0221AndPartTwoEveryLevel() {
-        val one = Scenarios.liste(Scenarios.PARTIE_1).map { it.id }
+    fun v11PartOneCoversEveryBugFixedSince0221AndPartTwoEveryLevel() {
+        val one = Scenarios.V11_PARTIE_1_LISTE.map { it.id }
         assertTrue(
             one.toString(),
             one.containsAll(
@@ -329,22 +344,139 @@ class ScenariosTest {
                 ),
             ),
         )
-        val two = Scenarios.liste(Scenarios.PARTIE_2)
+        val two = Scenarios.V11_PARTIE_2_LISTE
         for (level in listOf(Scenarios.NIVEAU_CURIEUX, Scenarios.NIVEAU_MOTIVE, Scenarios.NIVEAU_MOYEN, Scenarios.NIVEAU_CONFIRME, Scenarios.NIVEAU_PRO)) {
             assertTrue(level, two.any { it.niveau == level })
         }
-        val all = Scenarios.liste(Scenarios.PARTIE_1) + two
+        val all = Scenarios.V11_PARTIE_1_LISTE + two
         // New ids only (the logbook keys every line by its step), each with its work and its precise oracle.
         assertEquals(all.size, (all.map { it.id } + Scenarios.LISTE.map { it.id }).toSet().size - Scenarios.LISTE.size)
         for (s in all) assertTrue(s.id, s.oracle.isNotBlank() && s.estimeS > 0 && s.estimeS * 1000L <= s.maxMs)
         assertEquals(emptyList<String>(), scenarios(Studio()).sansTravail())
-        assertEquals(one, scenarios(Studio(), paquet = Scenarios.PARTIE_1).etapes().map { it.name })
         assertTrue(Scenarios.PARTIE_1 in Scenarios.PAQUETS && Scenarios.PARTIE_2 in Scenarios.PAQUETS)
         // A logbook of a part reads back as that part (not the full list).
         val c = carnet()
         Passage(c, scenarios(Studio(), c, Scenarios.PARTIE_2).etapes().take(1), crashText = { null }).run()
         assertEquals(Scenarios.PARTIE_2, Scenarios.paquet(c.lines()))
-        assertEquals(two.map { it.id }, Scenarios.resultats(c.lines()).map { it.scenario.id })
+        assertEquals(Scenarios.liste(Scenarios.PARTIE_2).map { it.id }, Scenarios.resultats(c.lines()).map { it.scenario.id })
+    }
+
+    // --- BenStudio Test v12 ---------------------------------------------------------------------------
+
+    @Test
+    fun v12PartOneReplaysEachFixSinceV11AndPartTwoIsNewWithEveryLevel() {
+        val one = Scenarios.liste(Scenarios.PARTIE_1).map { it.id }
+        assertEquals(
+            listOf(
+                "v12_p1_mix_retouche", "v12_p1_export_boucle_3x", "v12_p1_export_lecture_3x", "v12_p1_partie_retiree_journal",
+                "v12_p1_annuler_retablir_partie", "v12_p1_lumieres_images", "v12_p1_effet_freq_shift",
+            ),
+            one,
+        )
+        val two = Scenarios.liste(Scenarios.PARTIE_2)
+        assertTrue(two.size.toString(), two.size in 5..8)
+        for (level in listOf(Scenarios.NIVEAU_CURIEUX, Scenarios.NIVEAU_MOTIVE, Scenarios.NIVEAU_MOYEN, Scenarios.NIVEAU_CONFIRME, Scenarios.NIVEAU_PRO)) {
+            assertTrue(level, two.any { it.niveau == level })
+        }
+        // None of v11's part 2 again (aide, live compteur, vidéo house, montée, pistes séparées).
+        val v11 = Scenarios.V11_PARTIE_2_LISTE.map { it.oracle }.toSet()
+        assertTrue(two.none { it.oracle in v11 || it.geste in Scenarios.V11_PARTIE_2_LISTE.mapNotNull { v -> v.geste } })
+        // Every id the bench's own (the logbook keys lines by step), each with its work and its precise oracle.
+        val all = Scenarios.TOUTES.map { it.id }
+        assertEquals(all.size, all.toSet().size)
+        for (sc in Scenarios.liste(Scenarios.PARTIE_1) + two) assertTrue(sc.id, sc.oracle.isNotBlank() && sc.estimeS > 0 && sc.estimeS * 1000L <= sc.maxMs)
+        assertEquals(emptyList<String>(), scenarios(Studio()).sansTravail())
+        assertEquals(one, scenarios(Studio(), paquet = Scenarios.PARTIE_1).etapes().map { it.name })
+        assertEquals(two.map { it.id }, scenarios(Studio(), paquet = Scenarios.PARTIE_2).etapes().map { it.name })
+    }
+
+    /** The scenario [id] played with the screen's visible tags as the phone gives them. */
+    private fun v12(s: Studio, id: String, c: Carnet = carnet()): Scenarios.Companion.Resultat {
+        Passage(c, scenarios(s, c, if (id.startsWith("v12_p1")) Scenarios.PARTIE_1 else Scenarios.PARTIE_2, ecran = { s.tags(Regex(".+")) }).etapes().filter { it.name == id }, crashText = { null }).run()
+        return Scenarios.resultats(c.lines()).first { it.scenario.id == id }
+    }
+
+    @Test
+    fun theMixTouchedAgainBringsItsStripsBackFromTheExportCard() {
+        val s = Studio()
+        val r = v12(s, Scenarios.V12_P1_MIX)
+        assertEquals(r.detail, Scenarios.PASSE, r.resultat)
+        assertTrue(s.touched.toString(), s.touched.takeLast(2) == listOf("export_what_Loop", "tab_Mix"))
+        val stuck = v12(Studio().apply { retapKeepsExport = true }, Scenarios.V12_P1_MIX)
+        assertEquals(Scenarios.ECHOUE, stuck.resultat)
+        assertTrue(stuck.detail, stuck.detail.contains("restent sous la carte d'export"))
+    }
+
+    @Test
+    fun aPartRemovedWritesItsTrueLineInTheJournal() {
+        val s = Studio()
+        val r = v12(s, Scenarios.V12_P1_JOURNAL)
+        assertEquals(r.detail, Scenarios.PASSE, r.resultat)
+        assertTrue(r.detail, r.detail.contains("Partie 2 retirée (4 parties → 3)"))
+        assertEquals(4, s.parties)
+        val silent = v12(Studio().apply { journalLogs = false; journal.append("Projet ouvert\n") }, Scenarios.V12_P1_JOURNAL)
+        assertEquals(Scenarios.ECHOUE, silent.resultat)
+        assertTrue(silent.detail, silent.detail.contains("pas de ligne"))
+        val wrong = v12(Studio().apply { journalOff = 1 }, Scenarios.V12_P1_JOURNAL)
+        assertEquals(Scenarios.ECHOUE, wrong.resultat)
+        assertTrue(wrong.detail, wrong.detail.contains("le journal dit"))
+        // No journal readable here: not measured, never a false green.
+        assertEquals(Scenarios.NON_MESURE, v12(Studio().apply { journalLogs = false }, Scenarios.V12_P1_JOURNAL).resultat)
+    }
+
+    @Test
+    fun undoGivesTheRemovedPartBackAndRedoTakesItAgain() {
+        val s = Studio()
+        val r = v12(s, Scenarios.V12_P1_ANNULER)
+        assertEquals(r.detail, Scenarios.PASSE, r.resultat)
+        assertEquals(4, s.parties)
+        assertTrue(s.touched.containsAll(listOf("part_remove_1", "top_undo", "top_redo")))
+        assertEquals(Scenarios.ECHOUE, v12(Studio().apply { undoWorks = false }, Scenarios.V12_P1_ANNULER).resultat)
+    }
+
+    @Test
+    fun anEffectThatWillNotGoOnNotesTheScreensEffectTags() {
+        val c = carnet()
+        val r = v12(Studio().apply { lostTouches = 100 }, "v12_p1_effet_freq_shift", c)
+        assertEquals(Scenarios.ECHOUE, r.resultat)
+        assertTrue(c.lines().any { it.kind == Carnet.NOTE && it.step == "v12_p1_effet_freq_shift" && it.text.startsWith("ecran;") && it.text.contains("fx_pick_") })
+        assertEquals(Scenarios.PASSE, v12(Studio(), "v12_p1_effet_freq_shift").resultat)
+    }
+
+    @Test
+    fun theTempoLookedAtChangesNothingAndGoesBackExactly() {
+        assertEquals(Scenarios.PASSE, v12(Studio(), Scenarios.V12_P2_REGARDER).resultat)
+        val nudged = v12(Studio().apply { lookNudges = true }, Scenarios.V12_P2_REGARDER)
+        assertEquals(Scenarios.ECHOUE, nudged.resultat)
+        assertTrue(nudged.detail, nudged.detail.contains("l'a changé"))
+        val s = Studio()
+        val r = v12(s, Scenarios.V12_P2_ALLER_RETOUR)
+        assertEquals(r.detail, Scenarios.PASSE, r.resultat)
+        assertEquals(120.0, s.tempo, 0.001)
+        assertTrue(r.detail, r.detail.contains("120.00 → 123.00 → 120.00"))
+        val stuck = v12(Studio().apply { tempoMoves = false }, Scenarios.V12_P2_ALLER_RETOUR)
+        assertTrue(stuck.detail, stuck.resultat == Scenarios.ECHOUE && stuck.detail.contains("n'est monté que 0 fois"))
+        val d = Studio()
+        val dr = v12(d, Scenarios.V12_P2_DOUBLE)
+        assertEquals(dr.detail, Scenarios.PASSE, dr.resultat)
+        assertTrue(dr.detail, dr.detail.contains("120.00 → 240.00 → 120.00"))
+        assertEquals(Scenarios.ECHOUE, v12(Studio().apply { tempoMoves = false }, Scenarios.V12_P2_DOUBLE).resultat)
+    }
+
+    @Test
+    fun muteAndSoloTogetherAndTwoDuplicatesAreSavedThenTakenBack() {
+        val s = Studio()
+        val r = v12(s, Scenarios.V12_P2_MUET_SOLO)
+        assertEquals(r.detail, Scenarios.PASSE, r.resultat)
+        assertEquals(listOf(false, false), listOf(s.muets[0], s.solos[1]))
+        assertEquals(Scenarios.ECHOUE, v12(Studio().apply { mutes = false }, Scenarios.V12_P2_MUET_SOLO).resultat)
+        val d = Studio()
+        val dr = v12(d, Scenarios.V12_P2_DUPLIQUER)
+        assertEquals(dr.detail, Scenarios.PASSE, dr.resultat)
+        assertTrue(dr.detail, dr.detail.contains("4 parties, deux fois dupliquée (6, enregistré)"))
+        assertEquals(4, d.parties)
+        val unsaved = v12(Studio().apply { saves = false }, Scenarios.V12_P2_DUPLIQUER)
+        assertTrue(unsaved.detail, unsaved.resultat == Scenarios.ECHOUE && unsaved.detail.contains("sur le disque"))
     }
 
     // --- The project kept ----------------------------------------------------------------------------

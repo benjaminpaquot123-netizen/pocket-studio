@@ -4,6 +4,8 @@
 
 > **2026-11-30 20 h 05 : une seule équipe** (Benjamin) : lots ouverts R910 (session_014RxrDLQRYNdZHu3MPn3Gme, eq/fix-rapports-0.22.1-910) et son (session_014RxrDL6zJwwwjPNPd2yEtW, eq/son-craquements, craquements puis kick). Le premier qui finit n'est pas remplacé ; ensuite une seule discussion au travail.
 
+> **PAQUET SON SORTIE (2026-11-30 23 h 50)** : CI 650 verte (eq/paquet-son-sortie, ce88df050) et fusionnée. Lot 1 : le tampon de sortie grandit d'un bloc après chaque trou de lecture (xrun), jusqu'à 8 blocs, sans jamais rétrécir (BenStudio : moins de craquements sur téléphone chargé). Tenté : à constater par Benjamin. Sortie partagée au lieu d'exclusive = choix du téléphone (MMAP fabricant), latence ~80 ms surtout côté micro, OpenSL sans compteur de trous. Reprise de 2 h 05 : lots 2 à 5 de docs/audits/ultra/REPRISE-2H05.md.
+
 > **PAQUET SON CRAQUEMENTS (2026-11-30 22 h 40)** : CI 646 verte (eq/paquet-son-craquements, 0d838c69c) et fusionnée. Fondu 10 ms à l'ouverture et à la fermeture du flux audio (OutputFade), ligne « Sortie audio » (exclusive/partagée, MMAP, Hz, bloc, latence) dans le journal. Tenté : à constater par Benjamin. Reprise de 2 h 05 : lire docs/audits/ultra/REPRISE-2H05.md (eq/audit-reprise-2h05), 5 discussions au plus.
 >
 > **LOT R910 (2026-11-30 21 h 35)** : CI 643 verte (eq/fix-rapports-0.22.1-910, 22b08aacb) et fusionnée. Annuler/rétablir sur un morceau sans partie, « plantages » dus à la sortie de l'appli (étape interrompue rejouée une fois). Reste : latence 82 ms (sortie partagée, pas exclusive), piste craquements au lot son (eq/son-craquements, seule équipe).

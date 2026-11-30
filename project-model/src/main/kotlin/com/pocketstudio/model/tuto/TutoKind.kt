@@ -463,7 +463,11 @@ internal class Notes(val role: String) : TutoKind {
     override fun done(step: TutoStep, p: Project, target: TutoTarget, armed: Any?) = target.roleNotes(role)?.let { wanted ->
         trackFor(p, role)?.let { id ->
             val until = if (step.length <= 0) null else step.length * NoteClip.TICKS_PER_STEP
-            notesExact(notesOf(p, id), own(step, wanted.notes), wanted.notes, until)
+            // Judged part by part (review of 0.22.1): laid together, the Drop 2's moved bass or the user's notes
+            // in another part counted as wrong notes, and the step written right could never be done again.
+            p.allScenes.indices.map { sceneNotes(p, it, id) }.filter { it.isNotEmpty() }
+                .ifEmpty { listOf(p.track(id).notes.notes) }
+                .any { notesExact(it, own(step, wanted.notes), wanted.notes, until) }
         }
     } ?: false
 

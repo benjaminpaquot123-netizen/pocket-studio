@@ -1661,11 +1661,19 @@ internal const val PANEL_REASON_SHARE = 0.85f
  * every step: the map keeps the height it has without the offer), within [PANEL_REASON_SHARE].
  */
 @Composable
-private fun panelCap(reasonOpen: Boolean = false, kit: androidx.compose.ui.unit.Dp = 0.dp, room: androidx.compose.ui.unit.Dp = androidx.compose.ui.unit.Dp.Infinity): Modifier {
+private fun panelCap(
+    reasonOpen: Boolean = false, kit: androidx.compose.ui.unit.Dp = 0.dp, room: androidx.compose.ui.unit.Dp = androidx.compose.ui.unit.Dp.Infinity,
+): Modifier {
     val conf = androidx.compose.ui.platform.LocalConfiguration.current
     val most = conf.screenHeightDp * PANEL_REASON_SHARE
     // Tour 9, T24: [room], what lies under the app's top bar; the cap never takes the panel over it (the tempo chip).
-    return if (conf.screenHeightDp >= conf.screenWidthDp) Modifier.heightIn(max = if (reasonOpen) most.dp else minOf(minOf(conf.screenHeightDp * PANEL_MAX_SHARE + kit.value, most).dp, room)) else Modifier
+    // Tour 9 (CI 626, Tour9TabsWholeTest tablet200, Indonesian, ch. 7 a map chapter): the reason's / map's cap ([most])
+    // left the Structure screen 0 dp between the top bar and the panel. Unfolded too, the panel leaves the screen
+    // [TUTO_SCREEN_LEAST] under the top bar ([room] less it); its words scroll in what is left. Not the font-grown least
+    // of the folded [ceiling]: at 200 % on a 1006 dp tablet that left the panel no head (« Chapitres » shed).
+    val least = if (room == androidx.compose.ui.unit.Dp.Infinity) room else (room - TUTO_SCREEN_LEAST).coerceAtLeast(0.dp)
+    val cap = if (reasonOpen) most.dp else minOf(minOf(conf.screenHeightDp * PANEL_MAX_SHARE + kit.value, most).dp, room)
+    return if (conf.screenHeightDp >= conf.screenWidthDp) Modifier.heightIn(max = minOf(cap, least)) else Modifier
 }
 
 /** The secondary buttons' inner room: their words on one line on a phone, two at 130 %. */

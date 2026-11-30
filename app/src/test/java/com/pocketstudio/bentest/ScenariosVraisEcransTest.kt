@@ -6,6 +6,7 @@ import com.pocketstudio.app.journey.ComposeRuleDriver
 import com.pocketstudio.app.journey.Journey
 import com.pocketstudio.app.journey.JourneyDriver
 import com.pocketstudio.app.nav.AppHarness
+import com.pocketstudio.app.nav.songWithTracks
 import com.pocketstudio.app.rhythm.ProjectOpening
 import com.pocketstudio.model.EffectType
 import com.pocketstudio.model.Project
@@ -180,6 +181,20 @@ open class ScenariosVraisEcransTest {
 
     /** Runs the scenario [id] as the robot does (its reset first, its oracle at the end). */
     private fun jouer(v: Vrai, id: String, courtMs: Long = 3_000): String = scenarios(v, courtMs).etapes().first { it.name == id }.work(Long.MAX_VALUE)
+
+    /**
+     * Report 0.22.1-9: the phone's song had no part at all (song_help then song_add, no row), and
+     * « annuler_retablir » failed on « nothing tagged part_menu_1 ». The bench makes the parts it needs first.
+     */
+    @Test
+    fun undoRedoRunsOnASongWithNoPart() {
+        h.start(build = { songWithTracks(); repeat(3) { removeSongPart(0) } })
+        assertEquals(0, h.vm.project.value.song.size)
+        val v = Vrai()
+        val text = jouer(v, "annuler_retablir")
+        assertTrue(text, h.vm.project.value.song.size >= 2)
+        assertTrue(text, text.contains("rétabli"))
+    }
 
     /** Chef 2b: the part changed 10 times by its ▶ on the Structure while the song plays; each chosen part is the one played. */
     @Test

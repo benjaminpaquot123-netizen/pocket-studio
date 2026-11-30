@@ -391,12 +391,15 @@ class ToutTester(
             appli.imagesDebut()
             j.idle(IMAGES_MS)
             val (n, slow) = appli.imagesFin() ?: (0 to 0)
+            // Report 0.22.1-7: the lights' red read alone; whether the song still played on that screen tells a
+            // frozen screen from a stopped song.
+            val jouait = runCatching { sonde.lire().playing }.getOrNull()
             val part = if (n == 0) 0.0 else slow.toDouble() / n
             val f = Feux.imagesLentes(part)
             feux += f
-            if (f != Feu.VERT) why += "$name ${pctD(part)}"
+            if (f != Feu.VERT) why += "$name ${pctD(part)}" + if (jouait == false) " (lecture arrêtée)" else ""
             parts += "$name ${pctD(part)} ($n images)"
-            carnet.add(Carnet.MESURE, step, "ecran=$name;images=$n;lentes=$slow")
+            carnet.add(Carnet.MESURE, step, "ecran=$name;images=$n;lentes=$slow;jouait=${jouait ?: ""}")
         }
         j.tap("projects_back")
         j.tap("launch_continue")

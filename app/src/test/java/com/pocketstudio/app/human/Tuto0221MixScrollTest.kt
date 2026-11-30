@@ -95,11 +95,10 @@ class Tuto0221MixScrollTest {
     /**
      * App side (T11, « Melodie hors d'atteinte », seat e #254 #255 at x 480 and 500 of 540): the « › » tab stands
      * beside the strips, outside their horizontalScroll (Console.kt, MoreTracksTab): a sideways slide that starts on it
-     * scrolls nothing, while the same finger started on a strip does (the tests below). Kept as a known defect until
-     * the app lets a slide from the tab scroll the strips too (then remove @KnownDefect).
+     * scrolls nothing, while the same finger started on a strip does (the tests below). Was a known defect until
+     * the app let a slide from the tab scroll the strips too (report 0.22.1-7, lot 78).
      */
     @Test
-    @KnownDefect("T11-MIX-TAB", "a slide started on the « › » tab did not scroll the Mix")
     fun aSidewaysSlideStartedOnTheMoreTracksTabScrollsTheMix() {
         showMix()
         val m = InstrumentationRegistry.getInstrumentation().targetContext.resources.displayMetrics

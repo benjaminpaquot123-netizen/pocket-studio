@@ -273,3 +273,4 @@ Format : `- [ ] AAAA-MM-JJ · écran / capture · ce que dit Benjamin` ; `- [x]`
 - 2026-11-30 12 h 15 : (sans capture) « le craquement, c'est aussi pénible que le kick, hein. Les deux sont la même priorité » : kick creux et craquements = même priorité, en tête du chantier son.
 - 2026-11-30 12 h 20 : (sans capture) « C'est même pire les craquements, en fait, que j'y pense. Ça pollue à mort » : craquements = priorité n°1 du chantier son, le kick creux juste après.
 - 2026-11-30 12 h 30 : (zip sans texte, rapport 0.22.1-10 v12, branche eq/rapport-test-0.22.1-7) : à analyser avec le rapport 0.22.1-9.
+- 2026-11-30 20 h 05 : (sans capture) « Au meilleur moment selon où ça en est, passe à une discussion » : dès que le premier des deux lots (R910, son) a fini, on n'en ouvre pas d'autre ; une seule équipe ensuite.

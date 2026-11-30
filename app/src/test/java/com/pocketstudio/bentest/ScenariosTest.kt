@@ -39,6 +39,8 @@ class ScenariosTest {
         var breakAdds = true
         /** Touches on an action (an effect chip, a part's button) that the phone loses (report 0.22.1-3). */
         var lostTouches = 0
+        /** Touches on a part's button that close its sheet and do nothing (report 0.22.1-6: the button gone, no second try). */
+        var closingLosses = 0
         var chipShown = true
         var liveSound = true
         /** The peaks the engine reads in turn while it sounds (a pad's attack starts low), then [level]. */
@@ -168,6 +170,7 @@ class ScenariosTest {
         override fun click(tag: String) {
             touched += tag
             if (tag in UNDO_REDO && (stale > 0 || !enabled(tag))) { greyedTaps += tag; return }
+            if (closingLosses > 0 && tag.startsWith("part_") && !tag.startsWith("part_menu_")) { closingLosses--; sheet = ""; return }
             if (lostTouches > 0 && (tag.startsWith("fx_pick_") || (tag.startsWith("part_") && !tag.startsWith("part_menu_")))) { lostTouches--; return }
             when {
                 tag.startsWith("tab_") -> { tab = tag.removePrefix("tab_"); sheet = ""; picker = false }
@@ -746,6 +749,18 @@ class ScenariosTest {
         val never = Studio().apply { lostTouches = 5 }
         assertEquals(Scenarios.ECHOUE, played(never, "partie_retirer").only("partie_retirer").resultat)
         assertEquals(2, never.touched.count { it == "part_remove_1" })
+    }
+
+    @Test
+    fun aTouchThatClosesTheSheetWithNothingDoneIsWrittenAndTriedOnceMore() {
+        // Report 0.22.1-6: « Retirer » closed the sheet, the part stayed, and the bench left without a note.
+        val c = carnet()
+        val s = Studio().apply { closingLosses = 1 }
+        Passage(c, scenarios(s, c).etapes().filter { it.name == "partie_retirer" }, crashText = { null }).run()
+        val r = Scenarios.resultats(c.lines()).filter { it.scenario.id == "partie_retirer" }.only("partie_retirer")
+        assertEquals(r.detail, Scenarios.PASSE, r.resultat)
+        assertEquals(2, s.touched.count { it == "part_remove_1" })
+        assertTrue(c.file.readText().contains("part_remove_1"))
     }
 
     @Test

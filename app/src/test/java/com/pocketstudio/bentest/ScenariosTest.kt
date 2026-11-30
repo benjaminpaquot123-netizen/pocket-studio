@@ -41,6 +41,8 @@ class ScenariosTest {
         var lostTouches = 0
         /** Touches on a part's button that close its sheet and do nothing (report 0.22.1-6: the button gone, no second try). */
         var closingLosses = 0
+        /** The Mix left scrolled down on its export card (report 0.22.1-5): no strip's « ⋯ » on screen, a touch on « Mix » again does nothing. */
+        var exportShown = false
         var chipShown = true
         var liveSound = true
         /** The peaks the engine reads in turn while it sounds (a pad's attack starts low), then [level]. */
@@ -134,7 +136,8 @@ class ScenariosTest {
                     when (tab) {
                         "Mix" -> {
                             add("mixer")
-                            repeat(4) { add("strip_more_$it") }
+                            if (exportShown) addAll(listOf("export_format_Wav", "export_target", "export_fade_None"))
+                            else repeat(4) { add("strip_more_$it") }
                             if (sheet.startsWith("strip")) {
                                 val ch = sheet.removePrefix("strip").toInt()
                                 addAll(listOf("strip_sheet", "strip_sheet_close", "fx_add_$ch", "sheet_mute_$ch", "sheet_solo_$ch", "sheet_volume_$ch", "sheet_pan_$ch"))
@@ -173,7 +176,7 @@ class ScenariosTest {
             if (closingLosses > 0 && tag.startsWith("part_") && !tag.startsWith("part_menu_")) { closingLosses--; sheet = ""; return }
             if (lostTouches > 0 && (tag.startsWith("fx_pick_") || (tag.startsWith("part_") && !tag.startsWith("part_menu_")))) { lostTouches--; return }
             when {
-                tag.startsWith("tab_") -> { tab = tag.removePrefix("tab_"); sheet = ""; picker = false }
+                tag.startsWith("tab_") -> { if (tag != "tab_Mix") exportShown = false; tab = tag.removePrefix("tab_"); sheet = ""; picker = false }
                 tag == "top_projects" -> where = "projects"
                 tag == "projects_back" -> where = "launch"
                 tag == "launch_continue" -> { where = "studio"; id = reopens }
@@ -813,6 +816,16 @@ class ScenariosTest {
         Scenarios.LATENCE to listOf(Carnet.MESURE to "ms=41.0", Carnet.MESURE to "ms=38.5", Carnet.MESURE to "ms=52.0", Carnet.FEU to "vert;", Carnet.REUSSI to "41 ms"),
         Scenarios.DECROCHAGES to listOf(Carnet.MESURE to "bilan;decrochages=2;pire_bloc=0.40", Carnet.FEU to "rouge;2 décrochage(s)", Carnet.REUSSI to "lecture"),
     )
+
+    @Test
+    fun aMixLeftOnItsExportCardIsBroughtBackBeforeTheNextScenario() {
+        val c = carnet()
+        val s = Studio().apply { tab = "Mix"; exportShown = true }
+        Passage(c, scenarios(s, c).etapes().filter { it.name == Scenarios.EFFETS }, crashText = { null }).run()
+        val r = Scenarios.resultats(c.lines()).first { it.scenario.id == Scenarios.EFFETS }
+        assertEquals(r.detail, Scenarios.PASSE, r.resultat)
+        assertTrue(c.lines().any { it.kind == Carnet.NOTE && it.text.contains("carte d'export") })
+    }
 
     /** Report 0.22.1-5: rapport.md said « 15 réussies, 2 ratées » while resume.md said 13/4; both say the scenarios' count. */
     @Test

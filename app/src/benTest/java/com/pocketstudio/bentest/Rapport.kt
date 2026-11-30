@@ -69,13 +69,14 @@ object Rapport {
     /** [about]: the app's version and commit, the device, Android. */
     /** [tout]: « Tout tester » (each step's light, the verdict in lights). */
     /** [micro]: « Écoute au micro » (lights, its section). */
-    fun markdown(lines: List<Carnet.Ligne>, etapes: List<Etape>, about: List<Pair<String, String>>, tout: Boolean = false, retest: Int? = null, oreille: Boolean = false, micro: Boolean = false): String = buildString {
+    /** [scenarios]: « Scénarios » (the verdict counts as resume.md does: a red light fails a scenario that ended). */
+    fun markdown(lines: List<Carnet.Ligne>, etapes: List<Etape>, about: List<Pair<String, String>>, tout: Boolean = false, retest: Int? = null, oreille: Boolean = false, micro: Boolean = false, scenarios: Boolean = false): String = buildString {
         appendLine(if (micro) "# BenStudio Test : écoute au micro" else if (oreille) "# BenStudio Test : questions à l'oreille" else if (tout) "# BenStudio Test : tout tester" else "# BenStudio Test : essai éclair")
         appendLine()
         if (retest != null) { appendLine("**${Retest.entete(retest)}**"); appendLine() }
         about.forEach { (k, v) -> appendLine("- $k : $v") }
         appendLine()
-        appendLine("**Verdict : ${if (oreille) QuestionsOreille.verdict(lines) else bilan(lines, etapes).verdict()}**")
+        appendLine("**Verdict : ${if (oreille) QuestionsOreille.verdict(lines) else if (scenarios) Scenarios.verdict(lines) else bilan(lines, etapes).verdict()}**")
         val feux = if (tout) feux(lines, etapes) else emptyMap()
         if (tout) appendLine("\n**Feux : ${bilanFeux(lines, etapes).verdict()}**")
         appendLine()

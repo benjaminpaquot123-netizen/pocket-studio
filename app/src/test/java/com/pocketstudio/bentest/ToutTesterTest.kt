@@ -171,6 +171,20 @@ class ToutTesterTest {
     }
 
     @Test
+    fun aListeningWhoseWindowIsGoneBeforeItsFirstCheckStillReadsTheSound() {
+        // CI 630: a stall past the 60 ms window before the loop's first check left 0 reads, so « silence, 0 s ».
+        val loud = object : Sonde { override fun lire() = Sonde.Lecture(0, 0.2f, 0.5f, false, true, true) }
+        val t = ToutTester(Journey(Screen(emptySet())), loud, object : Appli {
+            override fun ouvrirStudio() = Unit
+            override fun export() = Appli.ExportVu(false, emptyList(), null)
+            override fun capture(file: File) = false
+            override fun demander(question: String, maxMs: Long): Boolean? = null
+        }, Carnet(File(tmp.root, "w.tsv")), tmp.root)
+        val b = t.ecouter("effet_chorus", 0)
+        assertTrue(b.text(), b.secondes.any { it.peakDb > Ecoute.SILENCE_DB })
+    }
+
+    @Test
     fun theRunPlaysEveryStyleWithTheHeavyOnesColdAndHotAndEndsWithTheScreenOff() {
         val names = ToutTester(Journey(Screen(emptySet())), Still, object : Appli {
             override fun ouvrirStudio() = Unit

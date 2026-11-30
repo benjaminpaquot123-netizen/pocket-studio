@@ -14,9 +14,10 @@ struct BufferTuner {
     // current: bursts in use; newXruns: underruns since the last check;
     // maxBursts: what the stream's capacity allows (capacity / burst).
     static int grow(int current, int newXruns, int maxBursts) {
-        (void)newXruns;
-        (void)maxBursts;
-        return current;
+        if (newXruns <= 0) return current;
+        int cap = std::min(kMaxBursts, maxBursts);
+        if (cap < current) cap = current;
+        return std::min(current + 1, cap);
     }
 };
 

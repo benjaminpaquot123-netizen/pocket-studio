@@ -1,5 +1,6 @@
 #include "AudioHost.h"
 
+#include "OutputTuning.h"
 #include "ReopenBackoff.h"
 
 #include <android/log.h>
@@ -77,8 +78,9 @@ bool AudioHost::openOutputLocked(oboe::SharingMode sharing) {
         output_.reset();
         return false;
     }
-    // Two bursts is the usual sweet spot between latency and glitch safety (user setting).
-    output_->setBufferSizeInFrames(output_->getFramesPerBurst() * bufferBursts_);
+    // Two bursts is the usual sweet spot between latency and glitch safety (user setting),
+    // grown by info() after underruns (tunedBursts_), kept across reopens.
+    output_->setBufferSizeInFrames(output_->getFramesPerBurst() * tunedBursts_);
     output_->setPerformanceHintEnabled(true);
     LOGI("output: rate=%d burst=%d api=%s sharing=%s", output_->getSampleRate(),
          output_->getFramesPerBurst(), output_->getAudioApi() == oboe::AudioApi::AAudio ? "AAudio" : "OpenSL",
@@ -247,7 +249,8 @@ void AudioHost::stop() {
 void AudioHost::setBufferBursts(int bursts) {
     std::lock_guard<std::mutex> guard(lock_);
     bufferBursts_ = bursts < 1 ? 1 : (bursts > 8 ? 8 : bursts);
-    if (output_) output_->setBufferSizeInFrames(output_->getFramesPerBurst() * bufferBursts_);
+    tunedBursts_ = bufferBursts_;  // the user's choice restarts the tuning
+    if (output_) output_->setBufferSizeInFrames(output_->getFramesPerBurst() * tunedBursts_);
 }
 
 bool AudioHost::post(const Command& command) {
@@ -550,6 +553,20 @@ StreamInfo AudioHost::info() {
     auto xruns = output_->getXRunCount();
     if (xruns) lastXruns_ = xrunBase_ + xruns.value();
     info.xruns = lastXruns_;
+    // Underruns since the last poll: one more burst of buffer (crackles heard on the phone with
+    // two bursts and a callback that sometimes runs long). Here, never in the callback.
+    if (lastXruns_ > tunedXruns_ && info.framesPerBurst > 0) {
+        const int grown = BufferTuner::grow(tunedBursts_, lastXruns_ - tunedXruns_,
+                                            info.bufferCapacity / info.framesPerBurst);
+        if (grown != tunedBursts_) {
+            auto set = output_->setBufferSizeInFrames(info.framesPerBurst * grown);
+            if (set) {
+                tunedBursts_ = grown;
+                info.bufferSize = set.value();
+            }
+        }
+    }
+    tunedXruns_ = lastXruns_;
     auto latency = output_->calculateLatencyMillis();
     info.outputLatencyMs = latency ? latency.value() : -1.0;
     std::lock_guard<std::mutex> last(infoLock_);

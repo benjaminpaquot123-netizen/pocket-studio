@@ -150,6 +150,8 @@ private:
     std::atomic<bool> testInterrupted_{false};
     bool wantRunning_ = false;
     int bufferBursts_ = 2;
+    int tunedBursts_ = 2;  // bufferBursts_ grown after underruns (BufferTuner); guarded by lock_
+    int tunedXruns_ = 0;   // xrun total already answered by the tuning; guarded by lock_
     int xrunBase_ = 0;
     int lastXruns_ = 0;
     int restarts_ = 0;  // guarded by lock_; see StreamInfo::restarts

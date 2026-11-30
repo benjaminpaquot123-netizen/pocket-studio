@@ -1248,3 +1248,8 @@ Rien de grave. Restes : chaque lumière a sa propre attente de 30 ms (pas d'horl
 
 ## eq/debug-0.22.1-c (2026-11-29) : banc, rapport BenStudio Test 0.22.1 n° 3
 Fresh review of cdf0b07f..bc14f5ce: nothing serious. Minor, left as is: JourneyDriverTest's lost-touch half also passed before the fix (its slow-card half is the proof); chooseStyle's fallback now waits 8 s instead of 5; a NaN pad peak now reads « crête NaN » (the check fails anyway); a part sheet left open with no change (Dupliquer greyed) gets one useless second touch.
+
+## R910 (reports 0.22.1-9 and 0.22.1-10), fresh review 2026-11-30
+- Fresh sub-agent on dbfc060e..HEAD: no defect. `partiesPretes()` ends (one part per pass or a clear failure); `recover()` reruns an exit-interrupted step once, then calls it a crash.
+- Accepted: a native crash with no exit reason read, after an exit in the same step, is rerun once before it counts as a crash.
+- Left: output latency 82 ms (the phone gave a shared stream although Exclusive is asked). Selftest green (389 green, 0 red).

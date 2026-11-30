@@ -117,7 +117,8 @@ class ToutTester(
         val first = sonde.lire()
         val reads = ArrayList<Ecoute.Lu>()
         val end = System.currentTimeMillis() + ms
-        while (System.currentTimeMillis() < end) {
+        // At least one whole second of reads: a stall past a short window (a loaded CI runner) must not say « silence, 0 s ».
+        while (System.currentTimeMillis() < end || reads.size < Ecoute.READS_PER_SECOND) {
             j.idle(250)
             val r = sonde.lire()
             val lu = Ecoute.Lu(System.currentTimeMillis(), r.xruns, r.cpu, r.peak, r.nonFinite, r.playing, r.lufs, r.drive, r.lane, r.cpuWorst, r.gapWorst,

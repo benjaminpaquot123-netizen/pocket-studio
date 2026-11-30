@@ -172,7 +172,7 @@ class ToutTesterTest {
 
     @Test
     fun aListeningWhoseWindowIsGoneBeforeItsFirstCheckStillReadsTheSound() {
-        // CI 630: a stall past the 60 ms window before the loop's first check left 0 reads, so « silence, 0 s ».
+        // CI 630: a stall left fewer than a second of reads in the 60 ms window, so « silence, 0 s ».
         val loud = object : Sonde { override fun lire() = Sonde.Lecture(0, 0.2f, 0.5f, false, true, true) }
         val t = ToutTester(Journey(Screen(emptySet())), loud, object : Appli {
             override fun ouvrirStudio() = Unit

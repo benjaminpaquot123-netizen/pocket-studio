@@ -77,7 +77,10 @@ object HealthMonitor {
     fun feed(info: StreamInfo, elapsedMs: Long, wallMs: Long, readMeters: (FloatArray) -> Unit = NativeEngine::healthMeters): HealthSample? = synchronized(this) {
         if (info.peak.isFinite()) windowPeak = maxOf(windowPeak, info.peak)
         // The latency moves a little at every poll: only the stream's shape decides a new line.
-        streamText(info)?.let { text -> val shape = text.substringBefore(", latence"); if (shape != lastStream) { lastStream = shape; Journal.app(text) } }
+        // A closed stream forgets the shape: the reopened one is written again, even unchanged.
+        val text = streamText(info)
+        val shape = text?.substringBefore(", latence")
+        if (shape != lastStream) { lastStream = shape; if (text != null) Journal.app(text) }
         if (windowStart < 0) windowStart = elapsedMs
         if (elapsedMs - windowStart < PERIOD_MS) return null
         meters.fill(0f)

@@ -64,6 +64,9 @@ class JournalLogicTest {
         // A closed stream (rate 0) says nothing.
         HealthMonitor.feed(StreamInfo(), elapsedMs = 1200, wallMs = 1200, readMeters = noMeters)
         assertEquals(2, Journal.events.snapshot().count { it.text.startsWith("Sortie audio") })
+        // Reopened as before (Android closed it): written again.
+        HealthMonitor.feed(shared, elapsedMs = 1500, wallMs = 1500, readMeters = noMeters)
+        assertEquals(3, Journal.events.snapshot().count { it.text.startsWith("Sortie audio") })
     }
 
     @Test

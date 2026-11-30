@@ -1,0 +1,31 @@
+Écran 236 (616x1371)
+texte « Effetti · pad 5 (Roland TR-909 · Clap) » @ 308,89
+texte « Tieni il dito su un'atmosfera per ascoltarla; lascia e il suono torna. » @ 308,200
+texte « Pad XY, su-giù: » @ 143,269
+bouton « ? » @ 267,268
+bouton « Spazio » [sélectionné] @ 122,339
+bouton « Sporco » @ 275,339
+bouton « Movimento » @ 458,339
+texte « ↑ Lontano » @ 308,403
+texte « ← Scuro » @ 151,696
+texte « ↓ Secco » @ 308,696
+texte « Brillante → » @ 465,696
+texte « Fai scorrere il dito per strapazzare il suono dal vivo. Doppio tocco: torna al suono di partenza. » @ 308,778
+curseur [état « Neutro », à 50 %, poignée @ 115,883] @ 115,883
+texte « Colore » @ 115,941
+texte « Neutro » @ 115,975
+curseur [état « 0 », à 0 %, poignée @ 225,883] @ 243,883
+texte « Sporco » @ 243,941
+texte « 0 » @ 243,975
+curseur [état « 0 », à 0 %, poignée @ 354,883] @ 372,883
+texte « Movimento » @ 372,941
+texte « 0 » @ 371,975
+curseur [état « 0 », à 0 %, poignée @ 483,883] @ 501,883
+texte « Spazio » @ 501,941
+texte « 0 » @ 500,975
+texte « Reverb ed eco comuni » @ 203,1024
+texte « Clap: da regolare qui · Accordi: dopo » @ 288,1087
+texte « Mandata reverb » @ 285,1125
+texte « 0% » @ 533,1126
+curseur [état « 0% », à 0 %, poignée @ 72,1182] @ 308,1182
+texte « Chiudi » @ 503,1299

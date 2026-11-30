@@ -1,0 +1,30 @@
+Écran 18 (616x1371)
+dessin @ 308,261
+texte « Chiudi » @ 530,333
+texte « Tonalità del brano » @ 246,333
+texte « Tonalità del brano: La · Dorica » @ 223,425
+texte « Scala » @ 61,501
+bouton « Maggiore » @ 120,573
+bouton « Minore » @ 304,573
+bouton ✓ « Dorica » [sélectionné] @ 467,573
+bouton « Penta minore » @ 147,654
+bouton « Penta maggiore » @ 421,654
+bouton « Blues » @ 92,735
+bouton « Frigia » @ 237,735
+bouton « Minore armonica » @ 174,816
+texte « Tonica » @ 69,887
+bouton « Do » @ 71,959
+bouton « Do♯ » @ 182,959
+bouton « Re » @ 293,959
+bouton « Mi♭ » @ 398,959
+bouton « Mi » @ 502,959
+bouton « Fa » @ 68,1040
+bouton « Fa♯ » @ 175,1040
+bouton « Sol » @ 287,1040
+bouton « La♭ » @ 395,1040
+bouton ✓ « La » [sélectionné] @ 497,1040
+bouton « Si♭ » @ 70,1121
+bouton « Si » @ 166,1121
+image (rond coché) @ 58,1207
+texte « Fatto! Il colore del brano è scelto. » @ 327,1207
+bouton « Torna al tutorial » @ 308,1296

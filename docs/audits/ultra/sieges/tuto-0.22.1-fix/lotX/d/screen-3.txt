@@ -1,0 +1,15 @@
+Écran 3 (588x1278)
+icône ← @ 60,48
+texte « 我要学 » @ 150,48
+texte « 整首曲子由你自己一步步完成：我来讲解和检查。 » @ 288,117
+texte « 选择你的风格 » @ 96,168
+bouton « Techno 132 BPM » → @ 294,253
+bouton « 底特律 techno 126 BPM » → @ 294,367
+bouton « Acid techno 138 BPM » → @ 294,481
+bouton « Hard techno 150 BPM » → @ 294,595
+bouton « 工业 techno 136 BPM » → @ 294,709
+bouton « 复古 techno 128 BPM » → @ 294,823
+bouton « Acidcore 185 BPM » → @ 294,937
+bouton « Trance 138 BPM » → @ 294,1051
+bouton « House 122 BPM » → @ 294,1165
+bouton « Deep house 120 BPM » → [coupé] @ 294,1246

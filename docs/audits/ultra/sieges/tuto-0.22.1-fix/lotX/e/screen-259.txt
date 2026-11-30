@@ -1,0 +1,54 @@
+Écran 259 (616x1371)
+icône (dossier ouvert) ✓ « Il mio progetto 1 » @ 152,42
+bouton « Pro » @ 333,42
+bouton ● @ 408,42
+bouton ▶ « questa parte » @ 489,42
+icône (trois points reliés) @ 571,42
+bouton « 122  BPM » @ 83,123
+icône « Intro batt. 1/96 » ▾ @ 257,123
+bouton (flèches en boucle) « Loop » [état « disattivo »] @ 459,123
+bouton « ? » @ 571,123
+image (courbe) @ 0,0
+texte « Volumi » [coupé] @ 84,180
+bouton « ? » [coupé] @ 154,181
+icône (étincelles) «  Effetti del pad » [coupé] @ 455,183
+texte « Fai scorrere un fader per il volume; tocca il nome di una traccia per i suoi effetti e le sue curve. » @ 308,264
+texte « Basso » [coupé] @ 60,384
+bouton (haut-parleur et ondes) [coupé, allumé, état « attivo »] @ 33,444
+bouton (casque) [coupé, état « disattivo »] @ 79,444
+texte « Sub » @ 172,384
+bouton (haut-parleur et ondes) [coupé, allumé, état « attivo »] @ 145,444
+bouton (casque) [coupé, état « disattivo »] @ 199,444
+texte « Accordi » @ 292,384
+bouton (haut-parleur et ondes) [coupé, allumé, état « attivo »] @ 265,444
+bouton (casque) [coupé, état « disattivo »] @ 319,444
+texte « Melodia » @ 412,384
+bouton (haut-parleur et ondes) [coupé, allumé, état « attivo »] @ 385,444
+bouton (casque) [coupé, état « disattivo »] @ 439,444
+texte « Remix » @ 532,384
+bouton (haut-parleur et ondes) [coupé, allumé, état « attivo »] @ 505,444
+bouton (casque) [coupé, état « disattivo »] @ 559,444
+texte « Il mix Capitolo 15/17 · Fatto · Pro » @ 220,510
+icône (liste) « Capitoli » @ 471,511
+icône ⌄ @ 559,511
+image (coupe) @ 57,663
+texte « Bravo, capitolo finito! » @ 236,608
+texte « Ascolta il tuo brano così com'è ora, poi passa al capitolo successivo: “Il mastering”. » @ 333,683
+bouton ▶ «  Ascolta il mio brano » @ 161,974
+bouton ▶ «  Ascolta l'esempio » @ 454,974
+icône ← «  Indietro » @ 109,1069
+bouton « Capitolo successivo  » → @ 422,1069
+icône ↶ « Annulla » @ 69,1154
+icône ↷ « Ripristina » [désactivé] @ 184,1154
+bouton ▶ « il brano » @ 302,1154
+texte « 122 Tempo » @ 415,1154
+icône (trois points reliés) « Condividi » @ 536,1154
+onglet (ligne brisée et points) « Struttura » @ 56,1251
+onglet (touches de piano) « Suoni » @ 181,1251
+onglet (curseurs) « Mix » [sélectionné] @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Altro » @ 559,1251
+texte « ●  REC » @ 380,1341
+texte « ✎  Annota » @ 480,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 172,1341

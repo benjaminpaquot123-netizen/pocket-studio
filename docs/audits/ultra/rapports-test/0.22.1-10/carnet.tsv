@@ -1,0 +1,50 @@
+1796041479510	debut	v12_p2_tempo_regarder	
+1796041479512	note	v12_p2_tempo_regarder	paquet;partie2
+1796041479514	note	v12_p2_tempo_regarder	son;allumé;volume média 130 sur 150
+1796041479519	note	v12_p2_tempo_regarder	remise à zéro : le studio n'est pas devant, il est rouvert
+1796041481705	mesure	v12_p2_tempo_regarder	bilan;tempo_avant=116.00;tempo_apres=116.00;disque=116.00
+1796041481722	reussi	v12_p2_tempo_regarder	feuille du tempo ouverte puis fermée, tempo intact (116.00 bpm)
+1796041481723	note	v12_p2_tempo_regarder	Test 1 sur 6 : réussi
+1796041481725	debut	v12_p2_tempo_aller_retour	
+1796041481725	note	v12_p2_tempo_aller_retour	paquet;partie2
+1796041481725	note	v12_p2_tempo_aller_retour	son;allumé;volume média 130 sur 150
+1796041485151	mesure	v12_p2_tempo_aller_retour	bilan;tempo_avant=116.00;tempo_haut=119.00;tempo_apres=116.00;montees=3
+1796041485168	reussi	v12_p2_tempo_aller_retour	tempo 116.00 → 119.00 → 116.00 bpm, enregistré
+1796041485169	note	v12_p2_tempo_aller_retour	Test 2 sur 6 : réussi
+1796041485171	debut	v12_p2_muet_solo	
+1796041485172	note	v12_p2_muet_solo	paquet;partie2
+1796041485172	note	v12_p2_muet_solo	son;allumé;volume média 90 sur 150
+1796041485641	note		retour en haut du Mix (la carte d'export peut couvrir les pistes)
+1796041488309	note		retour en haut du Mix (la carte d'export peut couvrir les pistes)
+1796041489398	note		retour en haut du Mix (la carte d'export peut couvrir les pistes)
+1796041492896	note		retour en haut du Mix (la carte d'export peut couvrir les pistes)
+1796041494118	note		retour en haut du Mix (la carte d'export peut couvrir les pistes)
+1796041496839	note		retour en haut du Mix (la carte d'export peut couvrir les pistes)
+1796041497709	mesure	v12_p2_muet_solo	bilan;muet_1=true;solo_2=true;disque=true;enleves=true
+1796041497714	reussi	v12_p2_muet_solo	piste 1 en muet et piste 2 en solo ensemble, enregistrés, puis enlevés
+1796041497714	note	v12_p2_muet_solo	Test 3 sur 6 : réussi
+1796041497716	debut	v12_p2_dupliquer_deux	
+1796041497716	note	v12_p2_dupliquer_deux	paquet;partie2
+1796041497717	note	v12_p2_dupliquer_deux	son;allumé;volume média 90 sur 150
+1796041497725	note		retour en haut du Mix (la carte d'export peut couvrir les pistes)
+1796041498657	note		retour en haut du Mix (la carte d'export peut couvrir les pistes)
+1796041504582	mesure	v12_p2_dupliquer_deux	bilan;parties_avant=26;parties_apres=28;disque=28;apres_annuler=26
+1796041504587	reussi	v12_p2_dupliquer_deux	26 parties, deux fois dupliquée (28, enregistré), puis 26 après deux « Annuler »
+1796041504587	note	v12_p2_dupliquer_deux	Test 4 sur 6 : réussi
+1796041504589	debut	v12_p2_tempo_double_moitie	
+1796041504589	note	v12_p2_tempo_double_moitie	paquet;partie2
+1796041504590	note	v12_p2_tempo_double_moitie	son;allumé;volume média 90 sur 150
+1796041506876	mesure	v12_p2_tempo_double_moitie	bilan;tempo_avant=116.00;tempo_double=232.00;tempo_apres=116.00
+1796041506892	reussi	v12_p2_tempo_double_moitie	tempo 116.00 → 232.00 → 116.00 bpm, enregistré
+1796041506893	note	v12_p2_tempo_double_moitie	Test 5 sur 6 : réussi
+1796041506894	debut	v12_p2_export_wav_flac	
+1796041506894	note	v12_p2_export_wav_flac	paquet;partie2
+1796041506895	note	v12_p2_export_wav_flac	son;allumé;volume média 90 sur 150
+1796041511936	mesure	v12_p2_export_wav_flac	octets=5838898;secondes=4.92;duree=20.27;attendue=20.27;crete=-1.11;largeur=0;hauteur=0
+1796041511939	feu	v12_p2_export_wav_flac	vert;
+1796041518974	mesure	v12_p2_export_wav_flac	octets=4456159;secondes=6.62;duree=20.27;attendue=20.27;crete=-1.11;largeur=0;hauteur=0
+1796041518977	feu	v12_p2_export_wav_flac	vert;
+1796041518977	mesure	v12_p2_export_wav_flac	bilan;wav_s=20.27;flac_s=20.27;ecart_s=0.00;wav_crete=-1.11;flac_crete=-1.11
+1796041518977	reussi	v12_p2_export_wav_flac	WAV 20.27 s et FLAC 20.27 s, même longueur (écart 0.00 s)
+1796041518977	note	v12_p2_export_wav_flac	Test 6 sur 6 : réussi
+1796041518977	fini		

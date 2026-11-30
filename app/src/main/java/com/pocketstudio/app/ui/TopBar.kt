@@ -29,7 +29,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.animation.core.animateFloat
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -40,10 +39,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.shadow
@@ -443,14 +438,25 @@ private fun TopBarRow(ui: TopBarUi, actions: TopBarActions, onRename: () -> Unit
             }
         }
         // Record: a red dot, pulsing and glowing while armed.
-        val blink = rememberInfiniteTransition(label = "rec")
-        // Audit final (22): towards full, so with animations turned off (the scale at 0) the dot stays plain.
-        val alpha by blink.animateFloat(0.35f, 1f, infiniteRepeatable(tween(500), RepeatMode.Reverse), label = "recAlpha")
-        IconButton(onClick = actions.toggleRecord, modifier = Modifier.spot("top_record", tr("Enregistrer")).testTag("top_record")) {
+        // Report 0.22.1-7 (lights/frames): the pulse ran on every frame of every tab even when nothing recorded, and was
+        // read while composing, so the bar was composed and the window drawn again at each vsync (Live: 594 frames in
+        // 5 s). It runs only while recording, steps on the shared grid of what moves, and is read only when drawing.
+        val pulse = rememberRecPulse(ui.recording)
+        IconButton(
+            onClick = actions.toggleRecord,
+            modifier = Modifier.spot("top_record", tr("Enregistrer")).testTag("top_record")
+                .semantics { recPulse = if (pulse != null) "pulsing" else "still" },
+        ) {
+            val rest = Neon.TextSecondary.copy(alpha = 0.5f)
+            val red = Neon.Red
             Box(
                 Modifier.size(30.dp).clip(CircleShape)
                     .background(if (ui.recording) Neon.Red.copy(alpha = 0.18f) else Color.Transparent)
-                    .border(1.5.dp, if (ui.recording) Neon.Red.copy(alpha = alpha) else Neon.TextSecondary.copy(alpha = 0.5f), CircleShape),
+                    .drawBehind {
+                        val w = 1.5.dp.toPx()
+                        val color = if (ui.recording) red.copy(alpha = pulse?.value ?: 1f) else rest
+                        drawCircle(color, radius = size.minDimension / 2f - w / 2f, style = androidx.compose.ui.graphics.drawscope.Stroke(w))
+                    },
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
@@ -461,8 +467,8 @@ private fun TopBarRow(ui: TopBarUi, actions: TopBarActions, onRename: () -> Unit
                         ui.recording -> tr("Arrêter l'enregistrement")
                         else -> tr("Enregistrer ce que je joue")
                     },
-                    tint = if (ui.recording) Neon.Red.copy(alpha = alpha) else Neon.Red.copy(alpha = 0.7f),
-                    modifier = Modifier.size(14.dp),
+                    tint = if (ui.recording) Neon.Red else Neon.Red.copy(alpha = 0.7f),
+                    modifier = Modifier.size(14.dp).graphicsLayer { alpha = pulse?.value ?: 1f },
                 )
             }
         }
@@ -668,3 +674,25 @@ private fun SceneChip(scene: SceneChipUi, full: Boolean, maxWidth: Dp, actions: 
 
 /** Tests: whether the record dot pulses ("pulsing") or stays still ("still"). */
 val RecPulseKey = androidx.compose.ui.semantics.SemanticsPropertyKey<String>("RecPulse")
+private var androidx.compose.ui.semantics.SemanticsPropertyReceiver.recPulse by RecPulseKey
+
+/**
+ * The record dot's pulse (0.35 to 1 and back each second) while [recording], stepped on the shared grid of what moves;
+ * null when nothing records or animations are off (the dot stays plain). Read it only when drawing.
+ */
+@Composable
+private fun rememberRecPulse(recording: Boolean): androidx.compose.runtime.State<Float>? {
+    if (!recording || com.pocketstudio.ui.rememberReducedMotion()) return null
+    val pulse = remember { androidx.compose.runtime.mutableFloatStateOf(1f) }
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        val start = androidx.compose.runtime.withFrameNanos { it }
+        while (true) {
+            com.pocketstudio.ui.withInfiniteMovingFrame { t ->
+                val ms = ((t - start) / 1_000_000L) % 1000L
+                val up = if (ms < 500L) ms / 500f else (1000L - ms) / 500f
+                pulse.floatValue = 1f - 0.65f * androidx.compose.animation.core.FastOutSlowInEasing.transform(up)
+            }
+        }
+    }
+    return pulse
+}

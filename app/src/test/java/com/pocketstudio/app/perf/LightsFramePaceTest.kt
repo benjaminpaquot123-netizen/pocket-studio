@@ -54,6 +54,9 @@ class LightsFramePaceTest {
 
     /** Under Robolectric an infinite animation never steps (its frames are not given): its state is read instead. */
     @Test fun theRecordDotIsStillWhenNothingRecords() {
+        // Animations on (Robolectric's scale may read 0: the dot would stay plain).
+        val resolver = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>().contentResolver
+        android.provider.Settings.Global.putFloat(resolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f)
         var rec by mutableStateOf(false)
         compose.setContent {
             PocketStudioTheme { TopBar(TopBarUi(projectName = "House 3", playing = true, canUndo = true, canRedo = false, recording = rec), TopBarActions()) }
@@ -61,7 +64,8 @@ class LightsFramePaceTest {
         compose.onNodeWithTag("top_record").assert(SemanticsMatcher.expectValue(RecPulseKey, "still"))
         assertEquals("frames with a change in the top bar, nothing recorded", 0, framesWithChange(2000))
         rec = true
-        compose.mainClock.advanceTimeBy(100)
+        compose.mainClock.autoAdvance = true
+        compose.waitForIdle()
         compose.onNodeWithTag("top_record").assert(SemanticsMatcher.expectValue(RecPulseKey, "pulsing"))
     }
 

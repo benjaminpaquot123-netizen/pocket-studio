@@ -814,6 +814,14 @@ class ScenariosTest {
         Scenarios.DECROCHAGES to listOf(Carnet.MESURE to "bilan;decrochages=2;pire_bloc=0.40", Carnet.FEU to "rouge;2 décrochage(s)", Carnet.REUSSI to "lecture"),
     )
 
+    /** Report 0.22.1-5: rapport.md said « 15 réussies, 2 ratées » while resume.md said 13/4; both say the scenarios' count. */
+    @Test
+    fun rapportMdGivesTheSameCountAsResumeMd() {
+        val lines = made()
+        val md = Rapport.markdown(lines, scenarios(Studio(), carnet()).etapes(), about, tout = true, scenarios = true)
+        assertTrue(md, md.contains("**Verdict : ${Scenarios.verdict(lines)}**"))
+    }
+
     @Test
     fun eachScenarioIsPassedFailedOrNotPlayed() {
         val r = Scenarios.resultats(made()).associateBy { it.scenario.id }

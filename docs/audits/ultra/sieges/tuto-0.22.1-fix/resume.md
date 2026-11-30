@@ -22,3 +22,6 @@ Les mots « grave » trouvés dans les journaux sont du texte du tuto, pas des d
 - d et e sont des sièges de niveau 1 joués en mode pro : aucun siège de niveau pro (niveau 4) dans ce lot.
 - Seule la dernière capture PNG de chaque siège est gardée ; les autres écrans sont en texte.
 - Six passages ont été nécessaires (taps décalés, export trop lent, cible « vue ») ; seul le passage 6 est rangé ici, après un self-test neuf.
+
+## Rejeux des défauts (étape 3)
+T3 et T21 : oracle tenu ; T8 : non tenu. Les trois visent au pixel (bouton qui ne doit pas bouger, cases du piano roll sans étiquette) : la règle du banc les refuse dans `rejeux/`, ils sont rangés dans `rejeux-pixels/` (voir `docs/decisions/tour-9-tuto-fix-0.22.1-close.md`).

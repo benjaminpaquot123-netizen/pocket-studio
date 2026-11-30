@@ -6,7 +6,7 @@
   "Fait": "Selesai",
   "Pourquoi ?": "Kenapa?",
   "Écouter l'exemple": "Dengar contohnya",
-  "Je le fais": "Aku yang buat",
+  "Y aller": "Aku yang buat",
   "J'ai compris": "Paham",
   "Montre-moi": "Tunjukkan",
   "Énergie": "Energi",
@@ -163,5 +163,9 @@
   "303 : une petite machine à basse, son son qui couine et grogne fait l'acid.": "303: mesin bass kecil; suaranya yang mencicit dan menggeram itulah acid.",
   "Accent : une note jouée plus fort que les autres.": "Aksen: nada yang dimainkan lebih keras dari yang lain.",
   "Slide : la note glisse jusqu'à la suivante au lieu de sauter.": "Slide: nada meluncur ke nada berikutnya, bukan melompat.",
-  "Glide : le son glisse doucement d'une note à l'autre.": "Glide: suara meluncur pelan dari satu nada ke nada lain."
+  "Glide : le son glisse doucement d'une note à l'autre.": "Glide: suara meluncur pelan dari satu nada ke nada lain.",
+  "Kit : tous les sons de batterie sur tes pads (kick, caisse claire, charley…).": "Kit: semua suara drum di pad kamu (kick, snare, hi-hat…).",
+  "Vélocité : la force d'une note, du plus doux au plus fort.": "Velocity: kekuatan sebuah not, dari paling lembut sampai paling keras.",
+  "LUFS : la mesure du volume qu'on entend ; plus le chiffre est près de 0, plus c'est fort.": "LUFS: ukuran seberapa keras lagu terdengar; makin dekat ke 0, makin keras.",
+  "Streaming : la musique écoutée en ligne (Spotify, Deezer, YouTube…), qui baisse le son des morceaux trop forts.": "Streaming: musik yang didengar online (Spotify, Deezer, YouTube…), yang mengecilkan lagu yang terlalu keras."
 }

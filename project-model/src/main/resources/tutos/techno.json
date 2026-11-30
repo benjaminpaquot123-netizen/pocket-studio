@@ -36,8 +36,8 @@
         },
         {
           "id": "tempo",
-          "text": "À toi : règle le tempo (la vitesse du morceau) sur 132 BPM, 132 battements par minute. « Je le fais » ouvre la fiche Tempo.",
-          "textPro": "À toi : règle le tempo sur 132 BPM. « Je le fais » ouvre la fiche Tempo.",
+          "text": "À toi : règle le tempo (la vitesse du morceau) sur 132 BPM, 132 battements par minute. « Y aller » ouvre la fiche Tempo.",
+          "textPro": "À toi : règle le tempo sur 132 BPM. « Y aller » ouvre la fiche Tempo.",
           "check": "tempo",
           "spot": "tempo",
           "listen": "drums:kick",
@@ -45,8 +45,8 @@
         },
         {
           "id": "key",
-          "text": "À toi : choisis la couleur du morceau, sombre comme la techno : Fa phrygien. « Je le fais » ouvre la fiche Tonalité, les bons boutons y sont entourés.",
-          "textPro": "À toi : règle la tonalité sur Fa phrygien : un seul accord mineur qui monte parfois d'un demi-ton (Sol♭), la couleur de la techno de Berlin. Ton kick est accordé sur Fa. « Je le fais » ouvre la fiche Tonalité.",
+          "text": "À toi : choisis la couleur du morceau, sombre comme la techno : Fa phrygien. « Y aller » ouvre la fiche Tonalité, les bons boutons y sont entourés.",
+          "textPro": "À toi : règle la tonalité sur Fa phrygien : une gamme mineure dont la 2e note est abaissée d'un demi-ton (Fa# sur la grille), la couleur de la techno de Berlin. Ton kick est accordé sur Fa. « Y aller » ouvre la fiche Tonalité.",
           "why": "Phrygien : une gamme sombre ; Fa : la note de départ. Pas besoin de retenir ces mots. Toutes les notes que tu poseras ensuite suivront cette gamme : rien ne sonnera faux.",
           "check": "key",
           "spot": "tuto.key",
@@ -72,7 +72,7 @@
         {
           "id": "ready",
           "text": "Avant de commencer : tes pads ont déjà des sons pour la techno, avec leurs effets. Sur un pad, « FX » veut dire qu'un effet y est déjà posé. Si la carte du kit Techno s'affiche, « Plus tard » suffit : le tuto marche avec ces sons. Tu n'as rien à régler.",
-          "textPro": "Déjà prêt : les sons de la techno de « Fais-moi un morceau » (kick accordé sur Fa, rumble), leurs volumes et leurs effets (badge « FX »). La carte du kit Techno télécharge les vrais sons de batterie du style ; « Plus tard » garde ceux-ci. Chaque piste que tu créeras arrivera avec son son conseillé."
+          "textPro": "Déjà prêt : les sons de la techno (kick accordé sur Fa, rumble), leurs volumes et leurs effets (badge « FX »). Si la carte du kit Techno s'affiche, elle télécharge les vrais sons de batterie du style ; « Plus tard » garde ceux-ci. Chaque piste que tu créeras arrivera avec son son conseillé."
         },
         {
           "id": "kick_hear",
@@ -120,7 +120,7 @@
         },
         {
           "id": "clap_2",
-          "text": "À toi : mets en « Doux » ce dernier coup du pad « Clap ».",
+          "text": "À toi : appui long sur ce dernier coup du pad « Clap », puis « Doux ».",
           "levels": "f",
           "check": "lane:clap",
           "spot": "rhythm.pattern",
@@ -149,7 +149,7 @@
         {
           "id": "hat_do",
           "text": "À toi : sur le pad « Charley » (le petit « tic »), touche les cases en pointillé : il remplit les trous entre les autres coups.",
-          "textPro": "À toi : sur le pad « Charley », pose les doubles croches, sauf les contretemps (le « Charley ouvert » y joue déjà), plus doux sous le kick.",
+          "textPro": "À toi : sur le pad « Charley », pose les doubles croches, sauf les contretemps (le « Charley ouvert » y joue déjà).",
           "why": "Les petits coups font rouler le rythme sans le charger.",
           "levels": "p",
           "check": "lane:hat",
@@ -170,7 +170,7 @@
         {
           "id": "ride_do",
           "text": "À toi : sur le pad « Cymbale » (une cymbale qui tinte), touche les cases en pointillé. Elle n'arrivera qu'au Drop pour le faire briller.",
-          "textPro": "À toi : sur le pad « Cymbale » (la ride), pose des croches, pour le Drop.",
+          "textPro": "À toi : sur le pad « Cymbale », pose des croches, pour le Drop.",
           "levels": "p",
           "check": "lane:ride",
           "spot": "rhythm.pattern",
@@ -200,7 +200,7 @@
         {
           "id": "bass_do",
           "text": "À toi : touche les notes en pointillé de la mesure 1 : deux petites notes après chaque kick.",
-          "textPro": "À toi : crée la piste Basse (son « Plaits », avec sa pompe déjà posée), puis écris la mesure 1 dans le piano roll : deux doubles croches entre chaque kick, toutes sur Fa.",
+          "textPro": "À toi : crée la piste Basse (avec sa pompe déjà posée), puis écris la mesure 1 dans le piano roll : deux doubles croches entre chaque kick, toutes sur Fa.",
           "why": "Une piste, c'est un instrument de ton morceau. Une basse qui ne joue jamais avec le kick laisse chaque coup claquer.",
           "check": "notes:bass",
           "length": 16,
@@ -212,7 +212,7 @@
         {
           "id": "bass_end",
           "text": "À toi : touche « Copier sur les mesures suivantes » : les mesures 2 et 3 se remplissent.",
-          "textPro": "À toi : « Copier sur les mesures suivantes », puis écris la mesure 4 : Sol♭ (la seconde mineure) et le Fa de l'octave au-dessus pour fermer la phrase. « Copier » encore.",
+          "textPro": "À toi : « Copier sur les mesures suivantes », puis écris la mesure 4 : Fa♯ (la seconde mineure) et le Fa de l'octave au-dessus pour fermer la phrase. « Copier » encore.",
           "check": "notes:bass",
           "length": 48,
           "spot": "notes.track",
@@ -261,7 +261,7 @@
         {
           "id": "pad_end",
           "text": "À toi : touche « Copier sur les mesures suivantes » : les mesures 2 et 3 se remplissent.",
-          "textPro": "À toi : « Copier sur les mesures suivantes », puis écris la mesure 4 sur Sol♭ majeur (le ♭II) et « Copier » encore.",
+          "textPro": "À toi : « Copier sur les mesures suivantes », puis écris la mesure 4 sur Fa♯ majeur (le ♭II) et « Copier » encore.",
           "check": "notes:pad",
           "length": 48,
           "spot": "notes.track",
@@ -513,8 +513,8 @@
         },
         {
           "id": "gap",
-          "text": "À toi : à la fin de la Montée, efface les 4 coups du pad « Clap » du dernier temps.",
-          "textPro": "À toi : dans la partie « Montée », dernière mesure, efface les 3 coups du pad « Charley » sur le dernier temps (touche les 3 croix rouges) : un temps de silence juste avant le Drop 2. C'est une transition (le petit passage qui annonce la partie suivante).",
+          "text": "À toi : à la fin de la Montée, efface les coups du dernier temps : un silence avant le Drop 2.",
+          "textPro": "À toi : dans la partie « Montée », dernière mesure, efface les coups du dernier temps (touche chaque croix rouge) : un temps de silence juste avant le Drop 2. C'est une transition (le petit passage qui annonce la partie suivante).",
           "why": "C'est une transition (le passage vers la partie suivante) : un silence juste avant le Drop 2. Un temps de rien, et le Drop 2 paraît deux fois plus fort.",
           "check": "gap",
           "spot": "rhythm.pattern",
@@ -630,8 +630,8 @@
         },
         {
           "id": "share",
-          "text": "À toi : touche « Partager » : l'appli fait un fichier son de ton morceau, à envoyer. « M4A » fait un fichier léger pour tes amis, « WAV » garde la qualité studio. Ensuite, « Niveau » dit si ton morceau sonne fort ou doux (« −14 » : aussi fort que la musique en streaming), et « Pas de saturation » veut dire qu'il ne grésille pas, « aucun solo oublié » qu'aucune piste ne joue toute seule.",
-          "textPro": "À toi : touche « Partager » et envoie ton morceau. « aucun solo oublié » : aucune piste n'est restée en solo, à jouer toute seule.",
+          "text": "À toi : touche « Partager » : l'appli fait un fichier son de ton morceau, à envoyer. « M4A » fait un fichier léger pour tes amis, « WAV » garde la qualité studio. Ensuite, « Volume » dit si ton morceau sonne fort ou doux (« −14 » : aussi fort que la musique en streaming), et « Tout est prêt » veut dire qu'aucune piste n'est restée en solo (à jouer toute seule) ni coupée.",
+          "textPro": "À toi : touche « Partager » et envoie ton morceau. « Tout est prêt : aucun solo oublié » veut dire qu'aucune piste n'est restée en solo, à jouer toute seule.",
           "check": "shared",
           "spot": "share.export"
         }

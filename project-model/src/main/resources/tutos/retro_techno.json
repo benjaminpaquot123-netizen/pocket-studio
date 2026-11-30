@@ -35,8 +35,8 @@
         },
         {
           "id": "tempo",
-          "text": "À toi : règle le tempo (la vitesse du morceau) sur 128 BPM, 128 battements par minute. « Je le fais » ouvre la fiche Tempo.",
-          "textPro": "À toi : règle le tempo sur 128 BPM. « Je le fais » ouvre la fiche Tempo.",
+          "text": "À toi : règle le tempo (la vitesse du morceau) sur 128 BPM, 128 battements par minute. « Y aller » ouvre la fiche Tempo.",
+          "textPro": "À toi : règle le tempo sur 128 BPM. « Y aller » ouvre la fiche Tempo.",
           "check": "tempo",
           "spot": "tempo",
           "listen": "drums:kick",
@@ -44,8 +44,8 @@
         },
         {
           "id": "key",
-          "text": "À toi : choisis la couleur du morceau, rave : Ré mineur. « Je le fais » ouvre la fiche Tonalité, les bons boutons y sont entourés.",
-          "textPro": "À toi : règle la tonalité sur Ré mineur. La grille des raves de 1991 : Ré mineur deux mesures, puis Si♭ et Do (i–VI–VII). « Je le fais » ouvre la fiche Tonalité.",
+          "text": "À toi : choisis la couleur du morceau, rave : Ré mineur. « Y aller » ouvre la fiche Tonalité, les bons boutons y sont entourés.",
+          "textPro": "À toi : règle la tonalité sur Ré mineur. La grille des raves de 1991 : Ré mineur deux mesures, puis Si♭ et Do (i–VI–VII). « Y aller » ouvre la fiche Tonalité.",
           "why": "Mineur : une gamme triste. Trois accords qui montent vers le retour au Ré : la grille de toutes les raves.",
           "check": "key",
           "spot": "tuto.key",
@@ -63,7 +63,7 @@
         {
           "id": "ready",
           "text": "Avant de commencer : ton kit est déjà une 909 complète, avec ses effets. Tu n'as rien à régler.",
-          "textPro": "Déjà prêt : kick, clap, charleys et caisse de la 909 (kit de « Fais-moi un morceau »), le « zap » sur un pad de percussion."
+          "textPro": "Déjà prêt : kick, clap, charleys et caisse de la 909, le « zap » sur un pad de percussion."
         },
         {
           "id": "kick_do",

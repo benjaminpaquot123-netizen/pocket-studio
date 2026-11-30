@@ -91,7 +91,10 @@ class Tour9L13TutoNeverFullScreenTest {
             val panel = node("tuto_panel") ?: run { wrong += "$where: no panel"; null } ?: continue
             val share = panel.size.height / screen
             tallest = maxOf(tallest, share)
-            if (share > MAX_SHARE + 0.005f) wrong += "$where: unfolded, the panel takes ${(share * 100).toInt()} % of the screen"
+            // Tour 9, T9 (decided, docs/decisions/tour-9-tuto-fix-0.22.1-b.md): on a step of the song's map, the panel may
+            // take [MAP_SHARE] (the map pinned whole under the words, like an opened reason).
+            val most = if (chapters[p.first].map) MAP_SHARE else MAX_SHARE
+            if (share > most + 0.005f) wrong += "$where: unfolded, the panel takes ${(share * 100).toInt()} % of the screen"
         }
         // Its arrow folds it (and the folded panel is a line, not a card).
         I18n.lang = Lang.HI
@@ -109,3 +112,6 @@ class Tour9L13TutoNeverFullScreenTest {
 
 /** The most of the screen's height the unfolded panel takes. */
 private const val MAX_SHARE = 0.6f
+
+/** The most of the screen's height the unfolded panel takes on a step of the song's map (tour 9, T9). */
+private const val MAP_SHARE = 0.85f

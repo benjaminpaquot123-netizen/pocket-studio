@@ -6,7 +6,7 @@
   "Fait": "Feito",
   "Pourquoi ?": "Por quê?",
   "Écouter l'exemple": "Ouvir o exemplo",
-  "Je le fais": "Eu faço",
+  "Y aller": "Eu faço",
   "J'ai compris": "Entendi",
   "Montre-moi": "Mostre-me",
   "Énergie": "Energia",
@@ -163,5 +163,9 @@
   "303 : une petite machine à basse, son son qui couine et grogne fait l'acid.": "303: uma pequena máquina de baixo; seu som que chia e rosna é o acid.",
   "Accent : une note jouée plus fort que les autres.": "Acento: uma nota tocada mais forte que as outras.",
   "Slide : la note glisse jusqu'à la suivante au lieu de sauter.": "Slide: a nota desliza até a próxima em vez de pular.",
-  "Glide : le son glisse doucement d'une note à l'autre.": "Glide: o som desliza suavemente de uma nota para outra."
+  "Glide : le son glisse doucement d'une note à l'autre.": "Glide: o som desliza suavemente de uma nota para outra.",
+  "Kit : tous les sons de batterie sur tes pads (kick, caisse claire, charley…).": "Kit: todos os sons de bateria nos seus pads (bumbo, caixa, chimbal…).",
+  "Vélocité : la force d'une note, du plus doux au plus fort.": "Velocity: a força de uma nota, da mais suave à mais forte.",
+  "LUFS : la mesure du volume qu'on entend ; plus le chiffre est près de 0, plus c'est fort.": "LUFS: a medida do volume que a gente ouve; quanto mais perto de 0, mais forte.",
+  "Streaming : la musique écoutée en ligne (Spotify, Deezer, YouTube…), qui baisse le son des morceaux trop forts.": "Streaming: a música ouvida on-line (Spotify, Deezer, YouTube…), que abaixa o som das faixas altas demais."
 }

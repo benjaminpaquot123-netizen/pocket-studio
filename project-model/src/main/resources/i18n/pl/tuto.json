@@ -6,7 +6,7 @@
   "Fait": "Zrobione",
   "Pourquoi ?": "Dlaczego?",
   "Écouter l'exemple": "Posłuchaj przykładu",
-  "Je le fais": "Zrobię to",
+  "Y aller": "Zrobię to",
   "J'ai compris": "Rozumiem",
   "Montre-moi": "Pokaż mi",
   "Énergie": "Energia",
@@ -163,5 +163,9 @@
   "303 : une petite machine à basse, son son qui couine et grogne fait l'acid.": "303: mała maszyna basowa; jej piszczący, warczący dźwięk to acid.",
   "Accent : une note jouée plus fort que les autres.": "Akcent: nuta zagrana głośniej niż inne.",
   "Slide : la note glisse jusqu'à la suivante au lieu de sauter.": "Slide: nuta przesuwa się do następnej zamiast skakać.",
-  "Glide : le son glisse doucement d'une note à l'autre.": "Glide: dźwięk płynnie przesuwa się z jednej nuty na drugą."
+  "Glide : le son glisse doucement d'une note à l'autre.": "Glide: dźwięk płynnie przesuwa się z jednej nuty na drugą.",
+  "Kit : tous les sons de batterie sur tes pads (kick, caisse claire, charley…).": "Zestaw: wszystkie dźwięki perkusji na twoich padach (stopa, werbel, hi-hat…).",
+  "Vélocité : la force d'une note, du plus doux au plus fort.": "Velocity: siła nuty, od najcichszej do najgłośniejszej.",
+  "LUFS : la mesure du volume qu'on entend ; plus le chiffre est près de 0, plus c'est fort.": "LUFS: miara słyszalnej głośności; im liczba bliżej 0, tym głośniej.",
+  "Streaming : la musique écoutée en ligne (Spotify, Deezer, YouTube…), qui baisse le son des morceaux trop forts.": "Streaming: muzyka słuchana online (Spotify, Deezer, YouTube…), która ścisza zbyt głośne utwory."
 }

@@ -637,6 +637,8 @@ abstract class HumanTester(private val seat: String) {
             org.robolectric.RuntimeEnvironment.setQualifiers(o.qualifiers)
             org.robolectric.RuntimeEnvironment.setFontScale(o.fontScale)
         }
+        // Lot « banc-tuto 0.22.1 » (T11): a phone's touch slop, not Robolectric's double one.
+        BenchPhoneTouch.apply(app)
         freshInstall(options)
         TutoTestHooks.player = ears
         // The phone's AAC encoder (« Partager » in M4A): the shadow codec copies the sound through.

@@ -23,7 +23,7 @@
         },
         {
           "id": "tempo",
-          "text": "À toi : règle le tempo sur 120 BPM. « Je le fais » ouvre la fiche Tempo.",
+          "text": "À toi : règle le tempo sur 120 BPM. « Y aller » ouvre la fiche Tempo.",
           "textPro": "À toi : règle le tempo sur 120 BPM, celui d'« Acid Tracks » de Phuture.",
           "check": "tempo",
           "spot": "tempo",
@@ -32,8 +32,8 @@
         },
         {
           "id": "key",
-          "text": "À toi : mets le morceau en La, gamme « Mineure ». « Je le fais » ouvre la fiche Tonalité.",
-          "textPro": "À toi : règle la tonalité sur La mineur. Pas d'accords ici : la 303 joue la fondamentale, la tierce, la quinte et la 7e, c'est elle qui fait la couleur. « Je le fais » ouvre la fiche Tonalité.",
+          "text": "À toi : mets le morceau en La, gamme « Mineure ». « Y aller » ouvre la fiche Tonalité.",
+          "textPro": "À toi : règle la tonalité sur La mineur. Pas d'accords ici : la 303 joue la fondamentale, la tierce, la quinte et la 7e, c'est elle qui fait la couleur. « Y aller » ouvre la fiche Tonalité.",
           "check": "key",
           "spot": "tuto.key",
           "listen": "parts:acid",
@@ -55,7 +55,7 @@
         },
         {
           "id": "acid_do",
-          "text": "À toi : la 303 a son propre écran. « Je le fais » l'ouvre et « Montre-moi » y écrit la ligne : regarde ses 13 notes se poser.",
+          "text": "À toi : la 303 a son propre écran. « Y aller » l'ouvre et « Montre-moi » y écrit la ligne : regarde ses 13 notes se poser.",
           "textPro": "À toi : dans l'onglet « Acid 303 », écris les pas en pointillé : la note, l'octave, l'accent (« ! ») et le slide (« ⌒ »). Fondamentale La, octave, 7e (Sol), quinte (Mi), tierce (Do) ; accents sur les pas 1, 3, 7, 12, 15 ; slides sur les pas 3, 11, 12.",
           "why": "Une note accentuée sort plus fort et plus ouverte ; une note « slide » glisse vers la suivante : la ligne se met à parler.",
           "check": "notes:acid",

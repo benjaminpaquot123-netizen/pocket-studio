@@ -21,5 +21,6 @@
  "Partie « %1$s » créée (copie du Groove) : sans %2$s.": "パート「%1$s」を作りました（グルーヴのコピー）：%2$s なし。",
  "Sa basse est à toi d'écrire : les notes en pointillé.": "ベースは自分で書きます：点線のノート。",
  "Sa caisse claire accélère mesure après mesure.": "スネアが小節ごとに速くなります。",
- "Son pad « %s » accélère mesure après mesure.": "パッド「%s」が小節ごとに速くなります。"
+ "Son pad « %s » accélère mesure après mesure.": "パッド「%s」が小節ごとに速くなります。",
+ "Étape passée sans la faire : elle reste à faire, la fin du tuto te la rappellera.": "このステップはやらずに飛ばしました：まだ残っています。チュートリアルの最後でお知らせします。"
 }

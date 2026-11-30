@@ -187,6 +187,11 @@ class Tour6TutoFlechesRollTest {
     @Test
     fun technoRiffEveryNoteIsReachedByFollowingTheLine() = everyNoteIsReachedByFollowingTheLine("techno", "lead_do")
 
+    // Tour 9, T20: the riff at 130 % too (the bass alone was followed at that size).
+    @Test
+    @Config(fontScale = 1.3f)
+    fun technoRiffEveryNoteIsReachedByFollowingTheLineAt130() = everyNoteIsReachedByFollowingTheLine("techno", "lead_do")
+
     @Test
     @Config(fontScale = 1.3f)
     fun trapBassEveryNoteIsReachedByFollowingTheLineAt130() = everyNoteIsReachedByFollowingTheLine("trap", "bass_do")

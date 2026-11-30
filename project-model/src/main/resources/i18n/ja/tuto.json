@@ -6,7 +6,7 @@
   "Fait": "完了",
   "Pourquoi ?": "なぜ？",
   "Écouter l'exemple": "例を聴く",
-  "Je le fais": "自分でやる",
+  "Y aller": "自分でやる",
   "J'ai compris": "わかった",
   "Montre-moi": "見せて",
   "Énergie": "エネルギー",
@@ -163,5 +163,9 @@
   "303 : une petite machine à basse, son son qui couine et grogne fait l'acid.": "303：小さなベースマシン。キュウキュウ、ウーとうなる音がアシッドの音です。",
   "Accent : une note jouée plus fort que les autres.": "アクセント：ほかより強く鳴らす音。",
   "Slide : la note glisse jusqu'à la suivante au lieu de sauter.": "スライド：音が跳ばずに次の音へすべっていくこと。",
-  "Glide : le son glisse doucement d'une note à l'autre.": "グライド：音がひとつの音から次の音へなめらかにすべること。"
+  "Glide : le son glisse doucement d'une note à l'autre.": "グライド：音がひとつの音から次の音へなめらかにすべること。",
+  "Kit : tous les sons de batterie sur tes pads (kick, caisse claire, charley…).": "キット：パッドにあるドラムの音ぜんぶ（キック、スネア、ハイハット…）。",
+  "Vélocité : la force d'une note, du plus doux au plus fort.": "ベロシティ：音の強さ。いちばん弱いものから、いちばん強いものまで。",
+  "LUFS : la mesure du volume qu'on entend ; plus le chiffre est près de 0, plus c'est fort.": "LUFS：耳で感じる音量のものさし。数字が 0 に近いほど大きい。",
+  "Streaming : la musique écoutée en ligne (Spotify, Deezer, YouTube…), qui baisse le son des morceaux trop forts.": "ストリーミング：ネットで聴く音楽（Spotify、Deezer、YouTube…）。大きすぎる曲は音量を下げられる。"
 }

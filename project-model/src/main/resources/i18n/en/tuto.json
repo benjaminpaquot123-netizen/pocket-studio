@@ -6,7 +6,7 @@
   "Fait": "Done",
   "Pourquoi ?": "Why?",
   "Écouter l'exemple": "Listen to the example",
-  "Je le fais": "I'll do it",
+  "Y aller": "Take me there",
   "J'ai compris": "Got it",
   "Montre-moi": "Show me",
   "Énergie": "Energy",
@@ -163,5 +163,9 @@
   "303 : une petite machine à basse, son son qui couine et grogne fait l'acid.": "303: a small bass machine; its squealing, growling sound is what makes acid.",
   "Accent : une note jouée plus fort que les autres.": "Accent: a note played louder than the others.",
   "Slide : la note glisse jusqu'à la suivante au lieu de sauter.": "Slide: the note glides into the next one instead of jumping.",
-  "Glide : le son glisse doucement d'une note à l'autre.": "Glide: the sound slides smoothly from one note to the next."
+  "Glide : le son glisse doucement d'une note à l'autre.": "Glide: the sound slides smoothly from one note to the next.",
+  "Kit : tous les sons de batterie sur tes pads (kick, caisse claire, charley…).": "Kit: all the drum sounds on your pads (kick, snare, hi-hat…).",
+  "Vélocité : la force d'une note, du plus doux au plus fort.": "Velocity: how hard a note is played, from softest to loudest.",
+  "LUFS : la mesure du volume qu'on entend ; plus le chiffre est près de 0, plus c'est fort.": "LUFS: the measure of how loud a song sounds; the closer the number is to 0, the louder.",
+  "Streaming : la musique écoutée en ligne (Spotify, Deezer, YouTube…), qui baisse le son des morceaux trop forts.": "Streaming: music played online (Spotify, Deezer, YouTube…), which turns down songs that are too loud."
 }

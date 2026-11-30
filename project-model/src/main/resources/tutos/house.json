@@ -31,7 +31,7 @@
         },
         {
           "id": "tempo",
-          "text": "À toi : règle le tempo (la vitesse du morceau) sur 122 BPM, 122 battements par minute. « Je le fais » ouvre la fiche Tempo.",
+          "text": "À toi : règle le tempo (la vitesse du morceau) sur 122 BPM, 122 battements par minute. « Y aller » ouvre la fiche Tempo.",
           "textPro": "À toi : règle le tempo sur 122 BPM, le cœur de la house classique (119 à 125).",
           "check": "tempo",
           "spot": "tempo",
@@ -40,8 +40,8 @@
         },
         {
           "id": "key",
-          "text": "À toi : mets le morceau en « Dorienne », avec La pour « Tonique » (la note de départ). « Je le fais » ouvre la fiche Tonalité.",
-          "textPro": "À toi : règle la tonalité sur La dorien : un mineur avec la sixte majeure (Fa♯), qui donne un IV majeur. C'est la couleur du piano house. « Je le fais » ouvre la fiche Tonalité.",
+          "text": "À toi : mets le morceau en « Dorienne », avec La pour « Tonique » (la note de départ). « Y aller » ouvre la fiche Tonalité.",
+          "textPro": "À toi : règle la tonalité sur La dorien : un mineur avec la sixte majeure (Fa♯), qui donne un IV majeur. C'est la couleur du piano house. « Y aller » ouvre la fiche Tonalité.",
           "why": "Toutes les notes que tu poseras ensuite suivront cette gamme : rien ne sonnera faux.",
           "check": "key",
           "spot": "tuto.key",
@@ -153,7 +153,7 @@
         {
           "id": "bass_do",
           "text": "À toi : touche les notes en pointillé de la mesure 1 (La grave, La aigu).",
-          "textPro": "À toi : crée la piste Basse et écris la mesure 1 (La, saut d'octave), « Copier » (mesure 2 en La, mesure 3 transposée sur Ré, le IV), puis la mesure 4 avec sa tourne Mi–Sol qui ramène à La.",
+          "textPro": "À toi : crée la piste Basse et écris la mesure 1 (La, saut d'octave), « Copier » (mesure 2 en La, mesure 3 transposée sur Ré, le IV), puis la mesure 4 : encore Ré, et sa tourne Mi–Sol qui ramène à La.",
           "why": "La basse change de note avec les accords (La, puis Ré) : basse et piano racontent la même chose.",
           "check": "notes:bass",
           "length": 16,
@@ -164,7 +164,7 @@
         },
         {
           "id": "bass_2",
-          "text": "À toi : écris la mesure 4 : elle finit sur Mi et Sol pour revenir vers La.",
+          "text": "À toi : écris la mesure 4 : Ré comme la mesure 3, puis Mi et Sol pour revenir vers La.",
           "levels": "f",
           "check": "notes:bass",
           "spot": "notes.track",
@@ -341,7 +341,7 @@
         {
           "id": "make_intro",
           "text": "À toi : crée l'Intro à partir du Groove : toute la batterie, sans la basse, le piano ni la boucle.",
-          "check": "part:Intro:less+nobass+nopad",
+          "check": "part:Intro:less+nobass+nopad+nolead",
           "spot": "song.parts",
           "keep": "kick,clap,open_hat,hat,perc",
           "listen": "vs:Drop:Intro",
@@ -556,7 +556,7 @@
       "steps": [
         {
           "id": "share",
-          "text": "À toi : touche « Partager » : ton morceau devient un fichier son. −14 : aussi fort que le streaming. Pas de saturation : rien ne grésille. Pas de solo : aucune piste ne joue toute seule.",
+          "text": "À toi : touche « Partager » : ton morceau devient un fichier son. « Volume » : −14, c'est aussi fort que le streaming. « Tout est prêt » : aucune piste n'est restée en solo (à jouer toute seule) ni coupée.",
           "textPro": "À toi : touche « Partager » et envoie ton morceau.",
           "check": "shared",
           "spot": "share.export"

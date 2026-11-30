@@ -1,0 +1,4 @@
+source=docs/audits/ultra/sieges/tuto-0.22.1-4/lotW/f (branche eq/tuto-series-0.22.1-4)
+defaut=T3 (ch. 12 Pro, phone360: after an add, « Ajouter » moved 204 px from under the finger)
+rejeu.n=9
+rejeu.attendu=Passed

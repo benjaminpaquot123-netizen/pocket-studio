@@ -34,8 +34,8 @@
         },
         {
           "id": "tempo",
-          "text": "À toi : règle le tempo (la vitesse du morceau) sur 130 BPM, 130 battements par minute. « Je le fais » ouvre la fiche Tempo.",
-          "textPro": "À toi : règle le tempo sur 130 BPM. « Je le fais » ouvre la fiche Tempo.",
+          "text": "À toi : règle le tempo (la vitesse du morceau) sur 130 BPM, 130 battements par minute. « Y aller » ouvre la fiche Tempo.",
+          "textPro": "À toi : règle le tempo sur 130 BPM. « Y aller » ouvre la fiche Tempo.",
           "check": "tempo",
           "spot": "tempo",
           "listen": "drums:kick,hat",
@@ -43,8 +43,8 @@
         },
         {
           "id": "key",
-          "text": "À toi : « Je le fais » ouvre la fiche Tonalité : touche les deux boutons entourés.",
-          "textPro": "À toi : règle la tonalité sur Fa phrygien : gamme « Phrygienne », tonique « Fa ». Sa 2de bémol (Sol♭, un demi-ton au-dessus de Fa) est la note « menace » du phonk. « Je le fais » ouvre la fiche Tonalité.",
+          "text": "À toi : « Y aller » ouvre la fiche Tonalité : touche les deux boutons entourés.",
+          "textPro": "À toi : règle la tonalité sur Fa phrygien : gamme « Phrygienne », tonique « Fa ». Sa 2de bémol (Sol♭, un demi-ton au-dessus de Fa) est la note « menace » du phonk. « Y aller » ouvre la fiche Tonalité.",
           "why": "Toutes les notes que tu poseras ensuite suivront cette gamme : rien ne sonnera faux.",
           "check": "key",
           "spot": "tuto.key",

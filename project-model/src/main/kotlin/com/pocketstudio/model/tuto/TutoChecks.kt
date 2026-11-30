@@ -887,6 +887,16 @@ object TutoChecks {
     }
 
     /**
+     * [notesMatch], and no wrong note beside them (tour 9, series 2, U6: « mes notes tombent à côté et le tuto les
+     * accepte »): every note of [mine] that starts before [until] (ticks; all of them when null) is a note of [line].
+     */
+    internal fun notesExact(mine: List<Note>, wanted: List<Note>, line: List<Note>, until: Int?): Boolean {
+        if (!notesMatch(mine, wanted)) return false
+        val allowed = (line + wanted).map { it.pitch to it.start }.toSet()
+        return mine.all { (until != null && it.start >= until) || (it.pitch to it.start) in allowed }
+    }
+
+    /**
      * Each bar of a pattern whose 4 hats on the beats are all softer (by 0.15) than the 4 between
      * them: true, false (a bar of hats that does not swing), in bar order.
      */
@@ -1266,14 +1276,26 @@ object TutoChecks {
         val acid = role == TutoTarget.ACID
         val id = if (acid) null else trackFor(p, role) ?: return null
         val written = if (acid) acidNotes(p.acid) else p.track(id!!).notes.notes
-        val ticks = if (acid) AcidPattern.MAX_STEPS * NoteClip.TICKS_PER_STEP else p.track(id!!).notes.ticks
         val floor = target.floorOf(followRole(step))
         val bars = lineBars(lineOf(step, target) ?: return null, followKey(step, target), floor)
+        // Tour 9, series 3 (T21): a track made from « + Piste » is one bar long; « Copier » dropped every bar past it and
+        // did nothing. The clip grows to the course's line (its bars copied, its last one to write within it).
+        val ticks = if (acid) AcidPattern.MAX_STEPS * NoteClip.TICKS_PER_STEP else maxOf(p.track(id!!).notes.ticks, minOf(bars.size * BAR_TICKS, NoteClip.MAX_TICKS))
         val have = written.map { it.pitch to it.start }.toSet()
         var b = firstUndone(bars, have).takeIf { it >= 0 && bars[it].from != null } ?: return null
         val copies = ArrayList<Note>()
-        while (b < bars.size && (bars[b].notes.isEmpty() || bars[b].from != null)) {
+        while (b < bars.size && (bars[b].notes.isEmpty() || bars[b].from != null || copiesInto(bars[b], acid))) {
             val bar = bars[b]
+            // Tour 9, T21: the run of copies ends on a bar that repeats an earlier one in part: its shared notes copied,
+            // its own left dotted (written by hand, then « Copier » again for the bars after it).
+            val part = bar.partial
+            if (part != null && copiesInto(bar, acid)) {
+                val there = written.filter { it.start / BAR_TICKS == part } + copies.filter { it.start / BAR_TICKS == part }
+                copies += bar.shared.mapNotNull { n ->
+                    there.firstOrNull { it.pitch == n.pitch && it.start == n.start - (b - part) * BAR_TICKS }?.copy(start = n.start, played = null)
+                }
+                break
+            }
             bar.from?.let { from ->
                 // D09: a bar that repeats one this same touch writes (bar 6 as bar 2, itself the first bar moved) is copied
                 // from it too; read from the written notes alone, it was left for a second touch.
@@ -1295,8 +1317,9 @@ object TutoChecks {
             for (n in fresh) steps[n.start / NoteClip.TICKS_PER_STEP] = acidOf(n, mine.root)
             return p.copy(acid = mine.copy(steps = steps, length = maxOf(mine.length, want.length)).sanitized())
         }
-        val clip = p.track(id!!).notes
-        return p.withTrack(p.track(id).copy(notes = clip.copy(notes = clip.notes + fresh).sanitized()))
+        val long = p.track(id!!).notes.let { if (it.ticks < ticks) it.withSteps(ticks / NoteClip.TICKS_PER_STEP) else it }
+        val inLong = long.notes.map { it.pitch to it.start }.toSet()
+        return p.withTrack(p.track(id).copy(notes = long.copy(notes = long.notes + fresh.filter { (it.pitch to it.start) !in inLong }).sanitized()))
     }
 
     /**
@@ -1341,7 +1364,16 @@ object TutoChecks {
      * null when it is written by hand; [shift]: the degrees of the key it is moved by there (a line
      * that follows the chords), 0 for the same notes.
      */
-    internal class LineBar(val notes: List<Note>, val from: Int?, val shift: Int = 0)
+    internal class LineBar(
+        val notes: List<Note>, val from: Int?, val shift: Int = 0,
+        /**
+         * Tour 9, T21: a bar written by hand ([from] null) that shares at least half its notes with an earlier bar
+         * (the techno bass's bar 4: bar 1's six F2 and two notes of its own): that bar, and [shared] the notes of this
+         * one found at the same place there. « Copier » writes [shared]; the others stay dotted, written by hand.
+         */
+        val partial: Int? = null,
+        val shared: List<Note> = emptyList(),
+    )
 
     /**
      * The bars of [notes]: each written by hand, or the copy of an earlier bar (the same notes, the
@@ -1360,7 +1392,10 @@ object TutoChecks {
                 if (shape[a].isEmpty()) continue
                 for (d in (-6..6).filter { it != 0 }) if (moved(a, d) == shape[b]) return@mapIndexed LineBar(ns, a, d)
             }
-            LineBar(ns, null)
+            // The earlier bar with the most notes of this one at the same place (the first of them on a tie).
+            val best = (0 until b).map { a -> a to ns.filter { Triple(it.pitch, it.start - b * BAR_TICKS, it.length) in shape[a] } }.maxByOrNull { it.second.size }
+            if (best != null && best.second.isNotEmpty() && best.second.size * 2 >= ns.size) LineBar(ns, null, partial = best.first, shared = best.second)
+            else LineBar(ns, null)
         }
     }
 
@@ -1375,6 +1410,12 @@ object TutoChecks {
 
     /** The first bar with a note still to write (-1: all written). */
     internal fun firstUndone(bars: List<LineBar>, have: Set<Pair<Int, Int>>): Int = bars.indexOfFirst { b -> b.notes.any { (it.pitch to it.start) !in have } }
+
+    /**
+     * A run of « Copier » that reaches [bar] writes its notes shared with an earlier bar ([LineBar.partial]) and stops
+     * there (tour 9, T21); never the 303's steps, nor a bar where the run would start (its text counts it whole).
+     */
+    internal fun copiesInto(bar: LineBar, acid: Boolean): Boolean = !acid && bar.partial != null
 
     /** The whole line [step] asks for (its track's, the Drop 2's moved bass), null for a step with none. */
     internal fun lineOf(step: TutoStep, target: TutoTarget): List<Note>? = TutoKind.of(step.check).line(step, target)
@@ -2299,8 +2340,12 @@ object TutoChecks {
         val mine = mineFor(step, p, target) ?: return null
         val bars = lineBars(lineOf(step, target) ?: return null, followKey(step, target), target.floorOf(followRole(step)))
         val first = firstUndone(bars, mine.map { it.pitch to it.start }.toSet()).takeIf { it >= 0 && bars[it].from != null } ?: return null
+        val acid = followRole(step) == TutoTarget.ACID
         var last = first
-        while (last + 1 < bars.size && (bars[last + 1].notes.isEmpty() || bars[last + 1].from != null)) last++
+        while (last + 1 < bars.size && (bars[last + 1].notes.isEmpty() || bars[last + 1].from != null || copiesInto(bars[last + 1], acid))) {
+            last++
+            if (copiesInto(bars[last], acid)) break
+        }
         return first + 1..last + 1
     }
 

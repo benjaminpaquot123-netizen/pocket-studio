@@ -1,0 +1,46 @@
+Écran 211 (588x1278)
+icône (dossier ouvert) ✓ « 我的项目 1 已保存 » @ 149,42
+bouton « 专业 » @ 326,42
+bouton ● @ 399,42
+bouton ▶ « 这个段落 » @ 471,42
+icône (trois points reliés) @ 543,42
+bouton « 132  BPM » @ 73,114
+icône « 前奏 小节 1/128 » ▾ @ 224,114
+bouton (flèches en boucle) [état « 关 »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+bouton « 查看曲线 » [coupé] @ 165,148
+bouton « 正在播放的内容 » [coupé] @ 423,148
+titre « 曲线 » [état « 已展开 »] @ 230,252
+bouton « ? » @ 149,252
+bouton ● « 录音 » @ 482,252
+texte « 让一个参数自动变化：选好它，然后画出它的曲线（用手指，或点两下画一条直线）。 » @ 294,327
+bouton + «  自动化一个参数 » @ 173,403
+bouton (vagues) «  正在播放的内容 » @ 169,484
+texte « 清空 » @ 418,574
+texte « 旋律 » @ 95,557
+icône (poubelle) @ 510,574
+texte « 滤波器 截止 » @ 97,594
+texte « 打开（明亮）或关上（发闷）声音：滤波器扫频。 » @ 402,652
+bouton (curseurs) «  显示设置 » @ 137,730
+bouton « 循环 » [coupé] @ 88,808
+bouton « 按段落 » [coupé, sélectionné] @ 199,808
+bouton « 歌曲 » [coupé] @ 311,808
+icône (liste) « 章节 » @ 459,878
+texte « 效果 第 13/16 章 · 第 2/2 步 · 专业 » @ 222,878
+icône ⌃ @ 531,878
+icône « 轮到你：在高潮上自动化“旋律”音轨的“截止”：“自动化一个参数”、“旋律”、“滤波器（扫频）”、“按段落”，然后在高潮的循环（1 小节）上画一条升到中间再降下来的曲线：滤波器每小节打开又关上。 阅读 » ⌃ @ 294,977
+icône ↶ « 撤销 » @ 72,1062
+icône ↷ « 重做 » [désactivé] @ 180,1062
+bouton ▶ « 歌曲 » @ 288,1062
+texte « 132 速度 » @ 402,1062
+icône (trois points reliés) « 分享 » @ 516,1062
+onglet (ligne brisée et points) « 结构 » @ 54,1158
+onglet (touches de piano) « 音色 » @ 174,1158
+onglet (curseurs) « 混音 » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋯ « 更多 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  记一笔 » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « 反馈模式 » @ 162,1248

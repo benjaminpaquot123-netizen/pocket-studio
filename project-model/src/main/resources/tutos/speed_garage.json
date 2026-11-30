@@ -31,7 +31,7 @@
         },
         {
           "id": "tempo",
-          "text": "À toi : règle le tempo sur 130 BPM. « Je le fais » ouvre la fiche Tempo.",
+          "text": "À toi : règle le tempo sur 130 BPM. « Y aller » ouvre la fiche Tempo.",
           "textPro": "À toi : règle le tempo sur 130 BPM, celui de 1997 (« la garage jouée à 130 devint le speed garage »).",
           "check": "tempo",
           "spot": "tempo",
@@ -40,8 +40,8 @@
         },
         {
           "id": "key",
-          "text": "À toi : mets le morceau en Sol, gamme « Mineure ». « Je le fais » ouvre la fiche Tonalité.",
-          "textPro": "À toi : règle la tonalité sur Sol mineur (i–i–VI–v : Sol m, Sol m, Mi♭, Ré m). « Je le fais » ouvre la fiche Tonalité.",
+          "text": "À toi : mets le morceau en Sol, gamme « Mineure ». « Y aller » ouvre la fiche Tonalité.",
+          "textPro": "À toi : règle la tonalité sur Sol mineur (i–i–VI–v : Sol m, Sol m, Mi♭, Ré m). « Y aller » ouvre la fiche Tonalité.",
           "check": "key",
           "spot": "tuto.key",
           "listen": "parts:bass",

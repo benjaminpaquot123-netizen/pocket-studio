@@ -2,6 +2,8 @@
 
 > **PAUSE (2026-11-28 19 h 20, Benjamin : « Mets tout en pause »)** : chantier des sons arrêté, aucune discussion ouverte, rien d'intégré. eq/son-integration (e12457be2) non fusionnée ; sauvegarde 7a46fad10 ; fils ouverts : kicks absents et parasites dans les rendus, acidcore, sons-packs-8 (brouillon), catalogue sur sons-packs-7. Ne rien relancer sans Benjamin.
 
+> **DÉBOGAGE 0.22.1 suite (2026-11-30 5 h 40)** : paquet tuto (lots T + B) fusionné dans ccr, CI 628 verte sur 3473f4663. Ensuite : robot tuto-sweep seul, puis R56 (MixerScreen.kt, AppRoot.kt). Une équipe à la fois, pas de siège IA (Benjamin teste), aucune compilation sans sa demande.
+
 > **DÉBOGAGE 0.22.1 suite (2026-11-29 10 h 20)** : paquet cd (lot c corrections du banc + lot d images lentes, CI 610 verte sur 44af5c403) fusionné dans ccr (cc34bde97). Séries tuto (eq/tuto-series-0.22.1 3252b65e) : débutant 3/3 Bravo, pro 1/3, 38 défauts. Ouverts : lot T `session_014RxrDJNNic5vVQo9SiSizq` (eq/tuto-fix-0.22.1, 15 défauts tuto) et lot B `session_014RxrDJg6p87BhALDsbWYtx` (eq/banc-tuto-0.22.1, oracle Bravo + verdicts T10/T11). Restent : T24, T26, T38 + 18 mineurs. Aucune compilation BenStudio Test sans demande de Benjamin.
 
 > **DÉBOGAGE 0.22.1 (2026-11-28 23 h 55)** : lot A (8e2d5601, CI 46179281618) et lot B + scénarios BenStudio Test (eq/debug-0.22.1-b 8fbe69a50, CI 46194783352 verte) fusionnés : Open303 par instance, ↶/↷ par paire, LUFS Drop, compteur Live, noms Live/Sons/Structure, lumières à chaque image, latence nommée ; 17 scénarios « Partie 1 : bugs corrigés » + 5 « Partie 2 : tous les niveaux ». Tout « tenté » tant que non constaté sur téléphone. Ensuite : BenStudio Test compilée en local depuis 8fbe69a50 et envoyée à Benjamin.

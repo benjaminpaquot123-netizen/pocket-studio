@@ -484,10 +484,14 @@ fun PianoRoll(
                         hints.filter { h -> clip.notes.none { n -> n.pitch == h.pitch && n.start == h.start } }, hScroll, stepWidth, barSteps,
                         bars = ((clip.steps + barSteps - 1) / barSteps).coerceAtLeast(1), trackName = trackName, copy = copyMotif,
                         vScroll = rollV, rowHeight = rowHeight, high = maxOf(HIGH, clip.notes.maxOfOrNull { it.pitch } ?: HIGH),
+                        low = minOf(LOW, clip.notes.minOfOrNull { it.pitch } ?: LOW),
                         sight = rollSight.value, chords = chordMode,
                     )
                 }
                 BarRuler(clip, hScroll, stepWidth, keysWidth, if (selection.isNotEmpty() || selectMode) targetBar else -1, barSteps) { bar ->
+                    // Tour 9, T8: while the tutorial waits for dotted notes, a bar touched does not choose its notes (the
+                    // selection's tools would push the line and the grid down under the finger).
+                    if (tutoOn && !selectMode && selection.isEmpty() && hints.any { h -> clip.notes.none { n -> n.pitch == h.pitch && n.start == h.start } }) return@BarRuler
                     // A bar touched: its notes chosen (Copier, Supprimer…), and the bar a paste goes on.
                     targetBar = bar
                     selection = NoteEdits.inBar(clip, bar, barTicks)
@@ -834,7 +838,9 @@ private fun Grid(
     val focus = com.pocketstudio.app.tuto.TutoHints.focus
     // Tour 8, T0a: the note the touch went to while the rows fold (null: no fold under way).
     var folding by remember { mutableStateOf<Note?>(null) }
-    LaunchedEffect(focus, view, steady != null, left.isEmpty()) {
+    // Tour 9, T4: the step the rows' fold was checked for (once when a step begins, as a touch on the line checks it).
+    var foldedFor by rememberSaveable { mutableStateOf<String?>(null) }
+    LaunchedEffect(focus, view, steady != null, left.isEmpty(), step, placed) {
         if (view.width <= 0 || view.height <= 0) return@LaunchedEffect
         // Tour 6 repairs: « Je le fais » asks for the note while the roll is still under the tutorial's panel (no row in
         // sight: the note went to the roll's top edge, cut, under « plus haut ↑ »): the asking waits for rows in sight.
@@ -843,31 +849,44 @@ private fun Grid(
         if (left.isEmpty() && com.pocketstudio.app.tuto.TutoHints.active) return@LaunchedEffect
         val asked = focus != com.pocketstudio.app.tuto.TutoHints.focusSeen
         com.pocketstudio.app.tuto.TutoHints.focusSeen = focus
-        if (!asked) return@LaunchedEffect
-        // Only a touch on the line goes to a hidden note: « Je le fais » and « Copier » keep the note asked for in sight.
-        val touched = focus == com.pocketstudio.app.tuto.TutoHints.focusTouched
+        // Tour 9, T4: a step begins with the dotted notes of the time in sight too far apart for the rows (techno bass,
+        // its « Fa » an octave over the « Fa# »): the rows fold once, as at a touch on the line, before any « Touche ici ».
+        val begun = step != null && placed && foldedFor != step && left.isNotEmpty()
+        if (begun) foldedFor = step
+        if (!asked && !begun) return@LaunchedEffect
+        // Tour 9, T4: every asking is the user's (a touch on the line, « Je le fais », « Copier »): each one shows every
+        // dotted note of the time it goes to, as a touch on the line does (after « Copier » the « Fa » of bar 4 stayed
+        // above the rows, « Touche ici » once more).
+        val touched = true
         // Tour 6 lot 1 (N4): within the rows really in sight (the tutorial's panel covers the roll's bottom).
         val seen = sight?.value ?: (0f..view.height.toFloat())
-        val shown = com.pocketstudio.model.tuto.TutoRollView(
+        fun shownNow() = com.pocketstudio.model.tuto.TutoRollView(
             left = hScroll.value.toFloat(), right = hScroll.value.toFloat() + view.width, top = vScroll.value + seen.start, bottom = vScroll.value + seen.endInclusive,
             stepPx = stepPx, rowPx = rowPx, high = high,
         )
         val aimed = aimedNotes(left, chordMode)
-        com.pocketstudio.model.tuto.TutoRollHint.next(aimed, shown, barSteps) ?: return@LaunchedEffect
-        // Tour 8, T0a: the dotted notes of the time in sight too far apart for the rows (house bass, its two « La »): the
-        // rows fold so that they all fit, then the notes are framed (below), instead of going from one to the other.
-        val fold = if (touched) com.pocketstudio.model.tuto.TutoRollHint.folded(left, shown, barSteps, with(density) { MIN_ROW.dp.toPx() }) else null
-        if (fold != null) {
-            folding = com.pocketstudio.model.tuto.TutoRollHint.aside(aimed, shown, barSteps)
-            // A whole number of pixels a row ([rowHeight] rounds): a little under, never over the row that fits.
-            zoomBy(1f, (fold - 0.45f) / rowPx)
-            return@LaunchedEffect
+        // Gone along the time (another bar), the rows are framed for the notes of the time reached: a second pass.
+        for (pass in 0 until 2) {
+            val shown = shownNow()
+            com.pocketstudio.model.tuto.TutoRollHint.next(aimed, shown, barSteps) ?: return@LaunchedEffect
+            // Tour 8, T0a: the dotted notes of the time in sight too far apart for the rows (house bass, its two « La »): the
+            // rows fold so that they all fit, then the notes are framed (below), instead of going from one to the other.
+            val fold = com.pocketstudio.model.tuto.TutoRollHint.folded(left, shown, barSteps, with(density) { MIN_ROW.dp.toPx() })
+            if (fold != null) {
+                folding = com.pocketstudio.model.tuto.TutoRollHint.aside(aimed, shown, barSteps)
+                // A whole number of pixels a row ([rowHeight] rounds): a little under, never over the row that fits.
+                zoomBy(1f, (fold - 0.45f) / rowPx)
+                return@LaunchedEffect
+            }
+            // The step only beginning: its fold checked, the placement of the step is kept.
+            if (!asked) return@LaunchedEffect
+            val (dx, dy) = com.pocketstudio.model.tuto.TutoRollHint.brought(aimed, shown, barSteps, touched)
+            // The note the touch brings from out of the rows is the one lit (control « tuto2 », seat a), once in sight.
+            lit = com.pocketstudio.model.tuto.TutoRollHint.lit(aimed, shown, barSteps, touched, vScroll.value.toFloat(), (vScroll.maxValue - vScroll.value).toFloat())
+            if (dx != 0f) hScroll.animateScrollTo((hScroll.value + dx).roundToInt().coerceIn(0, hScroll.maxValue))
+            if (dy != 0f) vScroll.animateScrollTo((vScroll.value + dy).roundToInt().coerceIn(0, vScroll.maxValue))
+            if (dx == 0f) break
         }
-        val (dx, dy) = com.pocketstudio.model.tuto.TutoRollHint.brought(aimed, shown, barSteps, touched)
-        // The note the touch brings from out of the rows is the one lit (control « tuto2 », seat a), once in sight.
-        lit = com.pocketstudio.model.tuto.TutoRollHint.lit(aimed, shown, barSteps, touched, vScroll.value.toFloat(), (vScroll.maxValue - vScroll.value).toFloat())
-        if (dx != 0f) hScroll.animateScrollTo((hScroll.value + dx).roundToInt().coerceIn(0, hScroll.maxValue))
-        if (dy != 0f) vScroll.animateScrollTo((vScroll.value + dy).roundToInt().coerceIn(0, vScroll.maxValue))
     }
     // Tour 8, T0a: the rows folded, every dotted note of the time in sight framed, the one gone to lit.
     LaunchedEffect(rowPx, folding) {
@@ -1121,6 +1140,13 @@ private fun Grid(
                                 return@awaitEachGesture
                             }
                             val note: Note = found
+                            // Tour 9, T8 (blocker): while the tutorial waits for dotted notes, a written note is not chosen
+                            // by a touch: the selection's tools (two rows, three on a tablet) took the one-row tool line's
+                            // place and the line, the bar numbers and the grid jumped down; the next taps missed the dotted
+                            // notes. A tap writes the dotted note in its reach (if any); a long press opens the note's menu.
+                            val tutoLeft = if (selection.isEmpty() && com.pocketstudio.app.tuto.TutoHints.active && hints.isNotEmpty())
+                                hints.filter { h -> clip.notes.none { it.pitch == h.pitch && it.start == h.start } } else emptyList()
+                            val keepStill = tutoLeft.isNotEmpty()
                             down.consume()
                             val nearEnd = down.position.x > note.end / TICK.toFloat() * stepPx - stepPx * 0.35f
                             var moved = false
@@ -1161,8 +1187,12 @@ private fun Grid(
                                 }
                                 held > 450 -> {
                                     haptics.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
-                                    select(selection + note)
+                                    if (!keepStill) select(selection + note)
                                     menu = note to down.position
+                                }
+                                keepStill -> tutoTapTarget(tickAt(down.position.x), pitchAt(down.position.y), tutoLeft)?.let { dotted ->
+                                    val chord = dottedTouch(dotted, hints, clip, chordMode)
+                                    if (chord.size > 1) actions.replaceClip(chord.fold(clip) { c, n -> c.add(n) }, null) else actions.add(dotted)
                                 }
                                 else -> select(if (note in selection) selection - note else selection + note)
                             }
@@ -1547,6 +1577,8 @@ private fun TutoNotesLeft(
     left: List<Note>, hScroll: androidx.compose.foundation.ScrollState, stepWidth: androidx.compose.ui.unit.Dp, barSteps: Int, bars: Int,
     trackName: String?, copy: (() -> Unit)?,
     vScroll: androidx.compose.foundation.ScrollState? = null, rowHeight: androidx.compose.ui.unit.Dp = 0.dp, high: Int = HIGH,
+    /** The roll's lowest row (with [high], the rows drawn). */
+    low: Int = LOW,
     /** Tour 6 lot 1: the rows in sight from the roll's top (pixels; null: all of its height). */
     sight: ClosedFloatingPointRange<Float>? = null,
     /** « Accords » on: one touch writes a dotted chord (N8: the line counts touches, not notes). */
@@ -1558,7 +1590,10 @@ private fun TutoNotesLeft(
     // Tour 6 lot 1 (T4, N4): « in sight » is drawn whole in the rows above the tutorial's panel. One rule for the bar
     // and the rows ([com.pocketstudio.model.tuto.TutoRollHint]), read where it is drawn: a scroll recomposes this line only.
     // Control « tuto2 », seat a: [also], a dotted note of the time in sight out of the rows while others are in sight.
-    val ways by remember(left, rowPx, high, vScroll, sight, stepPx, barSteps) {
+    // Tour 9, T16: read off the notes a touch aims at, as the grid does ([aimedNotes]: with « Accords » on, each dotted
+    // chord's bottom note; the upper ones above the rows said « ↑ » with every chord's bottom note in sight), in the rows drawn.
+    val aimed = remember(left, chords, low, high) { aimedNotes(left, chords).filter { it.pitch in low..high } }
+    val ways by remember(aimed, rowPx, high, vScroll, sight, stepPx, barSteps) {
         androidx.compose.runtime.derivedStateOf {
             val v = vScroll
             val rows = v != null && v.viewportSize != 0
@@ -1567,17 +1602,16 @@ private fun TutoNotesLeft(
                 top = (v?.value ?: 0) + (sight?.start ?: 0f), bottom = (v?.value ?: 0) + (sight?.endInclusive ?: (v?.viewportSize ?: 0).toFloat()),
                 stepPx = stepPx, rowPx = if (rows) rowPx else 0f, high = high,
             )
-            val way = com.pocketstudio.model.tuto.TutoRollHint.way(left, shown, barSteps)
-            val also = com.pocketstudio.model.tuto.TutoRollHint.also(left, shown, barSteps)
-            // Tour 8 T0a/T0b (seat b, ja: « あと 8 個 » over 7 in sight, the 8th below the rows): the dotted notes in
-            // sight while some are, the arrow of [also] saying one more is elsewhere; all of them when none is in sight.
-            val count = com.pocketstudio.model.tuto.TutoRollHint.counted(left, shown, barSteps)
-            Triple(way, also, count)
+            val way = com.pocketstudio.model.tuto.TutoRollHint.way(aimed, shown, barSteps)
+            val also = com.pocketstudio.model.tuto.TutoRollHint.also(aimed, shown, barSteps)
+            way to also
         }
     }
     val way = ways.first
     val also = ways.second
-    val count = if (left.isEmpty()) 0 else ways.third
+    // Tour 9 T5: every dotted note left, wherever the roll is (it said « Encore 9 » then « Encore 2 » as the roll was
+    // scrolled, nothing written); the arrows of [way] and [also] still say where the ones out of sight are.
+    val count = left.size
     // The bar at the middle of the screen (the one the eye is on); Tour 6 lot 1 (N5): the bar of the next dotted note when it
     // is in sight (« Je le fais » put the last note of bar 2 near the left edge, the line said « mesure 3/8 »).
     val bar by remember(stepPx, barSteps, bars, left) {
@@ -1597,8 +1631,9 @@ private fun TutoNotesLeft(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         // Tour 9 (D06): at a large font « Touche ici » beside the line cut it to « ↑ Encor… », the count unread. There it
-        // goes up beside the bar, and the count gets the whole width.
-        val stacked = LocalDensity.current.fontScale > 1.3f
+        // goes up beside the bar, and the count gets the whole width. Tour 9 T2: from 130 % on (it was « > 1.3 », and 130 %
+        // went « Encore 4 notes en p… »), and the count takes a second line when the width is not enough.
+        val stacked = LocalDensity.current.fontScale >= 1.3f
         val go = copy == null && (way != null || also != null) && left.isNotEmpty()
         // Control seat Da-5 (tour 6): the line pointed away and the seat swiped ten times, never knowing a touch on the line
         // brings the note into view: said on the line while it points away.
@@ -1621,7 +1656,7 @@ private fun TutoNotesLeft(
                 else if (chords) com.pocketstudio.app.tuto.tutoChordsLeft(left.map { it.start }.distinct().size, way, also)
                 else com.pocketstudio.app.tuto.tutoNotesLeft(count, way, also),
                 style = MaterialTheme.typography.labelLarge,
-                color = if (left.isEmpty() || copy != null) Neon.Acid else Neon.Amber, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                color = if (left.isEmpty() || copy != null) Neon.Acid else Neon.Amber, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                 modifier = Modifier.testTag("tuto_notes_left_text"),
             )
         }

@@ -97,6 +97,24 @@ import com.pocketstudio.ui.pillColors
 // --- Sons: every track as a chip above its editor ---------------------------------------------------
 
 /**
+ * Tour 9, T17: a tutorial runs whose course has no 303 step (techno, house...): its « Acid 303 » chip
+ * would lead out of the course to a screen no step talks about. Read only while a tutorial runs (the
+ * project's tutorial progress, already loaded by the tutorial itself), so SonsHeader shown alone needs no ViewModel.
+ */
+@Composable
+private fun tutoWithoutAcid(): Boolean {
+    if (!com.pocketstudio.app.tuto.TutoHints.active) return false
+    val vm = androidx.lifecycle.viewmodel.compose.viewModel<com.pocketstudio.app.rhythm.RhythmViewModel>()
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val step = com.pocketstudio.app.tuto.TutoHints.step
+    return androidx.compose.runtime.remember(vm.projectId, step) {
+        val style = com.pocketstudio.app.tuto.PrefsTutoStore(context).load(vm.projectId)?.style
+        val course = style?.let { com.pocketstudio.model.tuto.TutoCourse.of(it) }
+        course != null && course.chapters.none { ch -> ch.steps.any { "acid" in it.check } }
+    }
+}
+
+/**
  * The Sons space's chips, above every editor: « Batterie », « Acid 303 », each instrument
  * track (its menu, « Changer le son », « + Piste ») and « Voix et audio ». A touch opens that
  * track's editor; the chip of the editor shown is lit. [simple]: the Mode simple's Clavier, the
@@ -113,6 +131,7 @@ internal fun SonsHeader(
     voiceShown: Boolean = tab == AppTab.Audio && !remixShown,
 ) {
     val lying = androidx.compose.ui.platform.LocalConfiguration.current.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
+    val acidChip = !tutoWithoutAcid()
     Box(Modifier.fillMaxWidth().background(lerp(Neon.Background, Color.Black, 0.06f)).padding(horizontal = 8.dp, vertical = if (lying) 2.dp else 4.dp)) {
         TrackBar(
             tracks,
@@ -120,10 +139,10 @@ internal fun SonsHeader(
             leading = {
                 if (simple) {
                     // Benjamin (2026-10-29): the 303 found at once in the Mode simple too, yellow, first.
-                    com.pocketstudio.app.acid.AcidChip(tab == AppTab.Acide, onClick = { go(AppTab.Acide) })
+                    if (acidChip) com.pocketstudio.app.acid.AcidChip(tab == AppTab.Acide, onClick = { go(AppTab.Acide) })
                 } else {
                     EditorChip(tr("Batterie"), tr("16 pads"), com.pocketstudio.app.live.DRUMS_COLOR, tab == AppTab.Rythme, "sons_Rythme") { go(AppTab.Rythme) }
-                    com.pocketstudio.app.acid.AcidChip(tab == AppTab.Acide, onClick = { go(AppTab.Acide) })
+                    if (acidChip) com.pocketstudio.app.acid.AcidChip(tab == AppTab.Acide, onClick = { go(AppTab.Acide) })
                     // The voice next to them: always in sight, whatever the number of tracks after.
                     EditorChip(
                         tr("Voix"),

@@ -6,7 +6,7 @@
   "Fait": "已完成",
   "Pourquoi ?": "为什么？",
   "Écouter l'exemple": "听示例",
-  "Je le fais": "我来做",
+  "Y aller": "我来做",
   "J'ai compris": "明白了",
   "Montre-moi": "示范给我看",
   "Énergie": "能量",
@@ -163,5 +163,9 @@
   "303 : une petite machine à basse, son son qui couine et grogne fait l'acid.": "303：一台小小的贝斯机，它吱吱叫、低吼的声音就是酸性音色。",
   "Accent : une note jouée plus fort que les autres.": "重音：比其他音弹得更响的音。",
   "Slide : la note glisse jusqu'à la suivante au lieu de sauter.": "滑音（Slide）：音不跳过去，而是滑到下一个音。",
-  "Glide : le son glisse doucement d'une note à l'autre.": "滑音（Glide）：声音从一个音平滑地滑到另一个音。"
+  "Glide : le son glisse doucement d'une note à l'autre.": "滑音（Glide）：声音从一个音平滑地滑到另一个音。",
+  "Kit : tous les sons de batterie sur tes pads (kick, caisse claire, charley…).": "鼓组：你打击垫上的所有鼓声（底鼓、军鼓、踩镲……）。",
+  "Vélocité : la force d'une note, du plus doux au plus fort.": "力度：一个音的轻重，从最轻到最重。",
+  "LUFS : la mesure du volume qu'on entend ; plus le chiffre est près de 0, plus c'est fort.": "LUFS：听起来有多响的度量；数字越接近 0，越响。",
+  "Streaming : la musique écoutée en ligne (Spotify, Deezer, YouTube…), qui baisse le son des morceaux trop forts.": "流媒体：在线听的音乐（Spotify、Deezer、YouTube……），太响的歌会被调小音量。"
 }

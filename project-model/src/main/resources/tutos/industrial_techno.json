@@ -26,8 +26,8 @@
         },
         {
           "id": "tempo",
-          "text": "À toi : règle le tempo (la vitesse du morceau) sur 136 BPM, 136 battements par minute. « Je le fais » ouvre la fiche Tempo.",
-          "textPro": "À toi : règle le tempo sur 136 BPM. « Je le fais » ouvre la fiche Tempo.",
+          "text": "À toi : règle le tempo (la vitesse du morceau) sur 136 BPM, 136 battements par minute. « Y aller » ouvre la fiche Tempo.",
+          "textPro": "À toi : règle le tempo sur 136 BPM. « Y aller » ouvre la fiche Tempo.",
           "check": "tempo",
           "spot": "tempo",
           "listen": "drums:kick",
@@ -35,8 +35,8 @@
         },
         {
           "id": "key",
-          "text": "À toi : choisis la couleur du morceau, la plus noire : Sol phrygien. « Je le fais » ouvre la fiche Tonalité, les bons boutons y sont entourés.",
-          "textPro": "À toi : règle la tonalité sur Sol phrygien : presque pas de notes, un bourdon sur Sol et la seconde mineure La♭ comme seule couleur. Kick et rumble sont accordés sur Sol. « Je le fais » ouvre la fiche Tonalité.",
+          "text": "À toi : choisis la couleur du morceau, la plus noire : Sol phrygien. « Y aller » ouvre la fiche Tonalité, les bons boutons y sont entourés.",
+          "textPro": "À toi : règle la tonalité sur Sol phrygien : presque pas de notes, un bourdon sur Sol et la seconde mineure La♭ comme seule couleur. Kick et rumble sont accordés sur Sol. « Y aller » ouvre la fiche Tonalité.",
           "why": "Phrygien : une gamme sombre. Ici, les notes comptent peu : la gamme sert surtout à accorder le grave.",
           "check": "key",
           "spot": "tuto.key",
@@ -67,7 +67,7 @@
         {
           "id": "kick_do",
           "text": "À toi : sur le pad « Kick », touche les cases en pointillé : une par temps, et deux coups doux avant les temps 2 et 4.",
-          "textPro": "À toi : le kick sur chaque temps, avec ses deux kicks fantômes (en « Doux ») avant 2 et 4.",
+          "textPro": "À toi : un kick par temps, plus deux kicks fantômes avant 2 et 4 (appui long, « Doux »).",
           "why": "Les kicks fantômes donnent le balancement d'une machine qui tourne mal.",
           "check": "lane:kick",
           "spot": "rhythm.pattern",

@@ -6,7 +6,7 @@
   "Fait": "تم",
   "Pourquoi ?": "لماذا؟",
   "Écouter l'exemple": "استمع إلى المثال",
-  "Je le fais": "سأفعلها",
+  "Y aller": "سأفعلها",
   "J'ai compris": "فهمت",
   "Montre-moi": "أرني",
   "Énergie": "الطاقة",
@@ -163,5 +163,9 @@
   "303 : une petite machine à basse, son son qui couine et grogne fait l'acid.": "303: آلة باص صغيرة، صوتها الذي يصرّ ويهدر هو صوت الأسيد.",
   "Accent : une note jouée plus fort que les autres.": "أكسنت: نوتة تُعزف أقوى من غيرها.",
   "Slide : la note glisse jusqu'à la suivante au lieu de sauter.": "سلايد: تنزلق النوتة إلى التالية بدل أن تقفز.",
-  "Glide : le son glisse doucement d'une note à l'autre.": "غلايد: ينزلق الصوت بهدوء من نوتة إلى أخرى."
+  "Glide : le son glisse doucement d'une note à l'autre.": "غلايد: ينزلق الصوت بهدوء من نوتة إلى أخرى.",
+  "Kit : tous les sons de batterie sur tes pads (kick, caisse claire, charley…).": "الطقم: كل أصوات الطبول على لوحاتك (الكيك، السنير، الهاي هات…).",
+  "Vélocité : la force d'une note, du plus doux au plus fort.": "قوة العزف: شدة النغمة، من الأهدأ إلى الأقوى.",
+  "LUFS : la mesure du volume qu'on entend ; plus le chiffre est près de 0, plus c'est fort.": "LUFS: مقياس علوّ الصوت كما نسمعه؛ كلما اقترب الرقم من 0 كان أعلى.",
+  "Streaming : la musique écoutée en ligne (Spotify, Deezer, YouTube…), qui baisse le son des morceaux trop forts.": "البث: الموسيقى المسموعة عبر الإنترنت (Spotify وDeezer وYouTube…)، وهو يخفض صوت الأغاني المرتفعة جدًا."
 }

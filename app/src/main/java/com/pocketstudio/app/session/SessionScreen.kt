@@ -407,25 +407,12 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
                 Text(tr("Versions du morceau (%d)", ui.versions))
             }
         }
-        // Where the song is (time, bar, a line over the parts), right above them.
-        val totalBars = ui.song.sumOf { ui.barsOf(it) }
-        if (totalBars > 0) SongClock(ui, totalBars)
-        // Phase 37: the song's chords, every part, a touch from changing them all.
-        if (ui.song.isNotEmpty() && ui.chords.isNotEmpty()) SongChordsStrip(ui.chords, actions.openChords)
         // Tour 8, R (seat 3a #23): the part just added is brought into view whole too (on a small screen, the buttons
         // below brought into view pushed it above the top edge).
         val lastRow = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
         ui.song.forEachIndexed { i, part ->
             PartRow(i, part, ui, actions, insertAfter = { inserting = it },
                 modifier = if (i == ui.song.lastIndex) Modifier.bringIntoViewRequester(lastRow) else Modifier)
-        }
-        // Tour 8, T0c (seat 3a #14): why − / + can be greyed (a fixed length, or one repeat left), right under them;
-        // above the parts it pushed the first one off a phone's screen (SpacesTest).
-        if (ui.song.isNotEmpty()) {
-            Text(
-                tr("− / + : répétitions. Gris : durée fixée (conseillée ou Live) ou 1 seule fois."),
-                style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.testTag("song_repeats_help"),
-            )
         }
         // Testers (lot « tuto 3 »): each part added pushes these buttons down (a row more above, the chords' strip).
         // Tour 9, D08 (~19 seats): bringing them back into view after a frame made the list jump. Now the screen scrolls
@@ -438,13 +425,18 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
         var anchor by remember { mutableStateOf<Pair<Float, Int>?>(null) }
         var addRowY by remember { mutableStateOf(0f) }
         var added by remember { mutableStateOf(false) }
-        fun touched() { added = true; anchor = addRowY to (ui.song.size + 1) }
+        // Tour 9, T3 (ch11, a short view over the tuto's panel): set when the add's own scroll kept the buttons in place
+        // (the screen took all of it); the buttons' bring-into-view below then moved them again, away from the finger.
+        var compensated by remember { mutableStateOf(false) }
+        fun touched() { added = true; compensated = false; anchor = addRowY to (ui.song.size + 1) }
         LaunchedEffect(ui.song.size) {
             if (added) {
                 added = false
                 androidx.compose.runtime.withFrameNanos { }
                 anchor = null
-                runCatching { addRow.bringIntoView() }
+                // The buttons kept their place: bringing them into view again moved them off the finger (T3).
+                if (!compensated) runCatching { addRow.bringIntoView() }
+                compensated = false
                 // A no-op when both fit; otherwise the new part wins, the buttons start right under it.
                 runCatching { lastRow.bringIntoView() }
             }
@@ -461,16 +453,34 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
                         anchor = null
                         // Content up by what it moved down: a drag of the same length upwards, given to the screen's scroll.
                         val push = androidx.compose.ui.geometry.Offset(0f, wait.first - y)
-                        scroller.dispatchPostScroll(androidx.compose.ui.geometry.Offset.Zero, push, androidx.compose.ui.input.nestedscroll.NestedScrollSource.UserInput)
+                        val took = scroller.dispatchPostScroll(androidx.compose.ui.geometry.Offset.Zero, push, androidx.compose.ui.input.nestedscroll.NestedScrollSource.UserInput)
+                        compensated = kotlin.math.abs(took.y - push.y) < 1f
                     } else addRowY = y
                 }
-                .spot("song_add").testTag("song_add"),
+                .spot("song_add", roomAbove = 72.dp).testTag("song_add"),
         ) {
             ui.scenes.forEachIndexed { i, s ->
                 if (s != null) AddPartButton(i, ui, enabled = ui.song.size < SongPart.MAX_PARTS, add = { touched(); actions.addPart(i) }, rename = rename, whatPlays = { actions.whatPlays(i) })
             }
             NewPartButtons(ui, enabled = ui.song.size < SongPart.MAX_PARTS) { copy -> touched(); actions.newPart(copy, null) }
         }
+        // Tour 9, series 4, T3 (seat f, ch12, phone360 over the tuto's panel): what the first add made appear between
+        // the parts and the buttons (the clock, the chords' strip, the repeats' help) pushed them by a third of the view,
+        // and the new part could not show above buttons kept under the finger. They now sit under the buttons: an add
+        // only puts its row above them.
+        // Tour 8, T0c (seat 3a #14): why − / + can be greyed (a fixed length, or one repeat left), near them;
+        // above the parts it pushed the first one off a phone's screen (SpacesTest).
+        if (ui.song.isNotEmpty()) {
+            Text(
+                tr("− / + : répétitions. Gris : durée fixée (conseillée ou Live) ou 1 seule fois."),
+                style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.testTag("song_repeats_help"),
+            )
+        }
+        // Where the song is (time, bar, a line over the parts).
+        val totalBars = ui.song.sumOf { ui.barsOf(it) }
+        if (totalBars > 0) SongClock(ui, totalBars)
+        // Phase 37: the song's chords, every part, a touch from changing them all.
+        if (ui.song.isNotEmpty() && ui.chords.isNotEmpty()) SongChordsStrip(ui.chords, actions.openChords)
         // ▶ in the top bar plays the song (a part touched above plays from it): no second button here.
         // Everything acting on the sound (effects, sends, curves), each with a way to where it is set.
         val playingScene = ui.song.getOrNull(ui.shownSongIndex)?.scene

@@ -34,6 +34,11 @@ class Tour7TutoGapWordsMatchCrossesTest {
                     met++
                     if (crossed.isEmpty()) faults += "$style $level: nothing crossed out"
                     val said = pads.filterKeys { it in words }.values
+                    // Tour 9, T23: with no target the crosses go where the user's part has hits, which no fixed words can say.
+                    if (s.target.isBlank()) {
+                        if (said.isNotEmpty()) faults += "$style $level: no target, yet the words name $said: $words"
+                        Regex("les (\\d+) (coups|croix)").find(words)?.let { faults += "$style $level: no target, yet the words say « ${it.value} »: $words" }
+                    }
                     if (said.isNotEmpty()) {
                         named++
                         val lanes = said.flatMap { TutoChecks.lanesOf(it, target) }.toSet()
@@ -49,6 +54,6 @@ class Tour7TutoGapWordsMatchCrossesTest {
             }
         }
         assertTrue("${faults.size} faults over $met silence steps ($named naming a pad):\n" + faults.joinToString("\n"), faults.isEmpty())
-        assertTrue("only $met silence steps, $named naming a pad: the test checks too little", met >= 50 && named >= 6)
+        assertTrue("only $met silence steps, $named naming a pad: the test checks too little", met >= 50 && named >= 4)
     }
 }

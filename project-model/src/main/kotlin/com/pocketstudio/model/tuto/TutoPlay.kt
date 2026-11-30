@@ -121,6 +121,15 @@ object TutoPlay {
     }
 
     /**
+     * Whether [step], ticked and still shown, is to do again on [p]: [undone], or a gesture whose work was taken back
+     * (tour 9, series 4, sweep « deja-fait-faux », 381 simple, 336 pro: Annuler took back the notes, the panel said
+     * « rien à toucher » while the step was no longer done). Only for the step shown: a step reached again later keeps
+     * its tick ([undone]), what the steps after it changed is not undoing it.
+     */
+    fun takenBack(step: TutoStep, p: Project, target: TutoTarget): Boolean =
+        undone(step, p, target) || !step.check.startsWith("changed:") && asksAGesture(step) && !done(step, p, target, null)
+
+    /**
      * Whether the words of [step] ask for a gesture in the project beyond its main button: not a part to make
      * (« Créer la partie »), a part to name, the Sub to copy, the lengths to give, which their button does whole.
      */

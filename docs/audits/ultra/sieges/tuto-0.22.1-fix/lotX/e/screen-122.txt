@@ -1,0 +1,41 @@
+Écran 122 (616x1371)
+— au-dessus : dialogue —
+image (rond coché) @ 166,54
+texte « Bravo, ce l'hai fatta! » @ 328,53
+— dessous —
+texte « Effetti · Basso » @ 179,62
+texte « Effetti presenti: 1 su 8 » @ 199,133
+bouton « 1. Pompa » @ 164,201
+icône ⏻ @ 313,201
+icône ⌃ [désactivé] @ 385,201
+icône ⌄ [désactivé] @ 457,201
+icône ✕ @ 529,201
+bouton + «   Aggiungi un effetto » @ 308,284
+texte « Atmosfere già pronte » @ 195,369
+bouton « ? » @ 362,369
+bouton « Per: Basso » [sélectionné] @ 148,440
+bouton ★ « Preferiti » @ 345,440
+bouton « Ambiente » [coupé] @ 505,440
+bouton « Acid » @ 175,524
+bouton « Techno » @ 314,524
+bouton « DnB » @ 450,524
+bouton « Dubstep » [coupé] @ 538,524
+texte « Stile: » @ 81,524
+bouton « Basso grasso » @ 166,608
+bouton « Growl » @ 355,608
+bouton « Wob dubstep » @ 166,680
+bouton « Reese DnB » @ 388,680
+bouton « Pompa EDM » @ 158,752
+bouton « Pompa » [sélectionné] @ 345,752
+bouton « Croccante » @ 146,824
+bouton « Distorsione » @ 353,824
+bouton « Nessun effetto » @ 177,896
+texte « Il suono si abbassa a ogni cassa e poi risale: l'effetto “house” che respira. » @ 272,998
+icône ☆ @ 529,998
+texte « Tieni il dito su un'atmosfera per ascoltarla; lascia e il suono torna. » @ 308,1100
+bouton « ? » @ 267,1170
+texte « Pad XY, su-giù: » @ 143,1171
+bouton « Spazio » [coupé, sélectionné] @ 122,1222
+bouton « Sporco » [coupé] @ 275,1222
+bouton « Movimento » [coupé] @ 458,1222
+texte « Chiudi » @ 503,1299

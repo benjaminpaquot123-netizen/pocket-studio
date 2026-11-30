@@ -1,0 +1,59 @@
+Écran 170 (900x1509)
+icône (dossier ouvert) ✓ « مشروعي 1 » @ 597,42
+bouton « بسيط » @ 264,42
+bouton ● @ 189,42
+bouton ▶ « هذا الجزء » @ 117,42
+icône ⋮ @ 45,42
+icône « مقدمة المازورة 1/128 » ▾ @ 662,126
+bouton « 132  السرعة » @ 825,126
+bouton « ? » @ 45,126
+texte « المكس » @ 842,216
+bouton « ? » @ 680,216
+bouton « ▶ تكرار الجزء » @ 557,216
+bouton « ? » @ 457,216
+bouton « ↺ إعادة الكل » @ 349,216
+texte «  · مشروعي 1 » @ 752,216
+texte « دورك: ارفع ما يجب أن يُسمع، واخفض ما يزعج. المس ▶ لتسمع مسارًا وحده. » @ 447,294
+bouton « الطبول ▸ » [état « مغلق »] @ 825,375
+curseur [état « عادي », à 80 %, poignée @ 816,469] @ 816,552
+texte « عادي » @ 816,714
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 844,782
+bouton ▶ @ 790,768
+texte « باص » @ 684,375
+curseur [état « عادي », à 80 %, poignée @ 684,469] @ 684,552
+texte « عادي » @ 684,714
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 709,782
+bouton ▶ @ 658,768
+texte « الكوردات » @ 561,375
+curseur [état « عادي », à 80 %, poignée @ 561,469] @ 561,552
+texte « عادي » @ 561,714
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 586,782
+bouton ▶ @ 535,768
+texte « اللحن » @ 438,375
+curseur [état « عادي », à 80 %, poignée @ 438,469] @ 438,552
+texte « عادي » @ 438,714
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 463,782
+bouton ▶ @ 412,768
+texte « المخرج » @ 303,375
+curseur [état « ⁦−6⁩ », à 60 %, poignée @ 303,524] @ 303,552
+texte « اضغط ▶ » @ 303,729
+texte « ⚠️ «حافة الطبل» يغطي الباقي. » @ 746,884
+bouton « اخفضه قليلًا » @ 796,947
+texte « المزج: المستويات الفصل 14/15 · الخطوة 1/1 · سهل » @ 522,1100
+icône (liste) « الفصول » @ 129,1100
+icône ⌃ @ 57,1100
+icône « دورك: في تبويب «المكس»، اخفض قليلًا فيدرَي مسارَي «الكوردات» و«اللحن». اقرأ » ⌃ @ 450,1202
+icône ↶ « تراجع » @ 776,1291
+image ↷ @ 616,1277
+bouton ▶ « الأغنية » @ 456,1291
+texte « 132 السرعة » @ 290,1291
+icône ⋮ « المزيد » @ 124,1291
+onglet (lignes et note) « أغنيتي » @ 814,1389
+onglet (quatre carrés) « الإيقاع » @ 631,1389
+onglet (touches de piano) « لوحة المفاتيح » @ 449,1389
+onglet (curseurs) « المكس » [sélectionné] @ 267,1389
+onglet (trois points reliés) « مشاركة » @ 85,1389
+texte « ●  REC » @ 228,1479
+texte « ✎  دوّن » @ 132,1479
+texte « ⋯ » @ 48,1479
+texte « وضع الملاحظات » @ 582,1479

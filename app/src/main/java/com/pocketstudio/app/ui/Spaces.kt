@@ -268,9 +268,8 @@ private fun CompactRailItem(e: NavEntry, height: androidx.compose.ui.unit.Dp, pl
 }
 
 /**
- * The chosen space's light (lot « design pro »): a short accent bar on the bar's edge (the top of
- * the bottom bar, the inner side of the rail) over the chosen entry, with a soft cone of its light
- * under it, sliding to the next one in 220 ms (in place at once with the phone's animations off).
+ * The chosen space's light (lot « design pro »): a short accent bar on the rail's inner side by the
+ * chosen entry (none on the bottom bar's top edge, tour 9 T33), with a soft cone of its light under it, sliding to the next one in 220 ms (in place at once with the phone's animations off).
  * The entries' places are noted when laid out and the slide is read when drawn: it redraws the
  * bar alone, composes nothing and allocates nothing a frame.
  */
@@ -341,7 +340,8 @@ private fun rememberTabLight(entries: List<NavEntry>, vertical: Boolean): TabLig
                         translate(mid, 0f)
                         scale(1f, coneDeep / (coneWide / 2f), Offset.Zero)
                     }) { drawCircle(cone, coneWide / 2f, Offset.Zero, alpha = on) } }
-                    drawRoundRect(accent, Offset(mid - barLong / 2f, 0f), Size(barLong, barThick), CornerRadius(barThick / 2f), alpha = on)
+                    // Tour 9 T33: no accent bar on the bottom bar's top edge: it read as a line under « Plus », the strip
+                    // just above; the chosen entry has its pill, and the soft light under the edge stays.
                 }
             }
         }

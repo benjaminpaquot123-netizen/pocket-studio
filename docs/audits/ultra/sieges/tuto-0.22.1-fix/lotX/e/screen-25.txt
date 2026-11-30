@@ -1,0 +1,57 @@
+Écran 25 (616x1371)
+icône (dossier ouvert) ✓ « Il mio progetto 1 » @ 112,42
+bouton « Pro » @ 254,42
+bouton « A » ▾ @ 332,42
+bouton ● @ 408,42
+bouton ▶ « questa parte » @ 489,42
+icône (trois points reliés) @ 571,42
+bouton « 122  BPM » @ 83,123
+bouton « ? » @ 571,123
+onglet « Batteria 16 pad » [sélectionné] @ 93,204
+onglet « Voce Microfono » @ 275,204
+onglet « Remix Separa » @ 446,204
+bouton «  Traccia » + [coupé] @ 560,205
+image → @ 605,205
+texte « Parte: A » @ 74,273
+texte « Kick » @ 88,326
+bouton « 1 » [état « colpo, forza 100 % »] @ 73,414
+bouton [état « vuoto »] @ 141,414
+bouton [état « vuoto »] @ 208,413
+bouton [état « vuoto »] @ 275,413
+bouton « 2 » [état « colpo, forza 100 % »] @ 342,413
+bouton [état « vuoto »] @ 409,413
+bouton [état « vuoto »] @ 476,413
+bouton [état « vuoto »] @ 543,413
+bouton « 3 » [état « colpo, forza 100 % »] @ 73,498
+bouton [état « vuoto »] @ 141,498
+bouton [état « vuoto »] @ 208,497
+bouton [état « vuoto »] @ 275,497
+bouton « 4 » [état « colpo, forza 100 % »] @ 342,497
+bouton [état « vuoto »] @ 409,497
+bouton [état « vuoto »] @ 476,497
+bouton [état « vuoto »] @ 543,497
+texte « La cassa: il tamburo grande Capitolo 2/17 · Passo 2/2 · Pro » @ 220,609
+icône (liste) « Capitoli » @ 471,610
+icône ⌄ @ 559,610
+texte « Tocca a te: metti 4 colpi per battuta su 2 battute, più il colpo piano dello step 15 della battuta 2: il “jack” di Chicago. » [coupé] @ 308,698
+texte « ▸ Perché? » @ 308,750
+icône « Continua a leggere » ⌄ @ 308,804
+bouton ⊕ «   Passa a 2 battute » @ 308,876
+bouton ▶ «  Ascolta l'esempio » @ 161,974
+bouton (œil) «  Mostrami » @ 454,974
+icône ← «  Indietro » @ 109,1069
+icône « Avanti  » → @ 516,1069
+icône ↶ « Annulla » @ 69,1154
+icône ↷ « Ripristina » [désactivé] @ 184,1154
+bouton ▶ « il brano » @ 302,1154
+texte « 122 Tempo » @ 415,1154
+icône (trois points reliés) « Condividi » @ 536,1154
+onglet (ligne brisée et points) « Struttura » @ 56,1251
+onglet (touches de piano) « Suoni » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Altro » @ 559,1251
+texte « ●  REC » @ 380,1341
+texte « ✎  Annota » @ 480,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 172,1341

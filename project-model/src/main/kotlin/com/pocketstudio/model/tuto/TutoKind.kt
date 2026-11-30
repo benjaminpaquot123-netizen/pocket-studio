@@ -40,6 +40,7 @@ import com.pocketstudio.model.tuto.TutoChecks.copyNeed
 import com.pocketstudio.model.tuto.TutoChecks.ensureTrack
 import com.pocketstudio.model.tuto.TutoChecks.insertsLeft
 import com.pocketstudio.model.tuto.TutoChecks.notesMatch
+import com.pocketstudio.model.tuto.TutoChecks.notesExact
 import com.pocketstudio.model.tuto.TutoChecks.notesOf
 import com.pocketstudio.model.tuto.TutoChecks.onRoot
 import com.pocketstudio.model.tuto.TutoChecks.partTrack
@@ -460,7 +461,14 @@ internal class Notes(val role: String) : TutoKind {
         ensureTrack(p, role, target)?.let { (q, id) -> (if (trackFor(p, role) == null) insertsLeft(q, id, role, target, level) else q) to id }
 
     override fun done(step: TutoStep, p: Project, target: TutoTarget, armed: Any?) = target.roleNotes(role)?.let { wanted ->
-        trackFor(p, role)?.let { id -> notesMatch(notesOf(p, id), own(step, wanted.notes)) }
+        trackFor(p, role)?.let { id ->
+            val until = if (step.length <= 0) null else step.length * NoteClip.TICKS_PER_STEP
+            // Judged part by part (review of 0.22.1): laid together, the Drop 2's moved bass or the user's notes
+            // in another part counted as wrong notes, and the step written right could never be done again.
+            p.allScenes.indices.map { sceneNotes(p, it, id) }.filter { it.isNotEmpty() }
+                .ifEmpty { listOf(p.track(id).notes.notes) }
+                .any { notesExact(it, own(step, wanted.notes), wanted.notes, until) }
+        }
     } ?: false
 
     override fun shown(step: TutoStep, p: Project, target: TutoTarget, level: TutoLevel?): Project? {
@@ -553,6 +561,14 @@ internal class Curve(val shape: String) : TutoKind {
     override fun shown(step: TutoStep, p: Project, target: TutoTarget, level: TutoLevel?) = curve(p, step, target)
     override fun workPart(step: TutoStep, p: Project) = partsOf(step).first()
     override fun cited(step: TutoStep) = partsOf(step)
+
+    /** N1 (tour 9, series 3): the loop curve is written on the step's part's own loop, so the show ends on that part, where it is drawn. */
+    override fun frames(step: TutoStep, p: Project, target: TutoTarget, level: TutoLevel?, end: Project): TutoFrames? {
+        if (shape != TutoChecks.LOOP_SHAPE) return TutoKind.NO_FRAMES
+        val part = namedScene(end, partsOf(step).first())
+        if (part < 0 || part == end.scene) return TutoKind.NO_FRAMES
+        return TutoFrames(listOf(end.switchScene(part)), listOf(null), whole = true)
+    }
 }
 
 /** "master": an effect on, on the master. */
@@ -790,7 +806,9 @@ internal object Crash : TutoKind {
             q?.let { inScene(it, part) { r -> r.copy(drums = r.drums.copy(lanes = r.drums.lanes.mapIndexed { i, l -> if (i == CRASH_LANE) l.copy(hits = l.hits + (0 to Hit(1f))) else l })) } ?: it }
         }?.takeIf { it != p }
     }
-    override fun workPart(step: TutoStep, p: Project) = partsOf(step).firstOrNull { sceneLabelled(p, it) >= 0 } ?: partsOf(step).first()
+    // U24 (tour 9): the first part still without its cymbal, so the button moves on to the Drop 2 once the Drop has it.
+    override fun workPart(step: TutoStep, p: Project) = partsOf(step).filter { sceneLabelled(p, it) >= 0 }
+        .let { there -> there.firstOrNull { !crashed(p, it) } ?: there.firstOrNull() } ?: partsOf(step).first()
     override fun cited(step: TutoStep) = partsOf(step)
     override val defaultParts get() = DROPS
 }

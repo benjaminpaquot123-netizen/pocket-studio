@@ -6,7 +6,7 @@
   "Fait": "Klaar",
   "Pourquoi ?": "Waarom?",
   "Écouter l'exemple": "Luister naar het voorbeeld",
-  "Je le fais": "Ik doe het",
+  "Y aller": "Ik doe het",
   "J'ai compris": "Begrepen",
   "Montre-moi": "Laat zien",
   "Énergie": "Energie",
@@ -163,5 +163,9 @@
   "303 : une petite machine à basse, son son qui couine et grogne fait l'acid.": "303: een kleine basmachine; zijn piepende, grommende klank is acid.",
   "Accent : une note jouée plus fort que les autres.": "Accent: een noot die harder klinkt dan de andere.",
   "Slide : la note glisse jusqu'à la suivante au lieu de sauter.": "Slide: de noot glijdt naar de volgende in plaats van te springen.",
-  "Glide : le son glisse doucement d'une note à l'autre.": "Glide: de klank glijdt zacht van de ene noot naar de andere."
+  "Glide : le son glisse doucement d'une note à l'autre.": "Glide: de klank glijdt zacht van de ene noot naar de andere.",
+  "Kit : tous les sons de batterie sur tes pads (kick, caisse claire, charley…).": "Kit: alle drumgeluiden op je pads (kick, snare, hi-hat…).",
+  "Vélocité : la force d'une note, du plus doux au plus fort.": "Velocity: hoe hard een noot klinkt, van zacht tot hard.",
+  "LUFS : la mesure du volume qu'on entend ; plus le chiffre est près de 0, plus c'est fort.": "LUFS: de maat voor hoe luid een nummer klinkt; hoe dichter bij 0, hoe luider.",
+  "Streaming : la musique écoutée en ligne (Spotify, Deezer, YouTube…), qui baisse le son des morceaux trop forts.": "Streaming: muziek die je online luistert (Spotify, Deezer, YouTube…), die te luide nummers zachter zet."
 }

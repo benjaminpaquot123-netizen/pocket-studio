@@ -1,0 +1,43 @@
+Écran 126 (616x1371)
+icône (dossier ouvert) ✓ « Il mio progetto 1 » @ 112,42
+bouton « Pro » @ 254,42
+bouton « A » ▾ @ 332,42
+bouton ● @ 408,42
+bouton ▶ « questa parte » @ 489,42
+icône (trois points reliés) @ 571,42
+bouton « 122  BPM » @ 83,123
+bouton « ? » @ 571,123
+onglet « Voce Microfono » [coupé] @ 82,204
+onglet « Remix Separa » @ 224,204
+bouton « Basso rotondo » @ 375,204
+bouton « Sub puro » ⋮ @ 525,204
+image ← @ 10,205
+image → @ 605,205
+texte « Parte: A » @ 74,273
+texte « batt. » @ 69,316
+bouton « 4 » @ 335,324
+texte « Gli stab di piano Capitolo 7/17 · Passo 2/3 · Pro » @ 220,402
+icône (liste) « Capitoli » @ 471,403
+icône ⌄ @ 559,403
+texte « Tocca a te: crea la traccia Accordi e scrivi gli stab, senza fondamentale (ce l'ha il basso): Am9 = Do Mi Sol Si (battute 1-2), D9 = Do Mi Fa♯ La (battute 3-4). Due note restano, due si muovono: il “voice leading” dei pianisti. Il ritmo evita il 1° battito; la battuta 4 varia per chiudere la frase. » [coupé] @ 308,583
+texte « ▸ Perché? » @ 308,727
+icône « Continua a leggere » ⌄ @ 308,781
+bouton ⊕ «   Crea la traccia Accordi » @ 308,876
+bouton ▶ «  Ascolta l'esempio » @ 161,974
+bouton (œil) «  Mostrami » @ 454,974
+icône ← «  Indietro » @ 109,1069
+icône « Avanti  » → @ 516,1069
+icône ↶ « Annulla » @ 69,1154
+icône ↷ « Ripristina » [désactivé] @ 184,1154
+bouton ▶ « il brano » @ 302,1154
+texte « 122 Tempo » @ 415,1154
+icône (trois points reliés) « Condividi » @ 536,1154
+onglet (ligne brisée et points) « Struttura » @ 56,1251
+onglet (touches de piano) « Suoni » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Altro » @ 559,1251
+texte « ●  REC » @ 380,1341
+texte « ✎  Annota » @ 480,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 172,1341

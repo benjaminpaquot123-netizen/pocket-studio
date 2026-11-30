@@ -252,6 +252,16 @@ fun SynthScreen(
     // « Gamme et accords » can send the user down to the track's sound (it is not set note by note).
     val soundRequester = remember { BringIntoViewRequester() }
     val scope = rememberCoroutineScope()
+    // Tour 9, T27: with a tutorial's step naming knobs (« Coupure »), down to those knobs, not to the sound card's top
+    // (« Coupure » stayed under the tutorial's panel); else to the track's sound.
+    val spots = com.pocketstudio.app.learn.LocalSpots.current
+    val toSound: () -> Unit = {
+        scope.launch {
+            soundRequester.bringIntoView()
+            val asked = com.pocketstudio.app.tuto.TutoHints.knobs
+            if (spots != null && asked.isNotEmpty()) com.pocketstudio.app.learn.revealTargets(spots, asked.sorted().map { "synth_knob_$it" })
+        }
+    }
     val deviceLandscape = androidx.compose.ui.platform.LocalConfiguration.current.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
     BoxWithConstraints(modifier.fillMaxSize().testTag("synth").onGloballyPositioned { c -> box[0] = c.positionInWindow().y; box[1] = box[0] + c.size.height }) {
         val keyboardHeight = (maxHeight * 0.45f).coerceIn(110.dp, 220.dp)
@@ -305,7 +315,7 @@ fun SynthScreen(
                     onDispose { com.pocketstudio.app.tuto.TutoHints.soundButtonInSight = false }
                 }
                 androidx.compose.material3.TextButton(
-                    onClick = { scope.launch { soundRequester.bringIntoView() } },
+                    onClick = toSound,
                     modifier = Modifier.heightIn(min = 40.dp).spot(SOUND_BUTTON_SPOT).testTag("synth_to_sound"),
                 ) { Text(tr("Régler le son de la piste") + " ↓") }
                 record?.invoke(false)
@@ -359,7 +369,7 @@ fun SynthScreen(
                             Text(tr("Accords du morceau (toutes les parties)"))
                         }
                     }
-                    HarmonyPanel(notes.harmony, notes.clip, notes.actions, toSound = { scope.launch { soundRequester.bringIntoView() } })
+                    HarmonyPanel(notes.harmony, notes.clip, notes.actions, toSound = toSound)
                 }
                 // The same sound sections, in the same order, as in Clavier mode.
                 SoundArea(trackSounds.bringIntoViewRequester(soundRequester)) {
@@ -809,7 +819,9 @@ private fun ParamSlider(
 ) {
     // Testers (lot « tuto 4 »): the knob the tutorial's step names, dashed and ringed by « Je le fais ».
     if (index >= 0 && index in com.pocketstudio.app.tuto.TutoHints.knobs) {
-        Column(Modifier.fillMaxWidth().spot("synth_knob_$index").then(com.pocketstudio.app.tuto.tutoDashed()).padding(6.dp).testTag("tuto_knob_$index")) {
+        // Tour 9, T22: the step's other knobs kept in sight with this one by a reveal.
+        val others = com.pocketstudio.app.tuto.TutoHints.knobs.filter { it != index }.map { "synth_knob_$it" }
+        Column(Modifier.fillMaxWidth().spot("synth_knob_$index", revealFrom = others).then(com.pocketstudio.app.tuto.tutoDashed()).padding(6.dp).testTag("tuto_knob_$index")) {
             ParamSliderBody(label, value, help, shown, automate, onChange)
         }
     } else ParamSliderBody(label, value, help, shown, automate, onChange)

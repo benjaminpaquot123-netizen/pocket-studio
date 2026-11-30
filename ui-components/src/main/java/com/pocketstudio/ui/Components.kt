@@ -327,12 +327,12 @@ private val SectionCaps = androidx.compose.ui.text.TextStyle(fontWeight = androi
 
 /** A title that folds: a touch folds or opens what it heads, remembered under [key]. */
 @Composable
-private fun Modifier.foldToggle(key: String, folded: Boolean, beforeToggle: () -> Unit = {}): Modifier {
+private fun Modifier.foldToggle(key: String, folded: Boolean, set: ((Boolean) -> Unit)? = null, beforeToggle: () -> Unit = {}): Modifier {
     val store = LocalFoldStore.current
     return clip(RoundedCornerShape(6.dp))
         .clickable(role = Role.Button, onClickLabel = if (folded) tr("Déplier") else tr("Replier")) {
             beforeToggle()
-            store.setFolded(key, !folded)
+            set?.invoke(!folded) ?: store.setFolded(key, !folded)
         }
         .semantics { stateDescription = if (folded) tr("Replié") else tr("Déplié") }
         .heightIn(min = 24.dp)
@@ -342,7 +342,8 @@ private fun Modifier.foldToggle(key: String, folded: Boolean, beforeToggle: () -
 /**
  * A title over a group (cards in a list, or tiles in a card when [subtle]) that folds the whole
  * group, like a card's title folds the card: same chevron, remembered under [foldKey] (the title
- * by default).
+ * by default). [startFolded]: folded until opened once (its opening remembered under « [foldKey] · ouvert »), as
+ * every fold opened by the settings' « tout déplier ».
  */
 @Composable
 fun FoldSection(
@@ -352,14 +353,18 @@ fun FoldSection(
     foldKey: String? = null,
     spacing: Dp = 12.dp,
     subtle: Boolean = false,
+    startFolded: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val key = foldKey ?: title
     val canFold = LocalFolding.current
-    val folded = canFold && LocalFoldStore.current.isFolded(key)
+    val store = LocalFoldStore.current
+    val opened = "$key · ouvert"
+    val folded = canFold && if (startFolded) !FoldOverride.openAll && !store.isFolded(opened) else store.isFolded(key)
+    val set: ((Boolean) -> Unit)? = if (startFolded) { f -> store.setFolded(opened, !f) } else null
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(spacing)) {
         // The whole width folds (an easy target), not just the words.
-        Box(Modifier.fillMaxWidth().then(if (canFold) Modifier.foldToggle(key, folded) else Modifier), contentAlignment = Alignment.CenterStart) {
+        Box(Modifier.fillMaxWidth().then(if (canFold) Modifier.foldToggle(key, folded, set = set) else Modifier), contentAlignment = Alignment.CenterStart) {
             SectionTitle(title, color, folded.takeIf { canFold }, subtle)
         }
         AnimatedVisibility(

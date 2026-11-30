@@ -556,7 +556,8 @@ class Scenarios(
         bilan(step, "ecart_s" to fmt(dureeEcart), "ecart_db" to fmt(creteEcart))
         val ok = memesFichiers(lus)
         val boucle = quois.all { it == null || it == "Loop" }
-        if (ok && quois.all { it == null }) return nonMesure(step, "le choix de l'export (boucle ou morceau) ne se lit pas ici ; fichiers identiques (écart ${fmt(dureeEcart)} s)")
+        // Each export already wrote its own light: a GRIS « non mesuré » may not follow them, the unread choice is a note.
+        if (quois.all { it == null }) carnet.add(Carnet.NOTE, step, "le choix de l'export (boucle ou morceau) ne se lit pas ici : seuls les fichiers sont comparés")
         feu(step, (if (ok && boucle) Feu.VERT else Feu.ROUGE) to listOfNotNull("trois exports différents".takeIf { !ok }, "pas la boucle".takeIf { !boucle }).joinToString(", "))
         check(boucle) { "l'export n'est pas resté sur « La partie en boucle » : ${quois.joinToString { it ?: "?" }}" }
         check(ok) { "trois exports en jouant, trois fichiers différents : durées ${lus.joinToString { fmt(it.secondes) }} s, crêtes ${lus.joinToString { fmt(it.creteDbtp) }} dBTP" }
@@ -571,7 +572,10 @@ class Scenarios(
         val step = V12_P1_JOURNAL
         auStudio()
         val before = lu().parties
-        val deja = RETIREE.findAll(appli.journalFin(JOURNAL_LIGNES)).count()
+        val avant = appli.journalFin(JOURNAL_LIGNES)
+        val deja = RETIREE.findAll(avant).count()
+        // The journal's last line before the gesture: a new line is one after it (the window of the last lines may have slid).
+        val queue = avant.lines().lastOrNull { it.isNotBlank() }.orEmpty()
         val there = retirerPartie(step, before)
         if (!there) return nonMesure(step, "pas de « $RETIRER » dans la feuille de la partie ${PARTIE + 1}")
         val moins = attendre(5_000) { lu().parties == before - 1 }
@@ -579,13 +583,16 @@ class Scenarios(
         var journal = ""
         if (moins) attendre(3_000) {
             journal = appli.journalFin(JOURNAL_LIGNES)
-            m = RETIREE.findAll(journal).toList().takeIf { it.size > deja }?.last()
+            val tous = RETIREE.findAll(journal).toList()
+            val apres = if (queue.isEmpty()) -1 else journal.lastIndexOf(queue)
+            m = if (apres >= 0) tous.lastOrNull { it.range.first > apres } else tous.takeIf { it.size > deja }?.last()
             m != null
         }
-        if (annuler() != null) runCatching { toucherAnnuler(); attendre(5_000) { lu().parties == before } }
+        val apresRetrait = lu().parties
+        if (apresRetrait < before && annuler() != null) runCatching { toucherAnnuler(); attendre(5_000) { lu().parties == before } }
         check(moins) { "${lu().parties} parties après « Retirer » (avant : $before, attendu : ${before - 1})" }
         val g = m?.groupValues
-        bilan(step, "ligne" to m?.value?.replace(';', ','), "parties_avant" to before, "parties_apres" to before - 1)
+        bilan(step, "ligne" to m?.value?.replace(';', ','), "parties_avant" to before, "parties_apres" to apresRetrait)
         if (m == null && journal.isEmpty()) return nonMesure(step, "le journal de l'appli ne se lit pas ici")
         check(g != null) { "pas de ligne « Partie ${PARTIE + 1} retirée » dans le journal après le geste" }
         val attendu = Triple(PARTIE + 1, before, before - 1)
@@ -626,9 +633,10 @@ class Scenarios(
         check(retablir != null) { "« Rétablir » reste grisé après « Annuler »" }
         j.tap(retablir)
         val repris = attendre(5_000) { lu().parties == before - 1 }
+        val apresRetablir = lu().parties
         val d = if (repris) surDisque { it.parties == before - 1 } else null
-        runCatching { toucherAnnuler(); attendre(5_000) { lu().parties == before } }
-        bilan(step, "parties_avant" to before, "apres_annuler" to before, "apres_retablir" to before - 1, "disque" to d?.parties)
+        if (lu().parties < before) runCatching { toucherAnnuler(); attendre(5_000) { lu().parties == before } }
+        bilan(step, "parties_avant" to before, "apres_annuler" to before, "apres_retablir" to apresRetablir, "disque" to d?.parties)
         check(repris) { "« Rétablir » ne retire pas de nouveau la partie : ${lu().parties} parties (attendu : ${before - 1})" }
         check(d?.parties == before - 1) { "après « Rétablir », ${d?.parties ?: "aucun fichier"} parties sur le disque (attendu : ${before - 1})" }
         return "partie retirée ($before → ${before - 1}), rendue par ↶ ($before), reprise par ↷ (${before - 1}, enregistré), remise par ↶"
@@ -667,13 +675,14 @@ class Scenarios(
             ouvrirTempo()
             repeat(FOIS_ALLER) {
                 val t0 = lu().tempo
-                j.tap("tempo_plus")
+                toucherJusqua("tempo_plus", step) { lu().tempo > t0 + 0.01 }
                 if (attendre(2_000) { lu().tempo > t0 + 0.01 }) montes++
             }
             haut = lu().tempo
-            repeat(FOIS_ALLER) {
+            // As many « − » as the tempo went up, so a lost touch never leaves the song lower than it was.
+            repeat(montes) {
                 val t0 = lu().tempo
-                j.tap("tempo_minus")
+                toucherJusqua("tempo_minus", step) { lu().tempo < t0 - 0.01 }
                 attendre(2_000) { lu().tempo < t0 - 0.01 }
             }
         } finally {
@@ -701,16 +710,16 @@ class Scenarios(
         val enleves: Boolean
         try {
             bandeau(0)
-            j.tap("sheet_mute_0")
+            toucherJusqua("sheet_mute_0", step) { lu().muets[0] != muet0 }
             fermerFeuilles()
             bandeau(1)
-            j.tap("sheet_solo_1")
+            toucherJusqua("sheet_solo_1", step) { lu().solos[1] != solo1 }
             mis = attendre(5_000) { lu().let { it.muets[0] != muet0 && it.solos[1] != solo1 } }
             if (mis) d = surDisque { it.muets.getOrNull(0) != muet0 && it.solos.getOrNull(1) != solo1 }
-            j.tap("sheet_solo_1")
+            // Only what is on is touched again, so a lost touch never turns a strip the wrong way.
+            if (lu().solos[1] != solo1) toucherJusqua("sheet_solo_1", step) { lu().solos[1] == solo1 }
             fermerFeuilles()
-            bandeau(0)
-            j.tap("sheet_mute_0")
+            if (lu().muets[0] != muet0) { bandeau(0); toucherJusqua("sheet_mute_0", step) { lu().muets[0] == muet0 } }
             enleves = attendre(5_000) { lu().let { it.muets[0] == muet0 && it.solos[1] == solo1 } }
         } finally {
             fermerFeuilles()
@@ -738,19 +747,30 @@ class Scenarios(
         } finally {
             fermerFeuilles()
         }
-        if (!there) return nonMesure(step, "pas de « $DUPLIQUER_TAG » dans la feuille de la partie ${PARTIE + 1}")
-        check(attendre(5_000) { lu().parties == before + 1 }) { "${lu().parties} parties après le premier « Dupliquer » (attendu : ${before + 1})" }
-        try {
-            j.openPartSheet(PARTIE)
-            toucherJusqua(DUPLIQUER_TAG, step, rouvrir = { j.openPartSheet(PARTIE) }) { lu().parties == before + 2 }
-        } finally {
-            fermerFeuilles()
+        if (!there) {
+            repeat(2) { runCatching { val n = lu().parties; if (n > before) { toucherAnnuler(); attendre(5_000) { lu().parties < n } } } }
+            return nonMesure(step, "pas de « $DUPLIQUER_TAG » dans la feuille de la partie ${PARTIE + 1}")
         }
-        val deux = attendre(5_000) { lu().parties == before + 2 }
-        val d = if (deux) surDisque { it.parties == before + 2 } else null
-        repeat(2) { runCatching { val n = lu().parties; if (n > before) { toucherAnnuler(); attendre(5_000) { lu().parties < n } } } }
+        var deux = false
+        var apres = before
+        var d: ProjetVu.Disque? = null
+        try {
+            check(attendre(5_000) { lu().parties == before + 1 }) { "${lu().parties} parties après le premier « Dupliquer » (attendu : ${before + 1})" }
+            try {
+                j.openPartSheet(PARTIE)
+                toucherJusqua(DUPLIQUER_TAG, step, rouvrir = { j.openPartSheet(PARTIE) }) { lu().parties == before + 2 }
+            } finally {
+                fermerFeuilles()
+            }
+            deux = attendre(5_000) { lu().parties == before + 2 }
+            apres = lu().parties
+            d = if (deux) surDisque { it.parties == before + 2 } else null
+        } finally {
+            // Whatever failed, the parts added are taken back for the next scenario.
+            repeat(2) { runCatching { val n = lu().parties; if (n > before) { toucherAnnuler(); attendre(5_000) { lu().parties < n } } } }
+        }
         val rendu = attendre(5_000) { lu().parties == before }
-        bilan(step, "parties_avant" to before, "parties_apres" to before + 2, "disque" to d?.parties, "apres_annuler" to lu().parties)
+        bilan(step, "parties_avant" to before, "parties_apres" to apres, "disque" to d?.parties, "apres_annuler" to lu().parties)
         check(deux) { "${lu().parties} parties après deux « Dupliquer » (avant : $before, attendu : ${before + 2})" }
         check(d?.parties == before + 2) { "${d?.parties ?: "aucun fichier"} parties sur le disque (attendu : ${before + 2})" }
         check(rendu) { "deux « Annuler » ne rendent pas le morceau : ${lu().parties} parties (attendu : $before)" }
@@ -768,11 +788,11 @@ class Scenarios(
             ouvrirTempo()
             if (!j.exists("tempo_double") || !j.exists("tempo_half")) return nonMesure(step, "pas de « ×2 » ou de « ÷2 » dans la feuille du tempo")
             if (!j.enabledHere("tempo_double")) return nonMesure(step, "« ×2 » grisé à ${fmt(before)} bpm (hors de la plage de l'appli)")
-            j.tap("tempo_double")
+            toucherJusqua("tempo_double", step) { lu().tempo > before + 0.01 }
             monte = attendre(3_000) { lu().tempo > before + 0.01 }
             double = lu().tempo
             if (monte) {
-                j.tap("tempo_half")
+                toucherJusqua("tempo_half", step) { lu().tempo < double - 0.01 }
                 attendre(3_000) { lu().tempo < double - 0.01 }
             }
         } finally {

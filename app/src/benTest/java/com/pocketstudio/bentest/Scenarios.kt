@@ -244,11 +244,18 @@ class Scenarios(
      * dropped it, report 0.22.1-3): one more touch, written in the notebook. Only for gestures that change the project
      * by exactly one step, so a second touch never doubles a touch that worked: [done] is read first.
      */
-    private fun toucherJusqua(tag: String, quoi: String, done: () -> Boolean) {
+    private fun toucherJusqua(tag: String, quoi: String, rouvrir: (() -> Unit)? = null, done: () -> Boolean) {
         j.tap(tag)
         if (attendre(2_500, done)) return
-        if (!j.exists(tag)) return
-        carnet.add(Carnet.NOTE, "", "$quoi : le toucher sur « $tag » n'a rien fait, essai 2")
+        if (!j.exists(tag)) {
+            // The touch closed the sheet with nothing done (report 0.22.1-6): written, the sheet opened again, one more touch.
+            carnet.add(Carnet.NOTE, "", "$quoi : le toucher sur « $tag » n'a rien fait et le bouton a disparu, essai 2")
+            if (rouvrir == null) return
+            runCatching { rouvrir() }
+            if (done() || !attendre(2_000) { j.exists(tag) }) return
+        } else {
+            carnet.add(Carnet.NOTE, "", "$quoi : le toucher sur « $tag » n'a rien fait, essai 2")
+        }
         j.tap(tag)
     }
 
@@ -272,6 +279,23 @@ class Scenarios(
             if (j.exists(sheet)) runCatching { j.tap("${sheet}_close"); j.awaitGone(sheet, 5_000) }
         }
         if (j.exists("tempo_sheet")) runCatching { j.tap("tempo_close"); j.awaitGone("tempo_sheet", 5_000) }
+        runCatching { mixEnHaut() }
+    }
+
+    /**
+     * The Mix left scrolled down on its export card hides every strip's « ⋯ » (report 0.22.1-5: three
+     * « la feuille ne s'ouvre pas » under the export panel): written, then another tab and the Mix again,
+     * which brings it back at the top.
+     */
+    private fun mixEnHaut() {
+        // On the phone every node stays in the tree when scrolled away (a plain verticalScroll): no tag tells whether the
+        // export card covers the strips, so the Mix is always brought back to its top.
+        if (!j.exists("mixer")) return
+        carnet.add(Carnet.NOTE, "", "retour en haut du Mix (la carte d'export peut couvrir les pistes)")
+        j.tap("tab_Structure")
+        j.idle(300)
+        j.tap("tab_Mix")
+        attendre(3_000) { j.tagsMatching(STRIP_MORE).isNotEmpty() }
     }
 
     /**
@@ -791,6 +815,7 @@ class Scenarios(
 
     /** The strip's « ⋯ », its list back at the top first, three tries (2026-11-22: 14 sheets never opened, the Mix scrolled down). */
     private fun ouvrirBandeau(ch: Int) {
+        runCatching { mixEnHaut() }
         repeat(3) { essai ->
             runCatching { enHaut() }
             j.idle(300)
@@ -1277,7 +1302,7 @@ class Scenarios(
             j.openPartSheet(PARTIE)
             there = attendre(2_000) { j.exists(tag) }
             if (there && tag.startsWith("part_insert")) j.tap(tag)
-            else if (there) toucherJusqua(tag, step) { lu().parties == before + delta }
+            else if (there) toucherJusqua(tag, step, rouvrir = { j.openPartSheet(PARTIE) }) { lu().parties == before + delta }
             // « Insérer » asks which part to insert: the first one offered.
             if (there && tag.startsWith("part_insert") && attendre(3_000) { j.tagsMatching(PICK).isNotEmpty() }) j.tap(j.tagsMatching(PICK).first())
         } finally {
@@ -1780,6 +1805,7 @@ class Scenarios(
         /** The screens a scenario starts from: the studio (its bar, or its rail lying down), the welcome, the projects. */
         /** « Insérer après la partie N »'s choices. */
         private val PICK = Regex("pick_scene_\\d+")
+        private val STRIP_MORE = Regex("strip_more_\\d+")
         private val PRET = listOf(*EssaiEclair.STUDIO, "launch", "projects", "welcome")
         private const val ESSAIS_REMISE = 4
         private const val INDICE = "indice"

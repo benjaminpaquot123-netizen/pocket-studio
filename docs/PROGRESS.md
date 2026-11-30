@@ -2,6 +2,8 @@
 
 > **PAUSE (2026-11-28 19 h 20, Benjamin : « Mets tout en pause »)** : chantier des sons arrêté, aucune discussion ouverte, rien d'intégré. eq/son-integration (e12457be2) non fusionnée ; sauvegarde 7a46fad10 ; fils ouverts : kicks absents et parasites dans les rendus, acidcore, sons-packs-8 (brouillon), catalogue remis sur sons-packs-6 (75/75 liens OK) et correctif « lien disparu » (keep_published.py) fusionné le 2026-11-28 20 h 35, CI verte. Ne rien relancer sans Benjamin.
 
+> **DÉBOGAGE 0.22.1 R56 (2026-11-30 10 h 05)** : lot R56 (eq/fix-rapports-0.22.1-56 2c953e42, CI 633 verte) fusionné : retoucher Mix ramène le Mix en haut, banc (fermerFeuilles, toucherJusqua, verdict unique, relecture « boucle » avant export, écoute ≥ 1 s), journal des retraits de partie. Tenté : export 3x et retrait de partie (cause appli non trouvée). Pas faits : lumières/images (n°2), T11-MIX-TAB (n°6). Ouverte : session_014RxrDLxMAff8mcDJ9GZNj9 (scénarios BenStudio Test v12, eq/scenarios-benstudio-v12, banc seul). Ensuite : 2e équipe correctrice appli (rapports 0.22.1-7/-8 sur eq/rapport-test-0.22.1-7 + n°2 et n°6), puis BenStudio Test v12 compilée depuis une tête verte. Son en pause.
+
 > **DÉBOGAGE 0.22.1 (2026-11-28 23 h 55)** : lot A (8e2d5601, CI 46179281618) et lot B + scénarios BenStudio Test (eq/debug-0.22.1-b 8fbe69a50, CI 46194783352 verte) fusionnés : Open303 par instance, ↶/↷ par paire, LUFS Drop, compteur Live, noms Live/Sons/Structure, lumières à chaque image, latence nommée ; 17 scénarios « Partie 1 : bugs corrigés » + 5 « Partie 2 : tous les niveaux ». Tout « tenté » tant que non constaté sur téléphone. Ensuite : BenStudio Test compilée en local depuis 8fbe69a50 et envoyée à Benjamin.
 
 

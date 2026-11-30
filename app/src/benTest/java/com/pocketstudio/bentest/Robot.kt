@@ -323,7 +323,7 @@ object Robot {
         val texts = buildList {
             // Always sendable: a part that cannot be written says so, the others go.
             fun part(name: String, text: () -> String?) = runCatching(text).fold({ t -> t?.let { add(name to it) } }, { add(name to "illisible : $it") })
-            part("rapport.md") { Rapport.markdown(lines, steps, about, tout = passage == TOUT || passage == MICRO || passage == SCENARIOS || passage == GUIDES, retest = if (passage == TOUT) retest(context)?.let { Retest.choisies(steps) } else null, oreille = passage == OREILLE, micro = passage == MICRO) }
+            part("rapport.md") { Rapport.markdown(lines, steps, about, tout = passage == TOUT || passage == MICRO || passage == SCENARIOS || passage == GUIDES, retest = if (passage == TOUT) retest(context)?.let { Retest.choisies(steps) } else null, oreille = passage == OREILLE, micro = passage == MICRO, scenarios = passage == SCENARIOS) }
             part("mesures.json") { Rapport.json(lines, about) }
             if (passage == SCENARIOS) {
                 part("scenarios.json") { Scenarios.json(lines, about) }
@@ -451,7 +451,7 @@ private class AppliReelle(private val app: Application, private val main: MainTh
     override fun export(): Appli.ExportVu = main.run {
         val a = tracker.studio as? ComponentActivity ?: return@run Appli.ExportVu(true, emptyList(), null)
         val e = ViewModelProvider(a)[RhythmViewModel::class.java].export.value
-        Appli.ExportVu(e.running, e.files, e.error, e.seconds, e.bilan?.lines().orEmpty(), e.bilan?.let { b -> !b.wholeSong && (b.loudLufs ?: -200.0) > -100.0 })
+        Appli.ExportVu(e.running, e.files, e.error, e.seconds, e.bilan?.lines().orEmpty(), e.bilan?.let { b -> !b.wholeSong && (b.loudLufs ?: -200.0) > -100.0 }, e.what.name)
     }
 
     override fun studioDevant(): Boolean = tracker.devant

@@ -3653,6 +3653,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         if (index !in before.indices) return
         val following = songPlaying()
         session.edit { it.removeSongPart(index) }
+        // Report 0.22.1-6: a part gone with no trace of why. Every removal is written.
+        AppLog.add("Partie ${index + 1} retirée (${before.size} parties → ${project.value.song.size})")
         if (!following) return
         // Playing the song: what plays now finishes, then the song goes on in its new order.
         val ui = _sessionUi.value

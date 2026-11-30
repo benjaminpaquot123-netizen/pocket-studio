@@ -90,6 +90,8 @@ interface Appli {
         /** The export's summary lines under « Exporter » (level, file, target), and whether its target is the whole song's (false: the Drop's). */
         val bilan: List<String> = emptyList(), /** The target aims at the Drop and its loudness was measured (the bilan then says « Drop : »); null: no bilan. */
         val cibleDrop: Boolean? = null,
+        /** What the export card will render: « Loop » or « Song » (null: not known). */
+        val quoi: String? = null,
     )
 
     // T1 (« Tout tester »): what the robot reads of the phone and the app besides the screens. The defaults: nothing known.

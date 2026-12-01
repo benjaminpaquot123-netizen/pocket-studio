@@ -24,6 +24,8 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
@@ -124,6 +126,7 @@ class Tour10CouleursLookTest {
             val share = greenShare(tag)
             if (share > 0.02f) problems += "$tag is ${"%.1f".format(share * 100)} % green"
         }
+        shot("colours")
         assertTrue(problems.joinToString("\n"), problems.isEmpty())
     }
 
@@ -142,7 +145,16 @@ class Tour10CouleursLookTest {
         }
         compose.waitForIdle()
         val share = greenShare("live_fx_" + columns.first().key)
+        shot("live_fx")
         assertTrue("the chosen track's chip is ${"%.1f".format(share * 100)} % green", share <= 0.02f)
+    }
+
+    /** With T10_SHOTS set, the whole screen saved there, to look at before and after. */
+    private fun shot(name: String) {
+        val dir = System.getenv("T10_SHOTS") ?: return
+        val bmp = compose.onRoot().captureToImage().asAndroidBitmap()
+        java.io.File(dir).mkdirs()
+        java.io.FileOutputStream(java.io.File(dir, "$name.png")).use { bmp.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
     }
 
     private fun openChain(lang: Lang) {
@@ -192,6 +204,7 @@ class Tour10CouleursLookTest {
             compose.onNodeWithTag("fx_chip_2_0").performSemanticsAction(SemanticsActions.OnClick)
             compose.waitForIdle()
             problems += textsOverSliders().map { "$l $it" }
+            shot("effects_box_$l")
         }
         assertTrue(problems.distinct().joinToString("\n"), problems.isEmpty())
     }
@@ -232,6 +245,7 @@ class Tour10CouleursLookTest {
                 }
             }
         }
+        shot("fx_names")
         assertTrue(problems.joinToString("\n"), problems.isEmpty())
     }
 
@@ -247,6 +261,7 @@ class Tour10CouleursLookTest {
             }
         }
         compose.waitForIdle()
+        shot("bass_sheet")
         assertTrue("« → n autres » under the part boxes", nodes().any { tagOf(it) == "track_sheet_parts_more" })
     }
 
@@ -267,6 +282,7 @@ class Tour10CouleursLookTest {
         val names = setOf("Refrain final avec la grande montée", "Couplet")
         for (n in names) compose.onNodeWithText(n, substring = true, useUnmergedTree = true).assertExists()
         val cuts = CutWords.under(compose, "song_chords").filter { it.text in names }
+        shot("song_chords")
         assertTrue(cuts.joinToString("\n"), cuts.isEmpty())
     }
 
@@ -290,6 +306,7 @@ class Tour10CouleursLookTest {
             val h = n.boundsInRoot.height / 3f
             if (h < 27f) problems += "$tag shows $h dp of its 28 dp thumb"
         }
+        shot("live_dub")
         assertTrue(problems.joinToString("\n"), problems.isEmpty())
     }
 }

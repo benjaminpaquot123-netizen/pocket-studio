@@ -19,6 +19,11 @@ import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
+# Toy repositories never read the machine's git config: a CI runner has no identity, so neither may the tests.
+os.environ["GIT_CONFIG_GLOBAL"] = os.devnull
+os.environ["GIT_CONFIG_NOSYSTEM"] = "1"
+os.environ.update(GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@example.org", GIT_COMMITTER_NAME="t",
+                  GIT_COMMITTER_EMAIL="t@example.org")
 REPORT = "docs/audits/ultra/tour-9-z-rapport.md"
 BRANCH = "eq/tour-9-z"
 
@@ -642,6 +647,51 @@ class CutHistory(unittest.TestCase):
         with self.assertRaises(unittest.SkipTest) as said:
             RealLots().rule(git(cut, "rev-parse", "HEAD"), "z")
         self.assertIn("git fetch --deepen", str(said.exception))
+
+
+class Registry(unittest.TestCase):
+    """Tour 10, G1: every refusal of the portal writes an « echec » row in docs/audits/registre-echecs.tsv (chantier
+    <tour>-<zone>, source portail); an entry writes « ok »."""
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp(prefix="registre-")
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        self.repo = os.path.join(self.tmp, "depot")
+        os.makedirs(os.path.join(self.repo, "scripts", "bench"))
+        git(self.repo, "init", "-q", "-b", "fx-int")
+        for f in ("fusion-equipes.sh", "alerte-repetition.py", "relecture-verdict.py"):
+            shutil.copy(os.path.join(HERE, f), os.path.join(self.repo, "scripts", "bench", f))
+        write(os.path.join(self.repo, "docs", "audits", "registre-echecs.tsv"), "date\tchantier\tlot\tissue\tdefauts\tsource\n")
+        git(self.repo, "add", "-A")
+        git(self.repo, "commit", "-q", "-m", "base")
+        git(self.repo, "branch", "eq/tour-9-z")
+
+    def portal(self):
+        return subprocess.run(["bash", os.path.join(self.repo, "scripts", "bench", "fusion-equipes.sh"), "tour-9", "z"],
+                              capture_output=True, text=True)
+
+    def rows(self):
+        return [l.split("\t") for l in read(os.path.join(self.repo, "docs", "audits", "registre-echecs.tsv")).splitlines()[1:]]
+
+    def test_a_refusal_is_written_in_the_registry(self):
+        out = self.portal()
+        self.assertEqual(out.returncode, 3, out.stderr)
+        self.assertEqual([r[1:4] + r[5:] for r in self.rows()], [["tour-9-z", "z", "echec", "portail"]])
+
+    def test_a_second_refusal_still_runs_and_raises_the_alarm(self):
+        self.portal()
+        out = self.portal()
+        self.assertEqual(out.returncode, 3, out.stderr)
+        self.assertNotIn("uncommitted", out.stderr)
+        self.assertEqual(len(self.rows()), 2)
+        alarm = subprocess.run([sys.executable, "-I", os.path.join(self.repo, "scripts", "bench", "alerte-repetition.py"), "etat"],
+                               capture_output=True, text=True)
+        self.assertIn("tour-9-z", alarm.stdout + alarm.stderr)
+
+    def test_the_portal_writes_ok_on_an_entry(self):
+        text = read(os.path.join(HERE, "fusion-equipes.sh"))
+        self.assertTrue("note ok" in text, "the portal notes « ok » on an entry")
+        self.assertTrue("index+=(\"$registry\")" in text and "registry=\"docs/audits/registre-echecs.tsv\"" in text, "the registry goes into the traces' commit")
 
 
 class Hooks(unittest.TestCase):

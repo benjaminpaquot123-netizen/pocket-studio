@@ -37,7 +37,22 @@ case "$etape" in ""|controle|fusion|traces) ;; *) echo "PS_PAQUET_ETAPE: control
 # (A new rule of the portal, frozen per batch: batch mode from_paquet 10, the batch after the one open when it was written.)
 [ -z "$etape" ] || from_paquet 10 || { echo "Batch mode (PS_PAQUET_ETAPE) from_paquet 10 only (batch in progress: ${paquet:-1}): open batch 10 first." >&2; exit 2; }
 [ -z "$etape" ] || [ -d "${PS_PAQUET_LOT:-}" ] || { echo "PS_PAQUET_ETAPE=$etape needs the batch's folder in PS_PAQUET_LOT." >&2; exit 2; }
-[ -z "$(git status --porcelain --untracked-files=no | grep -v '^ T')" ] || { echo "The integration workshop has uncommitted changes: commit or set them aside first." >&2; exit 2; }
+# Tour 10, G1: every refusal is a row « echec » of docs/audits/registre-echecs.tsv (chantier <tour>-<zone>, source
+# portail), every entry a row « ok », so scripts/bench/alerte-repetition.py sees a lot that goes round in circles.
+# The refusals' rows stay uncommitted until the next traces' commit: the registry is not « uncommitted changes ».
+registry="docs/audits/registre-echecs.tsv"
+note() { [ ! -f scripts/bench/alerte-repetition.py ] || python3 -I scripts/bench/alerte-repetition.py note "$tour-$zone" "$zone" "$1" "" portail > /dev/null 2>&1 || true; }
+zone=""
+trap 'rc=$?; [ "$rc" -eq 0 ] || [ -z "$zone" ] || note echec; exit "$rc"' EXIT
+[ -z "$(git status --porcelain --untracked-files=no | grep -v '^ T' | grep -vxF " M $registry")" ] || { echo "The integration workshop has uncommitted changes: commit or set them aside first." >&2; exit 2; }
+# Tour 10, G9: boost mode (PS_JUGE_BOOST=1) loosens the portal (screenshots, control seat, judge); it needs a dated line
+# « boost: actif <date> » in the ledger docs/audits/ultra/EN-COURS.md, so that nobody leaves it on by accident.
+# (A new rule, frozen per batch: from_paquet 10; before, said « À VOIR ».)
+if [ "${PS_JUGE_BOOST:-}" = 1 ] && ! grep -Eq '^[-*[:space:]]*boost: *actif +[0-9]{4}-[0-9]{2}-[0-9]{2}' docs/audits/ultra/EN-COURS.md 2> /dev/null; then
+  boost_why="PS_JUGE_BOOST=1 sans ligne datée « boost: actif <date> » dans docs/audits/ultra/EN-COURS.md : écrire cette ligne (avec sa raison) ou retirer PS_JUGE_BOOST"
+  if from_paquet 10; then echo "Mode boost refusé : $boost_why." >&2; exit 3; fi
+  echo "À VOIR (refusé à partir du paquet 10) : $boost_why."
+fi
 for zone in "${zones[@]}"; do
   review="docs/audits/ultra/$tour-$zone-relecture.md"
   if [ "$etape" = traces ]; then
@@ -294,6 +309,9 @@ for zone in "${zones[@]}"; do
   # Socle du banc, point 2: the lot's decisions file, listed once at the end of docs/DECISIONS.md.
   scripts/bench/decisions-index.sh "$tour" "$zone"
   index=(); [ ! -f docs/DECISIONS.md ] || index=(docs/DECISIONS.md)
+  # (G1: the entry's row « ok », with the refusals' rows written since the last traces' commit; a later failure takes
+  # stays in the workshop, uncommitted, when a later step fails: the refusal row follows it.)
+  if [ -f "$registry" ] && [ -f scripts/bench/alerte-repetition.py ]; then note ok; index+=("$registry"); fi
   # PLAN-REPARATIONS-CONSTATEES.md, rule 5 (lot « constate », from batch 8): « rejoué » is the portal's. Each line of
   # docs/audits/ultra/corrections.tsv the lot brought in « tenté » whose proof held on the merged head (a replay of
   # rejeux/ « oracle tenu » in this merge's self-test, or a test among the filters run green above) becomes « rejoué »,

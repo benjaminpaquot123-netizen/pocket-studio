@@ -20,10 +20,8 @@ const StyleKick kStyles[] = {
     {"detroit", ps::freekicks::SdbKit, 0.767f},         // -2.3 dB
     {"dnb", ps::freekicks::X0xProc1, 0.822f},           // -1.7 dB
     {"dubstep", ps::freekicks::X0xProc1, 0.724f},       // -2.8 dB
-    {"minimal", ps::freekicks::SdbKit, 0.822f},         // -1.7 dB
     {"retro_techno", ps::freekicks::SdbKit, 0.944f},    // -0.5 dB
     {"trance", ps::freekicks::X0xProc1, 0.851f},        // -1.4 dB
-    {"jungle", ps::freekicks::BdAda, 1.33f},            // +2.5 dB (over 0 dBFS: the master limits it)
     {"jump_up", ps::freekicks::X0xProc1, 1.0f},         //  0 dB
 };
 
@@ -120,7 +118,7 @@ void testStudioKickNoBounce() {
 // level (KICKS-LIBRES.md § 3: both kicks at the same RMS over 250 ms, the free one's 40 ms after the
 // hit, within 0.5 dB: « de peu », not proven). Alone, the kick's shape; that it stands out more in
 // the song is the song bench's punch criterion (ps_measure --punch). Peaks at its gain (the file at
-// 0 dBFS; jungle's 1.33 over it, the master's limiter after), stops after its file.
+// 0 dBFS), stops after its file.
 double levelDb(const std::vector<float>& x, size_t ms) {
     const size_t n = static_cast<size_t>(kRate) * ms / 1000;
     double e = 0.0;

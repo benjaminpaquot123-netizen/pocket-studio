@@ -2311,8 +2311,10 @@ fun AppRoot() {
                     com.pocketstudio.app.tuto.TutoHints.focus++
                 }
                 // An effect or a send: that track's effects box, the send it asks for dotted in it.
+                // On the Mix space (tour 11, #116: from Sons, the box opened over the drums' grid).
                 g.effects != null -> {
                     com.pocketstudio.app.tuto.TutoHints.send = g.send?.let { g.effects to it }
+                    go(AppTab.Mixeur)
                     fxChannel = g.effects
                 }
                 // The sound's settings (« Coupure »…) of that track, not its ready-made sounds; the knobs the step

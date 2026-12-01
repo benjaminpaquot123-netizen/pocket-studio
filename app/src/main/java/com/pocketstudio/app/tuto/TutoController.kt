@@ -1063,11 +1063,12 @@ class TutoController(
             // Lot 5 (T14 everywhere): words that only say « un coup doux » do not say how: said here.
             // Tuto restes 2: a note step's softness is set in the piano roll's « Force » lane, not by a long press.
             val left = if (u.current.check.startsWith("notes:")) SOFT_NOTES_LEFT else SOFT_LEFT
-            _ui.value = _ui.value?.copy(open = true, made = _ui.value?.made ?: com.pocketstudio.model.i18n.tr(left))
+            // Tour 10, MIN-5: kept in French, shown in the app's language of the moment (TutoPanel's shownMade): the
+            // language changed while the step is shown, the hint follows it.
+            _ui.value = _ui.value?.copy(open = true, made = _ui.value?.made ?: left)
         }
         // The softness made since: the step ticks, its « Bravo » not taken by the hint.
-        val softHints = listOf(SOFT_LEFT, SOFT_NOTES_LEFT).map { com.pocketstudio.model.i18n.tr(it) }
-        if (u.current.id in found && _ui.value?.made in softHints) _ui.value = _ui.value?.copy(made = null)
+        if (u.current.id in found && _ui.value?.made in SOFT_HINTS) _ui.value = _ui.value?.copy(made = null)
         // The step's note follows the project (the tempo once set: nothing more to say).
         if (_ui.value?.current?.id == u.current.id) noteFor(u.current, p).let { n -> if (_ui.value?.note != n) _ui.value = _ui.value?.copy(note = n) }
         // Testers (lot « tuto 5 »: seven parts in a wrong order, not a word): what is missing, or where the order goes wrong.
@@ -1108,6 +1109,12 @@ class TutoController(
 
         /** The same for a note step ([TutoChecks.notesNuanced]): its strength is the « Force » lane under the grid. */
         internal const val SOFT_NOTES_LEFT = "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce."
+
+        /** The hints [TutoPanel] translates when shown (MIN-5): kept in French in [TutoUi.made]. */
+        internal val SOFT_HINTS = setOf(SOFT_LEFT, SOFT_NOTES_LEFT)
+
+        /** [made] as shown: a soft hint in the app's language of the moment, any other text as made. */
+        fun shownMade(made: String?): String? = made?.let { if (it in SOFT_HINTS) com.pocketstudio.model.i18n.tr(it) else it }
 
         /** A send counts from here (as [TutoChecks.done]). */
         private const val SENT = 0.05f

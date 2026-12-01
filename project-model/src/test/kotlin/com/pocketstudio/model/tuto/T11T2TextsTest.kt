@@ -72,6 +72,31 @@ class T11T2TextsTest {
         assertTrue("${bad.size} texts not saying $appName:\n" + bad.joinToString("\n"), bad.isEmpty())
     }
 
+    /** FIN-3: a name quoted in an instruction (a pad, a button) is found, in every language, as the screen shows it. */
+    @Test
+    fun quotedNamesAreTheScreensNames() {
+        val quoted = Regex("""«\s*([^«»]{1,40}?)\s*»""")
+        val texts = TutoCourse.STYLES.flatMap { s ->
+            TutoCourse.of(s)!!.chapters.flatMap { c -> listOfNotNull(c.why) + c.steps.flatMap { listOfNotNull(it.text, it.textPro, it.why) } }
+        }.distinct()
+        val bad = mutableListOf<String>()
+        for (lang in Lang.entries - Lang.FR) {
+            val table = I18n.table(lang)
+            for (fr in texts) {
+                val shown = table[fr]?.takeIf { it.isNotEmpty() } ?: continue
+                for (m in quoted.findAll(fr)) {
+                    val name = m.groupValues[1].trim()
+                    if (name.isEmpty() || name.any { it.isDigit() }) continue
+                    val its = table[name]?.takeIf { it.isNotEmpty() } ?: continue
+                    if (!shown.contains(name, ignoreCase = true) && !shown.contains(its, ignoreCase = true)) {
+                        bad += "${lang.code} « $name » → « $its » not in: $shown"
+                    }
+                }
+            }
+        }
+        assertTrue("${bad.size} quoted names missing:\n" + bad.joinToString("\n"), bad.isEmpty())
+    }
+
     companion object {
         /** « separate tracks » as each translation of the formats step wrote it. */
         val STEMS = listOf(

@@ -126,9 +126,11 @@ KNOWN_SKIPS = {
     "com.pocketstudio.app.human.Tour5BloquantsTest": 1,
     "com.pocketstudio.app.human.Tour9TutoKickCellsTest": 1,
     "com.pocketstudio.app.human.Tour9TutoSwingInSightTest": 1,
+    "com.pocketstudio.app.human.Tour10L5NoticeScreenTest": 1,  # 2026-12-01 correctif P5: tour 10 seat, assumeTrue(-Phuman.dir), measured 1
     "com.pocketstudio.app.human.Zone3DialogDiagTest": 1,
     "com.pocketstudio.app.human.Zone3JourneysTest": 1,
     "com.pocketstudio.app.human.Zone3Round2Test": 1,
+    "com.pocketstudio.app.library.Tour10CoquilleLevelTest": 1,  # 2026-12-01 correctif P5: tour 10 seat, assumeTrue(-Phuman.dir), measured 1
     "com.pocketstudio.app.live.LiveRemixCellScreenshotTest": 137,
     "com.pocketstudio.app.mixer.MixRetapBackToTopTest": 1,
     "com.pocketstudio.app.mixer.Tour7MixEntryAboveGuideTest": 1,
@@ -150,6 +152,7 @@ KNOWN_SKIPS = {
     "com.pocketstudio.app.onboarding.BrandTest": 1,
     "com.pocketstudio.app.padlive.PadLiveScreenshotTest": 137,
     "com.pocketstudio.app.padlive.PadLiveSmallPhoneScreenshotTest": 137,
+    "com.pocketstudio.app.projects.ProjectSwitchLoopTest": 1,  # 2026-12-01 correctif P5: tour 10 seat, assumeTrue(-Phuman.dir), measured 1
     "com.pocketstudio.app.remix.CutLeftThumbD2Test": 1,
     "com.pocketstudio.app.remix.CutScreenshotTest": 137,
     "com.pocketstudio.app.remix.CutStaleMessageTest": 1,
@@ -177,6 +180,7 @@ KNOWN_SKIPS = {
     "com.pocketstudio.app.ui.Coquille3SeatTest": 1,
     "com.pocketstudio.app.ui.T9F131BackUnfoldsTutoTest": 1,
     "com.pocketstudio.app.ui.T9L11SwitchStaysWholeTest": 1,
+    "com.pocketstudio.app.ui.Tour10CoquilleBackTest": 1,  # 2026-12-01 correctif P5: tour 10 seat, assumeTrue(-Phuman.dir), measured 1
     "com.pocketstudio.app.ui.Tour6TutoBannerChainTest": 1,
     "com.pocketstudio.app.ui.Tour8PlusRowsFitTest": 1,
     "com.pocketstudio.app.ui.Tour9TabsWholeTest": 1,

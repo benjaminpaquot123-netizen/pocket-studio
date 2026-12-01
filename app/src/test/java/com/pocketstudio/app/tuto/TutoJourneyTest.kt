@@ -535,8 +535,9 @@ class TutoJourneyTest(private val style: String, private val level: TutoLevel, p
         await("${s.id}: its copy button") { s.id in progress().done || h.vm.project.value.let { TutoChecks.need(s, it, target) } != null }
         if (s.id in progress().done) return
         // Clara (2026-10-28, n° 2): the button was hidden in the folded panel; it is on the folded line itself now.
-        // Tour 11 N6: while the screen shows its own « Copier » (the roll's, the grid line's), the panel shows none.
-        val tags = listOf("tuto_roll_copy", "tuto_grid_copy", "tuto_need_folded", "tuto_need")
+        // Tour 11 N6: while the screen shows its own « Copier » (the roll's, the grid line's), the panel shows none; the
+        // screen's out of sight (jump up « pad_3 »: the roll's scrolled away), the panel's is the one to touch.
+        val tags = listOf("tuto_need_folded", "tuto_need", "tuto_roll_copy", "tuto_grid_copy")
         await("${s.id}: the button") { tags.any { has(it) } }
         val tag = tags.first { has(it) }
         seen(s, tag)

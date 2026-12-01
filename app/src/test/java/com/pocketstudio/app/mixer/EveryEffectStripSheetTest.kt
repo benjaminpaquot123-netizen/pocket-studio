@@ -110,9 +110,9 @@ class EveryEffectStripSheetTest {
             openSheet()
             if (!sheetOpen()) { problems += "${type.name}: the sheet does not open again with the effect on"; continue }
             runCatching { compose.onNodeWithTag("fx_chip_${ch}_0", useUnmergedTree = true).performScrollTo().assertIsDisplayed() }
+                .onFailure { problems += "${type.name}: the first chip is not found in the sheet (${it.message?.lineSequence()?.firstOrNull()})" }
             runCatching { compose.onNodeWithTag("fx_chip_${ch}_$prefilled", useUnmergedTree = true).performScrollTo().assertIsDisplayed() }
                 .onFailure { problems += "${type.name}: the added chip is not found in the sheet (${it.message?.lineSequence()?.firstOrNull()})" }
-                .onFailure { problems += "${type.name}: its chip is not found in the sheet (${it.message?.lineSequence()?.firstOrNull()})" }
             closeSheet()
         }
         assertTrue(problems.joinToString("\n"), problems.isEmpty())

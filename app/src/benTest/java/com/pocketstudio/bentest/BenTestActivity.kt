@@ -282,6 +282,8 @@ fun BenTestScreen(etat: Robot.Etat, granted: List<Triple<String, String, Boolean
                     Text("Écoute au micro : environ 5 minutes, téléphone posé, pièce calme. Le robot écoute le haut-parleur avec le micro.", color = Neon.TextSecondary)
                     OutlinedButton(onClick = { micro = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("bentest_micro")) { Text("Écoute au micro") }
                     OutlinedButton(onClick = { liste = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("bentest_retest")) { Text("Retester les corrections") }
+                    Text(Retest.texteCorrectifs(candidats.associate { it.id to it.feu }), color = Neon.TextSecondary, modifier = Modifier.testTag("bentest_correctifs_compte"))
+                    OutlinedButton(onClick = { actions.startRetest(ScenariosTour10.CORRECTIFS.toSet()) }, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("bentest_correctifs")) { Text("Contrôler les correctifs") }
                 }
                 if (etat.interrompu != null || etat.verdict != null) {
                     OutlinedButton(onClick = actions.reset, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("bentest_recommencer")) { Text("Tout recommencer") }

@@ -2303,6 +2303,8 @@ abstract class HumanTester(private val seat: String) {
     internal fun remixHeard(v: RhythmViewModel): String? {
         val r = v.project.value.remix
         if (r.setId == null) return null
+        // Tour 11, T5-Cb-67: the song's column muted in the Live mutes its channel (Tour5AppProof4Test), whatever its parts say.
+        if (com.pocketstudio.model.SongPart.REMIX in v.liveMuted.value) return "la chanson « ${r.name} » est coupée dans le Live"
         if (v.stemOverview.value == null) return "la chanson « ${r.name} » du Remix ne s'entend pas encore (ses pistes se chargent)"
         val solo = r.stems.any { it.solo }
         val heard = Demucs.STEMS.indices.filter { i -> val m = r.stems[i]; (if (solo) m.solo else !m.mute) && m.volume > 0.01f }

@@ -1,5 +1,6 @@
 package com.pocketstudio.app.nav
 
+import com.pocketstudio.app.oneMore
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -113,7 +114,7 @@ class Tour6GuideCoversTest {
     fun thePlusPageOpenedFromTheTopBarIsNotUnderTheOpenGuideWithBigText() {
         start(simple = true, scale = 1.3f)
         openGuide()
-        shell.tap("top_more")
+        shell.tap(compose.oneMore())
         assertTrue("the Plus page shows", shell.reached(3_000) { shell.has("plus_projects") })
         shell.idle(600)
         val under = underThePanel()

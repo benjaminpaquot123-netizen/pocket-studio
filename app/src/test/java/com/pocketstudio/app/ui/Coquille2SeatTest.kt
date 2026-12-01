@@ -1,5 +1,6 @@
 package com.pocketstudio.app.ui
 
+import com.pocketstudio.app.oneMore
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
@@ -110,7 +111,7 @@ class Coquille2SeatTest : HumanTester("coquille2") {
         act("touche ${projects.first} ${projects.second}")
         tap("project_$song")
         repeat(4) { act("attends 1") }
-        tap("top_more"); tap("top_projects")
+        tap(compose.oneMore()); tap("top_projects")
         tap("project_$live")
         repeat(4) { act("attends 1") }
         assertTrue("the Live project is not the one open", rhythm()!!.projectId == live)
@@ -306,7 +307,7 @@ class Coquille2SeatTest : HumanTester("coquille2") {
         begin(SeatOptions.parse(mapOf("lang" to "fr", "device" to "phone", "font" to "100", "mode" to "simple")).first)
         amenee("premier-morceau", java.io.File("build/coquille2-journal.txt"))
         val song = rhythm()!!.projectId
-        tap("top_more")
+        tap(compose.oneMore())
         // The list is read when the model is made (correctif P4b): this one as just made, its next read held.
         projectsModel().apply { beforeOperationForTest = { kotlinx.coroutines.delay(600) }; listNotReadYetForTest() }
         tap("top_projects")
@@ -328,7 +329,7 @@ class Coquille2SeatTest : HumanTester("coquille2") {
         begin(SeatOptions.parse(mapOf("lang" to "fr", "device" to "phone", "font" to "100", "mode" to "simple")).first)
         amenee("premier-morceau", java.io.File("build/coquille2-journal.txt"))
         val song = rhythm()!!.projectId
-        tap("top_more")
+        tap(compose.oneMore())
         // The list is read when the model is made (correctif P4b): this one as just made, its next read held.
         projectsModel().apply { beforeOperationForTest = { kotlinx.coroutines.delay(40_000) }; listNotReadYetForTest() }
         tap("top_projects")

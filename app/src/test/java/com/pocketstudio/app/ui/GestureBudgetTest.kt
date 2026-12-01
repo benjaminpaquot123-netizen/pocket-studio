@@ -1,5 +1,6 @@
 package com.pocketstudio.app.ui
 
+import com.pocketstudio.app.oneShare
 import android.app.Application
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
@@ -271,7 +272,7 @@ class GestureBudgetTest {
             }
         }
         compose.withinGestures("Partager", 2) {
-            tap("top_share")
+            tap(compose.oneShare())
             tap("share_go")
         }
         assertEquals(1, shared)

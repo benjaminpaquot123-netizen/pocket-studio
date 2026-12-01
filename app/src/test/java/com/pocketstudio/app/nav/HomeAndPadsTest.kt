@@ -1,5 +1,6 @@
 package com.pocketstudio.app.nav
 
+import com.pocketstudio.app.oneMore
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
@@ -202,7 +203,7 @@ class HomeAndPadsTest {
     fun backGoesFromTheProjectHomeThenOut() {
         h.start(simple = true)
         // A page of the project first (« Ma voix »): Retour closes it.
-        tap("top_more")
+        tap(compose.oneMore())
         tap("plus_voice")
         back()
         compose.onNodeWithTag("tab_simple_Morceau").assertIsDisplayed()
@@ -224,7 +225,7 @@ class HomeAndPadsTest {
     @Test
     fun theSimpleMenuLeadsHome() {
         h.start(simple = true)
-        tap("top_more")
+        tap(compose.oneMore())
         compose.onNodeWithTag("plus_remix").assertTextContains("Remix")
         tap("plus_home")
         compose.onNodeWithTag("launch").assertIsDisplayed()

@@ -1,5 +1,6 @@
 package com.pocketstudio.app.human
 
+import com.pocketstudio.app.oneMore
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.hasTestTag
@@ -240,7 +241,7 @@ class Tour5BloquantsTest : HumanTester("bloquants") {
         repeat(4) { if (centerOf("launch_continue") == null) act("retour") }
         waitFor("the home screen after « Créer et écouter »") { centerOf("launch_continue") != null }
         tap("launch_continue")
-        tap("top_more")
+        tap(compose.oneMore())
         tap("plus_projects")
         tap("project_menu_$id")
         tap("project_delete_$id")

@@ -1,5 +1,6 @@
 package com.pocketstudio.app.export
 
+import com.pocketstudio.app.oneShare
 import androidx.compose.ui.test.hasTestTag
 import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.app.human.BenchWindows
@@ -61,7 +62,7 @@ class Tour8ShareListenAndPartsTest : HumanTester("t8-share") {
         tap("add_part_0")
         act("attends 1")
         // The Mode simple's « Partager » tab (BenchShareTest), else the top bar's.
-        tap(listOf("tab_simple_Envoyer", "tab_Envoyer").firstOrNull { centerOf(it) != null } ?: "top_share")
+        tap(listOf("tab_simple_Envoyer", "tab_Envoyer").firstOrNull { centerOf(it) != null } ?: compose.oneShare())
         waitFor("the share sheet") { reachTag("share_listen") != null }
         act("attends 1")
     }

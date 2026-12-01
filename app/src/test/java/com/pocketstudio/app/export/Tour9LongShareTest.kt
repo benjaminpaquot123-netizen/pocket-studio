@@ -1,5 +1,6 @@
 package com.pocketstudio.app.export
 
+import com.pocketstudio.app.oneShare
 import android.content.Intent
 import android.media.MediaFormat
 import android.os.Looper
@@ -112,7 +113,7 @@ class Tour9LongShareTest {
             session.edit { StudioDrums.withDnbKit(TutoTarget.of("jump_up")!!.song.copy(name = "Mon projet 1")) }
         })
         pass(1500)
-        tap("top_share")
+        tap(compose.oneShare())
         assertTrue("« Partager » in sight", shown("share_go"))
         // A loaded machine: the song takes 30 s to make.
         engine.renderMs = 30_000
@@ -122,7 +123,7 @@ class Tour9LongShareTest {
         // The seat touched « Partager » again while it was made (three touches in all).
         repeat(2) {
             pass(5_000)
-            if (shown("top_share")) runCatching { tap("top_share") }
+            if (shown(compose.oneShare())) runCatching { tap(compose.oneShare()) }
             if (shown("share_go")) runCatching { tap("share_go") }
         }
         val until = System.currentTimeMillis() + 120_000

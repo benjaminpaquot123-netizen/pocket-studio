@@ -66,9 +66,10 @@ class BenchSelfTest : HumanTester("selftest") {
         val later = lineAt("welcome_later")
         check("Plus tard" in later && !later.startsWith("bouton"), later, "a sentence with no frame is no « bouton »")
         amenee(AMENEE_SONG, java.io.File.createTempFile("screentext", ".txt").apply { deleteOnExit() })
-        // ⋮ alone at the top: its glyph, not « Plus de choix » (nowhere on the screen: no word of it is drawn).
-        val more = lineAt("top_more")
-        check(Regex("^icône ⋮ @ \\d+,\\d+$").matches(more), more, "⋮ written as drawn")
+        // ⋮ at the thumb (MISC-07: its only place upright): its glyph and the word drawn under it, « Plus »,
+        // not TalkBack's « Plus de choix » (nowhere on the screen: no word of it is drawn).
+        val more = lineAt("thumb_more")
+        check(Regex("^icône ⋮ « Plus » @ \\d+,\\d+$").matches(more), more, "⋮ written as drawn")
         val lines = screenLines()
         lines.filter { "Plus de choix" in it }.forEach { check(false, it, "TalkBack's name of ⋮ on the screen") }
         // A link row (« Mes fichiers », recette tel-03): drawn filled, a folder before its words, the chevron › after.

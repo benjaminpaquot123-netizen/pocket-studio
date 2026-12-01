@@ -47,6 +47,11 @@ python3 -I scripts/bench/test_ultra_bench.py >"$lot/selftest-scripts.log" 2>&1 |
 [ ! -f scripts/bench/test_constate.py ] || python3 -I scripts/bench/test_constate.py >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, constate (voir $lot/selftest-scripts.log)"
 [ ! -f scripts/bench/test_plan_couvre.py ] || python3 -I scripts/bench/test_plan_couvre.py >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, plan-couvre (voir $lot/selftest-scripts.log)"
 [ ! -f scripts/bench/test_porte_paquet.py ] || python3 -I scripts/bench/test_porte_paquet.py >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, porte-paquet (voir $lot/selftest-scripts.log)"
+# Tour 11 (T11-B) guards: integration merges, open lots, intended judge gaps, closed verdicts (seconds each).
+[ ! -f scripts/bench/test_garde_integration.sh ] || bash scripts/bench/test_garde_integration.sh >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, garde-intégration (voir $lot/selftest-scripts.log)"
+[ ! -f scripts/bench/test_lots_ouverts.sh ] || bash scripts/bench/test_lots_ouverts.sh >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, lots ouverts (voir $lot/selftest-scripts.log)"
+[ ! -f scripts/bench/test_juge_voulus.py ] || python3 -I scripts/bench/test_juge_voulus.py >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, juge voulus (voir $lot/selftest-scripts.log)"
+[ ! -f scripts/bench/test_verdicts_fermes.py ] || python3 -I scripts/bench/test_verdicts_fermes.py >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, verdicts fermés (voir $lot/selftest-scripts.log)"
 # SELF-REL (tour 11): the release-signing gate on toy promise files (≈ 75 s, Gradle offline).
 [ ! -f scripts/bench/test_release_demandee.sh ] || bash scripts/bench/test_release_demandee.sh >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, release demandée (voir $lot/selftest-scripts.log)"
 # test_pre_vol.sh (≈ 6 min) is not played here: its place is the CI « Quick checks », through pre-vol.sh --ci --rapide

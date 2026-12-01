@@ -590,7 +590,8 @@ private fun StemsMedallion(color: Color, size: androidx.compose.ui.unit.Dp) {
 private fun Choice(icon: ImageVector, title: String, line: String, color: Color, onClick: () -> Unit, tag: String) {
     val shape = RoundedCornerShape(18.dp)
     Row(
-        Modifier.fillMaxWidth().heightIn(min = 80.dp).showcasePanel(shape)
+        // Tour 11, T11: 88 dp like the Remix, Pad Live and Défis cards around it (80: two shapes in one list).
+        Modifier.fillMaxWidth().heightIn(min = 88.dp).showcasePanel(shape)
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 12.dp)
             .testTag(tag),

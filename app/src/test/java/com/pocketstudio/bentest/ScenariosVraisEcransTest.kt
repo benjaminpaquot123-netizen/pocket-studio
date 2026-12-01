@@ -93,6 +93,16 @@ open class ScenariosVraisEcransTest {
             d.click(tag)
         }
 
+        /**
+         * « Mes projets » rows once its list is read: while « Chargement de la liste… » shows, the list has no row
+         * yet (the read runs off the main thread). Waited for on that sign, bounded, never on a fixed delay.
+         */
+        override fun tags(pattern: Regex): List<String> {
+            val end = System.currentTimeMillis() + 20_000
+            while (d.count("projects_loading", false) > 0 && System.currentTimeMillis() < end) d.idle(50)
+            return d.tags(pattern)
+        }
+
         override fun lire() = Sonde.Lecture(0, 0.2f, if (playing && !(muetKit && kitOuvert)) 0.5f else 0f, false, true, playing, cpuWorst = 0.3f, gapWorst = 1f)
         override fun ouvrirStudio() = Unit
 

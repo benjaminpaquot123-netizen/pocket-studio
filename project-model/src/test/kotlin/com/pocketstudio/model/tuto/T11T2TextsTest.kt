@@ -82,18 +82,22 @@ class T11T2TextsTest {
         val bad = mutableListOf<String>()
         for (lang in Lang.entries - Lang.FR) {
             val table = I18n.table(lang)
+            I18n.lang = lang
             for (fr in texts) {
                 val shown = table[fr]?.takeIf { it.isNotEmpty() } ?: continue
                 for (m in quoted.findAll(fr)) {
                     val name = m.groupValues[1].trim()
                     if (name.isEmpty() || name.any { it.isDigit() }) continue
                     val its = table[name]?.takeIf { it.isNotEmpty() } ?: continue
-                    if (!shown.contains(name, ignoreCase = true) && !shown.contains(its, ignoreCase = true)) {
+                    // A part (« Fin ») is shown under its section name (Japanese エンディング, not 終了).
+                    val part = com.pocketstudio.model.Scene.shownLabel(name)
+                    if (listOf(name, its, part).none { shown.contains(it, ignoreCase = true) }) {
                         bad += "${lang.code} « $name » → « $its » not in: $shown"
                     }
                 }
             }
         }
+        I18n.lang = Lang.FR
         assertTrue("${bad.size} quoted names missing:\n" + bad.joinToString("\n"), bad.isEmpty())
     }
 

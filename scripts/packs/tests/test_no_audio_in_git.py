@@ -1,5 +1,6 @@
 """The repository is public: no audio file is added to git (only lists, sums and scripts).
-The few sounds already tracked (party effects made in house, test fixtures) are frozen."""
+The few sounds already tracked (party effects made in house, test fixtures) are frozen.
+The one exception is named: the free kicks, CC0 from a lossless source, each listed in THIRD_PARTY.md."""
 import subprocess
 import unittest
 
@@ -45,6 +46,15 @@ FROZEN = {
     'scripts/bench/oracles-niveaux/pistes-separees/ne-tient-pas/etat/partage/Trois.flac',
     'scripts/bench/oracles-niveaux/projet-vide/tient/etat/partage/Vide.wav',
 }
+# Free kicks kept in the repository (docs/audits/ultra/KICKS-LIBRES.md): CC0 only, source, author and
+# licence in THIRD_PARTY.md. A new one enters here by name, never by folder or by extension.
+FREE_KICKS = {
+    'docs/sons/kicks-libres/bd_ada.wav',
+    'docs/sons/kicks-libres/bd_tek.wav',
+    'docs/sons/kicks-libres/elec_hollow_kick.wav',
+    'docs/sons/kicks-libres/sdbkit-kick.wav',
+    'docs/sons/kicks-libres/x0xproc1-kick.wav',
+}
 
 
 def git(*args):
@@ -59,11 +69,16 @@ class NoAudioInGit(unittest.TestCase):
     def test_status_has_no_audio(self):
         # Untracked, staged or modified: anything git would pick up (ignored files stay out).
         paths = [line[3:].split(' -> ')[-1].strip('"') for line in git('status', '--porcelain', '-uall').splitlines()]
-        self.assertEqual([], audio(paths))
+        self.assertEqual([], sorted(set(audio(paths)) - FREE_KICKS))
 
     def test_tracked_audio_is_only_the_frozen_party_sounds(self):
         tracked = audio(git('ls-files').splitlines())
-        self.assertEqual([], sorted(set(tracked) - FROZEN))
+        self.assertEqual([], sorted(set(tracked) - FROZEN - FREE_KICKS))
+
+    def test_free_kicks_are_credited(self):
+        third_party = (REPO / 'THIRD_PARTY.md').read_text(encoding='utf-8')
+        for path in sorted(FREE_KICKS):
+            self.assertIn(path.rsplit('/', 1)[-1], third_party)
 
 
 if __name__ == '__main__':

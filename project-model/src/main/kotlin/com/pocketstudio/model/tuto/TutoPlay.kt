@@ -125,8 +125,10 @@ object TutoPlay {
      * (tour 9, series 4, sweep « deja-fait-faux », 381 simple, 336 pro: Annuler took back the notes, the panel said
      * « rien à toucher » while the step was no longer done). Only for the step shown: a step reached again later keeps
      * its tick ([undone]), what the steps after it changed is not undoing it.
+     * Tour 10, V1: a "changed:…" step ticked while shown, its change taken back (the variation's hit removed): to do
+     * again, read against [base], what it watched when it began; null (a step reached ticked) keeps its tick.
      */
-    fun takenBack(step: TutoStep, p: Project, target: TutoTarget): Boolean =
+    fun takenBack(step: TutoStep, p: Project, target: TutoTarget, base: Any? = null): Boolean =
         undone(step, p, target) || !step.check.startsWith("changed:") && asksAGesture(step) && !done(step, p, target, null)
 
     /**

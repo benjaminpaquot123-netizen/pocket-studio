@@ -4,6 +4,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -22,6 +24,7 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.text.TextLayoutResult
@@ -40,6 +43,7 @@ import com.pocketstudio.app.nav.acidTechnoSong
 import com.pocketstudio.app.rhythm.AloneButton
 import com.pocketstudio.app.session.SongChordsStrip
 import com.pocketstudio.model.Channel
+import com.pocketstudio.model.SoundKind
 import com.pocketstudio.model.EffectType
 import com.pocketstudio.model.Insert
 import com.pocketstudio.model.Mixer
@@ -166,7 +170,34 @@ class Tour10CouleursLookTest {
 
     @Test
     fun noTextOverASliderAtFont130() {
-        openChain(Lang.FR)
+        RuntimeEnvironment.setFontScale(1.3f)
+        val channel = Channel(
+            inserts = Mixer.sanitizeInserts(listOf(Insert.of(EffectType.DISTORTION), Insert.of(EffectType.ECHO).copy(bypass = true), Insert.of(EffectType.OTT))),
+            sends = listOf(0.2f, 0f),
+        )
+        val actions = MixerActions(kindOf = { SoundKind.LEAD })
+        compose.setContent {
+            I18n.lang = this.lang
+            key(this.lang) {
+                PocketStudioTheme {
+                    Column(Modifier.fillMaxSize().background(Neon.Background).verticalScroll(rememberScrollState()).padding(12.dp)) { EffectsBox(2, channel, actions) }
+                }
+            }
+        }
+        val problems = ArrayList<String>()
+        for (l in listOf(Lang.FR, Lang.NL)) {
+            I18n.lang = l
+            lang = l
+            compose.waitForIdle()
+            compose.onNodeWithTag("fx_chip_2_0").performSemanticsAction(SemanticsActions.OnClick)
+            compose.waitForIdle()
+            problems += textsOverSliders().map { "$l $it" }
+        }
+        assertTrue(problems.distinct().joinToString("\n"), problems.isEmpty())
+    }
+
+    /** The texts drawn over a slider, its own value read inside it apart. */
+    private fun textsOverSliders(): List<String> {
         val all = compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.Text), useUnmergedTree = true).fetchSemanticsNodes()
         val sliders = compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.ProgressBarRangeInfo), useUnmergedTree = true)
             .fetchSemanticsNodes().map { it.boundsInRoot }
@@ -178,12 +209,11 @@ class Tour10CouleursLookTest {
             for (s in sliders) {
                 val w = minOf(r.right, s.right) - maxOf(r.left, s.left)
                 val h = minOf(r.bottom, s.bottom) - maxOf(r.top, s.top)
-                // The slider's own words (its value read inside it) are its, not text laid over it.
                 if (w > 1f && h > 1f && !(s.contains(r.topLeft) && s.contains(r.bottomRight.copy(x = r.right - 0.5f, y = r.bottom - 0.5f))))
                     problems += "« ${t.config[SemanticsProperties.Text].joinToString()} » $r over a slider $s"
             }
         }
-        assertTrue(problems.distinct().joinToString("\n"), problems.isEmpty())
+        return problems
     }
 
     @Test
@@ -234,7 +264,9 @@ class Tour10CouleursLookTest {
             }
         }
         compose.waitForIdle()
-        val cuts = CutWords.under(compose, "song_chords").filter { c -> c.tags.any { it == "song_chords_part_name" } }
+        val names = setOf("Refrain final avec la grande montée", "Couplet")
+        for (n in names) compose.onNodeWithText(n, substring = true, useUnmergedTree = true).assertExists()
+        val cuts = CutWords.under(compose, "song_chords").filter { it.text in names }
         assertTrue(cuts.joinToString("\n"), cuts.isEmpty())
     }
 

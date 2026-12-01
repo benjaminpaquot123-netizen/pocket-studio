@@ -1821,7 +1821,7 @@ fun SongMap(blocks: List<TutoMapBlock>, modifier: Modifier = Modifier, focus: St
     androidx.compose.ui.layout.Layout(content = {
       Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(tr("Énergie"), style = MaterialTheme.typography.labelSmall, color = curve)
-        Canvas(Modifier.fillMaxWidth().height(36.dp)) {
+        Canvas(Modifier.fillMaxWidth().height(36.dp).testTag("tuto_map_curve")) {
             val path = Path()
             var x = 0f
             blocks.forEachIndexed { i, b ->

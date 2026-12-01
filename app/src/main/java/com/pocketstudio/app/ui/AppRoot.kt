@@ -219,7 +219,8 @@ private val RECORD_BAR_TABS = setOf(AppTab.Rythme, AppTab.Acide, AppTab.Synthe)
  * Tour 11, F131-cov: whether the Sons tab's « Notes » view takes Back. Whatever lies over it (the timeline, the Guide,
  * a lit spot, the « ? » labels) closes first; only then does Back leave the notes.
  */
-internal fun synthBackOn(showTimeline: Boolean, guideOpen: Boolean, guideSpot: List<String>?, helpLabels: Boolean): Boolean = true
+internal fun synthBackOn(showTimeline: Boolean, guideOpen: Boolean, guideSpot: List<String>?, helpLabels: Boolean): Boolean =
+    !showTimeline && !guideOpen && guideSpot == null && !helpLabels
 
 private fun recordLabelOf(tab: AppTab, mic: Boolean, recording: Boolean): String =
     com.pocketstudio.app.record.recordLabelFor(null, mic, recording)
@@ -3236,6 +3237,7 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
 WithPartHeader(rhythmVm, simple, shown = !rollFirst) { partModifier ->
                                                         SynthScreen(
                                 modifier = partModifier,
+                                backOn = synthBackOn(showTimeline, guideOpen, guideSpot, helpLabels),
                                 record = { compact ->
                                     com.pocketstudio.app.record.RecordBar(
                                         com.pocketstudio.app.record.recordBarUi(rhythmVm, tr("Enregistrer ma mélodie"), com.pocketstudio.app.record.TakeSource.KEYS),

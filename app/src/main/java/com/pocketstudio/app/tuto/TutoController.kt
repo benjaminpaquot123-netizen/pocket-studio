@@ -1149,8 +1149,6 @@ class TutoController(
         /** The bars of a tutorial example (each half of a before / after). */
         const val EXAMPLE_BARS = 8
 
-        /** How much a knob goes up to count as turned (as [TutoChecks.done] counts it). */
-
         /** The key step's own sheet (« Gamme » and « Tonique »). */
         const val KEY_SPOT = "tuto.key"
         /** The song's « Ajouter : » buttons ([com.pocketstudio.app.guide.GuideNav]). */

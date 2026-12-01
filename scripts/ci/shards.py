@@ -445,6 +445,20 @@ def cmd_check(args):
     return 1 if problems or red else 0
 
 
+def seat_classes(test_dir=None):
+    """Fully qualified names of the concrete subclasses of HumanTester under app/src/test: each inherits the seat
+    entry point « drive », which skips (assumeTrue, only with -Phuman.dir) in every CI run, so each belongs in
+    KNOWN_SKIPS (2026-12-01, correctif P5: four new seats of tour 10 were missing and turned the check red)."""
+    root = test_dir or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "app", "src", "test")
+    found = set()
+    for path in glob.glob(os.path.join(root, "**", "*.kt"), recursive=True):
+        text = open(path, encoding="utf-8").read()
+        pkg = re.search(r"(?m)^package\s+([\w.]+)", text)
+        for m in re.finditer(r"(?m)^(?!.*\babstract\b).*?\bclass\s+(\w+)\s*:\s*HumanTester\(", text):
+            found.add(f"{pkg.group(1)}.{m.group(1)}" if pkg else m.group(1))
+    return found
+
+
 def cmd_selftest(_args):
     """The split is a partition, stable and balanced; the check sees a lost class, a class run twice and a red test."""
     fails = []
@@ -552,11 +566,21 @@ def cmd_selftest(_args):
                        known_ignored={"com.x.T05Test": 1})[0] == 0)
             expect("check: a known skip passes", run("skip-known", skips={"com.x.T05Test": 1},
                                                      known={"com.x.T05Test": 1})[0] == 0)
+            # The skip that turned CI 46693534913 red: a seat of tour 10, an assumption, measured once per run.
+            seat = "com.pocketstudio.app.human.Tour10L5NoticeScreenTest"
+            expect("check: the assumption skip of a tour 10 seat (Tour10L5NoticeScreenTest) passes with the real list",
+                   run("t10-seat", skips={"com.x.T05Test": 1},
+                       known={"com.x.T05Test": 1} if seat in KNOWN_SKIPS else {})[0] == 0)
         finally:
             sys.stdout = real_stdout
             devnull.close()
             if summary_env is not None:
                 os.environ["GITHUB_STEP_SUMMARY"] = summary_env
+    seats = seat_classes()
+    expect("known skips: the seat scan finds the seats of app/src/test", len(seats) >= 4)
+    missing = sorted(seats - set(KNOWN_SKIPS))
+    expect(f"known skips: every seat (concrete HumanTester) is in KNOWN_SKIPS, missing: {', '.join(missing)}",
+           not missing)
     for label in fails:
         print(f"FAIL {label}")
     print(f"shards selftest: {'OK' if not fails else f'{len(fails)} failure(s)'}")

@@ -2,7 +2,7 @@ package com.pocketstudio.bentest
 
 import com.pocketstudio.app.journey.Journey
 import com.pocketstudio.app.journey.JourneyDriver
-import com.pocketstudio.app.journey.Rect
+import androidx.compose.ui.geometry.Rect
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule

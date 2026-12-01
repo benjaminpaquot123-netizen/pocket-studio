@@ -524,8 +524,7 @@ private fun InProject(ui: RemixUi, actions: RemixActions, openBoard: () -> Unit,
         if (r.songBpm > 0 && kotlin.math.abs(ui.projectBpm - r.songBpm) > 0.05) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    if (r.followTempo) tr("Le morceau (%.1f BPM) suit le tempo du projet (%.1f BPM), sans changer de hauteur.", r.songBpm, ui.projectBpm)
-                    else tr("Le projet est à %.1f BPM, le morceau à %.1f : les pistes gardent leur vitesse et se décalent.", ui.projectBpm, r.songBpm),
+                    tempoLine(r.followTempo, r.songBpm, ui.projectBpm),
                     style = MaterialTheme.typography.bodySmall, color = if (r.followTempo) Neon.TextSecondary else Neon.Amber,
                     modifier = Modifier.weight(1f),
                 )
@@ -943,6 +942,11 @@ private fun Waveform(peaks: FloatArray, playhead: Float, start: Float, dimmed: B
 }
 
 
+
+/** The line under a song in the project: its tempo against the song's (G-7). */
+internal fun tempoLine(followTempo: Boolean, songBpm: Double, projectBpm: Double): String =
+    if (followTempo) tr("Le morceau (%.1f BPM) suit le tempo du projet (%.1f BPM), sans changer de hauteur.", songBpm, projectBpm)
+    else tr("Le projet est à %.1f BPM, le morceau à %.1f : les pistes gardent leur vitesse et se décalent.", projectBpm, songBpm)
 
 /** Step 5a: the song's colour, the same on every screen (its chip in Sons, its folder in Structure, its strip, its Live column). */
 val SONG_COLOR = androidx.compose.ui.graphics.Color(0xFFBA68C8)

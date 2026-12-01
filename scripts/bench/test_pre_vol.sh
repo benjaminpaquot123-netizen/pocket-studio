@@ -538,7 +538,7 @@ lot10() { # <zone> <report's extra lines> <file> …: a lot of batch 10, its fil
 lot10 g3a "fichiers: src/g3/" src/g3/commun.txt src/g3/a.txt
 lot10 g3b "fichiers: src/g3/" src/g3/commun.txt
 expect "G3: two open lots on one file: refused" 1 "deux lots ouverts touchent « src/g3/commun.txt » : eq/tour-9-g3a et eq/tour-9-g3b" non tour-9 g3b
-git checkout -q -b eq/tour-9-g3c eq/tour-9-g3a && echo c > src/g3/c.txt && git add src/g3/c.txt && git commit -q -m "stacked on g3a"
+git checkout -q -b eq/tour-9-g3c eq/tour-9-g3a && echo c > src/g3/c.txt && git add src/g3/c.txt && git commit -q -m "stacked on g3a" && git checkout -q fx-int
 rc=0; out="$(scripts/bench/lots-ouverts.sh tour-9 --branche eq/tour-9-g3c 2>&1)" || rc=$?
 [ "$rc" -eq 0 ] && echo "vert  G3: a lot stacked on another does not bring that one's files" || { reds=$((reds + 1)); echo "ROUGE G3: stacked lot: exit $rc: $out"; }
 rc=0; out="$(scripts/bench/lots-ouverts.sh tour-9 --libres src/g3/a.txt 2>&1)" || rc=$?

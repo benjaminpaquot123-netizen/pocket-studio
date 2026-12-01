@@ -236,6 +236,18 @@ free_gb="$(df -BG --output=avail . | tail -1 | tr -dc 0-9)"
 last_count="$(c="$(git log -1 --format=%H --grep='^Portal traces of the merge ' HEAD -- "$traces_root" 2>/dev/null)"; [ -z "$c" ] || git show "$c" -- "$traces_root" 2>/dev/null | sed -n 's/^+chantier : \([0-9][0-9]*\) écart.*/\1/p' | tail -1)"
 [ -z "$last_count" ] || echo "  …       juge du chantier : $last_count écarts à la dernière trace du portail ; le portail annule la fusion d'un lot qui le fait monter (à partir du paquet 4, non contrôlé ici)"
 
+# PLAN-TOUR-10 § 9.2, G15 (from batch 10): the portal runs Gradle here; without an Android SDK on the disk its tests
+# never run (« classe n'a pas tourné », 2026-11-25). ANDROID_HOME, else ANDROID_SDK_ROOT, else local.properties.
+sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+[ -n "$sdk" ] || sdk="$(sed -n 's/^sdk\.dir=//p' local.properties 2>/dev/null | tail -1)"
+if [ -n "$sdk" ] && [ -d "$sdk/platforms" ]; then
+  ok "SDK Android sur le disque ($sdk)"
+else
+  where=""; [ -z "$sdk" ] || where=" ($sdk sans dossier platforms/)"
+  rule_from 10 "SDK Android introuvable$where : les tests Gradle du portail ne tourneraient pas" \
+    "export ANDROID_HOME=/opt/android-sdk (le dossier qui contient platforms/), ou une ligne « sdk.dir=<ce dossier> » dans local.properties, puis relancer le pré-vol"
+fi
+
 head="$(git rev-parse HEAD)" # moves on, in memory, as each clean zone is merged
 for zone in "$@"; do
   branch="eq/$tour-$zone"
@@ -341,6 +353,59 @@ for zone in "$@"; do
         "dans docs/audits/ultra/corrections.tsv, le lot n'écrit que « tenté » (avec son commit et sa preuve dans la colonne test : l'id du rejeu, ou Classe#méthode) ; « rejoué », le portail le pose lui-même après la fusion quand la preuve tient ; « constaté », le chef d'après la ligne « corrigé » d'un siège de contrôle ; la phrase d'acceptation et le siège d'origine restent ceux du trieur"
     done <<< "$why"
   fi
+  # PLAN-TOUR-10 § 9.2, G3 (from batch 10): one file, one open lot (scripts/bench/lots-ouverts.sh).
+  if [ -x scripts/bench/lots-ouverts.sh ] && ! why="$(scripts/bench/lots-ouverts.sh "$tour" --base "$head" --branche "$branch" 2>&1)"; then
+    rule_from 10 "${why#lots-ouverts : }" "un fichier = un seul lot ouvert : le second lot attend l'entrée du premier, ou retire ce fichier de sa liste"
+  fi
+  # G4 and G11 (from batch 10, rule « lot-fichiers »): only for lots whose base's pre-flight already holds the rule;
+  # a branch in flight when the rule came is only told.
+  flight=""
+  git show "$base:scripts/bench/pre-vol.sh" 2>/dev/null | grep -qF 'rule « lot-fichiers »' || flight=" (branche en vol, partie avant la règle : seulement dit)"
+  rule_lot() { if [ -n "$flight" ]; then warn "$1$flight" "$2"; else rule_from 10 "$1" "$2"; fi; }
+  report_text="$(git show "$branch:$report" 2>/dev/null)" || report_text=""
+  # G4: every file of the diff (docs/ excepted) is on the report's « fichiers: » line(s): paths, folders « dir/ » or
+  # patterns « src/*.kt », separated by commas or spaces.
+  listed="$(printf '%s\n' "$report_text" | sed -n 's/^[-* ]*[Ff]ichiers *: *//p' | tr ',`' '  ' | tr -s ' ' '\n' | grep .)"
+  changed_files="$(git diff --name-only "$base" "$branch" | grep -v '^docs/')"
+  if [ -n "$changed_files" ] && [ -z "$listed" ]; then
+    rule_lot "pas de ligne « fichiers: » dans $report : la liste des fichiers du lot n'est pas écrite" \
+      "ajouter « fichiers: <chemin>, <dossier/>, … » (les fichiers de la fiche) dans $report, commité dans la branche"
+  elif [ -n "$changed_files" ]; then
+    outside=""
+    while IFS= read -r f; do
+      hit=0
+      while IFS= read -r pat; do
+        # shellcheck disable=SC2053
+        if [ "$f" = "$pat" ] || { [ "${pat%/}" != "$pat" ] && [ "${f#"$pat"}" != "$f" ]; } || [[ "$f" == $pat ]]; then hit=1; break; fi
+      done <<< "$listed"
+      [ "$hit" -eq 1 ] || outside="$outside $f"
+    done <<< "$changed_files"
+    [ -z "$outside" ] || rule_lot "fichier(s) hors de la liste « fichiers: » du rapport :$outside" \
+      "retirer ces changements de la branche, ou écrire « bloqué » au chef : il réécrit la fiche (hors liste, on ne touche à rien)"
+  fi
+  # G11: a lot that touches engine/ writes what it measured before (« mesure avant: »).
+  if [ -n "$(git diff --name-only "$base" "$branch" -- engine/)" ] && ! printf '%s\n' "$report_text" | grep -qiE '^[-* ]*mesure avant *:'; then
+    rule_lot "le lot touche engine/ sans ligne « mesure avant: » dans $report" \
+      "mesurer AVANT de changer le moteur (scripts/live-bench.sh, export, test du moteur) et écrire « mesure avant: <ce qui a été mesuré, chiffre> » dans $report"
+  fi
+  # G6 (at once): no audio outside the white list, no file over 5 MB, no secret in an added line. Our own check:
+  # gitleaks (MIT), git-secrets and trufflehog are not installed here nor in the CI and know nothing of audio files.
+  # White list (frozen 2026-12-01): audio the integration already tracks, and docs/sons/kicks-libres/ (eq/kicks-libres-moteur).
+  while IFS= read -r f; do
+    [ -n "$f" ] || continue
+    size="$(git cat-file -s "$branch:$f" 2>/dev/null || echo 0)"
+    [ "$size" -le 5242880 ] || bad "fichier de plus de 5 Mo : $f ($((size / 1048576)) Mo)" "le retirer de la branche et de son historique : le dépôt est public, rien de lourd n'y entre"
+    case "${f,,}" in
+      *.wav|*.mp3|*.flac|*.zip)
+        if ! git cat-file -e "$head:$f" 2>/dev/null && [ "${f#docs/sons/kicks-libres/}" = "$f" ]; then
+          bad "fichier audio hors liste blanche : $f" "le retirer de la branche et de son historique : dépôt public, jamais une chanson de Benjamin, un son de pack ou un nom de vendeur"
+        fi ;;
+    esac
+  done < <(git diff --name-only --diff-filter=AM "$base" "$branch")
+  secret_re='gh''p_[A-Za-z0-9]{36}|-----BEGIN [A-Z ]*PRIVATE ''KEY-----|SIGNING_''PASSWORD *[=:] *["'"'"']?[^$"'"'"'[:space:]{]{6,}'
+  secret="$(git diff "$base" "$branch" | grep '^+' | grep -v '^+++' | grep -cE "$secret_re")"
+  [ "$secret" -eq 0 ] || bad "motif de secret dans $secret ligne(s) ajoutée(s) (jeton GitHub, clé privée ou SIGNING_PASSWORD écrit en clair)" \
+    "retirer la ligne de la branche ET de son historique, puis changer ce secret : le dépôt est public"
   links="$(git ls-tree -r "$branch" | awk '$1 == "120000" {print $4}' | tr '\n' ' ')"
   [ -z "$links" ] || bad "lien(s) symbolique(s) commité(s) : $links" "git rm --cached ces liens (les sous-modules liés de l'atelier ne se committent jamais)"
 

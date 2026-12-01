@@ -88,6 +88,13 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
     /** Tests: runs inside each operation, before it touches the catalog. */
     internal var beforeOperationForTest: suspend (String) -> Unit = {}
 
+    /**
+     * Tests: this model as one made a moment ago, its list not read yet (« loading », nothing listed). Since the list is
+     * read when the model is made (P4b), a hook set afterwards held nothing; the next read, held by
+     * [beforeOperationForTest], ends it.
+     */
+    internal fun listNotReadYetForTest() = _state.update { it.copy(projects = emptyList(), trash = emptyList(), loading = true) }
+
     private val _state = MutableStateFlow(ProjectsUi())
     val state: StateFlow<ProjectsUi> = _state.asStateFlow()
 

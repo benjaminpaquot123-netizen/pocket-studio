@@ -162,19 +162,12 @@ fun ModeCards(mark: Pair<Boolean, String>?, tuto: Boolean = false, wide: Boolean
 private fun ModeCard(simple: Boolean, title: String, line: String, tuto: String?, mark: String?, modifier: Modifier, onClick: () -> Unit) {
     val color = if (simple) SIMPLE_COLOR else Neon.Cyan
     val shape = RoundedCornerShape(18.dp)
-    BoxWithConstraints(
-        modifier.heightIn(min = 120.dp)
-            .showcasePanel(shape, accent = color.copy(alpha = 0.85f), edge = if (mark != null) 2.dp else 1.5.dp, wash = 0.15f)
-            .clickable(role = Role.Button, onClick = onClick)
-            .padding(16.dp)
-            .testTag(if (simple) "mode_card_simple" else "mode_card_pro"),
-        contentAlignment = Alignment.CenterStart,
-    ) {
-        // The words' room in « 100 % text » dp: below 170 dp the picture leaves its place to them.
-        val picture = (maxWidth - PICTURE_ROOM) / maxOf(1f, LocalDensity.current.fontScale) >= 170.dp
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-            if (picture) ModePicture(simple, color)
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    // A plain Layout, not BoxWithConstraints: side by side on a tablet the cards take their height from intrinsics
+    // (Row.height(IntrinsicSize.Min)), which a subcomposition cannot give.
+    androidx.compose.ui.layout.Layout(
+        content = {
+            ModePicture(simple, color)
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(
                         title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, color = color,
@@ -198,6 +191,28 @@ private fun ModeCard(simple: Boolean, title: String, line: String, tuto: String?
                     autoSize = WholeWordsAutoSize(10.sp, MaterialTheme.typography.bodyMedium.fontSize),
                 )
             }
+        },
+        modifier = modifier.heightIn(min = 120.dp)
+            .showcasePanel(shape, accent = color.copy(alpha = 0.85f), edge = if (mark != null) 2.dp else 1.5.dp, wash = 0.15f)
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(16.dp)
+            .testTag(if (simple) "mode_card_simple" else "mode_card_pro"),
+    ) { ms, c ->
+        // The words' room in « 100 % text » dp: below 170 dp the picture leaves its place to them.
+        val picture = c.hasBoundedWidth && (c.maxWidth.toDp() - PICTURE_ROOM) / maxOf(1f, fontScale) >= 170.dp
+        val gap = 16.dp.roundToPx()
+        val pic = if (picture) ms[0].measure(androidx.compose.ui.unit.Constraints()) else null
+        val room = if (c.hasBoundedWidth) c.maxWidth - (pic?.let { it.width + gap } ?: 0) else androidx.compose.ui.unit.Constraints.Infinity
+        val words = ms[1].measure(
+            androidx.compose.ui.unit.Constraints(
+                minWidth = if (c.hasBoundedWidth) room.coerceAtLeast(0) else 0, maxWidth = room.coerceAtLeast(0), maxHeight = c.maxHeight,
+            ),
+        )
+        val w = if (c.hasBoundedWidth) c.maxWidth else (pic?.let { it.width + gap } ?: 0) + words.width
+        val h = maxOf(words.height, pic?.height ?: 0, c.minHeight).coerceAtMost(c.maxHeight)
+        layout(w, h) {
+            pic?.place(0, (h - pic.height) / 2)
+            words.place(pic?.let { it.width + gap } ?: 0, (h - words.height) / 2)
         }
     }
 }

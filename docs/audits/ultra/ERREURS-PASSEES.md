@@ -1,0 +1,156 @@
+# Erreurs du passé : chacune avec sa règle et son garde-fou
+
+Demande de Benjamin (2026-12-01). Écrit par le lecteur-trieur du plan du tour 10, revu à l'aveugle (`PLAN-TOUR-10.md` § 10).
+
+**À tenir à jour** : à chaque erreur nouvelle (du chef ou d'une équipe), le chef ajoute une ligne ici, avec sa règle et
+son garde-fou. Une erreur sans garde-fou reçoit un numéro G dans le plan du tour, ou la mention « règle seulement »
+quand aucun script du dépôt ne peut la voir.
+
+Lecture de la dernière colonne :
+- **présent** : un test ou un script refuse l'erreur tout seul ;
+- **partiel** : le garde-fou existe, mais il se contourne ou personne ne l'appelle ;
+- **absent** : rien ne l'empêche aujourd'hui. « → G n » = le garde-fou à créer (lot L7 de `PLAN-TOUR-10.md` § 9.2) ;
+  « règle seulement » = un geste du chef hors du dépôt, tenu par le texte de `PLAN-TOUR-10.md` § 8.2.
+
+Sources : `docs/DECISIONS.md`, `docs/PROGRESS.md`, `docs/REVIEW.md`, `docs/RETOURS.md`, `docs/audits/ultra/METHODE-V4.md`,
+`BOOST-ECO.md`, `docs/audits/AUDIT-ULTRA.md` § 13, `docs/audits/METHODE-AUDIT-COMPLET.md`, les scripts de `scripts/bench/` et `scripts/ci/`.
+
+## 1. CI rouges répétées ou mal lues
+
+| Erreur | Date | Règle et endroit où elle est écrite | Garde-fou |
+| --- | --- | --- | --- |
+| CI relancée telle quelle sur un commit déjà rouge | non datée | CLAUDE.md, « CI rouge : lire les journaux, corriger, relancer » | **absent** : `pre-vol.sh:112-118` le dit, mais c'est un garde mort (`ci-etat.sh:81` écrit une tabulation, le pré-vol attend une espace) → défaut B1 (lot L5) |
+| Rouge commenté sans lire l'artefact | 2026-11-13 | CLAUDE.md, « devant une CI rouge, lire l'artefact » ; `METHODE-AUDIT-COMPLET.md` règle 8 | **partiel** : `scripts/bench/ci-rouge.sh` existe, aucun script ne l'appelle → appelé par `ci-attente.sh` (G8) |
+| Test rouge hérité d'un voisin pris pour un rouge du lot (BenchPristine) | 2026-11-09 | `METHODE-AUDIT-COMPLET.md` règle 8 (« classes d'avant ») | **partiel** : `ci-rouge.sh` montre les classes d'avant, à la main → G8 |
+| Même échec relancé cinq fois sans alerte (rejeux) ; deuxième échec du tuto sans alerte | 2026-11-14, 2026-11-17 | CLAUDE.md, « même échec relancé 2 fois » ; DECISIONS 2026-11-17 | **partiel** : `alerte-repetition.py` + `pre-vol.sh:390` lisent l'état, personne n'appelle `note` → G1 |
+| Portail rouge « classe n'a pas tourné » : `ANDROID_HOME` vide, disque plein | 2026-11-25 | CLAUDE.md, surveillance (disque < 2 Go) | **partiel** : `porte-paquet.sh` refuse sous 8 Go, `pre-vol.sh:231` prévient sous 4 Go ; `ANDROID_HOME` jamais vérifié → G15 |
+| Limite d'un job de CI allongée (75 → 110 min) au lieu de le découper | 2026-11-12 | CLAUDE.md, « CI rapide » : « on n'allonge jamais sa limite » | **présent** : `scripts/ci/shards.py policy` (joué dans « Quick checks ») |
+
+## 2. CI vertes qui attendent, heures creuses
+
+| Erreur | Date | Règle et endroit où elle est écrite | Garde-fou |
+| --- | --- | --- | --- |
+| Deux CI vertes ont attendu 36 minutes | 2026-11-18 | CLAUDE.md, « Rythme de croisière » : « aucune CI verte n'attend » | **absent** → G8 (`ci-attente.sh`) |
+| Une seule discussion au travail pendant une heure de CI | 2026-11-18 | CLAUDE.md, « jamais d'heure creuse » | **absent** : règle seulement (file d'attente dans `EN-COURS.md`, § 8.2) |
+| Machine bloquée deux heures par un téléchargement | 2026-11-13 | CLAUDE.md, « ne jamais attendre pour rien » | **absent** : règle seulement (téléchargement hors du chef, dans une discussion à part) |
+| Lots qui courent après la tête : 81 fusions de l'intégration pour 38 entrées | 2026-11-15 | `METHODE-V4.md` § 4.2 | **partiel** : `fusion-touche-lot.sh` existe, les lots ne l'appellent pas → règle du § 8.2 (« le paquet part sans le retardataire ») |
+
+## 3. Fusions ratées, base rouge
+
+| Erreur | Date | Règle et endroit où elle est écrite | Garde-fou |
+| --- | --- | --- | --- |
+| Fusion à la main hors portail (`1656c7932`) ; intégration locale fusionnée en plein portail | 2026-11-13, 2026-11-14 | CLAUDE.md, « on ne fusionne jamais autre chose que la tête poussée » ; le chef « fusionne seul, par le portail » | **partiel** : `portail-file.sh` fait la file, rien n'empêche un `git merge` à la main → G2 |
+| Lot entré avant son contrôle (flèches du tuto) | 2026-11-13 | CLAUDE.md, « un lot n'entre que si… » | **partiel** : `portail-file.sh`, contrôle du tuto au pré-vol ; contourné par `PS_JUGE_BOOST=1` (`pre-vol.sh:326-327`, `fusion-equipes.sh:154`) → G9 |
+| Plus de trois lots dans un paquet ; CI de paquet sautée | 2026-11-15 | CLAUDE.md, « paquets de trois lots au plus » | **présent** : `porte-paquet.sh`, `portail-file.sh`, `paquet-verifie.sh --ouvre` |
+| Entrée sur une base rouge | 2026-11-13 | `METHODE-AUDIT-COMPLET.md`, « rien n'entre sur une base rouge » | **présent** : `paquet-verifie.sh` (CI, juge, captures) |
+| Juge à 68 écarts au lieu de 8 (dossier `project-model` oublié) | 2026-11-13, 2026-11-14 | `docs/audits/AUDIT-ULTRA.md` § 13 | **présent** : `verifie-chantier.py`, `test_juge_dirs.py` (pré-vol et « Quick checks ») |
+| Correction entrée sans test rouge prouvé avant | 2026-11-13 | CLAUDE.md, « commit rouge avant la correction » | **partiel** : `pret.sh` n'est pas obligatoire ; le juge vérifie les paires au portail ; le garde-fou d'une discussion peut refuser le commit rouge (voir § 7) |
+
+## 4. Conflits de fichiers
+
+| Erreur | Date | Règle et endroit où elle est écrite | Garde-fou |
+| --- | --- | --- | --- |
+| Deux lots sur les mêmes fichiers (deux lots de traduction, cinq correcteurs sur un fichier, plusieurs lots sur un fichier en boost) | 2026-11-18, 2026-11-19, 2026-11-26 | CLAUDE.md, « un fichier = un seul lot ouvert » | **absent** → G3 (`lots-ouverts.sh`) |
+| Complément envoyé par message, qui ajoute un fichier hors de la fiche | 2026-11-27 | DECISIONS 2026-11-27 (« plus de complément qui ajoute un fichier ») | **absent** → G4, et règle du § 8.2 (« aucun complément par message ») |
+| Lot qui touche un fichier hors de sa liste (`LivePadsFullScreen.kt`, lot 4 ÉCRANS) | 2026-12-01 | CLAUDE.md, « hors de sa liste de fichiers, on ne touche à rien » | **absent** → G4 |
+| Décisions écrites par les lots dans `docs/DECISIONS.md` | 2026-11-13 | CLAUDE.md, le chef tient les décisions | **présent** : `fusion-equipes.sh:123-125` |
+
+## 5. « Corrigé » dit sans constat
+
+| Erreur | Date | Règle et endroit où elle est écrite | Garde-fou |
+| --- | --- | --- | --- |
+| Un constat sur huit ; huit lots du tuto fusionnés sans testeur | 2026-11-13 | CLAUDE.md, « corrigé seulement quand un testeur l'a constaté » | **partiel** : `fusion-equipes.sh:158-165` + `test_constate.py` ; le boost accepte ses propres lignes, et plus personne ne pose « constaté » depuis le 2026-11-29 → G9 et rejeux automatiques A1 |
+| Registre `corrections.tsv` jamais rempli | 2026-11-13 | `docs/audits/AUDIT-ULTRA.md` § 13.10 | **partiel** : `fusion-equipes.sh:297` pose « rejoué » ; les lots L1, L2, L4, L6, L7, L8 du tour 9 n'y sont pas → A1 le remplit |
+| Relecture qui classe « moyen » un défaut grave | 2026-11-13 | `METHODE-AUDIT-COMPLET.md` (relecture neuve) | **partiel** : `relecture-verdict.py` ne vérifie que la forme → règle seulement (le fond reste un jugement) |
+| Code changé après la relecture | 2026-11-14 | CLAUDE.md, « relecture neuve en dernier commit » | **présent** : `pre-vol.sh:257-271` |
+
+## 6. Banc qui ment
+
+| Erreur | Date | Règle et endroit où elle est écrite | Garde-fou |
+| --- | --- | --- | --- |
+| Banc non vérifié avant de mesurer (tours 0 à 5) | 2026-11-06 | CLAUDE.md, « l'outil de mesure se vérifie avant de mesurer » | **présent** : `scripts/bench/selftest.sh` |
+| Siège jugé sur le code d'avant le lot (kick) | 2026-11-13 | CLAUDE.md, « un siège joue un commit nommé et l'écrit » | **partiel** : ligne « code testé : <sha> » dans `sortie-de-siege.py` ; dort tant que les sièges IA sont suspendus (DECISIONS 2026-11-29), rien à créer |
+| Douze sièges arrêtés avant leur oracle | 2026-11-19 | `docs/audits/ultra/PLAN-NIVEAUX.md` (l'oracle lit un résultat précis) | **absent** → G10 |
+| Défaut imputé à l'appli alors que le banc le causait (export de 306 s) ; niveau non mesuré avant le lot (1,83 dB) | 2026-12-01 | CLAUDE.md, « un verdict "c'est le banc" se prouve par un test sans banc » ; « un rouge se mesure avant de se commenter » | **absent** → G11 |
+| Test vert d'office (`LightsFramePaceTest` sous Robolectric) | 2026-12-01 | CLAUDE.md, « tests qui vérifient vraiment quelque chose » | **absent** → REV-8 (lot L2) et règle commune du § 3 (un test de cadence rougit d'abord) |
+| Outil de mesure écrit à la main alors qu'un outil libre existait ; 40 défauts après deux relectures | 2026-11-26, 2026-11-27 | CLAUDE.md, « Règle d'or » ; DECISIONS 2026-11-27 | **absent** : règle seulement (la fiche cite l'outil libre existant, § 8.2) |
+| Fausse alerte du lanceur de la passe des sons (`lance.py` compte une ligne de moins que les tables, levée à la main par le chef) | 2026-11-26 | DECISIONS 2026-11-26 | **absent** : règle seulement (chantier des sons en pause ; à la reprise, un cas jouet rouge avant de rouvrir le lanceur) |
+
+## 7. Tests sautés ou verts par défaut
+
+| Erreur | Date | Règle et endroit où elle est écrite | Garde-fou |
+| --- | --- | --- | --- |
+| 38 tests du banc sautés sans le dire | 2026-11-06 | CLAUDE.md, « aucun test sauté » | **présent** : `selftest.sh` + `selftest-sauts-connus.txt` |
+| Classe de test non jouée, ou jouée deux fois | 2026-11-25 | CLAUDE.md, « aucun test ne se perd » | **présent** : `scripts/ci/shards.py` (contrôle du job « Build, unit tests, screenshots ») |
+| Tests marqués sautés comptés mais pas refusés | 2026-11-25 | CLAUDE.md, « never skip a test » | **partiel** → G16 ; et REV-2 (lot L6) pour `TutoAnchor` |
+| Commit « rouge: » refusé par le garde-fou automatique d'une discussion, lot relancé deux fois | 2026-11-27 | DECISIONS 2026-11-27 (« un garde-fou ne se contourne pas » ; « deux refus identiques, c'est tourner en rond ») | **absent** : règle seulement (ce garde-fou est celui de la session, pas du dépôt ; test et code dans un commit vert, sortie rouge dans le message ; deux refus = on s'arrête et on pose une question simple à Benjamin) |
+
+## 8. Captures
+
+| Erreur | Date | Règle et endroit où elle est écrite | Garde-fou |
+| --- | --- | --- | --- |
+| 16 captures périmées entrées | 2026-11-13 | CLAUDE.md, captures « à regarder soi-même » | **présent** : `paquet-verifie.sh` |
+| Captures regardées à moitié (seulement ce qui change) | 2026-11-06 | CLAUDE.md, « regarder l'écran entier » | **absent** : règle seulement (un regard, pas un script) |
+
+## 9. APK et versions
+
+| Erreur | Date | Règle et endroit où elle est écrite | Garde-fou |
+| --- | --- | --- | --- |
+| APK locale avec un numéro hors de la suite de la CI (234 contre 223, puis 338) ; APK signée par l'agent | 2026-10-25, 2026-11-02, 2026-11-04 | CLAUDE.md, « Livraison » : versionCode = numéro de la CI + 100, APK de la CI seulement | **partiel** : `checkReleaseSigning` (`app/build.gradle.kts:177-195`) se contourne ; `ci.yml` n'ajoute pas 100 → G7 et G12 |
+| Compilation lancée sans demande de Benjamin | 2026-11-28, 2026-11-29 | DECISIONS 2026-11-29 ; `docs/RETOURS.md` (« ne compile rien sans ma demande ») | **absent** → G12 |
+
+## 10. Quota et mémoire
+
+| Erreur | Date | Règle et endroit où elle est écrite | Garde-fou |
+| --- | --- | --- | --- |
+| Discussion principale à 900 k de mémoire, limite de Fable vidée | 2026-11-15 | CLAUDE.md, « Mémoire courte » ; `METHODE-V4.md` § 4 | **partiel** : `.claude/settings.json` (compactage à 144 k) ; rien ne ferme une discussion trop grosse |
+| Réveils après plus d'une heure, minuteries périodiques | 2026-11-04 au 2026-11-15 | CLAUDE.md, « Surveillance par événement » | **absent** : règle seulement (§ 8.2, « Réveils ») |
+| Lots de correction en sous-agents du chef (458 millions de jetons réécrits) | 2026-11-19 | `BOOST-ECO.md` ; CLAUDE.md, « aucun lot de correction en sous-agent du chef » | **absent** : règle seulement (§ 8.2, « Mémoire ») |
+| Chef réveillé sept fois en huit minutes | 2026-11-19 | `BOOST-ECO.md` (une attente par paquet) | **absent** → G8, et règle du § 8.2 |
+| Lecture d'arrivée de 80 000 signes par discussion | 2026-11-19 | CLAUDE.md, « lecture d'arrivée courte » | **absent** : règle seulement (fiche de 40 lignes, § 8.2) |
+
+## 11. Discussions
+
+| Erreur | Date | Règle et endroit où elle est écrite | Garde-fou |
+| --- | --- | --- | --- |
+| Discussions finies laissées ouvertes | 2026-11-25 | CLAUDE.md, « Ménage des discussions » | **absent** : règle seulement (§ 8.2, « Ménage ») |
+| Deux discussions ouvertes pour le même travail | 2026-11-25 | CLAUDE.md, « Ménage des discussions » | **absent** : règle seulement (§ 8.2, `list_sessions(mine)` avant d'ouvrir) |
+| Analyses, mesures et téléchargements faits dans la discussion principale | 2026-11-25 | CLAUDE.md, « Travail hors du chef » | **absent** : règle seulement (§ 8.2) |
+| Plus de deux machines neuves ouvertes à la fois : Maven Central répond 429 | non datée | `docs/audits/AUDIT-ULTRA.md` (« deux machines neuves à la fois au plus ») | **absent** : règle seulement (§ 8.2, « ouvertes deux par deux ») |
+
+## 12. Analyses non critiquées
+
+| Erreur | Date | Règle et endroit où elle est écrite | Garde-fou |
+| --- | --- | --- | --- |
+| Grosse analyse prise pour acquise : 20 mesures sur 99 d'une seule source, deux chiffres faux | 2026-11-27 | CLAUDE.md, « Critique à l'aveugle » | **absent** : règle seulement |
+| Méthode pas relue après une grosse séance (la règle 10 n'a ni date ni trace) | non datée | `METHODE-AUDIT-COMPLET.md`, règle 10 | **absent** : règle seulement (§ 8.2 : ce tableau se relit à chaque fin de tour) |
+
+## 13. Retours et promesses
+
+| Erreur | Date | Règle et endroit où elle est écrite | Garde-fou |
+| --- | --- | --- | --- |
+| Défaut signalé par plusieurs testeurs absent du lot ; lots oubliés dans le plan | 2026-10-28, 2026-11-02 | CLAUDE.md, « chaque erreur signalée : la corriger… et vérifier partout » | **absent** → G13 (`plan-couvre.py`) |
+| Nom de « 🤘 La fucking liste des promesses 🤘 » écorché | 2026-11-25 | CLAUDE.md (toujours le nom entier) | **absent** : règle seulement |
+| Page privée créée en double | 2026-11-27 | DECISIONS 2026-11-27 (lister avant de créer) | **absent** : règle seulement |
+| « Go » de Benjamin lisible de deux façons, pris pour un feu vert puis retiré (sons de batterie) | 2026-11-27 | DECISIONS 2026-11-27 | **absent** : règle seulement (§ 8.2 : une question numérotée avant d'agir) |
+
+## 14. Fiche de reprise
+
+| Erreur | Date | Règle et endroit où elle est écrite | Garde-fou |
+| --- | --- | --- | --- |
+| Fiche de reprise en retard d'un tour (`EN-COURS.md` dit encore « RÉPARATION du tour 9 » le 2026-12-01) | 2026-11-18, 2026-12-01 | CLAUDE.md, « la fiche de reprise d'abord » | **partiel** : `paquet-verifie.sh` y écrit son verdict, rien ne refuse une fusion sans mise à jour → G5 |
+| Correction notée comme décidée mais jamais écrite (« porte.sh exporte ANDROID_HOME » : ce script n'existe pas) ; règles dites « collées dans CLAUDE.md » avant de l'être | 2026-11-25, 2026-12-01 | DECISIONS 2026-11-25 et 2026-12-01 | **absent** → G13 (chemins cités dans les décisions) et G15 |
+
+## 15. Dépôt public
+
+| Erreur | Date | Règle et endroit où elle est écrite | Garde-fou |
+| --- | --- | --- | --- |
+| Un morceau de Benjamin poussé dans le dépôt public | 2026-11-03 | Les fiches du chef seulement (dépôt public, `git add` par chemin) ; CLAUDE.md les annonce dans « Compact instructions » sans les écrire (`PLAN-TOUR-10.md` § 8.3) | **absent** → G6 |
+| Noms de packs d'un éditeur laissés dans de vieilles branches | 2026-11-26 | DECISIONS 2026-11-27 | **partiel** : un garde « sans vendeur » existe sur une branche du chantier des sons, pas dans l'intégration → G6 |
+| 286 Mo poussés dans une branche | 2026-11-13 | CLAUDE.md, `git add` par chemin | **absent** → G6 (seuls les liens symboliques sont refusés, `pre-vol.sh:343-344`) |
+
+## 16. Thread audio
+
+| Erreur | Date | Règle et endroit où elle est écrite | Garde-fou |
+| --- | --- | --- | --- |
+| Aucun incident daté ; risque permanent (verrou, log ou appel JNI dans le callback) | sans date | CLAUDE.md, « Thread audio (non négociable) » | **partiel** : les allocations sont comptées (`engine/host-tests/engine_tests.cpp:57-67`), TSan dans la CI ; rien pour les verrous, les logs, JNI → G14 |

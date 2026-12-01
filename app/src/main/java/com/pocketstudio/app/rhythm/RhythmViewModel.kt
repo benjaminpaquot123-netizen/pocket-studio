@@ -16,6 +16,7 @@ import com.pocketstudio.app.Metrics
 import com.pocketstudio.app.audio.MicRecorder
 import com.pocketstudio.app.audio.Pcm
 import com.pocketstudio.app.export.WavExporter
+import com.pocketstudio.app.export.ExportSpan
 import com.pocketstudio.app.instruments.InstrumentLibrary
 import com.pocketstudio.engine.Preset
 import com.pocketstudio.engine.SoundFont
@@ -3538,6 +3539,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val first = p.scene.takeIf { p.song.isEmpty() && p.allScenes.getOrNull(it)?.isEmpty == false }
         val place = if (first != null) 1 else (at ?: p.song.size).coerceIn(0, p.song.size)
         val following = songPlaying()
+        val newPart: (Int) -> Int? = { k -> if (k >= place) k + 1 else k }
         // The new scene made (a copy, or an empty one) and placed in the song while it is the one shown (an empty scene
         // at the end that nothing uses yet is dropped by any other step), then the scene shown before.
         fun made(q: Project): Project = (if (copy) q.copySceneTo(target) else q)
@@ -3546,11 +3548,13 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         if (!_transport.value.playing || !NativeEngine.isAvailable || (!_followSong.value && songPlaying())) {
             if (!_transport.value.playing || !NativeEngine.isAvailable) _sessionUi.value = SessionUi()
             session.edit { made(it).switchScene(target) }
+            followExportPart(p.song, newPart)
             syncEngine()
             return
         }
         // Playing: the song plays on (a part placed before the one on now moves it on); the screens show the new part at the next bar.
         session.edit { made(it) }
+        followExportPart(p.song, newPart)
         if (following) followSongEdit { i, explicit -> if (if (explicit) place <= i else place < i) i + 1 else i }
         selectScene(target)
     }
@@ -3566,6 +3570,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val before = project.value.song
         session.edit { it.insertSongPart(place, scene) }
         if (project.value.song == before) return  // refused (a scene no longer there): nothing moved
+        followExportPart(before) { k -> if (k >= place) k + 1 else k }
         // Playing: the part on now keeps playing; one inserted right after it comes next.
         if (following) followSongEdit { i, explicit -> if (if (explicit) place <= i else place < i) i + 1 else i }
     }
@@ -3622,7 +3627,9 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             return
         }
         val following = songPlaying()
+        val before = project.value.song
         session.edit { it.duplicateSongPart(index) }
+        followExportPart(before) { k -> if (k > index) k + 1 else k }
         if (following) followSongEdit { i, explicit -> if (if (explicit) index + 1 <= i else index + 1 < i) i + 1 else i }
     }
 
@@ -3632,6 +3639,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         if (from !in song.indices || to !in song.indices || from == to) return
         val following = songPlaying()
         session.edit { it.moveSongPart(from, to) }
+        followExportPart(song) { k -> songIndexAfterMove(k, from, to) }
         if (following) followSongEdit { i, _ -> if (i < song.size) songIndexAfterMove(i, from, to) else i }
     }
 
@@ -3648,11 +3656,62 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         stageSongPart()
     }
 
+    /**
+     * R56: « Exporter › Partie N » names a part of the song by its place. The place chosen is kept
+     * for each version of the song it was followed through ([exportPartFor]): an edit here maps it
+     * ([map]: its place in [before] to the one in the song now, null: the whole song), Annuler and
+     * Rétablir bring a known version (and its place) back, a part changed in place (its repeats,
+     * its tracks: as many parts as before) keeps it, and any other change of the song (another
+     * project, a scene deleted, a part added by an intent) exports the whole song, never another
+     * part without a word.
+     */
+    private fun followExportPart(before: List<SongPart>, map: (Int) -> Int?) {
+        if (_export.value.pro.part == null) return
+        val k = exportPartIn(before) ?: return  // already the whole song (an unknown version)
+        recordExportPart(project.value.song, map(k)?.takeIf { it in project.value.song.indices })
+        // The card may have read the new song before this edit's place was known: it reads it again.
+        exportPartTick.value++
+    }
+
+    /** Bumped when [exportPartFor] learns a place [export] may have read too early. */
+    private val exportPartTick = MutableStateFlow(0)
+
+    /** The part chosen for each version of the song it was followed through (see [followExportPart]). */
+    private val exportPartFor = object : LinkedHashMap<List<SongPart>, Int?>() {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<List<SongPart>, Int?>?) = size > 256
+    }
+    /** The version of the song last recorded in [exportPartFor]. */
+    private var exportPartLast: List<SongPart>? = null
+
+    private fun recordExportPart(song: List<SongPart>, k: Int?) {
+        exportPartFor[song] = k
+        exportPartLast = song
+    }
+
+    /** The chosen part's place in [song] (null: the whole song; see [followExportPart]). */
+    private fun exportPartIn(song: List<SongPart>): Int? {
+        if (exportPartFor.containsKey(song)) return exportPartFor[song]?.takeIf { it in song.indices }
+        val last = exportPartLast ?: return null
+        // Parts added or removed elsewhere: the whole song from this version on (until Annuler brings a known one back).
+        if (last.size != song.size) return null.also { recordExportPart(song, null) }
+        // A part changed in place since: the same place, this version recorded for the edits after it.
+        return exportPartFor[last].also { recordExportPart(song, it) }
+    }
+
+    /** [e] with its chosen part as it is in [p]'s song now (null: the whole song; see [followExportPart]). */
+    private fun withExportPart(e: ExportUi, p: Project): ExportUi {
+        if (e.pro.part == null) return e
+        val k = exportPartIn(p.song)
+        return if (k == e.pro.part) e else e.copy(pro = e.pro.copy(part = k))
+    }
+
     fun removeSongPart(index: Int) {
         val before = project.value.song
         if (index !in before.indices) return
         val following = songPlaying()
         session.edit { it.removeSongPart(index) }
+        // R56: the part chosen for « Exporter » keeps being the same part (the whole song when it is the one removed).
+        followExportPart(before) { k -> when { k == index -> null; k > index -> k - 1; else -> k } }
         // Report 0.22.1-6: a part gone with no trace of why. Every removal is written.
         AppLog.add("Partie ${index + 1} retirée (${before.size} parties → ${project.value.song.size})")
         if (!following) return
@@ -3697,6 +3756,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val following = songPlaying()
         session.edit { it.splitSongPart(index, atBar) }
         if (project.value.song == before) return
+        // The part chosen for « Exporter » cut in two: the whole song (it no longer is one part).
+        followExportPart(before) { k -> when { k == index -> null; k > index -> k + 1; else -> k } }
         if (following) followSongEdit { i, _ -> if (i > index) i + 1 else i }
     }
 
@@ -10814,8 +10875,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         sharePrefs.registerOnSharedPreferenceChangeListener(sharedFormatListener)
     }
     /** The export settings, « La scène » as long as the current scene unless a length was picked. */
-    val export: StateFlow<ExportUi> = combine(_export, project, remixSeconds) { e, p, _ ->
-        e.forProject(sceneBars(p), p.song.isNotEmpty(), exportEnd(p))
+    val export: StateFlow<ExportUi> = combine(_export, project, remixSeconds, exportPartTick) { e, p, _, _ ->
+        withExportPart(e, p).forProject(sceneBars(p), p.song.isNotEmpty(), exportEnd(p))
             .copy(parts = p.song.size, songBars = (p.song.sumOf { p.partSteps(it).toLong() } / p.stepsPerBar.coerceAtLeast(1)).toInt())
     }
         .stateIn(viewModelScope, SharingStarted.Eagerly, ExportUi().forProject(sceneBars(project.value), project.value.song.isNotEmpty()))
@@ -10913,6 +10974,12 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Lot E: « Avancé » › the file's final form. */
     fun setExportOptions(options: com.pocketstudio.app.export.ExportOptions) {
+        // R56: a part chosen now is the one of the song as it is now (earlier versions forgotten).
+        if (options.part != withExportPart(_export.value, project.value).pro.part) {
+            exportPartFor.clear()
+            exportPartLast = null
+            options.part?.let { recordExportPart(project.value.song, it) }
+        }
         _export.value = _export.value.copy(pro = options)
     }
 
@@ -10990,10 +11057,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /** Frames of the whole song (each part: its scene's length × its repeats). */
-    private fun songFrames(p: Project): Long {
-        val steps = p.song.sumOf { p.partSteps(it).toLong() }
-        return Math.round(steps * 15.0 / p.tempoBpm * OfflineExport.SAMPLE_RATE)  // a sixteenth = 15/bpm s
-    }
+    private fun songFrames(p: Project): Long = ExportSpan.songFrames(p)
 
     /**
      * Describes the project to an export engine. For the song, the first part's scene plays first
@@ -11150,9 +11214,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         awaitSoundsLoaded()
         val p = project.value
         val settings = ExportUi().forProject(sceneBars(p), p.song.isNotEmpty()).copy(what = ExportWhat.Song)
-        val frames = songFrames(p)
-        val fadeFrames = settings.fadeFrames(frames)
-        val tailFrames = if (fadeFrames > 0) 0L else MAX_TAIL_FRAMES
+        val (frames, _, fadeFrames, tailFrames) = ExportSpan.of(settings, p)
         describe(job, p, song = true, soloChannel = null, limited = settings.limited, masterFx = settings.masterFx)
         return job.render(file, frames, tailFrames, fadeFrames, autoTail = true, floatWav = !settings.limited)
     }
@@ -11361,9 +11423,14 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      * into WAV (or M4A), then copies the files to Music › BenStudio.
      */
     fun exportWav() {
-        val p = project.value
-        startExport(_export.value.forProject(sceneBars(p), p.song.isNotEmpty(), exportEnd(p)), share = false)
+        startExport(cardExportSettings(project.value), share = false)
     }
+
+    /** The card's settings as « Exporter » runs them on [p]. */
+    private fun cardExportSettings(p: Project) = withExportPart(_export.value, p).forProject(sceneBars(p), p.song.isNotEmpty(), exportEnd(p))
+
+    /** The length the card's next export renders (tests: three exports in a row, parts removed). */
+    internal fun nextExportSpan(): ExportSpan = project.value.let { ExportSpan.of(cardExportSettings(it), it) }
 
     /** Renders with [settings] (the card's, or « Partager mon morceau »'s with [share]). */
     private fun startExport(settings: ExportUi, share: Boolean) {
@@ -11384,14 +11451,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             _export.value = shown.copy(error = tr("Le morceau est vide : ajoute des parties dans Structure."), files = emptyList())
             return
         }
-        // Lot E: a part or a selection of the song (its frames before are rendered, not kept).
-        val range = if (song && settings.what != ExportWhat.Loop) settings.pro.songRange(p) else null
-        val frames = range?.let { it.last + 1 } ?: if (song) songFrames(p) else OfflineExport.framesFor(settings.bars, p.tempoBpm, p.beatsPerBar)
-        val rangeStart = range?.first ?: 0L
-        // A fade-out ends the file on silence: no tail to ring out after it.
-        val fadeFrames = settings.fadeFrames(frames - rangeStart)
-        // Otherwise the tail rings out until the sound has died away (at most MAX_TAIL_FRAMES).
-        val tailFrames = if (fadeFrames > 0) 0L else MAX_TAIL_FRAMES
+        // One length for every export path (song, part or selection, loop; fade or tail): ExportSpan.
+        val (frames, rangeStart, fadeFrames, tailFrames) = ExportSpan.of(settings, p)
         // Each render: (label for the file and the screen, solo channel or null for the mix).
         val renders: List<Pair<String, Int?>> = when (settings.what) {
             ExportWhat.Stems -> stemExports(p, song).let { s -> if (settings.pro.stemsDry && s.isNotEmpty()) s + returnStems(p) else s }
@@ -11898,7 +11959,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         const val MAX_LONG_EXPORT_BARS = 1024
         private val AUDIO_EXTENSIONS = setOf("wav", "mp3", "flac", "m4a", "aac", "ogg", "opus", "aif", "aiff")
         /** After the last bar, releases, reverbs and echoes ring out until silent (−90 dBFS), ten seconds at most. */
-        const val MAX_TAIL_FRAMES = 10L * OfflineExport.SAMPLE_RATE
+        const val MAX_TAIL_FRAMES = ExportSpan.MAX_TAIL_FRAMES
         /** The master limiter's ceiling of a WAV (dBTP, the engine's MasterChain::kDefaultCeilingDb): an M4A searches its drive there (S6). */
         const val MASTER_CEILING_DBTP = -1f
         /** Lot E: the « Réverbe » and « Écho » files of separate tracks without their sends (no strip: a return alone). */

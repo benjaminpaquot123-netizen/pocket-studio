@@ -57,3 +57,4 @@
 - [x] 2026-11-29 : réparer les vrais défauts des rapports BenStudio Test 0.22.1 n° 5 et 6 (lot de correction ouvert dès le compte rendu fini). Tenu le 2026-11-30 : lot R56 fusionné (CI 633 verte) ; n°2 et n°6 repris par le lot suivant.
 - [x] 2026-11-30 : nouvelle BenStudio Test (économie de quota) avec ce qui est déjà corrigé et des scénarios nouveaux, compilée en local depuis une tête à CI verte, envoyée par fichier. Tenu le 2026-11-30 : v12 compilée depuis f4ddb4bc0 (CI 636 verte), envoyée par fichier.
 - [ ] 2026-12-01 : trouver des kicks libres (CC0 ou CC-BY) pour chaque style au lieu de les synthétiser, avec un avant-après MP3 par style (discussion Fable élevé, eq/kicks-libres).
+- [x] 2026-12-01 Plan Fable (critiqué à l'aveugle) de toutes les erreurs connues, puis tutos et réparations en autonomie, 5 discussions en parallèle — tenu : docs/audits/ultra/PLAN-TOUR-10.md (91 défauts, 6 lots), lots lancés

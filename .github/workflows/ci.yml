@@ -446,6 +446,8 @@ jobs:
             build/real-projects/gradle.log
             build/soak/soak.md
             build/soak/log/
+            build/soak/live-bench.log
+            build/soak/gradle.log
           if-no-files-found: ignore
 
   apk:

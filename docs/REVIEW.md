@@ -1259,3 +1259,9 @@ Fresh review of cdf0b07f..bc14f5ce: nothing serious. Minor, left as is: JourneyD
 - Noted, not fixed: the sub now shares the body's phase, so `body + sub` is a gain of (1 + sub) before the clip; the Sub knob acts as extra weight, not a separate low oscillator.
 - Noted, not fixed: the tail-gain check in `studio_kick_no_bounce` is close to circular (hard kick 2.28 dB against a 2 dB limit); the bounce check alone failed on 1 tune out of 82 on the old code, the red came mostly from the sub check.
 - Not proven: hard_techno keeps a residual rise (2.4 dB median), most likely the rumble voice on pad 3 under the kick; jump_up keeps 44 % of hits above 1 dB (median 0.9 dB); drill has too few hits to measure.
+
+## 2026-12-01, lot 4 ÉCRANS, relecture neuve (origin/ccr-80af1a1b-mn0wec..a25f11e6)
+- Aucun défaut grave. Clignotement : triangle 1 → bas → 1 sur la même période, remis à 1 quand il s'arrête, arrêté en quittant l'écran (LaunchedEffect) ; il part de 1 au lieu du bas, sans effet visible. Fondu des pads : même durée et même courbe (FastOutSlowIn).
+- Horloge des pads plein écran : premier tick inchangé, puis sur la grille partagée (~30 par seconde) ; aucune fuite de coroutine.
+- Les tests échouent bien sur l'ancien code (le commit « rouge » battait à chaque vsync : ~120 changements pour 20..32 permis) et vérifient que le clignotement descend encore.
+- Restes mineurs : `blinkLoop` crée sa lambda à chaque pas (~30 par seconde, hors thread audio) ; à 30 Hz ou en saccade, la grille de Pace.kt saute un pas sur deux (15 par seconde), comme pour toutes les lumières ; rien ne teste en Compose le retour à 1 quand le clignotement s'arrête.

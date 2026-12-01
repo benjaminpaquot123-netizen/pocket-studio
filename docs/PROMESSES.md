@@ -63,3 +63,4 @@
 
 - [ ] 2026-12-01 : finir 100 % des défauts en cours (T2, RER, lot de restes, CAP), puis la BenStudio Test ci-dessous.
 - [ ] 2026-12-01 : une fois 100 % des défauts corrigés et la CI verte, écrire de nouveaux parcours (fait par le chef lui-même, 1A) pour les testeurs IA, les leur faire jouer sur cette version, puis compiler la BenStudio Test (en local) et l'envoyer à Benjamin par fichier.
+- [ ] 2026-12-02 : BenStudio Test v13 compilée au plus vite depuis l'intégration et envoyée par fichier.

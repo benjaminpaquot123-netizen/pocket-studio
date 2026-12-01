@@ -116,7 +116,10 @@ data class PianoRollActions(
  * edit. Tour 11, N22: that edit plays nothing, so the chord is given to [hear] (a chord written off the tutorial sounds).
  */
 internal fun writeDotted(chord: List<Note>, clip: NoteClip, actions: PianoRollActions, hear: ((List<Int>) -> Unit)?) {
-    if (chord.size > 1) actions.replaceClip(chord.fold(clip) { c, n -> c.add(n) }, null) else actions.add(chord.first())
+    if (chord.size > 1) {
+        actions.replaceClip(chord.fold(clip) { c, n -> c.add(n) }, null)
+        hear?.invoke(chord.map { it.pitch })
+    } else actions.add(chord.first())
 }
 
 /** A bar of the piano roll (its lines are drawn every 16 sixteenths). */
@@ -229,6 +232,8 @@ fun PianoRoll(
     /** The keys on the left play their note (heard, and recorded while ● records); null: silent names. */
     keyOn: ((Int, Float) -> Unit)? = null,
     keyOff: ((Int) -> Unit)? = null,
+    /** Tour 11, N22: a chord written in one edit (the tutorial's dotted chord), heard; null: silent. */
+    hear: ((List<Int>) -> Unit)? = null,
     /**
      * Phase 37: the notes copied in any track or part (kept by the app); null: none. A local copy is
      * used when the screen is shown without the app (previews).
@@ -509,7 +514,7 @@ fun PianoRoll(
                     hScroll, stepWidth, grid, selectMode, selection, select = { selection = it }, apply = apply,
                     rowHeight = rowHeight, keysWidth = keysWidth, allNames = tablet, keyOn = keyOn, keyOff = keyOff,
                     locked = frozen, barSteps = barSteps, hints = hints, zoomBy = zoomBy, fitAll = fitAll, vScroll = rollV, sight = rollSight,
-                    copyNotes = { chosen -> NoteEdits.toClipboard(chosen, barTicks)?.let(copyNotes) },
+                    copyNotes = { chosen -> NoteEdits.toClipboard(chosen, barTicks)?.let(copyNotes) }, hear = hear,
                 )
             }
             VelocityLane(clip, selection, hScroll, stepWidth, apply, keysWidth)

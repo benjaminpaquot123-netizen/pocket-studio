@@ -126,7 +126,7 @@ class Tour10CouleursLookTest {
         RuntimeEnvironment.setFontScale(1.3f)
         I18n.lang = lang
         val inserts = Mixer.sanitizeInserts(listOf(
-            Insert.of(EffectType.COMPRESSOR), Insert.of(EffectType.EQ), Insert.of(EffectType.DELAY), Insert.of(EffectType.REVERB),
+            Insert.of(EffectType.COMPRESSOR), Insert.of(EffectType.EQ), Insert.of(EffectType.CHORUS), Insert.of(EffectType.PARAM_EQ),
         ))
         compose.setContent {
             PocketStudioTheme {
@@ -171,7 +171,7 @@ class Tour10CouleursLookTest {
                     .filter { t -> n.boundsInRoot.contains(t.boundsInRoot.center) }
                 for (t in texts) {
                     val layouts = ArrayList<TextLayoutResult>()
-                    t.config.getOrNull(SemanticsActions.GetTextLayoutResult)?.action?.invoke(layouts)
+                    if (SemanticsActions.GetTextLayoutResult in t.config) t.config[SemanticsActions.GetTextLayoutResult].action?.invoke(layouts)
                     val lines = layouts.firstOrNull()?.lineCount ?: 1
                     if (lines > 1) problems += "${lang.code} ${tagOf(n)}: « ${t.config[SemanticsProperties.Text].joinToString()} » on $lines lines"
                 }

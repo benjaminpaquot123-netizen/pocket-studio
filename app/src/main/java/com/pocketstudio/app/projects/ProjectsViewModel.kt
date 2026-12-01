@@ -79,7 +79,7 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
             } catch (e: kotlinx.coroutines.CancellationException) {
                 if (!isActive) throw e
                 AppLog.add("Opération sur les projets interrompue : ${e.message}")
-                _state.update { it.copy(loading = false) }
+                _state.update { it.copy(loading = starterPending.get()) }
             }
         }
     }
@@ -126,7 +126,14 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
      */
     private suspend fun takeUnusedStarter() {
         val app = getApplication<Application>()
-        val idle = com.pocketstudio.app.rhythm.ClosingSaves.awaitIdle(CLOSING_WAIT_MS) && com.pocketstudio.app.rhythm.TakeVault.app.awaitIdle(CLOSING_WAIT_MS)
+        // Never left « loading » for good: a wait that fails is a wait that did not end (the project is kept).
+        val idle = try {
+            com.pocketstudio.app.rhythm.ClosingSaves.awaitIdle(CLOSING_WAIT_MS) && com.pocketstudio.app.rhythm.TakeVault.app.awaitIdle(CLOSING_WAIT_MS)
+        } catch (e: Exception) {
+            if (e is kotlinx.coroutines.CancellationException) starterPending.set(false)
+            if (e is kotlinx.coroutines.CancellationException) throw e
+            false
+        }
         io(tr("Liste des projets"), counts = false) {
             try {
                 if (idle) {
@@ -388,7 +395,7 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
             } catch (e: Exception) {
                 AppLog.add("$what impossible : ${e.message}")
                 val message = tr("%s impossible (%s).", what, e.message ?: tr("erreur"))
-                _state.update { it.copy(message = message, messageOk = false, loading = false) }
+                _state.update { it.copy(message = message, messageOk = false, loading = starterPending.get()) }
                 withContext(Dispatchers.Main) { failed(message) }
             } finally {
                 if (counts) {

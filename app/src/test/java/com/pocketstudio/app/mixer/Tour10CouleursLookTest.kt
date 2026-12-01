@@ -7,7 +7,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.platform.testTag
@@ -18,6 +22,7 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.dp
@@ -82,6 +87,8 @@ class Tour10CouleursLookTest {
 
     /** The share of a node's pixels whose green clearly leads (the playing / good-level green). */
     private fun greenShare(tag: String): Float {
+        val size = compose.onNodeWithTag(tag, useUnmergedTree = true).fetchSemanticsNode().size
+        check(size.width > 0 && size.height > 0) { "$tag has no size ($size)" }
         val img = compose.onNodeWithTag(tag, useUnmergedTree = true).captureToImage()
         val px = IntArray(img.width * img.height)
         img.readPixels(px)
@@ -122,19 +129,28 @@ class Tour10CouleursLookTest {
         assertTrue(problems.joinToString("\n"), problems.isEmpty())
     }
 
+    private var opened = false
+    private var lang by mutableStateOf(Lang.FR)
+
     private fun openChain(lang: Lang) {
         RuntimeEnvironment.setFontScale(1.3f)
         I18n.lang = lang
+        this.lang = lang
         val inserts = Mixer.sanitizeInserts(listOf(
             Insert.of(EffectType.COMPRESSOR), Insert.of(EffectType.EQ), Insert.of(EffectType.CHORUS), Insert.of(EffectType.PARAM_EQ),
         ))
-        compose.setContent {
-            PocketStudioTheme {
-                Column(Modifier.fillMaxSize().background(Neon.Background).padding(12.dp).testTag("box")) {
-                    InsertChain(0, inserts, MixerActions())
+        if (!opened) compose.setContent {
+            I18n.lang = this.lang
+            key(this.lang) {
+                PocketStudioTheme {
+                    Column(Modifier.fillMaxSize().background(Neon.Background).padding(12.dp).testTag("box")) {
+                        InsertChain(0, inserts, MixerActions())
+                    }
                 }
             }
         }
+        opened = true
+        compose.waitForIdle()
         compose.onNodeWithTag("fx_chip_0_1").performSemanticsAction(SemanticsActions.OnClick)
         compose.waitForIdle()
     }
@@ -225,10 +241,13 @@ class Tour10CouleursLookTest {
         compose.waitForIdle()
         val problems = ArrayList<String>()
         for (tag in listOf("live_return_0", "live_return_1")) {
+            // Reached by scrolling the page: the slider then shows whole, not cut by the panel's edge.
+            runCatching { compose.onNodeWithTag(tag, useUnmergedTree = true).performScrollTo() }.onFailure { problems += "$tag: no scroll reaches it" }
+            compose.waitForIdle()
             val n = nodes().firstOrNull { tagOf(it) == tag }
             if (n == null) { problems += "$tag missing"; continue }
             val h = n.boundsInRoot.height / 3f
-            if (h < 47f) problems += "$tag squeezed to $h dp"
+            if (h < 47f) problems += "$tag shows $h dp of its 48"
         }
         assertTrue(problems.joinToString("\n"), problems.isEmpty())
     }

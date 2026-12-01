@@ -111,8 +111,8 @@
         },
         {
           "id": "perc_do",
-          "text": "À toi : pad « Cowbell » (une cloche), touche les 4 cases en pointillé, entre les temps.",
-          "textPro": "À toi : sur le pad « Cowbell » (une cloche), touche les 4 cases en pointillé, entre les temps : typique des premiers disques acid.",
+          "text": "À toi : pad « Rim », touche les 4 cases en pointillé, entre les temps.",
+          "textPro": "À toi : sur le pad « Rim », touche les 4 cases en pointillé, entre les temps : typique des premiers disques acid.",
           "check": "lane:perc",
           "spot": "rhythm.pattern",
           "target": "perc",

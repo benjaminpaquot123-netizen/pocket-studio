@@ -125,9 +125,13 @@ object TutoPlay {
      * (tour 9, series 4, sweep « deja-fait-faux », 381 simple, 336 pro: Annuler took back the notes, the panel said
      * « rien à toucher » while the step was no longer done). Only for the step shown: a step reached again later keeps
      * its tick ([undone]), what the steps after it changed is not undoing it.
+     * Tour 10, V1: a "changed:…" step ticked while shown, its change taken back (the variation's hit removed): to do
+     * again, read against [base], what it watched when it began; null (a step reached ticked) keeps its tick.
      */
-    fun takenBack(step: TutoStep, p: Project, target: TutoTarget): Boolean =
-        undone(step, p, target) || !step.check.startsWith("changed:") && asksAGesture(step) && !done(step, p, target, null)
+    fun takenBack(step: TutoStep, p: Project, target: TutoTarget, base: Any? = null): Boolean =
+        undone(step, p, target) ||
+            if (step.check.startsWith("changed:")) base != null && !done(step, p, target, base)
+            else asksAGesture(step) && !done(step, p, target, null)
 
     /**
      * Whether the words of [step] ask for a gesture in the project beyond its main button: not a part to make
@@ -163,7 +167,7 @@ object TutoPlay {
         val soft = "« Doux »" in step.textFor(level)
         val rolls = c.endsWith(":rolls")
         return com.pocketstudio.model.StarterWizard.hits(line, steps)
-            .filter { (_, h) -> (soft && h.velocity < TutoChecks.SOFT_VELOCITY) || (rolls && (h.repeats > 1 || h.isTriplet)) }.keys
+            .filter { (_, h) -> (soft && h.velocity < TutoChecks.SOFT_LINE) || (rolls && (h.repeats > 1 || h.isTriplet)) }.keys
     }
 
     /**

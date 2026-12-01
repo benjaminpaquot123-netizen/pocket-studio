@@ -251,7 +251,10 @@ void AudioHost::setBufferBursts(int bursts) {
     const int clamped = bursts < 1 ? 1 : (bursts > 8 ? 8 : bursts);
     // A new user choice restarts the tuning; the same value sent again (every app start or
     // rotation) keeps what the underruns taught.
-    if (clamped != bufferBursts_) tunedBursts_ = clamped;
+    if (clamped != bufferBursts_) {
+        tunedBursts_ = clamped;
+        tunedQuietSinceMs_ = 0;
+    }
     bufferBursts_ = clamped;
     if (output_) output_->setBufferSizeInFrames(output_->getFramesPerBurst() * tunedBursts_);
 }
@@ -557,16 +560,24 @@ StreamInfo AudioHost::info() {
     if (xruns) lastXruns_ = xrunBase_ + xruns.value();
     info.xruns = lastXruns_;
     // Underruns since the last poll: one more burst of buffer (crackles heard on the phone with
-    // two bursts and a callback that sometimes runs long). Here, never in the callback.
-    if (lastXruns_ > tunedXruns_ && info.framesPerBurst > 0) {
-        const int grown = BufferTuner::grow(tunedBursts_, lastXruns_ - tunedXruns_,
-                                            info.bufferCapacity / info.framesPerBurst);
-        if (grown != tunedBursts_) {
-            auto set = output_->setBufferSizeInFrames(info.framesPerBurst * grown);
+    // two bursts and a callback that sometimes runs long); ten quiet seconds: one burst back,
+    // down to the user's choice, so latency recovers. Here, never in the callback.
+    if (info.framesPerBurst > 0) {
+        const int64_t nowMs = std::chrono::duration_cast<std::chrono::milliseconds>(
+                                  std::chrono::steady_clock::now().time_since_epoch()).count();
+        if (tunedQuietSinceMs_ == 0) tunedQuietSinceMs_ = nowMs;
+        int64_t quietSince = tunedQuietSinceMs_;
+        const int wanted = BufferTuner::next(tunedBursts_, lastXruns_ - tunedXruns_, nowMs, quietSince,
+                                             bufferBursts_, info.bufferCapacity / info.framesPerBurst);
+        if (wanted != tunedBursts_) {
+            auto set = output_->setBufferSizeInFrames(info.framesPerBurst * wanted);
             if (set) {
-                tunedBursts_ = grown;
+                tunedBursts_ = wanted;
+                tunedQuietSinceMs_ = quietSince;
                 info.bufferSize = set.value();
             }
+        } else {
+            tunedQuietSinceMs_ = quietSince;
         }
     }
     tunedXruns_ = lastXruns_;

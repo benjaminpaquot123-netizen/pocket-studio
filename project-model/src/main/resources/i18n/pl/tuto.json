@@ -167,5 +167,7 @@
   "Kit : tous les sons de batterie sur tes pads (kick, caisse claire, charley…).": "Zestaw: wszystkie dźwięki perkusji na twoich padach (stopa, werbel, hi-hat…).",
   "Vélocité : la force d'une note, du plus doux au plus fort.": "Velocity: siła nuty, od najcichszej do najgłośniejszej.",
   "LUFS : la mesure du volume qu'on entend ; plus le chiffre est près de 0, plus c'est fort.": "LUFS: miara słyszalnej głośności; im liczba bliżej 0, tym głośniej.",
-  "Streaming : la musique écoutée en ligne (Spotify, Deezer, YouTube…), qui baisse le son des morceaux trop forts.": "Streaming: muzyka słuchana online (Spotify, Deezer, YouTube…), która ścisza zbyt głośne utwory."
+  "Streaming : la musique écoutée en ligne (Spotify, Deezer, YouTube…), qui baisse le son des morceaux trop forts.": "Streaming: muzyka słuchana online (Spotify, Deezer, YouTube…), która ścisza zbyt głośne utwory.",
+  "Il reste à adoucir des coups : appui long sur le coup, puis « Doux ».": "Trzeba jeszcze złagodzić kilka uderzeń: przytrzymaj uderzenie, potem „Miękki”.",
+  "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "Trzeba jeszcze złagodzić kilka nut: w pasie „Siła” pod siatką przeciągnij w dół pod każdą miękką nutą."
 }

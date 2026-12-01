@@ -76,7 +76,7 @@ internal object WizardMix {
             if (line.role !in sounds) continue
             val lane = line.role.lane
             PANS[line.role]?.let { pan -> lanes[lane] = lanes[lane].copy(pan = pan) }
-            val target = ROLE_LUFS[line.role] ?: continue
+            val target = (ROLE_LUFS[line.role] ?: continue) + if (line.role == Role.Kick) kickTrimDb(style) else 0f
             val sample = sounds[line.role]
             val (voice, base) = when {
                 sample == null -> (line.voice ?: lane) to 0f
@@ -99,6 +99,14 @@ internal object WizardMix {
         p = p.copy(drums = p.drums.copy(lanes = lanes), mixer = p.mixer.copy(channels = channels))
         return p
     }
+
+    /**
+     * How much louder than its role's place a style's kick sits (dB, within the kit's ±1 dB): afrobeats'
+     * kit v3 kick, once 5 % softer (eq/kick-creux), lost in its Post-refrain's busy mix (song bench: 1.8 dB of 2).
+     */
+    fun kickTrimDb(style: Style): Float = KICK_TRIM_DB[style.id] ?: 0f
+
+    private val KICK_TRIM_DB = mapOf("afrobeats" to 1f)
 
     /** [track] (playing [part]) at the level the assistant gives that part: a track added after the song is made sits in its mix too. */
     fun withPartLevel(project: Project, track: Int, part: Part, held: Boolean): Project = project.louder(track, partDb(part, held))

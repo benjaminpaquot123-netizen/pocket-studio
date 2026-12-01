@@ -1,0 +1,19 @@
+== validation.tsv: 61 lignes
+  finition  deja-fait-faux                   22
+  finition  montre-moi-court                 5
+  finition  validee-1-sur-n                  3
+  finition  velocite-non-verifiee            1
+  grave     compte-faux                      1
+  grave     deja-fait-faux                   16
+  grave     velocite-non-verifiee            13
+  graves par tuto: house 4, amapiano 4, tech_house 3, afro_house 3, deep_house 2, speed_garage 2, disco 2, jersey_club 2, jump_up 1, dubstep 1, gabber 1, liquid_dnb 1, neurofunk 1, jungle 1, lofi 1, pop 1
+== text.tsv: 231 lignes
+  finition  nom-cite-absent                  51
+  finition  trop-long-100                    180
+== screen.tsv: 65 lignes
+  banc      amenee-ratee                     5
+  finition  texte-coupe                      36
+  grave     consigne-depliee-cache-grille    3
+  grave     grille-cachee                    21
+  graves par tuto: techno 24
+  graves par langue: de 6, ja 6, fr 5, hi 4, ar 3

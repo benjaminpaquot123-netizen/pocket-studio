@@ -8,6 +8,9 @@
 #   scripts/bench/lots-ouverts.sh <tour-N> --branche <branch>    only the pairs with this branch (the pre-flight)
 #   scripts/bench/lots-ouverts.sh <tour-N> --libres <file> …     before opening a lot: are these files free?
 # Options: --base <ref> (default HEAD: the integration). Branches are read on origin/ first, then locally.
+# Abandoned branches are not open lots (tour 11, LO-ABAND): those named in scripts/bench/lots-abandonnes.txt (one per
+# line, « <branch> <date> <reason> », « # » comments) and those with no commit for PS_LOTS_ABANDON_JOURS days (14 by
+# default). The branch given to --branche always counts: it is the lot being checked.
 # Exit 0: no common file. Exit 1: a common file (a French sentence says which and between which lots). Exit 2: usage.
 set -uo pipefail
 cd "$(dirname "$0")/../.." || exit 2
@@ -39,9 +42,25 @@ if [ -n "$only" ]; then
   only_name="${only#origin/}"
   ref[$only_name]="$only"
 fi
+declare -A dropped=()
+if [ -f scripts/bench/lots-abandonnes.txt ]; then
+  while read -r b rest; do
+    case "$b" in ''|'#'*) continue ;; esac
+    dropped[${b#origin/}]="nommée dans scripts/bench/lots-abandonnes.txt"
+  done < scripts/bench/lots-abandonnes.txt
+fi
+days="${PS_LOTS_ABANDON_JOURS:-14}"
+[[ "$days" =~ ^[0-9]+$ ]] || { echo "lots-ouverts : PS_LOTS_ABANDON_JOURS illisible (« $days »)" >&2; exit 2; }
+limit=$(( $(date +%s) - days * 86400 ))
 open=()
-for name in "${!ref[@]}"; do
-  git merge-base --is-ancestor "${ref[$name]}" "$base" 2> /dev/null || open+=("$name")
+for name in $(printf '%s\n' "${!ref[@]}" | sort); do
+  git merge-base --is-ancestor "${ref[$name]}" "$base" 2> /dev/null && continue
+  if [ "$name" != "${only_name:-}" ]; then
+    why="${dropped[$name]:-}"
+    if [ -z "$why" ] && [ "$(git log -1 --format=%ct "${ref[$name]}")" -lt "$limit" ]; then why="aucun commit depuis $days jours"; fi
+    if [ -n "$why" ]; then echo "lots-ouverts : $name (abandonnée : $why) n'est pas un lot ouvert"; continue; fi
+  fi
+  open+=("$name")
 done
 mapfile -t open < <(printf '%s\n' "${open[@]}" | grep . | sort)
 

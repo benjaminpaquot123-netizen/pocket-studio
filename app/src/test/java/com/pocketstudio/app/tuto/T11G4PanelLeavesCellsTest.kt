@@ -92,4 +92,46 @@ class T11G4PanelLeavesCellsTest {
         }
         assertTrue("${faults.size} faults:\n" + faults.joinToString("\n"), faults.isEmpty())
     }
+
+    /** Squeezed to its compact row, « Déplier » gives the panel whole: its head (the chapter's title) and the kit offer. */
+    @Test
+    fun squeezedPanelUnfoldsWhole() {
+        var squeezedSeen = 0
+        val faults = ArrayList<String>()
+        val looks = listOf(Lang.FR, Lang.JA).flatMap { l -> listOf(1.3f, 2f).map { Look(l, it, 464, TutoLevel.entries.first()) } }
+        var look by mutableStateOf(looks.first())
+        compose.setContent {
+            val d = LocalDensity.current
+            key(look) {
+                I18n.lang = look.lang
+                TutoHints.gridInSight = true
+                TutoHints.cells = 0 to setOf(0, 4)
+                CompositionLocalProvider(LocalDensity provides Density(d.density, look.scale)) {
+                    val chapters = TutoCourse.of("techno")!!.chaptersFor(look.level)
+                    val c = chapters.indexOfFirst { ch -> ch.steps.any { it.id == "clap_do" || it.id == "clap_2" } }
+                    val i = chapters[c].steps.indexOfFirst { it.id == "clap_do" || it.id == "clap_2" }
+                    PocketStudioTheme {
+                        TutoPanel(TutoUi(TutoProgress("techno", look.level, current = chapters[c].steps[i].id), chapters, c, i, open = true),
+                            canShow = true, actions = TutoActions(), reducedMotion = true,
+                            kit = { TutoKitCard("Techno", "4 Mo", progress = null, error = null, download = {}, later = {}) },
+                            ceiling = look.room.dp - TUTO_SCREEN_LEAST * look.scale.coerceIn(1f, 2f), room = look.room.dp)
+                    }
+                }
+            }
+        }
+        for (lk in looks) {
+            look = lk
+            compose.waitForIdle()
+            if (nodes("tuto_compact").isEmpty()) continue
+            squeezedSeen++
+            compose.onAllNodes(hasTestTag("tuto_fold"), useUnmergedTree = true)[0].performClick()
+            compose.waitForIdle()
+            val where = "${lk.lang.code} ${(lk.scale * 100).toInt()}%"
+            if (nodes("tuto_compact").isNotEmpty()) faults += "$where: still the compact row"
+            if (nodes("tuto_kit").isEmpty()) faults += "$where: no kit offer"
+            if (nodes("tuto_chapter_title").isEmpty()) faults += "$where: no head (chapter's title)"
+        }
+        assertTrue("no squeezed panel met", squeezedSeen > 0)
+        assertTrue("${faults.size} faults:\n" + faults.joinToString("\n"), faults.isEmpty())
+    }
 }

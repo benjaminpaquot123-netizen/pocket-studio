@@ -77,7 +77,7 @@ class Tour9L8ShareWordsTest {
                 )
             }
         }
-        assertTrue(allText().contains("renomme aussi le projet"))
+        assertTrue(allText().contains("renomme aussi le morceau"))
         compose.onNodeWithTag("share_rename_project").performScrollTo().performClick()
         compose.waitForIdle()
         assertEquals(false, asked)

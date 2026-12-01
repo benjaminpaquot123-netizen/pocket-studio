@@ -64,12 +64,12 @@
 
 ## Échantillons libres (dans le dépôt, pas encore dans l'appli)
 
-Kicks retenus par `docs/audits/ultra/KICKS-LIBRES.md`, dans `docs/sons/kicks-libres/` : WAV 48 kHz mono 24 bits, faits à partir de la source sans perte (rééchantillonnage, mono, coupe, crête à 0 dBFS, rien d'autre). Tous en CC0 1.0 (<https://creativecommons.org/publicdomain/zero/1.0/>) : aucune attribution n'est exigée, elle est donnée ici par politesse.
+Kicks retenus par `docs/audits/ultra/KICKS-LIBRES.md`, dans `docs/sons/kicks-libres/` : WAV 48 kHz mono 24 bits, faits à partir de la source sans perte (rééchantillonnage, mono, fondu de fin, crête à 0 dBFS, `x0xproc1-kick` raccourci, rien d'autre). Tous en CC0 1.0 (<https://creativecommons.org/publicdomain/zero/1.0/>) : aucune attribution n'est exigée, elle est donnée ici par politesse.
 
 | Fichier | Source | Auteur | Licence |
 | --- | --- | --- | --- |
 | `x0xproc1-kick.wav` | [stargate-sample-pack](https://github.com/stargatedaw/stargate-sample-pack), commit `dbfd6ec52d4ed53b60bdbea5fc6adf295127c027`, `stargate-sample-pack/fugue-state-audio/drums/kicks/x0xproc1-kick.wav` | Fugue State Audio | CC0 1.0 (fichier `LICENSE` du dépôt) |
 | `sdbkit-kick.wav` | même dépôt, même commit, `stargate-sample-pack/fugue-state-audio/drums/kicks/sdbkit-kick.wav` | Fugue State Audio | CC0 1.0 (fichier `LICENSE` du dépôt) |
-| `bd_tek.wav` | [Sonic Pi](https://github.com/sonic-pi-net/sonic-pi), branche `dev`, `etc/samples/bd_tek.flac` | DWSD, <https://freesound.org/people/DWSD/sounds/171104/> | CC0 1.0 (`etc/samples/README.md`) |
-| `bd_ada.wav` | Sonic Pi, branche `dev`, `etc/samples/bd_ada.flac` | adammusic18, <https://freesound.org/people/adammusic18/sounds/208871/> | CC0 1.0 (`etc/samples/README.md`) |
-| `elec_hollow_kick.wav` | Sonic Pi, branche `dev`, `etc/samples/elec_hollow_kick.flac` | looppool, <https://freesound.org/people/looppool/sounds/13099/> | CC0 1.0 (`etc/samples/README.md`) |
+| `bd_tek.wav` | [Sonic Pi](https://github.com/sonic-pi-net/sonic-pi), branche `dev`, `etc/samples/bd_tek.flac` | DWSD, <https://freesound.org/people/DWSD/sounds/171104/> | CC0 1.0 (`etc/samples/README.md` ; page Freesound relue le 2026-12-01 : « Creative Commons 0 ») |
+| `bd_ada.wav` | Sonic Pi, branche `dev`, `etc/samples/bd_ada.flac` | adammusic18, <https://freesound.org/people/adammusic18/sounds/208871/> | CC0 1.0 (`etc/samples/README.md` ; page Freesound relue le 2026-12-01 : « Creative Commons 0 ») |
+| `elec_hollow_kick.wav` | Sonic Pi, branche `dev`, `etc/samples/elec_hollow_kick.flac` | looppool, <https://freesound.org/people/looppool/sounds/13099/> | CC0 1.0 (`etc/samples/README.md` ; page Freesound relue le 2026-12-01 : « Creative Commons 0 ») |

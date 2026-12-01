@@ -919,8 +919,8 @@ private fun Counter(ui: LiveScreenUi) {
 /** The counter's width: as ● REC beside it. */
 private val COUNTER_W = 56.dp
 
-/** How much wider the counter grows with the text size (56 dp at 100 %, 84 dp from 150 %). */
-private const val COUNTER_GROWTH = 1.5f
+/** How much wider the counter grows with the text size (56 dp at 100 %, 112 dp at 200 %: tour 10, LIVE-200, its subtitle drawn bigger than at 100 %). */
+private const val COUNTER_GROWTH = 2f
 
 /** A frame [w] x [h] from ([x], [y]), its corners [r] round, drawn from the middle of its top edge clockwise (as a clock's hand). */
 private fun counterFrame(x: Float, y: Float, w: Float, h: Float, r: Float) = androidx.compose.ui.graphics.Path().apply {

@@ -216,9 +216,9 @@ Règles communes (elles s'ajoutent aux fiches de `docs/AIDE-FUSIONS-TESTS.md` et
 - **Entrée** : seulement après le balayage complet du robot du banc sur la branche du lot (toutes langues, appareils, tailles de texte : 0 chapitre bloqué, 0 grave neuf). C'est le contrôle du tuto depuis la décision du 2026-11-29 ; il remplace le débutant neuf (contradiction avec CLAUDE.md signalée au § 8.3).
 
 ### L7 garde-fous (13 garde-fous : G1 à G16 moins G2, G7, G14 ; § 9.2) : dès que L5 est entré (mêmes fichiers du banc)
-- **Fichiers** : `scripts/bench/fusion-equipes.sh`, `pre-vol.sh`, `portail-file.sh`, `sortie-de-siege.py`, `test_portail3.py`, `test_portail4.py`, `test_pre_vol.sh`, `scripts/ci/shards.py`, les scripts neufs `scripts/bench/lots-ouverts.sh`, `ci-attente.sh`, `plan-couvre.py` ; `app/build.gradle.kts` (G12, fichier de construction, aucun code de l'appli). Interdit : `.github/workflows/ci.yml` (L7b).
+- **Fichiers** : `scripts/bench/fusion-equipes.sh`, `pre-vol.sh`, `portail-file.sh`, `sortie-de-siege.py`, `test_portail3.py`, `test_portail4.py`, `test_pre_vol.sh`, `test_porte_paquet.py` (G9), `scripts/ci/shards.py`, les scripts neufs `scripts/bench/lots-ouverts.sh`, `ci-attente.sh`, `plan-couvre.py` ; `app/build.gradle.kts` (G12, fichier de construction, aucun code de l'appli). Interdit : `.github/workflows/ci.yml` (L7b).
 - **Tests** : chaque garde-fou a un cas jouet rouge avant, vert après, dans les tests du banc (`test_portail3.py`, `test_portail4.py`, `test_pre_vol.sh`) ; `scripts/bench/selftest.sh` vert ; `python3 scripts/ci/shards.py policy`.
-- **L7b (G2, G7, G14)** : les trois garde-fous qui touchent `.github/workflows/ci.yml` (plus `scripts/bench/garde-integration.sh` et `scripts/ci/audio-thread-lint.py`, neufs) partent après l'entrée de `eq/paquet-kick`, qui tient `ci.yml`. Trois garde-fous ne font pas un lot plein : L7b se joint à L1b (§ 4.3) dans une seule discussion ; si L7 est encore ouvert à ce moment-là, c'est L7 qui les prend et L7b n'existe pas.
+- **L7b (G2, G7, G14)** : les trois garde-fous qui touchent `.github/workflows/ci.yml` (plus `scripts/bench/garde-integration.sh` et `scripts/ci/audio-thread-lint.py`, neufs) partent après l'entrée de `eq/paquet-kick`, qui tient `ci.yml`, et seulement une fois L7 entré (G7 touche aussi `scripts/ci/shards.py`, fichier de L7). Trois garde-fous ne font pas un lot plein : L7b se joint à L1b (§ 4.3) dans une seule discussion ; si L7 est encore ouvert à ce moment-là, c'est L7 qui les prend et L7b n'existe pas.
 
 ## 4. Ordre de fusion
 
@@ -237,9 +237,14 @@ Si un lot d'un paquet traîne, le paquet part sans lui plutôt que d'attendre : 
 - `eq/paquet-kick` (`157dcb525`) : `.github/workflows/ci.yml`, `engine/host-tests/engine_tests.cpp`, `studio_tests.inc`, `C/DrumKit.cpp`, `C/StudioVoices.h`, `scripts/soak.sh`.
 - `eq/kicks-libres-moteur` (`ce7f6750c`) : `THIRD_PARTY.md`, `engine/host-tests/CMakeLists.txt`, `engine_tests.cpp`, `freekicks_tests.inc`, `studio_tests.inc`, `engine/src/main/cpp/CMakeLists.txt`, `C/DrumKit.*`, `C/FreeKicks.*`, `C/StudioVoices.h`, `EJ/NativeEngine.kt`, `engine/third_party/freekicks.cmake`, `M/PadVoices.kt`, `M/StudioDrums.kt`, `MT/DrumFeelTest.kt`, `MT/tuto/TutoCourseTest.kt`, `scripts/packs/tests/test_no_audio_in_git.py`.
 - Ces branches touchent aussi `docs/REVIEW.md` et `docs/DECISIONS.md` : fichiers du chef, aucun lot n'y écrit.
+- Ordre entre elles, à tenir par le chef : `eq/paquet-kick` et `eq/kicks-libres-moteur` ouvrent quatre fichiers en
+  commun (`engine_tests.cpp`, `studio_tests.inc`, `C/DrumKit.cpp`, `C/StudioVoices.h`). `eq/paquet-kick` entre
+  d'abord (sa CI tourne), `eq/kicks-libres-moteur` se rebase dessus avant sa propre CI. Les deux écrivent dans
+  `docs/DECISIONS.md`, que le pré-vol (`pre-vol.sh:294`) et `fusion-equipes.sh:124` refusent à une équipe : le chef
+  reprend ces lignes lui-même. Non vérifié ici : si ces branches passent par ce portail.
 
 ### 4.3 Lancement et file d'attente (toujours cinq discussions, jamais deux lots sur un fichier)
-- **Maintenant** : L1, L2, L3, L4, L5 (fiche dans le message d'ouverture, équipes muettes, fermées seules).
+- **Maintenant** : L1, L2, L3, L4, L5 (fiche dans le message d'ouverture, équipes muettes, fermées seules), ouvertes deux par deux : au-delà de deux machines neuves à la fois, Maven Central répond 429 (`docs/audits/AUDIT-ULTRA.md`).
 - **File, dans l'ordre ; chaque place libérée prend le premier travail dont les fichiers sont libres** :
   1. A2 : balayage frais du tuto sur la tête qui contient `eq/paquet-tuto` (rôle banc ; rafraîchit les chiffres 180, 51, 35, 20, 5, 3 avant L6).
   2. L6 tuto, dès que `eq/paquet-tuto` est entré.
@@ -326,34 +331,43 @@ Lots pleins : 8 à 15 défauts d'une zone, jamais de discussion pour moins de 6 
 
 ### 8.2 Texte prêt à coller dans CLAUDE.md
 
-Il remplace environ 9 470 signes de CLAUDE.md par environ 4 100 (compte au § 10) : les puces « Mode boost »,
+Il remplace 8 864 signes de CLAUDE.md par 4 868, soit 55 % (comptes faits par script, § 10) : les puces « Mode boost »,
 « Boost éco », « Équipes muettes et fermées seules », « Mémoire courte », « Fable », « Discussions », « Surveillance
 par événement », « Rotation et surveillance des discussions », « Ménage des discussions » ; les sections « Travail en
 équipes (auto-surveillance) » (avec sa puce « Travail hors du chef ») et « Rythme de croisière » ; les puces
 « Fusionner » et « Dire » de « Travail à plusieurs discussions ». Ne changent pas : les puces « Critique à l'aveugle »
 et « Chaque erreur signalée par Benjamin », les quatre premières puces de « Travail à plusieurs discussions » (dont
 les interdits : jamais de push sur l'intégration ni sur `main`, pas de PR, rien de destructif, aucun secret),
-« Méthode d'audit complet », « Thread audio », « Vérifier avant de livrer », « Livraison », « Compact instructions ».
-C'est le chef qui colle ; ce lot n'a pas touché CLAUDE.md.
+« Méthode de travail », « Méthode d'audit complet », « Thread audio », « Vérifier avant de livrer », « Livraison »,
+« Compact instructions ». C'est le chef qui colle ; ce lot n'a pas touché CLAUDE.md.
+
+À faire en collant, sinon CLAUDE.md se contredit encore (seconde critique) :
+- rayer deux phrases des puces qui restent : « En arrivant, une discussion répond d'abord : prêt… » (la suite sur
+  les rôles reste) et « il n'entre que si un débutant neuf a rejoué ses chapitres » (remplacée par le balayage complet
+  du robot du banc, tant que les sièges IA sont suspendus) ;
+- deux scripts cités n'existent qu'après le lot L7 (`lots-ouverts.sh`, `ci-attente.sh`) : d'ici là, le chef compare
+  à la main les listes de fichiers de `EN-COURS.md` et pose un seul réveil à 50 minutes par CI ;
+- l'alerte « file de compilation bloquée » n'est pas reprise : la section « Méthode de travail », qui reste, la
+  couvre (test Gradle figé plus de 20 minutes, démon bloqué).
 
 ```markdown
 ## Chef d'orchestre (Benjamin, 2026-12-01 : « tu dois tjs avoir 5 discussions »)
 Mesures et raisons : `docs/audits/ultra/PLAN-TOUR-10.md` § 8 ; erreurs et garde-fous : `docs/audits/ultra/ERREURS-PASSEES.md`.
-- Cinq discussions au travail, en Opus 5.5. Fable : seulement sur une discussion neuve à fiche courte, après l'accord de Benjamin, signalée en une ligne.
+- Cinq discussions au travail, en Opus 5.5, ouvertes deux par deux (au-delà de deux machines neuves à la fois, Maven Central répond 429). Fable : seulement sur une discussion neuve à fiche courte, après l'accord de Benjamin, signalée en une ligne.
 - Un fichier = un seul lot ouvert ; le tuto = un seul lot ; lots pleins (8 à 15 défauts d'une zone, pas de discussion pour moins de 6). File vide : rejeux automatiques, ou moins de cinq ; jamais une discussion vide.
 - La file est dans `docs/audits/ultra/EN-COURS.md` : discussions ouvertes (lot, branche, fichiers, état) et lots suivants. À chaque « fini », dans le même réveil : archiver, cocher, ouvrir le premier lot dont les fichiers sont libres (`scripts/bench/lots-ouverts.sh`). Avant d'ouvrir : `list_sessions(mine)`, pour ne rien ouvrir en double.
 - Fiche : dans le message d'ouverture, 40 lignes au plus (rôle, branche, défauts et phrases d'acceptation, fichiers exacts, fichiers interdits, tests de fin, outil open source existant si elle crée un outil). Aucun complément par message : hors liste = « bloqué », le chef réécrit la fiche.
-- Équipe : muette (fin de tour « ok ») ; lit ce fichier, `EN-COURS.md` et sa fiche ; pas de « prêt » ; rouge puis vert, tests ciblés, self-test, relecture neuve ; finit sa liste ; un seul message (« fini <sha> » ou « bloqué : … ») ; n'attend pas sa CI ; s'archive seule.
+- Équipe : muette (fin de tour « ok ») ; lit ce fichier, `EN-COURS.md` et sa fiche ; pas de « prêt » ; rouge puis vert (le rouge se prouve par son test ciblé, jamais par une CI entière), self-test, relecture neuve ; finit sa liste ; un seul message (« fini <sha> » ou « bloqué : … ») ; n'attend pas sa CI ; s'archive seule.
 - Réveils : par événement seulement (message d'une discussion, fin d'une CI). Une attente par paquet (`scripts/bench/ci-attente.sh`), une seule minuterie de secours à moins d'une heure (un seul `list_sessions(children)`). Réveil sans jalon : aucun texte, aucun journal lu, sauf discussion en échec ou muette depuis 45 min.
-- Paquet : trois lots au plus sur une branche de paquet ; les lots suivants s'ouvrent avant sa CI ; la CI part dès que la tête contient l'intégration (texte seul sous `docs/` : la CI du parent compte). Verte : entrée par le portail, `EN-COURS.md` et `PROGRESS.md` dans le même commit, discussions du paquet archivées, suivantes ouvertes, dans le même réveil. Rouge : lire l'artefact (`scripts/bench/ci-rouge.sh`), réveiller le seul lot fautif avec l'extrait. Le paquet part sans le retardataire ; on ne fusionne que la tête poussée ; l'ordre du plan se suit (y déroger = une ligne dans `docs/DECISIONS.md`).
+- Paquet : trois lots au plus sur une branche de paquet ; les lots suivants s'ouvrent avant sa CI ; la CI (téléphone simulé compris ; le juge du chantier ne monte pas) part dès que la tête contient l'intégration (texte seul sous `docs/` : la CI du parent compte). Verte : entrée par le portail, `EN-COURS.md` et `PROGRESS.md` dans le même commit, discussions du paquet archivées, suivantes ouvertes, dans le même réveil. Rouge : lire l'artefact (`scripts/bench/ci-rouge.sh`), réveiller le seul lot fautif avec l'extrait. Le paquet part sans le retardataire ; on ne fusionne que la tête poussée ; l'ordre du plan se suit (y déroger = une ligne dans `docs/DECISIONS.md`).
 - Entrée d'un lot : tests ciblés, self-test et relecture neuve verts, puis la CI de son paquet. Rien sur une base rouge, rien sur `main`, aucun test sauté.
-- Mémoire : un lot = une discussion neuve ; au-delà de 200 k, plus de travail neuf (une neuve reprend depuis `EN-COURS.md`). Sous-agent : lecture longue, relecture ou critique à l'aveugle, moins de 5 minutes, sans attente. Lot de correction, mesure, analyse, téléchargement : une discussion neuve, jamais le chef ni son sous-agent.
-- Le chef distribue, lit des conclusions, fusionne, tient `EN-COURS.md`, `PROGRESS.md`, `DECISIONS.md`, et parle à Benjamin : à sa demande, ou quand lui seul peut agir (heures belges, un compteur en trois lignes, « Ce qui n'est pas vert », une ligne « Rythme »). Devant un rouge : l'artefact d'abord.
+- Mémoire : un lot = une discussion neuve ; au-delà de 200 k, plus de travail neuf (une neuve reprend depuis `EN-COURS.md`). Sous-agent : lecture longue, relecture ou critique à l'aveugle, moins de 5 minutes, sans attente. Lot de correction, mesure, analyse, téléchargement : une discussion neuve, jamais le chef ni son sous-agent ; ses fichiers à lire passent par une branche `eq/…`, jamais d'échantillons achetés. Deux équipes sur une même machine : un verrou `flock` pour les compilations.
+- Le chef distribue, lit des conclusions, fusionne, tient `EN-COURS.md`, `PROGRESS.md`, `DECISIONS.md`, et parle à Benjamin : à sa demande, ou quand lui seul peut agir (heures belges, un compteur en trois lignes, captures « après » pour le design, « Ce qui n'est pas vert », une ligne « Rythme » : plus de 30 minutes d'attente pour rien se disent, avec ce qu'on change). Devant un rouge : l'artefact d'abord.
 - Constat : tests ciblés, CI, robot du banc (`scripts/bench/tuto-sweep.sh`), écoute en direct, puis Benjamin sur son téléphone ; « tenté » jusque-là. Sièges IA : seulement avant une BenStudio Test que Benjamin demande.
-- APK : jamais sans demande de Benjamin, toujours d'un commit à la CI verte.
+- APK : jamais sans demande de Benjamin ; d'un commit à la CI verte, par la CI. Seule exception : BenStudio Test, compilée en local (autre paquet, DECISIONS 2026-11-22).
 - Ménage à chaque réveil utile et à chaque début de session : `list_sessions(mine)`, archiver ce qui a fini (y compris les discussions de Benjamin terminées), prendre dans l'équipe une discussion neuve de Benjamin. Ne jamais archiver une discussion marquée « à garder » dans `EN-COURS.md`.
 - Coût : à la fermeture d'un lot, son coût par défaut (`get_session`, `usage.cost_usd`) dans `EN-COURS.md` ; au-dessus de 2 $, une ligne dans `docs/DECISIONS.md` et la taille des lots change.
-- Chaque erreur nouvelle : une ligne dans `docs/audits/ultra/ERREURS-PASSEES.md`, avec sa règle et son garde-fou.
+- Chaque erreur nouvelle : une ligne dans `docs/audits/ultra/ERREURS-PASSEES.md`, avec sa règle et son garde-fou. À chaque fin de tour, ce tableau se relit (audit de la méthode). Une décision qui dit « fait » cite son commit. Un « go » de Benjamin qui peut se lire de deux façons : une question numérotée avant d'agir.
 ```
 
 ### 8.3 Règles actuelles contradictoires ou inutiles (à trancher par le chef en collant)
@@ -364,7 +378,7 @@ Mesures et raisons : `docs/audits/ultra/PLAN-TOUR-10.md` § 8 ; erreurs et garde
 | Entrée d'un lot | « CI complète verte sur une tête qui le contient » contre le boost « sans sa CI complète » ; le boost est dit « pendant la réparation du tour 9 », jamais déclaré fini, et `PS_JUGE_BOOST=1` marche toujours | La ligne « Entrée d'un lot » du § 8.2 ; boost fermé, sauf ligne datée « boost: actif » dans `EN-COURS.md` (G9) |
 | Plusieurs lots sur un fichier | Permis par « Mode boost », interdit par « Boost éco », les deux encore écrits | Interdit (G3) |
 | Constat par testeur | « corrigé seulement quand un testeur l'a constaté », « le tuto n'entre que si un débutant neuf a rejoué », « au moins un siège par niveau » contre DECISIONS 2026-11-29 « plus aucun testeur IA » | La ligne « Constat » du § 8.2 ; ajouter « tant que les sièges IA sont suspendus » aux trois phrases qui restent ailleurs |
-| APK | « une fois tout le plan terminé », « sur sa demande explicite », « BenStudio Test compilées en local », « toute APK vient de la CI, jamais d'une construction locale », DECISIONS 2026-11-29 « ne compile rien sans ma demande » | Une seule phrase : sur demande de Benjamin, d'un commit à la CI verte ; dire si BenStudio Test fait exception (local) ou non |
+| APK | « une fois tout le plan terminé », « sur sa demande explicite », « BenStudio Test compilées en local », « toute APK vient de la CI, jamais d'une construction locale », DECISIONS 2026-11-29 « ne compile rien sans ma demande » | Une seule phrase : sur demande de Benjamin, d'un commit à la CI verte, par la CI ; BenStudio Test fait exception (local, autre paquet : DECISIONS 2026-11-22) |
 | versionCode | « numéro d'exécution de la CI + 100 » contre `ci.yml` : `VERSION_CODE: ${{ github.run_number }}` (lignes 167, 286, 361, 457, 589) | G7 : corriger l'un des deux |
 | Points à Benjamin | « prévenir aux grands jalons » (écrit trois fois), « chaque point porte une ligne Rythme » contre DECISIONS 2026-11-19 « seulement quand je te le demande » | À sa demande, ou quand lui seul peut agir |
 | Retours | « répondre en une phrase noté » contre « Noté suivi d'une petite blague » | Garder la seconde (la plus récente) |
@@ -378,6 +392,9 @@ Mesures et raisons : `docs/audits/ultra/PLAN-TOUR-10.md` § 8 ; erreurs et garde
 | Rouge puis vert | Règle « rouge: puis vert: » contre le garde-fou automatique d'une discussion qui a refusé un commit rouge (2026-11-27) | La règle commune du § 3 : un seul commit vert, sortie rouge dans le message |
 | Fiche de reprise | `EN-COURS.md` dit encore « RÉPARATION du tour 9 » et un « Prochain départ » du 2026-11-24 | À réécrire par le chef au collage (G5 l'impose ensuite) |
 | Règles annoncées | DECISIONS 2026-12-01 dit les règles du chef « collées dans CLAUDE.md » : elles n'y sont pas encore | Coller le § 8.2 |
+| Interdits annoncés | « Compact instructions » dit que les interdits (dépôt public, chansons de Benjamin, `git add` par chemin, branches permises) « sont dans ce fichier » : ils n'y sont pas, seules les fiches les portent | Les écrire une fois dans CLAUDE.md (une ligne) ; G6 les garde ensuite |
+| Une seule équipe | DECISIONS 2026-11-29 « une seule équipe à la fois » contre DECISIONS 2026-12-01 « toujours 5 » ; `EN-COURS.md` porte encore la première | Périmée : cinq |
+| Correction dite faite | DECISIONS 2026-11-25 « porte.sh exporte ANDROID_HOME » : ni ce script ni cette ligne n'existent dans `scripts/bench/` | G15 la crée ; G13 vérifie les chemins cités dans les décisions du tour |
 
 ## 9. Erreurs du passé
 
@@ -386,10 +403,11 @@ et endroit, garde-fou présent / partiel / absent).
 
 ### 9.1 Bilan
 
-55 erreurs relevées dans 16 familles (compte fait par script sur le tableau). Garde-fou présent : 10. Partiel (il
-existe mais se contourne, ou personne ne l'appelle) : 19, dont 13 complétés par un garde-fou G. Absent : 26, dont 11
-reçoivent un garde-fou G et 15 ne peuvent avoir qu'une règle, parce que ce sont des gestes du chef hors du dépôt
-(ouvrir, archiver, réveiller, dépenser) : elles sont dans le texte du § 8.2. En tout 16 garde-fous, G1 à G16.
+60 erreurs relevées dans 16 familles (compte fait par script sur le tableau, après la seconde critique). Garde-fou
+présent : 10. Partiel (il existe mais se contourne, ou personne ne l'appelle) : 18, dont 12 complétés par un
+garde-fou G. Absent : 32, dont 12 reçoivent un garde-fou G, 2 sont réglés par un défaut du plan (B1 au lot L5, REV-8
+au lot L2) et 18 ne peuvent avoir qu'une règle, parce que ce sont des gestes du chef hors du dépôt (ouvrir, archiver,
+réveiller, dépenser, lire un « go ») : elles sont dans le texte du § 8.2. En tout 16 garde-fous, G1 à G16.
 
 ### 9.2 Lot L7 : les garde-fous à créer (chacun prouvé par un cas jouet rouge avant, vert après)
 
@@ -400,14 +418,14 @@ reçoivent un garde-fou G et 15 ne peuvent avoir qu'une règle, parce que ce son
 | G3 | `lots-ouverts.sh` : compare deux à deux les fichiers changés des branches `eq/<tour>-*` non entrées ; sortie 1 au premier fichier commun ; appelé par le pré-vol et par le chef avant d'ouvrir | Deux lots sur un même fichier (P6/P7, 5 correcteurs, lot 4 ÉCRANS) | script neuf, `pre-vol.sh`, `test_pre_vol.sh` |
 | G4 | Le pré-vol lit la ligne « fichiers: » du rapport de zone et recale tout fichier du diff hors de cette liste (`docs/` excepté) | Fichier touché hors liste, complément par message | `pre-vol.sh`, `rapport-zone.py` en lecture |
 | G5 | `portail-file.sh` refuse (sortie 2) si le dernier commit qui change `EN-COURS.md` est plus vieux que la dernière fusion | Fiche de reprise en retard d'un tour | `portail-file.sh`, `test_portail3.py` |
-| G6 | Le pré-vol recale tout fichier ajouté de plus de 5 Mo, tout `.wav`, `.mp3`, `.flac`, `.zip` hors d'une liste blanche, et tout motif de secret (`SIGNING_PASSWORD=`, `ghp_`, `BEGIN PRIVATE KEY`) | Morceau de Benjamin dans le dépôt public, 286 Mo dans une branche, noms de packs | `pre-vol.sh` |
+| G6 | Le pré-vol recale tout fichier ajouté de plus de 5 Mo, tout `.wav`, `.mp3`, `.flac`, `.zip` hors d'une liste blanche (au départ : les fichiers audio déjà suivis par l'intégration et ceux des branches en vol, dont `docs/sons/kicks-libres/`), et tout motif de secret (`SIGNING_PASSWORD=`, `ghp_`, `BEGIN PRIVATE KEY`) | Morceau de Benjamin dans le dépôt public, 286 Mo dans une branche, noms de packs | `pre-vol.sh` |
 | G7 | `VERSION_CODE: ${{ github.run_number + 100 }}` (ou CLAUDE.md corrigé), et `shards.py policy` vérifie que les cinq lignes sont pareilles | Numéro de version local contre CI (APK 234 contre 223) | `ci.yml`, `scripts/ci/shards.py` |
 | G8 | `ci-attente.sh <sha>` : attend la CI d'un commit (REST), joue `paquet-verifie.sh`, rend la main au premier état final | CI vertes qui attendent 36 minutes, réveils en rafale | script neuf (faux `gh` par `PS_PAQUET_GH`) |
 | G9 | `PS_JUGE_BOOST=1` refusé sans ligne datée « boost: actif » dans `EN-COURS.md` | Boost jamais refermé, contrôles sautés sans le dire | `fusion-equipes.sh`, `pre-vol.sh`, `test_porte_paquet.py` |
 | G10 | `sortie-de-siege.py verifie` refuse un siège qui n'a pas atteint son oracle | 12 sièges arrêtés avant l'oracle (dort tant que les sièges IA sont suspendus) | `sortie-de-siege.py` |
-| G11 | Le pré-vol exige une ligne « mesure avant: » dans le rapport de zone d'un lot qui touche `engine/` | Export 306 s imputé à l'appli, afrobeats 1,83 dB non mesuré avant le lot | `pre-vol.sh` |
+| G11 | Le pré-vol exige une ligne « mesure avant: » dans le rapport de zone d'un lot qui touche `engine/` (lots ouverts après l'entrée de L7 ; les branches en vol n'y sont pas soumises) | Export 306 s imputé à l'appli, afrobeats 1,83 dB non mesuré avant le lot | `pre-vol.sh` |
 | G12 | `assembleRelease` hors CI refusé sans une demande datée de Benjamin écrite dans `docs/PROMESSES.md` | Compilation sans demande (2026-11-28), APK locale | `app/build.gradle.kts` (`checkReleaseSigning`) |
-| G13 | `plan-couvre.py <plan>` : chaque retour non fait de `RETOURS.md`, chaque `@KnownDefect` et chaque « pas pris » a son identifiant dans le plan ou dans son « hors plan » | Défaut signalé plusieurs fois absent du lot, lots oubliés | script neuf, joué par le lecteur-trieur |
+| G13 | `plan-couvre.py <plan>` : chaque retour non fait de `RETOURS.md`, chaque `@KnownDefect` et chaque « pas pris » a son identifiant dans le plan ou dans son « hors plan » ; et chaque chemin `scripts/…` cité dans une décision du tour existe | Défaut signalé plusieurs fois absent du lot, lots oubliés, correction décidée mais jamais écrite (2026-11-25) | script neuf, joué par le lecteur-trieur |
 | G14 | `audio-thread-lint.py`, joué dans « Quick checks » : aucun verrou, log ni appel JNI dans le chemin de rendu de `C/` | Aucun incident daté ; aujourd'hui seules les allocations sont comptées | script neuf, `ci.yml` |
 | G15 | Le pré-vol recale si `ANDROID_HOME` est vide ou si le SDK n'est pas sur le disque, avec la phrase à suivre | Portail rouge « classe n'a pas tourné » pour une machine mal prête (2026-11-25) | `pre-vol.sh`, `test_pre_vol.sh` |
 | G16 | `shards.py` refuse un test sauté ou `@Ignore` qui n'est pas dans une liste connue et datée (à vérifier d'abord : ce que le compte actuel laisse passer) | Tests sautés comptés mais pas refusés (2026-11-25) | `scripts/ci/shards.py` |
@@ -420,8 +438,10 @@ secrets), et écrire pourquoi on écrit le sien si on l'écrit.
 Discussions finies laissées ouvertes ; doublon de discussions ; analyse faite dans la principale ; réveils après plus
 d'une heure ; lots en sous-agents du chef ; lecture d'arrivée trop longue ; analyse non critiquée à l'aveugle ; nom de
 « 🤘 La fucking liste des promesses 🤘 » écorché ; page privée créée en double ; captures regardées à moitié ; outil
-écrit alors qu'un outil libre existait ; heure creuse ; machine bloquée par un téléchargement. Chacune a sa ligne dans
-le texte du § 8.2 ou dans une règle de CLAUDE.md qui reste. Un crochet du harnais pourrait en garder quelques-unes
+écrit alors qu'un outil libre existait ; heure creuse ; machine bloquée par un téléchargement ; relecture qui classe
+« moyen » un défaut grave ; commit « rouge: » refusé deux fois par le garde d'une discussion ; fausse alerte du
+lanceur des sons ; plus de deux machines neuves à la fois ; méthode pas relue après une séance ; « go » de Benjamin
+lisible de deux façons. Chacune a sa ligne dans le texte du § 8.2 ou dans une règle de CLAUDE.md qui reste. Un crochet du harnais pourrait en garder quelques-unes
 (l'archivage, les réveils) : c'est un changement de configuration, donc une décision du chef et de Benjamin, pas de ce plan.
 
 ## 10. Critique à l'aveugle
@@ -434,7 +454,21 @@ Dépendances entre lots retirées (tests de cadence, `screenLines`, garde des `@
 ouverts dans le code : SON-3, B1, ANIM-1, V1, V2, V3 ; les quatre `@KnownDefect` et environ 80 chemins existent.
 Une remarque refusée : F078 à F099 n'étaient pas oubliés, le lot L16 les a tentés.
 
-**Seconde critique (règles du chef et erreurs du passé).** (À remplir.)
+**Seconde critique (règles du chef et erreurs du passé), par un autre sous-agent neuf.** Seize corrections
+intégrées. Trois graves : deux phrases de CLAUDE.md qui restaient contredisaient le texte à coller (« prêt », débutant
+neuf du tuto : à rayer en collant, § 8.2) ; la règle « fichiers à lire par une branche `eq/…`, jamais d'échantillons
+achetés » avait disparu ; la ligne APK oubliait l'exception BenStudio Test. Moyennes : règles remises dans le texte
+(verrou `flock`, téléphone simulé, juge du chantier, rouge prouvé par son test ciblé, 30 minutes d'attente à dire,
+captures « après ») ; deux scripts cités n'existent qu'après L7 ; les interdits annoncés mais pas écrits dans
+CLAUDE.md (§ 8.3) ; liste blanche de G6 et portée de G11 pour ne pas recaler les branches en vol ; ordre entre les
+deux branches du kick (§ 4.2) ; `shards.py` pour G7 ; cinq erreurs oubliées ajoutées au tableau (« go » ambigu,
+correction décidée jamais écrite, fausse alerte du lanceur, plus de deux machines neuves, méthode pas relue).
+Mineures : comptes refaits par script (60 lignes ; 8 864 signes remplacés par 4 868), ligne B1 passée à « absent »
+(garde mort), références du boost corrigées, `test_porte_paquet.py` ajouté à L7, « une seule équipe » dite périmée.
+Vérifié juste par le critique : G15 et G16 sont nécessaires, G1, les cinq lignes `VERSION_CODE`, `shards.py policy`,
+le compactage à 144 k, L5 puis L7 à la suite sur les mêmes fichiers, les sept points du § 8.1. Pas vérifié : les
+fichiers de L1 à L4 contre G12 (`app/build.gradle.kts`), le passage des branches en vol par le portail, et 48 des
+60 lignes du tableau (12 relues). Aucune remarque refusée.
 
 ## 11. Ce qui n'est pas vert
 

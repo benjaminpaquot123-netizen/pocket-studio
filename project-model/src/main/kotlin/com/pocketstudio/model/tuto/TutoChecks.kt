@@ -826,7 +826,7 @@ object TutoChecks {
     internal const val SOFT_VELOCITY = 0.5f
 
     /** Tour 10, V3: a line's cell under this is a soft one (its 'x' 0.6, its 'o' 0.35), and a played hit over it is not. */
-    internal const val SOFT_LINE = 0.7f
+    const val SOFT_LINE = 0.7f
 
     /**
      * A drum step that names the « Doux » button in every level's words (« appui long dessus, puis « Doux » »): its

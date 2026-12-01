@@ -351,7 +351,7 @@ class TutoJourneyTest(private val style: String, private val level: TutoLevel, p
                 // Lot 5: a step whose words ask softer hits in other words (« plus forts », « accent »…) is checked so too.
                 if (TutoChecks.softChecked(s.copy(shownAt = level), target)) {
                     val line = target.line(TutoChecks.argOf(c))!!
-                    val soft = StarterWizard.hits(line, p().drums.steps).filterValues { it.velocity < 0.5f }.keys.filter { it in cells }
+                    val soft = StarterWizard.hits(line, p().drums.steps).filterValues { it.velocity < TutoChecks.SOFT_LINE }.keys.filter { it in cells }
                     if (TutoChecks.asksSoft(s)) assertTrue("${s.id}: asks for « Doux », no soft cell", soft.isNotEmpty())
                     for (cell in soft.sorted()) {
                         val shown = has("step_$cell") &&

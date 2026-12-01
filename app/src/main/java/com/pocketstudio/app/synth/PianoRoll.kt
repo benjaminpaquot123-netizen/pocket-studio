@@ -111,6 +111,14 @@ data class PianoRollActions(
     val copyNotes: (com.pocketstudio.model.NoteClipboard) -> Unit = {},
 )
 
+/**
+ * Writes the tutorial's dotted notes a touch asked for ([dottedTouch]): one note as any note, a whole chord in one
+ * edit. Tour 11, N22: that edit plays nothing, so the chord is given to [hear] (a chord written off the tutorial sounds).
+ */
+internal fun writeDotted(chord: List<Note>, clip: NoteClip, actions: PianoRollActions, hear: ((List<Int>) -> Unit)?) {
+    if (chord.size > 1) actions.replaceClip(chord.fold(clip) { c, n -> c.add(n) }, null) else actions.add(chord.first())
+}
+
 /** A bar of the piano roll (its lines are drawn every 16 sixteenths). */
 
 /**
@@ -744,7 +752,10 @@ private fun Grid(
     sight: androidx.compose.runtime.MutableState<ClosedFloatingPointRange<Float>?>? = null,
     /** The notes given copied (« Copier » of a note's long press). */
     copyNotes: (Set<Note>) -> Unit = {},
+    /** Tour 11, N22: a chord written in one edit, heard (null: silent). */
+    hear: ((List<Int>) -> Unit)? = null,
 ) {
+    val hearNow by androidx.compose.runtime.rememberUpdatedState(hear)
     val haptics = androidx.compose.ui.platform.LocalHapticFeedback.current
     // Audit ultra round 2, n° 27 (seat B c): a long press on a note deleted it without a word (a reflex from other
     // apps is a menu there): it chooses the note and opens its menu, « Supprimer » in it said in words.
@@ -1114,7 +1125,7 @@ private fun Grid(
                                     change.consume()
                                 }
                                 val chord = dottedTouch(drawn, hints, clip, chordMode)
-                                if (chord.size > 1) actions.replaceClip(chord.fold(clip) { c, n -> c.add(n) }, null) else actions.add(drawn)
+                                writeDotted(chord, clip, actions, hearNow)
                                 return@awaitEachGesture
                             }
                             if (found == null) {
@@ -1193,7 +1204,7 @@ private fun Grid(
                                 }
                                 keepStill -> tutoTapTarget(tickAt(down.position.x), pitchAt(down.position.y), tutoLeft)?.let { dotted ->
                                     val chord = dottedTouch(dotted, hints, clip, chordMode)
-                                    if (chord.size > 1) actions.replaceClip(chord.fold(clip) { c, n -> c.add(n) }, null) else actions.add(dotted)
+                                    writeDotted(chord, clip, actions, hearNow)
                                 }
                                 else -> select(if (note in selection) selection - note else selection + note)
                             }

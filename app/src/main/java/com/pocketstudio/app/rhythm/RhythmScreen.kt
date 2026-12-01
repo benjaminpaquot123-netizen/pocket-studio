@@ -1256,14 +1256,16 @@ private fun RollMenu(
 ) {
     val chips = pillColors()
     ScaledDropdownMenu(expanded = true, onDismissRequest = close, modifier = Modifier.testTag("roll_menu")) {
-        Column(Modifier.padding(horizontal = 12.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Column(Modifier.padding(horizontal = 12.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(tr("Coup %d", beatStep), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
                 // A way out in sight (testers: no « Fermer », the next touch went to closing the menu).
                 IconButton(onClick = close, modifier = Modifier.testTag("roll_close")) { Icon(Icons.Filled.Close, contentDescription = tr("Fermer")) }
             }
-            Text(tr("Force"), style = MaterialTheme.typography.labelLarge, color = Neon.TextSecondary)
+            // Tour 11, mo30-C9 (« La feuille "Coup 9" descend jusqu'en bas », its last chips cut at 130 %): a section's
+            // name opens its row of chips, a line saved each, so the whole sheet shows on a phone at its font's 130 %.
             FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                SheetRowLabel(tr("Force"))
                 listOf(1f to tr("Fort"), 0.5f to tr("Moyen"), 0.2f to tr("Doux")).forEach { (v, label) ->
                     FilterChip(selected = kotlin.math.abs(hit.velocity - v) < 0.05f, onClick = { force(v) }, label = { Text(label) }, colors = chips,
                         modifier = Modifier.testTag("roll_force_${(v * 10).roundToInt()}"))
@@ -1273,8 +1275,8 @@ private fun RollMenu(
             LabeledSlider(tr("Décalage du coup %d", beatStep), "%+d ms".format(hit.offset.roundToInt()), hit.offset,
                 -com.pocketstudio.model.Hit.MAX_OFFSET_MS..com.pocketstudio.model.Hit.MAX_OFFSET_MS,
                 modifier = Modifier.testTag("roll_offset")) { offset(it) }
-            Text(tr("Roulement"), style = MaterialTheme.typography.labelLarge, color = Neon.TextSecondary)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                SheetRowLabel(tr("Roulement"))
                 com.pocketstudio.model.DrumPattern.ROLLS.forEach { n ->
                     FilterChip(selected = hit.repeats == n && !hit.isSpread, onClick = { roll(n, hit.ramp) }, label = { Text("×$n") }, colors = chips, modifier = Modifier.testTag("roll_$n"))
                 }
@@ -1306,8 +1308,8 @@ private fun RollMenu(
             if (!simple) {
                 TextButton(onClick = { burst(1); close() }, modifier = Modifier.testTag("roll_burst")) { Text(tr("Tout le temps en ×2 (rafale de 1/32)")) }
                 // Phase 37: a hit that plays only now and then (the same draw each time, the export too).
-                Text(tr("Chance de jouer"), style = MaterialTheme.typography.labelLarge, color = Neon.TextSecondary)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    SheetRowLabel(tr("Chance de jouer"))
                     com.pocketstudio.model.DrumPattern.CHANCES.forEach { c ->
                         FilterChip(selected = hit.chance == c, onClick = { chance(c) }, label = { Text(percent(c)) }, colors = chips,
                             modifier = Modifier.testTag("roll_chance_$c"))
@@ -1316,6 +1318,15 @@ private fun RollMenu(
             }
         }
     }
+}
+
+/** A section's name at the start of its row of chips, in the middle of the chips' height. */
+@Composable
+private fun androidx.compose.foundation.layout.FlowRowScope.SheetRowLabel(text: String) {
+    Text(
+        text, style = MaterialTheme.typography.labelLarge, color = Neon.TextSecondary,
+        modifier = Modifier.align(Alignment.CenterVertically).padding(end = 4.dp),
+    )
 }
 
 /** « Garder dans ma bibliothèque »: the pad's sound for every project (owner, 2026-10-29). */

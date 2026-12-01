@@ -115,10 +115,20 @@ object PadChallenge {
             right * 2 >= total -> 1
             else -> 0
         }
-        // Rushing or dragging: the touches' span against the rhythm's (over its matched ends).
+        // Rushing or dragging: the touches' span against the rhythm's. T5-DEFI-TENDANCE: as many touches as hits, the whole
+        // try is compared (a rushed fourth touch taken for the third hit made the try look dragged); else its matched ends.
         val firstK = pairs.firstOrNull { it != null }
         val lastI = pairs.indexOfLast { it != null }
-        val tendency = if (firstK == null || lastI <= 0) 0 else {
+        val tendency = if (taps.size == total && total >= 2) {
+            val want = c.hits.last().beat - first
+            val got = at.last()
+            when {
+                want <= 0 -> 0
+                got < want - TOLERANCE_BEATS / 2 -> -1
+                got > want + TOLERANCE_BEATS / 2 -> 1
+                else -> 0
+            }
+        } else if (firstK == null || lastI <= 0) 0 else {
             val firstI = pairs.indexOfFirst { it != null }
             val want = c.hits[lastI].beat - c.hits[firstI].beat
             val got = at[pairs[lastI]!!] - at[firstK]

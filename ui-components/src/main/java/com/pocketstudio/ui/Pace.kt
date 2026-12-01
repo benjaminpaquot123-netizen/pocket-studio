@@ -6,6 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.withFrameNanos
 
@@ -86,4 +87,43 @@ fun rememberMovingFade(target: Float, inMs: Int, outMs: Int): State<Float> {
         }
     }
     return state
+}
+
+/**
+ * Tour 10, ANIM-1 to ANIM-6 (lights that beat without end, each on an infinite transition: a new value at every vsync,
+ * 120 a second on the phone): the milliseconds since the loop started, given to [onMs] on the shared grid of what
+ * moves ([withInfiniteMovingFrame]) until it is cancelled. A light computes its value from them.
+ */
+suspend fun movingMillisLoop(onMs: (Long) -> Unit): Nothing {
+    var start = Long.MIN_VALUE
+    while (true) {
+        withInfiniteMovingFrame { t ->
+            if (start == Long.MIN_VALUE) start = t
+            onMs((t - start) / 1_000_000L)
+        }
+    }
+}
+
+/**
+ * The milliseconds of a light that beats without end, on the shared grid of what moves ([movingMillisLoop]); nothing
+ * runs (and it stays 0) unless [active]. Read it where it is drawn: only the drawing follows.
+ */
+@Composable
+fun rememberMovingMillis(active: Boolean = true): State<Long> {
+    val ms = remember { mutableLongStateOf(0L) }
+    LaunchedEffect(active) {
+        if (active) movingMillisLoop { ms.longValue = it }
+    }
+    return ms
+}
+
+/**
+ * A breath between [low] and [high] at [ms]: from [low] up to [high] in [halfMs], then back down, eased as a tween's
+ * default (the infinite transitions in reverse it replaces started at their initial value [low]: so does this).
+ */
+fun movingBreath(ms: Long, halfMs: Int, low: Float, high: Float): Float {
+    val half = halfMs.coerceAtLeast(1).toLong()
+    val leg = Math.floorMod(ms, 2 * half)
+    val up = if (leg < half) leg.toFloat() / half else (2 * half - leg).toFloat() / half
+    return low + (high - low) * FastOutSlowInEasing.transform(up)
 }

@@ -1672,3 +1672,4 @@
 - 2026-12-01 : le balayage du testeur tuto (ca90e3035, 445/445 parcours) compte comme A2 ; ses graves vont à L6. Retour arrière : relancer un A2 à part.
 - 2026-12-01 : P2 part avec L2 + L3 sans attendre L4 (règle du retardataire) ; L4 ira dans un paquet suivant avec T10-SUITE-L4. N22 (accord pointillé muet, RhythmViewModel/AppRoot) va à T10-SUITE-L4.
 - 2026-12-01 : ScenariosVraisEcransTest « aucun autre projet visible » rouge deux fois (CI 663, 668) : ce n'est plus un hasard, il devient un défaut du prochain lot banc (L7). Retour arrière : aucun.
+- 2026-12-01 : L5 a coûté 11,47 $ (> 2 $) : les lots du banc se coupent désormais en 8 défauts au plus. L7 part de eq/tour-10-l5 avant l'entrée de P1b (mêmes fichiers, gagne une CI d'attente) ; retour arrière : le refaire depuis ccr après P1b.

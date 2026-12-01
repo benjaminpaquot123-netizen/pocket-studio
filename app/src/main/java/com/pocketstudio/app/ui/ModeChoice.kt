@@ -197,9 +197,19 @@ private fun ModeCard(simple: Boolean, title: String, line: String, tuto: String?
             .clickable(role = Role.Button, onClick = onClick)
             .padding(16.dp)
             .testTag(if (simple) "mode_card_simple" else "mode_card_pro"),
-    ) { ms, c ->
-        // The words' room in « 100 % text » dp: below 170 dp the picture leaves its place to them.
-        val picture = c.hasBoundedWidth && (c.maxWidth.toDp() - PICTURE_ROOM) / maxOf(1f, fontScale) >= 170.dp
+        measurePolicy = ModeCardPolicy,
+    )
+}
+
+/** Picture beside the words while they keep 170 « 100 % text » dp; heights given straight for Row.height(IntrinsicSize.Min). */
+private object ModeCardPolicy : androidx.compose.ui.layout.MeasurePolicy {
+    private fun androidx.compose.ui.unit.Density.picture(width: Int) =
+        width != androidx.compose.ui.unit.Constraints.Infinity && (width.toDp() - PICTURE_ROOM) / maxOf(1f, fontScale) >= 170.dp
+
+    override fun androidx.compose.ui.layout.MeasureScope.measure(
+        ms: List<androidx.compose.ui.layout.Measurable>, c: androidx.compose.ui.unit.Constraints,
+    ): androidx.compose.ui.layout.MeasureResult {
+        val picture = c.hasBoundedWidth && picture(c.maxWidth)
         val gap = 16.dp.roundToPx()
         val pic = if (picture) ms[0].measure(androidx.compose.ui.unit.Constraints()) else null
         val room = if (c.hasBoundedWidth) c.maxWidth - (pic?.let { it.width + gap } ?: 0) else androidx.compose.ui.unit.Constraints.Infinity
@@ -210,11 +220,36 @@ private fun ModeCard(simple: Boolean, title: String, line: String, tuto: String?
         )
         val w = if (c.hasBoundedWidth) c.maxWidth else (pic?.let { it.width + gap } ?: 0) + words.width
         val h = maxOf(words.height, pic?.height ?: 0, c.minHeight).coerceAtMost(c.maxHeight)
-        layout(w, h) {
+        return layout(w, h) {
             pic?.place(0, (h - pic.height) / 2)
             words.place(pic?.let { it.width + gap } ?: 0, (h - words.height) / 2)
         }
     }
+
+    private fun androidx.compose.ui.layout.IntrinsicMeasureScope.height(
+        ms: List<androidx.compose.ui.layout.IntrinsicMeasurable>, width: Int, max: Boolean,
+    ): Int {
+        val pic = picture(width)
+        val room = if (pic) (width - ms[0].maxIntrinsicWidth(Int.MAX_VALUE) - 16.dp.roundToPx()).coerceAtLeast(0) else width
+        val words = if (max) ms[1].maxIntrinsicHeight(room) else ms[1].minIntrinsicHeight(room)
+        return maxOf(words, if (pic) ms[0].maxIntrinsicHeight(Int.MAX_VALUE) else 0)
+    }
+
+    override fun androidx.compose.ui.layout.IntrinsicMeasureScope.minIntrinsicHeight(
+        ms: List<androidx.compose.ui.layout.IntrinsicMeasurable>, width: Int,
+    ) = height(ms, width, max = false)
+
+    override fun androidx.compose.ui.layout.IntrinsicMeasureScope.maxIntrinsicHeight(
+        ms: List<androidx.compose.ui.layout.IntrinsicMeasurable>, width: Int,
+    ) = height(ms, width, max = true)
+
+    override fun androidx.compose.ui.layout.IntrinsicMeasureScope.minIntrinsicWidth(
+        ms: List<androidx.compose.ui.layout.IntrinsicMeasurable>, height: Int,
+    ) = ms[1].minIntrinsicWidth(height)
+
+    override fun androidx.compose.ui.layout.IntrinsicMeasureScope.maxIntrinsicWidth(
+        ms: List<androidx.compose.ui.layout.IntrinsicMeasurable>, height: Int,
+    ) = ms[0].maxIntrinsicWidth(height) + 16.dp.roundToPx() + ms[1].maxIntrinsicWidth(height)
 }
 
 /** The picture (58 dp) and the gap after it (16 dp). */

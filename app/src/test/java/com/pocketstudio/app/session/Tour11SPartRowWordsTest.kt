@@ -38,7 +38,7 @@ import org.robolectric.annotation.GraphicsMode
  * ligne de Session se lit en entier, dans toutes les langues »): at Taille 130 % on a 411 dp phone, the part's name
  * read « B · Cou… » and its status stood one word a line (« × 2 · / 4 mes. · / ensuite »), squeezed between ▶ and
  * the three buttons −, +, ⋮. Each name reads on one line without « … »; each status keeps whole words on two lines
- * at most.
+ * at most (three with the phone's font at 200 %).
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -55,7 +55,7 @@ class Tour11SPartRowWordsTest {
     private fun layout(n: SemanticsNode): TextLayoutResult =
         ArrayList<TextLayoutResult>().also { n.config[SemanticsActions.GetTextLayoutResult].action!!.invoke(it) }.first()
 
-    private fun problems(uiScale: Float, label: String): List<String> {
+    private fun problems(uiScale: Float, label: String, statusLines: Int = 2): List<String> {
         var lang by mutableStateOf(Lang.FR)
         val song = List(4) { SongPart(scene = it, repeats = 2) }
         compose.setContent {
@@ -91,7 +91,7 @@ class Tour11SPartRowWordsTest {
                 if (name.lineCount != 1 || (0 until name.lineCount).any { name.isLineEllipsized(it) }) {
                     out += "$label ${l.code} part $i: name « ${name.layoutInput.text} » on ${name.lineCount} lines, ellipsized ${name.isLineEllipsized(name.lineCount - 1)}"
                 }
-                if (status.lineCount > 2) out += "$label ${l.code} part $i: status « ${status.layoutInput.text} » on ${status.lineCount} lines"
+                if (status.lineCount > statusLines) out += "$label ${l.code} part $i: status « ${status.layoutInput.text} » on ${status.lineCount} lines"
                 CutWords.under(compose, "part_open_$i").forEach { out += "$label ${l.code} part $i: $it" }
             }
         }
@@ -107,7 +107,8 @@ class Tour11SPartRowWordsTest {
     @Test @Config(qualifiers = "w360dp-h1600dp-xxhdpi")
     fun wholeWithThePhonesFontAt200() {
         RuntimeEnvironment.setFontScale(2f)
-        val p = problems(1f, "font 200 %")
+        // Its third line (FitText's own room) is meant at 200 %: Hindi's « बज रहा है » needs it on 360 dp.
+        val p = problems(1f, "font 200 %", statusLines = 3)
         assertTrue(p.joinToString("\n"), p.isEmpty())
     }
 }

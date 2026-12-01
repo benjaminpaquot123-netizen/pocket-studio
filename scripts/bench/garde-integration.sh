@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# Guard of the integration (tour 11, G2; PLAN-TOUR-10 § 9.2): every first-parent merge of the integration is the
+# portal's own: « Merge team … » (scripts/bench/fusion-equipes.sh) or « Portal traces … ». A hand merge outside the
+# portal (1656c7932, tour 10) turns « Quick checks » red.
+#   scripts/bench/garde-integration.sh [--fetch] [--integration <branch>] [--depuis <commit>] [<head>]
+# The head (HEAD by default) is what CI runs on: a package head that contains the integration. The integration checked
+# is the part of it this head holds: its merge base with origin/<integration>, walked by first parents back to the
+# freeze (--depuis; merges before it are history). --fetch (CI, shallow checkout): fetches the integration's and the
+# head's commits first, without file contents (--filter=tree:0).
+# Exit: 0 every merge is the portal's (or nothing to check); 1 a merge is not; 2 cannot check (no integration).
+set -euo pipefail
+integration="${PS_INTEGRATION:-ccr-80af1a1b-mn0wec}"
+# The freeze: the integration's tip when this guard was written (2026-12-01). Earlier hand merges are history.
+depuis=9fee269afd5ef6ae5aa82c97c14581589097b612
+fetch=0
+head=HEAD
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --fetch) fetch=1 ;;
+    --integration) integration="${2:?--integration <branch>}"; shift ;;
+    --depuis) depuis="${2:?--depuis <commit>}"; shift ;;
+    -*) echo "garde-integration : option inconnue $1" >&2; exit 2 ;;
+    *) head="$1" ;;
+  esac
+  shift
+done
+ref="refs/remotes/origin/$integration"
+if [ "$fetch" = 1 ]; then
+  deepen=()
+  [ "$(git rev-parse --is-shallow-repository)" = true ] && deepen=(--unshallow)
+  git fetch -q --no-tags --filter=tree:0 "${deepen[@]}" origin "+refs/heads/$integration:$ref" 2> /dev/null \
+    || { echo "garde-integration : branche d'intégration $integration introuvable sur origin : vérification impossible." >&2; exit 2; }
+fi
+git rev-parse -q --verify "$ref^{commit}" > /dev/null \
+  || { echo "garde-integration : branche d'intégration $integration introuvable (origin/$integration) : vérification impossible." >&2; exit 2; }
+git rev-parse -q --verify "$depuis^{commit}" > /dev/null \
+  || { echo "garde-integration : le commit du gel ${depuis:0:9} est introuvable (historique trop court ? --fetch)." >&2; exit 2; }
+tip="$(git merge-base "$head" "$ref" 2> /dev/null)" \
+  || { echo "garde-integration : la tête n'a aucun commit commun avec $integration." >&2; exit 2; }
+if ! git merge-base --is-ancestor "$depuis" "$tip"; then
+  echo "garde-integration : la tête ne contient l'intégration que d'avant le gel (${depuis:0:9}) : rien à vérifier."
+  exit 0
+fi
+merges="$(git log --first-parent --merges --format='%h %s' "$depuis..$tip")"
+bad="$(printf '%s\n' "$merges" | grep -Ev '^[0-9a-f]+ (Merge team |Portal traces )' | grep . || true)"
+count="$(printf '%s\n' "$merges" | grep -c . || true)"
+if [ -n "$bad" ]; then
+  echo "garde-integration : fusion(s) faite(s) à la main sur $integration (hors portail : ni « Merge team … » ni « Portal traces … ») :" >&2
+  printf '  %s\n' "$bad" | sed 's/^  /  /' >&2
+  echo "Une fusion dans l'intégration passe par le portail (scripts/bench/fusion-equipes.sh). Défaire celle-ci (git revert -m 1) ou la refaire par le portail." >&2
+  exit 1
+fi
+echo "garde-integration : $count fusion(s) de $integration depuis le gel (${depuis:0:9}), toutes du portail."

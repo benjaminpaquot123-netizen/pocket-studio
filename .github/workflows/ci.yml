@@ -43,6 +43,9 @@ jobs:
           python3 -I scripts/ci/shards.py selftest
           # The permanent rule: no job without a time limit or above 50 minutes, the tests stay in shards.
           python3 -I scripts/ci/shards.py policy
+          # G2 (tour 11): every first-parent merge of the integration this head holds is the portal's. Last: it fetches
+          # the commits (no file contents) of the shallow checkout.
+          scripts/bench/garde-integration.sh --fetch
 
   engine:
     name: Engine tests (Linux)

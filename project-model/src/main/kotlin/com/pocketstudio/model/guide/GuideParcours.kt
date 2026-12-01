@@ -227,7 +227,7 @@ object GuideStages {
     )
 
     /** Each stage in a few words, inside a sentence (« Fait : les sons, les effets »). */
-    val SHORT = listOf("le cadre", "les sons", "les couches", "les effets", "l'arrangement", "le mouvement", "les niveaux", "l'export")
+    val SHORT = listOf("le cadre", "les sons", "les couches", "les effets", "l'arrangement", "le mouvement", "les niveaux", "le partage")
 
     /** The stages of the Mode simple; the others are under « Aller plus loin ». */
     val SIMPLE = setOf(START, 1, 4, 6, 7)

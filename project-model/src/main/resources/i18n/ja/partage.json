@@ -1,6 +1,5 @@
 {
   "Sauvegarder le morceau en .zip": "曲を .zip で保存",
-  "Partager le projet (.zip)": "プロジェクトをシェア（.zip）",
   "Pour un autre appareil ou une copie de sécurité": "別の端末用、またはバックアップ用",
   "Autres fichiers": "ほかのファイル",
   "Mes fichiers": "マイファイル",
@@ -21,6 +20,5 @@
   "comme la musique en streaming (−14 LUFS, le niveau de Spotify et YouTube)": "ストリーミング音楽並み（−14 LUFS、Spotify や YouTube の音量）",
   "le volume habituel de ton style": "あなたのスタイルのいつもの音量",
   "Mesuré pendant l'écoute : %s LUFS · crête %s dBTP": "再生中に測定：%s LUFS · ピーク %s dBTP",
-  "(avec les reprises : %d)": "（繰り返し込み：%d）",
-  "Renommer aussi le projet": "プロジェクト名も変更"
+  "(avec les reprises : %d)": "（繰り返し込み：%d）"
 }

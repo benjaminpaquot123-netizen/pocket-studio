@@ -1,6 +1,5 @@
 {
   "Sauvegarder le morceau en .zip": "गाने को .zip में सेव करो",
-  "Partager le projet (.zip)": "प्रोजेक्ट शेयर करो (.zip)",
   "Pour un autre appareil ou une copie de sécurité": "दूसरे डिवाइस या बैकअप कॉपी के लिए",
   "Autres fichiers": "और फ़ाइलें",
   "Mes fichiers": "मेरी फ़ाइलें",
@@ -21,6 +20,5 @@
   "comme la musique en streaming (−14 LUFS, le niveau de Spotify et YouTube)": "स्ट्रीमिंग संगीत जैसा (−14 LUFS, Spotify और YouTube का स्तर)",
   "le volume habituel de ton style": "आपकी शैली का सामान्य वॉल्यूम",
   "Mesuré pendant l'écoute : %s LUFS · crête %s dBTP": "सुनते समय मापा गया: %s LUFS · शिखर %s dBTP",
-  "(avec les reprises : %d)": "(दोहराव सहित: %d)",
-  "Renommer aussi le projet": "प्रोजेक्ट का नाम भी बदलें"
+  "(avec les reprises : %d)": "(दोहराव सहित: %d)"
 }

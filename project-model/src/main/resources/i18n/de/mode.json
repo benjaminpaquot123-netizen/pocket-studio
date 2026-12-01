@@ -1,6 +1,5 @@
 {
   "Simple ou Pro ?": "Einfach oder Pro?",
-  "Comment veux-tu voir ce projet ? Tu pourras changer à tout moment avec la pastille en haut.": "Wie willst du dieses Projekt sehen? Du kannst es jederzeit oben mit dem Umschalter ändern.",
   "Le mode choisit aussi le niveau du tuto. Tu pourras changer de mode à tout moment avec la pastille en haut.": "Der Modus legt auch die Stufe des Tutorials fest. Du kannst den Modus jederzeit oben mit dem Umschalter ändern.",
   "Ton dernier choix": "Deine letzte Wahl",
   "Pour débuter : %d onglets, de gros boutons et des mots de tous les jours.": "Zum Einstieg: %d Tabs, große Knöpfe und Alltagswörter.",
@@ -9,8 +8,6 @@
   "Avec le tuto Pro": "Mit dem Pro-Tutorial",
   "Changer de mode": "Modus wechseln",
   "Mode %s. Toucher pour changer de mode.": "Modus %s. Tippen, um den Modus zu wechseln.",
-  "Mode de ce projet": "Modus dieses Projekts",
-  "Ton morceau ne change pas : seuls les écrans et les mots changent. Ce projet garde le mode choisi.": "Dein Song ändert sich nicht: nur die Bildschirme und Wörter ändern sich. Dieses Projekt behält den gewählten Modus.",
   "En ce moment": "Gerade aktiv",
   "Passer en mode Pro": "In den Pro-Modus wechseln",
   "Passer en mode Simple": "In den einfachen Modus wechseln",

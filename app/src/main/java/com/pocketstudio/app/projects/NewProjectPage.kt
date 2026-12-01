@@ -121,7 +121,7 @@ internal fun NewProjectPage(
             IconButton(onClick = closing, enabled = !busy, modifier = Modifier.testTag("new_project_back")) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = tr("Retour"))
             }
-            Text(tr("Nouveau projet"), style = MaterialTheme.typography.headlineSmall, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+            Text(tr("Nouveau morceau"), style = MaterialTheme.typography.headlineSmall, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
         }
         // Rule 17 (hands-on audit G9): the page says when more waits below (a fade, « ↓ 2 autres »).
         val hint = com.pocketstudio.ui.rememberScrollHint()
@@ -149,7 +149,7 @@ internal fun NewProjectPage(
                     com.pocketstudio.ui.Hidden(tr("Rythme de départ")),
                     com.pocketstudio.ui.Hidden(tr("Démos")),
                     actions.remix?.let { com.pocketstudio.ui.Hidden(tr("Remix")) },
-                    com.pocketstudio.ui.Hidden(tr("Importer un projet")),
+                    com.pocketstudio.ui.Hidden(tr("Importer un morceau")),
                 ),
                 open = open, onToggle = { if (!busy) others = !others },
                 modifier = Modifier.scrollHintItem(hint).testTag("start_others"),
@@ -327,7 +327,7 @@ private fun OtherStarts(starters: List<ProjectStarter>, quick: QuickUi, actions:
             // The Remix opens on the project already open: no new project, no mode to choose.
             Icons.Filled.Album, !busy) { leave(); remix() }
     }
-    StarterRow(tr("Importer un projet (.zip)"), tr("Un projet envoyé depuis un autre téléphone."), "import", Icons.Filled.FolderOpen, !busy) { actions.importZip() }
+    StarterRow(tr("Importer un morceau (.zip)"), tr("Un morceau envoyé depuis un autre téléphone."), "import", Icons.Filled.FolderOpen, !busy) { actions.importZip() }
 }
 
 /** A simple starter (the starting beat, the empty project): an icon, its name, a line, a chevron. */

@@ -123,7 +123,7 @@ fun RemixDestinationDialog(
     ScaledAlertDialog(
         onDismissRequest = { if (picking) picking = false else onDismiss() },
         modifier = Modifier.testTag("remix_dest"),
-        title = { Text(if (picking) tr("Dans quel projet ?") else tr("Que faire de « %s » ?", set.name)) },
+        title = { Text(if (picking) tr("Dans quel morceau ?") else tr("Que faire de « %s » ?", set.name)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (!picking) {
@@ -131,18 +131,18 @@ fun RemixDestinationDialog(
                     // Chantier 10 (G16): one card in the accent, the recommended one, first; the others neutral (DESIGN §11).
                     Way(
                         Icons.Filled.AutoAwesome, tr("Faire un morceau à partir de cette chanson"),
-                        if (what.isEmpty()) tr("Un nouveau projet avec la chanson et ses pistes prêtes.")
-                        else tr("Un nouveau projet à son tempo et dans sa tonalité (%s), avec ses pistes prêtes.", what),
+                        if (what.isEmpty()) tr("Un nouveau morceau avec la chanson et ses pistes prêtes.")
+                        else tr("Un nouveau morceau à son tempo et dans sa tonalité (%s), avec ses pistes prêtes.", what),
                         "remix_dest_build", recommended = true,
                     ) { onWay(RemixWay.Build) }
                     Way(
-                        Icons.Filled.AddCircle, tr("Dans un nouveau projet"),
-                        tr("Un projet vide ; la chanson t'attend dans le Remix pour en prendre des morceaux."),
+                        Icons.Filled.AddCircle, tr("Dans un nouveau morceau"),
+                        tr("Un morceau vide ; la chanson t'attend dans le Remix pour en prendre des passages."),
                         "remix_dest_new",
                     ) { onWay(RemixWay.Source) }
                     Way(
-                        Icons.Filled.FolderOpen, tr("Dans un projet existant"),
-                        if (readable.isEmpty()) tr("Aucun projet pour l'instant.") else tr("Choisis lequel : la chanson arrive dans son Remix."),
+                        Icons.Filled.FolderOpen, tr("Dans un morceau existant"),
+                        if (readable.isEmpty()) tr("Aucun morceau pour l'instant.") else tr("Choisis lequel : la chanson arrive dans son Remix."),
                         "remix_dest_existing", enabled = readable.isNotEmpty(),
                     ) { picking = true }
                 } else {
@@ -150,7 +150,7 @@ fun RemixDestinationDialog(
                         Way(
                             Icons.Filled.FolderOpen, com.pocketstudio.model.DefaultNames.shown(p.name),
                             listOfNotNull(
-                                tr("projet ouvert").takeIf { p.id == openId },
+                                tr("morceau ouvert").takeIf { p.id == openId },
                                 "%.0f BPM".format(p.tempoBpm),
                                 tr("a déjà une chanson : elle sera remplacée").takeIf { p.hasRemix },
                             ).joinToString(" · "),

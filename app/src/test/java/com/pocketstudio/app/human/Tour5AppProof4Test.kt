@@ -16,7 +16,6 @@ import com.pocketstudio.app.projects.CurrentProject
 import com.pocketstudio.app.rhythm.ExportFormat
 import com.pocketstudio.app.rhythm.ExportUi
 import com.pocketstudio.app.rhythm.RhythmViewModel
-import com.pocketstudio.app.session.livePadColor
 import com.pocketstudio.app.ui.playPosition
 import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.model.LiveClip
@@ -245,7 +244,7 @@ class Tour5AppProof4Test {
         val pads = PadLive.placed(PadLive.newProject().live, 0, clips)
         val c = PadChallenge.make(2, PadChallenge.shotsOf(pads, 0), 120.0)
         assertTrue("a challenge of level 2", c != null && c.hits.isNotEmpty())
-        val colour = (0 until PadLive.PAGE_SIZE).associateWith { i -> pads.at(i)?.let { livePadColor(it.name, i) } }
+        val colour = com.pocketstudio.app.padlive.padColors(pads, 0, c)
         for (pad in c!!.hits.map { it.pad }.distinct()) {
             val same = colour.filter { (i, col) -> i != pad && col == colour[pad] }.keys.map { pads.at(it)?.name }
             assertTrue("a dot of the challenge has the colour of several pads: « ${pads.at(pad)?.name} » and $same", same.isEmpty())

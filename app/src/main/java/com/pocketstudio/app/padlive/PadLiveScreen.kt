@@ -330,6 +330,8 @@ private fun PadsGrid(
         val byHeight = (maxHeight - gap * 3) / 4
         // Square or a little taller when the screen has room (a phone upright), never past its row.
         val side = minOf(byWidth * 1.15f, byHeight)
+        val challenge = ui.challenge.shown
+        val colors = remember(ui.pads, ui.page, challenge) { padColors(ui.pads, ui.page, challenge) }
         Column(Modifier.align(Alignment.TopCenter), verticalArrangement = Arrangement.spacedBy(gap)) {
             for (row in 0 until 4) {
                 Row(horizontalArrangement = Arrangement.spacedBy(gap), verticalAlignment = Alignment.CenterVertically) {
@@ -340,7 +342,7 @@ private fun PadsGrid(
                         // A challenge's example lights its pads as it plays (as if they played).
                         val state = if (ui.challengeLit == pad) 2 else ui.states.getOrElse(pad) { 0 }
                         PadLivePad(
-                            pad, clip, state, clock, ui.effectHeld,
+                            pad, clip, colors[pad], state, clock, ui.effectHeld,
                             Modifier.size(width = byWidth.coerceAtMost(side * 1.35f), height = side),
                             touch = actions.touch,
                             empty = { actions.browse(pad) },
@@ -431,6 +433,7 @@ private fun PadLiveBar(ui: PadLiveUi, actions: PadLiveActions, record: @Composab
 private fun PadLivePad(
     pad: Int,
     clip: LiveClip?,
+    padColor: Color?,
     state: Int,
     clock: PadClock,
     veil: Boolean,
@@ -442,7 +445,7 @@ private fun PadLivePad(
 ) {
     val haptics = LocalHapticFeedback.current
     val light = rememberPadLight()
-    val color = clip?.let { livePadColor(it.name, pad % PadLive.PAGE_SIZE) } ?: Neon.Surface
+    val color = if (clip != null) padColor ?: livePadColor(clip.name, pad % PadLive.PAGE_SIZE) else Neon.Surface
     val shape = RoundedCornerShape(14.dp)
     val touchNow by rememberUpdatedState(touch)
     val emptyNow by rememberUpdatedState(empty)

@@ -91,6 +91,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.testTag
@@ -1832,7 +1833,9 @@ fun SongMap(blocks: List<TutoMapBlock>, modifier: Modifier = Modifier, focus: St
                 path.lineTo(x + w, size.height * (1f - b.energyEnd.coerceIn(0f, 1f) * 0.9f))
                 x += w
             }
-            drawPath(path, curve, style = Stroke(width = 3.dp.toPx()))
+            // Tour 11 N13: right to left (Arabic) the blocks run from the right; the curve goes with them.
+            val rtl = layoutDirection == androidx.compose.ui.unit.LayoutDirection.Rtl
+            scale(if (rtl) -1f else 1f, 1f) { drawPath(path, curve, style = Stroke(width = 3.dp.toPx())) }
             drawLine(curve.copy(alpha = 0.25f), Offset(0f, size.height), Offset(size.width, size.height), strokeWidth = 1.dp.toPx())
         }
       }

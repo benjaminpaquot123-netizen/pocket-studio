@@ -91,6 +91,9 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
     private val _state = MutableStateFlow(ProjectsUi())
     val state: StateFlow<ProjectsUi> = _state.asStateFlow()
 
+    /** The unused first project may still go (see [takeUnusedStarter]): not listed, the list « loading ». */
+    private val starterPending = java.util.concurrent.atomic.AtomicBoolean(false)
+
     init {
         io(tr("Liste des projets"), counts = false) {
             catalog.purgeTrash(ProjectCatalog.TRASH_DAYS * 24 * 3600 * 1000)
@@ -101,26 +104,45 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
             // The open project deleted from the list: trashed now that another one is open.
             CurrentProject.takeDeleteLater(app)?.let { id -> catalog.info(id)?.let(::delete) }
             // P4b (CI 46707717312, tablet: 20 s of « Chargement de la liste… », then no other project in the list): the
-            // projects are listed now; only the clean-up below waits (up to 2 x 10 s) for the closing saves and the
-            // takes. Still « loading » until it is done, and never with the unused first project it may take away.
-            val starter = CurrentProject.pendingStarter(app)
-            val listed = catalog.list().filter { it.id != starter }
-            val trashed = catalog.trashed()
-            _state.update { it.copy(projects = listed, trash = trashed) }
-            // Audit ultra round 2 (n° 14): the install's first project, left unused for another one at once, goes for
-            // good (never a project the person did not make in their list); once its screen's last save is written.
-            // Relecture tour 2: after the takes being written too (a take of the first project lands in its folder).
-            if (com.pocketstudio.app.rhythm.ClosingSaves.awaitIdle(CLOSING_WAIT_MS) && com.pocketstudio.app.rhythm.TakeVault.app.awaitIdle(CLOSING_WAIT_MS)) {
-                val store = com.pocketstudio.app.rhythm.ProjectOpening.projectStore(app)
-                CurrentProject.takeUnusedStarter(
-                    app, load = { id -> store.load(id) }, folder = { id -> store.folder(id) },
-                    journaled = { id -> com.pocketstudio.app.rhythm.LiveTakeJournals.of(app).file(id).exists() },
-                )?.let { id ->
-                    runCatching { catalog.deleteForever(catalog.delete(id)) }.onSuccess { AppLog.add("Premier projet inutilisé effacé") }
-                    forgetGoneJournals()
-                    refreshNow()
-                }
+            // clean-up below waits up to 2 x 10 s for the closing saves and the takes; it waits outside the queue, so
+            // the list asked meanwhile is read at once. Until it is done, the first project it may take away is never
+            // listed and the list stays « loading » (a list shown carries no wait).
+            if (CurrentProject.pendingStarter(app) != null) {
+                starterPending.set(true)
+                // Its own scope, as the queue's after-clear worker: opening another project meanwhile does not drop it.
+                afterClear.launch { takeUnusedStarter() }
             }
+            // P4b (ProjectSwitchLoopTest, round 13: « Chargement de la liste… » for good): a screen drawn on a model
+            // cleared right after its creation (another project opened, the activity rebuilt twice) never asks it for
+            // the list. Read here too, the list is shown whatever the screen asks; its refresh reads it again.
+            refreshNow()
+        }
+    }
+
+    /**
+     * Audit ultra round 2 (n° 14): the install's first project, left unused for another one at once, goes for good
+     * (never a project the person did not make in their list); once its screen's last save is written. Relecture
+     * tour 2: after the takes being written too (a take of the first project lands in its folder).
+     */
+    private suspend fun takeUnusedStarter() {
+        val app = getApplication<Application>()
+        val idle = com.pocketstudio.app.rhythm.ClosingSaves.awaitIdle(CLOSING_WAIT_MS) && com.pocketstudio.app.rhythm.TakeVault.app.awaitIdle(CLOSING_WAIT_MS)
+        io(tr("Liste des projets"), counts = false) {
+            try {
+                if (idle) {
+                    val store = com.pocketstudio.app.rhythm.ProjectOpening.projectStore(app)
+                    CurrentProject.takeUnusedStarter(
+                        app, load = { id -> store.load(id) }, folder = { id -> store.folder(id) },
+                        journaled = { id -> com.pocketstudio.app.rhythm.LiveTakeJournals.of(app).file(id).exists() },
+                    )?.let { id ->
+                        runCatching { catalog.deleteForever(catalog.delete(id)) }.onSuccess { AppLog.add("Premier projet inutilisé effacé") }
+                        forgetGoneJournals()
+                    }
+                }
+            } finally {
+                starterPending.set(false)
+            }
+            refreshNow()
         }
     }
 
@@ -338,9 +360,11 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
         // p5 (CI 398, 403: « Chargement de la liste… » for good): the lists read first, then one atomic change. A
         // write of the whole state read before the lists were (as every `_state.value = _state.value.copy` here was)
         // undoes what another thread wrote meanwhile.
-        val projects = catalog.list()
+        val pending = starterPending.get()
+        val starter = if (pending) CurrentProject.pendingStarter(getApplication()) else null
+        val projects = catalog.list().filter { it.id != starter }
         val trash = catalog.trashed()
-        _state.update { it.copy(projects = projects, trash = trash, loading = false) }
+        _state.update { it.copy(projects = projects, trash = trash, loading = pending) }
     }
 
     /**

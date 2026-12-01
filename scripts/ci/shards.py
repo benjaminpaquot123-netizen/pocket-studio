@@ -26,6 +26,7 @@ import json
 import os
 import shutil
 import struct
+import subprocess
 import sys
 import tempfile
 import xml.etree.ElementTree as ET
@@ -656,6 +657,89 @@ def version_code_problems(jobs):
     return problems
 
 
+# Tour 11, B11: the song bench took 35 to 36 minutes for five styles in one job (runs 46689808173, 46686807522; about
+# 6 minutes a style after an 8-minute build). Each job runs SONG_STYLES_MAX styles at most: more styles, more jobs.
+SONG_STYLES_MAX = 2
+TARGET_MIN = 30  # minutes: the aim of every job (CLAUDE.md « CI rapide »); POLICY_MAX is the hard limit
+
+
+def song_bench_problems(jobs):
+    problems = []
+    for j in jobs:
+        jid = j.split(":", 1)[0]
+        for m in re.finditer(r"song-bench\.sh\b[^\n]*?--styles\s+(\$\{\{[^}]*\}\}|\S+)", j):
+            arg = m.group(1)
+            if "matrix.styles" in arg:
+                mm = re.search(r"(?m)^\s+styles:\s*\[(.*)\]\s*$", j)
+                entries = re.findall(r'"([^"]*)"', mm.group(1)) if mm else []
+                if not entries:
+                    problems.append(f"job « {jid} »: song bench on matrix.styles without a matrix « styles: [\"a,b\", ...] »")
+            else:
+                entries = [arg]
+            for e in entries:
+                n = len([x for x in e.split(",") if x])
+                if n > SONG_STYLES_MAX:
+                    problems.append(f"job « {jid} »: song bench on {n} styles in one job ({e}; at most {SONG_STYLES_MAX}, "
+                                    f"about 6 minutes each): split them over a matrix")
+    return problems
+
+
+def job_minutes(j):
+    from datetime import datetime
+    if not j.get("started_at") or not j.get("completed_at") or j.get("conclusion") in ("skipped", "cancelled"):
+        return None
+    t = lambda x: datetime.strptime(x, "%Y-%m-%dT%H:%M:%SZ")
+    return (t(j["completed_at"]) - t(j["started_at"])).total_seconds() / 60
+
+
+def fetch_runs(repo, n):
+    """The last n finished CI runs that were not cancelled (GitHub REST API through gh), with their jobs."""
+    def gh(path):
+        return json.loads(subprocess.run(["gh", "api", path], capture_output=True, text=True, check=True).stdout)
+    out = []
+    page = gh(f"repos/{repo}/actions/workflows/ci.yml/runs?status=completed&per_page=50")
+    for r in page.get("workflow_runs", []):
+        if r.get("conclusion") in ("success", "failure"):
+            jobs = gh(f"repos/{repo}/actions/runs/{r['id']}/jobs?per_page=100").get("jobs", [])
+            out.append({"run": r.get("run_number"), "id": r["id"], "branch": r.get("head_branch"), "jobs": jobs})
+            if len(out) == n:
+                break
+    return out
+
+
+def cmd_mesure(args):
+    """B11: every job of the last N finished CIs (not cancelled) under TARGET_MIN minutes. --from DIR reads saved
+    runs ({"run": n, "jobs": [...]} per *.json file, the jobs of GitHub's API) instead of asking GitHub."""
+    if args.from_dir:
+        runs = [json.load(open(os.path.join(args.from_dir, f), encoding="utf-8"))
+                for f in sorted(os.listdir(args.from_dir)) if f.endswith(".json")][:args.runs]
+    else:
+        try:
+            runs = fetch_runs(args.repo, args.runs)
+        except (OSError, subprocess.SubprocessError, ValueError) as e:
+            print(f"mesure : GitHub injoignable ({e})", file=sys.stderr)
+            return 2
+    if len(runs) < args.runs:
+        print(f"mesure : {len(runs)} CI finie(s) trouvée(s), il en faut {args.runs}", file=sys.stderr)
+        return 2
+    worst, over = {}, []
+    for r in runs:
+        for j in r["jobs"]:
+            m = job_minutes(j)
+            if m is None:
+                continue
+            worst[j["name"]] = max(worst.get(j["name"], 0), m)
+            if m >= TARGET_MIN:
+                over.append(f"CI {r.get('run')} : « {j['name']} » {m:.0f} min (but : moins de {TARGET_MIN})")
+    for name, m in sorted(worst.items(), key=lambda kv: -kv[1]):
+        print(f"{m:5.1f} min  {name}")
+    for o in over:
+        print("TROP LONG " + o)
+    print(f"mesure : {len(runs)} CI ({', '.join(str(r.get('run')) for r in runs)}), {len(worst)} jobs, "
+          f"le plus long {max(worst.values(), default=0):.0f} min : {'OK' if not over else 'TROP LONG'}")
+    return 1 if over else 0
+
+
 def cmd_policy(args):
     """The permanent rule (Benjamin, 2026-11-24: fast CI, many checks side by side, for the rest of the project):
     every job of the workflow has a time limit of POLICY_MAX minutes at most, the unit tests stay a matrix of shards,
@@ -683,6 +767,7 @@ def cmd_policy(args):
         if counts != {str(n)}:
             problems.append(f"shard counts disagree: matrix has {n}, the workflow writes {sorted(counts)}")
     problems += version_code_problems(jobs)
+    problems += song_bench_problems(jobs)
     for pr in problems:
         print(f"PROBLEME {pr}")
     print(f"ci policy: {len(jobs)} jobs, {n} shards, limit {POLICY_MAX} min: {'OK' if not problems else 'REFUSED'}")
@@ -710,6 +795,11 @@ def main():
     p = sub.add_parser("policy")
     p.add_argument("workflow", nargs="?", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".github", "workflows", "ci.yml"))
     p.set_defaults(func=cmd_policy)
+    p = sub.add_parser("mesure")
+    p.add_argument("--runs", type=int, default=3)
+    p.add_argument("--repo", default="benjaminpaquot123-netizen/pocket-studio")
+    p.add_argument("--from", dest="from_dir")
+    p.set_defaults(func=cmd_mesure)
     p = sub.add_parser("selftest")
     p.set_defaults(func=cmd_selftest)
     args = parser.parse_args()

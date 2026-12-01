@@ -65,6 +65,8 @@ cd "$t/ci" || exit 2
 git config user.name essai; git config user.email essai@localhost
 mkdir -p scripts/bench; cp "$t/w/scripts/bench/garde-integration.sh" scripts/bench/ 2> /dev/null
 check "on a shallow CI checkout, --fetch finds the hand merge" 1 "Merge branch 'eq/hand' into int" --fetch
+# CI on a later session whose integration branch is gone from origin: a warning, not a false red.
+check "with --fetch, an integration branch gone from origin is a warning" 0 "AVERTISSEMENT" --fetch --integration nulle-part
 cd "$t/w" || exit 2
 # Without the integration branch on origin: a clear refusal, not a silent pass.
 check "an integration branch missing on origin is refused" 2 "introuvable" --integration nulle-part

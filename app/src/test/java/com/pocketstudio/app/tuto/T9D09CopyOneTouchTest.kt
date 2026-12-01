@@ -65,9 +65,11 @@ class T9D09CopyOneTouchTest : HumanTester("t9d09") {
         val next = listOf("tuto_next_folded", "tuto_next").firstOrNull { centerOf(it) != null } ?: error("no next on:\n" + screen())
         tap(next)
         act("attends 1")
-        assertNotNull("« Copier » not offered:\n" + screen(), centerOf("tuto_need"))
+        // Tour 11, N6: one « Copier » on the screen, the roll's beside the motif (the panel's when the roll is not in sight).
+        val copy = listOf("tuto_roll_copy", "tuto_need").firstOrNull { centerOf(it) != null }
+        assertNotNull("« Copier » not offered:\n" + screen(), copy)
         val was = v.project.value
-        tap("tuto_need")
+        tap(copy!!)
         act("attends 1")
         assertTrue("one touch on « Copier » copied nothing:\n" + screen(), v.project.value != was)
         assertTrue("one touch on « Copier » did not end the step:\n" + screen(), TutoChecks.done(steps.first { it.id == "bass_2" }, v.project.value, target))

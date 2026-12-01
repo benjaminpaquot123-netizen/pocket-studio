@@ -228,6 +228,12 @@ object TutoHints {
     var page by mutableStateOf<Triple<Int, Int, Long>?>(null)
     /** [copy] is the drum grid's (the hats' strengths), not the piano roll's. */
     var copyOnGrid by mutableStateOf(false)
+    /**
+     * Tour 11, N6 (seat t9-09: « Copier » touched twice): how many of the screen's own « Copier » for the copy step are
+     * composed (the roll's, the grid line's). While one is, the panel leaves out its « Copier sur les mesures suivantes »:
+     * one « Copier » on the screen, beside the motif it copies.
+     */
+    var copyInSight by mutableIntStateOf(0)
 
     /**
      * Every field back to its default. A test that drove a real screen (the piano roll, the grid) leaves these set;
@@ -238,7 +244,16 @@ object TutoHints {
     fun reset() {
         swing = null; cells = null; longPress = emptySet(); notes = null; acid = null; fading = null; send = null; focus = 0; focusSeen = 0; focusTouched = -1; demo = false
         erase = null; knobs = emptySet(); strip = null; sendNote = null; active = false; ticked = 0; banner = null; gridInSight = false; soundButtonInSight = false
-        step = null; copy = null; page = null; copyOnGrid = false
+        step = null; copy = null; page = null; copyOnGrid = false; copyInSight = 0
+    }
+}
+
+/** Tour 11, N6: while composed, a screen's own « Copier » for the copy step is in sight ([TutoHints.copyInSight]). */
+@Composable
+fun CopyInSight() {
+    androidx.compose.runtime.DisposableEffect(Unit) {
+        TutoHints.copyInSight++
+        onDispose { TutoHints.copyInSight-- }
     }
 }
 
@@ -327,7 +342,10 @@ fun TutoGridLine(
                 toPad != null -> TextButton(onClick = toPad.second, modifier = Modifier.heightIn(min = 48.dp).testTag("tuto_pad_go")) {
                     Text(toPad.first + " →", color = Neon.Amber, fontWeight = FontWeight.Bold)
                 }
-                copy != null -> Button(onClick = copy, modifier = Modifier.heightIn(min = 40.dp).testTag("tuto_grid_copy")) { Text(tr("Copier"), maxLines = 1) }
+                copy != null -> Button(onClick = copy, modifier = Modifier.heightIn(min = 40.dp).testTag("tuto_grid_copy")) {
+                    CopyInSight()
+                    Text(tr("Copier"), maxLines = 1)
+                }
                 // Tour 9 F046: the other bars' cells said from the start, not only once this page is done.
                 elsewhere != null -> TextButton(onClick = { go(elsewhere.first) }, modifier = Modifier.heightIn(min = 48.dp).testTag("tuto_bar_go")) {
                     Text(
@@ -611,6 +629,10 @@ fun TutoPanel(
      */
     room: androidx.compose.ui.unit.Dp = androidx.compose.ui.unit.Dp.Infinity,
 ) {
+    // Tour 11, N6: the screen's own « Copier » is the one to touch; the panel shows no copy button beside it.
+    val copyOnScreen = ui.need is TutoNeed.Copy && TutoHints.copyInSight > 0
+    @Suppress("NAME_SHADOWING")
+    val ui = if (copyOnScreen) ui.copy(need = null) else ui
     val step = ui.current
     val chapter = ui.chapters[ui.chapter]
     val done = step.id in ui.progress.done
@@ -786,7 +808,7 @@ fun TutoPanel(
                     } else fold()
                 }
                 // Squeezed, the step's buttons stay (« Je le fais » first): the user still acts from here.
-                if (squeezed) ActionBar(ui, canShow, actions, mine, minePlaying, mineFirst, few = true)
+                if (squeezed) ActionBar(ui, canShow, actions, mine, minePlaying, mineFirst, few = true, copyOnScreen = copyOnScreen)
                 return@Column
             }
             if (shedAt < 1 && cellShed < 2) Row(verticalAlignment = Alignment.CenterVertically) {
@@ -996,7 +1018,7 @@ fun TutoPanel(
             // Control « tuto2 »: unfolded by « Lire la suite », the panel covers the cells to touch: « Réduire » gives them back.
             if (readAll) LessWords { readAll = false }
             }
-            ActionBar(ui, canShow, actions, mine, minePlaying, mineFirst, few = shedAt >= 3)
+            ActionBar(ui, canShow, actions, mine, minePlaying, mineFirst, few = shedAt >= 3, copyOnScreen = copyOnScreen)
         }
     }
 }
@@ -1412,9 +1434,9 @@ private fun primaryOf(ui: TutoUi, mineFirst: Boolean): Primary {
  * shares its width (two lines of text at 130 %), the arrows turn round in a right-to-left language.
  */
 @Composable
-private fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine: Boolean, minePlaying: Boolean, mineFirst: Boolean, few: Boolean = false) {
+private fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine: Boolean, minePlaying: Boolean, mineFirst: Boolean, few: Boolean = false, copyOnScreen: Boolean = false) {
     val step = ui.current
-    val primary = primaryOf(ui, mineFirst)
+    val primary = if (copyOnScreen) Primary.NONE else primaryOf(ui, mineFirst)
     val busy = ui.preparing || ui.playing
     val big = Modifier.fillMaxWidth().heightIn(min = 52.dp)
     val filled = ButtonDefaults.buttonColors(containerColor = Neon.Cyan, contentColor = Neon.OnAccent)

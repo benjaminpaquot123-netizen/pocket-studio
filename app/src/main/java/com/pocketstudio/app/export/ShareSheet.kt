@@ -539,8 +539,8 @@ fun ShareSheetContent(
                         FilterChip(
                             selected = loop.bars == bars, onClick = { actions.setLoopBars(bars) }, enabled = !ui.running,
                             // The number alone on the chip (four fit a phone's line); TalkBack hears « 16 mesures ».
-                            label = { Text("$bars", modifier = Modifier.semantics { contentDescription = label }) },
-                            colors = pillColors(), modifier = Modifier.heightIn(min = 48.dp).testTag("share_bars_$bars"),
+                            label = { Text("$bars", color = sharePillInk(loop.bars == bars), modifier = Modifier.semantics { contentDescription = label }) },
+                            colors = sharePillColors(), modifier = Modifier.heightIn(min = 48.dp).testTag("share_bars_$bars"),
                         )
                     }
                 }
@@ -609,6 +609,10 @@ fun ShareSheetContent(
         ui.rightsProject?.let { com.pocketstudio.app.remix.RightsLine(it, Modifier.padding(horizontal = 20.dp, vertical = 4.dp)) }
         Button(
             onClick = actions.share, enabled = ui.name.isNotBlank() && !ui.running,
+            // Tour 10 (N23): while it exports, « Partager » still reads (4.5:1), on a grey panel instead of the dimmed orange.
+            colors = androidx.compose.material3.ButtonDefaults.buttonColors(
+                disabledContainerColor = Neon.SurfaceHigh, disabledContentColor = Neon.TextPrimary,
+            ),
             modifier = Modifier.padding(horizontal = 20.dp).fillMaxWidth().heightIn(min = 56.dp).spot("share_go", tr("Partager")).testTag("share_go"),
         ) {
             Icon(Icons.Filled.Share, contentDescription = null, modifier = Modifier.size(20.dp))
@@ -729,8 +733,8 @@ private fun SimpleTargetPicker(pick: com.pocketstudio.app.mixer.TargetPick, choo
             .forEach { c ->
                 FilterChip(
                     selected = pick.choice == c, onClick = { if (c != pick.choice) choose(c) }, enabled = enabled,
-                    label = { Text(com.pocketstudio.model.LoudnessTargets.label(c, null)) },
-                    colors = pillColors(), modifier = Modifier.heightIn(min = 48.dp).testTag("share_target_${c.name}"),
+                    label = { Text(com.pocketstudio.model.LoudnessTargets.label(c, null), color = sharePillInk(pick.choice == c)) },
+                    colors = sharePillColors(), modifier = Modifier.heightIn(min = 48.dp).testTag("share_target_${c.name}"),
                 )
             }
         // Its « ? », in plain words made of the level's own (translated) words: no LUFS in the Mode simple.
@@ -808,6 +812,30 @@ private fun CheckLine(icon: ImageVector, color: Color, text: String, tag: String
 private fun Fixes(content: @Composable () -> Unit) {
     FlowRow(Modifier.fillMaxWidth().padding(start = 30.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) { content() }
 }
+
+/**
+ * Tour 10 (N23): [pillColors] with switched-off chips that still read at 4.5:1 while the song exports
+ * (Material's default dims the label to 38 %: « Streaming » read at 3.2:1, « Désactivée » at 2.7:1).
+ */
+@Composable
+private fun sharePillColors() = androidx.compose.material3.FilterChipDefaults.filterChipColors(
+    containerColor = Neon.SurfaceHigh.copy(alpha = 0.55f),
+    labelColor = Neon.TextSecondary,
+    iconColor = Neon.TextSecondary,
+    selectedContainerColor = Neon.Cyan,
+    selectedLabelColor = Neon.OnAccent,
+    selectedLeadingIconColor = Neon.OnAccent,
+    selectedTrailingIconColor = Neon.OnAccent,
+    disabledContainerColor = Neon.SurfaceHigh.copy(alpha = 0.55f),
+    disabledLabelColor = Neon.TextSecondary,
+    disabledLeadingIconColor = Neon.TextSecondary,
+    disabledTrailingIconColor = Neon.TextSecondary,
+    disabledSelectedContainerColor = Neon.Cyan,
+)
+
+/** The chip's ink, set on its words: a switched-off chip keeps the ink it had on (dark on the accent when chosen). */
+@Composable
+private fun sharePillInk(selected: Boolean) = if (selected) Neon.OnAccent else Neon.TextSecondary
 
 @Composable
 private fun FixButton(text: String, tag: String, onClick: () -> Unit, outlined: Boolean = false) {

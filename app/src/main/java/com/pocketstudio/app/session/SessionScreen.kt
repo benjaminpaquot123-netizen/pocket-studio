@@ -382,6 +382,9 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
     var inserting by rememberSaveable { mutableStateOf<Int?>(null) }
     NeonCard(accent = Neon.Magenta) {
         SectionLabel(tr("Le morceau"), color = Neon.Magenta, help = Glossary.SONG)
+        // Tour 10, F106 (8 parts in the Mode avancé, 130 %): the room the tuto keeps over the add buttons is measured
+        // from the help sentence's top, so the sentence stays whole under the top bar (72 dp cut its first line).
+        var helpTop by remember { mutableStateOf<Float?>(null) }
         Text(
             when {
                 // Tour 6, N14 (seats C b #19, E c #27): « vide » was said while a part played in a loop: the order is empty,
@@ -397,7 +400,7 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
             style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
             // F106 (seats t9-12, t9-36): named so the tuto's missions can point at it.
             // Tour 9 L6: when it speaks of the parts, it explains their touch and their ▶ (no « ? » needed beside them).
-            modifier = Modifier.spot(SONG_HELP_SPOT)
+            modifier = Modifier.onGloballyPositioned { helpTop = it.positionInRoot().y }.spot(SONG_HELP_SPOT)
                 .then(if (ui.song.isNotEmpty()) Modifier.semantics { set(HelpAbout, listOf("part_open_#", "part_play_#")) } else Modifier)
                 .testTag("song_help"),
         )
@@ -457,7 +460,7 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
                         compensated = kotlin.math.abs(took.y - push.y) < 1f
                     } else addRowY = y
                 }
-                .spot("song_add", roomAbove = 72.dp).testTag("song_add"),
+                .spot("song_add", roomAbove = addRoom(helpTop, addRowY, ui.song.isEmpty())).testTag("song_add"),
         ) {
             ui.scenes.forEachIndexed { i, s ->
                 if (s != null) AddPartButton(i, ui, enabled = ui.song.size < SongPart.MAX_PARTS, add = { touched(); actions.addPart(i) }, rename = rename, whatPlays = { actions.whatPlays(i) })
@@ -525,6 +528,17 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
             onDismiss = { inserting = null },
         )
     }
+}
+
+/**
+ * Tour 10, F106: the room kept over the add buttons when the tuto shows them. With no part yet, from the help sentence's
+ * top (it sits right above them); otherwise the 72 dp the added part's row needs.
+ */
+@Composable
+private fun addRoom(helpTop: Float?, addTop: Float, empty: Boolean): androidx.compose.ui.unit.Dp {
+    val min = 72.dp
+    if (!empty || helpTop == null || addTop <= helpTop) return min
+    return maxOf(min, with(androidx.compose.ui.platform.LocalDensity.current) { (addTop - helpTop).toDp() } + 4.dp)
 }
 
 /** "1:05" from seconds. */

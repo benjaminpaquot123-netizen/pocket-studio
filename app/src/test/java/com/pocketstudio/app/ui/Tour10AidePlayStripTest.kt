@@ -52,7 +52,7 @@ class Tour10AidePlayStripTest {
         val text = compose.onNodeWithText(tr("Solo actif sur %s", "").trim(), substring = true, useUnmergedTree = true).fetchSemanticsNode()
         val (s, l) = layoutOf(text)
         assertFalse("« $s » is cut ($lang)", cut(l))
-        val missing = names.filter { it !in s }
+        val missing = names.map(com.pocketstudio.model.DefaultNames::shown).filter { it !in s }
         assertTrue("« $s » neither names ${missing} nor says « +${missing.size} »", missing.isEmpty() || "+${missing.size}" in s)
     }
 

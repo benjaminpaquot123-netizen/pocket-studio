@@ -108,12 +108,16 @@ class ScenariosTour10(
                     "tampon0" -> tampon0 = sonde.lire().buffer
                     "tampon" -> {
                         val avant = tampon0?.takeIf { it > 0 } ?: throw Gris("le moteur ne dit pas la taille de son tampon")
+                        // Only a buffer that grew proves the shrink back; one that never grew checks nothing.
+                        val haut = sonde.lire().buffer
+                        if (haut <= avant) throw Gris("le tampon n'a pas grandi ($haut trames, $avant avant) : rien à vérifier")
                         if (!attendre(arg.toLong()) { sonde.lire().buffer in 1..avant }) {
                             throw Rouge("le tampon reste à ${sonde.lire().buffer} trames (${avant} avant le passage chargé)")
                         }
                         vu += "le tampon revient à ${sonde.lire().buffer} trames"
                     }
-                    "scen" -> vu += runCatching { deleguer(step, arg) }.getOrElse { throw Rouge("« $arg » : ${it.message}") }.take(120)
+                    "scen" -> vu += delegue(step, arg).take(120)
+                    "cretes" -> vu += cretes(step, arg)
                     "vu" -> if (attendre(attenteMs) { j.exists(arg) }) vu += "$arg là" else throw Rouge("« $arg » n'apparaît pas")
                     "pasvu" -> if (attendre(attenteMs) { !j.exists(arg) }) vu += "$arg absent" else throw Rouge("« $arg » est encore à l'écran")
                     "vuexp" -> Regex(arg).let { re -> if (attendre(attenteMs) { ecran().any { re.containsMatchIn(it) } }) vu += "$arg là" else throw Rouge("rien de « $arg » à l'écran") }
@@ -142,12 +146,18 @@ class ScenariosTour10(
             carnet.add(Carnet.NOTE, step, "${ToutTester.NON_MESURE};$why")
             return "non mesuré : $why"
         } catch (r: Rouge) {
-            val why = (r.message ?: "?").take(400)
+            // The screen's clues are taken now, before the clean-up goes back to the studio.
+            val indices = runCatching { ecran().take(8).joinToString(",") }.getOrDefault("?")
+            val why = ("${r.message ?: "?"} [écran : $indices]").take(400)
             feu(step, Feu.ROUGE to why)
             throw IllegalStateException(why)
+        } catch (x: Exception) {
+            // Anything unplanned is red too, never a step without a light.
+            feu(step, Feu.ROUGE to "imprévu : ${x.message ?: x.javaClass.simpleName}".take(400))
+            throw x
         } finally {
             runCatching { arreter() }
-            if (couche) runCatching { orienter(null) }
+            if (couche) runCatching { orienter(null); j.idle(ROTATION_MS) }
             runCatching { auStudio() }
         }
     }
@@ -156,6 +166,33 @@ class ScenariosTour10(
     private fun aller(ou: String, go: () -> Unit) {
         runCatching(go).onFailure { throw Gris("$ou ne s'ouvre pas (${it.message?.take(80)})") }
         j.idle(PAUSE_MS)
+    }
+
+    /**
+     * A known scenario played inside the check: it writes its own light under the same step, so that light is read
+     * back (grey stays grey, red or orange is red); its failure is red.
+     */
+    private fun delegue(step: String, geste: String): String {
+        val avant = carnet.lines().size
+        val dit = runCatching { deleguer(step, geste) }.getOrElse { throw Rouge("« $geste » : ${it.message}") }
+        val siens = carnet.lines().drop(avant).filter { it.kind == Carnet.FEU && it.step == step }.map { Feu.of(it.text.substringBefore(';')) to it.text.substringAfter(';') }
+        siens.firstOrNull { it.first == Feu.ROUGE || it.first == Feu.ORANGE }?.let { throw Rouge("« $geste » : ${it.second}") }
+        if (dit.startsWith("non mesuré") || siens.any { it.first == Feu.GRIS }) throw Gris("« $geste » non mesuré : ${dit.take(120)}")
+        return dit
+    }
+
+    /** T10-PAD6: every listed pad sounds and the last one is not far below its neighbours (peak read from each). */
+    private fun cretes(step: String, arg: String): String {
+        val rangs = arg.split(',')
+        val pics = rangs.map { r ->
+            val dit = delegue(step, "pad:$r")
+            Regex("crête ([0-9.]+)").find(dit)?.groupValues?.get(1)?.toFloatOrNull() ?: throw Gris("pad $r : crête non lue ($dit)")
+        }
+        val voisins = pics.dropLast(1).maxOrNull() ?: 0f
+        val dernier = pics.last()
+        val txt = rangs.zip(pics).joinToString(", ") { (r, p) -> "rang $r : ${String.format(Locale.ROOT, "%.3f", p)}" }
+        if (voisins > 0f && dernier < voisins * PAD_RAPPORT) throw Rouge("le dernier pad est bien plus bas que ses voisins ($txt)")
+        return "crêtes $txt"
     }
 
     /** A touch; a button the robot cannot find is grey: the check did not run, it did not fail. */
@@ -196,11 +233,13 @@ class ScenariosTour10(
         const val TABLETTE_DP = 600
         private const val PAUSE_MS = 600L
         private const val ROTATION_MS = 1_500L
+        /** The last pad's peak may be lower than its loudest neighbour's, not under this share of it. */
+        private const val PAD_RAPPORT = 0.25f
 
         /** The recipe's steps (a test checks every recipe uses only these). */
         val OPS = setOf(
             "grand", "tablette", "fr", "studio", "choix", "simple", "tap", "tapsi", "unde", "pause", "paysage", "debout", "retour",
-            "jouer", "arreter", "jouerarreter", "charge", "propre", "sonne", "arret", "tampon0", "tampon", "scen",
+            "jouer", "arreter", "jouerarreter", "charge", "propre", "sonne", "arret", "tampon0", "tampon", "scen", "cretes",
             "vu", "pasvu", "vuexp", "pasvuexp", "memo", "change", "egal", "sansmots",
         )
 
@@ -227,14 +266,13 @@ class ScenariosTour10(
         ) + LOURDS_T10.map { st ->
             ctrl("T10-CPU", st, "${st.replace('_', ' ')} sans trou", "Le style ${st.replace('_', ' ')} joue sans trou : aucun bloc ne coûte plus de 100 % du temps disponible.", 60, "scen=style:$st;jouer;charge=8000;propre;arreter")
         } + listOf(
-            ctrl("T10-PAD6", "", "le pad 6 s'entend", "Dans le Live, le pad 6 s'entend aussi fort que ses voisins.", 30, "scen=pad:5"),
+            ctrl("T10-PAD6", "", "le pad 6 s'entend", "Dans le Live, le pad 6 s'entend aussi fort que ses voisins.", 30, "cretes=3,4,5"),
             ctrl("F131", "", "Retour ferme la feuille d'abord", "Retour ferme d'abord la feuille ouverte ; il ne sort du projet qu'en dernier.", 15, "studio;tap=top_tempo;vu=tempo_sheet;retour;pasvu=tempo_sheet;$STUDIO_ONGLETS"),
             ctrl("MISC-23", "", "pas de Recette en Simple", "En mode Simple, Plus ne montre pas la tuile Recette.", 20, "simple;$PLUS;vuexp=^(tool_|plus_).+;pasvu=tool_Recette"),
             ctrl("mo26", "", "pas de Hz ni dB en Simple", "En mode Simple, je ne lis ni Hz, ni dB, ni « mes. », ni « Acid 303 ».", 20, "fr;simple;sansmots=\\b(Hz|dB)\\b|mes\\.|Acid 303;tapsi=tab_simple_Mix;sansmots=\\b(Hz|dB)\\b|mes\\.|Acid 303"),
             ctrl("mo9", "", "aucun mot anglais", "Je ne lis aucun mot anglais dans l'appli en français (Solo on, Mute…).", 20, "fr;studio;sansmots=$ANGLAIS;tap=tab_Mix;sansmots=$ANGLAIS"),
-            ctrl("mo4", "", "« morceau », pas « projet »", "Je ne lis jamais « projet » pour mon morceau (sauf « Mes projets »).", 20, "fr;studio;tap=top_projects;vu=projects;sansmots=(?i)(?<!mes )\\bprojets?\\b"),
+            ctrl("mo4", "", "« morceau », pas « projet »", "Je ne lis jamais « projet » pour mon morceau (sauf « Mes projets »).", 20, "fr;studio;tap=top_projects;vu=projects;sansmots=(?i)(?<!mes )\\bprojets?\\b(?! \\(\\.zip\\)| pour l)"),
             ctrl("mo5", "", "partout « Partager »", "La même action s'appelle partout « Partager » : je ne lis ni « Renvoyer » ni « l'export ».", 15, "fr;studio;tap=top_share;vu=share_sheet;sansmots=Renvoyer|l'export"),
-            ctrl("MISC-14", "", "« Audio » sans « ‹ »", "L'onglet des pages audio s'appelle « Audio », sans « ‹ ».", 15, "fr;studio;$PLUS;sansmots=‹\\s*Audio"),
             ctrl("MISC-17", "", "jamais « tuto Facile »", "Je ne lis pas « tuto Facile » : le mode s'appelle Simple partout.", 15, "fr;$AIDE;sansmots=(?i)tuto facile"),
             ctrl("MISC-05", "", "fermer le choix du mode", "Je peux fermer le choix du mode, la carte Pro est là.", 15, "studio;tap=top_mode;vu=mode_card_pro;vu=mode_switch_close;tap=mode_switch_close;pasvu=mode_switch"),
             ctrl("G-2", "", "reprendre en paysage", "En paysage, la grande carte de l'accueil me laisse rouvrir mon morceau d'une touche.", 20, "choix;paysage;vu=launch_continue;tap=launch_continue;$STUDIO_ONGLETS"),

@@ -400,6 +400,8 @@ private fun TopBarRow(ui: TopBarUi, actions: TopBarActions, onRename: () -> Unit
     }
 
     // Tour 11, mo25: a name on three lines (or none) leaves no room under it: « ✓ Sauvegardé » goes on the folder.
+    // Fresh review (correctif CSB): set from the name box during layout, so the folder follows one frame later (a
+    // one-frame lag when the fit changes, no loop: the value is stable on the next pass).
     var statusOnFolder by remember { mutableStateOf(false) }
     Row(
         Modifier.fillMaxWidth().height(56.dp).padding(horizontal = 6.dp).testTag("top_bar"),

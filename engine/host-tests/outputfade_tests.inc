@@ -67,8 +67,32 @@ void testTheStreamStopsWithoutAStep() {
     CHECK(std::fabs(back.back() - 0.5f) < 1e-6f);
 }
 
+// Tour 10, SON-1: the stream opened, closed and resumed ten times in a row, sometimes closed while
+// still ramping in (a quick start-stop): every open ramps in, every close ramps out to silence,
+// every resume ramps in again, never a step.
+void testEveryOpenCloseAndResumeRamps() {
+    ps::OutputFade fade(480);
+    for (int cycle = 0; cycle < 10; ++cycle) {
+        fade.reset();                                       // open (or resume): callback not running yet
+        auto out = run(fade, cycle % 2 == 0 ? 10 : 2);      // odd cycles close mid-ramp
+        CHECK(std::fabs(out[0]) < 0.01f);
+        fade.requestSilence(true);                          // close
+        int blocks = 0;
+        while (!fade.silent() && blocks < 100) {
+            const auto more = run(fade, 1);
+            out.insert(out.end(), more.begin(), more.end());
+            ++blocks;
+        }
+        CHECK(fade.silent());
+        CHECK(blocks <= 6);
+        CHECK(biggestStep(out, 0.0f) < 0.01f);
+        CHECK(std::fabs(out.back()) < 1e-6f);
+    }
+}
+
 }  // namespace outputfade_tests
 
 #define PS_OUTPUTFADE_TESTS \
     {"the_stream_starts_without_a_step", outputfade_tests::testTheStreamStartsWithoutAStep}, \
-    {"the_stream_stops_without_a_step", outputfade_tests::testTheStreamStopsWithoutAStep},
+    {"the_stream_stops_without_a_step", outputfade_tests::testTheStreamStopsWithoutAStep}, \
+    {"every_open_close_and_resume_ramps", outputfade_tests::testEveryOpenCloseAndResumeRamps},

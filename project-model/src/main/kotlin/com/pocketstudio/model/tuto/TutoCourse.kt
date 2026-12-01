@@ -1,6 +1,7 @@
 package com.pocketstudio.model.tuto
 
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.Transient
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
 import java.util.concurrent.ConcurrentHashMap
@@ -69,7 +70,7 @@ data class TutoCourse(
     private fun stepsFor(steps: List<TutoStep>, level: TutoLevel): List<TutoStep> {
         val kept = ArrayList<TutoStep>(steps.size)
         for (s in steps) {
-            if (level.code in s.levels) { kept += s; continue }
+            if (level.code in s.levels) { kept += s.copy(shownAt = level); continue }
             val last = kept.lastOrNull()
             if (last == null || last.manual || last.check != s.check) continue
             kept[kept.lastIndex] = last.copy(length = if (last.length > 0) s.length else last.length, text = last.textFor(level))
@@ -214,6 +215,8 @@ data class TutoStep(
      * BPM; 16: a whole bar), and those a "fill" ends before (default: its part's gap step's, else 0).
      */
     val length: Int = 0,
+    /** The level this step is shown at ([TutoCourse.chaptersFor]); null: read from the file, both levels. */
+    @Transient val shownAt: TutoLevel? = null,
 ) {
     fun textFor(level: TutoLevel): String = if (level == TutoLevel.Pro) textPro ?: text else text
 

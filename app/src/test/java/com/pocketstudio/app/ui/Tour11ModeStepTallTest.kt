@@ -51,6 +51,8 @@ class Tour11ModeStepTallTest {
         }
         hole = maxOf(hole, card.top.value - bottom)
         assertTrue("$where an empty band of ${hole.toInt()} dp above the cards", hole <= 160f)
+        // Nor a dark screen above the title: the step starts in the screen's top quarter.
+        assertTrue("$where the title ${title.top.value.toInt()} dp down the screen", title.top.value <= 320f)
     }
 
     private fun androidx.compose.ui.test.junit4.ComposeContentTestRule.onAllNodesWithTagOrNull(tag: String): Pair<Float, Float>? {

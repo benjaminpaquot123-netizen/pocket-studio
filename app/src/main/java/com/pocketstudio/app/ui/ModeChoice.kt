@@ -82,7 +82,9 @@ fun ModeStep(choose: (simple: Boolean) -> Unit, back: () -> Unit, tuto: Boolean 
             Column(
                 Modifier.fillMaxSize().verticalScroll(rememberScrollState()).heightIn(min = screen)
                     .padding(horizontal = 12.dp, vertical = 8.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
+                // Tour 11, R204: on a wide screen (tablet) the room the picture cannot fill is shared above the title
+                // and below the cards, the whole step in the middle, never a dark band inside it.
+                verticalArrangement = if (wide) Arrangement.spacedBy(12.dp, Alignment.CenterVertically) else Arrangement.spacedBy(12.dp),
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     IconButton(onClick = back, modifier = Modifier.testTag("mode_step_back")) {
@@ -97,7 +99,7 @@ fun ModeStep(choose: (simple: Boolean) -> Unit, back: () -> Unit, tuto: Boolean 
                 )
                 // Tour 7, D1 (grave, owner 2026-11-14): the space the cards leave above them (they stay where a thumb
                 // reaches) was a dark hole that read as « loading »; it shows the two modes' screens, big, instead.
-                ModesPreview(Modifier.weight(1f).fillMaxWidth())
+                ModesPreview(Modifier.weight(1f, fill = !wide).fillMaxWidth())
                 ModeCards(mark = last?.let { it to tr("Ton dernier choix") }, tuto = tuto, wide = wide, choose = choose)
             }
         }
@@ -105,13 +107,15 @@ fun ModeStep(choose: (simple: Boolean) -> Unit, back: () -> Unit, tuto: Boolean 
 }
 
 /**
- * The two modes' little screens side by side, as big as the [modifier]'s room allows (up to 260 dp high), centred;
+ * The two modes' little screens side by side, as big as the [modifier]'s room allows (up to 520 dp high), centred;
  * nothing when the room is too short (landscape, big text).
  */
 @Composable
 private fun ModesPreview(modifier: Modifier) {
     BoxWithConstraints(modifier, contentAlignment = Alignment.Center) {
-        val high = minOf(maxHeight - 16.dp, 260.dp)
+        // Tour 11, R204: as high as the width lets the two pictures stand side by side (each is 58/84 as wide as
+        // high, 28 dp between), up to 520 dp: on a tall screen the 260 dp cap left a 400 dp dark band.
+        val high = minOf(maxHeight - 16.dp, (maxWidth - 28.dp) * (84f / 116f), 520.dp)
         if (high >= 72.dp) {
             Row(Modifier.testTag("mode_step_picture"), horizontalArrangement = Arrangement.spacedBy(28.dp), verticalAlignment = Alignment.CenterVertically) {
                 ModePicture(true, Neon.Cyan, high)

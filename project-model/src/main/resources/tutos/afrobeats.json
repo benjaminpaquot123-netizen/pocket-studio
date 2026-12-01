@@ -99,7 +99,7 @@
         },
         {
           "id": "rim_do",
-          "text": "À toi : sur le pad « Rim », touche les 5 cases en pointillé : le 2e et le 4e temps.",
+          "text": "À toi : sur le pad « Caisse », touche les 5 cases en pointillé : le 2e et le 4e temps.",
           "textPro": "À toi : le rim sur 2 et 4, doux : jamais une caisse claire qui claque.",
           "check": "lane:snare",
           "spot": "rhythm.pattern",
@@ -116,7 +116,7 @@
       "steps": [
         {
           "id": "conga_do",
-          "text": "À toi : sur le pad « Conga », touche les cases en pointillé des 2 mesures.",
+          "text": "À toi : sur le pad « Rim », touche les cases en pointillé des 2 mesures.",
           "textPro": "À toi : les congas sur 2 mesures (« Passer à 2 mesures »), dans les trous du kick.",
           "check": "lane:perc",
           "spot": "rhythm.pattern",
@@ -409,8 +409,8 @@
       "steps": [
         {
           "id": "fill",
-          "text": "À toi : dernière mesure, pad « Conga » : touche 3 cases à la suite juste avant le dernier temps.",
-          "textPro": "À toi : dans la partie « Pré-refrain », dernière mesure, pad « Conga » : touche 3 cases à la suite juste avant le dernier temps, un petit roulement.",
+          "text": "À toi : dernière mesure, pad « Rim » : touche 3 cases à la suite juste avant le dernier temps.",
+          "textPro": "À toi : dans la partie « Pré-refrain », dernière mesure, pad « Rim » : touche 3 cases à la suite juste avant le dernier temps, un petit roulement.",
           "check": "fill",
           "spot": "rhythm.pattern",
           "target": "perc",

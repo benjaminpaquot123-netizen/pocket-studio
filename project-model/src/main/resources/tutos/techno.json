@@ -611,7 +611,7 @@
       "steps": [
         {
           "id": "loudness",
-          "text": "La sortie générale a un limiteur intégré, toujours le dernier de la chaîne (il n'apparaît pas dans ses « Effets ») : il empêche le son de dépasser. Pas d'OTT (un compresseur très fort qui rapproche les sons doux des sons forts) ici : il écraserait l'attaque du kick. À toi : dans « Sortie générale », règle « Volume visé » sur « Club » : −8 LUFS (LUFS : le volume qu'on entend ; plus près de 0, plus c'est fort ; le streaming est à −14), aussi fort qu'en club.",
+          "text": "Un limiteur intégré, toujours en fin de chaîne (absent des « Effets »), empêche le son de dépasser. Pas d'OTT (compresseur très fort) ici : il écraserait l'attaque du kick. À toi : dans « Sortie générale », règle « Volume visé » sur « Club » : −8 LUFS (le volume perçu ; le streaming est à −14).",
           "check": "loudness:CLUB",
           "spot": "mixer.master",
           "listen": "song"
@@ -630,7 +630,7 @@
         },
         {
           "id": "share",
-          "text": "À toi : touche « Partager » : l'appli fait un fichier son de ton morceau, à envoyer. « M4A » fait un fichier léger pour tes amis, « WAV » garde la qualité studio. Ensuite, « Volume » dit si ton morceau sonne fort ou doux (« −14 » : aussi fort que la musique en streaming), et « Tout est prêt » veut dire qu'aucune piste n'est restée en solo (à jouer toute seule) ni coupée.",
+          "text": "À toi : touche « Partager » : l'appli fait un fichier son de ton morceau. « M4A » est léger, pour tes amis ; « WAV » garde la qualité studio. Ensuite, « Volume » dit si ça sonne fort (« −14 » : comme en streaming), et « Tout est prêt » : aucune piste n'est restée en solo (à jouer toute seule) ni coupée.",
           "textPro": "À toi : touche « Partager » et envoie ton morceau. « Tout est prêt : aucun solo oublié » veut dire qu'aucune piste n'est restée en solo, à jouer toute seule.",
           "check": "shared",
           "spot": "share.export"

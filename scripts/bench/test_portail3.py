@@ -803,15 +803,41 @@ class SeatReport(unittest.TestCase):
         self.assertNotEqual(code, 0, "nothing recorded at the start: the bench cannot vouch for that commit")
         self.assertIn("lotA/a", said)
 
+    def oracle(self, result):
+        """What the bench's seat-metrics.py writes when the seat's mission oracle ran."""
+        write(os.path.join(self.lot, "a", "mesures.json"),
+              json.dumps({"siege": "a", "mission": "simple", "resultat": result, "pourquoi": "toy"}))
+
     def test_a_good_lot_passes_and_says_so(self):
         self.step("avant")
         with open(self.report, "a", encoding="utf-8") as f:
             f.write(TESTER_REPORT)
         code, said = self.step("apres")
         self.assertEqual(code, 0, said)
+        self.oracle("partielle")
         code, said = self.step("verifie")
         self.assertEqual(code, 0, said)
         self.assertIn(self.start_sha[:8], said)
+
+    def test_a_seat_stopped_before_its_oracle_is_refused(self):
+        # Tour 10, G10: 12 seats stopped before their oracle and were counted. A seat with a mission and no verdict of
+        # that mission (no mesures.json, another mission, « inconnu ») is refused by `verifie`; `apres` runs before
+        # seat-metrics.py writes the verdict, so it does not say it.
+        self.step("avant")
+        with open(self.report, "a", encoding="utf-8") as f:
+            f.write(TESTER_REPORT)
+        code, said = self.step("apres")
+        self.assertEqual(code, 0, said)
+        code, said = self.step("verifie")
+        self.assertEqual(code, 1, said)
+        self.assertIn("lotA/a : le siège n'a pas atteint l'oracle de sa mission « simple »", said)
+        self.oracle("inconnu")
+        code, said = self.step("verifie")
+        self.assertEqual(code, 1, said)
+        self.assertIn("n'a pas atteint l'oracle", said)
+        self.oracle("non")
+        code, said = self.step("verifie")
+        self.assertEqual(code, 0, said)
 
     def test_the_lot_s_own_files_are_not_foreign_files(self):
         self.step("avant")

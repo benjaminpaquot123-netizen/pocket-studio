@@ -201,8 +201,10 @@ void DrumKit::prepare(int sampleRate) {
     shakerEnv_.decay = decayFor(0.06f, sampleRate);
 
     chokeDecay_ = decayFor(0.004f, sampleRate);
-    // Decodes the free kicks the first time (allocates): here, never on the audio thread.
-    for (int id = 0; id < freekicks::kCount; ++id) kicks_[static_cast<size_t>(id)] = freekicks::get(id);
+    // Decodes the free kicks the first time (allocates): here, never on the audio thread. Filled
+    // once only: a second prepare() while the stream runs never rewrites what the callback reads.
+    if (kicks_[0].data == nullptr)
+        for (int id = 0; id < freekicks::kCount; ++id) kicks_[static_cast<size_t>(id)] = freekicks::get(id);
     for (size_t v = 0; v < pro_.size(); ++v) {
         Pro& p = pro_[v];
         p.settings = defaultsFor(kind_[v]);
@@ -237,7 +239,8 @@ void DrumKit::setKind(int voice, int kind) {
     p.bass.env = p.bass.envTarget = p.bass.clickEnv = 0.0f;
     p.kick.amp = p.kick.subAmp = p.kick.clickEnv = 0.0f;
     p.rumble.env = 0.0f;
-    p.sample.stop();
+    // The recorded kick's settings too: a pad switched to it never keeps another style's file or gain.
+    p.sample = SampleKick{};
     // Back to the kit's own voice: kit v3's kicks take their studio settings again.
     if (kind == KitVoice) applyVersion();
 }

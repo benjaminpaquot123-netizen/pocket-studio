@@ -76,7 +76,7 @@ fun EffectsBox(ch: Int, channel: Channel, actions: MixerActions, compact: Boolea
         QuickFxPanel(ch, channel, actions.quick, kind = actions.kindOf(ch), compact = compact)
         if (!compact) {
             Text(tr("Réverbe et écho communs"), style = MaterialTheme.typography.labelLarge, color = Neon.Cyan)
-            SendSliders(ch, channel.sends, actions)
+            SendSliders(ch, playedSends(ch, channel.sends), actions)
         } else if (more != null) {
             OutlinedButton(onClick = more, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("fx_more_$ch")) {
                 Icon(Icons.Filled.Tune, contentDescription = null, modifier = Modifier.size(18.dp))
@@ -85,6 +85,44 @@ fun EffectsBox(ch: Int, channel: Channel, actions: MixerActions, compact: Boolea
             }
         }
     }
+}
+
+/**
+ * Tour 11, T5-Fb-13 (RECETTE tel-14: the curve's dial moved, « Envoi réverbe » stayed at 0 %): the curves the mixer
+ * shows and where the music is, set by the mixer while it is on screen, so the effects opened over it
+ * (« Voir le réglage ») show a moved setting where its curve has it now.
+ */
+internal object PlayedCurves {
+    var ui by mutableStateOf<AutomationUi?>(null)
+}
+
+/** [base] (a strip's sends as set) where the curves move them now; stopped, or no curve: as set. Reads the playhead. */
+@Composable
+internal fun playedSends(ch: Int, base: List<Float>): List<Float> {
+    val ui = PlayedCurves.ui ?: return base
+    val lanes = ui.lanes.filter { it.target.kind == com.pocketstudio.model.AutoTarget.SEND && it.target.ch == ch }
+    if (lanes.isEmpty()) return base
+    return base.mapIndexed { bus, level -> lanes.firstOrNull { it.target.slot == bus }?.let { playedValue(it, ui) } ?: level }
+}
+
+/** Where [lane] has its setting now (as the curve's dial counts the playhead), null when nothing plays or no point. */
+internal fun playedValue(lane: com.pocketstudio.model.AutomationLane, ui: AutomationUi): Float? {
+    val song = lane.mode == com.pocketstudio.model.AutomationLane.SONG
+    val own = !song && lane.loopSteps > 0
+    val count = if (song) maxOf(ui.songBars, 8) * lane.pointsPerBar(ui.stepsPerBar / 4)
+        else (if (own) lane.loopSteps else ui.steps).coerceIn(1, com.pocketstudio.model.AutomationLane.STEPS)
+    val pos = when {
+        own -> ui.playPartStep?.invoke()?.let { if (it < 0) -1f else Math.floorMod(it, count).toFloat() } ?: -1f
+        song -> {
+            val unit = if (lane.songPerBeat) 4 else ui.stepsPerBar.coerceAtLeast(1)
+            ui.playSongStep?.invoke()?.let { if (it < 0) -1f else it.toFloat() / unit }
+                ?: if (ui.songBar < 0) -1f else ui.songBar * ui.stepsPerBar.toFloat() / unit
+        }
+        else -> (ui.playStep?.invoke() ?: ui.currentStep).toFloat()
+    }
+    if (pos < 0f) return null
+    val values = if (song) lane.songValues else lane.valuesFor(ui.scene)
+    return laneValueAt(song, values, if (song) lane.songCurve(count) else emptyList(), count, pos)
 }
 
 /**

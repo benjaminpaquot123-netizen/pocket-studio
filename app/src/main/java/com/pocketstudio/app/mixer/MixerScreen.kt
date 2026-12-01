@@ -218,6 +218,9 @@ fun MixerScreen(
     stemSkips: List<String> = emptyList(),
 ) {
     val exportCard = androidx.compose.runtime.remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+    // Tour 11, T5-Fb-13: the effects opened over the mixer (« Voir le réglage ») follow the curves as the music plays.
+    androidx.compose.runtime.SideEffect { PlayedCurves.ui = automation }
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { PlayedCurves.ui = null } }
     val automationCard = androidx.compose.runtime.remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
     val masterCard = androidx.compose.runtime.remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
     val busesCard = androidx.compose.runtime.remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }

@@ -74,7 +74,7 @@
         },
         {
           "id": "snare_do",
-          "text": "À toi : sur le pad « Rim », touche les cases en pointillé des 2 mesures.",
+          "text": "À toi : sur le pad « Caisse », touche les cases en pointillé des 2 mesures.",
           "textPro": "À toi : le rim sur 2 et 4 et ses coups doux décalés qui se répondent.",
           "check": "lane:snare",
           "spot": "rhythm.pattern",

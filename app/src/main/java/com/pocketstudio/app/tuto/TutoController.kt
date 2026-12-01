@@ -231,6 +231,8 @@ class TutoController(
 
     /** The "changed:…" step's signature when it began (kept in memory: a restart takes it afresh). */
     private var baseline: Pair<String, Any?>? = null
+    /** Tour 10, V1: the "changed:…" step ticked by a change made while it was shown (not reached ticked). */
+    private var changedTicked: String? = null
     private var listenJob: Job? = null
     /** Tour 9, T1: the step whose example began to play (some of it heard), so « Suivant » does not say it was skipped. */
     private var listenedStep: String? = null
@@ -428,7 +430,7 @@ class TutoController(
             // Testers (lot « tuto 3 »): the filter's « Coupure » is in the sound's settings, not in its ready-made sounds.
             // Testers (lot « tuto 4 »): the very knob it names, the advanced ones unfolded (« Glissé » was 5 scrolls down).
             // Testers (lot « tuto 5 »): only the knobs still to turn (a second « Je le fais » showed « Épaisseur », done, not « Glissé »).
-            c.startsWith("changed:synth:") -> TutoChecks.trackFor(p, c.removePrefix("changed:synth:").substringBefore(':'))?.let { TutoGo(settings = it, spot = spot, knobs = knobsLeft(c, p, it)) } ?: plain
+            c.startsWith("changed:synth:") -> TutoChecks.trackFor(p, c.removePrefix("changed:synth:").substringBefore(':'))?.let { TutoGo(settings = it, spot = spot, knobs = knobsLeft(s, p)) } ?: plain
             // Testers (lot « tuto 5 »): the roll goes on the snare, in the Montée's last bar: that pad and that page.
             c == "fill" -> TutoGo(GuideOpen(s.spot, s.target), TutoChecks.laneOf(TutoChecks.fillRole(s)), spot = spot, bar = (p.drums.steps / p.stepsPerBar.coerceAtLeast(1) - 1).coerceAtLeast(0))
             // A send or an effect: the effects box of the first strip the step still has to do (lot « tuto 4 »: the
@@ -458,19 +460,13 @@ class TutoController(
         else -> null
     }
 
-    /** The knobs of a "changed:synth:…" step not turned up yet since it began (all of them when none is, or no baseline). */
-    private fun knobsLeft(c: String, p: Project, track: Int): List<Int> {
-        val all = knobsOf(c)
-        val b = base() as? List<*>
-        val now = p.track(track)
-        val synth = b?.getOrNull(0) as? com.pocketstudio.model.SynthPatch ?: return all
-        val before = now.copy(synth = synth, plaits = b.getOrNull(1) as? com.pocketstudio.model.PlaitsPatch ?: now.plaits)
-        // The knob as the track's sound has it (a Plaits « Analogique + filtre »: its own cutoff and resonance).
-        return all.filter { k ->
-            val v = TutoChecks.knobValue(now, k) ?: return@filter true
-            v < (TutoChecks.knobValue(before, k) ?: v) + KNOB_TURNED && v < 0.95f
-        }.ifEmpty { all }
-    }
+    /**
+     * The knobs of a "changed:synth:…" step not turned up yet since it began (all of them when none is, or no baseline).
+     * Tour 10, D07: the same « au moins +15 » the tick asks ([TutoChecks.knobsShort]), not +5: the glide turned up 8 left
+     * the screen without its ring while the step stayed open.
+     */
+    private fun knobsLeft(s: TutoStep, p: Project): List<Int> =
+        TutoChecks.knobsShort(s, p, base()).map { it.first }.ifEmpty { knobsOf(s.check) }
 
     private fun sends(p: Project, ch: Int, bus: Int) = (p.mixer.channels.getOrNull(ch)?.sends?.getOrNull(bus) ?: 0f) > SENT
 
@@ -942,6 +938,7 @@ class TutoController(
             stopListening()
             stopDemo()
             baseline = step.check.takeIf { it.startsWith("changed:") }?.let { step.id to TutoPlay.arrive(step, project.value) }
+            changedTicked = null
         }
         val kept = _ui.value
         val same = kept != null && !moved
@@ -1045,11 +1042,14 @@ class TutoController(
             // the step was reached, ticked it and said nothing; the arrival's own look then found it ticked already).
             if (_ui.value?.current?.id in found && arrived.let { it != null && (it === p || it == p) }) _ui.value = _ui.value?.copy(already = true)
             // The Drop 2's bass written: what its button said (« à toi d'écrire ») is said no more under « Bravo ».
+            if (u.current.id in found && u.current.check.startsWith("changed:") && _ui.value?.already != true) changedTicked = u.current.id
             if (u.current.id in found && (u.current.transpose != 0 || skipSaid == u.current.id || u.current.check.startsWith("song:"))) _ui.value = _ui.value?.copy(made = null)
         }
         // Tour 9, F037 (t9-42, t9-55): the step's work taken away while it is shown (Annuler took back the part it
         // made): to do again, its « Bravo » and what was made said no more, its button back.
-        else if (_ui.value?.current?.id == u.current.id && u.current.id in now.progress.done && TutoPlay.takenBack(u.current, p, t)) {
+        else if (_ui.value?.current?.id == u.current.id && u.current.id in now.progress.done &&
+            TutoPlay.takenBack(u.current, p, t, base().takeIf { changedTicked == u.current.id })) {
+            changedTicked = null
             save(now.progress.copy(done = now.progress.done - u.current.id))
             _ui.value = _ui.value?.copy(bravo = false, already = false, made = null)
         }
@@ -1063,11 +1063,12 @@ class TutoController(
             // Lot 5 (T14 everywhere): words that only say « un coup doux » do not say how: said here.
             // Tuto restes 2: a note step's softness is set in the piano roll's « Force » lane, not by a long press.
             val left = if (u.current.check.startsWith("notes:")) SOFT_NOTES_LEFT else SOFT_LEFT
-            _ui.value = _ui.value?.copy(open = true, made = _ui.value?.made ?: com.pocketstudio.model.i18n.tr(left))
+            // Tour 10, MIN-5: kept in French, shown in the app's language of the moment (TutoPanel's shownMade): the
+            // language changed while the step is shown, the hint follows it.
+            _ui.value = _ui.value?.copy(open = true, made = _ui.value?.made ?: left)
         }
         // The softness made since: the step ticks, its « Bravo » not taken by the hint.
-        val softHints = listOf(SOFT_LEFT, SOFT_NOTES_LEFT).map { com.pocketstudio.model.i18n.tr(it) }
-        if (u.current.id in found && _ui.value?.made in softHints) _ui.value = _ui.value?.copy(made = null)
+        if (u.current.id in found && _ui.value?.made in SOFT_HINTS) _ui.value = _ui.value?.copy(made = null)
         // The step's note follows the project (the tempo once set: nothing more to say).
         if (_ui.value?.current?.id == u.current.id) noteFor(u.current, p).let { n -> if (_ui.value?.note != n) _ui.value = _ui.value?.copy(note = n) }
         // Testers (lot « tuto 5 »: seven parts in a wrong order, not a word): what is missing, or where the order goes wrong.
@@ -1109,6 +1110,12 @@ class TutoController(
         /** The same for a note step ([TutoChecks.notesNuanced]): its strength is the « Force » lane under the grid. */
         internal const val SOFT_NOTES_LEFT = "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce."
 
+        /** The hints [TutoPanel] translates when shown (MIN-5): kept in French in [TutoUi.made]. */
+        internal val SOFT_HINTS = setOf(SOFT_LEFT, SOFT_NOTES_LEFT)
+
+        /** [made] as shown: a soft hint in the app's language of the moment, any other text as made. */
+        fun shownMade(made: String?): String? = made?.let { if (it in SOFT_HINTS) com.pocketstudio.model.i18n.tr(it) else it }
+
         /** A send counts from here (as [TutoChecks.done]). */
         private const val SENT = 0.05f
 
@@ -1141,9 +1148,6 @@ class TutoController(
 
         /** The bars of a tutorial example (each half of a before / after). */
         const val EXAMPLE_BARS = 8
-
-        /** How much a knob goes up to count as turned (as [TutoChecks.done] counts it). */
-        private const val KNOB_TURNED = 0.05f
 
         /** The key step's own sheet (« Gamme » and « Tonique »). */
         const val KEY_SPOT = "tuto.key"

@@ -162,7 +162,7 @@ class Tour9TutoSweepValidationTest {
                     }
                     // « Déjà fait, rien à toucher » once its work is taken back.
                     val back = if (changes.isEmpty()) null else set(o.project, changes) { it.old }
-                    if (back != null && !done(back) && !TutoPlay.takenBack(s, back, target)) {
+                    if (back != null && !done(back) && !TutoPlay.takenBack(s, back, target, TutoPlay.base(s, o.base, back))) {
                         val sev = if (TutoPlay.asksAGesture(s)) "grave" else "finition"
                         r(sev, "deja-fait-faux", "travail repris (${changes.size} changements défaits) : le panneau dit « rien à toucher » alors que l'étape n'est plus faite")
                     }

@@ -693,6 +693,7 @@ class SeatReport(unittest.TestCase):
         self.start_sha = git(self.depot, "rev-parse", "HEAD").strip()
         write(os.path.join(self.lot, "a", "start.txt"), "lang=fr\nmission=simple\n")
         self.report = os.path.join(self.lot, "a", "rapport.md")
+        self.oracle("reussie")  # the seat played to its oracle (G10: one that did not is refused)
 
     def tearDown(self):
         shutil.rmtree(self.tmp, ignore_errors=True)
@@ -823,6 +824,7 @@ class SeatReport(unittest.TestCase):
         # Tour 10, G10: 12 seats stopped before their oracle and were counted. A seat with a mission and no verdict of
         # that mission (no mesures.json, another mission, « inconnu ») is refused by `verifie`; `apres` runs before
         # seat-metrics.py writes the verdict, so it does not say it.
+        os.remove(os.path.join(self.lot, "a", "mesures.json"))
         self.step("avant")
         with open(self.report, "a", encoding="utf-8") as f:
             f.write(TESTER_REPORT)

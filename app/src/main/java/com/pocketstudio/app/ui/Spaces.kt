@@ -4,6 +4,9 @@ import android.content.Context
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.background
 import androidx.compose.foundation.selection.selectable
@@ -122,7 +125,7 @@ enum class SimpleTab(val icon: ImageVector, val tab: AppTab) {
 
     val hint: String get() = when (this) {
         Morceau -> tr("Parties et pistes")
-        Rythme -> tr("Batterie")
+        Rythme -> tr("Rythme")
         Clavier -> tr("Jouer, enregistrer")
         Mix -> tr("Volumes")
         Envoyer -> tr("Fichier ou vidéo")
@@ -160,14 +163,16 @@ class NavPrefs(context: Context) {
 class NavEntry(val key: String, val label: String, val hint: String, val icon: ImageVector, val selected: Boolean, val onClick: () -> Unit)
 
 /**
- * The bottom bar: four or five entries, each with its word (never under 11 sp, DESIGN.md); a very
- * narrow bar (a big text size) keeps only the chosen one's word.
+ * The bottom bar: four or five entries, each with its word (never under 11 sp, DESIGN.md), even on a very
+ * narrow bar (a big text size: [CompactBarItem]).
  */
 @Composable
 fun SpaceBar(entries: List<NavEntry>) = BoxWithConstraints {
     val perTab = maxWidth / entries.size.coerceAtLeast(1)
     val tight = perTab < 64.dp
-    val iconsOnly = perTab < 52.dp
+    // Tour 10, V10: under 52 dp a tab kept its icon alone (« Sons » unnamed at 130 % on a small phone); Material's item has
+    // no room left for a word there, so a narrower one of ours keeps the name (two lines, smaller, never under 11 sp seen).
+    val narrow = perTab < 52.dp
     val light = rememberTabLight(entries, vertical = false)
     // Never under 11 sp as seen at 100 %: with a bigger text size, a word may go down to that size on screen.
     val minLabel = (11f / androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceAtLeast(1f)).sp
@@ -176,11 +181,14 @@ fun SpaceBar(entries: List<NavEntry>) = BoxWithConstraints {
         modifier = light.modifier.testTag("space_bar"),
     ) {
         entries.forEachIndexed { i, e ->
+            if (narrow) {
+                CompactBarItem(e, minLabel, Modifier.weight(1f).then(light.entry(i)))
+                return@forEachIndexed
+            }
             NavigationBarItem(
                 selected = e.selected,
                 onClick = e.onClick,
-                icon = { Icon(e.icon, contentDescription = if (iconsOnly) e.label else null) },
-                alwaysShowLabel = !iconsOnly,
+                icon = { Icon(e.icon, contentDescription = null) },
                 label = {
                     // Narrow (a big text size, long Dutch words): two short lines rather than « Mijn num… ».
                     // Audit ultra tour 0 (seat b, 130 %): never a word over two lines (« Keyboar / d »): smaller first, down to 11 sp.
@@ -239,6 +247,34 @@ fun SpaceRail(entries: List<NavEntry>) {
             }
         }
       }
+    }
+}
+
+/** A bottom bar entry under 52 dp: its icon in the chosen pill, its name under it on two lines at most, every word whole. */
+@Composable
+private fun CompactBarItem(e: NavEntry, minLabel: androidx.compose.ui.unit.TextUnit, place: Modifier) {
+    val color = if (e.selected) Neon.Cyan else Neon.TextSecondary
+    Column(
+        place.fillMaxHeight()
+            .selectable(selected = e.selected, role = androidx.compose.ui.semantics.Role.Tab, onClick = e.onClick)
+            .testTag("tab_${e.key}").spot("tab_${e.key}", e.hint)
+            .padding(horizontal = 1.dp),
+        horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
+        verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center,
+    ) {
+        androidx.compose.foundation.layout.Box(
+            Modifier.height(28.dp).fillMaxWidth(0.85f).then(
+                if (e.selected) Modifier.background(Neon.Cyan, androidx.compose.foundation.shape.RoundedCornerShape(14.dp)) else Modifier,
+            ),
+            contentAlignment = androidx.compose.ui.Alignment.Center,
+        ) { Icon(e.icon, contentDescription = null, tint = if (e.selected) Neon.OnAccent else Neon.TextSecondary, modifier = Modifier.height(22.dp)) }
+        val style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, letterSpacing = 0.sp, lineHeight = 12.sp)
+        Text(
+            e.label, color = color, maxLines = 2, softWrap = true, overflow = TextOverflow.Ellipsis,
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+            style = style, autoSize = com.pocketstudio.ui.WholeWordsAutoSize(minLabel, style.fontSize),
+            modifier = Modifier.padding(top = 2.dp),
+        )
     }
 }
 

@@ -297,6 +297,28 @@ class PreCheck(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertIn("Merge team b of tour-9 (audit ultra)", subjects(self.root))
 
+    def test_a_portal_refusal_row_left_in_the_registry_does_not_block(self):
+        # Tour 11, PP-33: the portal writes each refusal in docs/audits/registre-echecs.tsv (G1) and may leave that
+        # one row uncommitted; the portal's queue already lets it through, the gate must too. Anything else still
+        # refuses.
+        reg = os.path.join(self.root, "docs", "audits", "registre-echecs.tsv")
+        write(reg, "date\tchantier\n")
+        git(self.root, "add", "docs/audits/registre-echecs.tsv")
+        git(self.root, "commit", "-q", "-m", "registry")
+        with open(reg, "a", encoding="utf-8") as f:
+            f.write("2026-12-01\ttour-9-a\techec\n")
+        code, out, _ = run(self.root, GATE, "tour-9", "a")
+        self.assertEqual(code, 0, out)
+        self.assertNotIn("non commités", out)
+        git(self.root, "checkout", "-q", "--", "docs/audits/registre-echecs.tsv")
+        write(os.path.join(self.root, "zones", "x.txt"), "x\n")
+        git(self.root, "add", "zones/x.txt")
+        git(self.root, "commit", "-q", "-m", "x")
+        write(os.path.join(self.root, "zones", "x.txt"), "y\n")
+        code, out, _ = run(self.root, GATE, "tour-9", "a")
+        self.assertNotEqual(code, 0, out)
+        self.assertIn("non commités", out)
+
     def test_preflight_not_ready(self):
         out = self.refused("PRÉ-VOL", "tour-9", "a", PS_TOY_PREVOL_RED="1")
         self.assertIn("RECALÉ  la zone b", out)

@@ -348,10 +348,11 @@ class TutoJourneyTest(private val style: String, private val level: TutoLevel, p
                 }
                 // Tour 6, T3: a step that says « appui long dessus, puis « Doux » » has its soft cells played so, as a user does:
                 // a long press on the hit (its menu), « Doux », then the menu's « Fermer ».
-                if (TutoChecks.asksSoft(s)) {
+                // Lot 5: a step whose words ask softer hits in other words (« plus forts », « accent »…) is checked so too.
+                if (TutoChecks.softChecked(s.copy(shownAt = level), target)) {
                     val line = target.line(TutoChecks.argOf(c))!!
                     val soft = StarterWizard.hits(line, p().drums.steps).filterValues { it.velocity < 0.5f }.keys.filter { it in cells }
-                    assertTrue("${s.id}: asks for « Doux », no soft cell", soft.isNotEmpty())
+                    if (TutoChecks.asksSoft(s)) assertTrue("${s.id}: asks for « Doux », no soft cell", soft.isNotEmpty())
                     for (cell in soft.sorted()) {
                         assertTrue("${s.id}: soft cell $cell not on the screen", has("step_$cell"))
                         compose.onNodeWithTag("step_$cell").performTouchInput { longClick() }

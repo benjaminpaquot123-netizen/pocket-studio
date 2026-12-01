@@ -64,6 +64,9 @@ class Tour11TopBarNameTest {
                 val out = mutableListOf<TextLayoutResult>()
                 n.config[SemanticsActions.GetTextLayoutResult].action!!.invoke(out)
                 assertTrue(out.isNotEmpty())
+                // CI 46743911076 (paquet CSB): a name rolling by (marquee) was laid out wider than the box that shows it:
+                // letters past the box's edge, cut on the screen whatever the text's own layout says.
+                out.single().let { l -> assertFalse("$width dp at ${fontScale}x (simple=$simple): « $name » is drawn past its box: ${l.size.width} px shown in ${n.boundsInRoot.width} px", l.size.width > n.boundsInRoot.width + 1f) }
                 out.single().let { l -> assertFalse("$width dp at ${fontScale}x (simple=$simple): « $name » is cut: lines ${l.lineCount} w ${l.size} intr ${l.multiParagraph.intrinsics.maxIntrinsicWidth} ovh ${l.didOverflowHeight} ell ${(0 until l.lineCount).map { l.isLineEllipsized(it) }}", cut(l)) }
             }
         }
@@ -75,4 +78,7 @@ class Tour11TopBarNameTest {
     @Test fun theProBarReadsALongerNameWhole() = readsWhole("Mon premier rythme", simple = false)
 
     @Test fun theSimpleBarReadsTheNameWhole() = readsWhole("Mon premier rythme", simple = true)
+
+    // CI 46743911076 (paquet CSB, CaptureMatrix top_bar): the capture's name, rolling by at 11 sp, past its box.
+    @Test fun theProBarReadsTheCapturesNameWhole() = readsWhole("Da Funk (remix)", simple = false)
 }

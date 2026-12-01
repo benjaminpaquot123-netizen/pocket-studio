@@ -43,11 +43,18 @@ object Retest {
      */
     fun avecScenarios(tout: List<Etape>, scenarios: List<Etape>): List<Etape> {
         val ids = tout.map { it.name }.toSet()
-        return tout + scenarios.filter { it.name !in ids }
+        val avec = tout + scenarios.filter { it.name !in ids }
+        // Tour 10's checks are offered whatever pack built [scenarios]: the run plays them through [Scenarios].
+        val vus = avec.map { it.name }.toSet()
+        return avec + ScenariosTour10.LISTE.filter { it.id !in vus }.map { s ->
+            Etape(s.id, s.label, s.maxMs) { error("contrôle du tour 10 joué hors de sa liste") }
+        }
     }
 
     /** The checklist's title for [id]. */
     fun groupe(id: String): String = when {
+        id.startsWith("t10_fix_") -> CORRECTIFS_T10
+        id.startsWith("t10_") -> "Tour 10"
         id in CHARGE -> "Charge"
         id.startsWith("style") -> "Styles"
         id.startsWith("partie") || id == "structure" -> "Parties"
@@ -59,8 +66,20 @@ object Retest {
         else -> "Autres"
     }
 
+    private const val CORRECTIFS_T10 = "Correctifs du tour 10"
+
+    /** The tour 10 checks in [feux] (by step): how many are green, how many are not (red, grey, never played). */
+    fun correctifs(feux: Map<String, Feu?>): Pair<Int, Int> {
+        val verts = ScenariosTour10.CORRECTIFS.count { feux[it] == Feu.VERT }
+        return verts to ScenariosTour10.CORRECTIFS.size - verts
+    }
+
+    /** The home's line: « Correctifs : n vérifiés, m à revoir ». */
+    fun texteCorrectifs(feux: Map<String, Feu?>): String =
+        correctifs(feux).let { (n, m) -> "Correctifs : $n vérifiés, $m à revoir" }
+
     /** The groups' order on the checklist. */
-    val GROUPES = listOf("Styles", "Charge", "Parties", "Effets", "Live", "Exports", "Guide", "Épreuves du téléphone", "Autres")
+    val GROUPES = listOf(CORRECTIFS_T10, "Tour 10", "Styles", "Charge", "Parties", "Effets", "Live", "Exports", "Guide", "Épreuves du téléphone", "Autres")
 
     /** [etapes] reduced to the [PREALABLES] then [choisies], in their order, [DERNIERE] last whatever the order was. */
     fun choisir(etapes: List<Etape>, choisies: Set<String>): List<Etape> {

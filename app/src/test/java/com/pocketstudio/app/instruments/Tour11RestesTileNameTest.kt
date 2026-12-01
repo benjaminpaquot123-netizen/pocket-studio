@@ -17,6 +17,7 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.PocketStudioTheme
@@ -66,18 +67,28 @@ class Tour11RestesTileNameTest {
         }
     }
 
-    private fun assertWhole(name: String, width: Int) {
+    /**
+     * The name reads whole: no « … », and either its lines fit their room or (only when [mayRoll]) it is one line that
+     * rolls (laid out on an endless width, the marquee showing it bit by bit), always at 11 sp or more on screen.
+     */
+    private fun assertWhole(name: String, width: Int, mayRoll: Boolean) {
         tile(name, width)
         val r = nameLayout(name)
         val ellipsized = (0 until r.lineCount).any { r.isLineEllipsized(it) }
+        val rolls = r.layoutInput.constraints.maxWidth == Constraints.Infinity && r.lineCount == 1
         val shown = r.layoutInput.style.fontSize.value * 2f
-        assertTrue("« $name » in $width dp: ellipsized=$ellipsized overflow=${r.hasVisualOverflow} lines=${r.lineCount}", !ellipsized && !r.hasVisualOverflow)
+        assertTrue(
+            "« $name » in $width dp: ellipsized=$ellipsized overflow=${r.hasVisualOverflow} rolls=$rolls lines=${r.lineCount}",
+            !ellipsized && (!r.hasVisualOverflow || (mayRoll && rolls)) && (mayRoll || !rolls),
+        )
         assertTrue("« $name » at $shown sp on screen (under 11)", shown >= 10.99f)
     }
 
+    /** mo25: « Voix · Ma chanson » reads whole, in lines, at 200 %. */
     @Test
-    fun aKeptVoiceNameReadsWholeAt200() = assertWhole("Voix · Ma chanson", 344)
+    fun aKeptVoiceNameReadsWholeAt200() = assertWhole("Voix · Ma chanson", 344, mayRoll = false)
 
+    /** mo25: a name too long for three lines at 11 sp rolls slowly, never ends in dots. */
     @Test
-    fun aLongKeptNameNeverEndsInDots() = assertWhole("Voix · Ma chanson de l'été au bord de la mer", 344)
+    fun aLongKeptNameNeverEndsInDots() = assertWhole("Voix · Ma chanson de l'été au bord de la mer", 344, mayRoll = true)
 }

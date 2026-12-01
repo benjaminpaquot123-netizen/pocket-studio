@@ -2300,7 +2300,7 @@ abstract class HumanTester(private val seat: String) {
     }
 
     /** The song of the Remix along the project: which of its parts are heard. */
-    private fun remixHeard(v: RhythmViewModel): String? {
+    internal fun remixHeard(v: RhythmViewModel): String? {
         val r = v.project.value.remix
         if (r.setId == null) return null
         if (v.stemOverview.value == null) return "la chanson « ${r.name} » du Remix ne s'entend pas encore (ses pistes se chargent)"

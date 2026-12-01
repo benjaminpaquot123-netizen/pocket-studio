@@ -39,15 +39,17 @@ constexpr float kLevelsV2[DrumKit::kVoices] = {
 // Kit v3 (phase 34, S3): the levels of kit v2, except the voices that changed, each matched to
 // its kit v2 loudness (K-weighted energy of one hit over a beat at 128 BPM, as kit v2 was set:
 // testKitV3): the studio kick (short: -40 dB within 350 ms, its peak under -1 dBFS), the hard
-// kick, the hats with their sizzle and the clap with its air.
+// kick, the hats with their sizzle and the clap with its air. When their sub locked to the body
+// (retour 271) the kicks were set back to the punch they had before (their first 40 ms: the song
+// bench's « rise » in a mix, testKitV3), which leaves them 0.7 and 0.5 dB over kit v2's loudness.
 constexpr float kLevelsV3[DrumKit::kVoices] = {
-    0.72f, 0.635f, 0.7f, 0.462f, 0.426f, 0.34f, 0.169f, 0.275f,
+    0.67f, 0.626f, 0.7f, 0.462f, 0.426f, 0.34f, 0.169f, 0.275f,
     0.282f, 0.304f, 0.666f, 0.566f, 0.266f, 0.222f, 0.243f, 0.465f,
 };
 // The studio voices a pad may play instead of its own (DrumKit::Kind, index 1..): their levels
 // (the 808 and the kicks near kit v2's kick, the rumble 6 dB under it) and the longest a hit of
 // each may ring.
-constexpr float kKindLevels[DrumKit::kKinds] = {1.0f, 0.40f, 0.72f, 0.67f, 0.38f};
+constexpr float kKindLevels[DrumKit::kKinds] = {1.0f, 0.40f, 0.67f, 0.66f, 0.38f};
 constexpr float kKindMaxSeconds[DrumKit::kKinds] = {0.0f, 3.0f, 1.3f, 1.3f, 2.2f};
 // Longest a hit may ring (seconds). Past it the voice fades out over kFadeSeconds and sleeps:
 // saves CPU, and stops DaisySP's analog snare, whose noise never fully dies away.

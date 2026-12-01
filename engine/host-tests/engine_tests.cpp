@@ -8415,6 +8415,7 @@ int main(int argc, char** argv) {
         {"bass_808", studio_tests::testBass808},
         {"bass_808_in_the_engine", studio_tests::testBass808ThroughTheEngine},
         {"studio_kicks", studio_tests::testStudioKicks},
+        {"studio_kick_no_bounce", studio_tests::testStudioKickNoBounce},
         {"kit_v3", studio_tests::testKitV3},
         {"pad_layers", studio_tests::testPadLayers},
         {"kit_v3_cpu", studio_tests::testKitV3CpuBudget},

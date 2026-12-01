@@ -234,13 +234,13 @@ struct Bass808 {
 };
 
 // A short 909-style kick: a sine with a fast two-stage pitch envelope (about 4 x the tune down
-// to it), a separate sub layer at the tune, a click / attack layer (noise through a band-pass
+// to it), a sub layer on the body's own phase, a click / attack layer (noise through a band-pass
 // around 3 kHz plus the first half-cycle brightened), and a soft clip. -40 dB within 350 ms by
 // default. The hard variant (gabber): more drive into the clip, a longer and deeper sweep, and a
 // low-pass after the clip: the « doof ».
 struct StudioKick {
     bool hard = false;
-    float phase = 0.0f, subPhase = 0.0f;
+    float phase = 0.0f;
     float fast = 0.0f, slow = 0.0f;  // pitch envelopes
     float amp = 0.0f, subAmp = 0.0f, clickEnv = 0.0f;
     float ampCoef = 0.999f, subCoef = 0.999f, fastCoef = 0.99f, slowCoef = 0.999f;
@@ -262,7 +262,7 @@ struct StudioKick {
     }
     void hit(int sampleRate, const Settings& s, float velocity) {
         configure(sampleRate, s);
-        phase = subPhase = 0.0f;
+        phase = 0.0f;
         fast = slow = 1.0f;
         amp = velocity;
         subAmp = velocity * std::clamp(s.sub, 0.0f, 1.0f);
@@ -278,10 +278,12 @@ struct StudioKick {
         slow *= slowCoef;
         phase += f / static_cast<float>(sampleRate);
         if (phase >= 1.0f) phase -= 1.0f;
-        subPhase += tune / static_cast<float>(sampleRate);
-        if (subPhase >= 1.0f) subPhase -= 1.0f;
+        // The sub rides the body's own phase (« le kick creux », retour 271): on a phase of its own
+        // at the tune it beat against the sweeping body (the sum dipped and rose two or three times
+        // in the first 50 ms, « une planche qui rebondit ») and then sat at a tune-dependent offset
+        // from it (up to -9 dB of the sum: hollow). Locked, it only ever adds to the body.
         const float body = sineOf(phase) * amp;
-        const float sub = sineOf(subPhase) * subAmp;
+        const float sub = sineOf(phase) * subAmp;
         amp *= ampCoef;
         subAmp *= subCoef;
         noise ^= noise << 13;

@@ -454,8 +454,57 @@ void testStudioKicks() {
     }
 }
 
+// « Le kick creux » (retour 271, Benjamin: « comme une planche en bois semi-rigide qui rebondit
+// deux, trois fois, très rapidement »): the studio kicks' sub layer ran on its own phase at the tune
+// while the body swept down from 4-5 x the tune, so the two beat against each other (their sum dipped
+// and rose again two or three times in the first 50 ms) and then stayed at a phase offset that
+// depended on the tune (up to -9 dB of the sum at 47 Hz: hollow). Played softly (drive 0, no click,
+// velocity 0.25: the clip out of the way), the kick's level, one period of its tune at a time,
+// only falls after its peak, and the sub adds level to the body's tail at any tune.
+void testStudioKickNoBounce() {
+    auto render = [](bool hard, float tune, float sub) {
+        ps::studio::Settings s;
+        s.tune = tune;
+        s.decay = hard ? 0.2f : 0.25f;
+        s.drive = 0.0f;
+        s.click = 0.0f;
+        s.sub = sub;
+        ps::studio::StudioKick k;
+        k.hard = hard;
+        k.prepare(kRate, s);
+        k.hit(kRate, s, 0.25f);
+        std::vector<float> x(static_cast<size_t>(kRate) * 3 / 10);
+        for (auto& v : x) v = k.process(kRate, s);
+        return x;
+    };
+    float worstRise = -100.0f, worstTail = 100.0f;
+    for (bool hard : {false, true}) {
+        for (float tune = 40.0f; tune <= 80.0f; tune += 1.0f) {
+            const auto x = render(hard, tune, hard ? 0.3f : 0.5f);
+            const size_t period = static_cast<size_t>(kRate / tune);
+            std::vector<float> env;
+            for (size_t i = 0; i + period <= x.size(); i += period) env.push_back(peakOf(x, i, i + period));
+            // After the loudest period, no period louder than the quietest one before it by 1 dB.
+            const size_t top = static_cast<size_t>(std::max_element(env.begin(), env.end()) - env.begin());
+            float low = env[top], rise = -100.0f;
+            for (size_t i = top + 1; i < env.size() && env[i] > 1e-4f; ++i) {
+                low = std::min(low, env[i]);
+                rise = std::max(rise, 20.0f * std::log10(env[i] / low));
+            }
+            worstRise = std::max(worstRise, rise);
+            CHECK(rise < 1.0f);
+            // The sub adds to the body's tail (100-200 ms): coherent, it lifts it by 2 dB at least.
+            const auto noSub = render(hard, tune, 0.0f);
+            const float gain = 20.0f * std::log10(peakOf(x, kRate / 10, kRate / 5) / peakOf(noSub, kRate / 10, kRate / 5));
+            worstTail = std::min(worstTail, gain);
+            CHECK(gain > 2.0f);
+        }
+    }
+    std::printf("  studio kicks 40-80 Hz: worst rise after the peak %+.1f dB, worst lift by the sub %+.1f dB\n", worstRise, worstTail);
+}
+
 // Kit v3: the kick is the short studio kick, pad 2 the hard one, the hats and the clap bright;
-// every voice stays near its kit v2 loudness (the kick a little under: it is short), the kit has
+// every voice stays within 1 dB of its kit v2 loudness (the kicks a little over: their punch), the kit has
 // air, and kits v1 and v2 are untouched.
 void testKitV3() {
     // A voice's loudness as kit v2 set it: one hit's K-weighted energy over a beat at 128 BPM.
@@ -484,6 +533,27 @@ void testKitV3() {
         if (db != 0.0) std::printf("  kit v3 voice %2d: %+.2f dB against v2 (peak %.2f, v2 %.2f)\n", voice, db, peak, peak2);
         CHECK(peak < std::max(0.95f, peak2 * 1.02f));  // the clap of v2 already peaked at 1.03
         CHECK(std::fabs(db) < 1.0);
+    }
+    // « Le kick ressort du mix » (retour 271, CI 652): the sub locked to the body made the kicks
+    // louder by K-weighting, and matching that cost them their broadband punch in a mix (the song
+    // bench's « rise » reads the first 40 ms of a hit: pop's Post-refrain fell from 2.18 to 1.92 dB,
+    // under its 2 dB floor). Kit v3's kicks keep the punch they had before the lock (kick 4.76 dB,
+    // hard kick 3.08 dB over kit v2's kick in their first 40 ms), no more than 0.1 dB under.
+    {
+        auto punch = [](int version, int voice) {
+            ps::DrumKit kit;
+            kit.prepare(kRate);
+            kit.setVersion(version);
+            const auto x = renderMonoKit(kit, kRate / 2, {{0, voice, 1.0f, 0.0f, 0}});
+            double e = 0.0;
+            for (int i = 0; i < kRate * 40 / 1000; ++i) e += double(x[size_t(i)]) * x[size_t(i)];
+            return 10.0 * std::log10(e);
+        };
+        const double v2 = punch(2, ps::DrumKit::Kick);
+        const double kick = punch(3, ps::DrumKit::Kick) - v2, hard = punch(3, ps::DrumKit::Kick2) - v2;
+        std::printf("  kit v3 punch (first 40 ms against kit v2's kick): kick %+.2f dB, hard kick %+.2f dB\n", kick, hard);
+        CHECK(kick >= 4.66);
+        CHECK(hard >= 2.98);
     }
     // The v3 kick is the studio kick: short.
     {

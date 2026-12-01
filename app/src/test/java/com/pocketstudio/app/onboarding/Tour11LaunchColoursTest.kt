@@ -72,4 +72,23 @@ class Tour11LaunchColoursTest {
         compose.waitForIdle()
         check(listOf("welcome_guided", "welcome_learn", "welcome_demo", "welcome_empty", "welcome_remix", "welcome_voice"))
     }
+
+    @Test
+    fun modeCardsUseTwoAccents() {
+        compose.setContent { PocketStudioTheme { com.pocketstudio.app.ui.ModeStep(choose = {}, back = {}) } }
+        compose.waitForIdle()
+        check(listOf("mode_card_simple", "mode_card_pro"))
+    }
+
+    @Test
+    fun newSongCardsUseTwoAccents() {
+        val starters = listOf(com.pocketstudio.app.projects.ProjectStarter("Vide", "", "empty"))
+        compose.setContent {
+            PocketStudioTheme {
+                com.pocketstudio.app.projects.NewProjectPage(starters, com.pocketstudio.app.library.QuickUi(), com.pocketstudio.app.projects.ProjectsActions(), close = {})
+            }
+        }
+        compose.waitForIdle()
+        check(listOf("start_learn", "starter_wizard", "one_touch_styles", "start_empty"))
+    }
 }

@@ -84,6 +84,9 @@ import com.pocketstudio.model.partSteps
 import com.pocketstudio.model.remixOverrunSeconds
 import com.pocketstudio.model.withRemixCutAtSongEnd
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.background
+import androidx.compose.ui.draw.clip
+import kotlinx.coroutines.launch
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -600,6 +603,18 @@ fun ShareSheetContent(
         if (scroll.canScrollForward) {
             androidx.compose.foundation.layout.Box(
                 Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(SCROLL_FADE).testTag("scroll_hint_fade"),
+            )
+            // Tour 11, MISC-04: the fade alone did not say a button waited below. A hint in words, on the fade's band
+            // (what lies there is faded already), and a touch on it brings the rest up.
+            val scope = androidx.compose.runtime.rememberCoroutineScope()
+            Text(
+                "↓ " + tr("La suite"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold, color = Neon.TextPrimary, maxLines = 1,
+                modifier = Modifier.align(Alignment.BottomCenter)
+                    .clip(androidx.compose.foundation.shape.RoundedCornerShape(50)).background(Neon.SurfaceHigh)
+                    .clickable(role = androidx.compose.ui.semantics.Role.Button, onClickLabel = tr("Faire défiler")) {
+                        scope.launch { scroll.animateScrollTo(scroll.maxValue) }
+                    }
+                    .padding(horizontal = 12.dp, vertical = 2.dp).testTag("share_more_below"),
             )
         }
     }

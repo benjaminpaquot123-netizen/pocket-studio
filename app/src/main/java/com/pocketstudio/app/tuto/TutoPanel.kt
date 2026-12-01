@@ -784,6 +784,8 @@ fun TutoPanel(
                         Icon(Icons.Filled.ExpandLess, contentDescription = tr("Déplier"))
                     } else fold()
                 }
+                // Squeezed, the step's buttons stay (« Je le fais » first): the user still acts from here.
+                if (squeezed) ActionBar(ui, canShow, actions, mine, minePlaying, mineFirst, few = true)
                 return@Column
             }
             if (shedAt < 1 && cellShed < 2) Row(verticalAlignment = Alignment.CenterVertically) {

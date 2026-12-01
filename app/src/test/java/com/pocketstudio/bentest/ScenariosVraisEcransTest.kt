@@ -227,6 +227,28 @@ open class ScenariosVraisEcransTest {
         assertTrue(Scenarios.liste(Scenarios.COMPLET).first { it.id == "quitter_en_jouant" }.maxMs <= 180_000)
     }
 
+    /**
+     * Tour 10 (T10-PROJETS, defect 2): the scenario read « Mes projets » rows while « Chargement de la liste… » was
+     * still shown (the list read off the main thread), found none and failed on « aucun autre projet visible ».
+     * Here the list is held as a slow phone holds it: the robot waits for the list, not for a delay.
+     */
+    @Test
+    fun theOtherProjectIsFoundWhenTheListLoadsSlowly() {
+        h.start()
+        val v = Vrai()
+        val first = v.projet()
+        ProjectOpening.projectStore(h.app).save("autre_robot", h.vm.project.value.copy(name = "Autre"))
+        val factory = object : androidx.lifecycle.ViewModelProvider.Factory {
+            @Suppress("UNCHECKED_CAST")
+            override fun <T : androidx.lifecycle.ViewModel> create(modelClass: Class<T>): T = modelClass.getConstructor(android.app.Application::class.java).newInstance(h.app)
+        }
+        val projects = androidx.lifecycle.ViewModelProvider(compose.activity, factory)[com.pocketstudio.app.projects.ProjectsViewModel::class.java]
+        projects.beforeOperationForTest = { kotlinx.coroutines.delay(1_500) }
+        val text = jouer(v, "quitter_en_jouant", courtMs = 500)
+        assertTrue(text, text.contains("rouvert") && !text.startsWith("non mesuré"))
+        assertTrue(v.touched.toString(), "project_autre_robot" in v.touched && "project_${first.id}" in v.touched)
+    }
+
     @Test
     fun aBuildUpAddsItsCurveNotAPartThenUndoTakesItBack() {
         h.start()

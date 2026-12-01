@@ -672,9 +672,10 @@ private fun PartRow(i: Int, part: SongPart, ui: SessionScreenUi, actions: Sessio
     androidx.compose.foundation.layout.BoxWithConstraints(modifier.fillMaxWidth()) {
     val measurer = androidx.compose.ui.text.rememberTextMeasurer()
     val density = androidx.compose.ui.platform.LocalDensity.current
-    val nameWidth = with(density) {
-        measurer.measure(ui.title(part.scene), androidx.compose.ui.text.TextStyle(fontSize = 18.sp, fontWeight = FontWeight.Bold), maxLines = 1, softWrap = false).size.width.toDp()
-    }
+    val name = ui.title(part.scene)
+    val nameWidth = androidx.compose.runtime.remember(name, density, measurer) { with(density) {
+        measurer.measure(name, androidx.compose.ui.text.TextStyle(fontSize = 18.sp, fontWeight = FontWeight.Bold), maxLines = 1, softWrap = false).size.width.toDp()
+    } }
     // ▶ (48), the column's padding (14), the three buttons (3 × 48) and a little air.
     val stacked = nameWidth > maxWidth - 48.dp - 14.dp - 144.dp - 4.dp
     Column(

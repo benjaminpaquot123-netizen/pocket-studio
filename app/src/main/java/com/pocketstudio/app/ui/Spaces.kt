@@ -122,7 +122,7 @@ enum class SimpleTab(val icon: ImageVector, val tab: AppTab) {
 
     val hint: String get() = when (this) {
         Morceau -> tr("Parties et pistes")
-        Rythme -> tr("Batterie")
+        Rythme -> tr("Rythme")
         Clavier -> tr("Jouer, enregistrer")
         Mix -> tr("Volumes")
         Envoyer -> tr("Fichier ou vidéo")

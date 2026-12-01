@@ -416,10 +416,11 @@ private fun FolderRow(family: String, title: String, count: Int, tag: String, op
         Box(Modifier.size(36.dp).clip(RoundedCornerShape(10.dp)).background(color.copy(alpha = 0.22f)), contentAlignment = Alignment.Center) {
             Icon(icon, contentDescription = null, tint = color, modifier = Modifier.size(22.dp))
         }
-        Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = Neon.TextPrimary,
-            maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).padding(start = 12.dp))
-        Text(trCount(count, "1 son", "%d sons"), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = 1,
-            modifier = Modifier.padding(start = 8.dp, end = 4.dp))
+        // Tour 10, mo21 (« Ingebouwde gel… » at 130 %): the count under the name, which has the row's whole width.
+        Column(Modifier.weight(1f).padding(start = 12.dp, end = 4.dp)) {
+            com.pocketstudio.ui.WholeWordsText(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = Neon.TextPrimary, maxLines = 2)
+            Text(trCount(count, "1 son", "%d sons"), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = 1)
+        }
         Icon(Icons.Filled.ChevronRight, contentDescription = null, tint = Neon.TextSecondary)
     }
 }
@@ -442,7 +443,9 @@ private fun Header(title: String, tag: String, back: () -> Unit) {
 private fun Sounds(options: List<SoundOption>, ui: ShelfBrowserUi, actions: ShelfBrowserActions, favorites: Set<String>, tag: String) {
     var shown by remember(options) { mutableIntStateOf(PAGE) }
     val visible = options.take(shown)
-    TileGrid(visible.size, minTileWidth = 260.dp) { i, m ->
+    // Tour 10, T3 (tablet: « Claquement de… » beside ☆ and « Poser »): a tile with its « Poser » button needs more room
+    // for its name.
+    TileGrid(visible.size, minTileWidth = if (ui.pickOnTap) 260.dp else 340.dp) { i, m ->
         val option = visible[i]
         val look = SoundLooks.of(ui.kindOf(option) ?: ui.kind)
         val playing = ui.heard?.invoke(option) ?: (ui.playing == option.ref)

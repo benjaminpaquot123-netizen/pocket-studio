@@ -4,6 +4,8 @@
 
 > **TOUR 10 LANCÉ (2026-12-01 11 h 10)** : plan docs/audits/ultra/PLAN-TOUR-10.md rangé (42a5c00e2), règles du chef collées dans CLAUDE.md. Discussions : L5 banc-CI session_014RxrDJuWTfJ7qUWHb6FZPr (eq/tour-10-l5), L1 son-sortie session_014RxrDNydsaNRiu5YHVqygL (eq/tour-10-l1), testeurs tuto/son/écrans (eq/test-*-10). En vérification : eq/paquet-tuto-2 (CI 663), eq/paquet-kicks-libres ebaaa6291. À garder : session_014RxrDLDG62Zmjyucpqb6xk (kicks, attend « reçu »). File : L2, L3, L4 (dès qu'un testeur finit), A2, L6 (après paquet-tuto), L7 (après P1).
 
+> **PAQUET ÉCRANS ENTRÉ (2026-12-01 15 h 10)** : couleurs + police + place p1 + pluriels pl/ar, CI 46654997918 verte (b0da83615).
+
 > **PAQUET P1b ENTRÉ (2026-12-01 14 h 25)** : eq/paquet-p1b aaf17f686 (L5), CI 677 verte ; « tenté ». Écrans : correctif pluriels pl/ar « %d autres » (e55979dea) + T10-PLACE partie 1 f03bd3b4 ajouté, CI relancée. P2b (L4) CI 683 rouge sur p5_theLiveProjectOpensAgainOnPadLive (instabilité connue, lot « projets »), relance unique.
 
 > **PAQUET P2 ENTRÉ (2026-12-01 13 h 22)** : eq/paquet-p2 40a577b2a (L2 + L3, sans L4), CI 673 verte ; « tenté ». Fini : L5 17dc9285 (11,47 $ ; B6 rouge→vert, B4-B6 20/20, B9 garde ; B7 tenté, piste appli recordAt ; B8 bloqué : verifie-chantier.py et juge-paires-nommees.tsv ; p5 = appli, ProjectsViewModel worker « operations » ; captures instables Tour6GuideCoquilleLook, NavScreenshot, RemixChantier10, ~300 références périmées ; B10, B11 au chef) → paquet P1b, CI 675. Ouvert : L7 garde-fous session_014RxrDNRqgsMmURT7HtdSPy (depuis eq/tour-10-l5, avant l'entrée de P1b). À ouvrir : lot appli « projets » (p5, ScenariosVraisEcransTest instable, captures périmées). En cours : L4, T10-POLICE, L6, T10-COULEURS, L7. Nightly 20 en cours.

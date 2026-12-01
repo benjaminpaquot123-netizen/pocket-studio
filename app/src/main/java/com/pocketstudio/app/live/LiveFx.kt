@@ -115,8 +115,10 @@ fun LiveFx(
                     column != null -> Scrolled { TrackFx(ui, column, actions, state, clock) }
                     state.page == LivePage.HOLDS -> HoldsPage(ui, actions, state, clock)
                     state.page == LivePage.ROLLS -> RollsPage(ui, actions, state)
-                    state.page == LivePage.DUB -> DubPage(ui, actions, state, clock)
-                    state.page == LivePage.BUILD -> BuildPage(ui, actions, clock)
+                    // Tour 10, mo24: these two pages scroll like the others, so that on a short panel
+                    // (big text, all the tools open) each slider keeps its full height instead of being squeezed or cut.
+                    state.page == LivePage.DUB -> Scrolled { DubPage(ui, actions, state, clock) }
+                    state.page == LivePage.BUILD -> Scrolled { BuildPage(ui, actions, clock) }
                     state.page == LivePage.SETTINGS -> Scrolled { SettingsPage(ui.project.liveFx, actions.setFxSettings) }
                     else -> Scrolled { PadPage(ui, actions, state) }
                 }
@@ -177,7 +179,7 @@ private fun EffectRow(ui: LiveScreenUi, columns: List<LiveColumn>, column: LiveC
         }
         Text(tr("Pistes :"), Modifier.padding(start = 6.dp), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = 1)
         columns.forEach { c ->
-            Chip(c.name, state.target == c.channel, Neon.Magenta, "live_fx_${c.key}", dot = c.color) { state.target = c.channel }
+            Chip(c.name, state.target == c.channel, Neon.Cyan, "live_fx_${c.key}", dot = c.color) { state.target = c.channel }
         }
     }
 }
@@ -437,7 +439,8 @@ private fun RollsPage(ui: LiveScreenUi, actions: LiveActions, state: LiveFxState
 
 @Composable
 private fun RollPad(d: LiveDivision, lit: Boolean, latched: Boolean, modifier: Modifier, toggle: () -> Unit) {
-    val glow = Neon.Acid
+    // Tour 10, mo2 / T4: a pad held on is a chosen button, orange like the others; green only means « ça joue ».
+    val glow = Neon.Cyan
     val shape = RoundedCornerShape(12.dp)
     val said = tr("Répéter %s", d.label) + if (latched) " · " + tr("verrouillé") else ""
     Box(
@@ -502,7 +505,7 @@ private fun DubPage(ui: LiveScreenUi, actions: LiveActions, state: LiveFxState, 
 private fun ReturnSlider(label: String, value: Float, modifier: Modifier, tag: String, change: (Float) -> Unit) {
     Column(modifier) {
         Text(tr("%1\$s : %2\$s", label, percent((value * 200).roundToInt())), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = 1)
-        ProSlider(value, change, Modifier.fillMaxWidth().height(48.dp).testTag(tag), accent = Neon.Magenta, label = label, valueText = percent((value * 200).roundToInt()))
+        ProSlider(value, change, Modifier.fillMaxWidth().height(48.dp).testTag(tag), accent = Neon.Cyan, label = label, valueText = percent((value * 200).roundToInt()))
     }
 }
 
@@ -728,7 +731,7 @@ private fun TrackFx(ui: LiveScreenUi, c: LiveColumn, actions: LiveActions, state
             val v = channel.sends.getOrElse(bus) { 0f }
             Column(Modifier.weight(1f)) {
                 Text(tr("%1\$s : %2\$s", label, percent((v * 100).roundToInt())), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = 1)
-                ProSlider(v, { actions.setSend(c.channel, bus, it) }, Modifier.fillMaxWidth().height(48.dp).testTag("live_send_${c.key}_$bus"), accent = Neon.Magenta, label = label, valueText = percent((v * 100).roundToInt()))
+                ProSlider(v, { actions.setSend(c.channel, bus, it) }, Modifier.fillMaxWidth().height(48.dp).testTag("live_send_${c.key}_$bus"), accent = Neon.Cyan, label = label, valueText = percent((v * 100).roundToInt()))
             }
         }
     }

@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
@@ -74,8 +75,17 @@ fun nearestString(midi: Int, cents: Double): Int {
 fun TunerView(reading: TunerReading?, micOk: Boolean?, englishNotes: Boolean) {
     // A comfortable width on a tablet: the needle does not stretch across a screen lying down.
     com.pocketstudio.ui.ReadingWidth(maxWidth = 520.dp) {
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp).testTag("tuner"), verticalArrangement = Arrangement.spacedBy(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally) {
+    // Tour 10, T10: lying down (a tablet's landscape), the tuner sits in the middle of the page, not one card at its top.
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
+    // The screen's own shape (the reading width above is narrower than the page lying down).
+    val lying = androidx.compose.ui.platform.LocalConfiguration.current.orientation ==
+        android.content.res.Configuration.ORIENTATION_LANDSCAPE && maxHeight != androidx.compose.ui.unit.Dp.Infinity
+    Column(
+        Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).then(if (lying) Modifier.heightIn(min = maxHeight) else Modifier)
+            .padding(16.dp).testTag("tuner"),
+        verticalArrangement = Arrangement.spacedBy(16.dp, if (lying) Alignment.CenterVertically else Alignment.Top),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
         NeonCard(modifier = Modifier.fillMaxWidth()) {
             // Tour 10, MISC-24: « Tuner » stayed English in Turkish; a title of its own, said in every language.
             SectionLabel(tr("Accorder ton instrument"), help = Glossary.TUNER)
@@ -121,6 +131,7 @@ fun TunerView(reading: TunerReading?, micOk: Boolean?, englishNotes: Boolean) {
         Text(tr("Accorde ta guitare, ta basse ou ta voix avant d'enregistrer une piste audio."), style
  = MaterialTheme.typography.bodySmall,
             color = Neon.TextSecondary)
+    }
     }
     }
 }

@@ -4,6 +4,8 @@
 
 > **TOUR 10 LANCÉ (2026-12-01 11 h 10)** : plan docs/audits/ultra/PLAN-TOUR-10.md rangé (42a5c00e2), règles du chef collées dans CLAUDE.md. Discussions : L5 banc-CI session_014RxrDJuWTfJ7qUWHb6FZPr (eq/tour-10-l5), L1 son-sortie session_014RxrDNydsaNRiu5YHVqygL (eq/tour-10-l1), testeurs tuto/son/écrans (eq/test-*-10). En vérification : eq/paquet-tuto-2 (CI 663), eq/paquet-kicks-libres ebaaa6291. À garder : session_014RxrDLDG62Zmjyucpqb6xk (kicks, attend « reçu »). File : L2, L3, L4 (dès qu'un testeur finit), A2, L6 (après paquet-tuto), L7 (après P1).
 
+> **PAQUET P4b ENTRÉ (2026-12-01 21 h 50)** : L6 tuto + PLACE p2 + correctif P4 + correctifs projets 1 et 2 (eq/paquet-p4b 962a42689, CI 46735623106 verte).
+
 > **PAQUET P3b ENTRÉ (2026-12-01 18 h 40)** : AIDE partie 1 (46e4b52f3, CI 46689803397 verte).
 
 > **PAQUET KL2 ENTRÉ (2026-12-01 18 h 35)** : kicks libres, minimal et jungle repassent au kick studio, les 7 autres styles gardent le kick libre (c342f13e8, CI 46693904583 verte).

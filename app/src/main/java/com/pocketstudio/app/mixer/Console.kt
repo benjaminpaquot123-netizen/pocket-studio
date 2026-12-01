@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -88,6 +89,12 @@ import kotlinx.coroutines.launch
 /** The width of one strip of the console: a dozen of them side by side on a tablet, four or five on a phone. */
 internal val CONSOLE_STRIP_W = 76.dp
 
+/** Tour 10, T8: the widest a strip grows to fill a tablet's card (few tracks: no strip as wide as a phone). */
+internal val CONSOLE_STRIP_MAX_W = 160.dp
+
+/** Tour 10, T8: from this width (a tablet), the strips share the card's width. */
+internal val CONSOLE_WIDE_FROM = 600.dp
+
 /** The fader's own travel, at least (it grows with a big text size, never shrinks under a finger's reach). */
 internal val CONSOLE_FADER_H = 176.dp
 
@@ -149,15 +156,25 @@ internal fun Console(
         val scroll = rememberScrollState()
         // The tab sits beside the strips, never over them: it covers no control and the row's own end stays faded.
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Row(
-                Modifier.weight(1f).fadingEdges(scroll).horizontalScroll(scroll).padding(horizontal = 6.dp),
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
-            ) {
-                strips.forEachIndexed { i, st ->
-                    ConsoleStrip(
-                        st, channels.getOrElse(st.ch) { Channel() }, { meters().getOrElse(st.ch) { 0f } }, actions, moves[st.ch] ?: 0,
-                        open = { sheetFor = st.ch }, first = i == 0, faderHeight = faderHeight,
-                    )
+            // Tour 10, T8: on a tablet the strips share the card's width (wider, up to CONSOLE_STRIP_MAX_W) rather than
+            // huddling on its left; when they do not fit, they keep their own width and the row scrolls.
+            androidx.compose.foundation.layout.BoxWithConstraints(Modifier.weight(1f)) {
+                val room = maxWidth - 12.dp - 4.dp * (strips.size - 1).coerceAtLeast(0)
+                // Tablets only (phones keep their strips as they were); whole dp, 1 dp short, so the row never ends a
+                // pixel wider than the box after rounding (a scroll that would show the tab, narrow the box, hide it…).
+                val stripW = if (strips.isEmpty() || maxWidth < CONSOLE_WIDE_FROM) CONSOLE_STRIP_W
+                else (kotlin.math.floor((room / strips.size).value) - 1f).dp.coerceIn(CONSOLE_STRIP_W, CONSOLE_STRIP_MAX_W)
+                Row(
+                    Modifier.fadingEdges(scroll).horizontalScroll(scroll).padding(horizontal = 6.dp).widthIn(min = maxWidth - 12.dp),
+                    // Room left once they are at their widest: spread around them, as the desk's own channels.
+                    horizontalArrangement = if (maxWidth >= CONSOLE_WIDE_FROM && (stripW + 4.dp) * strips.size <= maxWidth - 8.dp) Arrangement.SpaceAround else Arrangement.spacedBy(4.dp),
+                ) {
+                    strips.forEachIndexed { i, st ->
+                        ConsoleStrip(
+                            st, channels.getOrElse(st.ch) { Channel() }, { meters().getOrElse(st.ch) { 0f } }, actions, moves[st.ch] ?: 0,
+                            open = { sheetFor = st.ch }, first = i == 0, faderHeight = faderHeight, width = stripW,
+                        )
+                    }
                 }
             }
             MoreTracksTab(scroll, "console_more_right")
@@ -180,14 +197,14 @@ internal fun Console(
 
 /** One strip: colour, name (a touch: its sheet), M S, the fader and its meter, the dB, its effects. */
 @Composable
-private fun ConsoleStrip(info: StripInfo, c: Channel, meter: () -> Float, actions: MixerActions, moves: Int, open: () -> Unit, first: Boolean, faderHeight: Dp) {
+private fun ConsoleStrip(info: StripInfo, c: Channel, meter: () -> Float, actions: MixerActions, moves: Int, open: () -> Unit, first: Boolean, faderHeight: Dp, width: Dp = CONSOLE_STRIP_W) {
     val probe = LocalFitProbe.current
     SideEffect { if (!probe) stripCompositions++ }
     val name = com.pocketstudio.model.DefaultNames.shown(info.name)
     val index = info.ch
     val tint = info.color ?: Neon.Cyan
     Column(
-        Modifier.width(CONSOLE_STRIP_W).consoleStrip(RoundedCornerShape(12.dp), 0.35f)
+        Modifier.width(width).consoleStrip(RoundedCornerShape(12.dp), 0.35f)
             // The tutorial rings (and brings into view) the whole strip it names, its name with its fader.
             .spot("console_strip_$index")
             .padding(horizontal = 4.dp, vertical = 6.dp).testTag("strip_$index"),

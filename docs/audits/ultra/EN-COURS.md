@@ -45,6 +45,8 @@
 - 15 h 15 bis : PLACE p2 fini ca9b9aaa (6,73 $ ; MISC-24, F131, T8, T10 accordeur). Relancée pour finir F131 (une ligne AppRoot : backOn, Retour sous la timeline). Hors lot, après le test de Benjamin : Coup 9 (RhythmScreen), T13 (TrackBar), A4-L6 (AppSpaces).
 - 15 h 15 : ÉCRANS entré (ea71b70bc). P2b rouge (GuideBar pt-BR coupé + GestureFuzz UnsatisfiedLinkError) → MOTS réveillé. P3 rouge (Quick checks : test_portail3 sans identité git) → L7 réveillé. L6, PLACE p2 : self-test en cours. PROJETS, BENTEST : au travail.
 
+> **PAQUET P4b ENTRÉ (2026-12-01 21 h 50)** : L6 tuto + PLACE p2 + correctif P4 + correctifs projets 1 et 2 (eq/paquet-p4b 962a42689, CI 46735623106 verte).
+
 > **PAQUET P3b ENTRÉ (2026-12-01 18 h 40)** : AIDE partie 1 (46e4b52f3, CI 46689803397 verte).
 
 > **PAQUET KL2 ENTRÉ (2026-12-01 18 h 35)** : kicks libres, minimal et jungle repassent au kick studio, les 7 autres styles gardent le kick libre (c342f13e8, CI 46693904583 verte).

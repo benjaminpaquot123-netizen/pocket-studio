@@ -196,6 +196,27 @@ void testFreeKickRetrigger() {
         kit.render(buf.data(), 4800);
         CHECK(peakOf(buf) == 0.0f);
     }
+    // A change of kind resets the recorded kick's settings: a pad switched to it again plays the
+    // defaults (x0xproc1, pitch 0, gain 1), never another style's file or gain; a second prepare()
+    // keeps the decoded tables.
+    {
+        ps::DrumKit kit;
+        kit.prepare(kRate);
+        kit.setKind(0, ps::DrumKit::KickSample);
+        kit.setVoiceParam(0, ps::DrumKit::Sample, 2.0f);
+        kit.setVoiceParam(0, ps::DrumKit::Pitch, -3.0f);
+        kit.setVoiceParam(0, ps::DrumKit::Gain, 1.33f);
+        kit.setKind(0, ps::DrumKit::KickStudio);
+        kit.setKind(0, ps::DrumKit::KickSample);
+        CHECK(kit.voiceParam(0, ps::DrumKit::Sample) == 0.0f);
+        CHECK(kit.voiceParam(0, ps::DrumKit::Pitch) == 0.0f);
+        CHECK(kit.voiceParam(0, ps::DrumKit::Gain) == 1.0f);
+        kit.prepare(kRate);
+        std::vector<float> buf(4800, 0.0f);
+        kit.trigger(0, 1.0f, 0);
+        kit.render(buf.data(), 4800);
+        CHECK(peakOf(buf) > 0.9f);
+    }
     // Out-of-range settings are clamped: an unknown file plays the last one, never reads outside.
     {
         const auto x = renderFree(99, 9.0f, 99.0f, kRate / 2, {{0, 0, 1.0f, 0.0f, 0}});

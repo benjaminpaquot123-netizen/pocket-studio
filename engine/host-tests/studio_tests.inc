@@ -534,6 +534,27 @@ void testKitV3() {
         CHECK(peak < std::max(0.95f, peak2 * 1.02f));  // the clap of v2 already peaked at 1.03
         CHECK(std::fabs(db) < 1.0);
     }
+    // « Le kick ressort du mix » (retour 271, CI 652): the sub locked to the body made the kicks
+    // louder by K-weighting, and matching that cost them their broadband punch in a mix (the song
+    // bench's « rise » reads the first 40 ms of a hit: pop's Post-refrain fell from 2.18 to 1.92 dB,
+    // under its 2 dB floor). Kit v3's kicks keep the punch they had before the lock (kick 4.76 dB,
+    // hard kick 3.08 dB over kit v2's kick in their first 40 ms), give or take 0.1 dB.
+    {
+        auto punch = [](int version, int voice) {
+            ps::DrumKit kit;
+            kit.prepare(kRate);
+            kit.setVersion(version);
+            const auto x = renderMonoKit(kit, kRate / 2, {{0, voice, 1.0f, 0.0f, 0}});
+            double e = 0.0;
+            for (int i = 0; i < kRate * 40 / 1000; ++i) e += double(x[size_t(i)]) * x[size_t(i)];
+            return 10.0 * std::log10(e);
+        };
+        const double v2 = punch(2, ps::DrumKit::Kick);
+        const double kick = punch(3, ps::DrumKit::Kick) - v2, hard = punch(3, ps::DrumKit::Kick2) - v2;
+        std::printf("  kit v3 punch (first 40 ms against kit v2's kick): kick %+.2f dB, hard kick %+.2f dB\n", kick, hard);
+        CHECK(kick >= 4.66);
+        CHECK(hard >= 2.98);
+    }
     // The v3 kick is the studio kick: short.
     {
         ps::DrumKit kit;

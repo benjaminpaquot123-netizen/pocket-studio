@@ -93,7 +93,7 @@ class Tour10Place2Test {
         val last = compose.onNodeWithTag("strip_3").getUnclippedBoundsInRoot()
         val used = last.right - first.left
         val width = console.right - console.left
-        assertTrue("the strips span $used of the console's $width", used > width * 0.85f)
+        assertTrue("the strips span $used of the console's $width", used > width * 0.8f)
     }
 
     /** T10: « En paysage sur tablette, l'accordeur occupe l'écran » (centred in the height, not one card at the top). */

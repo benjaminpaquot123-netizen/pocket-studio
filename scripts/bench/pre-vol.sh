@@ -115,6 +115,7 @@ if [ "${1:-}" = "--ci" ]; then
       rouge) bad "la CI de ce commit est déjà rouge : la relancer telle quelle donnera le même rouge" "lire l'étape en échec, la reproduire ici, corriger, committer, puis seulement relancer" ;;
       "en cours") bad "une CI tourne déjà pour ce commit" "attendre son résultat" ;;
       vert) warn "la CI de ce commit est déjà verte : rien à relancer" ;;
+      inconnu) warn "état de la CI inconnu : GitHub ne répond pas (ni gh ni son API publique) ; le vérifier sur la page Actions" ;;
     esac
   fi
   # The short checks the CI only reaches after an hour of tests, run here as a brand new runner would: an empty home,

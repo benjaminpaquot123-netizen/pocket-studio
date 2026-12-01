@@ -2,7 +2,8 @@
 # PLAN-RESTE 6.5 (H1 of the dashboard): the CI's state for one commit, read from GitHub by program.
 #   scripts/bench/ci-etat.sh [<commit>] [--ecris <hors-banc.tsv>]
 # Prints one line per workflow run of that commit (« <workflow>\t<conclusion> »), then « ci_build <état> » and
-# « ci_emulateur <état> » where <état> is vert | rouge | en cours | absent. With --ecris, rewrites those two lines in
+# « ci_emulateur <état> » where <état> is vert | rouge | en cours | absent | sauté | inconnu (tour 10 B2: a skipped job is
+# no red; GitHub that cannot be read, or a run whose jobs cannot be read, is « inconnu », never a silent state). With --ecris, rewrites those two lines in
 # the given hors-banc.tsv (the dashboard reads them). Reads GitHub with the gh CLI when it is signed in, else with curl
 # on GitHub's public API, no token (tour 9, L9: a lot's machine has no gh); prints « ? » lines when neither answers.
 set -euo pipefail
@@ -32,6 +33,7 @@ else:
 state_of() {  # <status> <conclusion>
   case "$1/$2" in
     completed/success) echo vert ;;
+    completed/skipped | completed/neutral) echo "sauté" ;;
     completed/*) echo rouge ;;
     "") echo absent ;;
     *) echo "en cours" ;;
@@ -47,7 +49,12 @@ if [ -n "$sha" ] && runs="$(api_lines "repos/$repo/actions/runs?head_sha=$sha&pe
     case "$name" in
       *mulat*) emu="$(state_of "$status" "$conclusion")" ;;
     esac
-    jobs="$(api_lines "repos/$repo/actions/runs/$id/jobs" jobs || true)"
+    if ! jobs="$(api_lines "repos/$repo/actions/runs/$id/jobs" jobs)"; then
+      # The run is there but its jobs cannot be read: its state is unknown, not absent (a red already seen stays red).
+      [ "$build" = rouge ] || build="inconnu"
+      [ "$emu" = rouge ] || emu="inconnu"
+      continue
+    fi
     while IFS=$'\t' read -r jname jstatus jconclusion; do
       [ "$jconclusion" = null ] && jconclusion=""
       [ -n "$jname" ] && printf '  %s\t%s\n' "$jname" "${jconclusion:-$jstatus}"
@@ -56,19 +63,21 @@ if [ -n "$sha" ] && runs="$(api_lines "repos/$repo/actions/runs?head_sha=$sha&pe
         *mulat*) emu="$(state_of "$jstatus" "$jconclusion")" ;;
         Publish*) ;;
         *)
+          one="$(state_of "$jstatus" "$jconclusion")"
+          [ "$one" != "sauté" ] || continue  # a job skipped on purpose (« Packs ») is no red and no green
           # Lot « ci3 » (review, G1): the CI's long job is three jobs side by side and none waits for the engine, so
           # « ci_build » is every job of the CI workflow but the emulator's and the publication (which only follows
           # the others): red wins, then « en cours », then green. Another workflow keeps the old reading (« *uild* »).
           if [ "$name" = "CI" ]; then
-            one="$(state_of "$jstatus" "$jconclusion")"
             case "$build/$one" in
               rouge/*) ;;
               */rouge) build="rouge" ;;
+              inconnu/*) ;;
               "en cours"/*) ;;
               *) build="$one" ;;
             esac
           else
-            case "$jname" in *uild*) build="$(state_of "$jstatus" "$jconclusion")" ;; esac
+            case "$jname" in *uild*) build="$one" ;; esac
           fi ;;
       esac
     done <<<"$jobs"
@@ -76,7 +85,7 @@ if [ -n "$sha" ] && runs="$(api_lines "repos/$repo/actions/runs?head_sha=$sha&pe
     [ "$status" = "completed" ] || { [ "$build" = absent ] && build="en cours"; [ "$emu" = absent ] && emu="en cours"; }
   done <<<"$runs"
 else
-  build="?"; emu="?"
+  build="inconnu"; emu="inconnu"
 fi
 echo "ci_build	$build"
 echo "ci_emulateur	$emu"

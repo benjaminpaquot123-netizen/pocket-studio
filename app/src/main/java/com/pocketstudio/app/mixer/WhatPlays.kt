@@ -243,7 +243,7 @@ private fun GroupBlock(g: ActGroup, go: (Where) -> Unit, canGo: (Where) -> Boole
                 } else if (r.moves) {
                     FilledTonalButton(
                         onClick = { go(r.where) }, modifier = Modifier.heightIn(min = 48.dp).testTag("${r.tag}_go"),
-                        colors = androidx.compose.material3.ButtonDefaults.filledTonalButtonColors(containerColor = Neon.Amber, contentColor = Neon.OnAccent),
+                        colors = androidx.compose.material3.ButtonDefaults.filledTonalButtonColors(containerColor = Neon.Cyan, contentColor = Neon.OnAccent),
                     ) { Text(tr("Modifier")) }
                 } else {
                     androidx.compose.material3.OutlinedButton(onClick = { go(r.where) }, modifier = Modifier.heightIn(min = 48.dp).testTag("${r.tag}_go")) { Text(tr("Modifier")) }

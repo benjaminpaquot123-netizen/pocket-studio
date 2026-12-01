@@ -20,7 +20,6 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -127,8 +126,8 @@ fun AloneButton(
     val shape = RoundedCornerShape(24.dp)
     Row(
         modifier.heightIn(min = 48.dp).clip(shape)
-            .background(if (on) Neon.Acid else Neon.Acid.copy(alpha = 0.14f))
-            .border(1.dp, Neon.Acid, shape)
+            .background(if (on) Neon.Cyan else Neon.SurfaceHigh)
+            .border(1.dp, if (on) Neon.Cyan else Neon.Outline, shape)
             .clickable(role = Role.Button, onClickLabel = if (on) tr("Arrêter") else label, onClick = toggle)
             .semantics {
                 selected = on
@@ -139,7 +138,7 @@ fun AloneButton(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        val ink = if (on) Color.Black else Neon.Acid
+        val ink = if (on) Neon.OnAccent else Neon.TextPrimary
         Icon(if (on) Icons.Filled.Stop else Icons.Filled.PlayArrow, contentDescription = null, tint = ink, modifier = Modifier.size(20.dp))
         if (!iconOnly) Text(
             (if (on) tr("Arrêter") else label).let { if (twoLines) it.replaceFirst(' ', '\n') else it },

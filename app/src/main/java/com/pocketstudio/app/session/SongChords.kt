@@ -154,7 +154,7 @@ fun SongChordsContent(ui: SongChordsUi, actions: SongChordsActions) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(
                 onClick = actions.apply, enabled = ui.trying,
-                colors = ButtonDefaults.buttonColors(containerColor = Neon.Magenta, contentColor = Neon.OnAccent),
+                colors = ButtonDefaults.buttonColors(containerColor = Neon.Cyan, contentColor = Neon.OnAccent),
                 modifier = Modifier.pressScale(enabled = ui.trying).weight(1f).heightIn(min = 48.dp).testTag("song_chords_apply"),
             ) { Text(tr("Appliquer à tout le morceau"), maxLines = 2) }
             OutlinedButton(onClick = actions.cancel, modifier = Modifier.heightIn(min = 48.dp).testTag("song_chords_cancel")) {
@@ -208,7 +208,7 @@ private fun PartChords(part: ChordPartUi, choices: List<Pair<Int, String>>, acti
                     Box(
                         Modifier.widthIn(min = 56.dp).heightIn(min = 48.dp)
                             .background(Neon.SurfaceHigh, RoundedCornerShape(10.dp))
-                            .border(1.dp, Neon.Magenta.copy(alpha = 0.35f), RoundedCornerShape(10.dp))
+                            .border(1.dp, Neon.Outline, RoundedCornerShape(10.dp))
                             .clickable(role = Role.Button) { open = true }
                             .padding(horizontal = 10.dp)
                             .testTag("chord_${part.scene}_$bar"),
@@ -236,14 +236,16 @@ private fun PartChords(part: ChordPartUi, choices: List<Pair<Int, String>>, acti
 internal fun SongChordsStrip(parts: List<Pair<String, List<String>>>, open: () -> Unit) {
     val shape = RoundedCornerShape(12.dp)
     Column(
-        Modifier.fillMaxWidth().background(Neon.Magenta.copy(alpha = 0.08f), shape).border(1.dp, Neon.Magenta.copy(alpha = 0.4f), shape)
+        Modifier.fillMaxWidth().background(Neon.Surface, shape).border(1.dp, Neon.Outline, shape)
             .clickable(role = Role.Button, onClickLabel = tr("Accords du morceau"), onClick = open).padding(10.dp).testTag("song_chords"),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Text(tr("Accords du morceau"), style = MaterialTheme.typography.titleSmall, color = Neon.Magenta, fontWeight = FontWeight.Bold)
+        Text(tr("Accords du morceau"), style = MaterialTheme.typography.titleSmall, color = Neon.Cyan, fontWeight = FontWeight.Bold)
         parts.take(6).forEach { (title, chords) ->
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(title, Modifier.widthIn(max = 140.dp), style = MaterialTheme.typography.labelLarge, color = Neon.TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            // Tour 10, mo1: at large font the part's name was cut at 140 dp; it now has its own line,
+            // whole, and the chords follow under it.
+            Column(Modifier.fillMaxWidth().testTag("song_chords_part"), verticalArrangement = Arrangement.spacedBy(0.dp)) {
+                Text(title, style = MaterialTheme.typography.labelLarge, color = Neon.TextSecondary, modifier = Modifier.testTag("song_chords_part_name"))
                 Text(chords.joinToString("  "), style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }

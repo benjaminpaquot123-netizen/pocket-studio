@@ -94,7 +94,7 @@ class QuickFxActions(
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun QuickFxPanel(ch: Int, channel: Channel, actions: QuickFxActions, kind: SoundKind? = null, compact: Boolean = false) {
-    val chipColors = pillColors(Neon.Magenta)
+    val chipColors = pillColors()
     val current = channel.matchingFx()
     val suggested = kind?.let { FxPresets.suggestedFor(it, ch) }.orEmpty()
     val favourites by actions.favourites.collectAsState()
@@ -109,7 +109,7 @@ fun QuickFxPanel(ch: Int, channel: Channel, actions: QuickFxActions, kind: Sound
     Column(Modifier.fillMaxWidth().testTag("quick_fx_$ch"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         // Tour 9, F021 (t9-33): the effects window covers the course's card; a step ticked here is said over it.
         com.pocketstudio.app.tuto.TutoTickedOverWindow()
-        WithHelp(Glossary.FX_PRESET) { Text(tr("Ambiances toutes prêtes"), style = MaterialTheme.typography.labelLarge, color = Neon.Magenta) }
+        WithHelp(Glossary.FX_PRESET) { Text(tr("Ambiances toutes prêtes"), style = MaterialTheme.typography.labelLarge, color = Neon.Cyan) }
         Row(Modifier.fadingHorizontalScroll(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             if (kind != null) {
                 FilterChip(selected = category == SUGGESTED, onClick = { category = SUGGESTED }, label = { Text(tr("Pour : %s", trackName ?: tr(kind.label))) },
@@ -271,7 +271,7 @@ internal fun XyPad(
             }
         }
     }
-    val accent = Neon.Magenta
+    val accent = Neon.Cyan
     val grid = Neon.Outline.copy(alpha = 0.5f)
     val (dark, bright) = Macros.ENDS[Macros.COLOR].let { (a, b) -> tr(a) to tr(b) }
     val (low, high) = Macros.ENDS[yMacro].let { (a, b) -> tr(a) to tr(b) }
@@ -363,7 +363,7 @@ internal fun MacroKnobs(ch: Int, macros: List<Float>, actions: QuickFxActions, s
     if (spot != null) {
         val m = spot
         SpotFrame("spot_macro_${ch}_$m") {
-            Text(tr("Bouton « %s »", tr(Macros.NAMES[m])), style = MaterialTheme.typography.labelMedium, color = Neon.Amber)
+            Text(tr("Bouton « %s »", tr(Macros.NAMES[m])), style = MaterialTheme.typography.labelMedium, color = Neon.TextSecondary)
             MacroKnobRow(ch, macros, actions, size)
         }
     } else MacroKnobRow(ch, macros, actions, size)
@@ -373,7 +373,7 @@ internal fun MacroKnobs(ch: Int, macros: List<Float>, actions: QuickFxActions, s
 private fun MacroKnobRow(ch: Int, macros: List<Float>, actions: QuickFxActions, size: androidx.compose.ui.unit.Dp) {
     val colors = KnobColors(
         cap = Neon.SurfaceHigh, capEdge = Neon.Outline, pointer = Neon.TextPrimary,
-        track = Neon.Outline, value = Neon.Magenta, label = Neon.TextSecondary,
+        track = Neon.Outline, value = Neon.Cyan, label = Neon.TextSecondary,
     )
     Row(Modifier.fillMaxWidth()) {
         Macros.NAMES.forEachIndexed { m, name ->

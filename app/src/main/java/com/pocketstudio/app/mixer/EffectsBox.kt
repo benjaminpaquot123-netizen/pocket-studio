@@ -75,7 +75,7 @@ fun EffectsBox(ch: Int, channel: Channel, actions: MixerActions, compact: Boolea
         AlsoSet(ch, channel, actions)
         QuickFxPanel(ch, channel, actions.quick, kind = actions.kindOf(ch), compact = compact)
         if (!compact) {
-            Text(tr("Réverbe et écho communs"), style = MaterialTheme.typography.labelLarge, color = Neon.Magenta)
+            Text(tr("Réverbe et écho communs"), style = MaterialTheme.typography.labelLarge, color = Neon.Cyan)
             SendSliders(ch, channel.sends, actions)
         } else if (more != null) {
             OutlinedButton(onClick = more, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("fx_more_$ch")) {
@@ -96,8 +96,8 @@ class EffectsUi(val ch: Int, val channel: Channel, val actions: MixerActions, va
 /** The effects box in a card of its own, right under a sound (Synthé, Acide). */
 @Composable
 fun EffectsCard(ui: EffectsUi) {
-    NeonCard(accent = Neon.Magenta, modifier = Modifier.testTag("effects_card")) {
-        SectionLabel(tr("Effets"), color = Neon.Magenta, help = Glossary.FX_PRESET, foldKey = "Effets du son")
+    NeonCard(modifier = Modifier.testTag("effects_card")) {
+        SectionLabel(tr("Effets"), help = Glossary.FX_PRESET, foldKey = "Effets du son")
         androidx.compose.runtime.CompositionLocalProvider(LocalFxTrackName provides (ui.trackName ?: LocalFxTrackName.current)) {
             EffectsBox(ui.ch, ui.channel, ui.actions, compact = true, more = ui.more)
         }
@@ -110,15 +110,13 @@ fun EffectsCard(ui: EffectsUi) {
  */
 fun cpuBusyNext(busy: Boolean, load: Float): Boolean = if (busy) load > 0.6f else load >= 0.8f
 
-/** Each family's colour in the list (the creative ones in their own violet). */
+/**
+ * Each family's colour in the list. Tour 10, mo3 / T2: one accent for all of them (DESIGN principle 15: orange is
+ * « choisi »), no yellow, violet or blue next to it; the family's name says which it is.
+ */
+@Suppress("UNUSED_PARAMETER")
 @Composable
-private fun groupColour(group: EffectGroup): Color = when (group) {
-    EffectGroup.COLOUR -> Neon.Magenta
-    EffectGroup.MOTION -> Neon.Cyan
-    EffectGroup.SPACE -> Neon.Acid
-    EffectGroup.DYNAMICS -> Neon.Amber
-    EffectGroup.CREATIVE -> Color(0xFFB388FF)
-}
+private fun groupColour(group: EffectGroup): Color = Neon.Cyan
 
 /**
  * The effects of a strip in the order the sound goes through them. Each one: tap to shape it,
@@ -146,7 +144,7 @@ fun InsertChain(ch: Int, inserts: List<Insert>, actions: MixerActions, alsoSet: 
         }
     }
     Column(Modifier.fillMaxWidth().testTag("fx_chain_$ch"), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(tr("Effets en place : %1\$d sur %2\$d", used.size, inserts.size), style = MaterialTheme.typography.labelLarge, color = Neon.Magenta)
+        Text(tr("Effets en place : %1\$d sur %2\$d", used.size, inserts.size), style = MaterialTheme.typography.labelLarge, color = Neon.Cyan)
         if (busy) {
             Text(
                 tr("Le téléphone est à bout de souffle : trop d'effets lourds en même temps, le son peut craquer. Coupe ou retire quelques effets, ici ou sur d'autres sons."),
@@ -204,15 +202,23 @@ private fun InsertRow(
     // A narrow screen (a small phone, a big interface size): the four buttons go under the chip,
     // which keeps the effect's name readable (« 1. V… » otherwise).
     androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
-    val stacked = maxWidth < INSERT_ROW_ONE_LINE
+    val name = "${pos + 1}. ${tr(type.label)}" + if (ins.bypass) " · " + tr("coupé") else ""
+    // Tour 10, T14 (« Le nom d'un effet tient sur une ligne »): the buttons go under the chip as soon as its name, on one
+    // line at its full size, would not fit beside them (a long name, a big font), not only on a narrow screen.
+    val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+    val labelStyle = MaterialTheme.typography.labelLarge
+    val nameWidth = with(androidx.compose.ui.platform.LocalDensity.current) {
+        measurer.measure(name, labelStyle, maxLines = 1, softWrap = false).size.width.toDp()
+    }
+    val stacked = maxWidth < INSERT_ROW_ONE_LINE || nameWidth + CHIP_CHROME + INSERT_BUTTONS > maxWidth
     val chip = @Composable { m: Modifier ->
         FilterChip(
             selected = selected, onClick = toggle,
             label = {
-                // A long name (« Compresseur ») shrinks a little rather than ending in « Compres… ».
+                // A long name (« Compresseur ») shrinks a little rather than ending in « Compres… »; on one line.
                 com.pocketstudio.ui.WholeWordsText(
-                    "${pos + 1}. ${tr(type.label)}" + if (ins.bypass) " · " + tr("coupé") else "",
-                    maxLines = 2, minScale = 0.8f,
+                    name,
+                    maxLines = 1, minScale = 0.8f,
                     style = androidx.compose.ui.text.TextStyle(textDecoration = if (ins.bypass) TextDecoration.LineThrough else null),
                     color = if (ins.bypass) Neon.TextSecondary else Color.Unspecified,
                 )
@@ -229,7 +235,7 @@ private fun InsertRow(
             Icon(
                 Icons.Filled.PowerSettingsNew,
                 contentDescription = if (ins.bypass) tr("Rallumer l'effet") else tr("Couper l'effet"),
-                tint = if (ins.bypass) Neon.TextSecondary else Neon.Acid,
+                tint = if (ins.bypass) Neon.TextSecondary else Neon.Cyan,
             )
         }
         IconButton(onClick = { before?.let { actions.moveInsert(ch, slot, it) } }, enabled = before != null, modifier = Modifier.testTag("fx_up_${ch}_$slot")) {
@@ -259,6 +265,12 @@ private fun InsertRow(
 /** From this width an effect's chip and its four buttons share one line. */
 private val INSERT_ROW_ONE_LINE = 340.dp
 
+/** Around a chip's name: its padding, its light and the gap to it. */
+private val CHIP_CHROME = 64.dp
+
+/** The four buttons beside a chip (bypass, up, down, remove). */
+private val INSERT_BUTTONS = 192.dp
+
 /**
  * « Joue dans » under an effect: « Tout » (every scene), or the scenes (song sections) it plays
  * in, by letter and name. Elsewhere the sound goes through it untouched, switching right on the
@@ -266,7 +278,7 @@ private val INSERT_ROW_ONE_LINE = 340.dp
  */
 @Composable
 private fun PlaysIn(ch: Int, slot: Int, ins: Insert, labels: List<String>, actions: MixerActions) {
-    val colours = pillColors(Neon.Acid)
+    val colours = pillColors()
     // No scene left (its only scene was replaced by another one): it is silent, and says so.
     if (ins.scenes?.isEmpty() == true) {
         Text(
@@ -329,7 +341,7 @@ private fun AlsoSet(ch: Int, channel: Channel, actions: MixerActions) {
     Column(Modifier.fillMaxWidth().testTag("fx_also_$ch"), verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(
             vibe?.let { tr("« %s » règle aussi :", tr(it.name)) } ?: tr("Réglé aussi sur ce son :"),
-            style = MaterialTheme.typography.labelLarge, color = Neon.Magenta,
+            style = MaterialTheme.typography.labelLarge, color = Neon.Cyan,
         )
         channel.sends.indices.filter { "send$it" in keys }.forEach { bus ->
             val v = channel.sends[bus]

@@ -299,13 +299,15 @@ def cmd_selftest(_args):
         return (b"\xca\xfe\xba\xbe\x00\x00\x00\x3d" + struct.pack(">H", len(pool) + 2) + b"".join(pool)
                 + struct.pack(">H", 0x0421 if abstract else 0x0021))
 
-    def xml(folder, cls, tests=2, red=False, name=None):
+    def xml(folder, cls, tests=2, red=False, name=None, skip=0):
         os.makedirs(folder, exist_ok=True)
-        body = "".join(f'<testcase name="t{i}" classname="{cls}" time="0.1"/>' for i in range(tests - 1))
+        body = "".join(f'<testcase name="t{i}" classname="{cls}" time="0.1"/>' for i in range(tests - 1 - skip))
+        body += "".join(f'<testcase name="s{i}" classname="{cls}" time="0"><skipped message="assumption"/></testcase>'
+                        for i in range(skip))
         body += (f'<testcase name="last" classname="{cls}" time="0.1"><failure message="expected 1 but was 2">x</failure></testcase>'
                  if red else f'<testcase name="last" classname="{cls}" time="0.1"/>')
         with open(os.path.join(folder, f"TEST-{cls}.xml"), "w", encoding="utf-8") as f:
-            f.write(f'<testsuite name="{name or cls}" tests="{tests}" skipped="0" time="1.5">{body}</testsuite>')
+            f.write(f'<testsuite name="{name or cls}" tests="{tests}" skipped="{skip}" time="1.5">{body}</testsuite>')
 
     with tempfile.TemporaryDirectory() as tmp:
         classes = os.path.join(tmp, "classes", "com", "x")
@@ -332,7 +334,7 @@ def cmd_selftest(_args):
         with open(tsv, "w", encoding="utf-8") as f:
             f.write("".join(f"{c}\t{s}\n" for c, s in durations.items()))
 
-        def run(tag, lose=None, twice=None, red=None, drop_shard=None, stray=None):
+        def run(tag, lose=None, twice=None, red=None, drop_shard=None, stray=None, skips=None, known=None):
             base = os.path.join(tmp, tag)
             for k in (1, 2, 3):
                 if k == drop_shard:
@@ -342,7 +344,7 @@ def cmd_selftest(_args):
                                             out=os.path.join(d, PLAN_DIR), durations=tsv))
                 for cls in lines_of(os.path.join(d, PLAN_DIR, "expected.txt")):
                     if cls != lose:
-                        xml(os.path.join(d, XML_DIR), cls, red=(cls == red))
+                        xml(os.path.join(d, XML_DIR), cls, red=(cls == red), skip=(skips or {}).get(cls, 0))
                 if k == 1:
                     xml(os.path.join(d, XML_DIR), "Gradle-Test-Run", tests=1, name="Gradle Test Run :app:testDebugUnitTest")
                 if twice and twice not in lines_of(os.path.join(d, PLAN_DIR, "classes.txt")):
@@ -354,7 +356,7 @@ def cmd_selftest(_args):
                 with open(os.path.join(d, ROBO_RESULTS, "results-summary.json"), "w", encoding="utf-8") as f:
                     json.dump({"summary": {"total": 10, "changed": k, "added": 0}, "results": [{"type": "changed", "k": k}]}, f)
             out = os.path.join(base, "merged")
-            code = cmd_check(argparse.Namespace(dir=base, shards=3, merge_into=out))
+            code = cmd_check(argparse.Namespace(dir=base, shards=3, merge_into=out, known_skips=known or {}))
             return code, out
 
         devnull = open(os.devnull, "w")
@@ -374,6 +376,12 @@ def cmd_selftest(_args):
             expect("check: a red test is seen", run("red", red="com.x.T11Test")[0] == 1)
             expect("check: a missing shard is seen", run("drop", drop_shard=2)[0] == 1)
             expect("check: shards that saw different classes are seen", run("stray", stray="com.x.NewTest")[0] == 1)
+            expect("check: a skipped test outside the known list is refused",
+                   run("skip-new", skips={"com.x.T05Test": 1})[0] == 1)
+            expect("check: more skips than the known count of a class are refused",
+                   run("skip-more", skips={"com.x.T05Test": 2}, known={"com.x.T05Test": 1})[0] == 1)
+            expect("check: a known skip passes", run("skip-known", skips={"com.x.T05Test": 1},
+                                                     known={"com.x.T05Test": 1})[0] == 0)
         finally:
             sys.stdout = real_stdout
             devnull.close()

@@ -286,26 +286,33 @@ private fun TempoButton(bpm: Double, open: () -> Unit, stacked: Boolean = false)
 /**
  * Tour 9, F105: the bar, its figures always whole. The longest of « mesure 9/84 », « mes. 9/84 » and « 9/84 » that fits the
  * room left (a narrow phone, a big text size, a long script); the figures alone at worst.
+ * Tour 11, mo26 and MISC-20: the Mode simple never says « mes. »; « mesure 9/84 » gets smaller (down to 9 sp, 7 sp at a big text size) before
+ * the figures go alone.
  */
 @Composable
 private fun BarsFitting(bar: Int, bars: Int, color: Color) = BoxWithConstraints {
-    val style = MonoStyle.copy(fontSize = 14.sp, lineHeight = 16.sp)
+    val base = MonoStyle.copy(fontSize = 14.sp, lineHeight = 16.sp)
     val measurer = androidx.compose.ui.text.rememberTextMeasurer()
-    val choices = listOfNotNull(
-        if (com.pocketstudio.model.i18n.I18n.everyday) tr("mesure %1\$d/%2\$d", bar, bars) else null,
-        tr("mes. %1\$d/%2\$d", bar, bars),
-        "$bar/$bars",
-    )
+    val everyday = com.pocketstudio.model.i18n.I18n.everyday
     // Measured with the bar's widest figures, so the words do not come and go as the bars roll.
     val widest = bars.toString().replace(Regex("\\d"), "8").toInt()
-    val text = choices.indices.firstOrNull { i ->
-        val probe = listOfNotNull(
-            if (com.pocketstudio.model.i18n.I18n.everyday) tr("mesure %1\$d/%2\$d", widest, bars) else null,
-            tr("mes. %1\$d/%2\$d", widest, bars),
-            "$widest/$bars",
-        )[i]
+    // (text shown, text measured, its style), from the most said to the least.
+    val choices = buildList {
+        if (everyday) {
+            // At a big text size a small sp still draws big letters: it may go further down there.
+            val least = if (androidx.compose.ui.platform.LocalDensity.current.fontScale >= 1.5f) 7 else 9
+            for (size in 14 downTo least) {
+                val style = base.copy(fontSize = size.sp, lineHeight = 16.sp)
+                add(Triple(tr("mesure %1\$d/%2\$d", bar, bars), tr("mesure %1\$d/%2\$d", widest, bars), style))
+            }
+        } else {
+            add(Triple(tr("mes. %1\$d/%2\$d", bar, bars), tr("mes. %1\$d/%2\$d", widest, bars), base))
+        }
+        add(Triple("$bar/$bars", "$widest/$bars", base))
+    }
+    val (text, _, style) = choices.firstOrNull { (_, probe, style) ->
         measurer.measure(probe, style, maxLines = 1, softWrap = false).size.width <= constraints.maxWidth
-    }?.let(choices::get) ?: choices.last()
+    } ?: choices.last()
     RollingText(text, style = style, color = color, maxLines = 1, softWrap = false, modifier = Modifier.testTag("top_position_bar"))
 }
 

@@ -345,6 +345,15 @@ fun SynthScreen(
                         frameAllAsked = notesAsked, framed = { notesAsked = false },
                         harmony = notes.harmony,
                         keyOn = keyOn, keyOff = keyOff,
+                        // Tour 11, N22: the tutorial's dotted chord, written in one edit, sounded like a chord written by
+                        // hand: only stopped (nothing recorded then), the sound's own notes, not the keys' chords.
+                        hear = { pitches ->
+                            if (notes.playStep < 0) scope.launch {
+                                pitches.forEach { actions.noteOn(it, 0.8f) }
+                                kotlinx.coroutines.delay(400)
+                                pitches.forEach(actions.noteOff)
+                            }
+                        },
                         clipboard = notes.clipboard, frozen = notes.frozen,
                         stepsPerBar = notes.stepsPerBar,
                         playStepOf = notes.playStepOf,

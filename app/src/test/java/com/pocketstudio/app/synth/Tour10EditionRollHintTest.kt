@@ -26,12 +26,18 @@ import java.io.File
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h780dp-port-hdpi", fontScale = 2.0f)
-class Tour10EditionRollHintTest : HumanTester("t10-d06a") {
+class Tour10EditionRollHintTest : Tour10EditionShots("t10-d06a") {
+    @Test
+    fun theDottedBassNotesShowAboveThePanelOnASmallPhoneAt200() = dottedBassAt200("fr")
+}
+
+/** The shared gestures of the Tour 10 L3 captures; each capture runs in its own class (one app per class). */
+abstract class Tour10EditionShots(seat: String) : HumanTester(seat) {
     private fun screen() = screenLines().joinToString("\n")
     private fun nodes(tag: String) = compose.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes()
     private fun node(tag: String): SemanticsNode? = nodes(tag).firstOrNull()
 
-    private fun tap(tag: String): String {
+    protected fun tap(tag: String): String {
         val at = reachTag(tag) ?: error("no $tag on:\n" + screen())
         return act("touche ${at.first} ${at.second}")
     }
@@ -59,16 +65,24 @@ class Tour10EditionRollHintTest : HumanTester("t10-d06a") {
         }
     }
 
-    @Test
-    fun theDottedBassNotesShowAboveThePanelOnASmallPhoneAt200() {
+    /** Captures for Benjamin without the « Mode retours » bubble (he does not use it). */
+    protected fun noFeedbackBubble() {
+        com.pocketstudio.app.settings.SettingsStore.update(androidx.test.core.app.ApplicationProvider.getApplicationContext()) { it.copy(retoursMode = false) }
+        act("attends 1")
+    }
+
+    protected fun dottedBassAt200(lang: String) {
         assumeTrue(System.getProperty("ps.human.dir").isNullOrBlank())
-        val (o, _) = SeatOptions.parse(mapOf("lang" to "fr", "device" to "phone360", "font" to "200", "mode" to "simple", "amenee" to "tuto:speed_garage:3"))
+        val (o, _) = SeatOptions.parse(mapOf("lang" to lang, "device" to "phone360", "font" to "200", "mode" to "simple", "amenee" to "tuto:speed_garage:3"))
         begin(o)
         amenee("tuto:speed_garage:3", File.createTempFile("t10-d06a", ".txt"))
         tap("tuto_next")
         tap("tuto_need")
         act("attends 1")
         act("attends 1")
+        // F115 / D06a: the whole screen, looked at (keys, bar numbers, dotted notes above the panel).
+        noFeedbackBubble()
+        shot(File("screenshots/tour10/roll_360_200_$lang.png"))
         val left = leftNotes()
         val roll = node("roll_view")?.boundsInRoot
         val panel = node("tuto_panel")?.boundsInRoot

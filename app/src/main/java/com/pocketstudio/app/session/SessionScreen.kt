@@ -667,9 +667,18 @@ private fun PartRow(i: Int, part: SongPart, ui: SessionScreenUi, actions: Sessio
     val length = ui.partLengths.getOrElse(i) { 1 }.coerceAtLeast(1)
     var sheetOpen by rememberSaveable { mutableStateOf(false) }
     var renamePart by rememberSaveable { mutableStateOf(false) }
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = modifier.fillMaxWidth().clip(shape)
+    // mo1, mo10 (tour 11): at a big text size the name and its status squeezed between ▶ and −, +, ⋮ read « B · Cou… »
+    // and one word a line; when the name does not fit beside the buttons, the buttons go on a line under it.
+    androidx.compose.foundation.layout.BoxWithConstraints(modifier.fillMaxWidth()) {
+    val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val nameWidth = with(density) {
+        measurer.measure(ui.title(part.scene), androidx.compose.ui.text.TextStyle(fontSize = 18.sp, fontWeight = FontWeight.Bold), maxLines = 1, softWrap = false).size.width.toDp()
+    }
+    // ▶ (48), the column's padding (14), the three buttons (3 × 48) and a little air.
+    val stacked = nameWidth > maxWidth - 48.dp - 14.dp - 144.dp - 4.dp
+    Column(
+        modifier = Modifier.fillMaxWidth().clip(shape)
             .background(if (active) Neon.Magenta.copy(alpha = 0.16f) else Color.Transparent)
             // How far the part playing has got: filled from the left, read only when drawn.
             .then(
@@ -681,6 +690,7 @@ private fun PartRow(i: Int, part: SongPart, ui: SessionScreenUi, actions: Sessio
             .border(1.dp, if (next) Neon.Amber else if (active) Neon.Magenta.copy(alpha = 0.6f) else Color.Transparent, shape)
             .testTag("part_$i"),
     ) {
+    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.weight(1f).heightIn(min = 56.dp).clip(shape),
@@ -734,10 +744,10 @@ private fun PartRow(i: Int, part: SongPart, ui: SessionScreenUi, actions: Sessio
                 )
             }
         }
-        // A part written from the live grid has its own length: no repeats.
-        IconButton(onClick = { actions.setRepeats(i, part.repeats - 1) }, enabled = part.bars == null && part.repeats > 1) { Icon(Icons.Filled.Remove, contentDescription = tr("Une fois de moins")) }
-        IconButton(onClick = { actions.setRepeats(i, part.repeats + 1) }, enabled = part.bars == null && part.repeats < SongPart.MAX_REPEATS) { Icon(Icons.Filled.Add, contentDescription = tr("Une fois de plus")) }
-        IconButton(onClick = { sheetOpen = true }, modifier = Modifier.testTag("part_menu_$i")) { Icon(Icons.Filled.MoreVert, contentDescription = tr("Plus d'actions")) }
+        if (!stacked) PartButtons(i, part, actions, open = { sheetOpen = true })
+    }
+        if (stacked) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) { PartButtons(i, part, actions, open = { sheetOpen = true }) }
+    }
     }
     if (sheetOpen) {
         val sheet = ui.sheet(i)
@@ -761,6 +771,15 @@ private fun PartRow(i: Int, part: SongPart, ui: SessionScreenUi, actions: Sessio
     }
     // Round 3, n° 35: the part's name, from its own sheet (its brick's name: every part of that brick is renamed).
     if (renamePart) RenameSceneDialog(part.scene, ui.label(part.scene), onDone = { label -> actions.rename(part.scene, label); renamePart = false }, onDismiss = { renamePart = false })
+}
+
+/** A part's −, + (its repeats) and ⋮ (its sheet). */
+@Composable
+private fun PartButtons(i: Int, part: SongPart, actions: SessionActions, open: () -> Unit) {
+    // A part written from the live grid has its own length: no repeats.
+    IconButton(onClick = { actions.setRepeats(i, part.repeats - 1) }, enabled = part.bars == null && part.repeats > 1) { Icon(Icons.Filled.Remove, contentDescription = tr("Une fois de moins")) }
+    IconButton(onClick = { actions.setRepeats(i, part.repeats + 1) }, enabled = part.bars == null && part.repeats < SongPart.MAX_REPEATS) { Icon(Icons.Filled.Add, contentDescription = tr("Une fois de plus")) }
+    IconButton(onClick = open, modifier = Modifier.testTag("part_menu_$i")) { Icon(Icons.Filled.MoreVert, contentDescription = tr("Plus d'actions")) }
 }
 
 @Composable

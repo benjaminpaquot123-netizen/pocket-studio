@@ -402,7 +402,7 @@
         {
           "id": "formats",
           "levels": "p",
-          "text": "WAV pour un rappeur qui enregistre dessus (la qualité studio), M4A pour tes amis (un fichier léger), pistes séparées pour un ingénieur du son.",
+          "text": "WAV pour un rappeur qui enregistre dessus (la qualité studio), M4A pour tes amis (un fichier léger).",
           "check": "manual"
         },
         {

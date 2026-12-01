@@ -640,7 +640,7 @@
         {
           "id": "formats",
           "levels": "p",
-          "text": "WAV pour un DJ (la qualité studio), M4A pour tes amis (un fichier léger), pistes séparées pour un remix.",
+          "text": "WAV pour un DJ (la qualité studio), M4A pour tes amis (un fichier léger).",
           "check": "manual"
         },
         {

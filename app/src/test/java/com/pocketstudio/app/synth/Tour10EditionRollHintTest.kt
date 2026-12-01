@@ -11,6 +11,8 @@ import com.pocketstudio.model.NoteClip
 import com.pocketstudio.model.track
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
+import org.junit.After
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -33,6 +35,17 @@ class Tour10EditionRollHintTest : Tour10EditionShots("t10-d06a") {
 
 /** The shared gestures of the Tour 10 L3 captures; each capture runs in its own class (one app per class). */
 abstract class Tour10EditionShots(seat: String) : HumanTester(seat) {
+    /**
+     * A journey played offline: the « Télécharger le kit » card comes with the packs' catalogue, read in real time, so
+     * on a loaded run it came or not and the amenée missed « Chapitres » (BenchAmeneeLateKitCardTest's trap). Same
+     * capture every run.
+     */
+    @Before
+    fun offline() { com.pocketstudio.app.tuto.TutoTestHooks.kitOffer = false }
+
+    @After
+    fun online() { com.pocketstudio.app.tuto.TutoTestHooks.kitOffer = true }
+
     private fun screen() = screenLines().joinToString("\n")
     private fun nodes(tag: String) = compose.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes()
     private fun node(tag: String): SemanticsNode? = nodes(tag).firstOrNull()

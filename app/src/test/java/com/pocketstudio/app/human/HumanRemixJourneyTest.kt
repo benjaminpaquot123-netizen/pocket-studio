@@ -144,7 +144,7 @@ class HumanRemixJourneyTest : HumanTester("remix-journey") {
         tap(centerOf("thumb_play"), "■ of the project")
 
         // « Jouer avec le projet »: the song plays along the project.
-        tap(reach("use_${set.id}"), "Jouer avec le projet")
+        tap(reach("use_${set.id}"), "Jouer avec mon morceau")
         // Step 5c: « Mettre … dans mon projet », its choices as they are (the parts read first).
         waitFor("the song in the project") {
             if (project()?.remix?.setId == null) centerOf("import_go")?.let { tap(it, "Mettre dans mon projet") }

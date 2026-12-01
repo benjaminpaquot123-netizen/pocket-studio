@@ -172,6 +172,8 @@ object I18n {
         "access",
         // Tour 6, lot « coquille2 »: a song longer than a loop (it rings on, its end is not cut).
         "coquille2",
+        // Tour 10, lot T10-MOTS: lexicon (morceau, Partager) and the Remix tempo line.
+        "tour10mots",
     )
 
     @Volatile

@@ -71,7 +71,7 @@ class Zone3JourneysTest : HumanTester("zone3") {
         assertTrue("home offers « Continuer »\n" + screenLines().joinToString("\n"), centerOf("launch_continue") != null)
         tap("launch_projects")
         act("attends 1")
-        assertFalse("« Aucun projet » while one is open\n" + screenLines().joinToString("\n"), shows("Aucun projet"))
+        assertFalse("« Aucun morceau » while one is open\n" + screenLines().joinToString("\n"), shows("Aucun morceau"))
         assertTrue("the open project in the list\n" + screenLines().joinToString("\n"), shows("Mon premier rythme"))
     }
 

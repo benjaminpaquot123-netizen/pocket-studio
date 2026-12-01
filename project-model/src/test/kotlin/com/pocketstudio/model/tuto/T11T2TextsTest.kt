@@ -101,7 +101,28 @@ class T11T2TextsTest {
         assertTrue("${bad.size} quoted names missing:\n" + bad.joinToString("\n"), bad.isEmpty())
     }
 
+    /** mo9-hi: in Hindi, a pad the tutorial names is called as the pad shows it (afrobeats, uk_garage, amapiano and all). */
+    @Test
+    fun hindiTutoNamesThePadsLikeTheApp() {
+        val table = I18n.table(Lang.HI)
+        val pads = PADS.mapNotNull { fr -> table[fr]?.let { fr to it } }
+        assertTrue("pads without a Hindi name: ${PADS - pads.map { it.first }.toSet()}", pads.size == PADS.size)
+        val hi = tuto(Lang.HI)
+        val bad = frenchTexts.mapNotNull { (where, fr) ->
+            val shown = hi[fr] ?: return@mapNotNull null
+            val missing = pads.filter { (name, its) ->
+                // « Charley » alone, not the « Charley ouvert » pad.
+                Regex("""(?<![\p{L}-])${Regex.escape(name)}(?![\p{L}-]| ouvert)""").containsMatchIn(fr) &&
+                    !shown.contains(its, ignoreCase = true)
+            }
+            missing.takeIf { it.isNotEmpty() }?.let { "$where ${it.map { p -> p.second }}: $shown" }
+        }
+        assertTrue("${bad.size} Hindi texts not naming the pad:\n" + bad.joinToString("\n"), bad.isEmpty())
+    }
+
     companion object {
+        /** The drum pads' French names, as the kits show them. */
+        val PADS = listOf("Kick", "Caisse", "Clap", "Charley", "Charley ouvert", "Rim", "Shaker", "Log drum", "Tom médium", "Tom grave", "Tom aigu", "Conga")
         /** « separate tracks » as each translation of the formats step wrote it. */
         val STEMS = listOf(
             "separate tracks", "getrennte Spuren", "pistas separadas", "tracce separate", "faixas separadas", "aparte sporen",

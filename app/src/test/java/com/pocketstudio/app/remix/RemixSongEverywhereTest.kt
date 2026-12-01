@@ -81,7 +81,7 @@ class RemixSongEverywhereTest {
         // The Remix page of this project: « Voix » alone heard, then « Utiliser cette chanson ».
         SeparationJob.requestOpen()
         compose.waitForIdle()
-        h.awaitTag("stem_${SET}_vocals")
+        awaitSongOnRemixPage(h, SET)
         tap("stem_${SET}_vocals")
         tap("use_$SET")
         // Step 5c: « Mettre Boys dans mon projet », its choices as they are.
@@ -160,4 +160,11 @@ class RemixSongEverywhereTest {
         const val SET = "song-everywhere"
         val VOICE_ONLY = listOf(false, false, false, true)
     }
+}
+
+/**
+ * Tour 10, B6 (lot L5): the song [set] shown on the Remix page, its voice's button there to touch.
+ */
+internal fun awaitSongOnRemixPage(h: AppHarness, set: String) {
+    h.awaitTag("stem_${set}_vocals")
 }

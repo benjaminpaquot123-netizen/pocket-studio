@@ -231,7 +231,7 @@ class SpacesTest {
         compose.onNodeWithTag("welcome").assertExists()
         assertFalse(SettingsStore.state.value.guideSeen)
         tap("welcome_learn")
-        compose.onNodeWithText("Avec le tuto Facile").assertExists()
+        compose.onNodeWithText("Avec le tuto Simple").assertExists()
         tap("mode_card_pro")
         assertFalse(SettingsStore.state.value.simpleMode)
         compose.onNodeWithTag("tuto_chooser").assertExists()

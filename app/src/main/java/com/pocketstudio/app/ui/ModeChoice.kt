@@ -69,7 +69,7 @@ fun simpleModeBlurb(): String = tr("Pour débuter : %d onglets, de gros boutons 
 /**
  * The step every new project goes through (owner, 2026-10-29): « Simple ou Pro ? », two big
  * cards, none chosen beforehand; the last choice made carries a « Ton dernier choix » mark.
- * [tuto]: for « J'apprends », each card says the tutorial's level it gives (Simple: Facile).
+ * [tuto]: for « J'apprends », each card says the tutorial's level it gives (Simple: the Facile level, shown as « tuto Simple », MISC-17).
  */
 @Composable
 fun ModeStep(choose: (simple: Boolean) -> Unit, back: () -> Unit, tuto: Boolean = false) {
@@ -132,7 +132,7 @@ fun ModeCards(mark: Pair<Boolean, String>?, tuto: Boolean = false, wide: Boolean
     val simple: @Composable (Modifier) -> Unit = { m ->
         ModeCard(
             true, tr("Simple"), simpleModeBlurb(),
-            if (tuto) tr("Avec le tuto Facile") else null, mark?.takeIf { it.first }?.second, m,
+            if (tuto) tr("Avec le tuto Simple") else null, mark?.takeIf { it.first }?.second, m,
         ) { choose(true) }
     }
     val pro: @Composable (Modifier) -> Unit = { m ->

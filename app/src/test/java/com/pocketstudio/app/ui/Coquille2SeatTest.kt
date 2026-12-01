@@ -35,7 +35,8 @@ class Coquille2SeatTest : HumanTester("coquille2") {
      */
     private fun tap(tag: String): String {
         waitWhileListLoads(tag)
-        val at = reachTag(tag) ?: error("no $tag on:\n" + screenLines().joinToString("\n"))
+        val at = reachTag(tag) ?: error("no $tag on:\n" + screenLines().joinToString("\n") + "\nDIAG\n" +
+            Thread.getAllStackTraces().entries.joinToString("\n") { (t, st) -> "T ${t.name} ${t.state}\n" + st.take(25).joinToString("\n") { "   $it" } })
         return act("touche ${at.first} ${at.second}")
     }
 

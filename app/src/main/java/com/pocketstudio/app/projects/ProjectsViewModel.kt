@@ -53,19 +53,33 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
      * kept the one-at-a-time but not the order (CI 43137620831: the list asked right after the
      * first work took the catalog first, said « loaded », and the unused first project was still there).
      */
-    private val operations = Channel<suspend () -> Unit>(Channel.UNLIMITED).also { queue ->
-        viewModelScope.launch(Dispatchers.IO) {
-            for (operation in queue) {
-                // p5 (CI 398, 403, 410: « Chargement de la liste… » for good, no thread at work): one operation ended by a
-                // cancellation of its own while this model lives stopped the only worker, and every later look at the list
-                // waited forever. The worker ends only with the model; any other end of one operation lets the next run.
-                try {
-                    operation()
-                } catch (e: kotlinx.coroutines.CancellationException) {
-                    if (!isActive) throw e
-                    AppLog.add("Opération sur les projets interrompue : ${e.message}")
-                    _state.update { it.copy(loading = false) }
-                }
+    private val operations = Channel<suspend () -> Unit>(Channel.UNLIMITED)
+    private val worker = viewModelScope.launch(Dispatchers.IO) { work(operations) }
+
+    /**
+     * T10-PROJETS, defect 1 (p5, CI 46648384687: « Chargement de la liste… » for 2 minutes, no app thread at work):
+     * opening another project clears this model before the activity is rebuilt, and a screen still drawn on it asks it
+     * for the list. Its worker had ended with [viewModelScope]: the request waited forever. Once cleared, the queue is
+     * read on here, in the same order, by a worker of its own (no reference outlives this model and its last screen).
+     */
+    private val afterClear = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + Dispatchers.IO)
+
+    override fun onCleared() {
+        // After the first worker's last operation (cancelled, it may still be in blocking catalog work): one at a time.
+        afterClear.launch { worker.join(); work(operations) }
+    }
+
+    private suspend fun work(queue: Channel<suspend () -> Unit>) = kotlinx.coroutines.coroutineScope {
+        for (operation in queue) {
+            // p5 (CI 398, 403, 410: « Chargement de la liste… » for good, no thread at work): one operation ended by a
+            // cancellation of its own while this worker lives stopped the only worker, and every later look at the list
+            // waited forever. The worker ends only with its scope; any other end of one operation lets the next run.
+            try {
+                operation()
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                if (!isActive) throw e
+                AppLog.add("Opération sur les projets interrompue : ${e.message}")
+                _state.update { it.copy(loading = false) }
             }
         }
     }

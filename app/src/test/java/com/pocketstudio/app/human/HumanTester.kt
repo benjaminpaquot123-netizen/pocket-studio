@@ -2299,12 +2299,22 @@ abstract class HumanTester(private val seat: String) {
         ).joinToString(" ; ")
     }
 
-    /** The song of the Remix along the project: which of its parts are heard ([remixHeardLine]). */
+    /** The song of the Remix along the project: which of its parts are heard. */
     private fun remixHeard(v: RhythmViewModel): String? {
         val r = v.project.value.remix
+        if (r.setId == null) return null
+        if (v.stemOverview.value == null) return "la chanson « ${r.name} » du Remix ne s'entend pas encore (ses pistes se chargent)"
+        val solo = r.stems.any { it.solo }
+        val heard = Demucs.STEMS.indices.filter { i -> val m = r.stems[i]; (if (solo) m.solo else !m.mute) && m.volume > 0.01f }
+        val from = (if (r.startBar > 0) ", depuis sa mesure ${r.startBar + 1}" else "") +
+            // R2: placed later in the song (its voice on the drop), said as the ear would tell.
+            (if (r.atStep > 0) ", qui entre à la mesure ${r.atStep / v.project.value.stepsPerBar.coerceAtLeast(1) + 1} du morceau" else "")
         // Where the song is: known while the bench's engine plays it (the Remix page on screen).
-        return remixHeardLine(r, v.liveMuted.value, v.stemOverview.value != null, v.project.value.stepsPerBar) { heard ->
-            if (VOCALS in heard && NativeEngine.sink != null) voiceNow(r.name, v.stemPosition.value) else ""
+        val voice = if (VOCALS in heard && NativeEngine.sink != null) voiceNow(r.name, v.stemPosition.value) else ""
+        return when {
+            heard.isEmpty() -> "la chanson « ${r.name} » est dans le projet, mais toutes ses parties sont coupées"
+            heard.size == Demucs.STEMS.size -> "avec la chanson « ${r.name} » entière$from$voice"
+            else -> "avec ${parts(heard)} de « ${r.name} »$from" + (if (solo) " (solo)" else "") + voice
         }
     }
 
@@ -2327,6 +2337,13 @@ abstract class HumanTester(private val seat: String) {
         val total = p.frames / OfflineExport.SAMPLE_RATE
         val voice = if (VOCALS in on) voiceNow(set.name, p.position) else ""
         return "le Remix fait écouter « ${set.name} » : $what (%d:%02d / %d:%02d)".format(pos / 60, pos % 60, total / 60, total % 60) + voice
+    }
+
+    /** « la voix seule », « la batterie et la basse »… */
+    private fun parts(stems: List<Int>): String {
+        val names = stems.map { mapOf("drums" to "la batterie", "bass" to "la basse", "other" to "les autres sons", "vocals" to "la voix").getValue(Demucs.STEMS[it]) }
+        return if (names.size == 1) names[0] + if (Demucs.STEMS[stems[0]] == "other") " seuls" else " seule"
+        else names.dropLast(1).joinToString(", ") + " et " + names.last()
     }
 
     /** Pads holding a part of a separated song: pad → (its sound's name, it plays in the loop). */
@@ -2447,33 +2464,6 @@ abstract class HumanTester(private val seat: String) {
     }.getOrElse { "inside? ${it.message}" }
 
     companion object {
-        /**
-         * The song of the Remix along the project, as the ear tells it: [loaded] its stems are read, [liveMuted] the
-         * Live's columns muted, [voice] what its voice does now for the parts heard (« — la voix chante… », or "").
-         */
-        internal fun remixHeardLine(r: com.pocketstudio.model.Remix, liveMuted: Set<String>, loaded: Boolean, stepsPerBar: Int, voice: (List<Int>) -> String): String? {
-            if (r.setId == null) return null
-            if (!loaded) return "la chanson « ${r.name} » du Remix ne s'entend pas encore (ses pistes se chargent)"
-            val solo = r.stems.any { it.solo }
-            val heard = Demucs.STEMS.indices.filter { i -> val m = r.stems[i]; (if (solo) m.solo else !m.mute) && m.volume > 0.01f }
-            val from = (if (r.startBar > 0) ", depuis sa mesure ${r.startBar + 1}" else "") +
-                // R2: placed later in the song (its voice on the drop), said as the ear would tell.
-                (if (r.atStep > 0) ", qui entre à la mesure ${r.atStep / stepsPerBar.coerceAtLeast(1) + 1} du morceau" else "")
-            val sings = voice(heard)
-            return when {
-                heard.isEmpty() -> "la chanson « ${r.name} » est dans le projet, mais toutes ses parties sont coupées"
-                heard.size == Demucs.STEMS.size -> "avec la chanson « ${r.name} » entière$from$sings"
-                else -> "avec ${parts(heard)} de « ${r.name} »$from" + (if (solo) " (solo)" else "") + sings
-            }
-        }
-
-        /** « la voix seule », « la batterie et la basse »… */
-        internal fun parts(stems: List<Int>): String {
-            val names = stems.map { mapOf("drums" to "la batterie", "bass" to "la basse", "other" to "les autres sons", "vocals" to "la voix").getValue(Demucs.STEMS[it]) }
-            return if (names.size == 1) names[0] + if (Demucs.STEMS[stems[0]] == "other") " seuls" else " seule"
-            else names.dropLast(1).joinToString(", ") + " et " + names.last()
-        }
-
         /** Real time « Mes projets » is waited for at least while it still reads its list ([waitWhileListLoads]). */
         internal const val LIST_WAIT_REAL_MS = 60_000L
 

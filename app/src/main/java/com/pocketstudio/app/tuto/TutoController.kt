@@ -1061,7 +1061,7 @@ class TutoController(
         if (found.isEmpty() && _ui.value?.current?.id == u.current.id && softSaid != u.current.id && TutoChecks.onlySoftnessMissing(u.current, p, t)) {
             softSaid = u.current.id
             // Lot 5 (T14 everywhere): words that only say « un coup doux » do not say how: said here.
-            _ui.value = _ui.value?.copy(open = true, made = com.pocketstudio.model.i18n.tr(SOFT_LEFT))
+            _ui.value = _ui.value?.copy(open = true, made = _ui.value?.made ?: com.pocketstudio.model.i18n.tr(SOFT_LEFT))
         }
         // The softness made since: the step ticks, its « Bravo » not taken by the hint.
         if (u.current.id in found && _ui.value?.made == com.pocketstudio.model.i18n.tr(SOFT_LEFT)) _ui.value = _ui.value?.copy(made = null)

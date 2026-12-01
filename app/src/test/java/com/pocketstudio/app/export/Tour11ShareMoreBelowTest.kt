@@ -87,6 +87,24 @@ class Tour11ShareMoreBelowTest {
         assertHintAlone()
     }
 
+    /**
+     * Correctif RER-2 (CI 46761876775, BenchSelfTest#chipsTogglesAndDrawnMarksAreWrittenAsDrawn): on a line of its own
+     * under what scrolls, the hint took a line from it, and the warning « Rien à entendre » fell below the edge with its
+     * icon. The hint costs no line: it sits on the title's line (« Prêt à partager ? »), at the top of what scrolls.
+     */
+    @Test
+    fun theHintTakesNoLineFromWhatScrolls() {
+        compose.setContent {
+            PocketStudioTheme {
+                Box(Modifier.fillMaxWidth().height(430.dp)) { ShareSheetContent(ui, ShareSheetActions(sendProject = {}), page = true, simple = true) }
+            }
+        }
+        compose.waitForIdle()
+        val hint = compose.onNodeWithTag("share_more_below", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+        val title = compose.onNode(androidx.compose.ui.test.hasText(tr("Prêt à partager ?")), useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+        assertTrue("« ↓ La suite » ($hint) sits on the title's line ($title)", hint.center.y in title.top..title.bottom)
+    }
+
     private fun assertHintAlone() {
         val hint = compose.onNodeWithTag("share_more_below", useUnmergedTree = true).fetchSemanticsNode()
         val all = compose.onAllNodes(SemanticsMatcher("any") { true }, useUnmergedTree = true).fetchSemanticsNodes()

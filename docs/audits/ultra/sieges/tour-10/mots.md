@@ -38,3 +38,14 @@ Ces tests figeaient l'ancien libellé :
 - `HumanRemixJourneyTest`, `CountWordsTest`.
 
 Côté modèle : `I18n.AREAS` ajoute la zone `tour10mots`.
+
+## Self-test et relecture neuve
+- `scripts/bench/selftest.sh` : vert, avec 379 verts, 0 rouge et 163 sautés.
+- Relecture par un sous-agent neuf : aucun risque de plantage.
+  - Les placeholders sont identiques dans les 14 langues, et chaque clé neuve est présente partout.
+  - `stemColor` est sûr, et le défilement de Remix est préservé.
+- Reste à faire (hors liste) : `ShareSheet.kt:586,591` dit encore « Partager le projet (.zip) », alors que Mes projets dit « Partager le morceau (.zip) ». Le même geste a donc deux noms (lot L4).
+- Mineur, laissé tel quel :
+  - en paysage, une carte ouverte dans Remix recentre la colonne (petit saut) ;
+  - un tempo de 119,96 s'affiche « 120,0 » ;
+  - à 200 % en allemand, la bannière repliée du guide coupe les longues étapes. Le texte entier reste visible une fois ouverte.

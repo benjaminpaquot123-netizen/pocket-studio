@@ -53,9 +53,8 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
      * kept the one-at-a-time but not the order (CI 43137620831: the list asked right after the
      * first work took the catalog first, said « loaded », and the unused first project was still there).
      */
-    private val operations = Channel<suspend () -> Unit>(Channel.UNLIMITED).also { queue ->
-        viewModelScope.launch(Dispatchers.IO) { work(queue) }
-    }
+    private val operations = Channel<suspend () -> Unit>(Channel.UNLIMITED)
+    private val worker = viewModelScope.launch(Dispatchers.IO) { work(operations) }
 
     /**
      * T10-PROJETS, defect 1 (p5, CI 46648384687: « Chargement de la liste… » for 2 minutes, no app thread at work):
@@ -66,7 +65,8 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
     private val afterClear = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + Dispatchers.IO)
 
     override fun onCleared() {
-        afterClear.launch { work(operations) }
+        // After the first worker's last operation (cancelled, it may still be in blocking catalog work): one at a time.
+        afterClear.launch { worker.join(); work(operations) }
     }
 
     private suspend fun work(queue: Channel<suspend () -> Unit>) = kotlinx.coroutines.coroutineScope {

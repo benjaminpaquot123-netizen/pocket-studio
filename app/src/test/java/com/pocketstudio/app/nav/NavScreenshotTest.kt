@@ -85,6 +85,7 @@ open class NavScreenshotTest {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(100))
             compose.waitForIdle()
         }
+        org.junit.Assert.assertTrue("the Guide never read the song as it is", guideReadTheSong())
         // Saved before the capture: « Sauvegardé » always shows (the wait above let the autosave run or not).
         // Not with runBlocking: the save may need the main thread, which this test runs on.
         var saved = false

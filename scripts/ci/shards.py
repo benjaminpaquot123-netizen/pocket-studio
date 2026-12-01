@@ -563,6 +563,31 @@ def cmd_selftest(_args):
     return 1 if fails else 0
 
 
+# CLAUDE.md (Livraison): versionCode = CI run number + 100. GitHub expressions cannot add, so every job that builds
+# or names the version sets it with this one shell line, the same everywhere (tour 11, G7).
+VERSION_LINE = 'echo "VERSION_CODE=$((GITHUB_RUN_NUMBER + 100))" >> "$GITHUB_ENV"'
+VERSION_JOBS = ("tests", "sound", "live", "apk", "publish")
+
+
+def version_code_problems(jobs):
+    problems = []
+    for j in jobs:
+        jid = j.split(":", 1)[0]
+        for line in re.findall(r"(?m)^\s*VERSION_CODE:.*$", j):
+            problems.append(f"job « {jid} » sets « {line.strip()} »: the version is the run number + 100, "
+                            f"set by the step « {VERSION_LINE} »")
+        for line in re.findall(r"(?m)^.*VERSION_CODE=.*$", j):
+            if line.strip().removeprefix("run: ") != VERSION_LINE:
+                problems.append(f"job « {jid} » sets the version another way: « {line.strip()} »")
+        sets = VERSION_LINE in j
+        if (jid in VERSION_JOBS or "${VERSION_CODE}" in j) and not sets:
+            problems.append(f"job « {jid} » builds or names the version without « {VERSION_LINE} »")
+        elif sets and j.index(VERSION_LINE) > min((j.index(k) for k in ("./gradlew", "${VERSION_CODE}") if k in j),
+                                                  default=len(j)):
+            problems.append(f"job « {jid} » sets the version after it is used")
+    return problems
+
+
 def cmd_policy(args):
     """The permanent rule (Benjamin, 2026-11-24: fast CI, many checks side by side, for the rest of the project):
     every job of the workflow has a time limit of POLICY_MAX minutes at most, the unit tests stay a matrix of shards,
@@ -589,6 +614,7 @@ def cmd_policy(args):
         counts = set(re.findall(r"matrix\.shard \}\}/(\d+)", text)) | set(re.findall(r"--shards (\d+)", text))
         if counts != {str(n)}:
             problems.append(f"shard counts disagree: matrix has {n}, the workflow writes {sorted(counts)}")
+    problems += version_code_problems(jobs)
     for pr in problems:
         print(f"PROBLEME {pr}")
     print(f"ci policy: {len(jobs)} jobs, {n} shards, limit {POLICY_MAX} min: {'OK' if not problems else 'REFUSED'}")

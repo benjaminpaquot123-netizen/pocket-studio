@@ -135,8 +135,10 @@ class DrumFeelTest {
 
     @Test
     fun theStudioVoicesOnTheirPads() {
-        // The kicks lost in their mix (song bench, KICKS-LIBRES.md): afrobeats plays bd_ada too.
-        assertEquals(PadVoice.FREE_BD_ADA, StudioDrums.FREE_KICKS["afrobeats"]?.sample)
+        // Afrobeats' kick lost in its Post-refrain (song bench): its studio kick 1 dB up, within the kit's ±1 dB.
+        assertTrue("afrobeats" !in StudioDrums.FREE_KICKS)
+        assertEquals(1f, WizardMix.kickTrimDb(style("afrobeats")), 1e-6f)
+        assertEquals(0f, WizardMix.kickTrimDb(style("reggaeton")), 1e-6f)
         for ((s, p) in songs) {
             assertEquals(s.id, Project.KIT_V3, p.kitVersion)
             val kick = p.padVoices[Role.Kick.lane]

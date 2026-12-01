@@ -1697,7 +1697,7 @@ internal fun rollPulseValue(ms: Float, periodMs: Int = 450): Float {
 internal suspend fun rollPulseLoop(out: androidx.compose.runtime.MutableFloatState, periodMs: Int = 450) {
     var start = Long.MIN_VALUE
     while (true) {
-        androidx.compose.animation.core.withInfiniteAnimationFrameNanos { t ->
+        com.pocketstudio.ui.withInfiniteMovingFrame { t ->
             if (start == Long.MIN_VALUE) start = t
             out.floatValue = rollPulseValue((t - start) / 1e6f, periodMs)
         }

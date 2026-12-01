@@ -438,7 +438,10 @@ class TutoActions(
     val goTo: (Int, Int) -> Unit = { _, _ -> },
     /** « Il te reste… » closed: back to the step it was on. */
     val leaveEnd: () -> Unit = {},
-)
+) {
+    /** The same actions, its fold's touch replaced (Tour 11: the panel squeezed over the cells unfolds itself). */
+    fun withToggle(t: () -> Unit) = TutoActions(listen, doIt, showMe, stopDemo, need, markDone, t, next, previous, chapters, quit, restart, playMine, goTo, leaveEnd)
+}
 
 /**
  * Socle 2 (owner: every tutorial on its style's box of sounds): at the tutorial's start, when the
@@ -658,20 +661,27 @@ fun TutoPanel(
     var kitShed by remember(step.id, ui.open, ui.progress.level, kit != null, readAll) { mutableIntStateOf(0) }
     val shedHeld = if (reading) shed else whyShed
     val shedAt = if (reading) shed else maxOf(whyShed, kitShed)
+    // Tour 11 (TUTO-G4, G5, V4, D06b; sweep: fr, de, ja on 360 dp at 100 and 130 %, a foldable at 200 %): with cells to
+    // touch on the grid in sight, the open panel (406 dp at 100 % with the kit offer) covered every row of them. Measured
+    // over the screen's least room ([TUTO_SCREEN_LEAST], unscaled: the cells keep their size), it lets go one stage at a
+    // time ([cellShed]): 1, the kit offer, « Pourquoi ? » and the example's row; 2, its head and the words to two lines
+    // (they scroll, « Lire la suite »); 3 (on arrival only), it shows its compact row, « Déplier » there gives it whole.
+    var cellShed by remember(step.id, ui.open, ui.progress.level, readAll) { mutableIntStateOf(0) }
+    var cellLetOpen by remember(step.id, ui.progress.level) { mutableStateOf(false) }
     // Tour 9 (portal, L13): the kit offer pinned under the words raises the panel's cap on every step (F016: the map's
     // steps only), by its height and what the instruction's line and a half still lacks ([kitMissing]).
-    val kitShown = step.id != READY_STEP && kit != null && ui.demo == null && !ui.bravo && shedAt < 2
+    val kitShown = step.id != READY_STEP && kit != null && ui.demo == null && !ui.bravo && shedAt < 2 && cellShed < 1
     // Lot rouges3 (TutoPanelFitsBigFontTest fr_5, 360 dp at 200 %): without the kit offer, a three-line chapter title and
     // the buttons left the instruction 0 px under the 60 % cap (« ▸ Pourquoi ? » or « Lire la suite » cut). The cap stays
     // (F003: the work in sight); the head gives the room instead: first the chapter's counter line and the progress, then
     // the title on two lines (a little smaller, never cut). Its arrow and « Chapitres » stay.
     var headShed by remember(step.id, ui.open, ui.progress.level, readAll) { mutableIntStateOf(0) }
-    var held by remember(step.id, ui.open, ui.progress.level, end, cellsToTouch, readAll, shedHeld) { mutableIntStateOf(0) }
+    var held by remember(step.id, ui.open, ui.progress.level, end, cellsToTouch, readAll, shedHeld, cellShed) { mutableIntStateOf(0) }
     // Testers (lot « tuto 4 »): a height taken while « Montre-moi »'s one-line caption showed cut the step's
     // words once it ended; the end's card takes the room it needs.
     val holding = ui.open && held > 0 && !end
     // How many times the height held was taken again for the words' least room ([WordsRoom]).
-    var regrown by remember(step.id, ui.open, ui.progress.level, end, cellsToTouch, readAll, shedHeld) { mutableIntStateOf(0) }
+    var regrown by remember(step.id, ui.open, ui.progress.level, end, cellsToTouch, readAll, shedHeld, cellShed) { mutableIntStateOf(0) }
     // Tour 6 (N31): « Lire la suite » lay over « ▸ Pourquoi ? » (a touch there read on). « Pourquoi ? » and « Lire la
     // suite » are under the scrolling words, never in them: neither under the other, « Pourquoi ? » never cut by the
     // words' room (Arabic at 130 %), the panel's height as before. The words' scroll is the step's own (the step
@@ -725,6 +735,11 @@ fun TutoPanel(
     // Opened from the words (a phone on its side), the reason goes pinned under them with its button: the words go back
     // to their start, the instruction is read first (it was scrolled away to show the reason).
     LaunchedEffect(whyOpen, why) { if (whyOpen && why != null) words.scrollTo(0) }
+    val leastRoom = room - TUTO_SCREEN_LEAST
+    val cellGuard = lowRoom && ui.open && !end && !cellLetOpen && ceiling != androidx.compose.ui.unit.Dp.Infinity &&
+        room != androidx.compose.ui.unit.Dp.Infinity && leastRoom > 0.dp && ui.demo == null && !ui.bravo && !(whyOpen && why != null)
+    val cellPx = if (cellGuard) with(density) { leastRoom.roundToPx() } else Int.MAX_VALUE
+    val squeezed = cellGuard && !readAll && cellShed >= 3
     Surface(
         color = panelColor(), shape = shape,
         // Tour 9 F003 (seats t9-11, t9-29, t9-41, t9-56): at 200 % the unfolded panel covered the whole work area (the
@@ -737,11 +752,14 @@ fun TutoPanel(
     ) {
         Column(
             Modifier.then(if (reading) Modifier.heightIn(max = reach) else Modifier)
+                // Read on (« Lire la suite ») over the cells: the words page on under the screen's least room (G5).
+                .then(if (cellGuard && readAll && cellShed >= 2) Modifier.heightIn(max = leastRoom) else Modifier)
                 .then(if (holding) Modifier.height(with(density) { held.toDp() }) else Modifier)
                 .onSizeChanged {
                     if (!compact && it.height > 0) fullHeight = it.height
                     // Reading (D14), the panel takes the words' height as it comes: it is held again once « Réduire »d.
                     if (ui.open && held == 0 && it.height > 0 && ui.demo == null && !end && !reading) held = it.height
+                    if (cellGuard && it.height > cellPx + 1 && cellShed < (if (readAll) 2 else 3)) cellShed++
                 }
                 .padding(horizontal = 14.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -757,16 +775,19 @@ fun TutoPanel(
                     modifier = m.height(6.dp).clip(RoundedCornerShape(3.dp)).testTag("tuto_progress"),
                 )
             }
-            if (compact && !ui.open) {
+            if ((compact && !ui.open) || squeezed) {
                 // Compact and folded: the progress, then the folded line and « Déplier » in one row.
+                // Squeezed over the cells (open): the same row; its « Déplier » gives the whole panel for the step.
                 progress(Modifier.fillMaxWidth())
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.testTag("tuto_compact")) {
-                    Box(Modifier.weight(1f)) { FoldedLine(ui, done, actions, names) }
-                    fold()
+                    Box(Modifier.weight(1f)) { FoldedLine(ui, done, if (squeezed) actions.withToggle { cellLetOpen = true } else actions, names) }
+                    if (squeezed) IconButton(onClick = { cellLetOpen = true }, modifier = Modifier.testTag("tuto_fold")) {
+                        Icon(Icons.Filled.ExpandLess, contentDescription = tr("Déplier"))
+                    } else fold()
                 }
                 return@Column
             }
-            if (shedAt < 1) Row(verticalAlignment = Alignment.CenterVertically) {
+            if (shedAt < 1 && cellShed < 2) Row(verticalAlignment = Alignment.CenterVertically) {
                 // Tour 6 (N22 fallout): the school icon (22 dp and 8 dp, decorative) gave its room to « Chapitres »: the title
                 // and the chapter's line keep the room they had beside the bare list icon.
                 Column(Modifier.weight(1f).clickable(onClick = actions.toggle).testTag("tuto_toggle")) {
@@ -836,7 +857,7 @@ fun TutoPanel(
                 }
                 fold()
             }
-            if (shedAt < 1 && headShed < 1) progress(Modifier.fillMaxWidth())
+            if (shedAt < 1 && headShed < 1 && cellShed < 2) progress(Modifier.fillMaxWidth())
             if (!ui.open) {
                 FoldedLine(ui, done, actions, names, kitPending = kit != null)
                 return@Column
@@ -849,7 +870,7 @@ fun TutoPanel(
             }
             // The step's words, or in their place « Bravo » or « Montre-moi »'s caption: never one more block.
             // At least a line and a half of room (the « Bravo » banner fits where a one-line step was).
-            val most = if (cellsToTouch) GRID_WORDS_MAX else 240.dp
+            val most = if (cellShed >= 2) with(density) { (MaterialTheme.typography.bodyLarge.lineHeight * 2).toDp() } else if (cellsToTouch) GRID_WORDS_MAX else 240.dp
             // Audit ultra (« le panneau tient »): words longer than the room scroll, and say so at the bottom.
             // The words take the room « Pourquoi ? » and « Lire la suite » leave them (measured first, no frame late).
             // A phone on its side leaves the words a line or two: « Pourquoi ? » goes back in them there (« Lire la suite »
@@ -957,10 +978,10 @@ fun TutoPanel(
             }
             // « Pourquoi ? » opened by the user: the panel takes its new height (the user's own touch, on the panel).
             // Tour 9 F009: its reason opens right under it (not up in the words), and stays at « Bravo » until closed.
-            if (why != null && whyPinned && (shedAt < 2 || whyOpen) && (!ui.bravo || whyOpen)) Why(why, whyOpen, Modifier.layoutId(WHY_ROOM)) { whyOpen = !whyOpen; held = 0 }
+            if (why != null && whyPinned && ((shedAt < 2 && cellShed < 1) || whyOpen) && (!ui.bravo || whyOpen)) Why(why, whyOpen, Modifier.layoutId(WHY_ROOM)) { whyOpen = !whyOpen; held = 0 }
             // Its room kept while the words scroll at all (shown or not, nothing moves when the end is reached).
             // Reading (D14), only once the panel has let all it could go and the words still do not fit: they page on.
-            if (scrolls && (!reading || shedAt >= 3)) MoreWords(words.canScrollForward, Modifier.layoutId(MORE_ROOM).onSizeChanged { moreHeight = it.height }) {
+            if (scrolls && (!reading || shedAt >= 3 || cellShed >= 2)) MoreWords(words.canScrollForward, Modifier.layoutId(MORE_ROOM).onSizeChanged { moreHeight = it.height }) {
                 // The first touch unfolds the whole instruction; where the screen is too short for it, the next ones page on.
                 if (!readAll) readAll = true
                 else {
@@ -973,7 +994,7 @@ fun TutoPanel(
             // Control « tuto2 »: unfolded by « Lire la suite », the panel covers the cells to touch: « Réduire » gives them back.
             if (readAll) LessWords { readAll = false }
             }
-            ActionBar(ui, canShow, actions, mine, minePlaying, mineFirst, few = shedAt >= 3)
+            ActionBar(ui, canShow, actions, mine, minePlaying, mineFirst, few = shedAt >= 3 || cellShed >= 1)
         }
     }
 }

@@ -3,6 +3,7 @@ package com.pocketstudio.app.ui
 import com.pocketstudio.ui.ScaledDropdownMenu
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Row
@@ -418,12 +419,25 @@ private fun TopBarRow(ui: TopBarUi, actions: TopBarActions, onRename: () -> Unit
                 if (!layout.nameShown) FolderStatus(ui, Modifier.align(Alignment.BottomEnd).offset(x = 3.dp, y = 3.dp))
             }
             if (layout.projectName && layout.nameShown) androidx.compose.foundation.layout.BoxWithConstraints nameBox@{ val room = this@nameBox.maxWidth; androidx.compose.foundation.layout.Column {
-                // Testers (lot « tuto 4 »): « Mon pro… »: a name that does not fit is set a size smaller first (tried
-                // again at its usual size when the room changes).
-                var smaller by remember(ui.projectName, room) { mutableStateOf(false) }
+                // Testers (lot « tuto 4 »): « Mon pro… »: a name that does not fit gets smaller, step by step (tried again
+                // at its usual size when the room changes). Tour 11, mo25 (« Mon pre… » on Sons in Pro): down to 11 sp; a
+                // name still too long there rolls by slowly, whole (never « … »). The largest size that holds it whole on its
+                // line, with a line no taller than the words (the row is 56 dp
+                // high, « ✓ Sauvegardé » under it: a 200 % font let a full-height line run over the row's bottom).
+                val nameStyle = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
+                val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+                val density = androidx.compose.ui.platform.LocalDensity.current
+                val floor = neverUnder11().value
+                val fitted = remember(ui.projectName, room, nameStyle, floor, density) {
+                    fun at(size: Float) = nameStyle.copy(fontSize = size.sp, lineHeight = (size * 1.2f).sp)
+                    generateSequence(nameStyle.fontSize.value) { it - 0.5f }.takeWhile { it >= floor - 0.01f }
+                        .map(::at)
+                        .firstOrNull { st -> with(density) { measurer.measure(ui.projectName, st, softWrap = false, maxLines = 1).size.width.toDp() } <= room }
+                        ?.let { it to true } ?: (at(floor) to false)
+                }
                 Text(
-                    ui.projectName, style = if (smaller) MaterialTheme.typography.titleSmall else MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,
-                    maxLines = 1, overflow = TextOverflow.Ellipsis, onTextLayout = { if (!smaller && it.hasVisualOverflow) smaller = true },
+                    ui.projectName, style = fitted.first, maxLines = 1, softWrap = false,
+                    modifier = if (fitted.second) Modifier else Modifier.basicMarquee(iterations = Int.MAX_VALUE, initialDelayMillis = 1_500, repeatDelayMillis = 2_000, velocity = 30.dp),
                 )
                 if (ui.recordInto != null) {
                     Text(

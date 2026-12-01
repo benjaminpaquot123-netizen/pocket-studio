@@ -524,8 +524,6 @@ internal fun PadLiveCard(onClick: () -> Unit) {
     }
 }
 
-/** Pad Live's orange (the mockup's card and badge). */
-
 /**
  * « Remix »: the separation of a song's tracks, a showcase card in the Remix's violet, four
  * stacked waves as its picture (the four tracks it gives).

@@ -362,7 +362,7 @@
         },
         {
           "id": "make_fin",
-          "text": "À toi : crée la Fin : le kick, le rumble et les charleys.",
+          "text": "À toi : crée la Fin : le kick, le rumble, les charleys et la percussion.",
           "check": "part:Fin:less",
           "spot": "song.parts",
           "keep": "kick,rumble,hat,perc",

@@ -23,7 +23,8 @@ const StyleKick kStyles[] = {
     {"minimal", ps::freekicks::SdbKit, 0.822f},         // -1.7 dB
     {"retro_techno", ps::freekicks::SdbKit, 0.944f},    // -0.5 dB
     {"trance", ps::freekicks::X0xProc1, 0.851f},        // -1.4 dB
-    {"jungle", ps::freekicks::BdAda, 1.0f},             //  0 dB
+    {"jungle", ps::freekicks::BdAda, 1.33f},            // +2.5 dB
+    {"afrobeats", ps::freekicks::BdAda, 0.8f},          // -1.9 dB
     {"jump_up", ps::freekicks::X0xProc1, 1.0f},         //  0 dB
 };
 

@@ -119,21 +119,31 @@ object StudioDrums {
         mapOf(
             "acid_techno" to x0x(0.767f), "detroit" to sdb(0.767f), "dnb" to x0x(0.822f), "dubstep" to x0x(0.724f),
             "minimal" to sdb(MINIMAL_FREE_GAIN), "retro_techno" to sdb(RETRO_FREE_GAIN), "trance" to x0x(0.851f),
-            "jungle" to FreeKick(PadVoice.FREE_BD_ADA, 53f, 1f), "jump_up" to x0x(1f),
+            "jungle" to FreeKick(PadVoice.FREE_BD_ADA, 53f, JUNGLE_FREE_GAIN), "jump_up" to x0x(1f),
+            "afrobeats" to FreeKick(PadVoice.FREE_BD_ADA, 53f, AFRO_FREE_GAIN),
         )
     }
     private const val MINIMAL_FREE_GAIN = 0.822f
     private const val RETRO_FREE_GAIN = 0.944f
+    private const val JUNGLE_FREE_GAIN = 1.33f
+    private const val AFRO_FREE_GAIN = 0.8f
 
     /**
      * The semitones that bring [tailHz] to the key ([kickHz] of [root], its fifth above or its fourth below,
      * whichever is nearest), or 0 when that is more than 3 semitones away (the kick keeps its own sound).
+     * Never under [FREE_KICK_FLOOR_HZ]: played slower, a tail already at the band's floor (sdbkit's 43 Hz)
+     * rings on, pulsing, into the next steps (retro techno's rolling bass: its Drop's kick lost in the mix).
      */
     fun freeKickPitch(tailHz: Float, root: Int): Float {
         val k = kickHz(root).toDouble()
-        val semis = listOf(k, k * 1.5, k * 0.75).map { 12.0 * kotlin.math.ln(it / tailHz) / kotlin.math.ln(2.0) }.minBy { abs(it) }
+        val lowest = 12.0 * kotlin.math.ln(FREE_KICK_FLOOR_HZ / tailHz) / kotlin.math.ln(2.0) - 1e-6
+        val semis = listOf(k, k * 1.5, k * 0.75).map { 12.0 * kotlin.math.ln(it / tailHz) / kotlin.math.ln(2.0) }
+            .filter { it >= lowest }.minByOrNull { abs(it) } ?: return 0f
         return if (abs(semis) <= 3.0) semis.toFloat() else 0f
     }
+
+    /** The lowest a free kick's tail is tuned to (Hz): [kickHz]'s band floor. */
+    const val FREE_KICK_FLOOR_HZ = 43.0
 
     fun freeKick(free: FreeKick, root: Int): PadVoice = PadVoice(
         PadVoice.KICK_SAMPLE,

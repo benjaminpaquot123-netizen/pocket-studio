@@ -1,8 +1,8 @@
 package com.pocketstudio.app.tuto
 
 import com.pocketstudio.app.human.TutoAnchor
-
-import com.pocketstudio.model.Project
+import com.pocketstudio.model.AutoTarget
+import com.pocketstudio.model.AutomationLane
 import com.pocketstudio.model.tuto.TutoCourse
 import com.pocketstudio.model.tuto.TutoLevel
 import com.pocketstudio.model.tuto.TutoTarget
@@ -29,11 +29,14 @@ class Tour10L6AnchorSaysMissTest {
 
     @Test
     fun aStepItCannotDoFailsTheTestByDefault() {
-        // A project with no song in it: the parts the course makes have nothing to copy.
+        // Every automation lane taken: techno's « filter » curve (last level) is built by its need, here a need that
+        // cannot be built.
+        val full = (1..3).flatMap { ch -> (0..AutoTarget.MACRO_THROW_ECHO).map { AutoTarget(AutoTarget.MACRO, ch, 0, it) } }
+            .filter { it.isValid }.take(AutomationLane.MAX_LANES).map { AutomationLane(it, mode = AutomationLane.SONG, songValues = List(8) { 0.5f }) }
         val failed = try {
-            TutoAnchor.built(Project(), "house", TutoLevel.entries.last(), 99); false
+            TutoAnchor.built(TutoTarget.of("techno")!!.blank().copy(automation = full), "techno", TutoLevel.entries.last(), 99, fulfil = { _, _, _, _ -> null }); false
         } catch (e: AssertionError) {
-            assertTrue(e.message.orEmpty(), e.message.orEmpty().contains("house"))
+            assertTrue(e.message.orEmpty(), e.message.orEmpty().contains("techno"))
             true
         }
         if (!failed) fail("the anchor went on in silence")

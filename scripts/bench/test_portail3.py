@@ -991,5 +991,93 @@ class Hooks(unittest.TestCase):
         self.assertTrue("scripts/bench/test_portail3.py" in read(os.path.join(HERE, "selftest.sh")), "the self-test must run this test")
 
 
+# ---------------------------------------------------------------------------------------------------------------------
+# PLAN-TOUR-10 § 9.2, G5: the queue does not start on a ledger (EN-COURS.md) behind the integration.
+QUEUE_PORTAL = """#!/usr/bin/env bash
+set -e
+git merge -q --no-ff -m "Merge team $1-$2" "eq/$1-$2"
+"""
+
+
+class QueueLedger(unittest.TestCase):
+    """portail-file.sh, G5: after a lot entered, EN-COURS.md is written (in its commit or after it) before the next
+    queue; from batch 10 on, a queue that would start on a late ledger is refused (exit 2) with a French sentence."""
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.remote = os.path.join(self.tmp, "remote.git")
+        self.root = os.path.join(self.tmp, "int")
+        subprocess.run(["git", "init", "-q", "--bare", "-b", "int", self.remote], check=True)
+        os.makedirs(self.root)
+        git(self.root, "init", "-q", "-b", "int")
+        git(self.root, "remote", "add", "origin", self.remote)
+        bench = os.path.join(self.root, "scripts", "bench")
+        write(os.path.join(bench, "portail-file.sh"), read(os.path.join(HERE, "portail-file.sh")))
+        write(os.path.join(bench, "fusion-equipes.sh"), QUEUE_PORTAL)
+        write(os.path.join(bench, "pre-vol.sh"), "#!/usr/bin/env bash\nexit 0\n")
+        for f in ("portail-file.sh", "fusion-equipes.sh", "pre-vol.sh"):
+            os.chmod(os.path.join(bench, f), 0o755)
+        self.batch(10)
+        self.ledger("lots ouverts : a, b")
+        self.commit("start")
+        git(self.root, "push", "-q", "origin", "int")
+        start = git(self.root, "rev-parse", "HEAD").strip()
+        for zone in "ab":
+            git(self.root, "checkout", "-q", "-b", f"tmp-{zone}", start)
+            write(self.path(f"{zone}.txt"), zone + "\n")
+            self.commit(f"lot {zone}")
+            git(self.root, "push", "-q", "origin", f"HEAD:refs/heads/eq/tour-9-{zone}")
+            git(self.root, "checkout", "-q", "int")
+            git(self.root, "branch", "-q", "-D", f"tmp-{zone}")
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def path(self, rel):
+        return os.path.join(self.root, rel)
+
+    def batch(self, n):
+        write(self.path("scripts/bench/portail-paquet.txt"), f"paquet: {n}\n")
+
+    def ledger(self, text):
+        write(self.path("docs/audits/ultra/EN-COURS.md"), f"# En cours\n\n- **Temps en cours** : CORRECTION.\n- {text}\n")
+
+    def commit(self, message):
+        git(self.root, "add", "-A")
+        git(self.root, "commit", "-q", "-m", message)
+        git(self.root, "push", "-q", "origin", "HEAD:refs/heads/int") if git(self.root, "rev-parse", "--abbrev-ref", "HEAD").strip() == "int" else None
+
+    def queue(self, *lots):
+        r = subprocess.run(["bash", self.path("scripts/bench/portail-file.sh"), *lots], cwd=self.root,
+                           env=dict(os.environ, PS_INTEGRATION="int"), capture_output=True, text=True, timeout=120)
+        return r.returncode, r.stdout + r.stderr
+
+    def test_a_queue_on_a_late_ledger_is_refused_from_batch_10(self):
+        code, out = self.queue("tour-9:a")
+        self.assertEqual(code, 0, out)
+        code, out = self.queue("tour-9:b")
+        self.assertEqual(code, 2, out)
+        self.assertIn("EN-COURS.md n'a pas été mis à jour depuis la dernière entrée", out)
+        self.assertNotIn("b.txt", git(self.root, "ls-tree", "-r", "--name-only", "HEAD"), out)
+
+    def test_a_ledger_written_after_the_entry_lets_the_queue_go(self):
+        code, out = self.queue("tour-9:a")
+        self.assertEqual(code, 0, out)
+        self.ledger("lot a entré ; lots ouverts : b")
+        self.commit("EN-COURS: a entered")
+        code, out = self.queue("tour-9:b")
+        self.assertEqual(code, 0, out)
+        self.assertNotIn("EN-COURS.md n'a pas été mis à jour", out)
+
+    def test_before_batch_10_it_is_only_said(self):
+        self.batch(9)
+        self.commit("batch 9")
+        code, out = self.queue("tour-9:a")
+        self.assertEqual(code, 0, out)
+        code, out = self.queue("tour-9:b")
+        self.assertEqual(code, 0, out)
+        self.assertIn("À VOIR (refusé à partir du paquet 10) : EN-COURS.md n'a pas été mis à jour", out)
+
+
 if __name__ == "__main__":
     unittest.main()

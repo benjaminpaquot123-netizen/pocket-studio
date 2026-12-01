@@ -77,6 +77,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.pocketstudio.model.AutoCut
 import com.pocketstudio.model.CutMagnet
+import com.pocketstudio.model.i18n.I18n
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.i18n.trCount
 import com.pocketstudio.separation.Demucs
@@ -416,7 +417,8 @@ private fun shownPart(model: CutModel, view: StemBoardView): String {
     val bar = model.beat * 4
     val first = (Math.floorDiv(from - model.firstBeat, bar.toLong().coerceAtLeast(1)) + 1).coerceAtLeast(1)
     val last = (Math.floorDiv(to - 1 - model.firstBeat, bar.toLong().coerceAtLeast(1)) + 1).coerceAtLeast(first)
-    return tr("Mes. %1\$d à %2\$d", first.toInt(), last.toInt())
+    // Tour 10, mo26: the Mode simple says « Mesures » in full, no « Mes. ».
+    return if (I18n.everyday) tr("Mesures %1\$d à %2\$d", first.toInt(), last.toInt()) else tr("Mes. %1\$d à %2\$d", first.toInt(), last.toInt())
 }
 
 private fun autoName(a: AutoCut): String = when (a) {

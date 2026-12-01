@@ -262,3 +262,10 @@ Un relecteur neuf, qui n'avait pas écrit ce document, a été chargé de le con
 - **Licences** : la CC0 de Sonic Pi est une déclaration d'ensemble, du même genre que celle du dossier `freesound/` de stargate, que ce document refusait. Les pages Freesound des trois sons retenus ont donc été relues (toutes « Creative Commons 0 », § 2.1) ; le risque qui reste est écrit au § 2.2.
 - **Confirmé par sa contre-mesure** : hard_techno (montée −3,1 dB chez lui, rebond 2,1 → 0,3 dB) ; la fin du rebond de jump_up et de jungle ; les cinq WAV (corrélation ≥ 0,99999 avec la source, continu ≤ 0,72 %) ; tout le plan d'intégration du § 6, relu dans le code.
 - **Non confirmé** : il annonçait une sortie au-dessus de la pleine échelle (+1,8 dBFS). Remesuré : aucun rendu ne dépasse −1,2 dBFS, le plafond du limiteur (son chargeur additionnait sans doute les deux canaux). Ce qui est vrai : le limiteur est plus souvent à son plafond avec certains choix, d'où la colonne « au plafond du limiteur ».
+
+## Relecture neuve (2026-12-01, lot eq/kicks-libres-moteur)
+
+Sous-agent neuf, sur le diff propre au lot (origin/eq/kick-creux..tête). Rien de grave.
+- Thread audio : `renderSample` sans allocation, verrou, log ni JNI ; décodage seulement dans `prepare()`. Lectures dans les tables bornées. Projets sauvegardés : plages bornées des deux côtés.
+- Corrigé (rouge puis vert) : un changement de voix remet aussi les réglages du kick enregistré (fichier, hauteur, gain) ; un second `prepare()` ne réécrit plus les tables pendant le rendu.
+- Laissé au chef (écran hors du lot) : `RhythmScreen.kt` affiche un nom de pad vide pour `KICK_SAMPLE` au lieu de « Kick » ; correction proposée : `?.takeIf { it.isNotEmpty() }` avant le repli sur `DrumKitInfo.names[lane]`.

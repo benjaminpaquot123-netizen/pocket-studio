@@ -196,7 +196,11 @@ fun WelcomeScreen(actions: WelcomeActions, simple: Boolean = true) {
                     Text(tr("Ton studio de musique, dans ta poche."), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
                 }
             }
-            Text(tr("Bienvenue ! Fais ta musique sur ton appareil. Par quoi on commence ?"), style = MaterialTheme.typography.bodyLarge)
+            // Tour 11, A4-L9: two lines at most up to 130 % (three in Dutch): the words shrink a little, never cut; past
+            // that, room for four lines (whole words before small ones).
+            val bigText = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.3f
+            com.pocketstudio.ui.WholeWordsText(tr("Bienvenue ! Fais ta musique sur ton appareil. Par quoi on commence ?"), style = MaterialTheme.typography.bodyLarge,
+                maxLines = if (bigText) 4 else 2, modifier = Modifier.fillMaxWidth().testTag("welcome_title"))
             val choices = listOf<@Composable () -> Unit>(
             { Choice(
                 Icons.Filled.AutoAwesome, tr("Fais-moi un morceau"),

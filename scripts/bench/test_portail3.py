@@ -1079,5 +1079,70 @@ class QueueLedger(unittest.TestCase):
         self.assertIn("À VOIR (refusé à partir du paquet 10) : EN-COURS.md n'a pas été mis à jour", out)
 
 
+# ---------------------------------------------------------------------------------------------------------------------
+# PLAN-TOUR-10 § 9.2, G8: ci-attente.sh <sha> waits for the CI of a commit (REST), then plays paquet-verifie.sh.
+SEQ_GH = r'''#!/usr/bin/env python3
+"""The folder gh, but the runs of a commit answer « in_progress » for the first FAKE_GH_EN_COURS calls."""
+import os, subprocess, sys
+d = os.environ["FAKE_GH_DIR"]
+if len(sys.argv) > 2 and "actions/runs?head_sha=" in sys.argv[2]:
+    n_path = os.path.join(d, "compte.txt")
+    n = int(open(n_path).read()) if os.path.isfile(n_path) else 0
+    open(n_path, "w").write(str(n + 1))
+    if n < int(os.environ.get("FAKE_GH_EN_COURS", "0")):
+        sys.stdout.write('{"workflow_runs": [{"id": 77, "name": "CI", "run_number": 412, "status": "in_progress", "conclusion": null}]}')
+        sys.exit(0)
+sys.exit(subprocess.run([sys.executable, os.path.join(d, "gh")] + sys.argv[1:]).returncode)
+'''
+
+
+class CiWait(unittest.TestCase):
+    """G8: one wait per batch, by program: the chief is woken at the first final state, never by a timer."""
+    setUp, tearDown, path, trace, ledger, head, fake_gh = (Batch.setUp, Batch.tearDown, Batch.path, Batch.trace,
+                                                            Batch.ledger, Batch.head, Batch.fake_gh)
+    set_job = Batch.set_job
+
+    def wait(self, en_cours=0, extra=None, **env):
+        gh = self.fake_gh()
+        seq = os.path.join(gh["FAKE_GH_DIR"], "seq-gh")
+        write(seq, SEQ_GH)
+        os.chmod(seq, 0o755)
+        gh.update({"PS_PAQUET_GH": seq, "PS_PAQUET_RACINE": self.repo, "PS_PAQUET_DATE": "2026-11-13",
+                   "FAKE_GH_EN_COURS": str(en_cours), "PS_CI_ATTENTE_PAUSE": "0"})
+        gh.update(env)
+        code, out, err = script("ci-attente.sh", self.head(), *(extra or []), env=gh)
+        calls = read(os.path.join(gh["FAKE_GH_DIR"], "compte.txt")) if os.path.isfile(os.path.join(gh["FAKE_GH_DIR"], "compte.txt")) else "0"
+        return code, out + err, int(calls)
+
+    def test_it_waits_while_the_ci_runs_then_gives_the_batch_verdict(self):
+        code, out, calls = self.wait(en_cours=2)
+        self.assertEqual(code, 0, out)
+        self.assertIn("paquet 2 : CI 412 verte", out)
+        self.assertGreaterEqual(calls, 3, out)
+
+    def test_a_red_ci_hands_back_at_once_with_the_red_job(self):
+        self.set_job(SMOKE, conclusion="failure")
+        code, out, calls = self.wait()
+        self.assertEqual(code, 1, out)
+        self.assertIn("rouge", out)
+        self.assertIn("Emulator smoke test", out)
+
+    def test_a_ci_that_never_ends_stops_the_wait_with_a_sentence(self):
+        code, out, _ = self.wait(en_cours=1000, PS_CI_ATTENTE_MAX="0")
+        self.assertEqual(code, 3, out)
+        self.assertIn("ci-attente : la CI de", out)
+        self.assertIn("toujours en cours", out)
+
+    def test_gh_that_cannot_be_read_is_said_not_waited_on(self):
+        gh_dir_env = {}
+        code, out, _ = self.wait(extra=None, PS_PAQUET_GH="/nonexistent/gh")
+        self.assertEqual(code, 4, out)
+        self.assertIn("ci-attente : GitHub illisible", out)
+
+    def test_no_sha_is_a_usage_error(self):
+        code, out, err = script("ci-attente.sh")
+        self.assertEqual(code, 2, out + err)
+
+
 if __name__ == "__main__":
     unittest.main()

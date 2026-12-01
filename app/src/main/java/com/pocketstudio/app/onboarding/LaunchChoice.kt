@@ -393,7 +393,7 @@ private fun OtherChoices(actions: LaunchActions, hint: com.pocketstudio.ui.Scrol
     Counted {
         Choice(
             Icons.Filled.FolderOpen, tr("Mes projets"), tr("Ouvrir un autre morceau, le copier ou le renommer."),
-            Color(0xFF5BB8F5), actions.projects, "launch_projects",  // sky blue: green means "playing"
+            Neon.Cyan, actions.projects, "launch_projects",  // Tour 11, mo3: orange, no third accent (DESIGN rule 15)
         )
     }
     // Benjamin (2026-10-24, then 2026-10-29): the Remix « mis en avant », one touch from here, a
@@ -410,7 +410,7 @@ private fun OtherChoices(actions: LaunchActions, hint: com.pocketstudio.ui.Scrol
         Counted {
             Choice(
                 Icons.Filled.Mic, tr("Enregistrer ma voix ou ma guitare"), tr("Le micro enregistre par-dessus ta musique, pile en rythme."),
-                Neon.Red, voice, "launch_voice",
+                Neon.Cyan, voice, "launch_voice",
             )
         }
     }
@@ -434,7 +434,7 @@ internal fun ChallengeCard(onClick: () -> Unit) {
     val shape = RoundedCornerShape(18.dp)
     val said = tr("Défis : écoute un rythme, refais-le sur les pads, gagne des étoiles.")
     Row(
-        Modifier.fillMaxWidth().heightIn(min = 88.dp).showcasePanel(shape, accent = STAR_GOLD, edge = 1.5.dp, wash = 0.12f)
+        Modifier.fillMaxWidth().heightIn(min = 88.dp).showcasePanel(shape, accent = Neon.Cyan, edge = 1.5.dp, wash = 0.12f)
             .clickable(role = Role.Button, onClick = onClick)
             .semantics(mergeDescendants = true) { contentDescription = said }
             .padding(horizontal = 16.dp, vertical = 12.dp)
@@ -451,11 +451,11 @@ internal fun ChallengeCard(onClick: () -> Unit) {
                 style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary, maxLines = 3, overflow = TextOverflow.Ellipsis,
             )
         }
-        Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, tint = STAR_GOLD)
+        Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, tint = Neon.Cyan, modifier = Modifier.testTag("launch_challenges_arrow"))
     }
 }
 
-/** Three gold stars, the middle one big, on a dark round medallion (as [IconMedallion]): the challenges' picture. */
+/** Three stars (Tour 11, mo3: in the accent orange, no yellow), the middle one big, on a dark round medallion (as [IconMedallion]): the challenges' picture. */
 @Composable
 internal fun StarsMedallion(size: androidx.compose.ui.unit.Dp) {
     Box(
@@ -464,10 +464,10 @@ internal fun StarsMedallion(size: androidx.compose.ui.unit.Dp) {
         contentAlignment = Alignment.Center,
     ) {
         // The small stars inside the circle (at its square's corners they were cut).
-        Icon(androidx.compose.material.icons.Icons.Filled.Star, contentDescription = null, tint = STAR_GOLD, modifier = Modifier.size(size * 0.56f))
-        Icon(androidx.compose.material.icons.Icons.Filled.Star, contentDescription = null, tint = STAR_GOLD,
+        Icon(androidx.compose.material.icons.Icons.Filled.Star, contentDescription = null, tint = Neon.Cyan, modifier = Modifier.size(size * 0.56f))
+        Icon(androidx.compose.material.icons.Icons.Filled.Star, contentDescription = null, tint = Neon.Cyan,
             modifier = Modifier.align(Alignment.TopStart).padding(start = size * 0.14f, top = size * 0.14f).size(size * 0.24f))
-        Icon(androidx.compose.material.icons.Icons.Filled.Star, contentDescription = null, tint = STAR_GOLD,
+        Icon(androidx.compose.material.icons.Icons.Filled.Star, contentDescription = null, tint = Neon.Cyan,
             modifier = Modifier.align(Alignment.BottomEnd).padding(end = size * 0.14f, bottom = size * 0.14f).size(size * 0.24f))
     }
 }
@@ -482,7 +482,7 @@ internal val STAR_GOLD = Color(0xFFFFC83D)
 @Composable
 internal fun PadLiveCard(onClick: () -> Unit) {
     val shape = RoundedCornerShape(18.dp)
-    val color = PAD_LIVE_COLOR
+    val color = Neon.Cyan  // Tour 11, mo3: the accent orange (was its own orange, a near twin)
     Row(
         Modifier.fillMaxWidth().heightIn(min = 88.dp).showcasePanel(shape, accent = color, edge = 1.5.dp, wash = 0.14f)
             .clickable(role = Role.Button, onClick = onClick)
@@ -525,7 +525,6 @@ internal fun PadLiveCard(onClick: () -> Unit) {
 }
 
 /** Pad Live's orange (the mockup's card and badge). */
-private val PAD_LIVE_COLOR = Color(0xFFFF9A3D)
 
 /**
  * « Remix »: the separation of a song's tracks, a showcase card in the Remix's violet, four
@@ -534,7 +533,7 @@ private val PAD_LIVE_COLOR = Color(0xFFFF9A3D)
 @Composable
 private fun RemixCard(onClick: () -> Unit) {
     val shape = RoundedCornerShape(18.dp)
-    val color = com.pocketstudio.app.ui.REMIX_COLOR
+    val color = Neon.Cyan  // Tour 11, mo3: orange, no violet (DESIGN rule 15)
     Row(
         Modifier.fillMaxWidth().heightIn(min = 88.dp).showcasePanel(shape, accent = color, edge = 1.5.dp, wash = 0.16f)
             .clickable(role = Role.Button, onClick = onClick)

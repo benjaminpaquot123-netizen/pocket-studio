@@ -63,7 +63,9 @@ class Tour11ChangeSoundLineTest {
             compose.runOnIdle { lang = l }
             compose.waitForIdle()
             val word = tr("Changer le son")
-            compose.onAllNodesWithText(word, useUnmergedTree = true).fetchSemanticsNodes().forEach { node ->
+            val nodes = compose.onAllNodesWithText(word, useUnmergedTree = true).fetchSemanticsNodes()
+            if (nodes.isEmpty()) problems += "$l: no « $word » on screen"
+            nodes.forEach { node ->
                 val out = mutableListOf<TextLayoutResult>()
                 node.config[SemanticsActions.GetTextLayoutResult].action!!.invoke(out)
                 val s = node.config.getOrNull(SemanticsProperties.Text)!!.joinToString("") { it.text }

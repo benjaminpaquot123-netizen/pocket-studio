@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -40,6 +42,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -52,6 +55,7 @@ import com.pocketstudio.app.settings.ProjectModes
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.ScaledDialog
+import com.pocketstudio.ui.WholeWordsAutoSize
 
 /** The Simple mode's colour (sky blue: green means « playing »); Pro takes the app's accent. */
 internal val SIMPLE_COLOR = Color(0xFF5BB8F5)
@@ -148,37 +152,58 @@ fun ModeCards(mark: Pair<Boolean, String>?, tuto: Boolean = false, wide: Boolean
     }
 }
 
-/** One mode: its little picture, its name, who it is for and what is seen, a chevron-less big touch. */
+/**
+ * One mode: its little picture, its name, who it is for and what is seen, a chevron-less big touch.
+ * Tour 10, mo16 and MISC-05: with big text the badge goes under the name instead of « En ce mom… » (or a lone dot),
+ * the picture steps aside when the words would have too little room, and the words shrink rather than split.
+ */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ModeCard(simple: Boolean, title: String, line: String, tuto: String?, mark: String?, modifier: Modifier, onClick: () -> Unit) {
     val color = if (simple) SIMPLE_COLOR else Neon.Cyan
     val shape = RoundedCornerShape(18.dp)
-    Row(
+    BoxWithConstraints(
         modifier.heightIn(min = 120.dp)
             .showcasePanel(shape, accent = color.copy(alpha = 0.85f), edge = if (mark != null) 2.dp else 1.5.dp, wash = 0.15f)
             .clickable(role = Role.Button, onClick = onClick)
             .padding(16.dp)
             .testTag(if (simple) "mode_card_simple" else "mode_card_pro"),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        contentAlignment = Alignment.CenterStart,
     ) {
-        ModePicture(simple, color)
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, color = color)
-                if (mark != null) {
+        // The words' room in « 100 % text » dp: below 170 dp the picture leaves its place to them.
+        val picture = (maxWidth - PICTURE_ROOM) / maxOf(1f, LocalDensity.current.fontScale) >= 170.dp
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            if (picture) ModePicture(simple, color)
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(
-                        mark, style = MaterialTheme.typography.labelMedium, color = color, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.clip(RoundedCornerShape(50)).background(color.copy(alpha = 0.16f))
-                            .padding(horizontal = 8.dp, vertical = 2.dp).testTag("mode_mark"),
+                        title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, color = color,
+                        modifier = Modifier.align(Alignment.CenterVertically),
                     )
+                    if (mark != null) {
+                        Text(
+                            mark, style = MaterialTheme.typography.labelMedium, color = color, maxLines = 1, softWrap = false,
+                            autoSize = WholeWordsAutoSize(9.sp, MaterialTheme.typography.labelMedium.fontSize),
+                            modifier = Modifier.align(Alignment.CenterVertically).clip(RoundedCornerShape(50))
+                                .background(color.copy(alpha = 0.16f)).padding(horizontal = 8.dp, vertical = 2.dp).testTag("mode_mark"),
+                        )
+                    }
                 }
+                Text(
+                    line, style = MaterialTheme.typography.bodyLarge, color = Neon.TextPrimary.copy(alpha = 0.88f),
+                    autoSize = WholeWordsAutoSize(11.sp, MaterialTheme.typography.bodyLarge.fontSize),
+                )
+                if (tuto != null) Text(
+                    tuto, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = color,
+                    autoSize = WholeWordsAutoSize(10.sp, MaterialTheme.typography.bodyMedium.fontSize),
+                )
             }
-            Text(line, style = MaterialTheme.typography.bodyLarge, color = Neon.TextPrimary.copy(alpha = 0.88f))
-            if (tuto != null) Text(tuto, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = color)
         }
     }
 }
+
+/** The picture (58 dp) and the gap after it (16 dp). */
+private val PICTURE_ROOM = 74.dp
 
 /**
  * A little phone screen: Simple, four big pads and four big tabs; Pro, a grid of steps, a row of
@@ -278,17 +303,21 @@ internal fun modeChipMax(simple: Boolean) = if (simple) 72.dp else 56.dp
 fun ModeSwitchDialog(simple: Boolean, choose: (Boolean) -> Unit, close: () -> Unit) {
     ScaledDialog(onDismissRequest = close, properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(color = Neon.Background, shape = RoundedCornerShape(20.dp), modifier = Modifier.padding(16.dp).widthIn(max = 560.dp)) {
-            Column(
-                Modifier.verticalScroll(rememberScrollState()).padding(16.dp).testTag("mode_switch"),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                Text(tr("Mode de ce projet"), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-                Text(
-                    tr("Ton morceau ne change pas : seuls les écrans et les mots changent. Ce projet garde le mode choisi."),
-                    style = MaterialTheme.typography.bodyLarge, color = Neon.TextSecondary,
-                )
-                ModeCards(mark = simple to tr("En ce moment"), choose = { v -> if (v != simple) choose(v); close() })
-                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
+            // Tour 10, MISC-05: « Fermer » stays under the cards, outside what scrolls (big text pushed it out of sight).
+            Column(Modifier.padding(vertical = 8.dp)) {
+                Column(
+                    Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp)
+                        .testTag("mode_switch"),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Text(tr("Mode de ce projet"), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+                    Text(
+                        tr("Ton morceau ne change pas : seuls les écrans et les mots changent. Ce projet garde le mode choisi."),
+                        style = MaterialTheme.typography.bodyLarge, color = Neon.TextSecondary,
+                    )
+                    ModeCards(mark = simple to tr("En ce moment"), choose = { v -> if (v != simple) choose(v); close() })
+                }
+                Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp), contentAlignment = Alignment.CenterEnd) {
                     TextButton(onClick = close, modifier = Modifier.heightIn(min = 48.dp).testTag("mode_switch_close")) { Text(tr("Fermer")) }
                 }
             }

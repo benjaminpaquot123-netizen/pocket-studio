@@ -3,6 +3,7 @@ package com.pocketstudio.app.ui
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performScrollTo
 import com.pocketstudio.app.audit.CutWords
 import com.pocketstudio.model.i18n.I18n
 import com.pocketstudio.model.i18n.Lang
@@ -35,7 +36,7 @@ class Tour10AideModeChoiceTest {
         compose.waitForIdle()
         val cut = CutWords.under(compose, "mode_switch") + CutWords.under(compose, "mode_switch_close")
         assertTrue("$lang: cut words $cut", cut.isEmpty())
-        compose.onNodeWithTag("mode_mark", useUnmergedTree = true).assertIsDisplayed()
+        compose.onNodeWithTag("mode_mark", useUnmergedTree = true).performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("mode_switch_close").assertIsDisplayed()
     }
 

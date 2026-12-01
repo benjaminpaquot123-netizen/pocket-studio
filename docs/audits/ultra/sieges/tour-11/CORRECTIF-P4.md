@@ -22,3 +22,6 @@ Traduit dans les 13 autres langues avec les mots du menu de chaque catalogue («
 ## Tests
 - Rejeu avant : les deux tests rouges (messages ci-dessus, l.46 et l.32).
 - Après : `./gradlew :project-model:test` entier vert.
+
+## Relecture neuve
+Sous-agent neuf : OK, aucun défaut (sens, mots du menu identiques aux clés « Force »/« Doux » de chaque langue, guillemets du fichier, JSON valide, clé unique).

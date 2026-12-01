@@ -40,10 +40,11 @@ class ProjectsListWhileSavesCloseTest {
         try {
             val vm = ProjectsViewModel(app)
             vm.refresh()
-            // Well under the 10 s the clean-up may wait: the list does not wait for it.
+            // Well under the 10 s the clean-up may wait: the list does not wait for it (a list shown carries no wait,
+            // Lot6UiProjectsLoadingTest).
             assertTrue(
                 "the list is shown while the closing save runs: ${vm.state.value}",
-                within(3_000) { !vm.state.value.loading && vm.state.value.projects.any { it.id == other } },
+                within(3_000) { vm.state.value.projects.any { it.id == other } },
             )
         } finally {
             saving.complete(Unit)

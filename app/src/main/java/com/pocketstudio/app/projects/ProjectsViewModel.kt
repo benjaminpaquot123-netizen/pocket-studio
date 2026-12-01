@@ -100,6 +100,13 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
             forgetGoneJournals()
             // The open project deleted from the list: trashed now that another one is open.
             CurrentProject.takeDeleteLater(app)?.let { id -> catalog.info(id)?.let(::delete) }
+            // P4b (CI 46707717312, tablet: 20 s of « Chargement de la liste… », then no other project in the list): the
+            // projects are listed now; only the clean-up below waits (up to 2 x 10 s) for the closing saves and the
+            // takes. Still « loading » until it is done, and never with the unused first project it may take away.
+            val starter = CurrentProject.pendingStarter(app)
+            val listed = catalog.list().filter { it.id != starter }
+            val trashed = catalog.trashed()
+            _state.update { it.copy(projects = listed, trash = trashed) }
             // Audit ultra round 2 (n° 14): the install's first project, left unused for another one at once, goes for
             // good (never a project the person did not make in their list); once its screen's last save is written.
             // Relecture tour 2: after the takes being written too (a take of the first project lands in its folder).
@@ -111,6 +118,7 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
                 )?.let { id ->
                     runCatching { catalog.deleteForever(catalog.delete(id)) }.onSuccess { AppLog.add("Premier projet inutilisé effacé") }
                     forgetGoneJournals()
+                    refreshNow()
                 }
             }
         }

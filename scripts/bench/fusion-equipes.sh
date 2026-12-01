@@ -45,6 +45,14 @@ note() { [ ! -f scripts/bench/alerte-repetition.py ] || python3 -I scripts/bench
 zone=""
 trap 'rc=$?; [ "$rc" -eq 0 ] || [ -z "$zone" ] || note echec; exit "$rc"' EXIT
 [ -z "$(git status --porcelain --untracked-files=no | grep -v '^ T' | grep -vxF " M $registry")" ] || { echo "The integration workshop has uncommitted changes: commit or set them aside first." >&2; exit 2; }
+# Tour 10, G9: boost mode (PS_JUGE_BOOST=1) loosens the portal (screenshots, control seat, judge); it needs a dated line
+# « boost: actif <date> » in the ledger docs/audits/ultra/EN-COURS.md, so that nobody leaves it on by accident.
+# (A new rule, frozen per batch: from_paquet 10; before, said « À VOIR ».)
+if [ "${PS_JUGE_BOOST:-}" = 1 ] && ! grep -Eq '^[-*[:space:]]*boost: *actif +[0-9]{4}-[0-9]{2}-[0-9]{2}' docs/audits/ultra/EN-COURS.md 2> /dev/null; then
+  boost_why="PS_JUGE_BOOST=1 sans ligne datée « boost: actif <date> » dans docs/audits/ultra/EN-COURS.md : écrire cette ligne (avec sa raison) ou retirer PS_JUGE_BOOST"
+  if from_paquet 10; then echo "Mode boost refusé : $boost_why." >&2; exit 3; fi
+  echo "À VOIR (refusé à partir du paquet 10) : $boost_why."
+fi
 for zone in "${zones[@]}"; do
   review="docs/audits/ultra/$tour-$zone-relecture.md"
   if [ "$etape" = traces ]; then

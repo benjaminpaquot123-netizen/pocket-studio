@@ -28,8 +28,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.material3.TextButton
 import androidx.compose.foundation.background
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.foundation.border
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.ui.draw.drawWithContent
@@ -497,10 +495,9 @@ private const val FOCUS_MS = 4000L
 @Composable
 internal fun rememberFocusPulse(active: Boolean): androidx.compose.runtime.State<Float> {
     if (!active) return remember { androidx.compose.runtime.mutableFloatStateOf(1f) }
-    return rememberInfiniteTransition(label = "focus").animateFloat(
-        0.35f, 1f, androidx.compose.animation.core.infiniteRepeatable(androidx.compose.animation.core.tween(600), androidx.compose.animation.core.RepeatMode.Reverse),
-        label = "focus",
-    )
+    // Tour 10, ANIM-5: the breath steps on the shared grid of what moves (an infinite transition asked for every frame).
+    val ms = com.pocketstudio.ui.rememberMovingMillis()
+    return remember { androidx.compose.runtime.derivedStateOf { com.pocketstudio.ui.movingBreath(ms.value, 600, 0.35f, 1f) } }
 }
 
 /** A knob (or slider) shown from an automation lane: an amber ring that breathes ([pulse]) around it. */

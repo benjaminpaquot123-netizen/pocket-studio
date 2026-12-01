@@ -30,10 +30,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.animation.core.animateFloat
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
@@ -550,17 +550,19 @@ private fun Stars(stars: Int, big: Boolean = true) {
 @Composable
 internal fun TempoLight(bpm: Double, on: Boolean, screenBpm: Double? = null) {
     val beatMs = (60_000.0 / bpm.coerceIn(30.0, 300.0)).toInt()
-    val pulse = androidx.compose.animation.core.rememberInfiniteTransition(label = "tempo")
-    val level by pulse.animateFloat(
-        initialValue = 1f, targetValue = 0.15f,
-        animationSpec = androidx.compose.animation.core.infiniteRepeatable(androidx.compose.animation.core.tween<Float>(beatMs, easing = androidx.compose.animation.core.LinearEasing)),
-        label = "beat",
-    )
+    // Tour 10, ANIM-4: the beat steps on the shared grid of what moves (an infinite transition asked for every frame),
+    // read only where the light is drawn.
+    val ms = com.pocketstudio.ui.rememberMovingMillis(on)
     Column(
         Modifier.semantics(mergeDescendants = true) { contentDescription = tr("Tempo : %d BPM", kotlin.math.round(bpm).toInt()) }.testTag("padlive_challenge_tempo"),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Box(Modifier.size(22.dp).clip(CircleShape).background(Neon.Amber.copy(alpha = if (on) level else 0.25f)).border(1.5.dp, Neon.Amber, CircleShape))
+        val amber = Neon.Amber
+        Box(
+            Modifier.size(22.dp).clip(CircleShape)
+                .drawBehind { drawRect(amber.copy(alpha = if (on) tempoLevel(ms.value, beatMs) else 0.25f)) }
+                .border(1.5.dp, Neon.Amber, CircleShape),
+        )
         // Audit ultra round 3 (zone 1 note, CI 242 n° 9): « ♩ 120 » beside the screen's 124. The challenge is played at the
         // project's tempo kept between 80 and 120 (PadChallenge.MAX_BPM, a child keeps up): slowed, its number would contradict
         // the tempo on screen. The number shows only when it is the screen's; the light beats what is played, TalkBack says it.
@@ -568,6 +570,12 @@ internal fun TempoLight(bpm: Double, on: Boolean, screenBpm: Double? = null) {
             Text("♩ ${kotlin.math.round(bpm).toInt()}", style = MaterialTheme.typography.labelSmall, color = Neon.TextSecondary, maxLines = 1)
         }
     }
+}
+
+/** The tempo light at [ms] into its beats of [beatMs]: full on each beat, fading to 0.15 by the next. */
+internal fun tempoLevel(ms: Long, beatMs: Int): Float {
+    val b = beatMs.coerceAtLeast(1).toLong()
+    return 1f - 0.85f * Math.floorMod(ms, b).toFloat() / b
 }
 
 /**

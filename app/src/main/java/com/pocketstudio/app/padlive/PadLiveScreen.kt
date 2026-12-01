@@ -246,7 +246,8 @@ fun PadLiveScreen(
             readNow?.let { levels.update(it) }
         }
         androidx.compose.runtime.withFrameNanos(tick)
-        while (true) androidx.compose.animation.core.withInfiniteAnimationFrameNanos(tick)
+        // Tour 10, ANIM-2: then on the shared grid of what moves, never at every vsync.
+        com.pocketstudio.app.session.padClockLoop(tick)
     }
     // Lot D: lying down (a phone turned, a tablet), the pads fill the left and the scene's
     // controls (pages, effects, « Plus », the big red button) stand on the right, in reach of
@@ -607,14 +608,8 @@ private fun SceneEffects(ui: PadLiveUi, actions: PadLiveActions, more: Boolean, 
             val riserMs = (ui.riserBars * ui.beatsPerBar * 60_000.0 / ui.tempoBpm.coerceAtLeast(1.0)).toLong().coerceAtLeast(1L)
             LaunchedEffect(riserFrom) {
                 if (riserFrom < 0) return@LaunchedEffect
-                var start = -1L
                 riserLeft = 1f
-                while (riserLeft > 0f) {
-                    androidx.compose.runtime.withFrameMillis { t ->
-                        if (start < 0) start = t
-                        riserLeft = (1f - (t - start).toFloat() / riserMs).coerceIn(0f, 1f)
-                    }
-                }
+                riserLoop(riserMs) { riserLeft = it }
                 riserFrom = -1L
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -870,5 +865,21 @@ private fun MoreButton(icon: androidx.compose.ui.graphics.vector.ImageVector, la
             label, style = MaterialTheme.typography.labelMedium, color = tint, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis,
             autoSize = com.pocketstudio.ui.WholeWordsAutoSize(9.sp, MaterialTheme.typography.labelMedium.fontSize),
         )
+    }
+}
+
+/**
+ * Tour 10, ANIM-2: the Montée's bar empties over [riserMs] on the shared grid of what moves (it asked for every frame);
+ * [onLeft] gets what is left (1 down to 0), and the loop ends at 0.
+ */
+internal suspend fun riserLoop(riserMs: Long, onLeft: (Float) -> Unit) {
+    var start = Long.MIN_VALUE
+    var left = 1f
+    while (left > 0f) {
+        com.pocketstudio.ui.withMovingFrame { t ->
+            if (start == Long.MIN_VALUE) start = t
+            left = (1f - (t - start).toFloat() / 1e6f / riserMs.coerceAtLeast(1L)).coerceIn(0f, 1f)
+            onLeft(left)
+        }
     }
 }

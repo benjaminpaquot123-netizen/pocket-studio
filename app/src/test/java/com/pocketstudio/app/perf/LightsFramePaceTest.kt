@@ -79,4 +79,5 @@ class LightsFramePaceTest {
         val changed = framesWithChange(2000)
         assertTrue("at most one frame per step of what moves: $changed of 125", changed <= 64)
     }
+
 }

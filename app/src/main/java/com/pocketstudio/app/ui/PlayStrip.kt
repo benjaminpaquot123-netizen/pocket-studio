@@ -431,7 +431,7 @@ private fun LoopPartChip(on: Boolean, set: (Boolean) -> Unit, iconOnly: Boolean 
 @Composable
 private fun SoloChip(names: List<String>, clearAll: () -> Unit, iconOnly: Boolean = false) {
     val shape = RoundedCornerShape(16.dp)
-    val said = tr("Solo actif sur %s", shortList(names))
+    val said = tr("Solo actif sur %s", shortList(names.map(com.pocketstudio.model.DefaultNames::shown)))
     Box(
         Modifier.control().clip(shape)
             .clickable(role = Role.Button, onClickLabel = tr("Désactiver tous les solos"), onClick = clearAll)
@@ -472,8 +472,10 @@ private fun shortList(names: List<String>): String =
  * soloed (the others are silent, the export too): one touch anywhere on it hears every track again.
  */
 @Composable
-fun SoloBanner(names: List<String>, clearAll: () -> Unit) {
-    if (names.isEmpty()) return
+fun SoloBanner(soloed: List<String>, clearAll: () -> Unit) {
+    if (soloed.isEmpty()) return
+    // Tour 11, mo9-Solo: the app's own track names in the interface's language (« Solo on Drums »), whoever hands them.
+    val names = soloed.map(com.pocketstudio.model.DefaultNames::shown)
     Row(
         Modifier.fillMaxWidth().background(Neon.Amber)
             .clickable(role = Role.Button, onClickLabel = tr("Désactiver tous les solos"), onClick = clearAll)

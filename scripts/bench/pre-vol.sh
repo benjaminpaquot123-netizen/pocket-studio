@@ -110,11 +110,12 @@ if [ "${1:-}" = "--ci" ]; then
   fi
   # The same commit already red on GitHub: launching it again cannot turn it green.
   if [ "$quick" -eq 0 ] && [ -x scripts/bench/ci-etat.sh ]; then
-    state="$(scripts/bench/ci-etat.sh HEAD 2>/dev/null | sed -n 's/^ci_build //p')"
+    state="$(scripts/bench/ci-etat.sh HEAD 2>/dev/null | awk -F '\t' '$1 == "ci_build" {print $2}')"
     case "$state" in
       rouge) bad "la CI de ce commit est déjà rouge : la relancer telle quelle donnera le même rouge" "lire l'étape en échec, la reproduire ici, corriger, committer, puis seulement relancer" ;;
       "en cours") bad "une CI tourne déjà pour ce commit" "attendre son résultat" ;;
       vert) warn "la CI de ce commit est déjà verte : rien à relancer" ;;
+      inconnu) warn "état de la CI inconnu : GitHub ne répond pas (ni gh ni son API publique) ; le vérifier sur la page Actions" ;;
     esac
   fi
   # The short checks the CI only reaches after an hour of tests, run here as a brand new runner would: an empty home,

@@ -1097,6 +1097,16 @@ class QueueLedger(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertNotIn("EN-COURS.md n'a pas été mis à jour", out)
 
+    def test_a_refusal_row_left_in_the_registry_does_not_stop_the_next_queue(self):
+        # G1 leaves the refusals' rows of docs/audits/registre-echecs.tsv uncommitted until the next traces' commit.
+        write(self.path("docs/audits/registre-echecs.tsv"), "date\tchantier\n")
+        self.commit("registry")
+        with open(self.path("docs/audits/registre-echecs.tsv"), "a", encoding="utf-8") as f:
+            f.write("2026-12-01\ttour-9-a\techec\n")
+        code, out = self.queue("tour-9:a")
+        self.assertEqual(code, 0, out)
+        self.assertNotIn("uncommitted changes", out)
+
     def test_before_batch_10_it_is_only_said(self):
         self.batch(9)
         self.commit("batch 9")

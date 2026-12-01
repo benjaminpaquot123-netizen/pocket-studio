@@ -449,17 +449,36 @@ def cmd_check(args):
     return 1 if problems or red else 0
 
 
+SEAT_DECL = re.compile(r"\b(abstract\s+|open\s+)?class\s+(\w+)\s*(?:\((?:[^()]|\([^()]*\))*\))?\s*:\s*(\w+)\s*\(")
+
+
 def seat_classes(test_dir=None):
-    """Fully qualified names of the concrete subclasses of HumanTester under app/src/test: each inherits the seat
-    entry point « drive », which skips (assumeTrue, only with -Phuman.dir) in every CI run, so each belongs in
-    KNOWN_SKIPS (2026-12-01, correctif P5: four new seats of tour 10 were missing and turned the check red)."""
+    """Fully qualified names of the concrete subclasses of HumanTester under app/src/test, direct or through an
+    abstract base: each inherits the seat entry point « drive », which skips (assumeTrue, only with -Phuman.dir) in
+    every CI run, so each belongs in KNOWN_SKIPS (2026-12-01, correctif P5: four new seats of tour 10 were missing
+    and turned the check red). Declarations may take constructor parameters and span lines; comments are ignored."""
     root = test_dir or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "app", "src", "test")
-    found = set()
+    decls = []   # (fully qualified name, simple name, parent simple name, abstract)
     for path in glob.glob(os.path.join(root, "**", "*.kt"), recursive=True):
         text = open(path, encoding="utf-8").read()
+        text = re.sub(r"/\*.*?\*/", " ", text, flags=re.S)
+        text = re.sub(r"(?m)^\s*//.*$", " ", text)
         pkg = re.search(r"(?m)^package\s+([\w.]+)", text)
-        for m in re.finditer(r"(?m)^(?!.*\babstract\b).*?\bclass\s+(\w+)\s*:\s*HumanTester\(", text):
-            found.add(f"{pkg.group(1)}.{m.group(1)}" if pkg else m.group(1))
+        for m in SEAT_DECL.finditer(text):
+            name = m.group(2)
+            decls.append((f"{pkg.group(1)}.{name}" if pkg else name, name, m.group(3),
+                          (m.group(1) or "").strip() in ("abstract", "open")))
+    bases, found, grew = {"HumanTester"}, set(), True
+    while grew:
+        grew = False
+        for fq, name, parent, abstract in decls:
+            if parent in bases:
+                if abstract and name not in bases:
+                    bases.add(name)
+                    grew = True
+                elif not abstract and fq not in found:
+                    found.add(fq)
+                    grew = True
     return found
 
 
@@ -570,16 +589,27 @@ def cmd_selftest(_args):
                        known_ignored={"com.x.T05Test": 1})[0] == 0)
             expect("check: a known skip passes", run("skip-known", skips={"com.x.T05Test": 1},
                                                      known={"com.x.T05Test": 1})[0] == 0)
-            # The skip that turned CI 46693534913 red: a seat of tour 10, an assumption, measured once per run.
-            seat = "com.pocketstudio.app.human.Tour10L5NoticeScreenTest"
-            expect("check: the assumption skip of a tour 10 seat (Tour10L5NoticeScreenTest) passes with the real list",
-                   run("t10-seat", skips={"com.x.T05Test": 1},
-                       known={"com.x.T05Test": 1} if seat in KNOWN_SKIPS else {})[0] == 0)
         finally:
             sys.stdout = real_stdout
             devnull.close()
             if summary_env is not None:
                 os.environ["GITHUB_STEP_SUMMARY"] = summary_env
+    with tempfile.TemporaryDirectory() as kt:
+        os.makedirs(os.path.join(kt, "p"))
+        with open(os.path.join(kt, "p", "Seats.kt"), "w", encoding="utf-8") as f:
+            f.write("package com.y\n"
+                    "abstract class HumanTester(private val seat: String)\n"
+                    "class Direct : HumanTester(\"a\")\n"
+                    "class WithParams(private val n: Int = f(1)) : HumanTester(\"b\")\n"
+                    "class Split(private val n: Int) :\n    HumanTester(\"c\")\n"
+                    "abstract class Shots(seat: String) : HumanTester(seat)\n"
+                    "class Indirect : Shots(\"d\")\n"
+                    "// class Commented : HumanTester(\"e\")\n"
+                    "/* class Blocked : HumanTester(\"f\") */\n"
+                    "class Other : Base(\"g\")\n")
+        expect("known skips: the seat scan sees direct, parameterised, split and indirect seats, not abstract, "
+               "commented or foreign classes",
+               seat_classes(kt) == {"com.y.Direct", "com.y.WithParams", "com.y.Split", "com.y.Indirect"})
     seats = seat_classes()
     expect("known skips: the seat scan finds the seats of app/src/test", len(seats) >= 4)
     missing = sorted(seats - set(KNOWN_SKIPS))

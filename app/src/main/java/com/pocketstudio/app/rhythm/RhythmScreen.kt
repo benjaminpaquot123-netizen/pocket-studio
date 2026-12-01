@@ -814,6 +814,11 @@ private fun StepGrid(
                 copy = com.pocketstudio.app.tuto.TutoHints.copy.takeIf { com.pocketstudio.app.tuto.TutoHints.copyOnGrid },
                 toPad = askedPad(project)?.takeIf { it != lane }?.let { asked -> padName(project, asked) to { actions.selectPad(asked) } },
             )
+            // Tour 11, lot R, N3: a hit to take away on this bar while the line speaks of dotted cells (both on this
+            // pad) is said too, never a cross with no word.
+            val erasingLine = tutoLeft.isNotEmpty() && com.pocketstudio.app.tuto.TutoHints.erase?.get(lane)?.containsAll(tutoLeft) == true
+            val crossesHere = com.pocketstudio.app.tuto.TutoHints.erase?.get(lane)?.count { it / per == bar && it in hits } ?: 0
+            if (crossesHere > 0 && !erasingLine) TutoCrossesSaid(crossesHere)
         }
         if (allPads) {
             // Its own scope: the step read here composes this grid alone again.
@@ -1729,6 +1734,11 @@ private fun SlicerPanel(s: SlicerUi, info: SampleInfo, lane: Int, color: Color, 
 @Composable
 internal fun AllPadsGrid(project: Project, bar: Int, currentStep: Int, actions: RhythmActions) = com.pocketstudio.ui.LeftToRight {
     Column(verticalArrangement = Arrangement.spacedBy(2.dp), modifier = Modifier.testTag("all_pads_grid")) {
+        // Tour 11, lot R, N3: the tutorial's crosses on this bar said over all the pads (the pad's own line is not here).
+        val crosses = com.pocketstudio.app.tuto.TutoHints.erase.orEmpty().entries.sumOf { (lane, steps) ->
+            steps.count { it / project.stepsPerBar == bar && project.drums.lanes.getOrNull(lane)?.hits?.get(it) != null }
+        }
+        if (crosses > 0) TutoCrossesSaid(crosses)
         project.drums.lanes.forEachIndexed { lane, l ->
             val color = DrumKitInfo.colors[lane]
             // Tour 8 (control seat d, ch.3 in « Tous les pads »): the dotted cell to touch first ringed here too.
@@ -1808,4 +1818,14 @@ private fun HeadBesideChip(head: @Composable () -> Unit, chip: @Composable () ->
             }
         }
     }
+}
+
+/** Tour 11, lot R, N3: « 1 coup en trop ici (barré) », the tutorial's crosses on the grid shown said in words. */
+@Composable
+private fun TutoCrossesSaid(count: Int) {
+    Text(
+        trCount(count, "%d coup en trop ici (barré)", "%d coups en trop ici (barrés)"),
+        style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = Neon.Amber,
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 2.dp).testTag("tuto_crosses_said"),
+    )
 }

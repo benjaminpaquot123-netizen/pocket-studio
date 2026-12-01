@@ -355,6 +355,8 @@ class TutoJourneyTest(private val style: String, private val level: TutoLevel, p
                     if (TutoChecks.asksSoft(s)) assertTrue("${s.id}: asks for « Doux », no soft cell", soft.isNotEmpty())
                     for (cell in soft.sorted()) {
                         assertTrue("${s.id}: soft cell $cell not on the screen", has("step_$cell"))
+                        // Off the screen's width (a narrow phone, 16 cells): scrolled to, as a user does.
+                        runCatching { compose.onNodeWithTag("step_$cell").performScrollTo() }
                         compose.onNodeWithTag("step_$cell").performTouchInput { longClick() }
                         compose.waitForIdle()
                         await("${s.id}: the hit's menu") { has("roll_menu") }

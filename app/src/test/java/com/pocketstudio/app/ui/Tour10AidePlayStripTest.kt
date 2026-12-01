@@ -83,7 +83,7 @@ class Tour10AidePlayStripTest {
         val pane = compose.onNodeWithTag("top_position", useUnmergedTree = true).fetchSemanticsNode()
         assertTrue("the position is gone: ${pane.boundsInRoot}", pane.layoutInfo.isPlaced && pane.boundsInRoot.width > 40f)
         val (s, l) = layoutOf(compose.onNodeWithText(name, useUnmergedTree = true).fetchSemanticsNode())
-        assertFalse("the part's name « $s » is cut", cut(l))
+        assertFalse("the part's name « $s » is cut (${l.size.width} px of room)", cut(l))
     }
 
     @Test @Config(qualifiers = "w360dp-h640dp")

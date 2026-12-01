@@ -186,16 +186,20 @@ fun PlayStrip(ui: PlayStripUi, actions: PlayStripActions) = BoxWithConstraints(
     // The « ? » (phase 36) takes a chip's room too.
     val loop = ui.hasSong && ui.loopChip
     val chips = (if (ui.soloed.isNotEmpty()) 1 else 0) + (if (loop) 1 else 0) + (if (ui.helpOn != null) 1 else 0)
-    val soloIconOnly = ui.soloed.isNotEmpty() && maxWidth < COMPACT_BELOW
+    // Tour 10, F105-reste: the room as the words see it (a big text size makes it narrower: « Boucler » at 200 % left the
+    // part's name « Re… » on a 360 dp phone).
+    val room = maxWidth / maxOf(1f, LocalDensity.current.fontScale)
+    val soloIconOnly = ui.soloed.isNotEmpty() && room < COMPACT_BELOW
     // On, « ⟳ Boucler » keeps its word where it fits beside the « ? » (remix lot 1: an orange ⟳ alone did
     // not say that ▶ loops one part instead of playing the song); off, its icon is enough.
     val loopIconOnly = ui.hasSong && (
-        if (ui.loopPart) maxWidth < (if (chips >= 3) COMPACT_BELOW else LOOP_WORD_BELOW)
-        else maxWidth < (if (chips >= 2) COMPACT_BELOW else 300.dp)
+        if (ui.loopPart) room < (if (chips >= 3) COMPACT_BELOW else LOOP_WORD_BELOW)
+        else room < (if (chips >= 2) COMPACT_BELOW else 300.dp)
         )
     // Tour 9, F105: a narrow strip with a big text size puts « BPM » under the tempo's figure, so the position keeps the
     // room for its bars whole (« 1/84 » was cut at 200 % on a 360 dp phone).
-    val tempoStacked = maxWidth < COMPACT_BELOW && LocalDensity.current.fontScale > 1.25f
+    // Tour 10, F105-reste: a phone under 300 dp of room (360 dp at 130 %) too, so the part's name reads whole (« Par… »).
+    val tempoStacked = maxWidth < COMPACT_BELOW && (LocalDensity.current.fontScale > 1.25f || room < NARROW_BELOW)
     Row(
         Modifier.fillMaxWidth().height(height).padding(horizontal = 6.dp).testTag("play_strip"),
         verticalAlignment = Alignment.CenterVertically,
@@ -214,7 +218,7 @@ fun PlayStrip(ui: PlayStripUi, actions: PlayStripActions) = BoxWithConstraints(
         } else if (ui.showTempo) {
             TempoButton(ui.tempoBpm, actions.openTempo, tempoStacked)
         }
-        PositionLabel(ui, actions, Modifier.weight(1f))
+        PositionLabel(ui, actions, Modifier.weight(1f), arrow = room >= NARROW_BELOW)
         if (ui.soloed.isNotEmpty()) SoloChip(ui.soloed, actions.clearSolos, iconOnly = soloIconOnly)
         if (loop) LoopPartChip(ui.loopPart, actions.setLoopPart, iconOnly = loopIconOnly)
         ui.helpOn?.let { on -> HelpLabelsButton(on, actions.toggleHelp, actions.reportBug) }
@@ -243,6 +247,9 @@ private val CHIP_HEIGHT = 32.dp
 /** The scripts whose lines stand taller than their font size says (tour 5, lot « langues »). */
 private val TALL_SCRIPTS = setOf(com.pocketstudio.model.i18n.Lang.AR, com.pocketstudio.model.i18n.Lang.HI)
 private const val TALL_SCRIPT_ROOM = 1.4f
+
+/** Under this room the tempo puts « BPM » under its figure and the position drops its ▾: the part's name keeps its room. */
+private val NARROW_BELOW = 300.dp
 
 /** The least width of the position: its part's name and « mes. 9/60 » stay readable whatever the chips. */
 private val POSITION_MIN = 96.dp
@@ -304,7 +311,7 @@ private fun BarsFitting(bar: Int, bars: Int, color: Color) = BoxWithConstraints 
 
 /** "Refrain · mes. 17/60" (green while it plays); with a song, a touch lists its parts to play from. */
 @Composable
-private fun PositionLabel(ui: PlayStripUi, actions: PlayStripActions, modifier: Modifier) {
+private fun PositionLabel(ui: PlayStripUi, actions: PlayStripActions, modifier: Modifier, arrow: Boolean = true) {
     var open by remember { mutableStateOf(false) }
     // Read here only: the bars move this text, not the strip.
     val pos = ui.position()
@@ -336,9 +343,11 @@ private fun PositionLabel(ui: PlayStripUi, actions: PlayStripActions, modifier: 
                                 modifier = Modifier.padding(end = 3.dp).size(14.dp).testTag("top_position_loop"),
                             )
                         }
+                        // Tour 10, F105-reste: at 130 % the name read « Par… »; it gets a little smaller before it is cut.
                         Text(
                             pos.name, style = MaterialTheme.typography.labelLarge.copy(lineHeight = 16.sp), fontWeight = FontWeight.Bold, color = color,
-                            maxLines = 1, overflow = TextOverflow.Ellipsis,
+                            maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis,
+                            autoSize = com.pocketstudio.ui.WholeWordsAutoSize(11.sp, MaterialTheme.typography.labelLarge.fontSize),
                         )
                     }
                     // The bar rolls to the next one, as on a studio display. Audit ultra round 2, n° 24 (seat A a): « mes. » said
@@ -349,7 +358,7 @@ private fun PositionLabel(ui: PlayStripUi, actions: PlayStripActions, modifier: 
                         maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.testTag("top_position_next"),
                     ) else BarsFitting(pos.bar, pos.bars, color)
                 }
-                if (pickable) Icon(Icons.Filled.ArrowDropDown, contentDescription = null, tint = color, modifier = Modifier.size(18.dp))
+                if (pickable && arrow) Icon(Icons.Filled.ArrowDropDown, contentDescription = null, tint = color, modifier = Modifier.size(18.dp))
             }
         }
         ScaledDropdownMenu(expanded = open, onDismissRequest = { open = false }, modifier = Modifier.testTag("play_from_menu")) {
@@ -475,10 +484,23 @@ fun SoloBanner(names: List<String>, clearAll: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(Icons.Filled.Headphones, contentDescription = null, tint = Color.Black, modifier = Modifier.size(18.dp))
-        Text(
-            tr("Solo actif sur %s", shortList(names)), style = MaterialTheme.typography.bodyMedium, color = Color.Black,
-            maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 8.dp).weight(1f),
-        )
+        // Tour 10, A4-G6: at 130 % « Solo actif sur Batterie, Acid 303… » lost the rest of the list. The longest list that
+        // fits its two lines whole, the others counted (« Batterie +3 »); never cut before « +n ».
+        BoxWithConstraints(Modifier.padding(start = 8.dp).weight(1f)) {
+            val style = MaterialTheme.typography.bodyMedium
+            val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+            val room = constraints.maxWidth
+            val text = remember(names, room, style, com.pocketstudio.model.i18n.I18n.lang) {
+                (names.size downTo 1).asSequence()
+                    .map { k -> tr("Solo actif sur %s", names.take(k).joinToString(", ") + if (k < names.size) " +${names.size - k}" else "") }
+                    .firstOrNull { measurer.measure(it, style, maxLines = 2, constraints = androidx.compose.ui.unit.Constraints(maxWidth = room)).let { l -> !l.hasVisualOverflow } }
+                    ?: tr("Solo actif sur %s", names.first() + if (names.size > 1) " +${names.size - 1}" else "")
+            }
+            Text(
+                text, style = style, color = Color.Black, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                autoSize = com.pocketstudio.ui.WholeWordsAutoSize(11.sp, style.fontSize),
+            )
+        }
         Spacer(Modifier.size(8.dp))
         Text(
             tr("Tout désactiver"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = Color.Black, maxLines = 1,

@@ -155,3 +155,4 @@ Sources : `docs/DECISIONS.md`, `docs/PROGRESS.md`, `docs/REVIEW.md`, `docs/RETOU
 | --- | --- | --- | --- |
 | Aucun incident daté ; risque permanent (verrou, log ou appel JNI dans le callback) | sans date | CLAUDE.md, « Thread audio (non négociable) » | **partiel** : les allocations sont comptées (`engine/host-tests/engine_tests.cpp:57-67`), TSan dans la CI ; rien pour les verrous, les logs, JNI → G14 |
 | 2026-12-01 | Message envoyé juste après unarchive_session perdu : la discussion finit son ancien tour et se réarchive. | Après un désarchivage, vérifier par list_events qu'un tour neuf a démarré ; sinon renvoyer. | Ligne de suivi dans EN-COURS à chaque réveil d'une discussion archivée. |
+| 2026-12-01 | Deuxième perte des renvois après désarchivage (MOTS, L7, PLACE p2) malgré la règle du matin. | Ne plus réveiller une discussion archivée pour un correctif : ouvrir une discussion neuve à fiche courte sur la même branche. | EN-COURS 17 h 22 |

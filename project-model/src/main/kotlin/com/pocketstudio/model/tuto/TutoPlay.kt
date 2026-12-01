@@ -129,7 +129,9 @@ object TutoPlay {
      * again, read against [base], what it watched when it began; null (a step reached ticked) keeps its tick.
      */
     fun takenBack(step: TutoStep, p: Project, target: TutoTarget, base: Any? = null): Boolean =
-        undone(step, p, target) || !step.check.startsWith("changed:") && asksAGesture(step) && !done(step, p, target, null)
+        undone(step, p, target) ||
+            if (step.check.startsWith("changed:")) base != null && !done(step, p, target, base)
+            else asksAGesture(step) && !done(step, p, target, null)
 
     /**
      * Whether the words of [step] ask for a gesture in the project beyond its main button: not a part to make

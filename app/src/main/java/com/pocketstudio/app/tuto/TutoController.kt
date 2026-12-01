@@ -231,6 +231,8 @@ class TutoController(
 
     /** The "changed:…" step's signature when it began (kept in memory: a restart takes it afresh). */
     private var baseline: Pair<String, Any?>? = null
+    /** Tour 10, V1: the "changed:…" step ticked by a change made while it was shown (not reached ticked). */
+    private var changedTicked: String? = null
     private var listenJob: Job? = null
     /** Tour 9, T1: the step whose example began to play (some of it heard), so « Suivant » does not say it was skipped. */
     private var listenedStep: String? = null
@@ -942,6 +944,7 @@ class TutoController(
             stopListening()
             stopDemo()
             baseline = step.check.takeIf { it.startsWith("changed:") }?.let { step.id to TutoPlay.arrive(step, project.value) }
+            changedTicked = null
         }
         val kept = _ui.value
         val same = kept != null && !moved
@@ -1045,11 +1048,14 @@ class TutoController(
             // the step was reached, ticked it and said nothing; the arrival's own look then found it ticked already).
             if (_ui.value?.current?.id in found && arrived.let { it != null && (it === p || it == p) }) _ui.value = _ui.value?.copy(already = true)
             // The Drop 2's bass written: what its button said (« à toi d'écrire ») is said no more under « Bravo ».
+            if (u.current.id in found && u.current.check.startsWith("changed:") && _ui.value?.already != true) changedTicked = u.current.id
             if (u.current.id in found && (u.current.transpose != 0 || skipSaid == u.current.id || u.current.check.startsWith("song:"))) _ui.value = _ui.value?.copy(made = null)
         }
         // Tour 9, F037 (t9-42, t9-55): the step's work taken away while it is shown (Annuler took back the part it
         // made): to do again, its « Bravo » and what was made said no more, its button back.
-        else if (_ui.value?.current?.id == u.current.id && u.current.id in now.progress.done && TutoPlay.takenBack(u.current, p, t)) {
+        else if (_ui.value?.current?.id == u.current.id && u.current.id in now.progress.done &&
+            TutoPlay.takenBack(u.current, p, t, base().takeIf { changedTicked == u.current.id })) {
+            changedTicked = null
             save(now.progress.copy(done = now.progress.done - u.current.id))
             _ui.value = _ui.value?.copy(bravo = false, already = false, made = null)
         }

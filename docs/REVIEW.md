@@ -1259,3 +1259,6 @@ Fresh review of cdf0b07f..bc14f5ce: nothing serious. Minor, left as is: JourneyD
 - Horloge des pads plein écran : premier tick inchangé, puis sur la grille partagée (~30 par seconde) ; aucune fuite de coroutine.
 - Les tests échouent bien sur l'ancien code (le commit « rouge » battait à chaque vsync : ~120 changements pour 20..32 permis) et vérifient que le clignotement descend encore.
 - Restes mineurs : `blinkLoop` crée sa lambda à chaque pas (~30 par seconde, hors thread audio) ; à 30 Hz ou en saccade, la grille de Pace.kt saute un pas sur deux (15 par seconde), comme pour toutes les lumières ; rien ne teste en Compose le retour à 1 quand le clignotement s'arrête.
+
+## 2026-12-01 : tuto restes 2 (eq/tuto-restes-2), relecture neuve
+Rien de grave. Notes à surveiller : deux notes superposées au même endroit, la plus forte masque la douce (TutoChecks.notesNuanced) ; un accord visé mêlant voix douce et forte au même départ demanderait de sélectionner la note avant le couloir « Force » (le message ne le dit pas). Parcours tuto (75 cas FR) vert, Tour9TutoSoft* et I18n* verts.

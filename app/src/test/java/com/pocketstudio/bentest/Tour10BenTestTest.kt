@@ -77,13 +77,18 @@ class Tour10BenTestTest {
         var xruns = 0
         var buffer = 192
         var onClick: (String) -> Unit = {}
+        /** Reads left before a grown buffer shrinks back to 192 (0: it stays). */
+        var shrinkAfter = 0
         override fun count(tag: String, merged: Boolean) = if (tag in tags) 1 else 0
         override fun bounds(tag: String) = Rect(0f, 0f, 10f, 10f)
         override fun scrollTo(tag: String) = Unit
         override fun click(tag: String) { clics += tag; onClick(tag) }
         override fun idle(ms: Long) = Unit
         override fun tags(pattern: Regex) = tags.filter { pattern.matches(it) }
-        override fun lire() = Sonde.Lecture(xruns = xruns, cpu = 0.3f, peak = peak, nonFinite = false, running = true, playing = playing, buffer = buffer, rate = 48_000)
+        override fun lire() = run {
+            if (shrinkAfter > 0 && --shrinkAfter == 0) buffer = 192
+            Sonde.Lecture(xruns = xruns, cpu = 0.3f, peak = peak, nonFinite = false, running = true, playing = playing, buffer = buffer, rate = 48_000)
+        }
     }
 
     private fun joueur(e: Ecran, c: Carnet, police: Float = 1f, sw: Int = 360, retour: () -> Unit = {}, deleguer: (String, String) -> String = { _, g -> "délégué $g" }) =
@@ -146,9 +151,34 @@ class Tour10BenTestTest {
         val grown = joueur(e, c, deleguer = { _, _ -> e.buffer = 384; "joué" })
         assertTrue(runCatching { grown.jouerRecette("t", "tampon0;scen=style:phonk;tampon=100") }.isFailure)
         e.buffer = 192
-        val back = joueur(e, c, deleguer = { _, _ -> "joué" })
-        back.jouerRecette("t2", "tampon0;scen=style:phonk;tampon=100")
+        val back = joueur(e, c, deleguer = { _, _ -> e.buffer = 384; e.shrinkAfter = 3; "joué" })
+        back.jouerRecette("t2", "tampon0;scen=style:phonk;tampon=2000")
         assertEquals(listOf(Feu.VERT), feux(c, "t2"))
+        // A buffer that never grew proves nothing: grey, not green.
+        val flat = joueur(e, c, deleguer = { _, _ -> "joué" })
+        assertTrue(flat.jouerRecette("t3", "tampon0;scen=style:phonk;tampon=100").startsWith("non mesuré"))
+        assertEquals(listOf(Feu.GRIS), feux(c, "t3"))
+    }
+
+    @Test
+    fun aDelegatedScenarioKeepsItsOwnLight() {
+        val c = Carnet(File(tmp.root, "c.tsv"))
+        val e = Ecran(mutableSetOf())
+        val rouge = joueur(e, c, deleguer = { s, _ -> c.add(Carnet.FEU, s, "orange;lent"); "fait" })
+        assertTrue(runCatching { rouge.jouerRecette("o", "scen=style:phonk") }.isFailure)
+        assertEquals(Feu.ROUGE, feux(c, "o").last())
+        val gris = joueur(e, c, deleguer = { _, _ -> "non mesuré : pas de pad" })
+        assertTrue(gris.jouerRecette("g", "scen=pad:1").startsWith("non mesuré"))
+        // The last pad far below its neighbours is red; close to them green.
+        val pics = mapOf("pad:3" to "0.400", "pad:4" to "0.300", "pad:5" to "0.020")
+        val bas = joueur(e, c, deleguer = { _, g -> "pad : le son sort (crête ${pics[g]})" })
+        assertTrue(runCatching { bas.jouerRecette("p", "cretes=3,4,5") }.isFailure)
+        val ok = joueur(e, c, deleguer = { _, _ -> "pad : le son sort (crête 0.300)" })
+        assertTrue(ok.jouerRecette("p2", "cretes=3,4,5").startsWith("vérifié"))
+        // An unplanned failure still leaves a red light.
+        val boom = joueur(e, c, retour = { throw IllegalArgumentException("boum") })
+        assertTrue(runCatching { boom.jouerRecette("b", "retour") }.isFailure)
+        assertEquals(listOf(Feu.ROUGE), feux(c, "b"))
     }
 
     @Test

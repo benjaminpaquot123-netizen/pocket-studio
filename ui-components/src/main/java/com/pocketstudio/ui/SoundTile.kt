@@ -38,7 +38,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -172,21 +171,8 @@ fun ChipRow(count: Int, selected: Int, modifier: Modifier = Modifier, item: @Com
     LaunchedEffect(selected) {
         if (selected in 0 until count) state.animateScrollToItem((selected - 1).coerceAtLeast(0))
     }
-    Box(modifier.fillMaxWidth()) {
-        LazyRow(Modifier.fillMaxWidth().fadingEdges(state), state = state, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            items(count) { item(it) }
-        }
-        // mo6/mo7 (tour 10): a fade alone is easy to miss; an arrow at the cut end says more chips wait.
-        if (state.canScrollForward) {
-            val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
-            Box(
-                Modifier.align(Alignment.CenterEnd).size(22.dp).clip(CircleShape).background(Neon.Surface)
-                    .border(1.dp, Neon.TextSecondary.copy(alpha = 0.35f), CircleShape).testTag("chip_row_more"),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(if (rtl) "←" else "→", style = MaterialTheme.typography.labelMedium, color = Neon.TextSecondary)
-            }
-        }
+    LazyRow(modifier.fillMaxWidth().fadingEdges(state), state = state, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        items(count) { item(it) }
     }
 }
 

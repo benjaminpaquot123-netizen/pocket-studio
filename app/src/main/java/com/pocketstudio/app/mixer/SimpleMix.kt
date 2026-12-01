@@ -281,7 +281,7 @@ private fun Modifier.drawStartBar(color: Color): Modifier = this.drawBehind {
 private val STRIP_W = 76.dp
 
 private val FADER_H = 184.dp
-private val MINI_W = 60.dp
+private val MINI_W = 84.dp
 private val MINI_FADER_H = 120.dp
 
 /**
@@ -364,7 +364,7 @@ private fun MixStrip(t: SimpleTrack, alone: Boolean, meters: () -> FloatArray, a
 private fun StripBody(t: SimpleTrack, alone: Boolean, meters: () -> FloatArray, actions: SimpleMixActions) {
     MixFader(
         t.volume, { actions.setVolume(t.ch, it) }, { actions.resetVolume(t.ch) }, { meters().getOrElse(t.ch) { 0f } },
-        tr("Volume de %s", t.name), faderWords(t.volume), "mix_fader_${t.ch}", top = "+4", bottom = "−∞", height = FADER_H,
+        tr("Volume de %s", t.name), faderWords(t.volume), "mix_fader_${t.ch}", top = null, bottom = null, height = FADER_H,
     )
     // R1 (« Normalnie » in Polish at 130 %): smaller before it is cut.
     com.pocketstudio.ui.FitText(faderWords(t.volume), Modifier.testTag("mix_db_${t.ch}"), style = MonoStyle.copy(fontSize = 12.sp), color = Neon.TextPrimary, min = 7.sp)
@@ -435,7 +435,7 @@ private fun OutputStrip(masterDb: Float, meters: () -> FloatArray, words: () -> 
         val db = levelWords(masterDb)
         MixFader(
             masterPosition(masterDb), { setDb((masterDbAt(it) * 2f).let(Math::round) / 2f) }, { setDb(0f) }, { meters().getOrElse(Mixer.MASTER) { 0f } },
-            tr("Volume de sortie"), db, "mix_out_fader", top = "+6", bottom = "−24", height = FADER_H,
+            tr("Volume de sortie"), db, "mix_out_fader", top = null, bottom = null, height = FADER_H,
         )
         OutputWordsText(words)
     }

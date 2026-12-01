@@ -133,7 +133,9 @@ class Tour10PoliceTest {
             for (t in tags) texts(t).forEach { n -> if (layout(n).lineCount != 1) problems += "$ui ${l.code} $t: « ${textOf(n)} » on ${layout(n).lineCount} lines" }
             tags.forEach { t -> cuts(t) { it == t }.forEach { problems += "$ui ${l.code}: $it" } }
             val sizes = tags.map { bounds(it) }
-            if (sizes.map { Math.round(it.height) }.distinct().size != 1 || sizes.map { Math.round(it.width) }.distinct().size != 1)
+            // One pixel apart at most: four weights share the row's pixels, one of them gets the odd one.
+            val spread = { v: List<Float> -> v.max() - v.min() }
+            if (spread(sizes.map { it.height }) > 1.5f || spread(sizes.map { it.width }) > 1.5f)
                 problems += "$ui ${l.code}: nudges ${sizes.map { "${it.width}x${it.height}" }}"
             show(l, ui) { audioScreen(recording = true) }
             for (t in listOf("audio_stop", "audio_cancel")) {

@@ -53,16 +53,21 @@ class Tour11TopBarNameTest {
                 }
             }
         }
+        var seen = 0
         for ((width, fontScale) in listOf(316 to 1f, 360 to 1f, 411 to 1f, 360 to 1.3f, 411 to 1.3f, 360 to 2f, 411 to 2f)) {
             case = width to fontScale
             compose.waitForIdle()
-            compose.onAllNodesWithText(name, useUnmergedTree = true).fetchSemanticsNodes().forEach { n ->
+            val nodes = compose.onAllNodesWithText(name, useUnmergedTree = true).fetchSemanticsNodes()
+            // A bar too narrow shows the folder alone (Tour 5, moyens2): no name there, nothing to read.
+            seen += nodes.size
+            nodes.forEach { n ->
                 val out = mutableListOf<TextLayoutResult>()
                 n.config[SemanticsActions.GetTextLayoutResult].action!!.invoke(out)
                 assertTrue(out.isNotEmpty())
                 out.single().let { l -> assertFalse("$width dp at ${fontScale}x (simple=$simple): « $name » is cut: lines ${l.lineCount} w ${l.size} intr ${l.multiParagraph.intrinsics.maxIntrinsicWidth} ovh ${l.didOverflowHeight} ell ${(0 until l.lineCount).map { l.isLineEllipsized(it) }}", cut(l)) }
             }
         }
+        assertTrue("« $name » was never on the bar: the test checked nothing", seen > 0)
     }
 
     @Test fun theProBarReadsTheNameWhole() = readsWhole("Mon projet 3", simple = false)

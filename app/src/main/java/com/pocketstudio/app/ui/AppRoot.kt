@@ -210,15 +210,6 @@ import kotlinx.coroutines.delay
 /** The tabs with their own record bar (« ● Enregistrer », then the take's card). */
 private val RECORD_BAR_TABS = setOf(AppTab.Rythme, AppTab.Acide, AppTab.Synthe)
 
-/**
- * What the top bar's ● says it records on [tab] (audit ultra round 1, n° 30): the microphone, or « ask »
- * (round 2, n° 21: on Rythme, the Clavier and the 303 too, the microphone among the choices).
- */
-@Suppress("UNUSED_PARAMETER")
-/**
- * Tour 11, F131-cov: whether the Sons tab's « Notes » view takes Back. Whatever lies over it (the timeline, the Guide,
- * a lit spot, the « ? » labels) closes first; only then does Back leave the notes.
- */
 /** The app's notice window (a sentence, « Compris », and at most one fix: undo a favourite, lengthen the song). */
 @Composable
 internal fun NoticeDialog(
@@ -247,9 +238,18 @@ internal fun NoticeDialog(
     )
 }
 
+/**
+ * Tour 11, F131-cov: whether the Sons tab's « Notes » view takes Back. Whatever lies over it (the timeline, the Guide,
+ * a lit spot, the « ? » labels) closes first; only then does Back leave the notes.
+ */
 internal fun synthBackOn(showTimeline: Boolean, guideOpen: Boolean, guideSpot: List<String>?, helpLabels: Boolean): Boolean =
     !showTimeline && !guideOpen && guideSpot == null && !helpLabels
 
+/**
+ * What the top bar's ● says it records on [tab] (audit ultra round 1, n° 30): the microphone, or « ask »
+ * (round 2, n° 21: on Rythme, the Clavier and the 303 too, the microphone among the choices).
+ */
+@Suppress("UNUSED_PARAMETER")
 private fun recordLabelOf(tab: AppTab, mic: Boolean, recording: Boolean): String =
     com.pocketstudio.app.record.recordLabelFor(null, mic, recording)
 

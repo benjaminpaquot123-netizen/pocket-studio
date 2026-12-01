@@ -30,6 +30,8 @@ data class HealthSample(
     /** Underruns since the engine started (cumulative), and output streams reopened. */
     val xruns: Int = 0,
     val restarts: Int = 0,
+    /** False on an OpenSL output: Android does not count its underruns, [xruns] stays 0 without knowing. */
+    val xrunsKnown: Boolean = true,
     val running: Boolean = false,
     /** A NaN or an infinity reached the output (the engine silenced it). */
     val nonFinite: Boolean = false,
@@ -92,7 +94,7 @@ object HealthMonitor {
         val sample = HealthSample(
             atMs = wallMs, peak = windowPeak, momentaryLufs = meters[0], shortTermLufs = meters[1], limiterGain = meters[2], cpu = meters[3],
             cpuWorst = meters[4], gapWorst = meters[5],
-            xruns = info.xruns, restarts = info.restarts, running = info.running, nonFinite = info.nonFinite,
+            xruns = info.xruns, restarts = info.restarts, xrunsKnown = xrunsKnown(info), running = info.running, nonFinite = info.nonFinite,
             playing = p?.playing ?: false, masterLane = p?.masterLane,
         )
         add(sample)
@@ -113,6 +115,9 @@ object HealthMonitor {
         if (sample.playing || sample.peak > SOUND_FLOOR) counter.incrementAndGet()
     }
 
+    /** Underruns are only counted by AAudio; no open stream: nothing to miss. */
+    internal fun xrunsKnown(i: StreamInfo): Boolean = i.sampleRate <= 0 || i.aaudio
+
     /**
      * How the phone opened the playback stream (crackles on a shared or resampled output, 2026-11-30),
      * written in the journal once, then again whenever it changes; null: no open stream.
@@ -123,7 +128,8 @@ object HealthMonitor {
         val latency = if (i.outputLatencyMs >= 0) ", latence ${"%.0f".format(java.util.Locale.ROOT, i.outputLatencyMs)} ms" else ""
         return "Sortie audio : ${if (i.exclusive) "exclusive" else "partagée"}, ${if (i.aaudio) "AAudio" else "OpenSL"}, " +
             "${if (i.mmap) "MMAP" else "sans MMAP"}, ${i.sampleRate} Hz, bloc ${i.framesPerBurst}, " +
-            "tampon ${i.bufferSize} ($bursts blocs) sur ${i.bufferCapacity}$latency"
+            "tampon ${i.bufferSize} ($bursts blocs) sur ${i.bufferCapacity}" +
+            (if (xrunsKnown(i)) "" else ", décrochages non mesurés") + latency
     }
 
     /**
@@ -155,6 +161,8 @@ data class HealthSecond(
     val restart: Boolean = false,
     val nan: Boolean = false,
     val playing: Boolean = false,
+    /** Some reading that second came from an output that cannot count its underruns (OpenSL). */
+    val xrunUnknown: Boolean = false,
 )
 
 object HealthSummary {
@@ -190,6 +198,7 @@ object HealthSummary {
                 restart = before != null && b.last().restarts > before.restarts || b.zipWithNext().any { (a, c) -> c.restarts > a.restarts },
                 nan = b.any { it.nonFinite },
                 playing = b.any { it.playing },
+                xrunUnknown = b.any { !it.xrunsKnown },
             )
         }
     }
@@ -201,12 +210,16 @@ object HealthSummary {
         else RAMP[(((db - FLOOR_DB) / -FLOOR_DB) * (RAMP.length - 1)).toInt().coerceIn(0, RAMP.length - 1)].toString()
     }
 
-    /** Under the sparkline: x an underrun, R a stream restart, ! a NaN, > the music playing (else a dot). */
+    /**
+     * Under the sparkline: x an underrun, R a stream restart, ! a NaN, ? underruns not measured
+     * (OpenSL: never « clean » without knowing), > the music playing (else a dot).
+     */
     fun markers(seconds: List<HealthSecond>): String = seconds.joinToString("") { s ->
         when {
             s.nan -> "!"
             s.restart -> "R"
             s.xrun -> "x"
+            s.xrunUnknown -> "?"
             s.playing -> ">"
             s.peakDb == null -> " "
             else -> "."

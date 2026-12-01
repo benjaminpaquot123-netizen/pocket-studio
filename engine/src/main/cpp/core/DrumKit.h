@@ -8,6 +8,7 @@
 #include "Drums/synthbassdrum.h"
 #include "Drums/synthsnaredrum.h"
 #include "Filters/svf.h"
+#include "FreeKicks.h"
 #include "StudioVoices.h"
 #include "Synthesis/oscillator.h"
 
@@ -32,6 +33,7 @@ public:
         KickStudio,    // the short 909-style kick (tune 45..65 Hz, sub and click layers)
         KickHard,      // its hard / gabber variant (soft clip, deeper sweep)
         RumbleVoice,   // the filtered low tail (30..150 Hz) techno puts under the kick
+        KickSample,    // a free (CC0) recorded kick built into the engine (FreeKicks.h; docs/audits/ultra/KICKS-LIBRES.md)
         kKinds
     };
     // The studio voices' settings (setVoiceParam). Order is part of the JNI contract: append only.
@@ -48,6 +50,11 @@ public:
         Version,
         PitchDrop,
         DropTime,
+        // The recorded kick (KickSample): which one (FreeKicks.h's Id), its pitch in semitones
+        // (-12..12, played faster or slower) and its gain (linear 0..2).
+        Sample,
+        Pitch,
+        Gain,
         kVoiceParams
     };
 
@@ -133,13 +140,32 @@ private:
     std::array<float, kVoices> pendingPan_{};
     std::array<float, kVoices> pendingPitch_{};
     std::array<int, kVoices> pendingGlide_{};
-    // The studio voices, one set per pad (any pad may play any of them; about 300 bytes each).
+    // A recorded kick played back (KickSample): its settings and its read heads. A new hit fades
+    // the one still sounding out over kXfadeFrames (no click), then reads from the start.
+    struct SampleKick {
+        static constexpr int kXfadeFrames = 96;
+        int id = freekicks::X0xProc1;
+        float pitch = 0.0f;  // semitones
+        float gain = 1.0f;
+        double pos = -1.0;   // < 0: silent
+        double rate = 1.0;
+        int oldId = 0;
+        double oldPos = -1.0;
+        double oldRate = 1.0;
+        int fade = 0;
+        void stop() { pos = oldPos = -1.0; fade = 0; }
+    };
+    // The studio voices, one set per pad (any pad may play any of them; about 360 bytes each).
     struct Pro {
         studio::Settings settings;
         studio::Bass808 bass;
         studio::StudioKick kick;
         studio::Rumble rumble;
+        SampleKick sample;
     };
+    float renderSample(SampleKick& k, bool trig);
+    // The recorded kicks, decoded once (prepare, off the audio thread); read-only afterwards.
+    std::array<freekicks::Table, freekicks::kCount> kicks_{};
     std::array<Pro, kVoices> pro_{};
     std::array<int, kVoices> kind_{};
     // Kit v3's extra layers: the hats' sizzle (bright noise) and the clap's air.

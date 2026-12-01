@@ -167,5 +167,7 @@
   "Kit : tous les sons de batterie sur tes pads (kick, caisse claire, charley…).": "Kit: todos los sonidos de batería en tus pads (bombo, caja, hi-hat…).",
   "Vélocité : la force d'une note, du plus doux au plus fort.": "Velocidad: la fuerza de una nota, de la más suave a la más fuerte.",
   "LUFS : la mesure du volume qu'on entend ; plus le chiffre est près de 0, plus c'est fort.": "LUFS: la medida del volumen que se oye; cuanto más cerca de 0, más fuerte.",
-  "Streaming : la musique écoutée en ligne (Spotify, Deezer, YouTube…), qui baisse le son des morceaux trop forts.": "Streaming: la música que se escucha en línea (Spotify, Deezer, YouTube…), que baja el volumen de las canciones demasiado fuertes."
+  "Streaming : la musique écoutée en ligne (Spotify, Deezer, YouTube…), qui baisse le son des morceaux trop forts.": "Streaming: la música que se escucha en línea (Spotify, Deezer, YouTube…), que baja el volumen de las canciones demasiado fuertes.",
+  "Il reste à adoucir des coups : appui long sur le coup, puis « Doux ».": "Aún hay golpes que suavizar: mantén pulsado el golpe y luego “Suave”.",
+  "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "Aún hay notas que suavizar: en la franja “Fuerza” bajo la cuadrícula, desliza hacia abajo bajo cada nota suave."
 }

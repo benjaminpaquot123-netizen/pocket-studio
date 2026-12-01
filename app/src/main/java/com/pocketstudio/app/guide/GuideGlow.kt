@@ -1,11 +1,5 @@
 package com.pocketstudio.app.guide
 
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.ui.Modifier
@@ -64,12 +58,9 @@ private var SemanticsPropertyReceiver.guideGlow by GuideGlowKey
 @Composable
 fun rememberGuideBeat(animated: Boolean): State<Float>? {
     if (!animated) return null
-    val transition = rememberInfiniteTransition(label = "guide_heartbeat")
-    return transition.animateFloat(
-        0f, GuideHeartbeat.PERIOD_MS.toFloat(),
-        infiniteRepeatable(tween(GuideHeartbeat.PERIOD_MS, easing = LinearEasing), RepeatMode.Restart),
-        label = "guide_beat",
-    )
+    // Tour 10, ANIM-6: the heartbeat steps on the shared grid of what moves (an infinite transition asked for every frame).
+    val ms = com.pocketstudio.ui.rememberMovingMillis()
+    return androidx.compose.runtime.remember { androidx.compose.runtime.derivedStateOf { Math.floorMod(ms.value, GuideHeartbeat.PERIOD_MS.toLong()).toFloat() } }
 }
 
 /** The heartbeat's edge drawn over the window's border ([beat] null: the still accent edge). */

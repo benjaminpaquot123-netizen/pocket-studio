@@ -135,10 +135,25 @@ class DrumFeelTest {
 
     @Test
     fun theStudioVoicesOnTheirPads() {
+        // Afrobeats' kick lost in its Post-refrain (song bench): its studio kick 1 dB up, within the kit's ±1 dB.
+        assertTrue("afrobeats" !in StudioDrums.FREE_KICKS)
+        assertEquals(1f, WizardMix.kickTrimDb(style("afrobeats")), 1e-6f)
+        assertEquals(0f, WizardMix.kickTrimDb(style("reggaeton")), 1e-6f)
         for ((s, p) in songs) {
             assertEquals(s.id, Project.KIT_V3, p.kitVersion)
             val kick = p.padVoices[Role.Kick.lane]
             when {
+                // KICKS-LIBRES.md: these styles play a free recorded kick, its file and gain per style.
+                s.id in StudioDrums.FREE_KICKS -> {
+                    val free = StudioDrums.FREE_KICKS.getValue(s.id)
+                    assertEquals(s.id, PadVoice.KICK_SAMPLE, kick?.kind)
+                    assertEquals(s.id, free.sample.toFloat(), kick?.param(PadVoice.SAMPLE))
+                    assertEquals(s.id, free.gain, kick?.param(PadVoice.GAIN))
+                    val pitch = kick?.param(PadVoice.PITCH) ?: 0f
+                    assertTrue(s.id, kotlin.math.abs(pitch) <= 3f)
+                    // Never tuned under the band's floor: a slower tail rings on into the next steps.
+                    assertTrue("${s.id} $pitch", free.tailHz * Math.pow(2.0, pitch / 12.0) >= 43.0 - 1e-3)
+                }
                 s.id in StudioDrums.HARD_KICK -> assertEquals(s.id, PadVoice.KICK_HARD, kick?.kind)
                 // Final audit (report 12): the 808 styles' kick in the 808's key too.
                 s.family in setOf("House", "Techno") || s.id in StudioDrums.BASS_808 -> assertEquals(s.id, PadVoice.KICK_STUDIO, kick?.kind)

@@ -934,11 +934,12 @@ private fun Grid(
         vScroll.scrollTo(if (top == null) ((high - 76) * rowPx).roundToInt() else ((high - top - 1).coerceAtLeast(0) * rowPx).roundToInt())
     }
     LaunchedEffect(lit) { if (lit != null) { kotlinx.coroutines.delay(2600); lit = null } }
-    val litPulse = if (lit != null) {
-        androidx.compose.animation.core.rememberInfiniteTransition(label = "tuto_note").animateFloat(
-            0f, 1f, androidx.compose.animation.core.infiniteRepeatable(androidx.compose.animation.core.tween(450), androidx.compose.animation.core.RepeatMode.Reverse), label = "tuto_note_pulse",
-        )
-    } else null
+    // ANIM-8: the lit note's ring beats from a loop of its own, drawn on a layer of its own (below).
+    val litPulse = remember { androidx.compose.runtime.mutableFloatStateOf(0f) }
+    LaunchedEffect(lit) {
+        litPulse.floatValue = 0f
+        if (lit != null) rollPulseLoop(litPulse)
+    }
     var drag by remember { mutableStateOf<Pair<Note, Note>?>(null) }
     var box by remember { mutableStateOf<Pair<Offset, Offset>?>(null) }
     var groupMove by remember { mutableStateOf<Pair<Int, Int>?>(null) }  // (ticks, semitones) while dragging a selection
@@ -1236,13 +1237,6 @@ private fun Grid(
                     drawRoundRect(tutoHint.copy(alpha = 0.22f), o, sz, CornerRadius(4f))
                     drawRoundRect(tutoHint, o, sz, CornerRadius(4f), style = Stroke(2.dp.toPx(), pathEffect = dash))
                 }
-                // « Je le fais »: the next one to touch, lit (a ring that beats).
-                lit?.let { h ->
-                    val (o, sz) = noteRect(h)
-                    val grow = 3.dp.toPx() + 3.dp.toPx() * (litPulse?.value ?: 0f)
-                    drawRoundRect(tutoHint.copy(alpha = 0.95f - 0.4f * (litPulse?.value ?: 0f)), Offset(o.x - grow, o.y - grow), Size(sz.width + 2 * grow, sz.height + 2 * grow),
-                        CornerRadius(6.dp.toPx()), style = Stroke(3.dp.toPx()))
-                }
                 val dragging = drag
                 val group = groupMove
                 clip.notes.forEach { n ->
@@ -1263,6 +1257,20 @@ private fun Grid(
                     drawRect(selColor.copy(alpha = 0.15f), tl, sz)
                     drawRect(selColor, tl, sz, style = Stroke(2f))
                 }
+            }
+            // « Je le fais »: the next one to touch, lit (a ring that beats). ANIM-8: on a layer of its own, its beat read
+            // as it is drawn: the grid under it is not drawn again at each step of the beat.
+            lit?.let { h ->
+                androidx.compose.foundation.layout.Spacer(
+                    Modifier.matchParentSize().graphicsLayer().drawBehind {
+                        val k = litPulse.floatValue
+                        val o = Offset(h.start / TICK.toFloat() * stepPx, (high - h.pitch) * rowPx + 1f)
+                        val sz = Size((h.length / TICK.toFloat() * stepPx).coerceAtLeast(4f), rowPx - 2f)
+                        val grow = 3.dp.toPx() + 3.dp.toPx() * k
+                        drawRoundRect(tutoHint.copy(alpha = 0.95f - 0.4f * k), Offset(o.x - grow, o.y - grow), Size(sz.width + 2 * grow, sz.height + 2 * grow),
+                            CornerRadius(6.dp.toPx()), style = Stroke(3.dp.toPx()))
+                    },
+                )
             }
             // The play line on a layer of its own, read as it is drawn: the grid under it is not
             // drawn again at each step (audit 16).
@@ -1677,4 +1685,21 @@ private object KeepHeaderInSight : NestedScrollConnection {
 
     override suspend fun onPostFling(consumed: Velocity, available: Velocity): Velocity =
         if (available.y < 0f) Velocity(0f, available.y) else Velocity.Zero
+}
+
+/** The lit note's beat [ms] into it: from 0 up to 1 and back down in [periodMs] each way (a triangle). */
+internal fun rollPulseValue(ms: Float, periodMs: Int = 450): Float {
+    val phase = (ms / periodMs).mod(2f)
+    return if (phase <= 1f) phase else 2f - phase
+}
+
+/** Runs the lit note's beat into [out] until cancelled. */
+internal suspend fun rollPulseLoop(out: androidx.compose.runtime.MutableFloatState, periodMs: Int = 450) {
+    var start = Long.MIN_VALUE
+    while (true) {
+        com.pocketstudio.ui.withInfiniteMovingFrame { t ->
+            if (start == Long.MIN_VALUE) start = t
+            out.floatValue = rollPulseValue((t - start) / 1e6f, periodMs)
+        }
+    }
 }

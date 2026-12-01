@@ -167,5 +167,7 @@
   "Kit : tous les sons de batterie sur tes pads (kick, caisse claire, charley…).": "الطقم: كل أصوات الطبول على لوحاتك (الكيك، السنير، الهاي هات…).",
   "Vélocité : la force d'une note, du plus doux au plus fort.": "قوة العزف: شدة النغمة، من الأهدأ إلى الأقوى.",
   "LUFS : la mesure du volume qu'on entend ; plus le chiffre est près de 0, plus c'est fort.": "LUFS: مقياس علوّ الصوت كما نسمعه؛ كلما اقترب الرقم من 0 كان أعلى.",
-  "Streaming : la musique écoutée en ligne (Spotify, Deezer, YouTube…), qui baisse le son des morceaux trop forts.": "البث: الموسيقى المسموعة عبر الإنترنت (Spotify وDeezer وYouTube…)، وهو يخفض صوت الأغاني المرتفعة جدًا."
+  "Streaming : la musique écoutée en ligne (Spotify, Deezer, YouTube…), qui baisse le son des morceaux trop forts.": "البث: الموسيقى المسموعة عبر الإنترنت (Spotify وDeezer وYouTube…)، وهو يخفض صوت الأغاني المرتفعة جدًا.",
+  "Il reste à adoucir des coups : appui long sur le coup, puis « Doux ».": "ما زالت بعض الضربات بحاجة إلى تليين: اضغط مطوّلًا على الضربة، ثم «ناعم».",
+  "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "ما زالت بعض النوتات بحاجة إلى تليين: في شريط «قوة الضربة» تحت الشبكة، اسحب للأسفل تحت كل نوتة ناعمة."
 }

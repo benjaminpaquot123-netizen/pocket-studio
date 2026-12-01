@@ -604,23 +604,21 @@ fun ShareSheetContent(
             androidx.compose.foundation.layout.Box(
                 Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(SCROLL_FADE).testTag("scroll_hint_fade"),
             )
-            // Tour 11, MISC-04: the fade alone did not say a button waited below. A hint in words, on the fade's band
-            // (what lies there is faded already), and a touch on it brings the rest up.
-            val scope = androidx.compose.runtime.rememberCoroutineScope()
-            Text(
-                "↓ " + tr("La suite"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold, color = Neon.TextPrimary, maxLines = 1,
-                modifier = Modifier.align(Alignment.BottomCenter)
-                    .clip(androidx.compose.foundation.shape.RoundedCornerShape(50)).background(Neon.SurfaceHigh)
-                    .clickable(role = androidx.compose.ui.semantics.Role.Button, onClickLabel = tr("Faire défiler")) {
-                        scope.launch { scroll.animateScrollTo(scroll.maxValue) }
-                    }
-                    .padding(horizontal = 12.dp, vertical = 2.dp).testTag("share_more_below"),
-            )
         }
     }
-        // Testers (lot « tuto 4 »): M4A or WAV stays in sight with « Partager » (a short page, the tutorial's
-        // panel under it, cut the chips in half at the scroll's edge).
-        if (!cramped) FormatChips(ui, actions, Modifier.padding(horizontal = 20.dp))
+        // Tour 11, MISC-04: the fade alone did not say a button waited below. A hint in words, and a touch on it brings
+        // the rest up. Correctif RER: on the fade's band it lay over the last line in sight (what scrolls ends where a
+        // line ends, [snapHeight]), took its touches and counted as a control nobody explained. It has a line of its
+        // own now, under what scrolls, kept while the sheet scrolls at all (no jump at the end), empty at the end.
+        val hint: @Composable () -> Unit = { MoreBelowHint(scroll) }
+        if (!cramped) {
+            // Testers (lot « tuto 4 »): M4A or WAV stays in sight with « Partager » (a short page, the tutorial's
+            // panel under it, cut the chips in half at the scroll's edge).
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                if (scroll.maxValue > 0) hint()
+                FormatChips(ui, actions, Modifier.padding(horizontal = 20.dp))
+            }
+        } else if (scroll.maxValue > 0) hint()
         ui.rightsProject?.let { com.pocketstudio.app.remix.RightsLine(it, Modifier.padding(horizontal = 20.dp, vertical = 4.dp)) }
         Button(
             onClick = actions.share, enabled = ui.name.isNotBlank() && !ui.running,
@@ -637,6 +635,27 @@ fun ShareSheetContent(
         // without scrolling in both modes (it was the last line of what scrolls, drawn as a plain sentence).
         MyExportsButton("share_my_exports", Modifier.padding(horizontal = 20.dp), compact = short)
     }
+    }
+}
+
+/** « ↓ La suite », on its own line under what scrolls: while more waits below, a touch brings the rest up. */
+@Composable
+private fun MoreBelowHint(scroll: androidx.compose.foundation.ScrollState) {
+    androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth().height(24.dp), contentAlignment = Alignment.Center) {
+        if (!scroll.canScrollForward) return@Box
+        val scope = androidx.compose.runtime.rememberCoroutineScope()
+        Text(
+            "↓ " + tr("La suite"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold, color = Neon.TextPrimary, maxLines = 1,
+            modifier = Modifier.height(24.dp)
+                .clip(androidx.compose.foundation.shape.RoundedCornerShape(50)).background(Neon.SurfaceHigh)
+                .clickable(role = androidx.compose.ui.semantics.Role.Button, onClickLabel = tr("Faire défiler")) {
+                    scope.launch { scroll.animateScrollTo(scroll.maxValue) }
+                }
+                .padding(horizontal = 12.dp, vertical = 2.dp).testTag("share_more_below")
+                // Its own words (« La suite », « Faire défiler ») say what it does, as a notice's sentence explains its
+                // button (HelpAbout): no « ? » to add (ScreenScanTest census, HELP).
+                .semantics { set(com.pocketstudio.ui.HelpAbout, listOf("share_more_below")) },
+        )
     }
 }
 

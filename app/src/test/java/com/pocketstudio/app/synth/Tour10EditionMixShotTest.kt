@@ -1,14 +1,6 @@
 package com.pocketstudio.app.synth
 
-import androidx.compose.ui.semantics.SemanticsNode
-import androidx.compose.ui.test.onAllNodesWithTag
-import androidx.compose.ui.test.onRoot
-import com.pocketstudio.app.human.HumanTester
 import com.pocketstudio.app.human.SeatOptions
-import com.pocketstudio.app.tuto.TutoHints
-import com.pocketstudio.model.Note
-import com.pocketstudio.model.NoteClip
-import com.pocketstudio.model.track
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Test
@@ -34,6 +26,6 @@ class Tour10EditionMixShotTest : Tour10EditionShots("t10-t35") {
         act("attends 1")
         noFeedbackBubble()
         shot(File("screenshots/tour10/mix_pro_360_200_fr.png"))
-        assertTrue("the Mix is not on screen:\n" + screenLines().joinToString("\n"), reachTag("tab_Mix") != null)
+        assertTrue("the Mix is not on screen:\n" + screenLines().joinToString("\n"), screenLines().any { "Volumes" in it })
     }
 }

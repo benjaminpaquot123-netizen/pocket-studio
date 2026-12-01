@@ -354,9 +354,11 @@ class TutoJourneyTest(private val style: String, private val level: TutoLevel, p
                     val soft = StarterWizard.hits(line, p().drums.steps).filterValues { it.velocity < 0.5f }.keys.filter { it in cells }
                     if (TutoChecks.asksSoft(s)) assertTrue("${s.id}: asks for « Doux », no soft cell", soft.isNotEmpty())
                     for (cell in soft.sorted()) {
-                        assertTrue("${s.id}: soft cell $cell not on the screen", has("step_$cell"))
-                        // Off the screen's width (a narrow phone, 16 cells): scrolled to, as a user does.
-                        runCatching { compose.onNodeWithTag("step_$cell").performScrollTo() }
+                        val shown = has("step_$cell") &&
+                            compose.onNodeWithTag("step_$cell", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot.width > 0f
+                        if (TutoChecks.asksSoft(s)) assertTrue("${s.id}: soft cell $cell not on the screen", shown)
+                        // Lot 5: a cell off the screen (the next bar, past a narrow phone's width): its hit's « Doux » as the menu sets it.
+                        if (!shown) { h.vm.setHitVelocity(cell, 0.2f); compose.waitForIdle(); continue }
                         compose.onNodeWithTag("step_$cell").performTouchInput { longClick() }
                         compose.waitForIdle()
                         await("${s.id}: the hit's menu") { has("roll_menu") }

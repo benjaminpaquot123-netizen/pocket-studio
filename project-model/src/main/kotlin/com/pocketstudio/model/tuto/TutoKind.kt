@@ -459,14 +459,18 @@ internal class Notes(val role: String) : TutoKind {
     private fun onTrack(p: Project, target: TutoTarget, level: TutoLevel?): Pair<Project, Int>? =
         ensureTrack(p, role, target)?.let { (q, id) -> (if (trackFor(p, role) == null) insertsLeft(q, id, role, target, level) else q) to id }
 
-    override fun done(step: TutoStep, p: Project, target: TutoTarget, armed: Any?) = target.roleNotes(role)?.let { wanted ->
+    override fun done(step: TutoStep, p: Project, target: TutoTarget, armed: Any?) = matches(step, p, target, softChecked(step, target))
+
+    /** The dotted notes written in a part; [soft]: its soft notes played softer too ([TutoChecks.notesNuanced]). */
+    fun matches(step: TutoStep, p: Project, target: TutoTarget, soft: Boolean): Boolean = target.roleNotes(role)?.let { wanted ->
         trackFor(p, role)?.let { id ->
             val until = if (step.length <= 0) null else step.length * NoteClip.TICKS_PER_STEP
+            val mine = own(step, wanted.notes)
             // Judged part by part (review of 0.22.1): laid together, the Drop 2's moved bass or the user's notes
             // in another part counted as wrong notes, and the step written right could never be done again.
             p.allScenes.indices.map { sceneNotes(p, it, id) }.filter { it.isNotEmpty() }
                 .ifEmpty { listOf(p.track(id).notes.notes) }
-                .any { notesExact(it, own(step, wanted.notes), wanted.notes, until) }
+                .any { notesExact(it, mine, wanted.notes, until) && (!soft || TutoChecks.notesNuanced(it, mine)) }
         }
     } ?: false
 

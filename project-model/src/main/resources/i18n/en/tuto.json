@@ -168,5 +168,6 @@
   "Vélocité : la force d'une note, du plus doux au plus fort.": "Velocity: how hard a note is played, from softest to loudest.",
   "LUFS : la mesure du volume qu'on entend ; plus le chiffre est près de 0, plus c'est fort.": "LUFS: the measure of how loud a song sounds; the closer the number is to 0, the louder.",
   "Streaming : la musique écoutée en ligne (Spotify, Deezer, YouTube…), qui baisse le son des morceaux trop forts.": "Streaming: music played online (Spotify, Deezer, YouTube…), which turns down songs that are too loud.",
-  "Il reste à adoucir des coups : appui long sur le coup, puis « Doux ».": "Some hits still need to be softer: hold the hit, then “Soft”."
+  "Il reste à adoucir des coups : appui long sur le coup, puis « Doux ».": "Some hits still need to be softer: hold the hit, then “Soft”.",
+  "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "Some notes still need to be softer: in the “Velocity” lane under the grid, drag down under each soft note."
 }

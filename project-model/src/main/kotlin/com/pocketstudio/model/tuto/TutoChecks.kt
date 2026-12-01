@@ -856,6 +856,8 @@ object TutoChecks {
      */
     fun onlySoftnessMissing(step: TutoStep, p: Project, target: TutoTarget): Boolean {
         val c = step.check
+        val kind = TutoKind.of(c)
+        if (kind is Notes) return softChecked(step, target) && !done(step, p, target) && kind.matches(step, p, target, soft = false)
         if (!c.startsWith("lane:") || !softChecked(step, target) || done(step, p, target)) return false
         val arg = argOf(c)
         val line = target.line(arg, partOf(step)) ?: return false
@@ -896,6 +898,26 @@ object TutoChecks {
             d = d.setHit(lane, s, true, h.velocity).withSpread(lane, s, h.repeats, h.span)
         }
         return p.copy(drums = d).takeIf { hasTriplet(d, setOf(lane)) }
+    }
+
+    /** A wanted note this much softer than the line's loudest is one of its soft notes ([notesNuanced]). */
+    internal const val NOTE_NUANCE = 0.15f
+
+    /** Played, a soft note is at least this much softer than the loudest of the loud ones ([notesNuanced]). */
+    internal const val NOTE_SOFTER = 0.1f
+
+    /**
+     * Tuto restes 2 (the drums' soft hits for notes): the soft notes of [wanted] (softer than its loudest by
+     * [NOTE_NUANCE]) played in [mine] softer, by [NOTE_SOFTER], than the loudest of its loud ones. Relative, so
+     * lowering the soft notes or raising the loud ones both do. True when [wanted] has no nuance.
+     */
+    internal fun notesNuanced(mine: List<Note>, wanted: List<Note>): Boolean {
+        val top = wanted.maxOfOrNull { it.velocity } ?: return true
+        val (soft, loud) = wanted.partition { it.velocity <= top - NOTE_NUANCE }
+        if (soft.isEmpty() || loud.isEmpty()) return true
+        val played = mine.groupBy { it.pitch to it.start }.mapValues { (_, same) -> same.maxOf { it.velocity } }
+        val loudest = loud.mapNotNull { played[it.pitch to it.start] }.maxOrNull() ?: return false
+        return soft.all { w -> played[w.pitch to w.start]?.let { it <= loudest - NOTE_SOFTER } ?: false }
     }
 
     /** The notes [mine] hold every one of [wanted] (its pitch, its start): the dotted notes all written. */

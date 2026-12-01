@@ -17,7 +17,9 @@ import org.junit.Test
  * « Montre-moi » changes some strength, and with every strength put back to plain the step is not done.
  */
 class Tour10L6VelocityTest {
-    private val velocityRe = Regex("""vélocité|doux|douce|plus fort|accent|nuance""", RegexOption.IGNORE_CASE)
+    /** Words about the sound, not the strength: liquid_dnb « pompe douce » (the side-chain), afro_house « doux et sans clic » (the kick's tone). */
+    private val timbre = setOf("liquid_dnb/bass_do", "afro_house/kick_do")
+    private val velocityRe = Regex("""vélocité|\bdoux\b|\bdouces?\b|plus forts?\b|accent|nuance""", RegexOption.IGNORE_CASE)
 
     private fun strengths(p: Project): Map<String, Float> {
         val m = HashMap<String, Float>()
@@ -61,7 +63,7 @@ class Tour10L6VelocityTest {
                 val from = p
                 val o = TutoPlay.play(s, p, target, level)
                 p = o.project
-                if (o.end != End.Done || o.before == null || !velocityRe.containsMatchIn(s.textFor(level))) continue
+                if (o.end != End.Done || o.before == null || "$style/${s.id}" in timbre || !velocityRe.containsMatchIn(s.textFor(level))) continue
                 if (flat.drop(flat.indexOf(s) + 1).any { it.check.startsWith("velocity") }) continue
                 val start = o.before ?: from
                 val was = strengths(start)

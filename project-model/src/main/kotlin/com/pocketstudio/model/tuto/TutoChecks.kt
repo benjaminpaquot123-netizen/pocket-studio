@@ -810,7 +810,8 @@ object TutoChecks {
         // more than the dotted cells; one there is crossed out on the grid ([toErase]) until it is taken away.
         if (!(mine.containsAll(wanted.keys) && (mine - wanted.keys).isEmpty())) return false
         // Tour 6, T3: a step that asks for « Doux » wants its soft cells soft (« Doux » or « Moyen »), not at 100 %.
-        if (soft && wanted.any { (s, h) -> h.velocity < SOFT_VELOCITY && (hits[s]?.velocity ?: 1f) > SOFT_VELOCITY }) return false
+        // Tour 10, V3: a line's soft 'x' is 0.6, above SOFT_VELOCITY: such a cell played at full strength is not soft either.
+        if (soft && wanted.any { (s, h) -> h.velocity < SOFT_LINE && (hits[s]?.velocity ?: 1f) > SOFT_LINE }) return false
         // "lane:hat:rolls": each roll of the line (trap's hats, a « 3 »: three hits in one cell) rolled there too.
         return !rolls || wanted.all { (s, h) -> (h.repeats < 2 || (hits[s]?.repeats ?: 1) == h.repeats) && (hits[s]?.span ?: 1) == h.span }
     }
@@ -823,6 +824,9 @@ object TutoChecks {
 
     /** A hit this soft or softer is « doux » (the force menu's « Doux » 0.2 and « Moyen » 0.5; a line's 'o' is 0.35). */
     internal const val SOFT_VELOCITY = 0.5f
+
+    /** Tour 10, V3: a line's cell under this is a soft one (its 'x' 0.6, its 'o' 0.35), and a played hit over it is not. */
+    internal const val SOFT_LINE = 0.7f
 
     /**
      * A drum step that names the « Doux » button in every level's words (« appui long dessus, puis « Doux » »): its

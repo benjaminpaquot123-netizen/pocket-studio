@@ -167,7 +167,7 @@ object TutoPlay {
         val soft = "« Doux »" in step.textFor(level)
         val rolls = c.endsWith(":rolls")
         return com.pocketstudio.model.StarterWizard.hits(line, steps)
-            .filter { (_, h) -> (soft && h.velocity < TutoChecks.SOFT_VELOCITY) || (rolls && (h.repeats > 1 || h.isTriplet)) }.keys
+            .filter { (_, h) -> (soft && h.velocity < TutoChecks.SOFT_LINE) || (rolls && (h.repeats > 1 || h.isTriplet)) }.keys
     }
 
     /**

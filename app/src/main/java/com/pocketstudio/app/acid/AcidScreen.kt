@@ -628,11 +628,11 @@ private fun NoteKeys(selected: Int, english: Boolean, onPick: (Int) -> Unit) {
     }
 }
 
-/** The section title's bar, its « ? » and a little air: the room a [SectionLabel] takes beside its words. */
-private val TITLE_EXTRAS = 64.dp
+/** The section title's bar and its gap (12 dp), its chevron and « ? » (43 dp): the room a [SectionLabel] takes beside its words. */
+private val TITLE_EXTRAS = 56.dp
 
-/** A filter chip's padding and the gap before it, beside its label's words. */
-private val CHIP_EXTRAS = 40.dp
+/** A filter chip's padding beside its label's words (32 dp) and a hair of air. */
+private val CHIP_EXTRAS = 34.dp
 
 @Composable
 private fun textWidth(text: String, style: androidx.compose.ui.text.TextStyle): androidx.compose.ui.unit.Dp {

@@ -29,7 +29,11 @@ object AacEncoder {
      * its last frame to 1024: decoded, an M4A lasted about 0.06 s more than its WAV. How many of the
      * WAV's [total] frames go in so the decoded file lasts as long as the WAV (within half a frame).
      */
-    fun framesToFeed(total: Long): Long = total
+    fun framesToFeed(total: Long): Long = (total - PRIMING_FRAMES - AAC_FRAME / 2).coerceAtLeast(0)
+
+    /** An AAC-LC encoder's own priming (Android's encoders: 2048 frames), and one AAC frame. */
+    const val PRIMING_FRAMES = 2048L
+    const val AAC_FRAME = 1024L
 
     /** The gain that brings a source with this true peak (dBTP) under [CEILING_DBTP]; 1 when it already is. */
     fun headroomGain(truePeakDb: Double?, ceiling: Float = CEILING_DBTP): Float =

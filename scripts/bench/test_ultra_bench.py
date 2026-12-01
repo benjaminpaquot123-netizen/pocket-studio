@@ -2850,8 +2850,18 @@ def expected_classes(d):
           "the classes the self-test expects, by pass:\n" + "\n".join(out))
     repo = os.path.dirname(os.path.dirname(HERE))
     out = run(script, "--root", repo)
-    check("banc com.pocketstudio.app.human.Tour5AppProof2Test\n" in out and "defauts com.pocketstudio.app.padlive.ChallengeControllerTest\n" in out,
-          "the real list holds Tour5AppProof2Test and ChallengeControllerTest:\n" + out)
+    # The « defauts » pass lists whatever still carries a @KnownDefect; once every known defect is fixed it is empty,
+    # so the real list is only checked against the classes that carry one today.
+    known = []
+    for top, _, files in os.walk(os.path.join(repo, "app", "src", "test")):
+        for name in files:
+            if name.endswith(".kt"):
+                with open(os.path.join(top, name), encoding="utf-8") as f:
+                    if re.search(r"^\s*@KnownDefect\(", f.read(), re.M):
+                        known.append(name[:-3])
+    check("banc com.pocketstudio.app.human.Tour5AppProof2Test\n" in out
+          and all(re.search(r"^defauts \S+\." + k + "$", out, re.M) for k in known),
+          "the real list holds Tour5AppProof2Test and every class carrying a @KnownDefect:\n" + out)
     with open(os.path.join(HERE, "selftest.sh"), encoding="utf-8") as f:
         portal = f.read()
     check("selftest-attendus.py" in portal and "run_tests defauts" in portal, "selftest.sh takes its list there and runs the « defauts » pass")

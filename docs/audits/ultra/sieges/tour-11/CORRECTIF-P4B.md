@@ -49,3 +49,12 @@ Phrase utilisateur : « en revenant sur Mes projets, mes autres projets sont tou
 - e5926daf rouge: project list read once, stale while the first project waits
 - a23ab847 vert: project list read once, stale while the first project waits
 - 29d02a6c review: projects loading never ends before the first project's clean-up
+
+## Correctif 2 (CI 46727126553, tranche 2/6)
+
+- **Rouge** : `Coquille2SeatTest#p5_aProjectsListStillLoadingIsWaitedForBeforeItsRowIsTouched` et `#p5_aProjectsListHeldInRealTimeIsWaitedFor`, « the list is not held, nothing is proven » ; reproduit en local (2 tests, 2 échecs).
+- **Cause** : depuis le correctif 1, le modèle lit la liste dès sa création. Le crochet `beforeOperationForTest`, posé après, ne retient que la lecture suivante ; la liste déjà affichée, « Chargement de la liste… » n'apparaît plus (il ne s'affiche que liste vide).
+- **Choix** : côté test. `ProjectsViewModel.listNotReadYetForTest()` remet le modèle dans l'état d'un modèle tout juste créé (liste pas lue, « chargement ») ; les deux tests l'appellent avec le crochet, puis ouvrent « Mes projets ». La lecture demandée par l'écran passe par le crochet (600 ms ou 40 s) : la liste est réellement tenue, l'assertion reste entière. L'appli ne change pas (pas de « chargement » à chaque ouverture de l'écran).
+- **Relecture neuve** : OK ; risque d'instabilité relevé (une opération déjà en cours pouvait relire la liste par-dessus l'état forcé) : le forçage passe par la file des opérations, dans l'ordre, sans le crochet. Classe Coquille2 rejouée : 11 verts.
+- **Commits** : 9ee9a9ea (vert ; pas de test neuf, le rouge est celui des deux tests existants), puis « Fresh review of correctif P4b-2 ».
+- **Tests** : les 2 tests visés verts ; `Coquille2SeatTest` 12 (11 verts, `drive` sauté comme toujours) ; `ProjectsListWhileSavesCloseTest` 3 verts ; `ScenariosVraisEcransTabletteTest#theSongIsLeftWhilePlayingForAnotherProjectThenComesBackIntact` vert ; `ProjectSwitchLoopTest.twentyFiveProjectSwitchesNeverCrash` vert.

@@ -60,6 +60,14 @@ class Scenarios(
     private val t = ToutTester(j, sonde, appli, carnet, captures, ecouteMs, ecran)
     private val ts = ToutTester(j, sonde, appli, carnet, captures, styleEcouteMs, ecran)
 
+    /** Tour 10's checks and new scenarios ([ScenariosTour10]); their delegated gestures come back to [travail]. */
+    private val t10 = ScenariosTour10(
+        j, sonde, carnet, ecran, texte,
+        auStudio = { auStudio() }, auChoix = { e.allerAuChoix() }, jouer = { e.lancerLecture() }, arreter = { e.arreter() },
+        retour = { appli.retour() }, orienter = { appli.orienter(it) },
+        deleguer = { id, g -> (travail(Scenario(id, "", NIVEAU_MESURE, 0, geste = g)) ?: error("geste inconnu : $g"))() },
+    )
+
     /** Each scenario's work (its gestures and its oracle), by its id. */
     private val travaux: Map<String, () -> String> = mapOf(
         DEBUTANT to { debutant() },
@@ -129,6 +137,7 @@ class Scenarios(
 
     /** A scenario's work: its own ([travaux]), else the one its table line describes ([Scenario.geste]). */
     private fun travail(s: Scenario): (() -> String)? {
+        t10.travail(s)?.let { return it }
         travaux[s.id]?.let { return it }
         val g = s.geste?.split(':') ?: return null
         val a = g.getOrNull(1).orEmpty()
@@ -2213,7 +2222,7 @@ class Scenarios(
         ) + tables()
 
         /** Every scenario the bench knows: the full pack's, then the two parts of v11's and of v12's (their ids are their own). */
-        val TOUTES: List<Scenario> get() = LISTE + V11_PARTIE_1_LISTE + V11_PARTIE_2_LISTE + PARTIE_1_LISTE + PARTIE_2_LISTE
+        val TOUTES: List<Scenario> get() = LISTE + V11_PARTIE_1_LISTE + V11_PARTIE_2_LISTE + PARTIE_1_LISTE + PARTIE_2_LISTE + ScenariosTour10.LISTE
 
         /** [LISTE] as steps without work (to read a logbook). */
         /** The screens a scenario starts from: the studio (its bar, or its rail lying down), the welcome, the projects. */

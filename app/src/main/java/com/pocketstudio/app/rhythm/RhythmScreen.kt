@@ -1023,7 +1023,11 @@ private fun StepGrid(
                             if (mark.isNotEmpty()) {
                                 // Audit final (22): on its own dark backing, readable over the hit's colour
                                 // as over the empty top of a soft hit (dark ink there was 1.3:1).
-                                Text(mark, style = MaterialTheme.typography.labelSmall, color = Neon.TextPrimary,
+                                // Tour 11, lot R, A4-L2: one line, shrunk to the cell (« 50 / % » at 130 % on a 360 dp phone).
+                                val small = MaterialTheme.typography.labelSmall
+                                Text(mark, style = small, color = Neon.TextPrimary, maxLines = 1,
+                                    autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(
+                                        minFontSize = small.fontSize * 0.6f, maxFontSize = small.fontSize, stepSize = 0.5.sp),
                                     modifier = Modifier.align(Alignment.TopCenter).padding(top = 2.dp)
                                         .background(Color.Black.copy(alpha = 0.6f), RoundedCornerShape(4.dp)).padding(horizontal = 3.dp))
                             }
@@ -1634,7 +1638,7 @@ internal fun stepState(hit: com.pocketstudio.model.Hit?): String {
         hit.isSpread -> force + ", " + tr("triolet, %1\$d coups sur %2\$d cases", hit.repeats, hit.span)
         hit.repeats > 1 -> force + ", " + tr("%d répétitions", hit.repeats)
         else -> force
-    }
+    } + (hit.chance.takeIf { it < 100 }?.let { ", " + tr("Chance de jouer") + " " + percent(it) } ?: "")
 }
 
 private fun panShort(pan: Float) = if (pan < 0f) tr("G") else tr("D")

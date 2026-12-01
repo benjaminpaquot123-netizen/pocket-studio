@@ -5,8 +5,6 @@ import com.pocketstudio.ui.ScaledAlertDialog
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
@@ -1310,7 +1308,8 @@ private fun LivePadCell(
     val haptics = LocalHapticFeedback.current
     val shape = RoundedCornerShape(9.dp)
     // A track playing an empty cell: nothing lights up there.
-    val lit = animateFloatAsState(if (playing && hasContent) 1f else 0f, tween(220), label = "pad-lit")
+    // Lot 4 ÉCRANS: fades on the shared grid of what moves, as every pad light (not at every vsync).
+    val lit = com.pocketstudio.ui.rememberMovingFade(if (playing && hasContent) 1f else 0f, 220, 220)
     val color = c.color
     val clock = look.clock
     val showDot = !hasContent && !pending && mark == CellMark.None && !hint
@@ -1733,11 +1732,14 @@ internal fun blinkValue(ms: Float, low: Float, periodMs: Int): Float {
     return 1f + (low - 1f) * k
 }
 
-/** Runs a blink into [out] until cancelled. */
+/**
+ * Runs a blink into [out] until cancelled, on the shared grid of what moves (about 30 a second): on an infinite
+ * transition it took a new value at every vsync (lot 4 ÉCRANS, Live 100 % slow frames).
+ */
 internal suspend fun blinkLoop(out: androidx.compose.runtime.MutableFloatState, low: Float, periodMs: Int) {
     var start = Long.MIN_VALUE
     while (true) {
-        androidx.compose.animation.core.withInfiniteAnimationFrameNanos { t ->
+        com.pocketstudio.ui.withInfiniteMovingFrame { t ->
             if (start == Long.MIN_VALUE) start = t
             out.floatValue = blinkValue((t - start) / 1e6f, low, periodMs)
         }

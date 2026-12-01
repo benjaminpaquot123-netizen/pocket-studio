@@ -664,8 +664,9 @@ fun TutoPanel(
     // Tour 11 (TUTO-G4, G5, V4, D06b; sweep: fr, de, ja on 360 dp at 100 and 130 %, a foldable at 200 %): with cells to
     // touch on the grid in sight, the open panel (406 dp at 100 % with the kit offer) covered every row of them. Measured
     // over the screen's least room ([TUTO_SCREEN_LEAST], unscaled: the cells keep their size), it lets go one stage at a
-    // time ([cellShed]): 1, the kit offer, « Pourquoi ? » and the example's row; 2, its head and the words to two lines
-    // (they scroll, « Lire la suite »); 3 (on arrival only), it shows its compact row, « Déplier » there gives it whole.
+    // time ([cellShed]): 1, the kit offer and « Pourquoi ? »; 2, its head and the words to two lines (they scroll,
+    // « Lire la suite »); 3, it shows its compact row, « Déplier » there gives it whole. Read on (« Lire la suite »), it
+    // starts again whole and sheds nothing: the instruction and the kit offer are read whole (Tour 7 D14).
     var cellShed by remember(step.id, ui.open, ui.progress.level, readAll) { mutableIntStateOf(0) }
     var cellLetOpen by remember(step.id, ui.progress.level) { mutableStateOf(false) }
     // Tour 9 (portal, L13): the kit offer pinned under the words raises the panel's cap on every step (F016: the map's
@@ -752,14 +753,12 @@ fun TutoPanel(
     ) {
         Column(
             Modifier.then(if (reading) Modifier.heightIn(max = reach) else Modifier)
-                // Read on (« Lire la suite ») over the cells: the words page on under the screen's least room (G5).
-                .then(if (cellGuard && readAll && cellShed >= 2) Modifier.heightIn(max = leastRoom) else Modifier)
                 .then(if (holding) Modifier.height(with(density) { held.toDp() }) else Modifier)
                 .onSizeChanged {
                     if (!compact && it.height > 0) fullHeight = it.height
                     // Reading (D14), the panel takes the words' height as it comes: it is held again once « Réduire »d.
                     if (ui.open && held == 0 && it.height > 0 && ui.demo == null && !end && !reading) held = it.height
-                    if (cellGuard && it.height > cellPx + 1 && cellShed < (if (readAll) 2 else 3)) cellShed++
+                    if (cellGuard && !readAll && it.height > cellPx + 1 && cellShed < 3) cellShed++
                 }
                 .padding(horizontal = 14.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -994,7 +993,7 @@ fun TutoPanel(
             // Control « tuto2 »: unfolded by « Lire la suite », the panel covers the cells to touch: « Réduire » gives them back.
             if (readAll) LessWords { readAll = false }
             }
-            ActionBar(ui, canShow, actions, mine, minePlaying, mineFirst, few = shedAt >= 3 || cellShed >= 1)
+            ActionBar(ui, canShow, actions, mine, minePlaying, mineFirst, few = shedAt >= 3)
         }
     }
 }

@@ -83,6 +83,8 @@ class ProjectsListWhileSavesCloseTest {
         } finally {
             saving.complete(Unit)
             CurrentProject.set(app, com.pocketstudio.app.rhythm.RhythmViewModel.PROJECT_ID)
+            // Its clean-up ended before the next test (the first project then forgotten, the saves idle).
+            within(15_000) { CurrentProject.pendingStarter(app) == null }
         }
     }
 

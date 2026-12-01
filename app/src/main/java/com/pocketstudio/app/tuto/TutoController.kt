@@ -430,7 +430,7 @@ class TutoController(
             // Testers (lot « tuto 3 »): the filter's « Coupure » is in the sound's settings, not in its ready-made sounds.
             // Testers (lot « tuto 4 »): the very knob it names, the advanced ones unfolded (« Glissé » was 5 scrolls down).
             // Testers (lot « tuto 5 »): only the knobs still to turn (a second « Je le fais » showed « Épaisseur », done, not « Glissé »).
-            c.startsWith("changed:synth:") -> TutoChecks.trackFor(p, c.removePrefix("changed:synth:").substringBefore(':'))?.let { TutoGo(settings = it, spot = spot, knobs = knobsLeft(c, p, it)) } ?: plain
+            c.startsWith("changed:synth:") -> TutoChecks.trackFor(p, c.removePrefix("changed:synth:").substringBefore(':'))?.let { TutoGo(settings = it, spot = spot, knobs = knobsLeft(s, p)) } ?: plain
             // Testers (lot « tuto 5 »): the roll goes on the snare, in the Montée's last bar: that pad and that page.
             c == "fill" -> TutoGo(GuideOpen(s.spot, s.target), TutoChecks.laneOf(TutoChecks.fillRole(s)), spot = spot, bar = (p.drums.steps / p.stepsPerBar.coerceAtLeast(1) - 1).coerceAtLeast(0))
             // A send or an effect: the effects box of the first strip the step still has to do (lot « tuto 4 »: the
@@ -460,19 +460,13 @@ class TutoController(
         else -> null
     }
 
-    /** The knobs of a "changed:synth:…" step not turned up yet since it began (all of them when none is, or no baseline). */
-    private fun knobsLeft(c: String, p: Project, track: Int): List<Int> {
-        val all = knobsOf(c)
-        val b = base() as? List<*>
-        val now = p.track(track)
-        val synth = b?.getOrNull(0) as? com.pocketstudio.model.SynthPatch ?: return all
-        val before = now.copy(synth = synth, plaits = b.getOrNull(1) as? com.pocketstudio.model.PlaitsPatch ?: now.plaits)
-        // The knob as the track's sound has it (a Plaits « Analogique + filtre »: its own cutoff and resonance).
-        return all.filter { k ->
-            val v = TutoChecks.knobValue(now, k) ?: return@filter true
-            v < (TutoChecks.knobValue(before, k) ?: v) + KNOB_TURNED && v < 0.95f
-        }.ifEmpty { all }
-    }
+    /**
+     * The knobs of a "changed:synth:…" step not turned up yet since it began (all of them when none is, or no baseline).
+     * Tour 10, D07: the same « au moins +15 » the tick asks ([TutoChecks.knobsShort]), not +5: the glide turned up 8 left
+     * the screen without its ring while the step stayed open.
+     */
+    private fun knobsLeft(s: TutoStep, p: Project): List<Int> =
+        TutoChecks.knobsShort(s, p, base()).map { it.first }.ifEmpty { knobsOf(s.check) }
 
     private fun sends(p: Project, ch: Int, bus: Int) = (p.mixer.channels.getOrNull(ch)?.sends?.getOrNull(bus) ?: 0f) > SENT
 
@@ -1149,7 +1143,6 @@ class TutoController(
         const val EXAMPLE_BARS = 8
 
         /** How much a knob goes up to count as turned (as [TutoChecks.done] counts it). */
-        private const val KNOB_TURNED = 0.05f
 
         /** The key step's own sheet (« Gamme » and « Tonique »). */
         const val KEY_SPOT = "tuto.key"

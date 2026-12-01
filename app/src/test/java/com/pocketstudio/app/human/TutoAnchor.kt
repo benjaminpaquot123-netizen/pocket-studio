@@ -26,7 +26,7 @@ internal object TutoAnchor {
         level: TutoLevel,
         chapter: Int,
         fulfil: (TutoNeed, TutoStep, Project, TutoTarget) -> Project? = { n, s, q, t -> TutoChecks.fulfil(n, s, q, t)?.first },
-        skipped: (String) -> Unit = {},
+        skipped: (String) -> Unit = { id -> throw AssertionError("$style/$level: the anchor could not do step $id before chapter $chapter") },
     ): Project? {
         val course = TutoCourse.of(style) ?: return null
         val target = TutoTarget.of(style) ?: return null

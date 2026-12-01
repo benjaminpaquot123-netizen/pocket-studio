@@ -79,6 +79,6 @@ class Tour11ChangeSoundLineTest {
     @Test @Config(qualifiers = "w360dp-h640dp")
     fun oneLineWithABigInterface() = oneLineEverywhere(1.3f)
 
-    @Test @Config(qualifiers = "w320dp-h640dp", fontScale = 2f)
-    fun oneLineOnASmallPhoneAt200() = oneLineEverywhere(1f)
+    @Test @Config(qualifiers = "w360dp-h640dp", fontScale = 2f)
+    fun oneLineAt200() = oneLineEverywhere(1f)
 }

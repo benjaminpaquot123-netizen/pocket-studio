@@ -1060,8 +1060,14 @@ class TutoController(
         // (« appui long dessus, puis « Doux » »), which say what is left to do.
         if (found.isEmpty() && _ui.value?.current?.id == u.current.id && softSaid != u.current.id && TutoChecks.onlySoftnessMissing(u.current, p, t)) {
             softSaid = u.current.id
-            if (_ui.value?.open == false) _ui.value = _ui.value?.copy(open = true)
+            // Lot 5 (T14 everywhere): words that only say « un coup doux » do not say how: said here.
+            // Tuto restes 2: a note step's softness is set in the piano roll's « Force » lane, not by a long press.
+            val left = if (u.current.check.startsWith("notes:")) SOFT_NOTES_LEFT else SOFT_LEFT
+            _ui.value = _ui.value?.copy(open = true, made = _ui.value?.made ?: com.pocketstudio.model.i18n.tr(left))
         }
+        // The softness made since: the step ticks, its « Bravo » not taken by the hint.
+        val softHints = listOf(SOFT_LEFT, SOFT_NOTES_LEFT).map { com.pocketstudio.model.i18n.tr(it) }
+        if (u.current.id in found && _ui.value?.made in softHints) _ui.value = _ui.value?.copy(made = null)
         // The step's note follows the project (the tempo once set: nothing more to say).
         if (_ui.value?.current?.id == u.current.id) noteFor(u.current, p).let { n -> if (_ui.value?.note != n) _ui.value = _ui.value?.copy(note = n) }
         // Testers (lot « tuto 5 »: seven parts in a wrong order, not a word): what is missing, or where the order goes wrong.
@@ -1096,6 +1102,12 @@ class TutoController(
                 else -> com.pocketstudio.model.i18n.tr("Pas dans l'ordre : après « %1\$s » vient « %2\$s ». Le menu ⋮ d'une partie la retire, ou en insère une autre après.", shown(wanted[k - 1]), shown(wanted[k]))
             }
         }
+
+        /** What is left once a drum step's cells are all hit but its soft ones too loud (lot 5, T14 everywhere). */
+        internal const val SOFT_LEFT = "Il reste à adoucir des coups : appui long sur le coup, puis « Doux »."
+
+        /** The same for a note step ([TutoChecks.notesNuanced]): its strength is the « Force » lane under the grid. */
+        internal const val SOFT_NOTES_LEFT = "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce."
 
         /** A send counts from here (as [TutoChecks.done]). */
         private const val SENT = 0.05f

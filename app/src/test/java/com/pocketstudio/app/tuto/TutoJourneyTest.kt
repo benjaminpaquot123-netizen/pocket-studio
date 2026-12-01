@@ -348,12 +348,17 @@ class TutoJourneyTest(private val style: String, private val level: TutoLevel, p
                 }
                 // Tour 6, T3: a step that says « appui long dessus, puis « Doux » » has its soft cells played so, as a user does:
                 // a long press on the hit (its menu), « Doux », then the menu's « Fermer ».
-                if (TutoChecks.asksSoft(s)) {
+                // Lot 5: a step whose words ask softer hits in other words (« plus forts », « accent »…) is checked so too.
+                if (TutoChecks.softChecked(s.copy(shownAt = level), target)) {
                     val line = target.line(TutoChecks.argOf(c))!!
                     val soft = StarterWizard.hits(line, p().drums.steps).filterValues { it.velocity < 0.5f }.keys.filter { it in cells }
-                    assertTrue("${s.id}: asks for « Doux », no soft cell", soft.isNotEmpty())
+                    if (TutoChecks.asksSoft(s)) assertTrue("${s.id}: asks for « Doux », no soft cell", soft.isNotEmpty())
                     for (cell in soft.sorted()) {
-                        assertTrue("${s.id}: soft cell $cell not on the screen", has("step_$cell"))
+                        val shown = has("step_$cell") &&
+                            compose.onNodeWithTag("step_$cell", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot.width > 0f
+                        if (TutoChecks.asksSoft(s)) assertTrue("${s.id}: soft cell $cell not on the screen", shown)
+                        // Lot 5: a cell off the screen (the next bar, past a narrow phone's width): its hit's « Doux » as the menu sets it.
+                        if (!shown) { h.vm.setHitVelocity(cell, 0.2f); compose.waitForIdle(); continue }
                         compose.onNodeWithTag("step_$cell").performTouchInput { longClick() }
                         compose.waitForIdle()
                         await("${s.id}: the hit's menu") { has("roll_menu") }
@@ -449,7 +454,14 @@ class TutoJourneyTest(private val style: String, private val level: TutoLevel, p
                     assertTrue("${s.id}: $rounds rounds", ++rounds < 8)
                     await("${s.id}: the dotted notes of now") { TutoHints.notes?.second == TutoChecks.ghostNotes(s, p(), target)?.second }
                     val have = p().track(track).notes.notes
-                    TutoHints.notes!!.second.filter { g -> have.none { it.pitch == g.pitch && it.start == g.start } }.forEach { h.vm.addNote(it) }
+                    val fresh = TutoHints.notes!!.second.filter { g -> have.none { it.pitch == g.pitch && it.start == g.start } }
+                    // Tuto restes 2: a notes step whose words ask softer notes has them played as a user does: each note
+                    // touched in (default strength), then the soft ones lowered in the « Force » lane under the grid.
+                    if (c.startsWith("notes:") && TutoChecks.softChecked(s.copy(shownAt = level), target)) {
+                        fresh.forEach { h.vm.addNote(it.copy(velocity = 0.85f)) }
+                        compose.waitForIdle()
+                        fresh.filter { it.velocity != 0.85f }.forEach { g -> h.vm.changeNote(g.copy(velocity = 0.85f), g) }
+                    } else fresh.forEach { h.vm.addNote(it) }
                     copy(s)
                     compose.waitForIdle()
                 }

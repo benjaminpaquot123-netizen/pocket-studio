@@ -10,8 +10,7 @@ import com.pocketstudio.model.tuto.TutoChecks.KEY_FRAMES
 import com.pocketstudio.model.tuto.TutoChecks.LATER_SOFT
 import com.pocketstudio.model.tuto.TutoChecks.LATER_TRIPLET
 import com.pocketstudio.model.tuto.TutoChecks.SHOWN_OFFSET_MS
-import com.pocketstudio.model.tuto.TutoChecks.SOFT_HITS_CHECKED
-import com.pocketstudio.model.tuto.TutoChecks.asksSoft
+import com.pocketstudio.model.tuto.TutoChecks.softChecked
 import com.pocketstudio.model.tuto.TutoChecks.barsOf
 import com.pocketstudio.model.tuto.TutoChecks.tripletsDone
 import com.pocketstudio.model.tuto.TutoChecks.hatBars
@@ -313,7 +312,7 @@ internal object Swing : TutoKind {
 internal class Lane(val role: String, val rolls: Boolean) : TutoKind {
     override val wholeLoop get() = true
 
-    override fun done(step: TutoStep, p: Project, target: TutoTarget, armed: Any?) = matches(step, p, target, SOFT_HITS_CHECKED && asksSoft(step))
+    override fun done(step: TutoStep, p: Project, target: TutoTarget, armed: Any?) = matches(step, p, target, softChecked(step, target))
 
     /** The line laid in a part the step looks at; [soft]: its soft cells played soft too. */
     fun matches(step: TutoStep, p: Project, target: TutoTarget, soft: Boolean): Boolean = target.line(role, partOf(step))?.let { line ->

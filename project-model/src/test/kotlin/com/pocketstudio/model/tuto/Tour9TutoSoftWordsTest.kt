@@ -20,8 +20,11 @@ class Tour9TutoSoftWordsTest {
         for (style in TutoCourse.STYLES) {
             val target = TutoTarget.of(style)!!
             for (level in TutoLevel.entries) {
-                for (s in TutoCourse.of(style)!!.chaptersFor(level).flatMap { it.steps }) {
+                val all = TutoCourse.of(style)!!.chaptersFor(level).flatMap { it.steps }
+                for ((i, s) in all.withIndex()) {
                     if (!s.check.startsWith("lane:") || !softWords.containsMatchIn(s.textFor(level))) continue
+                    // A later « velocity:<role> » step teaches the softness: this one lays the line, the later one the strength.
+                    if (all.drop(i + 1).any { it.check == "velocity:" + TutoChecks.argOf(s.check) }) continue
                     val shown = TutoChecks.show(s, target.blank(), target) ?: continue
                     if (!TutoChecks.done(s, shown, target)) continue
                     val lane = TutoChecks.laneOf(TutoChecks.argOf(s.check))

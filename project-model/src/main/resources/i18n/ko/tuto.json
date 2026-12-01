@@ -167,5 +167,6 @@
   "Kit : tous les sons de batterie sur tes pads (kick, caisse claire, charley…).": "킷: 패드에 있는 모든 드럼 소리 (킥, 스네어, 하이햇…).",
   "Vélocité : la force d'une note, du plus doux au plus fort.": "벨로시티: 음의 세기, 가장 약하게부터 가장 세게까지.",
   "LUFS : la mesure du volume qu'on entend ; plus le chiffre est près de 0, plus c'est fort.": "LUFS: 귀로 느끼는 음량의 단위, 숫자가 0에 가까울수록 커요.",
-  "Streaming : la musique écoutée en ligne (Spotify, Deezer, YouTube…), qui baisse le son des morceaux trop forts.": "스트리밍: 온라인으로 듣는 음악 (Spotify, Deezer, YouTube…), 너무 큰 곡은 소리를 줄여요."
+  "Streaming : la musique écoutée en ligne (Spotify, Deezer, YouTube…), qui baisse le son des morceaux trop forts.": "스트리밍: 온라인으로 듣는 음악 (Spotify, Deezer, YouTube…), 너무 큰 곡은 소리를 줄여요.",
+  "Il reste à adoucir des coups : appui long sur le coup, puis « Doux ».": "아직 부드럽게 할 타격이 있어요: 타격을 길게 누른 뒤 “부드럽게”."
 }

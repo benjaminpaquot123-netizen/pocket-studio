@@ -828,7 +828,26 @@ object TutoChecks {
      * A drum step that names the « Doux » button in every level's words (« appui long dessus, puis « Doux » »): its
      * soft cells count only played soft (tour 6, T3). A step that does not ask for it ticks at any strength.
      */
-    fun asksSoft(step: TutoStep): Boolean = listOfNotNull(step.text, step.textPro).all { "« Doux »" in it }
+    fun asksSoft(step: TutoStep): Boolean = wordsOf(step).all { "« Doux »" in it }
+
+    /** The words a step shows: at its level ([TutoStep.shownAt]), else both levels'. */
+    private fun wordsOf(step: TutoStep): List<String> =
+        step.shownAt?.let { listOf(step.textFor(it)) } ?: listOfNotNull(step.text, step.textPro)
+
+    /** Words asking for softer or harder hits (« un coup doux », « fantômes », « plus forts sur les temps »). */
+    private val SOFT_WORDS = Regex("""vélocité|\bdoux\b|\bdouces?\b|fantômes?|plus forts?\b|accent|nuance""", RegexOption.IGNORE_CASE)
+
+    /**
+     * Lot 5 (T14 everywhere): a drum step whose words, at the level shown, ask for softer hits, or name « Doux »
+     * ([asksSoft]): its soft cells count only played soft. A step read from the file (no level) asks it only by
+     * naming « Doux » in both levels, as before.
+     */
+    fun wantsSoft(step: TutoStep): Boolean =
+        asksSoft(step) || step.shownAt != null && wordsOf(step).all { SOFT_WORDS.containsMatchIn(it) }
+
+    /** [step]'s soft cells checked now: it [wantsSoft] and no later step of its level teaches the softness ([leftToLater]). */
+    fun softChecked(step: TutoStep, target: TutoTarget): Boolean =
+        SOFT_HITS_CHECKED && wantsSoft(step) && LATER_SOFT !in leftToLater(step, target, step.shownAt)
 
     /**
      * A drum step that asks for « Doux » ([asksSoft]) whose dotted cells are all hit, nothing more, in a part it looks
@@ -837,7 +856,7 @@ object TutoChecks {
      */
     fun onlySoftnessMissing(step: TutoStep, p: Project, target: TutoTarget): Boolean {
         val c = step.check
-        if (!c.startsWith("lane:") || !SOFT_HITS_CHECKED || !asksSoft(step) || done(step, p, target)) return false
+        if (!c.startsWith("lane:") || !softChecked(step, target) || done(step, p, target)) return false
         val arg = argOf(c)
         val line = target.line(arg, partOf(step)) ?: return false
         return scenesOf(p, partOf(step)).any { laneMatches(it.drums, lanesOf(arg, target), line, p.stepsPerBar, rolls = c.endsWith(":rolls"), soft = false) }
@@ -2202,7 +2221,7 @@ object TutoChecks {
         return steps.drop(at + 1).mapNotNull { s ->
             when {
                 s.check == "velocity:$role" -> LATER_SOFT
-                s.check == step.check && partOf(s) == partOf(step) && asksSoft(s) && !asksSoft(step) -> LATER_SOFT
+                s.check == step.check && partOf(s) == partOf(step) && wantsSoft(s) && !wantsSoft(step) -> LATER_SOFT
                 s.check == "triplet:$role" -> LATER_TRIPLET
                 else -> null
             }

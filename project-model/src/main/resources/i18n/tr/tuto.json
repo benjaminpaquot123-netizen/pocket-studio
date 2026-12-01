@@ -167,5 +167,6 @@
   "Kit : tous les sons de batterie sur tes pads (kick, caisse claire, charley…).": "Kit: pad'lerindeki tüm davul sesleri (kick, trampet, hi-hat…).",
   "Vélocité : la force d'une note, du plus doux au plus fort.": "Velocity: bir notanın gücü, en yumuşaktan en serte.",
   "LUFS : la mesure du volume qu'on entend ; plus le chiffre est près de 0, plus c'est fort.": "LUFS: duyduğumuz ses yüksekliğinin ölçüsü; sayı 0'a ne kadar yakınsa o kadar yüksek.",
-  "Streaming : la musique écoutée en ligne (Spotify, Deezer, YouTube…), qui baisse le son des morceaux trop forts.": "Streaming: çevrimiçi dinlenen müzik (Spotify, Deezer, YouTube…); fazla yüksek şarkıların sesini kısar."
+  "Streaming : la musique écoutée en ligne (Spotify, Deezer, YouTube…), qui baisse le son des morceaux trop forts.": "Streaming: çevrimiçi dinlenen müzik (Spotify, Deezer, YouTube…); fazla yüksek şarkıların sesini kısar.",
+  "Il reste à adoucir des coups : appui long sur le coup, puis « Doux ».": "Bazı vuruşların hâlâ yumuşaması gerekiyor: vuruşa uzun bas, sonra “Yumuşak”."
 }

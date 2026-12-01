@@ -190,6 +190,24 @@ GH
 chmod +x "$stub/gh"
 out="$(PATH="$stub:$PATH" scripts/bench/pre-vol.sh --ci 2>&1)"; rc=$?
 if [ "$rc" -eq 1 ] && printf '%s\n' "$out" | grep -q "la CI de ce commit est déjà rouge"; then echo "vert  --ci: the CI's state from ci-etat.sh is read (red said)"; else reds=$((reds + 1)); echo "ROUGE --ci CI state: exit $rc"; printf '%s\n' "$out" | sed 's/^/      /'; fi
+# Tour 10 B2: ci-etat.sh itself. A skipped job (« Packs », the publication) is no red; a gh and a public API that both
+# fail give « inconnu » (said by --ci), never a silent state.
+cietat() { # <runs line> <jobs lines>: ci-etat.sh's two state lines, with a gh that answers them
+  printf '#!/usr/bin/env bash\ncase "$2" in *"/runs?head_sha="*) printf "%s" ;; */jobs) printf "%s" ;; esac\n' "$1" "$2" > "$stub/gh"
+  PATH="$stub:$PATH" scripts/bench/ci-etat.sh HEAD 2>/dev/null | grep '^ci_' | tr '\t\n' ': '
+}
+got="$(cietat '1\\tCI\\tcompleted\\tsuccess\\n' 'Build, unit tests, screenshots\\tcompleted\\tsuccess\\nPacks\\tcompleted\\tskipped\\nEmulator smoke test\\tcompleted\\tsuccess\\n')"
+if [ "$got" = "ci_build:vert ci_emulateur:vert " ]; then echo "vert  ci-etat: a skipped job is no red"; else reds=$((reds + 1)); echo "ROUGE ci-etat skipped job: $got"; fi
+got="$(cietat '1\\tCI\\tcompleted\\tsuccess\\n' 'Build, unit tests, screenshots\\tcompleted\\tsuccess\\nEmulator smoke test\\tcompleted\\tskipped\\n')"
+if [ "$got" = "ci_build:vert ci_emulateur:sauté " ]; then echo "vert  ci-etat: a skipped emulator is said skipped"; else reds=$((reds + 1)); echo "ROUGE ci-etat skipped emulator: $got"; fi
+printf '#!/usr/bin/env bash\nexit 4\n' > "$stub/gh" && printf '#!/usr/bin/env bash\nexit 7\n' > "$stub/curl" && chmod +x "$stub/curl"
+got="$(PATH="$stub:$PATH" scripts/bench/ci-etat.sh HEAD 2>/dev/null | grep '^ci_' | tr '\t\n' ': ')"
+if [ "$got" = "ci_build:inconnu ci_emulateur:inconnu " ]; then echo "vert  ci-etat: gh and the public API down give « inconnu »"; else reds=$((reds + 1)); echo "ROUGE ci-etat gh down: $got"; fi
+out="$(PATH="$stub:$PATH" scripts/bench/pre-vol.sh --ci 2>&1)"
+if printf '%s\n' "$out" | grep -q "état de la CI inconnu"; then echo "vert  --ci: an unknown CI state is said"; else reds=$((reds + 1)); echo "ROUGE --ci unknown CI state not said"; fi
+printf '#!/usr/bin/env bash\ncase "$2" in *"/runs?head_sha="*) printf "1\\tCI\\tcompleted\\tsuccess\\n" ;; *) exit 4 ;; esac\n' > "$stub/gh"
+got="$(PATH="$stub:$PATH" scripts/bench/ci-etat.sh HEAD 2>/dev/null | grep '^ci_' | tr '\t\n' ': ')"
+if [ "$got" = "ci_build:inconnu ci_emulateur:inconnu " ]; then echo "vert  ci-etat: a run whose jobs cannot be read is « inconnu »"; else reds=$((reds + 1)); echo "ROUGE ci-etat jobs unread: $got"; fi
 git checkout -q "$cur" && git branch -q -D essai-ci-etat && git remote remove origin && rm -rf "$stub"
 echo more >> README.md
 out="$(scripts/bench/pre-vol.sh --ci 2>&1)"; rc=$?

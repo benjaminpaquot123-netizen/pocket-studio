@@ -269,3 +269,7 @@ Sous-agent neuf, sur le diff propre au lot (origin/eq/kick-creux..tête). Rien d
 - Thread audio : `renderSample` sans allocation, verrou, log ni JNI ; décodage seulement dans `prepare()`. Lectures dans les tables bornées. Projets sauvegardés : plages bornées des deux côtés.
 - Corrigé (rouge puis vert) : un changement de voix remet aussi les réglages du kick enregistré (fichier, hauteur, gain) ; un second `prepare()` ne réécrit plus les tables pendant le rendu.
 - Laissé au chef (écran hors du lot) : `RhythmScreen.kt` affiche un nom de pad vide pour `KICK_SAMPLE` au lieu de « Kick » ; correction proposée : `?.takeIf { it.isNotEmpty() }` avant le repli sur `DrumKitInfo.names[lane]`.
+
+## Choix de Benjamin après écoute (2026-12-01)
+
+Minimal et jungle gardent le kick studio (« on garde l'avant »). Les sept autres styles prennent le kick libre. bd_ada reste dans le moteur, mais aucun style ne l'utilise.

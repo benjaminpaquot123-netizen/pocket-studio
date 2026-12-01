@@ -347,7 +347,8 @@ private fun StarterRow(title: String, description: String, tag: String, icon: Im
             }
             Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
                 Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                Text(description, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                // Tour 11, A4-L5b: the whole line, whatever the text size (was cut on « … » at 200 %).
+                Text(description, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
             }
             Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, tint = Neon.TextSecondary)
         }
@@ -382,8 +383,8 @@ private fun DemoRow(s: ProjectStarter, index: Int, quick: QuickUi, actions: Proj
                 }
             }
             Column(Modifier.weight(1f).padding(start = 12.dp, end = 4.dp)) {
-                Text(tr(s.title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                Text(tr(s.description), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(tr(s.title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                Text(tr(s.description), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
             }
         }
     }
@@ -410,7 +411,7 @@ private fun QuickStyleCard(s: StarterWizard.Style, quick: QuickUi, ask: (String)
             Column(Modifier.weight(1f).padding(start = 12.dp, end = 4.dp, top = 10.dp, bottom = 2.dp)) {
                 Row(Modifier.padding(end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(tr(s.name), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = if (preparing) Neon.Cyan else Neon.TextPrimary,
-                        maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+                        modifier = Modifier.weight(1f))
                     Text("${s.bpm.roundToInt()} BPM · ${com.pocketstudio.app.library.StyleLengths.label(s)}", style = MaterialTheme.typography.labelMedium, color = color, maxLines = 1,
                         modifier = Modifier.padding(start = 8.dp).clip(RoundedCornerShape(50)).background(color.copy(alpha = 0.16f)).padding(horizontal = 8.dp, vertical = 2.dp))
                 }
@@ -421,7 +422,7 @@ private fun QuickStyleCard(s: StarterWizard.Style, quick: QuickUi, ask: (String)
                     }
                 } else {
                     Text(tr(s.description), style = MaterialTheme.typography.bodySmall, color = Neon.TextPrimary.copy(alpha = 0.72f),
-                        maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(end = 8.dp))
+                        modifier = Modifier.padding(end = 8.dp))
                 }
                 // The touch on the card makes the song; the assistant is the second, quieter way.
                 // Two lines, not one row: neither is ever cut, whatever the language or the text size.

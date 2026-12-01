@@ -1447,6 +1447,86 @@ def _full(root, sha):
         return None
 
 
+# Tour 11, B8 (« Le juge du banc n'a plus de trous sans propriétaire : chacun est bouché ou écrit comme voulu »): the
+# history before tour 11 left 270 lone reds and greens and 3 « Merge team … » without the portal's traces, nobody's.
+# [INTENDED] names each one: « full sha TAB rouge|vert|fusion TAB partner's full sha or - TAB reason (three words or
+# more) ». A partner is the commit of the other kind that fixes or guards the same defect in other words (plugged by
+# hand: red before green); « - » is a gap kept as it is, for the reason written. Only commits that are ancestors of
+# [INTENDED_UNTIL] (tour 11, lot B's head after its SELF-REL pair) count: a new gap is mended, never written here.
+# The file is frozen like [NAMED]: changed, it drops nothing and is a gap of its own.
+INTENDED = os.path.join("scripts", "bench", "juge-ecarts-voulus.tsv")
+INTENDED_UNTIL = "ae6993fa4fa8ff703f117c5b2f0713897071edd2"
+INTENDED_SHA256 = "f29a2e7776afb62371587c669b9c9105494446793cbd0d45e9e44e44f8c88a7c"
+INTENDED_GAP = {"rouge": "rouge sans vert du même test après lui", "vert": "vert sans rouge du même test avant lui",
+                "fusion": "fusion sans trace du portail"}
+INTENDED_SUBJECT = {"rouge": ("rouge:", "« rouge: »"), "vert": ("vert:", "« vert: »"), "fusion": ("merge team ", "« Merge team … »")}
+
+
+def _subject(root, sha):
+    try:
+        return _git(root, "show", "-s", "--format=%s", sha + "^{commit}").strip()
+    except (subprocess.SubprocessError, OSError):
+        return None
+
+
+def intended_gaps(root, gaps):
+    """(gaps left, notes) once the gaps written in [INTENDED] are dropped. A line that does not hold drops nothing and
+    is a gap of its own, with its reason; a gap nobody wrote stays."""
+    path = os.path.join(root, INTENDED)
+    name = INTENDED.replace(os.sep, "/")
+    if not os.path.isfile(path):
+        return gaps, []
+    with open(path, "rb") as f:
+        raw = f.read()
+    if hashlib.sha256(raw).hexdigest() != INTENDED_SHA256:
+        return gaps + [f"{name} : changé depuis son gel (tour 11, B8 ; un écart neuf se répare) : aucun écart voulu n'est lu"], []
+    written, bad, plugged = {}, [], 0
+    for n, line in enumerate(raw.decode("utf-8", "replace").split("\n"), 1):
+        if not line.strip() or line.startswith("#"):
+            continue
+        cells = line.split("\t")
+        if len(cells) != 4 or not re.fullmatch(r"[0-9a-f]{40}", cells[0]) or cells[1] not in INTENDED_GAP \
+                or not re.fullmatch(r"[0-9a-f]{40}|-", cells[2]) or len(cells[3].split()) < 3:
+            bad.append(f"{name}, ligne {n} : illisible (sha complet, rouge|vert|fusion, sha complet du partenaire ou -, "
+                       "raison de trois mots ou plus ; quatre cases séparées par des tabulations)")
+            continue
+        sha, kind, partner = cells[0], cells[1], cells[2]
+        commit = _subject(root, sha)
+        prefix, label = INTENDED_SUBJECT[kind]
+        if commit is None:
+            bad.append(f"{name}, ligne {n} : {sha[:9]} introuvable")
+            continue
+        if not commit.lower().startswith(prefix):
+            bad.append(f"{name}, ligne {n} : {sha[:9]} n'est pas un commit {label}")
+            continue
+        if not commit_exists(root, INTENDED_UNTIL) or not _ancestor(root, sha, INTENDED_UNTIL):
+            bad.append(f"{name}, ligne {n} : {sha[:9]} écrit après le gel : un écart neuf se répare")
+            continue
+        if partner != "-":
+            other = {"rouge": "vert", "vert": "rouge"}.get(kind)
+            mate = _subject(root, partner)
+            red, green = (sha, partner) if kind == "rouge" else (partner, sha)
+            if other is None or mate is None or not mate.lower().startswith(INTENDED_SUBJECT[other][0]) \
+                    or not _ancestor(root, red, green):
+                bad.append(f"{name}, ligne {n} : partenaire {partner[:9]} refusé (un commit de l'autre sorte, "
+                           "le rouge avant le vert)")
+                continue
+        written[sha] = (kind, partner != "-")
+    left, dropped = [], 0
+    for g in gaps:
+        m = re.match(r"([0-9a-f]{7,40}) « .* » : (.*)$", g)
+        full = _full(root, m.group(1)) if m else None
+        hit = written.get(full) if full else None
+        if hit is not None and m.group(2).startswith(INTENDED_GAP[hit[0]]):
+            dropped += 1
+            plugged += hit[1]
+            continue
+        left.append(g)
+    notes = [f"{dropped} écarts écrits comme voulus dans {name} ({plugged} bouchés à la main, "
+             f"{dropped - plugged} gardés avec leur raison)"] if dropped else []
+    return left + bad, notes
+
+
 def names(message, test):
     """The message names « Class#method » (or « Class.method »), the class too: a method name alone matches any
     class that has one (review of the « pads-live » lot, moyen)."""
@@ -1584,7 +1664,13 @@ def main():
     ap.add_argument("--empreinte-nommees", metavar="SHA256", default=NAMED_SHA256, help="the frozen file of named pairs; a toy's own")
     ap.add_argument("--fin-nommees", metavar="SHA", default=NAMED_UNTIL,
                     help="the last commit whose greens a named pair (juge-paires-nommees.tsv) may close; a toy's own")
+    ap.add_argument("--empreinte-voulus", metavar="SHA256", default=INTENDED_SHA256,
+                    help="the frozen file of gaps written as intended (juge-ecarts-voulus.tsv); a toy's own")
+    ap.add_argument("--fin-voulus", metavar="SHA", default=INTENDED_UNTIL,
+                    help="the last commit whose gaps juge-ecarts-voulus.tsv may write as intended; a toy's own")
     a = ap.parse_args()
+    globals()["INTENDED_UNTIL"] = a.fin_voulus
+    globals()["INTENDED_SHA256"] = a.empreinte_voulus
     globals()["NAMED_UNTIL"] = a.fin_nommees
     globals()["NAMED_SHA256"] = a.empreinte_nommees
     globals()["DISCIPLINE_START"] = a.debut_discipline
@@ -1603,8 +1689,13 @@ def main():
     gaps = check(a.root, a.resume, with_git=not a.sans_git)
     if not a.sans_git:
         gaps += red_green_pairs(a.root) + checked_lines(a.root) + merge_trace_gaps(a.root)
+        gaps, notes = intended_gaps(a.root, gaps)
+    else:
+        notes = []
     for g in gaps:
         print(g)
+    for note in notes:
+        print(note)
     print(f"chantier : {len(gaps)} écarts")
     sys.exit(1 if gaps else 0)
 

@@ -42,6 +42,151 @@ PLAN_DIR = "build/shard"
 
 POLICY_MAX = 50  # minutes; the slowest job (emulator smoke) takes 16 to 19
 
+# Skipped tests known on 2026-12-01 (PLAN-TOUR-10 § 9.2, G16), per class: the 4801 skips of the green CI run
+# 46639922915 (assumptions: screenshot variants kept for other runs, bench-only tests that need -Phuman.dir,
+# -Pbench.out, ffmpeg…; one @Ignore). The check refuses a skip in a class not listed here, and an @Ignore beyond
+# KNOWN_IGNORED (the counts below are the measure of that day, not a limit): a new skipping class is added here, dated, in the same commit as the test that skips.
+KNOWN_SKIPS_DATE = "2026-12-01"
+# A known class may skip more by assumption (a new screenshot of a shared base such as ScreenshotTest skips in each
+# subclass that does not keep it); a skip that is not an assumption (@Ignore) is counted per class.
+KNOWN_IGNORED = {
+    "com.pocketstudio.app.human.Zone3DialogDiagTest": 1,   # Robolectric: a text field in a Dialog never idles
+}
+KNOWN_SKIPS = {
+    "com.pocketstudio.app.BrowserScreenshotTest": 137,
+    "com.pocketstudio.app.I18nArabicScreenshotTest": 129,
+    "com.pocketstudio.app.I18nDutchScreenshotTest": 125,
+    "com.pocketstudio.app.I18nGermanScreenshotTest": 129,
+    "com.pocketstudio.app.I18nHindiScreenshotTest": 129,
+    "com.pocketstudio.app.I18nJapaneseScreenshotTest": 129,
+    "com.pocketstudio.app.I18nPseudoRtlScreenshotTest": 129,
+    "com.pocketstudio.app.I18nPseudoScreenshotTest": 129,
+    "com.pocketstudio.app.I18nScreenshotTest": 125,
+    "com.pocketstudio.app.MainThreadIoTest": 1,
+    "com.pocketstudio.app.MySoundsScreenshotTest": 137,
+    "com.pocketstudio.app.RecordScale130DutchScreenshotTest": 137,
+    "com.pocketstudio.app.RecordScale130ScreenshotTest": 137,
+    "com.pocketstudio.app.RecordScreenshotTest": 137,
+    "com.pocketstudio.app.RecordTabletScreenshotTest": 137,
+    "com.pocketstudio.app.SmallTabletLandscapeScreenshotTest": 99,
+    "com.pocketstudio.app.SmallTabletScreenshotTest": 81,
+    "com.pocketstudio.app.StemBoardScreenshotTest": 137,
+    "com.pocketstudio.app.StemBoardTabletScreenshotTest": 139,
+    "com.pocketstudio.app.TabletEnglishScreenshotTest": 135,
+    "com.pocketstudio.app.TabletLandscapeDutchScreenshotTest": 135,
+    "com.pocketstudio.app.TabletLandscapeEnglishScreenshotTest": 135,
+    "com.pocketstudio.app.TabletLandscapeScreenshotTest": 112,
+    "com.pocketstudio.app.TabletScreenshotTest": 112,
+    "com.pocketstudio.app.UiScaleDutchScreenshotTest": 113,
+    "com.pocketstudio.app.UiScaleScreenshotTest": 113,
+    "com.pocketstudio.app.WriteScale130DutchScreenshotTest": 137,
+    "com.pocketstudio.app.WriteScale130ScreenshotTest": 137,
+    "com.pocketstudio.app.WriteScreenshotTest": 137,
+    "com.pocketstudio.app.WriteTabletScreenshotTest": 137,
+    "com.pocketstudio.app.audit.ScreenScanTest": 3,
+    "com.pocketstudio.app.bench.LiveSongRecorder": 1,
+    "com.pocketstudio.app.bench.PreviewLevelBench": 1,
+    "com.pocketstudio.app.bench.SongBenchExport": 1,
+    "com.pocketstudio.app.export.ExportPairsTest": 4,
+    "com.pocketstudio.app.export.MasterProScreenshotTest": 137,
+    "com.pocketstudio.app.export.Tour8ShareListenAndPartsTest": 1,
+    "com.pocketstudio.app.guide.Tour7Guide2LookTest": 1,
+    "com.pocketstudio.app.guide.Tour7GuideTargetInPanelTest": 1,
+    "com.pocketstudio.app.guide.Tour7PlusTilesAboveGuideTest": 1,
+    "com.pocketstudio.app.human.BenchAmeneeLateKitCardTest": 1,
+    "com.pocketstudio.app.human.BenchAmeneesProfilesTest": 34,
+    "com.pocketstudio.app.human.BenchAmeneesTest": 1,
+    "com.pocketstudio.app.human.BenchAssistantTest": 1,
+    "com.pocketstudio.app.human.BenchFlagPathsTest": 1,
+    "com.pocketstudio.app.human.BenchFlagTest": 1,
+    "com.pocketstudio.app.human.BenchNetworkEndTest": 1,
+    "com.pocketstudio.app.human.BenchPadLiveStopTest": 1,
+    "com.pocketstudio.app.human.BenchPlaceAndPadLiveTest": 1,
+    "com.pocketstudio.app.human.BenchPlayThenTabsTest": 1,
+    "com.pocketstudio.app.human.BenchRecetteTest": 1,
+    "com.pocketstudio.app.human.BenchReplayReadableTest": 1,
+    "com.pocketstudio.app.human.BenchSeatOptionsTest": 1,
+    "com.pocketstudio.app.human.BenchSelfTest": 1,
+    "com.pocketstudio.app.human.BenchSeparationWaitTest": 1,
+    "com.pocketstudio.app.human.BenchTour1Test": 1,
+    "com.pocketstudio.app.human.BenchTour3Test": 1,
+    "com.pocketstudio.app.human.BenchTour4Test": 1,
+    "com.pocketstudio.app.human.BenchTutoAnchorTicksTest": 74,
+    "com.pocketstudio.app.human.BenchTutoKitDownloadTest": 1,
+    "com.pocketstudio.app.human.HumanLucasBugsTest": 1,
+    "com.pocketstudio.app.human.HumanPadLivePersonasTest": 1,
+    "com.pocketstudio.app.human.HumanRemixJourneyTest": 1,
+    "com.pocketstudio.app.human.HumanTesterA": 1,
+    "com.pocketstudio.app.human.HumanTesterB": 1,
+    "com.pocketstudio.app.human.HumanTesterC": 1,
+    "com.pocketstudio.app.human.HumanTesterD": 1,
+    "com.pocketstudio.app.human.HumanTesterE": 1,
+    "com.pocketstudio.app.human.HumanTesterF": 1,
+    "com.pocketstudio.app.human.OneTouchSongPlaysTest": 1,
+    "com.pocketstudio.app.human.Tour5BloquantsTest": 1,
+    "com.pocketstudio.app.human.Tour9TutoKickCellsTest": 1,
+    "com.pocketstudio.app.human.Tour9TutoSwingInSightTest": 1,
+    "com.pocketstudio.app.human.Tour10L5NoticeScreenTest": 1,  # 2026-12-01 correctif P5: tour 10 seat, assumeTrue(-Phuman.dir), measured 1
+    "com.pocketstudio.app.human.Zone3DialogDiagTest": 1,
+    "com.pocketstudio.app.human.Zone3JourneysTest": 1,
+    "com.pocketstudio.app.human.Zone3Round2Test": 1,
+    "com.pocketstudio.app.library.Tour10CoquilleLevelTest": 1,  # 2026-12-01 correctif P5: tour 10 seat, assumeTrue(-Phuman.dir), measured 1
+    "com.pocketstudio.app.live.LiveRemixCellScreenshotTest": 137,
+    "com.pocketstudio.app.mixer.MixRetapBackToTopTest": 1,
+    "com.pocketstudio.app.mixer.Tour7MixEntryAboveGuideTest": 1,
+    "com.pocketstudio.app.nav.GuideArabicScreenshotTest": 7,
+    "com.pocketstudio.app.nav.GuideGermanScreenshotTest": 7,
+    "com.pocketstudio.app.nav.GuideHindiScreenshotTest": 7,
+    "com.pocketstudio.app.nav.GuideJapaneseScreenshotTest": 7,
+    "com.pocketstudio.app.nav.NavPhoneLandscapeScreenshotTest": 19,
+    "com.pocketstudio.app.nav.NavScale130DutchScreenshotTest": 7,
+    "com.pocketstudio.app.nav.NavScale130ScreenshotTest": 7,
+    "com.pocketstudio.app.nav.NavTabA11LandscapeScale130ScreenshotTest": 19,
+    "com.pocketstudio.app.nav.NavTabA11LandscapeScreenshotTest": 16,
+    "com.pocketstudio.app.nav.NavTabA11Scale130ScreenshotTest": 19,
+    "com.pocketstudio.app.nav.NavTabA11ScreenshotTest": 16,
+    "com.pocketstudio.app.nav.NavTabletLandscapeScreenshotTest": 13,
+    "com.pocketstudio.app.nav.NavTabletScreenshotTest": 13,
+    "com.pocketstudio.app.nav.SimpleMixArabicScreenshotTest": 1,
+    "com.pocketstudio.app.nav.SimpleMixTabletScreenshotTest": 1,
+    "com.pocketstudio.app.onboarding.BrandTest": 1,
+    "com.pocketstudio.app.padlive.PadLiveScreenshotTest": 137,
+    "com.pocketstudio.app.padlive.PadLiveSmallPhoneScreenshotTest": 137,
+    "com.pocketstudio.app.projects.ProjectSwitchLoopTest": 1,  # 2026-12-01 correctif P5: tour 10 seat, assumeTrue(-Phuman.dir), measured 1
+    "com.pocketstudio.app.remix.CutLeftThumbD2Test": 1,
+    "com.pocketstudio.app.remix.CutScreenshotTest": 137,
+    "com.pocketstudio.app.remix.CutStaleMessageTest": 1,
+    "com.pocketstudio.app.remix.RemixLeftThumbSeatTest": 1,
+    "com.pocketstudio.app.retours.RetoursClearOfControlsTest": 1,
+    "com.pocketstudio.app.session.T9S4AddButtonsStayTest": 1,
+    "com.pocketstudio.app.session.Tour8NewPartShownTest": 1,
+    "com.pocketstudio.app.session.Tour8RepeatsHelpTest": 1,
+    "com.pocketstudio.app.session.Tour9DoneBarGoesTest": 1,
+    "com.pocketstudio.app.session.Tour9PartsListScrollsTest": 1,
+    "com.pocketstudio.app.synth.Tour10EditionMixShotTest": 1,
+    "com.pocketstudio.app.synth.Tour10EditionRollGermanTest": 1,
+    "com.pocketstudio.app.synth.Tour10EditionRollHintTest": 1,
+    "com.pocketstudio.app.synth.Tour8KeyboardBigFontTest": 1,
+    "com.pocketstudio.app.tuto.T9D09CopyOneTouchTest": 1,
+    "com.pocketstudio.app.tuto.T9F034DemoShowsThePartMadeTest": 1,
+    "com.pocketstudio.app.tuto.Tour6TutoCellsPanel100Test": 1,
+    "com.pocketstudio.app.tuto.Tour9TutoSweepScreenTest": 64,
+    "com.pocketstudio.app.tuto.Tour9TutoSweepTextTest": 1,
+    "com.pocketstudio.app.tuto.Tour9TutoSweepValidationTest": 1,
+    "com.pocketstudio.app.tuto.TutoDefaultSoundBench": 1,
+    "com.pocketstudio.app.tuto.TutoExampleSoundBench": 1,
+    "com.pocketstudio.app.tuto.TutoMidsBench": 1,
+    "com.pocketstudio.app.ui.Coquille2SeatTest": 1,
+    "com.pocketstudio.app.ui.Coquille3SeatTest": 1,
+    "com.pocketstudio.app.ui.T9F131BackUnfoldsTutoTest": 1,
+    "com.pocketstudio.app.ui.T9L11SwitchStaysWholeTest": 1,
+    "com.pocketstudio.app.ui.Tour10CoquilleBackTest": 1,  # 2026-12-01 correctif P5: tour 10 seat, assumeTrue(-Phuman.dir), measured 1
+    "com.pocketstudio.app.ui.Tour6TutoBannerChainTest": 1,
+    "com.pocketstudio.app.ui.Tour8PlusRowsFitTest": 1,
+    "com.pocketstudio.app.ui.Tour9TabsWholeTest": 1,
+}
+
+
 def top_level(name):
     """com.x.Outer$Inner (or a path to its class file) -> com.x.Outer."""
     return name.split("$", 1)[0]
@@ -113,12 +258,16 @@ def split(classes, durations, n):
 
 
 def read_suites(xml_dir):
-    """[(suite name, tests, skipped, [(class#method, message)], seconds)] of the TEST-*.xml of a folder (not recursive)."""
+    """[(suite name, tests, skipped, [(class#method, message)], seconds, ignored)] of the TEST-*.xml of a folder (not recursive)."""
     suites = []
     for path in sorted(glob.glob(os.path.join(xml_dir, "TEST-*.xml"))):
         root = ET.parse(path).getroot()
         red = []
+        ignored = 0
         for case in root.iter("testcase"):
+            skip = case.find("skipped")
+            if skip is not None and "AssumptionViolated" not in (skip.get("message") or "") + (skip.text or ""):
+                ignored += 1    # @Ignore, or a skip that is not an assumption
             for kind in ("failure", "error"):
                 node = case.find(kind)
                 if node is not None:
@@ -127,13 +276,13 @@ def read_suites(xml_dir):
                     red.append((f"{case.get('classname')}#{case.get('name')}", " ".join(message.split())[:300]))
                     break
         suites.append((root.get("name") or "", int(root.get("tests") or 0), int(root.get("skipped") or 0), red,
-                       float(root.get("time") or 0)))
+                       float(root.get("time") or 0), ignored))
     return suites
 
 
 def cmd_durations(args):
     totals = {}
-    for name, _tests, _skipped, _red, seconds in read_suites(args.xml_dir):
+    for name, _tests, _skipped, _red, seconds, _ignored in read_suites(args.xml_dir):
         if "." in name and " " not in name:
             totals[top_level(name)] = totals.get(top_level(name), 0.0) + seconds
     if not totals:
@@ -208,6 +357,8 @@ def cmd_check(args):
     problems, red, plans, alls, shard_dirs = [], [], {}, {}, []
     ran = {}            # top-level class -> shards where a result of it was found
     total_tests = total_skipped = total_suites = 0
+    skips = {}          # class -> skipped tests, all shards together
+    ignores = {}        # class -> skipped tests that are not assumptions (@Ignore)
     for k in range(1, n + 1):
         d = os.path.join(args.dir, str(k))
         plan = os.path.join(d, PLAN_DIR)
@@ -221,9 +372,13 @@ def cmd_check(args):
         seen_here = set()
         tests = skipped = 0
         seconds = 0.0
-        for name, t, s, r, sec in suites:
+        for name, t, s, r, sec, ig in suites:
             tests, skipped, seconds = tests + t, skipped + s, seconds + sec
             red.extend((test, message, k) for test, message in r)
+            if s:
+                key = top_level(name) if "." in name and " " not in name else name
+                skips[key] = skips.get(key, 0) + s
+                ignores[key] = ignores.get(key, 0) + ig
             if "." not in name or " " in name:
                 continue   # « Gradle Test Run … »: a suite class that ran nothing (ShuffledOrderTest without -Pshuffle)
             cls = top_level(name)
@@ -258,6 +413,15 @@ def cmd_check(args):
     for cls, ks in sorted(ran.items()):
         if len(ks) > 1:
             problems.append(f"{cls} ran in shards {', '.join(map(str, ks))}")
+    known = getattr(args, "known_skips", KNOWN_SKIPS)
+    known_ignored = getattr(args, "known_ignored", KNOWN_IGNORED)
+    for cls, count in sorted(skips.items()):
+        if cls not in known:
+            problems.append(f"{cls} saute {count} test(s) (assume ou @Ignore) et n'est pas dans la liste connue "
+                            f"KNOWN_SKIPS du {KNOWN_SKIPS_DATE} (scripts/ci/shards.py) : un test sauté se déclare, daté")
+        elif ignores.get(cls, 0) > known_ignored.get(cls, 0):
+            problems.append(f"{cls} a {ignores[cls]} test(s) @Ignore, plus que les {known_ignored.get(cls, 0)} connus le "
+                            f"{KNOWN_SKIPS_DATE} : un nouveau @Ignore se déclare dans KNOWN_IGNORED (scripts/ci/shards.py), daté")
     print(f"Tests : {total_tests} au total ({total_skipped} passés), {total_suites} classes, {len(red)} rouge(s), "
           f"{len(plans)}/{n} lots.")
     for test, message, k in red:
@@ -285,6 +449,39 @@ def cmd_check(args):
     return 1 if problems or red else 0
 
 
+SEAT_DECL = re.compile(r"\b(abstract\s+|open\s+)?class\s+(\w+)\s*(?:\((?:[^()]|\([^()]*\))*\))?\s*:\s*(\w+)\s*\(")
+
+
+def seat_classes(test_dir=None):
+    """Fully qualified names of the concrete subclasses of HumanTester under app/src/test, direct or through an
+    abstract base: each inherits the seat entry point « drive », which skips (assumeTrue, only with -Phuman.dir) in
+    every CI run, so each belongs in KNOWN_SKIPS (2026-12-01, correctif P5: four new seats of tour 10 were missing
+    and turned the check red). Declarations may take constructor parameters and span lines; comments are ignored."""
+    root = test_dir or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "app", "src", "test")
+    decls = []   # (fully qualified name, simple name, parent simple name, abstract)
+    for path in glob.glob(os.path.join(root, "**", "*.kt"), recursive=True):
+        text = open(path, encoding="utf-8").read()
+        text = re.sub(r"/\*.*?\*/", " ", text, flags=re.S)
+        text = re.sub(r"(?m)^\s*//.*$", " ", text)
+        pkg = re.search(r"(?m)^package\s+([\w.]+)", text)
+        for m in SEAT_DECL.finditer(text):
+            name = m.group(2)
+            decls.append((f"{pkg.group(1)}.{name}" if pkg else name, name, m.group(3),
+                          (m.group(1) or "").strip() in ("abstract", "open")))
+    bases, found, grew = {"HumanTester"}, set(), True
+    while grew:
+        grew = False
+        for fq, name, parent, abstract in decls:
+            if parent in bases:
+                if abstract and name not in bases:
+                    bases.add(name)
+                    grew = True
+                elif not abstract and fq not in found:
+                    found.add(fq)
+                    grew = True
+    return found
+
+
 def cmd_selftest(_args):
     """The split is a partition, stable and balanced; the check sees a lost class, a class run twice and a red test."""
     fails = []
@@ -299,13 +496,16 @@ def cmd_selftest(_args):
         return (b"\xca\xfe\xba\xbe\x00\x00\x00\x3d" + struct.pack(">H", len(pool) + 2) + b"".join(pool)
                 + struct.pack(">H", 0x0421 if abstract else 0x0021))
 
-    def xml(folder, cls, tests=2, red=False, name=None):
+    def xml(folder, cls, tests=2, red=False, name=None, skip=0, ignore=0):
         os.makedirs(folder, exist_ok=True)
-        body = "".join(f'<testcase name="t{i}" classname="{cls}" time="0.1"/>' for i in range(tests - 1))
+        body = "".join(f'<testcase name="t{i}" classname="{cls}" time="0.1"/>' for i in range(tests - 1 - skip - ignore))
+        body += "".join(f'<testcase name="s{i}" classname="{cls}" time="0"><skipped message="org.junit.'
+                        f'AssumptionViolatedException: got: &lt;false&gt;"/></testcase>' for i in range(skip))
+        body += "".join(f'<testcase name="i{i}" classname="{cls}" time="0"><skipped/></testcase>' for i in range(ignore))
         body += (f'<testcase name="last" classname="{cls}" time="0.1"><failure message="expected 1 but was 2">x</failure></testcase>'
                  if red else f'<testcase name="last" classname="{cls}" time="0.1"/>')
         with open(os.path.join(folder, f"TEST-{cls}.xml"), "w", encoding="utf-8") as f:
-            f.write(f'<testsuite name="{name or cls}" tests="{tests}" skipped="0" time="1.5">{body}</testsuite>')
+            f.write(f'<testsuite name="{name or cls}" tests="{tests}" skipped="{skip + ignore}" time="1.5">{body}</testsuite>')
 
     with tempfile.TemporaryDirectory() as tmp:
         classes = os.path.join(tmp, "classes", "com", "x")
@@ -332,7 +532,8 @@ def cmd_selftest(_args):
         with open(tsv, "w", encoding="utf-8") as f:
             f.write("".join(f"{c}\t{s}\n" for c, s in durations.items()))
 
-        def run(tag, lose=None, twice=None, red=None, drop_shard=None, stray=None):
+        def run(tag, lose=None, twice=None, red=None, drop_shard=None, stray=None, skips=None, known=None, ignores=None,
+                known_ignored=None):
             base = os.path.join(tmp, tag)
             for k in (1, 2, 3):
                 if k == drop_shard:
@@ -342,7 +543,8 @@ def cmd_selftest(_args):
                                             out=os.path.join(d, PLAN_DIR), durations=tsv))
                 for cls in lines_of(os.path.join(d, PLAN_DIR, "expected.txt")):
                     if cls != lose:
-                        xml(os.path.join(d, XML_DIR), cls, red=(cls == red))
+                        xml(os.path.join(d, XML_DIR), cls, red=(cls == red), skip=(skips or {}).get(cls, 0),
+                            ignore=(ignores or {}).get(cls, 0))
                 if k == 1:
                     xml(os.path.join(d, XML_DIR), "Gradle-Test-Run", tests=1, name="Gradle Test Run :app:testDebugUnitTest")
                 if twice and twice not in lines_of(os.path.join(d, PLAN_DIR, "classes.txt")):
@@ -354,7 +556,8 @@ def cmd_selftest(_args):
                 with open(os.path.join(d, ROBO_RESULTS, "results-summary.json"), "w", encoding="utf-8") as f:
                     json.dump({"summary": {"total": 10, "changed": k, "added": 0}, "results": [{"type": "changed", "k": k}]}, f)
             out = os.path.join(base, "merged")
-            code = cmd_check(argparse.Namespace(dir=base, shards=3, merge_into=out))
+            code = cmd_check(argparse.Namespace(dir=base, shards=3, merge_into=out, known_skips=known or {},
+                                                known_ignored=known_ignored or {}))
             return code, out
 
         devnull = open(os.devnull, "w")
@@ -374,11 +577,44 @@ def cmd_selftest(_args):
             expect("check: a red test is seen", run("red", red="com.x.T11Test")[0] == 1)
             expect("check: a missing shard is seen", run("drop", drop_shard=2)[0] == 1)
             expect("check: shards that saw different classes are seen", run("stray", stray="com.x.NewTest")[0] == 1)
+            expect("check: a skipped test outside the known list is refused",
+                   run("skip-new", skips={"com.x.T05Test": 1})[0] == 1)
+            expect("check: more assumption skips in a known class pass (a new screenshot of a shared base)",
+                   run("skip-more", skips={"com.x.T05Test": 2}, known={"com.x.T05Test": 1})[0] == 0)
+            expect("check: a new @Ignore in a known class is refused",
+                   run("ignore-new", skips={"com.x.T05Test": 1}, ignores={"com.x.T05Test": 1},
+                       known={"com.x.T05Test": 2})[0] == 1)
+            expect("check: a known @Ignore passes",
+                   run("ignore-known", ignores={"com.x.T05Test": 1}, known={"com.x.T05Test": 1},
+                       known_ignored={"com.x.T05Test": 1})[0] == 0)
+            expect("check: a known skip passes", run("skip-known", skips={"com.x.T05Test": 1},
+                                                     known={"com.x.T05Test": 1})[0] == 0)
         finally:
             sys.stdout = real_stdout
             devnull.close()
             if summary_env is not None:
                 os.environ["GITHUB_STEP_SUMMARY"] = summary_env
+    with tempfile.TemporaryDirectory() as kt:
+        os.makedirs(os.path.join(kt, "p"))
+        with open(os.path.join(kt, "p", "Seats.kt"), "w", encoding="utf-8") as f:
+            f.write("package com.y\n"
+                    "abstract class HumanTester(private val seat: String)\n"
+                    "class Direct : HumanTester(\"a\")\n"
+                    "class WithParams(private val n: Int = f(1)) : HumanTester(\"b\")\n"
+                    "class Split(private val n: Int) :\n    HumanTester(\"c\")\n"
+                    "abstract class Shots(seat: String) : HumanTester(seat)\n"
+                    "class Indirect : Shots(\"d\")\n"
+                    "// class Commented : HumanTester(\"e\")\n"
+                    "/* class Blocked : HumanTester(\"f\") */\n"
+                    "class Other : Base(\"g\")\n")
+        expect("known skips: the seat scan sees direct, parameterised, split and indirect seats, not abstract, "
+               "commented or foreign classes",
+               seat_classes(kt) == {"com.y.Direct", "com.y.WithParams", "com.y.Split", "com.y.Indirect"})
+    seats = seat_classes()
+    expect("known skips: the seat scan finds the seats of app/src/test", len(seats) >= 4)
+    missing = sorted(seats - set(KNOWN_SKIPS))
+    expect(f"known skips: every seat (concrete HumanTester) is in KNOWN_SKIPS, missing: {', '.join(missing)}",
+           not missing)
     for label in fails:
         print(f"FAIL {label}")
     print(f"shards selftest: {'OK' if not fails else f'{len(fails)} failure(s)'}")

@@ -1,3 +1,6 @@
+import java.time.LocalDate
+import java.time.ZoneOffset
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -180,7 +183,22 @@ val checkReleaseSigning = tasks.register("checkReleaseSigning") {
     val unsigned = unsignedRelease
     // BenStudio Test installs beside the app, never over it: the local debug key, no published versionCode to beat.
     val debugAllowed = allowDebugSigning || benTest
+    // G12 (PLAN-TOUR-10 § 9.2): no APK without Benjamin asking. Outside CI, a release build needs an open, dated line
+    // of his in docs/PROMESSES.md (« - [ ] <date of the last 7 days> … APK | release | BenStudio Test … »).
+    val inCi = System.getenv("CI") == "true" || System.getenv("GITHUB_ACTIONS") == "true"
+    val promises = providers.gradleProperty("promessesFile").map { file(it) }.getOrElse(rootProject.file("docs/PROMESSES.md"))
+    val request = Regex("""^\s*- \[ ] (\d{4}-\d{2}-\d{2})\b.*\b(APK|release|BenStudio Test)\b""", RegexOption.IGNORE_CASE)
+    val today = LocalDate.now(ZoneOffset.UTC)
+    val asked = inCi || (promises.isFile && promises.readLines().any { line ->
+        request.find(line)?.let { runCatching { LocalDate.parse(it.groupValues[1]) }.getOrNull() }
+            ?.let { !it.isBefore(today.minusDays(7)) && !it.isAfter(today.plusDays(1)) } == true
+    })
     doLast {
+        if (!asked) throw GradleException(
+            "Compilation release refusée hors CI : aucune demande datée de Benjamin dans docs/PROMESSES.md. " +
+                "Une APK ne se fait que sur sa demande : écrire sa ligne « - [ ] <date du jour> APK … demandée par Benjamin » " +
+                "(moins de 7 jours), ou laisser la CI la construire.",
+        )
         val problems = buildList {
             if (!signed && !unsigned && !debugAllowed) add("no SIGNING_PASSWORD: the APK would be signed with the debug key and refuse to install over the published app")
             if (!hasVersionCode && !debugAllowed) add("no VERSION_CODE: versionCode would be 1, lower than every published version")

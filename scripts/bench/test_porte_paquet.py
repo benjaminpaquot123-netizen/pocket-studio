@@ -327,5 +327,43 @@ class PortalUnchangedWithoutBatch(unittest.TestCase):
                 self.assertEqual(results[0], results[1], f"culprit {culprit}")
 
 
+class BoostNeedsADatedLine(unittest.TestCase):
+    """Tour 10, G9: PS_JUGE_BOOST=1 loosens the portal (screenshots, control seat, judge). From batch 10 it is refused
+    without a dated line « boost: actif <date> » in docs/audits/ultra/EN-COURS.md; before, it is said « À VOIR »."""
+
+    def setUp(self):
+        self.d = tempfile.mkdtemp()
+
+    def tearDown(self):
+        shutil.rmtree(self.d, ignore_errors=True)
+
+    def ledger(self, root, text):
+        write(os.path.join(root, "docs", "audits", "ultra", "EN-COURS.md"), text)
+        git(root, "add", "docs/audits/ultra/EN-COURS.md")
+        git(root, "commit", "-q", "-m", "ledger")
+
+    def test_boost_without_dated_line_refused(self):
+        root = toy(self.d, "sans")
+        self.ledger(root, "# En cours\n\nboost: actif\n")
+        start = git(root, "rev-parse", "HEAD").strip()
+        code, out, _ = run(root, PORTAL, "tour-9", "a", "--", "*FooTest", PS_JUGE_BOOST="1")
+        self.assertNotEqual(code, 0, out)
+        self.assertIn("« boost: actif <date> »", out)
+        self.assertEqual(git(root, "rev-parse", "HEAD").strip(), start, "nothing merged")
+
+    def test_boost_with_dated_line_passes(self):
+        root = toy(self.d, "avec")
+        self.ledger(root, "# En cours\n\n- boost: actif 2026-12-01 (fin de tour, Benjamin)\n")
+        code, out, _ = run(root, PORTAL, "tour-9", "a", "--", "*FooTest", PS_JUGE_BOOST="1")
+        self.assertEqual(code, 0, out)
+        self.assertIn("Merge team a of tour-9 (audit ultra)", subjects(root))
+
+    def test_boost_said_before_batch_10(self):
+        root = toy(self.d, "avant", paquet=9)
+        code, out, _ = run(root, PORTAL, "tour-9", "a", "--", "*FooTest", PS_JUGE_BOOST="1")
+        self.assertEqual(code, 0, out)
+        self.assertIn("À VOIR", out)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

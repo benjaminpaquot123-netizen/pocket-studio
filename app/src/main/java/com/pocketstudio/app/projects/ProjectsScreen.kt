@@ -180,7 +180,7 @@ fun ProjectsScreen(
                 Text("  " + tr("Nouveau morceau : style, démo ou vide"), style = MaterialTheme.typography.titleSmall)
             }
             // Chantier 2 (G3): it opens Android's file picker: the shared link row.
-            com.pocketstudio.ui.LinkRow(tr("Importer un projet (.zip)"), onClick = actions.importZip, modifier = Modifier.testTag("project_import"), icon = Icons.Filled.Unarchive)
+            com.pocketstudio.ui.LinkRow(tr("Importer un morceau (.zip)"), onClick = actions.importZip, modifier = Modifier.testTag("project_import"), icon = Icons.Filled.Unarchive)
             ui.deleted?.let { (_, name) ->
                 Card(colors = CardDefaults.cardColors(containerColor = Neon.SurfaceHigh), modifier = Modifier.testTag("project_deleted")) {
                     Row(Modifier.padding(start = 12.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -244,7 +244,7 @@ fun ProjectsScreen(
             title = { Text(tr("Renommer")) },
             text = {
                 // n° 26: the name selected to be typed over, its limit said before it cuts.
-                com.pocketstudio.app.ui.NameField(name, { name = it }, com.pocketstudio.model.ProjectCatalog.MAX_NAME, tr("Nom du projet"),
+                com.pocketstudio.app.ui.NameField(name, { name = it }, com.pocketstudio.model.ProjectCatalog.MAX_NAME, tr("Nom du morceau"),
                     modifier = Modifier.testTag("project_name_field"))
             },
             confirmButton = {
@@ -262,8 +262,8 @@ fun ProjectsScreen(
             title = { Text(if (all) tr("Vider la corbeille ?") else tr("Supprimer définitivement ?")) },
             text = {
                 Text(
-                    if (all && ui.trash.size == 1) tr("Le projet de la corbeille et ses sons seront effacés pour de bon. Impossible de revenir en arrière.")
-                    else if (all) tr("Les %d projets de la corbeille et leurs sons seront effacés pour de bon. Impossible de revenir en arrière.", ui.trash.size)
+                    if (all && ui.trash.size == 1) tr("Le morceau de la corbeille et ses sons seront effacés pour de bon. Impossible de revenir en arrière.")
+                    else if (all) tr("Les %d morceaux de la corbeille et leurs sons seront effacés pour de bon. Impossible de revenir en arrière.", ui.trash.size)
                     else tr("« %s » et ses sons seront effacés pour de bon. Impossible de revenir en arrière.", com.pocketstudio.model.DefaultNames.shown(item!!.name)),
                 )
             },
@@ -339,14 +339,14 @@ private fun ProjectCard(p: ProjectInfo, open: Boolean, now: Long, actions: Proje
                 ScaledDropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                     if (p.unreadable) {
                         DropdownMenuItem(
-                            text = { Text(tr("Partager le projet (.zip)")) },
+                            text = { Text(tr("Partager le morceau (.zip)")) },
                             onClick = { menu = false; actions.exportRaw(p) },
                             modifier = Modifier.testTag("project_raw_${p.id}"),
                         )
                     } else {
                         DropdownMenuItem(text = { Text(tr("Renommer")) }, onClick = { menu = false; onRename() })
                         DropdownMenuItem(text = { Text(tr("Dupliquer")) }, onClick = { menu = false; actions.duplicate(p) })
-                        DropdownMenuItem(text = { Text(tr("Partager le projet (.zip)")) }, onClick = { menu = false; actions.exportZip(p) })
+                        DropdownMenuItem(text = { Text(tr("Partager le morceau (.zip)")) }, onClick = { menu = false; actions.exportZip(p) })
                         if (p.hasOpening) {
                             DropdownMenuItem(
                                 text = { Text(if (open) tr("Copie d'avant cette séance") else tr("Copie d'avant la dernière séance")) },
@@ -377,14 +377,14 @@ private fun EmptyProjects(newSong: () -> Unit, importZip: () -> Unit) {
         modifier = Modifier.fillMaxWidth().testTag("projects_empty"),
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(tr("Aucun projet pour l'instant"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-            Text(tr("Commence un morceau, ou ramène un projet envoyé depuis un autre téléphone."), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
+            Text(tr("Aucun morceau pour l'instant"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text(tr("Commence un morceau, ou ramène un morceau partagé depuis un autre téléphone."), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
             Button(onClick = newSong, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag("projects_empty_new")) {
                 Icon(Icons.Filled.Add, contentDescription = null)
                 Text("  " + tr("Nouveau morceau"), style = MaterialTheme.typography.titleSmall)
             }
             OutlinedButton(onClick = importZip, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("projects_empty_import")) {
-                Text(tr("Importer un projet"))
+                Text(tr("Importer un morceau"))
             }
         }
     }

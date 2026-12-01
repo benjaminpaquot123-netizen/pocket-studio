@@ -686,7 +686,7 @@ class Registry(unittest.TestCase):
     def test_the_portal_writes_ok_on_an_entry(self):
         text = read(os.path.join(HERE, "fusion-equipes.sh"))
         self.assertTrue("note ok" in text, "the portal notes « ok » on an entry")
-        self.assertTrue("index+=(docs/audits/registre-echecs.tsv)" in text, "the registry goes into the traces' commit")
+        self.assertTrue("index+=(\"$registry\")" in text and "registry=\"docs/audits/registre-echecs.tsv\"" in text, "the registry goes into the traces' commit")
 
 
 class Hooks(unittest.TestCase):

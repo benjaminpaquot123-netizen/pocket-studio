@@ -223,7 +223,7 @@ rule_from() { # <N> <message> <fix>
 }
 
 echo "== Atelier d'intégration ($(git rev-parse --abbrev-ref HEAD), $(git rev-parse --short HEAD))"
-if [ -z "$(git status --porcelain --untracked-files=no | grep -v '^ T')" ]; then
+if [ -z "$(git status --porcelain --untracked-files=no | grep -v '^ T' | grep -vxF ' M docs/audits/registre-echecs.tsv')" ]; then
   ok "rien d'en cours dans l'atelier d'intégration"
 else
   bad "l'atelier d'intégration a des changements non commités" "les committer ou les mettre de côté : le portail refuse de démarrer"

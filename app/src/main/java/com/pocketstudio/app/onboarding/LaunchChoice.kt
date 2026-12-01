@@ -317,8 +317,10 @@ fun LaunchScreen(ui: LaunchUi, actions: LaunchActions) {
                         color = Neon.TextSecondary, modifier = Modifier.testTag("launch_no_project"))
                     OtherChoices(actions, hint)
                 } else if (wide) {
-                    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                        ContinueCard(ui, actions.resume, Modifier.weight(1.15f).fillMaxHeight().scrollHintItem(hint))
+                    // Tour 11, G-2: the big card no longer stretches to the cards beside it (its words were centred far
+                    // below the screen, an empty card lying down): as tall as its words, on top, beside the first cards.
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.Top) {
+                        ContinueCard(ui, actions.resume, Modifier.weight(1.15f).heightIn(min = 172.dp).scrollHintItem(hint))
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(12.dp)) { OtherChoices(actions, hint) }
                     }
                 } else {

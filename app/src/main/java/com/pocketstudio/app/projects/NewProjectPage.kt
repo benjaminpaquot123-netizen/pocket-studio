@@ -92,6 +92,9 @@ internal fun NewProjectPage(
     val busy = quick.creating != null
     // Leaving the page ends a demo still playing.
     DisposableEffect(Unit) { onDispose { actions.stopDemo() } }
+    // Tour 11, T5-DEMO-VIDE: with no project the page is the whole screen and stays after « Retour »: the demo stops anyway.
+    val closing = { actions.stopDemo(); close() }
+    androidx.activity.compose.BackHandler(enabled = !busy) { closing() }
     val context = androidx.compose.ui.platform.LocalContext.current
     // The way to start touched, waiting for « Simple ou Pro ? » (kept through a rotation): see [startOf].
     var pending by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
@@ -115,7 +118,7 @@ internal fun NewProjectPage(
     val asking = pending
     Column(Modifier.fillMaxSize().then(if (asking != null) Modifier.clearAndSetSemantics {} else Modifier).padding(horizontal = 12.dp, vertical = 8.dp).testTag("new_project"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = close, enabled = !busy, modifier = Modifier.testTag("new_project_back")) {
+            IconButton(onClick = closing, enabled = !busy, modifier = Modifier.testTag("new_project_back")) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = tr("Retour"))
             }
             Text(tr("Nouveau projet"), style = MaterialTheme.typography.headlineSmall, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))

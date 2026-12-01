@@ -20,3 +20,10 @@ Branche `eq/tour-10-place2`, base b0da8361 (eq/paquet-ecrans). Rouge a9bab39a, v
 
 ## Captures de référence à réenregistrer
 - `tuner` (paysage seulement s'il y en a), les captures tablette du mixeur.
+
+## Selftest et relecture
+- `scripts/bench/selftest.sh` vert sur 18968133 (code final) : 379 verts, 0 rouge, 0 en quarantaine, 163 sautés connus.
+- Relecture neuve à l'aveugle, deux graves corrigés (18968133) :
+  - Mixeur : un arrondi au pixel pouvait faire apparaître puis disparaître l'onglet « plus de pistes » en boucle. Maintenant largeur en dp entiers moins 1, et élargissement seulement à partir de 600 dp (téléphone inchangé, test `aPhoneKeepsItsStrips`).
+  - Synthé : sous une couche plein écran (frise, guide, étiquettes d'aide), le Retour était pris par le synthé caché. Ajout de `SynthScreen(backOn = …)` (test `aCoveredSynthLeavesBackAlone`). **Bloqué : `AppRoot.kt` doit passer `backOn = !showTimeline && !guideOpen && guideSpot == null && !helpLabels`** (fichier interdit) ; tant que ce n'est pas fait, ce cas reste possible.
+- Mineur laissé : l'accordeur se centre en paysage aussi sur téléphone (sans effet quand le contenu dépasse la page, il défile).

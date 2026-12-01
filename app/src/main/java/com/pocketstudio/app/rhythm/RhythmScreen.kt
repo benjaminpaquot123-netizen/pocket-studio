@@ -396,7 +396,12 @@ private fun PadGrid(
     val haptics = LocalHapticFeedback.current
     // A tablet held upright gets the one column too (600 dp wide): taller pads, not a phone's flat ones.
     val padHeight = if (androidx.compose.ui.platform.LocalConfiguration.current.smallestScreenWidthDp >= 600) TABLET_COLUMN_PAD_HEIGHT else PHONE_PAD_HEIGHT
+    val ratio = !compact && fitHeight == null
     // A phone: rows a little closer, so the first row of cells stays on screen under the pads.
+    androidx.compose.foundation.layout.BoxWithConstraints {
+    // Tour 11, MISC-19 + A4-L8: the sixteen names at one size (« Claquement de mains » was at 8 pt beside 14 pt names).
+    val names = (0 until 16).map { padName(project, it) }
+    val shared = sharedPadNames(names, maxWidth, ratio, fitHeight ?: if (compact) padHeight else null)
     Column(verticalArrangement = Arrangement.spacedBy(if (compact) 4.dp else 6.dp)) {
         for (row in 0 until 4) {
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -407,7 +412,7 @@ private fun PadGrid(
                     val strip = project.mixer.channels.getOrNull(com.pocketstudio.model.Mixer.padChannel(lane))
                     val hasFx = strip?.hasOwnFx() == true
                     DrumPad(
-                        name = padName(project, lane), color = color, selected = lane == selected, lit = { lane in live().litPads }, hasHits = hasHits, hasFx = hasFx,
+                        name = shared?.texts?.get(lane) ?: names[lane], said = names[lane], nameSize = shared?.size ?: androidx.compose.ui.unit.TextUnit.Unspecified, color = color, selected = lane == selected, lit = { lane in live().litPads }, hasHits = hasHits, hasFx = hasFx,
                         muted = strip?.mute == true, pan = project.drums.lanes[lane].pan,
                         onHit = {
                             haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
@@ -427,7 +432,7 @@ private fun PadGrid(
                                 else -> Modifier
                             },
                         ).testTag("pad_$lane"),
-                        ratio = !compact && fitHeight == null,
+                        ratio = ratio,
                     )
                 }
             }
@@ -436,7 +441,83 @@ private fun PadGrid(
         // must start on screen).
         kitBar()
     }
+    }
 }
+
+/** The pads' names as drawn: one [size] for all, each name's text (a word too long for a pad broken with a hyphen). */
+private class SharedPadNames(val size: androidx.compose.ui.unit.TextUnit, val texts: List<String>)
+
+/** The gap between two pads of a row. */
+private val PAD_GAP = 6.dp
+
+/**
+ * The one size the sixteen names fit at whole on a grid [gridWidth] wide (two lines at most, no word cut), as large as the
+ * names allow, never under [PAD_NAME_SHARED_FLOOR] of the usual size; a word wider than a pad at that size is broken
+ * with a hyphen (« Claque-ment de mains », « Trommel-rand ») rather than drag every name down. Null: no width known.
+ */
+@Composable
+private fun sharedPadNames(names: List<String>, gridWidth: androidx.compose.ui.unit.Dp, ratio: Boolean, padHeight: androidx.compose.ui.unit.Dp?): SharedPadNames? {
+    val measurer = androidx.compose.ui.text.rememberTextMeasurer(cacheSize = 0)
+    val base = padNameStyle(ratio)
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    if (gridWidth == androidx.compose.ui.unit.Dp.Infinity || !base.fontSize.isSp) return null
+    val padWidth = (gridWidth - PAD_GAP * 3) / 4
+    val room = with(density) { (padWidth - padNameSide(ratio) * 2).roundToPx() }
+    // The name's height: the pad's (from its width when not set, as [aspectRatioAtMost]), less the name's margins.
+    val height = padHeight ?: (padWidth / 1.2f).coerceAtMost(150.dp)
+    val tall = with(density) { (height - 4.dp - (if (ratio) 0.dp else 4.dp)).roundToPx() }
+    if (room <= 0 || tall <= 0) return null
+    return remember(names, room, tall, base, density.fontScale) {
+        val max = base.fontSize.value
+        // Past 130 % the floor stays the one of 130 % (as [com.pocketstudio.ui.WholeWordsText]'s).
+        val floor = max * PAD_NAME_SHARED_FLOOR / (density.fontScale / 1.3f).coerceAtLeast(1f)
+        fun fits(text: String, size: Float, lines: Int): Boolean {
+            val style = if (lines > 2) padNameThreeLines(base, size.sp) else base.copy(fontSize = size.sp)
+            val layout = measurer.measure(text, style, maxLines = lines, constraints = androidx.compose.ui.unit.Constraints(maxWidth = room, maxHeight = tall))
+            return !layout.hasVisualOverflow && !com.pocketstudio.ui.splitsAWord(layout, text)
+        }
+        fun largest(text: String): Float? {
+            var size = max
+            while (size >= floor) { if (fits(text, size, 2)) return size; size -= 0.5f }
+            return null
+        }
+        var size = names.mapNotNull { largest(it) }.minOrNull() ?: floor
+        while (true) {
+            fun wide(word: String) = measurer.measure(word, base.copy(fontSize = size.sp)).size.width > room
+            val texts = names.map { name ->
+                if (fits(name, size, 2)) name
+                else name.split(' ').joinToString(" ") { word -> if (wide(word)) hyphenated(word) { wide(it) } else word }
+            }
+            // A hyphenated name on three lines lowers the one size until it fits in its pad (never under the floor).
+            if (size - 0.5f < floor || texts.all { it in names || fits(it, size, 3) }) return@remember SharedPadNames(size.sp, texts)
+            size -= 0.5f
+        }
+        @Suppress("UNREACHABLE_CODE") null
+    }
+}
+
+/** [word] broken after its longest head that fits with its hyphen, leaving four letters at least to the next line. */
+internal fun hyphenated(word: String, tooWide: (String) -> Boolean): String {
+    for (cut in word.length - 4 downTo 3) {
+        if (!tooWide(word.substring(0, cut) + "-")) return word.substring(0, cut) + "-\n" + word.substring(cut)
+    }
+    return word
+}
+
+/** A hyphenated name's style: three lines set close, to stay inside the pad. */
+private fun padNameThreeLines(base: androidx.compose.ui.text.TextStyle, size: androidx.compose.ui.unit.TextUnit) =
+    base.copy(fontSize = size, lineHeight = (size.value * 1.05f).sp)
+
+/** A pad's name style (lower pads, a phone: two lines set closer). */
+@Composable
+private fun padNameStyle(ratio: Boolean) =
+    if (ratio) MaterialTheme.typography.labelLarge else MaterialTheme.typography.labelLarge.copy(lineHeight = 16.sp)
+
+/** The room on each side of a pad's name. */
+private fun padNameSide(ratio: Boolean) = if (ratio) 4.dp else 8.dp
+
+/** The smallest a pad's shared name size goes, against the usual (beyond: a long word breaks with a hyphen). */
+private const val PAD_NAME_SHARED_FLOOR = 0.7f
 
 /** The room a pad's name leaves above it for its « FX » and pan badges. */
 private val BADGE_TOP = 3.dp
@@ -467,7 +548,7 @@ internal fun padVoiceName(kind: Int): String = when (kind) {
  * it sounds, the finger's 200 ms ripple. Nothing moves on a pad that does not sound.
  */
 @Composable
-private fun DrumPad(name: String, color: Color, selected: Boolean, lit: () -> Boolean, hasHits: Boolean, hasFx: Boolean, onHit: () -> Unit, modifier: Modifier, ratio: Boolean = true, muted: Boolean = false, onHold: () -> Unit = {}, pan: Float = 0f) {
+private fun DrumPad(name: String, color: Color, said: String = name, nameSize: androidx.compose.ui.unit.TextUnit = androidx.compose.ui.unit.TextUnit.Unspecified, selected: Boolean, lit: () -> Boolean, hasHits: Boolean, hasFx: Boolean, onHit: () -> Unit, modifier: Modifier, ratio: Boolean = true, muted: Boolean = false, onHold: () -> Unit = {}, pan: Float = 0f) {
     val shape = RoundedCornerShape(14.dp)
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
@@ -519,13 +600,21 @@ private fun DrumPad(name: String, color: Color, selected: Boolean, lit: () -> Bo
                 name,
                 textAlign = TextAlign.Center,
                 // Lower pads (a phone): two lines set closer, clear of the LED and of the colour strip.
-                style = if (ratio) MaterialTheme.typography.labelLarge else MaterialTheme.typography.labelLarge.copy(lineHeight = 16.sp),
+                style = padNameStyle(ratio).let { st ->
+                    if (!nameSize.isSp) st
+                    // Three lines (a hyphenated word) set closer, to stay inside the pad.
+                    else if (name != said) padNameThreeLines(st, nameSize)
+                    else st.copy(fontSize = nameSize, lineHeight = if (st.lineHeight.isSp) (st.lineHeight.value * nameSize.value / st.fontSize.value).sp else st.lineHeight)
+                },
                 color = { lerp(nameRest, Color(0xFF1E2023), glowState.value) },
-                maxLines = 2,
+                // A long word broken with a hyphen (« Claque-ment de mains ») may take a third line.
+                maxLines = if (name != said) 3 else 2,
                 // Round 2 integration: the Mode simple's everyday names (« Claquement de mains », « Grondement grave ») have
                 // a 10-letter word: at 130 % it broke as « Claqueme nt » at the usual floor; a pad's name may shrink a little more.
                 minScale = PAD_NAME_MIN_SCALE,
-                modifier = Modifier.padding(horizontal = if (ratio) 4.dp else 8.dp, vertical = 2.dp).padding(bottom = if (ratio) 0.dp else 4.dp),
+                modifier = Modifier.padding(horizontal = padNameSide(ratio), vertical = 2.dp).padding(bottom = if (ratio) 0.dp else 4.dp)
+                    // Read as written in full (TalkBack), not as its hyphenated halves.
+                    .then(if (name != said) Modifier.semantics { contentDescription = said } else Modifier),
             )
         }
         // A small LED when the pad has hits in the loop.

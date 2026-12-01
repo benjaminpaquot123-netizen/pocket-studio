@@ -1016,7 +1016,6 @@ abstract class HumanTester(private val seat: String) {
                     tap("tuto_resume")
                     chaptersInSight("le tuto repris")
                     journal.appendText("#0 AMENEE chapitres 1 à ${chapter - 1} cochés (${skipped.size} étapes)\n")
-                    chaptersInSight("le tuto repris")
                     tap("tuto_chapters")
                     waitFor("les chapitres") { centerOf("tuto_chapter_list") != null }
                     tap("tuto_chapter_${chapter - 1}")

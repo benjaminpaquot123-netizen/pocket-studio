@@ -69,10 +69,12 @@ class Tour11PadLiveVerdictsTest {
         override fun exportDestroy(target: Long) = Unit
     }
 
+    private val langBefore = I18n.lang
+
     @After
     fun tearDown() {
         NativeEngine.sink = null
-        I18n.lang = Lang.FR
+        I18n.lang = langBefore
     }
 
     /** T5-Ad-13: « Ta prise : 11 mesures » and its three places are on the phone's screen as the take ends (Japanese, as the seat). */

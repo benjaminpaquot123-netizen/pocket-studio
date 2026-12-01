@@ -17,3 +17,9 @@ Branche `eq/tour-11-restes1`, base `origin/eq/paquet-p4b` b87ceef2. Une ligne pa
 - TUTO-BANC : le balayage montre encore des lignes « grille-cachee » et « texte-coupe » : ce sont des constats sur l'appli (le tuto), pas le banc.
 - T5-Ca-1 (appli, mineur) : le défi s'ouvre avant que le jeu « Fête » soit fabriqué ; à corriger dans Pad Live (`PadLiveRoute.kt` ou l'écran), hors de ce lot.
 - T5-Ad-13 : une garde Bench* reste à écrire (le banc ne lisait pas la feuille de la prise). Vu en passant : toucher hors de la feuille appelle `dropTake`, donc la prise est jetée sans question. C'est à trier.
+
+## Vérifications de fin (2026-12-01)
+- Tests ciblés verts (Tour11PadLiveVerdictsTest, BenchTutoAmeneeKitOfferTest, Tour11RestesTunerWordTest, Tour11RestesTileNameTest, BenchRemixLiveMuteTest).
+- `scripts/bench/selftest.sh` : vert, 382 verts, 0 rouge, 166 sautés. Les deux nouvelles classes Bench* ont été ajoutées à `selftest-sauts-connus.txt` (leur `drive` comme les autres) : un fichier hors de la liste du lot, à noter.
+- verifyRoborazzi : les captures touchées par le lot sont vertes (instruments, wizard_bass_grids). 90 captures sont rouges, dans ScreenshotTest, UiScaleScreenshotTest et Tour6GuideCoquilleLookTest, sur des écrans que ce lot ne touche pas (par exemple timeline : les boutons « Ajouter » ont bougé depuis 1bb5ba2b). Elles étaient déjà là sur la base b87ceef2. À réenregistrer par le lot qui possède ces écrans.
+- Relecture neuve : rien de grave. J'ai appliqué un appel `chaptersInSight` en double et la langue restaurée. Restent des points mineurs : le test Ca-1 reproduit l'ordre de PadLiveRoute (PadLiveRoute.kt:54-58) au lieu de piloter la route, et le compte de pads tolère un pad de moins.

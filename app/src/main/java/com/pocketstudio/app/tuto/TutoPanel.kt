@@ -234,6 +234,8 @@ object TutoHints {
      * one « Copier » on the screen, beside the motif it copies.
      */
     var copyInSight by mutableIntStateOf(0)
+    /** The top of the tutorial's panel in the window (no panel, or beside the screen in landscape: none). */
+    var panelTop by androidx.compose.runtime.mutableFloatStateOf(Float.MAX_VALUE)
 
     /**
      * Every field back to its default. A test that drove a real screen (the piano roll, the grid) leaves these set;
@@ -244,18 +246,41 @@ object TutoHints {
     fun reset() {
         swing = null; cells = null; longPress = emptySet(); notes = null; acid = null; fading = null; send = null; focus = 0; focusSeen = 0; focusTouched = -1; demo = false
         erase = null; knobs = emptySet(); strip = null; sendNote = null; active = false; ticked = 0; banner = null; gridInSight = false; soundButtonInSight = false
-        step = null; copy = null; page = null; copyOnGrid = false; copyInSight = 0
+        step = null; copy = null; page = null; copyOnGrid = false; copyInSight = 0; panelTop = Float.MAX_VALUE
     }
 }
 
-/** Tour 11, N6: while composed, a screen's own « Copier » for the copy step is in sight ([TutoHints.copyInSight]). */
+/**
+ * Tour 11, N6: the modifier of a screen's own « Copier » for the copy step: counted in [TutoHints.copyInSight] while it
+ * is really in sight, on the screen and above the tutorial's panel ([TutoHints.panelTop]). Scrolled away or under the
+ * panel (jump up « pad_3 »: the roll's button out of the window), or partly cut by its page's edge (jump up Pro
+ * « hat_vel »: the grid line's button half under the bar pages), it is not, and the panel keeps its own « Copier ».
+ * Once counted, it stays so while above the panel's top; to be counted, it needs [COPY_SIGHT_MARGIN] more, the room the
+ * panel's own button takes, so the panel growing back with that button does not hide it again (no back and forth).
+ */
 @Composable
-fun CopyInSight() {
-    androidx.compose.runtime.DisposableEffect(Unit) {
-        TutoHints.copyInSight++
-        onDispose { TutoHints.copyInSight-- }
+fun copyInSight(): Modifier {
+    var bounds by remember { mutableStateOf<androidx.compose.ui.geometry.Rect?>(null) }
+    var whole by remember { mutableStateOf(false) }
+    var counted by remember { mutableStateOf(false) }
+    val margin = with(LocalDensity.current) { COPY_SIGHT_MARGIN.toPx() }
+    val b = bounds
+    val top = TutoHints.panelTop
+    val now = b != null && whole && b.top >= 0f && (if (counted) b.center.y < top else b.bottom < top - margin)
+    androidx.compose.runtime.DisposableEffect(now) {
+        counted = now
+        if (now) TutoHints.copyInSight++
+        onDispose { if (now) TutoHints.copyInSight = (TutoHints.copyInSight - 1).coerceAtLeast(0) }
+    }
+    return Modifier.onGloballyPositioned {
+        val shown = it.boundsInWindow()
+        bounds = shown
+        whole = it.size.height > 0 && shown.height >= 0.9f * it.size.height && shown.width >= 0.9f * it.size.width
     }
 }
+
+/** The room the panel's own « Copier » takes (its button and the gap above it): see [copyInSight]. */
+val COPY_SIGHT_MARGIN = 72.dp
 
 /** The tutorial's line over the drum grid, as a spot (a reveal of the cells keeps it in sight). */
 const val TUTO_GRID_LINE_SPOT = "tuto_grid_line"
@@ -342,8 +367,7 @@ fun TutoGridLine(
                 toPad != null -> TextButton(onClick = toPad.second, modifier = Modifier.heightIn(min = 48.dp).testTag("tuto_pad_go")) {
                     Text(toPad.first + " →", color = Neon.Amber, fontWeight = FontWeight.Bold)
                 }
-                copy != null -> Button(onClick = copy, modifier = Modifier.heightIn(min = 40.dp).testTag("tuto_grid_copy")) {
-                    CopyInSight()
+                copy != null -> Button(onClick = copy, modifier = Modifier.heightIn(min = 40.dp).testTag("tuto_grid_copy").then(copyInSight())) {
                     Text(tr("Copier"), maxLines = 1)
                 }
                 // Tour 9 F046: the other bars' cells said from the start, not only once this page is done.

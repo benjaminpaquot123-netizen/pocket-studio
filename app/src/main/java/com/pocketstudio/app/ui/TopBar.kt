@@ -350,9 +350,10 @@ private fun TopBarRow(ui: TopBarUi, actions: TopBarActions, onRename: () -> Unit
     // Each ▶ has its word under it (tour 5, chantier 4): as wide as the word, never cut, at any text size and language.
     val (partStyle, partRoom) = playWord(tr("cette partie"))
     val (songStyle, songRoom) = playWord(tr("le morceau"))
-    // Tour 11, MISC-07 (principle 14): with the thumb's bar up, ⤴ / ⋮ live there only; their 48 dp go to the rest here.
+    // Tour 11, MISC-07 (principle 14): with the thumb's bar up, ⤴ / ⋮ live there only. Their room is not handed to the
+    // fit: given to it, the name was judged to fit in the row and then hidden there (f105_new_part_130, fresh check).
     val shareHere = !ui.undoAtThumb
-    val rowWidth = (if (ui.undo) maxWidth else maxWidth + BUTTON) - (partRoom - BUTTON) + (if (shareHere) 0.dp else BUTTON)
+    val rowWidth = (if (ui.undo) maxWidth else maxWidth + BUTTON) - (partRoom - BUTTON)
     // A narrow bar (the keys on a small phone at 130 %): « ▶ le morceau » goes up to the name's line, at its end.
     val songOnTop = ui.songButton && rowWidth - songRoom - PLAY_GAP - (if (ui.redoFirst) BUTTON else 0.dp) < ALWAYS_SHOWN + PROJECT_ICON
     val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale

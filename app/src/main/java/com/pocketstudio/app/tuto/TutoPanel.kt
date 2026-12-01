@@ -92,6 +92,8 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.testTag
@@ -729,6 +731,8 @@ fun TutoPanel(
         // piano under it gone). Upright, it takes at most [PANEL_MAX_SHARE] of the screen's height; the words scroll in
         // what is left (their room is weighted below), the buttons stay whole.
         modifier = modifier.fillMaxWidth().then(if (readAll) Modifier else panelCap((whyOpen && why != null) || (chapter.map && map.isNotEmpty() && ui.demo == null && !ui.bravo),if (kitShown) with(LocalDensity.current) { (kitTall + kitMissing).toDp() + 6.dp } else 0.dp, room)).border(2.dp, Neon.Cyan.copy(alpha = 0.6f), shape).guideEdge(beat, Neon.Cyan).testTag("tuto_panel")
+            // Tour 11 SWIPE: folded, a vertical swipe on the panel stays on it (the page behind did scroll).
+            .then(if (!ui.open) Modifier.pointerInput(Unit) { detectVerticalDragGestures { change, _ -> change.consume() } } else Modifier)
             .onGloballyPositioned { val b = it.boundsInWindow().bottom; if (b != bottomPx) bottomPx = b },
     ) {
         Column(

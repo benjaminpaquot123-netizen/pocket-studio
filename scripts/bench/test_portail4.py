@@ -22,6 +22,8 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 # Toy repositories never read the machine's git config: a CI runner has no identity, so neither may the tests.
 os.environ["GIT_CONFIG_GLOBAL"] = os.devnull
 os.environ["GIT_CONFIG_NOSYSTEM"] = "1"
+os.environ.update(GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@example.org", GIT_COMMITTER_NAME="t",
+                  GIT_COMMITTER_EMAIL="t@example.org")
 REPORT = "docs/audits/ultra/tour-9-z-rapport.md"
 BRANCH = "eq/tour-9-z"
 

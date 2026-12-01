@@ -80,7 +80,7 @@ class TutoReadabilityBudgetTest {
     companion object {
         const val FACILE = "tuto/readability-facile-exceptions.txt"
         const val FACILE_FROZEN = 400
-        const val PRO_RATCHET = 3722
+        const val PRO_RATCHET = 3577
         val GRID_CHECKS = setOf("lane", "gap", "fill", "crash", "velocity", "triplet", "offset", "swing")
     }
 }

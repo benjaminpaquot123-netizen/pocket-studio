@@ -92,7 +92,9 @@ class T11T2TextsTest {
                     val its = table[name]?.takeIf { it.isNotEmpty() } ?: continue
                     // A part (« Fin ») is shown under its section name (Japanese エンディング, not 終了).
                     val part = com.pocketstudio.model.Scene.shownLabel(name)
-                    if (listOf(name, its, part).none { shown.contains(it, ignoreCase = true) }) {
+                    // A reading's label (« Volume : — » on the share sheet, Turkish « Ses ») is the screen's name too.
+                    val label = table["$name : —"]?.split(':', '：')?.first()?.trim().orEmpty().ifEmpty { its }
+                    if (listOf(name, its, part, label).none { shown.contains(it, ignoreCase = true) }) {
                         bad += "${lang.code} « $name » → « $its » not in: $shown"
                     }
                 }

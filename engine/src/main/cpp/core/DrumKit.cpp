@@ -47,8 +47,9 @@ constexpr float kLevelsV3[DrumKit::kVoices] = {
 // The studio voices a pad may play instead of its own (DrumKit::Kind, index 1..): their levels
 // (the 808 and the kicks near kit v2's kick, the rumble 6 dB under it) and the longest a hit of
 // each may ring.
-constexpr float kKindLevels[DrumKit::kKinds] = {1.0f, 0.40f, 0.72f, 0.67f, 0.38f};
-constexpr float kKindMaxSeconds[DrumKit::kKinds] = {0.0f, 3.0f, 1.3f, 1.3f, 2.2f};
+// The recorded kick at 1: its file's own level (peak near 0 dBFS), scaled by its Gain.
+constexpr float kKindLevels[DrumKit::kKinds] = {1.0f, 0.40f, 0.72f, 0.67f, 0.38f, 1.0f};
+constexpr float kKindMaxSeconds[DrumKit::kKinds] = {0.0f, 3.0f, 1.3f, 1.3f, 2.2f, 0.6f};
 // Longest a hit may ring (seconds). Past it the voice fades out over kFadeSeconds and sleeps:
 // saves CPU, and stops DaisySP's analog snare, whose noise never fully dies away.
 constexpr float kMaxSeconds[DrumKit::kVoices] = {
@@ -198,6 +199,8 @@ void DrumKit::prepare(int sampleRate) {
     shakerEnv_.decay = decayFor(0.06f, sampleRate);
 
     chokeDecay_ = decayFor(0.004f, sampleRate);
+    // Decodes the free kicks the first time (allocates): here, never on the audio thread.
+    for (int id = 0; id < freekicks::kCount; ++id) kicks_[static_cast<size_t>(id)] = freekicks::get(id);
     for (size_t v = 0; v < pro_.size(); ++v) {
         Pro& p = pro_[v];
         p.settings = defaultsFor(kind_[v]);
@@ -232,6 +235,7 @@ void DrumKit::setKind(int voice, int kind) {
     p.bass.env = p.bass.envTarget = p.bass.clickEnv = 0.0f;
     p.kick.amp = p.kick.subAmp = p.kick.clickEnv = 0.0f;
     p.rumble.env = 0.0f;
+    p.sample.stop();
     // Back to the kit's own voice: kit v3's kicks take their studio settings again.
     if (kind == KitVoice) applyVersion();
 }
@@ -239,7 +243,11 @@ void DrumKit::setKind(int voice, int kind) {
 void DrumKit::setVoiceParam(int voice, int param, float value) {
     if (voice < 0 || voice >= kVoices || !std::isfinite(value)) return;
     studio::Settings& s = pro_[static_cast<size_t>(voice)].settings;
+    SampleKick& k = pro_[static_cast<size_t>(voice)].sample;
     switch (param) {
+        case Sample: k.id = std::clamp(static_cast<int>(std::lround(value)), 0, freekicks::kCount - 1); break;
+        case Pitch: k.pitch = std::clamp(value, -12.0f, 12.0f); break;
+        case Gain: k.gain = std::clamp(value, 0.0f, 2.0f); break;
         case Tune: s.tune = std::clamp(value, 12.0f, 400.0f); break;
         case Decay: s.decay = std::clamp(value, 0.02f, 2.5f); break;
         case Drive: s.drive = std::clamp(value, 0.0f, 1.0f); break;
@@ -257,7 +265,11 @@ void DrumKit::setVoiceParam(int voice, int param, float value) {
 float DrumKit::voiceParam(int voice, int param) const {
     if (voice < 0 || voice >= kVoices) return 0.0f;
     const studio::Settings& s = pro_[static_cast<size_t>(voice)].settings;
+    const SampleKick& k = pro_[static_cast<size_t>(voice)].sample;
     switch (param) {
+        case Sample: return static_cast<float>(k.id);
+        case Pitch: return k.pitch;
+        case Gain: return k.gain;
         case Tune: return s.tune;
         case Decay: return s.decay;
         case Drive: return s.drive;
@@ -342,8 +354,44 @@ float DrumKit::renderStudio(int voice, int kind, bool trig, float v) {
         case RumbleVoice:
             if (trig) p.rumble.hit(sampleRate_, p.settings, v);
             return p.rumble.process(sampleRate_, p.settings);
+        case KickSample: return renderSample(p.sample, trig);
         default: return 0.0f;
     }
+}
+
+namespace {
+// Linear interpolation of `t` at `pos`, which then moves by `rate`; past the end, -1 (silent).
+float readAt(const freekicks::Table& t, double& pos, double rate) {
+    if (pos < 0.0 || t.data == nullptr || pos >= static_cast<double>(t.frames - 1)) {
+        pos = -1.0;
+        return 0.0f;
+    }
+    const int i = static_cast<int>(pos);
+    const float f = static_cast<float>(pos - i);
+    const float x = t.data[i] + f * (t.data[i + 1] - t.data[i]);
+    pos += rate;
+    return x;
+}
+}  // namespace
+
+float DrumKit::renderSample(SampleKick& k, bool trig) {
+    if (trig) {
+        if (k.pos >= 0.0) {
+            k.oldId = k.id;  // a settings change since only applies to the new hit
+            k.oldPos = k.pos;
+            k.oldRate = k.rate;
+            k.fade = SampleKick::kXfadeFrames;
+        }
+        // The files are 48 kHz: played at the engine's rate, then up or down by the pitch.
+        k.pos = 0.0;
+        k.rate = std::exp2(static_cast<double>(k.pitch) / 12.0) * 48000.0 / static_cast<double>(sampleRate_);
+    }
+    float x = readAt(kicks_[static_cast<size_t>(k.id)], k.pos, k.rate);
+    if (k.fade > 0) {
+        x += readAt(kicks_[static_cast<size_t>(k.oldId)], k.oldPos, k.oldRate) * (static_cast<float>(k.fade) / SampleKick::kXfadeFrames);
+        if (--k.fade == 0) k.oldPos = -1.0;
+    }
+    return x * k.gain;
 }
 
 float DrumKit::renderVoice(int voice, bool trig, float v) {

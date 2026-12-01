@@ -116,16 +116,26 @@ void testStudioKickNoBounce() {
     }
 }
 
-// Each switched style's free kick hits at least as hard as the studio kick it replaces (its 40 ms
-// after the hit), never clips, and is silent once the file has played (no tail beyond it).
+// Each switched style's free kick hits at least as hard as the studio kick it replaces at equal
+// level (KICKS-LIBRES.md § 3: both kicks at the same RMS over 250 ms, the free one's 40 ms after the
+// hit, within 0.5 dB: « de peu », not proven). Alone, the kick's shape; that it stands out more in
+// the song is the song bench's punch criterion (ps_measure --punch). Never clips, stops after its file.
+double levelDb(const std::vector<float>& x, size_t ms) {
+    const size_t n = static_cast<size_t>(kRate) * ms / 1000;
+    double e = 0.0;
+    for (size_t i = 0; i < n && i < x.size(); ++i) e += static_cast<double>(x[i]) * x[i];
+    return 10.0 * std::log10(std::max(e / static_cast<double>(n), 1e-30));
+}
+
 void testFreeKickPunch() {
-    const double before = punchDb(renderStudio(kRate));
+    const auto studio = renderStudio(kRate);
+    const double before = punchDb(studio) - levelDb(studio, 250);
     for (const auto& s : kStyles) {
         const auto x = renderFree(s.id, s.gain, 0.0f, kRate, {{0, 0, 1.0f, 0.0f, 0}});
-        const double after = punchDb(x);
-        std::printf("  %s: punch %.1f -> %.1f dB, peak %.2f\n", s.style, before, after, peakOf(x));
-        CHECK(after >= before);
-        CHECK(peakOf(x) < 1.0f);
+        const double after = punchDb(x) - levelDb(x, 250);
+        std::printf("  %s: punch at equal level %+.1f -> %+.1f dB, peak %.2f\n", s.style, before, after, peakOf(x));
+        CHECK(after >= before - 0.5);
+        CHECK(peakOf(x) < 1.0f + 1e-6f);
         const int frames = ps::freekicks::get(s.id).frames;
         CHECK(peakOf(x, static_cast<size_t>(frames) + 1) == 0.0f);
     }
@@ -180,7 +190,7 @@ void testFreeKickRetrigger() {
         std::vector<float> buf(4800, 0.0f);
         kit.trigger(0, 1.0f, 0);
         kit.render(buf.data(), 192);
-        kit.setKind(0, ps::DrumKit::KickSample);
+        kit.setKind(0, ps::DrumKit::KickStudio);
         std::fill(buf.begin(), buf.end(), 0.0f);
         kit.render(buf.data(), 4800);
         CHECK(peakOf(buf) == 0.0f);

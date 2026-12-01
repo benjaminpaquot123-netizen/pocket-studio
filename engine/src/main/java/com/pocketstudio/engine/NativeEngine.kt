@@ -136,6 +136,10 @@ object NativeEngine {
     const val PAD_VOICE_KICK_STUDIO = 2
     const val PAD_VOICE_KICK_HARD = 3
     const val PAD_VOICE_RUMBLE = 4
+    const val PAD_VOICE_KICK_SAMPLE = 5  // a free recorded kick (FreeKicks.h)
+    const val VOICE_SAMPLE = 10  // the recorded kick: which file (freekicks::Id 0..2)
+    const val VOICE_PITCH = 11   // the recorded kick: semitones -12..12
+    const val VOICE_GAIN = 12    // the recorded kick: linear 0..2
     // A studio voice's settings (DrumKit::VoiceParam), with their units.
     const val VOICE_TUNE = 0   // 808: MIDI note 12..72 (36 = C1); kicks and rumble: Hz 30..120
     const val VOICE_DECAY = 1  // seconds to -40 dB (808 up to 2.5, kicks up to 1.2, rumble up to 2)
@@ -432,7 +436,7 @@ object NativeEngine {
      * [PAD_VOICE_KICK_STUDIO], [PAD_VOICE_KICK_HARD] or [PAD_VOICE_RUMBLE]. The voice's settings go back
      * to its defaults: send [setPadVoiceParam] after it.
      */
-    fun setPadVoice(lane: Int, kind: Int) = post(CMD_PAD_VOICE, kind.coerceIn(0, 4).toFloat(), lane)
+    fun setPadVoice(lane: Int, kind: Int) = post(CMD_PAD_VOICE, kind.coerceIn(0, PAD_VOICE_KICK_SAMPLE).toFloat(), lane)
     /** A studio voice's setting ([VOICE_TUNE] .. [VOICE_TONE]), in its unit (see the constants). */
     fun setPadVoiceParam(lane: Int, param: Int, value: Float) = post(CMD_PAD_VOICE_PARAM, value, lane, param)
     /** [packed] = AcidStep.pack() from project-model (same layout as the engine). */

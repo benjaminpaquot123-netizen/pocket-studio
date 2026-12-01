@@ -139,6 +139,14 @@ class DrumFeelTest {
             assertEquals(s.id, Project.KIT_V3, p.kitVersion)
             val kick = p.padVoices[Role.Kick.lane]
             when {
+                // KICKS-LIBRES.md: these styles play a free recorded kick, its file and gain per style.
+                s.id in StudioDrums.FREE_KICKS -> {
+                    val free = StudioDrums.FREE_KICKS.getValue(s.id)
+                    assertEquals(s.id, PadVoice.KICK_SAMPLE, kick?.kind)
+                    assertEquals(s.id, free.sample.toFloat(), kick?.param(PadVoice.SAMPLE))
+                    assertEquals(s.id, free.gain, kick?.param(PadVoice.GAIN))
+                    assertTrue(s.id, kotlin.math.abs(kick?.param(PadVoice.PITCH) ?: 0f) <= 3f)
+                }
                 s.id in StudioDrums.HARD_KICK -> assertEquals(s.id, PadVoice.KICK_HARD, kick?.kind)
                 // Final audit (report 12): the 808 styles' kick in the 808's key too.
                 s.family in setOf("House", "Techno") || s.id in StudioDrums.BASS_808 -> assertEquals(s.id, PadVoice.KICK_STUDIO, kick?.kind)

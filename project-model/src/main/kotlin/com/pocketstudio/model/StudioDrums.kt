@@ -88,6 +88,7 @@ object StudioDrums {
     /** [style]'s kick voice in [harmony]'s key, or null: the kit's own (kit v3: the studio kick at its own tuning). */
     fun kickVoice(style: Style, harmony: Harmony): PadVoice? {
         val tune = kickHz(harmony.root)
+        FREE_KICKS[style.id]?.let { free -> return freeKick(free, harmony.root) }
         return when {
             style.id in HARD_KICK -> PadVoice(
                 PadVoice.KICK_HARD,
@@ -103,6 +104,41 @@ object StudioDrums {
             else -> null
         }?.sanitized()
     }
+
+    /** A free recorded kick: its file (the engine's freekicks::Id), its tail's fundamental (Hz), its pad gain (linear). */
+    data class FreeKick(val sample: Int, val tailHz: Float, val gain: Float)
+
+    /**
+     * The styles whose kick is a free (CC0) recorded one (docs/audits/ultra/KICKS-LIBRES.md): it hits harder
+     * in the mix than the studio kick and never rises again after its hit. The gains keep each song's level
+     * (and its limiter's work) as with the studio kick.
+     */
+    val FREE_KICKS: Map<String, FreeKick> = run {
+        val x0x = { g: Float -> FreeKick(PadVoice.FREE_X0XPROC1, 66f, g) }
+        val sdb = { g: Float -> FreeKick(PadVoice.FREE_SDBKIT, 43f, g) }
+        mapOf(
+            "acid_techno" to x0x(0.767f), "detroit" to sdb(0.767f), "dnb" to x0x(0.822f), "dubstep" to x0x(0.724f),
+            "minimal" to sdb(MINIMAL_FREE_GAIN), "retro_techno" to sdb(RETRO_FREE_GAIN), "trance" to x0x(0.851f),
+            "jungle" to FreeKick(PadVoice.FREE_BD_ADA, 53f, 1f), "jump_up" to x0x(1f),
+        )
+    }
+    private const val MINIMAL_FREE_GAIN = 0.822f
+    private const val RETRO_FREE_GAIN = 0.944f
+
+    /**
+     * The semitones that bring [tailHz] to the key ([kickHz] of [root], its fifth above or its fourth below,
+     * whichever is nearest), or 0 when that is more than 3 semitones away (the kick keeps its own sound).
+     */
+    fun freeKickPitch(tailHz: Float, root: Int): Float {
+        val k = kickHz(root).toDouble()
+        val semis = listOf(k, k * 1.5, k * 0.75).map { 12.0 * kotlin.math.ln(it / tailHz) / kotlin.math.ln(2.0) }.minBy { abs(it) }
+        return if (abs(semis) <= 3.0) semis.toFloat() else 0f
+    }
+
+    fun freeKick(free: FreeKick, root: Int): PadVoice = PadVoice(
+        PadVoice.KICK_SAMPLE,
+        mapOf(PadVoice.SAMPLE to free.sample.toFloat(), PadVoice.PITCH to freeKickPitch(free.tailHz, root), PadVoice.GAIN to free.gain),
+    ).sanitized()
 
     /** The studio kick's decay over an 808 (s; its own 0.25 a little shorter: the 808 is the low end that rings). */
     const val KICK_808_DECAY = 0.2f

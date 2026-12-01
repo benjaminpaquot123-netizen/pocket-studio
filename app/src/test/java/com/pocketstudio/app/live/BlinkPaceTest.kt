@@ -42,4 +42,20 @@ class BlinkPaceTest {
         assertEquals(1f, blinkValue(900f, 0.35f, 450), 1e-4f)
         assertEquals(0.675f, blinkValue(225f, 0.35f, 450), 1e-4f)
     }
+
+    /** The Live's full-screen pads: their one clock ticked at every vsync while the song played. */
+    @Test fun theFullScreenPadsClockStepsOnTheGridOfWhatMovesAt120Hz() = runBlocking {
+        val clock = BroadcastFrameClock()
+        var ticks = 0
+        val job = launch(clock) { com.pocketstudio.app.session.padClockLoop { ticks++ } }
+        var t = 5_000_000_000L
+        repeat(120) {
+            yield()
+            clock.sendFrame(t)
+            yield()
+            t += 1_000_000_000L / 120
+        }
+        job.cancel()
+        assertTrue("a tick at most on each step of what moves (about 30 a second): $ticks in 1 s", ticks in 20..32)
+    }
 }

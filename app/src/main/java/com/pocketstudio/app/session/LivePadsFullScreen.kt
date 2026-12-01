@@ -174,7 +174,7 @@ fun LivePadsFullScreen(
         val tick: (Long) -> Unit = { n -> clock.tick(n, clockNow(), statesNow, clipsNow, tempoNow, barNow) }
         // A first frame as an ordinary one (shown even where endless animations are held, as in tests).
         androidx.compose.runtime.withFrameNanos(tick)
-        while (true) withInfiniteAnimationFrameNanos(tick)
+        padClockLoop(tick)
     }
     BoxWithConstraints(
         Modifier.fillMaxSize()
@@ -909,4 +909,9 @@ fun livePadColor(name: String, index: Int, tracks: List<Pair<String, Color>> = e
     tracks.firstOrNull { it.first.equals(shown, ignoreCase = true) }?.let { return it.second }
     familyOf(name)?.let { return SoundLooks.of(it).color }
     return trackColor(index)
+}
+
+/** The full-screen pads' clock, ticked until cancelled. */
+internal suspend fun padClockLoop(tick: (Long) -> Unit) {
+    while (true) withInfiniteAnimationFrameNanos(tick)
 }

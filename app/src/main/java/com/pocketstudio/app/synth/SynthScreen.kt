@@ -182,6 +182,8 @@ fun SynthScreen(
     modifier: Modifier = Modifier,
     notes: NotesUi? = null,
     startWithNotes: Boolean = false,
+    // Tour 10, F131: false while a full-screen layer covers this tab (its own Back goes first).
+    backOn: Boolean = true,
     instrument: InstrumentUi? = null,
     browser: SoundBrowserUi? = null,
     transcribe: TranscribeUi? = null,
@@ -210,6 +212,8 @@ fun SynthScreen(
     // request is the touch's, not the grid's (fresh review: it came back framed again from another tab, the zoom lost).
     var notesAsked by remember { mutableStateOf(false) }
     val pickMode: (Boolean) -> Unit = { notes -> showNotes = notes; if (notes) notesAsked = true }
+    // Tour 10, F131: Back closes the Notes view first (the keys come back), the screen is left on the next one.
+    androidx.activity.compose.BackHandler(enabled = backOn && notes != null && showNotes) { pickMode(false) }
     // Each request once (coming back to the tab later keeps the view chosen since).
     var notesSeen by rememberSaveable { mutableStateOf(0) }
     var rollShownFor by rememberSaveable { mutableStateOf(0) }

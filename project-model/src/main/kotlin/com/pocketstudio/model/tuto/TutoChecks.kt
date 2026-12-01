@@ -810,7 +810,8 @@ object TutoChecks {
         // more than the dotted cells; one there is crossed out on the grid ([toErase]) until it is taken away.
         if (!(mine.containsAll(wanted.keys) && (mine - wanted.keys).isEmpty())) return false
         // Tour 6, T3: a step that asks for « Doux » wants its soft cells soft (« Doux » or « Moyen »), not at 100 %.
-        if (soft && wanted.any { (s, h) -> h.velocity < SOFT_VELOCITY && (hits[s]?.velocity ?: 1f) > SOFT_VELOCITY }) return false
+        // Tour 10, V3: a line's soft 'x' is 0.6, above SOFT_VELOCITY: such a cell played at full strength is not soft either.
+        if (soft && wanted.any { (s, h) -> h.velocity < SOFT_LINE && (hits[s]?.velocity ?: 1f) > SOFT_LINE }) return false
         // "lane:hat:rolls": each roll of the line (trap's hats, a « 3 »: three hits in one cell) rolled there too.
         return !rolls || wanted.all { (s, h) -> (h.repeats < 2 || (hits[s]?.repeats ?: 1) == h.repeats) && (hits[s]?.span ?: 1) == h.span }
     }
@@ -823,6 +824,9 @@ object TutoChecks {
 
     /** A hit this soft or softer is « doux » (the force menu's « Doux » 0.2 and « Moyen » 0.5; a line's 'o' is 0.35). */
     internal const val SOFT_VELOCITY = 0.5f
+
+    /** Tour 10, V3: a line's cell under this is a soft one (its 'x' 0.6, its 'o' 0.35), and a played hit over it is not. */
+    const val SOFT_LINE = 0.7f
 
     /**
      * A drum step that names the « Doux » button in every level's words (« appui long dessus, puis « Doux » »): its
@@ -1184,8 +1188,10 @@ object TutoChecks {
                 AutomationLane.PER_SCENE -> part >= 0 && ok(l.sceneValues[part].orEmpty())
                 // The part's own bars (its rest after it, reached by a jump, is not its curve), or up to the next bar line.
                 // The loop step asks for the part's own loop: a curve over the song is another gesture.
-                AutomationLane.SONG -> shape != LOOP_SHAPE &&
-                    spans.any { (at, bars) -> ok(l.songValues.drop(at).take(bars)) || ok(l.songValues.drop(at).take(bars + 1)) }
+                // Tour 10, REV-1: a curve from the live grid has a point per beat.
+                AutomationLane.SONG -> shape != LOOP_SHAPE && l.pointsPerBar(p.beatsPerBar).coerceAtLeast(1).let { k ->
+                    spans.any { (at, bars) -> ok(l.songValues.drop(at * k).take(bars * k)) || ok(l.songValues.drop(at * k).take(bars * k + 1)) }
+                }
                 else -> false
             }
         }
@@ -1649,25 +1655,30 @@ object TutoChecks {
         }
         val spans = spansOf(q, label).ifEmpty { listOf(0 to 8) }
         // Tour 9, F138: the user's song curve kept, the step's curve drawn over the part's own bars only.
-        var lane = mine?.takeIf { it.mode == AutomationLane.SONG && !it.songPerBeat }
-            ?.let { m -> spans.fold(m) { l, (at, bars) -> (at until at + bars).fold(l) { x, b -> x.withSongPoint(b, null) } } }
+        // Tour 10, REV-1: a curve from the live grid (a point per beat) kept too, the step's points on its beats.
+        val mineSong = mine?.takeIf { it.mode == AutomationLane.SONG }
+        val k = mineSong?.pointsPerBar(q.beatsPerBar)?.coerceAtLeast(1) ?: 1
+        var lane = mineSong
+            ?.let { m -> spans.fold(m) { l, (at, bars) -> (at * k until (at + bars) * k).fold(l) { x, b -> x.withSongPoint(b, null) } } }
             ?: AutomationLane(t, mode = AutomationLane.SONG)
+        fun AutomationLane.point(bar: Int, v: Float) = withSongPoint(bar * k, v)
+        fun AutomationLane.jump(bar: Int) = withSongJump(bar * k, true)
         // Review (2026-10-29, MOYEN 5): the filter open (its rest) outside the part, reached by a jump. A song curve
         // holds its first point before it: the jungle's chords played their first Drop, before the Montée, with the
         // filter shut at 0.15 (500-2000 Hz of the Drop 40 dB under the assistant's chords).
         val rest = 1f
-        if (spans.first().first > 0 && lane.songValues.take(spans.first().first).all { it == null }) lane = lane.withSongPoint(0, rest)
+        if (spans.first().first > 0 && lane.songValues.take(spans.first().first * k).all { it == null }) lane = lane.point(0, rest)
         for ((at, bars) in spans) {
             lane = when (shape) {
-                "fall" -> lane.withSongPoint(at, 1f).withSongPoint(at + bars - 1, 0.15f)
-                "wave" -> lane.withSongPoint(at, 0.15f).withSongPoint(at + bars / 2, 1f).withSongPoint(at + bars - 1, 0.15f)
-                else -> lane.withSongPoint(at, 0.15f).withSongPoint(at + bars - 1, 1f)
-            }.withSongJump(at, true)
+                "fall" -> lane.point(at, 1f).point(at + bars - 1, 0.15f)
+                "wave" -> lane.point(at, 0.15f).point(at + bars / 2, 1f).point(at + bars - 1, 0.15f)
+                else -> lane.point(at, 0.15f).point(at + bars - 1, 1f)
+            }.jump(at)
         }
         // After each time the part plays: open again at once (where another time of it does not begin there).
         for ((at, bars) in spans) {
-            if (spans.any { it.first == at + bars } || lane.songValues.getOrNull(at + bars) != null) continue
-            lane = lane.withSongPoint(at + bars, rest).withSongJump(at + bars, true)
+            if (spans.any { it.first == at + bars } || lane.songValues.getOrNull((at + bars) * k) != null) continue
+            lane = lane.point(at + bars, rest).jump(at + bars)
         }
         // In the user's lane's place (its order kept), or after the others.
         val i = q.automation.indexOfFirst { it.target == t }

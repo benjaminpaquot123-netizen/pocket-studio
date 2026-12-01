@@ -420,6 +420,40 @@ def dated_trial(v, trials=None):
     return False
 
 
+DEVICE_OK = re.compile(r"\bOK\b[^;]*\b(téléphone|tablette)\b[^;]*\b20\d\d-\d\d-\d\d\b")
+
+
+def seen_working(v, trials=None):
+    """The line was seen working on a device: a ✅ annotation tied to one of the owner's trials ([tied_marks]; without
+    the notes, a « ; » segment with tel-NN, ✅ and a date), or « OK … téléphone/tablette … <date> » in one segment of
+    the telephone or note cell (a device trial written before the checklist, e.g. videos)."""
+    if trials is not None:
+        if "✅" in tied_marks(v, trials):
+            return True
+    else:
+        for cell in (v.get("telephone", ""), v.get("note", "")):
+            for part in cell.split(";"):
+                if re.search(r"\btel-\d+", part) and "✅" in part and re.search(r"\b20\d\d-\d\d-\d\d\b", part):
+                    return True
+    return any(DEVICE_OK.search(part) for cell in (v.get("telephone", ""), v.get("note", "")) for part in cell.split(";"))
+
+
+def closure_gaps(verdicts, trials=None):
+    """Tour 11, VERD-MAJ: a « banc » line seen working on a device ([seen_working]) is closed, etat « fermé »; « fermé »
+    is only for such a line (an app defect is « corrigé » through base.tsv, never « fermé »)."""
+    gaps = []
+    for v in verdicts:
+        item, etat, verdict = v.get("item", "?"), v.get("etat"), v.get("verdict")
+        if etat == "fermé":
+            if verdict != "banc":
+                gaps.append(f"{item} : « fermé » réservé à un verdict « banc » (verdict {verdict})")
+            elif not seen_working(v, trials):
+                gaps.append(f"{item} : « fermé » sans essai ✅ daté sur un appareil")
+        elif verdict == "banc" and etat == "ouvert" and seen_working(v, trials):
+            gaps.append(f"{item} : verdict « banc » vu juste sur un appareil (essai ✅ daté) mais encore « ouvert » : à passer « fermé »")
+    return gaps
+
+
 def commit_exists(root, sha):
     try:
         return subprocess.run(["git", "-C", root, "cat-file", "-e", sha + "^{commit}"], capture_output=True, timeout=60).returncode == 0
@@ -568,6 +602,7 @@ def check(root, resume_path=None, with_git=True):
     gaps += lot_trace_gaps(root)
     gaps += trial_gaps(root, verdicts)
     gaps += annotation_gaps(root, verdicts)
+    gaps += closure_gaps(verdicts, trials)
 
     try:
         checklist = json.load(open(os.path.join(root, "app", "src", "main", "assets", "recette.json"), encoding="utf-8"))

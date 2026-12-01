@@ -441,15 +441,41 @@ private fun AutomationEntry(lanes: Int, show: () -> Unit, overview: () -> Unit) 
                 )
             }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            androidx.compose.material3.Button(
-                onClick = show, modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("automation_entry_open"),
-                colors = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = Neon.Amber, contentColor = Neon.OnAccent),
-            ) { com.pocketstudio.ui.FitText(if (lanes == 0) tr("Automatiser") else tr("Voir les courbes"), style = androidx.compose.material3.LocalTextStyle.current) }
-            androidx.compose.material3.OutlinedButton(onClick = overview, modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("automation_entry_overview")) {
-                com.pocketstudio.ui.FitText(tr("Ce qui joue"), style = androidx.compose.material3.LocalTextStyle.current)
+        // Tour 11, mo22: the two words keep one size (« Automatiseren » no smaller than « Wat speelt »): side by side when
+        // both stand whole at the buttons' own size, else one button under the other, each across the card.
+        androidx.compose.foundation.layout.BoxWithConstraints {
+            val openWord = if (lanes == 0) tr("Automatiser") else tr("Voir les courbes")
+            val overviewWord = tr("Ce qui joue")
+            val style = MaterialTheme.typography.labelLarge
+            // Each button: half the row less the gap, less its own side padding (24 dp each side).
+            val side = wordsFit(listOf(openWord, overviewWord), style, (maxWidth - 8.dp) / 2 - 48.dp)
+            val open = @Composable { m: Modifier ->
+                androidx.compose.material3.Button(
+                    onClick = show, modifier = m.heightIn(min = 48.dp).testTag("automation_entry_open"),
+                    colors = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = Neon.Amber, contentColor = Neon.OnAccent),
+                ) { com.pocketstudio.ui.FitText(openWord, style = style) }
+            }
+            val look = @Composable { m: Modifier ->
+                androidx.compose.material3.OutlinedButton(onClick = overview, modifier = m.heightIn(min = 48.dp).testTag("automation_entry_overview")) {
+                    com.pocketstudio.ui.FitText(overviewWord, style = style)
+                }
+            }
+            if (side) {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { open(Modifier.weight(1f)); look(Modifier.weight(1f)) }
+            } else {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { open(Modifier.fillMaxWidth()); look(Modifier.fillMaxWidth()) }
             }
         }
+    }
+}
+
+/** Whether each of [words] stands on one line within [room] at [style]'s own size. */
+@Composable
+private fun wordsFit(words: List<String>, style: androidx.compose.ui.text.TextStyle, room: Dp): Boolean {
+    val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+    val px = with(androidx.compose.ui.platform.LocalDensity.current) { room.toPx() }
+    return androidx.compose.runtime.remember(words, style, px, measurer) {
+        words.all { measurer.measure(it, style, maxLines = 1, softWrap = false).size.width <= px }
     }
 }
 

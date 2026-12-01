@@ -2020,6 +2020,16 @@ fun TutoEraseCell() {
 }
 
 /**
+ * Tour 10, ANIM-7: the tuto's amber rings breathe from 0 to 1 and back each 1.8 s, stepped on the shared grid of what
+ * moves (an infinite transition asked for a frame at every vsync while the tuto waited); read only when drawing.
+ */
+@Composable
+fun rememberTutoRingPulse(): androidx.compose.runtime.State<Float> {
+    val ms = com.pocketstudio.ui.rememberMovingMillis()
+    return remember { androidx.compose.runtime.derivedStateOf { com.pocketstudio.ui.movingBreath(ms.value, 900, 0f, 1f) } }
+}
+
+/**
  * A cell of the step's target still empty, dotted. [ring]: the one to touch next, ringed with the pulsing amber of
  * « Touche ici » ([TutoSpotRing]; tour 8, seat a, ch.3: no cell said where to start).
  */
@@ -2034,10 +2044,7 @@ fun TutoHintCell(color: Color, ring: Boolean = false) {
         )
     }
     if (ring) {
-        val transition = androidx.compose.animation.core.rememberInfiniteTransition(label = "tuto_cell_ring")
-        val pulse = transition.animateFloat(
-            0f, 1f, androidx.compose.animation.core.infiniteRepeatable(androidx.compose.animation.core.tween(900), androidx.compose.animation.core.RepeatMode.Reverse), label = "tuto_cell_ring_pulse",
-        )
+        val pulse = rememberTutoRingPulse()
         val amber = Neon.Amber
         Canvas(Modifier.fillMaxSize().testTag("tuto_hint_ring")) {
             val w = 3.dp.toPx()
@@ -2170,10 +2177,7 @@ fun Modifier.drawDashed(color: Color): Modifier = drawBehind {
 @Composable
 fun TutoSpotRing(target: androidx.compose.ui.geometry.Rect?, modifier: Modifier = Modifier) {
     if (target == null) return
-    val transition = androidx.compose.animation.core.rememberInfiniteTransition(label = "tuto_ring")
-    val pulse = transition.animateFloat(
-        0f, 1f, androidx.compose.animation.core.infiniteRepeatable(androidx.compose.animation.core.tween(900), androidx.compose.animation.core.RepeatMode.Reverse), label = "tuto_ring_pulse",
-    )
+    val pulse = rememberTutoRingPulse()
     val amber = Neon.Amber
     Canvas(modifier.fillMaxSize().testTag("tuto_spot_ring")) {
         val grow = 4.dp.toPx() + 6.dp.toPx() * pulse.value

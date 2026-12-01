@@ -77,7 +77,8 @@ fun TunerView(reading: TunerReading?, micOk: Boolean?, englishNotes: Boolean) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp).testTag("tuner"), verticalArrangement = Arrangement.spacedBy(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally) {
         NeonCard(modifier = Modifier.fillMaxWidth()) {
-            SectionLabel(tr("Accordeur"), help = Glossary.TUNER)
+            // Tour 10, MISC-24: « Tuner » stayed English in Turkish; a title of its own, said in every language.
+            SectionLabel(tr("Accorder ton instrument"), help = Glossary.TUNER)
             when {
                 micOk == null -> Text(tr("Ouverture du micro…"), color = Neon.TextSecondary)
                 !micOk -> Text(tr("Le micro n'a pas pu être ouvert (autorisation, ou une prise est en cours)."), color = Neon.Amber)

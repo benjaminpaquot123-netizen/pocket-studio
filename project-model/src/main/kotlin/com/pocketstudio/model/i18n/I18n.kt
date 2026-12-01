@@ -172,6 +172,8 @@ object I18n {
         "access",
         // Tour 6, lot « coquille2 »: a song longer than a loop (it rings on, its end is not cut).
         "coquille2",
+        // Tour 10, lot T10-PLACE: the tuner's title in every language (« Tuner » stayed English in Turkish).
+        "tour10place",
     )
 
     @Volatile

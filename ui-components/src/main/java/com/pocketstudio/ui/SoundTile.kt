@@ -100,9 +100,10 @@ fun SoundTile(
         Column(Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(
-                    // Two lines rather than a cut name ("Distorsion de phase").
+                    // Two lines rather than a cut name ("Distorsion de phase"); Tour 10, mo25: three for a kept sound's long
+                    // name in a two-column grid at a large font (« Voix · Ma chanson »).
                     title, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, lineHeight = 17.sp,
-                    color = Neon.TextPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                    color = Neon.TextPrimary, maxLines = 3, overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f, fill = false),
                 )
                 if (badge != null) {
@@ -116,9 +117,10 @@ fun SoundTile(
             if (line != null || wave != null) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     if (wave != null) WaveGlyph(wave, tint = accent, size = 16.dp)
+                    // Tour 10, A4-L5: two lines, so « Elle glisse d'une note à l'autre… » reads in full at 130 %.
                     if (line != null) Text(
                         line, style = MaterialTheme.typography.labelSmall, letterSpacing = 0.2.sp,
-                        color = Neon.TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                        color = Neon.TextSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis,
                     )
                 }
             }

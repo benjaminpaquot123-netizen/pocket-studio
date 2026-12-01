@@ -505,8 +505,9 @@ class TutoJourneyTest(private val style: String, private val level: TutoLevel, p
             }
             else -> {
                 // The part a transition works in, then the gesture (a mixer's, a curve's, a pad's) as its target has it.
-                if (has("tuto_need")) click("tuto_need")
-                if (has("tuto_do")) click("tuto_do")
+                val before = content(p())
+                val buttons = listOf("tuto_need", "tuto_do").filter { has(it) }
+                buttons.forEach { click(it) }
                 // Testers (lot « tuto 3 »): the hits to take away are crossed out where they are, their bar shown.
                 if (c == "gap") {
                     // The page turns to the bar holding them once the last touch was seen (the composition's clock).
@@ -519,6 +520,9 @@ class TutoJourneyTest(private val style: String, private val level: TutoLevel, p
                 val done = TutoChecks.show(s, p(), target)
                 if (done == null) {
                     assertTrue("${s.id}: neither done by \"Je le fais\" nor doable", TutoChecks.done(s, p(), target, null))
+                    // Tour 10, REV-3: done, but by its button, not by a project that already held it (a dead button passed).
+                    assertTrue("${s.id}: no button to do it", buttons.isNotEmpty())
+                    assertTrue("${s.id}: its button ${buttons} changed nothing", content(p()) != before)
                 } else {
                     h.vm.session.edit { done }
                 }

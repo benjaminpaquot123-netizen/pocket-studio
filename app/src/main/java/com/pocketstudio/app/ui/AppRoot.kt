@@ -239,7 +239,11 @@ internal fun NoticeDialog(
             { TextButton(onClick = onLengthen, modifier = Modifier.testTag("notice_lengthen")) { Text(tr("Allonger le morceau")) } }
         } else null,
         // Coquille4 (ScreenScanTest census): the notice's sentence says what « Allonger le morceau » is for.
-        text = { Text(text, modifier = if (lengthen) Modifier.semantics(properties = { set(com.pocketstudio.ui.HelpAbout, listOf("notice_lengthen")) }) else Modifier) },
+        // Tour 11, mo30-Remix: at a big font on a phone lying down the sentence scrolls instead of being cut.
+        text = {
+            val about = if (lengthen) Modifier.semantics(properties = { set(com.pocketstudio.ui.HelpAbout, listOf("notice_lengthen")) }) else Modifier
+            Text(text, modifier = about.verticalScroll(androidx.compose.foundation.rememberScrollState()))
+        },
     )
 }
 

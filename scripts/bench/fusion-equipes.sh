@@ -48,8 +48,23 @@ trap 'rc=$?; [ "$rc" -eq 0 ] || [ -z "$zone" ] || note echec; exit "$rc"' EXIT
 # Tour 10, G9: boost mode (PS_JUGE_BOOST=1) loosens the portal (screenshots, control seat, judge); it needs a dated line
 # « boost: actif <date> » in the ledger docs/audits/ultra/EN-COURS.md, so that nobody leaves it on by accident.
 # (A new rule, frozen per batch: from_paquet 10; before, said « À VOIR ».)
-if [ "${PS_JUGE_BOOST:-}" = 1 ] && ! grep -Eq '^[-*[:space:]]*boost: *actif +[0-9]{4}-[0-9]{2}-[0-9]{2}' docs/audits/ultra/EN-COURS.md 2> /dev/null; then
-  boost_why="PS_JUGE_BOOST=1 sans ligne datée « boost: actif <date> » dans docs/audits/ultra/EN-COURS.md : écrire cette ligne (avec sa raison) ou retirer PS_JUGE_BOOST"
+# Tour 11, BOOST: the line expires by itself, at « jusqu'à <YYYY-MM-DD> <HH:MM> » (Belgian time) when it says so, else
+# at the end of its day. PS_BOOST_NOW (seconds since 1970) stands for the clock in the tests.
+boost_live() { # prints nothing and returns 0 when a line is live; else prints why
+  local now="${PS_BOOST_NOW:-$(date +%s)}" line day until end last=""
+  while IFS= read -r line; do
+    day="$(printf '%s' "$line" | grep -Eo 'actif +[0-9]{4}-[0-9]{2}-[0-9]{2}' | grep -Eo '[0-9-]{10}')"
+    until="$(printf '%s' "$line" | grep -Eo "jusqu.(à|a) +[0-9]{4}-[0-9]{2}-[0-9]{2}( +[0-9]{1,2}[:h][0-9]{2})?" | grep -Eo '[0-9]{4}-[0-9]{2}-[0-9]{2}( +[0-9]{1,2}[:h][0-9]{2})?' | tr h :)"
+    [ -n "$until" ] || until="$day 23:59:59"
+    end="$(TZ=Europe/Brussels date -d "$until" +%s 2> /dev/null)" || { last="ligne « boost: actif » illisible ($until)"; continue; }
+    [ "$now" -lt "$end" ] && return 0
+    last="ligne « boost: actif » expirée le $until (heure belge)"
+  done < <(grep -E '^[-*[:space:]]*boost: *actif +[0-9]{4}-[0-9]{2}-[0-9]{2}' docs/audits/ultra/EN-COURS.md 2> /dev/null)
+  printf '%s' "${last:-sans ligne datée « boost: actif <date> »}"
+  return 1
+}
+if [ "${PS_JUGE_BOOST:-}" = 1 ] && ! boost_state="$(boost_live)"; then
+  boost_why="PS_JUGE_BOOST=1 $boost_state dans docs/audits/ultra/EN-COURS.md : écrire la ligne « boost: actif <date> [jusqu'à <date> <HH:MM>] » (avec sa raison) ou retirer PS_JUGE_BOOST"
   if from_paquet 10; then echo "Mode boost refusé : $boost_why." >&2; exit 3; fi
   echo "À VOIR (refusé à partir du paquet 10) : $boost_why."
 fi

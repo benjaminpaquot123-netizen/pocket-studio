@@ -42,6 +42,142 @@ PLAN_DIR = "build/shard"
 
 POLICY_MAX = 50  # minutes; the slowest job (emulator smoke) takes 16 to 19
 
+# Skipped tests known on 2026-12-01 (PLAN-TOUR-10 § 9.2, G16), per class: the 4801 skips of the green CI run
+# 46639922915 (assumptions: screenshot variants kept for other runs, bench-only tests that need -Phuman.dir,
+# -Pbench.out, ffmpeg…). The check refuses a skip in a class not listed here, or more skips than listed: a new
+# skip is added here, dated, in the same commit as the test that skips.
+KNOWN_SKIPS_DATE = "2026-12-01"
+KNOWN_SKIPS = {
+    "com.pocketstudio.app.BrowserScreenshotTest": 137,
+    "com.pocketstudio.app.I18nArabicScreenshotTest": 129,
+    "com.pocketstudio.app.I18nDutchScreenshotTest": 125,
+    "com.pocketstudio.app.I18nGermanScreenshotTest": 129,
+    "com.pocketstudio.app.I18nHindiScreenshotTest": 129,
+    "com.pocketstudio.app.I18nJapaneseScreenshotTest": 129,
+    "com.pocketstudio.app.I18nPseudoRtlScreenshotTest": 129,
+    "com.pocketstudio.app.I18nPseudoScreenshotTest": 129,
+    "com.pocketstudio.app.I18nScreenshotTest": 125,
+    "com.pocketstudio.app.MainThreadIoTest": 1,
+    "com.pocketstudio.app.MySoundsScreenshotTest": 137,
+    "com.pocketstudio.app.RecordScale130DutchScreenshotTest": 137,
+    "com.pocketstudio.app.RecordScale130ScreenshotTest": 137,
+    "com.pocketstudio.app.RecordScreenshotTest": 137,
+    "com.pocketstudio.app.RecordTabletScreenshotTest": 137,
+    "com.pocketstudio.app.SmallTabletLandscapeScreenshotTest": 99,
+    "com.pocketstudio.app.SmallTabletScreenshotTest": 81,
+    "com.pocketstudio.app.StemBoardScreenshotTest": 137,
+    "com.pocketstudio.app.StemBoardTabletScreenshotTest": 139,
+    "com.pocketstudio.app.TabletEnglishScreenshotTest": 135,
+    "com.pocketstudio.app.TabletLandscapeDutchScreenshotTest": 135,
+    "com.pocketstudio.app.TabletLandscapeEnglishScreenshotTest": 135,
+    "com.pocketstudio.app.TabletLandscapeScreenshotTest": 112,
+    "com.pocketstudio.app.TabletScreenshotTest": 112,
+    "com.pocketstudio.app.UiScaleDutchScreenshotTest": 113,
+    "com.pocketstudio.app.UiScaleScreenshotTest": 113,
+    "com.pocketstudio.app.WriteScale130DutchScreenshotTest": 137,
+    "com.pocketstudio.app.WriteScale130ScreenshotTest": 137,
+    "com.pocketstudio.app.WriteScreenshotTest": 137,
+    "com.pocketstudio.app.WriteTabletScreenshotTest": 137,
+    "com.pocketstudio.app.audit.ScreenScanTest": 3,
+    "com.pocketstudio.app.bench.LiveSongRecorder": 1,
+    "com.pocketstudio.app.bench.PreviewLevelBench": 1,
+    "com.pocketstudio.app.bench.SongBenchExport": 1,
+    "com.pocketstudio.app.export.ExportPairsTest": 4,
+    "com.pocketstudio.app.export.MasterProScreenshotTest": 137,
+    "com.pocketstudio.app.export.Tour8ShareListenAndPartsTest": 1,
+    "com.pocketstudio.app.guide.Tour7Guide2LookTest": 1,
+    "com.pocketstudio.app.guide.Tour7GuideTargetInPanelTest": 1,
+    "com.pocketstudio.app.guide.Tour7PlusTilesAboveGuideTest": 1,
+    "com.pocketstudio.app.human.BenchAmeneeLateKitCardTest": 1,
+    "com.pocketstudio.app.human.BenchAmeneesProfilesTest": 34,
+    "com.pocketstudio.app.human.BenchAmeneesTest": 1,
+    "com.pocketstudio.app.human.BenchAssistantTest": 1,
+    "com.pocketstudio.app.human.BenchFlagPathsTest": 1,
+    "com.pocketstudio.app.human.BenchFlagTest": 1,
+    "com.pocketstudio.app.human.BenchNetworkEndTest": 1,
+    "com.pocketstudio.app.human.BenchPadLiveStopTest": 1,
+    "com.pocketstudio.app.human.BenchPlaceAndPadLiveTest": 1,
+    "com.pocketstudio.app.human.BenchPlayThenTabsTest": 1,
+    "com.pocketstudio.app.human.BenchRecetteTest": 1,
+    "com.pocketstudio.app.human.BenchReplayReadableTest": 1,
+    "com.pocketstudio.app.human.BenchSeatOptionsTest": 1,
+    "com.pocketstudio.app.human.BenchSelfTest": 1,
+    "com.pocketstudio.app.human.BenchSeparationWaitTest": 1,
+    "com.pocketstudio.app.human.BenchTour1Test": 1,
+    "com.pocketstudio.app.human.BenchTour3Test": 1,
+    "com.pocketstudio.app.human.BenchTour4Test": 1,
+    "com.pocketstudio.app.human.BenchTutoAnchorTicksTest": 74,
+    "com.pocketstudio.app.human.BenchTutoKitDownloadTest": 1,
+    "com.pocketstudio.app.human.HumanLucasBugsTest": 1,
+    "com.pocketstudio.app.human.HumanPadLivePersonasTest": 1,
+    "com.pocketstudio.app.human.HumanRemixJourneyTest": 1,
+    "com.pocketstudio.app.human.HumanTesterA": 1,
+    "com.pocketstudio.app.human.HumanTesterB": 1,
+    "com.pocketstudio.app.human.HumanTesterC": 1,
+    "com.pocketstudio.app.human.HumanTesterD": 1,
+    "com.pocketstudio.app.human.HumanTesterE": 1,
+    "com.pocketstudio.app.human.HumanTesterF": 1,
+    "com.pocketstudio.app.human.OneTouchSongPlaysTest": 1,
+    "com.pocketstudio.app.human.Tour5BloquantsTest": 1,
+    "com.pocketstudio.app.human.Tour9TutoKickCellsTest": 1,
+    "com.pocketstudio.app.human.Tour9TutoSwingInSightTest": 1,
+    "com.pocketstudio.app.human.Zone3DialogDiagTest": 1,
+    "com.pocketstudio.app.human.Zone3JourneysTest": 1,
+    "com.pocketstudio.app.human.Zone3Round2Test": 1,
+    "com.pocketstudio.app.live.LiveRemixCellScreenshotTest": 137,
+    "com.pocketstudio.app.mixer.MixRetapBackToTopTest": 1,
+    "com.pocketstudio.app.mixer.Tour7MixEntryAboveGuideTest": 1,
+    "com.pocketstudio.app.nav.GuideArabicScreenshotTest": 7,
+    "com.pocketstudio.app.nav.GuideGermanScreenshotTest": 7,
+    "com.pocketstudio.app.nav.GuideHindiScreenshotTest": 7,
+    "com.pocketstudio.app.nav.GuideJapaneseScreenshotTest": 7,
+    "com.pocketstudio.app.nav.NavPhoneLandscapeScreenshotTest": 19,
+    "com.pocketstudio.app.nav.NavScale130DutchScreenshotTest": 7,
+    "com.pocketstudio.app.nav.NavScale130ScreenshotTest": 7,
+    "com.pocketstudio.app.nav.NavTabA11LandscapeScale130ScreenshotTest": 19,
+    "com.pocketstudio.app.nav.NavTabA11LandscapeScreenshotTest": 16,
+    "com.pocketstudio.app.nav.NavTabA11Scale130ScreenshotTest": 19,
+    "com.pocketstudio.app.nav.NavTabA11ScreenshotTest": 16,
+    "com.pocketstudio.app.nav.NavTabletLandscapeScreenshotTest": 13,
+    "com.pocketstudio.app.nav.NavTabletScreenshotTest": 13,
+    "com.pocketstudio.app.nav.SimpleMixArabicScreenshotTest": 1,
+    "com.pocketstudio.app.nav.SimpleMixTabletScreenshotTest": 1,
+    "com.pocketstudio.app.onboarding.BrandTest": 1,
+    "com.pocketstudio.app.padlive.PadLiveScreenshotTest": 137,
+    "com.pocketstudio.app.padlive.PadLiveSmallPhoneScreenshotTest": 137,
+    "com.pocketstudio.app.remix.CutLeftThumbD2Test": 1,
+    "com.pocketstudio.app.remix.CutScreenshotTest": 137,
+    "com.pocketstudio.app.remix.CutStaleMessageTest": 1,
+    "com.pocketstudio.app.remix.RemixLeftThumbSeatTest": 1,
+    "com.pocketstudio.app.retours.RetoursClearOfControlsTest": 1,
+    "com.pocketstudio.app.session.T9S4AddButtonsStayTest": 1,
+    "com.pocketstudio.app.session.Tour8NewPartShownTest": 1,
+    "com.pocketstudio.app.session.Tour8RepeatsHelpTest": 1,
+    "com.pocketstudio.app.session.Tour9DoneBarGoesTest": 1,
+    "com.pocketstudio.app.session.Tour9PartsListScrollsTest": 1,
+    "com.pocketstudio.app.synth.Tour10EditionMixShotTest": 1,
+    "com.pocketstudio.app.synth.Tour10EditionRollGermanTest": 1,
+    "com.pocketstudio.app.synth.Tour10EditionRollHintTest": 1,
+    "com.pocketstudio.app.synth.Tour8KeyboardBigFontTest": 1,
+    "com.pocketstudio.app.tuto.T9D09CopyOneTouchTest": 1,
+    "com.pocketstudio.app.tuto.T9F034DemoShowsThePartMadeTest": 1,
+    "com.pocketstudio.app.tuto.Tour6TutoCellsPanel100Test": 1,
+    "com.pocketstudio.app.tuto.Tour9TutoSweepScreenTest": 64,
+    "com.pocketstudio.app.tuto.Tour9TutoSweepTextTest": 1,
+    "com.pocketstudio.app.tuto.Tour9TutoSweepValidationTest": 1,
+    "com.pocketstudio.app.tuto.TutoDefaultSoundBench": 1,
+    "com.pocketstudio.app.tuto.TutoExampleSoundBench": 1,
+    "com.pocketstudio.app.tuto.TutoMidsBench": 1,
+    "com.pocketstudio.app.ui.Coquille2SeatTest": 1,
+    "com.pocketstudio.app.ui.Coquille3SeatTest": 1,
+    "com.pocketstudio.app.ui.T9F131BackUnfoldsTutoTest": 1,
+    "com.pocketstudio.app.ui.T9L11SwitchStaysWholeTest": 1,
+    "com.pocketstudio.app.ui.Tour6TutoBannerChainTest": 1,
+    "com.pocketstudio.app.ui.Tour8PlusRowsFitTest": 1,
+    "com.pocketstudio.app.ui.Tour9TabsWholeTest": 1,
+}
+
+
 def top_level(name):
     """com.x.Outer$Inner (or a path to its class file) -> com.x.Outer."""
     return name.split("$", 1)[0]
@@ -208,6 +344,7 @@ def cmd_check(args):
     problems, red, plans, alls, shard_dirs = [], [], {}, {}, []
     ran = {}            # top-level class -> shards where a result of it was found
     total_tests = total_skipped = total_suites = 0
+    skips = {}          # class -> skipped tests, all shards together
     for k in range(1, n + 1):
         d = os.path.join(args.dir, str(k))
         plan = os.path.join(d, PLAN_DIR)
@@ -224,6 +361,9 @@ def cmd_check(args):
         for name, t, s, r, sec in suites:
             tests, skipped, seconds = tests + t, skipped + s, seconds + sec
             red.extend((test, message, k) for test, message in r)
+            if s:
+                key = top_level(name) if "." in name and " " not in name else name
+                skips[key] = skips.get(key, 0) + s
             if "." not in name or " " in name:
                 continue   # « Gradle Test Run … »: a suite class that ran nothing (ShuffledOrderTest without -Pshuffle)
             cls = top_level(name)
@@ -258,6 +398,14 @@ def cmd_check(args):
     for cls, ks in sorted(ran.items()):
         if len(ks) > 1:
             problems.append(f"{cls} ran in shards {', '.join(map(str, ks))}")
+    known = getattr(args, "known_skips", KNOWN_SKIPS)
+    for cls, count in sorted(skips.items()):
+        if cls not in known:
+            problems.append(f"{cls} saute {count} test(s) (assume ou @Ignore) et n'est pas dans la liste connue "
+                            f"KNOWN_SKIPS du {KNOWN_SKIPS_DATE} (scripts/ci/shards.py) : un test sauté se déclare, daté")
+        elif count > known[cls]:
+            problems.append(f"{cls} saute {count} test(s), plus que les {known[cls]} connus le {KNOWN_SKIPS_DATE} : "
+                            f"un nouveau test sauté se déclare dans KNOWN_SKIPS (scripts/ci/shards.py), daté")
     print(f"Tests : {total_tests} au total ({total_skipped} passés), {total_suites} classes, {len(red)} rouge(s), "
           f"{len(plans)}/{n} lots.")
     for test, message, k in red:

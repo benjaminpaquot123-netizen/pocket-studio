@@ -29,8 +29,8 @@ export pendant la lecture ne s'enregistrent pas dans un `.pslive` ; ils ne sont 
   −7,8 dB (dnb), −7,5 dB (tech_house), −7,4 dB (house). Pas de pompage entendu dans la courbe seconde par seconde.
 - **NaN** : aucun (colonne `non_finite` à 0 partout).
 - **Coupures de 100 ms** (afro_house 63,5 s et 126,5 s ; amapiano 69,1 s ; afrobeats 37,1 s et 110,2 s ;
-  boom_bap 136,1 s ; uk_garage 109,7 s) : toutes juste avant le retour de la courbe du morceau à 1,0, au début
-  d'une section : ce sont les arrêts voulus avant le drop. dnb, dubstep, riddim : petits trous de 100 ms à
+  boom_bap 136,1 s ; uk_garage 109,7 s) : toutes juste avant le premier temps d'une section, au moment d'un changement de partie (courbe du
+  morceau déjà pleine, fader à 0 pendant ≈ 0,4 s) : ce sont les « silences avant le drop » voulus par l'automation. dnb, dubstep, riddim : petits trous de 100 ms à
   quelques secondes d'écart, sur le rythme (breaks), courbe pleine, niveau de la seconde inchangé : musicaux.
 - **Sauts de niveau** (plus de 9 dB d'une seconde à l'autre, courbe stable) : dubstep 57 s (−15 dB), riddim
   57 s (−12,9 dB), gabber 46 s (−10,4 dB) tombent dans les passages calmes (courbe à 0,28–0,38) ; les montées
@@ -55,7 +55,8 @@ export pendant la lecture ne s'enregistrent pas dans un `.pslive` ; ils ne sont 
 - **Mesure** (le plus rapide de 2 passages, seul sur la machine) : à 96 trames, moyenne 12,4 %, p99 19,7 %,
   p99,9 29,2 %, pire bloc 35,9 % du budget temps réel ; modèle téléphone ×3 : 7 blocs hors budget en 150 s,
   0 craquement entendu grâce à la réserve de 2 blocs. À comparer : techno 6,7 % / 21,3 %, riddim 8,8 % /
-  24,3 %, afro_house 8,6 % / 26,9 %, acid_* ≈ 5 % / 16 %. C'est le seul style qui sort du budget dans le modèle.
+  24,3 %, afro_house 8,6 % / 26,9 %, acid_* ≈ 5 % / 16 %. Les passages seuls des autres styles (jump_up moyenne 13,8 %, dnb p99,9 32,8 %) sont du même ordre : les
+  styles drum and bass sont les plus lourds, liquid_dnb en tête.
 - **Risque** : sur un téléphone plus lent que le modèle, ou avec une autre appli en fond, ces blocs deviennent
   des craquements.
 - **Reproduire** : `scripts/live-bench.sh --styles liquid_dnb --seconds 150` puis
@@ -64,7 +65,20 @@ export pendant la lecture ne s'enregistrent pas dans un `.pslive` ; ils ne sont 
 
 ## Critique à l'aveugle
 
-CRITIQUE_PLACEHOLDER
+Un sous-agent neuf, qui n'avait rien écrit, a remesuré les points clés :
+1. liquid_dnb : **en partie contredit, en plus grave**. Son passage seul : moyenne 14,4 %, p99,9 32,9 %, pire
+   bloc 36,4 % (96 trames) et 43,5 % (192 trames) ; modèle ×3 : **60 blocs hors budget à 96 trames, 33 à 192**
+   (contre 7 dans mon passage), toujours 0 craquement entendu. Le compte de blocs hors budget varie beaucoup d'un
+   passage à l'autre : la marge est réellement mince. Gravité gardée à « moyen » (aucun craquement prouvé), à
+   remonter si un vrai petit téléphone craque.
+2. Pointes des styles acid = bruit de la machine : **confirmé** (acid_techno seul : moyenne 4,9 %, p99,9 9,3 %,
+   pire bloc 21,5 % au démarrage, à 1 s).
+3. Pas de saturation : **confirmé** (crête max 0,8745 = −1,17 dBFS, acid_house ; rien au-dessus de −0,1 dBFS ;
+   aucun NaN).
+4. Gestes sans clic : **confirmé** sur techno, house, trap (aucune alerte, aucune allocation ; le plus grand
+   saut dans la fenêtre du solo, 0,41, est plus petit que les attaques de kick du morceau, 0,58 à 0,67).
+5. Silences avant le drop voulus : **confirmé** sur afro_house (fader à 0 de 63,50 à 63,95 s, juste avant le
+   pas 512, avec le changement de partie) ; ma formulation sur la courbe a été corrigée.
 
 ## Reproduire le tout
 

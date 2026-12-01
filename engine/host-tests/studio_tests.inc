@@ -504,7 +504,7 @@ void testStudioKickNoBounce() {
 }
 
 // Kit v3: the kick is the short studio kick, pad 2 the hard one, the hats and the clap bright;
-// every voice stays near its kit v2 loudness (the kick a little under: it is short), the kit has
+// every voice stays within 1 dB of its kit v2 loudness (the kicks a little over: their punch), the kit has
 // air, and kits v1 and v2 are untouched.
 void testKitV3() {
     // A voice's loudness as kit v2 set it: one hit's K-weighted energy over a beat at 128 BPM.
@@ -538,7 +538,7 @@ void testKitV3() {
     // louder by K-weighting, and matching that cost them their broadband punch in a mix (the song
     // bench's « rise » reads the first 40 ms of a hit: pop's Post-refrain fell from 2.18 to 1.92 dB,
     // under its 2 dB floor). Kit v3's kicks keep the punch they had before the lock (kick 4.76 dB,
-    // hard kick 3.08 dB over kit v2's kick in their first 40 ms), give or take 0.1 dB.
+    // hard kick 3.08 dB over kit v2's kick in their first 40 ms), no more than 0.1 dB under.
     {
         auto punch = [](int version, int voice) {
             ps::DrumKit kit;

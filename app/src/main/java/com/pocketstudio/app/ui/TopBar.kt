@@ -28,6 +28,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -268,6 +269,12 @@ private fun SavedWord(modifier: Modifier = Modifier, word: Boolean = true) = and
 
 private const val SAVED_STEPS = 3
 
+/** The song's name in the bar: its style, on one to three lines, and where « ✓ Sauvegardé » goes. */
+private data class NameFit(val style: androidx.compose.ui.text.TextStyle, val lines: Int, val status: NameStatus)
+
+/** « ✓ Sauvegardé » (or « REC dans … ») under the name, its tick alone under it, or on the folder (no room under). */
+private enum class NameStatus { Word, Tick, Folder }
+
 /** « ✓ Sauvegardé » at 11 sp as seen at 100 %, with its tick. */
 private val SAVED_ROOM = 76.dp
 
@@ -392,6 +399,10 @@ private fun TopBarRow(ui: TopBarUi, actions: TopBarActions, onRename: () -> Unit
         }
     }
 
+    // Tour 11, mo25: a name on three lines (or none) leaves no room under it: « ✓ Sauvegardé » goes on the folder.
+    // Fresh review (correctif CSB): set from the name box during layout, so the folder follows one frame later (a
+    // one-frame lag when the fit changes, no loop: the value is stable on the next pass).
+    var statusOnFolder by remember { mutableStateOf(false) }
     Row(
         Modifier.fillMaxWidth().height(56.dp).padding(horizontal = 6.dp).testTag("top_bar"),
         verticalAlignment = Alignment.CenterVertically,
@@ -415,17 +426,59 @@ private fun TopBarRow(ui: TopBarUi, actions: TopBarActions, onRename: () -> Unit
                     Icon(Icons.Filled.FolderOpen, contentDescription = tr("Mes projets"), tint = Neon.OnAccent, modifier = Modifier.size(18.dp))
                 }
                 // Tour 5, moyens2: the folder alone (no name in the bar), « ✓ Sauvegardé » and « REC dans … » stay, on it.
-                if (!layout.nameShown) FolderStatus(ui, Modifier.align(Alignment.BottomEnd).offset(x = 3.dp, y = 3.dp))
+                if (!layout.nameShown || (layout.projectName && statusOnFolder)) FolderStatus(ui, Modifier.align(Alignment.BottomEnd).offset(x = 3.dp, y = 3.dp))
             }
-            if (layout.projectName && layout.nameShown) androidx.compose.foundation.layout.BoxWithConstraints nameBox@{ val room = this@nameBox.maxWidth; androidx.compose.foundation.layout.Column {
-                // Testers (lot « tuto 4 »): « Mon pro… »: a name that does not fit is set a size smaller first (tried
-                // again at its usual size when the room changes).
-                var smaller by remember(ui.projectName, room) { mutableStateOf(false) }
-                Text(
-                    ui.projectName, style = if (smaller) MaterialTheme.typography.titleSmall else MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,
-                    maxLines = 1, overflow = TextOverflow.Ellipsis, onTextLayout = { if (!smaller && it.hasVisualOverflow) smaller = true },
+            if (layout.projectName && layout.nameShown) androidx.compose.foundation.layout.BoxWithConstraints nameBox@{ val room = this@nameBox.maxWidth; val tall = this@nameBox.maxHeight; androidx.compose.foundation.layout.Column {
+                // Testers (lot « tuto 4 »): « Mon pro… »: a name that does not fit gets smaller, step by step (tried again
+                // at its usual size when the room changes). Tour 11, mo25 (« Mon pre… » on Sons in Pro): down to 11 sp as
+                // seen at 100 %; a name still too long there goes on two lines, whole words (never « … », never rolling by:
+                // a rolling name was drawn past its box, CI 46743911076). Lines no taller than the words (the row is 56 dp
+                // high, « ✓ Sauvegardé » under it: a 200 % font let a full-height line run over the row's bottom); on two
+                // lines « ✓ Sauvegardé » keeps its word when it still fits under them, else its tick alone; on three, the
+                // whole height is the name's and the tick goes on the folder; a name that does not fit even so (a long
+                // word, a very narrow bar) is not shown in the row (the folder alone, as on the narrowest bars).
+                val nameStyle = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
+                val savedStyle = MaterialTheme.typography.labelSmall
+                val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+                val density = androidx.compose.ui.platform.LocalDensity.current
+                val floor = neverUnder11().value
+                val savedText = tr("Sauvegardé")
+                val fitted = remember(ui.projectName, room, tall, nameStyle, savedStyle, floor, density, savedText) {
+                    with(density) {
+                        fun at(size: Float) = nameStyle.copy(fontSize = size.sp, lineHeight = (size * 1.2f).sp)
+                        val sizes = generateSequence(nameStyle.fontSize.value) { it - 0.5f }.takeWhile { it >= floor - 0.01f }.map(::at)
+                        val wide = androidx.compose.ui.unit.Constraints(maxWidth = room.roundToPx().coerceAtLeast(1))
+                        val savedTall = measurer.measure(savedText, savedStyle.copy(fontSize = floor.sp), maxLines = 1).size.height.toDp()
+                        // One line, as the Text lays it out (its width in pixels, and no taller than the bar: a 200 % font).
+                        sizes.firstNotNullOfOrNull { st ->
+                            measurer.measure(ui.projectName, st, softWrap = false, maxLines = 1, constraints = wide)
+                                .takeIf { !it.hasVisualOverflow }?.size?.height?.toDp()?.takeIf { it <= tall }?.let { st to it }
+                        }?.let { (st, h) ->
+                            return@with NameFit(st, 1, if (h + savedTall <= tall) NameStatus.Word else if (h + 14.dp <= tall) NameStatus.Tick else NameStatus.Folder)
+                        }
+                        fun whole(st: androidx.compose.ui.text.TextStyle, lines: Int) = measurer.measure(ui.projectName, st, maxLines = lines, constraints = wide)
+                            .takeIf { it.lineCount <= lines && com.pocketstudio.ui.WholeWordsAutoSize.fits(it, ui.projectName) }?.size?.height?.toDp()
+                        // Two lines with « ✓ Sauvegardé » (or its tick) under them.
+                        sizes.firstNotNullOfOrNull { st -> whole(st, 2)?.takeIf { it + 14.dp <= tall }?.let { st to it } }
+                            ?.let { (st, h) -> return@with NameFit(st, 2, if (h + savedTall <= tall) NameStatus.Word else NameStatus.Tick) }
+                        // Up to three lines, the whole height: the tick goes on the folder.
+                        sizes.firstOrNull { st -> whole(st, 3)?.let { it <= tall } == true }?.let { return@with NameFit(it, 3, NameStatus.Folder) }
+                        // Not even so (a long word on a narrow bar): no name in the row, never cut; the folder keeps the tick.
+                        null
+                    }
+                }
+                // « REC dans … » has no tick of its own: with no room for its words under the name, it goes on the folder.
+                val onFolder = fitted == null || fitted.status == NameStatus.Folder || (fitted.status == NameStatus.Tick && ui.recordInto != null)
+                SideEffect { statusOnFolder = onFolder }
+                if (fitted != null) Text(
+                    ui.projectName, style = fitted.style, maxLines = fitted.lines,
+                    // A layout callback keeps the text's own layout for TalkBack and the tests (without one, Compose lays it
+                    // out again for them in the whole box's width and calls it wider than it is: « the project's name whole »).
+                    onTextLayout = {},
                 )
-                if (ui.recordInto != null) {
+                if (fitted == null || onFolder) {
+                    // On the folder (above).
+                } else if (ui.recordInto != null) {
                     Text(
                         tr("REC dans %s", ui.recordInto), style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.sp), color = Neon.RedText,
                         maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.testTag("top_record_into"),
@@ -434,7 +487,7 @@ private fun TopBarRow(ui: TopBarUi, actions: TopBarActions, onRename: () -> Unit
                     // Nothing to save by hand: said where the project is named, quietly.
                     // Audit ultra round 1, n° 26 (seat B b: « une minuscule coche »): the tick and its word larger, in the accent.
                     // Its word does not fit under the name, even smaller: the tick alone (the word said to TalkBack).
-                    SavedWord()
+                    SavedWord(word = fitted.status == NameStatus.Word)
                 }
             } }
         }

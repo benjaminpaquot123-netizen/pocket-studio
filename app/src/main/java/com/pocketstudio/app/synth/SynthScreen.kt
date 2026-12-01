@@ -268,7 +268,9 @@ fun SynthScreen(
     }
     val deviceLandscape = androidx.compose.ui.platform.LocalConfiguration.current.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
     BoxWithConstraints(modifier.fillMaxSize().testTag("synth").onGloballyPositioned { c -> box[0] = c.positionInWindow().y; box[1] = box[0] + c.size.height }) {
-        val keyboardHeight = (maxHeight * 0.45f).coerceIn(110.dp, 220.dp)
+        // Tour 11, T17: a phone's 220 dp cap left the keys in a tablet's bottom third lying down (180 dp of nothing above
+        // them); only a box taller than a phone lying down reaches past 220 dp.
+        val keyboardHeight = (maxHeight * 0.45f).coerceIn(110.dp, 300.dp)
         // Audit final (09): the device lying down, not only the box wider than high. An A11 upright
         // at 130 %, or any phone upright with the Guide's panel open, gave a box wider than high and
         // the lying-down branch squeezed two octaves into ~18 dp keys.
@@ -343,6 +345,15 @@ fun SynthScreen(
                         frameAllAsked = notesAsked, framed = { notesAsked = false },
                         harmony = notes.harmony,
                         keyOn = keyOn, keyOff = keyOff,
+                        // Tour 11, N22: the tutorial's dotted chord, written in one edit, sounded like a chord written by
+                        // hand: only stopped (nothing recorded then), the sound's own notes, not the keys' chords.
+                        hear = { pitches ->
+                            if (notes.playStep < 0) scope.launch {
+                                pitches.forEach { actions.noteOn(it, 0.8f) }
+                                // Leaving the screen mid-chord cancels the delay: the notes are still let go.
+                                try { kotlinx.coroutines.delay(400) } finally { pitches.forEach(actions.noteOff) }
+                            }
+                        },
                         clipboard = notes.clipboard, frozen = notes.frozen,
                         stepsPerBar = notes.stepsPerBar,
                         playStepOf = notes.playStepOf,

@@ -17,7 +17,7 @@ import androidx.compose.material.icons.automirrored.filled.QueueMusic
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.GridView
-import androidx.compose.material.icons.filled.MoreHoriz
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Piano
 import androidx.compose.material.icons.filled.Timeline
 import androidx.compose.material.icons.filled.Tune
@@ -71,7 +71,7 @@ enum class Space(val icon: ImageVector) {
     Sons(Icons.Filled.Piano),
     Mix(Icons.Filled.Tune),
     Live(Icons.Filled.Apps),
-    Plus(Icons.Filled.MoreHoriz);
+    Plus(Icons.Filled.MoreVert);
 
     val label: String get() = when (this) {
         Structure -> tr("Structure")

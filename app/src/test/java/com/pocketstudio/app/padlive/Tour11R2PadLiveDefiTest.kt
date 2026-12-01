@@ -21,7 +21,8 @@ import org.robolectric.annotation.GraphicsMode
 
 /**
  * Tour 11, lot RESTES2, mo11: « Sur un petit téléphone (360 dp), je lis le titre et "Défi" en haut des pads du Live. »
- * The word « Défi » was dropped below 420 dp (the star alone); the title must stay whole beside it.
+ * The word « Défi » was dropped below 420 dp (the star alone). The title's half of mo11 (« P… » at 320 dp) is lot T11-R's
+ * (PadLiveScreen's bar on two lines); here, the « Défi » row only.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -55,15 +56,13 @@ class Tour11R2PadLiveDefiTest {
         assertTrue("« Défi » is written on the challenge button", defi.isNotEmpty())
         val inButton = bounds("padlive_challenge_open")
         assertTrue("« Défi » sits in its button", defi.any { inButton.contains(it.boundsInRoot.center) })
-        val cuts = LayoutScan.scan(compose, density, setOf(LayoutScan.Kind.CUT)).filter { it.what.contains("Défi") || it.what.contains("Pad Live") }
-        assertTrue("« Défi » and « Pad Live » whole: $cuts", cuts.isEmpty())
-        val w = bounds("padlive_title").width / density
-        assertTrue("the title keeps its room (${w}dp)", w >= 48f)
+        val cuts = LayoutScan.scan(compose, density, setOf(LayoutScan.Kind.CUT)).filter { it.what.contains("Défi") }
+        assertTrue("« Défi » whole: $cuts", cuts.isEmpty())
     }
 
-    @Config(qualifiers = "w360dp-h640dp-xxhdpi") @Test fun defiAndTitleOn360() = check()
+    @Config(qualifiers = "w360dp-h640dp-xxhdpi") @Test fun defiOn360() = check()
 
-    @Config(qualifiers = "w320dp-h568dp-xhdpi") @Test fun defiAndTitleOn320() = check()
+    @Config(qualifiers = "w320dp-h568dp-xhdpi") @Test fun defiOn320() = check()
 
-    @Config(qualifiers = "w411dp-h891dp-xxhdpi") @Test fun defiAndTitleOn411() = check()
+    @Config(qualifiers = "w411dp-h891dp-xxhdpi") @Test fun defiOn411() = check()
 }

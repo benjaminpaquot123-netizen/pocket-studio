@@ -55,7 +55,7 @@ internal fun packName(pack: PadLive.Pack): String = if (pack.style == null) tr("
 @Composable
 internal fun PageRow(ui: PadLiveUi, actions: PadLiveActions) {
     // A small phone (360 dp): the page letters a little narrower, « Fête ▾ » without « Pack : »,
-    // the challenge's target alone (TalkBack still says « Défi »).
+    // the challenge's star with a small « Défi » under it (tour 11, mo11: the word was gone at 360 dp).
     // Lot B3 (persona Léo): the « Mode retours » bubble sat on « Défi » and « Pack » and took their touches: it keeps clear of this row.
     androidx.compose.runtime.DisposableEffect(Unit) {
         onDispose { com.pocketstudio.app.retours.Retours.keepClear.update { it - "padlive_pages" } }
@@ -64,7 +64,7 @@ internal fun PageRow(ui: PadLiveUi, actions: PadLiveActions) {
         Modifier.fillMaxWidth().onGloballyPositioned { c -> com.pocketstudio.app.retours.Retours.keepClear.update { it + ("padlive_pages" to c.boundsInWindow()) } },
     ) {
         val compact = maxWidth < 380.dp
-        // Narrower (most phones, since the row's « ? »): « Défi » shows only its target, the pack keeps its name.
+        // Narrower (most phones, since the row's « ? »): « Défi » goes under its star, the pack keeps its name.
         val tiny = maxWidth < 420.dp
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(Modifier.clip(RoundedCornerShape(14.dp)).background(Neon.Surface).padding(4.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -114,8 +114,16 @@ private fun ChallengeButton(ui: PadLiveUi, actions: PadLiveActions, compact: Boo
             .padding(horizontal = if (compact) 10.dp else 14.dp).testTag("padlive_challenge_open"),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(androidx.compose.material.icons.Icons.Filled.Star, contentDescription = null, tint = gold, modifier = Modifier.size(28.dp))
-        if (!compact) Text(" " + tr("Défi"), style = MaterialTheme.typography.titleMedium, color = Neon.TextPrimary, maxLines = 1)
+        if (compact) {
+            // Tour 11, mo11: on a small phone the word stays, stacked under a smaller star (same width as the star alone).
+            androidx.compose.foundation.layout.Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Icon(androidx.compose.material.icons.Icons.Filled.Star, contentDescription = null, tint = gold, modifier = Modifier.size(22.dp))
+                Text(tr("Défi"), style = MaterialTheme.typography.labelSmall, color = Neon.TextPrimary, maxLines = 1, softWrap = false)
+            }
+        } else {
+            Icon(androidx.compose.material.icons.Icons.Filled.Star, contentDescription = null, tint = gold, modifier = Modifier.size(28.dp))
+            Text(" " + tr("Défi"), style = MaterialTheme.typography.titleMedium, color = Neon.TextPrimary, maxLines = 1)
+        }
     }
 }
 

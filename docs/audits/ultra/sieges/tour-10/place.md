@@ -20,3 +20,7 @@ Branche `eq/tour-10-place`, base 971fb9c8. Rouge puis vert pour chaque défaut, 
 - `cut_screen`, `cut_screen_magnifier` : fondu en bas de la liste des bouts (vu, le reste de l'écran ne bouge pas).
 - Chevron vu sur : `piano_roll_waltz`, `piano_roll_clipboard`, `drum_poly_chance`, `song_chords_strip`, `track_frozen` (à réenregistrer, et toute autre capture où une rangée déborde).
 - Sans doute aussi : `cut_bout*`, `nav_sons_*`, les captures de l'accordeur, de RealInstruments et de la bibliothèque (tuiles sur plus de lignes), et celles du piano roll où une rangée de puces déborde.
+
+## Selftest et relecture
+- `scripts/bench/selftest.sh` vert sur d6264ffc (code final) : 379 verts, 0 rouge, 0 en quarantaine, 163 sautés connus.
+- Relecture neuve à l'aveugle : un grave (la flèche dans `ChipRow` n'atteignait aucun écran), corrigé en la déplaçant dans `fadingEdges`. Mineurs laissés : retrait du code dans le nouveau Box de `CutScreen.PieceList` (cosmétique) ; le test de la liste des bouts lit la bande taggée, pas le dessin du fondu ; tuiles de son jusqu'à deux lignes plus hautes (grilles à regarder dans les captures réenregistrées).

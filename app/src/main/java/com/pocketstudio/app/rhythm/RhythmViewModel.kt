@@ -16,6 +16,7 @@ import com.pocketstudio.app.Metrics
 import com.pocketstudio.app.audio.MicRecorder
 import com.pocketstudio.app.audio.Pcm
 import com.pocketstudio.app.export.WavExporter
+import com.pocketstudio.app.export.ExportSpan
 import com.pocketstudio.app.instruments.InstrumentLibrary
 import com.pocketstudio.engine.Preset
 import com.pocketstudio.engine.SoundFont
@@ -10990,10 +10991,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /** Frames of the whole song (each part: its scene's length × its repeats). */
-    private fun songFrames(p: Project): Long {
-        val steps = p.song.sumOf { p.partSteps(it).toLong() }
-        return Math.round(steps * 15.0 / p.tempoBpm * OfflineExport.SAMPLE_RATE)  // a sixteenth = 15/bpm s
-    }
+    private fun songFrames(p: Project): Long = ExportSpan.songFrames(p)
 
     /**
      * Describes the project to an export engine. For the song, the first part's scene plays first
@@ -11150,9 +11148,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         awaitSoundsLoaded()
         val p = project.value
         val settings = ExportUi().forProject(sceneBars(p), p.song.isNotEmpty()).copy(what = ExportWhat.Song)
-        val frames = songFrames(p)
-        val fadeFrames = settings.fadeFrames(frames)
-        val tailFrames = if (fadeFrames > 0) 0L else MAX_TAIL_FRAMES
+        val (frames, _, fadeFrames, tailFrames) = ExportSpan.of(settings, p)
         describe(job, p, song = true, soloChannel = null, limited = settings.limited, masterFx = settings.masterFx)
         return job.render(file, frames, tailFrames, fadeFrames, autoTail = true, floatWav = !settings.limited)
     }
@@ -11361,9 +11357,14 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      * into WAV (or M4A), then copies the files to Music › BenStudio.
      */
     fun exportWav() {
-        val p = project.value
-        startExport(_export.value.forProject(sceneBars(p), p.song.isNotEmpty(), exportEnd(p)), share = false)
+        startExport(cardExportSettings(project.value), share = false)
     }
+
+    /** The card's settings as « Exporter » runs them on [p]. */
+    private fun cardExportSettings(p: Project) = _export.value.forProject(sceneBars(p), p.song.isNotEmpty(), exportEnd(p))
+
+    /** The length the card's next export renders (tests: three exports in a row, parts removed). */
+    internal fun nextExportSpan(): ExportSpan = project.value.let { ExportSpan.of(cardExportSettings(it), it) }
 
     /** Renders with [settings] (the card's, or « Partager mon morceau »'s with [share]). */
     private fun startExport(settings: ExportUi, share: Boolean) {
@@ -11384,14 +11385,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             _export.value = shown.copy(error = tr("Le morceau est vide : ajoute des parties dans Structure."), files = emptyList())
             return
         }
-        // Lot E: a part or a selection of the song (its frames before are rendered, not kept).
-        val range = if (song && settings.what != ExportWhat.Loop) settings.pro.songRange(p) else null
-        val frames = range?.let { it.last + 1 } ?: if (song) songFrames(p) else OfflineExport.framesFor(settings.bars, p.tempoBpm, p.beatsPerBar)
-        val rangeStart = range?.first ?: 0L
-        // A fade-out ends the file on silence: no tail to ring out after it.
-        val fadeFrames = settings.fadeFrames(frames - rangeStart)
-        // Otherwise the tail rings out until the sound has died away (at most MAX_TAIL_FRAMES).
-        val tailFrames = if (fadeFrames > 0) 0L else MAX_TAIL_FRAMES
+        // One length for every export path (song, part or selection, loop; fade or tail): ExportSpan.
+        val (frames, rangeStart, fadeFrames, tailFrames) = ExportSpan.of(settings, p)
         // Each render: (label for the file and the screen, solo channel or null for the mix).
         val renders: List<Pair<String, Int?>> = when (settings.what) {
             ExportWhat.Stems -> stemExports(p, song).let { s -> if (settings.pro.stemsDry && s.isNotEmpty()) s + returnStems(p) else s }
@@ -11898,7 +11893,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         const val MAX_LONG_EXPORT_BARS = 1024
         private val AUDIO_EXTENSIONS = setOf("wav", "mp3", "flac", "m4a", "aac", "ogg", "opus", "aif", "aiff")
         /** After the last bar, releases, reverbs and echoes ring out until silent (−90 dBFS), ten seconds at most. */
-        const val MAX_TAIL_FRAMES = 10L * OfflineExport.SAMPLE_RATE
+        const val MAX_TAIL_FRAMES = ExportSpan.MAX_TAIL_FRAMES
         /** The master limiter's ceiling of a WAV (dBTP, the engine's MasterChain::kDefaultCeilingDb): an M4A searches its drive there (S6). */
         const val MASTER_CEILING_DBTP = -1f
         /** Lot E: the « Réverbe » and « Écho » files of separate tracks without their sends (no strip: a return alone). */

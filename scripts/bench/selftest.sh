@@ -47,6 +47,10 @@ python3 -I scripts/bench/test_ultra_bench.py >"$lot/selftest-scripts.log" 2>&1 |
 [ ! -f scripts/bench/test_constate.py ] || python3 -I scripts/bench/test_constate.py >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, constate (voir $lot/selftest-scripts.log)"
 [ ! -f scripts/bench/test_plan_couvre.py ] || python3 -I scripts/bench/test_plan_couvre.py >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, plan-couvre (voir $lot/selftest-scripts.log)"
 [ ! -f scripts/bench/test_porte_paquet.py ] || python3 -I scripts/bench/test_porte_paquet.py >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, porte-paquet (voir $lot/selftest-scripts.log)"
+# SELF-REL (tour 11): the release-signing gate on toy promise files (≈ 75 s, Gradle offline).
+[ ! -f scripts/bench/test_release_demandee.sh ] || bash scripts/bench/test_release_demandee.sh >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, release demandée (voir $lot/selftest-scripts.log)"
+# test_pre_vol.sh (≈ 6 min) is not played here: its place is the CI « Quick checks », through pre-vol.sh --ci --rapide
+# (run_bare, a brand new runner), and every pre-vol.sh by hand; scripts/bench/test_selftest_couvre.sh keeps it so.
 
 junit="$lot/junit"
 rm -rf "$junit"; mkdir -p "$junit"

@@ -46,8 +46,10 @@ jobs:
           # G14 (tour 11): no lock, log or JNI call in the engine's render path (CLAUDE.md « Thread audio »), and its test.
           python3 -I scripts/ci/audio-thread-lint.py
           python3 -I scripts/ci/test_audio_thread_lint.py
+          # SELF-REL (tour 11): selftest.sh plays test_release_demandee.sh; test_pre_vol.sh keeps its place (pre-vol.sh).
+          bash scripts/bench/test_selftest_couvre.sh
           # G2 (tour 11): every first-parent merge of the integration this head holds is the portal's. Last: it fetches
-          # the commits (no file contents) of the shallow checkout.
+          # the integration and deepens the shallow checkout.
           scripts/bench/garde-integration.sh --fetch
 
   engine:

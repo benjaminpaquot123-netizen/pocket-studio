@@ -982,7 +982,17 @@ abstract class HumanTester(private val seat: String) {
                 chooseMode()
                 waitFor("le choix du tuto") { centerOf("tuto_chooser") != null }
                 tap("tuto_style_$style")
-                waitFor("le tuto") { centerOf("tuto_chapters") != null }
+                waitFor("le tuto") { centerOf("tuto_panel") != null }
+                // Tour 11, TUTO-BANC (tour 10's sweep, phone360 at 200 %: 7 of 26 missed): the kit offer under the words takes
+                // the panel's head, « Chapitres » with it; folded over its ceiling, the panel shows a compact line. As one
+                // would: « Plus tard » to the offer, « Déplier » to the compact line, then « Chapitres » is there.
+                fun chaptersInSight(what: String) {
+                    waitFor(what) { centerOf("tuto_panel") != null }
+                    if (centerOf("tuto_chapters") == null && centerOf("tuto_kit_later") != null) tap("tuto_kit_later")
+                    if (centerOf("tuto_chapters") == null && centerOf("tuto_compact") != null) tap("tuto_fold")
+                    waitFor(what) { centerOf("tuto_chapters") != null }
+                }
+                chaptersInSight("le tuto")
                 if (chapter > 1) {
                     // Tour 7, banc B1: the chapters skipped are built into the project first, as playing them does.
                     val v = lastVm ?: error("amenée $name : pas de projet ouvert")
@@ -990,6 +1000,7 @@ abstract class HumanTester(private val seat: String) {
                     v.tutoEdit { built }
                     play("attends 0.5")
                     journal.appendText("#0 AMENEE chapitres 1 à ${chapter - 1} construits dans le projet\n")
+                    chaptersInSight("le tuto")
                     // Tour 9 (common cause): the chapters skipped are ticked too, as playing them does, or the course can
                     // never be finished from here. The tutorial is left, its kept progress ticked, then resumed: the
                     // app's own doors, since it only reads the store when it opens or resumes.
@@ -1003,8 +1014,9 @@ abstract class HumanTester(private val seat: String) {
                     val skipped = course.take(chapter - 1).flatMap { it.steps }.map { it.id }
                     store.save(v.projectId, kept.copy(done = kept.done + skipped, current = course[chapter - 1].steps.first().id))
                     tap("tuto_resume")
-                    waitFor("le tuto repris") { centerOf("tuto_chapters") != null }
+                    chaptersInSight("le tuto repris")
                     journal.appendText("#0 AMENEE chapitres 1 à ${chapter - 1} cochés (${skipped.size} étapes)\n")
+                    chaptersInSight("le tuto repris")
                     tap("tuto_chapters")
                     waitFor("les chapitres") { centerOf("tuto_chapter_list") != null }
                     tap("tuto_chapter_${chapter - 1}")

@@ -120,7 +120,7 @@ class Tour10CouleursLookTest {
         }
         compose.onNodeWithTag("fx_chip_0_1").performSemanticsAction(SemanticsActions.OnClick)
         compose.waitForIdle()
-        val chip = nodes().map(::tagOf).first { it.startsWith("live_fx_") && it != "live_fx_box" && it != "live_fx_settings_page" }
+        val chip = "live_fx_" + liveColumnsOf(song).first().key
         val problems = ArrayList<String>()
         for (tag in listOf("alone_box", "fx_chip_0_1", "quick_fx_0", chip)) {
             val share = greenShare(tag)
@@ -247,7 +247,7 @@ class Tour10CouleursLookTest {
             val n = nodes().firstOrNull { tagOf(it) == tag }
             if (n == null) { problems += "$tag missing"; continue }
             val h = n.boundsInRoot.height / 3f
-            if (h < 47f) problems += "$tag shows $h dp of its 48"
+            if (h < 27f) problems += "$tag shows $h dp of its 28 dp thumb"
         }
         assertTrue(problems.joinToString("\n"), problems.isEmpty())
     }

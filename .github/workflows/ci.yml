@@ -164,7 +164,6 @@ jobs:
       matrix:
         shard: [1, 2, 3, 4, 5, 6]
     env:
-      VERSION_CODE: ${{ github.run_number }}
       RELEASE_CHANNEL: ${{ github.event_name == 'push' && 'stable' || 'preview' }}
       # No SIGNING_PASSWORD here: this job runs Gradle, its plugins and third-party actions. The APK
       # leaves unsigned and the publish job signs it.
@@ -172,6 +171,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: false
+      - name: Version code (CI run number + 100, CLAUDE.md « Livraison »)
+        run: echo "VERSION_CODE=$((GITHUB_RUN_NUMBER + 100))" >> "$GITHUB_ENV"
       - name: Fetch submodules with retries (GitLab is sometimes overloaded)
         run: |
           # GitHub ones first, then eigen (GitLab, sometimes overloaded) with retries; a failed
@@ -283,7 +284,6 @@ jobs:
     # the soak are the job « live » beside it. Together they took 27 to 53 minutes.
     timeout-minutes: 45
     env:
-      VERSION_CODE: ${{ github.run_number }}
       RELEASE_CHANNEL: ${{ github.event_name == 'push' && 'stable' || 'preview' }}
       # No SIGNING_PASSWORD here: this job runs Gradle, its plugins and third-party actions. The APK
       # leaves unsigned and the publish job signs it.
@@ -291,6 +291,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: false
+      - name: Version code (CI run number + 100, CLAUDE.md « Livraison »)
+        run: echo "VERSION_CODE=$((GITHUB_RUN_NUMBER + 100))" >> "$GITHUB_ENV"
       - name: Fetch submodules with retries (GitLab is sometimes overloaded)
         run: |
           # GitHub ones first, then eigen (GitLab, sometimes overloaded) with retries; a failed
@@ -358,7 +360,6 @@ jobs:
     # Live (~7 min), real projects (~3 min, they use the live bench's tools: same job), soak (~3 min).
     timeout-minutes: 45
     env:
-      VERSION_CODE: ${{ github.run_number }}
       RELEASE_CHANNEL: ${{ github.event_name == 'push' && 'stable' || 'preview' }}
       # No SIGNING_PASSWORD here: this job runs Gradle, its plugins and third-party actions. The APK
       # leaves unsigned and the publish job signs it.
@@ -366,6 +367,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: false
+      - name: Version code (CI run number + 100, CLAUDE.md « Livraison »)
+        run: echo "VERSION_CODE=$((GITHUB_RUN_NUMBER + 100))" >> "$GITHUB_ENV"
       - name: Fetch submodules with retries (GitLab is sometimes overloaded)
         run: |
           # GitHub ones first, then eigen (GitLab, sometimes overloaded) with retries; a failed
@@ -456,7 +459,6 @@ jobs:
     needs: quick
     timeout-minutes: 40
     env:
-      VERSION_CODE: ${{ github.run_number }}
       RELEASE_CHANNEL: ${{ github.event_name == 'push' && 'stable' || 'preview' }}
       # No SIGNING_PASSWORD here: this job runs Gradle, its plugins and third-party actions. The APK
       # leaves unsigned and the publish job signs it.
@@ -464,6 +466,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: false
+      - name: Version code (CI run number + 100, CLAUDE.md « Livraison »)
+        run: echo "VERSION_CODE=$((GITHUB_RUN_NUMBER + 100))" >> "$GITHUB_ENV"
       - name: Fetch submodules with retries (GitLab is sometimes overloaded)
         run: |
           # GitHub ones first, then eigen (GitLab, sometimes overloaded) with retries; a failed
@@ -588,13 +592,14 @@ jobs:
     permissions:
       contents: write
     env:
-      VERSION_CODE: ${{ github.run_number }}
       # Certificate of signing/release.p12; installs over previous versions only if it matches.
       EXPECTED_CERT_SHA256: f7b61d03e07c5514caa1d961acb400dc63d60659ae71cd4a2cbfb06eaf4dc646
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: false
+      - name: Version code (CI run number + 100, CLAUDE.md « Livraison »)
+        run: echo "VERSION_CODE=$((GITHUB_RUN_NUMBER + 100))" >> "$GITHUB_ENV"
       - name: Fetch submodules with retries (GitLab is sometimes overloaded)
         run: |
           # GitHub ones first, then eigen (GitLab, sometimes overloaded) with retries; a failed

@@ -557,6 +557,16 @@ def cmd_selftest(_args):
             devnull.close()
             if summary_env is not None:
                 os.environ["GITHUB_STEP_SUMMARY"] = summary_env
+    good = f"tests:\n    steps:\n      - run: {VERSION_LINE}\n      - run: ./gradlew x\n"
+    expect("policy: the version set by the shared line passes", not version_code_problems([good]))
+    expect("policy: the bare run number is refused",
+           version_code_problems(["tests:\n    env:\n      VERSION_CODE: ${{ github.run_number }}\n"]))
+    expect("policy: another offset is refused", version_code_problems(
+        [good + '      - run: echo "VERSION_CODE=$((GITHUB_RUN_NUMBER + 99))" >> "$GITHUB_ENV"\n']))
+    expect("policy: a job naming the version without setting it is refused",
+           version_code_problems(["smoke:\n    steps:\n      - run: echo ${VERSION_CODE}\n"]))
+    expect("policy: the version set after the build is refused", version_code_problems(
+        [f"apk:\n    steps:\n      - run: ./gradlew x\n      - run: {VERSION_LINE}\n"]))
     for label in fails:
         print(f"FAIL {label}")
     print(f"shards selftest: {'OK' if not fails else f'{len(fails)} failure(s)'}")
@@ -577,7 +587,7 @@ def version_code_problems(jobs):
             problems.append(f"job « {jid} » sets « {line.strip()} »: the version is the run number + 100, "
                             f"set by the step « {VERSION_LINE} »")
         for line in re.findall(r"(?m)^.*VERSION_CODE=.*$", j):
-            if line.strip().removeprefix("run: ") != VERSION_LINE:
+            if line.strip().removeprefix("- ").removeprefix("run: ") != VERSION_LINE:
                 problems.append(f"job « {jid} » sets the version another way: « {line.strip()} »")
         sets = VERSION_LINE in j
         if (jid in VERSION_JOBS or "${VERSION_CODE}" in j) and not sets:

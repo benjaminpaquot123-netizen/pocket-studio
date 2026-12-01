@@ -643,11 +643,34 @@ internal class DrumsChanged(val label: String) : Changed() {
     // The hits of every pad in the part.
     override fun arm(p: Project) = sceneLabelled(p, label).takeIf { it >= 0 }?.let { i -> sceneAt(p, i).drums.lanes.map { it.hits } }
 
+    /**
+     * Tour 10, V2 (house « pad « Shaker », touche 4 cases » ticked at 1 of 4): the cells the words count on the step's
+     * pad ([TutoStep.target]), at the level shown (both levels: the fewer); 0 when they count none.
+     */
+    private fun asked(step: TutoStep): Int {
+        if (step.target.isBlank()) return 0
+        val texts = step.shownAt?.let { listOf(step.textFor(it)) } ?: listOfNotNull(step.text, step.textPro)
+        return texts.minOfOrNull { t ->
+            COUNT.findAll(t).mapNotNull { m -> m.groupValues[1].toIntOrNull() ?: NUMBERS[m.groupValues[1]] }.maxOrNull() ?: 0
+        } ?: 0
+    }
+
     override fun done(step: TutoStep, p: Project, target: TutoTarget, armed: Any?) = (armed as? List<*>)?.let { base ->
-        arm(p)?.withIndex()?.any { (i, now) -> i in variationLanes() && (now.keys - (base.getOrNull(i) as? Map<*, *>)?.keys.orEmpty()).isNotEmpty() }
+        fun added(i: Int, now: Map<Int, *>) = now.keys - (base.getOrNull(i) as? Map<*, *>)?.keys.orEmpty()
+        val n = asked(step)
+        if (n >= 2) arm(p)?.getOrNull(laneOf(step.target))?.let { added(laneOf(step.target), it).size >= n }
+        else arm(p)?.withIndex()?.any { (i, now) -> i in variationLanes() && added(i, now).isNotEmpty() }
     } == true
 
-    override fun shown(step: TutoStep, p: Project, target: TutoTarget, level: TutoLevel?) = inScene(p, label) { q ->
+    override fun shown(step: TutoStep, p: Project, target: TutoTarget, level: TutoLevel?) = asked(step).takeIf { it >= 2 }?.let { n ->
+        // The cells counted, on the step's pad, one per beat of the first bar first.
+        inScene(p, label) { q ->
+            val lane = laneOf(step.target)
+            val have = q.drums.lanes[lane].hits.keys
+            val cells = ((0 until q.drums.steps step 4) + (0 until q.drums.steps)).distinct().filter { it !in have }.take(n)
+            q.copy(drums = q.drums.copy(lanes = q.drums.lanes.mapIndexed { i, l -> if (i == lane) l.copy(hits = l.hits + cells.associateWith { Hit(0.8f) }) else l }))
+        }
+    } ?: inScene(p, label) { q ->
         // A variation: an open hat on an empty cell near the end (the second to last first), else a percussion's.
         val n = q.drums.steps
         val cells = (n - 2 downTo n / 2) + (n - 1 downTo n / 2)
@@ -659,6 +682,11 @@ internal class DrumsChanged(val label: String) : Changed() {
     }
     override fun workPart(step: TutoStep, p: Project) = label
     override fun cited(step: TutoStep) = listOf(label)
+
+    private companion object {
+        val COUNT = Regex("""(\d+|deux|trois|quatre|cinq|six|sept|huit) (cases|coups)""")
+        val NUMBERS = mapOf("deux" to 2, "trois" to 3, "quatre" to 4, "cinq" to 5, "six" to 6, "sept" to 7, "huit" to 8)
+    }
 }
 
 /** "changed:kit": another kick (its sample or its voice). */

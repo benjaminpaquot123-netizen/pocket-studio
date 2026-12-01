@@ -14,7 +14,7 @@ import java.io.File
  * « Envoyer le projet » is an old word).
  */
 class Tour6ExportsZipMenuWordTest {
-    private val key = "Partager le projet (.zip)"
+    private val key = "Partager le morceau (.zip)"
 
     @Test
     fun theZipThatIsSentIsCalledSendEverywhere() {

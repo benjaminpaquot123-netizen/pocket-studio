@@ -174,6 +174,8 @@ object I18n {
         "coquille2",
         // Tour 10, lot T10-PLACE: the tuner's title in every language (« Tuner » stayed English in Turkish).
         "tour10place",
+        // Tour 10, lot T10-MOTS: lexicon (morceau, Partager) and the Remix tempo line.
+        "tour10mots",
     )
 
     @Volatile

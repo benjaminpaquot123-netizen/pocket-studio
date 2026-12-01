@@ -52,7 +52,7 @@ class Tour11ShareMoreBelowTest {
         assertTrue(compose.onAllNodesWithTag("share_more_below", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
         compose.onNodeWithTag("share_more_below", useUnmergedTree = true).performClick()
         compose.waitForIdle()
-        assertEquals("the hint stays once the end is in sight", 0,
+        assertEquals("the hint is gone once the end is in sight", 0,
             compose.onAllNodesWithTag("share_more_below", useUnmergedTree = true).fetchSemanticsNodes().size)
         assertTrue(tr("La suite").isNotBlank())
     }

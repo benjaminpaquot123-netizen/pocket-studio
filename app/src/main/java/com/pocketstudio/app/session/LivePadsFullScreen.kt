@@ -8,7 +8,6 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.core.withInfiniteAnimationFrameNanos
 import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.shrinkHorizontally
@@ -174,7 +173,7 @@ fun LivePadsFullScreen(
         val tick: (Long) -> Unit = { n -> clock.tick(n, clockNow(), statesNow, clipsNow, tempoNow, barNow) }
         // A first frame as an ordinary one (shown even where endless animations are held, as in tests).
         androidx.compose.runtime.withFrameNanos(tick)
-        while (true) withInfiniteAnimationFrameNanos(tick)
+        padClockLoop(tick)
     }
     BoxWithConstraints(
         Modifier.fillMaxSize()
@@ -909,4 +908,12 @@ fun livePadColor(name: String, index: Int, tracks: List<Pair<String, Color>> = e
     tracks.firstOrNull { it.first.equals(shown, ignoreCase = true) }?.let { return it.second }
     familyOf(name)?.let { return SoundLooks.of(it).color }
     return trackColor(index)
+}
+
+/**
+ * The full-screen pads' clock, ticked until cancelled on the shared grid of what moves (about 30 a second, lot 4
+ * ÉCRANS): ticked at every vsync, it had the whole page drawn 120 times a second while the song played.
+ */
+internal suspend fun padClockLoop(tick: (Long) -> Unit) {
+    while (true) com.pocketstudio.ui.withInfiniteMovingFrame(tick)
 }

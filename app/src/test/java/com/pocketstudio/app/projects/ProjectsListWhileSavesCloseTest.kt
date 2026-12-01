@@ -52,4 +52,45 @@ class ProjectsListWhileSavesCloseTest {
         assertTrue(within(5_000) { kotlinx.coroutines.runBlocking { com.pocketstudio.app.rhythm.ClosingSaves.awaitIdle(1) } })
         assertFalse(catalog.list().none { it.id == other })
     }
+
+    /**
+     * Tablet, 10 rounds, round 7 (8 s, the same « aucun autre projet visible »): the list was read when the model was
+     * made, the first project's clean-up waiting for the closing save, and the list asked after a project was written
+     * waited behind it. Asked, the list is read again at once.
+     */
+    @Test
+    fun aProjectWrittenAfterTheListOpenedIsListedWhileTheFirstProjectWaits() {
+        val store = com.pocketstudio.app.rhythm.ProjectOpening.projectStore(app)
+        val starter = "starter-" + System.nanoTime()
+        store.save(starter, com.pocketstudio.app.rhythm.RhythmViewModel.starterProject().sanitized())
+        CurrentProject.rememberStarter(app, starter, store.load(starter)!!)
+        val open = "open-" + System.nanoTime()
+        store.save(open, Project(name = "Ouvert"))
+        CurrentProject.set(app, open)
+        val saving = kotlinx.coroutines.CompletableDeferred<Unit>()
+        com.pocketstudio.app.rhythm.ClosingSaves.launch(timeoutMs = 30_000) { saving.await() }
+        try {
+            val vm = ProjectsViewModel(app)
+            // Its first look at the projects done (the open one listed) before the next one is written.
+            assertTrue("first list: ${vm.state.value}", within(3_000) { vm.state.value.projects.any { it.id == open } })
+            val later = projectCatalog(app).create(Project(name = "Écrit après"))
+            vm.refresh()
+            assertTrue(
+                "the project written after is listed while the first project waits: ${vm.state.value}",
+                within(3_000) { vm.state.value.projects.any { it.id == later } },
+            )
+            assertFalse("the first project, which may still go, is not listed", vm.state.value.projects.any { it.id == starter })
+        } finally {
+            saving.complete(Unit)
+            CurrentProject.set(app, com.pocketstudio.app.rhythm.RhythmViewModel.PROJECT_ID)
+        }
+    }
+
+    /** ProjectSwitchLoopTest, round 13: a screen drawn on a model cleared at once never asks it; the list is there all the same. */
+    @Test
+    fun theListIsShownWithoutTheScreenAsking() {
+        val other = projectCatalog(app).create(Project(name = "Autre projet"))
+        val vm = ProjectsViewModel(app)
+        assertTrue("listed with no refresh asked: ${vm.state.value}", within(3_000) { vm.state.value.projects.any { it.id == other } })
+    }
 }

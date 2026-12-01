@@ -72,7 +72,7 @@ class T11DoItOpensTheMixTest(private val langTag: String) {
         val style = "house"
         val target = TutoTarget.of(style)!!
         val steps = TutoCourse.of(style)!!.chaptersFor(level).flatMap { it.steps }
-        if (steps.none { it.id == id }) return null
+        if (steps.none { it.id == id }) return "${lang.code} ${level.code} $id: no such step"
         val simple = level == TutoLevel.Facile
         h.start(simple = simple, lang = lang, build = {
             var p = target.blank()

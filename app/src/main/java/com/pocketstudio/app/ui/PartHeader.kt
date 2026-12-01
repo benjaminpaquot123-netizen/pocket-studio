@@ -110,7 +110,8 @@ fun PartHeader(ui: PartHeaderUi, modifier: Modifier = Modifier, parts: List<Stri
             }
         }
         if (ui.note != null) {
-            Text(ui.note, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.testTag("part_header_note"))
+            // mo1 (tour 11): whole at a big text size (two lines then « … » before: « ⟳ Boucler » lost at 130 %).
+            Text(ui.note, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.testTag("part_header_note"))
         }
     }
 }

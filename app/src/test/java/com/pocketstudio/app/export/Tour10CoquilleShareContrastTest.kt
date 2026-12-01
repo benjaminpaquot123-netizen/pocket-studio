@@ -14,6 +14,7 @@ import com.pocketstudio.app.rhythm.ExportFormat
 import com.pocketstudio.model.Project
 import com.pocketstudio.ui.PocketStudioTheme
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -30,6 +31,9 @@ import org.robolectric.annotation.Config
 class Tour10CoquilleShareContrastTest {
     @get:Rule
     val compose = createComposeRule()
+
+    /** How many switched-off texts [switchedOff] measured (a scan of nothing proves nothing). */
+    private var measured = 0
 
     private fun scan(ui: ShareSheetUi, simple: Boolean = false, page: Boolean = false): List<String> {
         var density = 1f
@@ -69,6 +73,7 @@ class Tour10CoquilleShareContrastTest {
                 .filter { top(it).id == root.fetchSemanticsNode().id && off(it) }
             for (t in texts) {
                 val words = t.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.Text)?.joinToString { it.text } ?: continue
+                if (words.isBlank()) continue
                 val b = t.boundsInRoot.translate(-origin.left, -origin.top)
                 val l = b.left.toInt().coerceAtLeast(0); val r = b.right.toInt().coerceAtMost(px.width)
                 val tp = b.top.toInt().coerceAtLeast(0); val bt = b.bottom.toInt().coerceAtMost(px.height)
@@ -85,7 +90,10 @@ class Tour10CoquilleShareContrastTest {
                 val bg = lums.first { it.first == bgKey }.second
                 val far = lums.map { (maxOf(it.second, bg) + 0.05) / (minOf(it.second, bg) + 0.05) }.sortedDescending()
                 val ink = far[(far.size * 0.02).toInt().coerceAtMost(far.size - 1)]
-                if (ink in 1.2..4.45) out += "OFF « $words » %.2f:1".format(ink)
+                // Under 1.2:1 nothing is drawn in the text's box (the modal sheet's capture can miss it): not a reading.
+                if (ink < 1.2) continue
+                measured++
+                if (ink < 4.45) out += "OFF « $words » %.2f:1".format(ink)
             }
         }
         return out
@@ -119,7 +127,7 @@ class Tour10CoquilleShareContrastTest {
     @Test
     fun theSheetReadsWellWhileItExports() {
         val found = scan(base.copy(running = true))
-        println("N23 running: $found")
+        println("N23 running: $found ($measured switched-off texts measured)")
         assertEquals(emptyList<String>(), found)
     }
 
@@ -141,7 +149,8 @@ class Tour10CoquilleShareContrastTest {
     @Test
     fun theSharePageReadsWellWhileItExports() {
         val found = scan(base.copy(running = true), page = true)
-        println("N23 page running: $found")
+        println("N23 page running: $found ($measured switched-off texts measured)")
+        assertTrue("switched-off texts measured while it exports", measured > 0)
         assertEquals(emptyList<String>(), found)
     }
 

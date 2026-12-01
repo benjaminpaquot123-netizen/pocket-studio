@@ -28,6 +28,8 @@ object AacEncoder {
      * Tour 10 (T10-M4A): an AAC encoder starts with this many frames of its own (priming) and pads
      * its last frame to 1024: decoded, an M4A lasted about 0.06 s more than its WAV. How many of the
      * WAV's [total] frames go in so the decoded file lasts as long as the WAV (within half a frame).
+     * The ~53 ms left out are the file's last ones: every export ends on its ring-out tail (until the
+     * sound has died away, [ExportSpan.tailFrames]) or on a fade-out's silence, never on a cut note.
      */
     fun framesToFeed(total: Long): Long = (total - PRIMING_FRAMES - AAC_FRAME / 2).coerceAtLeast(0)
 

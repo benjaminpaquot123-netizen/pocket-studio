@@ -111,20 +111,18 @@ object StudioDrums {
     /**
      * The styles whose kick is a free (CC0) recorded one (docs/audits/ultra/KICKS-LIBRES.md): it hits harder
      * in the mix than the studio kick and never rises again after its hit. The gains keep each song's level
-     * (and its limiter's work) as with the studio kick.
+     * (and its limiter's work) as with the studio kick. Minimal and jungle keep their studio kick (Benjamin,
+     * 2026-12-01, after the before/after MP3s); bd_ada stays in the engine, unused by the styles.
      */
     val FREE_KICKS: Map<String, FreeKick> = run {
         val x0x = { g: Float -> FreeKick(PadVoice.FREE_X0XPROC1, 66f, g) }
         val sdb = { g: Float -> FreeKick(PadVoice.FREE_SDBKIT, 43f, g) }
         mapOf(
             "acid_techno" to x0x(0.767f), "detroit" to sdb(0.767f), "dnb" to x0x(0.822f), "dubstep" to x0x(0.724f),
-            "minimal" to sdb(MINIMAL_FREE_GAIN), "retro_techno" to sdb(RETRO_FREE_GAIN), "trance" to x0x(0.851f),
-            "jungle" to FreeKick(PadVoice.FREE_BD_ADA, 53f, JUNGLE_FREE_GAIN), "jump_up" to x0x(1f),
+            "retro_techno" to sdb(RETRO_FREE_GAIN), "trance" to x0x(0.851f), "jump_up" to x0x(1f),
         )
     }
-    private const val MINIMAL_FREE_GAIN = 0.822f
     private const val RETRO_FREE_GAIN = 0.944f
-    private const val JUNGLE_FREE_GAIN = 1.33f
 
     /**
      * The semitones that bring [tailHz] to the key ([kickHz] of [root], its fifth above or its fourth below,

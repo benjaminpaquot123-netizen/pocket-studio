@@ -127,6 +127,8 @@
           "text": "La ligne acide s'écrit dans un écran de producteur, case par case. Touche « Montre-moi » : l'appli l'écrit pour toi sur la piste « Acid 303 ». Écoute-la ensuite avec « Écouter ton résultat ».",
           "why": "L'accent fait crier une note, le slide la lie à la suivante : avec trois notes seulement, la 303 parle.",
           "levels": "f",
+          "spot": "acid",
+          "target": "acid",
           "check": "notes:acid",
           "listen": "parts:acid",
           "skip": "Sans ligne acide, il n'y a pas d'acid techno."

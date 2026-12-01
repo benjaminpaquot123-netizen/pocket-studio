@@ -117,6 +117,8 @@
           "text": "La ligne acide s'écrit dans un écran de producteur, case par case. Touche « Montre-moi » : l'appli l'écrit pour toi sur la piste « Acid 303 ». Écoute-la ensuite avec « Écouter ton résultat ».",
           "why": "À 185 BPM, la 303 joue presque chaque case : les accents et les slides la font hurler au lieu de crépiter.",
           "levels": "f",
+          "spot": "acid",
+          "target": "acid",
           "check": "notes:acid",
           "listen": "parts:acid",
           "skip": "Sans ligne acide, il n'y a pas d'acidcore."

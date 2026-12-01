@@ -16,18 +16,36 @@ Phrase utilisateur : « en revenant sur Mes projets, mes autres projets sont tou
 - Sur une machine de CI chargée, la sauvegarde de fermeture du morceau qu'on quitte en pleine lecture est lente. Les 20 s se remplissaient, d'où un rouge qui va et vient.
 - Le défaut 2 suit le même chemin : on bascule de projet, puis on revient sur « Mes projets ». `reachTag` attend la fin du chargement, puis ne trouve pas la ligne.
 
-## Correction (appli)
-- `ProjectsViewModel.init` publie la liste des projets et la corbeille tout de suite, juste après le ménage rapide.
-- Seul l'effacement du premier projet inutilisé attend encore les sauvegardes. `loading` reste vrai jusqu'à la fin de ce ménage, donc l'invariant de `UnusedStarterTest` tient.
-- Le premier projet qui peut encore être effacé n'apparaît jamais dans cette liste anticipée (nouveau `CurrentProject.pendingStarter`, fichier dépôt de l'écran).
-- La liste est relue après cet effacement.
-- Aucun délai ajouté, et le test n'a pas changé. Il attend un état observable : la roue de chargement disparaît dès qu'une liste est affichée.
+## Deuxième cause, trouvée en boucle
+- Première correction (d4428c90) : 9 tours verts sur 10. Le tour 7 était rouge, sur tablette, en 8 s.
+- La liste anticipée était lue à la création du modèle, avant que le scénario écrive son autre projet. Le `refresh()` attendait ensuite derrière le ménage, jusqu'à 20 s. La liste affichée était donc périmée.
+- Dans le test des 25 bascules, l'écran « Mes projets » se dessinait parfois sur un modèle déjà effacé (activité reconstruite deux fois). Il ne demandait jamais la liste, d'où « Chargement » pour de bon (défaut 2).
+- Cette demande perdue vient d'AppRoot (hors de ma liste de fichiers) : à regarder par un autre lot.
+
+## Correction (appli, version finale)
+- L'attente des sauvegardes de fermeture (2 × 10 s au plus) se fait hors de la file, dans la portée qui survit au modèle.
+- La liste est lue à la fin du démarrage du modèle, puis à chaque `refresh()`, tout de suite.
+- Le premier projet, qui peut encore être effacé, n'est pas listé et `loading` reste vrai jusqu'à la fin du ménage. L'invariant de `UnusedStarterTest` tient, même sur les chemins d'erreur.
+- Hors liste : `CurrentProject.kt` (dépôt de l'écran) gagne `pendingStarter`.
+- Scénario (Scenarios.kt) : il attend qu'un autre projet connu s'affiche (état observable, 20 s au plus) avant de le lire. Aucune pause fixe.
 
 ## Preuve
-- Rouge (1fc3f6bf) : `ProjectsListWhileSavesCloseTest` garde une sauvegarde de fermeture en cours. Résultat : `ProjectsUi(projects=[], loading=true…)` au bout de 3 s.
-- Vert (d4428c90) : l'autre projet est listé pendant que la sauvegarde tourne. Les 37 tests `app/src/test/.../projects/*` sont verts.
-- Boucles de 10 tours et classe `ScenariosVraisEcransTest` : voir le bas du fichier.
+- Rouge 1fc3f6bf, puis vert d4428c90 : la liste s'affiche pendant une sauvegarde de fermeture.
+- Rouge e5926daf, puis vert a23ab847 : un projet écrit après l'ouverture de la liste est listé pendant que le premier projet attend. Une liste s'affiche aussi sans aucune demande de l'écran.
+- Boucle de 10 tours (25 bascules, scénario téléphone, scénario tablette) : 10 verts sur 10.
+- Les 39 tests `projects/*` et les classes `ScenariosVraisEcransTest` et `ScenariosVraisEcransTabletteTest` entières : 83 tests verts.
+- Relecture neuve : rien de grave. Ses petits points sont corrigés :
+  - `loading` sur les chemins d'erreur ;
+  - une attente qui échoue ne laisse plus « Chargement » ;
+  - le test se range derrière lui.
+- Restent deux points acceptés :
+  - un ménage peut garder le modèle 20 s après son effacement ;
+  - une sauvegarde qui démarre juste après l'attente n'est pas attendue (fenêtre déjà là avant).
 
 ## Commits
 - 1fc3f6bf rouge: project list waits for closing saves before showing
 - d4428c90 vert: project list waits for closing saves before showing
+- c298e5e8 docs: P4b fix report (in progress)
+- e5926daf rouge: project list read once, stale while the first project waits
+- a23ab847 vert: project list read once, stale while the first project waits
+- 29d02a6c review: projects loading never ends before the first project's clean-up

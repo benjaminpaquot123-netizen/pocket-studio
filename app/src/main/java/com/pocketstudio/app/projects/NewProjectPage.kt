@@ -60,7 +60,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.pocketstudio.app.library.QuickUi
-import com.pocketstudio.app.library.familyLook
 import com.pocketstudio.model.StarterWizard
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.ui.Neon
@@ -135,7 +134,7 @@ internal fun NewProjectPage(
             // Hands-on audit G11: the home screen's promise « Un style en une touche » kept here, one touch on a style.
             OneTouchStyles(quick, busy, Modifier.scrollHintItem(hint)) { pending = START_QUICK + it }
             BigChoice(Icons.Filled.Edit, tr("Je pars de zéro"), tr("Aucune note : une batterie, une Acid\u00A0303 et un synthé attendent les tiennes."),
-                Neon.Amber, !busy, "start_empty", Modifier.scrollHintItem(hint)) {
+                Neon.TextSecondary, !busy, "start_empty", Modifier.scrollHintItem(hint)) {
                 starters.indexOfFirst { it.group == StarterGroup.Empty }.takeIf { it >= 0 }?.let { pending = START_STARTER + it }
             }
             val open = others || busy || quick.error != null
@@ -229,7 +228,8 @@ internal val ONE_TOUCH_STYLES = listOf("techno", "house", "trap", "pop", "lofi")
 @Composable
 private fun OneTouchStyles(quick: QuickUi, busy: Boolean, modifier: Modifier, pick: (String) -> Unit) {
     val shape = RoundedCornerShape(18.dp)
-    val accent = ONE_TOUCH_COLOR
+    // Tour 11, mo3 (T12): the accent orange, no violet (DESIGN rule 15).
+    val accent = Neon.Cyan
     Column(
         modifier.fillMaxWidth()
             .showcasePanel(shape, accent = accent.copy(alpha = 0.8f), edge = 1.5.dp, wash = 0.17f)
@@ -256,13 +256,12 @@ private fun OneTouchStyles(quick: QuickUi, busy: Boolean, modifier: Modifier, pi
     }
 }
 
-/** The card's colour: the Bass music family's violet (no new accent, rule 15). */
-private val ONE_TOUCH_COLOR = androidx.compose.ui.graphics.Color(0xFFB388FF)
 
 /** One style of [OneTouchStyles]: its name in a pill of its family's colour; a wheel in it while its song is prepared. */
 @Composable
 private fun OneTouchChip(s: StarterWizard.Style, preparing: Boolean, enabled: Boolean, onClick: () -> Unit) {
-    val color = familyLook(s.family).second
+    // Tour 11, mo3 (T12): every style in the accent orange (the families' colours were blue, violet and yellow).
+    val color = Neon.Cyan
     val pill = RoundedCornerShape(50)
     Row(
         Modifier.heightIn(min = 48.dp).clip(pill).background(color.copy(alpha = if (preparing) 0.32f else 0.16f))
@@ -396,7 +395,8 @@ private fun DemoRow(s: ProjectStarter, index: Int, quick: QuickUi, actions: Proj
 private fun QuickStyleCard(s: StarterWizard.Style, quick: QuickUi, ask: (String) -> Unit) {
     val preparing = quick.creating == s.id
     val busy = quick.creating != null
-    val color = familyLook(s.family).second
+    // Tour 11, mo3 (T12): every style in the accent orange (the families' colours were blue, violet and yellow).
+    val color = Neon.Cyan
     Card(
         colors = CardDefaults.cardColors(containerColor = Neon.SurfaceHigh),
         border = if (preparing) BorderStroke(1.5.dp, Neon.Cyan) else null,

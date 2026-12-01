@@ -57,8 +57,6 @@ import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.ScaledDialog
 import com.pocketstudio.ui.WholeWordsAutoSize
 
-/** The Simple mode's colour (sky blue: green means « playing »); Pro takes the app's accent. */
-internal val SIMPLE_COLOR = Color(0xFF5BB8F5)
 
 /** The mode's name as the interface says it: « Simple » or « Pro » (inside, Pro is the full mode). */
 fun modeName(simple: Boolean): String = if (simple) tr("Simple") else tr("Pro")
@@ -116,7 +114,7 @@ private fun ModesPreview(modifier: Modifier) {
         val high = minOf(maxHeight - 16.dp, 260.dp)
         if (high >= 72.dp) {
             Row(Modifier.testTag("mode_step_picture"), horizontalArrangement = Arrangement.spacedBy(28.dp), verticalAlignment = Alignment.CenterVertically) {
-                ModePicture(true, SIMPLE_COLOR, high)
+                ModePicture(true, Neon.Cyan, high)
                 ModePicture(false, Neon.Cyan, high)
             }
         }
@@ -160,7 +158,8 @@ fun ModeCards(mark: Pair<Boolean, String>?, tuto: Boolean = false, wide: Boolean
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ModeCard(simple: Boolean, title: String, line: String, tuto: String?, mark: String?, modifier: Modifier, onClick: () -> Unit) {
-    val color = if (simple) SIMPLE_COLOR else Neon.Cyan
+    // Tour 11, mo3: both modes in the accent orange (the sky blue was a third accent, DESIGN rule 15).
+    val color = Neon.Cyan
     val shape = RoundedCornerShape(18.dp)
     // A plain Layout, not BoxWithConstraints: side by side on a tablet the cards take their height from intrinsics
     // (Row.height(IntrinsicSize.Min)), which a subcomposition cannot give.
@@ -318,7 +317,8 @@ fun ModeStepDialog(choose: (Boolean) -> Unit, back: () -> Unit, tuto: Boolean = 
  */
 @Composable
 fun ModeChip(simple: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val color = if (simple) SIMPLE_COLOR else Neon.Cyan
+    // Tour 11, mo3: both modes in the accent orange (the sky blue was a third accent, DESIGN rule 15).
+    val color = Neon.Cyan
     val name = modeName(simple)
     Box(
         modifier.heightIn(min = 48.dp).widthIn(min = 48.dp).clip(RoundedCornerShape(12.dp))

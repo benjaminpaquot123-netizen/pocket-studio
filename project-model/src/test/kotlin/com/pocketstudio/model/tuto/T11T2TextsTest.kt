@@ -17,7 +17,9 @@ class T11T2TextsTest {
     }
 
     /** The tutorial's texts of [lang], French key to shown text. */
-    private fun tuto(lang: Lang): Map<String, String> = areas.flatMap { I18n.area(lang, it).entries }.associate { it.key to it.value }
+    private val tables = HashMap<Lang, Map<String, String>>()
+    private fun tuto(lang: Lang): Map<String, String> =
+        tables.getOrPut(lang) { areas.flatMap { I18n.area(lang, it).entries }.associate { it.key to it.value } }
 
     /** D16: the app exports no separate tracks, so the end of a course does not promise them (24 courses, 14 languages). */
     @Test
@@ -31,6 +33,43 @@ class T11T2TextsTest {
             }
         }
         assertTrue("${bad.size} texts promise separate tracks:\n" + bad.take(30).joinToString("\n"), bad.isEmpty())
+    }
+
+    /** HT-FIN: in hard techno, the End keeps the percussion, so its instruction names it (and every language says it). */
+    @Test
+    fun hardTechnoEndNamesThePercussion() {
+        val step = TutoCourse.of("hard_techno")!!.chapters.flatMap { it.steps }.single { it.id == "make_fin" }
+        assertTrue("keep: ${step.keep}", "perc" in step.keep.split(","))
+        assertTrue("fr: ${step.text}", step.text.contains("percussion"))
+        val missing = (Lang.entries - Lang.FR).filter { tuto(it)[step.text] == null }
+        assertTrue("no translation in $missing", missing.isEmpty())
+    }
+
+    /** N12: a length said for the Intro is the Intro of the song the course builds. */
+    @Test
+    fun introLengthMatchesTheSong() {
+        val bad = mutableListOf<String>()
+        for (s in TutoCourse.STYLES) {
+            val steps = TutoCourse.of(s)!!.chapters.flatMap { it.steps }
+            val intro = steps.firstNotNullOfOrNull { it.song.ifEmpty { null } }?.split(",")?.firstOrNull { it.startsWith("Intro:") }
+                ?.substringAfter(":")?.toInt() ?: continue
+            for (st in steps) for (t in listOfNotNull(st.text, st.textPro)) {
+                Regex("""Intro(?: \(| )(\d+) mesures""").findAll(t).forEach {
+                    if (it.groupValues[1].toInt() != intro) bad += "$s/${st.id}: says ${it.groupValues[1]}, song $intro"
+                }
+            }
+        }
+        assertTrue(bad.joinToString("\n"), bad.isEmpty())
+    }
+
+    /** N19: in Chinese, the tutorial calls the piano roll by the app's own name for it. */
+    @Test
+    fun chineseTutoNamesThePianoRollLikeTheApp() {
+        val appName = I18n.table(Lang.ZH_CN)["Piano roll"]!!
+        val zh = tuto(Lang.ZH_CN)
+        val bad = frenchTexts.map { it.second }.distinct().filter { it.contains("piano roll", ignoreCase = true) }
+            .mapNotNull { fr -> zh[fr]?.takeIf { appName !in it } }
+        assertTrue("${bad.size} texts not saying $appName:\n" + bad.joinToString("\n"), bad.isEmpty())
     }
 
     companion object {

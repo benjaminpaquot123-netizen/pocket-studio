@@ -60,7 +60,7 @@ class Tour11TopBarNameTest {
                 val out = mutableListOf<TextLayoutResult>()
                 n.config[SemanticsActions.GetTextLayoutResult].action!!.invoke(out)
                 assertTrue(out.isNotEmpty())
-                assertFalse("$width dp at ${fontScale}x (simple=$simple): « $name » is cut", cut(out.single()))
+                out.single().let { l -> assertFalse("$width dp at ${fontScale}x (simple=$simple): « $name » is cut: lines ${l.lineCount} w ${l.size} intr ${l.multiParagraph.intrinsics.maxIntrinsicWidth} ovh ${l.didOverflowHeight} ell ${(0 until l.lineCount).map { l.isLineEllipsized(it) }}", cut(l)) }
             }
         }
     }

@@ -1,10 +1,10 @@
 #pragma once
 // Output buffer policy, kept free of Android so the host tests can prove it.
 // When the stream reports new underruns (xruns), the buffer grows by one burst,
-// up to a cap. It never shrinks on its own: the user's setting resets it.
-// Called from the UI poll, never from the audio callback.
+// up to a cap. Called from the UI poll, never from the audio callback.
 
 #include <algorithm>
+#include <cstdint>
 
 namespace ps {
 
@@ -18,6 +18,13 @@ struct BufferTuner {
         int cap = std::min(kMaxBursts, maxBursts);
         if (cap < current) cap = current;
         return std::min(current + 1, cap);
+    }
+
+    static int next(int current, int newXruns, int64_t nowMs, int64_t& quietSinceMs, int userBursts, int maxBursts) {
+        (void)nowMs;
+        (void)quietSinceMs;
+        (void)userBursts;
+        return grow(current, newXruns, maxBursts);
     }
 };
 

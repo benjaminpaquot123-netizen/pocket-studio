@@ -130,6 +130,40 @@ class ExportLengthTest {
     }
 
     @Test
+    fun annulerAndRetablirBringTheChosenPartBackWithTheSong() {
+        val vm = vmWithSong()
+        vm.choosePart(2)  // C
+        vm.removeSongPart(0)  // B C: C at 1
+        assertEquals(1, vm.card().pro.part)
+        vm.undo()  // A B C again: C at 2, never B
+        assertEquals(2, vm.card().pro.part)
+        assertEquals(vm.startOf(2), vm.nextExportSpan().rangeStart)
+        vm.redo()
+        assertEquals(1, vm.card().pro.part)
+        vm.removeSongPart(1)  // C itself removed: the whole song
+        assertNull(vm.card().pro.part)
+        vm.undo()  // C back, chosen again
+        assertEquals(1, vm.card().pro.part)
+        assertEquals(vm.startOf(1), vm.nextExportSpan().rangeStart)
+    }
+
+    @Test
+    fun aPartChangedInPlaceKeepsTheChoiceAnyOtherChangeExportsTheWholeSong() {
+        val vm = vmWithSong()
+        vm.choosePart(1)  // B
+        vm.setSongRepeats(0, 2)  // A twice: B keeps its place, starts later
+        assertEquals(1, vm.card().pro.part)
+        assertEquals(vm.startOf(1), vm.nextExportSpan().rangeStart)
+        vm.removeSongPart(0)  // B now first
+        assertEquals(0, vm.card().pro.part)
+        vm.setSongRepeats(0, 2)  // B twice: it can be cut in two now
+        vm.splitSongPart(0, 1)  // B cut in two: the whole song, never half of it
+        assertEquals(3, vm.project.value.song.size)
+        assertNull(vm.card().pro.part)
+        assertEquals(0L, vm.nextExportSpan().rangeStart)
+    }
+
+    @Test
     fun aSelectionPastTheSongsEndIsCutAtTheEndNeverACrash() {
         val vm = vmWithSong()
         val p = vm.project.value
@@ -143,7 +177,9 @@ class ExportLengthTest {
         vm.removeSongPart(2)
         vm.removeSongPart(1)
         val span = vm.nextExportSpan()
-        assertTrue(span.keptFrames > 0)
+        // The song's last bar, never a blip.
+        val left = vm.project.value
+        assertEquals(Math.round(left.stepsPerBar * 15.0 / left.tempoBpm * OfflineExport.SAMPLE_RATE).coerceAtMost(ExportSpan.songFrames(left)), span.keptFrames)
         assertTrue(span.frames <= ExportSpan.songFrames(vm.project.value))
     }
 

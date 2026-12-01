@@ -1,6 +1,7 @@
 package com.pocketstudio.app.human
 
 import com.pocketstudio.app.rhythm.RhythmViewModel
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Before
@@ -13,7 +14,7 @@ import org.robolectric.annotation.GraphicsMode
 /**
  * Tour 10, B9 (lot L5 banc-CI): the window « Les 24 parties sont déjà prises » (all of a project's parts taken, a new one
  * asked for) is part of what the bench reads of the screen, as a person sees it over the project. Tour 9's L12 saw it
- * missing; on this head it is there (both ways it comes: the scenes and the song full), and these tests keep it so.
+ * missing; on this head it is there (the window itself shown, then the song full reached by the menu), and these tests keep it so.
  * « Compris » is a « texte » there: a TextButton has no frame, and the bench writes a word as it is drawn (R1).
  */
 @RunWith(RobolectricTestRunner::class)
@@ -44,7 +45,9 @@ class Tour10L5NoticeScreenTest : HumanTester("t10-l5-notice") {
         begin(SeatOptions(amenee = AMENEE_SONG))
         amenee(AMENEE_SONG, java.io.File.createTempFile("amenee", ".txt").apply { deleteOnExit() })
         val vm = rhythm() ?: error("no project open")
-        while (vm.project.value.song.size < com.pocketstudio.model.SongPart.MAX_PARTS) vm.addSongPart(0)
+        // Review: bounded, a refusal for another reason fails here instead of looping for good.
+        repeat(com.pocketstudio.model.SongPart.MAX_PARTS) { if (vm.project.value.song.size < com.pocketstudio.model.SongPart.MAX_PARTS) vm.addSongPart(0) }
+        assertEquals("the song full", com.pocketstudio.model.SongPart.MAX_PARTS, vm.project.value.song.size)
         act("regarde")
         val title = centerOfText("Partie : A") ?: error("no part header:\n" + screenLines().joinToString("\n"))
         val opened = act("touche ${title.first.toInt()} ${title.second.toInt()}")

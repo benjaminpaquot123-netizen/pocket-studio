@@ -302,7 +302,7 @@ class Tour5BloquantsTest : HumanTester("bloquants") {
             ?.config?.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.ContentDescription)?.joinToString(" ") }.getOrNull()
         // Review m3: as many notes as the take wrote, not merely « not 0 ».
         val shown = said?.let { Regex("""Grille des notes : (\d+) notes?""").find(it)?.groupValues?.get(1)?.toInt() }
-        assertEquals("the take's notes drawn on the melody's grid: $said ($grid); ${whereNotesAre(melody)}", taken, shown)
+        if (taken != shown) assertEquals("the take's notes drawn on the melody's grid: $said ($grid); ${runCatching { whereNotesAre(melody) }.getOrElse { "where: $it" }}", taken, shown)
     }
 
     /** Lot L5 (B7): where the notes are when the grid disagrees: per scene, per track; the scene and track shown. */

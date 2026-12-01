@@ -5,7 +5,7 @@
 # « ci_emulateur <état> » where <état> is vert | rouge | en cours | absent | sauté | inconnu (tour 10 B2: a skipped job is
 # no red; GitHub that cannot be read, or a run whose jobs cannot be read, is « inconnu », never a silent state). With --ecris, rewrites those two lines in
 # the given hors-banc.tsv (the dashboard reads them). Reads GitHub with the gh CLI when it is signed in, else with curl
-# on GitHub's public API, no token (tour 9, L9: a lot's machine has no gh); prints « ? » lines when neither answers.
+# on GitHub's public API, no token (tour 9, L9: a lot's machine has no gh); prints « inconnu » states when neither answers.
 set -euo pipefail
 root="$(cd "$(dirname "$0")/../.." && pwd)"
 sha="$(git -C "$root" rev-parse "${1:-HEAD}" 2>/dev/null || echo "")"
@@ -52,7 +52,8 @@ if [ -n "$sha" ] && runs="$(api_lines "repos/$repo/actions/runs?head_sha=$sha&pe
     if ! jobs="$(api_lines "repos/$repo/actions/runs/$id/jobs" jobs)"; then
       # The run is there but its jobs cannot be read: its state is unknown, not absent (a red already seen stays red).
       [ "$build" = rouge ] || build="inconnu"
-      [ "$emu" = rouge ] || emu="inconnu"
+      # Only the emulator's own run, or none seen yet, makes the emulator unknown (review: a green from another run stays).
+      case "$name" in *mulat*) [ "$emu" = rouge ] || emu="inconnu" ;; *) [ "$emu" = absent ] && emu="inconnu" ;; esac
       continue
     fi
     while IFS=$'\t' read -r jname jstatus jconclusion; do

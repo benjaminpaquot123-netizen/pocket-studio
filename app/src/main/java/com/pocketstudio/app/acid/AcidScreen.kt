@@ -495,7 +495,7 @@ private const val FOCUS_MS = 4000L
 
 /** The breathing of a knob shown from an automation lane (read when drawn); nothing runs unless [active]. */
 @Composable
-private fun rememberFocusPulse(active: Boolean): androidx.compose.runtime.State<Float> {
+internal fun rememberFocusPulse(active: Boolean): androidx.compose.runtime.State<Float> {
     if (!active) return remember { androidx.compose.runtime.mutableFloatStateOf(1f) }
     return rememberInfiniteTransition(label = "focus").animateFloat(
         0.35f, 1f, androidx.compose.animation.core.infiniteRepeatable(androidx.compose.animation.core.tween(600), androidx.compose.animation.core.RepeatMode.Reverse),

@@ -188,7 +188,7 @@ private fun Counter(counter: () -> String?) {
 }
 
 @Composable
-private fun RecDot() {
+internal fun RecDot() {
     val pulse by rememberInfiniteTransition(label = "rec").animateFloat(
         0.35f, 1f, infiniteRepeatable(tween(500), RepeatMode.Reverse), label = "rec-dot",
     )

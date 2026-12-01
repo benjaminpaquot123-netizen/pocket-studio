@@ -548,7 +548,7 @@ private fun Stars(stars: Int, big: Boolean = true) {
  * try is scored.
  */
 @Composable
-private fun TempoLight(bpm: Double, on: Boolean, screenBpm: Double? = null) {
+internal fun TempoLight(bpm: Double, on: Boolean, screenBpm: Double? = null) {
     val beatMs = (60_000.0 / bpm.coerceIn(30.0, 300.0)).toInt()
     val pulse = androidx.compose.animation.core.rememberInfiniteTransition(label = "tempo")
     val level by pulse.animateFloat(

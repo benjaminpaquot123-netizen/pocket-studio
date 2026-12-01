@@ -380,6 +380,9 @@ fun HelpLabelsOverlay(registry: SpotRegistry, hide: () -> Unit, reportBug: (() -
                     val left = x.coerceIn(0f, max(0f, width - w))
                     return Rect(left, y, left + w, y + h)
                 }
+                // Tour 10 G-5 (130 %: « Tempo » on the BPM, « Opnemen » on its icon): never on its own control any more;
+                // where the six places next to it are taken, a step further out (a label's height more) before giving up.
+                val step = h + gap
                 val around = listOf(
                     at(r.center.x - w / 2f, r.bottom + gap),
                     at(r.center.x - w / 2f, r.top - gap - h),
@@ -387,16 +390,29 @@ fun HelpLabelsOverlay(registry: SpotRegistry, hide: () -> Unit, reportBug: (() -
                     at(r.right - w, r.bottom + gap),
                     at(r.right + gap, r.center.y - h / 2f),
                     at(r.left - gap - w, r.center.y - h / 2f),
-                )
-                // On its own control (its lower edge, inside it).
-                val inside = at(r.center.x - w / 2f, (r.bottom - h - 2.dp.toPx()).coerceAtLeast(r.top))
-                fun clearOfLabels(c: Rect) = onScreen(c) && placed.none { it.overlaps(c) }
+                    at(r.left, r.top - gap - h),
+                    at(r.right - w, r.top - gap - h),
+                    at(r.right + gap, r.bottom + gap),
+                    at(r.left - gap - w, r.bottom + gap),
+                    at(r.right + gap, r.top - gap - h),
+                    at(r.left - gap - w, r.top - gap - h),
+                ) + (1..2).flatMap { k ->
+                    listOf(
+                        at(r.center.x - w / 2f, r.bottom + gap + k * step),
+                        at(r.center.x - w / 2f, r.top - gap - h - k * step),
+                        at(r.left, r.bottom + gap + k * step),
+                        at(r.right - w, r.bottom + gap + k * step),
+                    )
+                }
+                // Never on what it names (sliding sideways to stay on the screen may bring it back over it).
+                fun offOwn(c: Rect) = !c.deflate(1f).overlaps(r)
+                fun clearOfLabels(c: Rect) = onScreen(c) && offOwn(c) && placed.none { it.overlaps(c) }
                 // Free: over no other control at all.
                 fun free(c: Rect) = clearOfLabels(c) && controls.indices.none { j -> j != i && controls[j].overlaps(c) } && others.none { it.overlaps(c) }
                 // Else over a corner of another control at most: never on its middle, where its icon or word is.
                 fun middle(o: Rect) = o.deflate(min(o.width, o.height) * 0.3f)
                 fun light(c: Rect) = clearOfLabels(c) && controls.indices.none { j -> j != i && middle(controls[j]).overlaps(c) } && others.none { middle(it).overlaps(c) }
-                val spot = (around + inside).firstOrNull(::free) ?: (around + inside).firstOrNull(::light)
+                val spot = around.firstOrNull(::free) ?: around.firstOrNull(::light)
                 if (spot != null) placed += spot
                 spot?.let { it.left.roundToInt() to it.top.roundToInt() }
             }

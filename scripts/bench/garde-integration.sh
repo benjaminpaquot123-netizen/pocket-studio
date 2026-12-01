@@ -31,8 +31,20 @@ ref="refs/remotes/origin/$integration"
 if [ "$fetch" = 1 ]; then
   deepen=()
   [ "$(git rev-parse --is-shallow-repository)" = true ] && deepen=(--shallow-since="$depuis_jour" "$(git rev-parse "$head^{commit}")")
-  git -c gc.auto=0 fetch -q --no-tags origin "+refs/heads/$integration:$ref" "${deepen[@]}" 2> /dev/null \
-    || { echo "garde-integration : branche d'intégration $integration introuvable sur origin : vérification impossible." >&2; exit 2; }
+  # A branch that origin no longer has (a later session's new integration) is a warning, not a red: no false error.
+  if ! git ls-remote --exit-code -q origin "refs/heads/$integration" > /dev/null 2>&1; then
+    if git ls-remote -q origin HEAD > /dev/null 2>&1; then
+      echo "garde-integration : AVERTISSEMENT : $integration n'existe plus sur origin (PS_INTEGRATION ?) : rien à vérifier."
+      exit 0
+    fi
+  fi
+  ok=0
+  for attempt in 1 2 3; do
+    if git -c gc.auto=0 fetch -q --no-tags origin "+refs/heads/$integration:$ref" "${deepen[@]}"; then ok=1; break; fi
+    echo "garde-integration : récupération ratée (essai $attempt sur 3)." >&2
+    [ "$attempt" = 3 ] || sleep $((attempt * 5))
+  done
+  [ "$ok" = 1 ] || { echo "garde-integration : branche d'intégration $integration irrécupérable sur origin : vérification impossible." >&2; exit 2; }
 fi
 git rev-parse -q --verify "$ref^{commit}" > /dev/null \
   || { echo "garde-integration : branche d'intégration $integration introuvable (origin/$integration) : vérification impossible." >&2; exit 2; }

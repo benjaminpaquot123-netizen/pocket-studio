@@ -4,6 +4,7 @@
 
 > **TOUR 10 LANCÉ (2026-12-01 11 h 10)** : plan docs/audits/ultra/PLAN-TOUR-10.md rangé (42a5c00e2), règles du chef collées dans CLAUDE.md. Discussions : L5 banc-CI session_014RxrDJuWTfJ7qUWHb6FZPr (eq/tour-10-l5), L1 son-sortie session_014RxrDNydsaNRiu5YHVqygL (eq/tour-10-l1), testeurs tuto/son/écrans (eq/test-*-10). En vérification : eq/paquet-tuto-2 (CI 663), eq/paquet-kicks-libres ebaaa6291. À garder : session_014RxrDLDG62Zmjyucpqb6xk (kicks, attend « reçu »). File : L2, L3, L4 (dès qu'un testeur finit), A2, L6 (après paquet-tuto), L7 (après P1).
 
+> **PAQUET PROJETS ENTRÉ (2026-12-01 17 h 50)** : eq/paquet-projets 05a290f26, CI 46686807522 verte ; « tenté » (stabilité des projets ; défauts 4 Spaces.kt et 7 RecordBar.kt reportés, repris par les lots C et R du tour 11). Coût ≈ 17 $.
 > **PAQUET ÉCRANS ENTRÉ (2026-12-01 15 h 10)** : couleurs + police + place p1 + pluriels pl/ar, CI 46654997918 verte (b0da83615).
 
 > **PAQUET P1b ENTRÉ (2026-12-01 14 h 25)** : eq/paquet-p1b aaf17f686 (L5), CI 677 verte ; « tenté ». Écrans : correctif pluriels pl/ar « %d autres » (e55979dea) + T10-PLACE partie 1 f03bd3b4 ajouté, CI relancée. P2b (L4) CI 683 rouge sur p5_theLiveProjectOpensAgainOnPadLive (instabilité connue, lot « projets »), relance unique.

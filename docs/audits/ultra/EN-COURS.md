@@ -23,6 +23,7 @@
 - 15 h 15 bis : PLACE p2 fini ca9b9aaa (6,73 $ ; MISC-24, F131, T8, T10 accordeur). Relancée pour finir F131 (une ligne AppRoot : backOn, Retour sous la timeline). Hors lot, après le test de Benjamin : Coup 9 (RhythmScreen), T13 (TrackBar), A4-L6 (AppSpaces).
 - 15 h 15 : ÉCRANS entré (ea71b70bc). P2b rouge (GuideBar pt-BR coupé + GestureFuzz UnsatisfiedLinkError) → MOTS réveillé. P3 rouge (Quick checks : test_portail3 sans identité git) → L7 réveillé. L6, PLACE p2 : self-test en cours. PROJETS, BENTEST : au travail.
 
+> **PAQUET PROJETS ENTRÉ (2026-12-01 17 h 50)** : eq/paquet-projets 05a290f26, CI 46686807522 verte ; « tenté » (stabilité des projets ; défauts 4 Spaces.kt et 7 RecordBar.kt reportés, repris par les lots C et R du tour 11). Coût ≈ 17 $.
 > **PAQUET ÉCRANS ENTRÉ (2026-12-01 15 h 10)** : couleurs + police + place p1 + pluriels pl/ar, CI 46654997918 verte (b0da83615).
 
 > **PAQUET P1b ENTRÉ (2026-12-01 14 h 25)** : eq/paquet-p1b aaf17f686 (L5), CI 677 verte ; « tenté ». Écrans : correctif pluriels pl/ar « %d autres » (e55979dea) + T10-PLACE partie 1 f03bd3b4 ajouté, CI relancée. P2b (L4) CI 683 rouge sur p5_theLiveProjectOpensAgainOnPadLive (instabilité connue, lot « projets »), relance unique.

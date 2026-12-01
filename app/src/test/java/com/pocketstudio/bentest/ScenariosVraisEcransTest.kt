@@ -93,6 +93,16 @@ open class ScenariosVraisEcransTest {
             d.click(tag)
         }
 
+        /**
+         * « Mes projets » rows once its list is read: while « Chargement de la liste… » shows, the list has no row
+         * yet (the read runs off the main thread). Waited for on that sign, bounded, never on a fixed delay.
+         */
+        override fun tags(pattern: Regex): List<String> {
+            val end = System.currentTimeMillis() + 20_000
+            while (d.count("projects_loading", false) > 0 && System.currentTimeMillis() < end) d.idle(50)
+            return d.tags(pattern)
+        }
+
         override fun lire() = Sonde.Lecture(0, 0.2f, if (playing && !(muetKit && kitOuvert)) 0.5f else 0f, false, true, playing, cpuWorst = 0.3f, gapWorst = 1f)
         override fun ouvrirStudio() = Unit
 
@@ -225,6 +235,28 @@ open class ScenariosVraisEcransTest {
         assertEquals(first.parties, store.load(first.id)?.song?.size)
         assertTrue(text, !v.playing)
         assertTrue(Scenarios.liste(Scenarios.COMPLET).first { it.id == "quitter_en_jouant" }.maxMs <= 180_000)
+    }
+
+    /**
+     * Tour 10 (T10-PROJETS, defect 2): the scenario read « Mes projets » rows while « Chargement de la liste… » was
+     * still shown (the list read off the main thread), found none and failed on « aucun autre projet visible ».
+     * Here the list is held as a slow phone holds it: the robot waits for the list, not for a delay.
+     */
+    @Test
+    fun theOtherProjectIsFoundWhenTheListLoadsSlowly() {
+        h.start()
+        val v = Vrai()
+        val first = v.projet()
+        ProjectOpening.projectStore(h.app).save("autre_robot", h.vm.project.value.copy(name = "Autre"))
+        val factory = object : androidx.lifecycle.ViewModelProvider.Factory {
+            @Suppress("UNCHECKED_CAST")
+            override fun <T : androidx.lifecycle.ViewModel> create(modelClass: Class<T>): T = modelClass.getConstructor(android.app.Application::class.java).newInstance(h.app)
+        }
+        val projects = androidx.lifecycle.ViewModelProvider(compose.activity, factory)[com.pocketstudio.app.projects.ProjectsViewModel::class.java]
+        projects.beforeOperationForTest = { kotlinx.coroutines.delay(1_500) }
+        val text = jouer(v, "quitter_en_jouant", courtMs = 500)
+        assertTrue(text, text.contains("rouvert") && !text.startsWith("non mesuré"))
+        assertTrue(v.touched.toString(), "project_autre_robot" in v.touched && "project_${first.id}" in v.touched)
     }
 
     @Test

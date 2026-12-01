@@ -78,11 +78,14 @@ open class NavScreenshotTest {
         prepare()
         // G5: the Guide's bar says the step once it has read the song: waited for, so that a capture never
         // depends on when the analysis ends (G3 review: `mission_sound` was unstable).
+        // T10-PROJETS defect 5: not only its first analysis, the one of the song as `prepare` left it (a take
+        // recorded there is read again after the Guide's debounce, on a worker: captured before, the bar was stale).
         val end = System.currentTimeMillis() + 60_000
-        while (h.vm.guide.ui.value.loading && System.currentTimeMillis() < end) {
+        while (!guideReadTheSong() && System.currentTimeMillis() < end) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(100))
             compose.waitForIdle()
         }
+        org.junit.Assert.assertTrue("the Guide never read the song as it is", guideReadTheSong())
         // Saved before the capture: « Sauvegardé » always shows (the wait above let the autosave run or not).
         // Not with runBlocking: the save may need the main thread, which this test runs on.
         var saved = false
@@ -96,6 +99,15 @@ open class NavScreenshotTest {
         compose.mainClock.advanceTimeBy(800)
         compose.waitForIdle()
         captureScreenRoboImage("screenshots/$prefix$name.png")
+    }
+
+    /** The Guide's bar shows what an analysis of the song as it is now says (its step, percent and count). */
+    private fun guideReadTheSong(): Boolean {
+        val ui = h.vm.guide.ui.value
+        if (ui.loading) return false
+        val now = com.pocketstudio.app.guide.GuideViewModel.clockForTest?.invoke() ?: System.currentTimeMillis()
+        val r = com.pocketstudio.model.guide.GuideAnalyzer.analyze(h.vm.project.value, ui.simple, now)
+        return r.header == ui.header && r.percent == ui.percent && r.done == ui.done
     }
 
     @Test fun structure() = shot("structure")

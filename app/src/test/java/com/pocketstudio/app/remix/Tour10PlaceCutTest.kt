@@ -4,6 +4,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.onNodeWithTag
 import com.pocketstudio.ui.PocketStudioTheme
 import com.pocketstudio.model.AutoCut
@@ -11,6 +14,10 @@ import com.pocketstudio.model.CutPiece
 import com.pocketstudio.model.SongCuts
 import com.pocketstudio.model.StemCuts
 import kotlinx.coroutines.flow.MutableStateFlow
+import com.pocketstudio.model.i18n.I18n
+import org.junit.After
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -26,6 +33,11 @@ import kotlin.coroutines.EmptyCoroutineContext
 class Tour10PlaceCutTest {
     @get:Rule
     val compose = createComposeRule()
+
+    @After
+    fun tearDown() {
+        I18n.everyday = false
+    }
 
     private val frames = 145L * BOARD_RATE
     private val bpm = 113.0
@@ -65,5 +77,17 @@ class Tour10PlaceCutTest {
         compose.waitForIdle()
         compose.onNodeWithTag("cut_piece_8", useUnmergedTree = true).assertExists()
         compose.onNodeWithTag("cut_pieces_more", useUnmergedTree = true).assertExists()
+    }
+
+    /** mo26: « En Mode simple : pas de Hz, pas de dB, pas de "mes." » (the bars on screen, over the curve). */
+    @Test
+    fun simpleModeSaysBarsInFull() {
+        I18n.everyday = true
+        compose.setContent { PocketStudioTheme { screen() } }
+        compose.waitForIdle()
+        val said = compose.onAllNodes(hasAnyAncestor(hasTestTag("cut_part")) or hasTestTag("cut_part"), useUnmergedTree = true).fetchSemanticsNodes()
+            .flatMap { it.config.getOrElse(SemanticsProperties.Text) { emptyList() } }.joinToString(" ") { it.text }
+        assertFalse("« $said »", said.contains("mes.", ignoreCase = true))
+        assertTrue("« $said »", said.startsWith("Mesures ", ignoreCase = true))
     }
 }

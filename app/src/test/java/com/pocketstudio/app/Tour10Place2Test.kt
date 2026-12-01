@@ -96,6 +96,39 @@ class Tour10Place2Test {
         assertTrue("the strips span $used of the console's $width", used > width * 0.8f)
     }
 
+    /** T8, review: a phone keeps its strips as they were (the growth is for tablets only). */
+    @Test
+    @Config(qualifiers = "w400dp-h890dp-xxhdpi")
+    fun aPhoneKeepsItsStrips() {
+        compose.setContent {
+            PocketStudioTheme {
+                Console(BASIC_STRIPS, List(5) { Channel() }, { FloatArray(5) }, MixerActions(), emptyMap(), {}, {})
+            }
+        }
+        val s = compose.onNodeWithTag("strip_0").getUnclippedBoundsInRoot()
+        // The tagged part is the strip less its inner margins: at most its own width, never grown.
+        assertTrue("strip ${s.right - s.left} wide on a phone", (s.right - s.left).value <= com.pocketstudio.app.mixer.CONSOLE_STRIP_W.value)
+    }
+
+    /** F131, review: under a full-screen layer (backOn = false), Back is not taken by the hidden synth. */
+    @Test
+    @Config(qualifiers = "w400dp-h890dp-xxhdpi")
+    fun aCoveredSynthLeavesBackAlone() {
+        var left = 0
+        compose.setContent {
+            PocketStudioTheme {
+                BackHandler { left++ }
+                SynthScreen(
+                    Project().synth, 4, SynthActions(), startWithNotes = true, backOn = false,
+                    notes = NotesUi(NoteClip(steps = 16), emptyList(), playStep = -1, actions = PianoRollActions()),
+                )
+            }
+        }
+        compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        compose.waitForIdle()
+        assertEquals(1, left)
+    }
+
     /** T10: « En paysage sur tablette, l'accordeur occupe l'écran » (centred in the height, not one card at the top). */
     @Test
     @Config(qualifiers = "w1280dp-h800dp-land-xhdpi")

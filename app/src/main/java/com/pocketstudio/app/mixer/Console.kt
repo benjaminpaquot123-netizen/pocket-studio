@@ -92,6 +92,9 @@ internal val CONSOLE_STRIP_W = 76.dp
 /** Tour 10, T8: the widest a strip grows to fill a tablet's card (few tracks: no strip as wide as a phone). */
 internal val CONSOLE_STRIP_MAX_W = 160.dp
 
+/** Tour 10, T8: from this width (a tablet), the strips share the card's width. */
+internal val CONSOLE_WIDE_FROM = 600.dp
+
 /** The fader's own travel, at least (it grows with a big text size, never shrinks under a finger's reach). */
 internal val CONSOLE_FADER_H = 176.dp
 
@@ -157,11 +160,14 @@ internal fun Console(
             // huddling on its left; when they do not fit, they keep their own width and the row scrolls.
             androidx.compose.foundation.layout.BoxWithConstraints(Modifier.weight(1f)) {
                 val room = maxWidth - 12.dp - 4.dp * (strips.size - 1).coerceAtLeast(0)
-                val stripW = if (strips.isEmpty()) CONSOLE_STRIP_W else (room / strips.size).coerceIn(CONSOLE_STRIP_W, CONSOLE_STRIP_MAX_W)
+                // Tablets only (phones keep their strips as they were); whole dp, 1 dp short, so the row never ends a
+                // pixel wider than the box after rounding (a scroll that would show the tab, narrow the box, hide it…).
+                val stripW = if (strips.isEmpty() || maxWidth < CONSOLE_WIDE_FROM) CONSOLE_STRIP_W
+                else (kotlin.math.floor((room / strips.size).value) - 1f).dp.coerceIn(CONSOLE_STRIP_W, CONSOLE_STRIP_MAX_W)
                 Row(
                     Modifier.fadingEdges(scroll).horizontalScroll(scroll).padding(horizontal = 6.dp).widthIn(min = maxWidth - 12.dp),
                     // Room left once they are at their widest: spread around them, as the desk's own channels.
-                    horizontalArrangement = if ((stripW + 4.dp) * strips.size <= maxWidth - 8.dp) Arrangement.SpaceAround else Arrangement.spacedBy(4.dp),
+                    horizontalArrangement = if (maxWidth >= CONSOLE_WIDE_FROM && (stripW + 4.dp) * strips.size <= maxWidth - 8.dp) Arrangement.SpaceAround else Arrangement.spacedBy(4.dp),
                 ) {
                     strips.forEachIndexed { i, st ->
                         ConsoleStrip(

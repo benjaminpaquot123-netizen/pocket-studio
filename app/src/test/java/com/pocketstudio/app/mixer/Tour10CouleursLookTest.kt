@@ -104,25 +104,19 @@ class Tour10CouleursLookTest {
     @Test
     fun noChosenChipNorActionIsGreen() {
         val inserts = Mixer.sanitizeInserts(listOf(Insert.of(EffectType.COMPRESSOR), Insert.of(EffectType.EQ)))
-        val song = acidTechnoSong()
-        val ui = LiveScreenUi(song)
         compose.setContent {
             PocketStudioTheme {
                 Column(Modifier.fillMaxSize().background(Neon.Background).padding(12.dp)) {
                     Box(Modifier.testTag("alone_box")) { AloneButton(true, "Écouter seule", "Basse", "alone_on") {} }
                     Box(Modifier.testTag("chain_box")) { InsertChain(0, inserts, MixerActions()) }
                     QuickFxPanel(0, Channel(), QuickFxActions())
-                    val columns = remember { liveColumnsOf(song) }
-                    val state = remember { LiveFxState().also { it.target = columns.first().channel } }
-                    Box(Modifier.height(500.dp).testTag("live_box")) { LiveFx(ui, columns, LiveActions(), Modifier, state) }
                 }
             }
         }
         compose.onNodeWithTag("fx_chip_0_1").performSemanticsAction(SemanticsActions.OnClick)
         compose.waitForIdle()
-        val chip = "live_fx_" + liveColumnsOf(song).first().key
         val problems = ArrayList<String>()
-        for (tag in listOf("alone_box", "fx_chip_0_1", "quick_fx_0", chip)) {
+        for (tag in listOf("alone_box", "fx_chip_0_1", "quick_fx_0")) {
             val share = greenShare(tag)
             if (share > 0.02f) problems += "$tag is ${"%.1f".format(share * 100)} % green"
         }
@@ -131,6 +125,21 @@ class Tour10CouleursLookTest {
 
     private var opened = false
     private var lang by mutableStateOf(Lang.FR)
+
+    @Test
+    fun theLivesChosenTrackIsNotGreen() {
+        val song = acidTechnoSong()
+        val columns = liveColumnsOf(song)
+        compose.setContent {
+            PocketStudioTheme {
+                val state = remember { LiveFxState().also { it.target = columns.first().channel } }
+                Box(Modifier.fillMaxSize().background(Neon.Background)) { LiveFx(LiveScreenUi(song), columns, LiveActions(), Modifier, state) }
+            }
+        }
+        compose.waitForIdle()
+        val share = greenShare("live_fx_" + columns.first().key)
+        assertTrue("the chosen track's chip is ${"%.1f".format(share * 100)} % green", share <= 0.02f)
+    }
 
     private fun openChain(lang: Lang) {
         RuntimeEnvironment.setFontScale(1.3f)

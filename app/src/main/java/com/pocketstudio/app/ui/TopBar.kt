@@ -246,24 +246,34 @@ private val PROJECT_NAME_TEXT = 56.dp
 
 /**
  * « ✓ Sauvegardé » under (or next to) the project's name. Tour 9, F107 (« Enregistré » gone, « Mon projet 1 » alone): a
- * word that does not fit is set a size smaller, then tighter, before the tick is left alone (never « Sauv… »).
+ * word that does not fit is set a size smaller, then tighter, then without its tick, before the tick is left alone (never « Sauv… »).
  */
 @Composable
 private fun SavedWord(modifier: Modifier = Modifier, word: Boolean = true) = androidx.compose.foundation.layout.BoxWithConstraints(modifier) {
   // Tried again from the largest size when the room changes (the phone turned, a chip gone).
   var step by remember(maxWidth, word) { mutableStateOf(if (word) 0 else SAVED_STEPS + 1) }
   Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.testTag("top_saved")) {
-    Icon(Icons.Filled.Check, contentDescription = if (step > SAVED_STEPS) tr("Sauvegardé") else null, tint = Neon.Acid, modifier = Modifier.size(if (step == 0) 16.dp else 14.dp))
+    // Tour 10, F107 (a lone tick at 200 %): the last try before the tick alone is the word alone, the tick's room given to it.
+    if (step != SAVED_STEPS) Icon(Icons.Filled.Check, contentDescription = if (step > SAVED_STEPS) tr("Sauvegardé") else null, tint = Neon.Acid, modifier = Modifier.size(if (step == 0) 16.dp else 14.dp))
     val base = if (step == 0) MaterialTheme.typography.labelMedium else MaterialTheme.typography.labelSmall
     if (step <= SAVED_STEPS) Text(
         tr("Sauvegardé"), style = base.copy(letterSpacing = if (step >= 2) (-0.02).em else 0.sp, fontWeight = FontWeight.Bold), color = Neon.Acid,
         maxLines = 1, softWrap = false, overflow = TextOverflow.Clip, onTextLayout = { if (it.hasVisualOverflow && step <= SAVED_STEPS) step++ },
-        modifier = Modifier.padding(start = if (step == 0) 2.dp else 1.dp).graphicsLayer { alpha = if (step > SAVED_STEPS) 0f else 1f },
+        // Tour 10, F107: with a big text size, the word goes down to 11 sp as seen at 100 % before its tick is left alone.
+        autoSize = com.pocketstudio.ui.WholeWordsAutoSize(neverUnder11(), base.fontSize),
+        modifier = Modifier.padding(start = if (step == 0) 2.dp else if (step == SAVED_STEPS) 0.dp else 1.dp).graphicsLayer { alpha = if (step > SAVED_STEPS) 0f else 1f },
     )
   }
 }
 
-private const val SAVED_STEPS = 2
+private const val SAVED_STEPS = 3
+
+/** « ✓ Sauvegardé » at 11 sp as seen at 100 %, with its tick. */
+private val SAVED_ROOM = 76.dp
+
+/** 11 sp as seen at 100 % (DESIGN.md): with a bigger text size, a word may go down to that size on screen. */
+@Composable
+private fun neverUnder11() = (11f / androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceAtLeast(1f)).sp
 
 private val TOP_SHEEN = Color.White.copy(alpha = 0.06f)
 private val FOOT_SHADE = Color.Black.copy(alpha = 0.32f)
@@ -361,20 +371,23 @@ private fun TopBarRow(ui: TopBarUi, actions: TopBarActions, onRename: () -> Unit
                 .testTag("top_project_line"),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            // The name first: on a line too short for both (a big text), « Sauvegardé » leaves its tick alone, never the name cut.
-            var wordOff by remember(ui.projectName, barWidth) { mutableStateOf(false) }
-            Text(
-                ui.projectName, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                onTextLayout = { if (it.hasVisualOverflow) wordOff = true },
-                modifier = Modifier.weight(1f),
-            )
-            if (ui.recordInto != null) {
-                Text(tr("REC dans %s", ui.recordInto), style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.sp), color = Neon.RedText, maxLines = 1, modifier = Modifier.testTag("top_record_into"))
-            } else if (ui.saved) {
-                // Tour 9, F107: the word too, as in the row (the line has the bar's whole width).
-                SavedWord(Modifier.padding(start = 6.dp), word = !wordOff)
+            // Tour 10, F107 (« Mon … » and a lone tick at 200 %): « ✓ Sauvegardé » under the name, as in the row, so
+            // neither takes the other's room; the name goes over up to three lines (whole words, a size smaller) before « … ».
+            // With « le morceau » here too and no room left for the word next to them (200 %), the mode chip goes under it.
+            val chipHere = ui.mode != null && !layout.modeInRow
+            val chipUnder = chipHere && songOnTop && barWidth - 18.dp - songRoom - modeChipRoom(ui.mode!!) < SAVED_ROOM
+            androidx.compose.foundation.layout.Column(Modifier.weight(1f)) {
+                val nameStyle = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold)
+                Text(
+                    ui.projectName, style = nameStyle, maxLines = 3, overflow = TextOverflow.Ellipsis,
+                    autoSize = com.pocketstudio.ui.WholeWordsAutoSize(neverUnder11(), nameStyle.fontSize),
+                )
+                if (ui.recordInto != null) {
+                    Text(tr("REC dans %s", ui.recordInto), style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.sp), color = Neon.RedText, maxLines = 1, modifier = Modifier.testTag("top_record_into"))
+                } else if (ui.saved) SavedWord()
+                if (chipUnder) ModeChip(ui.mode!!, actions.mode)
             }
-            if (ui.mode != null && !layout.modeInRow) ModeChip(ui.mode, actions.mode)
+            if (chipHere && !chipUnder) ModeChip(ui.mode!!, actions.mode)
             if (songOnTop) NamedPlay(tr("le morceau"), songStyle, tr("Jouer le morceau"), ui.songPlaying, "top_song", songRoom, actions.playSong)
         }
     }

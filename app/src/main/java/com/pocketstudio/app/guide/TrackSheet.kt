@@ -268,7 +268,13 @@ private fun WhenColumn(sheet: GuideSheet, partNames: List<String>, actions: Trac
                 }
             }
             val box = with(androidx.compose.ui.platform.LocalDensity.current) { (PART_BOX + 4.dp).toPx() }
-            val hidden = if (scroll.canScrollForward) kotlin.math.ceil((scroll.maxValue - scroll.value) / box).toInt().coerceAtLeast(1) else 0
+            // Before the first layout maxValue is Int.MAX_VALUE: show nothing until it is measured.
+            val hidden by remember(scroll, box) {
+                androidx.compose.runtime.derivedStateOf {
+                    if (scroll.maxValue == Int.MAX_VALUE || !scroll.canScrollForward) 0
+                    else kotlin.math.ceil((scroll.maxValue - scroll.value) / box).toInt().coerceAtLeast(1)
+                }
+            }
             if (hidden > 0) {
                 Text(
                     "→ " + trCount(hidden, "1 autre", "%d autres"), style = MaterialTheme.typography.labelMedium, color = Neon.TextSecondary,

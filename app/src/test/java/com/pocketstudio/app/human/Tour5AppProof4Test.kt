@@ -240,7 +240,6 @@ class Tour5AppProof4Test {
      * of level 2 shares its colour with other pads: it designates none.
      */
     @Test
-    @KnownDefect("T5-DEFI-COULEURS", "a dot of the challenge has the colour of several pads")
     fun theChallengesDotsNameTheirPad() {
         val clips = LiveStarter.PADS.map { LiveClip("${it.name}.wav", it.name, it.beats, oneShot = it.oneShot) }
         val pads = PadLive.placed(PadLive.newProject().live, 0, clips)

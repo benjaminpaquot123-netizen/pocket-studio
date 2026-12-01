@@ -92,6 +92,7 @@ import com.pocketstudio.ui.NeonCard
 import com.pocketstudio.ui.ProSlider
 import com.pocketstudio.ui.SectionLabel
 import com.pocketstudio.ui.TWO_PANES_FROM
+import com.pocketstudio.ui.scrollHintItem
 import com.pocketstudio.ui.pillColors
 
 // --- Sons: every track as a chip above its editor ---------------------------------------------------
@@ -320,9 +321,18 @@ internal fun PlusSpace(
             val shown = listOf(page, widePage).firstOrNull { it != null && it in listed } ?: listed.firstOrNull() ?: page ?: widePage
             if (leave != null) androidx.activity.compose.BackHandler(onBack = leave)
             Row(Modifier.fillMaxSize()) {
-                Column(Modifier.width(340.dp).fillMaxHeight().verticalScroll(rememberScrollState()).padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    if (leave != null) PlusLeaveRow(leave)
-                    entries.forEach { e -> PlusRow(e, selected = e.page != null && e.page == shown) { e.page?.let(open) ?: e.open?.invoke() } }
+                // Tour 10, MISC-13: on a phone held sideways the list ended on a card cut by the bottom edge; as on Accueil,
+                // the « ↓ n autres » chip and the fade say more stands below.
+                val hint = com.pocketstudio.ui.rememberScrollHint()
+                com.pocketstudio.ui.ScrollHintBox(hint, Modifier.width(340.dp).fillMaxHeight()) {
+                    Column(Modifier.fillMaxSize().verticalScroll(hint.scroll).padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        if (leave != null) PlusLeaveRow(leave)
+                        entries.forEach { e ->
+                            Box(Modifier.scrollHintItem(hint)) {
+                                PlusRow(e, selected = e.page != null && e.page == shown) { e.page?.let(open) ?: e.open?.invoke() }
+                            }
+                        }
+                    }
                 }
                 Box(Modifier.weight(1f).fillMaxHeight()) { content(shown) }
             }

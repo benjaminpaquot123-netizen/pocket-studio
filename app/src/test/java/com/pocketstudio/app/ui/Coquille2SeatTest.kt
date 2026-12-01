@@ -307,7 +307,8 @@ class Coquille2SeatTest : HumanTester("coquille2") {
         amenee("premier-morceau", java.io.File("build/coquille2-journal.txt"))
         val song = rhythm()!!.projectId
         tap("top_more")
-        projectsModel().beforeOperationForTest = { kotlinx.coroutines.delay(600) }
+        // The list is read when the model is made (correctif P4b): this one as just made, its next read held.
+        projectsModel().apply { beforeOperationForTest = { kotlinx.coroutines.delay(600) }; listNotReadYetForTest() }
         tap("top_projects")
         assertNotNull("the list is not held, nothing is proven:\n" + screen(), centerOf("projects_loading"))
         tap("project_$song")
@@ -328,7 +329,8 @@ class Coquille2SeatTest : HumanTester("coquille2") {
         amenee("premier-morceau", java.io.File("build/coquille2-journal.txt"))
         val song = rhythm()!!.projectId
         tap("top_more")
-        projectsModel().beforeOperationForTest = { kotlinx.coroutines.delay(40_000) }
+        // The list is read when the model is made (correctif P4b): this one as just made, its next read held.
+        projectsModel().apply { beforeOperationForTest = { kotlinx.coroutines.delay(40_000) }; listNotReadYetForTest() }
         tap("top_projects")
         assertNotNull("the list is not held, nothing is proven:\n" + screen(), centerOf("projects_loading"))
         tap("project_$song")

@@ -74,7 +74,9 @@ def pas_pris(root, plan):
     for r in rows:
         if r["tour"] != last or (r.get("etat") or "").strip() != "pas pris":
             continue
-        item = r["item"].strip()
+        item = (r.get("item") or "").strip()
+        if not item:
+            continue
         short = item.rsplit("-", 1)[-1]
         if names(plan, item) or (re.fullmatch(r"[A-Z]+\d+", short) and names(plan, short)):
             continue

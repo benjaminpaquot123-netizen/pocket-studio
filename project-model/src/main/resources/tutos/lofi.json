@@ -123,8 +123,8 @@
         },
         {
           "id": "perc_do",
-          "text": "À toi : sur le pad « Shaker », touche les cases en pointillé.",
-          "textPro": "À toi : sur le pad « Shaker » (un shaker), les 8 cases en pointillé, juste avant chaque temps : presque inaudible, c'est de la texture.",
+          "text": "À toi : sur le pad « Rim », touche les cases en pointillé.",
+          "textPro": "À toi : sur le pad « Rim », les 8 cases en pointillé, juste avant chaque temps : presque inaudible, c'est de la texture.",
           "check": "lane:perc",
           "spot": "rhythm.pattern",
           "target": "perc",

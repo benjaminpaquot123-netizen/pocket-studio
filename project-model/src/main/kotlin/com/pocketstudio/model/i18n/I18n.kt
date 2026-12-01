@@ -176,6 +176,7 @@ object I18n {
         "tour10place",
         // Tour 10, lot T10-MOTS: lexicon (morceau, Partager) and the Remix tempo line.
         "tour10mots",
+        "tour11c",
     )
 
     @Volatile

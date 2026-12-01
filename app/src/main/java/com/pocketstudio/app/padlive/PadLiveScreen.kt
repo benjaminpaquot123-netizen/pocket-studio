@@ -411,7 +411,8 @@ private fun PadLiveControls(ui: PadLiveUi, actions: PadLiveActions, more: Boolea
 private fun PadLiveBar(ui: PadLiveUi, actions: PadLiveActions, record: @Composable () -> Unit) {
     BoxWithConstraints(Modifier.fillMaxWidth().padding(top = 6.dp)) {
         val font = androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceAtLeast(1f)
-        val stacked = maxWidth < 340.dp * font
+        // 330 dp: a 360 dp phone (336 dp inside its margins) keeps one line at its font's normal size.
+        val stacked = maxWidth < 330.dp * font
         if (stacked) {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -606,7 +607,7 @@ private fun PadLivePad(
             com.pocketstudio.ui.FitText(
                 name.orEmpty(),
                 // (Audit stage 1: room for its second line on a short pad; 24 dp keeps it clear of the corner word in tall scripts, Arabic at 360 dp.)
-                Modifier.align(Alignment.BottomStart).heightIn(max = (maxHeight - 20.dp).coerceAtLeast(16.dp))
+                Modifier.align(Alignment.BottomStart).heightIn(max = (maxHeight - 24.dp).coerceAtLeast(16.dp))
                     .padding(horizontal = 6.dp).padding(bottom = 4.dp).testTag("padlive_name_$pad"),
                 // Tour 11, mo13: a third line and a little less margin before the name is cut on a small phone (« Boucle Acid… »).
                 style, color = Neon.TextPrimary, fontWeight = FontWeight.Bold, maxLines = 3, min = 8.sp,

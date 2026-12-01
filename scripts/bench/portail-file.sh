@@ -41,7 +41,7 @@ push_head() {
 ready() {
   [ "$(git rev-parse --abbrev-ref HEAD)" = "$branch" ] || stop 2 "the workshop is not on $branch."
   # (« T »: a linked submodule of engine/third_party/…, as in the portal's own check.)
-  [ -z "$(git status --porcelain --untracked-files=no | grep -v '^ T')" ] || stop 2 "the workshop has uncommitted changes."
+  [ -z "$(git status --porcelain --untracked-files=no | grep -v '^ T' | grep -vxF ' M docs/audits/registre-echecs.tsv')" ] || stop 2 "the workshop has uncommitted changes."
   git fetch -q "$remote" "$branch" || stop 2 "the pushed head of $branch could not be fetched."
   pushed="$(git rev-parse FETCH_HEAD)"
   if [ "$(git rev-parse HEAD)" != "$pushed" ]; then

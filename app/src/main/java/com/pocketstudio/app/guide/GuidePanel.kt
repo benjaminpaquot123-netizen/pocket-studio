@@ -163,8 +163,9 @@ fun GuideBar(ui: GuideUi, open: Boolean, toggle: () -> Unit, modifier: Modifier 
         )
         Text(
             if (line.isEmpty()) "" else " · $line", style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary,
-            // Tour 7, lot 3, D4 (pt-BR at 200 %: « Crie uma batida… »): two lines folded, the whole step open.
-            maxLines = if (open) Int.MAX_VALUE else 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).testTag("guide_bar_step"),
+            // Tour 7, lot 3, D4 (pt-BR at 200 %: « Crie uma batida… »): folded, the whole step when open.
+            // Tour 10, MISC-06: the folded banner holds on one line (ellipsis), so it never pushes the screen down.
+            maxLines = if (open) Int.MAX_VALUE else 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).testTag("guide_bar_step"),
         )
         if (!ui.loading && ui.total > 0) {
             Text(

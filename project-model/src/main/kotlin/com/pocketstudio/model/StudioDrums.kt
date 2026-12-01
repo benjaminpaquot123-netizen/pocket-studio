@@ -120,13 +120,11 @@ object StudioDrums {
             "acid_techno" to x0x(0.767f), "detroit" to sdb(0.767f), "dnb" to x0x(0.822f), "dubstep" to x0x(0.724f),
             "minimal" to sdb(MINIMAL_FREE_GAIN), "retro_techno" to sdb(RETRO_FREE_GAIN), "trance" to x0x(0.851f),
             "jungle" to FreeKick(PadVoice.FREE_BD_ADA, 53f, JUNGLE_FREE_GAIN), "jump_up" to x0x(1f),
-            "afrobeats" to FreeKick(PadVoice.FREE_BD_ADA, 53f, AFRO_FREE_GAIN),
         )
     }
     private const val MINIMAL_FREE_GAIN = 0.822f
     private const val RETRO_FREE_GAIN = 0.944f
     private const val JUNGLE_FREE_GAIN = 1.33f
-    private const val AFRO_FREE_GAIN = 0.8f
 
     /**
      * The semitones that bring [tailHz] to the key ([kickHz] of [root], its fifth above or its fourth below,

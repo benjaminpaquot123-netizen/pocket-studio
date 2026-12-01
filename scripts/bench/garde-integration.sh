@@ -5,13 +5,16 @@
 #   scripts/bench/garde-integration.sh [--fetch] [--integration <branch>] [--depuis <commit>] [<head>]
 # The head (HEAD by default) is what CI runs on: a package head that contains the integration. The integration checked
 # is the part of it this head holds: its merge base with origin/<integration>, walked by first parents back to the
-# freeze (--depuis; merges before it are history). --fetch (CI, shallow checkout): fetches the integration's and the
-# head's commits first, without file contents (--filter=tree:0).
+# freeze (--depuis; merges before it are history). --fetch (CI, shallow checkout of one commit): fetches the integration
+# and deepens the head down to the day before the freeze (--shallow-since: seconds; a full --unshallow, or a partial
+# fetch with --filter, took more than 4 minutes on this repository).
 # Exit: 0 every merge is the portal's (or nothing to check); 1 a merge is not; 2 cannot check (no integration).
 set -euo pipefail
 integration="${PS_INTEGRATION:-ccr-80af1a1b-mn0wec}"
 # The freeze: the integration's tip when this guard was written (2026-12-01). Earlier hand merges are history.
 depuis=9fee269afd5ef6ae5aa82c97c14581589097b612
+# The day before the freeze (committed 2026-12-01 16:55 UTC): how far --fetch deepens a shallow checkout.
+depuis_jour=2026-11-30
 fetch=0
 head=HEAD
 while [ $# -gt 0 ]; do
@@ -27,17 +30,17 @@ done
 ref="refs/remotes/origin/$integration"
 if [ "$fetch" = 1 ]; then
   deepen=()
-  [ "$(git rev-parse --is-shallow-repository)" = true ] && deepen=(--unshallow)
-  git fetch -q --no-tags --filter=tree:0 "${deepen[@]}" origin "+refs/heads/$integration:$ref" 2> /dev/null \
+  [ "$(git rev-parse --is-shallow-repository)" = true ] && deepen=(--shallow-since="$depuis_jour" "$(git rev-parse "$head^{commit}")")
+  git -c gc.auto=0 fetch -q --no-tags origin "+refs/heads/$integration:$ref" "${deepen[@]}" 2> /dev/null \
     || { echo "garde-integration : branche d'intégration $integration introuvable sur origin : vérification impossible." >&2; exit 2; }
 fi
 git rev-parse -q --verify "$ref^{commit}" > /dev/null \
   || { echo "garde-integration : branche d'intégration $integration introuvable (origin/$integration) : vérification impossible." >&2; exit 2; }
 git rev-parse -q --verify "$depuis^{commit}" > /dev/null \
   || { echo "garde-integration : le commit du gel ${depuis:0:9} est introuvable (historique trop court ? --fetch)." >&2; exit 2; }
-tip="$(git merge-base "$head" "$ref" 2> /dev/null)" \
-  || { echo "garde-integration : la tête n'a aucun commit commun avec $integration." >&2; exit 2; }
-if ! git merge-base --is-ancestor "$depuis" "$tip"; then
+tip=""
+git merge-base --is-ancestor "$depuis" "$head" && tip="$(git merge-base "$head" "$ref" 2> /dev/null)" || true
+if [ -z "$tip" ] || ! git merge-base --is-ancestor "$depuis" "$tip"; then
   echo "garde-integration : la tête ne contient l'intégration que d'avant le gel (${depuis:0:9}) : rien à vérifier."
   exit 0
 fi

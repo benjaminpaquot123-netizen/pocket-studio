@@ -215,6 +215,12 @@ private val RECORD_BAR_TABS = setOf(AppTab.Rythme, AppTab.Acide, AppTab.Synthe)
  * (round 2, n° 21: on Rythme, the Clavier and the 303 too, the microphone among the choices).
  */
 @Suppress("UNUSED_PARAMETER")
+/**
+ * Tour 11, F131-cov: whether the Sons tab's « Notes » view takes Back. Whatever lies over it (the timeline, the Guide,
+ * a lit spot, the « ? » labels) closes first; only then does Back leave the notes.
+ */
+internal fun synthBackOn(showTimeline: Boolean, guideOpen: Boolean, guideSpot: List<String>?, helpLabels: Boolean): Boolean = true
+
 private fun recordLabelOf(tab: AppTab, mic: Boolean, recording: Boolean): String =
     com.pocketstudio.app.record.recordLabelFor(null, mic, recording)
 

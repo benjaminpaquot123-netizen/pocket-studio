@@ -19,6 +19,9 @@ import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
+# Toy repositories never read the machine's git config: a CI runner has no identity, so neither may the tests.
+os.environ["GIT_CONFIG_GLOBAL"] = os.devnull
+os.environ["GIT_CONFIG_NOSYSTEM"] = "1"
 REPORT = "docs/audits/ultra/tour-9-z-rapport.md"
 BRANCH = "eq/tour-9-z"
 

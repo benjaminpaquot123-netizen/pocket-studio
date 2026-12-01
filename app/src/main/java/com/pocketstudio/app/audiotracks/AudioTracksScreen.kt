@@ -335,7 +335,7 @@ private fun RecordingCard(rec: AudioRecordingUi, track: AudioTrack?, ui: AudioTr
                     contentPadding = RECORD_PADDING, modifier = m.testTag("audio_cancel"),
                 ) { Text(tr("Annuler"), maxLines = 1) }
             }
-            if (maxWidth >= RECORD_ROW_MIN) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { stop(Modifier.weight(1f)); cancel(Modifier.weight(1f)) }
+            if (sideBySide(maxWidth, listOf(tr("Arrêter et garder"), tr("Annuler")))) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { stop(Modifier.weight(1f)); cancel(Modifier.weight(1f)) }
             else Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { stop(Modifier.fillMaxWidth()); cancel(Modifier.fillMaxWidth()) }
         }
     }
@@ -399,7 +399,7 @@ private fun TrackCard(t: AudioTrack, ui: AudioTracksUi, actions: AudioTracksActi
                     Text(tr("Fichier son"), textAlign = androidx.compose.ui.text.style.TextAlign.Center, maxLines = 2)
                 }
             }
-            if (maxWidth >= RECORD_ROW_MIN) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { record(Modifier.weight(1f)); file(Modifier.weight(1f)) }
+            if (sideBySide(maxWidth, listOf(" " + if (t.clip == null) tr("Enregistrer") else tr("Nouvelle prise"), tr("Fichier son")), icon = 16.dp)) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { record(Modifier.weight(1f)); file(Modifier.weight(1f)) }
             else Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { record(Modifier.fillMaxWidth()); file(Modifier.fillMaxWidth()) }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.fadingHorizontalScroll()) {
@@ -650,6 +650,22 @@ private fun ClipEditor(id: Int, clip: AudioClip, info: SampleInfo?, color: andro
 
 /** Tour 10, mo23: below this width « Nouvelle prise » and « Fichier son » stand one under the other. */
 private val RECORD_ROW_MIN = 340.dp
+
+/**
+ * Two buttons side by side only on a card wide enough ([RECORD_ROW_MIN]) and when each of [labels] reads on one line in
+ * half of it, at the phone's own font size (a big font on a wide phone: one under the other, never a word cut).
+ */
+@Composable
+private fun sideBySide(width: androidx.compose.ui.unit.Dp, labels: List<String>, icon: androidx.compose.ui.unit.Dp = 0.dp): Boolean {
+    if (width < RECORD_ROW_MIN) return false
+    val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+    val style = MaterialTheme.typography.labelLarge
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    return remember(width, labels, icon, style, density) {
+        val room = with(density) { ((width - 8.dp) / 2 - 24.dp - icon).toPx() }
+        labels.all { measurer.measure(it, style, maxLines = 1, softWrap = false).size.width <= room }
+    }
+}
 private val RECORD_PADDING = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
 
 /** Tour 10, G-1 (« −5 / 0 » on two lines at 130 %): four narrow nudges keep their number on one line. */

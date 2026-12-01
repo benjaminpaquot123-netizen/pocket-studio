@@ -91,12 +91,18 @@ fun KnobHintBar(hint: KnobHint, open: () -> Unit, modifier: Modifier = Modifier)
             val measurer = androidx.compose.ui.text.rememberTextMeasurer()
             val name = MaterialTheme.typography.labelMedium.copy(fontSize = 12.sp)
             val turn = MaterialTheme.typography.labelSmall
-            val inside = with(androidx.compose.ui.platform.LocalDensity.current) { ((maxWidth - 18.dp) / 4 - 12.dp).toPx() }
-            val words = hint.slots.flatMap { it.label.split(' ') }.filter { it.isNotBlank() }
-            val perRow = if (
-                words.all { measurer.measure(it, name).size.width <= inside } &&
-                listOf(tr("Tourne ▲"), tr("Tourne ▼")).all { measurer.measure(it, turn).size.width + with(androidx.compose.ui.platform.LocalDensity.current) { 24.dp.toPx() } <= inside }
-            ) 4 else 2
+            val density = androidx.compose.ui.platform.LocalDensity.current
+            val labels = hint.slots.map { it.label }
+            val turns = listOf(tr("Tourne ▲"), tr("Tourne ▼"))
+            // Measured once per names and width, not at each turn of a knob (the bar is drawn again at every value).
+            val perRow = androidx.compose.runtime.remember(labels, turns, maxWidth, density, name, turn) {
+                val inside = with(density) { ((maxWidth - 18.dp) / 4 - 12.dp).toPx() }
+                val arrow = with(density) { 24.dp.toPx() }
+                val words = labels.flatMap { it.split(' ') }.filter { it.isNotBlank() }
+                if (words.all { measurer.measure(it, name).size.width <= inside } &&
+                    turns.all { measurer.measure(it, turn).size.width + arrow <= inside }
+                ) 4 else 2
+            }
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 hint.slots.chunked(perRow).forEachIndexed { row, some ->
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {

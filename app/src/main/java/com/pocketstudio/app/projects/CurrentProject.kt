@@ -58,6 +58,10 @@ object CurrentProject {
             .putString(STARTER_ID, id).putString(STARTER, com.pocketstudio.model.ProjectJson.encode(project)).commit()
     }
 
+    /** The install's first project while [takeUnusedStarter] has not looked at it yet (null: none, or open). */
+    fun pendingStarter(context: Context): String? =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(STARTER_ID, null)?.takeIf { it != get(context) }
+
     /**
      * The install's first project once another one is open, if it is still exactly as it was made (nobody used it): its
      * id, once; null while it is open, or when it was used (it is then a project like the others, kept). Blocking (reads it).

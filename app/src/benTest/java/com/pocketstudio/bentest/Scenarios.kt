@@ -1858,8 +1858,10 @@ class Scenarios(
         try {
             versProjets()
             // The list is lazy: only a row on screen has a node, so the other project is one the list shows.
-            val shown = j.tagsMatching(Regex("project_.+")).toSet()
-            other = known.firstOrNull { it != p.id && "project_$it" in shown } ?: error("aucun autre projet visible dans « Mes projets »")
+            // P4b: read once the list shows one of them (an observable state), not the first frame drawn.
+            fun visible() = j.tagsMatching(Regex("project_.+")).toSet().let { shown -> known.firstOrNull { it != p.id && "project_$it" in shown } }
+            attendre(20_000) { visible() != null }
+            other = visible() ?: error("aucun autre projet visible dans « Mes projets » (connus : $known, affichés : ${j.tagsMatching(Regex("project.*"))})")
             j.tap("project_$other")
             j.awaitAny(*EssaiEclair.STUDIO, timeoutMs = 30_000)
             check(attendre(10_000) { appli.projet()?.id == other }) { "« Mes projets » › $other n'ouvre pas ce projet" }

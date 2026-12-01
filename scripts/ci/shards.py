@@ -44,9 +44,14 @@ POLICY_MAX = 50  # minutes; the slowest job (emulator smoke) takes 16 to 19
 
 # Skipped tests known on 2026-12-01 (PLAN-TOUR-10 § 9.2, G16), per class: the 4801 skips of the green CI run
 # 46639922915 (assumptions: screenshot variants kept for other runs, bench-only tests that need -Phuman.dir,
-# -Pbench.out, ffmpeg…). The check refuses a skip in a class not listed here, or more skips than listed: a new
-# skip is added here, dated, in the same commit as the test that skips.
+# -Pbench.out, ffmpeg…; one @Ignore). The check refuses a skip in a class not listed here, and an @Ignore beyond
+# KNOWN_IGNORED (the counts below are the measure of that day, not a limit): a new skipping class is added here, dated, in the same commit as the test that skips.
 KNOWN_SKIPS_DATE = "2026-12-01"
+# A known class may skip more by assumption (a new screenshot of a shared base such as ScreenshotTest skips in each
+# subclass that does not keep it); a skip that is not an assumption (@Ignore) is counted per class.
+KNOWN_IGNORED = {
+    "com.pocketstudio.app.human.Zone3DialogDiagTest": 1,   # Robolectric: a text field in a Dialog never idles
+}
 KNOWN_SKIPS = {
     "com.pocketstudio.app.BrowserScreenshotTest": 137,
     "com.pocketstudio.app.I18nArabicScreenshotTest": 129,
@@ -249,12 +254,16 @@ def split(classes, durations, n):
 
 
 def read_suites(xml_dir):
-    """[(suite name, tests, skipped, [(class#method, message)], seconds)] of the TEST-*.xml of a folder (not recursive)."""
+    """[(suite name, tests, skipped, [(class#method, message)], seconds, ignored)] of the TEST-*.xml of a folder (not recursive)."""
     suites = []
     for path in sorted(glob.glob(os.path.join(xml_dir, "TEST-*.xml"))):
         root = ET.parse(path).getroot()
         red = []
+        ignored = 0
         for case in root.iter("testcase"):
+            skip = case.find("skipped")
+            if skip is not None and "AssumptionViolated" not in (skip.get("message") or "") + (skip.text or ""):
+                ignored += 1    # @Ignore, or a skip that is not an assumption
             for kind in ("failure", "error"):
                 node = case.find(kind)
                 if node is not None:
@@ -263,13 +272,13 @@ def read_suites(xml_dir):
                     red.append((f"{case.get('classname')}#{case.get('name')}", " ".join(message.split())[:300]))
                     break
         suites.append((root.get("name") or "", int(root.get("tests") or 0), int(root.get("skipped") or 0), red,
-                       float(root.get("time") or 0)))
+                       float(root.get("time") or 0), ignored))
     return suites
 
 
 def cmd_durations(args):
     totals = {}
-    for name, _tests, _skipped, _red, seconds in read_suites(args.xml_dir):
+    for name, _tests, _skipped, _red, seconds, _ignored in read_suites(args.xml_dir):
         if "." in name and " " not in name:
             totals[top_level(name)] = totals.get(top_level(name), 0.0) + seconds
     if not totals:
@@ -345,6 +354,7 @@ def cmd_check(args):
     ran = {}            # top-level class -> shards where a result of it was found
     total_tests = total_skipped = total_suites = 0
     skips = {}          # class -> skipped tests, all shards together
+    ignores = {}        # class -> skipped tests that are not assumptions (@Ignore)
     for k in range(1, n + 1):
         d = os.path.join(args.dir, str(k))
         plan = os.path.join(d, PLAN_DIR)
@@ -358,12 +368,13 @@ def cmd_check(args):
         seen_here = set()
         tests = skipped = 0
         seconds = 0.0
-        for name, t, s, r, sec in suites:
+        for name, t, s, r, sec, ig in suites:
             tests, skipped, seconds = tests + t, skipped + s, seconds + sec
             red.extend((test, message, k) for test, message in r)
             if s:
                 key = top_level(name) if "." in name and " " not in name else name
                 skips[key] = skips.get(key, 0) + s
+                ignores[key] = ignores.get(key, 0) + ig
             if "." not in name or " " in name:
                 continue   # « Gradle Test Run … »: a suite class that ran nothing (ShuffledOrderTest without -Pshuffle)
             cls = top_level(name)
@@ -399,13 +410,14 @@ def cmd_check(args):
         if len(ks) > 1:
             problems.append(f"{cls} ran in shards {', '.join(map(str, ks))}")
     known = getattr(args, "known_skips", KNOWN_SKIPS)
+    known_ignored = getattr(args, "known_ignored", KNOWN_IGNORED)
     for cls, count in sorted(skips.items()):
         if cls not in known:
             problems.append(f"{cls} saute {count} test(s) (assume ou @Ignore) et n'est pas dans la liste connue "
                             f"KNOWN_SKIPS du {KNOWN_SKIPS_DATE} (scripts/ci/shards.py) : un test sauté se déclare, daté")
-        elif count > known[cls]:
-            problems.append(f"{cls} saute {count} test(s), plus que les {known[cls]} connus le {KNOWN_SKIPS_DATE} : "
-                            f"un nouveau test sauté se déclare dans KNOWN_SKIPS (scripts/ci/shards.py), daté")
+        elif ignores.get(cls, 0) > known_ignored.get(cls, 0):
+            problems.append(f"{cls} a {ignores[cls]} test(s) @Ignore, plus que les {known_ignored.get(cls, 0)} connus le "
+                            f"{KNOWN_SKIPS_DATE} : un nouveau @Ignore se déclare dans KNOWN_IGNORED (scripts/ci/shards.py), daté")
     print(f"Tests : {total_tests} au total ({total_skipped} passés), {total_suites} classes, {len(red)} rouge(s), "
           f"{len(plans)}/{n} lots.")
     for test, message, k in red:

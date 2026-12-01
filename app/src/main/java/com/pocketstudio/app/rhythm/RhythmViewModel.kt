@@ -6152,7 +6152,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         if (id to ratio in stretchFailed) return  // tried already: no new attempt on every mixer move
         if (ratio !in 0.5..2.0) {
             stretchFailed += id to ratio
-            _notice.value = tr("Le tempo du projet est trop loin de celui du morceau pour le caler (de la moitié au double).")
+            _notice.value = tr("Le tempo de ton morceau est trop loin de celui de la chanson pour la caler (de la moitié au double).")
             return
         }
         remixStretchJob?.cancel()
@@ -11470,7 +11470,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             ExportWhat.Loop -> listOf("boucle" to null)
         }
         if (renders.isEmpty()) {
-            _export.value = shown.copy(error = tr("Rien à exporter : chaque piste est vide ou coupée dans le mixeur."), files = emptyList())
+            _export.value = shown.copy(error = tr("Rien à partager : chaque piste est vide ou coupée dans le mixeur."), files = emptyList())
             return
         }
         // Audit ultra round 3 (n° 11, seat A d 57): the last result, given back if this run is cancelled (« Sauvegardé dans… » vanished).
@@ -11514,7 +11514,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                     val targetWord = if (solo == null && !stems && settings.limited) targetFileWord(p) else null
                     val wav = runCatching {
                         WavExporter.newFile(app, WavExporter.nameWith(com.pocketstudio.model.DefaultNames.shown(p.name).take(28), fileLabel, targetWord))
-                    }.getOrElse { throw UserMessage(tr("Impossible de préparer le fichier d'export.")) }
+                    }.getOrElse { throw UserMessage(tr("Impossible de préparer le fichier à partager.")) }
                     _export.value = _export.value.copy(stage = if (renders.size > 1) "${stageName(label)} (${index + 1}/${renders.size})" else null)
                     // The mix into [wav], its limiter at [ceiling] dBTP (an M4A's; null: the default −1). Again
                     // for an M4A that went over −1 dBTP once decoded (M4aGuard): the limiter, lower, takes the peaks down.
@@ -11804,7 +11804,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                     madeFrom = ExportUi.madeHash(p))
                 AppLog.add("Export MIDI : ${file.length()} octets")
             } catch (e: Exception) {
-                _export.value = _export.value.copy(error = tr("L'export MIDI a échoué : %s", e.message))
+                _export.value = _export.value.copy(error = tr("Le partage MIDI a échoué : %s", e.message))
             }
         }
     }

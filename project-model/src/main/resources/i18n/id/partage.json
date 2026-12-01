@@ -1,6 +1,5 @@
 {
   "Sauvegarder le morceau en .zip": "Simpan lagu sebagai .zip",
-  "Partager le projet (.zip)": "Bagikan proyek (.zip)",
   "Pour un autre appareil ou une copie de sécurité": "Untuk perangkat lain atau salinan cadangan",
   "Autres fichiers": "File lain",
   "Mes fichiers": "File-ku",
@@ -22,6 +21,5 @@
   "comme la musique en streaming (−14 LUFS, le niveau de Spotify et YouTube)": "seperti musik streaming (−14 LUFS, level Spotify dan YouTube)",
   "le volume habituel de ton style": "volume biasa gayamu",
   "Mesuré pendant l'écoute : %s LUFS · crête %s dBTP": "Diukur saat mendengarkan: %s LUFS · puncak %s dBTP",
-  "(avec les reprises : %d)": "(dengan pengulangan: %d)",
-  "Renommer aussi le projet": "Ganti nama proyek juga"
+  "(avec les reprises : %d)": "(dengan pengulangan: %d)"
 }

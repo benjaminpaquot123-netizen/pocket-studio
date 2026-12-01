@@ -313,7 +313,7 @@ fun LaunchScreen(ui: LaunchUi, actions: LaunchActions) {
                 }
                 if (!ui.hasProject) {
                     // No project left (lot 1): nothing to continue, a new song first.
-                    Text(tr("Aucun projet pour l'instant : commence un nouveau morceau."), style = MaterialTheme.typography.bodyLarge,
+                    Text(tr("Aucun morceau pour l'instant : commence le premier."), style = MaterialTheme.typography.bodyLarge,
                         color = Neon.TextSecondary, modifier = Modifier.testTag("launch_no_project"))
                     OtherChoices(actions, hint)
                 } else if (wide) {

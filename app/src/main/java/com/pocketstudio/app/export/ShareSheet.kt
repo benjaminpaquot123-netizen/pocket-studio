@@ -447,7 +447,7 @@ fun ShareSheetContent(
         val canRename = ui.projectName?.let { ShareSong.isDefaultName(it) } == true
         val renames = ui.renameProject && (ui.projectName?.let { shareRenamesProject(it, ui.name) || ShareSong.isDefaultName(it) } ?: true)
         com.pocketstudio.app.ui.SelectAllTextField(
-            value = ui.name, onValueChange = actions.setName, label = { Text(if (renames) tr("Nom du morceau (et du projet)") else tr("Nom")) },
+            value = ui.name, onValueChange = actions.setName, label = { Text(if (renames) tr("Nom du morceau") else tr("Nom")) },
             keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
             modifier = Modifier.fillMaxWidth().testTag("share_name"),
         )
@@ -456,9 +456,9 @@ fun ShareSheetContent(
         val old = ui.projectName?.let { DefaultNames.shown(it).trim() }?.takeIf { it.isNotEmpty() && it != ui.name.trim() }
         val sentence: (@Composable (Modifier) -> Unit)? = old?.let {
             { m: Modifier ->
-                if (renames) Text(tr("« Partager » renomme aussi le projet « %s ».", it), style = MaterialTheme.typography.bodySmall,
+                if (renames) Text(tr("« Partager » renomme aussi le morceau « %s ».", it), style = MaterialTheme.typography.bodySmall,
                     color = Neon.TextSecondary, modifier = m.testTag("share_renames"))
-                else Text(tr("Le projet garde son nom « %s ».", it), style = MaterialTheme.typography.bodySmall,
+                else Text(tr("Le morceau garde son nom « %s ».", it), style = MaterialTheme.typography.bodySmall,
                     color = Neon.TextSecondary, modifier = m.testTag("share_keeps_name"))
             }
         }
@@ -473,7 +473,7 @@ fun ShareSheetContent(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 if (sentence != null) sentence(Modifier.weight(1f))
-                else Text(tr("Renommer aussi le projet"), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+                else Text(tr("Renommer aussi le morceau"), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
                 Switch(checked = ui.renameProject, onCheckedChange = null, modifier = Modifier.padding(start = 8.dp))
             }
         }
@@ -586,12 +586,12 @@ fun ShareSheetContent(
                 // Tour 6, seat A c (E6): one touch here opens Android's share menu (it sends the .zip, it does not save it
                 // on its own): the line says « Partager » (the app's one verb, answer 1A), so the word matches what the touch does.
                 com.pocketstudio.ui.LinkRow(
-                    tr("Partager le projet (.zip)"), onClick = send, modifier = Modifier.weight(1f).testTag("share_project"), icon = Icons.Filled.Archive,
+                    tr("Partager le morceau (.zip)"), onClick = send, modifier = Modifier.weight(1f).testTag("share_project"), icon = Icons.Filled.Archive,
                     subtitle = tr("Pour un autre appareil ou une copie de sécurité"), enabled = !ui.running,
                 )
                 // Round 3 integration: its « ? », as the other exports' line has one (what a project file is, where it opens).
                 com.pocketstudio.ui.HelpDot(
-                    com.pocketstudio.ui.Help(tr("Partager le projet (.zip)"), tr("Pour le reprendre sur un autre appareil : un fichier .zip avec tous ses sons, à ouvrir là-bas dans Mes projets › Importer.")),
+                    com.pocketstudio.ui.Help(tr("Partager le morceau (.zip)"), tr("Pour le reprendre sur un autre appareil : un fichier .zip avec tous ses sons, à ouvrir là-bas dans Mes projets › Importer.")),
                     about = listOf("share_project"),
                 )
             }
@@ -940,7 +940,7 @@ fun ShareSheetRoute(
             setFormat = prefs::choose,
             share = {
                 if (export.running) {
-                    Toast.makeText(context, tr("Un export est déjà en cours : attends qu'il finisse."), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, tr("Un partage est déjà en cours : attends qu'il finisse."), Toast.LENGTH_SHORT).show()
                 } else {
                     val clean = name.trim()
                     if (renameOn && shareRenamesProject(project.name, clean)) rhythmVm.renameProject(clean)

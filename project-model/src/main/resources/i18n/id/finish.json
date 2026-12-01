@@ -1,5 +1,4 @@
 {
-  "Nom du morceau (et du projet)": "Nama lagu (dan proyek)",
   "Prêt à partager ?": "Siap dibagikan?",
   "une partie en boucle": "satu bagian yang di-loop",
   "1 partie": "1 bagian",
@@ -32,6 +31,5 @@
   "masquer": "sembunyikan",
   "%s LUFS · crête %s dBTP": "%s LUFS · puncak %s dBTP",
   "Tout réentendre": "Dengar semua lagi",
-  "Coupé dans Mes pistes, donc absent du fichier : %s.": "Di-mute di Trekku, jadi tidak ada di file: %s.",
-  "« Partager » renomme aussi le projet « %s ».": "“Bagikan” juga mengganti nama proyek “%s”."
+  "Coupé dans Mes pistes, donc absent du fichier : %s.": "Di-mute di Trekku, jadi tidak ada di file: %s."
 }

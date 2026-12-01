@@ -123,7 +123,7 @@ class Tour9L8ShareWordsTest {
             "le volume habituel de ton style",
             "Mesuré pendant l'écoute : %s LUFS · crête %s dBTP",
             "(avec les reprises : %d)",
-            "Renommer aussi le projet",
+            "Renommer aussi le morceau",
         )
         Lang.entries.filter { it != Lang.FR }.forEach { lang ->
             I18n.lang = lang

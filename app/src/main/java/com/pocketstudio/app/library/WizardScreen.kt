@@ -765,7 +765,7 @@ private fun SummaryStep(ui: WizardUi, style: StarterWizard.Style) {
         }
     }
     Text(
-        tr("« Créer le morceau » ouvre un nouveau projet : chaque son est sur son pad et le rythme est dans la grille.") + " " +
+        tr("« Créer le morceau » le crée : chaque son est sur son pad et le rythme est dans la grille.") + " " +
             tr("Une petite visite te montre ensuite comment jouer tout le morceau et écouter chaque partie."),
         style = MaterialTheme.typography.bodyMedium,
     )

@@ -1,6 +1,5 @@
 {
   "Sauvegarder le morceau en .zip": "把歌曲保存为 .zip",
-  "Partager le projet (.zip)": "分享项目（.zip）",
   "Pour un autre appareil ou une copie de sécurité": "用于另一台设备或备份",
   "Autres fichiers": "更多文件",
   "Mes fichiers": "我的文件",
@@ -22,6 +21,5 @@
   "comme la musique en streaming (−14 LUFS, le niveau de Spotify et YouTube)": "与流媒体音乐相当（−14 LUFS，Spotify 和 YouTube 的音量）",
   "le volume habituel de ton style": "你的风格的常用音量",
   "Mesuré pendant l'écoute : %s LUFS · crête %s dBTP": "试听时测得：%s LUFS · 峰值 %s dBTP",
-  "(avec les reprises : %d)": "（含重复：%d）",
-  "Renommer aussi le projet": "同时重命名项目"
+  "(avec les reprises : %d)": "（含重复：%d）"
 }

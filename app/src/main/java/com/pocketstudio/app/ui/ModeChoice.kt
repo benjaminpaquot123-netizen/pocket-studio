@@ -94,7 +94,7 @@ fun ModeStep(choose: (simple: Boolean) -> Unit, back: () -> Unit, tuto: Boolean 
                 }
                 Text(
                     if (tuto) tr("Le mode choisit aussi le niveau du tuto. Tu pourras changer de mode à tout moment avec la pastille en haut.")
-                    else tr("Comment veux-tu voir ce projet ? Tu pourras changer à tout moment avec la pastille en haut."),
+                    else tr("Comment veux-tu voir ce morceau ? Tu pourras changer à tout moment avec la pastille en haut."),
                     style = MaterialTheme.typography.bodyLarge, color = Neon.TextSecondary, modifier = Modifier.padding(horizontal = 4.dp),
                 )
                 // Tour 7, D1 (grave, owner 2026-11-14): the space the cards leave above them (they stay where a thumb
@@ -364,9 +364,9 @@ fun ModeSwitchDialog(simple: Boolean, choose: (Boolean) -> Unit, close: () -> Un
                         .testTag("mode_switch"),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    Text(tr("Mode de ce projet"), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+                    Text(tr("Mode de ce morceau"), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
                     Text(
-                        tr("Ton morceau ne change pas : seuls les écrans et les mots changent. Ce projet garde le mode choisi."),
+                        tr("Ton morceau ne change pas : seuls les écrans et les mots changent. Il garde le mode choisi."),
                         style = MaterialTheme.typography.bodyLarge, color = Neon.TextSecondary,
                     )
                     ModeCards(mark = simple to tr("En ce moment"), choose = { v -> if (v != simple) choose(v); close() })

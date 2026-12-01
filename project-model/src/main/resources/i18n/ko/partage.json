@@ -1,6 +1,5 @@
 {
   "Sauvegarder le morceau en .zip": "곡을 .zip으로 저장",
-  "Partager le projet (.zip)": "프로젝트 공유 (.zip)",
   "Pour un autre appareil ou une copie de sécurité": "다른 기기용 또는 백업용",
   "Autres fichiers": "다른 파일",
   "Mes fichiers": "내 파일",
@@ -22,6 +21,5 @@
   "comme la musique en streaming (−14 LUFS, le niveau de Spotify et YouTube)": "스트리밍 음악처럼 (−14 LUFS, Spotify와 YouTube의 음량)",
   "le volume habituel de ton style": "내 스타일의 보통 음량",
   "Mesuré pendant l'écoute : %s LUFS · crête %s dBTP": "듣는 동안 측정: %s LUFS · 피크 %s dBTP",
-  "(avec les reprises : %d)": "(반복 포함: %d)",
-  "Renommer aussi le projet": "프로젝트 이름도 바꾸기"
+  "(avec les reprises : %d)": "(반복 포함: %d)"
 }

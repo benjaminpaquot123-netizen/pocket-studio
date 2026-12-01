@@ -73,6 +73,18 @@ last_judge() {
   c="$(git log -1 --format=%H --grep='^Portal traces of the merge ' "$1" 2>/dev/null || true)"
   if [ -n "$c" ]; then judge_of "$c"; fi
 }
+# PLAN-TOUR-10 § 9.2, G5 (from batch 10): the queue's ledger is kept. The last lot that entered (« Merge team … »)
+# came with its EN-COURS.md (in its commit or after it): a queue never starts on a ledger behind the integration.
+# Read once, before the first lot (the lots of this run are written up together, at its end).
+last_merge="$(git log -1 --first-parent --merges --format=%H --grep='^Merge team ' HEAD 2>/dev/null || true)"
+if [ -n "$last_merge" ]; then
+  ledger="$(git log -1 --first-parent --format=%H "$last_merge^1..HEAD" -- docs/audits/ultra/EN-COURS.md 2>/dev/null || true)"
+  if [ -z "$ledger" ]; then
+    late="EN-COURS.md n'a pas été mis à jour depuis la dernière entrée ($(git log -1 --format='%h %s' "$last_merge")) : la file du chef serait en retard sur l'intégration ; écrire d'abord EN-COURS.md (lot entré, lots ouverts) et le pousser, puis relancer la file."
+    if from_paquet 10; then stop 2 "$late"; fi
+    say "À VOIR (refusé à partir du paquet 10) : $late"
+  fi
+fi
 done_lots=()
 for lot in "${lots[@]}"; do
   IFS=: read -r tour zone lot_branch <<<"$lot"

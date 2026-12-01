@@ -350,8 +350,8 @@ fun SynthScreen(
                         hear = { pitches ->
                             if (notes.playStep < 0) scope.launch {
                                 pitches.forEach { actions.noteOn(it, 0.8f) }
-                                kotlinx.coroutines.delay(400)
-                                pitches.forEach(actions.noteOff)
+                                // Leaving the screen mid-chord cancels the delay: the notes are still let go.
+                                try { kotlinx.coroutines.delay(400) } finally { pitches.forEach(actions.noteOff) }
                             }
                         },
                         clipboard = notes.clipboard, frozen = notes.frozen,

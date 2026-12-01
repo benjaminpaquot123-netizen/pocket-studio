@@ -622,6 +622,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val before = project.value
         session.edit(tag = "tuto") { it.transform() }
         val wanted = project.value.scene
+        if (wanted != before.scene) followEditedScene(wanted)
         afterGuideEdit(before)
         // Lot 6, N25 (seat B b-suite #178): « Aller dans la partie « Build-up » » while the song plays: the screens
         // following the song took the part back at the next swap. It is picked as a touch on it does: it loops from the
@@ -3362,17 +3363,25 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     /** The screens follow the scene the engine swaps in (always, except while staying on a scene during the song). */
     private fun screensFollow(ui: SessionUi): Boolean = _followSong.value || (ui.songIndex < 0 && ui.queued < 0)
 
+    /**
+     * Stopped: ▶ then plays the song from where scene [index] first plays in it (the start point the top indicator
+     * says), unless the start point already is one of its parts. Tour 10, F105: every way the part shown changes
+     * (a touch on it, the tuto's « Montre-moi », a new part), not only a touch on its chip.
+     */
+    private fun followEditedScene(index: Int) {
+        if (_transport.value.playing && NativeEngine.isAvailable) return
+        val song = project.value.song
+        if (song.getOrNull(playFromNow())?.scene != index) song.indexOfFirst { it.scene == index }.takeIf { it >= 0 }?.let {
+            _playFrom.value = it
+            playFromByEditing = true
+        }
+    }
+
     /** Stopped: shows and edits [index]. Playing: [index] takes over at the next bar (or, staying on a scene during the song, is just shown). */
     fun selectScene(index: Int) {
         if (index !in 0 until Scene.MAX) return
         if (!_transport.value.playing || !NativeEngine.isAvailable) {
-            // ▶ then plays the song from where this scene first plays in it (the start point said
-            // under the top bar), unless the start point already is one of its parts.
-            val song = project.value.song
-            if (song.getOrNull(playFromNow())?.scene != index) song.indexOfFirst { it.scene == index }.takeIf { it >= 0 }?.let {
-                _playFrom.value = it
-                playFromByEditing = true
-            }
+            followEditedScene(index)
             _sessionUi.value = SessionUi()
             session.edit { it.switchScene(index) }
             syncEngine()
@@ -3549,6 +3558,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             if (!_transport.value.playing || !NativeEngine.isAvailable) _sessionUi.value = SessionUi()
             session.edit { made(it).switchScene(target) }
             followExportPart(p.song, newPart)
+            followEditedScene(target)
             syncEngine()
             return
         }

@@ -667,8 +667,9 @@ fun TutoPanel(
     // time ([cellShed]): 1, the kit offer and « Pourquoi ? »; 2, its head and the words to two lines (they scroll,
     // « Lire la suite »); 3, it shows its compact row, « Déplier » there gives it whole. Read on (« Lire la suite »), it
     // starts again whole and sheds nothing: the instruction and the kit offer are read whole (Tour 7 D14).
-    var cellShed by remember(step.id, ui.open, ui.progress.level, readAll) { mutableIntStateOf(0) }
+    // « Déplier » ([cellLetOpen]) or another room (a rotation, a foldable opened) starts it again whole.
     var cellLetOpen by remember(step.id, ui.progress.level) { mutableStateOf(false) }
+    var cellShed by remember(step.id, ui.open, ui.progress.level, readAll, cellLetOpen, room, ceiling) { mutableIntStateOf(0) }
     // Tour 9 (portal, L13): the kit offer pinned under the words raises the panel's cap on every step (F016: the map's
     // steps only), by its height and what the instruction's line and a half still lacks ([kitMissing]).
     val kitShown = step.id != READY_STEP && kit != null && ui.demo == null && !ui.bravo && shedAt < 2 && cellShed < 1

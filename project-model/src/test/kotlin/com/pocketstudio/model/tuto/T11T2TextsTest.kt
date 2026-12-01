@@ -2,6 +2,7 @@ package com.pocketstudio.model.tuto
 
 import com.pocketstudio.model.i18n.I18n
 import com.pocketstudio.model.i18n.Lang
+import com.pocketstudio.model.allScenes
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -99,6 +100,33 @@ class T11T2TextsTest {
         }
         I18n.lang = Lang.FR
         assertTrue("${bad.size} quoted names missing:\n" + bad.joinToString("\n"), bad.isEmpty())
+    }
+
+    /**
+     * FIN-1: a drum step that counts its cells (« touche les 4 cases ») counts the ones « Montre-moi » lays, not
+     * cells already lit: the demonstration then shows every gesture the instruction asks for (both levels).
+     */
+    @Test
+    fun countedCellsAreTheOnesTheDemoLays() {
+        val count = Regex("""(\d+|deux|trois|quatre|cinq|six|sept|huit) (cases|coups)""")
+        val words = mapOf("deux" to 2, "trois" to 3, "quatre" to 4, "cinq" to 5, "six" to 6, "sept" to 7, "huit" to 8)
+        val bad = mutableListOf<String>()
+        for (style in TutoCourse.STYLES) for (level in TutoLevel.entries) {
+            val target = TutoTarget.of(style) ?: continue
+            var p = target.blank()
+            for (s in TutoCourse.of(style)!!.chaptersFor(level).flatMap { it.steps }) {
+                val text = if (level == TutoLevel.Pro) s.textPro ?: s.text else s.text
+                val before = p
+                if (!TutoChecks.done(s, p, target)) p = TutoChecks.show(s, p, target, level) ?: p
+                val n = count.findAll(text).mapNotNull { it.groupValues[1].toIntOrNull() ?: words[it.groupValues[1]] }.maxOrNull() ?: continue
+                if (n < 2 || s.target.isBlank() || !(s.check.startsWith("changed:") || s.check.startsWith("lane:") || s.check == "fill" || s.check == "gap")) continue
+                val lane = TutoChecks.laneOf(s.target)
+                fun hits(q: com.pocketstudio.model.Project) = q.allScenes.mapIndexed { i, sc -> sc.drums.lanes.getOrNull(lane)?.hits?.keys.orEmpty().map { i to it } }.flatten().toSet()
+                val laid = (hits(p) - hits(before)).size
+                if (laid in 1 until n) bad += "$style ${level.code} ${s.id}: says $n, « Montre-moi » lays $laid: $text"
+            }
+        }
+        assertTrue("${bad.size} steps count cells already lit:\n" + bad.joinToString("\n"), bad.isEmpty())
     }
 
     /** mo9-hi: in Hindi, a pad the tutorial names is called as the pad shows it (afrobeats, uk_garage, amapiano and all). */

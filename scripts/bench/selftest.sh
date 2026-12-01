@@ -45,6 +45,8 @@ python3 -I scripts/bench/test_ultra_bench.py >"$lot/selftest-scripts.log" 2>&1 |
 [ ! -f scripts/bench/test_stable.py ] || python3 -I scripts/bench/test_stable.py >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, ci-rouge (voir $lot/selftest-scripts.log)"
 [ ! -f scripts/bench/test_portail4.py ] || python3 -I scripts/bench/test_portail4.py >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, portail4 (voir $lot/selftest-scripts.log)"
 [ ! -f scripts/bench/test_constate.py ] || python3 -I scripts/bench/test_constate.py >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, constate (voir $lot/selftest-scripts.log)"
+[ ! -f scripts/bench/test_plan_couvre.py ] || python3 -I scripts/bench/test_plan_couvre.py >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, plan-couvre (voir $lot/selftest-scripts.log)"
+[ ! -f scripts/bench/test_porte_paquet.py ] || python3 -I scripts/bench/test_porte_paquet.py >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, porte-paquet (voir $lot/selftest-scripts.log)"
 
 junit="$lot/junit"
 rm -rf "$junit"; mkdir -p "$junit"

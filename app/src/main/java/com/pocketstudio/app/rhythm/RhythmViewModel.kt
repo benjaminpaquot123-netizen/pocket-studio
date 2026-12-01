@@ -3539,6 +3539,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val first = p.scene.takeIf { p.song.isEmpty() && p.allScenes.getOrNull(it)?.isEmpty == false }
         val place = if (first != null) 1 else (at ?: p.song.size).coerceIn(0, p.song.size)
         val following = songPlaying()
+        followExportPart { k -> if (k >= place) k + 1 else k }
         // The new scene made (a copy, or an empty one) and placed in the song while it is the one shown (an empty scene
         // at the end that nothing uses yet is dropped by any other step), then the scene shown before.
         fun made(q: Project): Project = (if (copy) q.copySceneTo(target) else q)
@@ -3567,6 +3568,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val before = project.value.song
         session.edit { it.insertSongPart(place, scene) }
         if (project.value.song == before) return  // refused (a scene no longer there): nothing moved
+        followExportPart { k -> if (k >= place) k + 1 else k }
         // Playing: the part on now keeps playing; one inserted right after it comes next.
         if (following) followSongEdit { i, explicit -> if (if (explicit) place <= i else place < i) i + 1 else i }
     }
@@ -3624,6 +3626,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         }
         val following = songPlaying()
         session.edit { it.duplicateSongPart(index) }
+        followExportPart { k -> if (k > index) k + 1 else k }
         if (following) followSongEdit { i, explicit -> if (if (explicit) index + 1 <= i else index + 1 < i) i + 1 else i }
     }
 
@@ -3633,6 +3636,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         if (from !in song.indices || to !in song.indices || from == to) return
         val following = songPlaying()
         session.edit { it.moveSongPart(from, to) }
+        followExportPart { k -> songIndexAfterMove(k, from, to) }
         if (following) followSongEdit { i, _ -> if (i < song.size) songIndexAfterMove(i, from, to) else i }
     }
 
@@ -3649,11 +3653,24 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         stageSongPart()
     }
 
+    /**
+     * R56: « Exporter › Partie N » names a part of the song by its place; a part added, removed or
+     * moved before it moves it, so the export keeps rendering the part chosen ([map]: its old place
+     * to the new one, null: the whole song again).
+     */
+    private fun followExportPart(map: (Int) -> Int?) {
+        val pro = _export.value.pro
+        val k = pro.part ?: return
+        _export.value = _export.value.copy(pro = pro.copy(part = map(k)))
+    }
+
     fun removeSongPart(index: Int) {
         val before = project.value.song
         if (index !in before.indices) return
         val following = songPlaying()
         session.edit { it.removeSongPart(index) }
+        // R56: the part chosen for « Exporter » keeps being the same part (the whole song when it is the one removed).
+        followExportPart { k -> when { k == index -> null; k > index -> k - 1; else -> k } }
         // Report 0.22.1-6: a part gone with no trace of why. Every removal is written.
         AppLog.add("Partie ${index + 1} retirée (${before.size} parties → ${project.value.song.size})")
         if (!following) return

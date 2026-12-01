@@ -88,7 +88,9 @@ data class ExportOptions(
         }
         val from = fromBar ?: return null
         val to = toBar ?: return null
-        val first = ((from.coerceAtLeast(1) - 1).toLong() * p.stepsPerBar).coerceIn(0, total)
+        if (total <= 0) return null
+        // Bars past the song's end (parts removed since they were chosen): cut at its end, at least one step kept.
+        val first = ((from.coerceAtLeast(1) - 1).toLong() * p.stepsPerBar).coerceIn(0, total - 1)
         val last = (to.coerceAtLeast(from).toLong() * p.stepsPerBar).coerceIn(first + 1, total)
         return Math.round(first * sixteenth) until Math.round(last * sixteenth)
     }

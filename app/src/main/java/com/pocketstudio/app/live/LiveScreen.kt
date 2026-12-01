@@ -5,13 +5,6 @@ import com.pocketstudio.ui.ScaledAlertDialog
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
@@ -1315,7 +1308,8 @@ private fun LivePadCell(
     val haptics = LocalHapticFeedback.current
     val shape = RoundedCornerShape(9.dp)
     // A track playing an empty cell: nothing lights up there.
-    val lit = animateFloatAsState(if (playing && hasContent) 1f else 0f, tween(220), label = "pad-lit")
+    // Lot 4 ÉCRANS: fades on the shared grid of what moves, as every pad light (not at every vsync).
+    val lit = com.pocketstudio.ui.rememberMovingFade(if (playing && hasContent) 1f else 0f, 220, 220)
     val color = c.color
     val clock = look.clock
     val showDot = !hasContent && !pending && mark == CellMark.None && !hint
@@ -1723,10 +1717,33 @@ private fun rowName(p: Project, scene: Int): String {
  */
 @Composable
 private fun rememberBlink(active: Boolean, low: Float = 0.35f, periodMs: Int = 450): State<Float> {
-    if (!active) return remember { mutableFloatStateOf(1f) }
-    return rememberInfiniteTransition(label = "blink").animateFloat(
-        low, 1f, infiniteRepeatable(tween(periodMs, easing = LinearEasing), RepeatMode.Reverse), label = "blink",
-    )
+    val v = remember { mutableFloatStateOf(1f) }
+    LaunchedEffect(active, low, periodMs) {
+        v.floatValue = 1f
+        if (active) blinkLoop(v, low, periodMs)
+    }
+    return v
+}
+
+/** The blink's value [ms] into it: from 1 down to [low] and back up in [periodMs] each way (a triangle). */
+internal fun blinkValue(ms: Float, low: Float, periodMs: Int): Float {
+    val phase = (ms / periodMs).mod(2f)
+    val k = if (phase <= 1f) phase else 2f - phase
+    return 1f + (low - 1f) * k
+}
+
+/**
+ * Runs a blink into [out] until cancelled, on the shared grid of what moves (about 30 a second): on an infinite
+ * transition it took a new value at every vsync (lot 4 ÉCRANS, Live 100 % slow frames).
+ */
+internal suspend fun blinkLoop(out: androidx.compose.runtime.MutableFloatState, low: Float, periodMs: Int) {
+    var start = Long.MIN_VALUE
+    while (true) {
+        com.pocketstudio.ui.withInfiniteMovingFrame { t ->
+            if (start == Long.MIN_VALUE) start = t
+            out.floatValue = blinkValue((t - start) / 1e6f, low, periodMs)
+        }
+    }
 }
 
 /** A rounded border whose colour is read when drawn (a blink redraws it without recomposing). */

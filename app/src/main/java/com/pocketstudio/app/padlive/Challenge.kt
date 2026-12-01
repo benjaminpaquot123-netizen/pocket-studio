@@ -29,10 +29,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.animation.core.animateFloat
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
@@ -49,7 +50,6 @@ import com.pocketstudio.app.audio.Pcm
 import com.pocketstudio.app.guide.GuideListenPlayer
 import com.pocketstudio.app.report.AppLog
 import com.pocketstudio.app.rhythm.RhythmViewModel
-import com.pocketstudio.app.session.livePadColor
 import com.pocketstudio.model.LiveClip
 import com.pocketstudio.model.PadChallenge
 import com.pocketstudio.model.PadLive
@@ -81,6 +81,27 @@ sealed interface ChallengeUi {
     data class Done(val c: PadChallenge.Challenge, val result: PadChallenge.Result) : ChallengeUi
 }
 
+/** The challenge the panel shows (null: closed or none on the page). */
+internal val ChallengeUi.shown: PadChallenge.Challenge?
+    get() = when (this) {
+        is ChallengeUi.Ready -> c
+        is ChallengeUi.Listening -> c
+        is ChallengeUi.YourTurn -> c
+        is ChallengeUi.Done -> c
+        else -> null
+    }
+
+/**
+ * The colours of [page]'s pads, keyed by pad: while [c] is open on that page, each pad its rhythm hits has a colour of its
+ * own on the page, so a dot names its pad (T5-DEFI-COULEURS); the pads and the dots both take them.
+ */
+internal fun padColors(pads: com.pocketstudio.model.LivePads, page: Int, c: PadChallenge.Challenge?): Map<Int, androidx.compose.ui.graphics.Color> {
+    val first = PadLive.pad(page, 0)
+    val names = (0 until PadLive.PAGE_SIZE).mapNotNull { slot -> pads.at(first + slot)?.let { slot to it.name } }.toMap()
+    val marked = c?.hits.orEmpty().map { it.pad }.filter { PadLive.pageOf(it) == page }.map { it - first }.toSet()
+    return com.pocketstudio.app.session.livePageColors(names, marked).mapKeys { (slot, _) -> first + slot }
+}
+
 /**
  * The challenges' logic, held by [PadLiveController.challenge]: the rhythm of the level to play
  * made on the « coup » pads of the page shown, its example rendered from the pads' own sounds (as
@@ -103,6 +124,9 @@ class ChallengeController(private val vm: RhythmViewModel) {
 
     private val taps = ArrayList<PadChallenge.Tap>()
     private var job: Job? = null
+
+    /** While the example plays: whether its last hit has been heard (null: no example playing). */
+    private var exampleHeard: (() -> Boolean)? = null
 
     /** When the last try was scored ([now]'s clock), for [justScored]. */
     private var scoredAt = Long.MIN_VALUE
@@ -181,6 +205,9 @@ class ChallengeController(private val vm: RhythmViewModel) {
             // The pads light where the example is heard (read from what really went out).
             val rate = pcm.sampleRate
             val starts = c.hits.indices.map { PadChallenge.frameOf(c, it, rate).toLong() }
+            // T5-DEFI-ECOUTE: half a beat past the last hit heard, the example is over for the player (its ring goes on).
+            val over = starts.last() + (rate * c.beatMs / 2000.0).toLong()
+            exampleHeard = { play.heard() >= over }
             while (!ended.get()) {
                 val at = litHit(starts, play.heard(), rate)
                 if ((_ui.value as? ChallengeUi.Listening)?.at != at) _ui.value = ChallengeUi.Listening(c, at)
@@ -200,6 +227,15 @@ class ChallengeController(private val vm: RhythmViewModel) {
 
     /** A finger down on pad [pad] (the screen or a controller): counted while it is the player's turn. */
     fun tapped(pad: Int) {
+        // T5-DEFI-ECOUTE: a player who answers on the beat after the example's last hit (its ring still going) starts the
+        // try with that touch, instead of losing it to « Écoute ».
+        (_ui.value as? ChallengeUi.Listening)?.let { l ->
+            if (l.c.hits.any { it.pad == pad } && exampleHeard?.invoke() == true) {
+                stopExample()
+                taps.clear()
+                _ui.value = ChallengeUi.YourTurn(l.c, 0)
+            }
+        }
         val u = _ui.value as? ChallengeUi.YourTurn ?: return
         taps += PadChallenge.Tap(pad, now())
         // As many touches as the rhythm has hits: scored at once (« J'ai fini » before that).
@@ -232,6 +268,7 @@ class ChallengeController(private val vm: RhythmViewModel) {
     }
 
     private fun stopExample() {
+        exampleHeard = null
         job?.cancel()
         job = null
         player?.stop()
@@ -511,19 +548,21 @@ private fun Stars(stars: Int, big: Boolean = true) {
  * try is scored.
  */
 @Composable
-private fun TempoLight(bpm: Double, on: Boolean, screenBpm: Double? = null) {
+internal fun TempoLight(bpm: Double, on: Boolean, screenBpm: Double? = null) {
     val beatMs = (60_000.0 / bpm.coerceIn(30.0, 300.0)).toInt()
-    val pulse = androidx.compose.animation.core.rememberInfiniteTransition(label = "tempo")
-    val level by pulse.animateFloat(
-        initialValue = 1f, targetValue = 0.15f,
-        animationSpec = androidx.compose.animation.core.infiniteRepeatable(androidx.compose.animation.core.tween<Float>(beatMs, easing = androidx.compose.animation.core.LinearEasing)),
-        label = "beat",
-    )
+    // Tour 10, ANIM-4: the beat steps on the shared grid of what moves (an infinite transition asked for every frame),
+    // read only where the light is drawn.
+    val ms = com.pocketstudio.ui.rememberMovingMillis(on)
     Column(
         Modifier.semantics(mergeDescendants = true) { contentDescription = tr("Tempo : %d BPM", kotlin.math.round(bpm).toInt()) }.testTag("padlive_challenge_tempo"),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Box(Modifier.size(22.dp).clip(CircleShape).background(Neon.Amber.copy(alpha = if (on) level else 0.25f)).border(1.5.dp, Neon.Amber, CircleShape))
+        val amber = Neon.Amber
+        Box(
+            Modifier.size(22.dp).clip(CircleShape)
+                .drawBehind { drawRect(amber.copy(alpha = if (on) tempoLevel(ms.value, beatMs) else 0.25f)) }
+                .border(1.5.dp, Neon.Amber, CircleShape),
+        )
         // Audit ultra round 3 (zone 1 note, CI 242 n° 9): « ♩ 120 » beside the screen's 124. The challenge is played at the
         // project's tempo kept between 80 and 120 (PadChallenge.MAX_BPM, a child keeps up): slowed, its number would contradict
         // the tempo on screen. The number shows only when it is the screen's; the light beats what is played, TalkBack says it.
@@ -531,6 +570,12 @@ private fun TempoLight(bpm: Double, on: Boolean, screenBpm: Double? = null) {
             Text("♩ ${kotlin.math.round(bpm).toInt()}", style = MaterialTheme.typography.labelSmall, color = Neon.TextSecondary, maxLines = 1)
         }
     }
+}
+
+/** The tempo light at [ms] into its beats of [beatMs]: full on each beat, fading to 0.15 by the next. */
+internal fun tempoLevel(ms: Long, beatMs: Int): Float {
+    val b = beatMs.coerceAtLeast(1).toLong()
+    return 1f - 0.85f * Math.floorMod(ms, b).toFloat() / b
 }
 
 /**
@@ -551,8 +596,9 @@ private fun RhythmStrip(c: PadChallenge.Challenge, ui: ChallengeUi, pads: com.po
         for (b in 0 until beats.toInt()) {
             Box(Modifier.padding(start = 4.dp + dot / 2 + room * (b / beats).toFloat()).size(width = 2.dp, height = 30.dp).background(Neon.Outline))
         }
+        val colors = remember(pads, c) { padColors(pads, PadLive.pageOf(c.hits.first().pad), c) }
         c.hits.forEachIndexed { i, h ->
-            val color = pads.at(h.pad)?.let { livePadColor(it.name, h.pad % PadLive.PAGE_SIZE) } ?: Neon.TextSecondary
+            val color = colors[h.pad] ?: Neon.TextSecondary
             val fill = when (ui) {
                 is ChallengeUi.Listening -> if (i == ui.at) color else color.copy(alpha = 0.45f)
                 is ChallengeUi.YourTurn -> if (i < ui.taps) color else color.copy(alpha = 0.3f)

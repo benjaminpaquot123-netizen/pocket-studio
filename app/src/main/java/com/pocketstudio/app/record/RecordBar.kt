@@ -1,11 +1,6 @@
 package com.pocketstudio.app.record
 
 import com.pocketstudio.app.learn.spot
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -34,9 +29,9 @@ import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
@@ -188,11 +183,13 @@ private fun Counter(counter: () -> String?) {
 }
 
 @Composable
-private fun RecDot() {
-    val pulse by rememberInfiniteTransition(label = "rec").animateFloat(
-        0.35f, 1f, infiniteRepeatable(tween(500), RepeatMode.Reverse), label = "rec-dot",
+internal fun RecDot() {
+    // Tour 10, ANIM-1: the blink steps on the shared grid of what moves (an infinite transition asked for every frame).
+    val ms = com.pocketstudio.ui.rememberMovingMillis()
+    Box(
+        Modifier.size(16.dp).graphicsLayer { alpha = com.pocketstudio.ui.movingBreath(ms.value, 500, 0.35f, 1f) }
+            .clip(CircleShape).background(Neon.Red),
     )
-    Box(Modifier.size(16.dp).alpha(pulse).clip(CircleShape).background(Neon.Red))
 }
 
 @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)

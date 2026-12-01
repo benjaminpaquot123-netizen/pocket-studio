@@ -175,6 +175,22 @@ sed -i 's/\["git", "-C", d, "commit"/["git", "-C", d, "-c", "user.name=t", "-c",
 git commit -q -am "the test brings its own identity"
 out="$(scripts/bench/pre-vol.sh --ci 2>&1)"; rc=$?
 if [ "$rc" -eq 0 ]; then echo "vert  --ci: ready once the test brings its identity"; else reds=$((reds + 1)); echo "ROUGE --ci fixed: exit $rc"; printf '%s\n' "$out" | sed 's/^/      /'; fi
+# Tour 10 B1: the real scripts/bench/ci-etat.sh (its « ci_build<TAB>état » line) read by --ci. A stub gh answers for
+# GitHub: this commit's CI ran and a job is red. Before the fix --ci read « ci_build » + a space and never saw it.
+cur="$(git symbolic-ref --short HEAD)" && git checkout -q -b essai-ci-etat
+cp "$src/scripts/bench/ci-etat.sh" scripts/bench/ && git add scripts/bench/ci-etat.sh && git commit -q -m "the CI's state"
+git remote add origin https://github.com/essai/essai.git
+stub="$(mktemp -d)" && cat > "$stub/gh" <<'GH'
+#!/usr/bin/env bash
+case "$2" in
+  *"/runs?head_sha="*) printf '1\tCI\tcompleted\tfailure\n' ;;
+  */jobs) printf 'Build, unit tests, screenshots\tcompleted\tfailure\nEmulator smoke test\tcompleted\tsuccess\n' ;;
+esac
+GH
+chmod +x "$stub/gh"
+out="$(PATH="$stub:$PATH" scripts/bench/pre-vol.sh --ci 2>&1)"; rc=$?
+if [ "$rc" -eq 1 ] && printf '%s\n' "$out" | grep -q "la CI de ce commit est déjà rouge"; then echo "vert  --ci: the CI's state from ci-etat.sh is read (red said)"; else reds=$((reds + 1)); echo "ROUGE --ci CI state: exit $rc"; printf '%s\n' "$out" | sed 's/^/      /'; fi
+git checkout -q "$cur" && git branch -q -D essai-ci-etat && git remote remove origin && rm -rf "$stub"
 echo more >> README.md
 out="$(scripts/bench/pre-vol.sh --ci 2>&1)"; rc=$?
 if [ "$rc" -eq 1 ] && printf '%s\n' "$out" | grep -q "la CI ne les verra pas"; then echo "vert  --ci: uncommitted changes are said"; else reds=$((reds + 1)); echo "ROUGE --ci dirty: exit $rc"; fi

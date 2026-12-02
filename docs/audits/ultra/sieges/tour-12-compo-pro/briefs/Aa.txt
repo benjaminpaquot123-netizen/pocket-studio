@@ -1,0 +1,12 @@
+First read and follow docs/audits/ultra/sieges/tour-12-compo-pro/consignes-testeur.md (method v2) and write your report with EXACTLY its template.
+SEAT=docs/audits/ultra/sieges/tour-12-compo-pro/lotA/a (seat a, lot A; lang fr, device phone, font 100, mode pro, options fresh=reel, mission projet-vide, budget 900 gestures).
+Profile (id t12-Aa): Pro, producteur techno : compose de zéro un morceau Retro techno de 3 min (intro, breaks, montées, drops, outro) avec piano roll, automations, effets, mixage, synthé ; sauvegarde, rouvre, exporte (et pistes séparées).. Act as this person (habits, patience, vocabulary).
+Mission projet-vide; its 3 goals (ids, the bench checks them): pistes (6 pistes qui jouent), parties (8 parties remplies), export (un fichier exporté).
+Promises to check, one « promesse: » line each in your report, with its id (one line per id, never twice):
+  - id=P093 | « Dessine la courbe du réglage au doigt… : il bouge tout seul pendant le morceau. » / « Lance la lecture et bouge un réglage : il s'enregistre pas à pas sur la boucle. » / « 1 réglage bouge tout seul. »
+  - id=P099 | « Fichier final : … la partie exportée, les fondus et silences au début et à la fin… »
+  - id=P105 | « Mes exports : retrouver et renvoyer un fichier »
+  - id=P019 | « Tout est sauvegardé tout seul, à chaque geste. » / « Pas besoin de sauvegarder : tout est gardé tout seul. »
+  - id=P101 | « En M4A et en FLAC, le limiteur reste en place : sans lui, les pointes seraient écrêtées. Choisis WAV pour t'en passer. » / « En WAV, fichier 32 bits flottants : rien n'est écrêté. »
+Your report docs/audits/ultra/sieges/tour-12-compo-pro/lotA/a/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
+Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.

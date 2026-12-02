@@ -1,6 +1,5 @@
 {
   "Sauvegarder le morceau en .zip": "Save the song as a .zip",
-  "Partager le projet (.zip)": "Share the project (.zip)",
   "Pour un autre appareil ou une copie de sécurité": "For another device or a backup copy",
   "Autres fichiers": "More files",
   "Mes fichiers": "My files",
@@ -21,6 +20,5 @@
   "comme la musique en streaming (−14 LUFS, le niveau de Spotify et YouTube)": "like streaming music (−14 LUFS, the level of Spotify and YouTube)",
   "le volume habituel de ton style": "the usual volume of your style",
   "Mesuré pendant l'écoute : %s LUFS · crête %s dBTP": "Measured while listening: %s LUFS · peak %s dBTP",
-  "(avec les reprises : %d)": "(with repeats: %d)",
-  "Renommer aussi le projet": "Rename the project too"
+  "(avec les reprises : %d)": "(with repeats: %d)"
 }

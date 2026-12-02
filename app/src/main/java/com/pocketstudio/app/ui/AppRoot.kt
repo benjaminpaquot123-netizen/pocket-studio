@@ -2066,7 +2066,15 @@ fun AppRoot() {
     // The key step's own sheet, and the control « Je le fais » rings a moment.
     var tutoKeySheet by rememberSaveable { mutableStateOf(false) }
     var tutoSpot by remember { mutableStateOf<List<String>?>(null) }
-    LaunchedEffect(tutoSpot) { if (tutoSpot != null) { kotlinx.coroutines.delay(TUTO_SPOT_MS); tutoSpot = null } }
+    // Tour 11 (#116): it also goes dark when the space changes (an effect step now opens the Mix): a ring left on the
+    // knobs went on looking for them over the Mix, and the journey recorded them « absent ».
+    LaunchedEffect(tutoSpot) {
+        if (tutoSpot != null) {
+            val from = tab
+            kotlinx.coroutines.withTimeoutOrNull(TUTO_SPOT_MS) { androidx.compose.runtime.snapshotFlow { tab }.first { it != from } }
+            tutoSpot = null
+        }
+    }
     // Round 2, n° 25 (seat B c): the track's menu sent to its sound's settings: brought into view and ringed.
     LaunchedEffect(soundSettingsAsked) { if (soundSettingsAsked > 0) tutoSpot = listOf(SYNTH_SETTINGS_SPOT, com.pocketstudio.app.synth.SOUND_AREA_SPOT) }
     // Testers (lot « tuto 3 »): the step's control brought into view, ringed or not (its screen may take a few frames).
@@ -2129,6 +2137,7 @@ fun AppRoot() {
     DisposableEffect(Unit) { onDispose { com.pocketstudio.ui.FoldOverride.openAll = false } }
     spots.windowHeight = androidx.compose.ui.platform.LocalWindowInfo.current.containerSize.height.toFloat()
     if (tutoUi == null) spots.coverTop = Float.MAX_VALUE
+    if (tutoUi == null) androidx.compose.runtime.SideEffect { com.pocketstudio.app.tuto.TutoHints.panelTop = Float.MAX_VALUE }
     // Its screens gone, the tutorial no longer runs for them (the drum grid follows the music again).
     DisposableEffect(Unit) { onDispose { com.pocketstudio.app.tuto.TutoHints.active = false } }
     LaunchedEffect(tutoUi?.progress?.done?.size) { com.pocketstudio.app.tuto.TutoHints.ticked++ }
@@ -2342,8 +2351,10 @@ fun AppRoot() {
                     com.pocketstudio.app.tuto.TutoHints.focus++
                 }
                 // An effect or a send: that track's effects box, the send it asks for dotted in it.
+                // On the Mix space (tour 11, #116: from Sons, the box opened over the drums' grid).
                 g.effects != null -> {
                     com.pocketstudio.app.tuto.TutoHints.send = g.send?.let { g.effects to it }
+                    go(AppTab.Mixeur)
                     fxChannel = g.effects
                 }
                 // The sound's settings (« Coupure »…) of that track, not its ready-made sounds; the knobs the step
@@ -2712,6 +2723,7 @@ fun AppRoot() {
                         modifier = (if (landscape) Modifier.navigationBarsPadding() else Modifier)
                             .onGloballyPositioned {
                                 spots.coverTop = if (landscape) Float.MAX_VALUE else it.boundsInWindow().top
+                                com.pocketstudio.app.tuto.TutoHints.panelTop = spots.coverTop
                                 tutoPanelEnd = it.boundsInWindow().bottom
                             },
                         ceiling = with(androidx.compose.ui.platform.LocalDensity.current) {

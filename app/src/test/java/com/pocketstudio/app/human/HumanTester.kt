@@ -982,7 +982,17 @@ abstract class HumanTester(private val seat: String) {
                 chooseMode()
                 waitFor("le choix du tuto") { centerOf("tuto_chooser") != null }
                 tap("tuto_style_$style")
-                waitFor("le tuto") { centerOf("tuto_chapters") != null }
+                waitFor("le tuto") { centerOf("tuto_panel") != null }
+                // Tour 11, TUTO-BANC (tour 10's sweep, phone360 at 200 %: 7 of 26 missed): the kit offer under the words takes
+                // the panel's head, « Chapitres » with it; folded over its ceiling, the panel shows a compact line. As one
+                // would: « Plus tard » to the offer, « Déplier » to the compact line, then « Chapitres » is there.
+                fun chaptersInSight(what: String) {
+                    waitFor(what) { centerOf("tuto_panel") != null }
+                    if (centerOf("tuto_chapters") == null && centerOf("tuto_kit_later") != null) tap("tuto_kit_later")
+                    if (centerOf("tuto_chapters") == null && centerOf("tuto_compact") != null) tap("tuto_fold")
+                    waitFor(what) { centerOf("tuto_chapters") != null }
+                }
+                chaptersInSight("le tuto")
                 if (chapter > 1) {
                     // Tour 7, banc B1: the chapters skipped are built into the project first, as playing them does.
                     val v = lastVm ?: error("amenée $name : pas de projet ouvert")
@@ -990,6 +1000,7 @@ abstract class HumanTester(private val seat: String) {
                     v.tutoEdit { built }
                     play("attends 0.5")
                     journal.appendText("#0 AMENEE chapitres 1 à ${chapter - 1} construits dans le projet\n")
+                    chaptersInSight("le tuto")
                     // Tour 9 (common cause): the chapters skipped are ticked too, as playing them does, or the course can
                     // never be finished from here. The tutorial is left, its kept progress ticked, then resumed: the
                     // app's own doors, since it only reads the store when it opens or resumes.
@@ -1003,7 +1014,7 @@ abstract class HumanTester(private val seat: String) {
                     val skipped = course.take(chapter - 1).flatMap { it.steps }.map { it.id }
                     store.save(v.projectId, kept.copy(done = kept.done + skipped, current = course[chapter - 1].steps.first().id))
                     tap("tuto_resume")
-                    waitFor("le tuto repris") { centerOf("tuto_chapters") != null }
+                    chaptersInSight("le tuto repris")
                     journal.appendText("#0 AMENEE chapitres 1 à ${chapter - 1} cochés (${skipped.size} étapes)\n")
                     tap("tuto_chapters")
                     waitFor("les chapitres") { centerOf("tuto_chapter_list") != null }
@@ -2300,9 +2311,11 @@ abstract class HumanTester(private val seat: String) {
     }
 
     /** The song of the Remix along the project: which of its parts are heard. */
-    private fun remixHeard(v: RhythmViewModel): String? {
+    internal fun remixHeard(v: RhythmViewModel): String? {
         val r = v.project.value.remix
         if (r.setId == null) return null
+        // Tour 11, T5-Cb-67: the song's column muted in the Live mutes its channel (Tour5AppProof4Test), whatever its parts say.
+        if (com.pocketstudio.model.SongPart.REMIX in v.liveMuted.value) return "la chanson « ${r.name} » est coupée dans le Live"
         if (v.stemOverview.value == null) return "la chanson « ${r.name} » du Remix ne s'entend pas encore (ses pistes se chargent)"
         val solo = r.stems.any { it.solo }
         val heard = Demucs.STEMS.indices.filter { i -> val m = r.stems[i]; (if (solo) m.solo else !m.mute) && m.volume > 0.01f }

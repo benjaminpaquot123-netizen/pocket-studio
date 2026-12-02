@@ -1,5 +1,4 @@
 {
-  "Nom du morceau (et du projet)": "曲名（プロジェクト名にもなります）",
   "Prêt à partager ?": "シェアの準備はいい？",
   "une partie en boucle": "ループするパート",
   "1 partie": "1 パート",
@@ -32,6 +31,5 @@
   "masquer": "隠す",
   "%s LUFS · crête %s dBTP": "%s LUFS · ピーク %s dBTP",
   "Tout réentendre": "全部また聞く",
-  "Coupé dans Mes pistes, donc absent du fichier : %s.": "マイトラックでミュート中なのでファイルに入りません：%s。",
-  "« Partager » renomme aussi le projet « %s ».": "「シェア」でプロジェクト「%s」の名前も変わります。"
+  "Coupé dans Mes pistes, donc absent du fichier : %s.": "マイトラックでミュート中なのでファイルに入りません：%s。"
 }

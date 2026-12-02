@@ -84,6 +84,9 @@ import com.pocketstudio.model.partSteps
 import com.pocketstudio.model.remixOverrunSeconds
 import com.pocketstudio.model.withRemixCutAtSongEnd
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.background
+import androidx.compose.ui.draw.clip
+import kotlinx.coroutines.launch
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -428,8 +431,39 @@ fun ShareSheetContent(
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             // Tour 7 lot 5 D3: one title in both modes (the page said other words than the sheet).
-            Text(tr("Prêt à partager ?"), // Little room: the title on one line, so that the duration under the name stays in sight.
-                style = if (short) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+            // Tour 11, MISC-04: the fade alone did not say a button waited below: a hint in words, a touch on it brings
+            // the rest up. Correctif RER: on the fade's band it lay over the last line in sight. Correctif RER-2: on a line
+            // of its own under what scrolls, it took that line from it (« Rien à entendre » fell below the edge). It sits
+            // on the title's line now: it costs no line and lies over nothing. When the title and the hint do not fit side
+            // by side (large text, 200 %), the title keeps the width and the hint goes under it, instead of squeezing the
+            // title to one letter per line.
+            androidx.compose.ui.layout.Layout(content = {
+                Text(tr("Prêt à partager ?"), // Little room: the title on one line, so that the duration under the name stays in sight.
+                    style = if (short) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                MoreBelowHint(scroll)
+            }, modifier = Modifier.weight(1f)) { ms, c ->
+                val free = c.copy(minWidth = 0, minHeight = 0)
+                val hint = ms.getOrNull(1)?.measure(free)
+                if (hint == null) {
+                    val t = ms[0].measure(free)
+                    return@Layout layout(c.maxWidth, t.height) { t.placeRelative(0, 0) }
+                }
+                if (ms[0].maxIntrinsicWidth(c.maxHeight) + hint.width <= c.maxWidth) {
+                    val t = ms[0].measure(free.copy(maxWidth = c.maxWidth - hint.width))
+                    val h = maxOf(t.height, hint.height)
+                    layout(c.maxWidth, h) {
+                        t.placeRelative(0, (h - t.height) / 2)
+                        hint.placeRelative(c.maxWidth - hint.width, (h - hint.height) / 2)
+                    }
+                } else {
+                    val t = ms[0].measure(free)
+                    val gap = 4.dp.roundToPx()
+                    layout(c.maxWidth, t.height + gap + hint.height) {
+                        t.placeRelative(0, 0)
+                        hint.placeRelative(-8.dp.roundToPx(), t.height + gap) // its own 8 dp start padding: aligned on the title
+                    }
+                }
+            }
             // Phase 36: the Mode simple's « Envoyer » tab is this page: nothing to close.
             if (!page) IconButton(onClick = actions.close, modifier = Modifier.testTag("share_close")) {
                 Icon(Icons.Filled.Close, contentDescription = tr("Fermer"), tint = Neon.TextSecondary)
@@ -444,7 +478,7 @@ fun ShareSheetContent(
         val canRename = ui.projectName?.let { ShareSong.isDefaultName(it) } == true
         val renames = ui.renameProject && (ui.projectName?.let { shareRenamesProject(it, ui.name) || ShareSong.isDefaultName(it) } ?: true)
         com.pocketstudio.app.ui.SelectAllTextField(
-            value = ui.name, onValueChange = actions.setName, label = { Text(if (renames) tr("Nom du morceau (et du projet)") else tr("Nom")) },
+            value = ui.name, onValueChange = actions.setName, label = { Text(if (renames) tr("Nom du morceau") else tr("Nom")) },
             keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
             modifier = Modifier.fillMaxWidth().testTag("share_name"),
         )
@@ -453,9 +487,9 @@ fun ShareSheetContent(
         val old = ui.projectName?.let { DefaultNames.shown(it).trim() }?.takeIf { it.isNotEmpty() && it != ui.name.trim() }
         val sentence: (@Composable (Modifier) -> Unit)? = old?.let {
             { m: Modifier ->
-                if (renames) Text(tr("« Partager » renomme aussi le projet « %s ».", it), style = MaterialTheme.typography.bodySmall,
+                if (renames) Text(tr("« Partager » renomme aussi le morceau « %s ».", it), style = MaterialTheme.typography.bodySmall,
                     color = Neon.TextSecondary, modifier = m.testTag("share_renames"))
-                else Text(tr("Le projet garde son nom « %s ».", it), style = MaterialTheme.typography.bodySmall,
+                else Text(tr("Le morceau garde son nom « %s ».", it), style = MaterialTheme.typography.bodySmall,
                     color = Neon.TextSecondary, modifier = m.testTag("share_keeps_name"))
             }
         }
@@ -470,7 +504,7 @@ fun ShareSheetContent(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 if (sentence != null) sentence(Modifier.weight(1f))
-                else Text(tr("Renommer aussi le projet"), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+                else Text(tr("Renommer aussi le morceau"), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
                 Switch(checked = ui.renameProject, onCheckedChange = null, modifier = Modifier.padding(start = 8.dp))
             }
         }
@@ -583,12 +617,12 @@ fun ShareSheetContent(
                 // Tour 6, seat A c (E6): one touch here opens Android's share menu (it sends the .zip, it does not save it
                 // on its own): the line says « Partager » (the app's one verb, answer 1A), so the word matches what the touch does.
                 com.pocketstudio.ui.LinkRow(
-                    tr("Partager le projet (.zip)"), onClick = send, modifier = Modifier.weight(1f).testTag("share_project"), icon = Icons.Filled.Archive,
+                    tr("Partager le morceau (.zip)"), onClick = send, modifier = Modifier.weight(1f).testTag("share_project"), icon = Icons.Filled.Archive,
                     subtitle = tr("Pour un autre appareil ou une copie de sécurité"), enabled = !ui.running,
                 )
                 // Round 3 integration: its « ? », as the other exports' line has one (what a project file is, where it opens).
                 com.pocketstudio.ui.HelpDot(
-                    com.pocketstudio.ui.Help(tr("Partager le projet (.zip)"), tr("Pour le reprendre sur un autre appareil : un fichier .zip avec tous ses sons, à ouvrir là-bas dans Mes projets › Importer.")),
+                    com.pocketstudio.ui.Help(tr("Partager le morceau (.zip)"), tr("Pour le reprendre sur un autre appareil : un fichier .zip avec tous ses sons, à ouvrir là-bas dans Mes projets › Importer.")),
                     about = listOf("share_project"),
                 )
             }
@@ -623,6 +657,25 @@ fun ShareSheetContent(
         MyExportsButton("share_my_exports", Modifier.padding(horizontal = 20.dp), compact = short)
     }
     }
+}
+
+/** « ↓ La suite », on the title's line: while more waits below, a touch brings the rest up. */
+@Composable
+private fun MoreBelowHint(scroll: androidx.compose.foundation.ScrollState) {
+    if (!scroll.canScrollForward) return
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    Text(
+        "↓ " + tr("La suite"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold, color = Neon.TextPrimary, maxLines = 2, // 2: at 200 % the words wrap rather than lose « suite »
+        modifier = Modifier.padding(start = 8.dp).heightIn(min = 24.dp)
+            .clip(androidx.compose.foundation.shape.RoundedCornerShape(50)).background(Neon.SurfaceHigh)
+            .clickable(role = androidx.compose.ui.semantics.Role.Button, onClickLabel = tr("Faire défiler")) {
+                scope.launch { scroll.animateScrollTo(scroll.maxValue) }
+            }
+            .padding(horizontal = 12.dp, vertical = 2.dp).testTag("share_more_below")
+            // Its own words (« La suite », « Faire défiler ») say what it does, as a notice's sentence explains its
+            // button (HelpAbout): no « ? » to add (ScreenScanTest census, HELP).
+            .semantics { contentDescription = tr("La suite"); set(com.pocketstudio.ui.HelpAbout, listOf("share_more_below")) },
+    )
 }
 
 /** M4A or WAV: the chips say what they are (« M4A · pour partager »), on one line on a phone, no « Format » before them. */
@@ -925,7 +978,7 @@ fun ShareSheetRoute(
             setFormat = prefs::choose,
             share = {
                 if (export.running) {
-                    Toast.makeText(context, tr("Un export est déjà en cours : attends qu'il finisse."), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, tr("Un partage est déjà en cours : attends qu'il finisse."), Toast.LENGTH_SHORT).show()
                 } else {
                     val clean = name.trim()
                     if (renameOn && shareRenamesProject(project.name, clean)) rhythmVm.renameProject(clean)

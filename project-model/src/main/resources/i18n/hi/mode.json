@@ -1,6 +1,5 @@
 {
   "Simple ou Pro ?": "सिंपल या प्रो?",
-  "Comment veux-tu voir ce projet ? Tu pourras changer à tout moment avec la pastille en haut.": "इस प्रोजेक्ट को कैसे देखना चाहते हो? ऊपर के बैज से कभी भी बदल सकते हो।",
   "Le mode choisit aussi le niveau du tuto. Tu pourras changer de mode à tout moment avec la pastille en haut.": "मोड से ट्यूटोरियल का लेवल भी तय होता है। ऊपर के बैज से कभी भी मोड बदल सकते हो।",
   "Ton dernier choix": "तुम्हारी पिछली पसंद",
   "Pour débuter : %d onglets, de gros boutons et des mots de tous les jours.": "शुरुआत के लिए: %d टैब, बड़े बटन और रोज़ के शब्द।",
@@ -9,8 +8,6 @@
   "Avec le tuto Pro": "प्रो ट्यूटोरियल के साथ",
   "Changer de mode": "मोड बदलो",
   "Mode %s. Toucher pour changer de mode.": "%s मोड। मोड बदलने के लिए छुओ।",
-  "Mode de ce projet": "इस प्रोजेक्ट का मोड",
-  "Ton morceau ne change pas : seuls les écrans et les mots changent. Ce projet garde le mode choisi.": "तुम्हारा गाना नहीं बदलता: सिर्फ़ स्क्रीन और शब्द बदलते हैं। यह प्रोजेक्ट चुना हुआ मोड रखता है।",
   "En ce moment": "अभी",
   "Passer en mode Pro": "प्रो मोड पर जाओ",
   "Passer en mode Simple": "सिंपल मोड पर जाओ",

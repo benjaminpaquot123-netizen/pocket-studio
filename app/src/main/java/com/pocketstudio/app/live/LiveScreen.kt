@@ -102,6 +102,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.pocketstudio.app.mixer.QuickFxActions
 import com.pocketstudio.app.session.LivePadsActions
@@ -1492,7 +1493,10 @@ private fun LiveDock(ui: LiveScreenUi, sideBySide: Boolean, choose: (LivePanelTa
             // Each tab's share of the dock (its padding, ⛶ and ︿ aside); the floor of WholeWordsAutoSize at this font size.
             val tabW = with(density) { ((maxWidth - 8.dp - 96.dp) / tabs.size).toPx() }
             val smallest = TAB_WORDS_MIN.value / (density.fontScale / 1.3f).coerceAtLeast(1f)
-            maxWidth >= 300.dp && labels.all { measurer.measure(it, labelStyle.copy(fontSize = smallest.sp), maxLines = 1, softWrap = false).size.width <= tabW }
+            // Tour 11, mo15: a name of two words (« Acid 303 ») may take two lines, so each word must fit, not the whole name.
+            maxWidth >= 300.dp && labels.all { l ->
+                l.split(' ').all { measurer.measure(it, labelStyle.copy(fontSize = smallest.sp), maxLines = 1, softWrap = false).size.width <= tabW }
+            }
         }
         Row(
             Modifier.fillMaxWidth().height(DOCK_HEIGHT).shadow(10.dp, shape).clip(shape).background(Neon.Surface)
@@ -1518,9 +1522,12 @@ private fun LiveDock(ui: LiveScreenUi, sideBySide: Boolean, choose: (LivePanelTa
                 ) {
                     Icon(tabIcon(t), contentDescription = null, tint = ink, modifier = Modifier.size(22.dp))
                     if (words) {
-                        val style = MaterialTheme.typography.labelMedium
+                        val two = ' ' in label
+                        // The line follows the size the word is drawn at (a 16 sp line under a shrunk word ran past the tab at 200 %).
+                        val style = MaterialTheme.typography.labelMedium.copy(lineHeight = 1.1.em)
                         Text(
-                            label, color = ink, style = style, maxLines = 1, softWrap = false, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                            label, color = ink, style = style, maxLines = if (two) 2 else 1, softWrap = two,
+                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                             autoSize = com.pocketstudio.ui.WholeWordsAutoSize(TAB_WORDS_MIN, style.fontSize),
                         )
                     }

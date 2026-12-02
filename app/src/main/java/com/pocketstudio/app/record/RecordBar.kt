@@ -102,30 +102,91 @@ private fun IdleBar(ui: RecordBarUi, actions: RecordBarActions, modifier: Modifi
             modifier = Modifier.padding(bottom = 4.dp).testTag("take_empty"),
         )
     }
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
+    val height = if (compact) 48.dp else 56.dp
+    val keepWords = " " + tr("Garder ce que je viens de jouer")
+    // Tour 11, G-3 (360 dp at 130 %: « Enregistrer ma mé… », « Garder ce que je… »): side by side only while both
+    // read in full on two lines at a size that reads; else « Garder ce que je viens de jouer » takes its own line.
+    val sideBySide = !ui.canKeepPlayed || run {
+        val labels = MaterialTheme.typography.labelLarge
+        val measurer = androidx.compose.ui.text.rememberTextMeasurer(cacheSize = 0)
+        val density = androidx.compose.ui.platform.LocalDensity.current
+        val countIn = measurer.measure(" 1", labels).size.width.let { with(density) { it.toDp() } } + 16.dp + 18.dp
+        val help = if (ui.help != null) 48.dp + 8.dp else 0.dp
+        val button = (maxWidth - countIn - help - 16.dp) / 2 - BUTTON_ICON_ROOM
+        sharedWholeWordsSize(
+            listOf(" " + ui.label to labels.copy(fontWeight = FontWeight.SemiBold), keepWords to labels), button, IDLE_READS,
+        ) != null
+    }
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
     Row(Modifier.fillMaxWidth().testTag("record_bar"), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         Button(
             onClick = actions.record, enabled = ui.enabled,
             colors = ButtonDefaults.buttonColors(containerColor = Neon.Red, contentColor = Color.White),
             contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
-            modifier = Modifier.weight(1f).heightIn(min = if (compact) 48.dp else 56.dp).spot("record_start", tr("Enregistrer ici")).testTag("record_start"),
+            modifier = Modifier.weight(1f).heightIn(min = height).spot("record_start", tr("Enregistrer ici")).testTag("record_start"),
         ) {
             Icon(Icons.Filled.FiberManualRecord, contentDescription = null, Modifier.size(18.dp))
             WholeWordsText(" " + ui.label, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
         }
         // Audit ultra round 1 (n° 31): the count-in beside « Enregistrer » (it was at the bottom of Réglages), on the same line.
-        CountInChoice(compact = true, modifier = Modifier.heightIn(min = if (compact) 48.dp else 56.dp))
-        if (ui.canKeepPlayed) {
-            OutlinedButton(
-                onClick = actions.keepPlayed, enabled = ui.enabled,
-                contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
-                modifier = Modifier.weight(1f).heightIn(min = if (compact) 48.dp else 56.dp).testTag("keep_played"),
-            ) {
-                Icon(Icons.Filled.History, contentDescription = null, Modifier.size(18.dp))
-                WholeWordsText(" " + tr("Garder ce que je viens de jouer"), textAlign = TextAlign.Center)
-            }
-        }
+        CountInChoice(compact = true, modifier = Modifier.heightIn(min = height))
+        if (ui.canKeepPlayed && sideBySide) KeepPlayed(ui, actions, keepWords, Modifier.weight(1f).heightIn(min = height))
         ui.help?.let { com.pocketstudio.ui.HelpDot(it, about = listOf("record_start", "record_count_in", "keep_played")) }
     }
+    if (ui.canKeepPlayed && !sideBySide) KeepPlayed(ui, actions, keepWords, Modifier.fillMaxWidth().heightIn(min = height))
+    }
+    }
+    }
+}
+
+@Composable
+private fun KeepPlayed(ui: RecordBarUi, actions: RecordBarActions, words: String, modifier: Modifier) {
+    OutlinedButton(
+        onClick = actions.keepPlayed, enabled = ui.enabled,
+        contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
+        modifier = modifier.testTag("keep_played"),
+    ) {
+        Icon(Icons.Filled.History, contentDescription = null, Modifier.size(18.dp))
+        WholeWordsText(words, textAlign = TextAlign.Center)
+    }
+}
+
+/** A button with an icon: its padding (16 dp before, 24 after) and its 18 dp icon, beside the words. */
+private val BUTTON_ICON_ROOM = 16.dp + 24.dp + 18.dp
+
+/** The record bar's words read at this size or larger (12 sp of 14), or take a line of their own. */
+private const val IDLE_READS = 12f
+
+/** A text button's padding (12 dp each side), beside the words. */
+private val BUTTON_TEXT_ROOM = 24.dp
+
+/**
+ * The largest size, by half points from each style's own down to [floor] sp, at which every text reads in full in
+ * [width] on two lines without cutting a word; null: one of them does not at [floor].
+ */
+@Composable
+private fun sharedWholeWordsSize(texts: List<Pair<String, androidx.compose.ui.text.TextStyle>>, width: androidx.compose.ui.unit.Dp, floor: Float): Float? {
+    val measurer = androidx.compose.ui.text.rememberTextMeasurer(cacheSize = 0)
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val px = with(density) { width.roundToPx() }
+    return androidx.compose.runtime.remember(texts, px, floor, density) {
+        if (px <= 0) return@remember null
+        var shared = Float.MAX_VALUE
+        for ((text, style) in texts) {
+            var size = style.fontSize.value
+            var fit: Float? = null
+            while (size >= floor) {
+                val r = measurer.measure(
+                    text, style.copy(fontSize = size.sp), maxLines = 2,
+                    constraints = androidx.compose.ui.unit.Constraints(maxWidth = px),
+                )
+                if (!r.hasVisualOverflow && !com.pocketstudio.ui.splitsAWord(r, text)) { fit = size; break }
+                size -= 0.5f
+            }
+            shared = minOf(shared, fit ?: return@remember null)
+        }
+        shared
     }
 }
 
@@ -201,9 +262,18 @@ private fun DoneCard(take: NoteTakeUi, actions: RecordBarActions, modifier: Modi
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Text(take.summary(), style = MaterialTheme.typography.titleSmall, modifier = Modifier.testTag("take_summary"))
+        // Tour 11, mo17 (« ✓ Remettre en rythme » smaller than on the card above; Opnieuw, Weghalen under Houden): the
+        // three words share one size, the same on every card (the longest of each place's words decides, ✓ included).
+        androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val labels = MaterialTheme.typography.labelLarge
+        val unit = (maxWidth - 16.dp) / 3.3f
+        val words = sharedWholeWordsSize(listOf(tr("Garder") to labels, tr("Refaire") to labels, tr("Enlever") to labels), unit - BUTTON_TEXT_ROOM, labels.fontSize.value * 0.72f)
+        val inTimeWords = sharedWholeWordsSize(listOf("✓ " + tr("Remettre en rythme") to labels), unit * 1.3f - BUTTON_TEXT_ROOM, labels.fontSize.value * 0.72f)
+        val size = if (words != null && inTimeWords != null) minOf(words, inTimeWords).sp else androidx.compose.ui.unit.TextUnit.Unspecified
+        val style = labels.copy(fontSize = size)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             Button(onClick = actions.keep, contentPadding = ButtonDefaults.TextButtonContentPadding, modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("take_keep")) {
-                WholeWordsText(tr("Garder"), textAlign = TextAlign.Center)
+                WholeWordsText(tr("Garder"), style = style, textAlign = TextAlign.Center)
             }
             if (take.canPutInTime) {
                 val inTime = take.strength != null
@@ -216,12 +286,13 @@ private fun DoneCard(take: NoteTakeUi, actions: RecordBarActions, modifier: Modi
                     modifier = Modifier.weight(1.3f).heightIn(min = 48.dp).testTag("take_in_time")
                         .semantics { if (inTime) contentDescription = tr("Remise en rythme") },
                 ) {
-                    WholeWordsText((if (inTime) "✓ " else "") + tr("Remettre en rythme"), textAlign = TextAlign.Center)
+                    WholeWordsText((if (inTime) "✓ " else "") + tr("Remettre en rythme"), style = style, textAlign = TextAlign.Center)
                 }
             }
             OutlinedButton(onClick = actions.redo, colors = ButtonDefaults.outlinedButtonColors(contentColor = Neon.TextPrimary), contentPadding = ButtonDefaults.TextButtonContentPadding, modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("take_redo")) {
-                WholeWordsText(if (take.source == TakeSource.CAPTURE) tr("Enlever") else tr("Refaire"), textAlign = TextAlign.Center)
+                WholeWordsText(if (take.source == TakeSource.CAPTURE) tr("Enlever") else tr("Refaire"), style = style, textAlign = TextAlign.Center)
             }
+        }
         }
         if (take.tuned) {
             // For pros: how far onto the sixteenths, and back as played (nothing was lost).

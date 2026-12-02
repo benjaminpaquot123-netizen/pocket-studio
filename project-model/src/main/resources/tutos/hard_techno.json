@@ -362,7 +362,7 @@
         },
         {
           "id": "make_fin",
-          "text": "À toi : crée la Fin : le kick, le rumble et les charleys.",
+          "text": "À toi : crée la Fin : le kick, le rumble, les charleys et la percussion.",
           "check": "part:Fin:less",
           "spot": "song.parts",
           "keep": "kick,rumble,hat,perc",
@@ -524,7 +524,7 @@
       "steps": [
         {
           "id": "formats",
-          "text": "WAV pour un DJ (la qualité studio), M4A pour tes amis (un fichier léger), pistes séparées pour un remix.",
+          "text": "WAV pour un DJ (la qualité studio), M4A pour tes amis (un fichier léger).",
           "levels": "p"
         },
         {

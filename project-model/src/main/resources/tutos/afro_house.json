@@ -367,8 +367,8 @@
       "steps": [
         {
           "id": "toms",
-          "text": "À toi : dans le Break, pad « Tom médium », touche les 4 cases du dernier temps.",
-          "textPro": "À toi : dans la partie « Break », pad « Tom médium », touche les 4 cases du dernier temps : un roulement de toms qui ramène le kick.",
+          "text": "À toi : dans le Break, pad « Tom médium », touche les 3 cases encore vides du dernier temps.",
+          "textPro": "À toi : dans la partie « Break », pad « Tom médium », touche les 3 cases encore vides du dernier temps : un roulement de toms qui ramène le kick.",
           "check": "fill",
           "spot": "rhythm.pattern",
           "target": "tom",

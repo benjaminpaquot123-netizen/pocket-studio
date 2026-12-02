@@ -1699,3 +1699,7 @@
 - 2026-12-01 23 h 50 : Benjamin : « Finalement, ne sors pas de BenStudio Test. L'objectif est de terminer 100 % des fautes qui sont en cours. » Choix : plus de BenStudio Test prévue ; on finit T2, RER, le lot de restes et CAP. Retour arrière : sur sa demande.
 - 2026-12-01 : BenStudio Test de nouveau voulue (Benjamin, réponse 1B), seulement après 100 % des défauts corrigés et CI verte ; avant l'envoi, de nouveaux parcours joués par les testeurs IA. Raison : demande de Benjamin. Retour arrière : ne pas la compiler.
 - 2026-12-01 : Benjamin « Je veux que tu fasses le plus toi-même » (réponse 1A) : après les corrections, le chef fait lui-même les nouveaux parcours des testeurs IA, le tour de testeurs, la compilation et l'envoi de la BenStudio Test ; les lots déjà ouverts (T2, RESTES2) finissent dans leurs discussions. Retour arrière : déléguer comme avant.
+- 2026-12-02 : coût du lot RESTES2 = 16,83 $ (au-dessus de 2 $) : quatre défauts bloqués et durs, longs à prouver ; les prochains lots de correction gardent 6 à 8 défauts d'une seule zone. Retour arrière : revenir à 8–15 si le coût par défaut redescend.
+- 2026-12-02 : coût du lot T2 = 39,18 $ (boucle JT-1 rejouée 20 fois pour prouver un même verdict) ; les lots du tuto gardent 6 à 8 défauts et une preuve rejouée 5 fois au plus. Retour arrière : 20 rejeux si un rouge va et vient.
+
+- 2026-12-02 : correctif RESTES2 a coûté 3,80 $ (> 2 $) pour 1 défaut sur 2 : un lot de correction de CI liste d'office les tests rouges dans ses fichiers permis. Retour arrière : revenir aux seuls fichiers de l'appli.

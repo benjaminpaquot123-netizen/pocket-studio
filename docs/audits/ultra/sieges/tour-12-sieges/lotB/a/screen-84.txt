@@ -1,0 +1,55 @@
+Écran 84 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 139,42
+texte « Pro » @ 306,42
+bouton « A » ▾ @ 381,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 142  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Batterie 16 pads » @ 79,186
+onglet « Voix Micro » @ 210,186
+onglet « Remix Séparer » @ 340,186
+bouton « 808 » ⋮ @ 477,186
+icône « Son » ♪ [coupé] @ 558,186
+image → @ 577,187
+texte « Partie : A » @ 67,249
+bouton « Accords » @ 109,321
+bouton « Basse en fantôme » @ 296,321
+texte « En rythme 50 % » [coupé] @ 480,321
+bouton « 808 · mesure 1/8 Encore 3 notes en pointillé, plus loin → Touche ici » @ 294,408
+texte « mes. » @ 69,471
+bouton « 1 » @ 321,483
+dessin [coupé] @ 69,523
+dessin @ 69,541
+dessin @ 69,563
+dessin @ 69,585
+dessin @ 69,607
+dessin @ 69,629
+dessin @ 69,651
+dessin @ 69,673
+texte « Do1 » @ 69,695
+dessin @ 69,717
+dessin @ 69,739
+dessin @ 69,761
+dessin @ 69,783
+dessin @ 69,805
+dessin [coupé] @ 69,823
+dessin [coupé] @ 321,673
+icône (liste) « Chapitres » @ 444,879
+texte « La 808 qui glisse Chapitre 5/16 · Étape 2/4 · Pro » @ 207,879
+icône ⌃ @ 531,879
+icône « À toi : crée la piste Basse (« Basse 808 », au piano roll). Mesure 1 : Sol1, puis Sol1 qui glisse vers Sol2. Mesure 2 : Mi♭1 qui glisse vers Si♭1 (la quinte), puis Mi♭1 qui glisse vers la mesure 3. « Copier » : la mesure 3 en Do. Mesure 4 : Ré2 tenu, puis le long glissé descendant vers Sol1. « Copier ». Lire » ⌃ @ 294,978
+icône ↶ « Annuler » @ 69,1062
+icône ↷ « Rétablir » [désactivé] @ 175,1062
+bouton ▶ « le morceau » @ 288,1062
+texte « 142 Tempo » @ 407,1062
+icône (trois points reliés) « Partager » @ 519,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

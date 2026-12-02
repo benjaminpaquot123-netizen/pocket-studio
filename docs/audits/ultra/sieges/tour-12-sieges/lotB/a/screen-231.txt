@@ -1,0 +1,38 @@
+Écran 231 (588x1278)
+icône (dossier ouvert) ✓ « Mon morceau Sauvegardé » @ 178,42
+texte « Pro » @ 384,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 142  BPM » @ 73,114
+icône « Intro mes. 1/124 » ▾ @ 228,114
+bouton (flèches en boucle) [état « désactivé »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+bouton « Tout le morceau » [désactivé, coupé, sélectionné] @ 149,148
+bouton « Une partie » [désactivé, coupé] @ 342,148
+bouton « Une sélection » [désactivé] @ 136,210
+bouton « Sans les envois (réverbe et écho à part) » [désactivé, sélectionné] @ 268,294
+bouton « ? » @ 63,360
+texte « Toutes les pistes ont la même longueur et partent du début : posées dans un autre logiciel, elles redonnent le mix. » @ 294,434
+texte « Infos du fichier » @ 116,502
+champ « Artiste » contenu «  » [désactivé] @ 294,578
+texte « Titre, tempo et tonalité viennent du projet. » @ 232,652
+bouton « Choisir une pochette » [désactivé] @ 185,714
+texte « Piste2-accords (3/6) · 37 % » @ 181,777
+dessin [à 36 %] @ 294,816
+bouton « Annuler » @ 294,876
+texte « Recommencer le tuto » @ 294,990
+icône ↶ « Annuler » @ 69,1062
+icône ↷ « Rétablir » [désactivé] @ 175,1062
+bouton ▶ « le morceau » @ 288,1062
+texte « 142 Tempo » @ 407,1062
+icône (trois points reliés) « Partager » @ 519,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

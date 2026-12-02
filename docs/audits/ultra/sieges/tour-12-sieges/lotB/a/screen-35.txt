@@ -1,0 +1,68 @@
+Écran 35 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 139,42
+texte « Pro » @ 306,42
+bouton « A » ▾ @ 381,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 142  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Batterie 16 pads » [sélectionné] @ 81,183
+onglet « Voix Micro » @ 215,183
+onglet « Remix Séparer » @ 345,183
+bouton + «  Piste » @ 493,183
+image → @ 577,184
+texte « Partie : A » @ 67,243
+texte « Mesure 2/2 » [coupé] @ 112,268
+texte « Kick » @ 80,287
+bouton « 1 » [état « vide »] @ 70,357
+bouton [état « vide »] @ 133,357
+bouton [état « coup, force 100 % »] @ 197,358
+bouton [état « vide »] @ 261,358
+bouton « 2 » [état « vide »] @ 325,358
+bouton [état « vide »] @ 389,358
+bouton [état « vide »] @ 453,358
+bouton [état « coup, force 100 % »] @ 517,358
+bouton « 3 » [état « vide »] @ 70,436
+bouton [état « vide »] @ 133,436
+bouton [état « vide »] @ 197,437
+bouton [état « vide »] @ 261,437
+bouton « 4 » [état « vide »] @ 325,437
+bouton [état « vide »] @ 389,437
+bouton [état « vide »] @ 453,437
+bouton [état « vide »] @ 517,437
+bouton « Coups » [sélectionné] @ 100,522
+bouton « Roulements » @ 249,522
+bouton « Place » @ 394,522
+bouton « Hauteur » [coupé] @ 499,522
+texte « Remplir » @ 77,606
+texte « tout » @ 152,606
+texte « 1/2 » @ 227,606
+texte « 1/4 » @ 302,606
+texte « Décalage » [coupé] @ 95,673
+texte « ⇠ » [coupé] @ 179,664
+texte « ⇢ » [coupé] @ 254,664
+texte « Effacer » [coupé] @ 342,664
+texte « Le kick Chapitre 3/16 · Fait · Pro » @ 207,729
+icône (liste) « Chapitres » @ 444,729
+icône ⌄ @ 531,729
+image (coupe) @ 57,860
+texte « Bravo, chapitre fini ! » @ 194,819
+texte « Écoute ton morceau tel qu'il est maintenant, puis passe au chapitre suivant : « Charleys et percussions ». » @ 319,874
+icône ← @ 57,975
+bouton ▶ «  Écouter mon morceau » @ 176,975
+bouton ▶ «  Écouter l'exemple » @ 334,975
+bouton → « Chapitre suivant  » @ 492,975
+icône ↶ « Annuler » @ 69,1062
+icône ↷ « Rétablir » [désactivé] @ 175,1062
+bouton ▶ « le morceau » @ 288,1062
+texte « 142 Tempo » @ 407,1062
+icône (trois points reliés) « Partager » @ 519,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

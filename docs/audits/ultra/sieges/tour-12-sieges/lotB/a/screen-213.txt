@@ -1,0 +1,40 @@
+Écran 213 (588x1278)
+icône (dossier ouvert) ✓ « Mon morceau Sauvegardé » @ 178,42
+texte « Pro » @ 384,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 142  BPM » @ 73,114
+icône « Intro mes. 1/124 » ▾ @ 228,114
+bouton (flèches en boucle) [état « désactivé »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+texte « Fondu de fin » @ 104,158
+bouton « Aucun » @ 100,221
+bouton « Court (3 s) » [sélectionné] @ 246,221
+bouton « Long (8 s) » @ 410,221
+bouton « Avancé Piste par piste · FLAC · MIDI · 48 kHz · 24 bits » ⌃ @ 294,306
+bouton « ? » @ 267,377
+bouton « Piste par piste » @ 139,392
+bouton « FLAC (sans perte, léger) » @ 190,473
+bouton « Sans limiteur (pour le mastering) » @ 234,554
+bouton « Fichier final 48 kHz · 24 bits » ⌄ @ 272,639
+bouton « ? » @ 524,639
+bouton (touches de piano) « Créer le fichier MIDI des notes (tout le morceau) » › @ 294,731
+bouton « Créer le fichier du morceau » @ 294,821
+texte « Sauvegardé dans Musique › BenStudio : Mon-morceau-20261202-191444.wav » @ 294,896
+texte « ✓ Prêt à partager » [coupé] @ 132,944
+texte « Recommencer le tuto » @ 294,990
+icône ↶ « Annuler » @ 69,1062
+icône ↷ « Rétablir » [désactivé] @ 175,1062
+bouton ▶ « le morceau » @ 288,1062
+texte « 142 Tempo » @ 407,1062
+icône (trois points reliés) « Partager » @ 519,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

@@ -1,0 +1,36 @@
+Écran 96 (588x1278)
+texte « Effets · 808 » @ 150,60
+texte « Effets en place : 0 sur 8 » @ 171,123
+bouton + «   Ajouter un effet » @ 294,180
+texte « « Croustillant » règle aussi : » @ 194,246
+texte « Saleté » @ 266,279
+texte « 40 % » @ 509,279
+curseur [état « 40 % », à 40 %, poignée @ 249,333] @ 294,333
+texte « Ambiances toutes prêtes » @ 179,406
+bouton « ? » @ 328,405
+bouton « Pour : Basse » [sélectionné] @ 140,475
+bouton ★ « Favoris » @ 312,475
+bouton « Ambiance » @ 466,475
+bouton « Acide » @ 172,559
+bouton « Techno » @ 298,559
+bouton « DnB » @ 416,559
+bouton « Dubstep » [coupé] @ 504,559
+texte « Style : » @ 80,559
+bouton « Basse grasse » @ 144,643
+bouton « Growl » @ 302,643
+bouton « Wob dubstep » @ 143,715
+bouton « Reese DnB » @ 324,715
+bouton « Pompe EDM » @ 138,787
+bouton « Pompe » @ 294,787
+bouton « Croustillant » [sélectionné] @ 448,787
+bouton « Distorsion » @ 129,859
+bouton « Sans effet » @ 292,859
+texte « Juste un peu de grain pour donner du mordant. » @ 258,943
+icône ☆ @ 501,943
+texte « Garde le doigt sur une ambiance pour l'écouter ; lâche, le son revient. » @ 294,1018
+bouton « ? » @ 251,1078
+texte « Pad XY, haut-bas : » @ 136,1078
+bouton « Espace » [coupé, sélectionné] @ 113,1129
+bouton « Saleté » [coupé] @ 240,1129
+bouton « Mouvement » [coupé] @ 391,1129
+texte « Fermer » @ 482,1206

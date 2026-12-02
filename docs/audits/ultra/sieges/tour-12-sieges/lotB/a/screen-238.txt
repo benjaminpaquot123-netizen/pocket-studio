@@ -1,0 +1,7 @@
+Écran 238 (588x1278)
+texte « Partager le morceau · Mon-morceau-01-batterie-20261202-191540.wav, Mon-morceau-02-synthe-20261202-191543.wav, Mon-morceau-03-piste2-accords-20261202-191546.wav, Mon-morceau-04-piste3-m-lodie-20261202-191551.wav, Mon-morceau-05-reverbe-20261202-191554.wav, Mon-morceau-06-echo-20261202-191556.wav » @ 294,460
+bouton « WhatsApp » @ 294,543
+bouton « Messages » @ 294,615
+bouton « Gmail » @ 294,687
+bouton « Drive » @ 294,759
+bouton « Files » @ 294,831

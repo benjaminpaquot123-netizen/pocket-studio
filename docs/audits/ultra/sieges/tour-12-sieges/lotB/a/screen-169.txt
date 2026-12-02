@@ -1,0 +1,38 @@
+Écran 169 (588x1278)
+dessin @ 294,36
+texte « Effets du pad » @ 239,108
+texte « Fermer » @ 509,108
+bouton « Pad 1 · Kick » [sélectionné] @ 107,189
+bouton « Pad 2 · Kick 2 » @ 293,189
+bouton « Pad 3 · Caisse » @ 121,261
+bouton « Pad 4 · Caisse 2 » @ 334,261
+bouton « Pad 5 · Clap » @ 109,333
+bouton « Pad 6 · Charley » @ 305,333
+bouton « Pad 7 · Charley ouvert » @ 160,405
+bouton « Pad 8 · Tom grave » @ 421,405
+bouton « Pad 9 · Tom médium » @ 152,477
+bouton « Pad 10 · Tom aigu » @ 404,477
+bouton « Pad 11 · Rim » @ 108,549
+bouton « Pad 12 · Cowbell » @ 310,549
+bouton « Pad 13 · Cymbale » @ 136,621
+bouton « Pad 14 · Shaker » @ 360,621
+bouton « Pad 15 · Conga » @ 124,693
+bouton « Pad 16 · Zap » @ 319,693
+texte « Effets · pad 1 (Kick) » @ 121,759
+texte « Effets en place : 0 sur 8 » @ 144,804
+texte « Aucun pour l'instant : ajoute un effet, ou touche une ambiance toute prête. » @ 294,852
+bouton + «   Ajouter un effet » @ 294,921
+texte « Ambiances toutes prêtes » @ 152,994
+bouton « ? » @ 301,993
+bouton « Pour : Kick » [sélectionné] @ 104,1063
+bouton ★ « Favoris » @ 268,1063
+bouton « Ambiance » @ 427,1063
+bouton « Couleur » [coupé] @ 538,1063
+bouton « Acide » @ 145,1147
+bouton « Techno » @ 271,1147
+bouton « DnB » @ 389,1147
+bouton « Dubstep » [coupé] @ 504,1147
+texte « Style : » @ 53,1147
+bouton « Punch » @ 81,1231
+bouton « Pompe EDM » @ 235,1231
+bouton « Croustillant » @ 415,1231

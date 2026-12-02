@@ -1,0 +1,47 @@
+Écran 184 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 178,42
+texte « Pro » @ 384,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 142  BPM » @ 73,114
+icône « Intro mes. 1/124 » ▾ @ 228,114
+bouton (flèches en boucle) [état « désactivé »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+texte « Mélodie » @ 113,169
+texte « Vider » @ 416,186
+icône (poubelle) @ 510,186
+texte « Filtre Coupure » @ 113,206
+texte « Ouvre (brillant) ou ferme (sourd) le son : le balayage de filtre. » @ 402,271
+bouton (curseurs) «  Voir le réglage » @ 168,357
+bouton « Boucle » @ 102,438
+bouton « Par partie » [sélectionné] @ 245,438
+bouton « Morceau » @ 397,438
+bouton « Sur 2 mesures. » [sélectionné] @ 292,519
+texte « Pour : Mélodie » @ 111,519
+bouton « Sur toute la partie · 4 mes. » @ 201,600
+texte « Pas de la partie B (chaque partie a les siens). » @ 248,658
+texte « Pour changer ce réglage sur une partie du morceau (plus fort au début…), choisis « Morceau ». » @ 294,708
+texte « Lisser » @ 405,780
+bouton (pinceau) « Dessiner » [sélectionné] @ 124,780
+bouton (courbe) « Ligne » @ 281,780
+icône (loupe −) [désactivé, coupé] @ 78,829
+icône (loupe +) [coupé] @ 178,829
+icône (liste) « Chapitres » @ 444,879
+texte « Les effets Chapitre 13/16 · Étape 3/3 · Pro » @ 207,879
+icône ⌃ @ 531,879
+icône « À toi : automatise le filtre du piano sur l'Intro : « Automatiser un réglage », « Mélodie », « Filtre (balayage) », « Par partie », et une courbe qui monte du début à la fin de l'Intro : le piano sort du brouillard. Lire » ⌃ @ 294,978
+icône ↶ « Annuler » @ 69,1062
+icône ↷ « Rétablir » [désactivé] @ 175,1062
+bouton ▶ « le morceau » @ 288,1062
+texte « 142 Tempo » @ 407,1062
+icône (trois points reliés) « Partager » @ 519,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

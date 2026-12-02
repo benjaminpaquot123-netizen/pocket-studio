@@ -1,0 +1,67 @@
+Écran 240 (588x1278)
+icône (dossier ouvert) ✓ « Mon morceau Sauvegardé » @ 178,42
+texte « Pro » @ 384,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 142  BPM » @ 73,114
+icône « Intro mes. 1/124 » ▾ @ 228,114
+bouton (flèches en boucle) [état « désactivé »] @ 462,114
+bouton « ? » @ 543,114
+onglet « Ligne du temps » @ 125,186
+onglet « Parties » [sélectionné] @ 286,186
+texte « Touche une partie pour régler sa longueur ; ▶ écoute le morceau à partir d'elle. » [coupé] @ 294,234
+icône ▶ @ 78,306
+texte « B · Intro 8 mes. » @ 222,306
+icône − [désactivé] @ 366,306
+icône + [désactivé] @ 438,306
+icône ⋮ @ 510,306
+icône ▶ @ 78,402
+texte « A · Refrain 16 mes. » @ 222,402
+icône − [désactivé] @ 366,402
+icône + [désactivé] @ 438,402
+icône ⋮ @ 510,402
+icône ▶ @ 78,498
+texte « C · Couplet 30 mes. » @ 222,498
+icône − [désactivé] @ 366,498
+icône + [désactivé] @ 438,498
+icône ⋮ @ 510,498
+icône ▶ @ 78,594
+texte « D · Pré-refrain 2 mes. » @ 222,594
+icône − [désactivé] @ 366,594
+icône + [désactivé] @ 438,594
+icône ⋮ @ 510,594
+icône ▶ @ 78,690
+texte « A · Refrain 16 mes. » @ 222,690
+icône − [désactivé] @ 366,690
+icône + [désactivé] @ 438,690
+icône ⋮ @ 510,690
+icône ▶ @ 78,786
+texte « C · Couplet 30 mes. » @ 222,786
+icône − [désactivé] @ 366,786
+icône + [désactivé] @ 438,786
+icône ⋮ @ 510,786
+icône ▶ @ 78,882
+texte « D · Pré-refrain 2 mes. » @ 222,882
+icône − [désactivé] @ 366,882
+icône + [désactivé] @ 438,882
+icône ⋮ @ 510,882
+icône ▶ [coupé] @ 78,945
+texte « A · Refrain 16 mes. » [coupé] @ 222,945
+icône − [désactivé, coupé] @ 366,951
+icône + [désactivé, coupé] @ 438,951
+icône ⋮ [coupé] @ 510,951
+texte « Recommencer le tuto » @ 294,990
+icône ↶ « Annuler » @ 69,1062
+icône ↷ « Rétablir » [désactivé] @ 175,1062
+bouton ▶ « le morceau » @ 288,1062
+texte « 142 Tempo » @ 407,1062
+icône (trois points reliés) « Partager » @ 519,1062
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

@@ -1,0 +1,4 @@
+Écran 225 (588x1278)
+texte « Avec ou sans les envois » @ 240,528
+texte « Avec les envois, chaque piste garde sa réverbe et son écho. Sans, ils sont dans des fichiers à part : tu les règles toi-même dans l'autre logiciel. » @ 294,621
+texte « Compris » @ 489,738

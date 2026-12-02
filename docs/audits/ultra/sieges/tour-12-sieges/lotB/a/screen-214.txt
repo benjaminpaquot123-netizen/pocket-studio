@@ -1,0 +1,4 @@
+Écran 214 (588x1278)
+texte « Fichier final » @ 137,513
+texte « Comment le fichier est fabriqué : fréquence et bits (48 kHz, 24 bits suffit presque toujours), la partie exportée, les fondus et silences au début et à la fin, et les infos (artiste, pochette). » @ 294,621
+texte « Compris » @ 489,753

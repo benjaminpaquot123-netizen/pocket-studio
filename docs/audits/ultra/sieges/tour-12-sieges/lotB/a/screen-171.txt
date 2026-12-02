@@ -1,0 +1,37 @@
+Écran 171 (588x1278)
+dessin @ 294,36
+texte « Effets du pad » @ 239,108
+texte « Fermer » @ 509,108
+texte « Joue dans : » [coupé] @ 77,159
+bouton « Tout » [coupé, sélectionné] @ 186,164
+bouton « A · Refrain » [coupé] @ 321,164
+bouton « B · Intro » [coupé] @ 472,164
+bouton « C · Couplet » [coupé] @ 554,164
+texte « Un effet peut ne jouer que dans certaines parties : touche ses lettres. » @ 294,220
+bouton + «   Ajouter un effet » @ 294,289
+bouton « ? » @ 301,361
+texte « Ambiances toutes prêtes » @ 152,362
+bouton « Pour : Caisse » [sélectionné] @ 116,431
+bouton ★ « Favoris » @ 292,431
+bouton « Ambiance » @ 451,431
+bouton « Couleur » [coupé] @ 550,431
+texte « Style : » @ 53,515
+bouton « Acide » @ 145,515
+bouton « Techno » @ 271,515
+bouton « DnB » @ 389,515
+bouton « Dubstep » [coupé] @ 504,515
+bouton « Punch » @ 81,599
+bouton « Pompe EDM » @ 235,599
+bouton « Croustillant » @ 415,599
+bouton « Lo-Fi Tape » @ 103,671
+bouton « Petite pièce » @ 275,671
+bouton « Grondement » @ 457,671
+bouton « Sans effet » @ 100,743
+texte « Touche une ambiance pour l'essayer : tu peux toujours revenir avec Annuler. » @ 294,818
+texte « Garde le doigt sur une ambiance pour l'écouter ; lâche, le son revient. » @ 294,884
+texte « Pad XY, haut-bas : » @ 109,944
+bouton « ? » @ 224,944
+bouton « Espace » [sélectionné] @ 86,1014
+bouton « Saleté » @ 213,1014
+bouton « Mouvement » @ 364,1014
+texte « ↑ Lointain » @ 294,1074

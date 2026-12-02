@@ -1,0 +1,2 @@
+route=dialogue:« Avec ou sans les envois »
+nouvelle=1

@@ -1,0 +1,57 @@
+Écran 116 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 139,42
+texte « Pro » @ 306,42
+bouton « A » ▾ @ 381,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 142  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Remix Séparer » @ 86,186
+bouton « 808 » @ 204,186
+bouton « Accords Cordes » @ 321,186
+bouton « Mélodie Piano FM » ⋮ @ 481,186
+image ← @ 10,187
+image → @ 577,187
+texte « Partie : A » @ 67,249
+bouton « Mélodie · mesure 4/8 Encore 1 note en pointillé à toucher » @ 294,306
+texte « mes. » @ 69,363
+bouton « 4 » @ 321,375
+dessin @ 69,419
+dessin @ 69,441
+dessin @ 69,463
+dessin @ 69,485
+dessin @ 69,507
+dessin @ 69,529
+dessin @ 69,551
+texte « Do4 » @ 69,573
+dessin @ 69,595
+dessin @ 69,617
+dessin @ 69,639
+dessin @ 69,661
+dessin @ 69,683
+dessin @ 69,705
+dessin @ 69,727
+dessin @ 69,749
+dessin @ 69,771
+dessin @ 69,793
+dessin @ 69,815
+texte « Do3 » [coupé] @ 69,828
+dessin [coupé] @ 321,619
+icône (liste) « Chapitres » @ 444,879
+texte « La mélodie Chapitre 7/16 · Étape 2/2 · Pro » @ 207,879
+icône ⌃ @ 531,879
+icône « À toi : crée la piste Mélodie (un piano) : Sol, Si♭ | Ré, Si♭, La | (la mesure 1, « Copier ») | Ré, Fa♯, Sol tenu. Elle reste dans la gamme sans suivre les accords ; le Fa♯ de la mesure 4 tombe sur Ré majeur. Lire » ⌃ @ 294,978
+icône ↶ « Annuler » @ 69,1062
+icône ↷ « Rétablir » [désactivé] @ 175,1062
+bouton ▶ « le morceau » @ 288,1062
+texte « 142 Tempo » @ 407,1062
+icône (trois points reliés) « Partager » @ 519,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

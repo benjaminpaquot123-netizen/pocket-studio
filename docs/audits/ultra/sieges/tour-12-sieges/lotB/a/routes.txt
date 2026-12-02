@@ -1,0 +1,29 @@
+launch
+dialogue:mode_step
+dialogue:tuto_chooser
+tab_Sons
+dialogue:tempo_sheet
+dialogue:tuto_key_sheet
+dialogue:roll_menu
+help_labels
+tuto_panel/tab_Sons
+dialogue:effects_box_2
+dialogue:tuto_ticked_toast
+mixer/tab_Mix
+tab_Mix
+tab_Structure
+tuto_panel/tab_Structure
+dialogue:effects_box_5
+dialogue:pad_sheet
+dialogue:effects_box_6
+dialogue:automation_picker
+automation/tab_Mix
+dialogue:share_sheet
+dialogue:share_progress
+dialogue:« Partager mon morceau · Mon-mor »
+dialogue:share_bilan
+dialogue:« Fichier final »
+dialogue:« Piste par piste »
+dialogue:« Avec ou sans les envois »
+dialogue:« Partager le morceau · Mon-morc »
+session/tab_Structure

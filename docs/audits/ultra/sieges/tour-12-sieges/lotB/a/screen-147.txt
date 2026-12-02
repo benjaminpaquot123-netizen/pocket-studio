@@ -1,0 +1,45 @@
+Écran 147 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 178,42
+texte « Pro » @ 384,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 142  BPM » @ 73,114
+icône « Intro mes. 1/72 » ▾ @ 221,114
+bouton (flèches en boucle) [état « désactivé »] @ 462,114
+bouton « ? » @ 543,114
+onglet « Ligne du temps » @ 125,186
+onglet « Parties » [sélectionné] @ 286,186
+texte « Touche une partie pour régler sa longueur ; ▶ écoute le morceau à partir d'elle. » [coupé] @ 294,234
+icône ▶ @ 78,306
+texte « B · Intro × 1  ·  8 mes. » @ 222,306
+icône − [désactivé] @ 366,306
+icône + @ 438,306
+icône ⋮ @ 510,306
+icône ▶ [coupé] @ 78,379
+texte « A · Refrain × 1  ·  8 mes. » [coupé] @ 222,379
+icône − [désactivé, coupé] @ 366,385
+icône + [coupé] @ 438,385
+icône ⋮ [coupé] @ 510,385
+icône (liste) « Chapitres » @ 444,447
+texte « Range tes parties Chapitre 11/16 · Étape 2/2 · Pro » @ 207,447
+icône ⌄ @ 531,447
+texte « À toi : donne à chaque partie sa durée : Intro 8 mesures, Refrain 16, Couplet 30, Pré-refrain 2, et l'Outro 4. Touche une partie, puis sous « Longueur », tape le nombre de mesures et « OK ». « Donner les durées conseillées » le fait d'un coup. » @ 294,618
+texte « ▸ Pourquoi ? » @ 294,750
+bouton ⊕ «   Donner les durées conseillées » @ 294,813
+bouton (œil) «  Montre-moi » @ 294,897
+icône ← «  Précédent » @ 107,978
+icône « Suivant  » → @ 493,978
+icône ↶ « Annuler » @ 69,1062
+icône ↷ « Rétablir » [désactivé] @ 175,1062
+bouton ▶ « le morceau » @ 288,1062
+texte « 142 Tempo » @ 407,1062
+icône (trois points reliés) « Partager » @ 519,1062
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

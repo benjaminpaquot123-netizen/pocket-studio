@@ -1,0 +1,64 @@
+Écran 56 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 139,42
+texte « Pro » @ 306,42
+bouton « A » ▾ @ 381,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 142  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Batterie 16 pads » [sélectionné] @ 81,183
+onglet « Voix Micro » @ 215,183
+onglet « Remix Séparer » @ 345,183
+bouton + «  Piste » @ 493,183
+image → @ 577,184
+texte « Partie : A » @ 67,243
+bouton « Suivre » [coupé] @ 99,278
+texte « Mesure 2/2 » @ 112,337
+texte « Charley · Encore 1 case en pointillé ici » @ 255,366
+bouton « 1 » [état « coup, force 100 % »] @ 70,436
+bouton [état « vide »] @ 133,436
+bouton [état « vide »] @ 197,437
+bouton [état « coup, force 100 % »] @ 261,437
+bouton « 2 » [état « vide »] @ 325,437
+bouton [état « vide »] @ 389,437
+bouton [état « coup, force 100 % »] @ 453,437
+bouton [état « vide »] @ 517,437
+bouton « 3 » [état « coup, force 100 % »] @ 70,515
+bouton [état « vide »] @ 133,515
+bouton « ×3 » [état « coup, force 100 %, 3 répétitions »] @ 197,516
+bouton « ×3 » [état « coup, force 100 %, 3 répétitions »] @ 261,516
+bouton « 4 » [état « vide, en pointillé : appui long »] @ 325,516
+bouton [état « vide »] @ 389,516
+bouton [état « coup, force 100 % »] @ 453,516
+bouton [état « vide »] @ 517,516
+bouton « Coups » [sélectionné] @ 100,601
+bouton « Roulements » @ 249,601
+bouton « Place » @ 394,601
+bouton « Hauteur » [coupé] @ 499,601
+texte « tout » @ 152,685
+texte « 1/2 » @ 227,685
+texte « 1/4 » @ 302,685
+texte « Remplir » @ 77,685
+texte « ⇠ » @ 179,757
+texte « ⇢ » @ 254,757
+texte « Effacer » @ 342,757
+texte « Décalage » @ 95,757
+texte « Vider · Mesure 2 » [coupé] @ 138,815
+icône (liste) « Chapitres » @ 444,879
+texte « Charleys et percussions Chapitre 4/16 · Étape 1/4 · Pro » @ 207,879
+icône ⌃ @ 531,879
+icône « À toi : sur le pad « Charley », le 3-3-2 des 2 mesures (cases 1, 4, 7, 9, 12, 15) et les cases en pointillé de la fin de la mesure 2. Puis mesure 2 : cases 11 et 12, appui long sur chacune, « Roulement » ×3 ; case 13, « Triolet » › « 3 sur 2 cases » : deux petites rafales et un triolet juste avant de reboucler. Lire » ⌃ @ 294,978
+icône ↶ « Annuler » @ 69,1062
+icône ↷ « Rétablir » [désactivé] @ 175,1062
+bouton ▶ « le morceau » @ 288,1062
+texte « 142 Tempo » @ 407,1062
+icône (trois points reliés) « Partager » @ 519,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

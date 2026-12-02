@@ -1,0 +1,1334 @@
+#0 SIEGE lang=fr device=phone font=100 mode=pro theme=- fresh=non gestes.max=300 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=3.9 simule_s=2.4 jvm_s=9.5 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE 08e5bd9dc0 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 485 1164
+#1 DOIGT scroll_hint « ↓ 4 autres »
+#2 ROUTE launch | MODE pro | EMPREINTE b3df506ef9 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > glisse 294 1000 294 400
+#2 DOIGT launch_padlive « Pad Live »
+#3 ROUTE launch | MODE pro | EMPREINTE 5c1049907f | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 294 994
+#3 DOIGT launch_learn « J'apprends »
+#4 ROUTE dialogue:mode_step | MODE pro | EMPREINTE 63503b6177 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 294 1161
+#4 DOIGT mode_card_pro « Pro »
+#5 ROUTE dialogue:tuto_chooser | MODE pro | EMPREINTE c127b1ae50 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > glisse 294 1150 294 250
+#5 DOIGT tuto_style_house « House »
+#6 ROUTE dialogue:tuto_chooser | MODE pro | EMPREINTE 6bd804ab98 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > glisse 294 1150 294 250
+#6 DOIGT tuto_style_dubstep « Dubstep »
+#7 ROUTE dialogue:tuto_chooser | MODE pro | EMPREINTE 9a7859b0cd | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 > glisse 294 1150 294 250
+#7 DOIGT tuto_style_neurofunk « Neurofunk »
+#8 ROUTE dialogue:tuto_chooser | MODE pro | EMPREINTE 307430e030 | project=projet-1 no tuto
+#8 SON Son : rien ne joue.
+#8 > touche 294 703
+#8 DOIGT tuto_style_drill « Drill »
+#9 ROUTE tab_Sons | MODE pro | EMPREINTE 6c3dd0a861 | project=p-8b094888 tuto=drill/Pro active=true step=ref done=0 chapters=- playing=false
+#9 SON Son : rien ne joue.
+#9 LAYOUT TARGET « ▸ Pourquoi ? » 364 x 20 dp (touch 364 x 48)
+#9 > touche 294 894
+#9 DOIGT tuto_listen «  Écouter l'exemple »
+#10 ROUTE tab_Sons | MODE pro | EMPREINTE aae81d1338 | project=p-8b094888 tuto=drill/Pro active=true step=ref done=0 chapters=- playing=false
+#10 SON Son : l'exemple du tuto joue (encore 7 s).
+#10 > touche 236 708
+#10 DOIGT tuto_kit_download « Télécharger le kit Drill (3 Mo) »
+#11 ROUTE tab_Sons | MODE pro | EMPREINTE 77e5665dab | project=p-8b094888 tuto=drill/Pro active=true step=ref done=1 chapters=- playing=false
+#11 SON Son : l'exemple du tuto joue (encore 6 s).
+#11 > touche 448 978
+#11 DOIGT tuto_next_big « Étape suivante  »
+#12 ROUTE tab_Sons | MODE pro | EMPREINTE b2798cc387 | project=p-8b094888 tuto=drill/Pro active=true step=tempo done=1 chapters=- playing=false
+#12 SON Son : rien ne joue.
+#12 > touche 73 114
+#12 DOIGT top_tempo « Tempo : 120 BPM »
+#13 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE 5cd6c1b681 | project=p-8b094888 tuto=drill/Pro active=true step=tempo done=1 chapters=- playing=false
+#13 SON Son : rien ne joue.
+#13 LAYOUT OVERLAP « Tempo » over the touchable « Fermer la feuille » (73 x 28 dp)
+#13 LAYOUT OVERLAP « ? » over the touchable « Fermer la feuille » (7 x 15 dp)
+#13 LAYOUT OVERLAP « Fermer » over the touchable « Fermer la feuille » (48 x 20 dp)
+#13 LAYOUT OVERLAP « 120 » over the touchable « Fermer la feuille » (86 x 53 dp)
+#13 LAYOUT OVERLAP «  BPM » over the touchable « Fermer la feuille » (39 x 24 dp)
+#13 LAYOUT OVERLAP « Entre 40 et 300 » over the touchable « Fermer la feuille » (104 x 20 dp)
+#13 LAYOUT OVERLAP « 70 » over the touchable « Fermer la feuille » (21 x 19 dp)
+#13 LAYOUT OVERLAP « 90 » over the touchable « Fermer la feuille » (21 x 19 dp)
+#13 LAYOUT OVERLAP « 120 » over the touchable « Fermer la feuille » (32 x 19 dp)
+#13 LAYOUT OVERLAP « 140 » over the touchable « Fermer la feuille » (32 x 19 dp)
+#13 LAYOUT OVERLAP « 174 » over the touchable « Fermer la feuille » (32 x 19 dp)
+#13 LAYOUT OVERLAP « ½ » over the touchable « Fermer la feuille » (14 x 24 dp)
+#13 LAYOUT OVERLAP « ×2 » over the touchable « Fermer la feuille » (21 x 24 dp)
+#13 LAYOUT OVERLAP « 1 » over the touchable « Fermer la feuille » (14 x 27 dp)
+#13 LAYOUT OVERLAP « 2 » over the touchable « Fermer la feuille » (14 x 27 dp)
+#13 LAYOUT OVERLAP « 3 » over the touchable « Fermer la feuille » (14 x 27 dp)
+#13 LAYOUT OVERLAP « 4 » over the touchable « Fermer la feuille » (14 x 27 dp)
+#13 LAYOUT OVERLAP « 5 » over the touchable « Fermer la feuille » (14 x 27 dp)
+#13 LAYOUT OVERLAP « 6 » over the touchable « Fermer la feuille » (14 x 27 dp)
+#13 LAYOUT OVERLAP « 7 » over the touchable « Fermer la feuille » (14 x 27 dp)
+#13 LAYOUT OVERLAP « 8 » over the touchable « Fermer la feuille » (14 x 27 dp)
+#13 LAYOUT OVERLAP « 9 » over the touchable « Fermer la feuille » (14 x 27 dp)
+#13 LAYOUT OVERLAP « 0 » over the touchable « Fermer la feuille » (14 x 27 dp)
+#13 LAYOUT OVERLAP « OK » over the touchable « Fermer la feuille » (33 x 27 dp)
+#13 LAYOUT OVERLAP « Taper en rythme » over the touchable « Fermer la feuille » (128 x 24 dp)
+#13 LAYOUT OVERLAP « Touche ici à chaque temps : le tempo suit. » over the touchable « Fermer la feuille » (254 x 18 dp)
+#13 > touche 111 852
+#13 DOIGT tempo_key_1 « 1 »
+#14 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE 8aa793c97e | project=p-8b094888 tuto=drill/Pro active=true step=tempo done=1 chapters=- playing=false
+#14 SON Son : rien ne joue.
+#14 LAYOUT OVERLAP « 1 » over the touchable « Fermer la feuille » (29 x 53 dp)
+#14 > touche 111 939
+#14 DOIGT tempo_key_4 « 4 »
+#15 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE bcd10c9175 | project=p-8b094888 tuto=drill/Pro active=true step=tempo done=1 chapters=- playing=false
+#15 SON Son : rien ne joue.
+#15 LAYOUT OVERLAP « 14 » over the touchable « Fermer la feuille » (57 x 53 dp)
+#15 > touche 294 852
+#15 DOIGT tempo_key_2 « 2 »
+#16 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE ca49abdc11 | project=p-8b094888 tuto=drill/Pro active=true step=tempo done=1 chapters=- playing=false
+#16 SON Son : rien ne joue.
+#16 LAYOUT OVERLAP « 142 » over the touchable « Fermer la feuille » (86 x 53 dp)
+#16 > touche 477 1113
+#16 DOIGT tempo_key_ok « OK »
+#17 ROUTE tab_Sons | MODE pro | EMPREINTE 07770d9e75 | project=p-8b094888 tuto=drill/Pro active=true step=tempo done=2 chapters=- playing=false
+#17 SON Son : rien ne joue.
+#17 > touche 448 975
+#17 DOIGT tuto_next_big « Étape suivante  »
+#18 ROUTE tab_Sons | MODE pro | EMPREINTE 69a51d122a | project=p-8b094888 tuto=drill/Pro active=true step=key done=2 chapters=- playing=false
+#18 SON Son : rien ne joue.
+#18 > touche 294 811
+#18 DOIGT tuto_do « Y aller »
+#19 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE bdd02f2ca8 | project=p-8b094888 tuto=drill/Pro active=true step=key done=2 chapters=- playing=false
+#19 SON Son : rien ne joue.
+#19 LAYOUT OVERLAP « Tonalité du morceau » over the touchable « Fermer la feuille » (215 x 28 dp)
+#19 LAYOUT OVERLAP « Tonalité du morceau : aucune » over the touchable « Fermer la feuille » (195 x 20 dp)
+#19 LAYOUT OVERLAP « Gamme » over the touchable « Fermer la feuille » (52 x 20 dp)
+#19 LAYOUT OVERLAP « Majeure » over the touchable « Fermer la feuille » (61 x 24 dp)
+#19 LAYOUT OVERLAP « Mineure » over the touchable « Fermer la feuille » (62 x 24 dp)
+#19 LAYOUT OVERLAP « Dorienne » over the touchable « Fermer la feuille » (68 x 24 dp)
+#19 LAYOUT OVERLAP « Penta mineure » over the touchable « Fermer la feuille » (108 x 24 dp)
+#19 LAYOUT OVERLAP « Penta majeure » over the touchable « Fermer la feuille » (108 x 24 dp)
+#19 LAYOUT OVERLAP « Blues » over the touchable « Fermer la feuille » (42 x 24 dp)
+#19 LAYOUT OVERLAP « Phrygienne » over the touchable « Fermer la feuille » (85 x 24 dp)
+#19 LAYOUT OVERLAP « Mineure harmonique » over the touchable « Fermer la feuille » (156 x 24 dp)
+#19 LAYOUT OVERLAP « Tonique » over the touchable « Fermer la feuille » (55 x 20 dp)
+#19 LAYOUT OVERLAP « Do » over the touchable « Fermer la feuille » (21 x 24 dp)
+#19 LAYOUT OVERLAP « Do♯ » over the touchable « Fermer la feuille » (29 x 24 dp)
+#19 LAYOUT OVERLAP « Ré » over the touchable « Fermer la feuille » (19 x 24 dp)
+#19 LAYOUT OVERLAP « Mi♭ » over the touchable « Fermer la feuille » (24 x 24 dp)
+#19 LAYOUT OVERLAP « Mi » over the touchable « Fermer la feuille » (19 x 24 dp)
+#19 LAYOUT OVERLAP « Fa » over the touchable « Fermer la feuille » (18 x 24 dp)
+#19 LAYOUT OVERLAP « Fa♯ » over the touchable « Fermer la feuille » (26 x 24 dp)
+#19 LAYOUT OVERLAP « Sol » over the touchable « Fermer la feuille » (23 x 24 dp)
+#19 LAYOUT OVERLAP « La♭ » over the touchable « Fermer la feuille » (23 x 24 dp)
+#19 LAYOUT OVERLAP « La » over the touchable « Fermer la feuille » (18 x 24 dp)
+#19 LAYOUT OVERLAP « Si♭ » over the touchable « Fermer la feuille » (19 x 24 dp)
+#19 LAYOUT OVERLAP « Si » over the touchable « Fermer la feuille » (14 x 24 dp)
+#19 LAYOUT OVERLAP « Réussi ! La couleur du morceau est choisie. » over the touchable « Fermer la feuille » (273 x 48 dp)
+#19 LAYOUT OVERLAP « Revenir au tuto » over the touchable « Fermer la feuille » (106 x 20 dp)
+#19 > touche 173 708
+#19 DOIGT tuto_scale_HarmonicMinor « Mineure harmonique »
+#20 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE 696ae421c6 | project=p-8b094888 tuto=drill/Pro active=true step=key done=2 chapters=- playing=false
+#20 SON Son : rien ne joue.
+#20 LAYOUT OVERLAP « Mineure harmonique » over the touchable « Fermer la feuille » (163 x 24 dp)
+#20 > touche 265 921
+#20 DOIGT tuto_root_7 « Sol »
+#21 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE e0259a223e | project=p-8b094888 tuto=drill/Pro active=true step=key done=3 chapters=1 playing=false
+#21 SON Son : rien ne joue.
+#21 LAYOUT OVERLAP « Tonalité du morceau : Sol · Mineure harmonique » over the touchable « Fermer la feuille » (315 x 20 dp)
+#21 LAYOUT OVERLAP « Sol » over the touchable « Fermer la feuille » (25 x 24 dp)
+#21 > touche 294 1203
+#21 DOIGT tuto_key_continue « Revenir au tuto »
+#22 ROUTE tab_Sons | MODE pro | EMPREINTE a2e9a51c18 | project=p-8b094888 tuto=drill/Pro active=true step=key done=3 chapters=1 playing=false
+#22 SON Son : rien ne joue.
+#22 > touche 449 978
+#22 DOIGT tuto_chapter_next_folded « Chapitre suivant »
+#23 ROUTE tab_Sons | MODE pro | EMPREINTE 5fae849d15 | project=p-8b094888 tuto=drill/Pro active=true step=snare_hear done=3 chapters=1 playing=false
+#23 SON Son : rien ne joue.
+#23 > touche 493 978
+#23 DOIGT tuto_next « Suivant  »
+#24 ROUTE tab_Sons | MODE pro | EMPREINTE 0c537c0947 | project=p-8b094888 tuto=drill/Pro active=true step=snare_do done=4 chapters=1 playing=false
+#24 SON Son : rien ne joue.
+#24 LAYOUT CONTRAST « 3 » 3.40:1 (needs 4.5:1, 12 sp)
+#24 > touche 294 726
+#24 DOIGT tuto_text_more « Lire la suite »
+#25 ROUTE tab_Sons | MODE pro | EMPREINTE 4308aebc33 | project=p-8b094888 tuto=drill/Pro active=true step=snare_do done=4 chapters=1 playing=false
+#25 SON Son : rien ne joue.
+#25 > touche 294 813
+#25 DOIGT tuto_need «   Passer à 2 mesures »
+#26 ROUTE tab_Sons | MODE pro | EMPREINTE 7c2df79473 | project=p-8b094888 tuto=drill/Pro active=true step=snare_do done=4 chapters=1 playing=false
+#26 SON Son : rien ne joue.
+#26 LAYOUT CUT « À toi : « Passer à 2 mesures », puis sur le pad « Caisse » : le 3 de la mesure 1, le 4 de la mesure 2. » ellipsized (« … »)
+#26 LAYOUT CONTRAST « 3 » 3.41:1 (needs 4.5:1, 12 sp)
+#26 > touche 70 700
+#26 DOIGT step_8 « Pas 9 »
+#27 ROUTE tab_Sons | MODE pro | EMPREINTE 2cfe2979d0 | project=p-8b094888 tuto=drill/Pro active=true step=snare_do done=4 chapters=1 playing=false
+#27 SON Son : rien ne joue.
+#27 > touche 366 304
+#27 DOIGT drum_page_1 « 2 »
+#28 ROUTE tab_Sons | MODE pro | EMPREINTE 6af335bb7f | project=p-8b094888 tuto=drill/Pro active=true step=snare_do done=4 chapters=1 playing=false
+#28 SON Son : rien ne joue.
+#28 LAYOUT CONTRAST « 4 » 3.06:1 (needs 4.5:1, 12 sp)
+#28 > touche 325 632
+#28 DOIGT step_28 « Pas 13 »
+#29 ROUTE tab_Sons | MODE pro | EMPREINTE 1e396185c5 | project=p-8b094888 tuto=drill/Pro active=true step=snare_do done=5 chapters=1,2 playing=false
+#29 SON Son : rien ne joue.
+#29 > touche 449 978
+#29 DOIGT tuto_chapter_next_folded « Chapitre suivant »
+#30 ROUTE tab_Sons | MODE pro | EMPREINTE 5a1f16e4fc | project=p-8b094888 tuto=drill/Pro active=true step=kick_do done=5 chapters=1,2 playing=false
+#30 SON Son : rien ne joue.
+#30 LAYOUT CONTRAST « 1 » 3.94:1 (needs 4.5:1, 12 sp)
+#30 > touche 70 426
+#30 DOIGT step_0 « Pas 1 »
+#31 ROUTE tab_Sons | MODE pro | EMPREINTE f0d6755f01 | project=p-8b094888 tuto=drill/Pro active=true step=kick_do done=5 chapters=1,2 playing=false
+#31 SON Son : rien ne joue.
+#31 > touche 197 506
+#31 DOIGT step_10 « Pas 11 »
+#32 ROUTE tab_Sons | MODE pro | EMPREINTE 2716e12e2f | project=p-8b094888 tuto=drill/Pro active=true step=kick_do done=5 chapters=1,2 playing=false
+#32 SON Son : rien ne joue.
+#32 LAYOUT CONTRAST « Mesure 2 · 2 cases → » 2.05:1 (needs 3.0:1, 14 sp)
+#32 > touche 410 287
+#32 DOIGT tuto_bar_go « Mesure 2 · 2 cases → »
+#33 ROUTE tab_Sons | MODE pro | EMPREINTE 7f9695f5e3 | project=p-8b094888 tuto=drill/Pro active=true step=kick_do done=5 chapters=1,2 playing=false
+#33 SON Son : rien ne joue.
+#33 > touche 197 358
+#33 DOIGT step_18 « Pas 3 »
+#34 ROUTE tab_Sons | MODE pro | EMPREINTE b3ef0226f5 | project=p-8b094888 tuto=drill/Pro active=true step=kick_do done=5 chapters=1,2 playing=false
+#34 SON Son : rien ne joue.
+#34 > touche 517 358
+#34 DOIGT step_23 « Pas 8 »
+#35 ROUTE tab_Sons | MODE pro | EMPREINTE 857405f248 | project=p-8b094888 tuto=drill/Pro active=true step=kick_do done=6 chapters=1,2,3 playing=false
+#35 SON Son : rien ne joue.
+#35 LAYOUT CUT «  Écouter mon morceau » ellipsized (« … »)
+#35 > touche 492 975
+#35 DOIGT tuto_next_big « Chapitre suivant  »
+#36 ROUTE tab_Sons | MODE pro | EMPREINTE 72a55a91b8 | project=p-8b094888 tuto=drill/Pro active=true step=hat_rolls done=6 chapters=1,2,3 playing=false
+#36 SON Son : rien ne joue.
+#36 LAYOUT CONTRAST « Mesure 2 · 8 cases → » 1.96:1 (needs 3.0:1, 14 sp)
+#36 LAYOUT CONTRAST « 1 » 3.60:1 (needs 4.5:1, 12 sp)
+#36 > touche 70 357
+#36 DOIGT step_0 « Pas 1 »
+#37 ROUTE tab_Sons | MODE pro | EMPREINTE d55944125d | project=p-8b094888 tuto=drill/Pro active=true step=hat_rolls done=6 chapters=1,2,3 playing=false
+#37 SON Son : rien ne joue.
+#37 > touche 261 358
+#37 DOIGT step_3 « Pas 4 »
+#38 ROUTE tab_Sons | MODE pro | EMPREINTE 48e9100215 | project=p-8b094888 tuto=drill/Pro active=true step=hat_rolls done=6 chapters=1,2,3 playing=false
+#38 SON Son : rien ne joue.
+#38 > touche 453 358
+#38 DOIGT step_6 « Pas 7 »
+#39 ROUTE tab_Sons | MODE pro | EMPREINTE 6e4d9f678e | project=p-8b094888 tuto=drill/Pro active=true step=hat_rolls done=6 chapters=1,2,3 playing=false
+#39 SON Son : rien ne joue.
+#39 LAYOUT CONTRAST « 3 » 3.60:1 (needs 4.5:1, 12 sp)
+#39 > touche 70 436
+#39 DOIGT step_8 « Pas 9 »
+#40 ROUTE tab_Sons | MODE pro | EMPREINTE 51a7809ed3 | project=p-8b094888 tuto=drill/Pro active=true step=hat_rolls done=6 chapters=1,2,3 playing=false
+#40 SON Son : rien ne joue.
+#40 > touche 261 437
+#40 DOIGT step_11 « Pas 12 »
+#41 ROUTE tab_Sons | MODE pro | EMPREINTE 60a0f58c54 | project=p-8b094888 tuto=drill/Pro active=true step=hat_rolls done=6 chapters=1,2,3 playing=false
+#41 SON Son : rien ne joue.
+#41 > touche 453 437
+#41 DOIGT step_14 « Pas 15 »
+#42 ROUTE tab_Sons | MODE pro | EMPREINTE 3736bc1322 | project=p-8b094888 tuto=drill/Pro active=true step=hat_rolls done=6 chapters=1,2,3 playing=false
+#42 SON Son : rien ne joue.
+#42 > glisse 294 300 294 460
+#42 DOIGT rien
+#43 ROUTE tab_Sons | MODE pro | EMPREINTE 9173779387 | project=p-8b094888 tuto=drill/Pro active=true step=hat_rolls done=6 chapters=1,2,3 playing=false
+#43 SON Son : rien ne joue.
+#43 LAYOUT CONTRAST « Suivre » 1.58:1 (needs 4.5:1, 14 sp)
+#43 > touche 410 353
+#43 DOIGT tuto_bar_go « Mesure 2 · 8 cases → »
+#44 ROUTE tab_Sons | MODE pro | EMPREINTE 78e1a8ad47 | project=p-8b094888 tuto=drill/Pro active=true step=hat_rolls done=6 chapters=1,2,3 playing=false
+#44 SON Son : rien ne joue.
+#44 > touche 70 436
+#44 DOIGT step_16 « Pas 1 »
+#45 ROUTE tab_Sons | MODE pro | EMPREINTE 8452fb400a | project=p-8b094888 tuto=drill/Pro active=true step=hat_rolls done=6 chapters=1,2,3 playing=false
+#45 SON Son : rien ne joue.
+#45 > touche 261 437
+#45 DOIGT step_19 « Pas 4 »
+#46 ROUTE tab_Sons | MODE pro | EMPREINTE b8e333ae30 | project=p-8b094888 tuto=drill/Pro active=true step=hat_rolls done=6 chapters=1,2,3 playing=false
+#46 SON Son : rien ne joue.
+#46 > touche 453 437
+#46 DOIGT step_22 « Pas 7 »
+#47 ROUTE tab_Sons | MODE pro | EMPREINTE 2c2355da2e | project=p-8b094888 tuto=drill/Pro active=true step=hat_rolls done=6 chapters=1,2,3 playing=false
+#47 SON Son : rien ne joue.
+#47 > touche 531 522
+#47 DOIGT tuto_fold
+#48 ROUTE tab_Sons | MODE pro | EMPREINTE 382fc4d23c | project=p-8b094888 tuto=drill/Pro active=true step=hat_rolls done=6 chapters=1,2,3 playing=false
+#48 SON Son : rien ne joue.
+#48 LAYOUT CUT « À toi : sur le pad « Charley », le 3-3-2 des 2 mesures (cases 1, 4, 7, 9, 12, 15) et les cases en pointillé de la fin de la mesure 2. Puis mesure 2 : cases 11 et 12, appui long sur chacune, « Roulement » ×3 ; case 13, « Triolet » › « 3 sur 2 cases » : deux petites rafales et un triolet juste avant de reboucler. » ellipsized (« … »)
+#48 LAYOUT CONTRAST « Suivre » 1.57:1 (needs 4.5:1, 14 sp)
+#48 LAYOUT CONTRAST « ⇠ » 4.36:1 (needs 4.5:1, 14 sp)
+#48 > touche 70 515
+#48 DOIGT step_24 « Pas 9 »
+#49 ROUTE tab_Sons | MODE pro | EMPREINTE 27b89dac34 | project=p-8b094888 tuto=drill/Pro active=true step=hat_rolls done=6 chapters=1,2,3 playing=false
+#49 SON Son : rien ne joue.
+#49 > touche 453 516
+#49 DOIGT step_30 « Pas 15 »
+#50 ROUTE tab_Sons | MODE pro | EMPREINTE e1833b1b1d | project=p-8b094888 tuto=drill/Pro active=true step=hat_rolls done=6 chapters=1,2,3 playing=false
+#50 SON Son : rien ne joue.
+#50 > appui-long 197 516
+#50 DOIGT step_26 « Pas 11 »
+#51 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 43d2659f5c | project=p-8b094888 tuto=drill/Pro active=true step=hat_rolls done=6 chapters=1,2,3 playing=false
+#51 SON Son : rien ne joue.
+#51 > touche 341 396
+#51 DOIGT roll_3 « ×3 »
+#52 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE d29fd30b16 | project=p-8b094888 tuto=drill/Pro active=true step=hat_rolls done=6 chapters=1,2,3 playing=false
+#52 SON Son : rien ne joue.
+#52 > touche 534 126
+#52 DOIGT roll_close
+#53 ROUTE tab_Sons | MODE pro | EMPREINTE a7803d4136 | project=p-8b094888 tuto=drill/Pro active=true step=hat_rolls done=6 chapters=1,2,3 playing=false
+#53 SON Son : rien ne joue.
+#53 > appui-long 261 516
+#53 DOIGT step_27 « Pas 12 »
+#54 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 17f021c4de | project=p-8b094888 tuto=drill/Pro active=true step=hat_rolls done=6 chapters=1,2,3 playing=false
+#54 SON Son : rien ne joue.
+#54 > touche 341 396
+#54 DOIGT roll_3 « ×3 »
+#55 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE d6feaf2bfa | project=p-8b094888 tuto=drill/Pro active=true step=hat_rolls done=6 chapters=1,2,3 playing=false
+#55 SON Son : rien ne joue.
+#55 > touche 534 126
+#55 DOIGT roll_close
+#56 ROUTE tab_Sons | MODE pro | EMPREINTE 0babfba420 | project=p-8b094888 tuto=drill/Pro active=true step=hat_rolls done=6 chapters=1,2,3 playing=false
+#56 SON Son : rien ne joue.
+#56 LAYOUT CONTRAST « 4 » 3.23:1 (needs 4.5:1, 12 sp)
+#56 > appui-long 325 516
+#56 DOIGT step_28 « Pas 13 »
+#57 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE af74bee8b8 | project=p-8b094888 tuto=drill/Pro active=true step=hat_rolls done=6 chapters=1,2,3 playing=false
+#57 SON Son : rien ne joue.
+#57 > touche 111 582
+#57 DOIGT roll_triplet « 3 sur 2 cases »
+#58 ROUTE tab_Sons | MODE pro | EMPREINTE b6c6459947 | project=p-8b094888 tuto=drill/Pro active=true step=hat_rolls done=7 chapters=1,2,3 playing=false
+#58 SON Son : rien ne joue.
+#58 > touche 534 126
+#58 DOIGT help_labels_button « Étiqueter l'écran »
+#58 AIDE help_labels_button
+#59 ROUTE help_labels | MODE pro | EMPREINTE 547ac0a25a | project=p-8b094888 tuto=drill/Pro active=true step=hat_rolls done=7 chapters=1,2,3 playing=false
+#59 SON Son : rien ne joue.
+#59 LAYOUT OVERLAP « Tempo » over « Jouer en direct » (35 x 13 dp)
+#59 LAYOUT OVERLAP « Jouer cette partie » over « Partie modifiée » (96 x 18 dp)
+#59 LAYOUT OVERLAP « Jouer cette partie » over « Volumes » (55 x 18 dp)
+#59 LAYOUT OVERLAP « Jouer cette partie » over « Projets, aide » (79 x 18 dp)
+#59 LAYOUT OVERLAP « Partie modifiée » over « Volumes » (55 x 18 dp)
+#59 LAYOUT OVERLAP « Partie modifiée » over « Projets, aide » (79 x 18 dp)
+#59 LAYOUT OVERLAP « Volumes » over « Projets, aide » (55 x 18 dp)
+#59 LAYOUT OVERLAP « Ordre des parties » over the touchable « Annuler la dernière action » (56 x 18 dp)
+#59 LAYOUT OVERLAP « Ordre des parties » over the touchable « Rétablir » (30 x 18 dp)
+#59 LAYOUT OVERLAP « Tes pistes » over the touchable « Jouer le morceau Jouer le morceau » (64 x 18 dp)
+#59 LAYOUT OVERLAP « Jouer en direct » over the touchable « Tempo : 142 BPM Changer le tempo » (56 x 18 dp)
+#59 LAYOUT OVERLAP « Jouer en direct » over the touchable « Partager mon morceau » (26 x 18 dp)
+#59 > touche 169 995
+#59 DOIGT help_labels_hide « Masquer les étiquettes »
+#59 AIDE help_labels_hide
+#60 ROUTE tab_Sons | MODE pro | EMPREINTE b6c6459947 | project=p-8b094888 tuto=drill/Pro active=true step=hat_rolls done=7 chapters=1,2,3 playing=false
+#60 SON Son : rien ne joue.
+#60 > touche 294 978
+#60 DOIGT tuto_next_folded « Réussi »
+#61 ROUTE tab_Sons | MODE pro | EMPREINTE 0745dad085 | project=p-8b094888 tuto=drill/Pro active=true step=perc_do done=7 chapters=1,2,3 playing=false
+#61 SON Son : rien ne joue.
+#61 LAYOUT CUT « À toi : sur le pad « Rim » (un petit « toc »), touche les cases en pointillé des 2 mesures : il répond à la caisse claire. » ellipsized (« … »)
+#61 > touche 453 506
+#61 DOIGT step_6 « Pas 7 »
+#62 ROUTE tab_Sons | MODE pro | EMPREINTE b8b1545bc2 | project=p-8b094888 tuto=drill/Pro active=true step=perc_do done=7 chapters=1,2,3 playing=false
+#62 SON Son : rien ne joue.
+#62 > touche 453 585
+#62 DOIGT step_14 « Pas 15 »
+#63 ROUTE tab_Sons | MODE pro | EMPREINTE 6947bd265a | project=p-8b094888 tuto=drill/Pro active=true step=perc_do done=7 chapters=1,2,3 playing=false
+#63 SON Son : rien ne joue.
+#63 > touche 410 422
+#63 DOIGT step_5 « Pas 6 »
+#64 ROUTE tab_Sons | MODE pro | EMPREINTE 10ee841cb9 | project=p-8b094888 tuto=drill/Pro active=true step=perc_do done=7 chapters=1,2,3 playing=false
+#64 SON Son : rien ne joue.
+#64 > touche 389 485
+#64 DOIGT step_5 « Pas 6 »
+#65 ROUTE tab_Sons | MODE pro | EMPREINTE 6947bd265a | project=p-8b094888 tuto=drill/Pro active=true step=perc_do done=7 chapters=1,2,3 playing=false
+#65 SON Son : rien ne joue.
+#65 > touche 410 353
+#65 DOIGT tuto_bar_go « Mesure 2 · 2 cases → »
+#66 ROUTE tab_Sons | MODE pro | EMPREINTE 8d3b150289 | project=p-8b094888 tuto=drill/Pro active=true step=perc_do done=7 chapters=1,2,3 playing=false
+#66 SON Son : rien ne joue.
+#66 > touche 453 437
+#66 DOIGT step_22 « Pas 7 »
+#67 ROUTE tab_Sons | MODE pro | EMPREINTE 221052b77a | project=p-8b094888 tuto=drill/Pro active=true step=perc_do done=7 chapters=1,2,3 playing=false
+#67 SON Son : rien ne joue.
+#67 > touche 261 516
+#67 DOIGT step_27 « Pas 12 »
+#68 ROUTE tab_Sons | MODE pro | EMPREINTE 652459ba14 | project=p-8b094888 tuto=drill/Pro active=true step=perc_do done=8 chapters=1,2,3 playing=false
+#68 SON Son : rien ne joue.
+#68 > touche 294 978
+#68 DOIGT tuto_next_folded « Réussi »
+#69 ROUTE tab_Sons | MODE pro | EMPREINTE eb4512705a | project=p-8b094888 tuto=drill/Pro active=true step=swing done=8 chapters=1,2,3 playing=false
+#69 SON Son : rien ne joue.
+#69 LAYOUT CUT « À toi : un peu de swing, 16 % sur le curseur « Swing » : les doubles croches d'entre les temps arrivent un poil en retard, les charleys sautillent. » ellipsized (« … »)
+#69 > touche 502 753
+#69 DOIGT swing_plus « Swing +1 »
+#70 ROUTE tab_Sons | MODE pro | EMPREINTE 59403f47c2 | project=p-8b094888 tuto=drill/Pro active=true step=swing done=8 chapters=1,2,3 playing=false
+#70 SON Son : rien ne joue.
+#70 > glisse 138 753 183 753
+#70 DOIGT dans:rhythm_swing « Swing »
+#71 ROUTE tab_Sons | MODE pro | EMPREINTE 8765f1b9bc | project=p-8b094888 tuto=drill/Pro active=true step=swing done=8 chapters=1,2,3 playing=false
+#71 SON Son : rien ne joue.
+#71 > tape 502 753 9 400
+#71 DOIGT swing_plus « Swing +1 »
+#72 ROUTE tab_Sons | MODE pro | EMPREINTE 732d39abcb | project=p-8b094888 tuto=drill/Pro active=true step=swing done=9 chapters=1,2,3,4 playing=false
+#72 SON Son : rien ne joue.
+#72 > touche 294 978
+#72 DOIGT tuto_next_folded « Réussi »
+#73 ROUTE tab_Sons | MODE pro | EMPREINTE 6c2b405738 | project=p-8b094888 tuto=drill/Pro active=true step=drums_hear done=9 chapters=1,2,3,4 playing=false
+#73 SON Son : rien ne joue.
+#73 LAYOUT CONTRAST « Capturer tout le morceau : » 1.91:1 (needs 4.5:1, 13 sp)
+#73 LAYOUT CONTRAST « 1 mesure » 1.71:1 (needs 4.5:1, 14 sp)
+#73 LAYOUT CONTRAST « 2 mes. » 1.71:1 (needs 4.5:1, 14 sp)
+#73 > touche 531 879
+#73 DOIGT tuto_fold
+#74 ROUTE tab_Sons | MODE pro | EMPREINTE 4e2f70bdab | project=p-8b094888 tuto=drill/Pro active=true step=drums_hear done=9 chapters=1,2,3,4 playing=false
+#74 SON Son : rien ne joue.
+#74 LAYOUT CONTRAST « 1 mesure » 1.69:1 (needs 4.5:1, 14 sp)
+#74 LAYOUT CONTRAST « 2 mes. » 1.72:1 (needs 4.5:1, 14 sp)
+#74 > touche 294 813
+#74 DOIGT tuto_play_mine «   Écouter ton résultat »
+#75 ROUTE tab_Sons | MODE pro | EMPREINTE ecdf4524ea | project=p-8b094888 tuto=drill/Pro active=true step=drums_hear done=9 chapters=1,2,3,4 playing=true
+#75 SON Son : la musique du projet joue en boucle.
+#75 > attends 6
+#76 ROUTE tab_Sons | MODE pro | EMPREINTE 081b5d91b6 | project=p-8b094888 tuto=drill/Pro active=true step=drums_hear done=9 chapters=1,2,3,4 playing=true
+#76 SON Son : la musique du projet joue en boucle.
+#76 > touche 294 897
+#76 DOIGT tuto_listen «  Écouter l'exemple »
+#77 ROUTE tab_Sons | MODE pro | EMPREINTE 15864f4faa | project=p-8b094888 tuto=drill/Pro active=true step=drums_hear done=9 chapters=1,2,3,4 playing=false
+#77 SON Son : l'exemple du tuto joue (encore 3 s).
+#77 > attends 8
+#78 ROUTE tab_Sons | MODE pro | EMPREINTE 86a9e12f11 | project=p-8b094888 tuto=drill/Pro active=true step=drums_hear done=10 chapters=1,2,3,4 playing=false
+#78 SON Son : rien ne joue.
+#78 > touche 492 975
+#78 DOIGT tuto_next_big « Chapitre suivant  »
+#79 ROUTE tab_Sons | MODE pro | EMPREINTE 7ca6671424 | project=p-8b094888 tuto=drill/Pro active=true step=bass_hear done=10 chapters=1,2,3,4 playing=false
+#79 SON Son : rien ne joue.
+#79 LAYOUT CONTRAST « Capturer tout le morceau : » 1.90:1 (needs 4.5:1, 13 sp)
+#79 LAYOUT CONTRAST « 2 mes. » 1.69:1 (needs 4.5:1, 14 sp)
+#79 > touche 493 978
+#79 DOIGT tuto_next « Suivant  »
+#80 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 27d42f69d0 | project=p-8b094888 tuto=drill/Pro active=true step=bass_do done=11 chapters=1,2,3,4 playing=false
+#80 SON Son : rien ne joue.
+#80 LAYOUT CONTRAST « Capturer tout le morceau : » 3.38:1 (needs 4.5:1, 13 sp)
+#80 LAYOUT CONTRAST « 1 mesure » 2.87:1 (needs 4.5:1, 14 sp)
+#80 LAYOUT CONTRAST « 2 mes. » 2.87:1 (needs 4.5:1, 14 sp)
+#80 > touche 294 813
+#80 DOIGT tuto_need «   Créer la piste 808 »
+#81 ROUTE tab_Sons | MODE pro | EMPREINTE edab1b6d9a | project=p-8b094888 tuto=drill/Pro active=true step=bass_do done=11 chapters=1,2,3,4 playing=false
+#81 SON Son : rien ne joue.
+#81 LAYOUT CUT « À toi : crée la piste Basse (« Basse 808 », au piano roll). Mesure 1 : Sol1, puis Sol1 qui glisse vers Sol2. Mesure 2 : Mi♭1 qui glisse vers Si♭1 (la quinte), puis Mi♭1 qui glisse vers la mesure 3. « Copier » : la mesure 3 en Do. Mesure 4 : Ré2 tenu, puis le long glissé descendant vers Sol1. « Copier ». » ellipsized (« … »)
+#81 LAYOUT TARGET « Sol1 Jouer » 36 x 15 dp (touch 48 x 48)
+#81 LAYOUT TARGET « Fa♯1 Jouer » 36 x 15 dp (touch 48 x 48)
+#81 LAYOUT TARGET « Fa1 Jouer » 36 x 15 dp (touch 48 x 48)
+#81 LAYOUT TARGET « Mi1 Jouer » 36 x 15 dp (touch 48 x 48)
+#81 LAYOUT TARGET « Mi♭1 Jouer » 36 x 15 dp (touch 48 x 48)
+#81 LAYOUT TARGET « Ré1 Jouer » 36 x 15 dp (touch 48 x 48)
+#81 LAYOUT TARGET « Do♯1 Jouer » 36 x 15 dp (touch 48 x 48)
+#81 LAYOUT TARGET « Do1 Do1 Jouer » 36 x 15 dp (touch 48 x 48)
+#81 LAYOUT TARGET « Si0 Jouer » 36 x 15 dp (touch 48 x 48)
+#81 LAYOUT TARGET « Si♭0 Jouer » 36 x 15 dp (touch 48 x 48)
+#81 LAYOUT TARGET « La0 Jouer » 36 x 15 dp (touch 48 x 48)
+#81 LAYOUT TARGET « Sol♯0 Jouer » 36 x 15 dp (touch 48 x 48)
+#81 LAYOUT TARGET « Sol0 Jouer » 36 x 15 dp (touch 48 x 48)
+#81 LAYOUT TARGET « Fa♯0 Jouer » 36 x 15 dp (touch 48 x 48)
+#81 > touche 209 793
+#81 DOIGT rien
+#82 ROUTE tab_Sons | MODE pro | EMPREINTE b930de7cf9 | project=p-8b094888 tuto=drill/Pro active=true step=bass_do done=11 chapters=1,2,3,4 playing=false
+#82 SON Son : 1 note du synthé.
+#82 > touche 447 793
+#82 DOIGT rien
+#83 ROUTE tab_Sons | MODE pro | EMPREINTE 0343d33bf0 | project=p-8b094888 tuto=drill/Pro active=true step=bass_do done=11 chapters=1,2,3,4 playing=false
+#83 SON Son : 1 note du synthé.
+#83 > touche 515 529
+#83 DOIGT rien
+#84 ROUTE tab_Sons | MODE pro | EMPREINTE 586682b15a | project=p-8b094888 tuto=drill/Pro active=true step=bass_do done=11 chapters=1,2,3,4 playing=false
+#84 SON Son : 1 note du synthé.
+#84 > touche 294 408
+#84 DOIGT tuto_notes_left « 808 · mesure 1/8 »
+#85 ROUTE tab_Sons | MODE pro | EMPREINTE a422485f63 | project=p-8b094888 tuto=drill/Pro active=true step=bass_do done=11 chapters=1,2,3,4 playing=false
+#85 SON Son : rien ne joue.
+#85 LAYOUT TARGET « Fa0 Jouer » 36 x 15 dp (touch 48 x 48)
+#85 LAYOUT TARGET « Mi0 Jouer » 36 x 15 dp (touch 48 x 48)
+#85 LAYOUT TARGET « Mi♭0 Jouer » 36 x 15 dp (touch 48 x 48)
+#85 LAYOUT TARGET « Ré0 Jouer » 36 x 15 dp (touch 48 x 48)
+#85 LAYOUT TARGET « Do♯0 Jouer » 36 x 15 dp (touch 48 x 48)
+#85 LAYOUT TARGET « Do0 Do0 Jouer » 36 x 15 dp (touch 48 x 48)
+#85 > touche 235 753
+#85 DOIGT rien
+#86 ROUTE tab_Sons | MODE pro | EMPREINTE b210a57591 | project=p-8b094888 tuto=drill/Pro active=true step=bass_do done=11 chapters=1,2,3,4 playing=false
+#86 SON Son : 1 note du synthé.
+#86 > touche 362 600
+#86 DOIGT rien
+#87 ROUTE tab_Sons | MODE pro | EMPREINTE 9629607072 | project=p-8b094888 tuto=drill/Pro active=true step=bass_do done=11 chapters=1,2,3,4 playing=false
+#87 SON Son : 1 note du synthé.
+#87 > touche 294 402
+#87 DOIGT tuto_notes_left « 808 · mesure 2/8 »
+#88 ROUTE tab_Sons | MODE pro | EMPREINTE 25e9882e0c | project=p-8b094888 tuto=drill/Pro active=true step=bass_do done=11 chapters=1,2,3,4 playing=false
+#88 SON Son : rien ne joue.
+#88 > touche 515 753
+#88 DOIGT rien
+#89 ROUTE tab_Sons | MODE pro | EMPREINTE d48417306c | project=p-8b094888 tuto=drill/Pro active=true step=bass_do done=12 chapters=1,2,3,4 playing=false
+#89 SON Son : 1 note du synthé.
+#89 > touche 294 978
+#89 DOIGT tuto_next_folded « Réussi »
+#90 ROUTE tab_Sons | MODE pro | EMPREINTE 42d23935a8 | project=p-8b094888 tuto=drill/Pro active=true step=bass_end done=12 chapters=1,2,3,4 playing=false
+#90 SON Son : rien ne joue.
+#90 > touche 478 306
+#90 DOIGT tuto_roll_copy « Copier »
+#91 ROUTE tab_Sons | MODE pro | EMPREINTE 685ce69e62 | project=p-8b094888 tuto=drill/Pro active=true step=bass_end done=12 chapters=1,2,3,4 playing=false
+#91 SON Son : rien ne joue.
+#91 LAYOUT CUT « À toi : touche « Copier sur les mesures suivantes » : la mesure 3 s'écrit (la même, plus haut). Puis les 2 notes de la mesure 4, et « Copier » encore. » ellipsized (« … »)
+#91 LAYOUT TARGET « Si♭1 Jouer » 36 x 15 dp (touch 48 x 48)
+#91 LAYOUT TARGET « La1 Jouer » 36 x 15 dp (touch 48 x 48)
+#91 LAYOUT TARGET « Sol♯1 Jouer » 36 x 15 dp (touch 48 x 48)
+#91 > touche 290 612
+#91 DOIGT rien
+#92 ROUTE tab_Sons | MODE pro | EMPREINTE bb2c40a2c9 | project=p-8b094888 tuto=drill/Pro active=true step=bass_end done=12 chapters=1,2,3,4 playing=false
+#92 SON Son : 1 note du synthé.
+#92 > touche 475 767
+#92 DOIGT rien
+#93 ROUTE tab_Sons | MODE pro | EMPREINTE 71e7c6ba18 | project=p-8b094888 tuto=drill/Pro active=true step=bass_end done=12 chapters=1,2,3,4 playing=false
+#93 SON Son : 1 note du synthé.
+#93 > touche 478 306
+#93 DOIGT tuto_roll_copy « Copier »
+#94 ROUTE tab_Sons | MODE pro | EMPREINTE 0e838ba2de | project=p-8b094888 tuto=drill/Pro active=true step=bass_end done=13 chapters=1,2,3,4 playing=false
+#94 SON Son : rien ne joue.
+#94 > touche 294 978
+#94 DOIGT tuto_next_folded « Réussi »
+#95 ROUTE tab_Sons | MODE pro | EMPREINTE 225ed43f14 | project=p-8b094888 tuto=drill/Pro active=true step=bass_pump done=13 chapters=1,2,3,4 playing=false
+#95 SON Son : rien ne joue.
+#95 LAYOUT TARGET « Do2 Do2 Jouer » 36 x 15 dp (touch 48 x 48)
+#95 LAYOUT TARGET « Si1 Jouer » 36 x 15 dp (touch 48 x 48)
+#95 > touche 294 813
+#95 DOIGT tuto_do «   Y aller »
+#96 ROUTE dialogue:effects_box_2 | MODE pro | EMPREINTE 393a16d7e8 | project=p-8b094888 tuto=drill/Pro active=true step=bass_pump done=13 chapters=1,2,3,4 playing=false
+#96 SON Son : rien ne joue.
+#96 LAYOUT CONTRAST « ? » 3.93:1 (needs 4.5:1, 12 sp)
+#96 LAYOUT CONTRAST « Effets en place : 0 sur 8 » 3.63:1 (needs 4.5:1, 14 sp)
+#96 LAYOUT CONTRAST « « Croustillant » règle aussi : » 3.63:1 (needs 4.5:1, 14 sp)
+#96 LAYOUT CONTRAST « 40 % » 3.63:1 (needs 4.5:1, 14 sp)
+#96 LAYOUT CONTRAST « Ambiances toutes prêtes » 3.63:1 (needs 4.5:1, 14 sp)
+#96 LAYOUT CONTRAST « ? » 3.84:1 (needs 4.5:1, 12 sp)
+#96 LAYOUT CONTRAST « Fermer » 3.63:1 (needs 4.5:1, 14 sp)
+#96 > touche 294 787
+#96 DOIGT fx_preset_pump « Pompe »
+#97 ROUTE dialogue:tuto_ticked_toast | MODE pro | EMPREINTE c81d9f7f3c | project=p-8b094888 tuto=drill/Pro active=true step=bass_pump done=14 chapters=1,2,3,4,5 playing=false
+#97 SON Son : rien ne joue.
+#97 LAYOUT CONTRAST « Effets en place : 1 sur 8 » 3.63:1 (needs 4.5:1, 14 sp)
+#97 > touche 482 1206
+#97 DOIGT fx_close « Fermer »
+#98 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 14ab32ace9 | project=p-8b094888 tuto=drill/Pro active=true step=bass_pump done=14 chapters=1,2,3,4,5 playing=false
+#98 SON Son : rien ne joue.
+#98 > touche 449 978
+#98 DOIGT tuto_chapter_next_folded « Chapitre suivant »
+#99 ROUTE tab_Mix | MODE pro | EMPREINTE fcd6118a39 | project=p-8b094888 tuto=drill/Pro active=true step=pad_do done=14 chapters=1,2,3,4,5 playing=false
+#99 SON Son : rien ne joue.
+#99 > touche 294 813
+#99 DOIGT tuto_need «   Créer la piste Accords »
+#100 ROUTE tab_Sons | MODE pro | EMPREINTE ccb7cdaab6 | project=p-8b094888 tuto=drill/Pro active=true step=pad_do done=14 chapters=1,2,3,4,5 playing=false
+#100 SON Son : rien ne joue.
+#100 LAYOUT CUT « À toi : crée la piste Accords (des cordes) : Sol mineur à la mesure 1, puis « Copier » : Mi♭ (VI), Do mineur (iv) et Ré majeur (V, avec le Fa♯), suivis le long de la gamme. » ellipsized (« … »)
+#100 LAYOUT TARGET « Sol3 Jouer » 36 x 15 dp (touch 48 x 48)
+#100 LAYOUT TARGET « Fa♯3 Jouer » 36 x 15 dp (touch 48 x 48)
+#100 LAYOUT TARGET « Fa3 Jouer » 36 x 15 dp (touch 48 x 48)
+#100 LAYOUT TARGET « Mi3 Jouer » 36 x 15 dp (touch 48 x 48)
+#100 LAYOUT TARGET « Mi♭3 Jouer » 36 x 15 dp (touch 48 x 48)
+#100 LAYOUT TARGET « Ré3 Jouer » 36 x 15 dp (touch 48 x 48)
+#100 LAYOUT TARGET « Do♯3 Jouer » 36 x 15 dp (touch 48 x 48)
+#100 LAYOUT TARGET « Do3 Do3 Jouer » 36 x 15 dp (touch 48 x 48)
+#100 LAYOUT TARGET « Si2 Jouer » 36 x 15 dp (touch 48 x 48)
+#100 LAYOUT TARGET « Si♭2 Jouer » 36 x 15 dp (touch 48 x 48)
+#100 LAYOUT TARGET « La2 Jouer » 36 x 15 dp (touch 48 x 48)
+#100 LAYOUT TARGET « Sol♯2 Jouer » 36 x 15 dp (touch 48 x 48)
+#100 LAYOUT TARGET « Sol2 Jouer » 36 x 15 dp (touch 48 x 48)
+#100 LAYOUT TARGET « Fa♯2 Jouer » 36 x 15 dp (touch 48 x 48)
+#100 LAYOUT TARGET « Fa2 Jouer » 36 x 15 dp (touch 48 x 48)
+#100 LAYOUT TARGET « Mi2 Jouer » 36 x 15 dp (touch 48 x 48)
+#100 LAYOUT TARGET « Mi♭2 Jouer » 36 x 15 dp (touch 48 x 48)
+#100 LAYOUT TARGET « Ré2 Jouer » 36 x 15 dp (touch 48 x 48)
+#100 LAYOUT TARGET « Do♯2 Jouer » 36 x 15 dp (touch 48 x 48)
+#100 > touche 320 685
+#100 DOIGT rien
+#101 ROUTE tab_Sons | MODE pro | EMPREINTE bb954b042f | project=p-8b094888 tuto=drill/Pro active=true step=pad_do done=15 chapters=1,2,3,4,5 playing=false
+#101 SON Son : 3 notes du synthé.
+#101 > touche 294 978
+#101 DOIGT tuto_next_folded « Réussi »
+#102 ROUTE tab_Sons | MODE pro | EMPREINTE 2b9e4572e8 | project=p-8b094888 tuto=drill/Pro active=true step=pad_end done=15 chapters=1,2,3,4,5 playing=false
+#102 SON Son : rien ne joue.
+#102 > touche 478 306
+#102 DOIGT tuto_roll_copy « Copier »
+#103 ROUTE tab_Sons | MODE pro | EMPREINTE bc94c3472c | project=p-8b094888 tuto=drill/Pro active=true step=pad_end done=16 chapters=1,2,3,4,5,6 playing=false
+#103 SON Son : rien ne joue.
+#103 > touche 492 975
+#103 DOIGT tuto_next_big « Chapitre suivant  »
+#104 ROUTE tab_Sons | MODE pro | EMPREINTE f56c49840c | project=p-8b094888 tuto=drill/Pro active=true step=lead_hear done=16 chapters=1,2,3,4,5,6 playing=false
+#104 SON Son : rien ne joue.
+#104 > touche 294 894
+#104 DOIGT tuto_listen «  Écouter l'exemple »
+#105 ROUTE tab_Sons | MODE pro | EMPREINTE 08bc8edfc4 | project=p-8b094888 tuto=drill/Pro active=true step=lead_hear done=16 chapters=1,2,3,4,5,6 playing=false
+#105 SON Son : l'exemple du tuto joue (encore 3 s).
+#105 > touche 493 978
+#105 DOIGT tuto_next « Suivant  »
+#106 ROUTE tab_Sons | MODE pro | EMPREINTE f8c99cf093 | project=p-8b094888 tuto=drill/Pro active=true step=lead_do done=17 chapters=1,2,3,4,5,6 playing=false
+#106 SON Son : rien ne joue.
+#106 > touche 294 813
+#106 DOIGT tuto_need «   Créer la piste Mélodie »
+#107 ROUTE tab_Sons | MODE pro | EMPREINTE db7172f961 | project=p-8b094888 tuto=drill/Pro active=true step=lead_do done=17 chapters=1,2,3,4,5,6 playing=false
+#107 SON Son : rien ne joue.
+#107 LAYOUT CUT « À toi : crée la piste Mélodie (un piano) : Sol, Si♭ | Ré, Si♭, La | (la mesure 1, « Copier ») | Ré, Fa♯, Sol tenu. Elle reste dans la gamme sans suivre les accords ; le Fa♯ de la mesure 4 tombe sur Ré majeur. » ellipsized (« … »)
+#107 LAYOUT TARGET « Fa♯4 Jouer » 36 x 15 dp (touch 48 x 48)
+#107 LAYOUT TARGET « Fa4 Jouer » 36 x 15 dp (touch 48 x 48)
+#107 LAYOUT TARGET « Mi4 Jouer » 36 x 15 dp (touch 48 x 48)
+#107 LAYOUT TARGET « Mi♭4 Jouer » 36 x 15 dp (touch 48 x 48)
+#107 LAYOUT TARGET « Ré4 Jouer » 36 x 15 dp (touch 48 x 48)
+#107 LAYOUT TARGET « Do♯4 Jouer » 36 x 15 dp (touch 48 x 48)
+#107 LAYOUT TARGET « Do4 Do4 Jouer » 36 x 15 dp (touch 48 x 48)
+#107 LAYOUT TARGET « Si3 Jouer » 36 x 15 dp (touch 48 x 48)
+#107 LAYOUT TARGET « Si♭3 Jouer » 36 x 15 dp (touch 48 x 48)
+#107 LAYOUT TARGET « La3 Jouer » 36 x 15 dp (touch 48 x 48)
+#107 LAYOUT TARGET « Sol♯3 Jouer » 36 x 15 dp (touch 48 x 48)
+#107 > touche 155 678
+#107 DOIGT rien
+#108 ROUTE tab_Sons | MODE pro | EMPREINTE 520d3e316a | project=p-8b094888 tuto=drill/Pro active=true step=lead_do done=17 chapters=1,2,3,4,5,6 playing=false
+#108 SON Son : 1 note du synthé.
+#108 > touche 292 613
+#108 DOIGT rien
+#109 ROUTE tab_Sons | MODE pro | EMPREINTE 826b8cc530 | project=p-8b094888 tuto=drill/Pro active=true step=lead_do done=17 chapters=1,2,3,4,5,6 playing=false
+#109 SON Son : 1 note du synthé.
+#109 > touche 294 312
+#109 DOIGT tuto_notes_left « Mélodie · mesure 1/8 »
+#110 ROUTE tab_Sons | MODE pro | EMPREINTE 5703e3ff60 | project=p-8b094888 tuto=drill/Pro active=true step=lead_do done=17 chapters=1,2,3,4,5,6 playing=false
+#110 SON Son : rien ne joue.
+#110 > touche 155 525
+#110 DOIGT rien
+#111 ROUTE tab_Sons | MODE pro | EMPREINTE 4d34eef11a | project=p-8b094888 tuto=drill/Pro active=true step=lead_do done=17 chapters=1,2,3,4,5,6 playing=false
+#111 SON Son : 1 note du synthé.
+#111 > touche 292 613
+#111 DOIGT rien
+#112 ROUTE tab_Sons | MODE pro | EMPREINTE 989c6e5096 | project=p-8b094888 tuto=drill/Pro active=true step=lead_do done=17 chapters=1,2,3,4,5,6 playing=false
+#112 SON Son : 1 note du synthé.
+#112 > touche 405 635
+#112 DOIGT rien
+#113 ROUTE tab_Sons | MODE pro | EMPREINTE a431c2a6cb | project=p-8b094888 tuto=drill/Pro active=true step=lead_do done=17 chapters=1,2,3,4,5,6 playing=false
+#113 SON Son : 1 note du synthé.
+#113 > touche 478 306
+#113 DOIGT tuto_roll_copy « Copier »
+#114 ROUTE tab_Sons | MODE pro | EMPREINTE 3bb141632a | project=p-8b094888 tuto=drill/Pro active=true step=lead_do done=17 chapters=1,2,3,4,5,6 playing=false
+#114 SON Son : rien ne joue.
+#114 LAYOUT CONTRAST « Do3 » 1.29:1 (needs 4.5:1, 12 sp)
+#114 LAYOUT TARGET « Sol4 Jouer » 36 x 15 dp (touch 48 x 48)
+#114 > touche 125 529
+#114 DOIGT rien
+#115 ROUTE tab_Sons | MODE pro | EMPREINTE 87b5d49dc0 | project=p-8b094888 tuto=drill/Pro active=true step=lead_do done=17 chapters=1,2,3,4,5,6 playing=false
+#115 SON Son : 1 note du synthé.
+#115 > touche 235 440
+#115 DOIGT rien
+#116 ROUTE tab_Sons | MODE pro | EMPREINTE 54db40ffa7 | project=p-8b094888 tuto=drill/Pro active=true step=lead_do done=17 chapters=1,2,3,4,5,6 playing=false
+#116 SON Son : 1 note du synthé.
+#116 > touche 432 419
+#116 DOIGT rien
+#117 ROUTE tab_Sons | MODE pro | EMPREINTE 3f31ea0a5b | project=p-8b094888 tuto=drill/Pro active=true step=lead_do done=17 chapters=1,2,3,4,5,6 playing=false
+#117 SON Son : 1 note du synthé.
+#117 > touche 478 306
+#117 DOIGT tuto_roll_copy « Copier »
+#118 ROUTE tab_Sons | MODE pro | EMPREINTE 999dd6ceaf | project=p-8b094888 tuto=drill/Pro active=true step=lead_do done=18 chapters=1,2,3,4,5,6,7 playing=false
+#118 SON Son : rien ne joue.
+#118 > touche 449 978
+#118 DOIGT tuto_chapter_next_folded « Chapitre suivant »
+#119 ROUTE tab_Sons | MODE pro | EMPREINTE 3028d7a285 | project=p-8b094888 tuto=drill/Pro active=true step=groove_hear done=18 chapters=1,2,3,4,5,6,7 playing=false
+#119 SON Son : rien ne joue.
+#119 > touche 294 813
+#119 DOIGT tuto_play_mine «   Écouter ton résultat »
+#120 ROUTE tab_Sons | MODE pro | EMPREINTE ef1fc2ec00 | project=p-8b094888 tuto=drill/Pro active=true step=groove_hear done=18 chapters=1,2,3,4,5,6,7 playing=true
+#120 SON Son : la musique du projet joue en boucle.
+#120 > touche 493 978
+#120 DOIGT tuto_next « Suivant  »
+#121 ROUTE tab_Sons | MODE pro | EMPREINTE 9f5b4390b8 | project=p-8b094888 tuto=drill/Pro active=true step=groove_name done=19 chapters=1,2,3,4,5,6,7 playing=true
+#121 SON Son : la musique du projet joue en boucle.
+#121 > touche 294 813
+#121 DOIGT tuto_need «   Nommer la partie « Refrain » »
+#122 ROUTE tab_Structure | MODE pro | EMPREINTE 9cad6766f4 | project=p-8b094888 tuto=drill/Pro active=true step=groove_name done=20 chapters=1,2,3,4,5,6,7,8 playing=true
+#122 SON Son : la musique du projet joue en boucle.
+#122 > touche 492 975
+#122 DOIGT tuto_next_big « Chapitre suivant  »
+#123 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE f84f5f1455 | project=p-8b094888 tuto=drill/Pro active=true step=brick done=20 chapters=1,2,3,4,5,6,7,8 playing=true
+#123 SON Son : la musique du projet joue en boucle.
+#123 LAYOUT CONTRAST « 16 » 3.82:1 (needs 4.5:1, 12 sp)
+#123 LAYOUT CONTRAST « 2 » 3.56:1 (needs 4.5:1, 12 sp)
+#123 > touche 294 894
+#123 DOIGT tuto_mark «   J'ai compris »
+#124 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE bfd299a5e4 | project=p-8b094888 tuto=drill/Pro active=true step=map_intro done=21 chapters=1,2,3,4,5,6,7,8 playing=true
+#124 SON Son : la musique du projet joue en boucle.
+#124 LAYOUT OVERLAP « Chaque nombre : la durée de la partie en mesures. » over «  Intro » (33 x 18 dp)
+#124 LAYOUT OVERLAP « Chaque nombre : la durée de la partie en mesures. » over «  Refrain » (47 x 18 dp)
+#124 LAYOUT OVERLAP « Chaque nombre : la durée de la partie en mesures. » over «  Couplet » (51 x 18 dp)
+#124 LAYOUT OVERLAP « Chaque nombre : la durée de la partie en mesures. » over «  Pré-refrain » (70 x 18 dp)
+#124 LAYOUT OVERLAP « Chaque nombre : la durée de la partie en mesures. » over «  Outro » (10 x 18 dp)
+#124 LAYOUT CONTRAST « Intro » 4.15:1 (needs 4.5:1, 12 sp)
+#124 LAYOUT CONTRAST « 8 » 2.79:1 (needs 4.5:1, 12 sp)
+#124 > touche 294 894
+#124 DOIGT tuto_listen «  Écouter l'exemple »
+#125 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE 5c551d6766 | project=p-8b094888 tuto=drill/Pro active=true step=map_intro done=21 chapters=1,2,3,4,5,6,7,8 playing=false
+#125 SON Son : l'exemple du tuto joue (encore 3 s).
+#125 > touche 493 978
+#125 DOIGT tuto_next « Suivant  »
+#126 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE 1246fdde1e | project=p-8b094888 tuto=drill/Pro active=true step=map_couplet done=22 chapters=1,2,3,4,5,6,7,8 playing=false
+#126 SON Son : rien ne joue.
+#126 LAYOUT OVERLAP « Chaque nombre : la durée de la partie en mesures. » over «  Intro » (31 x 18 dp)
+#126 LAYOUT OVERLAP « Chaque nombre : la durée de la partie en mesures. » over «  Couplet » (53 x 18 dp)
+#126 LAYOUT CONTRAST « Couplet » 4.19:1 (needs 4.5:1, 12 sp)
+#126 LAYOUT CONTRAST « 30 » 2.81:1 (needs 4.5:1, 12 sp)
+#126 > touche 493 978
+#126 DOIGT tuto_next « Suivant  »
+#127 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE 4be2088c7e | project=p-8b094888 tuto=drill/Pro active=true step=map_refrain done=23 chapters=1,2,3,4,5,6,7,8 playing=false
+#127 SON Son : rien ne joue.
+#127 LAYOUT OVERLAP « Chaque nombre : la durée de la partie en mesures. » over «  Refrain » (49 x 18 dp)
+#127 LAYOUT CONTRAST « Refrain » 3.09:1 (needs 4.5:1, 12 sp)
+#127 LAYOUT CONTRAST « 16 » 2.08:1 (needs 4.5:1, 12 sp)
+#127 > touche 493 978
+#127 DOIGT tuto_next « Suivant  »
+#128 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE 0d99ae5be4 | project=p-8b094888 tuto=drill/Pro active=true step=map_bars done=24 chapters=1,2,3,4,5,6,7,8 playing=false
+#128 SON Son : rien ne joue.
+#128 > touche 294 894
+#128 DOIGT tuto_mark «   J'ai compris »
+#129 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE 6fd033c33a | project=p-8b094888 tuto=drill/Pro active=true step=map_bars done=25 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#129 SON Son : rien ne joue.
+#129 > touche 453 975
+#129 DOIGT tuto_next_big « Chapitre suivant  »
+#130 ROUTE tab_Structure | MODE pro | EMPREINTE 67fd7b25fc | project=p-8b094888 tuto=drill/Pro active=true step=make_intro done=25 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#130 SON Son : rien ne joue.
+#130 > touche 294 813
+#130 DOIGT tuto_need «   Créer la partie « Intro » »
+#131 ROUTE tab_Structure | MODE pro | EMPREINTE 7c46885d9f | project=p-8b094888 tuto=drill/Pro active=true step=make_intro done=26 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#131 SON Son : rien ne joue.
+#131 > touche 492 975
+#131 DOIGT tuto_next_big « Étape suivante  »
+#132 ROUTE tab_Structure | MODE pro | EMPREINTE 4e9d3234a4 | project=p-8b094888 tuto=drill/Pro active=true step=make_couplet done=26 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#132 SON Son : rien ne joue.
+#132 > touche 294 813
+#132 DOIGT tuto_need «   Créer la partie « Couplet » »
+#133 ROUTE tab_Structure | MODE pro | EMPREINTE 9651df4e7a | project=p-8b094888 tuto=drill/Pro active=true step=make_couplet done=27 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#133 SON Son : rien ne joue.
+#133 > touche 492 975
+#133 DOIGT tuto_next_big « Étape suivante  »
+#134 ROUTE tab_Structure | MODE pro | EMPREINTE 551198f059 | project=p-8b094888 tuto=drill/Pro active=true step=make_pre done=27 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#134 SON Son : rien ne joue.
+#134 > touche 294 813
+#134 DOIGT tuto_need «   Créer la partie « Pré-refrain » »
+#135 ROUTE tab_Structure | MODE pro | EMPREINTE 0afd6944da | project=p-8b094888 tuto=drill/Pro active=true step=make_pre done=28 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#135 SON Son : rien ne joue.
+#135 > touche 492 975
+#135 DOIGT tuto_next_big « Chapitre suivant  »
+#136 ROUTE tab_Structure | MODE pro | EMPREINTE ceeec22751 | project=p-8b094888 tuto=drill/Pro active=true step=song_order done=28 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#136 SON Son : rien ne joue.
+#136 > touche 294 813
+#136 DOIGT tuto_do «   Y aller »
+#137 ROUTE tab_Structure | MODE pro | EMPREINTE fa227e1c59 | project=p-8b094888 tuto=drill/Pro active=true step=song_order done=28 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#137 SON Son : rien ne joue.
+#137 LAYOUT CUT « À toi : dans « Structure », sous « Ajouter », touche dans l'ordre les boutons qui finissent par Intro, Refrain, Couplet, Pré-refrain, Refrain, Couplet, Pré-refrain, Refrain, puis Intro pour l'Outro. L'étape suivante donne leur durée. » ellipsized (« … »)
+#137 LAYOUT CONTRAST « + A · Refrain » 3.28:1 (needs 4.5:1, 14 sp)
+#137 LAYOUT CONTRAST « + B · Intro » 3.28:1 (needs 4.5:1, 14 sp)
+#137 LAYOUT CONTRAST « + C · Couplet » 3.33:1 (needs 4.5:1, 14 sp)
+#137 LAYOUT CONTRAST « + D · Pré-refrain » 3.33:1 (needs 4.5:1, 14 sp)
+#137 LAYOUT CONTRAST « + Nouvelle partie (copie de D · Pré-refrain) » 4.12:1 (needs 4.5:1, 14 sp)
+#137 LAYOUT CONTRAST « + Nouvelle partie vide » 4.16:1 (needs 4.5:1, 14 sp)
+#137 > touche 336 441
+#137 DOIGT add_part_1 « + B · Intro »
+#138 ROUTE tab_Structure | MODE pro | EMPREINTE 758014bc51 | project=p-8b094888 tuto=drill/Pro active=true step=song_order done=28 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#138 SON Son : rien ne joue.
+#138 LAYOUT CONTRAST « + Nouvelle partie (copie de D · Pré-refrain) » 4.06:1 (needs 4.5:1, 14 sp)
+#138 LAYOUT CONTRAST « + Nouvelle partie vide » 4.12:1 (needs 4.5:1, 14 sp)
+#138 > touche 141 441
+#138 DOIGT add_part_0 « + A · Refrain »
+#139 ROUTE tab_Structure | MODE pro | EMPREINTE 4c673aa21d | project=p-8b094888 tuto=drill/Pro active=true step=song_order done=28 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#139 SON Son : rien ne joue.
+#139 > touche 144 522
+#139 DOIGT add_part_2 « + C · Couplet »
+#140 ROUTE tab_Structure | MODE pro | EMPREINTE db49c94d6a | project=p-8b094888 tuto=drill/Pro active=true step=song_order done=28 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#140 SON Son : rien ne joue.
+#140 > touche 374 522
+#140 DOIGT add_part_3 « + D · Pré-refrain »
+#141 ROUTE tab_Structure | MODE pro | EMPREINTE cdbc3792d0 | project=p-8b094888 tuto=drill/Pro active=true step=song_order done=28 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#141 SON Son : rien ne joue.
+#141 LAYOUT CONTRAST « + C · Couplet » 4.24:1 (needs 4.5:1, 14 sp)
+#141 > touche 141 441
+#141 DOIGT add_part_0 « + A · Refrain »
+#142 ROUTE tab_Structure | MODE pro | EMPREINTE 56ab677174 | project=p-8b094888 tuto=drill/Pro active=true step=song_order done=28 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#142 SON Son : rien ne joue.
+#142 LAYOUT CONTRAST « + D · Pré-refrain » 4.16:1 (needs 4.5:1, 14 sp)
+#142 > touche 144 522
+#142 DOIGT add_part_2 « + C · Couplet »
+#143 ROUTE tab_Structure | MODE pro | EMPREINTE f96dc6a8e8 | project=p-8b094888 tuto=drill/Pro active=true step=song_order done=28 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#143 SON Son : rien ne joue.
+#143 LAYOUT CONTRAST « + A · Refrain » 4.16:1 (needs 4.5:1, 14 sp)
+#143 > touche 374 522
+#143 DOIGT add_part_3 « + D · Pré-refrain »
+#144 ROUTE tab_Structure | MODE pro | EMPREINTE 9042f93302 | project=p-8b094888 tuto=drill/Pro active=true step=song_order done=28 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#144 SON Son : rien ne joue.
+#144 LAYOUT CONTRAST « + C · Couplet » 4.21:1 (needs 4.5:1, 14 sp)
+#144 > touche 141 441
+#144 DOIGT add_part_0 « + A · Refrain »
+#145 ROUTE tab_Structure | MODE pro | EMPREINTE f1f3a8d645 | project=p-8b094888 tuto=drill/Pro active=true step=song_order done=28 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#145 SON Son : rien ne joue.
+#145 LAYOUT CONTRAST « + D · Pré-refrain » 4.15:1 (needs 4.5:1, 14 sp)
+#145 > touche 336 441
+#145 DOIGT add_part_1 « + B · Intro »
+#146 ROUTE tab_Structure | MODE pro | EMPREINTE 4f0d8e4771 | project=p-8b094888 tuto=drill/Pro active=true step=song_order done=29 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#146 SON Son : rien ne joue.
+#146 LAYOUT CONTRAST « + A · Refrain » 4.28:1 (needs 4.5:1, 14 sp)
+#146 > touche 294 978
+#146 DOIGT tuto_next_folded « Réussi »
+#147 ROUTE tab_Structure | MODE pro | EMPREINTE 1d90752657 | project=p-8b094888 tuto=drill/Pro active=true step=song_phrases done=29 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#147 SON Son : rien ne joue.
+#147 > touche 294 813
+#147 DOIGT tuto_need «   Donner les durées conseillées »
+#148 ROUTE tab_Structure | MODE pro | EMPREINTE 03a0809894 | project=p-8b094888 tuto=drill/Pro active=true step=song_phrases done=30 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#148 SON Son : rien ne joue.
+#148 > touche 453 975
+#148 DOIGT tuto_next_big « Chapitre suivant  »
+#149 ROUTE tab_Structure | MODE pro | EMPREINTE 0e0ce2c01a | project=p-8b094888 tuto=drill/Pro active=true step=fill done=30 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#149 SON Son : rien ne joue.
+#149 > touche 294 813
+#149 DOIGT tuto_do «   Y aller »
+#150 ROUTE tab_Sons | MODE pro | EMPREINTE 5b901820a1 | project=p-8b094888 tuto=drill/Pro active=true step=fill done=30 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#150 SON Son : rien ne joue.
+#150 LAYOUT CUT « À toi : dans la partie « Pré-refrain », dernière mesure, pad « Charley » : appui long sur le dernier coup, puis « Roulement » ×4 : une rafale avant le retour de la 808. » ellipsized (« … »)
+#150 LAYOUT CONTRAST « Charley » 2.94:1 (needs 3.0:1, 14 sp)
+#150 LAYOUT CONTRAST « ⇠ » 4.34:1 (needs 4.5:1, 14 sp)
+#150 > appui-long 261 427
+#150 DOIGT step_27 « Pas 12 »
+#151 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE d6feaf2bfa | project=p-8b094888 tuto=drill/Pro active=true step=fill done=30 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#151 SON Son : rien ne joue.
+#151 > touche 425 396
+#151 DOIGT roll_4 « ×4 »
+#152 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE b377d709e4 | project=p-8b094888 tuto=drill/Pro active=true step=fill done=30 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#152 SON Son : rien ne joue.
+#152 > retour
+#152 RETOUR
+#153 ROUTE tab_Sons | MODE pro | EMPREINTE e47e18635d | project=p-8b094888 tuto=drill/Pro active=true step=fill done=30 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#153 SON Son : rien ne joue.
+#153 > touche 531 879
+#153 DOIGT tuto_fold
+#154 ROUTE tab_Sons | MODE pro | EMPREINTE 530416371c | project=p-8b094888 tuto=drill/Pro active=true step=fill done=30 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#154 SON Son : rien ne joue.
+#154 LAYOUT CONTRAST « Charley » 2.90:1 (needs 3.0:1, 14 sp)
+#154 > touche 433 897
+#154 DOIGT tuto_show «  Montre-moi »
+#155 ROUTE tab_Sons | MODE pro | EMPREINTE 0b0048f2ed | project=p-8b094888 tuto=drill/Pro active=true step=fill done=30 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#155 SON Son : rien ne joue.
+#155 LAYOUT CONTRAST « Arrêter » 3.91:1 (needs 4.5:1, 14 sp)
+#155 > attends 3
+#156 ROUTE tab_Sons | MODE pro | EMPREINTE f3e6397467 | project=p-8b094888 tuto=drill/Pro active=true step=fill done=30 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#156 SON Son : rien ne joue.
+#156 > attends 2
+#157 ROUTE tab_Sons | MODE pro | EMPREINTE e47e18635d | project=p-8b094888 tuto=drill/Pro active=true step=fill done=30 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#157 SON Son : rien ne joue.
+#157 > touche 517 427
+#157 DOIGT step_31 « Pas 16 »
+#158 ROUTE tab_Sons | MODE pro | EMPREINTE 0fc374449d | project=p-8b094888 tuto=drill/Pro active=true step=fill done=30 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#158 SON Son : rien ne joue.
+#158 > appui-long 517 427
+#158 DOIGT step_31 « Pas 16 »
+#159 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 2ee8a2d748 | project=p-8b094888 tuto=drill/Pro active=true step=fill done=30 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#159 SON Son : rien ne joue.
+#159 > touche 425 396
+#159 DOIGT roll_4 « ×4 »
+#160 ROUTE tab_Sons | MODE pro | EMPREINTE 72149e8661 | project=p-8b094888 tuto=drill/Pro active=true step=fill done=31 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#160 SON Son : rien ne joue.
+#160 > retour
+#160 RETOUR
+#161 ROUTE tab_Sons | MODE pro | EMPREINTE a34a155898 | project=p-8b094888 tuto=drill/Pro active=true step=fill done=31 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#161 SON Son : rien ne joue.
+#161 LAYOUT CONTRAST « Charley » 2.81:1 (needs 3.0:1, 14 sp)
+#161 > touche 492 975
+#161 DOIGT tuto_next_big « Étape suivante  »
+#162 ROUTE tab_Sons | MODE pro | EMPREINTE 39610b5514 | project=p-8b094888 tuto=drill/Pro active=true step=crash done=31 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#162 SON Son : rien ne joue.
+#162 LAYOUT CONTRAST « Cymbale » 2.82:1 (needs 3.0:1, 14 sp)
+#162 > touche 294 813
+#162 DOIGT tuto_need «   Aller dans la partie « Refrain » »
+#163 ROUTE tab_Sons | MODE pro | EMPREINTE f3ee30573d | project=p-8b094888 tuto=drill/Pro active=true step=crash done=31 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#163 SON Son : rien ne joue.
+#163 LAYOUT CUT « À toi : dans la partie « Refrain », pose un coup sur le pad « Cymbale » (la grande cymbale) dans la toute première case. » ellipsized (« … »)
+#163 LAYOUT CONTRAST « Cymbale · Encore 1 case en pointillé ici » 2.94:1 (needs 3.0:1, 14 sp)
+#163 > touche 70 347
+#163 DOIGT step_0 « Pas 1 »
+#164 ROUTE tab_Sons | MODE pro | EMPREINTE a43e933a82 | project=p-8b094888 tuto=drill/Pro active=true step=crash done=32 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#164 SON Son : rien ne joue.
+#164 LAYOUT CONTRAST « Cymbale » 2.94:1 (needs 3.0:1, 14 sp)
+#164 > touche 449 978
+#164 DOIGT tuto_chapter_next_folded « Chapitre suivant »
+#165 ROUTE tab_Sons | MODE pro | EMPREINTE c2576516b8 | project=p-8b094888 tuto=drill/Pro active=true step=reverb done=32 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#165 SON Son : rien ne joue.
+#165 > touche 294 813
+#165 DOIGT tuto_do «   Y aller »
+#166 ROUTE dialogue:effects_box_5 | MODE pro | EMPREINTE 3545f8d593 | project=p-8b094888 tuto=drill/Pro active=true step=reverb done=32 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#166 SON Son : rien ne joue.
+#166 LAYOUT CONTRAST « Neutre » 3.63:1 (needs 4.5:1, 12 sp)
+#166 LAYOUT CONTRAST « 0 » 3.63:1 (needs 4.5:1, 12 sp)
+#166 LAYOUT CONTRAST « Réverbe et écho communs » 3.63:1 (needs 4.5:1, 14 sp)
+#166 LAYOUT CONTRAST « 0 % » 3.63:1 (needs 4.5:1, 14 sp)
+#166 > glisse 72 1089 300 1089
+#166 DOIGT send_5_0 « Envoi réverbe »
+#167 ROUTE dialogue:effects_box_5 | MODE pro | EMPREINTE 520bad0c8b | project=p-8b094888 tuto=drill/Pro active=true step=reverb done=32 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#167 SON Son : rien ne joue.
+#167 LAYOUT CONTRAST « 48 % » 3.63:1 (needs 4.5:1, 14 sp)
+#167 > touche 482 1206
+#167 DOIGT fx_close « Fermer »
+#168 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 5dc3b115b3 | project=p-8b094888 tuto=drill/Pro active=true step=reverb done=32 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#168 SON Son : rien ne joue.
+#168 LAYOUT CUT « À toi : dans Mix, sur la piste « Accords », monte « Envoi réverbe ». Fais pareil sur la tranche du pad « Caisse ». » ellipsized (« … »)
+#168 > touche 456 196
+#168 DOIGT console_pads «  Effets du pad »
+#169 ROUTE dialogue:pad_sheet | MODE pro | EMPREINTE f6cfb251a6 | project=p-8b094888 tuto=drill/Pro active=true step=reverb done=32 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#169 SON Son : rien ne joue.
+#169 LAYOUT OVERLAP « Effets du pad » over the touchable « Fermer la feuille » (140 x 28 dp)
+#169 LAYOUT OVERLAP « Pad 1 · Kick » over the touchable « Fermer la feuille » (78 x 20 dp)
+#169 LAYOUT OVERLAP « Pad 2 · Kick 2 » over the touchable « Fermer la feuille » (93 x 20 dp)
+#169 LAYOUT OVERLAP « Pad 3 · Caisse » over the touchable « Fermer la feuille » (97 x 20 dp)
+#169 LAYOUT OVERLAP « Pad 4 · Caisse 2 » over the touchable « Fermer la feuille » (109 x 20 dp)
+#169 LAYOUT OVERLAP « Pad 5 · Clap » over the touchable « Fermer la feuille » (81 x 20 dp)
+#169 LAYOUT OVERLAP « Pad 6 · Charley » over the touchable « Fermer la feuille » (103 x 20 dp)
+#169 LAYOUT OVERLAP « Pad 7 · Charley ouvert » over the touchable « Fermer la feuille » (149 x 20 dp)
+#169 LAYOUT OVERLAP « Pad 8 · Tom grave » over the touchable « Fermer la feuille » (121 x 20 dp)
+#169 LAYOUT OVERLAP « Pad 9 · Tom médium » over the touchable « Fermer la feuille » (138 x 20 dp)
+#169 LAYOUT OVERLAP « Pad 10 · Tom aigu » over the touchable « Fermer la feuille » (120 x 20 dp)
+#169 LAYOUT OVERLAP « Pad 11 · Rim » over the touchable « Fermer la feuille » (80 x 20 dp)
+#169 LAYOUT OVERLAP « Pad 12 · Cowbell » over the touchable « Fermer la feuille » (112 x 20 dp)
+#169 LAYOUT OVERLAP « Pad 13 · Cymbale » over the touchable « Fermer la feuille » (116 x 20 dp)
+#169 LAYOUT OVERLAP « Pad 14 · Shaker » over the touchable « Fermer la feuille » (104 x 20 dp)
+#169 LAYOUT OVERLAP « Pad 15 · Conga » over the touchable « Fermer la feuille » (101 x 20 dp)
+#169 LAYOUT OVERLAP « Pad 16 · Zap » over the touchable « Fermer la feuille » (82 x 20 dp)
+#169 LAYOUT OVERLAP « Effets · pad 1 (Kick) » over the touchable « Fermer la feuille » (129 x 20 dp)
+#169 LAYOUT OVERLAP « Effets en place : 0 sur 8 » over the touchable « Fermer la feuille » (159 x 20 dp)
+#169 LAYOUT OVERLAP « Aucun pour l'instant : ajoute un effet, ou touche une ambiance toute prête. » over the touchable « Fermer la feuille » (310 x 36 dp)
+#169 LAYOUT OVERLAP «   Ajouter un effet » over the touchable « Fermer la feuille » (112 x 20 dp)
+#169 LAYOUT OVERLAP « Ambiances toutes prêtes » over the touchable « Fermer la feuille » (169 x 20 dp)
+#169 LAYOUT OVERLAP « Pour : Kick » over the touchable « Fermer la feuille » (74 x 20 dp)
+#169 LAYOUT OVERLAP « Favoris » over the touchable « Fermer la feuille » (50 x 20 dp)
+#169 LAYOUT OVERLAP « Ambiance » over the touchable « Fermer la feuille » (69 x 20 dp)
+#169 LAYOUT OVERLAP « Couleur » over the touchable « Fermer la feuille » (18 x 20 dp)
+#169 LAYOUT OVERLAP « Style : » over the touchable « Fermer la feuille » (38 x 18 dp)
+#169 LAYOUT OVERLAP « Acide » over the touchable « Fermer la feuille » (39 x 20 dp)
+#169 LAYOUT OVERLAP « Techno » over the touchable « Fermer la feuille » (51 x 20 dp)
+#169 LAYOUT OVERLAP « DnB » over the touchable « Fermer la feuille » (28 x 20 dp)
+#169 LAYOUT OVERLAP « Dubstep » over the touchable « Fermer la feuille » (57 x 20 dp)
+#169 LAYOUT OVERLAP « Punch » over the touchable « Fermer la feuille » (44 x 20 dp)
+#169 LAYOUT OVERLAP « Pompe EDM » over the touchable « Fermer la feuille » (83 x 20 dp)
+#169 LAYOUT OVERLAP « Croustillant » over the touchable « Fermer la feuille » (79 x 20 dp)
+#169 > touche 121 261
+#169 DOIGT pad_fx_2 « Pad 3 · Caisse »
+#170 ROUTE dialogue:pad_sheet | MODE pro | EMPREINTE 10d0f19e47 | project=p-8b094888 tuto=drill/Pro active=true step=reverb done=32 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#170 SON Son : rien ne joue.
+#170 LAYOUT OVERLAP « Effets · pad 3 (Caisse) » over the touchable « Fermer la feuille » (148 x 20 dp)
+#170 LAYOUT OVERLAP « Effets en place : 1 sur 8 » over the touchable « Fermer la feuille » (156 x 20 dp)
+#170 LAYOUT OVERLAP « 1. Élargisseur » over the touchable « Fermer la feuille » (92 x 20 dp)
+#170 LAYOUT OVERLAP « Joue dans : » over the touchable « Fermer la feuille » (70 x 18 dp)
+#170 LAYOUT OVERLAP « Tout » over the touchable « Fermer la feuille » (31 x 20 dp)
+#170 LAYOUT OVERLAP « A · Refrain » over the touchable « Fermer la feuille » (71 x 20 dp)
+#170 LAYOUT OVERLAP « B · Intro » over the touchable « Fermer la feuille » (52 x 20 dp)
+#170 LAYOUT OVERLAP « Un effet peut ne jouer que dans certaines parties : touche ses lettres. » over the touchable « Fermer la feuille » (347 x 36 dp)
+#170 LAYOUT OVERLAP « Pour : Caisse » over the touchable « Fermer la feuille » (90 x 20 dp)
+#170 > glisse 294 1100 294 300
+#170 DOIGT fx_add_18 «   Ajouter un effet »
+#171 ROUTE dialogue:pad_sheet | MODE pro | EMPREINTE bd806fccd7 | project=p-8b094888 tuto=drill/Pro active=true step=reverb done=32 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#171 SON Son : rien ne joue.
+#171 LAYOUT OVERLAP « Joue dans : » over the touchable « Fermer la feuille » (70 x 8 dp)
+#171 LAYOUT OVERLAP « Tout » over the touchable « Fermer la feuille » (31 x 9 dp)
+#171 LAYOUT OVERLAP « A · Refrain » over the touchable « Fermer la feuille » (71 x 9 dp)
+#171 LAYOUT OVERLAP « B · Intro » over the touchable « Fermer la feuille » (52 x 9 dp)
+#171 LAYOUT OVERLAP « Lo-Fi Tape » over the touchable « Fermer la feuille » (73 x 20 dp)
+#171 LAYOUT OVERLAP « Petite pièce » over the touchable « Fermer la feuille » (80 x 20 dp)
+#171 LAYOUT OVERLAP « Grondement » over the touchable « Fermer la feuille » (85 x 20 dp)
+#171 LAYOUT OVERLAP « Sans effet » over the touchable « Fermer la feuille » (69 x 20 dp)
+#171 LAYOUT OVERLAP « Touche une ambiance pour l'essayer : tu peux toujours revenir avec Annuler. » over the touchable « Fermer la feuille » (330 x 36 dp)
+#171 LAYOUT OVERLAP « Garde le doigt sur une ambiance pour l'écouter ; lâche, le son revient. » over the touchable « Fermer la feuille » (347 x 36 dp)
+#171 LAYOUT OVERLAP « Pad XY, haut-bas : » over the touchable « Fermer la feuille » (112 x 18 dp)
+#171 LAYOUT OVERLAP « Espace » over the touchable « Fermer la feuille » (50 x 20 dp)
+#171 LAYOUT OVERLAP « Saleté » over the touchable « Fermer la feuille » (42 x 20 dp)
+#171 LAYOUT OVERLAP « Mouvement » over the touchable « Fermer la feuille » (81 x 20 dp)
+#171 LAYOUT OVERLAP « ↑ Lointain » over the touchable « Fermer la feuille » (68 x 16 dp)
+#171 > glisse 294 1100 294 300
+#171 DOIGT rien
+#172 ROUTE dialogue:pad_sheet | MODE pro | EMPREINTE e5773bc2b4 | project=p-8b094888 tuto=drill/Pro active=true step=reverb done=32 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#172 SON Son : rien ne joue.
+#172 LAYOUT OVERLAP « Touche une ambiance pour l'essayer : tu peux toujours revenir avec Annuler. » over the touchable « Fermer la feuille » (330 x 27 dp)
+#172 LAYOUT OVERLAP « ← Sombre » over the touchable « Fermer la feuille » (65 x 16 dp)
+#172 LAYOUT OVERLAP « ↓ Sec » over the touchable « Fermer la feuille » (39 x 16 dp)
+#172 LAYOUT OVERLAP « Brillant → » over the touchable « Fermer la feuille » (63 x 16 dp)
+#172 LAYOUT OVERLAP « Glisse le doigt pour triturer le son en direct. Deux touchers : retour au son de départ. » over the touchable « Fermer la feuille » (358 x 36 dp)
+#172 LAYOUT OVERLAP « Couleur » over the touchable « Fermer la feuille » (46 x 24 dp)
+#172 LAYOUT OVERLAP « Neutre » over the touchable « Fermer la feuille » (10 x 14 dp)
+#172 LAYOUT OVERLAP « Saleté » over the touchable « Fermer la feuille » (37 x 24 dp)
+#172 LAYOUT OVERLAP « 0 » over the touchable « Fermer la feuille » (7 x 14 dp)
+#172 LAYOUT OVERLAP « Mouvement » over the touchable « Fermer la feuille » (69 x 24 dp)
+#172 LAYOUT OVERLAP « Espace » over the touchable « Fermer la feuille » (43 x 24 dp)
+#172 LAYOUT OVERLAP « Réverbe et écho communs » over the touchable « Fermer la feuille » (180 x 20 dp)
+#172 LAYOUT OVERLAP « Envoi réverbe » over the touchable « Fermer la feuille » (91 x 20 dp)
+#172 LAYOUT OVERLAP « 0 % » over the touchable « Fermer la feuille » (27 x 17 dp)
+#172 LAYOUT OVERLAP « Envoi écho » over the touchable « Fermer la feuille » (73 x 20 dp)
+#172 > glisse 30 1074 290 1074
+#172 DOIGT send_18_0 « Envoi réverbe »
+#173 ROUTE dialogue:tuto_ticked_toast | MODE pro | EMPREINTE e235c13203 | project=p-8b094888 tuto=drill/Pro active=true step=reverb done=33 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#173 SON Son : rien ne joue.
+#173 LAYOUT OVERLAP « Touche une ambiance pour l'essayer : tu peux toujours revenir avec Annuler. » over the touchable « Fermer la feuille » (330 x 35 dp)
+#173 LAYOUT OVERLAP « 46 % » over the touchable « Fermer la feuille » (37 x 17 dp)
+#173 > touche 509 108
+#173 DOIGT pad_sheet_close « Fermer »
+#174 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 186d34cc73 | project=p-8b094888 tuto=drill/Pro active=true step=reverb done=33 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#174 SON Son : rien ne joue.
+#174 > touche 294 978
+#174 DOIGT tuto_next_folded « Réussi »
+#175 ROUTE tab_Mix | MODE pro | EMPREINTE 328f1d0e75 | project=p-8b094888 tuto=drill/Pro active=true step=delay done=33 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#175 SON Son : rien ne joue.
+#175 > touche 294 813
+#175 DOIGT tuto_do «   Y aller »
+#176 ROUTE dialogue:effects_box_6 | MODE pro | EMPREINTE 32ea378158 | project=p-8b094888 tuto=drill/Pro active=true step=delay done=33 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#176 SON Son : rien ne joue.
+#176 > glisse 72 1089 290 1089
+#176 DOIGT send_6_1 « Envoi écho »
+#177 ROUTE dialogue:tuto_ticked_toast | MODE pro | EMPREINTE 1227e0380d | project=p-8b094888 tuto=drill/Pro active=true step=delay done=34 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#177 SON Son : rien ne joue.
+#177 LAYOUT CONTRAST « 46 % » 3.63:1 (needs 4.5:1, 14 sp)
+#177 > touche 482 1206
+#177 DOIGT fx_close « Fermer »
+#178 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 644600454a | project=p-8b094888 tuto=drill/Pro active=true step=delay done=34 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#178 SON Son : rien ne joue.
+#178 > touche 294 978
+#178 DOIGT tuto_next_folded « Réussi »
+#179 ROUTE tab_Mix | MODE pro | EMPREINTE 12e258d39a | project=p-8b094888 tuto=drill/Pro active=true step=intro_filter done=34 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#179 SON Son : rien ne joue.
+#179 > touche 294 813
+#179 DOIGT tuto_need «   Aller dans la partie « Intro » »
+#180 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE f9e6d0e989 | project=p-8b094888 tuto=drill/Pro active=true step=intro_filter done=34 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#180 SON Son : rien ne joue.
+#180 LAYOUT CUT « À toi : automatise le filtre du piano sur l'Intro : « Automatiser un réglage », « Mélodie », « Filtre (balayage) », « Par partie », et une courbe qui monte du début à la fin de l'Intro : le piano sort du brouillard. » ellipsized (« … »)
+#180 > touche 218 429
+#180 DOIGT automation_add «  Automatiser un réglage »
+#181 ROUTE dialogue:automation_picker | MODE pro | EMPREINTE a1838d4647 | project=p-8b094888 tuto=drill/Pro active=true step=intro_filter done=34 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#181 SON Son : rien ne joue.
+#181 LAYOUT CONTRAST « Volume » 4.10:1 (needs 4.5:1, 16 sp)
+#181 > touche 283 388
+#181 DOIGT pick_track_6 « Mélodie »
+#182 ROUTE dialogue:automation_picker | MODE pro | EMPREINTE a1f0d041c4 | project=p-8b094888 tuto=drill/Pro active=true step=intro_filter done=34 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#182 SON Son : rien ne joue.
+#182 > touche 294 670
+#182 DOIGT pick_filter_6 « Filtre (balayage) »
+#183 ROUTE automation/tab_Mix | MODE pro | EMPREINTE 96c21b3278 | project=p-8b094888 tuto=drill/Pro active=true step=intro_filter done=34 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#183 SON Son : rien ne joue.
+#183 > touche 257 483
+#183 DOIGT auto_mode_0_1 « Par partie »
+#184 ROUTE automation/tab_Mix | MODE pro | EMPREINTE 76894ecd56 | project=p-8b094888 tuto=drill/Pro active=true step=intro_filter done=34 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#184 SON Son : rien ne joue.
+#184 > touche 201 600
+#184 DOIGT auto_len_part_0 « Sur toute la partie · 4 mes. »
+#185 ROUTE automation/tab_Mix | MODE pro | EMPREINTE 2d1bf26ef5 | project=p-8b094888 tuto=drill/Pro active=true step=intro_filter done=34 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#185 SON Son : rien ne joue.
+#185 > touche 281 780
+#185 DOIGT auto_tool_line_0 « Ligne »
+#186 ROUTE automation/tab_Mix | MODE pro | EMPREINTE a9d32afc6b | project=p-8b094888 tuto=drill/Pro active=true step=intro_filter done=34 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#186 SON Son : rien ne joue.
+#186 > glisse 294 800 294 450
+#186 DOIGT auto_tool_line_0 « Ligne »
+#187 ROUTE automation/tab_Mix | MODE pro | EMPREINTE 9bbc2903c8 | project=p-8b094888 tuto=drill/Pro active=true step=intro_filter done=34 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#187 SON Son : rien ne joue.
+#187 > glisse 294 650 294 350
+#187 DOIGT rien (texte « Ligne : touche le début puis la fin (ou  »)
+#188 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 3d610d31c0 | project=p-8b094888 tuto=drill/Pro active=true step=intro_filter done=34 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#188 SON Son : rien ne joue.
+#188 LAYOUT OVERLAP « Dessiner » over the touchable « Tempo : 142 BPM Changer le tempo » (31 x 4 dp)
+#188 LAYOUT OVERLAP « Dessiner » over the touchable « Jouer depuis une partie » (23 x 4 dp)
+#188 LAYOUT OVERLAP « Ligne » over the touchable « Jouer depuis une partie » (31 x 4 dp)
+#188 LAYOUT OVERLAP « Lisser » over the touchable « Boucler la partie au lieu de jouer le mo » (7 x 4 dp)
+#188 > glisse 130 590 540 400
+#188 DOIGT rien
+#189 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 9e1d58b298 | project=p-8b094888 tuto=drill/Pro active=true step=intro_filter done=35 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#189 SON Son : rien ne joue.
+#189 > touche 449 978
+#189 DOIGT tuto_chapter_next_folded « Chapitre suivant »
+#190 ROUTE tab_Mix | MODE pro | EMPREINTE 11050e92ac | project=p-8b094888 tuto=drill/Pro active=true step=levels done=35 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#190 SON Son : rien ne joue.
+#190 > touche 294 813
+#190 DOIGT tuto_do «   Y aller »
+#191 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE da0851e0b8 | project=p-8b094888 tuto=drill/Pro active=true step=levels done=35 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#191 SON Son : rien ne joue.
+#191 LAYOUT CUT « À toi : dans Mix, baisse un peu « Accords » et « Mélodie » : la 808 et le kick d'abord, puis la caisse, puis les charleys. » ellipsized (« … »)
+#191 LAYOUT CONTRAST « ? » 3.98:1 (needs 4.5:1, 12 sp)
+#191 LAYOUT CONTRAST « +0,0 » 3.28:1 (needs 4.5:1, 12 sp)
+#191 LAYOUT CONTRAST « 2 » 3.85:1 (needs 4.5:1, 12 sp)
+#191 > glisse 444 390 444 430
+#191 DOIGT volume_5 « Volume de Accords »
+#192 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 7d447acf7b | project=p-8b094888 tuto=drill/Pro active=true step=levels done=35 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#192 SON Son : rien ne joue.
+#192 > touche 546 376
+#192 DOIGT console_more_right « Voir les autres pistes »
+#193 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE a0cc4485f3 | project=p-8b094888 tuto=drill/Pro active=true step=levels done=35 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#193 SON Son : rien ne joue.
+#193 LAYOUT CONTRAST « +0,0 » 3.35:1 (needs 4.5:1, 12 sp)
+#193 > glisse 384 390 384 430
+#193 DOIGT volume_6 « Volume de Mélodie »
+#194 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 7bb6e41078 | project=p-8b094888 tuto=drill/Pro active=true step=levels done=36 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#194 SON Son : rien ne joue.
+#194 > touche 294 978
+#194 DOIGT tuto_next_folded « Réussi »
+#195 ROUTE tab_Mix | MODE pro | EMPREINTE e23f144dfd | project=p-8b094888 tuto=drill/Pro active=true step=meters done=36 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#195 SON Son : rien ne joue.
+#195 > touche 531 879
+#195 DOIGT tuto_mark «   J'ai compris »
+#196 ROUTE tab_Mix | MODE pro | EMPREINTE 0a23c8f60e | project=p-8b094888 tuto=drill/Pro active=true step=meters done=37 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#196 SON Son : rien ne joue.
+#196 > touche 453 975
+#196 DOIGT tuto_next_big « Chapitre suivant  »
+#197 ROUTE tab_Mix | MODE pro | EMPREINTE c3633b2a34 | project=p-8b094888 tuto=drill/Pro active=true step=loudness done=37 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#197 SON Son : rien ne joue.
+#197 LAYOUT OVERLAP « Volume visé » over the touchable « Tempo : 142 BPM Changer le tempo » (63 x 4 dp)
+#197 LAYOUT OVERLAP « Volume visé » over the touchable « Jouer depuis une partie » (10 x 4 dp)
+#197 > touche 178 228
+#197 DOIGT loudness_target_AUTO « Auto (style) · −9 LUFS »
+#198 ROUTE tab_Mix | MODE pro | EMPREINTE 4176fc23eb | project=p-8b094888 tuto=drill/Pro active=true step=loudness done=38 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#198 SON Son : rien ne joue.
+#198 > touche 492 975
+#198 DOIGT tuto_next_big « Chapitre suivant  »
+#199 ROUTE tab_Mix | MODE pro | EMPREINTE 4cb0e9b975 | project=p-8b094888 tuto=drill/Pro active=true step=formats done=38 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#199 SON Son : rien ne joue.
+#199 > touche 294 894
+#199 DOIGT tuto_mark «   J'ai compris »
+#200 ROUTE tab_Mix | MODE pro | EMPREINTE 83d3bbc2a1 | project=p-8b094888 tuto=drill/Pro active=true step=share done=39 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#200 SON Son : rien ne joue.
+#200 LAYOUT CONTRAST « Avancé : master pro » 1.30:1 (needs 4.5:1, 14 sp)
+#200 > touche 519 1062
+#200 DOIGT thumb_share « Partager mon morceau »
+#200 DIALOGUE 0.4 s
+#201 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE f1932441c1 | project=p-8b094888 tuto=drill/Pro active=true step=share done=39 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#201 SON Son : rien ne joue.
+#201 LAYOUT OVERLAP « Prêt à partager ? » over the touchable « Fermer la feuille » (174 x 28 dp)
+#201 LAYOUT OVERLAP « ↓ La suite » over the touchable « Fermer la feuille » (52 x 17 dp)
+#201 LAYOUT OVERLAP « Nom du morceau » over the touchable « Fermer la feuille » (104 x 18 dp)
+#201 LAYOUT OVERLAP « 3:30 » over the touchable « Fermer la feuille » (48 x 27 dp)
+#201 LAYOUT OVERLAP « 4 parties (avec les reprises : 9) » over the touchable « Fermer la feuille » (123 x 40 dp)
+#201 LAYOUT OVERLAP « Volume : −9,0, le volume habituel de ton style » over the touchable « Fermer la feuille » (220 x 36 dp)
+#201 LAYOUT OVERLAP « détails » over the touchable « Fermer la feuille » (35 x 9 dp)
+#201 LAYOUT OVERLAP «  Écouter » over the touchable « Fermer la feuille » (56 x 20 dp)
+#201 LAYOUT OVERLAP « « Partager » renomme aussi le morceau « Mon projet 1 ». » over the touchable « Fermer la feuille » (281 x 36 dp)
+#201 LAYOUT OVERLAP « Volume visé » over the touchable « Fermer la feuille » (79 x 20 dp)
+#201 LAYOUT OVERLAP « Streaming » over the touchable « Fermer la feuille » (70 x 20 dp)
+#201 LAYOUT OVERLAP « Club » over the touchable « Fermer la feuille » (32 x 20 dp)
+#201 LAYOUT OVERLAP « Auto (style) » over the touchable « Fermer la feuille » (80 x 20 dp)
+#201 LAYOUT OVERLAP « Tout est prêt : aucun solo oublié, aucune piste coupée. » over the touchable « Fermer la feuille » (304 x 40 dp)
+#201 LAYOUT OVERLAP «   Vidéo pour les réseaux · 30 s » over the touchable « Fermer la feuille » (166 x 20 dp)
+#201 LAYOUT OVERLAP « Autres fichiers » over the touchable « Fermer la feuille » (99 x 20 dp)
+#201 LAYOUT OVERLAP « M4A · pour partager » over the touchable « Fermer la feuille » (137 x 20 dp)
+#201 LAYOUT OVERLAP « WAV · qualité max » over the touchable « Fermer la feuille » (123 x 20 dp)
+#201 LAYOUT OVERLAP «   Partager » over the touchable « Fermer la feuille » (76 x 24 dp)
+#201 LAYOUT OVERLAP « Mes fichiers » over the touchable « Fermer la feuille » (83 x 20 dp)
+#201 LAYOUT OVERLAP « Retrouver et partager : M4A, WAV, vidéo, .zip » over the touchable « Fermer la feuille » (205 x 36 dp)
+#201 > touche 414 1038
+#201 DOIGT share_format_Wav « WAV · qualité max »
+#201 DIALOGUE 0.2 s
+#202 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE b012545b6f | project=p-8b094888 tuto=drill/Pro active=true step=share done=39 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#202 SON Son : rien ne joue.
+#202 > touche 276 414
+#202 DOIGT share_details « détails »
+#202 DIALOGUE 0.2 s
+#203 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE b8c4854356 | project=p-8b094888 tuto=drill/Pro active=true step=share done=39 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#203 SON Son : rien ne joue.
+#203 LAYOUT OVERLAP « masquer » over the touchable « Fermer la feuille » (46 x 9 dp)
+#203 LAYOUT OVERLAP « Mesuré pendant l'écoute : −13,3 LUFS · crête −9,4 dBTP » over the touchable « Fermer la feuille » (191 x 28 dp)
+#203 > touche 415 168
+#203 DOIGT share_more_below « La suite »
+#203 DIALOGUE 0.2 s
+#204 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 70149d41a4 | project=p-8b094888 tuto=drill/Pro active=true step=share done=39 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#204 SON Son : rien ne joue.
+#204 LAYOUT OVERLAP « 3:30 » over the touchable « Fermer la feuille » (48 x 17 dp)
+#204 LAYOUT OVERLAP « 4 parties (avec les reprises : 9) » over the touchable « Fermer la feuille » (123 x 17 dp)
+#204 LAYOUT OVERLAP « Piste par piste, MIDI, FLAC… dans Mix » over the touchable « Fermer la feuille » (230 x 18 dp)
+#204 LAYOUT OVERLAP « Partager le morceau (.zip) » over the touchable « Fermer la feuille » (175 x 20 dp)
+#204 LAYOUT OVERLAP « Pour un autre appareil ou une copie de sécurité » over the touchable « Fermer la feuille » (234 x 36 dp)
+#204 LAYOUT CONTRAST « 3:30 » 2.13:1 (needs 3.0:1, 22 sp)
+#204 LAYOUT CONTRAST « 4 parties (avec les reprises : 9) » 2.26:1 (needs 4.5:1, 14 sp)
+#204 > touche 294 1134
+#204 DOIGT share_go «   Partager »
+#204 DIALOGUE 0.3 s
+#205 ROUTE dialogue:share_progress | MODE pro | EMPREINTE 344f37612d | project=p-8b094888 tuto=drill/Pro active=true step=share done=39 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#205 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#205 > attends 20
+#205 DIALOGUE 1.1 s
+#206 ROUTE dialogue:share_progress | MODE pro | EMPREINTE b191637371 | project=p-8b094888 tuto=drill/Pro active=true step=share done=39 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#206 SON Son : rien ne joue.
+#206 > attends 90
+#206 PARTAGE Mon-morceau-20261202-191444.wav
+#206 DIALOGUE 0.6 s
+#207 ROUTE dialogue:« Partager mon morceau · Mon-mor » | MODE pro | EMPREINTE cb350d682f | project=p-8b094888 tuto=drill/Pro active=true step=share done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#207 SON Son : rien ne joue.
+#207 > touche 294 831
+#207 DOIGT vue « Files »
+#207 DIALOGUE 0.2 s
+#208 ROUTE dialogue:share_bilan | MODE pro | EMPREINTE 7bf60354e7 | project=p-8b094888 tuto=drill/Pro active=true step=share done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#208 SON Son : rien ne joue.
+#208 LAYOUT CONTRAST « Cible : Auto (style) · −9 LUFS » 1.87:1 (needs 4.5:1, 13 sp)
+#208 > touche 508 772
+#208 DOIGT share_bilan_ok « OK »
+#208 DIALOGUE 0.2 s
+#209 ROUTE tab_Mix | MODE pro | EMPREINTE 6ada02c807 | project=p-8b094888 tuto=drill/Pro active=true step=share done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#209 SON Son : rien ne joue.
+#209 LAYOUT OVERLAP « Créer le fichier du morceau » over the touchable « Jouer depuis une partie » (103 x 4 dp)
+#209 LAYOUT OVERLAP « Créer le fichier du morceau » over the touchable « Boucler la partie au lieu de jouer le mo » (4 x 4 dp)
+#209 > touche 294 978
+#209 DOIGT tuto_end_close «  Fermer le tuto »
+#210 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE f219c89613 | project=p-8b094888 tuto=drill/Pro active=false step=share done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#210 SON Son : rien ne joue.
+#210 LAYOUT OVERLAP « Fondu de fin » over the touchable « Tempo : 142 BPM Changer le tempo » (63 x 4 dp)
+#210 LAYOUT OVERLAP « Fondu de fin » over the touchable « Jouer depuis une partie » (13 x 4 dp)
+#210 > touche 519 1062
+#210 DOIGT thumb_share « Partager mon morceau »
+#210 DIALOGUE 0.2 s
+#211 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE c95c9ece28 | project=p-8b094888 tuto=drill/Pro active=false step=share done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#211 SON Son : rien ne joue.
+#211 LAYOUT OVERLAP « Renommer aussi le morceau » over the touchable « Fermer la feuille » (186 x 20 dp)
+#211 > touche 272 924
+#211 DOIGT share_other « Autres fichiers »
+#211 DIALOGUE 0.2 s
+#212 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 070cce8478 | project=p-8b094888 tuto=drill/Pro active=false step=share done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#212 SON Son : rien ne joue.
+#212 > touche 294 306
+#212 DOIGT export_advanced « Avancé »
+#213 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE b333de29a9 | project=p-8b094888 tuto=drill/Pro active=false step=share done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#213 SON Son : rien ne joue.
+#213 > touche 524 639
+#213 DOIGT help_Fichier final « Qu'est-ce que « Fichier final » ? »
+#213 AIDE help_Fichier
+#214 ROUTE dialogue:« Fichier final » | MODE pro | EMPREINTE ab631600dd | project=p-8b094888 tuto=drill/Pro active=false step=share done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#214 SON Son : rien ne joue.
+#214 > touche 489 753
+#214 DOIGT #12476 « Compris »
+#215 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE b333de29a9 | project=p-8b094888 tuto=drill/Pro active=false step=share done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#215 SON Son : rien ne joue.
+#215 > touche 272 639
+#215 DOIGT export_final « Fichier final »
+#216 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 0f4801171a | project=p-8b094888 tuto=drill/Pro active=false step=share done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#216 SON Son : rien ne joue.
+#216 > glisse 294 880 294 400
+#216 DOIGT rien
+#217 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE f31efc4118 | project=p-8b094888 tuto=drill/Pro active=false step=share done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#217 SON Son : rien ne joue.
+#217 LAYOUT OVERLAP « Fichier final » over the touchable « Tempo : 142 BPM Changer le tempo » (51 x 4 dp)
+#217 LAYOUT OVERLAP « Fichier final » over the touchable « Jouer depuis une partie » (22 x 4 dp)
+#217 > glisse 294 880 294 400
+#217 DOIGT rien
+#218 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 85fccb5bda | project=p-8b094888 tuto=drill/Pro active=false step=share done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#218 SON Son : rien ne joue.
+#218 > glisse 294 300 294 950
+#218 DOIGT export_fade_in_0 « Sans fondu de début »
+#219 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 21b8efe26a | project=p-8b094888 tuto=drill/Pro active=false step=share done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#219 SON Son : rien ne joue.
+#219 > glisse 294 300 294 950
+#219 DOIGT rien
+#220 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE e0a60a193e | project=p-8b094888 tuto=drill/Pro active=false step=share done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#220 SON Son : rien ne joue.
+#220 > touche 267 717
+#220 DOIGT help_Piste par piste « Qu'est-ce que « Piste par piste » ? »
+#220 AIDE help_Piste
+#221 ROUTE dialogue:« Piste par piste » | MODE pro | EMPREINTE 7992b13ced | project=p-8b094888 tuto=drill/Pro active=false step=share done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#221 SON Son : rien ne joue.
+#221 LAYOUT CONTRAST « Compris » 1.79:1 (needs 4.5:1, 14 sp)
+#221 > touche 489 753
+#221 DOIGT #12584 « Compris »
+#222 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE e0a60a193e | project=p-8b094888 tuto=drill/Pro active=false step=share done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#222 SON Son : rien ne joue.
+#222 > touche 139 732
+#222 DOIGT export_what_Stems « Piste par piste »
+#223 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE f3dc3336f9 | project=p-8b094888 tuto=drill/Pro active=false step=share done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#223 SON Son : rien ne joue.
+#223 > glisse 294 880 294 450
+#223 DOIGT rien
+#224 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 783bbc610a | project=p-8b094888 tuto=drill/Pro active=false step=share done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#224 SON Son : rien ne joue.
+#224 LAYOUT OVERLAP « Avec les effets de la sortie générale » over the touchable « Tempo : 142 BPM Changer le tempo » (47 x 4 dp)
+#224 LAYOUT OVERLAP « Avec les effets de la sortie générale » over the touchable « Jouer depuis une partie » (109 x 4 dp)
+#224 > touche 63 778
+#224 DOIGT help_Avec ou sans les envois « Qu'est-ce que « Avec ou sans les envois  »
+#224 AIDE help_Avec
+#225 ROUTE dialogue:« Avec ou sans les envois » | MODE pro | EMPREINTE 21cbb14dd0 | project=p-8b094888 tuto=drill/Pro active=false step=share done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#225 SON Son : rien ne joue.
+#225 LAYOUT CONTRAST « Compris » 2.41:1 (needs 4.5:1, 14 sp)
+#225 > touche 489 738
+#225 DOIGT #12614 « Compris »
+#226 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 783bbc610a | project=p-8b094888 tuto=drill/Pro active=false step=share done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#226 SON Son : rien ne joue.
+#226 > touche 268 712
+#226 DOIGT export_stems_dry « Sans les envois (réverbe et écho à part) »
+#227 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE df2828df2f | project=p-8b094888 tuto=drill/Pro active=false step=share done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#227 SON Son : rien ne joue.
+#227 > glisse 294 900 294 350
+#227 DOIGT rien
+#228 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE f55e704184 | project=p-8b094888 tuto=drill/Pro active=false step=share done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#228 SON Son : rien ne joue.
+#228 > touche 294 774
+#228 DOIGT export « Créer un fichier par piste »
+#229 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 5c6ed66de8 | project=p-8b094888 tuto=drill/Pro active=false step=share done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#229 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#229 > attends 120
+#230 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 7344289d8e | project=p-8b094888 tuto=drill/Pro active=false step=share done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#230 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#230 > attends 240
+#231 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 465c7073a3 | project=p-8b094888 tuto=drill/Pro active=false step=share done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#231 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#231 > attends 240
+#232 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE f92d758f9d | project=p-8b094888 tuto=drill/Pro active=false step=share done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#232 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#232 > attends 550
+#233 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE b082ce4590 | project=p-8b094888 tuto=drill/Pro active=false step=share done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#233 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#233 > attends 580
+#234 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 009dfbbd39 | project=p-8b094888 tuto=drill/Pro active=false step=share done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#234 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#234 > attends 580
+#235 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 2ef3ac0ec0 | project=p-8b094888 tuto=drill/Pro active=false step=share done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#235 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#235 > attends 400
+#236 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 2ef3ac0ec0 | project=p-8b094888 tuto=drill/Pro active=false step=share done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#236 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#236 > attends 580
+#237 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 77a76957a6 | project=p-8b094888 tuto=drill/Pro active=false step=share done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#237 SON Son : rien ne joue.
+#237 LAYOUT CUT « Sauvegardé dans Musique › BenStudio : Mon-morceau-01-batterie-20261202-191540.wav, Mon-morceau-02-synthe-20261202-191543.wav, Mon-morceau-03-piste2-accords-20261202-191546.wav, Mon-morceau-04-piste3-m-lodie-20261202-191551.wav, Mon-morceau-05-reverbe-20261202-191554.wav, Mon-morceau-06-echo-20261202-191556.wav » a word split over two lines
+#237 LAYOUT OVERLAP « Toutes les pistes ont la même longueur et partent du début : posées dans un autre logiciel, elles redonnent le mix. » over the touchable « Tempo : 142 BPM Changer le tempo » (63 x 4 dp)
+#237 LAYOUT OVERLAP « Toutes les pistes ont la même longueur et partent du début : posées dans un autre logiciel, elles redonnent le mix. » over the touchable « Jouer depuis une partie » (109 x 4 dp)
+#237 LAYOUT OVERLAP « Toutes les pistes ont la même longueur et partent du début : posées dans un autre logiciel, elles redonnent le mix. » over the touchable « Boucler la partie au lieu de jouer le mo » (48 x 4 dp)
+#237 LAYOUT OVERLAP « Toutes les pistes ont la même longueur et partent du début : posées dans un autre logiciel, elles redonnent le mix. » over the touchable « Étiqueter l'écran » (13 x 4 dp)
+#237 > touche 294 918
+#237 DOIGT share « Partager les 6 fichiers »
+#237 PARTAGE Mon-morceau-01-batterie-20261202-191540.wav
+#237 PARTAGE Mon-morceau-02-synthe-20261202-191543.wav
+#237 PARTAGE Mon-morceau-03-piste2-accords-20261202-191546.wav
+#237 PARTAGE Mon-morceau-04-piste3-m-lodie-20261202-191551.wav
+#237 PARTAGE Mon-morceau-05-reverbe-20261202-191554.wav
+#237 PARTAGE Mon-morceau-06-echo-20261202-191556.wav
+#238 ROUTE dialogue:« Partager le morceau · Mon-morc » | MODE pro | EMPREINTE b368ca44b5 | project=p-8b094888 tuto=drill/Pro active=false step=share done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#238 SON Son : rien ne joue.
+#238 > touche 294 759
+#238 DOIGT vue « Drive »
+#239 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 371a051799 | project=p-8b094888 tuto=drill/Pro active=false step=share done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#239 SON Son : rien ne joue.
+#239 > touche 54 1158
+#239 DOIGT tab_Structure « Structure »
+#240 ROUTE session/tab_Structure | MODE pro | EMPREINTE 84f4c14eb2 | project=p-8b094888 tuto=drill/Pro active=false step=share done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#240 SON Son : rien ne joue.
+#240 > touche 294 1158
+#240 DOIGT tab_Mix « Mix »
+#241 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 5e25ca7f53 | project=p-8b094888 tuto=drill/Pro active=false step=share done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#241 SON Son : rien ne joue.
+#241 LAYOUT CONTRAST « +0,0 » 3.25:1 (needs 4.5:1, 12 sp)
+#241 LAYOUT CONTRAST « +0,0 » 3.39:1 (needs 4.5:1, 12 sp)
+#241 > glisse 150 450 550 450
+#241 DOIGT volume_2 « Volume de 808 »
+#242 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 4dfd8ae94c | project=p-8b094888 tuto=drill/Pro active=false step=share done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#242 SON Son : rien ne joue.
+#242 > fin
+#242 BENCH-VERDICT ok where=seat.fin
+#242 FIN : fin

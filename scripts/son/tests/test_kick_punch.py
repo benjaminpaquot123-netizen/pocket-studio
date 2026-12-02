@@ -29,9 +29,24 @@ def run(*args, check=True):
     return p
 
 
+def load(*path):
+    with open(os.path.join(*path), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def dump(obj, *path):
+    with open(os.path.join(*path), "w", encoding="utf-8") as f:
+        json.dump(obj, f)
+
+
+def load_lines(path):
+    with open(path, encoding="utf-8") as f:
+        return f.read().splitlines()
+
+
 def part(label, rise, lufs, hits=20):
     return {"label": label, "seconds": 10.0, "hits": hits, "kick_lufs": -20.0, "pre_lufs": -14.0, "mix_lufs": lufs,
-            "drums_lufs": -16.0, "rise": rise, "rise_drums": 6.0, "rise_pre": rise + 0.5, "band_rise": 1.0,
+            "drums_lufs": -16.0, "rise": rise, "rise_drums": 6.0, "rise_pre": None if rise is None else rise + 0.5, "band_rise": 1.0,
             "band_rise_drums": 3.0, "kick_share": -2.0}
 
 
@@ -53,13 +68,12 @@ class KickPunch(unittest.TestCase):
             j = os.path.join(d, "json-kick")
             os.makedirs(j)
             # Style a: its loudest part with a kick is « Drop » (rise 1.5: faible), not the louder part without hits.
-            json.dump({"parts": [part("Intro", 8.0, -14.0), part("Drop", 1.5, -9.0), part("Break", None, -6.0, hits=0)]},
-                      open(os.path.join(j, "a.json"), "w"))
-            json.dump({"parts": [part("Refrain", 5.2, -10.0)]}, open(os.path.join(j, "b.json"), "w"))
-            json.dump({"parts": [part("Drop", 2.99, -8.0), part("Intro", 9.0, -12.0)]}, open(os.path.join(j, "c.json"), "w"))
+            dump({"parts": [part("Intro", 8.0, -14.0), part("Drop", 1.5, -9.0), part("Break", None, -6.0, hits=0)]}, j, "a.json")
+            dump({"parts": [part("Refrain", 5.2, -10.0)]}, j, "b.json")
+            dump({"parts": [part("Drop", 2.99, -8.0), part("Intro", 9.0, -12.0)]}, j, "c.json")
             tsv = os.path.join(d, "t.tsv")
             p = run("--table", j, tsv)
-            rows = [line.split("\t") for line in open(tsv, encoding="utf-8").read().splitlines()]
+            rows = [line.split("\t") for line in load_lines(tsv)]
             self.assertEqual(rows[0][:4], ["rang", "style", "partie", "leve_db"])
             body = rows[1:]
             self.assertEqual([r[1] for r in body], ["a", "c", "b"])
@@ -73,15 +87,15 @@ class KickPunch(unittest.TestCase):
             names = sorted(os.listdir(d))
             for v in ("base", "sans-basse-acide", "kick-plus-fort", "place-au-kick", "sans-club"):
                 self.assertIn(v, names)
-                pj = json.load(open(os.path.join(d, v, "project.json"), encoding="utf-8"))
+                pj = load(d, v, "project.json")
                 self.assertEqual(len(pj["scenes"]), 4, v)
                 self.assertEqual(pj["tempoBpm"], 128.0, v)
-            base = json.load(open(os.path.join(d, "base", "project.json"), encoding="utf-8"))
+            base = load(d, "base", "project.json")
             self.assertEqual(base["mixer"]["target"], "CLUB")
-            self.assertNotIn("target", json.load(open(os.path.join(d, "sans-club", "project.json"), encoding="utf-8"))["mixer"])
-            place = json.load(open(os.path.join(d, "place-au-kick", "project.json"), encoding="utf-8"))["mixer"]
+            self.assertNotIn("target", load(d, "sans-club", "project.json")["mixer"])
+            place = load(d, "place-au-kick", "project.json")["mixer"]
             self.assertEqual(place["sidechainKey"], 16)
-            nb = json.load(open(os.path.join(d, "sans-basse-acide", "project.json"), encoding="utf-8"))
+            nb = load(d, "sans-basse-acide", "project.json")
             self.assertTrue(all(not s["gate"] for sc in nb["scenes"] for s in sc["acid"]["steps"]))
 
 

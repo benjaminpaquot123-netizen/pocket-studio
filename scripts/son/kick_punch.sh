@@ -172,13 +172,15 @@ p = json.load(open(src, encoding="utf-8"))
 T = 24  # ticks a step
 def hits(steps, vel=1.0):
     return {str(s): {"velocity": vel, "repeats": 1, "pan": 0.0, "pitch": 0} for s in steps}
-def drums(on, kick_only=False):
+def drums(on, solo=None):
     d = copy.deepcopy(p["drums"])
     d["steps"] = 16
     for lane in d["lanes"]:
         lane["hits"] = {}
-    if on and kick_only:
+    if on and solo == "kick":
         d["lanes"][0]["hits"] = hits([0, 4, 8, 12])
+    elif on and solo == "marker":  # a short closed hat on Kick 1's steps: hits the detector always finds
+        d["lanes"][5]["hits"] = hits([0, 4, 8, 12])
     elif on:  # Kick 1 5 9 13, Kick 2 on 7, Clap 5 13, closed hat every step, open hat 3 7 11 15 (tour 12's pattern)
         d["lanes"][0]["hits"] = hits([0, 4, 8, 12]); d["lanes"][1]["hits"] = hits([6])
         d["lanes"][4]["hits"] = hits([4, 12]); d["lanes"][5]["hits"] = hits(range(16), 0.8)
@@ -202,16 +204,16 @@ ARP = [(0, 32, n) for n in (63, 67, 70)]      # Eb G Bb
 ids = {t["name"]: t["id"] for t in p["tracks"]}
 PLAN = {"A": ("drums", "acid", "bass"), "B": ("drums", "acid", "lead", "chords", "bass", "arp"),
         "C": ("drums", "lead", "chords", "arp"), "D": ("chords", "arp")}
-def build(no_low=False, kick_only=False):
+def build(no_low=False, solo=None):
     q = copy.deepcopy(p)
     scenes = []
     for name, parts in PLAN.items():
-        if kick_only:  # the same song with Kick 1 alone: the kick's own render (the pad's strip is off in this project)
+        if solo:  # the same song with Kick 1 alone, or its markers alone (the pad's strip is off in this project)
             parts = ("drums",) if "drums" in parts else ()
         tn = {str(ids["Accords"]): clip(CHORDS if "chords" in parts else []),
               str(ids["Basse"]): clip(BASS if "bass" in parts and not no_low else []),
               str(ids["Arpège"]): clip(ARP if "arp" in parts else [])}
-        scenes.append({"name": name, "drums": drums("drums" in parts, kick_only), "acid": acid("acid" in parts and not no_low),
+        scenes.append({"name": name, "drums": drums("drums" in parts, solo), "acid": acid("acid" in parts and not no_low),
                        "synthNotes": clip(LEAD if "lead" in parts else []), "trackNotes": tn})
     q["scenes"] = scenes
     q["scene"] = 0
@@ -228,8 +230,13 @@ V["kick-plus-fort"] = build(); V["kick-plus-fort"]["mixer"]["channels"][16]["vol
 V["place-au-kick"] = build()
 V["place-au-kick"]["mixer"]["sidechainKey"] = 16
 V["place-au-kick"]["mixer"]["musicBus"] = {"members": [1, 2, 5, 6, 7], "depth": 0.3, "lowDepth": 0.6, "release": 0.35, "returns": True}
-V["kick-seul"] = build(kick_only=True)
-V["kick-seul-fort"] = build(kick_only=True); V["kick-seul-fort"]["mixer"]["channels"][16]["volume"] = 1.0
+# The retro_techno style's own kick on Kick 1 (StudioDrums.FREE_KICKS: free recorded kick 1, gain 0.944, its own pitch).
+STYLE_KICK = {"0": {"kind": 5, "params": {"10": 1.0, "11": 0.0, "12": 0.944}}}
+V["kick-du-style"] = build(); V["kick-du-style"]["padVoices"] = copy.deepcopy(STYLE_KICK)
+V["reperes"] = build(solo="marker")
+V["kick-seul"] = build(solo="kick")
+V["kick-seul-sans-club"] = build(solo="kick"); V["kick-seul-sans-club"]["mixer"].pop("target")
+V["kick-seul-style"] = build(solo="kick"); V["kick-seul-style"]["padVoices"] = copy.deepcopy(STYLE_KICK)
 for name, q in V.items():
     os.makedirs(os.path.join(out, name, "samples"), exist_ok=True)
     json.dump(q, open(os.path.join(out, name, "project.json"), "w", encoding="utf-8"))
@@ -240,6 +247,9 @@ PY
 }
 
 # The project's variants exported by the app (RealProjectsTest), then the kick pass of song-bench on each.
+# The song's variants (one cause taken away each) and the kick played alone (its own lift over its tail).
+FULL="base sans-basse-acide sans-club kick-plus-fort place-au-kick kick-du-style"
+ALONE="kick-seul kick-seul-sans-club kick-seul-style"
 project() {
     tools
     local vd="$OUT/projects"
@@ -252,30 +262,28 @@ project() {
         cmake --build "$TOOLS_RP" -j "$(nproc 2>/dev/null || echo 2)" --target ps_render ps_live >> "$OUT/cmake-rp.log"
     fi
     TOOLS="$TOOLS_RP" "$ROOT/scripts/real-projects.sh" --dir "$vd" --out "$OUT/rp" > "$OUT/rp.log" 2>&1 \
-        || echo "real-projects.sh ended in error (see $OUT/rp.log); the exports it made are still measured"
+        || echo "real-projects.sh ended in error (see $OUT/rp.log: the variants silent in their Break fail its export check); the commands it wrote are still measured"
     mkdir -p "$OUT/project" "$OUT/wav"
-    for v in base sans-basse-acide sans-club kick-plus-fort place-au-kick; do
+    # The hits: the markers' render (Kick 1's own attack is too slow for the detector, see the report), same steps.
+    [ -f "$OUT/rp/run/reperes.pscmd" ] || { echo "FAILED: no export for reperes" >&2; exit 1; }
+    "$TOOLS/ps_render" --no-limiter "$OUT/rp/run/reperes.pscmd" "$OUT/wav/reperes.wav" > /dev/null
+    for v in $FULL $ALONE; do
         local cmd="$OUT/rp/run/$v.pscmd" w="$OUT/wav/$v"
         [ -f "$cmd" ] || { echo "FAILED: no export for $v" >&2; exit 1; }
-        # The kick alone: the same song with Kick 1 alone (--solo 16 hears nothing here: Kick 1 has no strip of its own
-        # in a blank project, so the engine plays it inside the drums' strip).
-        local kv=kick-seul
-        [ "$v" = kick-plus-fort ] && kv=kick-seul-fort
-        [ -f "$OUT/rp/run/$kv.pscmd" ] || { echo "FAILED: no export for $kv" >&2; exit 1; }
-        "$TOOLS/ps_render" --no-limiter "$OUT/rp/run/$kv.pscmd" "$w.kick.wav" > /dev/null
         "$TOOLS/ps_render" --solo 0 "$cmd" "$w.drums.wav" > /dev/null
         "$TOOLS/ps_render" --no-limiter "$cmd" "$w.pre.wav" > /dev/null
         "$TOOLS/ps_render" --report "$OUT/project/$v.render.json" "$cmd" "$w.wav" > /dev/null
-        "$TOOLS/ps_measure" --punch "$w.kick.wav" "$w.drums.wav" "$w.pre.wav" "$w.wav" "$cmd" > "$OUT/project/$v.json"
+        "$TOOLS/ps_measure" --punch "$OUT/wav/reperes.wav" "$w.drums.wav" "$w.pre.wav" "$w.wav" "$cmd" > "$OUT/project/$v.json"
         "$TOOLS/ps_measure" "$w.wav" "$cmd" > "$OUT/project/$v.song.json"
-        rm -f "$w.kick.wav" "$w.drums.wav" "$w.pre.wav" "$w.wav"
+        rm -f "$w.drums.wav" "$w.pre.wav" "$w.wav"
     done
-    python3 - "$OUT/project" > "$OUT/project.tsv" <<'PY'
+    rm -f "$OUT/wav/reperes.wav"
+    python3 - "$OUT/project" "$FULL $ALONE" > "$OUT/project.tsv" <<'PY'
 import json, os, sys
 d = sys.argv[1]
 f2 = lambda v: "" if v is None else f"{v:.2f}"
 print("variante\tpartie\tcoups\tleve_db\tleve_batterie_db\tleve_avant_master_db\tbande_40_120_db\tkick_lufs\tmix_lufs")
-for v in ("base", "sans-basse-acide", "sans-club", "kick-plus-fort", "place-au-kick"):
+for v in sys.argv[2].split():
     for p in json.load(open(os.path.join(d, v + ".json")))["parts"]:
         print("\t".join([v, p["label"], str(p["hits"]), f2(p["rise"]), f2(p["rise_drums"]), f2(p["rise_pre"]),
                          f2(p["band_rise"]), f2(p["kick_lufs"]), f2(p["mix_lufs"])]))

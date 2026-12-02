@@ -85,7 +85,8 @@ class KickPunch(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             run("--variants", d)
             names = sorted(os.listdir(d))
-            for v in ("base", "sans-basse-acide", "kick-plus-fort", "place-au-kick", "sans-club"):
+            for v in ("base", "sans-basse-acide", "kick-plus-fort", "place-au-kick", "sans-club", "kick-du-style",
+                      "reperes", "kick-seul", "kick-seul-sans-club", "kick-seul-style"):
                 self.assertIn(v, names)
                 pj = load(d, v, "project.json")
                 self.assertEqual(len(pj["scenes"]), 4, v)
@@ -97,6 +98,11 @@ class KickPunch(unittest.TestCase):
             self.assertEqual(place["sidechainKey"], 16)
             nb = load(d, "sans-basse-acide", "project.json")
             self.assertTrue(all(not s["gate"] for sc in nb["scenes"] for s in sc["acid"]["steps"]))
+            # The style's own kick on Kick 1 (a free recorded kick, padVoice kind 5); the markers on Kick 1's steps only.
+            self.assertEqual(load(d, "kick-du-style", "project.json")["padVoices"]["0"]["kind"], 5)
+            rep = load(d, "reperes", "project.json")["scenes"][0]["drums"]["lanes"]
+            self.assertEqual(sorted(int(k) for k in rep[5]["hits"]), [0, 4, 8, 12])
+            self.assertTrue(all(not lane["hits"] for i, lane in enumerate(rep) if i != 5))
 
 
 if __name__ == "__main__":

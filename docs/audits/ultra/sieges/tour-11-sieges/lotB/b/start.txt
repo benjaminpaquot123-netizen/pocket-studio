@@ -1,0 +1,8 @@
+lang=fr
+device=tablet8
+font=100
+mode=simple
+gestes.max=200
+mission=mon-morceau
+timeout.minutes=30
+niveau=1

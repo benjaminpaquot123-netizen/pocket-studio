@@ -1,0 +1,11 @@
+First read and follow docs/audits/ultra/sieges/tour-11-sieges/consignes-testeur.md (method v2) and write your report with EXACTLY its template.
+SEAT=docs/audits/ultra/sieges/tour-11-sieges/lotA/b (seat b, lot A; lang nl, device phone, font 130, mode simple, options -, mission mon-morceau, budget 200 gestures).
+Profile (id t11-Ab): Débutant motivé, 40 ans, fan de house, police 130 % : part de l'assistant puis veut « que ce soit vraiment le mien » : changer un son, des notes de la mélodie et l'ordre des parties. Act as this person (habits, patience, vocabulary).
+Mission mon-morceau; its 3 goals (ids, the bench checks them): son (un son du morceau de l'assistant changé), melodie (ses notes changées), structure (ses parties changées).
+Promises to check, one « promesse: » line each in your report, with its id (one line per id, never twice):
+  - id=P030 | « L'appli écrit tout le morceau pour toi : rythme, basse, accords et mélodie. Ensuite, tu le fais tien. »
+  - id=P034 | « Changer un son : le son de la mélodie, en un toucher. » / « Touche-en un : tu l'entends tout de suite. »
+  - id=P020 | « ↶ ↷ Annuler et rétablir : on peut toujours revenir en arrière. » / « Une erreur ? ↶ répare tout, autant de fois que tu veux. »
+  - id=P038 | « Duplique ta partie et change-la : un couplet, un refrain. Donne-leur un nom pour t'y retrouver. »
+Your report docs/audits/ultra/sieges/tour-11-sieges/lotA/b/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
+Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.

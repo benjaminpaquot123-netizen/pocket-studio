@@ -1,0 +1,8 @@
+lang=it
+device=phone
+font=100
+mode=simple
+gestes.max=260
+mission=tuto-facile
+timeout.minutes=30
+niveau=1

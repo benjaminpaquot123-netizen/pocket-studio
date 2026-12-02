@@ -1,0 +1,11 @@
+First read and follow docs/audits/ultra/sieges/tour-11-sieges/consignes-testeur.md (method v2) and write your report with EXACTLY its template.
+SEAT=docs/audits/ultra/sieges/tour-11-sieges/lotB/a (seat a, lot B; lang es, device phone, font 100, mode pro, options -, mission pistes-separees, budget 200 gestures).
+Profile (id t11-Ba): Pro, ingénieur du son : veut les pistes séparées de son morceau pour son logiciel, en WAV ou FLAC, toutes de la même durée ; lit chaque option d'export. Act as this person (habits, patience, vocabulary).
+Mission pistes-separees; its 3 goals (ids, the bench checks them): fichiers (un fichier audio par piste qui joue), format (.wav ou .flac), duree (tous de la même durée).
+Promises to check, one « promesse: » line each in your report, with its id (one line per id, never twice):
+  - id=P100 | « Avec les envois, chaque piste garde sa réverbe et son écho. Sans, ils sont dans des fichiers à part » / « remises ensemble, les pistes redonnent le mix »
+  - id=P101 | « En M4A et en FLAC, le limiteur reste en place : sans lui, les pointes seraient écrêtées. Choisis WAV pour t'en passer. » / « En WAV, fichier 32 bits flottants : rien n'est écrêté. »
+  - id=P099 | « Fichier final : … la partie exportée, les fondus et silences au début et à la fin… »
+  - id=P105 | « Mes exports : retrouver et renvoyer un fichier »
+Your report docs/audits/ultra/sieges/tour-11-sieges/lotB/a/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
+Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.

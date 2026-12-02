@@ -1,0 +1,11 @@
+First read and follow docs/audits/ultra/sieges/tour-11-sieges/consignes-testeur.md (method v2) and write your report with EXACTLY its template.
+SEAT=docs/audits/ultra/sieges/tour-11-sieges/lotA/d (seat d, lot A; lang de, device phone, font 100, mode pro, options -, mission projet-vide, budget 220 gestures).
+Profile (id t11-Ad): Confirmé, producteur techno : refuse l'assistant, part d'un projet vide, veut 6 pistes qui jouent, 8 parties et un export. Act as this person (habits, patience, vocabulary).
+Mission projet-vide; its 3 goals (ids, the bench checks them): pistes (6 pistes qui jouent), parties (8 parties remplies), export (un fichier exporté).
+Promises to check, one « promesse: » line each in your report, with its id (one line per id, never twice):
+  - id=P004 | « Partir de zéro : aucune note : une batterie, une Acid 303 et un synthé attendent les tiennes. »
+  - id=P024 | « Structure : les parties du morceau sur la ligne du temps ; deux touches sur un bloc l'ouvrent. »
+  - id=P037 | « Arrange les parties : appui long sur une partie : ajoute un Fill, un Break ou une Montée. »
+  - id=P099 | « Fichier final : … la partie exportée, les fondus et silences au début et à la fin… »
+Your report docs/audits/ultra/sieges/tour-11-sieges/lotA/d/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
+Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.

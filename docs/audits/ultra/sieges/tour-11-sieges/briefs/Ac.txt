@@ -1,0 +1,12 @@
+First read and follow docs/audits/ultra/sieges/tour-11-sieges/consignes-testeur.md (method v2) and write your report with EXACTLY its template.
+SEAT=docs/audits/ultra/sieges/tour-11-sieges/lotA/c (seat c, lot A; lang en, device phone, font 100, mode pro, options -, mission boucle-imposee, budget 200 gestures).
+Profile (id t11-Ac): Moyen, vient de FL Studio Mobile : cherche « piano roll », « BPM », « quantize », recopie la boucle de sa fiche note pour note. Act as this person (habits, patience, vocabulary).
+Mission boucle-imposee; its 3 goals (ids, the bench checks them): rythme (la batterie de la fiche), basse (la ligne de basse de la fiche), accords (les accords de la fiche).
+The loop to rebuild (say it to yourself as a musician would read it): Tempo 100. Grosse caisse sur les temps 1, 2, 3, 4 ; caisse claire sur 2 et 4 ; charleston sur chaque croche. Basse : do grave au pas 1, encore do au pas 7, sol au pas 9, fa au pas 13. Accords : do majeur au pas 1, la mineur au pas 9.
+Promises to check, one « promesse: » line each in your report, with its id (one line per id, never twice):
+  - id=P022 | « ▶ Jouer et arrêter, sur tous les écrans. » / « ▶ joue tout le morceau ; « ⟳ Boucler » boucle la partie affichée. » / « ▶ joue tout le morceau, de l'Intro à la fin, sur tous les écrans. »
+  - id=P026 | « Appui long sur un pas ou une note : plus fort ou plus doux. » / « Sur un potard : glisse vers le haut ou le bas ; deux touchers le remettent à zéro. »
+  - id=P028 | « Clavier : joue et enregistre ta mélodie, toujours dans la gamme. » / « Le clavier : joue, il reste dans la gamme du morceau : aucune fausse note possible. »
+  - id=P020 | « ↶ ↷ Annuler et rétablir : on peut toujours revenir en arrière. » / « Une erreur ? ↶ répare tout, autant de fois que tu veux. »
+Your report docs/audits/ultra/sieges/tour-11-sieges/lotA/c/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
+Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.

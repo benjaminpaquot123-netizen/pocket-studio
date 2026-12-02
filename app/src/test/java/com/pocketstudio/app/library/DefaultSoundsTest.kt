@@ -95,6 +95,20 @@ class DefaultSoundsTest {
         assertFalse(PackStore.installed(app).any { it.id == id })
     }
 
+    /** Fresh review: a download in progress (<id>.part) is never touched, and the pack is copied on a later launch. */
+    @Test
+    fun aDownloadInProgressIsLeftAloneAndTheDefaultsComeLater() {
+        val id = listed.keys.first().substringBefore('/')
+        val part = File(PackStore.dir(app), "$id.part").apply { mkdirs() }
+        File(part, "being_downloaded.flac").writeBytes(ByteArray(10))
+        assertFalse(PackStore.installed(app).any { it.id == id })
+        assertTrue("the download's files stay", File(part, "being_downloaded.flac").isFile)
+        // The download went away (cancelled): the next launch brings the default sounds.
+        part.deleteRecursively()
+        PackStore.resetDefaults(copy = true, forget = false)
+        assertTrue(PackStore.installed(app).any { it.id == id })
+    }
+
     @Test
     fun offInTestsUnlessAsked() {
         PackStore.resetDefaults(copy = null)

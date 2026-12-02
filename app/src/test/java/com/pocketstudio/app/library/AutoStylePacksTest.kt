@@ -90,4 +90,14 @@ class AutoStylePacksTest {
         assertFalse(AutoStylePacks.on)
         assertEquals(emptyList<PackEntry>(), AutoStylePacks.take(lofi, lofi.packs.map(::entry), emptySet()))
     }
+
+    /** Fresh review: the app's default sounds (version 0) never hide the whole pack from the card nor from the auto download. */
+    @Test
+    fun theAppsDefaultSoundsStillLeaveTheWholePackToFetch() {
+        val catalogue = lofi.packs.map(::entry)
+        val defaults = lofi.packs.map { PackManifest(it, it, version = 0) }
+        assertEquals(lofi.packs, missingStylePacks(lofi, catalogue, defaults).map { it.id })
+        val real = lofi.packs.map { PackManifest(it, it) }
+        assertEquals(emptyList<PackEntry>(), missingStylePacks(lofi, catalogue, real))
+    }
 }

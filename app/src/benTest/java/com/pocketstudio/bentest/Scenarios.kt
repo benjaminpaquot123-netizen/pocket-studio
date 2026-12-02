@@ -1861,7 +1861,7 @@ class Scenarios(
             // P4b: read once the list shows one of them (an observable state), not the first frame drawn.
             fun visible() = j.tagsMatching(Regex("project_.+")).toSet().let { shown -> known.firstOrNull { it != p.id && "project_$it" in shown } }
             attendre(20_000) { visible() != null }
-            other = visible() ?: error("aucun autre projet visible dans « Mes projets » (connus : $known, affichés : ${j.tagsMatching(Regex("project.*"))})")
+            other = visible() ?: error("aucun autre projet visible dans « Mes projets » (connus : $known, affichés : ${j.tagsMatching(Regex("project.*"))} ; liste : ${traceProjets()})")
             j.tap("project_$other")
             j.awaitAny(*EssaiEclair.STUDIO, timeoutMs = 30_000)
             check(attendre(10_000) { appli.projet()?.id == other }) { "« Mes projets » › $other n'ouvre pas ce projet" }
@@ -1883,6 +1883,52 @@ class Scenarios(
         check(!ghost) { "du son (ou la lecture) après ■, revenu de l'autre projet" }
         check(intact) { "« ${p.nom} » a changé sur le disque : ${d?.parties ?: "aucun fichier"} parties (avant : ${before.parties})" }
         return "lecture par $by, quitté pour un autre projet puis rouvert « ${p.nom} » : intact (${before.parties} parties), rien après ■"
+    }
+
+    /**
+     * Lot RESTES: what « Mes projets »'s model held when the other project was not shown (the tablet run fails on
+     * the CI only). Its list, its flags, how many operations its queue holds; never fails the step otherwise.
+     */
+    private fun traceProjets(): String = runCatching {
+        val models = activites().mapNotNull { a ->
+            val store = (a as? androidx.lifecycle.ViewModelStoreOwner)?.viewModelStore ?: return@mapNotNull null
+            // The store's own table (its get() is internal): read, never a model made by this trace.
+            store.javaClass.declaredFields.filter { Map::class.java.isAssignableFrom(it.type) }
+                .flatMap { (it.apply { isAccessible = true }.get(store) as Map<*, *>).values }
+                .firstNotNullOfOrNull { it as? com.pocketstudio.app.projects.ProjectsViewModel }
+        }
+        if (models.isEmpty()) return@runCatching "modèle introuvable (${activites().map { it.javaClass.simpleName }})"
+        models.joinToString(" | ") { vm ->
+            val ui = vm.state.value
+            fun champ(name: String) = runCatching {
+                vm.javaClass.getDeclaredField(name).apply { isAccessible = true }.get(vm).toString()
+            }.getOrElse { "?" }
+            "projets=${ui.projects.map { "${it.id}:${it.name}" }}, loading=${ui.loading}, busy=${ui.busy}, " +
+                "message=${ui.message}, file : opérations en attente ou en cours=${champ("running")}, " +
+                "premier projet en attente=${champ("starterPending")}, opération en cours : nom non lisible"
+        }
+    }.getOrElse { "trace impossible (${it.javaClass.simpleName}: ${it.message})" }
+
+    /** The app's activities: the test runner's monitor when there is one (Robolectric), else the app's thread. */
+    private fun activites(): List<android.app.Activity> {
+        runCatching {
+            val reg = Class.forName("androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry")
+            val monitor = reg.getMethod("getInstance").invoke(null)
+            val stage = Class.forName("androidx.test.runner.lifecycle.Stage")
+            val found = stage.enumConstants!!.flatMap { st ->
+                @Suppress("UNCHECKED_CAST")
+                (monitor.javaClass.getMethod("getActivitiesInStage", stage).invoke(monitor, st) as Collection<android.app.Activity>)
+            }
+            if (found.isNotEmpty()) return found.distinct()
+        }
+        return runCatching {
+            val at = Class.forName("android.app.ActivityThread")
+            val thread = at.getMethod("currentActivityThread").invoke(null)
+            val records = at.getDeclaredField("mActivities").apply { isAccessible = true }.get(thread) as Map<*, *>
+            records.values.mapNotNull { r ->
+                r?.javaClass?.getDeclaredField("activity")?.apply { isAccessible = true }?.get(r) as? android.app.Activity
+            }
+        }.getOrDefault(emptyList())
     }
 
     /** One scenario of the run: its step's name, what the report calls it, whose use it is. */

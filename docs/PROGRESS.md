@@ -4,6 +4,7 @@
 
 > **TOUR 10 LANCÉ (2026-12-01 11 h 10)** : plan docs/audits/ultra/PLAN-TOUR-10.md rangé (42a5c00e2), règles du chef collées dans CLAUDE.md. Discussions : L5 banc-CI session_014RxrDJuWTfJ7qUWHb6FZPr (eq/tour-10-l5), L1 son-sortie session_014RxrDNydsaNRiu5YHVqygL (eq/tour-10-l1), testeurs tuto/son/écrans (eq/test-*-10). En vérification : eq/paquet-tuto-2 (CI 663), eq/paquet-kicks-libres ebaaa6291. À garder : session_014RxrDLDG62Zmjyucpqb6xk (kicks, attend « reçu »). File : L2, L3, L4 (dès qu'un testeur finit), A2, L6 (après paquet-tuto), L7 (après P1).
 
+> **PAQUET RESTES ENTRÉ (2026-12-02 11 h 55)** : toms hors du Couplet synthwave + trace CI du test tablette ; CI 46882759199 verte sur 2f6c6d375. Plus aucun défaut ouvert connu, hors le test tablette instable (trace posée). Suite : tour des testeurs IA puis BenStudio Test.
 > **PAQUET FIN ENTRÉ (2026-12-02 10 h 50)** : I18N (F086) + FIN (mo27, LinkRow) + TOM (F060r tenté) ; CI 46846857856 verte sur 743469481. Reste : test tablette instable (Fable proposé), toms du Couplet synthwave (réserve TOM).
 > **PAQUET CAP ENTRÉ (2026-12-02 07 h 35)** : CI 46818658956 verte (eq/paquet-cap, e8b1c3f41) et fusionnée. Banc réparé (BANC-1/2/3), captures stables (lueur des touchers), captures nav/aide/place réenregistrées, scénarios vrais 10/10. Tenté : à constater par un testeur. Restes : F060r → lot I18N ; mo27 hors plan.
 

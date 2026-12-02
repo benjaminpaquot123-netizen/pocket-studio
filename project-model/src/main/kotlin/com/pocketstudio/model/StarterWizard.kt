@@ -2045,7 +2045,8 @@ object StarterWizard {
         // or the open hat and the percussion when the chords are the signature.
         val chorusParts = (if (form.sung) listOf(Part.Pad) else listOf(Part.Lead, Part.Pad)).firstOrNull { it in parts && it != sig }?.let { setOf(it) }.orEmpty()
         val chorusLines = when {
-            form.sung -> (lines intersect CHORUS_LINES).takeIf { (lines - it).isNotEmpty() }.orEmpty()
+            // A song's toms roll into its Refrain only (synthwave: the tutorial's Couplet is « sans toms »).
+            form.sung -> (lines intersect (CHORUS_LINES + Role.Tom)).takeIf { (lines - it).isNotEmpty() }.orEmpty()
             chorusParts.isEmpty() -> lines intersect CHORUS_LINES
             else -> emptySet()
         }

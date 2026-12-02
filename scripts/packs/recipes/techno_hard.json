@@ -35,7 +35,7 @@
    {
     "role": "snare",
     "pattern": "....x.......x..o",
-    "source": "tr909",
+    "source": "lib:sel_techno:snare",
     "voice": "snare2",
     "tip_fr": "Une caisse claire qui souffle comme de la vapeur sur les temps 2 et 4, avec un petit coup en plus pour relancer."
    },
@@ -179,7 +179,7 @@
    {
     "role": "kick",
     "pattern": "X...X...X...X...",
-    "source": "hard_techno",
+    "source": "lib:sel_hard:kick",
     "tip_fr": "Un kick saturé sur chaque temps, à 150 BPM, bien plus vite que la techno classique : tout repose sur lui."
    },
    {
@@ -375,7 +375,7 @@
    {
     "role": "kick",
     "pattern": "X...X...X...X...",
-    "source": "gabber",
+    "source": "lib:sel_hard:kick",
     "tip_fr": "Le kick ultra-saturé tape chaque temps comme un marteau-piqueur. Le morceau est dans la note du kick : c'est lui qui joue la basse."
    },
    {
@@ -756,7 +756,7 @@
    {
     "role": "clap",
     "pattern": "....o.......o..o",
-    "source": "minimal",
+    "source": "lib:sel_techno:clap",
     "tip_fr": "Un clap très doux sur 2 et 4, et un coup fantôme juste avant la mesure suivante : presque caché, il fait balancer."
    },
    {
@@ -809,12 +809,12 @@
    "rhythm": "...X......X.....",
    "voicing": "seventh",
    "octave": 3,
-   "sound": "Pluck"
+   "sound": "pack:sel_techno:stab|Pluck"
   },
   "bass": {
    "pattern": "..R-..r...R-.r..",
    "octave": 2,
-   "sound": "Basse pluck",
+   "sound": "pack:sel_techno:bass|Basse pluck",
    "glide": false
   },
   "lead": {
@@ -892,7 +892,7 @@
    {
     "role": "clap",
     "pattern": "....X.......X...",
-    "source": "trance",
+    "source": "lib:sel_edm:clap",
     "tip_fr": "Le clap sur 2 et 4 donne la carrure, comme dans tous les hymnes de club."
    },
    {
@@ -956,7 +956,7 @@
    "rhythm": "X-.X-.X.X-.X-.X.",
    "voicing": "triad",
    "octave": 3,
-   "sound": "Supersaw",
+   "sound": "pack:sel_edm:pad|Supersaw",
    "voice_lead": true
   },
   "bass": {

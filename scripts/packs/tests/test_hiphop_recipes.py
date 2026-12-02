@@ -118,7 +118,8 @@ class FullHipHop(unittest.TestCase):
 
     def test_grime_square_stabs_and_a_hard_backbeat(self):
         s = self.all['grime']
-        self.assertEqual('Lead carré', s['chords']['sound'])
+        # 2026-11-28: the selection pack's stab first, the square lead when it is not installed.
+        self.assertEqual('pack:sel_drill:stab|Lead carré', s['chords']['sound'])
         self.assertIn('snare', lines(s))
         self.assertTrue(set(lines(s)['hat']['pattern']) & set('X234'))
 

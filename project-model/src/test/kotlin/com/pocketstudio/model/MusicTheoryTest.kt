@@ -234,7 +234,8 @@ class MusicTheoryTest {
     @Test
     fun theChordsTrackIsNamedAfterItsSound() {
         fun name(id: String) = style(id).let { s -> StarterWizard.trackName(Part.Pad, StarterWizard.soundsFor(Part.Pad, s).first(), s) }
-        assertEquals("Piano", name("house"))
+        // House now plays the chosen stab of its selection pack (2026-11-28), no longer a piano; UK garage keeps its piano preset until the pack is installed.
+        assertEquals("Stabs", name("house"))
         assertEquals("Orgue", name("tech_house"))
         assertEquals("Piano", name("uk_garage"))
         assertEquals("Stabs", name("techno"))

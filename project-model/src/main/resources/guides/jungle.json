@@ -310,7 +310,7 @@
    "target": "bass",
    "kind": "decide",
    "simple": true,
-   "title": "La basse : son et motif",
+   "title": "La 808 : la basse qui suit le kick",
    "why": "Une basse ronde et profonde venue du reggae et du dub : elle chante une petite mélodie lente, deux fois moins pressée que la batterie.",
    "simpleTitle": "La basse",
    "simpleWhy": "Le son grave qui fait bouger le corps, sur les notes des accords.",
@@ -364,7 +364,7 @@
      }
     }
    ],
-   "lexicon": "bass"
+   "lexicon": "808"
   },
   {
    "id": "sound.pad",
@@ -1708,7 +1708,7 @@
      }
     }
    ],
-   "lexicon": "bass"
+   "lexicon": "808"
   },
   {
    "id": "mix.reference",

@@ -310,7 +310,7 @@
    "target": "bass",
    "kind": "decide",
    "simple": true,
-   "title": "La basse : son et motif",
+   "title": "La 808 : la basse qui suit le kick",
    "why": "Une basse ronde calée sur la grosse caisse, sur la note principale de chaque accord.",
    "simpleTitle": "La basse",
    "simpleWhy": "Le son grave qui fait bouger le corps, sur les notes des accords.",
@@ -364,7 +364,7 @@
      }
     }
    ],
-   "lexicon": "bass"
+   "lexicon": "808"
   },
   {
    "id": "sound.pad",
@@ -553,17 +553,18 @@
    "lexicon": "buildup"
   },
   {
-   "id": "layers.snare",
+   "id": "layers.808",
    "stage": 2,
-   "target": "snare",
+   "target": "bass",
    "kind": "decide",
-   "title": "La caisse claire doublée d'un clap",
-   "why": "Ensemble, un « clac » plus épais et plus large. Jamais deux sons pour le même rôle dans la même bande.",
+   "title": "Un kick court par-dessus la 808",
+   "why": "Sur un téléphone la 808 disparaît : le claquant du kick la fait entendre.",
    "applicable": [
-    "has:snare"
+    "has:bass",
+    "has:kick"
    ],
    "done": [
-    "layered:snare"
+    "layered:808"
    ],
    "proposals": [
     {
@@ -576,16 +577,16 @@
     },
     {
      "id": "kit",
-     "label": "Voir le clap",
-     "why": "Le clap pile sur la caisse claire, un peu plus bas.",
+     "label": "Choisir le kick",
+     "why": "Un kick court, qui claque, sans grave à lui.",
      "action": {
       "type": "open",
       "spot": "rhythm.kit",
-      "target": "snare"
+      "target": "kick"
      }
     }
    ],
-   "lexicon": "clap"
+   "lexicon": "808"
   },
   {
    "id": "fx.review",
@@ -1588,7 +1589,7 @@
      }
     }
    ],
-   "lexicon": "bass"
+   "lexicon": "808"
   },
   {
    "id": "mix.reference",

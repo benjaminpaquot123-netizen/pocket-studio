@@ -310,7 +310,7 @@
    "target": "bass",
    "kind": "decide",
    "simple": true,
-   "title": "La basse : son et motif",
+   "title": "La 808 : la basse qui suit le kick",
    "why": "C'est elle, le refrain : deux notes courtes juste après chaque coup de grosse caisse, qui se baissent à chaque coup (l'effet « pompe »). À la fin de la deuxième mesure, elle glisse vers l'aigu.",
    "simpleTitle": "La basse",
    "simpleWhy": "Le son grave qui fait bouger le corps, sur les notes des accords.",
@@ -364,7 +364,7 @@
      }
     }
    ],
-   "lexicon": "bass"
+   "lexicon": "808"
   },
   {
    "id": "sound.pad",
@@ -1844,7 +1844,7 @@
      }
     }
    ],
-   "lexicon": "bass"
+   "lexicon": "808"
   },
   {
    "id": "mix.reference",

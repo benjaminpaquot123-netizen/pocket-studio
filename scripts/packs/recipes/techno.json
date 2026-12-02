@@ -27,7 +27,7 @@
    {
     "role": "clap",
     "pattern": "....X.......X..o",
-    "source": "techno",
+    "source": "lib:sel_techno:clap",
     "tip_fr": "Le clap sur les temps 2 et 4, sec, avec un petit coup fantôme juste avant la mesure suivante pour relancer."
    },
    {
@@ -96,12 +96,12 @@
    "rhythm": "...X......X........X......X...x.",
    "voicing": "seventh",
    "octave": 3,
-   "sound": "Pluck"
+   "sound": "pack:sel_techno:stab|Pluck"
   },
   "bass": {
    "pattern": ".rR-.rRr.rR-.rRr.rR-.rRr.rR-.rR.",
    "octave": 2,
-   "sound": "pack:techno:bass|Basse analogique",
+   "sound": "pack:sel_techno:bass|Basse analogique",
    "glide": false
   },
   "lead": {
@@ -215,7 +215,7 @@
    {
     "role": "clap",
     "pattern": "....X.......X...",
-    "source": "tr909",
+    "source": "lib:sel_techno:clap",
     "tip_fr": "Le clap 909 sur les temps 2 et 4 claque comme dans un hangar."
    },
    {
@@ -233,7 +233,7 @@
    {
     "role": "snare",
     "pattern": "............................x234",
-    "source": "tr909",
+    "source": "lib:sel_techno:snare",
     "tip_fr": "Toutes les deux mesures, un roulement de caisse claire qui accélère relance l'énergie."
    },
    {
@@ -286,7 +286,7 @@
    "rhythm": "X-------X-------",
    "voicing": "single",
    "octave": 3,
-   "sound": "Hoover"
+   "sound": "pack:sel_techno:stab|Hoover"
   },
   "bass": {
    "pattern": "R..r..R-R..r..R.R..r..R-R..r.5R.",
@@ -385,7 +385,7 @@
    {
     "role": "clap",
     "pattern": "....X.......X...",
-    "source": "acid_techno",
+    "source": "lib:sel_techno:clap",
     "tip_fr": "Le clap sur les temps 2 et 4, et rien d'autre : toute la place reste à la ligne acide."
    },
    {
@@ -538,7 +538,7 @@
    {
     "role": "snare",
     "pattern": "....X.......X...",
-    "source": "tr909",
+    "source": "lib:sel_techno:snare",
     "tip_fr": "La caisse claire 909 sur les temps 2 et 4, simple et sèche : elle laisse la place aux cordes."
    },
    {
@@ -608,13 +608,13 @@
    "rhythm": "X-----------x---X---------------",
    "voicing": "seventh",
    "octave": 3,
-   "sound": "Machine à cordes",
+   "sound": "pack:sel_techno:stab|Machine à cordes",
    "voice_lead": true
   },
   "bass": {
    "pattern": "R-.O..R.r-.O..R.R-.O..R.r-.5..R.",
    "octave": 1,
-   "sound": "Basse ronde",
+   "sound": "pack:sel_techno:bass|Basse ronde",
    "glide": false
   },
   "lead": {

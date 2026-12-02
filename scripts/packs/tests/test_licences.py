@@ -14,12 +14,14 @@ CC0 = {'title': 't', 'author': 'a', 'licence': 'CC0-1.0', 'page': 'https://examp
 
 class LicenceWhitelist(unittest.TestCase):
     def test_accepted(self):
-        for name in ('CC0-1.0', 'CC-BY-4.0', 'CC-BY-3.0', 'Public domain', 'cc0-1.0', 'CC BY 4.0'):
+        for name in ('CC0-1.0', 'CC-BY-4.0', 'CC-BY-3.0', 'Public domain', 'cc0-1.0', 'CC BY 4.0',
+                     'GPL-3.0-or-later', 'GPL-3.0', 'Stability-AI-Community', 'Stability AI Community'):
             self.assertTrue(build_index.licence_ok(name), name)
 
     def test_refused(self):
         for name in ('CC-BY-NC-4.0', 'CC BY-NC 3.0', 'CC-BY-NC-SA-4.0', 'Sampling+', 'Sampling Plus 1.0',
-                     '', None, '   ', 'Unknown', 'CC-BY-SA-4.0', 'All rights reserved'):
+                     '', None, '   ', 'Unknown', 'CC-BY-SA-4.0', 'All rights reserved',
+                     'GPL-2.0', 'LGPL-3.0', 'Stability-AI-Enterprise'):
             self.assertFalse(build_index.licence_ok(name), repr(name))
 
     def test_catalogues_of_the_repo_pass(self):

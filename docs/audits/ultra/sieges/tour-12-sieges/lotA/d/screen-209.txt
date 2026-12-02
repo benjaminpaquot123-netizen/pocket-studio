@@ -1,0 +1,6 @@
+Écran 209 (588x1278)
+texte « Je prépare ton morceau… » @ 276,481
+texte « Fabrication du son en WAV, qualité studio. » @ 294,573
+texte «   12 % » @ 512,646
+texte « Ensuite, choisis l'appli pour l'envoyer. » @ 261,697
+bouton « Annuler » @ 461,787

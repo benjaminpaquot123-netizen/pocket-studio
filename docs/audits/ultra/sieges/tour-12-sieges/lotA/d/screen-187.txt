@@ -1,0 +1,39 @@
+Écran 187 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 » @ 176,42
+bouton « Pro » @ 381,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 138 BPM » @ 46,123
+icône (flèches en boucle) « Montée mes. 1/4 » ▾ @ 181,123
+bouton (flèches en boucle) [allumé, état « activé »] @ 462,123
+bouton « ? » @ 543,123
+image (courbe) @ 0,0
+texte « Accords » @ 128,191
+texte « Vider » @ 407,213
+icône (poubelle) @ 510,213
+texte « Filtre Coupure » @ 138,237
+texte « Ouvre (brillant) ou ferme (sourd) le son : le balayage de filtre. » @ 402,321
+bouton (curseurs) «  Voir le réglage » @ 194,420
+bouton « Boucle » @ 113,501
+bouton « Par partie » [sélectionné] @ 284,501
+bouton « Morceau » @ 127,582
+texte « Pas de la partie D (chaque partie a les siens). » @ 294,663
+texte « Pour changer ce réglage sur une partie du morceau (plus fort au début…), choisis « Morceau ». » [coupé] @ 294,737
+texte « Les effets Chapitre 11/14 · Étape 2/2 · Pro » @ 201,834
+icône (liste) « Chapitres » @ 438,835
+icône ⌃ @ 531,835
+icône « À toi : automatise la « Coupure » de la piste « Accords » sur la Montée : « Automatiser un réglage », « Accords », « Filtre (balayage) », « Par partie », et dessine une courbe qui monte jusqu'à la fin. Lire » ⌃ @ 294,965
+icône ↶ « Annuler » @ 62,1061
+icône ↷ « Rétablir » [désactivé] @ 164,1061
+bouton ▶ « le morceau » @ 284,1061
+texte « 138 Tempo » @ 409,1061
+icône (trois points reliés) « Partager » @ 520,1061
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

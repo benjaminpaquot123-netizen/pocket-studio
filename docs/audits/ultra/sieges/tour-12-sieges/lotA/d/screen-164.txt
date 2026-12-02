@@ -1,0 +1,29 @@
+Écran 164 (588x1278)
+icône ✕ @ 534,208
+texte « Coup 12 » @ 258,208
+texte « Force » @ 57,286
+bouton « Fort » [sélectionné] @ 160,286
+bouton « Moyen » @ 289,286
+bouton « Doux » @ 426,286
+texte « Décalage du coup 12 » @ 252,348
+texte « +0 ms » @ 528,349
+curseur [état « +0 ms », à 50 %, poignée @ 294,411] @ 294,411
+bouton « ×1 » [sélectionné] @ 218,489
+bouton « ×2 » @ 308,489
+bouton « ×3 » @ 400,489
+bouton « ×4 » @ 494,489
+texte « Roulement » @ 92,489
+bouton « ×6 » @ 61,561
+bouton « ×8 » @ 154,561
+texte « Triolet » @ 62,623
+bouton « 3 sur 2 cases » @ 133,686
+bouton « 6 sur le temps » @ 375,686
+bouton « ↗ Montant » [désactivé] @ 114,764
+bouton « Égal » [désactivé, sélectionné] @ 271,764
+bouton « ↘ Descendant » [désactivé] @ 139,836
+texte « Tout le temps en ×2 (rafale de 1/32) » @ 278,914
+bouton « 100 % » [sélectionné] @ 321,992
+bouton « 75 % » @ 453,992
+texte « Chance de jouer » @ 130,992
+bouton « 50 % » @ 78,1064
+bouton « 25 % » @ 203,1064

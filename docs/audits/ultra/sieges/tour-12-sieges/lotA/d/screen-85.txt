@@ -1,0 +1,49 @@
+Écran 85 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 » @ 136,42
+bouton « Pro » @ 302,42
+bouton « A » ▾ @ 380,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 138 BPM » @ 46,123
+bouton « ? » @ 543,123
+onglet « Batterie 16 pads » [coupé] @ 49,204
+onglet « Voix Micro » @ 149,204
+onglet « Remix Séparer » @ 297,204
+bouton « Basse roulante » ⋮ @ 475,204
+image ← @ 10,205
+image → @ 577,205
+texte « Partie : A » @ 81,273
+bouton « Basse · mesure 1/8 Encore 1 note en pointillé à toucher » @ 294,357
+texte « mes. » @ 69,439
+bouton « 1 » @ 321,447
+dessin [coupé] @ 69,489
+dessin @ 69,513
+texte « Do2 » @ 69,543
+dessin @ 69,573
+dessin @ 69,603
+dessin @ 69,633
+dessin @ 69,663
+dessin @ 69,693
+dessin @ 69,723
+dessin @ 69,753
+dessin @ 69,783
+dessin [coupé] @ 69,800
+dessin [coupé] @ 321,641
+texte « La basse Chapitre 3/14 · Étape 1/1 · Pro » @ 201,852
+icône (liste) « Chapitres » @ 438,853
+icône ⌃ @ 531,853
+icône « À toi : crée la piste Basse (son « Basse roulante », pompe déjà posée) : la basse en contretemps, notes de 2 pas qui s'arrêtent avant le kick. « Copier » suit la grille. Lire » ⌃ @ 294,965
+icône ↶ « Annuler » @ 62,1061
+icône ↷ « Rétablir » [désactivé] @ 164,1061
+bouton ▶ « le morceau » @ 284,1061
+texte « 138 Tempo » @ 409,1061
+icône (trois points reliés) « Partager » @ 520,1061
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

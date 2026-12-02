@@ -1,0 +1,48 @@
+Écran 200 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 » @ 176,42
+bouton « Pro » @ 381,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 138 BPM » @ 46,123
+icône (flèches en boucle) « Montée mes. 1/4 » ▾ @ 181,123
+bouton (flèches en boucle) [allumé, état « activé »] @ 462,123
+bouton « ? » @ 543,123
+image (courbe) @ 0,0
+bouton (haut-parleur et ondes) [coupé, allumé, état « activé »] @ 19,181
+bouton (casque) [coupé, état « désactivé »] @ 51,181
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 42,243] @ 42,293
+bouton (haut-parleur et ondes) [coupé, allumé, état « activé »] @ 117,181
+bouton (casque) [coupé, état « désactivé »] @ 171,181
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 144,243] @ 144,293
+bouton (haut-parleur et ondes) [coupé, allumé, état « activé »] @ 237,181
+bouton (casque) [coupé, état « désactivé »] @ 291,181
+curseur [coupé, état « -3,0 dB », à 67 %, poignée @ 264,264] @ 264,293
+bouton (haut-parleur et ondes) [coupé, allumé, état « activé »] @ 357,181
+bouton (casque) [coupé, état « désactivé »] @ 411,181
+curseur [coupé, état « -3,0 dB », à 67 %, poignée @ 384,264] @ 384,293
+bouton (haut-parleur et ondes) [coupé, allumé, état « activé »] @ 477,181
+bouton (casque) [coupé, état « désactivé »] @ 531,181
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 504,243] @ 504,293
+texte « Le mix Chapitre 12/14 · Étape 3/3 · Pro » @ 201,445
+icône (liste) « Chapitres » @ 438,446
+icône ⌄ @ 531,446
+texte « Repères : le kick et la basse devant, la mélodie bien présente au-dessus, les accords larges juste derrière. Compare au morceau d'exemple. » @ 294,621
+texte « ▸ Pourquoi ? » @ 294,742
+bouton ✓ «   J'ai compris » @ 294,811
+bouton ▶ «  Écouter l'exemple » @ 294,895
+icône ← «  Précédent » @ 127,976
+icône « Suivant  » → @ 480,976
+icône ↶ « Annuler » @ 62,1061
+icône ↷ « Rétablir » [désactivé] @ 164,1061
+bouton ▶ « le morceau » @ 284,1061
+texte « 138 Tempo » @ 409,1061
+icône (trois points reliés) « Partager » @ 520,1061
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

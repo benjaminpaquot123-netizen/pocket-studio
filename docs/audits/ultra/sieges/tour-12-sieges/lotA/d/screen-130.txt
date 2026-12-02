@@ -1,0 +1,54 @@
+Écran 130 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 » @ 176,42
+bouton « Pro » @ 381,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 138 BPM » @ 46,123
+bouton « ? » @ 543,123
+texte « Comprendre les parties Chapitre 7/14 · Étape 3/6 · Pro » @ 201,193
+icône (liste) « Chapitres » @ 438,194
+icône ⌄ @ 531,194
+texte « Écoute la Montée : sans kick, le clap va de plus en plus vite, les accords s'ouvrent, puis tout se tait un temps. » @ 294,328
+texte « Énergie » @ 69,422
+texte « Intro » @ 56,517
+texte « 16 » @ 56,549
+texte « Intro 2 » @ 140,517
+texte « 8 » @ 140,549
+texte « Montée » @ 242,517
+texte « 8 » @ 242,549
+texte « Drop » @ 360,517
+texte « 32 » @ 360,549
+texte « Break » @ 471,517
+texte « 24 » @ 471,549
+texte « Montée » @ 74,590
+texte « 8 » @ 74,622
+texte « Drop 2 » @ 192,590
+texte « 32 » @ 192,622
+texte « Fin » @ 282,590
+texte « 8 » @ 283,622
+texte «  Intro » @ 68,662
+texte «  Intro 2 » @ 173,662
+texte «  Montée » @ 298,662
+texte «  Drop » @ 413,662
+texte «  Break » @ 516,662
+texte «  Drop 2 » @ 80,701
+texte «  Fin » @ 178,701
+texte « Chaque nombre : la durée de la partie en mesures. » @ 294,758
+texte « ▸ Pourquoi ? » @ 294,823
+bouton ▶ «  Écouter l'exemple » @ 294,892
+icône ← «  Précédent » @ 127,976
+icône « Suivant  » → @ 480,976
+icône ↶ « Annuler » @ 62,1061
+icône ↷ « Rétablir » [désactivé] @ 164,1061
+bouton ▶ « le morceau » @ 284,1061
+texte « 138 Tempo » @ 409,1061
+icône (trois points reliés) « Partager » @ 520,1061
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

@@ -1,0 +1,34 @@
+Écran 178 (588x1278)
+dessin @ 294,36
+texte « Mélodie » @ 235,108
+texte « Fermer » @ 496,108
+texte « Garde le doigt sur une ambiance pour l'écouter ; lâche, le son revient. » [coupé] @ 294,179
+texte « Pad XY, haut-bas : » @ 136,241
+bouton « ? » @ 279,240
+bouton « Espace » [sélectionné] @ 98,311
+bouton « Saleté » @ 249,311
+bouton « Mouvement » @ 432,311
+texte « ↑ Lointain » @ 294,375
+texte « ← Sombre » @ 138,668
+texte « ↓ Sec » @ 293,668
+texte « Brillant → » @ 449,668
+texte « Glisse le doigt pour triturer le son en direct. Deux touchers : retour au son de départ. » @ 294,732
+curseur [état « Neutre », à 50 %, poignée @ 92,819] @ 92,819
+texte « Couleur » @ 92,881
+texte « Neutre » @ 91,919
+curseur [état « 0 », à 0 %, poignée @ 209,819] @ 227,819
+texte « Saleté » @ 227,881
+texte « 0 » @ 226,919
+curseur [état « 0 », à 0 %, poignée @ 344,819] @ 362,819
+texte « Mouvement » @ 362,881
+texte « 0 » @ 361,919
+curseur [état « 0 », à 0 %, poignée @ 479,819] @ 497,819
+texte « Espace » @ 496,881
+texte « 0 » @ 496,919
+texte « Réverbe et écho communs » @ 206,968
+texte « Envoi réverbe » @ 267,1024
+texte « 0 % » @ 537,1025
+curseur [état « 0 % », à 0 %, poignée @ 30,1096] @ 294,1096
+texte « Envoi écho » @ 267,1176
+texte « 0 % » @ 528,1177
+curseur [état « 0 % », à 0 %, poignée @ 39,1233] @ 294,1233

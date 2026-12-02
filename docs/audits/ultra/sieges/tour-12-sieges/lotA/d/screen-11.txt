@@ -1,0 +1,43 @@
+Écran 11 (588x1278)
+icône (dossier ouvert) « Mon projet 1 » @ 136,42
+bouton « Pro » @ 302,42
+bouton « A » ▾ @ 380,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 120 BPM » @ 46,123
+bouton « ? » @ 543,123
+onglet « Batterie 16 pads » [sélectionné] @ 94,204
+onglet « Voix Micro » @ 247,204
+onglet « Remix Séparer » @ 395,204
+bouton «  Piste » + [coupé] @ 524,205
+image → @ 577,205
+texte « Partie : A » @ 81,273
+bouton « Kick FX » [coupé] @ 84,331
+bouton « Kick 2 » [coupé] @ 224,331
+bouton « Caisse » [coupé] @ 364,331
+bouton « Caisse 2 » [coupé] @ 504,331
+texte « Le tempo et la tonalité Chapitre 1/14 · Étape 2/3 · Pro » @ 201,395
+icône (liste) « Chapitres » @ 438,396
+icône ⌄ @ 531,396
+texte « À toi : règle le tempo sur 138 BPM. « Y aller » ouvre la fiche Tempo. » @ 294,507
+texte « Un morceau neuf démarre à 120 BPM : c'est toi qui lui donnes la vitesse du style. » @ 294,623
+texte « ▸ Pourquoi ? » @ 294,714
+bouton (doigt qui touche) «   Y aller » @ 294,783
+bouton ▶ «  Écouter l'exemple » @ 154,881
+bouton (œil) «  Montre-moi » @ 433,881
+icône ← «  Précédent » @ 127,976
+icône « Suivant  » → @ 480,976
+icône ↶ « Annuler » @ 62,1061
+icône ↷ « Rétablir » [désactivé] @ 164,1061
+bouton ▶ « le morceau » @ 284,1061
+texte « 120 Tempo » @ 409,1061
+icône (trois points reliés) « Partager » @ 520,1061
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

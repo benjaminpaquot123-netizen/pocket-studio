@@ -1,0 +1,55 @@
+Écran 24 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 » @ 136,42
+bouton « Pro » @ 302,42
+bouton « A » ▾ @ 380,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 138 BPM » @ 46,123
+bouton « ? » @ 543,123
+onglet « Batterie 16 pads » [sélectionné] @ 94,204
+onglet « Voix Micro » @ 247,204
+onglet « Remix Séparer » @ 395,204
+bouton «  Piste » + [coupé] @ 524,205
+image → @ 577,205
+texte « Partie : A » @ 81,273
+texte « Kick · Encore 4 cases en pointillé ici » [coupé] @ 298,326
+bouton « 1 » [état « vide, en pointillé : à toucher »] @ 70,406
+bouton [état « vide »] @ 133,406
+bouton [état « vide »] @ 197,407
+bouton [état « vide »] @ 261,407
+bouton « 2 » [état « vide, en pointillé : à toucher »] @ 325,407
+bouton [état « vide »] @ 389,407
+bouton [état « vide »] @ 453,407
+bouton [état « vide »] @ 517,407
+bouton « 3 » [coupé, état « vide, en pointillé : à toucher »] @ 70,460
+bouton [coupé, état « vide »] @ 133,460
+bouton [coupé, état « vide »] @ 197,460
+bouton [coupé, état « vide »] @ 261,460
+bouton « 4 » [coupé, état « vide, en pointillé : à toucher »] @ 325,460
+bouton [coupé, état « vide »] @ 389,460
+bouton [coupé, état « vide »] @ 453,460
+bouton [coupé, état « vide »] @ 517,460
+texte « La batterie Chapitre 2/14 · Étape 2/8 · Pro » @ 201,521
+icône (liste) « Chapitres » @ 438,522
+icône ⌄ @ 531,522
+texte « Sans kick, pas de trance. Touche encore « Suivant » pour la passer quand même. » @ 294,628
+icône « Lire la suite » ⌄ @ 294,711
+bouton (doigt qui touche) «   Y aller » @ 294,783
+bouton ▶ «  Écouter l'exemple » @ 154,881
+bouton (œil) «  Montre-moi » @ 433,881
+icône ← «  Précédent » @ 127,976
+icône « Suivant  » → @ 480,976
+icône ↶ « Annuler » @ 62,1061
+icône ↷ « Rétablir » [désactivé] @ 164,1061
+bouton ▶ « le morceau » @ 284,1061
+texte « 138 Tempo » @ 409,1061
+icône (trois points reliés) « Partager » @ 520,1061
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

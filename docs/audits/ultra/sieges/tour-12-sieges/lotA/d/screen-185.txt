@@ -1,0 +1,15 @@
+Écran 185 (588x1278)
+texte « Que veux-tu faire bouger ? » @ 294,204
+texte « 1. Choisis la piste : » @ 174,301
+bouton « Batterie » @ 137,376
+bouton « Acid 303 » @ 325,376
+bouton « Basse » @ 124,457
+bouton « Accords » [sélectionné] @ 294,457
+bouton « Mélodie » @ 138,538
+bouton « Remix » @ 308,538
+bouton « Réverbe et écho communs » @ 265,619
+texte « 2. Ce qui bouge sur « Accords » : » @ 274,693
+texte « Accords » @ 129,755
+bouton « Filtre (balayage) Ajoute un filtre à cette piste et fais-le s'ouvrir ou se fermer : l'effet qu'on entend le plus. » @ 294,873
+bouton « Volume Plus fort ou moins fort : fondus, entrées, coupures. » [coupé] @ 294,993
+texte « Fermer » @ 469,1091

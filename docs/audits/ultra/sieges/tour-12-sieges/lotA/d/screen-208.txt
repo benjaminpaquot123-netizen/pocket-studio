@@ -1,0 +1,24 @@
+Écran 208 (588x1278)
+dessin @ 294,72
+texte « Prêt à partager ? » @ 177,132
+icône ✕ @ 522,159
+bouton « ↓ La suite » @ 118,185
+champ « Nom du morceau » contenu « Mon morceau » @ 294,282
+icône ✕ @ 522,290
+texte « 7 parties (avec les reprises : 8) » @ 229,396
+texte « 3:57 » @ 71,414
+texte « Volume : −8,0, fort, comme la musique de club » @ 181,491
+bouton ▶ «  Écouter » @ 451,475
+texte « détails » @ 235,570
+bouton « ? » @ 309,570
+interrupteur « « Partager » renomme aussi le morceau « Mon projet 1 ». » [coché] @ 294,649
+texte « Volume visé » @ 111,739
+bouton « Streaming » @ 296,739
+bouton « Club » [sélectionné] @ 456,739
+bouton « Auto (style) » @ 134,820
+bouton « ? » @ 269,820
+bouton « M4A · pour partager » @ 193,928
+bouton « WAV · qualité max » [sélectionné] @ 177,1009
+bouton (trois points reliés) «   Partager » @ 294,1105
+bouton (dossier) « Mes fichiers Retrouver et partager : M4A, WAV, vidéo, .zip » › @ 271,1221
+bouton « ? » @ 535,1221

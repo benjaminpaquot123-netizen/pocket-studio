@@ -1,0 +1,41 @@
+Écran 16 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 » @ 136,42
+bouton « Pro » @ 302,42
+bouton « A » ▾ @ 380,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 138 BPM » @ 46,123
+bouton « ? » @ 543,123
+onglet « Batterie 16 pads » [sélectionné] @ 94,204
+onglet « Voix Micro » @ 247,204
+onglet « Remix Séparer » @ 395,204
+bouton «  Piste » + [coupé] @ 524,205
+image → @ 577,205
+texte « Partie : A » @ 81,273
+bouton « Kick FX » [coupé] @ 84,331
+bouton « Kick 2 » [coupé] @ 224,331
+bouton « Caisse » [coupé] @ 364,331
+bouton « Caisse 2 » [coupé] @ 504,331
+texte « Le tempo et la tonalité Chapitre 1/14 · Étape 2/3 · Pro » @ 201,395
+icône (liste) « Chapitres » @ 438,396
+icône ⌄ @ 531,396
+image (coupe) @ 57,530
+texte « Bravo, c'est réussi ! » @ 224,493
+texte « Touche « Étape suivante » quand tu veux. » @ 319,550
+bouton ▶ «  Écouter l'exemple » @ 216,962
+bouton → « Étape suivante  » @ 453,962
+icône ← @ 57,962
+icône ↶ « Annuler » @ 62,1061
+icône ↷ « Rétablir » [désactivé] @ 164,1061
+bouton ▶ « le morceau » @ 284,1061
+texte « 138 Tempo » @ 409,1061
+icône (trois points reliés) « Partager » @ 520,1061
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

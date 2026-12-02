@@ -176,3 +176,24 @@ class LiveSongRecorder {
         return p.copy(song = song, songLoops = true)
     }
 }
+
+/**
+ * The pack sounds the live bench plays (lot BANC-SONS): what a style's song reads, made readable before it opens.
+ * Robolectric has no FLAC decoder; [BenchFlac] gives each FLAC a tone of its length.
+ */
+internal class BenchPackSounds(private val context: android.content.Context, private val decode: ((File) -> Decoded?)?) {
+    /** A FLAC decoded: 16-bit little-endian samples, interleaved. */
+    class Decoded(val rate: Int, val channels: Int, val pcm16: ByteArray)
+
+    /** The packs [style] names (its sounds, kit, loops), as the packs folder holds them. */
+    fun packsOf(style: StarterWizard.Style): Set<String> {
+        val here = com.pocketstudio.app.library.PackStore.dir(context).list()?.toSet().orEmpty()
+        return Regex("[a-z0-9_]+").findAll(style.toString()).map { it.value }.filter { it in here }.toSet()
+    }
+
+    fun prepare(style: StarterWizard.Style) = prepare(packsOf(style))
+
+    fun prepare(packs: Set<String>) {
+        com.pocketstudio.app.human.BenchFlac(context, com.pocketstudio.app.library.PackStore.dir(context)).register()
+    }
+}

@@ -1,7 +1,12 @@
 package com.pocketstudio.app.nav
 
 import androidx.activity.ComponentActivity
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureScreenRoboImage
 import com.pocketstudio.app.audio.Pcm
@@ -125,13 +130,25 @@ class Tour6GuideCoquilleLookTest {
         shot("mode_asked_simple_130")
     }
 
+    /**
+     * A click without a finger (the node's own click action): no touch, so no touch's light. Tour 10, CAP-INSTAB: the
+     * light of the earlier touches on « Sons » and « Voix » faded to a last trace of one shade whose value changed from
+     * run to run (3 different audio_pages_end images in 3 runs); these shots show the pages, not a finger.
+     */
+    private fun press(tag: String) {
+        val node = compose.onNodeWithTag(tag)
+        if (!node.isDisplayed()) node.performScrollTo()
+        node.performSemanticsAction(SemanticsActions.OnClick)
+        compose.waitForIdle()
+    }
+
     /** R19: the pages of Sons › Voix, the row going on past the edge, then at its end. */
     private fun pages(scale: Float, lang: Lang) {
         start(false, scale, lang)
-        shell.tap("tab_Sons")
-        shell.tap("sons_Audio")
+        press("tab_Sons")
+        press("sons_Audio")
         shot("audio_pages_${lang.code}_${size(scale)}")
-        shell.tap("audio_page_3".takeIf { shell.bounds(it)?.width?.let { w -> w > 1f } == true } ?: "audio_page_2")
+        press("audio_page_3".takeIf { shell.bounds(it)?.width?.let { w -> w > 1f } == true } ?: "audio_page_2")
         shot("audio_pages_end_${lang.code}_${size(scale)}")
     }
 

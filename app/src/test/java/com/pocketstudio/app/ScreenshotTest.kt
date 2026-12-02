@@ -12,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.test.click
@@ -1217,10 +1218,13 @@ open class ScreenshotTest {
 
     /** « Changer le son » on a song made by the assistant, its style's pack not downloaded yet. */
     @Test
-    fun libraryStyleOffer() = shoot("library_style_offer") {
+    fun libraryStyleOffer() = shoot("library_style_offer", prepare = {
+        // Tour 10, BANC-3: the packs carry the catalogue's names, never an id in capitals (« INSTRUMENT_BOIS »).
+        compose.onAllNodes(androidx.compose.ui.test.hasText("INSTRUMENT_", substring = true, ignoreCase = true)).assertCountEquals(0)
+    }) {
         val style = com.pocketstudio.model.StarterWizard.style("trap") ?: com.pocketstudio.model.StarterWizard.STYLES.first()
         val index = com.pocketstudio.model.PackIndex(style.packs.mapIndexed { i, id ->
-            com.pocketstudio.model.PackEntry(id, if (id == style.id) style.name else id.uppercase(), "$id.zip", "a".repeat(64), 1_300_000L + i * 200_000L, 64)
+            com.pocketstudio.model.PackEntry(id, if (id == style.id) style.name else com.pocketstudio.model.MultiInstruments.entry(id)?.name ?: id, "$id.zip", "a".repeat(64), 1_300_000L + i * 200_000L, 64)
         })
         com.pocketstudio.app.library.LibraryScreen(
             com.pocketstudio.app.library.LibraryUi(

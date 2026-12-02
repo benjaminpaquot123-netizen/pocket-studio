@@ -1,0 +1,111 @@
+{
+ "lot": "M4",
+ "d_abord": [
+  "industrial_techno",
+  "hard_techno",
+  "gabber",
+  "acidcore",
+  "minimal",
+  "trance"
+ ],
+ "note": "Avant, A et B : même passage de 20 s, mêmes notes, seul le son de la mélodie change. Rendus par rendre.sh --packs (écoute en direct, 0 alerte partout). Choix : 4 candidats par style, on garde les 2 plus loin d'avant au timbre, de pistes différentes, A jamais piste 5, LUFS à 1,5 près. Origine : « synthé Plaits » = son déjà dans l'appli ; « instrument enregistré » = instrument joué note par note.",
+ "sans_proposition": {
+  "acidcore": "Mélodie coupée par défaut (defaults.lead = false) : on n'entend que la ligne acide ; les 4 candidats (Cloche FM, stab sel_pop, Voix robot, Lead acide + crunch) sonnaient exactement comme avant (écart 0 dB).",
+  "minimal": "Mélodie coupée par défaut (defaults.lead = false) : les 4 candidats (Piano FM, pluck sel_techno, Essaim, Cloche FM + écho dub) sonnaient exactement comme avant (écart 0 dB).",
+  "gabber": "Mélodie inaudible sous le kick saturé : les 4 candidats (Lead chiptune, Rhodes FM, Marimba, Lead carré + scream) restent à moins de 0,1 dB d'avant au timbre ; changer le son ne s'entend pas, il faudrait d'abord monter la mélodie dans le mix.",
+  "industrial_techno": "Mélodie de 2 notes par 2 mesures, noyée dans le mix : les 4 candidats (Voix robot, stab sel_edm, stab sel_synthwave, Cloche + robot + écho dub) restent à moins de 0,4 dB d'avant ; rien d'audible à proposer tant que le riff reste aussi court."
+ },
+ "piste_4": "Écartée : le seul synthé libre hors ligne (Surge XT) demande une compilation de plus de 10 min, et un nouvel instrument multi-notes demanderait de modifier instruments.json (interdit dans ce lot).",
+ "perdants": {
+  "hard_techno": {
+   "Essaim (piste 1)": "timbre 2,94 dB d'avant, un peu moins loin que la Nappe d'accords et même piste",
+   "Supersaw + jet + EQ (piste 5)": "timbre 0,73 dB d'avant : on entend presque le même son"
+  },
+  "trance": {
+   "Lead filtré (piste 1)": "timbre 2,42 dB d'avant, moins loin que le Piano FM et même piste",
+   "Lead trance + wide_alive (piste 5)": "timbre 1,87 dB d'avant, trop proche"
+  }
+ },
+ "styles": {
+  "hard_techno": {
+   "avant": {
+    "sound": "Supersaw",
+    "etiquette": "supersaw son actuel",
+    "mesures": {
+     "lufs": -7.0,
+     "cotes_sur_centre": 0.322,
+     "ecart_timbre_db": null,
+     "alertes": 0
+    }
+   },
+   "a": {
+    "sound": "lib:instrument_harpe:harpe",
+    "piste": 3,
+    "keys": [
+     36,
+     96
+    ],
+    "etiquette": "harpe instrument enregistré",
+    "mesures": {
+     "lufs": -6.6,
+     "cotes_sur_centre": 0.267,
+     "ecart_timbre_db": 2.99,
+     "alertes": 0
+    },
+    "integrer": "lead.sound = \"lib:instrument_harpe:harpe\" (tessiture 36-96) ; instrument à ajouter à instruments.json et à télécharger avec le style, repli Plaits à écrire ; notes tenues : la harpe s'éteint seule, vérifier que la mélodie reste lisible."
+   },
+   "b": {
+    "sound": "Nappe d'accords",
+    "piste": 1,
+    "etiquette": "nappe synthé Plaits",
+    "mesures": {
+     "lufs": -6.7,
+     "cotes_sur_centre": 0.264,
+     "ecart_timbre_db": 3.1,
+     "alertes": 0
+    },
+    "integrer": "lead.sound = \"Nappe d'accords\" dans la recette hard_techno (techno_hard.json) ; son Plaits déjà dans l'appli, rien à télécharger."
+   }
+  },
+  "trance": {
+   "avant": {
+    "sound": "Lead trance",
+    "etiquette": "lead trance actuel",
+    "mesures": {
+     "lufs": -8.5,
+     "cotes_sur_centre": 0.317,
+     "ecart_timbre_db": null,
+     "alertes": 0
+    }
+   },
+   "a": {
+    "sound": "lib:instrument_piano_splendid:piano",
+    "piste": 3,
+    "keys": [
+     36,
+     96
+    ],
+    "etiquette": "piano instrument enregistré",
+    "mesures": {
+     "lufs": -8.8,
+     "cotes_sur_centre": 0.224,
+     "ecart_timbre_db": 8.62,
+     "alertes": 0
+    },
+    "integrer": "lead.sound = \"lib:instrument_piano_splendid:piano\" (tessiture 36-96) ; instrument à ajouter à instruments.json et à télécharger avec le style, repli Plaits à écrire ; garder reverb 0,3 et delay 0,25."
+   },
+   "b": {
+    "sound": "Piano FM",
+    "piste": 1,
+    "etiquette": "piano FM Plaits",
+    "mesures": {
+     "lufs": -8.8,
+     "cotes_sur_centre": 0.234,
+     "ecart_timbre_db": 3.66,
+     "alertes": 0
+    },
+    "integrer": "lead.sound = \"Piano FM\" dans la recette trance (techno_hard.json) ; son Plaits déjà dans l'appli, rien à télécharger."
+   }
+  }
+ }
+}

@@ -352,7 +352,7 @@ abstract class DefaultSoundsTask : DefaultTask() {
             }
             try {
                 when (c.responseCode) {
-                    301, 302, 303, 307, 308 -> target = c.getHeaderField("Location") ?: throw IOException("redirect with no location")
+                    301, 302, 303, 307, 308 -> target = URI(target).resolve(c.getHeaderField("Location") ?: throw IOException("redirect with no location")).toString()
                     206 -> return c.inputStream.use { it.readBytes() }
                     else -> throw IOException("HTTP ${c.responseCode} for $target")
                 }
@@ -362,6 +362,11 @@ abstract class DefaultSoundsTask : DefaultTask() {
         }
         throw IOException("too many redirects: $url")
     }
+
+    private val ZIP64 = 0xffffffffL
+
+    /** The list's "<pack>/<file> <sha256>" lines: one reading for the task and for its up-to-date check. */
+    fun listed(): List<String> = sounds.get().lines().map { it.trim() }.filter { Regex("""^[a-z0-9_]+/[A-Za-z0-9_.-]+ [0-9a-f]{64}$""").matches(it) }
 
     private fun le(b: ByteArray, at: Int, n: Int): Long = (0 until n).fold(0L) { acc, i -> acc or ((b[at + i].toLong() and 0xff) shl (8 * i)) }
 
@@ -375,6 +380,7 @@ abstract class DefaultSoundsTask : DefaultTask() {
         val eocd = (tail.size - 22 downTo 0).firstOrNull { le(tail, it, 4) == 0x06054b50L } ?: throw IOException("not a zip: $url")
         val cdSize = le(tail, eocd + 12, 4)
         val cdOffset = le(tail, eocd + 16, 4)
+        if (cdSize == ZIP64 || cdOffset == ZIP64) throw IOException("zip64 not read: $url")
         val cd = if (cdOffset >= tailFrom) tail.copyOfRange((cdOffset - tailFrom).toInt(), (cdOffset - tailFrom + cdSize).toInt()) else get(url, cdOffset, cdOffset + cdSize - 1)
         val out = HashMap<String, ByteArray>()
         var p = 0
@@ -385,6 +391,7 @@ abstract class DefaultSoundsTask : DefaultTask() {
             val nameLen = le(cd, p + 28, 2).toInt()
             val skip = nameLen + le(cd, p + 30, 2).toInt() + le(cd, p + 32, 2).toInt()
             val local = le(cd, p + 42, 4)
+            if (compSize == ZIP64 || le(cd, p + 24, 4) == ZIP64 || local == ZIP64) throw IOException("zip64 not read: $url")
             val name = String(cd, p + 46, nameLen, Charsets.UTF_8).substringAfterLast('/')
             if (name in names) {
                 val head = get(url, local, local + 29)
@@ -396,8 +403,13 @@ abstract class DefaultSoundsTask : DefaultTask() {
                         setInput(raw)
                         val b = ByteArray(size)
                         var n = 0
-                        while (n < size && !finished()) n += inflate(b, n, size - n)
+                        while (n < size && !finished()) {
+                            val k = inflate(b, n, size - n)
+                            if (k == 0 && (needsInput() || needsDictionary())) break
+                            n += k
+                        }
                         end()
+                        if (n != size) throw IOException("truncated entry: $name")
                         b
                     }
                     else -> throw IOException("zip method $method: $name")
@@ -419,7 +431,7 @@ abstract class DefaultSoundsTask : DefaultTask() {
             }
             try {
                 when (c.responseCode) {
-                    301, 302, 303, 307, 308 -> target = c.getHeaderField("Location") ?: throw IOException("redirect with no location")
+                    301, 302, 303, 307, 308 -> target = URI(target).resolve(c.getHeaderField("Location") ?: throw IOException("redirect with no location")).toString()
                     206 -> return c.getHeaderField("Content-Range")?.substringAfterLast('/')?.toLongOrNull() ?: throw IOException("no size: $url")
                     else -> throw IOException("HTTP ${c.responseCode} for $target")
                 }
@@ -432,8 +444,7 @@ abstract class DefaultSoundsTask : DefaultTask() {
 
     @TaskAction
     fun run() {
-        val wanted = sounds.get().lines().map { it.trim() }.filter { Regex("""^[a-z0-9_]+/[A-Za-z0-9_.-]+ [0-9a-f]{64}$""").matches(it) }
-            .map { Triple(it.substringBefore('/'), it.substringAfter('/').substringBefore(' '), it.substringAfter(' ')) }
+        val wanted = listed().map { Triple(it.substringBefore('/'), it.substringAfter('/').substringBefore(' '), it.substringAfter(' ')) }
         val cache = cacheDir.get().asFile.apply { mkdirs() }
         val root = outputDir.get().asFile.apply { deleteRecursively() }
         val out = File(root, "packs-defaut").apply { mkdirs() }
@@ -451,7 +462,7 @@ abstract class DefaultSoundsTask : DefaultTask() {
                     for ((_, file, sha) in missing) fetched[file]?.takeIf { sha256(it) == sha }?.let { File(cache, sha).writeBytes(it) }
                         ?: logger.warn("Default sounds: $pack/$file missing or changed in the published pack.")
                     fetched["pack.json"]?.let { manifestCache.writeBytes(it) }
-                } catch (e: IOException) {
+                } catch (e: Exception) {
                     logger.warn("Default sounds: $pack unreachable (${e.message}); the app goes without it.")
                 }
             }
@@ -485,7 +496,7 @@ val defaultSounds = tasks.register<DefaultSoundsTask>("defaultSounds") {
     // Gone half-way (no network): tried again on the next build.
     outputs.upToDateWhen { o ->
         val index = File((o as DefaultSoundsTask).outputDir.get().asFile, "packs-defaut/index.txt")
-        index.isFile && index.readLines().count { it.isNotBlank() } == o.sounds.get().lines().count { Regex("""^\S+/\S+ [0-9a-f]{64}$""").matches(it.trim()) }
+        index.isFile && index.readLines().count { it.isNotBlank() } == o.listed().size
     }
 }
 androidComponents {

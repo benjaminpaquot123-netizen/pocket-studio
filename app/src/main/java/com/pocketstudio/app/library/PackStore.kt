@@ -51,6 +51,7 @@ object PackStore {
 
     @Volatile private var appDir: File? = null
     private const val DEFAULTS_MARK = ".defaut-"
+    private const val DEFAULTS_PART = ".dpart"
 
     /**
      * Lot SONS-D-OFFICE: the sounds each style plays by default come with the app (assets [DEFAULTS]/<pack>/, version 0
@@ -74,19 +75,25 @@ object PackStore {
             if (mark.exists()) return
             root.mkdirs()
             val files = String(index).lines().mapNotNull { it.substringBefore(' ').takeIf { p -> '/' in p } }.groupBy({ it.substringBefore('/') }, { it.substringAfter('/') })
+            // Written only when every pack is in place: a pack skipped or failed now is tried on a later launch.
+            var complete = true
             for ((id, names) in files) {
                 if (!PackManifest.safeName(id) || File(root, id).exists()) continue
-                val part = File(root, "$id.part").apply { deleteRecursively(); mkdirs() }
+                // A download of this pack is running (install() writes <id>.part): never touch it, try later.
+                if (File(root, "$id.part").exists()) { complete = false; continue }
+                val part = File(root, "$id$DEFAULTS_PART").apply { deleteRecursively(); mkdirs() }
                 try {
                     for (name in names + MANIFEST) {
                         if (!PackManifest.safeName(name)) continue
                         assets.open("$DEFAULTS/$id/$name").use { input -> File(part, name).outputStream().use { input.copyTo(it) } }
                     }
-                    if (!part.renameTo(File(root, id))) part.deleteRecursively()
+                    if (!part.renameTo(File(root, id))) { part.deleteRecursively(); complete = false }
                 } catch (e: IOException) {
                     part.deleteRecursively()
+                    complete = false
                 }
             }
+            if (!complete) return
             root.listFiles()?.filter { it.name.startsWith(DEFAULTS_MARK) }?.forEach { it.delete() }
             mark.createNewFile()
         }
@@ -106,7 +113,7 @@ object PackStore {
 
     /** Half-installed packs left by a killed app (never while a download runs). */
     fun cleanLeftovers(context: Context) {
-        dir(context).listFiles()?.filter { it.isDirectory && (it.name.endsWith(".part") || it.name.endsWith(".old")) }?.forEach { f ->
+        dir(context).listFiles()?.filter { it.isDirectory && (it.name.endsWith(".part") || it.name.endsWith(DEFAULTS_PART) || it.name.endsWith(".old")) }?.forEach { f ->
             // An old copy whose new pack never arrived is put back.
             val id = f.name.substringBeforeLast('.')
             if (f.name.endsWith(".old") && PackManifest.safeName(id) && !File(dir(context), id).exists()) f.renameTo(File(dir(context), id))

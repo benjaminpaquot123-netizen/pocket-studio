@@ -522,7 +522,8 @@ internal fun missingStylePacks(style: StarterWizard.Style, catalogue: List<PackE
     val machine = first?.let { style.kit[it] }
     return style.packs.sortedBy { if (it == machine) 0 else 1 }
         .mapNotNull { id -> catalogue.firstOrNull { it.id == id } }
-        .filter { e -> installed.none { it.id == e.id } }
+        // The app's default sounds (version 0) are a slice of a pack: the whole pack is still to fetch.
+        .filter { e -> installed.none { it.id == e.id && it.version >= e.version } }
 }
 
 private fun mb(bytes: Long) =
@@ -531,7 +532,8 @@ private fun mb(bytes: Long) =
 /** The style's own pack: to download (with its size), downloading, or there (and deletable). */
 @Composable
 private fun PackOffer(style: StarterWizard.Style, packs: PacksUi, actions: WizardActions, offer: Boolean = true) {
-    val installed = packs.installed.firstOrNull { it.id == style.id }
+    // The app's default sounds (version 0) do not count: the whole pack is still offered.
+    val installed = packs.installed.firstOrNull { it.id == style.id && it.version > 0 }
     val entry: PackEntry? = (packs.index as? IndexState.Ready)?.index?.packs?.firstOrNull { it.id == style.id }
     val progress = packs.downloading[style.id]
     when {

@@ -671,7 +671,8 @@ internal fun advancedSummary(export: ExportUi): List<com.pocketstudio.ui.Hidden>
         com.pocketstudio.ui.Hidden(tr("Piste par piste"), stems),
         com.pocketstudio.ui.Hidden("FLAC", export.format == ExportFormat.Flac),
         if (stems) com.pocketstudio.ui.Hidden(tr("avec la sortie générale"), true).takeIf { export.stemsWithMaster }
-        else com.pocketstudio.ui.Hidden(tr("sans limiteur"), true).takeIf { export.noLimiter },
+        // Tour 11, G5: said only when the export really goes without it (M4A and FLAC keep it).
+        else com.pocketstudio.ui.Hidden(tr("sans limiteur"), true).takeIf { !export.limited },
         com.pocketstudio.ui.Hidden(tr("MIDI")),
         com.pocketstudio.ui.Hidden(com.pocketstudio.app.export.finalFileSummary(export), com.pocketstudio.app.export.finalFileChanged(export)),
     )
@@ -795,16 +796,19 @@ internal fun ExportCard(
                         modifier = Modifier.testTag("export_stems_master"),
                     )
                 } else {
+                    // Tour 11, G5 (seat Ba): in M4A and FLAC the limiter stays, so the chip is neither chosen nor
+                    // choosable there, like the line under it says.
+                    val wav = export.format == ExportFormat.Wav
                     FilterChip(
-                        selected = export.noLimiter, onClick = { actions.setExportNoLimiter(!export.noLimiter) },
-                        enabled = !export.running, label = { Text(tr("Sans limiteur (pour le mastering)")) }, colors = chipColors,
+                        selected = export.noLimiter && wav, onClick = { actions.setExportNoLimiter(!export.noLimiter) },
+                        enabled = !export.running && wav, label = { Text(tr("Sans limiteur (pour le mastering)")) }, colors = chipColors,
                         modifier = Modifier.testTag("export_no_limiter"),
                     )
                 }
             }
             val pro = when {
                 // M4A and FLAC cannot hold peaks over 0 dBFS: the limiter stays rather than clip them.
-                export.limiterOff && export.format != ExportFormat.Wav ->
+                (export.limiterOff || export.what != ExportWhat.Stems) && export.format != ExportFormat.Wav ->
                     tr("En M4A et en FLAC, le limiteur reste en place : sans lui, les pointes seraient écrêtées. Choisis WAV pour t'en passer.")
                 export.what == ExportWhat.Stems && export.stemsWithMaster -> tr("Chaque piste passe par les effets et le limiteur de la sortie générale, comme si elle jouait seule.")
                 export.what == ExportWhat.Stems -> tr("Sans les effets ni le limiteur de la sortie générale : remises ensemble, les pistes redonnent le mix.")

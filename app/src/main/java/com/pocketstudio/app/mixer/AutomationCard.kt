@@ -413,7 +413,9 @@ fun AutomationCard(
     }
     // A curve asked for from elsewhere (« Ce qui joue », the timeline) takes the light: this one is forgotten.
     LaunchedEffect(ui.focusLane) { if (ui.focusLane >= 0) { spot = null; awaiting = null } }
-    val spotIndex = if (ui.focusLane >= 0) -1 else spot?.let { s -> ui.lanes.indexOf(s.lane) } ?: -1
+    // Tour 11 G2d: found by its target, not by equality: the first stroke changes the lane's
+    // values, and the note above it went with the first touch (everything below jumped up).
+    val spotIndex = if (ui.focusLane >= 0) -1 else spot?.let { s -> ui.lanes.indexOfFirst { it.target == s.lane.target } } ?: -1
     val shown = if (spotIndex >= 0) ui.copy(focusLane = spotIndex) else ui
     NeonCard(accent = Neon.Amber, modifier = modifier.testTag("automation")) {
         Row(verticalAlignment = Alignment.CenterVertically) {

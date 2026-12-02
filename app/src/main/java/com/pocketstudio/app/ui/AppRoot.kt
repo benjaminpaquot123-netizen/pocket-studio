@@ -2098,9 +2098,12 @@ fun AppRoot() {
     }
     if (tutoKeySheet) {
         val keyProject by rhythmVm.project.collectAsStateWithLifecycle()
-        val wanted = tuto.ui.value?.progress?.style?.let { com.pocketstudio.model.tuto.TutoTarget.of(it)?.harmony }
+        val keyTuto by tuto.ui.collectAsStateWithLifecycle()
+        val wanted = keyTuto?.progress?.style?.let { com.pocketstudio.model.tuto.TutoTarget.of(it)?.harmony }
         if (wanted == null) tutoKeySheet = false
-        else com.pocketstudio.app.tuto.TutoKeySheet(keyProject.harmony, wanted, rhythmVm::setHarmony, close = { tutoKeySheet = false })
+        else com.pocketstudio.app.tuto.TutoKeySheet(
+            keyProject.harmony, wanted, rhythmVm::setHarmony, close = { tutoKeySheet = false }, demo = keyTuto?.demo != null,
+        )
     }
     val tutoUi by tuto.ui.collectAsStateWithLifecycle()
     // « Mode retours »: the screen shown and the tutorial's step, in its event log (French, for whoever reads it).
@@ -2119,6 +2122,7 @@ fun AppRoot() {
     LaunchedEffect(tutoUi?.current?.id, tutoSteps, tutoUi == null, tutoUi?.need, tutoUi?.progress?.done, tutoUi?.progress?.level) { tuto.showHint(tutoSteps) }
     LaunchedEffect(tutoUi?.current?.id, tutoProject, tutoUi == null, tutoUi?.need) {
         com.pocketstudio.app.tuto.TutoHints.notes = tuto.ghostNotes(tutoProject)
+        com.pocketstudio.app.tuto.TutoHints.strays = tuto.strays(tutoProject)
         com.pocketstudio.app.tuto.TutoHints.acid = tuto.acidHints(tutoProject)
         com.pocketstudio.app.tuto.TutoHints.erase = tuto.toErase(tutoProject)
         com.pocketstudio.app.tuto.TutoHints.sendNote = tuto.sendNote(tutoProject)
@@ -2337,6 +2341,8 @@ fun AppRoot() {
     LaunchedEffect(guideVm) { guideVm.notices.collect { guideNotice = it } }
     LaunchedEffect(tuto) {
         tuto.goes.collect { g ->
+            // Tour 11, B2: the tutorial takes the screen somewhere: the Partager sheet over it closes.
+            showShare = false
             g.pad?.let(rhythmVm::selectPad)
             g.bar?.let { b -> com.pocketstudio.app.tuto.TutoHints.page = Triple(g.pad ?: rhythmVm.transport.value.selectedPad, b, System.nanoTime()) }
             val simpleNow = SettingsStore.state.value.simpleMode
@@ -2737,6 +2743,10 @@ fun AppRoot() {
                         map = remember(tutoNow.progress.style) { com.pocketstudio.app.tuto.tutoMap(tutoNow.progress.style) },
                         mine = mine, minePlaying = tutoTransport.playing, mineFirst = mineFirst,
                         kit = kitBlock,
+                        // Tour 11, P055: « Plus tard » touched, the pads keep the app's sounds: the ready step says so.
+                        kitAway = kitTarget != null && com.pocketstudio.model.tuto.TutoKit.away(
+                            kitTarget, tutoNow.progress, (tutoPacks.index as? com.pocketstudio.app.library.IndexState.Ready)?.index?.packs,
+                        ),
                         // n° 29 (round 3): each pad the step names, by the name its pad shows.
                         names = { com.pocketstudio.app.tuto.tutoPadNames(it, tutoProject) },
                     )

@@ -91,6 +91,7 @@ Sources : `docs/DECISIONS.md`, `docs/PROGRESS.md`, `docs/REVIEW.md`, `docs/RETOU
 | --- | --- | --- | --- |
 | 16 captures périmées entrées | 2026-11-13 | CLAUDE.md, captures « à regarder soi-même » | **présent** : `paquet-verifie.sh` |
 | Captures regardées à moitié (seulement ce qui change) | 2026-11-06 | CLAUDE.md, « regarder l'écran entier » | **absent** : règle seulement (un regard, pas un script) |
+| Code de sortie de `ci-attente.sh` lu à travers un tube vers `tail -3` : le « 0 » était celui de `tail`, la porte disait « captures 537 périmées » | 2026-12-02 | CLAUDE.md, « devant un rouge : l'artefact d'abord » | **absent** : règle seulement (lancer `ci-attente.sh` sans tube, lire sa ligne « paquet N : … » et non le code de la tâche) |
 
 ## 9. APK et versions
 

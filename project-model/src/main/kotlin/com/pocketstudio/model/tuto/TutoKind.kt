@@ -183,6 +183,9 @@ internal interface TutoKind {
     /** The notes shown dotted on a track: (track, notes). */
     fun ghosts(step: TutoStep, p: Project, target: TutoTarget): Pair<Int, List<Note>>? = null
 
+    /** The notes written beside the dotted ones that keep the step from being done, by track (none: an empty list or null). */
+    fun strays(step: TutoStep, p: Project, target: TutoTarget): Pair<Int, List<Note>>? = null
+
     /** The cells shown dotted on a pad: (pad, cells of a loop of [steps]). */
     fun dotted(step: TutoStep, target: TutoTarget, steps: Int): Pair<Int, Set<Int>>? = null
 
@@ -490,8 +493,22 @@ internal class Notes(val role: String) : TutoKind {
     override val endsOnFrames get() = true
 
     // Its track first; its first 4 bars written: « Copier sur les mesures suivantes ».
+    // Tour 11, B1 (seat Bd): a wrong note beside the dotted ones is no motif done: « Copier » copied it along, the step
+    // never ticked. It is taken away first ([strays], said over the roll).
     override fun requires(step: TutoStep, p: Project, target: TutoTarget) =
-        if (trackFor(p, role) == null) TutoNeed.Track(role) else copyNeed(step, p, target, role)
+        if (trackFor(p, role) == null) TutoNeed.Track(role)
+        else if (strays(step, p, target)?.second.orEmpty().isNotEmpty()) null
+        else copyNeed(step, p, target, role)
+
+    // The notes of the part shown in the step's own bars that are none of its line's: [matches] refuses them.
+    override fun strays(step: TutoStep, p: Project, target: TutoTarget): Pair<Int, List<Note>>? {
+        if (step.length <= 0) return null
+        val wanted = target.roleNotes(role) ?: return null
+        val id = trackFor(p, role) ?: return null
+        val until = step.length * NoteClip.TICKS_PER_STEP
+        val allowed = wanted.notes.map { it.pitch to it.start }.toSet()
+        return id to p.track(id).notes.notes.filter { it.start < until && (it.pitch to it.start) !in allowed }
+    }
 
     // The first 4 bars while they are not all written, then the whole line (testers, lot « tuto 4 »); a step cut to
     // its first bar dots that bar only, as its text and its check say (tour 9, F059: a 3rd note waited in bar 3).
@@ -782,6 +799,8 @@ internal class LaySong(val what: String) : TutoKind {
  * then erased). The part that builds up comes without a roll (tour 7, c-V3); the user's roll is ×3 or more, in the
  * beat before the silence.
  */
+private val FILL_CELLS = Regex("""(\d+) cases""")
+
 internal object DrumFill : TutoKind {
     override fun done(step: TutoStep, p: Project, target: TutoTarget, armed: Any?) = sceneLabelled(p, partsOf(step).first()).takeIf { it >= 0 }?.let { i ->
         val d = sceneAt(p, i).drums
@@ -807,8 +826,13 @@ internal object DrumFill : TutoKind {
             when {
                 i != lane -> l
                 rolls(step, target) -> l.copy(hits = l.hits + (at to (l.hits[at] ?: Hit(1f)).copy(repeats = 4)))
-                // A tom fill: every 16th of the last beat, louder and louder.
-                else -> l.copy(hits = l.hits + (end - beat until end).associateWith { Hit(0.6f + 0.4f * (it - end + beat) / beat) })
+                // A tom fill: the empty 16ths of the last beat, louder and louder; as many as the words count (tour 11,
+                // synthwave « 3 cases à la suite »: the whole beat lit 4), the last ones before the silence.
+                else -> {
+                    val asked = FILL_CELLS.find(step.textFor(level ?: TutoLevel.Facile))?.groupValues?.get(1)?.toIntOrNull() ?: beat
+                    val cells = (end - beat until end).filter { it !in l.hits }.takeLast(asked)
+                    l.copy(hits = l.hits + cells.associateWith { Hit(0.6f + 0.4f * (it - end + beat) / beat) })
+                }
             }
         }))
     }

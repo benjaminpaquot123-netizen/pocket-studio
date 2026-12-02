@@ -1,0 +1,15 @@
+Écran 10 (588x1278)
+icône ← @ 54,48
+texte « Nouveau morceau » @ 330,48
+image ♪ @ 0,0
+bouton (crayon) « Je pars de zéro Aucune note : une batterie, une Acid 303 et un synthé attendent les tiennes. » → @ 294,197
+bouton « Autres façons de commencer Tous les styles · Rythme de départ · Démos · Remix · Importer un morceau » ⌃ @ 294,353
+titre « PARTIR D'UN STYLE » @ 138,437
+texte « Une touche, un morceau complet de 2 à 6 minutes selon le style, prêt à écouter. » @ 294,494
+bouton (lune) « Calme (Chill, Lo-fi) 6 styles » ⌄ [état « fermé »] @ 294,581
+bouton (éclair) « Techno 10 styles » ⌄ [état « fermé »] @ 294,677
+bouton (disque) « House 9 styles » ⌄ [état « fermé »] @ 294,773
+bouton (enceinte) « Bass music 7 styles » ⌃ [état « ouvert »] @ 294,869
+bouton (étincelles) « Drum & bass 174 BPM · 5 min Une batterie très rapide qui roule, sur une basse énorme qui gronde : la musique des clubs londoniens, à 174 BPM.  Créer le morceau » @ 294,1044
+icône (curseurs) « Régler avant de créer » @ 185,1127
+bouton (étincelles) « Jump up DnB 174 BPM · 5 min La drum & bass des gros dancefloors : une basse grasse qui grogne comme en dubstep, sur une batterie rapide à 174 BPM.  Créer le morceau » [coupé] @ 294,1222

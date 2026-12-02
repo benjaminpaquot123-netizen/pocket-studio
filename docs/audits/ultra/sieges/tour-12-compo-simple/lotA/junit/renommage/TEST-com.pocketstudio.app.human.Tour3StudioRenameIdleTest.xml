@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.human.Tour3StudioRenameIdleTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-02T18:29:04.456Z" hostname="vm" time="1.043">
+  <properties/>
+  <testcase name="aProjectRenamedInSimpleModeKeepsItsNewName" classname="com.pocketstudio.app.human.Tour3StudioRenameIdleTest" time="1.04"/>
+  <system-out><![CDATA[Tour3RenameIdleTest(Studio): launched in 461 ms, 4 workers
+Tour3RenameIdleTest(Studio): renamed in 970 ms
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

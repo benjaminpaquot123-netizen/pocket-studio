@@ -1,0 +1,25 @@
+Écran 20 (588x1278)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 546,48
+texte « Étape 10 sur 11 · Dubstep » @ 137,69
+texte « Changer » @ 400,120
+texte « Ce morceau sera en mode Simple. » @ 181,120
+bouton « Créer tout de suite avec les choix conseillés » @ 294,228
+titre « MÉLODIE » [état « Déplié »] @ 111,324
+texte « Un son plus aigu qui joue une petite mélodie sur les accords : le bout qu'on retient. » @ 294,408
+texte « En Dubstep : quelques notes de cloche, rares et inquiétantes, avec beaucoup d'écho : à allumer pour l'ambiance. » @ 294,519
+texte « • Accord : plusieurs notes jouées ensemble. » @ 242,589
+bouton [allumé] @ 507,651
+texte « Créer cette piste » @ 255,651
+texte « Joue dans Drop et Break » @ 171,714
+titre « CHOISIS LE SON » [état « Déplié »] @ 149,813
+bouton (éclair) « Cloche FM Conseillé » [sélectionné] @ 165,886
+bouton (éclair) (dents de scie) « Mélodie Brillant · tenu » @ 423,886
+bouton (éclair) (créneaux) « Mélodie carrée Creux · tenu » @ 165,985
+bouton (éclair) (dents de scie) « Mélodie acide Brillant · tenu » @ 423,985
+bouton (éclair) (dents de scie) « Supersaw Brillant · épais » @ 165,1084
+bouton (éclair) (dents de scie) « Mélodie trance Brillant · épais » @ 423,1084
+bouton (éclair) (dents de scie) « Hoover Brillant · épais » [coupé] @ 165,1161
+bouton (éclair) (créneaux) « Son court Creux · court » [coupé] @ 423,1161
+bouton « Retour » @ 151,1224
+bouton « Suivant » @ 436,1224

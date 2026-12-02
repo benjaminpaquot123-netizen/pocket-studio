@@ -1,0 +1,28 @@
+Écran 21 (588x1278)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 546,48
+texte « Étape 11 sur 11 · Dubstep » @ 135,69
+texte « Changer » @ 400,120
+texte « Ce morceau sera en mode Simple. » @ 181,120
+titre « QUATRE BRIQUES » [état « Déplié »] @ 177,237
+bouton « ? » @ 290,237
+texte « Comme un vrai morceau de club : la Montée retire le kick et fait rouler la caisse claire, puis tout tombe d'un coup au Drop. Le Break fait une pause avant la dernière Montée. » @ 294,331
+texte « A » @ 63,424
+texte « Intro · la batterie et l'ambiance pour démarrer » @ 322,433
+texte « Kick, Charley fermé, Percussion, Nappe » @ 280,476
+texte « B » @ 63,523
+texte « Montée · sans kick ni basse, la caisse claire roule de plus en plus vite » @ 322,532
+texte « Caisse claire, Charley fermé, Nappe, Montée de souffle » @ 322,589
+texte « C » @ 63,649
+texte « Drop · tout tombe d'un coup : le kick et la basse » @ 322,658
+texte « Kick, Caisse claire, Claquement de mains, Charley fermé, Percussion, Basse, Nappe, Mélodie, Impact » @ 322,728
+texte « D » @ 63,802
+texte « Break · une pause sans kick ni basse » @ 285,796
+texte « Charley fermé, Percussion, Nappe, Mélodie, Montée de souffle » @ 322,838
+texte « Le morceau : Intro → Montée → Drop → Break → Montée → Drop → Break → Montée → Drop → Fin : environ 5 min. » @ 294,922
+titre « TON MORCEAU DUBSTEP » [état « Déplié »] @ 194,1051
+texte « Tempo 140 BPM, avec du swing. » @ 203,1096
+texte « Kick (grosse caisse) » @ 230,1141
+texte « Grosse caisse 1 » @ 475,1141
+bouton « Retour » @ 151,1224
+bouton « Créer le morceau » @ 436,1224

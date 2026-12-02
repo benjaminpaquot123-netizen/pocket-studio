@@ -1,0 +1,8 @@
+Écran 180 (588x1278)
+texte « Mes fichiers » @ 143,477
+texte « Les sons sont dans Musique › BenStudio, les vidéos dans Films › BenStudio, les .zip dans Documents › BenStudio, sur cet appareil. Les plus récents d'abord. » @ 294,565
+texte « Dubstep-morceau-20261202-184003
+.m4a » @ 223,654
+texte « Partager » @ 489,667
+texte « 2 déc. 2026 18:40 · 1 Ko » @ 145,697
+texte « Fermer » @ 497,789

@@ -1,0 +1,21 @@
+Écran 12 (588x1278)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 546,48
+texte « Étape 2 sur 11 · Dubstep » @ 133,69
+texte « Changer » @ 400,120
+texte « Ce morceau sera en mode Simple. » @ 181,120
+bouton « Créer tout de suite avec les choix conseillés » @ 294,228
+titre « DURÉE DU MORCEAU » [état « Déplié »] @ 173,324
+texte « Court environ 50 s » @ 165,415
+texte « Complet environ 5 min » [sélectionné] @ 423,415
+texte « Le morceau entier, avec ses parties qui reviennent, comme un vrai titre. » @ 294,516
+texte « Quelle ambiance pour la mélodie ? Je choisis la gamme et les accords qui vont avec, et je verrouille le clavier sur cette gamme : impossible de jouer une fausse note, pas besoin de solfège. » @ 294,645
+texte « Touche une ambiance pour l'entendre : ses quatre accords, joués sur le rythme du style. » @ 294,750
+choix « Sombre / épique Des accords mineurs : mystérieux, intenses ou un peu tristes. » [sélectionné] @ 294,864
+icône ▶ @ 78,864
+choix « Joyeux / énergique Des accords lumineux qui donnent la pêche. » @ 294,1020
+icône ▶ @ 78,1020
+choix « Futuriste / électro Une couleur mineure froide et hypnotique, taillée pour l'électro. » [coupé] @ 294,1144
+icône ▶ [coupé] @ 78,1164
+bouton « Retour » @ 151,1224
+bouton « Suivant » @ 436,1224

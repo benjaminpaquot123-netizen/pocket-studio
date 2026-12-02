@@ -1,0 +1,980 @@
+#0 SIEGE lang=fr device=phone font=100 mode=simple theme=- fresh=non gestes.max=450 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=4.5 simule_s=2.4 jvm_s=10.3 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE be61232306 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 294 1011
+#1 DOIGT welcome_empty « Partir de zéro »
+#2 ROUTE mode_step | MODE simple | EMPREINTE ddca20ea3e | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 294 903
+#2 DOIGT mode_card_simple « Simple »
+#3 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE aff8d1d5db | project=p-71f99cb9 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 54 1158
+#3 DOIGT tab_simple_Morceau « Mon morceau »
+#4 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 03ce6f0f33 | project=p-71f99cb9 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 519 1062
+#4 DOIGT thumb_more « Plus de choix »
+#5 ROUTE plus | MODE simple | EMPREINTE 2c9bbf99be | project=p-71f99cb9 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 107 378
+#5 DOIGT plus_home « Accueil »
+#6 ROUTE launch | MODE simple | EMPREINTE 4c2e87d51e | project=p-71f99cb9 no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 294 499
+#6 DOIGT launch_new « Nouveau morceau »
+#7 ROUTE dialogue:new_project | MODE simple | EMPREINTE 7090bcca93 | project=p-71f99cb9 no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 294 1041
+#7 DOIGT start_others « Autres façons de commencer »
+#8 ROUTE dialogue:new_project | MODE simple | EMPREINTE e7e0ac8648 | project=p-71f99cb9 no tuto
+#8 SON Son : rien ne joue.
+#8 > glisse 294 1100 294 400
+#8 DOIGT rien
+#9 ROUTE dialogue:new_project | MODE simple | EMPREINTE 15a967207a | project=p-71f99cb9 no tuto
+#9 SON Son : rien ne joue.
+#9 > touche 294 869
+#9 DOIGT quick_family_Bass music « Bass music »
+#10 ROUTE dialogue:new_project | MODE simple | EMPREINTE c13d55da1b | project=p-71f99cb9 no tuto
+#10 SON Son : rien ne joue.
+#10 LAYOUT CONTRAST « 174 BPM · 5 min » 2.91:1 (needs 4.5:1, 13 sp)
+#10 LAYOUT CONTRAST «  Créer le morceau » 3.63:1 (needs 4.5:1, 14 sp)
+#10 > glisse 294 1100 294 400
+#10 DOIGT quick_custom_dnb « Régler avant de créer »
+#11 ROUTE dialogue:new_project | MODE simple | EMPREINTE 59a4d51a4d | project=p-71f99cb9 no tuto
+#11 SON Son : rien ne joue.
+#11 LAYOUT CONTRAST « 140 BPM · 5 min » 2.91:1 (needs 4.5:1, 13 sp)
+#11 > touche 185 976
+#11 DOIGT quick_custom_dubstep « Régler avant de créer »
+#12 ROUTE dialogue:wizard | MODE simple | EMPREINTE 849949538d | project=p-71f99cb9 no tuto
+#12 SON Son : rien ne joue.
+#12 LAYOUT CONTRAST « Complet » 4.44:1 (needs 4.5:1, 16 sp)
+#12 LAYOUT CONTRAST « Sombre / épique » 4.24:1 (needs 4.5:1, 16 sp)
+#12 > touche 436 1224
+#12 DOIGT wizard_next « Suivant »
+#13 ROUTE dialogue:wizard | MODE simple | EMPREINTE 5d5074a0a6 | project=p-71f99cb9 no tuto
+#13 SON Son : rien ne joue.
+#13 > touche 436 1224
+#13 DOIGT wizard_next « Suivant »
+#14 ROUTE dialogue:wizard | MODE simple | EMPREINTE 701f15b57e | project=p-71f99cb9 no tuto
+#14 SON Son : rien ne joue.
+#14 > touche 436 1224
+#14 DOIGT wizard_next « Suivant »
+#15 ROUTE dialogue:wizard | MODE simple | EMPREINTE 3f98bcd0be | project=p-71f99cb9 no tuto
+#15 SON Son : rien ne joue.
+#15 > touche 436 1224
+#15 DOIGT wizard_next « Suivant »
+#16 ROUTE dialogue:wizard | MODE simple | EMPREINTE b1e98d3acd | project=p-71f99cb9 no tuto
+#16 SON Son : rien ne joue.
+#16 > touche 436 1224
+#16 DOIGT wizard_next « Suivant »
+#17 ROUTE dialogue:wizard | MODE simple | EMPREINTE 8e32378ea0 | project=p-71f99cb9 no tuto
+#17 SON Son : rien ne joue.
+#17 > touche 436 1224
+#17 DOIGT wizard_next « Suivant »
+#18 ROUTE dialogue:wizard | MODE simple | EMPREINTE 7d48936ade | project=p-71f99cb9 no tuto
+#18 SON Son : rien ne joue.
+#18 > touche 436 1224
+#18 DOIGT wizard_next « Suivant »
+#19 ROUTE dialogue:wizard | MODE simple | EMPREINTE 871ca4d4af | project=p-71f99cb9 no tuto
+#19 SON Son : rien ne joue.
+#19 LAYOUT CUT « Brillant · monte doucement » ellipsized (« … »)
+#19 > touche 436 1224
+#19 DOIGT wizard_next « Suivant »
+#20 ROUTE dialogue:wizard | MODE simple | EMPREINTE 21150b8d18 | project=p-71f99cb9 no tuto
+#20 SON Son : rien ne joue.
+#20 LAYOUT CONTRAST « Conseillé » 4.21:1 (needs 4.5:1, 12 sp)
+#20 > touche 436 1224
+#20 DOIGT wizard_next « Suivant »
+#21 ROUTE dialogue:wizard | MODE simple | EMPREINTE 693b5be39d | project=p-71f99cb9 no tuto
+#21 SON Son : rien ne joue.
+#21 > touche 436 1224
+#21 DOIGT wizard_create « Créer le morceau »
+#22 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 437d1f76f1 | project=p-f12f7019 no tuto
+#22 SON Son : rien ne joue.
+#22 > glisse 294 800 294 250
+#22 DOIGT simple_track_inst:3 « Basse profonde »
+#23 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 379e741676 | project=p-f12f7019 no tuto
+#23 SON Son : rien ne joue.
+#23 LAYOUT OVERLAP « Changer le son » over the touchable « Tempo : 140 battements par minute Change » (43 x 4 dp)
+#23 LAYOUT OVERLAP « Changer le son » over the touchable « Jouer depuis une partie » (42 x 4 dp)
+#23 LAYOUT CONTRAST « POUR COMMENCER » 4.30:1 (needs 4.5:1, 12 sp)
+#23 > touche 294 858
+#23 DOIGT guide_option_drop « Écouter »
+#24 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 7c37c1d9ab | project=p-f12f7019 no tuto
+#24 SON Son : le morceau joue (partie « B »).
+#24 LAYOUT CONTRAST « CHAPITRE 1 · LES SONS ET LES MOTIFS » 4.30:1 (needs 4.5:1, 12 sp)
+#24 LAYOUT CONTRAST « Il tient son rôle : on passe au suivant. » 4.43:1 (needs 4.5:1, 13 sp)
+#24 > touche 288 1062
+#24 DOIGT thumb_play « Arrêter »
+#25 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE e287629603 | project=p-f12f7019 no tuto
+#25 SON Son : rien ne joue.
+#25 > touche 294 492
+#25 DOIGT guide_bar « Guide »
+#26 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 8cb5308172 | project=p-f12f7019 no tuto
+#26 SON Son : rien ne joue.
+#26 LAYOUT CONTRAST « ? » 4.26:1 (needs 4.5:1, 12 sp)
+#26 > glisse 294 450 294 650
+#26 DOIGT simple_track_inst:5 « Chute grave »
+#27 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE ad81f907e9 | project=p-f12f7019 no tuto
+#27 SON Son : rien ne joue.
+#27 > glisse 294 900 294 500
+#27 DOIGT part_open_0 « E · Intro 2 »
+#28 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 6210bb804e | project=p-f12f7019 no tuto
+#28 SON Son : rien ne joue.
+#28 LAYOUT OVERLAP « Souffle montant » over the touchable « Tempo : 140 battements par minute Change » (43 x 4 dp)
+#28 LAYOUT OVERLAP « Souffle montant » over the touchable « Jouer depuis une partie » (59 x 4 dp)
+#28 > glisse 294 900 294 500
+#28 DOIGT part_open_4 « B · Montée »
+#29 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE a2558602b6 | project=p-f12f7019 no tuto
+#29 SON Son : rien ne joue.
+#29 LAYOUT OVERLAP « E · Intro 2 » over the touchable « Tempo : 140 battements par minute Change » (21 x 4 dp)
+#29 LAYOUT OVERLAP « E · Intro 2 » over the touchable « Jouer depuis une partie » (54 x 4 dp)
+#29 > glisse 294 900 294 500
+#29 DOIGT part_open_8 « C · Drop »
+#30 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 15b55e56b5 | project=p-f12f7019 no tuto
+#30 SON Son : rien ne joue.
+#30 LAYOUT OVERLAP « B · Montée » over the touchable « Tempo : 140 battements par minute Change » (21 x 3 dp)
+#30 LAYOUT OVERLAP « B · Montée » over the touchable « Jouer depuis une partie » (66 x 3 dp)
+#30 > glisse 294 900 294 500
+#30 DOIGT part_open_12 « C · Drop »
+#31 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 3a91fa736c | project=p-f12f7019 no tuto
+#31 SON Son : rien ne joue.
+#31 LAYOUT OVERLAP « 1 mes.  ·  mélange » over the touchable « Tempo : 140 battements par minute Change » (21 x 3 dp)
+#31 LAYOUT OVERLAP « 1 mes.  ·  mélange » over the touchable « Jouer depuis une partie » (97 x 3 dp)
+#31 > glisse 294 900 294 500
+#31 DOIGT part_open_16 « D · Break »
+#32 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 5b86585d87 | project=p-f12f7019 no tuto
+#32 SON Son : rien ne joue.
+#32 LAYOUT OVERLAP « 6 mes.  ·  mélange » over the touchable « Tempo : 140 battements par minute Change » (21 x 4 dp)
+#32 LAYOUT OVERLAP « 6 mes.  ·  mélange » over the touchable « Jouer depuis une partie » (97 x 4 dp)
+#32 > glisse 294 900 294 500
+#32 DOIGT part_open_20 « B · Montée »
+#33 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE c3f66a02b2 | project=p-f12f7019 no tuto
+#33 SON Son : rien ne joue.
+#33 LAYOUT OVERLAP « 1 mes.  ·  mélange » over the touchable « Tempo : 140 battements par minute Change » (21 x 4 dp)
+#33 LAYOUT OVERLAP « 1 mes.  ·  mélange » over the touchable « Jouer depuis une partie » (97 x 4 dp)
+#33 > glisse 294 900 294 400
+#33 DOIGT part_open_24 « C · Drop »
+#34 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE aba713a203 | project=p-f12f7019 no tuto
+#34 SON Son : rien ne joue.
+#34 LAYOUT OVERLAP « × 1  ·  4 mes. » over the touchable « Tempo : 140 battements par minute Change » (21 x 4 dp)
+#34 LAYOUT OVERLAP « × 1  ·  4 mes. » over the touchable « Jouer depuis une partie » (62 x 4 dp)
+#34 > glisse 294 900 294 400
+#34 DOIGT part_open_29 « J · Drop 3 »
+#35 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 68b6d2328e | project=p-f12f7019 no tuto
+#35 SON Son : rien ne joue.
+#35 LAYOUT CONTRAST « 1 mes.  ·  mélange » 3.18:1 (needs 4.5:1, 14 sp)
+#35 > glisse 294 900 294 400
+#35 DOIGT part_open_34 « B · Montée »
+#36 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE b9ff28a72c | project=p-f12f7019 no tuto
+#36 SON Son : rien ne joue.
+#36 > glisse 294 900 294 400
+#36 DOIGT part_open_39 « J · Drop 3 »
+#37 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 230237933f | project=p-f12f7019 no tuto
+#37 SON Son : rien ne joue.
+#37 > glisse 294 900 294 400
+#37 DOIGT add_part_3 « + D · Break »
+#38 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 4e2d43c4a5 | project=p-f12f7019 no tuto
+#38 SON Son : rien ne joue.
+#38 > glisse 294 900 294 400
+#38 DOIGT add_part_16 « + Q · Fill »
+#39 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE c916549500 | project=p-f12f7019 no tuto
+#39 SON Son : rien ne joue.
+#39 LAYOUT OVERLAP « + I · Drop 2 » over the touchable « Tempo : 140 battements par minute Change » (53 x 4 dp)
+#39 LAYOUT OVERLAP « + I · Drop 2 » over the touchable « Jouer depuis une partie » (14 x 4 dp)
+#39 LAYOUT OVERLAP « + J · Drop 3 » over the touchable « Jouer depuis une partie » (67 x 4 dp)
+#39 > glisse 294 900 294 400
+#39 DOIGT rien
+#40 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 529154fecf | project=p-f12f7019 no tuto
+#40 SON Son : rien ne joue.
+#40 LAYOUT OVERLAP « + Nouvelle partie (copie de B · Montée) » over the touchable « Tempo : 140 battements par minute Change » (53 x 4 dp)
+#40 LAYOUT OVERLAP « + Nouvelle partie (copie de B · Montée) » over the touchable « Jouer depuis une partie » (137 x 4 dp)
+#40 > glisse 294 300 294 900
+#40 DOIGT rien (texte « − / + : répétitions. Gris : durée fixée  »)
+#41 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE f8fd776d0e | project=p-f12f7019 no tuto
+#41 SON Son : rien ne joue.
+#41 > glisse 294 300 294 900
+#41 DOIGT rien
+#42 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 6d68e6c2f0 | project=p-f12f7019 no tuto
+#42 SON Son : rien ne joue.
+#42 > glisse 294 300 294 900
+#42 DOIGT part_open_41 « A · Intro »
+#43 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 90c7f32e70 | project=p-f12f7019 no tuto
+#43 SON Son : rien ne joue.
+#43 > glisse 294 300 294 900
+#43 DOIGT part_open_35 « H · Montée 2 »
+#44 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE c18a2ec3a8 | project=p-f12f7019 no tuto
+#44 SON Son : rien ne joue.
+#44 > glisse 294 300 294 900
+#44 DOIGT part_open_29 « J · Drop 3 »
+#45 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 5a4139cdd6 | project=p-f12f7019 no tuto
+#45 SON Son : rien ne joue.
+#45 > glisse 294 300 294 900
+#45 DOIGT part_open_23 « C · Drop »
+#46 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 9abed3868e | project=p-f12f7019 no tuto
+#46 SON Son : rien ne joue.
+#46 LAYOUT OVERLAP « I · Drop 2 » over the touchable « Tempo : 140 battements par minute Change » (21 x 4 dp)
+#46 LAYOUT OVERLAP « I · Drop 2 » over the touchable « Jouer depuis une partie » (50 x 4 dp)
+#46 > touche 510 819
+#46 DOIGT part_menu_22
+#46 DIALOGUE 0.5 s
+#47 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE bfc07d90b5 | project=p-f12f7019 no tuto
+#47 SON Son : rien ne joue.
+#47 LAYOUT OVERLAP « Partie 23 · C · Drop » over the touchable « Fermer la feuille » (196 x 28 dp)
+#47 LAYOUT OVERLAP « 1 mes.  ·  jouée 12 fois » over the touchable « Fermer la feuille » (157 x 17 dp)
+#47 LAYOUT OVERLAP « Fermer » over the touchable « Fermer la feuille » (48 x 20 dp)
+#47 LAYOUT OVERLAP « Jouée 12 fois dans le morceau. Modifier : » over the touchable « Fermer la feuille » (272 x 20 dp)
+#47 LAYOUT OVERLAP « Celle-ci seulement » over the touchable « Fermer la feuille » (71 x 40 dp)
+#47 LAYOUT OVERLAP « Toutes les 12 » over the touchable « Fermer la feuille » (89 x 20 dp)
+#47 LAYOUT OVERLAP « Fill à la fin » over the touchable « Fermer la feuille » (69 x 20 dp)
+#47 LAYOUT OVERLAP « Break après · 4 mes. » over the touchable « Fermer la feuille » (102 x 40 dp)
+#47 LAYOUT OVERLAP « Break après · 8 mes. » over the touchable « Fermer la feuille » (101 x 40 dp)
+#47 LAYOUT OVERLAP « Montée avant · 4 mes. » over the touchable « Fermer la feuille » (113 x 40 dp)
+#47 LAYOUT OVERLAP « Montée avant · 8 mes. » over the touchable « Fermer la feuille » (112 x 40 dp)
+#47 LAYOUT OVERLAP « Fondu d'entrée » over the touchable « Fermer la feuille » (102 x 20 dp)
+#47 LAYOUT OVERLAP « Fondu de sortie » over the touchable « Fermer la feuille » (106 x 20 dp)
+#47 LAYOUT OVERLAP « Ajouter une fin » over the touchable « Fermer la feuille » (101 x 20 dp)
+#47 LAYOUT OVERLAP « Énergie : 3 » over the touchable « Fermer la feuille » (71 x 20 dp)
+#47 LAYOUT OVERLAP « 1 · nappes » over the touchable « Fermer la feuille » (68 x 20 dp)
+#47 LAYOUT OVERLAP « 2 · + basse » over the touchable « Fermer la feuille » (74 x 20 dp)
+#47 LAYOUT OVERLAP « 3 · + batterie » over the touchable « Fermer la feuille » (85 x 20 dp)
+#47 LAYOUT OVERLAP « 4 · à fond » over the touchable « Fermer la feuille » (64 x 20 dp)
+#47 LAYOUT OVERLAP « Longueur » over the touchable « Fermer la feuille » (65 x 20 dp)
+#47 LAYOUT OVERLAP « mesures » over the touchable « Fermer la feuille » (52 x 18 dp)
+#47 LAYOUT OVERLAP « OK » over the touchable « Fermer la feuille » (21 x 20 dp)
+#47 LAYOUT OVERLAP « Partie » over the touchable « Fermer la feuille » (39 x 20 dp)
+#47 LAYOUT OVERLAP « Renommer » over the touchable « Fermer la feuille » (74 x 20 dp)
+#47 LAYOUT OVERLAP « Monter » over the touchable « Fermer la feuille » (48 x 20 dp)
+#47 LAYOUT OVERLAP « Descendre » over the touchable « Fermer la feuille » (73 x 20 dp)
+#47 LAYOUT OVERLAP « Dupliquer » over the touchable « Fermer la feuille » (67 x 20 dp)
+#47 LAYOUT OVERLAP « Insérer après » over the touchable « Fermer la feuille » (89 x 20 dp)
+#47 LAYOUT OVERLAP « Retirer » over the touchable « Fermer la feuille » (45 x 20 dp)
+#47 > touche 480 1223
+#47 DOIGT part_remove_22 « Retirer »
+#47 DIALOGUE 0.3 s
+#48 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE c83d3148f9 | project=p-f12f7019 no tuto
+#48 SON Son : rien ne joue.
+#48 > touche 510 819
+#48 DOIGT part_menu_22
+#48 DIALOGUE 0.3 s
+#49 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 9d103bf56b | project=p-f12f7019 no tuto
+#49 SON Son : rien ne joue.
+#49 LAYOUT OVERLAP « 6 mes.  ·  jouée 11 fois » over the touchable « Fermer la feuille » (157 x 17 dp)
+#49 LAYOUT OVERLAP « Jouée 11 fois dans le morceau. Modifier : » over the touchable « Fermer la feuille » (269 x 20 dp)
+#49 LAYOUT OVERLAP « Toutes les 11 » over the touchable « Fermer la feuille » (86 x 20 dp)
+#49 > touche 480 1223
+#49 DOIGT part_remove_22 « Retirer »
+#49 DIALOGUE 0.3 s
+#50 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE dd343e2ba8 | project=p-f12f7019 no tuto
+#50 SON Son : rien ne joue.
+#50 > touche 510 819
+#50 DOIGT part_menu_22
+#50 DIALOGUE 0.3 s
+#51 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 4d5c6f98d3 | project=p-f12f7019 no tuto
+#51 SON Son : rien ne joue.
+#51 LAYOUT OVERLAP « 1 mes.  ·  jouée 10 fois » over the touchable « Fermer la feuille » (157 x 17 dp)
+#51 LAYOUT OVERLAP « Jouée 10 fois dans le morceau. Modifier : » over the touchable « Fermer la feuille » (272 x 20 dp)
+#51 LAYOUT OVERLAP « Toutes les 10 » over the touchable « Fermer la feuille » (89 x 20 dp)
+#51 > touche 480 1223
+#51 DOIGT part_remove_22 « Retirer »
+#51 DIALOGUE 0.3 s
+#52 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 4a7d1e0e1a | project=p-f12f7019 no tuto
+#52 SON Son : rien ne joue.
+#52 > touche 510 819
+#52 DOIGT part_menu_22
+#52 DIALOGUE 0.3 s
+#53 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE d255eef687 | project=p-f12f7019 no tuto
+#53 SON Son : rien ne joue.
+#53 LAYOUT OVERLAP « Partie 23 · I · Drop 2 » over the touchable « Fermer la feuille » (205 x 28 dp)
+#53 LAYOUT OVERLAP « 7 mes.  ·  jouée 6 fois » over the touchable « Fermer la feuille » (147 x 17 dp)
+#53 LAYOUT OVERLAP « Jouée 6 fois dans le morceau. Modifier : » over the touchable « Fermer la feuille » (266 x 20 dp)
+#53 LAYOUT OVERLAP « Toutes les 6 » over the touchable « Fermer la feuille » (83 x 20 dp)
+#53 > touche 480 1223
+#53 DOIGT part_remove_22 « Retirer »
+#53 DIALOGUE 0.3 s
+#54 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 12a04a0d79 | project=p-f12f7019 no tuto
+#54 SON Son : rien ne joue.
+#54 > touche 510 819
+#54 DOIGT part_menu_22
+#54 DIALOGUE 0.3 s
+#55 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 7822ec0380 | project=p-f12f7019 no tuto
+#55 SON Son : rien ne joue.
+#55 LAYOUT OVERLAP « 1 mes.  ·  jouée 5 fois » over the touchable « Fermer la feuille » (147 x 17 dp)
+#55 LAYOUT OVERLAP « Jouée 5 fois dans le morceau. Modifier : » over the touchable « Fermer la feuille » (265 x 20 dp)
+#55 LAYOUT OVERLAP « Toutes les 5 » over the touchable « Fermer la feuille » (83 x 20 dp)
+#55 > touche 480 1223
+#55 DOIGT part_remove_22 « Retirer »
+#55 DIALOGUE 0.3 s
+#56 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 8e129543ee | project=p-f12f7019 no tuto
+#56 SON Son : rien ne joue.
+#56 > glisse 294 900 294 420
+#56 DOIGT part_open_23 « J · Drop 3 »
+#57 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 66706c9496 | project=p-f12f7019 no tuto
+#57 SON Son : rien ne joue.
+#57 LAYOUT OVERLAP « B · Montée » over the touchable « Tempo : 140 battements par minute Change » (21 x 4 dp)
+#57 LAYOUT OVERLAP « B · Montée » over the touchable « Jouer depuis une partie » (66 x 4 dp)
+#57 > touche 510 831
+#57 DOIGT part_menu_27
+#57 DIALOGUE 0.3 s
+#58 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 671148dab5 | project=p-f12f7019 no tuto
+#58 SON Son : rien ne joue.
+#58 LAYOUT OVERLAP « Partie 28 · D · Break » over the touchable « Fermer la feuille » (206 x 28 dp)
+#58 LAYOUT OVERLAP « 1 mes.  ·  jouée 6 fois » over the touchable « Fermer la feuille » (147 x 17 dp)
+#58 > touche 480 1223
+#58 DOIGT part_remove_27 « Retirer »
+#58 DIALOGUE 0.3 s
+#59 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 250e6eb3fe | project=p-f12f7019 no tuto
+#59 SON Son : rien ne joue.
+#59 > touche 510 831
+#59 DOIGT part_menu_27
+#59 DIALOGUE 0.3 s
+#60 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 0ee53166f7 | project=p-f12f7019 no tuto
+#60 SON Son : rien ne joue.
+#60 LAYOUT OVERLAP « 7 mes.  ·  jouée 5 fois » over the touchable « Fermer la feuille » (147 x 17 dp)
+#60 > touche 480 1223
+#60 DOIGT part_remove_27 « Retirer »
+#60 DIALOGUE 0.3 s
+#61 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE d4a6c63fad | project=p-f12f7019 no tuto
+#61 SON Son : rien ne joue.
+#61 > touche 510 831
+#61 DOIGT part_menu_27
+#61 DIALOGUE 0.3 s
+#62 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 6536d784cc | project=p-f12f7019 no tuto
+#62 SON Son : rien ne joue.
+#62 LAYOUT OVERLAP « Partie 28 · B · Montée » over the touchable « Fermer la feuille » (225 x 28 dp)
+#62 LAYOUT OVERLAP « 4 mes.  ·  jouée 3 fois » over the touchable « Fermer la feuille » (147 x 17 dp)
+#62 LAYOUT OVERLAP « Jouée 3 fois dans le morceau. Modifier : » over the touchable « Fermer la feuille » (266 x 20 dp)
+#62 LAYOUT OVERLAP « Toutes les 3 » over the touchable « Fermer la feuille » (83 x 20 dp)
+#62 > touche 480 1223
+#62 DOIGT part_remove_27 « Retirer »
+#62 DIALOGUE 0.3 s
+#63 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 6e6eb1f538 | project=p-f12f7019 no tuto
+#63 SON Son : rien ne joue.
+#63 > touche 510 831
+#63 DOIGT part_menu_27
+#63 DIALOGUE 0.3 s
+#64 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 6064c0f080 | project=p-f12f7019 no tuto
+#64 SON Son : rien ne joue.
+#64 LAYOUT OVERLAP « Partie 28 · H · Montée 2 » over the touchable « Fermer la feuille » (246 x 28 dp)
+#64 > touche 480 1223
+#64 DOIGT part_remove_27 « Retirer »
+#64 DIALOGUE 0.3 s
+#65 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 1806685e43 | project=p-f12f7019 no tuto
+#65 SON Son : rien ne joue.
+#65 > touche 510 831
+#65 DOIGT part_menu_27
+#65 DIALOGUE 0.3 s
+#66 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 130bb19bb4 | project=p-f12f7019 no tuto
+#66 SON Son : rien ne joue.
+#66 LAYOUT OVERLAP « Partie 28 · C · Drop » over the touchable « Fermer la feuille » (196 x 28 dp)
+#66 LAYOUT OVERLAP « 1 mes.  ·  jouée 9 fois » over the touchable « Fermer la feuille » (147 x 17 dp)
+#66 LAYOUT OVERLAP « Jouée 9 fois dans le morceau. Modifier : » over the touchable « Fermer la feuille » (266 x 20 dp)
+#66 LAYOUT OVERLAP « Toutes les 9 » over the touchable « Fermer la feuille » (83 x 20 dp)
+#66 > touche 480 1223
+#66 DOIGT part_remove_27 « Retirer »
+#66 DIALOGUE 0.3 s
+#67 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE d232f6d573 | project=p-f12f7019 no tuto
+#67 SON Son : rien ne joue.
+#67 > touche 510 831
+#67 DOIGT part_menu_27
+#67 DIALOGUE 0.3 s
+#68 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 79d039a1fd | project=p-f12f7019 no tuto
+#68 SON Son : rien ne joue.
+#68 LAYOUT OVERLAP « 6 mes.  ·  jouée 8 fois » over the touchable « Fermer la feuille » (147 x 17 dp)
+#68 LAYOUT OVERLAP « Jouée 8 fois dans le morceau. Modifier : » over the touchable « Fermer la feuille » (266 x 20 dp)
+#68 LAYOUT OVERLAP « Toutes les 8 » over the touchable « Fermer la feuille » (83 x 20 dp)
+#68 > touche 480 1223
+#68 DOIGT part_remove_27 « Retirer »
+#68 DIALOGUE 0.3 s
+#69 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE ccc9e21391 | project=p-f12f7019 no tuto
+#69 SON Son : rien ne joue.
+#69 > touche 510 831
+#69 DOIGT part_menu_27
+#69 DIALOGUE 0.3 s
+#70 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE b7e164c0f1 | project=p-f12f7019 no tuto
+#70 SON Son : rien ne joue.
+#70 LAYOUT OVERLAP « 1 mes.  ·  jouée 7 fois » over the touchable « Fermer la feuille » (147 x 17 dp)
+#70 LAYOUT OVERLAP « Jouée 7 fois dans le morceau. Modifier : » over the touchable « Fermer la feuille » (265 x 20 dp)
+#70 LAYOUT OVERLAP « Toutes les 7 » over the touchable « Fermer la feuille » (82 x 20 dp)
+#70 > touche 480 1223
+#70 DOIGT part_remove_27 « Retirer »
+#70 DIALOGUE 0.3 s
+#71 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 767d721b55 | project=p-f12f7019 no tuto
+#71 SON Son : rien ne joue.
+#71 > touche 510 831
+#71 DOIGT part_menu_27
+#71 DIALOGUE 0.3 s
+#72 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE d0a3b933ea | project=p-f12f7019 no tuto
+#72 SON Son : rien ne joue.
+#72 LAYOUT OVERLAP « Partie 28 · J · Drop 3 » over the touchable « Fermer la feuille » (211 x 28 dp)
+#72 LAYOUT OVERLAP « 7 mes.  ·  jouée 7 fois » over the touchable « Fermer la feuille » (147 x 17 dp)
+#72 > touche 480 1223
+#72 DOIGT part_remove_27 « Retirer »
+#72 DIALOGUE 0.3 s
+#73 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 710228352a | project=p-f12f7019 no tuto
+#73 SON Son : rien ne joue.
+#73 > touche 510 831
+#73 DOIGT part_menu_27
+#73 DIALOGUE 0.3 s
+#74 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 6e63a6cf8f | project=p-f12f7019 no tuto
+#74 SON Son : rien ne joue.
+#74 > touche 480 1223
+#74 DOIGT part_remove_27 « Retirer »
+#74 DIALOGUE 0.3 s
+#75 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 7655445cc9 | project=p-f12f7019 no tuto
+#75 SON Son : rien ne joue.
+#75 > glisse 294 400 294 900
+#75 DOIGT rien
+#76 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 0fc4936971 | project=p-f12f7019 no tuto
+#76 SON Son : rien ne joue.
+#76 > glisse 294 400 294 700
+#76 DOIGT part_open_17 « D · Break »
+#77 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 401544b243 | project=p-f12f7019 no tuto
+#77 SON Son : rien ne joue.
+#77 LAYOUT OVERLAP « C · Drop » over the touchable « Tempo : 140 battements par minute Change » (21 x 4 dp)
+#77 LAYOUT OVERLAP « C · Drop » over the touchable « Jouer depuis une partie » (43 x 4 dp)
+#77 > glisse 294 400 294 700
+#77 DOIGT part_open_14 « I · Drop 2 »
+#78 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 9dc27b1215 | project=p-f12f7019 no tuto
+#78 SON Son : rien ne joue.
+#78 > touche 510 359
+#78 DOIGT part_menu_11
+#78 DIALOGUE 0.3 s
+#79 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 1d5216e8bc | project=p-f12f7019 no tuto
+#79 SON Son : rien ne joue.
+#79 LAYOUT OVERLAP « Partie 12 · C · Drop » over the touchable « Fermer la feuille » (191 x 28 dp)
+#79 > touche 480 1223
+#79 DOIGT part_remove_11 « Retirer »
+#79 DIALOGUE 0.2 s
+#80 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 189ecbe800 | project=p-f12f7019 no tuto
+#80 SON Son : rien ne joue.
+#80 > touche 510 359
+#80 DOIGT part_menu_11
+#80 DIALOGUE 0.2 s
+#81 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE e117b72190 | project=p-f12f7019 no tuto
+#81 SON Son : rien ne joue.
+#81 LAYOUT OVERLAP « 6 mes.  ·  jouée 5 fois » over the touchable « Fermer la feuille » (147 x 17 dp)
+#81 > touche 480 1223
+#81 DOIGT part_remove_11 « Retirer »
+#81 DIALOGUE 0.3 s
+#82 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE d3f8607d4d | project=p-f12f7019 no tuto
+#82 SON Son : rien ne joue.
+#82 > touche 510 359
+#82 DOIGT part_menu_11
+#82 DIALOGUE 0.3 s
+#83 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE b4405dd528 | project=p-f12f7019 no tuto
+#83 SON Son : rien ne joue.
+#83 LAYOUT OVERLAP « 1 mes.  ·  jouée 4 fois » over the touchable « Fermer la feuille » (147 x 17 dp)
+#83 LAYOUT OVERLAP « Jouée 4 fois dans le morceau. Modifier : » over the touchable « Fermer la feuille » (267 x 20 dp)
+#83 LAYOUT OVERLAP « Toutes les 4 » over the touchable « Fermer la feuille » (83 x 20 dp)
+#83 > touche 480 1223
+#83 DOIGT part_remove_11 « Retirer »
+#83 DIALOGUE 0.3 s
+#84 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 915ebda508 | project=p-f12f7019 no tuto
+#84 SON Son : rien ne joue.
+#84 > touche 510 359
+#84 DOIGT part_menu_11
+#84 DIALOGUE 0.2 s
+#85 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 2f01771fb3 | project=p-f12f7019 no tuto
+#85 SON Son : rien ne joue.
+#85 LAYOUT OVERLAP « Partie 12 · I · Drop 2 » over the touchable « Fermer la feuille » (200 x 28 dp)
+#85 LAYOUT OVERLAP « 7 mes.  ·  jouée 4 fois » over the touchable « Fermer la feuille » (147 x 17 dp)
+#85 > touche 480 1223
+#85 DOIGT part_remove_11 « Retirer »
+#85 DIALOGUE 0.3 s
+#86 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE e1ed82f987 | project=p-f12f7019 no tuto
+#86 SON Son : rien ne joue.
+#86 > touche 510 359
+#86 DOIGT part_menu_11
+#86 DIALOGUE 0.3 s
+#87 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 7fd73e338a | project=p-f12f7019 no tuto
+#87 SON Son : rien ne joue.
+#87 LAYOUT OVERLAP « 1 mes.  ·  jouée 3 fois » over the touchable « Fermer la feuille » (147 x 17 dp)
+#87 > touche 480 1223
+#87 DOIGT part_remove_11 « Retirer »
+#87 DIALOGUE 0.3 s
+#88 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 2753686611 | project=p-f12f7019 no tuto
+#88 SON Son : rien ne joue.
+#88 > glisse 294 400 294 900
+#88 DOIGT part_open_11 « D · Break »
+#89 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 7ec9f0fe22 | project=p-f12f7019 no tuto
+#89 SON Son : rien ne joue.
+#89 > glisse 294 400 294 900
+#89 DOIGT part_open_6 « C · Drop »
+#90 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 2563e5d0c2 | project=p-f12f7019 no tuto
+#90 SON Son : rien ne joue.
+#90 LAYOUT OVERLAP « LE MORCEAU » over the touchable « Tempo : 140 battements par minute Change » (66 x 4 dp)
+#90 LAYOUT OVERLAP « LE MORCEAU » over the touchable « Jouer depuis une partie » (17 x 4 dp)
+#90 LAYOUT OVERLAP « ? » over the touchable « Jouer depuis une partie » (7 x 3 dp)
+#90 LAYOUT CONTRAST « ? » 2.59:1 (needs 4.5:1, 12 sp)
+#90 > touche 510 471
+#90 DOIGT part_menu_2
+#90 DIALOGUE 0.3 s
+#91 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 8813dd243d | project=p-f12f7019 no tuto
+#91 SON Son : rien ne joue.
+#91 LAYOUT OVERLAP « Partie 3 · G · Intro 4 » over the touchable « Fermer la feuille » (200 x 28 dp)
+#91 LAYOUT OVERLAP « 8 mes. » over the touchable « Fermer la feuille » (46 x 17 dp)
+#91 LAYOUT OVERLAP « Variation » over the touchable « Fermer la feuille » (61 x 20 dp)
+#91 LAYOUT OVERLAP « Ce qui joue » over the touchable « Fermer la feuille » (75 x 15 dp)
+#91 > touche 480 1223
+#91 DOIGT rien
+#91 DIALOGUE 0.2 s
+#92 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 8813dd243d | project=p-f12f7019 no tuto
+#92 SON Son : rien ne joue.
+#92 > touche 480 1178
+#92 DOIGT part_remove_2 « Retirer »
+#92 DIALOGUE 0.2 s
+#93 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE c1250f5158 | project=p-f12f7019 no tuto
+#93 SON Son : rien ne joue.
+#93 > glisse 294 900 294 450
+#93 DOIGT rien
+#94 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE f423b6d649 | project=p-f12f7019 no tuto
+#94 SON Son : rien ne joue.
+#94 > touche 510 897
+#94 DOIGT part_menu_11
+#94 DIALOGUE 0.3 s
+#95 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 56d5469bc3 | project=p-f12f7019 no tuto
+#95 SON Son : rien ne joue.
+#95 LAYOUT OVERLAP « Partie 12 · D · Break » over the touchable « Fermer la feuille » (201 x 28 dp)
+#95 LAYOUT OVERLAP « 6 mes.  ·  jouée 4 fois » over the touchable « Fermer la feuille » (147 x 17 dp)
+#95 > touche 114 1151
+#95 DOIGT part_rename_11 « Renommer »
+#95 DIALOGUE 0.3 s
+#96 ROUTE dialogue:section_Intro | MODE simple | EMPREINTE 264f0a826b | project=p-f12f7019 no tuto
+#96 SON Son : rien ne joue.
+#96 LAYOUT CONTRAST « Faux drop » 1.67:1 (needs 4.5:1, 14 sp)
+#96 > touche 206 462
+#96 DOIGT section_Couplet « Couplet »
+#96 DIALOGUE 0.2 s
+#97 ROUTE dialogue:section_Intro | MODE simple | EMPREINTE a48f030afc | project=p-f12f7019 no tuto
+#97 SON Son : rien ne joue.
+#97 > touche 497 929
+#97 DOIGT scene_name_ok « Valider »
+#97 DIALOGUE 0.3 s
+#98 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE e7c05eaddf | project=p-f12f7019 no tuto
+#98 SON Son : rien ne joue.
+#98 > touche 510 897
+#98 DOIGT part_menu_11
+#98 DIALOGUE 0.3 s
+#99 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 9d36c94036 | project=p-f12f7019 no tuto
+#99 SON Son : rien ne joue.
+#99 LAYOUT OVERLAP « Partie 12 · D · Couplet » over the touchable « Fermer la feuille » (224 x 28 dp)
+#99 > touche 432 246
+#99 DOIGT part_edit_all « Toutes les 4 »
+#99 DIALOGUE 0.2 s
+#100 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 2d9a79e3c2 | project=p-f12f7019 no tuto
+#100 SON Son : rien ne joue.
+#100 > touche 174 1158
+#100 DOIGT tab_simple_Rythme « Rythme »
+#101 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 6812ec43f3 | project=p-f12f7019 no tuto
+#101 SON Son : rien ne joue.
+#101 > glisse 294 900 294 450
+#101 DOIGT rien
+#102 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 798d1be2e7 | project=p-f12f7019 no tuto
+#102 SON Son : rien ne joue.
+#102 > touche 70 591
+#102 DOIGT step_0 « Pas 1 »
+#103 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE deeea105bf | project=p-f12f7019 no tuto
+#103 SON Son : rien ne joue.
+#103 LAYOUT CONTRAST « ⇠ » 4.34:1 (needs 4.5:1, 14 sp)
+#103 > touche 453 671
+#103 DOIGT step_14 « Pas 15 »
+#104 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 4abc0ad3c5 | project=p-f12f7019 no tuto
+#104 SON Son : rien ne joue.
+#104 > touche 366 427
+#104 DOIGT drum_page_1 « 2 »
+#105 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE b34a577b5b | project=p-f12f7019 no tuto
+#105 SON Son : rien ne joue.
+#105 > touche 70 591
+#105 DOIGT step_16 « Pas 1 »
+#106 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 825f930150 | project=p-f12f7019 no tuto
+#106 SON Son : rien ne joue.
+#106 > touche 453 671
+#106 DOIGT step_30 « Pas 15 »
+#107 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 08a49eb4e9 | project=p-f12f7019 no tuto
+#107 SON Son : rien ne joue.
+#107 > touche 447 427
+#107 DOIGT drum_page_2 « 3 »
+#108 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE f914c3562c | project=p-f12f7019 no tuto
+#108 SON Son : rien ne joue.
+#108 > touche 70 591
+#108 DOIGT step_32 « Pas 1 »
+#109 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 6276550ec3 | project=p-f12f7019 no tuto
+#109 SON Son : rien ne joue.
+#109 > touche 453 671
+#109 DOIGT step_46 « Pas 15 »
+#110 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 7e198f1abe | project=p-f12f7019 no tuto
+#110 SON Son : rien ne joue.
+#110 > touche 78 508
+#110 DOIGT drum_page_3 « 4 »
+#111 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE d9d71959ba | project=p-f12f7019 no tuto
+#111 SON Son : rien ne joue.
+#111 > touche 70 591
+#111 DOIGT step_48 « Pas 1 »
+#112 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE b2aee6c0e4 | project=p-f12f7019 no tuto
+#112 SON Son : rien ne joue.
+#112 > touche 453 671
+#112 DOIGT step_62 « Pas 15 »
+#113 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE baecba217f | project=p-f12f7019 no tuto
+#113 SON Son : rien ne joue.
+#113 > touche 535 42
+#113 DOIGT top_play « Jouer cette partie »
+#114 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 28c8abe857 | project=p-f12f7019 no tuto
+#114 SON Son : la musique du projet joue en boucle.
+#114 > touche 535 42
+#114 DOIGT top_play « Arrêter »
+#115 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 730e231437 | project=p-f12f7019 no tuto
+#115 SON Son : rien ne joue.
+#115 > touche 294 1158
+#115 DOIGT tab_simple_Clavier « Clavier »
+#116 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 959dd7fdcc | project=p-f12f7019 no tuto
+#116 SON Son : rien ne joue.
+#116 LAYOUT CONTRAST «  Enregistrer ma mélodie » 2.78:1 (needs 4.5:1, 14 sp)
+#116 LAYOUT TARGET « Do 4 Do Jouer » 21 x 150 dp (touch 48 x 150)
+#116 LAYOUT TARGET « Ré 4 Jouer » 21 x 150 dp (touch 48 x 150)
+#116 LAYOUT TARGET « Mi 4 Jouer » 21 x 150 dp (touch 48 x 150)
+#116 LAYOUT TARGET « Fa 4 Jouer » 21 x 150 dp (touch 48 x 150)
+#116 LAYOUT TARGET « Sol 4 Jouer » 21 x 150 dp (touch 48 x 150)
+#116 LAYOUT TARGET « La 4 Jouer » 21 x 150 dp (touch 48 x 150)
+#116 LAYOUT TARGET « Si 4 Jouer » 21 x 150 dp (touch 48 x 150)
+#116 LAYOUT TARGET « Do 5 Do Jouer » 21 x 150 dp (touch 48 x 150)
+#116 LAYOUT TARGET « Ré 5 Jouer » 21 x 150 dp (touch 48 x 150)
+#116 LAYOUT TARGET « Mi 5 Jouer » 21 x 150 dp (touch 48 x 150)
+#116 LAYOUT TARGET « Fa 5 Jouer » 21 x 150 dp (touch 48 x 150)
+#116 LAYOUT TARGET « Sol 5 Jouer » 21 x 150 dp (touch 48 x 150)
+#116 LAYOUT TARGET « La 5 Jouer » 21 x 150 dp (touch 48 x 150)
+#116 LAYOUT TARGET « Si 5 Jouer » 21 x 150 dp (touch 48 x 150)
+#116 > touche 203 381
+#116 DOIGT mode_notes « Notes »
+#117 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE af710f6051 | project=p-f12f7019 no tuto
+#117 SON Son : rien ne joue.
+#117 > glisse 294 850 294 300
+#117 DOIGT dans:synth « Basse en fantôme »
+#118 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 039846b01b | project=p-f12f7019 no tuto
+#118 SON Son : rien ne joue.
+#118 > touche 124 489
+#118 DOIGT rien
+#119 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 26ddddeb33 | project=p-f12f7019 no tuto
+#119 SON Son : 1 note du synthé.
+#119 > touche 236 546
+#119 DOIGT rien
+#120 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 26ddddeb33 | project=p-f12f7019 no tuto
+#120 SON Son : 1 note du synthé.
+#120 > touche 348 603
+#120 DOIGT rien
+#121 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 26ddddeb33 | project=p-f12f7019 no tuto
+#121 SON Son : 1 note du synthé.
+#121 > touche 460 546
+#121 DOIGT rien
+#122 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 26ddddeb33 | project=p-f12f7019 no tuto
+#122 SON Son : 1 note du synthé.
+#122 > touche 54 1158
+#122 DOIGT tab_simple_Morceau « Mon morceau »
+#123 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 391249d360 | project=p-f12f7019 no tuto
+#123 SON Son : rien ne joue.
+#123 > glisse 294 900 294 300
+#123 DOIGT part_open_11 « D · Couplet »
+#124 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 6fe9115526 | project=p-f12f7019 no tuto
+#124 SON Son : rien ne joue.
+#124 > glisse 294 900 294 300
+#124 DOIGT part_open_17 « J · Drop 3 »
+#125 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 3853a0842b | project=p-f12f7019 no tuto
+#125 SON Son : rien ne joue.
+#125 > glisse 294 900 294 300
+#125 DOIGT add_part_1 « + B · Montée »
+#126 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 1d43ac153d | project=p-f12f7019 no tuto
+#126 SON Son : rien ne joue.
+#126 > glisse 294 900 294 300
+#126 DOIGT add_part_16 « + Q · Fill »
+#127 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 7f2632486e | project=p-f12f7019 no tuto
+#127 SON Son : rien ne joue.
+#127 LAYOUT OVERLAP « + K · Crash » over the touchable « Tempo : 140 battements par minute Change » (53 x 4 dp)
+#127 LAYOUT OVERLAP « + K · Crash » over the touchable « Jouer depuis une partie » (16 x 4 dp)
+#127 LAYOUT OVERLAP « + L · Crash » over the touchable « Jouer depuis une partie » (38 x 4 dp)
+#127 LAYOUT OVERLAP « + L · Crash » over the touchable « Boucler la partie au lieu de jouer le mo » (20 x 4 dp)
+#127 > glisse 294 900 294 300
+#127 DOIGT song_chords « Accords du morceau »
+#128 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 9457301d06 | project=p-f12f7019 no tuto
+#128 SON Son : rien ne joue.
+#128 LAYOUT OVERLAP « − / + : répétitions. Gris : durée fixée (conseillée ou Live) ou 1 seule fois. » over the touchable « Tempo : 140 battements par minute Change » (77 x 4 dp)
+#128 LAYOUT OVERLAP « − / + : répétitions. Gris : durée fixée (conseillée ou Live) ou 1 seule fois. » over the touchable « Jouer depuis une partie » (109 x 4 dp)
+#128 LAYOUT OVERLAP « − / + : répétitions. Gris : durée fixée (conseillée ou Live) ou 1 seule fois. » over the touchable « Boucler la partie au lieu de jouer le mo » (97 x 4 dp)
+#128 LAYOUT OVERLAP « − / + : répétitions. Gris : durée fixée (conseillée ou Live) ou 1 seule fois. » over the touchable « Étiqueter l'écran » (25 x 4 dp)
+#128 > glisse 294 900 294 300
+#128 DOIGT song_what_plays «   Ce qui joue dans le morceau »
+#129 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 9457301d06 | project=p-f12f7019 no tuto
+#129 SON Son : rien ne joue.
+#129 > glisse 294 300 294 800
+#129 DOIGT song_chords « Accords du morceau »
+#130 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 75ac5cd5d2 | project=p-f12f7019 no tuto
+#130 SON Son : rien ne joue.
+#130 > glisse 294 300 294 700
+#130 DOIGT rien
+#131 ROUTE song_add/tab_simple_Morceau | MODE simple | EMPREINTE 913e118db9 | project=p-f12f7019 no tuto
+#131 SON Son : rien ne joue.
+#131 > glisse 294 300 294 700
+#131 DOIGT add_part_7 « + H · Montée 2 »
+#132 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 98f30d8467 | project=p-f12f7019 no tuto
+#132 SON Son : rien ne joue.
+#132 LAYOUT OVERLAP « J · Drop 3 » over the touchable « Tempo : 140 battements par minute Change » (21 x 4 dp)
+#132 LAYOUT OVERLAP « J · Drop 3 » over the touchable « Jouer depuis une partie » (56 x 4 dp)
+#132 LAYOUT CONTRAST « J · Drop 3 » 2.12:1 (needs 3.0:1, 18 sp)
+#132 > touche 510 336
+#132 DOIGT part_menu_22
+#132 DIALOGUE 0.3 s
+#133 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 38f031244d | project=p-f12f7019 no tuto
+#133 SON Son : rien ne joue.
+#133 LAYOUT OVERLAP « Partie 23 · F · Intro 3 » over the touchable « Fermer la feuille » (209 x 28 dp)
+#133 LAYOUT OVERLAP « 8 mes.  ·  jouée 2 fois » over the touchable « Fermer la feuille » (147 x 17 dp)
+#133 LAYOUT OVERLAP « Jouée 2 fois dans le morceau. Modifier : » over the touchable « Fermer la feuille » (266 x 20 dp)
+#133 LAYOUT OVERLAP « Toutes les 2 » over the touchable « Fermer la feuille » (83 x 20 dp)
+#133 > touche 156 246
+#133 DOIGT part_variation « Celle-ci seulement »
+#133 DIALOGUE 0.2 s
+#134 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE fc6390e405 | project=p-f12f7019 no tuto
+#134 SON Son : rien ne joue.
+#134 LAYOUT OVERLAP « + K · Crash » over « Fait : variation de F · Intro 3, à modifier seule » (71 x 12 dp)
+#134 LAYOUT OVERLAP « + L · Crash » over « Fait : variation de F · Intro 3, à modifier seule » (71 x 12 dp)
+#134 LAYOUT CONTRAST « + M · Fill » 3.10:1 (needs 4.5:1, 14 sp)
+#134 LAYOUT CONTRAST « + N · Fill » 3.10:1 (needs 4.5:1, 14 sp)
+#134 LAYOUT CONTRAST « + O · Fill » 3.10:1 (needs 4.5:1, 14 sp)
+#134 LAYOUT CONTRAST « Annuler » 3.63:1 (needs 4.5:1, 14 sp)
+#134 > touche 510 336
+#134 DOIGT part_menu_22
+#134 DIALOGUE 0.3 s
+#135 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 3327926a47 | project=p-f12f7019 no tuto
+#135 SON Son : rien ne joue.
+#135 LAYOUT OVERLAP « Partie 23 · V · Intro 5 » over the touchable « Fermer la feuille » (213 x 28 dp)
+#135 > touche 114 1151
+#135 DOIGT part_duplicate_22 « Dupliquer »
+#135 DIALOGUE 0.2 s
+#136 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 26f6f427ac | project=p-f12f7019 no tuto
+#136 SON Son : rien ne joue.
+#136 > touche 300 678
+#136 DOIGT rien
+#137 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 26f6f427ac | project=p-f12f7019 no tuto
+#137 SON Son : rien ne joue.
+#137 > touche 497 929
+#137 DOIGT rien
+#138 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 26f6f427ac | project=p-f12f7019 no tuto
+#138 SON Son : rien ne joue.
+#138 RIEN NE CHANGE (3 écrans identiques)
+#138 > touche 510 240
+#138 DOIGT part_menu_21
+#138 DIALOGUE 0.3 s
+#139 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 5bd80086ce | project=p-f12f7019 no tuto
+#139 SON Son : rien ne joue.
+#139 LAYOUT OVERLAP « Partie 22 · A · Intro » over the touchable « Fermer la feuille » (194 x 28 dp)
+#139 > touche 480 1223
+#139 DOIGT part_remove_21 « Retirer »
+#139 DIALOGUE 0.3 s
+#140 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE b649dbcf81 | project=p-f12f7019 no tuto
+#140 SON Son : rien ne joue.
+#140 > touche 510 336
+#140 DOIGT part_menu_22
+#140 DIALOGUE 0.3 s
+#141 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 886e84e274 | project=p-f12f7019 no tuto
+#141 SON Son : rien ne joue.
+#141 > touche 114 1151
+#141 DOIGT part_rename_22 « Renommer »
+#141 DIALOGUE 0.2 s
+#142 ROUTE dialogue:section_Intro | MODE simple | EMPREINTE acd7764025 | project=p-f12f7019 no tuto
+#142 SON Son : rien ne joue.
+#142 LAYOUT CONTRAST « Faux drop » 1.70:1 (needs 4.5:1, 14 sp)
+#142 LAYOUT CONTRAST « 7/20 » 3.29:1 (needs 4.5:1, 13 sp)
+#142 LAYOUT CONTRAST « Sans nom » 3.30:1 (needs 4.5:1, 14 sp)
+#142 LAYOUT CONTRAST « Annuler » 3.30:1 (needs 4.5:1, 14 sp)
+#142 > touche 300 678
+#142 DOIGT section_Fin « Fin »
+#142 DIALOGUE 0.2 s
+#143 ROUTE dialogue:section_Intro | MODE simple | EMPREINTE b7fc2e4800 | project=p-f12f7019 no tuto
+#143 SON Son : rien ne joue.
+#143 LAYOUT CONTRAST « 3/20 » 3.29:1 (needs 4.5:1, 13 sp)
+#143 > touche 497 929
+#143 DOIGT scene_name_ok « Valider »
+#143 DIALOGUE 0.2 s
+#144 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 68a6444997 | project=p-f12f7019 no tuto
+#144 SON Son : rien ne joue.
+#144 > touche 510 336
+#144 DOIGT part_menu_22
+#144 DIALOGUE 0.2 s
+#145 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE f9b5b52413 | project=p-f12f7019 no tuto
+#145 SON Son : rien ne joue.
+#145 LAYOUT OVERLAP « Partie 23 · V · Fin » over the touchable « Fermer la feuille » (178 x 28 dp)
+#145 > touche 156 642
+#145 DOIGT part_fade_out « Fondu de sortie »
+#145 DIALOGUE 0.2 s
+#146 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 37ce63cfff | project=p-f12f7019 no tuto
+#146 SON Son : rien ne joue.
+#146 LAYOUT OVERLAP « + K · Crash » over « Fait : fondu de sortie sur V · Fin » (71 x 2 dp)
+#146 LAYOUT OVERLAP « + L · Crash » over « Fait : fondu de sortie sur V · Fin » (73 x 2 dp)
+#146 > touche 425 114
+#146 DOIGT top_loop_part « Boucler la partie au lieu de jouer le mo »
+#147 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 1b9dbdec34 | project=p-f12f7019 no tuto
+#147 SON Son : rien ne joue.
+#147 > glisse 294 300 294 900
+#147 DOIGT part_open_22 « V · Fin »
+#148 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE c565ef5144 | project=p-f12f7019 no tuto
+#148 SON Son : rien ne joue.
+#148 > glisse 294 300 294 900
+#148 DOIGT rien
+#149 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE d9e3ff1f3a | project=p-f12f7019 no tuto
+#149 SON Son : rien ne joue.
+#149 > glisse 294 300 294 900
+#149 DOIGT part_open_9 « I · Drop 2 »
+#150 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 87a9df3f76 | project=p-f12f7019 no tuto
+#150 SON Son : rien ne joue.
+#150 > glisse 294 300 294 900
+#150 DOIGT part_open_3 « B · Montée »
+#151 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE a45327442a | project=p-f12f7019 no tuto
+#151 SON Son : rien ne joue.
+#151 LAYOUT CONTRAST « ? » 4.33:1 (needs 4.5:1, 12 sp)
+#151 > glisse 294 300 294 900
+#151 DOIGT simple_track_inst:5 « Chute grave »
+#152 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 31705bb47f | project=p-f12f7019 no tuto
+#152 SON Son : rien ne joue.
+#152 LAYOUT OVERLAP « Touche le nom d'une piste pour changer son son ; ▶ pour l'écouter seule. » over the touchable « Tempo : 140 battements par minute Change » (77 x 4 dp)
+#152 LAYOUT OVERLAP « Touche le nom d'une piste pour changer son son ; ▶ pour l'écouter seule. » over the touchable « Jouer depuis une partie » (137 x 4 dp)
+#152 LAYOUT OVERLAP « Touche le nom d'une piste pour changer son son ; ▶ pour l'écouter seule. » over the touchable « Étiqueter l'écran » (6 x 4 dp)
+#152 > touche 414 1158
+#152 DOIGT tab_simple_Mix « Mix »
+#153 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE b5002fb487 | project=p-f12f7019 no tuto
+#153 SON Son : rien ne joue.
+#153 > glisse 216 550 216 480
+#153 DOIGT mix_fader_2 « Volume de Basse »
+#154 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 0f342e61a1 | project=p-f12f7019 no tuto
+#154 SON Son : rien ne joue.
+#154 > glisse 462 550 462 640
+#154 DOIGT mix_fader_6 « Volume de Mélodie »
+#155 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE f1e4b1cc52 | project=p-f12f7019 no tuto
+#155 SON Son : rien ne joue.
+#155 > touche 546 659
+#155 DOIGT mix_more_right « Voir les autres pistes »
+#156 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE ce76232509 | project=p-f12f7019 no tuto
+#156 SON Son : rien ne joue.
+#156 LAYOUT CONTRAST « Mélodie » 3.04:1 (needs 4.5:1, 13 sp)
+#156 LAYOUT CONTRAST « Sortie » 4.20:1 (needs 4.5:1, 13 sp)
+#156 > glisse 294 900 294 500
+#156 DOIGT rien
+#157 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 57f676c4a2 | project=p-f12f7019 no tuto
+#157 SON Son : rien ne joue.
+#157 LAYOUT OVERLAP « ↺ Tout à zéro » over the touchable « Tempo : 140 battements par minute Change » (79 x 4 dp)
+#157 LAYOUT OVERLAP « ↺ Tout à zéro » over the touchable « Jouer depuis une partie » (9 x 4 dp)
+#157 LAYOUT CONTRAST « Mélodie » 2.93:1 (needs 4.5:1, 13 sp)
+#157 LAYOUT CONTRAST « Sortie » 4.19:1 (needs 4.5:1, 13 sp)
+#157 > touche 178 891
+#157 DOIGT mix_tip_fix « Baisser la basse un peu »
+#158 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE f04a76612a | project=p-f12f7019 no tuto
+#158 SON Son : rien ne joue.
+#158 LAYOUT OVERLAP « Mix » over the touchable « Tempo : 140 battements par minute Change » (39 x 4 dp)
+#158 LAYOUT OVERLAP «  · Dubstep » over the touchable « Tempo : 140 battements par minute Change » (53 x 3 dp)
+#158 LAYOUT OVERLAP «  · Dubstep » over the touchable « Jouer depuis une partie » (9 x 3 dp)
+#158 LAYOUT OVERLAP « ▶ Partie en boucle » over the touchable « Jouer depuis une partie » (69 x 4 dp)
+#158 LAYOUT CONTRAST « Mélodie » 2.96:1 (needs 4.5:1, 13 sp)
+#158 > touche 519 1062
+#158 DOIGT thumb_more « Plus de choix »
+#159 ROUTE plus | MODE simple | EMPREINTE 3895666054 | project=p-f12f7019 no tuto
+#159 SON Son : rien ne joue.
+#159 > touche 107 378
+#159 DOIGT plus_home « Accueil »
+#160 ROUTE launch | MODE simple | EMPREINTE 27b82f0dd8 | project=p-f12f7019 no tuto
+#160 SON Son : rien ne joue.
+#160 > touche 294 700
+#160 DOIGT launch_projects « Mes projets »
+#161 ROUTE dialogue:projects | MODE simple | EMPREINTE fd5cba8426 | project=p-f12f7019 no tuto
+#161 SON Son : rien ne joue.
+#161 > touche 294 624
+#161 DOIGT project_p-71f99cb9 « Mon projet 1 »
+#162 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 4a5b776ec4 | project=p-71f99cb9 no tuto
+#162 SON Son : rien ne joue.
+#162 LAYOUT CONTRAST « Les pads sonnent, les cases gardent les coups. Appui long : changer le son. » 1.78:1 (needs 4.5:1, 13 sp)
+#162 > touche 519 1062
+#162 DOIGT thumb_more « Plus de choix »
+#163 ROUTE plus | MODE simple | EMPREINTE 2c9bbf99be | project=p-71f99cb9 no tuto
+#163 SON Son : rien ne joue.
+#163 > touche 294 378
+#163 DOIGT plus_projects « Mes projets »
+#164 ROUTE dialogue:projects | MODE simple | EMPREINTE ed97b433d3 | project=p-71f99cb9 no tuto
+#164 SON Son : rien ne joue.
+#164 > touche 294 447
+#164 DOIGT project_p-f12f7019 « Dubstep »
+#165 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 2be5dd2301 | project=p-f12f7019 no tuto
+#165 SON Son : rien ne joue.
+#165 LAYOUT OVERLAP « Touche le nom d'une piste pour changer son son ; ▶ pour l'écouter seule. » over the touchable « Jouer depuis une partie » (127 x 4 dp)
+#165 > touche 54 1158
+#165 DOIGT tab_simple_Morceau « Mon morceau »
+#166 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 2be5dd2301 | project=p-f12f7019 no tuto
+#166 SON Son : rien ne joue.
+#166 > glisse 294 850 294 250
+#166 DOIGT rien
+#167 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE b0d66dbd5f | project=p-f12f7019 no tuto
+#167 SON Son : rien ne joue.
+#167 > glisse 294 900 294 300
+#167 DOIGT part_open_3 « B · Montée »
+#168 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE f9b1f66287 | project=p-f12f7019 no tuto
+#168 SON Son : rien ne joue.
+#168 > glisse 294 900 294 300
+#168 DOIGT rien
+#169 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 86a2c95195 | project=p-f12f7019 no tuto
+#169 SON Son : rien ne joue.
+#169 > glisse 294 900 294 300
+#169 DOIGT part_open_16 « J · Drop 3 »
+#170 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 08e6028b28 | project=p-f12f7019 no tuto
+#170 SON Son : rien ne joue.
+#170 > touche 414 1158
+#170 DOIGT tab_simple_Mix « Mix »
+#171 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 0fafbe4911 | project=p-f12f7019 no tuto
+#171 SON Son : rien ne joue.
+#171 LAYOUT OVERLAP « ▶ Partie en boucle » over the touchable « Jouer depuis une partie » (60 x 4 dp)
+#171 LAYOUT CONTRAST « Sortie » 4.12:1 (needs 4.5:1, 13 sp)
+#171 > glisse 100 450 550 450
+#171 DOIGT rien
+#172 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE e64ba8c18e | project=p-f12f7019 no tuto
+#172 SON Son : rien ne joue.
+#172 LAYOUT CONTRAST « Basse profonde » 1.49:1 (needs 4.5:1, 13 sp)
+#172 > touche 174 1158
+#172 DOIGT tab_simple_Rythme « Rythme »
+#173 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE cf1ebb404d | project=p-f12f7019 no tuto
+#173 SON Son : rien ne joue.
+#173 > touche 106 180
+#173 DOIGT part_header_pick « Partie : V · Fin »
+#174 ROUTE dialogue:part_header_menu | MODE simple | EMPREINTE 43cd64efe8 | project=p-f12f7019 no tuto
+#174 SON Son : rien ne joue.
+#174 > touche 213 306
+#174 DOIGT part_pick_3 « D · Couplet »
+#175 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE baecba217f | project=p-f12f7019 no tuto
+#175 SON Son : rien ne joue.
+#175 > touche 534 1158
+#175 DOIGT tab_simple_Envoyer « Partager »
+#176 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 843810b0cd | project=p-f12f7019 no tuto
+#176 SON Son : rien ne joue.
+#176 > touche 294 710
+#176 DOIGT share_go «   Partager »
+#177 ROUTE dialogue:share_progress | MODE simple | EMPREINTE c788b7aecb | project=p-f12f7019 no tuto
+#177 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#177 > attends 20
+#177 PARTAGE Dubstep-morceau-20261202-184003.m4a
+#178 ROUTE dialogue:« Partager mon morceau · Dubstep » | MODE simple | EMPREINTE 3e5e93bbf7 | project=p-f12f7019 no tuto
+#178 SON Son : rien ne joue.
+#178 > retour
+#178 RETOUR
+#179 ROUTE dialogue:share_bilan | MODE simple | EMPREINTE 8f1942b5fb | project=p-f12f7019 no tuto
+#179 SON Son : rien ne joue.
+#179 LAYOUT CONTRAST « Niveau : à la cible (Auto (style)) » 3.37:1 (needs 4.5:1, 13 sp)
+#179 LAYOUT CONTRAST « Fichier M4A : léger, lu par tous les appareils. » 4.20:1 (needs 4.5:1, 13 sp)
+#179 > touche 347 805
+#179 DOIGT share_bilan_files « Voir mes fichiers »
+#180 ROUTE dialogue:my_exports | MODE simple | EMPREINTE da32e1395c | project=p-f12f7019 no tuto
+#180 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#180 LAYOUT CONTRAST « Partager » 4.14:1 (needs 4.5:1, 14 sp)
+#180 LAYOUT CONTRAST « Fermer » 2.00:1 (needs 4.5:1, 14 sp)
+#180 > touche 497 789
+#180 DOIGT my_exports_close « Fermer »
+#181 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 843810b0cd | project=p-f12f7019 no tuto
+#181 SON Son : rien ne joue.
+#181 > fin
+#181 BENCH-VERDICT ok where=seat.fin
+#181 FIN : fin

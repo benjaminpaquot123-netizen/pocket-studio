@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.human.BenchScreenTextOverlayTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-02T18:20:04.595Z" hostname="vm" time="0.193">
+  <properties/>
+  <testcase name="aPageDrawnOverTheScreenStillHidesWhatIsUnder" classname="com.pocketstudio.app.human.BenchScreenTextOverlayTest" time="0.055"/>
+  <testcase name="aRingDrawnOverTheScreenHidesNothing" classname="com.pocketstudio.app.human.BenchScreenTextOverlayTest" time="0.05"/>
+  <testcase name="aFingerDrawnOverTheScreenHidesNothing" classname="com.pocketstudio.app.human.BenchScreenTextOverlayTest" time="0.084"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

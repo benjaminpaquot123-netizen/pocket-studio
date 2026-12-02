@@ -1,0 +1,28 @@
+Écran 14 (588x1278)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 546,48
+texte « Étape 4 sur 11 · Dubstep » @ 133,69
+texte « Changer » @ 400,120
+texte « Ce morceau sera en mode Simple. » @ 181,120
+bouton « Créer tout de suite avec les choix conseillés » @ 294,228
+titre « CAISSE CLAIRE » [état « Déplié »] @ 143,324
+texte « Elle répond au kick, souvent sur les temps 2 et 4 : c'est elle qui donne l'élan. » @ 294,390
+texte « En Dubstep : une seule caisse claire au milieu de la mesure (le 3) : c'est ce qui donne l'impression de demi-vitesse. » @ 294,483
+texte « • Kick : la grosse caisse, le « boum » grave de la batterie. » @ 294,567
+texte « • Mesure : un tour du rythme, quatre temps ; on compte « 1, 2, 3, 4 ». » @ 294,624
+texte « • Temps : chaque « 1, 2, 3, 4 » d'une mesure, là où on tape du pied. » @ 294,681
+texte « 1 » @ 105,774
+texte « 2 » @ 231,774
+texte « 3 » @ 357,774
+texte « 4 » @ 483,774
+texte « Utiliser cette ligne » @ 255,834
+bouton [allumé] @ 507,834
+texte « Joue dans Montée et Drop » @ 180,897
+bouton ▶ «   Avec le rythme » @ 410,1014
+titre « CHOISIS LE SON » [état « Déplié »] @ 158,1014
+icône ← @ 78,1098
+texte « Sons intégrés » @ 330,1098
+bouton ○ « Caisse » [coupé, sélectionné] @ 294,1164
+icône ☆ [coupé] @ 498,1173
+bouton « Retour » @ 151,1224
+bouton « Suivant » @ 436,1224

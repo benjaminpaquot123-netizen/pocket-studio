@@ -1,0 +1,53 @@
+Écran 122 (588x1278)
+icône (dossier ouvert) ✓ « Dubstep Sauvegardé » @ 163,42
+bouton « Simple » @ 368,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 140  Tempo » @ 83,114
+icône (flèches en boucle) « Couplet mesure 1/8 » ▾ @ 248,114
+bouton (flèches en boucle) « Boucler » [allumé, état « activé »] @ 425,114
+bouton « ? » @ 543,114
+onglet « Acid 303 Boucle acide » [coupé] @ 73,186
+bouton « Basse wobble » @ 192,186
+bouton « Nappe » @ 315,186
+bouton « Mélodie Cloche FM » ⋮ @ 474,186
+image ← @ 10,187
+image → @ 577,187
+icône (flèches en boucle) « Partie : D · Couplet » ▾ @ 146,264
+texte « En boucle (⟳ Boucler). ▶ joue cette partie seule. » @ 239,307
+texte « En rythme 50 % » [coupé] @ 480,329
+texte « mes. » @ 69,359
+bouton « 1 » @ 124,371
+bouton « 2 » @ 180,371
+bouton « 3 » @ 236,371
+bouton « 4 » @ 292,371
+bouton « 5 » @ 348,371
+bouton « 6 » @ 404,371
+bouton « 7 » @ 460,371
+bouton « 8 » @ 516,371
+texte « Do5 » @ 69,432
+dessin @ 69,489
+dessin @ 69,546
+dessin @ 69,603
+dessin @ 69,660
+dessin @ 69,717
+dessin @ 69,774
+dessin @ 69,831
+dessin @ 69,888
+dessin [coupé] @ 69,935
+dessin [coupé] @ 321,679
+bouton (boussole) « Guide  · Le kick (le « boum ») 19 % » ⌃ [état « replié »] @ 294,990
+icône ↶ « Annuler » @ 69,1062
+image ↷ @ 175,1052
+bouton ▶ « le morceau » @ 288,1062
+texte « 140 Tempo » @ 407,1062
+icône ⋮ « Plus » @ 519,1062
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » [sélectionné] @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

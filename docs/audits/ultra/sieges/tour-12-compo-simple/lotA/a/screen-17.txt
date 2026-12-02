@@ -1,0 +1,27 @@
+Écran 17 (588x1278)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 546,48
+texte « Étape 7 sur 11 · Dubstep » @ 132,69
+texte « Changer » @ 400,120
+texte « Ce morceau sera en mode Simple. » @ 181,120
+bouton « Créer tout de suite avec les choix conseillés » @ 294,228
+titre « PERCUSSION » [état « Déplié »] @ 132,324
+texte « Des petits coups (rim, cloche, conga, shaker) glissés entre les autres : ils donnent du caractère. » @ 294,408
+texte « En Dubstep : petits coups de percussion décalés pour le côté chaloupé. » @ 294,504
+texte « 1 » @ 105,600
+texte « 2 » @ 231,600
+texte « 3 » @ 357,600
+texte « 4 » @ 483,600
+texte « Utiliser cette ligne » @ 255,660
+bouton [allumé] @ 507,660
+texte « Joue dans Intro, Drop et Break » @ 200,723
+titre « CHOISIS LE SON » [état « Déplié »] @ 158,840
+bouton ▶ «   Avec le rythme » @ 410,840
+icône ← @ 78,924
+texte « Sons intégrés » @ 330,924
+bouton (disque) « Bord de caisse » [sélectionné] @ 294,1020
+icône ☆ @ 498,1020
+bouton (disque) « Cloche » @ 294,1128
+icône ☆ @ 498,1128
+bouton « Retour » @ 151,1224
+bouton « Suivant » @ 436,1224

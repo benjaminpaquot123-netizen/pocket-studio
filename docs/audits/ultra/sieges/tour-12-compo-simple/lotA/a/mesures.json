@@ -1,0 +1,47 @@
+{
+  "siege": "a",
+  "niveau": "1",
+  "options": {
+    "lang": "fr",
+    "device": "phone",
+    "font": "100",
+    "mode": "simple",
+    "gestes.max": "450",
+    "mission": "simple",
+    "timeout.minutes": "30",
+    "niveau": "1"
+  },
+  "mesures": {
+    "gestes": 179,
+    "images": 2,
+    "gestes_premier_son": 23,
+    "gestes_premier_partage": 176,
+    "touchers_a_vide": 20,
+    "touchers_desactives": 0,
+    "retours": 1,
+    "retours_immediats": 1,
+    "ecrans": 181,
+    "ecrans_revisites": 70,
+    "defilements_sans_toucher": 38,
+    "appels_aide": 0,
+    "abandon": null,
+    "gels": 0,
+    "moteur_absent": 0,
+    "refus_pouce": 0,
+    "constats_layout": 193,
+    "plantage": false,
+    "fin": "fin",
+    "premier_ecran_s": {
+      "reel": 4.5,
+      "simule": 2.4,
+      "jvm": 10.3,
+      "travail_de_fond": false,
+      "vide": false,
+      "attente_banc": 0.0,
+      "verdict": "-"
+    }
+  },
+  "mission": "simple",
+  "resultat": "reussie",
+  "pourquoi": "toujours en Mode simple"
+}

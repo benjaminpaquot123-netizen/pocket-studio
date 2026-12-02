@@ -1,0 +1,15 @@
+Écran 9 (588x1278)
+icône ← @ 54,48
+texte « Nouveau morceau » @ 330,48
+image ♪ @ 0,0
+bouton (crayon) « Je pars de zéro Aucune note : une batterie, une Acid 303 et un synthé attendent les tiennes. » → @ 294,197
+bouton « Autres façons de commencer Tous les styles · Rythme de départ · Démos · Remix · Importer un morceau » ⌃ @ 294,353
+titre « PARTIR D'UN STYLE » @ 138,437
+texte « Une touche, un morceau complet de 2 à 6 minutes selon le style, prêt à écouter. » @ 294,494
+bouton (lune) « Calme (Chill, Lo-fi) 6 styles » ⌄ [état « fermé »] @ 294,581
+bouton (éclair) « Techno 10 styles » ⌄ [état « fermé »] @ 294,677
+bouton (disque) « House 9 styles » ⌄ [état « fermé »] @ 294,773
+bouton (enceinte) « Bass music 7 styles » ⌄ [état « fermé »] @ 294,869
+bouton (micro) « Hip-hop 7 styles » ⌄ [état « fermé »] @ 294,965
+bouton ♪ « Autres 4 styles » ⌄ [état « fermé »] @ 294,1061
+bouton (barres de son) « Rythme de départ Un rythme et une ligne d'acide prêts à tourner. » → @ 294,1181

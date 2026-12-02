@@ -1,0 +1,38 @@
+Écran 130 (588x1278)
+icône (dossier ouvert) ✓ « Dubstep Sauvegardé » @ 163,42
+bouton « Simple » @ 368,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 140  Tempo » @ 83,114
+icône (flèches en boucle) « Couplet mesure 1/8 » ▾ @ 248,114
+bouton (flèches en boucle) « Boucler » [allumé, état « activé »] @ 425,114
+bouton « ? » @ 543,114
+bouton « + M · Fill » @ 122,178
+bouton « + N · Fill » @ 289,178
+bouton « + O · Fill » @ 455,178
+bouton « + P · Crash » @ 134,259
+bouton « + Q · Fill » @ 314,259
+bouton « + R · Fill » @ 119,340
+bouton « + S · Fill » @ 283,340
+bouton « + T · Fill » @ 447,340
+bouton « + U · Fill » @ 120,421
+bouton « + Nouvelle partie (copie de D · Couplet) » @ 279,502
+bouton « + Nouvelle partie vide » @ 190,583
+texte « − / + : répétitions. Gris : durée fixée (conseillée ou Live) ou 1 seule fois. » @ 294,658
+texte « 104 mesures · 2:58 » @ 294,709
+bouton « Accords du morceau E · Intro 2 Mi m  Mi m  Mi m  Mi m  Mi m  Mi m  Mi m  Mi m F · Intro 3 Mi m  Mi m  Mi m  Mi m  Mi m  Mi m  Mi m  Mi m A · Intro Mi m  Mi m  Mi m  Fa  Mi m  Mi m  Mi m  Fa B · Montée Mi m  Mi m  Mi m  Fa H · Montée 2 Mi m  Mi m  Mi m  Fa C · Drop Mi m  Mi m  Mi m  Fa  Mi m  Mi m  Mi m  Fa … et 3 autres parties Touche pour changer les accords de tout le morceau. » [coupé] @ 294,860
+bouton (boussole) « Guide  · Le kick (le « boum ») 19 % » ⌃ [état « replié »] @ 294,990
+icône ↶ « Annuler » @ 69,1062
+image ↷ @ 175,1052
+bouton ▶ « le morceau » @ 288,1062
+texte « 140 Tempo » @ 407,1062
+icône ⋮ « Plus » @ 519,1062
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

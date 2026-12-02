@@ -1,0 +1,26 @@
+Écran 15 (588x1278)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 546,48
+texte « Étape 5 sur 11 · Dubstep » @ 132,69
+texte « Changer » @ 400,120
+texte « Ce morceau sera en mode Simple. » @ 181,120
+bouton « Créer tout de suite avec les choix conseillés » @ 294,228
+titre « CLAQUEMENT DE MAINS » [état « Déplié »] @ 192,324
+texte « Un battement de mains : il renforce ou remplace la caisse claire, très courant en house et en trap. » @ 294,408
+texte « En Dubstep : un clap pile sur la caisse claire : les deux ensemble font un « clac » plus épais et plus large. » @ 294,519
+texte « 1 » @ 105,630
+texte « 2 » @ 231,630
+texte « 3 » @ 357,630
+texte « 4 » @ 483,630
+texte « Utiliser cette ligne » @ 255,690
+bouton [allumé] @ 507,690
+texte « Joue dans Drop » @ 127,753
+bouton ▶ «   Avec le rythme » @ 410,870
+titre « CHOISIS LE SON » [état « Déplié »] @ 158,870
+icône ← @ 78,954
+texte « Sons intégrés » @ 330,954
+bouton (main) « Claquement de mains » [sélectionné] @ 294,1050
+icône ☆ @ 498,1050
+texte « Touche un son pour l'écouter et le choisir ; « Avec le rythme » le fait entendre avec les lignes déjà choisies. » @ 294,1137
+bouton « Retour » @ 151,1224
+bouton « Suivant » @ 436,1224

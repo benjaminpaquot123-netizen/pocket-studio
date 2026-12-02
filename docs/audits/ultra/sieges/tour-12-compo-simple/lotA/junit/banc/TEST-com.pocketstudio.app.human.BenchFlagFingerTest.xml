@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.human.BenchFlagFingerTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-02T18:18:28.265Z" hostname="vm" time="0.199">
+  <properties/>
+  <testcase name="aCoveredFingerLeavesItsFlag" classname="com.pocketstudio.app.human.BenchFlagFingerTest" time="0.094"/>
+  <testcase name="aFingerOnAFreeTargetLeavesNoFlag" classname="com.pocketstudio.app.human.BenchFlagFingerTest" time="0.055"/>
+  <testcase name="aFlagIsOneLineThatReadsBack" classname="com.pocketstudio.app.human.BenchFlagFingerTest" time="0.046"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

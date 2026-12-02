@@ -1,0 +1,30 @@
+Écran 13 (588x1278)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 546,48
+texte « Étape 3 sur 11 · Dubstep » @ 133,69
+texte « Changer » @ 400,120
+texte « Ce morceau sera en mode Simple. » @ 181,120
+bouton « Créer tout de suite avec les choix conseillés » @ 294,228
+titre « KICK (GROSSE CAISSE) » [état « Déplié »] @ 185,324
+texte « La fondation du morceau : le battement de cœur grave que tout le monde suit en tapant du pied. » @ 294,408
+texte « En Dubstep : une grosse caisse sur le 1, un rappel après la caisse claire ; dans la 2e mesure, un coup en plus qui bouscule. Peu de coups, chacun pèse lourd. » @ 294,534
+texte « • Mesure : un tour du rythme, quatre temps ; on compte « 1, 2, 3, 4 ». » @ 294,633
+texte « 1 » @ 72,706
+texte « 2 » @ 133,706
+texte « 3 » @ 195,706
+texte « 4 » @ 257,706
+texte « 1 » @ 330,706
+texte « 2 » @ 391,706
+texte « 3 » @ 453,706
+texte « 4 » @ 515,706
+texte « Utiliser cette ligne » @ 255,766
+bouton [allumé] @ 507,766
+texte « Joue dans Intro et Drop » @ 165,829
+bouton ▶ «   Avec le rythme » @ 410,946
+titre « CHOISIS LE SON » [état « Déplié »] @ 158,946
+icône ← @ 78,1030
+texte « Sons intégrés » @ 330,1030
+bouton ◎ « Grosse caisse 1 » [sélectionné] @ 294,1126
+icône ☆ @ 498,1126
+bouton « Retour » @ 151,1224
+bouton « Suivant » @ 436,1224

@@ -1,0 +1,68 @@
+Écran 31 (588x1278)
+icône (dossier ouvert) ✓ « Dubstep Sauvegardé » @ 163,42
+bouton « Simple » @ 368,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 140  Tempo » @ 83,114
+icône « Montée mesure 33/176 » ▾ @ 269,114
+bouton « ? » @ 543,114
+icône ▶ [coupé] @ 78,162
+texte « C · Drop 1 mes.  ·  mélange » [coupé] @ 222,162
+icône − [désactivé, coupé] @ 366,156
+icône + [désactivé, coupé] @ 438,156
+icône ⋮ [coupé] @ 510,156
+icône ▶ @ 78,235
+texte « I · Drop 2 7 mes. » @ 222,235
+icône − [désactivé] @ 366,235
+icône + [désactivé] @ 438,235
+icône ⋮ @ 510,235
+icône ▶ @ 78,331
+texte « I · Drop 2 1 mes.  ·  mélange » @ 222,331
+icône − [désactivé] @ 366,331
+icône + [désactivé] @ 438,331
+icône ⋮ @ 510,331
+icône ▶ @ 78,427
+texte « C · Drop 1 mes.  ·  mélange » @ 222,427
+icône − [désactivé] @ 366,427
+icône + [désactivé] @ 438,427
+icône ⋮ @ 510,427
+icône ▶ @ 78,523
+texte « C · Drop 6 mes.  ·  mélange » @ 222,523
+icône − [désactivé] @ 366,523
+icône + [désactivé] @ 438,523
+icône ⋮ @ 510,523
+icône ▶ @ 78,619
+texte « C · Drop 1 mes.  ·  mélange » @ 222,619
+icône − [désactivé] @ 366,619
+icône + [désactivé] @ 438,619
+icône ⋮ @ 510,619
+icône ▶ @ 78,715
+texte « I · Drop 2 7 mes. » @ 222,715
+icône − [désactivé] @ 366,715
+icône + [désactivé] @ 438,715
+icône ⋮ @ 510,715
+icône ▶ @ 78,811
+texte « I · Drop 2 1 mes.  ·  mélange » @ 222,811
+icône − [désactivé] @ 366,811
+icône + [désactivé] @ 438,811
+icône ⋮ @ 510,811
+icône ▶ @ 78,907
+texte « D · Break 1 mes.  ·  mélange » @ 222,907
+icône − [désactivé] @ 366,907
+icône + [désactivé] @ 438,907
+icône ⋮ @ 510,907
+bouton (boussole) « Guide  · Le kick (le « boum ») 19 % » ⌃ [état « replié »] @ 294,990
+icône ↶ « Annuler » [désactivé] @ 69,1062
+image ↷ @ 175,1052
+bouton ▶ « le morceau » @ 288,1062
+texte « 140 Tempo » @ 407,1062
+icône ⋮ « Plus » @ 519,1062
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

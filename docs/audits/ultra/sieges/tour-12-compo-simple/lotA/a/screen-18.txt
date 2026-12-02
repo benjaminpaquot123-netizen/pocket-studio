@@ -1,0 +1,23 @@
+Écran 18 (588x1278)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 546,48
+texte « Étape 8 sur 11 · Dubstep » @ 133,69
+texte « Changer » @ 400,120
+texte « Ce morceau sera en mode Simple. » @ 181,120
+bouton « Créer tout de suite avec les choix conseillés » @ 294,228
+titre « BASSE » [état « Déplié »] @ 99,324
+texte « Elle joue la note principale de chaque accord, dans le grave : elle fait le lien entre la batterie et l'harmonie. » @ 294,408
+texte « En Dubstep : la « wobble » : un filtre s'ouvre et se ferme en rythme sur chaque note tenue, ça fait « wob wob ». À la fin, elle monte d'une note, juste assez pour faire frissonner. » @ 294,534
+texte « • Accord : plusieurs notes jouées ensemble. » @ 242,619
+texte « Créer cette piste » @ 255,681
+bouton [allumé] @ 507,681
+texte « Joue dans Drop » @ 127,744
+titre « CHOISIS LE SON » [état « Déplié »] @ 149,843
+bouton (vagues) (dents de scie) « Basse wobble Conseillé » [sélectionné] @ 165,923
+bouton (vagues) (dents de scie) « Basse ronde Brillant · tenu » @ 423,916
+bouton (vagues) (zigzag) « Basse sub Doux · tenu » @ 165,1028
+bouton (vagues) (dents de scie) « Basse reese Brillant · tenu » @ 423,1028
+bouton (vagues) (dents de scie) « Reese moderne Brillant · épais » @ 165,1127
+bouton (vagues) (dents de scie) « Basse qui parle Brillant · tenu » @ 423,1127
+bouton « Retour » @ 151,1224
+bouton « Suivant » @ 436,1224

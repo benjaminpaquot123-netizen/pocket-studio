@@ -1,0 +1,24 @@
+Écran 19 (588x1278)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 546,48
+texte « Étape 9 sur 11 · Dubstep » @ 133,69
+texte « Changer » @ 400,120
+texte « Ce morceau sera en mode Simple. » @ 181,120
+bouton « Créer tout de suite avec les choix conseillés » @ 294,228
+titre « NAPPE / ACCORDS » [état « Déplié »] @ 162,324
+texte « Des accords qui posent l'ambiance : tenus ou joués en petits coups, selon le style. » @ 294,390
+texte « En Dubstep : une nappe sombre avec de l'écho, dès l'intro et seule dans la pause : elle pose le décor avant que la basse n'arrive. » @ 294,483
+texte « C'est le son qui fait le style : il joue dans toutes les parties. » @ 294,570
+texte « • Accord : plusieurs notes jouées ensemble. » @ 242,625
+bouton [allumé] @ 507,687
+texte « Créer cette piste » @ 255,687
+texte « Joue dans toutes les parties » @ 188,750
+titre « CHOISIS LE SON » [état « Déplié »] @ 149,849
+bouton (nuage) (dents de scie) « Nappe Conseillé » [sélectionné] @ 165,922
+bouton (nuage) (zigzag) « Nappe chaude Doux · monte doucement » @ 423,928
+bouton (nuage) (dents de scie) « Accords future bass Brillant · épais » @ 165,1039
+bouton (nuage) (dents de scie) « Cordes Brillant · monte doucement » @ 423,1038
+bouton (nuage) (créneaux) « Orgue Creux · tenu » @ 165,1141
+bouton (nuage) (zigzag) « Piano électrique Doux · tenu » [coupé] @ 423,1141
+bouton « Retour » @ 151,1224
+bouton « Suivant » @ 436,1224

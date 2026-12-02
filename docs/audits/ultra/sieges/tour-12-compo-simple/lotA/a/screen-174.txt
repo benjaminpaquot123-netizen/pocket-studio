@@ -1,0 +1,19 @@
+Écran 174 (588x1278)
+texte « Partie à modifier » @ 124,33
+texte « A · Intro » @ 213,90
+texte « B · Montée » @ 213,162
+texte « C · Drop » @ 213,234
+texte « D · Couplet » @ 213,306
+texte « E · Intro 2 » @ 213,378
+texte « F · Intro 3 » @ 213,450
+texte « G · Intro 4 » @ 213,522
+texte « H · Montée 2 » @ 213,594
+texte « I · Drop 2 » @ 213,666
+texte « J · Drop 3 » @ 213,738
+texte « K · Crash » @ 213,810
+texte « L · Crash » @ 213,882
+texte « M · Fill » @ 213,954
+texte « N · Fill » @ 213,1026
+texte « O · Fill » @ 213,1098
+texte « P · Crash » @ 213,1170
+texte « Q · Fill » [coupé] @ 213,1236

@@ -1,0 +1,19 @@
+welcome
+mode_step
+rhythm/tab_simple_Rythme
+session/tab_simple_Morceau
+plus
+launch
+dialogue:new_project
+dialogue:wizard
+simple_tracks/tab_simple_Morceau
+tab_simple_Morceau
+song_add/tab_simple_Morceau
+dialogue:part_sheet
+dialogue:section_Intro
+simple_mix/tab_simple_Mix
+dialogue:projects
+share_sheet/tab_simple_Envoyer
+dialogue:share_progress
+dialogue:?
+dialogue:« Partager mon morceau · Dubstep »

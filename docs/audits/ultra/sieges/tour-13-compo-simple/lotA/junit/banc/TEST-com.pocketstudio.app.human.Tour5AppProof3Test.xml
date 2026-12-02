@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.human.Tour5AppProof3Test" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-02T20:04:33.302Z" hostname="vm" time="1.249">
+  <properties/>
+  <testcase name="myExportsSaysTheFilesOwnSize" classname="com.pocketstudio.app.human.Tour5AppProof3Test" time="0.066"/>
+  <testcase name="theClearButtonEmptiesTheFieldAndKeepsItsCursor" classname="com.pocketstudio.app.human.Tour5AppProof3Test" time="0.542"/>
+  <testcase name="aPartPickedWhileTheSongPlaysTakesOverOnTheNextBar" classname="com.pocketstudio.app.human.Tour5AppProof3Test" time="0.097"/>
+  <testcase name="theSongPlaysToItsEndAndItsCounterFollowsTheEngine" classname="com.pocketstudio.app.human.Tour5AppProof3Test" time="0.092"/>
+  <testcase name="liveStopAllStopsTheSong" classname="com.pocketstudio.app.human.Tour5AppProof3Test" time="0.059"/>
+  <testcase name="theKeysOfATakeLeftRunningAreThereWhenTheProjectOpensAgain" classname="com.pocketstudio.app.human.Tour5AppProof3Test" time="0.383"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

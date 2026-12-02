@@ -1,0 +1,45 @@
+Écran 28 (588x1278)
+icône (dossier ouvert) ✓ « Dubstep Sauvegardé » @ 163,42
+bouton « Simple » @ 368,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 140  Tempo » @ 83,114
+icône « Montée mesure 33/176 » ▾ @ 269,114
+bouton « ? » @ 543,114
+texte « Ajouter : » [coupé] @ 83,144
+bouton « + A · Intro » @ 128,193
+bouton « + B · Montée » @ 324,193
+bouton « + C · Drop » @ 129,274
+bouton « + D · Break » @ 317,274
+bouton « + E · Intro 2 » @ 136,355
+bouton « + F · Intro 3 » @ 334,355
+bouton « + G · Intro 4 » @ 138,436
+bouton « + H · Montée 2 » @ 354,436
+bouton « + I · Drop 2 » @ 134,517
+bouton « + J · Drop 3 » @ 330,517
+bouton « + K · Crash » @ 135,598
+bouton « + L · Crash » @ 328,598
+bouton « + M · Fill » @ 122,679
+bouton « + N · Fill » @ 289,679
+bouton « + O · Fill » @ 455,679
+bouton « + P · Crash » @ 134,760
+bouton « + Q · Fill » @ 314,760
+bouton « + R · Fill » @ 119,841
+bouton « + S · Fill » @ 283,841
+bouton « + T · Fill » @ 447,841
+bouton « + U · Fill » @ 120,922
+bouton (boussole) « Guide  · Le « tchak » qui répond au kick 19 % » ⌃ [état « replié »] @ 294,990
+icône ↶ « Annuler » @ 69,1062
+image ↷ @ 175,1052
+bouton ▶ « le morceau » @ 288,1062
+texte « 140 Tempo » @ 407,1062
+icône ⋮ « Plus » @ 519,1062
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

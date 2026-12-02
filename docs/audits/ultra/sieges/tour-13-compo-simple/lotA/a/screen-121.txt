@@ -1,0 +1,60 @@
+Écran 121 (588x1278)
+icône (dossier ouvert) ✓ « Dubstep Sauvegardé » @ 163,42
+bouton « Simple » @ 368,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 140  Tempo » @ 83,114
+icône « Intro 2 mesure 1/104 » ▾ @ 262,114
+bouton « ? » @ 543,114
+icône ▶ @ 78,185
+texte « J · Drop 3 7 mes.  ·  mélange » @ 222,185
+icône − [désactivé] @ 366,185
+icône + [désactivé] @ 438,185
+icône ⋮ @ 510,185
+icône ▶ @ 78,281
+texte « J · Drop 3 1 mes.  ·  mélange » @ 222,281
+icône − [désactivé] @ 366,281
+icône + [désactivé] @ 438,281
+icône ⋮ @ 510,281
+icône ▶ @ 78,377
+texte « J · Drop 3 7 mes. » @ 222,377
+icône − [désactivé] @ 366,377
+icône + [désactivé] @ 438,377
+icône ⋮ @ 510,377
+icône ▶ @ 78,473
+texte « J · Drop 3 1 mes.  ·  mélange » @ 222,473
+icône − [désactivé] @ 366,473
+icône + [désactivé] @ 438,473
+icône ⋮ @ 510,473
+icône ▶ @ 78,569
+texte « A · Intro × 1  ·  8 mes. » @ 222,569
+icône − [désactivé] @ 366,569
+icône + @ 438,569
+icône ⋮ @ 510,569
+icône ▶ @ 78,665
+texte « F · Fin × 1  ·  8 mes. » @ 222,665
+icône − [désactivé] @ 366,665
+icône + @ 438,665
+icône ⋮ @ 510,665
+texte « Ajouter : » @ 83,734
+bouton « + A · Intro » @ 128,797
+bouton « + B · Montée » @ 324,797
+bouton « + C · Drop » @ 129,878
+bouton « + D · Couplet » @ 327,878
+bouton « + E · Intro 2 » [coupé] @ 136,941
+bouton « + F · Fin » [coupé] @ 317,941
+bouton (boussole) « Guide » ⌃ [état « replié »] @ 294,990
+icône ↶ « Annuler » [désactivé] @ 69,1062
+image ↷ @ 175,1052
+bouton ▶ « le morceau » @ 288,1062
+texte « 140 Tempo » @ 407,1062
+icône ⋮ « Plus » @ 519,1062
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

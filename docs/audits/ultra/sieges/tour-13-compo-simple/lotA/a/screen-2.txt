@@ -1,0 +1,10 @@
+Écran 2 (588x1278)
+icône ← @ 54,48
+texte « Simple ou Pro ? » @ 330,48
+texte « Comment veux-tu voir ce morceau ? Tu pourras changer à tout moment avec la pastille en haut. » @ 294,156
+bouton « Simple Pour débuter : 5 onglets, de gros boutons et des mots de tous les jours. » @ 294,903
+bouton « Pro Pour aller loin : tous les outils, structure, sons, mix et live. » @ 294,1116
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

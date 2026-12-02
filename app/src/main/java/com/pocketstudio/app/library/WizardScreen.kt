@@ -495,6 +495,14 @@ private fun StylePacks(style: StarterWizard.Style, packs: PacksUi, actions: Wiza
     }
 }
 
+/** Lot SONS-D-OFFICE, D2: the style's missing packs fetched on their own when the style is chosen. */
+internal object AutoStylePacks {
+    val default = false
+    @Volatile var on = default
+    fun reset() = Unit
+    fun take(style: StarterWizard.Style, missing: List<PackEntry>, downloading: Set<String>): List<PackEntry> = emptyList()
+}
+
 /**
  * [style]'s packs (its machines, its melodic sources, its own pack) in the catalogue and not on the
  * phone; the machine of line [first] first (the Acidcore kick's Gabber, then the TR-909).

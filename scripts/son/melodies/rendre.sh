@@ -26,6 +26,9 @@ case "$LOT" in */*|*.json) ;; *) LOT="$ROOT/docs/sons/melodies/$LOT.json" ;; esa
 [[ "$COL" =~ ^[a-z0-9_]+$ ]] || { echo "rendre: bad column $COL" >&2; exit 2; }
 
 KT="$ROOT/project-model/src/main/kotlin/com/pocketstudio/model/StyleRecipes.kt"
+# One render at a time per checkout: two runs would save each other's swapped file as "original".
+exec 9>"$(git -C "$ROOT" rev-parse --absolute-git-dir)/rendre-melodies.lock"
+flock -n 9 || { echo "rendre: un autre rendu tourne déjà dans ce dépôt" >&2; exit 2; }
 TMP="$(mktemp -d)"
 cp -p "$KT" "$TMP/StyleRecipes.kt.orig"
 restore() {

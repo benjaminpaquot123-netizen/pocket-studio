@@ -73,7 +73,11 @@ def main():
             cell = column_entry(cols[a.column])
             sound = cell["sound"]
             if sound.startswith("lib:"):
-                pack, part = sound.split("|")[0].split(":")[1:3]
+                bits = sound.split("|")[0].split(":")
+                if len(bits) != 3:
+                    problems.append(f"{sid}: {sound}: lib:<pack>:<son> attendu")
+                    continue
+                pack, part = bits[1:3]
                 opened.setdefault(pack, {})[part] = cell.get("keys", DEFAULT_KEYS)
             lead["sound"] = sound
             if "fx" in cell:

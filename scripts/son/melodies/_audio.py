@@ -68,8 +68,11 @@ def passages(root, seconds=SECONDS):
     known = json.loads(keep.read_text()) if keep.exists() else {}
     cols = columns(root)
     changed = False
+    names = sorted(cols)
     for style in styles(cols):
-        if style in known:
+        have = [c for c in names if (cols[c] / "wav" / f"{style}.wav").exists()]
+        old = known.get(style)
+        if old and old.get("colonnes") == have and old.get("seconds") == seconds:
             continue
         wavs, rate = {}, None
         for col, path in cols.items():
@@ -77,7 +80,7 @@ def passages(root, seconds=SECONDS):
             if wav.exists():
                 rate, wavs[col] = read_wav(wav)
         start, how = choose_start(wavs, rate, seconds)
-        known[style] = {"start": start, "seconds": seconds, "how": how}
+        known[style] = {"start": start, "seconds": seconds, "how": how, "colonnes": have}
         changed = True
     if changed:
         keep.write_text(json.dumps(known, indent=1, ensure_ascii=False) + "\n")

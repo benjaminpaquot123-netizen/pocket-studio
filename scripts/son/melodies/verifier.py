@@ -51,16 +51,17 @@ def check(paths, fam):
                 seen[k] = f"{sid} {col}"
                 uses.setdefault(k, []).append((name, sid, col))
                 if col in ("a", "b"):
-                    pistes[col] = cell.get("piste") if isinstance(cell, dict) else None
+                    piste = cell.get("piste") if isinstance(cell, dict) else None
+                    pistes[col] = None if piste is None else str(piste).strip()
             if "a" in pistes and "b" in pistes:
                 if pistes["a"] is None or pistes["b"] is None:
                     errors.append(f"{name}: {sid}: la piste de A et de B doit être écrite")
                 elif pistes["a"] == pistes["b"]:
                     errors.append(f"{name}: {sid}: A et B viennent de la même piste ({pistes['a']})")
-                if pistes.get("a") == 5:
+                if pistes.get("a") == "5":
                     errors.append(f"{name}: {sid}: A ne vient jamais de la piste 5")
     for k, where in uses.items():
-        chosen = [w for w in where if w[2] in ("a", "b")]
+        chosen = where  # every proposal column (avant is never counted)
         styles = sorted({w[1] for w in chosen})
         if len(styles) > 2:
             errors.append(f"{k} sert à {len(styles)} styles (2 au plus) : {', '.join(styles)}")

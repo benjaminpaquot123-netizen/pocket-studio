@@ -127,7 +127,7 @@ audio{grid-column:1/-1;width:100%;height:40px}
         note.addEventListener('input', () => {
           set(key, st.id, s.col, { note: note.value });
           clearTimeout(timers[key]);
-          timers[key] = setTimeout(() => push(key), 700);
+          timers[key] = setTimeout(() => { delete timers[key]; push(key); }, 700);
         });
         card.appendChild(note);
         sec.appendChild(card);
@@ -159,6 +159,8 @@ audio{grid-column:1/-1;width:100%;height:40px}
   async function push(key) {
     if (!db) return;
     const s = state[key];
+    const box = document.getElementById('note-' + key);
+    if (box) s.note = box.value;
     try {
       await db.doc('choix/' + key).set({ style: s.style, colonne: s.colonne, choix: s.choix, note: s.note, quand: new Date().toISOString() });
       say('Gardé dans la page.');
@@ -208,7 +210,7 @@ audio{grid-column:1/-1;width:100%;height:40px}
     db.collection('choix').onSnapshot(snap => {
       for (const d of snap.docs) {
         const v = d.data() || {};
-        if (typeof v.choix !== 'string') continue;
+        if (typeof v.choix !== 'string' || timers[d.id]) continue;
         state[d.id] = { style: String(v.style || ''), colonne: String(v.colonne || ''), choix: v.choix, note: String(v.note || '') };
       }
       saveLocal();

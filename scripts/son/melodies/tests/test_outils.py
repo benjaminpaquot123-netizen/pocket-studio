@@ -85,3 +85,12 @@ def test_rendre_refuses_a_missing_sound_and_leaves_git_clean(tmp_path):
     assert r.returncode == 3 and "REFUS" in r.stderr + r.stdout, r.stdout + r.stderr
     assert not (out / "a").exists()
     assert KT.read_bytes() == before_kt and git_status() == before
+
+
+def test_verifier_reads_piste_as_text(tmp_path):
+    lot = json.loads((HERE / "essai.json").read_text())
+    lot["styles"]["dubstep"]["a"]["piste"] = "3"
+    f = tmp_path / "piste.json"
+    f.write_text(json.dumps(lot))
+    r = subprocess.run([sys.executable, "-I", str(TOOLS / "verifier.py"), str(f)], capture_output=True, text=True)
+    assert r.returncode == 1 and "même piste" in r.stdout + r.stderr

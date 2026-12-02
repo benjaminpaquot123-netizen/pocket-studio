@@ -40,5 +40,11 @@ Garde-fou : `LinkRowEverywhereTest` (section 3) liste désormais `part_what_play
   (remixDestination, mySoundsLibrary, mySoundsEdit, remixHome), Tour9L15CapturesTest, Tour9L4CapturesTest… (ex. tablette :
   « Mode de ce projet » contre « morceau »). Non réenregistrées : hors liste.
 - `python3 scripts/ci/shards.py policy` : OK.
-- `scripts/bench/selftest.sh` : voir ci-dessous.
+- `scripts/bench/selftest.sh` : vert sur 5fe41b18 (382 verts, 0 rouge, 0 en quarantaine, 166 sautés).
 - Tuto non touché : pas de tuto-sweep.
+
+## Relecture neuve (sous-agent à l'aveugle)
+RAS : mêmes actions, mêmes testTags, même condition d'affichage de « Voir ses sons », imports et mises en page
+corrects ; le test était bien rouge sur la base. Réserve notée : `LinkRowEverywhereTest` cherche `LinkRow(` dans
+les 600 caractères avant le tag ; pour `import_zip`, la rangée « Dossier » juste au-dessus tombe dans cette fenêtre
+(un retour du seul « .zip » en TextButton passerait). Faiblesse du test, pas de l'appli ; laissée en l'état.

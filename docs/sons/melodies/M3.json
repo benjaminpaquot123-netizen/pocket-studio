@@ -1,0 +1,434 @@
+{
+ "lot": "M3",
+ "d_abord": [
+  "house"
+ ],
+ "note": "Avant, A et B : même passage de 20 s, mêmes notes, seul le son de la mélodie change. Rendus par rendre.sh --packs (écoute en direct, 0 alerte partout). Choix : 4 candidats par style, on garde les 2 plus loin d'avant au timbre, de pistes différentes, A jamais piste 5, LUFS à 1,5 près. Origine : « synthé Plaits » = son déjà dans l'appli ; « échantillon » = son court d'une sélection ; « instrument enregistré » = instrument joué note par note.",
+ "sans_proposition": {
+  "acid_house": "Pas de mélodie dans la recette (lead de type none) : rien à remplacer.",
+  "acid_techno": "Mélodie coupée par défaut (defaults.lead = false) : on n'entend que la ligne acide, les 4 candidats sonnaient exactement comme avant (écart 0 dB)."
+ },
+ "piste_4": "Écartée : le seul synthé libre hors ligne disponible (Surge XT) demande une compilation, plus de 10 min d'installation.",
+ "faible": {
+  "amapiano": "Tous les candidats restent proches d'avant (moins de 1,3 dB) : la mélodie est très courte et discrète dans le mix ; à l'oreille de juger."
+ },
+ "styles": {
+  "house": {
+   "avant": {
+    "sound": "Arpège",
+    "etiquette": "arpège son actuel",
+    "mesures": {
+     "lufs": -9.2,
+     "cotes_sur_centre": 0.318,
+     "ecart_timbre_db": null,
+     "alertes": 0
+    }
+   },
+   "a": {
+    "sound": "pack:sel_house:stab",
+    "piste": 2,
+    "etiquette": "stab échantillon court",
+    "mesures": {
+     "lufs": -9.3,
+     "cotes_sur_centre": 0.233,
+     "ecart_timbre_db": 4.47,
+     "alertes": 0
+    },
+    "integrer": "lead.sound = \"pack:sel_house:stab\" ; le pack sel_house doit être installé avec le style (packs.yml, son court déjà dans la sélection), repli Plaits à écrire (\"|…\")."
+   },
+   "b": {
+    "sound": "lib:instrument_piano_salamander:piano",
+    "piste": 3,
+    "keys": [
+     36,
+     96
+    ],
+    "etiquette": "piano instrument enregistré",
+    "mesures": {
+     "lufs": -9.1,
+     "cotes_sur_centre": 0.251,
+     "ecart_timbre_db": 3.23,
+     "alertes": 0
+    },
+    "integrer": "lead.sound = \"lib:instrument_piano_salamander:piano\" (tessiture 36-96) ; instrument à ajouter à instruments.json et à télécharger avec le style, repli Plaits à écrire."
+   }
+  },
+  "afro_house": {
+   "avant": {
+    "sound": "Marimba",
+    "etiquette": "marimba son actuel",
+    "mesures": {
+     "lufs": -10.0,
+     "cotes_sur_centre": 0.253,
+     "ecart_timbre_db": null,
+     "alertes": 0
+    }
+   },
+   "a": {
+    "sound": "Vibraphone FM",
+    "piste": 1,
+    "etiquette": "vibraphone synthé Plaits",
+    "mesures": {
+     "lufs": -10.0,
+     "cotes_sur_centre": 0.282,
+     "ecart_timbre_db": 2.94,
+     "alertes": 0
+    },
+    "integrer": "lead.sound = \"Vibraphone FM\" dans la recette (StyleRecipes.kt régénéré) ; son Plaits déjà dans l'appli, rien à télécharger."
+   },
+   "b": {
+    "sound": "lib:instrument_bois:flute",
+    "piste": 3,
+    "keys": [
+     67,
+     100
+    ],
+    "etiquette": "flûte instrument enregistré",
+    "mesures": {
+     "lufs": -9.1,
+     "cotes_sur_centre": 0.368,
+     "ecart_timbre_db": 2.62,
+     "alertes": 0
+    },
+    "integrer": "lead.sound = \"lib:instrument_bois:flute\" (tessiture 67-100) ; instrument à ajouter à instruments.json et à télécharger avec le style, repli Plaits à écrire."
+   }
+  },
+  "disco": {
+   "avant": {
+    "sound": "gm:String Ensemble 1",
+    "etiquette": "cordes son actuel",
+    "mesures": {
+     "lufs": -9.8,
+     "cotes_sur_centre": 0.407,
+     "ecart_timbre_db": null,
+     "alertes": 0
+    }
+   },
+   "a": {
+    "sound": "lib:instrument_cuivres:cuivres",
+    "piste": 3,
+    "keys": [
+     24,
+     96
+    ],
+    "etiquette": "cuivres instrument enregistré",
+    "mesures": {
+     "lufs": -9.9,
+     "cotes_sur_centre": 0.437,
+     "ecart_timbre_db": 3.04,
+     "alertes": 0
+    },
+    "integrer": "lead.sound = \"lib:instrument_cuivres:cuivres\" (tessiture 24-96) ; instrument à ajouter à instruments.json et à télécharger avec le style, repli Plaits à écrire."
+   },
+   "b": {
+    "sound": "Machine à cordes",
+    "piste": 1,
+    "etiquette": "cordes synthé Plaits",
+    "mesures": {
+     "lufs": -9.9,
+     "cotes_sur_centre": 0.367,
+     "ecart_timbre_db": 1.49,
+     "alertes": 0
+    },
+    "integrer": "lead.sound = \"Machine à cordes\" dans la recette (StyleRecipes.kt régénéré) ; son Plaits déjà dans l'appli, rien à télécharger."
+   }
+  },
+  "amapiano": {
+   "avant": {
+    "sound": "Piano FM",
+    "etiquette": "piano son actuel",
+    "mesures": {
+     "lufs": -9.2,
+     "cotes_sur_centre": 0.219,
+     "ecart_timbre_db": null,
+     "alertes": 0
+    }
+   },
+   "a": {
+    "sound": "Cloche",
+    "piste": 1,
+    "etiquette": "cloche synthé Plaits",
+    "mesures": {
+     "lufs": -9.1,
+     "cotes_sur_centre": 0.27,
+     "ecart_timbre_db": 1.26,
+     "alertes": 0
+    },
+    "integrer": "lead.sound = \"Cloche\" dans la recette (StyleRecipes.kt régénéré) ; son Plaits déjà dans l'appli, rien à télécharger."
+   },
+   "b": {
+    "sound": "pack:sel_house:pluck",
+    "piste": 2,
+    "etiquette": "pluck échantillon court",
+    "mesures": {
+     "lufs": -9.2,
+     "cotes_sur_centre": 0.205,
+     "ecart_timbre_db": 0.97,
+     "alertes": 0
+    },
+    "integrer": "lead.sound = \"pack:sel_house:pluck\" ; le pack sel_house doit être installé avec le style (packs.yml, son court déjà dans la sélection), repli Plaits à écrire (\"|…\")."
+   }
+  },
+  "techno": {
+   "avant": {
+    "sound": "Lead filtré",
+    "etiquette": "lead son actuel",
+    "mesures": {
+     "lufs": -7.6,
+     "cotes_sur_centre": 0.195,
+     "ecart_timbre_db": null,
+     "alertes": 0
+    }
+   },
+   "a": {
+    "sound": "pack:sel_techno:stab",
+    "piste": 2,
+    "etiquette": "stab échantillon sec",
+    "mesures": {
+     "lufs": -7.5,
+     "cotes_sur_centre": 0.19,
+     "ecart_timbre_db": 5.63,
+     "alertes": 0
+    },
+    "integrer": "lead.sound = \"pack:sel_techno:stab\" ; le pack sel_techno doit être installé avec le style (packs.yml, son court déjà dans la sélection), repli Plaits à écrire (\"|…\")."
+   },
+   "b": {
+    "sound": "lib:instrument_cordes_pizz:pizz",
+    "piste": 3,
+    "keys": [
+     24,
+     100
+    ],
+    "etiquette": "pizzicato instrument enregistré",
+    "mesures": {
+     "lufs": -7.7,
+     "cotes_sur_centre": 0.194,
+     "ecart_timbre_db": 5.58,
+     "alertes": 0
+    },
+    "integrer": "lead.sound = \"lib:instrument_cordes_pizz:pizz\" (tessiture 24-100) ; instrument à ajouter à instruments.json et à télécharger avec le style, repli Plaits à écrire."
+   }
+  },
+  "detroit": {
+   "avant": {
+    "sound": "Cloche FM",
+    "etiquette": "cloche son actuel",
+    "mesures": {
+     "lufs": -8.9,
+     "cotes_sur_centre": 0.187,
+     "ecart_timbre_db": null,
+     "alertes": 0
+    }
+   },
+   "a": {
+    "sound": "lib:instrument_cordes:cordes",
+    "piste": 3,
+    "keys": [
+     24,
+     100
+    ],
+    "etiquette": "cordes instrument enregistré",
+    "mesures": {
+     "lufs": -8.9,
+     "cotes_sur_centre": 0.162,
+     "ecart_timbre_db": 8.54,
+     "alertes": 0
+    },
+    "integrer": "lead.sound = \"lib:instrument_cordes:cordes\" (tessiture 24-100) ; instrument à ajouter à instruments.json et à télécharger avec le style, repli Plaits à écrire."
+   },
+   "b": {
+    "sound": "Stab métallique",
+    "piste": 1,
+    "etiquette": "stab synthé Plaits",
+    "mesures": {
+     "lufs": -8.9,
+     "cotes_sur_centre": 0.19,
+     "ecart_timbre_db": 4.1,
+     "alertes": 0
+    },
+    "integrer": "lead.sound = \"Stab métallique\" dans la recette (StyleRecipes.kt régénéré) ; son Plaits déjà dans l'appli, rien à télécharger."
+   }
+  }
+ },
+ "perdants": {
+  "house": [
+   {
+    "sound": "Rhodes FM",
+    "piste": 1,
+    "mesures": {
+     "lufs": -9.2,
+     "cotes_sur_centre": 0.276,
+     "ecart_timbre_db": 1.06,
+     "alertes": 0
+    },
+    "pourquoi": "Rhodes FM : timbre trop proche d'avant (1,1 dB)."
+   },
+   {
+    "sound": "Pluck",
+    "piste": 5,
+    "fx": [
+     {
+      "preset": "pluck_pingpong"
+     }
+    ],
+    "mesures": {
+     "lufs": -9.0,
+     "cotes_sur_centre": 0.419,
+     "ecart_timbre_db": 1.33,
+     "alertes": 0
+    },
+    "pourquoi": "Pluck + pluck_pingpong : piste 5, timbre proche (1,3 dB) malgré la largeur."
+   }
+  ],
+  "afro_house": [
+   {
+    "sound": "Essaim",
+    "piste": 1,
+    "mesures": {
+     "lufs": -9.9,
+     "cotes_sur_centre": 0.314,
+     "ecart_timbre_db": 1.91,
+     "alertes": 0
+    },
+    "pourquoi": "Essaim : timbre le moins éloigné (1,9 dB)."
+   },
+   {
+    "sound": "Orgue",
+    "piste": 5,
+    "fx": [
+     {
+      "insert": "CHORUS",
+      "reverb": 0.3,
+      "delay": 0.2
+     }
+    ],
+    "mesures": {
+     "lufs": -10.1,
+     "cotes_sur_centre": 0.337,
+     "ecart_timbre_db": 2.2,
+     "alertes": 0
+    },
+    "pourquoi": "Orgue + chorus : piste 5, derrière vibraphone et flûte (2,2 dB)."
+   }
+  ],
+  "disco": [
+   {
+    "sound": "lib:instrument_harpe:harpe",
+    "piste": 3,
+    "mesures": {
+     "lufs": -9.7,
+     "cotes_sur_centre": 0.383,
+     "ecart_timbre_db": 2.13,
+     "alertes": 0
+    },
+    "pourquoi": "Harpe : 2,1 dB mais même piste 3 que les cuivres (A) ; la machine à cordes (piste 1) passe en B."
+   },
+   {
+    "sound": "Cordes",
+    "piste": 5,
+    "fx": [
+     {
+      "preset": "wide_alive",
+      "reverb": 0.35
+     }
+    ],
+    "mesures": {
+     "lufs": -9.8,
+     "cotes_sur_centre": 0.402,
+     "ecart_timbre_db": 0.42,
+     "alertes": 0
+    },
+    "pourquoi": "Cordes + wide_alive : piste 5, presque identique à avant (0,4 dB)."
+   }
+  ],
+  "amapiano": [
+   {
+    "sound": "lib:instrument_piano_splendid:piano",
+    "piste": 3,
+    "mesures": {
+     "lufs": -9.2,
+     "cotes_sur_centre": 0.201,
+     "ecart_timbre_db": 0.94,
+     "alertes": 0
+    },
+    "pourquoi": "Piano Splendid : 0,9 dB, à égalité avec le pluck ; écarté pour garder deux pistes différentes de A."
+   },
+   {
+    "sound": "Piano électrique",
+    "piste": 5,
+    "fx": [
+     {
+      "insert": "CHORUS",
+      "delay": 0.25
+     }
+    ],
+    "mesures": {
+     "lufs": -9.2,
+     "cotes_sur_centre": 0.229,
+     "ecart_timbre_db": 0.33,
+     "alertes": 0
+    },
+    "pourquoi": "Piano électrique + chorus : piste 5, quasi identique à avant (0,3 dB)."
+   }
+  ],
+  "techno": [
+   {
+    "sound": "Voix robot",
+    "piste": 1,
+    "mesures": {
+     "lufs": -7.7,
+     "cotes_sur_centre": 0.208,
+     "ecart_timbre_db": 3.0,
+     "alertes": 0
+    },
+    "pourquoi": "Voix robot : 3,0 dB, moins loin que le stab et le pizz (5,6 dB)."
+   },
+   {
+    "sound": "Lead carré",
+    "piste": 5,
+    "fx": [
+     {
+      "preset": "crunch",
+      "delay": 0.25
+     }
+    ],
+    "mesures": {
+     "lufs": -7.5,
+     "cotes_sur_centre": 0.2,
+     "ecart_timbre_db": 2.27,
+     "alertes": 0
+    },
+    "pourquoi": "Lead carré + crunch : piste 5, 2,3 dB."
+   }
+  ],
+  "detroit": [
+   {
+    "sound": "Nappe d'accords",
+    "piste": 1,
+    "mesures": {
+     "lufs": -8.9,
+     "cotes_sur_centre": 0.195,
+     "ecart_timbre_db": 1.45,
+     "alertes": 0
+    },
+    "pourquoi": "Nappe d'accords : trop proche d'avant (1,5 dB)."
+   },
+   {
+    "sound": "Supersaw",
+    "piste": 5,
+    "fx": [
+     {
+      "preset": "space"
+     }
+    ],
+    "mesures": {
+     "lufs": -8.8,
+     "cotes_sur_centre": 0.348,
+     "ecart_timbre_db": 2.55,
+     "alertes": 0
+    },
+    "pourquoi": "Supersaw + space : piste 5, le plus large (0,35) mais 2,6 dB seulement."
+   }
+  ]
+ }
+}

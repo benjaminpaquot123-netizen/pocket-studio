@@ -156,6 +156,7 @@ import com.pocketstudio.model.renameScene
 import com.pocketstudio.model.moveScene
 import com.pocketstudio.model.SceneMove
 import com.pocketstudio.model.insertSongPart
+import com.pocketstudio.model.songEndPlace
 import com.pocketstudio.model.duplicateSongPart
 import com.pocketstudio.model.moveSongPart
 import com.pocketstudio.model.removeSongPart
@@ -310,6 +311,8 @@ data class ExportUi(
     val what: ExportWhat = ExportWhat.Loop,
     val whatChosen: Boolean = false,
     val format: ExportFormat = ExportFormat.Wav,
+    /** Tour 11 (B a): the format was picked in the Mix; « Partager » then starts from it rather than overwrite it. */
+    val formatChosen: Boolean = false,
     /** A short fade for the song, none for a loop, until the user picks; never on separate tracks. */
     val fade: ExportFade = ExportFade.None,
     val fadeChosen: Boolean = false,
@@ -3523,8 +3526,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         stageSongPart()
     }
 
-    /** Scene [scene] added at the end of the song. */
-    fun addSongPart(scene: Int) = insertSongPart(project.value.song.size, scene)
+    /** Scene [scene] added at the end of the song (before its « Fin », which stays last: tour 11, G4). */
+    fun addSongPart(scene: Int) = insertSongPart(project.value.songEndPlace(), scene)
 
     /**
      * Audit ultra round 1, n° 24 (seat B b: « seulement A », no way to a part B in the Mode simple): a new part at
@@ -3546,7 +3549,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         // Lot 6, U28 (seat F a #8): no song yet, the part shown loops alone: it becomes the song's first part, the new
         // one comes after it (B alone, then « + A » after it, was the song the other way round). An empty part stays out.
         val first = p.scene.takeIf { p.song.isEmpty() && p.allScenes.getOrNull(it)?.isEmpty == false }
-        val place = if (first != null) 1 else (at ?: p.song.size).coerceIn(0, p.song.size)
+        val place = if (first != null) 1 else (at ?: p.songEndPlace()).coerceIn(0, p.song.size)
         val following = songPlaying()
         val newPart: (Int) -> Int? = { k -> if (k >= place) k + 1 else k }
         // The new scene made (a copy, or an empty one) and placed in the song while it is the one shown (an empty scene
@@ -10908,7 +10911,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun setExportFormat(format: ExportFormat) {
-        _export.value = _export.value.copy(format = format)
+        _export.value = _export.value.copy(format = format, formatChosen = true)
     }
 
     fun setExportFade(fade: ExportFade) {
@@ -11165,17 +11168,25 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     private suspend fun packStem(app: Application, h: HeldStem, settings: ExportUi, count: Int, ceilingDb: Float, m4aCeiling: Float): File {
         val wav = h.wav
         val name = if (settings.format == ExportFormat.M4a) tr("Compression M4A") else tr("Conversion FLAC")
-        _export.value = _export.value.copy(stage = "$name (${h.index + 1}/$count)")
+        val stage = "$name (${h.index + 1}/$count)"
+        // Tour 11 (B a): the bar goes on from the renders' share to the end, file by file (from the encoder's thread: atomic).
+        fun packedBar(fraction: Float) {
+            val bar = PACKED_STEMS_RENDER_SHARE + (1f - PACKED_STEMS_RENDER_SHARE) * (h.index + fraction.coerceIn(0f, 1f)) / count
+            _export.update { it.copy(progress = maxOf(it.progress, bar)) }
+        }
+        _export.value = _export.value.copy(stage = stage)
+        packedBar(0f)
+        com.pocketstudio.app.export.ExportRun.progress(_export.value.progress, stage)
         val packed = File(wav.parentFile, wav.nameWithoutExtension + "." + settings.format.extension)
         try {
             if (settings.format == ExportFormat.Flac) {
-                withContext(Dispatchers.IO) { FlacEncoder.encode(wav, packed, { exportCancelled }) }
+                withContext(Dispatchers.IO) { FlacEncoder.encode(wav, packed, { exportCancelled }, ::packedBar) }
             } else {
                 val cancelled = { exportCancelled }
                 com.pocketstudio.app.export.M4aGuard.run(
                     withContext(Dispatchers.IO) { com.pocketstudio.app.rhythm.WavLength.peakDb(wav) },
                     render = { null },
-                    encode = { g -> withContext(Dispatchers.IO) { AacEncoder.encode(wav, packed, g, cancelled) } },
+                    encode = { g -> withContext(Dispatchers.IO) { AacEncoder.encode(wav, packed, g, cancelled, ::packedBar) } },
                     decodedPeak = { withContext(Dispatchers.IO) { decodedTruePeak(app, packed, cancelled) } },
                     mayGoOn = { it.kind != com.pocketstudio.app.export.M4aGuard.Step.Kind.Render },
                     maxDecodedDb = ceilingDb.toDouble(),
@@ -11188,6 +11199,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         } finally {
             wav.delete()
         }
+        packedBar(1f)
+        com.pocketstudio.app.export.ExportRun.progress(_export.value.progress, stage)
         return packed
     }
 
@@ -11495,6 +11508,9 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             val writtenRate = settings.pro.rateFor(settings.format, settings.cdRate)
             val writtenBits = settings.pro.bitsFor(settings.format, settings.limited, settings.bits16)
             val stems = settings.what == ExportWhat.Stems
+            // Tour 11 (B a): separate tracks in FLAC or M4A are packed once all are rendered: the renders fill the
+            // bar up to [PACKED_STEMS_RENDER_SHARE], the packing the rest (never a bar standing still for minutes).
+            val renderShare = if (stems && settings.format != ExportFormat.Wav) PACKED_STEMS_RENDER_SHARE else 1f
             // Lot E: the ceiling the file stays under (Master pro), an M4A's limiter 1 dB lower (its codec's headroom).
             val ceilingDb = p.mixer.pro?.ceilingDb ?: MASTER_CEILING_DBTP
             val m4aCeiling = ceilingDb + (AacEncoder.CEILING_DBTP - MASTER_CEILING_DBTP)
@@ -11539,7 +11555,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                             poll = launch {
                                 while (true) {
                                     val done = job.progress
-                                    _export.value = _export.value.copy(progress = (index + done) / renders.size)
+                                    _export.value = _export.value.copy(progress = renderShare * (index + done) / renders.size)
                                     com.pocketstudio.app.export.ExportRun.progress(_export.value.progress, _export.value.stage)
                                     // « Annuler » touched before this render began: it stops at once.
                                     if (exportCancelled) job.cancel()
@@ -11611,6 +11627,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                     }
                     // Lot E: separate tracks are packed once all are rendered, at one length (the longest).
                     if (stems) {
+                        _export.value = _export.value.copy(progress = renderShare * (index + 1) / renders.size)
                         held += HeldStem(index, wav)
                         return@forEachIndexed
                     }
@@ -11916,6 +11933,9 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     companion object {
         /** [com.pocketstudio.app.export.SharePrefs]' key for the format chosen in « Partager » (its only one). */
         private const val SHARE_FORMAT_KEY = "format"
+
+        /** Tour 11 (B a): the bar's share for the renders of separate tracks packed afterwards (FLAC, M4A). */
+        private const val PACKED_STEMS_RENDER_SHARE = 0.85f
         /** A microphone sample louder than this is the take's first sound (step 7b, an audio cell's bar line). */
         private const val MIC_ONSET = 0.02f
         /** [beforePress]'s key for a row or « ■ Tout » (a column's key is never empty). */

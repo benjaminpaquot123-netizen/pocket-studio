@@ -43,6 +43,11 @@ import java.time.Duration
 class LiveSongRecorder {
     private val app = ApplicationProvider.getApplicationContext<Application>()
 
+    /**
+     * The app's clock moves as the wait lasts (Robolectric's stands still otherwise). The tempo fit of a pack's
+     * loops and an instrument still being read wait on it (`delay`): with a still clock they never end, and a
+     * style whose pack has loops or a multizone instrument « waited too long » for its sounds, every time.
+     */
     private fun waitFor(what: String, seconds: Int = 60, condition: () -> Boolean) {
         val until = System.currentTimeMillis() + seconds * 1000L
         while (!condition()) {
@@ -107,7 +112,7 @@ class LiveSongRecorder {
                 val vm = ViewModelProvider(store, ViewModelProvider.AndroidViewModelFactory(app))[RhythmViewModel::class.java]
                 var loaded = false
                 CoroutineScope(Dispatchers.Main).launch { vm.awaitSoundsLoadedForTest(); loaded = true }
-                waitFor("the sounds of ${style.id}") { loaded }
+                waitFor("the sounds of ${style.id}", 300) { loaded }
                 val p = vm.project.value
                 sink.mark("SONG bpm=${p.tempoBpm} parts=${p.song.size}")
                 // The voices a measure renders alone (the mixer channel soloed in ps_live).
@@ -117,7 +122,7 @@ class LiveSongRecorder {
                 // S6 (G5): the live gain the export will use, found offline before ▶ (posted when found).
                 var drive = false
                 CoroutineScope(Dispatchers.Main).launch { vm.awaitLiveDriveForTest(); drive = true }
-                waitFor("the live gain of ${style.id}", 120) { drive }
+                waitFor("the live gain of ${style.id}", 300) { drive }
                 vm.liveDriveDb?.let { sink.mark("# live drive ${"%.2f".format(java.util.Locale.ROOT, it)} dB") }
                 // The sheet shows, a moment passes, then ▶ « Depuis le début » (the whole song: the bench
                 // hears the Intro too; « Écouter » itself starts 8 bars before the first Drop).

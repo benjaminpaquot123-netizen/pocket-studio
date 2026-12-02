@@ -14,13 +14,21 @@ object PackRefs {
         data class Pack(val packId: String, val sound: PackSound) : Source
     }
 
-    /** The sound [ref] ("pack:sound") names among [installed], null when its pack is not downloaded or has no such sound. */
+    /** The sound [ref] ("pack:sound", the sound a file, its stem or a library slug) names among [installed], null when its pack is not downloaded or has no such sound. */
     fun resolve(ref: String, installed: List<PackManifest>): Source.Pack? {
         val packId = ref.substringBefore(':', "").takeIf { it.isNotEmpty() } ?: return null
         val name = ref.substringAfter(':')
         val pack = installed.firstOrNull { it.id == packId } ?: return null
         val sound = pack.sounds.firstOrNull { it.file == name } ?: pack.sounds.firstOrNull { it.file.substringBeforeLast('.') == name }
+            ?: pack.sounds.firstOrNull { ofSlug(it, name) }
         return sound?.let { Source.Pack(pack.id, it) }
+    }
+
+    /** A library pack's sound of slug [slug]: its file is "<kind>_<slug>_NN.<ext>" (scripts/packs/library_pack.py). */
+    private fun ofSlug(sound: PackSound, slug: String): Boolean {
+        val stem = sound.file.substringBeforeLast('.')
+        val prefix = "${sound.kind}_${slug}_"
+        return stem.startsWith(prefix) && stem.length > prefix.length && stem.substring(prefix.length).all { it.isDigit() }
     }
 
     /**

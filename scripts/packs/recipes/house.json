@@ -108,13 +108,13 @@
    "rhythm": "..X-..x...X.x.....X-..x...X.x.....X-..x...X.x.....X-..x.X-..x.o.",
    "voicing": "rootless7",
    "octave": 3,
-   "sound": "gm:Acoustic Grand Piano",
+   "sound": "pack:sel_house:stab",
    "double": "octave"
   },
   "bass": {
    "pattern": "R-.R..O.R-.R..O.R-.R..O.R-.7..5.",
    "octave": 2,
-   "sound": "pack:juno:bass|Basse ronde",
+   "sound": "pack:sel_house:808|Basse ronde",
    "glide": false
   },
   "lead": {
@@ -279,14 +279,14 @@
    "rhythm": "..X..X....X..x....X..X....X-..x.",
    "voicing": "rootless9",
    "octave": 3,
-   "sound": "Piano FM",
+   "sound": "pack:sel_house:stab|Piano FM",
    "voice_lead": true,
    "double": "both"
   },
   "bass": {
    "pattern": "..R-..R-..R-.rO-..5-..R-..R-.r3-",
    "octave": 2,
-   "sound": "Basse ronde",
+   "sound": "pack:sel_house:808|Basse ronde",
    "glide": false
   },
   "lead": {
@@ -480,13 +480,13 @@
    "rhythm": "...X......X.....",
    "voicing": "seventh",
    "octave": 4,
-   "sound": "Orgue",
+   "sound": "pack:sel_house:stab|Orgue",
    "double": "octave"
   },
   "bass": {
    "pattern": "..Rr..Rr..Rr..RO..Rr..Rr..7r..5/..Rr..Rr..Rr..RO..Rr..3r..5r.O/R",
    "octave": 2,
-   "sound": "pack:tech_house:bass|Basse roulante",
+   "sound": "pack:sel_house:808|Basse roulante",
    "glide": true,
    "sub": true
   },
@@ -660,7 +660,7 @@
    "rhythm": "...X..X....X..X....X--....X-..x.",
    "voicing": "rootless7",
    "octave": 4,
-   "sound": "Rhodes FM",
+   "sound": "pack:sel_rnb:stab|Rhodes FM",
    "voice_lead": true,
    "double": "octave"
   },
@@ -820,7 +820,7 @@
    "rhythm": "...X......X.....",
    "voicing": "seventh",
    "octave": 3,
-   "sound": "Orgue",
+   "sound": "pack:sel_rnb:stab|Orgue",
    "double": "octave"
   },
   "bass": {
@@ -991,7 +991,7 @@
    "rhythm": "X---------------",
    "voicing": "seventh",
    "octave": 3,
-   "sound": "Machine à cordes"
+   "sound": "pack:sel_house:pad|Machine à cordes"
   },
   "bass": {
    "pattern": "R-......r.......",
@@ -1226,13 +1226,13 @@
    "rhythm": "X---------------",
    "voicing": "ninth",
    "octave": 3,
-   "sound": "Nappe chaude",
+   "sound": "pack:sel_house:pad|Nappe chaude",
    "double": "octave"
   },
   "bass": {
    "pattern": "..R-.R....R-.R-...R-.R....R-.5-.",
    "octave": 2,
-   "sound": "Basse pluck",
+   "sound": "pack:sel_house:808|Basse pluck",
    "glide": false,
    "sub": true
   },

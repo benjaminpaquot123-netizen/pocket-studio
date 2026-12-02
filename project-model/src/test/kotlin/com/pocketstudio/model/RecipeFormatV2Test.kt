@@ -8,6 +8,7 @@ import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
@@ -103,11 +104,14 @@ class RecipeFormatV2Test {
     /** Catalogues of test: a voice pack and an instrument open to recipes, a pack that is not. */
     private fun catalogues(): File {
         val dir = kotlin.io.path.createTempDirectory("catalogues").toFile().apply { deleteOnExit() }
+        // The real selection packs the shipped recipes name (sel_*), so the recipe under test still converts.
+        val selection = Json.parseToJsonElement(File("../scripts/packs/libraries.json").readText()).jsonObject["packs"]!!.jsonArray
+            .filter { it.jsonObject["id"]!!.jsonPrimitive.content.startsWith("sel_") }.joinToString("") { ", $it" }
         File(dir, "libraries.json").writeText(
             """{"sources": [], "packs": [
               {"id": "voix_test", "recipes": true, "rules": [{"slug": "yeah", "kind": "vocal"}, {"slug": "skrrt", "kind": "vocal"}]},
               {"id": "perc_test", "recipes": true, "rules": [{"slug": "shaker", "kind": "perc"}, {"slug": "doigts", "kind": "clap"}]},
-              {"id": "ferme", "rules": [{"slug": "x", "kind": "perc"}]}]}""",
+              {"id": "ferme", "rules": [{"slug": "x", "kind": "perc"}]}$selection]}""",
         )
         File(dir, "instruments.json").writeText(
             """{"sources": [], "instruments": [

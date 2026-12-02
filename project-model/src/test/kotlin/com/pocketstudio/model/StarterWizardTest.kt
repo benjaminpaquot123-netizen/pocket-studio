@@ -260,8 +260,9 @@ class StarterWizardTest {
             assertEquals(line.role.title, expected, p.drumsIn(line.role))
         }
         val (bass, pad, lead) = p.instrumentTracks
-        // The pop's chords are a piano: its track is named so (a beginner looks for « le piano »).
-        assertEquals(listOf("Basse", "Piano", "Lead"), listOf(bass.name, pad.name, lead.name))
+        // The pop's chords are now the chosen stab of the selection pack, no longer a piano: « Accords »
+        // (a beginner does not look for a piano that is not there; StyleRecipes falls back to the preset).
+        assertEquals(listOf("Basse", "Accords", "Lead"), listOf(bass.name, pad.name, lead.name))
         assertEquals(listOf(false, true, true, false), p.notesIn(bass.id))
         assertEquals(listOf(false, false, true, true), p.notesIn(pad.id))
         assertEquals(listOf(true, true, true, true), p.notesIn(lead.id))

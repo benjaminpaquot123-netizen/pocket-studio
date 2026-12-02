@@ -1,0 +1,219 @@
+<title>__TITLE__</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a listening sheet for one person, on a phone
+   IDEA the app's own mixer strips: graphite panels, orange for what is chosen
+   PICTURE each style is a strip of three takes, the chosen verdict lit
+   COLOUR graphite ground, white or slate panels, orange accent, green while playing
+   TYPE Inter 800 titles, Inter text
+   LAYOUT one column of style strips under a top bar holding « À écouter d'abord » and the copy button */
+:root{color-scheme:light dark;--bg:light-dark(#eceef1,#15171b);--panel:light-dark(#ffffff,#23262c);--edge:light-dark(#d5d9df,#363a42);--ink:light-dark(#17191d,#eef0f3);--soft:light-dark(#555b66,#a9b0bb);--acc:light-dark(#d9530b,#ff8a3d);--acc-ink:light-dark(#ffffff,#1a1205);--ok:light-dark(#178a44,#3ccf72);--no:light-dark(#b3261e,#ff7b72);--meh:light-dark(#8a6d00,#e3c14b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:20px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:860px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(28px,5vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px}
+.sub{color:var(--soft);margin:0}
+.top{display:grid;gap:14px;grid-template-columns:minmax(0,1fr) auto;align-items:end;margin-top:16px;background:var(--panel);border:1px solid var(--edge);border-radius:16px;padding:16px}
+.top h2{font-size:16px;margin:0 0 6px}
+.first{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.first a{display:inline-block;padding:8px 12px;border-radius:999px;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--ink);text-decoration:none;font-weight:600}
+button{font:inherit;cursor:pointer}
+.copy{min-height:44px;padding:10px 18px;border-radius:12px;border:0;background:var(--acc);color:var(--acc-ink);font-weight:800;white-space:nowrap}
+.copy:focus-visible,.pick button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#etat{color:var(--soft);font-size:14px;margin:8px 0 0;grid-column:1/-1}
+#notes-texte{grid-column:1/-1;width:100%;min-height:110px;font:14px/1.45 ui-monospace,monospace;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink);padding:10px}
+.style{margin-top:22px}
+.style h2{font-size:24px;font-weight:800;letter-spacing:-.01em;margin:0 0 10px}
+.son{background:var(--panel);border:1px solid var(--edge);border-radius:16px;padding:14px;margin-bottom:10px;display:grid;gap:10px;grid-template-columns:auto minmax(0,1fr)}
+.son.joue{border-color:var(--ok);box-shadow:0 0 0 2px color-mix(in srgb,var(--ok) 35%,transparent)}
+.tag{width:56px;height:56px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:20px;background:var(--bg);border:1px solid var(--edge)}
+.tag.avant{font-size:13px}
+.head{display:flex;flex-direction:column;justify-content:center}
+.head b{font-size:17px}
+.head span{color:var(--soft);font-size:14px}
+audio{grid-column:1/-1;width:100%;height:40px}
+.absent{grid-column:1/-1;color:var(--no);font-size:14px;margin:0}
+.pick{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pick button{min-height:44px;border-radius:10px;border:1px solid var(--edge);background:var(--bg);color:var(--ink);font-weight:600}
+.pick button[aria-pressed=true][data-v=garder]{background:var(--ok);border-color:var(--ok);color:#fff}
+.pick button[aria-pressed=true][data-v=bof]{background:var(--meh);border-color:var(--meh);color:#1a1405}
+.pick button[aria-pressed=true][data-v=non]{background:var(--no);border-color:var(--no);color:#fff}
+.note{grid-column:1/-1;width:100%;font:16px Inter,system-ui,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--edge);background:var(--bg);color:var(--ink)}
+@media(max-width:600px){.top{grid-template-columns:minmax(0,1fr)}.copy{width:100%}}
+</style>
+
+<div class="band"><div class="wrap">
+  <h1 id="titre"></h1>
+  <p class="sub">Écoute chaque son, puis choisis « garder », « bof » ou « non ». Une note si tu veux. Le même passage de 20 s, au même volume.</p>
+  <div class="top">
+    <div>
+      <h2>À écouter d'abord</h2>
+      <ul class="first" id="dabord"></ul>
+    </div>
+    <button class="copy" id="copier" type="button">Copier mes notes</button>
+    <p id="etat" role="status"></p>
+    <textarea id="notes-texte" readonly hidden aria-label="Texte de mes notes"></textarea>
+  </div>
+  <div id="styles"></div>
+</div></div>
+
+<script id="donnees" type="application/json">__DATA__</script>
+<script>
+{
+  const DATA = JSON.parse(document.getElementById('donnees').textContent);
+  const KEY = 'ecoute-' + DATA.lot;
+  const VERDICTS = [['garder', 'garder'], ['bof', 'bof'], ['non', 'non']];
+  let state = {};
+  let db = null;
+  const timers = {};
+
+  const say = t => { document.getElementById('etat').textContent = t; };
+  const loadLocal = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } };
+  const saveLocal = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+
+  function el(tag, attrs, text) {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function build() {
+    document.getElementById('titre').textContent = 'Écoute : ' + DATA.lot;
+    const first = document.getElementById('dabord');
+    for (const sid of DATA.d_abord) {
+      const st = DATA.styles.find(s => s.id === sid);
+      if (!st) continue;
+      const li = el('li');
+      li.appendChild(el('a', { href: '#style-' + sid }, st.nom));
+      first.appendChild(li);
+    }
+    const root = document.getElementById('styles');
+    for (const st of DATA.styles) {
+      const sec = el('section', { class: 'style', id: 'style-' + st.id });
+      sec.appendChild(el('h2', {}, st.nom));
+      for (const s of st.sons) {
+        const key = st.id + '-' + s.col;
+        const card = el('div', { class: 'son', 'data-cle': key });
+        card.appendChild(el('div', { class: 'tag' + (s.col === 'avant' ? ' avant' : '') }, s.titre));
+        const head = el('div', { class: 'head' });
+        head.appendChild(el('b', {}, s.col === 'avant' ? 'Le son actuel' : 'Proposition ' + s.titre));
+        head.appendChild(el('span', {}, s.etiquette));
+        card.appendChild(head);
+        if (s.present) {
+          const audio = el('audio', { controls: '', preload: 'none', src: s.mp3 });
+          audio.addEventListener('play', () => {
+            document.querySelectorAll('audio').forEach(a => { if (a !== audio) a.pause(); });
+            document.querySelectorAll('.son').forEach(c => c.classList.toggle('joue', c === card));
+          });
+          audio.addEventListener('pause', () => card.classList.remove('joue'));
+          card.appendChild(audio);
+        } else {
+          card.appendChild(el('p', { class: 'absent' }, 'Son pas encore rendu.'));
+        }
+        const pick = el('div', { class: 'pick', role: 'group', 'aria-label': 'Mon avis sur ' + st.nom + ' ' + s.titre });
+        for (const [v, label] of VERDICTS) {
+          const b = el('button', { type: 'button', 'data-v': v, 'aria-pressed': 'false' }, label);
+          b.addEventListener('click', () => choose(key, st.id, s.col, v));
+          pick.appendChild(b);
+        }
+        card.appendChild(pick);
+        const note = el('input', { class: 'note', type: 'text', id: 'note-' + key, placeholder: 'Une note (facultatif)', 'aria-label': 'Note pour ' + st.nom + ' ' + s.titre });
+        note.addEventListener('input', () => {
+          set(key, st.id, s.col, { note: note.value });
+          clearTimeout(timers[key]);
+          timers[key] = setTimeout(() => push(key), 700);
+        });
+        card.appendChild(note);
+        sec.appendChild(card);
+      }
+      root.appendChild(sec);
+    }
+  }
+
+  function paint() {
+    document.querySelectorAll('.son').forEach(card => {
+      const cur = state[card.dataset.cle] || {};
+      card.querySelectorAll('.pick button').forEach(b => b.setAttribute('aria-pressed', String(cur.choix === b.dataset.v)));
+      const note = card.querySelector('.note');
+      if (document.activeElement !== note) note.value = cur.note || '';
+    });
+  }
+
+  function set(key, style, col, patch) {
+    state[key] = Object.assign({ style: style, colonne: col, choix: '', note: '' }, state[key], patch);
+    saveLocal();
+  }
+
+  function choose(key, style, col, v) {
+    set(key, style, col, { choix: state[key] && state[key].choix === v ? '' : v });
+    paint();
+    push(key);
+  }
+
+  async function push(key) {
+    if (!db) return;
+    const s = state[key];
+    try {
+      await db.doc('choix/' + key).set({ style: s.style, colonne: s.colonne, choix: s.choix, note: s.note, quand: new Date().toISOString() });
+      say('Gardé dans la page.');
+    } catch (e) {
+      say('Gardé sur ce téléphone seulement.');
+    }
+  }
+
+  function notesText() {
+    const lines = ['Notes d\'écoute : ' + DATA.lot];
+    for (const st of DATA.styles) {
+      const parts = st.sons.map(s => {
+        const cur = state[st.id + '-' + s.col] || {};
+        let t = s.titre + ' (' + s.etiquette + ') = ' + (cur.choix || 'pas écouté');
+        if (cur.note) t += ' : « ' + cur.note + ' »';
+        return t;
+      });
+      lines.push(st.nom + ' : ' + parts.join(' ; '));
+    }
+    return lines.join('\n');
+  }
+
+  document.getElementById('copier').addEventListener('click', async () => {
+    const text = notesText();
+    const box = document.getElementById('notes-texte');
+    box.value = text;
+    box.hidden = false;
+    try {
+      await navigator.clipboard.writeText(text);
+      say('Copié. Colle-le dans la discussion.');
+    } catch (e) {
+      box.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e2) {}
+      say(ok ? 'Copié. Colle-le dans la discussion.' : 'Sélectionne le texte ci-dessous et copie-le.');
+    }
+  });
+
+  state = loadLocal();
+  build();
+  paint();
+
+  (async () => {
+    if (!window.claude || !window.claude.use) return;
+    try { db = await window.claude.use('db'); } catch (e) { db = null; }
+    if (!db) return;
+    db.collection('choix').onSnapshot(snap => {
+      for (const d of snap.docs) {
+        const v = d.data() || {};
+        if (typeof v.choix !== 'string') continue;
+        state[d.id] = { style: String(v.style || ''), colonne: String(v.colonne || ''), choix: v.choix, note: String(v.note || '') };
+      }
+      saveLocal();
+      paint();
+    }, () => say('Choix gardés sur ce téléphone seulement.'));
+  })();
+}
+</script>

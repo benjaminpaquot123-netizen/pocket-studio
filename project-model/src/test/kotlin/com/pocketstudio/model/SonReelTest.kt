@@ -133,7 +133,7 @@ class SonReelTest {
     /**
      * The sounds the app carries (app/build.gradle.kts, default-sounds:begin … end, "<pack>/<file> <sha256>"):
      * with the real packs, exactly what the styles play, file by file; without them (CI), packs the styles name and
- * files a style plays when the phone holds only the list.
+     * files a style plays when the phone holds only the list.
      */
     private fun checkDefaultSounds(defaults: Set<String>, real: List<PackManifest>?) {
         val lines = File("../app/build.gradle.kts").readLines()

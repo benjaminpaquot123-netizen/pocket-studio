@@ -1,0 +1,35 @@
+sev	famille	tuto	niveau	chapitre	langue	appareil	police	quoi
+grave	grille-cachee	techno	Pro	3	ar	foldable	200	aucune case de la grille visible dès l'arrivée sur l'étape, panneau replié
+grave	grille-cachee	techno	Facile	3	ar	foldable	200	aucune case de la grille visible dès l'arrivée sur l'étape, panneau replié
+grave	grille-cachee	techno	Pro	3	ar	phone360	200	aucune case de la grille visible dès l'arrivée sur l'étape, panneau replié
+finition	texte-coupe	techno	Pro	3	ar	phone360	200	texte coupé à l'écran : texte « 1 → » [coupé] @ 74,624
+grave	grille-cachee	techno	Facile	3	ar	phone360	200	aucune case de la grille visible dès l'arrivée sur l'étape, panneau replié
+banc	amenee-ratee	techno	Pro	3	de	foldable	200	le banc n'a pas pu ouvrir le chapitre : amenée tuto:techno:3 : le tuto repris n'est jamais venu
+banc	amenee-ratee	techno	Facile	3	de	foldable	200	le banc n'a pas pu ouvrir le chapitre : amenée tuto:techno:3 : le tuto repris n'est jamais venu
+grave	grille-cachee	techno	Pro	3	de	phone360	200	aucune case de la grille visible dès l'arrivée sur l'étape, panneau replié
+grave	grille-cachee	techno	Facile	3	de	phone360	200	aucune case de la grille visible dès l'arrivée sur l'étape, panneau replié
+finition	texte-coupe	techno	Facile	3	de	phone360	200	texte coupé à l'écran : texte « Du bist dran: Tippe beim Pad „Händeklatschen“ auf die gestrichelten Kästchen: Schläge 2 und 4 und das letzte Kästchen. » [coupé] @ 270,374
+banc	amenee-ratee	techno	Pro	3	fr	foldable	200	le banc n'a pas pu ouvrir le chapitre : amenée tuto:techno:3 : le tuto repris n'est jamais venu
+banc	amenee-ratee	techno	Facile	3	fr	foldable	200	le banc n'a pas pu ouvrir le chapitre : amenée tuto:techno:3 : le tuto repris n'est jamais venu
+banc	amenee-ratee	techno	Pro	3	fr	phone360	100	le banc n'a pas pu ouvrir le chapitre : amenée tuto:techno:3 : le tuto repris n'est jamais venu
+grave	grille-cachee	techno	Pro	3	fr	phone360	130	aucune case de la grille visible dès l'arrivée sur l'étape, panneau replié
+finition	texte-coupe	techno	Pro	3	fr	phone360	130	texte coupé à l'écran : texte « À toi : sur le pad « Clap », pose les temps 2 et 4, puis un fantôme : appui long sur la dernière case, puis « Force », « Doux ». » [coupé] @ 270,395
+grave	grille-cachee	techno	Pro	3	fr	phone360	200	aucune case de la grille visible dès l'arrivée sur l'étape, panneau replié
+grave	grille-cachee	techno	Facile	3	fr	phone360	200	aucune case de la grille visible dès l'arrivée sur l'étape, panneau replié
+finition	texte-coupe	techno	Facile	3	fr	phone360	200	texte coupé à l'écran : texte « À toi : sur le pad « Claquement de mains », touche les cases en pointillé : les temps 2 et 4, et la dernière case. » [coupé] @ 270,360
+grave	grille-cachee	techno	Pro	3	hi	foldable	200	aucune case de la grille visible dès l'arrivée sur l'étape, panneau replié
+finition	texte-coupe	techno	Pro	3	hi	foldable	200	texte coupé à l'écran : texte « तुम्हारी बारी: “Clap” पैड पर बीट 2 और 4 रखो, फिर एक घोस्ट हिट: आख़िरी खाने को देर तक दबाओ, फिर “वेलोसिटी”, “सॉफ़्ट”। » [coupé] @ 517,426
+grave	grille-cachee	techno	Facile	3	hi	foldable	200	aucune case de la grille visible dès l'arrivée sur l'étape, panneau replié
+finition	texte-coupe	techno	Facile	3	hi	foldable	200	texte coupé à l'écran : texte « तुम्हारी बारी: “ताली” पैड पर डॉटेड खाने दबाओ: बीट 2 और 4, और आख़िरी खाना। » [coupé] @ 517,426
+grave	grille-cachee	techno	Pro	3	hi	phone360	200	aucune case de la grille visible dès l'arrivée sur l'étape, panneau replié
+grave	grille-cachee	techno	Facile	3	hi	phone360	200	aucune case de la grille visible dès l'arrivée sur l'étape, panneau replié
+banc	amenee-ratee	techno	Pro	3	ja	foldable	130	le banc n'a pas pu ouvrir le chapitre : amenée tuto:techno:3 : le tuto repris n'est jamais venu
+banc	amenee-ratee	techno	Pro	3	ja	foldable	200	le banc n'a pas pu ouvrir le chapitre : amenée tuto:techno:3 : le tuto repris n'est jamais venu
+banc	amenee-ratee	techno	Facile	3	ja	foldable	200	le banc n'a pas pu ouvrir le chapitre : amenée tuto:techno:3 : le tuto repris n'est jamais venu
+banc	amenee-ratee	techno	Pro	3	ja	phone360	100	le banc n'a pas pu ouvrir le chapitre : amenée tuto:techno:3 : le tuto repris n'est jamais venu
+grave	grille-cachee	techno	Pro	3	ja	phone360	130	aucune case de la grille visible dès l'arrivée sur l'étape, panneau replié
+finition	texte-coupe	techno	Pro	3	ja	phone360	130	texte coupé à l'écran : texte « あなたの番：「クラップ」パッドで2拍目と4拍目に置き、ゴーストを1つ：最後のマスを長押しして「ベロシティ」、「ソフト」。 » [coupé] @ 270,404
+grave	grille-cachee	techno	Pro	3	ja	phone360	200	aucune case de la grille visible dès l'arrivée sur l'étape, panneau replié
+grave	consigne-depliee-cache-grille	techno	Facile	3	ja	phone360	200	après « Lire la suite », plus aucune case visible (8 avant) : la consigne couvre toute la grille
+finition	texte-coupe	techno	Facile	3	ja	phone360	200	texte coupé à l'écran : texte « あなたの番：「手拍子」パッドで、点線のマスをタップしよう：2拍目と4拍目、そして最後のマス。 » [coupé] @ 270,402
+finition	texte-coupe	techno	Facile	3	ja	phone360	200	texte coupé à l'écran : texte « • パッド：さわると音が鳴る四角。 » [coupé] @ 270,509

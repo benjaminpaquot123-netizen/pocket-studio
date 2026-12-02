@@ -1,0 +1,9 @@
+== validation.tsv: 0 lignes
+== text.tsv: 0 lignes
+== screen.tsv: 34 lignes
+  banc      amenee-ratee                     9
+  finition  texte-coupe                      9
+  grave     consigne-depliee-cache-grille    1
+  grave     grille-cachee                    15
+  graves par tuto: techno 16
+  graves par langue: ar 4, hi 4, fr 3, ja 3, de 2

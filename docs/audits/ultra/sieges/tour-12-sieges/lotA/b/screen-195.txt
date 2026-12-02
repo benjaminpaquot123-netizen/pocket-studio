@@ -1,0 +1,44 @@
+Écran 195 (900x1509)
+icône (dossier ouvert) ✓ « Mon morceau Sauvegardé » @ 319,42
+bouton « Simple » @ 680,42
+icône ● @ 768,42
+bouton ▶ « cette partie » @ 847,42
+bouton « 96  Tempo » @ 75,114
+icône « Refrain mesure 17/84 » ▾ @ 246,114
+bouton « ? » @ 855,114
+texte « Prêt à partager ? » @ 128,180
+bouton « ↓ La suite » @ 799,180
+champ « Nom du morceau » contenu « Mon morceau » @ 450,265
+icône ✕ @ 834,272
+texte « 3:30 » @ 66,352
+texte « 6 parties (avec les reprises : 11) » @ 273,357
+bouton ▶ «  Écouter » @ 778,379
+texte « Volume : −14,0, comme la musique en streaming (−14 LUFS, le niveau de Spotify et YouTube) » @ 352,399
+interrupteur « Renommer aussi le morceau » [coché] @ 450,480
+bouton « M4A · pour partager » [sélectionné] @ 157,579
+bouton « WAV · qualité max » @ 414,579
+bouton (trois points reliés) «   Partager » @ 450,675
+bouton (dossier) « Mes fichiers » › @ 428,777
+bouton « ? » @ 848,777
+texte « Exporte ton morceau Tuto fini : bravo ! · Facile » @ 363,867
+icône (liste) « Chapitres » @ 756,867
+icône ⌄ @ 843,867
+image (coupe) @ 42,966
+texte « Bravo, ton morceau est fini ! Tu peux tout réécouter et continuer à le changer. » @ 477,966
+bouton ▶ «  Écouter mon morceau » @ 450,1047
+bouton ↺ «  Recommencer le tuto » @ 450,1128
+bouton ✕ «  Fermer le tuto » @ 450,1209
+icône ↶ « Annuler » @ 121,1293
+image ↷ @ 279,1283
+bouton ▶ « le morceau » @ 444,1293
+texte « 96 Tempo » @ 615,1293
+icône ⋮ « Plus » @ 779,1293
+onglet (lignes et note) « Mon morceau » @ 85,1389
+onglet (quatre carrés) « Rythme » @ 268,1389
+onglet (touches de piano) « Clavier » @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Partager » [sélectionné] @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Noter » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode retours » @ 318,1479

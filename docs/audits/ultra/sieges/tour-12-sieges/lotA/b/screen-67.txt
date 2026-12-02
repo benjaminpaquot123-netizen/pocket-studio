@@ -1,0 +1,55 @@
+Écran 67 (900x1509)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 198,42
+bouton « Simple » @ 439,42
+icône ↶ @ 527,42
+icône ● @ 599,42
+bouton ▶ « cette partie » @ 678,42
+bouton ▶ « le morceau » @ 776,42
+icône ⋮ @ 855,42
+bouton « 96  Tempo » @ 75,114
+bouton « ? » @ 855,114
+bouton « 808 » ⋮ @ 74,186
+icône ♪ « Son » @ 197,186
+bouton + «  Piste » @ 335,186
+icône « Partie : A » ▾ @ 82,264
+texte « En rythme 50 % » @ 515,351
+texte « 100 % » @ 668,351
+texte « Effacer » @ 777,351
+bouton « Accords » @ 109,351
+bouton « Basse en fantôme » @ 296,351
+texte « 808 · mesure 1/8 » @ 397,417
+bouton « Copier » @ 790,432
+texte « Motif posé ! La suite se copie : » @ 213,444
+texte « mes. » @ 84,489
+bouton « 1 » @ 486,501
+bouton « 2 » [coupé] @ 853,501
+texte « Ré♯ » [coupé] @ 84,546
+texte « Ré » @ 84,580
+texte « Do♯ » @ 84,622
+texte « Do1 » @ 84,664
+texte « Si » @ 84,706
+texte « La♯ » @ 84,748
+texte « La » @ 84,790
+texte « Sol♯ » @ 84,832
+texte « Sol » @ 84,874
+texte « Fa♯ » @ 84,914
+dessin [coupé] @ 492,733
+texte « La basse 808 Chapitre 5/15 · Étape 3/3 · Facile » @ 363,981
+icône (liste) « Chapitres » @ 756,981
+icône ⌄ @ 843,981
+texte « À toi : recopie sur les mesures suivantes. » @ 255,1062
+texte « • Mesure : un tour du rythme, quatre temps ; on compte « 1, 2, 3, 4 ». » @ 332,1102
+texte « ▸ Pourquoi ? » @ 450,1140
+bouton ▶ «  Écouter l'exemple » @ 232,1200
+bouton (œil) «  Montre-moi » @ 667,1200
+icône ← «  Précédent » @ 107,1281
+icône « Suivant  » → @ 805,1281
+onglet (lignes et note) « Mon morceau » @ 85,1389
+onglet (quatre carrés) « Rythme » @ 268,1389
+onglet (touches de piano) « Clavier » [sélectionné] @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Partager » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Noter » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode retours » @ 318,1479

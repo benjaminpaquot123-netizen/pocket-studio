@@ -1,0 +1,48 @@
+Écran 190 (900x1509)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 319,42
+bouton « Simple » @ 680,42
+icône ● @ 768,42
+bouton ▶ « cette partie » @ 847,42
+bouton « 96  Tempo » @ 75,114
+icône « Refrain mesure 17/84 » ▾ @ 246,114
+bouton « ? » @ 855,114
+texte « Prêt à partager ? » @ 161,183
+bouton « ↓ La suite » @ 799,183
+champ « Nom du morceau » contenu « Mon morceau » @ 450,271
+icône ✕ @ 834,278
+texte « 3:30 » @ 66,358
+texte « 6 parties (avec les reprises : 11) » @ 273,363
+bouton ▶ «  Écouter » @ 778,385
+texte « Volume : −14,0, comme la musique en streaming (−14 LUFS, le niveau de Spotify et YouTube) » @ 352,405
+interrupteur « « Partager » renomme aussi le morceau « Mon projet 1 ». » [coché] @ 450,486
+bouton « Streaming » @ 235,576
+bouton « Club » @ 369,576
+bouton « Auto (style) » @ 511,576
+bouton « Désactivée » [sélectionné] @ 686,576
+bouton « ? » @ 797,576
+texte « Volume visé » @ 89,576
+texte (rond coché) « Tout est prêt : aucun solo oublié, aucune piste coupée. » @ 450,646
+bouton (clap de cinéma) «   Vidéo pour les réseaux · 30 s » @ 450,716
+bouton « M4A · pour partager » [sélectionné] @ 157,822
+bouton « WAV · qualité max » @ 414,822
+bouton (trois points reliés) «   Partager » @ 450,918
+bouton (dossier) « Mes fichiers Retrouver et partager : M4A, WAV, vidéo, .zip » › @ 428,1020
+bouton « ? » @ 848,1020
+icône (liste) « Chapitres » @ 756,1110
+texte « Exporte ton morceau Chapitre 15/15 · Étape 1/1 · Facile » @ 363,1110
+icône ⌃ @ 843,1110
+icône « À toi : partage ton morceau : l'appli en fait un fichier son. « M4A » fait un fichier léger pour tes amis, « WAV » garde la qualité studio. Lire » ⌃ @ 450,1209
+icône ↶ « Annuler » @ 121,1293
+image ↷ @ 279,1283
+bouton ▶ « le morceau » @ 444,1293
+texte « 96 Tempo » @ 615,1293
+icône ⋮ « Plus » @ 779,1293
+onglet (lignes et note) « Mon morceau » @ 85,1389
+onglet (quatre carrés) « Rythme » @ 268,1389
+onglet (touches de piano) « Clavier » @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Partager » [sélectionné] @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Noter » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode retours » @ 318,1479

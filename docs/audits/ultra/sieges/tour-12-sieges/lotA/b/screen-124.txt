@@ -1,0 +1,46 @@
+Écran 124 (900x1509)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 319,42
+bouton « Simple » @ 680,42
+icône ● @ 768,42
+bouton ▶ « cette partie » @ 847,42
+bouton « 96  Tempo » @ 75,114
+bouton « ? » @ 855,114
+bouton › « Accords Changer le son » [coupé] @ 300,148
+bouton ▶ « Écouter seule » [coupé] @ 672,145
+bouton « Mélodie Changer le son » › @ 300,221
+bouton ▶ « Écouter seule » @ 672,221
+icône (curseurs) @ 822,221
+titre « LE MORCEAU » [état « Déplié »] @ 154,350
+bouton « ? » @ 245,350
+texte « La ligne du temps met tes parties dans l'ordre, chacune avec sa durée en mesures. Ajoute-les dans l'ordre. » @ 450,411
+texte « Ajouter : » @ 83,465
+bouton « + A · Refrain » @ 141,528
+bouton « + B · Intro » @ 336,528
+bouton « + C · Couplet » @ 533,528
+bouton « + Nouvelle partie (copie de C · Couplet) » @ 279,609
+bouton « + Nouvelle partie vide » @ 673,609
+bouton (barres de son) «   Ce qui joue dans le morceau » @ 450,693
+texte « Construis tes parties Chapitre 10/15 · Étape 2/5 · Facile » @ 363,819
+icône (liste) « Chapitres » @ 756,819
+icône ⌄ @ 843,819
+image (coupe) @ 57,923
+texte « Bravo, c'est réussi ! » @ 192,909
+texte « Partie « Couplet » créée (copie de « Refrain ») : sans Maracas, Mélodie. » @ 416,937
+bouton ▶ «  Écouter ton résultat » @ 228,1206
+icône ← @ 57,1206
+bouton ▶ «  Écouter l'exemple » @ 490,1206
+bouton « Étape suivante  » → @ 735,1206
+icône ↶ « Annuler » @ 121,1293
+image ↷ @ 279,1283
+bouton ▶ « le morceau » @ 444,1293
+texte « 96 Tempo » @ 615,1293
+icône ⋮ « Plus » @ 779,1293
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 85,1389
+onglet (quatre carrés) « Rythme » @ 268,1389
+onglet (touches de piano) « Clavier » @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Partager » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Noter » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode retours » @ 318,1479

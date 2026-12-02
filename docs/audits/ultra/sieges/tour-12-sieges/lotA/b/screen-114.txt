@@ -1,0 +1,74 @@
+Écran 114 (900x1509)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 319,42
+bouton « Simple » @ 680,42
+icône ● @ 768,42
+bouton ▶ « cette partie » @ 847,42
+bouton « 96  Tempo » @ 75,114
+bouton « ? » @ 855,114
+bouton « 808 Changer le son » › [coupé] @ 300,177
+bouton ▶ « Écouter seule » [coupé] @ 672,174
+icône (curseurs) @ 822,171
+bouton « Accords Changer le son » › @ 300,279
+bouton ▶ « Écouter seule » @ 672,279
+icône (curseurs) @ 822,279
+bouton « Mélodie Changer le son » › @ 300,389
+bouton ▶ « Écouter seule » @ 672,389
+icône (curseurs) @ 822,389
+titre « LE MORCEAU » [état « Déplié »] @ 154,518
+bouton « ? » @ 245,518
+texte « La ligne du temps met tes parties dans l'ordre, chacune avec sa durée en mesures. Ajoute-les dans l'ordre. » [coupé] @ 450,559
+texte « Comprendre les parties Chapitre 9/15 · Étape 4/6 · Facile » @ 363,615
+icône (liste) « Chapitres » @ 756,615
+icône ⌄ @ 843,615
+image (rond coché) @ 36,693
+texte « Écoute le Pré-refrain : les timbales arrivent, puis un temps de silence. » @ 455,696
+texte « • Temps : chaque « 1, 2, 3, 4 » d'une mesure, là où on tape du pied. » @ 326,736
+texte « Énergie » @ 58,771
+texte « Intro » @ 50,864
+texte « 4 » @ 50,888
+texte « Couplet » @ 128,864
+texte « 8 » @ 128,888
+texte « Pré-refrain » @ 236,864
+texte « 4 » @ 236,888
+texte « Refrain » @ 378,864
+texte « 16 » @ 378,888
+texte « Post-refrain » @ 526,864
+texte « 4 » @ 526,888
+texte « Couplet » @ 640,864
+texte « 8 » @ 640,888
+texte « Pré-refrain » @ 748,864
+texte « 4 » @ 748,888
+texte « Refrain » @ 62,933
+texte « 8 » @ 62,957
+texte « Pont » @ 147,933
+texte « 8 » @ 146,957
+texte « Refrain » @ 268,933
+texte « 16 » @ 268,957
+texte « Fin » @ 371,933
+texte « 4 » @ 371,957
+texte «  Intro » @ 60,994
+texte «  Couplet » @ 153,994
+texte «  Pré-refrain » @ 279,994
+texte «  Refrain » @ 401,994
+texte «  Post-refrain » @ 525,994
+texte «  Pont » @ 637,994
+texte «  Fin » @ 708,994
+texte « Chaque nombre : la durée de la partie en mesures. » @ 251,1024
+texte « ▸ Pourquoi ? » @ 450,1062
+icône ← @ 57,1209
+bouton ▶ «  Écouter l'exemple » @ 294,1209
+bouton « Étape suivante  » → @ 604,1209
+icône ↶ « Annuler » @ 121,1293
+image ↷ @ 279,1283
+bouton ▶ « le morceau » @ 444,1293
+texte « 96 Tempo » @ 615,1293
+icône ⋮ « Plus » @ 779,1293
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 85,1389
+onglet (quatre carrés) « Rythme » @ 268,1389
+onglet (touches de piano) « Clavier » @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Partager » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Noter » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode retours » @ 318,1479

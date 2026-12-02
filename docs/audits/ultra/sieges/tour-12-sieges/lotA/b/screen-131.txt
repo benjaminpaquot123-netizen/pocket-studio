@@ -1,0 +1,45 @@
+Écran 131 (900x1509)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 319,42
+bouton « Simple » @ 680,42
+icône ● @ 768,42
+bouton ▶ « cette partie » @ 847,42
+bouton « 96  Tempo » @ 75,114
+bouton « ? » @ 855,114
+bouton › « Mélodie Changer le son » [coupé] @ 300,146
+titre « LE MORCEAU » [état « Déplié »] @ 154,236
+bouton « ? » @ 245,236
+texte « La ligne du temps met tes parties dans l'ordre, chacune avec sa durée en mesures. Ajoute-les dans l'ordre. » @ 450,297
+texte « Ajouter : » @ 83,351
+bouton « + A · Refrain » @ 141,414
+bouton « + B · Intro » @ 336,414
+bouton « + C · Couplet » @ 533,414
+bouton « + D · Pré-refrain » @ 160,495
+bouton « + E · Post-refrain » @ 411,495
+bouton « + F · Pont » @ 629,495
+bouton « + Nouvelle partie (copie de F · Pont) » @ 261,576
+bouton « + Nouvelle partie vide » @ 638,576
+bouton (barres de son) «   Ce qui joue dans le morceau » @ 450,660
+icône (liste) « Chapitres » @ 756,786
+texte « Range tes parties Chapitre 11/15 · Étape 1/2 · Facile » @ 363,786
+icône ⌄ @ 843,786
+texte « À toi : sous « Ajouter », touche dans l'ordre : Intro, Couplet, Pré-refrain, Refrain, Post-refrain, Couplet, Pré-refrain, Refrain, Pont, Refrain, et Intro pour finir. » @ 450,903
+texte « ▸ Pourquoi ? » @ 450,981
+bouton (doigt qui touche) «   Y aller » @ 450,1044
+bouton ▶ «  Écouter l'exemple » @ 232,1128
+bouton (œil) «  Montre-moi » @ 667,1128
+icône ← «  Précédent » @ 107,1209
+icône « Suivant  » → @ 805,1209
+icône ↶ « Annuler » @ 121,1293
+image ↷ @ 279,1283
+bouton ▶ « le morceau » @ 444,1293
+texte « 96 Tempo » @ 615,1293
+icône ⋮ « Plus » @ 779,1293
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 85,1389
+onglet (quatre carrés) « Rythme » @ 268,1389
+onglet (touches de piano) « Clavier » @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Partager » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Noter » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode retours » @ 318,1479

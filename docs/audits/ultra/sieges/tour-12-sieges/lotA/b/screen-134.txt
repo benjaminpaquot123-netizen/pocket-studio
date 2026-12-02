@@ -1,0 +1,57 @@
+Écran 134 (900x1509)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 319,42
+bouton « Simple » @ 680,42
+icône ● @ 768,42
+bouton ▶ « cette partie » @ 847,42
+bouton « 96  Tempo » @ 75,114
+icône « Intro mesure 1/16 » ▾ @ 239,114
+bouton « ? » @ 855,114
+bouton « Accords Changer le son » › [coupé] @ 300,171
+bouton ▶ « Écouter seule » [coupé] @ 672,168
+icône (curseurs) [coupé] @ 822,165
+bouton « Mélodie Changer le son » › @ 300,266
+bouton ▶ « Écouter seule » @ 672,266
+icône (curseurs) @ 822,266
+titre « LE MORCEAU » [état « Déplié »] @ 154,395
+bouton « ? » @ 245,395
+texte « Touche une partie pour régler sa longueur ; ▶ écoute le morceau à partir d'elle. » @ 402,442
+icône ▶ @ 78,510
+texte « B · Intro × 1  ·  8 mes. » @ 378,510
+icône − [désactivé] @ 678,510
+icône + @ 750,510
+icône ⋮ @ 822,510
+icône ▶ @ 78,606
+texte « C · Couplet × 1  ·  8 mes. » @ 378,606
+icône − [désactivé] @ 678,606
+icône + @ 750,606
+icône ⋮ @ 822,606
+texte « Ajouter : » @ 83,675
+bouton « + A · Refrain » @ 141,738
+bouton « + B · Intro » @ 336,738
+bouton « + C · Couplet » @ 533,738
+bouton « + D · Pré-refrain » @ 160,819
+bouton « + E · Post-refrain » @ 411,819
+bouton « + F · Pont » @ 629,819
+bouton « + Nouvelle partie (copie de F · Pont) » @ 261,900
+bouton « + Nouvelle partie vide » @ 638,900
+texte « − / + : répétitions. Gris : durée fixée (conseillée ou Live) ou 1 seule fois. » @ 362,961
+texte « 16 mesures · 0:40 » @ 450,999
+bouton « Accords du morceau B · Intro Si m  Sol  Ré  La  Si m  Sol  Ré  La C · Couplet Si m  Sol  Ré  La  Si m  Sol  Ré  La Touche pour changer les accords de tout le morceau. » [coupé] @ 450,1059
+icône (liste) « Chapitres » @ 756,1110
+texte « Range tes parties Chapitre 11/15 · Étape 1/2 · Facile » @ 363,1110
+icône ⌃ @ 843,1110
+icône « À toi : sous « Ajouter », touche dans l'ordre : Intro, Couplet, Pré-refrain, Refrain, Post-refrain, Couplet, Pré-refrain, Refrain, Pont, Refrain, et Intro pour finir. Lire » ⌃ @ 450,1209
+icône ↶ « Annuler » @ 121,1293
+image ↷ @ 279,1283
+bouton ▶ « le morceau » @ 444,1293
+texte « 96 Tempo » @ 615,1293
+icône ⋮ « Plus » @ 779,1293
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 85,1389
+onglet (quatre carrés) « Rythme » @ 268,1389
+onglet (touches de piano) « Clavier » @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Partager » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Noter » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode retours » @ 318,1479

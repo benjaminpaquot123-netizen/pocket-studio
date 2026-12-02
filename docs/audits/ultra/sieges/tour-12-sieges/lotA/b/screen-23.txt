@@ -1,0 +1,69 @@
+Écran 23 (900x1509)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 319,42
+bouton « Simple » @ 680,42
+icône ● @ 768,42
+bouton ▶ « cette partie » @ 847,42
+bouton « 96  Tempo » @ 75,114
+bouton « ? » @ 855,114
+icône « Partie : A » ▾ @ 82,180
+titre « PAS : GROSSE CAISSE 1 » [coupé, état « Déplié »] @ 348,226
+bouton « ? » [coupé] @ 353,226
+bouton « Tous les pads » [coupé] @ 762,228
+texte « Grosse caisse 1 · Encore 4 cases en pointillé ici » @ 303,300
+texte « 1 coup en trop ici (barré) » @ 450,366
+bouton « 1 » [état « vide, en pointillé : à toucher »] @ 90,433
+bouton [état « coup, force 100 %, barré : à enlever »] @ 192,433
+bouton [état « vide »] @ 294,433
+bouton [état « vide »] @ 397,433
+bouton « 2 » [état « vide, en pointillé : à toucher »] @ 500,433
+bouton [état « vide »] @ 603,433
+bouton [état « vide »] @ 706,433
+bouton [état « vide »] @ 809,433
+bouton « 3 » [état « vide, en pointillé : à toucher »] @ 90,514
+bouton [état « vide »] @ 192,514
+bouton [état « vide »] @ 294,514
+bouton [état « vide »] @ 397,514
+bouton « 4 » [état « vide, en pointillé : à toucher »] @ 500,514
+bouton [état « vide »] @ 603,514
+bouton [état « vide »] @ 706,514
+bouton [état « vide »] @ 809,514
+texte « tout » @ 152,600
+texte « 1/2 » @ 227,600
+texte « 1/4 » @ 302,600
+texte « ⇠ » @ 478,600
+texte « ⇢ » @ 553,600
+texte « Effacer » @ 641,600
+texte « Remplir » @ 77,600
+texte « Décalage » @ 394,600
+texte « Touche une case pour ajouter un coup, glisse le doigt pour en peindre plusieurs. Appui long sur un coup : force et roulements (×2 à ×8). » @ 450,675
+texte « Longueur » [coupé] @ 89,739
+bouton « 1 mesure » [coupé, sélectionné] @ 215,735
+bouton « 2 » [coupé] @ 330,735
+bouton « 3 » [coupé] @ 411,735
+bouton « 4 » [coupé] @ 492,735
+texte « Le kick Chapitre 2/15 · Étape 2/2 · Facile » @ 363,792
+icône (liste) « Chapitres » @ 756,792
+icône ⌄ @ 843,792
+texte « À toi : sur le pad du kick, touche les cases en pointillé. » @ 330,873
+texte « • Kick : la grosse caisse, le « boum » grave de la batterie. » @ 283,913
+texte « • Pad : un carré qu'on touche pour jouer un son. » @ 238,943
+texte « ▸ Pourquoi ? » @ 450,981
+bouton (doigt qui touche) «   Y aller » @ 450,1044
+bouton ▶ «  Écouter l'exemple » @ 232,1128
+bouton (œil) «  Montre-moi » @ 667,1128
+icône ← «  Précédent » @ 107,1209
+icône « Suivant  » → @ 805,1209
+icône ↶ « Annuler » @ 121,1293
+image ↷ @ 279,1283
+bouton ▶ « le morceau » @ 444,1293
+texte « 96 Tempo » @ 615,1293
+icône ⋮ « Plus » @ 779,1293
+onglet (lignes et note) « Mon morceau » @ 85,1389
+onglet (quatre carrés) « Rythme » [sélectionné] @ 268,1389
+onglet (touches de piano) « Clavier » @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Partager » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Noter » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode retours » @ 318,1479

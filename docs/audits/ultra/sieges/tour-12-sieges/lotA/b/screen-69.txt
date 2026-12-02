@@ -1,0 +1,53 @@
+Écran 69 (900x1509)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 198,42
+bouton « Simple » @ 439,42
+icône ↶ @ 527,42
+icône ● @ 599,42
+bouton ▶ « cette partie » @ 678,42
+bouton ▶ « le morceau » @ 776,42
+icône ⋮ @ 855,42
+bouton « 96  Tempo » @ 75,114
+bouton « ? » @ 855,114
+bouton « 808 » ⋮ @ 74,186
+icône ♪ « Son » @ 197,186
+bouton + «  Piste » @ 335,186
+icône « Partie : A » ▾ @ 82,264
+texte « En rythme 50 % » @ 515,351
+texte « 100 % » @ 668,351
+texte « Effacer » @ 777,351
+bouton « Accords » @ 109,351
+bouton « Basse en fantôme » @ 296,351
+texte « mes. » @ 84,408
+bouton « 1 » @ 486,420
+bouton « 2 » [coupé] @ 853,420
+texte « Ré♯ » [coupé] @ 84,465
+texte « Ré » @ 84,499
+texte « Do♯ » @ 84,541
+texte « Do1 » @ 84,583
+texte « Si » @ 84,625
+texte « La♯ » @ 84,667
+texte « La » @ 84,709
+texte « Sol♯ » @ 84,751
+texte « Sol » @ 84,793
+texte « Fa♯ » @ 84,835
+texte « Fa » @ 84,877
+texte « Mi » [coupé] @ 84,912
+dessin [coupé] @ 492,690
+texte « Les accords Chapitre 6/15 · Étape 1/3 · Facile » @ 363,975
+icône (liste) « Chapitres » @ 756,975
+icône ⌄ @ 843,975
+texte « Écoute les accords : des petits coups qui chaloupent avec la caisse claire. » @ 443,1056
+texte « • Accord : plusieurs notes jouées ensemble. » @ 221,1096
+texte « ▸ Pourquoi ? » @ 450,1134
+bouton ▶ «  Écouter l'exemple » @ 450,1197
+icône ← «  Précédent » @ 107,1281
+icône « Suivant  » → @ 805,1281
+onglet (lignes et note) « Mon morceau » @ 85,1389
+onglet (quatre carrés) « Rythme » @ 268,1389
+onglet (touches de piano) « Clavier » [sélectionné] @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Partager » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Noter » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode retours » @ 318,1479

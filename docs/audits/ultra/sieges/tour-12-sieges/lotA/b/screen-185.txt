@@ -1,0 +1,57 @@
+Écran 185 (900x1509)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 319,42
+bouton « Simple » @ 680,42
+icône ● @ 768,42
+bouton ▶ « cette partie » @ 847,42
+bouton « 96  Tempo » @ 75,114
+icône « Refrain mesure 17/84 » ▾ @ 246,114
+bouton « ? » @ 855,114
+bouton « ▶ Partie en boucle » @ 404,192
+bouton « ↺ Tout à zéro » @ 671,192
+texte « Mix » @ 48,193
+texte «  · Mon projet 1 » @ 148,193
+bouton « ? » @ 239,192
+bouton « ? » @ 545,192
+texte « À toi : monte ce qui doit s'entendre, baisse ce qui gêne. Touche ▶ pour écouter une piste seule. » @ 453,282
+bouton « Batterie ▸ » [état « fermé »] @ 75,375
+curseur [état « Normal », à 80 %, poignée @ 84,469] @ 84,552
+texte « Normal » @ 84,709
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 55,769
+bouton ▶ @ 109,759
+texte « 808 » @ 216,375
+curseur [état « Normal », à 80 %, poignée @ 216,469] @ 216,552
+texte « Normal » @ 216,709
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 190,769
+bouton ▶ @ 241,759
+texte « Accords » @ 339,375
+curseur [état « Normal », à 80 %, poignée @ 339,469] @ 339,552
+texte « Normal » @ 339,709
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 313,769
+bouton ▶ @ 364,759
+texte « Mélodie » @ 462,375
+curseur [état « Normal », à 80 %, poignée @ 462,469] @ 462,552
+texte « Normal » @ 462,709
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 436,769
+bouton ▶ @ 487,759
+texte « Sortie » @ 597,375
+curseur [état « −6 », à 60 %, poignée @ 597,524] @ 597,552
+texte « Lance ▶ » @ 597,729
+texte « Aucun conseil pour l'instant : règle à l'oreille. » @ 254,864
+icône (liste) « Chapitres » @ 756,1110
+texte « Le mix : les volumes Chapitre 14/15 · Étape 1/1 · Facile » @ 363,1110
+icône ⌃ @ 843,1110
+icône « À toi : dans l'onglet « Mix », baisse un peu les curseurs « Accords » et « Mélodie ». Sous le curseur, « Normal » devient « −1 ». Lire » ⌃ @ 450,1209
+icône ↶ « Annuler » @ 121,1293
+image ↷ @ 279,1283
+bouton ▶ « le morceau » @ 444,1293
+texte « 96 Tempo » @ 615,1293
+icône ⋮ « Plus » @ 779,1293
+onglet (lignes et note) « Mon morceau » @ 85,1389
+onglet (quatre carrés) « Rythme » @ 268,1389
+onglet (touches de piano) « Clavier » @ 451,1389
+onglet (curseurs) « Mix » [sélectionné] @ 633,1389
+onglet (trois points reliés) « Partager » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Noter » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode retours » @ 318,1479

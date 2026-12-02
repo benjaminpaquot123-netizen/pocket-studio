@@ -1,0 +1,7 @@
+Écran 193 (900x1509)
+texte « Partager mon morceau · Mon-morceau-20261202-182432.m4a » @ 450,575
+bouton « WhatsApp » @ 450,642
+bouton « Messages » @ 450,714
+bouton « Gmail » @ 450,786
+bouton « Drive » @ 450,858
+bouton « Files » @ 450,930

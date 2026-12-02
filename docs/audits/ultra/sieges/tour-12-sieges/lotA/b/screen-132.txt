@@ -1,0 +1,47 @@
+Écran 132 (900x1509)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 319,42
+bouton « Simple » @ 680,42
+icône ● @ 768,42
+bouton ▶ « cette partie » @ 847,42
+bouton « 96  Tempo » @ 75,114
+bouton « ? » @ 855,114
+bouton « 808 Changer le son » › @ 300,211
+bouton ▶ « Écouter seule » @ 672,211
+icône (curseurs) @ 822,211
+bouton « Accords Changer le son » › @ 300,321
+bouton ▶ « Écouter seule » @ 672,321
+icône (curseurs) @ 822,321
+bouton « Mélodie Changer le son » › @ 300,431
+bouton ▶ « Écouter seule » @ 672,431
+icône (curseurs) @ 822,431
+titre « LE MORCEAU » [état « Déplié »] @ 154,560
+bouton « ? » @ 245,560
+texte « La ligne du temps met tes parties dans l'ordre, chacune avec sa durée en mesures. Ajoute-les dans l'ordre. » @ 450,621
+texte « Ajouter : » @ 83,675
+bouton « + A · Refrain » @ 141,738
+bouton « + B · Intro » @ 336,738
+bouton « + C · Couplet » @ 533,738
+bouton « + D · Pré-refrain » @ 160,819
+bouton « + E · Post-refrain » @ 411,819
+bouton « + F · Pont » @ 629,819
+bouton « + Nouvelle partie (copie de F · Pont) » @ 261,900
+bouton « + Nouvelle partie vide » @ 638,900
+bouton (barres de son) «   Ce qui joue dans le morceau » @ 450,984
+icône (liste) « Chapitres » @ 756,1110
+texte « Range tes parties Chapitre 11/15 · Étape 1/2 · Facile » @ 363,1110
+icône ⌃ @ 843,1110
+icône « À toi : sous « Ajouter », touche dans l'ordre : Intro, Couplet, Pré-refrain, Refrain, Post-refrain, Couplet, Pré-refrain, Refrain, Pont, Refrain, et Intro pour finir. Lire » ⌃ @ 450,1209
+icône ↶ « Annuler » @ 121,1293
+image ↷ @ 279,1283
+bouton ▶ « le morceau » @ 444,1293
+texte « 96 Tempo » @ 615,1293
+icône ⋮ « Plus » @ 779,1293
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 85,1389
+onglet (quatre carrés) « Rythme » @ 268,1389
+onglet (touches de piano) « Clavier » @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Partager » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Noter » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode retours » @ 318,1479

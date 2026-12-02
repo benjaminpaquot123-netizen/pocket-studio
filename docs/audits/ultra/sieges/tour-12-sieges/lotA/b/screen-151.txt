@@ -1,0 +1,78 @@
+Écran 151 (900x1509)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 319,42
+bouton « Simple » @ 680,42
+icône ● @ 768,42
+bouton ▶ « cette partie » @ 847,42
+bouton « 96  Tempo » @ 75,114
+icône « Pré-refrain mesure 13/84 » ▾ @ 246,114
+bouton « ? » @ 855,114
+icône « Partie : D · Pré-refrain » ▾ @ 148,180
+titre « PAS : BORD DE CAISSE · PRÉ-REFRAIN » [coupé, état « Déplié »] @ 348,226
+bouton « ? » [coupé] @ 505,226
+bouton « Tous les pads » [coupé] @ 762,228
+texte « Mesure » @ 79,301
+bouton « ? » @ 137,300
+texte « ◀ » @ 204,300
+bouton « 1 » @ 285,300
+bouton « 2 » @ 366,300
+bouton « 3 » @ 447,300
+bouton « 4 » [sélectionné] @ 528,300
+texte « ▶ » [désactivé] @ 609,300
+bouton « Suivre » @ 711,300
+texte « Mesure 4/4 » @ 113,368
+texte « Bord de caisse » @ 134,397
+bouton « 1 » [état « vide »] @ 90,469
+bouton [état « vide »] @ 192,469
+bouton [état « vide »] @ 294,469
+bouton [état « vide »] @ 397,469
+bouton « 2 » [état « vide »] @ 500,469
+bouton [état « vide »] @ 603,469
+bouton [état « vide »] @ 706,469
+bouton [état « vide »] @ 809,469
+bouton « 3 » [état « vide »] @ 90,550
+bouton [état « vide »] @ 192,550
+bouton [état « coup, force 60 % »] @ 294,550
+bouton [état « coup, force 70 % »] @ 397,550
+bouton « 4 » [état « coup, force 80 % »] @ 500,550
+bouton [état « coup, force 90 % »] @ 603,550
+bouton [état « vide »] @ 706,550
+bouton [état « vide »] @ 809,550
+texte « tout » @ 152,636
+texte « 1/2 » @ 227,636
+texte « 1/4 » @ 302,636
+texte « ⇠ » @ 478,636
+texte « ⇢ » @ 553,636
+texte « Effacer » @ 641,636
+texte « Remplir » @ 77,636
+texte « Décalage » @ 394,636
+texte « Vider · Mesure 4 » @ 138,708
+texte « Touche une case pour ajouter un coup, glisse le doigt pour en peindre plusieurs. Appui long sur un coup : force et roulements (×2 à ×8). » @ 450,783
+texte « Longueur » @ 89,858
+bouton « 1 mesure » @ 215,858
+bouton « 2 » @ 330,858
+bouton « 3 » @ 411,858
+bouton « 4 » [sélectionné] @ 492,858
+titre « SON DU PAD » [état « Déplié »] @ 151,975
+bouton « ? » @ 239,975
+texte « Bord de caisse (synthétisé) » @ 450,1024
+bouton (notes sur une pile) «  Changer le son » [coupé] @ 450,1056
+icône (liste) « Chapitres » @ 756,1110
+texte « Les transitions Chapitre 12/15 · Étape 1/3 · Facile » @ 363,1110
+icône ⌃ @ 843,1110
+image (œil) @ 51,1209
+texte « Arrêter » @ 825,1209
+texte « Voilà. Je remets comme avant… » @ 424,1209
+icône ↶ « Annuler » @ 121,1293
+image ↷ @ 279,1283
+bouton ▶ « le morceau » @ 444,1293
+texte « 96 Tempo » @ 615,1293
+icône ⋮ « Plus » @ 779,1293
+onglet (lignes et note) « Mon morceau » @ 85,1389
+onglet (quatre carrés) « Rythme » [sélectionné] @ 268,1389
+onglet (touches de piano) « Clavier » @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Partager » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Noter » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode retours » @ 318,1479

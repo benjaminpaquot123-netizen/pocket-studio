@@ -1,0 +1,57 @@
+Écran 99 (900x1509)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 198,42
+bouton « Simple » @ 439,42
+icône ↶ @ 527,42
+icône ● @ 599,42
+bouton ■ « cette partie » @ 678,42
+bouton ■ « le morceau » @ 776,42
+icône ⋮ @ 855,42
+bouton « 96  Tempo » @ 75,114
+icône (flèches en boucle) « A mesure 1/8 » [désactivé] @ 223,114
+bouton « ? » @ 855,114
+bouton « 808 » @ 55,186
+bouton « Accords Orgue » @ 172,186
+bouton « Mélodie Son court » ⋮ @ 334,186
+icône ♪ « Son » @ 483,186
+bouton + «  Piste » @ 621,186
+icône « Partie : A » ▾ @ 82,264
+texte « En rythme 50 % » @ 515,351
+texte « 100 % » @ 668,351
+texte « Effacer » @ 777,351
+bouton « Accords » @ 109,351
+bouton « Basse en fantôme » @ 296,351
+texte « mes. » @ 84,408
+bouton « 2 » @ 486,420
+bouton « 3 » [coupé] @ 853,420
+texte « Ré♯ » [coupé] @ 84,463
+texte « Ré » @ 84,490
+texte « Do♯ » @ 84,524
+texte « Do4 » @ 84,558
+texte « Si » @ 84,592
+texte « La♯ » @ 84,626
+texte « La » @ 84,660
+texte « Sol♯ » @ 84,694
+texte « Sol » @ 84,728
+texte « Fa♯ » @ 84,762
+texte « Fa » @ 84,796
+texte « Mi » @ 84,829
+dessin [coupé] @ 492,649
+icône (liste) « Chapitres » @ 756,894
+texte « Ta première partie : le Refrain Chapitre 8/15 · Étape 1/2 · Facile » @ 363,894
+icône ⌄ @ 843,894
+texte « Écoute ta boucle quelques secondes, puis l'exemple. » @ 323,975
+texte « • Boucle : un passage qui se répète sans s'arrêter. » @ 250,1015
+texte « ▸ Pourquoi ? » @ 450,1053
+bouton ■ «   Arrêter » @ 450,1116
+bouton ▶ «  Écouter l'exemple » @ 450,1200
+icône ← «  Précédent » @ 107,1281
+icône « Suivant  » → @ 805,1281
+onglet (lignes et note) « Mon morceau » @ 85,1389
+onglet (quatre carrés) « Rythme » @ 268,1389
+onglet (touches de piano) « Clavier » [sélectionné] @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Partager » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Noter » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode retours » @ 318,1479

@@ -1,0 +1,72 @@
+Écran 145 (900x1509)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 319,42
+bouton « Simple » @ 680,42
+icône ● @ 768,42
+bouton ▶ « cette partie » @ 847,42
+bouton « 96  Tempo » @ 75,114
+icône « Intro mesure 1/84 » ▾ @ 239,114
+bouton « ? » @ 855,114
+texte « Touche une partie pour régler sa longueur ; ▶ écoute le morceau à partir d'elle. » @ 402,166
+icône ▶ @ 78,234
+texte « B · Intro 4 mes. » @ 378,234
+icône − [désactivé] @ 678,234
+icône + [désactivé] @ 750,234
+icône ⋮ @ 822,234
+icône ▶ @ 78,330
+texte « C · Couplet 8 mes. » @ 378,330
+icône − [désactivé] @ 678,330
+icône + [désactivé] @ 750,330
+icône ⋮ @ 822,330
+icône ▶ @ 78,426
+texte « D · Pré-refrain 4 mes. » @ 378,426
+icône − [désactivé] @ 678,426
+icône + [désactivé] @ 750,426
+icône ⋮ @ 822,426
+icône ▶ @ 78,522
+texte « A · Refrain 16 mes. » @ 378,522
+icône − [désactivé] @ 678,522
+icône + [désactivé] @ 750,522
+icône ⋮ @ 822,522
+icône ▶ @ 78,618
+texte « E · Post-refrain 4 mes. » @ 378,618
+icône − [désactivé] @ 678,618
+icône + [désactivé] @ 750,618
+icône ⋮ @ 822,618
+icône ▶ @ 78,714
+texte « C · Couplet 8 mes. » @ 378,714
+icône − [désactivé] @ 678,714
+icône + [désactivé] @ 750,714
+icône ⋮ @ 822,714
+icône ▶ @ 78,810
+texte « D · Pré-refrain 4 mes. » @ 378,810
+icône − [désactivé] @ 678,810
+icône + [désactivé] @ 750,810
+icône ⋮ @ 822,810
+icône ▶ @ 78,904
+texte « A · Refrain 8 mes. » @ 378,904
+icône − [désactivé] @ 678,906
+icône + [désactivé] @ 750,906
+icône ⋮ @ 822,906
+texte « Range tes parties Chapitre 11/15 · Fait · Facile » @ 363,993
+icône (liste) « Chapitres » @ 756,993
+icône ⌄ @ 843,993
+image (coupe) @ 57,1110
+texte « Bravo, chapitre fini ! » @ 194,1083
+texte « Écoute ton morceau tel qu'il est maintenant, puis passe au chapitre suivant : « Les transitions ». » @ 475,1125
+icône ← @ 57,1209
+bouton ▶ «  Écouter mon morceau » @ 294,1209
+bouton « Chapitre suivant  » → @ 613,1209
+icône ↶ « Annuler » @ 121,1293
+image ↷ @ 279,1283
+bouton ▶ « le morceau » @ 444,1293
+texte « 96 Tempo » @ 615,1293
+icône ⋮ « Plus » @ 779,1293
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 85,1389
+onglet (quatre carrés) « Rythme » @ 268,1389
+onglet (touches de piano) « Clavier » @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Partager » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Noter » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode retours » @ 318,1479

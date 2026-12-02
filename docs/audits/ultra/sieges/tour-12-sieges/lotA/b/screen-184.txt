@@ -1,0 +1,69 @@
+Écran 184 (900x1509)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 319,42
+bouton « Simple » @ 680,42
+icône ● @ 768,42
+bouton ▶ « cette partie » @ 847,42
+bouton « 96  Tempo » @ 75,114
+icône « Refrain mesure 17/84 » ▾ @ 246,114
+bouton « ? » @ 855,114
+icône « Partie : A · Refrain » ▾ @ 128,180
+texte « Mesure » [coupé] @ 79,224
+bouton « ? » [coupé] @ 137,227
+texte « ◀ » [désactivé, coupé] @ 204,231
+bouton « 1 » [coupé, sélectionné] @ 285,228
+bouton « 2 » [coupé] @ 366,228
+texte « ▶ » [coupé] @ 447,231
+bouton « Suivre » [coupé] @ 549,228
+texte « Mesure 1/2 » @ 110,284
+texte « Cymbale » @ 104,313
+bouton « 1 » [état « coup, force 100 % »] @ 90,385
+bouton [état « vide »] @ 192,385
+bouton [état « vide »] @ 294,385
+bouton [état « vide »] @ 397,385
+bouton « 2 » [état « vide »] @ 500,385
+bouton [état « vide »] @ 603,385
+bouton [état « vide »] @ 706,385
+bouton [état « vide »] @ 809,385
+bouton « 3 » [état « vide »] @ 90,466
+bouton [état « vide »] @ 192,466
+bouton [état « vide »] @ 294,466
+bouton [état « vide »] @ 397,466
+bouton « 4 » [état « vide »] @ 500,466
+bouton [état « vide »] @ 603,466
+bouton [état « vide »] @ 706,466
+bouton [état « vide »] @ 809,466
+texte « Remplir » @ 77,552
+texte « tout » @ 152,552
+texte « 1/2 » @ 227,552
+texte « 1/4 » @ 302,552
+texte « Décalage » @ 394,552
+texte « ⇠ » @ 478,552
+texte « ⇢ » @ 553,552
+texte « Effacer » @ 641,552
+texte « Vider · Mesure 1 » @ 136,624
+texte « Touche une case pour ajouter un coup, glisse le doigt pour en peindre plusieurs. Appui long sur un coup : force et roulements (×2 à ×8). » @ 450,699
+icône (liste) « Chapitres » @ 756,786
+texte « Le mix : les volumes Chapitre 14/15 · Étape 1/1 · Facile » @ 363,786
+icône ⌄ @ 843,786
+texte « À toi : dans l'onglet « Mix », baisse un peu les curseurs « Accords » et « Mélodie ». Sous le curseur, « Normal » devient « −1 ». » @ 450,885
+texte « • Accord : plusieurs notes jouées ensemble. » @ 221,943
+texte « ▸ Pourquoi ? » @ 450,981
+bouton (doigt qui touche) «   Y aller » @ 450,1044
+bouton ▶ «  Écouter l'exemple » @ 232,1128
+bouton (œil) «  Montre-moi » @ 667,1128
+icône ← «  Précédent » @ 107,1209
+icône « Suivant  » → @ 805,1209
+icône ↶ « Annuler » @ 121,1293
+image ↷ @ 279,1283
+bouton ▶ « le morceau » @ 444,1293
+texte « 96 Tempo » @ 615,1293
+icône ⋮ « Plus » @ 779,1293
+onglet (lignes et note) « Mon morceau » @ 85,1389
+onglet (quatre carrés) « Rythme » [sélectionné] @ 268,1389
+onglet (touches de piano) « Clavier » @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Partager » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Noter » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode retours » @ 318,1479

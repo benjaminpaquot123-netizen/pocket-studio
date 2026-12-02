@@ -117,6 +117,7 @@ import com.pocketstudio.model.hasOwnFx
 import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.sceneLabel
 import com.pocketstudio.ui.MonoStyle
+import com.pocketstudio.ui.LinkRow
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.pillColors
 import com.pocketstudio.ui.NeonCard
@@ -1470,10 +1471,11 @@ internal fun PadSoundCard(project: Project, lane: Int, ui: PadSoundUi, actions: 
                         Icon(Icons.Filled.Mic, contentDescription = null); com.pocketstudio.ui.WholeWordsText(tr(" Micro"), maxLines = 1)
                     }
                 }
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(tr("Pack sur les pads suivants :"), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.weight(1f))
-                    TextButton(onClick = { actions.dismissSampleError(); actions.importFolder() }, modifier = Modifier.testTag("import_folder")) { Text(tr("Dossier")) }
-                    TextButton(onClick = { actions.dismissSampleError(); actions.importZip() }, modifier = Modifier.testTag("import_zip")) { Text(".zip") }
+                // Tour 10, mo27: each opens the phone's files, so each is a link row (rule 12 of docs/DESIGN.md), side by side.
+                Text(tr("Pack sur les pads suivants :"), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    LinkRow(tr("Dossier"), onClick = { actions.dismissSampleError(); actions.importFolder() }, modifier = Modifier.weight(1f).testTag("import_folder"), icon = Icons.Filled.FolderOpen)
+                    LinkRow(".zip", onClick = { actions.dismissSampleError(); actions.importZip() }, modifier = Modifier.weight(1f).testTag("import_zip"), icon = Icons.Filled.FolderOpen)
                 }
                 // Resampling replaces the pad's sound with the whole mix: asked first, never by surprise.
                 var capture by rememberSaveable { mutableIntStateOf(0) }

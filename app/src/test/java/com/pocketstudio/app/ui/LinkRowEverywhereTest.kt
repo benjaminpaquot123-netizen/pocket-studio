@@ -32,7 +32,8 @@ import java.io.File
  * Hands-on audit, chantier 2 (G3, rule 12 of docs/DESIGN.md « Un lien a l'air d'un lien »): what opens something else is
  * the shared `LinkRow` (a filled row, its icon, its title, the chevron ›), never an orange sentence in a bare TextButton.
  * The places the audit lists: « Mes fichiers », « Autres fichiers », « Sauvegarder le morceau en .zip », « Exporter les
- * notes en MIDI » (the export card), « Importer un projet (.zip) » (Mes projets), « Changer le son » (the Mode simple's tracks).
+ * notes en MIDI » (the export card), « Importer un projet (.zip) » (Mes projets), « Changer le son » (the Mode simple's tracks);
+ * tour 10, mo27: « Ce qui joue » (a part's sheet), « Voir ses sons » (a pack in the library), « Dossier » and « .zip » (the pad's sound).
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h2400dp")
@@ -79,7 +80,12 @@ class LinkRowEverywhereTest {
             val at = s.indexOf("\"$tag")
             return at > 0 && "LinkRow(" in s.substring((at - 600).coerceAtLeast(0), at)
         }
-        val others = listOf("ProjectsScreen.kt" to "project_import", "AppSpaces.kt" to "simple_track_").filterNot { (f, t) -> drawnByLinkRow(f, t) }
+        // Tour 10, mo27: what opens another sheet or a file picker on the part's sheet, the library and the pad's card.
+        val others = listOf(
+            "ProjectsScreen.kt" to "project_import", "AppSpaces.kt" to "simple_track_",
+            "PartSheet.kt" to "part_what_plays_", "LibraryScreen.kt" to "library_show_",
+            "RhythmScreen.kt" to "import_folder", "RhythmScreen.kt" to "import_zip",
+        ).filterNot { (f, t) -> drawnByLinkRow(f, t) }
         assertTrue("Not a LinkRow: $others", others.isEmpty())
     }
 

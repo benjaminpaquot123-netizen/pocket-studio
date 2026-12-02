@@ -1707,3 +1707,4 @@
 - 2026-12-02 06 h 40 : lot CAP à 14,22 $ (seuil 2 $) : les lots suivants restent étroits (une zone, 8 défauts au plus, fichiers exacts) ; retour arrière : revenir à 8-15 défauts si le coût retombe sous 2 $.
 - 2026-12-02 08 h 45 : lot SCEN-TAB ouvert pour un seul défaut (sous le minimum de 6) : test instable revenu 4 fois, il bloque chaque paquet ; retour arrière : aucun.
 - 2026-12-02 : SCEN-TAB a coûté 10,14 $ pour un « bloqué » (cause introuvable). Choix : ne plus relancer d'Opus sur ce flake ; proposer Fable à Benjamin, sinon un petit lot « trace CI » seulement. Retour arrière : rouvrir un lot Opus avec les 3 pistes du rapport.
+- 2026-12-02 : TOM a coûté 4,79 $ (> 2 $) pour un seul défaut sur base partagée. Choix : garder des lots étroits mais regrouper les défauts d'une même zone. Retour arrière : lots à un défaut si la zone est instable.

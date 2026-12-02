@@ -1,0 +1,35 @@
+Écran 120 (588x1278)
+dessin @ 294,36
+texte « Bass » @ 255,108
+texte « Close » @ 516,108
+bouton « 2. Multiband OTT » [coupé] @ 294,172
+icône ⏻ @ 312,239
+icône ⌃ @ 384,239
+icône ⌄ [désactivé] @ 456,239
+icône ✕ @ 528,239
+bouton ✕ «   Close the effects list » @ 294,317
+texte « Tap the effects you want: they are added one after another, in order. » @ 294,386
+texte « Distortion & colour » @ 120,437
+bouton + « Equaliser » @ 109,497
+bouton + « Saturation » @ 293,497
+bouton + « Bitcrusher » @ 114,572
+bouton + « Parametric EQ » @ 322,572
+bouton + « Old vinyl » @ 105,647
+bouton + « Walkie-talkie » @ 300,647
+bouton + « Distortion » @ 111,722
+bouton + « Audible bass » @ 311,722
+texte « Filters & movement » @ 122,782
+bouton + « Chorus » @ 98,842
+bouton + « Filter » @ 243,842
+bouton + « Flanger » @ 390,842
+bouton + « Phaser » @ 96,917
+bouton + « Tremolo » @ 257,917
+bouton + « Wah-wah » @ 431,917
+bouton + « Auto-pan » @ 109,992
+bouton + « Wobble » @ 279,992
+texte « Space » @ 56,1052
+bouton + « Widener » @ 103,1112
+bouton + « Echo » @ 254,1112
+bouton + « Ping-pong echo » @ 445,1112
+bouton + « Reverb » @ 96,1187
+texte « Dynamics » @ 76,1247

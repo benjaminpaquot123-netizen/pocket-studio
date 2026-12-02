@@ -1,0 +1,71 @@
+Écran 190 (588x1278)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 147,42
+texte « Pro » @ 321,42
+bouton « F » ▾ @ 396,42
+icône ● @ 471,42
+bouton ▶ « this part » @ 543,42
+bouton « 140  BPM » @ 73,114
+icône (flèches en boucle) « Drop 2 bar 2/8 » ▾ @ 218,114
+bouton (flèches en boucle) [état « off »] @ 462,114
+bouton « ? » @ 543,114
+onglet « Drums 16 pads » [sélectionné] @ 76,183
+onglet « Vocals Microphone » @ 236,183
+onglet « Remix Split » @ 389,183
+bouton « Bass Synth » @ 507,183
+image → @ 577,184
+texte « Part: F · Drop 2 » @ 95,243
+texte « Rim » @ 77,278
+bouton « 1 » [état « empty »] @ 70,347
+bouton [état « empty »] @ 133,347
+bouton [état « empty »] @ 197,348
+bouton [état « empty »] @ 261,348
+bouton « 2 » [état « empty »] @ 325,348
+bouton [état « empty »] @ 389,348
+bouton [état « empty »] @ 453,348
+bouton [état « empty »] @ 517,348
+bouton « 3 » [état « empty »] @ 70,426
+bouton [état « empty »] @ 133,426
+bouton [état « empty »] @ 197,427
+bouton [état « empty »] @ 261,427
+bouton « 4 » [état « empty »] @ 325,427
+bouton [état « empty »] @ 389,427
+bouton [état « empty »] @ 453,427
+bouton [état « empty »] @ 517,427
+bouton « Hits » [sélectionné] @ 87,512
+bouton « Rolls » @ 189,512
+bouton « Pan » @ 290,512
+bouton « Pitch » @ 392,512
+bouton « Velocity » [coupé] @ 497,512
+texte « all » @ 109,596
+texte « 1/2 » @ 184,596
+texte « 1/4 » @ 259,596
+texte « ⇠ » @ 388,596
+texte « ⇢ » @ 463,596
+texte « Fill » @ 56,596
+texte « Shift » @ 328,596
+texte « Clear » @ 81,668
+texte « Clear · Bar 2 » [désactivé] @ 199,668
+texte « Tap a cell to add a hit, slide your finger to paint several. Long press on a hit: strength and rolls (×2 to ×8). » @ 294,743
+texte « Length » @ 76,817
+bouton « 1 bar » [coupé] @ 167,812
+bouton « 2 » [coupé, sélectionné] @ 261,812
+bouton « 3 » [coupé] @ 342,812
+bouton « 4 » [coupé] @ 423,812
+icône (liste) « Chapters » @ 447,879
+texte « Transitions Chapter 13/17 · Step 3/3 · Pro » @ 210,879
+icône ⌃ @ 531,879
+icône « Your turn: in the “Drop 2” part, add a hit on the percussion pad: Drop 2 no longer sounds quite like the Drop. Read » ⌃ @ 294,978
+icône ↶ « Undo » @ 72,1062
+icône ↷ « Redo » [désactivé] @ 180,1062
+bouton ■ « the song » @ 288,1062
+texte « 140 Tempo » @ 402,1062
+icône (trois points reliés) « Share » @ 516,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sounds » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « More » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

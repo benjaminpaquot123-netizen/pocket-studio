@@ -1,0 +1,42 @@
+Écran 118 (588x1278)
+dessin @ 294,36
+texte « Bass » @ 255,108
+texte « Close » @ 516,108
+bouton « Muted » @ 81,189
+bouton « Solo » @ 198,189
+texte « Volume » @ 253,258
+texte « +0.0 dB » @ 523,258
+curseur [état « +0.0 dB », à 80 %, poignée @ 452,327] @ 294,327
+texte « Pan » @ 45,400
+bouton « ? » @ 87,399
+texte « Centre » @ 530,399
+curseur [état « Centre », à 50 %, poignée @ 294,472] @ 294,472
+bouton (barres de son) «  What's playing » @ 156,559
+bouton (courbe) «  Curves » @ 432,559
+texte « Effects » @ 59,625
+texte « Effects in place: 2 of 8 » @ 138,670
+icône ⏻ @ 312,727
+icône ⌃ [désactivé] @ 384,727
+icône ⌄ @ 456,727
+icône ✕ @ 528,727
+bouton « 1. Distortion » @ 150,727
+bouton « 2. Multiband OTT » @ 294,805
+icône ⏻ @ 312,877
+icône ⌃ @ 384,877
+icône ⌄ [désactivé] @ 456,877
+icône ✕ @ 528,877
+bouton + «   Add an effect » @ 294,955
+bouton « ? » @ 237,1027
+texte « Ready-made vibes » @ 120,1028
+bouton « For: Bass » [sélectionné] @ 96,1097
+bouton ★ « Favourites » @ 268,1097
+bouton « Ambience » @ 444,1097
+bouton « Colour » [coupé] @ 547,1097
+texte « Style: » @ 50,1181
+bouton « Acid » @ 134,1181
+bouton « Techno » @ 254,1181
+bouton « DnB » @ 372,1181
+bouton « Dubstep » @ 494,1181
+bouton « Fat bass » [coupé, sélectionné] @ 91,1259
+bouton « Growl » [coupé] @ 223,1259
+bouton « Dubstep wob » [coupé] @ 379,1259

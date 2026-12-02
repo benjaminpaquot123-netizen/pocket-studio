@@ -1,0 +1,44 @@
+Écran 235 (588x1278)
+icône (dossier ouvert) ✓ « My song Saved » @ 186,42
+texte « Pro » @ 399,42
+icône ● @ 471,42
+bouton ▶ « this part » @ 543,42
+bouton « 140  BPM » @ 73,114
+icône (flèches en boucle) « Build-up bar 2/4 » ▾ @ 227,114
+bouton (flèches en boucle) [état « off »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+texte « Opens (bright) or closes (muffled) the sound: the filter sweep. » [coupé] @ 402,149
+bouton (curseurs) «  Show the setting » @ 192,200
+bouton « Loop » [sélectionné] @ 104,281
+bouton « Per part » @ 229,281
+bouton « Song » @ 354,281
+texte « The same curve on every turn of the loop (64 steps). » @ 293,339
+texte « To change this setting over part of the song (louder at the start…), choose “Song”. » @ 294,389
+texte « Smooth » @ 374,461
+bouton (pinceau) « Draw » [sélectionné] @ 117,461
+bouton (courbe) « Line » @ 248,461
+icône (loupe −) [désactivé] @ 90,539
+icône (loupe +) @ 190,539
+texte « ×1 » @ 140,539
+texte « Draw with your finger; a double tap erases a point. “Smooth” evens out a shaky line, “Undo” takes it back. » @ 294,638
+texte « 18.0 kHz » @ 94,712
+texte « 849 Hz » @ 97,802
+icône (liste) « Chapters » @ 447,879
+texte « Effects Chapter 14/17 · Step 3/3 · Pro » @ 210,879
+icône ⌃ @ 531,879
+icône « Your turn: automate the filter “Cutoff” of the “Chords” track on the Build-up: “Automate a setting”, “Chords”, “Filter (sweep)”, then “Per part”, and draw a curve rising from the start to the end of the Build-up. Read » ⌃ @ 294,978
+icône ↶ « Undo » @ 72,1062
+icône ↷ « Redo » [désactivé] @ 180,1062
+bouton ■ « the song » @ 288,1062
+texte « 140 Tempo » @ 402,1062
+icône (trois points reliés) « Share » @ 516,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sounds » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « More » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

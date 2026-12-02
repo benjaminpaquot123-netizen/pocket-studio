@@ -1,0 +1,36 @@
+Écran 202 (588x1278)
+— au-dessus : dialogue —
+image (rond coché) @ 179,48
+texte « Well done, you did it! » @ 314,48
+— dessous —
+texte « Effects · pad 3 (Dubstep · Snare) » @ 294,84
+texte « Tap a vibe to try it: you can always go back with Undo. » @ 294,181
+texte « Keep your finger on a vibe to hear it; let go and your sound comes back. » @ 294,245
+bouton « ? » @ 248,305
+texte « XY pad, up-down: » @ 134,305
+bouton « Space » [sélectionné] @ 107,375
+bouton « Dirt » @ 216,375
+bouton « Motion » @ 328,375
+texte « ↑ Distant » @ 294,435
+texte « ← Dark » @ 156,720
+texte « ↓ Dry » @ 294,720
+texte « Bright → » @ 431,720
+texte « Slide your finger to mangle the sound live. Double tap: back to the original sound. » @ 294,771
+curseur [état « Neutral », à 50 %, poignée @ 112,849] @ 112,849
+texte « Colour » @ 112,903
+texte « Neutral » @ 111,928
+curseur [état « 0 », à 0 %, poignée @ 215,849] @ 233,849
+texte « Dirt » @ 233,903
+texte « 0 » @ 233,928
+curseur [état « 0 », à 0 %, poignée @ 336,849] @ 354,849
+texte « Motion » @ 354,903
+texte « 0 » @ 354,928
+curseur [état « 0 », à 0 %, poignée @ 458,849] @ 476,849
+texte « Space » @ 476,903
+texte « 0 » @ 476,928
+texte « Shared reverb and echo » @ 172,969
+texte « Chords ✓ · Snare ✓ » @ 154,1021
+texte « reverb send » @ 269,1050
+texte « 36% » @ 503,1050
+curseur [état « 36% », à 36 %, poignée @ 235,1101] @ 294,1101
+texte « Close » @ 489,1206

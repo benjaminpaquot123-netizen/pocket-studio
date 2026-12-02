@@ -1,0 +1,15 @@
+Écran 8 (588x1278)
+icône ← @ 60,48
+texte « I'm learning » @ 198,48
+texte « You make the whole song yourself, step by step: I explain and I check. » @ 294,135
+texte « Choose your style » @ 131,204
+bouton « UK Garage 132 BPM » → [coupé] @ 294,279
+bouton « Drum & bass 174 BPM » → @ 294,383
+bouton « Jump-up DnB 174 BPM » → @ 294,497
+bouton « Dubstep 140 BPM » → @ 294,611
+bouton « Minimal 128 BPM » → @ 294,725
+bouton « Gabber 175 BPM » → @ 294,839
+bouton « Afro house 122 BPM » → @ 294,953
+bouton « Speed garage 130 BPM » → @ 294,1067
+bouton « Amapiano 112 BPM » → @ 294,1181
+bouton → « Disco / funk 116 BPM » [coupé] @ 294,1254

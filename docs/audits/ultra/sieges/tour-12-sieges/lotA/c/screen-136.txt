@@ -1,0 +1,49 @@
+Écran 136 (588x1278)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 147,42
+texte « Pro » @ 321,42
+bouton « A » ▾ @ 396,42
+icône ● @ 471,42
+bouton ▶ « this part » @ 543,42
+bouton « 140  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Vocals Microphone » [coupé] @ 41,186
+onglet « Remix Split » @ 129,186
+bouton « Bass Synth » @ 247,186
+bouton « Sub Pure » @ 353,186
+bouton « Chords Pad » ⋮ @ 487,186
+image ← @ 10,187
+image → @ 577,187
+texte « Part: A » @ 55,249
+texte « bar » @ 69,282
+bouton « 1 » @ 321,294
+dessin [coupé] @ 69,330
+dessin @ 69,345
+dessin @ 69,368
+dessin @ 69,391
+dessin @ 69,414
+dessin [coupé] @ 321,376
+texte « The bell Chapter 8/17 · Step 2/2 · Pro » @ 210,474
+icône (liste) « Chapters » @ 447,474
+icône ⌄ @ 531,474
+texte « Example skipped without listening. » @ 192,552
+texte « Your turn: create the Melody track (“FM bell”, “Dub echo” effect): 3 notes in bar 1, E, G and the grinding F, a bar of silence, then “Copy to the next bars”. » @ 294,648
+texte « ▸ Why? » @ 294,744
+bouton ⊕ «   Create the Melody track » @ 294,807
+bouton ▶ «  Listen to the example » @ 154,894
+bouton (œil) «  Show me » @ 433,894
+icône ← «  Previous » @ 101,978
+icône « Next  » → @ 508,978
+icône ↶ « Undo » @ 72,1062
+icône ↷ « Redo » [désactivé] @ 180,1062
+bouton ▶ « the song » @ 288,1062
+texte « 140 Tempo » @ 402,1062
+icône (trois points reliés) « Share » @ 516,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sounds » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « More » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

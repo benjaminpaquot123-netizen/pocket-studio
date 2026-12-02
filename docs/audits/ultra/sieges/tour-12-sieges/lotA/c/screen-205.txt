@@ -1,0 +1,32 @@
+Écran 205 (588x1278)
+texte « Effects · pad 3 (Dubstep · Snare) » @ 294,84
+texte « XY pad, up-down: » @ 134,188
+bouton « ? » @ 248,188
+bouton « Space » [sélectionné] @ 107,258
+bouton « Dirt » @ 216,258
+bouton « Motion » @ 328,258
+texte « ↑ Distant » @ 294,318
+texte « ← Dark » @ 156,603
+texte « ↓ Dry » @ 294,603
+texte « Bright → » @ 431,603
+texte « Slide your finger to mangle the sound live. Double tap: back to the original sound. » @ 294,654
+curseur [état « Neutral », à 50 %, poignée @ 112,732] @ 112,732
+texte « Colour » @ 112,786
+texte « Neutral » @ 111,811
+curseur [état « 0 », à 0 %, poignée @ 215,732] @ 233,732
+texte « Dirt » @ 233,786
+texte « 0 » @ 233,811
+curseur [état « 0 », à 0 %, poignée @ 336,732] @ 354,732
+texte « Motion » @ 354,786
+texte « 0 » @ 354,811
+curseur [état « 0 », à 0 %, poignée @ 458,732] @ 476,732
+texte « Space » @ 476,786
+texte « 0 » @ 476,811
+texte « Shared reverb and echo » @ 172,852
+texte « reverb send » @ 269,897
+texte « 36% » @ 512,897
+curseur [état « 36% », à 36 %, poignée @ 235,963] @ 294,963
+texte « echo send » @ 276,1038
+texte « 0% » @ 510,1038
+curseur [état « 0% », à 0 %, poignée @ 72,1089] @ 294,1089
+texte « Close » @ 489,1206

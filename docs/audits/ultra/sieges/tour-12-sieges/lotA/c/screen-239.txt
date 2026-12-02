@@ -1,0 +1,49 @@
+Écran 239 (588x1278)
+icône (dossier ouvert) ✓ « My song Saved » @ 186,42
+texte « Pro » @ 399,42
+icône ● @ 471,42
+bouton ▶ « this part » @ 543,42
+bouton « 140  BPM » @ 73,114
+icône (flèches en boucle) « Build-up bar 3/4 » ▾ @ 227,114
+bouton (flèches en boucle) [état « off »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+bouton (curseurs) «  Show the setting » [coupé] @ 180,167
+bouton « Loop » @ 92,236
+bouton « Per part » [sélectionné] @ 217,236
+bouton « Song » @ 342,236
+texte « Steps of part C (each part has its own). » @ 220,294
+texte « Smooth » @ 362,353
+bouton (pinceau) « Draw » @ 105,353
+bouton (courbe) « Line » [sélectionné] @ 236,353
+icône (loupe −) [désactivé] @ 78,431
+icône (loupe +) @ 178,431
+texte « ×1 » @ 128,431
+texte « Line: tap the start then the end (or slide from one to the other); a straight ramp joins them. » @ 294,530
+texte « 18.0 kHz » @ 82,604
+texte « 849 Hz » @ 85,694
+texte « 40 Hz » @ 91,785
+texte « bar » [coupé] @ 81,827
+texte « 1 » [coupé] @ 133,826
+texte « 2 » [coupé] @ 240,826
+texte « 3 » [coupé] @ 345,826
+texte « 4 » [coupé] @ 450,826
+icône (liste) « Chapters » @ 447,879
+texte « Effects Chapter 14/17 · Done · Pro » @ 210,879
+icône ⌃ @ 531,879
+icône (coupe) « Well done, chapter finished! » @ 195,978
+icône « Next chapter » → @ 468,978
+icône ↶ « Undo » @ 72,1062
+icône ↷ « Redo » [désactivé] @ 180,1062
+bouton ■ « the song » @ 288,1062
+texte « 140 Tempo » @ 402,1062
+icône (trois points reliés) « Share » @ 516,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sounds » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « More » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

@@ -1,0 +1,52 @@
+Écran 23 (588x1278)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 147,42
+texte « Pro » @ 321,42
+bouton « A » ▾ @ 396,42
+icône ● @ 471,42
+bouton ▶ « this part » @ 543,42
+bouton « 140  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Drums 16 pads » [sélectionné] @ 76,183
+onglet « Vocals Microphone » @ 236,183
+onglet « Remix Split » @ 389,183
+bouton + «  Track » [coupé] @ 511,183
+image → @ 577,184
+texte « Part: A » @ 55,243
+bouton « Kick FX » @ 84,324
+bouton « Kick 2 » @ 224,324
+bouton « Snare FX » @ 364,324
+bouton « Snare 2 » @ 504,324
+bouton « Clap FX » @ 84,414
+bouton « Hi-hat L 30 » @ 224,414
+bouton « Open hi-hat R 30 » @ 364,414
+bouton « Low tom » @ 504,414
+bouton « Mid tom R 45 » @ 84,504
+bouton « High tom » @ 224,504
+bouton « Rim FX R 50 » @ 364,504
+bouton « Cowbell » @ 504,504
+bouton « Cymbal FX R 40 » [coupé] @ 84,588
+bouton « Shaker L 50 » [coupé] @ 224,588
+bouton « Conga » [coupé] @ 364,588
+bouton « Zap » [coupé] @ 504,588
+texte « The kick Chapter 2/17 · Step 2/3 · Pro » @ 210,672
+icône (liste) « Chapters » @ 447,672
+icône ⌄ @ 531,672
+texte « Listen to the dubstep kick alone: few hits, each one weighs a lot. » @ 294,771
+texte « ▸ Why? » @ 294,831
+bouton ▶ «  Listen to the example » @ 294,894
+icône ← «  Previous » @ 101,978
+icône « Next  » → @ 508,978
+icône ↶ « Undo » @ 72,1062
+icône ↷ « Redo » [désactivé] @ 180,1062
+bouton ▶ « the song » @ 288,1062
+texte « 140 Tempo » @ 402,1062
+icône (trois points reliés) « Share » @ 516,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sounds » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « More » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

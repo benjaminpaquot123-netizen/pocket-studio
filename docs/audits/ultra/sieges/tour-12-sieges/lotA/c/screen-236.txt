@@ -1,0 +1,43 @@
+Écran 236 (588x1278)
+icône (dossier ouvert) ✓ « My song Saved » @ 186,42
+texte « Pro » @ 399,42
+icône ● @ 471,42
+bouton ▶ « this part » @ 543,42
+bouton « 140  BPM » @ 73,114
+icône (flèches en boucle) « Build-up bar 3/4 » ▾ @ 227,114
+bouton (flèches en boucle) [état « off »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+bouton (curseurs) «  Show the setting » [coupé] @ 180,167
+bouton « Loop » @ 92,236
+bouton « Per part » [sélectionné] @ 217,236
+bouton « Song » @ 342,236
+texte « Steps of part C (each part has its own). » @ 220,294
+texte « To change this setting over part of the song (louder at the start…), choose “Song”. » @ 294,344
+bouton (pinceau) « Draw » [sélectionné] @ 105,416
+bouton (courbe) « Line » @ 236,416
+texte « Smooth » @ 362,416
+icône (loupe −) [désactivé] @ 78,494
+icône (loupe +) @ 178,494
+texte « ×1 » @ 128,494
+texte « Draw with your finger; a double tap erases a point. “Smooth” evens out a shaky line, “Undo” takes it back. » @ 294,593
+texte « 18.0 kHz » @ 82,667
+texte « 849 Hz » @ 85,757
+icône (liste) « Chapters » @ 447,879
+texte « Effects Chapter 14/17 · Step 3/3 · Pro » @ 210,879
+icône ⌃ @ 531,879
+icône « Your turn: automate the filter “Cutoff” of the “Chords” track on the Build-up: “Automate a setting”, “Chords”, “Filter (sweep)”, then “Per part”, and draw a curve rising from the start to the end of the Build-up. Read » ⌃ @ 294,978
+icône ↶ « Undo » @ 72,1062
+icône ↷ « Redo » [désactivé] @ 180,1062
+bouton ■ « the song » @ 288,1062
+texte « 140 Tempo » @ 402,1062
+icône (trois points reliés) « Share » @ 516,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sounds » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « More » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

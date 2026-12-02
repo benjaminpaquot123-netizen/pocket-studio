@@ -1,0 +1,36 @@
+Écran 119 (588x1278)
+dessin @ 294,36
+texte « Bass » @ 255,108
+texte « Close » @ 516,108
+bouton « Muted » @ 81,189
+bouton « Solo » @ 198,189
+texte « Volume » @ 253,258
+texte « +0.0 dB » @ 523,258
+curseur [état « +0.0 dB », à 80 %, poignée @ 452,327] @ 294,327
+texte « Pan » @ 45,400
+bouton « ? » @ 87,399
+texte « Centre » @ 530,399
+curseur [état « Centre », à 50 %, poignée @ 294,472] @ 294,472
+bouton (barres de son) «  What's playing » @ 156,559
+bouton (courbe) «  Curves » @ 432,559
+texte « Effects » @ 59,625
+texte « Effects in place: 2 of 8 » @ 138,670
+icône ⏻ @ 312,727
+icône ⌃ [désactivé] @ 384,727
+icône ⌄ @ 456,727
+icône ✕ @ 528,727
+bouton « 1. Distortion » @ 150,727
+bouton « 2. Multiband OTT » @ 294,805
+icône ⏻ @ 312,877
+icône ⌃ @ 384,877
+icône ⌄ [désactivé] @ 456,877
+icône ✕ @ 528,877
+bouton ✕ «   Close the effects list » @ 294,955
+texte « Tap the effects you want: they are added one after another, in order. » @ 294,1024
+texte « Distortion & colour » @ 120,1075
+bouton + « Equaliser » @ 109,1135
+bouton + « Saturation » @ 293,1135
+bouton + « Bitcrusher » @ 114,1210
+bouton + « Parametric EQ » @ 322,1210
+bouton + « Old vinyl » [coupé] @ 105,1269
+bouton + « Walkie-talkie » [coupé] @ 300,1269

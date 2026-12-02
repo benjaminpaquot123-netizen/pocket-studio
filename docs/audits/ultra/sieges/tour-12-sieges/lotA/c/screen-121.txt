@@ -1,0 +1,42 @@
+Écran 121 (588x1278)
+dessin @ 294,36
+texte « Bass » @ 255,108
+texte « Close » @ 516,108
+bouton + « Distortion » @ 111,184
+bouton + « Audible bass » @ 311,184
+texte « Filters & movement » @ 122,244
+bouton + « Chorus » @ 98,304
+bouton + « Filter » @ 243,304
+bouton + « Flanger » @ 390,304
+bouton + « Phaser » @ 96,379
+bouton + « Tremolo » @ 257,379
+bouton + « Wah-wah » @ 431,379
+bouton + « Auto-pan » @ 109,454
+bouton + « Wobble » @ 279,454
+texte « Space » @ 56,514
+bouton + « Widener » @ 103,574
+bouton + « Echo » @ 254,574
+bouton + « Ping-pong echo » @ 445,574
+bouton + « Reverb » @ 96,649
+texte « Dynamics » @ 76,709
+bouton + « Compressor » @ 123,769
+bouton + « Pump » @ 298,769
+bouton + « Noise gate » @ 465,769
+bouton + « Multiband OTT » @ 137,844
+bouton + « Soft clipper » @ 354,844
+texte « Creative » @ 67,904
+bouton + « Robot » @ 91,964
+bouton + « Chopper » @ 247,964
+bouton + « Frequency shifter » @ 150,1039
+bouton + « Tape stop » @ 372,1039
+texte « Ready-made vibes » @ 120,1112
+bouton « ? » @ 237,1111
+bouton « For: Bass » [sélectionné] @ 96,1181
+bouton ★ « Favourites » @ 268,1181
+bouton « Ambience » @ 444,1181
+bouton « Colour » [coupé] @ 547,1181
+bouton « Acid » [coupé] @ 134,1259
+bouton « Techno » [coupé] @ 254,1259
+bouton « DnB » [coupé] @ 372,1259
+bouton « Dubstep » [coupé] @ 494,1259
+texte « Style: » @ 50,1265

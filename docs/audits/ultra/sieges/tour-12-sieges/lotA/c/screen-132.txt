@@ -1,0 +1,64 @@
+Écran 132 (588x1278)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 147,42
+texte « Pro » @ 321,42
+bouton « A » ▾ @ 396,42
+icône ● @ 471,42
+bouton ▶ « this part » @ 543,42
+bouton « 140  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Vocals Microphone » [coupé] @ 41,186
+onglet « Remix Split » @ 129,186
+bouton « Bass Synth » @ 247,186
+bouton « Sub Pure » @ 353,186
+bouton « Chords Pad » ⋮ @ 487,186
+image ← @ 10,187
+image → @ 577,187
+texte « Part: A » @ 55,249
+bouton « ✏ Draw » [sélectionné] @ 107,300
+bouton « ⬚ Select » @ 248,300
+bouton « See all » @ 383,300
+texte «   Zoom » @ 482,300
+texte « − » [coupé] @ 530,300
+texte « − » @ 141,381
+texte « + » @ 293,381
+bouton « 1/16 » @ 453,381
+bouton « 1/8 » [coupé, sélectionné] @ 526,381
+texte « Loop » @ 65,381
+texte « 8 bars » @ 217,381
+texte «   Note » @ 373,381
+bouton « Chords » [sélectionné] @ 104,462
+bouton « Ghost bass » @ 252,462
+texte « In time 50% » @ 418,462
+texte « 100% » [coupé] @ 523,462
+bouton « Chords · bar 1/8 All the dotted notes are placed » @ 294,543
+texte « bar » @ 69,600
+bouton « 1 » @ 321,612
+dessin [coupé] @ 69,646
+dessin @ 69,658
+texte « C5 » @ 69,681
+dessin [coupé] @ 69,700
+dessin [coupé] @ 321,676
+texte « The pad Chapter 7/17 · Step 1/2 · Pro » @ 210,756
+icône (liste) « Chapters » @ 447,756
+icône ⌄ @ 531,756
+image (coupe) @ 57,873
+texte « Well done, you did it! » @ 198,846
+texte « Listen to your result, then tap “Next step” whenever you like. » @ 319,888
+icône ← @ 57,975
+bouton ▶ «  Listen to your result » @ 176,975
+bouton ▶ «  Listen to the example » @ 334,975
+bouton « Next step  » → @ 492,975
+icône ↶ « Undo » @ 72,1062
+icône ↷ « Redo » [désactivé] @ 180,1062
+bouton ▶ « the song » @ 288,1062
+texte « 140 Tempo » @ 402,1062
+icône (trois points reliés) « Share » @ 516,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sounds » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « More » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

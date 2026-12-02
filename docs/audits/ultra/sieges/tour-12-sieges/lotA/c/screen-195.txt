@@ -1,0 +1,34 @@
+Écran 195 (588x1278)
+texte « Effects · Chords » @ 188,60
+texte « Tap a vibe to try it: you can always go back with Undo. » @ 294,134
+texte « Keep your finger on a vibe to hear it; let go and your sound comes back. » @ 294,200
+texte « XY pad, up-down: » @ 134,260
+bouton « ? » @ 248,260
+bouton « Space » [sélectionné] @ 107,330
+bouton « Dirt » @ 216,330
+bouton « Motion » @ 328,330
+texte « ↑ Distant » @ 294,390
+texte « ← Dark » @ 156,675
+texte « ↓ Dry » @ 294,675
+texte « Bright → » @ 431,675
+texte « Slide your finger to mangle the sound live. Double tap: back to the original sound. » @ 294,726
+curseur [état « Neutral », à 50 %, poignée @ 112,804] @ 112,804
+texte « Colour » @ 112,858
+texte « Neutral » @ 111,883
+curseur [état « 29% », à 29 %, poignée @ 225,804] @ 233,804
+texte « Dirt » @ 233,858
+texte « 29% » @ 232,883
+curseur [état « 0 », à 0 %, poignée @ 336,804] @ 354,804
+texte « Motion » @ 354,858
+texte « 0 » @ 354,883
+curseur [état « 0 », à 0 %, poignée @ 458,804] @ 476,804
+texte « Space » @ 476,858
+texte « 0 » @ 476,883
+texte « Shared reverb and echo » @ 172,924
+texte « Chords: set it here · Snare: next » @ 211,976
+texte « reverb send » @ 276,1005
+texte « 0% » @ 510,1005
+curseur [état « 0% », à 0 %, poignée @ 72,1056] @ 294,1056
+texte « echo send » [coupé] @ 276,1125
+texte « 0% » [coupé] @ 519,1126
+texte « Close » @ 489,1206

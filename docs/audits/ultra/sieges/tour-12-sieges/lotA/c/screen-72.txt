@@ -1,0 +1,65 @@
+Écran 72 (588x1278)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 147,42
+texte « Pro » @ 321,42
+bouton « A » ▾ @ 396,42
+icône ● @ 471,42
+bouton ▶ « this part » @ 543,42
+bouton « 140  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Drums 16 pads » [sélectionné] @ 76,183
+onglet « Vocals Microphone » @ 236,183
+onglet « Remix Split » @ 389,183
+bouton + «  Track » [coupé] @ 511,183
+image → @ 577,184
+texte « Part: A » @ 55,243
+titre « STEPS: HI-HAT » [état « Expanded »] @ 221,306
+bouton « ? » @ 264,306
+bouton « All pads » @ 479,307
+texte « Bar » @ 59,392
+bouton « ? » @ 97,391
+texte « ◀ » [désactivé] @ 164,391
+bouton « 1 » [sélectionné] @ 245,391
+bouton « 2 » @ 326,391
+texte « ▶ » @ 407,391
+bouton « Follow » @ 100,472
+texte « Bar 1/2 » @ 90,540
+texte « Hi-hat » @ 90,569
+bouton « 1 » [état « hit, strength 100 % »] @ 70,639
+bouton [état « empty »] @ 133,639
+bouton [état « hit, strength 100 % »] @ 197,640
+bouton [état « empty »] @ 261,640
+bouton « 2 » [état « hit, strength 100 % »] @ 325,640
+bouton [état « empty »] @ 389,640
+bouton [état « hit, strength 100 % »] @ 453,640
+bouton [état « empty »] @ 517,640
+bouton « 3 » [état « empty »] @ 70,718
+bouton [état « empty »] @ 133,718
+bouton [état « hit, strength 100 % »] @ 197,719
+bouton [état « empty »] @ 261,719
+bouton « 4 » [état « hit, strength 100 % »] @ 325,719
+bouton [état « empty »] @ 389,719
+bouton [état « hit, strength 100 % »] @ 453,719
+bouton [état « hit, strength 20 % »] @ 517,719
+bouton « Hits » [sélectionné] @ 87,804
+bouton « Rolls » @ 189,804
+bouton « Pan » @ 290,804
+bouton « Pitch » @ 392,804
+bouton « Velocity » [coupé] @ 497,804
+icône (liste) « Chapters » @ 447,879
+texte « Hi-hats, percussion and swing Chapter 4/17 · Step 1/4 · Pro » @ 210,879
+icône ⌃ @ 531,879
+icône « Your turn: on the “Hi-hat” pad, the eighths, silent on 3, with a soft little hit at the end. Read » ⌃ @ 294,978
+icône ↶ « Undo » @ 72,1062
+icône ↷ « Redo » [désactivé] @ 180,1062
+bouton ▶ « the song » @ 288,1062
+texte « 140 Tempo » @ 402,1062
+icône (trois points reliés) « Share » @ 516,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sounds » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « More » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

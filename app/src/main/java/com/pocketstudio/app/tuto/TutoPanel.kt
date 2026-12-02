@@ -842,7 +842,9 @@ fun TutoPanel(
                     } else fold()
                 }
                 // Squeezed, the step's buttons stay (« Je le fais » first): the user still acts from here.
-                if (squeezed) ActionBar(ui, canShow, actions, mine, minePlaying, mineFirst, few = true, copyOnScreen = copyOnScreen)
+                // Tour 11 (G7, techno ch. 3 at 200 %, 360 dp): squeezed over the cells, « Y aller » (it only rings the grid
+                // already in sight) took the room of their row; the cells are touched where they are.
+                if (squeezed) ActionBar(ui, canShow, actions, mine, minePlaying, mineFirst, few = true, copyOnScreen = copyOnScreen, goInSight = TutoHints.gridInSight && TutoHints.cells?.second?.isNotEmpty() == true)
                 return@Column
             }
             if (shedAt < 1 && cellShed < 2) Row(verticalAlignment = Alignment.CenterVertically) {
@@ -893,7 +895,9 @@ fun TutoPanel(
                 // school icon's 30): a longer word (« Hoofdstukken », 130 %) a little smaller, never wider.
                 Column(
                     Modifier.heightIn(min = 48.dp).widthIn(min = 48.dp, max = CHAPTERS_WIDTH).clip(RoundedCornerShape(10.dp))
-                        .clickable(onClickLabel = tr("Chapitres"), role = androidx.compose.ui.semantics.Role.Button, onClick = actions.chapters)
+                        // Tour 11 (G7): a step reached from the chapters starts with its cells' room again (it was let open
+                        // whole by « Déplier » before: arriving, no cell of the grid in sight).
+                        .clickable(onClickLabel = tr("Chapitres"), role = androidx.compose.ui.semantics.Role.Button, onClick = { cellLetOpen = false; actions.chapters() })
                         .padding(horizontal = 2.dp).testTag("tuto_chapters"),
                     horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
                 ) {
@@ -1468,9 +1472,9 @@ private fun primaryOf(ui: TutoUi, mineFirst: Boolean): Primary {
  * shares its width (two lines of text at 130 %), the arrows turn round in a right-to-left language.
  */
 @Composable
-private fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine: Boolean, minePlaying: Boolean, mineFirst: Boolean, few: Boolean = false, copyOnScreen: Boolean = false) {
+private fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine: Boolean, minePlaying: Boolean, mineFirst: Boolean, few: Boolean = false, copyOnScreen: Boolean = false, goInSight: Boolean = false) {
     val step = ui.current
-    val primary = if (copyOnScreen) Primary.NONE else primaryOf(ui, mineFirst)
+    val primary = if (copyOnScreen) Primary.NONE else primaryOf(ui, mineFirst).let { if (goInSight && it == Primary.DO && step.spot != TutoController.KEY_SPOT) Primary.NONE else it }
     val busy = ui.preparing || ui.playing
     val big = Modifier.fillMaxWidth().heightIn(min = 52.dp)
     val filled = ButtonDefaults.buttonColors(containerColor = Neon.Cyan, contentColor = Neon.OnAccent)

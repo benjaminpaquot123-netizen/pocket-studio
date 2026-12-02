@@ -57,8 +57,6 @@ import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.ScaledDialog
 import com.pocketstudio.ui.WholeWordsAutoSize
 
-/** The Simple mode's colour (sky blue: green means « playing »); Pro takes the app's accent. */
-internal val SIMPLE_COLOR = Color(0xFF5BB8F5)
 
 /** The mode's name as the interface says it: « Simple » or « Pro » (inside, Pro is the full mode). */
 fun modeName(simple: Boolean): String = if (simple) tr("Simple") else tr("Pro")
@@ -69,7 +67,7 @@ fun simpleModeBlurb(): String = tr("Pour débuter : %d onglets, de gros boutons 
 /**
  * The step every new project goes through (owner, 2026-10-29): « Simple ou Pro ? », two big
  * cards, none chosen beforehand; the last choice made carries a « Ton dernier choix » mark.
- * [tuto]: for « J'apprends », each card says the tutorial's level it gives (Simple: the Facile level, shown as « tuto Simple », MISC-17).
+ * [tuto]: for « J'apprends », each card says the tutorial's level it gives (Simple: the simple one).
  */
 @Composable
 fun ModeStep(choose: (simple: Boolean) -> Unit, back: () -> Unit, tuto: Boolean = false) {
@@ -84,7 +82,9 @@ fun ModeStep(choose: (simple: Boolean) -> Unit, back: () -> Unit, tuto: Boolean 
             Column(
                 Modifier.fillMaxSize().verticalScroll(rememberScrollState()).heightIn(min = screen)
                     .padding(horizontal = 12.dp, vertical = 8.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
+                // Tour 11, R204: on a wide screen (tablet) the room the picture cannot fill is shared above the title
+                // and below the cards, the whole step in the middle, never a dark band inside it.
+                verticalArrangement = if (wide) Arrangement.spacedBy(12.dp, Alignment.CenterVertically) else Arrangement.spacedBy(12.dp),
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     IconButton(onClick = back, modifier = Modifier.testTag("mode_step_back")) {
@@ -94,12 +94,12 @@ fun ModeStep(choose: (simple: Boolean) -> Unit, back: () -> Unit, tuto: Boolean 
                 }
                 Text(
                     if (tuto) tr("Le mode choisit aussi le niveau du tuto. Tu pourras changer de mode à tout moment avec la pastille en haut.")
-                    else tr("Comment veux-tu voir ce projet ? Tu pourras changer à tout moment avec la pastille en haut."),
+                    else tr("Comment veux-tu voir ce morceau ? Tu pourras changer à tout moment avec la pastille en haut."),
                     style = MaterialTheme.typography.bodyLarge, color = Neon.TextSecondary, modifier = Modifier.padding(horizontal = 4.dp),
                 )
                 // Tour 7, D1 (grave, owner 2026-11-14): the space the cards leave above them (they stay where a thumb
                 // reaches) was a dark hole that read as « loading »; it shows the two modes' screens, big, instead.
-                ModesPreview(Modifier.weight(1f).fillMaxWidth())
+                ModesPreview(Modifier.weight(1f, fill = !wide).fillMaxWidth())
                 ModeCards(mark = last?.let { it to tr("Ton dernier choix") }, tuto = tuto, wide = wide, choose = choose)
             }
         }
@@ -107,16 +107,18 @@ fun ModeStep(choose: (simple: Boolean) -> Unit, back: () -> Unit, tuto: Boolean 
 }
 
 /**
- * The two modes' little screens side by side, as big as the [modifier]'s room allows (up to 260 dp high), centred;
+ * The two modes' little screens side by side, as big as the [modifier]'s room allows (up to 520 dp high), centred;
  * nothing when the room is too short (landscape, big text).
  */
 @Composable
 private fun ModesPreview(modifier: Modifier) {
     BoxWithConstraints(modifier, contentAlignment = Alignment.Center) {
-        val high = minOf(maxHeight - 16.dp, 260.dp)
+        // Tour 11, R204: as high as the width lets the two pictures stand side by side (each is 58/84 as wide as
+        // high, 28 dp between), up to 520 dp: on a tall screen the 260 dp cap left a 400 dp dark band.
+        val high = minOf(maxHeight - 16.dp, (maxWidth - 28.dp) * (84f / 116f), 520.dp)
         if (high >= 72.dp) {
             Row(Modifier.testTag("mode_step_picture"), horizontalArrangement = Arrangement.spacedBy(28.dp), verticalAlignment = Alignment.CenterVertically) {
-                ModePicture(true, SIMPLE_COLOR, high)
+                ModePicture(true, Neon.Cyan, high)
                 ModePicture(false, Neon.Cyan, high)
             }
         }
@@ -160,7 +162,8 @@ fun ModeCards(mark: Pair<Boolean, String>?, tuto: Boolean = false, wide: Boolean
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ModeCard(simple: Boolean, title: String, line: String, tuto: String?, mark: String?, modifier: Modifier, onClick: () -> Unit) {
-    val color = if (simple) SIMPLE_COLOR else Neon.Cyan
+    // Tour 11, mo3: both modes in the accent orange (the sky blue was a third accent, DESIGN rule 15).
+    val color = Neon.Cyan
     val shape = RoundedCornerShape(18.dp)
     // A plain Layout, not BoxWithConstraints: side by side on a tablet the cards take their height from intrinsics
     // (Row.height(IntrinsicSize.Min)), which a subcomposition cannot give.
@@ -318,7 +321,8 @@ fun ModeStepDialog(choose: (Boolean) -> Unit, back: () -> Unit, tuto: Boolean = 
  */
 @Composable
 fun ModeChip(simple: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val color = if (simple) SIMPLE_COLOR else Neon.Cyan
+    // Tour 11, mo3: both modes in the accent orange (the sky blue was a third accent, DESIGN rule 15).
+    val color = Neon.Cyan
     val name = modeName(simple)
     Box(
         modifier.heightIn(min = 48.dp).widthIn(min = 48.dp).clip(RoundedCornerShape(12.dp))
@@ -360,9 +364,9 @@ fun ModeSwitchDialog(simple: Boolean, choose: (Boolean) -> Unit, close: () -> Un
                         .testTag("mode_switch"),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    Text(tr("Mode de ce projet"), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+                    Text(tr("Mode de ce morceau"), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
                     Text(
-                        tr("Ton morceau ne change pas : seuls les écrans et les mots changent. Ce projet garde le mode choisi."),
+                        tr("Ton morceau ne change pas : seuls les écrans et les mots changent. Il garde le mode choisi."),
                         style = MaterialTheme.typography.bodyLarge, color = Neon.TextSecondary,
                     )
                     ModeCards(mark = simple to tr("En ce moment"), choose = { v -> if (v != simple) choose(v); close() })

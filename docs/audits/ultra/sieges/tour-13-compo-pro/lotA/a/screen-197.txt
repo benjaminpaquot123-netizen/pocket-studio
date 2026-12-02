@@ -1,0 +1,41 @@
+Écran 197 (588x1278)
+dessin @ 294,36
+texte « Lead » @ 248,108
+texte « Fermer » @ 509,108
+bouton « Tout » [coupé, sélectionné] @ 186,157
+bouton « A · Intro » [coupé] @ 307,157
+bouton « B · Groove » [coupé] @ 458,157
+bouton « C · Drop » [coupé] @ 554,157
+bouton « 7. Réverbe » [sélectionné] @ 150,215
+icône ⏻ @ 312,215
+icône ⌃ @ 384,215
+icône ⌄ [désactivé] @ 456,215
+icône ✕ @ 528,215
+bouton « Tout » [sélectionné] @ 186,293
+bouton « A · Intro » @ 307,293
+bouton « B · Groove » @ 458,293
+bouton « C · Drop » [coupé] @ 554,293
+texte « Joue dans : » @ 77,293
+texte « Une pièce, une salle ou une cathédrale rien que pour ce son. » @ 294,362
+texte « Taille » @ 266,404
+texte « 60 % » @ 536,404
+curseur [état « 60 % », à 60 %, poignée @ 346,455] @ 294,455
+texte « Amorti » @ 266,506
+texte « 50 % » @ 536,506
+curseur [état « 50 % », à 50 %, poignée @ 294,557] @ 294,557
+texte « Pré-délai » @ 261,608
+texte « 20 ms » @ 531,608
+curseur [état « 20 ms », à 10 %, poignée @ 82,659] @ 294,659
+texte « Mélange » @ 266,710
+texte « 30 % » @ 536,710
+curseur [état « 30 % », à 30 %, poignée @ 188,761] @ 294,761
+texte « Un effet peut ne jouer que dans certaines parties : touche ses lettres. » @ 294,830
+bouton ✕ «   Fermer la liste des effets » @ 294,899
+texte « Touche les effets voulus, ils s'ajoutent à la suite, dans l'ordre. » @ 294,968
+texte « Distorsion & couleur » @ 129,1019
+bouton + « Égaliseur » @ 109,1079
+bouton + « Saturation » @ 293,1079
+bouton + « Bitcrusher » @ 114,1154
+bouton + « EQ paramétrique » @ 335,1154
+bouton + « Vieux vinyle » @ 123,1229
+bouton + « Talkie-walkie » @ 338,1229

@@ -1,0 +1,71 @@
+Écran 28 (588x1278)
+icône (dossier ouvert) ✓ « Rétro techno Sauvegardé » @ 178,42
+texte « Pro » @ 384,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 128  BPM » @ 73,114
+icône « Intro 2 mes. 1/176 » ▾ @ 228,114
+bouton (flèches en boucle) [état « désactivé »] @ 462,114
+bouton « ? » @ 543,114
+onglet « Ligne du temps » @ 125,186
+onglet « Parties » [sélectionné] @ 286,186
+icône ▶ [coupé] @ 78,233
+texte « L · Drop 3 1 mes.  ·  mélange » [coupé] @ 222,233
+icône − [désactivé, coupé] @ 366,227
+icône + [désactivé, coupé] @ 438,227
+icône ⋮ [coupé] @ 510,227
+icône ▶ @ 78,305
+texte « K · Drop 2 7 mes. » @ 222,305
+icône − [désactivé] @ 366,305
+icône + [désactivé] @ 438,305
+icône ⋮ @ 510,305
+icône ▶ @ 78,401
+texte « K · Drop 2 1 mes.  ·  mélange » @ 222,401
+icône − [désactivé] @ 366,401
+icône + [désactivé] @ 438,401
+icône ⋮ @ 510,401
+icône ▶ @ 78,497
+texte « D · Break 1 mes.  ·  mélange » @ 222,497
+icône − [désactivé] @ 366,497
+icône + [désactivé] @ 438,497
+icône ⋮ @ 510,497
+icône ▶ @ 78,593
+texte « D · Break 6 mes.  ·  mélange » @ 222,593
+icône − [désactivé] @ 366,593
+icône + [désactivé] @ 438,593
+icône ⋮ @ 510,593
+icône ▶ @ 78,689
+texte « D · Break 1 mes.  ·  mélange » @ 222,689
+icône − [désactivé] @ 366,689
+icône + [désactivé] @ 438,689
+icône ⋮ @ 510,689
+icône ▶ @ 78,785
+texte « D · Break 8 mes.  ·  mélange » @ 222,785
+icône − [désactivé] @ 366,785
+icône + [désactivé] @ 438,785
+icône ⋮ @ 510,785
+icône ▶ @ 78,881
+texte « I · Montée × 1  ·  4 mes. » @ 222,881
+icône − [désactivé] @ 366,881
+icône + @ 438,881
+icône ⋮ @ 510,881
+icône ▶ [coupé] @ 78,944
+texte « J · Montée 2 × 1  ·  4 mes. » [coupé] @ 222,944
+icône − [désactivé, coupé] @ 366,950
+icône + [coupé] @ 438,950
+icône ⋮ [coupé] @ 510,950
+bouton (boussole) « Guide  · Change un son 26 % » ⌃ [état « replié »] @ 294,990
+icône ↶ « Annuler » [désactivé] @ 69,1062
+icône ↷ « Rétablir » [désactivé] @ 175,1062
+bouton ▶ « le morceau » @ 288,1062
+texte « 128 Tempo » @ 407,1062
+icône (trois points reliés) « Partager » @ 519,1062
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

@@ -1,0 +1,5 @@
+Écran 215 (588x1278)
+texte « Renommer » @ 178,507
+champ « Nom du morceau 0/40 » contenu «  » @ 294,620
+texte « Annuler » @ 346,758
+texte « OK » [désactivé] @ 460,758

@@ -1,0 +1,29 @@
+Écran 11 (588x1278)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 546,48
+texte « Étape 4 sur 12 · Rétro techno » @ 153,69
+texte « Changer » @ 367,120
+texte « Ce morceau sera en mode Pro. » @ 164,120
+bouton « Créer tout de suite avec les choix conseillés » @ 294,228
+titre « CLAP » [état « Déplié »] @ 92,324
+texte « Un battement de mains : il renforce ou remplace la caisse claire, très courant en house et en trap. » @ 294,408
+texte « En Rétro techno : le clap 909 sur les temps 2 et 4 claque comme dans un hangar. » @ 294,504
+texte « 1 » @ 105,600
+texte « 2 » @ 231,600
+texte « 3 » @ 357,600
+texte « 4 » @ 483,600
+texte « Utiliser cette ligne » @ 255,660
+bouton [allumé] @ 507,660
+texte « B » @ 63,729
+texte « C » @ 114,729
+texte « Joue dans Groove et Drop » @ 281,729
+bouton ▶ «   Avec le rythme » @ 410,852
+titre « CHOISIS LE SON » [état « Déplié »] @ 158,852
+icône ← @ 78,936
+texte « Pour ce style » @ 330,936
+bouton (main) « Clap 1 Roland TR-909 » [sélectionné] @ 294,1032
+icône ☆ @ 498,1032
+bouton (main) « Clap 1 Rétro techno » @ 294,1137
+icône ☆ @ 498,1140
+bouton « Retour » @ 151,1224
+bouton « Suivant » @ 436,1224

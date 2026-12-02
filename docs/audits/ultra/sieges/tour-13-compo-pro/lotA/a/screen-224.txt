@@ -1,0 +1,8 @@
+Écran 224 (588x1278)
+texte « C'est prêt » @ 121,493
+texte « Nuit-Rétro-128-morceau-20261202-200056.m4a, une copie est aussi dans Musique › BenStudio. » @ 294,571
+texte « −8,0 LUFS intégrés · crête −4,2 dBTP » @ 204,620
+texte « M4A, 48 kHz, 256 kb/s · 3 min 8 s » @ 190,653
+texte « Cible : Auto (style) · −8 LUFS » @ 168,686
+texte « Voir mes fichiers » @ 347,772
+texte « OK » @ 508,772

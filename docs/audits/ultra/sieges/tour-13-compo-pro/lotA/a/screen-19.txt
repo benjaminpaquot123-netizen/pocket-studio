@@ -1,0 +1,38 @@
+Écran 19 (588x1278)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 546,48
+texte « Étape 12 sur 12 · Rétro techno » @ 157,69
+texte « Changer » @ 367,120
+texte « Ce morceau sera en mode Pro. » @ 164,120
+titre « QUATRE BRIQUES » [état « Déplié »] @ 177,237
+bouton « ? » @ 290,237
+texte « Comme un vrai morceau de club : les sons s'empilent, puis le Break fait une pause sans kick ni basse avant le dernier Drop. » @ 294,316
+texte « A » @ 63,394
+texte « Intro · la batterie pour démarrer » @ 255,388
+texte « Kick, Charley fermé, Lead » @ 217,416
+texte « B » @ 63,463
+texte « Groove · le groove, avec la basse » @ 264,457
+texte « Kick, Caisse claire, Clap, Charley fermé, Basse, Lead, Montée de souffle » @ 322,499
+texte « C » @ 63,559
+texte « Drop · tout le monde joue » @ 225,553
+texte « Kick, Caisse claire, Clap, Charley fermé, Charley ouvert, Percussion, Basse, Lead, Impact » @ 322,595
+texte « D » @ 63,655
+texte « Break · une pause sans kick ni basse » @ 285,649
+texte « Charley fermé, Percussion, Lead, Montée de souffle » @ 322,691
+texte « Le morceau : Intro → Groove → Montée → Drop → Break → Montée → Drop → Fin : environ 5 min 30. » @ 294,760
+titre « TON MORCEAU RÉTRO TECHNO » [état « Déplié »] @ 228,874
+texte « Tempo 128 BPM. » @ 126,919
+texte « Kick (grosse caisse) » @ 274,964
+texte « Kick 1 » @ 518,964
+texte « 1 » @ 105,1048
+texte « 2 » @ 231,1048
+texte « 3 » @ 357,1048
+texte « 4 » @ 483,1048
+texte « Clap » @ 273,1090
+texte « Clap 1 » @ 517,1090
+texte « 1 » [coupé] @ 105,1172
+texte « 2 » [coupé] @ 231,1172
+texte « 3 » [coupé] @ 357,1172
+texte « 4 » [coupé] @ 483,1172
+bouton « Retour » @ 151,1224
+bouton « Créer le morceau » @ 436,1224

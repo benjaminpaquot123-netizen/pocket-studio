@@ -1,0 +1,18 @@
+welcome
+mode_step
+dialogue:wizard
+timeline_screen/tab_Structure
+tab_Structure
+session/tab_Structure
+dialogue:part_sheet
+dialogue:kit_sheet
+dialogue:notice_close
+mixer/tab_Mix
+dialogue:strip_sheet
+dialogue:projects
+dialogue:project_opening_p-e951b050
+dialogue:project_name_field
+dialogue:share_sheet
+dialogue:share_progress
+dialogue:« Partager mon morceau · Nuit-Ré »
+dialogue:share_bilan

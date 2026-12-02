@@ -1,0 +1,37 @@
+Écran 207 (588x1278)
+dessin @ 294,36
+texte « Acid 303 » @ 248,108
+texte « Fermer » @ 509,108
+bouton « Muet » @ 74,189
+bouton « Solo » @ 185,189
+texte « Volume » @ 253,258
+texte « +0,0 dB » @ 523,258
+curseur [état « +0,0 dB », à 80 %, poignée @ 452,327] @ 294,327
+texte « Place » @ 55,400
+bouton « ? » @ 107,399
+texte « Gauche 24 » @ 508,399
+curseur [état « Gauche 24 », à 38 %, poignée @ 234,472] @ 294,472
+bouton (barres de son) «  Ce qui joue » @ 156,559
+bouton (courbe) «  Courbes » @ 432,559
+texte « Effets » @ 53,625
+texte « Effets en place : 0 sur 8 » @ 144,670
+texte « Aucun pour l'instant : ajoute un effet, ou touche une ambiance toute prête. » @ 294,718
+bouton + «   Ajouter un effet » @ 294,787
+texte « Ambiances toutes prêtes » @ 152,860
+bouton « ? » @ 301,859
+bouton « Pour : Acid 303 » [sélectionné] @ 127,929
+bouton ★ « Favoris » @ 314,929
+bouton « Ambiance » @ 473,929
+bouton « Couleur » [coupé] @ 561,929
+bouton « Acide » @ 145,1013
+bouton « Techno » @ 271,1013
+bouton « DnB » @ 389,1013
+bouton « Dubstep » [coupé] @ 504,1013
+texte « Style : » @ 53,1013
+bouton « Dub profond » @ 112,1097
+bouton « Basse grasse » @ 303,1097
+bouton « Wob dubstep » @ 116,1169
+bouton « Croustillant » @ 302,1169
+bouton « Avion à réaction » @ 131,1241
+bouton « Pompe » @ 307,1241
+bouton « Sans effet » [sélectionné] @ 453,1241

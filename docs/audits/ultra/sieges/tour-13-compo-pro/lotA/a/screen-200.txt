@@ -1,0 +1,47 @@
+Écran 200 (588x1278)
+dessin @ 294,36
+texte « Batterie » @ 248,108
+texte « Fermer » @ 509,108
+bouton « Muet » @ 74,189
+bouton « Solo » @ 185,189
+texte « Volume » @ 253,258
+texte « +0,0 dB » @ 523,258
+curseur [état « +0,0 dB », à 80 %, poignée @ 452,327] @ 294,327
+texte « Place » @ 55,400
+bouton « ? » @ 107,399
+texte « Centre » @ 530,399
+curseur [état « Centre », à 50 %, poignée @ 294,472] @ 294,472
+bouton (barres de son) «  Ce qui bouge (1) » @ 156,559
+bouton (courbe) «  Courbes » @ 432,559
+texte « Effets » @ 53,625
+texte « Effets en place : 3 sur 8 » @ 144,670
+bouton « 1. Compresseur » @ 294,727
+icône ⏻ @ 312,799
+icône ⌃ [désactivé] @ 384,799
+icône ⌄ @ 456,799
+icône ✕ @ 528,799
+bouton « Tout » [sélectionné] @ 186,877
+bouton « A · Intro » @ 307,877
+bouton « B · Groove » @ 458,877
+bouton « C · Drop » [coupé] @ 554,877
+texte « Joue dans : » @ 77,877
+bouton « 2. Saturation » @ 150,955
+icône ⏻ @ 312,955
+icône ⌃ @ 384,955
+icône ⌄ @ 456,955
+icône ✕ @ 528,955
+texte « Joue dans : » @ 77,1033
+bouton « Tout » [sélectionné] @ 186,1033
+bouton « A · Intro » @ 307,1033
+bouton « B · Groove » @ 458,1033
+bouton « C · Drop » [coupé] @ 554,1033
+bouton « 3. Écrêteur doux » @ 294,1111
+icône ⏻ @ 312,1183
+icône ⌃ @ 384,1183
+icône ⌄ [désactivé] @ 456,1183
+icône ✕ @ 528,1183
+bouton « Tout » [coupé, sélectionné] @ 186,1257
+bouton « A · Intro » [coupé] @ 307,1257
+bouton « B · Groove » [coupé] @ 458,1257
+bouton « C · Drop » [coupé] @ 554,1257
+texte « Joue dans : » @ 77,1261

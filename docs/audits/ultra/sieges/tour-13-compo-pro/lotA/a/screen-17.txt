@@ -1,0 +1,15 @@
+Écran 17 (588x1278)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 546,48
+texte « Étape 10 sur 12 · Rétro techno » @ 157,69
+texte « Changer » @ 367,120
+texte « Ce morceau sera en mode Pro. » @ 164,120
+bouton « Créer tout de suite avec les choix conseillés » @ 294,228
+titre « NAPPE / ACCORDS » [état « Déplié »] @ 162,324
+texte « Des accords qui posent l'ambiance : tenus ou joués en petits coups, selon le style. » @ 294,390
+texte « En Rétro techno : À la place du riff : le « hoover » tenu sur une note, énorme, comme dans Mentasm. Coupe le lead si tu l'allumes. » @ 294,483
+bouton @ 507,576
+texte « Créer cette piste » @ 255,576
+texte « Ne fait pas partie du style au départ : active-la si tu veux l'essayer. » @ 294,651
+bouton « Retour » @ 151,1224
+bouton « Suivant » @ 436,1224

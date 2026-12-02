@@ -1,0 +1,13 @@
+Écran 103 (588x1278)
+dessin @ 294,639
+dessin @ 294,678
+texte « Kit de batterie » @ 136,735
+bouton « Fermer » @ 491,762
+texte « Touche un kit : il remplace les sons des 16 pads. Annuler le remet. » @ 212,783
+texte « Dans l'appli » @ 84,840
+bouton « Studio » @ 156,912
+bouton « Classique » @ 432,912
+bouton « Trap (808) » @ 156,1008
+bouton « Drill (808) » @ 432,1008
+bouton « Drum & bass » @ 156,1104
+texte « Plus de kits : télécharge des packs dans la bibliothèque de sons, ou la banque d'instruments dans Sons › une piste › Instruments. » @ 294,1201

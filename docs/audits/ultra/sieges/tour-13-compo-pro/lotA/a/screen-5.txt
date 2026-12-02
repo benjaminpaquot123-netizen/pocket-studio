@@ -1,0 +1,21 @@
+Écran 5 (588x1278)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 546,48
+texte « Étape 1 : choisis un style » @ 135,69
+texte « Changer » @ 367,120
+texte « Ce morceau sera en mode Pro. » @ 164,120
+bouton « Techno de Detroit Techno · 126 BPM La toute première techno, née à Detroit : des cordes mélancoliques et funky sur une boîte à rythmes qui roule. Pour l'idée : Rhythim Is Rhythim – Strings of Life (1987) » @ 294,224
+icône ▶ @ 57,188
+bouton « Acid techno Techno · 138 BPM La techno acide : une ligne qui couine et se tord (la fameuse TB-303 de Roland) tourne en boucle sur un kick 909 qui cogne. Pour l'idée : Josh Wink – Higher State of Consciousness (1995) » @ 294,380
+icône ▶ @ 57,350
+bouton « Hard techno Techno · 150 BPM La techno des soirées d'aujourd'hui, plus rapide et plus dure : un kick saturé suivi d'un grondement, et des sirènes de rave. Pour l'idée : Sara Landry & Alt8 – Heaven (2024) » @ 294,542
+icône ▶ @ 57,512
+bouton « Techno industrielle Techno · 136 BPM La techno la plus noire : des bruits de métal et de machines, comme une usine, sur un kick saturé qui gronde. Pour l'idée : I Hate Models – Daydream (2016) » @ 294,704
+icône ▶ @ 57,674
+bouton « Rétro techno Techno · 128 BPM Les raves belges et hollandaises de 1991 : un énorme synthé qui hurle (le « hoover ») tourne en boucle sur une 909 sèche. Pour l'idée : T99 – Anasthasia (1991) » @ 294,866
+icône ▶ @ 57,836
+bouton « Acidcore Techno · 185 BPM Le hardcore acide : la 303 en furie sur un kick de gabber saturé, à 185 BPM. Elle joue presque chaque pas, saute d'octave, et son filtre s'ouvre et se ferme tout au long du morceau. Pour l'idée : Confusion A – Out of World (1997) » @ 294,1028
+icône ▶ @ 57,998
+bouton « Trance Techno · 138 BPM Une musique électronique euphorique : des accords lumineux joués en petits coups rapides et une mélodie qui donne des frissons. Pour l'idée : Tiësto – Adagio for Strings (2005) » @ 294,1190
+icône ▶ @ 57,1160
+bouton « Minimal Techno · 128 BPM Une techno fine et hypnotique : des petits clics précis, une basse discrète et des boucles qui changent par petites touches. Pour l'idée : Ricardo Villalobos – Fizheuer Zieheuer (2006) » [coupé] @ 294,1277

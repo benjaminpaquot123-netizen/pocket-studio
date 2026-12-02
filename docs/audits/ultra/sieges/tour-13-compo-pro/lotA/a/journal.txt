@@ -1,0 +1,1302 @@
+#0 SIEGE lang=fr device=phone font=100 mode=- theme=- fresh=reel gestes.max=900 lit=oui main=both amenee=-
+#0 OPTION ? fresh=reel : mode et thème ne sont pas réglés d'avance (la personne les choisit)
+#0 PREMIER ECRAN reel_s=4.0 simule_s=2.4 jvm_s=9.4 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE be61232306 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 294 426
+#1 DOIGT welcome_guided « Fais-moi un morceau »
+#2 ROUTE mode_step | MODE simple | EMPREINTE ddca20ea3e | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 294 1116
+#2 DOIGT mode_card_pro « Pro »
+#3 ROUTE dialogue:wizard | MODE pro | EMPREINTE b8c795a211 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 294 315
+#3 DOIGT wizard_family_Techno « Techno »
+#4 ROUTE dialogue:wizard | MODE pro | EMPREINTE bb7eb9df91 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT CUT « La techno des clubs de Berlin : un gros kick sur chaque temps, une basse qui roule entre les coups, des boucles hypnotiques. » ellipsized (« … »)
+#4 LAYOUT CUT « La toute première techno, née à Detroit : des cordes mélancoliques et funky sur une boîte à rythmes qui roule. » ellipsized (« … »)
+#4 LAYOUT CUT « Pour l'idée : Rhythim Is Rhythim – Strings of Life (1987) » ellipsized (« … »)
+#4 LAYOUT CUT « La techno acide : une ligne qui couine et se tord (la fameuse TB-303 de Roland) tourne en boucle sur un kick 909 qui cogne. » ellipsized (« … »)
+#4 LAYOUT CUT « Pour l'idée : Josh Wink – Higher State of Consciousness (1995) » ellipsized (« … »)
+#4 LAYOUT CUT « La techno des soirées d'aujourd'hui, plus rapide et plus dure : un kick saturé suivi d'un grondement, et des sirènes de rave. » ellipsized (« … »)
+#4 LAYOUT CUT « La techno la plus noire : des bruits de métal et de machines, comme une usine, sur un kick saturé qui gronde. » ellipsized (« … »)
+#4 LAYOUT CUT « Les raves belges et hollandaises de 1991 : un énorme synthé qui hurle (le « hoover ») tourne en boucle sur une 909 sèche. » ellipsized (« … »)
+#4 > glisse 294 1000 294 600
+#4 DOIGT wizard_style_hard_techno « Hard techno »
+#5 ROUTE dialogue:wizard | MODE pro | EMPREINTE eec23c2b4f | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 LAYOUT CUT « Le hardcore acide : la 303 en furie sur un kick de gabber saturé, à 185 BPM. Elle joue presque chaque pas, saute d'octave, et son filtre s'ouvre et se ferme tout au long du morceau. » ellipsized (« … »)
+#5 LAYOUT CUT « Une musique électronique euphorique : des accords lumineux joués en petits coups rapides et une mélodie qui donne des frissons. » ellipsized (« … »)
+#5 > touche 294 866
+#5 DOIGT wizard_style_retro_techno « Rétro techno »
+#6 ROUTE dialogue:wizard | MODE pro | EMPREINTE 8ed790c2cb | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 322 1061
+#6 DOIGT wizard_style_choose_retro_techno « Choisir ce style et continuer »
+#7 ROUTE dialogue:wizard | MODE pro | EMPREINTE af2d8d41c4 | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 LAYOUT CONTRAST « Complet » 4.44:1 (needs 4.5:1, 16 sp)
+#7 LAYOUT CONTRAST « Sombre / épique » 4.24:1 (needs 4.5:1, 16 sp)
+#7 > touche 294 933
+#7 DOIGT wizard_style_packs_download « Télécharger les sons du style »
+#8 ROUTE dialogue:wizard | MODE pro | EMPREINTE ac60d07ca0 | project=projet-1 no tuto
+#8 SON Son : rien ne joue.
+#8 > attends 5
+#9 ROUTE dialogue:wizard | MODE pro | EMPREINTE 807b12220a | project=projet-1 no tuto
+#9 SON Son : rien ne joue.
+#9 > touche 436 1224
+#9 DOIGT wizard_next « Suivant »
+#10 ROUTE dialogue:wizard | MODE pro | EMPREINTE 76c783b451 | project=projet-1 no tuto
+#10 SON Son : rien ne joue.
+#10 LAYOUT CONTRAST « Roland TR-909 » 4.24:1 (needs 4.5:1, 12 sp)
+#10 > touche 436 1224
+#10 DOIGT wizard_next « Suivant »
+#11 ROUTE dialogue:wizard | MODE pro | EMPREINTE ac2d9e6b96 | project=projet-1 no tuto
+#11 SON Son : rien ne joue.
+#11 LAYOUT CONTRAST « Roland TR-909 » 4.16:1 (needs 4.5:1, 12 sp)
+#11 > touche 436 1224
+#11 DOIGT wizard_next « Suivant »
+#12 ROUTE dialogue:wizard | MODE pro | EMPREINTE 7473cc8e1f | project=projet-1 no tuto
+#12 SON Son : rien ne joue.
+#12 LAYOUT CONTRAST « Roland TR-909 » 3.97:1 (needs 4.5:1, 12 sp)
+#12 > touche 436 1224
+#12 DOIGT wizard_next « Suivant »
+#13 ROUTE dialogue:wizard | MODE pro | EMPREINTE af66d394a1 | project=projet-1 no tuto
+#13 SON Son : rien ne joue.
+#13 LAYOUT CONTRAST « Roland TR-909 » 3.80:1 (needs 4.5:1, 12 sp)
+#13 > touche 436 1224
+#13 DOIGT wizard_next « Suivant »
+#14 ROUTE dialogue:wizard | MODE pro | EMPREINTE e6f37552ad | project=projet-1 no tuto
+#14 SON Son : rien ne joue.
+#14 LAYOUT CUT « 2 » drawn past its parent's edge (down, 13 dp shown of 16)
+#14 LAYOUT CUT « 3 » drawn past its parent's edge (down, 13 dp shown of 16)
+#14 LAYOUT CUT « 4 » drawn past its parent's edge (down, 13 dp shown of 16)
+#14 LAYOUT CONTRAST « 2 » 4.39:1 (needs 4.5:1, 12 sp)
+#14 LAYOUT CONTRAST « 3 » 4.39:1 (needs 4.5:1, 12 sp)
+#14 LAYOUT CONTRAST « 4 » 4.39:1 (needs 4.5:1, 12 sp)
+#14 LAYOUT CONTRAST « Roland TR-909 » 3.67:1 (needs 4.5:1, 12 sp)
+#14 > touche 436 1224
+#14 DOIGT wizard_next « Suivant »
+#15 ROUTE dialogue:wizard | MODE pro | EMPREINTE 81ddd04a0b | project=projet-1 no tuto
+#15 SON Son : rien ne joue.
+#15 > touche 436 1224
+#15 DOIGT wizard_next « Suivant »
+#16 ROUTE dialogue:wizard | MODE pro | EMPREINTE f0a84bbbe8 | project=projet-1 no tuto
+#16 SON Son : rien ne joue.
+#16 > touche 436 1224
+#16 DOIGT wizard_next « Suivant »
+#17 ROUTE dialogue:wizard | MODE pro | EMPREINTE ef47be1d7a | project=projet-1 no tuto
+#17 SON Son : rien ne joue.
+#17 > touche 436 1224
+#17 DOIGT wizard_next « Suivant »
+#18 ROUTE dialogue:wizard | MODE pro | EMPREINTE b8c7c105ef | project=projet-1 no tuto
+#18 SON Son : rien ne joue.
+#18 > touche 436 1224
+#18 DOIGT wizard_next « Suivant »
+#19 ROUTE dialogue:wizard | MODE pro | EMPREINTE 0f6197a7c7 | project=projet-1 no tuto
+#19 SON Son : rien ne joue.
+#19 > touche 436 1224
+#19 DOIGT wizard_create « Créer le morceau »
+#20 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 446a9d5d0e | project=p-e951b050 no tuto
+#20 SON Son : rien ne joue.
+#20 LAYOUT CONTRAST « Suivre » 4.06:1 (needs 4.5:1, 14 sp)
+#20 LAYOUT TARGET « Son de Batterie Couper le son de Batterie activé » 40 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Écouter la piste Batterie seule désactivé » 40 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Son de Basse Couper le son de Basse activé » 40 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Écouter la piste Basse seule désactivé » 40 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Son de Lead Couper le son de Lead activé » 40 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Écouter la piste Lead seule désactivé » 40 x 22 dp (touch 48 x 48)
+#20 > attends 3
+#21 ROUTE tab_Structure | MODE pro | EMPREINTE d784a38a04 | project=p-e951b050 no tuto
+#21 SON Son : rien ne joue.
+#21 LAYOUT CONTRAST « POUR COMMENCER » 4.30:1 (needs 4.5:1, 12 sp)
+#21 > touche 274 183
+#21 DOIGT structure_parts « Parties »
+#22 ROUTE tab_Structure | MODE pro | EMPREINTE 66822bf228 | project=p-e951b050 no tuto
+#22 SON Son : rien ne joue.
+#22 LAYOUT CONTRAST « ? » 4.26:1 (needs 4.5:1, 12 sp)
+#22 > touche 294 492
+#22 DOIGT guide_bar « Guide »
+#23 ROUTE session/tab_Structure | MODE pro | EMPREINTE 05bbbb2622 | project=p-e951b050 no tuto
+#23 SON Son : rien ne joue.
+#23 > glisse 294 880 294 480
+#23 DOIGT part_open_5 « G · Groove 2 »
+#24 ROUTE session/tab_Structure | MODE pro | EMPREINTE 24f4a41a98 | project=p-e951b050 no tuto
+#24 SON Son : rien ne joue.
+#24 > glisse 294 880 294 480
+#24 DOIGT part_open_9 « I · Montée »
+#25 ROUTE session/tab_Structure | MODE pro | EMPREINTE ea88ae2b28 | project=p-e951b050 no tuto
+#25 SON Son : rien ne joue.
+#25 > glisse 294 880 294 480
+#25 DOIGT part_open_13 « C · Drop »
+#26 ROUTE session/tab_Structure | MODE pro | EMPREINTE f0d7d798fe | project=p-e951b050 no tuto
+#26 SON Son : rien ne joue.
+#26 > glisse 294 880 294 480
+#26 DOIGT part_open_17 « L · Drop 3 »
+#27 ROUTE session/tab_Structure | MODE pro | EMPREINTE d860883ea4 | project=p-e951b050 no tuto
+#27 SON Son : rien ne joue.
+#27 > glisse 294 880 294 480
+#27 DOIGT part_open_21 « D · Break »
+#28 ROUTE session/tab_Structure | MODE pro | EMPREINTE 3497182e1d | project=p-e951b050 no tuto
+#28 SON Son : rien ne joue.
+#28 > glisse 294 880 294 480
+#28 DOIGT part_open_25 « I · Montée »
+#29 ROUTE session/tab_Structure | MODE pro | EMPREINTE 118aa3a8f1 | project=p-e951b050 no tuto
+#29 SON Son : rien ne joue.
+#29 > glisse 294 880 294 480
+#29 DOIGT part_open_29 « C · Drop »
+#30 ROUTE session/tab_Structure | MODE pro | EMPREINTE d726d0e928 | project=p-e951b050 no tuto
+#30 SON Son : rien ne joue.
+#30 > glisse 294 880 294 480
+#30 DOIGT part_open_33 « L · Drop 3 »
+#31 ROUTE session/tab_Structure | MODE pro | EMPREINTE 828caca5c4 | project=p-e951b050 no tuto
+#31 SON Son : rien ne joue.
+#31 > glisse 294 880 294 480
+#31 DOIGT part_open_37 « A · Intro »
+#32 ROUTE session/tab_Structure | MODE pro | EMPREINTE f8d533405d | project=p-e951b050 no tuto
+#32 SON Son : rien ne joue.
+#32 > glisse 294 880 294 480
+#32 DOIGT add_part_5 « + F · Intro 3 »
+#33 ROUTE session/tab_Structure | MODE pro | EMPREINTE f7270ab98b | project=p-e951b050 no tuto
+#33 SON Son : rien ne joue.
+#33 > glisse 294 880 294 480
+#33 DOIGT add_part_15 « + P · Fill »
+#34 ROUTE session/tab_Structure | MODE pro | EMPREINTE d548ed5618 | project=p-e951b050 no tuto
+#34 SON Son : rien ne joue.
+#34 > glisse 294 880 294 480
+#34 DOIGT rien (texte « − / + : répétitions. Gris : durée fixée  »)
+#35 ROUTE session/tab_Structure | MODE pro | EMPREINTE 4b024e2d0a | project=p-e951b050 no tuto
+#35 SON Son : rien ne joue.
+#35 LAYOUT CUT « Ré m  Ré m  Ré m  Ré m  Ré m  Ré m  Ré m  Ré m » ellipsized (« … »)
+#35 > glisse 294 480 294 980
+#35 DOIGT rien
+#36 ROUTE session/tab_Structure | MODE pro | EMPREINTE 89595d378a | project=p-e951b050 no tuto
+#36 SON Son : rien ne joue.
+#36 > glisse 294 480 294 980
+#36 DOIGT rien
+#37 ROUTE session/tab_Structure | MODE pro | EMPREINTE e0269369cf | project=p-e951b050 no tuto
+#37 SON Son : rien ne joue.
+#37 > glisse 294 480 294 980
+#37 DOIGT rien
+#38 ROUTE session/tab_Structure | MODE pro | EMPREINTE 4930c4326d | project=p-e951b050 no tuto
+#38 SON Son : rien ne joue.
+#38 > glisse 294 480 294 980
+#38 DOIGT part_open_34 « L · Drop 3 »
+#39 ROUTE session/tab_Structure | MODE pro | EMPREINTE b68cdc1f50 | project=p-e951b050 no tuto
+#39 SON Son : rien ne joue.
+#39 > glisse 294 480 294 980
+#39 DOIGT part_open_29 « C · Drop »
+#40 ROUTE session/tab_Structure | MODE pro | EMPREINTE d3e17e44f7 | project=p-e951b050 no tuto
+#40 SON Son : rien ne joue.
+#40 > glisse 294 480 294 980
+#40 DOIGT part_open_24 « D · Break »
+#41 ROUTE session/tab_Structure | MODE pro | EMPREINTE ec6433b6fd | project=p-e951b050 no tuto
+#41 SON Son : rien ne joue.
+#41 > glisse 294 480 294 980
+#41 DOIGT part_open_19 « K · Drop 2 »
+#42 ROUTE session/tab_Structure | MODE pro | EMPREINTE 9a55d77071 | project=p-e951b050 no tuto
+#42 SON Son : rien ne joue.
+#42 > glisse 294 480 294 980
+#42 DOIGT rien
+#43 ROUTE session/tab_Structure | MODE pro | EMPREINTE 2ebe2c3702 | project=p-e951b050 no tuto
+#43 SON Son : rien ne joue.
+#43 > glisse 294 480 294 980
+#43 DOIGT rien
+#44 ROUTE session/tab_Structure | MODE pro | EMPREINTE 551c5294bd | project=p-e951b050 no tuto
+#44 SON Son : rien ne joue.
+#44 > glisse 294 480 294 980
+#44 DOIGT part_open_3 « A · Intro »
+#45 ROUTE session/tab_Structure | MODE pro | EMPREINTE 05bbbb2622 | project=p-e951b050 no tuto
+#45 SON Son : rien ne joue.
+#45 > glisse 294 480 294 980
+#45 DOIGT part_open_1 « F · Intro 3 »
+#46 ROUTE session/tab_Structure | MODE pro | EMPREINTE 05bbbb2622 | project=p-e951b050 no tuto
+#46 SON Son : rien ne joue.
+#46 > glisse 294 480 294 980
+#46 DOIGT part_open_1 « F · Intro 3 »
+#47 ROUTE session/tab_Structure | MODE pro | EMPREINTE 05bbbb2622 | project=p-e951b050 no tuto
+#47 SON Son : rien ne joue.
+#47 RIEN NE CHANGE (3 écrans identiques)
+#47 > glisse 294 480 294 980
+#47 DOIGT part_open_1 « F · Intro 3 »
+#48 ROUTE session/tab_Structure | MODE pro | EMPREINTE 05bbbb2622 | project=p-e951b050 no tuto
+#48 SON Son : rien ne joue.
+#48 > touche 510 613
+#48 DOIGT part_menu_2
+#48 DIALOGUE 0.5 s
+#49 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE d313bfec06 | project=p-e951b050 no tuto
+#49 SON Son : rien ne joue.
+#49 LAYOUT OVERLAP « Partie 3 · A · Intro » over the touchable « Fermer la feuille » (180 x 28 dp)
+#49 LAYOUT OVERLAP « 15 mes.  ·  jouée 3 fois » over the touchable « Fermer la feuille » (157 x 17 dp)
+#49 LAYOUT OVERLAP « Fermer » over the touchable « Fermer la feuille » (48 x 20 dp)
+#49 LAYOUT OVERLAP « Jouée 3 fois dans le morceau. Modifier : » over the touchable « Fermer la feuille » (266 x 20 dp)
+#49 LAYOUT OVERLAP « Celle-ci seulement » over the touchable « Fermer la feuille » (71 x 40 dp)
+#49 LAYOUT OVERLAP « Toutes les 3 » over the touchable « Fermer la feuille » (83 x 20 dp)
+#49 LAYOUT OVERLAP « Fill à la fin » over the touchable « Fermer la feuille » (69 x 20 dp)
+#49 LAYOUT OVERLAP « Break après · 4 mes. » over the touchable « Fermer la feuille » (102 x 40 dp)
+#49 LAYOUT OVERLAP « Break après · 8 mes. » over the touchable « Fermer la feuille » (101 x 40 dp)
+#49 LAYOUT OVERLAP « Montée avant · 4 mes. » over the touchable « Fermer la feuille » (113 x 40 dp)
+#49 LAYOUT OVERLAP « Montée avant · 8 mes. » over the touchable « Fermer la feuille » (112 x 40 dp)
+#49 LAYOUT OVERLAP « Fondu d'entrée » over the touchable « Fermer la feuille » (102 x 20 dp)
+#49 LAYOUT OVERLAP « Fondu de sortie » over the touchable « Fermer la feuille » (106 x 20 dp)
+#49 LAYOUT OVERLAP « Ajouter une fin » over the touchable « Fermer la feuille » (101 x 20 dp)
+#49 LAYOUT OVERLAP « Énergie : 3 » over the touchable « Fermer la feuille » (71 x 20 dp)
+#49 LAYOUT OVERLAP « 1 · nappes » over the touchable « Fermer la feuille » (68 x 20 dp)
+#49 LAYOUT OVERLAP « 2 · + basse » over the touchable « Fermer la feuille » (74 x 20 dp)
+#49 LAYOUT OVERLAP « 3 · + batterie » over the touchable « Fermer la feuille » (85 x 20 dp)
+#49 LAYOUT OVERLAP « 4 · à fond » over the touchable « Fermer la feuille » (64 x 20 dp)
+#49 LAYOUT OVERLAP « Longueur » over the touchable « Fermer la feuille » (65 x 20 dp)
+#49 LAYOUT OVERLAP « mesures » over the touchable « Fermer la feuille » (52 x 18 dp)
+#49 LAYOUT OVERLAP « OK » over the touchable « Fermer la feuille » (21 x 20 dp)
+#49 LAYOUT OVERLAP « Partie » over the touchable « Fermer la feuille » (39 x 20 dp)
+#49 LAYOUT OVERLAP « Renommer » over the touchable « Fermer la feuille » (74 x 20 dp)
+#49 LAYOUT OVERLAP « Monter » over the touchable « Fermer la feuille » (48 x 20 dp)
+#49 LAYOUT OVERLAP « Descendre » over the touchable « Fermer la feuille » (73 x 20 dp)
+#49 LAYOUT OVERLAP « Dupliquer » over the touchable « Fermer la feuille » (67 x 20 dp)
+#49 LAYOUT OVERLAP « Insérer après » over the touchable « Fermer la feuille » (89 x 20 dp)
+#49 LAYOUT OVERLAP « Retirer » over the touchable « Fermer la feuille » (45 x 20 dp)
+#49 > touche 480 1223
+#49 DOIGT part_remove_2 « Retirer »
+#49 DIALOGUE 0.3 s
+#50 ROUTE session/tab_Structure | MODE pro | EMPREINTE 24318cea12 | project=p-e951b050 no tuto
+#50 SON Son : rien ne joue.
+#50 > touche 510 613
+#50 DOIGT part_menu_2
+#50 DIALOGUE 0.3 s
+#51 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE fc2c6afb66 | project=p-e951b050 no tuto
+#51 SON Son : rien ne joue.
+#51 LAYOUT OVERLAP « 1 mes.  ·  jouée 2 fois » over the touchable « Fermer la feuille » (147 x 17 dp)
+#51 LAYOUT OVERLAP « Jouée 2 fois dans le morceau. Modifier : » over the touchable « Fermer la feuille » (266 x 20 dp)
+#51 LAYOUT OVERLAP « Toutes les 2 » over the touchable « Fermer la feuille » (83 x 20 dp)
+#51 > touche 480 1223
+#51 DOIGT part_remove_2 « Retirer »
+#51 DIALOGUE 0.3 s
+#52 ROUTE session/tab_Structure | MODE pro | EMPREINTE 8232cbd03b | project=p-e951b050 no tuto
+#52 SON Son : rien ne joue.
+#52 > touche 510 805
+#52 DOIGT part_menu_4
+#52 DIALOGUE 0.3 s
+#53 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 7625235a29 | project=p-e951b050 no tuto
+#53 SON Son : rien ne joue.
+#53 LAYOUT OVERLAP « Partie 5 · H · Groove 3 » over the touchable « Fermer la feuille » (227 x 28 dp)
+#53 LAYOUT OVERLAP « 7 mes.  ·  jouée 2 fois » over the touchable « Fermer la feuille » (147 x 17 dp)
+#53 > touche 480 1223
+#53 DOIGT part_remove_4 « Retirer »
+#53 DIALOGUE 0.3 s
+#54 ROUTE session/tab_Structure | MODE pro | EMPREINTE ae8999406e | project=p-e951b050 no tuto
+#54 SON Son : rien ne joue.
+#54 > touche 510 805
+#54 DOIGT part_menu_4
+#54 DIALOGUE 0.3 s
+#55 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE e5d5deeb9a | project=p-e951b050 no tuto
+#55 SON Son : rien ne joue.
+#55 LAYOUT OVERLAP « 1 mes. » over the touchable « Fermer la feuille » (46 x 17 dp)
+#55 LAYOUT OVERLAP « Variation » over the touchable « Fermer la feuille » (61 x 20 dp)
+#55 LAYOUT OVERLAP « Ce qui joue » over the touchable « Fermer la feuille » (75 x 15 dp)
+#55 > touche 480 1223
+#55 DOIGT rien
+#55 DIALOGUE 0.2 s
+#56 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE e5d5deeb9a | project=p-e951b050 no tuto
+#56 SON Son : rien ne joue.
+#56 > touche 510 805
+#56 DOIGT rien
+#56 DIALOGUE 0.2 s
+#57 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE e5d5deeb9a | project=p-e951b050 no tuto
+#57 SON Son : rien ne joue.
+#57 RIEN NE CHANGE (3 écrans identiques)
+#57 > touche 480 1223
+#57 DOIGT rien
+#57 DIALOGUE 0.2 s
+#58 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE e5d5deeb9a | project=p-e951b050 no tuto
+#58 SON Son : rien ne joue.
+#58 > touche 480 1178
+#58 DOIGT part_remove_4 « Retirer »
+#58 DIALOGUE 0.3 s
+#59 ROUTE session/tab_Structure | MODE pro | EMPREINTE 6628aeb152 | project=p-e951b050 no tuto
+#59 SON Son : rien ne joue.
+#59 > touche 510 805
+#59 DOIGT part_menu_4
+#59 DIALOGUE 0.3 s
+#60 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 79d1dcf782 | project=p-e951b050 no tuto
+#60 SON Son : rien ne joue.
+#60 LAYOUT OVERLAP « Partie 5 · B · Groove » over the touchable « Fermer la feuille » (206 x 28 dp)
+#60 LAYOUT OVERLAP « 8 mes. » over the touchable « Fermer la feuille » (46 x 17 dp)
+#60 > touche 480 1178
+#60 DOIGT part_remove_4 « Retirer »
+#60 DIALOGUE 0.3 s
+#61 ROUTE session/tab_Structure | MODE pro | EMPREINTE ba37bae729 | project=p-e951b050 no tuto
+#61 SON Son : rien ne joue.
+#61 > touche 510 901
+#61 DOIGT part_menu_5
+#61 DIALOGUE 0.3 s
+#62 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE d28ba37af9 | project=p-e951b050 no tuto
+#62 SON Son : rien ne joue.
+#62 LAYOUT OVERLAP « Partie 6 · J · Montée 2 » over the touchable « Fermer la feuille » (228 x 28 dp)
+#62 LAYOUT OVERLAP « 4 mes.  ·  jouée 2 fois » over the touchable « Fermer la feuille » (147 x 17 dp)
+#62 > touche 480 1223
+#62 DOIGT part_remove_5 « Retirer »
+#62 DIALOGUE 0.2 s
+#63 ROUTE session/tab_Structure | MODE pro | EMPREINTE 8b8986951a | project=p-e951b050 no tuto
+#63 SON Son : rien ne joue.
+#63 > glisse 294 880 294 480
+#63 DOIGT part_open_5 « C · Drop »
+#64 ROUTE session/tab_Structure | MODE pro | EMPREINTE c28f29df37 | project=p-e951b050 no tuto
+#64 SON Son : rien ne joue.
+#64 > glisse 294 880 294 680
+#64 DOIGT part_open_9 « K · Drop 2 »
+#65 ROUTE session/tab_Structure | MODE pro | EMPREINTE 137dfa8c74 | project=p-e951b050 no tuto
+#65 SON Son : rien ne joue.
+#65 > touche 510 805
+#65 DOIGT part_menu_10
+#65 DIALOGUE 0.3 s
+#66 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE dc9265f72d | project=p-e951b050 no tuto
+#66 SON Son : rien ne joue.
+#66 LAYOUT OVERLAP « Partie 11 · L · Drop 3 » over the touchable « Fermer la feuille » (202 x 28 dp)
+#66 LAYOUT OVERLAP « 1 mes.  ·  jouée 6 fois » over the touchable « Fermer la feuille » (147 x 17 dp)
+#66 LAYOUT OVERLAP « Jouée 6 fois dans le morceau. Modifier : » over the touchable « Fermer la feuille » (266 x 20 dp)
+#66 LAYOUT OVERLAP « Toutes les 6 » over the touchable « Fermer la feuille » (83 x 20 dp)
+#66 > touche 480 1223
+#66 DOIGT part_remove_10 « Retirer »
+#66 DIALOGUE 0.2 s
+#67 ROUTE session/tab_Structure | MODE pro | EMPREINTE 6caae0ab01 | project=p-e951b050 no tuto
+#67 SON Son : rien ne joue.
+#67 > touche 510 805
+#67 DOIGT part_menu_10
+#67 DIALOGUE 0.3 s
+#68 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 55833f7ca8 | project=p-e951b050 no tuto
+#68 SON Son : rien ne joue.
+#68 LAYOUT OVERLAP « 6 mes.  ·  jouée 5 fois » over the touchable « Fermer la feuille » (147 x 17 dp)
+#68 LAYOUT OVERLAP « Jouée 5 fois dans le morceau. Modifier : » over the touchable « Fermer la feuille » (265 x 20 dp)
+#68 LAYOUT OVERLAP « Toutes les 5 » over the touchable « Fermer la feuille » (83 x 20 dp)
+#68 > touche 480 1223
+#68 DOIGT part_remove_10 « Retirer »
+#68 DIALOGUE 0.2 s
+#69 ROUTE session/tab_Structure | MODE pro | EMPREINTE 27493e4f85 | project=p-e951b050 no tuto
+#69 SON Son : rien ne joue.
+#69 > touche 510 805
+#69 DOIGT part_menu_10
+#69 DIALOGUE 0.2 s
+#70 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE b79dccdd81 | project=p-e951b050 no tuto
+#70 SON Son : rien ne joue.
+#70 LAYOUT OVERLAP « 1 mes.  ·  jouée 4 fois » over the touchable « Fermer la feuille » (147 x 17 dp)
+#70 LAYOUT OVERLAP « Jouée 4 fois dans le morceau. Modifier : » over the touchable « Fermer la feuille » (267 x 20 dp)
+#70 LAYOUT OVERLAP « Toutes les 4 » over the touchable « Fermer la feuille » (83 x 20 dp)
+#70 > touche 480 1223
+#70 DOIGT part_remove_10 « Retirer »
+#70 DIALOGUE 0.3 s
+#71 ROUTE session/tab_Structure | MODE pro | EMPREINTE 1fcfd8920a | project=p-e951b050 no tuto
+#71 SON Son : rien ne joue.
+#71 > touche 510 805
+#71 DOIGT part_menu_10
+#71 DIALOGUE 0.3 s
+#72 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 9d4e84c1e0 | project=p-e951b050 no tuto
+#72 SON Son : rien ne joue.
+#72 LAYOUT OVERLAP « Partie 11 · K · Drop 2 » over the touchable « Fermer la feuille » (205 x 28 dp)
+#72 LAYOUT OVERLAP « 7 mes.  ·  jouée 4 fois » over the touchable « Fermer la feuille » (147 x 17 dp)
+#72 > touche 480 1223
+#72 DOIGT part_remove_10 « Retirer »
+#72 DIALOGUE 0.2 s
+#73 ROUTE session/tab_Structure | MODE pro | EMPREINTE 96a4557e37 | project=p-e951b050 no tuto
+#73 SON Son : rien ne joue.
+#73 > touche 510 805
+#73 DOIGT part_menu_10
+#73 DIALOGUE 0.2 s
+#74 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE e1374ca33d | project=p-e951b050 no tuto
+#74 SON Son : rien ne joue.
+#74 LAYOUT OVERLAP « 1 mes.  ·  jouée 3 fois » over the touchable « Fermer la feuille » (147 x 17 dp)
+#74 > touche 480 1223
+#74 DOIGT part_remove_10 « Retirer »
+#74 DIALOGUE 0.2 s
+#75 ROUTE session/tab_Structure | MODE pro | EMPREINTE ed59dedbd8 | project=p-e951b050 no tuto
+#75 SON Son : rien ne joue.
+#75 > glisse 294 880 294 280
+#75 DOIGT part_open_11 « D · Break »
+#76 ROUTE session/tab_Structure | MODE pro | EMPREINTE 70237bcb69 | project=p-e951b050 no tuto
+#76 SON Son : rien ne joue.
+#76 > glisse 294 880 294 480
+#76 DOIGT part_open_17 « C · Drop »
+#77 ROUTE session/tab_Structure | MODE pro | EMPREINTE 1a619adfc8 | project=p-e951b050 no tuto
+#77 SON Son : rien ne joue.
+#77 > touche 510 885
+#77 DOIGT part_menu_21
+#77 DIALOGUE 0.2 s
+#78 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 1e416c0b60 | project=p-e951b050 no tuto
+#78 SON Son : rien ne joue.
+#78 LAYOUT OVERLAP « Partie 22 · L · Drop 3 » over the touchable « Fermer la feuille » (211 x 28 dp)
+#78 > touche 480 1223
+#78 DOIGT part_remove_21 « Retirer »
+#78 DIALOGUE 0.3 s
+#79 ROUTE session/tab_Structure | MODE pro | EMPREINTE d69928d0a4 | project=p-e951b050 no tuto
+#79 SON Son : rien ne joue.
+#79 > touche 510 885
+#79 DOIGT part_menu_21
+#79 DIALOGUE 0.3 s
+#80 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE a6ed883f73 | project=p-e951b050 no tuto
+#80 SON Son : rien ne joue.
+#80 LAYOUT OVERLAP « 6 mes.  ·  jouée 2 fois » over the touchable « Fermer la feuille » (147 x 17 dp)
+#80 > touche 480 1223
+#80 DOIGT part_remove_21 « Retirer »
+#80 DIALOGUE 0.2 s
+#81 ROUTE session/tab_Structure | MODE pro | EMPREINTE 803370cb61 | project=p-e951b050 no tuto
+#81 SON Son : rien ne joue.
+#81 > touche 510 885
+#81 DOIGT part_menu_21
+#81 DIALOGUE 0.2 s
+#82 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE df47a160e5 | project=p-e951b050 no tuto
+#82 SON Son : rien ne joue.
+#82 > touche 480 1178
+#82 DOIGT part_remove_21 « Retirer »
+#82 DIALOGUE 0.3 s
+#83 ROUTE session/tab_Structure | MODE pro | EMPREINTE 9aedbe3cde | project=p-e951b050 no tuto
+#83 SON Son : rien ne joue.
+#83 > touche 510 885
+#83 DOIGT part_menu_21
+#83 DIALOGUE 0.2 s
+#84 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 7f75e09dbd | project=p-e951b050 no tuto
+#84 SON Son : rien ne joue.
+#84 LAYOUT OVERLAP « Partie 22 · M · Drop 4 » over the touchable « Fermer la feuille » (220 x 28 dp)
+#84 > touche 480 1223
+#84 DOIGT part_remove_21 « Retirer »
+#84 DIALOGUE 0.2 s
+#85 ROUTE session/tab_Structure | MODE pro | EMPREINTE 2150b23458 | project=p-e951b050 no tuto
+#85 SON Son : rien ne joue.
+#85 > touche 510 885
+#85 DOIGT part_menu_21
+#85 DIALOGUE 0.2 s
+#86 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 4f1c1e5c8c | project=p-e951b050 no tuto
+#86 SON Son : rien ne joue.
+#86 > touche 480 1223
+#86 DOIGT part_remove_21 « Retirer »
+#86 DIALOGUE 0.3 s
+#87 ROUTE session/tab_Structure | MODE pro | EMPREINTE f68219c6dd | project=p-e951b050 no tuto
+#87 SON Son : rien ne joue.
+#87 > touche 510 885
+#87 DOIGT part_menu_21
+#87 DIALOGUE 0.3 s
+#88 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 059d77bb68 | project=p-e951b050 no tuto
+#88 SON Son : rien ne joue.
+#88 LAYOUT OVERLAP « Partie 22 · A · Intro » over the touchable « Fermer la feuille » (194 x 28 dp)
+#88 LAYOUT OVERLAP « 16 mes. » over the touchable « Fermer la feuille » (55 x 17 dp)
+#88 > touche 480 1178
+#88 DOIGT part_remove_21 « Retirer »
+#88 DIALOGUE 0.2 s
+#89 ROUTE session/tab_Structure | MODE pro | EMPREINTE 21255f5000 | project=p-e951b050 no tuto
+#89 SON Son : rien ne joue.
+#89 > touche 510 885
+#89 DOIGT part_menu_21
+#89 DIALOGUE 0.3 s
+#90 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 646a6b2c06 | project=p-e951b050 no tuto
+#90 SON Son : rien ne joue.
+#90 LAYOUT OVERLAP « Partie 22 · F · Intro 3 » over the touchable « Fermer la feuille » (209 x 28 dp)
+#90 LAYOUT OVERLAP « 8 mes.  ·  jouée 2 fois » over the touchable « Fermer la feuille » (147 x 17 dp)
+#90 > touche 156 246
+#90 DOIGT part_variation « Celle-ci seulement »
+#90 DIALOGUE 0.3 s
+#91 ROUTE session/tab_Structure | MODE pro | EMPREINTE 2288e19e43 | project=p-e951b050 no tuto
+#91 SON Son : rien ne joue.
+#91 LAYOUT OVERLAP « V · Intro 4 » over « Fait : variation de F · Intro 3, à modifier seule » (85 x 14 dp)
+#91 LAYOUT OVERLAP « × 1  ·  8 mes. » over « Fait : variation de F · Intro 3, à modifier seule » (89 x 17 dp)
+#91 LAYOUT OVERLAP « Fait : variation de F · Intro 3, à modifier seule » over the touchable « Jouer à partir de cette partie » (20 x 38 dp)
+#91 LAYOUT OVERLAP « Fait : variation de F · Intro 3, à modifier seule » over the touchable « Plus d'actions » (144 x 38 dp)
+#91 LAYOUT OVERLAP « Annuler » floats over the touchable « Une fois de plus » (15 x 30 dp)
+#91 LAYOUT OVERLAP « Annuler » floats over the touchable « Plus d'actions » (40 x 30 dp)
+#91 LAYOUT CONTRAST « Annuler » 3.63:1 (needs 4.5:1, 14 sp)
+#91 > touche 510 885
+#91 DOIGT part_menu_21
+#92 ROUTE session/tab_Structure | MODE pro | EMPREINTE be814a1fa8 | project=p-e951b050 no tuto
+#92 SON Son : rien ne joue.
+#92 > touche 175 1062
+#92 DOIGT thumb_redo « Rétablir »
+#93 ROUTE session/tab_Structure | MODE pro | EMPREINTE 6573f39930 | project=p-e951b050 no tuto
+#93 SON Son : rien ne joue.
+#93 > attends 6
+#94 ROUTE session/tab_Structure | MODE pro | EMPREINTE 6573f39930 | project=p-e951b050 no tuto
+#94 SON Son : rien ne joue.
+#94 > touche 510 885
+#94 DOIGT part_menu_21
+#94 DIALOGUE 0.3 s
+#95 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 0ce0edee6f | project=p-e951b050 no tuto
+#95 SON Son : rien ne joue.
+#95 LAYOUT OVERLAP « Partie 22 · V · Intro 4 » over the touchable « Fermer la feuille » (214 x 28 dp)
+#95 > touche 265 735
+#95 DOIGT part_energy_2 « 2 · + basse »
+#95 DIALOGUE 0.2 s
+#96 ROUTE session/tab_Structure | MODE pro | EMPREINTE 598503b413 | project=p-e951b050 no tuto
+#96 SON Son : rien ne joue.
+#96 LAYOUT OVERLAP « V · Intro 4 » over « Fait : énergie 2 sur V · Intro 4 » (85 x 4 dp)
+#96 LAYOUT OVERLAP « × 1  ·  8 mes. » over « Fait : énergie 2 sur V · Intro 4 » (89 x 16 dp)
+#96 LAYOUT OVERLAP « Fait : énergie 2 sur V · Intro 4 » over the touchable « Jouer à partir de cette partie » (20 x 20 dp)
+#96 LAYOUT OVERLAP « Fait : énergie 2 sur V · Intro 4 » over the touchable « Plus d'actions » (144 x 20 dp)
+#96 LAYOUT CONTRAST « V · Intro 4 » 1.37:1 (needs 3.0:1, 18 sp)
+#96 > touche 510 885
+#96 DOIGT part_menu_21
+#97 ROUTE session/tab_Structure | MODE pro | EMPREINTE c4b4b7fc0a | project=p-e951b050 no tuto
+#97 SON Son : rien ne joue.
+#97 > touche 175 1062
+#97 DOIGT thumb_redo « Rétablir »
+#98 ROUTE session/tab_Structure | MODE pro | EMPREINTE 6573f39930 | project=p-e951b050 no tuto
+#98 SON Son : rien ne joue.
+#98 > attends 4
+#99 ROUTE session/tab_Structure | MODE pro | EMPREINTE 6573f39930 | project=p-e951b050 no tuto
+#99 SON Son : rien ne joue.
+#99 > touche 510 885
+#99 DOIGT part_menu_21
+#99 DIALOGUE 0.3 s
+#100 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE e866bdd416 | project=p-e951b050 no tuto
+#100 SON Son : rien ne joue.
+#100 LAYOUT OVERLAP « Énergie : 2 » over the touchable « Fermer la feuille » (71 x 20 dp)
+#100 > touche 141 961
+#100 DOIGT part_longer
+#100 DIALOGUE 0.2 s
+#101 ROUTE session/tab_Structure | MODE pro | EMPREINTE 3a8317d930 | project=p-e951b050 no tuto
+#101 SON Son : rien ne joue.
+#101 LAYOUT OVERLAP « V · Intro 4 » over « Fait : nouvelle longueur pour V · Intro 4 » (85 x 14 dp)
+#101 LAYOUT OVERLAP « × 2  ·  16 mes. » over « Fait : nouvelle longueur pour V · Intro 4 » (99 x 17 dp)
+#101 LAYOUT OVERLAP « Fait : nouvelle longueur pour V · Intro 4 » over the touchable « Jouer à partir de cette partie » (20 x 38 dp)
+#101 LAYOUT OVERLAP « Fait : nouvelle longueur pour V · Intro 4 » over the touchable « Plus d'actions » (144 x 38 dp)
+#101 > touche 141 961
+#101 DOIGT guide_bar « Guide »
+#102 ROUTE tab_Structure | MODE pro | EMPREINTE 8b81437a2a | project=p-e951b050 no tuto
+#102 SON Son : rien ne joue.
+#102 LAYOUT CONTRAST « ↗ » 2.34:1 (needs 4.5:1, 14 sp)
+#102 LAYOUT CONTRAST « Une autre batterie » 2.64:1 (needs 4.5:1, 14 sp)
+#102 > touche 141 961
+#102 DOIGT guide_open_kit « Voir le réglage : Une autre batterie »
+#103 ROUTE dialogue:kit_sheet | MODE pro | EMPREINTE 974a83c26e | project=p-e951b050 no tuto
+#103 SON Son : rien ne joue.
+#103 LAYOUT OVERLAP « Kit de batterie » over the touchable « Fermer la feuille » (149 x 28 dp)
+#103 LAYOUT OVERLAP « Touche un kit : il remplace les sons des 16 pads. Annuler le remet. » over the touchable « Fermer la feuille » (237 x 36 dp)
+#103 LAYOUT OVERLAP « Dans l'appli » over the touchable « Fermer la feuille » (80 x 20 dp)
+#103 LAYOUT OVERLAP « Studio » over the touchable « Fermer la feuille » (43 x 20 dp)
+#103 LAYOUT OVERLAP « Classique » over the touchable « Fermer la feuille » (65 x 20 dp)
+#103 LAYOUT OVERLAP « Trap (808) » over the touchable « Fermer la feuille » (72 x 20 dp)
+#103 LAYOUT OVERLAP « Drill (808) » over the touchable « Fermer la feuille » (67 x 20 dp)
+#103 LAYOUT OVERLAP « Drum & bass » over the touchable « Fermer la feuille » (85 x 20 dp)
+#103 LAYOUT OVERLAP « Plus de kits : télécharge des packs dans la bibliothèque de sons, ou la banque d'instruments dans Sons › une piste › Instruments. » over the touchable « Fermer la feuille » (355 x 54 dp)
+#103 > touche 141 961
+#103 COUVERT « Kit de batterie » couvre « Fermer la feuille »
+#103 REFUS doigt couvert : « Kit de batterie » couvre « Fermer la feuille »
+BENCH-FLAG where=gesture:touche n=103 target="#8779 « Fermer la feuille »" found=oui covered_by="Kit de batterie" bounds=0,0,588,1278 why=doigt-couvert at=141,961
+#104 ROUTE dialogue:kit_sheet | MODE pro | EMPREINTE af2e5077eb | project=p-e951b050 no tuto
+#104 SON Son : rien ne joue.
+#104 > retour
+#104 RETOUR
+#105 ROUTE tab_Structure | MODE pro | EMPREINTE 8b81437a2a | project=p-e951b050 no tuto
+#105 SON Son : rien ne joue.
+#105 > glisse 294 800 294 300
+#105 DOIGT guide_open_melody « Voir le réglage : Le son de la mélodie »
+#106 ROUTE tab_Structure | MODE pro | EMPREINTE 0d81f1c1c1 | project=p-e951b050 no tuto
+#106 SON Son : rien ne joue.
+#106 LAYOUT CONTRAST « 1/4 » 2.66:1 (needs 3.0:1, 14 sp)
+#106 LAYOUT CONTRAST « Pour commencer » 2.25:1 (needs 3.0:1, 16 sp)
+#106 > touche 294 492
+#106 DOIGT guide_bar « Guide »
+#107 ROUTE session/tab_Structure | MODE pro | EMPREINTE 035220dc4c | project=p-e951b050 no tuto
+#107 SON Son : rien ne joue.
+#107 > glisse 294 800 294 300
+#107 DOIGT part_open_20 « M · Drop 4 »
+#108 ROUTE session/tab_Structure | MODE pro | EMPREINTE 00d710a340 | project=p-e951b050 no tuto
+#108 SON Son : rien ne joue.
+#108 > touche 510 397
+#108 DOIGT part_menu_21
+#108 DIALOGUE 0.2 s
+#109 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 284ad44c00 | project=p-e951b050 no tuto
+#109 SON Son : rien ne joue.
+#109 > touche 432 498
+#109 DOIGT part_fade_out « Fondu de sortie »
+#109 DIALOGUE 0.2 s
+#110 ROUTE session/tab_Structure | MODE pro | EMPREINTE 3c64ab0782 | project=p-e951b050 no tuto
+#110 SON Son : rien ne joue.
+#110 LAYOUT OVERLAP « Annuler » floats over the touchable « + J · Montée 2 » (10 x 9 dp)
+#110 LAYOUT CONTRAST « + I · Montée » 3.63:1 (needs 4.5:1, 14 sp)
+#110 LAYOUT CONTRAST « + J · Montée 2 » 3.63:1 (needs 4.5:1, 14 sp)
+#110 LAYOUT CONTRAST « + K · Drop 2 » 1.64:1 (needs 4.5:1, 14 sp)
+#110 LAYOUT CONTRAST « + L · Drop 3 » 1.64:1 (needs 4.5:1, 14 sp)
+#110 > glisse 294 300 294 900
+#110 DOIGT part_open_20 « M · Drop 4 »
+#111 ROUTE session/tab_Structure | MODE pro | EMPREINTE 88ecc593d2 | project=p-e951b050 no tuto
+#111 SON Son : rien ne joue.
+#111 > glisse 294 300 294 900
+#111 DOIGT part_open_14 « I · Montée »
+#112 ROUTE session/tab_Structure | MODE pro | EMPREINTE 7cce0a710f | project=p-e951b050 no tuto
+#112 SON Son : rien ne joue.
+#112 > glisse 294 300 294 900
+#112 DOIGT part_open_8 « K · Drop 2 »
+#113 ROUTE session/tab_Structure | MODE pro | EMPREINTE 387cf7e39a | project=p-e951b050 no tuto
+#113 SON Son : rien ne joue.
+#113 > touche 510 243
+#113 DOIGT part_menu_1
+#113 DIALOGUE 0.2 s
+#114 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 87ae5aaa15 | project=p-e951b050 no tuto
+#114 SON Son : rien ne joue.
+#114 LAYOUT OVERLAP « Partie 2 · F · Intro 3 » over the touchable « Fermer la feuille » (195 x 28 dp)
+#114 > retour
+#114 RETOUR
+#114 DIALOGUE 0.2 s
+#115 ROUTE session/tab_Structure | MODE pro | EMPREINTE 387cf7e39a | project=p-e951b050 no tuto
+#115 SON Son : rien ne joue.
+#115 > touche 510 337
+#115 DOIGT part_menu_2
+#115 DIALOGUE 0.2 s
+#116 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 1dab6202d0 | project=p-e951b050 no tuto
+#116 SON Son : rien ne joue.
+#116 LAYOUT OVERLAP « Partie 3 · G · Groove 2 » over the touchable « Fermer la feuille » (227 x 28 dp)
+#116 > retour
+#116 RETOUR
+#116 DIALOGUE 0.2 s
+#117 ROUTE session/tab_Structure | MODE pro | EMPREINTE 387cf7e39a | project=p-e951b050 no tuto
+#117 SON Son : rien ne joue.
+#117 > touche 510 243
+#117 DOIGT part_menu_1
+#117 DIALOGUE 0.2 s
+#118 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 87ae5aaa15 | project=p-e951b050 no tuto
+#118 SON Son : rien ne joue.
+#118 > touche 265 735
+#118 DOIGT part_energy_2 « 2 · + basse »
+#118 DIALOGUE 0.3 s
+#119 ROUTE session/tab_Structure | MODE pro | EMPREINTE ce91b209b3 | project=p-e951b050 no tuto
+#119 SON Son : rien ne joue.
+#119 LAYOUT OVERLAP « K · Drop 2 » over « Fait : énergie 2 sur F · Intro 3 » (85 x 20 dp)
+#119 LAYOUT OVERLAP « Fait : énergie 2 sur F · Intro 3 » over the touchable « Jouer à partir de cette partie » (20 x 20 dp)
+#119 LAYOUT OVERLAP « Fait : énergie 2 sur F · Intro 3 » over the touchable « Plus d'actions » (144 x 20 dp)
+#119 LAYOUT OVERLAP « Annuler » floats over the touchable « Une fois de plus » (15 x 31 dp)
+#119 LAYOUT OVERLAP « Annuler » floats over the touchable « Plus d'actions » (40 x 31 dp)
+#119 LAYOUT CONTRAST « 7 mes. » 1.59:1 (needs 4.5:1, 14 sp)
+#119 > touche 510 625
+#119 DOIGT part_menu_5
+#119 DIALOGUE 0.2 s
+#120 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 8892f439e3 | project=p-e951b050 no tuto
+#120 SON Son : rien ne joue.
+#120 LAYOUT OVERLAP « Partie 6 · C · Drop » over the touchable « Fermer la feuille » (182 x 28 dp)
+#120 > retour
+#120 RETOUR
+#120 DIALOGUE 0.2 s
+#121 ROUTE session/tab_Structure | MODE pro | EMPREINTE 387cf7e39a | project=p-e951b050 no tuto
+#121 SON Son : rien ne joue.
+#121 > touche 510 721
+#121 DOIGT part_menu_6
+#121 DIALOGUE 0.3 s
+#122 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 768621f209 | project=p-e951b050 no tuto
+#122 SON Son : rien ne joue.
+#122 LAYOUT OVERLAP « Partie 7 · C · Drop » over the touchable « Fermer la feuille » (181 x 28 dp)
+#122 LAYOUT OVERLAP « 6 mes.  ·  jouée 6 fois » over the touchable « Fermer la feuille » (147 x 17 dp)
+#122 > retour
+#122 RETOUR
+#122 DIALOGUE 0.2 s
+#123 ROUTE session/tab_Structure | MODE pro | EMPREINTE 387cf7e39a | project=p-e951b050 no tuto
+#123 SON Son : rien ne joue.
+#123 > touche 510 817
+#123 DOIGT part_menu_7
+#123 DIALOGUE 0.2 s
+#124 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 0996fbfde5 | project=p-e951b050 no tuto
+#124 SON Son : rien ne joue.
+#124 LAYOUT OVERLAP « Partie 8 · C · Drop » over the touchable « Fermer la feuille » (182 x 28 dp)
+#124 > retour
+#124 RETOUR
+#124 DIALOGUE 0.2 s
+#125 ROUTE session/tab_Structure | MODE pro | EMPREINTE 387cf7e39a | project=p-e951b050 no tuto
+#125 SON Son : rien ne joue.
+#125 > touche 510 913
+#125 DOIGT part_menu_8
+#125 DIALOGUE 0.2 s
+#126 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE fb9c4b3489 | project=p-e951b050 no tuto
+#126 SON Son : rien ne joue.
+#126 LAYOUT OVERLAP « Partie 9 · K · Drop 2 » over the touchable « Fermer la feuille » (201 x 28 dp)
+#126 > retour
+#126 RETOUR
+#126 DIALOGUE 0.2 s
+#127 ROUTE session/tab_Structure | MODE pro | EMPREINTE 387cf7e39a | project=p-e951b050 no tuto
+#127 SON Son : rien ne joue.
+#127 > attends 6
+#128 ROUTE session/tab_Structure | MODE pro | EMPREINTE 387cf7e39a | project=p-e951b050 no tuto
+#128 SON Son : rien ne joue.
+#128 > touche 510 625
+#128 DOIGT part_menu_5
+#128 DIALOGUE 0.2 s
+#129 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 8892f439e3 | project=p-e951b050 no tuto
+#129 SON Son : rien ne joue.
+#129 > touche 96 861
+#129 DOIGT part_energy_4 « 4 · à fond »
+#129 DIALOGUE 0.2 s
+#130 ROUTE session/tab_Structure | MODE pro | EMPREINTE b61c6bcb0b | project=p-e951b050 no tuto
+#130 SON Son : rien ne joue.
+#130 LAYOUT OVERLAP « K · Drop 2 » over « Fait : énergie 4 sur C · Drop » (85 x 20 dp)
+#130 LAYOUT OVERLAP « Fait : énergie 4 sur C · Drop » over the touchable « Jouer à partir de cette partie » (20 x 20 dp)
+#130 LAYOUT OVERLAP « Fait : énergie 4 sur C · Drop » over the touchable « Plus d'actions » (144 x 20 dp)
+#130 > attends 6
+#131 ROUTE session/tab_Structure | MODE pro | EMPREINTE 387cf7e39a | project=p-e951b050 no tuto
+#131 SON Son : rien ne joue.
+#131 > touche 510 721
+#131 DOIGT part_menu_6
+#131 DIALOGUE 0.2 s
+#132 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 768621f209 | project=p-e951b050 no tuto
+#132 SON Son : rien ne joue.
+#132 > touche 96 861
+#132 DOIGT part_energy_4 « 4 · à fond »
+#132 DIALOGUE 0.2 s
+#133 ROUTE session/tab_Structure | MODE pro | EMPREINTE b61c6bcb0b | project=p-e951b050 no tuto
+#133 SON Son : rien ne joue.
+#133 > attends 6
+#134 ROUTE session/tab_Structure | MODE pro | EMPREINTE 387cf7e39a | project=p-e951b050 no tuto
+#134 SON Son : rien ne joue.
+#134 > touche 510 817
+#134 DOIGT part_menu_7
+#134 DIALOGUE 0.2 s
+#135 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 0996fbfde5 | project=p-e951b050 no tuto
+#135 SON Son : rien ne joue.
+#135 > touche 96 861
+#135 DOIGT part_energy_4 « 4 · à fond »
+#135 DIALOGUE 0.3 s
+#136 ROUTE session/tab_Structure | MODE pro | EMPREINTE b61c6bcb0b | project=p-e951b050 no tuto
+#136 SON Son : rien ne joue.
+#136 > attends 6
+#137 ROUTE session/tab_Structure | MODE pro | EMPREINTE 387cf7e39a | project=p-e951b050 no tuto
+#137 SON Son : rien ne joue.
+#137 > touche 510 913
+#137 DOIGT part_menu_8
+#137 DIALOGUE 0.2 s
+#138 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE fb9c4b3489 | project=p-e951b050 no tuto
+#138 SON Son : rien ne joue.
+#138 > touche 96 861
+#138 DOIGT part_energy_4 « 4 · à fond »
+#138 DIALOGUE 0.2 s
+#139 ROUTE session/tab_Structure | MODE pro | EMPREINTE b0f5e0c2d7 | project=p-e951b050 no tuto
+#139 SON Son : rien ne joue.
+#139 LAYOUT OVERLAP « K · Drop 2 » over « Fait : énergie 4 sur K · Drop 2 » (85 x 20 dp)
+#139 LAYOUT OVERLAP « Fait : énergie 4 sur K · Drop 2 » over the touchable « Jouer à partir de cette partie » (20 x 20 dp)
+#139 LAYOUT OVERLAP « Fait : énergie 4 sur K · Drop 2 » over the touchable « Plus d'actions » (144 x 20 dp)
+#139 > attends 5
+#140 ROUTE session/tab_Structure | MODE pro | EMPREINTE 387cf7e39a | project=p-e951b050 no tuto
+#140 SON Son : rien ne joue.
+#140 > glisse 294 900 294 400
+#140 DOIGT part_open_8 « K · Drop 2 »
+#141 ROUTE session/tab_Structure | MODE pro | EMPREINTE 2ada408bff | project=p-e951b050 no tuto
+#141 SON Son : rien ne joue.
+#141 > attends 6
+#142 ROUTE session/tab_Structure | MODE pro | EMPREINTE 2ada408bff | project=p-e951b050 no tuto
+#142 SON Son : rien ne joue.
+#142 > touche 510 521
+#142 DOIGT part_menu_9
+#142 DIALOGUE 0.2 s
+#143 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE de7b237300 | project=p-e951b050 no tuto
+#143 SON Son : rien ne joue.
+#143 LAYOUT OVERLAP « Partie 10 · K · Drop 2 » over the touchable « Fermer la feuille » (211 x 28 dp)
+#143 > touche 96 861
+#143 DOIGT part_energy_4 « 4 · à fond »
+#143 DIALOGUE 0.2 s
+#144 ROUTE session/tab_Structure | MODE pro | EMPREINTE e6efd6f497 | project=p-e951b050 no tuto
+#144 SON Son : rien ne joue.
+#144 LAYOUT OVERLAP « D · Break » over « Fait : énergie 4 sur K · Drop 2 » (78 x 17 dp)
+#144 LAYOUT OVERLAP « 8 mes.  ·  mélange » over « Fait : énergie 4 sur K · Drop 2 » (125 x 3 dp)
+#144 LAYOUT OVERLAP « Annuler » floats over the touchable « Une fois de plus » (15 x 37 dp)
+#144 LAYOUT OVERLAP « Annuler » floats over the touchable « Plus d'actions » (40 x 37 dp)
+#144 > attends 6
+#145 ROUTE session/tab_Structure | MODE pro | EMPREINTE 2ada408bff | project=p-e951b050 no tuto
+#145 SON Son : rien ne joue.
+#145 > touche 510 617
+#145 DOIGT part_menu_10
+#145 DIALOGUE 0.2 s
+#146 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE f881e9e909 | project=p-e951b050 no tuto
+#146 SON Son : rien ne joue.
+#146 LAYOUT OVERLAP « Partie 11 · D · Break » over the touchable « Fermer la feuille » (196 x 28 dp)
+#146 > touche 265 780
+#146 DOIGT part_energy_2 « 2 · + basse »
+#146 DIALOGUE 0.2 s
+#147 ROUTE session/tab_Structure | MODE pro | EMPREINTE 989dd65b88 | project=p-e951b050 no tuto
+#147 SON Son : rien ne joue.
+#147 LAYOUT OVERLAP « D · Break » over « Fait : énergie 2 sur D · Break » (78 x 17 dp)
+#147 LAYOUT OVERLAP « 8 mes.  ·  mélange » over « Fait : énergie 2 sur D · Break » (125 x 3 dp)
+#147 LAYOUT OVERLAP « Fait : énergie 2 sur D · Break » over the touchable « Jouer à partir de cette partie » (20 x 20 dp)
+#147 LAYOUT OVERLAP « Fait : énergie 2 sur D · Break » over the touchable « Plus d'actions » (144 x 20 dp)
+#147 > attends 6
+#148 ROUTE session/tab_Structure | MODE pro | EMPREINTE 2ada408bff | project=p-e951b050 no tuto
+#148 SON Son : rien ne joue.
+#148 > touche 510 713
+#148 DOIGT part_menu_11
+#148 DIALOGUE 0.2 s
+#149 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 56d5469bc3 | project=p-e951b050 no tuto
+#149 SON Son : rien ne joue.
+#149 LAYOUT OVERLAP « Partie 12 · D · Break » over the touchable « Fermer la feuille » (201 x 28 dp)
+#149 LAYOUT OVERLAP « 6 mes.  ·  jouée 4 fois » over the touchable « Fermer la feuille » (147 x 17 dp)
+#149 > touche 265 780
+#149 DOIGT part_energy_2 « 2 · + basse »
+#149 DIALOGUE 0.2 s
+#150 ROUTE session/tab_Structure | MODE pro | EMPREINTE 989dd65b88 | project=p-e951b050 no tuto
+#150 SON Son : rien ne joue.
+#150 > attends 6
+#151 ROUTE session/tab_Structure | MODE pro | EMPREINTE 2ada408bff | project=p-e951b050 no tuto
+#151 SON Son : rien ne joue.
+#151 > touche 510 809
+#151 DOIGT part_menu_12
+#151 DIALOGUE 0.2 s
+#152 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 492503170b | project=p-e951b050 no tuto
+#152 SON Son : rien ne joue.
+#152 LAYOUT OVERLAP « Partie 13 · D · Break » over the touchable « Fermer la feuille » (201 x 28 dp)
+#152 > touche 265 780
+#152 DOIGT part_energy_2 « 2 · + basse »
+#152 DIALOGUE 0.2 s
+#153 ROUTE session/tab_Structure | MODE pro | EMPREINTE 989dd65b88 | project=p-e951b050 no tuto
+#153 SON Son : rien ne joue.
+#153 > attends 6
+#154 ROUTE session/tab_Structure | MODE pro | EMPREINTE 2ada408bff | project=p-e951b050 no tuto
+#154 SON Son : rien ne joue.
+#154 > touche 510 905
+#154 DOIGT part_menu_13
+#154 DIALOGUE 0.2 s
+#155 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 74aa8ea7a9 | project=p-e951b050 no tuto
+#155 SON Son : rien ne joue.
+#155 LAYOUT OVERLAP « Partie 14 · D · Break » over the touchable « Fermer la feuille » (202 x 28 dp)
+#155 LAYOUT OVERLAP « 8 mes.  ·  jouée 4 fois » over the touchable « Fermer la feuille » (147 x 17 dp)
+#155 > touche 265 780
+#155 DOIGT part_energy_2 « 2 · + basse »
+#155 DIALOGUE 0.2 s
+#156 ROUTE session/tab_Structure | MODE pro | EMPREINTE 989dd65b88 | project=p-e951b050 no tuto
+#156 SON Son : rien ne joue.
+#156 > attends 5
+#157 ROUTE session/tab_Structure | MODE pro | EMPREINTE 2ada408bff | project=p-e951b050 no tuto
+#157 SON Son : rien ne joue.
+#157 > glisse 294 900 294 300
+#157 DOIGT part_open_13 « D · Break »
+#158 ROUTE session/tab_Structure | MODE pro | EMPREINTE f499ee3b19 | project=p-e951b050 no tuto
+#158 SON Son : rien ne joue.
+#158 > attends 6
+#159 ROUTE session/tab_Structure | MODE pro | EMPREINTE f499ee3b19 | project=p-e951b050 no tuto
+#159 SON Son : rien ne joue.
+#159 > touche 510 413
+#159 DOIGT part_menu_14
+#159 DIALOGUE 0.2 s
+#160 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 05e7f5e928 | project=p-e951b050 no tuto
+#160 SON Son : rien ne joue.
+#160 LAYOUT OVERLAP « Partie 15 · I · Montée » over the touchable « Fermer la feuille » (212 x 28 dp)
+#160 > retour
+#160 RETOUR
+#160 DIALOGUE 0.2 s
+#161 ROUTE session/tab_Structure | MODE pro | EMPREINTE f499ee3b19 | project=p-e951b050 no tuto
+#161 SON Son : rien ne joue.
+#161 > attends 6
+#162 ROUTE session/tab_Structure | MODE pro | EMPREINTE f499ee3b19 | project=p-e951b050 no tuto
+#162 SON Son : rien ne joue.
+#162 > touche 510 605
+#162 DOIGT part_menu_16
+#162 DIALOGUE 0.2 s
+#163 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 60b6f3109d | project=p-e951b050 no tuto
+#163 SON Son : rien ne joue.
+#163 LAYOUT OVERLAP « Partie 17 · C · Drop » over the touchable « Fermer la feuille » (190 x 28 dp)
+#163 > touche 96 861
+#163 DOIGT part_energy_4 « 4 · à fond »
+#163 DIALOGUE 0.2 s
+#164 ROUTE session/tab_Structure | MODE pro | EMPREINTE 04dfddd834 | project=p-e951b050 no tuto
+#164 SON Son : rien ne joue.
+#164 LAYOUT OVERLAP « M · Drop 4 » over « Fait : énergie 4 sur C · Drop » (90 x 9 dp)
+#164 LAYOUT OVERLAP « 7 mes. » over « Fait : énergie 4 sur C · Drop » (46 x 11 dp)
+#164 LAYOUT OVERLAP « Annuler » floats over the touchable « Une fois de plus » (15 x 35 dp)
+#164 LAYOUT OVERLAP « Annuler » floats over the touchable « Plus d'actions » (40 x 35 dp)
+#164 > attends 6
+#165 ROUTE session/tab_Structure | MODE pro | EMPREINTE f499ee3b19 | project=p-e951b050 no tuto
+#165 SON Son : rien ne joue.
+#165 > touche 510 701
+#165 DOIGT part_menu_17
+#165 DIALOGUE 0.2 s
+#166 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 0a1a658c01 | project=p-e951b050 no tuto
+#166 SON Son : rien ne joue.
+#166 LAYOUT OVERLAP « Partie 18 · C · Drop » over the touchable « Fermer la feuille » (191 x 28 dp)
+#166 > touche 96 861
+#166 DOIGT part_energy_4 « 4 · à fond »
+#166 DIALOGUE 0.2 s
+#167 ROUTE session/tab_Structure | MODE pro | EMPREINTE 04dfddd834 | project=p-e951b050 no tuto
+#167 SON Son : rien ne joue.
+#167 > attends 6
+#168 ROUTE session/tab_Structure | MODE pro | EMPREINTE f499ee3b19 | project=p-e951b050 no tuto
+#168 SON Son : rien ne joue.
+#168 > touche 510 797
+#168 DOIGT part_menu_18
+#168 DIALOGUE 0.2 s
+#169 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 08d4178e1f | project=p-e951b050 no tuto
+#169 SON Son : rien ne joue.
+#169 LAYOUT OVERLAP « Partie 19 · C · Drop » over the touchable « Fermer la feuille » (191 x 28 dp)
+#169 > touche 96 861
+#169 DOIGT part_energy_4 « 4 · à fond »
+#169 DIALOGUE 0.2 s
+#170 ROUTE session/tab_Structure | MODE pro | EMPREINTE 04dfddd834 | project=p-e951b050 no tuto
+#170 SON Son : rien ne joue.
+#170 > attends 6
+#171 ROUTE session/tab_Structure | MODE pro | EMPREINTE f499ee3b19 | project=p-e951b050 no tuto
+#171 SON Son : rien ne joue.
+#171 > touche 510 893
+#171 DOIGT part_menu_19
+#171 DIALOGUE 0.2 s
+#172 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 88c05ca5c8 | project=p-e951b050 no tuto
+#172 SON Son : rien ne joue.
+#172 LAYOUT OVERLAP « Partie 20 · M · Drop 4 » over the touchable « Fermer la feuille » (221 x 28 dp)
+#172 > touche 96 861
+#172 DOIGT part_energy_4 « 4 · à fond »
+#172 DIALOGUE 0.3 s
+#173 ROUTE session/tab_Structure | MODE pro | EMPREINTE 9f467d2d32 | project=p-e951b050 no tuto
+#173 SON Son : rien ne joue.
+#173 LAYOUT OVERLAP « M · Drop 4 » over « Fait : énergie 4 sur M · Drop 4 » (90 x 9 dp)
+#173 LAYOUT OVERLAP « 7 mes. » over « Fait : énergie 4 sur M · Drop 4 » (46 x 11 dp)
+#173 LAYOUT OVERLAP « Fait : énergie 4 sur M · Drop 4 » over the touchable « Jouer à partir de cette partie » (20 x 20 dp)
+#173 LAYOUT OVERLAP « Fait : énergie 4 sur M · Drop 4 » over the touchable « Plus d'actions » (144 x 20 dp)
+#173 > attends 5
+#174 ROUTE session/tab_Structure | MODE pro | EMPREINTE f499ee3b19 | project=p-e951b050 no tuto
+#174 SON Son : rien ne joue.
+#174 > glisse 294 900 294 400
+#174 DOIGT part_open_19 « M · Drop 4 »
+#175 ROUTE session/tab_Structure | MODE pro | EMPREINTE 2071e31265 | project=p-e951b050 no tuto
+#175 SON Son : rien ne joue.
+#175 > attends 6
+#176 ROUTE session/tab_Structure | MODE pro | EMPREINTE 2071e31265 | project=p-e951b050 no tuto
+#176 SON Son : rien ne joue.
+#176 > touche 510 501
+#176 DOIGT part_menu_20
+#176 DIALOGUE 0.2 s
+#177 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 2d74fc2cef | project=p-e951b050 no tuto
+#177 SON Son : rien ne joue.
+#177 LAYOUT OVERLAP « Partie 21 · M · Drop 4 » over the touchable « Fermer la feuille » (215 x 28 dp)
+#177 > touche 96 861
+#177 DOIGT part_energy_4 « 4 · à fond »
+#177 DIALOGUE 0.2 s
+#178 ROUTE dialogue:notice_close | MODE pro | EMPREINTE 80178922a9 | project=p-e951b050 no tuto
+#178 SON Son : rien ne joue.
+#178 > attends 5
+#178 DIALOGUE 0.2 s
+#179 ROUTE dialogue:notice_close | MODE pro | EMPREINTE 80178922a9 | project=p-e951b050 no tuto
+#179 SON Son : rien ne joue.
+#179 > glisse 294 300 294 950
+#179 DOIGT rien
+#179 DIALOGUE 0.2 s
+#180 ROUTE session/tab_Structure | MODE pro | EMPREINTE 2071e31265 | project=p-e951b050 no tuto
+#180 SON Son : rien ne joue.
+#180 > glisse 294 300 294 950
+#180 DOIGT part_open_18 « C · Drop »
+#181 ROUTE session/tab_Structure | MODE pro | EMPREINTE e496529f05 | project=p-e951b050 no tuto
+#181 SON Son : rien ne joue.
+#181 > glisse 294 300 294 950
+#181 DOIGT part_open_11 « D · Break »
+#182 ROUTE session/tab_Structure | MODE pro | EMPREINTE 8d9de9f572 | project=p-e951b050 no tuto
+#182 SON Son : rien ne joue.
+#182 > glisse 294 300 294 950
+#182 DOIGT part_open_5 « C · Drop »
+#183 ROUTE session/tab_Structure | MODE pro | EMPREINTE e3d14ff9e0 | project=p-e951b050 no tuto
+#183 SON Son : rien ne joue.
+#183 > attends 6
+#184 ROUTE session/tab_Structure | MODE pro | EMPREINTE e3d14ff9e0 | project=p-e951b050 no tuto
+#184 SON Son : rien ne joue.
+#184 > touche 510 421
+#184 DOIGT part_menu_0
+#184 DIALOGUE 0.2 s
+#185 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 066d75ec16 | project=p-e951b050 no tuto
+#185 SON Son : rien ne joue.
+#185 LAYOUT OVERLAP « Partie 1 · E · Intro 2 » over the touchable « Fermer la feuille » (191 x 28 dp)
+#185 > touche 265 735
+#185 DOIGT part_energy_2 « 2 · + basse »
+#185 DIALOGUE 0.2 s
+#186 ROUTE session/tab_Structure | MODE pro | EMPREINTE bafa5e5f61 | project=p-e951b050 no tuto
+#186 SON Son : rien ne joue.
+#186 LAYOUT OVERLAP « C · Drop » over « Fait : énergie 2 sur E · Intro 2 » (70 x 15 dp)
+#186 LAYOUT OVERLAP « 1 mes.  ·  mélange » over « Fait : énergie 2 sur E · Intro 2 » (125 x 5 dp)
+#186 LAYOUT OVERLAP « Fait : énergie 2 sur E · Intro 2 » over the touchable « Jouer à partir de cette partie » (20 x 20 dp)
+#186 LAYOUT OVERLAP « Fait : énergie 2 sur E · Intro 2 » over the touchable « Plus d'actions » (144 x 20 dp)
+#186 LAYOUT OVERLAP « Annuler » floats over the touchable « Une fois de plus » (15 x 39 dp)
+#186 LAYOUT OVERLAP « Annuler » floats over the touchable « Plus d'actions » (40 x 39 dp)
+#186 > attends 6
+#187 ROUTE session/tab_Structure | MODE pro | EMPREINTE e3d14ff9e0 | project=p-e951b050 no tuto
+#187 SON Son : rien ne joue.
+#187 > touche 510 517
+#187 DOIGT part_menu_1
+#187 DIALOGUE 0.2 s
+#188 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE a7d97eca2a | project=p-e951b050 no tuto
+#188 SON Son : rien ne joue.
+#188 > touche 443 735
+#188 DOIGT part_energy_3 « 3 · + batterie »
+#188 DIALOGUE 0.2 s
+#189 ROUTE session/tab_Structure | MODE pro | EMPREINTE a84a0c1ea6 | project=p-e951b050 no tuto
+#189 SON Son : rien ne joue.
+#189 LAYOUT OVERLAP « C · Drop » over « Fait : énergie 3 sur F · Intro 3 » (70 x 15 dp)
+#189 LAYOUT OVERLAP « 1 mes.  ·  mélange » over « Fait : énergie 3 sur F · Intro 3 » (125 x 5 dp)
+#189 LAYOUT OVERLAP « Fait : énergie 3 sur F · Intro 3 » over the touchable « Jouer à partir de cette partie » (20 x 20 dp)
+#189 LAYOUT OVERLAP « Fait : énergie 3 sur F · Intro 3 » over the touchable « Plus d'actions » (144 x 20 dp)
+#189 > attends 5
+#190 ROUTE session/tab_Structure | MODE pro | EMPREINTE e3d14ff9e0 | project=p-e951b050 no tuto
+#190 SON Son : rien ne joue.
+#190 > touche 294 1158
+#190 DOIGT tab_Mix « Mix »
+#191 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE b07e402baa | project=p-e951b050 no tuto
+#191 SON Son : rien ne joue.
+#191 LAYOUT CONTRAST « ? » 3.93:1 (needs 4.5:1, 12 sp)
+#191 > touche 444 283
+#191 DOIGT strip_more_5 « Lead »
+#192 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 73be2b4694 | project=p-e951b050 no tuto
+#192 SON Son : rien ne joue.
+#192 LAYOUT CUT «  Ce qui bouge (2) » ellipsized (« … »)
+#192 LAYOUT OVERLAP « Lead » over the touchable « Fermer la feuille » (52 x 28 dp)
+#192 LAYOUT OVERLAP « Muet » over the touchable « Fermer la feuille » (34 x 20 dp)
+#192 LAYOUT OVERLAP « Solo » over the touchable « Fermer la feuille » (31 x 20 dp)
+#192 LAYOUT OVERLAP « Volume » over the touchable « Fermer la feuille » (57 x 24 dp)
+#192 LAYOUT OVERLAP « +0,0 dB » over the touchable « Fermer la feuille » (54 x 17 dp)
+#192 LAYOUT OVERLAP « Place » over the touchable « Fermer la feuille » (41 x 24 dp)
+#192 LAYOUT OVERLAP « ? » over the touchable « Fermer la feuille » (7 x 15 dp)
+#192 LAYOUT OVERLAP « Droite 12 » over the touchable « Fermer la feuille » (63 x 17 dp)
+#192 LAYOUT OVERLAP «  Ce qui bouge (2) » over the touchable « Fermer la feuille » (107 x 20 dp)
+#192 LAYOUT OVERLAP «  Courbes » over the touchable « Fermer la feuille » (62 x 20 dp)
+#192 LAYOUT OVERLAP « Effets » over the touchable « Fermer la feuille » (39 x 20 dp)
+#192 LAYOUT OVERLAP « Effets en place : 6 sur 8 » over the touchable « Fermer la feuille » (159 x 20 dp)
+#192 LAYOUT OVERLAP « 1. Chorus » over the touchable « Fermer la feuille » (64 x 20 dp)
+#192 LAYOUT OVERLAP « Joue dans : » over the touchable « Fermer la feuille » (70 x 18 dp)
+#192 LAYOUT OVERLAP « Tout » over the touchable « Fermer la feuille » (31 x 20 dp)
+#192 LAYOUT OVERLAP « A · Intro » over the touchable « Fermer la feuille » (53 x 20 dp)
+#192 LAYOUT OVERLAP « B · Groove » over the touchable « Fermer la feuille » (70 x 20 dp)
+#192 LAYOUT OVERLAP « 2. Filtre » over the touchable « Fermer la feuille » (51 x 20 dp)
+#192 LAYOUT OVERLAP « 3. Écrêteur doux » over the touchable « Fermer la feuille » (111 x 20 dp)
+#192 LAYOUT OVERLAP « 4. Écho ping-pong » over the touchable « Fermer la feuille » (127 x 17 dp)
+#192 > glisse 294 1100 294 400
+#192 DOIGT fx_bypass_5_2
+#193 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE f5b485ac53 | project=p-e951b050 no tuto
+#193 SON Son : rien ne joue.
+#193 LAYOUT OVERLAP « 4. Écho ping-pong » over the touchable « Fermer la feuille » (127 x 20 dp)
+#193 LAYOUT OVERLAP « 5. EQ paramétrique » over the touchable « Fermer la feuille » (131 x 20 dp)
+#193 LAYOUT OVERLAP « 6. Élargisseur » over the touchable « Fermer la feuille » (94 x 20 dp)
+#193 LAYOUT OVERLAP « Un effet peut ne jouer que dans certaines parties : touche ses lettres. » over the touchable « Fermer la feuille » (347 x 36 dp)
+#193 LAYOUT OVERLAP «   Ajouter un effet » over the touchable « Fermer la feuille » (112 x 20 dp)
+#193 > glisse 294 1100 294 700
+#193 DOIGT fx_scene_5_5_0 « A · Intro »
+#194 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE d4ff7727bc | project=p-e951b050 no tuto
+#194 SON Son : rien ne joue.
+#194 LAYOUT OVERLAP « Réglé aussi sur ce son : » over the touchable « Fermer la feuille » (161 x 20 dp)
+#194 LAYOUT OVERLAP « Réverbe commune » over the touchable « Fermer la feuille » (123 x 20 dp)
+#194 LAYOUT OVERLAP « 20 % » over the touchable « Fermer la feuille » (37 x 17 dp)
+#194 LAYOUT OVERLAP « Ambiances toutes prêtes » over the touchable « Fermer la feuille » (169 x 20 dp)
+#194 LAYOUT OVERLAP « Pour : Lead » over the touchable « Fermer la feuille » (77 x 20 dp)
+#194 LAYOUT OVERLAP « Favoris » over the touchable « Fermer la feuille » (50 x 20 dp)
+#194 LAYOUT OVERLAP « Ambiance » over the touchable « Fermer la feuille » (69 x 20 dp)
+#194 LAYOUT OVERLAP « Couleur » over the touchable « Fermer la feuille » (15 x 20 dp)
+#194 LAYOUT OVERLAP « Style : » over the touchable « Fermer la feuille » (38 x 18 dp)
+#194 LAYOUT OVERLAP « Acide » over the touchable « Fermer la feuille » (39 x 20 dp)
+#194 LAYOUT OVERLAP « Techno » over the touchable « Fermer la feuille » (51 x 20 dp)
+#194 LAYOUT OVERLAP « DnB » over the touchable « Fermer la feuille » (28 x 20 dp)
+#194 LAYOUT OVERLAP « Dubstep » over the touchable « Fermer la feuille » (57 x 20 dp)
+#194 > touche 294 863
+#194 DOIGT fx_add_5 «   Ajouter un effet »
+#195 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE b6fe35391e | project=p-e951b050 no tuto
+#195 SON Son : rien ne joue.
+#195 LAYOUT OVERLAP «   Fermer la liste des effets » over the touchable « Fermer la feuille » (173 x 20 dp)
+#195 LAYOUT OVERLAP « Touche les effets voulus, ils s'ajoutent à la suite, dans l'ordre. » over the touchable « Fermer la feuille » (324 x 36 dp)
+#195 LAYOUT OVERLAP « Distorsion & couleur » over the touchable « Fermer la feuille » (139 x 20 dp)
+#195 LAYOUT OVERLAP « Égaliseur » over the touchable « Fermer la feuille » (64 x 20 dp)
+#195 LAYOUT OVERLAP « Saturation » over the touchable « Fermer la feuille » (71 x 20 dp)
+#195 LAYOUT OVERLAP « Bitcrusher » over the touchable « Fermer la feuille » (71 x 20 dp)
+#195 LAYOUT OVERLAP « EQ paramétrique » over the touchable « Fermer la feuille » (114 x 20 dp)
+#195 LAYOUT OVERLAP « Vieux vinyle » over the touchable « Fermer la feuille » (84 x 20 dp)
+#195 LAYOUT OVERLAP « Talkie-walkie » over the touchable « Fermer la feuille » (92 x 20 dp)
+#195 LAYOUT OVERLAP « Distorsion » over the touchable « Fermer la feuille » (71 x 17 dp)
+#195 LAYOUT OVERLAP « Basse audible » over the touchable « Fermer la feuille » (96 x 17 dp)
+#195 > glisse 294 1100 294 500
+#195 DOIGT fx_pick_5_PARAM_EQ « EQ paramétrique »
+#196 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 29e3a03046 | project=p-e951b050 no tuto
+#196 SON Son : rien ne joue.
+#196 LAYOUT OVERLAP « Distorsion » over the touchable « Fermer la feuille » (71 x 20 dp)
+#196 LAYOUT OVERLAP « Basse audible » over the touchable « Fermer la feuille » (96 x 20 dp)
+#196 LAYOUT OVERLAP « Filtres & mouvement » over the touchable « Fermer la feuille » (139 x 20 dp)
+#196 LAYOUT OVERLAP « Chorus » over the touchable « Fermer la feuille » (50 x 20 dp)
+#196 LAYOUT OVERLAP « Filtre » over the touchable « Fermer la feuille » (34 x 20 dp)
+#196 LAYOUT OVERLAP « Flanger » over the touchable « Fermer la feuille » (51 x 20 dp)
+#196 LAYOUT OVERLAP « Phaser » over the touchable « Fermer la feuille » (48 x 20 dp)
+#196 LAYOUT OVERLAP « Trémolo » over the touchable « Fermer la feuille » (56 x 20 dp)
+#196 LAYOUT OVERLAP « Wah-wah » over the touchable « Fermer la feuille » (66 x 20 dp)
+#196 LAYOUT OVERLAP « Auto-pan » over the touchable « Fermer la feuille » (65 x 20 dp)
+#196 LAYOUT OVERLAP « Wobble » over the touchable « Fermer la feuille » (52 x 20 dp)
+#196 LAYOUT OVERLAP « Espace » over the touchable « Fermer la feuille » (50 x 20 dp)
+#196 LAYOUT OVERLAP « Élargisseur » over the touchable « Fermer la feuille » (77 x 20 dp)
+#196 LAYOUT OVERLAP « Écho » over the touchable « Fermer la feuille » (34 x 20 dp)
+#196 LAYOUT OVERLAP « Écho ping-pong » over the touchable « Fermer la feuille » (110 x 20 dp)
+#196 LAYOUT OVERLAP « Réverbe » over the touchable « Fermer la feuille » (55 x 20 dp)
+#196 LAYOUT OVERLAP « Dynamique » over the touchable « Fermer la feuille » (77 x 20 dp)
+#196 LAYOUT OVERLAP « Compresseur » over the touchable « Fermer la feuille » (92 x 19 dp)
+#196 LAYOUT OVERLAP « Pompe » over the touchable « Fermer la feuille » (48 x 19 dp)
+#196 > touche 349 1145
+#196 DOIGT fx_pick_5_REVERB « Réverbe »
+#197 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 3483bc0a24 | project=p-e951b050 no tuto
+#197 SON Son : rien ne joue.
+#197 LAYOUT OVERLAP « 7. Réverbe » over the touchable « Fermer la feuille » (70 x 20 dp)
+#197 LAYOUT OVERLAP « Une pièce, une salle ou une cathédrale rien que pour ce son. » over the touchable « Fermer la feuille » (338 x 36 dp)
+#197 LAYOUT OVERLAP « Taille » over the touchable « Fermer la feuille » (34 x 20 dp)
+#197 LAYOUT OVERLAP « 60 % » over the touchable « Fermer la feuille » (37 x 17 dp)
+#197 LAYOUT OVERLAP « Amorti » over the touchable « Fermer la feuille » (44 x 20 dp)
+#197 LAYOUT OVERLAP « 50 % » over the touchable « Fermer la feuille » (37 x 17 dp)
+#197 LAYOUT OVERLAP « Pré-délai » over the touchable « Fermer la feuille » (60 x 20 dp)
+#197 LAYOUT OVERLAP « 20 ms » over the touchable « Fermer la feuille » (43 x 17 dp)
+#197 LAYOUT OVERLAP « Mélange » over the touchable « Fermer la feuille » (57 x 20 dp)
+#197 LAYOUT OVERLAP « 30 % » over the touchable « Fermer la feuille » (37 x 17 dp)
+#197 > retour
+#197 RETOUR
+#198 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE f192279353 | project=p-e951b050 no tuto
+#198 SON Son : rien ne joue.
+#198 > attends 3
+#199 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE f192279353 | project=p-e951b050 no tuto
+#199 SON Son : rien ne joue.
+#199 > touche 84 283
+#199 DOIGT strip_more_0 « Batterie »
+#200 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 32edfa5148 | project=p-e951b050 no tuto
+#200 SON Son : rien ne joue.
+#200 LAYOUT CUT «  Ce qui bouge (1) » ellipsized (« … »)
+#200 LAYOUT OVERLAP « Batterie » over the touchable « Fermer la feuille » (83 x 28 dp)
+#200 LAYOUT OVERLAP « Centre » over the touchable « Fermer la feuille » (45 x 17 dp)
+#200 LAYOUT OVERLAP «  Ce qui bouge (1) » over the touchable « Fermer la feuille » (107 x 20 dp)
+#200 LAYOUT OVERLAP « Effets en place : 3 sur 8 » over the touchable « Fermer la feuille » (159 x 20 dp)
+#200 LAYOUT OVERLAP « 1. Compresseur » over the touchable « Fermer la feuille » (106 x 20 dp)
+#200 LAYOUT OVERLAP « 2. Saturation » over the touchable « Fermer la feuille » (88 x 20 dp)
+#200 > retour
+#200 RETOUR
+#201 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE f192279353 | project=p-e951b050 no tuto
+#201 SON Son : rien ne joue.
+#201 > touche 204 283
+#201 DOIGT strip_more_1 « Acid 303 »
+#202 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE a0255fc53a | project=p-e951b050 no tuto
+#202 SON Son : rien ne joue.
+#202 LAYOUT OVERLAP « Acid 303 » over the touchable « Fermer la feuille » (95 x 28 dp)
+#202 LAYOUT OVERLAP «  Ce qui joue » over the touchable « Fermer la feuille » (80 x 20 dp)
+#202 LAYOUT OVERLAP « Effets en place : 0 sur 8 » over the touchable « Fermer la feuille » (159 x 20 dp)
+#202 LAYOUT OVERLAP « Aucun pour l'instant : ajoute un effet, ou touche une ambiance toute prête. » over the touchable « Fermer la feuille » (310 x 36 dp)
+#202 LAYOUT OVERLAP « Pour : Acid 303 » over the touchable « Fermer la feuille » (105 x 20 dp)
+#202 LAYOUT OVERLAP « Dub profond » over the touchable « Fermer la feuille » (85 x 20 dp)
+#202 LAYOUT OVERLAP « Basse grasse » over the touchable « Fermer la feuille » (92 x 20 dp)
+#202 LAYOUT OVERLAP « Wob dubstep » over the touchable « Fermer la feuille » (90 x 20 dp)
+#202 LAYOUT OVERLAP « Croustillant » over the touchable « Fermer la feuille » (79 x 20 dp)
+#202 LAYOUT OVERLAP « Avion à réaction » over the touchable « Fermer la feuille » (110 x 20 dp)
+#202 LAYOUT OVERLAP « Pompe » over the touchable « Fermer la feuille » (48 x 20 dp)
+#202 LAYOUT OVERLAP « Sans effet » over the touchable « Fermer la feuille » (69 x 20 dp)
+#202 > retour
+#202 RETOUR
+#203 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE f192279353 | project=p-e951b050 no tuto
+#203 SON Son : rien ne joue.
+#203 > touche 324 283
+#203 DOIGT strip_more_2 « Basse »
+#204 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE e819157394 | project=p-e951b050 no tuto
+#204 SON Son : rien ne joue.
+#204 LAYOUT OVERLAP « Basse » over the touchable « Fermer la feuille » (64 x 28 dp)
+#204 LAYOUT OVERLAP « Effets en place : 4 sur 8 » over the touchable « Fermer la feuille » (159 x 20 dp)
+#204 LAYOUT OVERLAP « 1. EQ paramétrique » over the touchable « Fermer la feuille » (128 x 20 dp)
+#204 LAYOUT OVERLAP « 2. Basse audible » over the touchable « Fermer la feuille » (113 x 20 dp)
+#204 LAYOUT OVERLAP « 3. Filtre » over the touchable « Fermer la feuille » (51 x 20 dp)
+#204 > retour
+#204 RETOUR
+#205 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE f192279353 | project=p-e951b050 no tuto
+#205 SON Son : rien ne joue.
+#205 > touche 204 283
+#205 DOIGT strip_more_1 « Acid 303 »
+#206 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE a0255fc53a | project=p-e951b050 no tuto
+#206 SON Son : rien ne joue.
+#206 > glisse 294 472 240 472
+#206 DOIGT sheet_pan_1 « Place »
+#207 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE d9dcd870d6 | project=p-e951b050 no tuto
+#207 SON Son : rien ne joue.
+#207 LAYOUT OVERLAP « Gauche 24 » over the touchable « Fermer la feuille » (75 x 17 dp)
+#207 > retour
+#207 RETOUR
+#208 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE f192279353 | project=p-e951b050 no tuto
+#208 SON Son : rien ne joue.
+#208 > touche 288 1062
+#208 DOIGT thumb_play « Jouer le morceau »
+#209 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE cfe2f5ae52 | project=p-e951b050 no tuto
+#209 SON Son : le morceau joue (partie « E »).
+#209 > attends 8
+#210 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 6a6de46114 | project=p-e951b050 no tuto
+#210 SON Son : le morceau joue (partie « E »).
+#210 > touche 288 1062
+#210 DOIGT thumb_play « Arrêter »
+#211 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE f192279353 | project=p-e951b050 no tuto
+#211 SON Son : rien ne joue.
+#211 > touche 178 42
+#211 DOIGT top_projects « Rétro techno »
+#212 ROUTE dialogue:projects | MODE pro | EMPREINTE f5b499e369 | project=p-e951b050 no tuto
+#212 SON Son : rien ne joue.
+#212 > touche 534 479
+#212 DOIGT project_menu_p-e951b050
+#213 ROUTE dialogue:project_opening_p-e951b050 | MODE pro | EMPREINTE 446e79b2cf | project=p-e951b050 no tuto
+#213 SON Son : rien ne joue.
+#213 > touche 413 563
+#213 DOIGT #18065 « Renommer »
+#213 DIALOGUE 0.2 s
+#214 ROUTE dialogue:project_name_field | MODE pro | EMPREINTE b5212b9cc5 | project=p-e951b050 no tuto
+#214 SON Son : rien ne joue.
+#214 > touche 468 611
+#214 DOIGT name_clear
+#214 DIALOGUE 0.2 s
+#215 ROUTE dialogue:project_name_field | MODE pro | EMPREINTE 2fd09d5dc2 | project=p-e951b050 no tuto
+#215 SON Son : rien ne joue.
+#215 > touche 294 620
+#215 DOIGT project_name_field « Nom du morceau »
+#215 DIALOGUE 0.3 s
+#216 ROUTE dialogue:project_name_field | MODE pro | EMPREINTE 2fd09d5dc2 | project=p-e951b050 no tuto
+#216 SON Son : rien ne joue.
+#216 > ecris Nuit Rétro 128
+#216 DIALOGUE 0.2 s
+#217 ROUTE dialogue:project_name_field | MODE pro | EMPREINTE 000220b29b | project=p-e951b050 no tuto
+#217 SON Son : rien ne joue.
+#217 > touche 460 758
+#217 DOIGT project_rename_ok « OK »
+#217 DIALOGUE 0.2 s
+#218 ROUTE dialogue:projects | MODE pro | EMPREINTE 79fa64fc9c | project=p-e951b050 no tuto
+#218 SON Son : rien ne joue.
+#218 > touche 294 478
+#218 DOIGT project_p-e951b050 « Nuit Rétro 128 »
+#218 DIALOGUE 0.3 s
+#219 ROUTE session/tab_Structure | MODE pro | EMPREINTE f845b1957c | project=p-e951b050 no tuto
+#219 SON Son : rien ne joue.
+#219 > touche 519 1062
+#219 DOIGT thumb_share « Partager mon morceau »
+#219 DIALOGUE 0.3 s
+#220 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 009847f8e5 | project=p-e951b050 no tuto
+#220 SON Son : rien ne joue.
+#220 LAYOUT OVERLAP « Prêt à partager ? » over the touchable « Fermer la feuille » (174 x 28 dp)
+#220 LAYOUT OVERLAP « ↓ La suite » over the touchable « Fermer la feuille » (52 x 17 dp)
+#220 LAYOUT OVERLAP « Nom » over the touchable « Fermer la feuille » (28 x 18 dp)
+#220 LAYOUT OVERLAP « 3:08 » over the touchable « Fermer la feuille » (48 x 27 dp)
+#220 LAYOUT OVERLAP « 10 parties (avec les reprises : 22) » over the touchable « Fermer la feuille » (128 x 40 dp)
+#220 LAYOUT OVERLAP « Volume : −8,0, le volume habituel de ton style » over the touchable « Fermer la feuille » (220 x 36 dp)
+#220 LAYOUT OVERLAP « détails » over the touchable « Fermer la feuille » (35 x 9 dp)
+#220 LAYOUT OVERLAP «  Écouter » over the touchable « Fermer la feuille » (56 x 20 dp)
+#220 LAYOUT OVERLAP « Volume visé » over the touchable « Fermer la feuille » (79 x 20 dp)
+#220 LAYOUT OVERLAP « Streaming » over the touchable « Fermer la feuille » (70 x 20 dp)
+#220 LAYOUT OVERLAP « Club » over the touchable « Fermer la feuille » (32 x 20 dp)
+#220 LAYOUT OVERLAP « Auto (style) » over the touchable « Fermer la feuille » (80 x 20 dp)
+#220 LAYOUT OVERLAP « Tout est prêt : aucun solo oublié, aucune piste coupée. » over the touchable « Fermer la feuille » (304 x 40 dp)
+#220 LAYOUT OVERLAP «   Vidéo pour les réseaux · 30 s » over the touchable « Fermer la feuille » (166 x 20 dp)
+#220 LAYOUT OVERLAP « Autres fichiers » over the touchable « Fermer la feuille » (99 x 20 dp)
+#220 LAYOUT OVERLAP « Piste par piste, MIDI, FLAC… dans Mix » over the touchable « Fermer la feuille » (230 x 18 dp)
+#220 LAYOUT OVERLAP « Partager le morceau (.zip) » over the touchable « Fermer la feuille » (175 x 20 dp)
+#220 LAYOUT OVERLAP « M4A · pour partager » over the touchable « Fermer la feuille » (137 x 20 dp)
+#220 LAYOUT OVERLAP « WAV · qualité max » over the touchable « Fermer la feuille » (123 x 20 dp)
+#220 LAYOUT OVERLAP «   Partager » over the touchable « Fermer la feuille » (76 x 24 dp)
+#220 LAYOUT OVERLAP « Mes fichiers » over the touchable « Fermer la feuille » (83 x 20 dp)
+#220 LAYOUT OVERLAP « Retrouver et partager : M4A, WAV, vidéo, .zip » over the touchable « Fermer la feuille » (205 x 36 dp)
+#220 > touche 294 1134
+#220 DOIGT share_go «   Partager »
+#220 DIALOGUE 0.3 s
+#221 ROUTE dialogue:share_progress | MODE pro | EMPREINTE c9696db0e2 | project=p-e951b050 no tuto
+#221 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#221 > attends 30
+#221 DIALOGUE 0.2 s
+#222 ROUTE dialogue:share_progress | MODE pro | EMPREINTE a7871d5b1b | project=p-e951b050 no tuto
+#222 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#222 > attends 60
+#222 PARTAGE Nuit-Rétro-128-morceau-20261202-200056.m4a
+#222 DIALOGUE 1.9 s
+#223 ROUTE dialogue:« Partager mon morceau · Nuit-Ré » | MODE pro | EMPREINTE 7a68446164 | project=p-e951b050 no tuto
+#223 SON Son : rien ne joue.
+#223 > touche 294 831
+#223 DOIGT vue « Files »
+#223 DIALOGUE 0.2 s
+#224 ROUTE dialogue:share_bilan | MODE pro | EMPREINTE 9b649e119c | project=p-e951b050 no tuto
+#224 SON Son : rien ne joue.
+#224 > retour
+#224 RETOUR
+#224 DIALOGUE 0.2 s
+#225 ROUTE session/tab_Structure | MODE pro | EMPREINTE f845b1957c | project=p-e951b050 no tuto
+#225 SON Son : rien ne joue.
+#225 > fin
+#225 BENCH-VERDICT ok where=seat.fin
+#225 FIN : fin

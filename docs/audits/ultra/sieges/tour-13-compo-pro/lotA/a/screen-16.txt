@@ -1,0 +1,26 @@
+Écran 16 (588x1278)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 546,48
+texte « Étape 9 sur 12 · Rétro techno » @ 153,69
+texte « Changer » @ 367,120
+texte « Ce morceau sera en mode Pro. » @ 164,120
+bouton « Créer tout de suite avec les choix conseillés » @ 294,228
+titre « BASSE » [état « Déplié »] @ 99,324
+texte « Elle joue la note principale de chaque accord, dans le grave : elle fait le lien entre la batterie et l'harmonie. » @ 294,408
+texte « En Rétro techno : une basse simple qui suit le rythme du riff, plus bas : c'est le riff qui fait tout. » @ 294,504
+texte « Créer cette piste » @ 255,582
+bouton [allumé] @ 507,582
+texte « B » @ 63,651
+texte « C » @ 114,651
+texte « Joue dans Groove et Drop » @ 281,651
+titre « CHOISIS LE SON » [état « Déplié »] @ 149,756
+bouton (vagues) « Basse analogique Conseillé » [sélectionné] @ 165,836
+bouton (vagues) (dents de scie) « Basse ronde Scie · tenu » @ 423,829
+bouton (vagues) (zigzag) « Basse sub Triangle · tenu » @ 165,941
+bouton (vagues) (dents de scie) « Basse reese Scie · tenu » @ 423,941
+bouton (vagues) (dents de scie) « Reese moderne Scie · 5 voix · tenu » @ 165,1046
+bouton (vagues) (dents de scie) « Basse wobble Scie · tenu » @ 423,1040
+bouton (vagues) (dents de scie) « Basse qui parle Scie · tenu » [coupé] @ 165,1144
+bouton (vagues) (dents de scie) « Basse growl Scie · 3 voix · tenu » [coupé] @ 423,1144
+bouton « Retour » @ 151,1224
+bouton « Suivant » @ 436,1224

@@ -1,0 +1,33 @@
+Écran 15 (588x1278)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 546,48
+texte « Étape 8 sur 12 · Rétro techno » @ 153,69
+texte « Changer » @ 367,120
+texte « Ce morceau sera en mode Pro. » @ 164,120
+bouton « Créer tout de suite avec les choix conseillés » @ 294,228
+titre « PERCUSSION » [état « Déplié »] @ 132,324
+texte « Des petits coups (rim, cloche, conga, shaker) glissés entre les autres : ils donnent du caractère. » @ 294,408
+texte « En Rétro techno : un « zap » de laser toutes les deux mesures : le petit bruit de jeu vidéo des raves. » @ 294,519
+texte « 1 » @ 72,610
+texte « 2 » @ 133,610
+texte « 3 » @ 195,610
+texte « 4 » @ 257,610
+texte « 1 » @ 330,610
+texte « 2 » @ 391,610
+texte « 3 » @ 453,610
+texte « 4 » @ 515,610
+bouton [allumé] @ 507,670
+texte « Utiliser cette ligne » @ 255,670
+texte « C » @ 63,739
+texte « D » @ 114,739
+texte « Joue dans Drop et Break » @ 273,739
+titre « CHOISIS LE SON » [état « Déplié »] @ 158,862
+bouton ▶ «   Avec le rythme » @ 410,862
+icône ← @ 78,946
+texte « Sons intégrés » @ 330,946
+bouton (disque) « Zap » [sélectionné] @ 294,1042
+icône ☆ @ 498,1042
+bouton (disque) « Rim » [coupé] @ 294,1142
+icône ☆ @ 498,1150
+bouton « Retour » @ 151,1224
+bouton « Suivant » @ 436,1224

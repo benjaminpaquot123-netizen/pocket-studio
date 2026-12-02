@@ -1,0 +1,27 @@
+Écran 18 (588x1278)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 546,48
+texte « Étape 11 sur 12 · Rétro techno » @ 155,69
+texte « Changer » @ 367,120
+texte « Ce morceau sera en mode Pro. » @ 164,120
+bouton « Créer tout de suite avec les choix conseillés » @ 294,228
+titre « LEAD / MÉLODIE » [état « Déplié »] @ 149,324
+texte « Un son plus aigu qui joue une petite mélodie sur les accords : le bout qu'on retient. » @ 294,408
+texte « En Rétro techno : le riff ! Un accord frappé (ou le « hoover ») qui tourne en boucle dans tout le morceau : toute la salle le reconnaît dès la première note. » @ 294,534
+texte « C'est le son qui fait le style : il joue dans toutes les parties. » @ 294,636
+texte « Créer cette piste » @ 255,714
+bouton [allumé] @ 507,714
+texte « A » @ 63,783
+texte « B » @ 114,783
+texte « C » @ 165,783
+texte « D » @ 216,783
+texte « Joue dans toutes les parties » @ 392,783
+titre « CHOISIS LE SON » [état « Déplié »] @ 149,888
+bouton (éclair) « Stab 10 · Rétro techno Sample d'un pack » [sélectionné] @ 165,980
+bouton (éclair) (dents de scie) « Lead Scie · tenu » @ 423,961
+bouton (éclair) (créneaux) « Lead carré Carré · tenu » @ 165,1097
+bouton (éclair) (dents de scie) « Lead acide Scie · tenu » @ 423,1097
+bouton (éclair) (dents de scie) « Supersaw Scie · 7 voix · tenu » [coupé] @ 165,1167
+bouton (éclair) (dents de scie) « Lead trance Scie · 4 voix · tenu » [coupé] @ 423,1167
+bouton « Retour » @ 151,1224
+bouton « Suivant » @ 436,1224

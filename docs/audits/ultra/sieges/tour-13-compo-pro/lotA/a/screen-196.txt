@@ -1,0 +1,37 @@
+Écran 196 (588x1278)
+dessin @ 294,36
+texte « Lead » @ 248,108
+texte « Fermer » @ 509,108
+bouton « Tout » [coupé, sélectionné] @ 186,157
+bouton « A · Intro » [coupé] @ 307,157
+bouton « B · Groove » [coupé] @ 458,157
+bouton « C · Drop » [coupé] @ 554,157
+texte « Un effet peut ne jouer que dans certaines parties : touche ses lettres. » @ 294,206
+bouton ✕ «   Fermer la liste des effets » @ 294,275
+texte « Touche les effets voulus, ils s'ajoutent à la suite, dans l'ordre. » @ 294,344
+texte « Distorsion & couleur » @ 129,395
+bouton + « Égaliseur » @ 109,455
+bouton + « Saturation » @ 293,455
+bouton + « Bitcrusher » @ 114,530
+bouton + « EQ paramétrique » @ 335,530
+bouton + « Vieux vinyle » @ 123,605
+bouton + « Talkie-walkie » @ 338,605
+bouton + « Distorsion » @ 114,680
+bouton + « Basse audible » @ 321,680
+texte « Filtres & mouvement » @ 129,740
+bouton + « Chorus » @ 98,800
+bouton + « Filtre » @ 243,800
+bouton + « Flanger » @ 390,800
+bouton + « Phaser » @ 96,875
+bouton + « Trémolo » @ 257,875
+bouton + « Wah-wah » @ 431,875
+bouton + « Auto-pan » @ 109,950
+bouton + « Wobble » @ 279,950
+texte « Espace » @ 62,1010
+bouton + « Élargisseur » @ 119,1070
+bouton + « Écho » @ 285,1070
+bouton + « Écho ping-pong » @ 143,1145
+bouton + « Réverbe » @ 349,1145
+texte « Dynamique » @ 83,1205
+bouton + « Compresseur » [coupé] @ 130,1259
+bouton + « Pompe » [coupé] @ 317,1259

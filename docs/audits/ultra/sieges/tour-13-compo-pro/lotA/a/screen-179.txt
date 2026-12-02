@@ -1,0 +1,3 @@
+Écran 179 (588x1278)
+texte « Rien n'a changé : il n'y a plus de place pour une partie (24 au plus, 128 dans le morceau). Vide-en une pour continuer. » @ 294,585
+texte « Compris » @ 489,702

@@ -1,0 +1,48 @@
+{
+  "siege": "a",
+  "niveau": "4",
+  "options": {
+    "lang": "fr",
+    "device": "phone",
+    "font": "100",
+    "mode": "pro",
+    "fresh": "reel",
+    "gestes.max": "900",
+    "mission": "projet-vide",
+    "timeout.minutes": "30",
+    "niveau": "4"
+  },
+  "mesures": {
+    "gestes": 194,
+    "images": 1,
+    "gestes_premier_son": 181,
+    "gestes_premier_partage": 192,
+    "touchers_a_vide": 10,
+    "touchers_desactives": 0,
+    "retours": 14,
+    "retours_immediats": 11,
+    "ecrans": 225,
+    "ecrans_revisites": 104,
+    "defilements_sans_toucher": 33,
+    "appels_aide": 0,
+    "abandon": null,
+    "gels": 0,
+    "moteur_absent": 0,
+    "refus_pouce": 1,
+    "constats_layout": 317,
+    "plantage": false,
+    "fin": "fin",
+    "premier_ecran_s": {
+      "reel": 4.0,
+      "simule": 2.4,
+      "jvm": 9.4,
+      "travail_de_fond": false,
+      "vide": false,
+      "attente_banc": 0.0,
+      "verdict": "-"
+    }
+  },
+  "mission": "projet-vide",
+  "resultat": "non",
+  "pourquoi": "aucun projet parti de vide ; manque : 6 pistes, 8 parties, export"
+}

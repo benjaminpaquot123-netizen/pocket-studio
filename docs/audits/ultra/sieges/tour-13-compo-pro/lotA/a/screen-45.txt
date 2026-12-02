@@ -1,0 +1,59 @@
+Écran 45 (588x1278)
+icône (dossier ouvert) ✓ « Rétro techno Sauvegardé » @ 178,42
+texte « Pro » @ 384,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 128  BPM » @ 73,114
+icône « Intro 2 mes. 1/176 » ▾ @ 228,114
+bouton (flèches en boucle) [état « désactivé »] @ 462,114
+bouton « ? » @ 543,114
+onglet « Ligne du temps » @ 125,186
+onglet « Parties » [sélectionné] @ 286,186
+titre « LE MORCEAU » [état « Déplié »] @ 154,279
+bouton « ? » @ 245,279
+texte « Touche une partie pour régler sa longueur ; ▶ écoute le morceau à partir d'elle. » @ 294,340
+icône ▶ @ 78,421
+texte « E · Intro 2 × 1  ·  8 mes. » @ 222,421
+icône − [désactivé] @ 366,421
+icône + @ 438,421
+icône ⋮ @ 510,421
+icône ▶ @ 78,517
+texte « F · Intro 3 × 1  ·  8 mes. » @ 222,517
+icône − [désactivé] @ 366,517
+icône + @ 438,517
+icône ⋮ @ 510,517
+icône ▶ @ 78,613
+texte « A · Intro 15 mes. » @ 222,613
+icône − [désactivé] @ 366,613
+icône + [désactivé] @ 438,613
+icône ⋮ @ 510,613
+icône ▶ @ 78,709
+texte « A · Intro 1 mes.  ·  mélange » @ 222,709
+icône − [désactivé] @ 366,709
+icône + [désactivé] @ 438,709
+icône ⋮ @ 510,709
+icône ▶ @ 78,805
+texte « G · Groove 2 7 mes. » @ 222,805
+icône − [désactivé] @ 366,805
+icône + [désactivé] @ 438,805
+icône ⋮ @ 510,805
+icône ▶ @ 78,901
+texte « G · Groove 2 1 mes.  ·  mélange » @ 222,901
+icône − [désactivé] @ 366,901
+icône + [désactivé] @ 438,901
+icône ⋮ @ 510,901
+bouton (boussole) « Guide  · Change un son 26 % » ⌃ [état « replié »] @ 294,990
+icône ↶ « Annuler » [désactivé] @ 69,1062
+icône ↷ « Rétablir » [désactivé] @ 175,1062
+bouton ▶ « le morceau » @ 288,1062
+texte « 128 Tempo » @ 407,1062
+icône (trois points reliés) « Partager » @ 519,1062
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

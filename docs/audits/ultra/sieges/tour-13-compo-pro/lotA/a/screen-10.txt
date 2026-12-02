@@ -1,0 +1,30 @@
+Écran 10 (588x1278)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 546,48
+texte « Étape 3 sur 12 · Rétro techno » @ 153,69
+texte « Changer » @ 367,120
+texte « Ce morceau sera en mode Pro. » @ 164,120
+bouton « Créer tout de suite avec les choix conseillés » @ 294,228
+titre « KICK (GROSSE CAISSE) » [état « Déplié »] @ 185,324
+texte « La fondation du morceau : le battement de cœur grave que tout le monde suit en tapant du pied. » @ 294,408
+texte « En Rétro techno : le kick de la boîte à rythmes 909, sec et puissant, comme dans les raves de 1991. » @ 294,504
+texte « 1 » @ 105,600
+texte « 2 » @ 231,600
+texte « 3 » @ 357,600
+texte « 4 » @ 483,600
+texte « Utiliser cette ligne » @ 255,660
+bouton [allumé] @ 507,660
+texte « A » @ 63,729
+texte « B » @ 114,729
+texte « C » @ 165,729
+texte « Joue dans Intro, Groove et Drop » @ 361,729
+bouton ▶ «   Avec le rythme » @ 410,852
+titre « CHOISIS LE SON » [état « Déplié »] @ 158,852
+icône ← @ 78,936
+texte « Pour ce style » @ 330,936
+bouton ◎ « Kick 1 Roland TR-909 » [sélectionné] @ 294,1032
+icône ☆ @ 498,1032
+bouton ◎ « Kick 6 Rétro techno » @ 294,1137
+icône ☆ @ 498,1140
+bouton « Retour » @ 151,1224
+bouton « Suivant » @ 436,1224

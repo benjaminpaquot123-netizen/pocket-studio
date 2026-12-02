@@ -1,0 +1,66 @@
+Écran 42 (588x1278)
+icône (dossier ouvert) ✓ « Rétro techno Sauvegardé » @ 178,42
+texte « Pro » @ 384,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 128  BPM » @ 73,114
+icône « Intro 2 mes. 1/176 » ▾ @ 228,114
+bouton (flèches en boucle) [état « désactivé »] @ 462,114
+bouton « ? » @ 543,114
+onglet « Ligne du temps » @ 125,186
+onglet « Parties » [sélectionné] @ 286,186
+icône ▶ [coupé] @ 78,247
+texte « C · Drop 1 mes.  ·  mélange » [coupé] @ 222,247
+icône − [désactivé, coupé] @ 366,241
+icône + [désactivé, coupé] @ 438,241
+icône ⋮ [coupé] @ 510,241
+icône ▶ @ 78,333
+texte « C · Drop 6 mes.  ·  mélange » @ 222,333
+icône − [désactivé] @ 366,333
+icône + [désactivé] @ 438,333
+icône ⋮ @ 510,333
+icône ▶ @ 78,429
+texte « C · Drop 1 mes.  ·  mélange » @ 222,429
+icône − [désactivé] @ 366,429
+icône + [désactivé] @ 438,429
+icône ⋮ @ 510,429
+icône ▶ @ 78,525
+texte « K · Drop 2 7 mes. » @ 222,525
+icône − [désactivé] @ 366,525
+icône + [désactivé] @ 438,525
+icône ⋮ @ 510,525
+icône ▶ @ 78,621
+texte « K · Drop 2 1 mes.  ·  mélange » @ 222,621
+icône − [désactivé] @ 366,621
+icône + [désactivé] @ 438,621
+icône ⋮ @ 510,621
+icône ▶ @ 78,717
+texte « L · Drop 3 1 mes.  ·  mélange » @ 222,717
+icône − [désactivé] @ 366,717
+icône + [désactivé] @ 438,717
+icône ⋮ @ 510,717
+icône ▶ @ 78,813
+texte « L · Drop 3 6 mes.  ·  mélange » @ 222,813
+icône − [désactivé] @ 366,813
+icône + [désactivé] @ 438,813
+icône ⋮ @ 510,813
+icône ▶ @ 78,909
+texte « L · Drop 3 1 mes.  ·  mélange » @ 222,909
+icône − [désactivé] @ 366,909
+icône + [désactivé] @ 438,909
+icône ⋮ @ 510,909
+bouton (boussole) « Guide  · Change un son 26 % » ⌃ [état « replié »] @ 294,990
+icône ↶ « Annuler » [désactivé] @ 69,1062
+icône ↷ « Rétablir » [désactivé] @ 175,1062
+bouton ▶ « le morceau » @ 288,1062
+texte « 128 Tempo » @ 407,1062
+icône (trois points reliés) « Partager » @ 519,1062
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

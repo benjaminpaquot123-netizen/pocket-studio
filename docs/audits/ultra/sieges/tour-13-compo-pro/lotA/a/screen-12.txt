@@ -1,0 +1,29 @@
+Écran 12 (588x1278)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 546,48
+texte « Étape 5 sur 12 · Rétro techno » @ 153,69
+texte « Changer » @ 367,120
+texte « Ce morceau sera en mode Pro. » @ 164,120
+bouton « Créer tout de suite avec les choix conseillés » @ 294,228
+titre « CHARLEY OUVERT » [état « Déplié »] @ 159,324
+texte « Un « tsss » plus long : placé entre les temps, il fait respirer le rythme. » @ 294,390
+texte « En Rétro techno : le charley ouvert entre les kicks fait le « tchi » qui pousse à sauter. » @ 294,468
+texte « 1 » @ 105,564
+texte « 2 » @ 231,564
+texte « 3 » @ 357,564
+texte « 4 » @ 483,564
+texte « Utiliser cette ligne » @ 255,624
+bouton [allumé] @ 507,624
+texte « C » @ 63,693
+texte « Joue dans Drop » @ 178,693
+bouton ▶ «   Avec le rythme » @ 410,816
+titre « CHOISIS LE SON » [état « Déplié »] @ 158,816
+icône ← @ 78,900
+texte « Pour ce style » @ 330,900
+bouton (points en rond) « Charley ouvert 2 Roland TR-909 » [sélectionné] @ 294,996
+icône ☆ @ 498,996
+bouton (points en rond) « Charley ouvert 1 Rétro techno » @ 294,1104
+icône ☆ @ 498,1104
+bouton (points en rond) « Charley ouvert 3 Roland TR-909 » [coupé] @ 294,1173
+bouton « Retour » @ 151,1224
+bouton « Suivant » @ 436,1224

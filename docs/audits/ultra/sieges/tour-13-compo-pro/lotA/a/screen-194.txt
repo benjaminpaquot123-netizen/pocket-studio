@@ -1,0 +1,51 @@
+Écran 194 (588x1278)
+dessin @ 294,36
+texte « Lead » @ 248,108
+texte « Fermer » @ 509,108
+bouton « 4. Écho ping-pong » @ 294,191
+icône ⏻ @ 312,263
+icône ⌃ @ 384,263
+icône ⌄ @ 456,263
+icône ✕ @ 528,263
+bouton « Tout » [sélectionné] @ 186,341
+bouton « A · Intro » @ 307,341
+bouton « B · Groove » @ 458,341
+bouton « C · Drop » [coupé] @ 554,341
+texte « Joue dans : » @ 77,341
+bouton « 5. EQ paramétrique » @ 294,419
+icône ⏻ @ 312,491
+icône ⌃ @ 384,491
+icône ⌄ @ 456,491
+icône ✕ @ 528,491
+texte « Joue dans : » @ 77,569
+bouton « Tout » [sélectionné] @ 186,569
+bouton « A · Intro » @ 307,569
+bouton « B · Groove » @ 458,569
+bouton « C · Drop » [coupé] @ 554,569
+bouton « 6. Élargisseur » @ 150,647
+icône ⏻ @ 312,647
+icône ⌃ @ 384,647
+icône ⌄ [désactivé] @ 456,647
+icône ✕ @ 528,647
+bouton « Tout » [sélectionné] @ 186,725
+bouton « A · Intro » @ 307,725
+bouton « B · Groove » @ 458,725
+bouton « C · Drop » [coupé] @ 554,725
+texte « Joue dans : » @ 77,725
+texte « Un effet peut ne jouer que dans certaines parties : touche ses lettres. » @ 294,794
+bouton + «   Ajouter un effet » @ 294,863
+texte « Réglé aussi sur ce son : » @ 146,929
+texte « Réverbe commune » @ 266,962
+texte « 20 % » @ 536,962
+curseur [état « 20 % », à 20 %, poignée @ 135,1016] @ 294,1016
+texte « Ambiances toutes prêtes » @ 152,1089
+bouton « ? » @ 301,1088
+bouton « Pour : Lead » [sélectionné] @ 106,1158
+bouton ★ « Favoris » @ 272,1158
+bouton « Ambiance » @ 431,1158
+bouton « Couleur » [coupé] @ 540,1158
+bouton « Acide » @ 145,1242
+bouton « Techno » @ 271,1242
+bouton « DnB » @ 389,1242
+bouton « Dubstep » [coupé] @ 504,1242
+texte « Style : » @ 53,1242

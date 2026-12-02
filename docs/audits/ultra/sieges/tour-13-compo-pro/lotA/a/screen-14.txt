@@ -1,0 +1,37 @@
+Écran 14 (588x1278)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 546,48
+texte « Étape 7 sur 12 · Rétro techno » @ 153,69
+texte « Changer » @ 367,120
+texte « Ce morceau sera en mode Pro. » @ 164,120
+bouton « Créer tout de suite avec les choix conseillés » @ 294,228
+titre « CAISSE CLAIRE » [état « Déplié »] @ 143,324
+texte « Elle répond au kick, souvent sur les temps 2 et 4 : c'est elle qui donne l'élan. » @ 294,390
+texte « En Rétro techno : toutes les deux mesures, un roulement de caisse claire qui accélère relance l'énergie. » @ 294,483
+texte « 2 » @ 508,549
+texte « 3 » @ 523,549
+texte « 4 » @ 539,549
+texte « 1 » @ 72,574
+texte « 2 » @ 133,574
+texte « 3 » @ 195,574
+texte « 4 » @ 257,574
+texte « 1 » @ 330,574
+texte « 2 » @ 391,574
+texte « 3 » @ 453,574
+texte « 4 » @ 515,574
+bouton [allumé] @ 507,634
+texte « Utiliser cette ligne » @ 255,634
+texte « B » @ 63,703
+texte « C » @ 114,703
+texte « Joue dans Groove et Drop » @ 281,703
+titre « CHOISIS LE SON » [état « Déplié »] @ 158,826
+bouton ▶ «   Avec le rythme » @ 410,826
+icône ← @ 78,910
+texte « Pour ce style » @ 330,910
+bouton ○ « Caisse claire 1 Roland TR-909 » [sélectionné] @ 294,1006
+icône ☆ @ 498,1006
+bouton ○ « Caisse claire 2 Roland TR-909 » @ 294,1114
+icône ☆ @ 498,1114
+bouton « Caisse claire 3 Roland TR-909 » ○ [coupé] @ 294,1178
+bouton « Retour » @ 151,1224
+bouton « Suivant » @ 436,1224

@@ -1,0 +1,56 @@
+Écran 193 (588x1278)
+dessin @ 294,36
+texte « Lead » @ 248,108
+texte « Fermer » @ 509,108
+bouton « 2. Filtre » @ 150,195
+icône ⏻ @ 312,195
+icône ⌃ @ 384,195
+icône ⌄ @ 456,195
+icône ✕ @ 528,195
+bouton « Tout » [sélectionné] @ 186,273
+bouton « A · Intro » @ 307,273
+bouton « B · Groove » @ 458,273
+bouton « C · Drop » [coupé] @ 554,273
+texte « Joue dans : » @ 77,273
+bouton « 3. Écrêteur doux » @ 294,351
+icône ⏻ @ 312,423
+icône ⌃ @ 384,423
+icône ⌄ @ 456,423
+icône ✕ @ 528,423
+bouton « Tout » [sélectionné] @ 186,501
+bouton « A · Intro » @ 307,501
+bouton « B · Groove » @ 458,501
+bouton « C · Drop » [coupé] @ 554,501
+texte « Joue dans : » @ 77,501
+bouton « 4. Écho ping-pong » @ 294,579
+icône ⏻ @ 312,651
+icône ⌃ @ 384,651
+icône ⌄ @ 456,651
+icône ✕ @ 528,651
+texte « Joue dans : » @ 77,729
+bouton « Tout » [sélectionné] @ 186,729
+bouton « A · Intro » @ 307,729
+bouton « B · Groove » @ 458,729
+bouton « C · Drop » [coupé] @ 554,729
+bouton « 5. EQ paramétrique » @ 294,807
+icône ⏻ @ 312,879
+icône ⌃ @ 384,879
+icône ⌄ @ 456,879
+icône ✕ @ 528,879
+bouton « Tout » [sélectionné] @ 186,957
+bouton « A · Intro » @ 307,957
+bouton « B · Groove » @ 458,957
+bouton « C · Drop » [coupé] @ 554,957
+texte « Joue dans : » @ 77,957
+icône ⏻ @ 312,1035
+icône ⌃ @ 384,1035
+icône ⌄ [désactivé] @ 456,1035
+icône ✕ @ 528,1035
+bouton « 6. Élargisseur » @ 150,1035
+bouton « Tout » [sélectionné] @ 186,1113
+bouton « A · Intro » @ 307,1113
+bouton « B · Groove » @ 458,1113
+bouton « C · Drop » [coupé] @ 554,1113
+texte « Joue dans : » @ 77,1113
+texte « Un effet peut ne jouer que dans certaines parties : touche ses lettres. » @ 294,1182
+bouton + «   Ajouter un effet » [coupé] @ 294,1246

@@ -1,0 +1,40 @@
+Écran 44 (588x1278)
+icône (dossier ouvert) ✓ « House Guardado » @ 183,42
+texte « Pro » @ 394,42
+icône ● @ 466,42
+bouton ▶ « esta parte » @ 540,42
+bouton « 122  BPM » @ 73,114
+icône « Intro 2 comp. 1/96 » ▾ @ 228,114
+bouton (flèches en boucle) [état « desactivado »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+titre « MÁS ARCHIVOS » [état « Desplegado »] @ 146,186
+texte « Qué » @ 62,231
+bouton « La canción entera » @ 157,294
+bouton « La parte en bucle » @ 394,294
+texte « Un archivo por pista (batería, ácido, sinte, remix) para reutilizarlas en otro sitio. Las pistas vacías o silenciadas se omiten. Sobre toda la canción. » @ 294,382
+texte « Sin archivo: Acid 303 (vacía). » @ 177,448
+texte « Formato » @ 83,496
+bouton « ? » @ 146,495
+bouton « M4A · para compartir » [sélectionné] @ 175,565
+bouton « WAV · calidad máx. » @ 165,646
+texte « Unas diez veces más ligero, lo leen todos los dispositivos: para compartir. » @ 294,721
+bouton « Avanzado Pista por pista · FLAC · MIDI · 48 kHz · 256 kb/s » ⌃ @ 294,797
+bouton « Pista por pista » [sélectionné] @ 140,883
+bouton « ? » @ 269,868
+bouton « FLAC (sin pérdida, ligero) » [coupé] @ 196,947
+bouton (boussole) « Guía  · El kick: sonido, patrón, dónde suena 26 % » ⌃ [état « plegado »] @ 294,990
+icône ↶ « Deshacer » [désactivé] @ 70,1062
+icône ↷ « Rehacer » [désactivé] @ 176,1062
+bouton ▶ « la canción » @ 285,1062
+texte « 122 Tempo » @ 401,1062
+icône (trois points reliés) « Compartir » @ 515,1062
+onglet (ligne brisée et points) « Estructura » @ 54,1158
+onglet (touches de piano) « Sonidos » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Más » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 162,1248

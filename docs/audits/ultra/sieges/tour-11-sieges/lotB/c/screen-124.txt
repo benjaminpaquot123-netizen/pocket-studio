@@ -1,0 +1,43 @@
+Écran 124 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 163,42
+bouton « Simple » @ 368,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 105  Tempo » @ 83,114
+icône « Intro mesure 1/8 » ▾ @ 248,114
+bouton « ? » @ 543,114
+texte « Touche une partie pour régler sa longueur ; ▶ écoute le morceau à partir d'elle. » [coupé] @ 294,163
+icône ▶ @ 78,237
+texte « B · Intro × 1  ·  8 mes. » @ 222,237
+icône − [désactivé] @ 366,237
+icône + @ 438,237
+icône ⋮ @ 510,237
+texte « Ajouter : » @ 83,306
+bouton « + A · Refrain » @ 141,369
+bouton « + B · Intro » @ 336,369
+bouton « + C · Couplet » @ 144,450
+bouton « + D · Pré-refrain » @ 374,450
+bouton « + E · Post-refrain » @ 165,531
+bouton « + F · Pont » @ 383,531
+bouton « + Nouvelle partie (copie de F · Pont) » @ 261,612
+bouton « + Nouvelle partie vide » @ 190,693
+texte « − / + : répétitions. Gris : durée fixée (conseillée ou Live) ou 1 seule fois. » @ 294,768
+texte « 8 mesures · 0:18 » @ 294,819
+icône (liste) « Chapitres » @ 444,879
+texte « Range tes parties Chapitre 11/15 · Étape 1/2 · Facile » @ 207,879
+icône ⌃ @ 531,879
+icône « À toi : sous « Ajouter », touche dans l'ordre : Intro, Couplet, Pré-refrain, Refrain, Post-refrain, Couplet, Pré-refrain, Refrain, Pont, Refrain, et Intro pour finir. Lire » ⌃ @ 294,978
+icône ↶ « Annuler » @ 69,1062
+image ↷ @ 175,1052
+bouton ▶ « le morceau » @ 288,1062
+texte « 105 Tempo » @ 407,1062
+icône ⋮ « Plus » @ 519,1062
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

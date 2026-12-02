@@ -1,0 +1,48 @@
+Écran 216 (540x1170)
+icône (dossier ouvert) ✓ @ 137,42
+bouton « Simples » @ 319,42
+icône ● @ 408,42
+bouton ▶ « esta parte » @ 487,42
+bouton « 122 Andamento » @ 90,123
+texte « Drop 2 compasso 65/96 » @ 304,123
+bouton « ? » @ 495,123
+icône « Parte: F · Drop 2 » ▾ @ 144,198
+texte « Maracas » [coupé] @ 117,249
+bouton « 1 » [état « batida, intensidade 100% »] @ 67,314
+bouton [état « vazio »] @ 124,314
+bouton [état « vazio »] @ 182,314
+bouton [état « vazio »] @ 240,314
+bouton « 2 » [état « batida, intensidade 100% »] @ 298,314
+bouton [état « vazio »] @ 356,314
+bouton [état « vazio »] @ 414,314
+bouton [état « vazio »] @ 472,314
+bouton « 3 » [coupé, état « batida, intensidade 100% »] @ 67,374
+bouton [coupé, état « vazio »] @ 124,374
+bouton [coupé, état « vazio »] @ 182,374
+bouton [coupé, état « vazio »] @ 240,374
+bouton « 4 » [coupé, état « batida, intensidade 100% »] @ 298,374
+bouton [coupé, état « vazio »] @ 356,374
+bouton [coupé, état « vazio »] @ 414,374
+bouton [coupé, état « vazio »] @ 472,374
+texte « Os efeitos Capítulo 13/15 · Etapa 1/2 · Fácil » @ 178,464
+icône (liste) « Capítulos » @ 391,465
+icône ⌄ @ 483,465
+texte « Ouça o reverb (o eco de uma sala grande): o clap e o piano, primeiro sem, depois com. » @ 270,617
+texte « ▸ Por quê? » @ 270,715
+bouton ▶ «  Ouvir o exemplo » @ 270,784
+icône ← «  Anterior » @ 112,868
+icône « Próximo  » → @ 427,868
+icône ↶ « Desfazer » @ 57,953
+image ↷ @ 153,940
+bouton ▶ « a música » @ 255,953
+texte « 122 Andamento » @ 376,953
+icône ⋮ « Mais » @ 488,953
+onglet (lignes et note) « Minha música » @ 49,1050
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 160,1050
+onglet (touches de piano) « Teclado » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Compartilhar » @ 491,1050
+texte « ●  REC » @ 308,1140
+texte « ✎  Anotar » @ 406,1140
+texte « ⋯ » @ 492,1140
+texte « Modo comentários » @ 136,1140

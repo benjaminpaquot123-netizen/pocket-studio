@@ -1,0 +1,55 @@
+Écran 54 (540x1170)
+icône (dossier ouvert) ✓ @ 137,42
+bouton « Simples » @ 319,42
+icône ● @ 408,42
+bouton ▶ « esta parte » @ 487,42
+bouton « 122 Andamento » @ 90,123
+bouton « ? » @ 495,123
+icône « Parte: A » ▾ @ 89,198
+texte « Hi-hat aberto » [coupé] @ 149,239
+bouton « 1 » [état « vazio »] @ 67,295
+bouton [état « vazio »] @ 124,295
+bouton [état « batida, intensidade 100% »] @ 182,295
+bouton [état « vazio »] @ 240,295
+bouton « 2 » [état « vazio »] @ 298,295
+bouton [état « vazio »] @ 356,295
+bouton [état « batida, intensidade 100% »] @ 414,295
+bouton [état « vazio »] @ 472,295
+bouton « 3 » [état « vazio »] @ 67,366
+bouton [état « vazio »] @ 124,366
+bouton [état « batida, intensidade 100% »] @ 182,366
+bouton [état « vazio »] @ 240,366
+bouton « 4 » [état « vazio »] @ 298,366
+bouton [état « vazio »] @ 356,366
+bouton [état « batida, intensidade 100% »] @ 414,366
+bouton [état « vazio »] @ 472,366
+texte « Preencher » @ 105,447
+texte « tudo » @ 214,447
+texte « 1/2 » @ 297,447
+texte « 1/4 » @ 372,447
+texte « Deslocamento » @ 138,519
+texte « ⇠ » @ 264,519
+texte « ⇢ » @ 339,519
+texte « Limpar » @ 437,519
+texte « Limpar · Compasso 2 » [coupé] @ 198,580
+image (coupe) @ 0,0
+texte « Parabéns, deu certo! » [coupé] @ 232,640
+icône « Continuar lendo » ⌄ @ 270,690
+bouton ▶ «  Ouvir seu resultado » @ 142,773
+bouton ▶ «  Ouvir o exemplo » @ 397,773
+icône ← «  Anterior » @ 112,868
+bouton « Próxima etapa  » → @ 387,868
+icône ↶ « Desfazer » @ 57,953
+image ↷ @ 153,940
+bouton ▶ « a música » @ 255,953
+texte « 122 Andamento » @ 376,953
+icône ⋮ « Mais » @ 488,953
+onglet (lignes et note) « Minha música » @ 49,1050
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 160,1050
+onglet (touches de piano) « Teclado » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Compartilhar » @ 491,1050
+texte « ●  REC » @ 308,1140
+texte « ✎  Anotar » @ 406,1140
+texte « ⋯ » @ 492,1140
+texte « Modo comentários » @ 136,1140

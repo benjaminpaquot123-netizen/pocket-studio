@@ -1,0 +1,67 @@
+Écran 42 (588x1278)
+icône (dossier ouvert) ✓ « House Guardado » @ 183,42
+texte « Pro » @ 394,42
+icône ● @ 466,42
+bouton ▶ « esta parte » @ 540,42
+bouton « 122  BPM » @ 73,114
+icône « Intro 2 comp. 1/96 » ▾ @ 228,114
+bouton (flèches en boucle) [état « desactivado »] @ 462,114
+bouton « ? » @ 543,114
+bouton « ? » @ 174,195
+icône (étincelles) «  Efectos del pad » @ 444,196
+texte « Volúmenes » @ 94,196
+texte « Doublure » [coupé] @ 46,283
+bouton (haut-parleur et ondes) [coupé, allumé, état « activado »] @ 19,358
+bouton (casque) [état « desactivado »] @ 51,358
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 42,446] @ 42,519
+texte « +0,0 » [coupé] @ 31,661
+image (étincelles) [coupé] @ 23,693
+texte « 1 » @ 36,693
+texte « Riser » @ 144,283
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 117,358
+bouton (casque) [état « desactivado »] @ 171,358
+curseur [état « +0,0 dB », à 80 %, poignée @ 144,446] @ 144,519
+texte « +0,0 » @ 144,661
+image (étincelles) @ 116,693
+texte « 3 » @ 136,693
+image (courbe) @ 156,693
+texte « 2 » @ 176,693
+texte « Voz » @ 264,283
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 237,358
+bouton (casque) [état « desactivado »] @ 291,358
+curseur [état « +0,0 dB », à 80 %, poignée @ 264,446] @ 264,519
+texte « +0,0 » @ 264,661
+image (étincelles) @ 258,693
+texte « 1 » @ 276,693
+texte « Sub drop » @ 384,283
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 357,358
+bouton (casque) [état « desactivado »] @ 411,358
+curseur [état « +0,0 dB », à 80 %, poignée @ 384,446] @ 384,519
+texte « +0,0 » @ 384,661
+image (étincelles) @ 376,693
+texte « 2 » @ 396,693
+texte « Remix » @ 504,283
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 477,358
+bouton (casque) [état « desactivado »] @ 531,358
+curseur [état « +0,0 dB », à 80 %, poignée @ 504,446] @ 504,519
+texte « +0,0 » @ 504,661
+image (courbe) @ 60,797
+texte « Curvas y efectos » @ 191,783
+texte « 10 ajustes se mueven solos. » @ 219,814
+bouton « Ver las curvas » @ 165,876
+bouton « Lo que suena » @ 423,876
+bouton (boussole) « Guía  · El kick: sonido, patrón, dónde suena 26 % » ⌃ [état « plegado »] @ 294,990
+icône ↶ « Deshacer » [désactivé] @ 70,1062
+icône ↷ « Rehacer » [désactivé] @ 176,1062
+bouton ▶ « la canción » @ 285,1062
+texte « 122 Tempo » @ 401,1062
+icône (trois points reliés) « Compartir » @ 515,1062
+onglet (ligne brisée et points) « Estructura » @ 54,1158
+onglet (touches de piano) « Sonidos » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Más » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 162,1248

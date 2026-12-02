@@ -1,0 +1,53 @@
+Écran 206 (540x1170)
+icône (dossier ouvert) ✓ @ 137,42
+bouton « Simples » @ 319,42
+icône ● @ 408,42
+bouton ▶ « esta parte » @ 487,42
+bouton « 122 Andamento » @ 90,123
+texte « Drop compasso 25/96 » @ 304,123
+bouton « ? » @ 495,123
+icône « Parte: D · Drop » ▾ @ 133,198
+texte « Prato · Falta 1 casa pontilhada aqui » [coupé] @ 274,269
+bouton « 1 » [état « vazia, pontilhada: toque »] @ 67,355
+bouton [état « vazio »] @ 124,355
+bouton [état « vazio »] @ 182,355
+bouton [état « vazio »] @ 240,355
+bouton « 2 » [état « vazio »] @ 298,355
+bouton [état « vazio »] @ 356,355
+bouton [état « vazio »] @ 414,355
+bouton [état « vazio »] @ 472,355
+bouton « 3 » [état « vazio »] @ 67,426
+bouton [état « vazio »] @ 124,426
+bouton [état « vazio »] @ 182,426
+bouton [état « vazio »] @ 240,426
+bouton « 4 » [état « vazio »] @ 298,426
+bouton [état « vazio »] @ 356,426
+bouton [état « vazio »] @ 414,426
+bouton [état « vazio »] @ 472,426
+texte « tudo » @ 214,507
+texte « 1/2 » @ 297,507
+texte « 1/4 » @ 372,507
+texte « Preencher » @ 105,507
+texte « ⇠ » [désactivé] @ 264,579
+texte « ⇢ » [désactivé] @ 339,579
+texte « Limpar » [désactivé] @ 437,579
+texte « Deslocamento » @ 138,579
+texte « Limpar · Compasso 1 » [désactivé, coupé] @ 195,639
+texte « As transições Capítulo 12/15 · Etapa 2/3 · Fácil » @ 178,726
+icône (liste) « Capítulos » @ 391,727
+icône ⌃ @ 483,727
+icône « Sua vez: no Drop, toque na 1ª casa do pad do prato: tudo voltou. Ler » ⌃ @ 270,857
+icône ↶ « Desfazer » @ 57,953
+image ↷ @ 153,940
+bouton ▶ « a música » @ 255,953
+texte « 122 Andamento » @ 376,953
+icône ⋮ « Mais » @ 488,953
+onglet (lignes et note) « Minha música » @ 49,1050
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 160,1050
+onglet (touches de piano) « Teclado » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Compartilhar » @ 491,1050
+texte « ●  REC » @ 308,1140
+texte « ✎  Anotar » @ 406,1140
+texte « ⋯ » @ 492,1140
+texte « Modo comentários » @ 136,1140

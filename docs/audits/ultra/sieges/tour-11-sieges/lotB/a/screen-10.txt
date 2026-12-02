@@ -1,0 +1,42 @@
+Écran 10 (588x1278)
+icône (dossier ouvert) ✓ « House Guardado » @ 183,42
+texte « Pro » @ 394,42
+icône ● @ 466,42
+bouton ▶ « esta parte » @ 540,42
+bouton « 122  BPM » @ 73,114
+icône « Subida 2 comp. 29/96 » ▾ @ 235,114
+bouton (flèches en boucle) [état « desactivado »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+titre « MÁS ARCHIVOS » [état « Desplegado »] @ 146,186
+texte « Qué » @ 62,231
+bouton « La canción entera » [sélectionné] @ 157,294
+bouton « La parte en bucle » @ 394,294
+texte « Todas las partes de Estructura, en orden. » @ 228,355
+texte « Formato » @ 83,403
+bouton « ? » @ 146,402
+bouton « M4A · para compartir » [sélectionné] @ 175,472
+bouton « WAV · calidad máx. » @ 165,553
+texte « Unas diez veces más ligero, lo leen todos los dispositivos: para compartir. » @ 294,628
+texte « Volumen objetivo » @ 127,689
+bouton « ? » @ 234,688
+bouton « Streaming · −14 LUFS » @ 176,752
+bouton « Club · −8 LUFS » @ 419,752
+bouton « Auto (House) · −8 LUFS » [sélectionné] @ 186,833
+bouton « Desactivado » @ 428,833
+texte « El volumen de las canciones de este estilo (−8 LUFS), medido en el pasaje más fuerte. La salida sube o baja suavemente hasta llegar; la exportación se acerca todo lo que puede sin aplastar el sonido. » [coupé] @ 294,914
+bouton (boussole) « Guía  · El kick: sonido, patrón, dónde suena 26 % » ⌃ [état « plegado »] @ 294,990
+icône ↶ « Deshacer » [désactivé] @ 70,1062
+icône ↷ « Rehacer » [désactivé] @ 176,1062
+bouton ■ « la canción » @ 285,1062
+texte « 122 Tempo » @ 401,1062
+icône (trois points reliés) « Compartir » @ 515,1062
+onglet (ligne brisée et points) « Estructura » @ 54,1158
+onglet (touches de piano) « Sonidos » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Más » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 162,1248

@@ -1,0 +1,33 @@
+Écran 34 (900x1509)
+dessin @ 450,256
+texte « Partie 3 · S · Couplet 2 » @ 199,316
+texte « Fermer » @ 821,328
+texte « 8 mes. » @ 58,349
+bouton (étincelles) « Variation » @ 234,421
+bouton (barres de son) « Fill à la fin » @ 666,421
+bouton ❚❚ « Break après · 4 mes. » @ 234,520
+bouton ❚❚ « Break après · 8 mes. » @ 666,520
+bouton (courbe qui monte) « Montée avant · 4 mes. » @ 234,619
+bouton (courbe qui monte) « Montée avant · 8 mes. » @ 666,619
+bouton (haut-parleur et ondes) « Fondu d'entrée » @ 234,718
+bouton (haut-parleur et une onde) « Fondu de sortie » @ 666,718
+bouton (drapeau) « Ajouter une fin » @ 234,817
+texte « Énergie : 3 » @ 77,889
+bouton « 1 · nappes » @ 100,955
+bouton « 2 · + basse » @ 265,955
+bouton « 3 · + batterie » [sélectionné] @ 443,955
+bouton « 4 · à fond » @ 613,955
+texte « Longueur » @ 72,1021
+champ « mesures » contenu « 8 » @ 268,1100
+icône ✕ @ 315,1107
+icône − [désactivé] @ 60,1100
+icône + @ 141,1100
+texte « OK » [désactivé] @ 403,1100
+texte « Partie » @ 54,1179
+icône (crayon) « Renommer » @ 114,1245
+icône ↑ « Monter » @ 282,1245
+icône ↓ « Descendre » @ 450,1245
+icône (deux feuilles) « Dupliquer » @ 631,1245
+icône + « Insérer après » @ 126,1317
+icône (poubelle) « Retirer » @ 303,1317
+bouton (curseurs) « Ce qui joue » › @ 450,1410

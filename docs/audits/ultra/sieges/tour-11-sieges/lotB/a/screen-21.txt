@@ -1,0 +1,4 @@
+Écran 21 (588x1278)
+texte « Con o sin los envíos » @ 207,528
+texte « Con los envíos, cada pista conserva su reverb y su eco. Sin ellos, van en archivos aparte: los ajustas tú en el otro programa. » @ 294,621
+texte « Entendido » @ 481,738

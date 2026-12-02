@@ -1,0 +1,73 @@
+Écran 11 (900x1509)
+icône (dossier ouvert) ✓ « Pop Sauvegardé » @ 319,42
+bouton « Simple » @ 680,42
+icône ● @ 768,42
+bouton ▶ « cette partie » @ 847,42
+bouton « 116  Tempo » @ 83,114
+icône « Pré-refrain mesure 16/100 » ▾ @ 269,114
+bouton « ? » @ 855,114
+onglet « Acid 303 Boucle acide » @ 103,186
+bouton « Basse ronde » @ 256,186
+bouton « Piano FM » @ 370,186
+bouton « Mélodie Cloche » ⋮ @ 513,186
+icône ♪ « Son » @ 657,186
+bouton « Souffle montant Synthé » [coupé] @ 798,186
+image → @ 889,187
+icône « Partie : E · Pré-refrain » ▾ @ 147,264
+texte « Le morceau joue : touche la grille et cette partie reste sous tes doigts, en boucle. » @ 383,307
+bouton « Clavier » [sélectionné] @ 78,381
+bouton « Notes » @ 203,381
+icône (poubelle et traits) «  Vider » @ 820,381
+bouton ● «  Enregistrer ma mélodie » @ 373,474
+icône (chronomètre) «  1 » @ 783,474
+bouton « ? » @ 860,474
+icône − @ 659,591
+icône + @ 822,591
+texte « Octave 3 » @ 740,591
+titre « CLAVIER » [état « Déplié »] @ 130,591
+bouton « ? » @ 197,591
+texte « Do » [désactivé, état « Hors de la gamme du morceau »] @ 71,781
+bouton @ 100,726
+dessin [désactivé, état « Hors de la gamme du morceau »] @ 129,781
+bouton @ 158,726
+bouton @ 187,781
+dessin [désactivé, état « Hors de la gamme du morceau »] @ 245,781
+bouton @ 274,726
+dessin [désactivé, état « Hors de la gamme du morceau »] @ 303,781
+bouton @ 333,726
+bouton @ 361,781
+dessin [désactivé, état « Hors de la gamme du morceau »] @ 391,726
+bouton @ 419,781
+texte « Do » [désactivé, état « Hors de la gamme du morceau »] @ 477,781
+bouton @ 508,726
+dessin [désactivé, état « Hors de la gamme du morceau »] @ 535,781
+bouton @ 566,726
+bouton @ 593,781
+dessin [désactivé, état « Hors de la gamme du morceau »] @ 651,781
+bouton @ 682,726
+dessin [désactivé, état « Hors de la gamme du morceau »] @ 709,781
+bouton @ 741,726
+bouton @ 767,781
+dessin [désactivé, état « Hors de la gamme du morceau »] @ 799,726
+bouton @ 825,781
+bouton « Accords » @ 109,972
+bouton « Pads » @ 236,972
+bouton « 2 octaves » [sélectionné] @ 116,1056
+bouton « 1 octave » @ 265,1056
+bouton « Gamme » @ 404,1056
+texte « Le son de la piste (le même pour toutes ses notes) » @ 252,1150
+bouton (boussole) « Guide  · Enregistre une mélodie 21 % » ⌃ [état « replié »] @ 450,1221
+icône ↶ « Annuler » @ 121,1293
+image ↷ @ 279,1283
+bouton ■ « le morceau » @ 444,1293
+texte « 116 Tempo » @ 615,1293
+icône ⋮ « Plus » @ 779,1293
+onglet (lignes et note) « Mon morceau » @ 85,1389
+onglet (quatre carrés) « Rythme » @ 268,1389
+onglet (touches de piano) « Clavier » [sélectionné] @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Partager » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Noter » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode retours » @ 318,1479

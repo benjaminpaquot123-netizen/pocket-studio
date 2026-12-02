@@ -1,0 +1,10 @@
+Écran 2 (540x1170)
+icône ← @ 54,48
+texte « Simples ou Pro? » @ 306,48
+texte « O modo também escolhe o nível do tutorial. Dá para mudar de modo quando quiser com a etiqueta no alto. » @ 270,194
+bouton « Simples Para começar: 5 abas, botões grandes e palavras do dia a dia. Com o tutorial Simples » @ 270,596
+bouton « Pro Para ir mais longe: todas as ferramentas, estrutura, sons, mixagem e ao vivo. Com o tutorial Pro » @ 270,929
+texte « ●  REC » @ 308,1140
+texte « ✎  Anotar » @ 406,1140
+texte « ⋯ » @ 492,1140
+texte « Modo comentários » @ 136,1140

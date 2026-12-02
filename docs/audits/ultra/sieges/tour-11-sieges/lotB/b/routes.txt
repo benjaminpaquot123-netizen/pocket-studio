@@ -1,0 +1,13 @@
+welcome
+mode_step
+dialogue:wizard
+session/tab_simple_Morceau
+dialogue:sound_chooser
+guide_panel/tab_simple_Morceau
+mission_overlay
+synth/tab_simple_Clavier
+dialogue:part_sheet
+dialogue:section_Intro
+rhythm/tab_simple_Rythme
+simple_mix/tab_simple_Mix
+acid/tab_simple_Clavier

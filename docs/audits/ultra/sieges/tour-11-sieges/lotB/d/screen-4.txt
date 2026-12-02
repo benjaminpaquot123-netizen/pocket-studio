@@ -1,0 +1,12 @@
+Écran 4 (540x1170)
+icône ← @ 60,48
+texte « Estou aprendendo » @ 266,48
+texte « Você faz a música inteira sozinho, passo a passo: eu explico e confiro. » @ 270,168
+texte « Escolha seu estilo » @ 155,275
+bouton « Techno retrô 128 BPM » → [coupé] @ 270,363
+bouton « Acidcore 185 BPM » → @ 270,485
+bouton « Trance 138 BPM » → @ 270,618
+bouton « House 122 BPM » → @ 270,751
+bouton « Deep house 120 BPM » → @ 270,884
+bouton « Tech house 126 BPM » → @ 270,1017
+bouton « Acid house 130 BPM » → [coupé] @ 270,1123

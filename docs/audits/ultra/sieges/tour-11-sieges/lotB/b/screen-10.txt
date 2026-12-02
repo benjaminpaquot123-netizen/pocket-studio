@@ -1,0 +1,8 @@
+Écran 10 (900x1509)
+image (boussole) @ 129,1281
+texte « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » @ 471,1281
+bouton « Compris » @ 714,1365
+texte « ●  REC » @ 672,1479
+texte « ✎  Noter » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode retours » @ 318,1479

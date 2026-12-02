@@ -1,0 +1,66 @@
+Écran 46 (900x1509)
+icône (dossier ouvert) ✓ « Pop Sauvegardé » @ 319,42
+bouton « Simple » @ 680,42
+icône ● @ 768,42
+bouton ■ « cette partie » @ 847,42
+bouton « 116  Tempo » @ 83,114
+icône (flèches en boucle) « Pré-refrain mesure 2/4 » ▾ @ 261,114
+bouton (flèches en boucle) « Boucler » [allumé, état « activé »] @ 737,114
+bouton « ? » @ 855,114
+bouton « ■ Arrêter » [sélectionné] @ 274,192
+bouton « ↺ Tout à zéro » @ 494,192
+texte « Mix » @ 48,193
+texte «  · Pop » @ 106,193
+bouton « ? » @ 156,192
+bouton « ? » @ 368,192
+texte « À toi : monte ce qui doit s'entendre, baisse ce qui gêne. Touche ▶ pour écouter une piste seule. » @ 453,282
+bouton « Batterie ▸ » [état « fermé »] @ 75,375
+curseur [état « Normal », à 80 %, poignée @ 84,469] @ 84,552
+texte « Normal » @ 84,709
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 55,769
+bouton ▶ @ 109,759
+texte « Basse » @ 216,375
+curseur [état « Normal », à 80 %, poignée @ 216,469] @ 216,552
+texte « Normal » @ 216,709
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 190,769
+bouton ▶ @ 241,759
+texte « Piano » @ 339,375
+curseur [état « Normal », à 80 %, poignée @ 339,469] @ 339,552
+texte « Normal » @ 339,709
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 313,769
+bouton ▶ @ 364,759
+texte « Mélodie » @ 462,375
+curseur [état « Normal », à 80 %, poignée @ 462,469] @ 462,552
+texte « Normal » @ 462,709
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 436,769
+bouton ▶ @ 487,759
+texte « Souffle montant » @ 585,375
+curseur [état « Normal », à 80 %, poignée @ 585,469] @ 585,552
+texte « Normal » @ 585,709
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 559,769
+bouton ▶ @ 610,759
+texte « Ma mélodie » @ 708,375
+curseur [état « Normal », à 80 %, poignée @ 708,469] @ 708,552
+texte « Normal » @ 708,709
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 682,769
+bouton ▶ @ 733,759
+texte « Sortie » [coupé] @ 824,375
+curseur [coupé, état « −1 », à 76 %, poignée @ 814,478] @ 814,552
+texte « Bien » [coupé] @ 826,729
+bouton › @ 858,578
+texte « Aucun conseil pour l'instant : règle à l'oreille. » @ 254,864
+bouton (boussole) « Guide  · Le kick (le « boum ») 33 % » ⌃ [état « replié »] @ 450,1221
+icône ↶ « Annuler » @ 121,1293
+image ↷ @ 279,1283
+bouton ▶ « le morceau » @ 444,1293
+texte « 116 Tempo » @ 615,1293
+icône ⋮ « Plus » @ 779,1293
+onglet (lignes et note) « Mon morceau » @ 85,1389
+onglet (quatre carrés) « Rythme » @ 268,1389
+onglet (touches de piano) « Clavier » @ 451,1389
+onglet (curseurs) « Mix » [sélectionné] @ 633,1389
+onglet (trois points reliés) « Partager » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Noter » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode retours » @ 318,1479

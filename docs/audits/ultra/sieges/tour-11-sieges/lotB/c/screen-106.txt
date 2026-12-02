@@ -1,0 +1,64 @@
+Écran 106 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 163,42
+bouton « Simple » @ 368,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 105  Tempo » @ 83,114
+bouton « ? » @ 543,114
+titre « LE MORCEAU » [état « Déplié »] @ 154,163
+bouton « ? » @ 245,163
+icône (liste) « Chapitres » @ 444,231
+texte « Comprendre les parties Chapitre 9/15 · Étape 3/6 · Facile » @ 207,231
+icône ⌄ @ 531,231
+image (rond coché) @ 36,309
+texte « Écoute le Couplet : la batterie et la basse démarrent, la mélodie se tait. » @ 313,330
+texte « Énergie » @ 58,387
+texte « Intro » @ 50,480
+texte « 8 » @ 50,504
+texte « Couplet » @ 128,480
+texte « 8 » @ 128,504
+texte « Pré-refrain » @ 236,480
+texte « 4 » @ 236,504
+texte « Refrain » @ 346,480
+texte « 16 » @ 346,504
+texte « Post-refrain » @ 462,480
+texte « 4 » @ 462,504
+texte « Couplet » @ 66,549
+texte « 8 » @ 66,573
+texte « Pré-refrain » @ 174,549
+texte « 4 » @ 174,573
+texte « Refrain » @ 278,549
+texte « 8 » @ 278,573
+texte « Pont » @ 352,549
+texte « 8 » @ 352,573
+texte « Refrain » @ 431,549
+texte « 16 » @ 431,573
+texte « Fin » @ 502,549
+texte « 4 » @ 502,573
+texte «  Intro » @ 60,610
+texte «  Couplet » @ 155,610
+texte «  Pré-refrain » @ 279,610
+texte «  Refrain » @ 399,610
+texte «  Post-refrain » @ 94,640
+texte «  Pont » @ 206,640
+texte «  Fin » @ 277,640
+texte « Chaque nombre : la durée de la partie en mesures. » @ 251,670
+texte « ▾ Pourquoi ? » @ 294,708
+texte « La synthwave se construit comme une musique de film : l'ambiance d'abord, puis la basse et la batterie, enfin la mélodie. Un élément nouveau toutes les 8 mesures. » @ 294,786
+icône ← @ 57,978
+bouton ■ «  Arrêter l'écoute » @ 216,978
+bouton « Étape suivante  » → @ 448,978
+icône ↶ « Annuler » @ 69,1062
+image ↷ @ 175,1052
+bouton ▶ « le morceau » @ 288,1062
+texte « 105 Tempo » @ 407,1062
+icône ⋮ « Plus » @ 519,1062
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

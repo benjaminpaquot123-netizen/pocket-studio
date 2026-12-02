@@ -1,0 +1,84 @@
+Écran 44 (900x1509)
+icône (dossier ouvert) ✓ « Pop Sauvegardé » @ 319,42
+bouton « Simple » @ 680,42
+icône ● @ 768,42
+bouton ■ « cette partie » @ 847,42
+bouton « 116  Tempo » @ 83,114
+icône (flèches en boucle) « Pré-refrain mesure 4/4 » ▾ @ 261,114
+bouton (flèches en boucle) « Boucler » [allumé, état « activé »] @ 737,114
+bouton « ? » @ 855,114
+icône ▶ [coupé] @ 78,153
+texte « E · Pré-refrain × 1  ·  4 mes. » [coupé] @ 378,153
+icône − [désactivé, coupé] @ 678,147
+icône + [coupé] @ 750,147
+icône ⋮ [coupé] @ 822,147
+icône ▶ @ 78,217
+texte « F · Pré-refrain 2 × 1  ·  4 mes.  ·  mélange » @ 378,217
+icône − [désactivé] @ 678,217
+icône + @ 750,217
+icône ⋮ @ 822,217
+icône ▶ @ 78,313
+texte « C · Refrain 1 mes.  ·  mélange » @ 378,313
+icône − [désactivé] @ 678,313
+icône + [désactivé] @ 750,313
+icône ⋮ @ 822,313
+icône ▶ @ 78,409
+texte « C · Refrain 6 mes.  ·  mélange » @ 378,409
+icône − [désactivé] @ 678,409
+icône + [désactivé] @ 750,409
+icône ⋮ @ 822,409
+icône ▶ @ 78,505
+texte « C · Refrain 1 mes.  ·  mélange » @ 378,505
+icône − [désactivé] @ 678,505
+icône + [désactivé] @ 750,505
+icône ⋮ @ 822,505
+icône ▶ @ 78,601
+texte « G · Refrain 2 7 mes.  ·  mélange » @ 378,601
+icône − [désactivé] @ 678,601
+icône + [désactivé] @ 750,601
+icône ⋮ @ 822,601
+icône ▶ @ 78,697
+texte « G · Refrain 2 1 mes.  ·  mélange » @ 378,697
+icône − [désactivé] @ 678,697
+icône + [désactivé] @ 750,697
+icône ⋮ @ 822,697
+icône ▶ @ 78,793
+texte « H · Post-refrain × 1  ·  4 mes.  ·  mélange » @ 378,793
+icône − [désactivé] @ 678,793
+icône + @ 750,793
+icône ⋮ @ 822,793
+icône ▶ @ 78,889
+texte « B · Couplet × 1  ·  8 mes.  ·  mélange » @ 378,889
+icône − [désactivé] @ 678,889
+icône + @ 750,889
+icône ⋮ @ 822,889
+icône ▶ @ 78,985
+texte « E · Pré-refrain × 1  ·  4 mes. » @ 378,985
+icône − [désactivé] @ 678,985
+icône + @ 750,985
+icône ⋮ @ 822,985
+icône ▶ @ 78,1081
+texte « F · Pré-refrain 2 × 1  ·  4 mes.  ·  mélange » @ 378,1081
+icône − [désactivé] @ 678,1081
+icône + @ 750,1081
+icône ⋮ @ 822,1081
+icône ▶ [coupé] @ 78,1160
+texte « I · Refrain 3 1 mes.  ·  mélange » [coupé] @ 378,1160
+icône − [désactivé, coupé] @ 678,1166
+icône + [désactivé, coupé] @ 750,1166
+icône ⋮ [coupé] @ 822,1166
+bouton (boussole) « Guide  · Le kick (le « boum ») 33 % » ⌃ [état « replié »] @ 450,1221
+icône ↶ « Annuler » @ 121,1293
+image ↷ @ 279,1283
+bouton ▶ « le morceau » @ 444,1293
+texte « 116 Tempo » @ 615,1293
+icône ⋮ « Plus » @ 779,1293
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 85,1389
+onglet (quatre carrés) « Rythme » @ 268,1389
+onglet (touches de piano) « Clavier » @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Partager » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Noter » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode retours » @ 318,1479

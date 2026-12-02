@@ -1,0 +1,2 @@
+route=dialogue:« Archivo final »
+nouvelle=1

@@ -1,0 +1,75 @@
+Écran 20 (900x1509)
+icône (dossier ouvert) ✓ « Pop Sauvegardé » @ 198,42
+bouton « Simple » @ 439,42
+icône ↶ @ 527,42
+icône ● @ 599,42
+bouton ■ « cette partie » @ 678,42
+bouton ▶ « le morceau » @ 776,42
+icône ⋮ @ 855,42
+bouton « 116  Tempo » @ 83,114
+icône (flèches en boucle) « Pré-refrain mesure 4/4 » ▾ @ 261,114
+bouton (flèches en boucle) « Boucler » [allumé, état « activé »] @ 737,114
+bouton « ? » @ 855,114
+onglet « Acid 303 Boucle acide » [coupé] @ 55,186
+bouton « Basse ronde » @ 151,186
+bouton « Piano FM » @ 265,186
+bouton « Mélodie Cloche » ⋮ @ 408,186
+icône ♪ « Son » @ 552,186
+bouton « Souffle montant Synthé » @ 715,186
+bouton « Ma mélodie Cloche » [coupé] @ 853,186
+image ← @ 10,187
+image → @ 889,187
+icône (flèches en boucle) « Partie : E · Pré-refrain » ▾ @ 162,264
+texte « Elle tourne en boucle pendant que tu la modifies. ⟳ Boucler, en haut, pour reprendre le morceau. » @ 450,321
+bouton « Clavier » @ 78,408
+bouton « Notes » [sélectionné] @ 203,408
+icône (poubelle et traits) «  Vider » @ 820,408
+texte « Régler le son de la piste ↓ » @ 170,495
+bouton ● «  Enregistrer ma mélodie » @ 373,588
+icône (chronomètre) «  1 » @ 783,588
+bouton « ? » @ 860,588
+bouton « ✏ Dessiner » [sélectionné] @ 126,705
+bouton « ⬚ Sélectionner » @ 319,705
+bouton « Tout voir » @ 498,705
+texte « − » @ 148,780
+texte « + » @ 289,780
+texte «   Zoom » @ 73,780
+texte « 25 % » @ 219,780
+texte « − » @ 157,861
+texte « + » @ 315,861
+bouton « 1/16 » @ 475,861
+bouton « 1/8 » [sélectionné] @ 569,861
+bouton « 1/4 » @ 658,861
+bouton « 1/2 » @ 748,861
+texte « Boucle » @ 73,861
+texte « 4 mes. » @ 236,861
+texte «   Note » @ 395,861
+bouton « 1/8 » @ 151,936
+bouton « 1/16 » [sélectionné] @ 244,936
+bouton « 1/16 t » @ 348,936
+bouton « 1/32 » @ 454,936
+texte «   Grille » @ 72,936
+texte « En rythme 50 % » @ 515,1017
+texte « 100 % » @ 668,1017
+texte « Effacer » @ 777,1017
+bouton « Accords » @ 109,1017
+bouton « Basse en fantôme » @ 296,1017
+texte « mes. » @ 84,1074
+bouton « 1 » @ 217,1086
+bouton « 2 » @ 400,1086
+bouton « 3 » @ 583,1086
+bouton « 4 » @ 766,1086
+texte « La♯ » @ 84,1149
+texte « La » @ 84,1209
+texte « Sol♯ » [coupé] @ 84,1248
+dessin [coupé] @ 492,1188
+bouton (boussole) « Guide  · Le kick (le « boum ») 33 % » ⌃ [état « replié »] @ 450,1293
+onglet (lignes et note) « Mon morceau » @ 85,1389
+onglet (quatre carrés) « Rythme » @ 268,1389
+onglet (touches de piano) « Clavier » [sélectionné] @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Partager » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Noter » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode retours » @ 318,1479

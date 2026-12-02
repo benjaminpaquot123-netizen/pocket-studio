@@ -1,0 +1,203 @@
+Écran 163 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 163,42
+bouton « Simple » @ 368,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 105  Tempo » @ 83,114
+icône « Refrain mesure 21/88 » ▾ @ 262,114
+bouton « ? » @ 543,114
+icône « Partie : A · Refrain » ▾ @ 128,180
+texte « Grosse caisse 2 » [coupé] @ 96,219
+bouton [coupé] @ 163,221
+bouton @ 163,246
+bouton [coupé] @ 187,221
+bouton @ 187,246
+bouton [coupé] @ 211,221
+bouton @ 211,246
+bouton [coupé] @ 235,221
+bouton @ 235,246
+bouton [coupé] @ 260,221
+bouton [sélectionné] @ 260,246
+bouton [coupé] @ 285,221
+bouton @ 285,246
+bouton [coupé] @ 310,221
+bouton @ 310,246
+bouton [coupé] @ 335,221
+bouton @ 335,246
+bouton [coupé] @ 360,221
+bouton @ 360,246
+bouton [coupé] @ 385,221
+bouton @ 385,246
+bouton [coupé] @ 410,221
+bouton @ 410,246
+bouton [coupé] @ 435,221
+bouton @ 435,246
+bouton [coupé] @ 460,221
+bouton [sélectionné] @ 460,246
+bouton [coupé] @ 485,221
+bouton @ 485,246
+bouton [coupé] @ 510,221
+bouton @ 510,246
+bouton [coupé] @ 535,221
+bouton @ 535,246
+texte « Caisse » @ 96,247
+bouton @ 163,282
+bouton @ 187,282
+bouton @ 211,282
+bouton @ 235,282
+bouton @ 260,282
+bouton @ 285,282
+bouton @ 310,282
+bouton @ 335,282
+bouton @ 360,282
+bouton @ 385,282
+bouton @ 410,282
+bouton @ 435,282
+bouton @ 460,282
+bouton @ 485,282
+bouton @ 510,282
+bouton @ 535,282
+texte « Caisse 2 » @ 96,283
+bouton @ 163,318
+bouton @ 187,318
+bouton @ 211,318
+bouton @ 235,318
+bouton [sélectionné] @ 260,318
+bouton @ 285,318
+bouton @ 310,318
+bouton @ 335,318
+bouton @ 360,318
+bouton @ 385,318
+bouton @ 410,318
+bouton @ 435,318
+bouton [sélectionné] @ 460,318
+bouton @ 485,318
+bouton @ 510,318
+bouton @ 535,318
+texte « Claquement de mains » @ 96,319
+bouton [sélectionné] @ 163,354
+bouton @ 187,354
+bouton [sélectionné] @ 211,354
+bouton @ 235,354
+bouton [sélectionné] @ 260,354
+bouton @ 285,354
+bouton [sélectionné] @ 310,354
+bouton @ 335,354
+bouton [sélectionné] @ 360,354
+bouton @ 385,354
+bouton [sélectionné] @ 410,354
+bouton @ 435,354
+bouton [sélectionné] @ 460,354
+bouton @ 485,354
+bouton [sélectionné] @ 510,354
+bouton @ 535,354
+texte « Charley » @ 96,355
+bouton @ 163,390
+bouton @ 187,390
+bouton @ 211,390
+bouton @ 235,390
+bouton @ 260,390
+bouton @ 285,390
+bouton @ 310,390
+bouton @ 335,390
+bouton @ 360,390
+bouton @ 385,390
+bouton @ 410,390
+bouton @ 435,390
+bouton @ 460,390
+bouton @ 485,390
+bouton @ 510,390
+bouton @ 535,390
+texte « Charley ouvert » @ 96,391
+bouton @ 163,426
+bouton @ 187,426
+bouton @ 211,426
+bouton @ 235,426
+bouton @ 260,426
+bouton @ 285,426
+bouton @ 310,426
+bouton @ 335,426
+bouton @ 360,426
+bouton @ 385,426
+bouton @ 410,426
+bouton @ 435,426
+bouton @ 460,426
+bouton @ 485,426
+bouton @ 510,426
+bouton @ 535,426
+texte « Tom grave » @ 96,427
+bouton @ 163,462
+bouton @ 187,462
+bouton @ 211,462
+bouton @ 235,462
+bouton @ 260,462
+bouton @ 285,462
+bouton @ 310,462
+bouton @ 335,462
+bouton @ 360,462
+bouton @ 385,462
+bouton @ 410,462
+bouton @ 435,462
+bouton @ 460,462
+bouton @ 485,462
+bouton @ 510,462
+bouton @ 535,462
+texte « Tom médium » @ 96,463
+bouton @ 163,498
+bouton @ 187,498
+bouton @ 211,498
+bouton @ 235,498
+bouton @ 260,498
+bouton @ 285,498
+bouton @ 310,498
+bouton @ 335,498
+bouton @ 360,498
+bouton @ 385,498
+bouton @ 410,498
+bouton @ 435,498
+bouton @ 460,498
+bouton @ 485,498
+bouton @ 510,498
+bouton @ 535,498
+texte « Tom aigu » @ 96,499
+bouton @ 163,534
+bouton @ 187,534
+bouton @ 211,534
+bouton @ 235,534
+bouton @ 260,534
+bouton @ 285,534
+bouton @ 310,534
+bouton @ 335,534
+bouton @ 360,534
+bouton @ 385,534
+bouton @ 410,534
+bouton @ 435,534
+bouton @ 460,534
+bouton @ 485,534
+bouton @ 510,534
+bouton @ 535,534
+texte « Bord de caisse » @ 96,535
+texte « Les effets Chapitre 13/15 · Fait · Facile » @ 207,600
+icône (liste) « Chapitres » @ 444,600
+icône ⌄ @ 531,600
+image (coupe) @ 57,704
+texte « Bravo, chapitre fini ! » @ 194,690
+texte « Exemple passé sans l'écouter. » @ 228,718
+icône ← @ 57,975
+bouton ▶ «  Écouter mon morceau » @ 176,975
+bouton ▶ «  Écouter l'exemple » @ 334,975
+bouton → « Chapitre suivant  » @ 492,975
+icône ↶ « Annuler » @ 69,1062
+image ↷ @ 175,1052
+bouton ▶ « le morceau » @ 288,1062
+texte « 105 Tempo » @ 407,1062
+icône ⋮ « Plus » @ 519,1062
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » [sélectionné] @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

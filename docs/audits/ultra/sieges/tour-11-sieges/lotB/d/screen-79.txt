@@ -1,0 +1,50 @@
+Écran 79 (540x1170)
+icône (dossier ouvert) ✓ @ 137,42
+bouton « Simples » @ 319,42
+icône ● @ 408,42
+bouton ▶ « esta parte » @ 487,42
+bouton « 122 Andamento » @ 90,123
+bouton « ? » @ 495,123
+icône « Parte: A » ▾ @ 89,198
+texte « Hi-hat · Falta 1 casa pontilhada aqui » [coupé] @ 274,260
+bouton « 1 » [état « batida, intensidade 100% »] @ 67,336
+bouton [état « batida, intensidade 100% »] @ 124,336
+bouton [état « vazio »] @ 182,336
+bouton [état « batida, intensidade 100% »] @ 240,336
+bouton « 2 » [état « batida, intensidade 100% »] @ 298,336
+bouton [état « batida, intensidade 100% »] @ 356,336
+bouton [état « vazio »] @ 414,336
+bouton [état « batida, intensidade 100% »] @ 472,336
+bouton « 3 » [état « batida, intensidade 100% »] @ 67,407
+bouton [état « batida, intensidade 100% »] @ 124,407
+bouton [état « vazio »] @ 182,407
+bouton [état « batida, intensidade 100% »] @ 240,407
+bouton « 4 » [état « batida, intensidade 100% »] @ 298,407
+bouton [état « batida, intensidade 100% »] @ 356,407
+bouton [état « vazio »] @ 414,407
+bouton [état « vazia, pontilhada: toque »] @ 472,407
+texte « tudo » @ 214,485
+texte « 1/2 » @ 297,485
+texte « 1/4 » @ 372,485
+texte « Preencher » @ 105,488
+texte « Sua vez: no pad “Hi-hat”, toque nas casas pontilhadas: um tapetinho rápido. » [coupé] @ 270,547
+icône « Continuar lendo » ⌄ @ 270,603
+bouton (doigt qui touche) «   Eu faço » @ 270,675
+bouton ▶ «  Ouvir o exemplo » @ 142,773
+bouton (œil) «  Mostre-me » @ 397,773
+icône ← «  Anterior » @ 112,868
+icône « Próximo  » → @ 427,868
+icône ↶ « Desfazer » @ 57,953
+image ↷ @ 153,940
+bouton ▶ « a música » @ 255,953
+texte « 122 Andamento » @ 376,953
+icône ⋮ « Mais » @ 488,953
+onglet (lignes et note) « Minha música » @ 49,1050
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 160,1050
+onglet (touches de piano) « Teclado » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Compartilhar » @ 491,1050
+texte « ●  REC » @ 308,1140
+texte « ✎  Anotar » @ 406,1140
+texte « ⋯ » @ 492,1140
+texte « Modo comentários » @ 136,1140

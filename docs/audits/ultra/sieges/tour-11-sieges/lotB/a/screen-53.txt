@@ -1,0 +1,43 @@
+Écran 53 (588x1278)
+icône (dossier ouvert) ✓ « House Guardado » @ 183,42
+texte « Pro » @ 394,42
+icône ● @ 466,42
+bouton ▶ « esta parte » @ 540,42
+bouton « 122  BPM » @ 73,114
+icône « Intro 2 comp. 1/96 » ▾ @ 228,114
+bouton (flèches en boucle) [état « desactivado »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+texte « El volumen de las canciones de este estilo (−8 LUFS), medido en el pasaje más fuerte. La salida sube o baja suavemente hasta llegar; la exportación se acerca todo lo que puede sin aplastar el sonido. » [coupé] @ 294,150
+texte « Fundido final » @ 106,184
+bouton « Ninguno » @ 110,247
+bouton « Corto (3 s) » [sélectionné] @ 267,247
+bouton « Largo (8 s) » @ 435,247
+bouton « Avanzado Pista por pista · FLAC · sin limitador · MIDI · 48 kHz · 24 bits » ⌃ @ 294,346
+bouton « ? » @ 269,430
+bouton « Pista por pista » @ 140,445
+bouton « FLAC (sin pérdida, ligero) » [sélectionné] @ 196,526
+bouton « Sin limitador (para masterizar) » [sélectionné] @ 222,607
+texte « En M4A y FLAC, el limitador se queda activo: sin él, los picos se recortarían. Elige WAV para prescindir de él. » @ 294,682
+bouton « Archivo final 48 kHz · 24 bits » ⌃ @ 272,758
+bouton « ? » @ 524,758
+texte « Frecuencia » @ 96,823
+bouton « 44,1 kHz » @ 110,886
+bouton « 48 kHz » [sélectionné] @ 249,886
+bouton « 96 kHz » @ 379,886
+texte « Bits » [coupé] @ 60,944
+bouton (boussole) « Guía  · El kick: sonido, patrón, dónde suena 26 % » ⌃ [état « plegado »] @ 294,990
+icône ↶ « Deshacer » [désactivé] @ 70,1062
+icône ↷ « Rehacer » [désactivé] @ 176,1062
+bouton ▶ « la canción » @ 285,1062
+texte « 122 Tempo » @ 401,1062
+icône (trois points reliés) « Compartir » @ 515,1062
+onglet (ligne brisée et points) « Estructura » @ 54,1158
+onglet (touches de piano) « Sonidos » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Más » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 162,1248

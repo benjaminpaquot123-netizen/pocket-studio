@@ -1,0 +1,30 @@
+Écran 17 (540x1170)
+dessin @ 270,36
+texte « Tonalidade da música » @ 204,120
+texte « Fechar » @ 450,120
+texte « Tom da música: Lá · Dórico » @ 206,224
+texte « Escala » @ 68,300
+bouton « Maior » @ 92,372
+bouton « Menor » @ 244,372
+bouton ✓ « Dórico » [sélectionné] @ 403,372
+bouton « Penta menor » @ 143,453
+bouton « Penta maior » @ 385,453
+bouton « Blues » @ 92,534
+bouton « Frígio » @ 237,534
+bouton « Menor harmônica » @ 180,615
+texte « Tônica » @ 69,686
+bouton « Dó » @ 71,758
+bouton « Dó♯ » @ 182,758
+bouton « Ré » @ 293,758
+bouton « Mi♭ » @ 398,758
+bouton « Mi » @ 69,839
+bouton « Fá » @ 167,839
+bouton « Fá♯ » @ 274,839
+bouton « Sol » @ 386,839
+bouton « Lá♭ » @ 73,920
+bouton ✓ « Lá » [sélectionné] @ 175,920
+bouton « Si♭ » @ 274,920
+bouton « Si » @ 370,920
+image (rond coché) @ 58,1029
+texte « Conseguiu! A cor da música está escolhida. » @ 292,1029
+bouton « Voltar ao tutorial » [coupé] @ 270,1136

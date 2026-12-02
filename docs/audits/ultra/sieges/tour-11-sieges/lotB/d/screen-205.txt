@@ -1,0 +1,42 @@
+Écran 205 (540x1170)
+icône (dossier ouvert) ✓ @ 137,42
+bouton « Simples » @ 319,42
+icône ● @ 408,42
+bouton ▶ « esta parte » @ 487,42
+bouton « 122 Andamento » @ 90,123
+texte « Subida compasso 17/96 » @ 304,123
+bouton « ? » @ 495,123
+icône « Parte: C · Subida » ▾ @ 149,198
+texte « Prato » [coupé] @ 94,249
+bouton « 1 » [coupé, état « vazio »] @ 67,307
+bouton [coupé, état « vazio »] @ 124,307
+bouton [coupé, état « vazio »] @ 182,307
+bouton [coupé, état « vazio »] @ 240,307
+bouton « 2 » [coupé, état « vazio »] @ 298,307
+bouton [coupé, état « vazio »] @ 356,307
+bouton [coupé, état « vazio »] @ 414,307
+bouton [coupé, état « vazio »] @ 472,307
+texte « As transições Capítulo 12/15 · Etapa 2/3 · Fácil » @ 178,401
+icône (liste) « Capítulos » @ 391,402
+icône ⌄ @ 483,402
+texte « Sua vez: toque em “Ir para a parte Drop”. » @ 270,531
+texte « ▸ Por quê? » @ 270,606
+bouton ⊕ «   Ir para a parte “Drop” » @ 270,675
+bouton ▶ «  Ouvir o exemplo » @ 142,773
+bouton (œil) «  Mostre-me » @ 397,773
+icône ← «  Anterior » @ 112,868
+icône « Próximo  » → @ 427,868
+icône ↶ « Desfazer » @ 57,953
+image ↷ @ 153,940
+bouton ▶ « a música » @ 255,953
+texte « 122 Andamento » @ 376,953
+icône ⋮ « Mais » @ 488,953
+onglet (lignes et note) « Minha música » @ 49,1050
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 160,1050
+onglet (touches de piano) « Teclado » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Compartilhar » @ 491,1050
+texte « ●  REC » @ 308,1140
+texte « ✎  Anotar » @ 406,1140
+texte « ⋯ » @ 492,1140
+texte « Modo comentários » @ 136,1140

@@ -1,0 +1,52 @@
+Écran 152 (540x1170)
+icône (dossier ouvert) ✓ @ 137,42
+bouton « Simples » @ 319,42
+icône ● @ 408,42
+bouton ▶ « esta parte » @ 487,42
+bouton « 122 Andamento » @ 90,123
+bouton « ? » @ 495,123
+bouton « Baixo redondo » [coupé] @ 84,204
+bouton « Acordes Piano FM » @ 236,204
+bouton « Melodia Arpejo » ⋮ @ 422,204
+image ← @ 10,205
+image → @ 529,205
+icône « Parte: A » ▾ @ 89,283
+bouton « Melodia · compasso 2/8 Faltam tocar 6 notas pontilhadas » @ 270,376
+texte « comp. » @ 69,458
+bouton « 2 » @ 297,466
+dessin [coupé] @ 69,502
+dessin @ 69,510
+dessin @ 69,520
+dessin @ 69,530
+dessin @ 69,540
+dessin @ 69,550
+dessin @ 69,560
+dessin @ 69,570
+dessin @ 69,580
+dessin @ 69,590
+dessin @ 69,600
+dessin @ 69,610
+dessin @ 69,620
+dessin @ 69,630
+dessin @ 69,640
+dessin @ 69,650
+dessin [coupé] @ 69,656
+dessin [coupé] @ 297,578
+texte « O loopzinho Capítulo 7/15 · Etapa 2/2 · Fácil » @ 178,726
+icône (liste) « Capítulos » @ 391,727
+icône ⌃ @ 483,727
+icône « Sua vez: escreva as 8 notas do compasso 2. Ler » ⌃ @ 270,857
+icône ↶ « Desfazer » @ 57,953
+image ↷ @ 153,940
+bouton ▶ « a música » @ 255,953
+texte « 122 Andamento » @ 376,953
+icône ⋮ « Mais » @ 488,953
+onglet (lignes et note) « Minha música » @ 49,1050
+onglet (quatre carrés) « Ritmo » @ 160,1050
+onglet (touches de piano) « Teclado » [sélectionné] @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Compartilhar » @ 491,1050
+texte « ●  REC » @ 308,1140
+texte « ✎  Anotar » @ 406,1140
+texte « ⋯ » @ 492,1140
+texte « Modo comentários » @ 136,1140

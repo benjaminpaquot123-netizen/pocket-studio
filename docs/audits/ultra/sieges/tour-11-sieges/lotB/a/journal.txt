@@ -1,0 +1,384 @@
+#0 SIEGE lang=es device=phone font=100 mode=pro theme=- fresh=non gestes.max=200 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=10.9 simule_s=2.4 jvm_s=26.4 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE c7c42095ea | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 294 499
+#1 DOIGT launch_new « Nueva canción »
+#2 ROUTE dialogue:new_project | MODE pro | EMPREINTE 34ca75665c | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 236 636
+#2 DOIGT one_touch_house « House »
+#3 ROUTE dialogue:mode_step | MODE pro | EMPREINTE ca270cfdd5 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 294 1161
+#3 DOIGT mode_card_pro « Pro »
+#4 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE de31b3eb16 | project=p-859f66dc no tuto
+#4 SON Son : le morceau joue (partie « F »).
+#4 LAYOUT CONTRAST « Seguir » 4.06:1 (needs 4.5:1, 14 sp)
+#4 LAYOUT TARGET « Sonido de Batería Silenciar Batería activado » 40 x 22 dp (touch 48 x 48)
+#4 LAYOUT TARGET « Escuchar solo la pista Batería desactivado » 40 x 22 dp (touch 48 x 48)
+#4 LAYOUT TARGET « Sonido de Bajo Silenciar Bajo activado » 40 x 22 dp (touch 48 x 48)
+#4 LAYOUT TARGET « Escuchar solo la pista Bajo desactivado » 40 x 22 dp (touch 48 x 48)
+#4 LAYOUT TARGET « Sonido de Piano Silenciar Piano activado » 40 x 22 dp (touch 48 x 48)
+#4 LAYOUT TARGET « Escuchar solo la pista Piano desactivado » 40 x 22 dp (touch 48 x 48)
+#4 > touche 515 1062
+#4 DOIGT thumb_share « Compartir mi canción »
+#4 DIALOGUE 1.6 s
+#5 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE e551d86433 | project=p-859f66dc no tuto
+#5 SON Son : le morceau joue (partie « F »).
+#5 LAYOUT OVERLAP « ¿Listo para compartir? » over the touchable « Cerrar hoja » (235 x 28 dp)
+#5 LAYOUT OVERLAP « ↓ Más abajo » over the touchable « Cerrar hoja » (68 x 17 dp)
+#5 LAYOUT OVERLAP « Nombre de la canción » over the touchable « Cerrar hoja » (133 x 18 dp)
+#5 LAYOUT OVERLAP « 3:09 » over the touchable « Cerrar hoja » (48 x 27 dp)
+#5 LAYOUT OVERLAP « 9 partes (con repeticiones: 19) » over the touchable « Cerrar hoja » (109 x 40 dp)
+#5 LAYOUT OVERLAP « Volumen: −8,0, el volumen habitual de tu estilo » over the touchable « Cerrar hoja » (212 x 36 dp)
+#5 LAYOUT OVERLAP « detalles » over the touchable « Cerrar hoja » (43 x 9 dp)
+#5 LAYOUT OVERLAP « ? » over the touchable « Cerrar hoja » (7 x 15 dp)
+#5 LAYOUT OVERLAP «  Detener » over the touchable « Cerrar hoja » (57 x 20 dp)
+#5 LAYOUT OVERLAP « Renombrar también la canción » over the touchable « Cerrar hoja » (201 x 20 dp)
+#5 LAYOUT OVERLAP « Volumen objetivo » over the touchable « Cerrar hoja » (114 x 20 dp)
+#5 LAYOUT OVERLAP « Streaming » over the touchable « Cerrar hoja » (70 x 20 dp)
+#5 LAYOUT OVERLAP « Club » over the touchable « Cerrar hoja » (32 x 20 dp)
+#5 LAYOUT OVERLAP « Auto (estilo) » over the touchable « Cerrar hoja » (84 x 20 dp)
+#5 LAYOUT OVERLAP « Todo listo: ningún solo olvidado, ninguna pista silenciada. » over the touchable « Cerrar hoja » (307 x 40 dp)
+#5 LAYOUT OVERLAP «   Vídeo para redes sociales · 30 s » over the touchable « Cerrar hoja » (195 x 20 dp)
+#5 LAYOUT OVERLAP « Más archivos » over the touchable « Cerrar hoja » (90 x 20 dp)
+#5 LAYOUT OVERLAP « M4A · para compartir » over the touchable « Cerrar hoja » (144 x 20 dp)
+#5 LAYOUT OVERLAP « WAV · calidad máx. » over the touchable « Cerrar hoja » (131 x 20 dp)
+#5 LAYOUT OVERLAP «   Compartir » over the touchable « Cerrar hoja » (88 x 24 dp)
+#5 LAYOUT OVERLAP « Mis archivos » over the touchable « Cerrar hoja » (86 x 20 dp)
+#5 LAYOUT OVERLAP « Encontrar y compartir: M4A, WAV, vídeo, .zip » over the touchable « Cerrar hoja » (205 x 36 dp)
+#5 > touche 269 426
+#5 DOIGT share_details « detalles »
+#5 DIALOGUE 0.4 s
+#6 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 870857358d | project=p-859f66dc no tuto
+#6 SON Son : le morceau joue (partie « F »).
+#6 LAYOUT OVERLAP « ocultar » over the touchable « Cerrar hoja » (37 x 9 dp)
+#6 LAYOUT OVERLAP « Medido durante la escucha: −13,2 LUFS · pico −9,4 dBTP » over the touchable « Cerrar hoja » (199 x 28 dp)
+#6 > touche 273 474
+#6 DOIGT share_details « ocultar »
+#6 DIALOGUE 0.3 s
+#7 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE e551d86433 | project=p-859f66dc no tuto
+#7 SON Son : le morceau joue (partie « F »).
+#7 > touche 536 936
+#7 DOIGT help_WAV, FLAC, M4A « ¿Qué es “WAV, FLAC, M4A”? »
+#7 AIDE help_WAV
+#7 DIALOGUE 0.3 s
+#8 ROUTE dialogue:« WAV, FLAC, M4A » | MODE pro | EMPREINTE edeb0d8d38 | project=p-859f66dc no tuto
+#8 SON Son : le morceau joue (partie « F »).
+#8 LAYOUT CONTRAST « Entendido » 4.44:1 (needs 4.5:1, 14 sp)
+#8 > touche 481 753
+#8 DOIGT #1573 « Entendido »
+#8 DIALOGUE 0.3 s
+#9 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 08b5c3302f | project=p-859f66dc no tuto
+#9 SON Son : le morceau joue (partie « G »).
+#9 > touche 272 936
+#9 DOIGT share_other « Más archivos »
+#9 DIALOGUE 1.3 s
+#10 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE e385138946 | project=p-859f66dc no tuto
+#10 SON Son : le morceau joue (partie « G »).
+#10 LAYOUT CUT «  · El kick: sonido, patrón, dónde suena » ellipsized (« … »)
+#10 > glisse 294 850 294 300
+#10 DOIGT export_target_AUTO « Auto (House) · −8 LUFS »
+#11 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 50ce1dd8dd | project=p-859f66dc no tuto
+#11 SON Son : le morceau joue (partie « G »).
+#11 LAYOUT OVERLAP « Unas diez veces más ligero, lo leen todos los dispositivos: para compartir. » over the touchable « Tempo: 122 BPM Cambiar el tempo » (63 x 4 dp)
+#11 LAYOUT OVERLAP « Unas diez veces más ligero, lo leen todos los dispositivos: para compartir. » over the touchable « Tocar desde una parte » (119 x 4 dp)
+#11 LAYOUT OVERLAP « Unas diez veces más ligero, lo leen todos los dispositivos: para compartir. » over the touchable « Repetir la parte en vez de tocar la canc » (16 x 4 dp)
+#11 > touche 294 694
+#11 DOIGT export_advanced « Avanzado »
+#12 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 074579b039 | project=p-859f66dc no tuto
+#12 SON Son : le morceau joue (partie « G »).
+#12 LAYOUT CONTRAST « Pista por pista · FLAC · MIDI · 48 kHz · 256 kb/s » 3.96:1 (needs 4.5:1, 13 sp)
+#12 > touche 140 780
+#12 DOIGT export_what_Stems « Pista por pista »
+#13 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE cdcbb9c737 | project=p-859f66dc no tuto
+#13 SON Son : le morceau joue (partie « C »).
+#13 > touche 269 404
+#13 DOIGT help_Pista por pista « ¿Qué es “Pista por pista”? »
+#13 AIDE help_Pista
+#14 ROUTE dialogue:« Pista por pista » | MODE pro | EMPREINTE 21b1eae97f | project=p-859f66dc no tuto
+#14 SON Son : le morceau joue (partie « C »).
+#14 LAYOUT CONTRAST « Entendido » 2.41:1 (needs 4.5:1, 14 sp)
+#14 > touche 481 753
+#14 DOIGT #3905 « Entendido »
+#15 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 59c909df38 | project=p-859f66dc no tuto
+#15 SON Son : le morceau joue (partie « C »).
+#15 > touche 165 182
+#15 DOIGT console_pads «  Efectos del pad »
+#16 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 62f98c8562 | project=p-859f66dc no tuto
+#16 SON Son : le morceau joue (partie « C »).
+#16 > touche 524 759
+#16 DOIGT help_Archivo final « ¿Qué es “Archivo final”? »
+#16 AIDE help_Archivo
+#17 ROUTE dialogue:« Archivo final » | MODE pro | EMPREINTE 6151c4dee2 | project=p-859f66dc no tuto
+#17 SON Son : le morceau joue (partie « C »).
+#17 > touche 481 753
+#17 DOIGT #3939 « Entendido »
+#18 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE ba1d4cbb0e | project=p-859f66dc no tuto
+#18 SON Son : le morceau joue (partie « C »).
+#18 > touche 272 759
+#18 DOIGT export_final « Archivo final »
+#19 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 734268e851 | project=p-859f66dc no tuto
+#19 SON Son : le morceau joue (partie « C »).
+#19 LAYOUT CONTRAST « 48 kHz · 32 bits flotantes » 3.90:1 (needs 4.5:1, 13 sp)
+#19 > glisse 294 900 294 300
+#19 DOIGT export_rate_48000 « 48 kHz »
+#20 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 4cba5b9e81 | project=p-859f66dc no tuto
+#20 SON Son : le morceau joue (partie « C »).
+#20 LAYOUT OVERLAP « Archivo final » over the touchable « Tempo: 122 BPM Cambiar el tempo » (51 x 4 dp)
+#20 LAYOUT OVERLAP « Archivo final » over the touchable « Tocar desde una parte » (28 x 4 dp)
+#20 > touche 482 575
+#20 DOIGT help_Con o sin los envíos « ¿Qué es “Con o sin los envíos”? »
+#20 AIDE help_Con
+#21 ROUTE dialogue:« Con o sin los envíos » | MODE pro | EMPREINTE 4d01571ecd | project=p-859f66dc no tuto
+#21 SON Son : le morceau joue (partie « C »).
+#21 > touche 481 738
+#21 DOIGT #4038 « Entendido »
+#22 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE a9657892e6 | project=p-859f66dc no tuto
+#22 SON Son : le morceau joue (partie « H »).
+#22 > glisse 294 900 294 400
+#22 DOIGT rien (texte « Título, tempo y tonalidad vienen del pro »)
+#23 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 7bd1fe6f2c | project=p-859f66dc no tuto
+#23 SON Son : le morceau joue (partie « H »).
+#23 LAYOUT OVERLAP « Una selección » over the touchable « Tempo: 122 BPM Cambiar el tempo » (47 x 4 dp)
+#23 LAYOUT OVERLAP « Una selección » over the touchable « Tocar desde una parte » (43 x 4 dp)
+#23 > touche 294 780
+#23 DOIGT export « Crear un archivo por pista »
+#24 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 746ea98145 | project=p-859f66dc no tuto
+#24 SON Son : le morceau joue (partie « H ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#24 > attends 60
+#25 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE e76b3a99d4 | project=p-859f66dc no tuto
+#25 SON Son : le morceau joue (partie « G ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#25 > attends 120
+#26 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 3cd43f5977 | project=p-859f66dc no tuto
+#26 SON Son : le morceau joue (partie « I ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#26 > attends 240
+#27 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE bc129cb090 | project=p-859f66dc no tuto
+#27 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#27 > attends 400
+#28 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 68866afb02 | project=p-859f66dc no tuto
+#28 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#28 > attends 500
+#29 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE ef38824e6c | project=p-859f66dc no tuto
+#29 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#29 > attends 500
+#30 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 5a594f62d2 | project=p-859f66dc no tuto
+#30 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#30 > attends 300
+#31 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE bb8ef4a8a7 | project=p-859f66dc no tuto
+#31 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#31 > attends 500
+#32 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 687366931f | project=p-859f66dc no tuto
+#32 SON Son : rien ne joue.
+#32 LAYOUT CUT « Guardado en Música › BenStudio: House-01-batería-20261202-143822.wav, House-02-sinte-20261202-143824.wav, House-03-piste2-piano-20261202-143825.wav, House-04-piste3-lead-20261202-143828.wav, House-05-piste4-doublure-20261202-143831.wav, House-06-piste5-souffle-montant-20261202-143834.wav, House-07-piste6-voix-20261202-143837.wav, House-08-piste7-sub-drop-20261202-143839.wav » a word split over two lines
+#32 LAYOUT OVERLAP « Todas las pistas duran lo mismo y empiezan al principio: puestas en otro programa, devuelven la mezcla. » over the touchable « Tempo: 122 BPM Cambiar el tempo » (63 x 4 dp)
+#32 LAYOUT OVERLAP « Todas las pistas duran lo mismo y empiezan al principio: puestas en otro programa, devuelven la mezcla. » over the touchable « Tocar desde una parte » (109 x 4 dp)
+#32 LAYOUT OVERLAP « Todas las pistas duran lo mismo y empiezan al principio: puestas en otro programa, devuelven la mezcla. » over the touchable « Repetir la parte en vez de tocar la canc » (45 x 4 dp)
+#32 > glisse 294 850 294 450
+#32 DOIGT rien (texte « Guardado en Música › BenStudio: House-01 »)
+#33 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE d8e1c6e701 | project=p-859f66dc no tuto
+#33 SON Son : rien ne joue.
+#33 LAYOUT OVERLAP « Artista » over the touchable « Tempo: 122 BPM Cambiar el tempo » (47 x 4 dp)
+#33 > touche 272 870
+#33 DOIGT export_my_exports « Mis archivos »
+#34 ROUTE dialogue:my_exports | MODE pro | EMPREINTE d145b398c2 | project=p-859f66dc no tuto
+#34 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#34 LAYOUT CONTRAST « 2 dic 2026, 14:38 · 1 KB » 1.20:1 (needs 4.5:1, 13 sp)
+#34 LAYOUT CONTRAST « House-03-piste2-piano-20261202-
+143825.wav » 1.80:1 (needs 4.5:1, 14 sp)
+#34 LAYOUT CONTRAST « Cerrar » 1.58:1 (needs 4.5:1, 14 sp)
+#34 > glisse 250 900 250 450
+#34 DOIGT rien
+#35 ROUTE dialogue:my_exports | MODE pro | EMPREINTE 4de71626b5 | project=p-859f66dc no tuto
+#35 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#35 LAYOUT CONTRAST « House-07-piste6-voix-20261202-
+143837.wav » 1.77:1 (needs 4.5:1, 14 sp)
+#35 LAYOUT CONTRAST « Compartir » 1.20:1 (needs 4.5:1, 14 sp)
+#35 LAYOUT CONTRAST « 2 dic 2026, 14:38 · 1 KB » 1.80:1 (needs 4.5:1, 13 sp)
+#35 LAYOUT CONTRAST « Cerrar » 1.22:1 (needs 4.5:1, 14 sp)
+#35 > touche 501 1023
+#35 DOIGT my_exports_close « Cerrar »
+#36 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE d8e1c6e701 | project=p-859f66dc no tuto
+#36 SON Son : rien ne joue.
+#36 > touche 54 1158
+#36 DOIGT tab_Structure « Estructura »
+#37 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE a419d185eb | project=p-859f66dc no tuto
+#37 SON Son : rien ne joue.
+#37 > glisse 60 850 60 350
+#37 DOIGT timeline_lane_3 « Filtro Corte »
+#38 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 460c8eef81 | project=p-859f66dc no tuto
+#38 SON Son : rien ne joue.
+#38 LAYOUT TARGET « Sonido de Lead Silenciar Lead activado » 40 x 22 dp (touch 48 x 48)
+#38 LAYOUT TARGET « Escuchar solo la pista Lead desactivado » 40 x 22 dp (touch 48 x 48)
+#38 LAYOUT TARGET « Sonido de Doublure Silenciar Doublure activado » 40 x 22 dp (touch 48 x 48)
+#38 LAYOUT TARGET « Escuchar solo la pista Doublure desactivado » 40 x 22 dp (touch 48 x 48)
+#38 LAYOUT TARGET « Sonido de Riser Silenciar Riser activado » 40 x 22 dp (touch 48 x 48)
+#38 LAYOUT TARGET « Escuchar solo la pista Riser desactivado » 40 x 22 dp (touch 48 x 48)
+#38 > glisse 60 850 60 350
+#38 DOIGT timeline_mute_inst:3 « Sonido de Doublure »
+#39 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 0e0165f44e | project=p-859f66dc no tuto
+#39 SON Son : rien ne joue.
+#39 LAYOUT CUT « Volumen · Salida general » ellipsized (« … »)
+#39 LAYOUT TARGET « Sonido de Voz Silenciar Voz activado » 40 x 22 dp (touch 48 x 48)
+#39 LAYOUT TARGET « Escuchar solo la pista Voz desactivado » 40 x 22 dp (touch 48 x 48)
+#39 LAYOUT TARGET « Sonido de Sub drop Silenciar Sub drop activado » 40 x 22 dp (touch 48 x 48)
+#39 LAYOUT TARGET « Escuchar solo la pista Sub drop desactivado » 40 x 22 dp (touch 48 x 48)
+#39 > touche 294 1158
+#39 DOIGT tab_Mix « Mix »
+#40 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 90f03bc97c | project=p-859f66dc no tuto
+#40 SON Son : rien ne joue.
+#40 LAYOUT CONTRAST « ? » 3.93:1 (needs 4.5:1, 12 sp)
+#40 > glisse 500 600 60 600
+#40 DOIGT rien
+#41 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 16b5a6f230 | project=p-859f66dc no tuto
+#41 SON Son : rien ne joue.
+#41 LAYOUT CONTRAST « Piano » 3.40:1 (needs 4.5:1, 13 sp)
+#41 LAYOUT CONTRAST « +0,0 » 3.39:1 (needs 4.5:1, 12 sp)
+#41 LAYOUT CONTRAST « 1 » 4.39:1 (needs 4.5:1, 12 sp)
+#41 LAYOUT CONTRAST « +0,0 » 4.27:1 (needs 4.5:1, 12 sp)
+#41 LAYOUT CONTRAST « 1 » 2.00:1 (needs 4.5:1, 12 sp)
+#41 > glisse 500 600 60 600
+#41 DOIGT volume_9 « Volumen de Voz »
+#42 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 5b19e50c45 | project=p-859f66dc no tuto
+#42 SON Son : rien ne joue.
+#42 LAYOUT CONTRAST « +0,0 » 3.36:1 (needs 4.5:1, 12 sp)
+#42 LAYOUT CONTRAST « 1 » 2.49:1 (needs 4.5:1, 12 sp)
+#42 > touche 515 1062
+#42 DOIGT thumb_share « Compartir mi canción »
+#42 DIALOGUE 0.3 s
+#43 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 46682b37fa | project=p-859f66dc no tuto
+#43 SON Son : rien ne joue.
+#43 LAYOUT OVERLAP « Volumen: −8,0, el volumen habitual de tu estilo » over the touchable « Cerrar hoja » (160 x 36 dp)
+#43 LAYOUT OVERLAP «  Escuchar » over the touchable « Cerrar hoja » (67 x 20 dp)
+#43 > touche 272 936
+#43 DOIGT share_other « Más archivos »
+#43 DIALOGUE 0.2 s
+#44 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE e79363caba | project=p-859f66dc no tuto
+#44 SON Son : rien ne joue.
+#44 > touche 196 940
+#44 DOIGT export_format_Flac « FLAC (sin pérdida, ligero) »
+#45 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE e66e191fbb | project=p-859f66dc no tuto
+#45 SON Son : rien ne joue.
+#45 > glisse 294 850 294 400
+#45 DOIGT rien
+#46 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 081684b70d | project=p-859f66dc no tuto
+#46 SON Son : rien ne joue.
+#46 > glisse 294 900 294 350
+#46 DOIGT export_rate_48000 « 48 kHz »
+#47 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 14bac1a86b | project=p-859f66dc no tuto
+#47 SON Son : rien ne joue.
+#47 LAYOUT OVERLAP « En M4A y FLAC, el limitador se queda activo: sin él, los picos se recortarían. Elige WAV para prescindir de él. » over the touchable « Tempo: 122 BPM Cambiar el tempo » (63 x 4 dp)
+#47 LAYOUT OVERLAP « En M4A y FLAC, el limitador se queda activo: sin él, los picos se recortarían. Elige WAV para prescindir de él. » over the touchable « Tocar desde una parte » (109 x 4 dp)
+#47 LAYOUT OVERLAP « En M4A y FLAC, el limitador se queda activo: sin él, los picos se recortarían. Elige WAV para prescindir de él. » over the touchable « Repetir la parte en vez de tocar la canc » (48 x 4 dp)
+#47 LAYOUT OVERLAP « En M4A y FLAC, el limitador se queda activo: sin él, los picos se recortarían. Elige WAV para prescindir de él. » over the touchable « Etiquetar la pantalla » (21 x 4 dp)
+#47 > glisse 294 400 294 900
+#47 DOIGT rien
+#48 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 31275bf2c0 | project=p-859f66dc no tuto
+#48 SON Son : rien ne joue.
+#48 LAYOUT OVERLAP « WAV · calidad máx. » over the touchable « Tempo: 122 BPM Cambiar el tempo » (47 x 4 dp)
+#48 LAYOUT OVERLAP « WAV · calidad máx. » over the touchable « Tocar desde una parte » (78 x 4 dp)
+#48 LAYOUT CONTRAST « 16 bits » 2.11:1 (needs 4.5:1, 14 sp)
+#48 LAYOUT CONTRAST « 24 bits » 1.47:1 (needs 4.5:1, 14 sp)
+#48 > touche 140 395
+#48 DOIGT export_what_Stems « Pista por pista »
+#49 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 9a455b4953 | project=p-859f66dc no tuto
+#49 SON Son : rien ne joue.
+#49 LAYOUT OVERLAP « FLAC: exactamente la misma calidad que el WAV, mucho más ligero (a menudo la mitad). » over the touchable « Tempo: 122 BPM Cambiar el tempo » (63 x 4 dp)
+#49 LAYOUT OVERLAP « FLAC: exactamente la misma calidad que el WAV, mucho más ligero (a menudo la mitad). » over the touchable « Tocar desde una parte » (109 x 4 dp)
+#49 LAYOUT OVERLAP « FLAC: exactamente la misma calidad que el WAV, mucho más ligero (a menudo la mitad). » over the touchable « Repetir la parte en vez de tocar la canc » (44 x 4 dp)
+#49 LAYOUT CONTRAST « Pista por pista » 4.32:1 (needs 4.5:1, 14 sp)
+#49 > touche 222 918
+#49 DOIGT export_no_limiter « Sin limitador (para masterizar) »
+#50 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE d84de979b0 | project=p-859f66dc no tuto
+#50 SON Son : rien ne joue.
+#50 > glisse 294 900 294 400
+#50 DOIGT rien
+#51 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE dc2d0e4a55 | project=p-859f66dc no tuto
+#51 SON Son : rien ne joue.
+#51 > glisse 294 900 294 350
+#51 DOIGT rien
+#52 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 82abf97b40 | project=p-859f66dc no tuto
+#52 SON Son : rien ne joue.
+#52 LAYOUT OVERLAP « Frecuencia » over the touchable « Tempo: 122 BPM Cambiar el tempo » (63 x 4 dp)
+#52 > glisse 294 300 294 1000
+#52 DOIGT rien
+#53 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE a9e821997b | project=p-859f66dc no tuto
+#53 SON Son : rien ne joue.
+#53 LAYOUT OVERLAP « El volumen de las canciones de este estilo (−8 LUFS), medido en el pasaje más fuerte. La salida sube o baja suavemente hasta llegar; la exportación se acerca todo lo que puede sin aplastar el sonido. » over the touchable « Tempo: 122 BPM Cambiar el tempo » (63 x 4 dp)
+#53 LAYOUT OVERLAP « El volumen de las canciones de este estilo (−8 LUFS), medido en el pasaje más fuerte. La salida sube o baja suavemente hasta llegar; la exportación se acerca todo lo que puede sin aplastar el sonido. » over the touchable « Tocar desde una parte » (109 x 4 dp)
+#53 LAYOUT OVERLAP « El volumen de las canciones de este estilo (−8 LUFS), medido en el pasaje más fuerte. La salida sube o baja suavemente hasta llegar; la exportación se acerca todo lo que puede sin aplastar el sonido. » over the touchable « Repetir la parte en vez de tocar la canc » (48 x 4 dp)
+#53 LAYOUT OVERLAP « El volumen de las canciones de este estilo (−8 LUFS), medido en el pasaje más fuerte. La salida sube o baja suavemente hasta llegar; la exportación se acerca todo lo que puede sin aplastar el sonido. » over the touchable « Etiquetar la pantalla » (25 x 4 dp)
+#53 > touche 140 445
+#53 DOIGT export_what_Stems « Pista por pista »
+#54 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE ea8ffa1335 | project=p-859f66dc no tuto
+#54 SON Son : rien ne joue.
+#54 LAYOUT OVERLAP « FLAC (sin pérdida, ligero) » over the touchable « Tempo: 122 BPM Cambiar el tempo » (47 x 4 dp)
+#54 LAYOUT OVERLAP « FLAC (sin pérdida, ligero) » over the touchable « Tocar desde una parte » (109 x 4 dp)
+#54 > touche 247 915
+#54 DOIGT export_stems_dry « Sin los envíos (reverb y eco aparte) »
+#55 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 0b0216f6c2 | project=p-859f66dc no tuto
+#55 SON Son : rien ne joue.
+#55 > glisse 294 900 294 350
+#55 DOIGT export_stems_dry « Sin los envíos (reverb y eco aparte) »
+#56 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 742ffcfc37 | project=p-859f66dc no tuto
+#56 SON Son : rien ne joue.
+#56 LAYOUT OVERLAP « Rango exportado » over the touchable « Tempo: 122 BPM Cambiar el tempo » (63 x 4 dp)
+#56 LAYOUT OVERLAP « Rango exportado » over the touchable « Tocar desde una parte » (45 x 4 dp)
+#56 > touche 294 924
+#56 DOIGT export « Crear un archivo por pista »
+#57 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 454f4cae0d | project=p-859f66dc no tuto
+#57 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#57 > attends 550
+#58 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE d07186ba97 | project=p-859f66dc no tuto
+#58 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#58 > attends 580
+#59 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 60eb9124f5 | project=p-859f66dc no tuto
+#59 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#59 > attends 590
+#60 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 645f555ba2 | project=p-859f66dc no tuto
+#60 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#60 > attends 590
+#61 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 5921df7691 | project=p-859f66dc no tuto
+#61 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#61 > attends 590
+#62 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 783118188a | project=p-859f66dc no tuto
+#62 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#62 > attends 590
+#63 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE f5906ffebd | project=p-859f66dc no tuto
+#63 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#63 > attends 590
+#64 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 3e1e7918f5 | project=p-859f66dc no tuto
+#64 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#64 > attends 590
+#65 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE f53eb94f25 | project=p-859f66dc no tuto
+#65 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#65 > attends 590
+#66 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 2f4550542c | project=p-859f66dc no tuto
+#66 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#66 > attends 590
+#67 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE cd61eb6da8 | project=p-859f66dc no tuto
+#67 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#67 > attends 590
+#68 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 5d55aa6b78 | project=p-859f66dc no tuto
+#68 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#68 > attends 590
+#69 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 63d98d8bba | project=p-859f66dc no tuto
+#69 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#69 > attends 590
+#70 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE f2444449c7 | project=p-859f66dc no tuto
+#70 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#70 > attends 590
+#71 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 0f47dda158 | project=p-859f66dc no tuto
+#71 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#71 > attends 590
+#72 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 751995c203 | project=p-859f66dc no tuto
+#72 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#72 > attends 300
+#73 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE e6a1590f6e | project=p-859f66dc no tuto
+#73 SON Son : rien ne joue.
+#73 LAYOUT CUT « Guardado en Música › BenStudio: House-01-batería-20261202-144022.flac, House-02-sinte-20261202-144025.flac, House-03-piste2-piano-20261202-144029.flac, House-04-piste3-lead-20261202-144032.flac, House-05-piste4-doublure-20261202-144034.flac, House-06-piste5-souffle-montant-20261202-144036.flac, House-07-piste6-voix-20261202-144038.flac, House-08-piste7-sub-drop-20261202-144041.flac, House-09-reverb-20261202-144043.flac, House-10-eco-20261202-144045.flac » a word split over two lines
+#73 > fin
+#73 BENCH-VERDICT ok where=seat.fin
+#73 FIN : fin

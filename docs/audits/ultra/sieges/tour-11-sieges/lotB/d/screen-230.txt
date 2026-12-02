@@ -1,0 +1,33 @@
+Écran 230 (540x1170)
+icône (dossier ouvert) ✓ @ 137,42
+bouton « Simples » @ 319,42
+icône ● @ 408,42
+bouton ▶ « esta parte » @ 487,42
+bouton « 122 Andamento » @ 90,123
+texte « Drop 2 compasso 65/96 » @ 304,123
+bouton « ? » @ 495,123
+bouton « M4A · para compartilhar » [sélectionné] @ 220,188
+texte « Compartilhe sua música Quase lá! · Fácil » @ 178,285
+icône (liste) « Capítulos » @ 391,285
+icône ⌄ @ 483,285
+texte « Quase lá! » @ 89,394
+bouton ▶ «  Ouvir minha música » @ 270,462
+texte « Faltam 3 etapas. Toque numa delas para ir até lá: » @ 270,548
+bouton « Capítulo 5/15 · O baixo Sua vez: toque nas notas pontilhadas do compasso 1 (Lá grave, Lá agudo). » → @ 270,645
+bouton « Capítulo 5/15 · O baixo Sua vez: escreva o compasso 4: Ré como o compasso 3, depois Mi e Sol para voltar para Lá. » → @ 270,749
+bouton → « Capítulo 6/15 · O piano Sua vez: faça os compassos 3 e 4: outro acorde, o de Ré. » [coupé] @ 270,814
+bouton ← «  Voltar à etapa » @ 270,868
+icône ↶ « Desfazer » @ 57,953
+image ↷ @ 153,940
+bouton ▶ « a música » @ 255,953
+texte « 122 Andamento » @ 376,953
+icône ⋮ « Mais » @ 488,953
+onglet (lignes et note) « Minha música » @ 49,1050
+onglet (quatre carrés) « Ritmo » @ 160,1050
+onglet (touches de piano) « Teclado » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Compartilhar » [sélectionné] @ 491,1050
+texte « ●  REC » @ 308,1140
+texte « ✎  Anotar » @ 406,1140
+texte « ⋯ » @ 492,1140
+texte « Modo comentários » @ 136,1140

@@ -1,0 +1,49 @@
+Écran 9 (900x1509)
+icône (dossier ouvert) ✓ « Pop Sauvegardé » @ 319,42
+bouton « Simple » @ 680,42
+icône ● @ 768,42
+bouton ▶ « cette partie » @ 847,42
+bouton « 116  Tempo » @ 83,114
+icône « Pré-refrain mesure 14/100 » ▾ @ 269,114
+bouton « ? » @ 855,114
+titre « MES PISTES » [état « Déplié »] @ 128,204
+texte « Touche le nom d'une piste pour changer son son ; ▶ pour l'écouter seule. » @ 375,247
+bouton « Batterie Changer le son » › @ 300,315
+bouton ▶ « Écouter seule » @ 672,315
+icône (curseurs) @ 822,315
+bouton « Basse Changer le son » › [coupé] @ 300,412
+bouton ▶ « Écouter seule » [coupé] @ 672,415
+icône (curseurs) [coupé] @ 822,418
+image ✓ @ 33,382
+texte « Annuler » @ 817,388
+texte « Nouveau son : Cloche » @ 413,388
+bouton (boussole) « Guide  · Enregistre une mélodie 21 % » ⌄ [état « ouvert »] @ 450,478
+texte « POUR COMMENCER » @ 450,556
+texte « Enregistre une mélodie » @ 226,601
+texte « Touche « ● Enregistrer ma mélodie » et joue quelques notes : le clavier reste dans la gamme, aucune fausse note. » @ 450,664
+texte « → » @ 61,730
+texte « À toi : touche « Ouvrir le clavier ». » @ 277,727
+bouton « ↗ Ouvrir le clavier » @ 450,799
+texte « VOIR LE RÉGLAGE » @ 129,868
+texte « ↗ Voir les notes » @ 450,928
+texte « Le mot : Gamme Les notes qui vont bien ensemble dans un morceau, rangées de la plus grave à la plus aiguë. Ici, La mineur. » @ 486,1027
+icône ▶ @ 78,1027
+bouton « Plus tard » @ 106,1132
+bouton « Sauter » @ 231,1132
+bouton « En savoir plus » @ 383,1132
+bouton « Ne plus proposer » @ 589,1132
+bouton « ↓ La suite » @ 450,1227
+icône ↶ « Annuler » @ 121,1293
+image ↷ @ 279,1283
+bouton ■ « le morceau » @ 444,1293
+texte « 116 Tempo » @ 615,1293
+icône ⋮ « Plus » @ 779,1293
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 85,1389
+onglet (quatre carrés) « Rythme » @ 268,1389
+onglet (touches de piano) « Clavier » @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Partager » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Noter » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode retours » @ 318,1479

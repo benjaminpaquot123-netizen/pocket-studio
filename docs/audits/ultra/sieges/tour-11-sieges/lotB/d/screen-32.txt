@@ -1,0 +1,51 @@
+Écran 32 (540x1170)
+icône (dossier ouvert) ✓ @ 137,42
+bouton « Simples » @ 319,42
+icône ● @ 408,42
+bouton ▶ « esta parte » @ 487,42
+bouton « 122 Andamento » @ 90,123
+bouton « ? » @ 495,123
+icône « Parte: A » ▾ @ 89,198
+texte « ▶ » @ 78,262
+bouton « Seguir » @ 192,260
+texte « Compasso 1/2 » @ 145,332
+texte « Bumbo de estúdio » @ 183,370
+texte « Compasso 2 · 5 casas → » @ 304,433
+bouton « 1 » [état « batida, intensidade 100% »] @ 67,513
+bouton [état « vazio »] @ 124,513
+bouton [état « vazio »] @ 182,513
+bouton [état « vazio »] @ 240,513
+bouton « 2 » [état « batida, intensidade 100% »] @ 298,513
+bouton [état « vazio »] @ 356,513
+bouton [état « vazio »] @ 414,513
+bouton [état « vazio »] @ 472,513
+bouton « 3 » [état « batida, intensidade 100% »] @ 67,584
+bouton [état « vazio »] @ 124,584
+bouton [état « vazio »] @ 182,584
+bouton [état « vazio »] @ 240,584
+bouton « 4 » [état « batida, intensidade 100% »] @ 298,584
+bouton [état « vazio »] @ 356,584
+bouton [état « vazio »] @ 414,584
+bouton [état « vazio »] @ 472,584
+texte « Preencher » [coupé] @ 105,652
+texte « tudo » [coupé] @ 214,646
+texte « 1/2 » [coupé] @ 297,646
+texte « 1/4 » [coupé] @ 372,646
+texte « O kick: o bumbo Capítulo 2/15 · Etapa 2/2 · Fácil » @ 178,726
+icône (liste) « Capítulos » @ 391,727
+icône ⌃ @ 483,727
+icône « Sua vez: no pad “Bumbo de estúdio”, toque nas casas pontilhadas dos 2 compassos. Ler » ⌃ @ 270,857
+icône ↶ « Desfazer » @ 57,953
+image ↷ @ 153,940
+bouton ▶ « a música » @ 255,953
+texte « 122 Andamento » @ 376,953
+icône ⋮ « Mais » @ 488,953
+onglet (lignes et note) « Minha música » @ 49,1050
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 160,1050
+onglet (touches de piano) « Teclado » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Compartilhar » @ 491,1050
+texte « ●  REC » @ 308,1140
+texte « ✎  Anotar » @ 406,1140
+texte « ⋯ » @ 492,1140
+texte « Modo comentários » @ 136,1140

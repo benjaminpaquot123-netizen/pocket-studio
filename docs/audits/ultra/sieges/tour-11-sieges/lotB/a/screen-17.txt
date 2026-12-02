@@ -1,0 +1,4 @@
+Écran 17 (588x1278)
+texte « Archivo final » @ 146,513
+texte « Cómo se fabrica el archivo: frecuencia y bits (48 kHz y 24 bits bastan casi siempre), la parte exportada, los fundidos y silencios al principio y al final, y la información (artista, portada). » @ 294,621
+texte « Entendido » @ 481,753

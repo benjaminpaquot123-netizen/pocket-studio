@@ -1,0 +1,27 @@
+Écran 34 (588x1278)
+texte « Mis archivos » @ 146,243
+texte « Los sonidos están en Música › BenStudio, los vídeos en Películas › BenStudio y los .zip en Documentos › BenStudio, en este dispositivo. Los más recientes primero. » @ 294,345
+texte « House-05-piste4-doublure-
+20261202-143831.wav » @ 175,447
+texte « Compartir » @ 482,460
+texte « 2 dic 2026, 14:38 · 1 KB » @ 143,490
+texte « House-06-piste5-souffle-montant-
+20261202-143834.wav » @ 210,546
+texte « Compartir » @ 482,559
+texte « 2 dic 2026, 14:38 · 1 KB » @ 143,589
+texte « House-07-piste6-voix-20261202-
+143837.wav » @ 205,645
+texte « Compartir » @ 482,658
+texte « 2 dic 2026, 14:38 · 1 KB » @ 143,688
+texte « House-08-piste7-sub-drop-
+20261202-143839.wav » @ 177,744
+texte « Compartir » @ 482,757
+texte « 2 dic 2026, 14:38 · 1 KB » @ 143,787
+texte « House-02-sinte-20261202-143824
+.wav » @ 212,843
+texte « Compartir » @ 482,856
+texte « 2 dic 2026, 14:38 · 1 KB » @ 143,886
+texte « House-03-piste2-piano-20261202-
+143825.wav » [coupé] @ 214,931
+texte « Compartir » [coupé] @ 482,935
+texte « Cerrar » @ 501,1023

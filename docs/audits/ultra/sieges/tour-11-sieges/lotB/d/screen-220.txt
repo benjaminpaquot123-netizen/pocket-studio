@@ -1,0 +1,48 @@
+Écran 220 (540x1170)
+icône (dossier ouvert) ✓ @ 137,42
+bouton « Simples » @ 319,42
+icône ● @ 408,42
+bouton ▶ « esta parte » @ 487,42
+bouton « 122 Andamento » @ 90,123
+texte « Drop 2 compasso 65/96 » @ 304,123
+bouton « ? » @ 495,123
+texte « Sua vez: aumente o que precisa ser ouvido, abaixe o que atrapalha. Toque ▶ para ouvir uma faixa sozinha. » [coupé] @ 273,169
+bouton « Bateria ▸ » [état « fechado »] @ 75,240
+curseur [état « Normal », à 80 %, poignée @ 84,334] @ 84,417
+texte « Normal » @ 84,578
+bouton (haut-parleur et ondes) [coupé, allumé, état « ligado »] @ 56,609
+bouton ▶ [coupé] @ 110,609
+texte « Baixo » @ 216,240
+curseur [état « Normal », à 80 %, poignée @ 216,334] @ 216,417
+texte « Normal » @ 216,578
+bouton (haut-parleur et ondes) [coupé, allumé, état « ligado »] @ 191,609
+bouton ▶ [coupé] @ 242,609
+texte « Acordes » @ 339,240
+curseur [état « Normal », à 80 %, poignée @ 339,334] @ 339,417
+texte « Normal » @ 339,578
+bouton (haut-parleur et ondes) [coupé, allumé, état « ligado »] @ 314,609
+bouton ▶ [coupé] @ 365,609
+texte « Melodia » [coupé] @ 446,240
+curseur [coupé, état « Normal », à 80 %, poignée @ 444,334] @ 444,417
+texte « Normal » [coupé] @ 448,578
+bouton (haut-parleur et ondes) [coupé, allumé, état « ligado »] @ 437,609
+bouton ▶ [coupé] @ 470,609
+bouton › @ 498,449
+texte « A mixagem: os volumes Capítulo 14/15 · Etapa 1/1 · Fácil » @ 178,706
+icône (liste) « Capítulos » @ 391,706
+icône ⌃ @ 483,706
+icône « Sua vez: em “Mix” (volume de cada som), abaixe um pouco “Acordes” e “Melodia” (+4 alto, −∞ mudo). Ler » ⌃ @ 270,857
+icône ↶ « Desfazer » @ 57,953
+image ↷ @ 153,940
+bouton ▶ « a música » @ 255,953
+texte « 122 Andamento » @ 376,953
+icône ⋮ « Mais » @ 488,953
+onglet (lignes et note) « Minha música » @ 49,1050
+onglet (quatre carrés) « Ritmo » @ 160,1050
+onglet (touches de piano) « Teclado » @ 271,1050
+onglet (curseurs) « Mix » [sélectionné] @ 381,1050
+onglet (trois points reliés) « Compartilhar » @ 491,1050
+texte « ●  REC » @ 308,1140
+texte « ✎  Anotar » @ 406,1140
+texte « ⋯ » @ 492,1140
+texte « Modo comentários » @ 136,1140

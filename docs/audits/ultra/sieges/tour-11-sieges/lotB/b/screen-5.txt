@@ -1,0 +1,23 @@
+Écran 5 (900x1509)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 858,48
+texte « Étape 1 : choisis un style » @ 135,69
+texte « Changer » @ 400,120
+texte « Ce morceau sera en mode Simple. » @ 181,120
+texte « Choisis un style : je prépare la batterie, puis les parties du morceau. Tu pourras tout changer. Touche une carte pour lire sa description, ▶ pour l'écouter. » @ 450,195
+texte « • BPM : la vitesse du morceau, en battements par minute. » @ 279,256
+bouton (lune) « Calme (Chill, Lo-fi) 6 styles » ⌄ [état « fermé »] @ 450,330
+bouton (éclair) « Techno 10 styles » ⌄ [état « fermé »] @ 450,426
+bouton (disque) « House 9 styles » ⌄ [état « fermé »] @ 450,522
+bouton (enceinte) « Bass music 7 styles » ⌄ [état « fermé »] @ 450,618
+bouton (micro) « Hip-hop 7 styles » ⌄ [état « fermé »] @ 450,714
+bouton ♪ « Autres 4 styles » ⌃ [état « ouvert »] @ 450,810
+bouton « Reggaeton 96 BPM Le rythme latino qui fait danser partout : le « boum-tchi-boum-tchi » du dembow, une basse ronde et des accords qui chaloupent. Pour l'idée : Bad Bunny – Tití Me Preguntó (2022) » @ 450,939
+icône ▶ @ 57,909
+bouton « Afrobeats 105 BPM La pop venue du Nigeria et du Ghana : un groove souple et dansant, des percussions qui se répondent et des mélodies ensoleillées. Pour l'idée : Rema & Selena Gomez – Calm Down (2022) » @ 450,1101
+icône ▶ @ 57,1071
+bouton « Synthwave 105 BPM Le son des années 80 remis à la mode (Stranger Things, Blinding Lights) : une caisse claire énorme qui résonne, une basse qui pulse sans arrêt et des notes de synthé qui tournent en boucle. Pour l'idée : The Weeknd – Blinding Lights (2019) » @ 450,1263
+icône ▶ @ 57,1233
+bouton « Pop 116 BPM La pop des radios d'aujourd'hui : un rythme simple qui donne envie de bouger, les quatre accords qu'on entend partout et une mélodie qu'on retient. Il ne manque plus que ta voix ! Pour l'idée : • Sabrina Carpenter – Espresso (2024) • Taylor Swift – Anti-Hero (2022) • The Weeknd – Blinding Lights (2019) • Dua Lipa – Don't Start Now (2019) • Angèle – Balance ton quoi (2019) • Ed Sheeran – Shape of You (2017) » [coupé] @ 450,1429
+icône ▶ @ 57,1395
+bouton ▶ «  Créer et écouter » [coupé] @ 478,1505

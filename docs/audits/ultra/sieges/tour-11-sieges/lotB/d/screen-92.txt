@@ -1,0 +1,48 @@
+Écran 92 (540x1170)
+icône (dossier ouvert) ✓ @ 137,42
+bouton « Simples » @ 319,42
+icône ● @ 408,42
+bouton ■ « esta parte » @ 487,42
+bouton « 122 Andamento » @ 90,123
+icône (flèches en boucle) « A compasso 1/2 » [désactivé] @ 286,123
+bouton « ? » @ 495,123
+icône « Parte: A » ▾ @ 89,198
+texte « Aro da caixa » [coupé] @ 143,239
+bouton « 1 » [état « vazio »] @ 67,295
+bouton [état « vazio »] @ 124,295
+bouton [état « batida, intensidade 100% »] @ 182,295
+bouton [état « vazio »] @ 240,295
+bouton « 2 » [état « vazio »] @ 298,295
+bouton [état « vazio »] @ 356,295
+bouton [état « batida, intensidade 100% »] @ 414,295
+bouton [état « vazio »] @ 472,295
+bouton « 3 » [coupé, état « vazio »] @ 67,352
+bouton [coupé, état « vazio »] @ 124,352
+bouton [coupé, état « batida, intensidade 100% »] @ 182,352
+bouton [coupé, état « vazio »] @ 240,352
+bouton « 4 » [coupé, état « vazio »] @ 298,352
+bouton [coupé, état « vazio »] @ 356,352
+bouton [coupé, état « batida, intensidade 100% »] @ 414,352
+bouton [coupé, état « vazio »] @ 472,352
+texte « Os hi-hats e o aro da caixa Capítulo 4/15 · Etapa 4/4 · Fácil » @ 178,459
+icône (liste) « Capítulos » @ 391,459
+icône ⌄ @ 483,459
+texte « Ouça sua bateria inteira por alguns segundos, depois a do exemplo. » @ 270,609
+bouton ■ «   Parar » @ 270,703
+bouton ▶ «  Ouvir o exemplo » @ 270,787
+icône ← «  Anterior » @ 112,868
+icône « Próximo  » → @ 427,868
+icône ↶ « Desfazer » @ 57,953
+image ↷ @ 153,940
+bouton ■ « a música » @ 255,953
+texte « 122 Andamento » @ 376,953
+icône ⋮ « Mais » @ 488,953
+onglet (lignes et note) « Minha música » @ 49,1050
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 160,1050
+onglet (touches de piano) « Teclado » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Compartilhar » @ 491,1050
+texte « ●  REC » @ 308,1140
+texte « ✎  Anotar » @ 406,1140
+texte « ⋯ » @ 492,1140
+texte « Modo comentários » @ 136,1140

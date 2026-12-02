@@ -1,0 +1,56 @@
+Écran 147 (540x1170)
+icône (dossier ouvert) ✓ @ 137,42
+bouton « Simples » @ 319,42
+icône ● @ 408,42
+bouton ▶ « esta parte » @ 487,42
+bouton « 122 Andamento » @ 90,123
+bouton « ? » @ 495,123
+bouton « Baixo redondo » [coupé] @ 84,204
+bouton « Acordes Piano FM » @ 236,204
+bouton « Melodia Arpejo » ⋮ @ 422,204
+image ← @ 10,205
+image → @ 529,205
+icône « Parte: A » ▾ @ 89,283
+bouton « Melodia · compasso 1/8 Falta tocar 1 nota pontilhada » @ 270,355
+texte « comp. » @ 69,417
+bouton « 1 » @ 297,425
+dessin [coupé] @ 69,461
+dessin @ 69,469
+dessin @ 69,479
+dessin @ 69,489
+dessin @ 69,499
+dessin @ 69,509
+dessin @ 69,519
+dessin @ 69,529
+dessin @ 69,539
+dessin @ 69,549
+dessin @ 69,559
+dessin @ 69,569
+dessin @ 69,579
+dessin @ 69,589
+dessin @ 69,599
+dessin @ 69,609
+dessin @ 69,619
+dessin @ 69,629
+dessin @ 69,639
+dessin @ 69,649
+dessin [coupé] @ 69,656
+dessin [coupé] @ 297,558
+texte « O loopzinho Capítulo 7/15 · Etapa 1/2 · Fácil » @ 178,726
+icône (liste) « Capítulos » @ 391,727
+icône ⌃ @ 483,727
+icône « Sua vez: toque em “Criar a faixa Melodia”, depois nas 8 notas pontilhadas do compasso 1. Ler » ⌃ @ 270,857
+icône ↶ « Desfazer » @ 57,953
+icône ↷ « Refazer » @ 153,953
+bouton ▶ « a música » @ 255,953
+texte « 122 Andamento » @ 376,953
+icône ⋮ « Mais » @ 488,953
+onglet (lignes et note) « Minha música » @ 49,1050
+onglet (quatre carrés) « Ritmo » @ 160,1050
+onglet (touches de piano) « Teclado » [sélectionné] @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Compartilhar » @ 491,1050
+texte « ●  REC » @ 308,1140
+texte « ✎  Anotar » @ 406,1140
+texte « ⋯ » @ 492,1140
+texte « Modo comentários » @ 136,1140

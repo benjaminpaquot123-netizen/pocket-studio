@@ -1,0 +1,49 @@
+Écran 131 (540x1170)
+icône (dossier ouvert) ✓ @ 137,42
+bouton « Simples » @ 319,42
+icône ● @ 408,42
+bouton ▶ « esta parte » @ 487,42
+bouton « 122 Andamento » @ 90,123
+bouton « ? » @ 495,123
+bouton « Baixo redondo » @ 87,204
+bouton « Acordes Piano FM » ⋮ @ 270,204
+icône ♪ « Som » @ 439,205
+bouton + «  Faixa » [coupé] @ 514,205
+image → @ 529,205
+icône « Parte: A » ▾ @ 89,283
+bouton « Acordes » [coupé, sélectionné] @ 123,330
+bouton « Baixo fantasma » [coupé] @ 337,330
+texte « No ritmo 50% » [coupé] @ 483,334
+bouton « Acordes · compasso 1/8 Toque aqui Acordes pontilhados para tocar: 1 ↓ » @ 270,427
+texte « comp. » @ 69,517
+bouton « 1 » @ 297,525
+dessin [coupé] @ 69,559
+dessin @ 69,565
+dessin @ 69,575
+dessin @ 69,585
+dessin @ 69,595
+dessin @ 69,605
+dessin @ 69,615
+dessin @ 69,625
+dessin @ 69,635
+dessin @ 69,645
+dessin [coupé] @ 69,654
+dessin [coupé] @ 297,608
+texte « O piano Capítulo 6/15 · Etapa 2/3 · Fácil » @ 178,726
+icône (liste) « Capítulos » @ 391,727
+icône ⌃ @ 483,727
+icône « Sua vez: toque na nota de baixo de cada acorde pontilhado do compasso 1: o acorde inteiro é colocado. São 4 batidas. Ler » ⌃ @ 270,857
+icône ↶ « Desfazer » @ 57,953
+image ↷ @ 153,940
+bouton ▶ « a música » @ 255,953
+texte « 122 Andamento » @ 376,953
+icône ⋮ « Mais » @ 488,953
+onglet (lignes et note) « Minha música » @ 49,1050
+onglet (quatre carrés) « Ritmo » @ 160,1050
+onglet (touches de piano) « Teclado » [sélectionné] @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Compartilhar » @ 491,1050
+texte « ●  REC » @ 308,1140
+texte « ✎  Anotar » @ 406,1140
+texte « ⋯ » @ 492,1140
+texte « Modo comentários » @ 136,1140

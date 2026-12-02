@@ -1,0 +1,33 @@
+Écran 73 (588x1278)
+icône (dossier ouvert) ✓ « House Guardado » @ 183,42
+texte « Pro » @ 394,42
+icône ● @ 466,42
+bouton ▶ « esta parte » @ 540,42
+bouton « 122  BPM » @ 73,114
+icône « Intro 2 comp. 1/96 » ▾ @ 228,114
+bouton (flèches en boucle) [état « desactivado »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+texte « Datos del archivo » [coupé] @ 129,146
+champ « Artista » contenu «  » @ 294,209
+texte « Título, tempo y tonalidad vienen del proyecto. » @ 250,283
+bouton « Elegir una portada » @ 172,345
+bouton (touches de piano) « Crear el archivo MIDI de las notas (toda la canción) » › @ 294,435
+bouton « Crear un archivo por pista » @ 294,525
+texte « Guardado en Música › BenStudio: House-01-batería-20261202-144022.flac, House-02-sinte-20261202-144025.flac, House-03-piste2-piano-20261202-144029.flac, House-04-piste3-lead-20261202-144032.flac, House-05-piste4-doublure-20261202-144034.flac, House-06-piste5-souffle-montant-20261202-144036.flac, House-07-piste6-voix-20261202-144038.flac, House-08-piste7-sub-drop-20261202-144041.flac, House-09-reverb-20261202-144043.flac, House-10-eco-20261202-144045.flac » @ 294,721
+bouton « Compartir los 10 archivos » @ 294,918
+bouton (boussole) « Guía  · El kick: sonido, patrón, dónde suena 26 % » ⌃ [état « plegado »] @ 294,990
+icône ↶ « Deshacer » [désactivé] @ 70,1062
+icône ↷ « Rehacer » [désactivé] @ 176,1062
+bouton ▶ « la canción » @ 285,1062
+texte « 122 Tempo » @ 401,1062
+icône (trois points reliés) « Compartir » @ 515,1062
+onglet (ligne brisée et points) « Estructura » @ 54,1158
+onglet (touches de piano) « Sonidos » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Más » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 162,1248

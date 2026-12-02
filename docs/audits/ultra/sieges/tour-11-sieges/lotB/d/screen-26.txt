@@ -1,0 +1,31 @@
+Écran 26 (540x1170)
+icône (dossier ouvert) ✓ @ 137,42
+bouton « Simples » @ 319,42
+icône ● @ 408,42
+bouton ▶ « esta parte » @ 487,42
+bouton « 122 Andamento » @ 90,123
+bouton « ? » @ 495,123
+icône « Parte: A » ▾ @ 89,193
+texte « O kick: o bumbo Capítulo 2/15 · Etapa 1/2 · Fácil » @ 178,292
+icône (liste) « Capítulos » @ 391,293
+icône ⌄ @ 483,293
+texte « Antes de começar: o kit é o do house, os sons da bateria eletrônica 909 e o pad “Aro da caixa” da 707. Num pad, “FX” quer dizer que já tem um efeito colocado. Está tudo pronto: você não precisa ajustar nada. » [coupé] @ 270,491
+texte « ▸ Por quê? » @ 270,635
+icône « Continuar lendo » ⌄ @ 270,689
+bouton ✓ «   Entendi » @ 270,784
+icône ← «  Anterior » @ 112,868
+icône « Próximo  » → @ 427,868
+icône ↶ « Desfazer » @ 57,953
+image ↷ @ 153,940
+bouton ▶ « a música » @ 255,953
+texte « 122 Andamento » @ 376,953
+icône ⋮ « Mais » @ 488,953
+onglet (lignes et note) « Minha música » @ 49,1050
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 160,1050
+onglet (touches de piano) « Teclado » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Compartilhar » @ 491,1050
+texte « ●  REC » @ 308,1140
+texte « ✎  Anotar » @ 406,1140
+texte « ⋯ » @ 492,1140
+texte « Modo comentários » @ 136,1140

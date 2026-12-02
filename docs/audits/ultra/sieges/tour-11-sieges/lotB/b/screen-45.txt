@@ -1,0 +1,72 @@
+Écran 45 (900x1509)
+icône (dossier ouvert) ✓ « Pop Sauvegardé » @ 319,42
+bouton « Simple » @ 680,42
+icône ● @ 768,42
+bouton ■ « cette partie » @ 847,42
+bouton « 116  Tempo » @ 83,114
+icône (flèches en boucle) « Pré-refrain mesure 1/4 » ▾ @ 261,114
+bouton (flèches en boucle) « Boucler » [allumé, état « activé »] @ 737,114
+bouton « ? » @ 855,114
+icône (flèches en boucle) « Partie : E · Pré-refrain » ▾ @ 162,180
+texte « Elle tourne en boucle pendant que tu la modifies. ⟳ Boucler, en haut, pour reprendre le morceau. » @ 450,237
+bouton « Grosse caisse 1 FX » @ 123,343
+bouton « Grosse caisse 2 » @ 341,343
+bouton « Caisse FX » @ 559,343
+bouton « Caisse 2 » @ 777,343
+bouton « Claquement de mains FX » @ 123,459
+bouton « Charley G 30 » @ 341,459
+bouton « Charley ouvert D 30 » @ 559,459
+bouton « Tom grave » @ 777,459
+bouton « Tom médium D 45 » @ 123,575
+bouton « Tom aigu » @ 341,575
+bouton « Maracas D 50 » @ 559,575
+bouton « Cloche » @ 777,575
+bouton « Cymbale FX D 40 » @ 123,691
+bouton « Maracas G 50 » @ 341,691
+bouton « Conga » @ 559,691
+bouton « Laser » @ 777,691
+bouton « Kit : Perso » ▾ @ 109,788
+texte « Les pads sonnent, les cases gardent les coups. Appui long : changer le son. » @ 547,788
+titre « PAS : GROSSE CAISSE 1 · PRÉ-REFRAIN » [état « Déplié »] @ 348,895
+bouton « ? » @ 514,895
+bouton « Tous les pads » @ 762,896
+texte « ◀ » [désactivé] @ 204,980
+texte « ▶ » @ 609,980
+texte « Mesure » @ 79,981
+bouton « ? » @ 137,980
+bouton « 1 » [sélectionné] @ 285,980
+bouton « 2 » @ 366,980
+bouton « 3 » @ 447,980
+bouton « 4 » @ 528,980
+bouton « Suivre » [sélectionné] @ 711,980
+bouton « 1 » [état « coup, force 100 % »] @ 90,1065
+bouton [état « vide »] @ 192,1065
+bouton [état « vide »] @ 294,1065
+bouton [état « vide »] @ 397,1065
+bouton « 2 » [état « vide »] @ 500,1065
+bouton [état « vide »] @ 603,1065
+bouton [état « coup, force 59 % »] @ 706,1065
+bouton [état « vide »] @ 809,1065
+bouton « 3 » [état « coup, force 100 % »] @ 90,1146
+bouton [état « vide »] @ 192,1146
+bouton [état « vide »] @ 294,1146
+bouton [état « vide »] @ 397,1146
+bouton « 4 » [état « vide »] @ 500,1146
+bouton [état « vide »] @ 603,1146
+bouton [état « vide »] @ 706,1146
+bouton [état « vide »] @ 809,1146
+bouton (boussole) « Guide  · Le kick (le « boum ») 33 % » ⌃ [état « replié »] @ 450,1221
+icône ↶ « Annuler » @ 121,1293
+image ↷ @ 279,1283
+bouton ▶ « le morceau » @ 444,1293
+texte « 116 Tempo » @ 615,1293
+icône ⋮ « Plus » @ 779,1293
+onglet (lignes et note) « Mon morceau » @ 85,1389
+onglet (quatre carrés) « Rythme » [sélectionné] @ 268,1389
+onglet (touches de piano) « Clavier » @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Partager » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Noter » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode retours » @ 318,1479

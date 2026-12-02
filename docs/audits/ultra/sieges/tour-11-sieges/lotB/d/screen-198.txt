@@ -1,0 +1,40 @@
+Écran 198 (540x1170)
+icône (dossier ouvert) ✓ @ 137,42
+bouton « Simples » @ 319,42
+icône ● @ 408,42
+bouton ▶ « esta parte » @ 487,42
+bouton « 122 Andamento » @ 90,123
+texte « Intro compasso 1/96 » @ 295,123
+bouton « ? » @ 495,123
+texte « Toque numa parte para ajustar a duração; ▶ toca a música a partir dela. » [coupé] @ 270,180
+icône ▶ @ 78,252
+texte « B · Intro 16 comp. » @ 198,252
+icône − [désactivé] @ 318,252
+icône + [désactivé] @ 390,252
+icône ⋮ @ 462,252
+icône ▶ [coupé] @ 78,319
+texte « C · Subida 8 comp. » [coupé] @ 306,319
+texte « As transições Capítulo 12/15 · Etapa 1/3 · Fácil » @ 178,401
+icône (liste) « Capítulos » @ 391,402
+icône ⌄ @ 483,402
+texte « Sua vez: toque em “Ir para a parte Subida”. » @ 270,531
+texte « ▸ Por quê? » @ 270,606
+bouton ⊕ «   Ir para a parte “Subida” » @ 270,675
+bouton ▶ «  Ouvir o exemplo » @ 142,773
+bouton (œil) «  Mostre-me » @ 397,773
+icône ← «  Anterior » @ 112,868
+icône « Próximo  » → @ 427,868
+icône ↶ « Desfazer » @ 57,953
+image ↷ @ 153,940
+bouton ▶ « a música » @ 255,953
+texte « 122 Andamento » @ 376,953
+icône ⋮ « Mais » @ 488,953
+onglet (lignes et note) « Minha música » [sélectionné] @ 49,1050
+onglet (quatre carrés) « Ritmo » @ 160,1050
+onglet (touches de piano) « Teclado » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Compartilhar » @ 491,1050
+texte « ●  REC » @ 308,1140
+texte « ✎  Anotar » @ 406,1140
+texte « ⋯ » @ 492,1140
+texte « Modo comentários » @ 136,1140

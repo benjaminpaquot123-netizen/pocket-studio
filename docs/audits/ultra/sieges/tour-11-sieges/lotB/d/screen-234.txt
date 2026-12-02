@@ -1,0 +1,10 @@
+Écran 234 (540x1170)
+texte « Parte a editar » @ 126,350
+texte « A · Groove » @ 228,411
+texte « B · Intro » @ 228,483
+texte « C · Subida » @ 228,555
+texte « D · Drop » @ 228,627
+texte « E · Break » @ 228,699
+texte « F · Drop 2 » @ 228,771
+texte « G · Fim » @ 228,843
+texte « + Nova parte (cópia de F · Drop 2) » @ 228,922

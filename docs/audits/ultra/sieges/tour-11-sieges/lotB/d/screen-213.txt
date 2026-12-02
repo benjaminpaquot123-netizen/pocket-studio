@@ -1,0 +1,53 @@
+Écran 213 (540x1170)
+icône (dossier ouvert) ✓ @ 137,42
+bouton « Simples » @ 319,42
+icône ● @ 408,42
+bouton ▶ « esta parte » @ 487,42
+bouton « 122 Andamento » @ 90,123
+texte « Drop 2 compasso 65/96 » @ 304,123
+bouton « ? » @ 495,123
+icône « Parte: F · Drop 2 » ▾ @ 144,198
+texte « Maracas » [coupé] @ 117,249
+bouton « 1 » [état « batida, intensidade 100% »] @ 67,314
+bouton [état « vazio »] @ 124,314
+bouton [état « vazio »] @ 182,314
+bouton [état « vazio »] @ 240,314
+bouton « 2 » [état « batida, intensidade 100% »] @ 298,314
+bouton [état « vazio »] @ 356,314
+bouton [état « vazio »] @ 414,314
+bouton [état « vazio »] @ 472,314
+bouton « 3 » [état « vazio »] @ 67,385
+bouton [état « vazio »] @ 124,385
+bouton [état « vazio »] @ 182,385
+bouton [état « vazio »] @ 240,385
+bouton « 4 » [état « vazio »] @ 298,385
+bouton [état « vazio »] @ 356,385
+bouton [état « vazio »] @ 414,385
+bouton [état « vazio »] @ 472,385
+texte « Preencher » @ 105,466
+texte « tudo » @ 214,466
+texte « 1/2 » @ 297,466
+texte « 1/4 » @ 372,466
+texte « Deslocamento » @ 138,538
+texte « ⇠ » @ 264,538
+texte « ⇢ » @ 339,538
+texte « Limpar » @ 437,538
+texte « Limpar · Compasso 1 » @ 195,610
+texte « As transições Capítulo 12/15 · Etapa 3/3 · Fácil » @ 178,726
+icône (liste) « Capítulos » @ 391,727
+icône ⌃ @ 483,727
+icône « Sua vez: no Drop 2, pad “Maracas”, toque em 4 casas, uma por tempo do compasso 1. Ler » ⌃ @ 270,857
+icône ↶ « Desfazer » @ 57,953
+image ↷ @ 153,940
+bouton ▶ « a música » @ 255,953
+texte « 122 Andamento » @ 376,953
+icône ⋮ « Mais » @ 488,953
+onglet (lignes et note) « Minha música » @ 49,1050
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 160,1050
+onglet (touches de piano) « Teclado » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Compartilhar » @ 491,1050
+texte « ●  REC » @ 308,1140
+texte « ✎  Anotar » @ 406,1140
+texte « ⋯ » @ 492,1140
+texte « Modo comentários » @ 136,1140

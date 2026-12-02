@@ -1,0 +1,33 @@
+Écran 229 (540x1170)
+icône (dossier ouvert) ✓ @ 137,42
+bouton « Simples » @ 319,42
+icône ● @ 408,42
+bouton ▶ « esta parte » @ 487,42
+bouton « 122 Andamento » @ 90,123
+texte « Drop 2 compasso 65/96 » @ 304,123
+bouton « ? » @ 495,123
+texte « Pronto para compartilhar? » @ 219,203
+bouton « ↓ Mais abaixo » [coupé] @ 146,237
+bouton « M4A · para compartilhar » [sélectionné] @ 220,296
+bouton « WAV · qualidade máx. » @ 202,377
+bouton (trois points reliés) «   Compartilhar » @ 270,473
+bouton (dossier) « Meus arquivos » › @ 247,575
+bouton « ? » @ 487,575
+texte « Compartilhe sua música Capítulo 15/15 · Etapa 1/1 · Fácil » @ 178,706
+icône (liste) « Capítulos » @ 391,706
+icône ⌃ @ 483,706
+icône (rond coché) « Feito Próxima etapa » → @ 270,857
+icône ↶ « Desfazer » @ 57,953
+image ↷ @ 153,940
+bouton ▶ « a música » @ 255,953
+texte « 122 Andamento » @ 376,953
+icône ⋮ « Mais » @ 488,953
+onglet (lignes et note) « Minha música » @ 49,1050
+onglet (quatre carrés) « Ritmo » @ 160,1050
+onglet (touches de piano) « Teclado » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Compartilhar » [sélectionné] @ 491,1050
+texte « ●  REC » @ 308,1140
+texte « ✎  Anotar » @ 406,1140
+texte « ⋯ » @ 492,1140
+texte « Modo comentários » @ 136,1140

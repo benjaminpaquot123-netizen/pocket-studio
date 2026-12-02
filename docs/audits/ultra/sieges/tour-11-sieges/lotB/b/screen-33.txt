@@ -1,0 +1,78 @@
+Écran 33 (900x1509)
+icône (dossier ouvert) ✓ « Pop Sauvegardé » @ 319,42
+bouton « Simple » @ 680,42
+icône ● @ 768,42
+bouton ■ « cette partie » @ 847,42
+bouton « 116  Tempo » @ 83,114
+icône (flèches en boucle) « Pré-refrain mesure 4/4 » ▾ @ 261,114
+bouton (flèches en boucle) « Boucler » [allumé, état « activé »] @ 737,114
+bouton « ? » @ 855,114
+bouton « Ma mélodie Changer le son » › [coupé] @ 300,181
+bouton ▶ « Écouter seule » @ 672,178
+icône (curseurs) @ 822,177
+titre « LE MORCEAU » [état « Déplié »] @ 154,306
+bouton « ? » @ 245,306
+texte « Touche une partie pour régler sa longueur ; ▶ écoute le morceau à partir d'elle. » @ 402,353
+icône ▶ @ 78,421
+texte « A · Intro × 1  ·  4 mes.  ·  mélange » @ 378,421
+icône − [désactivé] @ 678,421
+icône + @ 750,421
+icône ⋮ @ 822,421
+icône ▶ @ 78,517
+texte « B · Couplet × 1  ·  8 mes.  ·  mélange » @ 378,517
+icône − [désactivé] @ 678,517
+icône + @ 750,517
+icône ⋮ @ 822,517
+icône ▶ @ 78,613
+texte « S · Couplet 2 × 1  ·  8 mes.  ·  mélange » @ 378,613
+icône − [désactivé] @ 678,613
+icône + @ 750,613
+icône ⋮ @ 822,613
+icône ▶ @ 78,709
+texte « E · Pré-refrain × 1  ·  4 mes. » @ 378,709
+icône − [désactivé] @ 678,709
+icône + @ 750,709
+icône ⋮ @ 822,709
+icône ▶ @ 78,805
+texte « F · Pré-refrain 2 × 1  ·  4 mes.  ·  mélange » @ 378,805
+icône − [désactivé] @ 678,805
+icône + @ 750,805
+icône ⋮ @ 822,805
+icône ▶ @ 78,901
+texte « C · Refrain 1 mes.  ·  mélange » @ 378,901
+icône − [désactivé] @ 678,901
+icône + [désactivé] @ 750,901
+icône ⋮ @ 822,901
+icône ▶ @ 78,997
+texte « C · Refrain 6 mes.  ·  mélange » @ 378,997
+icône − [désactivé] @ 678,997
+icône + [désactivé] @ 750,997
+icône ⋮ @ 822,997
+icône ▶ @ 78,1093
+texte « C · Refrain 1 mes.  ·  mélange » @ 378,1093
+icône − [désactivé] @ 678,1093
+icône + [désactivé] @ 750,1093
+icône ⋮ @ 822,1093
+icône ▶ [coupé] @ 78,1166
+texte « G · Refrain 2 7 mes.  ·  mélange » [coupé] @ 378,1166
+icône − [désactivé, coupé] @ 678,1172
+icône + [désactivé, coupé] @ 750,1172
+icône ⋮ [coupé] @ 822,1172
+image ✓ @ 33,1125
+texte « Annuler » @ 817,1131
+texte « Fait : variation de B · Couplet, à modifier seule » @ 413,1131
+bouton (boussole) « Guide  · Le kick (le « boum ») 33 % » ⌃ [état « replié »] @ 450,1221
+icône ↶ « Annuler » @ 121,1293
+image ↷ @ 279,1283
+bouton ▶ « le morceau » @ 444,1293
+texte « 116 Tempo » @ 615,1293
+icône ⋮ « Plus » @ 779,1293
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 85,1389
+onglet (quatre carrés) « Rythme » @ 268,1389
+onglet (touches de piano) « Clavier » @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Partager » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Noter » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode retours » @ 318,1479

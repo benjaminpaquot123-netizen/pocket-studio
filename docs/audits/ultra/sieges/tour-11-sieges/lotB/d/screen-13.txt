@@ -1,0 +1,43 @@
+Écran 13 (540x1170)
+icône (dossier ouvert) ✓ @ 137,42
+bouton « Simples » @ 319,42
+icône ● @ 408,42
+bouton ▶ « esta parte » @ 487,42
+bouton « 122 Andamento » @ 90,123
+bouton « ? » @ 495,123
+icône « Parte: A » ▾ @ 89,198
+bouton « Bumbo de estúdio FX » @ 78,294
+bouton « Bumbo 2 » @ 206,294
+bouton « Caixa » @ 334,294
+bouton « Caixa 2 » @ 462,294
+bouton « Palma FX » @ 78,384
+bouton « Hi-hat E 30 » @ 206,384
+bouton « Hi-hat aberto D 30 » @ 334,384
+bouton « Tom grave » @ 462,384
+bouton « Tom médio D 45 » @ 78,474
+bouton « Tom agudo » @ 206,474
+bouton « Aro da caixa D 50 » @ 334,474
+bouton « Sino » @ 462,474
+bouton « Prato D 40 » @ 78,564
+bouton « Maracas E 50 » @ 206,564
+bouton « Conga » @ 334,564
+bouton « Laser » @ 462,564
+texte « Os pads soam, os quadrados guardam as batidas. Toque e segure: trocar o som. » [coupé] @ 392,614
+texte « A velocidade e a cor da música Capítulo 1/15 · Etapa 2/3 · Fácil » @ 178,706
+icône (liste) « Capítulos » @ 391,706
+icône ⌃ @ 483,706
+icône (rond coché) « Feito Próxima etapa » → @ 270,857
+icône ↶ « Desfazer » @ 57,953
+image ↷ @ 153,940
+bouton ▶ « a música » @ 255,953
+texte « 122 Andamento » @ 376,953
+icône ⋮ « Mais » @ 488,953
+onglet (lignes et note) « Minha música » @ 49,1050
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 160,1050
+onglet (touches de piano) « Teclado » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Compartilhar » @ 491,1050
+texte « ●  REC » @ 308,1140
+texte « ✎  Anotar » @ 406,1140
+texte « ⋯ » @ 492,1140
+texte « Modo comentários » @ 136,1140

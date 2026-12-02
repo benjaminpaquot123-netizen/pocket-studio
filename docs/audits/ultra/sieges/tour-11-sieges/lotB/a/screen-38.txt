@@ -1,0 +1,52 @@
+Écran 38 (588x1278)
+icône (dossier ouvert) ✓ « House Guardado » @ 183,42
+texte « Pro » @ 394,42
+icône ● @ 466,42
+bouton ▶ « esta parte » @ 540,42
+bouton « 122  BPM » @ 73,114
+icône « Intro 2 comp. 1/96 » ▾ @ 228,114
+bouton (flèches en boucle) [état « desactivado »] @ 462,114
+bouton « ? » @ 543,114
+onglet « Línea de tiempo » [sélectionné] @ 117,183
+onglet « Partes » @ 278,183
+bouton » « Seguir » [sélectionné] @ 413,183
+bouton « Bucle » (flèches en boucle) [coupé] @ 501,183
+icône (quatre coins) @ 552,183
+texte « Partes » @ 50,245
+texte « Compases » @ 69,285
+dessin @ 381,262
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 56,320
+bouton (casque) [état « desactivado »] @ 125,320
+bouton (courbe) « Filtro Corte » @ 87,382
+texte « Lead » @ 51,451
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 56,494
+bouton (casque) [état « desactivado »] @ 125,494
+bouton (courbe) « Volumen » @ 87,556
+bouton (courbe) « Envío reverb » @ 87,646
+bouton (courbe) « Corte » @ 87,736
+texte « Doublure » @ 73,805
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 56,848
+bouton (casque) [état « desactivado »] @ 125,848
+texte « Riser » @ 53,889
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 56,932
+bouton (casque) [état « desactivado »] @ 125,932
+bouton (courbe) « Filtro Corte » [coupé] @ 87,951
+dessin [coupé] @ 381,628
+icône (loupe +) @ 534,753
+icône (loupe −) @ 534,825
+icône (flèches vers les coins) @ 534,897
+bouton (boussole) « Guía  · El kick: sonido, patrón, dónde suena 26 % » ⌃ [état « plegado »] @ 294,990
+icône ↶ « Deshacer » [désactivé] @ 70,1062
+icône ↷ « Rehacer » [désactivé] @ 176,1062
+bouton ▶ « la canción » @ 285,1062
+texte « 122 Tempo » @ 401,1062
+icône (trois points reliés) « Compartir » @ 515,1062
+onglet (ligne brisée et points) « Estructura » [sélectionné] @ 54,1158
+onglet (touches de piano) « Sonidos » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Más » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 162,1248

@@ -1,0 +1,34 @@
+Écran 183 (540x1170)
+icône (dossier ouvert) ✓ @ 137,42
+bouton « Simples » @ 319,42
+icône ● @ 408,42
+bouton ▶ « esta parte » @ 487,42
+bouton « 122 Andamento » @ 90,123
+bouton « ? » @ 495,123
+texte « A linha do tempo coloca suas partes em ordem, cada uma com sua duração em compassos. Adicione na ordem. » [coupé] @ 270,214
+texte « Adicionar: » @ 109,299
+texte « Construa suas partes Capítulo 10/15 · Feito · Fácil » @ 178,401
+icône (liste) « Capítulos » @ 391,402
+icône ⌄ @ 483,402
+image (coupe) @ 57,592
+texte « Muito bem, capítulo concluído! » @ 295,538
+texte « Parte “Fim” criada (cópia do Groove): sem Baixo, Acordes, Melodia. » [coupé] @ 295,600
+icône « Continuar lendo » ⌄ @ 270,655
+bouton ▶ «  Ouvir minha música » @ 142,773
+bouton ▶ «  Ouvir o exemplo » @ 397,773
+icône ← «  Anterior » @ 112,868
+bouton « Próximo capítulo  » → @ 370,868
+icône ↶ « Desfazer » @ 57,953
+image ↷ @ 153,940
+bouton ▶ « a música » @ 255,953
+texte « 122 Andamento » @ 376,953
+icône ⋮ « Mais » @ 488,953
+onglet (lignes et note) « Minha música » [sélectionné] @ 49,1050
+onglet (quatre carrés) « Ritmo » @ 160,1050
+onglet (touches de piano) « Teclado » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Compartilhar » @ 491,1050
+texte « ●  REC » @ 308,1140
+texte « ✎  Anotar » @ 406,1140
+texte « ⋯ » @ 492,1140
+texte « Modo comentários » @ 136,1140

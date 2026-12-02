@@ -1,0 +1,45 @@
+Écran 166 (540x1170)
+texte « Entender as partes Capítulo 9/15 · Etapa 1/5 · Fácil » @ 178,68
+icône (liste) « Capítulos » @ 391,69
+icône ⌄ @ 483,69
+texte « Ouça a Intro: a bateria sozinha, sem baixo nem piano. No mapa, o Break é a pausa da música. » @ 270,221
+texte « Energia » @ 68,315
+texte « Intro » @ 61,410
+texte « 16 » @ 61,442
+texte « Subida » @ 153,410
+texte « 8 » @ 154,442
+texte « Drop » @ 246,410
+texte « 16 » @ 246,442
+texte « Break » @ 330,410
+texte « 16 » @ 331,442
+texte « Subida » @ 424,410
+texte « 8 » @ 425,442
+texte « Drop 2 » @ 68,483
+texte « 16 » @ 69,515
+texte « Fim » @ 159,483
+texte « 16 » @ 159,515
+texte «  Intro » @ 69,555
+texte «  Subida » @ 178,555
+texte «  Drop » @ 287,555
+texte «  Break » @ 390,555
+texte «  Drop 2 » @ 80,594
+texte «  Fim » @ 181,594
+texte « Cada número: a duração da parte em compassos. » @ 270,651
+texte « ▸ Por quê? » @ 270,716
+bouton ▶ «  Ouvir o exemplo » @ 270,863
+icône ← «  Anterior » @ 112,947
+icône « Próximo  » → @ 427,947
+icône ↶ « Desfazer » @ 57,1032
+image ↷ @ 153,1019
+bouton ▶ « a música » @ 255,1032
+texte « 122 Andamento » @ 376,1032
+icône ⋮ « Mais » @ 488,1032
+onglet (lignes et note) « Minha música » [sélectionné] @ 49,1089
+onglet (quatre carrés) « Ritmo » @ 160,1089
+onglet (touches de piano) « Teclado » @ 271,1089
+onglet (curseurs) « Mix » @ 381,1089
+onglet (trois points reliés) « Compartilhar » @ 491,1089
+texte « ●  REC » @ 308,1140
+texte « ✎  Anotar » @ 406,1140
+texte « ⋯ » @ 492,1140
+texte « Modo comentários » @ 136,1140

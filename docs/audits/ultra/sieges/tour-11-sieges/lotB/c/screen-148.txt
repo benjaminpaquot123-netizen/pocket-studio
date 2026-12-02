@@ -1,0 +1,121 @@
+Écran 148 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 163,42
+bouton « Simple » @ 368,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 105  Tempo » @ 83,114
+icône « Pré-refrain mesure 17/88 » ▾ @ 262,114
+bouton « ? » @ 543,114
+icône « Partie : D · Pré-refrain » ▾ @ 148,180
+texte « Le morceau joue : touche la grille et cette partie reste sous tes doigts, en boucle. » @ 294,237
+texte « Grosse caisse 2 » [coupé] @ 96,273
+bouton [coupé] @ 163,275
+bouton @ 163,300
+bouton [coupé] @ 187,275
+bouton @ 187,300
+bouton [coupé] @ 211,275
+bouton @ 211,300
+bouton [coupé] @ 235,275
+bouton @ 235,300
+bouton [coupé] @ 260,275
+bouton @ 260,300
+bouton [coupé] @ 285,275
+bouton @ 285,300
+bouton [coupé] @ 310,275
+bouton @ 310,300
+bouton [coupé] @ 335,275
+bouton @ 335,300
+bouton [coupé] @ 360,275
+bouton @ 360,300
+bouton [coupé] @ 385,275
+bouton @ 385,300
+bouton [coupé] @ 410,275
+bouton @ 410,300
+bouton [coupé] @ 435,275
+bouton @ 435,300
+bouton [coupé] @ 460,275
+bouton @ 460,300
+bouton [coupé] @ 485,275
+bouton @ 485,300
+bouton [coupé] @ 510,275
+bouton @ 510,300
+bouton [coupé] @ 535,275
+bouton @ 535,300
+texte « Caisse » @ 96,301
+bouton @ 163,336
+bouton @ 187,336
+bouton @ 211,336
+bouton @ 235,336
+bouton @ 260,336
+bouton @ 285,336
+bouton @ 310,336
+bouton @ 335,336
+bouton @ 360,336
+bouton @ 385,336
+bouton @ 410,336
+bouton @ 435,336
+bouton @ 460,336
+bouton @ 485,336
+bouton @ 510,336
+bouton @ 535,336
+texte « Caisse 2 » @ 96,337
+bouton @ 163,372
+bouton @ 187,372
+bouton @ 211,372
+bouton @ 235,372
+bouton @ 260,372
+bouton @ 285,372
+bouton @ 310,372
+bouton @ 335,372
+bouton @ 360,372
+bouton @ 385,372
+bouton @ 410,372
+bouton @ 435,372
+bouton @ 460,372
+bouton @ 485,372
+bouton @ 510,372
+bouton @ 535,372
+texte « Claquement de mains » @ 96,373
+bouton [coupé] @ 163,392
+bouton [coupé] @ 187,392
+bouton [coupé] @ 211,392
+bouton [coupé] @ 235,392
+bouton [coupé] @ 260,392
+bouton [coupé] @ 285,392
+bouton [coupé] @ 310,392
+bouton [coupé] @ 335,392
+bouton [coupé] @ 360,392
+bouton [coupé] @ 385,392
+bouton [coupé] @ 410,392
+bouton [coupé] @ 435,392
+bouton [coupé] @ 460,392
+bouton [coupé] @ 485,392
+bouton [coupé] @ 510,392
+bouton [coupé] @ 535,392
+texte « Les transitions Chapitre 12/15 · Étape 1/2 · Facile » @ 207,441
+icône (liste) « Chapitres » @ 444,441
+icône ⌄ @ 531,441
+texte « À toi : dernière mesure, pad des toms : touche 3 cases à la suite juste avant le dernier temps. » @ 294,540
+texte « • Mesure : un tour du rythme, quatre temps ; on compte « 1, 2, 3, 4 ». » @ 294,612
+texte « • Temps : chaque « 1, 2, 3, 4 » d'une mesure, là où on tape du pied. » @ 294,669
+texte « • Pad : un carré qu'on touche pour jouer un son. » @ 238,712
+texte « ▸ Pourquoi ? » @ 294,750
+bouton (doigt qui touche) «   Y aller » @ 294,813
+bouton ▶ «  Écouter l'exemple » @ 154,897
+bouton (œil) «  Montre-moi » @ 433,897
+icône ← «  Précédent » @ 107,978
+icône « Suivant  » → @ 493,978
+icône ↶ « Annuler » @ 69,1062
+image ↷ @ 175,1052
+bouton ■ « le morceau » @ 288,1062
+texte « 105 Tempo » @ 407,1062
+icône ⋮ « Plus » @ 519,1062
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » [sélectionné] @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

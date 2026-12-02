@@ -1,0 +1,33 @@
+Écran 180 (540x1170)
+icône (dossier ouvert) ✓ @ 137,42
+bouton « Simples » @ 319,42
+icône ● @ 408,42
+bouton ▶ « esta parte » @ 487,42
+bouton « 122 Andamento » @ 90,123
+bouton « ? » @ 495,123
+texte « A linha do tempo coloca suas partes em ordem, cada uma com sua duração em compassos. Adicione na ordem. » [coupé] @ 270,214
+texte « Adicionar: » @ 109,299
+texte « Construa suas partes Capítulo 10/15 · Etapa 5/6 · Fácil » @ 178,401
+icône (liste) « Capítulos » @ 391,402
+icône ⌄ @ 483,402
+texte « Sua vez: toque em “Criar a parte Drop 2”. » @ 270,531
+texte « ▸ Por quê? » @ 270,606
+bouton ⊕ «   Criar a parte “Drop 2” » @ 270,675
+bouton ▶ «  Ouvir o exemplo » @ 142,773
+bouton (œil) «  Mostre-me » @ 397,773
+icône ← «  Anterior » @ 112,868
+icône « Próximo  » → @ 427,868
+icône ↶ « Desfazer » @ 57,953
+image ↷ @ 153,940
+bouton ▶ « a música » @ 255,953
+texte « 122 Andamento » @ 376,953
+icône ⋮ « Mais » @ 488,953
+onglet (lignes et note) « Minha música » [sélectionné] @ 49,1050
+onglet (quatre carrés) « Ritmo » @ 160,1050
+onglet (touches de piano) « Teclado » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Compartilhar » @ 491,1050
+texte « ●  REC » @ 308,1140
+texte « ✎  Anotar » @ 406,1140
+texte « ⋯ » @ 492,1140
+texte « Modo comentários » @ 136,1140

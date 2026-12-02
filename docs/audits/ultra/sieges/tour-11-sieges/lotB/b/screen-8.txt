@@ -1,0 +1,32 @@
+Écran 8 (900x1509)
+dessin @ 450,352
+texte « Son de : Mélodie » @ 157,411
+texte « Fermer » @ 821,424
+texte « Touche un son : il remplace celui de cette piste dans tout le morceau. » @ 338,445
+icône ← @ 60,511
+texte « Son court » @ 486,511
+bouton (points épars) (créneaux) « Son court Creux · court » [sélectionné] @ 234,602
+bouton (points épars) (dents de scie) « Son court futur Brillant · 4 voix · court » @ 666,602
+bouton (points épars) (créneaux) « Arpège Creux · court » @ 234,701
+bouton (points épars) (zigzag) « Cloche Doux · court » @ 666,701
+bouton (dé) « Au hasard » @ 234,793
+bouton ★ « Garder ce son » @ 666,793
+texte « « Garder ce son » le range dans tes favoris, pour tous tes projets. » @ 319,854
+titre « INSTRUMENTS RÉELS » @ 152,895
+texte « Enregistrés note par note. À télécharger une seule fois (Wi-Fi conseillé) ; en attendant, la piste joue un son de synthé. » @ 450,946
+bouton (touches de piano) « Piano à queue À télécharger : 11 Mo » @ 234,1033
+icône ▶ @ 396,1033
+bouton (touches de piano) « Piano de concert À télécharger : 16 Mo » @ 666,1033
+icône ▶ @ 828,1033
+bouton (vagues) « Cordes À télécharger : 9 Mo » @ 234,1141
+icône ▶ @ 396,1141
+bouton (vagues) « Cordes pizzicato À télécharger : 2 Mo » @ 666,1141
+icône ▶ @ 828,1141
+bouton (mégaphone) « Cuivres À télécharger : 6 Mo » @ 234,1249
+icône ▶ @ 396,1249
+bouton (souffle) « Bois À télécharger : 7 Mo » @ 666,1249
+icône ▶ @ 828,1249
+bouton ♪ « Harpe À télécharger : 4 Mo » @ 234,1357
+icône ▶ @ 396,1357
+bouton (barres de son) « Basse 808 Elle glisse d'une note à l'autre, rien à télécharger » @ 666,1358
+texte « Enregistrements : Salamander Grand Piano V3 (Alexander Holm, CC BY 3.0), Splendid Grand Piano (Akai, domaine public), VS Chamber Orchestra (Versilian Studios, CC0). » @ 450,1446

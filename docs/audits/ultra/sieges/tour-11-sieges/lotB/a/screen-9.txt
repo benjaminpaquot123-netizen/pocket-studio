@@ -1,0 +1,28 @@
+Écran 9 (588x1278)
+dessin @ 294,36
+texte « ¿Listo para compartir? » @ 207,93
+icône ✕ @ 522,114
+bouton « ↓ Más abajo » @ 113,138
+champ « Nombre de la canción » contenu « House » @ 294,223
+icône ✕ @ 522,230
+texte « 9 partes (con repeticiones: 19) » @ 239,320
+texte « 3:09 » @ 66,330
+bouton ■ «  Detener » @ 465,369
+texte « Volumen: −8,0, el volumen habitual de tu estilo » @ 195,377
+texte « detalles » @ 269,426
+bouton « ? » @ 339,425
+interrupteur « Renombrar también la canción » [coché] @ 294,501
+bouton « Streaming » @ 287,591
+bouton « Club » @ 421,591
+texte « Volumen objetivo » @ 115,591
+bouton « Auto (estilo) » [sélectionné] @ 118,672
+bouton « ? » @ 236,672
+texte (rond coché) « Todo listo: ningún solo olvidado, ninguna pista silenciada. » @ 294,756
+bouton (clap de cinéma) «   Vídeo para redes sociales · 30 s » @ 294,840
+bouton (notes sur une pile) « Más archivos Pista por pista, MIDI, FLAC… en Mix » › @ 272,936
+bouton « ? » @ 536,936
+bouton « M4A · para compartir » [sélectionné] @ 163,1038
+bouton « WAV · calidad máx. » @ 431,1038
+bouton (trois points reliés) «   Compartir » @ 294,1134
+bouton (dossier) « Mis archivos Encontrar y compartir: M4A, WAV, vídeo, .zip » › @ 272,1236
+bouton « ? » @ 536,1236

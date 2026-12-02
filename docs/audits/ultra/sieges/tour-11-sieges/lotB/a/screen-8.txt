@@ -1,0 +1,4 @@
+Écran 8 (588x1278)
+texte « WAV, FLAC, M4A » @ 185,513
+texte « WAV: calidad de estudio, se lee en todas partes, pero pesa mucho. FLAC: exactamente la misma calidad, mucho más ligero (a menudo la mitad). M4A: unas diez veces más ligero, para compartir. » @ 294,621
+texte « Entendido » @ 481,753

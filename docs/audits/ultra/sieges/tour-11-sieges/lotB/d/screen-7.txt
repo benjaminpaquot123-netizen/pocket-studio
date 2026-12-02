@@ -1,0 +1,34 @@
+Écran 7 (540x1170)
+icône (dossier ouvert) ✓ @ 137,42
+bouton « Simples » @ 319,42
+icône ● @ 408,42
+bouton ▶ « esta parte » @ 487,42
+bouton « 100 Andamento » @ 90,123
+bouton « ? » @ 495,123
+icône « Parte: A » ▾ @ 89,188
+texte « A velocidade e a cor da música Capítulo 1/15 · Etapa 1/3 · Fácil » @ 178,303
+icône (liste) « Capítulos » @ 391,303
+icône ⌄ @ 483,303
+image (rond coché) @ 36,422
+texte « Ouça um trecho de house pronto: a Subida, depois o Drop em que tudo toca, com o piano e o baixo de órgão. É isso que você vai construir. » [coupé] @ 289,476
+bouton « Baixar o kit House (4 MB) » @ 185,613
+texte « Mais tarde » @ 428,613
+texte « ▸ Por quê? » @ 270,695
+icône « Continuar lendo » ⌄ @ 270,749
+bouton ▶ «  Ouvir o exemplo » @ 204,854
+bouton → « Próxima etapa  » @ 417,854
+icône ← [désactivé] @ 57,854
+icône ↶ « Desfazer » [désactivé] @ 57,953
+image ↷ @ 153,940
+bouton ▶ « a música » @ 255,953
+texte « 100 Andamento » @ 376,953
+icône ⋮ « Mais » @ 488,953
+onglet (lignes et note) « Minha música » @ 49,1050
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 160,1050
+onglet (touches de piano) « Teclado » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Compartilhar » @ 491,1050
+texte « ●  REC » @ 308,1140
+texte « ✎  Anotar » @ 406,1140
+texte « ⋯ » @ 492,1140
+texte « Modo comentários » @ 136,1140

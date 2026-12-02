@@ -1,0 +1,34 @@
+Écran 186 (540x1170)
+icône (dossier ouvert) ✓ @ 137,42
+bouton « Simples » @ 319,42
+icône ● @ 408,42
+bouton ▶ « esta parte » @ 487,42
+bouton « 122 Andamento » @ 90,123
+bouton « ? » @ 495,123
+titre « A MÚSICA » [état « Expandido »] @ 154,183
+bouton « ? » @ 243,183
+texte « A linha do tempo coloca suas partes em ordem, cada uma com sua duração em compassos. Adicione na ordem. » @ 270,288
+texte « Adicionar: » @ 109,392
+bouton « + A · Groove » @ 163,466
+bouton « + B · Intro » @ 395,466
+bouton « + C · Subida » @ 161,558
+bouton « + D · Drop » @ 393,558
+bouton « + E · Break » [coupé] @ 151,636
+texte « Organize suas partes Capítulo 11/15 · Etapa 1/2 · Fácil » @ 178,726
+icône (liste) « Capítulos » @ 391,727
+icône ⌃ @ 483,727
+icône « Sua vez: em “Minha música”, em “Adicionar”, toque na ordem em Intro, Subida, Drop, Break, Subida, Drop 2 e Fim. A duração de cada parte vem depois. Ler » ⌃ @ 270,857
+icône ↶ « Desfazer » @ 57,953
+image ↷ @ 153,940
+bouton ▶ « a música » @ 255,953
+texte « 122 Andamento » @ 376,953
+icône ⋮ « Mais » @ 488,953
+onglet (lignes et note) « Minha música » [sélectionné] @ 49,1050
+onglet (quatre carrés) « Ritmo » @ 160,1050
+onglet (touches de piano) « Teclado » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Compartilhar » @ 491,1050
+texte « ●  REC » @ 308,1140
+texte « ✎  Anotar » @ 406,1140
+texte « ⋯ » @ 492,1140
+texte « Modo comentários » @ 136,1140

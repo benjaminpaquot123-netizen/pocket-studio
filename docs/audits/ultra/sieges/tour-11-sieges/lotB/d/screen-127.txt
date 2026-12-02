@@ -1,0 +1,38 @@
+Écran 127 (540x1170)
+icône (dossier ouvert) ✓ @ 137,42
+bouton « Simples » @ 319,42
+icône ● @ 408,42
+bouton ▶ « esta parte » @ 487,42
+bouton « 122 Andamento » @ 90,123
+bouton « ? » @ 495,123
+bouton « Baixo redondo » @ 87,188
+bouton « Acordes Piano FM » ⋮ @ 270,188
+icône ♪ « Som » @ 439,188
+bouton + «  Faixa » [coupé] @ 514,188
+image → @ 529,189
+texte « O piano Capítulo 6/15 · Etapa 2/3 · Fácil » @ 178,282
+icône (liste) « Capítulos » @ 391,283
+icône ⌄ @ 483,283
+texte « Exemplo pulado sem ouvir. » @ 200,386
+texte « Sua vez: toque na nota de baixo de cada acorde pontilhado do compasso 1: o acorde inteiro é colocado. São 4 batidas. » [coupé] @ 270,462
+texte « ▸ Por quê? » @ 270,537
+icône « Continuar lendo » ⌄ @ 270,591
+bouton (doigt qui touche) «   Eu faço » @ 270,675
+bouton ▶ «  Ouvir o exemplo » @ 142,773
+bouton (œil) «  Mostre-me » @ 397,773
+icône ← «  Anterior » @ 112,868
+icône « Próximo  » → @ 427,868
+icône ↶ « Desfazer » @ 57,953
+image ↷ @ 153,940
+bouton ▶ « a música » @ 255,953
+texte « 122 Andamento » @ 376,953
+icône ⋮ « Mais » @ 488,953
+onglet (lignes et note) « Minha música » @ 49,1050
+onglet (quatre carrés) « Ritmo » @ 160,1050
+onglet (touches de piano) « Teclado » [sélectionné] @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Compartilhar » @ 491,1050
+texte « ●  REC » @ 308,1140
+texte « ✎  Anotar » @ 406,1140
+texte « ⋯ » @ 492,1140
+texte « Modo comentários » @ 136,1140

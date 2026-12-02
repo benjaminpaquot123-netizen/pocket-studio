@@ -1,0 +1,15 @@
+Écran 5 (588x1278)
+icône ← @ 60,48
+texte « J'apprends » @ 195,48
+texte « Tu fais tout le morceau toi-même, étape par étape : je t'explique et je vérifie. » @ 294,135
+texte « Choisis ton style » @ 122,204
+bouton « Drum & bass 174 BPM » → [coupé] @ 294,242
+bouton « Jump up DnB 174 BPM » → @ 294,309
+bouton « Dubstep 140 BPM » → @ 294,423
+bouton « Minimal 128 BPM » → @ 294,537
+bouton « Gabber 175 BPM » → @ 294,651
+bouton « Afro house 122 BPM » → @ 294,765
+bouton « Speed garage 130 BPM » → @ 294,879
+bouton « Amapiano 112 BPM » → @ 294,993
+bouton « Disco / funk 116 BPM » → @ 294,1107
+bouton « Liquid DnB 174 BPM » → @ 294,1217

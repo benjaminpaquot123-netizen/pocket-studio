@@ -1,0 +1,54 @@
+Écran 199 (540x1170)
+icône (dossier ouvert) ✓ @ 137,42
+bouton « Simples » @ 319,42
+icône ● @ 408,42
+bouton ▶ « esta parte » @ 487,42
+bouton « 122 Andamento » @ 90,123
+texte « Subida compasso 17/96 » @ 304,123
+bouton « ? » @ 495,123
+icône « Parte: C · Subida » ▾ @ 149,198
+texte « Compasso » [coupé] @ 113,245
+bouton « ? » [coupé] @ 207,246
+texte « ◀ » [coupé] @ 275,249
+bouton « 1 » [coupé] @ 356,246
+bouton « 2 » [coupé] @ 437,246
+texte « ▶ » [désactivé] @ 240,316
+bouton « 3 » @ 78,316
+bouton « 4 » [sélectionné] @ 159,316
+bouton « Seguir » @ 354,316
+texte « Compasso 4/4 » @ 149,388
+texte « Hi-hat · 3 batidas a mais aqui (riscadas) » @ 274,447
+bouton « 1 » [état « batida, intensidade 62% »] @ 67,538
+bouton [état « batida, intensidade 30% »] @ 124,538
+bouton [état « vazio »] @ 182,538
+bouton [état « batida, intensidade 32% »] @ 240,538
+bouton « 2 » [état « batida, intensidade 47% »] @ 298,538
+bouton [état « batida, intensidade 34% »] @ 356,538
+bouton [état « vazio »] @ 414,538
+bouton [état « batida, intensidade 30% »] @ 472,538
+bouton « 3 » [état « batida, intensidade 53% »] @ 67,609
+bouton [état « batida, intensidade 27% »] @ 124,609
+bouton [état « vazio »] @ 182,609
+bouton [état « batida, intensidade 36% »] @ 240,609
+bouton « 4 » [état « batida, intensidade 48%, riscado: tire »] @ 298,609
+bouton [état « batida, intensidade 33%, riscado: tire »] @ 356,609
+bouton [état « vazio »] @ 414,609
+bouton [état « batida, intensidade 26%, riscado: tire »] @ 472,609
+texte « As transições Capítulo 12/15 · Etapa 1/3 · Fácil » @ 178,726
+icône (liste) « Capítulos » @ 391,727
+icône ⌃ @ 483,727
+icône « Sua vez: na parte “Subida”, último compasso, apague as batidas do último tempo (toque em cada X vermelho): um tempo de silêncio logo antes do Drop. Ler » ⌃ @ 270,857
+icône ↶ « Desfazer » @ 57,953
+image ↷ @ 153,940
+bouton ▶ « a música » @ 255,953
+texte « 122 Andamento » @ 376,953
+icône ⋮ « Mais » @ 488,953
+onglet (lignes et note) « Minha música » @ 49,1050
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 160,1050
+onglet (touches de piano) « Teclado » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Compartilhar » @ 491,1050
+texte « ●  REC » @ 308,1140
+texte « ✎  Anotar » @ 406,1140
+texte « ⋯ » @ 492,1140
+texte « Modo comentários » @ 136,1140

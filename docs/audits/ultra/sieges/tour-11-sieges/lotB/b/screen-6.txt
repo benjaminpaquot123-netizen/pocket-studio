@@ -1,0 +1,20 @@
+Écran 6 (900x1509)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 858,48
+texte « Étape 1 : choisis un style » @ 135,69
+texte « Changer » @ 400,120
+texte « Ce morceau sera en mode Simple. » @ 181,120
+bouton (disque) ⌄ « House 9 styles » [coupé, état « fermé »] @ 450,168
+bouton (enceinte) « Bass music 7 styles » ⌄ [état « fermé »] @ 450,234
+bouton (micro) « Hip-hop 7 styles » ⌄ [état « fermé »] @ 450,330
+bouton ♪ « Autres 4 styles » ⌃ [état « ouvert »] @ 450,426
+bouton « Reggaeton 96 BPM Le rythme latino qui fait danser partout : le « boum-tchi-boum-tchi » du dembow, une basse ronde et des accords qui chaloupent. Pour l'idée : Bad Bunny – Tití Me Preguntó (2022) » @ 450,555
+icône ▶ @ 57,525
+bouton « Afrobeats 105 BPM La pop venue du Nigeria et du Ghana : un groove souple et dansant, des percussions qui se répondent et des mélodies ensoleillées. Pour l'idée : Rema & Selena Gomez – Calm Down (2022) » @ 450,717
+icône ▶ @ 57,687
+bouton « Synthwave 105 BPM Le son des années 80 remis à la mode (Stranger Things, Blinding Lights) : une caisse claire énorme qui résonne, une basse qui pulse sans arrêt et des notes de synthé qui tournent en boucle. Pour l'idée : The Weeknd – Blinding Lights (2019) » @ 450,879
+icône ▶ @ 57,849
+bouton « Pop 116 BPM La pop des radios d'aujourd'hui : un rythme simple qui donne envie de bouger, les quatre accords qu'on entend partout et une mélodie qu'on retient. Il ne manque plus que ta voix ! Pour l'idée : • Sabrina Carpenter – Espresso (2024) • Taylor Swift – Anti-Hero (2022) • The Weeknd – Blinding Lights (2019) • Dua Lipa – Don't Start Now (2019) • Angèle – Balance ton quoi (2019) • Ed Sheeran – Shape of You (2017) » @ 450,1233
+icône ▶ @ 57,1011
+bouton ▶ «  Créer et écouter » @ 478,1152
+bouton « Choisir ce style et continuer » @ 478,1236

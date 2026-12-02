@@ -1,0 +1,4 @@
+Écran 14 (588x1278)
+texte « Pista por pista » @ 160,513
+texte « Un archivo por pista (batería, bajo, sinte…), para seguir el tema en otro programa. Con o sin los envíos: la reverb y el eco quedan en cada pista, o aparte. » @ 294,621
+texte « Entendido » @ 481,753

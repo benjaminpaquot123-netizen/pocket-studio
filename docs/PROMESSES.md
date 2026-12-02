@@ -62,4 +62,5 @@
 - [x] 2026-12-01 : corriger tous les défauts connus (restes du tour 10 et reports), discussions gardées ouvertes jusqu'à leur fin, puis seulement compiler la BenStudio Test (en local, tête à CI verte, scénarios neufs + contrôle des correctifs) et l'envoyer par fichier. Annulé par Benjamin le 2026-12-01 à 23 h 50 : pas de BenStudio Test ; remplacé par la ligne suivante.
 
 - [ ] 2026-12-01 : finir 100 % des défauts en cours (T2, RER, lot de restes, CAP), puis la BenStudio Test ci-dessous.
-- [ ] 2026-12-01 : une fois 100 % des défauts corrigés et la CI verte, écrire de nouveaux parcours (fait par le chef lui-même, 1A) pour les testeurs IA, les leur faire jouer sur cette version, puis compiler la BenStudio Test (en local) et l'envoyer à Benjamin par fichier.
+- [x] 2026-12-01 : une fois 100 % des défauts corrigés et la CI verte, écrire de nouveaux parcours (fait par le chef lui-même, 1A) pour les testeurs IA, les leur faire jouer sur cette version, puis compiler la BenStudio Test (en local) et l'envoyer à Benjamin par fichier. — v13 envoyée le 2026-12-02 à 17 h 57 sur demande de Benjamin (intégration abfc10694, avant les lots T11-TUTO/APP) ; la v14 avec ces corrections reste promise.
+- [ ] 2026-12-02 : BenStudio Test v14 avec les corrections des lots T11-TUTO et T11-APP, après leur CI verte.

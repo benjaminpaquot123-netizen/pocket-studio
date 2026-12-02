@@ -20,3 +20,8 @@ Base c5864d085, branche eq/lot-restes.
 - La trace est lue par réflexion, sans jamais créer de modèle, et elle ne fait jamais échouer l'étape autrement.
 - Vérifié : le test tablette ciblé est vert. Un essai jetable, non commité, a affiché la trace : « projets=[…:Mon premier rythme, autre_robot:Autre], loading=false, busy=false, … ».
 - `shards.py policy` : OK.
+
+## Relecture neuve (sous-agent)
+- Verdict : OK, rien de bloquant. Seul synthwave change ; l'Intro, le Pont et le Refrain restent comme avant.
+- Remarque, comportement d'avant : la fin de partie du Couplet (`DrumHumanizer.ending`, Ending.Toms) peut encore écrire un petit roulement sur la piste 7 (tom grave). Le test ne lit pas cette piste.
+- Remarque : sur le téléphone, le moniteur d'activités et ActivityThread peuvent ne rien rendre. La trace dit alors « modèle introuvable », sans jamais faire échouer le test autrement. Sous Robolectric, elle lit bien la liste (vérifié).

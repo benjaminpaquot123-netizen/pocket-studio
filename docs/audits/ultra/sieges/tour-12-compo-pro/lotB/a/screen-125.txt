@@ -1,0 +1,17 @@
+Écran 125 (588x1278)
+texte « Que veux-tu faire bouger ? » @ 280,175
+texte « 1. Choisis la piste : » @ 145,238
+bouton « Batterie » @ 122,307
+bouton « Acid 303 » [sélectionné] @ 281,307
+bouton « Lead carré » @ 137,388
+bouton « Accords » @ 307,388
+bouton « Basse » @ 454,388
+bouton « Arpège » @ 120,469
+bouton « Remix » @ 262,469
+bouton « Réverbe et écho communs » @ 218,550
+texte « 2. Ce qui bouge sur « Acid 303 » : » @ 221,619
+texte « Acid 303 » @ 121,670
+bouton « Filtre (balayage) Ajoute un filtre à cette piste et fais-le s'ouvrir ou se fermer : l'effet qu'on entend le plus. » @ 294,751
+bouton « 303 Coupure Ouvre et ferme le filtre de la 303 : le « wiou » de l'acide. » @ 294,871
+bouton « Volume Plus fort ou moins fort : fondus, entrées, coupures. » [coupé] @ 294,976
+texte « Fermer » @ 482,1091

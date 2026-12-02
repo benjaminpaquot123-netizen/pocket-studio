@@ -1,0 +1,8 @@
+Écran 154 (588x1278)
+texte « Mes fichiers » @ 143,477
+texte « Les sons sont dans Musique › BenStudio, les vidéos dans Films › BenStudio, les .zip dans Documents › BenStudio, sur cet appareil. Les plus récents d'abord. » @ 294,565
+texte « Rétro-techno-morceau-club-
+20261202-191723.wav » @ 181,654
+texte « Partager » @ 489,667
+texte « 2 déc. 2026 19:17 · 1 Ko » @ 143,697
+texte « Fermer » @ 497,789

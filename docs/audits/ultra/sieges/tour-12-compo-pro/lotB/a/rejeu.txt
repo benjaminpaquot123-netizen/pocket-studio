@@ -1,0 +1,1 @@
+main rendue au pas 36 : écran 36 différent de l'origine (après le geste 35) ; rejeu non fidèle (35 gestes de l'origine sur 128 rejoués) ; écran changé : écran 36, empreinte b331d5e9d2 (origine d9ad73ffe1), première ligne différente : origine « bouton « Do ↑ » @ 70,683 », rejeu « bouton « Do » @ 70,683 »

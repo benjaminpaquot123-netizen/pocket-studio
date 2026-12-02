@@ -1,0 +1,58 @@
+Écran 36 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 139,42
+texte « Pro » @ 306,42
+bouton « A » ▾ @ 381,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 130  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Batterie 16 pads » @ 79,183
+onglet « Acid 303 Boucle acide » [sélectionné] @ 246,183
+onglet « Voix Micro » @ 401,183
+onglet « Remix Séparer » [coupé] @ 516,183
+image → @ 577,184
+texte « Partie : A » @ 67,243
+bouton « Do Ré Mi » [coupé] @ 476,285
+texte « Longueur » @ 86,367
+bouton « 1 mesure » @ 209,367
+bouton « 2 » [sélectionné] @ 324,367
+bouton « 3 » @ 405,367
+bouton « 4 » @ 486,367
+bouton « 8 » @ 78,439
+bouton « 1 » [sélectionné] @ 156,523
+bouton « 2 » @ 237,523
+bouton « Suivre » [sélectionné] @ 339,523
+texte « Mesure » @ 76,523
+texte « Copier → 2 » @ 116,595
+bouton « Do ↑ » @ 70,683
+bouton « Do ↑ » @ 133,683
+bouton « – » @ 197,684
+bouton « – » @ 261,684
+bouton « Do# » @ 325,684
+bouton « – » @ 389,684
+bouton « – » @ 453,684
+bouton « – » @ 517,684
+bouton « Do# » @ 70,778
+bouton « La# » @ 133,778
+bouton « Do » @ 197,779
+bouton « – » @ 261,779
+bouton « Sol » @ 325,779
+bouton « – » @ 389,779
+bouton « – » @ 453,779
+bouton « Sol ⌒ » @ 517,779
+texte « Touche un pas pour le modifier. Couleur pleine = accent, ⌒ = slide, ↑ = octave au-dessus (Up), ↓ = en dessous (Down), – = silence, 🔒 = gardé par le générateur. » @ 294,887
+bouton (boussole) « Guide  · Ajoute une mélodie 23 % » ⌃ [état « replié »] @ 294,990
+icône ↶ « Annuler » @ 69,1062
+icône ↷ « Rétablir » [désactivé] @ 175,1062
+bouton ▶ « le morceau » @ 288,1062
+texte « 130 Tempo » @ 407,1062
+icône (trois points reliés) « Partager » @ 519,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

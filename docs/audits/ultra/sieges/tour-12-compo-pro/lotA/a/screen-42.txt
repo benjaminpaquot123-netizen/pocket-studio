@@ -1,0 +1,22 @@
+Écran 42 (588x1278)
+dessin @ 294,36
+texte « Son de : Synthé » @ 150,93
+texte « Fermer » @ 509,120
+texte « Touche un son : il remplace celui de cette piste dans tout le morceau. » @ 239,141
+icône ← @ 60,219
+texte « Leads » @ 330,219
+bouton (éclair) (dents de scie) « Lead Scie · tenu » @ 294,310
+bouton (éclair) (créneaux) « Lead carré Carré · tenu » @ 294,409
+bouton (éclair) (dents de scie) « Lead acide Scie · tenu » @ 294,508
+bouton (éclair) (dents de scie) « Supersaw Scie · 7 voix · tenu » @ 294,607
+bouton (éclair) (dents de scie) « Lead trance Scie · 4 voix · tenu » @ 294,706
+bouton (éclair) (dents de scie) « Hoover Scie · 7 voix · tenu » @ 294,805
+bouton (dé) « Au hasard » @ 156,897
+bouton ★ « Garder ce son » @ 432,897
+texte « « Garder ce son » le range dans tes favoris, pour tous tes projets. » @ 294,972
+titre « INSTRUMENTS RÉELS » @ 152,1026
+texte « Enregistrés note par note. À télécharger une seule fois (Wi-Fi conseillé) ; en attendant, la piste joue un son de synthé. » @ 294,1090
+bouton (touches de piano) « Piano à queue À télécharger : 11 Mo » @ 294,1191
+icône ▶ @ 516,1191
+bouton (touches de piano) « Piano de concert À télécharger : 16 Mo » [coupé] @ 294,1264
+icône ▶ [coupé] @ 516,1273

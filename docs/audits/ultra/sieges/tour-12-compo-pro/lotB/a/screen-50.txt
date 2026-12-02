@@ -1,0 +1,60 @@
+Écran 50 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 139,42
+texte « Pro » @ 306,42
+bouton « A » ▾ @ 381,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 130  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Acid 303 Boucle acide » [coupé] @ 23,186
+onglet « Voix Micro » @ 90,186
+onglet « Remix Séparer » @ 220,186
+bouton « Lead carré » ⋮ @ 392,186
+icône ♪ « Son » [coupé] @ 532,186
+image ← @ 10,187
+image → @ 577,187
+texte « Partie : A » @ 67,249
+texte « − » [désactivé] @ 157,310
+texte « + » @ 310,310
+bouton « 1/16 » @ 470,310
+bouton « 1/8 » [coupé, sélectionné] @ 535,310
+texte « Boucle » @ 73,310
+texte « 1 mes. » @ 234,310
+texte «   Note » @ 390,310
+bouton « Accords » @ 109,391
+bouton « Basse en fantôme » @ 296,391
+texte « En rythme 50 % » [coupé] @ 480,391
+texte « mes. » @ 69,448
+bouton « 1 » @ 321,460
+dessin @ 69,508
+dessin @ 69,538
+dessin @ 69,568
+dessin @ 69,598
+texte « Do4 » @ 69,628
+dessin @ 69,658
+dessin @ 69,688
+dessin @ 69,718
+dessin @ 69,748
+dessin @ 69,778
+dessin @ 69,808
+dessin @ 69,838
+dessin @ 69,868
+dessin @ 69,898
+dessin @ 69,928
+dessin [coupé] @ 69,948
+dessin [coupé] @ 321,723
+bouton (boussole) « Guide  · Fais une deuxième partie 30 % » ⌃ [état « replié »] @ 294,990
+icône ↶ « Annuler » @ 69,1062
+icône ↷ « Rétablir » [désactivé] @ 175,1062
+bouton ▶ « le morceau » @ 288,1062
+texte « 130 Tempo » @ 407,1062
+icône (trois points reliés) « Partager » @ 519,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

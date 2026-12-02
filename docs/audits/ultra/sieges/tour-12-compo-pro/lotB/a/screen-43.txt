@@ -1,0 +1,75 @@
+Écran 43 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 139,42
+texte « Pro » @ 306,42
+bouton « A » ▾ @ 381,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 130  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Acid 303 Boucle acide » [coupé] @ 23,186
+onglet « Voix Micro » @ 90,186
+onglet « Remix Séparer » @ 220,186
+bouton « Lead carré » ⋮ @ 392,186
+icône ♪ « Son » [coupé] @ 532,186
+image ← @ 10,187
+image → @ 577,187
+texte « Partie : A » @ 67,249
+bouton « Clavier » [sélectionné] @ 78,324
+bouton « Notes » @ 203,324
+icône (poubelle et traits) «  Vider » [désactivé] @ 508,324
+bouton ● «  Enregistrer ma mélodie » @ 217,417
+icône (chronomètre) «  1 » @ 471,417
+bouton « ? » @ 548,417
+bouton (horloge et flèche) «  Garder ce que je viens de jouer » @ 294,513
+titre « CLAVIER » [état « Déplié »] @ 130,630
+bouton « ? » @ 197,630
+icône − @ 347,630
+icône + @ 510,630
+texte « Octave 3 » @ 428,630
+bouton « Accords » @ 109,714
+bouton « Pads » @ 236,714
+bouton « 2 octaves » [sélectionné] @ 116,798
+bouton « 1 octave » @ 265,798
+bouton « Gamme » @ 404,798
+bouton « Do » [coupé] @ 60,900
+bouton [coupé] @ 77,900
+bouton [coupé] @ 96,900
+bouton [coupé] @ 113,900
+bouton [coupé] @ 132,900
+bouton [coupé] @ 168,900
+bouton [coupé] @ 185,900
+bouton [coupé] @ 204,900
+bouton [coupé] @ 221,900
+bouton [coupé] @ 240,900
+bouton [coupé] @ 257,900
+bouton [coupé] @ 276,900
+bouton « Do » [coupé] @ 312,900
+bouton [coupé] @ 329,900
+bouton [coupé] @ 348,900
+bouton [coupé] @ 365,900
+bouton [coupé] @ 384,900
+bouton [coupé] @ 420,900
+bouton [coupé] @ 437,900
+bouton [coupé] @ 456,900
+bouton [coupé] @ 473,900
+bouton [coupé] @ 492,900
+bouton [coupé] @ 509,900
+bouton [coupé] @ 528,900
+image ✓ @ 33,894
+texte « Annuler » @ 505,900
+texte « Nouveau son : Lead carré » @ 257,900
+bouton (boussole) « Guide  · Ajoute une mélodie 23 % » ⌃ [état « replié »] @ 294,990
+icône ↶ « Annuler » @ 69,1062
+icône ↷ « Rétablir » [désactivé] @ 175,1062
+bouton ▶ « le morceau » @ 288,1062
+texte « 130 Tempo » @ 407,1062
+icône (trois points reliés) « Partager » @ 519,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

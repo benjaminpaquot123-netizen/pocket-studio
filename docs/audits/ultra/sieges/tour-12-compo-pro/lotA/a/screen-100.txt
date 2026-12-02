@@ -1,0 +1,51 @@
+Écran 100 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 178,42
+texte « Pro » @ 384,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 130  BPM » @ 73,114
+icône « D mes. 33/40 » ▾ @ 228,114
+bouton (flèches en boucle) [état « désactivé »] @ 462,114
+bouton « ? » @ 543,114
+onglet « Ligne du temps » @ 125,186
+onglet « Parties » [sélectionné] @ 286,186
+texte « Touche une partie pour régler sa longueur ; ▶ écoute le morceau à partir d'elle. » @ 294,244
+icône ▶ @ 78,325
+texte « A × 8  ·  16 mes. » @ 222,325
+icône − @ 366,325
+icône + @ 438,325
+icône ⋮ @ 510,325
+icône ▶ @ 78,422
+texte « B × 8  ·  16 mes.  ·  mélange » @ 222,422
+icône − @ 366,422
+icône + @ 438,422
+icône ⋮ @ 510,422
+icône ▶ @ 78,519
+texte « D × 4  ·  8 mes. » @ 222,519
+icône − @ 366,519
+icône + @ 438,519
+icône ⋮ @ 510,519
+texte « Ajouter : » @ 83,588
+bouton « + A » @ 96,651
+bouton « + B » @ 212,651
+bouton « + C · B + » @ 354,651
+bouton « + Nouvelle partie (copie de D) » @ 347,732
+bouton « + D » @ 96,732
+bouton « + Nouvelle partie vide » @ 190,813
+texte « − / + : répétitions. Gris : durée fixée (conseillée ou Live) ou 1 seule fois. » @ 294,888
+texte « 40 mesures · 1:14 » @ 294,939
+bouton (boussole) « Guide  · Le style, le tempo et la tonalité 43 % » ⌃ [état « replié »] @ 294,990
+icône ↶ « Annuler » @ 69,1062
+icône ↷ « Rétablir » [désactivé] @ 175,1062
+bouton ▶ « le morceau » @ 288,1062
+texte « 130 Tempo » @ 407,1062
+icône (trois points reliés) « Partager » @ 519,1062
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

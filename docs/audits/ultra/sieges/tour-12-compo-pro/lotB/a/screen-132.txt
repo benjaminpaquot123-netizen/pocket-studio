@@ -1,0 +1,57 @@
+Écran 132 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 178,42
+texte « Pro » @ 384,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 130  BPM » @ 73,114
+icône « D mes. 33/98 » ▾ @ 228,114
+bouton (flèches en boucle) [état « désactivé »] @ 462,114
+bouton « ? » @ 543,114
+bouton « ? » @ 148,195
+icône (étincelles) «  Effets du pad » @ 456,196
+texte « Volumes » @ 81,196
+texte « Batterie » @ 84,283
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 57,358
+bouton (casque) [état « désactivé »] @ 111,358
+curseur [état « +0,0 dB », à 80 %, poignée @ 84,446] @ 84,519
+texte « +0,0 » @ 84,661
+texte « Acid 303 » @ 204,283
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 177,358
+bouton (casque) [état « désactivé »] @ 231,358
+curseur [état « -2,8 dB », à 68 %, poignée @ 204,474] @ 204,519
+texte « -2,8 » @ 204,661
+image (courbe) @ 198,693
+texte « 1 » @ 216,693
+texte « Lead carré » @ 324,283
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 297,358
+bouton (casque) [état « désactivé »] @ 351,358
+curseur [état « +0,0 dB », à 80 %, poignée @ 324,446] @ 324,519
+texte « +0,0 » @ 324,661
+texte « Accords » @ 444,283
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 417,358
+bouton (casque) [état « désactivé »] @ 471,358
+curseur [état « -3,7 dB », à 64 %, poignée @ 444,484] @ 444,519
+texte « -3,7 » @ 444,661
+texte « Basse » [coupé] @ 517,283
+bouton (haut-parleur et ondes) [coupé, allumé, état « activé »] @ 517,358
+bouton › @ 546,469
+image (courbe) @ 60,797
+texte « Courbes et effets » @ 193,783
+texte « 2 réglages bougent tout seuls. » @ 231,814
+bouton « Voir les courbes » @ 165,876
+bouton « Ce qui joue » @ 423,876
+bouton (boussole) « Guide  · Le style, le tempo et la tonalité 43 % » ⌃ [état « replié »] @ 294,990
+icône ↶ « Annuler » @ 69,1062
+icône ↷ « Rétablir » [désactivé] @ 175,1062
+bouton ▶ « le morceau » @ 288,1062
+texte « 130 Tempo » @ 407,1062
+icône (trois points reliés) « Partager » @ 519,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

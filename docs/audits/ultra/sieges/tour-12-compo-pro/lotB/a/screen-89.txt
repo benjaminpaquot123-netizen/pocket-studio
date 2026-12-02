@@ -1,0 +1,55 @@
+Écran 89 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 178,42
+texte « Pro » @ 384,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 130  BPM » @ 73,114
+icône « B mes. 3/18 » ▾ @ 221,114
+bouton (flèches en boucle) [état « désactivé »] @ 462,114
+bouton « ? » @ 543,114
+bouton (casque) « Solo actif sur Basse Tout désactiver » @ 294,174
+onglet « Ligne du temps » [sélectionné] @ 113,243
+onglet « Parties » @ 274,243
+bouton » « Suivre » [sélectionné] @ 412,243
+bouton « Boucle » (flèches en boucle) [coupé] @ 500,243
+icône (quatre coins) @ 552,243
+texte « Parties » @ 53,305
+texte « Mesures » @ 60,345
+dessin @ 381,322
+texte « Batterie » @ 66,387
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 56,437
+bouton (casque) [état « désactivé »] @ 125,437
+texte « Acid 303 » @ 72,485
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 56,535
+bouton (casque) [état « désactivé »] @ 125,535
+texte « Lead carré » @ 80,583
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 56,633
+bouton (casque) [état « désactivé »] @ 125,633
+texte « Accords » @ 69,681
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 56,731
+bouton (casque) [état « désactivé »] @ 125,731
+texte « Basse » @ 58,779
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 56,829
+bouton (casque) [allumé, état « activé »] @ 125,829
+texte « Arpège » @ 63,877
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 56,927
+bouton (casque) [état « désactivé »] @ 125,927
+dessin @ 381,657
+icône (loupe +) @ 534,753
+icône (loupe −) @ 534,825
+icône (flèches vers les coins) @ 534,897
+bouton (boussole) « Guide  · À corriger : Un solo est resté allumé 37 % » ⌃ [état « replié »] @ 294,990
+icône ↶ « Annuler » @ 69,1062
+icône ↷ « Rétablir » [désactivé] @ 175,1062
+bouton ▶ « le morceau » @ 288,1062
+texte « 130 Tempo » @ 407,1062
+icône (trois points reliés) « Partager » @ 519,1062
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

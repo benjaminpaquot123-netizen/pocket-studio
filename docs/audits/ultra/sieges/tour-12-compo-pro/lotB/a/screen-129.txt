@@ -1,0 +1,57 @@
+Écran 129 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 178,42
+texte « Pro » @ 384,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 130  BPM » @ 73,114
+icône « D mes. 33/98 » ▾ @ 228,114
+bouton (flèches en boucle) [état « désactivé »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+bouton « 1 point par temps (¼ de mesure) » [coupé] @ 229,157
+texte « Une valeur par mesure sur tout le morceau (98 mesures) ; elle glisse d'un point à l'autre. » @ 294,219
+bouton (pinceau) « Dessiner » [sélectionné] @ 124,291
+bouton (courbe) « Ligne » @ 281,291
+bouton (carré en pointillé) « Zone » @ 418,291
+texte « Lisser » @ 92,369
+icône (loupe −) @ 187,369
+icône (loupe +) @ 287,369
+texte « ×2 » @ 237,369
+icône ← [désactivé] @ 78,447
+icône → @ 271,447
+texte « mes. 1 à 49 » @ 174,447
+texte « 100 % » @ 90,504
+texte « 50 % » @ 95,594
+texte « 0 % » @ 101,684
+texte « mesure » @ 81,734
+texte « 1 » @ 133,732
+texte « 9 » @ 204,732
+texte « 17 » @ 276,732
+texte « 25 » @ 347,732
+texte « 33 » @ 416,732
+texte « 41 » @ 483,732
+texte « 49 » @ 553,732
+texte « partie » @ 81,765
+texte « A » @ 139,765
+texte « B » @ 275,765
+texte « D » @ 413,765
+texte « C · B + » @ 506,765
+texte « B » @ 544,765
+titre « SORTIE GÉNÉRALE » [état « Déplié »] @ 182,864
+bouton « ? » @ 301,864
+texte « Volume : — » @ 100,910
+bouton (boussole) « Guide  · Le style, le tempo et la tonalité 43 % » ⌃ [état « replié »] @ 294,990
+icône ↶ « Annuler » @ 69,1062
+icône ↷ « Rétablir » [désactivé] @ 175,1062
+bouton ▶ « le morceau » @ 288,1062
+texte « 130 Tempo » @ 407,1062
+icône (trois points reliés) « Partager » @ 519,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

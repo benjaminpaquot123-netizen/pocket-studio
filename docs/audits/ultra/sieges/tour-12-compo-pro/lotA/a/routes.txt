@@ -1,0 +1,16 @@
+welcome
+mode_step
+rhythm/tab_Sons
+dialogue:tempo_sheet
+acid/tab_Sons
+synth/tab_Sons
+dialogue:sound_chooser
+help_labels
+dialogue:track_add_sheet
+session/tab_Structure
+timeline_screen/tab_Structure
+dialogue:part_sheet
+mixer/tab_Mix
+automation/tab_Mix
+dialogue:automation_picker
+auto_lane_1/tab_Mix

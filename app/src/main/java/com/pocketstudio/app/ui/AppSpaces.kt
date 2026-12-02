@@ -249,8 +249,8 @@ internal fun plusEntries(
 ): List<PlusEntry> = if (simple && simpleWays != null) simplePlusEntries(home, projects, setSimple, bugReport, simpleWays, files) else listOfNotNull(
     // Owner (2026-10-29): the home screen, its Remix card, one touch away from a project.
     home?.let { PlusEntry("home", Icons.Filled.Home, tr("Accueil"), tr("Continuer, nouveau morceau, Remix…"), open = it) },
-    PlusEntry("projects", Icons.Filled.FolderOpen, tr("Mes projets"), tr("Ouvrir, créer, dupliquer, partager un projet"), open = projects),
-    files?.let { PlusEntry("files", Icons.Filled.Folder, tr("Mes fichiers"), tr("Retrouver et renvoyer : M4A, WAV, vidéo, .zip"), open = it) },
+    PlusEntry("projects", Icons.Filled.FolderOpen, tr("Mes projets"), tr("Ouvrir, créer, dupliquer, partager un morceau"), open = projects),
+    files?.let { PlusEntry("files", Icons.Filled.Folder, tr("Mes fichiers"), tr("Retrouver et partager : M4A, WAV, vidéo, .zip"), open = it) },
     PlusEntry("Aide", Icons.AutoMirrored.Filled.HelpOutline, tr("Aide"), tr("La visite rapide, le Guide, le lexique"), page = ToolPage.Aide),
     PlusEntry("missions", Icons.Filled.Flag, tr("Mon premier morceau, avec le Guide"), tr("Ses premières cartes, du style au partage"), open = missions),
     PlusEntry("glossary", Icons.AutoMirrored.Filled.MenuBook, tr("Les mots de la musique, à écouter"), tr("Chaque mot avec un exemple sonore"), open = glossary),
@@ -274,8 +274,8 @@ private fun simplePlusEntries(
     files: (() -> Unit)?,
 ): List<PlusEntry> = listOfNotNull(
     home?.let { PlusEntry("home", Icons.Filled.Home, tr("Accueil"), tr("Continuer, nouveau morceau, Remix…"), open = it) },
-    PlusEntry("projects", Icons.Filled.FolderOpen, tr("Mes projets"), tr("Ouvrir, créer, dupliquer, partager un projet"), open = projects),
-    files?.let { PlusEntry("files", Icons.Filled.Folder, tr("Mes fichiers"), tr("Retrouver et renvoyer : M4A, WAV, vidéo, .zip"), open = it) },
+    PlusEntry("projects", Icons.Filled.FolderOpen, tr("Mes projets"), tr("Ouvrir, créer, dupliquer, partager un morceau"), open = projects),
+    files?.let { PlusEntry("files", Icons.Filled.Folder, tr("Mes fichiers"), tr("Retrouver et partager : M4A, WAV, vidéo, .zip"), open = it) },
     PlusEntry("voice", Icons.Filled.Mic, tr("Enregistrer ma voix"), tr("Le micro enregistre par-dessus ta musique, pile en rythme."), open = ways.voice),
     PlusEntry("library", Icons.Filled.LibraryMusic, tr("Bibliothèque de sons"), tr("Écouter et choisir des sons"), open = ways.library),
     PlusEntry("mine", Icons.Filled.Star, tr("Ma bibliothèque"), tr("Les sons que tu as gardés"), open = ways.mine),
@@ -585,27 +585,47 @@ fun SimpleTracksCard(tracks: List<SimpleTrack>, actions: SimpleTracksActions, li
         val change = with(density) { measurer.measure(tr("Changer le son"), MaterialTheme.typography.bodySmall).size.width.toDp() }
         // Review of the lot (moyen n° 3): « Écouter seule » keeps its words, on two lines when one does not fit; its ▶ alone
         // only where even its longest word does not.
-        val labelWord = with(density) { tr("Écouter seule").split(' ').maxOf { measurer.measure(it, labelStyle).size.width }.toDp() }
+        // Tour 11, A4-L6: the words as the button shows them on two lines (cut at the first space: « Listen » over « on its own »).
+        val labelWord = with(density) { measurer.measure(tr("Écouter seule").replaceFirst(' ', '\n'), labelStyle).size.width.toDp() }
         val oneLine = maxWidth >= ALONE_ROW_ROOM + maxOf(word, change) + label
         val narrow = maxWidth < ALONE_ROW_ROOM + maxOf(word, change) + labelWord
+        // Tour 11, A4-L6 (« "Changer le son" tient sur une ligne »): when even the ▶ alone leaves the link row too little
+        // room (big text, a narrow phone), the two buttons go under it, at the row's end.
+        val stacked = narrow && maxWidth < STACKED_ROW_ROOM + maxOf(word, change)
+        val underIconOnly = maxWidth < UNDER_ROW_ROOM + label
         // The card's own spacing between the rows (NeonCard: 8 dp).
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         tracks.forEachIndexed { i, t ->
             if (i > 0) HorizontalDivider(color = Neon.Outline.copy(alpha = 0.5f))
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
+            val link: @Composable (Modifier) -> Unit = { m ->
                 // Chantier 2 (G3): the track opens its sounds: the shared link row (its colour, its name, « Changer le son », ›).
                 com.pocketstudio.ui.LinkRow(
                     t.name, onClick = { actions.changeSound(t.key) },
-                    modifier = Modifier.weight(1f).spot("simple_track_${t.key}", if (i == 0) tr("Changer le son") else null).testTag("simple_track_${t.key}"),
+                    modifier = m.spot("simple_track_${t.key}", if (i == 0) tr("Changer le son") else null).testTag("simple_track_${t.key}"),
                     subtitle = if (t.mute) tr("coupée") else tr("Changer le son"), subtitleColor = if (t.mute) Neon.Amber else Neon.TextSecondary,
                     clickLabel = tr("Changer le son de %s", t.name),
                     leading = { Box(Modifier.size(12.dp).background(t.color, CircleShape)) },
                 )
-                com.pocketstudio.app.rhythm.AloneButton(trackAlone(t), tr("Écouter seule"), t.name, "simple_alone_${t.key}", compact = true, iconOnly = narrow, twoLines = !oneLine) { actions.listenAlone(t.key) }
+            }
+            val buttons: @Composable (Boolean, Boolean) -> Unit = { iconOnly, twoLines ->
+                com.pocketstudio.app.rhythm.AloneButton(trackAlone(t), tr("Écouter seule"), t.name, "simple_alone_${t.key}", compact = true, iconOnly = iconOnly, twoLines = twoLines) { actions.listenAlone(t.key) }
                 // A fader, not a loudspeaker (owner, APK 224: the 🔊 looked like « play » and stayed silent).
                 IconButton(onClick = { sheetFor = t.key }, modifier = Modifier.spot("simple_volume_${t.key}").testTag("simple_volume_${t.key}")) {
                     // Audit ultra round 2 (n° 17, seat B d): « Supprimer » was behind a button named « Volume »: named for all it holds.
                     Icon(Icons.Filled.Tune, contentDescription = if (t.deletable) tr("Réglages de %s : volume, couper, supprimer", t.name) else tr("Réglages de %s : volume, couper", t.name), tint = if (t.mute) Neon.Amber else Neon.TextPrimary)
+                }
+            }
+            if (stacked) {
+                Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    link(Modifier.fillMaxWidth())
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.End), verticalAlignment = Alignment.CenterVertically) {
+                        buttons(underIconOnly, false)
+                    }
+                }
+            } else {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
+                    link(Modifier.weight(1f))
+                    buttons(narrow, !oneLine)
                 }
             }
         }
@@ -672,3 +692,9 @@ private fun SimpleTrackSheet(t: SimpleTrack, alone: Boolean, actions: SimpleTrac
  * and the link row's own (its paddings, its two gaps and the chevron: 12 + 4 + 10 + 10 + 20 dp, chantier 2).
  */
 private val ALONE_ROW_ROOM = 12.dp + 12.dp + 12.dp + 46.dp + 48.dp + 8.dp + 56.dp
+
+/** Tour 11, A4-L6: the row with the ▶ alone (the link row's 68 dp, two gaps, ▶ 44 dp, the fader 48 dp, a little slack). */
+private val STACKED_ROW_ROOM = 68.dp + 8.dp + 44.dp + 48.dp + 6.dp
+
+/** The buttons under the link row: « ▶ Écouter seule » keeps its words where they fit beside the fader. */
+private val UNDER_ROW_ROOM = 46.dp + 4.dp + 48.dp + 4.dp

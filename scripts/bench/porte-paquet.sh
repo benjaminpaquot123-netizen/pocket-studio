@@ -30,7 +30,7 @@ refuse() { echo "REFUSÉ : $*" >&2; exit 2; }
 portal=(bash scripts/bench/fusion-equipes.sh "$tour" "${zones[@]}" -- "${filters[@]}")
 
 # --- 0. Pre-check ------------------------------------------------------------------------------------------------
-[ -z "$(git status --porcelain --untracked-files=no | grep -v '^ T')" ] || refuse "l'atelier d'intégration a des changements non commités."
+[ -z "$(git status --porcelain --untracked-files=no | grep -v '^ T' | grep -vxF ' M docs/audits/registre-echecs.tsv')" ] || refuse "l'atelier d'intégration a des changements non commités."
 min_go="${PS_PAQUET_DISQUE_MIN_GO:-8}"
 free_kb="$(df -Pk . | awk 'NR == 2 { print $4 }')"
 [ "$free_kb" -ge $((min_go * 1024 * 1024)) ] || refuse "disque libre $((free_kb / 1024 / 1024)) Go, il en faut au moins $min_go."

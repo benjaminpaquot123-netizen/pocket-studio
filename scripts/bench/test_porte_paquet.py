@@ -30,7 +30,7 @@ PORTAL_BEFORE = "9f0c5eb8"
 ENV = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@example.org", GIT_COMMITTER_NAME="t",
            GIT_COMMITTER_EMAIL="t@example.org", GIT_AUTHOR_DATE="2026-11-24T10:00:00Z",
            GIT_COMMITTER_DATE="2026-11-24T10:00:00Z", GIT_CONFIG_GLOBAL="/dev/null", GIT_CONFIG_NOSYSTEM="1")
-for k in ("PS_PAQUET_ETAPE", "PS_PAQUET_LOT", "PS_PAQUET_LIMITE_MIN", "PS_PAQUET_DISQUE_MIN_GO", "PS_JUGE_BOOST",
+for k in ("PS_PAQUET_ETAPE", "PS_PAQUET_LOT", "PS_PAQUET_LIMITE_MIN", "PS_PAQUET_DISQUE_MIN_GO", "PS_JUGE_BOOST", "PS_BOOST_NOW",
           "PS_REJEUX_DIR", "PS_REJEUX_SELFTEST"):
     ENV.pop(k, None)
 
@@ -297,6 +297,28 @@ class PreCheck(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertIn("Merge team b of tour-9 (audit ultra)", subjects(self.root))
 
+    def test_a_portal_refusal_row_left_in_the_registry_does_not_block(self):
+        # Tour 11, PP-33: the portal writes each refusal in docs/audits/registre-echecs.tsv (G1) and may leave that
+        # one row uncommitted; the portal's queue already lets it through, the gate must too. Anything else still
+        # refuses.
+        reg = os.path.join(self.root, "docs", "audits", "registre-echecs.tsv")
+        write(reg, "date\tchantier\n")
+        git(self.root, "add", "docs/audits/registre-echecs.tsv")
+        git(self.root, "commit", "-q", "-m", "registry")
+        with open(reg, "a", encoding="utf-8") as f:
+            f.write("2026-12-01\ttour-9-a\techec\n")
+        code, out, _ = run(self.root, GATE, "tour-9", "a")
+        self.assertEqual(code, 0, out)
+        self.assertNotIn("non commités", out)
+        git(self.root, "checkout", "-q", "--", "docs/audits/registre-echecs.tsv")
+        write(os.path.join(self.root, "zones", "x.txt"), "x\n")
+        git(self.root, "add", "zones/x.txt")
+        git(self.root, "commit", "-q", "-m", "x")
+        write(os.path.join(self.root, "zones", "x.txt"), "y\n")
+        code, out, _ = run(self.root, GATE, "tour-9", "a")
+        self.assertNotEqual(code, 0, out)
+        self.assertIn("non commités", out)
+
     def test_preflight_not_ready(self):
         out = self.refused("PRÉ-VOL", "tour-9", "a", PS_TOY_PREVOL_RED="1")
         self.assertIn("RECALÉ  la zone b", out)
@@ -325,6 +347,81 @@ class PortalUnchangedWithoutBatch(unittest.TestCase):
                     tree = git(root, "ls-tree", "-r", "--name-only", "HEAD")
                     results.append((code, normalized(out, root), said, subjects(root), tree))
                 self.assertEqual(results[0], results[1], f"culprit {culprit}")
+
+
+# 2026-12-01 and 2026-12-02 at noon in Brussels (UTC+1 in December), as seconds since 1970.
+NOON_DEC_1 = "1796122800"
+NOON_DEC_2 = "1796209200"
+
+
+class BoostNeedsADatedLine(unittest.TestCase):
+    """Tour 10, G9: PS_JUGE_BOOST=1 loosens the portal (screenshots, control seat, judge). From batch 10 it is refused
+    without a dated line « boost: actif <date> » in docs/audits/ultra/EN-COURS.md; before, it is said « À VOIR »."""
+
+    def setUp(self):
+        self.d = tempfile.mkdtemp()
+
+    def tearDown(self):
+        shutil.rmtree(self.d, ignore_errors=True)
+
+    def ledger(self, root, text):
+        write(os.path.join(root, "docs", "audits", "ultra", "EN-COURS.md"), text)
+        git(root, "add", "docs/audits/ultra/EN-COURS.md")
+        git(root, "commit", "-q", "-m", "ledger")
+
+    def test_boost_without_dated_line_refused(self):
+        root = toy(self.d, "sans")
+        self.ledger(root, "# En cours\n\nboost: actif\n")
+        start = git(root, "rev-parse", "HEAD").strip()
+        code, out, _ = run(root, PORTAL, "tour-9", "a", "--", "*FooTest", PS_JUGE_BOOST="1")
+        self.assertNotEqual(code, 0, out)
+        self.assertIn("« boost: actif <date> »", out)
+        self.assertEqual(git(root, "rev-parse", "HEAD").strip(), start, "nothing merged")
+
+    def test_boost_with_dated_line_passes(self):
+        root = toy(self.d, "avec")
+        self.ledger(root, "# En cours\n\n- boost: actif 2026-12-01 (fin de tour, Benjamin)\n")
+        code, out, _ = run(root, PORTAL, "tour-9", "a", "--", "*FooTest", PS_JUGE_BOOST="1", PS_BOOST_NOW=NOON_DEC_1)
+        self.assertEqual(code, 0, out)
+        self.assertIn("Merge team a of tour-9 (audit ultra)", subjects(root))
+
+    # Tour 11, BOOST: the line expires by itself at the hour it says (« jusqu'à <date> <HH:MM> », Belgian time), or
+    # at the end of its day when it says none. PS_BOOST_NOW (seconds since 1970) stands for the clock in these tests.
+    def boost(self, name, line, now):
+        root = toy(self.d, name)
+        self.ledger(root, "# En cours\n\n" + line + "\n")
+        start = git(root, "rev-parse", "HEAD").strip()
+        code, out, _ = run(root, PORTAL, "tour-9", "a", "--", "*FooTest", PS_JUGE_BOOST="1", PS_BOOST_NOW=now)
+        return code, out, git(root, "rev-parse", "HEAD").strip() != start
+
+    def test_boost_expires_at_the_end_of_its_day(self):
+        code, out, merged = self.boost("lendemain", "- boost: actif 2026-12-01 (fin de tour)", NOON_DEC_2)
+        self.assertNotEqual(code, 0, out)
+        self.assertIn("expiré", out)
+        self.assertFalse(merged)
+
+    def test_boost_expires_at_the_hour_it_says(self):
+        line = "- boost: actif 2026-12-01 jusqu'à 2026-12-01 11:30 (fin de tour)"
+        code, out, merged = self.boost("avant-heure", line, str(int(NOON_DEC_1) - 3600))  # 11:00 in Brussels
+        self.assertEqual(code, 0, out)
+        self.assertTrue(merged)
+        code, out, merged = self.boost("apres-heure", line, NOON_DEC_1)  # 12:00 in Brussels
+        self.assertNotEqual(code, 0, out)
+        self.assertIn("expiré", out)
+        self.assertIn("2026-12-01 11:30", out)
+        self.assertFalse(merged)
+
+    def test_boost_until_a_later_day(self):
+        line = "- boost: actif 2026-12-01 jusqu'à 2026-12-02 18:00"
+        code, out, merged = self.boost("deux-jours", line, NOON_DEC_2)
+        self.assertEqual(code, 0, out)
+        self.assertTrue(merged)
+
+    def test_boost_said_before_batch_10(self):
+        root = toy(self.d, "avant", paquet=9)
+        code, out, _ = run(root, PORTAL, "tour-9", "a", "--", "*FooTest", PS_JUGE_BOOST="1")
+        self.assertEqual(code, 0, out)
+        self.assertIn("À VOIR", out)
 
 
 if __name__ == "__main__":

@@ -210,6 +210,41 @@ import kotlinx.coroutines.delay
 /** The tabs with their own record bar (« ● Enregistrer », then the take's card). */
 private val RECORD_BAR_TABS = setOf(AppTab.Rythme, AppTab.Acide, AppTab.Synthe)
 
+/** The app's notice window (a sentence, « Compris », and at most one fix: undo a favourite, lengthen the song). */
+@Composable
+internal fun NoticeDialog(
+    text: String,
+    undoFavorite: Boolean,
+    lengthen: Boolean,
+    onClose: () -> Unit,
+    onUndoFavorite: () -> Unit,
+    onLengthen: () -> Unit,
+) {
+    ScaledAlertDialog(
+        onDismissRequest = onClose,
+        confirmButton = { TextButton(onClick = onClose, modifier = Modifier.testTag("notice_close")) { Text(tr("Compris")) } },
+        dismissButton = if (undoFavorite) {
+            { TextButton(onClick = onUndoFavorite, modifier = Modifier.testTag("favorite_undo")) { Text(tr("Annuler")) } }
+        } else if (lengthen) {
+            // Tour 6, seat B a (A6): the song past the project's end: the fix offered in the same window.
+            { TextButton(onClick = onLengthen, modifier = Modifier.testTag("notice_lengthen")) { Text(tr("Allonger le morceau")) } }
+        } else null,
+        // Coquille4 (ScreenScanTest census): the notice's sentence says what « Allonger le morceau » is for.
+        // Tour 11, mo30-Remix: at a big font on a phone lying down the sentence scrolls instead of being cut.
+        text = {
+            val about = if (lengthen) Modifier.semantics(properties = { set(com.pocketstudio.ui.HelpAbout, listOf("notice_lengthen")) }) else Modifier
+            Text(text, modifier = about.verticalScroll(androidx.compose.foundation.rememberScrollState()))
+        },
+    )
+}
+
+/**
+ * Tour 11, F131-cov: whether the Sons tab's « Notes » view takes Back. Whatever lies over it (the timeline, the Guide,
+ * a lit spot, the « ? » labels) closes first; only then does Back leave the notes.
+ */
+internal fun synthBackOn(showTimeline: Boolean, guideOpen: Boolean, guideSpot: List<String>?, helpLabels: Boolean): Boolean =
+    !showTimeline && !guideOpen && guideSpot == null && !helpLabels
+
 /**
  * What the top bar's ● says it records on [tab] (audit ultra round 1, n° 30): the microphone, or « ask »
  * (round 2, n° 21: on Rythme, the Clavier and the 303 too, the microphone among the choices).
@@ -1100,17 +1135,13 @@ fun AppRoot() {
     // G3 review: a track's sheet or its layers show their notice in their own line, never a window
     // over them that blocks every touch.
     notice?.takeIf { trackSheetKey == null && layersTrack == null }?.let { text ->
-        ScaledAlertDialog(
-            onDismissRequest = rhythmVm::dismissNotice,
-            confirmButton = { TextButton(onClick = rhythmVm::dismissNotice, modifier = Modifier.testTag("notice_close")) { Text(tr("Compris")) } },
-            dismissButton = if (rhythmVm.canUndoFavoriteDelete) {
-                { TextButton(onClick = rhythmVm::undoFavoriteDelete, modifier = Modifier.testTag("favorite_undo")) { Text(tr("Annuler")) } }
-            } else if (noticeLengthen == text) {
-                // Tour 6, seat B a (A6): the song past the project's end: the fix offered in the same window.
-                { TextButton(onClick = { rhythmVm.lengthenSongForRemix(); rhythmVm.dismissNotice() }, modifier = Modifier.testTag("notice_lengthen")) { Text(tr("Allonger le morceau")) } }
-            } else null,
-            // Coquille4 (ScreenScanTest census): the notice's sentence says what « Allonger le morceau » is for.
-            text = { Text(text, modifier = if (noticeLengthen == text) Modifier.semantics(properties = { set(com.pocketstudio.ui.HelpAbout, listOf("notice_lengthen")) }) else Modifier) },
+        NoticeDialog(
+            text = text,
+            undoFavorite = rhythmVm.canUndoFavoriteDelete,
+            lengthen = noticeLengthen == text,
+            onClose = rhythmVm::dismissNotice,
+            onUndoFavorite = rhythmVm::undoFavoriteDelete,
+            onLengthen = { rhythmVm.lengthenSongForRemix(); rhythmVm.dismissNotice() },
         )
     }
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -3242,6 +3273,7 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
 WithPartHeader(rhythmVm, simple, shown = !rollFirst) { partModifier ->
                                                         SynthScreen(
                                 modifier = partModifier,
+                                backOn = synthBackOn(showTimeline, guideOpen, guideSpot, helpLabels),
                                 record = { compact ->
                                     com.pocketstudio.app.record.RecordBar(
                                         com.pocketstudio.app.record.recordBarUi(rhythmVm, tr("Enregistrer ma mélodie"), com.pocketstudio.app.record.TakeSource.KEYS),

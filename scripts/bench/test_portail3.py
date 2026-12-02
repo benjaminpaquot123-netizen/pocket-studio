@@ -15,6 +15,11 @@ import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
+# Toy repositories never read the machine's git config: a CI runner has no identity, so neither may the tests.
+os.environ["GIT_CONFIG_GLOBAL"] = os.devnull
+os.environ["GIT_CONFIG_NOSYSTEM"] = "1"
+os.environ.update(GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@example.org", GIT_COMMITTER_NAME="t",
+                  GIT_COMMITTER_EMAIL="t@example.org")
 
 
 def write(path, text):
@@ -693,6 +698,7 @@ class SeatReport(unittest.TestCase):
         self.start_sha = git(self.depot, "rev-parse", "HEAD").strip()
         write(os.path.join(self.lot, "a", "start.txt"), "lang=fr\nmission=simple\n")
         self.report = os.path.join(self.lot, "a", "rapport.md")
+        self.oracle("reussie")  # the seat played to its oracle (G10: one that did not is refused)
 
     def tearDown(self):
         shutil.rmtree(self.tmp, ignore_errors=True)
@@ -803,15 +809,42 @@ class SeatReport(unittest.TestCase):
         self.assertNotEqual(code, 0, "nothing recorded at the start: the bench cannot vouch for that commit")
         self.assertIn("lotA/a", said)
 
+    def oracle(self, result):
+        """What the bench's seat-metrics.py writes when the seat's mission oracle ran."""
+        write(os.path.join(self.lot, "a", "mesures.json"),
+              json.dumps({"siege": "a", "mission": "simple", "resultat": result, "pourquoi": "toy"}))
+
     def test_a_good_lot_passes_and_says_so(self):
         self.step("avant")
         with open(self.report, "a", encoding="utf-8") as f:
             f.write(TESTER_REPORT)
         code, said = self.step("apres")
         self.assertEqual(code, 0, said)
+        self.oracle("partielle")
         code, said = self.step("verifie")
         self.assertEqual(code, 0, said)
         self.assertIn(self.start_sha[:8], said)
+
+    def test_a_seat_stopped_before_its_oracle_is_refused(self):
+        # Tour 10, G10: 12 seats stopped before their oracle and were counted. A seat with a mission and no verdict of
+        # that mission (no mesures.json, another mission, « inconnu ») is refused by `verifie`; `apres` runs before
+        # seat-metrics.py writes the verdict, so it does not say it.
+        os.remove(os.path.join(self.lot, "a", "mesures.json"))
+        self.step("avant")
+        with open(self.report, "a", encoding="utf-8") as f:
+            f.write(TESTER_REPORT)
+        code, said = self.step("apres")
+        self.assertEqual(code, 0, said)
+        code, said = self.step("verifie")
+        self.assertEqual(code, 1, said)
+        self.assertIn("lotA/a : le siège n'a pas atteint l'oracle de sa mission « simple »", said)
+        self.oracle("inconnu")
+        code, said = self.step("verifie")
+        self.assertEqual(code, 1, said)
+        self.assertIn("n'a pas atteint l'oracle", said)
+        self.oracle("non")
+        code, said = self.step("verifie")
+        self.assertEqual(code, 0, said)
 
     def test_the_lot_s_own_files_are_not_foreign_files(self):
         self.step("avant")
@@ -989,6 +1022,169 @@ class Hooks(unittest.TestCase):
     def test_the_preflight_and_the_selftest_run_this_file(self):
         self.assertTrue("scripts/bench/test_portail3.py" in read(os.path.join(HERE, "pre-vol.sh")), "pre-vol --ci must run this test")
         self.assertTrue("scripts/bench/test_portail3.py" in read(os.path.join(HERE, "selftest.sh")), "the self-test must run this test")
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# PLAN-TOUR-10 § 9.2, G5: the queue does not start on a ledger (EN-COURS.md) behind the integration.
+QUEUE_PORTAL = """#!/usr/bin/env bash
+set -e
+git merge -q --no-ff -m "Merge team $1-$2" "eq/$1-$2"
+"""
+
+
+class QueueLedger(unittest.TestCase):
+    """portail-file.sh, G5: after a lot entered, EN-COURS.md is written (in its commit or after it) before the next
+    queue; from batch 10 on, a queue that would start on a late ledger is refused (exit 2) with a French sentence."""
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.remote = os.path.join(self.tmp, "remote.git")
+        self.root = os.path.join(self.tmp, "int")
+        subprocess.run(["git", "init", "-q", "--bare", "-b", "int", self.remote], check=True)
+        os.makedirs(self.root)
+        git(self.root, "init", "-q", "-b", "int")
+        git(self.root, "remote", "add", "origin", self.remote)
+        bench = os.path.join(self.root, "scripts", "bench")
+        write(os.path.join(bench, "portail-file.sh"), read(os.path.join(HERE, "portail-file.sh")))
+        write(os.path.join(bench, "fusion-equipes.sh"), QUEUE_PORTAL)
+        write(os.path.join(bench, "pre-vol.sh"), "#!/usr/bin/env bash\nexit 0\n")
+        for f in ("portail-file.sh", "fusion-equipes.sh", "pre-vol.sh"):
+            os.chmod(os.path.join(bench, f), 0o755)
+        self.batch(10)
+        self.ledger("lots ouverts : a, b")
+        self.commit("start")
+        git(self.root, "push", "-q", "origin", "int")
+        start = git(self.root, "rev-parse", "HEAD").strip()
+        for zone in "ab":
+            git(self.root, "checkout", "-q", "-b", f"tmp-{zone}", start)
+            write(self.path(f"{zone}.txt"), zone + "\n")
+            self.commit(f"lot {zone}")
+            git(self.root, "push", "-q", "origin", f"HEAD:refs/heads/eq/tour-9-{zone}")
+            git(self.root, "checkout", "-q", "int")
+            git(self.root, "branch", "-q", "-D", f"tmp-{zone}")
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def path(self, rel):
+        return os.path.join(self.root, rel)
+
+    def batch(self, n):
+        write(self.path("scripts/bench/portail-paquet.txt"), f"paquet: {n}\n")
+
+    def ledger(self, text):
+        write(self.path("docs/audits/ultra/EN-COURS.md"), f"# En cours\n\n- **Temps en cours** : CORRECTION.\n- {text}\n")
+
+    def commit(self, message):
+        git(self.root, "add", "-A")
+        git(self.root, "commit", "-q", "-m", message)
+        git(self.root, "push", "-q", "origin", "HEAD:refs/heads/int") if git(self.root, "rev-parse", "--abbrev-ref", "HEAD").strip() == "int" else None
+
+    def queue(self, *lots):
+        r = subprocess.run(["bash", self.path("scripts/bench/portail-file.sh"), *lots], cwd=self.root,
+                           env=dict(os.environ, PS_INTEGRATION="int"), capture_output=True, text=True, timeout=120)
+        return r.returncode, r.stdout + r.stderr
+
+    def test_a_queue_on_a_late_ledger_is_refused_from_batch_10(self):
+        code, out = self.queue("tour-9:a")
+        self.assertEqual(code, 0, out)
+        code, out = self.queue("tour-9:b")
+        self.assertEqual(code, 2, out)
+        self.assertIn("EN-COURS.md n'a pas été mis à jour depuis la dernière entrée", out)
+        self.assertNotIn("b.txt", git(self.root, "ls-tree", "-r", "--name-only", "HEAD"), out)
+
+    def test_a_ledger_written_after_the_entry_lets_the_queue_go(self):
+        code, out = self.queue("tour-9:a")
+        self.assertEqual(code, 0, out)
+        self.ledger("lot a entré ; lots ouverts : b")
+        self.commit("EN-COURS: a entered")
+        code, out = self.queue("tour-9:b")
+        self.assertEqual(code, 0, out)
+        self.assertNotIn("EN-COURS.md n'a pas été mis à jour", out)
+
+    def test_a_refusal_row_left_in_the_registry_does_not_stop_the_next_queue(self):
+        # G1 leaves the refusals' rows of docs/audits/registre-echecs.tsv uncommitted until the next traces' commit.
+        write(self.path("docs/audits/registre-echecs.tsv"), "date\tchantier\n")
+        self.commit("registry")
+        with open(self.path("docs/audits/registre-echecs.tsv"), "a", encoding="utf-8") as f:
+            f.write("2026-12-01\ttour-9-a\techec\n")
+        code, out = self.queue("tour-9:a")
+        self.assertEqual(code, 0, out)
+        self.assertNotIn("uncommitted changes", out)
+
+    def test_before_batch_10_it_is_only_said(self):
+        self.batch(9)
+        self.commit("batch 9")
+        code, out = self.queue("tour-9:a")
+        self.assertEqual(code, 0, out)
+        code, out = self.queue("tour-9:b")
+        self.assertEqual(code, 0, out)
+        self.assertIn("À VOIR (refusé à partir du paquet 10) : EN-COURS.md n'a pas été mis à jour", out)
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# PLAN-TOUR-10 § 9.2, G8: ci-attente.sh <sha> waits for the CI of a commit (REST), then plays paquet-verifie.sh.
+SEQ_GH = r'''#!/usr/bin/env python3
+"""The folder gh, but the runs of a commit answer « in_progress » for the first FAKE_GH_EN_COURS calls."""
+import os, subprocess, sys
+d = os.environ["FAKE_GH_DIR"]
+if len(sys.argv) > 2 and "actions/runs?head_sha=" in sys.argv[2]:
+    n_path = os.path.join(d, "compte.txt")
+    n = int(open(n_path).read()) if os.path.isfile(n_path) else 0
+    open(n_path, "w").write(str(n + 1))
+    if n < int(os.environ.get("FAKE_GH_EN_COURS", "0")):
+        sys.stdout.write('{"workflow_runs": [{"id": 77, "name": "CI", "run_number": 412, "status": "in_progress", "conclusion": null}]}')
+        sys.exit(0)
+sys.exit(subprocess.run([sys.executable, os.path.join(d, "gh")] + sys.argv[1:]).returncode)
+'''
+
+
+class CiWait(unittest.TestCase):
+    """G8: one wait per batch, by program: the chief is woken at the first final state, never by a timer."""
+    setUp, tearDown, path, trace, ledger, head, fake_gh = (Batch.setUp, Batch.tearDown, Batch.path, Batch.trace,
+                                                            Batch.ledger, Batch.head, Batch.fake_gh)
+    set_job = Batch.set_job
+
+    def wait(self, en_cours=0, extra=None, **env):
+        gh = self.fake_gh()
+        seq = os.path.join(gh["FAKE_GH_DIR"], "seq-gh")
+        write(seq, SEQ_GH)
+        os.chmod(seq, 0o755)
+        gh.update({"PS_PAQUET_GH": seq, "PS_PAQUET_RACINE": self.repo, "PS_PAQUET_DATE": "2026-11-13",
+                   "FAKE_GH_EN_COURS": str(en_cours), "PS_CI_ATTENTE_PAUSE": "0"})
+        gh.update(env)
+        code, out, err = script("ci-attente.sh", self.head(), *(extra or []), env=gh)
+        calls = read(os.path.join(gh["FAKE_GH_DIR"], "compte.txt")) if os.path.isfile(os.path.join(gh["FAKE_GH_DIR"], "compte.txt")) else "0"
+        return code, out + err, int(calls)
+
+    def test_it_waits_while_the_ci_runs_then_gives_the_batch_verdict(self):
+        code, out, calls = self.wait(en_cours=2)
+        self.assertEqual(code, 0, out)
+        self.assertIn("paquet 2 : CI 412 verte", out)
+        self.assertGreaterEqual(calls, 3, out)
+
+    def test_a_red_ci_hands_back_at_once_with_the_red_job(self):
+        self.set_job(SMOKE, conclusion="failure")
+        code, out, calls = self.wait()
+        self.assertEqual(code, 1, out)
+        self.assertIn("rouge", out)
+        self.assertIn("Emulator smoke test", out)
+
+    def test_a_ci_that_never_ends_stops_the_wait_with_a_sentence(self):
+        code, out, _ = self.wait(en_cours=1000, PS_CI_ATTENTE_MAX="0")
+        self.assertEqual(code, 3, out)
+        self.assertIn("ci-attente : la CI de", out)
+        self.assertIn("toujours en cours", out)
+
+    def test_gh_that_cannot_be_read_is_said_not_waited_on(self):
+        gh_dir_env = {}
+        code, out, _ = self.wait(extra=None, PS_PAQUET_GH="/nonexistent/gh")
+        self.assertEqual(code, 4, out)
+        self.assertIn("ci-attente : GitHub illisible", out)
+
+    def test_no_sha_is_a_usage_error(self):
+        code, out, err = script("ci-attente.sh")
+        self.assertEqual(code, 2, out + err)
 
 
 if __name__ == "__main__":

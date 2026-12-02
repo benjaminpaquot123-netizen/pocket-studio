@@ -115,7 +115,7 @@
   "Jouer à partir de cette partie": "Bu bölümden çal",
   "Kit %s…": "Kit %s…",
   "Kit « %s » sur les pads : va dans Rythme (Annuler possible).": "Pad'lerde “%s” kiti: Ritim'e git (geri alınabilir).",
-  "L'accordeur écoute le micro : autorise-le pour t'accorder.": "Tuner mikrofonu dinler: akort etmek için izin ver.",
+  "L'accordeur écoute le micro : autorise-le pour t'accorder.": "Akort cihazı mikrofonu dinler: akort etmek için izin ver.",
   "L'export MIDI a échoué : %s": "MIDI dışa aktarımı başarısız: %s",
   "Le fichier n'a pas pu être créé : %s": "Dosya oluşturulamadı: %s",
   "L'écriture du fichier a échoué (stockage plein ?).": "Dosya yazılamadı (depolama dolu mu?).",

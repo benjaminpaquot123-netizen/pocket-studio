@@ -50,10 +50,10 @@
     "etiquette": "accords keys doux",
     "mesures": {
      "candidat": "c2",
-     "lufs_ecart_avant": -0.5,
-     "cotes_sur_centre": 0.21,
-     "cotes_sur_centre_avant": 0.347,
-     "ecart_timbre_db": 8.41,
+     "lufs_ecart_avant": -0.6,
+     "cotes_sur_centre": 0.211,
+     "cotes_sur_centre_avant": 0.342,
+     "ecart_timbre_db": 7.31,
      "alertes": []
     },
     "integrer": "recette : lead.sound = son du pack de sélection du style ; le pack doit être celui que l'assistant choisit pour ce style"
@@ -69,10 +69,10 @@
     "etiquette": "piano soyeux écho",
     "mesures": {
      "candidat": "c3",
-     "lufs_ecart_avant": -0.2,
-     "cotes_sur_centre": 0.179,
-     "cotes_sur_centre_avant": 0.347,
-     "ecart_timbre_db": 8.18,
+     "lufs_ecart_avant": -0.3,
+     "cotes_sur_centre": 0.174,
+     "cotes_sur_centre_avant": 0.342,
+     "ecart_timbre_db": 7.04,
      "alertes": []
     },
     "integrer": "recette : lead.sound = instrument lib: ; instruments.json doit ouvrir l'instrument aux recettes ; plage de notes à vérifier"

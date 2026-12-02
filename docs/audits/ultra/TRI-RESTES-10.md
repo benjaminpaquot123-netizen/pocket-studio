@@ -219,6 +219,27 @@ références d'images, `U/LinkRow.kt` (mo27). Tous les autres lots fermés avant
 | BANC-3 | `ScreenshotTest.kt:1223` capture le bon état. | banc | `ScreenshotTest.kt:1223` | sieges/tour-10 | ouvert |
 | BANC-4 | La capture russe de `I18nScreenshotTest` est lisible et juste. | banc | `I18nScreenshotTest.kt` | sieges/tour-10 | ouvert |
 
+## Lot I18N : textes traduits restés de côté au tour 9 (7), après CAP (deux fichiers du tuto)
+
+Rangé par le chef (G13, 2026-12-02). Rejeu d'abord : un défaut déjà juste se ferme « non reproduit ».
+
+| ID | Phrase d'acceptation | Grav. | Fichiers probables | Source | État |
+|---|---|---|---|---|---|
+| F078 (t9-L5b-F078) | La liste « il manque » ne se contredit pas (es, « Faltan »). | F | `R/tutos/lofi.json`, `R/i18n/es/tuto_*.json` | corrections.tsv | ouvert |
+| F081 (t9-L5b-F081) | Le message dit simplement combien de coups enlever (ko). | F | `R/i18n/ko/audit1z56.json` | corrections.tsv | ouvert |
+| F084 (t9-L5b-F084) | Le même geste a le même mot partout (es, boutons stop). | F | `R/i18n/es/home.json` | corrections.tsv | ouvert |
+| F086 (t9-L5b-F086) | L'explication « Pourquoi ? » parle du bon réglage (nl). | F | `R/tutos/uk_garage.json`, `R/i18n/nl/tuto_*.json` | corrections.tsv | ouvert |
+| F087 (t9-L5b-F087) | Chapitre et partie ont deux mots différents (tr). | F | `R/i18n/tr/audit1z56b.json` | corrections.tsv | ouvert |
+| F089, F099 (t9-L5b-F089, t9-L5b-F099) | Le message de partage ne se répète pas et son bouton est traduit (« Tamam » en turc), plus de « OK » en dur. | F | `app/…/ShareSongUi.kt`, `R/i18n/*/share*.json` | corrections.tsv | ouvert |
+| F093 (t9-L5b-F093) | La consigne dit « appui long » seulement quand il faut un appui long (zh). | F | `R/i18n/zh-CN/audit1z56.json` | corrections.tsv | ouvert |
+
+## Hors plan (G13, rangé par le chef le 2026-12-02)
+
+- F035, F038 : non reproduits au tour 9 (Tour9TutoAfterTheDemoTest et Tour9TutoGoToThePartTest verts, gardés) : fermés.
+- F041 : la phrase contredit `Tour6TutoCellsPanel100Test` (cases guides exigées sur « Passer à 2 mesures ») ; le chef tranche pour le test (ligne DECISIONS 2026-12-02) : fermé.
+- R30, R42, R43 : idées long terme (MIDI, refaire l'audit, « son pro »), pas des défauts.
+- R207 à R231 : goût des sons, à l'oreille de Benjamin (ligne SONS-207-231 ci-dessous) ; les sons libres sont entrés, rien à coder sans son nouvel avis.
+
 ## À part : ce qui ne se corrige pas sans Benjamin, un testeur ou le chef (15)
 
 | ID | Ce qu'il faut | Qui | Source |

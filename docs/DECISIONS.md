@@ -1703,3 +1703,4 @@
 - 2026-12-02 : coût du lot T2 = 39,18 $ (boucle JT-1 rejouée 20 fois pour prouver un même verdict) ; les lots du tuto gardent 6 à 8 défauts et une preuve rejouée 5 fois au plus. Retour arrière : 20 rejeux si un rouge va et vient.
 
 - 2026-12-02 : correctif RESTES2 a coûté 3,80 $ (> 2 $) pour 1 défaut sur 2 : un lot de correction de CI liste d'office les tests rouges dans ses fichiers permis. Retour arrière : revenir aux seuls fichiers de l'appli.
+2026-12-02 : F041 (tour 9) fermé pour le test : les cases guides restent exigées sur « Passer à 2 mesures » (Tour6TutoCellsPanel100Test), la phrase du siège le contredisait. Retour arrière : rouvrir F041 dans un lot tuto.

@@ -2119,6 +2119,7 @@ fun AppRoot() {
     LaunchedEffect(tutoUi?.current?.id, tutoSteps, tutoUi == null, tutoUi?.need, tutoUi?.progress?.done, tutoUi?.progress?.level) { tuto.showHint(tutoSteps) }
     LaunchedEffect(tutoUi?.current?.id, tutoProject, tutoUi == null, tutoUi?.need) {
         com.pocketstudio.app.tuto.TutoHints.notes = tuto.ghostNotes(tutoProject)
+        com.pocketstudio.app.tuto.TutoHints.strays = tuto.strays(tutoProject)
         com.pocketstudio.app.tuto.TutoHints.acid = tuto.acidHints(tutoProject)
         com.pocketstudio.app.tuto.TutoHints.erase = tuto.toErase(tutoProject)
         com.pocketstudio.app.tuto.TutoHints.sendNote = tuto.sendNote(tutoProject)

@@ -493,8 +493,11 @@ fun PianoRoll(
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 if (hints.isNotEmpty()) {
+                    // Tour 11, B1: the wrong notes beside the dotted ones, read on the notes drawn (« Copier » waits for them to go).
+                    val strayKeys = com.pocketstudio.app.tuto.TutoHints.strays?.second.orEmpty().map { it.pitch to it.start }.toSet()
+                    val strays = if (strayKeys.isEmpty()) 0 else clip.notes.count { (it.pitch to it.start) in strayKeys }
                     TutoNotesLeft(
-                        hints.filter { h -> clip.notes.none { n -> n.pitch == h.pitch && n.start == h.start } }, hScroll, stepWidth, barSteps,
+                        hints.filter { h -> clip.notes.none { n -> n.pitch == h.pitch && n.start == h.start } }, hScroll, stepWidth, barSteps, strays = strays,
                         bars = ((clip.steps + barSteps - 1) / barSteps).coerceAtLeast(1), trackName = trackName, copy = copyMotif,
                         vScroll = rollV, rowHeight = rowHeight, high = maxOf(HIGH, clip.notes.maxOfOrNull { it.pitch } ?: HIGH),
                         low = minOf(LOW, clip.notes.minOfOrNull { it.pitch } ?: LOW),
@@ -1267,6 +1270,14 @@ private fun Grid(
                     drawRoundRect(c.copy(alpha = 0.35f + 0.65f * shown.velocity), o, sz, CornerRadius(4f))
                     drawRoundRect(c, o, sz, CornerRadius(4f), style = Stroke(if (selected) 3f else 1.5f))
                 }
+                // Tour 11, B1: a note written beside the tutorial's dotted ones keeps its step undone: crossed out, as the
+                // drum grid crosses out its hits to take away (the line over the grid counts them).
+                val strayKeys = if (hints.isEmpty()) emptySet() else com.pocketstudio.app.tuto.TutoHints.strays?.second.orEmpty().map { it.pitch to it.start }.toSet()
+                if (strayKeys.isNotEmpty()) clip.notes.filter { (it.pitch to it.start) in strayKeys && it.pitch in low..high }.forEach { n ->
+                    val (o, sz) = noteRect(n)
+                    drawLine(tutoHint, o, Offset(o.x + sz.width, o.y + sz.height), 2.dp.toPx())
+                    drawLine(tutoHint, Offset(o.x, o.y + sz.height), Offset(o.x + sz.width, o.y), 2.dp.toPx())
+                }
                 box?.let { (a, c) ->
                     val tl = Offset(minOf(a.x, c.x), minOf(a.y, c.y))
                     val sz = Size(abs(a.x - c.x), abs(a.y - c.y))
@@ -1607,7 +1618,10 @@ private fun TutoNotesLeft(
     sight: ClosedFloatingPointRange<Float>? = null,
     /** « Accords » on: one touch writes a dotted chord (N8: the line counts touches, not notes). */
     chords: Boolean = false,
+    /** Tour 11, B1: the wrong notes written beside the dotted ones (said once they are all written, « Copier » held back). */
+    strays: Int = 0,
 ) {
+    val copy = copy.takeIf { strays == 0 }
     val stepPx = with(LocalDensity.current) { stepWidth.toPx() }
     val rowPx = with(LocalDensity.current) { rowHeight.toPx() }
     // Audit ultra round 1, n° 34 (seat B d): the notes left above or below the rows in sight said so, as « plus loin → » is.
@@ -1677,10 +1691,11 @@ private fun TutoNotesLeft(
             }
             Text(
                 if (copy != null) com.pocketstudio.app.tuto.tutoMotifDone()
+                else if (left.isEmpty() && strays > 0) com.pocketstudio.app.tuto.tutoNotesStray(strays)
                 else if (chords) com.pocketstudio.app.tuto.tutoChordsLeft(left.map { it.start }.distinct().size, way, also)
                 else com.pocketstudio.app.tuto.tutoNotesLeft(count, way, also),
                 style = MaterialTheme.typography.labelLarge,
-                color = if (left.isEmpty() || copy != null) Neon.Acid else Neon.Amber, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                color = if ((left.isEmpty() && strays == 0) || copy != null) Neon.Acid else Neon.Amber, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                 modifier = Modifier.testTag("tuto_notes_left_text"),
             )
         }

@@ -181,6 +181,8 @@ object TutoHints {
             else -> tr("vide, en pointillé : à toucher")
         }
     var notes by mutableStateOf<Pair<Int, List<com.pocketstudio.model.Note>>?>(null)
+    /** Tour 11, B1: the notes written beside the dotted ones that keep the step undone ([com.pocketstudio.model.tuto.TutoChecks.strays]). */
+    var strays by mutableStateOf<Pair<Int, List<com.pocketstudio.model.Note>>?>(null)
     /** The 303 steps a step asks for, by index (the Acide tab draws them dashed until written). */
     var acid by mutableStateOf<Map<Int, com.pocketstudio.model.AcidStep>?>(null)
     var fading by mutableStateOf<Triple<Int, Set<Int>, Float>?>(null)
@@ -420,6 +422,12 @@ private fun TutoLineBesideButton(modifier: Modifier, line: @Composable () -> Uni
 /** Over the piano roll: the track and the bar in sight (« Basse · mesure 2/8 »). */
 fun tutoRollWhere(track: String?, bar: Int, bars: Int): String =
     listOfNotNull(track?.takeIf { it.isNotBlank() }, tr("mesure %1\$d/%2\$d", bar, bars)).joinToString(" · ")
+
+/**
+ * Tour 11, B1: over the piano roll, the dotted notes all written but [n] wrong ones beside them, crossed out on the grid
+ * (the drum grid's words for its hits to take away).
+ */
+fun tutoNotesStray(n: Int): String = trCount(n, "%d coup en trop ici (barré)", "%d coups en trop ici (barrés)")
 
 /** Over the piano roll, the notes to write by hand all written: « Copier » beside it does the rest. */
 fun tutoMotifDone(): String = tr("Motif posé ! La suite se copie :")

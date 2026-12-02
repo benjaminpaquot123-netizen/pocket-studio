@@ -803,6 +803,12 @@ class TutoController(
     fun toErase(p: Project): Map<Int, Set<Int>>? = _ui.value?.let { TutoPlay.toErase(it.current, p, target, it.need) }
 
     /** The 303 steps the current step shows dotted ([TutoChecks.acidWanted]), by index; null when none. */
+    /** Tour 11, B1: the notes written beside the step's dotted ones that keep it undone, by track; null: none. */
+    fun strays(p: Project): Pair<Int, List<com.pocketstudio.model.Note>>? {
+        val u = _ui.value ?: return null
+        return target?.let { com.pocketstudio.model.tuto.TutoChecks.strays(u.current, p, it) }
+    }
+
     fun acidHints(p: Project): Map<Int, com.pocketstudio.model.AcidStep>? {
         val u = _ui.value ?: return null
         return target?.let { TutoPlay.acid(u.current, p, it) }

@@ -138,10 +138,10 @@
           "id": "toms_do",
           "levels": "p",
           "text": "À toi : « Passer à 2 mesures », puis sur le pad des toms, les 4 cases en pointillé à la fin de la mesure 2 : un roulement de batteur pour relancer.",
-          "check": "lane:perc",
+          "check": "lane:tom",
           "spot": "rhythm.pattern",
-          "target": "perc",
-          "listen": "drums:kick,snare,clap,hat,perc"
+          "target": "tom",
+          "listen": "drums:kick,snare,clap,hat,tom"
         },
         {
           "id": "ohat_do",
@@ -156,7 +156,7 @@
           "id": "drums_hear",
           "text": "Écoute ta batterie quelques secondes, puis celle de l'exemple.",
           "check": "listen",
-          "listen": "drums:kick,snare,clap,hat,perc,open_hat",
+          "listen": "drums:kick,snare,clap,hat,tom,open_hat",
           "hearMine": true
         }
       ]
@@ -297,7 +297,7 @@
           "id": "groove_hear",
           "text": "Écoute ta boucle quelques secondes, puis l'exemple.",
           "check": "listen",
-          "listen": "parts:kick,snare,clap,hat,perc,open_hat,bass,pad,lead",
+          "listen": "parts:kick,snare,clap,hat,tom,open_hat,bass,pad,lead",
           "hearMine": true
         },
         {
@@ -387,7 +387,7 @@
           "textPro": "À toi : crée le Pré-refrain : la batterie s'efface (plus de kick, de caisse ni de charleys), il reste les toms, la basse et les accords.",
           "check": "part:Pré-refrain:nokick",
           "spot": "song.parts",
-          "keep": "perc,bass,pad",
+          "keep": "tom,bass,pad",
           "listen": "vs:Couplet:Pré-refrain",
           "why": "Retirer la batterie crée un manque : tout le monde attend qu'elle revienne au Refrain."
         },
@@ -396,7 +396,7 @@
           "text": "À toi : crée le Post-refrain : tout, sauf les accords.",
           "check": "part:Post-refrain:nopad",
           "spot": "song.parts",
-          "keep": "kick,snare,clap,hat,perc,open_hat,bass,lead",
+          "keep": "kick,snare,clap,hat,tom,open_hat,bass,lead",
           "listen": "vs:Refrain:Post-refrain",
           "why": "Sans les accords, le hook ressort."
         },
@@ -448,7 +448,7 @@
           "textPro": "À toi : dans la partie « Pré-refrain », dernière mesure, pad des toms : touche 3 cases à la suite juste avant le dernier temps, un roulement de batteur.",
           "check": "fill",
           "spot": "rhythm.pattern",
-          "target": "perc",
+          "target": "tom",
           "part": "Pré-refrain",
           "listen": "part:Pré-refrain"
         },

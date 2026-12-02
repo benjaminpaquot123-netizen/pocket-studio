@@ -119,6 +119,7 @@
           "id": "swing",
           "levels": "p",
           "text": "À toi : mets le swing à 40 % (environ 58 à 62 % sur une MPC) : les doubles croches paires arrivent en retard. Écoute avant et après : c'est tout le garage.",
+          "why": "Le swing retarde une petite note sur deux : c'est le « balancement » des boîtes à rythmes des années 90.",
           "check": "swing",
           "spot": "rhythm.swing",
           "listen": "drums:kick,snare,clap,hat,open_hat,perc"

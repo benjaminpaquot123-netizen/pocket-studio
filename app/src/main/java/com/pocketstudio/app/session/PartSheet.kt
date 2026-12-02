@@ -77,6 +77,7 @@ import com.pocketstudio.model.withEnding
 import com.pocketstudio.model.withPartBars
 import com.pocketstudio.model.withPartEnergy
 import com.pocketstudio.ui.MonoStyle
+import com.pocketstudio.ui.LinkRow
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.pillColors
 
@@ -279,13 +280,14 @@ fun PartSheetContent(ui: PartSheetUi, onIntent: (PartIntent) -> Unit, close: () 
             Text(tr("Partie"), style = MaterialTheme.typography.titleSmall)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 more.rename?.let { SmallAction(Icons.Filled.Edit, tr("Renommer"), "part_rename_${ui.index}", true, it) }
-                SmallAction(Icons.Filled.Tune, tr("Ce qui joue"), "part_what_plays_${ui.index}", true, more.whatPlays)
                 SmallAction(Icons.Filled.ArrowUpward, tr("Monter"), "part_up_${ui.index}", more.moveUp != null) { more.moveUp?.invoke() }
                 SmallAction(Icons.Filled.ArrowDownward, tr("Descendre"), "part_down_${ui.index}", more.moveDown != null) { more.moveDown?.invoke() }
                 SmallAction(Icons.Filled.ContentCopy, tr("Dupliquer"), "part_duplicate_${ui.index}", more.duplicate != null) { more.duplicate?.invoke() }
                 SmallAction(Icons.Filled.Add, tr("Insérer après"), "part_insert_${ui.index}", more.insertAfter != null) { more.insertAfter?.invoke() }
                 SmallAction(Icons.Filled.Delete, tr("Retirer"), "part_remove_${ui.index}", true, more.remove)
             }
+            // Tour 10, mo27: what opens another sheet is a link row (rule 12 of docs/DESIGN.md), not a small orange word.
+            LinkRow(tr("Ce qui joue"), onClick = more.whatPlays, modifier = Modifier.testTag("part_what_plays_${ui.index}"), icon = Icons.Filled.Tune)
         }
         Spacer(Modifier.size(4.dp))
     }

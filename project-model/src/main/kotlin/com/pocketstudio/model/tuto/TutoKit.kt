@@ -100,7 +100,8 @@ object TutoKit {
      * the course gone on without an answer) while the catalogue has it: the ready step speaks of it as not there
      * ([readyText]), as while its card offered it (« le kit est celui de la house » was said over « Kit : Perso »).
      */
-    fun away(target: TutoTarget, progress: TutoProgress, index: List<PackEntry>?): Boolean = false
+    fun away(target: TutoTarget, progress: TutoProgress, index: List<PackEntry>?): Boolean =
+        index != null && progress.kit != TutoProgress.KIT_PACK && packs(target, index).isNotEmpty()
 
     /** A course not begun: no step done, and no sound of the user's on a pad. */
     fun fresh(progress: TutoProgress, project: Project): Boolean =

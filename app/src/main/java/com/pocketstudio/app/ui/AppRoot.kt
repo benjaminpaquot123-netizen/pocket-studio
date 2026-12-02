@@ -2743,6 +2743,10 @@ fun AppRoot() {
                         map = remember(tutoNow.progress.style) { com.pocketstudio.app.tuto.tutoMap(tutoNow.progress.style) },
                         mine = mine, minePlaying = tutoTransport.playing, mineFirst = mineFirst,
                         kit = kitBlock,
+                        // Tour 11, P055: « Plus tard » touched, the pads keep the app's sounds: the ready step says so.
+                        kitAway = kitTarget != null && com.pocketstudio.model.tuto.TutoKit.away(
+                            kitTarget, tutoNow.progress, (tutoPacks.index as? com.pocketstudio.app.library.IndexState.Ready)?.index?.packs,
+                        ),
                         // n° 29 (round 3): each pad the step names, by the name its pad shows.
                         names = { com.pocketstudio.app.tuto.tutoPadNames(it, tutoProject) },
                     )

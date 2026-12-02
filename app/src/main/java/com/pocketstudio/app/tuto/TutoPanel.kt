@@ -660,6 +660,8 @@ fun TutoPanel(
      * step asks to touch was under the panel, its kit offer pinned.
      */
     room: androidx.compose.ui.unit.Dp = androidx.compose.ui.unit.Dp.Infinity,
+    /** Tour 11, P055: the style's kit left off the pads for good ([TutoKit.away]): the ready step does not say it is loaded. */
+    kitAway: Boolean = false,
 ) {
     // Tour 11, N6: the screen's own « Copier » is the one to touch; the panel shows no copy button beside it.
     val copyOnScreen = ui.need is TutoNeed.Copy && TutoHints.copyInSight > 0
@@ -915,7 +917,7 @@ fun TutoPanel(
             }
             if (shedAt < 1 && headShed < 1 && cellShed < 2) progress(Modifier.fillMaxWidth())
             if (!ui.open) {
-                FoldedLine(ui, done, actions, names, kitPending = kit != null)
+                FoldedLine(ui, done, actions, names, kitPending = kit != null || kitAway)
                 return@Column
             }
             // Testers (lot « tuto 4 »): the end said nothing (or sent back to chapter 5): « Bravo » when all is
@@ -992,7 +994,7 @@ fun TutoPanel(
                         if (alreadySaid == null) {
                             Row(verticalAlignment = Alignment.Top) {
                                 if (done) Icon(Icons.Filled.CheckCircle, contentDescription = tr("Fait"), tint = Neon.Acid, modifier = Modifier.padding(end = 6.dp).size(20.dp).testTag("tuto_step_done"))
-                                Text(momentWords(ui) ?: tutoWords(shownText(ui, step.id, kit != null), names), style = MaterialTheme.typography.bodyLarge, onTextLayout = { laid[0] = it },
+                                Text(momentWords(ui) ?: tutoWords(shownText(ui, step.id, kit != null || kitAway), names), style = MaterialTheme.typography.bodyLarge, onTextLayout = { laid[0] = it },
                                     modifier = Modifier.testTag("tuto_text").onGloballyPositioned { c ->
                                         val t = laid[0] ?: return@onGloballyPositioned
                                         put("text", c) { base -> (0 until t.lineCount).map { base + t.getLineTop(it) to base + t.getLineBottom(it) } }
@@ -1004,7 +1006,7 @@ fun TutoPanel(
                         // Tour 9 T7: folded for room, they come back with the whole instruction (« Lire la suite »), unless the
                         // kit's card is pinned under it (they would shed the card: TutoBigFontTest, kit card at 200 %).
                         if (alreadySaid == null && momentWords(ui) == null && (!examplesFolded || (readAll && kit == null))) com.pocketstudio.app.library.PlainWordsLines(
-                            shownText(ui, step.id, kit != null), modifier = Modifier.onSizeChanged { if (it.height > 0) examplesHeight = it.height })
+                            shownText(ui, step.id, kit != null || kitAway), modifier = Modifier.onSizeChanged { if (it.height > 0) examplesHeight = it.height })
                         // Closed, on a phone on its side: « ▸ Pourquoi ? » in the words (opened, it is pinned under them).
                         if (why != null && !whyPinned) Why(why, false) { whyOpen = true; held = 0 }
                         if (ui.failed) Text(tr("L'exemple ne s'entend pas : monte le volume du téléphone, puis touche encore « Écouter l'exemple »."), color = Neon.Amber,

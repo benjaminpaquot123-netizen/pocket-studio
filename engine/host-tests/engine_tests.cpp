@@ -8215,6 +8215,7 @@ void testCommandBudgetPerCallback() {
 #include "outputfade_tests.inc"
 #include "buffertuner_tests.inc"
 #include "freekicks_tests.inc"
+#include "craq_tests.inc"
 
 int main(int argc, char** argv) {
     const char* only = nullptr;  // a test's name: run that one alone
@@ -8233,6 +8234,7 @@ int main(int argc, char** argv) {
         PS_OUTPUTFADE_TESTS
         PS_BUFFERTUNER_TESTS
         PS_FREEKICKS_TESTS
+        PS_CRAQ_TESTS
         {"spsc_queue", testSpscQueue},
         {"pad_strips", testPadStrips},
         {"spsc_float_ring", testSpscFloatRing},

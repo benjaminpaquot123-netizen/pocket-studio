@@ -1708,3 +1708,4 @@
 - 2026-12-02 08 h 45 : lot SCEN-TAB ouvert pour un seul défaut (sous le minimum de 6) : test instable revenu 4 fois, il bloque chaque paquet ; retour arrière : aucun.
 - 2026-12-02 : SCEN-TAB a coûté 10,14 $ pour un « bloqué » (cause introuvable). Choix : ne plus relancer d'Opus sur ce flake ; proposer Fable à Benjamin, sinon un petit lot « trace CI » seulement. Retour arrière : rouvrir un lot Opus avec les 3 pistes du rapport.
 - 2026-12-02 : TOM a coûté 4,79 $ (> 2 $) pour un seul défaut sur base partagée. Choix : garder des lots étroits mais regrouper les défauts d'une même zone. Retour arrière : lots à un défaut si la zone est instable.
+- 2026-12-02 : fusion à la main c5864d085 pardonnée dans scripts/bench/garde-integration.sh (liste « pardons ») ; choix B de Benjamin, la réécriture de l'intégration étant refusée par la sécurité. Retour arrière : vider la liste.

@@ -57,7 +57,23 @@ if [ -z "$tip" ] || ! git merge-base --is-ancestor "$depuis" "$tip"; then
   exit 0
 fi
 merges="$(git log --first-parent --merges --format='%h %s' "$depuis..$tip")"
+# Pardoned hand merges (Benjamin's choice, 2026-12-02, answer « B »): full sha, one per line, each logged in
+# docs/audits/ultra/ERREURS-PASSEES.md. History could not be rewritten; never add one without that log line.
+pardons="c5864d0859534d95ed51b520692dac50dc0ea305"
 bad="$(printf '%s\n' "$merges" | grep -Ev '^[0-9a-f]+ (Merge team |Portal traces )' | grep . || true)"
+if [ -n "$bad" ]; then
+  kept=""
+  while IFS= read -r line; do
+    h="${line%% *}"
+    full="$(git rev-parse -q --verify "$h^{commit}" 2> /dev/null || true)"
+    if [ -n "$full" ] && printf '%s\n' $pardons | grep -qx "$full"; then
+      echo "garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : $line"
+    else
+      kept="$kept$line"$'\n'
+    fi
+  done <<< "$bad"
+  bad="$(printf '%s' "$kept" | grep . || true)"
+fi
 count="$(printf '%s\n' "$merges" | grep -c . || true)"
 if [ -n "$bad" ]; then
   echo "garde-integration : fusion(s) faite(s) à la main sur $integration (hors portail : ni « Merge team … » ni « Portal traces … ») :" >&2

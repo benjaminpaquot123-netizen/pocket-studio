@@ -1,0 +1,63 @@
+Écran 142 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 163,42
+bouton « Simple » @ 368,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 116  Tempo » @ 83,114
+icône « Pré-refrain mesure 13/100 » ▾ @ 269,114
+bouton « ? » @ 543,114
+icône « Partie : D · Pré-refrain » ▾ @ 148,180
+texte « ◀ » @ 204,274
+bouton « 1 » @ 285,274
+bouton « 2 » @ 366,274
+bouton « 3 » @ 447,274
+texte « Mesure » @ 79,275
+bouton « ? » @ 137,274
+bouton « 4 » [sélectionné] @ 78,355
+texte « ▶ » [désactivé] @ 159,355
+bouton « Suivre » @ 261,355
+texte « Mesure 4/4 » @ 113,423
+texte « Caisse » @ 93,452
+bouton « 1 » [état « coup, force 90 % »] @ 70,522
+bouton [état « coup, force 91 % »] @ 133,522
+bouton [état « coup, force 92 % »] @ 197,523
+bouton [état « coup, force 93 % »] @ 261,523
+bouton « 2 » [état « coup, force 93 % »] @ 325,523
+bouton [état « coup, force 94 % »] @ 389,523
+bouton [état « coup, force 95 % »] @ 453,523
+bouton [état « coup, force 96 % »] @ 517,523
+bouton « 3 » [état « coup, force 97 % »] @ 70,601
+bouton [état « coup, force 98 % »] @ 133,601
+bouton [état « coup, force 98 % »] @ 197,602
+bouton « ×4 » [état « coup, force 99 %, 4 répétitions »] @ 261,602
+bouton « 4 » [état « vide »] @ 325,602
+bouton [état « vide »] @ 389,602
+bouton [état « vide »] @ 453,602
+bouton [état « vide »] @ 517,602
+texte « tout » @ 152,687
+texte « 1/2 » @ 227,687
+texte « 1/4 » @ 302,687
+texte « Remplir » @ 77,687
+texte « ⇠ » @ 179,759
+texte « ⇢ » @ 254,759
+texte « Effacer » @ 342,759
+texte « Décalage » @ 95,759
+texte « Vider · Mesure 4 » [coupé] @ 138,816
+icône (liste) « Chapitres » @ 444,879
+texte « Les transitions Chapitre 12/15 · Étape 1/3 · Facile » @ 207,879
+icône ⌃ @ 531,879
+icône (rond coché) « Réussi Étape suivante » → @ 294,978
+icône ↶ « Annuler » @ 69,1062
+image ↷ @ 175,1052
+bouton ▶ « le morceau » @ 288,1062
+texte « 116 Tempo » @ 407,1062
+icône ⋮ « Plus » @ 519,1062
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » [sélectionné] @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

@@ -1,0 +1,54 @@
+Écran 143 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 163,42
+bouton « Simple » @ 368,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 116  Tempo » @ 83,114
+icône « Pré-refrain mesure 13/100 » ▾ @ 269,114
+bouton « ? » @ 543,114
+icône « Partie : D · Pré-refrain » ▾ @ 148,180
+bouton « 4 » [coupé, sélectionné] @ 78,217
+texte « ▶ » [désactivé, coupé] @ 159,220
+bouton « Suivre » [coupé] @ 261,217
+texte « Mesure 4/4 » @ 113,263
+texte « → Claquement de mains » @ 183,292
+bouton « 1 » [état « vide »] @ 70,362
+bouton [état « vide »] @ 133,362
+bouton [état « vide »] @ 197,363
+bouton [état « vide »] @ 261,363
+bouton « 2 » [état « coup, force 100 % »] @ 325,363
+bouton [état « vide »] @ 389,363
+bouton [état « vide »] @ 453,363
+bouton [état « vide »] @ 517,363
+bouton « 3 » [état « vide »] @ 70,440
+bouton [état « vide »] @ 133,440
+bouton [état « vide »] @ 197,440
+bouton [état « vide »] @ 261,440
+bouton « 4 » [état « coup, force 98 %, barré : à enlever »] @ 325,440
+bouton [état « vide »] @ 389,440
+bouton [état « vide »] @ 453,440
+bouton [état « vide »] @ 517,440
+texte « Les transitions Chapitre 12/15 · Étape 2/3 · Facile » @ 207,522
+icône (liste) « Chapitres » @ 444,522
+icône ⌄ @ 531,522
+texte « À toi : dernière mesure, efface les coups du dernier temps. » @ 294,621
+texte « ▸ Pourquoi ? » @ 294,681
+bouton (doigt qui touche) «   Y aller » @ 294,813
+bouton ▶ «  Écouter l'exemple » @ 154,897
+bouton (œil) «  Montre-moi » @ 433,897
+icône ← «  Précédent » @ 107,978
+icône « Suivant  » → @ 493,978
+icône ↶ « Annuler » @ 69,1062
+image ↷ @ 175,1052
+bouton ▶ « le morceau » @ 288,1062
+texte « 116 Tempo » @ 407,1062
+icône ⋮ « Plus » @ 519,1062
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » [sélectionné] @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

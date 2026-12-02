@@ -1,0 +1,15 @@
+Écran 4 (588x1278)
+icône ← @ 60,48
+texte « J'apprends » @ 195,48
+texte « Tu fais tout le morceau toi-même, étape par étape : je t'explique et je vérifie. » @ 294,135
+texte « Choisis ton style » @ 122,204
+bouton « Trance 138 BPM » → [coupé] @ 294,244
+bouton « House 122 BPM » → @ 294,313
+bouton « Deep house 120 BPM » → @ 294,427
+bouton « Tech house 126 BPM » → @ 294,541
+bouton « Acid house 130 BPM » → @ 294,655
+bouton « UK Garage 132 BPM » → @ 294,769
+bouton « Drum & bass 174 BPM » → @ 294,883
+bouton « Jump up DnB 174 BPM » → @ 294,997
+bouton « Dubstep 140 BPM » → @ 294,1111
+bouton « Minimal 128 BPM » → [coupé] @ 294,1219

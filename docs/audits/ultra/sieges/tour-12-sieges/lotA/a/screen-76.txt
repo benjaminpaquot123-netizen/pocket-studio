@@ -1,0 +1,46 @@
+Écran 76 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 163,42
+bouton « Simple » @ 368,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 116  Tempo » @ 83,114
+bouton « ? » @ 543,114
+bouton « Accords Piano FM » @ 80,186
+bouton « Basse ronde » ⋮ @ 230,186
+icône ♪ « Son » @ 363,186
+bouton + «  Piste » @ 495,186
+image → @ 577,187
+icône « Partie : A » ▾ @ 82,264
+bouton « Basse · mesure 1/8 Toutes les notes en pointillé sont posées » @ 294,336
+texte « mes. » @ 69,393
+bouton « 1 » @ 321,405
+dessin [coupé] @ 69,444
+dessin @ 69,463
+dessin @ 69,490
+dessin @ 69,517
+dessin [coupé] @ 69,537
+dessin [coupé] @ 321,490
+icône (liste) « Chapitres » @ 444,591
+texte « La basse Chapitre 6/15 · Fait · Facile » @ 207,591
+icône ⌄ @ 531,591
+image (coupe) @ 57,708
+texte « Bravo, chapitre fini ! » @ 194,681
+texte « Écoute ton morceau tel qu'il est maintenant, puis passe au chapitre suivant : « La mélodie ». » @ 319,723
+icône ← @ 57,975
+bouton ▶ «  Écouter mon morceau » @ 176,975
+bouton ▶ «  Écouter l'exemple » @ 334,975
+bouton → « Chapitre suivant  » @ 492,975
+icône ↶ « Annuler » @ 69,1062
+image ↷ @ 175,1052
+bouton ▶ « le morceau » @ 288,1062
+texte « 116 Tempo » @ 407,1062
+icône ⋮ « Plus » @ 519,1062
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » [sélectionné] @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

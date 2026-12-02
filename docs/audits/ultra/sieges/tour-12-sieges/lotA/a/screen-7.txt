@@ -1,0 +1,15 @@
+Écran 7 (588x1278)
+icône ← @ 60,48
+texte « J'apprends » @ 195,48
+texte « Tu fais tout le morceau toi-même, étape par étape : je t'explique et je vérifie. » @ 294,135
+texte « Choisis ton style » @ 122,204
+bouton « Drill 142 BPM » → [coupé] @ 294,238
+bouton « Phonk 130 BPM » → @ 294,301
+bouton « Boom bap 92 BPM » → @ 294,415
+bouton « Grime 140 BPM » → @ 294,529
+bouton « Jersey club 140 BPM » → @ 294,643
+bouton « Lo-fi hip-hop 84 BPM » → @ 294,757
+bouton « Reggaeton 96 BPM » → @ 294,871
+bouton « Afrobeats 105 BPM » → @ 294,985
+bouton « Synthwave 105 BPM » → @ 294,1099
+bouton « Pop 116 BPM » → @ 294,1213

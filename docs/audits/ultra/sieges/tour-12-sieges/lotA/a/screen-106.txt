@@ -1,0 +1,64 @@
+Écran 106 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 163,42
+bouton « Simple » @ 368,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 116  Tempo » @ 83,114
+bouton « ? » @ 543,114
+titre « LE MORCEAU » [état « Déplié »] @ 154,165
+bouton « ? » @ 245,165
+texte « La ligne du temps met tes parties dans l'ordre, chacune avec sa durée en mesures. Ajoute-les dans l'ordre. » @ 294,238
+texte « Ajouter : » [coupé] @ 83,298
+icône (liste) « Chapitres » @ 444,354
+texte « Comprendre les parties Chapitre 9/15 · Étape 2/6 · Facile » @ 207,354
+icône ⌄ @ 531,354
+texte « Écoute l'Intro : le piano et un avant-goût de la mélodie, sans batterie. » @ 294,453
+texte « Énergie » @ 58,510
+texte « Intro » @ 50,603
+texte « 4 » @ 50,627
+texte « Couplet » @ 128,603
+texte « 8 » @ 128,627
+texte « Pré-refrain » @ 236,603
+texte « 8 » @ 236,627
+texte « Refrain » @ 340,603
+texte « 16 » @ 340,627
+texte « Post-refrain » @ 451,603
+texte « 4 » @ 451,627
+texte « Couplet » @ 66,672
+texte « 8 » @ 66,696
+texte « Pré-refrain » @ 174,672
+texte « 8 » @ 174,696
+texte « Refrain » @ 278,672
+texte « 16 » @ 278,696
+texte « Pont » @ 352,672
+texte « 8 » @ 352,696
+texte « Refrain » @ 425,672
+texte « 16 » @ 425,696
+texte « Fin » @ 491,672
+texte « 4 » @ 491,696
+texte « Chaque nombre : la durée de la partie en mesures. » @ 251,733
+texte «  Intro » @ 61,733
+texte «  Couplet » @ 156,733
+texte «  Pré-refrain » @ 279,733
+texte «  Refrain » @ 399,733
+texte «  Post-refrain » @ 94,763
+texte «  Pont » @ 206,763
+texte «  Fin » @ 277,763
+texte « ▸ Pourquoi ? » @ 294,771
+bouton ■ «  Arrêter l'écoute » @ 294,894
+icône ← «  Précédent » @ 107,978
+icône « Suivant  » → @ 493,978
+icône ↶ « Annuler » @ 69,1062
+image ↷ @ 175,1052
+bouton ▶ « le morceau » @ 288,1062
+texte « 116 Tempo » @ 407,1062
+icône ⋮ « Plus » @ 519,1062
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

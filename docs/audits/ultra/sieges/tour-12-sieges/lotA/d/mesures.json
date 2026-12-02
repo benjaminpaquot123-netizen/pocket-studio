@@ -1,0 +1,47 @@
+{
+  "siege": "d",
+  "niveau": "3",
+  "options": {
+    "lang": "fr",
+    "device": "phone",
+    "font": "130",
+    "mode": "pro",
+    "gestes.max": "260",
+    "mission": "tuto-pro",
+    "timeout.minutes": "30",
+    "niveau": "3"
+  },
+  "mesures": {
+    "gestes": 207,
+    "images": 11,
+    "gestes_premier_son": 8,
+    "gestes_premier_partage": 205,
+    "touchers_a_vide": 23,
+    "touchers_desactives": 0,
+    "retours": 1,
+    "retours_immediats": 1,
+    "ecrans": 212,
+    "ecrans_revisites": 24,
+    "defilements_sans_toucher": 6,
+    "appels_aide": 0,
+    "abandon": null,
+    "gels": 0,
+    "moteur_absent": 0,
+    "refus_pouce": 0,
+    "constats_layout": 242,
+    "plantage": false,
+    "fin": "fin",
+    "premier_ecran_s": {
+      "reel": 10.7,
+      "simule": 2.4,
+      "jvm": 24.8,
+      "travail_de_fond": false,
+      "vide": false,
+      "attente_banc": 0.0,
+      "verdict": "-"
+    }
+  },
+  "mission": "tuto-pro",
+  "resultat": "reussie",
+  "pourquoi": "« trance » en Pro : 46 étape(s), 14 chapitre(s) entier(s) sur 14, Bravo"
+}

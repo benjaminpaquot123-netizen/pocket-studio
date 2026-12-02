@@ -66,7 +66,10 @@ internal fun PageRow(ui: PadLiveUi, actions: PadLiveActions) {
         val compact = maxWidth < 380.dp
         // Narrower (most phones, since the row's « ? »): « Défi » goes under its star, the pack keeps its name.
         val tiny = maxWidth < 420.dp
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        // The lying phone's side column (about 250 dp): pages, « ? » and the challenge with its word did not fit on one line
+        // (« Uitdaging » lost its line in Dutch): pages and « ? » on top, the pack and « Défi » under them.
+        val narrow = maxWidth < 300.dp
+        val pages: @Composable () -> Unit = {
             Row(Modifier.clip(RoundedCornerShape(14.dp)).background(Neon.Surface).padding(4.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                 PadLive.PAGE_NAMES.forEachIndexed { page, letter ->
                     val chosen = page == ui.page
@@ -89,10 +92,30 @@ internal fun PageRow(ui: PadLiveUi, actions: PadLiveActions) {
                     }
                 }
             }
-            Box(Modifier.weight(1f)) { PackPicker(ui, actions, compact) }
-            // Lot « Aide à jour »: pages, pack and the challenge's target in one « ? » (it fits beside them at 360 dp).
+        }
+        // Lot « Aide à jour »: pages, pack and the challenge's target in one « ? » (it fits beside them at 360 dp).
+        val help: @Composable () -> Unit = {
             com.pocketstudio.ui.HelpDot(com.pocketstudio.app.help.ScreenHelp.PADLIVE_PAGES, about = listOf("padlive_page_*", "padlive_pack", "padlive_challenge_open"))
-            ChallengeButton(ui, actions, tiny)
+        }
+        if (narrow) {
+            androidx.compose.foundation.layout.Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    pages()
+                    androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))
+                    help()
+                }
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Box(Modifier.weight(1f)) { PackPicker(ui, actions, compact) }
+                    ChallengeButton(ui, actions, tiny)
+                }
+            }
+        } else {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                pages()
+                Box(Modifier.weight(1f)) { PackPicker(ui, actions, compact) }
+                help()
+                ChallengeButton(ui, actions, tiny)
+            }
         }
     }
 }

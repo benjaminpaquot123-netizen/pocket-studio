@@ -311,6 +311,8 @@ data class ExportUi(
     val what: ExportWhat = ExportWhat.Loop,
     val whatChosen: Boolean = false,
     val format: ExportFormat = ExportFormat.Wav,
+    /** Tour 11 (B a): the format was picked in the Mix; « Partager » then starts from it rather than overwrite it. */
+    val formatChosen: Boolean = false,
     /** A short fade for the song, none for a loop, until the user picks; never on separate tracks. */
     val fade: ExportFade = ExportFade.None,
     val fadeChosen: Boolean = false,
@@ -10909,7 +10911,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun setExportFormat(format: ExportFormat) {
-        _export.value = _export.value.copy(format = format)
+        _export.value = _export.value.copy(format = format, formatChosen = true)
     }
 
     fun setExportFade(fade: ExportFade) {

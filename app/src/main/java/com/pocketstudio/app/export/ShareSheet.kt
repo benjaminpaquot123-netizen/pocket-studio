@@ -937,6 +937,12 @@ fun ShareSheetRoute(
     val meters = rhythmVm.meters.collectAsStateWithLifecycle()
     val loudness by rhythmVm.loudness.collectAsStateWithLifecycle()
     val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    // Tour 11 (B a): a format picked in the Mix (M4A or WAV) is the one this sheet starts from, so the way back to
+    // the Mix (« Autres fichiers », which carries this sheet's format) never swaps it for another; FLAC is left alone.
+    LaunchedEffect(rhythmVm) {
+        val e = rhythmVm.export.value
+        if (e.formatChosen && e.format != ExportFormat.Flac && e.format != prefs.format) prefs.choose(e.format)
+    }
     LaunchedEffect(rhythmVm) { lifecycle.repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.STARTED) { rhythmVm.pollMeters() } }
     // The Mixeur's own watch on the limiter; once it fired, the line stays until fixed.
     val watch = remember { HardLimiting() }

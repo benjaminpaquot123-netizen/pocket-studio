@@ -278,3 +278,4 @@ Format : `- [ ] AAAA-MM-JJ · écran / capture · ce que dit Benjamin` ; `- [x]`
 - 2026-11-30 22 h 16 : (sans capture) « Mets un rappel a 2h05 pour reprendre tout ce qui est en cours et à terminer jusqu'au bout avec un max de discussion 5 si possible » : rappel posé (trig_01TXaGbE16tLjbraJJSyvxwP), 5 discussions au plus à la reprise.
 - 2026-11-30 22 h 50 : (sans capture) « ne compile pas, repars en une discussion tranquillou bilou, tu fais tes corrections et à 2h05, bam, tu reprends full quota parce que je vais dormir » : compilation arrêtée, une seule discussion jusqu'à 2 h 05, puis reprise à 5 discussions au plus ; pas de test de Benjamin ce soir.
 - 2026-12-02 18 h 06 : (enregistrement sur Drive, lien non recopié : dépôt public ; v13 ou antérieure) « Lo-fi hip hop 2 et boom bap 2 ça craque à fond ».
+- 2026-12-02 18 h 07 : (sans capture) « Et boom bap 2 aussi » : confirme les craquements de boom bap 2 (ligne précédente).

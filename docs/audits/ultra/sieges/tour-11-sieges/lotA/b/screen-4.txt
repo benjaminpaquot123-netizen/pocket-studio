@@ -1,0 +1,17 @@
+Écran 4 (588x1278)
+texte « Maak een nummer voor me » @ 265,36
+icône ✕ @ 546,54
+texte « Stap 1: kies een stijl » @ 142,78
+texte « Dit nummer komt in de modus Eenvoudig. » @ 224,132
+texte « Wijzigen » @ 503,132
+texte « Kies een stijl: ik maak de drums klaar, daarna de delen van het nummer. Je kunt alles nog veranderen. Tik op een kaart om erover te lezen, ▶ om ernaar te luisteren. » @ 294,279
+texte « • BPM: de snelheid van het nummer, in tellen per minuut. » @ 294,436
+bouton (lune) « Rustig (Chill, Lo-fi) 6 stijlen » ⌄ [état « gesloten »] @ 294,532
+bouton (éclair) « Techno 10 stijlen » ⌄ [état « gesloten »] @ 294,628
+bouton (disque) « House 9 stijlen » ⌃ [état « open »] @ 294,724
+bouton « House 122 BPM Klassieke house, geboren in Chicago: een vrolijke piano, een kick op elke tel en een ‘tss’ tussen de slagen. Ter inspiratie: MK & Dom Dolla – Rhyme Dust (2023) » @ 294,871
+icône ▶ @ 57,823
+bouton « Deep house House · 120 BPM Zachte, warme house: gedempte elektrische piano, ronde bas, zonsondergangsfeer. Ter inspiratie: Ben Böhmer – Beyond Beliefs (2019) » @ 294,1069
+icône ▶ @ 57,1021
+bouton « Tech house House · 126 BPM De house van de grote clubs van nu: een droog, rollend ritme, een pakkende bas, bijna geen akkoorden. Ter inspiratie: John Summit & Hayla – Where You Are (2023) » [coupé] @ 294,1226
+icône ▶ @ 57,1219

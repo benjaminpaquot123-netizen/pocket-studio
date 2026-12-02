@@ -1,0 +1,19 @@
+Écran 43 (588x1278)
+texte « Deel om te bewerken » @ 174,37
+texte « A · Intro » @ 228,98
+texte « B · Groove » @ 228,170
+texte « C · Drop » @ 228,242
+texte « D · Break » @ 228,314
+texte « E · Intro 2 » @ 228,386
+texte « F · Opbouw » @ 228,458
+texte « G · Opbouw 2 » @ 228,530
+texte « H · Drop 2 » @ 228,602
+texte « I · Drop 3 » @ 228,674
+texte « J · Fill » @ 228,746
+texte « K · Fill » @ 228,818
+texte « L · Fill » @ 228,890
+texte « M · Fill » @ 228,962
+texte « N · Fill » @ 228,1034
+texte « O · Refrein » @ 228,1106
+texte « P · Refrein + » @ 228,1178
+texte « + Nieuw deel (kopie van O · Refrein) » [coupé] @ 228,1241

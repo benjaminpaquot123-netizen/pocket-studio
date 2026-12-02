@@ -1,0 +1,17 @@
+Écran 15 (588x1278)
+texte « Deel om te bewerken » @ 174,93
+texte « A · Intro » @ 228,154
+texte « B · Groove » @ 228,226
+texte « C · Drop » @ 228,298
+texte « D · Break » @ 228,370
+texte « E · Intro 2 » @ 228,442
+texte « F · Opbouw » @ 228,514
+texte « G · Opbouw 2 » @ 228,586
+texte « H · Drop 2 » @ 228,658
+texte « I · Drop 3 » @ 228,730
+texte « J · Fill » @ 228,802
+texte « K · Fill » @ 228,874
+texte « L · Fill » @ 228,946
+texte « M · Fill » @ 228,1018
+texte « N · Fill » @ 228,1090
+texte « + Nieuw deel (kopie van G · Opbouw 2) » @ 228,1169

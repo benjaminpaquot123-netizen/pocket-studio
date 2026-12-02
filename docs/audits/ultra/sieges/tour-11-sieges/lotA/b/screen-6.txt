@@ -1,0 +1,41 @@
+Écran 6 (588x1278)
+icône (dossier ouvert) « House » @ 167,42
+bouton « Eenvoudig » @ 380,42
+icône ● @ 470,42
+bouton ▶ « dit deel » @ 542,42
+bouton « 122 Tempo » @ 60,123
+icône « Opbouw maat 25/96 » ▾ @ 222,123
+bouton « ? » @ 543,123
+titre « MIJN SPOREN » [état « Uitgeklapt »] @ 155,222
+texte « Tik op de naam van een spoor om de klank te veranderen; ▶ om het apart te horen. » @ 294,306
+bouton « Drums Klank wijzigen » › @ 219,414
+bouton ▶ @ 435,414
+icône (curseurs) @ 510,414
+bouton « Bas Klank wijzigen » › @ 219,524
+bouton ▶ @ 435,524
+icône (curseurs) @ 510,524
+bouton « Piano Klank wijzigen » › @ 219,634
+bouton ▶ @ 435,634
+icône (curseurs) @ 510,634
+bouton « Melodie Klank wijzigen » › @ 219,744
+bouton ▶ @ 435,744
+icône (curseurs) @ 510,744
+bouton › « Doublure Klank wijzigen » [coupé] @ 219,816
+bouton ▶ [coupé] @ 435,819
+bouton (boussole) « Gids » ⌄ [état « open »] @ 294,856
+texte « De Gids leest je nummer… » @ 201,921
+bouton « ↓ Verder omlaag » @ 294,994
+icône ↶ « Ongedaan maken » [désactivé] @ 70,1061
+image ↷ @ 183,1048
+icône ■ « het nummer » @ 309,1061
+texte « 122 Tempo » @ 434,1061
+icône ⋮ « Meer » @ 532,1061
+onglet (lignes et note) « Mijn nummer » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Ritme » @ 174,1158
+onglet (touches de piano) « Klavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Delen » @ 534,1158
+texte « ●  REC » @ 345,1248
+texte « ✎  Noteren » @ 448,1248
+texte « ⋯ » @ 540,1248
+texte « Feedbackmodus » @ 154,1248

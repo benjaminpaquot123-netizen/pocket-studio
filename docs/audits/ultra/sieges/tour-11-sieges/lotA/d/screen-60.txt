@@ -1,0 +1,4 @@
+Écran 60 (588x1278)
+texte « WAV, FLAC, M4A » @ 185,528
+texte « WAV: Studioqualität, läuft überall, aber groß. FLAC: genau dieselbe Qualität, viel kleiner (oft die Hälfte). M4A: etwa zehnmal kleiner, zum Teilen. » @ 294,621
+texte « Verstanden » @ 474,738

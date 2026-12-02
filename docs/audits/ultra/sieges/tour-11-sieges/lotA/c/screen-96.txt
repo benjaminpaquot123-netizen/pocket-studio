@@ -1,0 +1,10 @@
+Écran 96 (588x1278)
+texte « Track sheet (layers, history) » @ 359,267
+texte « Change the sound » @ 359,339
+texte « Adjust the sound (filter, envelope…) » @ 359,411
+texte « Rename » @ 359,483
+texte « Colour » @ 359,555
+texte « Duplicate » @ 359,627
+texte « Clear in part A » @ 359,699
+texte « Freeze track (audio render, less CPU) » @ 359,771
+texte « Delete (can be undone) » @ 359,843

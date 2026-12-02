@@ -1,0 +1,309 @@
+Écran 17 (588x1278)
+icône (dossier ouvert) ✓ « My first beat Saved » @ 147,42
+texte « Pro » @ 321,42
+bouton « A » ▾ @ 396,42
+icône ● @ 471,42
+bouton ▶ « this part » @ 543,42
+bouton « 100  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Drums 16 pads » [sélectionné] @ 76,183
+onglet « Acid 303 Acid loop » @ 223,183
+onglet « Vocals Microphone » @ 392,183
+onglet « Remix Split » [coupé] @ 527,183
+image → @ 577,184
+texte « Part: A » @ 55,243
+titre « STEPS: ALL PADS » [état « Expanded »] @ 221,293
+bouton « ? » @ 291,293
+bouton « All pads » [sélectionné] @ 479,294
+texte « Kick » @ 96,359
+bouton [sélectionné] @ 163,358
+bouton @ 187,358
+bouton @ 211,358
+bouton @ 235,358
+bouton [sélectionné] @ 260,358
+bouton @ 285,358
+bouton @ 310,358
+bouton @ 335,358
+bouton [sélectionné] @ 360,358
+bouton @ 385,358
+bouton @ 410,358
+bouton @ 435,358
+bouton [sélectionné] @ 460,358
+bouton @ 485,358
+bouton @ 510,358
+bouton @ 535,358
+texte « Kick 2 » @ 96,395
+bouton @ 163,394
+bouton @ 187,394
+bouton @ 211,394
+bouton @ 235,394
+bouton @ 260,394
+bouton @ 285,394
+bouton @ 310,394
+bouton @ 335,394
+bouton @ 360,394
+bouton @ 385,394
+bouton @ 410,394
+bouton @ 435,394
+bouton @ 460,394
+bouton @ 485,394
+bouton @ 510,394
+bouton @ 535,394
+texte « Snare » @ 96,431
+bouton @ 163,430
+bouton @ 187,430
+bouton @ 211,430
+bouton @ 235,430
+bouton [sélectionné] @ 260,430
+bouton @ 285,430
+bouton @ 310,430
+bouton @ 335,430
+bouton @ 360,430
+bouton @ 385,430
+bouton @ 410,430
+bouton @ 435,430
+bouton [sélectionné] @ 460,430
+bouton @ 485,430
+bouton @ 510,430
+bouton @ 535,430
+texte « Snare 2 » @ 96,467
+bouton @ 163,466
+bouton @ 187,466
+bouton @ 211,466
+bouton @ 235,466
+bouton @ 260,466
+bouton @ 285,466
+bouton @ 310,466
+bouton @ 335,466
+bouton @ 360,466
+bouton @ 385,466
+bouton @ 410,466
+bouton @ 435,466
+bouton @ 460,466
+bouton @ 485,466
+bouton @ 510,466
+bouton @ 535,466
+texte « Clap » @ 96,503
+bouton @ 163,502
+bouton @ 187,502
+bouton @ 211,502
+bouton @ 235,502
+bouton @ 260,502
+bouton @ 285,502
+bouton @ 310,502
+bouton @ 335,502
+bouton @ 360,502
+bouton @ 385,502
+bouton @ 410,502
+bouton @ 435,502
+bouton @ 460,502
+bouton @ 485,502
+bouton @ 510,502
+bouton @ 535,502
+texte « Hi-hat » @ 96,539
+bouton [sélectionné] @ 163,538
+bouton @ 187,538
+bouton [sélectionné] @ 211,538
+bouton @ 235,538
+bouton [sélectionné] @ 260,538
+bouton @ 285,538
+bouton [sélectionné] @ 310,538
+bouton @ 335,538
+bouton [sélectionné] @ 360,538
+bouton @ 385,538
+bouton [sélectionné] @ 410,538
+bouton @ 435,538
+bouton [sélectionné] @ 460,538
+bouton @ 485,538
+bouton [sélectionné] @ 510,538
+bouton @ 535,538
+texte « Open hi-hat » @ 96,575
+bouton @ 163,574
+bouton @ 187,574
+bouton @ 211,574
+bouton @ 235,574
+bouton @ 260,574
+bouton @ 285,574
+bouton @ 310,574
+bouton @ 335,574
+bouton @ 360,574
+bouton @ 385,574
+bouton @ 410,574
+bouton @ 435,574
+bouton @ 460,574
+bouton @ 485,574
+bouton @ 510,574
+bouton @ 535,574
+texte « Low tom » @ 96,611
+bouton @ 163,610
+bouton @ 187,610
+bouton @ 211,610
+bouton @ 235,610
+bouton @ 260,610
+bouton @ 285,610
+bouton @ 310,610
+bouton @ 335,610
+bouton @ 360,610
+bouton @ 385,610
+bouton @ 410,610
+bouton @ 435,610
+bouton @ 460,610
+bouton @ 485,610
+bouton @ 510,610
+bouton @ 535,610
+texte « Mid tom » @ 96,647
+bouton @ 163,646
+bouton @ 187,646
+bouton @ 211,646
+bouton @ 235,646
+bouton @ 260,646
+bouton @ 285,646
+bouton @ 310,646
+bouton @ 335,646
+bouton @ 360,646
+bouton @ 385,646
+bouton @ 410,646
+bouton @ 435,646
+bouton @ 460,646
+bouton @ 485,646
+bouton @ 510,646
+bouton @ 535,646
+texte « High tom » @ 96,683
+bouton @ 163,682
+bouton @ 187,682
+bouton @ 211,682
+bouton @ 235,682
+bouton @ 260,682
+bouton @ 285,682
+bouton @ 310,682
+bouton @ 335,682
+bouton @ 360,682
+bouton @ 385,682
+bouton @ 410,682
+bouton @ 435,682
+bouton @ 460,682
+bouton @ 485,682
+bouton @ 510,682
+bouton @ 535,682
+texte « Rim » @ 96,719
+bouton @ 163,718
+bouton @ 187,718
+bouton @ 211,718
+bouton @ 235,718
+bouton @ 260,718
+bouton @ 285,718
+bouton @ 310,718
+bouton @ 335,718
+bouton @ 360,718
+bouton @ 385,718
+bouton @ 410,718
+bouton @ 435,718
+bouton @ 460,718
+bouton @ 485,718
+bouton @ 510,718
+bouton @ 535,718
+texte « Cowbell » @ 96,755
+bouton @ 163,754
+bouton @ 187,754
+bouton @ 211,754
+bouton @ 235,754
+bouton @ 260,754
+bouton @ 285,754
+bouton @ 310,754
+bouton @ 335,754
+bouton @ 360,754
+bouton @ 385,754
+bouton @ 410,754
+bouton @ 435,754
+bouton @ 460,754
+bouton @ 485,754
+bouton @ 510,754
+bouton @ 535,754
+texte « Cymbal » @ 96,791
+bouton @ 163,790
+bouton @ 187,790
+bouton @ 211,790
+bouton @ 235,790
+bouton @ 260,790
+bouton @ 285,790
+bouton @ 310,790
+bouton @ 335,790
+bouton @ 360,790
+bouton @ 385,790
+bouton @ 410,790
+bouton @ 435,790
+bouton @ 460,790
+bouton @ 485,790
+bouton @ 510,790
+bouton @ 535,790
+texte « Shaker » @ 96,827
+bouton @ 163,826
+bouton @ 187,826
+bouton @ 211,826
+bouton @ 235,826
+bouton @ 260,826
+bouton @ 285,826
+bouton @ 310,826
+bouton @ 335,826
+bouton @ 360,826
+bouton @ 385,826
+bouton @ 410,826
+bouton @ 435,826
+bouton @ 460,826
+bouton @ 485,826
+bouton @ 510,826
+bouton @ 535,826
+texte « Conga » @ 96,863
+bouton @ 163,862
+bouton @ 187,862
+bouton @ 211,862
+bouton @ 235,862
+bouton @ 260,862
+bouton @ 285,862
+bouton @ 310,862
+bouton @ 335,862
+bouton @ 360,862
+bouton @ 385,862
+bouton @ 410,862
+bouton @ 435,862
+bouton @ 460,862
+bouton @ 485,862
+bouton @ 510,862
+bouton @ 535,862
+texte « Zap » @ 96,899
+bouton @ 163,898
+bouton @ 187,898
+bouton @ 211,898
+bouton @ 235,898
+bouton @ 260,898
+bouton @ 285,898
+bouton @ 310,898
+bouton @ 335,898
+bouton @ 360,898
+bouton @ 385,898
+bouton @ 410,898
+bouton @ 435,898
+bouton @ 460,898
+bouton @ 485,898
+bouton @ 510,898
+bouton @ 535,898
+texte « Length » [coupé] @ 76,951
+bouton « 1 bar » [coupé, sélectionné] @ 167,946
+bouton « 2 » [coupé] @ 261,946
+bouton « 3 » [coupé] @ 342,946
+bouton « 4 » [coupé] @ 423,946
+bouton (boussole) « Guide  · Add a melody 23 % » ⌃ [état « folded »] @ 294,990
+icône ↶ « Undo » @ 72,1062
+icône ↷ « Redo » [désactivé] @ 180,1062
+bouton ▶ « the song » @ 288,1062
+texte « 100 Tempo » @ 402,1062
+icône (trois points reliés) « Share » @ 516,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sounds » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « More » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

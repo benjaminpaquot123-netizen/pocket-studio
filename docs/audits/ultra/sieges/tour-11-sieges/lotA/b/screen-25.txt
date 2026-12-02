@@ -1,0 +1,28 @@
+Écran 25 (588x1278)
+dessin @ 294,36
+bouton ❚❚ « Break erna · 4 maten » [coupé] @ 156,81
+bouton ❚❚ « Break erna · 8 maten » [coupé] @ 432,81
+bouton (courbe qui monte) « Opbouw ervoor · 4 maten » @ 156,158
+bouton (courbe qui monte) « Opbouw ervoor · 8 maten » @ 432,158
+bouton (haut-parleur et ondes) « Fade-in » @ 156,267
+bouton (haut-parleur et une onde) « Fade-out » @ 432,267
+bouton (drapeau) « Einde toevoegen » @ 156,377
+texte « Energie: 3 » @ 93,465
+bouton « 1 · pads » @ 99,537
+bouton « 2 · + bas » @ 266,537
+bouton « 3 · + drums » [sélectionné] @ 459,537
+bouton « 4 · alles erin » @ 131,618
+texte « Lengte » @ 71,689
+champ « maten » contenu « 8 » @ 268,780
+icône ✕ @ 315,788
+icône − [désactivé] @ 60,780
+icône + @ 141,780
+texte « OK » [désactivé] @ 403,780
+texte « Deel » @ 54,870
+icône (crayon) « Hernoemen » @ 139,942
+icône ↑ « Omhoog » @ 354,942
+icône ↓ « Omlaag » @ 111,1014
+icône (deux feuilles) « Dupliceren » @ 314,1014
+icône + « Erna invoegen » @ 157,1086
+icône (poubelle) « Verwijderen » @ 413,1086
+bouton (curseurs) « Wat speelt » › @ 294,1179

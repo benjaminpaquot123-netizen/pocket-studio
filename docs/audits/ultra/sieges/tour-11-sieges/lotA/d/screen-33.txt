@@ -1,0 +1,31 @@
+Écran 33 (588x1278)
+dessin @ 294,36
+texte « Teil 2 · B » @ 91,96
+texte « Schließen » @ 493,108
+texte « 1 Takt » @ 56,129
+bouton (étincelles) « Variation » @ 156,201
+bouton (barres de son) « Fill am Ende » @ 432,201
+bouton ❚❚ « Break danach · 4 Takte » @ 156,300
+bouton ❚❚ « Break danach · 8 Takte » @ 432,300
+bouton (courbe qui monte) « Build-up davor · 4 Takte » @ 156,399
+bouton (courbe qui monte) « Build-up davor · 8 Takte » @ 432,399
+bouton (haut-parleur et ondes) « Fade-in » @ 156,498
+bouton (haut-parleur et une onde) « Fade-out » @ 432,498
+bouton (drapeau) « Ende hinzufügen » @ 156,597
+texte « Energie: 3 » @ 75,669
+bouton « 1 · Pads » @ 87,735
+bouton « 2 · + Bass » @ 235,735
+bouton « 3 · + Drums » [sélectionné] @ 402,735
+bouton « 4 · Vollgas » @ 103,816
+texte « Länge » @ 55,882
+champ « Takte » contenu « 1 » @ 268,961
+icône ✕ @ 315,968
+icône − [désactivé] @ 60,961
+icône + @ 141,961
+texte « OK » [désactivé] @ 403,961
+texte « Teil » @ 42,1040
+icône ↑ « Nach oben » @ 114,1106
+icône ↓ « Nach unten » [désactivé] @ 305,1106
+icône (deux feuilles) « Duplizieren » @ 118,1178
+icône + « Danach einfügen » [désactivé] @ 340,1178
+icône (poubelle) « Entfernen » [coupé] @ 109,1246

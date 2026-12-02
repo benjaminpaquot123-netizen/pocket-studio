@@ -1,0 +1,10 @@
+Écran 29 (588x1278)
+texte « Spurblatt (Layer, Verlauf) » @ 210,267
+texte « Sound ändern » @ 210,339
+texte « Klang einstellen (Filter, Hüllkurve…) » @ 210,411
+texte « Umbenennen » @ 210,483
+texte « Farbe » @ 210,555
+texte « Duplizieren » @ 210,627
+texte « In Teil A leeren » @ 210,699
+texte « Spur einfrieren (Audio-Rendering, weniger CPU) » @ 210,771
+texte « Löschen (rückgängig machbar) » @ 210,843

@@ -1,0 +1,325 @@
+#0 SIEGE lang=nl device=phone font=130 mode=simple theme=- fresh=non gestes.max=200 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=11.3 simule_s=2.4 jvm_s=25.8 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE 8e74352356 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 294 538
+#1 DOIGT welcome_guided « Maak een nummer voor me »
+#2 ROUTE mode_step | MODE simple | EMPREINTE 85093cc8d1 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 294 820
+#2 DOIGT mode_card_simple « Eenvoudig »
+#3 ROUTE dialogue:wizard | MODE simple | EMPREINTE 66bd4e5ca5 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 294 724
+#3 DOIGT wizard_family_House « House »
+#4 ROUTE dialogue:wizard | MODE simple | EMPREINTE 5b0238b967 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT CUT « Klassieke house, geboren in Chicago: een vrolijke piano, een kick op elke tel en een ‘tss’ tussen de slagen. » ellipsized (« … »)
+#4 LAYOUT CUT « Ter inspiratie: MK & Dom Dolla – Rhyme Dust (2023) » ellipsized (« … »)
+#4 LAYOUT CUT « Zachte, warme house: gedempte elektrische piano, ronde bas, zonsondergangsfeer. » ellipsized (« … »)
+#4 LAYOUT CUT « Ter inspiratie: Ben Böhmer – Beyond Beliefs (2019) » ellipsized (« … »)
+#4 LAYOUT CUT « De house van de grote clubs van nu: een droog, rollend ritme, een pakkende bas, bijna geen akkoorden. » ellipsized (« … »)
+#4 > touche 294 900
+#4 DOIGT wizard_style_house « House »
+#5 ROUTE dialogue:wizard | MODE simple | EMPREINTE 61aa8a9479 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 322 1001
+#5 DOIGT wizard_style_play_house «  Maken en luisteren »
+#6 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 4eb5f12753 | project=p-632db2bf no tuto
+#6 SON Son : le morceau joue (partie « F »).
+#6 LAYOUT CUT « Eenvoudig » ellipsized (« … »)
+#6 > touche 219 744
+#6 DOIGT simple_track_inst:2 « Melodie »
+#7 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE f61059d94c | project=p-632db2bf no tuto
+#7 SON Son : le morceau joue (partie « F »).
+#7 LAYOUT OVERLAP « Geluid van: Melodie » over the touchable « Blad sluiten » (232 x 32 dp)
+#7 LAYOUT OVERLAP « Tik op een geluid: het vervangt het geluid van dit spoor in het hele nummer. » over the touchable « Blad sluiten » (248 x 72 dp)
+#7 LAYOUT OVERLAP « Sluiten » over the touchable « Blad sluiten » (63 x 27 dp)
+#7 LAYOUT OVERLAP « Korte klank » over the touchable « Blad sluiten » (110 x 31 dp)
+#7 LAYOUT OVERLAP « Korte klank » over the touchable « Blad sluiten » (102 x 23 dp)
+#7 LAYOUT OVERLAP « Hol · kort » over the touchable « Blad sluiten » (68 x 21 dp)
+#7 LAYOUT OVERLAP « Futuristische korte klank » over the touchable « Blad sluiten » (221 x 23 dp)
+#7 LAYOUT OVERLAP « Helder · 4 stemmen · kort » over the touchable « Blad sluiten » (193 x 21 dp)
+#7 LAYOUT OVERLAP « Arpeggio » over the touchable « Blad sluiten » (84 x 23 dp)
+#7 LAYOUT OVERLAP « Bel » over the touchable « Blad sluiten » (28 x 23 dp)
+#7 LAYOUT OVERLAP « Zacht · kort » over the touchable « Blad sluiten » (87 x 21 dp)
+#7 LAYOUT OVERLAP « Willekeurig » over the touchable « Blad sluiten » (104 x 27 dp)
+#7 LAYOUT OVERLAP « Bewaar dit geluid » over the touchable « Blad sluiten » (97 x 55 dp)
+#7 LAYOUT OVERLAP « ‘Bewaar dit geluid’ zet het bij je favorieten, voor al je projecten. » over the touchable « Blad sluiten » (339 x 48 dp)
+#7 LAYOUT OVERLAP « ECHTE INSTRUMENTEN » over the touchable « Blad sluiten » (201 x 21 dp)
+#7 LAYOUT OVERLAP « Noot voor noot opgenomen. Eén keer downloaden (wifi aangeraden); tot dan speelt het spoor een synthgeluid. » over the touchable « Blad sluiten » (308 x 72 dp)
+#7 LAYOUT OVERLAP « Vleugel » over the touchable « Blad sluiten » (69 x 23 dp)
+#7 LAYOUT OVERLAP « Te downloaden: 11 MB » over the touchable « Blad sluiten » (168 x 21 dp)
+#7 LAYOUT OVERLAP « Concertpiano » over the touchable « Blad sluiten » (122 x 23 dp)
+#7 LAYOUT OVERLAP « Te downloaden: 16 MB » over the touchable « Blad sluiten » (172 x 8 dp)
+#7 LAYOUT CONTRAST « Hol · kort » 4.21:1 (needs 4.5:1, 12 sp)
+#7 > touche 294 681
+#7 DOIGT synth_sounds_29 « Bel »
+#8 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE a031f2be81 | project=p-632db2bf no tuto
+#8 SON Son : le morceau joue (partie « F »).
+#8 LAYOUT OVERLAP « Drums » over « Nieuw geluid: Bel » (59 x 25 dp)
+#8 LAYOUT OVERLAP « Klank wijzigen » over « Nieuw geluid: Bel » (115 x 3 dp)
+#8 LAYOUT OVERLAP « Nieuw geluid: Bel » over the touchable « Klank van Drums wijzigen » (153 x 27 dp)
+#8 LAYOUT OVERLAP « Annuleren » over the touchable « ‘Drums’ apart beluisteren, in een lus Al » (43 x 27 dp)
+#8 LAYOUT OVERLAP « Annuleren » floats over the touchable « ‘Drums’ apart beluisteren, in een lus Al » (44 x 37 dp)
+#8 LAYOUT OVERLAP « Annuleren » floats over the touchable « Instellingen van Drums: volume, dempen » (40 x 33 dp)
+#8 LAYOUT CONTRAST « Klank wijzigen » 3.40:1 (needs 4.5:1, 13 sp)
+#8 LAYOUT CONTRAST « Annuleren » 3.63:1 (needs 4.5:1, 14 sp)
+#8 LAYOUT CONTRAST « OM TE BEGINNEN » 4.37:1 (needs 4.5:1, 12 sp)
+#8 > touche 294 1158
+#8 DOIGT tab_simple_Clavier « Klavier »
+#9 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 9436263bb6 | project=p-632db2bf no tuto
+#9 SON Son : le morceau joue (partie « F »).
+#9 LAYOUT CONTRAST «  Mijn melodie opnemen » 2.78:1 (needs 4.5:1, 14 sp)
+#9 LAYOUT TARGET « D 4 Afspelen » 23 x 150 dp (touch 48 x 150)
+#9 LAYOUT TARGET « E 4 Afspelen » 23 x 150 dp (touch 48 x 150)
+#9 LAYOUT TARGET « A 4 Afspelen » 23 x 150 dp (touch 48 x 150)
+#9 LAYOUT TARGET « B 4 Afspelen » 23 x 150 dp (touch 48 x 150)
+#9 LAYOUT TARGET « D 5 Afspelen » 23 x 150 dp (touch 48 x 150)
+#9 LAYOUT TARGET « E 5 Afspelen » 23 x 150 dp (touch 48 x 150)
+#9 LAYOUT TARGET « A 5 Afspelen » 23 x 150 dp (touch 48 x 150)
+#9 LAYOUT TARGET « B 5 Afspelen » 23 x 150 dp (touch 48 x 150)
+#9 LAYOUT TARGET « C# 4 Afspelen » 17 x 91 dp (touch 48 x 91)
+#9 LAYOUT TARGET « F# 4 Afspelen » 17 x 91 dp (touch 48 x 91)
+#9 LAYOUT TARGET « G# 4 Afspelen » 17 x 91 dp (touch 48 x 91)
+#9 LAYOUT TARGET « C# 5 Afspelen » 17 x 91 dp (touch 48 x 91)
+#9 LAYOUT TARGET « F# 5 Afspelen » 17 x 91 dp (touch 48 x 91)
+#9 LAYOUT TARGET « G# 5 Afspelen » 17 x 91 dp (touch 48 x 91)
+#9 > glisse 294 900 294 500
+#9 DOIGT chord_pads_switch « Pads »
+#10 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE b75a7a03e4 | project=p-632db2bf no tuto
+#10 SON Son : le morceau joue (partie « G »).
+#10 > touche 237 802
+#10 DOIGT mode_notes « Noten »
+#11 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE f14e84ed3f | project=p-632db2bf no tuto
+#11 SON Son : le morceau joue (partie « G »).
+#11 > glisse 294 600 294 900
+#11 DOIGT record_start «  Mijn melodie opnemen »
+#12 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE f267162907 | project=p-632db2bf no tuto
+#12 SON Son : le morceau joue (partie « G »).
+#12 > glisse 294 900 294 400
+#12 DOIGT rien
+#13 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE d0fa77129b | project=p-632db2bf no tuto
+#13 SON Son : le morceau joue (partie « G »).
+#13 LAYOUT TARGET « E5 Afspelen » 36 x 20 dp (touch 48 x 48)
+#13 LAYOUT TARGET « D♯5 Afspelen » 36 x 20 dp (touch 48 x 48)
+#13 LAYOUT TARGET « D5 Afspelen » 36 x 20 dp (touch 48 x 48)
+#13 LAYOUT TARGET « C♯5 Afspelen » 36 x 20 dp (touch 48 x 48)
+#13 LAYOUT TARGET « C5 C5 Afspelen » 36 x 20 dp (touch 48 x 48)
+#13 LAYOUT TARGET « B4 Afspelen » 36 x 20 dp (touch 48 x 48)
+#13 LAYOUT TARGET « A♯4 Afspelen » 36 x 20 dp (touch 48 x 48)
+#13 LAYOUT TARGET « A4 Afspelen » 36 x 20 dp (touch 48 x 48)
+#13 LAYOUT TARGET « G♯4 Afspelen » 36 x 20 dp (touch 48 x 48)
+#13 LAYOUT TARGET « G4 Afspelen » 36 x 20 dp (touch 48 x 48)
+#13 LAYOUT TARGET « F♯4 Afspelen » 36 x 20 dp (touch 48 x 48)
+#13 LAYOUT TARGET « F4 Afspelen » 36 x 20 dp (touch 48 x 48)
+#13 LAYOUT TARGET « E4 Afspelen » 36 x 20 dp (touch 48 x 48)
+#13 > touche 309 1061
+#13 DOIGT thumb_play « Stoppen »
+#14 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 6b8ebf8d0d | project=p-632db2bf no tuto
+#14 SON Son : rien ne joue.
+#14 LAYOUT TARGET « D♯4 Afspelen » 36 x 20 dp (touch 48 x 48)
+#14 LAYOUT TARGET « D4 Afspelen » 36 x 20 dp (touch 48 x 48)
+#14 LAYOUT TARGET « C♯4 Afspelen » 36 x 20 dp (touch 48 x 48)
+#14 > touche 167 283
+#14 DOIGT part_header_pick « Deel: G · Opbouw 2 »
+#15 ROUTE dialogue:part_header_menu | MODE simple | EMPREINTE f555514dc8 | project=p-632db2bf no tuto
+#15 SON Son : rien ne joue.
+#15 > touche 228 298
+#15 DOIGT part_pick_2 « C · Drop »
+#16 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 355ab6c0a3 | project=p-632db2bf no tuto
+#16 SON Son : rien ne joue.
+#16 > touche 200 603
+#16 DOIGT rien
+#17 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 2f7ce2ef4b | project=p-632db2bf no tuto
+#17 SON Son : 1 note du synthé.
+#17 > glisse 294 450 294 900
+#17 DOIGT roll_bar_0 « 1 »
+#18 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 8e2a54d5f9 | project=p-632db2bf no tuto
+#18 SON Son : rien ne joue.
+#18 > touche 70 1061
+#18 DOIGT thumb_undo « Ongedaan maken »
+#19 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE d13a262d07 | project=p-632db2bf no tuto
+#19 SON Son : rien ne joue.
+#19 > touche 183 1061
+#19 DOIGT thumb_redo « Opnieuw »
+#20 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 8e2a54d5f9 | project=p-632db2bf no tuto
+#20 SON Son : rien ne joue.
+#20 > touche 54 1158
+#20 DOIGT tab_simple_Morceau « Mijn nummer »
+#21 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 1afab6d10b | project=p-632db2bf no tuto
+#21 SON Son : rien ne joue.
+#21 > glisse 294 900 294 250
+#21 DOIGT rien
+#22 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 22cf5c4d80 | project=p-632db2bf no tuto
+#22 SON Son : rien ne joue.
+#22 LAYOUT CONTRAST « ? » 4.33:1 (needs 4.5:1, 12 sp)
+#22 > glisse 294 900 294 350
+#22 DOIGT part_open_0 « E · Intro 2 »
+#23 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE c4b23fbc3f | project=p-632db2bf no tuto
+#23 SON Son : rien ne joue.
+#23 > touche 510 629
+#23 DOIGT part_menu_3
+#23 DIALOGUE 0.9 s
+#24 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 979fdfb2f1 | project=p-632db2bf no tuto
+#24 SON Son : rien ne joue.
+#24 LAYOUT OVERLAP « Deel 4 · B · Groove » over the touchable « Blad sluiten » (215 x 32 dp)
+#24 LAYOUT OVERLAP « 8 maten » over the touchable « Blad sluiten » (74 x 23 dp)
+#24 LAYOUT OVERLAP « Variatie » over the touchable « Blad sluiten » (69 x 27 dp)
+#24 LAYOUT OVERLAP « Fill aan het einde » over the touchable « Blad sluiten » (97 x 55 dp)
+#24 LAYOUT OVERLAP « Break erna · 4 maten » over the touchable « Blad sluiten » (127 x 55 dp)
+#24 LAYOUT OVERLAP « Break erna · 8 maten » over the touchable « Blad sluiten » (126 x 55 dp)
+#24 LAYOUT OVERLAP « Opbouw ervoor · 4 maten » over the touchable « Blad sluiten » (127 x 53 dp)
+#24 LAYOUT OVERLAP « Opbouw ervoor · 8 maten » over the touchable « Blad sluiten » (127 x 53 dp)
+#24 LAYOUT OVERLAP « Fade-in » over the touchable « Blad sluiten » (69 x 27 dp)
+#24 LAYOUT OVERLAP « Fade-out » over the touchable « Blad sluiten » (83 x 27 dp)
+#24 LAYOUT OVERLAP « Einde toevoegen » over the touchable « Blad sluiten » (97 x 55 dp)
+#24 LAYOUT OVERLAP « Energie: 3 » over the touchable « Blad sluiten » (92 x 27 dp)
+#24 LAYOUT OVERLAP « 1 · pads » over the touchable « Blad sluiten » (68 x 27 dp)
+#24 LAYOUT OVERLAP « 2 · + bas » over the touchable « Blad sluiten » (77 x 27 dp)
+#24 LAYOUT OVERLAP « 3 · + drums » over the touchable « Blad sluiten » (103 x 27 dp)
+#24 LAYOUT OVERLAP « 4 · alles erin » over the touchable « Blad sluiten » (110 x 27 dp)
+#24 LAYOUT OVERLAP « Lengte » over the touchable « Blad sluiten » (63 x 27 dp)
+#24 LAYOUT OVERLAP « maten » over the touchable « Blad sluiten » (50 x 24 dp)
+#24 LAYOUT OVERLAP « OK » over the touchable « Blad sluiten » (28 x 27 dp)
+#24 LAYOUT OVERLAP « Deel » over the touchable « Blad sluiten » (41 x 27 dp)
+#24 LAYOUT OVERLAP « Hernoemen » over the touchable « Blad sluiten » (107 x 27 dp)
+#24 LAYOUT OVERLAP « Omhoog » over the touchable « Blad sluiten » (78 x 27 dp)
+#24 > glisse 294 1000 294 400
+#24 DOIGT rien
+#24 DIALOGUE 0.2 s
+#25 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 93431580ec | project=p-632db2bf no tuto
+#25 SON Son : rien ne joue.
+#25 LAYOUT OVERLAP « Break erna · 4 maten » over the touchable « Blad sluiten » (127 x 5 dp)
+#25 LAYOUT OVERLAP « Break erna · 8 maten » over the touchable « Blad sluiten » (126 x 5 dp)
+#25 LAYOUT OVERLAP « Omlaag » over the touchable « Blad sluiten » (70 x 27 dp)
+#25 LAYOUT OVERLAP « Dupliceren » over the touchable « Blad sluiten » (98 x 27 dp)
+#25 LAYOUT OVERLAP « Erna invoegen » over the touchable « Blad sluiten » (130 x 27 dp)
+#25 LAYOUT OVERLAP « Verwijderen » over the touchable « Blad sluiten » (110 x 27 dp)
+#25 LAYOUT OVERLAP « Wat speelt » over the touchable « Blad sluiten » (96 x 27 dp)
+#25 > touche 314 1014
+#25 DOIGT part_duplicate_3 « Dupliceren »
+#25 DIALOGUE 0.4 s
+#26 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 59b68e60a1 | project=p-632db2bf no tuto
+#26 SON Son : rien ne joue.
+#26 > touche 510 753
+#26 DOIGT part_menu_4
+#26 DIALOGUE 0.3 s
+#27 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 74a63c622d | project=p-632db2bf no tuto
+#27 SON Son : rien ne joue.
+#27 LAYOUT OVERLAP « Deel 5 · B · Groove » over the touchable « Blad sluiten » (214 x 32 dp)
+#27 LAYOUT OVERLAP « 8 maten  ·  2 keer gespeeld » over the touchable « Blad sluiten » (248 x 23 dp)
+#27 LAYOUT OVERLAP « 2 keer gespeeld in het nummer. Bewerken: » over the touchable « Blad sluiten » (279 x 55 dp)
+#27 LAYOUT OVERLAP « Alleen deze » over the touchable « Blad sluiten » (107 x 27 dp)
+#27 LAYOUT OVERLAP « Alle 2 » over the touchable « Blad sluiten » (51 x 27 dp)
+#27 LAYOUT OVERLAP « Deel » over the touchable « Blad sluiten » (41 x 17 dp)
+#27 > touche 156 308
+#27 DOIGT part_variation « Alleen deze »
+#27 DIALOGUE 0.3 s
+#28 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 8eceede5ba | project=p-632db2bf no tuto
+#28 SON Son : rien ne joue.
+#28 LAYOUT OVERLAP « F · Opbouw » over « Klaar: een variatie van B · Groove, apart te bewerken » (119 x 29 dp)
+#28 LAYOUT OVERLAP « × 1  ·  4 maten » over « Klaar: een variatie van B · Groove, apart te bewerken » (74 x 45 dp)
+#28 LAYOUT OVERLAP « Klaar: een variatie van B · Groove, apart te bewerken » over the touchable « Vanaf dit deel spelen » (20 x 56 dp)
+#28 LAYOUT OVERLAP « Klaar: een variatie van B · Groove, apart te bewerken » over the touchable « Meer acties » (144 x 75 dp)
+#28 LAYOUT OVERLAP « Annuleren » floats over the touchable « Eén herhaling minder » (7 x 39 dp)
+#28 LAYOUT OVERLAP « Annuleren » floats over the touchable « Eén herhaling meer » (40 x 39 dp)
+#28 LAYOUT OVERLAP « Annuleren » floats over the touchable « Meer acties » (40 x 39 dp)
+#28 > touche 510 753
+#28 DOIGT part_menu_4
+#28 DIALOGUE 0.3 s
+#29 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 65d94fb7c8 | project=p-632db2bf no tuto
+#29 SON Son : rien ne joue.
+#29 LAYOUT OVERLAP « Deel 5 · O · Groove 2 » over the touchable « Blad sluiten » (238 x 32 dp)
+#29 > touche 139 1244
+#29 DOIGT part_rename_4 « Hernoemen »
+#29 DIALOGUE 0.3 s
+#30 ROUTE dialogue:section_Intro | MODE simple | EMPREINTE 2ecc836076 | project=p-632db2bf no tuto
+#30 SON Son : rien ne joue.
+#30 LAYOUT CONTRAST « Drop » 2.66:1 (needs 4.5:1, 14 sp)
+#30 > touche 110 498
+#30 DOIGT section_Refrain « Refrein »
+#30 DIALOGUE 0.2 s
+#31 ROUTE dialogue:section_Intro | MODE simple | EMPREINTE 6331238c73 | project=p-632db2bf no tuto
+#31 SON Son : rien ne joue.
+#31 > touche 508 981
+#31 DOIGT scene_name_ok « OK »
+#31 DIALOGUE 0.4 s
+#32 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 212c8ca1bd | project=p-632db2bf no tuto
+#32 SON Son : rien ne joue.
+#32 > touche 510 753
+#32 DOIGT part_menu_4
+#32 DIALOGUE 0.3 s
+#33 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 6f3dd95ef3 | project=p-632db2bf no tuto
+#33 SON Son : rien ne joue.
+#33 LAYOUT OVERLAP « Deel 5 · O · Refrein » over the touchable « Blad sluiten » (216 x 32 dp)
+#33 > touche 131 923
+#33 DOIGT part_energy_4 « 4 · alles erin »
+#33 DIALOGUE 0.3 s
+#34 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 096706d9e5 | project=p-632db2bf no tuto
+#34 SON Son : rien ne joue.
+#34 LAYOUT OVERLAP « F · Opbouw » over « Klaar: energie 4 op O · Refrein » (119 x 29 dp)
+#34 LAYOUT OVERLAP « × 1  ·  4 maten » over « Klaar: energie 4 op O · Refrein » (74 x 23 dp)
+#34 LAYOUT OVERLAP « Klaar: energie 4 op O · Refrein » over the touchable « Vanaf dit deel spelen » (20 x 43 dp)
+#34 LAYOUT OVERLAP « Klaar: energie 4 op O · Refrein » over the touchable « Meer acties » (144 x 53 dp)
+#34 LAYOUT OVERLAP « Annuleren » floats over the touchable « Eén herhaling minder » (7 x 30 dp)
+#34 LAYOUT OVERLAP « Annuleren » floats over the touchable « Eén herhaling meer » (40 x 30 dp)
+#34 LAYOUT OVERLAP « Annuleren » floats over the touchable « Meer acties » (40 x 30 dp)
+#34 > touche 510 770
+#34 DOIGT part_menu_4
+#34 DIALOGUE 0.3 s
+#35 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 2506fce612 | project=p-632db2bf no tuto
+#35 SON Son : rien ne joue.
+#35 LAYOUT OVERLAP « Energie: 4 » over the touchable « Blad sluiten » (92 x 27 dp)
+#35 > touche 354 1244
+#35 DOIGT part_up_4 « Omhoog »
+#35 DIALOGUE 0.4 s
+#36 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE aa8c779bbb | project=p-632db2bf no tuto
+#36 SON Son : rien ne joue.
+#36 > touche 70 1061
+#36 DOIGT thumb_undo « Ongedaan maken »
+#37 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 467f5b7551 | project=p-632db2bf no tuto
+#37 SON Son : rien ne joue.
+#37 > touche 70 1061
+#37 DOIGT thumb_undo « Ongedaan maken »
+#38 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 90a13ca614 | project=p-632db2bf no tuto
+#38 SON Son : rien ne joue.
+#38 > touche 183 1061
+#38 DOIGT thumb_redo « Opnieuw »
+#39 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 467f5b7551 | project=p-632db2bf no tuto
+#39 SON Son : rien ne joue.
+#39 > touche 183 1061
+#39 DOIGT thumb_redo « Opnieuw »
+#40 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE aa8c779bbb | project=p-632db2bf no tuto
+#40 SON Son : rien ne joue.
+#40 > touche 294 1158
+#40 DOIGT tab_simple_Clavier « Klavier »
+#41 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE d7c0b7a45e | project=p-632db2bf no tuto
+#41 SON Son : rien ne joue.
+#41 > glisse 294 900 294 450
+#41 DOIGT rien
+#42 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE a3c6af87bb | project=p-632db2bf no tuto
+#42 SON Son : rien ne joue.
+#42 > touche 146 283
+#42 DOIGT part_header_pick « Deel: O · Refrein »
+#43 ROUTE dialogue:part_header_menu | MODE simple | EMPREINTE 62a2515cda | project=p-632db2bf no tuto
+#43 SON Son : rien ne joue.
+#43 > touche 228 242
+#43 DOIGT part_pick_2 « C · Drop »
+#44 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE d985eaa3ca | project=p-632db2bf no tuto
+#44 SON Son : rien ne joue.
+#44 > touche 309 1061
+#44 DOIGT thumb_play « Nummer afspelen »
+#45 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE db3499f26e | project=p-632db2bf no tuto
+#45 SON Son : le morceau joue (partie « E »).
+#45 > attends 5
+#46 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 64638b8945 | project=p-632db2bf no tuto
+#46 SON Son : le morceau joue (partie « E »).
+#46 > touche 309 1061
+#46 DOIGT thumb_play « Stoppen »
+#47 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE c5971847a5 | project=p-632db2bf no tuto
+#47 SON Son : rien ne joue.
+#47 > fin
+#47 BENCH-VERDICT ok where=seat.fin
+#47 FIN : fin

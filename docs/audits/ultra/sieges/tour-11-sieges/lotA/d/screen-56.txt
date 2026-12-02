@@ -1,0 +1,7 @@
+Écran 56 (588x1278)
+texte « Meinen Song teilen · Mein-Song-20261202-141229.wav » @ 294,460
+bouton « WhatsApp » @ 294,543
+bouton « Messages » @ 294,615
+bouton « Gmail » @ 294,687
+bouton « Drive » @ 294,759
+bouton « Files » @ 294,831

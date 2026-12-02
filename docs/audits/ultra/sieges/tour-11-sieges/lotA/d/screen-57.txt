@@ -1,0 +1,8 @@
+Écran 57 (588x1278)
+texte « Fertig » @ 87,493
+texte « Mein-Song-20261202-141229.wav, eine Kopie liegt auch in Musik › BenStudio. » @ 294,571
+texte « −14,0 LUFS integriert · Spitze −9,2 dBTP » @ 219,620
+texte « WAV, 48 kHz, 24 Bit · 26 s » @ 154,653
+texte « Ziel: keins (Ziellautheit aus) » @ 161,686
+texte « Meine Dateien ansehen » @ 315,772
+texte « OK » @ 508,772

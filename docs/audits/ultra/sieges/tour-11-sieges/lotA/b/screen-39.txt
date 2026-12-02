@@ -1,0 +1,54 @@
+Écran 39 (588x1278)
+icône (dossier ouvert) ✓ « House » @ 167,42
+bouton « Eenvoudig » @ 380,42
+icône ● @ 470,42
+bouton ▶ « dit deel » @ 542,42
+bouton « 122 Tempo » @ 60,123
+icône « Opbouw 2 maat 37/104 » ▾ @ 231,123
+bouton « ? » @ 543,123
+texte « Tik op een deel om de lengte in te stellen; ▶ speelt het nummer vanaf daar. » @ 294,209
+texte « E · Intro 2 × 1  ·  8 maten » @ 222,313
+icône ▶ @ 78,313
+icône − [désactivé] @ 366,313
+icône + @ 438,313
+icône ⋮ @ 510,313
+icône ▶ @ 78,423
+texte « A · Intro 7 maten » @ 222,423
+icône − [désactivé] @ 366,423
+icône + [désactivé] @ 438,423
+icône ⋮ @ 510,423
+icône ▶ @ 78,519
+texte « A · Intro 1 maat  ·  mix » @ 222,519
+icône − [désactivé] @ 366,519
+icône + [désactivé] @ 438,519
+icône ⋮ @ 510,519
+texte « B · Groove × 1  ·  8 maten » @ 222,629
+icône ▶ @ 78,629
+icône − [désactivé] @ 366,629
+icône + @ 438,629
+icône ⋮ @ 510,629
+texte « O · Refrein × 1  ·  8 maten  ·  mix » @ 222,770
+icône ▶ @ 78,770
+icône − [désactivé] @ 366,770
+icône + @ 438,770
+icône ⋮ @ 510,770
+texte « F · Opbouw × 1  ·  4 maten » [coupé] @ 222,903
+icône ▶ @ 78,910
+icône − [désactivé] @ 366,911
+icône + @ 438,911
+icône ⋮ @ 510,911
+bouton (boussole) « Gids  · De kick (de ‘boem’) 23 % » ⌃ [état « ingeklapt »] @ 294,988
+icône ↶ « Ongedaan maken » @ 70,1061
+icône ↷ « Opnieuw » @ 183,1061
+icône ▶ « het nummer » @ 309,1061
+texte « 122 Tempo » @ 434,1061
+icône ⋮ « Meer » @ 532,1061
+onglet (lignes et note) « Mijn nummer » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Ritme » @ 174,1158
+onglet (touches de piano) « Klavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Delen » @ 534,1158
+texte « ●  REC » @ 345,1248
+texte « ✎  Noteren » @ 448,1248
+texte « ⋯ » @ 540,1248
+texte « Feedbackmodus » @ 154,1248

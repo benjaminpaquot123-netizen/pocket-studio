@@ -1,0 +1,11 @@
+Écran 25 (588x1278)
+dessin @ 294,595
+texte « Vidéo pour les réseaux » @ 258,667
+icône ✕ @ 522,667
+image (image) @ 114,870
+texte « 30 secondes autour de « Drop » » @ 380,736
+texte « En vertical (9:16) pour les stories, TikTok ou Reels : la forme d'onde, le nom des parties, ton titre. » @ 388,805
+texte « Une copie va dans Films › BenStudio. » @ 388,872
+texte « Ta vidéo est prête. » @ 122,1053
+bouton (trois points reliés) «   Partager la vidéo » @ 294,1128
+bouton « En refaire une » @ 294,1224

@@ -1,0 +1,45 @@
+Écran 69 (588x1278)
+icône (dossier ouvert) ✓ « Mein Song Gespeichert » @ 183,42
+texte « Pro » @ 393,42
+icône ● @ 465,42
+bouton ▶ « dieser Teil » @ 540,42
+bouton « 120  BPM » @ 73,114
+icône « F Takt 11/13 » ▾ @ 225,114
+bouton (flèches en boucle) [état « aus »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+bouton « Streaming · −14 LUFS » [coupé] @ 176,162
+bouton « Club · −8 LUFS » [coupé] @ 419,162
+bouton « Auto (Stil) · −9 LUFS » @ 170,237
+bouton « Aus » [sélectionné] @ 352,237
+texte « Die Lautheit bleibt, wie du sie einstellst; der Ausgang wird nur vor Übersteuerung geschützt. » @ 294,306
+texte « Fade-out » @ 87,360
+bouton « Keiner » @ 99,423
+bouton « Kurz (3 s) » [sélectionné] @ 240,423
+bouton « Lang (8 s) » @ 400,423
+bouton « Erweitert Spur für Spur · FLAC · MIDI · 48 kHz · 24 Bit » ⌃ @ 294,508
+bouton « Spur für Spur » @ 135,594
+bouton « ? » @ 258,579
+bouton « FLAC (verlustfrei, klein) » @ 187,675
+bouton « Ohne Limiter (fürs Mastering) » @ 217,756
+bouton « Fertige Datei 48 kHz · 24 Bit » ⌃ @ 272,841
+bouton « ? » @ 524,841
+texte « Frequenz » @ 88,906
+bouton « 44,1 kHz » [coupé] @ 110,949
+bouton « 48 kHz » [coupé, sélectionné] @ 249,949
+bouton « 96 kHz » [coupé] @ 379,949
+bouton (boussole) « Guide  · Stil, Tempo und Tonart 43 % » ⌃ [état « eingeklappt »] @ 294,990
+icône ↶ « Rückgängig » @ 73,1062
+icône ↷ « Wiederholen » [désactivé] @ 195,1062
+bouton ▶ « der Song » @ 309,1062
+texte « 120 Tempo » @ 416,1062
+icône (trois points reliés) « Teilen » @ 523,1062
+onglet (ligne brisée et points) « Struktur » @ 54,1158
+onglet (touches de piano) « Sounds » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Mehr » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Notieren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback-Modus » @ 162,1248

@@ -1,0 +1,55 @@
+Écran 37 (588x1278)
+icône (dossier ouvert) ✓ « Mein Projekt 1 Gespeichert » @ 183,42
+texte « Pro » @ 393,42
+icône ● @ 465,42
+bouton ▶ « dieser Teil » @ 540,42
+bouton « 120  BPM » @ 73,114
+icône « B Takt 2/6 » ▾ @ 218,114
+bouton (flèches en boucle) [état « aus »] @ 462,114
+bouton « ? » @ 543,114
+onglet « Timeline » [sélectionné] @ 79,183
+onglet « Teile » @ 194,183
+bouton » « Folgen » [sélectionné] @ 321,183
+bouton (flèches en boucle) « Loop » @ 455,183
+icône (quatre coins) @ 552,183
+texte « Teile » @ 42,245
+texte « Takte » @ 45,285
+dessin @ 381,262
+texte « Drums » @ 60,327
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 56,375
+bouton (casque) [état « aus »] @ 125,375
+texte « Acid 303 » @ 72,420
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 56,468
+bouton (casque) [état « aus »] @ 125,468
+texte « Synth » @ 56,513
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 56,561
+bouton (casque) [état « aus »] @ 125,561
+texte « Bass » @ 52,606
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 56,654
+bouton (casque) [état « aus »] @ 125,654
+texte « Bass 2 » @ 61,699
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 56,747
+bouton (casque) [état « aus »] @ 125,747
+texte « Synth 2 » @ 65,792
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 56,840
+bouton (casque) [état « aus »] @ 125,840
+bouton (courbe) « Live: Build-up » @ 87,906
+dessin @ 381,627
+icône (loupe +) @ 534,753
+icône (loupe −) @ 534,825
+icône (flèches vers les coins) @ 534,897
+bouton (boussole) « Guide  · Stil, Tempo und Tonart 38 % » ⌃ [état « eingeklappt »] @ 294,990
+icône ↶ « Rückgängig » @ 73,1062
+icône ↷ « Wiederholen » [désactivé] @ 195,1062
+bouton ▶ « der Song » @ 309,1062
+texte « 120 Tempo » @ 416,1062
+icône (trois points reliés) « Teilen » @ 523,1062
+onglet (ligne brisée et points) « Struktur » [sélectionné] @ 54,1158
+onglet (touches de piano) « Sounds » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Mehr » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Notieren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback-Modus » @ 162,1248

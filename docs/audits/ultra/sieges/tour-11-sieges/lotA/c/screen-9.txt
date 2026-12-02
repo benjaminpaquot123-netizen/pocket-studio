@@ -1,0 +1,70 @@
+Écran 9 (588x1278)
+icône (dossier ouvert) ✓ « My first beat Saved » @ 147,42
+texte « Pro » @ 321,42
+bouton « A » ▾ @ 396,42
+icône ● @ 471,42
+bouton ▶ « this part » @ 543,42
+bouton « 100  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Drums 16 pads » [sélectionné] @ 76,183
+onglet « Acid 303 Acid loop » @ 223,183
+onglet « Vocals Microphone » @ 392,183
+onglet « Remix Split » [coupé] @ 527,183
+image → @ 577,184
+texte « Part: A » @ 55,243
+bouton ● «  Record my pads » [coupé] @ 128,293
+icône (chronomètre) «  1 » [coupé] @ 293,290
+bouton (horloge et flèche) «  Keep what I just played » [coupé] @ 459,293
+titre « STEPS: SNARE » [état « Expanded »] @ 221,393
+bouton « ? » @ 262,393
+bouton « All pads » @ 479,394
+bouton « 1 » [état « empty »] @ 70,477
+bouton [état « empty »] @ 133,477
+bouton [état « empty »] @ 197,478
+bouton [état « empty »] @ 261,478
+bouton « 2 » [état « hit, strength 100 % »] @ 325,478
+bouton [état « empty »] @ 389,478
+bouton [état « empty »] @ 453,478
+bouton [état « empty »] @ 517,478
+bouton « 3 » [état « empty »] @ 70,556
+bouton [état « empty »] @ 133,556
+bouton [état « empty »] @ 197,557
+bouton [état « empty »] @ 261,557
+bouton « 4 » [état « hit, strength 100 % »] @ 325,557
+bouton [état « empty »] @ 389,557
+bouton [état « empty »] @ 453,557
+bouton [état « empty »] @ 517,557
+bouton « Hits » [sélectionné] @ 87,642
+bouton « Rolls » @ 189,642
+bouton « Pan » @ 290,642
+bouton « Pitch » @ 392,642
+bouton « Velocity » [coupé] @ 497,642
+texte « all » @ 109,726
+texte « 1/2 » @ 184,726
+texte « 1/4 » @ 259,726
+texte « ⇠ » @ 388,726
+texte « ⇢ » @ 463,726
+texte « Fill » @ 56,726
+texte « Shift » @ 328,726
+texte « Clear » @ 81,798
+texte « Tap a cell to add a hit, slide your finger to paint several. Long press on a hit: strength and rolls (×2 to ×8). » @ 294,873
+texte « Length » [coupé] @ 76,943
+bouton « 1 bar » [coupé, sélectionné] @ 167,939
+bouton « 2 » [coupé] @ 261,939
+bouton « 3 » [coupé] @ 342,939
+bouton « 4 » [coupé] @ 423,939
+bouton (boussole) « Guide  · Add a melody 23 % » ⌃ [état « folded »] @ 294,990
+icône ↶ « Undo » @ 72,1062
+icône ↷ « Redo » [désactivé] @ 180,1062
+bouton ▶ « the song » @ 288,1062
+texte « 100 Tempo » @ 402,1062
+icône (trois points reliés) « Share » @ 516,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sounds » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « More » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

@@ -1,0 +1,36 @@
+Écran 18 (588x1278)
+icône (dossier ouvert) ✓ « ma story Sauvegardé » @ 163,42
+bouton « Simple » @ 368,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 126  Tempo » @ 83,114
+icône « Drop mesure 39/96 » ▾ @ 262,114
+bouton « ? » @ 543,114
+bouton « Auto (style) » [sélectionné] @ 114,179
+bouton « ? » @ 229,179
+texte (rond coché) « Tout est prêt : aucun solo oublié, aucune piste coupée. » @ 294,263
+bouton (clap de cinéma) «   Vidéo pour les réseaux · 30 s » @ 294,347
+bouton (notes sur une pile) « Autres fichiers Piste par piste, MIDI, FLAC… (passe en mode Pro) » › @ 272,443
+bouton « ? » @ 536,443
+bouton (boîte, flèche vers le bas) « Partager le morceau (.zip) Pour un autre appareil ou une copie de sécurité » › @ 272,545
+bouton « ? » @ 536,545
+bouton « M4A · pour partager » [sélectionné] @ 157,695
+bouton « WAV · qualité max » @ 414,695
+bouton (trois points reliés) «   Partager » @ 294,791
+bouton (dossier) « Mes fichiers Retrouver et partager : M4A, WAV, vidéo, .zip » › @ 272,893
+bouton « ? » @ 536,893
+bouton (boussole) « Guide  · Change un son 19 % » ⌃ [état « replié »] @ 294,990
+icône ↶ « Annuler » @ 69,1062
+image ↷ @ 175,1052
+bouton ■ « le morceau » @ 288,1062
+texte « 126 Tempo » @ 407,1062
+icône ⋮ « Plus » @ 519,1062
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » [sélectionné] @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

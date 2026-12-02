@@ -1,0 +1,28 @@
+Écran 27 (588x1278)
+dessin @ 294,36
+texte « Deel 5 · B · Groove » @ 185,96
+texte « Sluiten » @ 498,113
+texte « 8 maten  ·  2 keer gespeeld » @ 210,137
+texte « 2 keer gespeeld in het nummer. Bewerken: » @ 294,210
+bouton (étincelles) « Alleen deze » @ 156,308
+bouton (crayon) « Alle 2 » @ 432,308
+bouton (barres de son) « Fill aan het einde » @ 156,418
+bouton ❚❚ « Break erna · 4 maten » @ 432,418
+bouton ❚❚ « Break erna · 8 maten » @ 156,539
+bouton (courbe qui monte) « Opbouw ervoor · 4 maten » @ 432,538
+bouton (courbe qui monte) « Opbouw ervoor · 8 maten » @ 156,659
+bouton (haut-parleur et ondes) « Fade-in » @ 432,649
+bouton (haut-parleur et une onde) « Fade-out » @ 156,768
+bouton (drapeau) « Einde toevoegen » @ 432,779
+texte « Energie: 3 » @ 93,867
+bouton « 1 · pads » @ 99,939
+bouton « 2 · + bas » @ 266,939
+bouton « 3 · + drums » [sélectionné] @ 459,939
+bouton « 4 · alles erin » @ 131,1020
+texte « Lengte » @ 71,1091
+champ « maten » contenu « 8 » @ 268,1182
+icône ✕ @ 315,1190
+texte « OK » [désactivé] @ 403,1182
+icône − [désactivé] @ 60,1182
+icône + @ 141,1182
+texte « Deel » [coupé] @ 54,1265

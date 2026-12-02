@@ -1,0 +1,28 @@
+Écran 24 (588x1278)
+dessin @ 294,36
+texte « Deel 4 · B · Groove » @ 186,96
+texte « Sluiten » @ 498,113
+texte « 8 maten » @ 79,137
+bouton (étincelles) « Variatie » @ 156,211
+bouton (barres de son) « Fill aan het einde » @ 432,222
+bouton ❚❚ « Break erna · 4 maten » @ 156,343
+bouton ❚❚ « Break erna · 8 maten » @ 432,343
+bouton (courbe qui monte) « Opbouw ervoor · 4 maten » @ 156,463
+bouton (courbe qui monte) « Opbouw ervoor · 8 maten » @ 432,463
+bouton (haut-parleur et ondes) « Fade-in » @ 156,572
+bouton (haut-parleur et une onde) « Fade-out » @ 432,572
+bouton (drapeau) « Einde toevoegen » @ 156,682
+texte « Energie: 3 » @ 93,770
+bouton « 1 · pads » @ 99,842
+bouton « 2 · + bas » @ 266,842
+bouton « 3 · + drums » [sélectionné] @ 459,842
+bouton « 4 · alles erin » @ 131,923
+texte « Lengte » @ 71,994
+champ « maten » contenu « 8 » @ 268,1085
+icône ✕ @ 315,1093
+icône − [désactivé] @ 60,1085
+icône + @ 141,1085
+texte « OK » [désactivé] @ 403,1085
+texte « Deel » @ 54,1175
+icône (crayon) « Hernoemen » @ 139,1244
+icône ↑ « Omhoog » @ 354,1244

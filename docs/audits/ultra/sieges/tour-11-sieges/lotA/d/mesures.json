@@ -1,0 +1,47 @@
+{
+  "siege": "d",
+  "niveau": "3",
+  "options": {
+    "lang": "de",
+    "device": "phone",
+    "font": "100",
+    "mode": "pro",
+    "gestes.max": "220",
+    "mission": "projet-vide",
+    "timeout.minutes": "30",
+    "niveau": "3"
+  },
+  "mesures": {
+    "gestes": 71,
+    "images": 11,
+    "gestes_premier_son": 10,
+    "gestes_premier_partage": 53,
+    "touchers_a_vide": 14,
+    "touchers_desactives": 0,
+    "retours": 0,
+    "retours_immediats": 0,
+    "ecrans": 78,
+    "ecrans_revisites": 21,
+    "defilements_sans_toucher": 1,
+    "appels_aide": 3,
+    "abandon": null,
+    "gels": 0,
+    "moteur_absent": 0,
+    "refus_pouce": 0,
+    "constats_layout": 118,
+    "plantage": false,
+    "fin": "fin",
+    "premier_ecran_s": {
+      "reel": 11.3,
+      "simule": 2.4,
+      "jvm": 26.3,
+      "travail_de_fond": false,
+      "vide": false,
+      "attente_banc": 0.0,
+      "verdict": "-"
+    }
+  },
+  "mission": "projet-vide",
+  "resultat": "reussie",
+  "pourquoi": "« Mein Song » : 6 pistes, 8 parties ; exporté : Mein-Song-20261202-141229.wav"
+}

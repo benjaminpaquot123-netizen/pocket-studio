@@ -1,0 +1,13 @@
+welcome
+mode_step
+dialogue:wizard
+simple_tracks/tab_simple_Morceau
+dialogue:play_from_menu
+tab_simple_Morceau
+share_sheet/tab_simple_Envoyer
+dialogue:share_progress
+dialogue:« Partager mon morceau · ma-stor »
+dialogue:share_bilan
+dialogue:video_sheet
+dialogue:« Partager la vidéo · ma-story-v »
+session/tab_simple_Morceau

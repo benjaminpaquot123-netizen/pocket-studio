@@ -1,0 +1,46 @@
+Écran 62 (588x1278)
+icône (dossier ouvert) ✓ « Mein Song Gespeichert » @ 183,42
+texte « Pro » @ 393,42
+icône ● @ 465,42
+bouton ▶ « dieser Teil » @ 540,42
+bouton « 120  BPM » @ 73,114
+icône « F Takt 11/13 » ▾ @ 225,114
+bouton (flèches en boucle) [état « aus »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+titre « WEITERE DATEIEN » [état « Aufgeklappt »] @ 158,186
+texte « Was » @ 63,231
+bouton « Der ganze Song » [sélectionné] @ 147,294
+bouton « Der loopende Teil » @ 376,294
+texte « Alle Teile aus Struktur, der Reihe nach. » @ 216,355
+texte « Format » @ 77,403
+bouton « ? » @ 133,402
+bouton « M4A · zum Teilen » @ 155,472
+bouton « WAV · max. Qualität » [sélectionné] @ 403,472
+texte « Studioqualität, läuft in jeder Software. Am größten. » @ 271,533
+texte « Ziel-Lautheit » @ 104,581
+bouton « ? » @ 187,580
+bouton « Streaming · −14 LUFS » @ 176,644
+bouton « Club · −8 LUFS » @ 419,644
+bouton « Auto (Stil) · −9 LUFS » @ 170,725
+bouton « Aus » [sélectionné] @ 352,725
+texte « Die Lautheit bleibt, wie du sie einstellst; der Ausgang wird nur vor Übersteuerung geschützt. » @ 294,794
+texte « Fade-out » @ 87,848
+bouton « Keiner » @ 99,911
+bouton « Kurz (3 s) » [sélectionné] @ 240,911
+bouton « Lang (8 s) » @ 400,911
+bouton (boussole) « Guide  · Stil, Tempo und Tonart 43 % » ⌃ [état « eingeklappt »] @ 294,990
+icône ↶ « Rückgängig » @ 73,1062
+icône ↷ « Wiederholen » [désactivé] @ 195,1062
+bouton ▶ « der Song » @ 309,1062
+texte « 120 Tempo » @ 416,1062
+icône (trois points reliés) « Teilen » @ 523,1062
+onglet (ligne brisée et points) « Struktur » @ 54,1158
+onglet (touches de piano) « Sounds » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Mehr » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Notieren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback-Modus » @ 162,1248

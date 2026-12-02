@@ -1,0 +1,20 @@
+Écran 7 (588x1278)
+dessin @ 294,36
+texte « Geluid van: Melodie » @ 199,96
+texte « Tik op een geluid: het vervangt het geluid van dit spoor in het hele nummer. » @ 228,174
+texte « Sluiten » @ 498,150
+icône ← @ 60,279
+texte « Korte klank » @ 330,279
+bouton (points épars) (créneaux) « Korte klank Hol · kort » @ 294,372
+bouton (points épars) (dents de scie) « Futuristische korte klank Helder · 4 stemmen · kort » @ 294,475
+bouton (points épars) (créneaux) « Arpeggio Hol · kort » [sélectionné] @ 294,578
+bouton (points épars) (zigzag) « Bel Zacht · kort » @ 294,681
+bouton (dé) « Willekeurig » @ 156,792
+bouton ★ « Bewaar dit geluid » @ 432,792
+texte « ‘Bewaar dit geluid’ zet het bij je favorieten, voor al je projecten. » @ 294,893
+titre « ECHTE INSTRUMENTEN » @ 192,960
+texte « Noot voor noot opgenomen. Eén keer downloaden (wifi aangeraden); tot dan speelt het spoor een synthgeluid. » @ 294,1042
+bouton (touches de piano) « Vleugel Te downloaden: 11 MB » @ 294,1156
+icône ▶ @ 516,1156
+bouton (touches de piano) « Concertpiano Te downloaden: 16 MB » [coupé] @ 294,1247
+icône ▶ [coupé] @ 516,1256

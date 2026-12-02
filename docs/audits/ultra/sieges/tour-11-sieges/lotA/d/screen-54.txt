@@ -1,0 +1,27 @@
+Écran 54 (588x1278)
+dessin @ 294,36
+texte « Bereit zum Teilen? » [coupé] @ 177,74
+icône ✕ [coupé] @ 522,78
+champ « Songname » contenu « Mein Song » @ 294,158
+icône ✕ @ 522,165
+bouton ▶ «  Anhören » @ 461,261
+texte « 0:26 » @ 66,261
+texte « 7 Teile » @ 149,266
+interrupteur « „Teilen“ benennt auch den Song „Mein Projekt 1“ um. » [coché] @ 294,351
+bouton « Streaming » @ 240,441
+bouton « Club » @ 374,441
+texte « Ziel-Lautheit » @ 92,441
+bouton « Auto (Stil) » @ 106,522
+bouton « Aus » [sélectionné] @ 237,522
+bouton « ? » @ 312,522
+texte (rond coché) « Alles bereit: kein Solo vergessen, keine Spur stumm. » @ 294,606
+bouton (clap de cinéma) «   Video für Social Media · 30 s » @ 294,690
+bouton (notes sur une pile) « Weitere Dateien Spur für Spur, MIDI, FLAC… in Mix » › @ 272,786
+bouton « ? » @ 536,786
+bouton (boîte, flèche vers le bas) « Song teilen (.zip) Für ein anderes Gerät oder als Sicherungskopie » › @ 272,888
+bouton « ? » @ 536,888
+bouton « M4A · zum Teilen » @ 143,1038
+bouton « WAV · max. Qualität » [sélectionné] @ 394,1038
+bouton (trois points reliés) «   Teilen » @ 294,1134
+bouton (dossier) « Meine Dateien Finden und teilen: M4A, WAV, Video, .zip » › @ 272,1236
+bouton « ? » @ 536,1236

@@ -1,0 +1,18 @@
+Écran 89 (588x1278)
+dessin @ 294,36
+texte « Sound of: Bass » @ 144,93
+texte « Close » @ 516,120
+texte « Tap a sound: it replaces this track's sound in the whole song. » @ 246,141
+icône ← @ 60,219
+texte « Basses » @ 330,219
+bouton (vagues) (dents de scie) « Round bass Saw · sustained » [sélectionné] @ 294,310
+bouton (vagues) (zigzag) « Sub bass Triangle · sustained » @ 294,409
+bouton (vagues) (dents de scie) « Reese bass Saw · sustained » @ 294,508
+bouton (vagues) (dents de scie) « Modern reese Saw · 5 voices · sustained » @ 294,607
+bouton (vagues) (dents de scie) « Wobble bass Saw · sustained » @ 294,706
+bouton (vagues) (dents de scie) « Talking bass Saw · sustained » @ 294,805
+bouton (vagues) (dents de scie) « Growl bass Saw · 3 voices · sustained » @ 294,904
+bouton (vagues) (dents de scie) « DnB reese Saw · 3 voices · sustained » @ 294,1003
+bouton (vagues) (créneaux) « Riddim bass Square · sustained » @ 294,1102
+bouton (vagues) (dents de scie) « Neuro bass Saw · 3 voices · sustained » @ 294,1201
+bouton (vagues) (zigzag) « Pure sub Triangle · sustained » [coupé] @ 294,1267

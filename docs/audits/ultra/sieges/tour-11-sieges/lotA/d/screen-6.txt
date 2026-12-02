@@ -1,0 +1,66 @@
+Écran 6 (588x1278)
+icône (dossier ouvert) ✓ « Mein Projekt 1 Gespeichert » @ 144,42
+texte « Pro » @ 315,42
+bouton « A » ▾ @ 390,42
+icône ● @ 465,42
+bouton ▶ « dieser Teil » @ 540,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Drums 16 Pads » [sélectionné] @ 76,183
+onglet « Acid 303 Acid-Loop » @ 228,183
+onglet « Vocals Mikrofon » @ 386,183
+onglet « Remix Trennen » [coupé] @ 516,183
+image → @ 577,184
+texte « Teil: A » @ 52,243
+bouton « Kick » @ 84,324
+bouton « Kick 2 » @ 224,324
+bouton « Snare » @ 364,324
+bouton « Snare 2 » @ 504,324
+bouton « Clap » @ 84,414
+bouton « Hi-Hat » @ 224,414
+bouton « Offene Hi-Hat » @ 364,414
+bouton « Tiefes Tom » @ 504,414
+bouton « Mittleres Tom » @ 84,504
+bouton « Hohes Tom » @ 224,504
+bouton « Rim » @ 364,504
+bouton « Cowbell » @ 504,504
+bouton « Becken » @ 84,594
+bouton « Shaker » @ 224,594
+bouton « Conga » @ 364,594
+bouton « Zap » @ 504,594
+bouton « Kit: Klassisch » ▾ @ 127,683
+texte « Pads klingen, Kästchen behalten die Schläge. Lang drücken: Sound ändern. » @ 409,682
+titre « STEPS: KICK » [état « Aufgeklappt »] @ 215,794
+bouton « ? » @ 242,794
+bouton « Alle Pads » @ 473,795
+bouton « 1 » [état « Schlag, Stärke 100 % »] @ 70,878
+bouton [état « leer »] @ 133,878
+bouton [état « leer »] @ 197,879
+bouton [état « leer »] @ 261,879
+bouton « 2 » [état « Schlag, Stärke 100 % »] @ 325,879
+bouton [état « leer »] @ 389,879
+bouton [état « leer »] @ 453,879
+bouton [état « leer »] @ 517,879
+bouton « 3 » [coupé, état « leer »] @ 70,938
+bouton [coupé, état « leer »] @ 133,938
+bouton [coupé, état « leer »] @ 197,938
+bouton [coupé, état « leer »] @ 261,938
+bouton « 4 » [coupé, état « leer »] @ 325,938
+bouton [coupé, état « leer »] @ 389,938
+bouton [coupé, état « leer »] @ 453,938
+bouton [coupé, état « leer »] @ 517,938
+bouton (boussole) « Guide  · Füg einen Bass hinzu 14 % » ⌃ [état « eingeklappt »] @ 294,990
+icône ↶ « Rückgängig » @ 73,1062
+icône ↷ « Wiederholen » [désactivé] @ 195,1062
+bouton ▶ « der Song » @ 309,1062
+texte « 120 Tempo » @ 416,1062
+icône (trois points reliés) « Teilen » @ 523,1062
+onglet (ligne brisée et points) « Struktur » @ 54,1158
+onglet (touches de piano) « Sounds » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Mehr » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Notieren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback-Modus » @ 162,1248

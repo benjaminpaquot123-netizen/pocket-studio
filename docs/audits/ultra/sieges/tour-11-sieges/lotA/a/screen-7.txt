@@ -1,0 +1,19 @@
+Écran 7 (588x1278)
+texte « Jouer depuis… » @ 265,33
+icône ▶ « Tout le morceau, du début » @ 349,90
+texte « 1 · Intro 2 » @ 349,162
+texte « 2 · Intro » @ 349,234
+texte « 3 · Intro » @ 349,306
+texte « 4 · Groove » @ 349,378
+texte « 5 · Montée » @ 349,450
+texte « 6 · Montée 2 » @ 349,522
+texte « 7 · Drop » @ 349,594
+texte « 8 · Drop » @ 349,666
+texte « 9 · Drop 2 » @ 349,738
+texte « 10 · Drop 2 » @ 349,810
+texte « 11 · Break » @ 349,882
+texte « 12 · Montée » @ 349,954
+texte « 13 · Montée 2 » @ 349,1026
+texte « 14 · Drop » @ 349,1098
+texte « 15 · Drop » @ 349,1170
+texte « 16 · Drop 3 » [coupé] @ 349,1236

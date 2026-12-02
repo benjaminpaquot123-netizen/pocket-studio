@@ -1,0 +1,7 @@
+Écran 92 (588x1278)
+texte « What's playing » @ 181,465
+texte « Everything that acts on the sound: effects, sends, moving curves. “Edit” takes you where it's set. » @ 294,540
+bouton « The whole song » [sélectionné] @ 157,618
+bouton « A » @ 309,618
+texte « Nothing acts on the sound here: no effect, no send, nothing moving. » @ 294,699
+texte « Close » @ 489,801

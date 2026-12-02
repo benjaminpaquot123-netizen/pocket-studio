@@ -1,0 +1,65 @@
+Écran 9 (588x1278)
+icône (dossier ouvert) ✓ « House » @ 167,42
+bouton « Eenvoudig » @ 380,42
+icône ● @ 470,42
+bouton ▶ « dit deel » @ 542,42
+bouton « 122 Tempo » @ 60,123
+icône « Opbouw maat 27/96 » ▾ @ 222,123
+bouton « ? » @ 543,123
+onglet « Acid 303 Acid-loop » [coupé] @ 38,204
+bouton « Bas Ronde » @ 127,204
+bouton « Piano FM-piano » @ 280,204
+bouton « Melodie Bel » ⋮ @ 469,204
+image ← @ 10,205
+image → @ 577,205
+icône « Deel: F · Opbouw » ▾ @ 151,283
+texte « Het nummer speelt: raak het raster aan en dit deel blijft onder je vingers, in een lus. » @ 294,349
+bouton ● «  Mijn melodie opnemen » @ 216,462
+icône (chronomètre) «  1 » @ 469,462
+bouton « ? » @ 547,462
+texte « C » [désactivé, état « Buiten de toonladder van het nummer »] @ 37,642
+bouton @ 57,598
+bouton @ 76,642
+dessin [désactivé, état « Buiten de toonladder van het nummer »] @ 96,598
+bouton @ 115,642
+dessin [désactivé, état « Buiten de toonladder van het nummer »] @ 154,642
+bouton @ 175,598
+dessin [désactivé, état « Buiten de toonladder van het nummer »] @ 193,642
+bouton @ 215,598
+bouton @ 232,642
+dessin [désactivé, état « Buiten de toonladder van het nummer »] @ 254,598
+bouton @ 271,642
+texte « C » [désactivé, état « Buiten de toonladder van het nummer »] @ 310,642
+bouton @ 333,598
+bouton @ 349,642
+dessin [désactivé, état « Buiten de toonladder van het nummer »] @ 372,598
+bouton @ 388,642
+dessin [désactivé, état « Buiten de toonladder van het nummer »] @ 427,642
+bouton @ 451,598
+dessin [désactivé, état « Buiten de toonladder van het nummer »] @ 466,642
+bouton @ 491,598
+bouton @ 505,642
+dessin [désactivé, état « Buiten de toonladder van het nummer »] @ 530,598
+bouton @ 544,642
+titre « KLAVIER » [état « Uitgeklapt »] @ 143,830
+bouton « ? » @ 221,830
+icône − @ 320,830
+icône + @ 510,830
+texte « Octaaf 4 » @ 415,830
+bouton « Akkoorden » @ 141,914
+bouton « Pads » @ 307,914
+bouton (boussole) « Gids  · Neem een melodie op 19 % » ⌃ [état « ingeklapt »] @ 294,988
+icône ↶ « Ongedaan maken » @ 70,1061
+image ↷ @ 183,1048
+icône ■ « het nummer » @ 309,1061
+texte « 122 Tempo » @ 434,1061
+icône ⋮ « Meer » @ 532,1061
+onglet (lignes et note) « Mijn nummer » @ 54,1158
+onglet (quatre carrés) « Ritme » @ 174,1158
+onglet (touches de piano) « Klavier » [sélectionné] @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Delen » @ 534,1158
+texte « ●  REC » @ 345,1248
+texte « ✎  Noteren » @ 448,1248
+texte « ⋯ » @ 540,1248
+texte « Feedbackmodus » @ 154,1248

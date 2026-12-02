@@ -1,0 +1,22 @@
+Écran 97 (588x1278)
+dessin @ 294,36
+texte « Sheet: Bass » @ 118,93
+texte « Close » @ 516,120
+texte « Sound, when, which effects, how often, elsewhere: all about this track. » @ 246,141
+titre « SOUND » [état « Expanded »] @ 108,228
+bouton ▶ « Hear alone » @ 439,294
+texte « Round bass » @ 187,294
+bouton « Change the sound » @ 178,378
+bouton « Layers (1/4 sounds) » @ 186,459
+titre « WHEN » [état « Expanded »] @ 102,579
+texte « No song yet: the track plays in the loop. » @ 246,624
+texte « The style advises: It plays each chord's note in the low end: the link between the drums and the harmony. » @ 294,678
+titre « WHICH EFFECT AND HOW MUCH » [état « Expanded »] @ 238,789
+texte « No effect: the sound goes through as it is. » @ 256,834
+texte « Sends: reverb 0 %, echo 0 % » @ 193,876
+bouton « Set the effects » @ 158,939
+titre « HOW OFTEN » [état « Expanded »] @ 134,1059
+texte « One chain for the whole song. » @ 196,1104
+texte « No curve moves it. » @ 133,1144
+titre « ELSEWHERE? » [état « Expanded »] @ 139,1242
+texte « ↗ Keep this sound in my favourites » [coupé] @ 294,1275

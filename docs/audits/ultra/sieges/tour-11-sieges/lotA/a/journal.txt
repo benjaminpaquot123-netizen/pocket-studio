@@ -1,0 +1,158 @@
+#0 SIEGE lang=fr device=phone font=100 mode=simple theme=- fresh=non gestes.max=150 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=10.5 simule_s=2.4 jvm_s=26.1 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE be61232306 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 294 426
+#1 DOIGT welcome_guided « Fais-moi un morceau »
+#2 ROUTE mode_step | MODE simple | EMPREINTE ddca20ea3e | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 294 903
+#2 DOIGT mode_card_simple « Simple »
+#3 ROUTE dialogue:wizard | MODE simple | EMPREINTE 52d566c44b | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 294 552
+#3 DOIGT wizard_family_House « House »
+#4 ROUTE dialogue:wizard | MODE simple | EMPREINTE b07eeaac4d | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT CUT « La house classique, née à Chicago : un piano joyeux, un kick sur chaque temps et un « tchi » entre les coups. » ellipsized (« … »)
+#4 LAYOUT CUT « La house des gros clubs d'aujourd'hui : un rythme sec qui roule, une basse accrocheuse, presque pas d'accords. » ellipsized (« … »)
+#4 LAYOUT CUT « Pour l'idée : John Summit & Hayla – Where You Are (2023) » ellipsized (« … »)
+#4 LAYOUT CUT « L'acid d'aujourd'hui, née à Chicago en 1987 : la petite machine magique, la TB-303, fait « couiner » une ligne de basse qui tourne et s'ouvre, sur un kick de 909 qui frappe. » ellipsized (« … »)
+#4 > touche 294 1005
+#4 DOIGT wizard_style_tech_house « Tech house »
+#5 ROUTE dialogue:wizard | MODE simple | EMPREINTE fc7d8be030 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 322 1116
+#5 DOIGT wizard_style_play_tech_house «  Créer et écouter »
+#6 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 3943f62245 | project=p-be592391 no tuto
+#6 SON Son : le morceau joue (partie « F »).
+#6 > touche 262 114
+#6 DOIGT top_position « Montée »
+#7 ROUTE dialogue:play_from_menu | MODE simple | EMPREINTE f30930da36 | project=p-be592391 no tuto
+#7 SON Son : le morceau joue (partie « F »).
+#7 > retour
+#7 RETOUR
+#8 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 786ac94d54 | project=p-be592391 no tuto
+#8 SON Son : le morceau joue (partie « F »).
+#8 LAYOUT CONTRAST « POUR COMMENCER » 4.30:1 (needs 4.5:1, 12 sp)
+#8 LAYOUT CONTRAST « ↗ » 2.34:1 (needs 4.5:1, 14 sp)
+#8 LAYOUT CONTRAST « Une autre batterie » 2.64:1 (needs 4.5:1, 14 sp)
+#8 > touche 534 1158
+#8 DOIGT tab_simple_Envoyer « Partager »
+#9 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 6f94ba8a1e | project=p-be592391 no tuto
+#9 SON Son : le morceau joue (partie « F »).
+#9 > touche 522 278
+#9 DOIGT name_clear
+#10 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 83e79a1202 | project=p-be592391 no tuto
+#10 SON Son : le morceau joue (partie « F »).
+#10 > ecris ma story
+#11 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE b269d5eb68 | project=p-be592391 no tuto
+#11 SON Son : le morceau joue (partie « G »).
+#11 > touche 250 271
+#11 DOIGT share_name « Nom du morceau »
+#11 DIALOGUE 0.4 s
+#12 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE ba26a5292f | project=p-be592391 no tuto
+#12 SON Son : le morceau joue (partie « G »).
+#12 > ecris ma story
+#12 DIALOGUE 0.2 s
+#13 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 2f4d430f76 | project=p-be592391 no tuto
+#13 SON Son : le morceau joue (partie « G »).
+#13 > touche 294 710
+#13 DOIGT share_go «   Partager »
+#13 DIALOGUE 0.5 s
+#14 ROUTE dialogue:share_progress | MODE simple | EMPREINTE 5c4e3ce895 | project=p-be592391 no tuto
+#14 SON Son : le morceau joue (partie « G ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#14 > attends 10
+#14 PARTAGE ma-story-morceau-20261202-141036.m4a
+#14 DIALOGUE 3.0 s
+#15 ROUTE dialogue:« Partager mon morceau · ma-stor » | MODE simple | EMPREINTE 9339c7bf88 | project=p-be592391 no tuto
+#15 SON Son : le morceau joue (partie « C »).
+#15 > touche 294 543
+#15 DOIGT vue « WhatsApp »
+#15 DIALOGUE 0.3 s
+#16 ROUTE dialogue:share_bilan | MODE simple | EMPREINTE 4d7f17e48b | project=p-be592391 no tuto
+#16 SON Son : le morceau joue (partie « C »).
+#16 LAYOUT CONTRAST « Volume · −8,0 » 2.81:1 (needs 4.5:1, 13 sp)
+#16 > touche 508 805
+#16 DOIGT share_bilan_ok « OK »
+#16 DIALOGUE 0.3 s
+#17 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE dc5f69067e | project=p-be592391 no tuto
+#17 SON Son : le morceau joue (partie « C »).
+#17 > touche 487 183
+#17 DOIGT share_more_below « La suite »
+#17 DIALOGUE 0.3 s
+#18 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE c11293b966 | project=p-be592391 no tuto
+#18 SON Son : le morceau joue (partie « C »).
+#18 > touche 294 347
+#18 DOIGT share_video «   Vidéo pour les réseaux · 30 s »
+#18 DIALOGUE 0.5 s
+#19 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE b9bca463d1 | project=p-be592391 no tuto
+#19 SON Son : le morceau joue (partie « C »).
+#19 LAYOUT OVERLAP « Vidéo pour les réseaux » over the touchable « Fermer la feuille » (243 x 28 dp)
+#19 LAYOUT OVERLAP « 30 secondes autour de « Drop » » over the touchable « Fermer la feuille » (214 x 20 dp)
+#19 LAYOUT OVERLAP « En vertical (9:16) pour les stories, TikTok ou Reels : la forme d'onde, le nom des parties, ton titre. » over the touchable « Fermer la feuille » (226 x 60 dp)
+#19 LAYOUT OVERLAP « Une copie va dans Films › BenStudio. » over the touchable « Fermer la feuille » (225 x 18 dp)
+#19 LAYOUT OVERLAP « Quelle partie ? » over the touchable « Fermer la feuille » (95 x 20 dp)
+#19 LAYOUT OVERLAP « 1. Intro 2 » over the touchable « Fermer la feuille » (58 x 20 dp)
+#19 LAYOUT OVERLAP « 2. Intro » over the touchable « Fermer la feuille » (48 x 20 dp)
+#19 LAYOUT OVERLAP « 3. Intro » over the touchable « Fermer la feuille » (48 x 20 dp)
+#19 LAYOUT OVERLAP « 4. Groove » over the touchable « Fermer la feuille » (65 x 20 dp)
+#19 LAYOUT OVERLAP « 15 s » over the touchable « Fermer la feuille » (26 x 20 dp)
+#19 LAYOUT OVERLAP « 30 s » over the touchable « Fermer la feuille » (30 x 20 dp)
+#19 LAYOUT OVERLAP « 60 s » over the touchable « Fermer la feuille » (30 x 20 dp)
+#19 LAYOUT OVERLAP «   Créer la vidéo » over the touchable « Fermer la feuille » (117 x 24 dp)
+#19 LAYOUT OVERLAP « Moins d'une minute, en général. » over the touchable « Fermer la feuille » (193 x 18 dp)
+#19 > touche 294 1173
+#19 DOIGT video_create «   Créer la vidéo »
+#19 DIALOGUE 0.3 s
+#20 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE 2abafb7457 | project=p-be592391 no tuto
+#20 SON Son : le morceau joue (partie « H »).
+#20 LAYOUT OVERLAP « Fabrication du son… » over the touchable « Fermer la feuille » (135 x 20 dp)
+#20 LAYOUT OVERLAP « Annuler » over the touchable « Fermer la feuille » (54 x 20 dp)
+#20 > attends 15
+#20 DIALOGUE 0.5 s
+#21 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE e288eb26b1 | project=p-be592391 no tuto
+#21 SON Son : le morceau joue (partie « D »).
+#21 > attends 40
+#21 DIALOGUE 5.7 s
+#22 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE 9ccd9bdd6e | project=p-be592391 no tuto
+#22 SON Son : le morceau joue (partie « C »).
+#22 LAYOUT OVERLAP « Images et compression… » over the touchable « Fermer la feuille » (166 x 20 dp)
+#22 > attends 60
+#22 DIALOGUE 6.1 s
+#23 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE a759b7bf5c | project=p-be592391 no tuto
+#23 SON Son : le morceau joue (partie « A »).
+#23 > attends 120
+#23 PARTAGE ma-story-video-20261202-141103.mp4
+#23 DIALOGUE 7.0 s
+#24 ROUTE dialogue:« Partager la vidéo · ma-story-v » | MODE simple | EMPREINTE 98eb6acd02 | project=p-be592391 no tuto
+#24 SON Son : rien ne joue.
+#24 > touche 294 615
+#24 DOIGT vue « Messages »
+#24 DIALOGUE 0.2 s
+#25 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE 5663a071d8 | project=p-be592391 no tuto
+#25 SON Son : rien ne joue.
+#25 LAYOUT OVERLAP « Ta vidéo est prête. » over the touchable « Fermer la feuille » (123 x 20 dp)
+#25 LAYOUT OVERLAP «   Partager la vidéo » over the touchable « Fermer la feuille » (142 x 24 dp)
+#25 LAYOUT OVERLAP « En refaire une » over the touchable « Fermer la feuille » (94 x 20 dp)
+#25 > touche 522 667
+#25 DOIGT video_close
+#25 DIALOGUE 0.2 s
+#26 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE b19357dbc1 | project=p-be592391 no tuto
+#26 SON Son : rien ne joue.
+#26 > touche 54 1158
+#26 DOIGT tab_simple_Morceau « Mon morceau »
+#26 DIALOGUE 0.3 s
+#27 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 9ae76c4edf | project=p-be592391 no tuto
+#27 SON Son : rien ne joue.
+#27 > glisse 294 850 294 300
+#27 DOIGT simple_track_inst:4 « Souffle montant »
+#28 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 21a7aecf73 | project=p-be592391 no tuto
+#28 SON Son : rien ne joue.
+#28 LAYOUT OVERLAP « Changer le son » over the touchable « Tempo : 126 battements par minute Change » (43 x 4 dp)
+#28 LAYOUT OVERLAP « Changer le son » over the touchable « Jouer depuis une partie » (42 x 4 dp)
+#28 LAYOUT CONTRAST « ? » 4.33:1 (needs 4.5:1, 12 sp)
+#28 > fin
+#28 BENCH-VERDICT ok where=seat.fin
+#28 FIN : fin

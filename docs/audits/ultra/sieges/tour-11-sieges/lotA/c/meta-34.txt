@@ -1,0 +1,2 @@
+route=dialogue:roll_note_menu
+nouvelle=1

@@ -1,0 +1,54 @@
+Écran 18 (588x1278)
+icône (dossier ouvert) ✓ « House » @ 167,42
+bouton « Eenvoudig » @ 380,42
+icône ● @ 470,42
+bouton ▶ « dit deel » @ 542,42
+bouton « 122 Tempo » @ 60,123
+icône « Drop maat 33/96 » ▾ @ 222,123
+bouton « ? » @ 543,123
+onglet « Acid 303 Acid-loop » [coupé] @ 38,204
+bouton « Bas Ronde » @ 127,204
+bouton « Piano FM-piano » @ 280,204
+bouton « Melodie Bel » ⋮ @ 469,204
+image ← @ 10,205
+image → @ 577,205
+icône « Deel: C · Drop » ▾ @ 128,283
+bouton « Klavier » [coupé] @ 90,333
+bouton « Noten » [coupé, sélectionné] @ 237,333
+icône (poubelle et traits) «  Wissen » [coupé] @ 483,337
+texte « Geluid van het spoor instellen ↓ » @ 254,410
+bouton ● «  Mijn melodie opnemen » @ 216,514
+icône (chronomètre) «  1 » @ 469,514
+bouton « ? » @ 547,514
+bouton « ✏ Tekenen » [sélectionné] @ 143,642
+bouton « ⬚ Selecteren » @ 367,642
+bouton « Alles zien » [coupé] @ 517,642
+texte « − » @ 155,723
+texte « + » @ 354,723
+bouton « 1/16 » [coupé] @ 517,723
+texte « Loop » @ 72,723
+texte « 8 maten » @ 255,723
+texte «   Noot » @ 443,723
+texte « In de maat 50% » [coupé] @ 533,804
+bouton « Akkoorden » @ 141,804
+bouton « Bas als schaduw » @ 380,804
+texte « mt » @ 69,865
+bouton « 1 » @ 321,873
+dessin @ 69,921
+dessin [coupé] @ 69,944
+dessin [coupé] @ 321,929
+bouton (boussole) « Gids  · Schik de delen 23 % » ⌃ [état « ingeklapt »] @ 294,988
+icône ↶ « Ongedaan maken » @ 70,1061
+image ↷ @ 183,1048
+icône ▶ « het nummer » @ 309,1061
+texte « 122 Tempo » @ 434,1061
+icône ⋮ « Meer » @ 532,1061
+onglet (lignes et note) « Mijn nummer » @ 54,1158
+onglet (quatre carrés) « Ritme » @ 174,1158
+onglet (touches de piano) « Klavier » [sélectionné] @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Delen » @ 534,1158
+texte « ●  REC » @ 345,1248
+texte « ✎  Noteren » @ 448,1248
+texte « ⋯ » @ 540,1248
+texte « Feedbackmodus » @ 154,1248

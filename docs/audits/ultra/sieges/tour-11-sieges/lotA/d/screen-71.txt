@@ -1,0 +1,43 @@
+Écran 71 (588x1278)
+icône (dossier ouvert) ✓ « Mein Song Gespeichert » @ 183,42
+texte « Pro » @ 393,42
+icône ● @ 465,42
+bouton ▶ « dieser Teil » @ 540,42
+bouton « 120  BPM » @ 73,114
+icône « F Takt 11/13 » ▾ @ 225,114
+bouton (flèches en boucle) [état « aus »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+texte « Bits » @ 60,157
+bouton « 16 Bit » @ 94,219
+bouton « 24 Bit » [sélectionné] @ 209,219
+bouton « 32 Bit Gleitkomma » @ 391,219
+texte « Exportierter Bereich » @ 141,282
+bouton « Ganzer Song » [sélectionné] @ 133,345
+bouton « Ein Teil » @ 295,345
+bouton « Eine Auswahl » @ 136,426
+texte « Anfang und Ende » @ 127,489
+bouton « Ohne Einblenden » [sélectionné] @ 154,552
+bouton « Einblenden 0,5 s » @ 386,552
+bouton « Einblenden 2 s » @ 142,633
+bouton « Stille abschneiden » @ 370,633
+bouton « Stille am Ende 0,5 s » @ 167,714
+bouton « Stille am Ende 2 s » @ 417,714
+texte « „Stille abschneiden“: Die Datei beginnt beim ersten Klang und endet beim letzten (die Hallfahne bleibt). » @ 294,789
+texte « Dateiinfos » @ 92,843
+champ « Künstler » contenu «  » [coupé] @ 294,912
+bouton (boussole) « Guide  · Stil, Tempo und Tonart 43 % » ⌃ [état « eingeklappt »] @ 294,990
+icône ↶ « Rückgängig » @ 73,1062
+icône ↷ « Wiederholen » [désactivé] @ 195,1062
+bouton ▶ « der Song » @ 309,1062
+texte « 120 Tempo » @ 416,1062
+icône (trois points reliés) « Teilen » @ 523,1062
+onglet (ligne brisée et points) « Struktur » @ 54,1158
+onglet (touches de piano) « Sounds » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Mehr » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Notieren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback-Modus » @ 162,1248

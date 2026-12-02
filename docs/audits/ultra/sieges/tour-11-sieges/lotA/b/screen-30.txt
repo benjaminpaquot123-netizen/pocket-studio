@@ -1,0 +1,21 @@
+Écran 30 (588x1278)
+texte « Deel O benoemen » @ 200,286
+texte « Welk deel van het nummer is dit? » @ 256,357
+bouton « Intro » @ 92,426
+bouton « Couplet » @ 236,426
+bouton « Pre-refrein » @ 424,426
+bouton « Refrein » @ 110,498
+bouton « Post-refrein » @ 300,498
+bouton « Brug » @ 473,498
+bouton « Groove » @ 110,570
+bouton « Opbouw » @ 275,570
+bouton « Valse drop » @ 132,642
+bouton « Break » @ 302,642
+bouton « Drop » @ 432,642
+bouton « Einde » @ 98,714
+bouton « Fill » @ 213,714
+champ « Of een andere naam 8/20 » contenu « Groove 2 » @ 294,835
+icône ✕ @ 516,823
+texte « Geen naam » @ 179,981
+texte « Annuleren » @ 364,981
+texte « OK » @ 508,981

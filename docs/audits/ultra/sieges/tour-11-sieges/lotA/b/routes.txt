@@ -1,0 +1,11 @@
+welcome
+mode_step
+dialogue:wizard
+session/tab_simple_Morceau
+dialogue:sound_chooser
+tab_simple_Morceau
+tab_simple_Clavier
+dialogue:part_header_menu
+simple_tracks/tab_simple_Morceau
+dialogue:part_sheet
+dialogue:section_Intro

@@ -1,0 +1,18 @@
+Écran 19 (588x1278)
+dessin @ 294,460
+icône ✕ @ 522,532
+texte « Vidéo pour les réseaux » @ 258,532
+image (image) @ 114,735
+texte « 30 secondes autour de « Drop » » @ 380,601
+texte « En vertical (9:16) pour les stories, TikTok ou Reels : la forme d'onde, le nom des parties, ton titre. » @ 388,670
+texte « Une copie va dans Films › BenStudio. » @ 388,737
+texte « Quelle partie ? » @ 101,918
+bouton « 1. Intro 2 » @ 98,987
+bouton « 2. Intro » @ 236,987
+bouton « 3. Intro » @ 367,987
+bouton « 4. Groove » [coupé] @ 497,987
+bouton « 15 s » @ 74,1077
+bouton « 30 s » [sélectionné] @ 175,1077
+bouton « 60 s » @ 278,1077
+bouton (clap de cinéma) «   Créer la vidéo » @ 294,1173
+texte « Moins d'une minute, en général. » @ 176,1246

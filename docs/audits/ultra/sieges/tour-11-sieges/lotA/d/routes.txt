@@ -1,0 +1,19 @@
+launch
+dialogue:new_project
+dialogue:mode_step
+rhythm/tab_Sons
+synth/tab_Sons
+acid/tab_Sons
+dialogue:track_add_sheet
+dialogue:track_menu_sheet
+session/tab_Structure
+timeline_screen/tab_Structure
+dialogue:part_sheet
+dialogue:share_sheet
+dialogue:share_progress
+dialogue:« Meinen Song teilen · Mein-Song »
+dialogue:share_bilan
+dialogue:« WAV, FLAC, M4A »
+mixer/tab_Mix
+dialogue:« Wahrgenommene Lautheit (LUFS) »
+dialogue:« Fertige Datei »

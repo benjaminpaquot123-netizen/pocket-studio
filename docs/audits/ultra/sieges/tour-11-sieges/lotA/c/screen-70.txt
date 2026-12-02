@@ -1,0 +1,49 @@
+Écran 70 (588x1278)
+icône (dossier ouvert) ✓ « My first beat Saved » @ 147,42
+texte « Pro » @ 321,42
+bouton « A » ▾ @ 396,42
+icône ● @ 471,42
+bouton ▶ « this part » @ 543,42
+bouton « 100  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Drums 16 pads » @ 76,186
+onglet « Acid 303 Acid loop » @ 223,186
+onglet « Vocals Microphone » @ 392,186
+onglet « Remix Split » [coupé] @ 527,186
+image → @ 577,187
+texte « Part: A » @ 55,249
+bouton « Chords » @ 104,295
+bouton « Ghost bass » @ 252,295
+texte « In time 50% » @ 418,297
+texte « 100% » [coupé] @ 523,297
+texte « bar » @ 69,352
+bouton « 1 » @ 321,364
+dessin @ 69,419
+dessin @ 69,463
+dessin @ 69,507
+dessin @ 69,551
+dessin @ 69,595
+dessin @ 69,639
+dessin @ 69,683
+dessin @ 69,727
+texte « C4 » @ 69,771
+dessin @ 69,815
+dessin @ 69,859
+dessin @ 69,903
+dessin [coupé] @ 69,939
+dessin [coupé] @ 321,675
+bouton (boussole) « Guide  · Make a second part 31 % » ⌃ [état « folded »] @ 294,990
+icône ↶ « Undo » @ 72,1062
+icône ↷ « Redo » @ 180,1062
+bouton ▶ « the song » @ 288,1062
+texte « 100 Tempo » @ 402,1062
+icône (trois points reliés) « Share » @ 516,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sounds » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « More » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

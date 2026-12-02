@@ -1,0 +1,11 @@
+First read and follow docs/audits/ultra/sieges/tour-12-sieges/consignes-testeur.md (method v2) and write your report with EXACTLY its template.
+SEAT=docs/audits/ultra/sieges/tour-12-sieges/lotA/a (seat a, lot A; lang fr, device phone, font 100, mode simple, options -, mission tuto-facile, budget 250 gestures).
+Profile (id t12-Aa): Curieux de 15 ans, jamais fait de musique, aime la pop : choisis le tuto du style pop (Facile) et suis-le aussi loin que possible ; lit peu, touche ce qui brille, n'ouvre jamais l'aide de lui-même, essaie une fois « Montre-moi » quand il ne comprend pas. Act as this person (habits, patience, vocabulary).
+Mission tuto-facile; its 3 goals (ids, the bench checks them): chap1 (1er chapitre fini), chap3 (3e chapitre fini), bravo (« Bravo » du tuto).
+Promises to check, one « promesse: » line each in your report, with its id (one line per id, never twice):
+  - id=P059 | « Bravo, c'est réussi ! » / « Réussi » / « Fait » (le tuto dit que l'étape est bonne)
+  - id=P061 | « Bravo, ton morceau est fini ! Tu peux tout réécouter et continuer à le changer. »
+  - id=P062 | « Montre-moi » (l'appli fait le geste à ta place)
+  - id=P055 | « Avant de commencer : ton kit est déjà celui de [style]… Tu n'as rien à régler. » (dans les 36 tutos)
+Your report docs/audits/ultra/sieges/tour-12-sieges/lotA/a/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
+Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.

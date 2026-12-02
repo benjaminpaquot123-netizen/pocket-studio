@@ -1186,7 +1186,7 @@ internal val STYLE_RECIPES: List<Style> = listOf(
             Line(Role.Snare, "....X.......X...", "Une caisse claire énorme sur 2 et 4, noyée dans la réverbération : le son des années 80 (celui de la boîte à rythmes LinnDrum)."),
             Line(Role.Clap, "....x.......x...", "Un clap collé à la caisse claire pour la rendre encore plus large."),
             Line(Role.Hat, "o.x.o.x.o.x.o.x.", "Un charley deux fois par temps, plus fort entre les temps ; pas plus rapide, pour laisser résonner la caisse claire."),
-            Line(Role.Perc, "............................XxXx", "Un petit roulement de toms toutes les deux mesures, pour relancer comme un batteur des années 80.", voice = 8),
+            Line(Role.Tom, "............................XxXx", "Un petit roulement de toms toutes les deux mesures, pour relancer comme un batteur des années 80.", voice = 8),
             Line(Role.OpenHat, "..x...x...x...x.", "Le charley ouvert sur chaque contretemps, comme dans les années 80 : il arrive au refrain."),
         ),
         swing = 0.0,

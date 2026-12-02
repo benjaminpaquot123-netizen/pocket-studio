@@ -39,4 +39,9 @@ Statut « tenté » : rien n'est « corrigé » avant le constat d'un testeur ne
 
 ## Vérifications de fin
 
-Voir le message « fini » au chef (tests *Tuto*, self-test, balayage du robot, relecture neuve).
+Sur 61ba0dd3 :
+- `./gradlew :app:testDebugUnitTest --tests '*Tuto*'` (et `*T11*`) : 932 tests, 0 rouge.
+- `scripts/bench/selftest.sh` : vert (382 verts, 0 rouge, 0 en quarantaine, 166 sautés).
+- `scripts/bench/tuto-sweep.sh` : 0 ligne de validation (0 chapitre bloqué), 14 graves contre 16 sur la base 37984f4fd,
+  aucun grave neuf (tous « grille cachée » en techno, déjà présents : G7, retiré ici).
+- Relecture neuve faite (points 1 et 3 notés plus haut).

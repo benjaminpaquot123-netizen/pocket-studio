@@ -506,6 +506,7 @@ private:
     double wow_ = 0.0, flutter_ = 0.0;
     float wowNow_ = 0.0f;  // the wow knob, smoothed: turning it never jumps the read point
     float lp1L_ = 0, lp2L_ = 0, lp1R_ = 0, lp2R_ = 0, click_ = 0.0f;
+    float pop_ = 0.0f;  // the click rounded by a low-pass: a soft pop, never a full-band edge
     uint32_t seed_ = 0x9E3779B9u;
 };
 

@@ -1038,7 +1038,7 @@ void Vinyl::reset() {
     write_ = 0;
     wow_ = flutter_ = 0.0;
     wowNow_ = p_[0];
-    lp1L_ = lp2L_ = lp1R_ = lp2R_ = click_ = 0.0f;
+    lp1L_ = lp2L_ = lp1R_ = lp2R_ = click_ = pop_ = 0.0f;
 }
 
 float Vinyl::noise() {
@@ -1052,8 +1052,13 @@ void Vinyl::process(float* l, float* r, int n) {
     const float crackle = p_[1], age = p_[2], mix = p_[3];
     const float wowGlide = onePoleCoef(rate_, 3.0f);  // ~50 ms
     const float tone = onePoleCoef(rate_, expMap(1.0f - age, 2500.0f, 18000.0f));
-    const float clicks = crackle * crackle * 0.0012f * 48000.0f / rate_;  // chance per frame, same count per second at any rate
-    const float clickDecay = std::exp(-1.0f / (0.0007f * rate_));          // a click dies in about a millisecond
+    // A few pops a second (three at the styles' 0.4, nineteen all the way up), at the same count per
+    // second at any rate. They sit under the music (peaks under -34 dBFS at 0.4, docs/audits/ultra/
+    // rapports/craq.md): at -20 dBFS and nine a second the mix bus and the live gain pushed them over
+    // the chords (« ça craque à fond », lo-fi and boom bap).
+    const float clicks = crackle * crackle * 0.0004f * 48000.0f / rate_;
+    const float clickDecay = std::exp(-1.0f / (0.0007f * rate_));  // a click dies in about a millisecond
+    const float popCoef = onePoleCoef(rate_, 2500.0f);             // rounded: no edge above ~2.5 kHz
     for (int i = 0; i < n; ++i) {
         bufL_[write_] = l[i];
         bufR_[write_] = r[i];
@@ -1080,11 +1085,15 @@ void Vinyl::process(float* l, float* r, int n) {
         wl = lp2L_ + narrow * (mid - lp2L_);
         wr = lp2R_ + narrow * (mid - lp2R_);
         // Crackles: rare short clicks that die in a millisecond; a soft hiss under them.
-        if (0.5f + 0.5f * noise() < clicks) click_ = 0.25f * crackle * noise();
+        if (0.5f + 0.5f * noise() < clicks) {
+            const float size = 0.5f + 0.5f * noise();                     // mostly small, a few bigger
+            click_ = 0.045f * crackle * (0.3f + 0.7f * size * size) * (noise() < 0.0f ? -1.0f : 1.0f);
+        }
         click_ *= clickDecay;
+        pop_ += (click_ - pop_) * popCoef;
         const float hiss = 0.004f * age * noise();
-        wl += click_ + hiss;
-        wr += click_ + hiss;
+        wl += pop_ + hiss;
+        wr += pop_ + hiss;
         l[i] += mix * (wl - l[i]);
         r[i] += mix * (wr - r[i]);
     }

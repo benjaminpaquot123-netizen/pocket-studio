@@ -181,6 +181,8 @@ object TutoHints {
             else -> tr("vide, en pointillé : à toucher")
         }
     var notes by mutableStateOf<Pair<Int, List<com.pocketstudio.model.Note>>?>(null)
+    /** Tour 11, B1: the notes written beside the dotted ones that keep the step undone ([com.pocketstudio.model.tuto.TutoChecks.strays]). */
+    var strays by mutableStateOf<Pair<Int, List<com.pocketstudio.model.Note>>?>(null)
     /** The 303 steps a step asks for, by index (the Acide tab draws them dashed until written). */
     var acid by mutableStateOf<Map<Int, com.pocketstudio.model.AcidStep>?>(null)
     var fading by mutableStateOf<Triple<Int, Set<Int>, Float>?>(null)
@@ -217,6 +219,8 @@ object TutoHints {
     var gridInSight by mutableStateOf(false)
     /** « Régler le son de la piste ↓ » is on the screen (the notes page): a step on the track's sound reveals it, the panel leaves it room. */
     var soundButtonInSight by mutableStateOf(false)
+    /** Tour 11, G1: the piano roll with dotted notes to touch is on the screen: the panel leaves their rows room. */
+    var rollInSight by mutableStateOf(false)
     /** The step shown (its id): a screen places its view once per step, never again by itself (lot « tuto 5 »). */
     var step by mutableStateOf<String?>(null)
     /**
@@ -245,7 +249,7 @@ object TutoHints {
     @androidx.annotation.VisibleForTesting
     fun reset() {
         swing = null; cells = null; longPress = emptySet(); notes = null; acid = null; fading = null; send = null; focus = 0; focusSeen = 0; focusTouched = -1; demo = false
-        erase = null; knobs = emptySet(); strip = null; sendNote = null; active = false; ticked = 0; banner = null; gridInSight = false; soundButtonInSight = false
+        erase = null; knobs = emptySet(); strip = null; sendNote = null; active = false; ticked = 0; banner = null; gridInSight = false; soundButtonInSight = false; rollInSight = false
         step = null; copy = null; page = null; copyOnGrid = false; copyInSight = 0; panelTop = Float.MAX_VALUE
     }
 }
@@ -298,6 +302,9 @@ private val GRID_WORDS_MAX = 120.dp
  * compact form (the chapter's title and line give their room to the screen).
  */
 val TUTO_SCREEN_LEAST = 200.dp
+
+/** Tour 11, G1: the piano roll's line and bar field, above its rows, kept on the screen with them. */
+private val ROLL_HEAD_ROOM = 130.dp
 
 /** How long [TutoHints.banner] stays. */
 const val TUTO_BANNER_MS = 1800L
@@ -420,6 +427,12 @@ private fun TutoLineBesideButton(modifier: Modifier, line: @Composable () -> Uni
 /** Over the piano roll: the track and the bar in sight (« Basse · mesure 2/8 »). */
 fun tutoRollWhere(track: String?, bar: Int, bars: Int): String =
     listOfNotNull(track?.takeIf { it.isNotBlank() }, tr("mesure %1\$d/%2\$d", bar, bars)).joinToString(" · ")
+
+/**
+ * Tour 11, B1: over the piano roll, the dotted notes all written but [n] wrong ones beside them, crossed out on the grid
+ * (the drum grid's words for its hits to take away).
+ */
+fun tutoNotesStray(n: Int): String = trCount(n, "%d coup en trop ici (barré)", "%d coups en trop ici (barrés)")
 
 /** Over the piano roll, the notes to write by hand all written: « Copier » beside it does the rest. */
 fun tutoMotifDone(): String = tr("Motif posé ! La suite se copie :")
@@ -652,6 +665,8 @@ fun TutoPanel(
      * step asks to touch was under the panel, its kit offer pinned.
      */
     room: androidx.compose.ui.unit.Dp = androidx.compose.ui.unit.Dp.Infinity,
+    /** Tour 11, P055: the style's kit left off the pads for good ([TutoKit.away]): the ready step does not say it is loaded. */
+    kitAway: Boolean = false,
 ) {
     // Tour 11, N6: the screen's own « Copier » is the one to touch; the panel shows no copy button beside it.
     val copyOnScreen = ui.need is TutoNeed.Copy && TutoHints.copyInSight > 0
@@ -676,7 +691,8 @@ fun TutoPanel(
     // The words' whole height, measured while « Lire la suite » unfolds them (0: not yet).
     var wholeWords by remember(step.id, ui.open, ui.progress.level, readAll) { mutableIntStateOf(0) }
     val lowRoom = (TutoHints.gridInSight && (TutoHints.cells?.second?.isNotEmpty() == true || TutoHints.erase?.values?.any { it.isNotEmpty() } == true)) ||
-        (TutoHints.soundButtonInSight && TutoHints.knobs.isNotEmpty())
+        (TutoHints.soundButtonInSight && TutoHints.knobs.isNotEmpty()) ||
+        (TutoHints.rollInSight && TutoHints.notes?.second?.isNotEmpty() == true)
     // Tour 9 F012 (t9-40, t9-52, t9-68): « Bravo » in the words' low room over the cells was cut under « Lire la suite »:
     // the step done has no cells left to touch, its banner takes its whole height (the panel's height taken again).
     val cellsToTouch = lowRoom && !readAll && !ui.bravo
@@ -783,7 +799,10 @@ fun TutoPanel(
     // Opened from the words (a phone on its side), the reason goes pinned under them with its button: the words go back
     // to their start, the instruction is read first (it was scrolled away to show the reason).
     LaunchedEffect(whyOpen, why) { if (whyOpen && why != null) words.scrollTo(0) }
-    val leastRoom = room - TUTO_SCREEN_LEAST
+    // Tour 11, G1 (seat Bd, 360 dp at 130 %): over the piano roll, its line and bar field (about 130 dp) come before its
+    // rows: shed to the screen's least room, the panel left the chords 36 dp. Over the roll, it keeps their room too.
+    val rollHead = if (TutoHints.rollInSight && TutoHints.notes?.second?.isNotEmpty() == true) ROLL_HEAD_ROOM else 0.dp
+    val leastRoom = room - TUTO_SCREEN_LEAST - rollHead
     val cellGuard = lowRoom && ui.open && !end && !cellLetOpen && ceiling != androidx.compose.ui.unit.Dp.Infinity &&
         room != androidx.compose.ui.unit.Dp.Infinity && leastRoom > 0.dp && ui.demo == null && !ui.bravo && !(whyOpen && why != null)
     val cellPx = if (cellGuard) with(density) { leastRoom.roundToPx() } else Int.MAX_VALUE
@@ -873,7 +892,7 @@ fun TutoPanel(
                         // Tour 9 F019 (t9-10, t9-18): the end, no step counter (« Étape 3/3 » under a finished tutorial).
                         (if (end) (if (ui.finished) tr("Tuto fini : bravo !") else tr("Presque fini !"))
                         else if (ui.chapterDoneNext() != null) tr("Chapitre %1\$d/%2\$d · %3\$s", ui.chapter + 1, ui.chapters.size, tr("Fait"))
-                        else tr("Chapitre %1\$d/%2\$d · Étape %3\$d/%4\$d", ui.chapter + 1, ui.chapters.size, ui.step + 1, chapter.steps.size)) + " · " +
+                        else ui.stepCount()) + " · " +
                             if (ui.progress.level == TutoLevel.Pro) tr("Pro") else tr("Facile"),
                         style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
                     )
@@ -907,7 +926,7 @@ fun TutoPanel(
             }
             if (shedAt < 1 && headShed < 1 && cellShed < 2) progress(Modifier.fillMaxWidth())
             if (!ui.open) {
-                FoldedLine(ui, done, actions, names, kitPending = kit != null)
+                FoldedLine(ui, done, actions, names, kitPending = kit != null || kitAway)
                 return@Column
             }
             // Testers (lot « tuto 4 »): the end said nothing (or sent back to chapter 5): « Bravo » when all is
@@ -984,7 +1003,7 @@ fun TutoPanel(
                         if (alreadySaid == null) {
                             Row(verticalAlignment = Alignment.Top) {
                                 if (done) Icon(Icons.Filled.CheckCircle, contentDescription = tr("Fait"), tint = Neon.Acid, modifier = Modifier.padding(end = 6.dp).size(20.dp).testTag("tuto_step_done"))
-                                Text(momentWords(ui) ?: tutoWords(shownText(ui, step.id, kit != null), names), style = MaterialTheme.typography.bodyLarge, onTextLayout = { laid[0] = it },
+                                Text(momentWords(ui) ?: tutoWords(shownText(ui, step.id, kit != null || kitAway), names), style = MaterialTheme.typography.bodyLarge, onTextLayout = { laid[0] = it },
                                     modifier = Modifier.testTag("tuto_text").onGloballyPositioned { c ->
                                         val t = laid[0] ?: return@onGloballyPositioned
                                         put("text", c) { base -> (0 until t.lineCount).map { base + t.getLineTop(it) to base + t.getLineBottom(it) } }
@@ -996,7 +1015,7 @@ fun TutoPanel(
                         // Tour 9 T7: folded for room, they come back with the whole instruction (« Lire la suite »), unless the
                         // kit's card is pinned under it (they would shed the card: TutoBigFontTest, kit card at 200 %).
                         if (alreadySaid == null && momentWords(ui) == null && (!examplesFolded || (readAll && kit == null))) com.pocketstudio.app.library.PlainWordsLines(
-                            shownText(ui, step.id, kit != null), modifier = Modifier.onSizeChanged { if (it.height > 0) examplesHeight = it.height })
+                            shownText(ui, step.id, kit != null || kitAway), modifier = Modifier.onSizeChanged { if (it.height > 0) examplesHeight = it.height })
                         // Closed, on a phone on its side: « ▸ Pourquoi ? » in the words (opened, it is pinned under them).
                         if (why != null && !whyPinned) Why(why, false) { whyOpen = true; held = 0 }
                         if (ui.failed) Text(tr("L'exemple ne s'entend pas : monte le volume du téléphone, puis touche encore « Écouter l'exemple »."), color = Neon.Amber,
@@ -1458,9 +1477,9 @@ private fun primaryOf(ui: TutoUi, mineFirst: Boolean): Primary {
  * shares its width (two lines of text at 130 %), the arrows turn round in a right-to-left language.
  */
 @Composable
-private fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine: Boolean, minePlaying: Boolean, mineFirst: Boolean, few: Boolean = false, copyOnScreen: Boolean = false) {
+private fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine: Boolean, minePlaying: Boolean, mineFirst: Boolean, few: Boolean = false, copyOnScreen: Boolean = false, goInSight: Boolean = false) {
     val step = ui.current
-    val primary = if (copyOnScreen) Primary.NONE else primaryOf(ui, mineFirst)
+    val primary = if (copyOnScreen) Primary.NONE else primaryOf(ui, mineFirst).let { if (goInSight && it == Primary.DO && step.spot != TutoController.KEY_SPOT) Primary.NONE else it }
     val busy = ui.preparing || ui.playing
     val big = Modifier.fillMaxWidth().heightIn(min = 52.dp)
     val filled = ButtonDefaults.buttonColors(containerColor = Neon.Cyan, contentColor = Neon.OnAccent)
@@ -2109,6 +2128,14 @@ fun rememberTutoRingPulse(): androidx.compose.runtime.State<Float> {
  * A cell of the step's target still empty, dotted. [ring]: the one to touch next, ringed with the pulsing amber of
  * « Touche ici » ([TutoSpotRing]; tour 8, seat a, ch.3: no cell said where to start).
  */
+/**
+ * « Chapitre 3/13 · Étape 1/6 »; a step that began with its button (« Créer la piste ») then asks its work adds which
+ * of the two the words say (« · 1/2 », « · 2/2 »: tour 11, seat Cc, the counter stayed as the words went on).
+ */
+fun TutoUi.stepCount(): String =
+    tr("Chapitre %1\$d/%2\$d · Étape %3\$d/%4\$d", chapter + 1, chapters.size, step + 1, chapters[chapter].steps.size) +
+        if (firstPart) " · ${if (need != null) 1 else 2}/2" else ""
+
 @Composable
 fun TutoHintCell(color: Color, ring: Boolean = false) {
     Canvas(Modifier.fillMaxSize().padding(3.dp).testTag("tuto_hint")) {
@@ -2141,7 +2168,7 @@ fun TutoHintCell(color: Color, ring: Boolean = false) {
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun TutoKeySheetContent(harmony: com.pocketstudio.model.Harmony, wanted: com.pocketstudio.model.Harmony, set: (com.pocketstudio.model.Harmony) -> Unit, close: () -> Unit) {
+fun TutoKeySheetContent(harmony: com.pocketstudio.model.Harmony, wanted: com.pocketstudio.model.Harmony, set: (com.pocketstudio.model.Harmony) -> Unit, close: () -> Unit, demo: Boolean = false) {
     val english = com.pocketstudio.app.settings.englishNotes()
     // Tour 9, F018 (t9-11: « G » touched first, « Dorian » was chosen by itself): on a song without a key, the scale and
     // the root are chosen one by one, each shown chosen at once, and the key is set only once both are.
@@ -2181,7 +2208,8 @@ fun TutoKeySheetContent(harmony: com.pocketstudio.model.Harmony, wanted: com.poc
         // « Fermer » had to be guessed: the key asked for is said reached, and the way back to the course is one big button.
         // Tour 9, F018 (t9-11: « la feuille a sauté vers le haut après « G »): the place of « Réussi ! » is kept from the
         // start (drawn only once reached, nothing to read or touch before), so the chips stay under the finger.
-        val reached = harmony.scale == wanted.scale && harmony.root == wanted.root
+        // Tour 11 (seat Ca, screen 18): the key « Montre-moi » shows is its own, put back after: not said done.
+        val reached = !demo && harmony.scale == wanted.scale && harmony.root == wanted.root
         Column(
             Modifier.fillMaxWidth().alpha(if (reached) 1f else 0f).then(if (reached) Modifier else Modifier.clearAndSetSemantics {}),
             verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -2205,10 +2233,10 @@ fun TutoKeySheetContent(harmony: com.pocketstudio.model.Harmony, wanted: com.poc
 /** [TutoKeySheetContent] in a sheet over the screen. */
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
-fun TutoKeySheet(harmony: com.pocketstudio.model.Harmony, wanted: com.pocketstudio.model.Harmony, set: (com.pocketstudio.model.Harmony) -> Unit, close: () -> Unit) {
+fun TutoKeySheet(harmony: com.pocketstudio.model.Harmony, wanted: com.pocketstudio.model.Harmony, set: (com.pocketstudio.model.Harmony) -> Unit, close: () -> Unit, demo: Boolean = false) {
     com.pocketstudio.ui.ScaledBottomSheet(
         onDismissRequest = close, sheetState = androidx.compose.material3.rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = Neon.Surface, scrolls = true,
-    ) { TutoKeySheetContent(harmony, wanted, set, close) }
+    ) { TutoKeySheetContent(harmony, wanted, set, close, demo) }
 }
 
 /**

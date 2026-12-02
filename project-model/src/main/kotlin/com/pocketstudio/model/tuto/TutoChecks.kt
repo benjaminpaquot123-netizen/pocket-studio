@@ -2194,6 +2194,10 @@ object TutoChecks {
     /** The notes the user has where [step] asks for them (its track; the Drop 2's bass in its part), null when no track. */
     internal fun mineFor(step: TutoStep, p: Project, target: TutoTarget): List<Note>? = TutoKind.of(step.check).mine(step, p, target)
 
+    /** Tour 11, B1: the notes written beside [step]'s dotted ones that keep it from being done (by track), null: none. */
+    fun strays(step: TutoStep, p: Project, target: TutoTarget): Pair<Int, List<Note>>? =
+        TutoKind.of(step.check).strays(step, p, target)?.takeIf { it.second.isNotEmpty() }
+
     /**
      * What [step] needs before the user can do it, null when nothing (or when it is done): the loop
      * long enough for its line, its track, its part, the part it works in. The panel offers it as

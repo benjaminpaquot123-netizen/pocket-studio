@@ -95,6 +95,14 @@ object TutoKit {
     fun readyText(text: String, pending: Boolean): String =
         if (pending && "Plus tard" !in text && ("kit" in text || text.startsWith("Déjà prêt"))) READY_PENDING else text
 
+    /**
+     * Tour 11, P055 (seats Bc, Bd, Cb): the style's kit left off the pads for good (« Plus tard », its load failed, or
+     * the course gone on without an answer) while the catalogue has it: the ready step speaks of it as not there
+     * ([readyText]), as while its card offered it (« le kit est celui de la house » was said over « Kit : Perso »).
+     */
+    fun away(target: TutoTarget, progress: TutoProgress, index: List<PackEntry>?): Boolean =
+        index != null && progress.kit != TutoProgress.KIT_PACK && packs(target, index).isNotEmpty()
+
     /** A course not begun: no step done, and no sound of the user's on a pad. */
     fun fresh(progress: TutoProgress, project: Project): Boolean =
         progress.done.isEmpty() && project.drums.lanes.none { it.sample != null }

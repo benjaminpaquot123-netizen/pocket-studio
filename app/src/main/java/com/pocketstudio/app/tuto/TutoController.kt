@@ -117,6 +117,11 @@ data class TutoUi(
     val bravo: Boolean = false,
     /** What the step needs first (its main button), null: nothing. */
     val need: TutoNeed? = null,
+    /**
+     * Tour 11 (seat Cc, « Passo 1/3 » kept): the step began with its button ([need]) before its work, two sets of words
+     * under one step: the counter says which of the two (« · 1/2 », « · 2/2 »).
+     */
+    val firstPart: Boolean = false,
     /** [need] asks for a part that is there, empty (tour 8, seat d, V2): the panel does not say it is missing. */
     val partEmpty: Boolean = false,
     /** « Montre-moi » under way (null: none). */
@@ -350,6 +355,9 @@ class TutoController(
         val s = c.steps.getOrNull(step) ?: return
         save(u.progress.copy(current = s.id))
         _ui.value = _ui.value?.copy(atEnd = false)
+        // Tour 11, B2 (seat Bd, « ir até lá »): the step chosen became current and the screen stayed where it was (on
+        // Partager, then the Mélodie's notes): its place is shown, its track's next dotted note brought into view.
+        goFor(s, project.value, spot = false)?.let { _goes.tryEmit(it) }
     }
 
     fun next() = move(+1)
@@ -803,6 +811,12 @@ class TutoController(
     fun toErase(p: Project): Map<Int, Set<Int>>? = _ui.value?.let { TutoPlay.toErase(it.current, p, target, it.need) }
 
     /** The 303 steps the current step shows dotted ([TutoChecks.acidWanted]), by index; null when none. */
+    /** Tour 11, B1: the notes written beside the step's dotted ones that keep it undone, by track; null: none. */
+    fun strays(p: Project): Pair<Int, List<com.pocketstudio.model.Note>>? {
+        val u = _ui.value ?: return null
+        return target?.let { com.pocketstudio.model.tuto.TutoChecks.strays(u.current, p, it) }
+    }
+
     fun acidHints(p: Project): Map<Int, com.pocketstudio.model.AcidStep>? {
         val u = _ui.value ?: return null
         return target?.let { TutoPlay.acid(u.current, p, it) }
@@ -946,7 +960,7 @@ class TutoController(
         _ui.value = TutoUi(
             saved, list, chapter, list[chapter].steps.indexOf(step), open = if (same && !atEnd) kept!!.open else !userFolded || atEnd, bravo = bravo || (same && kept!!.bravo),
             preparing = same && kept!!.preparing, playing = same && kept!!.playing, failed = same && kept!!.failed,
-            need = need, partEmpty = TutoPlay.emptyPart(project.value, need),
+            need = need, partEmpty = TutoPlay.emptyPart(project.value, need), firstPart = need != null || (same && kept!!.firstPart),
             demo = if (same) kept!!.demo else null, demoCells = if (same) kept!!.demoCells else null, fade = if (same) kept!!.fade else 0f,
             atEnd = atEnd || (same && kept!!.atEnd), made = if (same) kept!!.made else null,
             // N20: a step reached done (ticked earlier, by the project or by the user) is said « Déjà fait ».
@@ -1054,7 +1068,7 @@ class TutoController(
             _ui.value = _ui.value?.copy(bravo = false, already = false, made = null)
         }
         else if (_ui.value?.current?.id == u.current.id && (_ui.value?.need != need || _ui.value?.partEmpty != TutoPlay.emptyPart(p, need))) {
-            _ui.value = _ui.value?.copy(need = need, partEmpty = TutoPlay.emptyPart(p, need))
+            _ui.value = _ui.value?.let { it.copy(need = need, partEmpty = TutoPlay.emptyPart(p, need), firstPart = it.firstPart || need != null) }
         }
         // Tour 6, seat Da-3: the cells all hit, only their softness missing, the panel folded: it opens once on its words
         // (« appui long dessus, puis « Doux » »), which say what is left to do.

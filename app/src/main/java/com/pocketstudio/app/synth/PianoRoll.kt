@@ -478,7 +478,9 @@ fun PianoRoll(
             var rollBoxTall by remember { mutableIntStateOf(0) }
             val rowPxNow = with(LocalDensity.current) { rowHeight.toPx() }
             val lineAsks = com.pocketstudio.app.tuto.TutoHints.focus
-            LaunchedEffect(tutoStep, tutoOn, hints.isNotEmpty(), lineAsks) {
+            // Tour 11, G1: the panel opened again (or its room changed) is a new look: the rows come up above it too.
+            val panelAt = com.pocketstudio.app.tuto.TutoHints.panelTop.let { if (it == Float.MAX_VALUE) -1 else (it / 16f).toInt() }
+            LaunchedEffect(tutoStep, tutoOn, hints.isNotEmpty(), lineAsks, panelAt) {
                 if (!tutoOn || hints.isEmpty() || tutoStep == null) return@LaunchedEffect
                 // After the page's own bringing (« Créer la piste » sends to the notes: 120 ms).
                 kotlinx.coroutines.delay(200)
@@ -486,6 +488,12 @@ fun PianoRoll(
                 if (rows != null && rows.endInclusive - rows.start >= FEW_ROWS * rowPxNow) return@LaunchedEffect
                 val below = spotsHere?.roomBelow(0f) ?: 0f
                 rollBring.bringIntoView(androidx.compose.ui.geometry.Rect(0f, 0f, 1f, rollBoxTall + below))
+            }
+            // Tour 11, G1 (seat Bd, 360 dp at 130 %): the panel opened again covered the whole roll. While the roll with dotted
+            // notes is composed, the panel keeps their rows room, as it does for the drum grid's cells.
+            if (tutoOn && hints.isNotEmpty()) androidx.compose.runtime.DisposableEffect(Unit) {
+                com.pocketstudio.app.tuto.TutoHints.rollInSight = true
+                onDispose { com.pocketstudio.app.tuto.TutoHints.rollInSight = false }
             }
             Column(
                 gridModifier.bringIntoViewRequester(rollBring)

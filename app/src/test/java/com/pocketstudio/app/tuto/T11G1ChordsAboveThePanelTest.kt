@@ -6,6 +6,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.semantics.getOrNull
 import com.pocketstudio.app.nav.AppHarness
 import com.pocketstudio.model.i18n.Lang
 import com.pocketstudio.model.tuto.TutoChecks
@@ -46,6 +47,8 @@ class T11G1ChordsAboveThePanelTest {
     private fun has(tag: String) = compose.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
     private fun node(tag: String) = compose.onNodeWithTag(tag, useUnmergedTree = true).fetchSemanticsNode()
     private fun settle() = repeat(20) { idle(100); compose.mainClock.advanceTimeBy(100); compose.waitForIdle() }
+    private fun foldSays() = node("tuto_fold").let { n -> (listOf(n) + n.children) }
+        .firstNotNullOfOrNull { it.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.ContentDescription)?.firstOrNull() }
     private fun tap(tag: String) { compose.onNodeWithTag(tag, useUnmergedTree = true).performClick(); settle() }
 
     private fun await(what: String, ok: () -> Boolean) {
@@ -72,13 +75,15 @@ class T11G1ChordsAboveThePanelTest {
             PrefsTutoStore(h.app).save(projectId, TutoProgress("house", TutoLevel.Facile, current = "pad_end"))
         })
         await("the panel") { has("tuto_panel") || has("tuto_fold") }
-        // To the step's notes (« Y aller » or its first button), the panel then folded and opened again, as the seat did.
-        if (!has("piano_roll")) tap(listOf("tuto_go", "tuto_do", "tuto_need").first { has(it) })
+        // As the seat did: the panel folded, to the step's notes from its folded row, then opened again over them.
+        await("the fold") { has("tuto_fold") }
+        if (foldSays() == "Recolher") tap("tuto_fold")
+        if (!has("piano_roll")) tap(listOf("tuto_go_folded", "tuto_need_folded", "tuto_do_folded", "tuto_go", "tuto_need", "tuto_do").first { has(it) })
         await("the notes") { has("piano_roll") }
         settle()
-        if (has("tuto_panel")) tap("tuto_fold")
-        if (!has("tuto_panel")) tap("tuto_fold")
-        await("the panel open") { has("tuto_panel") }
+        await("the fold") { has("tuto_fold") }
+        assertTrue("the panel not folded: ${foldSays()}", foldSays() == "Expandir")
+        tap("tuto_fold")
         settle()
         val current = PrefsTutoStore(h.app).load(h.vm.projectId)?.current
         assertTrue("not on pad_end: $current", current == "pad_end")

@@ -219,6 +219,8 @@ object TutoHints {
     var gridInSight by mutableStateOf(false)
     /** « Régler le son de la piste ↓ » is on the screen (the notes page): a step on the track's sound reveals it, the panel leaves it room. */
     var soundButtonInSight by mutableStateOf(false)
+    /** Tour 11, G1: the piano roll with dotted notes to touch is on the screen: the panel leaves their rows room. */
+    var rollInSight by mutableStateOf(false)
     /** The step shown (its id): a screen places its view once per step, never again by itself (lot « tuto 5 »). */
     var step by mutableStateOf<String?>(null)
     /**
@@ -247,7 +249,7 @@ object TutoHints {
     @androidx.annotation.VisibleForTesting
     fun reset() {
         swing = null; cells = null; longPress = emptySet(); notes = null; acid = null; fading = null; send = null; focus = 0; focusSeen = 0; focusTouched = -1; demo = false
-        erase = null; knobs = emptySet(); strip = null; sendNote = null; active = false; ticked = 0; banner = null; gridInSight = false; soundButtonInSight = false
+        erase = null; knobs = emptySet(); strip = null; sendNote = null; active = false; ticked = 0; banner = null; gridInSight = false; soundButtonInSight = false; rollInSight = false
         step = null; copy = null; page = null; copyOnGrid = false; copyInSight = 0; panelTop = Float.MAX_VALUE
     }
 }
@@ -300,6 +302,9 @@ private val GRID_WORDS_MAX = 120.dp
  * compact form (the chapter's title and line give their room to the screen).
  */
 val TUTO_SCREEN_LEAST = 200.dp
+
+/** Tour 11, G1: the piano roll's line and bar field, above its rows, kept on the screen with them. */
+private val ROLL_HEAD_ROOM = 130.dp
 
 /** How long [TutoHints.banner] stays. */
 const val TUTO_BANNER_MS = 1800L
@@ -686,7 +691,8 @@ fun TutoPanel(
     // The words' whole height, measured while « Lire la suite » unfolds them (0: not yet).
     var wholeWords by remember(step.id, ui.open, ui.progress.level, readAll) { mutableIntStateOf(0) }
     val lowRoom = (TutoHints.gridInSight && (TutoHints.cells?.second?.isNotEmpty() == true || TutoHints.erase?.values?.any { it.isNotEmpty() } == true)) ||
-        (TutoHints.soundButtonInSight && TutoHints.knobs.isNotEmpty())
+        (TutoHints.soundButtonInSight && TutoHints.knobs.isNotEmpty()) ||
+        (TutoHints.rollInSight && TutoHints.notes?.second?.isNotEmpty() == true)
     // Tour 9 F012 (t9-40, t9-52, t9-68): « Bravo » in the words' low room over the cells was cut under « Lire la suite »:
     // the step done has no cells left to touch, its banner takes its whole height (the panel's height taken again).
     val cellsToTouch = lowRoom && !readAll && !ui.bravo
@@ -793,7 +799,10 @@ fun TutoPanel(
     // Opened from the words (a phone on its side), the reason goes pinned under them with its button: the words go back
     // to their start, the instruction is read first (it was scrolled away to show the reason).
     LaunchedEffect(whyOpen, why) { if (whyOpen && why != null) words.scrollTo(0) }
-    val leastRoom = room - TUTO_SCREEN_LEAST
+    // Tour 11, G1 (seat Bd, 360 dp at 130 %): over the piano roll, its line and bar field (about 130 dp) come before its
+    // rows: shed to the screen's least room, the panel left the chords 36 dp. Over the roll, it keeps their room too.
+    val rollHead = if (TutoHints.rollInSight && TutoHints.notes?.second?.isNotEmpty() == true) ROLL_HEAD_ROOM else 0.dp
+    val leastRoom = room - TUTO_SCREEN_LEAST - rollHead
     val cellGuard = lowRoom && ui.open && !end && !cellLetOpen && ceiling != androidx.compose.ui.unit.Dp.Infinity &&
         room != androidx.compose.ui.unit.Dp.Infinity && leastRoom > 0.dp && ui.demo == null && !ui.bravo && !(whyOpen && why != null)
     val cellPx = if (cellGuard) with(density) { leastRoom.roundToPx() } else Int.MAX_VALUE
@@ -844,7 +853,7 @@ fun TutoPanel(
                 // Squeezed, the step's buttons stay (« Je le fais » first): the user still acts from here.
                 // Tour 11 (G7, techno ch. 3 at 200 %, 360 dp): squeezed over the cells, « Y aller » (it only rings the grid
                 // already in sight) took the room of their row; the cells are touched where they are.
-                if (squeezed) ActionBar(ui, canShow, actions, mine, minePlaying, mineFirst, few = true, copyOnScreen = copyOnScreen, goInSight = TutoHints.gridInSight && TutoHints.cells?.second?.isNotEmpty() == true)
+                if (squeezed) ActionBar(ui, canShow, actions, mine, minePlaying, mineFirst, few = true, copyOnScreen = copyOnScreen, goInSight = (TutoHints.gridInSight && TutoHints.cells?.second?.isNotEmpty() == true) || (TutoHints.rollInSight && TutoHints.notes?.second?.isNotEmpty() == true))
                 return@Column
             }
             if (shedAt < 1 && cellShed < 2) Row(verticalAlignment = Alignment.CenterVertically) {

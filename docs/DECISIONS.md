@@ -1705,3 +1705,5 @@
 - 2026-12-02 : correctif RESTES2 a coûté 3,80 $ (> 2 $) pour 1 défaut sur 2 : un lot de correction de CI liste d'office les tests rouges dans ses fichiers permis. Retour arrière : revenir aux seuls fichiers de l'appli.
 2026-12-02 : F041 (tour 9) fermé pour le test : les cases guides restent exigées sur « Passer à 2 mesures » (Tour6TutoCellsPanel100Test), la phrase du siège le contredisait. Retour arrière : rouvrir F041 dans un lot tuto.
 - 2026-12-02 06 h 40 : lot CAP à 14,22 $ (seuil 2 $) : les lots suivants restent étroits (une zone, 8 défauts au plus, fichiers exacts) ; retour arrière : revenir à 8-15 défauts si le coût retombe sous 2 $.
+- 2026-12-02 08 h 45 : lot SCEN-TAB ouvert pour un seul défaut (sous le minimum de 6) : test instable revenu 4 fois, il bloque chaque paquet ; retour arrière : aucun.
+- 2026-12-02 : SCEN-TAB a coûté 10,14 $ pour un « bloqué » (cause introuvable). Choix : ne plus relancer d'Opus sur ce flake ; proposer Fable à Benjamin, sinon un petit lot « trace CI » seulement. Retour arrière : rouvrir un lot Opus avec les 3 pistes du rapport.

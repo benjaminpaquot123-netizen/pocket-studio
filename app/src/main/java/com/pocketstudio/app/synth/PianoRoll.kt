@@ -1684,7 +1684,7 @@ private fun TutoNotesLeft(
             )
         }
         Column(Modifier.weight(1f)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.then(if (stacked) Modifier.heightIn(min = 34.dp) else Modifier), verticalAlignment = Alignment.CenterVertically) {
                 Text(where, style = MaterialTheme.typography.labelSmall, color = Neon.TextSecondary, maxLines = 1,
                     overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier.weight(1f).testTag("tuto_roll_where"))
                 if (stacked && go) goLabel()
@@ -1695,7 +1695,10 @@ private fun TutoNotesLeft(
                 else if (chords) com.pocketstudio.app.tuto.tutoChordsLeft(left.map { it.start }.distinct().size, way, also)
                 else com.pocketstudio.app.tuto.tutoNotesLeft(count, way, also),
                 style = MaterialTheme.typography.labelLarge,
-                color = if ((left.isEmpty() && strays == 0) || copy != null) Neon.Acid else Neon.Amber, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                color = if ((left.isEmpty() && strays == 0) || copy != null) Neon.Acid else Neon.Amber, maxLines = 2,
+                // Tour 11 (G2): at 130 % the count took one line, then two (« ↑ Encore 4… »), then one again: the grid moved
+                // under the finger as notes went in. Two lines kept from the start, the line never changes height.
+                minLines = if (stacked) 2 else 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                 modifier = Modifier.testTag("tuto_notes_left_text"),
             )
         }

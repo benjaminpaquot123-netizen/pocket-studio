@@ -172,12 +172,14 @@ p = json.load(open(src, encoding="utf-8"))
 T = 24  # ticks a step
 def hits(steps, vel=1.0):
     return {str(s): {"velocity": vel, "repeats": 1, "pan": 0.0, "pitch": 0} for s in steps}
-def drums(on):
+def drums(on, kick_only=False):
     d = copy.deepcopy(p["drums"])
     d["steps"] = 16
     for lane in d["lanes"]:
         lane["hits"] = {}
-    if on:  # Kick 1 5 9 13, Kick 2 on 7, Clap 5 13, closed hat every step, open hat 3 7 11 15 (tour 12's pattern)
+    if on and kick_only:
+        d["lanes"][0]["hits"] = hits([0, 4, 8, 12])
+    elif on:  # Kick 1 5 9 13, Kick 2 on 7, Clap 5 13, closed hat every step, open hat 3 7 11 15 (tour 12's pattern)
         d["lanes"][0]["hits"] = hits([0, 4, 8, 12]); d["lanes"][1]["hits"] = hits([6])
         d["lanes"][4]["hits"] = hits([4, 12]); d["lanes"][5]["hits"] = hits(range(16), 0.8)
         d["lanes"][6]["hits"] = hits([2, 6, 10, 14])
@@ -200,14 +202,16 @@ ARP = [(0, 32, n) for n in (63, 67, 70)]      # Eb G Bb
 ids = {t["name"]: t["id"] for t in p["tracks"]}
 PLAN = {"A": ("drums", "acid", "bass"), "B": ("drums", "acid", "lead", "chords", "bass", "arp"),
         "C": ("drums", "lead", "chords", "arp"), "D": ("chords", "arp")}
-def build(no_low=False):
+def build(no_low=False, kick_only=False):
     q = copy.deepcopy(p)
     scenes = []
     for name, parts in PLAN.items():
+        if kick_only:  # the same song with Kick 1 alone: the kick's own render (the pad's strip is off in this project)
+            parts = ("drums",) if "drums" in parts else ()
         tn = {str(ids["Accords"]): clip(CHORDS if "chords" in parts else []),
               str(ids["Basse"]): clip(BASS if "bass" in parts and not no_low else []),
               str(ids["Arpège"]): clip(ARP if "arp" in parts else [])}
-        scenes.append({"name": name, "drums": drums("drums" in parts), "acid": acid("acid" in parts and not no_low),
+        scenes.append({"name": name, "drums": drums("drums" in parts, kick_only), "acid": acid("acid" in parts and not no_low),
                        "synthNotes": clip(LEAD if "lead" in parts else []), "trackNotes": tn})
     q["scenes"] = scenes
     q["scene"] = 0
@@ -224,6 +228,8 @@ V["kick-plus-fort"] = build(); V["kick-plus-fort"]["mixer"]["channels"][16]["vol
 V["place-au-kick"] = build()
 V["place-au-kick"]["mixer"]["sidechainKey"] = 16
 V["place-au-kick"]["mixer"]["musicBus"] = {"members": [1, 2, 5, 6, 7], "depth": 0.3, "lowDepth": 0.6, "release": 0.35, "returns": True}
+V["kick-seul"] = build(kick_only=True)
+V["kick-seul-fort"] = build(kick_only=True); V["kick-seul-fort"]["mixer"]["channels"][16]["volume"] = 1.0
 for name, q in V.items():
     os.makedirs(os.path.join(out, name, "samples"), exist_ok=True)
     json.dump(q, open(os.path.join(out, name, "project.json"), "w", encoding="utf-8"))
@@ -251,9 +257,12 @@ project() {
     for v in base sans-basse-acide sans-club kick-plus-fort place-au-kick; do
         local cmd="$OUT/rp/run/$v.pscmd" w="$OUT/wav/$v"
         [ -f "$cmd" ] || { echo "FAILED: no export for $v" >&2; exit 1; }
-        local kick
-        kick="$(sed -n 's/^META kick //p' "$cmd" | head -1)"
-        "$TOOLS/ps_render" --no-limiter --solo "${kick:-16}" "$cmd" "$w.kick.wav" > /dev/null
+        # The kick alone: the same song with Kick 1 alone (--solo 16 hears nothing here: Kick 1 has no strip of its own
+        # in a blank project, so the engine plays it inside the drums' strip).
+        local kv=kick-seul
+        [ "$v" = kick-plus-fort ] && kv=kick-seul-fort
+        [ -f "$OUT/rp/run/$kv.pscmd" ] || { echo "FAILED: no export for $kv" >&2; exit 1; }
+        "$TOOLS/ps_render" --no-limiter "$OUT/rp/run/$kv.pscmd" "$w.kick.wav" > /dev/null
         "$TOOLS/ps_render" --solo 0 "$cmd" "$w.drums.wav" > /dev/null
         "$TOOLS/ps_render" --no-limiter "$cmd" "$w.pre.wav" > /dev/null
         "$TOOLS/ps_render" --report "$OUT/project/$v.render.json" "$cmd" "$w.wav" > /dev/null

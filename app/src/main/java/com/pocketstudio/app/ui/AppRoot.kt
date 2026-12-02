@@ -2338,6 +2338,8 @@ fun AppRoot() {
     LaunchedEffect(guideVm) { guideVm.notices.collect { guideNotice = it } }
     LaunchedEffect(tuto) {
         tuto.goes.collect { g ->
+            // Tour 11, B2: the tutorial takes the screen somewhere: the Partager sheet over it closes.
+            showShare = false
             g.pad?.let(rhythmVm::selectPad)
             g.bar?.let { b -> com.pocketstudio.app.tuto.TutoHints.page = Triple(g.pad ?: rhythmVm.transport.value.selectedPad, b, System.nanoTime()) }
             val simpleNow = SettingsStore.state.value.simpleMode

@@ -1,5 +1,6 @@
 package com.pocketstudio.app.audit
 
+import com.pocketstudio.app.oneMore
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
@@ -136,7 +137,7 @@ class LanguagesScanTest(private val screen: String, private val code: String, pr
             "simple_song" to Screen(simple = true),
             "simple_rhythm" to Screen(simple = true) { tap("tab_simple_Rythme") },
             "simple_keys" to Screen(simple = true) { tap("tab_simple_Clavier") },
-            "simple_more" to Screen(simple = true) { tap("top_more") },
+            "simple_more" to Screen(simple = true) { tap(compose.oneMore()) },
             "launch" to Screen(launchChoice = true),
             "structure" to Screen(),
             "sons" to Screen { tap("tab_Sons") },

@@ -155,13 +155,16 @@ class Tour9ShareEveryEntryTest {
     @Test
     fun theThumbBarsShareOpensTheMenu() = throughTheSheet("thumb_share")
 
+    // MISC-07 (principle 14): upright, the top bar's ⤴ moves to the thumb's bar; lying, the top bar keeps it.
     @Test
+    @Config(qualifiers = "w852dp-h392dp-land-hdpi")
     fun theTopBarsShareOpensTheMenu() = throughTheSheet("top_share")
 
     @Test
     fun theThumbBarsShareOpensTheMenuOnceTheSongIsRenamed() = throughTheSheet("thumb_share", rename = true)
 
     @Test
+    @Config(qualifiers = "w852dp-h392dp-land-hdpi")
     fun theTopBarsShareOpensTheMenuOnceTheSongIsRenamed() = throughTheSheet("top_share", rename = true)
 
     /** Seat e (#229): the master's target on « Club · −8 LUFS » (the tuto's loudness step) before the share. */

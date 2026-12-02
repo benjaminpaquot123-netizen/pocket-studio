@@ -63,6 +63,8 @@
 - 15 h 15 bis : PLACE p2 fini ca9b9aaa (6,73 $ ; MISC-24, F131, T8, T10 accordeur). Relancée pour finir F131 (une ligne AppRoot : backOn, Retour sous la timeline). Hors lot, après le test de Benjamin : Coup 9 (RhythmScreen), T13 (TrackBar), A4-L6 (AppSpaces).
 - 15 h 15 : ÉCRANS entré (ea71b70bc). P2b rouge (GuideBar pt-BR coupé + GestureFuzz UnsatisfiedLinkError) → MOTS réveillé. P3 rouge (Quick checks : test_portail3 sans identité git) → L7 réveillé. L6, PLACE p2 : self-test en cours. PROJETS, BENTEST : au travail.
 
+> **PAQUET RESTES2 ENTRÉ (2026-12-02 04 h 50)** : mo11 (Uitdaging entier dans la colonne du Live couché) et MISC-07 (test du guide d'accueil passe par ⋮ de la barre du pouce) ; CI 46797934809 verte sur fc58edcc4.
+
 > **PAQUET T2 ENTRÉ (2026-12-02 02 h 18)** : tuto T2 (D16, HT-FIN, FIN-1 à FIN-4, #116, N6, JT-1 ; 5 non reproduits ; F060r bloqué), CI 46781144780 verte sur 3c0e8f247.
 
 > **PAQUET RER ENTRÉ (2026-12-02 01 h 45)** : correctif RER-2 (pastille « La suite » sur la ligne du titre, titre lisible à 200 %), CI 46776022903 verte sur 6261fa37c.

@@ -350,6 +350,9 @@ private fun TopBarRow(ui: TopBarUi, actions: TopBarActions, onRename: () -> Unit
     // Each ▶ has its word under it (tour 5, chantier 4): as wide as the word, never cut, at any text size and language.
     val (partStyle, partRoom) = playWord(tr("cette partie"))
     val (songStyle, songRoom) = playWord(tr("le morceau"))
+    // Tour 11, MISC-07 (principle 14): with the thumb's bar up, ⤴ / ⋮ live there only. Their room is not handed to the
+    // fit: given to it, the name was judged to fit in the row and then hidden there (f105_new_part_130, fresh check).
+    val shareHere = !ui.undoAtThumb
     val rowWidth = (if (ui.undo) maxWidth else maxWidth + BUTTON) - (partRoom - BUTTON)
     // A narrow bar (the keys on a small phone at 130 %): « ▶ le morceau » goes up to the name's line, at its end.
     val songOnTop = ui.songButton && rowWidth - songRoom - PLAY_GAP - (if (ui.redoFirst) BUTTON else 0.dp) < ALWAYS_SHOWN + PROJECT_ICON
@@ -546,7 +549,9 @@ private fun TopBarRow(ui: TopBarUi, actions: TopBarActions, onRename: () -> Unit
         if (ui.songButton && !songOnTop) Spacer(Modifier.width(PLAY_GAP))
         if (ui.songButton && !songOnTop) NamedPlay(tr("le morceau"), songStyle, tr("Jouer le morceau"), ui.songPlaying, "top_song", songRoom, actions.playSong)
         val more = actions.more
-        if (more != null) {
+        if (!shareHere) {
+            // One ⤴ and one ⋮ per screen (DESIGN, principle 14): the thumb's bar right under the page has them.
+        } else if (more != null) {
             // Mode simple: « Partager » is a tab; the rest of the app is on the Plus page.
             IconButton(onClick = more, modifier = Modifier.spot("top_more", tr("Plus de choix")).testTag("top_more")) {
                 Icon(Icons.Filled.MoreVert, contentDescription = tr("Plus de choix"), tint = Neon.TextPrimary)

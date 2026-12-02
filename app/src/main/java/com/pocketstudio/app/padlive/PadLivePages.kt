@@ -55,7 +55,7 @@ internal fun packName(pack: PadLive.Pack): String = if (pack.style == null) tr("
 @Composable
 internal fun PageRow(ui: PadLiveUi, actions: PadLiveActions) {
     // A small phone (360 dp): the page letters a little narrower, « Fête ▾ » without « Pack : »,
-    // the challenge's target alone (TalkBack still says « Défi »).
+    // the challenge's star with a small « Défi » under it (tour 11, mo11: the word was gone at 360 dp).
     // Lot B3 (persona Léo): the « Mode retours » bubble sat on « Défi » and « Pack » and took their touches: it keeps clear of this row.
     androidx.compose.runtime.DisposableEffect(Unit) {
         onDispose { com.pocketstudio.app.retours.Retours.keepClear.update { it - "padlive_pages" } }
@@ -64,9 +64,12 @@ internal fun PageRow(ui: PadLiveUi, actions: PadLiveActions) {
         Modifier.fillMaxWidth().onGloballyPositioned { c -> com.pocketstudio.app.retours.Retours.keepClear.update { it + ("padlive_pages" to c.boundsInWindow()) } },
     ) {
         val compact = maxWidth < 380.dp
-        // Narrower (most phones, since the row's « ? »): « Défi » shows only its target, the pack keeps its name.
+        // Narrower (most phones, since the row's « ? »): « Défi » goes under its star, the pack keeps its name.
         val tiny = maxWidth < 420.dp
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        // The lying phone's side column (about 280 dp; a 320 dp portrait phone leaves 296 dp and keeps one line): pages, « ? » and the challenge with its word did not fit on one line
+        // (« Uitdaging » lost its line in Dutch): pages and « ? » on top, the pack and « Défi » under them.
+        val narrow = maxWidth < 290.dp
+        val pages: @Composable () -> Unit = {
             Row(Modifier.clip(RoundedCornerShape(14.dp)).background(Neon.Surface).padding(4.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                 PadLive.PAGE_NAMES.forEachIndexed { page, letter ->
                     val chosen = page == ui.page
@@ -89,10 +92,30 @@ internal fun PageRow(ui: PadLiveUi, actions: PadLiveActions) {
                     }
                 }
             }
-            Box(Modifier.weight(1f)) { PackPicker(ui, actions, compact) }
-            // Lot « Aide à jour »: pages, pack and the challenge's target in one « ? » (it fits beside them at 360 dp).
+        }
+        // Lot « Aide à jour »: pages, pack and the challenge's target in one « ? » (it fits beside them at 360 dp).
+        val help: @Composable () -> Unit = {
             com.pocketstudio.ui.HelpDot(com.pocketstudio.app.help.ScreenHelp.PADLIVE_PAGES, about = listOf("padlive_page_*", "padlive_pack", "padlive_challenge_open"))
-            ChallengeButton(ui, actions, tiny)
+        }
+        if (narrow) {
+            androidx.compose.foundation.layout.Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    pages()
+                    androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))
+                    help()
+                }
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Box(Modifier.weight(1f)) { PackPicker(ui, actions, compact) }
+                    ChallengeButton(ui, actions, tiny)
+                }
+            }
+        } else {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                pages()
+                Box(Modifier.weight(1f)) { PackPicker(ui, actions, compact) }
+                help()
+                ChallengeButton(ui, actions, tiny)
+            }
         }
     }
 }
@@ -114,8 +137,16 @@ private fun ChallengeButton(ui: PadLiveUi, actions: PadLiveActions, compact: Boo
             .padding(horizontal = if (compact) 10.dp else 14.dp).testTag("padlive_challenge_open"),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(androidx.compose.material.icons.Icons.Filled.Star, contentDescription = null, tint = gold, modifier = Modifier.size(28.dp))
-        if (!compact) Text(" " + tr("Défi"), style = MaterialTheme.typography.titleMedium, color = Neon.TextPrimary, maxLines = 1)
+        if (compact) {
+            // Tour 11, mo11: on a small phone the word stays, stacked under a smaller star (same width as the star alone).
+            androidx.compose.foundation.layout.Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Icon(androidx.compose.material.icons.Icons.Filled.Star, contentDescription = null, tint = gold, modifier = Modifier.size(22.dp))
+                Text(tr("Défi"), style = MaterialTheme.typography.labelSmall, color = Neon.TextPrimary, maxLines = 1, softWrap = false)
+            }
+        } else {
+            Icon(androidx.compose.material.icons.Icons.Filled.Star, contentDescription = null, tint = gold, modifier = Modifier.size(28.dp))
+            Text(" " + tr("Défi"), style = MaterialTheme.typography.titleMedium, color = Neon.TextPrimary, maxLines = 1)
+        }
     }
 }
 

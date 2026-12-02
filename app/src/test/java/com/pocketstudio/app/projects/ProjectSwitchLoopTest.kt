@@ -1,5 +1,6 @@
 package com.pocketstudio.app.projects
 
+import com.pocketstudio.app.oneMore
 import com.pocketstudio.app.human.HumanTester
 import com.pocketstudio.app.human.SeatOptions
 import org.junit.Assert.assertNotNull
@@ -36,7 +37,7 @@ class ProjectSwitchLoopTest : HumanTester("switchloop") {
             val projects = centerOfText("Mes projets", substring = true) ?: error("no « Mes projets »:\n" + screen())
             act("touche ${projects.first} ${projects.second}")
         } else {
-            tap("top_more"); tap("top_projects")
+            tap(compose.oneMore()); tap("top_projects")
         }
     }
 

@@ -8,6 +8,7 @@ import com.pocketstudio.app.audio.FloatWav
 import com.pocketstudio.app.audio.Pcm
 import com.pocketstudio.app.export.FlacEncoder
 import com.pocketstudio.app.library.PackStore
+import com.pocketstudio.app.oneMore
 import com.pocketstudio.app.ui.DoubleTouchGuard
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -97,7 +98,9 @@ class HumanLucasBugsTest : HumanTester("lucas-bugs") {
         tap(centerOf("mode_card_simple"), "Simple")
         act("attends 2")
         // ⋮ › « Aide et premiers pas » › « Revoir le guide des premiers pas ».
-        act("touche 543 43")
+        // MISC-07: one ⋮ per screen; in Simple mode it is the thumb's bar's.
+        val more = compose.oneMore()
+        tap(centerOf(more), "the ⋮ ($more)")
         tap(centerOf("tool_Aide"), "Aide et premiers pas")
         tap(reach("help_guide"), "Revoir le guide des premiers pas")
         assertNotNull("no welcome guide", centerOfText("Bienvenue dans BenStudio"))

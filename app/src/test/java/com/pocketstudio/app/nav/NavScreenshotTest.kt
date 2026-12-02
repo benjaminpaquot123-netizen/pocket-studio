@@ -1,5 +1,7 @@
 package com.pocketstudio.app.nav
 
+import com.pocketstudio.app.oneMore
+import com.pocketstudio.app.oneShare
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -124,7 +126,7 @@ open class NavScreenshotTest {
     @Test fun simpleRhythm() = shot("simple_rhythm", simple = true) { tap("tab_simple_Rythme") }
     @Test fun simpleKeys() = shot("simple_keys", simple = true) { tap("tab_simple_Clavier") }
     @Test fun simpleSend() = shot("simple_send", simple = true) { tap("tab_simple_Envoyer") }
-    @Test fun simpleMore() = shot("simple_more", simple = true) { tap("top_more") }
+    @Test fun simpleMore() = shot("simple_more", simple = true) { tap(compose.oneMore()) }
     @Test fun welcomeMode() = shot("welcome_mode", firstLaunch = true)
     @Test fun launch() = shot("launch", launchChoice = true)
     @Test fun launchSimple() = shot("launch_simple", simple = true, launchChoice = true)
@@ -168,7 +170,7 @@ open class NavScreenshotTest {
         compose.onNodeWithTag("pad_settings").performScrollTo().performClick()
         compose.waitForIdle()
     }
-    @Test fun sheetShare() = shot("sheet_share") { tap("top_share") }
+    @Test fun sheetShare() = shot("sheet_share") { tap(compose.oneShare()) }
 
     /** Lot 2 review: Sons › a track after a take (lying down: the take's card beside the keys). */
     @Test fun sonsSynthTake() = shot("sons_synth_take") {

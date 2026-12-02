@@ -1,5 +1,6 @@
 package com.pocketstudio.app.export
 
+import com.pocketstudio.app.oneShare
 import android.app.Application
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -299,18 +300,18 @@ class ShareSheetTest {
             touches++
             compose.waitForIdle()
         }
-        touch("top_share")
+        touch(compose.oneShare())
         touch("share_go")
         assertEquals(listOf(ExportFormat.M4a), shared)
         assertTrue("$touches touches", touches <= 2)
         // WAV: ⤴ › WAV › Partager (3), then the choice stays: ⤴ › Partager (2).
         touches = 0
-        touch("top_share")
+        touch(compose.oneShare())
         touch("share_format_Wav")
         touch("share_go")
         assertEquals(3, touches)
         touches = 0
-        touch("top_share")
+        touch(compose.oneShare())
         touch("share_go")
         assertEquals(listOf(ExportFormat.M4a, ExportFormat.Wav, ExportFormat.Wav), shared)
         assertTrue("$touches touches", touches <= 2)

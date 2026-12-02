@@ -156,6 +156,7 @@ import com.pocketstudio.model.renameScene
 import com.pocketstudio.model.moveScene
 import com.pocketstudio.model.SceneMove
 import com.pocketstudio.model.insertSongPart
+import com.pocketstudio.model.songEndPlace
 import com.pocketstudio.model.duplicateSongPart
 import com.pocketstudio.model.moveSongPart
 import com.pocketstudio.model.removeSongPart
@@ -3523,8 +3524,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         stageSongPart()
     }
 
-    /** Scene [scene] added at the end of the song. */
-    fun addSongPart(scene: Int) = insertSongPart(project.value.song.size, scene)
+    /** Scene [scene] added at the end of the song (before its « Fin », which stays last: tour 11, G4). */
+    fun addSongPart(scene: Int) = insertSongPart(project.value.songEndPlace(), scene)
 
     /**
      * Audit ultra round 1, n° 24 (seat B b: « seulement A », no way to a part B in the Mode simple): a new part at
@@ -3546,7 +3547,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         // Lot 6, U28 (seat F a #8): no song yet, the part shown loops alone: it becomes the song's first part, the new
         // one comes after it (B alone, then « + A » after it, was the song the other way round). An empty part stays out.
         val first = p.scene.takeIf { p.song.isEmpty() && p.allScenes.getOrNull(it)?.isEmpty == false }
-        val place = if (first != null) 1 else (at ?: p.song.size).coerceIn(0, p.song.size)
+        val place = if (first != null) 1 else (at ?: p.songEndPlace()).coerceIn(0, p.song.size)
         val following = songPlaying()
         val newPart: (Int) -> Int? = { k -> if (k >= place) k + 1 else k }
         // The new scene made (a copy, or an empty one) and placed in the song while it is the one shown (an empty scene

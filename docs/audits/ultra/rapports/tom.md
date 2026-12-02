@@ -26,7 +26,7 @@ Commits : c6f87759 (rouge), c79d2928, 3e895b9f (vert), 37cf71d7 puis 35680d05 (t
   - après : ok, gain +0,0..+6,6 dB, niveau −18,5..−9,2 dBFS, courbe min 0,54, basse au téléphone −7,2 / −5,3, 0 alerte.
 - `scripts/bench/tuto-sweep.sh` : 0 chapitre bloqué (validation 0, texte 0) ; 16 graves, tous en techno
   (`grille-cachee`, déjà présents au tour 10 : 24), 0 en synthwave → 0 grave neuf.
-- `scripts/bench/selftest.sh` : voir plus bas.
+- `scripts/bench/selftest.sh` : vert (382 verts, 0 rouge, 0 en quarantaine, 166 sautés connus).
 
 ## Effets de bord (piste des toms seulement)
 Le rôle Tom n'est pas traité comme Perc dans l'assistant :
@@ -42,3 +42,12 @@ La relecture neuve signale : `make_couplet` dit « sans toms ni charley ouvert �
 de l'exemple joue maintenant le roulement. Pour aligner, il faut soit réécrire la phrase (et ses 14 traductions
 dans `i18n/*/tuto_autres.json`, hors liste), soit garder le tom au Refrain pour synthwave dans
 `StarterWizard.kt` (hors liste). Le test qui le prouvait (37cf71d7) a été retiré (35680d05).
+
+## Relecture neuve (sous-agent, lecture seule)
+- Grave : le Couplet de l'exemple joue désormais le roulement, alors que `make_couplet` dit « sans toms » :
+  hors liste, voir « Reste à décider ».
+- Mineur : le mixage du roulement change (+4 dB, panoramique), le Pont perd les toms (ce que dit déjà `make_pont`),
+  et les remplissages de toms prennent le pad 7. Écoute en direct sans alerte.
+- Aucune clé `perc` ne reste dans `synthwave.json`. La clé `tom` est déjà gérée (deep_house, afro_house,
+  industrial_techno). Aucun test ne suppose la piste synthwave sur le pad 10.
+- Le test vérifie bien le rôle et le nom du pad, mais pas l'arrangement.

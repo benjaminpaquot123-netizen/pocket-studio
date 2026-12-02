@@ -97,6 +97,7 @@ class HumanLucasBugsTest : HumanTester("lucas-bugs") {
         tap(centerOf("mode_card_simple"), "Simple")
         act("attends 2")
         // ⋮ › « Aide et premiers pas » › « Revoir le guide des premiers pas ».
+        // MISC-07: Simple mode has no top ⋮ any more; this pixel still points at its old place.
         act("touche 543 43")
         tap(centerOf("tool_Aide"), "Aide et premiers pas")
         tap(reach("help_guide"), "Revoir le guide des premiers pas")

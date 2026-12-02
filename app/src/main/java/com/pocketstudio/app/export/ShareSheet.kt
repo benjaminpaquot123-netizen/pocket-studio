@@ -674,7 +674,7 @@ private fun MoreBelowHint(scroll: androidx.compose.foundation.ScrollState) {
             .padding(horizontal = 12.dp, vertical = 2.dp).testTag("share_more_below")
             // Its own words (« La suite », « Faire défiler ») say what it does, as a notice's sentence explains its
             // button (HelpAbout): no « ? » to add (ScreenScanTest census, HELP).
-            .semantics { set(com.pocketstudio.ui.HelpAbout, listOf("share_more_below")) },
+            .semantics { contentDescription = tr("La suite"); set(com.pocketstudio.ui.HelpAbout, listOf("share_more_below")) },
     )
 }
 

@@ -226,8 +226,9 @@ class HumanLucasBugsTest : HumanTester("lucas-bugs") {
 
     /**
      * Audit ultra tour 0 (seat a: « Des sons du pack « Roland TR-909, Roland Juno-106 · Roland Juno-106 » n'ont pas pu
-     * être lus »): a part's pack sound is named « Basse 1 · Roland Juno-106 », and the pack was added again. Boom bap
-     * takes its bass from its own pack: each pack is named once.
+     * être lus »): a part's pack sound is named « Basse 1 · Roland Juno-106 », and the pack was added again: each pack
+     * is named once. Since the November sound choices (recipe sources moved to the sel_* selection packs), boom bap no
+     * longer takes its bass from its own pack, so the message cites the drum sounds it still reads there (Kick 1).
      */
     @Test
     fun aPackIsNamedOnceWhenItsSoundsCannotBeRead() {
@@ -241,7 +242,8 @@ class HumanLucasBugsTest : HumanTester("lucas-bugs") {
         tap(reach("wizard_create_now"), "Créer tout de suite avec les choix conseillés")
         act("attends 3")
         val said = screenLines().joinToString("\n")
-        assertTrue(said, "pas pu être lu" in said && "Bass 1" in said)
+        assertTrue(said, "pas pu être lu" in said && "Kick 1" in said)
+        assertEquals(said, 1, said.split("« Boom bap »").size - 1)
         assertTrue(said, "Boom bap · Boom bap" !in said)
     }
 

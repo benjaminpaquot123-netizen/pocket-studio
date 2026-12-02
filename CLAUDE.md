@@ -31,9 +31,9 @@ Au début de chaque session, le chef d'orchestre (ou une discussion sans fiche) 
 - Tout changement de design validé s'applique partout dans l'appli (raccord sur tous les écrans), pas seulement là où il a été demandé.
 - Captures envoyées à Benjamin (maquettes, captures de PR, APK) : sans la pastille flottante de retours « ● REC · Noter · ⋯ » (il ne s'en sert pas). Le bouton REC du Live, lui, reste.
 
-## Chef d'orchestre (Benjamin, 2026-12-01 : « tu dois tjs avoir 5 discussions »)
+## Chef d'orchestre (Benjamin, 2026-12-01 : « tu dois tjs avoir 5 discussions » ; 2026-12-02 : « tu peux passer à 3 discussions, donc la principale et 2 autres »)
 Mesures et raisons : `docs/audits/ultra/PLAN-TOUR-10.md` § 8 ; erreurs et garde-fous : `docs/audits/ultra/ERREURS-PASSEES.md`.
-- Cinq discussions au travail, en Opus 5.5, ouvertes deux par deux (au-delà de deux machines neuves à la fois, Maven Central répond 429). Fable : seulement sur une discussion neuve à fiche courte, après l'accord de Benjamin, signalée en une ligne.
+- Deux discussions au travail en plus du chef (depuis le 2026-12-02 ; celles ouvertes avant finissent), en Opus 5.5, ouvertes deux par deux (au-delà de deux machines neuves à la fois, Maven Central répond 429). Fable : seulement sur une discussion neuve à fiche courte, après l'accord de Benjamin, signalée en une ligne.
 - Un fichier = un seul lot ouvert ; le tuto = un seul lot ; lots pleins (8 à 15 défauts d'une zone, pas de discussion pour moins de 6). File vide : rejeux automatiques, ou moins de cinq ; jamais une discussion vide.
 - La file est dans `docs/audits/ultra/EN-COURS.md` : discussions ouvertes (lot, branche, fichiers, état) et lots suivants. À chaque « fini », dans le même réveil : archiver, cocher, ouvrir le premier lot dont les fichiers sont libres (`scripts/bench/lots-ouverts.sh`). Avant d'ouvrir : `list_sessions(mine)`, pour ne rien ouvrir en double.
 - Fiche : dans le message d'ouverture, 40 lignes au plus (rôle, branche, défauts et phrases d'acceptation, fichiers exacts, fichiers interdits, tests de fin, outil open source existant si elle crée un outil). Aucun complément par message : hors liste = « bloqué », le chef réécrit la fiche.

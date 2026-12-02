@@ -36,6 +36,12 @@ object PackStore {
 
     fun dir(context: Context) = File(context.filesDir, "packs")
 
+    /** The assets folder of the styles' default sounds. */
+    const val DEFAULTS = "packs-defaut"
+
+    /** Tests: [copy] overrides whether the default sounds are copied (null: as the build says). */
+    internal fun resetDefaults(copy: Boolean?, forget: Boolean = true) = Unit
+
     fun installed(context: Context): List<PackManifest> =
         dir(context).listFiles()?.filter { it.isDirectory && PackManifest.safeName(it.name) }?.mapNotNull { d ->
             runCatching { SoundPacks.parseManifest(File(d, MANIFEST).readText()) }.getOrNull()?.takeIf { it.id == d.name }

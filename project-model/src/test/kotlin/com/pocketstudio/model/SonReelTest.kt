@@ -50,6 +50,7 @@ class SonReelTest {
         val all = real ?: standInPacks()
         val rows = mutableListOf<List<String>>()
         val changed = mutableSetOf<String>()
+        val defaults = sortedSetOf<String>()
         for (style in StarterWizard.STYLES) {
             for (part in parts) {
                 val none = StarterWizard.soundsFor(part, style).first()
@@ -92,7 +93,14 @@ class SonReelTest {
             }
             style.loop?.let { rows += listOf(style.id, "boucle", "-", "-", "pack", "${it.pack}/${it.sound}") }
             style.vocalSample?.let { rows += listOf(style.id, "voix", "plaits", StarterWizard.VOCAL_SOUND, "pack", it.replace(':', '/')) }
+            // The files the style plays by default (lot SONS-D-OFFICE): a voice or a loop named without its extension
+            // is the file the assistant resolves; a pack the catalogue does not have brings nothing.
+            for (ref in listOfNotNull(style.vocalSample, style.loop?.let { "${it.pack}:${it.sound}" })) {
+                PackRefs.resolve(ref, all)?.let { defaults += "${it.packId}/${it.sound.file}" }
+            }
         }
+        defaults += rows.filter { it[4] == "pack" && it[1] != "voix" && it[1] != "boucle" }.map { it[5] }
+            .filter { ref -> all.any { p -> p.id == ref.substringBefore('/') && p.sounds.any { it.file == ref.substringAfter('/') } } }
         val out = File("build/son-reel").apply { mkdirs() }
         File(out, "table.tsv").writeText(
             "style\trole\tmoteur_sans\tson_sans\tmoteur_avec\tson_avec\n" + rows.joinToString("\n") { it.joinToString("\t") } + "\n",
@@ -107,5 +115,31 @@ class SonReelTest {
         )
         File(out, "summary.txt").writeText("packs=${if (real != null) "reels:${real.size}" else "simules"}\nstyles=${StarterWizard.STYLES.size}\nchanged=${changed.size}\n${changed.sorted().joinToString(" ")}\n")
         assertEquals(37, StarterWizard.STYLES.size)
+        File(out, "default-sounds.txt").writeText(defaults.joinToString("\n") + "\n")
+        checkDefaultSounds(defaults, real)
+    }
+
+    /**
+     * The sounds the app carries (app/build.gradle.kts, default-sounds:begin … end, "<pack>/<file> <sha256>"):
+     * with the real packs, exactly what the styles play, file by file; without them (CI), packs the styles name.
+     */
+    private fun checkDefaultSounds(defaults: Set<String>, real: List<PackManifest>?) {
+        val lines = File("../app/build.gradle.kts").readLines()
+        val from = lines.indexOfFirst { it.trim() == "// default-sounds:begin" }
+        val to = lines.indexOfFirst { it.trim() == "// default-sounds:end" }
+        assertTrue("default-sounds block in app/build.gradle.kts", from in 0 until to)
+        val listed = lines.subList(from + 1, to).map { it.trim() }.filter { Regex("""^[a-z0-9_]+/[A-Za-z0-9_.-]+ [0-9a-f]{64}$""").matches(it) }
+            .associate { it.substringBefore(' ') to it.substringAfter(' ') }
+        assertTrue("the list holds the styles' sounds: ${listed.size}", listed.size >= 100)
+        val named = StarterWizard.STYLES.flatMap { s -> s.packs + s.kitSounds.values.map { it.substringBefore(':') } }.toSet()
+        val strangers = listed.keys.map { it.substringBefore('/') }.toSet() - named
+        assertTrue("packs no style names: $strangers", strangers.isEmpty())
+        if (real == null) return
+        assertEquals("app/build.gradle.kts default-sounds = what the styles play (build/son-reel/default-sounds.txt)", defaults, listed.keys)
+        val dir = File(System.getenv("SON_REEL_PACKS") ?: System.getProperty("SON_REEL_PACKS"))
+        for ((path, sha) in listed) {
+            val digest = java.security.MessageDigest.getInstance("SHA-256").digest(File(dir, path).readBytes()).joinToString("") { "%02x".format(it) }
+            assertEquals(path, sha, digest)
+        }
     }
 }

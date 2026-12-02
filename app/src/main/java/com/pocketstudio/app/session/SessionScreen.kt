@@ -413,9 +413,13 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
         // Tour 8, R (seat 3a #23): the part just added is brought into view whole too (on a small screen, the buttons
         // below brought into view pushed it above the top edge).
         val lastRow = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+        // How much of the last part is on the screen (Tour 11, G2c, below).
+        var lastShown by remember { mutableStateOf(0f) }
         ui.song.forEachIndexed { i, part ->
             PartRow(i, part, ui, actions, insertAfter = { inserting = it },
-                modifier = if (i == ui.song.lastIndex) Modifier.bringIntoViewRequester(lastRow) else Modifier)
+                modifier = if (i == ui.song.lastIndex) {
+                    Modifier.bringIntoViewRequester(lastRow).onGloballyPositioned { lastShown = it.boundsInRoot().height }
+                } else Modifier)
         }
         // Testers (lot « tuto 3 »): each part added pushes these buttons down (a row more above, the chords' strip).
         // Tour 9, D08 (~19 seats): bringing them back into view after a frame made the list jump. Now the screen scrolls
@@ -439,9 +443,12 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
                 anchor = null
                 // The buttons kept their place: bringing them into view again moved them off the finger (T3).
                 if (!compensated) runCatching { addRow.bringIntoView() }
+                // A no-op when both fit; otherwise the new part wins, the buttons start right under it. Tour 11, G2c
+                // (seat Cb, 161): not when the buttons were kept under the finger and the new part already shows: a tall
+                // new row (its − / + on a second line) brought in whole pushed them 47 px down, the next touch fell in the
+                // void. A part out of sight still wins (Tour 8, R).
+                if (!compensated || lastShown < 1f) runCatching { lastRow.bringIntoView() }
                 compensated = false
-                // A no-op when both fit; otherwise the new part wins, the buttons start right under it.
-                runCatching { lastRow.bringIntoView() }
             }
         }
         // F100: one title before and after an add (« à la fin » and its change read as a new list).

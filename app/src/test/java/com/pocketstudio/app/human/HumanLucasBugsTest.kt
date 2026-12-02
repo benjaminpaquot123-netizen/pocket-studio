@@ -99,7 +99,8 @@ class HumanLucasBugsTest : HumanTester("lucas-bugs") {
         act("attends 2")
         // ⋮ › « Aide et premiers pas » › « Revoir le guide des premiers pas ».
         // MISC-07: one ⋮ per screen; in Simple mode it is the thumb's bar's.
-        tap(centerOf(compose.oneMore()), "⋮")
+        val more = compose.oneMore()
+        tap(centerOf(more), "the ⋮ ($more)")
         tap(centerOf("tool_Aide"), "Aide et premiers pas")
         tap(reach("help_guide"), "Revoir le guide des premiers pas")
         assertNotNull("no welcome guide", centerOfText("Bienvenue dans BenStudio"))

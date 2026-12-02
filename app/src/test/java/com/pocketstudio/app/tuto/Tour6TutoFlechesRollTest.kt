@@ -111,9 +111,11 @@ class Tour6TutoFlechesRollTest {
         await("« Étape suivante », unfolded") { has("tuto_next_big") }
         compose.onNodeWithTag("tuto_next_big", useUnmergedTree = true).performClick()
         settle()
-        // Tour 7: « bass_2 » opens on its panel, whose main button is the copy (« Copier »): the user's touch there.
-        await("« Copier » on the panel of « bass_2 »") { has("tuto_need") && TutoHints.copy != null }
-        compose.onNodeWithTag("tuto_need", useUnmergedTree = true).performClick()
+        // Tour 7: « bass_2 » opens with the copy (« Copier »): the user's touch there. Tour 11, N6: one « Copier » on the
+        // screen, the roll's beside the motif (the panel's when the roll is not in sight).
+        await("« Copier » for « bass_2 »") { (has("tuto_need") || has("tuto_roll_copy")) && TutoHints.copy != null }
+        val copy = if (has("tuto_roll_copy")) "tuto_roll_copy" else "tuto_need"
+        compose.onNodeWithTag(copy, useUnmergedTree = true).performClick()
         await("the roll of « bass_2 »") { rollShown() }
         await("the notes to write after the copy") { rollShown() && !has("tuto_roll_copy") && leftNotes().isNotEmpty() }
         settle()

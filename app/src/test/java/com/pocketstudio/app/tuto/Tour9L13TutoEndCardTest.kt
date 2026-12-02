@@ -115,6 +115,27 @@ class Tour9L13TutoEndCardTest {
         assertTrue("${wrong.size} wrong:\n" + wrong.take(30).joinToString("\n"), wrong.isEmpty())
     }
 
+    /** Tour 10, REVENIR (rest of L13): with no step left (« Bravo »), « Revenir à l'étape » is not there, at any size. */
+    @Test
+    @Config(qualifiers = "w360dp-h780dp")
+    fun backToTheStepIsGoneWhenNoStepIsLeft() {
+        val wrong = ArrayList<String>()
+        show()
+        for (l in listOf(Lang.FR, Lang.DE)) for (s in listOf(1f, 2f)) for (n in listOf(0, 1)) {
+            I18n.lang = l
+            lang = l
+            scale = s
+            leftCount = n
+            compose.waitForIdle()
+            val where = "${l.code} ${(s * 100).toInt()} % $n left"
+            val back = node("tuto_end_back") != null
+            if (n == 0 && back) wrong += "$where: « Revenir à l'étape » with no step left"
+            if (n == 0 && node("tuto_finished") == null) wrong += "$where: no « Bravo »"
+            if (n > 0 && !back) wrong += "$where: no « Revenir à l'étape » with a step left"
+        }
+        assertTrue("${wrong.size} wrong:\n" + wrong.joinToString("\n"), wrong.isEmpty())
+    }
+
     @Test
     @Config(qualifiers = "w360dp-h780dp")
     fun theStepsLeftAreAllThereEachOneTouchAway() {

@@ -393,7 +393,7 @@
       "steps": [
         {
           "id": "toms",
-          "text": "À toi : fin de la Montée, pad « Tom médium » : touche les 4 cases de l'avant-dernier temps.",
+          "text": "À toi : fin de la Montée, pad « Tom médium » : touche les 2 cases encore vides de l'avant-dernier temps.",
           "textPro": "À toi : un fill de toms 909 sur l'avant-dernier temps de la Montée, juste avant le temps de silence.",
           "check": "fill",
           "spot": "rhythm.pattern",

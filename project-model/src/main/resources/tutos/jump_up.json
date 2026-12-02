@@ -46,7 +46,7 @@
         {
           "id": "ready",
           "text": "Avant de commencer : sur un pad, « FX » veut dire qu'un effet y est déjà posé (il rend le son plus percutant), « G 30 » ou « D 45 » que le son est placé un peu à gauche ou à droite. Tout est prêt : tu n'as rien à régler.",
-          "textPro": "Déjà prêt pour toi, pour que ça sonne jump up tout de suite : le kit « Drum & bass » (sous les pads) ; des effets sur plusieurs pads (le badge « FX » : par exemple un compresseur et une saturation sur le kick et la caisse claire) ; compresseur, saturation et clipper sur la tranche « Batterie » ; des pads placés à gauche ou à droite (« G 30 », « D 45 »). Chaque piste que tu créeras arrivera avec son son conseillé. « Acid 303 », « Voix » et « Remix » sont dans tout projet : le tuto ne s'en sert pas.",
+          "textPro": "Déjà prêt pour sonner jump up : le kit « Drum & bass » ; des effets sur des pads (« FX ») ; compresseur, saturation et clipper sur « Batterie » ; des pads à gauche ou à droite (« G 30 », « D 45 »). Tes pistes auront leur son conseillé. « Acid 303 », « Voix » et « Remix » ne servent pas ici.",
           "check": "manual"
         },
         {
@@ -160,7 +160,7 @@
         {
           "id": "bass_do",
           "text": "À toi : touche les notes en pointillé de la mesure 1 : elles tombent avec le kick.",
-          "textPro": "À toi : crée la piste Basse (son « Basse growl », et sur sa tranche l'effet « Growl » : distorsion et OTT). Écris la mesure 1 dans le piano roll (les notes en pointillé : Fa, avec un saut d'octave), « Copier sur les mesures suivantes » (mesures 2 et 3), puis la mesure 4 (Sol♭, La♭, Do : la basse suit l'accord et remonte vers Fa), et « Copier » : 8 mesures.",
+          "textPro": "À toi : crée la piste Basse (son « Basse growl », effet « Growl » sur sa tranche). Dans le piano roll, écris la mesure 1 (notes en pointillé : Fa, saut d'octave), « Copier sur les mesures suivantes » (2 et 3), puis la mesure 4 (Sol♭, La♭, Do : on remonte vers Fa), et « Copier » : 8 mesures.",
           "check": "notes:bass",
           "length": 16,
           "spot": "notes.track",
@@ -640,7 +640,7 @@
         {
           "id": "formats",
           "levels": "p",
-          "text": "WAV pour un DJ (la qualité studio), M4A pour tes amis (un fichier léger), pistes séparées pour un remix.",
+          "text": "WAV pour un DJ (la qualité studio), M4A pour tes amis (un fichier léger).",
           "check": "manual"
         },
         {

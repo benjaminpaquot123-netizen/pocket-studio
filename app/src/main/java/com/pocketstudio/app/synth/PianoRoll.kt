@@ -1687,9 +1687,11 @@ private fun TutoNotesLeft(
         if (!stacked && go) goLabel()
         if (copy != null) {
             androidx.compose.material3.Button(
-                onClick = copy, modifier = Modifier.heightIn(min = 40.dp).testTag("tuto_roll_copy"),
+                onClick = copy, modifier = Modifier.heightIn(min = 40.dp).testTag("tuto_roll_copy").then(com.pocketstudio.app.tuto.copyInSight()),
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp),
-            ) { Text(tr("Copier"), maxLines = 1, softWrap = false) }
+            ) {
+                Text(tr("Copier"), maxLines = 1, softWrap = false)
+            }
         }
     }
 }

@@ -434,7 +434,7 @@
         {
           "id": "fill",
           "text": "À toi : dernière mesure, pad des timbales : touche 3 cases à la suite juste avant le dernier temps.",
-          "textPro": "À toi : dans la partie « Pré-refrain », dernière mesure, pad des timbales : touche 3 cases à la suite juste avant le dernier temps, un roulement.",
+          "textPro": "À toi : dans la partie « Pré-refrain », dernière mesure, pad des timbales : touche 2 cases à la suite juste avant le dernier temps, un roulement.",
           "check": "fill",
           "spot": "rhythm.pattern",
           "target": "perc",

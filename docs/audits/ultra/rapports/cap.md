@@ -22,3 +22,9 @@ Vérification finale : verify Roborazzi + tests des 10 classes (Nav, Tour6, Remi
 ## Ce qu'on voit dans les nouvelles images (choix de l'appli, pas du lot)
 - Petite flèche « › » au bord des rangées qui défilent ; « projet » devient « morceau » ; titre du morceau en entier dans la barre du haut ; accents verts passés à l'orange ; accueil sombre.
 - À noter pour le design : « Acid 303 » passe sur deux lignes dans la barre du Live (live_tempo_banner, live_cell_copy, live_first_loop, live_grid_b) ; top_bar à la largeur la plus étroite : le nom du morceau disparaît, il ne reste qu'une coche sur le dossier ; en-tête du Guide sur deux lignes à 130 % (déjà avant) ; en turc à 130 %, le bouton annuler sort de la barre du haut.
+
+## Relecture neuve (sous-agent à l'aveugle) : rien de bloquant
+- BANC-1/2 : corrigés dans le banc de test, pas dans l'appli (le fond blanc venait du banc). Le contrôle du pixel de coin reste faible : il ne lit ni MainActivity ni windowBackground. Ne pas dire « corrigé côté appli ».
+- BANC-3 : le nouveau contrôle (aucun « INSTRUMENT_ » à l'écran) lit les noms écrits par le test. Le chemin réel, de l'index des packs aux noms, n'est pas couvert.
+- CAP-INSTAB : `press()` (action OnClick) ne sert qu'aux captures des pages. Ces captures ne prouvent plus que l'onglet est atteignable au doigt sous une surcouche ; d'autres tests le touchent au doigt.
+- Pas de code de débogage oublié, pas d'import inutile ; aucun fichier de l'appli touché.

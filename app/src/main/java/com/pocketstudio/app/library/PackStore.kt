@@ -39,13 +39,65 @@ object PackStore {
     /** The assets folder of the styles' default sounds. */
     const val DEFAULTS = "packs-defaut"
 
-    /** Tests: [copy] overrides whether the default sounds are copied (null: as the build says). */
-    internal fun resetDefaults(copy: Boolean?, forget: Boolean = true) = Unit
+    @Volatile private var defaultsChecked = false
+    @Volatile private var defaultsForced: Boolean? = null
 
-    fun installed(context: Context): List<PackManifest> =
-        dir(context).listFiles()?.filter { it.isDirectory && PackManifest.safeName(it.name) }?.mapNotNull { d ->
+    /** Tests: [copy] overrides whether the default sounds are copied (null: as the build says); [forget] drops the mark. */
+    internal fun resetDefaults(copy: Boolean?, forget: Boolean = true) {
+        defaultsForced = copy
+        defaultsChecked = false
+        if (forget) runCatching { appDir?.listFiles()?.filter { it.name.startsWith(DEFAULTS_MARK) }?.forEach { it.delete() } }
+    }
+
+    @Volatile private var appDir: File? = null
+    private const val DEFAULTS_MARK = ".defaut-"
+
+    /**
+     * Lot SONS-D-OFFICE: the sounds each style plays by default come with the app (assets [DEFAULTS]/<pack>/, version 0
+     * so the whole pack stays offered). Copied once per list of sounds: a pack already there (downloaded) is never
+     * touched, and one the user deleted stays deleted until the app brings another list. JVM tests: only when the
+     * build asks (ps.defaultSounds, the benches) or a test does.
+     */
+    @Synchronized
+    private fun copyDefaults(context: Context) {
+        if (defaultsChecked) return
+        defaultsChecked = true
+        val root = dir(context)
+        appDir = root
+        val robolectric = android.os.Build.FINGERPRINT == "robolectric"
+        if (!(defaultsForced ?: (!robolectric || System.getProperty("ps.defaultSounds") == "1"))) return
+        runCatching {
+            val assets = context.assets
+            val index = assets.open("$DEFAULTS/index.txt").use { it.readBytes() }
+            val mark = File(root, DEFAULTS_MARK + java.security.MessageDigest.getInstance("SHA-256").digest(index)
+                .take(8).joinToString("") { "%02x".format(it) })
+            if (mark.exists()) return
+            root.mkdirs()
+            val files = String(index).lines().mapNotNull { it.substringBefore(' ').takeIf { p -> '/' in p } }.groupBy({ it.substringBefore('/') }, { it.substringAfter('/') })
+            for ((id, names) in files) {
+                if (!PackManifest.safeName(id) || File(root, id).exists()) continue
+                val part = File(root, "$id.part").apply { deleteRecursively(); mkdirs() }
+                try {
+                    for (name in names + MANIFEST) {
+                        if (!PackManifest.safeName(name)) continue
+                        assets.open("$DEFAULTS/$id/$name").use { input -> File(part, name).outputStream().use { input.copyTo(it) } }
+                    }
+                    if (!part.renameTo(File(root, id))) part.deleteRecursively()
+                } catch (e: IOException) {
+                    part.deleteRecursively()
+                }
+            }
+            root.listFiles()?.filter { it.name.startsWith(DEFAULTS_MARK) }?.forEach { it.delete() }
+            mark.createNewFile()
+        }
+    }
+
+    fun installed(context: Context): List<PackManifest> {
+        copyDefaults(context)
+        return dir(context).listFiles()?.filter { it.isDirectory && PackManifest.safeName(it.name) }?.mapNotNull { d ->
             runCatching { SoundPacks.parseManifest(File(d, MANIFEST).readText()) }.getOrNull()?.takeIf { it.id == d.name }
         }?.sortedBy { it.name }.orEmpty()
+    }
 
     fun file(context: Context, packId: String, sound: PackSound) = File(File(dir(context), packId), sound.file)
 

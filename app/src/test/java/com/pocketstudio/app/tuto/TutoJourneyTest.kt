@@ -157,6 +157,11 @@ class TutoJourneyTest(private val style: String, private val level: TutoLevel, p
     private fun unfold() {
         if (has("tuto_folded_text") || has("tuto_next_folded") || has("tuto_need_folded") || has("tuto_chapter_end_folded")) click("tuto_fold")
         await("unfolded") { has("tuto_prev") }
+        // Tour 11, G1: over the roll's dotted notes, as over the grid's cells, it opens squeezed first; « Déplier » again.
+        if (has("tuto_compact") && !has("tuto_text")) {
+            click("tuto_fold")
+            await("unfolded whole") { has("tuto_text") }
+        }
     }
 
     private fun closeSheet() {
@@ -209,6 +214,8 @@ class TutoJourneyTest(private val style: String, private val level: TutoLevel, p
             }
             val start = p()
             val depth = h.vm.session.undoDepth
+            // Tour 11, G1: over the roll's dotted notes the panel arrives squeezed (as over the cells): read whole first.
+            if (has("tuto_compact") && !has("tuto_text")) unfold()
             // « Montre-moi »: shown, then taken back; never ticks, never in « Annuler ».
             // The share: only the app sees the song go out (no « Montre-moi » can share it).
             if (!has("tuto_show") && !s.manual && !s.listening && !s.check.startsWith("changed:synth") && s.check != "shared") noDemo += s.id

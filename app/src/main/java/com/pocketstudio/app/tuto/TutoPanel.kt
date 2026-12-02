@@ -851,9 +851,7 @@ fun TutoPanel(
                     } else fold()
                 }
                 // Squeezed, the step's buttons stay (« Je le fais » first): the user still acts from here.
-                // Tour 11 (G7, techno ch. 3 at 200 %, 360 dp): squeezed over the cells, « Y aller » (it only rings the grid
-                // already in sight) took the room of their row; the cells are touched where they are.
-                if (squeezed) ActionBar(ui, canShow, actions, mine, minePlaying, mineFirst, few = true, copyOnScreen = copyOnScreen, goInSight = (TutoHints.gridInSight && TutoHints.cells?.second?.isNotEmpty() == true) || (TutoHints.rollInSight && TutoHints.notes?.second?.isNotEmpty() == true))
+                if (squeezed) ActionBar(ui, canShow, actions, mine, minePlaying, mineFirst, few = true, copyOnScreen = copyOnScreen)
                 return@Column
             }
             if (shedAt < 1 && cellShed < 2) Row(verticalAlignment = Alignment.CenterVertically) {
@@ -904,9 +902,7 @@ fun TutoPanel(
                 // school icon's 30): a longer word (« Hoofdstukken », 130 %) a little smaller, never wider.
                 Column(
                     Modifier.heightIn(min = 48.dp).widthIn(min = 48.dp, max = CHAPTERS_WIDTH).clip(RoundedCornerShape(10.dp))
-                        // Tour 11 (G7): a step reached from the chapters starts with its cells' room again (it was let open
-                        // whole by « Déplier » before: arriving, no cell of the grid in sight).
-                        .clickable(onClickLabel = tr("Chapitres"), role = androidx.compose.ui.semantics.Role.Button, onClick = { cellLetOpen = false; actions.chapters() })
+                        .clickable(onClickLabel = tr("Chapitres"), role = androidx.compose.ui.semantics.Role.Button, onClick = actions.chapters)
                         .padding(horizontal = 2.dp).testTag("tuto_chapters"),
                     horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
                 ) {

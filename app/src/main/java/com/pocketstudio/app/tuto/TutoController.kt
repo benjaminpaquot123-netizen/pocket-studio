@@ -655,9 +655,6 @@ class TutoController(
         // Tour 9, F033: it takes the user there and leaves the gesture to them (it made the send, the insert or the
         // curve itself and the step ticked with nothing done); « Montre-moi » shows it, the user does it.
         _ui.value = u.copy(bravo = false, open = false)
-        // Tour 11 (G2, seat Bd): the next step opened the panel again over the grid (+134 px, the cells moved under the
-        // finger): this fold holds for the next steps, as the user's does, until the panel is opened again.
-        userFolded = true
     }
 
     /** The step's main button ([TutoUi.need]): what it needs, made in one undo step, then its screen. */
@@ -691,10 +688,7 @@ class TutoController(
         // Still to do there (the notes to touch, the cells of the second bar): the panel folds out of the way.
         // Testers (lot « tuto 5 »): not when its next button is the next thing to do (« Copier », then « Copier une
         // octave plus bas »): it stays open, the button in sight (it folded after each one, a touch lost each time).
-        if (!TutoPlay.done(step, p, t, base()) && TutoPlay.button(step, p, t, base(), u.progress.level) == null) {
-            _ui.value = _ui.value?.copy(open = false)
-            userFolded = true // Tour 11 (G2): held for the next steps, as « Je le fais »'s fold.
-        }
+        if (!TutoPlay.done(step, p, t, base()) && TutoPlay.button(step, p, t, base(), u.progress.level) == null) _ui.value = _ui.value?.copy(open = false)
         look()
     }
 

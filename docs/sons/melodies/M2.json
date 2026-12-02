@@ -1,0 +1,306 @@
+{
+ "lot": "M2",
+ "d_abord": [
+  "trap",
+  "drill",
+  "grime"
+ ],
+ "styles": {
+  "boom_bap": {
+   "avant": {},
+   "a": {
+    "sound": "pack:sel_boom_bap:pluck",
+    "piste": 2,
+    "etiquette": "pluck boom bap",
+    "mesures": {
+     "candidat": "c1",
+     "lufs_ecart_avant": 0.1,
+     "cotes_sur_centre": 0.258,
+     "cotes_sur_centre_avant": 0.275,
+     "ecart_timbre_db": 2.54,
+     "alertes": []
+    },
+    "integrer": "recette : lead.sound = son du pack de sélection ; à vérifier d'abord : dans le banc, ce genre joue toujours le même échantillon, quel que soit le pack nommé"
+   },
+   "b": {
+    "sound": "Piano électrique",
+    "piste": 5,
+    "etiquette": "piano électrique bande",
+    "fx": [
+     {
+      "preset": "lofi_tape",
+      "reverb": 0.2
+     }
+    ],
+    "mesures": {
+     "candidat": "c3",
+     "lufs_ecart_avant": 0.0,
+     "cotes_sur_centre": 0.268,
+     "cotes_sur_centre_avant": 0.275,
+     "ecart_timbre_db": 0.26,
+     "alertes": []
+    },
+    "integrer": "recette : lead.sound = ce son du synthé maison, et les fx de la mélodie remplacés par ceux-ci (déjà écrits par les recettes)"
+   }
+  },
+  "trap": {
+   "avant": {},
+   "a": {
+    "sound": "Basse pincée",
+    "piste": 1,
+    "etiquette": "corde pincée",
+    "mesures": {
+     "candidat": "c1",
+     "lufs_ecart_avant": 0.1,
+     "cotes_sur_centre": 0.342,
+     "cotes_sur_centre_avant": 0.337,
+     "ecart_timbre_db": 6.85,
+     "alertes": []
+    },
+    "integrer": "recette : lead.sound = ce son Plaits (rien d'autre à installer)"
+   },
+   "b": {
+    "sound": "Lead",
+    "piste": 5,
+    "etiquette": "lead lointain",
+    "fx": [
+     {
+      "preset": "far_away",
+      "reverb": 0.3
+     }
+    ],
+    "mesures": {
+     "candidat": "c4",
+     "lufs_ecart_avant": 0.4,
+     "cotes_sur_centre": 0.54,
+     "cotes_sur_centre_avant": 0.337,
+     "ecart_timbre_db": 10.12,
+     "alertes": []
+    },
+    "integrer": "recette : lead.sound = ce son du synthé maison, et les fx de la mélodie remplacés par ceux-ci (déjà écrits par les recettes)"
+   }
+  },
+  "drill": {
+   "avant": {},
+   "a": {
+    "sound": "Basse FM",
+    "piste": 1,
+    "etiquette": "FM grave",
+    "mesures": {
+     "candidat": "c2",
+     "lufs_ecart_avant": -0.4,
+     "cotes_sur_centre": 0.446,
+     "cotes_sur_centre_avant": 0.359,
+     "ecart_timbre_db": 2.38,
+     "alertes": []
+    },
+    "integrer": "recette : lead.sound = ce son Plaits (rien d'autre à installer)"
+   },
+   "b": {
+    "sound": "Orgue",
+    "piste": 5,
+    "etiquette": "orgue cathédrale",
+    "fx": [
+     {
+      "preset": "cathedral"
+     }
+    ],
+    "mesures": {
+     "candidat": "c4",
+     "lufs_ecart_avant": 0.0,
+     "cotes_sur_centre": 0.432,
+     "cotes_sur_centre_avant": 0.359,
+     "ecart_timbre_db": 2.05,
+     "alertes": []
+    },
+    "integrer": "recette : lead.sound = ce son du synthé maison, et les fx de la mélodie remplacés par ceux-ci (déjà écrits par les recettes)"
+   }
+  },
+  "lofi": {
+   "avant": {},
+   "a": {
+    "sound": "Basse analogique",
+    "piste": 1,
+    "etiquette": "analogique ronde",
+    "mesures": {
+     "candidat": "c2",
+     "lufs_ecart_avant": -0.7,
+     "cotes_sur_centre": 0.327,
+     "cotes_sur_centre_avant": 0.24,
+     "ecart_timbre_db": 3.07,
+     "alertes": []
+    },
+    "integrer": "recette : lead.sound = ce son Plaits (rien d'autre à installer)"
+   },
+   "b": {
+    "sound": "Piano électrique",
+    "piste": 5,
+    "etiquette": "piano vinyle",
+    "fx": [
+     {
+      "preset": "warm_vinyl",
+      "reverb": 0.35,
+      "delay": 0.2
+     }
+    ],
+    "mesures": {
+     "candidat": "c3",
+     "lufs_ecart_avant": -0.1,
+     "cotes_sur_centre": 0.226,
+     "cotes_sur_centre_avant": 0.24,
+     "ecart_timbre_db": 1.66,
+     "alertes": []
+    },
+    "integrer": "recette : lead.sound = ce son du synthé maison, et les fx de la mélodie remplacés par ceux-ci (déjà écrits par les recettes)"
+   }
+  },
+  "phonk": {
+   "avant": {},
+   "a": {
+    "sound": "Voix robot",
+    "piste": 1,
+    "etiquette": "voix robot sale",
+    "mesures": {
+     "candidat": "c1",
+     "lufs_ecart_avant": 0.0,
+     "cotes_sur_centre": 0.559,
+     "cotes_sur_centre_avant": 0.496,
+     "ecart_timbre_db": 1.37,
+     "alertes": []
+    },
+    "integrer": "recette : lead.sound = ce son Plaits (rien d'autre à installer)"
+   },
+   "b": {
+    "sound": "Lead carré",
+    "piste": 5,
+    "etiquette": "carré écrasé",
+    "fx": [
+     {
+      "preset": "crunch",
+      "reverb": 0.2
+     }
+    ],
+    "mesures": {
+     "candidat": "c4",
+     "lufs_ecart_avant": 0.0,
+     "cotes_sur_centre": 0.515,
+     "cotes_sur_centre_avant": 0.496,
+     "ecart_timbre_db": 0.56,
+     "alertes": []
+    },
+    "integrer": "recette : lead.sound = ce son du synthé maison, et les fx de la mélodie remplacés par ceux-ci (déjà écrits par les recettes)"
+   }
+  },
+  "grime": {
+   "avant": {},
+   "a": {
+    "sound": "pack:sel_drill:pluck",
+    "piste": 2,
+    "etiquette": "pluck drill",
+    "mesures": {
+     "candidat": "c1",
+     "lufs_ecart_avant": 0.7,
+     "cotes_sur_centre": 0.178,
+     "cotes_sur_centre_avant": 0.348,
+     "ecart_timbre_db": 6.82,
+     "alertes": []
+    },
+    "integrer": "recette : lead.sound = son du pack de sélection ; à vérifier d'abord : dans le banc, ce genre joue toujours le même échantillon, quel que soit le pack nommé"
+   },
+   "b": {
+    "sound": "Supersaw",
+    "piste": 5,
+    "etiquette": "supersaw pièce",
+    "fx": [
+     {
+      "preset": "small_room",
+      "delay": 0.2
+     }
+    ],
+    "mesures": {
+     "candidat": "c3",
+     "lufs_ecart_avant": 0.4,
+     "cotes_sur_centre": 0.342,
+     "cotes_sur_centre_avant": 0.348,
+     "ecart_timbre_db": 3.53,
+     "alertes": []
+    },
+    "integrer": "recette : lead.sound = ce son du synthé maison, et les fx de la mélodie remplacés par ceux-ci (déjà écrits par les recettes)"
+   }
+  },
+  "reggaeton": {
+   "avant": {},
+   "a": {
+    "sound": "pack:sel_edm:keys",
+    "piste": 2,
+    "etiquette": "keys edm",
+    "mesures": {
+     "candidat": "c1",
+     "lufs_ecart_avant": 0.4,
+     "cotes_sur_centre": 0.14,
+     "cotes_sur_centre_avant": 0.162,
+     "ecart_timbre_db": 2.59,
+     "alertes": []
+    },
+    "integrer": "recette : lead.sound = son du pack de sélection ; à vérifier d'abord : dans le banc, ce genre joue toujours le même échantillon, quel que soit le pack nommé"
+   },
+   "b": {
+    "sound": "Arpège",
+    "piste": 5,
+    "etiquette": "arpège ping-pong",
+    "fx": [
+     {
+      "preset": "pluck_pingpong"
+     }
+    ],
+    "mesures": {
+     "candidat": "c3",
+     "lufs_ecart_avant": 0.0,
+     "cotes_sur_centre": 0.196,
+     "cotes_sur_centre_avant": 0.162,
+     "ecart_timbre_db": 0.61,
+     "alertes": []
+    },
+    "integrer": "recette : lead.sound = ce son du synthé maison, et les fx de la mélodie remplacés par ceux-ci (déjà écrits par les recettes)"
+   }
+  },
+  "afrobeats": {
+   "avant": {},
+   "a": {
+    "sound": "pack:sel_pop:stab",
+    "piste": 2,
+    "etiquette": "stab pop",
+    "mesures": {
+     "candidat": "c1",
+     "lufs_ecart_avant": -0.2,
+     "cotes_sur_centre": 0.235,
+     "cotes_sur_centre_avant": 0.297,
+     "ecart_timbre_db": 4.29,
+     "alertes": []
+    },
+    "integrer": "recette : lead.sound = son du pack de sélection ; à vérifier d'abord : dans le banc, ce genre joue toujours le même échantillon, quel que soit le pack nommé"
+   },
+   "b": {
+    "sound": "Piano électrique",
+    "piste": 5,
+    "etiquette": "piano brillant",
+    "fx": [
+     {
+      "preset": "bright",
+      "reverb": 0.2,
+      "delay": 0.15
+     }
+    ],
+    "mesures": {
+     "candidat": "c4",
+     "lufs_ecart_avant": -0.1,
+     "cotes_sur_centre": 0.336,
+     "cotes_sur_centre_avant": 0.297,
+     "ecart_timbre_db": 2.78,
+     "alertes": []
+    },
+    "integrer": "recette : lead.sound = ce son du synthé maison, et les fx de la mélodie remplacés par ceux-ci (déjà écrits par les recettes)"
+   }
+  }
+ }
+}

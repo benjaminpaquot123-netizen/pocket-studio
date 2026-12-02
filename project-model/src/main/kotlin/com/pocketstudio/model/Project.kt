@@ -907,7 +907,7 @@ private fun Project.withNewKick(): Project {
     val voiced = if (ownKick) this else copy(padVoices = padVoices + (lane to NEW_KICK))
     if (mixer.sidechainKey >= 0 || mixer.musicBus != null) return voiced
     val members = setOf(ACID_CHANNEL) + (0 until InstrumentTrack.MAX).map(InstrumentTrack::mixerChannel)
-    val bus = MusicBus(members = members, depth = NEW_DUCK_DEPTH, lowDepth = NEW_DUCK_LOW).sanitized()
+    val bus = MusicBus(members = members, depth = NEW_DUCK_DEPTH, lowDepth = NEW_DUCK_LOW, release = NEW_DUCK_RELEASE).sanitized()
     return voiced.copy(mixer = voiced.mixer.copy(sidechainKey = Mixer.padChannel(lane), musicBus = bus))
 }
 
@@ -917,8 +917,11 @@ private val NEW_KICK = PadVoice(
     mapOf(PadVoice.SAMPLE to PadVoice.FREE_SDBKIT.toFloat(), PadVoice.PITCH to 0f, PadVoice.GAIN to 0.944f),
 ).sanitized()
 private const val ACID_CHANNEL = 1
-private const val NEW_DUCK_DEPTH = 0.2f
-private const val NEW_DUCK_LOW = 0.6f
+// Measured on the reference song in « Club » (kick_punch.sh): 0.2/0.6/0.35 lifted the kick 2.72 dB,
+// these 4.67 dB at the same loudness (the lows give way under each kick, back up in about 435 ms).
+private const val NEW_DUCK_DEPTH = 0.3f
+private const val NEW_DUCK_LOW = 1.0f
+private const val NEW_DUCK_RELEASE = 0.7f
 
 /** Something on the strip changes the sound (a pad's strip is only used then). */
 fun Channel.hasOwnFx(): Boolean =

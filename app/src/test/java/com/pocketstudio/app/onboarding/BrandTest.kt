@@ -12,7 +12,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.performScrollTo
@@ -368,6 +371,9 @@ class BrandTest {
         compose.setContent { PocketStudioTheme { WelcomeScreen(WelcomeActions()) } }
         compose.onNodeWithTag("welcome_brand").assertExists()
         compose.onNodeWithTag("lang_button").assertTextContains("Français", substring = true)
+        // Tour 10, BANC-1: the welcome is drawn on the app's background, as MainActivity shows it (not white on white).
+        val image = compose.onRoot().captureToImage().asAndroidBitmap()
+        assertEquals("the welcome's corner is the theme's background", com.pocketstudio.ui.Palettes.Studio.background.toArgb(), image.getPixel(1, image.height - 2))
         shot("welcome")
     }
 }

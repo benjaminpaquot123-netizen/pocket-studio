@@ -66,9 +66,9 @@ internal fun PageRow(ui: PadLiveUi, actions: PadLiveActions) {
         val compact = maxWidth < 380.dp
         // Narrower (most phones, since the row's « ? »): « Défi » goes under its star, the pack keeps its name.
         val tiny = maxWidth < 420.dp
-        // The lying phone's side column (about 250 dp): pages, « ? » and the challenge with its word did not fit on one line
+        // The lying phone's side column (about 280 dp; a 320 dp portrait phone leaves 296 dp and keeps one line): pages, « ? » and the challenge with its word did not fit on one line
         // (« Uitdaging » lost its line in Dutch): pages and « ? » on top, the pack and « Défi » under them.
-        val narrow = maxWidth < 300.dp
+        val narrow = maxWidth < 290.dp
         val pages: @Composable () -> Unit = {
             Row(Modifier.clip(RoundedCornerShape(14.dp)).background(Neon.Surface).padding(4.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                 PadLive.PAGE_NAMES.forEachIndexed { page, letter ->

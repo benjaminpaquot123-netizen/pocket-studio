@@ -4,7 +4,7 @@
 
 > **TOUR 10 LANCÉ (2026-12-01 11 h 10)** : plan docs/audits/ultra/PLAN-TOUR-10.md rangé (42a5c00e2), règles du chef collées dans CLAUDE.md. Discussions : L5 banc-CI session_014RxrDJuWTfJ7qUWHb6FZPr (eq/tour-10-l5), L1 son-sortie session_014RxrDNydsaNRiu5YHVqygL (eq/tour-10-l1), testeurs tuto/son/écrans (eq/test-*-10). En vérification : eq/paquet-tuto-2 (CI 663), eq/paquet-kicks-libres ebaaa6291. À garder : session_014RxrDLDG62Zmjyucpqb6xk (kicks, attend « reçu »). File : L2, L3, L4 (dès qu'un testeur finit), A2, L6 (après paquet-tuto), L7 (après P1).
 
-> **PAQUET RESTES2 ENTRÉ (2026-12-02 04 h 50)** : mo11 (Uitdaging entier dans la colonne du Live couché) et MISC-07 (test du guide d'accueil passe par ⋮ de la barre du pouce) ; CI 46797934809 verte sur fc58edcc4.
+> **PAQUET RESTES2 ENTRÉ (2026-12-02 04 h 23)** : mo11 (Uitdaging entier dans la colonne du Live couché) et MISC-07 (test du guide d'accueil passe par ⋮ de la barre du pouce) ; CI 46797934809 verte sur fc58edcc4.
 
 > **PAQUET T2 ENTRÉ (2026-12-02 02 h 18)** : tuto T2 (D16, HT-FIN, FIN-1 à FIN-4, #116, N6, JT-1 ; 5 non reproduits ; F060r bloqué), CI 46781144780 verte sur 3c0e8f247.
 

@@ -11,6 +11,7 @@
 > **14 h 25 · ARRÊT DEMANDÉ** (Benjamin) : plus de lot neuf. Finir L6, L7, AIDE p1, PROJETS, PLACE p2 et les paquets, puis BenStudio Test (scénarios neufs + contrôle des correctifs).
 > **14 h 22** : T10-MOTS fini a8029c26 (coût non relevé : session archivée sans compteur) → paquet P2b avec L4 (c5b673d1b, CI relancée). Restes MOTS : noms de pads en hindi (figés par tuto_*.json → L6 ou après), « Partager le projet (.zip) » ShareSheet.kt:586,591 et « l'export » GuideParcours.kt:230 → T10-SUITE-L4, « projet » dans 9 fichiers (rapport mots.md) → lot suivant. Ouvert : T10-PLACE partie 2 session_014RxrDM9W9bih26fdELsVz2 (eq/tour-10-place2 depuis eq/paquet-ecrans ; mo30 sans Remix, T8, T10 sans Remix, T13, A4-L6, F131-reste, MISC-24). Au travail : L6, L7, T10-AIDE p1, T10-PROJETS, T10-PLACE p2.
 > **14 h 20** : T10-PLACE partie 1 fini f03bd3b4 (8,36 $), ajouté au paquet écrans (CI relancée sur b0da83615). Ouvert : T10-PROJETS session_014RxrDLjyHkR1frz3ygkggS (eq/tour-10-projets : p5, ScenariosVraisEcransTest, plantage Nightly 20 dispose, 3 captures instables, mo17). P2b reconstruit sur l'intégration (6548100ac), CI relancée.
+- 04 h 25 : RESTES2 entré (9bfec50cd). Ouvert : lot CAP session_014RxrDMf5t23zFYNyjx3vFh (eq/lot-cap, 10 défauts + F060r ; fichiers : tests d'écran, références, LinkRow.kt, StarterWizard.kt, DefaultNames.kt, tutos/synthwave.json). G13 fait : plan-couvre vert sur TRI-RESTES-10 (lot I18N de 7 rangé, après CAP ; hors plan F035, F038, F041, R30, R42, R43, R207 à R231).
 - 03 h 45 : CI 46793767195 rouge (9 tests mode/i18n) : faute du chef, conflit résolu en prenant les fichiers entiers côté correctif ; fichiers repris de l'intégration (même correctif tuto Simple déjà dedans), paquet fc58edcc4, CI 46797934809.
 - 03 h 10 : correctif RESTES2 bis fini (MISC-07, c7c4b633, 1,50 $), archivé ; paquet-restes2 refait (f387adcd6, conflits ModeChoice/mode.json/capture pris côté correctif), CI 46793767195 en cours.
 - 02 h 46 : correctif RESTES2 sujet 1 fait (mo11, ac7f18c8, 3,80 $), bloqué sur MISC-07 (HumanLucasBugsTest hors liste), archivé ; fiche réécrite : discussion session_014RxrDLE4hWMGmtuA5HMFJK (eq/correctif-restes2, ce seul test).
@@ -63,7 +64,7 @@
 - 15 h 15 bis : PLACE p2 fini ca9b9aaa (6,73 $ ; MISC-24, F131, T8, T10 accordeur). Relancée pour finir F131 (une ligne AppRoot : backOn, Retour sous la timeline). Hors lot, après le test de Benjamin : Coup 9 (RhythmScreen), T13 (TrackBar), A4-L6 (AppSpaces).
 - 15 h 15 : ÉCRANS entré (ea71b70bc). P2b rouge (GuideBar pt-BR coupé + GestureFuzz UnsatisfiedLinkError) → MOTS réveillé. P3 rouge (Quick checks : test_portail3 sans identité git) → L7 réveillé. L6, PLACE p2 : self-test en cours. PROJETS, BENTEST : au travail.
 
-> **PAQUET RESTES2 ENTRÉ (2026-12-02 04 h 50)** : mo11 (Uitdaging entier dans la colonne du Live couché) et MISC-07 (test du guide d'accueil passe par ⋮ de la barre du pouce) ; CI 46797934809 verte sur fc58edcc4.
+> **PAQUET RESTES2 ENTRÉ (2026-12-02 04 h 23)** : mo11 (Uitdaging entier dans la colonne du Live couché) et MISC-07 (test du guide d'accueil passe par ⋮ de la barre du pouce) ; CI 46797934809 verte sur fc58edcc4.
 
 > **PAQUET T2 ENTRÉ (2026-12-02 02 h 18)** : tuto T2 (D16, HT-FIN, FIN-1 à FIN-4, #116, N6, JT-1 ; 5 non reproduits ; F060r bloqué), CI 46781144780 verte sur 3c0e8f247.
 

@@ -799,6 +799,8 @@ internal class LaySong(val what: String) : TutoKind {
  * then erased). The part that builds up comes without a roll (tour 7, c-V3); the user's roll is ×3 or more, in the
  * beat before the silence.
  */
+private val FILL_CELLS = Regex("""(\d+) cases""")
+
 internal object DrumFill : TutoKind {
     override fun done(step: TutoStep, p: Project, target: TutoTarget, armed: Any?) = sceneLabelled(p, partsOf(step).first()).takeIf { it >= 0 }?.let { i ->
         val d = sceneAt(p, i).drums
@@ -824,8 +826,13 @@ internal object DrumFill : TutoKind {
             when {
                 i != lane -> l
                 rolls(step, target) -> l.copy(hits = l.hits + (at to (l.hits[at] ?: Hit(1f)).copy(repeats = 4)))
-                // A tom fill: every 16th of the last beat, louder and louder.
-                else -> l.copy(hits = l.hits + (end - beat until end).associateWith { Hit(0.6f + 0.4f * (it - end + beat) / beat) })
+                // A tom fill: the empty 16ths of the last beat, louder and louder; as many as the words count (tour 11,
+                // synthwave « 3 cases à la suite »: the whole beat lit 4), the last ones before the silence.
+                else -> {
+                    val asked = FILL_CELLS.find(step.textFor(level ?: TutoLevel.Facile))?.groupValues?.get(1)?.toIntOrNull() ?: beat
+                    val cells = (end - beat until end).filter { it !in l.hits }.takeLast(asked)
+                    l.copy(hits = l.hits + cells.associateWith { Hit(0.6f + 0.4f * (it - end + beat) / beat) })
+                }
             }
         }))
     }

@@ -247,7 +247,8 @@ internal class BenchPackSounds(private val context: android.content.Context, pri
             val p = ProcessBuilder("ffmpeg", "-nostdin", "-v", "error", "-i", f.path, "-t", "$MAX_SECONDS", "-f", "s16le", "-acodec", "pcm_s16le", "-")
                 .redirectError(ProcessBuilder.Redirect.to(File("/dev/null"))).start()
             val pcm = p.inputStream.use { it.readBytes() }
-            check(p.waitFor() == 0) { "ffmpeg could not read $f" }
+            // Fresh review: one file ffmpeg cannot read keeps its tone instead of stopping the whole run.
+            if (p.waitFor() != 0 || pcm.isEmpty()) return null
             return Decoded(rate, channels, pcm)
         }
 

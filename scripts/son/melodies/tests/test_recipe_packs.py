@@ -42,7 +42,7 @@ def test_a_recipe_pack_missing_from_the_index_fails():
     index = {p: {} for p in named[1:]}
     with pytest.raises(SystemExit) as e:
         m.check_recipe_packs(str(ROOT), index)
-    assert named[0] in str(e.value)
+    assert str(e.value).rsplit(": ", 1)[1].split(", ") == [named[0]]
 
 
 def test_the_download_checks_the_merged_index(tmp_path, monkeypatch):
@@ -62,4 +62,5 @@ def test_the_download_checks_the_merged_index(tmp_path, monkeypatch):
     monkeypatch.setattr("sys.argv", ["_packs.py", "--root", str(ROOT), str(tmp_path / "packs")])
     with pytest.raises(SystemExit) as e:
         m.main()
-    assert named[0] in str(e.value)
+    # Fresh review: the index was read (only the one pack it lacks is named), ids matched whole.
+    assert str(e.value).rsplit(": ", 1)[1].split(", ") == [named[0]]

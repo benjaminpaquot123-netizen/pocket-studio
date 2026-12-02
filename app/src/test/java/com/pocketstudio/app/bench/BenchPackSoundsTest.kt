@@ -54,9 +54,12 @@ class BenchPackSoundsTest {
         val index = app.assets.open("${PackStore.DEFAULTS}/index.txt").bufferedReader().readLines().map { it.substringBefore(' ') }.filter { '/' in it }
         val inApp = index.map { it.substringBefore('/') }.toSet()
         val style = StarterWizard.STYLES.first { s -> Regex("[a-z0-9_]+").findAll(s.toString()).any { it.value in inApp } }
+        val packs = Regex("[a-z0-9_]+").findAll(style.toString()).map { it.value }.filter { it in inApp }.toSet()
+        val files = index.filter { it.substringBefore('/') in packs }
+        // Fresh review: nothing on disk before prepare, so it is prepare that brings them.
+        assertTrue("${style.id}: no pack before", files.none { File(PackStore.dir(app), it).exists() })
         BenchPackSounds(app, decode = null).prepare(style)
-        val files = index.filter { it.substringBefore('/') in BenchPackSounds(app, null).packsOf(style) }
-        assertTrue("${style.id}: its default packs are installed before its song opens", files.isNotEmpty())
+        assertTrue("${style.id}: its default packs are installed before its song opens", files.isNotEmpty() && files.all { File(PackStore.dir(app), it).isFile })
         for (f in files) {
             val pcm = AudioDecoder.decode(app, Uri.fromFile(File(PackStore.dir(app), f)))
             assertTrue("$f is read", pcm.data.size >= pcm.channels)

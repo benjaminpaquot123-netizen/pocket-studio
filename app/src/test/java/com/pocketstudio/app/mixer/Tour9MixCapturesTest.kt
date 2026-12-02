@@ -1,5 +1,6 @@
 package com.pocketstudio.app.mixer
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
@@ -17,6 +18,7 @@ import com.pocketstudio.app.ui.simpleTracks
 import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.model.Mixer
 import com.pocketstudio.model.Project
+import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.PocketStudioTheme
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -39,7 +41,7 @@ class Tour9MixCapturesTest {
     private fun showPro() {
         val channels = Project().mixer.channels
         compose.setContent {
-            PocketStudioTheme { Box(Modifier.fillMaxSize()) { MixerScreen(channels, { FloatArray(NativeEngine.METERS) }, MixerActions(), strips = five) } }
+            PocketStudioTheme { Box(Modifier.fillMaxSize().background(Neon.Background)) { MixerScreen(channels, { FloatArray(NativeEngine.METERS) }, MixerActions(), strips = five) } }
         }
         compose.waitForIdle()
     }
@@ -63,7 +65,7 @@ class Tour9MixCapturesTest {
         val meters = FloatArray(NativeEngine.METERS)
         val loudness = FloatArray(NativeEngine.LOUDNESS) { NativeEngine.LOUDNESS_NONE }
         val ui = SimpleMixUi("Acid techno", simpleTracks(acidTechnoSong()), emptyMap(), 0f, false, null, null)
-        compose.setContent { PocketStudioTheme { SimpleMixScreen(ui, { meters }, { loudness }, SimpleMixActions(), words = { OutputWords.GOOD }) } }
+        compose.setContent { PocketStudioTheme { Box(Modifier.fillMaxSize().background(Neon.Background)) { SimpleMixScreen(ui, { meters }, { loudness }, SimpleMixActions(), words = { OutputWords.GOOD }) } } }
         compose.waitForIdle()
         // Tour 10, BANC-2 (MISC-15): the Mode simple's mix on the app's background, as the app shows it (not all white).
         val image = compose.onRoot().captureToImage().asAndroidBitmap()

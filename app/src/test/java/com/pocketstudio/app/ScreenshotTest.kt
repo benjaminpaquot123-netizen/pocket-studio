@@ -1224,7 +1224,7 @@ open class ScreenshotTest {
     }) {
         val style = com.pocketstudio.model.StarterWizard.style("trap") ?: com.pocketstudio.model.StarterWizard.STYLES.first()
         val index = com.pocketstudio.model.PackIndex(style.packs.mapIndexed { i, id ->
-            com.pocketstudio.model.PackEntry(id, if (id == style.id) style.name else id.uppercase(), "$id.zip", "a".repeat(64), 1_300_000L + i * 200_000L, 64)
+            com.pocketstudio.model.PackEntry(id, if (id == style.id) style.name else com.pocketstudio.model.MultiInstruments.entry(id)?.name ?: id, "$id.zip", "a".repeat(64), 1_300_000L + i * 200_000L, 64)
         })
         com.pocketstudio.app.library.LibraryScreen(
             com.pocketstudio.app.library.LibraryUi(

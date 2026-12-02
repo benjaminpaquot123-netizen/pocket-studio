@@ -2098,9 +2098,12 @@ fun AppRoot() {
     }
     if (tutoKeySheet) {
         val keyProject by rhythmVm.project.collectAsStateWithLifecycle()
-        val wanted = tuto.ui.value?.progress?.style?.let { com.pocketstudio.model.tuto.TutoTarget.of(it)?.harmony }
+        val keyTuto by tuto.ui.collectAsStateWithLifecycle()
+        val wanted = keyTuto?.progress?.style?.let { com.pocketstudio.model.tuto.TutoTarget.of(it)?.harmony }
         if (wanted == null) tutoKeySheet = false
-        else com.pocketstudio.app.tuto.TutoKeySheet(keyProject.harmony, wanted, rhythmVm::setHarmony, close = { tutoKeySheet = false })
+        else com.pocketstudio.app.tuto.TutoKeySheet(
+            keyProject.harmony, wanted, rhythmVm::setHarmony, close = { tutoKeySheet = false }, demo = keyTuto?.demo != null,
+        )
     }
     val tutoUi by tuto.ui.collectAsStateWithLifecycle()
     // « Mode retours »: the screen shown and the tutorial's step, in its event log (French, for whoever reads it).

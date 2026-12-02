@@ -2149,7 +2149,7 @@ fun TutoHintCell(color: Color, ring: Boolean = false) {
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun TutoKeySheetContent(harmony: com.pocketstudio.model.Harmony, wanted: com.pocketstudio.model.Harmony, set: (com.pocketstudio.model.Harmony) -> Unit, close: () -> Unit) {
+fun TutoKeySheetContent(harmony: com.pocketstudio.model.Harmony, wanted: com.pocketstudio.model.Harmony, set: (com.pocketstudio.model.Harmony) -> Unit, close: () -> Unit, demo: Boolean = false) {
     val english = com.pocketstudio.app.settings.englishNotes()
     // Tour 9, F018 (t9-11: « G » touched first, « Dorian » was chosen by itself): on a song without a key, the scale and
     // the root are chosen one by one, each shown chosen at once, and the key is set only once both are.
@@ -2189,7 +2189,8 @@ fun TutoKeySheetContent(harmony: com.pocketstudio.model.Harmony, wanted: com.poc
         // « Fermer » had to be guessed: the key asked for is said reached, and the way back to the course is one big button.
         // Tour 9, F018 (t9-11: « la feuille a sauté vers le haut après « G »): the place of « Réussi ! » is kept from the
         // start (drawn only once reached, nothing to read or touch before), so the chips stay under the finger.
-        val reached = harmony.scale == wanted.scale && harmony.root == wanted.root
+        // Tour 11 (seat Ca, screen 18): the key « Montre-moi » shows is its own, put back after: not said done.
+        val reached = !demo && harmony.scale == wanted.scale && harmony.root == wanted.root
         Column(
             Modifier.fillMaxWidth().alpha(if (reached) 1f else 0f).then(if (reached) Modifier else Modifier.clearAndSetSemantics {}),
             verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -2213,10 +2214,10 @@ fun TutoKeySheetContent(harmony: com.pocketstudio.model.Harmony, wanted: com.poc
 /** [TutoKeySheetContent] in a sheet over the screen. */
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
-fun TutoKeySheet(harmony: com.pocketstudio.model.Harmony, wanted: com.pocketstudio.model.Harmony, set: (com.pocketstudio.model.Harmony) -> Unit, close: () -> Unit) {
+fun TutoKeySheet(harmony: com.pocketstudio.model.Harmony, wanted: com.pocketstudio.model.Harmony, set: (com.pocketstudio.model.Harmony) -> Unit, close: () -> Unit, demo: Boolean = false) {
     com.pocketstudio.ui.ScaledBottomSheet(
         onDismissRequest = close, sheetState = androidx.compose.material3.rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = Neon.Surface, scrolls = true,
-    ) { TutoKeySheetContent(harmony, wanted, set, close) }
+    ) { TutoKeySheetContent(harmony, wanted, set, close, demo) }
 }
 
 /**

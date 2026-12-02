@@ -475,6 +475,10 @@ private fun StylePacks(style: StarterWizard.Style, packs: PacksUi, actions: Wiza
         if (readyNote) packs.readyNote?.let { ReadyLine(it, Modifier.testTag("wizard_style_packs_ready")) }
         return
     }
+    // D2: they come on their own the first time the style shows them; meanwhile the style plays its default sounds.
+    androidx.compose.runtime.LaunchedEffect(style.id) {
+        AutoStylePacks.take(style, missing, packs.downloading.keys).forEach { actions.download(it.id) }
+    }
     val downloading = missing.mapNotNull { packs.downloading[it.id] }
     NeonCard(accent = Neon.Cyan, modifier = Modifier.testTag("wizard_style_packs")) {
         SectionLabel(tr("Les vrais sons du style"))
@@ -497,10 +501,17 @@ private fun StylePacks(style: StarterWizard.Style, packs: PacksUi, actions: Wiza
 
 /** Lot SONS-D-OFFICE, D2: the style's missing packs fetched on their own when the style is chosen. */
 internal object AutoStylePacks {
-    val default = false
+    /** Off in JVM tests (no network there, steady captures) unless a test turns it on. */
+    val default = android.os.Build.FINGERPRINT != "robolectric"
     @Volatile var on = default
-    fun reset() = Unit
-    fun take(style: StarterWizard.Style, missing: List<PackEntry>, downloading: Set<String>): List<PackEntry> = emptyList()
+    /** The styles already tried in this run: one try each, so no loop with no network (the card and its button stay). */
+    private val tried = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
+
+    fun reset() = tried.clear()
+
+    /** The packs to fetch now for [style]: its [missing] ones not [downloading], the first time only. */
+    fun take(style: StarterWizard.Style, missing: List<PackEntry>, downloading: Set<String>): List<PackEntry> =
+        if (!on || missing.isEmpty() || !tried.add(style.id)) emptyList() else missing.filter { it.id !in downloading }
 }
 
 /**

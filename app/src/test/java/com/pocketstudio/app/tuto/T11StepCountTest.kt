@@ -76,8 +76,9 @@ class T11StepCountTest {
         assertEquals(bass.id, first.current.id)
         assertNotNull("the bass step asks its track first", first.need)
         val before = first.stepCount()
-        flow.value = TutoChecks.need(bass, flow.value, target)!!.let { TutoChecks.fulfil(it, bass, flow.value, target)!!.first }
-        idle(200)
+        c.fulfilNeed()
+        // The looks are made on a worker thread: waited for until the button is gone.
+        for (i in 0 until 200) { idle(50); if (c.ui.value!!.need == null) break; Thread.sleep(20) }
         val after = c.ui.value!!
         assertEquals(bass.id, after.current.id)
         assertEquals(null, after.need)

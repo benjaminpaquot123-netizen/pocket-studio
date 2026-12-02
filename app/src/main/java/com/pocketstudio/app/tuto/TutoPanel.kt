@@ -881,7 +881,7 @@ fun TutoPanel(
                         // Tour 9 F019 (t9-10, t9-18): the end, no step counter (« Étape 3/3 » under a finished tutorial).
                         (if (end) (if (ui.finished) tr("Tuto fini : bravo !") else tr("Presque fini !"))
                         else if (ui.chapterDoneNext() != null) tr("Chapitre %1\$d/%2\$d · %3\$s", ui.chapter + 1, ui.chapters.size, tr("Fait"))
-                        else tr("Chapitre %1\$d/%2\$d · Étape %3\$d/%4\$d", ui.chapter + 1, ui.chapters.size, ui.step + 1, chapter.steps.size)) + " · " +
+                        else ui.stepCount()) + " · " +
                             if (ui.progress.level == TutoLevel.Pro) tr("Pro") else tr("Facile"),
                         style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
                     )
@@ -2117,6 +2117,14 @@ fun rememberTutoRingPulse(): androidx.compose.runtime.State<Float> {
  * A cell of the step's target still empty, dotted. [ring]: the one to touch next, ringed with the pulsing amber of
  * « Touche ici » ([TutoSpotRing]; tour 8, seat a, ch.3: no cell said where to start).
  */
+/**
+ * « Chapitre 3/13 · Étape 1/6 »; a step that began with its button (« Créer la piste ») then asks its work adds which
+ * of the two the words say (« · 1/2 », « · 2/2 »: tour 11, seat Cc, the counter stayed as the words went on).
+ */
+fun TutoUi.stepCount(): String =
+    tr("Chapitre %1\$d/%2\$d · Étape %3\$d/%4\$d", chapter + 1, chapters.size, step + 1, chapters[chapter].steps.size) +
+        if (firstPart) " · ${if (need != null) 1 else 2}/2" else ""
+
 @Composable
 fun TutoHintCell(color: Color, ring: Boolean = false) {
     Canvas(Modifier.fillMaxSize().padding(3.dp).testTag("tuto_hint")) {

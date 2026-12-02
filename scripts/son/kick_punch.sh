@@ -227,6 +227,8 @@ def build(no_low=False, solo=None):
 V = {"base": build(), "sans-basse-acide": build(no_low=True)}
 V["sans-club"] = build(); V["sans-club"]["mixer"].pop("target")
 V["kick-plus-fort"] = build(); V["kick-plus-fort"]["mixer"]["channels"][16]["volume"] = 1.0
+# Lot KICK-CORRIGE (K3): the same song without the sidechain a new project now starts with.
+V["sans-place-au-kick"] = build(); V["sans-place-au-kick"]["mixer"].pop("sidechainKey", None); V["sans-place-au-kick"]["mixer"].pop("musicBus", None)
 V["place-au-kick"] = build()
 V["place-au-kick"]["mixer"]["sidechainKey"] = 16
 V["place-au-kick"]["mixer"]["musicBus"] = {"members": [1, 2, 5, 6, 7], "depth": 0.3, "lowDepth": 0.6, "release": 0.35, "returns": True}
@@ -248,7 +250,7 @@ PY
 
 # The project's variants exported by the app (RealProjectsTest), then the kick pass of song-bench on each.
 # The song's variants (one cause taken away each) and the kick played alone (its own lift over its tail).
-FULL="base sans-basse-acide sans-club kick-plus-fort place-au-kick kick-du-style"
+FULL="base sans-basse-acide sans-club kick-plus-fort place-au-kick sans-place-au-kick kick-du-style"
 ALONE="kick-seul kick-seul-sans-club kick-seul-style"
 project() {
     tools

@@ -40,7 +40,11 @@ class KickNewProjectTest {
         assertTrue(1 in bus.members)
         assertTrue(bus.members.containsAll(tracks))
         assertTrue(bus.members.none { Mixer.isPad(it) || it == Mixer.MASTER || it == 0 })
-        assertTrue(bus.lowDepth >= 0.5f)
+        // Tuned on the reference song in « Club » (kick_punch.sh): the lows give way fully under each
+        // kick and come back over about 435 ms (the kick's lift 2.72 dB → 4.67 dB, same loudness).
+        assertEquals(1f, bus.lowDepth)
+        assertEquals(0.3f, bus.depth)
+        assertEquals(0.7f, bus.release)
         assertEquals(bus, bus.sanitized())
         val loaded = ProjectJson.decode(ProjectJson.encode(blank))
         assertEquals(blank.mixer.musicBus, loaded.mixer.musicBus)

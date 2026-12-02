@@ -1710,3 +1710,5 @@
 - 2026-12-02 : TOM a coûté 4,79 $ (> 2 $) pour un seul défaut sur base partagée. Choix : garder des lots étroits mais regrouper les défauts d'une même zone. Retour arrière : lots à un défaut si la zone est instable.
 - 2026-12-02 : fusion à la main c5864d085 pardonnée dans scripts/bench/garde-integration.sh (liste « pardons ») ; choix B de Benjamin, la réécriture de l'intégration étant refusée par la sécurité. Retour arrière : vider la liste.
 - 2026-12-02 : le tour 11 de sièges a coûté 55,32 $ (12 sièges, trois lots). Choix : avant la BenStudio Test, un tour de contrôle ciblé sur les seuls défauts corrigés (4 sièges au plus), pas un tour complet. Retour arrière : tour complet si Benjamin le demande.
+- 2026-12-02 : T11-APP a coûté 11,27 $ (8 défauts). Choix : taille de lot gardée (8 défauts ~ 1,4 $ chacun). Retour arrière : lots de 6.
+- 2026-12-02 : G3 (« Montée avant » ajoute une courbe, pas une partie) et G6-1 (« Ma mélodie » sur une piste à part, audit final M3) gardés comme voulus : comportement figé par plusieurs tests et le banc. Retour arrière : correctifs proposés dans docs/audits/ultra/rapports/t11-app.md (eq/lot-t11-app).

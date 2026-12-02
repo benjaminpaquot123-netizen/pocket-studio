@@ -50,14 +50,23 @@ class Tour11R2PadLiveDefiTest {
         SemanticsMatcher("tag $tag") { it.config.getOrNull(SemanticsProperties.TestTag) == tag }, useUnmergedTree = true,
     ).fetchSemanticsNodes().first().boundsInRoot
 
-    private fun check() {
+    private fun check(word: String = "Défi") {
         show()
-        val defi = texts("Défi")
-        assertTrue("« Défi » is written on the challenge button", defi.isNotEmpty())
+        val defi = texts(word)
+        assertTrue("« $word » is written on the challenge button", defi.isNotEmpty())
         val inButton = bounds("padlive_challenge_open")
-        assertTrue("« Défi » sits in its button", defi.any { inButton.contains(it.boundsInRoot.center) })
-        val cuts = LayoutScan.scan(compose, density, setOf(LayoutScan.Kind.CUT)).filter { it.what.contains("Défi") }
-        assertTrue("« Défi » whole: $cuts", cuts.isEmpty())
+        assertTrue("« $word » sits in its button", defi.any { inButton.contains(it.boundsInRoot.center) })
+        val cuts = LayoutScan.scan(compose, density, setOf(LayoutScan.Kind.CUT)).filter { it.what.contains(word) }
+        assertTrue("« $word » whole: $cuts", cuts.isEmpty())
+    }
+
+    /** CI 46778952615: on the lying phone (side column of about 250 dp), Dutch « Uitdaging » lost its line. */
+    private fun checkIn(lang: com.pocketstudio.model.i18n.Lang, word: String) {
+        val ctx = ApplicationProvider.getApplicationContext<android.content.Context>()
+        com.pocketstudio.app.settings.SettingsStore.update(ctx) { it.copy(language = lang, englishNotes = lang != com.pocketstudio.model.i18n.Lang.FR) }
+        try { check(word) } finally {
+            com.pocketstudio.app.settings.SettingsStore.update(ctx) { it.copy(language = com.pocketstudio.model.i18n.Lang.FR, englishNotes = false) }
+        }
     }
 
     @Config(qualifiers = "w360dp-h640dp-xxhdpi") @Test fun defiOn360() = check()
@@ -65,4 +74,8 @@ class Tour11R2PadLiveDefiTest {
     @Config(qualifiers = "w320dp-h568dp-xhdpi") @Test fun defiOn320() = check()
 
     @Config(qualifiers = "w411dp-h891dp-xxhdpi") @Test fun defiOn411() = check()
+
+    @Config(qualifiers = "w800dp-h360dp-land-xxhdpi") @Test fun uitdagingOnLyingPhone() = checkIn(com.pocketstudio.model.i18n.Lang.NL, "Uitdaging")
+
+    @Config(qualifiers = "w800dp-h360dp-land-xxhdpi") @Test fun defiOnLyingPhone() = check()
 }

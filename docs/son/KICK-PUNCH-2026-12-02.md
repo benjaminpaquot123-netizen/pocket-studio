@@ -42,11 +42,11 @@ Le projet du siège n'est pas sur la branche, seulement son rapport. Le banc ref
 
 Écarts avec le morceau du siège :
 
-- 128 BPM au lieu de 130.
+- 128 BPM, comme le demande la fiche (le rapport du siège ne donne pas de tempo).
 - Le synthé garde son son par défaut, et l'acide joue un motif fixe.
-- La batterie suit le motif du rapport (Kick 1 sur 1-5-9-13, Kick 2, clap, charleston fermé sur les 16 pas, charleston ouvert). Il n'y a pas de tom joué en direct.
+- Le rapport du siège ne donne pas le motif de batterie : le banc a choisi le sien (Kick 1 sur 1-5-9-13, Kick 2, clap, charleston fermé sur les 16 pas, charleston ouvert). Il n'y a pas de tom joué en direct.
 - La partie D garde les accords et l'arpège (chez le siège, seul le synthé restait).
-- Les coups ne sont pas pris dans le kick rendu seul. On les repère sur un rendu à part du même projet, où un charleston fermé très court joue seulement les pas du Kick 1. La raison est la cause n° 1 : ce kick-là n'a pas d'attaque que le détecteur trouve. Sur ce rendu seul, le détecteur ne trouvait que 2 coups.
+- Les coups ne sont pas pris dans le kick rendu seul. On les repère sur un rendu à part du même projet, où un charleston fermé très court joue seulement les pas du Kick 1. La raison est la cause n° 1 : ce kick-là n'a pas d'attaque que le détecteur trouve.
 - Les 37 styles passent par `scripts/song-bench.sh` (`--no-tracks --no-bass`), le chemin branché sur `--punch`, au lieu de `scripts/live-bench.sh`.
 - `real-projects.sh` finit en erreur sur les variantes « repères » et « kick seul » : leur break est silencieux et son contrôle d'export le refuse. Leurs commandes sont quand même écrites et mesurées.
 
@@ -80,7 +80,7 @@ Le kick rendu seul, toujours avec les coups repérés :
 Ce qui est prouvé :
 
 1. **Cause principale : le son du kick lui-même.** Même tout seul, le kick du kit v1 ne monte que de 3,6 dB au-dessus de sa propre traîne, avec ou sans « Club » (3,64 contre 3,61). C'est un bourdon : à 128 BPM, sa traîne vaut encore environ un tiers de son attaque quand arrive le coup suivant. Le calcul : e^(−0,469/0,42) ≈ 0,33, et la saturation tanh rapproche encore la traîne de l'attaque. Avec le kick du style à sa place, le kick ressort de 13,44 dB dans la batterie au lieu de 2,37, et de 2,50 dB dans le mix au lieu de 1,17. Aucun autre essai ne fait autant.
-2. **La sortie « Club » mange la moitié de ce qui reste.** Sans elle, on passe de 1,17 à 2,09 dB. Avec le kick du style, on a 6,48 dB avant la sortie et 2,50 dB après : le limiteur pousse alors de 9,84 dB et enlève 4 dB de punch.
+2. **La sortie « Club » mange près de la moitié de ce qui reste (0,92 dB).** Sans elle, on passe de 1,17 à 2,09 dB. Avec le kick du style, on a 6,48 dB avant la sortie et 2,50 dB après : le limiteur pousse alors de 9,84 dB et enlève 4 dB de punch.
 3. **La basse et l'acide sous le kick** : sans eux, on passe de 1,17 à 1,99 dB, soit +0,8 dB. C'est une vraie cause, mais secondaire.
 4. **Le niveau de la piste** : +2 dB au kick donnent 2,09 dB (+0,9 dB), mais le kick reste sous 3 dB.
 5. **Aucune place faite au kick** : la baisse de la musique sous le kick donne 1,84 dB (+0,7 dB), pas plus. Sur un kick sans attaque, il n'y a rien à dégager.

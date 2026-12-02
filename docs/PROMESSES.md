@@ -64,3 +64,4 @@
 - [ ] 2026-12-01 : finir 100 % des défauts en cours (T2, RER, lot de restes, CAP), puis la BenStudio Test ci-dessous.
 - [x] 2026-12-01 : une fois 100 % des défauts corrigés et la CI verte, écrire de nouveaux parcours (fait par le chef lui-même, 1A) pour les testeurs IA, les leur faire jouer sur cette version, puis compiler la BenStudio Test (en local) et l'envoyer à Benjamin par fichier. — v13 envoyée le 2026-12-02 à 17 h 57 sur demande de Benjamin (intégration abfc10694, avant les lots T11-TUTO/APP) ; la v14 avec ces corrections reste promise.
 - [ ] 2026-12-02 : BenStudio Test v14 avec les corrections des lots T11-TUTO et T11-APP, après leur CI verte.
+- [ ] 2026-12-02 : deux IA composent un morceau complet de 3 min (Dubstep en Simple, Retro techno en Pro), MP3 envoyés à Benjamin avec leurs défauts.

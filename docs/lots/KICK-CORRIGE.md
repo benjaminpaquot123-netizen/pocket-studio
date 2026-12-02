@@ -65,3 +65,12 @@ Branche `eq/kick-corrige`. Mesures par `scripts/son/kick_punch.sh` (« leve » =
 Pire écart : 0,00 dB (seuil −0,3).
 
 Tests : host-tests ALL PASSED ; :project-model:test vert ; ZeroProjectsTest, *tuto*, *ProjectsViewModel* verts ; selftest vert (382 verts, 0 rouge).
+
+## Relecture neuve (sous-agent)
+
+Rien de grave : projets enregistrés et démos intacts, valeurs dans les bornes de `sanitized()`, sauvegarde sans perte. À suivre :
+- « vide » = sans batterie : un projet créé depuis la bibliothèque, un remix ou une mission du guide reçoit aussi le kick et la place faite au kick ;
+- le prédicat guide « sidechain » est vrai dès qu'une basse joue (l'étape acid_techno reste gardée par « by_hand|changed:sidechain ») : un balayage du tuto conseillé ;
+- un projet vide enregistré avant ce lot ne compte plus comme « intact » (il part à la corbeille au lieu d'être jeté).
+
+Écoute : https://claude.ai/artifact/1SZe7K5vwpLR3V6o2B83zi

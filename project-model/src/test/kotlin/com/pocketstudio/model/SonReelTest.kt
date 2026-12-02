@@ -44,10 +44,36 @@ class SonReelTest {
         return ids.map { id -> PackManifest(id, id, sounds = kinds.map { PackSound("${it}_01.flac", it, "$it 1") }) }
     }
 
+    /** What the styles play from [all]: the table's rows, the styles that change with packs, the default files. */
+    private class Survey(val rows: List<List<String>>, val changed: Set<String>, val defaults: Set<String>)
+
     @Test
     fun whatEachStylePlays() {
         val real = realPacks()
         val all = real ?: standInPacks()
+        val survey = survey(all)
+        val rows = survey.rows
+        val changed = survey.changed
+        val defaults = survey.defaults
+        val out = File("build/son-reel").apply { mkdirs() }
+        File(out, "table.tsv").writeText(
+            "style\trole\tmoteur_sans\tson_sans\tmoteur_avec\tson_avec\n" + rows.joinToString("\n") { it.joinToString("\t") } + "\n",
+        )
+        // Q2: the packs the assistant's card « Les vrais sons du style » fetches (Style.packs), and the
+        // instrument the style's part takes when it is there, which the card does not fetch.
+        File(out, "packs.tsv").writeText(
+            "style\tpacks_carte\tinstrument_hors_carte\n" + StarterWizard.STYLES.joinToString("\n") { s ->
+                val extra = parts.mapNotNull { MultiInstruments.forStyle(s.id, it) }.filter { it !in s.packs }
+                "${s.id}\t${s.packs.joinToString(",")}\t${extra.joinToString(",")}"
+            } + "\n",
+        )
+        File(out, "summary.txt").writeText("packs=${if (real != null) "reels:${real.size}" else "simules"}\nstyles=${StarterWizard.STYLES.size}\nchanged=${changed.size}\n${changed.sorted().joinToString(" ")}\n")
+        assertEquals(37, StarterWizard.STYLES.size)
+        File(out, "default-sounds.txt").writeText(defaults.joinToString("\n") + "\n")
+        checkDefaultSounds(defaults, real)
+    }
+
+    private fun survey(all: List<PackManifest>): Survey {
         val rows = mutableListOf<List<String>>()
         val changed = mutableSetOf<String>()
         val defaults = sortedSetOf<String>()
@@ -101,27 +127,13 @@ class SonReelTest {
         }
         defaults += rows.filter { it[4] == "pack" && it[1] != "voix" && it[1] != "boucle" }.map { it[5] }
             .filter { ref -> all.any { p -> p.id == ref.substringBefore('/') && p.sounds.any { it.file == ref.substringAfter('/') } } }
-        val out = File("build/son-reel").apply { mkdirs() }
-        File(out, "table.tsv").writeText(
-            "style\trole\tmoteur_sans\tson_sans\tmoteur_avec\tson_avec\n" + rows.joinToString("\n") { it.joinToString("\t") } + "\n",
-        )
-        // Q2: the packs the assistant's card « Les vrais sons du style » fetches (Style.packs), and the
-        // instrument the style's part takes when it is there, which the card does not fetch.
-        File(out, "packs.tsv").writeText(
-            "style\tpacks_carte\tinstrument_hors_carte\n" + StarterWizard.STYLES.joinToString("\n") { s ->
-                val extra = parts.mapNotNull { MultiInstruments.forStyle(s.id, it) }.filter { it !in s.packs }
-                "${s.id}\t${s.packs.joinToString(",")}\t${extra.joinToString(",")}"
-            } + "\n",
-        )
-        File(out, "summary.txt").writeText("packs=${if (real != null) "reels:${real.size}" else "simules"}\nstyles=${StarterWizard.STYLES.size}\nchanged=${changed.size}\n${changed.sorted().joinToString(" ")}\n")
-        assertEquals(37, StarterWizard.STYLES.size)
-        File(out, "default-sounds.txt").writeText(defaults.joinToString("\n") + "\n")
-        checkDefaultSounds(defaults, real)
+        return Survey(rows, changed, defaults)
     }
 
     /**
      * The sounds the app carries (app/build.gradle.kts, default-sounds:begin … end, "<pack>/<file> <sha256>"):
-     * with the real packs, exactly what the styles play, file by file; without them (CI), packs the styles name.
+     * with the real packs, exactly what the styles play, file by file; without them (CI), packs the styles name and
+ * files a style plays when the phone holds only the list.
      */
     private fun checkDefaultSounds(defaults: Set<String>, real: List<PackManifest>?) {
         val lines = File("../app/build.gradle.kts").readLines()
@@ -134,7 +146,15 @@ class SonReelTest {
         val named = StarterWizard.STYLES.flatMap { s -> s.packs + s.kitSounds.values.map { it.substringBefore(':') } }.toSet()
         val strangers = listed.keys.map { it.substringBefore('/') }.toSet() - named
         assertTrue("packs no style names: $strangers", strangers.isEmpty())
-        if (real == null) return
+        if (real == null) {
+            // A phone holding only these files: each one is a sound some style plays (a recipe that moved on leaves none behind).
+            val carried = listed.keys.groupBy({ it.substringBefore('/') }, { it.substringAfter('/') }).map { (id, files) ->
+                PackManifest(id, id, sounds = files.map { PackSound(it, it.substringBeforeLast('_'), it) })
+            }
+            val unplayed = listed.keys - survey(carried).defaults
+            assertTrue("carried sounds no style plays: $unplayed", unplayed.isEmpty())
+            return
+        }
         assertEquals("app/build.gradle.kts default-sounds = what the styles play (build/son-reel/default-sounds.txt)", defaults, listed.keys)
         val dir = File(System.getenv("SON_REEL_PACKS") ?: System.getProperty("SON_REEL_PACKS"))
         for ((path, sha) in listed) {

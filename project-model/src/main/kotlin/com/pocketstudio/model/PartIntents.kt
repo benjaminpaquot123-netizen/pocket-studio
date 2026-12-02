@@ -367,6 +367,16 @@ fun Project.withEnding(): Project {
 }
 
 /**
+ * Tour 11, G4 (seat Ad): where a part added « at the end » goes: before the song's last part when that part is its
+ * « Fin » ([withEnding]: the song stops there, the mix fades out over it), else after the last part. The ending stays
+ * last, and the new part plays at the mix's level (the fade moves along with the ending).
+ */
+fun Project.songEndPlace(): Int {
+    val last = song.lastOrNull() ?: return 0
+    return if (song.size > 1 && sceneLabel(last.scene) == PartIntents.ENDING_LABEL) song.lastIndex else song.size
+}
+
+/**
  * The energy of part [index], 1 to 4, read from what plays in it: 1 pads (and voices) only,
  * 2 with the basses, 3 with the drums, 4 with the drums' extra layer ([withPartEnergy]).
  */

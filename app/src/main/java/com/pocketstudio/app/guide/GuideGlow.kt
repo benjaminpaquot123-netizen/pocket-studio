@@ -33,6 +33,8 @@ object GuideHeartbeat {
     const val SWELL = 0.30f
     /** The still edge (animations off). */
     const val STILL = 0.4f
+    /** Past this time in a period both beats are over: the edge rests until the next period. */
+    const val BEATING_MS = 490
 
     /** 0..1: how lit the edge is [t] ms into a period. */
     fun beat(t: Float): Float {
@@ -59,8 +61,26 @@ private var SemanticsPropertyReceiver.guideGlow by GuideGlowKey
 fun rememberGuideBeat(animated: Boolean): State<Float>? {
     if (!animated) return null
     // Tour 10, ANIM-6: the heartbeat steps on the shared grid of what moves (an infinite transition asked for every frame).
-    val ms = com.pocketstudio.ui.rememberMovingMillis()
-    return androidx.compose.runtime.remember { androidx.compose.runtime.derivedStateOf { Math.floorMod(ms.value, GuideHeartbeat.PERIOD_MS.toLong()).toFloat() } }
+    // Tour 11, ANIM-Guide: between two double beats the edge is still, so the loop sleeps until the next one instead of
+    // writing a new time on every step (each a redraw for nothing).
+    val t = androidx.compose.runtime.remember { androidx.compose.runtime.mutableFloatStateOf(0f) }
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        var start = Long.MIN_VALUE
+        while (true) {
+            val ms = com.pocketstudio.ui.withInfiniteMovingFrame { now ->
+                if (start == Long.MIN_VALUE) start = now
+                (now - start) / 1_000_000L
+            }
+            val inPeriod = Math.floorMod(ms, GuideHeartbeat.PERIOD_MS.toLong())
+            if (inPeriod < GuideHeartbeat.BEATING_MS) {
+                t.floatValue = inPeriod.toFloat()
+            } else {
+                t.floatValue = GuideHeartbeat.BEATING_MS.toFloat()
+                kotlinx.coroutines.delay(GuideHeartbeat.PERIOD_MS - inPeriod)
+            }
+        }
+    }
+    return t
 }
 
 /** The heartbeat's edge drawn over the window's border ([beat] null: the still accent edge). */

@@ -177,6 +177,8 @@ object I18n {
         // Tour 10, lot T10-MOTS: lexicon (morceau, Partager) and the Remix tempo line.
         "tour10mots",
         "tour11c",
+        // Tour 11, lot E: home, mode choice, sharing and guide words without « projet » or « export ».
+        "tour11e",
     )
 
     @Volatile

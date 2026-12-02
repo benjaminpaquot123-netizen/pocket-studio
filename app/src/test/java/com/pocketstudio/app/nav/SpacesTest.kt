@@ -203,7 +203,7 @@ class SpacesTest {
         // And from the top bar's chip: its window says what changes, the other card switches.
         compose.onNodeWithTag("top_mode_text", useUnmergedTree = true).assertTextEquals("Simple")
         tap("top_mode")
-        compose.onNodeWithText("Ton morceau ne change pas : seuls les écrans et les mots changent. Ce projet garde le mode choisi.").assertExists()
+        compose.onNodeWithText("Ton morceau ne change pas : seuls les écrans et les mots changent. Il garde le mode choisi.").assertExists()
         tap("mode_card_pro")
         assertFalse(SettingsStore.state.value.simpleMode)
         compose.onNodeWithTag("mode_switch").assertDoesNotExist()
@@ -231,7 +231,7 @@ class SpacesTest {
         compose.onNodeWithTag("welcome").assertExists()
         assertFalse(SettingsStore.state.value.guideSeen)
         tap("welcome_learn")
-        compose.onNodeWithText("Avec le tuto Facile").assertExists()
+        compose.onNodeWithText("Avec le tuto Simple").assertExists()
         tap("mode_card_pro")
         assertFalse(SettingsStore.state.value.simpleMode)
         compose.onNodeWithTag("tuto_chooser").assertExists()

@@ -76,6 +76,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.pocketstudio.app.session.PadClock
@@ -274,8 +275,12 @@ fun PadLiveScreen(
                 PageRow(ui, actions)
                 // Audit lot 6, U21: the notes (« Perf gardée », a message) under the pads, in the room the grid leaves
                 // below them: above, they pushed the pads down and made them smaller under the playing finger.
-                PadsGrid(ui, actions, clock, held, readLevels, levels, settings = { settingsOf = it }, Modifier.fillMaxWidth().weight(1f))
-                notes()
+                // Tour 11, mo12: the pads now fill the height too, so the notes get a fixed room under them (laid over
+                // it, the grid never measured against it): showing or hiding a note never moves nor shrinks a pad.
+                Box(Modifier.fillMaxWidth().weight(1f)) {
+                    PadsGrid(ui, actions, clock, held, readLevels, levels, settings = { settingsOf = it }, Modifier.fillMaxSize(), room = NOTES_ROOM, notesShown = ui.busy != null || ui.message != null || ui.takeDone)
+                    Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) { notes() }
+                }
                 PadLiveControls(ui, actions, more, toggleMore = { more = !more }, held, party = { party = true })
             }
         } else {
@@ -323,14 +328,25 @@ private fun PadsGrid(
     levels: PadLevels,
     settings: (Int) -> Unit,
     modifier: Modifier,
+    room: Dp = 0.dp,
+    notesShown: Boolean = false,
 ) {
     BoxWithConstraints(modifier) {
         val gap = 8.dp
         // Lot B2: each row's ▶ at its end (the row launched together, on the bar).
         val byWidth = (maxWidth - ROW_BUTTON - gap * 4) / 4
-        val byHeight = (maxHeight - gap * 3) / 4
-        // Square or a little taller when the screen has room (a phone upright), never past its row.
-        val side = minOf(byWidth * 1.15f, byHeight)
+        val full = (maxHeight - gap * 3) / 4
+        val withRoom = (maxHeight - room - gap * 3) / 4
+        // Square or taller when the screen has room (a phone upright), never past its row. Tour 11, mo12: at most 1.15
+        // times its width, a tall phone (480 × 1040 dp) kept a third of the room under the pads empty: where the screen
+        // has more, the pads grow (up to 1.75 times their width) into it, [room] still kept under them for the notes.
+        // A short screen keeps the earlier size; there, a note shown still takes its room from the pads.
+        val before = minOf(byWidth * 1.15f, full)
+        val side = when {
+            withRoom >= before -> minOf(byWidth * 1.75f, withRoom)
+            notesShown -> withRoom
+            else -> before
+        }
         val challenge = ui.challenge.shown
         val colors = remember(ui.pads, ui.page, challenge) { padColors(ui.pads, ui.page, challenge) }
         Column(Modifier.align(Alignment.TopCenter), verticalArrangement = Arrangement.spacedBy(gap)) {
@@ -386,42 +402,89 @@ private fun PadLiveControls(ui: PadLiveUi, actions: PadLiveActions, more: Boolea
     }
 }
 
-/** ← Pad Live · ▶/■ · « − 124 + » · ●. */
+/**
+ * ← Pad Live · ▶/■ · « − 124 + » · ●. Tour 11, mo11: on a small phone (or a big font) the controls left the title a few
+ * dp (« P… » at 320 dp, « Pad… » at 360 dp in 130 %): there, the title shares its line with ← and ● only, and ▶ and the
+ * tempo go on a second line under it.
+ */
 @Composable
 private fun PadLiveBar(ui: PadLiveUi, actions: PadLiveActions, record: @Composable () -> Unit) {
-    Row(Modifier.fillMaxWidth().padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-        IconButton(onClick = actions.back, modifier = Modifier.size(44.dp).testTag("padlive_back")) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = tr("Retour"), tint = Neon.Amber)
+    BoxWithConstraints(Modifier.fillMaxWidth().padding(top = 6.dp)) {
+        val font = androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceAtLeast(1f)
+        // 330 dp: a 360 dp phone (336 dp inside its margins) keeps one line at its font's normal size.
+        val stacked = maxWidth < 330.dp * font
+        if (stacked) {
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    PadLiveBack(actions)
+                    PadLiveTitle(Modifier.weight(1f))
+                    Box(Modifier.testTag("padlive_rec")) { record() }
+                }
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    PadLivePlay(ui, actions)
+                    PadLiveTempo(ui, actions)
+                }
+            }
+        } else {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                PadLiveBack(actions)
+                PadLiveTitle(Modifier.weight(1f))
+                PadLivePlay(ui, actions)
+                Spacer(Modifier.width(8.dp))
+                PadLiveTempo(ui, actions)
+                Spacer(Modifier.width(6.dp))
+                Box(Modifier.testTag("padlive_rec")) { record() }
+            }
         }
-        // Lot D2: smaller before it is cut (« Pad… » on a 360 dp phone), in every language.
-        com.pocketstudio.ui.FitText(tr("Pad Live"), Modifier.weight(1f).testTag("padlive_title"), MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-        val sounding = ui.soundsNow
-        Box(
-            Modifier.size(48.dp).clip(CircleShape).background(if (sounding) Neon.Acid else Neon.SurfaceHigh)
-                .clickable(role = Role.Button, onClick = actions.playOrStop(ui)).testTag("padlive_play")
-                .semantics { contentDescription = if (sounding) tr("Arrêter") else tr("Jouer") },
-            contentAlignment = Alignment.Center,
+    }
+}
+
+@Composable
+private fun PadLiveBack(actions: PadLiveActions) {
+    IconButton(onClick = actions.back, modifier = Modifier.size(44.dp).testTag("padlive_back")) {
+        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = tr("Retour"), tint = Neon.Amber)
+    }
+}
+
+/** Lot D2: smaller before it is cut (« Pad… » on a 360 dp phone), in every language. */
+@Composable
+private fun PadLiveTitle(modifier: Modifier) {
+    com.pocketstudio.ui.FitText(tr("Pad Live"), modifier.testTag("padlive_title"), MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+}
+
+@Composable
+private fun PadLivePlay(ui: PadLiveUi, actions: PadLiveActions) {
+    val sounding = ui.soundsNow
+    Box(
+        Modifier.size(48.dp).clip(CircleShape).background(if (sounding) Neon.Acid else Neon.SurfaceHigh)
+            .clickable(role = Role.Button, onClick = actions.playOrStop(ui)).testTag("padlive_play")
+            .semantics { contentDescription = if (sounding) tr("Arrêter") else tr("Jouer") },
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(if (sounding) Icons.Filled.Stop else Icons.Filled.PlayArrow, contentDescription = null, tint = if (sounding) Color.Black else Neon.TextPrimary)
+    }
+}
+
+@Composable
+private fun PadLiveTempo(ui: PadLiveUi, actions: PadLiveActions) {
+    Row(Modifier.clip(RoundedCornerShape(14.dp)).background(Neon.Surface), verticalAlignment = Alignment.CenterVertically) {
+        IconButton(onClick = { actions.nudgeTempo(-1) }, modifier = Modifier.size(44.dp).testTag("padlive_tempo_less")) {
+            Icon(Icons.Filled.Remove, contentDescription = tr("Moins vite"))
+        }
+        Column(
+            Modifier.clickable(role = Role.Button, onClick = actions.openTempo).testTag("padlive_tempo"),
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Icon(if (sounding) Icons.Filled.Stop else Icons.Filled.PlayArrow, contentDescription = null, tint = if (sounding) Color.Black else Neon.TextPrimary)
+            Text("${ui.tempoBpm.toInt()}", style = MonoStyle.copy(fontSize = 20.sp, fontWeight = FontWeight.Bold), color = Neon.Amber)
+            Text(tr("BPM"), style = MaterialTheme.typography.labelSmall, color = Neon.TextSecondary)
         }
-        Spacer(Modifier.width(8.dp))
-        Row(Modifier.clip(RoundedCornerShape(14.dp)).background(Neon.Surface), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = { actions.nudgeTempo(-1) }, modifier = Modifier.size(44.dp).testTag("padlive_tempo_less")) {
-                Icon(Icons.Filled.Remove, contentDescription = tr("Moins vite"))
-            }
-            Column(
-                Modifier.clickable(role = Role.Button, onClick = actions.openTempo).testTag("padlive_tempo"),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                Text("${ui.tempoBpm.toInt()}", style = MonoStyle.copy(fontSize = 20.sp, fontWeight = FontWeight.Bold), color = Neon.Amber)
-                Text(tr("BPM"), style = MaterialTheme.typography.labelSmall, color = Neon.TextSecondary)
-            }
-            IconButton(onClick = { actions.nudgeTempo(1) }, modifier = Modifier.size(44.dp).testTag("padlive_tempo_more")) {
-                Icon(Icons.Filled.Add, contentDescription = tr("Plus vite"))
-            }
+        IconButton(onClick = { actions.nudgeTempo(1) }, modifier = Modifier.size(44.dp).testTag("padlive_tempo_more")) {
+            Icon(Icons.Filled.Add, contentDescription = tr("Plus vite"))
         }
-        Spacer(Modifier.width(6.dp))
-        Box(Modifier.testTag("padlive_rec")) { record() }
     }
 }
 
@@ -545,8 +608,9 @@ private fun PadLivePad(
                 name.orEmpty(),
                 // (Audit stage 1: room for its second line on a short pad; 24 dp keeps it clear of the corner word in tall scripts, Arabic at 360 dp.)
                 Modifier.align(Alignment.BottomStart).heightIn(max = (maxHeight - 24.dp).coerceAtLeast(16.dp))
-                    .padding(horizontal = 10.dp).padding(bottom = 4.dp).testTag("padlive_name_$pad"),
-                style, color = Neon.TextPrimary, fontWeight = FontWeight.Bold, maxLines = 2, min = 9.sp,
+                    .padding(horizontal = 6.dp).padding(bottom = 4.dp).testTag("padlive_name_$pad"),
+                // Tour 11, mo13: a third line and a little less margin before the name is cut on a small phone (« Boucle Acid… »).
+                style, color = Neon.TextPrimary, fontWeight = FontWeight.Bold, maxLines = 3, min = 8.sp,
             )
         }
     }
@@ -820,6 +884,9 @@ private fun StopAllButton(stop: () -> Unit) {
         )
     }
 }
+
+/** The room kept under the pads (portrait) for « Perf gardée » or a message, whether shown or not. */
+private val NOTES_ROOM = 56.dp
 
 /** « Tout couper »'s width: its word whole on two lines at most, « Enregistrer ce que je joue » keeps the rest. */
 private val STOP_ALL_WIDTH = 64.dp

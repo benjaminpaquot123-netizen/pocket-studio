@@ -56,8 +56,14 @@ class Tour6GuideCoquilleLookTest {
 
     @OptIn(ExperimentalRoborazziApi::class)
     private fun shot(name: String) {
-        shell.idle(800)
+        beforeShot()
         captureScreenRoboImage("screenshots/tour6/shell_$name.png")
+    }
+
+    /** What a shot waits for before it is taken: 800 ms, then the screen still (a touch's light gone, D4-TabLight). */
+    private fun beforeShot() {
+        shell.idle(800)
+        shell.still()
     }
 
     private fun mode(simple: Boolean) = if (simple) "simple" else "pro"
@@ -127,6 +133,23 @@ class Tour6GuideCoquilleLookTest {
         shot("audio_pages_${lang.code}_${size(scale)}")
         shell.tap("audio_page_3".takeIf { shell.bounds(it)?.width?.let { w -> w > 1f } == true } ?: "audio_page_2")
         shot("audio_pages_end_${lang.code}_${size(scale)}")
+    }
+
+    /**
+     * Tour 11, D4-TabLight (3 different images of audio_pages_end_tr_130 in 5 runs: the light of a touch on « Sesler »
+     * and « Vokal »): when a shot is taken, the touches' light is gone: the screen is the same a long while later.
+     */
+    @Test
+    fun aShotWaitsForTheTouchesLightToGo() {
+        start(false, 1.3f, Lang.TR)
+        shell.tap("tab_Sons")
+        shell.tap("sons_Audio")
+        beforeShot()
+        shell.tap("audio_page_3".takeIf { shell.bounds(it)?.width?.let { w -> w > 1f } == true } ?: "audio_page_2")
+        beforeShot()
+        val shown = shell.screen()
+        repeat(10) { shell.idle(300); Thread.sleep(100) }
+        assertTrue("the screen still moved after the shot's wait (a touch's light)", shown.sameAs(shell.screen()))
     }
 
     @Test fun audioPagesFrench100() = pages(1f, Lang.FR)

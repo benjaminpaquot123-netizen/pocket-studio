@@ -196,7 +196,11 @@ fun WelcomeScreen(actions: WelcomeActions, simple: Boolean = true) {
                     Text(tr("Ton studio de musique, dans ta poche."), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
                 }
             }
-            Text(tr("Bienvenue ! Fais ta musique sur ton appareil. Par quoi on commence ?"), style = MaterialTheme.typography.bodyLarge)
+            // Tour 11, A4-L9: two lines at most up to 130 % (three in Dutch): the words shrink a little, never cut; past
+            // that, room for four lines (whole words before small ones).
+            val bigText = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.3f
+            com.pocketstudio.ui.WholeWordsText(tr("Bienvenue ! Fais ta musique sur ton appareil. Par quoi on commence ?"), style = MaterialTheme.typography.bodyLarge,
+                maxLines = if (bigText) 4 else 2, modifier = Modifier.fillMaxWidth().testTag("welcome_title"))
             val choices = listOf<@Composable () -> Unit>(
             { Choice(
                 Icons.Filled.AutoAwesome, tr("Fais-moi un morceau"),
@@ -211,7 +215,7 @@ fun WelcomeScreen(actions: WelcomeActions, simple: Boolean = true) {
             { Choice(
                 Icons.Filled.Headphones, tr("Écouter une démo"),
                 tr("Un morceau déjà prêt, pour découvrir ce qu'on peut faire."),
-                Color(0xFF5BB8F5), onClick = actions.demo, tag = "welcome_demo",  // sky blue: green means "playing"
+                Neon.Cyan, onClick = actions.demo, tag = "welcome_demo",  // Tour 11, mo3: orange, no blue (DESIGN rule 15)
             ) },
             { Choice(
                 Icons.Filled.Add, tr("Partir de zéro"),
@@ -222,7 +226,7 @@ fun WelcomeScreen(actions: WelcomeActions, simple: Boolean = true) {
             { Choice(
                 Icons.Filled.RecordVoiceOver, tr("Extraire la voix d'une chanson"),
                 tr("Choisis une chanson du téléphone : l'appli sépare la voix, la batterie, la basse et le reste."),
-                com.pocketstudio.app.ui.REMIX_COLOR, onClick = actions.remix, tag = "welcome_remix",
+                Neon.Cyan, onClick = actions.remix, tag = "welcome_remix",
             ) },
             // Lot B3 (persona Léo, 8): Pad Live was only on « Que veux-tu faire ? », never on the first launch.
             { PadLiveCard(actions.padLive) },
@@ -230,7 +234,7 @@ fun WelcomeScreen(actions: WelcomeActions, simple: Boolean = true) {
             { Choice(
                 Icons.Filled.Mic, tr("Enregistrer ma voix ou ma guitare"),
                 tr("Le micro enregistre par-dessus ta musique, pile en rythme."),
-                Neon.Red, onClick = actions.voice, tag = "welcome_voice",
+                Neon.Cyan, onClick = actions.voice, tag = "welcome_voice",
             ) },
             // Audit ultra round 2, zone 1, n° 3: the challenges as a picture (a child who cannot read looks for a star).
             { ChallengeCard(actions.challenges) },

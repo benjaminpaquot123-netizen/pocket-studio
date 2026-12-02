@@ -190,7 +190,7 @@ class ModeChoiceTest {
         }
         for ((card, level) in listOf("mode_card_simple" to TutoLevel.Facile, "mode_card_pro" to TutoLevel.Pro)) {
             tap("start_learn")
-            compose.onNodeWithText(if (level == TutoLevel.Facile) "Avec le tuto Facile" else "Avec le tuto Pro").assertExists()
+            compose.onNodeWithText(if (level == TutoLevel.Facile) "Avec le tuto Simple" else "Avec le tuto Pro").assertExists()
             tap(card)
             compose.onNodeWithTag("tuto_chooser").assertExists()
             assertFalse(exists("tuto_level_easy"))

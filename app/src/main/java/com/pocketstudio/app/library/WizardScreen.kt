@@ -696,8 +696,9 @@ private fun AcidSoundCard(line: com.pocketstudio.model.AcidPattern, ui: WizardUi
         SectionLabel(tr("Le son de la 303"), foldKey = "Le son de la 303")
         androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             com.pocketstudio.model.WizardAcid.SOUNDS.forEach { (acidSoundLabel, _) ->
+                // Tour 11, mo2: a chosen chip is the accent, never the « good » green.
                 FamilyChip(
-                    tr(acidSoundLabel), Icons.Filled.GraphicEq, Neon.Acid, selected = ui.acidSoundName == acidSoundLabel,
+                    tr(acidSoundLabel), Icons.Filled.GraphicEq, Neon.Cyan, selected = ui.acidSoundName == acidSoundLabel,
                     onClick = { actions.chooseAcidSound(acidSoundLabel) }, modifier = Modifier.testTag("wizard_acid_sound_$acidSoundLabel"),
                 )
             }
@@ -764,7 +765,7 @@ private fun SummaryStep(ui: WizardUi, style: StarterWizard.Style) {
         }
     }
     Text(
-        tr("« Créer le morceau » ouvre un nouveau projet : chaque son est sur son pad et le rythme est dans la grille.") + " " +
+        tr("« Créer le morceau » le crée : chaque son est sur son pad et le rythme est dans la grille.") + " " +
             tr("Une petite visite te montre ensuite comment jouer tout le morceau et écouter chaque partie."),
         style = MaterialTheme.typography.bodyMedium,
     )

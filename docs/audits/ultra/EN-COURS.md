@@ -59,6 +59,8 @@
 - 15 h 15 bis : PLACE p2 fini ca9b9aaa (6,73 $ ; MISC-24, F131, T8, T10 accordeur). Relancée pour finir F131 (une ligne AppRoot : backOn, Retour sous la timeline). Hors lot, après le test de Benjamin : Coup 9 (RhythmScreen), T13 (TrackBar), A4-L6 (AppSpaces).
 - 15 h 15 : ÉCRANS entré (ea71b70bc). P2b rouge (GuideBar pt-BR coupé + GestureFuzz UnsatisfiedLinkError) → MOTS réveillé. P3 rouge (Quick checks : test_portail3 sans identité git) → L7 réveillé. L6, PLACE p2 : self-test en cours. PROJETS, BENTEST : au travail.
 
+> **PAQUET RER ENTRÉ (2026-12-02 01 h 45)** : correctif RER-2 (pastille « La suite » sur la ligne du titre, titre lisible à 200 %), CI 46776022903 verte sur 6261fa37c.
+
 > **PAQUET CSB ENTRÉ (1er décembre, 23 h 34)** : lots T11-C, T11-S, T11-B + correctif CSB (mo25, le nom tient dans la barre du haut) (eq/paquet-csb 9fa5ea772), CI 46755793755 verte.
 
 > **PAQUET P5b ENTRÉ (1er décembre, 23 h 10)** : MOTS + L7 + correctif P5 + correctifs projets 1 et 2 (eq/paquet-p5b f3fcac04e), CI 46743690524 verte (téléphone simulé vert au 2e passage ; le 1er avait le plantage SlotTable connu D3, déjà vu au Nightly 20, gardé pour le lot de restes).

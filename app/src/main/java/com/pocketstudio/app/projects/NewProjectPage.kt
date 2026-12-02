@@ -60,7 +60,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.pocketstudio.app.library.QuickUi
-import com.pocketstudio.app.library.familyLook
 import com.pocketstudio.model.StarterWizard
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.ui.Neon
@@ -93,6 +92,9 @@ internal fun NewProjectPage(
     val busy = quick.creating != null
     // Leaving the page ends a demo still playing.
     DisposableEffect(Unit) { onDispose { actions.stopDemo() } }
+    // Tour 11, T5-DEMO-VIDE: with no project the page is the whole screen and stays after « Retour »: the demo stops anyway.
+    val closing = { actions.stopDemo(); close() }
+    androidx.activity.compose.BackHandler(enabled = !busy) { closing() }
     val context = androidx.compose.ui.platform.LocalContext.current
     // The way to start touched, waiting for « Simple ou Pro ? » (kept through a rotation): see [startOf].
     var pending by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
@@ -116,10 +118,10 @@ internal fun NewProjectPage(
     val asking = pending
     Column(Modifier.fillMaxSize().then(if (asking != null) Modifier.clearAndSetSemantics {} else Modifier).padding(horizontal = 12.dp, vertical = 8.dp).testTag("new_project"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = close, enabled = !busy, modifier = Modifier.testTag("new_project_back")) {
+            IconButton(onClick = closing, enabled = !busy, modifier = Modifier.testTag("new_project_back")) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = tr("Retour"))
             }
-            Text(tr("Nouveau projet"), style = MaterialTheme.typography.headlineSmall, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+            Text(tr("Nouveau morceau"), style = MaterialTheme.typography.headlineSmall, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
         }
         // Rule 17 (hands-on audit G9): the page says when more waits below (a fade, « ↓ 2 autres »).
         val hint = com.pocketstudio.ui.rememberScrollHint()
@@ -135,7 +137,7 @@ internal fun NewProjectPage(
             // Hands-on audit G11: the home screen's promise « Un style en une touche » kept here, one touch on a style.
             OneTouchStyles(quick, busy, Modifier.scrollHintItem(hint)) { pending = START_QUICK + it }
             BigChoice(Icons.Filled.Edit, tr("Je pars de zéro"), tr("Aucune note : une batterie, une Acid\u00A0303 et un synthé attendent les tiennes."),
-                Neon.Amber, !busy, "start_empty", Modifier.scrollHintItem(hint)) {
+                Neon.TextSecondary, !busy, "start_empty", Modifier.scrollHintItem(hint)) {
                 starters.indexOfFirst { it.group == StarterGroup.Empty }.takeIf { it >= 0 }?.let { pending = START_STARTER + it }
             }
             val open = others || busy || quick.error != null
@@ -147,7 +149,7 @@ internal fun NewProjectPage(
                     com.pocketstudio.ui.Hidden(tr("Rythme de départ")),
                     com.pocketstudio.ui.Hidden(tr("Démos")),
                     actions.remix?.let { com.pocketstudio.ui.Hidden(tr("Remix")) },
-                    com.pocketstudio.ui.Hidden(tr("Importer un projet")),
+                    com.pocketstudio.ui.Hidden(tr("Importer un morceau")),
                 ),
                 open = open, onToggle = { if (!busy) others = !others },
                 modifier = Modifier.scrollHintItem(hint).testTag("start_others"),
@@ -229,7 +231,8 @@ internal val ONE_TOUCH_STYLES = listOf("techno", "house", "trap", "pop", "lofi")
 @Composable
 private fun OneTouchStyles(quick: QuickUi, busy: Boolean, modifier: Modifier, pick: (String) -> Unit) {
     val shape = RoundedCornerShape(18.dp)
-    val accent = ONE_TOUCH_COLOR
+    // Tour 11, mo3 (T12): the accent orange, no violet (DESIGN rule 15).
+    val accent = Neon.Cyan
     Column(
         modifier.fillMaxWidth()
             .showcasePanel(shape, accent = accent.copy(alpha = 0.8f), edge = 1.5.dp, wash = 0.17f)
@@ -256,13 +259,12 @@ private fun OneTouchStyles(quick: QuickUi, busy: Boolean, modifier: Modifier, pi
     }
 }
 
-/** The card's colour: the Bass music family's violet (no new accent, rule 15). */
-private val ONE_TOUCH_COLOR = androidx.compose.ui.graphics.Color(0xFFB388FF)
 
 /** One style of [OneTouchStyles]: its name in a pill of its family's colour; a wheel in it while its song is prepared. */
 @Composable
 private fun OneTouchChip(s: StarterWizard.Style, preparing: Boolean, enabled: Boolean, onClick: () -> Unit) {
-    val color = familyLook(s.family).second
+    // Tour 11, mo3 (T12): every style in the accent orange (the families' colours were blue, violet and yellow).
+    val color = Neon.Cyan
     val pill = RoundedCornerShape(50)
     Row(
         Modifier.heightIn(min = 48.dp).clip(pill).background(color.copy(alpha = if (preparing) 0.32f else 0.16f))
@@ -325,7 +327,7 @@ private fun OtherStarts(starters: List<ProjectStarter>, quick: QuickUi, actions:
             // The Remix opens on the project already open: no new project, no mode to choose.
             Icons.Filled.Album, !busy) { leave(); remix() }
     }
-    StarterRow(tr("Importer un projet (.zip)"), tr("Un projet envoyé depuis un autre téléphone."), "import", Icons.Filled.FolderOpen, !busy) { actions.importZip() }
+    StarterRow(tr("Importer un morceau (.zip)"), tr("Un morceau envoyé depuis un autre téléphone."), "import", Icons.Filled.FolderOpen, !busy) { actions.importZip() }
 }
 
 /** A simple starter (the starting beat, the empty project): an icon, its name, a line, a chevron. */
@@ -345,7 +347,8 @@ private fun StarterRow(title: String, description: String, tag: String, icon: Im
             }
             Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
                 Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                Text(description, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                // Tour 11, A4-L5b: the whole line, whatever the text size (was cut on « … » at 200 %).
+                Text(description, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
             }
             Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, tint = Neon.TextSecondary)
         }
@@ -380,8 +383,8 @@ private fun DemoRow(s: ProjectStarter, index: Int, quick: QuickUi, actions: Proj
                 }
             }
             Column(Modifier.weight(1f).padding(start = 12.dp, end = 4.dp)) {
-                Text(tr(s.title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                Text(tr(s.description), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(tr(s.title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                Text(tr(s.description), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
             }
         }
     }
@@ -396,7 +399,8 @@ private fun DemoRow(s: ProjectStarter, index: Int, quick: QuickUi, actions: Proj
 private fun QuickStyleCard(s: StarterWizard.Style, quick: QuickUi, ask: (String) -> Unit) {
     val preparing = quick.creating == s.id
     val busy = quick.creating != null
-    val color = familyLook(s.family).second
+    // Tour 11, mo3 (T12): every style in the accent orange (the families' colours were blue, violet and yellow).
+    val color = Neon.Cyan
     Card(
         colors = CardDefaults.cardColors(containerColor = Neon.SurfaceHigh),
         border = if (preparing) BorderStroke(1.5.dp, Neon.Cyan) else null,
@@ -407,7 +411,7 @@ private fun QuickStyleCard(s: StarterWizard.Style, quick: QuickUi, ask: (String)
             Column(Modifier.weight(1f).padding(start = 12.dp, end = 4.dp, top = 10.dp, bottom = 2.dp)) {
                 Row(Modifier.padding(end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(tr(s.name), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = if (preparing) Neon.Cyan else Neon.TextPrimary,
-                        maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+                        modifier = Modifier.weight(1f))
                     Text("${s.bpm.roundToInt()} BPM · ${com.pocketstudio.app.library.StyleLengths.label(s)}", style = MaterialTheme.typography.labelMedium, color = color, maxLines = 1,
                         modifier = Modifier.padding(start = 8.dp).clip(RoundedCornerShape(50)).background(color.copy(alpha = 0.16f)).padding(horizontal = 8.dp, vertical = 2.dp))
                 }
@@ -418,7 +422,7 @@ private fun QuickStyleCard(s: StarterWizard.Style, quick: QuickUi, ask: (String)
                     }
                 } else {
                     Text(tr(s.description), style = MaterialTheme.typography.bodySmall, color = Neon.TextPrimary.copy(alpha = 0.72f),
-                        maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(end = 8.dp))
+                        modifier = Modifier.padding(end = 8.dp))
                 }
                 // The touch on the card makes the song; the assistant is the second, quieter way.
                 // Two lines, not one row: neither is ever cut, whatever the language or the text size.

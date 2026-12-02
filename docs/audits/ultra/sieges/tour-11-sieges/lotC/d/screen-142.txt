@@ -1,0 +1,32 @@
+Écran 142 (588x1278)
+icône (dossier ouvert) ✓ @ 161,42
+bouton « Simple » @ 367,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 174 Tempo » @ 83,144
+bouton « ? » @ 543,144
+texte « Ajouter : » [coupé] @ 119,216
+texte « Comprendre les parties Chapitre 9/15 · Fait · Facile » @ 199,348
+icône (liste) « Chapitres » @ 436,348
+icône ⌄ @ 531,348
+image (coupe) @ 57,653
+texte « Bravo, chapitre fini ! » @ 282,523
+texte « Écoute ton morceau tel qu'il est maintenant, puis passe au chapitre suivant : « Construis tes parties ». » [coupé] @ 319,667
+icône « Lire la suite » ⌄ @ 294,818
+bouton → « Chapitre suivant  » @ 453,918
+bouton ▶ «  Écouter mon morceau » @ 216,918
+icône ← @ 57,918
+icône ▶ « le morceau » @ 273,1047
+texte « 174 Tempo » @ 432,1046
+icône ↶ « Annuler » @ 49,1047
+image ↷ @ 135,1035
+icône ⋮ « Plus » @ 539,1046
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 314,1248
+texte « ✎  Noter » @ 437,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 135,1248

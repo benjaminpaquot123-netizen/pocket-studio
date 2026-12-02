@@ -1,0 +1,38 @@
+Écran 181 (588x1278)
+icône (dossier ouvert) ✓ @ 161,42
+bouton « Simple » @ 367,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 174 Tempo » @ 83,144
+texte « Intro mesure 1/128 » @ 303,144
+bouton « ? » @ 543,144
+icône ▶ [coupé] @ 78,216
+texte « B · Intro 24 mes. » [coupé] @ 222,216
+icône − [désactivé, coupé] @ 366,222
+icône + [désactivé, coupé] @ 438,222
+icône ⋮ [coupé] @ 510,222
+texte « Les transitions Chapitre 12/15 · Étape 1/2 · Facile » @ 199,320
+icône (liste) « Chapitres » @ 436,320
+icône ⌄ @ 531,320
+texte « À toi : touche « Aller dans la partie Montée ». » [coupé] @ 294,458
+texte « ▸ Pourquoi ? » @ 294,527
+icône « Lire la suite » ⌄ @ 294,590
+bouton ⊕ «   Aller dans la partie « Montée » » @ 294,699
+bouton ▶ «  Écouter l'exemple » @ 154,835
+bouton (œil) «  Montre-moi » @ 433,835
+icône ← «  Précédent » @ 156,943
+icône « Suivant  » → @ 458,943
+icône ▶ « le morceau » @ 273,1047
+texte « 174 Tempo » @ 432,1046
+icône ↶ « Annuler » @ 49,1047
+image ↷ @ 135,1035
+icône ⋮ « Plus » @ 539,1046
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 314,1248
+texte « ✎  Noter » @ 437,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 135,1248

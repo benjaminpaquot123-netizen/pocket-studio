@@ -1,0 +1,58 @@
+Écran 76 (588x1278)
+icône (dossier ouvert) ✓ « Il mio progetto 1 Salvato » @ 160,42
+bouton « Semplice » @ 363,42
+icône ● @ 452,42
+bouton ▶ « questa parte » @ 533,42
+bouton « 84  Tempo » @ 75,114
+bouton « ? » @ 543,114
+icône « Parte: A » ▾ @ 76,180
+texte « Hi-hat » [coupé] @ 90,224
+bouton « 1 » [état « colpo, forza 100 % »] @ 70,288
+bouton [état « vuoto »] @ 133,288
+bouton [état « colpo, forza 100 % »] @ 197,289
+bouton [état « colpo, forza 100 % »] @ 261,289
+bouton « 2 » [état « colpo, forza 100 % »] @ 325,289
+bouton [état « vuoto »] @ 389,289
+bouton [état « colpo, forza 100 % »] @ 453,289
+bouton [état « vuoto »] @ 517,289
+bouton « 3 » [état « colpo, forza 100 % »] @ 70,367
+bouton [état « vuoto »] @ 133,367
+bouton [état « colpo, forza 100 % »] @ 197,368
+bouton [état « colpo, forza 100 % »] @ 261,368
+bouton « 4 » [état « colpo, forza 100 % »] @ 325,368
+bouton [état « vuoto »] @ 389,368
+bouton [état « colpo, forza 100 % »] @ 453,368
+bouton [état « colpo, forza 100 % »] @ 517,368
+texte « tutto » @ 145,453
+texte « 1/2 » @ 221,453
+texte « 1/4 » @ 296,453
+texte « Riempi » @ 74,453
+texte « ⇠ » @ 211,525
+texte « ⇢ » @ 286,525
+texte « Cancella » @ 382,525
+texte « Spostamento » @ 111,525
+texte « Svuota · Battuta 2 » @ 145,597
+texte « La batteria ovattata Capitolo 3/13 · Passo 3/6 · Facile » @ 216,675
+icône (liste) « Capitoli » @ 453,675
+icône ⌄ @ 531,675
+image (coupe) @ 57,792
+texte « Bravo, ce l'hai fatta! » @ 193,765
+texte « Ascolta il tuo risultato, poi tocca “Passo successivo” quando vuoi. » @ 319,807
+bouton ▶ «  Ascolta il tuo risultato » @ 154,894
+bouton ▶ «  Ascolta l'esempio » @ 433,894
+icône ← «  Indietro » @ 95,978
+bouton « Passo successivo  » → @ 441,978
+icône ↶ « Annulla » @ 72,1062
+image ↷ @ 180,1052
+bouton ▶ « il brano » @ 288,1062
+texte « 84 Tempo » @ 402,1062
+icône ⋮ « Altro » @ 516,1062
+onglet (lignes et note) « Il mio brano » @ 54,1158
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 174,1158
+onglet (touches de piano) « Tastiera » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Condividi » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

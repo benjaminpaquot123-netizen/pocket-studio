@@ -1,0 +1,11 @@
+Écran 7 (588x1278)
+texte « J'apprends » @ 242,48
+icône ← @ 60,48
+texte « Tu fais tout le morceau toi-même, étape par étape : je t'explique et je vérifie. » @ 294,225
+texte « Choisis ton style » @ 194,397
+bouton « UK Garage 132 BPM » → [coupé] @ 294,500
+bouton « Drum & bass 174 BPM » → @ 294,644
+bouton « Jump up DnB 174 BPM » → @ 294,810
+bouton « Dubstep 140 BPM » → @ 294,976
+bouton « Minimal 128 BPM » → @ 294,1142
+bouton → « Gabber 175 BPM » [coupé] @ 294,1248

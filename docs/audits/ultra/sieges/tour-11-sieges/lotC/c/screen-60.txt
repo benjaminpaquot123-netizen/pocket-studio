@@ -1,0 +1,50 @@
+Écran 60 (588x1278)
+icône (dossier ouvert) ✓ « Il mio progetto 1 Salvato » @ 160,42
+bouton « Semplice » @ 363,42
+icône ● @ 452,42
+bouton ▶ « questa parte » @ 533,42
+bouton « 84  Tempo » @ 75,114
+bouton « ? » @ 543,114
+icône « Parte: A » ▾ @ 76,180
+texte « Hi-hat · Ancora 4 caselle tratteggiate qui » [coupé] @ 270,224
+texte « Battuta 2 · 11 caselle → » @ 403,274
+bouton « 1 » [état « colpo, forza 100 % »] @ 70,357
+bouton [état « vuoto »] @ 133,357
+bouton [état « colpo, forza 100 % »] @ 197,358
+bouton [état « colpo, forza 100 % »] @ 261,358
+bouton « 2 » [état « colpo, forza 100 % »] @ 325,358
+bouton [état « vuoto »] @ 389,358
+bouton [état « colpo, forza 100 % »] @ 453,358
+bouton [état « vuoto »] @ 517,358
+bouton « 3 » [état « colpo, forza 100 % »] @ 70,436
+bouton [état « vuoto »] @ 133,436
+bouton [état « colpo, forza 100 % »] @ 197,437
+bouton [état « vuota, tratteggiata: toccala »] @ 261,437
+bouton « 4 » [état « vuota, tratteggiata: toccala »] @ 325,437
+bouton [état « vuoto »] @ 389,437
+bouton [état « vuota, tratteggiata: toccala »] @ 453,437
+bouton [état « vuota, tratteggiata: toccala »] @ 517,437
+texte « La batteria ovattata Capitolo 3/13 · Passo 3/6 · Facile » @ 216,522
+icône (liste) « Capitoli » @ 453,522
+icône ⌄ @ 531,522
+texte « Tocca a te: sul pad “Hi-hat”, tocca le caselle tratteggiate. » @ 294,621
+texte « ▸ Perché? » @ 294,681
+bouton (doigt qui touche) «   Lo faccio io » @ 294,813
+bouton ▶ «  Ascolta l'esempio » @ 154,897
+bouton (œil) «  Mostrami » @ 433,897
+icône ← «  Indietro » @ 95,978
+icône « Avanti  » → @ 500,978
+icône ↶ « Annulla » @ 72,1062
+image ↷ @ 180,1052
+bouton ▶ « il brano » @ 288,1062
+texte « 84 Tempo » @ 402,1062
+icône ⋮ « Altro » @ 516,1062
+onglet (lignes et note) « Il mio brano » @ 54,1158
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 174,1158
+onglet (touches de piano) « Tastiera » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Condividi » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

@@ -1,0 +1,38 @@
+Écran 207 (588x1278)
+icône (dossier ouvert) ✓ « マイプロジェクト 1 保存しました » @ 182,42
+bouton « プロ » @ 392,42
+icône ● @ 465,42
+bouton ▶ « このパート » @ 540,42
+bouton « 132  BPM » @ 73,114
+icône « ドロップ 小節 33/128 » ▾ @ 231,114
+bouton (flèches en boucle) [état « オフ »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+texte « 目標ラウドネス » @ 115,159
+bouton « ? » [coupé] @ 210,162
+bouton « オート（スタイル） · −9 LUFS » @ 213,228
+bouton « クラブ · −8 LUFS » [sélectionné] @ 150,309
+icône (liste) « チャプター » @ 444,410
+texte « マスタリング チャプター 15/16 · 完了 · プロ » @ 207,410
+icône ⌄ @ 531,410
+image (coupe) @ 57,528
+texte « よくできました、章クリア！ » @ 226,500
+texte « 今の曲を聴いてから、次の章へ進もう：「曲をシェアしよう」。 » @ 319,543
+bouton ▶ «  自分の曲を聴く » @ 154,897
+bouton ▶ «  例を聴く » @ 433,897
+icône ← «  前へ » @ 77,978
+bouton « 次の章  » → @ 503,978
+icône ↶ « 元に戻す » @ 72,1062
+icône ↷ « やり直す » [désactivé] @ 180,1062
+bouton ▶ « 曲 » @ 288,1062
+texte « 132 テンポ » @ 402,1062
+icône (trois points reliés) « シェア » @ 516,1062
+onglet (ligne brisée et points) « 構成 » @ 54,1158
+onglet (touches de piano) « サウンド » @ 174,1158
+onglet (curseurs) « ミックス » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « その他 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

@@ -1,0 +1,11 @@
+Écran 5 (588x1278)
+texte « J'apprends » @ 242,48
+icône ← @ 60,48
+texte « Tu fais tout le morceau toi-même, étape par étape : je t'explique et je vérifie. » @ 294,225
+texte « Choisis ton style » @ 194,397
+bouton « Deep house 120 BPM » → [coupé] @ 294,491
+bouton « Tech house 126 BPM » → @ 294,626
+bouton « Acid house 130 BPM » → @ 294,792
+bouton « UK Garage 132 BPM » → @ 294,958
+bouton « Drum & bass 174 BPM » → @ 294,1124
+bouton → « Jump up DnB 174 BPM » [coupé] @ 294,1239

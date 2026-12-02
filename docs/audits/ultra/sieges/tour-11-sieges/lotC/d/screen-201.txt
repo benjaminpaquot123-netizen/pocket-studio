@@ -1,0 +1,32 @@
+Écran 201 (588x1278)
+icône (dossier ouvert) ✓ @ 161,42
+bouton « Simple » @ 367,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 174 Tempo » @ 83,144
+texte « Montée mesure 25/128 » @ 315,144
+bouton « ? » @ 543,144
+texte « À toi : monte ce qui doit s'entendre, baisse ce qui gêne. Touche ▶ pour écouter une piste seule. » [coupé] @ 297,211
+texte « Exporte ton morceau Chapitre 15/15 · Étape 1/1 · Facile » @ 199,348
+icône (liste) « Chapitres » @ 436,348
+icône ⌄ @ 531,348
+texte « À toi : partage ton morceau : l'appli en fait un fichier son. « M4A » fait un fichier léger pour tes amis, « WAV » garde la qualité studio. » [coupé] @ 294,577
+texte « ▸ Pourquoi ? » @ 294,709
+icône « Lire la suite » ⌄ @ 294,772
+bouton (doigt qui touche) «   Y aller » @ 294,854
+icône ← «  Précédent » @ 156,943
+icône « Suivant  » → @ 458,943
+icône ▶ « le morceau » @ 273,1047
+texte « 174 Tempo » @ 432,1046
+icône ↶ « Annuler » @ 49,1047
+image ↷ @ 135,1035
+icône ⋮ « Plus » @ 539,1046
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » [sélectionné] @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 314,1248
+texte « ✎  Noter » @ 437,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 135,1248

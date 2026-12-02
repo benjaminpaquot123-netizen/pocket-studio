@@ -1,0 +1,51 @@
+Écran 78 (588x1278)
+icône (dossier ouvert) ✓ « Il mio progetto 1 Salvato » @ 160,42
+bouton « Semplice » @ 363,42
+icône ● @ 452,42
+bouton ▶ « questa parte » @ 533,42
+bouton « 84  Tempo » @ 75,114
+bouton « ? » @ 543,114
+icône « Parte: A » ▾ @ 76,180
+texte « Bordo del tamburo · Ancora 3 caselle tratteggiate qui » [coupé] @ 298,240
+texte « Battuta 2 · 4 caselle → » @ 405,307
+bouton « 1 » [état « vuoto »] @ 70,390
+bouton [état « vuoto »] @ 133,390
+bouton [état « vuoto »] @ 197,391
+bouton [état « colpo, forza 100 % »] @ 261,391
+bouton « 2 » [état « vuoto »] @ 325,391
+bouton [état « vuoto »] @ 389,391
+bouton [état « vuoto »] @ 453,391
+bouton [état « vuota, tratteggiata: toccala »] @ 517,391
+bouton « 3 » [état « vuoto »] @ 70,469
+bouton [état « vuoto »] @ 133,469
+bouton [état « vuoto »] @ 197,470
+bouton [état « vuota, tratteggiata: toccala »] @ 261,470
+bouton « 4 » [état « vuoto »] @ 325,470
+bouton [état « vuoto »] @ 389,470
+bouton [état « vuoto »] @ 453,470
+bouton [état « vuota, tratteggiata: toccala »] @ 517,470
+icône (liste) « Capitoli » @ 453,555
+texte « La batteria ovattata Capitolo 3/13 · Passo 4/6 · Facile » @ 216,555
+icône ⌄ @ 531,555
+texte « Tocca a te: sul pad “Bordo del tamburo”, tocca le caselle tratteggiate. » @ 294,654
+texte « • Pad: un quadrato che tocchi per suonare un suono. » @ 260,712
+texte « ▸ Perché? » @ 294,750
+bouton (doigt qui touche) «   Lo faccio io » @ 294,813
+bouton ▶ «  Ascolta l'esempio » @ 154,897
+bouton (œil) «  Mostrami » @ 433,897
+icône ← «  Indietro » @ 95,978
+icône « Avanti  » → @ 500,978
+icône ↶ « Annulla » @ 72,1062
+image ↷ @ 180,1052
+bouton ▶ « il brano » @ 288,1062
+texte « 84 Tempo » @ 402,1062
+icône ⋮ « Altro » @ 516,1062
+onglet (lignes et note) « Il mio brano » @ 54,1158
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 174,1158
+onglet (touches de piano) « Tastiera » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Condividi » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

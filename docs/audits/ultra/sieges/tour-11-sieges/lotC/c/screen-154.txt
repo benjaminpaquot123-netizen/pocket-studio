@@ -1,0 +1,58 @@
+Écran 154 (588x1278)
+icône (dossier ouvert) ✓ « Il mio progetto 1 Salvato » @ 160,42
+bouton « Semplice » @ 363,42
+icône ● @ 452,42
+bouton ▶ « questa parte » @ 533,42
+bouton « 84  Tempo » @ 75,114
+icône « Strofa battuta 13/64 » ▾ @ 244,114
+bouton « ? » @ 543,114
+icône « Parte: C · Strofa » ▾ @ 117,180
+texte « Rullante » @ 100,230
+bouton « 1 » [état « vuoto »] @ 70,299
+bouton [état « vuoto »] @ 133,299
+bouton [état « vuoto »] @ 197,300
+bouton [état « vuoto »] @ 261,300
+bouton « 2 » [état « colpo, forza 100 % »] @ 325,300
+bouton [état « vuoto »] @ 389,300
+bouton [état « vuoto »] @ 453,300
+bouton [état « vuoto »] @ 517,300
+bouton « 3 » [état « vuoto »] @ 70,378
+bouton [état « vuoto »] @ 133,378
+bouton [état « vuoto »] @ 197,379
+bouton [état « vuoto »] @ 261,379
+bouton « 4 » [état « vuoto »] @ 325,379
+bouton [état « vuoto »] @ 389,379
+bouton [état « vuoto »] @ 453,379
+bouton [état « vuoto »] @ 517,379
+texte « tutto » @ 145,464
+texte « 1/2 » @ 221,464
+texte « 1/4 » @ 296,464
+texte « Riempi » @ 74,464
+texte « ⇠ » @ 211,536
+texte « ⇢ » @ 286,536
+texte « Cancella » @ 382,536
+texte « Spostamento » @ 111,536
+texte « Svuota · Battuta 2 » [coupé] @ 145,583
+texte « Gli effetti Capitolo 11/13 · Passo 1/1 · Facile » @ 216,636
+icône (liste) « Capitoli » @ 453,636
+icône ⌄ @ 531,636
+texte « Ascolta il reverb: il rullante e gli accordi, prima senza, poi con. » @ 294,735
+texte « • Accordo: più note suonate insieme. » @ 189,793
+texte « ▸ Perché? » @ 294,831
+bouton ▶ «  Ascolta l'esempio » @ 294,894
+icône ← «  Indietro » @ 95,978
+icône « Avanti  » → @ 500,978
+icône ↶ « Annulla » @ 72,1062
+image ↷ @ 180,1052
+bouton ▶ « il brano » @ 288,1062
+texte « 84 Tempo » @ 402,1062
+icône ⋮ « Altro » @ 516,1062
+onglet (lignes et note) « Il mio brano » @ 54,1158
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 174,1158
+onglet (touches de piano) « Tastiera » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Condividi » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

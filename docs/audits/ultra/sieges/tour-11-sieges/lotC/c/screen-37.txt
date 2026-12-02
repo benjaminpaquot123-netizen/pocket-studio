@@ -1,0 +1,59 @@
+Écran 37 (588x1278)
+icône (dossier ouvert) ✓ « Il mio progetto 1 Salvato » @ 160,42
+bouton « Semplice » @ 363,42
+icône ● @ 452,42
+bouton ▶ « questa parte » @ 533,42
+bouton « 84  Tempo » @ 75,114
+bouton « ? » @ 543,114
+icône « Parte: A » ▾ @ 76,180
+titre « PASSI: GRANCASSA 1 » [coupé, état « Espanso »] @ 212,226
+bouton « ? » [coupé] @ 330,226
+bouton « Tutti i pad » [coupé] @ 470,228
+texte « Battuta » @ 78,301
+bouton « ? » @ 135,300
+texte « ◀ » [désactivé] @ 202,300
+bouton « 1 » [sélectionné] @ 283,300
+bouton « 2 » @ 364,300
+texte « ▶ » @ 445,300
+bouton « Segui » @ 96,381
+texte « Battuta 1/2 » @ 109,448
+texte « Grancassa 1 · Ancora 3 caselle tratteggiate qui » @ 298,492
+texte « Battuta 2 · 3 caselle → » @ 405,564
+bouton « 1 » [état « vuota, tratteggiata: toccala »] @ 70,647
+bouton [état « vuoto »] @ 133,647
+bouton [état « vuoto »] @ 197,648
+bouton [état « vuoto »] @ 261,648
+bouton « 2 » [état « vuoto »] @ 325,648
+bouton [état « vuoto »] @ 389,648
+bouton [état « vuoto »] @ 453,648
+bouton [état « vuota, tratteggiata: toccala »] @ 517,648
+bouton « 3 » [état « vuoto »] @ 70,726
+bouton [état « vuoto »] @ 133,726
+bouton [état « vuota, tratteggiata: toccala »] @ 197,727
+bouton [état « vuoto »] @ 261,727
+bouton « 4 » [état « vuoto »] @ 325,727
+bouton [état « vuoto »] @ 389,727
+bouton [état « vuoto »] @ 453,727
+bouton [état « vuoto »] @ 517,727
+texte « tutto » [coupé] @ 145,806
+texte « 1/2 » [coupé] @ 221,806
+texte « 1/4 » [coupé] @ 296,806
+texte « Riempi » @ 74,812
+icône (liste) « Capitoli » @ 453,879
+texte « La batteria ovattata Capitolo 3/13 · Passo 1/6 · Facile » @ 216,879
+icône ⌃ @ 531,879
+icône « Tocca a te: sul pad “Grancassa 1”, tocca le caselle tratteggiate delle 2 battute. Leggi » ⌃ @ 294,978
+icône ↶ « Annulla » @ 72,1062
+image ↷ @ 180,1052
+bouton ▶ « il brano » @ 288,1062
+texte « 84 Tempo » @ 402,1062
+icône ⋮ « Altro » @ 516,1062
+onglet (lignes et note) « Il mio brano » @ 54,1158
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 174,1158
+onglet (touches de piano) « Tastiera » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Condividi » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

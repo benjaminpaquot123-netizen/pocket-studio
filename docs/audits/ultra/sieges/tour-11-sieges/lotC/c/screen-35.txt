@@ -1,0 +1,44 @@
+Écran 35 (588x1278)
+icône (dossier ouvert) ✓ « Il mio progetto 1 Salvato » @ 160,42
+bouton « Semplice » @ 363,42
+icône ● @ 452,42
+bouton ▶ « questa parte » @ 533,42
+bouton « 84  Tempo » @ 75,114
+bouton « ? » @ 543,114
+bouton « Accordi Rhodes FM » ⋮ @ 107,186
+icône ♪ « Suono » @ 275,186
+bouton + «  Traccia » @ 438,186
+icône « Parte: A » ▾ @ 76,264
+bouton « Accordi · battuta 1/8 Tutte le note tratteggiate sono state messe » @ 294,336
+texte « batt. » @ 69,393
+bouton « 1 » @ 321,405
+dessin [coupé] @ 69,444
+dessin @ 69,463
+texte « Do3 » @ 69,490
+dessin @ 69,517
+dessin [coupé] @ 69,537
+dessin [coupé] @ 321,490
+icône (liste) « Capitoli » @ 453,591
+texte « Prima gli accordi Capitolo 2/13 · Fatto · Facile » @ 216,591
+icône ⌄ @ 531,591
+image (coupe) @ 57,708
+texte « Bravo, capitolo finito! » @ 200,681
+texte « Ascolta il tuo brano così com'è ora, poi passa al capitolo successivo: “La batteria ovattata”. » @ 319,723
+bouton ▶ «  Ascolta il mio brano » @ 154,897
+bouton ▶ «  Ascolta l'esempio » @ 433,897
+icône ← «  Indietro » @ 95,978
+bouton « Capitolo successivo  » → @ 429,978
+icône ↶ « Annulla » @ 72,1062
+image ↷ @ 180,1052
+bouton ▶ « il brano » @ 288,1062
+texte « 84 Tempo » @ 402,1062
+icône ⋮ « Altro » @ 516,1062
+onglet (lignes et note) « Il mio brano » @ 54,1158
+onglet (quatre carrés) « Ritmo » @ 174,1158
+onglet (touches de piano) « Tastiera » [sélectionné] @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Condividi » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

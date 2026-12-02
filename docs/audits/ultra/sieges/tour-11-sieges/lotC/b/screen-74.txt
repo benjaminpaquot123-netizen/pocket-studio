@@ -1,0 +1,64 @@
+Écran 74 (588x1278)
+icône (dossier ouvert) ✓ « マイプロジェクト 1 保存しました » @ 143,42
+bouton « プロ » @ 314,42
+bouton « A » ▾ @ 390,42
+icône ● @ 465,42
+bouton ▶ « このパート » @ 540,42
+bouton « 132  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « ドラム 16パッド » [sélectionné] @ 79,183
+onglet « ボーカル マイク » @ 225,183
+onglet « リミックス 分離 » @ 384,183
+bouton «  トラック » + [coupé] @ 520,183
+image → @ 577,184
+texte « パート：A » @ 69,243
+texte « シンバル » [coupé] @ 100,272
+bouton « 1 » [état « ヒット、強さ 100 % »] @ 70,348
+bouton [état « 空 »] @ 133,348
+bouton [état « ヒット、強さ 100 % »] @ 197,349
+bouton [état « 空 »] @ 261,349
+bouton « 2 » [état « ヒット、強さ 100 % »] @ 325,349
+bouton [état « 空 »] @ 389,349
+bouton [état « ヒット、強さ 100 % »] @ 453,349
+bouton [état « 空 »] @ 517,349
+bouton « 3 » [état « ヒット、強さ 100 % »] @ 70,427
+bouton [état « 空 »] @ 133,427
+bouton [état « ヒット、強さ 100 % »] @ 197,428
+bouton [état « 空 »] @ 261,428
+bouton « 4 » [état « ヒット、強さ 100 % »] @ 325,428
+bouton [état « 空 »] @ 389,428
+bouton [état « ヒット、強さ 100 % »] @ 453,428
+bouton [état « 空 »] @ 517,428
+bouton « ヒット » [sélectionné] @ 98,513
+bouton « ロール » @ 217,513
+bouton « パン » @ 326,513
+bouton « ピッチ » @ 435,513
+bouton « ベロシティ » [coupé] @ 522,513
+texte « すべて » @ 147,597
+texte « 1/2 » @ 229,597
+texte « 1/4 » @ 304,597
+texte « 埋める » @ 71,597
+icône (liste) « チャプター » @ 444,679
+texte « ハイハットとパーカッション チャプター 4/16 · ステップ 4/5 · プロ » @ 207,679
+icône ⌄ @ 531,679
+image (coupe) @ 57,797
+texte « よくできました、成功！ » @ 205,769
+texte « 結果を聴いて、好きなときに「次のステップ」をタップしてね。 » @ 319,812
+bouton ▶ «  結果を聴く » @ 154,897
+bouton ▶ «  例を聴く » @ 433,897
+icône ← «  前へ » @ 77,978
+bouton « 次のステップ  » → @ 472,978
+icône ↶ « 元に戻す » @ 72,1062
+icône ↷ « やり直す » [désactivé] @ 180,1062
+bouton ▶ « 曲 » @ 288,1062
+texte « 132 テンポ » @ 402,1062
+icône (trois points reliés) « シェア » @ 516,1062
+onglet (ligne brisée et points) « 構成 » @ 54,1158
+onglet (touches de piano) « サウンド » [sélectionné] @ 174,1158
+onglet (curseurs) « ミックス » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « その他 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

@@ -1,0 +1,47 @@
+{
+  "siege": "a",
+  "niveau": "2",
+  "options": {
+    "lang": "en",
+    "device": "phone",
+    "font": "100",
+    "mode": "pro",
+    "gestes.max": "260",
+    "mission": "tuto-pro",
+    "timeout.minutes": "30",
+    "niveau": "2"
+  },
+  "mesures": {
+    "gestes": 53,
+    "images": 4,
+    "gestes_premier_son": 9,
+    "gestes_premier_partage": null,
+    "touchers_a_vide": 1,
+    "touchers_desactives": 0,
+    "retours": 0,
+    "retours_immediats": 0,
+    "ecrans": 57,
+    "ecrans_revisites": 11,
+    "defilements_sans_toucher": 2,
+    "appels_aide": 0,
+    "abandon": "rien ne change (5 écrans identiques)",
+    "gels": 0,
+    "moteur_absent": 0,
+    "refus_pouce": 0,
+    "constats_layout": 77,
+    "plantage": false,
+    "fin": "rien ne change (5 écrans identiques)",
+    "premier_ecran_s": {
+      "reel": 11.9,
+      "simule": 2.4,
+      "jvm": 27.0,
+      "travail_de_fond": false,
+      "vide": false,
+      "attente_banc": 0.0,
+      "verdict": "-"
+    }
+  },
+  "mission": "tuto-pro",
+  "resultat": "partielle",
+  "pourquoi": "« trap » en Pro : 7 étape(s), 3 chapitre(s) entier(s) sur 16, sans Bravo"
+}

@@ -1,0 +1,22 @@
+Écran 196 (588x1278)
+texte « À toi : le mix, c'est régler le volume de chaque piste. Dans l'onglet « Mix », baisse un peu le curseur de la piste « Accords », puis celui de la piste « Mélodie ». Sous le curseur, « Normal » devient « −1 », « −2 »… : plus bas, moins fort. » @ 294,327
+texte « • Accord : plusieurs notes jouées ensemble. » [coupé] @ 294,667
+icône « Lire la suite » ⌄ @ 294,718
+icône « Réduire » ⌃ @ 294,779
+bouton (doigt qui touche) «   Y aller » @ 294,854
+icône ← «  Précédent » @ 156,943
+icône « Suivant  » → @ 458,943
+icône ▶ « le morceau » @ 273,1047
+texte « 174 Tempo » @ 432,1046
+icône ↶ « Annuler » @ 49,1047
+image ↷ @ 135,1035
+icône ⋮ « Plus » @ 539,1046
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » [sélectionné] @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 314,1248
+texte « ✎  Noter » @ 437,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 135,1248

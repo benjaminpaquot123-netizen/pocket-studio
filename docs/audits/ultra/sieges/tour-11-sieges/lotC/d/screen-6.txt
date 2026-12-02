@@ -1,0 +1,10 @@
+Écran 6 (588x1278)
+texte « J'apprends » @ 242,48
+icône ← @ 60,48
+texte « Tu fais tout le morceau toi-même, étape par étape : je t'explique et je vérifie. » @ 294,225
+texte « Choisis ton style » @ 194,397
+bouton « Jump up DnB 174 BPM » → @ 294,522
+bouton « Dubstep 140 BPM » → @ 294,688
+bouton « Minimal 128 BPM » → @ 294,854
+bouton « Gabber 175 BPM » → @ 294,1020
+bouton « Afro house 122 BPM » → @ 294,1186

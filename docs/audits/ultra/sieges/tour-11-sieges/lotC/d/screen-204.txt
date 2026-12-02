@@ -1,0 +1,5 @@
+Écran 204 (588x1278)
+texte « Je prépare ton morceau… » @ 294,465
+texte « Vérification » @ 140,589
+texte « Ensuite, choisis l'appli pour l'envoyer. » @ 294,717
+bouton « Annuler » @ 440,845

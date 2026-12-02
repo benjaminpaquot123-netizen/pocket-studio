@@ -1,0 +1,43 @@
+Écran 216 (588x1278)
+icône (dossier ouvert) ✓ « マイソング 保存しました » @ 182,42
+bouton « プロ » @ 392,42
+icône ● @ 465,42
+bouton ▶ « このパート » @ 540,42
+bouton « 132  BPM » @ 73,114
+icône « ドロップ 小節 33/128 » ▾ @ 231,114
+bouton (flèches en boucle) [état « オフ »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+texte « ミュージック › BenStudio に保存：マイソング-曲-クラブ-20261202-151745.wav » @ 294,180
+texte « ✓ シェアの準備OK » @ 132,235
+texte « 長さ：3分53秒 » @ 108,268
+texte « レベル：目標どおり（クラブ） » @ 176,299
+texte « ピーク：上限以下、クリップなし » @ 186,330
+texte « WAV、48 kHz、24 bit » @ 142,361
+texte « 統合 −8.0 LUFS · ピーク −3.3 dBTP » @ 198,409
+bouton « ? » @ 375,408
+texte « 目標: クラブ · −8 LUFS » @ 143,456
+bouton « シェア » @ 294,518
+bouton (dossier) › « マイファイル 探してシェア：M4A、WAV、動画、.zip » [coupé] @ 272,577
+texte « 曲をシェアしよう チュートリアル完了：おめでとう！ · プロ » @ 207,636
+icône (liste) « チャプター » @ 444,636
+icône ⌄ @ 531,636
+image (coupe) @ 42,735
+texte « おめでとう、曲が完成！ 全部聴き直して、まだ変えていけるよ。 » @ 321,735
+bouton ▶ «  自分の曲を聴く » @ 294,816
+bouton ↺ «  チュートリアルをやり直す » @ 294,897
+bouton ✕ «  チュートリアルを閉じる » @ 294,978
+icône ↶ « 元に戻す » @ 72,1062
+icône ↷ « やり直す » [désactivé] @ 180,1062
+bouton ▶ « 曲 » @ 288,1062
+texte « 132 テンポ » @ 402,1062
+icône (trois points reliés) « シェア » @ 516,1062
+onglet (ligne brisée et points) « 構成 » @ 54,1158
+onglet (touches de piano) « サウンド » @ 174,1158
+onglet (curseurs) « ミックス » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « その他 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

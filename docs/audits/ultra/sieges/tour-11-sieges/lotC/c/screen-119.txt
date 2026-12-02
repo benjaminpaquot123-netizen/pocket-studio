@@ -1,0 +1,45 @@
+Écran 119 (588x1278)
+icône (dossier ouvert) ✓ « Il mio progetto 1 Salvato » @ 160,42
+bouton « Semplice » @ 363,42
+icône ● @ 452,42
+bouton ▶ « questa parte » @ 533,42
+bouton « 84  Tempo » @ 75,114
+bouton « ? » @ 543,114
+bouton « Accordi Rhodes FM » @ 89,186
+bouton « Basso rotondo » @ 236,186
+bouton « Melodia Piano FM » ⋮ @ 392,186
+icône ♪ « Suono » [coupé] @ 527,186
+image → @ 577,187
+icône « Parte: A » ▾ @ 76,264
+dessin [coupé] @ 69,305
+dessin @ 69,323
+dessin @ 69,350
+dessin @ 69,377
+dessin @ 69,404
+dessin @ 69,431
+dessin @ 69,458
+dessin [coupé] @ 321,385
+icône (liste) « Capitoli » @ 453,519
+texte « La tua prima parte: il Ritornello Capitolo 6/13 · Passo 1/2 · Facile » @ 216,519
+icône ⌄ @ 531,519
+texte « Ascolta il tuo loop per qualche secondo (tutto quello che hai fatto), poi l'esempio. Suona tutto insieme: è il Ritornello, la parte più piena. » @ 294,636
+texte « • Loop: un passaggio che si ripete senza fermarsi. » @ 251,712
+texte « ▸ Perché? » @ 294,750
+bouton ▶ «   Ascolta il tuo risultato » @ 294,813
+bouton ■ «  Ferma l'ascolto » @ 294,897
+icône ← «  Indietro » @ 95,978
+icône « Avanti  » → @ 500,978
+icône ↶ « Annulla » @ 72,1062
+image ↷ @ 180,1052
+bouton ▶ « il brano » @ 288,1062
+texte « 84 Tempo » @ 402,1062
+icône ⋮ « Altro » @ 516,1062
+onglet (lignes et note) « Il mio brano » @ 54,1158
+onglet (quatre carrés) « Ritmo » @ 174,1158
+onglet (touches de piano) « Tastiera » [sélectionné] @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Condividi » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

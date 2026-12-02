@@ -1,0 +1,44 @@
+Écran 164 (588x1278)
+icône (dossier ouvert) ✓ @ 161,42
+bouton « Simple » @ 367,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 174 Tempo » @ 83,144
+texte « Intro mesure 1/40 » @ 296,144
+bouton « ? » @ 543,144
+texte « B · Intro × 1  ·  8 mes. » @ 222,296
+icône ▶ @ 78,296
+icône − [désactivé] @ 366,296
+icône + @ 438,296
+icône ⋮ @ 510,296
+texte « C · Montée × 1  ·  4 mes. » @ 330,438
+icône ▶ @ 78,439
+icône − [désactivé] @ 366,528
+icône + @ 438,528
+icône ⋮ @ 510,528
+icône ▶ @ 78,630
+texte « A · Groove × 1  ·  8 mes. » @ 330,629
+icône − [désactivé] @ 366,719
+icône + @ 438,719
+icône ⋮ @ 510,719
+texte « D · Drop × 1  ·  8 mes. » [coupé] @ 222,798
+icône ▶ [coupé] @ 78,815
+icône − [désactivé, coupé] @ 366,821
+icône + [coupé] @ 438,821
+icône ⋮ [coupé] @ 510,821
+icône « À toi : dans « Mon morceau », sous « Ajouter », touche dans l'ordre les boutons qui finissent par Intro, Montée, Drop, Break, Montée, Drop 2 et Fin (par exemple « + B · Intro »). Les durées ne sont pas encore les bonnes : l'étape suivante les règle. Lire » ⌃ @ 258,921
+icône ⌃ @ 531,921
+icône ▶ « le morceau » @ 273,1047
+texte « 174 Tempo » @ 432,1046
+icône ↶ « Annuler » @ 49,1047
+image ↷ @ 135,1035
+icône ⋮ « Plus » @ 539,1046
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 314,1248
+texte « ✎  Noter » @ 437,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 135,1248

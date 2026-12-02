@@ -1,0 +1,76 @@
+Écran 102 (588x1278)
+icône (dossier ouvert) ✓ « マイプロジェクト 1 保存しました » @ 143,42
+bouton « プロ » @ 314,42
+bouton « A » ▾ @ 390,42
+icône ● @ 465,42
+bouton ■ « このパート » @ 540,42
+bouton « 132  BPM » @ 73,114
+icône (flèches en boucle) « A 小節 4/8 » [désactivé] @ 218,114
+bouton « ? » @ 543,114
+onglet « ボーカル マイク » [coupé] @ 67,186
+onglet « リミックス 分離 » @ 202,186
+bouton « ベース Plaits » @ 345,186
+bouton « コード プラック » ⋮ @ 488,186
+image ← @ 10,187
+image → @ 577,187
+texte « パート：A » @ 69,249
+dessin [coupé] @ 69,275
+dessin @ 69,285
+dessin @ 69,298
+dessin @ 69,311
+dessin @ 69,324
+dessin @ 69,337
+dessin @ 69,350
+dessin @ 69,363
+dessin @ 69,376
+dessin @ 69,389
+dessin @ 69,402
+dessin @ 69,415
+dessin @ 69,428
+dessin @ 69,441
+dessin @ 69,454
+dessin @ 69,467
+dessin @ 69,480
+dessin @ 69,493
+dessin @ 69,506
+dessin @ 69,519
+dessin @ 69,532
+dessin @ 69,545
+dessin @ 69,558
+dessin @ 69,571
+dessin @ 69,584
+dessin @ 69,597
+dessin @ 69,610
+dessin @ 69,623
+dessin @ 69,636
+dessin @ 69,649
+dessin @ 69,662
+dessin @ 69,675
+dessin @ 69,688
+dessin @ 69,701
+dessin @ 69,714
+dessin @ 69,727
+dessin @ 69,740
+dessin @ 69,753
+dessin @ 69,766
+dessin [coupé] @ 69,775
+dessin [coupé] @ 321,524
+texte « ベロシティ » @ 69,798
+icône (liste) « チャプター » @ 444,878
+texte « スタブ（コード） チャプター 6/16 · ステップ 1/2 · プロ » @ 207,878
+icône ⌃ @ 531,878
+icône « あなたの番：コードトラックを作り（音は「プラック」で短いプラック、ダブエコー）、1小節目を書こう：F マイナーのスタブを2つ、拍からずらして（ステップ 4 と 11）。 読む » ⌃ @ 294,977
+icône ↶ « 元に戻す » @ 72,1062
+icône ↷ « やり直す » [désactivé] @ 180,1062
+bouton ■ « 曲 » @ 288,1062
+texte « 132 テンポ » @ 402,1062
+icône (trois points reliés) « シェア » @ 516,1062
+onglet (ligne brisée et points) « 構成 » @ 54,1158
+onglet (touches de piano) « サウンド » [sélectionné] @ 174,1158
+onglet (curseurs) « ミックス » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « その他 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

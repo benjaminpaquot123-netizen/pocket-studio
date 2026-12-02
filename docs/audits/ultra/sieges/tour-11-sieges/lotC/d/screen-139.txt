@@ -1,0 +1,45 @@
+Écran 139 (588x1278)
+texte « Comprendre les parties Chapitre 9/15 · Étape 6/7 · Facile » @ 199,120
+icône (liste) « Chapitres » @ 436,120
+icône ⌄ @ 531,120
+texte « Écoute le Drop 2 : la même énergie, et le riff en plus. » @ 294,318
+texte « Énergie » @ 95,414
+texte «  Intro » @ 68,416
+texte «  Montée » @ 95,416
+texte «  Drop » @ 70,416
+texte «  Break » @ 78,416
+texte «  Drop 2 » @ 87,416
+texte «  Fin » @ 54,416
+texte « Intro » @ 73,525
+texte « 24 » @ 73,573
+texte « Montée » @ 207,525
+texte « 8 » @ 207,573
+texte « Drop » @ 355,525
+texte « 32 » @ 355,573
+texte « Break » @ 486,525
+texte « 8 » @ 487,573
+texte « Montée » @ 100,630
+texte « 8 » @ 100,678
+texte « Drop 2 » @ 253,630
+texte « 32 » @ 254,678
+texte « Fin » @ 363,630
+texte « 16 » @ 363,678
+texte « Chaque nombre : la durée de la partie en mesures. » @ 294,760
+texte « ▸ Pourquoi ? » @ 294,849
+bouton ■ «  Arrêter l'écoute » @ 294,945
+icône ← «  Précédent » @ 156,1034
+icône « Suivant  » → @ 458,1034
+icône ▶ « le morceau » @ 273,1138
+texte « 174 Tempo » @ 432,1137
+icône ↶ « Annuler » @ 49,1138
+image ↷ @ 135,1126
+icône ⋮ « Plus » @ 539,1137
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 54,1203
+onglet (quatre carrés) « Rythme » @ 174,1203
+onglet (touches de piano) « Clavier » @ 294,1203
+onglet (curseurs) « Mix » @ 414,1203
+onglet (trois points reliés) « Partager » @ 534,1203
+texte « ●  REC » @ 314,1248
+texte « ✎  Noter » @ 437,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 135,1248

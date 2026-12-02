@@ -1,0 +1,51 @@
+Écran 63 (588x1278)
+icône (dossier ouvert) ✓ @ 161,42
+bouton « Simple » @ 367,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 174 Tempo » @ 83,144
+bouton « ? » @ 543,144
+icône « Partie : A » ▾ @ 121,240
+texte « Mesure 1/2 » @ 159,302
+texte « Charley ouvert · Encore 1 case en pointillé ici » @ 298,380
+texte « Mesure 2 · 1 case → » @ 333,472
+bouton « 1 » [état « vide »] @ 70,559
+bouton [état « vide »] @ 133,559
+bouton [état « vide »] @ 197,560
+bouton [état « vide »] @ 261,560
+bouton « 2 » [état « vide »] @ 325,560
+bouton [état « vide »] @ 389,560
+bouton [état « vide »] @ 453,560
+bouton [état « vide »] @ 517,560
+bouton « 3 » [état « vide »] @ 70,638
+bouton [état « vide »] @ 133,638
+bouton [état « vide »] @ 197,639
+bouton [état « vide »] @ 261,639
+bouton « 4 » [état « vide »] @ 325,639
+bouton [état « vide »] @ 389,639
+bouton [état « vide, en pointillé : à toucher »] @ 453,639
+bouton [état « vide »] @ 517,639
+texte « Remplir » @ 110,724
+texte « tout » @ 232,724
+texte « 1/2 » @ 326,724
+texte « 1/4 » @ 411,724
+texte « Décalage » [coupé] @ 136,787
+texte « ⇠ » [désactivé, coupé] @ 260,785
+texte « ⇢ » [désactivé, coupé] @ 335,785
+texte « Effacer » [désactivé, coupé] @ 455,785
+icône « À toi : sur le pad « Charley ouvert », touche la case en pointillé de chaque mesure. Lire » ⌃ @ 258,897
+icône ⌃ @ 531,897
+texte « 174 Tempo » @ 432,1022
+icône ↶ « Annuler » @ 49,1023
+image ↷ @ 135,1011
+icône ▶ « le morceau » @ 273,1023
+icône ⋮ « Plus » @ 539,1022
+onglet (lignes et note) « Mon morceau » @ 54,1146
+onglet (quatre carrés) « Rythme » [sélectionné] @ 174,1146
+onglet (touches de piano) « Clavier » @ 294,1146
+onglet (curseurs) « Mix » @ 414,1146
+onglet (trois points reliés) « Partager » @ 534,1146
+texte « ●  REC » @ 314,1248
+texte « ✎  Noter » @ 437,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 135,1248

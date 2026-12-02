@@ -1,0 +1,68 @@
+Écran 201 (588x1278)
+icône (dossier ouvert) ✓ « マイプロジェクト 1 保存しました » @ 182,42
+bouton « プロ » @ 392,42
+icône ● @ 465,42
+bouton ▶ « このパート » @ 540,42
+bouton « 132  BPM » @ 73,114
+icône « ドロップ 小節 33/128 » ▾ @ 231,114
+bouton (flèches en boucle) [état « オフ »] @ 462,114
+bouton « ? » @ 543,114
+texte « 音量 » @ 57,164
+bouton « ? » @ 99,165
+icône (étincelles) «  パッドのエフェクト » @ 429,165
+texte « Acid 303 » [coupé] @ 46,252
+bouton (haut-parleur et ondes) [coupé, allumé, état « オン »] @ 19,327
+bouton (casque) [état « オフ »] @ 51,327
+curseur [coupé, état « +0.0 dB », à 80 %, poignée @ 42,390] @ 42,426
+texte « +0.0 » [coupé] @ 31,505
+texte « ベース » @ 144,252
+bouton (haut-parleur et ondes) [allumé, état « オン »] @ 117,327
+bouton (casque) [état « オフ »] @ 171,327
+curseur [état « +0.0 dB », à 80 %, poignée @ 144,390] @ 144,426
+texte « +0.0 » @ 144,505
+image (étincelles) @ 138,537
+texte « 1 » @ 156,537
+texte « コード » @ 264,252
+bouton (haut-parleur et ondes) [allumé, état « オン »] @ 237,327
+bouton (casque) [état « オフ »] @ 291,327
+curseur [état « -4.1 dB », à 63 %, poignée @ 264,410] @ 264,426
+texte « -4.1 » @ 264,505
+image (étincelles) @ 258,537
+texte « 1 » @ 276,537
+texte « メロディ » @ 384,252
+bouton (haut-parleur et ondes) [allumé, état « オン »] @ 357,327
+bouton (casque) [état « オフ »] @ 411,327
+curseur [état « +0.0 dB », à 80 %, poignée @ 384,390] @ 384,426
+texte « +0.0 » @ 384,505
+image (étincelles) @ 360,537
+texte « 1 » @ 378,537
+image (courbe) @ 396,537
+texte « 1 » @ 414,537
+texte « リミックス » @ 504,252
+bouton (haut-parleur et ondes) [allumé, état « オン »] @ 477,327
+bouton (casque) [état « オフ »] @ 531,327
+curseur [état « +0.0 dB », à 80 %, poignée @ 504,390] @ 504,426
+texte « +0.0 » @ 504,505
+image (courbe) @ 60,641
+texte « カーブとエフェクト » @ 200,627
+texte « 1 個の設定が自動で動きます。 » @ 224,659
+bouton « カーブを見る » @ 165,721
+bouton « 鳴っているもの » @ 423,721
+icône (liste) « チャプター » @ 444,878
+texte « ミックス チャプター 14/16 · ステップ 1/3 · プロ » @ 207,878
+icône ⌃ @ 531,878
+icône « あなたの番：ミックスで「コード」トラックのスライダーを約 2 dB 下げ、次に「メロディ」トラックのスライダーも下げよう。 読む » ⌃ @ 294,977
+icône ↶ « 元に戻す » @ 72,1062
+icône ↷ « やり直す » [désactivé] @ 180,1062
+bouton ▶ « 曲 » @ 288,1062
+texte « 132 テンポ » @ 402,1062
+icône (trois points reliés) « シェア » @ 516,1062
+onglet (ligne brisée et points) « 構成 » @ 54,1158
+onglet (touches de piano) « サウンド » @ 174,1158
+onglet (curseurs) « ミックス » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « その他 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

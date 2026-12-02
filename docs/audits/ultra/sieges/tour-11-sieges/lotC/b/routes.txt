@@ -1,0 +1,22 @@
+launch
+dialogue:mode_step
+dialogue:tuto_chooser
+tab_Sons
+tuto_panel/tab_Sons
+dialogue:tempo_sheet
+dialogue:tuto_key_sheet
+dialogue:roll_menu
+help_labels
+tab_Structure
+tuto_panel/tab_Structure
+dialogue:effects_box_20
+dialogue:tuto_ticked_toast
+mixer/tab_Mix
+tuto_panel/tab_Mix
+dialogue:automation_picker
+automation/tab_Mix
+tab_Mix
+dialogue:share_sheet
+dialogue:share_progress
+dialogue:« 曲をシェア · マイソング-曲-クラブ-20261202-1 »
+dialogue:share_bilan

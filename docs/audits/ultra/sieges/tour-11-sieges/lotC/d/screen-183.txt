@@ -1,0 +1,22 @@
+Écran 183 (588x1278)
+texte « Coup 12 » @ 258,141
+icône ✕ @ 534,141
+texte « Force » @ 72,219
+bouton « Fort » [sélectionné] @ 202,219
+bouton « Moyen » @ 360,219
+bouton « Doux » @ 92,291
+texte « Décalage du coup 12 » @ 236,361
+texte « +0 ms » @ 512,361
+curseur [état « +0 ms », à 50 %, poignée @ 294,431] @ 294,431
+texte « Roulement » @ 120,509
+bouton « ×1 » [sélectionné] @ 281,509
+bouton « ×2 » @ 383,509
+bouton « ×3 » @ 489,509
+bouton « ×4 » @ 69,581
+bouton « ×6 » @ 176,581
+bouton « ×8 » @ 283,581
+texte « Triolet » @ 79,651
+bouton « 3 sur 2 cases » @ 169,721
+bouton « ↗ Montant » [désactivé] @ 143,799
+bouton « Égal » [désactivé, sélectionné] @ 339,799
+bouton « ↘ Descendant » [désactivé] @ 177,871

@@ -1,0 +1,29 @@
+Écran 39 (588x1278)
+icône ✕ @ 534,126
+texte « ヒット 16 » @ 258,126
+texte « ベロシティ » @ 71,204
+bouton « 強め » [sélectionné] @ 182,204
+bouton « ふつう » @ 290,204
+bouton « ソフト » @ 409,204
+texte « ヒット 16 のタイミング » @ 261,261
+texte « +0 ms » @ 537,261
+curseur [état « +0 ms », à 50 %, poignée @ 294,319] @ 294,319
+bouton « ×1 » [sélectionné] @ 131,397
+bouton « ×2 » @ 212,397
+bouton « ×3 » @ 295,397
+bouton « ×4 » @ 379,397
+bouton « ×6 » @ 462,397
+texte « ロール » @ 50,397
+bouton « ×8 » @ 56,469
+texte « 3連符 » @ 46,526
+bouton « 2マスに3打 » [désactivé] @ 98,584
+bouton « 1拍に6打 » [désactivé] @ 251,584
+bouton « ↗ 上昇 » [désactivé] @ 74,662
+bouton « 均等 » [désactivé, sélectionné] @ 183,662
+bouton « ↘ 下降 » [désactivé] @ 291,662
+texte « 拍全体を ×2 に（1/32 の連打） » @ 185,740
+texte « 鳴る確率 » @ 61,818
+bouton « 100% » [sélectionné] @ 170,818
+bouton « 75% » @ 278,818
+bouton « 50% » @ 381,818
+bouton « 25% » @ 484,818

@@ -1,0 +1,54 @@
+Écran 32 (588x1278)
+icône (dossier ouvert) ✓ @ 161,42
+bouton « Simple » @ 367,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 174 Tempo » @ 83,144
+bouton « ? » @ 543,144
+icône « Partie : A » ▾ @ 121,240
+texte « ▶ » [désactivé, coupé] @ 78,291
+bouton « Suivre » [coupé] @ 208,290
+texte « Mesure 2/2 » @ 162,351
+texte « Grosse caisse 1 » @ 202,403
+bouton « 1 » [état « coup, force 100 % »] @ 70,476
+bouton [état « vide »] @ 133,476
+bouton [état « vide »] @ 197,477
+bouton [état « vide »] @ 261,477
+bouton « 2 » [état « vide »] @ 325,477
+bouton [état « vide »] @ 389,477
+bouton [état « vide »] @ 453,477
+bouton [état « vide »] @ 517,477
+bouton « 3 » [état « vide »] @ 70,555
+bouton [état « vide »] @ 133,555
+bouton [état « coup, force 100 % »] @ 197,556
+bouton [état « vide »] @ 261,556
+bouton « 4 » [état « vide »] @ 325,556
+bouton [état « vide »] @ 389,556
+bouton [état « vide »] @ 453,556
+bouton [état « vide »] @ 517,556
+texte « tout » @ 232,641
+texte « 1/2 » @ 326,641
+texte « 1/4 » @ 411,641
+texte « Remplir » @ 110,641
+texte « ⇠ » @ 260,713
+texte « ⇢ » @ 335,713
+texte « Effacer » @ 455,713
+texte « Décalage » @ 136,713
+texte « Vider · Mesure 2 » [coupé] @ 210,780
+icône (coupe) « Bravo, chapitre fini ! » @ 136,897
+icône « Chapitre suivant » → @ 373,897
+icône ⌃ @ 531,897
+texte « 174 Tempo » @ 432,1022
+icône ↶ « Annuler » @ 49,1023
+image ↷ @ 135,1011
+icône ▶ « le morceau » @ 273,1023
+icône ⋮ « Plus » @ 539,1022
+onglet (lignes et note) « Mon morceau » @ 54,1146
+onglet (quatre carrés) « Rythme » [sélectionné] @ 174,1146
+onglet (touches de piano) « Clavier » @ 294,1146
+onglet (curseurs) « Mix » @ 414,1146
+onglet (trois points reliés) « Partager » @ 534,1146
+texte « ●  REC » @ 314,1248
+texte « ✎  Noter » @ 437,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 135,1248

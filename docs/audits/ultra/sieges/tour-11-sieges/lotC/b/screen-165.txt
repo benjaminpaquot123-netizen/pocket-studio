@@ -1,0 +1,50 @@
+Écran 165 (588x1278)
+icône (dossier ouvert) ✓ « マイプロジェクト 1 保存しました » @ 182,42
+bouton « プロ » @ 392,42
+icône ● @ 465,42
+bouton ▶ « このパート » @ 540,42
+bouton « 132  BPM » @ 73,114
+icône « イントロ 小節 1/52 » ▾ @ 218,114
+bouton (flèches en boucle) [état « オフ »] @ 462,114
+bouton « ? » @ 543,114
+onglet « タイムライン » @ 108,186
+onglet « パート » [sélectionné] @ 246,186
+texte « パートをタップして長さを設定。▶でそこから曲を再生。 » @ 290,238
+icône ▶ @ 78,306
+texte « B · イントロ × 1  ·  8 小節 » @ 222,306
+icône − [désactivé] @ 366,306
+icône + @ 438,306
+icône ⋮ @ 510,306
+icône ▶ @ 78,402
+texte « C · イントロ 2 × 1  ·  8 小節 » @ 222,402
+icône − [désactivé] @ 366,402
+icône + @ 438,402
+icône ⋮ @ 510,402
+icône ▶ [coupé] @ 78,463
+texte « D · ドロップ × 1  ·  8 小節 » [coupé] @ 222,463
+icône − [désactivé, coupé] @ 366,469
+icône + [coupé] @ 438,469
+icône ⋮ [coupé] @ 510,469
+icône (liste) « チャプター » @ 444,518
+texte « パートを並べよう チャプター 11/16 · ステップ 2/2 · プロ » @ 207,518
+icône ⌄ @ 531,518
+texte « あなたの番：長さを決めよう：イントロ 16小節、イントロ 2 は16、ドロップ 32、ブレイク 12、ビルドアップ 4、ドロップ 2 は32、エンディング 16（「おすすめの長さにする」で一気にできる）。 » @ 294,653
+texte « ▸ なぜ？ » @ 294,749
+bouton ⊕ «   おすすめの長さにする » @ 294,813
+bouton (œil) «  見せて » @ 294,897
+icône ← «  前へ » @ 77,978
+icône « 次へ  » → @ 511,978
+icône ↶ « 元に戻す » @ 72,1062
+icône ↷ « やり直す » [désactivé] @ 180,1062
+bouton ▶ « 曲 » @ 288,1062
+texte « 132 テンポ » @ 402,1062
+icône (trois points reliés) « シェア » @ 516,1062
+onglet (ligne brisée et points) « 構成 » [sélectionné] @ 54,1158
+onglet (touches de piano) « サウンド » @ 174,1158
+onglet (curseurs) « ミックス » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « その他 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

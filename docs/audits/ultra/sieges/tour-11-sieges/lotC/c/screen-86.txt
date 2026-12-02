@@ -1,0 +1,58 @@
+Écran 86 (588x1278)
+icône (dossier ouvert) ✓ « Il mio progetto 1 Salvato » @ 160,42
+bouton « Semplice » @ 363,42
+icône ● @ 452,42
+bouton ▶ « questa parte » @ 533,42
+bouton « 84  Tempo » @ 75,114
+bouton « ? » @ 543,114
+icône « Parte: A » ▾ @ 76,180
+texte « Bordo del tamburo » [coupé] @ 154,226
+bouton « 1 » [état « vuoto »] @ 70,291
+bouton [état « vuoto »] @ 133,291
+bouton [état « vuoto »] @ 197,292
+bouton [état « colpo, forza 100 % »] @ 261,292
+bouton « 2 » [état « vuoto »] @ 325,292
+bouton [état « vuoto »] @ 389,292
+bouton [état « vuoto »] @ 453,292
+bouton [état « colpo, forza 100 % »] @ 517,292
+bouton « 3 » [état « vuoto »] @ 70,370
+bouton [état « vuoto »] @ 133,370
+bouton [état « vuoto »] @ 197,371
+bouton [état « colpo, forza 100 % »] @ 261,371
+bouton « 4 » [état « vuoto »] @ 325,371
+bouton [état « vuoto »] @ 389,371
+bouton [état « vuoto »] @ 453,371
+bouton [état « colpo, forza 100 % »] @ 517,371
+texte « tutto » @ 145,456
+texte « 1/2 » @ 221,456
+texte « 1/4 » @ 296,456
+texte « Riempi » @ 74,456
+texte « ⇠ » @ 211,528
+texte « ⇢ » @ 286,528
+texte « Cancella » @ 382,528
+texte « Spostamento » @ 111,528
+texte « Svuota · Battuta 2 » @ 145,598
+texte « La batteria ovattata Capitolo 3/13 · Passo 4/6 · Facile » @ 216,675
+icône (liste) « Capitoli » @ 453,675
+icône ⌄ @ 531,675
+image (coupe) @ 57,792
+texte « Bravo, ce l'hai fatta! » @ 193,765
+texte « Ascolta il tuo risultato, poi tocca “Passo successivo” quando vuoi. » @ 319,807
+bouton ▶ «  Ascolta il tuo risultato » @ 154,894
+bouton ▶ «  Ascolta l'esempio » @ 433,894
+icône ← «  Indietro » @ 95,978
+bouton « Passo successivo  » → @ 441,978
+icône ↶ « Annulla » @ 72,1062
+image ↷ @ 180,1052
+bouton ▶ « il brano » @ 288,1062
+texte « 84 Tempo » @ 402,1062
+icône ⋮ « Altro » @ 516,1062
+onglet (lignes et note) « Il mio brano » @ 54,1158
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 174,1158
+onglet (touches de piano) « Tastiera » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Condividi » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

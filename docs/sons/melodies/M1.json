@@ -1,0 +1,528 @@
+{
+ "lot": "M1",
+ "d_abord": [
+  "neurofunk",
+  "dubstep",
+  "jump_up"
+ ],
+ "styles": {
+  "dnb": {
+   "avant": {},
+   "a": {
+    "sound": "lib:instrument_cuivres:lead",
+    "piste": 3,
+    "etiquette": "cuivres ronds larges",
+    "mesures": {
+     "candidat": "c2",
+     "lufs_ecart_avant": -0.2,
+     "cotes_sur_centre": 0.234,
+     "cotes_sur_centre_avant": 0.316,
+     "ecart_timbre_db": 8.93,
+     "alertes": []
+    },
+    "integrer": "recette : lead.sound = instrument lib: ; instruments.json doit ouvrir l'instrument aux recettes ; plage de notes à vérifier"
+   },
+   "b": {
+    "sound": "Essaim",
+    "piste": 1,
+    "etiquette": "nappe essaim granuleuse",
+    "mesures": {
+     "candidat": "c4",
+     "lufs_ecart_avant": 0.0,
+     "cotes_sur_centre": 0.262,
+     "cotes_sur_centre_avant": 0.316,
+     "ecart_timbre_db": 2.24,
+     "alertes": []
+    },
+    "integrer": "recette : lead.sound = ce son Plaits (rien d'autre à installer)"
+   }
+  },
+  "liquid_dnb": {
+   "avant": {},
+   "a": {
+    "sound": "pack:sel_dnb:keys",
+    "piste": 2,
+    "fx": [
+     {
+      "delay": 0.3
+     }
+    ],
+    "etiquette": "accords keys doux",
+    "mesures": {
+     "candidat": "c2",
+     "lufs_ecart_avant": -0.5,
+     "cotes_sur_centre": 0.21,
+     "cotes_sur_centre_avant": 0.347,
+     "ecart_timbre_db": 8.41,
+     "alertes": []
+    },
+    "integrer": "recette : lead.sound = son du pack de sélection du style ; le pack doit être celui que l'assistant choisit pour ce style"
+   },
+   "b": {
+    "sound": "lib:instrument_piano_splendid:lead",
+    "piste": 3,
+    "fx": [
+     {
+      "delay": 0.3
+     }
+    ],
+    "etiquette": "piano soyeux écho",
+    "mesures": {
+     "candidat": "c3",
+     "lufs_ecart_avant": -0.2,
+     "cotes_sur_centre": 0.179,
+     "cotes_sur_centre_avant": 0.347,
+     "ecart_timbre_db": 8.18,
+     "alertes": []
+    },
+    "integrer": "recette : lead.sound = instrument lib: ; instruments.json doit ouvrir l'instrument aux recettes ; plage de notes à vérifier"
+   }
+  },
+  "neurofunk": {
+   "avant": {},
+   "a": {
+    "sound": "pack:sel_dnb:stab",
+    "piste": 2,
+    "etiquette": "stab sec dnb",
+    "mesures": {
+     "candidat": "c2",
+     "lufs_ecart_avant": 0.0,
+     "cotes_sur_centre": 0.195,
+     "cotes_sur_centre_avant": 0.268,
+     "ecart_timbre_db": 10.49,
+     "alertes": []
+    },
+    "integrer": "recette : lead.sound = son du pack de sélection du style ; le pack doit être celui que l'assistant choisit pour ce style"
+   },
+   "b": {
+    "sound": "Log drum",
+    "piste": 1,
+    "etiquette": "log drum boisé",
+    "mesures": {
+     "candidat": "c1",
+     "lufs_ecart_avant": 0.0,
+     "cotes_sur_centre": 0.248,
+     "cotes_sur_centre_avant": 0.268,
+     "ecart_timbre_db": 9.21,
+     "alertes": []
+    },
+    "integrer": "recette : lead.sound = ce son Plaits (rien d'autre à installer)"
+   }
+  },
+  "jungle": {
+   "avant": {},
+   "a": {
+    "sound": "Nappe d'accords",
+    "piste": 1,
+    "etiquette": "nappe d'accords chaude",
+    "mesures": {
+     "candidat": "c4",
+     "lufs_ecart_avant": 0.0,
+     "cotes_sur_centre": 0.188,
+     "cotes_sur_centre_avant": 0.246,
+     "ecart_timbre_db": 3.21,
+     "alertes": []
+    },
+    "integrer": "recette : lead.sound = ce son Plaits (rien d'autre à installer)"
+   },
+   "b": {
+    "sound": "lib:instrument_cordes:lead",
+    "piste": 3,
+    "etiquette": "cordes ensemble tenues",
+    "mesures": {
+     "candidat": "c2",
+     "lufs_ecart_avant": -0.1,
+     "cotes_sur_centre": 0.12,
+     "cotes_sur_centre_avant": 0.246,
+     "ecart_timbre_db": 6.37,
+     "alertes": []
+    },
+    "integrer": "recette : lead.sound = instrument lib: ; instruments.json doit ouvrir l'instrument aux recettes ; plage de notes à vérifier"
+   }
+  },
+  "jump_up": {
+   "avant": {},
+   "a": {
+    "sound": "Cloche",
+    "piste": 1,
+    "etiquette": "cloche claire nette",
+    "mesures": {
+     "candidat": "c1",
+     "lufs_ecart_avant": -0.1,
+     "cotes_sur_centre": 0.31,
+     "cotes_sur_centre_avant": 0.311,
+     "ecart_timbre_db": 2.91,
+     "alertes": []
+    },
+    "integrer": "recette : lead.sound = ce son Plaits (rien d'autre à installer)"
+   },
+   "b": {
+    "sound": "Reese DnB",
+    "piste": 5,
+    "fx": [
+     {
+      "insert": "DISTORTION"
+     }
+    ],
+    "etiquette": "reese saturée lourde",
+    "mesures": {
+     "candidat": "c4",
+     "lufs_ecart_avant": 0.0,
+     "cotes_sur_centre": 0.344,
+     "cotes_sur_centre_avant": 0.311,
+     "ecart_timbre_db": 3.68,
+     "alertes": []
+    },
+    "integrer": "recette : lead.sound = ce son maison + fx de la case"
+   }
+  },
+  "dubstep": {
+   "avant": {},
+   "a": {
+    "sound": "lib:instrument_harpe:lead",
+    "piste": 3,
+    "fx": [
+     {
+      "preset": "dub_echo"
+     }
+    ],
+    "etiquette": "harpe pincée écho",
+    "mesures": {
+     "candidat": "c3",
+     "lufs_ecart_avant": 0.1,
+     "cotes_sur_centre": 0.394,
+     "cotes_sur_centre_avant": 0.44,
+     "ecart_timbre_db": 2.34,
+     "alertes": []
+    },
+    "integrer": "recette : lead.sound = instrument lib: ; instruments.json doit ouvrir l'instrument aux recettes ; plage de notes à vérifier"
+   },
+   "b": {
+    "sound": "Basse neuro",
+    "piste": 5,
+    "fx": [
+     {
+      "preset": "wob_dubstep"
+     }
+    ],
+    "etiquette": "basse neuro wobble",
+    "mesures": {
+     "candidat": "c4",
+     "lufs_ecart_avant": -0.2,
+     "cotes_sur_centre": 0.493,
+     "cotes_sur_centre_avant": 0.44,
+     "ecart_timbre_db": 2.16,
+     "alertes": []
+    },
+    "integrer": "recette : lead.sound = ce son maison + fx de la case"
+   }
+  },
+  "synthwave": {
+   "avant": {},
+   "a": {
+    "sound": "lib:instrument_bois:lead",
+    "piste": 3,
+    "fx": [
+     {
+      "delay": 0.25
+     }
+    ],
+    "etiquette": "bois souffle écho",
+    "mesures": {
+     "candidat": "c2",
+     "lufs_ecart_avant": 0.9,
+     "cotes_sur_centre": 0.367,
+     "cotes_sur_centre_avant": 0.28,
+     "ecart_timbre_db": 4.08,
+     "alertes": []
+    },
+    "integrer": "recette : lead.sound = instrument lib: ; instruments.json doit ouvrir l'instrument aux recettes ; plage de notes à vérifier"
+   },
+   "b": {
+    "sound": "Lead chiptune",
+    "piste": 1,
+    "fx": [
+     {
+      "delay": 0.25
+     }
+    ],
+    "etiquette": "lead chiptune rétro",
+    "mesures": {
+     "candidat": "c1",
+     "lufs_ecart_avant": 0.1,
+     "cotes_sur_centre": 0.262,
+     "cotes_sur_centre_avant": 0.28,
+     "ecart_timbre_db": 3.91,
+     "alertes": []
+    },
+    "integrer": "recette : lead.sound = ce son Plaits (rien d'autre à installer)"
+   }
+  },
+  "pop": {
+   "avant": {},
+   "a": {
+    "sound": "lib:instrument_piano_salamander:lead",
+    "piste": 3,
+    "fx": [
+     {
+      "delay": 0.2
+     }
+    ],
+    "etiquette": "piano à queue",
+    "mesures": {
+     "candidat": "c2",
+     "lufs_ecart_avant": 0.0,
+     "cotes_sur_centre": 0.245,
+     "cotes_sur_centre_avant": 0.309,
+     "ecart_timbre_db": 4.88,
+     "alertes": []
+    },
+    "integrer": "recette : lead.sound = instrument lib: ; instruments.json doit ouvrir l'instrument aux recettes ; plage de notes à vérifier"
+   },
+   "b": {
+    "sound": "Marimba",
+    "piste": 1,
+    "fx": [
+     {
+      "delay": 0.2
+     }
+    ],
+    "etiquette": "marimba boisé léger",
+    "mesures": {
+     "candidat": "c4",
+     "lufs_ecart_avant": 0.0,
+     "cotes_sur_centre": 0.242,
+     "cotes_sur_centre_avant": 0.309,
+     "ecart_timbre_db": 2.81,
+     "alertes": []
+    },
+    "integrer": "recette : lead.sound = ce son Plaits (rien d'autre à installer)"
+   }
+  }
+ },
+ "perdants": {
+  "dnb": [
+   {
+    "sound": "Lead filtré",
+    "piste": 1,
+    "fx": [],
+    "cotes_sur_centre": 0.171,
+    "ecart_timbre_db": 3.3,
+    "pourquoi": "le plus sec au centre (côtés/centre 0,17 contre 0,32 avant)"
+   },
+   {
+    "sound": "Lead trance",
+    "piste": 5,
+    "fx": [
+     {
+      "insert": "CHORUS"
+     }
+    ],
+    "cotes_sur_centre": 0.252,
+    "ecart_timbre_db": 1.79,
+    "pourquoi": "timbre trop proche de l'avant (1,8 dB) : même famille de lead scié"
+   }
+  ],
+  "liquid_dnb": [
+   {
+    "sound": "Piano FM",
+    "piste": 1,
+    "fx": [],
+    "cotes_sur_centre": 0.246,
+    "ecart_timbre_db": 1.68,
+    "pourquoi": "timbre le plus proche de l'avant (1,7 dB)"
+   },
+   {
+    "sound": "Pluck future",
+    "piste": 5,
+    "fx": [
+     {
+      "delay": 0.3
+     }
+    ],
+    "cotes_sur_centre": 0.447,
+    "ecart_timbre_db": 1.9,
+    "pourquoi": "très large mais timbre proche de l'avant (1,9 dB), piste 5"
+   }
+  ],
+  "neurofunk": [
+   {
+    "sound": "lib:instrument_cordes_pizz:lead",
+    "piste": 3,
+    "fx": [],
+    "cotes_sur_centre": 0.201,
+    "ecart_timbre_db": 10.75,
+    "pourquoi": "bon timbre (10,8 dB) mais plus sec au centre que le log drum (0,20 contre 0,25)"
+   },
+   {
+    "sound": "Reese moderne",
+    "piste": 5,
+    "fx": [
+     {
+      "preset": "growl"
+     }
+    ],
+    "cotes_sur_centre": 0.284,
+    "ecart_timbre_db": 7.93,
+    "pourquoi": "timbre le plus proche (7,9 dB) des quatre, piste 5"
+   }
+  ],
+  "jungle": [
+   {
+    "sound": "Machine à cordes",
+    "piste": 1,
+    "fx": [],
+    "cotes_sur_centre": 0.168,
+    "ecart_timbre_db": 2.34,
+    "pourquoi": "timbre proche (2,3 dB), centre plus sec que la nappe"
+   },
+   {
+    "sound": "Cordes",
+    "piste": 5,
+    "fx": [
+     {
+      "reverb": 0.3
+     }
+    ],
+    "cotes_sur_centre": 0.157,
+    "ecart_timbre_db": 2.91,
+    "pourquoi": "cordes maison, moins loin de l'avant (2,9 dB) que les cordes échantillonnées (6,4 dB)"
+   }
+  ],
+  "jump_up": [
+   {
+    "sound": "pack:sel_techno:stab",
+    "piste": 2,
+    "fx": [
+     {
+      "insert": "PUMP"
+     }
+    ],
+    "cotes_sur_centre": 0.293,
+    "ecart_timbre_db": 2.92,
+    "pourquoi": "dans le banc, un son pack: joue le stab du pack du style (sel_dnb) : même son que neurofunk A, rendu identique à c3"
+   },
+   {
+    "sound": "pack:sel_edm:stab",
+    "piste": 2,
+    "fx": [
+     {
+      "insert": "PUMP"
+     }
+    ],
+    "cotes_sur_centre": 0.293,
+    "ecart_timbre_db": 2.92,
+    "pourquoi": "même raison : rendu identique (au bit près) au candidat sel_techno"
+   }
+  ],
+  "dubstep": [
+   {
+    "sound": "Vibraphone FM",
+    "piste": 1,
+    "fx": [
+     {
+      "preset": "dub_echo"
+     }
+    ],
+    "cotes_sur_centre": 0.44,
+    "ecart_timbre_db": 1.88,
+    "pourquoi": "timbre le plus proche (1,9 dB), même famille FM que l'avant (Cloche FM)"
+   },
+   {
+    "sound": "pack:sel_edm:pluck",
+    "piste": 2,
+    "fx": [
+     {
+      "preset": "dub_echo"
+     }
+    ],
+    "cotes_sur_centre": 0.364,
+    "ecart_timbre_db": 1.78,
+    "pourquoi": "origine incertaine (le banc joue le pack du style, pas sel_edm) et timbre proche (1,8 dB)"
+   }
+  ],
+  "synthwave": [
+   {
+    "sound": "Lead",
+    "piste": 5,
+    "fx": [
+     {
+      "insert": "CHORUS"
+     },
+     {
+      "delay": 0.25
+     }
+    ],
+    "cotes_sur_centre": 0.274,
+    "ecart_timbre_db": 1.24,
+    "pourquoi": "timbre presque identique à l'avant (1,2 dB)"
+   },
+   {
+    "sound": "Voix robot",
+    "piste": 1,
+    "fx": [
+     {
+      "delay": 0.25
+     }
+    ],
+    "cotes_sur_centre": 0.301,
+    "ecart_timbre_db": 2.58,
+    "pourquoi": "timbre moins loin (2,6 dB) que bois et chiptune"
+   }
+  ],
+  "pop": [
+   {
+    "sound": "Rhodes FM",
+    "piste": 1,
+    "fx": [
+     {
+      "delay": 0.2
+     }
+    ],
+    "cotes_sur_centre": 0.26,
+    "ecart_timbre_db": 1.38,
+    "pourquoi": "timbre presque identique à l'avant (1,4 dB)"
+   },
+   {
+    "sound": "Orgue",
+    "piste": 5,
+    "fx": [
+     {
+      "insert": "CHORUS"
+     },
+     {
+      "delay": 0.2
+     }
+    ],
+    "cotes_sur_centre": 0.325,
+    "ecart_timbre_db": 2.19,
+    "pourquoi": "timbre moins loin (2,2 dB) que piano et marimba, piste 5"
+   }
+  ]
+ },
+ "notes": {
+  "riddim": "pas de mélodie dans la recette : rien à proposer sans changer les notes ; style hors du lot",
+  "piste_4": "non tentée : un synthé libre hors ligne (Surge XT) se compile en plus de 10 min et rendre.sh ne sait pas charger un nouvel instrument sans changer les outils",
+  "notes_tenues": "note de 6 pas ou plus : dnb, jungle, synthwave, pop sont tenues (pas de piste 2) ; liquid_dnb, neurofunk, jump_up, dubstep peuvent prendre la piste 2",
+  "pack_dans_le_banc": "un son « pack:<id>:<genre> » joue le premier son de ce genre du pack choisi pour le style (sel_dnb pour la famille dnb), pas forcément du pack nommé ; à intégrer, le pack du style doit être celui-là",
+  "mesure": "choix par mesurer.py : côtés/centre (pas sec), écart de timbre à l'avant, aucune alerte, niveau à moins de 1,5 LUFS ; 4 candidats par style, 150 s rendues avec les packs",
+  "sons_proposes": [
+   "Basse neuro",
+   "Cloche",
+   "Essaim",
+   "Lead chiptune",
+   "Log drum",
+   "Marimba",
+   "Nappe d'accords",
+   "Reese DnB",
+   "lib:instrument_bois:lead",
+   "lib:instrument_cordes:lead",
+   "lib:instrument_cuivres:lead",
+   "lib:instrument_harpe:lead",
+   "lib:instrument_piano_salamander:lead",
+   "lib:instrument_piano_splendid:lead",
+   "pack:sel_dnb:keys",
+   "pack:sel_dnb:stab"
+  ]
+ }
+}

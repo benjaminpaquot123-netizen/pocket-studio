@@ -66,12 +66,14 @@ import com.pocketstudio.model.fadeIn
 import com.pocketstudio.model.fadeOut
 import com.pocketstudio.model.fillAtEnd
 import com.pocketstudio.model.i18n.tr
+import com.pocketstudio.model.insertSongPart
 import com.pocketstudio.model.isFillPart
 import com.pocketstudio.model.lengthenPart
 import com.pocketstudio.model.partEnergy
 import com.pocketstudio.model.partPlayedTimes
 import com.pocketstudio.model.partSteps
 import com.pocketstudio.model.sceneTitle
+import com.pocketstudio.model.songStepOf
 import com.pocketstudio.model.variationOfPart
 import com.pocketstudio.model.withEnding
 import com.pocketstudio.model.withPartBars
@@ -105,13 +107,27 @@ fun PartIntent.applyTo(p: Project, index: Int): Project = when (this) {
     PartIntent.EditAll -> p
     PartIntent.Fill -> p.fillAtEnd(index)
     is PartIntent.Break -> p.breakAfter(index, bars)
-    is PartIntent.BuildUp -> p.buildUpBefore(index, bars)
+    is PartIntent.BuildUp -> p.buildUpWithRoom(index, bars)
     PartIntent.FadeIn -> p.fadeIn(index)
     PartIntent.FadeOut -> p.fadeOut(index)
     PartIntent.Ending -> p.withEnding()
     is PartIntent.Energy -> p.withPartEnergy(index, level)
     is PartIntent.Length -> p.lengthenPart(index, by)
     is PartIntent.Bars -> p.withPartBars(index, bars)
+}
+
+/**
+ * Tour 12, pro seat: « Montée avant · 8 mes. » rises over 8 bars even when the song holds fewer
+ * before the part: the bars missing are added first, a part playing the scene before again.
+ */
+private fun Project.buildUpWithRoom(index: Int, bars: Int): Project {
+    if (index <= 0 || index !in song.indices) return buildUpBefore(index, bars)
+    val missing = bars - songStepOf(index) / stepsPerBar
+    if (missing <= 0 || song.size >= SongPart.MAX_PARTS) return buildUpBefore(index, bars)
+    val roomed = insertSongPart(index, song[index - 1].scene).withPartBars(index, missing)
+    if (roomed.song.size == song.size) return buildUpBefore(index, bars)
+    val done = roomed.buildUpBefore(index + 1, bars)
+    return if (done == roomed) this else done
 }
 
 /** What the « Fait : … » line says once [intent] was done on the part titled [title]. */

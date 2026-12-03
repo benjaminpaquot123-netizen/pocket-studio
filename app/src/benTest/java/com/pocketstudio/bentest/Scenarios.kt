@@ -1921,12 +1921,18 @@ class Scenarios(
                 .firstNotNullOfOrNull { it as? com.pocketstudio.app.projects.ProjectsViewModel }
         }
         if (models.isEmpty()) return@runCatching "modèle introuvable (${activites().map { it.javaClass.simpleName }})"
-        models.joinToString(" | ") { vm ->
+        // STABLE-2 diag: the screen collects the list with collectAsStateWithLifecycle, which stops below STARTED;
+        // the activities' states say whether the screen could not see the model's list (CI 898, 910: model right, screen late).
+        val states = activites().joinToString(", ") { a ->
+            "${a.javaClass.simpleName}@${System.identityHashCode(a)}=" +
+                ((a as? androidx.lifecycle.LifecycleOwner)?.lifecycle?.currentState ?: "?")
+        }
+        "activités : [$states] ; " + models.joinToString(" | ") { vm ->
             val ui = vm.state.value
             fun champ(name: String) = runCatching {
                 vm.javaClass.getDeclaredField(name).apply { isAccessible = true }.get(vm).toString()
             }.getOrElse { "?" }
-            "projets=${ui.projects.map { "${it.id}:${it.name}" }}, loading=${ui.loading}, busy=${ui.busy}, " +
+            "modèle@${System.identityHashCode(vm)} projets=${ui.projects.map { "${it.id}:${it.name}" }}, loading=${ui.loading}, busy=${ui.busy}, " +
                 "message=${ui.message}, file : opérations en attente ou en cours=${champ("running")}, " +
                 "premier projet en attente=${champ("starterPending")}, opération en cours : nom non lisible"
         }

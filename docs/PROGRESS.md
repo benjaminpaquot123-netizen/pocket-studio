@@ -1,6 +1,6 @@
 # Avancement
 
-> **PAQUET SS2 ENTRÉ (2026-12-03 22 h 2x)** : CI 915 verte sur b3277febe (MIX-EXPORT, SESSION-SYNTH, FIX-SESSION-SYNTH, FIX-SS2, FIX-SS3) ; « tenté ». Au travail : STABLE-2, FIX-TE, BANC-COMPO-2. File : COMPO-MODELE (C1-C6), CAPTURES, S-g21 + C11 + B4, B7.
+> **PAQUET ST2 ENTRÉ (2026-12-03 23 h 5x)** : CI 917 verte sur f98df4ddc (STABLE-2, BANC-COMPO-2) ; « tenté ». Paquet te rouge (GestureBudgetTest, 2 tests) → lot FIX-TE2. Au travail : COMPO-MODELE, RESTES, FIX-TE2. BenStudio Test v15 en compilation locale (tête 9e5340c0d = ccr + te + st2 + bentest-v15, à la demande de Benjamin). File : CAPTURES.
 
 > **PAUSE (2026-11-28 19 h 20, Benjamin : « Mets tout en pause »)** : chantier des sons arrêté, aucune discussion ouverte, rien d'intégré. eq/son-integration (e12457be2) non fusionnée ; sauvegarde 7a46fad10 ; fils ouverts : kicks absents et parasites dans les rendus, acidcore, sons-packs-8 (brouillon), catalogue remis sur sons-packs-6 (75/75 liens OK) et correctif « lien disparu » (keep_published.py) fusionné le 2026-11-28 20 h 35, CI verte. Ne rien relancer sans Benjamin.
 

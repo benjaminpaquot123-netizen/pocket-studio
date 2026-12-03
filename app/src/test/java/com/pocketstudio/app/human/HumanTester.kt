@@ -2455,6 +2455,20 @@ abstract class HumanTester(private val seat: String) {
     protected fun project() = lastVm?.project?.value
     protected fun rhythm() = lastVm
 
+    /** Lot STABLE (D3): the app's activity as a phone moves it (sent to the background, turned), then the screen let settle. */
+    protected fun onApp(block: (ActivityScenario<MainActivity>) -> Unit) {
+        block(scenario ?: error("the app is not open"))
+        settle(500)
+    }
+
+    /** Lot STABLE (D3): the app closed as a person closes it; a crash while its screens are taken down is thrown ([end] hides it). */
+    protected fun closeApp() {
+        val open = scenario ?: return
+        scenario = null
+        open.close()
+        settleLooper()
+    }
+
     /** What the Remix's song is waiting for, for a failure's message. */
     protected fun remixState(): String = lastVm?.let { v ->
         "engine=${NativeEngine.sink != null} setId=${v.project.value.remix.setId} overview=${v.stemOverview.value != null} " +

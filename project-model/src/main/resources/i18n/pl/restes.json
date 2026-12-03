@@ -55,5 +55,8 @@
   "Drop : %1$s LUFS au lieu de %2$s : plus fort, le son s'écraserait.": "Drop: %1$s LUFS zamiast %2$s: głośniej dźwięk by się zgniótł.",
   "Le master s'arrête avant d'écraser les coups : le morceau garde son punch, un peu moins fort que la cible.": "Master zatrzymuje się, zanim zgniecie uderzenia: utwór zachowuje swój punch, trochę ciszej niż cel.",
   "Gros pads": "Duże pady",
-  "Projets retrouvés dans la sauvegarde du téléphone : %d. Leurs sons n'y étaient pas : choisis-les à nouveau sur les pads et les pistes.": "Projekty odzyskane z kopii zapasowej telefonu: %d. Nie było w niej ich dźwięków: wybierz je ponownie na padach i ścieżkach."
+  "Projets retrouvés dans la sauvegarde du téléphone : %d. Leurs sons n'y étaient pas : choisis-les à nouveau sur les pads et les pistes.": "Projekty odzyskane z kopii zapasowej telefonu: %d. Nie było w niej ich dźwięków: wybierz je ponownie na padach i ścieżkach.",
+  "Sans style": "Bez stylu",
+  "Style du projet vide : %s ▾": "Styl pustego projektu: %s ▾",
+  "Toutes les parties, sans les longues reprises : un titre d'environ 3 minutes.": "Wszystkie części, bez długich powtórek: utwór około 3 minut."
 }

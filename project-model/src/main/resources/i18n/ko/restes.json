@@ -55,5 +55,8 @@
   "Drop : %1$s LUFS au lieu de %2$s : plus fort, le son s'écraserait.": "드롭: %2$s 대신 %1$s LUFS: 더 키우면 소리가 뭉개져요.",
   "Le master s'arrête avant d'écraser les coups : le morceau garde son punch, un peu moins fort que la cible.": "마스터는 타격음을 뭉개기 전에 멈춰요. 곡은 펀치를 지키고, 목표보다 조금 작아요.",
   "Gros pads": "큰 패드",
-  "Projets retrouvés dans la sauvegarde du téléphone : %d. Leurs sons n'y étaient pas : choisis-les à nouveau sur les pads et les pistes.": "휴대폰 백업에서 찾은 프로젝트: %d개. 소리는 들어 있지 않았어요: 패드와 트랙에서 다시 골라 주세요."
+  "Projets retrouvés dans la sauvegarde du téléphone : %d. Leurs sons n'y étaient pas : choisis-les à nouveau sur les pads et les pistes.": "휴대폰 백업에서 찾은 프로젝트: %d개. 소리는 들어 있지 않았어요: 패드와 트랙에서 다시 골라 주세요.",
+  "Sans style": "스타일 없음",
+  "Style du projet vide : %s ▾": "빈 프로젝트 스타일: %s ▾",
+  "Toutes les parties, sans les longues reprises : un titre d'environ 3 minutes.": "모든 파트, 긴 반복 없이: 약 3분짜리 곡."
 }

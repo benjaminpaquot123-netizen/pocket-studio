@@ -247,6 +247,11 @@ object StarterWizard {
          * an Intro, the Montée and one Drop, under [SongShape.SHORT_SECONDS], instead of the 3 to 6 minutes.
          */
         val short: Boolean = false,
+        /**
+         * Lot UI-RESTES, CS-G1 (tour 13: « environ 3 min »): the middle length the assistant offers in techno and bass
+         * music, the shape of the other families (at most [MAX_SONG_SECONDS]) instead of their 5 to 6 minutes.
+         */
+        val medium: Boolean = false,
         /** Format v2 (a): a drum line playing one file of its pack ("pack:sound"); the pack is in [kit] too. */
         val kitSounds: Map<Role, String> = emptyMap(),
         /** Format v2 (g): the « Voix » track plays this chop of a pack ("pack:sound") instead of [VOCAL_SOUND]. */
@@ -847,7 +852,7 @@ object StarterWizard {
         project = WizardMix.withGlue(project, style, partOfTrack, sounds.isNotEmpty())
         // The « Montée » track: the noise that rises before each Drop and hits on its first beat.
         val riserTrack = if (!plan.riser) null else withRiserTrack(project, partOfTrack.isEmpty())?.let { (p, id) -> project = p; id }
-        val shape = SongShape.shape(style, plan)
+        val shape = SongShape.shape(shaped(style), plan)
         // The vocal (chops that answer the hook, stabs, shouts), then the sub drop under each Drop's first beat.
         val vocal = if (mood == null || partOfTrack.isEmpty()) null else style.vocal?.let { kind ->
             vocalNotes(style, mood, project.harmony, leadVersions[Version.Chorus], PHRASE_STEPS)?.let { notes ->
@@ -1651,7 +1656,7 @@ object StarterWizard {
     /** [plan] with the body's shaker in the Drop only (it arrives with the Drop). */
     private fun withShakerInDrop(style: Style, plan: ScenePlan): ScenePlan {
         val p = plan.copy(lines = plan.lines + (Role.Shaker to setOf(2)))
-        return p.copy(variants = SongShape.shape(style, p.copy(variants = emptyList())).scenes.drop(p.count))
+        return p.copy(variants = SongShape.shape(shaped(style), p.copy(variants = emptyList())).scenes.drop(p.count))
     }
 
     /**
@@ -1990,7 +1995,7 @@ object StarterWizard {
             .let { if (style.riser && (lines.isNotEmpty() || parts.isNotEmpty() || acid)) it.copy(riser = true) else it }
             // The counter answers the lead or the chords: with neither, it would make its own chord stabs, longer than the song's loop.
             .let { if (style.melody.counter != null && (Part.Lead in parts || Part.Pad in parts)) it.copy(counter = true) else it }
-            .let { plan -> plan.copy(variants = SongShape.shape(style, plan).scenes.drop(plan.count)) }
+            .let { plan -> plan.copy(variants = SongShape.shape(shaped(style), plan).scenes.drop(plan.count)) }
 
     /** [style]'s 303 turns its knobs in the Break (the acid house filter opening): it keeps playing there, chords or not. */
     fun acidBreaks(style: Style): Boolean = style.melody.acid?.moves?.any { 3 in it.sections } == true
@@ -2244,18 +2249,27 @@ object StarterWizard {
         }
     }
 
+    /** Whether [style]'s song is a long one (5 to 6 minutes): techno and bass music, unless its [Style.medium] length was chosen. */
+    fun isLong(style: Style): Boolean = !style.medium && SongShape.isLong(style)
+
+    /** [style] as [SongShape] shapes it: a [Style.medium] long style takes the shape of the other families. */
+    private fun shaped(style: Style): Style = if (style.medium && SongShape.isLong(style)) style.copy(family = MEDIUM_FAMILY) else style
+
+    /** The family a [Style.medium] song is shaped as (not one of [SongShape.LONG_FAMILIES]). */
+    private const val MEDIUM_FAMILY = "Medium"
+
     /** The bars of the first section of [style]'s song with [plan] (a song's Intro: 4 or 8). */
     private fun introBarsOf(style: Style, plan: ScenePlan): Int =
-        SongShape.layout(plan.form, style.bpm, plan.hasBreak, SongShape.isLong(style), style.fakeDrop, short = style.short).first().bars
+        SongShape.layout(plan.form, style.bpm, plan.hasBreak, isLong(style), style.fakeDrop, short = style.short).first().bars
 
     /** [plan] with the variants of [style]'s song (a plan made without its style has none). */
     private fun withVariants(style: Style, plan: ScenePlan): ScenePlan =
-        if (plan.variants.isNotEmpty() || plan.isEmpty) plan else plan.copy(variants = SongShape.shape(style, plan).scenes.drop(plan.count))
+        if (plan.variants.isNotEmpty() || plan.isEmpty) plan else plan.copy(variants = SongShape.shape(shaped(style), plan).scenes.drop(plan.count))
 
     /** The song the assistant makes for [style] with [plan]: its sections and their variants ([SongShape]). */
     fun songOf(style: Style, plan: ScenePlan): List<SongPart> {
         val full = withVariants(style, plan)
-        return SongShape.shape(style, full).parts({ sceneBars(style, full, it) })
+        return SongShape.shape(shaped(style), full).parts({ sceneBars(style, full, it) })
     }
 
     /** How long [style]'s song with [plan] lasts, in seconds. */
@@ -2265,7 +2279,7 @@ object StarterWizard {
     }
 
     /** The longest song the assistant makes for [style]: 6 minutes in techno and bass music, else [MAX_SONG_SECONDS]. */
-    fun maxSongSeconds(style: Style): Double = if (style.short) SongShape.SHORT_SECONDS else SongShape.maxSeconds(SongShape.isLong(style))
+    fun maxSongSeconds(style: Style): Double = if (style.short) SongShape.SHORT_SECONDS else SongShape.maxSeconds(isLong(style))
 
     /** The names of the song's sections in order ("Intro", "Groove", "Montée", "Drop"…), translated: a variant shows as its section. */
     fun songSectionTitles(style: Style, plan: ScenePlan): List<String> {

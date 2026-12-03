@@ -4,12 +4,14 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.model.AutoTarget
 import com.pocketstudio.model.AutomationLane
 import com.pocketstudio.model.Channel
 import com.pocketstudio.ui.PocketStudioTheme
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -28,7 +30,7 @@ import org.robolectric.annotation.GraphicsMode
 class T13AutomationCountTest {
     @get:Rule val compose = createComposeRule()
 
-    private fun shows(lanes: List<AutomationLane>, words: String) {
+    private fun mixer(lanes: List<AutomationLane>) {
         compose.setContent {
             PocketStudioTheme {
                 Box(Modifier.fillMaxSize()) {
@@ -37,6 +39,10 @@ class T13AutomationCountTest {
             }
         }
         compose.waitForIdle()
+    }
+
+    private fun shows(lanes: List<AutomationLane>, words: String) {
+        mixer(lanes)
         assertTrue("« $words » not shown", compose.onAllNodesWithText(words).fetchSemanticsNodes().isNotEmpty())
     }
 
@@ -54,4 +60,19 @@ class T13AutomationCountTest {
         listOf(AutomationLane(AutoTarget(AutoTarget.VOLUME, 1))),
         "Rien ne bouge encore : fais s'ouvrir un filtre, monter un volume…",
     )
+
+    private fun stripBadges() = compose.onAllNodesWithContentDescription("Ce qui bouge sur cette piste", useUnmergedTree = true).fetchSemanticsNodes().size
+
+    /** Relecture: a strip's « ce qui bouge » badge counts as the card does: a lane left empty shows none. */
+    @Test
+    fun aStripWithOnlyAnEmptyLaneShowsNoMovingBadge() {
+        mixer(listOf(AutomationLane(AutoTarget(AutoTarget.VOLUME, 1))))
+        assertEquals("an empty lane showed a moving badge", 0, stripBadges())
+    }
+
+    @Test
+    fun aStripWithADrawnLaneShowsItsMovingBadge() {
+        mixer(listOf(AutomationLane(AutoTarget(AutoTarget.VOLUME, 1)).withPoint(0, 0.2f).withPoint(8, 0.9f)))
+        assertTrue("a drawn lane showed no moving badge", stripBadges() >= 1)
+    }
 }

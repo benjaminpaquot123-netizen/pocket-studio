@@ -191,7 +191,7 @@ if (benTest) {
 // sounds right with no network. They are taken at build time from the published sound packs, file by file (HTTP ranges
 // in each zip), checked by SHA-256 and kept in the Gradle cache; never in git. Unreachable: a warning, the build passes,
 // DefaultSoundsTest fails. SonReelTest keeps the list equal to what the styles play ("<pack>/<file> <sha256>").
-val defaultSoundsRelease = "sons-packs-6"
+val defaultSoundsRelease = "sons-packs-9"
 val defaultSoundsList = """
 // default-sounds:begin
 acid_techno/clap_01.flac 6cd70be80887915a10db148d3f54be0439e210a2f1012c0646aef53583b1f30c

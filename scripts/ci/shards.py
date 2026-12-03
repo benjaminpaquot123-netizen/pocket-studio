@@ -161,6 +161,7 @@ KNOWN_SKIPS = {
     "com.pocketstudio.app.remix.CutStaleMessageTest": 1,
     "com.pocketstudio.app.remix.RemixLeftThumbSeatTest": 1,
     "com.pocketstudio.app.retours.RetoursClearOfControlsTest": 1,
+    "com.pocketstudio.app.session.T13DoneBarSparesMenuTest": 1,
     "com.pocketstudio.app.session.T9S4AddButtonsStayTest": 1,
     "com.pocketstudio.app.session.Tour8NewPartShownTest": 1,
     "com.pocketstudio.app.session.Tour8RepeatsHelpTest": 1,

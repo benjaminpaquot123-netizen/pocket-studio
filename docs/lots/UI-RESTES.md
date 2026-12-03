@@ -13,4 +13,6 @@ Branche `eq/ui-restes`, partie de `ccr-80af1a1b-mn0wec` (050b784d9).
 | P-g15 : on coupe le limiteur quel que soit le préréglage, Club compris | fait | rouge 3d3d4550, vert 9daa0a91 ; `LimiterOffFromAnyPresetTest` |
 | P-g18 : effet d'insert depuis le mixeur en deux touchers | fait avant ce lot | déjà corrigé et constaté au tour 13 (b746c6beb) ; `EffectsBox.kt` non touché |
 | S-g21 : la puce de volume du tuto affiche la cible de son style | bloqué | il faut `TutoChecks.kt`, `LoudnessTarget.kt` ou `MasterLoudness.kt`, ou poser un style sur le projet du tuto (zone tuto) : tous hors liste |
-| Test instable tablette `theSongIsLeftWhilePlayingForAnotherProjectThenComesBackIntact` | voir plus bas | |
+| Test instable tablette `theSongIsLeftWhilePlayingForAnotherProjectThenComesBackIntact` | tenté, non reproduit | trace CI 871 (essai 1) : le modèle a 2 projets (nav-test, autre_robot), l'écran « Mes projets » n'en dessine qu'un pendant 20 s ; en local la classe entière est verte 6 fois sur 6 ; sans rouge prouvé, pas de correctif. Suite proposée : un lot banc ajoute à `traceProjets` (Scenarios.kt, hors liste) l'état du cycle de vie et la taille du dialogue |
+
+Capture regardée en entier : `app/screenshots/share_sheet.png` (puce « Désactivée » à côté de Club).

@@ -282,7 +282,7 @@
    "pattern": "O-----5-3-----..R-----3-5---....",
    "arp_rate": 24,
    "octave": 5,
-   "sound": "lib:instrument_bois:flute|Cloche FM",
+   "sound": "Basse pincée",
    "on_key": true
   },
   "acid": {
@@ -748,7 +748,7 @@
    "pattern": "R..R..R.3..3..2.R..R..R.2..2..R-",
    "arp_rate": 24,
    "octave": 4,
-   "sound": "kit:cowbell",
+   "sound": "Voix robot",
    "answer": "R..R.3..R..2..R-R..R.3..6-..5-..",
    "on_key": true
   },
@@ -909,7 +909,7 @@
    "pattern": "R-.R-.R---5---3-R-.R-.R---2---R.",
    "arp_rate": 24,
    "octave": 5,
-   "sound": "Lead chiptune"
+   "sound": "Supersaw"
   },
   "acid": {
    "use": false,
@@ -933,10 +933,6 @@
     "reverb": 0.2
    },
    {
-    "on": "lead",
-    "delay": 0.2
-   },
-   {
     "on": "chords",
     "insert": "CHORUS",
     "params": [
@@ -946,7 +942,8 @@
    },
    {
     "on": "lead",
-    "preset": "pluck_pingpong"
+    "preset": "small_room",
+    "delay": 0.2
    }
   ],
   "counter": {
@@ -1225,7 +1222,7 @@
    "pattern": "R--3--5-R--3--5.3--2--R---......",
    "arp_rate": 24,
    "octave": 5,
-   "sound": "Pluck"
+   "sound": "Arpège"
   },
   "acid": {
    "use": false,
@@ -1247,6 +1244,10 @@
     "on": "chords",
     "preset": "wide_alive",
     "reverb": 0.2
+   },
+   {
+    "on": "lead",
+    "preset": "pluck_pingpong"
    }
   ],
   "notes": "Dembow = kick on every quarter + snare on 16ths 4, 7, 12, 15 (1-based): 'boom-ch-boom-chick', from Shabba Ranks' 'Dem Bow' riddim (1990). Straight, 90-100 BPM. Chord stabs lock to the snare (Gasolina era) and are the signature. The 808 hits 1, 2-and, 3 and slides into the fifth (modern style). Lead on Marimba an octave above the stabs (a nylon guitar is not in the library; 'Pluck' was the same sound as the stabs). Timbale fill on the high tom. i-VI-III-VII in B minor = Despacito. Modern body (Bad Bunny, Karol G, Feid): the dembow stays the signature, its snare stacked with a clap, hand congas between the hits, the 808 ducked by the kick, full body in the Drop.",

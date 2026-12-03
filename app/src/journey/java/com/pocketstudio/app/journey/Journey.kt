@@ -209,10 +209,20 @@ class Journey(private val driver: JourneyDriver, private val log: (String) -> Un
         }
     }
 
-    /** One of the part sheet's intentions ([intentTag]: part_fill, part_buildup_4…) on part [part]: done, the sheet closes. */
-    fun partIntent(part: Int, intentTag: String) {
+    /**
+     * One of the part sheet's intentions ([intentTag]: part_fill, part_buildup_4…) on part [part].
+     * The sheet stays open on « Fait » and is closed by hand, unless the intention changed the
+     * song's number of parts (a break, a build-up that made room, an ending): then it closes itself.
+     */
+    fun partIntent(part: Int, intentTag: String, timeoutMs: Long = 15_000) {
         openPartSheet(part)
         tap(intentTag)
+        val end = System.currentTimeMillis() + timeoutMs
+        while (runCatching { exists("part_sheet") && !exists("part_sheet_done") }.getOrDefault(true)) {
+            check(System.currentTimeMillis() < end) { "part sheet neither said « Fait » nor closed after $timeoutMs ms" }
+            idle(50)
+        }
+        if (exists("part_sheet_close")) tap("part_sheet_close")
         awaitGone("part_sheet")
     }
 

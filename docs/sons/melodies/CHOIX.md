@@ -11,3 +11,8 @@ Une ligne par style : garder / bof / non pour « avant », A, B, et sa note. Tex
 - drill : A non, B non (même note) ; avant non. → à refaire.
 - lofi : A non, B non (même note) ; avant non. → à refaire.
 - afrobeats : B bof (« Le kick ne tape pas assez fort du tout ») ; A non ; avant non. → mélodie à refaire ; kick : déjà dans le lot 3b.
+
+## M2 bis (SON-STYLES-3, refaites hors piano : un autre son de synthé)
+- boom_bap : « Cordes » (nappe de cordes) au lieu du piano FM ; elle répond au piano du sample.
+- drill : « Essaim » (chœur synthétique sombre) au lieu du piano FM ; les cloches sombres répondent au Drop.
+- lofi : « Lead filtré » (synthé doux, comme une flûte) au lieu du piano électrique.

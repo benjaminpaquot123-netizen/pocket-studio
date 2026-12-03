@@ -514,6 +514,7 @@ class SongArrangementTest {
         compose.onNodeWithTag("pick_scene_1").performClick()
         compose.onNodeWithTag("part_menu_2").performClick()
         compose.onNodeWithTag("part_remove_2").performClick()
+        compose.onNodeWithTag("part_remove_confirm_2").performScrollTo().performClick()
         assertEquals(listOf("play 1", "move 1 0", "move 0 1", "dup 2", "insert 1 1", "remove 2"), calls)
     }
 

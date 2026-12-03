@@ -170,6 +170,8 @@ internal fun tutoTapTarget(tick: Int, pitch: Int, left: List<Note>): Note? {
 
 private const val LOW = 24   // C1
 private const val HIGH = 108 // C8: the top of a piano, where the keyboard's highest octaves still write
+/** P-g5: a bass track's roll opens with La3 at the top, the Do2-Do3 octave in sight below. */
+private const val BASS_TOP = 57
 /** A row (a semitone) on a phone, and on a tablet where fingers aim at a single row. */
 private val ROW = 20.dp
 private val TABLET_ROW = 28.dp
@@ -274,6 +276,14 @@ fun PianoRoll(
     val barTicks = barSteps * NoteClip.TICKS_PER_STEP
     var newSteps by rememberSaveable { mutableIntStateOf(2) }
     var chordMode by rememberSaveable { mutableStateOf(false) }
+    // Lot SESSION-SYNTH, P-g5: a bass track writes single notes, low. Its roll begins with « Accords » off (it stayed on
+    // from the chords' track shown before); once per track shown, so the user's own « Accords » on it stays.
+    val bassTrack = trackName?.let { com.pocketstudio.model.TrackRoles.isBassName(it) } == true
+    var singleFor by rememberSaveable { mutableStateOf<String?>(null) }
+    if (bassTrack && singleFor != trackName) {
+        singleFor = trackName
+        if (hints.isEmpty()) chordMode = false
+    }
     // Tour 9 (F114): off until asked: ticked on a melody or a chords track, the bass shown under it puzzled testers.
     var showGhosts by rememberSaveable { mutableStateOf(false) }
     // Lot « tuto-flèches » (seats H a and D a, the riff after the chords): a step of the tutorial whose dotted notes come one
@@ -526,6 +536,7 @@ fun PianoRoll(
                     rowHeight = rowHeight, keysWidth = keysWidth, allNames = tablet, keyOn = keyOn, keyOff = keyOff,
                     locked = frozen, barSteps = barSteps, hints = hints, zoomBy = zoomBy, fitAll = fitAll, vScroll = rollV, sight = rollSight,
                     copyNotes = { chosen -> NoteEdits.toClipboard(chosen, barTicks)?.let(copyNotes) }, hear = hear,
+                    trackName = trackName,
                 )
             }
             VelocityLane(clip, selection, hScroll, stepWidth, apply, keysWidth)
@@ -768,6 +779,8 @@ private fun Grid(
     sight: androidx.compose.runtime.MutableState<ClosedFloatingPointRange<Float>?>? = null,
     /** The notes given copied (« Copier » of a note's long press). */
     copyNotes: (Set<Note>) -> Unit = {},
+    /** The track shown (P-g5: a bass opens low, another track shown is placed again). */
+    trackName: String? = null,
     /** Tour 11, N22: a chord written in one edit, heard (null: silent). */
     hear: ((List<Int>) -> Unit)? = null,
 ) {
@@ -794,6 +807,10 @@ private fun Grid(
     val step = com.pocketstudio.app.tuto.TutoHints.step
     var placedFor by rememberSaveable { mutableStateOf<String?>(null) }
     var placed by remember { mutableStateOf(false) }
+    // P-g5: another track shown in the same roll is placed again (a bass low, the others around Do4-Do5).
+    val bassTrack = trackName?.let { com.pocketstudio.model.TrackRoles.isBassName(it) } == true
+    var placedTrack by remember { mutableStateOf(trackName) }
+    if (placedTrack != trackName) { placedTrack = trackName; placed = false }
     val tutoHint = Neon.Amber
     // « Tuto de A à Z » (testers, lot « tuto 3 »): the dotted notes still to touch. Lot « tuto 5 »: the roll goes to the
     // next one only when asked (a touch on « Encore 3 notes… » or « Je le fais »), lit a moment; never after a note.
@@ -828,7 +845,7 @@ private fun Grid(
     }
     // Where the placement below left the roll before its rows in sight were steady (null: nothing to place again).
     var placedEarly by remember { mutableStateOf<Int?>(null) }
-    LaunchedEffect(step, hintTop != null, inSight != null, steady != null) {
+    LaunchedEffect(step, hintTop != null, inSight != null, steady != null, placedTrack) {
         val key = if (hintTop != null) step ?: "" else null
         val rows = steady
         val early = placedEarly
@@ -855,7 +872,7 @@ private fun Grid(
                     hScroll.scrollTo(((first.start / TICK) / barSteps * barPx).roundToInt().coerceAtLeast(0))
                 }
                 placedEarly = if (steady == null) vScroll.value else null
-            } else vScroll.scrollTo(((high - (hintTop ?: 76)) * rowPx).roundToInt())
+            } else vScroll.scrollTo(((high - (hintTop ?: if (bassTrack) BASS_TOP else 76)) * rowPx).roundToInt())
         }
         if (key != null) placedFor = key
         placed = true

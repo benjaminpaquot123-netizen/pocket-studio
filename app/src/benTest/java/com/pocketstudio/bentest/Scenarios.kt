@@ -5,6 +5,7 @@ import com.pocketstudio.app.report.JsonText
 import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.cellHasContent
 import com.pocketstudio.model.liveColumns
+import com.pocketstudio.model.songStepOf
 import com.pocketstudio.model.EffectType
 import java.io.File
 import java.util.Locale
@@ -278,6 +279,17 @@ class Scenarios(
             carnet.add(Carnet.NOTE, "", "$quoi : le toucher sur « $tag » n'a rien fait, essai 2")
         }
         j.tap(tag)
+    }
+
+    /**
+     * « Retirer » ([tag]: part_remove_N) asks first (CS-7): the touch, then its « Retirer la partie du morceau »
+     * (part_remove_confirm_N), each tried once more when lost as [toucherJusqua] does. No question: the oracle after says the red.
+     */
+    private fun retirerConfirme(tag: String, quoi: String, rouvrir: () -> Unit, done: () -> Boolean) {
+        val confirm = tag.replace("part_remove_", "part_remove_confirm_")
+        toucherJusqua(tag, quoi, rouvrir) { done() || j.exists(confirm) }
+        if (done() || !attendre(2_000) { j.exists(confirm) }) return
+        toucherJusqua(confirm, quoi, done = done)
     }
 
     private fun attendre(ms: Long, ok: () -> Boolean): Boolean {
@@ -644,7 +656,7 @@ class Scenarios(
         try {
             j.openPartSheet(PARTIE)
             if (!attendre(2_000) { j.exists(RETIRER) }) return false
-            toucherJusqua(RETIRER, step, rouvrir = { j.openPartSheet(PARTIE) }) { lu().parties == before - 1 }
+            retirerConfirme(RETIRER, step, rouvrir = { j.openPartSheet(PARTIE) }) { lu().parties == before - 1 }
             return true
         } finally {
             fermerFeuilles()
@@ -1677,6 +1689,7 @@ class Scenarios(
             j.openPartSheet(PARTIE)
             there = attendre(2_000) { j.exists(tag) }
             if (there && tag.startsWith("part_insert")) j.tap(tag)
+            else if (there && tag.startsWith("part_remove_")) retirerConfirme(tag, step, rouvrir = { j.openPartSheet(PARTIE) }) { lu().parties == before + delta }
             else if (there) toucherJusqua(tag, step, rouvrir = { j.openPartSheet(PARTIE) }) { lu().parties == before + delta }
             // « Insérer » asks which part to insert: the first one offered.
             if (there && tag.startsWith("part_insert") && attendre(3_000) { j.tagsMatching(PICK).isNotEmpty() }) j.tap(j.tagsMatching(PICK).first())
@@ -1695,9 +1708,10 @@ class Scenarios(
     }
 
     /**
-     * Structure › a part's « ⋯ » › [tag] (a « Montée »), then « Annuler ». Oracle: the song's build-up curve gets its
-     * points in the project and on the disk while the parts stay as they are (a Montée draws a curve before the part,
-     * it adds none: `buildUpBefore`), then « Annuler » takes the curve back.
+     * Structure › a part's « ⋯ » › [tag] (a « Montée » of N bars: part_buildup_N), then « Annuler ». Oracle: the song's
+     * build-up curve gets its points in the project and on the disk; the parts stay as they are, unless the song holds
+     * fewer than N bars before the part: then one part makes the room (P-G2, `buildUpWithRoom`). « Annuler » takes
+     * the curve, and that part, back.
      */
     private fun montee(step: String, tag: String): String {
         auStudio()
@@ -1715,14 +1729,23 @@ class Scenarios(
         if (!there) return nonMesure(step, "pas de « $tag » dans la feuille de la partie ${PARTIE + 1}")
         check(attendre(5_000) { lu().montee != before.montee }) { "pas de courbe de montée après le geste : ${lu().montee} points (avant : ${before.montee})" }
         val after = lu()
-        check(after.parties == before.parties) { "${after.parties} parties après la montée (avant : ${before.parties}) : une montée ajoute une courbe, pas une partie" }
+        val attendu = before.parties + partiesPourLaMontee(before, tag)
+        check(after.parties == attendu) { "${after.parties} parties après la montée (avant : ${before.parties}, attendu : $attendu) : une montée ajoute une courbe, et une partie seulement s'il manque des mesures avant" }
         val d = surDisque { it.montee == after.montee }
         check(d?.montee == after.montee) { "${d?.montee ?: "aucun fichier"} points de montée sur le disque (attendu : ${after.montee})" }
         if (annuler() == null) return nonMesure(step, "pas de bouton « Annuler » dans la barre (réglage de l'appli)")
         toucherAnnuler()
         check(attendre(5_000) { lu().montee == before.montee }) { "« Annuler » ne retire pas la montée : ${lu().montee} points (attendu : ${before.montee})" }
+        check(attendre(5_000) { lu().parties == before.parties }) { "« Annuler » ne remet pas les parties : ${lu().parties} (attendu : ${before.parties})" }
         bilan(step, "montee_avant" to before.montee, "montee_apres" to after.montee, "parties" to before.parties)
-        return "courbe de montée : ${before.montee} points, puis ${after.montee}, enregistrée, ${before.parties} parties avant et après, puis ${before.montee} après « Annuler »"
+        return "courbe de montée : ${before.montee} points, puis ${after.montee}, enregistrée, ${before.parties} parties puis ${after.parties}, puis ${before.montee} points et ${before.parties} parties après « Annuler »"
+    }
+
+    /** The part a « Montée » ([tag]: part_buildup_N) adds before part [PARTIE] of [vu]: 1 when fewer than N bars come before it (P-G2), else 0. */
+    private fun partiesPourLaMontee(vu: ProjetVu, tag: String): Int {
+        val bars = tag.substringAfterLast('_').toIntOrNull() ?: return 0
+        if (vu.mesuresAvant.size != vu.parties || PARTIE !in 1 until vu.parties || vu.parties >= com.pocketstudio.model.SongPart.MAX_PARTS) return 0
+        return if (vu.mesuresAvant[PARTIE] < bars) 1 else 0
     }
 
     /** Intermediate: the screens [tabs] (tab, its marker) opened while the song plays. Oracle: the transport plays at each one, and sound comes out. */
@@ -2471,6 +2494,8 @@ data class ProjetVu(
     val montee: Int = 0,
     /** The Live cells with something to play, as the grid tags them (`live_pad_<track>_<row>`), row by row. */
     val pads: List<String> = emptyList(),
+    /** The song's whole bars before each part, in song order (empty: not read; a « Montée » longer than that adds a part, P-G2). */
+    val mesuresAvant: List<Int> = emptyList(),
 ) {
     data class Disque(
         val nom: String, val parties: Int, val effets: List<List<String>>,
@@ -2488,6 +2513,10 @@ data class ProjetVu(
             val target = com.pocketstudio.model.AutoTarget.live(com.pocketstudio.model.AutoTarget.LIVE_BUILD_UP)
             return p.automation.firstOrNull { it.target == target }?.songValues?.count { it != null } ?: 0
         }
+
+        /** The whole bars of [p]'s song before each of its parts (what `buildUpWithRoom` measures). */
+        fun mesuresAvant(p: com.pocketstudio.model.Project): List<Int> =
+            p.song.indices.map { p.songStepOf(it) / p.stepsPerBar.coerceAtLeast(1) }
 
         /** [p]'s Live cells that have something to play, by the grid's tag, row by row then track by track. */
         fun pads(p: com.pocketstudio.model.Project): List<String> = with(com.pocketstudio.model.LiveSlots) {

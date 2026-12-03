@@ -131,7 +131,8 @@ class RealProjectsTest {
 
         // 2. Opened, its sounds loaded, ▶ on the song: what the live engine gets for the whole song (B1).
         val songSeconds = read.song.sumOf { read.partSteps(it).toLong() } * 15.0 / read.tempoBpm
-        val seconds = liveSeconds(songSeconds)
+        // The stream plays from the first command: the 1 s wait and the 150 ms after ▶ come before the song (review).
+        val seconds = liveSeconds(songSeconds + LEAD_IN_SECONDS)
         val live = StringBuilder()
         sink.live = live
         sink.swaps = 0
@@ -267,6 +268,9 @@ class RealProjectsTest {
     }
 
     companion object {
+        /** What the stream plays before the song starts (WAIT ms 1000, then WAIT ms 150 after ▶). */
+        const val LEAD_IN_SECONDS = 1.15
+
         /** Lot BANC-COMPO-2 (B1, « Le banc joue le morceau entier. »): the seconds ps_live plays, the whole song. */
         fun liveSeconds(songSeconds: Double): Int = maxOf(1, kotlin.math.ceil(songSeconds - 1e-6).toInt())
 

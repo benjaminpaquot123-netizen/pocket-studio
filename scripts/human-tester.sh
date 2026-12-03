@@ -37,7 +37,10 @@ replay_source() {
   for st in "$dir"/[a-f]/start.txt; do
     [ -f "$st" ] || continue
     src="$(sed -n 's/^rejeu=//p' "$st" | tail -1)"
-    [ -n "$src" ] && [ -d "$src" ] || return 0
+    [ -n "$src" ] && [ -d "$src" ] && [ -f "$src/start.txt" ] || return 0
+    # The seat is the source seat replayed, nothing more: same options, no hand-over to a live tester afterwards.
+    ! grep -q '^rejeu\.puis=' "$st" || return 0
+    [ "$(grep -v -E '^(rejeu|rejeu\.n)=' "$st")" = "$(grep -v -E '^(rejeu|rejeu\.n)=' "$src/start.txt")" ] || return 0
     lots="$lots$(cd "$src/.." && pwd)"$'\n'
   done
   [ "$(printf '%s' "$lots" | sort -u | grep -c .)" = 1 ] && printf '%s' "$lots" | head -1

@@ -38,7 +38,10 @@ internal class BenchEngine(
      * recorded as the phone's engine would get it (its commands, its sounds) and its export is that song rendered by the
      * engine's own offline renderer, not the stand-in [Voice]. Null without one.
      */
-    private val recorderDir: File? = renderer?.let { kotlin.io.path.createTempDirectory("bench-render").toFile() }
+    private val recorderDir: File? = renderer?.let {
+        // Copies of every sound: gone when the JVM ends (the machine's disk is watched); kept until then, a later export reuses them.
+        kotlin.io.path.createTempDirectory("bench-render").toFile().also { d -> Runtime.getRuntime().addShutdownHook(Thread { d.deleteRecursively() }) }
+    }
     private val recorder: com.pocketstudio.app.bench.RecordingSink? =
         recorderDir?.let { com.pocketstudio.app.bench.RecordingSink(File(it, "samples"), renderer) }
 
@@ -235,7 +238,11 @@ internal class BenchEngine(
 
     override fun install(target: Long, kind: CommandSink.Install, index: Int, sample: Long) {
         if (target != 0L) {
-            recorded[target]?.let { r -> recorder?.install(r, kind, index, if (sample == 0L) 0L else recordedSounds[sample] ?: return@let) }
+            recorded[target]?.let { r ->
+                val sound = if (sample == 0L) 0L else recordedSounds[sample]
+                if (sound == null) System.err.println("banc : son $sample absent du rendu (export du moteur $target incomplet)")
+                else recorder?.install(r, kind, index, sound)
+            }
             if (sample != 0L) described.getOrPut(target) { Described() }.add(INSTALL + kind.ordinal, 1f, index, 0)
             return
         }

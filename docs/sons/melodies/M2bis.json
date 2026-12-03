@@ -1,0 +1,164 @@
+{
+ "lot": "M2bis",
+ "d_abord": [
+  "les sons « pack: » de piste 2h viennent de packs machines hors sel_* (juno, dx7) : le convertisseur des recettes doit les connaître et le pack doit être sur le téléphone avant d'intégrer"
+ ],
+ "styles": {
+  "boom_bap": {
+   "avant": {},
+   "a": {
+    "sound": "pack:sel_synthwave:stab",
+    "piste": "2",
+    "etiquette": "stab synthwave sec",
+    "mesures": {
+     "candidat": "c3",
+     "lufs_ecart_avant": 0.3,
+     "cotes_sur_centre": 0.178,
+     "cotes_sur_centre_avant": 0.147,
+     "ecart_timbre_db": 1.26,
+     "centroide_hz": 446,
+     "centroide_hz_avant": 1216,
+     "attaque_ms": 14.0,
+     "attaque_ms_avant": 41.0,
+     "alertes": []
+    },
+    "integrer": "recette : lead.sound = ce son du pack de sélection (pluck/stab), mélodie piquée inchangée"
+   },
+   "b": {
+    "sound": "pack:dx7:keys",
+    "piste": "2h",
+    "etiquette": "clavier DX7 rond",
+    "mesures": {
+     "candidat": "c4",
+     "lufs_ecart_avant": 0.2,
+     "cotes_sur_centre": 0.171,
+     "cotes_sur_centre_avant": 0.147,
+     "ecart_timbre_db": 0.99,
+     "centroide_hz": 327,
+     "centroide_hz_avant": 1216,
+     "attaque_ms": 5.0,
+     "attaque_ms_avant": 41.0,
+     "alertes": []
+    },
+    "integrer": "recette : lead.sound = ce son du pack machine ; à vérifier d'abord : ce pack doit être connu du convertisseur des recettes (PACKS) et présent sur le téléphone"
+   }
+  },
+  "drill": {
+   "avant": {},
+   "a": {
+    "sound": "Cloche FM",
+    "piste": "1",
+    "etiquette": "cloche FM brillante",
+    "mesures": {
+     "candidat": "c1",
+     "lufs_ecart_avant": 0.0,
+     "cotes_sur_centre": 0.889,
+     "cotes_sur_centre_avant": 0.899,
+     "ecart_timbre_db": 1.54,
+     "centroide_hz": 2522,
+     "centroide_hz_avant": 1385,
+     "attaque_ms": 20.5,
+     "attaque_ms_avant": 29.0,
+     "alertes": []
+    },
+    "integrer": "recette : lead.sound = ce son du synthé maison (Plaits), fx de la mélodie inchangés"
+   },
+   "b": {
+    "sound": "pack:sel_drill:stab",
+    "piste": "2",
+    "etiquette": "stab drill sombre",
+    "mesures": {
+     "candidat": "c2",
+     "lufs_ecart_avant": 0.4,
+     "cotes_sur_centre": 0.842,
+     "cotes_sur_centre_avant": 0.899,
+     "ecart_timbre_db": 1.1,
+     "centroide_hz": 707,
+     "centroide_hz_avant": 1385,
+     "attaque_ms": 17.0,
+     "attaque_ms_avant": 29.0,
+     "alertes": []
+    },
+    "integrer": "recette : lead.sound = ce son du pack de sélection (pluck/stab), mélodie piquée inchangée"
+   }
+  },
+  "lofi": {
+   "avant": {},
+   "a": {
+    "sound": "pack:juno:pad",
+    "piste": "2h",
+    "etiquette": "nappe Juno douce",
+    "mesures": {
+     "candidat": "c3",
+     "lufs_ecart_avant": -0.4,
+     "cotes_sur_centre": 0.204,
+     "cotes_sur_centre_avant": 0.111,
+     "ecart_timbre_db": 4.7,
+     "centroide_hz": 1257,
+     "centroide_hz_avant": 843,
+     "attaque_ms": 39.0,
+     "attaque_ms_avant": 38.0,
+     "alertes": []
+    },
+    "integrer": "recette : lead.sound = ce son du pack machine ; à vérifier d'abord : ce pack doit être connu du convertisseur des recettes (PACKS) et présent sur le téléphone"
+   },
+   "b": {
+    "sound": "Lead filtré",
+    "piste": "1",
+    "etiquette": "lead filtré piqué",
+    "mesures": {
+     "candidat": "c1",
+     "lufs_ecart_avant": -0.1,
+     "cotes_sur_centre": 0.117,
+     "cotes_sur_centre_avant": 0.111,
+     "ecart_timbre_db": 1.89,
+     "centroide_hz": 1354,
+     "centroide_hz_avant": 843,
+     "attaque_ms": 4.0,
+     "attaque_ms_avant": 38.0,
+     "alertes": []
+    },
+    "integrer": "recette : lead.sound = ce son du synthé maison (Plaits), fx de la mélodie inchangés"
+   }
+  },
+  "afrobeats": {
+   "avant": {},
+   "a": {
+    "sound": "pack:sel_edm:pluck",
+    "piste": "2",
+    "etiquette": "pluck EDM rond",
+    "mesures": {
+     "candidat": "c2",
+     "lufs_ecart_avant": 0.2,
+     "cotes_sur_centre": 0.456,
+     "cotes_sur_centre_avant": 0.386,
+     "ecart_timbre_db": 2.22,
+     "centroide_hz": 579,
+     "centroide_hz_avant": 2899,
+     "attaque_ms": 26.5,
+     "attaque_ms_avant": 29.0,
+     "alertes": []
+    },
+    "integrer": "recette : lead.sound = ce son du pack de sélection (pluck/stab), mélodie piquée inchangée"
+   },
+   "b": {
+    "sound": "pack:dx7:pluck",
+    "piste": "2h",
+    "etiquette": "pluck DX7 boisé",
+    "mesures": {
+     "candidat": "c4",
+     "lufs_ecart_avant": 0.0,
+     "cotes_sur_centre": 0.495,
+     "cotes_sur_centre_avant": 0.386,
+     "ecart_timbre_db": 2.67,
+     "centroide_hz": 851,
+     "centroide_hz_avant": 2899,
+     "attaque_ms": 22.5,
+     "attaque_ms_avant": 29.0,
+     "alertes": []
+    },
+    "integrer": "recette : lead.sound = ce son du pack machine ; à vérifier d'abord : ce pack doit être connu du convertisseur des recettes (PACKS) et présent sur le téléphone"
+   }
+  }
+ }
+}

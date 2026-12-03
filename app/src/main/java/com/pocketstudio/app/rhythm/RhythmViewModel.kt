@@ -3895,6 +3895,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     /** The song was asked for (« Jouer le morceau », a part touched): « ⟳ Partie » goes off. */
     private fun loopPartOff() {
         _loopArmedBySelf.value = false
+        partLoopRow = -1
         if (!_loopPart.value) return
         _loopPart.value = false
         keepListenChoice()

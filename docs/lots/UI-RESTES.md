@@ -16,3 +16,5 @@ Branche `eq/ui-restes`, partie de `ccr-80af1a1b-mn0wec` (050b784d9).
 | Test instable tablette `theSongIsLeftWhilePlayingForAnotherProjectThenComesBackIntact` | tenté, non reproduit | trace CI 871 (essai 1) : le modèle a 2 projets (nav-test, autre_robot), l'écran « Mes projets » n'en dessine qu'un pendant 20 s ; en local la classe entière est verte 6 fois sur 6 ; sans rouge prouvé, pas de correctif. Suite proposée : un lot banc ajoute à `traceProjets` (Scenarios.kt, hors liste) l'état du cycle de vie et la taille du dialogue |
 
 Capture regardée en entier : `app/screenshots/share_sheet.png` (puce « Désactivée » à côté de Club).
+
+Relecture neuve (sous-agent) : rien de grave. Corrigé : `partLoopRow` remis à -1 quand « ⟳ Partie » s'éteint. Notés mineurs : `createEmpty` sans test du projet créé (style, tempo) ; `Tour9L8ShareWordsTest` cherche « 23 » dans tout l'écran.

@@ -9,3 +9,7 @@
   sont pas moins hauts que les mots) ; on garde le choix le plus long qui tient en largeur, comme avant FIX-TE.
   L'arabe à 200 % (cas de FIX-TE) trouve toujours une taille plus petite qui tient : inchangé.
 - Test inchangé (aucune assertion affaiblie).
+
+## Fresh review
+- Applied: in that last fallback the words are taken at the least size (7 sp), so a tall script is cut as little as it can be.
+- Left (older than this lot, noted): when nothing fits, ~100 measures per bar change; a `remember` around the pick would remove them.

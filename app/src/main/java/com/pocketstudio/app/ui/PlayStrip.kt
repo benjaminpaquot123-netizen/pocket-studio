@@ -322,12 +322,14 @@ private fun BarsFitting(bar: Int, bars: Int, color: Color) = BoxWithConstraints 
         (from downTo BAR_LEAST_SP).asSequence().map { Triple(shown, probe, style.copy(fontSize = it.sp)) }
     }
     // Lot FIX-TE2: when no size fits the height (a strip too short for any line), the bare figures are no shorter than the
-    // words: the height buys nothing there, so the longest choice that fits the width is kept (« mes. 2/3 », not « 2/3 »).
+    // words: the height buys nothing there, so the longest choice that fits the width is kept (« mes. 2/3 », not « 2/3 »),
+    // at the least size, cut as little as it can be (a tall script).
     fun fitsWidth(probe: String, style: androidx.compose.ui.text.TextStyle) =
         measurer.measure(probe, style, maxLines = 1, softWrap = false).size.width <= constraints.maxWidth
     val (text, _, style) = choices.firstOrNull { (_, probe, style) -> fits(probe, style) }
         ?: smaller.firstOrNull { (_, probe, style) -> fits(probe, style) }
-        ?: choices.firstOrNull { (_, probe, style) -> fitsWidth(probe, style) }
+        ?: choices.asSequence().map { (shown, probe, style) -> Triple(shown, probe, style.copy(fontSize = BAR_LEAST_SP.sp)) }
+            .firstOrNull { (_, probe, style) -> fitsWidth(probe, style) }
         ?: choices.last()
     RollingText(text, style = style, color = color, maxLines = 1, softWrap = false, modifier = Modifier.testTag("top_position_bar"))
 }

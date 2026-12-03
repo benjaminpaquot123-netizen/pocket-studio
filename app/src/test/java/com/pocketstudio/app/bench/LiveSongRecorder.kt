@@ -78,17 +78,22 @@ class LiveSongRecorder {
 
         // -Pbench.packs=<dir>: the style packs unpacked there (<id>/pack.json and its FLACs) installed first, as on a
         // phone that downloaded them; their FLACs read as BenchFlac gives them (each sound's length and channels).
-        System.getProperty("ps.bench.packs")?.takeIf { it.isNotBlank() }?.let { from ->
+        // Each FLAC of the packs a style names given as ffmpeg decodes it (BANC-SONS, D3); the others as BenchFlac's tones.
+        val given = System.getProperty("ps.bench.packs")?.takeIf { it.isNotBlank() }?.let { from ->
             val to = com.pocketstudio.app.library.PackStore.dir(app)
             File(from).listFiles()?.filter { File(it, "pack.json").exists() }?.forEach { it.copyRecursively(File(to, it.name), overwrite = true) }
-            com.pocketstudio.app.human.BenchFlac(app, to).register()
-        }
+            check(BenchPackSounds.hasFfmpeg()) { "-Pbench.packs plays the packs' own sounds: it needs ffmpeg" }
+            true
+        } ?: false
+        val packSounds = BenchPackSounds(app, if (given) BenchPackSounds::ffmpeg else null)
         val sink = RecordingSink(File(out, "samples"), renderer)
         NativeEngine.sink = sink
         try {
             val library = SoundLibraryViewModel(app)
             val projects = ProjectsViewModel(app)
             for (style in styles) {
+                // Before the song opens: its packs readable (BANC-SONS, D1: else the built-in kit plays).
+                packSounds.prepare(style)
                 var made: Pair<Project, Map<String, Pcm>>? = null
                 library.quickCreate(style.id) { project, sounds, _ -> made = project to sounds }
                 waitFor("the song of ${style.id}", 120) { made != null || library.quick.value.error != null }
@@ -174,5 +179,82 @@ class LiveSongRecorder {
         }
         println("live bench: ${p.name} made ${"%.0f".format(steps * sixteenth)} s long (${song.size} parts of ${p.song.size}), looped")
         return p.copy(song = song, songLoops = true)
+    }
+}
+
+/**
+ * The pack sounds the live bench plays (lot BANC-SONS): what a style's song reads, made readable before it opens.
+ * Robolectric has no FLAC decoder; [BenchFlac] gives each FLAC a tone of its length, so the default packs (copied on
+ * the first look at the packs) were never readable and the song took the built-in kit (D1), and every pluck of the
+ * same length was one same tone, whatever its pack (D3). With [decode] (ffmpeg, -Pbench.packs), the files of the
+ * packs a style names are given as they sound, before the tones of the others.
+ */
+internal class BenchPackSounds(private val context: android.content.Context, private val decode: ((File) -> Decoded?)?) {
+    /** A FLAC decoded: 16-bit little-endian samples, interleaved. */
+    class Decoded(val rate: Int, val channels: Int, val pcm16: ByteArray)
+
+    private val dir get() = com.pocketstudio.app.library.PackStore.dir(context)
+    private var tones = com.pocketstudio.app.human.BenchFlac(context, dir)
+
+    /** The packs [style] names (its sounds, kit, loops), as the packs folder holds them. */
+    fun packsOf(style: StarterWizard.Style): Set<String> {
+        com.pocketstudio.app.library.PackStore.installed(context)
+        val here = dir.list()?.toSet().orEmpty()
+        return Regex("[a-z0-9_]+").findAll(style.toString()).map { it.value }.filter { it in here }.toSet()
+    }
+
+    fun prepare(style: StarterWizard.Style) = prepare(packsOf(style))
+
+    fun prepare(packs: Set<String>) {
+        // The default packs in place first (copied once, on the first look), as the phone has them before a song.
+        com.pocketstudio.app.library.PackStore.installed(context)
+        val decode = decode
+        if (decode != null) {
+            // The extractor takes a file's first track: the real sound goes in before any tone, the last song's let go.
+            org.robolectric.shadows.ShadowMediaExtractor.reset()
+            tones = com.pocketstudio.app.human.BenchFlac(context, dir)
+            for (pack in packs.sorted()) {
+                for (f in File(dir, pack).listFiles()?.filter { it.name.endsWith(".flac") }?.sorted().orEmpty()) {
+                    val d = decode(f) ?: continue
+                    if (d.channels < 1 || d.pcm16.size < 2 * d.channels) continue
+                    val frames = d.pcm16.size / (2 * d.channels)
+                    val format = android.media.MediaFormat.createAudioFormat(android.media.MediaFormat.MIMETYPE_AUDIO_FLAC, d.rate, d.channels).apply {
+                        setLong(android.media.MediaFormat.KEY_DURATION, frames * 1_000_000L / d.rate)
+                        setInteger(android.media.MediaFormat.KEY_PCM_ENCODING, android.media.AudioFormat.ENCODING_PCM_16BIT)
+                    }
+                    org.robolectric.shadows.ShadowMediaExtractor.addTrack(
+                        org.robolectric.shadows.util.DataSource.toDataSource(context, android.net.Uri.fromFile(f), null), format, d.pcm16,
+                    )
+                }
+            }
+        }
+        // Every other FLAC (and the FLAC decoder itself): BenchFlac's tones.
+        tones.register()
+    }
+
+    companion object {
+        /** As BenchFlac gives a loop: what is past this is not given (memory). */
+        private const val MAX_SECONDS = 16
+
+        /** [f] decoded by ffmpeg at its own rate and channels (from its STREAMINFO), or null when it is no FLAC. */
+        fun ffmpeg(f: File): Decoded? {
+            val head = runCatching { java.io.RandomAccessFile(f, "r").use { r -> ByteArray(26).also(r::readFully) } }.getOrNull() ?: return null
+            if (String(head, 0, 4, Charsets.US_ASCII) != "fLaC") return null
+            var v = 0L
+            for (k in 18 until 26) v = (v shl 8) or (head[k].toLong() and 0xFF)
+            val rate = ((v ushr 44) and 0xFFFFF).toInt()
+            val channels = ((v ushr 41) and 7).toInt() + 1
+            val p = ProcessBuilder("ffmpeg", "-nostdin", "-v", "error", "-i", f.path, "-t", "$MAX_SECONDS", "-f", "s16le", "-acodec", "pcm_s16le", "-")
+                .redirectError(ProcessBuilder.Redirect.to(File("/dev/null"))).start()
+            val pcm = p.inputStream.use { it.readBytes() }
+            // Fresh review: one file ffmpeg cannot read keeps its tone instead of stopping the whole run.
+            if (p.waitFor() != 0 || pcm.isEmpty()) return null
+            return Decoded(rate, channels, pcm)
+        }
+
+        /** Whether ffmpeg runs here (the listening tool needs it: scripts/son/melodies/rendre.sh). */
+        fun hasFfmpeg(): Boolean = runCatching {
+            ProcessBuilder("ffmpeg", "-version").redirectErrorStream(true).start().let { it.inputStream.readBytes(); it.waitFor() == 0 }
+        }.getOrDefault(false)
     }
 }

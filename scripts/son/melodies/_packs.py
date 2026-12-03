@@ -48,6 +48,21 @@ def tags_to_read(base, tag, tmp):
         n += 1
     return out
 
+def recipe_packs(root):
+    """Every pack a recipe names ("pack:<id>:<kind>" or "lib:<id>:<kind>", scripts/packs/recipes/*.json)."""
+    d = os.path.join(root, "scripts", "packs", "recipes")
+    out = set()
+    for name in sorted(os.listdir(d)):
+        if name.endswith(".json"):
+            out |= set(re.findall(r'"(?:pack|lib):([a-z0-9_]+):', open(os.path.join(d, name), encoding="utf-8").read()))
+    return out
+
+def check_recipe_packs(root, merged):
+    """BANC-SONS, D2: a recipe's pack the published index lacks would play the built-in kit: refuse."""
+    missing = sorted(recipe_packs(root) - set(merged))
+    if missing:
+        raise SystemExit("packs: recipes name packs the index lacks: " + ", ".join(missing))
+
 def safe_extract(zpath, dest):
     with zipfile.ZipFile(zpath) as z:
         for info in z.infolist():
@@ -82,6 +97,8 @@ def main():
                 print(f"packs: no index at {path}", file=sys.stderr); continue
             for p in packs:
                 merged[p["id"]] = p
+        if not a.tag:
+            check_recipe_packs(a.root, merged)
         only = {x for x in a.only.split(",") if x}
         got = skipped = 0
         for pid, p in sorted(merged.items()):

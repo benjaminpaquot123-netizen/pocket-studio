@@ -2,6 +2,8 @@
 
 > **PAUSE (2026-11-28 19 h 20, Benjamin : « Mets tout en pause »)** : chantier des sons arrêté, aucune discussion ouverte, rien d'intégré. eq/son-integration (e12457be2) non fusionnée ; sauvegarde 7a46fad10 ; fils ouverts : kicks absents et parasites dans les rendus, acidcore, sons-packs-8 (brouillon), catalogue remis sur sons-packs-6 (75/75 liens OK) et correctif « lien disparu » (keep_published.py) fusionné le 2026-11-28 20 h 35, CI verte. Ne rien relancer sans Benjamin.
 
+> **PAQUET BANC-SONS+KICK ENTRÉ (2026-12-03 3 h 0x)** : le banc d'écoute joue les vrais sons, kicks corrigés (KICK-CORRIGE), dérive du soak qui ne lit plus le silence comme « rien » (FIX-BANC-SONS) ; CI 856 verte sur e311218f2 ; « tenté ». Au travail : KICK-STYLES, MIX-EXPORT ; paquet session-synth en CI. Suivant : SON-INTÉGRATION M2 après KICK-STYLES, lot SHELL après MIX-EXPORT.
+
 > **PAQUET SONS-D'OFFICE ENTRÉ (2026-12-03 1 h 0x)** : les sons par défaut des styles voyagent dans l'appli (SONS-D'OFFICE + OUTIL-ÉCOUTE + FIX-SONS-D-OFFICE), CI 844 verte (après une relance : plantage connu D3) sur 0610286f0 ; « tenté ». Suivant : paquet banc-sons, puis KICK, MIX-EXPORT, M2bis ; voir EN-COURS.
 
 > **PAQUET SON-REPRISE ENTRÉ (2026-12-02 23 h 3x)** : les sons choisis en novembre reviennent (sons-packs-9, 84 packs), CI 833 verte sur b2d8c06a8, fusion 44595045d ; « tenté ». Pages d'écoute M1, M3, M4 envoyées à Benjamin ; au travail : KICK-CORRIGE, SONS-D'OFFICE, SON-MÉLODIES M2. Prochaine étape : M2 fini, puis Benjamin note les pages (étape 6), puis SON-INTÉGRATION ; lot 3b (kicks faibles dans les recettes) dès qu'une place se libère.

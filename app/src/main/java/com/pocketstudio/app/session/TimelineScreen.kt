@@ -786,7 +786,8 @@ private fun TimelineTools(
 private fun ZoomIcons(view: TimelineView, scroller: TimelineScroller, songBars: Int, minPx: Float, maxPx: Float, zoomAnchor: () -> Float) {
     ToolIcon(Icons.Filled.ZoomIn, tr("Zoomer"), "timeline_zoom_in") { scroller.zoomBy(1.6f, minPx, maxPx, zoomAnchor) }
     ToolIcon(Icons.Filled.ZoomOut, tr("Dézoomer"), "timeline_zoom_out") { scroller.zoomBy(1f / 1.6f, minPx, maxPx, zoomAnchor) }
-    ToolIcon(Icons.Filled.ZoomOutMap, tr("Voir tout le morceau"), "timeline_fit") {
+    // Lit while the whole song is already on the screen (P-g9: a touch then changes nothing, and says so).
+    ToolIcon(Icons.Filled.ZoomOutMap, tr("Voir tout le morceau"), "timeline_fit", on = songOnScreen(view, songBars)) {
         scroller.fit((view.viewport / (songBars.coerceAtLeast(1) + 1)).coerceIn(minPx, maxPx))
     }
 }
@@ -809,11 +810,15 @@ private fun ToolPill(label: String, on: Boolean, tag: String, icon: ImageVector,
     }
 }
 
-/** A button of the tool line: an icon alone, 48 dp, lit when [on]. */
+/** The whole song is on the screen: no scroll, and its bars fit in the grid's width. */
+internal fun songOnScreen(view: TimelineView, songBars: Int): Boolean =
+    view.viewport > 0f && view.scrollX < 1f && songBars.coerceAtLeast(1) * view.barPx <= view.viewport + 1f
+
+/** A button of the tool line: an icon alone, 48 dp, lit (and said selected) when [on]; null: never lit. */
 @Composable
-private fun ToolIcon(icon: ImageVector, description: String, tag: String, on: Boolean = false, onClick: () -> Unit) {
-    IconButton(onClick = onClick, modifier = Modifier.testTag(tag)) {
-        Icon(icon, contentDescription = description, tint = if (on) Neon.Cyan else Neon.TextPrimary)
+private fun ToolIcon(icon: ImageVector, description: String, tag: String, on: Boolean? = null, onClick: () -> Unit) {
+    IconButton(onClick = onClick, modifier = Modifier.testTag(tag).then(if (on != null) Modifier.semantics { selected = on } else Modifier)) {
+        Icon(icon, contentDescription = description, tint = if (on == true) Neon.Cyan else Neon.TextPrimary)
     }
 }
 

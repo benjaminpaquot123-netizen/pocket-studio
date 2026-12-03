@@ -250,12 +250,10 @@ private val PROJECT_NAME_TEXT = 56.dp
  * word that does not fit is set a size smaller, then tighter, then without its tick, before the tick is left alone (never « Sauv… »).
  */
 @Composable
-private fun SavedWord(modifier: Modifier = Modifier, word: Boolean = true, onRename: (() -> Unit)? = null) = androidx.compose.foundation.layout.BoxWithConstraints(modifier) {
+private fun SavedWord(modifier: Modifier = Modifier, word: Boolean = true) = androidx.compose.foundation.layout.BoxWithConstraints(modifier) {
   // Tried again from the largest size when the room changes (the phone turned, a chip gone).
   var step by remember(maxWidth, word) { mutableStateOf(if (word) 0 else SAVED_STEPS + 1) }
-  // P-g12 (tour 12, compo pro: « je nomme mon projet quand je l'enregistre »): the word is where the project is named.
-  val touch = if (onRename != null) Modifier.clickable(onClickLabel = tr("Renommer le projet"), onClick = onRename) else Modifier
-  Row(verticalAlignment = Alignment.CenterVertically, modifier = touch.testTag("top_saved")) {
+  Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.testTag("top_saved")) {
     // Tour 10, F107 (a lone tick at 200 %): the last try before the tick alone is the word alone, the tick's room given to it.
     if (step != SAVED_STEPS) Icon(Icons.Filled.Check, contentDescription = if (step > SAVED_STEPS) tr("Sauvegardé") else null, tint = Neon.Acid, modifier = Modifier.size(if (step == 0) 16.dp else 14.dp))
     val base = if (step == 0) MaterialTheme.typography.labelMedium else MaterialTheme.typography.labelSmall
@@ -396,7 +394,7 @@ private fun TopBarRow(ui: TopBarUi, actions: TopBarActions, onRename: () -> Unit
                 )
                 if (ui.recordInto != null) {
                     Text(tr("REC dans %s", ui.recordInto), style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.sp), color = Neon.RedText, maxLines = 1, modifier = Modifier.testTag("top_record_into"))
-                } else if (ui.saved) SavedWord(onRename = actions.rename)
+                } else if (ui.saved) SavedWord()
                 if (chipUnder) ModeChip(ui.mode!!, actions.mode)
             }
             if (chipHere && !chipUnder) ModeChip(ui.mode!!, actions.mode)
@@ -492,7 +490,7 @@ private fun TopBarRow(ui: TopBarUi, actions: TopBarActions, onRename: () -> Unit
                     // Nothing to save by hand: said where the project is named, quietly.
                     // Audit ultra round 1, n° 26 (seat B b: « une minuscule coche »): the tick and its word larger, in the accent.
                     // Its word does not fit under the name, even smaller: the tick alone (the word said to TalkBack).
-                    SavedWord(word = fitted.status == NameStatus.Word, onRename = actions.rename)
+                    SavedWord(word = fitted.status == NameStatus.Word)
                 }
             } }
         }

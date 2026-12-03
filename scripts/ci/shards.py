@@ -161,6 +161,7 @@ KNOWN_SKIPS = {
     "com.pocketstudio.app.remix.CutStaleMessageTest": 1,
     "com.pocketstudio.app.remix.RemixLeftThumbSeatTest": 1,
     "com.pocketstudio.app.retours.RetoursClearOfControlsTest": 1,
+    "com.pocketstudio.app.rhythm.RhythmHeadTutoTest": 1,  # 2026-12-03 RHYTHM-TETE seat test, human.dir only
     "com.pocketstudio.app.session.T13DoneBarSparesMenuTest": 1,
     "com.pocketstudio.app.session.T9S4AddButtonsStayTest": 1,
     "com.pocketstudio.app.session.Tour8NewPartShownTest": 1,

@@ -2,6 +2,8 @@
 
 > **PAUSE (2026-11-28 19 h 20, Benjamin : « Mets tout en pause »)** : chantier des sons arrêté, aucune discussion ouverte, rien d'intégré. eq/son-integration (e12457be2) non fusionnée ; sauvegarde 7a46fad10 ; fils ouverts : kicks absents et parasites dans les rendus, acidcore, sons-packs-8 (brouillon), catalogue remis sur sons-packs-6 (75/75 liens OK) et correctif « lien disparu » (keep_published.py) fusionné le 2026-11-28 20 h 35, CI verte. Ne rien relancer sans Benjamin.
 
+> **PAQUET SON-NIVEAUX + RHYTHM-TETE ENTRÉ (2026-12-03 14 h 3x), ARRÊT** : CI 899 verte sur 96b55b89 ; « tenté ». Jungle : boucle de break −12 dB (punch 5,16) ; Rythme en tuto : « Partie : A » caché en Pro, de corrigé, fr/ja tentés (bulle du tuto sur 2 lignes, TutoPanel), ar bloqué (UnderTopBar, PlayStrip, AppSpaces), S-g21 bloqué (style absent de TutoTarget.blank()). Benjamin : « Termine tout ce qui est en cours et ensuite stop » : plus aucune discussion ouverte, aucune minuterie. Prochaine étape quand il reprend : lots tuto (bulle 2 lignes, ar, S-g21), basse qui masque le kick jungle, FIX-SESSION-SYNTH (push à autoriser par Benjamin), captures 542 périmées.
+
 > **PAQUET UI-RESTES + TUTO-RESTES ENTRÉ (2026-12-03 11 h 5x)** : petits défauts d'écran (menus, partage, assistant, « ▶ cette partie »), tuto techno de 16 à 4 graves, cartes phonk et grime ; CI 894 verte sur fb07d07e ; « tenté ». Au travail : SON-NIVEAUX, RHYTHM-TETE.
 
 > **PAQUET M2 ENTRÉ (2026-12-03 8 h 1x)** : les 4 mélodies M2 notées par Benjamin (trap Basse pincée, grime Supersaw, reggaeton Arpège, phonk Voix robot) avec leurs textes de tuto et guides en 14 langues ; CI 879 verte sur 3271889f ; « tenté ». Au travail : UI-RESTES, MP3 avant-après M2.

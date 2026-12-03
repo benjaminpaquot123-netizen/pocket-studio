@@ -101,8 +101,9 @@ internal object WizardMix {
     }
 
     /**
-     * How much louder than its role's place a style's kick sits (dB, within the kit's ±1 dB): afrobeats'
-     * kit v3 kick, once 5 % softer (eq/kick-creux), lost in its Post-refrain's busy mix (song bench: 1.8 dB of 2).
+     * How much louder than its role's place a style's kick sits (dB, within the kit's ±1 dB): afrobeats
+     * now plays the free x0x kick (1.3 gain), whose punch over its busy mix was measured with this +1 dB
+     * (eq/kick-styles: punch 4.42).
      */
     fun kickTrimDb(style: Style): Float = KICK_TRIM_DB[style.id] ?: 0f
 

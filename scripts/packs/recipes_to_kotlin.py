@@ -98,8 +98,8 @@ Frozen format v2 (grand remplacement v2, lot L1; every field optional, a recipe 
       over the bar an octave up (Melody.chordDouble, the « Doublure » track).
   (e) "texture": {"sound": <preset>}: a background track held from start to end on the key's root and fifth
       (Melody.texture, the « Texture » track).
-  (f) "loop": {"sound": "<pack>:<sound>", "bars": 1|2|4|8}: a loop clip on an audio track, stretched to the
-      tempo, from the Groove to the end (Style.loop, AudioTracks).
+  (f) "loop": {"sound": "<pack>:<sound>", "bars": 1|2|4|8, "db": -24..0}: a loop clip on an audio track, stretched to the
+      tempo, from the Groove to the end (Style.loop, AudioTracks); "db" its level (default StarterWizard.LOOP_DB).
   (g) "vocal": {"type": answer|stab|shout|crush, "sample": "<pack>:<sound>"} (or the type alone as before): the
       « Voix » track plays that chop instead of « Voix robot » (Style.vocalSample).
   (h) "mix": {"pump": ["808", "chords"] (the 808 = the bass part and an 808 line), "glue_blend": 0..1, "bus_drive": 0..1}: those parts ducked by the kick,
@@ -455,7 +455,10 @@ def style(r):
         pack_, snd_ = lib_sound(lp.get("sound"), gid, "loop", "")
         bars = lp.get("bars", 1)
         check(bars in (1, 2, 4, 8) and not isinstance(bars, bool), f"{gid} loop: bars 1, 2, 4 or 8, got {bars}")
-        loop = f"StarterWizard.LoopSpec({kstr(pack_)}, {kstr(snd_)}, bars = {bars})"
+        ldb = lp.get("db")
+        check(ldb is None or isinstance(ldb, (int, float)) and not isinstance(ldb, bool) and -24 <= ldb <= 0,
+              f"{gid} loop: db -24..0, got {ldb}")
+        loop = f"StarterWizard.LoopSpec({kstr(pack_)}, {kstr(snd_)}, bars = {bars}" + ("" if ldb is None else f", db = {float(ldb)}f") + ")"
     mix = r.get("mix")
     mix_args = []
     if mix is not None:

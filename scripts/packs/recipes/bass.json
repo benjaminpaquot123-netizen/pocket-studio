@@ -672,7 +672,8 @@
   ],
   "loop": {
    "sound": "sel_dnb:break",
-   "bars": 4
+   "bars": 4,
+   "db": -12
   }
  },
  {

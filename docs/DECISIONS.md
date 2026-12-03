@@ -1747,3 +1747,4 @@
 - 2026-12-03 1 h 40 : coût de SON-MÉLODIES M2bis 4,99 $ (au-dessus de 2 $) : rendus de 12 colonnes et mesures de timbre. Les lots d'écoute suivants rendent 2 propositions par style sans mesure de centroïde ; retour arrière : remesurer si Benjamin entend « pareil qu'avant ».
 - 2026-12-03 2 h 32 : coût de FIX-BANC-SONS 3,74 $ (au-dessus de 2 $) : la reproduction demande un soak de plusieurs minutes. Les lots de correction de soak reproduisent sur 3 min avant les 10 min ; retour arrière : aucun.
 - 2026-12-03 : coût SESSION-SYNTH 14,28 $ (> 2 $) : 9 défauts sur 3 écrans (PartSheet, Timeline, PianoRoll) avec contexte à 135 k ; lots suivants plafonnés à 8 défauts d'un seul écran. Retour arrière : revenir à 8-15 si le coût par défaut redescend sous 1 $.
+- 2026-12-03 : coût MIX-EXPORT 15,21 $ (> 2 $) : 13 défauts sur 2 écrans + captures t13 ; confirme le plafond de 8 défauts d'un seul écran (ligne SESSION-SYNTH). Retour arrière : idem.

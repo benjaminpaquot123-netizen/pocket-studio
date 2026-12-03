@@ -11,6 +11,8 @@ object PartIntents {
     const val BREAK_LABEL = "Break"
     const val FILL_LABEL = "Fill"
     const val ENDING_LABEL = "Fin"
+    /** The label of the part [withCouplet] adds. */
+    const val COUPLET_LABEL = "Couplet"
 
     /** Bars a Montée rises over, a Fin lasts, a Break lasts unless asked longer. */
     const val BARS = 4
@@ -523,5 +525,25 @@ fun Project.lengthenPart(index: Int, by: Int): Project {
     return withPartBars(index, part.bars + by * sceneBars)
 }
 
-/** C6: a « Couplet » part added at the song's end in one gesture. */
-fun Project.withCouplet(): Project = this
+/**
+ * C6 (« Je peux ajouter une partie Couplet à mon morceau Dubstep ») : a « Couplet » part added at
+ * the song's end in one gesture. The scene labelled so when there is one; else a new scene made
+ * from the song's main section (its Drop or its Refrain, else its most played scene) keeping its
+ * drums and its basses only (all of it when that would leave nothing to hear). Unchanged when the
+ * song is full or no scene slot is free.
+ */
+fun Project.withCouplet(): Project {
+    if (song.isEmpty() || song.size >= SongPart.MAX_PARTS) return this
+    val labels = allScenes.map { it.label }
+    labels.indexOf(PartIntents.COUPLET_LABEL).takeIf { it >= 0 }?.let { return insertSongPart(songEndPlace(), it) }
+    val inSong = song.map { it.scene }.toSet()
+    val main = listOf("Drop", "Refrain").firstNotNullOfOrNull { l -> labels.indexOf(l).takeIf { it in inSong } }
+        ?: song.groupingBy { it.scene }.eachCount().maxByOrNull { it.value }!!.key
+    val slot = freeSceneSlot() ?: return this
+    val basses = bassTrackIds().toSet()
+    val copied = copyScene(main, slot, PartIntents.COUPLET_LABEL)
+    val thinned = copied.editScene(slot) { s -> s.copy(trackNotes = s.trackNotes.mapValues { (id, clip) -> if (id in basses) clip else clip.copy(notes = emptyList()) }) }
+    val made = thinned.takeIf { it.partHeard(SongPart(slot)) } ?: copied
+    val done = made.insertSongPart(made.songEndPlace(), slot)
+    return if (done.song.size == song.size) this else done
+}

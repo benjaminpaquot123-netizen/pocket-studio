@@ -681,12 +681,18 @@ class StarterWizardTest {
         for (parts in listOf(StarterWizard.defaultParts(style), P.entries.toSet())) {
             val p = StarterWizard.build(style, lines, StarterWizard.Mood.Dark, parts.associateWith { StarterWizard.soundsFor(it, style).first() })
             val labels = p.allScenes.map { it.label }
+            // The Groove builds up layer by layer (its first piece may still be drums alone): each Groove and
+            // Drop section plays the line, its main scene and every Drop piece in full.
             var checked = 0
-            for (part in p.song) {
-                val label = labels.getOrNull(part.scene).orEmpty()
-                if (!label.startsWith("Groove") && !label.startsWith("Drop")) continue
+            for (stem in listOf("Groove", "Drop")) {
+                val pieces = p.song.filter { labels.getOrNull(it.scene).orEmpty().substringBefore(' ') == stem }
+                assertTrue("no $stem", pieces.isNotEmpty())
                 checked++
-                assertTrue("$label plays no acid note", p.partView(part).acid.steps.any { it.gate })
+                assertTrue("$stem plays no acid note", pieces.any { p.partView(it).acid.steps.any { s -> s.gate } })
+                for (part in pieces) {
+                    val label = labels[part.scene]
+                    if (label == stem || stem == "Drop") assertTrue("$label plays no acid note", p.partView(part).acid.steps.any { it.gate })
+                }
             }
             assertTrue(checked > 0)
         }

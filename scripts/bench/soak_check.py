@@ -9,7 +9,9 @@ each time round. From <soak dir>/log/<style>.txt it requires: the song looped at
 times (DRIFT compares each loop with the second one), no flag (FADE, SILENCE, CLICK, NAN, GAIN,
 ALLOC: no heap call in tens of thousands of callbacks, DRIFT: no loop 1 dB away from the second),
 every callback counted. Then the self-test: the same recording with the drums' channel muted
-from the third time round must be flagged DRIFT (a check that never fires checks nothing).
+from the third time round must be flagged DRIFT (a check that never fires checks nothing); the copy
+is played from cmds/ (.drift-selftest.pslive), where its SAMPLE files are. --selftest-only: that
+self-test alone, on a soak already played.
 Standard library only; exit 1 on a failure.
 """
 import argparse
@@ -63,7 +65,9 @@ def drift_selftest(args, loop_rows=None):
         loop_rows = loop_rows_of(open(os.path.join(args.dir, "log", args.style + ".txt")).read().splitlines())
     pslive = os.path.join(args.dir, "cmds", args.style + ".pslive")
     n = parts_per_loop(pslive)
-    bad = os.path.join(args.dir, "drift-selftest.pslive")
+    # Next to the recording: its SAMPLE lines (the packs' own sounds, BANC-SONS) name files relative to it.
+    # A dot name: the live bench's own globs (cmds/*.pslive, cpu-bench --cmds) leave it out.
+    bad = os.path.join(os.path.dirname(pslive), ".drift-selftest.pslive")
     changed = drifted_copy(pslive, bad, 2 * n)
     # Three whole loops and a bit: the third one, drums off, against the second.
     if loop_rows:
@@ -73,6 +77,9 @@ def drift_selftest(args, loop_rows=None):
     seconds = min(args.seconds, 3 * loop_s + 20)
     r = subprocess.run([args.ps_live, "--quiet", "--seconds", str(int(seconds)), bad], capture_output=True, text=True)
     drift = [l for l in r.stdout.splitlines() if l.startswith("FLAG DRIFT")]
+    if r.returncode not in (0, 4):
+        # ps_live did not play the copy (exit 4 is « flagged », what we want): say why, not « not flagged ».
+        return False, f"self-test: ps_live could not play the drifted copy (exit {r.returncode}): {r.stderr.strip()[-300:]}"
     if changed == 0 or not drift:
         return False, f"self-test: the drums muted from loop 3 ({changed} commands) were not flagged DRIFT: {r.stdout.splitlines()[-3:]}"
     return True, f"ok ({drift[0][5:]})"

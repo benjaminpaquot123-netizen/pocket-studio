@@ -47,10 +47,14 @@ class T13AutomationDrawTest {
     private val lanes = mutableStateOf(listOf<AutomationLane>())
     private lateinit var scroll: ScrollState
 
-    private fun card(mode: Int) {
+    private fun card(mode: Int, rtl: Boolean = false) {
         lanes.value = listOf(AutomationLane(cutoff, mode = mode))
         compose.setContent {
             scroll = rememberScrollState()
+            androidx.compose.runtime.CompositionLocalProvider(
+                androidx.compose.ui.platform.LocalLayoutDirection provides
+                    if (rtl) androidx.compose.ui.unit.LayoutDirection.Rtl else androidx.compose.ui.unit.LayoutDirection.Ltr,
+            ) {
             PocketStudioTheme {
                 Column(Modifier.height(640.dp).verticalScroll(scroll)) {
                     Spacer(Modifier.height(120.dp))
@@ -64,6 +68,7 @@ class T13AutomationDrawTest {
                     )
                     Spacer(Modifier.height(900.dp))
                 }
+            }
             }
         }
         compose.waitForIdle()
@@ -149,5 +154,30 @@ class T13AutomationDrawTest {
         compose.waitForIdle()
         assertEquals("the page scrolled during the stroke", before, scroll.value)
         assertTrue("the stroke drew nothing", drawn() >= 2)
+    }
+
+    /** The cells a touch set on the part curve (their indices). */
+    private fun cells() = lanes.value[0].valuesFor(0).withIndex().filter { it.value != null }.map { it.index }
+
+    /** A touch in the middle of the drawn curve sets the middle cell (the scale beside it shifts nothing). */
+    @Test
+    fun pG1_aTouchInTheCurvesMiddleSetsItsMiddleCell() = middleTouch(rtl = false)
+
+    /** The same right to left (Arabic): the curve keeps its left-to-right layout, the touch lands on the cell under it. */
+    @Test
+    fun pG1_aTouchInTheCurvesMiddleSetsItsMiddleCellRightToLeft() = middleTouch(rtl = true)
+
+    private fun middleTouch(rtl: Boolean) {
+        card(AutomationLane.PER_SCENE, rtl)
+        val curve = lane(false).performScrollTo()
+        // Music reads left to right in every language: the scale stays left of the curve, right to left too.
+        assertTrue(
+            "the scale left the curve's left side: ${scale().fetchSemanticsNode().boundsInRoot} vs ${curve.fetchSemanticsNode().boundsInRoot}",
+            scale().fetchSemanticsNode().boundsInRoot.right <= curve.fetchSemanticsNode().boundsInRoot.left + 1f,
+        )
+        curve.performTouchInput { click(Offset(width * (8.5f / 16f), height * 0.5f)) }
+        compose.mainClock.advanceTimeBy(600)
+        compose.waitForIdle()
+        assertEquals("the touch set another cell", listOf(8), cells())
     }
 }

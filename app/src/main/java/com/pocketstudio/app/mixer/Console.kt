@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -238,12 +239,16 @@ private fun ConsoleStrip(info: StripInfo, c: Channel, meter: () -> Float, action
         val active = c.inserts.count { it.effect != com.pocketstudio.model.EffectType.NONE }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
             if (active > 0) {
-                // S-g11 (seat Ac): the effects badge opens the strip's effects, as its name does.
+                // S-g11 (seat Ac): the effects badge opens the strip's effects, as its name does. Seen at least
+                // 24 x 24 dp (ScreenScanTest census, TARGET); its own words (« Effets · 3 », « Effets et courbes de
+                // Basse ») say what it does, as ShareSheet's « La suite »: no « ? » to add (census, HELP).
                 Row(
-                    Modifier.clip(RoundedCornerShape(6.dp))
+                    Modifier.defaultMinSize(minWidth = 24.dp, minHeight = 24.dp).clip(RoundedCornerShape(6.dp))
                         .clickable(role = androidx.compose.ui.semantics.Role.Button, onClickLabel = tr("Effets et courbes de %s", name), onClick = open)
-                        .padding(horizontal = 2.dp).testTag("strip_fx_$index"),
+                        .padding(horizontal = 2.dp).testTag("strip_fx_$index")
+                        .semantics { set(com.pocketstudio.ui.HelpAbout, listOf("strip_fx_$index")) },
                     verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.Center,
                 ) {
                     Icon(Icons.Filled.AutoAwesome, contentDescription = tr("Effets · %d", active), tint = Neon.Magenta, modifier = Modifier.size(14.dp))
                     Text("$active", style = MaterialTheme.typography.labelSmall, color = Neon.Magenta)

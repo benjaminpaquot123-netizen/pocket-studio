@@ -443,7 +443,9 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
 object NewProjectName {
     @Volatile var suggested: String = "Mon projet 1"
     private val asked = java.util.concurrent.atomic.AtomicReference<Pair<String, Long>?>(null)
-    private const val KEEP_MS = 10 * 60_000L
+    // The song is made right after the page asks (a minute is ample): a name asked for a creation that failed is not
+    // carried to a later one.
+    private const val KEEP_MS = 60_000L
 
     fun ask(name: String?) {
         asked.set(name?.trim()?.take(ProjectCatalog.MAX_NAME)?.ifBlank { null }?.let { it to System.currentTimeMillis() })

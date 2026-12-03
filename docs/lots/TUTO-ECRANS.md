@@ -12,3 +12,10 @@
 Notes
 - Le nom du morceau : une ligne « Nom du morceau : … ✎ » ouvre une petite fenêtre (un champ dans la liste bloquait le défilement du banc).
 - RhythmHeadTutoTest[de] : une fois sur trois, l'amenée n'a pas ouvert la liste des chapitres quand il tournait avec beaucoup d'autres tests. Seul, il est vert. À surveiller.
+- Auto-test du banc : vert (382 verts, 0 rouge, 166 sautés).
+- Relecture neuve : rien de grave. Corrigé : le nom demandé n'est plus gardé que 1 minute (avant : 10), pour qu'une création ratée ne le passe pas à la suivante. Le nom proposé est aussi gardé après un redémarrage de l'écran.
+- Reste, mineur :
+  - « Nom du morceau : » a ses deux-points à la française dans toutes les langues. Il faudrait une nouvelle clé « %s », absente des 14 langues.
+  - Pour « Fais-moi un morceau », « J'apprends », les styles en une touche et les rythmes de départ, la ligne du nom n'est pas appliquée : un nom tapé à la main est ignoré, et le nom proposé non plus (le morceau prend le nom du style ou du rythme de départ).
+  - À 200 %, les flèches du tuto ne gardent que leurs icônes.
+  - « Simple ou Pro ? » est maintenant centré au lieu d'être en bas.

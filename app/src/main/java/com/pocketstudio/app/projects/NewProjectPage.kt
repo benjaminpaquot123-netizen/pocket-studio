@@ -104,7 +104,8 @@ internal fun NewProjectPage(
     // CS-G2: the style of the empty project (null: none, as before).
     var emptyStyle by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
     // Lot TUTO-ECRANS, P-g12: the new song's name, the next free one written in already (see [NameField]).
-    val defaultName = androidx.compose.runtime.remember { com.pocketstudio.model.DefaultNames.shown(NewProjectName.suggested) }
+    // Saved with the name: after a restart (language changed), the untouched default is still recognised as such.
+    val defaultName = androidx.compose.runtime.saveable.rememberSaveable { com.pocketstudio.model.DefaultNames.shown(NewProjectName.suggested) }
     var name by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(defaultName) }
     if (learning) {
         // Retour: back on « Simple ou Pro ? », one step at a time.

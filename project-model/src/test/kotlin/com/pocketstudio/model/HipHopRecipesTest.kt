@@ -142,4 +142,11 @@ class HipHopRecipesTest {
         val groove = busiest("jungle", "Groove")
         assertTrue("jungle Groove $groove vs Drop $drop", groove < drop)
     }
+
+    @Test
+    fun theAfrobeatsKickHitsOverItsMix() {
+        // Benjamin (2026-12-02): « le kick ne tape pas assez fort du tout ». With the packs its own pack kick rose 2.36 dB
+        // over the live mix; the warm boom bap kick of the library, with the same two kit layers, rises 5.16 (SON-STYLES-3).
+        assertEquals("sel_boom_bap:kick", style("afrobeats").kitSounds[StarterWizard.Role.Kick])
+    }
 }

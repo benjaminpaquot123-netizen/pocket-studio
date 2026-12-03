@@ -239,6 +239,9 @@ class GuideActionsTest {
         val style = StarterWizard.style("grime")!!
         var p = GuideActions.withBaseline(StarterWizard.build(style, style.lines.associate { it.role to null as PadSample? }, style.melody.mood,
             StarterWizard.defaultParts(style).associateWith { StarterWizard.soundsFor(it, style).first() }))
+        // The lead's chain holds a long effect whatever its ready-made ambience (grime's « Petite pièce » sets none in place).
+        val lead = p.guideTracks().first { it.role == "lead" }.channel
+        p = p.copy(mixer = p.mixer.copy(channels = p.mixer.channels.mapIndexed { i, c -> if (i == lead) c.copy(inserts = listOf(com.pocketstudio.model.Insert.of(EffectType.REVERB)) + c.inserts.drop(1)) else c }))
         var pad = 0
         while (p.mixer.longFxCount(EffectType.REVERB) < EffectType.longLimit(EffectType.REVERB)) {
             val ch = com.pocketstudio.model.Mixer.padChannel(pad++)

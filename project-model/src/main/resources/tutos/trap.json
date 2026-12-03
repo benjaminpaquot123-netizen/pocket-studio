@@ -27,8 +27,8 @@
       "steps": [
         {
           "id": "ref",
-          "text": "Écoute un extrait de trap fini : l'Intro (la cloche seule), puis le Refrain, où la 808 (la basse très grave) tombe avec le kick.",
-          "textPro": "Écoute un extrait de trap fini : l'Intro (la cloche seule), puis le Refrain, où la 808 (la basse très grave) tombe avec le kick. C'est un instrumental : un rappeur posera sa voix dessus. Tu vas le construire brique par brique.",
+          "text": "Écoute un extrait de trap fini : l'Intro (la mélodie seule), puis le Refrain, où la 808 (la basse très grave) tombe avec le kick.",
+          "textPro": "Écoute un extrait de trap fini : l'Intro (la mélodie seule), puis le Refrain, où la 808 (la basse très grave) tombe avec le kick. C'est un instrumental : un rappeur posera sa voix dessus. Tu vas le construire brique par brique.",
           "check": "listen",
           "listen": "song"
         },
@@ -224,18 +224,18 @@
     {
       "id": "lead",
       "title": "La mélodie",
-      "why": "La cloche joue une petite phrase de 2 mesures, du début à la fin : c'est elle qu'on retient. Elle ne bouge pas quand l'accord change.",
+      "why": "La « Basse pincée », jouée tout en haut, fait une petite phrase de 2 mesures, du début à la fin : c'est elle qu'on retient. Elle ne bouge pas quand l'accord change.",
       "steps": [
         {
           "id": "lead_hear",
-          "text": "Écoute la mélodie de cloche avec la 808.",
+          "text": "Écoute la mélodie en « Basse pincée » avec la 808.",
           "check": "listen",
           "listen": "parts:bass,lead"
         },
         {
           "id": "lead_do",
           "text": "À toi : touche les 3 notes en pointillé de la mesure 1.",
-          "textPro": "À toi : crée la piste Mélodie (« Cloche FM ») et écris ses 2 mesures : Fa, Do, La♭, puis Fa, La♭, Do, Mi♭, environ une note par temps, avec des trous. « Copier » : elle reste la même sur Ré♭ et Mi♭, où ses notes deviennent des tensions (7e majeure, 9e) : le côté mélancolique.",
+          "textPro": "À toi : crée la piste Mélodie (« Basse pincée ») et écris ses 2 mesures : Fa, Do, La♭, puis Fa, La♭, Do, Mi♭, environ une note par temps, avec des trous. « Copier » : elle reste la même sur Ré♭ et Mi♭, où ses notes deviennent des tensions (7e majeure, 9e) : le côté mélancolique.",
           "why": "Une phrase courte, répétée, avec du vide : le rappeur s'en souvient et il a de la place.",
           "check": "notes:lead",
           "length": 16,
@@ -291,7 +291,7 @@
         },
         {
           "id": "map_intro",
-          "text": "Écoute l'Intro : la cloche seule. C'est là que le rappeur se prépare (et que le producteur glisse sa signature, le « tag »).",
+          "text": "Écoute l'Intro : la mélodie seule. C'est là que le rappeur se prépare (et que le producteur glisse sa signature, le « tag »).",
           "check": "listen",
           "listen": "part:Intro"
         },
@@ -325,7 +325,7 @@
         {
           "id": "make_intro",
           "text": "À toi : crée l'Intro à partir du Refrain : seule la mélodie reste.",
-          "why": "La cloche seule donne envie sans tout montrer : quand le kick et la 808 arrivent, ça tombe d'un coup.",
+          "why": "La mélodie seule donne envie sans tout montrer : quand le kick et la 808 arrivent, ça tombe d'un coup.",
           "check": "part:Intro:nokick+nobass",
           "spot": "song.parts",
           "listen": "vs:Intro:Refrain",
@@ -407,7 +407,7 @@
     {
       "id": "fx",
       "title": "Les effets",
-      "why": "La réverbe (l'écho d'une grande salle) donne de l'espace au clap et aux cordes ; l'écho répète la cloche en rythme.",
+      "why": "La réverbe (l'écho d'une grande salle) donne de l'espace au clap et aux cordes ; l'écho répète la mélodie en rythme.",
       "steps": [
         {
           "id": "reverb_hear",
@@ -428,7 +428,7 @@
         {
           "id": "delay",
           "levels": "p",
-          "text": "À toi : dans Mix, sur la piste « Mélodie », monte « Envoi écho » : chaque note de cloche se répète, comme dans les beats de Metro Boomin.",
+          "text": "À toi : dans Mix, sur la piste « Mélodie », monte « Envoi écho » : chaque note de la mélodie se répète, comme dans les beats de Metro Boomin.",
           "check": "send:1",
           "spot": "mixer.strip",
           "target": "lead",

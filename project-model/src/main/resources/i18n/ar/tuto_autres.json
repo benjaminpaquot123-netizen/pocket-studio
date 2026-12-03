@@ -188,13 +188,11 @@
   "Écoute les accords : des petits coups qui chaloupent avec la caisse claire.": "استمع إلى الكوردات: ضربات صغيرة تتمايل مع السنير.",
   "À toi : crée la piste Accords. Mesure 1 : Si mineur en 6 coups (3-3-2, deux fois), puis « Copier » : la copie suit la grille.": "دورك: أنشئ مسار الكوردات. المازورة 1: ‏سي الصغير بـ6 ضربات (3-3-2، مرتين)، ثم «نسخ»: النسخة تتبع التسلسل.",
   "Sans accords, ton riff n'aura rien sur quoi se poser.": "بلا كوردات، لن يجد ريفك شيئًا يستقر عليه.",
-  "Le riff de cuatro (une petite guitare de Porto Rico) : une question, une réponse, puis un silence. Il ouvre le morceau et revient à chaque refrain, comme dans Despacito.": "ريف الكواترو (غيتار صغير من بورتوريكو): سؤال، جواب، ثم صمت. يفتتح المقطوعة ويعود في كل لازمة، كما في Despacito.",
   "Écoute le riff avec les accords.": "استمع إلى الريف مع الكوردات.",
   "À toi : crée la piste Mélodie et écris le riff : mesure 1 en 3-3-2 (Si Ré Fa♯, puis Ré Si : la question), mesure 2 (Ré Si La Sol tenu : la réponse), puis « Copier ».": "دورك: أنشئ مسار اللحن واكتب الريف: المازورة 1 بنمط 3-3-2 ‏(سي ري فا♯، ثم ري سي: السؤال)، المازورة 2 ‏(ري سي لا صول ممسوكة: الجواب)، ثم «نسخ».",
   "Sans riff, ton morceau n'a pas d'accroche.": "بلا ريف، لا خطّاف لمقطوعتك.",
   "Tout ce que tu as fait joue ensemble : c'est ton Refrain, le moment où tout le monde danse. Les autres parties naîtront de lui.": "كل ما صنعته يعزف معًا: هذه لازمتك، اللحظة التي يرقص فيها الجميع. الأجزاء الأخرى ستولد منها.",
   "Un reggaeton est une chanson : des couplets où l'on raconte, des refrains où l'on danse, et un pont pour respirer.": "الريغيتون أغنية: مقاطع نحكي فيها، لوازم نرقص فيها، وجسر للتنفس.",
-  "Écoute l'Intro : le riff et les accords, sans batterie (Despacito commence ainsi, au cuatro seul).": "استمع إلى المقدمة: الريف والكوردات، بلا طبول (Despacito تبدأ هكذا، بالكواترو وحده).",
   "Écoute le Couplet : le dembow léger et la basse, sans güira ni riff.": "استمع إلى المقطع: الـdembow الخفيف والبيس، بلا غويرا ولا ريف.",
   "On garde de la place pour la voix et de l'énergie pour le refrain.": "نحتفظ بمكان للصوت وبطاقة للازمة.",
   "Écoute le Pré-refrain : les timbales arrivent, puis un temps de silence.": "استمع إلى ما قبل اللازمة: تدخل التمبالات، ثم نبضة صمت.",
@@ -314,5 +312,7 @@
   "À toi : donne à chaque partie sa durée : Intro 8 mesures, Couplet 8, Pré-refrain 4, Refrain 16 (8 la 2e fois, 16 la 3e), Post-refrain 4, Pont 8, Fin 4.": "دورك: أعطِ كل جزء طوله: مقدمة ‏8 مازورات، المقطع 8، ما قبل اللازمة ‏4، اللازمة 16 (8 في المرة الثانية، 16 في الثالثة)، ما بعد اللازمة ‏4، جسر ‏8، النهاية 4.",
   "À toi : donne à chaque partie sa durée : Intro 4 mesures, Couplet 8, Pré-refrain 8, Refrain 16, Post-refrain 4, Pont 8, Fin 4.": "دورك: أعطِ كل جزء طوله: مقدمة ‏4 مازورات، المقطع 8، ما قبل اللازمة ‏8، اللازمة 16، ما بعد اللازمة ‏4، جسر ‏8، النهاية 4.",
   "Écoute un extrait de synthwave fini : le Pré-refrain (la batterie s'efface, ça monte), puis le Refrain (tout revient).": "استمع إلى مقتطف من مقطوعة سينثويف مكتملة: ما قبل اللازمة (الطبول تتلاشى، والتصاعد)، ثم اللازمة (كل شيء يعود).",
-  "Des congas un peu en retard, c'est la main du percussionniste : le groove respire au lieu de taper comme une machine.": "الكونغا المتأخرة قليلًا هي يد عازف الإيقاع: يتنفس الإيقاع بدل أن يضرب كآلة."
+  "Des congas un peu en retard, c'est la main du percussionniste : le groove respire au lieu de taper comme une machine.": "الكونغا المتأخرة قليلًا هي يد عازف الإيقاع: يتنفس الإيقاع بدل أن يضرب كآلة.",
+  "Le riff en « Arpège » (les notes jouées l'une après l'autre) : une question, une réponse, puis un silence. Il ouvre le morceau et revient à chaque refrain, comme dans Despacito.": "الريف بصوت «Arpeggio» (النوتات تُعزف واحدة تلو الأخرى): سؤال، جواب، ثم صمت. يفتتح المقطوعة ويعود في كل لازمة، كما في Despacito.",
+  "Écoute l'Intro : le riff et les accords, sans batterie (Despacito aussi commence sans batterie).": "استمع إلى المقدمة: الريف والكوردات، بلا طبول (Despacito أيضًا تبدأ بلا طبول)."
 }

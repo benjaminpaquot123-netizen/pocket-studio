@@ -188,13 +188,11 @@
   "Écoute les accords : des petits coups qui chaloupent avec la caisse claire.": "听和弦：和军鼓一起摇曳的短打。",
   "À toi : crée la piste Accords. Mesure 1 : Si mineur en 6 coups (3-3-2, deux fois), puis « Copier » : la copie suit la grille.": "轮到你：创建和弦音轨。第 1 小节：B 小调打 6 下（3-3-2，两次），然后“复制”：副本会跟着和弦进行。",
   "Sans accords, ton riff n'aura rien sur quoi se poser.": "没有和弦，你的 Riff 就没有落脚的地方。",
-  "Le riff de cuatro (une petite guitare de Porto Rico) : une question, une réponse, puis un silence. Il ouvre le morceau et revient à chaque refrain, comme dans Despacito.": "Cuatro（一种波多黎各小吉他）的 Riff：一个问题，一个回答，然后一段休止。它开启整首曲子，每段副歌都回来，就像 Despacito 那样。",
   "Écoute le riff avec les accords.": "把 Riff 和和弦一起听。",
   "À toi : crée la piste Mélodie et écris le riff : mesure 1 en 3-3-2 (Si Ré Fa♯, puis Ré Si : la question), mesure 2 (Ré Si La Sol tenu : la réponse), puis « Copier ».": "轮到你：创建旋律音轨，写 Riff：第 1 小节 3-3-2（B D F♯，然后 D B：问题），第 2 小节（D B A 延长的 G：回答），然后“复制”。",
   "Sans riff, ton morceau n'a pas d'accroche.": "没有 Riff，你的曲子就没有记忆点。",
   "Tout ce que tu as fait joue ensemble : c'est ton Refrain, le moment où tout le monde danse. Les autres parties naîtront de lui.": "你做的一切都在一起播放：这就是你的副歌，大家一起跳的时刻。其他段落都从它诞生。",
   "Un reggaeton est une chanson : des couplets où l'on raconte, des refrains où l'on danse, et un pont pour respirer.": "一首 reggaeton 就是一首歌：讲故事的主歌，跳舞的副歌，还有一段喘口气的桥段。",
-  "Écoute l'Intro : le riff et les accords, sans batterie (Despacito commence ainsi, au cuatro seul).": "听前奏：Riff 和和弦，没有鼓（Despacito 就是这样开头的，只有 cuatro）。",
   "Écoute le Couplet : le dembow léger et la basse, sans güira ni riff.": "听主歌：轻的 dembow 和贝斯，没有 güira 也没有 Riff。",
   "On garde de la place pour la voix et de l'énergie pour le refrain.": "给人声留出空间，给副歌留住能量。",
   "Écoute le Pré-refrain : les timbales arrivent, puis un temps de silence.": "听预副歌：Timbales 进来，然后空一拍。",
@@ -314,5 +312,7 @@
   "À toi : donne à chaque partie sa durée : Intro 8 mesures, Couplet 8, Pré-refrain 4, Refrain 16 (8 la 2e fois, 16 la 3e), Post-refrain 4, Pont 8, Fin 4.": "轮到你：给每个段落设好时长：前奏 8 小节、主歌 8、预副歌 4、副歌 16（第 2 次 8，第 3 次 16）、副歌后段 4、桥段 8、结尾 4。",
   "À toi : donne à chaque partie sa durée : Intro 4 mesures, Couplet 8, Pré-refrain 8, Refrain 16, Post-refrain 4, Pont 8, Fin 4.": "轮到你：给每个段落设好时长：前奏 4 小节、主歌 8、预副歌 8、副歌 16、副歌后段 4、桥段 8、结尾 4。",
   "Écoute un extrait de synthwave fini : le Pré-refrain (la batterie s'efface, ça monte), puis le Refrain (tout revient).": "听一段完整的 synthwave：预副歌（鼓淡出，往上走），然后是副歌（一切都回来）。",
-  "Des congas un peu en retard, c'est la main du percussionniste : le groove respire au lieu de taper comme une machine.": "稍微拖后的康加鼓就是打击乐手的手：律动在呼吸，而不是像机器一样敲。"
+  "Des congas un peu en retard, c'est la main du percussionniste : le groove respire au lieu de taper comme une machine.": "稍微拖后的康加鼓就是打击乐手的手：律动在呼吸，而不是像机器一样敲。",
+  "Le riff en « Arpège » (les notes jouées l'une après l'autre) : une question, une réponse, puis un silence. Il ouvre le morceau et revient à chaque refrain, comme dans Despacito.": "“琶音”的 Riff（音一个接一个地弹）：一个问题，一个回答，然后一段休止。它开启整首曲子，每段副歌都回来，就像 Despacito 那样。",
+  "Écoute l'Intro : le riff et les accords, sans batterie (Despacito aussi commence sans batterie).": "听前奏：Riff 和和弦，没有鼓（Despacito 也是没有鼓开头的）。"
 }

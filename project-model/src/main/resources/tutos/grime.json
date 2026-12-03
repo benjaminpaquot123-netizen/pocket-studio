@@ -175,13 +175,13 @@
     },
     {
       "id": "lead",
-      "title": "Le lead chiptune",
-      "why": "Un son de vieille console de jeu qui reprend le riff de la basse tout en haut : le côté « sonnerie de téléphone » du grime de 2003.",
+      "title": "Le Supersaw",
+      "why": "Le « Supersaw », un son large et froid, reprend le riff de la basse tout en haut : il n'arrive qu'au refrain, glacé et carré.",
       "steps": [
         {
           "id": "lead_do",
           "text": "À toi : touche les 5 notes en pointillé de la mesure 1.",
-          "textPro": "À toi : crée la piste Mélodie (« Lead chiptune ») : le riff de basse trois octaves plus haut, mesure 1, puis « Copier ».",
+          "textPro": "À toi : crée la piste Mélodie (« Supersaw ») : le riff de basse trois octaves plus haut, mesure 1, puis « Copier ».",
           "check": "notes:lead",
           "length": 16,
           "spot": "notes.track",
@@ -241,7 +241,7 @@
         },
         {
           "id": "map_couplet",
-          "text": "Écoute le Couplet : sans le lead chiptune. Puis sa 2e moitié, presque nue : kick, clap et basse seulement.",
+          "text": "Écoute le Couplet : sans le Supersaw. Puis sa 2e moitié, presque nue : kick, clap et basse seulement.",
           "why": "8 mesures pleines, 8 mesures nues : comme « Pulse X », le tout premier grime.",
           "check": "listen",
           "listen": "vs:Couplet:Couplet 2"
@@ -268,7 +268,7 @@
         },
         {
           "id": "make_couplet",
-          "text": "À toi : crée le Couplet à partir du Refrain : sans le lead chiptune, avec des charleys plus simples.",
+          "text": "À toi : crée le Couplet à partir du Refrain : sans le Supersaw, avec des charleys plus simples.",
           "check": "part:Couplet:nolead+less",
           "spot": "song.parts",
           "listen": "vs:Refrain:Couplet",
@@ -360,7 +360,7 @@
         {
           "id": "delay",
           "levels": "p",
-          "text": "À toi : dans Mix, sur la piste « Mélodie », monte « Envoi écho » : le lead chiptune rebondit.",
+          "text": "À toi : dans Mix, sur la piste « Mélodie », monte « Envoi écho » : le Supersaw rebondit.",
           "check": "send:1",
           "spot": "mixer.strip",
           "target": "lead",

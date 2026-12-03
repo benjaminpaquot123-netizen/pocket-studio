@@ -188,13 +188,11 @@
   "Écoute les accords : des petits coups qui chaloupent avec la caisse claire.": "Dengarkan akornya: pukulan-pukulan kecil yang bergoyang bersama snare.",
   "À toi : crée la piste Accords. Mesure 1 : Si mineur en 6 coups (3-3-2, deux fois), puis « Copier » : la copie suit la grille.": "Giliranmu: buat trek Akor. Birama 1: B minor dalam 6 pukulan (3-3-2, dua kali), lalu “Salin”: salinannya mengikuti progresi.",
   "Sans accords, ton riff n'aura rien sur quoi se poser.": "Tanpa akor, riff-mu tidak punya pijakan.",
-  "Le riff de cuatro (une petite guitare de Porto Rico) : une question, une réponse, puis un silence. Il ouvre le morceau et revient à chaque refrain, comme dans Despacito.": "Riff cuatro (gitar kecil dari Puerto Riko): pertanyaan, jawaban, lalu hening. Ia membuka lagu dan kembali di tiap reff, seperti di Despacito.",
   "Écoute le riff avec les accords.": "Dengarkan riff bersama akor.",
   "À toi : crée la piste Mélodie et écris le riff : mesure 1 en 3-3-2 (Si Ré Fa♯, puis Ré Si : la question), mesure 2 (Ré Si La Sol tenu : la réponse), puis « Copier ».": "Giliranmu: buat trek Melodi dan tulis riff-nya: birama 1 dalam pola 3-3-2 (B D F♯, lalu D B: pertanyaannya), birama 2 (D B A G panjang: jawabannya), lalu “Salin”.",
   "Sans riff, ton morceau n'a pas d'accroche.": "Tanpa riff, lagumu tidak punya hook.",
   "Tout ce que tu as fait joue ensemble : c'est ton Refrain, le moment où tout le monde danse. Les autres parties naîtront de lui.": "Semua yang kamu buat main bersama: itulah Reff-mu, saat semua orang menari. Bagian lain akan lahir darinya.",
   "Un reggaeton est une chanson : des couplets où l'on raconte, des refrains où l'on danse, et un pont pour respirer.": "Reggaeton adalah sebuah lagu: verse untuk bercerita, reff untuk menari, dan bridge untuk bernapas.",
-  "Écoute l'Intro : le riff et les accords, sans batterie (Despacito commence ainsi, au cuatro seul).": "Dengarkan Intro: riff dan akor, tanpa drum (Despacito dimulai begini, hanya dengan cuatro).",
   "Écoute le Couplet : le dembow léger et la basse, sans güira ni riff.": "Dengarkan Verse: dembow ringan dan bass, tanpa güira atau riff.",
   "On garde de la place pour la voix et de l'énergie pour le refrain.": "Kita sisakan ruang untuk vokal dan energi untuk reff.",
   "Écoute le Pré-refrain : les timbales arrivent, puis un temps de silence.": "Dengarkan Pre-chorus: timbales masuk, lalu satu ketukan hening.",
@@ -314,5 +312,7 @@
   "À toi : donne à chaque partie sa durée : Intro 8 mesures, Couplet 8, Pré-refrain 4, Refrain 16 (8 la 2e fois, 16 la 3e), Post-refrain 4, Pont 8, Fin 4.": "Giliranmu: beri tiap bagian durasinya: Intro 8 birama, Verse 8, Pre-chorus 4, Reff 16 (8 di kali ke-2, 16 di kali ke-3), Post-chorus 4, Bridge 8, Akhir 4.",
   "À toi : donne à chaque partie sa durée : Intro 4 mesures, Couplet 8, Pré-refrain 8, Refrain 16, Post-refrain 4, Pont 8, Fin 4.": "Giliranmu: beri tiap bagian durasinya: Intro 4 birama, Verse 8, Pre-chorus 8, Reff 16, Post-chorus 4, Bridge 8, Akhir 4.",
   "Écoute un extrait de synthwave fini : le Pré-refrain (la batterie s'efface, ça monte), puis le Refrain (tout revient).": "Dengarkan cuplikan lagu synthwave yang sudah jadi: Pre-chorus (drum menghilang, suasananya naik), lalu Reff (semuanya kembali).",
-  "Des congas un peu en retard, c'est la main du percussionniste : le groove respire au lieu de taper comme une machine.": "Conga yang sedikit terlambat adalah tangan pemain perkusi: groove bernapas, tidak memukul seperti mesin."
+  "Des congas un peu en retard, c'est la main du percussionniste : le groove respire au lieu de taper comme une machine.": "Conga yang sedikit terlambat adalah tangan pemain perkusi: groove bernapas, tidak memukul seperti mesin.",
+  "Le riff en « Arpège » (les notes jouées l'une après l'autre) : une question, une réponse, puis un silence. Il ouvre le morceau et revient à chaque refrain, comme dans Despacito.": "Riff “Arpeggio” (not-not yang dimainkan satu per satu): pertanyaan, jawaban, lalu hening. Ia membuka lagu dan kembali di tiap reff, seperti di Despacito.",
+  "Écoute l'Intro : le riff et les accords, sans batterie (Despacito aussi commence sans batterie).": "Dengarkan Intro: riff dan akor, tanpa drum (Despacito juga dimulai tanpa drum)."
 }

@@ -188,13 +188,11 @@
   "Écoute les accords : des petits coups qui chaloupent avec la caisse claire.": "Listen to the chords: little hits swaying with the snare.",
   "À toi : crée la piste Accords. Mesure 1 : Si mineur en 6 coups (3-3-2, deux fois), puis « Copier » : la copie suit la grille.": "Your turn: create the Chords track. Bar 1: B minor in 6 hits (3-3-2, twice), then “Copy”: the copy follows the progression.",
   "Sans accords, ton riff n'aura rien sur quoi se poser.": "Without chords, your riff will have nothing to sit on.",
-  "Le riff de cuatro (une petite guitare de Porto Rico) : une question, une réponse, puis un silence. Il ouvre le morceau et revient à chaque refrain, comme dans Despacito.": "The cuatro riff (a small Puerto Rican guitar): a question, an answer, then a silence. It opens the song and comes back in each chorus, like in Despacito.",
   "Écoute le riff avec les accords.": "Listen to the riff with the chords.",
   "À toi : crée la piste Mélodie et écris le riff : mesure 1 en 3-3-2 (Si Ré Fa♯, puis Ré Si : la question), mesure 2 (Ré Si La Sol tenu : la réponse), puis « Copier ».": "Your turn: create the Melody track and write the riff: bar 1 in 3-3-2 (B D F♯, then D B: the question), bar 2 (D B A held G: the answer), then “Copy”.",
   "Sans riff, ton morceau n'a pas d'accroche.": "Without a riff, your song has no hook.",
   "Tout ce que tu as fait joue ensemble : c'est ton Refrain, le moment où tout le monde danse. Les autres parties naîtront de lui.": "Everything you've made plays together: it's your Chorus, the moment where everyone dances. The other parts will grow out of it.",
   "Un reggaeton est une chanson : des couplets où l'on raconte, des refrains où l'on danse, et un pont pour respirer.": "Reggaeton is a song: verses where you tell the story, choruses where you dance, and a bridge to breathe.",
-  "Écoute l'Intro : le riff et les accords, sans batterie (Despacito commence ainsi, au cuatro seul).": "Listen to the Intro: the riff and the chords, no drums (Despacito starts like that, with the cuatro alone).",
   "Écoute le Couplet : le dembow léger et la basse, sans güira ni riff.": "Listen to the Verse: the light dembow and the bass, no güira or riff.",
   "On garde de la place pour la voix et de l'énergie pour le refrain.": "We keep room for the voice and energy for the chorus.",
   "Écoute le Pré-refrain : les timbales arrivent, puis un temps de silence.": "Listen to the Pre-chorus: the timbales come in, then a beat of silence.",
@@ -314,5 +312,7 @@
   "À toi : donne à chaque partie sa durée : Intro 8 mesures, Couplet 8, Pré-refrain 4, Refrain 16 (8 la 2e fois, 16 la 3e), Post-refrain 4, Pont 8, Fin 4.": "Your turn: give each part its length: Intro 8 bars, Verse 8, Pre-chorus 4, Chorus 16 (8 the 2nd time, 16 the 3rd), Post-chorus 4, Bridge 8, End 4.",
   "À toi : donne à chaque partie sa durée : Intro 4 mesures, Couplet 8, Pré-refrain 8, Refrain 16, Post-refrain 4, Pont 8, Fin 4.": "Your turn: give each part its length: Intro 4 bars, Verse 8, Pre-chorus 8, Chorus 16, Post-chorus 4, Bridge 8, End 4.",
   "Écoute un extrait de synthwave fini : le Pré-refrain (la batterie s'efface, ça monte), puis le Refrain (tout revient).": "Listen to a clip of a finished synthwave song: the Pre-chorus (the drums fade out, it builds), then the Chorus (everything comes back).",
-  "Des congas un peu en retard, c'est la main du percussionniste : le groove respire au lieu de taper comme une machine.": "Congas a little late are the percussionist's hand: the groove breathes instead of hitting like a machine."
+  "Des congas un peu en retard, c'est la main du percussionniste : le groove respire au lieu de taper comme une machine.": "Congas a little late are the percussionist's hand: the groove breathes instead of hitting like a machine.",
+  "Le riff en « Arpège » (les notes jouées l'une après l'autre) : une question, une réponse, puis un silence. Il ouvre le morceau et revient à chaque refrain, comme dans Despacito.": "The “Arpeggio” riff (notes played one after another): a question, an answer, then a silence. It opens the song and comes back in each chorus, like in Despacito.",
+  "Écoute l'Intro : le riff et les accords, sans batterie (Despacito aussi commence sans batterie).": "Listen to the Intro: the riff and the chords, no drums (Despacito starts without drums too)."
 }

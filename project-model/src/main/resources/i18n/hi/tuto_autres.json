@@ -188,13 +188,11 @@
   "Écoute les accords : des petits coups qui chaloupent avec la caisse claire.": "कॉर्ड्स सुनो: छोटे हिट्स जो snare के साथ लचकते हैं।",
   "À toi : crée la piste Accords. Mesure 1 : Si mineur en 6 coups (3-3-2, deux fois), puis « Copier » : la copie suit la grille.": "तुम्हारी बारी: कॉर्ड्स ट्रैक बनाओ। बार 1: 6 हिट्स में B माइनर (3-3-2, दो बार), फिर “कॉपी”: कॉपी प्रोग्रेशन फ़ॉलो करती है।",
   "Sans accords, ton riff n'aura rien sur quoi se poser.": "कॉर्ड्स के बिना तुम्हारे riff के पास टिकने को कुछ नहीं होगा।",
-  "Le riff de cuatro (une petite guitare de Porto Rico) : une question, une réponse, puis un silence. Il ouvre le morceau et revient à chaque refrain, comme dans Despacito.": "Cuatro (प्यूर्टो रिको का एक छोटा गिटार) का riff: एक सवाल, एक जवाब, फिर एक चुप्पी। ये गाना खोलता है और हर मुखड़ा में लौटता है, जैसे Despacito में।",
   "Écoute le riff avec les accords.": "Riff को कॉर्ड्स के साथ सुनो।",
   "À toi : crée la piste Mélodie et écris le riff : mesure 1 en 3-3-2 (Si Ré Fa♯, puis Ré Si : la question), mesure 2 (Ré Si La Sol tenu : la réponse), puis « Copier ».": "तुम्हारी बारी: मेलोडी ट्रैक बनाओ और riff लिखो: बार 1 3-3-2 में (B D F♯, फिर D B: सवाल), बार 2 (D B A थमा G: जवाब), फिर “कॉपी”।",
   "Sans riff, ton morceau n'a pas d'accroche.": "Riff के बिना तुम्हारे गाने में कोई hook नहीं।",
   "Tout ce que tu as fait joue ensemble : c'est ton Refrain, le moment où tout le monde danse. Les autres parties naîtront de lui.": "तुमने जो कुछ बनाया वो सब साथ बजता है: ये तुम्हारा मुखड़ा है, वो पल जब सब नाचते हैं। बाकी पार्ट्स इसी से बनेंगे।",
   "Un reggaeton est une chanson : des couplets où l'on raconte, des refrains où l'on danse, et un pont pour respirer.": "Reggaeton एक गाना है: Verses जहाँ कहानी सुनाई जाती है, Choruses जहाँ नाचा जाता है, और साँस लेने के लिए एक ब्रिज।",
-  "Écoute l'Intro : le riff et les accords, sans batterie (Despacito commence ainsi, au cuatro seul).": "इंट्रो सुनो: riff और कॉर्ड्स, बिना ड्रम्स के (Despacito ऐसे ही शुरू होता है, अकेले cuatro पर)।",
   "Écoute le Couplet : le dembow léger et la basse, sans güira ni riff.": "अंतरा सुनो: हल्का dembow और बेस, बिना güira और riff के।",
   "On garde de la place pour la voix et de l'énergie pour le refrain.": "आवाज़ के लिए जगह और मुखड़ा के लिए एनर्जी बचाकर रखते हैं।",
   "Écoute le Pré-refrain : les timbales arrivent, puis un temps de silence.": "प्री-कोरस सुनो: timbales आते हैं, फिर एक बीट की चुप्पी।",
@@ -314,5 +312,7 @@
   "À toi : donne à chaque partie sa durée : Intro 8 mesures, Couplet 8, Pré-refrain 4, Refrain 16 (8 la 2e fois, 16 la 3e), Post-refrain 4, Pont 8, Fin 4.": "तुम्हारी बारी: हर पार्ट को उसकी लंबाई दो: इंट्रो 8 बार, अंतरा 8, प्री-कोरस 4, मुखड़ा 16 (दूसरी बार 8, तीसरी बार 16), पोस्ट-कोरस 4, ब्रिज 8, अंत 4।",
   "À toi : donne à chaque partie sa durée : Intro 4 mesures, Couplet 8, Pré-refrain 8, Refrain 16, Post-refrain 4, Pont 8, Fin 4.": "तुम्हारी बारी: हर पार्ट को उसकी लंबाई दो: इंट्रो 4 बार, अंतरा 8, प्री-कोरस 8, मुखड़ा 16, पोस्ट-कोरस 4, ब्रिज 8, अंत 4।",
   "Écoute un extrait de synthwave fini : le Pré-refrain (la batterie s'efface, ça monte), puis le Refrain (tout revient).": "एक पूरे synthwave गाने का टुकड़ा सुनो: प्री-कोरस (ड्रम्स हटते हैं, चढ़ाई), फिर मुखड़ा (सब लौटता है)।",
-  "Des congas un peu en retard, c'est la main du percussionniste : le groove respire au lieu de taper comme une machine.": "थोड़ी देर से बजते कोंगा तालवादक का हाथ हैं: ग्रूव मशीन की तरह ठोकने के बजाय साँस लेता है।"
+  "Des congas un peu en retard, c'est la main du percussionniste : le groove respire au lieu de taper comme une machine.": "थोड़ी देर से बजते कोंगा तालवादक का हाथ हैं: ग्रूव मशीन की तरह ठोकने के बजाय साँस लेता है।",
+  "Le riff en « Arpège » (les notes jouées l'une après l'autre) : une question, une réponse, puis un silence. Il ouvre le morceau et revient à chaque refrain, comme dans Despacito.": "“Arpeggio” वाला riff (नोट्स एक के बाद एक बजते हैं): एक सवाल, एक जवाब, फिर एक चुप्पी। ये गाना खोलता है और हर मुखड़ा में लौटता है, जैसे Despacito में।",
+  "Écoute l'Intro : le riff et les accords, sans batterie (Despacito aussi commence sans batterie).": "इंट्रो सुनो: riff और कॉर्ड्स, बिना ड्रम्स के (Despacito भी बिना ड्रम्स के शुरू होता है)।"
 }

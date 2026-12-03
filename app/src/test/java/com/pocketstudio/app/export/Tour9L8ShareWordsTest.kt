@@ -124,7 +124,6 @@ class Tour9L8ShareWordsTest {
             "comme la musique en streaming (−14 LUFS, le niveau de Spotify et YouTube)",
             "le volume habituel de ton style",
             "Mesuré pendant l'écoute : %s LUFS · crête %s dBTP",
-            "(avec les reprises : %d)",
             "Renommer aussi le morceau",
         )
         Lang.entries.filter { it != Lang.FR }.forEach { lang ->

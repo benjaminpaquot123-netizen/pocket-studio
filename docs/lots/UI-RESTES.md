@@ -30,5 +30,6 @@ Self-test du banc vert sur ce6d31ee : 382 verts, 0 rouge (avant le retrait de P-
 | `I18nCatalogTest#everyTextPassedInAVariableComesFromACheckedSource` | fait | `tr(it.name)` devient `tr(s.name)`, source déjà vérifiée (4dcac720) |
 | `I18nCatalogTest#noTranslationIsLeftUnused` | fait | clé orpheline « (avec les reprises : %d) » retirée des 14 `i18n/*/partage.json` (lot FIX-UI-RESTES-2) |
 | `HumanRemixJourneyTest#aSongsVoiceGoesIntoTheProjectWithTouchesOnly` | fait | vert sur le parent f6d5729f, rouge avec le lot : CS-9 faisait jouer la ligne du morceau au ▶ du Remix (« ⟳ Partie » allumé). CS-9 réservé à « ▶ cette partie » ; rouge ec42c147 (`PartPlayWholeRowTest#theGeneralPlayWithPartLoopOnStillLoopsTheSceneAlone`), vert c4a37ee6 ; HumanRemix et PartPlayWholeRow verts |
+| `Tour9L8ShareWordsTest#theNewWordsAreTranslatedEverywhere` | fait | rouge CI 888 : la clé retirée « (avec les reprises : %d) » restait dans la liste du test ; retirée du test, aucun `tr` dans app/src/main |
 
 Effet voulu noté par la relecture : le bouton boucle du mixeur, `loopOnEdit` et un Start MIDI avec « ⟳ Partie » rebouclent la scène seule (comme avant CS-9).

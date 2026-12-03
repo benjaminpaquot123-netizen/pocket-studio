@@ -1,0 +1,16 @@
+# Lot UI-RESTES
+
+Branche `eq/ui-restes`, partie de `ccr-80af1a1b-mn0wec` (050b784d9).
+
+| Défaut | État | Preuve |
+|---|---|---|
+| CS-G1 : une durée « environ 3 min » est proposée au départ | fait | rouge 9177338d, vert 10305dfe ; `WizardMediumLengthTest` (Court / Moyen ~3 min / Complet, Moyen par défaut) |
+| CS-G2 (2e moitié) : « Partir de zéro » propose un style | fait | rouge 47d63767, vert 10305dfe ; `EmptyStartStyleTest` (sélecteur de style sur la page Nouveau morceau, le projet vide prend le style choisi) |
+| P-g12 : je nomme mon projet quand je l'enregistre | fait | rouge 7495db01, vert 1152085c ; `SavedOpensRenameTest` (le mot « Sauvegardé » de la barre ouvre le renommage) |
+| CS-8 : le nombre de parties est le même sur chaque écran | fait | rouge 8d7f8ffb, vert 83f84849 ; `Plurals.lengthWords` ne compte plus les lignes du morceau, `LaunchRuleTest` (« 12 mes. · 0:24 »), `Tour9L8ShareWordsTest` |
+| CS-9 : ▶ « cette partie » joue toute la partie (16 mesures) | fait | défaut de l'appli, pas du banc (preuve sans banc : `PartPlayWholeRowTest`, moteur factice, rouge songIndex −1) ; rouge b0d2b323, vert b5360c8c ; 40 classes voisines (boucle, partie, morceau) vertes |
+| P-g13 : le fichier exporté porte le nom tapé | fait avant ce lot | déjà corrigé et constaté au tour 13 (b746c6beb) ; rien à changer ici |
+| P-g15 : on coupe le limiteur quel que soit le préréglage, Club compris | fait | rouge 3d3d4550, vert 9daa0a91 ; `LimiterOffFromAnyPresetTest` |
+| P-g18 : effet d'insert depuis le mixeur en deux touchers | fait avant ce lot | déjà corrigé et constaté au tour 13 (b746c6beb) ; `EffectsBox.kt` non touché |
+| S-g21 : la puce de volume du tuto affiche la cible de son style | bloqué | il faut `TutoChecks.kt`, `LoudnessTarget.kt` ou `MasterLoudness.kt`, ou poser un style sur le projet du tuto (zone tuto) : tous hors liste |
+| Test instable tablette `theSongIsLeftWhilePlayingForAnotherProjectThenComesBackIntact` | voir plus bas | |

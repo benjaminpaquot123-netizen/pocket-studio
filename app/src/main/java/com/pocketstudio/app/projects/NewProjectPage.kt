@@ -218,7 +218,7 @@ private fun BigChoice(icon: ImageVector, title: String, line: String, accent: an
     }
 }
 
-/** The five styles of [OneTouchStyles], one per family a beginner knows by name. */
+/** The six styles of [OneTouchStyles], one per family a beginner knows by name. */
 // Tour 12, CS-G2: Dubstep among them (it was six touches away, under « Autres façons de commencer » › Bass music).
 internal val ONE_TOUCH_STYLES = listOf("techno", "house", "trap", "pop", "lofi", "dubstep")
 

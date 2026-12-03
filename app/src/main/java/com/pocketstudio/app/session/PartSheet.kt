@@ -47,6 +47,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -236,6 +237,13 @@ fun PartIntent.saidIn(before: Project?, index: Int, ui: PartSheetUi): String? = 
 fun PartSheet(ui: PartSheetUi, onIntent: (PartIntent) -> Unit, close: () -> Unit, more: PartMoreActions? = null, project: Project? = null) {
     val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var said by remember(ui.index) { mutableStateOf<String?>(null) }
+    // Review: a choice that adds parts (« Montée avant » making room before) moves this one: its index would name
+    // another part, so the sheet closes, as it did before it stayed open.
+    val openSize = remember(ui.index) { ui.songSize }
+    if (ui.songSize != openSize) {
+        LaunchedEffect(Unit) { close() }
+        return
+    }
     ScaledBottomSheet(onDismissRequest = close, sheetState = state, containerColor = Neon.Surface, modifier = Modifier.testTag("part_sheet")) {
         PartSheetContent(ui, { said = it.saidIn(project, ui.index, ui); onIntent(it) }, close, more?.let { m ->
             PartMoreActions(

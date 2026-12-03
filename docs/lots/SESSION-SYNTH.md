@@ -35,3 +35,10 @@ seules des clés existantes sont réutilisées.
 - `app/src/journey/.../Journey.kt` (aide de test partagée) touché pour cette confirmation.
 - Captures `app/screenshots/tour10/roll_360_200_*` et `mix_pro_360_200_fr` : déjà décalées sur la base (bouton « Simple »
   orange), non commitées ici.
+
+## Relecture neuve (fin de lot)
+- Grave corrigé : une « Montée avant » qui ajoute une partie devant décalait la fiche restée ouverte sur la partie
+  insérée ; la fiche se ferme désormais quand le nombre de parties change (`closesWhenPartsAreAddedBefore`).
+- Mineurs laissés : la fiche de `SessionScreen.kt` ne passe pas `project` (« Fait : … » même si le moteur refuse) ;
+  « Toutes les N » laisse la fiche ouverte au-dessus de l'éditeur ouvert ; « Jouée 1 fois… Modifier : » au-dessus d'un
+  « Toutes les parties » grisé ; `singleFor` de PianoRoll retenu pendant le tuto ; un drapeau ouvre la fiche (P-g8, voulu).

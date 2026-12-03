@@ -1749,3 +1749,5 @@
 - 2026-12-03 : coût SESSION-SYNTH 14,28 $ (> 2 $) : 9 défauts sur 3 écrans (PartSheet, Timeline, PianoRoll) avec contexte à 135 k ; lots suivants plafonnés à 8 défauts d'un seul écran. Retour arrière : revenir à 8-15 si le coût par défaut redescend sous 1 $.
 - 2026-12-03 : coût MIX-EXPORT 15,21 $ (> 2 $) : 13 défauts sur 2 écrans + captures t13 ; confirme le plafond de 8 défauts d'un seul écran (ligne SESSION-SYNTH). Retour arrière : idem.
 - 2026-12-03 : coût KICK-STYLES 19,12 $ (> 2 $) : rendus et écoute en direct de 37 styles avant/après. Les lots de son mesurent les 37 styles une seule fois à la fin (pas à chaque essai) ; retour arrière : aucun.
+- 2026-12-03 : coût SHELL 8,04 $ (> 2 $) : 8 défauts sur 5 fichiers dont 4 bloqués hors liste. Les fiches suivantes vérifient d'abord le fichier réel de chaque défaut (grep) avant de l'écrire ; retour arrière : aucun.
+- 2026-12-03 : paquet shell chaîné sur le paquet kick-styles (CI déjà partie) au lieu d'annuler sa CI ; SON-INTÉGRATION M2 part de eq/paquet-kick-styles (phonk partagé avec le kick). Retour arrière : si kick rouge, rebaser shell sur ccr.

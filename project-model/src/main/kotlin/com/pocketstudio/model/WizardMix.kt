@@ -353,8 +353,10 @@ internal object WizardMix {
      * « Le kick disparaît » (docs/REVIEW.md, corrections n° 6; scripts/song-bench.sh's kick pass): the basses of these
      * styles further back (dB). The liquid's reese filled the gaps of its breakbeat over its whole band (its lows alone
      * ducked): a kick hit lifted its Drop by 1.9 dB only (4.7 with the drums alone); 2.3 dB with its basses 3 dB back.
+     * The jungle's round bass buried its kick too (SON-STYLES-3, live with the packs: drums + bass 4.1 dB, 7.9 with the
+     * drums alone); 5.2 dB with its basses 3 dB back.
      */
-    val BASS_TRIM_DB: Map<String, Float> = mapOf("liquid_dnb" to -3f)
+    val BASS_TRIM_DB: Map<String, Float> = mapOf("jungle" to -3f, "liquid_dnb" to -3f)
 
     /** Bass music's low duck under the kick (the « Musique » bus's low depth) and its release (0.19: about 80 ms). */
     const val BASS_MUSIC_LOW_DUCK = 0.8f

@@ -1,5 +1,7 @@
 # Avancement
 
+> **PAQUET SON-STYLES-3 ENTRÉ (2026-12-03 21 h 2x)** : CI 912 verte sur a24fbb95 ; « tenté ». En CI : ss2. Au travail : STABLE-2, COMPO-SORTIE, TUTO-ECRANS (rouge 911 à corriger). File : BANC-COMPO, COMPO-MODELE, CAPTURES, S-g21.
+
 > **PAUSE (2026-11-28 19 h 20, Benjamin : « Mets tout en pause »)** : chantier des sons arrêté, aucune discussion ouverte, rien d'intégré. eq/son-integration (e12457be2) non fusionnée ; sauvegarde 7a46fad10 ; fils ouverts : kicks absents et parasites dans les rendus, acidcore, sons-packs-8 (brouillon), catalogue remis sur sons-packs-6 (75/75 liens OK) et correctif « lien disparu » (keep_published.py) fusionné le 2026-11-28 20 h 35, CI verte. Ne rien relancer sans Benjamin.
 
 > **PAQUET SON-NIVEAUX + RHYTHM-TETE ENTRÉ (2026-12-03 14 h 3x), ARRÊT** : CI 899 verte sur 96b55b89 ; « tenté ». Jungle : boucle de break −12 dB (punch 5,16) ; Rythme en tuto : « Partie : A » caché en Pro, de corrigé, fr/ja tentés (bulle du tuto sur 2 lignes, TutoPanel), ar bloqué (UnderTopBar, PlayStrip, AppSpaces), S-g21 bloqué (style absent de TutoTarget.blank()). Benjamin : « Termine tout ce qui est en cours et ensuite stop » : plus aucune discussion ouverte, aucune minuterie. Prochaine étape quand il reprend : lots tuto (bulle 2 lignes, ar, S-g21), basse qui masque le kick jungle, FIX-SESSION-SYNTH (push à autoriser par Benjamin), captures 542 périmées.

@@ -74,6 +74,15 @@ class KickInTheMixTest {
     fun theLiquidsReeseSitsUnderItsKick() {
         assertEquals(-3f, WizardMix.BASS_TRIM_DB.getValue("liquid_dnb"), 0f)
         assertEquals(bassOverSound("dnb") - 3f, bassOverSound("liquid_dnb"), 0.05f)
-        assertEquals(setOf("liquid_dnb"), WizardMix.BASS_TRIM_DB.keys)
+        assertEquals(setOf("jungle", "liquid_dnb"), WizardMix.BASS_TRIM_DB.keys)
+    }
+
+    /**
+     * Benjamin (2026-12-02, lot SON-STYLES-3): the jungle's round bass buried its kick (live, with the packs, a
+     * kick hit lifted the drums and bass by 4.1 dB only, 7.9 with the drums alone). Its basses 3 dB back: 5.2.
+     */
+    @Test
+    fun theJunglesBassLeavesItsKickRoom() {
+        assertEquals(-3f, WizardMix.BASS_TRIM_DB["jungle"] ?: 0f, 0f)
     }
 }

@@ -149,4 +149,27 @@ class HipHopRecipesTest {
         // over the live mix; the warm boom bap kick of the library, its own kick and the two kit voices layered under it, rises 5.45 (SON-STYLES-3).
         assertEquals("sel_boom_bap:kick", style("afrobeats").kitSounds[StarterWizard.Role.Kick])
     }
+
+    private val langs = listOf("ar", "de", "en", "es", "hi", "id", "it", "ja", "ko", "nl", "pl", "pt-BR", "tr", "zh-CN")
+    private fun resource(path: String): String = javaClass.classLoader.getResource(path)!!.readText()
+
+    @Test
+    fun thePhonkPadAndTheGrimeLeadSayWhatTheyPlay() {
+        // The phonk has no cowbell under its pad any more, and the grime lead has one English wording (SON-STYLES-3).
+        assertFalse(style("phonk").melody.tips.getValue(StarterWizard.Part.Pad).contains("cloche"))
+        for (l in langs) {
+            val model = resource("i18n/$l/model.json")
+            assertFalse("$l: sous la cloche", model.contains("sous la cloche"))
+            assertFalse("$l: icy and square", model.contains("icy and square"))
+        }
+        assertTrue(resource("i18n/en/model.json").contains("icy and tight"))
+    }
+
+    @Test
+    fun theGrimeRoomCardTalksAboutTheGrime() {
+        // « Petite pièce » on the grime lead: its own words, not the preset's « comme dans une chambre » (SON-STYLES-3).
+        val why = Regex("\"id\": \"fx.lead\".*?\"why\": \"([^\"]+)\"", RegexOption.DOT_MATCHES_ALL).find(resource("guides/grime.json"))!!.groupValues[1]
+        assertTrue(why, why.contains("Supersaw") && why.contains("MC"))
+        for (l in langs) assertTrue("$l: $why", resource("i18n/$l/guide.json").contains("\"" + why.replace("\"", "\\\"") + "\""))
+    }
 }

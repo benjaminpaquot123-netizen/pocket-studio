@@ -240,6 +240,11 @@ object TutoHints {
     var copyInSight by mutableIntStateOf(0)
     /** The top of the tutorial's panel in the window (no panel, or beside the screen in landscape: none). */
     var panelTop by androidx.compose.runtime.mutableFloatStateOf(Float.MAX_VALUE)
+    /**
+     * Lot TUTO-RESTES, S-g18: « Y aller » took the user to the piano roll and folds the panel; once the panel (and the
+     * page under it) has settled, [TutoRefocusAfterFold] asks the roll for the dotted notes again ([focus]).
+     */
+    var refocusAfterFold = false
 
     /**
      * Every field back to its default. A test that drove a real screen (the piano roll, the grid) leaves these set;
@@ -250,8 +255,13 @@ object TutoHints {
     fun reset() {
         swing = null; cells = null; longPress = emptySet(); notes = null; acid = null; fading = null; send = null; focus = 0; focusSeen = 0; focusTouched = -1; demo = false
         erase = null; knobs = emptySet(); strip = null; sendNote = null; active = false; ticked = 0; banner = null; gridInSight = false; soundButtonInSight = false; rollInSight = false
-        step = null; copy = null; page = null; copyOnGrid = false; copyInSight = 0; panelTop = Float.MAX_VALUE
+        step = null; copy = null; page = null; copyOnGrid = false; copyInSight = 0; panelTop = Float.MAX_VALUE; refocusAfterFold = false
     }
+}
+
+/** Lot TUTO-RESTES, S-g18: armed by « Y aller » ([TutoHints.refocusAfterFold]); see [TutoHints.panelTop]. */
+@Composable
+fun TutoRefocusAfterFold() {
 }
 
 /**

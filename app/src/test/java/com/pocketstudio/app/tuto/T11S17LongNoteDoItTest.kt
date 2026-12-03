@@ -110,6 +110,10 @@ class T11S17LongNoteDoItTest {
         // The bars dotted now written: « Copier sur les mesures suivantes » writes the rest of the line.
         if (TutoChecks.need(step, h.vm.project.value, target) is TutoNeed.Copy) {
             val copy = listOf("tuto_need", "tuto_need_folded", "tuto_roll_copy").firstOrNull(::has)
+            if (copy == null) {
+                val tags = compose.onAllNodes(androidx.compose.ui.test.SemanticsMatcher("all") { true }, useUnmergedTree = true).fetchSemanticsNodes().mapNotNull { n -> n.config.getOrElseNullable(androidx.compose.ui.semantics.SemanticsProperties.TestTag) { null } }
+                System.err.println("DIAG copyInSight=${TutoHints.copyInSight} panelTop=${TutoHints.panelTop} copy=${TutoHints.copy != null} step=${TutoHints.step} tags=$tags")
+            }
             assertTrue("$id: « Copier » offered once the dotted bars are written", copy != null)
             compose.onNodeWithTag(copy!!, useUnmergedTree = true).performClick()
             settle()

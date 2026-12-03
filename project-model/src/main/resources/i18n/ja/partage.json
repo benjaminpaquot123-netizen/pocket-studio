@@ -19,6 +19,5 @@
   "Le .zip est prêt : %s. Mais la copie dans Documents n'a pas pu se faire : garde-le depuis le menu de partage.": ".zip はできました：%s。ただし「ドキュメント」へのコピーはできませんでした。共有メニューから保存してください。",
   "comme la musique en streaming (−14 LUFS, le niveau de Spotify et YouTube)": "ストリーミング音楽並み（−14 LUFS、Spotify や YouTube の音量）",
   "le volume habituel de ton style": "あなたのスタイルのいつもの音量",
-  "Mesuré pendant l'écoute : %s LUFS · crête %s dBTP": "再生中に測定：%s LUFS · ピーク %s dBTP",
-  "(avec les reprises : %d)": "（繰り返し込み：%d）"
+  "Mesuré pendant l'écoute : %s LUFS · crête %s dBTP": "再生中に測定：%s LUFS · ピーク %s dBTP"
 }

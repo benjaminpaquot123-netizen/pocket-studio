@@ -28,7 +28,7 @@ Self-test du banc vert sur ce6d31ee : 382 verts, 0 rouge (avant le retrait de P-
 | `ScaledWindowsTest#noWindowIsOpenedOutsideTheScaledWrappers` | fait | menu « Style du morceau vide » passé à `ScaledDropdownMenu` (4dcac720) ; 4/4 verts |
 | `Tour11NoTechWordTest#theseScreensSayMorceauAndPartager` | fait | « Style du projet vide » devient « Style du morceau vide », 14 langues (4dcac720) ; 2/2 verts |
 | `I18nCatalogTest#everyTextPassedInAVariableComesFromACheckedSource` | fait | `tr(it.name)` devient `tr(s.name)`, source déjà vérifiée (4dcac720) |
-| `I18nCatalogTest#noTranslationIsLeftUnused` | bloqué | clé orpheline « (avec les reprises : %d) » dans `i18n/*/partage.json` (CS-8 a retiré son `tr`) : fichier hors liste, à retirer des 14 langues |
+| `I18nCatalogTest#noTranslationIsLeftUnused` | fait | clé orpheline « (avec les reprises : %d) » retirée des 14 `i18n/*/partage.json` (lot FIX-UI-RESTES-2) |
 | `HumanRemixJourneyTest#aSongsVoiceGoesIntoTheProjectWithTouchesOnly` | fait | vert sur le parent f6d5729f, rouge avec le lot : CS-9 faisait jouer la ligne du morceau au ▶ du Remix (« ⟳ Partie » allumé). CS-9 réservé à « ▶ cette partie » ; rouge ec42c147 (`PartPlayWholeRowTest#theGeneralPlayWithPartLoopOnStillLoopsTheSceneAlone`), vert c4a37ee6 ; HumanRemix et PartPlayWholeRow verts |
 
 Effet voulu noté par la relecture : le bouton boucle du mixeur, `loopOnEdit` et un Start MIDI avec « ⟳ Partie » rebouclent la scène seule (comme avant CS-9).

@@ -19,6 +19,5 @@
   "Le .zip est prêt : %s. Mais la copie dans Documents n'a pas pu se faire : garde-le depuis le menu de partage.": "O .zip está pronto: %s. Mas a cópia em Documentos não deu certo: guarde-o pelo menu de compartilhar.",
   "comme la musique en streaming (−14 LUFS, le niveau de Spotify et YouTube)": "como a música em streaming (−14 LUFS, o nível do Spotify e do YouTube)",
   "le volume habituel de ton style": "o volume habitual do seu estilo",
-  "Mesuré pendant l'écoute : %s LUFS · crête %s dBTP": "Medido durante a escuta: %s LUFS · pico %s dBTP",
-  "(avec les reprises : %d)": "(com repetições: %d)"
+  "Mesuré pendant l'écoute : %s LUFS · crête %s dBTP": "Medido durante a escuta: %s LUFS · pico %s dBTP"
 }

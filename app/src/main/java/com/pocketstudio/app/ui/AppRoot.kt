@@ -2940,6 +2940,7 @@ fun AppRoot() {
                         go = { t -> if (t == AppTab.Audio) audioPage = 0; go(t) }, audioTracks = hp.audioTracks.size, simple = simple,
                         remixShown = tab == AppTab.Audio && audioPage == 1, openRemix = openRemix, voiceShown = tab == AppTab.Audio && audioPage == 0,
                         songName = hp.remix.takeIf { it.setId != null }?.name?.ifBlank { tr("Remix") },
+                        acidInSong = acidPlays(hp),
                     )
                 }
                 // Another tab settles in (it rises a little and fades the rest of the way in): drawn only.

@@ -827,8 +827,8 @@ private fun SectionRow(section: IntRange, scene: Int, ui: SessionScreenUi, actio
             .border(1.dp, if (next) Neon.Amber else if (active) Neon.Magenta.copy(alpha = 0.6f) else Color.Transparent, shape)
             .testTag("song_section_${section.first}"),
     ) {
-        // (Also the row of its first piece: what is done from its ⋮ starts there.)
-        Box(Modifier.size(0.dp).testTag("part_${section.first}"))
+        // (Also the row of its first piece while folded: what is done from its ⋮ starts there.)
+        if (!open) Box(Modifier.size(0.dp).testTag("part_${section.first}"))
         Box(
             contentAlignment = Alignment.Center,
             modifier = Modifier.width(48.dp).heightIn(min = 56.dp).clip(shape)

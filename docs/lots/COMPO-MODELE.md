@@ -17,3 +17,8 @@ Notes :
 - Rétro, Groove : le premier bout de montée est batterie seule (SongShape, hors lot).
 - Des scènes répétées à la main par l'utilisateur, identiques, ne sont pas groupées.
 - C6 : le bouton n'est pas dans la rangée « Ajouter : » (il décalait la mise en page, test T11).
+
+Relecture neuve (rien de grave) : repère `part_N` en double sur une section ouverte, corrigé. Restent notés, mineurs :
+l'état ouvert/replié suit l'indice de la section ; « mélange » n'est plus affiché sur aucune ligne ; le Couplet copié garde
+sa ligne 303 ; secours C1 sans pad déjà coupé par l'utilisateur ; test du repli au 2e appui absent.
+Captures : la base 2c3dba3c1 a 467 captures périmées (autres lots) ; seules les 4 dues à ce lot sont réenregistrées.

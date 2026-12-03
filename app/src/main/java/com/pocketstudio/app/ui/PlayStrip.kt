@@ -180,7 +180,9 @@ fun PlayStrip(ui: PlayStripUi, actions: PlayStripActions) = BoxWithConstraints(
     // Tour 5, lot « langues »: a tall script (Arabic, Hindi) makes the position's two lines taller than the font says
     // (« المازورة 1/3 » was cut at its foot, even at 100 %): a little more room for them.
     val tall = com.pocketstudio.model.i18n.I18n.lang in TALL_SCRIPTS
-    val height = STRIP_HEIGHT * maxOf(1f, LocalDensity.current.fontScale) * (if (tall) TALL_SCRIPT_ROOM else 1f)
+    // Lot TUTO-ECRANS: the tall script's room is a floor, not a product: at 200 % the two lines already have 80 dp (Arabic
+    // at 360 dp left no whole grid cell above the tutorial with 112 dp).
+    val height = STRIP_HEIGHT * maxOf(LocalDensity.current.fontScale, if (tall) TALL_SCRIPT_ROOM else 1f)
     // A narrow strip (a small phone, a big text size): the chips keep their icon alone, so the
     // position keeps its words (never « … / me »). The Solo chip gives way first.
     // The « ? » (phase 36) takes a chip's room too.

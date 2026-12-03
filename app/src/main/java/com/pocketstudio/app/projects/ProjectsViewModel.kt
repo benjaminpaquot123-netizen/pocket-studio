@@ -175,7 +175,13 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
     /** Creates [project] (a blank or a demo) named after the next free number unless it has a name; returns its id. */
     fun create(project: Project, replacing: String? = null, then: (String) -> Unit) = modeOfNew().let { simple -> io(tr("Nouveau projet")) {
         // [replacing]: a project about to go to the trash; its name is free again (no « Mon projet 1 » / « 2 » seesaw).
-        val named = if (project.name.isBlank() || project.name == Project().name) project.copy(name = catalog.nextName(ignoring = replacing)) else project
+        // P-g12: the name typed in « Nom du morceau » first (never twice the same name in the list).
+        val typed = NewProjectName.take()
+        val named = when {
+            typed != null -> project.copy(name = catalog.freeName(typed))
+            project.name.isBlank() || project.name == Project().name -> project.copy(name = catalog.nextName(ignoring = replacing))
+            else -> project
+        }
         val id = catalog.create(named.asNewProject())
         ProjectModes.set(getApplication(), id, simple)
         refreshNow()
@@ -192,7 +198,12 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
     fun create(project: Project, sounds: Map<String, com.pocketstudio.app.audio.Pcm>, failed: (String) -> Unit = {}, then: (String) -> Unit) = modeOfNew().let { simple -> io(tr("Nouveau morceau"), failed) {
         // Never the same name as a song already there (a second « Rétro techno » is « Rétro techno 2 »):
         // the new song is plainly another project, the first one still in the list.
-        val named = if (project.name.isBlank()) project.copy(name = catalog.nextName()) else project.copy(name = catalog.freeName(project.name))
+        val typed = NewProjectName.take()
+        val named = when {
+            typed != null -> project.copy(name = catalog.freeName(typed))
+            project.name.isBlank() -> project.copy(name = catalog.nextName())
+            else -> project.copy(name = catalog.freeName(project.name))
+        }
         val id = catalog.create(named.asNewProject()) { dir ->
             dir.mkdirs()
             sounds.forEach { (name, pcm) -> com.pocketstudio.app.audio.FloatWav.write(java.io.File(dir, name), pcm) }
@@ -382,6 +393,7 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
         val projects = catalog.list().filter { it.id != starter }
         val trash = catalog.trashed()
         _state.update { it.copy(projects = projects, trash = trash, loading = pending) }
+        NewProjectName.suggested = catalog.nextName()
     }
 
     /**
@@ -420,4 +432,24 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
         /** How long a deletion waits for the last saves of a screen that closed. */
         const val CLOSING_WAIT_MS = 10_000L
     }
+}
+
+/**
+ * Lot TUTO-ECRANS, P-g12: the name typed in « Nom du morceau » on the way to a new song, taken once by the next
+ * [ProjectsViewModel.create] (the page closes before the song is made). [suggested]: the next free name, written in
+ * the field (saved in French, shown translated). A name asked long ago (a song never made: a style that failed) is
+ * forgotten rather than given to a later song.
+ */
+object NewProjectName {
+    @Volatile var suggested: String = "Mon projet 1"
+    private val asked = java.util.concurrent.atomic.AtomicReference<Pair<String, Long>?>(null)
+    // The song is made right after the page asks (a minute is ample): a name asked for a creation that failed is not
+    // carried to a later one.
+    private const val KEEP_MS = 60_000L
+
+    fun ask(name: String?) {
+        asked.set(name?.trim()?.take(ProjectCatalog.MAX_NAME)?.ifBlank { null }?.let { it to System.currentTimeMillis() })
+    }
+
+    fun take(): String? = asked.getAndSet(null)?.takeIf { System.currentTimeMillis() - it.second < KEEP_MS }?.first
 }

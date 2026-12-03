@@ -28,7 +28,7 @@ import kotlin.math.sin
  * for « → Pad », the waveforms), and where the song is while it plays along the project or alone
  * (« Écouter ») follows the bench's clock, as the engine's would.
  */
-internal class BenchEngine : CommandSink {
+internal class BenchEngine(private val renderer: File? = null) : CommandSink {
     private var next = 1L
 
     /** Renders asked for since this engine was made (tests). */

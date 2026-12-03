@@ -96,6 +96,14 @@ def nl_articles(text):
     return NL_REFREIN.sub(lambda m: NL_NEUTER[m.group(1)] + m.group(2) + " " + m.group(3), text)
 
 
+# A lead card whose preset's own words would not say what it does for that style.
+LEAD_FX_WHY = {
+    "grime": T("Juste un peu de pièce autour du Supersaw, comme une cage d'escalier : il sonne froid sans noyer la voix du MC.",
+               "Just a little room around the Supersaw, like a stairwell: it sounds cold without drowning the MC's voice.",
+               "Net een beetje ruimte rond de Supersaw, zoals een trappenhuis: hij klinkt koud zonder de stem van de MC te verdrinken."),
+}
+
+
 def known(fr):
     """A French text the app's catalogs already translate (a style's tip, a preset's name): the same words everywhere."""
     en, nl = CATALOG["en"].get(fr), CATALOG["nl"].get(fr)
@@ -670,7 +678,7 @@ def stage3(s):
         if lp and lp in PRESETS:
             lname, ldesc = PRESETS[lp]
             ltitle = (T("La 2e basse : {p}", "The 2nd bass: {p}", "De 2e bas: {p}") if s.lead_is_bass else T("Le lead : {p}", "The lead: {p}", "De lead: {p}")).fill(p=known(lname))
-            lwhy = known(ldesc)
+            lwhy = LEAD_FX_WHY.get(s.id) or known(ldesc)
         else:
             ltitle = T("Le lead : écho et réverbe", "The lead: echo and reverb", "De lead: echo en reverb")
             lwhy = T("Un écho en rythme et une réverbe moyenne : il chante devant sans prendre toute la place.",

@@ -111,7 +111,7 @@
    "pattern": "O.......5...3...R-----..............................5...3...R---",
    "arp_rate": 24,
    "octave": 5,
-   "sound": "Piano FM",
+   "sound": "Cordes",
    "on_key": true
   },
   "acid": {
@@ -128,7 +128,7 @@
   "signature": "chords",
   "bass_tip": "Une basse courte et ronde qui tape avec le kick, comme une contrebasse : pas de 808 ici.",
   "pad_tip": "La boucle de piano jazz, comme un vieux disque samplé avec ses craquements ; au refrain elle est doublée à l'octave pour remplir.",
-  "lead_tip": "La mélodie de la boucle : une phrase de deux mesures au piano électrique, un vide, une courte réponse. Elle est là dès le début, comme un sample.",
+  "lead_tip": "La mélodie de la boucle : une phrase de deux mesures aux cordes, un vide, une courte réponse. Elle répond au piano dès le début, comme un sample.",
   "fx": [
    {
     "on": "chords",
@@ -441,7 +441,7 @@
    "pattern": "R---..3-........5---..3-..2-....R---..3-........5-..7-..O-------",
    "arp_rate": 24,
    "octave": 5,
-   "sound": "Piano FM",
+   "sound": "Essaim",
    "on_key": true
   },
   "acid": {
@@ -458,7 +458,7 @@
   "signature": "lead",
   "bass_tip": "C'est la 808 : elle tape avec chaque coup de kick, puis glisse d'une note à l'autre, plusieurs fois sur deux mesures.",
   "pad_tip": "Des cordes froides en fond : elles arrivent au refrain pour rendre le tout plus dramatique.",
-  "lead_tip": "Une mélodie de piano froide et lente, avec beaucoup de vide : elle joue du début à la fin.",
+  "lead_tip": "Une mélodie froide et lente, jouée par l'« Essaim », un nuage de voix synthétiques qui sonne comme un chœur sombre, avec beaucoup de vide : elle joue du début à la fin.",
   "fx": [
    {
     "on": "bass",
@@ -475,7 +475,7 @@
     "reverb": 0.25
    }
   ],
-  "notes": "Two-bar pocket is the whole identity: snare on beat 3 of bar 1, then on beat 4 of bar 2 (UK drill). Hats are really triplets and skips; the 16th grid approximates them with 3-hit rolls. The 808 slides once per bar ('/', glide), timed with a kick: up to the octave in bar 1, to the fifth in bar 2. Dark mood in harmonic minor (i-VI-iv-V with a major V): the sinister drill colour. Cold piano melody is the signature; strings join in the chorus. Modern body (Central Cee, Pop Smoke): the sliding 808 stays the signature and is ducked by the kick; the late snare is stacked with a clap; dark bells answer the piano in the Drop; full body (texture, doubled strings).",
+  "notes": "Two-bar pocket is the whole identity: snare on beat 3 of bar 1, then on beat 4 of bar 2 (UK drill). Hats are really triplets and skips; the 16th grid approximates them with 3-hit rolls. The 808 slides once per bar ('/', glide), timed with a kick: up to the octave in bar 1, to the fifth in bar 2. Dark mood in harmonic minor (i-VI-iv-V with a major V): the sinister drill colour. Cold, slow Swarm melody (a dark synth choir) is the signature; strings join in the chorus. Modern body (Central Cee, Pop Smoke): the sliding 808 stays the signature and is ducked by the kick; the late snare is stacked with a clap; dark bells answer the melody in the Drop; full body (texture, doubled strings).",
   "riser": true,
   "vocal": {
    "type": "stab",
@@ -594,7 +594,7 @@
    "pattern": "....5---3-----------------------....5---3---2---R---------------",
    "arp_rate": 24,
    "octave": 4,
-   "sound": "Piano FM",
+   "sound": "Lead filtré",
    "on_key": true
   },
   "acid": {
@@ -611,7 +611,7 @@
   "signature": "chords",
   "bass_tip": "Une basse douce et chaude, calée sur le kick : elle reste discrète.",
   "pad_tip": "Des accords jazz au piano électrique, avec le craquement du vinyle : ils tournent du début à la fin.",
-  "lead_tip": "Une phrase de piano électrique sur quatre mesures : deux notes, un silence, la réponse qui finit sur une note longue. Au refrain, la même une octave plus haut.",
+  "lead_tip": "Une phrase de synthé doux et feutré sur quatre mesures, comme une flûte : deux notes, un silence, la réponse qui finit sur une note longue. Au refrain, la même une octave plus haut.",
   "fx": [
    {
     "on": "chords",
@@ -765,7 +765,7 @@
   },
   "signature": "lead",
   "bass_tip": "C'est la 808, saturée pour qu'elle gronde : elle tape avec le kick et glisse à la fin de la mesure.",
-  "pad_tip": "Une nappe discrète qui n'arrive qu'au refrain, sous la cloche : elle élargit le son sans prendre la place.",
+  "pad_tip": "Une nappe discrète qui n'arrive qu'au refrain, sous la voix robot : elle élargit le son sans prendre la place.",
   "lead_tip": "La cowbell, une petite cloche de boîte à rythmes, joue la mélodie en boucle : c'est elle qui fait le phonk.",
   "fx": [
    {
@@ -925,7 +925,7 @@
   "signature": "chords",
   "bass_tip": "Une onde carrée brute, sans arrondi : la basse qui grogne du grime.",
   "pad_tip": "Des petits accords secs et glacés, avec beaucoup de vide autour : c'est la place du MC.",
-  "lead_tip": "Un lead chiptune qui reprend le riff de la basse une octave plus haut : il n'arrive qu'au refrain, glacé et carré.",
+  "lead_tip": "Le « Supersaw », un son large et froid, reprend le riff de la basse trois octaves plus haut : il n'arrive qu'au refrain, glacé et carré.",
   "notes": "Eskibeat template: one raw square wave as bass ('Lead carré' in octave 2), short cold stabs (the signature: the intro is the stabs alone), lots of empty space; the MC carries the melody. No hats: the off-beat click (rim) replaces them. Clap on 2 and 4 at 140; a half-time grime variant puts it on beat 3 only. Bass notes held a little ('R-.R-.R---5---3-'). Minor/modal riffs; Supersaw lead in a small room with a short echo (Benjamin's M2 choice B, 2026-12-02). Modern body (Skepta, Stormzy): the square-wave eskibeat stabs stay the signature; a snare under the clap, a hat roll at the end of the loop, icy metallic stabs answering in the Drop, the sub ducked by the kick.",
   "fx": [
    {
@@ -1284,9 +1284,10 @@
     "pattern": "X.....X.X.....x.",
     "layers": [
      "kit:kick2",
-     "kit:kick"
+     "kit:kick",
+     "afrobeats"
     ],
-    "source": "afrobeats",
+    "source": "lib:sel_boom_bap:kick",
     "tip_fr": "Kick sur le 1, puis un coup décalé juste avant le 3 : c'est ce qui donne l'élan."
    },
    {

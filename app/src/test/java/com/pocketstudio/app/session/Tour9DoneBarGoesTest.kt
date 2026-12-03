@@ -65,6 +65,8 @@ class Tour9DoneBarGoesTest : HumanTester("t9-done-bar") {
         tap("part_menu_0")
         waitFor("the part's sheet") { centerOf("part_longer") != null }
         tap("part_longer")
+        // Lot SESSION-SYNTH, P-g7: the sheet stays open after a choice; « Fermer » closes it.
+        tap("part_sheet_close")
         waitFor("the sheet closing") { centerOf("part_sheet") == null }
         assertNotNull("no « Fait : nouvelle longueur » after a part made longer\n" + screen(), centerOf("done_bar"))
         assertTrue("the song is no longer ($before bars before)\n" + screen(), (songBars() ?: 0) > before!!)

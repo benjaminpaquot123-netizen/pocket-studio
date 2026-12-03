@@ -304,7 +304,8 @@ class GestureBudgetTest {
         }
         check(vm.project.value)
         assertTrue(vm.done.value, vm.done.value!!.startsWith("Fait"))
-        compose.onNodeWithTag("part_sheet").assertDoesNotExist()
+        // Lot SESSION-SYNTH, P-g7: the sheet stays open, saying what was done.
+        compose.onNodeWithTag("part_sheet_done").assertTextContains("Fait", substring = true)
         vm.undoDone()
         assertEquals(before.song, vm.project.value.song)
         assertEquals(before.automation, vm.project.value.automation)

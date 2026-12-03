@@ -101,6 +101,8 @@ internal fun NewProjectPage(
     var learning by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     // Before the steps below: « Autres façons de commencer » stays open on the way back from them.
     var others by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    // CS-G2: the style of the empty project (null: none, as before).
+    var emptyStyle by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
     if (learning) {
         // Retour: back on « Simple ou Pro ? », one step at a time.
         androidx.activity.compose.BackHandler { learning = false }
@@ -138,8 +140,12 @@ internal fun NewProjectPage(
             OneTouchStyles(quick, busy, Modifier.scrollHintItem(hint)) { pending = START_QUICK + it }
             BigChoice(Icons.Filled.Edit, tr("Je pars de zéro"), tr("Aucune note : une batterie, une Acid\u00A0303 et un synthé attendent les tiennes."),
                 Neon.TextSecondary, !busy, "start_empty", Modifier.scrollHintItem(hint)) {
-                starters.indexOfFirst { it.group == StarterGroup.Empty }.takeIf { it >= 0 }?.let { pending = START_STARTER + it }
+                if (actions.createEmpty != null) pending = START_EMPTY + emptyStyle.orEmpty()
+                else starters.indexOfFirst { it.group == StarterGroup.Empty }.takeIf { it >= 0 }?.let { pending = START_STARTER + it }
             }
+            // Lot UI-RESTES, CS-G2 (tour 13: « Partir de zéro » made a project without a style, its level target and
+            // tempo left to chance): a style chosen before the touch, « Sans style » as before by default.
+            if (actions.createEmpty != null) EmptyStyle(emptyStyle, !busy, Modifier.scrollHintItem(hint)) { emptyStyle = it }
             val open = others || busy || quick.error != null
             // Rule 13: a fold says what it hides.
             com.pocketstudio.ui.Disclosure(
@@ -187,6 +193,7 @@ private const val START_WIZARD = "wizard"
 private const val START_STARTER = "starter:"
 private const val START_QUICK = "quick:"
 private const val START_CUSTOM = "custom:"
+private const val START_EMPTY = "empty:"
 
 /** Runs the way to start [key] stands for, once its mode is chosen. */
 private fun startOf(key: String, starters: List<ProjectStarter>, actions: ProjectsActions, leave: () -> Unit) {
@@ -195,6 +202,32 @@ private fun startOf(key: String, starters: List<ProjectStarter>, actions: Projec
         key.startsWith(START_STARTER) -> key.removePrefix(START_STARTER).toIntOrNull()?.takeIf { it in starters.indices }?.let { leave(); actions.create(it) }
         key.startsWith(START_QUICK) -> actions.quickStyle(key.removePrefix(START_QUICK))
         key.startsWith(START_CUSTOM) -> actions.customStyle(key.removePrefix(START_CUSTOM))
+        key.startsWith(START_EMPTY) -> actions.createEmpty?.let { leave(); it(key.removePrefix(START_EMPTY).ifEmpty { null }) }
+    }
+}
+
+/**
+ * CS-G2: « Style : Sans style ▾ » under « Je pars de zéro », a menu of the assistant's styles: the empty project takes
+ * its tempo and its level target ([com.pocketstudio.model.Project.style]).
+ */
+@Composable
+private fun EmptyStyle(style: String?, enabled: Boolean, modifier: Modifier, pick: (String?) -> Unit) {
+    var open by androidx.compose.runtime.remember { mutableStateOf(false) }
+    val name = style?.let(com.pocketstudio.model.StarterWizard::style)?.let { tr(it.name) } ?: tr("Sans style")
+    Box(modifier.fillMaxWidth().padding(start = 12.dp)) {
+        TextButton(onClick = { open = true }, enabled = enabled, modifier = Modifier.heightIn(min = 48.dp).testTag("start_empty_style")) {
+            Text(tr("Style du projet vide : %s ▾", name), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
+        }
+        androidx.compose.material3.DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            androidx.compose.material3.DropdownMenuItem(
+                text = { Text(tr("Sans style")) }, onClick = { open = false; pick(null) }, modifier = Modifier.testTag("start_empty_style_none"),
+            )
+            com.pocketstudio.model.StarterWizard.STYLES.forEach { s ->
+                androidx.compose.material3.DropdownMenuItem(
+                    text = { Text(tr(s.name)) }, onClick = { open = false; pick(s.id) }, modifier = Modifier.testTag("start_empty_style_${s.id}"),
+                )
+            }
+        }
     }
 }
 

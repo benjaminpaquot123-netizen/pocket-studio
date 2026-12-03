@@ -101,6 +101,8 @@ class WizardActions(
     val setMood: (StarterWizard.Mood?) -> Unit = {},
     /** n° 33: the short version (true) or the whole song. */
     val setShort: (Boolean) -> Unit = {},
+    /** CS-G1: the middle length (about 3 minutes), offered where the whole song lasts 5 to 6. */
+    val setMedium: () -> Unit = {},
     val setPartEnabled: (StarterWizard.Part, Boolean) -> Unit = { _, _ -> },
     val setAcidEnabled: (Boolean) -> Unit = {},
     /** The 303's step editor: a touch (next note), a long touch (accent, slide). */
@@ -932,16 +934,37 @@ private fun MoodStep(style: StarterWizard.Style, mood: StarterWizard.Mood?, pack
 private fun LengthChoice(ui: WizardUi, style: StarterWizard.Style, actions: WizardActions) {
     NeonCard(modifier = Modifier.testTag("wizard_length")) {
         SectionLabel(tr("Durée du morceau"))
+        // Lot UI-RESTES, CS-G1 (tour 13: « Court ~50 s / Complet ~5 min », nothing about 3 minutes): in techno and
+        // bass music, whose whole song lasts 5 to 6 minutes, a middle « Moyen » of about 3.
+        val lengths = if (com.pocketstudio.model.SongShape.isLong(style)) listOf(Length.Short, Length.Medium, Length.Full) else listOf(Length.Short, Length.Full)
+        val chosen = when {
+            ui.short -> Length.Short
+            ui.medium && Length.Medium in lengths -> Length.Medium
+            else -> Length.Full
+        }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-            listOf(true, false).forEach { isShort ->
-                val selected = ui.short == isShort
-                val words = if (isShort) tr("Court") else tr("Complet")
-                val time = ui.copy(short = isShort).let { u -> duration(StarterWizard.songSeconds(u.style ?: style, u.plan)) }
+            lengths.forEach { length ->
+                val selected = chosen == length
+                val words = when (length) {
+                    Length.Short -> tr("Court")
+                    Length.Medium -> tr("Moyen")
+                    Length.Full -> tr("Complet")
+                }
+                val time = ui.copy(short = length == Length.Short, medium = length == Length.Medium)
+                    .let { u -> duration(StarterWizard.songSeconds(u.style ?: style, u.plan)) }
                 NeonCard(
                     accent = if (selected) Neon.Cyan else Neon.Outline,
                     modifier = Modifier.weight(1f)
-                        .selectable(selected, role = androidx.compose.ui.semantics.Role.RadioButton) { actions.setShort(isShort) }
-                        .testTag(if (isShort) "wizard_length_short" else "wizard_length_full"),
+                        .selectable(selected, role = androidx.compose.ui.semantics.Role.RadioButton) {
+                            if (length == Length.Medium) actions.setMedium() else actions.setShort(length == Length.Short)
+                        }
+                        .testTag(
+                            when (length) {
+                                Length.Short -> "wizard_length_short"
+                                Length.Medium -> "wizard_length_medium"
+                                Length.Full -> "wizard_length_full"
+                            },
+                        ),
                 ) {
                     Text(words, style = MaterialTheme.typography.titleMedium, color = if (selected) Neon.Cyan else Neon.TextPrimary)
                     Text(tr("environ %s", time), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
@@ -949,12 +972,18 @@ private fun LengthChoice(ui: WizardUi, style: StarterWizard.Style, actions: Wiza
             }
         }
         Text(
-            if (ui.short) tr("Une intro, la montée et le moment fort : de quoi faire une vidéo ou essayer vite.")
-            else tr("Le morceau entier, avec ses parties qui reviennent, comme un vrai titre."),
+            when (chosen) {
+                Length.Short -> tr("Une intro, la montée et le moment fort : de quoi faire une vidéo ou essayer vite.")
+                Length.Medium -> tr("Toutes les parties, sans les longues reprises : un titre d'environ 3 minutes.")
+                Length.Full -> tr("Le morceau entier, avec ses parties qui reviennent, comme un vrai titre.")
+            },
             style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
         )
     }
 }
+
+/** The song lengths [LengthChoice] offers. */
+private enum class Length { Short, Medium, Full }
 
 /** One melodic part: what it does, use it or not, and its sound from the library (heard on its first bar). */
 @Composable

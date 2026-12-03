@@ -55,5 +55,8 @@
   "Drop : %1$s LUFS au lieu de %2$s : plus fort, le son s'écraserait.": "Drop: %1$s LUFS, bukan %2$s: lebih keras lagi, suaranya bakal tergencet.",
   "Le master s'arrête avant d'écraser les coups : le morceau garde son punch, un peu moins fort que la cible.": "Master berhenti sebelum menggencet pukulan: lagunya tetap bertenaga, sedikit lebih pelan dari target.",
   "Gros pads": "Pad besar",
-  "Projets retrouvés dans la sauvegarde du téléphone : %d. Leurs sons n'y étaient pas : choisis-les à nouveau sur les pads et les pistes.": "Proyek yang ditemukan di cadangan ponsel: %d. Suaranya tidak ikut: pilih lagi di pad dan trek."
+  "Projets retrouvés dans la sauvegarde du téléphone : %d. Leurs sons n'y étaient pas : choisis-les à nouveau sur les pads et les pistes.": "Proyek yang ditemukan di cadangan ponsel: %d. Suaranya tidak ikut: pilih lagi di pad dan trek.",
+  "Sans style": "Tanpa gaya",
+  "Style du projet vide : %s ▾": "Gaya proyek kosong: %s ▾",
+  "Toutes les parties, sans les longues reprises : un titre d'environ 3 minutes.": "Semua bagian, tanpa pengulangan panjang: lagu sekitar 3 menit."
 }

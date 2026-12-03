@@ -188,13 +188,11 @@
   "Écoute les accords : des petits coups qui chaloupent avec la caisse claire.": "Escucha los acordes: golpecitos que se contonean con la caja.",
   "À toi : crée la piste Accords. Mesure 1 : Si mineur en 6 coups (3-3-2, deux fois), puis « Copier » : la copie suit la grille.": "Te toca: crea la pista Acordes. Compás 1: Si menor en 6 golpes (3-3-2, dos veces), y luego “Copiar”: la copia sigue la progresión.",
   "Sans accords, ton riff n'aura rien sur quoi se poser.": "Sin acordes, tu riff no tendrá dónde apoyarse.",
-  "Le riff de cuatro (une petite guitare de Porto Rico) : une question, une réponse, puis un silence. Il ouvre le morceau et revient à chaque refrain, comme dans Despacito.": "El riff de cuatro (una pequeña guitarra de Puerto Rico): una pregunta, una respuesta y luego un silencio. Abre el tema y vuelve en cada estribillo, como en Despacito.",
   "Écoute le riff avec les accords.": "Escucha el riff con los acordes.",
   "À toi : crée la piste Mélodie et écris le riff : mesure 1 en 3-3-2 (Si Ré Fa♯, puis Ré Si : la question), mesure 2 (Ré Si La Sol tenu : la réponse), puis « Copier ».": "Te toca: crea la pista Melodía y escribe el riff: compás 1 en 3-3-2 (Si Re Fa♯, luego Re Si: la pregunta), compás 2 (Re Si La Sol sostenido: la respuesta), y luego “Copiar”.",
   "Sans riff, ton morceau n'a pas d'accroche.": "Sin riff, tu tema no tiene gancho.",
   "Tout ce que tu as fait joue ensemble : c'est ton Refrain, le moment où tout le monde danse. Les autres parties naîtront de lui.": "Todo lo que has hecho suena junto: es tu Estribillo, el momento en que todos bailan. Las demás partes nacerán de él.",
   "Un reggaeton est une chanson : des couplets où l'on raconte, des refrains où l'on danse, et un pont pour respirer.": "Un reggaeton es una canción: estrofas donde se cuenta, estribillos donde se baila y un puente para respirar.",
-  "Écoute l'Intro : le riff et les accords, sans batterie (Despacito commence ainsi, au cuatro seul).": "Escucha la Intro: el riff y los acordes, sin batería (Despacito empieza así, con el cuatro solo).",
   "Écoute le Couplet : le dembow léger et la basse, sans güira ni riff.": "Escucha la Estrofa: el dembow ligero y el bajo, sin güira ni riff.",
   "On garde de la place pour la voix et de l'énergie pour le refrain.": "Se guarda sitio para la voz y energía para el estribillo.",
   "Écoute le Pré-refrain : les timbales arrivent, puis un temps de silence.": "Escucha el Pre-estribillo: llegan los timbales y luego un tiempo de silencio.",
@@ -314,5 +312,7 @@
   "À toi : donne à chaque partie sa durée : Intro 8 mesures, Couplet 8, Pré-refrain 4, Refrain 16 (8 la 2e fois, 16 la 3e), Post-refrain 4, Pont 8, Fin 4.": "Te toca: da a cada parte su duración: Intro 8 compases, Estrofa 8, Pre-estribillo 4, Estribillo 16 (8 la 2.ª vez, 16 la 3.ª), Post-estribillo 4, Puente 8, Fin 4.",
   "À toi : donne à chaque partie sa durée : Intro 4 mesures, Couplet 8, Pré-refrain 8, Refrain 16, Post-refrain 4, Pont 8, Fin 4.": "Te toca: da a cada parte su duración: Intro 4 compases, Estrofa 8, Pre-estribillo 8, Estribillo 16, Post-estribillo 4, Puente 8, Fin 4.",
   "Écoute un extrait de synthwave fini : le Pré-refrain (la batterie s'efface, ça monte), puis le Refrain (tout revient).": "Escucha un fragmento de synthwave terminado: el Pre-estribillo (la batería se borra, sube) y luego el Estribillo (todo vuelve).",
-  "Des congas un peu en retard, c'est la main du percussionniste : le groove respire au lieu de taper comme une machine.": "Las congas un poco atrasadas son la mano del percusionista: el groove respira en vez de golpear como una máquina."
+  "Des congas un peu en retard, c'est la main du percussionniste : le groove respire au lieu de taper comme une machine.": "Las congas un poco atrasadas son la mano del percusionista: el groove respira en vez de golpear como una máquina.",
+  "Le riff en « Arpège » (les notes jouées l'une après l'autre) : une question, une réponse, puis un silence. Il ouvre le morceau et revient à chaque refrain, comme dans Despacito.": "El riff en “Arpegio” (las notas tocadas una tras otra): una pregunta, una respuesta y luego un silencio. Abre el tema y vuelve en cada estribillo, como en Despacito.",
+  "Écoute l'Intro : le riff et les accords, sans batterie (Despacito aussi commence sans batterie).": "Escucha la Intro: el riff y los acordes, sin batería (Despacito también empieza sin batería)."
 }

@@ -249,7 +249,7 @@
     {
       "id": "lead",
       "title": "Le riff",
-      "why": "Le riff de cuatro (une petite guitare de Porto Rico) : une question, une réponse, puis un silence. Il ouvre le morceau et revient à chaque refrain, comme dans Despacito.",
+      "why": "Le riff en « Arpège » (les notes jouées l'une après l'autre) : une question, une réponse, puis un silence. Il ouvre le morceau et revient à chaque refrain, comme dans Despacito.",
       "steps": [
         {
           "id": "lead_hear",
@@ -314,7 +314,7 @@
         },
         {
           "id": "map_intro",
-          "text": "Écoute l'Intro : le riff et les accords, sans batterie (Despacito commence ainsi, au cuatro seul).",
+          "text": "Écoute l'Intro : le riff et les accords, sans batterie (Despacito aussi commence sans batterie).",
           "check": "listen",
           "listen": "part:Intro"
         },

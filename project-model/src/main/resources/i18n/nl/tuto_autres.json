@@ -188,13 +188,11 @@
   "Écoute les accords : des petits coups qui chaloupent avec la caisse claire.": "Luister naar de akkoorden: korte slagjes die wiegen met de snare.",
   "À toi : crée la piste Accords. Mesure 1 : Si mineur en 6 coups (3-3-2, deux fois), puis « Copier » : la copie suit la grille.": "Nu jij: maak het spoor Akkoorden. Maat 1: B mineur in 6 slagen (3-3-2, twee keer), dan ‘Kopiëren’: de kopie volgt het schema.",
   "Sans accords, ton riff n'aura rien sur quoi se poser.": "Zonder akkoorden heeft je riff niets om op te rusten.",
-  "Le riff de cuatro (une petite guitare de Porto Rico) : une question, une réponse, puis un silence. Il ouvre le morceau et revient à chaque refrain, comme dans Despacito.": "De riff op de cuatro (een kleine gitaar uit Puerto Rico): een vraag, een antwoord, dan een stilte. Hij opent het nummer en komt terug in elk refrein, zoals in Despacito.",
   "Écoute le riff avec les accords.": "Luister naar de riff met de akkoorden.",
   "À toi : crée la piste Mélodie et écris le riff : mesure 1 en 3-3-2 (Si Ré Fa♯, puis Ré Si : la question), mesure 2 (Ré Si La Sol tenu : la réponse), puis « Copier ».": "Nu jij: maak het spoor Melodie en schrijf de riff: maat 1 in 3-3-2 (B D F♯, dan D B: de vraag), maat 2 (D B A, lange G: het antwoord), dan ‘Kopiëren’.",
   "Sans riff, ton morceau n'a pas d'accroche.": "Zonder riff heeft je nummer geen haakje.",
   "Tout ce que tu as fait joue ensemble : c'est ton Refrain, le moment où tout le monde danse. Les autres parties naîtront de lui.": "Alles wat je gemaakt hebt speelt samen: dat is je Refrein, het moment waarop iedereen danst. De andere delen komen eruit voort.",
   "Un reggaeton est une chanson : des couplets où l'on raconte, des refrains où l'on danse, et un pont pour respirer.": "Een reggaeton is een liedje: coupletten waarin je vertelt, refreinen waarin je danst, en een brug om te ademen.",
-  "Écoute l'Intro : le riff et les accords, sans batterie (Despacito commence ainsi, au cuatro seul).": "Luister naar de Intro: de riff en de akkoorden, zonder drums (Despacito begint zo, met de cuatro alleen).",
   "Écoute le Couplet : le dembow léger et la basse, sans güira ni riff.": "Luister naar het Couplet: de lichte dembow en de bas, zonder güira en riff.",
   "On garde de la place pour la voix et de l'énergie pour le refrain.": "Je houdt ruimte over voor de stem en energie voor het refrein.",
   "Écoute le Pré-refrain : les timbales arrivent, puis un temps de silence.": "Luister naar het Pre-refrein: de timbales komen erbij, dan één tel stilte.",
@@ -314,5 +312,7 @@
   "À toi : donne à chaque partie sa durée : Intro 8 mesures, Couplet 8, Pré-refrain 4, Refrain 16 (8 la 2e fois, 16 la 3e), Post-refrain 4, Pont 8, Fin 4.": "Nu jij: geef elk deel zijn lengte: Intro 8 maten, Couplet 8, Pre-refrein 4, Refrein 16 (8 de 2e keer, 16 de 3e), Post-refrein 4, Brug 8, Einde 4.",
   "À toi : donne à chaque partie sa durée : Intro 4 mesures, Couplet 8, Pré-refrain 8, Refrain 16, Post-refrain 4, Pont 8, Fin 4.": "Nu jij: geef elk deel zijn lengte: Intro 4 maten, Couplet 8, Pre-refrein 8, Refrein 16, Post-refrein 4, Brug 8, Einde 4.",
   "Écoute un extrait de synthwave fini : le Pré-refrain (la batterie s'efface, ça monte), puis le Refrain (tout revient).": "Luister naar een stukje afgewerkte synthwave: het Pre-refrein (de drums verdwijnen, het stijgt), dan het Refrein (alles komt terug).",
-  "Des congas un peu en retard, c'est la main du percussionniste : le groove respire au lieu de taper comme une machine.": "Conga's een beetje te laat zijn de hand van de percussionist: de groove ademt in plaats van te slaan als een machine."
+  "Des congas un peu en retard, c'est la main du percussionniste : le groove respire au lieu de taper comme une machine.": "Conga's een beetje te laat zijn de hand van de percussionist: de groove ademt in plaats van te slaan als een machine.",
+  "Le riff en « Arpège » (les notes jouées l'une après l'autre) : une question, une réponse, puis un silence. Il ouvre le morceau et revient à chaque refrain, comme dans Despacito.": "De riff op ‘Arpeggio’ (noten die na elkaar gespeeld worden): een vraag, een antwoord, dan een stilte. Hij opent het nummer en komt terug in elk refrein, zoals in Despacito.",
+  "Écoute l'Intro : le riff et les accords, sans batterie (Despacito aussi commence sans batterie).": "Luister naar de Intro: de riff en de akkoorden, zonder drums (Despacito begint ook zonder drums)."
 }

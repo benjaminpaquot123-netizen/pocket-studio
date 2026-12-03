@@ -23,12 +23,12 @@
       "id": "bases",
       "title": "La vitesse et la couleur du morceau",
       "titlePro": "Le tempo et la tonalité",
-      "why": "Le phonk, c'est le son des vidéos de voitures qui dérapent : une petite cloche qui tourne en boucle, une 808 qui gronde, tout est sale exprès.",
+      "why": "Le phonk, c'est le son des vidéos de voitures qui dérapent : une voix de robot qui tourne en boucle, une 808 qui gronde, tout est sale exprès.",
       "steps": [
         {
           "id": "ref",
-          "text": "Écoute un extrait de phonk fini : la cloche seule dans l'Intro, puis le Refrain où tout cogne.",
-          "textPro": "Écoute un extrait de phonk fini : la cloche seule dans l'Intro, puis le Refrain où tout cogne. C'est un instrumental : un rappeur, ou des voix samplées, viendront dessus.",
+          "text": "Écoute un extrait de phonk fini : la mélodie seule dans l'Intro, puis le Refrain où tout cogne.",
+          "textPro": "Écoute un extrait de phonk fini : la mélodie seule dans l'Intro, puis le Refrain où tout cogne. C'est un instrumental : un rappeur, ou des voix samplées, viendront dessus.",
           "check": "listen",
           "listen": "song"
         },
@@ -49,7 +49,7 @@
           "check": "key",
           "spot": "tuto.key",
           "listen": "parts:lead",
-          "skip": "Sans cette gamme, ta cloche perdra son côté menaçant."
+          "skip": "Sans cette gamme, ta mélodie perdra son côté menaçant."
         }
       ]
     },
@@ -163,26 +163,26 @@
     },
     {
       "id": "lead",
-      "title": "La cowbell",
-      "why": "La cowbell (la petite cloche des boîtes à rythmes 808) joue la mélodie en boucle : c'est elle qui fait le phonk.",
+      "title": "La voix robot",
+      "why": "La « Voix robot » (un synthé qui sonne comme une voix de machine) joue la mélodie en boucle : c'est elle qui fait le phonk.",
       "steps": [
         {
           "id": "lead_hear",
-          "text": "Écoute la cowbell seule : des coups courts, en 3-3-2.",
+          "text": "Écoute la « Voix robot » seule : des notes courtes, en 3-3-2.",
           "check": "listen",
           "listen": "parts:lead"
         },
         {
           "id": "lead_do",
           "text": "À toi : touche les 6 notes en pointillé de la mesure 1.",
-          "textPro": "À toi : crée la piste Mélodie (une cloche). Mesure 1 : Fa, Fa, Fa, La♭, La♭, Sol♭, en 3-3-2, notes courtes. « Copier » : elle reste la même sur tous les accords.",
+          "textPro": "À toi : crée la piste Mélodie (« Voix robot »). Mesure 1 : Fa, Fa, Fa, La♭, La♭, Sol♭, en 3-3-2, notes courtes. « Copier » : elle reste la même sur tous les accords.",
           "why": "La même petite phrase du début à la fin : c'est ce qui rend le phonk hypnotique.",
           "check": "notes:lead",
           "length": 16,
           "spot": "notes.track",
           "target": "lead",
           "listen": "parts:lead",
-          "skip": "Sans cowbell, ce n'est plus du phonk."
+          "skip": "Sans la voix robot, ce n'est plus du phonk."
         },
         {
           "id": "lead_2",
@@ -198,7 +198,7 @@
     {
       "id": "chords",
       "title": "La nappe",
-      "why": "Une nappe sombre, discrète, sous la cowbell : elle élargit le son au Refrain et dans les Couplets.",
+      "why": "Une nappe sombre, discrète, sous la voix robot : elle élargit le son au Refrain et dans les Couplets.",
       "steps": [
         {
           "id": "pad_do",
@@ -246,7 +246,7 @@
     {
       "id": "structure",
       "title": "Comprendre les parties",
-      "why": "Le phonk avance par blocs de 8 mesures. Le Couplet garde le beat et la 808 mais retire la cowbell : la place des voix.",
+      "why": "Le phonk avance par blocs de 8 mesures. Le Couplet garde le beat et la 808 mais retire la voix robot : la place des voix.",
       "map": true,
       "steps": [
         {
@@ -257,7 +257,7 @@
         },
         {
           "id": "map_intro",
-          "text": "Écoute l'Intro : la cowbell seule.",
+          "text": "Écoute l'Intro : la voix robot seule.",
           "check": "listen",
           "listen": "part:Intro"
         },
@@ -269,7 +269,7 @@
         },
         {
           "id": "map_couplet",
-          "text": "Écoute le Couplet : le beat et la 808 continuent, la cowbell se tait.",
+          "text": "Écoute le Couplet : le beat et la 808 continuent, la voix robot se tait.",
           "check": "listen",
           "listen": "part:Couplet"
         }
@@ -282,8 +282,8 @@
       "steps": [
         {
           "id": "make_intro",
-          "text": "À toi : crée l'Intro à partir du Refrain : la cowbell seule.",
-          "why": "La cowbell seule fait monter l'attente : quand tout tombe, ça frappe.",
+          "text": "À toi : crée l'Intro à partir du Refrain : la voix robot seule.",
+          "why": "La voix robot seule fait monter l'attente : quand tout tombe, ça frappe.",
           "check": "part:Intro:nokick+nobass",
           "spot": "song.parts",
           "listen": "vs:Intro:Refrain",
@@ -291,7 +291,7 @@
         },
         {
           "id": "make_couplet",
-          "text": "À toi : crée le Couplet à partir du Refrain : sans la cowbell ni le charley ouvert.",
+          "text": "À toi : crée le Couplet à partir du Refrain : sans la voix robot ni le charley ouvert.",
           "check": "part:Couplet:nolead+less",
           "spot": "song.parts",
           "listen": "vs:Refrain:Couplet",
@@ -368,7 +368,7 @@
         {
           "id": "dirt_hear",
           "levels": "f",
-          "text": "Écoute le Refrain : la cowbell, la 808 et la batterie sont toutes saturées, comme une vieille cassette poussée trop fort.",
+          "text": "Écoute le Refrain : la voix robot, la 808 et la batterie sont toutes saturées, comme une vieille cassette poussée trop fort.",
           "check": "listen",
           "listen": "part:Refrain"
         },
@@ -401,7 +401,7 @@
         {
           "id": "levels",
           "text": "À toi : dans l'onglet « Mix », baisse un peu les curseurs « Accords » et « Mélodie ». Sous le curseur, « Normal » devient « −1 ».",
-          "textPro": "À toi : dans Mix, baisse un peu « Accords » et « Mélodie » : la 808 et le kick devant, la cowbell juste derrière.",
+          "textPro": "À toi : dans Mix, baisse un peu « Accords » et « Mélodie » : la 808 et le kick devant, la voix robot juste derrière.",
           "check": "changed:volumes:pad,lead",
           "spot": "mixer.strip",
           "target": "pad",

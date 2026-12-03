@@ -188,13 +188,11 @@
   "Écoute les accords : des petits coups qui chaloupent avec la caisse claire.": "Hör dir die Akkorde an: kleine Anschläge, die mit der Snare wiegen.",
   "À toi : crée la piste Accords. Mesure 1 : Si mineur en 6 coups (3-3-2, deux fois), puis « Copier » : la copie suit la grille.": "Du bist dran: Erstell die Akkorde-Spur. Takt 1: h-Moll in 6 Anschlägen (3-3-2, zweimal), dann „Kopieren“: Die Kopie folgt der Akkordfolge.",
   "Sans accords, ton riff n'aura rien sur quoi se poser.": "Ohne Akkorde hat dein Riff nichts, worauf es sich setzen kann.",
-  "Le riff de cuatro (une petite guitare de Porto Rico) : une question, une réponse, puis un silence. Il ouvre le morceau et revient à chaque refrain, comme dans Despacito.": "Das Cuatro-Riff (eine kleine Gitarre aus Puerto Rico): eine Frage, eine Antwort, dann eine Stille. Es eröffnet den Track und kommt in jedem Refrain wieder, wie in Despacito.",
   "Écoute le riff avec les accords.": "Hör dir das Riff mit den Akkorden an.",
   "À toi : crée la piste Mélodie et écris le riff : mesure 1 en 3-3-2 (Si Ré Fa♯, puis Ré Si : la question), mesure 2 (Ré Si La Sol tenu : la réponse), puis « Copier ».": "Du bist dran: Erstell die Melodie-Spur und schreib das Riff: Takt 1 in 3-3-2 (B D F♯, dann D B: die Frage), Takt 2 (D B A G gehalten: die Antwort), dann „Kopieren“.",
   "Sans riff, ton morceau n'a pas d'accroche.": "Ohne Riff hat dein Track keinen Haken.",
   "Tout ce que tu as fait joue ensemble : c'est ton Refrain, le moment où tout le monde danse. Les autres parties naîtront de lui.": "Alles, was du gemacht hast, spielt zusammen: Das ist dein Refrain, der Moment, in dem alle tanzen. Die anderen Teile entstehen aus ihm.",
   "Un reggaeton est une chanson : des couplets où l'on raconte, des refrains où l'on danse, et un pont pour respirer.": "Ein Reggaeton ist ein Song: Strophen, in denen erzählt wird, Refrains, in denen getanzt wird, und eine Bridge zum Durchatmen.",
-  "Écoute l'Intro : le riff et les accords, sans batterie (Despacito commence ainsi, au cuatro seul).": "Hör dir das Intro an: das Riff und die Akkorde, ohne Schlagzeug (Despacito beginnt so, nur mit dem Cuatro).",
   "Écoute le Couplet : le dembow léger et la basse, sans güira ni riff.": "Hör dir die Strophe an: der leichte Dembow und der Bass, ohne Güira und Riff.",
   "On garde de la place pour la voix et de l'énergie pour le refrain.": "Man lässt Platz für die Stimme und spart Energie für den Refrain.",
   "Écoute le Pré-refrain : les timbales arrivent, puis un temps de silence.": "Hör dir den Pre-Chorus an: Die Timbales kommen dazu, dann ein Schlag Stille.",
@@ -314,5 +312,7 @@
   "À toi : donne à chaque partie sa durée : Intro 8 mesures, Couplet 8, Pré-refrain 4, Refrain 16 (8 la 2e fois, 16 la 3e), Post-refrain 4, Pont 8, Fin 4.": "Du bist dran: Gib jedem Teil seine Länge: Intro 8 Takte, Strophe 8, Pre-Chorus 4, Refrain 16 (8 beim 2. Mal, 16 beim 3.), Post-Chorus 4, Bridge 8, Ende 4.",
   "À toi : donne à chaque partie sa durée : Intro 4 mesures, Couplet 8, Pré-refrain 8, Refrain 16, Post-refrain 4, Pont 8, Fin 4.": "Du bist dran: Gib jedem Teil seine Länge: Intro 4 Takte, Strophe 8, Pre-Chorus 8, Refrain 16, Post-Chorus 4, Bridge 8, Ende 4.",
   "Écoute un extrait de synthwave fini : le Pré-refrain (la batterie s'efface, ça monte), puis le Refrain (tout revient).": "Hör dir einen Ausschnitt eines fertigen Synthwave-Tracks an: der Pre-Chorus (das Schlagzeug tritt zurück, es steigt), dann der Refrain (alles kommt zurück).",
-  "Des congas un peu en retard, c'est la main du percussionniste : le groove respire au lieu de taper comme une machine.": "Congas etwas zu spät sind die Hand des Perkussionisten: der Groove atmet, statt wie eine Maschine zu schlagen."
+  "Des congas un peu en retard, c'est la main du percussionniste : le groove respire au lieu de taper comme une machine.": "Congas etwas zu spät sind die Hand des Perkussionisten: der Groove atmet, statt wie eine Maschine zu schlagen.",
+  "Le riff en « Arpège » (les notes jouées l'une après l'autre) : une question, une réponse, puis un silence. Il ouvre le morceau et revient à chaque refrain, comme dans Despacito.": "Das Riff im „Arpeggio“ (die Töne nacheinander gespielt): eine Frage, eine Antwort, dann eine Stille. Es eröffnet den Track und kommt in jedem Refrain wieder, wie in Despacito.",
+  "Écoute l'Intro : le riff et les accords, sans batterie (Despacito aussi commence sans batterie).": "Hör dir das Intro an: das Riff und die Akkorde, ohne Schlagzeug (Despacito beginnt auch ohne Schlagzeug)."
 }

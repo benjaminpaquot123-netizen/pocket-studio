@@ -30,3 +30,12 @@ HumanTester.kt tenu par STABLE-2).
 | B3 le rejeu refuse PS_SKIP_SELFTEST | fait | human-replay.sh ne pose plus la variable ; human-tester.sh reconnaît un dossier de rejeu (start.txt `rejeu=`, tous du même lot) et vérifie le tampon du lot rejoué (tampon.sh verifie) | Cas B3 de `--cas` : le rejeu imprime « reproduit » ; un dossier sans tampon qui n'est pas un rejeu reste refusé ; PS_SKIP_SELFTEST reste refusé. |
 | B5 export = son d'essai 277 Hz | fait (avec ps_render) | BenchEngine.kt : avec -Pbench.render, les commandes et les sons des moteurs privés sont enregistrés (RecordingSink) et l'export est `ps_render --as-app` du morceau ; ps_render demandé mais absent = refus (IoError), jamais un son d'essai à la place | BenchEngineRenderTest (rendu par le moteur, commandes + sons + format ; renderer absent = refus sans fichier). Sans -Pbench.render, le son d'essai reste pour les tests unitaires de la CI (pas de ps_render dans ces jobs) et le banc le dit une fois : « banc : export factice (son d'essai, pas le morceau) ». Pour un tour de testeurs qui écoute ses exports : lancer avec -Pbench.render (le fil de human-tester.sh/HumanTester n'est pas dans ce lot). |
 | B6 copie d'état sans ses sons | fait | SeatState.kt : samples/ du projet copié avec project.json | SeatStateSamplesTest (pad et prise en sous-dossier, mêmes octets). |
+
+Relecture neuve (sous-agent, diff 56680f20..a03d3f40) : 1 grave, 4 mineurs, tous traités (rouge 4313de65 puis vert a03d3f40).
+- Grave : un siège fait main nommant un siège tamponné (autres options, ou `rejeu.puis`) démarrait sur le tampon du lot
+  rejoué. human-tester.sh exige désormais un start.txt identique à la source (lignes `rejeu`/`rejeu.n` à part) et sans
+  `rejeu.puis` ; deux cas ajoutés à `selftest.sh --cas`.
+- Mineurs : dossier temporaire du rendu effacé à la fin de la JVM ; un son absent du rendu est dit ; ps_live joue
+  l'amorce (1,15 s) en plus du morceau ; `--cas` nettoie son dossier jouet même en échec ; les cas des scripts de
+  lancement sautés dans la copie jouet du portail (test_ultra_bench).
+- Constat final : selftest.sh complet vert (382 verts, 0 rouge), tests ciblés verts, shards selftest et policy OK.

@@ -14,21 +14,20 @@ pas le jouer) ; **œil de Benjamin** = un geste existe mais le robot ne sait pas
 place, glisser) ; **écoute de Benjamin** = défaut de son que seule l'oreille juge (le robot vérifie seulement que le
 style joue sans trou) ; **sans geste** = défaut interne (tests, banc, outils), rien à voir sur le téléphone.
 
-## Contrôles (22)
+## Contrôles (21)
 
 | Contrôle | Défaut (lot) | Ce qu'il vérifie |
 |---|---|---|
 | `v15_fix_cs_g2_dubstep` | CS-G2 (SHELL) | Dubstep se choisit d'une touche pour un nouveau morceau |
-| `v15_fix_cs_g2_zero` | CS-G2 (UI-RESTES) | « Partir de zéro » propose un style |
+| `v15_fix_cs_g2_zero` | CS-G2 (UI-RESTES) | la page du nouveau morceau propose un style pour « Partir de zéro » |
 | `v15_fix_cs_g1` | CS-G1 (UI-RESTES) | l'assistant propose la longueur « Moyen » |
 | `v15_fix_p_g12` | P-g12 (TUTO-ECRANS 5) | le nouveau morceau demande son nom |
 | `v15_fix_p_g15` | P-g15 (UI-RESTES) | « Désactivée » proposée pour le limiteur dans Partager |
-| `v15_fix_cs_9` | CS-9 (UI-RESTES) | ▶ d'une partie la joue en boucle, le son sort |
-| `v15_fix_c12` | C12 (COMPO-SORTIE) | le haut de l'écran dit « en boucle » |
+| `v15_fix_cs_9` | CS-9 (UI-RESTES) | ▶ d'une partie la fait jouer, le son sort (la boucle de toute la ligne : œil de Benjamin) |
 | `v15_fix_p_g7` | P-g7 / CS-6 (SESSION-SYNTH) | la fiche de partie reste ouverte après « rallonger » |
 | `v15_fix_cs_5` | CS-5 (SESSION-SYNTH) | la fiche de partie se ferme par « Fait » |
 | `v15_fix_cs_7` | CS-7 (SESSION-SYNTH) | retirer une partie demande confirmation |
-| `v15_fix_p_g2` | P-G2 / P-g9 (SESSION-SYNTH) | « ajuster » montre tout le morceau dans la chronologie |
+| `v15_fix_p_g2` | P-G2 / P-g9 (SESSION-SYNTH) | « ajuster » répond dans la chronologie (tout le morceau visible : œil de Benjamin) |
 | `v15_fix_p_g10` | P-g10 (SESSION-SYNTH) | la fiche d'une partie s'ouvre depuis la chronologie |
 | `v15_fix_son_v15_jungle` | SON-STYLES-3, KICK-STYLES | jungle joue sans trou ni silence |
 | `v15_fix_son_v15_afrobeats` | SON-STYLES-3, KICK-STYLES | afrobeats idem |
@@ -57,6 +56,9 @@ style joue sans trou) ; **sans geste** = défaut interne (tests, banc, outils), 
 - « Partie : A » caché en Pro pendant un tuto (RHYTHM-TETE, 360 dp, 200 %).
 - TUTO-ECRANS 1-4 et 6 : bulle Clap sur une ligne, case au-dessus du panneau (fr, ja, ar, 200 %), S-g21, « Simple ou
   Pro ? » sans grand vide (place à l'écran).
+- CS-9 (UI-RESTES) : une partie plus longue que sa scène boucle toute sa ligne (avec « ⟳ Partie » allumé).
+- C12 (COMPO-SORTIE) : le haut de l'écran dit « en boucle » quand une partie boucle (dépend de « ⟳ Partie », que le robot
+  ne sait pas lire).
 - C8 (COMPO-SORTIE) : « Joue dans » ne montre que les parties du morceau ; C9 : « Prêt : <nom> · dans Musique/… »
   après un export.
 

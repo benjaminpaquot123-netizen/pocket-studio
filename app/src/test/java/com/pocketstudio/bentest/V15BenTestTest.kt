@@ -21,7 +21,7 @@ class V15BenTestTest {
         assertTrue(ids.all { it in toutes })
         assertEquals(toutes.size, toutes.toSet().size)
         val codes = ScenariosV15.DEFAUTS.values.flatten().toSet()
-        for (c in listOf("CS-G2", "CS-G1", "P-g12", "P-g15", "CS-9", "C12", "P-g7", "CS-5", "CS-7", "P-G2", "P-g10", "SON-v15")) assertTrue(c, c in codes)
+        for (c in listOf("CS-G2", "CS-G1", "P-g12", "P-g15", "CS-9", "P-g7", "CS-5", "CS-7", "P-G2", "P-g10", "SON-v15")) assertTrue(c, c in codes)
         assertEquals(ScenariosV15.STYLES.size, ScenariosV15.DEFAUTS.count { "SON-v15" in it.value })
         for (s in ScenariosV15.LISTE) {
             assertTrue(s.id, s.label.startsWith("Correctif ") && s.oracle.isNotBlank() && s.estimeS > 0 && s.estimeS * 1000L <= s.maxMs)

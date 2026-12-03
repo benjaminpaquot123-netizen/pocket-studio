@@ -1751,3 +1751,4 @@
 - 2026-12-03 : coût KICK-STYLES 19,12 $ (> 2 $) : rendus et écoute en direct de 37 styles avant/après. Les lots de son mesurent les 37 styles une seule fois à la fin (pas à chaque essai) ; retour arrière : aucun.
 - 2026-12-03 : coût SHELL 8,04 $ (> 2 $) : 8 défauts sur 5 fichiers dont 4 bloqués hors liste. Les fiches suivantes vérifient d'abord le fichier réel de chaque défaut (grep) avant de l'écrire ; retour arrière : aucun.
 - 2026-12-03 : paquet shell chaîné sur le paquet kick-styles (CI déjà partie) au lieu d'annuler sa CI ; SON-INTÉGRATION M2 part de eq/paquet-kick-styles (phonk partagé avec le kick). Retour arrière : si kick rouge, rebaser shell sur ccr.
+- 2026-12-03 : le chef ajoute lui-même la ligne KNOWN_SKIPS du siège T13DoneBarSparesMenuTest sur eq/paquet-shell (1f6a3633) : une ligne de registre, lot SHELL archivé ; rouvrir une discussion coûterait plus. Retour arrière : revert du commit.

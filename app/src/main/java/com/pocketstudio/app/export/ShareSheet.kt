@@ -520,9 +520,9 @@ fun ShareSheetContent(
                         modifier = Modifier.testTag("share_duration"))
                     // Its own column beside the clock: wrapped (130 %), its second line no longer runs into the clock.
                     Text(
-                        // Tour 9, F125 (seat t9-55): the home counts the song's rows (11), this its parts (6): both said.
-                        if (ui.parts == 0) tr("une partie en boucle") else trCount(ui.parts, "1 partie", "%d parties") +
-                            (if (ui.rows > ui.parts) " " + tr("(avec les reprises : %d)", ui.rows) else ""),
+                        // Lot UI-RESTES, CS-8 (tour 13): one count of parts, the distinct ones, the same on every screen
+                        // (the rows, « avec les reprises : 23 », read as a second number of parts).
+                        if (ui.parts == 0) tr("une partie en boucle") else trCount(ui.parts, "1 partie", "%d parties"),
                         style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary, modifier = Modifier.padding(start = 10.dp).weight(1f, fill = false),
                     )
                 }

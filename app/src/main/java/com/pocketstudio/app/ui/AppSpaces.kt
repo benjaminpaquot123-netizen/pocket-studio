@@ -101,17 +101,18 @@ import com.pocketstudio.ui.pillColors
  * Tour 9, T17: a tutorial runs whose course has no 303 step (techno, house...): its « Acid 303 » chip
  * would lead out of the course to a screen no step talks about. Read only while a tutorial runs (the
  * project's tutorial progress, already loaded by the tutorial itself), so SonsHeader shown alone needs no ViewModel.
+ * Null: no tutorial runs (or its course is unknown); true: its course writes a 303 (the chip stays, G6-2 aside).
  */
 @Composable
-private fun tutoWithoutAcid(): Boolean {
-    if (!com.pocketstudio.app.tuto.TutoHints.active) return false
+private fun tutoAcid(): Boolean? {
+    if (!com.pocketstudio.app.tuto.TutoHints.active) return null
     val vm = androidx.lifecycle.viewmodel.compose.viewModel<com.pocketstudio.app.rhythm.RhythmViewModel>()
     val context = androidx.compose.ui.platform.LocalContext.current
     val step = com.pocketstudio.app.tuto.TutoHints.step
     return androidx.compose.runtime.remember(vm.projectId, step) {
         val style = com.pocketstudio.app.tuto.PrefsTutoStore(context).load(vm.projectId)?.style
         val course = style?.let { com.pocketstudio.model.tuto.TutoCourse.of(it) }
-        course != null && course.chapters.none { ch -> ch.steps.any { "acid" in it.check } }
+        course?.let { c -> c.chapters.any { ch -> ch.steps.any { "acid" in it.check } } }
     }
 }
 
@@ -130,9 +131,11 @@ internal fun SonsHeader(
     songName: String? = null,
     /** The audio tracks' own page is shown (Remix testers: the Accordeur lit « Voix · Micro », as if the track had changed). */
     voiceShown: Boolean = tab == AppTab.Audio && !remixShown,
+    /** G6-2: the song has a 303 that plays ([acidPlays]); without one, no « Acid 303 » chip (« + Piste » adds it). */
+    acidInSong: Boolean = true,
 ) {
     val lying = androidx.compose.ui.platform.LocalConfiguration.current.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
-    val acidChip = !tutoWithoutAcid()
+    val acidChip = tutoAcid() ?: (acidInSong || tab == AppTab.Acide)
     Box(Modifier.fillMaxWidth().background(lerp(Neon.Background, Color.Black, 0.06f)).padding(horizontal = 8.dp, vertical = if (lying) 2.dp else 4.dp)) {
         TrackBar(
             tracks,

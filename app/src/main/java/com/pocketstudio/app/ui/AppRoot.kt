@@ -334,6 +334,9 @@ private tailrec fun android.content.Context.findActivity(): androidx.activity.Co
     else -> null
 }
 
+/** Tour 12, S-g10: from this window height (dp) up, the notes' grid leaves the thumb's bar where it is (an upright tablet). */
+internal const val NOTES_KEEP_THUMB_BAR_DP = 900
+
 @Composable
 fun AppRoot() {
     val context = LocalContext.current
@@ -2265,9 +2268,12 @@ fun AppRoot() {
     // The thumb's bar shown (see its place in the bottom bar); relecture tour 1: when it is not, the top bar keeps « Rétablir ».
     // Audit ultra round 2 (n° 11, seat B a: « Jouer » out of the thumb's reach, the bar hidden under the Guide): the Guide's
     // open panel never takes it away; the panel is the bar's height lower instead ([guidePanelHeightDp]).
-    // Audit ultra round 2, n° 27 (seat B c, a foldable): on a big screen the top bar has them all; on the notes, the grid takes that room.
+    // Audit ultra round 2, n° 27 (seat B c, a foldable): on a big, squarish screen the top bar has them all; on the
+    // notes, the grid takes that room. Tour 12, S-g10 (seat Ab, 8" tablet held upright): there the grid has room enough,
+    // so the bar stays and ↶ does not jump to the top bar as the Notes view opens (« reste au même endroit »).
+    val notesTakeTheBar = LocalConfiguration.current.let { it.smallestScreenWidthDp >= 600 && it.screenHeightDp < NOTES_KEEP_THUMB_BAR_DP }
     val thumbBarUp = !landscape && !liveImmersive && !showTimeline && !showLivePads && !showLive &&
-        !(tab == AppTab.Synthe && com.pocketstudio.app.synth.NotesView.shown && LocalConfiguration.current.smallestScreenWidthDp >= 600) &&
+        !(tab == AppTab.Synthe && com.pocketstudio.app.synth.NotesView.shown && notesTakeTheBar) &&
         thumbBarFits(LocalConfiguration.current.screenHeightDp) &&
         // Tour 5, chantier 4 (G6): the one exception, the keys' page on a short screen (measured, see [KEYS_PAGE_THUMB_BAR_DP]).
         !(tab == AppTab.Synthe && LocalConfiguration.current.screenHeightDp < KEYS_PAGE_THUMB_BAR_DP)
@@ -2661,7 +2667,10 @@ fun AppRoot() {
             val done by rhythmVm.done.collectAsStateWithLifecycle()
             val taking = guideQuietRec || guideQuietTaking
             LaunchedEffect(done, taking) { if (done != null && taking) rhythmVm.dismissDone() }
-            DoneBar(done.takeIf { !taking }, undo = rhythmVm::undoDone, dismiss = rhythmVm::dismissDone)
+            // Tour 13, T13-toast: the line keeps clear of the pages' trailing « ⋮ » column (parts, tracks), so a finger
+            // meant for the next « ⋮ » right after a change opens its sheet instead of landing on « Annuler ».
+            DoneBar(done.takeIf { !taking }, undo = rhythmVm::undoDone, dismiss = rhythmVm::dismissDone,
+                modifier = Modifier.padding(end = 56.dp))
         },
         bottomBar = {
             Column {
@@ -2940,6 +2949,7 @@ fun AppRoot() {
                         go = { t -> if (t == AppTab.Audio) audioPage = 0; go(t) }, audioTracks = hp.audioTracks.size, simple = simple,
                         remixShown = tab == AppTab.Audio && audioPage == 1, openRemix = openRemix, voiceShown = tab == AppTab.Audio && audioPage == 0,
                         songName = hp.remix.takeIf { it.setId != null }?.name?.ifBlank { tr("Remix") },
+                        acidInSong = acidPlays(hp),
                     )
                 }
                 // Another tab settles in (it rises a little and fades the rest of the way in): drawn only.

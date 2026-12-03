@@ -765,7 +765,7 @@
   },
   "signature": "lead",
   "bass_tip": "C'est la 808, saturée pour qu'elle gronde : elle tape avec le kick et glisse à la fin de la mesure.",
-  "pad_tip": "Une nappe discrète qui n'arrive qu'au refrain, sous la cloche : elle élargit le son sans prendre la place.",
+  "pad_tip": "Une nappe discrète qui n'arrive qu'au refrain, sous la voix robot : elle élargit le son sans prendre la place.",
   "lead_tip": "La cowbell, une petite cloche de boîte à rythmes, joue la mélodie en boucle : c'est elle qui fait le phonk.",
   "fx": [
    {
@@ -925,7 +925,7 @@
   "signature": "chords",
   "bass_tip": "Une onde carrée brute, sans arrondi : la basse qui grogne du grime.",
   "pad_tip": "Des petits accords secs et glacés, avec beaucoup de vide autour : c'est la place du MC.",
-  "lead_tip": "Un lead chiptune qui reprend le riff de la basse une octave plus haut : il n'arrive qu'au refrain, glacé et carré.",
+  "lead_tip": "Le « Supersaw », un son large et froid, reprend le riff de la basse trois octaves plus haut : il n'arrive qu'au refrain, glacé et carré.",
   "notes": "Eskibeat template: one raw square wave as bass ('Lead carré' in octave 2), short cold stabs (the signature: the intro is the stabs alone), lots of empty space; the MC carries the melody. No hats: the off-beat click (rim) replaces them. Clap on 2 and 4 at 140; a half-time grime variant puts it on beat 3 only. Bass notes held a little ('R-.R-.R---5---3-'). Minor/modal riffs; Supersaw lead in a small room with a short echo (Benjamin's M2 choice B, 2026-12-02). Modern body (Skepta, Stormzy): the square-wave eskibeat stabs stay the signature; a snare under the clap, a hat roll at the end of the loop, icy metallic stabs answering in the Drop, the sub ducked by the kick.",
   "fx": [
    {

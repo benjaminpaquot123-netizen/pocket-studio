@@ -12,10 +12,15 @@ Branche `eq/rhythm-tete`, partie de `eq/paquet-tuto-restes` (c52cdeeb, puis fb07
 ## Mesures (Tour9TutoSweepScreenTest, techno ch. 3)
 | cas | avant | après |
 |---|---|---|
-| ja phone360 200 Pro | 0 case | 8 cases |
-| fr phone360 200 Pro | 0 case | 8 cases |
-| de phone360 200 Pro | 0 case | 8 cases |
+| ja phone360 200 Pro | 0 case | 8 cases, rognées (bord du panneau) |
+| fr phone360 200 Pro | 0 case | 8 cases, rognées (bord du panneau) |
+| de phone360 200 Pro | 0 case | 8 cases entières |
 | ar phone360 200 Pro | 0 case | 0 case (bloqué, voir plus bas) |
+
+Balayage final (tuto-sweep.sh) : 1 grave (grille-cachee ar phone360 200), 0 grave neuf ; rejeu t9-d02 3/3 ; selftest vert.
+Captures : en fr et ja, la bulle « Clap · Encore 3 cases en pointillé ici » (deux lignes, `tuto/TutoPanel.kt`, hors lot)
+prend la place, et les cases restent coupées au bord du panneau : « tenté », pas « corrigé ». Le test et le balayage
+comptent une case coupée comme visible.
 
 Les 9 « amenee-ratee » (pliable surtout) sont les mêmes avant et après : défaut du banc, hors lot.
 

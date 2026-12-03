@@ -72,7 +72,7 @@ open class T13MixExportShots {
      * Not a [ScreenshotTest]: these screens are already in the census under their own shots
      * (ScreenshotTest.automation, ShareScreenshotTest.myFiles, MasterProScreenshotTest), kept once there.
      */
-    private fun shoot(name: String, prepare: () -> Unit = {}, content: @Composable () -> Unit) {
+    private fun shoot(name: String, prepare: () -> Unit = {}, dialog: Boolean = false, content: @Composable () -> Unit) {
         compose.setContent {
             val density = LocalDensity.current
             CompositionLocalProvider(LocalDensity provides Density(density.density, density.fontScale * fontScale)) {
@@ -82,7 +82,8 @@ open class T13MixExportShots {
             }
         }
         prepare()
-        compose.onRoot().captureRoboImage("screenshots/$name.png")
+        // A dialog is its own window: shoot that window, at the phone's font size (set in @Config too).
+        (if (dialog) compose.onNode(androidx.compose.ui.test.isDialog()) else compose.onRoot()).captureRoboImage("screenshots/$name.png")
     }
 
     private fun actions() = MasterProActions(
@@ -107,7 +108,7 @@ open class T13MixExportShots {
     }
 
     @Test
-    fun myFiles() = shoot("t13_my_files$suffix") {
+    fun myFiles() = shoot("t13_my_files$suffix", dialog = true) {
         MyExportsDialog(
             shown = listOf(
                 MyExport("Retro techno.wav", Uri.parse("content://media/external/audio/media/7"), 72_351_744L, 1_794_160_141, "audio/wav"),
@@ -118,8 +119,9 @@ open class T13MixExportShots {
 }
 
 /** The same screens with the phone's font at « Grand » (130 %). */
-@Config(qualifiers = "w360dp-h1400dp-xxhdpi")
+@Config(qualifiers = "w360dp-h1400dp-xxhdpi", fontScale = 1.3f)
 class T13MixExportLargeTextShots : T13MixExportShots() {
-    override val fontScale = 1.3f
+    // The phone's own font scale (@Config) reaches the dialog's window; the density override, the rest.
+    override val fontScale = 1f
     override val suffix = "_130"
 }

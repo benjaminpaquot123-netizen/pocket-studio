@@ -238,8 +238,16 @@ private fun ConsoleStrip(info: StripInfo, c: Channel, meter: () -> Float, action
         val active = c.inserts.count { it.effect != com.pocketstudio.model.EffectType.NONE }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
             if (active > 0) {
-                Icon(Icons.Filled.AutoAwesome, contentDescription = tr("Effets · %d", active), tint = Neon.Magenta, modifier = Modifier.size(14.dp))
-                Text("$active", style = MaterialTheme.typography.labelSmall, color = Neon.Magenta)
+                // S-g11 (seat Ac): the effects badge opens the strip's effects, as its name does.
+                Row(
+                    Modifier.clip(RoundedCornerShape(6.dp))
+                        .clickable(role = androidx.compose.ui.semantics.Role.Button, onClickLabel = tr("Effets et courbes de %s", name), onClick = open)
+                        .padding(horizontal = 2.dp).testTag("strip_fx_$index"),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(Icons.Filled.AutoAwesome, contentDescription = tr("Effets · %d", active), tint = Neon.Magenta, modifier = Modifier.size(14.dp))
+                    Text("$active", style = MaterialTheme.typography.labelSmall, color = Neon.Magenta)
+                }
             }
             if (moves > 0) {
                 Icon(Icons.AutoMirrored.Filled.ShowChart, contentDescription = tr("Ce qui bouge sur cette piste"), tint = Neon.Amber, modifier = Modifier.size(14.dp))
@@ -272,7 +280,11 @@ internal fun VerticalFader(
     Canvas(
         modifier.width(56.dp).height(height)
             .onSizeChanged { travel[0] = it.height.toFloat().coerceAtLeast(1f) }
-            .capDrag({ (1f - latest) * travel[0] }, { latest }, { from, dy -> change((from - dy / travel[0]).coerceIn(0f, 1f)) })
+            .capDrag(
+                { (1f - latest) * travel[0] }, { latest }, { from, dy -> change((from - dy / travel[0]).coerceIn(0f, 1f)) },
+                // S-G4: taken only across the cap's own width, never by the meter beside it.
+                capX = { width -> width * 0.42f },
+            )
             .semantics {
                 contentDescription = description
                 stateDescription = faderDb(value)
@@ -311,16 +323,27 @@ private val CAP_MARK = Color.Black.copy(alpha = 0.6f)
 internal val FADER_GRAB = 32.dp
 
 /**
- * A fader's slide (F024, option A): only a finger landing within [FADER_GRAB] of the cap (at [capY], in pixels from the
- * top) takes it; elsewhere nothing is consumed and the page scrolls. Once taken, [move] gets the value at the touch
- * ([start]) and how far the finger went down since it touched: the cap follows the finger from the touch on (no dead
- * zone, then no jump, S30).
+ * S-G4 (seat Ad, font 130 %: a slide down the Mix that landed just beside the Basse cap took it to −∞ dB): how far
+ * above or below a cap's middle (14 dp high) a finger still takes it, and how far across from its middle (30 dp wide)
+ * when the fader says where the cap stands across.
  */
-internal fun Modifier.capDrag(capY: () -> Float, start: () -> Float, move: (from: Float, dy: Float) -> Unit): Modifier =
+internal val CAP_GRAB_Y = 20.dp
+internal val CAP_GRAB_X = 21.dp
+
+/**
+ * A fader's slide (F024, option A): only a finger landing on the cap (within [CAP_GRAB_Y] of it, at [capY], in pixels
+ * from the top; and within [CAP_GRAB_X] of [capX] when given, from the fader's width) takes it; elsewhere nothing is
+ * consumed and the page scrolls. Once taken, [move] gets the value at the touch ([start]) and how far the finger went
+ * down since it touched: the cap follows the finger from the touch on (no dead zone, then no jump, S30).
+ */
+internal fun Modifier.capDrag(
+    capY: () -> Float, start: () -> Float, move: (from: Float, dy: Float) -> Unit, capX: ((width: Float) -> Float)? = null,
+): Modifier =
     pointerInput(Unit) {
         awaitEachGesture {
             val down = awaitFirstDown()
-            if (kotlin.math.abs(down.position.y - capY()) > FADER_GRAB.toPx()) return@awaitEachGesture
+            if (kotlin.math.abs(down.position.y - capY()) > CAP_GRAB_Y.toPx()) return@awaitEachGesture
+            if (capX != null && kotlin.math.abs(down.position.x - capX(size.width.toFloat())) > CAP_GRAB_X.toPx()) return@awaitEachGesture
             val first = awaitVerticalTouchSlopOrCancellation(down.id) { c, _ -> c.consume() } ?: return@awaitEachGesture
             val from = start()
             move(from, first.position.y - down.position.y)

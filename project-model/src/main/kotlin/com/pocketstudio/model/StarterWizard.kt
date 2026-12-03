@@ -118,8 +118,11 @@ object StarterWizard {
     /** Format v2 (d): the chords doubled in the Drop ([DOUBLE_TRACK]): an octave up, their top note held, or both. */
     enum class ChordDouble { Octave, Top, Both }
 
-    /** Format v2 (f): a loop of a pack ([sound] a file of [pack]) on an audio track, [bars] long, stretched to the tempo. */
-    data class LoopSpec(val pack: String, val sound: String, val bars: Int = 1)
+    /**
+     * Format v2 (f): a loop of a pack ([sound] a file of [pack]) on an audio track, [bars] long, stretched to the tempo,
+     * at [db] (null: [LOOP_DB]; a break loop sits lower, under its kick).
+     */
+    data class LoopSpec(val pack: String, val sound: String, val bars: Int = 1, val db: Float? = null)
 
     /**
      * Format v2 (h): [pump] the parts ducked by the kick ("808", "chords"); [glueBlend] the drum bus's compressor
@@ -880,7 +883,7 @@ object StarterWizard {
         )
         project = inScenes(project, plan, shape, style, tracks, builds, montee)
         // Format v2 (f): the style's loop on an audio track, out of the Intro, the Break and the Outro.
-        extras.loop?.let { loop -> project = withLoopTrack(project, shape, loop, style.loop?.bars ?: 1) }
+        extras.loop?.let { loop -> project = withLoopTrack(project, shape, loop, style.loop?.bars ?: 1, style.loop?.db ?: LOOP_DB) }
         // Where the soft transitions between sections will go (their own lot): nothing yet.
         project = softTransitions(project, shape)
         // The style's filters, and the chords' own in the Break (it breathes, then opens into the Drop).
@@ -1626,10 +1629,10 @@ object StarterWizard {
 
     /**
      * [project] with [loop] on a new audio track [LOOP_TRACK] ([bars] bars, following the tempo), at
-     * [LOOP_DB], muted in the Intro's parts ([shape]): it plays from the Groove to the end. As it is when no
+     * [db] (the style's, else [LOOP_DB]), muted in the Intro's parts ([shape]): it plays from the Groove to the end. As it is when no
      * audio track is free.
      */
-    private fun withLoopTrack(project: Project, shape: SongShape.Shape, loop: LoopSound, bars: Int): Project {
+    private fun withLoopTrack(project: Project, shape: SongShape.Shape, loop: LoopSound, bars: Int, db: Float): Project {
         val added = project.addAudioTrack(LOOP_TRACK) ?: return project
         val track = added.audioTracks.first { it.name == LOOP_TRACK && it.clip == null }
         val clip = AudioClip(
@@ -1638,7 +1641,7 @@ object StarterWizard {
         )
         var p = added.withAudioTrack(track.copy(clip = clip))
         val ch = AudioTrack.mixerChannel(track.id)
-        p = p.copy(mixer = p.mixer.copy(channels = p.mixer.channels.toMutableList().also { it[ch] = it[ch].copy(volume = WizardMix.fader(LOOP_DB)) }))
+        p = p.copy(mixer = p.mixer.copy(channels = p.mixer.channels.toMutableList().also { it[ch] = it[ch].copy(volume = WizardMix.fader(db)) }))
         // Format v2 (f): from the Groove to the end, so muted in the Intro's parts (those before the first other section).
         val key = SongPart.audio(track.id)
         val intro = p.song.indexOfFirst { shape.scenes.getOrNull(it.scene)?.base != 0 }.let { if (it < 0) p.song.size else it }

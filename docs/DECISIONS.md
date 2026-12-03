@@ -1763,3 +1763,6 @@
 - 2026-12-03 : FIX-UI-RESTES-3 ouvert en 3e discussion (dérogation au plafond de 2 et au minimum de 6 défauts) : un seul test rouge bloque deux paquets ; une ligne de test, coût attendu < 1 $. Retour arrière : la confier à la prochaine équipe libre.
 2026-12-03 : SON-NIVEAUX a coûté 13,61 $ (> 2 $) : mesures live-bench avec packs sur 4 styles + rendus MP3 ; pas de lot neuf (Benjamin : stop), donc pas de changement de taille de lot à appliquer. Retour arrière : sans objet.
 2026-12-03 : RHYTHM-TETE a coûté 13,61 $ (> 2 $) : rejeux t9-d02, selftest relancé et balayage du tuto ; arrêt demandé par Benjamin, pas de lot neuf, donc rien à redimensionner. Retour arrière : sans objet.
+- 2026-12-03 18 h 2x : reprise avec 2 discussions Opus (consigne de Benjamin). Lots TUTO-ECRANS et SON-STYLES-3 ; CS-G1 déjà fait (UI-RESTES), rétro-techno et nappe dubstep gardés pour la prochaine vague (choix de Benjamin). Retour arrière : archiver les deux discussions.
+- 2026-12-03 19 h 2x : Benjamin « News uniquement quand je t'en demande » → plus de points d'étape spontanés (ligne ajoutée à CLAUDE.md, Rôles). Retour arrière : retirer la ligne.
+- 2026-12-03 19 h 4x : trois discussions en plus du chef (Benjamin : « Ajoute une troisieme discussion »). La troisième prend FIX-SS2 tout de suite. Raison : sa demande. Retour arrière : revenir à deux quand il le dit.

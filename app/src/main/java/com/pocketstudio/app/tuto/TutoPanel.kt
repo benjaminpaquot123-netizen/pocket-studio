@@ -262,7 +262,17 @@ object TutoHints {
 /** Lot TUTO-RESTES, S-g18: armed by « Y aller » ([TutoHints.refocusAfterFold]); see [TutoHints.panelTop]. */
 @Composable
 fun TutoRefocusAfterFold() {
+    val top = TutoHints.panelTop
+    androidx.compose.runtime.LaunchedEffect(top) {
+        if (!TutoHints.refocusAfterFold) return@LaunchedEffect
+        // Each move of the panel starts the wait again: the roll is asked once the fold (and the page) has settled.
+        kotlinx.coroutines.delay(REFOCUS_SETTLE_MS)
+        TutoHints.refocusAfterFold = false
+        TutoHints.focus++
+    }
 }
+
+private const val REFOCUS_SETTLE_MS = 350L
 
 /**
  * Tour 11, N6: the modifier of a screen's own « Copier » for the copy step: counted in [TutoHints.copyInSight] while it
@@ -678,6 +688,7 @@ fun TutoPanel(
     /** Tour 11, P055: the style's kit left off the pads for good ([TutoKit.away]): the ready step does not say it is loaded. */
     kitAway: Boolean = false,
 ) {
+    TutoRefocusAfterFold()
     // Tour 11, N6: the screen's own « Copier » is the one to touch; the panel shows no copy button beside it.
     val copyOnScreen = ui.need is TutoNeed.Copy && TutoHints.copyInSight > 0
     @Suppress("NAME_SHADOWING")

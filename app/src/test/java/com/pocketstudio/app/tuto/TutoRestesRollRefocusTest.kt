@@ -72,10 +72,17 @@ class TutoRestesRollRefocusTest {
         c.goTo(ch, chapters[ch].steps.indexOfFirst { it.id == "bass_do" })
         idle()
         assertFalse(TutoHints.refocusAfterFold)
+        // The panel is at the bottom of the screen, open (in landscape, beside the screen, nothing folds over the roll).
+        TutoHints.panelTop = 900f
         c.doIt()
         idle(300)
         assertNotNull("« Y aller » goes to the roll", goes.lastOrNull()?.notes)
         assertTrue("« Y aller » to the roll asks it again once the panel has folded", TutoHints.refocusAfterFold)
+    }
+
+    private fun move(top: Float, ms: Long) {
+        compose.runOnUiThread { TutoHints.panelTop = top; androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications() }
+        compose.mainClock.advanceTimeBy(ms)
     }
 
     @Test
@@ -87,17 +94,14 @@ class TutoRestesRollRefocusTest {
         val before = TutoHints.focus
         TutoHints.refocusAfterFold = true
         // The panel folds over a few frames: the asking waits for it to settle.
-        TutoHints.panelTop = 1200f
-        compose.mainClock.advanceTimeBy(100)
-        TutoHints.panelTop = 1500f
-        compose.mainClock.advanceTimeBy(100)
+        move(1200f, 100)
+        move(1500f, 100)
         assertEquals("not while the panel still moves", before, TutoHints.focus)
         compose.mainClock.advanceTimeBy(600)
         assertEquals("the settled fold asks the roll once", before + 1, TutoHints.focus)
         assertFalse(TutoHints.refocusAfterFold)
         // Unarmed, a later move of the panel asks nothing.
-        TutoHints.panelTop = 1000f
-        compose.mainClock.advanceTimeBy(800)
+        move(1000f, 800)
         assertEquals(before + 1, TutoHints.focus)
     }
 }

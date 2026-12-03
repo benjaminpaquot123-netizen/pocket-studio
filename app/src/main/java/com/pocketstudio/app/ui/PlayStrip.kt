@@ -365,7 +365,16 @@ private fun PositionLabel(ui: PlayStripUi, actions: PlayStripActions, modifier: 
                     if (pos.next != null) Text(
                         tr("%s : ensuite", pos.next), style = MaterialTheme.typography.labelMedium.copy(lineHeight = 16.sp), color = Neon.Amber,
                         maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.testTag("top_position_next"),
-                    ) else BarsFitting(pos.bar, pos.bars, color)
+                    ) else if (pos.loop) {
+                        // C12 (tour 13, compo simple, screen 109): ▶ « cette partie » looped with only a small icon to say it.
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                tr("en boucle"), style = MaterialTheme.typography.labelSmall, color = color, maxLines = 1, softWrap = false,
+                                modifier = Modifier.padding(end = 4.dp).testTag("top_position_loop_word"),
+                            )
+                            Box(Modifier.weight(1f, fill = false)) { BarsFitting(pos.bar, pos.bars, color) }
+                        }
+                    } else BarsFitting(pos.bar, pos.bars, color)
                 }
                 if (pickable && arrow) Icon(Icons.Filled.ArrowDropDown, contentDescription = null, tint = color, modifier = Modifier.size(18.dp))
             }

@@ -22,6 +22,7 @@ its list of classes in one JVM, as before; the job « Build, unit tests, screens
 import argparse
 import re
 import glob
+import io
 import json
 import os
 import shutil
@@ -34,6 +35,9 @@ import xml.etree.ElementTree as ET
 DEFAULT_SECONDS = 3.0   # a class the durations file does not know yet (the median class takes about 1 s)
 JUNIT_TEST = b"Lorg/junit/Test;"
 XML_DIR = "app/build/test-results/testDebugUnitTest"
+# Shard 1 also runs :project-model:test (ci.yml); its JUnit XML is uploaded beside the app's (CI 658, 708, 715, 717, 839:
+# a red model test failed the shard while the check said « 0 rouge(s) »).
+MODEL_XML_DIR = "project-model/build/test-results/test"
 HTML_DIR = "app/build/reports/tests/testDebugUnitTest"
 ROBO_RESULTS = "app/build/test-results/roborazzi/debug"
 ROBO_REPORTS = "app/build/reports/roborazzi/debug"
@@ -392,6 +396,10 @@ def cmd_check(args):
                 problems.append(f"shard {k}/{n}: {cls} ran here but belongs to another shard")
         for cls in seen_here:
             ran.setdefault(cls, []).append(k)
+        # :project-model:test (shard 1 only): its tests and reds count, its classes are not the app's (no plan for them).
+        for _name, t, s, r, sec, _ig in read_suites(os.path.join(d, MODEL_XML_DIR)):
+            tests, skipped, seconds = tests + t, skipped + s, seconds + sec
+            red.extend((test, message, k) for test, message in r)
         expected_path = os.path.join(plan, "expected.txt")
         for cls in (lines_of(expected_path) if os.path.exists(expected_path) else []):
             if cls not in seen_here:
@@ -439,6 +447,7 @@ def cmd_check(args):
         for d in shard_dirs:
             k = os.path.basename(d)
             copy_tree(os.path.join(d, XML_DIR), os.path.join(args.merge_into, XML_DIR, f"shard-{k}"))
+            copy_tree(os.path.join(d, MODEL_XML_DIR), os.path.join(args.merge_into, MODEL_XML_DIR))
             copy_tree(os.path.join(d, HTML_DIR), os.path.join(args.merge_into, HTML_DIR, f"shard-{k}"))
             copy_tree(os.path.join(d, ROBO_OUTPUTS), os.path.join(args.merge_into, ROBO_OUTPUTS))
             copy_tree(os.path.join(d, ROBO_REPORTS), os.path.join(args.merge_into, ROBO_REPORTS, f"shard-{k}"))
@@ -538,7 +547,7 @@ def cmd_selftest(_args):
             f.write("".join(f"{c}\t{s}\n" for c, s in durations.items()))
 
         def run(tag, lose=None, twice=None, red=None, drop_shard=None, stray=None, skips=None, known=None, ignores=None,
-                known_ignored=None):
+                known_ignored=None, model_red=None):
             base = os.path.join(tmp, tag)
             for k in (1, 2, 3):
                 if k == drop_shard:
@@ -552,6 +561,8 @@ def cmd_selftest(_args):
                             ignore=(ignores or {}).get(cls, 0))
                 if k == 1:
                     xml(os.path.join(d, XML_DIR), "Gradle-Test-Run", tests=1, name="Gradle Test Run :app:testDebugUnitTest")
+                    # Shard 1 also runs :project-model:test (ci.yml): its results are in a folder of their own.
+                    xml(os.path.join(d, MODEL_XML_DIR), "com.m.ModelTest", red=model_red is not None)
                 if twice and twice not in lines_of(os.path.join(d, PLAN_DIR, "classes.txt")):
                     xml(os.path.join(d, XML_DIR), twice)
                 if stray and k == 2:
@@ -580,6 +591,13 @@ def cmd_selftest(_args):
             expect("check: a class that left no result is seen", run("lost", lose="com.x.T07Test")[0] == 1)
             expect("check: a class run in two shards is seen", run("twice", twice="com.x.T03Test")[0] == 1)
             expect("check: a red test is seen", run("red", red="com.x.T11Test")[0] == 1)
+            real_stdout_2, sys.stdout = sys.stdout, io.StringIO()
+            try:
+                model_code = run("model-red", model_red=True)[0]
+            finally:
+                model_out, sys.stdout = sys.stdout.getvalue(), real_stdout_2
+            expect("check: a red test of :project-model:test (shard 1) is counted and named (CI 658, 708, 715, 717, 839)",
+                   model_code == 1 and "1 rouge(s)" in model_out and "ROUGE com.m.ModelTest#last (shard 1/3)" in model_out)
             expect("check: a missing shard is seen", run("drop", drop_shard=2)[0] == 1)
             expect("check: shards that saw different classes are seen", run("stray", stray="com.x.NewTest")[0] == 1)
             expect("check: a skipped test outside the known list is refused",

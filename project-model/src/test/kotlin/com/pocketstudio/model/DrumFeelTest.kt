@@ -135,12 +135,12 @@ class DrumFeelTest {
 
     @Test
     fun theStudioVoicesOnTheirPads() {
-        // Afrobeats' kick lost in its Post-refrain (song bench): its studio kick 1 dB up, within the kit's ±1 dB.
-        assertTrue("afrobeats" !in StudioDrums.FREE_KICKS)
+        // Lot KICK-STYLES: the kick lifted these mixes by less than 4 dB; they now play the free kick, louder.
+        for (id in listOf("afrobeats", "deep_house", "gabber", "liquid_dnb")) assertTrue(id, id in StudioDrums.FREE_KICKS)
         // Benjamin, 2026-12-01, after the before/after MP3s: minimal and jungle keep their studio kick.
         assertTrue("minimal" !in StudioDrums.FREE_KICKS)
         assertTrue("jungle" !in StudioDrums.FREE_KICKS)
-        assertEquals(7, StudioDrums.FREE_KICKS.size)
+        assertEquals(11, StudioDrums.FREE_KICKS.size)
         assertEquals(1f, WizardMix.kickTrimDb(style("afrobeats")), 1e-6f)
         assertEquals(0f, WizardMix.kickTrimDb(style("reggaeton")), 1e-6f)
         for ((s, p) in songs) {

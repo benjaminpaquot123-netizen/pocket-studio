@@ -113,6 +113,8 @@ object StudioDrums {
      * in the mix than the studio kick and never rises again after its hit. The gains keep each song's level
      * (and its limiter's work) as with the studio kick. Minimal and jungle keep their studio kick (Benjamin,
      * 2026-12-01, after the before/after MP3s); bd_ada stays in the engine, unused by the styles.
+     * Lot KICK-STYLES: deep house, gabber, afrobeats and liquid drum & bass take it louder (their kick lifted
+     * the mix 2.3 to 2.8 dB, under 4): the studio, hard or kit kick stayed under their bass and chords.
      */
     val FREE_KICKS: Map<String, FreeKick> = run {
         val x0x = { g: Float -> FreeKick(PadVoice.FREE_X0XPROC1, 66f, g) }
@@ -120,6 +122,7 @@ object StudioDrums {
         mapOf(
             "acid_techno" to x0x(0.767f), "detroit" to sdb(0.767f), "dnb" to x0x(0.822f), "dubstep" to x0x(0.724f),
             "retro_techno" to sdb(RETRO_FREE_GAIN), "trance" to x0x(0.851f), "jump_up" to x0x(1f),
+            "deep_house" to x0x(1.35f), "gabber" to x0x(1.3f), "afrobeats" to x0x(1.3f), "liquid_dnb" to x0x(1.4f),
         )
     }
     private const val RETRO_FREE_GAIN = 0.944f
@@ -213,8 +216,13 @@ object StudioDrums {
      * the kit's second kick it replaces; a held bass note sounds longer: a little under the kick).
      * The bench (docs/son/banc/apres-S3-generateur.md) found it at the old bass's loudness in trap,
      * drill and phonk; jersey club's short bass was 4.5 LU softer: its 808 doubles the kick, lower.
+     * Phonk's long, driven 808 buried the kick (one hit lifted the mix 0.09 dB, lot KICK-STYLES): 5 dB lower.
      */
-    fun level808Db(style: Style): Float = if (style.id == "jersey_club") -5f else -1f
+    fun level808Db(style: Style): Float = when (style.id) {
+        "jersey_club" -> -5f
+        "phonk" -> -6f
+        else -> -1f
+    }
 
     /** Lot 2: the kits built in that put [style]'s 808 on its pad, by style id (« Kit ▾ » offers them, nothing to download). */
     val KITS_808 = listOf("trap", "drill")

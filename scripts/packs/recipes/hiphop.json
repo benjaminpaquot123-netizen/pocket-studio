@@ -791,7 +791,7 @@
     "preset": "wide_alive"
    }
   ],
-  "notes": "Drift phonk (the sound most beginners mean): the hook is a pitched TR-808 cowbell melody (the kit's cowbell played across the keys, 'kit:cowbell'; 'Cloche' stands in), short motif in Phrygian, 3-3-2 rhythm, repeated and crunched; it is the signature. The 808 is distorted and slides into the octave ('/'). Chords off by default (a drone harmony). Tempo: 130 as the phonk pack (sources quote 120-140 with a backbeat, à vérifier on Murder in My Mind). Memphis variant: same grid half-time, swing 0.2, chopped pitched-down vocal (vocal_chops pack). 'Kaito Shoma – Scary Garry (2016)' was dropped: its year could not be checked. Modern body (drift phonk: Kordhell, INTERWORLD): the distorted cowbell riff stays the signature, a dark Memphis organ replaces the pad, the 808 is ducked by the kick and the drum bus is driven hard.",
+  "notes": "Drift phonk (the sound most beginners mean): the hook is a pitched TR-808 cowbell melody (the kit's cowbell played across the keys, 'kit:cowbell'; 'Cloche' stands in), short motif in Phrygian, 3-3-2 rhythm, repeated and crunched; it is the signature. The 808 is distorted and slides into the octave ('/'). Chords off by default (a drone harmony). Tempo: 130 as the phonk pack (sources quote 120-140 with a backbeat, à vérifier on Murder in My Mind). Memphis variant: same grid half-time, swing 0.2, chopped pitched-down vocal (vocal_chops pack). 'Kaito Shoma – Scary Garry (2016)' was dropped: its year could not be checked. Modern body (drift phonk: Kordhell, INTERWORLD): the distorted cowbell riff stays the signature, a dark Memphis organ replaces the pad, the 808 is ducked by the kick and the drum bus is driven lightly (0.25, lot KICK-STYLES: harder glued the kick under the 808).",
   "riser": true,
   "counter": {
    "sound": "Cloche FM"
@@ -802,7 +802,7 @@
     "808"
    ],
    "glue_blend": 0.7,
-   "bus_drive": 0.5
+   "bus_drive": 0.25
   }
  },
  {
@@ -1282,7 +1282,8 @@
     "role": "kick",
     "pattern": "X.....X.X.....x.",
     "layers": [
-     "kit:kick2"
+     "kit:kick2",
+     "kit:kick"
     ],
     "source": "afrobeats",
     "tip_fr": "Kick sur le 1, puis un coup décalé juste avant le 3 : c'est ce qui donne l'élan."

@@ -8285,9 +8285,9 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         }
     }.distinctUntilChanged().stateIn(viewModelScope, SharingStarted.WhileSubscribed(1000), false)
 
-    /** Each scene's section name, by scene ("" for its letter alone): the effects box's « Joue dans ». */
-    val sceneLabels: StateFlow<List<String>> = project.map { p -> p.allScenes.map { it.label } }.distinctUntilChanged()
-        .stateIn(viewModelScope, SharingStarted.Eagerly, project.value.allScenes.map { it.label })
+    /** Each scene's section name, by scene ("" for its letter alone), a part out of the song marked: the effects box's « Joue dans ». */
+    val sceneLabels: StateFlow<List<String>> = project.map { p -> com.pocketstudio.app.mixer.playsInLabels(p) }.distinctUntilChanged()
+        .stateIn(viewModelScope, SharingStarted.Eagerly, com.pocketstudio.app.mixer.playsInLabels(project.value))
 
     /** Who reads the meters now: of the screens watching them (the mixer, an effects box), one polls. */
     private var meterPoller: Any? = null

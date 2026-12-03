@@ -52,7 +52,6 @@ import com.pocketstudio.model.Scene
 import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.freeInsertSlot
 import com.pocketstudio.model.matchingFx
-import com.pocketstudio.model.scenesToggled
 import com.pocketstudio.ui.fadingHorizontalScroll
 import kotlin.math.roundToInt
 import com.pocketstudio.model.longFxLimitNotice
@@ -172,7 +171,9 @@ fun InsertChain(ch: Int, inserts: List<Insert>, actions: MixerActions, alsoSet: 
     var added by remember(ch) { mutableIntStateOf(-1) }
     val used = inserts.indices.filter { inserts[it].effect != EffectType.NONE }
     val busy by actions.cpuBusy.collectAsState()
-    val scenes by actions.scenes.collectAsState()
+    val labels by actions.scenes.collectAsState()
+    // C8: only the parts the song plays are offered (a part taken out of the song is not).
+    val scenes = playsInShown(labels)
     // The strip's level, read only where the lights are drawn (it redraws them, 20 times a second).
     val meters = actions.meters.collectAsState()
     val level = remember(ch, meters) { { meterLevel(meters.value.getOrElse(ch) { 0f }) } }
@@ -213,7 +214,8 @@ fun InsertChain(ch: Int, inserts: List<Insert>, actions: MixerActions, alsoSet: 
                 )
             }
             // « Joue dans »: only worth it with several scenes (song sections), or to say it plays nowhere.
-            if (scenes.size > 1 || ins.scenes?.isEmpty() == true) PlaysIn(ch, i, ins, scenes, actions)
+            val nowhere = ins.scenes?.let { s -> s.isEmpty() || (labels.isNotEmpty() && s.none { it in scenes }) } == true
+            if (scenes.size > 1 || nowhere) PlaysIn(ch, i, ins, labels, scenes, nowhere, actions)
             if (open == i) InsertEditor(ch, i, ins, actions)
         }
         if (scenes.size > 1 && used.isNotEmpty()) {
@@ -311,11 +313,24 @@ internal const val OUT_OF_SONG = "\u0000"
  * « Joue dans »'s labels, by scene index: each one's section name ("" for its letter alone), or
  * [OUT_OF_SONG] for a scene the song does not play (a project with no song yet offers them all).
  */
-internal fun playsInLabels(p: com.pocketstudio.model.Project): List<String> =
-    p.allScenes.map { it.label }
+internal fun playsInLabels(p: com.pocketstudio.model.Project): List<String> {
+    val played = p.song.map { it.scene }.toSet()
+    return p.allScenes.mapIndexed { i, s -> if (played.isEmpty() || i in played) s.label else OUT_OF_SONG }
+}
 
 /** The scenes « Joue dans » offers, by index. */
-internal fun playsInShown(labels: List<String>): List<Int> = labels.indices.toList()
+internal fun playsInShown(labels: List<String>): List<Int> = labels.indices.filter { labels[it] != OUT_OF_SONG }
+
+/** [Insert.scenesToggled] over the offered scenes only: all of them picked is « Tout ». */
+private fun Insert.scenesToggledAmong(scene: Int, shown: List<Int>): Set<Int>? {
+    val now = scenes?.filter { it in shown }?.toSet()
+    val next = when {
+        now == null || now.isEmpty() -> setOf(scene)
+        scene in now -> now - scene
+        else -> now + scene
+    }
+    return if (next.isEmpty() || shown.all { it in next }) null else next.sorted().toSet()
+}
 
 /** Around a chip's name: its padding, its light and the gap to it. */
 private val CHIP_CHROME = 64.dp
@@ -329,10 +344,10 @@ private val INSERT_BUTTONS = 192.dp
  * scene change, in the song and in the export alike.
  */
 @Composable
-private fun PlaysIn(ch: Int, slot: Int, ins: Insert, labels: List<String>, actions: MixerActions) {
+private fun PlaysIn(ch: Int, slot: Int, ins: Insert, labels: List<String>, shown: List<Int>, nowhere: Boolean, actions: MixerActions) {
     val colours = pillColors()
-    // No scene left (its only scene was replaced by another one): it is silent, and says so.
-    if (ins.scenes?.isEmpty() == true) {
+    // No scene left (its only scene was replaced by another one, or left the song): it is silent, and says so.
+    if (nowhere) {
         Text(
             tr("Ne joue dans aucune partie : touche une lettre ou « Tout »."),
             style = MaterialTheme.typography.bodySmall, color = Neon.Amber, modifier = Modifier.testTag("fx_scenes_none_${ch}_$slot"),
@@ -348,11 +363,12 @@ private fun PlaysIn(ch: Int, slot: Int, ins: Insert, labels: List<String>, actio
             label = { Text(tr("Tout"), maxLines = 1, softWrap = false) }, colors = colours,
             modifier = Modifier.testTag("fx_scene_${ch}_${slot}_all"),
         )
-        labels.forEachIndexed { i, label ->
+        shown.forEach { i ->
+            val label = labels[i]
             val letter = Scene.NAMES.getOrElse(i) { "?" }
             FilterChip(
                 selected = ins.scenes?.contains(i) == true,
-                onClick = { actions.setInsertScenes(ch, slot, ins.scenesToggled(i, labels.size)) },
+                onClick = { actions.setInsertScenes(ch, slot, ins.scenesToggledAmong(i, shown)) },
                 label = { Text(if (label.isBlank()) letter else "$letter · ${Scene.shownLabel(label)}", maxLines = 1, softWrap = false) },
                 colors = colours, modifier = Modifier.testTag("fx_scene_${ch}_${slot}_$i"),
             )

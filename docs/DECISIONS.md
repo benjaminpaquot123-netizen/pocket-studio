@@ -1770,3 +1770,4 @@
 - 2026-12-03 : lot TUTO-ECRANS à 13,09 $ (> 2 $) : 6 défauts dont un nouveau champ « nom du projet » et un balayage complet du tuto ; garder la taille des lots, le balayage pèse. Retour arrière : lots tuto plus petits.
 - 2026-12-03 : lot SON-STYLES-3 à 17,32 $ (> 2 $) : 9 défauts de son mesurés en direct avec et sans packs, MP3 avant-après ; les lots de son restent chers par l'écoute. Retour arrière : 5 défauts de son au plus par lot.
 - 2026-12-03 : lot STABLE à 8,29 $ (> 2 $), bloqué sans rouge local : les tests instables se rejouent désormais dans leur shard entier, dans l'ordre de la CI (STABLE-2), sinon on ajoute un diagnostic au lieu d'un correctif deviné. Retour arrière : lancer les classes seules.
+- 2026-12-03 : coût TRI-COMPO 3,64 $ (> 2 $) : lecteur-trieur sur 4 rapports longs ; garder ce format (un seul tri par vague), pas de changement de taille. Retour arrière : découper le tri par tour.

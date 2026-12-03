@@ -9666,7 +9666,9 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /** New character, same tuning and volume. */
-    fun randomAcid() = applyAcidSound(SoundLibrary.randomAcid(keep = project.value.acid.sound))
+    /** Lot RESTES, R3 (B4): the bench seeds the acid draw so a replay makes the same song; the app keeps its randomness. */
+    internal var acidRandomForTest: kotlin.random.Random? = null
+    fun randomAcid() = applyAcidSound(SoundLibrary.randomAcid(acidRandomForTest ?: kotlin.random.Random.Default, keep = project.value.acid.sound))
 
     private fun pushSynth(patch: SynthPatch, id: Int = track) {
         if (!NativeEngine.isAvailable) return

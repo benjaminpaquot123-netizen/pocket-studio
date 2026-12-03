@@ -111,6 +111,20 @@ class BodyHeardTest {
     }
 
     @Test
+    fun theJungleBreakSitsUnderItsKick() {
+        // Lot SON-NIVEAUX: jungle's break loop at LOOP_DB covered its studio kick (punch 2.96 dB): it sits lower, the
+        // other styles' loops keep LOOP_DB.
+        val jungle = StarterWizard.style("jungle")!!
+        val db = assertNotNull_(jungle.loop?.db, "jungle's loop has its own level")
+        assertTrue("under LOOP_DB", db <= StarterWizard.LOOP_DB - 4f)
+        for (s in STYLE_RECIPES) if (s.id != "jungle") assertEquals(s.id, null, s.loop?.db)
+        val p = build(trap().copy(loop = StarterWizard.LoopSpec("p", "l.wav", bars = 4, db = db)),
+            StarterWizard.Extras(loop = StarterWizard.LoopSound("loop.wav", "Loop", 3.0, 90.0)))
+        val t = p.audioTracks.single { it.name == StarterWizard.LOOP_TRACK }
+        assertEquals(WizardMix.fader(db), p.mixer.channels[AudioTrack.mixerChannel(t.id)].volume, 1e-6f)
+    }
+
+    @Test
     fun theVocalChopIsPlayed() {
         val chop = StarterWizard.PartSound("Chop", sampled = SampledPatch(file = "chop.wav", name = "Chop", root = 62f))
         val style = trap().copy(vocal = StarterWizard.Vocal.Stab)

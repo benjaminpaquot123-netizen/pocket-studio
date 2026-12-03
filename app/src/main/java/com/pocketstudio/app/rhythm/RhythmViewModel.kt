@@ -9778,7 +9778,10 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             }
         }
         partLoopRow = -1
-        if (_loopPart.value) {
+        // CS-9 is « ▶ cette partie »'s alone: the general ▶ (Remix, Rythme…) with « ⟳ Partie » on still loops the scene.
+        val wholeRow = partPlayAsked
+        partPlayAsked = false
+        if (_loopPart.value && wholeRow) {
             val row = longPartRow()
             if (row >= 0) {
                 playStartsForTest?.add("part ${project.value.scene} row $row")
@@ -9808,8 +9811,13 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             return
         }
         setLoopPart(true)
+        partPlayAsked = true
         togglePlay()
+        partPlayAsked = false
     }
+
+    /** Set by [togglePart] for the start it asks: only « ▶ cette partie » plays a long part's whole song row (CS-9). */
+    private var partPlayAsked = false
 
     /**
      * « ▶ le morceau »: the song, from where ▶ starts it (« Jouer depuis… »; « ⟳ Partie » off). Playing it, a touch

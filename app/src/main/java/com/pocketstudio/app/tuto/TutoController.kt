@@ -355,6 +355,7 @@ class TutoController(
         val s = c.steps.getOrNull(step) ?: return
         save(u.progress.copy(current = s.id))
         _ui.value = _ui.value?.copy(atEnd = false)
+        TutoHints.arrivals++
         // Tour 11, B2 (seat Bd, « ir até lá »): the step chosen became current and the screen stayed where it was (on
         // Partager, then the Mélodie's notes): its place is shown, its track's next dotted note brought into view.
         goFor(s, project.value, spot = false)?.let { _goes.tryEmit(it) }

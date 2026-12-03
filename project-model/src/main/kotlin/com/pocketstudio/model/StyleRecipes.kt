@@ -1035,7 +1035,7 @@ internal val STYLE_RECIPES: List<Style> = listOf(
         breakWith = Layers(setOf(Role.Hat), setOf(Part.Pad, Part.Lead)),
         riser = true,
         rewind = true,
-        loop = StarterWizard.LoopSpec("sel_dnb", "break", bars = 4),
+        loop = StarterWizard.LoopSpec("sel_dnb", "break", bars = 4, db = -12.0f),
     ),
     Style(
         "jump_up", "Jump up DnB", "Bass music", 174.0,

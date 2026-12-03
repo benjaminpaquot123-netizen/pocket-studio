@@ -3218,9 +3218,24 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         _loopPart.value = on
         if (!on) _loopArmedBySelf.value = false
         keepListenChoice()
+        val rowLooped = !on && partLoopRow >= 0
+        if (!on) partLoopRow = -1
         if (!NativeEngine.isAvailable || !_transport.value.playing) return
+        // CS-9: the song row looped goes on, the song follows it at the row's end.
+        if (rowLooped && songPlaying()) {
+            stageSongPart()
+            return
+        }
         val song = project.value.song
-        if (on && songPlaying()) {
+        // CS-9: the song row playing is the part shown and lasts longer than its scene: that row loops, whole.
+        val rowNow = _sessionUi.value.songIndex
+        if (on && songPlaying() && _sessionUi.value.removed == null && rowNow in song.indices && song[rowNow].scene == project.value.scene &&
+            project.value.partSteps(song[rowNow]) > project.value.sceneSteps(project.value.scene)
+        ) {
+            partLoopRow = rowNow
+            _sessionUi.value = _sessionUi.value.copy(queued = -1)
+            stageSongPart()
+        } else if (on && songPlaying()) {
             endSongFollow()
         } else if (!on && song.isNotEmpty() && _sessionUi.value.songIndex < 0) {
             val heard = heardScene ?: project.value.scene
@@ -3782,7 +3797,24 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     val songLoop: StateFlow<IntRange?> = _songLoop.asStateFlow()
 
     /** The loop if it still fits the song (parts removed since: none). */
-    private fun loopNow(): IntRange? = _songLoop.value?.takeIf { !it.isEmpty() && it.first >= 0 && it.last < project.value.song.size }
+    private fun loopNow(): IntRange? {
+        partLoopRow.takeIf { _loopPart.value && it in project.value.song.indices }?.let { return it..it }
+        return _songLoop.value?.takeIf { !it.isEmpty() && it.first >= 0 && it.last < project.value.song.size }
+    }
+
+    /**
+     * Lot UI-RESTES, CS-9: the song row « ▶ cette partie » loops when that part lasts longer than its scene (a
+     * Couplet of 16 bars on a scene of 8): the row plays as the song has it, its whole length, over and over.
+     * -1: the scene loops on its own. Only while « ⟳ Partie » is on.
+     */
+    private var partLoopRow = -1
+
+    /** The song row of the scene open that lasts longer than the scene (the one ▶ starts from first), else -1. */
+    private fun longPartRow(): Int {
+        val p = project.value
+        val rows = p.song.indices.filter { p.song[it].scene == p.scene && p.partSteps(p.song[it]) > p.sceneSteps(p.scene) }
+        return rows.firstOrNull { it == _playFrom.value } ?: rows.firstOrNull() ?: -1
+    }
 
     /** Loops the song over parts [range] (null: plays on to the end again); the part that comes next follows at once. */
     fun setSongLoop(range: IntRange?) {
@@ -9742,6 +9774,18 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             if (NativeEngine.isAvailable) {
                 playSongFrom(from, countInBars)
                 return
+            }
+        }
+        partLoopRow = -1
+        if (_loopPart.value) {
+            val row = longPartRow()
+            if (row >= 0) {
+                playStartsForTest?.add("part ${project.value.scene} row $row")
+                if (NativeEngine.isAvailable) {
+                    partLoopRow = row
+                    playSongFrom(row, countInBars)
+                    return
+                }
             }
         }
         if (!listensToSong) playStartsForTest?.add("part ${project.value.scene}")

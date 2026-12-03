@@ -18,3 +18,5 @@ Branche `eq/ui-restes`, partie de `ccr-80af1a1b-mn0wec` (050b784d9).
 Capture regardée en entier : `app/screenshots/share_sheet.png` (puce « Désactivée » à côté de Club).
 
 Relecture neuve (sous-agent) : rien de grave. Corrigé : `partLoopRow` remis à -1 quand « ⟳ Partie » s'éteint. Notés mineurs : `createEmpty` sans test du projet créé (style, tempo) ; `Tour9L8ShareWordsTest` cherche « 23 » dans tout l'écran.
+
+Self-test du banc vert sur ce6d31ee : 382 verts, 0 rouge (avant le retrait de P-g12 : 2 rouges de renommage, cause prouvée). shards selftest et policy verts.

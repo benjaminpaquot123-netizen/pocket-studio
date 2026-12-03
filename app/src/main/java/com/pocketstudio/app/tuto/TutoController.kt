@@ -355,6 +355,7 @@ class TutoController(
         val s = c.steps.getOrNull(step) ?: return
         save(u.progress.copy(current = s.id))
         _ui.value = _ui.value?.copy(atEnd = false)
+        TutoHints.arrivals++
         // Tour 11, B2 (seat Bd, « ir até lá »): the step chosen became current and the screen stayed where it was (on
         // Partager, then the Mélodie's notes): its place is shown, its track's next dotted note brought into view.
         goFor(s, project.value, spot = false)?.let { _goes.tryEmit(it) }
@@ -651,6 +652,8 @@ class TutoController(
     fun doIt() {
         val u = _ui.value ?: return
         val go = goFor(u.current, project.value, spot = true)
+        // Lot TUTO-RESTES, S-g18: the panel folds below and the page moves; the roll is asked again once it settles.
+        if (go?.notes != null && u.open && TutoHints.panelTop != Float.MAX_VALUE) TutoHints.refocusAfterFold = true
         go?.let { _goes.tryEmit(it) }
         // Tour 9, F033: it takes the user there and leaves the gesture to them (it made the send, the insert or the
         // curve itself and the step ticked with nothing done); « Montre-moi » shows it, the user does it.

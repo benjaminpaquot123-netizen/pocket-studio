@@ -19,6 +19,5 @@
   "Le .zip est prêt : %s. Mais la copie dans Documents n'a pas pu se faire : garde-le depuis le menu de partage.": ".zip 已准备好：%s。但复制到“文档”失败了：请从分享菜单中保存。",
   "comme la musique en streaming (−14 LUFS, le niveau de Spotify et YouTube)": "与流媒体音乐相当（−14 LUFS，Spotify 和 YouTube 的音量）",
   "le volume habituel de ton style": "你的风格的常用音量",
-  "Mesuré pendant l'écoute : %s LUFS · crête %s dBTP": "试听时测得：%s LUFS · 峰值 %s dBTP",
-  "(avec les reprises : %d)": "（含重复：%d）"
+  "Mesuré pendant l'écoute : %s LUFS · crête %s dBTP": "试听时测得：%s LUFS · 峰值 %s dBTP"
 }

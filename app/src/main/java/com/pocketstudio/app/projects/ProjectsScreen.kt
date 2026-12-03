@@ -84,6 +84,8 @@ class ProjectsActions(
     val open: (ProjectInfo) -> Unit = {},
     /** Index in the starters list. */
     val create: (Int) -> Unit = {},
+    /** Lot UI-RESTES, CS-G2: an empty project with that style (its id; null: none). Null: the empty starter of [create]. */
+    val createEmpty: ((String?) -> Unit)? = null,
     /** The beginner's step-by-step assistant. */
     val wizard: () -> Unit = {},
     /** « J'apprends »: an empty project with the tutorial of that style and level. */

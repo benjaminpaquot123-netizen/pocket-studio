@@ -53,10 +53,12 @@ class Tour9L8ShareWordsTest {
 
     @Test
     fun theSongsRowsAreSaidBesideItsParts() {
-        compose.setContent { PocketStudioTheme { ShareSheetContent(ShareSheetUi("Mon tube", 180, parts = 6, rows = 11, checks = emptyList()), ShareSheetActions()) } }
+        // Lot UI-RESTES, CS-8 (tour 13): « 23 » here, 6 parts elsewhere. The parts are counted the same way on every
+        // screen (distinct parts); the song's rows (a part played again counts again) are no longer said as a number.
+        compose.setContent { PocketStudioTheme { ShareSheetContent(ShareSheetUi("Mon tube", 180, parts = 6, rows = 23, checks = emptyList()), ShareSheetActions()) } }
         val said = allText()
         assertTrue(said, said.contains("6 parties"))
-        assertTrue("the 11 rows the home counts are not said: $said", said.contains("11"))
+        assertFalse("the 23 rows are said as a second count of parts: $said", said.contains("23"))
     }
 
     @Test
@@ -122,7 +124,6 @@ class Tour9L8ShareWordsTest {
             "comme la musique en streaming (−14 LUFS, le niveau de Spotify et YouTube)",
             "le volume habituel de ton style",
             "Mesuré pendant l'écoute : %s LUFS · crête %s dBTP",
-            "(avec les reprises : %d)",
             "Renommer aussi le morceau",
         )
         Lang.entries.filter { it != Lang.FR }.forEach { lang ->

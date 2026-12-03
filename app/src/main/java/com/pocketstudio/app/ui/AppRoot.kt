@@ -817,6 +817,7 @@ fun AppRoot() {
                         choose = libraryVm::choose,
                         setMood = libraryVm::setMood,
                         setShort = libraryVm::setShort,
+                        setMedium = libraryVm::setMedium,
                         setPartEnabled = libraryVm::setPartEnabled,
                         setAcidEnabled = libraryVm::setAcidEnabled,
                         acidTap = libraryVm::acidTapStep,
@@ -950,6 +951,11 @@ fun AppRoot() {
                         resume = { showProjects = false; projectsNewOnly = false; tab = OpeningTab.of(rhythmVm.project.value); launch.settled(); resumedFromProjects = true },
                         open = { openProject(it.id) },
                         create = { i -> projectsVm.create(PROJECT_STARTERS[i].second()) { id -> openProject(id) } },
+                        createEmpty = { styleId ->
+                            val style = styleId?.let(com.pocketstudio.model.StarterWizard::style)
+                            val empty = Project(name = "").let { p -> if (style == null) p else p.copy(style = style.id, tempoBpm = style.bpm) }
+                            projectsVm.create(empty) { id -> openProject(id) }
+                        },
                         wizard = {
                             rhythmVm.stop()
                             libraryVm.openWizard()

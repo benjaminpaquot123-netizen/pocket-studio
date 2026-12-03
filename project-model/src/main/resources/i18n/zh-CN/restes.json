@@ -55,5 +55,8 @@
   "Drop : %1$s LUFS au lieu de %2$s : plus fort, le son s'écraserait.": "高潮：%1$s LUFS，而不是 %2$s：再响，声音就会被压扁。",
   "Le master s'arrête avant d'écraser les coups : le morceau garde son punch, un peu moins fort que la cible.": "母带在压扁打击声之前就停下：曲子保留冲击力，只比目标稍微小一点。",
   "Gros pads": "大打击垫",
-  "Projets retrouvés dans la sauvegarde du téléphone : %d. Leurs sons n'y étaient pas : choisis-les à nouveau sur les pads et les pistes.": "从手机备份中找回的项目：%d 个。其中没有声音：请在打击垫和音轨上重新选择。"
+  "Projets retrouvés dans la sauvegarde du téléphone : %d. Leurs sons n'y étaient pas : choisis-les à nouveau sur les pads et les pistes.": "从手机备份中找回的项目：%d 个。其中没有声音：请在打击垫和音轨上重新选择。",
+  "Sans style": "无风格",
+  "Style du morceau vide : %s ▾": "空歌曲风格：%s ▾",
+  "Toutes les parties, sans les longues reprises : un titre d'environ 3 minutes.": "所有段落，没有长重复：一首约 3 分钟的曲子。"
 }

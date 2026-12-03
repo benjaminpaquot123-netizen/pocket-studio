@@ -19,6 +19,5 @@
   "Le .zip est prêt : %s. Mais la copie dans Documents n'a pas pu se faire : garde-le depuis le menu de partage.": "ملف .zip جاهز: %s. لكن تعذّر نسخه إلى المستندات: احفظه من قائمة المشاركة.",
   "comme la musique en streaming (−14 LUFS, le niveau de Spotify et YouTube)": "مثل موسيقى البث (−14 LUFS، مستوى Spotify وYouTube)",
   "le volume habituel de ton style": "مستوى الصوت المعتاد لأسلوبك",
-  "Mesuré pendant l'écoute : %s LUFS · crête %s dBTP": "قِيس أثناء الاستماع: %s LUFS · الذروة %s dBTP",
-  "(avec les reprises : %d)": "(مع التكرارات: %d)"
+  "Mesuré pendant l'écoute : %s LUFS · crête %s dBTP": "قِيس أثناء الاستماع: %s LUFS · الذروة %s dBTP"
 }

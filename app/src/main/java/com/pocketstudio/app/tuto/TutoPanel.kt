@@ -217,6 +217,11 @@ object TutoHints {
      * leaves their rows room (replay t6-ha19-cases-panneau: at 100 % the first row was cut under the open panel).
      */
     var gridInSight by mutableStateOf(false)
+    /**
+     * Lot TUTO-RESTES (sweep, techno ch. 3): a step chosen again from « Chapitres » is an arrival on it; the panel
+     * squeezed over its cells, then unfolded by « Déplier », squeezes again (counted by [TutoController.goTo]).
+     */
+    var arrivals by mutableIntStateOf(0)
     /** « Régler le son de la piste ↓ » is on the screen (the notes page): a step on the track's sound reveals it, the panel leaves it room. */
     var soundButtonInSight by mutableStateOf(false)
     /** Tour 11, G1: the piano roll with dotted notes to touch is on the screen: the panel leaves their rows room. */
@@ -240,6 +245,11 @@ object TutoHints {
     var copyInSight by mutableIntStateOf(0)
     /** The top of the tutorial's panel in the window (no panel, or beside the screen in landscape: none). */
     var panelTop by androidx.compose.runtime.mutableFloatStateOf(Float.MAX_VALUE)
+    /**
+     * Lot TUTO-RESTES, S-g18: « Y aller » took the user to the piano roll and folds the panel; once the panel (and the
+     * page under it) has settled, [TutoRefocusAfterFold] asks the roll for the dotted notes again ([focus]).
+     */
+    var refocusAfterFold = false
 
     /**
      * Every field back to its default. A test that drove a real screen (the piano roll, the grid) leaves these set;
@@ -250,9 +260,24 @@ object TutoHints {
     fun reset() {
         swing = null; cells = null; longPress = emptySet(); notes = null; acid = null; fading = null; send = null; focus = 0; focusSeen = 0; focusTouched = -1; demo = false
         erase = null; knobs = emptySet(); strip = null; sendNote = null; active = false; ticked = 0; banner = null; gridInSight = false; soundButtonInSight = false; rollInSight = false
-        step = null; copy = null; page = null; copyOnGrid = false; copyInSight = 0; panelTop = Float.MAX_VALUE
+        step = null; copy = null; page = null; copyOnGrid = false; copyInSight = 0; panelTop = Float.MAX_VALUE; refocusAfterFold = false
     }
 }
+
+/** Lot TUTO-RESTES, S-g18: armed by « Y aller » ([TutoHints.refocusAfterFold]); see [TutoHints.panelTop]. */
+@Composable
+fun TutoRefocusAfterFold() {
+    val top = TutoHints.panelTop
+    androidx.compose.runtime.LaunchedEffect(top) {
+        if (!TutoHints.refocusAfterFold) return@LaunchedEffect
+        // Each move of the panel starts the wait again: the roll is asked once the fold (and the page) has settled.
+        kotlinx.coroutines.delay(REFOCUS_SETTLE_MS)
+        TutoHints.refocusAfterFold = false
+        TutoHints.focus++
+    }
+}
+
+private const val REFOCUS_SETTLE_MS = 350L
 
 /**
  * Tour 11, N6: the modifier of a screen's own « Copier » for the copy step: counted in [TutoHints.copyInSight] while it
@@ -668,6 +693,7 @@ fun TutoPanel(
     /** Tour 11, P055: the style's kit left off the pads for good ([TutoKit.away]): the ready step does not say it is loaded. */
     kitAway: Boolean = false,
 ) {
+    TutoRefocusAfterFold()
     // Tour 11, N6: the screen's own « Copier » is the one to touch; the panel shows no copy button beside it.
     val copyOnScreen = ui.need is TutoNeed.Copy && TutoHints.copyInSight > 0
     @Suppress("NAME_SHADOWING")
@@ -730,7 +756,7 @@ fun TutoPanel(
     // « Lire la suite »); 3, it shows its compact row, « Déplier » there gives it whole. Read on (« Lire la suite »), it
     // starts again whole and sheds nothing: the instruction and the kit offer are read whole (Tour 7 D14).
     // « Déplier » ([cellLetOpen]) or another room (a rotation, a foldable opened) starts it again whole.
-    var cellLetOpen by remember(step.id, ui.progress.level) { mutableStateOf(false) }
+    var cellLetOpen by remember(step.id, ui.progress.level, TutoHints.arrivals) { mutableStateOf(false) }
     var cellShed by remember(step.id, ui.open, ui.progress.level, readAll, cellLetOpen, room, ceiling) { mutableIntStateOf(0) }
     // Tour 9 (portal, L13): the kit offer pinned under the words raises the panel's cap on every step (F016: the map's
     // steps only), by its height and what the instruction's line and a half still lacks ([kitMissing]).

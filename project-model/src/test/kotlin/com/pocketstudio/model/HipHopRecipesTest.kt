@@ -120,4 +120,26 @@ class HipHopRecipesTest {
     fun hipHopComesInBenjaminsOrder() {
         assertEquals(listOf("trap", "drill", "phonk", "boom_bap", "grime", "jersey_club", "lofi"), StarterWizard.stylesOf("Hip-hop").map { it.id })
     }
+
+    /** The tracks and drum lines that sound together in the busiest scene of [id]'s one-touch song whose label starts with [label]. */
+    private fun busiest(id: String, label: String): Int {
+        val s = style(id)
+        val p = StarterWizard.build(s, s.lines.filter { !it.off }.associate { it.role to null }, s.melody.mood,
+            StarterWizard.defaultParts(s).associateWith { StarterWizard.soundsFor(it, s).first() })
+        return p.allScenes.filter { it.label.startsWith(label) }.maxOf { sc ->
+            sc.drums.lanes.count { lane -> lane.hits.keys.any { it < sc.drums.steps } } +
+                sc.trackNotes.values.count { it.notes.isNotEmpty() } + (if (sc.synthNotes.notes.isNotEmpty()) 1 else 0) +
+                (if (sc.acid.length > 0 && sc.acid.steps.take(sc.acid.length).any { it.gate }) 1 else 0)
+        }
+    }
+
+    @Test
+    fun theJungleDropBreathes() {
+        // Benjamin (2026-12-02): « trop d'instru, pas très beau ». Before: 13 at once in the first Drop (lot SON-STYLES-3).
+        val drop = busiest("jungle", "Drop")
+        assertTrue("jungle Drop plays $drop at once", drop <= 10)
+        // The parts come in one after another: the Groove plays less than the Drop (the bass waits for it).
+        val groove = busiest("jungle", "Groove")
+        assertTrue("jungle Groove $groove vs Drop $drop", groove < drop)
+    }
 }

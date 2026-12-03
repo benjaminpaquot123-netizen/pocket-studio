@@ -774,7 +774,8 @@ private fun SnapColumn(modifier: Modifier, gap: androidx.compose.ui.unit.Dp, onS
 private fun SimpleTargetPicker(pick: com.pocketstudio.app.mixer.TargetPick, choose: (com.pocketstudio.model.TargetChoice) -> Unit, enabled: Boolean) {
     // Bench replay after its « ? » came (screen 8): a row of its own for the words and the « ? » (48 dp), then the chips
     // on two rows, did not fit above the pinned row on a phone, and the page opened without « Streaming » and « Club ».
-    // One flowing block instead: the words, the chips (« Désactivée » only when it is the target), the « ? ».
+    // One flowing block instead: the words, the chips, the « ? ». Lot UI-RESTES, P-g15: « Désactivée » is always
+    // offered, so the limiter is cut from any preset (Club included), not only when it already is the target.
     FlowRow(
         Modifier.layoutId(WHOLE_LINE).testTag("share_target"), itemVerticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -782,7 +783,6 @@ private fun SimpleTargetPicker(pick: com.pocketstudio.app.mixer.TargetPick, choo
         Text(tr("Volume visé"), style = MaterialTheme.typography.bodyMedium)
         // The common choices, in the same order as Pro, with plain names (« Club », « Streaming »), no LUFS.
         com.pocketstudio.app.mixer.quickTargets(pick.choice)
-            .filter { it != com.pocketstudio.model.TargetChoice.OFF || it == pick.choice }
             .forEach { c ->
                 FilterChip(
                     selected = pick.choice == c, onClick = { if (c != pick.choice) choose(c) }, enabled = enabled,

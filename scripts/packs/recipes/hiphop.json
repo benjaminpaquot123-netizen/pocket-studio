@@ -802,7 +802,7 @@
     "808"
    ],
    "glue_blend": 0.7,
-   "bus_drive": 0.5
+   "bus_drive": 0.25
   }
  },
  {
@@ -1282,7 +1282,8 @@
     "role": "kick",
     "pattern": "X.....X.X.....x.",
     "layers": [
-     "kit:kick2"
+     "kit:kick2",
+     "kit:kick"
     ],
     "source": "afrobeats",
     "tip_fr": "Kick sur le 1, puis un coup décalé juste avant le 3 : c'est ce qui donne l'élan."

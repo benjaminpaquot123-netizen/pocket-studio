@@ -213,8 +213,13 @@ object StudioDrums {
      * the kit's second kick it replaces; a held bass note sounds longer: a little under the kick).
      * The bench (docs/son/banc/apres-S3-generateur.md) found it at the old bass's loudness in trap,
      * drill and phonk; jersey club's short bass was 4.5 LU softer: its 808 doubles the kick, lower.
+     * Phonk's long, driven 808 buried the kick (one hit lifted the mix 0.09 dB, lot KICK-STYLES): 5 dB lower.
      */
-    fun level808Db(style: Style): Float = if (style.id == "jersey_club") -5f else -1f
+    fun level808Db(style: Style): Float = when (style.id) {
+        "jersey_club" -> -5f
+        "phonk" -> -6f
+        else -> -1f
+    }
 
     /** Lot 2: the kits built in that put [style]'s 808 on its pad, by style id (« Kit ▾ » offers them, nothing to download). */
     val KITS_808 = listOf("trap", "drill")

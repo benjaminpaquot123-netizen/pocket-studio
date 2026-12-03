@@ -198,6 +198,7 @@
   "drums": [
    {
     "role": "kick",
+    "layers": ["kit:kick"],
     "pattern": "X...X...X...X...",
     "source": "tr909",
     "tip_fr": "Une grosse caisse ronde sur chaque temps, présente mais jamais agressive."

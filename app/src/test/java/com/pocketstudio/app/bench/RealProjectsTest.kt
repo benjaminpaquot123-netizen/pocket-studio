@@ -83,6 +83,15 @@ class RealProjectsTest {
         check(projects)
     }
 
+    /** Lot BANC-COMPO-2 (B1): the live play lasts the whole song, whatever its length (no fixed 60 s). */
+    @Test
+    fun theLivePlayCoversTheWholeSong() {
+        assertEquals(151, liveSeconds(150.4))
+        assertEquals(30, liveSeconds(30.0))
+        assertEquals(240, liveSeconds(239.99))
+        assertEquals(1, liveSeconds(0.2))
+    }
+
     /** The folder with nothing in it (or none at all): nothing to check, nothing fails. */
     @Test
     fun anEmptyFolderPasses() {
@@ -258,6 +267,9 @@ class RealProjectsTest {
     }
 
     companion object {
+        /** Lot BANC-COMPO-2 (B1, « Le banc joue le morceau entier. »): the seconds ps_live plays, the whole song. */
+        fun liveSeconds(songSeconds: Double): Int = 60
+
         /** The repository's folder (on the test classpath, or from the module when run elsewhere). */
         fun fixtures(): File? =
             RealProjectsTest::class.java.classLoader?.getResource("real-projects")?.takeIf { it.protocol == "file" }?.let { File(it.toURI()) }

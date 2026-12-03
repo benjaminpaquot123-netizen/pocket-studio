@@ -68,4 +68,37 @@ class RestesTest {
         vm.setCourseStyle(null)
         assertEquals(com.pocketstudio.model.LoudnessTargets.DEFAULT_LUFS, vm.targetLufsOf(p)!!, 0f)
     }
+
+    /** R3 (B4): a seat's acid draw is seeded: two runs with the same seed get the same acid sound (« un rejeu refait le même morceau »). */
+    @Test
+    fun r3SeededAcidDrawIsReplayable() {
+        fun draw(): Any {
+            File(app.filesDir, "projects").deleteRecursively()
+            val vm = RhythmViewModel(app)
+            vm.acidRandomForTest = kotlin.random.Random(1)
+            repeat(3) { vm.randomAcid() }
+            return vm.project.value.acid.sound
+        }
+        assertEquals("same seed, same acid", draw(), draw())
+    }
+
+    /** R4 (B7): the bench's M4A (raw 16-bit samples, the shadow muxer's) becomes a file that opens and plays. */
+    @Test
+    fun r4BenchM4aOpensAndPlays() {
+        val dir = kotlin.io.path.createTempDirectory("r4").toFile()
+        val m4a = File(dir, "morceau.m4a")
+        val rate = 48_000
+        val pcm = java.nio.ByteBuffer.allocate(rate * 2 * 2).order(java.nio.ByteOrder.LITTLE_ENDIAN)
+        for (k in 0 until rate) { val v = (8000 * kotlin.math.sin(k * 2 * Math.PI * 440 / rate)).toInt().toShort(); pcm.putShort(v).putShort(v) }
+        m4a.writeBytes(pcm.array())
+        val made = com.pocketstudio.app.human.HumanTester.readableM4a(m4a, rate, 2)
+        val out = if (made) m4a else File(dir, "morceau.wav")
+        assertTrue("$out written", out.isFile)
+        val script = listOf(File("../scripts/bench/m4a_check.py"), File("scripts/bench/m4a_check.py")).first { it.isFile }
+        val p = ProcessBuilder("python3", script.path, "--readable", out.path).redirectErrorStream(true).start()
+        val said = p.inputStream.bufferedReader().readText()
+        p.waitFor()
+        assertEquals("m4a_check --readable: $said", 0, p.exitValue())
+        dir.deleteRecursively()
+    }
 }

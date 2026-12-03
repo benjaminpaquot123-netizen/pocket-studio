@@ -28,8 +28,26 @@ import kotlin.math.sin
  * for « → Pad », the waveforms), and where the song is while it plays along the project or alone
  * (« Écouter ») follows the bench's clock, as the engine's would.
  */
-internal class BenchEngine(private val renderer: File? = null) : CommandSink {
+internal class BenchEngine(
+    private val renderer: File? = System.getProperty("ps.bench.render")?.takeIf { it.isNotBlank() }?.let(::File),
+) : CommandSink {
     private var next = 1L
+
+    /**
+     * Lot BANC-COMPO-2 (B5): with a renderer (-Pbench.render: ps_render), what the app tells each private engine is
+     * recorded as the phone's engine would get it (its commands, its sounds) and its export is that song rendered by the
+     * engine's own offline renderer, not the stand-in [Voice]. Null without one.
+     */
+    private val recorderDir: File? = renderer?.let { kotlin.io.path.createTempDirectory("bench-render").toFile() }
+    private val recorder: com.pocketstudio.app.bench.RecordingSink? =
+        recorderDir?.let { com.pocketstudio.app.bench.RecordingSink(File(it, "samples"), renderer) }
+
+    /** Each private engine's and each sound's number in [recorder]. */
+    private val recorded = ConcurrentHashMap<Long, Long>()
+    private val recordedSounds = ConcurrentHashMap<Long, Long>()
+
+    /** Said once per engine: without a renderer, its exports are the stand-in tone (« export factice »), never silently. */
+    @Volatile private var saidStandIn = false
 
     /** Renders asked for since this engine was made (tests). */
     @Volatile var renders = 0
@@ -37,6 +55,7 @@ internal class BenchEngine(private val renderer: File? = null) : CommandSink {
 
     override fun post(target: Long, type: Int, value: Float, a: Int, b: Int) {
         if (target != 0L) {
+            recorded[target]?.let { recorder?.post(it, type, value, a, b) }
             // Audit ultra round 2 (n° 8): a private engine's loudness target (NativeEngine.setLoudnessTarget, 0: none),
             // honoured by its render as the native engine's two-pass master does (host test mp_club_and_streaming_exports_differ).
             if (type == CMD_MASTER && a == MASTER_TARGET) targets[target] = value
@@ -210,10 +229,13 @@ internal class BenchEngine(private val renderer: File? = null) : CommandSink {
         takes.values.forEach { if (it.frozen < 0) it.frozen = minOf(recorded(it), upTo.coerceAtLeast(0L)) }
     }
 
-    override fun scheduleFrom(target: Long, frame: Long) = Unit
+    override fun scheduleFrom(target: Long, frame: Long) {
+        recorded[target]?.let { recorder?.scheduleFrom(it, frame) }
+    }
 
     override fun install(target: Long, kind: CommandSink.Install, index: Int, sample: Long) {
         if (target != 0L) {
+            recorded[target]?.let { r -> recorder?.install(r, kind, index, if (sample == 0L) 0L else recordedSounds[sample] ?: return@let) }
             if (sample != 0L) described.getOrPut(target) { Described() }.add(INSTALL + kind.ordinal, 1f, index, 0)
             return
         }
@@ -225,14 +247,18 @@ internal class BenchEngine(private val renderer: File? = null) : CommandSink {
         }
     }
     @Synchronized override fun sampleCreate(data: FloatArray, channels: Int, sampleRate: Int): Long =
-        (next++).also { frames[it] = Math.round(data.size / channels.coerceAtLeast(1) * RATE.toDouble() / sampleRate.coerceAtLeast(1)) }
+        (next++).also {
+            frames[it] = Math.round(data.size / channels.coerceAtLeast(1) * RATE.toDouble() / sampleRate.coerceAtLeast(1))
+            recorder?.sampleCreate(data, channels, sampleRate)?.takeIf { r -> r != 0L }?.let { r -> recordedSounds[it] = r }
+        }
 
     /** Each sample's length in frames at 48 kHz (Sample::create resamples to the engine's rate): a Live hit sounds that long. */
     private val frames = ConcurrentHashMap<Long, Long>()
     override fun sampleFrames(handle: Long): Long = OfflineExport.SAMPLE_RATE.toLong()
     override fun sampleRelease(handle: Long) = Unit
-    @Synchronized override fun exportCreate(): Long = next++
+    @Synchronized override fun exportCreate(): Long = (next++).also { t -> recorder?.let { recorded[t] = it.exportCreate() } }
     override fun exportDestroy(target: Long) {
+        recorded.remove(target)?.let { recorder?.exportDestroy(it) }
         targets.remove(target)
         described.remove(target)
     }
@@ -391,6 +417,13 @@ internal class BenchEngine(private val renderer: File? = null) : CommandSink {
             }
             progress[target] = k / STEPS.toFloat()
         }
+        // B5: with a renderer, the song itself (its commands, its sounds) as the engine renders it; one asked for but not
+        // there is refused (never the stand-in tone in its place).
+        if (renderer != null) return renderSong(target, path, frames, tailFrames, fadeOutFrames, autoTail, floatWav, sampleRate, bits)
+        if (!saidStandIn) {
+            saidStandIn = true
+            System.err.println("banc : export factice (son d'essai, pas le morceau) : -Pbench.render=<ps_render> pour rendre le morceau")
+        }
         // The length asked (round 3, lot A d: always « 3 s » before): the song, then its tail (with autoTail, the engine
         // stops once the sound has died away: 0,5 s here), at the file's own rate.
         val tail = if (autoTail) minOf(tailFrames, RATE / 2L) else tailFrames
@@ -402,6 +435,33 @@ internal class BenchEngine(private val renderer: File? = null) : CommandSink {
         val g = targetGain(target, v, total, sound, fade)
         writeWav(File(path), total, sampleRate) { out, from, n -> fill(v, out, from, n, sound, total, fade, g) }
         return ExportResult.Ok
+    }
+
+    /** [target]'s song rendered by [renderer] (ps_render --as-app: the file the app writes), or [ExportResult.IoError]. */
+    private fun renderSong(
+        target: Long, path: String, frames: Long, tailFrames: Long, fadeOutFrames: Long, autoTail: Boolean, floatWav: Boolean,
+        sampleRate: Int, bits: Int,
+    ): ExportResult {
+        val program = renderer ?: return ExportResult.IoError
+        val sink = recorder ?: return ExportResult.IoError
+        val dir = recorderDir ?: return ExportResult.IoError
+        val id = recorded[target]
+        if (id == null || !program.canExecute()) {
+            System.err.println("banc : export refusé, pas de rendu du morceau (ps_render introuvable : $program)")
+            return ExportResult.IoError
+        }
+        // Next to the recorded sounds: the command file names each one by its path relative to it.
+        val cmd = File.createTempFile("export-", ".cmdtmp", dir)
+        return try {
+            sink.exportRender(id, cmd.path, frames, tailFrames, fadeOutFrames, autoTail, floatWav, sampleRate, bits)
+            val process = ProcessBuilder(program.absolutePath, "--as-app", cmd.absolutePath, File(path).absolutePath)
+                .redirectErrorStream(true).start()
+            val log = process.inputStream.bufferedReader().readText()
+            if (process.waitFor() == 0 && File(path).isFile) ExportResult.Ok
+            else ExportResult.IoError.also { System.err.println("banc : ps_render a échoué : ${log.takeLast(400)}") }
+        } finally {
+            cmd.delete()
+        }
     }
 
     /** How long a render takes here (real time), [RENDER_MS] unless a test wants it longer. */
@@ -416,6 +476,11 @@ internal class BenchEngine(private val renderer: File? = null) : CommandSink {
     }
 
     override fun exportRenderFloat(target: Long, frames: Long, tailFrames: Long): FloatArray {
+        // B5: the song as the engine renders it (an empty render when the renderer cannot: never the stand-in tone).
+        if (renderer != null) {
+            val id = recorded[target] ?: return FloatArray(0)
+            return runCatching { recorder!!.exportRenderFloat(id, frames, tailFrames) }.getOrElse { FloatArray(0) }
+        }
         val total = minOf(frames + tailFrames, MAX_SECONDS * RATE).coerceAtLeast(1L)
         val v = voiceOf(target, RATE)
         val g = targetGain(target, v, total, frames, 0L)

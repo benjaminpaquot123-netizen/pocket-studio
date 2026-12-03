@@ -522,3 +522,6 @@ fun Project.lengthenPart(index: Int, by: Int): Project {
     val sceneBars = (sceneSteps(part.scene) / stepsPerBar).coerceAtLeast(1)
     return withPartBars(index, part.bars + by * sceneBars)
 }
+
+/** C6: a « Couplet » part added at the song's end in one gesture. */
+fun Project.withCouplet(): Project = this

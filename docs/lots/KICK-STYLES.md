@@ -1,7 +1,7 @@
 # Lot KICK-STYLES (note de suivi)
 
-Mesure : `scripts/son/kick_punch.sh` (leve du kick, partie la plus forte, dB) ; avant = commit rouge 1ea5241a (KICK-CORRIGE.md). Causes : phonk, 808 trop fort et colle du bus qui écrase le kick (808 à -6 dB, bus_drive 0,25) ; pop, kick du kit en couche ; afrobeats, deep_house, gabber, liquid_dnb, kick studio ou dur sous la basse et les accords : kick libre plus fort (FREE_KICKS).
-Jungle reste à 2,96 : sa boucle de break (niveau dans StarterWizard, hors lot) couvre le kick, et Benjamin garde son kick studio (2026-12-01). Pire perte des 30 autres : house -0,16.
+Mesure : `scripts/son/kick_punch.sh` (leve du kick, partie la plus forte, dB) ; avant = commit rouge 1ea5241a (KICK-CORRIGE.md). Causes : phonk, 808 trop fort et colle du bus qui écrase le kick (808 à -6 dB, bus_drive 0,25) ; pop, jungle, liquid_dnb et afrobeats, kick du kit en couche (pop y suffit) ; afrobeats, deep_house, gabber, liquid_dnb, kick studio ou dur sous la basse et les accords : kick libre plus fort (FREE_KICKS).
+Jungle reste à 2,96 : sa boucle de break (niveau dans StarterWizard, hors lot) couvre le kick, et Benjamin garde son kick studio (2026-12-01). Pire perte des 30 autres : house -0,16 (lofi +0,93, boom_bap +0,57 sans code touché : bruit de mesure possible, marges des 6 styles 0,28 à 0,47). Le +1 dB de WizardMix sur afrobeats reste, mesuré avec.
 
 | Style avant → après | Style avant → après | Style avant → après | Style avant → après |
 |---|---|---|---|

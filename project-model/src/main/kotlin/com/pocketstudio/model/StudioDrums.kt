@@ -114,7 +114,7 @@ object StudioDrums {
      * (and its limiter's work) as with the studio kick. Minimal and jungle keep their studio kick (Benjamin,
      * 2026-12-01, after the before/after MP3s); bd_ada stays in the engine, unused by the styles.
      * Lot KICK-STYLES: deep house, gabber, afrobeats and liquid drum & bass take it louder (their kick lifted
-     * the mix 1 to 2.8 dB, under 4): the studio, hard or kit kick stayed under their bass and chords.
+     * the mix 2.3 to 2.8 dB, under 4): the studio, hard or kit kick stayed under their bass and chords.
      */
     val FREE_KICKS: Map<String, FreeKick> = run {
         val x0x = { g: Float -> FreeKick(PadVoice.FREE_X0XPROC1, 66f, g) }

@@ -396,6 +396,10 @@ def cmd_check(args):
                 problems.append(f"shard {k}/{n}: {cls} ran here but belongs to another shard")
         for cls in seen_here:
             ran.setdefault(cls, []).append(k)
+        # :project-model:test (shard 1 only): its tests and reds count, its classes are not the app's (no plan for them).
+        for _name, t, s, r, sec, _ig in read_suites(os.path.join(d, MODEL_XML_DIR)):
+            tests, skipped, seconds = tests + t, skipped + s, seconds + sec
+            red.extend((test, message, k) for test, message in r)
         expected_path = os.path.join(plan, "expected.txt")
         for cls in (lines_of(expected_path) if os.path.exists(expected_path) else []):
             if cls not in seen_here:
@@ -443,6 +447,7 @@ def cmd_check(args):
         for d in shard_dirs:
             k = os.path.basename(d)
             copy_tree(os.path.join(d, XML_DIR), os.path.join(args.merge_into, XML_DIR, f"shard-{k}"))
+            copy_tree(os.path.join(d, MODEL_XML_DIR), os.path.join(args.merge_into, MODEL_XML_DIR))
             copy_tree(os.path.join(d, HTML_DIR), os.path.join(args.merge_into, HTML_DIR, f"shard-{k}"))
             copy_tree(os.path.join(d, ROBO_OUTPUTS), os.path.join(args.merge_into, ROBO_OUTPUTS))
             copy_tree(os.path.join(d, ROBO_REPORTS), os.path.join(args.merge_into, ROBO_REPORTS, f"shard-{k}"))

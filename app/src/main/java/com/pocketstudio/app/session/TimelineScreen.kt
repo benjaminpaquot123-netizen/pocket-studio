@@ -235,7 +235,25 @@ class TimelineActions(
     val trackSound: ((String) -> Unit)? = null,
     /** Phase 36: « Ce qui joue » in scene (index), from the part sheet a long press on a flag opens. */
     val whatPlays: (Int) -> Unit = {},
+    /**
+     * Lot SESSION-SYNTH (P-g10): brick (first, a scene) named (second, its stored label: a section key or a typed name),
+     * from a part's sheet, as on the Session screen; null: the sheet has no « Renommer ».
+     */
+    val renameScene: ((Int, String) -> Unit)? = null,
 )
+
+/** The timeline part sheet's other actions on part [i] of [p]; [rename] opens the naming of its brick (null: none). */
+internal fun timelinePartMore(p: Project, i: Int, actions: TimelineActions, rename: (() -> Unit)?): PartMoreActions {
+    val full = p.song.size >= SongPart.MAX_PARTS
+    return PartMoreActions(
+        whatPlays = { p.song.getOrNull(i)?.let { actions.whatPlays(it.scene) } },
+        moveUp = if (i > 0) ({ actions.movePart(i, i - 1) }) else null,
+        moveDown = if (i < p.song.lastIndex) ({ actions.movePart(i, i + 1) }) else null,
+        duplicate = if (!full) ({ actions.duplicatePart(i) }) else null,
+        remove = { actions.removePart(i) },
+        rename = if (actions.renameScene != null) rename else null,
+    )
+}
 
 private val BAND_H = 30.dp
 private val BARS_H = 24.dp
@@ -1094,6 +1112,7 @@ private fun TimelineRuler(
     var dragStartX by remember { mutableFloatStateOf(0f) }
     // Phase 36: a long press on a part's flag, released without sliding, opens its sheet.
     var sheetFor by remember { mutableStateOf<Int?>(null) }
+    var renaming by remember { mutableStateOf<Int?>(null) }
     val slop = with(LocalDensity.current) { 12.dp.toPx() }
     val bandPx = with(LocalDensity.current) { BAND_H.toPx() }
     fun partAt(x: Float): Int {
@@ -1260,19 +1279,19 @@ private fun TimelineRuler(
         if (sheet == null) {
             LaunchedEffect(Unit) { sheetFor = null }
         } else {
-            val full = p.song.size >= SongPart.MAX_PARTS
             PartSheet(
                 sheet, onIntent = { actions.partIntent(i, it) }, close = { sheetFor = null },
-                more = PartMoreActions(
-                    whatPlays = { p.song.getOrNull(i)?.let { actions.whatPlays(it.scene) } },
-                    moveUp = if (i > 0) ({ actions.movePart(i, i - 1) }) else null,
-                    moveDown = if (i < p.song.lastIndex) ({ actions.movePart(i, i + 1) }) else null,
-                    duplicate = if (!full) ({ actions.duplicatePart(i) }) else null,
-                    remove = { actions.removePart(i) },
-                ),
+                more = timelinePartMore(p, i, actions) { renaming = p.song.getOrNull(i)?.scene },
                 project = p,
             )
         }
+    }
+    renaming?.let { scene ->
+        RenameSceneDialog(
+            scene, p.scenes.getOrNull(scene)?.label.orEmpty(),
+            onDone = { label -> actions.renameScene?.invoke(scene, label); renaming = null },
+            onDismiss = { renaming = null },
+        )
     }
 }
 

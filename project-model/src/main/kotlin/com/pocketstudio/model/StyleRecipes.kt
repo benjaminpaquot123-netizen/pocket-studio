@@ -189,7 +189,7 @@ internal val STYLE_RECIPES: List<Style> = listOf(
         riser = true,
         vocal = Vocal.Crush,
         vocalSample = "voix_adlib:skrrt",
-        mix = StarterWizard.StyleMix(pump = setOf("808"), glueBlend = 0.7f, busDrive = 0.5f),
+        mix = StarterWizard.StyleMix(pump = setOf("808"), glueBlend = 0.7f, busDrive = 0.25f),
         body = true,
     ),
     Style(
@@ -935,7 +935,7 @@ internal val STYLE_RECIPES: List<Style> = listOf(
         "liquid_dnb", "Liquid DnB", "Bass music", 174.0,
         "La drum & bass douce et chaleureuse : le même rythme rapide, mais avec des accords jazzy au piano électrique et une basse ronde.",
         listOf(
-            Line(Role.Kick, "X.........X.....X.x.......X.....", "Le « two-step » (un coup sur le 1, un autre juste après le 3), avec un petit coup en plus au début de la deuxième mesure pour faire rouler."),
+            Line(Role.Kick, "X.........X.....X.x.......X.....", "Le « two-step » (un coup sur le 1, un autre juste après le 3), avec un petit coup en plus au début de la deuxième mesure pour faire rouler.", layers = listOf("kit:0")),
             Line(Role.Snare, "....X..o....X.......X..o....X.o.", "Caisse claire sur 2 et 4, entourée de petits coups très doux (des « notes fantômes ») qui la rendent souple et funky."),
             Line(Role.Hat, "xoxoxoxoxoxoxoxoxoxoxoxoxoxoxoxo", "Un charley quatre fois par temps, fort puis doux, qui ondule comme une vieille batterie soul accélérée."),
             Line(Role.OpenHat, "..............x...............x.", "Un charley ouvert en fin de mesure pour respirer avant le temps suivant."),
@@ -1008,7 +1008,7 @@ internal val STYLE_RECIPES: List<Style> = listOf(
         "jungle", "Jungle", "Bass music", 165.0,
         "L'ancêtre de la drum & bass, au milieu des années 90 : une batterie découpée dans de vieux disques funk, très rapide, sur une basse profonde venue du reggae.",
         listOf(
-            Line(Role.Kick, "X.X.......Xx....X.X.......X.....", "Les grosses caisses de l'« Amen » : un solo de batterie de quelques secondes sur un disque de 1969, découpé et accéléré dans des milliers de morceaux. Deux coups rapprochés au début, deux autres après le 3."),
+            Line(Role.Kick, "X.X.......Xx....X.X.......X.....", "Les grosses caisses de l'« Amen » : un solo de batterie de quelques secondes sur un disque de 1969, découpé et accéléré dans des milliers de morceaux. Deux coups rapprochés au début, deux autres après le 3.", layers = listOf("kit:0")),
             Line(Role.Snare, "....X..o.x..X..o....X..o.3....X.", "La caisse claire de l'Amen avec ses petits coups en cascade et un roulement ; dans la 2e mesure, le dernier coup arrive en retard : c'est la signature."),
             Line(Role.Hat, "x.x.x.x.x.x.x.x.x.x.x.x.x...x.x.", "Le charley deux fois par temps, régulier, comme le batteur du disque d'origine."),
             Line(Role.OpenHat, "..........................x.....", "Un charley ouvert à la fin du break pour relancer la boucle."),
@@ -1177,7 +1177,7 @@ internal val STYLE_RECIPES: List<Style> = listOf(
         "afrobeats", "Afrobeats", "Autres", 105.0,
         "La pop venue du Nigeria et du Ghana : un groove souple et dansant, des percussions qui se répondent et des mélodies ensoleillées.",
         listOf(
-            Line(Role.Kick, "X.....X.X.....x.", "Kick sur le 1, puis un coup décalé juste avant le 3 : c'est ce qui donne l'élan.", layers = listOf("kit:1")),
+            Line(Role.Kick, "X.....X.X.....x.", "Kick sur le 1, puis un coup décalé juste avant le 3 : c'est ce qui donne l'élan.", layers = listOf("kit:1", "kit:0")),
             Line(Role.Snare, "....x.......x...", "Un petit coup sec sur 2 et 4, sur le bord de la caisse (le « rim ») : jamais une caisse claire qui claque fort.", voice = 10),
             Line(Role.Hat, "XoxoXoxoXoxoXoxo", "Un shaker (une petite maraca) en continu, plus fort sur les temps : c'est le moteur du groove.", voice = 13),
             Line(Role.Perc, "...x..x...x..x.....x..x...x.xx..", "Les congas sautillent entre les coups de kick, comme une réponse.", voice = 14),
@@ -1239,7 +1239,7 @@ internal val STYLE_RECIPES: List<Style> = listOf(
         "pop", "Pop", "Autres", 116.0,
         "La pop des radios d'aujourd'hui : un rythme simple qui donne envie de bouger, les quatre accords qu'on entend partout et une mélodie qu'on retient. Il ne manque plus que ta voix !",
         listOf(
-            Line(Role.Kick, "X...X...X...X...", "Grosse caisse sur chaque temps au refrain, comme la pop disco ; au couplet, seulement sur le 1 et le 3, avec un petit coup juste avant le 3 pour faire rebondir.", build = "X.....x.X......."),
+            Line(Role.Kick, "X...X...X...X...", "Grosse caisse sur chaque temps au refrain, comme la pop disco ; au couplet, seulement sur le 1 et le 3, avec un petit coup juste avant le 3 pour faire rebondir.", build = "X.....x.X.......", layers = listOf("kit:0")),
             Line(Role.Snare, "....X.......X...", "La caisse claire sous le clap : le coup qui claque sur 2 et 4."),
             Line(Role.Clap, "....X.......X...", "Le clap sur 2 et 4 : c'est là qu'on tape dans les mains."),
             Line(Role.Hat, "x.o.x.o.x.o.x.o.", "Un charley deux fois par temps, simple et régulier, pour tenir le tempo."),

@@ -6,8 +6,8 @@ Branche `eq/rhythm-tete`, partie de `eq/paquet-tuto-restes` (c52cdeeb, puis fb07
 - `ui/AppRoot.kt`, `WithPartHeader(chipSaysPart)` : en mode Pro, pendant un tuto, la ligne « Partie : A » sous les puces
   Sons disparaît (la puce « A ▾ » de la barre du haut nomme déjà la partie ; une note de partie reste affichée).
   Sa hauteur revient à la grille.
-- Test neuf `rhythm/RhythmHeadTutoTest` (ja, fr, de ; téléphone 360 dp, 200 %, Pro, techno ch. 3) : au moins une case
-  de la grille à l'écran dès l'arrivée.
+- Test neuf `rhythm/RhythmHeadTutoTest` (de ; téléphone 360 dp, 200 %, Pro, techno ch. 3) : au moins une case
+  entière de la grille au-dessus du panneau du tuto dès l'arrivée (rouge avec l'ancien AppRoot, vert après).
 
 ## Mesures (Tour9TutoSweepScreenTest, techno ch. 3)
 | cas | avant | après |
@@ -19,8 +19,8 @@ Branche `eq/rhythm-tete`, partie de `eq/paquet-tuto-restes` (c52cdeeb, puis fb07
 
 Balayage final (tuto-sweep.sh) : 1 grave (grille-cachee ar phone360 200), 0 grave neuf ; rejeu t9-d02 3/3 ; selftest vert.
 Captures : en fr et ja, la bulle « Clap · Encore 3 cases en pointillé ici » (deux lignes, `tuto/TutoPanel.kt`, hors lot)
-prend la place, et les cases restent coupées au bord du panneau : « tenté », pas « corrigé ». Le test et le balayage
-comptent une case coupée comme visible.
+prend la place, et les cases restent coupées au bord du panneau : « tenté », pas « corrigé ». Le balayage compte une case
+coupée comme visible (le test du lot, non : relecture neuve).
 
 Les 9 « amenee-ratee » (pliable surtout) sont les mêmes avant et après : défaut du banc, hors lot.
 

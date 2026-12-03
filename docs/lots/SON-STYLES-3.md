@@ -47,3 +47,5 @@ Page privée, un MP3 par style (40 s avant, 1 s, 40 s après, avec packs, fenêt
 ## Vu, hors liste
 
 - L'astuce du lead phonk parle encore de la cloche alors que le lead joue la « Voix robot » (texte à revoir dans une prochaine vague).
+
+- Relecture neuve : rien de grave. Petit point : la carte du guide jungle « Un kick court par-dessus la 808 » parle de 808 alors que la basse jungle est la « Basse ronde » (prochaine vague).

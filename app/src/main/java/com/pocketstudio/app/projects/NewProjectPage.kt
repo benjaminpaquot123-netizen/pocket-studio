@@ -213,12 +213,12 @@ private fun startOf(key: String, starters: List<ProjectStarter>, actions: Projec
 @Composable
 private fun EmptyStyle(style: String?, enabled: Boolean, modifier: Modifier, pick: (String?) -> Unit) {
     var open by androidx.compose.runtime.remember { mutableStateOf(false) }
-    val name = style?.let(com.pocketstudio.model.StarterWizard::style)?.let { tr(it.name) } ?: tr("Sans style")
+    val name = style?.let(com.pocketstudio.model.StarterWizard::style)?.let { s -> tr(s.name) } ?: tr("Sans style")
     Box(modifier.fillMaxWidth().padding(start = 12.dp)) {
         TextButton(onClick = { open = true }, enabled = enabled, modifier = Modifier.heightIn(min = 48.dp).testTag("start_empty_style")) {
-            Text(tr("Style du projet vide : %s ▾", name), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
+            Text(tr("Style du morceau vide : %s ▾", name), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
         }
-        androidx.compose.material3.DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+        com.pocketstudio.ui.ScaledDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             androidx.compose.material3.DropdownMenuItem(
                 text = { Text(tr("Sans style")) }, onClick = { open = false; pick(null) }, modifier = Modifier.testTag("start_empty_style_none"),
             )

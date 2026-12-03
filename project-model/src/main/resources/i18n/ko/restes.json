@@ -57,6 +57,6 @@
   "Gros pads": "큰 패드",
   "Projets retrouvés dans la sauvegarde du téléphone : %d. Leurs sons n'y étaient pas : choisis-les à nouveau sur les pads et les pistes.": "휴대폰 백업에서 찾은 프로젝트: %d개. 소리는 들어 있지 않았어요: 패드와 트랙에서 다시 골라 주세요.",
   "Sans style": "스타일 없음",
-  "Style du projet vide : %s ▾": "빈 프로젝트 스타일: %s ▾",
+  "Style du morceau vide : %s ▾": "빈 곡 스타일: %s ▾",
   "Toutes les parties, sans les longues reprises : un titre d'environ 3 minutes.": "모든 파트, 긴 반복 없이: 약 3분짜리 곡."
 }

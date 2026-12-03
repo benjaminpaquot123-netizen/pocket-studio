@@ -31,11 +31,28 @@ fi
 echo "$$" > "$dir/.banc-en-cours"
 trap 'rm -f "$dir/.banc-en-cours"' EXIT
 stamp="$dir/selftest.ok"
+# The one lot every seat of $dir replays (empty when a seat is not a replay or the seats replay different lots).
+replay_source() {
+  local st src lots=""
+  for st in "$dir"/[a-f]/start.txt; do
+    [ -f "$st" ] || continue
+    src="$(sed -n 's/^rejeu=//p' "$st" | tail -1)"
+    [ -n "$src" ] && [ -d "$src" ] || return 0
+    lots="$lots$(cd "$src/.." && pwd)"$'\n'
+  done
+  [ "$(printf '%s' "$lots" | sort -u | grep -c .)" = 1 ] && printf '%s' "$lots" | head -1
+  return 0
+}
 if [ "${PS_SKIP_SELFTEST:-}" != "" ]; then
   # Banc fiable 1.2 (and its review): no bypass any more; a red test in quarantine (scripts/bench/selftest-quarantaine.txt)
   # already lets the self-test pass, with a stamp naming it.
   echo "PS_SKIP_SELFTEST is refused: run scripts/bench/selftest.sh $dir (a known red goes in scripts/bench/selftest-quarantaine.txt)." >&2
   exit 3
+# Lot BANC-COMPO-2 (B3): a replay folder (scripts/human-replay.sh: every seat's start.txt says rejeu=<seat of one lot>)
+# runs on the green stamp of that lot, checked here for this very code; any other folder needs its own stamp.
+elif replayed="$(replay_source)" && [ -n "$replayed" ]; then
+  scripts/bench/tampon.sh verifie "$replayed" || { echo "No green self-test for the replayed lot $replayed: run scripts/bench/selftest.sh $replayed." >&2; exit 3; }
+  echo "rejeu : self-test du lot rejoué ($replayed)"
 elif ! scripts/bench/tampon.sh verifie "$dir"; then
   # The stamp's own reason is printed above (tampon.sh verifie). Round 6, lot banc7 (point 7): it covers the start.txt present
   # when the self-test ran: put the other seats' start.txt aside BEFORE selftest.sh.

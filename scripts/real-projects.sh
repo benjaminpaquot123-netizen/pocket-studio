@@ -36,6 +36,8 @@ if [ -z "${TOOLS:-}" ]; then
     cmake -S "$ROOT/engine/bench" -B "$TOOLS" -DCMAKE_BUILD_TYPE=Release ${CMAKE_EXTRA_ARGS:-} > "$OUT/cmake.log"
     cmake --build "$TOOLS" -j "$(nproc 2>/dev/null || echo 2)" --target ps_render ps_live >> "$OUT/cmake.log"
 fi
+# Lot BANC-COMPO-2 (B2): Gradle runs from $ROOT, so a TOOLS relative to the caller's folder is made absolute here.
+TOOLS="$(cd "$TOOLS" && pwd)"
 
 if [ "$FETCH" = 1 ] && [ -f "$FIXTURES/complets.txt" ]; then
     echo "== Fetching the full projects"

@@ -5,12 +5,12 @@ Branche : `eq/mix-export`, depuis `origin/ccr-80af1a1b-mn0wec` (fusionnée de no
 ## Corrigés (tentés, rouge puis vert)
 
 corrige: P-G1 | gravité: grave | rejeu impossible : le siège COMPO PRO du tour 12 composait un morceau entier hors des sièges rejouables du banc (aucun start.txt ni journal de gestes) ; le geste est rejoué par T13AutomationDrawTest (glissé et ligne en deux touches depuis le bord de l'échelle)
-corrige: S-g1 | gravité: moyen | rejeu: aucun (test T13AutomationDrawTest)
-corrige: P-g11 | gravité: moyen | rejeu: aucun (test T13AutomationCountTest)
-corrige: P-g14 | gravité: moyen | rejeu: aucun (test T13MyFilesSizeTest)
-corrige: S-g19 | gravité: moyen | rejeu: aucun (test T13StemNamesTest)
-corrige: P-g16 | gravité: moyen | rejeu: aucun (test T13StemNamesTest)
-corrige: S-g20 | gravité: moyen | rejeu: aucun (test T13StemBitsTest)
+- S-g1 (gêne) : preuve T13AutomationDrawTest
+- P-g11 (gêne) : preuve T13AutomationCountTest
+- P-g14 (gêne) : preuve T13MyFilesSizeTest
+- S-g19 (gêne) : preuve T13StemNamesTest
+- P-g16 (gêne) : preuve T13StemNamesTest
+- S-g20 (gêne) : preuve T13StemBitsTest
 
 ne corrige pas: S-G4 : hors de mes fichiers, le geste du plafond se règle dans Console.kt (capDrag)
 

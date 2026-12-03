@@ -13,6 +13,7 @@ import org.junit.Test
 class MelodyVarietyTest {
     private val batches = mapOf(
         "M2" to listOf("trap", "phonk", "grime", "reggaeton"),
+        "M2 bis" to listOf("boom_bap", "drill", "lofi"),
     )
 
     /** The melody sound a new project of [id] plays, packs installed or not (the same here: none of these takes a pack). */
@@ -56,5 +57,17 @@ class MelodyVarietyTest {
         assertTrue(f.toString(), f.any { it.startsWith("M2 B: Piano électrique") })
         assertTrue(f.toString(), f.any { it.contains("serves 3 styles") })
         assertTrue(f.toString(), f.any { it.contains("twice in") })
+    }
+
+    @Test
+    fun theRedoneMelodiesLeaveThePiano() {
+        // Benjamin (CHOIX.md, M2): « Il faut prendre un autre son de synthé car ça sonne pareil qu'avant » for the
+        // boom bap, the drill and the lofi, which all played « Piano FM »: each takes a sound of another family (SON-STYLES-3).
+        val piano = setOf("Pluck", "Claviers")
+        for (id in batches.getValue("M2 bis")) {
+            val name = lead(id)
+            val family = (SoundLibrary.SYNTH + SoundLibrary.PLAITS).first { it.name == name }.category
+            assertTrue("$id plays $name ($family)", family !in piano)
+        }
     }
 }

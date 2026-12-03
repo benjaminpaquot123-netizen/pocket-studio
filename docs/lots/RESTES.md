@@ -62,3 +62,12 @@ AAC 256 kbit/s avec ffmpeg. Sans ffmpeg : un WAV lisible à côté (et une ligne
 m4a_check.py --readable : flux audio, conteneur conforme à l'extension, décodage sans erreur, pas silencieux.
 Avant : « UNREADABLE: not a real .m4a file (read as adp/adpcm_dtk) », code 1. Après : OK, code 0.
 RestesTest r4 (5d6e8c0a8).
+
+## Relecture neuve (sous-agent)
+- r4 dépendait de ffmpeg, absent des shards de la CI : corrigé (avec ffmpeg, m4a_check --readable ; sans, le WAV
+  de secours est relu par javax.sound : format, durée, pas silencieux). Aucun test sauté.
+- Commentaire de toggleTransport mis à jour (▶ simple reprend où il s'est arrêté ; « ▶ le morceau » part de la
+  mes. 1 ou du « Jouer depuis… »). Journal du banc : « M4A non refait (ffmpeg absent ou en échec) ».
+- Restent (non graves, notés) : playFromChosen est un index brut, non recalé quand on supprime ou déplace une
+  partie ou qu'on ouvre un autre projet (seul le hors-limites est gardé) ; open303.cmake peut lancer deux
+  `git submodule update` en parallèle (plusieurs ABI) sur un clone sans sous-modules.

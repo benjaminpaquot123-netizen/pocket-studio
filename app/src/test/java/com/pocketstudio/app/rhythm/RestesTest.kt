@@ -94,11 +94,23 @@ class RestesTest {
         val made = com.pocketstudio.app.human.HumanTester.readableM4a(m4a, rate, 2)
         val out = if (made) m4a else File(dir, "morceau.wav")
         assertTrue("$out written", out.isFile)
-        val script = listOf(File("../scripts/bench/m4a_check.py"), File("scripts/bench/m4a_check.py")).first { it.isFile }
-        val p = ProcessBuilder("python3", script.path, "--readable", out.path).redirectErrorStream(true).start()
-        val said = p.inputStream.bufferedReader().readText()
-        p.waitFor()
-        assertEquals("m4a_check --readable: $said", 0, p.exitValue())
+        if (made) {
+            // ffmpeg there (the bench machines): the real M4A passes the bench's own check.
+            val script = listOf(File("../scripts/bench/m4a_check.py"), File("scripts/bench/m4a_check.py")).first { it.isFile }
+            val p = ProcessBuilder("python3", script.path, "--readable", out.path).redirectErrorStream(true).start()
+            val said = p.inputStream.bufferedReader().readText()
+            p.waitFor()
+            assertEquals("m4a_check --readable: $said", 0, p.exitValue())
+        } else {
+            // No ffmpeg (CI shards): the WAV fallback opens as audio, holds the whole second, and is not silent.
+            javax.sound.sampled.AudioSystem.getAudioInputStream(out).use { a ->
+                assertEquals(rate.toFloat(), a.format.sampleRate, 0f)
+                assertEquals(2, a.format.channels)
+                val bytes = a.readAllBytes()
+                assertEquals(rate * 4, bytes.size)
+                assertTrue("not silent", bytes.any { it != 0.toByte() })
+            }
+        }
         dir.deleteRecursively()
     }
 }

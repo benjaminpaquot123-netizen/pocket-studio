@@ -9896,7 +9896,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             }
             // A take ends before the transport does: its last launches are read while they still count.
             endPerformanceOnStop()
-            // Stopped during the song: ▶ goes on from the part it stopped in (the song's end sets the start again).
+            // Stopped during the song: plain ▶ goes on from the part it stopped in (the song's end sets the start again);
+            // « ▶ le morceau » (toggleWholeSong) starts from bar 1 or the « Jouer depuis… » choice (lot RESTES, R1).
             _sessionUi.value.songIndex.takeIf { it >= 0 && _sessionUi.value.removed == null }?.let {
                 _playFrom.value = it
                 playFromByEditing = false

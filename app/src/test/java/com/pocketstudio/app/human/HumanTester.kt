@@ -2206,7 +2206,7 @@ abstract class HumanTester(private val seat: String) {
         val kept = sharedFile(name)?.copyTo(File(dir, "etat/partage/$name"), overwrite = true) ?: return
         // Lot RESTES, R4 (B7): the shared M4A opens and plays (scripts/bench/m4a_check.py --readable).
         if (kept.extension.equals("m4a", ignoreCase = true) && !readableM4a(kept, aacRate, aacChannels)) {
-            File(dir, "journal.txt").appendText("#$turnNow PARTAGE $name : pas de ffmpeg, le son est dans ${kept.nameWithoutExtension}.wav\n")
+            File(dir, "journal.txt").appendText("#$turnNow PARTAGE $name : M4A non refait (ffmpeg absent ou en échec), le son est dans ${kept.nameWithoutExtension}.wav\n")
         }
     }
 
@@ -2517,7 +2517,11 @@ abstract class HumanTester(private val seat: String) {
          */
         internal fun readableM4a(file: File, rate: Int, channels: Int): Boolean {
             val raw = File(file.parentFile, file.name + ".raw")
-            if (!file.renameTo(raw)) return false
+            if (!file.renameTo(raw)) {
+                writeWav(file, File(file.parentFile, file.nameWithoutExtension + ".wav"), rate, channels)
+                file.delete()
+                return false
+            }
             val made = runCatching {
                 val p = ProcessBuilder("ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", "$rate", "-ac", "$channels", "-i", raw.path,
                     "-c:a", "aac", "-b:a", "256k", file.path).redirectErrorStream(true).start()

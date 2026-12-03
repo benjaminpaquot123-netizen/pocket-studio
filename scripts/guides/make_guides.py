@@ -163,7 +163,7 @@ LEAD_TEXTS = {
         "De ‘Robotstem’ zingt de melodie in een lus en het belletje antwoordt: dat duo maakt phonk.")),
     "grime": ("Supersaw", T(
         "Le « Supersaw », un son large et froid, reprend le riff de la basse trois octaves plus haut : il n'arrive qu'au refrain, glacé et carré.",
-        "The “Supersaw”, a wide, cold sound, plays the bass riff three octaves higher: it only comes in at the chorus, icy and square.",
+        "The “Supersaw”, a wide, cold sound, plays the bass riff three octaves higher: it only comes in at the chorus, icy and tight.",
         "De ‘Supersaw’, een brede, koude klank, speelt de basriff drie octaven hoger: hij komt pas in het refrein, ijzig en strak.")),
     "reggaeton": ("Arpège", T(
         "Le riff en « Arpège » : deux mesures en 3-3-2, la question puis la réponse qui finit sur la quinte, et un silence. Il ouvre le morceau et revient à chaque refrain.",
@@ -171,6 +171,23 @@ LEAD_TEXTS = {
         "De riff op ‘Arpeggio’: twee maten in 3-3-2, de vraag en dan het antwoord dat op de kwint eindigt, en een stilte. Hij opent het nummer en komt terug bij elk refrein.")),
 }
 
+
+# The pad's words where the recipe's tip names a lead sound that changed (lot TUTO-RESTES): phonk's pad sits under the
+# robot voice, as the tuto says, and the bell stays the counter-melody.
+PAD_TEXTS = {
+    "phonk": T(
+        "Une nappe sombre et discrète, sous la voix robot : elle élargit le son sans prendre la place, et la cloche garde le contre-chant.",
+        "A dark, discreet pad under the robot voice: it widens the sound without taking the room, and the bell keeps the counter-melody.",
+        "Een donkere, discrete pad onder de robotstem: hij maakt het geluid breder zonder de ruimte te nemen, en het belletje houdt de tegenmelodie."),
+}
+
+# The lead effect card's « how much » where the style asks for its own (lot TUTO-RESTES): grime's small room.
+LEAD_FX_HOW_MUCH = {
+    "grime": T(
+        "Une petite pièce et un écho court : le Supersaw reste sec et carré, et laisse toute la place au MC.",
+        "A small room and a short echo: the Supersaw stays dry and tight, and leaves all the room to the MC.",
+        "Een kleine kamer en een korte echo: de Supersaw blijft droog en strak, en laat alle ruimte aan de MC."),
+}
 
 class Style:
     """What the cards need to know of a style's recipe."""
@@ -420,7 +437,7 @@ def stage1(s):
         }.get(s.chords, T("Les accords", "The chords", "De akkoorden"))
         out.append(sound_card(
             "sound.pad", "pad", title,
-            known(s.pad_tip) if s.pad_tip else T("Les accords posent l'ambiance sous le reste.", "The chords set the mood under the rest.", "De akkoorden zetten de sfeer onder de rest."),
+            PAD_TEXTS[s.id] if s.id in PAD_TEXTS else known(s.pad_tip) if s.pad_tip else T("Les accords posent l'ambiance sous le reste.", "The chords set the mood under the rest.", "De akkoorden zetten de sfeer onder de rest."),
             T("Les accords", "The chords", "De akkoorden"),
             T("Ils posent l'ambiance, comme un tapis sous le morceau.", "They set the mood, like a carpet under the song.", "Ze zetten de sfeer, als een tapijt onder het nummer."),
             "pad"))
@@ -667,7 +684,7 @@ def stage3(s):
              if s.lead_is_bass else
              [keep(), prop("echo", T("Plus d'écho", "More echo", "Meer echo"), T("Chaque note rebondit plus longtemps.", "Each note bounces longer.", "Elke noot kaatst langer."), {"type": "send", "bus": 1, "delta": 0.1}),
               prop("dry", T("Plus sec", "Drier", "Droger"), T("Il reste net et proche.", "It stays clean and close.", "Hij blijft helder en dichtbij."), {"type": "send", "bus": 1, "delta": -0.1})]),
-            T("L'écho s'entend entre les notes sans les couvrir ; la réverbe reste en retrait.", "The echo is heard between the notes without covering them; the reverb stays back.",
+            LEAD_FX_HOW_MUCH.get(s.id) or T("L'écho s'entend entre les notes sans les couvrir ; la réverbe reste en retrait.", "The echo is heard between the notes without covering them; the reverb stays back.",
               "De echo is tussen de noten te horen zonder ze te bedekken; de reverb blijft op de achtergrond."), "echo", applicable=["has:lead"], elsewhere=el))
     if s.vocal:
         out.append(fx_card(

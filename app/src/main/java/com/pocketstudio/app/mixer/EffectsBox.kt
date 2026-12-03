@@ -49,6 +49,7 @@ import com.pocketstudio.model.FxPresets
 import com.pocketstudio.model.Insert
 import com.pocketstudio.model.Macros
 import com.pocketstudio.model.Scene
+import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.freeInsertSlot
 import com.pocketstudio.model.matchingFx
 import com.pocketstudio.model.scenesToggled
@@ -302,6 +303,19 @@ private fun InsertRow(
 
 /** From this width an effect's chip and its four buttons share one line. */
 private val INSERT_ROW_ONE_LINE = 340.dp
+
+/** In « Joue dans »'s labels, a scene the song never plays (it is not offered). */
+internal const val OUT_OF_SONG = "\u0000"
+
+/**
+ * « Joue dans »'s labels, by scene index: each one's section name ("" for its letter alone), or
+ * [OUT_OF_SONG] for a scene the song does not play (a project with no song yet offers them all).
+ */
+internal fun playsInLabels(p: com.pocketstudio.model.Project): List<String> =
+    p.allScenes.map { it.label }
+
+/** The scenes « Joue dans » offers, by index. */
+internal fun playsInShown(labels: List<String>): List<Int> = labels.indices.toList()
 
 /** Around a chip's name: its padding, its light and the gap to it. */
 private val CHIP_CHROME = 64.dp

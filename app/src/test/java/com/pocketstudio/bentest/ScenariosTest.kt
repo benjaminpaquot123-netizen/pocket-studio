@@ -28,6 +28,8 @@ class ScenariosTest {
         var where = "studio"
         var tab = "Structure"
         var sheet = ""
+        /** The part sheet asks « Retirer la partie du morceau » (CS-7). */
+        var removing = false
         var picker = false
         var playing = false
         var xruns = 0
@@ -160,6 +162,8 @@ class ScenariosTest {
                             if (sheet == "tempo") addAll(listOf("tempo_sheet", "tempo_plus", "tempo_minus", "tempo_half", "tempo_double", "tempo_close"))
                             repeat(parties) { add("part_menu_$it") }
                             if (sheet == "part") addAll(listOf("part_sheet", "part_break_4", "part_buildup_4", "part_ending", "part_insert_1", "part_remove_1", "part_duplicate_1"))
+                            // CS-7: « Retirer » asks first, the sheet's own confirmation.
+                            if (sheet == "part" && removing) add("part_remove_confirm_1")
                         }
                     }
                 }
@@ -192,13 +196,15 @@ class ScenariosTest {
                 tag == "launch_continue" -> { where = "studio"; id = reopens }
                 tag == "thumb_play" -> playing = !playing
                 tag == "live_play" -> if (!playing) playing = true else if (liveStops) playing = false
-                tag.startsWith("part_menu_") -> sheet = "part"
+                tag.startsWith("part_menu_") -> { sheet = "part"; removing = false }
                 tag == "part_break_4" -> { sheet = ""; if (breakAdds) change { parties++ } }
                 // A Montée draws its curve before the part (buildUpBefore): no part more.
                 tag == "part_buildup_4" -> { sheet = ""; if (breakAdds) change { montee += 3 } }
                 tag in listOf("part_ending", "part_insert_1", "part_duplicate_1") -> { sheet = ""; if (breakAdds) change { parties++ } }
-                tag == "part_remove_1" -> {
+                tag == "part_remove_1" -> removing = !removing
+                tag == "part_remove_confirm_1" -> {
                     sheet = ""
+                    removing = false
                     if (breakAdds) change { parties-- }
                     if (breakAdds && journalLogs) journal.append("Partie 2 retirée (${parties + 1 + journalOff} parties → ${parties + journalOff})\n")
                 }

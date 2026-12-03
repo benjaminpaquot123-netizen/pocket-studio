@@ -304,8 +304,15 @@ class GestureBudgetTest {
         }
         check(vm.project.value)
         assertTrue(vm.done.value, vm.done.value!!.startsWith("Fait"))
-        // Lot SESSION-SYNTH, P-g7: the sheet stays open, saying what was done.
-        compose.onNodeWithTag("part_sheet_done").assertTextContains("Fait", substring = true)
+        // Lot SESSION-SYNTH, P-g7: the sheet stays open, saying what was done; when the song's
+        // number of parts changed (a break, an ending, a build-up that made room), it closes itself
+        // and the bar's « Fait : … » (checked above) says it.
+        compose.waitForIdle()
+        if (vm.project.value.song.size == before.song.size) {
+            compose.onNodeWithTag("part_sheet_done").assertTextContains("Fait", substring = true)
+        } else {
+            compose.onNodeWithTag("part_sheet").assertDoesNotExist()
+        }
         vm.undoDone()
         assertEquals(before.song, vm.project.value.song)
         assertEquals(before.automation, vm.project.value.automation)

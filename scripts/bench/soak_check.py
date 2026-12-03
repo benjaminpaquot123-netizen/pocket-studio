@@ -96,6 +96,11 @@ def main():
     ap.add_argument("--selftest-only", action="store_true", help="only the drift self-test, on a soak already played")
     args = ap.parse_args()
     if args.selftest_only:
+        # Fresh review: a recording that drifts on its own would pass whatever the mute does.
+        own = [l for l in open(os.path.join(args.dir, "log", args.style + ".txt")) if l.startswith("FLAG DRIFT")]
+        if own:
+            print(f"self-test: the soak already drifts on its own: {own[0].strip()}")
+            sys.exit(1)
         ok, text = drift_selftest(args)
         print(text)
         sys.exit(0 if ok else 1)

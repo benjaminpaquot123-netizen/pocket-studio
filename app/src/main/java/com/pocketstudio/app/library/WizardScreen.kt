@@ -475,6 +475,10 @@ private fun StylePacks(style: StarterWizard.Style, packs: PacksUi, actions: Wiza
         if (readyNote) packs.readyNote?.let { ReadyLine(it, Modifier.testTag("wizard_style_packs_ready")) }
         return
     }
+    // D2: they come on their own the first time the style shows them; meanwhile the style plays its default sounds.
+    androidx.compose.runtime.LaunchedEffect(style.id) {
+        AutoStylePacks.take(style, missing, packs.downloading.keys).forEach { actions.download(it.id) }
+    }
     val downloading = missing.mapNotNull { packs.downloading[it.id] }
     NeonCard(accent = Neon.Cyan, modifier = Modifier.testTag("wizard_style_packs")) {
         SectionLabel(tr("Les vrais sons du style"))
@@ -495,6 +499,21 @@ private fun StylePacks(style: StarterWizard.Style, packs: PacksUi, actions: Wiza
     }
 }
 
+/** Lot SONS-D-OFFICE, D2: the style's missing packs fetched on their own when the style is chosen. */
+internal object AutoStylePacks {
+    /** Off in JVM tests (no network there, steady captures) unless a test turns it on. */
+    val default = android.os.Build.FINGERPRINT != "robolectric"
+    @Volatile var on = default
+    /** The styles already tried in this run: one try each, so no loop with no network (the card and its button stay). */
+    private val tried = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
+
+    fun reset() = tried.clear()
+
+    /** The packs to fetch now for [style]: its [missing] ones not [downloading], the first time only. */
+    fun take(style: StarterWizard.Style, missing: List<PackEntry>, downloading: Set<String>): List<PackEntry> =
+        if (!on || missing.isEmpty() || !tried.add(style.id)) emptyList() else missing.filter { it.id !in downloading }
+}
+
 /**
  * [style]'s packs (its machines, its melodic sources, its own pack) in the catalogue and not on the
  * phone; the machine of line [first] first (the Acidcore kick's Gabber, then the TR-909).
@@ -503,7 +522,8 @@ internal fun missingStylePacks(style: StarterWizard.Style, catalogue: List<PackE
     val machine = first?.let { style.kit[it] }
     return style.packs.sortedBy { if (it == machine) 0 else 1 }
         .mapNotNull { id -> catalogue.firstOrNull { it.id == id } }
-        .filter { e -> installed.none { it.id == e.id } }
+        // The app's default sounds (version 0) are a slice of a pack: the whole pack is still to fetch.
+        .filter { e -> installed.none { it.id == e.id && it.version >= e.version } }
 }
 
 private fun mb(bytes: Long) =
@@ -512,7 +532,8 @@ private fun mb(bytes: Long) =
 /** The style's own pack: to download (with its size), downloading, or there (and deletable). */
 @Composable
 private fun PackOffer(style: StarterWizard.Style, packs: PacksUi, actions: WizardActions, offer: Boolean = true) {
-    val installed = packs.installed.firstOrNull { it.id == style.id }
+    // The app's default sounds (version 0) do not count: the whole pack is still offered.
+    val installed = packs.installed.firstOrNull { it.id == style.id && it.version > 0 }
     val entry: PackEntry? = (packs.index as? IndexState.Ready)?.index?.packs?.firstOrNull { it.id == style.id }
     val progress = packs.downloading[style.id]
     when {

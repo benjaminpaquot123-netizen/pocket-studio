@@ -263,7 +263,9 @@ object StarterWizard {
             (
                 kit.values + melody.packSounds.values.filter { !it.startsWith(KIT_SOUND) }.map { it.substringBefore(':') } +
                     lines.flatMap { it.layers }.filter { !it.startsWith(KIT_SOUND) }.map { it.removePrefix(LIB_SOUND).substringBefore(':') } +
-                    listOfNotNull(loop?.pack, vocalSample?.substringBefore(':')) + id
+                    listOfNotNull(loop?.pack, vocalSample?.substringBefore(':')) + id +
+                    // The instrument a part takes when it is there (lofi's piano, boom bap's strings).
+                    listOf(Part.Lead, Part.Pad, Part.Bass).mapNotNull { MultiInstruments.forStyle(id, it) }
                 ).distinct()
     }
 

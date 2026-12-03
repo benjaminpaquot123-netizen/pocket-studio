@@ -1752,3 +1752,4 @@
 - 2026-12-03 : coût SHELL 8,04 $ (> 2 $) : 8 défauts sur 5 fichiers dont 4 bloqués hors liste. Les fiches suivantes vérifient d'abord le fichier réel de chaque défaut (grep) avant de l'écrire ; retour arrière : aucun.
 - 2026-12-03 : paquet shell chaîné sur le paquet kick-styles (CI déjà partie) au lieu d'annuler sa CI ; SON-INTÉGRATION M2 part de eq/paquet-kick-styles (phonk partagé avec le kick). Retour arrière : si kick rouge, rebaser shell sur ccr.
 - 2026-12-03 : le chef ajoute lui-même la ligne KNOWN_SKIPS du siège T13DoneBarSparesMenuTest sur eq/paquet-shell (1f6a3633) : une ligne de registre, lot SHELL archivé ; rouvrir une discussion coûterait plus. Retour arrière : revert du commit.
+- 2026-12-03 : coût SON-INTÉGRATION M2 7,92 $ (> 2 $) : 7 points dont un test de variété ; taille gardée (lot sons). Le paquet M2 attend SON-TUTO (guides) pour ne pas entrer avec 2 tests rouges.

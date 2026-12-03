@@ -84,11 +84,20 @@ object MyExports {
             buildList {
                 while (c.moveToNext()) {
                     val id = c.getLong(0)
-                    add(MyExport(c.getString(1) ?: "", android.content.ContentUris.withAppendedId(collection, id), c.getLong(2), c.getLong(3), c.getString(4), kind))
+                    val uri = android.content.ContentUris.withAppendedId(collection, id)
+                    add(MyExport(c.getString(1) ?: "", uri, bytesOf(context, uri, c.getLong(2)), c.getLong(3), c.getString(4), kind))
                 }
             }
         }.orEmpty()
     }.getOrDefault(emptyList())
+
+    /**
+     * Tour 12, P-g14: the file's own size. Android's index can hold no SIZE yet for a file the app just wrote
+     * (a 69 MB WAV read « 1 Ko »): the file itself is measured, the index's value kept when it cannot be opened.
+     */
+    private fun bytesOf(context: Context, uri: Uri, indexed: Long): Long =
+        runCatching { context.contentResolver.openFileDescriptor(uri, "r")?.use { it.statSize } }.getOrNull()
+            ?.takeIf { it > 0 } ?: indexed
 
     /** « 5 nov. 2026 10:02 · 1,2 Mo ». */
     fun detail(e: MyExport): String {

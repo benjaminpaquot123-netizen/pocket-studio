@@ -3283,6 +3283,12 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      */
     private var playFromByEditing = false
 
+    /**
+     * Lot RESTES, R1 (C11): the part last chosen in « Jouer depuis… » (-1: none). « ▶ le morceau » starts there, else
+     * from bar 1; where the song stopped or a part looped is not a choice.
+     */
+    private var playFromChosen = -1
+
     /** [playFrom] if it is still a part of the song (parts removed since: the start). */
     private fun playFromNow(): Int = _playFrom.value.takeIf { it in project.value.song.indices } ?: 0
 
@@ -3866,6 +3872,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         }
         loopPartOff()
         _playFrom.value = 0
+        playFromChosen = -1
         playStartsForTest?.add("song 0")
         playSongFrom(0)
     }
@@ -3912,6 +3919,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         if (index !in song.indices) return
         loopPartOff()
         _playFrom.value = index
+        playFromChosen = index
         playFromByEditing = false
         if (!NativeEngine.isAvailable) return
         val ui = _sessionUi.value
@@ -4170,6 +4178,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         else if (_transport.value.playing) toggleTransport()
         // Played to its end: ▶ starts it from the top again.
         _playFrom.value = 0
+        playFromChosen = -1
     }
 
     // --- Live grid (« Live » page): each track launches its own scene on a global quantum -------
@@ -5936,6 +5945,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         if (_take.value is com.pocketstudio.app.live.TakeUi.Done) _take.value = com.pocketstudio.app.live.TakeUi.Ready
         session.edit { it.restoreVersion(index, System.currentTimeMillis()) }
         _playFrom.value = 0
+        playFromChosen = -1
         syncEngine()
         // Its pads' sounds (on disk, not in memory while it was put aside) come back to the pads.
         reloadMissingSamples()
@@ -9820,16 +9830,21 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     /**
      * « ▶ le morceau »: the song, from where ▶ starts it (« Jouer depuis… »; « ⟳ Partie » off). Playing it, a touch
-     * stops; a part looping, the song takes over at the next bar. No song yet: the part open, as ▶ always did.
+     * stops; a part looping, the song starts again from there. No song yet: the part open, as ▶ always did.
      */
     fun toggleWholeSong() {
         if (_transport.value.playing) {
-            if (!_loopPart.value || project.value.song.isEmpty()) togglePlay() else setLoopPart(false)
-            return
+            if (!_loopPart.value || project.value.song.isEmpty()) {
+                togglePlay()
+                return
+            }
+            // Lot RESTES, R1 (C11): a part looping, the song starts again from its start (bar 1, or the part chosen
+            // in « Jouer depuis… »), not from where the loop happens to be.
+            togglePlay()
         }
         if (project.value.song.isNotEmpty()) loopPartOff()
         // Tour 7, lot 4, D1: the button says the song; a part picked to edit is not where it starts.
-        if (playFromByEditing) _playFrom.value = 0
+        _playFrom.value = playFromChosen.takeIf { it in project.value.song.indices } ?: 0
         playFromByEditing = false
         togglePlay()
     }

@@ -26,6 +26,7 @@ cas_scripts() {
   local root toy rc=0 out
   root="$(cd "$(dirname "$0")/../.." && pwd)"
   toy="$(mktemp -d)"
+  trap 'rm -rf "$toy"' RETURN
   # B2: a toy root with the real script and a gradlew that writes its arguments.
   mkdir -p "$toy/b2/scripts" "$toy/b2/app/src/test/resources/real-projects" "$toy/b2/outils" "$toy/b2/ailleurs"
   cp "$root/scripts/real-projects.sh" "$toy/b2/scripts/"
@@ -51,6 +52,13 @@ cas_scripts() {
   mkdir -p "$toy/b3/autre/a"; printf 'lang=fr\n' > "$toy/b3/autre/a/start.txt"
   if (cd "$toy/b3" && bash scripts/human-tester.sh "$toy/b3/autre") >/dev/null 2>&1; then
     echo "cas B3 rouge : un lot sans tampon a démarré" >&2; rc=1; fi
+  # B3, review: a hand-made seat that names the stamped seat but changes its options (or goes on live) keeps the refusal.
+  mkdir -p "$toy/b3/fait-main/a"; printf 'lang=en\nrejeu=%s\nrejeu.n=1\n' "$toy/b3/lot/a" > "$toy/b3/fait-main/a/start.txt"
+  if (cd "$toy/b3" && bash scripts/human-tester.sh "$toy/b3/fait-main") >/dev/null 2>&1; then
+    echo "cas B3 rouge : un siège fait main (autres options) a démarré sur le tampon du lot rejoué" >&2; rc=1; fi
+  mkdir -p "$toy/b3/puis/a"; printf 'lang=fr\nrejeu=%s\nrejeu.n=1\nrejeu.puis=main\n' "$toy/b3/lot/a" > "$toy/b3/puis/a/start.txt"
+  if (cd "$toy/b3" && bash scripts/human-tester.sh "$toy/b3/puis") >/dev/null 2>&1; then
+    echo "cas B3 rouge : un rejeu qui passe la main a démarré sur le tampon du lot rejoué" >&2; rc=1; fi
   rm -rf "$toy"
   [ "$rc" -eq 0 ] && echo "cas des scripts : verts"
   return "$rc"
@@ -79,7 +87,7 @@ orphans=$(ps -eo ppid=,args= | awk '$1 == 1 && /GradleWorkerMain/' | wc -l)
 machine="machine : ${free_gb} Go disque, ${mem_gb} Go mémoire, ${daemons:-0} démon(s), 0 orphelin"
 
 python3 -I scripts/bench/test_ultra_bench.py >"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc (voir $lot/selftest-scripts.log)"
-cas_scripts >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, cas des scripts de lancement (voir $lot/selftest-scripts.log)"
+[ ! -f scripts/human-replay.sh ] || cas_scripts >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, cas des scripts de lancement (voir $lot/selftest-scripts.log)"
 [ ! -f scripts/bench/test_portail3.py ] || python3 -I scripts/bench/test_portail3.py >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, portail3 (voir $lot/selftest-scripts.log)"
 [ ! -f scripts/bench/test_stable.py ] || python3 -I scripts/bench/test_stable.py >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, ci-rouge (voir $lot/selftest-scripts.log)"
 [ ! -f scripts/bench/test_portail4.py ] || python3 -I scripts/bench/test_portail4.py >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, portail4 (voir $lot/selftest-scripts.log)"

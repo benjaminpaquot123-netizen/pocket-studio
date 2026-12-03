@@ -8,8 +8,9 @@ class RestesModelTest {
     /** R2 (S-g21): a tutorial's project has no style (its Guide, chords and acid stay as they are), yet aims at its course's. */
     @Test
     fun r2UnstyledProjectInADrillCourseAimsAtDrill() {
-        val p = Project(name = "")
-        assertEquals(null, p.style)
+        val p0 = Project(name = "")
+        assertEquals(null, p0.style)
+        val p = p0.copy(mixer = LoudnessTargets.withTarget(p0.mixer, LoudnessTarget.AUTO))
         val none: Float? = LoudnessTargets.of(p)
         assertEquals("outside a course: the hand-made default", LoudnessTargets.DEFAULT_LUFS as Float?, none)
         val drill: Float? = LoudnessTargets.of(p, courseStyle = "drill")

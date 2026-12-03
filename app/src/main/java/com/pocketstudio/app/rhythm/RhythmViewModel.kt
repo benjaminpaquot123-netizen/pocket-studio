@@ -11016,11 +11016,30 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         if (NativeEngine.isAvailable) NativeEngine.setLoudnessTarget(loudnessLufs(project.value))
     }
 
+    /**
+     * Lot RESTES, R2 (S-g21): the style of the course being played (null: no course). A tutorial's project
+     * keeps no style of its own, yet its target, its badge and its export aim at the course's.
+     */
+    @Volatile private var courseStyle: String? = null
+
+    /** The course style the loudness target follows (tests). */
+    internal val courseStyleForTest: String? get() = courseStyle
+
+    /** The target [p] is brought to here: its own, or its course's when it has no style (lot RESTES, R2). */
+    internal fun targetLufsOf(p: Project): Float? = com.pocketstudio.model.LoudnessTargets.of(p, courseStyle)
+
+    /** Lot RESTES, R2: a course of [style] starts (null: it ends); the live target follows at once. */
+    fun setCourseStyle(style: String?) {
+        if (courseStyle == style) return
+        courseStyle = style
+        if (NativeEngine.isAvailable) NativeEngine.setLoudnessTarget(loudnessLufs(project.value))
+    }
+
     private fun loudnessLufs(p: Project): Float? {
         // Lot E: syncEngine sends the target from here (live, or into an export being described): the
         // master pro's settings go with it, to the same engine.
         pushMasterPro(p)
-        return com.pocketstudio.model.LoudnessTargets.of(p)
+        return targetLufsOf(p)
     }
 
     /** Lot E: the pro target's mode, the ceiling and the limiter's settings (the defaults: the master as before). */
@@ -11289,7 +11308,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             val mixBands = if (out.extension == "wav") com.pocketstudio.app.export.Bands.of(out) else null
             com.pocketstudio.app.export.ProReport.write(
                 out, tags.title, settings.format.name.uppercase(), rate, bits,
-                com.pocketstudio.model.LoudnessTargets.of(p), ceilingDb, report, decodedPeak,
+                targetLufsOf(p), ceilingDb, report, decodedPeak,
                 mixBands, masterPro.referenceBands(), p.mixer.pro?.referenceName,
             )
         }.onFailure { AppLog.add("Export : rapport impossible (${it.message})") }.getOrNull()
@@ -11801,7 +11820,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                 _export.value = _export.value.copy(running = false, files = done, savedInMusic = musicOk, reportInDocuments = reportOk, stage = null, loudness = loudness,
                     truePeakDb = truePeak, seconds = seconds, lossDb = loss, decodedPeakDb = decodedPeak, writtenRate = writtenRate,
                     writtenBits = writtenBits, writtenFormat = settings.format, sharing = false, proReport = proReport, madeFrom = ExportUi.madeHash(made),
-                    targetLufs = com.pocketstudio.model.LoudnessTargets.of(p)?.toDouble(),
+                    targetLufs = targetLufsOf(p)?.toDouble(),
                     targetChoice = com.pocketstudio.model.LoudnessTargets.choiceOf(p.mixer),
                     targetWholeSong = com.pocketstudio.model.LoudnessTargets.wholeSong(p.mixer) || p.mixVersion < Project.MIX_V2)
                 ending = tr("Fichier prêt : %s", done.joinToString(", ") { it.name })

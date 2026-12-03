@@ -53,4 +53,19 @@ class RestesTest {
         vm.toggleWholeSong()
         assertEquals("« Jouer depuis… › B » is a choice: kept", listOf("song 1"), vm.playStartsForTest)
     }
+
+    /** R2 (S-g21): in a drill course, the unstyled tutorial project aims at drill's target (−8,5), not the default (−9). */
+    @Test
+    fun r2TutorialProjectAimsAtItsCourseStyle() {
+        File(app.filesDir, "projects").deleteRecursively()
+        val vm = RhythmViewModel(app)
+        val p0 = vm.project.value.copy(style = null)
+        val p = p0.copy(mixer = com.pocketstudio.model.LoudnessTargets.withTarget(p0.mixer, com.pocketstudio.model.LoudnessTarget.AUTO))
+        assertEquals(com.pocketstudio.model.LoudnessTargets.DEFAULT_LUFS, vm.targetLufsOf(p)!!, 0f)
+        vm.setCourseStyle("drill")
+        assertEquals(-8.5f, vm.targetLufsOf(p)!!, 0f)
+        assertEquals(-8.5f, com.pocketstudio.app.mixer.TargetPick.of(p, vm.courseStyleForTest).styleLufs, 0f)
+        vm.setCourseStyle(null)
+        assertEquals(com.pocketstudio.model.LoudnessTargets.DEFAULT_LUFS, vm.targetLufsOf(p)!!, 0f)
+    }
 }

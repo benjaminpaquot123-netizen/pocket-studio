@@ -130,14 +130,14 @@ class SonReelTest {
         return Survey(rows, changed, defaults)
     }
 
+    /** A pack file's kind from its name: "<kind>_01.flac" or "<kind>_<name>_01.flac" (sons-packs-9); open_hat is the one kind with an underscore. */
+    private fun kindOf(file: String): String = file.substringBeforeLast('_').let { if (it.startsWith("open_hat")) "open_hat" else it.substringBefore('_') }
+
     /**
      * The sounds the app carries (app/build.gradle.kts, default-sounds:begin … end, "<pack>/<file> <sha256>"):
      * with the real packs, exactly what the styles play, file by file; without them (CI), packs the styles name and
      * files a style plays when the phone holds only the list.
      */
-    /** A pack file's kind from its name: "<kind>_01.flac" or "<kind>_<name>_01.flac" (sons-packs-9); open_hat is the one kind with an underscore. */
-    private fun kindOf(file: String): String = file.substringBeforeLast('_').let { if (it.startsWith("open_hat")) "open_hat" else it.substringBefore('_') }
-
     private fun checkDefaultSounds(defaults: Set<String>, real: List<PackManifest>?) {
         val lines = File("../app/build.gradle.kts").readLines()
         val from = lines.indexOfFirst { it.trim() == "// default-sounds:begin" }

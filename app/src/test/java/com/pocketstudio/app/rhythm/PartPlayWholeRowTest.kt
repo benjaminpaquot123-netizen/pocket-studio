@@ -87,4 +87,16 @@ class PartPlayWholeRowTest {
         assertEquals(listOf("part 0"), vm.playStartsForTest)
         assertEquals(-1, vm.sessionUi.value.songIndex)
     }
+
+    @Test
+    fun theGeneralPlayWithPartLoopOnStillLoopsTheSceneAlone() {
+        // The Remix's ▶ (and every tab's ▶) with « ⟳ Partie » on: the scene loops on its own, never the song row
+        // (CS-9 is « ▶ cette partie »'s alone; HumanRemixJourneyTest hears « la musique du projet joue en boucle »).
+        val vm = withSong(2)
+        vm.setLoopPart(true)
+        vm.togglePlay()
+        assertTrue(vm.transport.value.playing)
+        assertEquals(listOf("part 0"), vm.playStartsForTest)
+        assertEquals(-1, vm.sessionUi.value.songIndex)
+    }
 }

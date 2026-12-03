@@ -6,9 +6,9 @@ ci.yml (`:app:testDebugUnitTest :app:compareRoborazziDebug`). Annotations des 60
 (CI 513 à 911).
 
 ## Résultat des rejeux
-- Shard 2 (RemixSongEverywhere, Coquille2Seat, ScenariosTest) : A vert, B PASSAGE_2B.
-- Shard 3 (ScenariosVraisEcransTest, dernière classe) : A vert, B PASSAGE_3B.
-- Shard 5 (ScenariosVraisEcransTabletteTest, dernière classe) : A vert, B PASSAGE_5B.
+- Shard 2 (RemixSongEverywhere, Coquille2Seat, ScenariosTest) : A vert, B vert (151 classes).
+- Shard 3 (ScenariosVraisEcransTest, dernière classe) : A vert, B vert (144 classes).
+- Shard 5 (ScenariosVraisEcransTabletteTest, dernière classe) : A vert, B vert (150 classes).
 
 ## Défauts
 1 et 6. ScenariosVraisEcrans(Tablette)#theSongIsLeftWhilePlaying… « aucun autre projet visible » (même test ;

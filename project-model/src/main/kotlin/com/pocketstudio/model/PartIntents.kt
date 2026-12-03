@@ -382,6 +382,12 @@ fun Project.songEndPlace(): Int {
  */
 fun Project.partEnergy(index: Int): Int {
     val part = song.getOrNull(index) ?: return 3
+    // A fill's or a crash's piece shows its section's level (see [accentPieces]).
+    val section = songSections().firstOrNull { index in it }
+    if (section != null && index in accentPieces(section)) {
+        val own = section.firstOrNull { it !in accentPieces(section) }
+        if (own != null) return partEnergy(own)
+    }
     val drumsOn = part.plays(SongPart.DRUMS)
     val layer = part.play[SongPart.DRUMS]?.let { allScenes.getOrNull(it)?.label?.endsWith(Scene.ENERGY_SUFFIX) } == true
     val bassOn = bassKeys().any { part.plays(it) }
@@ -401,43 +407,99 @@ fun Project.partEnergy(index: Int): Int {
  * pads and the voices keep what they had. The filter's curve is only written when the level
  * asks for it or a curve already moves it.
  */
-fun Project.withPartEnergy(index: Int, level: Int): Project {
-    val part = song.getOrNull(index) ?: return this
+fun Project.withPartEnergy(index: Int, level: Int): Project = partEnergyOf(index, level).first
+
+/**
+ * True when « Énergie » [level] on part [index] would have left one of its pieces silent: a sound
+ * is kept there instead (the voice first, else the bass, else the drums) and the sheet says so.
+ */
+fun Project.energyKeepsASound(index: Int, level: Int): Boolean = partEnergyOf(index, level).second
+
+/** Something sounds in [part]: a drum hit, a 303 note or a track's note (audio tracks aside). */
+fun Project.partHeard(part: SongPart): Boolean {
+    val v = partView(part)
+    return v.drums.lanes.any { it.hits.isNotEmpty() } || v.acid.steps.any { it.gate } || v.instrumentTracks.any { it.notes.notes.isNotEmpty() }
+}
+
+/**
+ * C3: the level goes to every piece of the section part [index] is in ([songSections]): its
+ * variations and mixed pieces follow. C1: a piece the level would silence keeps one sound.
+ */
+private fun Project.partEnergyOf(index: Int, level: Int): Pair<Project, Boolean> {
+    if (song.getOrNull(index) == null) return this to false
+    val section = songSections().firstOrNull { index in it } ?: index..index
     val l = level.coerceIn(1, 4)
     val keys = partKeys
     val bass = bassKeys()
     val kept = (padTrackIds().map { SongPart.inst(it) } + audioTracks.map { SongPart.audio(it.id) }).toSet() + SongPart.REMIX
-    val others = keys.filter { it != SongPart.DRUMS && it !in bass && it !in kept }.toSet()
+    val others = keys.filter { it != SongPart.DRUMS && it !in bass && it !in kept }
     val silent = when (l) {
         1 -> setOf(SongPart.DRUMS) + bass + others
         2 -> setOf(SongPart.DRUMS) + others
         else -> emptySet()
     }
-    var p = editPart(index) { it.copy(muted = silent + (it.muted intersect kept)) }
-    val layer = part.play[SongPart.DRUMS]?.takeIf { allScenes.getOrNull(it)?.label?.endsWith(Scene.ENERGY_SUFFIX) == true }
-    if (l == 4 && layer == null) {
-        val slot = p.freeSceneSlot()
-        if (slot != null) {
-            val base = part.sceneFor(SongPart.DRUMS)
-            val label = (p.allScenes.getOrNull(base)?.label?.ifBlank { null } ?: Scene.NAMES.getOrElse(base) { "?" }).take(Scene.MAX_LABEL - Scene.ENERGY_SUFFIX.length) + Scene.ENERGY_SUFFIX
-            p = p.copyScene(base, slot, label).editScene(slot) { s -> s.copy(drums = PartIntents.withExtraLayer(s.drums, stepsPerBar)) }
-            p = p.editPart(index) { it.copy(play = it.play + (SongPart.DRUMS to slot)) }
+    // What a silent piece gets back first: its voice, else its bass, else its drums.
+    val rescue = others + bass + SongPart.DRUMS
+    var p = this
+    var keptASound = false
+    val layers = HashMap<Int, Int>()
+    // A fill or a crash in the section (drums from another scene) keeps it at 4: the layer goes on the section's own drums.
+    val accents = p.accentPieces(section)
+    for (i in section) {
+        val part = p.song[i]
+        var muted = silent + (part.muted intersect kept)
+        if (muted.isNotEmpty() && p.partHeard(part) && !p.partHeard(part.copy(muted = muted))) {
+            val back = rescue.firstOrNull { it in muted && p.partHeard(part.copy(muted = muted - it)) }
+            if (back != null) { muted = muted - back; keptASound = true }
         }
-    } else if (l < 4 && layer != null) {
-        p = p.editPart(index) { it.copy(play = it.play - SongPart.DRUMS) }
+        p = p.editPart(i) { it.copy(muted = muted) }
+        val layer = part.play[SongPart.DRUMS]?.takeIf { p.allScenes.getOrNull(it)?.label?.endsWith(Scene.ENERGY_SUFFIX) == true }
+        if (l == 4 && layer == null && i !in accents) {
+            val base = part.sceneFor(SongPart.DRUMS)
+            val slot = layers[base] ?: p.freeSceneSlot()?.also { slot ->
+                val label = (p.allScenes.getOrNull(base)?.label?.ifBlank { null } ?: Scene.NAMES.getOrElse(base) { "?" }).take(Scene.MAX_LABEL - Scene.ENERGY_SUFFIX.length) + Scene.ENERGY_SUFFIX
+                p = p.copyScene(base, slot, label).editScene(slot) { s -> s.copy(drums = PartIntents.withExtraLayer(s.drums, stepsPerBar)) }
+                layers[base] = slot
+            }
+            if (slot != null) p = p.editPart(i) { it.copy(play = it.play + (SongPart.DRUMS to slot)) }
+        } else if (l < 4 && layer != null) {
+            p = p.editPart(i) { it.copy(play = it.play - SongPart.DRUMS) }
+        }
     }
-    // The filter: closed a little for 1 and 2, open for 3 and 4 (only when a curve already moves it).
+    // The filter: closed a little for 1 and 2, open for 3 and 4 (only when a curve already moves it), over the whole section.
     val target = AutoTarget.live(AutoTarget.LIVE_FILTER)
     val value = when (l) { 1 -> PartIntents.ENERGY_1_FILTER; 2 -> PartIntents.ENERGY_2_FILTER; else -> PartIntents.FILTER_OPEN }
     if (l <= 2 || p.automation.any { it.target == target }) {
-        val start = p.partBar(index)
-        val end = start + p.partBars(index) - 1
+        val start = p.partBar(section.first)
+        val end = p.partBar(section.last) + p.partBars(section.last) - 1
         if (end < AutomationLane.MAX_SONG_BARS) {
             p = p.withSongLane(target, songOnly = true) { it.withSongZone(start, end, value, PartIntents.FILTER_OPEN, p.songBars) } ?: p
         }
     }
-    return p
+    return p to keptASound
 }
+
+/**
+ * The pieces of [section] whose drums play another scene that is no energy layer (a fill, a crash),
+ * when the section has pieces of its own drums too; none otherwise.
+ */
+private fun Project.accentPieces(section: IntRange): Set<Int> {
+    val accents = section.filter { i ->
+        song[i].play[SongPart.DRUMS]?.let { allScenes.getOrNull(it)?.label?.endsWith(Scene.ENERGY_SUFFIX) != true } == true
+    }.toSet()
+    return if (accents.size < section.count()) accents else emptySet()
+}
+
+/** Bars song part [index] lasts (0 when there is none). */
+fun Project.partBarCount(index: Int): Int = if (song.getOrNull(index) == null) 0 else partBars(index)
+
+/** C5 « + » / « − »: part [index] [by] bars longer (or shorter), one bar at least. */
+fun Project.addPartBars(index: Int, by: Int): Project =
+    if (song.getOrNull(index) == null) this else withPartBars(index, (partBars(index) + by).coerceIn(1, SongPart.MAX_BARS))
+
+/** C5 « ×2 »: part [index] twice as long. */
+fun Project.doublePart(index: Int): Project =
+    if (song.getOrNull(index) == null) this else withPartBars(index, (partBars(index) * 2).coerceAtMost(SongPart.MAX_BARS))
 
 /**
  * Part [index] [bars] bars long: whole passes of its scene when they fit (its repeats), else a

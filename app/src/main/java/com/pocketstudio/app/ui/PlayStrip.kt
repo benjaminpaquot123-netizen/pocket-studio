@@ -312,11 +312,23 @@ private fun BarsFitting(bar: Int, bars: Int, color: Color) = BoxWithConstraints 
         }
         add(Triple("$bar/$bars", "$widest/$bars", base))
     }
-    val (text, _, style) = choices.firstOrNull { (_, probe, style) ->
-        measurer.measure(probe, style, maxLines = 1, softWrap = false).size.width <= constraints.maxWidth
-    } ?: choices.last()
+    // Lot FIX-TE: a tall script (Arabic) at 200 % draws its line taller than its font says (44 dp for 14 sp): under the
+    // part's name only ~31 dp are left in the strip, and « المازورة 1/3 » was cut at its foot. Each choice must fit in
+    // height too; when none does, the same choices a size smaller (never under 7 sp), tried only then.
+    fun fits(probe: String, style: androidx.compose.ui.text.TextStyle) =
+        measurer.measure(probe, style, maxLines = 1, softWrap = false).size.let { it.width <= constraints.maxWidth && it.height <= constraints.maxHeight }
+    val smaller = choices.asSequence().flatMap { (shown, probe, style) ->
+        val from = style.fontSize.value.toInt() - 1
+        (from downTo BAR_LEAST_SP).asSequence().map { Triple(shown, probe, style.copy(fontSize = it.sp)) }
+    }
+    val (text, _, style) = choices.firstOrNull { (_, probe, style) -> fits(probe, style) }
+        ?: smaller.firstOrNull { (_, probe, style) -> fits(probe, style) }
+        ?: choices.last()
     RollingText(text, style = style, color = color, maxLines = 1, softWrap = false, modifier = Modifier.testTag("top_position_bar"))
 }
+
+/** The least size of the bar's words when a tall script leaves them little height (lot FIX-TE). */
+private const val BAR_LEAST_SP = 7
 
 /** "Refrain · mes. 17/60" (green while it plays); with a song, a touch lists its parts to play from. */
 @Composable

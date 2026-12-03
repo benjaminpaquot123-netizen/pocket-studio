@@ -235,7 +235,25 @@ class TimelineActions(
     val trackSound: ((String) -> Unit)? = null,
     /** Phase 36: « Ce qui joue » in scene (index), from the part sheet a long press on a flag opens. */
     val whatPlays: (Int) -> Unit = {},
+    /**
+     * Lot SESSION-SYNTH (P-g10): brick (first, a scene) named (second, its stored label: a section key or a typed name),
+     * from a part's sheet, as on the Session screen; null: the sheet has no « Renommer ».
+     */
+    val renameScene: ((Int, String) -> Unit)? = null,
 )
+
+/** The timeline part sheet's other actions on part [i] of [p]; [rename] opens the naming of its brick (null: none). */
+internal fun timelinePartMore(p: Project, i: Int, actions: TimelineActions, rename: (() -> Unit)?): PartMoreActions {
+    val full = p.song.size >= SongPart.MAX_PARTS
+    return PartMoreActions(
+        whatPlays = { p.song.getOrNull(i)?.let { actions.whatPlays(it.scene) } },
+        moveUp = if (i > 0) ({ actions.movePart(i, i - 1) }) else null,
+        moveDown = if (i < p.song.lastIndex) ({ actions.movePart(i, i + 1) }) else null,
+        duplicate = if (!full) ({ actions.duplicatePart(i) }) else null,
+        remove = { actions.removePart(i) },
+        rename = if (actions.renameScene != null) rename else null,
+    )
+}
 
 private val BAND_H = 30.dp
 private val BARS_H = 24.dp
@@ -768,7 +786,8 @@ private fun TimelineTools(
 private fun ZoomIcons(view: TimelineView, scroller: TimelineScroller, songBars: Int, minPx: Float, maxPx: Float, zoomAnchor: () -> Float) {
     ToolIcon(Icons.Filled.ZoomIn, tr("Zoomer"), "timeline_zoom_in") { scroller.zoomBy(1.6f, minPx, maxPx, zoomAnchor) }
     ToolIcon(Icons.Filled.ZoomOut, tr("Dézoomer"), "timeline_zoom_out") { scroller.zoomBy(1f / 1.6f, minPx, maxPx, zoomAnchor) }
-    ToolIcon(Icons.Filled.ZoomOutMap, tr("Voir tout le morceau"), "timeline_fit") {
+    // Lit while the whole song is already on the screen (P-g9: a touch then changes nothing, and says so).
+    ToolIcon(Icons.Filled.ZoomOutMap, tr("Voir tout le morceau"), "timeline_fit", on = songOnScreen(view, songBars)) {
         scroller.fit((view.viewport / (songBars.coerceAtLeast(1) + 1)).coerceIn(minPx, maxPx))
     }
 }
@@ -791,11 +810,15 @@ private fun ToolPill(label: String, on: Boolean, tag: String, icon: ImageVector,
     }
 }
 
-/** A button of the tool line: an icon alone, 48 dp, lit when [on]. */
+/** The whole song is on the screen: no scroll, and its bars fit in the grid's width. */
+internal fun songOnScreen(view: TimelineView, songBars: Int): Boolean =
+    view.viewport > 0f && view.scrollX < 1f && songBars.coerceAtLeast(1) * view.barPx <= view.viewport + 1f
+
+/** A button of the tool line: an icon alone, 48 dp, lit (and said selected) when [on]; null: never lit. */
 @Composable
-private fun ToolIcon(icon: ImageVector, description: String, tag: String, on: Boolean = false, onClick: () -> Unit) {
-    IconButton(onClick = onClick, modifier = Modifier.testTag(tag)) {
-        Icon(icon, contentDescription = description, tint = if (on) Neon.Cyan else Neon.TextPrimary)
+private fun ToolIcon(icon: ImageVector, description: String, tag: String, on: Boolean? = null, onClick: () -> Unit) {
+    IconButton(onClick = onClick, modifier = Modifier.testTag(tag).then(if (on != null) Modifier.semantics { selected = on } else Modifier)) {
+        Icon(icon, contentDescription = description, tint = if (on == true) Neon.Cyan else Neon.TextPrimary)
     }
 }
 
@@ -1094,6 +1117,7 @@ private fun TimelineRuler(
     var dragStartX by remember { mutableFloatStateOf(0f) }
     // Phase 36: a long press on a part's flag, released without sliding, opens its sheet.
     var sheetFor by remember { mutableStateOf<Int?>(null) }
+    var renaming by remember { mutableStateOf<Int?>(null) }
     val slop = with(LocalDensity.current) { 12.dp.toPx() }
     val bandPx = with(LocalDensity.current) { BAND_H.toPx() }
     fun partAt(x: Float): Int {
@@ -1108,8 +1132,8 @@ private fun TimelineRuler(
     }
     Canvas(
         modifier
-            // One detector for the three gestures, so they never race: a touch plays from the part
-            // there; a long press then a slide moves a part (on the flags) or loops over parts (on
+            // One detector for the three gestures, so they never race: a touch on a flag opens its
+            // part's sheet, on the bars plays from the part there; a long press then a slide moves a part (on the flags) or loops over parts (on
             // the bars); a long press let go where it was opens the part's sheet (on the flags).
             .pointerInput(Unit) {
                 awaitEachGesture {
@@ -1118,10 +1142,12 @@ private fun TimelineRuler(
                     if (long == null) {
                         val up = currentEvent.changes.firstOrNull { it.id == down.id }
                         if (up != null && up.changedToUp() && !up.isConsumed) {
-                            // A touch on the ruler plays from the part there (the song moves on at part boundaries).
+                            // A touch on a part's flag selects it (its sheet opens, nothing plays: P-g8); on the
+                            // bars, it plays from the part there (the song moves on at part boundaries).
                             val stepPx = view.barPx / view.stepsPerBar
                             val i = latestUi.project.partAtStep(((view.scrollX + down.position.x) / stepPx).toInt())
-                            if (i >= 0) latestActions.playPart(i)
+                            if (i >= 0 && down.position.y < bandPx) sheetFor = i
+                            else if (i >= 0) latestActions.playPart(i)
                         }
                         return@awaitEachGesture
                     }
@@ -1260,18 +1286,19 @@ private fun TimelineRuler(
         if (sheet == null) {
             LaunchedEffect(Unit) { sheetFor = null }
         } else {
-            val full = p.song.size >= SongPart.MAX_PARTS
             PartSheet(
                 sheet, onIntent = { actions.partIntent(i, it) }, close = { sheetFor = null },
-                more = PartMoreActions(
-                    whatPlays = { p.song.getOrNull(i)?.let { actions.whatPlays(it.scene) } },
-                    moveUp = if (i > 0) ({ actions.movePart(i, i - 1) }) else null,
-                    moveDown = if (i < p.song.lastIndex) ({ actions.movePart(i, i + 1) }) else null,
-                    duplicate = if (!full) ({ actions.duplicatePart(i) }) else null,
-                    remove = { actions.removePart(i) },
-                ),
+                more = timelinePartMore(p, i, actions) { renaming = p.song.getOrNull(i)?.scene },
+                project = p,
             )
         }
+    }
+    renaming?.let { scene ->
+        RenameSceneDialog(
+            scene, p.scenes.getOrNull(scene)?.label.orEmpty(),
+            onDone = { label -> actions.renameScene?.invoke(scene, label); renaming = null },
+            onDismiss = { renaming = null },
+        )
     }
 }
 
@@ -1750,7 +1777,7 @@ private fun ClipMenuAt(m: ClipMenu, ui: TimelineUi, actions: TimelineActions, cl
         )
     }
     if (sheet && sheetUi != null) {
-        PartSheet(sheetUi, onIntent = { actions.partIntent(m.part, it) }, close = close)
+        PartSheet(sheetUi, onIntent = { actions.partIntent(m.part, it) }, close = close, project = p)
     }
     if (inserting) {
         TimelineScenePicker(

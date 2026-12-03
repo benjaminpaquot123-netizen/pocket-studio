@@ -42,6 +42,7 @@ import com.pocketstudio.model.Buses
 import com.pocketstudio.model.Channel
 import com.pocketstudio.model.EffectType
 import com.pocketstudio.model.Insert
+import com.pocketstudio.model.hasPoints
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ShowChart
 import androidx.compose.material3.IconButton
@@ -240,7 +241,8 @@ fun MixerScreen(
         onFocused()
     }
     val lanesOn = androidx.compose.runtime.remember(automation.lanes) {
-        automation.lanes.groupingBy { it.target.ch.takeIf { _ -> it.target.kind != com.pocketstudio.model.AutoTarget.BUS_PARAM && it.target.kind != com.pocketstudio.model.AutoTarget.LIVE } ?: -1 }.eachCount()
+        // Relecture T13 (as P-g11's card): a lane left empty moves nothing; one setting counts once.
+        automation.lanes.filter { it.hasPoints }.distinctBy { it.target }.groupingBy { it.target.ch.takeIf { _ -> it.target.kind != com.pocketstudio.model.AutoTarget.BUS_PARAM && it.target.kind != com.pocketstudio.model.AutoTarget.LIVE } ?: -1 }.eachCount()
     }
     // On a tablet the channel strips stay on the left; the master, buses, automation and export on the right.
     val lyingDown = androidx.compose.ui.platform.LocalConfiguration.current.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
@@ -252,7 +254,7 @@ fun MixerScreen(
     FitFaders(
         fit = !lying && songTracks == null && maxHeight != Dp.Infinity, paneWidth = paneWidth, paneHeight = maxHeight - 24.dp,
         fallback = consoleFaderHeight(maxHeight, lying),
-        probe = fitProbe(strips, channels, lanesOn, automation.lanes.size),
+        probe = fitProbe(strips, channels, lanesOn, automation.lanes.movingCount()),
     ) { faderHeight, hint ->
     // Tour 8 (mixer8): turned lying down, the page goes from one column to two; each pane's content moves there with
     // its state (a strip's open sheet, the console's scroll, the master's open « Effets ») instead of starting again.
@@ -265,7 +267,7 @@ fun MixerScreen(
             faderHeight = faderHeight, hint = hint,
         )
         songTracks?.invoke()
-        AutomationEntry(automation.lanes.size, show = { scope.launch { automationCard.bringIntoView() } }, overview = { overview(null) })
+        AutomationEntry(automation.lanes.movingCount(), show = { scope.launch { automationCard.bringIntoView() } }, overview = { overview(null) })
     }
     val secondNow = androidx.compose.runtime.rememberUpdatedState<@Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit> {
         AutomationCard(
@@ -425,6 +427,9 @@ private class ShownSlot {
 
 /** The lowest fader [FitFaders] gives, as lying down (a finger's reach). */
 private val FIT_FADER_MIN = 80.dp
+
+/** T13 P-g11: the settings a curve moves (a lane opened but left empty moves nothing; one setting counts once). */
+internal fun List<com.pocketstudio.model.AutomationLane>.movingCount(): Int = filter { it.hasPoints }.map { it.target }.distinct().size
 
 /** Automation near the top of the mixer: how many curves move, a touch to them, a touch to « Ce qui joue ». */
 @Composable

@@ -109,8 +109,10 @@ class T11S17LongNoteDoItTest {
         settle()
         // The bars dotted now written: « Copier sur les mesures suivantes » writes the rest of the line.
         if (TutoChecks.need(step, h.vm.project.value, target) is TutoNeed.Copy) {
-            val copy = listOf("tuto_need", "tuto_need_folded", "tuto_roll_copy").firstOrNull(::has)
-            assertTrue("$id: « Copier » offered once the dotted bars are written", copy != null)
+            // The tutorial publishes its need after a debounce in real time (TutoController.debounceMs): awaited, not one settle.
+            val tags = listOf("tuto_need", "tuto_need_folded", "tuto_roll_copy")
+            await("$id: « Copier » offered once the dotted bars are written") { tags.any(::has) }
+            val copy = tags.firstOrNull(::has)
             compose.onNodeWithTag(copy!!, useUnmergedTree = true).performClick()
             settle()
         }

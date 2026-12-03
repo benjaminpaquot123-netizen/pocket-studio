@@ -57,6 +57,9 @@ class T13DoneBarSparesMenuTest : HumanTester("t13-done-bar-menu") {
         tap("part_menu_0")
         waitFor("the part's sheet") { centerOf("part_longer") != null }
         tap("part_longer")
+        // Lot SESSION-SYNTH, P-g7: the sheet stays open after a choice, saying what it did; « Fermer » closes it.
+        waitFor("the sheet saying what it did") { centerOf("part_sheet_done") != null }
+        tap("part_sheet_close")
         waitFor("the sheet closing") { centerOf("part_sheet") == null }
         val undo = compose.onAllNodes(SemanticsMatcher.expectValue(SemanticsProperties.TestTag, "done_undo"), useUnmergedTree = true)
             .fetchSemanticsNodes().single().boundsInRoot

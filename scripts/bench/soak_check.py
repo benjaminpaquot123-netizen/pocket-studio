@@ -52,6 +52,32 @@ def drifted_copy(pslive, out, from_swap):
 MUTE_DRUMS = "C 22 1.0 0 0\n"
 
 
+def loop_rows_of(log):
+    loops_line = next((l for l in log if l.startswith("LOOPS ")), "LOOPS 0:")
+    return re.findall(r" (\d+)-(\d+)s (-?[0-9.]+)dB/([+-][0-9.]+)dB", loops_line)
+
+
+def drift_selftest(args, loop_rows=None):
+    """(ok, text): the recording with the drums muted from loop 3 must be flagged DRIFT."""
+    if loop_rows is None:
+        loop_rows = loop_rows_of(open(os.path.join(args.dir, "log", args.style + ".txt")).read().splitlines())
+    pslive = os.path.join(args.dir, "cmds", args.style + ".pslive")
+    n = parts_per_loop(pslive)
+    bad = os.path.join(args.dir, "drift-selftest.pslive")
+    changed = drifted_copy(pslive, bad, 2 * n)
+    # Three whole loops and a bit: the third one, drums off, against the second.
+    if loop_rows:
+        loop_s = int(loop_rows[0][1]) - int(loop_rows[0][0]) + 1
+    else:
+        loop_s = args.seconds / 3
+    seconds = min(args.seconds, 3 * loop_s + 20)
+    r = subprocess.run([args.ps_live, "--quiet", "--seconds", str(int(seconds)), bad], capture_output=True, text=True)
+    drift = [l for l in r.stdout.splitlines() if l.startswith("FLAG DRIFT")]
+    if changed == 0 or not drift:
+        return False, f"self-test: the drums muted from loop 3 ({changed} commands) were not flagged DRIFT: {r.stdout.splitlines()[-3:]}"
+    return True, f"ok ({drift[0][5:]})"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("ps_live")
@@ -60,7 +86,12 @@ def main():
     ap.add_argument("seconds", type=float)
     ap.add_argument("--out", required=True)
     ap.add_argument("--no-selftest", action="store_true")
+    ap.add_argument("--selftest-only", action="store_true", help="only the drift self-test, on a soak already played")
     args = ap.parse_args()
+    if args.selftest_only:
+        ok, text = drift_selftest(args)
+        print(text)
+        sys.exit(0 if ok else 1)
     failures = []
     log = open(os.path.join(args.dir, "log", args.style + ".txt")).read().splitlines()
     flags = [l[5:] for l in log if l.startswith("FLAG ")]
@@ -81,27 +112,16 @@ def main():
         failures.append(alloc)
     if blocks < want_blocks:
         failures.append(f"{blocks} callbacks for {want_blocks} expected")
-    loop_rows = re.findall(r" (\d+)-(\d+)s (-?[0-9.]+)dB/([+-][0-9.]+)dB", loops_line)
+    loop_rows = loop_rows_of(log)
 
     selftest = "non lancé"
     if not args.no_selftest:
-        pslive = os.path.join(args.dir, "cmds", args.style + ".pslive")
-        n = parts_per_loop(pslive)
-        bad = os.path.join(args.dir, "drift-selftest.pslive")
-        changed = drifted_copy(pslive, bad, 2 * n)
-        # Three whole loops and a bit: the third one, drums off, against the second.
-        if loop_rows:
-            loop_s = int(loop_rows[0][1]) - int(loop_rows[0][0]) + 1
+        ok, text = drift_selftest(args, loop_rows)
+        if ok:
+            selftest = text
         else:
-            loop_s = args.seconds / 3
-        seconds = min(args.seconds, 3 * loop_s + 20)
-        r = subprocess.run([args.ps_live, "--quiet", "--seconds", str(int(seconds)), bad], capture_output=True, text=True)
-        drift = [l for l in r.stdout.splitlines() if l.startswith("FLAG DRIFT")]
-        if changed == 0 or not drift:
-            failures.append(f"self-test: the drums muted from loop 3 ({changed} commands) were not flagged DRIFT: {r.stdout.splitlines()[-3:]}")
+            failures.append(text)
             selftest = "ÉCHEC"
-        else:
-            selftest = f"ok ({drift[0][5:]})"
 
     md = [f"# Endurance sur Linux : {args.style}, {args.seconds / 60:.0f} min", ""]
     md.append(("OK" if not failures else "**ÉCHEC**") + f" : {loops} tours entiers du morceau, {blocks} rappels audio, {len(flags)} alerte(s).")

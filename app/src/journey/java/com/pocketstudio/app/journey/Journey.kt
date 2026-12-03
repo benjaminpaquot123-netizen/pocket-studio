@@ -209,10 +209,11 @@ class Journey(private val driver: JourneyDriver, private val log: (String) -> Un
         }
     }
 
-    /** One of the part sheet's intentions ([intentTag]: part_fill, part_buildup_4…) on part [part]: done, the sheet closes. */
+    /** One of the part sheet's intentions ([intentTag]: part_fill, part_buildup_4…) on part [part]; the sheet stays open between choices, so it is closed by hand. */
     fun partIntent(part: Int, intentTag: String) {
         openPartSheet(part)
         tap(intentTag)
+        tap("part_sheet_close")
         awaitGone("part_sheet")
     }
 

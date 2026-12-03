@@ -1270,6 +1270,7 @@ private fun TimelineRuler(
                     duplicate = if (!full) ({ actions.duplicatePart(i) }) else null,
                     remove = { actions.removePart(i) },
                 ),
+                project = p,
             )
         }
     }
@@ -1750,7 +1751,7 @@ private fun ClipMenuAt(m: ClipMenu, ui: TimelineUi, actions: TimelineActions, cl
         )
     }
     if (sheet && sheetUi != null) {
-        PartSheet(sheetUi, onIntent = { actions.partIntent(m.part, it) }, close = close)
+        PartSheet(sheetUi, onIntent = { actions.partIntent(m.part, it) }, close = close, project = p)
     }
     if (inserting) {
         TimelineScenePicker(

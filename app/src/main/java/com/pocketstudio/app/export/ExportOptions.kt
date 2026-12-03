@@ -158,6 +158,11 @@ internal fun ExportOptionsPanel(export: com.pocketstudio.app.rhythm.ExportUi, ha
             }
             if (bits == 16) chip(o.shaping, tr("Dither mis en forme"), "export_shaping") { set(o.copy(shaping = !o.shaping)) }
         }
+        // Relecture T13: 16 or 24 bits chosen without a limiter cut a peak over 0 dB; 32 float keeps it.
+        if (!export.limited && bits < 32) androidx.compose.material3.Text(
+            tr("Le son risque de saturer : il est trop fort pour le fichier."),
+            style = small, color = com.pocketstudio.ui.Neon.Amber, modifier = Modifier.testTag("export_bits_clip"),
+        )
         if (bits == 16) androidx.compose.material3.Text(
             tr("En 16 bits, un léger bruit (dither) évite le grain des fondus ; mis en forme, il part dans les aigus où l'oreille l'entend moins."),
             style = small, color = com.pocketstudio.ui.Neon.TextSecondary,

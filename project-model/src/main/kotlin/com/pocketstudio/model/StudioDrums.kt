@@ -113,6 +113,8 @@ object StudioDrums {
      * in the mix than the studio kick and never rises again after its hit. The gains keep each song's level
      * (and its limiter's work) as with the studio kick. Minimal and jungle keep their studio kick (Benjamin,
      * 2026-12-01, after the before/after MP3s); bd_ada stays in the engine, unused by the styles.
+     * Lot KICK-STYLES: deep house, gabber, afrobeats and liquid drum & bass take it louder (their kick lifted
+     * the mix 1 to 2.8 dB, under 4): the studio, hard or kit kick stayed under their bass and chords.
      */
     val FREE_KICKS: Map<String, FreeKick> = run {
         val x0x = { g: Float -> FreeKick(PadVoice.FREE_X0XPROC1, 66f, g) }
@@ -120,6 +122,7 @@ object StudioDrums {
         mapOf(
             "acid_techno" to x0x(0.767f), "detroit" to sdb(0.767f), "dnb" to x0x(0.822f), "dubstep" to x0x(0.724f),
             "retro_techno" to sdb(RETRO_FREE_GAIN), "trance" to x0x(0.851f), "jump_up" to x0x(1f),
+            "deep_house" to x0x(1.35f), "gabber" to x0x(1.3f), "afrobeats" to x0x(1.3f), "liquid_dnb" to x0x(1.4f),
         )
     }
     private const val RETRO_FREE_GAIN = 0.944f

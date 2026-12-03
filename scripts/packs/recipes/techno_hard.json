@@ -374,7 +374,6 @@
   "drums": [
    {
     "role": "kick",
-    "layers": ["kit:kick"],
     "pattern": "X...X...X...X...",
     "source": "lib:sel_hard:kick",
     "tip_fr": "Le kick ultra-saturé tape chaque temps comme un marteau-piqueur. Le morceau est dans la note du kick : c'est lui qui joue la basse."

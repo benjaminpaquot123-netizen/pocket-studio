@@ -296,7 +296,7 @@ internal val STYLE_RECIPES: List<Style> = listOf(
         "deep_house", "Deep house", "House", 120.0,
         "La house douce et chaude : piano électrique feutré, basse ronde, ambiance coucher de soleil.",
         listOf(
-            Line(Role.Kick, "X...X...X...X...", "Une grosse caisse ronde sur chaque temps, présente mais jamais agressive.", layers = listOf("kit:0")),
+            Line(Role.Kick, "X...X...X...X...", "Une grosse caisse ronde sur chaque temps, présente mais jamais agressive."),
             Line(Role.Clap, "....x.......x...", "Sur 2 et 4, un peu en retrait, pour garder le côté doux."),
             Line(Role.Hat, "o.Xoo.Xoo.Xoo.Xo", "Un charley entre les temps, entouré de petits coups très doux : avec le swing, ils balancent paresseusement."),
             Line(Role.Perc, "...o..x...o..x.o", "Quelques petites percussions légères et décalées, comme jouées à la main.", voice = 14),
@@ -774,7 +774,7 @@ internal val STYLE_RECIPES: List<Style> = listOf(
         "gabber", "Gabber", "Techno", 175.0,
         "Le hardcore de Rotterdam, le plus rapide de tous : un kick ultra-saturé qui fait aussi la basse, et des sirènes stridentes.",
         listOf(
-            Line(Role.Kick, "X...X...X...X...", "Le kick ultra-saturé tape chaque temps comme un marteau-piqueur. Le morceau est dans la note du kick : c'est lui qui joue la basse.", layers = listOf("kit:0")),
+            Line(Role.Kick, "X...X...X...X...", "Le kick ultra-saturé tape chaque temps comme un marteau-piqueur. Le morceau est dans la note du kick : c'est lui qui joue la basse."),
             Line(Role.OpenHat, "..X...X...X...X.", "Le charley ouvert entre les coups donne le rebond typique du gabber."),
             Line(Role.Clap, "....x.......x...", "Un clap discret sur 2 et 4 pour marquer la mesure sans gêner le kick."),
             Line(Role.Hat, "o..oo..oo..oo..o", "Un charley 909 discret autour du charley ouvert garde la cadence."),

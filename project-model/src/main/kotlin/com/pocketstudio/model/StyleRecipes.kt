@@ -1176,7 +1176,7 @@ internal val STYLE_RECIPES: List<Style> = listOf(
         "afrobeats", "Afrobeats", "Autres", 105.0,
         "La pop venue du Nigeria et du Ghana : un groove souple et dansant, des percussions qui se répondent et des mélodies ensoleillées.",
         listOf(
-            Line(Role.Kick, "X.....X.X.....x.", "Kick sur le 1, puis un coup décalé juste avant le 3 : c'est ce qui donne l'élan.", layers = listOf("kit:1", "kit:0")),
+            Line(Role.Kick, "X.....X.X.....x.", "Kick sur le 1, puis un coup décalé juste avant le 3 : c'est ce qui donne l'élan.", layers = listOf("kit:1", "kit:0", "afrobeats")),
             Line(Role.Snare, "....x.......x...", "Un petit coup sec sur 2 et 4, sur le bord de la caisse (le « rim ») : jamais une caisse claire qui claque fort.", voice = 10),
             Line(Role.Hat, "XoxoXoxoXoxoXoxo", "Un shaker (une petite maraca) en continu, plus fort sur les temps : c'est le moteur du groove.", voice = 13),
             Line(Role.Perc, "...x..x...x..x.....x..x...x.xx..", "Les congas sautillent entre les coups de kick, comme une réponse.", voice = 14),
@@ -1197,7 +1197,8 @@ internal val STYLE_RECIPES: List<Style> = listOf(
             leadOnKey = true,
         ),
         references = listOf("Rema & Selena Gomez – Calm Down (2022)", "Wizkid feat. Tems – Essence (2020)", "Burna Boy – Ye (2018)", "Davido – Fall (2017)", "Wizkid – Ojuelegba (2014)"),
-        kit = mapOf(),
+        kit = mapOf(Role.Kick to "sel_boom_bap"),
+        kitSounds = mapOf(Role.Kick to "sel_boom_bap:kick"),
         effects = listOf(StyleFx("pad", reverb = 0.25f), StyleFx("lead", reverb = 0.2f, delay = 0.15f), StyleFx("perc", reverb = 0.15f), StyleFx("bass", insert = "PUMP", params = listOf(0.3f, 0.35f, 0.0f))),
         loop = StarterWizard.LoopSpec("sel_reggaeton", "percus", bars = 4),
         mix = StarterWizard.StyleMix(pump = setOf("808"), glueBlend = 0.5f),

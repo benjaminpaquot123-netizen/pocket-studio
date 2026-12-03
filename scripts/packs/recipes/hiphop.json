@@ -1284,9 +1284,10 @@
     "pattern": "X.....X.X.....x.",
     "layers": [
      "kit:kick2",
-     "kit:kick"
+     "kit:kick",
+     "afrobeats"
     ],
-    "source": "afrobeats",
+    "source": "lib:sel_boom_bap:kick",
     "tip_fr": "Kick sur le 1, puis un coup décalé juste avant le 3 : c'est ce qui donne l'élan."
    },
    {

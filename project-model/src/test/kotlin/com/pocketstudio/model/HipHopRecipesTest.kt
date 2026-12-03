@@ -146,7 +146,7 @@ class HipHopRecipesTest {
     @Test
     fun theAfrobeatsKickHitsOverItsMix() {
         // Benjamin (2026-12-02): « le kick ne tape pas assez fort du tout ». With the packs its own pack kick rose 2.36 dB
-        // over the live mix; the warm boom bap kick of the library, with the same two kit layers, rises 5.16 (SON-STYLES-3).
+        // over the live mix; the warm boom bap kick of the library, its own kick and the two kit voices layered under it, rises 5.45 (SON-STYLES-3).
         assertEquals("sel_boom_bap:kick", style("afrobeats").kitSounds[StarterWizard.Role.Kick])
     }
 }

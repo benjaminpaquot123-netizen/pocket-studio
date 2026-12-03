@@ -217,6 +217,11 @@ object TutoHints {
      * leaves their rows room (replay t6-ha19-cases-panneau: at 100 % the first row was cut under the open panel).
      */
     var gridInSight by mutableStateOf(false)
+    /**
+     * Lot TUTO-RESTES (sweep, techno ch. 3): a step chosen again from « Chapitres » is an arrival on it; the panel
+     * squeezed over its cells, then unfolded by « Déplier », squeezes again (counted by [TutoController.goTo]).
+     */
+    var arrivals by mutableIntStateOf(0)
     /** « Régler le son de la piste ↓ » is on the screen (the notes page): a step on the track's sound reveals it, the panel leaves it room. */
     var soundButtonInSight by mutableStateOf(false)
     /** Tour 11, G1: the piano roll with dotted notes to touch is on the screen: the panel leaves their rows room. */

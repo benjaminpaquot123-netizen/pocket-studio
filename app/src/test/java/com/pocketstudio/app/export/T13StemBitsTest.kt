@@ -48,4 +48,20 @@ class T13StemBitsTest {
         compose.onNodeWithTag("export_bits_24").assertIsSelected()
         assertEquals(24, export.pro.bitsFor(export.format, export.limited, export.bits16))
     }
+
+    /** Relecture: 24 bits without a limiter can clip a peak over 0 dB; the panel says so, 32 float does not need it. */
+    @Test
+    fun sg20_fewerBitsWithoutALimiterWarnOfClipping() {
+        val pro = androidx.compose.runtime.mutableStateOf(ExportOptions(bits = 24))
+        val actions = actions()
+        compose.setContent {
+            val export = ExportUi(what = ExportWhat.Stems, parts = 5, songBars = 64, pro = pro.value)
+            PocketStudioTheme { Column(Modifier.verticalScroll(rememberScrollState())) { ExportOptionsPanel(export, hasSong = true, actions) } }
+        }
+        compose.onNodeWithTag("export_final").performClick()
+        compose.onNodeWithTag("export_bits_clip").assertExists()
+        pro.value = ExportOptions(bits = 32)
+        compose.waitForIdle()
+        compose.onNodeWithTag("export_bits_clip").assertDoesNotExist()
+    }
 }

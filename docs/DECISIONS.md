@@ -1748,3 +1748,4 @@
 - 2026-12-03 2 h 32 : coût de FIX-BANC-SONS 3,74 $ (au-dessus de 2 $) : la reproduction demande un soak de plusieurs minutes. Les lots de correction de soak reproduisent sur 3 min avant les 10 min ; retour arrière : aucun.
 - 2026-12-03 : coût SESSION-SYNTH 14,28 $ (> 2 $) : 9 défauts sur 3 écrans (PartSheet, Timeline, PianoRoll) avec contexte à 135 k ; lots suivants plafonnés à 8 défauts d'un seul écran. Retour arrière : revenir à 8-15 si le coût par défaut redescend sous 1 $.
 - 2026-12-03 : coût MIX-EXPORT 15,21 $ (> 2 $) : 13 défauts sur 2 écrans + captures t13 ; confirme le plafond de 8 défauts d'un seul écran (ligne SESSION-SYNTH). Retour arrière : idem.
+- 2026-12-03 : coût KICK-STYLES 19,12 $ (> 2 $) : rendus et écoute en direct de 37 styles avant/après. Les lots de son mesurent les 37 styles une seule fois à la fin (pas à chaque essai) ; retour arrière : aucun.

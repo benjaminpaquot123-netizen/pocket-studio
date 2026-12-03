@@ -74,6 +74,12 @@ object ExportRun {
 }
 
 /**
+ * C9: what an export made, said where the user is: the file's name and the folder it is in (Musique › BenStudio when
+ * its copy went there, otherwise the app's « Mes fichiers »).
+ */
+internal fun exportDoneText(names: List<String>, inMusic: Boolean): String = ""
+
+/**
  * Keeps a long export going when the screen goes elsewhere (another app, the screen off): a
  * foreground service with the progress and « Annuler » in a notification. It stops by itself
  * when [ExportRun] ends. Refused by the system: the export still runs, only less safe.

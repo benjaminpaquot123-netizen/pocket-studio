@@ -326,6 +326,8 @@ data class ShareSheetUi(
     val loop: LoopPick? = null,
     /** Lot 6, U2: the loudness the file aims at (the project's target, LUFS); null: no target. */
     val exportLufs: Double? = null,
+    /** C9: the last export's file and folder, said once it is made ([exportDoneText]); null: none yet. */
+    val done: String? = null,
 )
 
 /** Lot 6, U2: what the file of [p] aims at (its one loudness target), in LUFS; null without a target. */

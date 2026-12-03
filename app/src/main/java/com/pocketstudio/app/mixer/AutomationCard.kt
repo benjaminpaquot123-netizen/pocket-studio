@@ -647,8 +647,8 @@ internal fun LaneBlock(
         )
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Row {
-                ValueAxis(lane.target, channels, master)
                 CurveEditor(
+                    lead = { ValueAxis(lane.target, channels, master) },
                     tag = if (song) "song_lane_${lane.target.pack()}" else "lane_${lane.target.pack()}",
                     count = count, first = first, visible = visible, song = song, values = values, curve = curve,
                     beat = if (song) perBar else 4, bar = if (song) perBar * 4 else ui.stepsPerBar,
@@ -862,7 +862,7 @@ private fun CurveEditor(
     tag: String, count: Int, first: Int, visible: Int, song: Boolean, values: List<Float?>, curve: List<Float>,
     beat: Int, bar: Int, playhead: () -> Float, tool: Int,
     onPoint: (Int, Float?) -> Unit, onLine: (Int, Float, Int, Float) -> Unit, onZone: (Int, Int, Float) -> Unit,
-    modifier: Modifier = Modifier,
+    modifier: Modifier = Modifier, lead: (@Composable () -> Unit)? = null,
 ) {
     val point by rememberUpdatedState(onPoint)
     val ramp by rememberUpdatedState(onLine)
@@ -880,7 +880,10 @@ private fun CurveEditor(
     val ramping = Neon.Cyan
     val twoTouch = tool == TOOL_LINE || tool == TOOL_ZONE
     val zoning = tool == TOOL_ZONE
-    fun unitAt(x: Float, w: Float) = (from + (x / w * shown).toInt()).coerceIn(0, total - 1)
+    // T13 P-G1/S-g1 (seats P lotA #129, Ad #189): the finger that lands on the value scale left of the curve
+    // (where its first point sits) draws there instead of doing nothing: the touch area spans the scale too.
+    val leadPx = if (lead != null) with(androidx.compose.ui.platform.LocalDensity.current) { AXIS_WIDTH.toPx() } else 0f
+    fun unitAt(x: Float, w: Float) = (from + ((x - leadPx).coerceAtLeast(0f) / (w - leadPx).coerceAtLeast(1f) * shown).toInt()).coerceIn(0, total - 1)
     fun valueAt(y: Float, h: Float) = (1f - y / h).coerceIn(0f, 1f)
     fun finish(a: Pair<Int, Float>, b: Pair<Int, Float>) {
         if (zoning) zone(minOf(a.first, b.first), maxOf(a.first, b.first), b.second) else ramp(a.first, a.second, b.first, b.second)
@@ -938,7 +941,9 @@ private fun CurveEditor(
                 }
             },
     ) {
-    Canvas(Modifier.fillMaxWidth().height(CURVE_HEIGHT).background(back, RoundedCornerShape(8.dp)).testTag(tag)) {
+    Row {
+    if (lead != null) lead()
+    Canvas(Modifier.weight(1f).height(CURVE_HEIGHT).background(back, RoundedCornerShape(8.dp)).testTag(tag)) {
         val w = size.width / visible
         fun xOf(u: Float) = (u - first) * w
         // The grid: beats faint, bars stronger, the middle line.
@@ -1012,6 +1017,7 @@ private fun CurveEditor(
             }
         }
         drawPlayhead(playhead(), first, visible, w, head, column = !song)
+    }
     }
     }
 }

@@ -19,3 +19,7 @@ Notes
   - Pour « Fais-moi un morceau », « J'apprends », les styles en une touche et les rythmes de départ, la ligne du nom n'est pas appliquée : un nom tapé à la main est ignoré, et le nom proposé non plus (le morceau prend le nom du style ou du rythme de départ).
   - À 200 %, les flèches du tuto ne gardent que leurs icônes.
   - « Simple ou Pro ? » est maintenant centré au lieu d'être en bas.
+- Balayage du tuto (`scripts/bench/tuto-sweep.sh`) :
+  - Après : 0 grave, 5 finitions (texte coupé, ar foldable 200 %), 9 « banc : amenée ratée » (« le tuto repris n'est jamais venu »).
+  - Avant (même balayage sur l'ancien code) : 1 grave (grille cachée, ar phone360 200 %), 9 finitions, les mêmes 9 amenées ratées. Ces 9 viennent du banc, pas de ce lot.
+  - Bilan : 0 grave neuf, 1 grave en moins.

@@ -3,6 +3,7 @@ package com.pocketstudio.model
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -59,9 +60,10 @@ class HipHopRecipesTest {
 
     @Test
     fun theSignatureSoundsAreTheRightOnes() {
-        // Phonk: the 808 cowbell of the kit plays the melody, distorted 808 under it.
+        // Phonk: the robot voice (Plaits) plays the melody (M2 choice A, 2026-12-03), distorted 808 under it.
         val phonk = StarterWizard.soundsFor(HP.Lead, style("phonk")).first()
-        assertEquals(StarterWizard.KIT_MELODIC.keys.single(), phonk.kitVoice)
+        assertEquals("Voix robot", phonk.name.removeSuffix(" (Plaits)"))
+        assertNull(phonk.kitVoice)
         assertTrue(style("phonk").effects.any { it.target == "bass" && it.preset == "distortion" })
         // Lo-fi: the crackle of an old record on the Rhodes; boom bap: the warm vinyl.
         assertTrue(style("lofi").effects.any { it.target == "pad" && it.insert == EffectType.VINYL.name })

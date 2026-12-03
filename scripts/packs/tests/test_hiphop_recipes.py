@@ -109,9 +109,10 @@ class FullHipHop(unittest.TestCase):
         self.assertEqual('Pluie', s.get('texture', {}).get('sound'))
         self.assertIn('snap', lines(s))
 
-    def test_phonk_cowbell_and_a_driven_808(self):
+    def test_phonk_robot_voice_and_a_driven_808(self):
         s = self.all['phonk']
-        self.assertEqual('kit:cowbell', s['lead']['sound'])
+        # 2026-12-03 (CHOIX.md, M2 A): the robot voice (Plaits) plays the melody, no longer the kit cowbell.
+        self.assertEqual('Voix robot', s['lead']['sound'])
         self.assertIn('808', s.get('mix', {}).get('pump', []))
         self.assertGreater(s.get('mix', {}).get('bus_drive', 0), 0)
         self.assertNotEqual('Nappe', s['chords']['sound'])
@@ -153,10 +154,10 @@ class TrapFlute(unittest.TestCase):
         flute = next(p for p in bois['parts'] if p['sfz'] == 'FluteSusVib.sfz')
         self.assertTrue(flute.get('loop'), 'the held note keeps its vibrato')
 
-    def test_trap_lead_is_the_flute_dark_and_in_a_plate(self):
+    def test_trap_lead_is_plucked_dark_and_in_a_plate(self):
         t = styles()['trap']
-        self.assertTrue(t['lead']['sound'].startswith('lib:instrument_bois:flute'), t['lead']['sound'])
-        self.assertTrue(t['lead']['sound'].endswith('|Cloche FM'), 'the old bell when the flute is not installed')
+        # 2026-12-03 (CHOIX.md, M2 A): the plucked string (Plaits) plays the melody, no longer the flute.
+        self.assertEqual('Basse pincée', t['lead']['sound'])
         fx = [f for f in t['fx'] if f['on'] == 'lead']
         lp = next(f for f in fx if f.get('insert') == 'FILTER')
         # cutoff 40 Hz * 450^x: 6 to 8 kHz, low-pass (type 0)

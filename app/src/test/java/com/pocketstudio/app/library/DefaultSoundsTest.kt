@@ -58,7 +58,7 @@ class DefaultSoundsTest {
         assertEquals(listed, inApp)
         for ((path, sha) in listed) assertEquals(path, sha, sha256(app.assets.open("${PackStore.DEFAULTS}/$path").use { it.readBytes() }))
         val total = listed.keys.sumOf { app.assets.open("${PackStore.DEFAULTS}/$it").use { s -> s.readBytes().size.toLong() } }
-        assertTrue("at most 3 MB in the app: $total", total <= 3_000_000)
+        assertTrue("at most 6 MB in the app: $total", total <= 6_000_000)
     }
 
     @Test

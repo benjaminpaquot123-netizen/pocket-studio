@@ -17,3 +17,16 @@ rien n'est modifié dans scripts/bench/, donc pas de commit rouge/vert ni de cas
 Pour le chef : B2 et B3 sont des correctifs d'une ligne dans scripts/real-projects.sh et scripts/human-replay.sh
 (+ human-tester.sh) : rouvrir un lot avec ces fichiers dans la liste. B1, B4–B7 demandent un lot dans app/src/test
 (BenchEngine.kt, SeatState.kt, HumanTester.kt, RealProjectsTest.kt) et, pour B4, la graine du tirage acid.
+
+## BANC-COMPO-2 : note du correcteur (2026-12-03, branche eq/banc-compo)
+
+Chaque défaut : commit « rouge: » (cas qui échoue) puis « vert: ». B4 et B7 hors du lot (RhythmViewModel avec S-g21,
+HumanTester.kt tenu par STABLE-2).
+
+| Défaut | État | Correctif | Preuve |
+|---|---|---|---|
+| B1 le banc joue 60 s | fait (test ciblé) | RealProjectsTest.kt : `liveSeconds(songSeconds)` = durée du morceau arrondie au-dessus, au moins 1 s | `theLivePlayCoversTheWholeSong` (150,4 s → 151, 239,99 → 240). La passe réelle n'a pas tourné ici : ps_live/ps_render ne se compilent pas dans ce conteneur (engine/third_party/open303.cmake : « Open303 generateMipMap patch no longer applies », fichier Open303 absent ; engine/ interdit). À constater au prochain « Nightly real use ». |
+| B2 TOOLS relatif refusé | fait | scripts/real-projects.sh : `TOOLS="$(cd "$TOOLS" && pwd)"` | Cas B2 de `scripts/bench/selftest.sh --cas` (gradlew factice, TOOLS=../outils → chemins absolus). |
+| B3 le rejeu refuse PS_SKIP_SELFTEST | fait | human-replay.sh ne pose plus la variable ; human-tester.sh reconnaît un dossier de rejeu (start.txt `rejeu=`, tous du même lot) et vérifie le tampon du lot rejoué (tampon.sh verifie) | Cas B3 de `--cas` : le rejeu imprime « reproduit » ; un dossier sans tampon qui n'est pas un rejeu reste refusé ; PS_SKIP_SELFTEST reste refusé. |
+| B5 export = son d'essai 277 Hz | fait (avec ps_render) | BenchEngine.kt : avec -Pbench.render, les commandes et les sons des moteurs privés sont enregistrés (RecordingSink) et l'export est `ps_render --as-app` du morceau ; ps_render demandé mais absent = refus (IoError), jamais un son d'essai à la place | BenchEngineRenderTest (rendu par le moteur, commandes + sons + format ; renderer absent = refus sans fichier). Sans -Pbench.render, le son d'essai reste pour les tests unitaires de la CI (pas de ps_render dans ces jobs) et le banc le dit une fois : « banc : export factice (son d'essai, pas le morceau) ». Pour un tour de testeurs qui écoute ses exports : lancer avec -Pbench.render (le fil de human-tester.sh/HumanTester n'est pas dans ce lot). |
+| B6 copie d'état sans ses sons | fait | SeatState.kt : samples/ du projet copié avec project.json | SeatStateSamplesTest (pad et prise en sous-dossier, mêmes octets). |

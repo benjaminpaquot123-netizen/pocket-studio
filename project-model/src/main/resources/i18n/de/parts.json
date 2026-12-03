@@ -69,5 +69,13 @@
   "dans le triolet": "in der Triole",
   "triolet, %1$d coups sur %2$d cases": "Triole, %1$d Schläge auf %2$d Felder",
   "Fin (partie)": "Ende",
-  "Les pads sonnent, les cases gardent les coups. Appui long : changer le son.": "Pads klingen, Kästchen behalten die Schläge. Lang drücken: Sound ändern."
+  "Les pads sonnent, les cases gardent les coups. Appui long : changer le son.": "Pads klingen, Kästchen behalten die Schläge. Lang drücken: Sound ändern.",
+  "Un son reste pour qu'elle ne soit pas muette.": "Ein Klang bleibt, damit er nicht stumm wird.",
+  "Fait : un Couplet ajouté à la fin du morceau": "Erledigt: eine Strophe am Ende des Songs hinzugefügt",
+  "Une mesure de moins": "Ein Takt weniger",
+  "Une mesure de plus": "Ein Takt mehr",
+  "%d bouts": "%d Stücke",
+  "Voir les bouts": "Stücke zeigen",
+  "Cacher les bouts": "Stücke ausblenden",
+  "Ajouter un Couplet": "Eine Strophe hinzufügen"
 }

@@ -424,14 +424,20 @@ fun Project.sceneSteps(index: Int): Int = allScenes.getOrNull(index)?.stepsFor(s
  */
 fun Project.songSections(): List<IntRange> = songSections(song, allScenes.map { it.label })
 
+private val SECTION_STEM = Regex("""^(.+) \d+$""")
+
+/** The scene whose section scene [scene] (named among [labels]) belongs to: « Groove 2 » and « Drop + » to « Groove » and « Drop ». */
+fun sectionScene(scene: Int, labels: List<String>): Int {
+    val label = labels.getOrNull(scene)?.takeIf { it.isNotBlank() } ?: return scene
+    // C4: « Drop + » (the energy 4 piece) belongs to its Drop too.
+    val plain = label.removeSuffix(Scene.ENERGY_SUFFIX)
+    val base = SECTION_STEM.matchEntire(plain)?.groupValues?.get(1) ?: plain.takeIf { it != label } ?: return scene
+    return labels.indexOf(base).takeIf { it in labels.indices && it != scene } ?: scene
+}
+
 /** [song]'s sections, its scenes named [labels] (see [Project.songSections]). */
 fun songSections(song: List<SongPart>, labels: List<String>): List<IntRange> {
-    val stem = Regex("""^(.+) \d+$""")
-    fun key(scene: Int): Int {
-        val label = labels.getOrNull(scene)?.takeIf { it.isNotBlank() } ?: return scene
-        val base = stem.matchEntire(label)?.groupValues?.get(1) ?: return scene
-        return labels.indexOf(base).takeIf { it in labels.indices && it != scene } ?: scene
-    }
+    fun key(scene: Int) = sectionScene(scene, labels)
     val out = ArrayList<IntRange>()
     var start = 0
     for (j in song.indices) {

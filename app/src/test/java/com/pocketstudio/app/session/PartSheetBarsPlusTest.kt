@@ -17,6 +17,7 @@ import com.pocketstudio.model.addTrack
 import com.pocketstudio.model.copySceneTo
 import com.pocketstudio.model.partBarCount
 import com.pocketstudio.model.renameScene
+import com.pocketstudio.model.sceneLabel
 import com.pocketstudio.model.track
 import com.pocketstudio.model.withTrack
 import com.pocketstudio.ui.PocketStudioTheme
@@ -67,5 +68,16 @@ class PartSheetBarsPlusTest {
         compose.onNodeWithTag("part_double").performScrollTo().assertTextContains("×2").performClick()
         compose.waitForIdle()
         assertEquals(8, p().partBarCount(1))
+    }
+
+    /** C6: « Je peux ajouter une partie Couplet à mon morceau » (the model's side is in PartIntentsTest). */
+    @Test
+    fun aCoupletFromThePartSheet() {
+        val p = sheet()
+        compose.onNodeWithTag("part_couplet").performScrollTo().assertTextContains("Couplet", substring = true).performClick()
+        compose.waitForIdle()
+        assertEquals(3, p().song.size)
+        assertEquals("Couplet", p().sceneLabel(p().song.last().scene))
+        assertEquals(false, partSheetUi(p(), 1)!!.canAddCouplet)
     }
 }

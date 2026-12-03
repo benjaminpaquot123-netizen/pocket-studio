@@ -50,8 +50,8 @@ class SongRowsGroupedTest {
     fun piecesOfAPartAreOneRow() {
         show()
         // The Groove and the Drop each show one row; their pieces stay folded under it.
-        compose.onNodeWithTag("song_section_1").performScrollTo().assertTextContains("Groove", substring = true)
-        compose.onNodeWithTag("song_section_4").performScrollTo().assertTextContains("Drop", substring = true)
+        compose.onNodeWithTag("song_section_open_1").performScrollTo().assertTextContains("Groove", substring = true)
+        compose.onNodeWithTag("song_section_open_4").performScrollTo().assertTextContains("Drop", substring = true)
         for (piece in listOf(1, 2, 3, 4, 5, 6)) compose.onAllNodesWithTag("part_open_$piece").assertCountEquals(0)
         // The Intros stay rows of their own, in order around them.
         val y = listOf("part_0", "song_section_1", "song_section_4", "part_7").map {

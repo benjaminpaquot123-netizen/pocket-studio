@@ -18,6 +18,44 @@
 # skipped as a whole is red, and so is a skip that is not in scripts/bench/selftest-sauts-connus.txt. That list is
 # bounded: only the seat entry point `drive` of a class inheriting HumanTester may be there (selftest-attendus.py).
 set -euo pipefail
+# Lot BANC-COMPO-2: the launch scripts' own cases (seconds, no Gradle: a stub gradlew/gradle-file.sh in a toy copy).
+#   scripts/bench/selftest.sh --cas   -> those cases only.
+#   B2 « Le banc accepte un chemin relatif. »: real-projects.sh hands Gradle absolute tool paths when TOOLS is relative.
+#   B3 « Le rejeu se lance avec le self-test déjà fait. »: human-replay.sh starts on the source lot's green stamp.
+cas_scripts() {
+  local root toy rc=0 out
+  root="$(cd "$(dirname "$0")/../.." && pwd)"
+  toy="$(mktemp -d)"
+  # B2: a toy root with the real script and a gradlew that writes its arguments.
+  mkdir -p "$toy/b2/scripts" "$toy/b2/app/src/test/resources/real-projects" "$toy/b2/outils" "$toy/b2/ailleurs"
+  cp "$root/scripts/real-projects.sh" "$toy/b2/scripts/"
+  printf '#!/usr/bin/env bash\nprintf "%%s\\n" "$@" > "%s/b2/gradle-args.txt"\n' "$toy" > "$toy/b2/gradlew"
+  chmod +x "$toy/b2/gradlew"
+  if (cd "$toy/b2/ailleurs" && TOOLS=../outils bash ../scripts/real-projects.sh --out "$toy/b2/sortie") >/dev/null 2>&1 \
+      && grep -qx -- "-Preal.live=$toy/b2/outils/ps_live" "$toy/b2/gradle-args.txt" \
+      && grep -qx -- "-Preal.render=$toy/b2/outils/ps_render" "$toy/b2/gradle-args.txt"; then :
+  else echo "cas B2 rouge : TOOLS relatif non normalisé ($(grep -- '-Preal.live' "$toy/b2/gradle-args.txt" 2>/dev/null))" >&2; rc=1; fi
+  # B3: a played lot (seat a, screen-1.txt) whose stamp tampon.sh accepts, and a stub Gradle queue that writes the verdict.
+  mkdir -p "$toy/b3/scripts/bench" "$toy/b3/lot/a"
+  cp "$root/scripts/human-replay.sh" "$root/scripts/human-tester.sh" "$toy/b3/scripts/"
+  printf 'lang=fr\n' > "$toy/b3/lot/a/start.txt"; printf 'ecran\n' > "$toy/b3/lot/a/screen-1.txt"
+  printf '#!/usr/bin/env bash\n[ "$1" = verifie ] && [ "$(cd "$2" && pwd)" = "%s/b3/lot" ] || { echo "tampon : aucun selftest.ok dans $2" >&2; exit 1; }\n' "$toy" \
+    > "$toy/b3/scripts/bench/tampon.sh"
+  printf 'import sys\n' > "$toy/b3/scripts/bench/sortie-de-siege.py"; printf 'import sys\n' > "$toy/b3/scripts/bench/seat-metrics.py"
+  printf '#!/usr/bin/env bash\nfor a in "$@"; do case "$a" in -Phuman.dir=*) d="${a#-Phuman.dir=}";; esac; done\necho reproduit > "$d/a/rejeu.txt"\n' \
+    > "$toy/b3/scripts/bench/gradle-file.sh"
+  chmod +x "$toy/b3/scripts/bench/"*.sh "$toy/b3/scripts/"*.sh
+  out="$(env -u PS_SKIP_SELFTEST bash "$toy/b3/scripts/human-replay.sh" "$toy/b3/lot/a" 1 2>&1 || true)"
+  [ "$out" = reproduit ] || { echo "cas B3 rouge : le rejeu ne part pas sur le tampon du lot source ($out)" >&2; rc=1; }
+  # B3, the other side: a folder whose seats are not all replays of one stamped lot keeps the refusal.
+  mkdir -p "$toy/b3/autre/a"; printf 'lang=fr\n' > "$toy/b3/autre/a/start.txt"
+  if (cd "$toy/b3" && bash scripts/human-tester.sh "$toy/b3/autre") >/dev/null 2>&1; then
+    echo "cas B3 rouge : un lot sans tampon a démarré" >&2; rc=1; fi
+  rm -rf "$toy"
+  [ "$rc" -eq 0 ] && echo "cas des scripts : verts"
+  return "$rc"
+}
+if [ "${1:-}" = "--cas" ]; then cas_scripts; exit; fi
 lot="$(cd "${1:?usage: scripts/bench/selftest.sh <lot folder>}" && pwd)"
 cd "$(dirname "$0")/../.."
 fail() { echo "SELFTEST ROUGE : $*" >&2; rm -f "$lot/selftest.ok"; exit 1; }
@@ -41,6 +79,7 @@ orphans=$(ps -eo ppid=,args= | awk '$1 == 1 && /GradleWorkerMain/' | wc -l)
 machine="machine : ${free_gb} Go disque, ${mem_gb} Go mémoire, ${daemons:-0} démon(s), 0 orphelin"
 
 python3 -I scripts/bench/test_ultra_bench.py >"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc (voir $lot/selftest-scripts.log)"
+cas_scripts >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, cas des scripts de lancement (voir $lot/selftest-scripts.log)"
 [ ! -f scripts/bench/test_portail3.py ] || python3 -I scripts/bench/test_portail3.py >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, portail3 (voir $lot/selftest-scripts.log)"
 [ ! -f scripts/bench/test_stable.py ] || python3 -I scripts/bench/test_stable.py >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, ci-rouge (voir $lot/selftest-scripts.log)"
 [ ! -f scripts/bench/test_portail4.py ] || python3 -I scripts/bench/test_portail4.py >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, portail4 (voir $lot/selftest-scripts.log)"

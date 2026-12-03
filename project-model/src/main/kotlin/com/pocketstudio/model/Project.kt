@@ -886,9 +886,42 @@ data class MusicBus(
 /**
  * [this] as a new project starts (blank, demo, starter, wizard): its master at
  * [Mixer.NEW_PROJECT_DB] unless it chose a gain of its own. Never applied to a project loaded.
+ * A blank one (no drum hit yet) also gets [withNewKick].
  */
-fun Project.asNewProject(): Project =
-    if (mixer.masterDb == 0f) copy(mixer = mixer.copy(masterDb = Mixer.NEW_PROJECT_DB)) else this
+fun Project.asNewProject(): Project {
+    val leveled = if (mixer.masterDb == 0f) copy(mixer = mixer.copy(masterDb = Mixer.NEW_PROJECT_DB)) else this
+    val blank = allScenes.none { s -> s.drums.lanes.any { it.hits.isNotEmpty() } }
+    return if (blank) leveled.withNewKick() else leveled
+}
+
+/**
+ * Lot KICK-CORRIGE (K1, K3): the kit v1's synthetic kick rang 3.6 dB over its own tail and drowned
+ * under the bass. A blank project's Kick 1 plays the retro techno style's free recorded kick
+ * (54 dB over its tail, its pad still named « Kick »), unless it has a voice or a sample of its own;
+ * the acid and every instrument track (a bass added later included) duck under it on the Musique
+ * bus, unless a sidechain was chosen. The kit itself stays v1.
+ */
+private fun Project.withNewKick(): Project {
+    val lane = 0
+    val ownKick = kitVersion != Project.KIT_V1 || lane in padVoices || drums.lanes.getOrNull(lane)?.sample != null
+    val voiced = if (ownKick) this else copy(padVoices = padVoices + (lane to NEW_KICK))
+    if (mixer.sidechainKey >= 0 || mixer.musicBus != null) return voiced
+    val members = setOf(ACID_CHANNEL) + (0 until InstrumentTrack.MAX).map(InstrumentTrack::mixerChannel)
+    val bus = MusicBus(members = members, depth = NEW_DUCK_DEPTH, lowDepth = NEW_DUCK_LOW, release = NEW_DUCK_RELEASE).sanitized()
+    return voiced.copy(mixer = voiced.mixer.copy(sidechainKey = Mixer.padChannel(lane), musicBus = bus))
+}
+
+/** The retro techno style's free kick ([StudioDrums.FREE_KICKS]), at its own pitch. */
+private val NEW_KICK = PadVoice(
+    PadVoice.KICK_SAMPLE,
+    mapOf(PadVoice.SAMPLE to PadVoice.FREE_SDBKIT.toFloat(), PadVoice.PITCH to 0f, PadVoice.GAIN to 0.944f),
+).sanitized()
+private const val ACID_CHANNEL = 1
+// Measured on the reference song in « Club » (kick_punch.sh): 0.2/0.6/0.35 lifted the kick 2.72 dB,
+// these 4.67 dB at the same loudness (the lows give way under each kick, back up in about 435 ms).
+private const val NEW_DUCK_DEPTH = 0.3f
+private const val NEW_DUCK_LOW = 1.0f
+private const val NEW_DUCK_RELEASE = 0.7f
 
 /** Something on the strip changes the sound (a pad's strip is only used then). */
 fun Channel.hasOwnFx(): Boolean =

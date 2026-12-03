@@ -1,5 +1,7 @@
 package com.pocketstudio.app.session
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertTextContains
@@ -36,6 +38,19 @@ class SessionSynthPartSheetTest {
         assertEquals(listOf(PartIntent.Energy(2), PartIntent.Length(1), PartIntent.Fill), got)
         assertFalse(closed)
         compose.onNodeWithTag("part_sheet_done").assertTextContains("Fait", substring = true)
+    }
+
+    /** Review: a build-up that adds a part before this one moves it; the sheet closes (its index named another part). */
+    @Test
+    fun closesWhenPartsAreAddedBefore() {
+        var size by androidx.compose.runtime.mutableStateOf(3)
+        var closed = false
+        compose.setContent {
+            PocketStudioTheme { PartSheet(ui(1).copy(songSize = size), onIntent = { size = 4 }, close = { closed = true }) }
+        }
+        compose.onNodeWithTag("part_energy_2").performScrollTo().performClick()
+        compose.waitForIdle()
+        org.junit.Assert.assertTrue(closed)
     }
 
     /** CS-5: the same buttons in the same places, the part played once or more. */

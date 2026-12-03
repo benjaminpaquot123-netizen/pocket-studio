@@ -2661,7 +2661,10 @@ fun AppRoot() {
             val done by rhythmVm.done.collectAsStateWithLifecycle()
             val taking = guideQuietRec || guideQuietTaking
             LaunchedEffect(done, taking) { if (done != null && taking) rhythmVm.dismissDone() }
-            DoneBar(done.takeIf { !taking }, undo = rhythmVm::undoDone, dismiss = rhythmVm::dismissDone)
+            // Tour 13, T13-toast: the line keeps clear of the pages' trailing « ⋮ » column (parts, tracks), so a finger
+            // meant for the next « ⋮ » right after a change opens its sheet instead of landing on « Annuler ».
+            DoneBar(done.takeIf { !taking }, undo = rhythmVm::undoDone, dismiss = rhythmVm::dismissDone,
+                modifier = Modifier.padding(end = 56.dp))
         },
         bottomBar = {
             Column {

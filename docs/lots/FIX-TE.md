@@ -9,3 +9,8 @@
   entière au-dessus du tuto en arabe, RhythmHeadTutoTest[ar] rouge).
 - Verts : LanguagesScanTest 110/110, RhythmHeadTutoTest 4/4 (+4 drive sautés : banc seul), ModeStepCenteredTest 3/3,
   NewProjectNameTest 3/3.
+
+## Fresh review
+- No serious point. Applied: the comment now says the smaller sizes are tried only when no choice fits; the smaller
+  candidates are a lazy sequence (measured only when needed). lineHeight left at 16 sp: every target test is green.
+- Replayed after the review: LanguagesScanTest, RhythmHeadTutoTest, ModeStepCenteredTest, NewProjectNameTest green.

@@ -241,7 +241,8 @@ fun MixerScreen(
         onFocused()
     }
     val lanesOn = androidx.compose.runtime.remember(automation.lanes) {
-        automation.lanes.groupingBy { it.target.ch.takeIf { _ -> it.target.kind != com.pocketstudio.model.AutoTarget.BUS_PARAM && it.target.kind != com.pocketstudio.model.AutoTarget.LIVE } ?: -1 }.eachCount()
+        // Relecture T13 (as P-g11's card): a lane left empty moves nothing; one setting counts once.
+        automation.lanes.filter { it.hasPoints }.distinctBy { it.target }.groupingBy { it.target.ch.takeIf { _ -> it.target.kind != com.pocketstudio.model.AutoTarget.BUS_PARAM && it.target.kind != com.pocketstudio.model.AutoTarget.LIVE } ?: -1 }.eachCount()
     }
     // On a tablet the channel strips stay on the left; the master, buses, automation and export on the right.
     val lyingDown = androidx.compose.ui.platform.LocalConfiguration.current.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE

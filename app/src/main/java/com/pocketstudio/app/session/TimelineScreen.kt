@@ -1127,8 +1127,8 @@ private fun TimelineRuler(
     }
     Canvas(
         modifier
-            // One detector for the three gestures, so they never race: a touch plays from the part
-            // there; a long press then a slide moves a part (on the flags) or loops over parts (on
+            // One detector for the three gestures, so they never race: a touch on a flag opens its
+            // part's sheet, on the bars plays from the part there; a long press then a slide moves a part (on the flags) or loops over parts (on
             // the bars); a long press let go where it was opens the part's sheet (on the flags).
             .pointerInput(Unit) {
                 awaitEachGesture {
@@ -1137,10 +1137,12 @@ private fun TimelineRuler(
                     if (long == null) {
                         val up = currentEvent.changes.firstOrNull { it.id == down.id }
                         if (up != null && up.changedToUp() && !up.isConsumed) {
-                            // A touch on the ruler plays from the part there (the song moves on at part boundaries).
+                            // A touch on a part's flag selects it (its sheet opens, nothing plays: P-g8); on the
+                            // bars, it plays from the part there (the song moves on at part boundaries).
                             val stepPx = view.barPx / view.stepsPerBar
                             val i = latestUi.project.partAtStep(((view.scrollX + down.position.x) / stepPx).toInt())
-                            if (i >= 0) latestActions.playPart(i)
+                            if (i >= 0 && down.position.y < bandPx) sheetFor = i
+                            else if (i >= 0) latestActions.playPart(i)
                         }
                         return@awaitEachGesture
                     }

@@ -130,6 +130,9 @@ class SonReelTest {
         return Survey(rows, changed, defaults)
     }
 
+    /** A pack file's kind from its name: "<kind>_01.flac" or "<kind>_<name>_01.flac" (sons-packs-9); open_hat is the one kind with an underscore. */
+    private fun kindOf(file: String): String = file.substringBeforeLast('_').let { if (it.startsWith("open_hat")) "open_hat" else it.substringBefore('_') }
+
     /**
      * The sounds the app carries (app/build.gradle.kts, default-sounds:begin … end, "<pack>/<file> <sha256>"):
      * with the real packs, exactly what the styles play, file by file; without them (CI), packs the styles name and
@@ -149,7 +152,7 @@ class SonReelTest {
         if (real == null) {
             // A phone holding only these files: each one is a sound some style plays (a recipe that moved on leaves none behind).
             val carried = listed.keys.groupBy({ it.substringBefore('/') }, { it.substringAfter('/') }).map { (id, files) ->
-                PackManifest(id, id, sounds = files.map { PackSound(it, it.substringBeforeLast('_'), it) })
+                PackManifest(id, id, sounds = files.map { PackSound(it, kindOf(it), it) })
             }
             val unplayed = listed.keys - survey(carried).defaults
             assertTrue("carried sounds no style plays: $unplayed", unplayed.isEmpty())

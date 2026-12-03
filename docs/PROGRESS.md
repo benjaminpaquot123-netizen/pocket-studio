@@ -2,6 +2,8 @@
 
 > **PAUSE (2026-11-28 19 h 20, Benjamin : « Mets tout en pause »)** : chantier des sons arrêté, aucune discussion ouverte, rien d'intégré. eq/son-integration (e12457be2) non fusionnée ; sauvegarde 7a46fad10 ; fils ouverts : kicks absents et parasites dans les rendus, acidcore, sons-packs-8 (brouillon), catalogue remis sur sons-packs-6 (75/75 liens OK) et correctif « lien disparu » (keep_published.py) fusionné le 2026-11-28 20 h 35, CI verte. Ne rien relancer sans Benjamin.
 
+> **PAQUET M2 ENTRÉ (2026-12-03 8 h 1x)** : les 4 mélodies M2 notées par Benjamin (trap Basse pincée, grime Supersaw, reggaeton Arpège, phonk Voix robot) avec leurs textes de tuto et guides en 14 langues ; CI 879 verte sur 3271889f ; « tenté ». Au travail : UI-RESTES, MP3 avant-après M2.
+
 > **PAQUET SHELL ENTRÉ (2026-12-03 5 h 5x)** : l'accueil et les bandeaux (G6-2 puce Acid 303 seulement si le morceau a une 303, « Annuler » loin des « ⋮ », Dubstep dans l'assistant, S-g10 barre du pouce sur tablette debout) ; CI 871 verte au 2e essai sur 1f6a3633 ; « tenté ». Au travail : SON-TUTO ; FIX-SESSION-SYNTH attend l'autorisation de push de Benjamin.
 
 > **PAQUET KICK-STYLES ENTRÉ (2026-12-03 5 h 2x)** : le kick tape dans 7 styles de plus (phonk, pop, liquid dnb, deep house, gabber, afrobeats, jungle en partie) ; CI 865 verte sur 756795e0 ; « tenté ». Au travail : FIX-SESSION-SYNTH, SON-INTÉGRATION M2 ; paquet shell en CI.

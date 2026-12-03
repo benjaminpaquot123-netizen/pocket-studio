@@ -150,6 +150,28 @@ def card(cid, stage, title, why, target="song", kind="decide", simple=False, sim
     }
 
 
+# The lead's words for the styles whose melody sound changed (SON-INTÉGRATION M2): they name the sound heard,
+# keyed by style with the recipe's lead sound they were written for (Style checks it).
+LEAD_TEXTS = {
+    "trap": ("Basse pincée", T(
+        "La « Basse pincée » joue la mélodie sombre en boucle, avec des silences : c'est elle qu'on retient.",
+        "The “Plucked bass” plays the dark melody in a loop, with gaps: it's the one you remember.",
+        "De ‘Getokkelde bas’ speelt de donkere melodie in een lus, met stiltes: die onthoud je.")),
+    "phonk": ("Voix robot", T(
+        "La « Voix robot » chante la mélodie en boucle et la petite cloche lui répond : c'est ce duo qui fait le phonk.",
+        "The “Robot voice” sings the melody in a loop and the little bell answers it: that duo makes phonk.",
+        "De ‘Robotstem’ zingt de melodie in een lus en het belletje antwoordt: dat duo maakt phonk.")),
+    "grime": ("Supersaw", T(
+        "Le « Supersaw », un son large et froid, reprend le riff de la basse trois octaves plus haut : il n'arrive qu'au refrain, glacé et carré.",
+        "The “Supersaw”, a wide, cold sound, plays the bass riff three octaves higher: it only comes in at the chorus, icy and square.",
+        "De ‘Supersaw’, een brede, koude klank, speelt de basriff drie octaven hoger: hij komt pas in het refrein, ijzig en strak.")),
+    "reggaeton": ("Arpège", T(
+        "Le riff en « Arpège » : deux mesures en 3-3-2, la question puis la réponse qui finit sur la quinte, et un silence. Il ouvre le morceau et revient à chaque refrain.",
+        "The riff on “Arpeggio”: two bars in 3-3-2, the question then the answer ending on the fifth, and a silence. It opens the song and comes back at every chorus.",
+        "De riff op ‘Arpeggio’: twee maten in 3-3-2, de vraag en dan het antwoord dat op de kwint eindigt, en een stilte. Hij opent het nummer en komt terug bij elk refrein.")),
+}
+
+
 class Style:
     """What the cards need to know of a style's recipe."""
 
@@ -166,7 +188,13 @@ class Style:
         self.chords = (r.get("chords") or {}).get("type", "none")
         self.lead = (r.get("lead") or {}).get("type", "none")
         lead_sound = (r.get("lead") or {}).get("sound", "")
-        self.lead_is_bass = getattr(R2K, "SOUND_FAMILY", {}).get(lead_sound) == "Basses"
+        # A bass sound played high (octave 5 and up, trap's « Basse pincée ») is the melody, not a 2nd bass.
+        self.lead_is_bass = getattr(R2K, "SOUND_FAMILY", {}).get(lead_sound) == "Basses" and (r.get("lead") or {}).get("octave", 0) < 5
+        # The words of a style whose lead text names its sound: the recipe's sound must still be the one they name.
+        named = LEAD_TEXTS.get(self.id)
+        if named and named[0] != lead_sound:
+            raise SystemExit(f"{self.id}: LEAD_TEXTS names « {named[0]} » but the recipe's lead is « {lead_sound} »")
+        self.lead_text = named[1] if named else None
         bass = r.get("bass") or {}
         self.bass = bool(bass)
         self.sub = bool(bass.get("sub"))
@@ -401,7 +429,7 @@ def stage1(s):
             "sound.lead", "lead",
             T("La 2e basse : la réponse", "The 2nd bass: the answer", "De 2e bas: het antwoord") if s.lead_is_bass else
             T("Le lead : le motif qu'on retient", "The lead: the motif you remember", "De lead: het motief dat je onthoudt"),
-            known(s.lead_tip) if s.lead_tip else T("Un son plus aigu qui joue le bout qu'on retient.", "A higher sound playing the bit you remember.", "Een hogere klank die het stukje speelt dat je onthoudt."),
+            s.lead_text or (known(s.lead_tip) if s.lead_tip else T("Un son plus aigu qui joue le bout qu'on retient.", "A higher sound playing the bit you remember.", "Een hogere klank die het stukje speelt dat je onthoudt.")),
             T("La mélodie", "The melody", "De melodie"),
             T("Le bout qu'on retient et qu'on chante.", "The bit you remember and sing.", "Het stukje dat je onthoudt en meezingt."),
             "lead"))

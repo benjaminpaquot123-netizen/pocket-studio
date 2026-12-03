@@ -188,13 +188,11 @@
   "Écoute les accords : des petits coups qui chaloupent avec la caisse claire.": "코드를 들어 보세요: 스네어와 함께 흔들리는 짧은 히트예요.",
   "À toi : crée la piste Accords. Mesure 1 : Si mineur en 6 coups (3-3-2, deux fois), puis « Copier » : la copie suit la grille.": "직접 해 보세요: 코드 트랙을 만드세요. 1마디: B 마이너를 6번(3-3-2를 두 번), 그다음 “복사”: 복사본이 진행을 따라가요.",
   "Sans accords, ton riff n'aura rien sur quoi se poser.": "코드가 없으면 리프가 앉을 자리가 없어요.",
-  "Le riff de cuatro (une petite guitare de Porto Rico) : une question, une réponse, puis un silence. Il ouvre le morceau et revient à chaque refrain, comme dans Despacito.": "쿠아트로(푸에르토리코의 작은 기타) 리프: 질문, 대답, 그다음 정적. Despacito처럼 곡을 열고 후렴마다 돌아와요.",
   "Écoute le riff avec les accords.": "리프를 코드와 함께 들어 보세요.",
   "À toi : crée la piste Mélodie et écris le riff : mesure 1 en 3-3-2 (Si Ré Fa♯, puis Ré Si : la question), mesure 2 (Ré Si La Sol tenu : la réponse), puis « Copier ».": "직접 해 보세요: 멜로디 트랙을 만들고 리프를 쓰세요. 1마디는 3-3-2로(B D F♯, 그다음 D B: 질문), 2마디(D B A, 긴 G: 대답), 그다음 “복사”.",
   "Sans riff, ton morceau n'a pas d'accroche.": "리프가 없으면 곡에 훅이 없어요.",
   "Tout ce que tu as fait joue ensemble : c'est ton Refrain, le moment où tout le monde danse. Les autres parties naîtront de lui.": "지금까지 만든 게 모두 함께 연주돼요. 이게 후렴, 모두가 춤추는 순간이에요. 다른 파트는 여기서 태어나요.",
   "Un reggaeton est une chanson : des couplets où l'on raconte, des refrains où l'on danse, et un pont pour respirer.": "레게톤은 노래예요: 이야기하는 벌스, 춤추는 후렴, 그리고 숨 돌리는 브리지.",
-  "Écoute l'Intro : le riff et les accords, sans batterie (Despacito commence ainsi, au cuatro seul).": "인트로를 들어 보세요: 드럼 없이 리프와 코드 (Despacito도 쿠아트로 혼자로 이렇게 시작해요).",
   "Écoute le Couplet : le dembow léger et la basse, sans güira ni riff.": "벌스를 들어 보세요: 귀라와 리프 없이 가벼운 뎀보우와 베이스.",
   "On garde de la place pour la voix et de l'énergie pour le refrain.": "목소리를 위한 자리와 후렴을 위한 에너지를 남겨 둬요.",
   "Écoute le Pré-refrain : les timbales arrivent, puis un temps de silence.": "프리코러스를 들어 보세요: 팀발레스가 들어오고, 그다음 한 박의 정적.",
@@ -314,5 +312,7 @@
   "À toi : donne à chaque partie sa durée : Intro 8 mesures, Couplet 8, Pré-refrain 4, Refrain 16 (8 la 2e fois, 16 la 3e), Post-refrain 4, Pont 8, Fin 4.": "직접 해 보세요: 파트마다 길이를 정하세요. 인트로 8마디, 벌스 8, 프리코러스 4, 후렴 16(2번째는 8, 3번째는 16), 포스트코러스 4, 브리지 8, 끝 4.",
   "À toi : donne à chaque partie sa durée : Intro 4 mesures, Couplet 8, Pré-refrain 8, Refrain 16, Post-refrain 4, Pont 8, Fin 4.": "직접 해 보세요: 파트마다 길이를 정하세요. 인트로 4마디, 벌스 8, 프리코러스 8, 후렴 16, 포스트코러스 4, 브리지 8, 끝 4.",
   "Écoute un extrait de synthwave fini : le Pré-refrain (la batterie s'efface, ça monte), puis le Refrain (tout revient).": "완성된 신스웨이브를 잠깐 들어 보세요: 프리코러스(드럼이 사라지며 올라가요), 그다음 후렴(모든 게 돌아와요).",
-  "Des congas un peu en retard, c'est la main du percussionniste : le groove respire au lieu de taper comme une machine.": "조금 늦은 콩가는 타악기 연주자의 손이에요: 그루브가 기계처럼 치지 않고 숨을 쉬어요."
+  "Des congas un peu en retard, c'est la main du percussionniste : le groove respire au lieu de taper comme une machine.": "조금 늦은 콩가는 타악기 연주자의 손이에요: 그루브가 기계처럼 치지 않고 숨을 쉬어요.",
+  "Le riff en « Arpège » (les notes jouées l'une après l'autre) : une question, une réponse, puis un silence. Il ouvre le morceau et revient à chaque refrain, comme dans Despacito.": "“아르페지오” 리프(노트를 하나씩 차례로 연주): 질문, 대답, 그다음 정적. Despacito처럼 곡을 열고 후렴마다 돌아와요.",
+  "Écoute l'Intro : le riff et les accords, sans batterie (Despacito aussi commence sans batterie).": "인트로를 들어 보세요: 드럼 없이 리프와 코드 (Despacito도 드럼 없이 시작해요)."
 }

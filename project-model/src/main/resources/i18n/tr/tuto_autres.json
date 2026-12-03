@@ -188,13 +188,11 @@
   "Écoute les accords : des petits coups qui chaloupent avec la caisse claire.": "Akorları dinle: trampetle birlikte salınan küçük darbeler.",
   "À toi : crée la piste Accords. Mesure 1 : Si mineur en 6 coups (3-3-2, deux fois), puis « Copier » : la copie suit la grille.": "Sıra sende: Akorlar kanalını oluştur. 1. ölçü: 6 darbede Si minör (3-3-2, iki kez), sonra “Kopyala”: kopya diziyi izler.",
   "Sans accords, ton riff n'aura rien sur quoi se poser.": "Akorlar olmadan riff'inin konacak bir yeri olmaz.",
-  "Le riff de cuatro (une petite guitare de Porto Rico) : une question, une réponse, puis un silence. Il ouvre le morceau et revient à chaque refrain, comme dans Despacito.": "Cuatro (Porto Riko'nun küçük gitarı) riff'i: bir soru, bir cevap, sonra bir sessizlik. Parçayı açar ve Despacito'daki gibi her nakaratta geri gelir.",
   "Écoute le riff avec les accords.": "Riff'i akorlarla birlikte dinle.",
   "À toi : crée la piste Mélodie et écris le riff : mesure 1 en 3-3-2 (Si Ré Fa♯, puis Ré Si : la question), mesure 2 (Ré Si La Sol tenu : la réponse), puis « Copier ».": "Sıra sende: Melodi kanalını oluştur ve riff'i yaz: 1. ölçü 3-3-2'de (Si Re Fa♯, sonra Re Si: soru), 2. ölçü (Re Si La, tutulan Sol: cevap), sonra “Kopyala”.",
   "Sans riff, ton morceau n'a pas d'accroche.": "Riff olmadan parçanın kancası olmaz.",
   "Tout ce que tu as fait joue ensemble : c'est ton Refrain, le moment où tout le monde danse. Les autres parties naîtront de lui.": "Yaptığın her şey birlikte çalıyor: bu senin Nakaratın, herkesin dans ettiği an. Diğer bölümler ondan doğacak.",
   "Un reggaeton est une chanson : des couplets où l'on raconte, des refrains où l'on danse, et un pont pour respirer.": "Bir reggaeton bir şarkıdır: hikâye anlatılan kıtalar, dans edilen nakaratlar ve nefes almak için bir köprü.",
-  "Écoute l'Intro : le riff et les accords, sans batterie (Despacito commence ainsi, au cuatro seul).": "Girişi dinle: riff ve akorlar, davulsuz (Despacito böyle, yalnız cuatro ile başlar).",
   "Écoute le Couplet : le dembow léger et la basse, sans güira ni riff.": "Kıtayı dinle: hafif dembow ve bas, güira ve riff yok.",
   "On garde de la place pour la voix et de l'énergie pour le refrain.": "Vokale yer ve nakarata enerji saklanır.",
   "Écoute le Pré-refrain : les timbales arrivent, puis un temps de silence.": "Ön nakaratı dinle: timballer gelir, sonra bir vuruşluk sessizlik.",
@@ -314,5 +312,7 @@
   "À toi : donne à chaque partie sa durée : Intro 8 mesures, Couplet 8, Pré-refrain 4, Refrain 16 (8 la 2e fois, 16 la 3e), Post-refrain 4, Pont 8, Fin 4.": "Sıra sende: her bölüme süresini ver: Giriş 8 ölçü, Kıta 8, Ön nakarat 4, Nakarat 16 (2. seferde 8, 3. seferde 16), Nakarat sonrası 4, Köprü 8, Bitiş 4.",
   "À toi : donne à chaque partie sa durée : Intro 4 mesures, Couplet 8, Pré-refrain 8, Refrain 16, Post-refrain 4, Pont 8, Fin 4.": "Sıra sende: her bölüme süresini ver: Giriş 4 ölçü, Kıta 8, Ön nakarat 8, Nakarat 16, Nakarat sonrası 4, Köprü 8, Bitiş 4.",
   "Écoute un extrait de synthwave fini : le Pré-refrain (la batterie s'efface, ça monte), puis le Refrain (tout revient).": "Bitmiş bir synthwave parçasından bir kesit dinle: Ön nakarat (davul silinir, yükselir), sonra Nakarat (her şey geri gelir).",
-  "Des congas un peu en retard, c'est la main du percussionniste : le groove respire au lieu de taper comme une machine.": "Biraz geciken kongalar perküsyoncunun elidir: groove bir makine gibi vurmak yerine nefes alır."
+  "Des congas un peu en retard, c'est la main du percussionniste : le groove respire au lieu de taper comme une machine.": "Biraz geciken kongalar perküsyoncunun elidir: groove bir makine gibi vurmak yerine nefes alır.",
+  "Le riff en « Arpège » (les notes jouées l'une après l'autre) : une question, une réponse, puis un silence. Il ouvre le morceau et revient à chaque refrain, comme dans Despacito.": "“Arpej” (notaların birbiri ardına çalınması) riff'i: bir soru, bir cevap, sonra bir sessizlik. Parçayı açar ve Despacito'daki gibi her nakaratta geri gelir.",
+  "Écoute l'Intro : le riff et les accords, sans batterie (Despacito aussi commence sans batterie).": "Girişi dinle: riff ve akorlar, davulsuz (Despacito da davulsuz başlar)."
 }

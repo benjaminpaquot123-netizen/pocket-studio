@@ -239,6 +239,9 @@ class GuideActionsTest {
         val style = StarterWizard.style("grime")!!
         var p = GuideActions.withBaseline(StarterWizard.build(style, style.lines.associate { it.role to null as PadSample? }, style.melody.mood,
             StarterWizard.defaultParts(style).associateWith { StarterWizard.soundsFor(it, style).first() }))
+        // The lead's chain holds a long effect whatever its ready-made ambience (grime's « Petite pièce » sets none in place).
+        val lead = p.guideTracks().first { it.role == "lead" }.channel
+        p = p.copy(mixer = p.mixer.copy(channels = p.mixer.channels.mapIndexed { i, c -> if (i == lead) c.copy(inserts = listOf(com.pocketstudio.model.Insert.of(EffectType.REVERB)) + c.inserts.drop(1)) else c }))
         var pad = 0
         while (p.mixer.longFxCount(EffectType.REVERB) < EffectType.longLimit(EffectType.REVERB)) {
             val ch = com.pocketstudio.model.Mixer.padChannel(pad++)
@@ -262,5 +265,26 @@ class GuideActionsTest {
         val none = GuideActions.tryApply(Project(), "fx.drums", "softer", 1000L)
         assertTrue(none.problem != null)
         assertEquals(GuideStatus.TODO, none.project.guide.statusOf("fx.drums"))
+    }
+
+    /**
+     * SON-TUTO: four styles changed their melody's sound (trap « Basse pincée », phonk « Voix robot », grime « Supersaw »,
+     * reggaeton « Arpège »). Their guide and their tutorial name the sound heard, never the old one, and trap's melody is a lead.
+     */
+    @Test
+    fun theGuideAndTheTutorialNameTheMelodysNewSound() {
+        val old = mapOf("trap" to Regex("(?i)cloche"), "phonk" to Regex("(?i)cowbell"), "grime" to Regex("(?i)chiptune"), "reggaeton" to Regex("(?i)cuatro"))
+        val now = mapOf("trap" to "Basse pincée", "phonk" to "Voix robot", "grime" to "Supersaw", "reggaeton" to "Arpège")
+        for ((style, sound) in now) {
+            val guide = GuideLibrary.forStyle(style)!!
+            val lead = guide.card("sound.lead")!!
+            assertTrue("$style: ${lead.why}", lead.why.contains("« $sound »"))
+            assertFalse("$style: ${lead.title}", lead.title.contains("2e basse"))
+            assertTrue(style, guide.cards.none { old.getValue(style).containsMatchIn(it.title + " " + it.why) })
+            val course = com.pocketstudio.model.tuto.TutoCourse.of(style)!!
+            val texts = course.chapters.flatMap { ch -> listOfNotNull(ch.title, ch.titlePro, ch.why) + ch.steps.flatMap { listOfNotNull(it.text, it.textPro, it.why, it.skip) } }
+            assertTrue("$style: " + texts.filter { old.getValue(style).containsMatchIn(it) }, texts.none { old.getValue(style).containsMatchIn(it) })
+            assertTrue("$style names « $sound »", texts.any { it.contains("« $sound »") })
+        }
     }
 }

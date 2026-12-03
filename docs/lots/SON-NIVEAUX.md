@@ -15,3 +15,7 @@ Mesure : `scripts/live-bench.sh` (écoute en direct), avec et sans `--packs` ; a
 
 ## Afrobeats
 - `WizardMix.kickTrimDb(afrobeats)` reste +1 dB (KICK-STYLES l'a mesuré avec : 4,42) ; commentaire réécrit (kick libre x0x).
+
+## Relecture neuve (sous-agent, sans grave)
+- StyleRecipes.kt régénéré = identique au commit ; défaut −6 intact (seule la jungle porte `db`) ; `db` validé −24..0 par le script et branché sur le fader de la piste boucle.
+- Mineurs laissés : le test prouve le câblage sur une copie de trap (pas un build jungle complet) ; aucun test ne fige le défaut `fader(LOOP_DB)` ; côté Kotlin `LoopSpec.db` n'est pas borné (seul le script borne) ; `fader` = 0,8·10^(db/40), donc −12 contre −6 ≈ 3 dB de gain linéaire, effet mesuré au punch (4,41 → 5,16).

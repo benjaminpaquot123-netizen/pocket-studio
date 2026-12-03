@@ -9812,8 +9812,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         }
         setLoopPart(true)
         partPlayAsked = true
-        togglePlay()
-        partPlayAsked = false
+        try { togglePlay() } finally { partPlayAsked = false }
     }
 
     /** Set by [togglePart] for the start it asks: only « ▶ cette partie » plays a long part's whole song row (CS-9). */

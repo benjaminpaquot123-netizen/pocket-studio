@@ -1,0 +1,19 @@
+# BANC-COMPO : note du correcteur (2026-12-03)
+
+Base : origin/ccr-80af1a1b-mn0wec. Source : tri `eq/tri-compo` (docs/lots/TRI-COMPO.md § 2, B1–B7).
+Fichiers permis : scripts/bench/** (sauf exclus) et cette note. Aucun des sept défauts n'a sa cause là :
+rien n'est modifié dans scripts/bench/, donc pas de commit rouge/vert ni de cas neuf dans selftest.sh.
+
+| Défaut | État | Fichier de la cause | Preuve / pourquoi |
+|---|---|---|---|
+| B1 real-projects.sh joue 60 s | bloqué | app/src/test/java/com/pocketstudio/app/bench/RealProjectsTest.kt:124 (`val seconds = 60`), et scripts/real-projects.sh (commentaires l.3, 68) | La durée est codée dans le test (app/, interdit) ; le script est sous scripts/, pas scripts/bench/ (hors liste). |
+| B2 TOOLS exige un chemin absolu | bloqué (reproduit par lecture) | scripts/real-projects.sh:71 | `-Preal.live="$TOOLS/ps_live"` passé à Gradle après `cd "$ROOT"` sans normaliser TOOLS. Correctif d'une ligne : `TOOLS="$(cd "$TOOLS" && pwd)"` après l.38. Fichier hors liste (scripts/, pas scripts/bench/). |
+| B3 human-replay.sh refuse PS_SKIP_SELFTEST | bloqué (reproduit par lecture) | scripts/human-replay.sh:17 et scripts/human-tester.sh:32-36 | Le rejeu pose `PS_SKIP_SELFTEST=rejeu` ; human-tester.sh refuse toute valeur (banc fiable 1.2) et sort en 3 → « pas de verdict ». Correctif : ne plus poser la variable (le rejeu exige alors un selftest.ok du dossier rejeu, ou tampon.sh hérite celui du siège source). Deux fichiers hors liste. |
+| B4 rejeu diverge au geste 36 (acid au hasard) | bloqué | app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:9659 (`SoundLibrary.randomAcid`) et le banc app/src/test/java/com/pocketstudio/app/human/HumanTester.kt | Le tirage du son acid n'a pas de graine fixée par le banc ; la graine se règle dans l'appli ou dans HumanTester (app/, interdit). Le rejeu double ne peut pas non plus partir (B3). |
+| B5 export du banc = son fixe 277 Hz | bloqué | app/src/test/java/com/pocketstudio/app/human/BenchEngine.kt | L'export du siège passe par le moteur factice Robolectric du banc (app/src/test, interdit). Rendre le vrai morceau = brancher ps_render dans BenchEngine. |
+| B6 projet pas sous etat/, copie sans ses sons | bloqué | app/src/test/java/com/pocketstudio/app/human/SeatState.kt:18-24 et HumanTester.kt:716 | Le projet vit dans app.filesDir (dossier Robolectric temporaire) ; SeatState ne copie que project.json, pas samples/ (13 sons absents au tour 13 pro). Correctif dans SeatState.kt (app/, interdit). |
+| B7 m4a du banc illisible | bloqué | app/src/test/java/com/pocketstudio/app/human/HumanTester.kt:644 (codec AAC « shadow » qui recopie le son) | Le m4a est fabriqué par l'encodeur simulé Robolectric (pas d'AAC réel, ≈1 Ko) ; scripts/bench/m4a_check.py ne le produit pas, il le lit. Correctif côté app/src/test (interdit). |
+
+Pour le chef : B2 et B3 sont des correctifs d'une ligne dans scripts/real-projects.sh et scripts/human-replay.sh
+(+ human-tester.sh) : rouvrir un lot avec ces fichiers dans la liste. B1, B4–B7 demandent un lot dans app/src/test
+(BenchEngine.kt, SeatState.kt, HumanTester.kt, RealProjectsTest.kt) et, pour B4, la graine du tirage acid.

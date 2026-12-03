@@ -30,3 +30,11 @@ R5 project-model results in tests-shard artifact: False
 R6 nightly robolectric cache keys 0, all hash robolectric-jar.sh: False
 R6 ci.yml robolectric cache keys 3, all hash robolectric-jar.sh: False
 ```
+Après (vert) :
+```
+R5 project-model results in tests-shard artifact: True
+R6 nightly robolectric cache keys 1, all hash robolectric-jar.sh: True
+R6 ci.yml robolectric cache keys 3, all hash robolectric-jar.sh: True
+```
+R5 : l artefact tests-shard-N prend aussi project-model/build/{reports,test-results}/test/ (le shard 1 joue :project-model:test).
+R6 : nightly (job Linux, RealProjectsTest est un test Robolectric) a le cache du jar + scripts/ci/robolectric-jar.sh ; la clé hache ce script, dans nightly et dans les 3 jobs de ci.yml.

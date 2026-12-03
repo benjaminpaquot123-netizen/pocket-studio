@@ -208,7 +208,7 @@ jobs:
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.m2/repository/org/robolectric
-          key: robolectric-android-all-${{ hashFiles('gradle/libs.versions.toml', 'app/src/test/resources/robolectric.properties') }}
+          key: robolectric-android-all-${{ hashFiles('gradle/libs.versions.toml', 'app/src/test/resources/robolectric.properties', 'scripts/ci/robolectric-jar.sh') }}
       - name: Robolectric's Android jar (mirrors)
         run: scripts/ci/robolectric-jar.sh
       - name: Compile the tests and draw this shard's classes
@@ -231,6 +231,8 @@ jobs:
             build/shard/
             app/build/reports/tests/testDebugUnitTest/
             app/build/test-results/testDebugUnitTest/
+            project-model/build/reports/tests/test/
+            project-model/build/test-results/test/
             app/build/outputs/roborazzi/
             app/build/reports/roborazzi/
             app/build/test-results/roborazzi/
@@ -334,7 +336,7 @@ jobs:
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.m2/repository/org/robolectric
-          key: robolectric-android-all-${{ hashFiles('gradle/libs.versions.toml', 'app/src/test/resources/robolectric.properties') }}
+          key: robolectric-android-all-${{ hashFiles('gradle/libs.versions.toml', 'app/src/test/resources/robolectric.properties', 'scripts/ci/robolectric-jar.sh') }}
       - name: Robolectric's Android jar (mirrors)
         run: scripts/ci/robolectric-jar.sh
       # ffmpeg and fdkaac from cached .deb files: their download took 18.5 minutes once (run 45326803883).
@@ -410,7 +412,7 @@ jobs:
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.m2/repository/org/robolectric
-          key: robolectric-android-all-${{ hashFiles('gradle/libs.versions.toml', 'app/src/test/resources/robolectric.properties') }}
+          key: robolectric-android-all-${{ hashFiles('gradle/libs.versions.toml', 'app/src/test/resources/robolectric.properties', 'scripts/ci/robolectric-jar.sh') }}
       - name: Robolectric's Android jar (mirrors)
         run: scripts/ci/robolectric-jar.sh
       # « Écoute en direct » (docs/son/BANC.md): every style's song as the PHONE plays it, not as an

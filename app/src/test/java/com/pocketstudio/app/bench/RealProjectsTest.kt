@@ -42,10 +42,10 @@ import java.util.zip.ZipOutputStream
  *    the sounds it lacks are exactly the ones its `absents.txt` lists (left out of the repository);
  * 2. opened as the app opens it ([RhythmViewModel], its sounds loaded), then ▶ on the song
  *    ([RhythmViewModel.toggleSong]) with each next part staged after the engine's swap, as the
- *    live bench records it ([LiveSongRecorder]): 60 s of what the phone's engine gets, in `<name>.pslive`;
+ *    live bench records it ([LiveSongRecorder]): the whole song as the phone's engine gets, in `<name>.pslive`;
  * 3. exported as « Exporter › Morceau » exports it: `<name>.pscmd`.
  *
- * With `-Preal.live=<ps_live>` the 60 s are played by the real engine as the phone's stream drives
+ * With `-Preal.live=<ps_live>` the whole song is played by the real engine as the phone's stream drives
  * it (no fade, silence, click, NaN, heap call in the callback: ps_live's flags); with
  * `-Preal.render=<ps_render>` the export is rendered and checked (no NaN, true peak at most
  * −1 dBTP, its length, no 4 s of silence inside the song). `scripts/real-projects.sh` gives both.
@@ -129,8 +129,9 @@ class RealProjectsTest {
         assertEquals(missing.size, imported.missingSounds)
         CurrentProject.set(app, imported.id)
 
-        // 2. Opened, its sounds loaded, ▶ on the song: what the live engine gets for 60 s.
-        val seconds = 60
+        // 2. Opened, its sounds loaded, ▶ on the song: what the live engine gets for the whole song (B1).
+        val songSeconds = read.song.sumOf { read.partSteps(it).toLong() } * 15.0 / read.tempoBpm
+        val seconds = liveSeconds(songSeconds)
         val live = StringBuilder()
         sink.live = live
         sink.swaps = 0
@@ -181,7 +182,6 @@ class RealProjectsTest {
             waitFor("the export of ${real.name}", 120) { result != null }
             job.close()
             assertEquals(ExportResult.Ok, result)
-            val songSeconds = p.song.sumOf { p.partSteps(it).toLong() } * sixteenth
             println("real projects: ${real.name} imported (${imported.missingSounds} absent), ${p.song.size} parts, ${"%.0f".format(songSeconds)} s, " +
                 "live ${live.length / 1024} KB, export ${pscmd.length() / 1024} KB")
 
@@ -194,7 +194,7 @@ class RealProjectsTest {
         }
     }
 
-    /** ps_live plays the 60 s as the phone's stream does: any flag fails (its log beside the recording). */
+    /** ps_live plays the whole song as the phone's stream does: any flag fails (its log beside the recording). */
     private fun playLive(name: String, player: File, pslive: File, seconds: Int) {
         val log = File(pslive.parentFile, "$name.live.txt")
         val process = ProcessBuilder(player.absolutePath, "--seconds", "$seconds", "--csv", File(pslive.parentFile, "$name.csv").absolutePath, pslive.absolutePath)
@@ -205,7 +205,7 @@ class RealProjectsTest {
         println("real projects: $name live: " + lines.lastOrNull())
         assertTrue("$name: ps_live failed ($status): ${lines.takeLast(5)}", status == 0 || status == 4)
         assertTrue("$name: heard live, ${flags.size} flag(s): ${flags.take(5)}", flags.isEmpty() && status == 0)
-        assertTrue("$name: the 60 s played", lines.any { it.startsWith("OK: 0 flags over $seconds s") })
+        assertTrue("$name: the whole song ($seconds s) played", lines.any { it.startsWith("OK: 0 flags over $seconds s") })
     }
 
     /** ps_render renders the export: no NaN, true peak ≤ −1 dBTP, the song's length, no 4 s of silence inside it. */
@@ -268,7 +268,7 @@ class RealProjectsTest {
 
     companion object {
         /** Lot BANC-COMPO-2 (B1, « Le banc joue le morceau entier. »): the seconds ps_live plays, the whole song. */
-        fun liveSeconds(songSeconds: Double): Int = 60
+        fun liveSeconds(songSeconds: Double): Int = maxOf(1, kotlin.math.ceil(songSeconds - 1e-6).toInt())
 
         /** The repository's folder (on the test classpath, or from the module when run elsewhere). */
         fun fixtures(): File? =

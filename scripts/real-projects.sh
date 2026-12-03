@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # « Projets réels » (docs/TESTS-REELS.md): every project of app/src/test/resources/real-projects/
-# (and of --dir) imported as the app imports a .zip, opened, played live 60 s and exported
-# (RealProjectsTest), then the 60 s played by the real engine as the phone's stream drives it
+# (and of --dir) imported as the app imports a .zip, opened, played live (the whole song) and exported
+# (RealProjectsTest), then the whole song played by the real engine as the phone's stream drives it
 # (ps_live: no fade, silence, click, NaN, heap call in the callback) and the export rendered and
 # checked (ps_render: no NaN, true peak at most -1 dBTP, its length, no silence inside the song).
 #
@@ -67,7 +67,7 @@ if [ "$FETCH" = 1 ] && [ -f "$FIXTURES/complets.txt" ]; then
     fi
 fi
 
-echo "== Importing, playing live 60 s and exporting each project (RealProjectsTest)"
+echo "== Importing, playing live the whole song and exporting each project (RealProjectsTest)"
 STATUS=0
 (cd "$ROOT" && ./gradlew ${GRADLE_ARGS:---max-workers=1} :app:testDebugUnitTest --tests 'com.pocketstudio.app.bench.RealProjectsTest' --rerun \
     -Preal.out="$OUT/run" -Preal.live="$TOOLS/ps_live" -Preal.render="$TOOLS/ps_render" ${DIRS:+-Preal.projects="$DIRS"}) > "$OUT/gradle.log" 2>&1 || STATUS=$?

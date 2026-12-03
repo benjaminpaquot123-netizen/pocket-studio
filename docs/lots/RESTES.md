@@ -38,3 +38,27 @@ R6 ci.yml robolectric cache keys 3, all hash robolectric-jar.sh: True
 ```
 R5 : l artefact tests-shard-N prend aussi project-model/build/{reports,test-results}/test/ (le shard 1 joue :project-model:test).
 R6 : nightly (job Linux, RealProjectsTest est un test Robolectric) a le cache du jar + scripts/ci/robolectric-jar.sh ; la clé hache ce script, dans nightly et dans les 3 jobs de ci.yml.
+
+## R1 (C11) « ▶ le morceau » joue depuis le début
+RestesTest r1* : pendant la boucle de la partie B, « ▶ le morceau » part de la mes. 1 (« song 0 ») ; après un
+« Jouer depuis… › B », il part de B (« song 1 »). Rouge puis vert (8d5c38fab).
+
+## R2 (S-g21) en tuto, la cible est celle du style du tuto
+LoudnessTargets.of(p, courseStyle) / styleOf : un projet sans style prend le style du tuto actif (AppRoot →
+RhythmViewModel.setCourseStyle). Moteur, export et pastille du master (TargetPick) visent la cible du style
+(drill −8,5 et non −9). Guide, accords et acid des tutos inchangés. RestesTest r2 + RestesModelTest (a13659ecf).
+Bloqué partiel : ShareSheet.kt (interdit) appelle encore TargetPick.of(project) et LoudnessTargets.of(p) pour
+l'affichage de la feuille de partage : le chiffre affiché y reste −9 en tuto, le fichier exporté, lui, vise la
+bonne cible. À faire dans le lot qui tient ShareSheet.kt : passer le style du tuto à ces deux appels.
+
+## R3 (B4) tirage acid du banc semé
+RhythmViewModel.acidRandomForTest (null dans l'appli : hasard intact) ; HumanTester le sème par siège
+(seat.hashCode()). RestesTest r3 : même graine, même son acid (5d6e8c0a8).
+
+## R4 (B7) le m4a du banc s'ouvre et s'écoute
+Cause : l'encodeur AAC de Robolectric recopie le PCM et le muxer l'écrit brut (pas de conteneur) ; ffprobe le lit
+« adp/adpcm_dtk ». HumanTester garde le format demandé (taux, canaux) et, dans keepShared, refait un vrai M4A
+AAC 256 kbit/s avec ffmpeg. Sans ffmpeg : un WAV lisible à côté (et une ligne dans journal.txt).
+m4a_check.py --readable : flux audio, conteneur conforme à l'extension, décodage sans erreur, pas silencieux.
+Avant : « UNREADABLE: not a real .m4a file (read as adp/adpcm_dtk) », code 1. Après : OK, code 0.
+RestesTest r4 (5d6e8c0a8).

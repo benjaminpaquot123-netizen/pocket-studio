@@ -6,6 +6,7 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextReplacement
 import com.pocketstudio.app.library.QuickUi
 import com.pocketstudio.model.i18n.I18n
@@ -55,8 +56,17 @@ class NewProjectNameTest {
     fun theNewSongAsksForItsNameAndCarriesIt() {
         var made = false
         page { made = true }
-        compose.onNodeWithTag("new_project_name").performScrollTo().assertTextContains("Mon projet 4")
-        compose.onNodeWithTag("new_project_name").performTextReplacement("Nuit blanche")
+        compose.onNodeWithTag("new_project_name").performScrollTo().assertTextContains("Mon projet 4", substring = true)
+        // The dialog's focused field blinks its cursor for ever: the clock is moved by hand while it is open.
+        compose.mainClock.autoAdvance = false
+        compose.onNodeWithTag("new_project_name").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+        repeat(5) { compose.mainClock.advanceTimeBy(200); org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle() }
+        compose.onNodeWithTag("new_project_name_field").performTextReplacement("Nuit blanche")
+        compose.onNodeWithTag("new_project_name_ok").performClick()
+        compose.mainClock.advanceTimeBy(1_000)
+        compose.mainClock.autoAdvance = true
+        compose.waitForIdle()
+        compose.onNodeWithTag("new_project_name").assertTextContains("Nuit blanche", substring = true)
         touchEmptyAndMode()
         assertEquals(true, made)
         assertEquals("Nuit blanche", NewProjectName.take())

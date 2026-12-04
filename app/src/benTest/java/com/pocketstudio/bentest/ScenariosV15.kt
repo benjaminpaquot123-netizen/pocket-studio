@@ -12,8 +12,8 @@ import com.pocketstudio.bentest.Scenarios.Scenario
 object ScenariosV15 {
     const val PREFIXE = "v15|"
 
-    /** The checklist's title for these checks. */
-    const val GROUPE = "Correctifs depuis v14"
+    /** The checklist's title for these checks (« À contrôler » with the v16 ones since BENTEST-V16). */
+    const val GROUPE = Retest.A_CONTROLER
 
     private fun ctrl(code: String, suffixe: String, label: String, oracle: String, estimeS: Int, recette: String) = Scenario(
         "v15_fix_" + code.lowercase().replace(Regex("[^a-z0-9]+"), "_") + (if (suffixe.isEmpty()) "" else "_$suffixe"),

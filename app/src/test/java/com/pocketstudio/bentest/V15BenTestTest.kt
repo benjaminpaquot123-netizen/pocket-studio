@@ -44,8 +44,8 @@ class V15BenTestTest {
         val feux = mapOf(f[0] to Feu.VERT, f[1] to Feu.ROUGE, f[2] to Feu.GRIS, ScenariosTour10.CORRECTIFS[0] to Feu.VERT)
         assertEquals(1 to f.size - 1, Retest.correctifsV15(feux))
         assertEquals("Correctifs v15 : 1 vérifiés, ${f.size - 1} à revoir", Retest.texteCorrectifsV15(feux))
-        assertEquals("Correctifs depuis v14", Retest.groupe(f[0]))
-        assertTrue("Correctifs depuis v14" in Retest.GROUPES)
+        assertEquals(Retest.A_CONTROLER, Retest.groupe(f[0]))
+        assertTrue(Retest.A_CONTROLER in Retest.GROUPES)
     }
 
     @Test

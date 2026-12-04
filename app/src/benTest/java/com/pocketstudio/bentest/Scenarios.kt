@@ -143,6 +143,10 @@ class Scenarios(
             val recette = s.geste.removePrefix(ScenariosV15.PREFIXE)
             return { t10.jouerRecette(s.id, recette) }
         }
+        if (s.id.startsWith("v16_") && s.geste?.startsWith(ScenariosV16.PREFIXE) == true) {
+            val recette = s.geste.removePrefix(ScenariosV16.PREFIXE)
+            return { t10.jouerRecette(s.id, recette) }
+        }
         travaux[s.id]?.let { return it }
         val g = s.geste?.split(':') ?: return null
         val a = g.getOrNull(1).orEmpty()
@@ -2303,7 +2307,7 @@ class Scenarios(
         ) + tables()
 
         /** Every scenario the bench knows: the full pack's, then the two parts of v11's and of v12's (their ids are their own). */
-        val TOUTES: List<Scenario> get() = LISTE + V11_PARTIE_1_LISTE + V11_PARTIE_2_LISTE + PARTIE_1_LISTE + PARTIE_2_LISTE + ScenariosTour10.LISTE + ScenariosV15.LISTE
+        val TOUTES: List<Scenario> get() = LISTE + V11_PARTIE_1_LISTE + V11_PARTIE_2_LISTE + PARTIE_1_LISTE + PARTIE_2_LISTE + ScenariosTour10.LISTE + ScenariosV15.LISTE + ScenariosV16.LISTE
 
         /** [LISTE] as steps without work (to read a logbook). */
         /** The screens a scenario starts from: the studio (its bar, or its rail lying down), the welcome, the projects. */

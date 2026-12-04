@@ -12,6 +12,18 @@ object Retest {
     /** The step that must stay last (it ends the run with the screen off). */
     const val DERNIERE = "ecran_eteint"
 
+    /** The checklist's title of the fixes to check (v15 and v16), played first by « Contrôler puis découvrir ». */
+    const val A_CONTROLER = "À contrôler"
+
+    /** Every fix check, v15 then v16. */
+    val CONTROLES: List<String> get() = ScenariosV15.CORRECTIFS + ScenariosV16.CORRECTIFS
+
+    /** « Contrôler puis découvrir »'s choice (not written yet). */
+    fun controlerPuisDecouvrir(ids: List<String>, feux: Map<String, Feu?>): Set<String> = ids.toSet()
+
+    /** The home's counter (not written yet). */
+    fun texteControler(ids: List<String>, feux: Map<String, Feu?>): String = ""
+
     /**
      * What every subset needs first, run unseen in the checklist: the studio opened in front. Without it a retest
      * started from BenStudio Test's screen drove the studio stopped under it (v6 run, 2026-11-12: five steps failed
@@ -51,15 +63,15 @@ object Retest {
         }.let { t10 ->
             // Same for the checks of the fixes since v14 ([ScenariosV15]).
             val dejaLa = t10.map { it.name }.toSet()
-            t10 + ScenariosV15.LISTE.filter { it.id !in dejaLa }.map { s ->
-                Etape(s.id, s.label, s.maxMs) { error("contrôle v15 joué hors de sa liste") }
+            t10 + (ScenariosV15.LISTE + ScenariosV16.LISTE).filter { it.id !in dejaLa }.map { s ->
+                Etape(s.id, s.label, s.maxMs) { error("contrôle joué hors de sa liste") }
             }
         }
     }
 
     /** The checklist's title for [id]. */
     fun groupe(id: String): String = when {
-        id.startsWith("v15_fix_") -> ScenariosV15.GROUPE
+        id.startsWith("v15_fix_") || id.startsWith("v16_fix_") -> A_CONTROLER
         id.startsWith("t10_fix_") -> CORRECTIFS_T10
         id.startsWith("t10_") -> "Tour 10"
         id in CHARGE -> "Charge"
@@ -96,7 +108,7 @@ object Retest {
         correctifsV15(feux).let { (n, m) -> "Correctifs v15 : $n vérifiés, $m à revoir" }
 
     /** The groups' order on the checklist. */
-    val GROUPES = listOf(ScenariosV15.GROUPE, CORRECTIFS_T10, "Tour 10", "Styles", "Charge", "Parties", "Effets", "Live", "Exports", "Guide", "Épreuves du téléphone", "Autres")
+    val GROUPES = listOf(A_CONTROLER, CORRECTIFS_T10, "Tour 10", "Styles", "Charge", "Parties", "Effets", "Live", "Exports", "Guide", "Épreuves du téléphone", "Autres")
 
     /** [etapes] reduced to the [PREALABLES] then [choisies], in their order, [DERNIERE] last whatever the order was. */
     fun choisir(etapes: List<Etape>, choisies: Set<String>): List<Etape> {

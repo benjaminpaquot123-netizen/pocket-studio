@@ -182,7 +182,7 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
             project.name.isBlank() || project.name == Project().name -> project.copy(name = catalog.nextName(ignoring = replacing))
             else -> project
         }
-        val id = catalog.create(named.asNewProject())
+        val id = catalog.create(named.started(ownDrums = project.name == REMIX || project.guide.start.isNotEmpty()))
         ProjectModes.set(getApplication(), id, simple)
         refreshNow()
         withContext(Dispatchers.Main) { then(id) }
@@ -204,7 +204,7 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
             project.name.isBlank() -> project.copy(name = catalog.nextName())
             else -> project.copy(name = catalog.freeName(project.name))
         }
-        val id = catalog.create(named.asNewProject()) { dir ->
+        val id = catalog.create(named.started(ownDrums = true)) { dir ->
             dir.mkdirs()
             sounds.forEach { (name, pcm) -> com.pocketstudio.app.audio.FloatWav.write(java.io.File(dir, name), pcm) }
         }
@@ -431,6 +431,20 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
     private companion object {
         /** How long a deletion waits for the last saves of a screen that closed. */
         const val CLOSING_WAIT_MS = 10_000L
+
+        /** The name a Remix's own project is made under (« Extraire la voix », « Remixer une chanson »). */
+        const val REMIX = "Remix"
+
+        /**
+         * [this] as a new project starts. LOT-KICK-CORRIGE-2: a song that brings its own drums (the library's, « Fais-moi
+         * un morceau », a remix, a guide mission) only gets the new project's master level; the new kick and the room
+         * made for it ([asNewProject]) are for « Partir de zéro » and the starters.
+         */
+        fun Project.started(ownDrums: Boolean): Project = when {
+            !ownDrums -> asNewProject()
+            mixer.masterDb == 0f -> copy(mixer = mixer.copy(masterDb = com.pocketstudio.model.Mixer.NEW_PROJECT_DB))
+            else -> this
+        }
     }
 }
 

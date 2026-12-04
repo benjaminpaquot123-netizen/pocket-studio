@@ -790,7 +790,8 @@ public:
         if (type_ == AutoPanFx && beat) autoPan_.beat(offset);
         if (type_ == WobbleFx && beat) wobble_.beat(offset, step);
     }
-    // REV-71: the strip skipped this n-frame block (silent or gated off): its beats are not kept for later.
+    // REV-71: the strip skipped this n-frame block (no sound on it, or gated off): its beats are not
+    // kept for later. (The silent-input skip only covers types that hold no beat.)
     void missBeats(int n) { pump_.missBeat(n); chopper_.missBeat(n); autoPan_.missBeat(n); wobble_.missBeat(n); }
     const Wobble& wobble() const { return wobble_; }  // tests
     const SoftClipper& clipper() const { return clipper_; }  // tests
@@ -1010,7 +1011,7 @@ public:
         for (size_t i = 0; i < units_.size(); ++i) {
             units_[i].prepare(rate);
             units_[i].reset();
-            clean_[i] = true;
+            clean_[i] = !used_[i];  // a unit a slot still holds plays on and fills again
         }
     }
     // Audio thread. REV-101: a unit still silent since prepare() goes first and costs nothing; only
@@ -1030,7 +1031,10 @@ public:
     }
     void give(T* unit) {
         for (size_t i = 0; i < units_.size(); ++i) {
-            if (&units_[i] == unit) used_[i] = false;
+            if (&units_[i] == unit) {
+                used_[i] = false;
+                clean_[i] = false;  // it played: cleared on its next borrow
+            }
         }
     }
     int available() const { return static_cast<int>(std::count(used_.begin(), used_.end(), false)); }

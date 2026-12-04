@@ -28,14 +28,21 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.constrainHeight
+import androidx.compose.ui.unit.offset
 import androidx.compose.ui.unit.dp
 
 /**
  * A line that opens something (rule 12 of docs/DESIGN.md, « Un lien a l'air d'un lien »; hands-on audit G3): a filled
  * row with rounded corners, its icon (or a [leading] mark) on the left, its [title] in the text's colour, what it is for
  * under it ([subtitle]), the chevron › on the right. Never an orange sentence alone: the orange stays for the screen's
- * main action. At least 56 dp high (its words centred in it; 6 dp above and below them, inside that height, so wrapped words never touch the edges, REV-240); its words wrap (two lines each at most), never cut to « … » at a big font.
+ * main action. At least 56 dp high (its words centred in it); when its words wrap (or the font is bigger than normal), 6 dp
+ * above and below them so they never touch the edges (REV-240), and only then: one line each already fits the 56 dp with
+ * room to spare, so a list of short rows (« Mes pistes ») stays as tall as it was. Its words wrap (two lines each at
+ * most), never cut to « … » at a big font.
  * [modifier] lands on the touchable row (its test tag, its Guide spot).
  */
 @Composable
@@ -58,7 +65,7 @@ fun LinkRow(
     Row(
         modifier.fillMaxWidth().heightIn(min = 56.dp).clip(LinkRowShape).background(Neon.SurfaceHigh.copy(alpha = 0.55f))
             .clickable(enabled = enabled, onClickLabel = clickLabel, role = Role.Button, onClick = onClick)
-            .padding(start = 12.dp, end = 4.dp, top = 6.dp, bottom = 6.dp)
+            .padding(start = 12.dp, end = 4.dp)
             .alpha(if (enabled) 1f else 0.45f),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -67,7 +74,7 @@ fun LinkRow(
             leading != null -> leading()
             icon != null -> Icon(icon, contentDescription = null, tint = Neon.TextPrimary, modifier = Modifier.size(22.dp))
         }
-        Column(Modifier.weight(1f)) {
+        Column(Modifier.weight(1f).marginWhenWrapped()) {
             // Two lines at most, never split mid-word (a long track name in a narrow card).
             WholeWordsText(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, color = Neon.TextPrimary, maxLines = 2)
             subtitle?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = subtitleColor, maxLines = 3, modifier = subtitleModifier) }
@@ -77,6 +84,15 @@ fun LinkRow(
 }
 
 private val LinkRowShape = RoundedCornerShape(12.dp)
+
+/** REV-240: 6 dp above and below the words when they need more than their width (they wrap) or the font is enlarged. */
+private fun Modifier.marginWhenWrapped(): Modifier = layout { measurable, constraints ->
+    val wraps = constraints.hasBoundedWidth && measurable.maxIntrinsicWidth(Constraints.Infinity) > constraints.maxWidth
+    val pad = if (wraps || fontScale > 1f) 6.dp.roundToPx() else 0
+    val inner = measurable.measure(constraints.offset(vertical = -2 * pad))
+    val height = constraints.constrainHeight(inner.height + 2 * pad)
+    layout(inner.width, height) { inner.placeRelative(0, (height - inner.height) / 2) }
+}
 
 /** The › of a [LinkRow] (‹ in a right-to-left language), drawn: the same stroke as the cards' fold arrow, bigger. */
 @Composable

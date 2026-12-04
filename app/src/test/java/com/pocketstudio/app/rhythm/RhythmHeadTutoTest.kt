@@ -50,9 +50,8 @@ class RhythmHeadTutoTest(private val lang: String) : HumanTester("rhythm-tete") 
     companion object {
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(name = "{0}")
-        // Only German gets whole cells from this lot. In ja and fr the two-line hint (tuto/TutoPanel.kt) pushes the cells
-        // under the panel's edge; in ar the top bar, the tempo's strip and the Sons chips fill the room alone (UnderTopBar,
-        // AppSpaces). All outside this lot, see docs/lots/RHYTHM-TETE.md.
-        fun cases(): List<Array<String>> = listOf("de").map { arrayOf(it) }
+        // Lot TUTO-ECRANS: every language of the sweep must show whole cells (fr, ja: the two-line hint; ar: the tempo
+        // strip and the Sons chips took the room).
+        fun cases(): List<Array<String>> = listOf("de", "fr", "ja", "ar").map { arrayOf(it) }
     }
 }

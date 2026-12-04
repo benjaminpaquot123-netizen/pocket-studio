@@ -4,6 +4,24 @@ set(OPEN303_ROOT ${CMAKE_CURRENT_LIST_DIR}/Open303/Source/DSPCode)
 file(GLOB OPEN303_SOURCES ${OPEN303_ROOT}/*.cpp ${OPEN303_ROOT}/*.c)
 set(OPEN303_INCLUDES ${OPEN303_ROOT})
 
+# A fresh clone without submodules (cloud containers, scripts/live-bench.sh) has empty third_party folders:
+# fetch the engine's submodules once, here, before any of them is read (DaisySP lists its files explicitly,
+# so it is fine; libsamplerate, signalsmith and TinySoundFont are read after this file).
+if(NOT EXISTS ${OPEN303_ROOT}/rosic_MipMappedWaveTable.cpp)
+    get_filename_component(_ps_repo ${CMAKE_CURRENT_LIST_DIR}/../.. ABSOLUTE)
+    find_package(Git QUIET)
+    if(GIT_FOUND AND EXISTS ${_ps_repo}/.gitmodules)
+        message(STATUS "Engine submodules missing: git submodule update --init --depth=1 -- engine/third_party")
+        execute_process(COMMAND ${GIT_EXECUTABLE} submodule update --init --depth=1 -- engine/third_party
+                        WORKING_DIRECTORY ${_ps_repo} RESULT_VARIABLE _ps_sub_rc)
+    endif()
+    if(NOT EXISTS ${OPEN303_ROOT}/rosic_MipMappedWaveTable.cpp)
+        message(FATAL_ERROR "Open303 sources missing (${OPEN303_ROOT}): run "
+                            "`git submodule update --init -- engine/third_party` at the repository root")
+    endif()
+    file(GLOB OPEN303_SOURCES ${OPEN303_ROOT}/*.cpp ${OPEN303_ROOT}/*.c)
+endif()
+
 # Patch, applied to a copy so the submodule stays pristine: initPrototypeTable() clears
 # tableLength+4 entries of a tableLength array (4 doubles written past its end, found by UBSan).
 set(_wt ${OPEN303_ROOT}/rosic_MipMappedWaveTable.cpp)

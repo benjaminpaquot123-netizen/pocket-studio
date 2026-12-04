@@ -100,6 +100,8 @@ import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -376,21 +378,26 @@ fun TutoGridLine(
     // F048 (tour 9): the pad is on the line right over the cells, with what to do there, so it stays in sight even
     // when the screen's fixed head covers the bar line above it, and while a message shows.
     val near = if (status != null && pad.isNotBlank() && status.contains(pad)) status else listOfNotNull(pad.takeIf { it.isNotBlank() }, status).joinToString(" · ")
+    val big = androidx.compose.ui.platform.LocalDensity.current.fontScale >= TUTO_LINE_BIG_FONT
+    // Lot TUTO-ECRANS (360 dp at 200 %, fr and ja): without a button the line is no touch target; its 48 dp and its words
+    // on two lines left the cells' row under the panel. Its words on one line (a size smaller) and its own height then.
+    val hasButton = toPad != null || copy != null || elsewhere != null
     TutoLineBesideButton(
-        Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(10.dp)).background(Neon.Amber.copy(alpha = 0.10f)).padding(start = 10.dp, end = 4.dp)
+        Modifier.fillMaxWidth().heightIn(min = if (big && !hasButton) 0.dp else 48.dp).clip(RoundedCornerShape(10.dp)).background(Neon.Amber.copy(alpha = 0.10f)).padding(start = 10.dp, end = 4.dp)
             .spot(TUTO_GRID_LINE_SPOT).testTag("tuto_grid_line"),
         line = {
             // F050 (tour 9): every word reads in full at 200 %: the words wrap, never « … ». With a very big font, the
             // wrapped words a size smaller and no padding, so the line and the cells' two rows still fit between
             // « Partie : A » and the panel (TutoBigFontTest: the cells' second row went under the panel).
-            val big = androidx.compose.ui.platform.LocalDensity.current.fontScale >= TUTO_LINE_BIG_FONT
             Column(Modifier.padding(vertical = if (big) 0.dp else 4.dp)) {
                 if (bars > 1) Text(
                     tr("Mesure %1\$d/%2\$d", bar + 1, bars),
                     style = MaterialTheme.typography.labelMedium, color = Neon.TextSecondary, modifier = Modifier.testTag("tuto_grid_where"),
                 )
-                if (near.isNotEmpty()) Text(near, style = if (big) MaterialTheme.typography.labelMedium else MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = Neon.Amber,
-                    modifier = Modifier.testTag("tuto_grid_status"))
+                if (near.isNotEmpty()) {
+                    if (big) OneLineIfItFits(near, MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold, color = Neon.Amber), Modifier.testTag("tuto_grid_status"))
+                    else Text(near, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = Neon.Amber, modifier = Modifier.testTag("tuto_grid_status"))
+                }
             }
         },
         button = {
@@ -418,6 +425,38 @@ fun TutoGridLine(
 
 /** The font scale from which the tutorial's grid line wraps its words a size smaller (as the spotlight's big font). */
 private const val TUTO_LINE_BIG_FONT = 1.5f
+
+/** The main buttons beside which the step's two arrows stand at a very big font ([ActionBar]). */
+private val ARROWS_BESIDE = setOf(Primary.DO, Primary.MARK, Primary.MINE, Primary.LISTEN)
+
+/** How small the line's words may get to stay on one line (still bigger than at 100 %); under it they wrap (F050). */
+private const val TUTO_LINE_LEAST_SCALE = 0.55f
+
+/**
+ * [text] in [style], made smaller step by step (down to [TUTO_LINE_LEAST_SCALE]) until it holds on one line; past that it
+ * wraps, never « … » (F050). Plain text: its intrinsic sizes stay readable by [TutoLineBesideButton].
+ */
+@Composable
+private fun OneLineIfItFits(text: String, style: androidx.compose.ui.text.TextStyle, modifier: Modifier = Modifier) {
+    // Measured in one layout pass (no state ping-pong between frames): the size is picked from the width it is given.
+    val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+    val laid = androidx.compose.runtime.remember { arrayOfNulls<androidx.compose.ui.text.TextLayoutResult>(1) }
+    androidx.compose.ui.layout.Layout(
+        modifier = modifier
+            .semantics { this.text = androidx.compose.ui.text.AnnotatedString(text) }
+            .drawBehind { laid[0]?.let { r -> drawText(r) } },
+    ) { _, constraints ->
+        fun at(scale: Float) = measurer.measure(
+            text, style.copy(fontSize = style.fontSize * scale, lineHeight = style.lineHeight * scale),
+            constraints = androidx.compose.ui.unit.Constraints(maxWidth = constraints.maxWidth),
+        )
+        var scale = 1f
+        var r = at(scale)
+        while (r.lineCount > 1 && scale > TUTO_LINE_LEAST_SCALE + 0.001f) { scale = maxOf(TUTO_LINE_LEAST_SCALE, scale - 0.05f); r = at(scale) }
+        laid[0] = r
+        layout(r.size.width.coerceIn(constraints.minWidth, constraints.maxWidth), r.size.height.coerceIn(constraints.minHeight, constraints.maxHeight)) {}
+    }
+}
 
 /**
  * The tutorial line's words with its button at the end when both fit side by side, else the button under the words
@@ -1510,7 +1549,7 @@ private fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine: 
     val big = Modifier.fillMaxWidth().heightIn(min = 52.dp)
     val filled = ButtonDefaults.buttonColors(containerColor = Neon.Cyan, contentColor = Neon.OnAccent)
     val chapterEnd = ui.chapterDoneNext() != null
-    when (primary) {
+    val primaryButton: @Composable () -> Unit = { when (primary) {
         // Tour 9 F004/F005 (seats t9-12, t9-74, t9-39, t9-40): the step done has one way on, in « Suivant → »'s own place
         // (bottom, at the end): the finger aimed at « Suivant » when the example ended now finds « Étape suivante → »,
         // not « Écouter l'exemple » come up in its place; never two « suivant » at once.
@@ -1566,7 +1605,7 @@ private fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine: 
             ListenContent(ui, busy)
         }
         Primary.NONE -> Unit
-    }
+    } }
     // The secondary buttons' words (what [besideFits] measures), each with its button.
     val words = ArrayList<String>()
     // Tour 9 (F014, t9-20, German at 200 %): « Dein Ergebnis anhören » shrank, « Beispiel anhören » beside it did not;
@@ -1614,6 +1653,25 @@ private fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine: 
             }
         }
     }
+    val back = ui.chapter > 0 || ui.step > 0
+    // Lot TUTO-ECRANS (360 dp at 200 %): the main button alone, « ← Précédent » and « Suivant → » under it took a row of
+    // their own, and the grid's cells went under the panel. With a very big font and no other button, the two arrows
+    // stand beside the main button (their words for TalkBack).
+    val arrowsBeside = secondaries.isEmpty() && primary in ARROWS_BESIDE &&
+        LocalDensity.current.fontScale >= TUTO_LINE_BIG_FONT
+    if (arrowsBeside) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+            IconButton(onClick = actions.previous, enabled = back && ui.demo == null, modifier = Modifier.testTag("tuto_prev")) {
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = tr("Précédent"), tint = Neon.Amber, modifier = Modifier.size(24.dp))
+            }
+            Box(Modifier.weight(1f)) { primaryButton() }
+            IconButton(onClick = actions.next, enabled = ui.demo == null, modifier = Modifier.testTag("tuto_next")) {
+                Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = tr("Suivant"), tint = Neon.Amber, modifier = Modifier.size(24.dp))
+            }
+        }
+        return
+    }
+    primaryButton()
     // Testers (lot « tuto 4 »): a step done had one more row of buttons than when it began, in the same held
     // height: its words went under the green button. Done, its other buttons share « Précédent »'s row…
     // Audit ultra round 2, n° 23 (seat A a, 200 %): … when their words fit there whole; else (a big font, a long
@@ -1635,7 +1693,6 @@ private fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine: 
         secondaries.forEach { it() }
     }
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(if (beside) 6.dp else 0.dp), verticalAlignment = Alignment.CenterVertically) {
-        val back = ui.chapter > 0 || ui.step > 0
         // Tour 9 (F013, t9-02): during « Montre-moi » the steps stay put: a finger aiming at « Arrêter » beside them
         // hit « Suivant » and got « Cette étape n'est pas encore faite ». They stay in their place, inert.
         val still = ui.demo == null

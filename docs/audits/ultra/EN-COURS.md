@@ -124,3 +124,7 @@
 - 20 h 1b : paquet er3 vert (CI 969), entré.
 - 20 h 2a : paquet l10 vert (CI 971), entré (L10 à L13). Paquet l14 (L14 + intégration) lancé.
 - 20 h 2b : FIX-MX2 fini 7d1cc2d4 (3,93 $, archivé) ; paquet mx2 f52471fe8 en CI. L15 ouvert (session_014RxrDLdBkrnMEVH9qDfHoz, eq/l15-moteur-appli, 10 défauts ; REV-169 et REV-34 vont aux restes). En CI : rc, mo2, l14, mx2.
+- 20 h 3a : paquet rc vert (CI 973), entré (L16).
+- 20 h 4a : mo2 rouge (CI 976) : LyingPhoneTwoPanesScreenshotTest (L28 REV-90) saute 135 tests non déclarés. Ligne KNOWN_SKIPS ajoutée par le chef (déclaration seule), intégration refusionnée : mo2 5409aac5a relancé.
+- 20 h 4b : FIX-P4C bloqué (pas reproductible), 11,95 $, archivé ; son diagnostic seul (message du test « quitter le morceau en jouant ») part en paquet p4c de1ea4d15, en CI.
+- 21 h 0a : L34 MOTS ouvert (session_014RxrDJqZazu7uREeXFXyet, eq/l34-mots, 13 défauts : C-2/REV-212, COMPO-MODELE-5, TUTO-ECRANS-2, REV-124/92/242/231/88/243, ECRANS-RESTES-1, T14-N28/N30/N33). N26, N27, N29, N31 → T14-TUTO-2 ou restes. Au travail : T14-TUTO-1, L15, L34.

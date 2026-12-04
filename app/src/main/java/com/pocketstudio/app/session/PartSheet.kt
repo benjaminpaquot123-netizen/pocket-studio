@@ -143,7 +143,8 @@ private fun Project.buildUpWithRoom(index: Int, bars: Int): Project {
 }
 
 /** Where the sheet of part [index] goes once this is done on [p]: a build-up put before it pushes it one place on. */
-fun PartIntent.sheetIndexAfter(p: Project?, index: Int): Int = index
+fun PartIntent.sheetIndexAfter(p: Project?, index: Int): Int =
+    if (this is PartIntent.BuildUp && p != null && applyTo(p, index).song.size > p.song.size) index + 1 else index
 
 /** What the « Fait : … » line says once [intent] was done on the part titled [title]. */
 fun PartIntent.doneText(title: String): String = when (this) {

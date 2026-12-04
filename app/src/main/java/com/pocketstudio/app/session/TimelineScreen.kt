@@ -1287,7 +1287,7 @@ private fun TimelineRuler(
             LaunchedEffect(Unit) { sheetFor = null }
         } else {
             PartSheet(
-                sheet, onIntent = { actions.partIntent(i, it); if (it == PartIntent.EditAll) sheetFor = null }, close = { sheetFor = null },
+                sheet, onIntent = { val next = it.sheetIndexAfter(p, i); actions.partIntent(i, it); sheetFor = if (it == PartIntent.EditAll) null else next }, close = { sheetFor = null },
                 more = timelinePartMore(p, i, actions) { renaming = p.song.getOrNull(i)?.scene },
                 project = p,
             )

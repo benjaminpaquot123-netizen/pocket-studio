@@ -373,8 +373,9 @@ fun Project.removeEmptyScene(index: Int): Project? {
     val shown = synced.scene.let { if (it < index) it else (it - 1).coerceAtLeast(0) }
     var p = synced
     for (i in index until count - 1) p = p.moveScene(i, i + 1)
-    val list = p.allScenes.dropLast(1)
-    return p.showing(list, shown).syncScenes()
+    // A swap's own tidy-up may already have dropped it (empty, unnamed, last): never take a full scene instead.
+    val list = p.allScenes.let { if (it.size == count) it.dropLast(1) else it }
+    return p.showing(list, shown.coerceAtMost(list.size - 1)).syncScenes()
 }
 
 /** The scenes something names: the song's parts, per-scene curves, audio takes and effects played in some scenes only. */

@@ -853,7 +853,7 @@ private fun PartSheetHost(i: Int, part: SongPart, ui: SessionScreenUi, actions: 
     val full = ui.song.size >= SongPart.MAX_PARTS
     PartSheet(
         // L28 (SYNTH-4): « Toutes les N » opens the part's editor: the sheet goes, not left over it.
-        sheet, onIntent = { actions.partIntent(i, it); if (it == PartIntent.EditAll) close() }, close = close,
+        sheet, onIntent = { val next = it.sheetIndexAfter(ui.project(), i); actions.partIntent(i, it); if (it == PartIntent.EditAll) close() else if (next != i) moved(next) }, close = close,
         more = PartMoreActions(
             whatPlays = { actions.whatPlays(part.scene) },
             moveUp = if (i > 0) ({ actions.movePart(i, i - 1); moved(i - 1) }) else null,

@@ -284,7 +284,7 @@ internal val STYLE_RECIPES: List<Style> = listOf(
         ),
         references = listOf("MK & Dom Dolla – Rhyme Dust (2023)", "Fred again.. – Delilah (pull me out of this) (2022)", "Purple Disco Machine & Sophie and the Giants – Hypnotized (2020)", "Robin S – Show Me Love (1992)", "Marshall Jefferson – Move Your Body (1986)", "Joe Smooth – Promised Land (1987)", "Frankie Knuckles & Jamie Principle – Your Love (1987)", "Farley \"Jackmaster\" Funk – Love Can't Turn Around (1986)", "Jesse Saunders – On and On (1984)"),
         kit = mapOf(Role.Kick to "tr909", Role.Clap to "tr909", Role.OpenHat to "tr909", Role.Hat to "tr909", Role.Perc to "tr707"),
-        effects = listOf(StyleFx("clap", reverb = 0.2f), StyleFx("pad", reverb = 0.15f), StyleFx("pad", insert = "PUMP", params = listOf(0.45f, 0.4f, 0.0f)), StyleFx("kick", preset = "punch"), StyleFx("lead", insert = "SATURATION", params = listOf(0.35f, 1.0f, 0.6f, 0.7f)), StyleFx("lead", insert = "PHASER", params = listOf(0.25f, 0.6f, 0.4f, 0.35f))),
+        effects = listOf(StyleFx("clap", reverb = 0.2f), StyleFx("pad", reverb = 0.15f), StyleFx("pad", insert = "PUMP", params = listOf(0.45f, 0.4f, 0.0f)), StyleFx("kick", preset = "punch"), StyleFx("lead", insert = "SATURATION", params = listOf(0.35f, 1.0f, 0.6f, 0.7f, 1.0f)), StyleFx("lead", insert = "PHASER", params = listOf(0.25f, 0.6f, 0.4f, 0.35f))),
         drop = Layers(setOf(Role.Ride, Role.Perc2), setOf()),
         breakWith = Layers(setOf(Role.Hat, Role.Perc), setOf(Part.Pad, Part.Lead)),
         riser = true,

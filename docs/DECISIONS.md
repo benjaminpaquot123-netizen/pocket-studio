@@ -1823,3 +1823,4 @@
 - 2026-12-04 · FIX-MX2 a coûté 3,93 $ : un correcteur par paquet rouge, fiche plus étroite (un test). L15 coupé à 10 défauts (REV-169, REV-34 aux restes). Retour arrière : rouvrir un lot.
 - 2026-12-04 · mo2 rouge pour une déclaration manquante (KNOWN_SKIPS) : le chef ajoute lui-même la ligne au lieu d'ouvrir un correcteur (déclaration seule, pas de code ; 3 discussions déjà au travail). Retour arrière : ouvrir un correcteur.
 - 2026-12-04 · FIX-P4C a coûté 11,95 $ sans reproduire le rouge : on fait entrer le diagnostic seul, on relit son message au prochain rouge, puis un lot neuf avec la cause (Fable si elle reste floue, sur accord de Benjamin). Retour arrière : retirer le diagnostic du test.
+- 2026-12-04 · L15 a coûté 4,36 $ (moteur, JNI) : lots moteur gardés à 10 défauts au plus. Retour arrière : rouvrir un lot.

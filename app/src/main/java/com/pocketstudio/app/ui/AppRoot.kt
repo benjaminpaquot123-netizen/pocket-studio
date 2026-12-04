@@ -4762,6 +4762,8 @@ internal fun TimelineRoute(
             partIntent = vm::partIntent,
             trackSound = trackSound,
             whatPlays = whatPlays,
+            // Lot SESSION-SYNTH P-g10: « Renommer » in the timeline's part sheet, in the app too.
+            renameScene = vm::renameScene,
         ),
     )
 }

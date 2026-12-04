@@ -3530,7 +3530,11 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val move = SceneMove(from, to, replace)
         val heard = sceneHeard()?.let(move::forward)
         followSceneMove(move::forward)
-        session.edit(tag = move) { it.moveScene(from, to, replace) }
+        // REV-216: a brick's Remix passage goes with it (the one of a brick replaced goes; Annuler brings it back).
+        session.edit(tag = move) { p ->
+            val cells = p.remix.cells.filter { !(replace && it.scene == to) }.map { it.copy(scene = move.forward(it.scene)) }
+            p.moveScene(from, to, replace).let { it.copy(remix = it.remix.copy(cells = cells.sortedBy { c -> c.scene })) }
+        }
         // The engine gets the scenes as they are now, and the waiting one is sent again (the song
         // keeps its order and the part chosen to come next; outside the song, as after Annuler).
         if (heard != null && _sessionUi.value.songIndex >= 0) {

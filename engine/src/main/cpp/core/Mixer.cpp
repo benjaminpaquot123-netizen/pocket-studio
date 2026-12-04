@@ -7,6 +7,7 @@ namespace ps {
 
 void Mixer::prepare(int sampleRate) {
     const auto rate = static_cast<float>(sampleRate);
+    quietFrames_ = 2 * sampleRate;  // 2 s at any rate
     for (auto& s : strips_) {
         s.gainL.configure(rate, 15.0f);
         s.gainR.configure(rate, 15.0f);
@@ -287,13 +288,13 @@ void Mixer::processInserts(int ch, float* l, float* r, int n) {
         auto& quiet = quiet_[static_cast<size_t>(ch)][k];
         if (!swapping && g.on && g.mix >= 1.0f) {
             const bool silentIn = blockPeak(l, r, n) == 0.0f;
-            if (silentIn && quiet >= kQuietFrames && settlesInSilence(slot.type())) {
+            if (silentIn && quiet >= quietFrames_ && settlesInSilence(slot.type())) {
                 meterReduction(ch, k, slot);
                 continue;  // silence in, silence out: l and r stay silent
             }
             slot.setKey(chunkKey_);
             slot.process(l, r, n);
-            quiet = silentIn && blockPeak(l, r, n) < kQuietPeak ? std::min(quiet + n, kQuietFrames) : 0;
+            quiet = silentIn && blockPeak(l, r, n) < kQuietPeak ? std::min(quiet + n, quietFrames_) : 0;
             meterReduction(ch, k, slot);
             continue;
         }

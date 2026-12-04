@@ -86,35 +86,44 @@ void testSilentStripsStayInBudget() {
 // it lost to the skipped silence), as when every effect ran on the silence. Strong (L10): the insert
 // is proven asleep before the hit (the test fails without the skip), and the hit sounds as the same
 // hit played at once, never asleep.
-float firstKickPeak(int silentBlocks, bool* asleep) {
+// The first quarter second after a kick hit through a driven clipper, after silentBlocks of silence.
+std::vector<float> firstKick(int silentBlocks, bool* asleep) {
     using S = ps::InsertSlot;
     ps::Engine engine(kRate);
     const int slot = ps::Mixer::kDrums * ps::Mixer::kInserts;
     engine.post({ps::CommandType::SetInsertType, 0.0f, slot, S::ClipperFx});
+    engine.post({ps::CommandType::SetInsertParam, 1.0f, slot, 0});  // driven hard: the clipper shows
     engine.post({ps::CommandType::SetTempo, 120.0f});
     std::vector<float> out(kBlock * kChannels);
     for (int i = 0; i < silentBlocks; ++i) engine.process(nullptr, 0, 0, out.data(), kBlock, kChannels);
     if (asleep != nullptr) *asleep = engine.mixer().insertAsleep(ps::Mixer::kDrums, 0);
     engine.post({ps::CommandType::SetDrumHit, 1.0f, ps::DrumKit::Kick, 0});
     engine.post({ps::CommandType::SetTransport, 1.0f, 0});
-    float peak = 0.0f;
+    std::vector<float> all;
     for (int i = 0; i < static_cast<int>(kRate / 4) / kBlock; ++i) {
         engine.process(nullptr, 0, 0, out.data(), kBlock, kChannels);
-        for (float v : out) peak = std::max(peak, std::fabs(v));
+        all.insert(all.end(), out.begin(), out.end());
     }
-    return peak;
+    return all;
 }
 
+// LOT-CHARGE-MOTEUR-4: the hit after the sleep is the hit of a strip that never slept, sample for
+// sample, so a skip that missed the hit (the clipper left out) fails here.
 void testQuietStripWakesOnItsFirstHit() {
     bool asleep = false;
-    const float peak = firstKickPeak(static_cast<int>(3 * kRate) / kBlock, &asleep);
-    const float awake = firstKickPeak(1, nullptr);
-    std::printf("  first kick after 3 s of silence through a clipper: asleep %d, peak %.4f (never asleep %.4f)\n",
-                asleep ? 1 : 0, peak, awake);
+    const auto slept = firstKick(static_cast<int>(3 * kRate) / kBlock, &asleep);
+    const auto awake = firstKick(1, nullptr);
+    float peak = 0.0f, diff = 0.0f;
+    for (size_t i = 0; i < awake.size(); ++i) {
+        peak = std::max(peak, std::fabs(awake[i]));
+        diff = std::max(diff, std::fabs(slept[i] - awake[i]));
+    }
+    std::printf("  first kick after 3 s of silence through a driven clipper: asleep %d, peak %.4f, "
+                "largest difference to a strip never asleep %.5f\n", asleep ? 1 : 0, peak, diff);
     CHECK(asleep);  // the clipper was skipped on the silence
     CHECK(peak > 0.05f);
-    CHECK(std::isfinite(peak));
-    CHECK(std::fabs(peak - awake) < 0.01f * awake);  // nothing of the hit lost to the sleep
+    CHECK(std::isfinite(diff));
+    CHECK(diff < 0.001f * peak);  // nothing of the hit lost to the sleep
 }
 
 // The synth's post stages (drive, mid layer) sleep on silence, and the first note after the sleep

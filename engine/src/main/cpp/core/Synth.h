@@ -103,7 +103,7 @@ public:
     void prepare(int sampleRate);  // not real-time safe the first time (filter setup)
     void setParam(Param param, float value);  // value 0..1
     // Charge (CHARGE-MOTEUR): the post stages sleep on silence (tests).
-    bool postAsleep() const { return postQuiet_ >= kPostQuietFrames; }
+    bool postAsleep() const { return postQuiet_ >= postQuietFrames_; }
     float param(Param param) const { return params_[static_cast<size_t>(param)]; }
 
     void noteOn(int midiNote, float velocity, int frameOffset = 0);
@@ -286,10 +286,10 @@ private:
     int midDelayPos_ = 0;
     bool postActive_ = false;  // the post stages ran last block (their state is warm)
     // Charge (CHARGE-MOTEUR): frames the post stages have had silence in and (almost) silence out.
-    // Past kPostQuietFrames, with the mid layer's glide at rest, they are not run on silence: they
+    // Past postQuietFrames_, with the mid layer's glide at rest, they are not run on silence: they
     // would give back silence (their filters and drives keep no time of their own).
     int postQuiet_ = 0;
-    static constexpr int kPostQuietFrames = 96000;  // 2 s at 48 kHz
+    int postQuietFrames_ = 96000;  // 2 s, set from the rate in prepare()
     // --- Lots B to D state (deterministic: from their seeds again when the transport starts).
     static constexpr uint32_t kClickSeed = 0x2545F491u, kPhaseSeed = 0x9E3779B9u;
     uint32_t clickState_ = kClickSeed, phaseState_ = kPhaseSeed;

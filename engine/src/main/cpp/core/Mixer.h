@@ -73,7 +73,7 @@ public:
 
     void prepare(int sampleRate);
     // Charge (CHARGE-MOTEUR): the insert sleeps on silence, skipped (tests).
-    bool insertAsleep(int ch, int slot) const { return quiet_[static_cast<size_t>(ch)][static_cast<size_t>(slot)] >= kQuietFrames; }
+    bool insertAsleep(int ch, int slot) const { return quiet_[static_cast<size_t>(ch)][static_cast<size_t>(slot)] >= quietFrames_; }
     void setVolume(int ch, float v);   // 0..1 (0.8 = unity, up to +2 dB); kMaster: the master fader (after the
                                        // master chain, at most unity: the song's fades)
     void setPan(int ch, float pan);    // -1..1
@@ -324,11 +324,11 @@ private:
     };
     std::array<std::array<Gate, kInserts>, kChannels> gates_{};
     // Charge (CHARGE-MOTEUR): frames each slot has had silence in and (almost) silence out, steady in
-    // its scene. Past kQuietFrames an effect that keeps no time of its own (settlesInSilence) is not
+    // its scene. Past quietFrames_ an effect that keeps no time of its own (settlesInSilence) is not
     // run on silence: it would give back silence (under kQuietPeak), and most pads' strips are silent
     // most of the time. Any change to the slot (a setting, its gate, its type) wakes it.
     std::array<std::array<int, kInserts>, kChannels> quiet_{};
-    static constexpr int kQuietFrames = 96000;    // 2 s at 48 kHz: past the longest release
+    int quietFrames_ = 96000;    // 2 s (set from the rate in prepare): past the longest release
     static constexpr float kQuietPeak = 1e-6f;    // -120 dBFS
     void wake(int ch, int slot) { quiet_[static_cast<size_t>(ch)][static_cast<size_t>(slot)] = 0; }
     struct GateEvent {

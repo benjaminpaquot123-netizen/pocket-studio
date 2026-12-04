@@ -184,7 +184,12 @@ internal fun Project.syncScenes(): Project {
         automation.flatMap { lane -> lane.sceneValues.filterValues { v -> v.any { it != null } }.keys } +
         scenesWithTakes() + mixer.insertScenes
     var size = all.size
-    while (size - 1 > index && all[size - 1].isEmpty && all[size - 1].label.isBlank() && size - 1 !in used) size--
+    // A slot only tapped has the lengths a fresh one gets (switchScene); one whose length the user changed stays.
+    val fresh = Scene()
+    fun tapped(s: Scene) = s.drums.steps == fresh.drums.steps && s.acid.length == fresh.acid.length &&
+        s.synthNotes.steps == fresh.synthNotes.steps &&
+        s.trackNotes.all { (id, clip) -> clip.steps == fresh.synthNotes.steps || clip.steps == tracks.firstOrNull { it.id == id }?.notes?.steps }
+    while (size - 1 > index && all[size - 1].isEmpty && all[size - 1].label.isBlank() && size - 1 !in used && tapped(all[size - 1])) size--
     val list = if (index == scene) withEditsInBarCopies(all.take(size), index, scenes[index].drums, drums) else all.take(size)
     return copy(
         scene = index,

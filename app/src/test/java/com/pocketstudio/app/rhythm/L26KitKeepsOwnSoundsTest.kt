@@ -36,4 +36,23 @@ class L26KitKeepsOwnSoundsTest {
         assertEquals("the user's own sound stays on its pad", "mine.wav", lanes[3].sample?.file)
         assertNull("the earlier kit's sound gives way to the new kit", lanes[5].sample)
     }
+
+    /** Fresh review: a library sound named like a kit voice, or a name of the user's with « · », is still theirs. */
+    @Test
+    fun soundsOnlyNamedLikeAKitsStay() {
+        File(app.filesDir, "projects").deleteRecursively()
+        val vm = RhythmViewModel(app)
+        val pads = DefaultNames.KIT_PADS
+        vm.session.edit { p ->
+            p.copy(
+                drums = p.drums
+                    .withSample(0, PadSample("lib.wav", DefaultNames.KIT_VOICES[0]))
+                    .withSample(2, PadSample("voix.wav", "Ma voix · ${pads[0]}")),
+            )
+        }
+        vm.chooseKit("builtin:${Project.KIT_V3}")
+        val lanes = vm.project.value.drums.lanes
+        assertEquals("a library « ${DefaultNames.KIT_VOICES[0]} » stays", "lib.wav", lanes[0].sample?.file)
+        assertEquals("« Ma voix · ${pads[0]} » on pad 3 stays", "voix.wav", lanes[2].sample?.file)
+    }
 }

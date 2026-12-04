@@ -1,5 +1,5 @@
-BenStudio Test v17 : rien de perdu. Bohort : « Fort heureusement, je tiens à préciser que l'incident n'a fait aucune victime. »
-- La mise à jour garde tous les tests déjà joués : l'accueil dit combien.
-- Les longs passages se jouent par parties de 30 tests, avec le rapport de chaque partie.
-- « Envoyer le rapport maintenant » marche à tout moment, même pendant un passage.
-- « Tout recommencer » demande avant d'effacer, et la ligne « Étape » suit le bon test.
+BenStudio Test v18 : le robot se relève. Arthur : « Je suis le Roi Arthur, je ne désespère pas. Jamais je perds courage. Je suis un exemple pour les enfants. »
+- Les contrôles des corrections jouent enfin leur vrai test (fini « hors de sa liste »).
+- La pastille de retours s'écarte avant chaque test, et après un raté le robot revient au studio.
+- Un plantage dit toujours pourquoi (la raison d'Android, ou « appli tuée sans raison lue »).
+- À la reprise, les ratés dus au robot sont rejoués une fois ; l'accueil dit « N déjà faits, M à rejouer ».

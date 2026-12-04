@@ -71,17 +71,16 @@ object Retest {
     fun avecScenarios(tout: List<Etape>, scenarios: List<Etape>): List<Etape> {
         val ids = tout.map { it.name }.toSet()
         val avec = tout + scenarios.filter { it.name !in ids }
-        // Tour 10's checks are offered whatever pack built [scenarios]: the run plays them through [Scenarios].
+        // Tour 10's checks and the fixes' since v14 are offered whatever pack built [scenarios]: the run plays them
+        // through [Scenarios]. A stand-in only for a control missing from the list, once (v18: a real one is never hidden).
         val vus = avec.map { it.name }.toSet()
-        return avec + ScenariosTour10.LISTE.filter { it.id !in vus }.map { s ->
+        val t10 = ScenariosTour10.LISTE.filter { it.id !in vus }.map { s ->
             Etape(s.id, s.label, s.maxMs) { error("contrôle du tour 10 joué hors de sa liste") }
-        }.let { t10 ->
-            // Same for the checks of the fixes since v14 ([ScenariosV15]).
-            val dejaLa = t10.map { it.name }.toSet()
-            t10 + (ScenariosV15.LISTE + ScenariosV16.LISTE).filter { it.id !in dejaLa }.map { s ->
-                Etape(s.id, s.label, s.maxMs) { error("contrôle joué hors de sa liste") }
-            }
         }
+        val fix = (ScenariosV15.LISTE + ScenariosV16.LISTE).distinctBy { it.id }.filter { it.id !in vus && t10.none { e -> e.name == it.id } }.map { s ->
+            Etape(s.id, s.label, s.maxMs) { error("contrôle joué hors de sa liste") }
+        }
+        return avec + t10 + fix
     }
 
     /** The checklist's title for [id]. */
@@ -130,7 +129,7 @@ object Retest {
      * in their order, [DERNIERE] last whatever the order was.
      */
     fun choisir(etapes: List<Etape>, choisies: Set<String>): List<Etape> {
-        val kept = etapes.filter { it.name in choisies || it.name in PREALABLES }
+        val kept = etapes.distinctBy { it.name }.filter { it.name in choisies || it.name in PREALABLES }
         val first = kept.filter { it.name in PREALABLES }
         val rest = kept.filter { it.name !in PREALABLES }
         val parNom = rest.associateBy { it.name }

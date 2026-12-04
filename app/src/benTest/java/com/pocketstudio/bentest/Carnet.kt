@@ -136,16 +136,25 @@ class Passage(
                 if (text.isNotBlank()) {
                     carnet.add(Carnet.NOTE, step, "$COUPEE\n$text")
                     runCatching { onCrash(step) }
+                } else {
+                    carnet.add(Carnet.NOTE, step, "$COUPEE\n${raison(lines, step)}")
                 }
                 carnet.add(Carnet.NOTE, step, REJOUEE_PARTIE)
                 return@filter false
             }
-            carnet.add(Carnet.PLANTAGE, step, text)
+            // v18 (W4): a crash always says why, Android's exit reason at least, else that none was read.
+            carnet.add(Carnet.PLANTAGE, step, text.ifBlank { raison(lines, step) })
             // Its clues never stop the run.
             runCatching { onCrash(step) }
             true
         }
         return really
+    }
+
+    /** Why the app died during [step] (Android's reason since it began), never blank. */
+    private fun raison(lines: List<Carnet.Ligne>, step: String): String {
+        val since = lines.lastOrNull { it.step == step && it.kind == Carnet.DEBUT }?.atMs ?: 0L
+        return runCatching { raisonPlantage(since) }.getOrNull()?.takeIf { it.isNotBlank() } ?: Reprise.APPLI_TUEE
     }
 
     /** [step] noted an exit from the app since it last began, and was never run again for one. */
@@ -164,10 +173,11 @@ class Passage(
         const val COUPEE = "plantage lu pendant ce test :"
     }
 
-    /** The steps still to do (none ended, in its order). */
+    /** The steps still to do (none ended, or failed by the robot and not played again yet: v18), in its order. */
     fun remaining(): List<Etape> {
         val lines = carnet.lines()
-        val done = lines.filter { it.kind == Carnet.REUSSI || it.kind == Carnet.ECHEC || it.kind == Carnet.PLANTAGE }.map { it.step }.toSet()
+        val again = Reprise.aRejouer(lines, etapes.map { it.name })
+        val done = lines.filter { it.kind == Carnet.REUSSI || it.kind == Carnet.ECHEC || it.kind == Carnet.PLANTAGE }.map { it.step }.toSet() - again
         return etapes.filter { it.name !in done }
     }
 
@@ -179,7 +189,11 @@ class Passage(
         recover()
         val todo = remaining().let { if (partie > 0) it.take(place()) else it }
         for (e in todo) {
+            val before = carnet.lines()
+            if (e.name in Reprise.aRejouer(before, listOf(e.name))) carnet.add(Carnet.NOTE, e.name, Reprise.REJOUEE_ROBOT)
             onStep(e)
+            // v18 (W2, W3): the robot's clean-up before each test, back to a known screen after a failure; never stops the run.
+            runCatching { avant(e, Reprise.precedentRate(before)) }
             carnet.add(Carnet.DEBUT, e.name)
             val start = clock()
             val deadline = start + e.maxMs

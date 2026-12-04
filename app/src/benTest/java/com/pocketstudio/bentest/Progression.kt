@@ -14,15 +14,17 @@ object Progression {
         /** « Test [numero] sur [total] »: [enCours]'s place in [etapes] (0 when none). */
         val numero: Int,
         val total: Int,
-        /** How many of [etapes] are ended (passed, failed or crashed): never played again. */
+        /** How many of [etapes] are ended (passed, failed or crashed) and not to be played again. */
         val joues: Int,
         /** True once the run wrote its end. */
         val fini: Boolean,
         /** « Partie k sur n finie » when the run stands at the end of a part, else null. */
         val partieFinie: String? = null,
+        /** Ended tests failed by the robot, played again at the restart (v18): not in [joues]. */
         val aRejouer: Int = 0,
     ) {
-        fun accueil(): String = ""
+        /** The home's line: « 12 déjà faits, 3 à rejouer ». */
+        fun accueil(): String = "$joues déjà fait" + (if (joues > 1) "s" else "") + ", $aRejouer à rejouer"
 
         /** « partiel : 83 sur 240 » for a report sent before the run's end, null once it is over. */
         fun partiel(): String? = if (fini) null else "partiel : $joues sur $total"
@@ -37,12 +39,14 @@ object Progression {
         val last = lines.indexOfLast { it.kind == Carnet.DEBUT }
         val enCours = if (last < 0) null else lines[last].step.takeIf { s -> lines.drop(last + 1).none { it.step == s && it.kind in FINS } }
         val ids = etapes.map { it.name }
+        val again = Reprise.aRejouer(lines, ids)
         return Point(
             enCours = enCours,
             label = enCours?.let { s -> etapes.firstOrNull { it.name == s }?.label ?: s },
             numero = enCours?.let { ids.indexOf(it) + 1 } ?: 0,
             total = etapes.size,
-            joues = ids.count { it in ended },
+            joues = ids.count { it in ended && it !in again },
+            aRejouer = again.size,
             fini = lines.any { it.kind == Carnet.FINI },
             partieFinie = partieFinie(lines),
         )

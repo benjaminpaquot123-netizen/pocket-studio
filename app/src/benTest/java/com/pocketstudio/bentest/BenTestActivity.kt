@@ -199,7 +199,7 @@ fun BenTestScreen(etat: Robot.Etat, granted: List<Triple<String, String, Boolean
                     if (ok) Text("✓ ${label.removePrefix("Autoriser ")} : autorisé", color = Neon.Acid, modifier = Modifier.testTag("bentest_ok_$permission"))
                     else OutlinedButton(onClick = { actions.allow(permission) }, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("bentest_allow_$permission")) { Text(label) }
                 }
-                if (etat.joues > 0) Text("${etat.joues} test" + (if (etat.joues > 1) "s" else "") + " déjà joué" + (if (etat.joues > 1) "s" else ""), color = Neon.TextPrimary, modifier = Modifier.testTag("bentest_joues"))
+                if (etat.joues > 0 || etat.aRejouer > 0) Text(etat.accueil, color = Neon.TextPrimary, modifier = Modifier.testTag("bentest_joues"))
                 etat.partieFinie?.let {
                     Text(it, style = MaterialTheme.typography.titleMedium, color = Neon.TextPrimary, modifier = Modifier.testTag("bentest_partie_finie"))
                     Button(onClick = actions.send, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("bentest_envoyer_partie")) { Text("Envoyer le rapport de cette partie") }

@@ -18,8 +18,8 @@ SEAT_METRICS = os.path.join(HERE, "seat-metrics.py")
 
 
 def tone(path, lufs, seconds=6.0, rate=48000):
-    """A 997 Hz stereo sine at about `lufs` (a full-scale sine reads -3.01 LUFS)."""
-    amp = 10 ** ((lufs + 3.01) / 20)
+    """A 997 Hz sine on both channels at about `lufs` (-3.01 dB a channel, +3.01 for the two: 20 log10(amp))."""
+    amp = 10 ** (lufs / 20)
     n = int(seconds * rate)
     frames = bytearray()
     for i in range(n):

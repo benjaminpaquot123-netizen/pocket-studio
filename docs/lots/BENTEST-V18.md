@@ -22,3 +22,5 @@ Vert : 6af6fcee (260 tests `com.pocketstudio.bentest.*` verts, `-PbenTest :app:c
 | Le retour au studio mangeait le temps du test suivant (minuterie armée avant) | grave | corrigé : `avant` passe avant l'armement, avec son propre temps (150 s) ; test `theCleanUpComesBeforeTheTestIsArmed` |
 | Après un plantage en cours de passage, la pastille n'était pas rendue | mineur | corrigé : l'état d'origine est gardé dans `bentest/bulle.txt` jusqu'à la fin du passage |
 | La note « studio rouvert » peut s'écrire sans écran prêt lu | mineur | laissé (note seulement) |
+
+Relecture : 1b594cc4 (262 tests `com.pocketstudio.bentest.*` verts, `-PbenTest :app:compileReleaseKotlin` compile).

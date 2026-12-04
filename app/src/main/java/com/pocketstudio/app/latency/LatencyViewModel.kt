@@ -114,7 +114,8 @@ class LatencyViewModel : ViewModel() {
         const val MAX_PLAUSIBLE_MS = 500.0
 
         /** [r] itself, or not valid when its latency cannot be a real round trip (958 ms: the window's end). */
-        internal fun plausible(r: LatencyResult): LatencyResult = r
+        internal fun plausible(r: LatencyResult): LatencyResult =
+            if (r.valid && r.latencyMs > MAX_PLAUSIBLE_MS) r.copy(valid = false, failure = LatencyFailure.LowConfidence) else r
 
         private fun explain(o: RunOutcome): String = when {
             o.start == LatencyStart.MicUnavailable ->

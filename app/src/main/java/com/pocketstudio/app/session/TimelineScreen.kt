@@ -1287,7 +1287,7 @@ private fun TimelineRuler(
             LaunchedEffect(Unit) { sheetFor = null }
         } else {
             PartSheet(
-                sheet, onIntent = { actions.partIntent(i, it) }, close = { sheetFor = null },
+                sheet, onIntent = { actions.partIntent(i, it); if (it == PartIntent.EditAll) sheetFor = null }, close = { sheetFor = null },
                 more = timelinePartMore(p, i, actions) { renaming = p.song.getOrNull(i)?.scene },
                 project = p,
             )
@@ -1777,7 +1777,7 @@ private fun ClipMenuAt(m: ClipMenu, ui: TimelineUi, actions: TimelineActions, cl
         )
     }
     if (sheet && sheetUi != null) {
-        PartSheet(sheetUi, onIntent = { actions.partIntent(m.part, it) }, close = close, project = p)
+        PartSheet(sheetUi, onIntent = { actions.partIntent(m.part, it); if (it == PartIntent.EditAll) close() }, close = close, project = p)
     }
     if (inserting) {
         TimelineScenePicker(

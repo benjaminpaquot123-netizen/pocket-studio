@@ -303,7 +303,8 @@ fun PartSheetContent(ui: PartSheetUi, onIntent: (PartIntent) -> Unit, close: () 
         said?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = Neon.Cyan, modifier = Modifier.testTag("part_sheet_done")) }
         // The variation: when the scene is shared, the choice is said (« jouée 3 fois : celle-ci / toutes »).
         // CS-5: this row is always there, so every button keeps its place.
-        Text(tr("Jouée %d fois dans le morceau. Modifier :", ui.played), style = MaterialTheme.typography.bodyMedium)
+        // L28 (SYNTH-5): a part played once has no « others » to edit: no « Jouée 1 fois… Modifier : » over a greyed button.
+        if (ui.played > 1) Text(tr("Jouée %d fois dans le morceau. Modifier :", ui.played), style = MaterialTheme.typography.bodyMedium)
         PairRow(choice(PartIntent.Variation), choice(PartIntent.EditAll), onIntent)
         val rest = choices.filter { it.intent != PartIntent.Variation && it.intent != PartIntent.EditAll }
         rest.chunked(2).forEach { row -> PairRow(row[0], row.getOrNull(1), onIntent) }

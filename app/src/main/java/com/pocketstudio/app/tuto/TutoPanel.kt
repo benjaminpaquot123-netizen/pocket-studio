@@ -251,7 +251,15 @@ object TutoHints {
      * Lot TUTO-RESTES, S-g18: « Y aller » took the user to the piano roll and folds the panel; once the panel (and the
      * page under it) has settled, [TutoRefocusAfterFold] asks the roll for the dotted notes again ([focus]).
      */
-    var refocusAfterFold = false
+    var refocusAfterFold by mutableStateOf(false)
+    /** The panel's top when [armRefocus] armed [refocusAfterFold] (NaN: armed without it, waits for a move). */
+    var refocusFrom = Float.NaN
+
+    /**
+     * Arms [refocusAfterFold] for « Y aller » to the roll. Lot L32 (LOT-TUTO-RESTES-2): a panel that then does not move
+     * (nothing to fold) disarms it after a while, else a later move of the panel made the roll jump once more.
+     */
+    fun armRefocus() { refocusFrom = panelTop; refocusAfterFold = true }
 
     /**
      * Every field back to its default. A test that drove a real screen (the piano roll, the grid) leaves these set;
@@ -262,7 +270,7 @@ object TutoHints {
     fun reset() {
         swing = null; cells = null; longPress = emptySet(); notes = null; acid = null; fading = null; send = null; focus = 0; focusSeen = 0; focusTouched = -1; demo = false
         erase = null; knobs = emptySet(); strip = null; sendNote = null; active = false; ticked = 0; banner = null; gridInSight = false; soundButtonInSight = false; rollInSight = false
-        step = null; copy = null; page = null; copyOnGrid = false; copyInSight = 0; panelTop = Float.MAX_VALUE; refocusAfterFold = false
+        step = null; copy = null; page = null; copyOnGrid = false; copyInSight = 0; panelTop = Float.MAX_VALUE; refocusAfterFold = false; refocusFrom = Float.NaN
     }
 }
 
@@ -270,8 +278,16 @@ object TutoHints {
 @Composable
 fun TutoRefocusAfterFold() {
     val top = TutoHints.panelTop
-    androidx.compose.runtime.LaunchedEffect(top) {
-        if (!TutoHints.refocusAfterFold) return@LaunchedEffect
+    val armed = TutoHints.refocusAfterFold
+    androidx.compose.runtime.LaunchedEffect(top, armed) {
+        if (!armed) return@LaunchedEffect
+        if (top == TutoHints.refocusFrom) {
+            // Lot L32: the panel has not moved since « Y aller » (nothing folds): the roll is already placed; past the
+            // fold's time, nothing stays armed for a later, unrelated move.
+            kotlinx.coroutines.delay(REFOCUS_GIVE_UP_MS)
+            TutoHints.refocusAfterFold = false
+            return@LaunchedEffect
+        }
         // Each move of the panel starts the wait again: the roll is asked once the fold (and the page) has settled.
         kotlinx.coroutines.delay(REFOCUS_SETTLE_MS)
         TutoHints.refocusAfterFold = false
@@ -280,6 +296,7 @@ fun TutoRefocusAfterFold() {
 }
 
 private const val REFOCUS_SETTLE_MS = 350L
+private const val REFOCUS_GIVE_UP_MS = 1500L
 
 /**
  * Tour 11, N6: the modifier of a screen's own « Copier » for the copy step: counted in [TutoHints.copyInSight] while it
@@ -428,6 +445,34 @@ private const val TUTO_LINE_BIG_FONT = 1.5f
 
 /** The main buttons beside which the step's two arrows stand at a very big font ([ActionBar]). */
 private val ARROWS_BESIDE = setOf(Primary.DO, Primary.MARK, Primary.MINE, Primary.LISTEN)
+
+/** Width of an arrow with its word beside the main button at a very big font ([ArrowWithWord]). */
+private val ARROW_WORD_WIDTH = 52.dp
+
+/**
+ * An arrow of the step with its word under it (« Précédent », « Suivant »), as the « Chapitres » button: the word is
+ * capped at 130 % and made smaller to hold the arrow's width, never « … » (lot L32, LOT-TUTO-ECRANS-4).
+ */
+@Composable
+private fun ArrowWithWord(icon: androidx.compose.ui.graphics.vector.ImageVector, word: String, tag: String, enabled: Boolean, onClick: () -> Unit) {
+    val cap = minOf(1f, 1.3f / LocalDensity.current.fontScale)
+    val base = MaterialTheme.typography.labelSmall
+    val tint = if (enabled) Neon.Amber else Neon.Amber.copy(alpha = 0.38f)
+    Column(
+        Modifier
+            .width(ARROW_WORD_WIDTH)
+            .height(48.dp)
+            .clip(RoundedCornerShape(8.dp))
+            .clickable(enabled = enabled, role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
+            .testTag(tag)
+            .padding(vertical = 2.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+    ) {
+        Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(18.dp))
+        OneLineIfItFits(word, base.copy(fontSize = base.fontSize * cap, lineHeight = base.lineHeight * cap, color = tint, textAlign = TextAlign.Center))
+    }
+}
 
 /** How small the line's words may get to stay on one line (still bigger than at 100 %); under it they wrap (F050). */
 private const val TUTO_LINE_LEAST_SCALE = 0.55f
@@ -1656,18 +1701,14 @@ private fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine: 
     val back = ui.chapter > 0 || ui.step > 0
     // Lot TUTO-ECRANS (360 dp at 200 %): the main button alone, « ← Précédent » and « Suivant → » under it took a row of
     // their own, and the grid's cells went under the panel. With a very big font and no other button, the two arrows
-    // stand beside the main button (their words for TalkBack).
+    // stand beside the main button, each with its word under it (lot L32, LOT-TUTO-ECRANS-4: icons alone said nothing).
     val arrowsBeside = secondaries.isEmpty() && primary in ARROWS_BESIDE &&
         LocalDensity.current.fontScale >= TUTO_LINE_BIG_FONT
     if (arrowsBeside) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = actions.previous, enabled = back && ui.demo == null, modifier = Modifier.testTag("tuto_prev")) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = tr("Précédent"), tint = Neon.Amber, modifier = Modifier.size(24.dp))
-            }
+            ArrowWithWord(Icons.AutoMirrored.Filled.ArrowBack, tr("Précédent"), "tuto_prev", back && ui.demo == null, actions.previous)
             Box(Modifier.weight(1f)) { primaryButton() }
-            IconButton(onClick = actions.next, enabled = ui.demo == null, modifier = Modifier.testTag("tuto_next")) {
-                Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = tr("Suivant"), tint = Neon.Amber, modifier = Modifier.size(24.dp))
-            }
+            ArrowWithWord(Icons.AutoMirrored.Filled.ArrowForward, tr("Suivant"), "tuto_next", ui.demo == null, actions.next)
         }
         return
     }

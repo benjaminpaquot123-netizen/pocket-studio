@@ -207,6 +207,9 @@ internal class ScreenText(private val compose: ComposeTestRule, private val scre
             look.before.joinToString(" ").ifEmpty { null },
             shownTexts.takeIf { it.isNotEmpty() }?.joinToString(" ", "« ", " »"),
             edit?.let { "contenu « ${if (reads) it else "▭▭▭"} »" },
+            // LOT-SESSION-SYNTH-2: a drawing whose description counts what it draws (« 4 notes ») shows that count, as a
+            // person sees the notes; a name with no number (an icon's TalkBack name) stays unsaid (R1).
+            desc?.takeIf { word == "dessin" && it.any(Char::isDigit) }?.let { "« $it »" },
             look.after.joinToString(" ").ifEmpty { null },
         ).joinToString(" ")
         val states = buildList {

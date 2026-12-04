@@ -172,17 +172,39 @@ fun ProjectsScreen(
                 }
                 Text(tr("Mes projets"), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
             }
-            // The guided song first: the main action for a beginner.
-            Button(onClick = actions.wizard, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("project_wizard")) {
-                Icon(Icons.Filled.AutoAwesome, contentDescription = null)
-                Text("  " + tr("Fais-moi un morceau"), style = MaterialTheme.typography.titleMedium)
+            // Lot L17 (CI 946): on a short window (a phone lying down) the three ways in took the height of the list and
+            // left room for a single project: there they share one line, the list keeps its rows.
+            // Only where the line is wide enough for the three whole names (not a narrow split window, not a big font: the
+            // font size the screen is drawn at, the phone's and the interface's own, below 130 %, where the names are cut).
+            val window = androidx.compose.ui.platform.LocalConfiguration.current
+            val font = androidx.compose.ui.platform.LocalDensity.current.fontScale
+            if (window.screenHeightDp < SHORT_HEIGHT_DP && window.screenWidthDp >= WIDE_ROW_DP && font < BIG_FONT) {
+                // The buttons as high as the link row beside them (56 dp): one even line.
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Button(onClick = actions.wizard, modifier = Modifier.weight(1f).heightIn(min = 56.dp).testTag("project_wizard")) {
+                        Icon(Icons.Filled.AutoAwesome, contentDescription = null)
+                        Text("  " + tr("Fais-moi un morceau"), style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
+                    OutlinedButton(onClick = { setChoosingStart(true) }, modifier = Modifier.weight(1f).heightIn(min = 56.dp).testTag("project_new")) {
+                        Icon(Icons.Filled.Add, contentDescription = null)
+                        Text("  " + tr("Nouveau morceau"), style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
+                    // It opens Android's file picker: the shared link row here too (chantier 2, G3), never an orange sentence.
+                    com.pocketstudio.ui.LinkRow(tr("Importer un morceau (.zip)"), onClick = actions.importZip, modifier = Modifier.weight(1f).testTag("project_import"), icon = Icons.Filled.Unarchive)
+                }
+            } else {
+                // The guided song first: the main action for a beginner.
+                Button(onClick = actions.wizard, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("project_wizard")) {
+                    Icon(Icons.Filled.AutoAwesome, contentDescription = null)
+                    Text("  " + tr("Fais-moi un morceau"), style = MaterialTheme.typography.titleMedium)
+                }
+                OutlinedButton(onClick = { setChoosingStart(true) }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag("project_new")) {
+                    Icon(Icons.Filled.Add, contentDescription = null)
+                    Text("  " + tr("Nouveau morceau : style, démo ou vide"), style = MaterialTheme.typography.titleSmall)
+                }
+                // Chantier 2 (G3): it opens Android's file picker: the shared link row.
+                com.pocketstudio.ui.LinkRow(tr("Importer un morceau (.zip)"), onClick = actions.importZip, modifier = Modifier.testTag("project_import"), icon = Icons.Filled.Unarchive)
             }
-            OutlinedButton(onClick = { setChoosingStart(true) }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag("project_new")) {
-                Icon(Icons.Filled.Add, contentDescription = null)
-                Text("  " + tr("Nouveau morceau : style, démo ou vide"), style = MaterialTheme.typography.titleSmall)
-            }
-            // Chantier 2 (G3): it opens Android's file picker: the shared link row.
-            com.pocketstudio.ui.LinkRow(tr("Importer un morceau (.zip)"), onClick = actions.importZip, modifier = Modifier.testTag("project_import"), icon = Icons.Filled.Unarchive)
             ui.deleted?.let { (_, name) ->
                 Card(colors = CardDefaults.cardColors(containerColor = Neon.SurfaceHigh), modifier = Modifier.testTag("project_deleted")) {
                     Row(Modifier.padding(start = 12.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -429,8 +451,21 @@ fun whenText(time: Long, now: Long): String {
     }
 }
 
-/** A date the way the interface's language writes it: 21/10/2026 in French and British English, 21-10-2026 in Dutch. */
+/** A date the way the interface's language writes it: 21/10/2026 in French, 21-10-2026 in Dutch, 21.10.2026 in German, 2026/10/21 in Japanese. */
 fun shortDate(time: Long, lang: Lang = I18n.lang): String {
-    val pattern = if (lang == Lang.NL) "dd-MM-yyyy" else "dd/MM/yyyy"
+    // REV-91: the language's own order and separator (fixed here, not the phone's library: the same on every phone).
+    val pattern = when (lang) {
+        Lang.NL -> "dd-MM-yyyy"
+        Lang.DE, Lang.PL, Lang.TR -> "dd.MM.yyyy"
+        Lang.JA, Lang.ZH_CN -> "yyyy/MM/dd"
+        Lang.KO -> "yyyy. MM. dd."
+        else -> "dd/MM/yyyy"
+    }
     return SimpleDateFormat(pattern, lang.locale).format(Date(time))
 }
+
+/** Below this window height (dp), the ways in of « Mes projets » share one line (lot L17). */
+private const val SHORT_HEIGHT_DP = 560
+private const val WIDE_ROW_DP = 600
+/** From this font size (130 %), the three names no longer fit one line: they stay one under the other. */
+private const val BIG_FONT = 1.3f

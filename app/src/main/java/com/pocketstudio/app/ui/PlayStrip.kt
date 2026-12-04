@@ -292,47 +292,62 @@ private fun TempoButton(bpm: Double, open: () -> Unit, stacked: Boolean = false)
  * the figures go alone.
  */
 @Composable
-private fun BarsFitting(bar: Int, bars: Int, color: Color) = BoxWithConstraints {
+internal fun BarsFitting(bar: Int, bars: Int, color: Color) = BoxWithConstraints {
     val base = MonoStyle.copy(fontSize = 14.sp, lineHeight = 16.sp)
     val measurer = androidx.compose.ui.text.rememberTextMeasurer()
     val everyday = com.pocketstudio.model.i18n.I18n.everyday
     // Measured with the bar's widest figures, so the words do not come and go as the bars roll.
     val widest = bars.toString().replace(Regex("\\d"), "8").toInt()
-    // (text shown, text measured, its style), from the most said to the least.
-    val choices = buildList {
-        if (everyday) {
-            // At a big text size a small sp still draws big letters: it may go further down there.
-            val least = if (androidx.compose.ui.platform.LocalDensity.current.fontScale >= 1.5f) 7 else 9
-            for (size in 14 downTo least) {
-                val style = base.copy(fontSize = size.sp, lineHeight = 16.sp)
-                add(Triple(tr("mesure %1\$d/%2\$d", bar, bars), tr("mesure %1\$d/%2\$d", widest, bars), style))
+    val least = if (androidx.compose.ui.platform.LocalDensity.current.fontScale >= 1.5f) 7 else 9
+    val lang = com.pocketstudio.model.i18n.I18n.lang
+    // Lot L17 (FIX-TE2 left): the pick reads only the widest figures, never the bar played: it is measured once per
+    // room, language and length, not again at each bar (~100 measures a bar when nothing fits).
+    val pick = remember(widest, bars, everyday, least, lang, constraints, base, measurer) {
+        // (text measured, its style), from the most said to the least; the index says the words.
+        val choices = buildList {
+            if (everyday) {
+                // At a big text size a small sp still draws big letters: it may go further down there.
+                for (size in 14 downTo least) add(0 to base.copy(fontSize = size.sp, lineHeight = 16.sp))
+            } else {
+                add(1 to base)
             }
-        } else {
-            add(Triple(tr("mes. %1\$d/%2\$d", bar, bars), tr("mes. %1\$d/%2\$d", widest, bars), base))
+            add(2 to base)
         }
-        add(Triple("$bar/$bars", "$widest/$bars", base))
+        fun probe(kind: Int) = barWords(kind, widest, bars)
+        // Lot FIX-TE: a tall script (Arabic) at 200 % draws its line taller than its font says (44 dp for 14 sp): under the
+        // part's name only ~31 dp are left in the strip, and « المازورة 1/3 » was cut at its foot. Each choice must fit in
+        // height too; when none does, the same choices a size smaller (never under 7 sp), tried only then.
+        fun fits(kind: Int, style: androidx.compose.ui.text.TextStyle) =
+            measurer.measure(probe(kind), style, maxLines = 1, softWrap = false).also { barsMeasured++ }.size.let { it.width <= constraints.maxWidth && it.height <= constraints.maxHeight }
+        val smaller = choices.asSequence().flatMap { (kind, style) ->
+            val from = style.fontSize.value.toInt() - 1
+            (from downTo BAR_LEAST_SP).asSequence().map { kind to style.copy(fontSize = it.sp) }
+        }
+        // Lot FIX-TE2: when no size fits the height (a strip too short for any line), the bare figures are no shorter than the
+        // words: the height buys nothing there, so the longest choice that fits the width is kept (« mes. 2/3 », not « 2/3 »),
+        // at the least size, cut as little as it can be (a tall script).
+        fun fitsWidth(kind: Int, style: androidx.compose.ui.text.TextStyle) =
+            measurer.measure(probe(kind), style, maxLines = 1, softWrap = false).also { barsMeasured++ }.size.width <= constraints.maxWidth
+        choices.firstOrNull { (kind, style) -> fits(kind, style) }
+            ?: smaller.firstOrNull { (kind, style) -> fits(kind, style) }
+            ?: choices.asSequence().map { (kind, style) -> kind to style.copy(fontSize = BAR_LEAST_SP.sp) }
+                .firstOrNull { (kind, style) -> fitsWidth(kind, style) }
+            ?: choices.last()
     }
-    // Lot FIX-TE: a tall script (Arabic) at 200 % draws its line taller than its font says (44 dp for 14 sp): under the
-    // part's name only ~31 dp are left in the strip, and « المازورة 1/3 » was cut at its foot. Each choice must fit in
-    // height too; when none does, the same choices a size smaller (never under 7 sp), tried only then.
-    fun fits(probe: String, style: androidx.compose.ui.text.TextStyle) =
-        measurer.measure(probe, style, maxLines = 1, softWrap = false).size.let { it.width <= constraints.maxWidth && it.height <= constraints.maxHeight }
-    val smaller = choices.asSequence().flatMap { (shown, probe, style) ->
-        val from = style.fontSize.value.toInt() - 1
-        (from downTo BAR_LEAST_SP).asSequence().map { Triple(shown, probe, style.copy(fontSize = it.sp)) }
-    }
-    // Lot FIX-TE2: when no size fits the height (a strip too short for any line), the bare figures are no shorter than the
-    // words: the height buys nothing there, so the longest choice that fits the width is kept (« mes. 2/3 », not « 2/3 »),
-    // at the least size, cut as little as it can be (a tall script).
-    fun fitsWidth(probe: String, style: androidx.compose.ui.text.TextStyle) =
-        measurer.measure(probe, style, maxLines = 1, softWrap = false).size.width <= constraints.maxWidth
-    val (text, _, style) = choices.firstOrNull { (_, probe, style) -> fits(probe, style) }
-        ?: smaller.firstOrNull { (_, probe, style) -> fits(probe, style) }
-        ?: choices.asSequence().map { (shown, probe, style) -> Triple(shown, probe, style.copy(fontSize = BAR_LEAST_SP.sp)) }
-            .firstOrNull { (_, probe, style) -> fitsWidth(probe, style) }
-        ?: choices.last()
+    val (kind, style) = pick
+    val text = barWords(kind, bar, bars)
     RollingText(text, style = style, color = color, maxLines = 1, softWrap = false, modifier = Modifier.testTag("top_position_bar"))
 }
+
+/** The bar's words: « mesure 9/84 » (0), « mes. 9/84 » (1), « 9/84 » (2). */
+private fun barWords(kind: Int, bar: Int, bars: Int): String = when (kind) {
+    0 -> tr("mesure %1\$d/%2\$d", bar, bars)
+    1 -> tr("mes. %1\$d/%2\$d", bar, bars)
+    else -> "$bar/$bars"
+}
+
+/** How many times the bar's words were measured (lot L17, FIX-TE2: a bar change must not measure them again). */
+@androidx.annotation.VisibleForTesting internal var barsMeasured = 0
 
 /** The least size of the bar's words when a tall script leaves them little height (lot FIX-TE). */
 private const val BAR_LEAST_SP = 7

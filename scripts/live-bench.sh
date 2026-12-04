@@ -14,6 +14,8 @@
 # its basses alone (META bass, ps_live --solo), and the report gives what a phone keeps of them live:
 # their K-weighted level through a 4th-order high-pass at 300 Hz (and 200 Hz) against their own, the
 # median over the seconds they play (OUT/log/<style>.bass.csv).
+# « Mélodie seule » (EC-41): the same with the lead alone (META lead), its K-weighted level and how far
+# under the whole mix it sits, the median over the seconds it plays (OUT/log/<style>.lead.csv).
 #
 #   scripts/live-bench.sh [--styles a,b,c] [--out DIR] [--seconds S (150)] [--no-record] [--loop L] [--sub-layers] [--packs DIR]
 #
@@ -77,6 +79,11 @@ done | xargs -P "$JOBS" -I{} sh -c '"$TOOLS/ps_live" --seconds "$SECONDS_LIVE" -
     if [ -n "$bass" ]; then
         "$TOOLS/ps_live" --quiet --seconds "$SECONDS_LIVE" --solo "$bass" --csv "$OUT/log/{}.bass.csv" "$OUT/cmds/{}.pslive" > /dev/null; st=$?
         [ $st = 0 ] || [ $st = 4 ] || { echo "FAILED: {} bass ($st)" >&2; exit 255; }
+    fi
+    lead="$(sed -n "s/^META lead //p" "$OUT/cmds/{}.pslive" | head -1)"
+    if [ -n "$lead" ]; then
+        "$TOOLS/ps_live" --quiet --seconds "$SECONDS_LIVE" --solo "$lead" --csv "$OUT/log/{}.lead.csv" "$OUT/cmds/{}.pslive" > /dev/null; st=$?
+        [ $st = 0 ] || [ $st = 4 ] || { echo "FAILED: {} lead ($st)" >&2; exit 255; }
     fi'
 
 echo "== Report"
@@ -100,8 +107,26 @@ def phone(path):
         v = sorted(float(r[key]) - float(r["k_db"]) for r in heard)
         return v[len(v) // 2]
     return f"{med('k300_db'):.1f} / {med('k200_db'):.1f}".replace("-", "−").replace(".", ",")
+def fr(x):
+    return f"{x:.1f}".replace("-", "−").replace(".", ",")
+def melody(path, mix_path):
+    """The lead played alone live: the median over the seconds it plays of its K-weighted level (LUFS,
+    per second), and of that level against the whole mix's in the same second (dB)."""
+    if not os.path.exists(path):
+        return "–"
+    rows = [r for r in csv.DictReader(open(path)) if r.get("running") == "1" and "k_db" in r]
+    if not rows:
+        return "–"
+    top = max(float(r["k_db"]) for r in rows)
+    if top < -70.0:
+        return "–"  # the melody never plays in the seconds heard
+    mix = {r["second"]: float(r["k_db"]) for r in csv.DictReader(open(mix_path)) if "k_db" in r}
+    heard = [r for r in rows if float(r["k_db"]) > top - 20.0]
+    level = sorted(float(r["k_db"]) for r in heard)
+    gap = sorted(float(r["k_db"]) - mix[r["second"]] for r in heard if r["second"] in mix)
+    return f"{fr(level[len(level) // 2])} ({fr(gap[len(gap) // 2])})" if gap else fr(level[len(level) // 2])
 for path in sorted(glob.glob(os.path.join(log, "*.csv"))):
-    if path.endswith(".bass.csv"):
+    if path.endswith(".bass.csv") or path.endswith(".lead.csv"):
         continue
     style = os.path.basename(path)[:-4]
     rows = list(csv.DictReader(open(path)))
@@ -112,14 +137,15 @@ for path in sorted(glob.glob(os.path.join(log, "*.csv"))):
     lane = [float(r["lane"]) for r in rows]
     bad += 1 if flags else 0
     lines.append(f"| {'ok' if not flags else '**à voir**'} | {style} | {min(drive):+.1f} .. {max(drive):+.1f} | {min(short):.1f} .. {max(short):.1f} | "
-                 f"{min(lane):.2f} | {phone(path[:-4] + '.bass.csv')} | {len(flags)} | {'; '.join(flags[:3])} |")
+                 f"{min(lane):.2f} | {phone(path[:-4] + '.bass.csv')} | {melody(path[:-4] + '.lead.csv', path)} | {len(flags)} | {'; '.join(flags[:3])} |")
 md = ["# Écoute en direct (ps_live)", "",
       f"{len(lines) - bad}/{len(lines)} styles sans alerte. Gain live = la cible de loudness (dB) ; niveau = court terme (3 s) pendant la lecture ;"
       " courbe = la courbe du morceau sur la sortie générale (1 = pleine) ; basse au téléphone = les basses jouées seules en direct,"
       " leur sonie à travers un téléphone (passe-haut d'ordre 4 à 300 Hz / 200 Hz, pondération K) moins leur sonie pleine bande"
-      " (dB, médiane des secondes où elles jouent ; plus proche de 0, mieux elles passent ; cible ≥ −14 / −10).", "",
-      "| | style | gain live (dB) | niveau (dBFS) | courbe min | basse au téléphone (300 / 200 Hz) | alertes | premières alertes |",
-      "|---|---|---|---|---|---|---|---|"] + lines
+      " (dB, médiane des secondes où elles jouent ; plus proche de 0, mieux elles passent ; cible ≥ −14 / −10) ; mélodie seule = la mélodie (META lead) jouée seule en direct, sa sonie (LUFS par seconde,"
+      " pondération K) et, entre parenthèses, son écart à la sonie du morceau entier dans la même seconde (dB, médianes des secondes où elle joue).", "",
+      "| | style | gain live (dB) | niveau (dBFS) | courbe min | basse au téléphone (300 / 200 Hz) | mélodie seule (LUFS, écart dB) | alertes | premières alertes |",
+      "|---|---|---|---|---|---|---|---|---|"] + lines
 open(out, "w").write("\n".join(md) + "\n")
 print("\n".join(md))
 sys.exit(1 if bad else 0)

@@ -956,6 +956,8 @@ private fun LiveGrid(ui: LiveScreenUi, columns: List<LiveColumn>, actions: LiveA
     val scenes = (0 until rows).toList()
     val n = columns.size.coerceAtLeast(1)
     val compact = dense || maxHeight < 440.dp
+    // REV-130: a finger sliding away takes back only its own launch, never a later finger's.
+    val ledger = remember { PressLedger() }
     // Lot 4d: on a phone upright, five tracks or more take narrower columns (and gaps) so that all of
     // them fit across; past [MIN_CELL_W] the columns scroll, with a › that says so.
     val crowded = maxWidth < 440.dp && n >= 5
@@ -1032,11 +1034,11 @@ private fun LiveGrid(ui: LiveScreenUi, columns: List<LiveColumn>, actions: LiveA
                 Column(Modifier.fadingVerticalEdges(v).verticalScroll(v), verticalArrangement = Arrangement.spacedBy(gap)) {
                     scenes.forEach { scene ->
                         Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
-                            SceneButton(ui, scene, sceneWidth, cellH, blink, press = { actions.press(null, scene) }, retract = { actions.retract(null) }) { actions.launchRow(scene) }
+                            SceneButton(ui, scene, sceneWidth, cellH, blink, press = { ledger.press("row:$scene", null) { actions.press(null, scene) } }, retract = { ledger.retract("row:$scene", null) { actions.retract(null) } }, release = { ledger.release("row:$scene") }) { actions.launchRow(scene) }
                             ScrolledRow(h, gap) {
                                 columns.forEachIndexed { i, c ->
                                     val hint = single != null && ui.playing && single.second == scene && single.first + 1 == i
-                                    GridCell(ui, c, i, scene, cellW, cellH, blink, look, actions, marks, hint)
+                                    GridCell(ui, c, i, scene, cellW, cellH, blink, look, actions, marks, hint, ledger)
                                 }
                             }
                         }
@@ -1055,14 +1057,14 @@ private fun LiveGrid(ui: LiveScreenUi, columns: List<LiveColumn>, actions: LiveA
                 }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
-                StopButton(tr("■ Tout"), Modifier.size(sceneWidth, stopH), waiting = false, blink, "live_stop_all", { actions.press(null, -1) }, { actions.retract(null) }, actions.stopAll)
+                StopButton(tr("■ Tout"), Modifier.size(sceneWidth, stopH), waiting = false, blink, "live_stop_all", { ledger.press("all", null) { actions.press(null, -1) } }, { ledger.retract("all", null) { actions.retract(null) } }, { ledger.release("all") }, actions.stopAll)
                 ScrolledRow(h, gap) {
                     columns.forEach { c ->
                         val slot = LiveSlots.of(c.key) ?: return@forEach
                         val state = ui.grid?.slot(slot)
                         StopButton(
                             "■", Modifier.size(cellW, stopH), waiting = ui.playing && state?.pending == -1, blink, "live_stop_${c.key}",
-                            { actions.press(c.key, -1) }, { actions.retract(c.key) },
+                            { ledger.press("stop:${c.key}", c.key) { actions.press(c.key, -1) } }, { ledger.retract("stop:${c.key}", c.key) { actions.retract(c.key) } }, { ledger.release("stop:${c.key}") },
                         ) { actions.stopTrack(c.key) }
                     }
                 }
@@ -1076,7 +1078,7 @@ internal class CellLook(val clock: GridClock, val w: Float, val h: Float, val ga
 
 /** One pad of the grid: track [c] (column [col]) in scene [scene], as the engine plays it. */
 @Composable
-private fun GridCell(ui: LiveScreenUi, c: LiveColumn, col: Int, scene: Int, width: Dp, height: Dp, blink: State<Float>, look: CellLook, actions: LiveActions, marks: GridMarks, hint: Boolean) {
+private fun GridCell(ui: LiveScreenUi, c: LiveColumn, col: Int, scene: Int, width: Dp, height: Dp, blink: State<Float>, look: CellLook, actions: LiveActions, marks: GridMarks, hint: Boolean, ledger: PressLedger) {
     val p = ui.project
     val slot = LiveSlots.of(c.key) ?: return
     val state = ui.grid?.slot(slot)
@@ -1103,7 +1105,9 @@ private fun GridCell(ui: LiveScreenUi, c: LiveColumn, col: Int, scene: Int, widt
         },
         blink, look, col, scene, bars, hint,
         tag = "live_pad_${c.key}_$scene",
-        press = { if (plain || tap == null) actions.press(c.key, scene) else false }, retract = { actions.retract(c.key) },
+        press = { ledger.press("pad:${c.key}:$scene", c.key) { if (plain || tap == null) actions.press(c.key, scene) else false } },
+        retract = { ledger.retract("pad:${c.key}:$scene", c.key) { actions.retract(c.key) } },
+        release = { ledger.release("pad:${c.key}:$scene") },
         mark = mark,
         // Lot D2: the remix column's cells take a passage of the song (a long press: their menu).
         hold = if (!hasContent) null
@@ -1236,7 +1240,7 @@ private fun sharedNameSize(columns: List<LiveColumn>, width: Dp, height: Dp): an
 @Composable
 private fun SceneButton(
     ui: LiveScreenUi, scene: Int, width: Dp, height: Dp, blink: State<Float>,
-    press: () -> Boolean, retract: () -> Unit, launch: () -> Unit,
+    press: () -> Boolean, retract: () -> Unit, release: () -> Unit = {}, launch: () -> Unit,
 ) {
     val p = ui.project
     val current = ui.playing && ui.grid?.row == scene
@@ -1254,7 +1258,7 @@ private fun SceneButton(
                     else -> m
                 }
             }
-            .launchOnPress(press, retract, launch).padding(horizontal = 2.dp).testTag("live_row_$scene"),
+            .launchOnPress(press, retract, launch, release = release).padding(horizontal = 2.dp).testTag("live_row_$scene"),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -1298,6 +1302,7 @@ private fun LivePadCell(
     tag: String,
     press: () -> Boolean,
     retract: () -> Unit,
+    release: () -> Unit = {},
     mark: CellMark = CellMark.None,
     hold: (() -> Unit)? = null,
     holdLabel: String = "",
@@ -1371,6 +1376,7 @@ private fun LivePadCell(
                 },
                 hold = hold?.let { h -> { haptics.performHapticFeedback(HapticFeedbackType.LongPress); h() } },
                 holdLabel = holdLabel,
+                release = release,
             )
             .testTag(tag)
             .semantics {
@@ -1424,14 +1430,14 @@ private fun RecMark(clock: GridClock) {
 }
 
 @Composable
-private fun StopButton(label: String, modifier: Modifier, waiting: Boolean, blink: State<Float>, tag: String, press: () -> Boolean, retract: () -> Unit, stop: () -> Unit) {
+private fun StopButton(label: String, modifier: Modifier, waiting: Boolean, blink: State<Float>, tag: String, press: () -> Boolean, retract: () -> Unit, release: () -> Unit, stop: () -> Unit) {
     Box(
         modifier.clip(RoundedCornerShape(10.dp))
             .let { m ->
                 val red = Neon.Red
                 if (waiting) m.drawBehind { drawRect(red.copy(alpha = 0.25f + 0.35f * blink.value)) } else m.background(GridLook.Panel)
             }
-            .launchOnPress(press, retract, stop).testTag(tag)
+            .launchOnPress(press, retract, stop, release = release).testTag(tag)
             // One id per control; the drums' ■ alone says what a track's ■ does (one label, not seven).
             .spot(tag, when (tag) {
                 "live_stop_all" -> tr("Tout arrêter")

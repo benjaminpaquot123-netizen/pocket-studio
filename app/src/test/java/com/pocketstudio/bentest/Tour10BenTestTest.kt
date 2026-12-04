@@ -101,6 +101,37 @@ class Tour10BenTestTest {
 
     private fun feux(c: Carnet, step: String) = c.lines().filter { it.kind == Carnet.FEU && it.step == step }.map { Feu.of(it.text.substringBefore(';')) }
 
+    /** V16-1: a part folded in a group of pieces (C1, C5, C11, FIX-TE2) is unfolded first, then touched. */
+    @Test
+    fun aFoldedPartIsUnfoldedBeforeItIsTouched() {
+        val c = Carnet(File(tmp.root, "c.tsv"))
+        val e = Ecran(mutableSetOf("tab_Structure", "song_section_open_0", "song_section_open_3"))
+        e.onClick = {
+            when (it) {
+                "song_section_open_0" -> e.tags += listOf("part_open_0", "part_open_1", "part_open_2", "part_play_0", "part_play_1")
+                "part_open_1" -> e.tags += "part_sheet"
+            }
+        }
+        assertTrue(joueur(e, c).jouerRecette("f", "studio;tap=tab_Structure;tap=part_open_1;vu=part_sheet").startsWith("vérifié"))
+        assertEquals(listOf("tab_Structure", "song_section_open_0", "part_open_1"), e.clics)
+        // Already shown: touched as is, nothing folded or unfolded.
+        e.clics.clear()
+        joueur(e, c).jouerRecette("g", "tap=part_play_0")
+        assertEquals(listOf("part_play_0"), e.clics)
+    }
+
+    /** MISC-23 on the phone: the Plus page's scrolling box (plus_tiles_*) is not one of its entries. */
+    @Test
+    fun simplesPlusPageWithItsScrollBoxIsGreen() {
+        val c = Carnet(File(tmp.root, "c.tsv"))
+        val voulues = ScenariosTour10.SIMPLE_PLUS.split(',').filterNot { it.endsWith("?") }
+        val e = Ecran((voulues + listOf("plus_back", "plus_tiles_full")).toMutableSet())
+        val ok = joueur(e, c).jouerRecette("m", "seules=${ScenariosTour10.SIMPLE_PLUS}")
+        assertTrue(ok, ok.startsWith("vérifié"))
+        e.tags += "tool_Mixer"
+        assertTrue(runCatching { joueur(e, c).jouerRecette("n", "seules=${ScenariosTour10.SIMPLE_PLUS}") }.isFailure)
+    }
+
     @Test
     fun aSheetThatBackClosesIsGreenOneThatStaysIsRed() {
         val c = Carnet(File(tmp.root, "c.tsv"))
@@ -136,6 +167,60 @@ class Tour10BenTestTest {
         e.tags -= "tool_Recette"; e.textes["solo"] = "Solo"
         joueur(e, c).jouerRecette("r2", "fr;pasvu=tool_Recette;sansmots=Solo on|\\bMute\\b")
         assertEquals(listOf(Feu.VERT), feux(c, "r2"))
+    }
+
+    private fun recette(id: String) = ScenariosTour10.LISTE.first { it.id == id }.geste!!
+
+    /**
+     * BenStudio Test v18, MISC-23 (grey, « ni tab_Plus ni top_more à l'écran »): in Simple, « Plus » is the thumb bar's
+     * ⋮ (thumb_more) when ↶ sits at the thumb. RV-MISC23 (the chef's call: G15 kept, Recette stays in Simple): the check
+     * reads that the page shows exactly Simple's entries, Recette included; a Pro entry or a missing one is red.
+     */
+    @Test
+    fun misc23OpensSimplesPlusThroughTheThumbBarAndMeasures() {
+        val c = Carnet(File(tmp.root, "c.tsv"))
+        val simple = mutableSetOf("top_mode", "tab_Structure", "thumb_more", "thumb_play")
+        val entrees = listOf("plus_back", "plus_leave", "plus_home", "plus_projects", "plus_voice", "plus_library", "plus_mine", "plus_remix", "tool_Aide", "tool_Reglages", "plus_mode", "plus_live", "plus_bug", "tool_Recette")
+        fun ecran(tuiles: List<String>) = Ecran(simple.toMutableSet()).also { e ->
+            e.onClick = {
+                when (it) {
+                    "mode_card_simple" -> e.tags += "tab_simple_Morceau"
+                    "top_mode" -> e.tags += "mode_card_simple"
+                    "thumb_more" -> e.tags += listOf("plus") + tuiles
+                }
+            }
+        }
+        val id = "t10_fix_misc_23"
+        val ok = joueur(ecran(entrees), c).jouerRecette(id, recette(id))
+        assertTrue(ok, ok.startsWith("vérifié"))
+        assertEquals(listOf(Feu.VERT), feux(c, id))
+        // A Pro entry shown in Simple, or one of Simple's missing (Recette included), is red.
+        for ((n, tuiles) in listOf(entrees + "tool_Midi", entrees - "tool_Recette", entrees - "plus_voice").withIndex()) {
+            val e = ecran(tuiles)
+            assertTrue(runCatching { joueur(e, c).jouerRecette("${id}_r$n", recette(id)) }.isFailure)
+            assertEquals(listOf(Feu.ROUGE), feux(c, "${id}_r$n"))
+            assertTrue(e.clics.toString(), "thumb_more" in e.clics)
+        }
+    }
+
+    /**
+     * BenStudio Test v18, mo5 (grey, « top_share introuvable »): with ↶ at the thumb, « Partager » is the thumb bar's
+     * (thumb_share). The check finds it and reads the sheet's words; every recipe that opens Partager does the same.
+     */
+    @Test
+    fun mo5FindsTheRealShareButtonAndReadsTheWords() {
+        val c = Carnet(File(tmp.root, "c.tsv"))
+        fun ecran(mot: String) = Ecran(mutableSetOf("tab_Structure", "thumb_share", "thumb_play")).also { e ->
+            e.onClick = { if (it == "thumb_share") { e.tags += listOf("share_sheet", "share_title"); e.textes["share_title"] = mot } }
+        }
+        val id = "t10_fix_mo5"
+        val ok = joueur(ecran("Partager mon morceau"), c).jouerRecette(id, recette(id))
+        assertTrue(ok, ok.startsWith("vérifié"))
+        assertEquals(listOf(Feu.VERT), feux(c, id))
+        assertTrue(runCatching { joueur(ecran("Renvoyer l'export"), c).jouerRecette("${id}_r", recette(id)) }.isFailure)
+        assertEquals(listOf(Feu.ROUGE), feux(c, "${id}_r"))
+        val toutes = ScenariosTour10.LISTE + ScenariosV15.LISTE
+        for (s in toutes) assertTrue(s.id, s.geste?.contains("tap=top_share") != true && s.geste?.contains("tap=top_more") != true)
     }
 
     @Test

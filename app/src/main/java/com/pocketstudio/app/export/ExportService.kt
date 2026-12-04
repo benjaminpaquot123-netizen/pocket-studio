@@ -50,10 +50,18 @@ object ExportRun {
     @Volatile
     private var cancel: (() -> Unit)? = null
 
+    /**
+     * When the latest export began (wall clock, ms); null before any. Kept after it ends: its files
+     * are shared from the result window, so the private folder's cleanup spares them until the next export.
+     */
+    @Volatile
+    internal var startedAt: Long? = null
+
     /** An export starts: the service shows it and keeps the app alive while the screen is elsewhere. */
     fun begin(context: Context, title: String, cancel: () -> Unit) {
         this.cancel = cancel
         ended = null
+        startedAt = System.currentTimeMillis()
         _state.value = Running(title)
         ExportService.start(context)
     }

@@ -66,6 +66,7 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -75,11 +76,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.pocketstudio.app.learn.spot
@@ -191,28 +195,53 @@ private fun RowScope.EditorChip(label: String, sub: String, color: Color, select
 
 // --- Structure: the timeline, the parts' list a switch away ------------------------------------------
 
-/** « Ligne du temps | Parties »: the two views of the Structure space, one touch apart. */
+/**
+ * « Ligne du temps | Parties »: the two views of the Structure space, one touch apart. It keeps to about half its line
+ * (L17, LOT-ECRANS-RESTES-2: at 200 % it filled it, the timeline's tools and ⛶ pushed off): when its two words would
+ * not fit there, their padding narrows and their text shrinks to fit, never drawn under 12 dp (a little under the usual 100 % size); at the
+ * usual sizes, unchanged.
+ */
 @Composable
 internal fun StructureSwitch(parts: Boolean, timelineEnabled: Boolean = true, setParts: (Boolean) -> Unit) {
-    Row(
-        Modifier.padding(horizontal = 4.dp).clip(RoundedCornerShape(20.dp)).background(Neon.SurfaceHigh.copy(alpha = 0.55f))
-            .spot("structure_switch", tr("Changer de vue")),
-    ) {
-        listOf(false to tr("Ligne du temps"), true to tr("Parties")).forEach { (isParts, label) ->
-            val on = parts == isParts
-            // An empty song has no timeline to show yet: its half waits, dimmed.
-            val enabled = isParts || timelineEnabled
-            Box(
-                Modifier.heightIn(min = 40.dp).clip(RoundedCornerShape(20.dp)).background(if (on) Neon.Cyan else Color.Transparent)
-                    .selectable(selected = on, enabled = enabled, role = Role.Tab) { setParts(isParts) }
-                    .padding(horizontal = 14.dp)
-                    .testTag(if (isParts) "structure_parts" else "structure_timeline"),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    label, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, maxLines = 1,
-                    color = if (on) Neon.OnAccent else if (enabled) Neon.TextPrimary else Neon.TextSecondary.copy(alpha = 0.5f),
-                )
+    val labels = listOf(false to tr("Ligne du temps"), true to tr("Parties"))
+    val base = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold)
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    BoxWithConstraints(Modifier.padding(horizontal = 4.dp)) {
+        val capPx = if (constraints.hasBoundedWidth) constraints.maxWidth * 0.55f else Float.POSITIVE_INFINITY
+        val (style, pad) = remember(labels, base, capPx, density) {
+            val words = labels.sumOf { measurer.measure(it.second, base, maxLines = 1, softWrap = false).size.width }.toFloat()
+            fun padsPx(pad: Dp) = with(density) { pad.toPx() } * 2 * labels.size
+            when {
+                words + padsPx(14.dp) <= capPx -> base to 14.dp
+                words + padsPx(8.dp) <= capPx -> base to 8.dp
+                else -> {
+                    // A hair of slack against rounding: the shrunk words never meet their pill's edge.
+                    val scale = ((capPx - padsPx(8.dp)) / words * 0.97f).coerceAtMost(1f)
+                    base.copy(fontSize = (base.fontSize.value * scale).coerceAtLeast(12f / density.fontScale).sp) to 8.dp
+                }
+            }
+        }
+        Row(
+            Modifier.clip(RoundedCornerShape(20.dp)).background(Neon.SurfaceHigh.copy(alpha = 0.55f))
+                .spot("structure_switch", tr("Changer de vue")),
+        ) {
+            labels.forEach { (isParts, label) ->
+                val on = parts == isParts
+                // An empty song has no timeline to show yet: its half waits, dimmed.
+                val enabled = isParts || timelineEnabled
+                Box(
+                    Modifier.heightIn(min = 40.dp).clip(RoundedCornerShape(20.dp)).background(if (on) Neon.Cyan else Color.Transparent)
+                        .selectable(selected = on, enabled = enabled, role = Role.Tab) { setParts(isParts) }
+                        .padding(horizontal = pad)
+                        .testTag(if (isParts) "structure_parts" else "structure_timeline"),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        label, style = style, maxLines = 1, softWrap = false,
+                        color = if (on) Neon.OnAccent else if (enabled) Neon.TextPrimary else Neon.TextSecondary.copy(alpha = 0.5f),
+                    )
+                }
             }
         }
     }

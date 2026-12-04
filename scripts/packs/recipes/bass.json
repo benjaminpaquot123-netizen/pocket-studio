@@ -359,7 +359,8 @@
   },
   "loop": {
    "sound": "sel_dnb:break",
-   "bars": 4
+   "bars": 4,
+   "db": -20
   }
  },
  {
@@ -503,11 +504,7 @@
    "lead",
    "hat",
    "perc"
-  ],
-  "loop": {
-   "sound": "sel_dnb:break",
-   "bars": 4
-  }
+  ]
  },
  {
   "id": "jungle",
@@ -849,11 +846,7 @@
      1.0
     ]
    }
-  ],
-  "loop": {
-   "sound": "sel_dnb:break",
-   "bars": 4
-  }
+  ]
  },
  {
   "id": "dubstep",
@@ -1023,7 +1016,10 @@
    "lead",
    "hat",
    "perc"
-  ]
+  ],
+  "texture": {
+   "sound": "Souffle"
+  }
  },
  {
   "id": "riddim",

@@ -94,6 +94,9 @@ python3 -I scripts/bench/test_ultra_bench.py >"$lot/selftest-scripts.log" 2>&1 |
 [ ! -f scripts/bench/test_constate.py ] || python3 -I scripts/bench/test_constate.py >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, constate (voir $lot/selftest-scripts.log)"
 [ ! -f scripts/bench/test_plan_couvre.py ] || python3 -I scripts/bench/test_plan_couvre.py >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, plan-couvre (voir $lot/selftest-scripts.log)"
 [ ! -f scripts/bench/test_porte_paquet.py ] || python3 -I scripts/bench/test_porte_paquet.py >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, porte-paquet (voir $lot/selftest-scripts.log)"
+[ ! -f scripts/bench/test_live_bench_report.py ] || python3 -I scripts/bench/test_live_bench_report.py >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, rapport d'écoute (voir $lot/selftest-scripts.log)"
+[ ! -f scripts/bench/test_seat_exports.py ] || python3 -I scripts/bench/test_seat_exports.py >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, exports des sièges (voir $lot/selftest-scripts.log)"
+[ ! -f scripts/bench/test_audit_emulator.py ] || python3 -I scripts/bench/test_audit_emulator.py >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, premier lancement (voir $lot/selftest-scripts.log)"
 # Tour 11 (T11-B) guards: integration merges, open lots, intended judge gaps, closed verdicts (seconds each).
 [ ! -f scripts/bench/test_garde_integration.sh ] || bash scripts/bench/test_garde_integration.sh >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, garde-intégration (voir $lot/selftest-scripts.log)"
 [ ! -f scripts/bench/test_lots_ouverts.sh ] || bash scripts/bench/test_lots_ouverts.sh >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, lots ouverts (voir $lot/selftest-scripts.log)"

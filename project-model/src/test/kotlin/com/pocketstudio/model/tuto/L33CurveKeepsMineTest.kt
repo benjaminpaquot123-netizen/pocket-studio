@@ -10,7 +10,8 @@ import org.junit.Test
 /**
  * L33, REV-262: « Je le fais » on a loop curve step turned the user's song curve on that knob into the step's
  * « Par partie » lane (the song curve lost), and with every curve lane drawn it did nothing: the step never ticked.
- * Acceptance: « Je le fais » ne retire pas une courbe de l'utilisateur et l'étape se coche quand tout est plein.
+ * Acceptance: « Je le fais » ne retire jamais une courbe dessinée de l'utilisateur ; quand toutes les pistes de courbe
+ * sont dessinées, il ne touche à rien (fresh review of L33: removing the smallest curve changed my song).
  */
 class L33CurveKeepsMineTest {
     private class Case(val style: String, val step: TutoStep, val target: TutoTarget, val base: Project, val knob: AutoTarget)
@@ -42,14 +43,12 @@ class L33CurveKeepsMineTest {
     }
 
     @Test
-    fun theStepTicksWithEveryLaneDrawn() {
+    fun everyLaneDrawnTouchesNoneOfMine() {
         for (c in cases()) {
             val all = List(AutomationLane.MAX_LANES) { drawnSend(it) }
-            val shown = TutoChecks.show(c.step, c.base.copy(automation = all), c.target)
-            assertTrue("${c.style}/${c.step.id}: nothing done with every lane drawn", shown != null)
-            assertTrue("${c.style}/${c.step.id}: does not tick with every lane drawn", TutoChecks.done(c.step, shown!!, c.target))
+            val shown = TutoChecks.show(c.step, c.base.copy(automation = all), c.target) ?: continue
             assertTrue("${c.style}/${c.step.id}: more lanes than the engine holds", shown.automation.size <= AutomationLane.MAX_LANES)
-            assertEquals("${c.style}/${c.step.id}: more than one of my curves gone", AutomationLane.MAX_LANES - 1, all.count { it in shown.automation })
+            assertTrue("${c.style}/${c.step.id}: one of my drawn curves gone", all.all { it in shown.automation })
         }
     }
 }

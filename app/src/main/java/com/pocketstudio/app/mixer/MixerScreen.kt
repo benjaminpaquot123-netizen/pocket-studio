@@ -316,7 +316,9 @@ fun MixerScreen(
 @Composable
 private fun fitProbe(strips: List<StripInfo>, channels: List<Channel>, lanesOn: Map<Int, Int>, lanes: Int): @Composable (Dp, Boolean) -> Unit {
     // F141: built once per set of channels (a list equal to the last one, as each frame hands it, builds nothing).
-    val probeChannels = androidx.compose.runtime.remember(channels) { channels.map { fitProbeRestLists++; it.copy(volume = 0f) } }
+    // REV-265: a fader dragged hands a new list at each frame that differs by one volume only: the rest list is kept.
+    val rest = androidx.compose.runtime.remember { RestChannels() }
+    val probeChannels = rest.of(channels)
     return androidx.compose.runtime.remember(strips, probeChannels, lanesOn, lanes) {
         { f: Dp, hint: Boolean ->
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -403,6 +405,34 @@ internal var fitProbeCompositions = 0
 /** Tour 9 (F141): how many times [fitProbe] built its list of channels at rest (one per channel and build). */
 @androidx.annotation.VisibleForTesting
 internal var fitProbeRestLists = 0
+
+/** The channels at rest (volume 0) of [fitProbe], built again only when something but a volume changed. */
+private class RestChannels {
+    private var last: List<Channel>? = null
+    private var rest: List<Channel> = emptyList()
+
+    fun of(channels: List<Channel>): List<Channel> {
+        val before = last
+        if (before === channels) return rest
+        if (before == null || !sameButVolume(before, channels)) {
+            fitProbeRestLists++
+            rest = channels.map { it.copy(volume = 0f) }
+        }
+        last = channels
+        return rest
+    }
+
+    private fun sameButVolume(a: List<Channel>, b: List<Channel>): Boolean {
+        if (a.size != b.size) return false
+        for (i in a.indices) {
+            val x = a[i]
+            val y = b[i]
+            if (x === y) continue
+            if (x.pan != y.pan || x.mute != y.mute || x.solo != y.solo || x.inserts != y.inserts || x.sends != y.sends || x.macros != y.macros) return false
+        }
+        return true
+    }
+}
 
 /** What [FitFaders] measures by: whether to fit, the pane's size, the faders' height otherwise. */
 private data class FitPane(val fit: Boolean, val width: Dp, val height: Dp, val fallback: Dp)

@@ -25,4 +25,19 @@ class T14KitNameFollowsStyleTest {
     @Test fun boomBapKitStaysBoomBap() = assertEquals(tr("Boom bap"), kitName(project("boom_bap", "Boom bap")))
 
     @Test fun aPackNotNamedAfterAStyleKeepsItsName() = assertEquals("Standard", kitName(project("afrobeats", "Standard")))
+
+    /** N12: boom bap's own kit mixes two packs (its kick and snare, another pack's hats): still « Boom bap », not « Perso ». */
+    @Test fun boomBapsTwoPackKitIsBoomBap() {
+        val p = project("boom_bap", "Boom bap")
+        val lanes = p.drums.lanes.toMutableList()
+        lanes[2] = (lanes.getOrNull(2) ?: DrumLane()).copy(sample = PadSample(file = "y.wav", name = DefaultNames.kitPad("MPC60", 2)))
+        assertEquals(tr("Boom bap"), kitName(p.copy(drums = p.drums.copy(lanes = lanes))))
+    }
+
+    @Test fun twoPacksWithoutStyleStayPerso() {
+        val p = project(null, "Standard")
+        val lanes = p.drums.lanes.toMutableList()
+        lanes[2] = (lanes.getOrNull(2) ?: DrumLane()).copy(sample = PadSample(file = "y.wav", name = DefaultNames.kitPad("MPC60", 2)))
+        assertEquals(tr("Perso"), kitName(p.copy(drums = p.drums.copy(lanes = lanes))))
+    }
 }

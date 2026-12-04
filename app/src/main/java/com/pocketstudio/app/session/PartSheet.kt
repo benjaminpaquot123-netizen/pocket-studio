@@ -61,6 +61,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.pocketstudio.model.Project
+import com.pocketstudio.model.Scene
 import com.pocketstudio.model.SongPart
 import com.pocketstudio.model.buildUpBefore
 import com.pocketstudio.model.breakAfter
@@ -74,7 +75,6 @@ import com.pocketstudio.model.partEnergy
 import com.pocketstudio.model.partPlayedTimes
 import com.pocketstudio.model.partSteps
 import com.pocketstudio.model.sceneTitle
-import com.pocketstudio.model.songStepOf
 import com.pocketstudio.model.variationOfPart
 import com.pocketstudio.model.withEnding
 import com.pocketstudio.model.withPartBars
@@ -130,18 +130,21 @@ fun PartIntent.applyTo(p: Project, index: Int): Project = when (this) {
 }
 
 /**
- * Tour 12, pro seat: « Montée avant · 8 mes. » rises over 8 bars even when the song holds fewer
- * before the part: the bars missing are added first, a part playing the scene before again.
+ * « Montée avant · N mes. »: N bars of build-up are added just before the part, a part of their own playing the
+ * scene before again (lot L28, acidcore grave 2: only a curve over the bars already there said « Fait » with
+ * nothing new in the list), and the rise runs over them. Tour 12, pro seat: always the full N bars.
  */
 private fun Project.buildUpWithRoom(index: Int, bars: Int): Project {
-    if (index <= 0 || index !in song.indices) return buildUpBefore(index, bars)
-    val missing = bars - songStepOf(index) / stepsPerBar
-    if (missing <= 0 || song.size >= SongPart.MAX_PARTS) return buildUpBefore(index, bars)
-    val roomed = insertSongPart(index, song[index - 1].scene).withPartBars(index, missing)
+    if (index <= 0 || index !in song.indices || song.size >= SongPart.MAX_PARTS) return buildUpBefore(index, bars)
+    val roomed = insertSongPart(index, song[index - 1].scene).withPartBars(index, bars)
     if (roomed.song.size == song.size) return buildUpBefore(index, bars)
     val done = roomed.buildUpBefore(index + 1, bars)
     return if (done == roomed) this else done
 }
+
+/** Where the sheet of part [index] goes once this is done on [p]: a build-up put before it pushes it one place on. */
+fun PartIntent.sheetIndexAfter(p: Project?, index: Int): Int =
+    if (this is PartIntent.BuildUp && p != null && applyTo(p, index).song.size > p.song.size) index + 1 else index
 
 /** What the « Fait : … » line says once [intent] was done on the part titled [title]. */
 fun PartIntent.doneText(title: String): String = when (this) {
@@ -242,9 +245,21 @@ fun PartIntent.saidIn(before: Project?, index: Int, ui: PartSheetUi): String? = 
     // C1: at energy 2 a part that would go silent keeps a sound, and the sheet says so.
     this is PartIntent.Energy && before != null && applyTo(before, index) != before && before.energyKeepsASound(index, level) ->
         doneText(ui.title) + " " + tr("Un son reste pour qu'elle ne soit pas muette.")
+    // L28 (acidcore gêne 8): energy 4 that makes a « + » variant names it (a part of its own in the list).
+    this is PartIntent.Energy && before != null && before.energyVariantMade(applyTo(before, index)) != null ->
+        doneText(ui.title) + ". " + before.energyVariantMade(applyTo(before, index))!!
     before == null || applyTo(before, index) != before -> doneText(ui.title)
     this is PartIntent.Energy || this is PartIntent.Length || this is PartIntent.Bars || this == PartIntent.Double -> null
     else -> refusal()
+}
+
+/** « Partie « B · Drop 1 + » créée (copie de « A · Drop 1 »). » when [after] holds an energy variant [this] had not. */
+private fun Project.energyVariantMade(after: Project): String? {
+    val made = after.allScenes.indices.firstOrNull { i ->
+        after.allScenes[i].label.endsWith(Scene.ENERGY_SUFFIX) && allScenes.getOrNull(i)?.label != after.allScenes[i].label
+    } ?: return null
+    val base = after.song.firstOrNull { it.play[SongPart.DRUMS] == made }?.scene ?: return null
+    return tr("Partie « %1\$s » créée (copie de « %2\$s »).", after.sceneTitle(made), after.sceneTitle(base))
 }
 
 /**
@@ -268,8 +283,9 @@ fun PartSheet(ui: PartSheetUi, onIntent: (PartIntent) -> Unit, close: () -> Unit
         PartSheetContent(ui, { said = it.saidIn(project, ui.index, ui); onIntent(it) }, close, more?.let { m ->
             PartMoreActions(
                 whatPlays = { close(); m.whatPlays() },
-                moveUp = m.moveUp?.let { f -> { close(); f() } },
-                moveDown = m.moveDown?.let { f -> { close(); f() } },
+                // L28 (acidcore, gêne 5): a move keeps the sheet open on its part (three places up: three touches).
+                moveUp = m.moveUp,
+                moveDown = m.moveDown,
                 duplicate = m.duplicate?.let { f -> { close(); f() } },
                 insertAfter = m.insertAfter?.let { f -> { close(); f() } },
                 remove = { close(); m.remove() },
@@ -302,7 +318,8 @@ fun PartSheetContent(ui: PartSheetUi, onIntent: (PartIntent) -> Unit, close: () 
         said?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = Neon.Cyan, modifier = Modifier.testTag("part_sheet_done")) }
         // The variation: when the scene is shared, the choice is said (« jouée 3 fois : celle-ci / toutes »).
         // CS-5: this row is always there, so every button keeps its place.
-        Text(tr("Jouée %d fois dans le morceau. Modifier :", ui.played), style = MaterialTheme.typography.bodyMedium)
+        // L28 (SYNTH-5): a part played once has no « others » to edit: no « Jouée 1 fois… Modifier : » over a greyed button.
+        if (ui.played > 1) Text(tr("Jouée %d fois dans le morceau. Modifier :", ui.played), style = MaterialTheme.typography.bodyMedium)
         PairRow(choice(PartIntent.Variation), choice(PartIntent.EditAll), onIntent)
         val rest = choices.filter { it.intent != PartIntent.Variation && it.intent != PartIntent.EditAll }
         rest.chunked(2).forEach { row -> PairRow(row[0], row.getOrNull(1), onIntent) }

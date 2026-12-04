@@ -18,6 +18,7 @@
   "Dans le Live, REC enregistre tout ce que tu joues (cases, pads, effets, notes). À l'arrêt, ta prise devient ton morceau : une nouvelle version, ou ajoutée à la suite. « Annuler » la retire d'un coup ; l'ancien morceau reste dans « Versions ».": "في المباشر يسجّل REC كل ما تعزفه (الخانات، البادات، المؤثرات، النوتات). عند الإيقاف تصبح لقطتك أغنيتك: نسخة جديدة أو مضافة بعدها. «إلغاء» يزيلها دفعة واحدة، وتبقى الأغنية القديمة في «النسخ».",
   "dès %s": "من %s",
   "Frappe forte : un autre son. Le son du pad garde les coups doux.": "الضربة القوية: صوت آخر. يبقى صوت اللوحة للضربات الخفيفة.",
+  "Pad calé au tempo : ses couches ne jouent pas. Remets-le à sa vitesse pour les entendre.": "الباد مضبوط على الإيقاع: طبقاته لا تُعزف. أعده إلى سرعته لتسمعها.",
   "format audio illisible": "صيغة صوت غير مقروءة",
   "Pages et packs": "الصفحات والحزم",
   "Garde le doigt sur un effet : il joue tant que tu appuies, puis tout revient. Filtre et Roulement : monte le doigt pour régler le son ou la vitesse des coups. Avec « Plus » : Montée (un souffle qui monte), Chute (la musique freine), Bégaie (le son se hache).": "أبقِ إصبعك على مؤثر: يعمل ما دمت تضغط، ثم يعود كل شيء. فلتر ورول: حرّك إصبعك إلى الأعلى لضبط الصوت أو سرعة الضربات. مع «المزيد»: تصاعد (نفَس يتصاعد)، هبوط (الموسيقى تتباطأ)، تلعثم (الصوت يتقطّع).",

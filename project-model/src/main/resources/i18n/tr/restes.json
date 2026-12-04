@@ -18,6 +18,7 @@
   "Dans le Live, REC enregistre tout ce que tu joues (cases, pads, effets, notes). À l'arrêt, ta prise devient ton morceau : une nouvelle version, ou ajoutée à la suite. « Annuler » la retire d'un coup ; l'ancien morceau reste dans « Versions ».": "Live'da REC çaldığın her şeyi kaydeder (kutular, pad'ler, efektler, notalar). Durunca kaydın şarkın olur: yeni bir sürüm ya da arkasına eklenmiş. “İptal” onu bir seferde geri alır; eski şarkı “Sürümler”de kalır.",
   "dès %s": "%s üstü",
   "Frappe forte : un autre son. Le son du pad garde les coups doux.": "Sert vuruş: başka bir ses. Pedin kendi sesi yumuşak vuruşlarda kalır.",
+  "Pad calé au tempo : ses couches ne jouent pas. Remets-le à sa vitesse pour les entendre.": "Pad tempoya uyduruldu: katmanları çalmaz. Onları duymak için padi kendi hızına geri al.",
   "format audio illisible": "okunamayan ses biçimi",
   "Pages et packs": "Sayfalar ve paketler",
   "Garde le doigt sur un effet : il joue tant que tu appuies, puis tout revient. Filtre et Roulement : monte le doigt pour régler le son ou la vitesse des coups. Avec « Plus » : Montée (un souffle qui monte), Chute (la musique freine), Bégaie (le son se hache).": "Parmağını bir efektin üstünde tut: bastığın sürece çalar, sonra her şey geri gelir. Filtre ve Roll: sesi ya da vuruşların hızını ayarlamak için parmağını yukarı kaydır. “Diğer” ile: Yükseliş (yükselen bir hışırtı), Düşüş (müzik yavaşlar), Kekeleme (ses kesik kesik olur).",

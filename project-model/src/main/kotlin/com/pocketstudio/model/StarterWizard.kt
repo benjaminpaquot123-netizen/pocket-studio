@@ -968,6 +968,8 @@ object StarterWizard {
         val stem = Regex("""^(.+) \d+$""")
         fun key(scene: Int): Int {
             val label = labels.getOrNull(scene)?.takeIf { it.isNotBlank() } ?: return scene
+            // The assistant's « Fin » (LOT-COMPO-MODELE-1) plays the Intro again: the outro of the Intro's section.
+            if (label == PartIntents.ENDING_LABEL) labels.indexOf("Intro").takeIf { it in 0 until scene }?.let { return it }
             val section = stem.matchEntire(label)?.groupValues?.get(1) ?: return scene
             return labels.indexOf(section).takeIf { it in 0 until scene } ?: scene
         }
@@ -2296,7 +2298,10 @@ object StarterWizard {
         var last: String? = null
         for (part in songOf(style, full)) {
             val label = labels.getOrNull(part.scene) ?: continue
-            val section = stem.matchEntire(label)?.groupValues?.get(1)?.takeIf { it in labels } ?: label
+            // The assistant's « Fin » (LOT-COMPO-MODELE-1) plays the Intro again: one section with the outro, which
+            // the summary then says « Fin » (it was « Drop → Intro → Fin »).
+            val section = if (label == PartIntents.ENDING_LABEL && "Intro" in labels) "Intro"
+            else stem.matchEntire(label)?.groupValues?.get(1)?.takeIf { it in labels } ?: label
             if (section != last) out += full.title(labels.indexOf(section))
             last = section
         }

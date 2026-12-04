@@ -2158,8 +2158,20 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     fun placeOnPad(pcm: Pcm, name: String, oneShot: Boolean = false): Boolean {
         if (_sampleTask.value is SampleTask.Busy || _sampleTask.value is SampleTask.Recording) return false
         // A library one-shot loses its silent tail; a loop or a phrase keeps its length.
-        sampleJob(tr("Pose du son sur le pad %d…", _transport.value.selectedPad + 1)) { padSamples.add(if (oneShot) pcm.withoutTail() else pcm, name) }
+        val lane = _transport.value.selectedPad
+        val own = nameOfItsOwn(name, lane)
+        sampleJob(tr("Pose du son sur le pad %d…", lane + 1)) { padSamples.add(if (oneShot) pcm.withoutTail() else pcm, own) }
         return true
+    }
+
+    /**
+     * L26 AC-6: a sound shown like another pad (« Kick 2 » from the library while pad 1 is « Kick 2 ») would make
+     * two pads with one name; it gets the pad's number (« Kick 2 (pad 5) »). A free name is kept as it is.
+     */
+    private fun nameOfItsOwn(name: String, lane: Int): String {
+        val p = project.value
+        val others = p.drums.lanes.indices.filter { it != lane }.map { padName(p, it) }.toSet()
+        return if (com.pocketstudio.model.DefaultNames.shownOnPad(name) in others) "$name (pad ${lane + 1})" else name
     }
 
     /** On the first free live pad, its length in beats fitted to the tempo. */

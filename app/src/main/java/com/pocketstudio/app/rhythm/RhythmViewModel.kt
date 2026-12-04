@@ -155,6 +155,7 @@ import com.pocketstudio.model.songIndexAcross
 import com.pocketstudio.model.songNextIndexLooped
 import com.pocketstudio.model.splitSongPart
 import com.pocketstudio.model.renameScene
+import com.pocketstudio.model.removeEmptyScene
 import com.pocketstudio.model.moveScene
 import com.pocketstudio.model.SceneMove
 import com.pocketstudio.model.insertSongPart
@@ -3513,6 +3514,27 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     fun renameScene(index: Int, label: String) {
         if (index !in project.value.allScenes.indices) return
         session.edit { it.renameScene(index, label) }
+    }
+
+    /** REV-73: whether scene [index] can be taken out (empty, not the only one, nothing names it). */
+    fun canRemoveScene(index: Int): Boolean = project.value.removeEmptyScene(index) != null
+
+    /**
+     * REV-73: empty scene [index] taken out, the scenes after it closing up (one undo step). What plays goes
+     * on: the scene heard, the one waiting and the song parts follow their scene's new place.
+     */
+    fun removeEmptyScene(index: Int) {
+        if (project.value.removeEmptyScene(index) == null) return
+        val map = { s: Int -> if (s > index) s - 1 else s }
+        val heard = sceneHeard()?.let(map)
+        followSceneMove(map)
+        session.edit { it.removeEmptyScene(index) ?: it }
+        if (heard != null && _sessionUi.value.songIndex >= 0) {
+            syncEngine()
+            stageSongPart()
+        } else {
+            followPlaybackAfterHistory(heard)
+        }
     }
 
     /**

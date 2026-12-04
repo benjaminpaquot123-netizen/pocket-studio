@@ -292,7 +292,7 @@ private fun TempoButton(bpm: Double, open: () -> Unit, stacked: Boolean = false)
  * the figures go alone.
  */
 @Composable
-private fun BarsFitting(bar: Int, bars: Int, color: Color) = BoxWithConstraints {
+internal fun BarsFitting(bar: Int, bars: Int, color: Color) = BoxWithConstraints {
     val base = MonoStyle.copy(fontSize = 14.sp, lineHeight = 16.sp)
     val measurer = androidx.compose.ui.text.rememberTextMeasurer()
     val everyday = com.pocketstudio.model.i18n.I18n.everyday
@@ -316,7 +316,7 @@ private fun BarsFitting(bar: Int, bars: Int, color: Color) = BoxWithConstraints 
     // part's name only ~31 dp are left in the strip, and « المازورة 1/3 » was cut at its foot. Each choice must fit in
     // height too; when none does, the same choices a size smaller (never under 7 sp), tried only then.
     fun fits(probe: String, style: androidx.compose.ui.text.TextStyle) =
-        measurer.measure(probe, style, maxLines = 1, softWrap = false).size.let { it.width <= constraints.maxWidth && it.height <= constraints.maxHeight }
+        measurer.measure(probe, style, maxLines = 1, softWrap = false).also { barsMeasured++ }.size.let { it.width <= constraints.maxWidth && it.height <= constraints.maxHeight }
     val smaller = choices.asSequence().flatMap { (shown, probe, style) ->
         val from = style.fontSize.value.toInt() - 1
         (from downTo BAR_LEAST_SP).asSequence().map { Triple(shown, probe, style.copy(fontSize = it.sp)) }
@@ -325,7 +325,7 @@ private fun BarsFitting(bar: Int, bars: Int, color: Color) = BoxWithConstraints 
     // words: the height buys nothing there, so the longest choice that fits the width is kept (« mes. 2/3 », not « 2/3 »),
     // at the least size, cut as little as it can be (a tall script).
     fun fitsWidth(probe: String, style: androidx.compose.ui.text.TextStyle) =
-        measurer.measure(probe, style, maxLines = 1, softWrap = false).size.width <= constraints.maxWidth
+        measurer.measure(probe, style, maxLines = 1, softWrap = false).also { barsMeasured++ }.size.width <= constraints.maxWidth
     val (text, _, style) = choices.firstOrNull { (_, probe, style) -> fits(probe, style) }
         ?: smaller.firstOrNull { (_, probe, style) -> fits(probe, style) }
         ?: choices.asSequence().map { (shown, probe, style) -> Triple(shown, probe, style.copy(fontSize = BAR_LEAST_SP.sp)) }
@@ -333,6 +333,9 @@ private fun BarsFitting(bar: Int, bars: Int, color: Color) = BoxWithConstraints 
         ?: choices.last()
     RollingText(text, style = style, color = color, maxLines = 1, softWrap = false, modifier = Modifier.testTag("top_position_bar"))
 }
+
+/** How many times the bar's words were measured (lot L17, FIX-TE2: a bar change must not measure them again). */
+@androidx.annotation.VisibleForTesting internal var barsMeasured = 0
 
 /** The least size of the bar's words when a tall script leaves them little height (lot FIX-TE). */
 private const val BAR_LEAST_SP = 7

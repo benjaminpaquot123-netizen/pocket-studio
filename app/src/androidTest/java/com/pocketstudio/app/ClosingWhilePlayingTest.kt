@@ -1,6 +1,7 @@
 package com.pocketstudio.app
 
 import android.content.pm.ActivityInfo
+import android.content.res.Configuration
 import androidx.compose.foundation.ComposeFoundationFlags
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -10,6 +11,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.lifecycle.Lifecycle
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.rule.GrantPermissionRule
 import com.pocketstudio.app.RealUse.log
 import com.pocketstudio.app.RealUse.waitFor
@@ -50,6 +52,12 @@ class ClosingWhilePlayingTest {
         RealUse.freshInstall()
     }
 
+    private fun activityOf(scenario: ActivityScenario<MainActivity>): MainActivity {
+        lateinit var activity: MainActivity
+        scenario.onActivity { activity = it }
+        return activity
+    }
+
     @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
     @Test
     fun prefetchCompositionIsNotPausable() {
@@ -68,6 +76,10 @@ class ClosingWhilePlayingTest {
         SettingsStore.update(RealUse.app) { it.copy(guideSeen = true, simpleMode = false) }
         com.pocketstudio.app.onboarding.LaunchRule.askAtStartForTest = false
         repeat(6) { round ->
+            // The music of the round before goes on after its close (the engine outlives the screen):
+            // stopped here, so this round's ▶ really starts it again.
+            InstrumentationRegistry.getInstrumentation().runOnMainSync { NativeEngine.stop() }
+            waitFor("the transport stopped before round $round", 10) { NativeEngine.currentStep() < 0 }
             ActivityScenario.launch(MainActivity::class.java).use { scenario ->
                 compose.waitUntil(15_000) { compose.onAllNodesWithTag("intro").fetchSemanticsNodes().isEmpty() }
                 compose.waitForIdle()
@@ -85,11 +97,20 @@ class ClosingWhilePlayingTest {
                 j.tap("tab_Structure")
                 if (round % 2 == 1) {
                     // A rotation tears the composition down and builds it again while the music plays.
-                    scenario.onActivity { it.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE }
-                    waitFor("the screen turned", 20) { runCatching { scenario.state }.getOrNull() == Lifecycle.State.RESUMED }
-                    j.awaitAny("space_bar", "space_rail", timeoutMs = 20_000)
-                    scenario.onActivity { it.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED }
-                    j.awaitAny("space_bar", "space_rail", timeoutMs = 20_000)
+                    // Wait for the new activity in the new orientation, not the old one still on screen.
+                    for ((orientation, wanted) in listOf(
+                        ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE to Configuration.ORIENTATION_LANDSCAPE,
+                        ActivityInfo.SCREEN_ORIENTATION_PORTRAIT to Configuration.ORIENTATION_PORTRAIT,
+                    )) {
+                        val old = activityOf(scenario)
+                        scenario.onActivity { it.requestedOrientation = orientation }
+                        waitFor("the screen turned", 20) {
+                            runCatching { scenario.state }.getOrNull() == Lifecycle.State.RESUMED &&
+                                activityOf(scenario).let { it !== old && it.resources.configuration.orientation == wanted }
+                        }
+                        j.awaitAny("space_bar", "space_rail", timeoutMs = 20_000)
+                    }
+                    assertTrue("the music plays on after the rotation", NativeEngine.currentStep() >= 0)
                 }
                 // A lazy list on screen (« Mes projets », prefetching) when the activity goes.
                 j.tap("top_projects")
@@ -97,7 +118,10 @@ class ClosingWhilePlayingTest {
                 compose.waitForIdle()
                 log("closing round $round while playing (step ${NativeEngine.currentStep()})")
             } // close(): the activity is destroyed with the music on.
-            waitFor("the audio stream after close $round", 10) { NativeEngine.streamInfo().let { !it.nonFinite } }
+            // The engine lived through the close: its stream still runs and its callbacks go on.
+            val before = NativeEngine.streamInfo()
+            assertTrue("the audio stream runs after close $round", before.running && !before.nonFinite)
+            waitFor("the audio callbacks after close $round", 10) { NativeEngine.streamInfo().callbacks > before.callbacks }
         }
     }
 }

@@ -280,6 +280,16 @@ class Batch(unittest.TestCase):
         self.assertIn("comparaison sautée", err)
         self.assertEqual(code, 0, err)
 
+    def test_without_a_ledger_line_the_previous_portal_trace_is_the_batch_before(self):
+        # EC-23: the ledger stayed empty (nobody ran --ouvre), so every batch said « avant ? » and nothing was compared.
+        os.remove(self.path("scripts/bench/portail-paquets.tsv"))
+        self.trace("2026-11-13-tour-6-b", "b", 12)
+        code, out, err = self.run_it()
+        self.assertIn("juge 12 (avant 8)", out, err)
+        self.assertIn("trace du portail d'avant", err)
+        self.assertNotIn("comparaison sautée", err)
+        self.assertNotEqual(code, 0, "a judge that rose since the previous trace is not green")
+
     def test_the_count_before_is_the_previous_batch_s_not_this_batch_s(self):
         self.ledger([("1", "aaaaaaa", "400", "8", "2026-11-12"), ("2", "bbbbbbb", "411", "3", "2026-11-13")])
         code, out, err = self.run_it()

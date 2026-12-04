@@ -7987,8 +7987,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      * A song the assistant made ([Project.livePadsPending]): each track's loop of the scene where it
      * plays fullest, the riser's impact and the whole scene go onto the free live pads
      * ([com.pocketstudio.model.LivePadPlan]), rendered offline from the song as written, one by one
-     * on a private engine (as « Rééchantillonner » records the song). One quiet step at the end (an
-     * « Annuler » of the user's own edits never meets it); pads already set stay. Interrupted (the
+     * on a private engine (as « Rééchantillonner » records the song). One quiet change at the end, put in every
+     * undo and redo step (an « Annuler » never meets it nor takes the pads off); pads already set stay. Interrupted (the
      * project closed), it starts over next time; failed, the pads stay empty and it is not tried again.
      */
     private fun fillLivePads() {
@@ -8039,7 +8039,9 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             } catch (e: OutOfMemoryError) {
                 AppLog.add("Pads live du morceau : mémoire insuffisante")
             }
-            session.editQuietly { q ->
+            // In every undo and redo step too: an « Annuler » of an edit made while they were rendered keeps
+            // the pads (else they came off, and were rendered again at the next opening).
+            session.editEverywhere { q ->
                 var live = q.live
                 var next = 0
                 for (clip in made) {

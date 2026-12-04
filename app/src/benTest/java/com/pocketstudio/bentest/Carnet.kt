@@ -11,10 +11,15 @@ import java.io.FileOutputStream
 class Carnet(val file: File, private val clock: () -> Long = System::currentTimeMillis) {
     data class Ligne(val atMs: Long, val kind: String, val step: String, val text: String)
 
+    /** The step running now ([Passage] sets it): a line written with no step's name during it carries this one (v18-9). */
+    @Volatile
+    var etape: String? = null
+
     @Synchronized
     fun add(kind: String, step: String, text: String = "") {
         file.parentFile?.mkdirs()
-        val line = listOf(clock().toString(), kind, step, text).joinToString("\t") { escape(it) } + "\n"
+        val named = if (step.isEmpty() && kind != PARTIE && kind != FINI) etape ?: step else step
+        val line = listOf(clock().toString(), kind, named, text).joinToString("\t") { escape(it) } + "\n"
         FileOutputStream(file, true).use { out ->
             out.write(line.toByteArray(Charsets.UTF_8))
             // On the disk before the next move: the step that crashes the app is the one the logbook names.
@@ -190,17 +195,35 @@ class Passage(
     fun run(onStep: (Etape) -> Unit = {}) {
         recover()
         val todo = remaining().let { if (partie > 0) it.take(place()) else it }
+        try {
+            runSteps(todo, onStep)
+        } finally {
+            carnet.etape = null
+        }
+        val rest = remaining().size
+        if (partie > 0 && rest > 0) {
+            val k = carnet.lines().count { it.kind == Carnet.PARTIE && it.text == Carnet.PARTIE_DEBUT }
+            carnet.add(Carnet.PARTIE, "", "fin $k/${k + (rest + partie - 1) / partie}")
+            return
+        }
+        if (!finished()) carnet.add(Carnet.FINI, "")
+    }
+
+    /** The steps of one go, each named in the logbook while it runs ([Carnet.etape]). */
+    private fun runSteps(todo: List<Etape>, onStep: (Etape) -> Unit) {
         for (e in todo) {
             val before = carnet.lines()
             if (e.name in Reprise.aRejouer(before, listOf(e.name))) carnet.add(Carnet.NOTE, e.name, Reprise.REJOUEE_ROBOT)
             // v18 (W2, W3): the robot's clean-up before each test, back to a known screen after a failure; never stops the run.
             // Before [onStep], so it never eats the test's own time.
+            carnet.etape = e.name
             runCatching { avant(e, Reprise.precedentRate(before)) }
             onStep(e)
             carnet.add(Carnet.DEBUT, e.name)
             val start = clock()
             val deadline = start + e.maxMs
             val result = runCatching { e.work(deadline) }
+            carnet.etape = null
             val took = clock() - start
             val skewed = carnet.lines().let { l -> l.drop(l.indexOfLast { it.step == e.name && it.kind == Carnet.DEBUT }.coerceAtLeast(0)) }.any { it.step == e.name && it.kind == Carnet.FAUSSE }
             result.fold(
@@ -217,13 +240,6 @@ class Passage(
                 carnet.add(Carnet.NOTE, e.name, "Test ${numero(e)} sur $total : ${if (failed) "raté" else "réussi"}")
             }
         }
-        val rest = remaining().size
-        if (partie > 0 && rest > 0) {
-            val k = carnet.lines().count { it.kind == Carnet.PARTIE && it.text == Carnet.PARTIE_DEBUT }
-            carnet.add(Carnet.PARTIE, "", "fin $k/${k + (rest + partie - 1) / partie}")
-            return
-        }
-        if (!finished()) carnet.add(Carnet.FINI, "")
     }
 
     /** Opens a part when none is open and says how many tests it still has room for. */

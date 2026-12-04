@@ -753,8 +753,26 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         syncEngine()
     }
 
+    /** The mix version last sent to the engine (-1: none yet). */
+    private var mixVersionInEngine = -1
+
+    /** Tests: how many times a new mix version started the live loudness estimate over. */
+    internal var loudnessResetsForTest = 0
+
+    /**
+     * L26 (REV-147 m13): another mix version is other music for the live target (the Drop mode's « settled »
+     * level): its estimate starts over, as with another project. True when the version changed (the caller resets).
+     */
+    private fun mixVersionSent(version: Int): Boolean {
+        val changed = mixVersionInEngine >= 0 && version != mixVersionInEngine
+        if (changed) loudnessResetsForTest++
+        mixVersionInEngine = version
+        return changed
+    }
+
     /** Sends the whole project to the engine, e.g. after the audio stream (re)started. */
     fun syncEngine(p: Project = project.value) {
+        val newMix = mixVersionSent(p.mixVersion)
         if (!NativeEngine.isAvailable) return
         val dropped = NativeEngine.droppedCommands
         NativeEngine.setStaging(false)  // whatever happened before, edits go to the playing scene
@@ -764,6 +782,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         NativeEngine.setKitVersion(p.kitVersion)
         NativeEngine.setSoundVersion(p.soundVersion)
         NativeEngine.setMixVersion(p.mixVersion)
+        // After the new version is in the queue: no block of the old mix feeds the fresh estimate.
+        if (newMix) NativeEngine.resetLoudnessEstimate()
         pushPadVoices(p)
         NativeEngine.setDrumSeed(p.drumSeed)
         pushDrumPattern(p.drums)
@@ -2139,8 +2159,23 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     fun placeOnPad(pcm: Pcm, name: String, oneShot: Boolean = false): Boolean {
         if (_sampleTask.value is SampleTask.Busy || _sampleTask.value is SampleTask.Recording) return false
         // A library one-shot loses its silent tail; a loop or a phrase keeps its length.
-        sampleJob(tr("Pose du son sur le pad %d…", _transport.value.selectedPad + 1)) { padSamples.add(if (oneShot) pcm.withoutTail() else pcm, name) }
+        val lane = _transport.value.selectedPad
+        val own = nameOfItsOwn(name, lane)
+        sampleJob(tr("Pose du son sur le pad %d…", lane + 1)) { padSamples.add(if (oneShot) pcm.withoutTail() else pcm, own) }
         return true
+    }
+
+    /**
+     * L26 AC-6: a sound shown like another pad (« Kick 2 » from the library while pad 1 is « Kick 2 ») would make
+     * two pads with one name; it gets the pad's number (« Kick 2 (pad 5) »). A free name is kept as it is.
+     */
+    private fun nameOfItsOwn(name: String, lane: Int): String {
+        val p = project.value
+        val others = p.drums.lanes.indices.filter { it != lane }.map { padName(p, it) }.toSet()
+        if (com.pocketstudio.model.DefaultNames.shownOnPad(name) !in others) return name
+        // PadSamples keeps 40 characters: the pad's number is never the part cut.
+        val suffix = " (pad ${lane + 1})"
+        return name.take(40 - suffix.length) + suffix
     }
 
     /** On the first free live pad, its length in beats fitted to the tempo. */
@@ -3285,9 +3320,53 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     /**
      * Lot RESTES, R1 (C11): the part last chosen in « Jouer depuis… » (-1: none). « ▶ le morceau » starts there, else
-     * from bar 1; where the song stopped or a part looped is not a choice.
+     * from bar 1; where the song stopped or a part looped is not a choice. L26 (LOT-RESTES-1): it is the part, not the
+     * place: a part removed or moved before it, an Annuler, keep it; the chosen part removed: bar 1 again.
      */
-    private var playFromChosen = -1
+    private var playFromChosen: Int
+        get() = chosenPartIn(project.value.song) ?: -1
+        set(value) {
+            chosenPartFor.clear()
+            chosenPartLast = null
+            if (value >= 0) recordChosenPart(project.value.song, value)
+        }
+
+    /** The chosen part's place for each version of the song it was followed through (null: none). */
+    private val chosenPartFor = object : LinkedHashMap<List<SongPart>, Int?>() {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<List<SongPart>, Int?>?) = size > 256
+    }
+    private var chosenPartLast: List<SongPart>? = null
+
+    private fun recordChosenPart(song: List<SongPart>, k: Int?) {
+        chosenPartFor[song] = k
+        chosenPartLast = song
+    }
+
+    /**
+     * The chosen part's place in [song] (null: none). A known version: its place. Otherwise, from the last one known:
+     * the same part at the same place, else the one place holding that same part, else (changed in place, as many
+     * parts) the same place, else none.
+     */
+    private fun chosenPartIn(song: List<SongPart>): Int? {
+        if (chosenPartFor.containsKey(song)) return chosenPartFor[song]?.takeIf { it in song.indices }
+        val last = chosenPartLast ?: return null
+        val k = chosenPartFor[last]?.takeIf { it in last.indices } ?: return null
+        val part = last[k]
+        val place = when {
+            song.getOrNull(k) == part -> k
+            song.count { it == part } == 1 -> song.indexOf(part)
+            song.size == last.size -> k
+            else -> null
+        }
+        recordChosenPart(song, place)
+        return place
+    }
+
+    /** A song edit ([before] → the song now, [map]: a place in [before] to its place now): the chosen part follows. */
+    private fun followChosenPart(before: List<SongPart>, map: (Int) -> Int?) {
+        val k = chosenPartIn(before) ?: return
+        recordChosenPart(project.value.song, map(k)?.takeIf { it in project.value.song.indices })
+    }
 
     /** [playFrom] if it is still a part of the song (parts removed since: the start). */
     private fun playFromNow(): Int = _playFrom.value.takeIf { it in project.value.song.indices } ?: 0
@@ -3441,15 +3520,21 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      */
     fun moveScene(from: Int, to: Int, replace: Boolean = false) {
         if (from == to || from !in project.value.allScenes.indices || to !in 0 until Scene.MAX) return
-        // A take records into its scene's slot (as for Annuler, the take ends first).
-        if (_recording.value || _audioRecording.value != null || _takeSaving.value) {
+        // A take records into its scene's slot (as for Annuler, the take ends first). A Live take
+        // names its launches by scene: moved in the middle, it would write the wrong music (REV-114).
+        val liveTake = _take.value.let { it.running || it is com.pocketstudio.app.live.TakeUi.Writing }
+        if (_recording.value || _audioRecording.value != null || _takeSaving.value || liveTake) {
             _notice.value = tr("Arrête d'abord l'enregistrement pour déplacer une partie.")
             return
         }
         val move = SceneMove(from, to, replace)
         val heard = sceneHeard()?.let(move::forward)
         followSceneMove(move::forward)
-        session.edit(tag = move) { it.moveScene(from, to, replace) }
+        // REV-216: a brick's Remix passage goes with it (the one of a brick replaced goes; Annuler brings it back).
+        session.edit(tag = move) { p ->
+            val cells = p.remix.cells.filter { !(replace && it.scene == to) }.map { it.copy(scene = move.forward(it.scene)) }
+            p.moveScene(from, to, replace).let { it.copy(remix = it.remix.copy(cells = cells.sortedBy { c -> c.scene })) }
+        }
         // The engine gets the scenes as they are now, and the waiting one is sent again (the song
         // keeps its order and the part chosen to come next; outside the song, as after Annuler).
         if (heard != null && _sessionUi.value.songIndex >= 0) {
@@ -3700,6 +3785,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      * part without a word.
      */
     private fun followExportPart(before: List<SongPart>, map: (Int) -> Int?) {
+        followChosenPart(before, map)
         if (_export.value.pro.part == null) return
         val k = exportPartIn(before) ?: return  // already the whole song (an unknown version)
         recordExportPart(project.value.song, map(k)?.takeIf { it in project.value.song.indices })
@@ -5240,6 +5326,10 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     /** Tests (no engine): the transport step the take's clock reads. */
     internal var takeClockForTest = -1
 
+    /** Tests: what the phone's notification was last told (REC, its chronometer). */
+    internal var playbackShownForTest = PlaybackStatus()
+        private set
+
     /** Transport steps since play (-1 stopped or counting in). */
     private fun takeClock(): Int = if (NativeEngine.isAvailable) NativeEngine.transportStep() else takeClockForTest
 
@@ -6298,6 +6388,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         playRatio = playRatioNow
         pushRemixStart(p)
         if (loaded != null && ratio != 1.0 && fitted == null) stretchStems(loaded, p.remix.setId!!, ratio)
+        if (loaded != null && _stemOverview.value == null) readOverview(loaded)
         if (ratio == 1.0 && (stretched != null || remixStretchJob?.isActive == true)) dropStretched()
         p.remix.stems.forEachIndexed { i, m ->
             NativeEngine.setStemParam(i, 0, m.volume)
@@ -6397,10 +6488,28 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             if (wanted.seconds <= 0) session.editQuietly { p -> if (p.remix.setId == id) p.copy(remix = p.remix.copy(seconds = remixSeconds.value)) else p }
             pushRemix()
             old?.close()  // the engine keeps its own reference until it lets go
-            _stemOverview.value = withContext(Dispatchers.Default) {
+            readOverview(loaded)
+            AppLog.add("Remix : « ${wanted.name} » chargé (${loaded.frames / OfflineExport.SAMPLE_RATE} s)")
+        }
+    }
+
+    private var overviewJob: kotlinx.coroutines.Job? = null
+    private var overviewFor: NativeStems? = null
+
+    /**
+     * The four waveforms of [loaded] (worker thread). REV-224: a read gone wrong leaves them null,
+     * and the next touch on the remix ([pushRemix]) reads them again, never null for good.
+     */
+    private fun readOverview(loaded: NativeStems) {
+        if (overviewJob?.isActive == true && overviewFor === loaded) return
+        overviewJob?.cancel()
+        overviewFor = loaded
+        overviewJob = viewModelScope.launch {
+            val read = withContext(Dispatchers.Default) {
                 runCatching { StemOverview(List(4) { loaded.peaks(it, OVERVIEW_BUCKETS) }, loaded.frames) }.getOrNull()
             }
-            AppLog.add("Remix : « ${wanted.name} » chargé (${loaded.frames / OfflineExport.SAMPLE_RATE} s)")
+            // Still the song loaded (not one let go meanwhile).
+            if (stems === loaded) _stemOverview.value = read
         }
     }
 
@@ -7361,8 +7470,19 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /**
-     * « Kit ▾ »: kit [id] (see [kitChoices]) on the 16 pads, the whole kit replaced (the pads'
-     * own sounds too), one undo step. A kit built in is the engine's voices; the others are sounds
+     * A sound a kit put on pad [lane] (« <kit> · <that pad's name> », [com.pocketstudio.model.DefaultNames.kitPad]),
+     * not one the user recorded, imported, cut or took from the library (« Kick », « Ma voix · Kick » on pad 3):
+     * another kit replaces it.
+     */
+    private fun isKitSound(sample: com.pocketstudio.model.PadSample?, lane: Int): Boolean {
+        val name = sample?.name ?: return false
+        val pad = com.pocketstudio.model.DefaultNames.KIT_PADS.getOrNull(lane) ?: return false
+        return name.contains(" · ") && name.substringAfterLast(" · ") == pad
+    }
+
+    /**
+     * « Kit ▾ »: kit [id] (see [kitChoices]) on the 16 pads, the whole kit replaced (a built-in kit
+     * keeps the user's own sounds: L26, REV-147 m14), one undo step. A kit built in is the engine's voices; the others are sounds
      * prepared first (the busy line under the pads says so).
      */
     fun chooseKit(id: String) {
@@ -7372,9 +7492,11 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             "builtin" -> {
                 val version = rest.toIntOrNull()?.coerceIn(Project.KIT_V1, Project.KIT_V3) ?: return
                 // The kit's kicks replace the studio kicks; the 808 and the rumble (the song's bass) stay.
+                // L26 (REV-147 m14): an earlier kit's sounds give way; the user's own sounds stay on their pads.
                 session.edit { p ->
                     p.copy(
-                        kitVersion = version, drums = p.drums.copy(lanes = p.drums.lanes.map { it.copy(sample = null) }),
+                        kitVersion = version,
+                        drums = p.drums.copy(lanes = p.drums.lanes.mapIndexed { lane, it -> if (isKitSound(it.sample, lane)) it.copy(sample = null) else it }),
                         padVoices = p.padVoices.filterValues { !it.isKick },
                     )
                 }
@@ -8909,15 +9031,34 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         recordDepth = session.undoDepth
         heldNotes.clear()
         if (!_transport.value.playing) beforeSwap = null
+        val countIn = com.pocketstudio.app.settings.SettingsStore.state.value.recordCountIn
+        val countsIn = !_transport.value.playing && countIn > 0 && (NativeEngine.isAvailable || liveCountInForTest)
         _recording.value = true
+        if (!countsIn) _liveTaking.value = true
         AppLog.add("Enregistrement en direct")
         if (!_transport.value.playing) {
             _transport.value = _transport.value.copy(playing = true)
             if (NativeEngine.isAvailable) {
                 applySongCurves(project.value, project.value.scene)
-                enginePlay(com.pocketstudio.app.settings.SettingsStore.state.value.recordCountIn, aloneSongStep())
+                enginePlay(countIn, aloneSongStep())
             }
+            if (countsIn) watchLiveCountIn()
             PlaybackService.start(getApplication())
+        }
+    }
+
+    /** REV-66: the live take really records (a take started stopped counts in first: its chronometer waits). */
+    private val _liveTaking = MutableStateFlow(false)
+    private var liveCountInJob: kotlinx.coroutines.Job? = null
+    /** Tests: without the engine, [takeClockForTest] plays its count-in. */
+    internal var liveCountInForTest = false
+
+    private fun watchLiveCountIn() {
+        liveCountInJob?.cancel()
+        liveCountInJob = viewModelScope.launch {
+            // The transport counts in below step 0 (the engine takes the ▶ within a buffer).
+            do kotlinx.coroutines.delay(20) while (_recording.value && takeClock() < 0)
+            if (_recording.value) _liveTaking.value = true
         }
     }
 
@@ -8938,6 +9079,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         heldNotes.keys.toList().forEach { writeNoteOff(it) }
         if (takeSpreads) spreadMelody()
         _recording.value = false
+        liveCountInJob?.cancel()
+        _liveTaking.value = false
         val before = recordBefore
         before?.let { followTakeNotes(it) }
         before?.let { session.commitQuietEdits(it, recordDepth) }
@@ -10117,11 +10260,16 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                 _recording,
                 // null: no take; false: the microphone opens or counts in; true: it records.
                 _audioRecording.map { it?.let { take -> !take.waiting } }.distinctUntilChanged(),
-            ) { song, live, take -> Triple(song, live, take) }.collect { (song, live, take) ->
-                val recording = live || take != null
-                // The chronometer starts with what is really recorded, as the take's own time does.
+                _liveTaking,
+            ) { song, live, take, taking -> Triple(song, taking, take) to (live || take != null) }.collect { (state, recording) ->
+                val (song, live, take) = state
+                // The chronometer starts with what is really recorded, as the take's own time does
+                // (a live take started stopped: after its count-in, REV-66).
                 if (!recording) since = 0L else if (since == 0L && (live || take == true)) since = System.currentTimeMillis()
-                PlaybackService.update(PlaybackStatus(song.first, song.second, recording, since, microphone = take != null))
+                PlaybackStatus(song.first, song.second, recording, since, microphone = take != null).let {
+                    playbackShownForTest = it
+                    PlaybackService.update(it)
+                }
             }
         }
         viewModelScope.launch {
@@ -10253,6 +10401,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     fun addPadLayer(lane: Int, pcm: Pcm, name: String): Boolean {
         val own = project.value.drums.lanes.getOrNull(lane)?.sample ?: return false
         if (own.layers.size >= PadLayer.MAX) return false
+        // LOT-AUDIT-3-1: fitted to the tempo, the pad plays its fitted copy only: a layer would never be heard.
+        if (own.fitBeats > 0) return false
         if (_sampleTask.value is SampleTask.Busy || _sampleTask.value is SampleTask.Recording) return false
         sampleJob(tr("Pose du son sur le pad %d…", lane + 1), lane = lane, place = { p, added ->
             val base = p.drums.lanes.getOrNull(lane)?.sample
@@ -11025,7 +11175,10 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      */
     @Volatile private var courseStyle: String? = null
 
-    /** The course style the loudness target follows (tests). */
+    /** The course style the loudness target follows (the share sheet says its target). */
+    val courseStyleNow: String? get() = courseStyle
+
+    /** The course style the loudness target follows (tests; the share sheet moves to [courseStyleNow]). */
     internal val courseStyleForTest: String? get() = courseStyle
 
     /** The target [p] is brought to here: its own, or its course's when it has no style (lot RESTES, R2). */
@@ -11789,7 +11942,17 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                                     AppLog.add("M4A : crête décodée trop haute, ${checked.renders} rendu(s), ${checked.encodings} encodage(s), limiteur à " +
                                         "${"%.1f".format(checked.ceiling)} dBTP, gain ${"%.2f".format(checked.gain)}")
                                 }
-                                if (solo == null) decodedPeak = checked.decodedPeakDb
+                                if (solo == null) {
+                                    decodedPeak = checked.decodedPeakDb
+                                    // LOT-COMPO-SORTIE-2: encoded lower, the file is quieter than the mix measured: every
+                                    // reading said (card, « Mesures pro », the report beside it) is the file's.
+                                    if (checked.gain < 1f) {
+                                        loudness = m4aShownLufs(loudness, checked.gain)
+                                        proReport = m4aShownReport(proReport, checked.gain)
+                                        report = m4aShownReport(report, checked.gain)
+                                        truePeak = truePeak?.let { m4aShownLufs(it, checked.gain) }
+                                    }
+                                }
                             } catch (e: Exception) {
                                 // A file half written is never shared.
                                 packed.delete()
@@ -12178,6 +12341,23 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 }
 
 /** A pan as the journal says it, in French whatever the app's language (the report is read in French). */
+/**
+ * LOT-COMPO-SORTIE-2: the loudness an M4A says, [lufs] of the mix measured before encoding, moved by the
+ * [gain] the M4A guard encoded it at (1: unchanged; lower: the file is that much quieter).
+ */
+internal fun m4aShownLufs(lufs: Double?, gain: Float): Double? =
+    if (lufs == null || gain >= 1f || gain <= 0f) lufs else lufs + 20.0 * kotlin.math.log10(gain.toDouble())
+
+/** LOT-COMPO-SORTIE-2: the readings of [r] moved by the M4A guard's [gain] (levels, not ranges nor correlation). */
+internal fun m4aShownReport(r: com.pocketstudio.engine.ExportReport?, gain: Float): com.pocketstudio.engine.ExportReport? {
+    if (r == null || gain >= 1f || gain <= 0f) return r
+    val db = 20.0 * kotlin.math.log10(gain.toDouble())
+    return r.copy(
+        lufs = r.lufs?.plus(db), truePeakDb = r.truePeakDb + db, loudLufs = r.loudLufs?.plus(db),
+        maxMomentary = r.maxMomentary?.plus(db), maxShortTerm = r.maxShortTerm?.plus(db), monoLufs = r.monoLufs?.plus(db),
+    )
+}
+
 internal fun journalPan(pan: Float): String = when {
     pan < -0.05f -> "G ${(-pan * 100).roundToInt()}"
     pan > 0.05f -> "D ${(pan * 100).roundToInt()}"

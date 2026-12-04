@@ -1826,3 +1826,4 @@
 - 2026-12-04 · L15 a coûté 4,36 $ (moteur, JNI) : lots moteur gardés à 10 défauts au plus. Retour arrière : rouvrir un lot.
 - 2026-12-04 · L09 (texte seul) a coûté 5,63 $ : la lecture du code pour remplir la carte coûte ; les prochains lots de notes restent à 7 défauts. Retour arrière : rouvrir un lot.
 - 2026-12-04 · mx2 rouge pour une traduction manquante : le chef ajoute lui-même les 14 traductions d'une seule phrase (texte seul, test ciblé vert) au lieu d'ouvrir une 4e discussion. Retour arrière : ouvrir un correcteur.
+- 2026-12-04 : T14-TUTO-1 a coûté 18,03 $ (> 2 $) : lot tuto à 15 défauts et robot complet ; T14-TUTO-2 reçoit une cible de 8 $ et une consigne de lecture étroite. Retour arrière : lots tuto plus petits si ça recommence.

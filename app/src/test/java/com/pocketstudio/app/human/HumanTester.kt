@@ -123,6 +123,19 @@ abstract class HumanTester(private val seat: String) {
         output.put(input.duplicate().also { it.limit(it.position() + n) })
         input.position(input.position() + n)
     }
+    /**
+     * Lot RESTES, R4 (B7): the AAC encoder's pass-through, which also keeps the format the app asked for: the M4A a seat
+     * shares holds the raw samples (the shadow muxer writes them as they come), rebuilt from it into a file that plays.
+     */
+    private var aacRate = 48_000
+    private var aacChannels = 2
+    private val aacPassThrough = object : ShadowMediaCodec.CodecConfig.Codec {
+        override fun process(input: java.nio.ByteBuffer, output: java.nio.ByteBuffer) = passThrough.process(input, output)
+        override fun onConfigured(format: MediaFormat, surface: android.view.Surface?, crypto: android.media.MediaCrypto?, flags: Int) {
+            runCatching { aacRate = format.getInteger(MediaFormat.KEY_SAMPLE_RATE) }
+            runCatching { aacChannels = format.getInteger(MediaFormat.KEY_CHANNEL_COUNT) }
+        }
+    }
     // Lot « tuto 4 » (É0): the play head moves as on a phone, and « Partager » exports.
     private val playhead = BenchPlayhead()
     private var lastVm: RhythmViewModel? = null
@@ -642,7 +655,7 @@ abstract class HumanTester(private val seat: String) {
         freshInstall(options)
         TutoTestHooks.player = ears
         // The phone's AAC encoder (« Partager » in M4A): the shadow codec copies the sound through.
-        ShadowMediaCodec.addEncoder(MediaFormat.MIMETYPE_AUDIO_AAC, ShadowMediaCodec.CodecConfig(16 * 1024, 16 * 1024, passThrough))
+        ShadowMediaCodec.addEncoder(MediaFormat.MIMETYPE_AUDIO_AAC, ShadowMediaCodec.CodecConfig(16 * 1024, 16 * 1024, aacPassThrough))
         // Round 1 (lot banc): the phone's video encoder too (« Créer la vidéo », 720 x 1280 pictures in YUV 4:2:0).
         ShadowMediaCodec.addEncoder(MediaFormat.MIMETYPE_VIDEO_AVC, ShadowMediaCodec.CodecConfig(720 * 1280 * 3 / 2, 720 * 1280 * 3 / 2, passThrough))
         // The Remix: a phone like the owner's (8 GB, enough free), the model from a local server.
@@ -747,6 +760,8 @@ abstract class HumanTester(private val seat: String) {
         v?.let { if (it.guideRenderForTest == null) it.guideRenderForTest = { _, _ -> FloatArray(OfflineExport.SAMPLE_RATE * 8) { k -> 0.3f * kotlin.math.sin(k * 0.05f) } to FloatArray(2) } }
         // Tour 9, D17: the tutorial's kit, downloaded in the middle of a wait, decoded as on a phone ([BenchFlac.readable]).
         v?.let { if (it.tutoKitDecodeForTest == null) it.tutoKitDecodeForTest = flac::readable }
+        // Lot RESTES, R3 (B4): the acid draw seeded by the seat, so a replay makes exactly the same song.
+        v?.let { if (it.acidRandomForTest == null) it.acidRandomForTest = kotlin.random.Random(seat.hashCode().toLong() * 1_000_003L + 303) }
         // The built-in sounds as the phone's engine renders them (Robolectric has none: « Ce son n'a pas pu être lu »).
         runCatching {
             scenario?.onActivity { a ->
@@ -2188,7 +2203,11 @@ abstract class HumanTester(private val seat: String) {
         shared += name
         val dir = seatDir ?: return
         File(dir, "journal.txt").appendText("#$turnNow PARTAGE $name\n")
-        sharedFile(name)?.copyTo(File(dir, "etat/partage/$name"), overwrite = true)
+        val kept = sharedFile(name)?.copyTo(File(dir, "etat/partage/$name"), overwrite = true) ?: return
+        // Lot RESTES, R4 (B7): the shared M4A opens and plays (scripts/bench/m4a_check.py --readable).
+        if (kept.extension.equals("m4a", ignoreCase = true) && !readableM4a(kept, aacRate, aacChannels)) {
+            File(dir, "journal.txt").appendText("#$turnNow PARTAGE $name : M4A non refait (ffmpeg absent ou en échec), le son est dans ${kept.nameWithoutExtension}.wav\n")
+        }
     }
 
     /** The file Android's share menu was given, by its name (the app's cache, files or external files). */
@@ -2491,6 +2510,43 @@ abstract class HumanTester(private val seat: String) {
     }.getOrElse { "inside? ${it.message}" }
 
     companion object {
+        /**
+         * Lot RESTES, R4 (B7): [file], an M4A the bench made (the shadow codec copies the app's 16-bit little-endian
+         * samples, the shadow muxer writes them one after the other: no container, no AAC), made into a real one with
+         * ffmpeg's AAC (256 kbit/s, as the app). Without ffmpeg: a WAV of the same samples next to it, and false.
+         */
+        internal fun readableM4a(file: File, rate: Int, channels: Int): Boolean {
+            val raw = File(file.parentFile, file.name + ".raw")
+            if (!file.renameTo(raw)) {
+                writeWav(file, File(file.parentFile, file.nameWithoutExtension + ".wav"), rate, channels)
+                file.delete()
+                return false
+            }
+            val made = runCatching {
+                val p = ProcessBuilder("ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", "$rate", "-ac", "$channels", "-i", raw.path,
+                    "-c:a", "aac", "-b:a", "256k", file.path).redirectErrorStream(true).start()
+                p.inputStream.readBytes()
+                p.waitFor(120, java.util.concurrent.TimeUnit.SECONDS) && p.exitValue() == 0 && file.length() > 0
+            }.getOrDefault(false)
+            if (!made) {
+                file.delete()
+                writeWav(raw, File(file.parentFile, file.nameWithoutExtension + ".wav"), rate, channels)
+            }
+            raw.delete()
+            return made
+        }
+
+        /** [raw]'s 16-bit little-endian samples in a WAV ([readableM4a] without ffmpeg). */
+        private fun writeWav(raw: File, out: File, rate: Int, channels: Int) {
+            val data = raw.readBytes()
+            val head = java.nio.ByteBuffer.allocate(44).order(java.nio.ByteOrder.LITTLE_ENDIAN)
+            head.put("RIFF".toByteArray()).putInt(36 + data.size).put("WAVE".toByteArray())
+            head.put("fmt ".toByteArray()).putInt(16).putShort(1).putShort(channels.toShort()).putInt(rate)
+                .putInt(rate * channels * 2).putShort((channels * 2).toShort()).putShort(16)
+            head.put("data".toByteArray()).putInt(data.size)
+            out.outputStream().use { it.write(head.array()); it.write(data) }
+        }
+
         /** Real time « Mes projets » is waited for at least while it still reads its list ([waitWhileListLoads]). */
         internal const val LIST_WAIT_REAL_MS = 60_000L
 

@@ -82,9 +82,9 @@ fun ModeStep(choose: (simple: Boolean) -> Unit, back: () -> Unit, tuto: Boolean 
             Column(
                 Modifier.fillMaxSize().verticalScroll(rememberScrollState()).heightIn(min = screen)
                     .padding(horizontal = 12.dp, vertical = 8.dp),
-                // Tour 11, R204: on a wide screen (tablet) the room the picture cannot fill is shared above the title
-                // and below the cards, the whole step in the middle, never a dark band inside it.
-                verticalArrangement = if (wide) Arrangement.spacedBy(12.dp, Alignment.CenterVertically) else Arrangement.spacedBy(12.dp),
+                // Tour 11, R204: the room the picture cannot fill is shared above the title and below the cards, the
+                // whole step in the middle, never a dark band inside it (lot TUTO-ECRANS: on a phone too, after « J'apprends »).
+                verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     IconButton(onClick = back, modifier = Modifier.testTag("mode_step_back")) {
@@ -99,7 +99,7 @@ fun ModeStep(choose: (simple: Boolean) -> Unit, back: () -> Unit, tuto: Boolean 
                 )
                 // Tour 7, D1 (grave, owner 2026-11-14): the space the cards leave above them (they stay where a thumb
                 // reaches) was a dark hole that read as « loading »; it shows the two modes' screens, big, instead.
-                ModesPreview(Modifier.weight(1f, fill = !wide).fillMaxWidth())
+                ModesPreview(Modifier.weight(1f, fill = false).fillMaxWidth())
                 ModeCards(mark = last?.let { it to tr("Ton dernier choix") }, tuto = tuto, wide = wide, choose = choose)
             }
         }

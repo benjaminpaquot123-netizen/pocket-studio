@@ -69,5 +69,13 @@
   "dans le triolet": "3連符の中",
   "triolet, %1$d coups sur %2$d cases": "3連符、%2$d マスに %1$d 打",
   "Fin (partie)": "エンディング",
-  "Les pads sonnent, les cases gardent les coups. Appui long : changer le son.": "パッドで鳴らし、マスにヒットを記録。長押し：音を変更。"
+  "Les pads sonnent, les cases gardent les coups. Appui long : changer le son.": "パッドで鳴らし、マスにヒットを記録。長押し：音を変更。",
+  "Un son reste pour qu'elle ne soit pas muette.": "無音にならないよう音を1つ残します。",
+  "Fait : un Couplet ajouté à la fin du morceau": "完了：曲の最後にヴァースを追加しました",
+  "Une mesure de moins": "1小節減らす",
+  "Une mesure de plus": "1小節増やす",
+  "%d bouts": "%d個のかけら",
+  "Voir les bouts": "かけらを表示",
+  "Cacher les bouts": "かけらを隠す",
+  "Ajouter un Couplet": "Aメロを追加"
 }

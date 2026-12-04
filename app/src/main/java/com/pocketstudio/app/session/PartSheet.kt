@@ -70,7 +70,6 @@ import com.pocketstudio.model.fillAtEnd
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.insertSongPart
 import com.pocketstudio.model.isFillPart
-import com.pocketstudio.model.lengthenPart
 import com.pocketstudio.model.partEnergy
 import com.pocketstudio.model.partPlayedTimes
 import com.pocketstudio.model.partSteps
@@ -79,6 +78,12 @@ import com.pocketstudio.model.songStepOf
 import com.pocketstudio.model.variationOfPart
 import com.pocketstudio.model.withEnding
 import com.pocketstudio.model.withPartBars
+import com.pocketstudio.model.addPartBars
+import com.pocketstudio.model.doublePart
+import com.pocketstudio.model.energyKeepsASound
+import com.pocketstudio.model.withCouplet
+import com.pocketstudio.model.PartIntents
+import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.withPartEnergy
 import com.pocketstudio.ui.MonoStyle
 import com.pocketstudio.ui.LinkRow
@@ -98,9 +103,13 @@ sealed interface PartIntent {
     data object FadeOut : PartIntent
     data object Ending : PartIntent
     data class Energy(val level: Int) : PartIntent
-    /** One pass of its scene more (1) or less (-1). */
+    /** C5: one bar more (1) or less (-1). */
     data class Length(val by: Int) : PartIntent
     data class Bars(val bars: Int) : PartIntent
+    /** C5: twice as long (« ×2 »). */
+    data object Double : PartIntent
+    /** C6: a « Couplet » part added at the song's end. */
+    data object Couplet : PartIntent
 }
 
 /** [intent] done on song part [index] of [p] (the project as it is when nothing could be done). */
@@ -114,8 +123,10 @@ fun PartIntent.applyTo(p: Project, index: Int): Project = when (this) {
     PartIntent.FadeOut -> p.fadeOut(index)
     PartIntent.Ending -> p.withEnding()
     is PartIntent.Energy -> p.withPartEnergy(index, level)
-    is PartIntent.Length -> p.lengthenPart(index, by)
+    is PartIntent.Length -> p.addPartBars(index, by)
     is PartIntent.Bars -> p.withPartBars(index, bars)
+    PartIntent.Double -> p.doublePart(index)
+    PartIntent.Couplet -> p.withCouplet()
 }
 
 /**
@@ -143,7 +154,8 @@ fun PartIntent.doneText(title: String): String = when (this) {
     PartIntent.FadeOut -> tr("Fait : fondu de sortie sur %s", title)
     PartIntent.Ending -> tr("Fait : une fin de 4 mesures, le morceau s'arrête là")
     is PartIntent.Energy -> tr("Fait : énergie %1\$d sur %2\$s", level, title)
-    is PartIntent.Length, is PartIntent.Bars -> tr("Fait : nouvelle longueur pour %s", title)
+    is PartIntent.Length, is PartIntent.Bars, PartIntent.Double -> tr("Fait : nouvelle longueur pour %s", title)
+    PartIntent.Couplet -> tr("Fait : un Couplet ajouté à la fin du morceau")
 }
 
 /** Why [intent] changed nothing (no room for a scene, a part or a curve). */
@@ -168,6 +180,8 @@ data class PartSheetUi(
     /** Whole passes of its scene (null: a length of its own, in bars). */
     val repeats: Int? = null,
     val songSize: Int = 1,
+    /** C6: the song has no Couplet yet and room for one (see [com.pocketstudio.model.withCouplet]). */
+    val canAddCouplet: Boolean = false,
 )
 
 /** The sheet of song part [index] of [p] (null: no such part). */
@@ -177,6 +191,7 @@ fun partSheetUi(p: Project, index: Int): PartSheetUi? {
         index = index, title = p.sceneTitle(part.scene), bars = (p.partSteps(part) / p.stepsPerBar).coerceAtLeast(1),
         played = p.partPlayedTimes(index), first = index == 0, energy = p.partEnergy(index),
         endsOnFill = p.isFillPart(part), repeats = if (part.bars == null) part.repeats else null, songSize = p.song.size,
+        canAddCouplet = p.allScenes.none { it.label == PartIntents.COUPLET_LABEL } && p.withCouplet() != p,
     )
 }
 
@@ -201,6 +216,8 @@ fun partChoices(ui: PartSheetUi): List<PartChoice> = buildList {
     add(PartChoice(PartIntent.FadeIn, tr("Fondu d'entrée"), "part_fade_in", Icons.AutoMirrored.Filled.VolumeUp))
     add(PartChoice(PartIntent.FadeOut, tr("Fondu de sortie"), "part_fade_out", Icons.AutoMirrored.Filled.VolumeDown))
     add(PartChoice(PartIntent.Ending, tr("Ajouter une fin"), "part_ending", Icons.Filled.Flag, enabled = ui.songSize < SongPart.MAX_PARTS))
+    // C6: a Couplet in one touch, at the end of the song (made from its main part), when it has none.
+    if (ui.canAddCouplet) add(PartChoice(PartIntent.Couplet, tr("Ajouter un Couplet"), "part_couplet", Icons.Filled.Add, inMenu = false))
 }
 
 /** The part's other actions (the Morceau list's: what plays, move, copy, insert, remove); null: none (the timeline has its own). */
@@ -222,8 +239,11 @@ class PartMoreActions(
 fun PartIntent.saidIn(before: Project?, index: Int, ui: PartSheetUi): String? = when {
     this == PartIntent.EditAll -> tr("Fait : %s.", ui.title + " · " + com.pocketstudio.model.i18n.trCount(ui.played, "1 partie", "%d parties")) + " " +
         tr("Les écrans restent sur la partie choisie : tu la modifies pendant que le morceau continue.")
+    // C1: at energy 2 a part that would go silent keeps a sound, and the sheet says so.
+    this is PartIntent.Energy && before != null && applyTo(before, index) != before && before.energyKeepsASound(index, level) ->
+        doneText(ui.title) + " " + tr("Un son reste pour qu'elle ne soit pas muette.")
     before == null || applyTo(before, index) != before -> doneText(ui.title)
-    this is PartIntent.Energy || this is PartIntent.Length || this is PartIntent.Bars -> null
+    this is PartIntent.Energy || this is PartIntent.Length || this is PartIntent.Bars || this == PartIntent.Double -> null
     else -> refusal()
 }
 
@@ -296,15 +316,16 @@ fun PartSheetContent(ui: PartSheetUi, onIntent: (PartIntent) -> Unit, close: () 
                 )
             }
         }
-        // Length: a pass of its scene more or less, or the bars typed.
+        // Length (C5): a bar more or less, twice as long, or the bars typed.
         Text(tr("Longueur"), style = MaterialTheme.typography.titleSmall)
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            IconButton(onClick = { onIntent(PartIntent.Length(-1)) }, enabled = ui.bars > 1 && (ui.repeats == null || ui.repeats > 1), modifier = Modifier.testTag("part_shorter")) {
-                Icon(Icons.Filled.Remove, contentDescription = tr("Raccourcir"))
+            IconButton(onClick = { onIntent(PartIntent.Length(-1)) }, enabled = ui.bars > 1, modifier = Modifier.testTag("part_shorter")) {
+                Icon(Icons.Filled.Remove, contentDescription = tr("Une mesure de moins"))
             }
-            IconButton(onClick = { onIntent(PartIntent.Length(1)) }, enabled = ui.repeats == null || ui.repeats < SongPart.MAX_REPEATS, modifier = Modifier.testTag("part_longer")) {
-                Icon(Icons.Filled.Add, contentDescription = tr("Allonger"))
+            IconButton(onClick = { onIntent(PartIntent.Length(1)) }, enabled = ui.bars < SongPart.MAX_BARS, modifier = Modifier.testTag("part_longer")) {
+                Icon(Icons.Filled.Add, contentDescription = tr("Une mesure de plus"))
             }
+            TextButton(onClick = { onIntent(PartIntent.Double) }, enabled = ui.bars < SongPart.MAX_BARS, modifier = Modifier.testTag("part_double")) { Text("×2") }
             var typed by rememberSaveable(ui.index, ui.bars) { mutableStateOf(ui.bars.toString()) }
             val n = typed.toIntOrNull()?.takeIf { it in 1..SongPart.MAX_BARS }
             // Round 2, n° 26: « 4 » selected at the touch, « 8 » typed gives 8 (not 48).

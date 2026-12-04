@@ -671,6 +671,53 @@ class StarterWizardTest {
         assertEquals(emptySet<P>(), StarterWizard.defaultParts(StarterWizard.style("acid_house")!!))
         for (s in StarterWizard.STYLES) assertEquals(s.name, s.melody.parts, StarterWizard.defaultParts(s))
     }
+
+    /** C2 « Un morceau Rétro techno de l'assistant fait entendre sa ligne Acid au moins dans les grooves et les drops. » */
+    @Test
+    fun aRetroTechnoSongPlaysItsAcidLineInTheGroovesAndDrops() {
+        val style = StarterWizard.style("retro_techno")!!
+        assertTrue(style.melody.acid != null)
+        val lines = style.lines.associate { it.role to null as PadSample? }
+        for (parts in listOf(StarterWizard.defaultParts(style), P.entries.toSet())) {
+            val p = StarterWizard.build(style, lines, StarterWizard.Mood.Dark, parts.associateWith { StarterWizard.soundsFor(it, style).first() })
+            val labels = p.allScenes.map { it.label }
+            // The Groove builds up layer by layer (its first piece may still be drums alone): each Groove and
+            // Drop section plays the line, its main scene and every Drop piece in full.
+            var checked = 0
+            for (stem in listOf("Groove", "Drop")) {
+                val pieces = p.song.filter { labels.getOrNull(it.scene).orEmpty().substringBefore(' ') == stem }
+                assertTrue("no $stem", pieces.isNotEmpty())
+                checked++
+                assertTrue("$stem plays no acid note", pieces.any { p.partView(it).acid.steps.any { s -> s.gate } })
+                for (part in pieces) {
+                    val label = labels[part.scene]
+                    if (label == stem || stem == "Drop") assertTrue("$label plays no acid note", p.partView(part).acid.steps.any { it.gate })
+                }
+            }
+            assertTrue(checked > 0)
+        }
+    }
+
+    /** C6 « Je peux ajouter une partie Couplet à mon morceau Dubstep. » */
+    @Test
+    fun dubstepACoupletPartIsAddedInOneGesture() {
+        val style = StarterWizard.style("dubstep")!!
+        val lines = style.lines.associate { it.role to null as PadSample? }
+        for (parts in listOf(StarterWizard.defaultParts(style), P.entries.toSet())) {
+            val p = StarterWizard.build(style, lines, StarterWizard.Mood.Dark, parts.associateWith { StarterWizard.soundsFor(it, style).first() })
+            val once = p.withCouplet()
+            assertEquals(p.song.size + 1, once.song.size)
+            val added = once.song[once.songEndPlace() - 1]
+            assertEquals("Couplet", once.sceneLabel(added.scene))
+            assertTrue("the Couplet plays something", once.partHeard(added))
+            // Its drums and its bass, not the whole Drop.
+            assertTrue(once.partView(added).drums.lanes.any { it.hits.isNotEmpty() })
+            // Again: the same Couplet once more, no new scene.
+            val twice = once.withCouplet()
+            assertEquals(once.song.size + 1, twice.song.size)
+            assertEquals(added.scene, twice.song[twice.songEndPlace() - 1].scene)
+        }
+    }
 }
 
 class ChordPadsTest {

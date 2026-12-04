@@ -130,9 +130,35 @@ class HumanLucasBugsTest : HumanTester("lucas-bugs") {
         assertEquals(3, before.size)
         if (centerOf("part_menu_1") == null) tap(centerOf("tab_simple_Morceau"), "the Mon morceau tab")
         tap(reach("part_menu_1"), "⋮ of part 2")
-        tap(centerOf("part_insert_1"), "Insérer après")
+        // The sheet scrolls: « Insérer après » is in its last row, below the screen's edge on a phone (C5, C6 made it longer).
+        tap(reach("part_insert_1", x = 300f), "Insérer après")
         tap(centerOf("pick_scene_2") ?: centerOf("tl_pick_2"), "C")
         assertEquals("nothing inserted", before.take(2) + 2 + before.drop(2), project()!!.song.map { it.scene })
+    }
+
+    /**
+     * The emulator's JourneyTest (Journey.openPartSheet, Structure › Parties › ⋮) on a piece of a folded part: a
+     * « Drop » then its « Drop 2 » show as one row (C4), the sheet of the second piece still opens.
+     */
+    @Test
+    fun theJourneyOpensTheSheetOfAPieceOfAFoldedPart() {
+        begin()
+        tap(centerOfText("Partir de zéro"), "Partir de zéro")
+        tap(centerOf("mode_card_pro"), "Pro")
+        act("attends 2")
+        val vm = rhythm()!!
+        vm.toggleHit(0, 0)
+        vm.newScene()
+        vm.toggleHit(0, 4)
+        vm.renameScene(0, "Drop")
+        vm.renameScene(1, "Drop 2")
+        while (project()!!.song.size < 2) vm.addSongPart(project()!!.song.size)
+        act("attends 1")
+        assertEquals(listOf(0, 1), project()!!.song.map { it.scene })
+        val j = com.pocketstudio.app.journey.Journey(compose)
+        j.tap("tab_Structure")
+        j.openPartSheet(1)
+        assertTrue("the sheet of part 2", j.exists("part_sheet"))
     }
 
     /**

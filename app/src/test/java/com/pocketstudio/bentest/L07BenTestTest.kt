@@ -56,4 +56,34 @@ class L07BenTestTest {
         assertEquals(listOf("t2", "t3"), played)
         assertEquals("0 réussie, 0 ratée, 1 plantage", Rapport.bilan(lines, steps.take(1)).verdict())
     }
+    /** V17-3: « Envoyer le rapport maintenant » during a run (the share menu over the robot's screen) is not an exit of the app. */
+    @Test
+    fun sendingTheReportDuringARunIsNotAnExit() {
+        val carnet = Carnet(tmp.newFile("s.tsv"))
+        var back = 0
+        val s = Sorties(carnet) { back++ }
+        s.etape = "style_techno"
+        s.envoi()
+        s.arret()
+        s.retour()
+        assertTrue(carnet.lines().none { it.kind == Carnet.FAUSSE || it.kind == Carnet.NOTE })
+        assertEquals(0, back)
+        // Once the studio is in front again, a real exit is noted again.
+        s.arret()
+        s.retour()
+        assertEquals(1, carnet.lines().count { it.kind == Carnet.FAUSSE })
+    }
+
+    /** V16-11: the stop of an older studio while a new one is in front (the app's own screen) is not an exit. */
+    @Test
+    fun anOldStudioStoppingUnderANewOneIsNotAnExit() {
+        val carnet = Carnet(tmp.newFile("r.tsv"))
+        var back = 0
+        val s = Sorties(carnet) { back++ }
+        s.etape = "endurance"
+        s.arret(remplace = true)
+        s.retour()
+        assertTrue(carnet.lines().none { it.kind == Carnet.FAUSSE })
+        assertEquals(0, back)
+    }
 }

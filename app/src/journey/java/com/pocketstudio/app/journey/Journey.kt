@@ -202,6 +202,8 @@ class Journey(private val driver: JourneyDriver, private val log: (String) -> Un
             // The switch's crossfade: a touch during it can land on the view that leaves.
             awaitGone("timeline_screen")
         }
+        // C4: a piece of a folded part (« Drop 2 » after « Drop ») has its ⋮ once its part's row is opened.
+        if (!exists("part_menu_$part")) (part downTo 0).firstOrNull { exists("song_section_open_$it") }?.let { tap("song_section_open_$it") }
         tap("part_menu_$part")
         if (runCatching { await("part_sheet", 4_000) }.isFailure) {
             tap("part_menu_$part")

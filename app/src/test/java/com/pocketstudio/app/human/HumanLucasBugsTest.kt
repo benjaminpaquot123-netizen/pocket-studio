@@ -130,7 +130,8 @@ class HumanLucasBugsTest : HumanTester("lucas-bugs") {
         assertEquals(3, before.size)
         if (centerOf("part_menu_1") == null) tap(centerOf("tab_simple_Morceau"), "the Mon morceau tab")
         tap(reach("part_menu_1"), "⋮ of part 2")
-        tap(centerOf("part_insert_1"), "Insérer après")
+        // The sheet scrolls: « Insérer après » is in its last row, below the screen's edge on a phone (C5, C6 made it longer).
+        tap(reach("part_insert_1", x = 300f), "Insérer après")
         tap(centerOf("pick_scene_2") ?: centerOf("tl_pick_2"), "C")
         assertEquals("nothing inserted", before.take(2) + 2 + before.drop(2), project()!!.song.map { it.scene })
     }

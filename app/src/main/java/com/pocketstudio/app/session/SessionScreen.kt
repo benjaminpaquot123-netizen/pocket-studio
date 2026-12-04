@@ -406,7 +406,7 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
             // F106 (seats t9-12, t9-36): named so the tuto's missions can point at it.
             // Tour 9 L6: when it speaks of the parts, it explains their touch and their ▶ (no « ? » needed beside them).
             modifier = Modifier.onGloballyPositioned { helpTop = it.positionInRoot().y }.spot(SONG_HELP_SPOT)
-                .then(if (ui.song.isNotEmpty()) Modifier.semantics { set(HelpAbout, listOf("part_open_#", "part_play_#")) } else Modifier)
+                .then(if (ui.song.isNotEmpty()) Modifier.semantics { set(HelpAbout, listOf("part_open_#", "part_play_#", "song_section_open_#", "song_section_play_#")) } else Modifier)
                 .testTag("song_help"),
         )
         // What Live takes put aside: one touch to see and bring back an earlier song.
@@ -846,7 +846,8 @@ private fun SectionRow(section: IntRange, scene: Int, ui: SessionScreenUi, actio
         ) {
             Text(ui.title(scene), fontSize = 18.sp, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis, color = if (active) Neon.Magenta else Neon.TextPrimary)
             com.pocketstudio.ui.FitText(
-                barsLabel(bars).replace(' ', '\u00A0') + "  ·  " + tr("%d bouts", section.count()) + when {
+                // What the touch does, and how many pieces (always 2 or more: no counted word, no plural to get wrong).
+                barsLabel(bars).replace(' ', '\u00A0') + "  ·  " + (if (open) tr("Cacher les bouts") else tr("Voir les bouts")) + " (${section.count()})" + when {
                     active -> "  ·  " + tr("joue")
                     next -> "  ·  " + tr("ensuite")
                     else -> ""

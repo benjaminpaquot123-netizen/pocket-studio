@@ -71,8 +71,8 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-04 · paquet 9 : CI 944 verte ; juge 166 (avant ?) ; captures 6 périmées
-  - tête : 3b93ef21 · paquet suivant : fermé tant que ce n'est pas vert
+- 2026-12-04 · paquet 9 : CI 952 verte ; juge 166 (avant ?) ; captures 6 périmées
+  - tête : 40eace8c · paquet suivant : fermé tant que ce n'est pas vert
   - juge : pas de paquet d'avant dans scripts/bench/portail-paquets.tsv : comparaison sautée (docs/audits/ultra/portail/2026-11-25-tour-9-gr-styles2/selftest-chantier.txt)
   - captures 6 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
@@ -92,3 +92,4 @@
 - 18 h 2a : L06 TESTS-DIVERS FINI 7ed9522b (8,61 $, archivée seule) : REV-79, 31, 44, 80, 90 faits (captures lying/two_panes_settings + generate_result) ; REV-7, REV-256 tentés ; restes : REV-7 reconnexion (AudioHost.cpp), REV-28 (T5TokenizerTest + separation-tests.sh), REV-87 (SessionScreen.kt), REV-256 PianoRoll, REV-269 (SoundLibraryViewModel + crête NaN). Attendent un paquet : L25, L18, L23, L06 (paquets de 3 : L25+L18+L23, puis L06 + suivant).
 - 18 h 3a : paquet l22 (L22 + L19) ENTRÉ : CI 949 verte sur d967a253f, 6 captures périmées connues ; aucun fichier hors docs/ en commun avec ccr. CI 954 de ccr annulée (place pour les paquets).
 - 18 h 3b : paquet mx (L25 + L18 + L23) monté, eq/paquet-mx 343a67028, CI lancée. Ensuite : L06 + le prochain fini.
+- 18 h 4a : paquet hb (L04 + L01) entré, CI 952 verte.

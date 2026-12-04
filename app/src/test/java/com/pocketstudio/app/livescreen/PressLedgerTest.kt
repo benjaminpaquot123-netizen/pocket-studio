@@ -8,8 +8,9 @@ import org.junit.Test
 class PressLedgerTest {
     private val ledger = PressLedger()
     private val taken = mutableListOf<String>()
+    private val launched = mutableListOf<String>()
 
-    private fun press(button: String, key: String?) = ledger.press(button, key) { true }
+    private fun press(button: String, key: String?) = ledger.press(button, key) { launched += button; true }
     private fun retract(button: String, key: String?) = ledger.retract(button, key) { taken += button }
 
     @Test
@@ -38,10 +39,30 @@ class PressLedgerTest {
     }
 
     @Test
-    fun aRowSlidingKeepsAPadPressedAfterIt() {
+    fun aRowSlidingIsTakenBackAndAPadStillHeldIsLaunchedAgain() {
         press("row:0", null)
-        press("pad:kick:1", "kick")
+        press("pad:bass:1", "bass")
         retract("row:0", null)
+        // The row's launch never stays on the other columns; the bass pad, still held, is pressed again.
+        assertEquals(listOf("row:0"), taken)
+        assertEquals(listOf("row:0", "pad:bass:1", "pad:bass:1"), launched)
+    }
+
+    @Test
+    fun aPadAlreadyLiftedIsNotLaunchedAgain() {
+        press("row:0", null)
+        press("pad:bass:1", "bass")
+        ledger.release("pad:bass:1")
+        retract("row:0", null)
+        assertEquals(listOf("row:0"), taken)
+        assertEquals(listOf("row:0", "pad:bass:1"), launched)
+    }
+
+    @Test
+    fun aLiftedFingerHasNothingLeftToTakeBack() {
+        press("pad:kick:0", "kick")
+        ledger.release("pad:kick:0")
+        retract("pad:kick:0", "kick")
         assertEquals(emptyList<String>(), taken)
     }
 

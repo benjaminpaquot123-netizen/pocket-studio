@@ -131,4 +131,7 @@ internal class PressLedger {
         val later = if (key == null) count > n else (byKey[key] ?: 0L) > n || lastRow > n
         if (!later) take()
     }
+
+    /** The finger on [button] lifted (or TalkBack's click ended): nothing of it is left to take back. */
+    fun release(button: String) = Unit
 }

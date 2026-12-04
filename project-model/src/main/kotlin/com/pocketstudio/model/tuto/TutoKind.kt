@@ -848,8 +848,18 @@ internal object DrumFill : TutoKind {
         val window = (end - beat) until end
         val hits = lanesOf(fillRole(step), target).flatMap { l -> d.lanes.getOrNull(l)?.hits?.filterKeys { it in window }?.values.orEmpty() }
         // A roll ×3 or more; a tom fill (a pad the part does not build up, a step that asks no « Roulement »): 3 hits or more in that beat.
-        hits.any { it.repeats >= FILL_REPEATS } || (!rolls(step, target) && hits.size >= FILL_REPEATS)
+        val ramp = rampOf(step)
+        hits.any { it.repeats >= FILL_REPEATS && (ramp == 0 || it.ramp == ramp) } || (!rolls(step, target) && hits.size >= FILL_REPEATS)
     } ?: false
+
+    // Tour 14, N32 (phonk Pro, seat lotB/a #115): the card asking « ↗ Montant » (or « ↘ Descendant ») waits for that way.
+    private fun rampOf(step: TutoStep) = listOfNotNull(step.text, step.textPro).joinToString(" ").let { t ->
+        when {
+            "« ↗ Montant »" in t -> 1
+            "« ↘ Descendant »" in t -> -1
+            else -> 0
+        }
+    }
 
     // The step's words ask for the roll (« Roulement » ×4, tour 9 F034: the demo laid a tom fill instead).
     private fun rolls(step: TutoStep, target: TutoTarget) =
@@ -864,7 +874,7 @@ internal object DrumFill : TutoKind {
         q.copy(drums = q.drums.copy(lanes = q.drums.lanes.mapIndexed { i, l ->
             when {
                 i != lane -> l
-                rolls(step, target) -> l.copy(hits = l.hits + (at to (l.hits[at] ?: Hit(1f)).copy(repeats = 4)))
+                rolls(step, target) -> l.copy(hits = l.hits + (at to (l.hits[at] ?: Hit(1f)).copy(repeats = 4, ramp = rampOf(step))))
                 // A tom fill: the empty 16ths of the last beat, louder and louder; as many as the words count (tour 11,
                 // synthwave « 3 cases à la suite »: the whole beat lit 4), the last ones before the silence.
                 else -> {

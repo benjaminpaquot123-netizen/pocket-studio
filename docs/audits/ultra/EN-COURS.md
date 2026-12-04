@@ -116,3 +116,20 @@
 - 19 h 3c : paquet l10 (L10 à L13 + intégration) 7a85e9776 en CI ; rc refait sur l'intégration (b9bd950d3), part à la prochaine place libre.
 - 19 h 3d : paquet tu vert (CI 967) entré (seul fichier commun avec chm2 : scripts/ci/shards.py, morceaux séparés, selftest et policy verts après fusion). T14-TUTO à ouvrir.
 - 19 h 3e : T14-TUTO-1 ouvert (session_014RxrDMneJUrCA9MioA3AtP, eq/t14-tuto-1 : G1, N1-N12, N32, N34). T14-TUTO-2 (N13-N25, N35) après lui.
+- 19 h 3f : paquet sb vert (CI 968) entré (aucun fichier commun avec chm2 et tu). rc refait sur l'intégration et lancé.
+- 20 h 0a : consigne de Benjamin : tests de la v19 alignés sur les derniers sons et réglages → lot BENTEST-V19 avant la compilation (PROMESSES, DECISIONS).
+- 20 h 0b : rv18b vert à la relance unique (CI 965 essai 2), entré (aucun fichier commun). Le test instable reste à FIX-P4C.
+- 20 h 0c : FIX-MO fini 3c08bc6d (3,59 $, archivée) : I18n (phrase RVM), « Fin » en double (StarterWizard), recensement settings couché. Paquet mo2 = fix-mo + L28 + intégration, 07a9ec85d en CI.
+- 20 h 1a : L14 fini 75ffbd78 (8,27 $) : faits REV-32/64/70/78, partiel REV-160, déjà faits REV-33/47/53/54/55/56 ; restes REV-115, REV-166, fin de REV-160. Contient L13 : paquet l14 après l'entrée de l10. L15 s'ouvre à la prochaine place libre.
+- 20 h 1b : paquet er3 vert (CI 969), entré.
+- 20 h 2a : paquet l10 vert (CI 971), entré (L10 à L13). Paquet l14 (L14 + intégration) lancé.
+- 20 h 2b : FIX-MX2 fini 7d1cc2d4 (3,93 $, archivé) ; paquet mx2 f52471fe8 en CI. L15 ouvert (session_014RxrDLdBkrnMEVH9qDfHoz, eq/l15-moteur-appli, 10 défauts ; REV-169 et REV-34 vont aux restes). En CI : rc, mo2, l14, mx2.
+- 20 h 3a : paquet rc vert (CI 973), entré (L16).
+- 20 h 4a : mo2 rouge (CI 976) : LyingPhoneTwoPanesScreenshotTest (L28 REV-90) saute 135 tests non déclarés. Ligne KNOWN_SKIPS ajoutée par le chef (déclaration seule), intégration refusionnée : mo2 5409aac5a relancé.
+- 20 h 4b : FIX-P4C bloqué (pas reproductible), 11,95 $, archivé ; son diagnostic seul (message du test « quitter le morceau en jouant ») part en paquet p4c de1ea4d15, en CI.
+- 21 h 0a : L34 MOTS ouvert (session_014RxrDJqZazu7uREeXFXyet, eq/l34-mots, 13 défauts : C-2/REV-212, COMPO-MODELE-5, TUTO-ECRANS-2, REV-124/92/242/231/88/243, ECRANS-RESTES-1, T14-N28/N30/N33). N26, N27, N29, N31 → T14-TUTO-2 ou restes. Au travail : T14-TUTO-1, L15, L34.
+- 21 h 0b : L15 fini f242beca (4,36 $, archivé) : faits REV-152, REV-8, RET-206b, REV-1 en partie ; déjà faits REV-65/72/6/171 ; restes REV-5, REV-128 (cœur), fin de REV-1 (AppRoot.kt). Paquet l15 0a8f0cde0 en CI. L09 DOCS ouvert (session_014RxrDNUwxkMYrCxaKx1Uk1, eq/l09-docs, texte seul). Au travail : T14-TUTO-1, L34, L09.
+- 21 h 1a : L09 DOCS fini 33635be5 (5,63 $, archivé), texte seul : entré directement (CI du parent).
+- 21 h 1b : L35 DIVERS ouvert (session_014RxrDJkNYcER96iw9L2h7U, eq/l35-divers, 10 défauts, rejeu d'abord ; LOT-AUDIT-0-6 aux restes). Au travail : T14-TUTO-1, L34, L35. Restes L09 : CarteFonctionsTest plafond, rotation Remix, C10 (RhythmViewModel), C13 (décision), MINEURS-31-32.
+- 21 h 2a : mx2 rouge (CI 980) : « Choisir le pad » (L23 REV-196, StemBoardScreen) sans traduction. Le chef ajoute les 14 traductions dans remixroute.json (texte seul, I18nCatalogTest vert) : mx2 8a4b0d7d0 relancé.
+- 21 h 2b : paquet l14 vert (CI 979), entré (L13, L14). En CI : mo2, mx2, p4c, l15.

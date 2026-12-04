@@ -214,7 +214,20 @@ data class Project(
         voice808 = voice808.copy(kind = PadVoice.BASS_808).sanitized(),
         guide = guide.sanitized(),
         synthLayers = Layers.sanitize(synthLayers),
-    ).syncScenes().withFittedSampleRoots()
+    ).syncScenes().withFittedSampleRoots().withStemPadNames()
+
+    /** REV-98: pads cut from the remixed song by an older version (« Batterie Da Funk ») named as today (« Batterie · Da Funk »). */
+    private fun withStemPadNames(): Project {
+        val song = remix.name
+        if (song.isBlank()) return this
+        fun fixed(d: DrumPattern): DrumPattern {
+            if (d.lanes.none { l -> l.sample?.let { DefaultNames.oldStemPad(it.name, song) } != null }) return d
+            return d.copy(lanes = d.lanes.map { l -> l.sample?.let { s -> DefaultNames.oldStemPad(s.name, song)?.let { l.copy(sample = s.copy(name = it)) } } ?: l })
+        }
+        val d = fixed(drums)
+        val sc = scenes.map { fixed(it.drums).let { f -> if (f === it.drums) it else it.copy(drums = f) } }
+        return if (d === drums && sc.indices.all { sc[it] === scenes[it] }) this else copy(drums = d, scenes = sc)
+    }
 
     companion object {
         const val FORMAT_VERSION = 1

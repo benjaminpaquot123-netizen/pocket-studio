@@ -89,7 +89,11 @@ object DefaultNames {
      * REV-98: the name an older version gave a pad cut from the stem of [song] (« Batterie Da Funk »,
      * no dot) as [stemPad] writes it today; null for any other name (« Batterie live » stays).
      */
-    fun oldStemPad(name: String, song: String): String? = null
+    fun oldStemPad(name: String, song: String): String? {
+        if (song.isBlank() || name.contains(JOIN)) return null
+        val stem = STEMS.firstOrNull { name == "$it $song".take(40) } ?: return null
+        return stemPad(stem, song)
+    }
 
     /** The sound of pad [pad] (0..15) loaded from the drum kit [kit] (its preset name, as `tr` knows it). */
     fun kitPad(kit: String, pad: Int): String = "${kit.take(18)}$JOIN${KIT_PADS[pad]}"

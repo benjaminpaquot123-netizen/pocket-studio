@@ -1,0 +1,72 @@
+Écran 15 (1920x1200)
+icône (dossier ouvert) ✓ « Mein Projekt 1 Gespeichert » @ 660,42
+texte « Pro » @ 1347,42
+bouton « A » ▾ @ 1422,42
+icône ↶ @ 1497,42
+icône ↷ [désactivé] @ 1569,42
+icône ● @ 1641,42
+bouton ▶ « dieser Teil » @ 1716,42
+bouton ▶ « der Song » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 130  BPM » @ 73,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Struktur » @ 60,193
+onglet (touches de piano) « Sounds » [sélectionné] @ 60,280
+onglet (curseurs) « Mix » @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Mehr » @ 60,541
+onglet « Drums 16 Pads » [sélectionné] @ 196,180
+onglet « Vocals Mikrofon » @ 341,180
+onglet « Remix Trennen » @ 488,180
+bouton + «  Spur » @ 642,180
+bouton « Kick FX » @ 243,270
+bouton « 808 FX » @ 463,270
+bouton « Snare FX » @ 684,270
+bouton « Snare 2 » @ 905,270
+bouton « Clap FX » @ 243,351
+bouton « Hi-Hat L 30 » @ 463,351
+bouton « Offene Hi-Hat R 30 » @ 684,351
+bouton « Tiefes Tom » @ 905,351
+bouton « Mittleres Tom R 45 » @ 243,432
+bouton « Hohes Tom » @ 463,432
+bouton « Rim R 50 » @ 684,432
+bouton « Cowbell » @ 905,432
+bouton « Becken FX R 40 » @ 243,513
+bouton « Shaker L 50 » @ 463,513
+bouton « Conga » @ 684,513
+bouton « Zap » @ 905,513
+bouton « Kit: Phonk » ▾ @ 229,594
+texte « Pads klingen, Kästchen behalten die Schläge. Lang drücken: Sound ändern. » @ 672,594
+titre « STEPS: KICK » [état « Aufgeklappt »] @ 1386,293
+bouton « ? » @ 1253,293
+bouton « Alle Pads » @ 1805,294
+texte « Kick » @ 1091,378
+bouton « 1 » [état « leer »] @ 1101,486
+bouton [état « leer »] @ 1205,487
+bouton [état « leer »] @ 1309,487
+bouton [état « leer »] @ 1413,487
+bouton « 2 » [état « leer »] @ 1517,487
+bouton [état « leer »] @ 1621,487
+bouton [état « leer »] @ 1725,487
+bouton [état « leer »] @ 1829,487
+bouton « 3 » [coupé, état « leer »] @ 1101,604
+bouton [coupé, état « leer »] @ 1205,604
+bouton [coupé, état « leer »] @ 1309,604
+bouton [coupé, état « leer »] @ 1413,604
+bouton « 4 » [coupé, état « leer »] @ 1517,604
+bouton [coupé, état « leer »] @ 1621,604
+bouton [coupé, état « leer »] @ 1725,604
+bouton [coupé, état « leer »] @ 1829,604
+texte « Tempo und Tonart Kapitel 1/14 · Schritt 2/3 · Pro » @ 885,702
+icône (liste) « Kapitel » @ 1788,702
+icône ⌄ @ 1863,702
+image (coupe) @ 57,806
+texte « Bravo, geschafft! » @ 178,792
+texte « Tippe auf „Nächster Schritt“, wenn du so weit bist. » @ 318,820
+bouton ▶ «  Beispiel anhören » @ 549,1092
+bouton « Nächster Schritt  » → @ 1123,1092
+icône ← @ 57,1092
+texte « ●  REC » @ 1692,1170
+texte « ✎  Notieren » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedback-Modus » @ 828,1170

@@ -1,0 +1,78 @@
+Écran 22 (1920x1200)
+icône (dossier ouvert) ✓ « Mein Projekt 1 Gespeichert » @ 660,42
+texte « Pro » @ 1347,42
+bouton « A » ▾ @ 1422,42
+icône ↶ @ 1497,42
+icône ↷ [désactivé] @ 1569,42
+icône ● @ 1641,42
+bouton ▶ « dieser Teil » @ 1716,42
+bouton ▶ « der Song » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 130  BPM » @ 73,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Struktur » @ 60,193
+onglet (touches de piano) « Sounds » [sélectionné] @ 60,280
+onglet (curseurs) « Mix » @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Mehr » @ 60,541
+onglet « Drums 16 Pads » [sélectionné] @ 196,180
+onglet « Vocals Mikrofon » @ 341,180
+onglet « Remix Trennen » @ 488,180
+bouton + «  Spur » @ 642,180
+bouton « Kick FX » @ 243,274
+bouton « 808 FX » @ 463,274
+bouton « Snare FX » @ 684,274
+bouton « Snare 2 » @ 905,274
+bouton « Clap FX » @ 243,363
+bouton « Hi-Hat L 30 » @ 463,363
+bouton « Offene Hi-Hat R 30 » @ 684,363
+bouton « Tiefes Tom » @ 905,363
+bouton « Mittleres Tom R 45 » @ 243,452
+bouton « Hohes Tom » @ 463,452
+bouton « Rim R 50 » @ 684,452
+bouton « Cowbell » @ 905,452
+bouton « Becken FX R 40 » @ 243,541
+bouton « Shaker L 50 » @ 463,541
+bouton « Conga » @ 684,541
+bouton « Zap » @ 905,541
+bouton « Kit: Phonk » ▾ @ 229,626
+texte « Pads klingen, Kästchen behalten die Schläge. Lang drücken: Sound ändern. » @ 672,626
+titre « STEPS: KICK » [état « Aufgeklappt »] @ 1386,257
+bouton « ? » @ 1253,257
+bouton « Alle Pads » @ 1805,258
+texte « Kick · Noch 2 gestrichelte Kästchen hier » @ 1278,342
+bouton « 1 » [état « Schlag, Stärke 100 % »] @ 1101,450
+bouton [état « leer »] @ 1205,451
+bouton [état « leer »] @ 1309,451
+bouton [état « leer »] @ 1413,451
+bouton « 2 » [état « leer »] @ 1517,451
+bouton [état « leer »] @ 1621,451
+bouton [état « leer, gestrichelt: antippen »] @ 1725,451
+bouton [état « leer »] @ 1829,451
+bouton « 3 » [état « leer »] @ 1101,579
+bouton [état « leer »] @ 1205,580
+bouton [état « leer, gestrichelt: antippen »] @ 1309,580
+bouton [état « leer »] @ 1413,580
+bouton « 4 » [état « leer »] @ 1517,580
+bouton [état « leer »] @ 1621,580
+bouton [état « leer »] @ 1725,580
+bouton [état « leer »] @ 1829,580
+bouton « Schläge » [coupé, sélectionné] @ 1119,678
+bouton « Rolls » [coupé] @ 1241,678
+bouton « Panorama » [coupé] @ 1374,678
+bouton « Tonhöhe » [coupé] @ 1527,678
+bouton « Velocity » [coupé] @ 1669,678
+texte « Der Beat Kapitel 2/14 · Schritt 1/6 · Pro » @ 885,738
+icône (liste) « Kapitel » @ 1788,738
+icône ⌄ @ 1863,738
+texte « Du bist dran: Tippe beim Pad „Studio-Kick“ (der Knopf, der die Kick spielt) auf die 3 gestrichelten Kästchen. » @ 636,819
+texte « ▸ Warum? » @ 960,861
+bouton (doigt qui touche) «   Bring mich hin » @ 960,927
+bouton ▶ «  Beispiel anhören » @ 487,1011
+bouton (œil) «  Zeig's mir » @ 1432,1011
+icône ← «  Zurück » @ 92,1092
+icône « Weiter  » → @ 1831,1092
+texte « ●  REC » @ 1692,1170
+texte « ✎  Notieren » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedback-Modus » @ 828,1170

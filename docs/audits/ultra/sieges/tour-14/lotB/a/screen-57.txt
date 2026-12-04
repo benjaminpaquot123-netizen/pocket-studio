@@ -1,0 +1,58 @@
+Écran 57 (1920x1200)
+icône (dossier ouvert) ✓ « Mein Projekt 1 Gespeichert » @ 660,42
+texte « Pro » @ 1347,42
+bouton « A » ▾ @ 1422,42
+icône ↶ @ 1497,42
+icône ↷ [désactivé] @ 1569,42
+icône ● @ 1641,42
+bouton ▶ « dieser Teil » @ 1716,42
+bouton ▶ « der Song » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 130  BPM » @ 73,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Struktur » @ 60,193
+onglet (touches de piano) « Sounds » [sélectionné] @ 60,280
+onglet (curseurs) « Mix » @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Mehr » @ 60,541
+onglet « Drums 16 Pads » @ 196,183
+onglet « Vocals Mikrofon » @ 341,183
+onglet « Remix Trennen » @ 488,183
+bouton « 808 » ⋮ @ 627,183
+icône ♪ « Sound » @ 763,183
+bouton « Effekte » @ 908,183
+bouton + «  Spur » @ 1067,183
+bouton « Akkorde » @ 223,273
+bouton « Ghost-Bass » @ 378,273
+texte « Im Takt 50 % » @ 552,273
+texte « 100 % » @ 691,273
+texte « Löschen » @ 807,273
+texte « Takt » @ 198,330
+bouton « 1 » @ 600,342
+bouton « 2 » @ 1320,342
+bouton « 3 » [coupé] @ 1783,342
+texte « G♭ » [coupé] @ 198,386
+texte « F » @ 198,415
+texte « E » @ 198,449
+texte « E♭ » @ 198,483
+texte « D » @ 198,517
+texte « D♭ » @ 198,551
+texte « C2 » @ 198,585
+texte « H » @ 198,619
+texte « B » @ 198,653
+texte « A » [coupé] @ 198,680
+dessin [coupé] @ 1062,532
+texte « Die 808 Kapitel 3/14 · Schritt 3/3 · Pro » @ 885,738
+icône (liste) « Kapitel » @ 1788,738
+icône ⌄ @ 1863,738
+texte « Du bist dran: Leg in Mix den Effekt „Pumpen“ auf die 808-Spur: Sie duckt sich bei jeder Kick, und die Kick kommt nach vorne. » @ 736,819
+texte « ▸ Warum? » @ 960,861
+bouton (doigt qui touche) «   Bring mich hin » @ 960,927
+bouton ▶ «  Beispiel anhören » @ 487,1011
+bouton (œil) «  Zeig's mir » @ 1432,1011
+icône ← «  Zurück » @ 92,1092
+icône « Weiter  » → @ 1831,1092
+texte « ●  REC » @ 1692,1170
+texte « ✎  Notieren » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedback-Modus » @ 828,1170

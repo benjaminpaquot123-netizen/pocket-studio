@@ -1,0 +1,6 @@
+Écran 3 (1920x1200)
+icône ← @ 444,60
+texte « Einfach oder Pro? » @ 996,60
+texte « Der Modus legt auch die Stufe des Tutorials fest. Du kannst den Modus jederzeit oben mit dem Umschalter ändern. » @ 960,150
+bouton « Einfach Zum Einstieg: 5 Tabs, große Knöpfe und Alltagswörter. Mit dem Tutorial Einfach » @ 679,1071
+bouton « Pro Für mehr: alle Werkzeuge, Struktur, Sounds, Mix und Live. Mit dem Pro-Tutorial » @ 1240,1071

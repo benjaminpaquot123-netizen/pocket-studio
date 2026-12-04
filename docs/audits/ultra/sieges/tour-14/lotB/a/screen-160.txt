@@ -1,0 +1,4 @@
+Écran 160 (1920x1200)
+texte « Fertige Datei » @ 685,489
+texte « Wie die Datei gemacht wird: Samplerate und Bits (48 kHz, 24 Bit reichen fast immer), der exportierte Teil, Ein- und Ausblenden und Stille am Anfang und Ende, und die Infos (Künstler, Cover). » @ 960,582
+texte « Verstanden » @ 1266,699

@@ -1,0 +1,6 @@
+Écran 153 (1920x1200)
+texte « Ich bereite deinen Song vor… » @ 827,478
+texte « Sound wird als WAV erzeugt, Studioqualität. » @ 793,541
+texte «   20 % » @ 1311,583
+texte « Wähl dann die App, mit der du es sendest. » @ 768,623
+bouton « Abbrechen » @ 1251,709

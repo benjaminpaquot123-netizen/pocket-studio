@@ -1,0 +1,87 @@
+Écran 29 (1920x1200)
+icône (dossier ouvert) ✓ « Mein Projekt 1 Gespeichert » @ 660,42
+texte « Pro » @ 1347,42
+bouton « A » ▾ @ 1422,42
+icône ↶ @ 1497,42
+icône ↷ [désactivé] @ 1569,42
+icône ● @ 1641,42
+bouton ▶ « dieser Teil » @ 1716,42
+bouton ▶ « der Song » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 130  BPM » @ 73,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Struktur » @ 60,193
+onglet (touches de piano) « Sounds » [sélectionné] @ 60,280
+onglet (curseurs) « Mix » @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Mehr » @ 60,541
+onglet « Drums 16 Pads » [sélectionné] @ 196,180
+onglet « Vocals Mikrofon » @ 341,180
+onglet « Remix Trennen » @ 488,180
+bouton + «  Spur » @ 642,180
+bouton « Kick FX » @ 243,294
+bouton « 808 FX » @ 463,294
+bouton « Snare FX » @ 684,294
+bouton « Snare 2 » @ 905,294
+bouton « Clap FX » @ 243,424
+bouton « Hi-Hat L 30 » @ 463,424
+bouton « Offene Hi-Hat R 30 » @ 684,424
+bouton « Tiefes Tom » @ 905,424
+bouton « Mittleres Tom R 45 » @ 243,554
+bouton « Hohes Tom » @ 463,554
+bouton « Rim R 50 » @ 684,554
+bouton « Cowbell » @ 905,554
+bouton « Becken FX R 40 » @ 243,684
+bouton « Shaker L 50 » @ 463,684
+bouton « Conga » @ 684,684
+bouton « Zap » @ 905,684
+bouton « Kit: Phonk » ▾ @ 229,790
+texte « Pads klingen, Kästchen behalten die Schläge. Lang drücken: Sound ändern. » @ 672,790
+titre « STEPS: SNARE » [état « Aufgeklappt »] @ 1386,257
+bouton « ? » @ 1273,257
+bouton « Alle Pads » @ 1805,258
+texte « Snare » @ 1099,342
+bouton « 1 » [état « leer »] @ 1101,450
+bouton [état « leer »] @ 1205,451
+bouton [état « leer »] @ 1309,451
+bouton [état « leer »] @ 1413,451
+bouton « 2 » [état « leer »] @ 1517,451
+bouton [état « leer »] @ 1621,451
+bouton [état « leer »] @ 1725,451
+bouton [état « leer »] @ 1829,451
+bouton « 3 » [état « leer »] @ 1101,579
+bouton [état « leer »] @ 1205,580
+bouton [état « leer »] @ 1309,580
+bouton [état « leer »] @ 1413,580
+bouton « 4 » [état « Schlag, Stärke 100 % »] @ 1517,580
+bouton [état « leer »] @ 1621,580
+bouton [état « leer »] @ 1725,580
+bouton [état « leer »] @ 1829,580
+bouton « Schläge » [sélectionné] @ 1119,690
+bouton « Rolls » @ 1241,690
+bouton « Panorama » @ 1374,690
+bouton « Tonhöhe » @ 1527,690
+bouton « Velocity » @ 1669,690
+texte « alles » @ 1149,774
+texte « 1/2 » @ 1225,774
+texte « 1/4 » @ 1300,774
+texte « ⇠ » @ 1457,774
+texte « ⇢ » @ 1532,774
+texte « Löschen » @ 1627,774
+texte « Füllen » @ 1081,774
+texte « Versatz » @ 1383,774
+texte « Tippe auf ein Kästchen, um einen Schlag hinzuzufügen, wisch mit dem Finger, um mehrere zu malen. Lang auf einen Schlag drücken: Stärke und Rolls (×2 bis ×8). » [coupé] @ 1465,838
+texte « Der Beat Kapitel 2/14 · Schritt 3/6 · Pro » @ 885,903
+icône (liste) « Kapitel » @ 1788,903
+icône ⌄ @ 1863,903
+image (coupe) @ 57,1007
+texte « Bravo, geschafft! » @ 178,993
+texte « Hör dir dein Ergebnis an und tippe dann auf „Nächster Schritt“, wenn du so weit bist. » @ 472,1021
+bouton ▶ «  Dein Ergebnis anhören » @ 398,1092
+bouton ▶ «  Beispiel anhören » @ 1000,1092
+bouton « Nächster Schritt  » → @ 1424,1092
+icône ← @ 57,1092
+texte « ●  REC » @ 1692,1170
+texte « ✎  Notieren » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedback-Modus » @ 828,1170

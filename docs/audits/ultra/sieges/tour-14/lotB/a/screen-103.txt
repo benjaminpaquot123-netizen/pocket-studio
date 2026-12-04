@@ -1,0 +1,60 @@
+Écran 103 (1920x1200)
+icône (dossier ouvert) ✓ « Mein Projekt 1 Gespeichert » @ 699,42
+texte « Pro » @ 1425,42
+icône ↶ @ 1497,42
+icône ↷ [désactivé] @ 1569,42
+icône ● @ 1641,42
+bouton ▶ « dieser Teil » @ 1716,42
+bouton ▶ « der Song » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 130  BPM » @ 73,114
+icône « Intro Takt 1/24 » ▾ @ 218,114
+bouton (flèches en boucle) « Loop » [état « aus »] @ 1772,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Struktur » [sélectionné] @ 60,190
+onglet (touches de piano) « Sounds » @ 60,271
+onglet (curseurs) « Mix » @ 60,352
+onglet (neuf points) « Live » @ 60,433
+onglet ⋮ « Mehr » @ 60,514
+onglet « Timeline » @ 211,186
+onglet « Teile » [sélectionné] @ 326,186
+icône ▶ [coupé] @ 198,222
+texte « A · Refrain × 1  ·  8 Takte » [coupé] @ 502,222
+icône ▶ @ 198,282
+texte « C · Strophe × 1  ·  8 Takte » @ 502,282
+icône − [désactivé] @ 807,282
+icône + @ 879,282
+icône ⋮ @ 951,282
+texte « Hinzufügen: » @ 222,351
+bouton « + A · Refrain » @ 261,414
+bouton « + B · Intro » @ 456,414
+bouton « + C · Strophe » @ 654,414
+bouton « + D · Pre-Chorus » @ 284,495
+bouton « + Neuer Teil (Kopie von D · Pre-Chorus) » @ 653,495
+bouton « + Neuer leerer Teil » [coupé] @ 292,550
+titre « BAUSTEINE » [état « Aufgeklappt »] @ 1156,279
+bouton « ? » @ 1238,279
+texte « Ein Baustein = die Drums, Acid und Noten eines Teils. Die Teile des Songs bestehen daraus. Tippe auf einen, um ihn zu bearbeiten, halte und zieh, um ihn zu verschieben. » @ 1465,340
+bouton « 8 » [sélectionné] @ 1171,415
+bouton « 16 » @ 1252,415
+bouton « 24 » @ 1335,415
+texte « Zeigen: » @ 1089,415
+bouton « A Refrain 8 Takte » [coupé] @ 1152,512
+bouton « B Intro 8 Takte » [coupé] @ 1361,512
+bouton « C Strophe 8 Takte » [coupé] @ 1570,512
+bouton « D Pre-Chorus 8 Takte » [coupé] @ 1779,512
+icône (liste) « Kapitel » @ 1788,609
+texte « Ordne deine Teile Kapitel 9/14 · Schritt 1/2 · Pro » @ 885,609
+icône ⌄ @ 1863,609
+texte « Noch: Pre-Chorus, Refrain, Strophe, Pre-Chorus, Refrain, Intro. » @ 332,687
+texte « Du bist dran: Tippe in „Struktur“ unter „Hinzufügen“ der Reihe nach auf die Knöpfe, die auf Intro, Refrain, Strophe, Pre-Chorus, Refrain, Strophe, Pre-Chorus, Refrain enden, dann Intro für das Outro. Der nächste Schritt gibt ihnen ihre Länge. » @ 960,747
+texte « ▸ Warum? » @ 960,807
+bouton (doigt qui touche) «   Bring mich hin » @ 960,927
+bouton ▶ «  Beispiel anhören » @ 487,1011
+bouton (œil) «  Zeig's mir » @ 1432,1011
+icône ← «  Zurück » @ 92,1092
+icône « Weiter  » → @ 1831,1092
+texte « ●  REC » @ 1692,1170
+texte « ✎  Notieren » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedback-Modus » @ 828,1170

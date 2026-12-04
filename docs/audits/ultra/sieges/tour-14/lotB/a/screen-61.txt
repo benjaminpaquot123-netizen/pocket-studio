@@ -1,0 +1,44 @@
+Écran 61 (1920x1200)
+dessin @ 960,36
+texte « 808 » @ 898,108
+texte « Schließen » @ 1345,108
+texte « Aktive Effekte: 0 von 8 » @ 619,182
+bouton ✕ «   Effektliste schließen » @ 960,239
+texte « Tippe auf die gewünschten Effekte: Sie werden nacheinander angehängt, der Reihe nach. » @ 910,294
+texte « Verzerrung & Farbe » @ 603,332
+bouton + « Equalizer » @ 588,392
+bouton + « Sättigung » @ 768,392
+bouton + « Bitcrusher » @ 954,392
+bouton + « Parametrischer EQ » @ 1185,392
+bouton + « Altes Vinyl » @ 596,467
+bouton + « Walkie-Talkie » @ 803,467
+bouton + « Distortion » @ 1005,467
+bouton + « Hörbarer Bass » @ 1212,467
+texte « Filter & Bewegung » @ 597,527
+bouton + « Chorus » @ 578,587
+bouton + « Filter » @ 723,587
+bouton + « Flanger » @ 870,587
+bouton + « Phaser » @ 1026,587
+bouton + « Tremolo » @ 1187,587
+bouton + « Wah-Wah » @ 590,662
+bouton + « Auto-Pan » @ 771,662
+bouton + « Wobble » @ 941,662
+texte « Raum » @ 534,722
+bouton + « Stereobreite » @ 603,782
+bouton + « Echo » @ 773,782
+bouton + « Ping-Pong-Echo » @ 967,782
+bouton + « Reverb » @ 1171,782
+texte « Dynamik » @ 549,842
+bouton + « Kompressor » @ 603,902
+bouton + « Pumpen » @ 791,902
+bouton + « Noise Gate » @ 972,902
+bouton + « Multiband-OTT » @ 1189,902
+bouton + « Soft Clipper » @ 601,977
+texte « Kreativ » @ 541,1037
+bouton + « Roboter » @ 581,1097
+bouton + « Chopper » @ 747,1097
+bouton + « Frequenzshifter » @ 954,1097
+bouton + « Tape-Stop » @ 1171,1097
+texte « „Distortion“ stellt auch ein: » @ 643,1163
+texte « Farbe » [coupé] @ 907,1190
+texte « Dunkel 16 » [coupé] @ 1363,1192

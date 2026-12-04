@@ -1,0 +1,47 @@
+Écran 62 (1920x1200)
+— au-dessus : dialogue —
+image (rond coché) @ 865,48
+texte « Bravo, geschafft! » @ 980,48
+— dessous —
+dessin @ 960,36
+texte « 808 » @ 898,108
+texte « Schließen » @ 1345,108
+texte « Aktive Effekte: 1 von 8 » @ 616,182
+bouton « 1. Pumpen » [sélectionné] @ 816,239
+icône ⏻ @ 1164,239
+icône ⌃ [désactivé] @ 1236,239
+icône ⌄ [désactivé] @ 1308,239
+icône ✕ @ 1380,239
+texte « Tiefe » @ 932,296
+texte « 70 % » @ 1388,296
+curseur [état « 70 % », à 70 %, poignée @ 1140,347] @ 960,347
+texte « Release » @ 920,398
+texte « 135 ms » @ 1376,398
+curseur [état « 135 ms », à 40 %, poignée @ 870,449] @ 960,449
+texte « Auslösen » @ 908,500
+texte « Bassdrum » @ 1364,500
+curseur [état « Bassdrum », à 0 %, poignée @ 510,551] @ 960,551
+texte « Reagiert auf » @ 848,602
+texte « Die Schläge im Raster » @ 1304,602
+curseur [état « Die Schläge im Raster », à 0 %, poignée @ 510,653] @ 960,653
+bouton ✕ «   Effektliste schließen » @ 960,731
+texte « Tippe auf die gewünschten Effekte: Sie werden nacheinander angehängt, der Reihe nach. » @ 910,786
+texte « Verzerrung & Farbe » @ 603,824
+bouton + « Equalizer » @ 588,884
+bouton + « Sättigung » @ 768,884
+bouton + « Bitcrusher » @ 954,884
+bouton + « Parametrischer EQ » @ 1185,884
+bouton + « Altes Vinyl » @ 596,959
+bouton + « Walkie-Talkie » @ 803,959
+bouton + « Distortion » @ 1005,959
+bouton + « Hörbarer Bass » @ 1212,959
+texte « Filter & Bewegung » @ 597,1019
+bouton + « Chorus » @ 578,1079
+bouton + « Filter » @ 723,1079
+bouton + « Flanger » @ 870,1079
+bouton + « Phaser » @ 1026,1079
+bouton + « Tremolo » @ 1187,1079
+bouton + « Wah-Wah » @ 590,1154
+bouton + « Auto-Pan » @ 771,1154
+bouton + « Wobble » @ 941,1154
+texte « Raum » [coupé] @ 534,1199

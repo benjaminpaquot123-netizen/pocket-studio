@@ -1,0 +1,83 @@
+Écran 127 (1920x1200)
+icône (dossier ouvert) ✓ « Mein Projekt 1 Gespeichert » @ 699,42
+texte « Pro » @ 1425,42
+icône ↶ @ 1497,42
+icône ↷ [désactivé] @ 1569,42
+icône ● @ 1641,42
+bouton ▶ « dieser Teil » @ 1716,42
+bouton ▶ « der Song » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 130  BPM » @ 73,114
+icône « Refrain Takt 9/92 » ▾ @ 218,114
+bouton (flèches en boucle) « Loop » [état « aus »] @ 1772,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Struktur » @ 60,193
+onglet (touches de piano) « Sounds » @ 60,280
+onglet (curseurs) « Mix » [sélectionné] @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Mehr » @ 60,541
+image (courbe) @ 0,0
+bouton « ? » @ 301,195
+icône (étincelles) «  Pad-Effekte » @ 903,196
+texte « Lautstärken » @ 218,196
+texte « Drums » @ 204,283
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 177,358
+bouton (casque) [état « aus »] @ 231,358
+curseur [état « +0,0 dB », à 80 %, poignée @ 204,434] @ 204,490
+texte « +0,0 » @ 204,602
+icône (étincelles) « 3 » @ 204,640
+texte « Acid 303 » @ 324,283
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 297,358
+bouton (casque) [état « aus »] @ 351,358
+curseur [état « +0,0 dB », à 80 %, poignée @ 324,434] @ 324,490
+texte « +0,0 » @ 324,602
+texte « 808 » @ 444,283
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 417,358
+bouton (casque) [état « aus »] @ 471,358
+curseur [état « +0,0 dB », à 80 %, poignée @ 444,434] @ 444,490
+texte « +0,0 » @ 444,602
+icône (étincelles) « 1 » @ 444,640
+texte « Melodie » @ 564,283
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 537,358
+bouton (casque) [état « aus »] @ 591,358
+curseur [état « +0,0 dB », à 80 %, poignée @ 564,434] @ 564,490
+texte « +0,0 » @ 564,602
+texte « Akkorde » @ 684,283
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 657,358
+bouton (casque) [état « aus »] @ 711,358
+curseur [état « +0,0 dB », à 80 %, poignée @ 684,434] @ 684,490
+texte « +0,0 » @ 684,602
+icône (étincelles) « 2 » @ 684,640
+texte « Remix » @ 804,283
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 777,358
+bouton (casque) [état « aus »] @ 831,358
+curseur [état « +0,0 dB », à 80 %, poignée @ 804,434] @ 804,490
+texte « +0,0 » @ 804,602
+texte « Noch bewegt sich nichts. Idee: der Filter eines Pads, der sich über 8 Takte öffnet. » [coupé] @ 1421,148
+titre « MASTER-AUSGANG » [état « Aufgeklappt »] @ 1196,237
+bouton « ? » @ 1318,237
+texte « Lautstärke: — » @ 1123,283
+texte « Master-Lautstärke » @ 1425,356
+texte « −6,0 dB » @ 1837,356
+curseur [état « −6,0 dB », à 60 %, poignée @ 1546,422] @ 1465,422
+texte « Keine Übersteuerung: alles gut. » @ 1196,483
+texte « Details » @ 1104,545
+bouton « ? » @ 1198,614
+texte « Ziel-Lautheit » @ 1115,615
+bouton « Auto (Phonk) · −7 LUFS » [coupé] @ 1196,675
+bouton « Club · −7 LUFS » [coupé] @ 1448,675
+bouton « Streaming · −14 LUFS » [coupé] @ 1691,675
+texte « Alles sättigen Kapitel 11/14 · Schritt 2/2 · Pro » @ 885,738
+icône (liste) « Kapitel » @ 1788,738
+icône ⌄ @ 1863,738
+texte « Du bist dran: Füg im „Master-Ausgang“ den Effekt „Clipper“ hinzu: Er schneidet die Spitzen ab, damit alles lauter und dreckiger klingt. » @ 780,819
+texte « ▸ Warum? » @ 960,861
+bouton (doigt qui touche) «   Bring mich hin » @ 960,927
+bouton ▶ «  Beispiel anhören » @ 487,1011
+bouton (œil) «  Zeig's mir » @ 1432,1011
+icône ← «  Zurück » @ 92,1092
+icône « Weiter  » → @ 1831,1092
+texte « ●  REC » @ 1692,1170
+texte « ✎  Notieren » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedback-Modus » @ 828,1170

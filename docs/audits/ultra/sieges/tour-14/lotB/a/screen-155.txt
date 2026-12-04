@@ -1,0 +1,8 @@
+Écran 155 (1920x1200)
+texte « Fertig » @ 627,454
+texte « Night-Drift-song-20261204-151518.wav, eine Kopie liegt auch in Musik › BenStudio. » @ 960,532
+texte « −7,0 LUFS integriert · Spitze −2,8 dBTP » @ 753,581
+texte « WAV, 48 kHz, 24 Bit · 2 min 50 s » @ 721,614
+texte « Ziel: Auto (Stil) · −7 LUFS » @ 690,647
+texte « Meine Dateien ansehen » @ 1107,733
+texte « OK » @ 1300,733

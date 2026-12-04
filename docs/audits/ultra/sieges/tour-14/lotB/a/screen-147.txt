@@ -1,0 +1,30 @@
+Écran 147 (1920x1200)
+dessin @ 960,600
+dessin @ 960,114
+icône ✕ @ 1374,186
+texte « Bereit zum Teilen? » @ 657,186
+bouton « ↓ Weiter unten » @ 1242,186
+champ « Songname » contenu « Night Drift » @ 960,289
+icône ✕ @ 1374,296
+texte « 2:50 » @ 546,376
+texte « 4 Teile » @ 630,381
+bouton ▶ «  Anhören » @ 1313,411
+texte « Lautstärke: −7,0, die übliche Lautstärke deines Stils » @ 857,409
+texte « Details » @ 1118,445
+bouton « ? » @ 1183,444
+interrupteur « „Teilen“ benennt auch den Song „Mein Projekt 1“ um. » [coché] @ 960,520
+bouton « Streaming » @ 720,610
+bouton « Club » @ 854,610
+bouton « Auto (Stil) » [sélectionné] @ 988,610
+bouton « Aus » @ 1119,610
+bouton « ? » @ 1194,610
+texte « Ziel-Lautheit » @ 572,610
+texte (rond coché) « Alles bereit: kein Solo vergessen, keine Spur stumm. » @ 960,680
+bouton (clap de cinéma) «   Video für Social Media · 30 s » @ 960,750
+bouton (notes sur une pile) « Weitere Dateien Spur für Spur, MIDI, FLAC… in Mix » › @ 938,846
+bouton « ? » @ 1388,846
+bouton « M4A · zum Teilen » @ 623,960
+bouton « WAV · max. Qualität » [sélectionné] @ 874,960
+bouton (trois points reliés) «   Teilen » @ 960,1056
+bouton (dossier) « Meine Dateien Finden und teilen: M4A, WAV, Video, .zip » › @ 938,1158
+bouton « ? » @ 1388,1158

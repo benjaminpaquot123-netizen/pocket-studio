@@ -1,0 +1,57 @@
+Écran 96 (1920x1200)
+icône (dossier ouvert) ✓ « Mein Projekt 1 Gespeichert » @ 699,42
+texte « Pro » @ 1425,42
+icône ↶ @ 1497,42
+icône ↷ [désactivé] @ 1569,42
+icône ● @ 1641,42
+bouton ▶ « dieser Teil » @ 1716,42
+bouton ▶ « der Song » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 130  BPM » @ 73,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Struktur » [sélectionné] @ 60,193
+onglet (touches de piano) « Sounds » @ 60,280
+onglet (curseurs) « Mix » @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Mehr » @ 60,541
+onglet « Timeline » [désactivé] @ 211,186
+onglet « Teile » [sélectionné] @ 326,186
+titre « DER SONG » [état « Aufgeklappt »] @ 260,279
+bouton « ? » @ 337,279
+texte « Die Zeitleiste bringt deine Teile in Reihenfolge, jeden mit seiner Länge in Takten. Füg sie der Reihe nach hinzu. » @ 574,340
+texte « Hinzufügen: » @ 222,394
+bouton « + A · Refrain » @ 261,457
+bouton « + B · Intro » @ 456,457
+bouton « + Neuer Teil (Kopie von B · Intro) » @ 753,457
+bouton « + Neuer leerer Teil » @ 292,538
+bouton (barres de son) «   Was im Song spielt » @ 574,622
+titre « SONG-EINSTELLUNGEN » [coupé, état « Aufgeklappt »] @ 574,680
+titre « BAUSTEINE » [état « Aufgeklappt »] @ 1156,279
+bouton « ? » @ 1238,279
+texte « Ein Baustein = die Drums, Acid und Noten eines Teils. Die Teile des Songs bestehen daraus. Tippe auf einen, um ihn zu bearbeiten, halte und zieh, um ihn zu verschieben. » @ 1465,340
+bouton « 8 » [sélectionné] @ 1171,415
+bouton « 16 » @ 1252,415
+bouton « 24 » @ 1335,415
+texte « Zeigen: » @ 1089,415
+bouton « A Refrain 8 Takte » @ 1152,526
+bouton « B Intro 8 Takte » @ 1361,526
+bouton « C leer » @ 1570,526
+bouton « D leer » @ 1779,526
+bouton « E leer » [coupé] @ 1152,645
+bouton « F leer » [coupé] @ 1361,645
+bouton « G leer » [coupé] @ 1570,645
+bouton « H leer » [coupé] @ 1779,645
+texte « Bau deine Teile Kapitel 8/14 · Schritt 2/3 · 1/2 · Pro » @ 885,738
+icône (liste) « Kapitel » @ 1788,738
+icône ⌄ @ 1863,738
+texte « Du bist dran: Erstell die Strophe aus dem Refrain: ohne die Roboterstimme und die offene Hi-Hat. » @ 571,819
+texte « ▸ Warum? » @ 960,861
+bouton ⊕ «   Teil „Strophe“ erstellen » @ 960,927
+bouton ▶ «  Beispiel anhören » @ 487,1011
+bouton (œil) «  Zeig's mir » @ 1432,1011
+icône ← «  Zurück » @ 92,1092
+icône « Weiter  » → @ 1831,1092
+texte « ●  REC » @ 1692,1170
+texte « ✎  Notieren » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedback-Modus » @ 828,1170

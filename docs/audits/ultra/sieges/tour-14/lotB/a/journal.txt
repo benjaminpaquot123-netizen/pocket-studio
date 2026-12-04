@@ -1,0 +1,1024 @@
+#0 SIEGE lang=de device=tablet11Land font=100 mode=pro theme=- fresh=non gestes.max=300 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=4.2 simule_s=2.4 jvm_s=9.0 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE bc0ee96c89 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 1572 1086
+#1 DOIGT scroll_hint « ↓ 3 weitere »
+#2 ROUTE launch | MODE pro | EMPREINTE b7067f904b | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 1334 1110
+#2 DOIGT launch_learn « Ich lerne »
+#3 ROUTE dialogue:mode_step | MODE pro | EMPREINTE 87d20c2d98 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 1240 1071
+#3 DOIGT mode_card_pro « Pro »
+#4 ROUTE dialogue:tuto_chooser | MODE pro | EMPREINTE 8aed373183 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > glisse 960 1000 960 200
+#4 DOIGT tuto_style_trance « Trance »
+#5 ROUTE dialogue:tuto_chooser | MODE pro | EMPREINTE e11cdbf7f2 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > glisse 960 1000 960 200
+#5 DOIGT rien
+#6 ROUTE dialogue:tuto_chooser | MODE pro | EMPREINTE 030cf83304 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > glisse 960 1000 960 200
+#6 DOIGT tuto_style_amapiano « Amapiano »
+#7 ROUTE dialogue:tuto_chooser | MODE pro | EMPREINTE e2c9cacc67 | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 960 1081
+#7 DOIGT tuto_style_phonk « Phonk »
+#8 ROUTE tab_Sons | MODE pro | EMPREINTE 12412c4b95 | project=p-cd77c693 tuto=phonk/Pro active=true step=ref done=0 chapters=- playing=false
+#8 SON Son : rien ne joue.
+#8 LAYOUT TARGET « ▸ Warum? » 1252 x 20 dp (touch 1252 x 48)
+#8 > touche 960 1008
+#8 DOIGT tuto_listen «  Beispiel anhören »
+#9 ROUTE tab_Sons | MODE pro | EMPREINTE db30bf9cf1 | project=p-cd77c693 tuto=phonk/Pro active=true step=ref done=0 chapters=- playing=false
+#9 SON Son : l'exemple du tuto joue (encore 7 s).
+#9 > touche 1831 1092
+#9 DOIGT tuto_next « Weiter  »
+#10 ROUTE tab_Sons | MODE pro | EMPREINTE bd69d5d6a7 | project=p-cd77c693 tuto=phonk/Pro active=true step=tempo done=1 chapters=- playing=false
+#10 SON Son : rien ne joue.
+#10 LAYOUT CONTRAST « 3 » 1.82:1 (needs 4.5:1, 12 sp)
+#10 > touche 73 114
+#10 DOIGT top_tempo « Tempo: 120 BPM »
+#11 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE 927315a6fa | project=p-cd77c693 tuto=phonk/Pro active=true step=tempo done=1 chapters=- playing=false
+#11 SON Son : rien ne joue.
+#11 LAYOUT OVERLAP « Tempo » over the touchable « Tabelle schließen » (73 x 28 dp)
+#11 LAYOUT OVERLAP « ? » over the touchable « Tabelle schließen » (7 x 15 dp)
+#11 LAYOUT OVERLAP « Schließen » over the touchable « Tabelle schließen » (69 x 20 dp)
+#11 LAYOUT OVERLAP « 120 » over the touchable « Tabelle schließen » (86 x 53 dp)
+#11 LAYOUT OVERLAP «  BPM » over the touchable « Tabelle schließen » (39 x 24 dp)
+#11 LAYOUT OVERLAP « Zwischen 40 und 300 » over the touchable « Tabelle schließen » (144 x 20 dp)
+#11 LAYOUT OVERLAP « 70 » over the touchable « Tabelle schließen » (21 x 19 dp)
+#11 LAYOUT OVERLAP « 90 » over the touchable « Tabelle schließen » (21 x 19 dp)
+#11 LAYOUT OVERLAP « 120 » over the touchable « Tabelle schließen » (32 x 19 dp)
+#11 LAYOUT OVERLAP « 140 » over the touchable « Tabelle schließen » (32 x 19 dp)
+#11 LAYOUT OVERLAP « 174 » over the touchable « Tabelle schließen » (32 x 19 dp)
+#11 LAYOUT OVERLAP « ½ » over the touchable « Tabelle schließen » (14 x 24 dp)
+#11 LAYOUT OVERLAP « ×2 » over the touchable « Tabelle schließen » (21 x 24 dp)
+#11 LAYOUT OVERLAP « 1 » over the touchable « Tabelle schließen » (14 x 27 dp)
+#11 LAYOUT OVERLAP « 2 » over the touchable « Tabelle schließen » (14 x 27 dp)
+#11 LAYOUT OVERLAP « 3 » over the touchable « Tabelle schließen » (14 x 27 dp)
+#11 LAYOUT OVERLAP « 4 » over the touchable « Tabelle schließen » (14 x 27 dp)
+#11 LAYOUT OVERLAP « 5 » over the touchable « Tabelle schließen » (14 x 27 dp)
+#11 LAYOUT OVERLAP « 6 » over the touchable « Tabelle schließen » (14 x 27 dp)
+#11 LAYOUT OVERLAP « 7 » over the touchable « Tabelle schließen » (14 x 27 dp)
+#11 LAYOUT OVERLAP « 8 » over the touchable « Tabelle schließen » (14 x 27 dp)
+#11 LAYOUT OVERLAP « 9 » over the touchable « Tabelle schließen » (14 x 27 dp)
+#11 LAYOUT OVERLAP « 0 » over the touchable « Tabelle schließen » (14 x 27 dp)
+#11 LAYOUT OVERLAP « OK » over the touchable « Tabelle schließen » (33 x 27 dp)
+#11 LAYOUT OVERLAP « Im Takt tippen » over the touchable « Tabelle schließen » (109 x 24 dp)
+#11 LAYOUT OVERLAP « Tippe hier auf jeden Schlag: Das Tempo folgt. » over the touchable « Tabelle schließen » (277 x 18 dp)
+#11 > touche 653 801
+#11 DOIGT tempo_key_1 « 1 »
+#12 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE 8d1e00ef74 | project=p-cd77c693 tuto=phonk/Pro active=true step=tempo done=1 chapters=- playing=false
+#12 SON Son : rien ne joue.
+#12 LAYOUT OVERLAP « 1 » over the touchable « Tabelle schließen » (29 x 53 dp)
+#12 > touche 1267 801
+#12 DOIGT tempo_key_3 « 3 »
+#13 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE 83152f2113 | project=p-cd77c693 tuto=phonk/Pro active=true step=tempo done=1 chapters=- playing=false
+#13 SON Son : rien ne joue.
+#13 LAYOUT OVERLAP « 13 » over the touchable « Tabelle schließen » (57 x 53 dp)
+#13 > touche 960 1044
+#13 DOIGT tempo_key_0 « 0 »
+#14 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE f274cfd4c1 | project=p-cd77c693 tuto=phonk/Pro active=true step=tempo done=1 chapters=- playing=false
+#14 SON Son : rien ne joue.
+#14 LAYOUT OVERLAP « 130 » over the touchable « Tabelle schließen » (86 x 53 dp)
+#14 > touche 1267 1044
+#14 DOIGT tempo_key_ok « OK »
+#15 ROUTE tab_Sons | MODE pro | EMPREINTE bb565d09a0 | project=p-cd77c693 tuto=phonk/Pro active=true step=tempo done=2 chapters=- playing=false
+#15 SON Son : rien ne joue.
+#15 > touche 1123 1092
+#15 DOIGT tuto_next_big « Nächster Schritt  »
+#16 ROUTE tab_Sons | MODE pro | EMPREINTE 4bc6451b37 | project=p-cd77c693 tuto=phonk/Pro active=true step=key done=2 chapters=- playing=false
+#16 SON Son : rien ne joue.
+#16 > touche 960 925
+#16 DOIGT tuto_do « Bring mich hin »
+#17 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE 7fb8478c07 | project=p-cd77c693 tuto=phonk/Pro active=true step=key done=2 chapters=- playing=false
+#17 SON Son : rien ne joue.
+#17 LAYOUT OVERLAP « Tonart des Tracks » over the touchable « Tabelle schließen » (189 x 28 dp)
+#17 LAYOUT OVERLAP « Tonart des Tracks: keine » over the touchable « Tabelle schließen » (163 x 20 dp)
+#17 LAYOUT OVERLAP « Tonleiter » over the touchable « Tabelle schließen » (59 x 20 dp)
+#17 LAYOUT OVERLAP « Dur » over the touchable « Tabelle schließen » (27 x 24 dp)
+#17 LAYOUT OVERLAP « Moll » over the touchable « Tabelle schließen » (32 x 24 dp)
+#17 LAYOUT OVERLAP « Dorisch » over the touchable « Tabelle schließen » (58 x 24 dp)
+#17 LAYOUT OVERLAP « Moll-Penta » over the touchable « Tabelle schließen » (82 x 24 dp)
+#17 LAYOUT OVERLAP « Dur-Penta » over the touchable « Tabelle schließen » (76 x 24 dp)
+#17 LAYOUT OVERLAP « Blues » over the touchable « Tabelle schließen » (42 x 24 dp)
+#17 LAYOUT OVERLAP « Phrygisch » over the touchable « Tabelle schließen » (75 x 24 dp)
+#17 LAYOUT OVERLAP « Harmonisch Moll » over the touchable « Tabelle schließen » (128 x 24 dp)
+#17 LAYOUT OVERLAP « Grundton » over the touchable « Tabelle schließen » (64 x 20 dp)
+#17 LAYOUT OVERLAP « C » over the touchable « Tabelle schließen » (12 x 24 dp)
+#17 LAYOUT OVERLAP « C♯ » over the touchable « Tabelle schließen » (21 x 24 dp)
+#17 LAYOUT OVERLAP « D » over the touchable « Tabelle schließen » (11 x 24 dp)
+#17 LAYOUT OVERLAP « E♭ » over the touchable « Tabelle schließen » (15 x 24 dp)
+#17 LAYOUT OVERLAP « E » over the touchable « Tabelle schließen » (9 x 24 dp)
+#17 LAYOUT OVERLAP « F » over the touchable « Tabelle schließen » (9 x 24 dp)
+#17 LAYOUT OVERLAP « F♯ » over the touchable « Tabelle schließen » (18 x 24 dp)
+#17 LAYOUT OVERLAP « G » over the touchable « Tabelle schließen » (12 x 24 dp)
+#17 LAYOUT OVERLAP « A♭ » over the touchable « Tabelle schließen » (17 x 24 dp)
+#17 LAYOUT OVERLAP « A » over the touchable « Tabelle schließen » (11 x 24 dp)
+#17 LAYOUT OVERLAP « B » over the touchable « Tabelle schließen » (11 x 24 dp)
+#17 LAYOUT OVERLAP « H » over the touchable « Tabelle schließen » (12 x 24 dp)
+#17 LAYOUT OVERLAP « Geschafft! Die Farbe des Songs ist gewählt. » over the touchable « Tabelle schließen » (341 x 24 dp)
+#17 LAYOUT OVERLAP « Zurück zum Tutorial » over the touchable « Tabelle schließen » (139 x 20 dp)
+#17 > touche 590 747
+#17 DOIGT tuto_scale_Phrygian « Phrygisch »
+#18 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE 5500ce11fd | project=p-cd77c693 tuto=phonk/Pro active=true step=key done=2 chapters=- playing=false
+#18 SON Son : rien ne joue.
+#18 LAYOUT OVERLAP « Phrygisch » over the touchable « Tabelle schließen » (79 x 24 dp)
+#18 > touche 985 879
+#18 DOIGT tuto_root_5 « F »
+#19 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE 4339c6b128 | project=p-cd77c693 tuto=phonk/Pro active=true step=key done=3 chapters=1 playing=false
+#19 SON Son : rien ne joue.
+#19 LAYOUT OVERLAP « Tonart des Tracks: F · Phrygisch » over the touchable « Tabelle schließen » (214 x 20 dp)
+#19 > touche 960 1125
+#19 DOIGT tuto_key_continue « Zurück zum Tutorial »
+#20 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 5b38280b50 | project=p-cd77c693 tuto=phonk/Pro active=true step=key done=3 chapters=1 playing=false
+#20 SON Son : rien ne joue.
+#20 > touche 1779 1092
+#20 DOIGT tuto_chapter_next_folded « Nächstes Kapitel »
+#21 ROUTE tab_Sons | MODE pro | EMPREINTE 8fd43b81ed | project=p-cd77c693 tuto=phonk/Pro active=true step=kick_do done=3 chapters=1 playing=false
+#21 SON Son : rien ne joue.
+#21 LAYOUT CONTRAST « 1 » 3.95:1 (needs 4.5:1, 12 sp)
+#21 > touche 1101 450
+#21 DOIGT step_0 « Step 1 »
+#22 ROUTE tab_Sons | MODE pro | EMPREINTE 3d5ad6aa17 | project=p-cd77c693 tuto=phonk/Pro active=true step=kick_do done=3 chapters=1 playing=false
+#22 SON Son : rien ne joue.
+#22 > touche 1725 451
+#22 DOIGT step_6 « Step 7 »
+#23 ROUTE tab_Sons | MODE pro | EMPREINTE 222698a9a3 | project=p-cd77c693 tuto=phonk/Pro active=true step=kick_do done=3 chapters=1 playing=false
+#23 SON Son : rien ne joue.
+#23 > touche 1309 580
+#23 DOIGT step_10 « Step 11 »
+#24 ROUTE tab_Sons | MODE pro | EMPREINTE c8557f23f2 | project=p-cd77c693 tuto=phonk/Pro active=true step=kick_do done=4 chapters=1 playing=false
+#24 SON Son : rien ne joue.
+#24 LAYOUT CONTRAST « ⇠ » 4.34:1 (needs 4.5:1, 14 sp)
+#24 > touche 1424 1092
+#24 DOIGT tuto_next_big « Nächster Schritt  »
+#25 ROUTE tab_Sons | MODE pro | EMPREINTE 04e1bb2181 | project=p-cd77c693 tuto=phonk/Pro active=true step=clap_do done=4 chapters=1 playing=false
+#25 SON Son : rien ne joue.
+#25 LAYOUT CONTRAST « Clap » 4.03:1 (needs 4.5:1, 14 sp)
+#25 LAYOUT CONTRAST « 2 » 3.40:1 (needs 4.5:1, 12 sp)
+#25 > touche 1517 451
+#25 DOIGT step_4 « Step 5 »
+#26 ROUTE tab_Sons | MODE pro | EMPREINTE 6adaaacfea | project=p-cd77c693 tuto=phonk/Pro active=true step=clap_do done=4 chapters=1 playing=false
+#26 SON Son : rien ne joue.
+#26 LAYOUT CONTRAST « 4 » 3.41:1 (needs 4.5:1, 12 sp)
+#26 > touche 1517 580
+#26 DOIGT step_12 « Step 13 »
+#27 ROUTE tab_Sons | MODE pro | EMPREINTE c18e96fe01 | project=p-cd77c693 tuto=phonk/Pro active=true step=clap_do done=5 chapters=1 playing=false
+#27 SON Son : rien ne joue.
+#27 LAYOUT CONTRAST « Clap » 3.92:1 (needs 4.5:1, 14 sp)
+#27 > touche 1424 1092
+#27 DOIGT tuto_next_big « Nächster Schritt  »
+#28 ROUTE tab_Sons | MODE pro | EMPREINTE 0548fa7ba8 | project=p-cd77c693 tuto=phonk/Pro active=true step=snare_do done=5 chapters=1 playing=false
+#28 SON Son : rien ne joue.
+#28 LAYOUT CONTRAST « Snare » 4.09:1 (needs 4.5:1, 14 sp)
+#28 > touche 1517 580
+#28 DOIGT step_12 « Step 13 »
+#29 ROUTE tab_Sons | MODE pro | EMPREINTE 0046f6aec9 | project=p-cd77c693 tuto=phonk/Pro active=true step=snare_do done=6 chapters=1 playing=false
+#29 SON Son : rien ne joue.
+#29 LAYOUT CONTRAST « Snare » 3.93:1 (needs 4.5:1, 14 sp)
+#29 > touche 1424 1092
+#29 DOIGT tuto_next_big « Nächster Schritt  »
+#30 ROUTE tab_Sons | MODE pro | EMPREINTE ccf8dd3a35 | project=p-cd77c693 tuto=phonk/Pro active=true step=hat_rolls done=6 chapters=1 playing=false
+#30 SON Son : rien ne joue.
+#30 LAYOUT CONTRAST « STEPS: HI-HAT » 1.94:1 (needs 4.5:1, 12 sp)
+#30 LAYOUT CONTRAST « ? » 1.68:1 (needs 4.5:1, 12 sp)
+#30 LAYOUT CONTRAST « Alle Pads » 1.90:1 (needs 4.5:1, 14 sp)
+#30 LAYOUT CONTRAST « 1 » 3.59:1 (needs 4.5:1, 12 sp)
+#30 > touche 960 927
+#30 DOIGT tuto_need «   Auf 2 Takte umstellen »
+#31 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 7256102e6c | project=p-cd77c693 tuto=phonk/Pro active=true step=hat_rolls done=6 chapters=1 playing=false
+#31 SON Son : rien ne joue.
+#31 LAYOUT CONTRAST « Hi-Hat » 4.29:1 (needs 4.5:1, 14 sp)
+#31 LAYOUT CONTRAST « STEPS: HI-HAT » 1.90:1 (needs 4.5:1, 12 sp)
+#31 LAYOUT CONTRAST « ? » 1.73:1 (needs 4.5:1, 12 sp)
+#31 LAYOUT CONTRAST « Alle Pads » 1.86:1 (needs 4.5:1, 14 sp)
+#31 LAYOUT CONTRAST « 1 » 3.60:1 (needs 4.5:1, 12 sp)
+#31 > touche 1225 825
+#31 DOIGT fill_2 « 1/2 »
+#32 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 26ef33f08b | project=p-cd77c693 tuto=phonk/Pro active=true step=hat_rolls done=6 chapters=1 playing=false
+#32 SON Son : rien ne joue.
+#32 LAYOUT CONTRAST « 1/2 » 4.12:1 (needs 4.5:1, 14 sp)
+#32 LAYOUT CONTRAST « ⇠ » 4.39:1 (needs 4.5:1, 14 sp)
+#32 > touche 1829 631
+#32 DOIGT step_15 « Step 16 »
+#33 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE ea740e95cd | project=p-cd77c693 tuto=phonk/Pro active=true step=hat_rolls done=6 chapters=1 playing=false
+#33 SON Son : rien ne joue.
+#33 > touche 1347 309
+#33 DOIGT drum_page_1 « 2 »
+#34 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 6ae00cc763 | project=p-cd77c693 tuto=phonk/Pro active=true step=hat_rolls done=6 chapters=1 playing=false
+#34 SON Son : rien ne joue.
+#34 > appui-long 1829 631
+#34 DOIGT step_31 « Step 16 »
+#35 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 5806e63dfe | project=p-cd77c693 tuto=phonk/Pro active=true step=hat_rolls done=6 chapters=1 playing=false
+#35 SON Son : rien ne joue.
+#35 > touche 1453 531
+#35 DOIGT roll_2 « ×2 »
+#36 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE e32b610c57 | project=p-cd77c693 tuto=phonk/Pro active=true step=hat_rolls done=6 chapters=1 playing=false
+#36 SON Son : rien ne joue.
+#36 > touche 1824 244
+#36 DOIGT roll_close
+#37 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 6a6c155871 | project=p-cd77c693 tuto=phonk/Pro active=true step=hat_rolls done=6 chapters=1 playing=false
+#37 SON Son : rien ne joue.
+#37 > appui-long 1725 631
+#37 DOIGT step_30 « Step 15 »
+#38 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 5b4369561b | project=p-cd77c693 tuto=phonk/Pro active=true step=hat_rolls done=6 chapters=1 playing=false
+#38 SON Son : rien ne joue.
+#38 > touche 1349 531
+#38 DOIGT roll_2 « ×2 »
+#39 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE bd5532aa19 | project=p-cd77c693 tuto=phonk/Pro active=true step=hat_rolls done=7 chapters=1 playing=false
+#39 SON Son : rien ne joue.
+#39 > touche 960 1092
+#39 DOIGT tuto_next_folded « Geschafft »
+#40 ROUTE tab_Sons | MODE pro | EMPREINTE 589ff04131 | project=p-cd77c693 tuto=phonk/Pro active=true step=ohat_do done=7 chapters=1 playing=false
+#40 SON Son : rien ne joue.
+#40 LAYOUT CONTRAST « STEPS: OFFENE HI-HAT » 1.24:1 (needs 4.5:1, 12 sp)
+#40 LAYOUT CONTRAST « ? » 1.40:1 (needs 4.5:1, 12 sp)
+#40 LAYOUT CONTRAST « Alle Pads » 1.30:1 (needs 4.5:1, 14 sp)
+#40 > touche 1725 622
+#40 DOIGT step_14 « Step 15 »
+#41 ROUTE tab_Sons | MODE pro | EMPREINTE 4a007cac89 | project=p-cd77c693 tuto=phonk/Pro active=true step=ohat_do done=7 chapters=1 playing=false
+#41 SON Son : rien ne joue.
+#41 > touche 1347 300
+#41 DOIGT drum_page_1 « 2 »
+#42 ROUTE tab_Sons | MODE pro | EMPREINTE d6ebf87a6e | project=p-cd77c693 tuto=phonk/Pro active=true step=ohat_do done=7 chapters=1 playing=false
+#42 SON Son : rien ne joue.
+#42 > touche 1725 622
+#42 DOIGT step_30 « Step 15 »
+#43 ROUTE tab_Sons | MODE pro | EMPREINTE ee2818e030 | project=p-cd77c693 tuto=phonk/Pro active=true step=ohat_do done=8 chapters=1,2 playing=false
+#43 SON Son : rien ne joue.
+#43 LAYOUT CONTRAST « Offene Hi-Hat » 4.35:1 (needs 4.5:1, 14 sp)
+#43 LAYOUT CONTRAST « ? » 1.38:1 (needs 4.5:1, 12 sp)
+#43 LAYOUT CONTRAST « Alle Pads » 1.24:1 (needs 4.5:1, 14 sp)
+#43 > touche 1424 1092
+#43 DOIGT tuto_next_big « Nächster Schritt  »
+#44 ROUTE tab_Sons | MODE pro | EMPREINTE dee4225b9b | project=p-cd77c693 tuto=phonk/Pro active=true step=drums_hear done=8 chapters=1,2 playing=false
+#44 SON Son : rien ne joue.
+#44 > touche 960 927
+#44 DOIGT tuto_play_mine «   Dein Ergebnis anhören »
+#45 ROUTE tab_Sons | MODE pro | EMPREINTE 06c2c67104 | project=p-cd77c693 tuto=phonk/Pro active=true step=drums_hear done=8 chapters=1,2 playing=true
+#45 SON Son : la musique du projet joue en boucle.
+#45 > touche 1831 1092
+#45 DOIGT tuto_next « Weiter  »
+#46 ROUTE tab_Sons | MODE pro | EMPREINTE 97d451c49e | project=p-cd77c693 tuto=phonk/Pro active=true step=drums_hear done=9 chapters=1,2 playing=true
+#46 SON Son : la musique du projet joue en boucle.
+#46 > touche 1426 1092
+#46 DOIGT tuto_next_big « Nächstes Kapitel  »
+#47 ROUTE tab_Sons | MODE pro | EMPREINTE 0bc74b8962 | project=p-cd77c693 tuto=phonk/Pro active=true step=bass_hear done=9 chapters=1,2 playing=true
+#47 SON Son : la musique du projet joue en boucle.
+#47 LAYOUT CONTRAST « Offene Hi-Hat » 4.41:1 (needs 4.5:1, 14 sp)
+#47 LAYOUT CONTRAST « STEPS: OFFENE HI-HAT » 1.26:1 (needs 4.5:1, 12 sp)
+#47 LAYOUT CONTRAST « ? » 1.34:1 (needs 4.5:1, 12 sp)
+#47 LAYOUT CONTRAST « Alle Pads » 1.23:1 (needs 4.5:1, 14 sp)
+#47 > touche 960 1008
+#47 DOIGT tuto_listen «  Beispiel anhören »
+#48 ROUTE tab_Sons | MODE pro | EMPREINTE 38522361f1 | project=p-cd77c693 tuto=phonk/Pro active=true step=bass_hear done=9 chapters=1,2 playing=false
+#48 SON Son : l'exemple du tuto joue (encore 3 s).
+#48 > touche 1831 1092
+#48 DOIGT tuto_next « Weiter  »
+#49 ROUTE tab_Sons | MODE pro | EMPREINTE 4b72ade690 | project=p-cd77c693 tuto=phonk/Pro active=true step=bass_do done=10 chapters=1,2 playing=false
+#49 SON Son : rien ne joue.
+#49 LAYOUT CONTRAST « Alle Pads » 1.25:1 (needs 4.5:1, 14 sp)
+#49 > touche 960 927
+#49 DOIGT tuto_need «   808-Spur erstellen »
+#50 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 892758f0ae | project=p-cd77c693 tuto=phonk/Pro active=true step=bass_do done=10 chapters=1,2 playing=false
+#50 SON Son : rien ne joue.
+#50 LAYOUT TARGET « F2 F Spielen » 56 x 23 dp (touch 56 x 48)
+#50 LAYOUT TARGET « E2 E Spielen » 56 x 23 dp (touch 56 x 48)
+#50 LAYOUT TARGET « E♭2 E♭ Spielen » 56 x 23 dp (touch 56 x 48)
+#50 LAYOUT TARGET « D2 D Spielen » 56 x 23 dp (touch 56 x 48)
+#50 LAYOUT TARGET « D♭2 D♭ Spielen » 56 x 23 dp (touch 56 x 48)
+#50 LAYOUT TARGET « C2 C2 Spielen » 56 x 23 dp (touch 56 x 48)
+#50 LAYOUT TARGET « H1 H Spielen » 56 x 23 dp (touch 56 x 48)
+#50 LAYOUT TARGET « B1 B Spielen » 56 x 23 dp (touch 56 x 48)
+#50 LAYOUT TARGET « A1 A Spielen » 56 x 23 dp (touch 56 x 48)
+#50 LAYOUT TARGET « A♭1 A♭ Spielen » 56 x 23 dp (touch 56 x 48)
+#50 LAYOUT TARGET « G1 G Spielen » 56 x 23 dp (touch 56 x 48)
+#50 LAYOUT TARGET « G♭1 G♭ Spielen » 56 x 23 dp (touch 56 x 48)
+#50 LAYOUT TARGET « F1 F Spielen » 56 x 23 dp (touch 56 x 48)
+#50 > touche 375 904
+#50 DOIGT rien
+#51 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 9c6975e2b2 | project=p-cd77c693 tuto=phonk/Pro active=true step=bass_do done=10 chapters=1,2 playing=false
+#51 SON Son : 1 note du synthé.
+#51 > touche 600 904
+#51 DOIGT rien
+#52 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 2e26a0f03e | project=p-cd77c693 tuto=phonk/Pro active=true step=bass_do done=10 chapters=1,2 playing=false
+#52 SON Son : 1 note du synthé.
+#52 > touche 735 904
+#52 DOIGT rien
+#53 ROUTE synth/tab_Sons | MODE pro | EMPREINTE e689b9bec7 | project=p-cd77c693 tuto=phonk/Pro active=true step=bass_do done=10 chapters=1,2 playing=false
+#53 SON Son : 1 note du synthé.
+#53 > touche 847 666
+#53 DOIGT rien
+#54 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 5821fed087 | project=p-cd77c693 tuto=phonk/Pro active=true step=bass_do done=10 chapters=1,2 playing=false
+#54 SON Son : 1 note du synthé.
+#54 > touche 914 496
+#54 DOIGT rien
+#55 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 7aa1288ef0 | project=p-cd77c693 tuto=phonk/Pro active=true step=bass_do done=10 chapters=1,2 playing=false
+#55 SON Son : 1 note du synthé.
+#55 > touche 1804 354
+#55 DOIGT tuto_roll_copy « Kopieren »
+#56 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 2073ab07d8 | project=p-cd77c693 tuto=phonk/Pro active=true step=bass_do done=11 chapters=1,2 playing=false
+#56 SON Son : rien ne joue.
+#56 > touche 960 1092
+#56 DOIGT tuto_next_folded « Geschafft »
+#57 ROUTE tab_Sons | MODE pro | EMPREINTE 08ea510665 | project=p-cd77c693 tuto=phonk/Pro active=true step=bass_pump done=11 chapters=1,2 playing=false
+#57 SON Son : rien ne joue.
+#57 > touche 60 367
+#57 DOIGT tab_Mix « Mix »
+#58 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 37da042e79 | project=p-cd77c693 tuto=phonk/Pro active=true step=bass_pump done=11 chapters=1,2 playing=false
+#58 SON Son : rien ne joue.
+#58 LAYOUT CONTRAST « ? » 3.93:1 (needs 4.5:1, 12 sp)
+#58 > touche 444 316
+#58 DOIGT strip_more_2 « 808 »
+#59 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 1c49f5fa06 | project=p-cd77c693 tuto=phonk/Pro active=true step=bass_pump done=11 chapters=1,2 playing=false
+#59 SON Son : rien ne joue.
+#59 LAYOUT OVERLAP « 808 » over the touchable « Tabelle schließen » (42 x 28 dp)
+#59 LAYOUT OVERLAP « Stumm » over the touchable « Tabelle schließen » (48 x 20 dp)
+#59 LAYOUT OVERLAP « Solo » over the touchable « Tabelle schließen » (31 x 20 dp)
+#59 LAYOUT OVERLAP « Lautstärke » over the touchable « Tabelle schließen » (79 x 24 dp)
+#59 LAYOUT OVERLAP « +0,0 dB » over the touchable « Tabelle schließen » (54 x 17 dp)
+#59 LAYOUT OVERLAP « Panorama » over the touchable « Tabelle schließen » (75 x 24 dp)
+#59 LAYOUT OVERLAP « Mitte » over the touchable « Tabelle schließen » (34 x 17 dp)
+#59 LAYOUT OVERLAP «  Was spielt » over the touchable « Tabelle schließen » (74 x 20 dp)
+#59 LAYOUT OVERLAP «  Kurven » over the touchable « Tabelle schließen » (52 x 20 dp)
+#59 LAYOUT OVERLAP « Effekte » over the touchable « Tabelle schließen » (47 x 20 dp)
+#59 LAYOUT OVERLAP « Aktive Effekte: 0 von 8 » over the touchable « Tabelle schließen » (153 x 20 dp)
+#59 LAYOUT OVERLAP «   Effekt hinzufügen » over the touchable « Tabelle schließen » (128 x 20 dp)
+#59 LAYOUT OVERLAP « „Distortion“ stellt auch ein: » over the touchable « Tabelle schließen » (185 x 20 dp)
+#59 LAYOUT OVERLAP « Farbe » over the touchable « Tabelle schließen » (38 x 20 dp)
+#59 LAYOUT OVERLAP « Dunkel 16 » over the touchable « Tabelle schließen » (70 x 17 dp)
+#59 LAYOUT OVERLAP « Dreck » over the touchable « Tabelle schließen » (39 x 20 dp)
+#59 LAYOUT OVERLAP « 90 % » over the touchable « Tabelle schließen » (37 x 17 dp)
+#59 LAYOUT OVERLAP « Fertige Vibes » over the touchable « Tabelle schließen » (90 x 20 dp)
+#59 LAYOUT OVERLAP « Für: 808 » over the touchable « Tabelle schließen » (57 x 20 dp)
+#59 LAYOUT OVERLAP « Favoriten » over the touchable « Tabelle schließen » (63 x 20 dp)
+#59 LAYOUT OVERLAP « Atmosphäre » over the touchable « Tabelle schließen » (83 x 20 dp)
+#59 LAYOUT OVERLAP « Bewegung » over the touchable « Tabelle schließen » (72 x 20 dp)
+#59 > touche 960 727
+#59 DOIGT fx_add_2 «   Effekt hinzufügen »
+#60 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 10ca25348a | project=p-cd77c693 tuto=phonk/Pro active=true step=bass_pump done=11 chapters=1,2 playing=false
+#60 SON Son : rien ne joue.
+#60 LAYOUT OVERLAP «   Effektliste schließen » over the touchable « Tabelle schließen » (147 x 20 dp)
+#60 LAYOUT OVERLAP « Tippe auf die gewünschten Effekte: Sie werden nacheinander angehängt, der Reihe nach. » over the touchable « Tabelle schließen » (541 x 18 dp)
+#60 LAYOUT OVERLAP « Verzerrung & Farbe » over the touchable « Tabelle schließen » (131 x 20 dp)
+#60 LAYOUT OVERLAP « Equalizer » over the touchable « Tabelle schließen » (64 x 20 dp)
+#60 LAYOUT OVERLAP « Sättigung » over the touchable « Tabelle schließen » (66 x 20 dp)
+#60 LAYOUT OVERLAP « Bitcrusher » over the touchable « Tabelle schließen » (71 x 20 dp)
+#60 LAYOUT OVERLAP « Parametrischer EQ » over the touchable « Tabelle schließen » (127 x 20 dp)
+#60 LAYOUT OVERLAP « Altes Vinyl » over the touchable « Tabelle schließen » (74 x 20 dp)
+#60 LAYOUT OVERLAP « Walkie-Talkie » over the touchable « Tabelle schließen » (92 x 20 dp)
+#60 LAYOUT OVERLAP « Distortion » over the touchable « Tabelle schließen » (68 x 20 dp)
+#60 LAYOUT OVERLAP « Hörbarer Bass » over the touchable « Tabelle schließen » (98 x 20 dp)
+#60 LAYOUT OVERLAP « Filter & Bewegung » over the touchable « Tabelle schließen » (123 x 20 dp)
+#60 LAYOUT OVERLAP « Chorus » over the touchable « Tabelle schließen » (50 x 20 dp)
+#60 LAYOUT OVERLAP « Filter » over the touchable « Tabelle schließen » (35 x 20 dp)
+#60 LAYOUT OVERLAP « Flanger » over the touchable « Tabelle schließen » (51 x 20 dp)
+#60 LAYOUT OVERLAP « Phaser » over the touchable « Tabelle schließen » (48 x 20 dp)
+#60 LAYOUT OVERLAP « Tremolo » over the touchable « Tabelle schließen » (56 x 20 dp)
+#60 LAYOUT OVERLAP « Wah-Wah » over the touchable « Tabelle schließen » (67 x 20 dp)
+#60 LAYOUT OVERLAP « Auto-Pan » over the touchable « Tabelle schließen » (65 x 20 dp)
+#60 LAYOUT OVERLAP « Wobble » over the touchable « Tabelle schließen » (52 x 20 dp)
+#60 LAYOUT OVERLAP « Raum » over the touchable « Tabelle schließen » (39 x 3 dp)
+#60 > glisse 960 1000 960 500
+#60 DOIGT rien
+#61 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 9a63cb64c2 | project=p-cd77c693 tuto=phonk/Pro active=true step=bass_pump done=11 chapters=1,2 playing=false
+#61 SON Son : rien ne joue.
+#61 LAYOUT OVERLAP « Raum » over the touchable « Tabelle schließen » (39 x 20 dp)
+#61 LAYOUT OVERLAP « Stereobreite » over the touchable « Tabelle schließen » (83 x 20 dp)
+#61 LAYOUT OVERLAP « Echo » over the touchable « Tabelle schließen » (34 x 20 dp)
+#61 LAYOUT OVERLAP « Ping-Pong-Echo » over the touchable « Tabelle schließen » (115 x 20 dp)
+#61 LAYOUT OVERLAP « Reverb » over the touchable « Tabelle schließen » (47 x 20 dp)
+#61 LAYOUT OVERLAP « Dynamik » over the touchable « Tabelle schließen » (60 x 20 dp)
+#61 LAYOUT OVERLAP « Kompressor » over the touchable « Tabelle schließen » (83 x 20 dp)
+#61 LAYOUT OVERLAP « Pumpen » over the touchable « Tabelle schließen » (57 x 20 dp)
+#61 LAYOUT OVERLAP « Noise Gate » over the touchable « Tabelle schließen » (75 x 20 dp)
+#61 LAYOUT OVERLAP « Multiband-OTT » over the touchable « Tabelle schließen » (105 x 20 dp)
+#61 LAYOUT OVERLAP « Soft Clipper » over the touchable « Tabelle schließen » (81 x 20 dp)
+#61 LAYOUT OVERLAP « Kreativ » over the touchable « Tabelle schließen » (48 x 20 dp)
+#61 LAYOUT OVERLAP « Roboter » over the touchable « Tabelle schließen » (54 x 20 dp)
+#61 LAYOUT OVERLAP « Chopper » over the touchable « Tabelle schließen » (59 x 20 dp)
+#61 LAYOUT OVERLAP « Frequenzshifter » over the touchable « Tabelle schließen » (107 x 20 dp)
+#61 LAYOUT OVERLAP « Tape-Stop » over the touchable « Tabelle schließen » (72 x 20 dp)
+#61 LAYOUT OVERLAP « Farbe » over the touchable « Tabelle schließen » (38 x 13 dp)
+#61 LAYOUT OVERLAP « Dunkel 16 » over the touchable « Tabelle schließen » (70 x 11 dp)
+#61 > touche 791 902
+#61 DOIGT fx_pick_2_PUMP « Pumpen »
+#62 ROUTE dialogue:tuto_ticked_toast | MODE pro | EMPREINTE bb0b3e6034 | project=p-cd77c693 tuto=phonk/Pro active=true step=bass_pump done=12 chapters=1,2,3 playing=false
+#62 SON Son : rien ne joue.
+#62 LAYOUT OVERLAP « Aktive Effekte: 1 von 8 » over the touchable « Tabelle schließen » (149 x 20 dp)
+#62 LAYOUT OVERLAP « 1. Pumpen » over the touchable « Tabelle schließen » (71 x 20 dp)
+#62 LAYOUT OVERLAP « Tiefe » over the touchable « Tabelle schließen » (34 x 20 dp)
+#62 LAYOUT OVERLAP « 70 % » over the touchable « Tabelle schließen » (37 x 17 dp)
+#62 LAYOUT OVERLAP « Release » over the touchable « Tabelle schließen » (52 x 20 dp)
+#62 LAYOUT OVERLAP « 135 ms » over the touchable « Tabelle schließen » (53 x 17 dp)
+#62 LAYOUT OVERLAP « Auslösen » over the touchable « Tabelle schließen » (60 x 20 dp)
+#62 LAYOUT OVERLAP « Bassdrum » over the touchable « Tabelle schließen » (69 x 17 dp)
+#62 LAYOUT OVERLAP « Reagiert auf » over the touchable « Tabelle schließen » (81 x 20 dp)
+#62 LAYOUT OVERLAP « Die Schläge im Raster » over the touchable « Tabelle schließen » (149 x 17 dp)
+#62 > touche 1345 108
+#62 DOIGT strip_sheet_close « Schließen »
+#63 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE ff8fb1c463 | project=p-cd77c693 tuto=phonk/Pro active=true step=bass_pump done=12 chapters=1,2,3 playing=false
+#63 SON Son : rien ne joue.
+#63 > touche 1779 1092
+#63 DOIGT tuto_chapter_next_folded « Nächstes Kapitel »
+#64 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE dcdb03893e | project=p-cd77c693 tuto=phonk/Pro active=true step=lead_hear done=12 chapters=1,2,3 playing=false
+#64 SON Son : rien ne joue.
+#64 > touche 1863 993
+#64 DOIGT tuto_fold
+#65 ROUTE tab_Mix | MODE pro | EMPREINTE cdc1eb56fb | project=p-cd77c693 tuto=phonk/Pro active=true step=lead_hear done=12 chapters=1,2,3 playing=false
+#65 SON Son : rien ne joue.
+#65 LAYOUT CONTRAST « Keine Übersteuerung: alles gut. » 1.69:1 (needs 4.5:1, 13 sp)
+#65 > touche 1831 1092
+#65 DOIGT tuto_next « Weiter  »
+#66 ROUTE tab_Mix | MODE pro | EMPREINTE ab55c34da1 | project=p-cd77c693 tuto=phonk/Pro active=true step=lead_do done=13 chapters=1,2,3 playing=false
+#66 SON Son : rien ne joue.
+#66 > touche 960 927
+#66 DOIGT tuto_need «   Melodie-Spur erstellen »
+#67 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 246e4b0be8 | project=p-cd77c693 tuto=phonk/Pro active=true step=lead_do done=13 chapters=1,2,3 playing=false
+#67 SON Son : rien ne joue.
+#67 LAYOUT TARGET « C5 C5 Spielen » 56 x 23 dp (touch 56 x 48)
+#67 LAYOUT TARGET « H4 H Spielen » 56 x 23 dp (touch 56 x 48)
+#67 LAYOUT TARGET « B4 B Spielen » 56 x 23 dp (touch 56 x 48)
+#67 LAYOUT TARGET « A4 A Spielen » 56 x 23 dp (touch 56 x 48)
+#67 LAYOUT TARGET « A♭4 A♭ Spielen » 56 x 23 dp (touch 56 x 48)
+#67 LAYOUT TARGET « G4 G Spielen » 56 x 23 dp (touch 56 x 48)
+#67 LAYOUT TARGET « G♭4 G♭ Spielen » 56 x 23 dp (touch 56 x 48)
+#67 LAYOUT TARGET « F4 F Spielen » 56 x 23 dp (touch 56 x 48)
+#67 LAYOUT TARGET « E4 E Spielen » 56 x 23 dp (touch 56 x 48)
+#67 LAYOUT TARGET « E♭4 E♭ Spielen » 56 x 23 dp (touch 56 x 48)
+#67 LAYOUT TARGET « D4 D Spielen » 56 x 23 dp (touch 56 x 48)
+#67 LAYOUT TARGET « D♭4 D♭ Spielen » 56 x 23 dp (touch 56 x 48)
+#67 LAYOUT TARGET « C4 C4 Spielen » 56 x 23 dp (touch 56 x 48)
+#67 > touche 287 734
+#67 DOIGT rien
+#68 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 55980a1200 | project=p-cd77c693 tuto=phonk/Pro active=true step=lead_do done=13 chapters=1,2,3 playing=false
+#68 SON Son : 1 note du synthé.
+#68 > touche 420 734
+#68 DOIGT rien
+#69 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 226e2ab006 | project=p-cd77c693 tuto=phonk/Pro active=true step=lead_do done=13 chapters=1,2,3 playing=false
+#69 SON Son : 1 note du synthé.
+#69 > touche 555 734
+#69 DOIGT rien
+#70 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 312bd8aa9c | project=p-cd77c693 tuto=phonk/Pro active=true step=lead_do done=13 chapters=1,2,3 playing=false
+#70 SON Son : 1 note du synthé.
+#70 > touche 645 632
+#70 DOIGT rien
+#71 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 9702b455a0 | project=p-cd77c693 tuto=phonk/Pro active=true step=lead_do done=13 chapters=1,2,3 playing=false
+#71 SON Son : 1 note du synthé.
+#71 > touche 780 632
+#71 DOIGT rien
+#72 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 8ad2c47370 | project=p-cd77c693 tuto=phonk/Pro active=true step=lead_do done=13 chapters=1,2,3 playing=false
+#72 SON Son : 1 note du synthé.
+#72 > touche 914 700
+#72 DOIGT rien
+#73 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 982012a0a9 | project=p-cd77c693 tuto=phonk/Pro active=true step=lead_do done=13 chapters=1,2,3 playing=false
+#73 SON Son : 1 note du synthé.
+#73 > touche 1804 354
+#73 DOIGT tuto_roll_copy « Kopieren »
+#74 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 84df3a8c2d | project=p-cd77c693 tuto=phonk/Pro active=true step=lead_do done=14 chapters=1,2,3,4 playing=false
+#74 SON Son : rien ne joue.
+#74 > touche 1779 1092
+#74 DOIGT tuto_chapter_next_folded « Nächstes Kapitel »
+#75 ROUTE tab_Sons | MODE pro | EMPREINTE f7f809ac1c | project=p-cd77c693 tuto=phonk/Pro active=true step=pad_do done=14 chapters=1,2,3,4 playing=false
+#75 SON Son : rien ne joue.
+#75 > touche 960 927
+#75 DOIGT tuto_need «   Akkorde-Spur erstellen »
+#76 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 0ae94a788c | project=p-cd77c693 tuto=phonk/Pro active=true step=pad_do done=14 chapters=1,2,3,4 playing=false
+#76 SON Son : rien ne joue.
+#76 LAYOUT TARGET « H3 H Spielen » 56 x 23 dp (touch 56 x 48)
+#76 LAYOUT TARGET « B3 B Spielen » 56 x 23 dp (touch 56 x 48)
+#76 LAYOUT TARGET « A3 A Spielen » 56 x 23 dp (touch 56 x 48)
+#76 LAYOUT TARGET « A♭3 A♭ Spielen » 56 x 23 dp (touch 56 x 48)
+#76 LAYOUT TARGET « G3 G Spielen » 56 x 23 dp (touch 56 x 48)
+#76 LAYOUT TARGET « G♭3 G♭ Spielen » 56 x 23 dp (touch 56 x 48)
+#76 LAYOUT TARGET « F3 F Spielen » 56 x 23 dp (touch 56 x 48)
+#76 LAYOUT TARGET « E3 E Spielen » 56 x 23 dp (touch 56 x 48)
+#76 LAYOUT TARGET « E♭3 E♭ Spielen » 56 x 23 dp (touch 56 x 48)
+#76 LAYOUT TARGET « D3 D Spielen » 56 x 23 dp (touch 56 x 48)
+#76 > touche 600 802
+#76 DOIGT rien
+#77 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 9598e9a51b | project=p-cd77c693 tuto=phonk/Pro active=true step=pad_do done=15 chapters=1,2,3,4 playing=false
+#77 SON Son : 3 notes du synthé.
+#77 > touche 960 1092
+#77 DOIGT tuto_next_folded « Geschafft »
+#78 ROUTE tab_Sons | MODE pro | EMPREINTE 9921dd5600 | project=p-cd77c693 tuto=phonk/Pro active=true step=pad_end done=15 chapters=1,2,3,4 playing=false
+#78 SON Son : rien ne joue.
+#78 > touche 1804 354
+#78 DOIGT tuto_roll_copy « Kopieren »
+#79 ROUTE tab_Sons | MODE pro | EMPREINTE 73d5cc9383 | project=p-cd77c693 tuto=phonk/Pro active=true step=pad_end done=16 chapters=1,2,3,4,5 playing=false
+#79 SON Son : rien ne joue.
+#79 LAYOUT TARGET « D♭3 D♭ Spielen » 56 x 23 dp (touch 56 x 48)
+#79 > touche 1426 1092
+#79 DOIGT tuto_next_big « Nächstes Kapitel  »
+#80 ROUTE tab_Sons | MODE pro | EMPREINTE 083f19c389 | project=p-cd77c693 tuto=phonk/Pro active=true step=groove_hear done=16 chapters=1,2,3,4,5 playing=false
+#80 SON Son : rien ne joue.
+#80 > touche 960 927
+#80 DOIGT tuto_play_mine «   Dein Ergebnis anhören »
+#81 ROUTE tab_Sons | MODE pro | EMPREINTE e2eecae95e | project=p-cd77c693 tuto=phonk/Pro active=true step=groove_hear done=16 chapters=1,2,3,4,5 playing=true
+#81 SON Son : la musique du projet joue en boucle.
+#81 > touche 960 1011
+#81 DOIGT tuto_listen «  Beispiel anhören »
+#82 ROUTE tab_Sons | MODE pro | EMPREINTE fd63120d24 | project=p-cd77c693 tuto=phonk/Pro active=true step=groove_hear done=16 chapters=1,2,3,4,5 playing=false
+#82 SON Son : l'exemple du tuto joue (encore 3 s).
+#82 > touche 1831 1092
+#82 DOIGT tuto_next « Weiter  »
+#83 ROUTE tab_Sons | MODE pro | EMPREINTE c61e2f9684 | project=p-cd77c693 tuto=phonk/Pro active=true step=groove_name done=17 chapters=1,2,3,4,5 playing=false
+#83 SON Son : rien ne joue.
+#83 > touche 960 927
+#83 DOIGT tuto_need «   Teil „Refrain“ benennen »
+#84 ROUTE tab_Structure | MODE pro | EMPREINTE 28eaccd725 | project=p-cd77c693 tuto=phonk/Pro active=true step=groove_name done=18 chapters=1,2,3,4,5,6 playing=false
+#84 SON Son : rien ne joue.
+#84 > touche 1426 1092
+#84 DOIGT tuto_next_big « Nächstes Kapitel  »
+#85 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE ddc59823eb | project=p-cd77c693 tuto=phonk/Pro active=true step=brick done=18 chapters=1,2,3,4,5,6 playing=false
+#85 SON Son : rien ne joue.
+#85 LAYOUT CUT « Struktur » drawn past its parent's edge (down, 20 dp shown of 24)
+#85 LAYOUT CUT « Sounds » drawn past its parent's edge (down, 20 dp shown of 24)
+#85 LAYOUT CUT « Mix » drawn past its parent's edge (down, 20 dp shown of 24)
+#85 LAYOUT CUT « Live » drawn past its parent's edge (down, 20 dp shown of 24)
+#85 LAYOUT CUT « Mehr » drawn past its parent's edge (down, 20 dp shown of 24)
+#85 LAYOUT OVERLAP « Intro » over « Energie » (11 x 10 dp)
+#85 LAYOUT CONTRAST « Struktur » 2.00:1 (needs 4.5:1, 16 sp)
+#85 LAYOUT CONTRAST « Sounds » 2.26:1 (needs 4.5:1, 16 sp)
+#85 LAYOUT CONTRAST « Mix » 3.08:1 (needs 4.5:1, 16 sp)
+#85 LAYOUT CONTRAST « Live » 1.93:1 (needs 4.5:1, 16 sp)
+#85 LAYOUT CONTRAST « Mehr » 3.08:1 (needs 4.5:1, 16 sp)
+#85 LAYOUT CONTRAST « 16 » 3.82:1 (needs 4.5:1, 12 sp)
+#85 LAYOUT CONTRAST « 2 » 3.56:1 (needs 4.5:1, 12 sp)
+#85 > touche 960 1008
+#85 DOIGT tuto_mark «   Verstanden »
+#86 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE 501a3c5113 | project=p-cd77c693 tuto=phonk/Pro active=true step=brick done=19 chapters=1,2,3,4,5,6,7 playing=false
+#86 SON Son : rien ne joue.
+#86 > touche 1123 1092
+#86 DOIGT tuto_next_big « Nächster Schritt  »
+#87 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE a87671dd87 | project=p-cd77c693 tuto=phonk/Pro active=true step=map_intro done=19 chapters=1,2,3,4,5,6,7 playing=false
+#87 SON Son : rien ne joue.
+#87 LAYOUT CONTRAST « Intro » 4.15:1 (needs 4.5:1, 12 sp)
+#87 LAYOUT CONTRAST « 8 » 2.79:1 (needs 4.5:1, 12 sp)
+#87 LAYOUT CONTRAST « Energie » 3.73:1 (needs 4.5:1, 12 sp)
+#87 > touche 960 1008
+#87 DOIGT tuto_listen «  Beispiel anhören »
+#88 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE 4354306fe6 | project=p-cd77c693 tuto=phonk/Pro active=true step=map_intro done=19 chapters=1,2,3,4,5,6,7 playing=false
+#88 SON Son : l'exemple du tuto joue (encore 3 s).
+#88 > touche 1831 1092
+#88 DOIGT tuto_next « Weiter  »
+#89 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE 5eefa6d4c5 | project=p-cd77c693 tuto=phonk/Pro active=true step=map_intro done=20 chapters=1,2,3,4,5,6,7 playing=false
+#89 SON Son : l'exemple du tuto joue (encore 2 s).
+#89 > touche 1123 1092
+#89 DOIGT tuto_next_big « Nächster Schritt  »
+#90 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE cf8436d8b8 | project=p-cd77c693 tuto=phonk/Pro active=true step=map_refrain done=20 chapters=1,2,3,4,5,6,7 playing=false
+#90 SON Son : rien ne joue.
+#90 LAYOUT CONTRAST « Refrain » 3.09:1 (needs 4.5:1, 12 sp)
+#90 LAYOUT CONTRAST « 16 » 2.08:1 (needs 4.5:1, 12 sp)
+#90 > touche 1831 1092
+#90 DOIGT tuto_next « Weiter  »
+#91 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE 6d4004632a | project=p-cd77c693 tuto=phonk/Pro active=true step=map_refrain done=21 chapters=1,2,3,4,5,6,7 playing=false
+#91 SON Son : rien ne joue.
+#91 > touche 1123 1092
+#91 DOIGT tuto_next_big « Nächster Schritt  »
+#92 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE 47d7e9370a | project=p-cd77c693 tuto=phonk/Pro active=true step=map_couplet done=21 chapters=1,2,3,4,5,6,7 playing=false
+#92 SON Son : rien ne joue.
+#92 LAYOUT CONTRAST « Strophe » 4.19:1 (needs 4.5:1, 12 sp)
+#92 LAYOUT CONTRAST « 14 » 2.81:1 (needs 4.5:1, 12 sp)
+#92 > touche 1831 1092
+#92 DOIGT tuto_next « Weiter  »
+#93 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE 213e154989 | project=p-cd77c693 tuto=phonk/Pro active=true step=map_couplet done=22 chapters=1,2,3,4,5,6,7 playing=false
+#93 SON Son : rien ne joue.
+#93 > touche 1426 1092
+#93 DOIGT tuto_next_big « Nächstes Kapitel  »
+#94 ROUTE tab_Structure | MODE pro | EMPREINTE 41fed34296 | project=p-cd77c693 tuto=phonk/Pro active=true step=make_intro done=22 chapters=1,2,3,4,5,6,7 playing=false
+#94 SON Son : rien ne joue.
+#94 > touche 960 927
+#94 DOIGT tuto_need «   Teil „Intro“ erstellen »
+#95 ROUTE tab_Structure | MODE pro | EMPREINTE ac024cdb1b | project=p-cd77c693 tuto=phonk/Pro active=true step=make_intro done=23 chapters=1,2,3,4,5,6,7 playing=false
+#95 SON Son : rien ne joue.
+#95 > touche 1424 1092
+#95 DOIGT tuto_next_big « Nächster Schritt  »
+#96 ROUTE tab_Structure | MODE pro | EMPREINTE 73947d07ce | project=p-cd77c693 tuto=phonk/Pro active=true step=make_couplet done=23 chapters=1,2,3,4,5,6,7 playing=false
+#96 SON Son : rien ne joue.
+#96 > touche 960 927
+#96 DOIGT tuto_need «   Teil „Strophe“ erstellen »
+#97 ROUTE tab_Structure | MODE pro | EMPREINTE 1a58eb0bef | project=p-cd77c693 tuto=phonk/Pro active=true step=make_couplet done=24 chapters=1,2,3,4,5,6,7 playing=false
+#97 SON Son : rien ne joue.
+#97 > touche 1424 1092
+#97 DOIGT tuto_next_big « Nächster Schritt  »
+#98 ROUTE tab_Structure | MODE pro | EMPREINTE d811aa971f | project=p-cd77c693 tuto=phonk/Pro active=true step=make_pre done=24 chapters=1,2,3,4,5,6,7 playing=false
+#98 SON Son : rien ne joue.
+#98 > touche 960 927
+#98 DOIGT tuto_need «   Teil „Pre-Chorus“ erstellen »
+#99 ROUTE tab_Structure | MODE pro | EMPREINTE 15395a7ed5 | project=p-cd77c693 tuto=phonk/Pro active=true step=make_pre done=25 chapters=1,2,3,4,5,6,7,8 playing=false
+#99 SON Son : rien ne joue.
+#99 > touche 1426 1092
+#99 DOIGT tuto_next_big « Nächstes Kapitel  »
+#100 ROUTE tab_Structure | MODE pro | EMPREINTE 0191384c1c | project=p-cd77c693 tuto=phonk/Pro active=true step=song_order done=25 chapters=1,2,3,4,5,6,7,8 playing=false
+#100 SON Son : rien ne joue.
+#100 > touche 456 414
+#100 DOIGT add_part_1 « + B · Intro »
+#101 ROUTE tab_Structure | MODE pro | EMPREINTE 2bd18236dc | project=p-cd77c693 tuto=phonk/Pro active=true step=song_order done=25 chapters=1,2,3,4,5,6,7,8 playing=false
+#101 SON Son : rien ne joue.
+#101 LAYOUT CONTRAST « + B · Intro » 3.95:1 (needs 4.5:1, 14 sp)
+#101 > touche 261 414
+#101 DOIGT add_part_0 « + A · Refrain »
+#102 ROUTE tab_Structure | MODE pro | EMPREINTE bd79ac49c6 | project=p-cd77c693 tuto=phonk/Pro active=true step=song_order done=25 chapters=1,2,3,4,5,6,7,8 playing=false
+#102 SON Son : rien ne joue.
+#102 LAYOUT CONTRAST « + A · Refrain » 3.95:1 (needs 4.5:1, 14 sp)
+#102 > touche 654 414
+#102 DOIGT add_part_2 « + C · Strophe »
+#103 ROUTE tab_Structure | MODE pro | EMPREINTE 8ac08b7471 | project=p-cd77c693 tuto=phonk/Pro active=true step=song_order done=25 chapters=1,2,3,4,5,6,7,8 playing=false
+#103 SON Son : rien ne joue.
+#103 LAYOUT CONTRAST « + C · Strophe » 3.99:1 (needs 4.5:1, 14 sp)
+#103 > touche 284 495
+#103 DOIGT add_part_3 « + D · Pre-Chorus »
+#104 ROUTE tab_Structure | MODE pro | EMPREINTE bf96b0c966 | project=p-cd77c693 tuto=phonk/Pro active=true step=song_order done=25 chapters=1,2,3,4,5,6,7,8 playing=false
+#104 SON Son : rien ne joue.
+#104 LAYOUT CONTRAST « + D · Pre-Chorus » 4.05:1 (needs 4.5:1, 14 sp)
+#104 > touche 261 414
+#104 DOIGT add_part_0 « + A · Refrain »
+#105 ROUTE tab_Structure | MODE pro | EMPREINTE dd4407bcd2 | project=p-cd77c693 tuto=phonk/Pro active=true step=song_order done=25 chapters=1,2,3,4,5,6,7,8 playing=false
+#105 SON Son : rien ne joue.
+#105 LAYOUT CONTRAST « + A · Refrain » 4.01:1 (needs 4.5:1, 14 sp)
+#105 > touche 654 414
+#105 DOIGT add_part_2 « + C · Strophe »
+#106 ROUTE tab_Structure | MODE pro | EMPREINTE 22d7fe5098 | project=p-cd77c693 tuto=phonk/Pro active=true step=song_order done=25 chapters=1,2,3,4,5,6,7,8 playing=false
+#106 SON Son : rien ne joue.
+#106 LAYOUT CONTRAST « + C · Strophe » 4.05:1 (needs 4.5:1, 14 sp)
+#106 > touche 284 495
+#106 DOIGT add_part_3 « + D · Pre-Chorus »
+#107 ROUTE tab_Structure | MODE pro | EMPREINTE 4470a94c16 | project=p-cd77c693 tuto=phonk/Pro active=true step=song_order done=25 chapters=1,2,3,4,5,6,7,8 playing=false
+#107 SON Son : rien ne joue.
+#107 LAYOUT CONTRAST « + D · Pre-Chorus » 4.07:1 (needs 4.5:1, 14 sp)
+#107 > touche 261 414
+#107 DOIGT add_part_0 « + A · Refrain »
+#108 ROUTE tab_Structure | MODE pro | EMPREINTE 0f1f904981 | project=p-cd77c693 tuto=phonk/Pro active=true step=song_order done=25 chapters=1,2,3,4,5,6,7,8 playing=false
+#108 SON Son : rien ne joue.
+#108 LAYOUT CONTRAST « + A · Refrain » 4.07:1 (needs 4.5:1, 14 sp)
+#108 > touche 456 414
+#108 DOIGT add_part_1 « + B · Intro »
+#109 ROUTE tab_Structure | MODE pro | EMPREINTE 77677a5161 | project=p-cd77c693 tuto=phonk/Pro active=true step=song_order done=26 chapters=1,2,3,4,5,6,7,8 playing=false
+#109 SON Son : rien ne joue.
+#109 LAYOUT CONTRAST « + B · Intro » 4.07:1 (needs 4.5:1, 14 sp)
+#109 > touche 1424 1092
+#109 DOIGT tuto_next_big « Nächster Schritt  »
+#110 ROUTE tab_Structure | MODE pro | EMPREINTE db9f92e00f | project=p-cd77c693 tuto=phonk/Pro active=true step=song_phrases done=26 chapters=1,2,3,4,5,6,7,8 playing=false
+#110 SON Son : rien ne joue.
+#110 > touche 960 927
+#110 DOIGT tuto_need «   Empfohlene Längen setzen »
+#111 ROUTE tab_Structure | MODE pro | EMPREINTE 85e63825f9 | project=p-cd77c693 tuto=phonk/Pro active=true step=song_phrases done=27 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#111 SON Son : rien ne joue.
+#111 > touche 1125 1092
+#111 DOIGT tuto_next_big « Nächstes Kapitel  »
+#112 ROUTE tab_Structure | MODE pro | EMPREINTE ad0bdee340 | project=p-cd77c693 tuto=phonk/Pro active=true step=fill done=27 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#112 SON Son : rien ne joue.
+#112 > touche 960 927
+#112 DOIGT tuto_do «   Bring mich hin »
+#113 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 8b9837eb21 | project=p-cd77c693 tuto=phonk/Pro active=true step=fill done=27 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#113 SON Son : rien ne joue.
+#113 LAYOUT CONTRAST « STEPS: HI-HAT · PRE-CHORUS » 1.26:1 (needs 4.5:1, 12 sp)
+#113 > appui-long 1829 622
+#113 DOIGT step_31 « Step 16 »
+#114 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 6e0943b15b | project=p-cd77c693 tuto=phonk/Pro active=true step=fill done=27 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#114 SON Son : rien ne joue.
+#114 > touche 1620 505
+#114 DOIGT roll_4 « ×4 »
+#115 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE cdfdc07094 | project=p-cd77c693 tuto=phonk/Pro active=true step=fill done=28 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#115 SON Son : rien ne joue.
+#115 > appui-long 1829 622
+#115 DOIGT step_31 « Step 16 »
+#116 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 68f88bf8cd | project=p-cd77c693 tuto=phonk/Pro active=true step=fill done=28 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#116 SON Son : rien ne joue.
+#116 > touche 1364 697
+#116 DOIGT roll_ramp_1 « ↗ Steigend »
+#117 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 4b079220ac | project=p-cd77c693 tuto=phonk/Pro active=true step=fill done=28 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#117 SON Son : rien ne joue.
+#117 > touche 1824 235
+#117 DOIGT roll_close
+#118 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 6d440978ed | project=p-cd77c693 tuto=phonk/Pro active=true step=fill done=28 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#118 SON Son : rien ne joue.
+#118 > touche 960 1092
+#118 DOIGT tuto_next_folded « Geschafft »
+#119 ROUTE tab_Sons | MODE pro | EMPREINTE 86e1793c03 | project=p-cd77c693 tuto=phonk/Pro active=true step=crash done=28 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#119 SON Son : rien ne joue.
+#119 LAYOUT CONTRAST « STEPS: BECKEN · PRE-CHORUS » 1.27:1 (needs 4.5:1, 12 sp)
+#119 LAYOUT CONTRAST « ? » 1.32:1 (needs 4.5:1, 12 sp)
+#119 > touche 960 927
+#119 DOIGT tuto_need «   Zum Teil „Refrain“ gehen »
+#120 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 985c3b4a14 | project=p-cd77c693 tuto=phonk/Pro active=true step=crash done=28 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#120 SON Son : rien ne joue.
+#120 LAYOUT CONTRAST « Becken » 4.06:1 (needs 4.5:1, 14 sp)
+#120 LAYOUT CONTRAST « STEPS: BECKEN · REFRAIN » 1.30:1 (needs 4.5:1, 12 sp)
+#120 > touche 1101 492
+#120 DOIGT step_0 « Step 1 »
+#121 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 916d5618c9 | project=p-cd77c693 tuto=phonk/Pro active=true step=crash done=29 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#121 SON Son : rien ne joue.
+#121 > touche 1779 1092
+#121 DOIGT tuto_chapter_next_folded « Nächstes Kapitel »
+#122 ROUTE tab_Sons | MODE pro | EMPREINTE b11fdad5a5 | project=p-cd77c693 tuto=phonk/Pro active=true step=hat_ott done=29 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#122 SON Son : rien ne joue.
+#122 LAYOUT CONTRAST « STEPS: BECKEN · REFRAIN » 1.27:1 (needs 4.5:1, 12 sp)
+#122 > touche 960 927
+#122 DOIGT tuto_do «   Bring mich hin »
+#123 ROUTE dialogue:effects_box_21 | MODE pro | EMPREINTE 7383624a85 | project=p-cd77c693 tuto=phonk/Pro active=true step=hat_ott done=29 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#123 SON Son : rien ne joue.
+#123 LAYOUT CONTRAST « Effekte · Pad 6 (Phonk · Hi-Hat) » 1.32:1 (needs 3.0:1, 24 sp)
+#123 LAYOUT CONTRAST « Fertige Vibes » 1.31:1 (needs 4.5:1, 14 sp)
+#123 LAYOUT CONTRAST « Atmosphäre » 1.51:1 (needs 4.5:1, 14 sp)
+#123 LAYOUT CONTRAST « Acid » 1.26:1 (needs 4.5:1, 14 sp)
+#123 LAYOUT CONTRAST « Techno » 1.25:1 (needs 4.5:1, 14 sp)
+#123 LAYOUT CONTRAST « DnB » 1.35:1 (needs 4.5:1, 14 sp)
+#123 LAYOUT CONTRAST « Dubstep » 3.17:1 (needs 4.5:1, 14 sp)
+#123 LAYOUT CONTRAST « Punch » 2.46:1 (needs 4.5:1, 14 sp)
+#123 LAYOUT CONTRAST « EDM-Pump » 2.46:1 (needs 4.5:1, 14 sp)
+#123 LAYOUT CONTRAST « Knusprig » 1.26:1 (needs 4.5:1, 14 sp)
+#123 LAYOUT CONTRAST « Rumble » 2.54:1 (needs 4.5:1, 14 sp)
+#123 LAYOUT CONTRAST « Ohne Effekt » 2.54:1 (needs 4.5:1, 14 sp)
+#123 LAYOUT CONTRAST « Der Sound, wie er ist: keine Effekte mehr, Makros in Ruhe. » 2.80:1 (needs 4.5:1, 13 sp)
+#123 LAYOUT CONTRAST « Halte den Finger auf einem Vibe, um ihn zu hören; lass los, dein Sound kommt zurück. » 3.29:1 (needs 4.5:1, 13 sp)
+#123 LAYOUT CONTRAST « ↑ Fern » 1.71:1 (needs 4.5:1, 12 sp)
+#123 LAYOUT CONTRAST « Schließen » 3.64:1 (needs 4.5:1, 14 sp)
+#123 > touche 960 213
+#123 DOIGT fx_add_21 «   Effekt hinzufügen »
+#124 ROUTE dialogue:effects_box_21 | MODE pro | EMPREINTE 4809b175f0 | project=p-cd77c693 tuto=phonk/Pro active=true step=hat_ott done=29 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#124 SON Son : rien ne joue.
+#124 LAYOUT CONTRAST « Equalizer » 1.21:1 (needs 4.5:1, 14 sp)
+#124 LAYOUT CONTRAST « Bitcrusher » 3.43:1 (needs 4.5:1, 14 sp)
+#124 LAYOUT CONTRAST « Altes Vinyl » 1.24:1 (needs 4.5:1, 14 sp)
+#124 LAYOUT CONTRAST « Walkie-Talkie » 1.26:1 (needs 4.5:1, 14 sp)
+#124 LAYOUT CONTRAST « Chorus » 1.22:1 (needs 4.5:1, 14 sp)
+#124 LAYOUT CONTRAST « Wah-Wah » 2.55:1 (needs 4.5:1, 14 sp)
+#124 LAYOUT CONTRAST « Auto-Pan » 2.58:1 (needs 4.5:1, 14 sp)
+#124 LAYOUT CONTRAST « Wobble » 3.26:1 (needs 4.5:1, 14 sp)
+#124 LAYOUT CONTRAST « Raum » 3.39:1 (needs 4.5:1, 14 sp)
+#124 LAYOUT CONTRAST « Ping-Pong-Echo » 3.37:1 (needs 4.5:1, 14 sp)
+#124 LAYOUT CONTRAST « Noise Gate » 3.55:1 (needs 4.5:1, 14 sp)
+#124 LAYOUT CONTRAST « Soft Clipper » 3.64:1 (needs 4.5:1, 14 sp)
+#124 > touche 1216 876
+#124 DOIGT fx_pick_21_OTT « Multiband-OTT »
+#125 ROUTE dialogue:tuto_ticked_toast | MODE pro | EMPREINTE 992689e9e0 | project=p-cd77c693 tuto=phonk/Pro active=true step=hat_ott done=30 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#125 SON Son : rien ne joue.
+#125 LAYOUT CONTRAST « Spielt in: » 3.45:1 (needs 4.5:1, 13 sp)
+#125 LAYOUT CONTRAST « Alles » 3.97:1 (needs 4.5:1, 14 sp)
+#125 LAYOUT CONTRAST « A · Refrain » 3.92:1 (needs 4.5:1, 14 sp)
+#125 LAYOUT CONTRAST « 50 % » 3.47:1 (needs 4.5:1, 14 sp)
+#125 LAYOUT CONTRAST « Aufwärts » 2.54:1 (needs 4.5:1, 14 sp)
+#125 LAYOUT CONTRAST « Abwärts » 2.62:1 (needs 4.5:1, 14 sp)
+#125 LAYOUT CONTRAST «   Effektliste schließen » 3.39:1 (needs 4.5:1, 14 sp)
+#125 > touche 1318 1128
+#125 DOIGT fx_close « Schließen »
+#126 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 2db9d9e003 | project=p-cd77c693 tuto=phonk/Pro active=true step=hat_ott done=30 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#126 SON Son : rien ne joue.
+#126 > touche 960 1092
+#126 DOIGT tuto_next_folded « Geschafft »
+#127 ROUTE tab_Mix | MODE pro | EMPREINTE 126ce566e8 | project=p-cd77c693 tuto=phonk/Pro active=true step=clipper done=30 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#127 SON Son : rien ne joue.
+#127 LAYOUT OVERLAP « Noch bewegt sich nichts. Idee: der Filter eines Pads, der sich über 8 Takte öffnet. » over the touchable « Teil loopen statt den Song spielen aus » (49 x 4 dp)
+#127 > touche 960 927
+#127 DOIGT tuto_do «   Bring mich hin »
+#128 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 36638c7cbc | project=p-cd77c693 tuto=phonk/Pro active=true step=clipper done=30 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#128 SON Son : rien ne joue.
+#128 LAYOUT CONTRAST « MASTER-AUSGANG » 3.66:1 (needs 4.5:1, 12 sp)
+#128 LAYOUT CONTRAST « ? » 3.25:1 (needs 4.5:1, 12 sp)
+#128 LAYOUT CONTRAST « Lautstärke: — » 3.24:1 (needs 4.5:1, 14 sp)
+#128 LAYOUT CONTRAST « −6,0 dB » 3.28:1 (needs 4.5:1, 14 sp)
+#128 LAYOUT CONTRAST « Keine Übersteuerung: alles gut. » 4.06:1 (needs 4.5:1, 13 sp)
+#128 LAYOUT CONTRAST « Details » 3.38:1 (needs 4.5:1, 13 sp)
+#128 LAYOUT CONTRAST « ? » 3.47:1 (needs 4.5:1, 12 sp)
+#128 LAYOUT CONTRAST « Auto (Phonk) · −7 LUFS » 3.70:1 (needs 4.5:1, 14 sp)
+#128 LAYOUT CONTRAST « Club · −7 LUFS » 3.70:1 (needs 4.5:1, 14 sp)
+#128 LAYOUT CONTRAST « Streaming · −14 LUFS » 3.70:1 (needs 4.5:1, 14 sp)
+#128 LAYOUT CONTRAST « Apple Music · −16 LUFS » 3.74:1 (needs 4.5:1, 14 sp)
+#128 LAYOUT CONTRAST « Frei » 3.74:1 (needs 4.5:1, 14 sp)
+#128 LAYOUT CONTRAST « Die Lautheit bleibt, wie du sie einstellst; der Ausgang wird nur vor Übersteuerung geschützt. » 4.30:1 (needs 4.5:1, 13 sp)
+#128 LAYOUT CONTRAST « Obergrenze −1,0 dB · Attack und Release · Bass in Mono · A/B-Hören · Referenz » 3.34:1 (needs 4.5:1, 13 sp)
+#128 > touche 1465 925
+#128 DOIGT master_effects « Effekte »
+#129 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE b88d3470ee | project=p-cd77c693 tuto=phonk/Pro active=true step=clipper done=30 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#129 SON Son : rien ne joue.
+#129 LAYOUT CONTRAST « ? » 3.42:1 (needs 4.5:1, 12 sp)
+#129 LAYOUT CONTRAST « Apple Music · −16 LUFS » 3.70:1 (needs 4.5:1, 14 sp)
+#129 LAYOUT CONTRAST « Frei » 3.70:1 (needs 4.5:1, 14 sp)
+#129 LAYOUT CONTRAST « Die Lautheit bleibt, wie du sie einstellst; der Ausgang wird nur vor Übersteuerung geschützt. » 4.25:1 (needs 4.5:1, 13 sp)
+#129 > glisse 1465 800 1465 300
+#129 DOIGT rien (texte « Die Lautheit bleibt, wie du sie einstell »)
+#130 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 533730a9ac | project=p-cd77c693 tuto=phonk/Pro active=true step=clipper done=30 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#130 SON Son : rien ne joue.
+#130 LAYOUT OVERLAP « Streaming · −14 LUFS » over the touchable « Teil loopen statt den Song spielen aus » (57 x 4 dp)
+#130 > touche 1465 622
+#130 DOIGT fx_add_4 «   Effekt hinzufügen »
+#131 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE e757cb6e5d | project=p-cd77c693 tuto=phonk/Pro active=true step=clipper done=30 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#131 SON Son : rien ne joue.
+#131 > glisse 1465 880 1465 330
+#131 DOIGT rien
+#132 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 63d1f85239 | project=p-cd77c693 tuto=phonk/Pro active=true step=clipper done=30 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#132 SON Son : rien ne joue.
+#132 LAYOUT OVERLAP « Tippe auf die gewünschten Effekte: Sie werden nacheinander angehängt, der Reihe nach. » over the touchable « Teil loopen statt den Song spielen aus » (77 x 4 dp)
+#132 LAYOUT OVERLAP « Tippe auf die gewünschten Effekte: Sie werden nacheinander angehängt, der Reihe nach. » over the touchable « Bildschirm beschriften » (17 x 4 dp)
+#132 > touche 1150 822
+#132 DOIGT fx_pick_4_CLIPPER « Soft Clipper »
+#133 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 4c2ea7750d | project=p-cd77c693 tuto=phonk/Pro active=true step=clipper done=31 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#133 SON Son : rien ne joue.
+#133 > touche 1779 1092
+#133 DOIGT tuto_chapter_next_folded « Nächstes Kapitel »
+#134 ROUTE tab_Mix | MODE pro | EMPREINTE 556c1776a1 | project=p-cd77c693 tuto=phonk/Pro active=true step=levels done=31 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#134 SON Son : rien ne joue.
+#134 > glisse 684 434 684 510
+#134 DOIGT volume_6 « Lautstärke von Akkorde »
+#135 ROUTE tab_Mix | MODE pro | EMPREINTE c6e393591a | project=p-cd77c693 tuto=phonk/Pro active=true step=levels done=31 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#135 SON Son : rien ne joue.
+#135 > glisse 564 434 564 460
+#135 DOIGT volume_5 « Lautstärke von Melodie »
+#136 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 99044fce6d | project=p-cd77c693 tuto=phonk/Pro active=true step=levels done=32 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#136 SON Son : rien ne joue.
+#136 > touche 1424 1092
+#136 DOIGT tuto_next_big « Nächster Schritt  »
+#137 ROUTE tab_Mix | MODE pro | EMPREINTE 5a6c1084a2 | project=p-cd77c693 tuto=phonk/Pro active=true step=meters done=32 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#137 SON Son : rien ne joue.
+#137 > touche 960 1008
+#137 DOIGT tuto_mark «   Verstanden »
+#138 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 34d76f90e7 | project=p-cd77c693 tuto=phonk/Pro active=true step=meters done=33 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#138 SON Son : rien ne joue.
+#138 > touche 1125 1092
+#138 DOIGT tuto_next_big « Nächstes Kapitel  »
+#139 ROUTE tab_Mix | MODE pro | EMPREINTE 509529a79a | project=p-cd77c693 tuto=phonk/Pro active=true step=loudness done=33 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#139 SON Son : rien ne joue.
+#139 > touche 1196 228
+#139 DOIGT loudness_target_AUTO « Auto (Phonk) · −7 LUFS »
+#140 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 9a1070bdf0 | project=p-cd77c693 tuto=phonk/Pro active=true step=loudness done=34 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#140 SON Son : rien ne joue.
+#140 > touche 1426 1092
+#140 DOIGT tuto_next_big « Nächstes Kapitel  »
+#141 ROUTE tab_Mix | MODE pro | EMPREINTE 48cd49c96c | project=p-cd77c693 tuto=phonk/Pro active=true step=formats done=34 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#141 SON Son : rien ne joue.
+#141 > touche 960 1008
+#141 DOIGT tuto_mark «   Verstanden »
+#142 ROUTE tab_Mix | MODE pro | EMPREINTE 93118a1205 | project=p-cd77c693 tuto=phonk/Pro active=true step=share done=35 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#142 SON Son : rien ne joue.
+#142 > touche 960 1008
+#142 DOIGT tuto_do «   Bring mich hin »
+#142 DIALOGUE 0.4 s
+#143 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 21343abde9 | project=p-cd77c693 tuto=phonk/Pro active=true step=share done=35 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#143 SON Son : rien ne joue.
+#143 LAYOUT OVERLAP « Bereit zum Teilen? » over the touchable « Tabelle schließen » (195 x 28 dp)
+#143 LAYOUT OVERLAP « ↓ Weiter unten » over the touchable « Tabelle schließen » (83 x 17 dp)
+#143 LAYOUT OVERLAP « Songname » over the touchable « Tabelle schließen » (65 x 18 dp)
+#143 LAYOUT OVERLAP « 2:50 » over the touchable « Tabelle schließen » (48 x 27 dp)
+#143 LAYOUT OVERLAP « 4 Teile » over the touchable « Tabelle schließen » (44 x 20 dp)
+#143 LAYOUT OVERLAP « Lautstärke: −7,0, die übliche Lautstärke deines Stils » over the touchable « Tabelle schließen » (310 x 18 dp)
+#143 LAYOUT OVERLAP « Details » over the touchable « Tabelle schließen » (36 x 9 dp)
+#143 LAYOUT OVERLAP «  Anhören » over the touchable « Tabelle schließen » (62 x 20 dp)
+#143 LAYOUT OVERLAP « „Teilen“ benennt auch den Song „Mein Projekt 1“ um. » over the touchable « Tabelle schließen » (316 x 18 dp)
+#143 LAYOUT OVERLAP « Ziel-Lautheit » over the touchable « Tabelle schließen » (83 x 20 dp)
+#143 LAYOUT OVERLAP « Streaming » over the touchable « Tabelle schließen » (70 x 20 dp)
+#143 LAYOUT OVERLAP « Club » over the touchable « Tabelle schließen » (32 x 20 dp)
+#143 LAYOUT OVERLAP « Auto (Stil) » over the touchable « Tabelle schließen » (69 x 20 dp)
+#143 LAYOUT OVERLAP « Aus » over the touchable « Tabelle schließen » (27 x 20 dp)
+#143 LAYOUT OVERLAP « Alles bereit: kein Solo vergessen, keine Spur stumm. » over the touchable « Tabelle schließen » (343 x 20 dp)
+#143 LAYOUT OVERLAP «   Video für Social Media · 30 s » over the touchable « Tabelle schließen » (38 x 20 dp)
+#143 LAYOUT OVERLAP « Weitere Dateien » over the touchable « Tabelle schließen » (105 x 20 dp)
+#143 LAYOUT OVERLAP « M4A · zum Teilen » over the touchable « Tabelle schließen » (118 x 20 dp)
+#143 LAYOUT OVERLAP « WAV · max. Qualität » over the touchable « Tabelle schließen » (135 x 20 dp)
+#143 LAYOUT OVERLAP «   Teilen » over the touchable « Tabelle schließen » (55 x 24 dp)
+#143 LAYOUT OVERLAP « Meine Dateien » over the touchable « Tabelle schließen » (96 x 20 dp)
+#143 LAYOUT OVERLAP « Finden und teilen: M4A, WAV, Video, .zip » over the touchable « Tabelle schließen » (245 x 18 dp)
+#143 > touche 874 960
+#143 DOIGT share_format_Wav « WAV · max. Qualität »
+#143 DIALOGUE 0.2 s
+#144 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 1f252f5dfd | project=p-cd77c693 tuto=phonk/Pro active=true step=share done=35 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#144 SON Son : rien ne joue.
+#144 > touche 960 289
+#144 DOIGT share_name « Songname »
+#144 DIALOGUE 0.3 s
+#145 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 1f252f5dfd | project=p-cd77c693 tuto=phonk/Pro active=true step=share done=35 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#145 SON Son : rien ne joue.
+#145 > touche 1374 296
+#145 DOIGT name_clear
+#145 DIALOGUE 0.2 s
+#146 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE e0efcedcdd | project=p-cd77c693 tuto=phonk/Pro active=true step=share done=35 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#146 SON Son : rien ne joue.
+#146 > ecris Night Drift
+#146 DIALOGUE 0.2 s
+#147 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE d3d4798866 | project=p-cd77c693 tuto=phonk/Pro active=true step=share done=35 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#147 SON Son : rien ne joue.
+#147 > touche 1118 445
+#147 DOIGT share_details « Details »
+#147 DIALOGUE 0.2 s
+#148 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 87291708b9 | project=p-cd77c693 tuto=phonk/Pro active=true step=share done=35 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#148 SON Son : rien ne joue.
+#148 LAYOUT OVERLAP « ausblenden » over the touchable « Tabelle schließen » (65 x 9 dp)
+#148 LAYOUT OVERLAP « Beim Anhören gemessen: −14,2 LUFS · Spitze −9,4 dBTP » over the touchable « Tabelle schließen » (335 x 14 dp)
+#148 > touche 1183 423
+#148 DOIGT help_Wahrgenommene Lautheit (LUFS) « Was ist „Wahrgenommene Lautheit (LUFS)“? »
+#148 AIDE help_Wahrgenommene
+#148 DIALOGUE 0.2 s
+#149 ROUTE dialogue:« Wahrgenommene Lautheit (LUFS) » | MODE pro | EMPREINTE 45ac0e8692 | project=p-cd77c693 tuto=phonk/Pro active=true step=share done=35 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#149 SON Son : rien ne joue.
+#149 > touche 1266 684
+#149 DOIGT #11746 « Verstanden »
+#149 DIALOGUE 0.2 s
+#150 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 87291708b9 | project=p-cd77c693 tuto=phonk/Pro active=true step=share done=35 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#150 SON Son : rien ne joue.
+#150 > touche 1388 846
+#150 DOIGT help_WAV, FLAC, M4A « Was ist „WAV, FLAC, M4A“? »
+#150 AIDE help_WAV
+#150 DIALOGUE 0.2 s
+#151 ROUTE dialogue:« WAV, FLAC, M4A » | MODE pro | EMPREINTE 8191bb9c6a | project=p-cd77c693 tuto=phonk/Pro active=true step=share done=35 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#151 SON Son : rien ne joue.
+#151 > touche 1266 684
+#151 DOIGT #11760 « Verstanden »
+#151 DIALOGUE 0.2 s
+#152 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 87291708b9 | project=p-cd77c693 tuto=phonk/Pro active=true step=share done=35 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#152 SON Son : rien ne joue.
+#152 > touche 960 1056
+#152 DOIGT share_go «   Teilen »
+#152 DIALOGUE 0.4 s
+#153 ROUTE dialogue:share_progress | MODE pro | EMPREINTE dc0e5f0239 | project=p-cd77c693 tuto=phonk/Pro active=true step=share done=35 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#153 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#153 LAYOUT CONTRAST «   20 % » 3.50:1 (needs 4.5:1, 14 sp)
+#153 LAYOUT CONTRAST « Abbrechen » 1.31:1 (needs 4.5:1, 14 sp)
+#153 > attends 20
+#153 PARTAGE Night-Drift-song-20261204-151518.wav
+#153 DIALOGUE 1.3 s
+#154 ROUTE dialogue:« Meinen Song teilen · Night-Dri » | MODE pro | EMPREINTE 2941402b75 | project=p-cd77c693 tuto=phonk/Pro active=true step=share done=36 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#154 SON Son : rien ne joue.
+#154 > touche 960 776
+#154 DOIGT vue « Files »
+#154 DIALOGUE 0.2 s
+#155 ROUTE dialogue:share_bilan | MODE pro | EMPREINTE c5ec81dfd4 | project=p-cd77c693 tuto=phonk/Pro active=true step=share done=36 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#155 SON Son : rien ne joue.
+#155 LAYOUT CONTRAST « Meine Dateien ansehen » 4.14:1 (needs 4.5:1, 14 sp)
+#155 LAYOUT CONTRAST « OK » 1.21:1 (needs 4.5:1, 14 sp)
+#155 > touche 1300 733
+#155 DOIGT share_bilan_ok « OK »
+#155 DIALOGUE 0.2 s
+#156 ROUTE tab_Mix | MODE pro | EMPREINTE 4d5078aa71 | project=p-cd77c693 tuto=phonk/Pro active=true step=share done=36 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#156 SON Son : rien ne joue.
+#156 > touche 1465 231
+#156 DOIGT export_advanced « Erweitert »
+#157 ROUTE tab_Mix | MODE pro | EMPREINTE c6dbb42f4c | project=p-cd77c693 tuto=phonk/Pro active=true step=share done=36 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#157 SON Son : rien ne joue.
+#157 LAYOUT CONTRAST « Spur für Spur · FLAC · MIDI · 48 kHz · 24 Bit » 3.83:1 (needs 4.5:1, 13 sp)
+#157 > touche 1269 302
+#157 DOIGT help_Spur für Spur « Was ist „Spur für Spur“? »
+#157 AIDE help_Spur
+#158 ROUTE dialogue:« Spur für Spur » | MODE pro | EMPREINTE b670ff702d | project=p-cd77c693 tuto=phonk/Pro active=true step=share done=36 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#158 SON Son : rien ne joue.
+#158 > touche 1266 699
+#158 DOIGT #11910 « Verstanden »
+#159 ROUTE tab_Mix | MODE pro | EMPREINTE c6dbb42f4c | project=p-cd77c693 tuto=phonk/Pro active=true step=share done=36 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#159 SON Son : rien ne joue.
+#159 > touche 1856 483
+#159 DOIGT help_Fertige Datei « Was ist „Fertige Datei“? »
+#159 AIDE help_Fertige
+#160 ROUTE dialogue:« Fertige Datei » | MODE pro | EMPREINTE e0ad81941a | project=p-cd77c693 tuto=phonk/Pro active=true step=share done=36 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#160 SON Son : rien ne joue.
+#160 > touche 1266 699
+#160 DOIGT #11924 « Verstanden »
+#161 ROUTE tab_Mix | MODE pro | EMPREINTE c6dbb42f4c | project=p-cd77c693 tuto=phonk/Pro active=true step=share done=36 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#161 SON Son : rien ne joue.
+#161 > touche 1146 317
+#161 DOIGT export_what_Stems « Spur für Spur »
+#162 ROUTE tab_Mix | MODE pro | EMPREINTE 0203ede83b | project=p-cd77c693 tuto=phonk/Pro active=true step=share done=36 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#162 SON Son : rien ne joue.
+#162 > glisse 1465 300 1465 650
+#162 DOIGT export_midi « MIDI-Datei der Noten erstellen (ganzer S »
+#163 ROUTE tab_Mix | MODE pro | EMPREINTE f0c6839f2a | project=p-cd77c693 tuto=phonk/Pro active=true step=share done=36 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#163 SON Son : rien ne joue.
+#163 > touche 1465 705
+#163 DOIGT export « Eine Datei pro Spur erstellen »
+#164 ROUTE tab_Mix | MODE pro | EMPREINTE 6addd74b73 | project=p-cd77c693 tuto=phonk/Pro active=true step=share done=36 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#164 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#164 > attends 60
+#165 ROUTE tab_Mix | MODE pro | EMPREINTE 192222a876 | project=p-cd77c693 tuto=phonk/Pro active=true step=share done=36 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#165 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#165 > attends 120
+#166 ROUTE tab_Mix | MODE pro | EMPREINTE 70967ca0d7 | project=p-cd77c693 tuto=phonk/Pro active=true step=share done=36 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#166 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#166 > attends 180
+#167 ROUTE tab_Mix | MODE pro | EMPREINTE 2835fb002d | project=p-cd77c693 tuto=phonk/Pro active=true step=share done=36 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#167 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#167 > attends 120
+#168 ROUTE tab_Mix | MODE pro | EMPREINTE 67aac5158c | project=p-cd77c693 tuto=phonk/Pro active=true step=share done=36 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#168 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#168 > attends 60
+#169 ROUTE tab_Mix | MODE pro | EMPREINTE 511a29037d | project=p-cd77c693 tuto=phonk/Pro active=true step=share done=36 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#169 SON Son : rien ne joue.
+#169 > touche 1465 696
+#169 DOIGT share « Die 4 Dateien teilen »
+#169 PARTAGE Night-Drift-01-drums-20261204-151546.wav
+#169 PARTAGE Night-Drift-02-808-20261204-151549.wav
+#169 PARTAGE Night-Drift-03-melodie-20261204-151550.wav
+#169 PARTAGE Night-Drift-04-akkorde-20261204-151552.wav
+#170 ROUTE dialogue:« Song teilen · Night-Drift-01-d » | MODE pro | EMPREINTE f29e151245 | project=p-cd77c693 tuto=phonk/Pro active=true step=share done=36 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#170 SON Son : rien ne joue.
+#170 > touche 960 720
+#170 DOIGT vue « Drive »
+#171 ROUTE tab_Mix | MODE pro | EMPREINTE 17f445a943 | project=p-cd77c693 tuto=phonk/Pro active=true step=share done=36 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#171 SON Son : rien ne joue.
+#171 > fin
+#171 BENCH-VERDICT ok where=seat.fin
+#171 FIN : fin

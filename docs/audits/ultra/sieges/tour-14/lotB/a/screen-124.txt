@@ -1,0 +1,41 @@
+Écran 124 (1920x1200)
+texte « Effekte · Pad 6 (Phonk · Hi-Hat) » @ 796,60
+texte « Aktive Effekte: 0 von 8 » @ 646,123
+texte « Noch keine: Füg einen Effekt hinzu oder tippe auf einen fertigen Vibe. » @ 845,157
+bouton ✕ «   Effektliste schließen » @ 960,213
+texte « Tippe auf die gewünschten Effekte: Sie werden nacheinander angehängt, der Reihe nach. » @ 937,268
+texte « Verzerrung & Farbe » @ 630,306
+bouton + « Equalizer » @ 615,366
+bouton + « Sättigung » @ 795,366
+bouton + « Bitcrusher » @ 981,366
+bouton + « Parametrischer EQ » @ 1212,366
+bouton + « Altes Vinyl » @ 623,441
+bouton + « Walkie-Talkie » @ 830,441
+bouton + « Distortion » @ 1032,441
+bouton + « Hörbarer Bass » @ 1239,441
+texte « Filter & Bewegung » @ 624,501
+bouton + « Chorus » @ 605,561
+bouton + « Filter » @ 750,561
+bouton + « Flanger » @ 897,561
+bouton + « Phaser » @ 1053,561
+bouton + « Tremolo » @ 1214,561
+bouton + « Wah-Wah » @ 617,636
+bouton + « Auto-Pan » @ 798,636
+bouton + « Wobble » @ 968,636
+texte « Raum » @ 561,696
+bouton + « Stereobreite » @ 630,756
+bouton + « Echo » @ 800,756
+bouton + « Ping-Pong-Echo » @ 994,756
+bouton + « Reverb » @ 1198,756
+texte « Dynamik » @ 576,816
+bouton + « Kompressor » @ 630,876
+bouton + « Pumpen » @ 818,876
+bouton + « Noise Gate » @ 999,876
+bouton + « Multiband-OTT » @ 1216,876
+bouton + « Soft Clipper » @ 628,951
+texte « Kreativ » @ 568,1011
+bouton + « Roboter » [coupé] @ 608,1051
+bouton + « Chopper » [coupé] @ 774,1051
+bouton + « Frequenzshifter » [coupé] @ 981,1051
+bouton + « Tape-Stop » [coupé] @ 1198,1051
+texte « Schließen » @ 1318,1128

@@ -1,0 +1,36 @@
+Écran 123 (1920x1200)
+texte « Effekte · Pad 6 (Phonk · Hi-Hat) » @ 796,60
+texte « Aktive Effekte: 0 von 8 » @ 646,123
+texte « Noch keine: Füg einen Effekt hinzu oder tippe auf einen fertigen Vibe. » @ 845,157
+bouton + «   Effekt hinzufügen » @ 960,213
+bouton « ? » @ 688,285
+texte « Fertige Vibes » @ 599,286
+bouton « Für: Drums » [sélectionné] @ 612,355
+bouton ★ « Favoriten » @ 786,355
+bouton « Atmosphäre » @ 966,355
+bouton « Farbe » @ 1115,355
+bouton « Dreck » @ 1232,355
+bouton « Bewegung » [coupé] @ 1342,355
+texte « Stil: » @ 548,439
+bouton « Acid » @ 623,439
+bouton « Techno » @ 743,439
+bouton « DnB » @ 861,439
+bouton « Dubstep » @ 983,439
+bouton « House » @ 1118,439
+bouton « Lo-Fi » @ 1236,439
+bouton « Punch » @ 588,523
+bouton « EDM-Pump » @ 738,523
+bouton « Knusprig » @ 903,523
+bouton « Lo-Fi Tape » @ 1063,523
+bouton « Kleiner Raum » @ 1244,523
+bouton « Rumble » @ 594,595
+bouton « Ohne Effekt » [sélectionné] @ 751,595
+texte « Der Sound, wie er ist: keine Effekte mehr, Makros in Ruhe. » @ 960,670
+texte « Halte den Finger auf einem Vibe, um ihn zu hören; lass los, dein Sound kommt zurück. » @ 921,722
+bouton « ? » @ 752,769
+texte « XY-Pad, oben-unten: » @ 626,769
+bouton « Raum » [sélectionné] @ 585,839
+bouton « Dreck » @ 702,839
+bouton « Bewegung » @ 845,839
+texte « ↑ Fern » @ 960,899
+texte « Schließen » @ 1318,1128

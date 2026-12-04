@@ -1,0 +1,59 @@
+Écran 82 (1920x1200)
+icône (dossier ouvert) ✓ « Mein Projekt 1 Gespeichert » @ 660,42
+texte « Pro » @ 1347,42
+bouton « A » ▾ @ 1422,42
+icône ↶ @ 1497,42
+icône ↷ [désactivé] @ 1569,42
+icône ● @ 1641,42
+bouton ▶ « dieser Teil » @ 1716,42
+bouton ▶ « der Song » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 130  BPM » @ 73,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Struktur » @ 60,193
+onglet (touches de piano) « Sounds » [sélectionné] @ 60,280
+onglet (curseurs) « Mix » @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Mehr » @ 60,541
+onglet « Drums 16 Pads » @ 196,183
+onglet « Vocals Mikrofon » @ 341,183
+onglet « Remix Trennen » @ 488,183
+bouton « 808 » @ 608,183
+bouton « Melodie Roboterstimme » @ 758,183
+bouton « Akkorde Orgel » ⋮ @ 950,183
+icône ♪ « Sound » @ 1108,183
+bouton « Effekte » @ 1253,183
+bouton + «  Spur » @ 1412,183
+bouton « Akkorde » [sélectionné] @ 223,273
+bouton « Ghost-Bass » @ 378,273
+texte « Im Takt 50 % » @ 552,273
+texte « 100 % » @ 691,273
+texte « Löschen » @ 807,273
+texte « Takt » @ 198,330
+bouton « 1 » @ 600,342
+bouton « 2 » @ 1320,342
+bouton « 3 » [coupé] @ 1783,342
+texte « H » @ 198,391
+texte « B » @ 198,424
+texte « A » @ 198,458
+texte « A♭ » @ 198,492
+texte « G » @ 198,526
+texte « G♭ » @ 198,560
+texte « F » @ 198,594
+texte « E » @ 198,628
+texte « E♭ » @ 198,662
+texte « D » [coupé] @ 198,684
+dessin [coupé] @ 1062,532
+texte « Dein erster Teil: der Refrain Kapitel 6/14 · Schritt 1/2 · Pro » @ 885,738
+icône (liste) « Kapitel » @ 1788,738
+icône ⌄ @ 1863,738
+texte « Hör dir deinen Loop ein paar Sekunden an, dann das Beispiel. » @ 371,819
+texte « ▸ Warum? » @ 960,861
+bouton ▶ «   Dein Ergebnis anhören » @ 960,927
+bouton ■ «  Anhören stoppen » @ 960,1011
+icône ← «  Zurück » @ 92,1092
+icône « Weiter  » → @ 1831,1092
+texte « ●  REC » @ 1692,1170
+texte « ✎  Notieren » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedback-Modus » @ 828,1170

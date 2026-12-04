@@ -1,0 +1,75 @@
+Écran 112 (1920x1200)
+icône (dossier ouvert) ✓ « Mein Projekt 1 Gespeichert » @ 699,42
+texte « Pro » @ 1425,42
+icône ↶ @ 1497,42
+icône ↷ [désactivé] @ 1569,42
+icône ● @ 1641,42
+bouton ▶ « dieser Teil » @ 1716,42
+bouton ▶ « der Song » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 130  BPM » @ 73,114
+icône « Intro Takt 1/92 » ▾ @ 218,114
+bouton (flèches en boucle) « Loop » [état « aus »] @ 1772,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Struktur » [sélectionné] @ 60,193
+onglet (touches de piano) « Sounds » @ 60,280
+onglet (curseurs) « Mix » @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Mehr » @ 60,541
+onglet « Timeline » @ 211,186
+onglet « Teile » [sélectionné] @ 326,186
+bouton « Song-Akkorde B · Intro Fm  Fm  Fm  Fm  Fm  Fm  Fm  Fm A · Refrain, C · Strophe, D · Pre-Chorus Fm  Fm  G♭  Fm  Fm  Fm  G♭  Fm Tippe, um die Akkorde des ganzen Songs zu ändern. » [coupé] @ 574,234
+icône ▶ @ 198,306
+texte « B · Intro 8 Takte » @ 502,306
+icône − [désactivé] @ 807,306
+icône + [désactivé] @ 879,306
+icône ⋮ @ 951,306
+icône ▶ @ 198,402
+texte « A · Refrain 16 Takte » @ 502,402
+icône − [désactivé] @ 807,402
+icône + [désactivé] @ 879,402
+icône ⋮ @ 951,402
+icône ▶ @ 198,498
+texte « C · Strophe 14 Takte » @ 502,498
+icône − [désactivé] @ 807,498
+icône + [désactivé] @ 879,498
+icône ⋮ @ 951,498
+icône ▶ @ 198,594
+texte « D · Pre-Chorus 2 Takte » @ 502,594
+icône − [désactivé] @ 807,594
+icône + [désactivé] @ 879,594
+icône ⋮ @ 951,594
+icône ▶ [coupé] @ 198,669
+texte « A · Refrain 16 Takte » [coupé] @ 502,669
+icône − [désactivé, coupé] @ 807,675
+icône + [désactivé, coupé] @ 879,675
+icône ⋮ [coupé] @ 951,675
+titre « BAUSTEINE » [état « Aufgeklappt »] @ 1156,279
+bouton « ? » @ 1238,279
+texte « Ein Baustein = die Drums, Acid und Noten eines Teils. Die Teile des Songs bestehen daraus. Tippe auf einen, um ihn zu bearbeiten, halte und zieh, um ihn zu verschieben. » @ 1465,340
+bouton « 8 » [sélectionné] @ 1171,415
+bouton « 16 » @ 1252,415
+bouton « 24 » @ 1335,415
+texte « Zeigen: » @ 1089,415
+bouton « A Refrain 8 Takte » @ 1152,526
+bouton « B Intro 8 Takte » @ 1361,526
+bouton « C Strophe 8 Takte » @ 1570,526
+bouton « D Pre-Chorus 8 Takte » @ 1779,526
+bouton « E leer » [coupé] @ 1152,645
+bouton « F leer » [coupé] @ 1361,645
+bouton « G leer » [coupé] @ 1570,645
+bouton « H leer » [coupé] @ 1779,645
+texte « Die Übergänge Kapitel 10/14 · Schritt 1/2 · Pro » @ 885,738
+icône (liste) « Kapitel » @ 1788,738
+icône ⌄ @ 1863,738
+texte « Du bist dran: Im Teil „Pre-Chorus“, letzter Takt, Pad „Hi-Hat“: Drück lange auf den letzten Schlag, dann „Roll“ ×4 „↗ Steigend“. » @ 735,819
+texte « ▸ Warum? » @ 960,861
+bouton (doigt qui touche) «   Bring mich hin » @ 960,927
+bouton ▶ «  Beispiel anhören » @ 487,1011
+bouton (œil) «  Zeig's mir » @ 1432,1011
+icône ← «  Zurück » @ 92,1092
+icône « Weiter  » → @ 1831,1092
+texte « ●  REC » @ 1692,1170
+texte « ✎  Notieren » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedback-Modus » @ 828,1170

@@ -1,0 +1,95 @@
+Écran 140 (1920x1200)
+icône (dossier ouvert) ✓ « Mein Projekt 1 Gespeichert » @ 699,42
+texte « Pro » @ 1425,42
+icône ↶ @ 1497,42
+icône ↷ [désactivé] @ 1569,42
+icône ● @ 1641,42
+bouton ▶ « dieser Teil » @ 1716,42
+bouton ▶ « der Song » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 130  BPM » @ 73,114
+icône « Refrain Takt 9/92 » ▾ @ 218,114
+bouton (flèches en boucle) « Loop » [état « aus »] @ 1772,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Struktur » @ 60,193
+onglet (touches de piano) « Sounds » @ 60,280
+onglet (curseurs) « Mix » [sélectionné] @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Mehr » @ 60,541
+bouton « ? » @ 301,195
+icône (étincelles) «  Pad-Effekte » @ 903,196
+texte « Lautstärken » @ 218,196
+texte « Schieb einen Fader für die Lautstärke; tippe auf einen Spurnamen für Effekte und Kurven. » @ 561,236
+texte « Drums » @ 204,316
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 177,391
+bouton (casque) [état « aus »] @ 231,391
+curseur [état « +0,0 dB », à 80 %, poignée @ 204,482] @ 204,562
+texte « +0,0 » @ 204,713
+icône (étincelles) « 3 » @ 204,751
+texte « Acid 303 » @ 324,316
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 297,391
+bouton (casque) [état « aus »] @ 351,391
+curseur [état « +0,0 dB », à 80 %, poignée @ 324,482] @ 324,562
+texte « +0,0 » @ 324,713
+texte « 808 » @ 444,316
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 417,391
+bouton (casque) [état « aus »] @ 471,391
+curseur [état « +0,0 dB », à 80 %, poignée @ 444,482] @ 444,562
+texte « +0,0 » @ 444,713
+icône (étincelles) « 1 » @ 444,751
+texte « Melodie » @ 564,316
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 537,391
+bouton (casque) [état « aus »] @ 591,391
+curseur [état « -3,3 dB », à 66 %, poignée @ 564,519] @ 564,562
+texte « -3,3 » @ 564,713
+texte « Akkorde » @ 684,316
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 657,391
+bouton (casque) [état « aus »] @ 711,391
+curseur [état « -12,4 dB », à 39 %, poignée @ 684,590] @ 684,562
+texte « -12,4 » @ 684,713
+icône (étincelles) « 2 » @ 684,751
+texte « Remix » @ 804,316
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 777,391
+bouton (casque) [état « aus »] @ 831,391
+curseur [état « +0,0 dB », à 80 %, poignée @ 804,482] @ 804,562
+texte « +0,0 » @ 804,713
+image (courbe) @ 180,849
+texte « Kurven und Effekte » [coupé] @ 324,842
+texte « Ziel-Lautheit » @ 1115,159
+bouton « ? » [coupé] @ 1198,162
+bouton « Auto (Phonk) · −7 LUFS » [sélectionné] @ 1196,228
+bouton « Club · −7 LUFS » @ 1448,228
+bouton « Streaming · −14 LUFS » @ 1691,228
+bouton « Apple Music · −16 LUFS » @ 1198,309
+bouton « Frei » @ 1395,309
+bouton « Aus » @ 1493,309
+texte « Die Lautheit von Songs dieses Stils (−7 LUFS), gemessen an der lautesten Stelle. Der Ausgang steigt oder sinkt sanft dorthin; der Export kommt so nah heran, wie es geht, ohne den Klang zu zerdrücken. » @ 1465,397
+bouton « Erweitert: Pro-Master Obergrenze −1,0 dB · Attack und Release · Bass in Mono · A/B-Hören · Referenz » ⌄ @ 1465,487
+bouton « Effekte Clip » ⌃ @ 1465,574
+texte « Aktive Effekte: 1 von 8 » @ 1165,639
+bouton « 1. Soft Clipper » [sélectionné] @ 1321,696
+icône ⏻ @ 1626,696
+icône ⌃ [désactivé] @ 1698,696
+icône ⌄ [désactivé] @ 1770,696
+icône ✕ @ 1842,696
+bouton « Alles » [sélectionné] @ 1192,774
+bouton « A · Refrain » @ 1330,774
+bouton « B · Intro » @ 1481,774
+bouton « C · Strophe » @ 1635,774
+bouton « D · Pre-Chorus » [coupé] @ 1802,774
+texte « Spielt in: » @ 1093,774
+texte « Rundet die Spitzen ab, die über den Pegel des Sounds hinausragen: dichter, ohne zu pumpen. Perfekt auf einem Bass, vor dem OTT. » [coupé] @ 1465,835
+texte « Das Mastering Kapitel 13/14 · Erledigt · Pro » @ 885,903
+icône (liste) « Kapitel » @ 1788,903
+icône ⌄ @ 1863,903
+image (coupe) @ 57,1007
+texte « Bravo, Kapitel geschafft! » @ 217,993
+texte « Hör dir deinen Song so an, wie er jetzt ist, dann geht es zum nächsten Kapitel: „Exportiere deinen Track“. » @ 564,1021
+bouton ▶ «  Meinen Song anhören » @ 398,1092
+bouton ▶ «  Beispiel anhören » @ 1000,1092
+bouton « Nächstes Kapitel  » → @ 1426,1092
+icône ← @ 57,1092
+texte « ●  REC » @ 1692,1170
+texte « ✎  Notieren » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedback-Modus » @ 828,1170

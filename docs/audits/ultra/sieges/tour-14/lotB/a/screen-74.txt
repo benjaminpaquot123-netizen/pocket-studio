@@ -1,0 +1,60 @@
+Écran 74 (1920x1200)
+icône (dossier ouvert) ✓ « Mein Projekt 1 Gespeichert » @ 660,42
+texte « Pro » @ 1347,42
+bouton « A » ▾ @ 1422,42
+icône ↶ @ 1497,42
+icône ↷ [désactivé] @ 1569,42
+icône ● @ 1641,42
+bouton ▶ « dieser Teil » @ 1716,42
+bouton ▶ « der Song » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 130  BPM » @ 73,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Struktur » @ 60,193
+onglet (touches de piano) « Sounds » [sélectionné] @ 60,280
+onglet (curseurs) « Mix » @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Mehr » @ 60,541
+onglet « Drums 16 Pads » @ 196,183
+onglet « Vocals Mikrofon » @ 341,183
+onglet « Remix Trennen » @ 488,183
+bouton « 808 » @ 608,183
+bouton « Melodie Roboterstimme » ⋮ @ 776,183
+icône ♪ « Sound » @ 965,183
+bouton « Effekte » @ 1110,183
+bouton + «  Spur » @ 1269,183
+bouton « Akkorde » @ 223,273
+bouton « Ghost-Bass » @ 378,273
+texte « Im Takt 50 % » @ 552,273
+texte « 100 % » @ 691,273
+texte « Löschen » @ 807,273
+bouton « Melodie · Takt 2/8 Alle gestrichelten Noten sind gesetzt » @ 1020,354
+texte « Takt » @ 198,411
+bouton « 1 » @ 600,423
+bouton « 2 » @ 1320,423
+bouton « 3 » [coupé] @ 1783,423
+texte « D♭ » [coupé] @ 198,467
+texte « C5 » @ 198,496
+texte « H » @ 198,530
+texte « B » @ 198,564
+texte « A » @ 198,598
+texte « A♭ » @ 198,632
+texte « G » @ 198,666
+texte « G♭ » @ 198,700
+texte « F » @ 198,734
+texte « E » @ 198,768
+texte « E♭ » @ 198,802
+texte « D » @ 198,836
+texte « D♭ » @ 198,870
+texte « C4 » @ 198,904
+texte « H » [coupé] @ 198,933
+dessin [coupé] @ 1062,700
+texte « Die Roboterstimme Kapitel 4/14 · Erledigt · Pro » @ 885,993
+icône (liste) « Kapitel » @ 1788,993
+icône ⌃ @ 1863,993
+icône (coupe) « Bravo, Kapitel geschafft! » @ 840,1092
+icône « Nächstes Kapitel » → @ 1779,1092
+texte « ●  REC » @ 1692,1170
+texte « ✎  Notieren » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedback-Modus » @ 828,1170

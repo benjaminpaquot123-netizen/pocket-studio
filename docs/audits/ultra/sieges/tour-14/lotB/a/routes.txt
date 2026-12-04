@@ -1,0 +1,25 @@
+launch
+dialogue:mode_step
+dialogue:tuto_chooser
+tab_Sons
+dialogue:tempo_sheet
+dialogue:tuto_key_sheet
+rhythm/tab_Sons
+dialogue:roll_menu
+synth/tab_Sons
+mixer/tab_Mix
+dialogue:strip_sheet
+dialogue:tuto_ticked_toast
+tab_Mix
+tab_Structure
+tuto_panel/tab_Structure
+dialogue:effects_box_21
+dialogue:share_sheet
+dialogue:« Wahrgenommene Lautheit (LUFS) »
+dialogue:« WAV, FLAC, M4A »
+dialogue:share_progress
+dialogue:« Meinen Song teilen · Night-Dri »
+dialogue:share_bilan
+dialogue:« Spur für Spur »
+dialogue:« Fertige Datei »
+dialogue:« Song teilen · Night-Drift-01-d »

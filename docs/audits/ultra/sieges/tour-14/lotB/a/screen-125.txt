@@ -1,0 +1,44 @@
+Écran 125 (1920x1200)
+— au-dessus : dialogue —
+image (rond coché) @ 865,48
+texte « Bravo, geschafft! » @ 980,48
+— dessous —
+texte « Effekte · Pad 6 (Phonk · Hi-Hat) » @ 796,60
+texte « Aktive Effekte: 1 von 8 » @ 643,123
+bouton « 1. Multiband-OTT » [sélectionné] @ 816,180
+icône ⏻ @ 1137,180
+icône ⌃ [désactivé] @ 1209,180
+icône ⌄ [désactivé] @ 1281,180
+icône ✕ @ 1353,180
+texte « Spielt in: » @ 571,258
+bouton « Alles » [sélectionné] @ 670,258
+bouton « A · Refrain » @ 808,258
+bouton « B · Intro » @ 959,258
+bouton « C · Strophe » @ 1113,258
+bouton « D · Pre-Chorus » @ 1296,258
+texte « Komprimiert Bässe, Mitten und Höhen getrennt, nach oben und nach unten: der riesige, kompakte, helle Sound von EDM. » @ 960,327
+texte « Tiefe » @ 932,369
+texte « 60 % » @ 1361,369
+curseur [état « 60 % », à 60 %, poignée @ 1041,420] @ 960,420
+texte « Tempo » @ 932,471
+texte « 50 % » @ 1361,471
+curseur [état « 50 % », à 50 %, poignée @ 960,522] @ 960,522
+texte « Aufwärts » @ 932,573
+texte « 70 % » @ 1361,573
+curseur [état « 70 % », à 70 %, poignée @ 1123,624] @ 960,624
+texte « Abwärts » @ 932,675
+texte « 70 % » @ 1361,675
+curseur [état « 70 % », à 70 %, poignée @ 1123,726] @ 960,726
+texte « Ein Effekt kann nur in bestimmten Teilen spielen: Tippe auf ihre Buchstaben. » @ 875,781
+bouton ✕ «   Effektliste schließen » @ 960,837
+texte « Tippe auf die gewünschten Effekte: Sie werden nacheinander angehängt, der Reihe nach. » @ 937,892
+texte « Verzerrung & Farbe » @ 630,930
+bouton + « Equalizer » @ 615,990
+bouton + « Sättigung » @ 795,990
+bouton + « Bitcrusher » @ 981,990
+bouton + « Parametrischer EQ » @ 1212,990
+bouton + « Altes Vinyl » [coupé] @ 623,1048
+bouton + « Walkie-Talkie » [coupé] @ 830,1048
+bouton + « Distortion » [coupé] @ 1032,1048
+bouton + « Hörbarer Bass » [coupé] @ 1239,1048
+texte « Schließen » @ 1318,1128

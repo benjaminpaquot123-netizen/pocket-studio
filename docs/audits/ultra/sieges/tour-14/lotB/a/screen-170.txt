@@ -1,0 +1,7 @@
+Écran 170 (1920x1200)
+texte « Song teilen · Night-Drift-01-drums-20261204-151546.wav, Night-Drift-02-808-20261204-151549.wav, Night-Drift-03-melodie-20261204-151550.wav, Night-Drift-04-akkorde-20261204-151552.wav » @ 960,421
+bouton « WhatsApp » @ 960,504
+bouton « Messages » @ 960,576
+bouton « Gmail » @ 960,648
+bouton « Drive » @ 960,720
+bouton « Files » @ 960,792

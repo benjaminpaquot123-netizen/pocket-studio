@@ -1,0 +1,15 @@
+Écran 5 (1920x1200)
+icône ← @ 60,48
+texte « Ich lerne » @ 170,48
+texte « Du baust den ganzen Track selbst, Schritt für Schritt: Ich erkläre und prüfe. » @ 451,117
+texte « Wähle deinen Stil » @ 126,168
+bouton « Acidcore 185 BPM » → [coupé] @ 960,201
+bouton « Trance 138 BPM » → @ 960,263
+bouton « House 122 BPM » → @ 960,377
+bouton « Deep House 120 BPM » → @ 960,491
+bouton « Tech House 126 BPM » → @ 960,605
+bouton « Acid House 130 BPM » → @ 960,719
+bouton « UK Garage 132 BPM » → @ 960,833
+bouton « Drum & Bass 174 BPM » → @ 960,947
+bouton « Jump-up DnB 174 BPM » → @ 960,1061
+bouton « Dubstep 140 BPM » → [coupé] @ 960,1155

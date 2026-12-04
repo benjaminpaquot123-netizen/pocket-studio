@@ -25,7 +25,7 @@ Rôle : testeur (code de l'appli ni lu ni modifié). Sorties : `docs/audits/ultr
 | lotA/b | 1 débutant motivé | tuto-facile | afrobeats, ar (droite à gauche) | réussie : 15 sur 15, Bravo |
 | lotA/c | 2 moyen | tuto-pro | boom_bap, en, tablette 8 pouces | réussie : 14 sur 14, Bravo |
 | lotA/d | 3 confirmé | tuto-pro | deep_house, es, police 130 % | **partielle** : 13 sur 14, sans Bravo |
-| lotB/a | 4 pro | tuto-pro + export | phonk, de, tablette 11 pouces paysage | LOTB_ORACLE |
+| lotB/a | 4 pro | tuto-pro + export | phonk, de, tablette 11 pouces paysage | réussie : 14 sur 14, Bravo ; export WAV et pistes séparées faits |
 
 ## Défauts neufs
 
@@ -43,8 +43,6 @@ Aucun.
   Acceptation : « J'automatise la coupure des Accords comme demandé, l'étape se valide et j'obtiens le Bravo du tuto. »
   Fichier probable : contrôle d'étape du tuto (automation), recette du chapitre 11 deep_house.
   Note : le robot passe ce chapitre (chemin différent) ; à rejouer d'abord, « tenté » jusque-là.
-
-LOTB_GRAVES
 
 ### Gênes
 
@@ -90,14 +88,19 @@ Langue à droite à gauche, tablette, police :
 - Hors champ (lot ouvert `ui/Spaces.kt` à 200 %), noté sans compter : lotA/a #41 « Regarde, j… », #18 aide des pads et « Cymbale FX », #1 carte « J'apprends » coupée par « ↓ 7 autres ».
 
 Mots restés en anglais ou faux (une seule gêne) :
-- **N31** · lotA/b, lotA/d · en ar : Tempo, Dorian/Blues/Phrygian, Boom bap, Live, le « m » latin des accords, FX/L/R, Streaming ; en es : 11 mots (liste dans `lotA/d/rapport.md`). Acceptation : « Aucun mot anglais ou mal traduit dans le tuto en arabe et en espagnol. »
+- **N31** · lotA/b, lotA/d · en ar : Tempo, Dorian/Blues/Phrygian, Boom bap, Live, le « m » latin des accords, FX/L/R, Streaming ; en de : die Roll, Distortion, Auto (Stil), ×2 au lieu de ×4 (lotB/a) ; en es : 11 mots (liste dans `lotA/d/rapport.md`). Acceptation : « Aucun mot anglais ou mal traduit dans le tuto en arabe, en espagnol et en allemand. »
 
-LOTB_GENES
+Niveau pro (lotB/a, phonk, de, tablette 11 pouces paysage) :
+- **N32** · lotB/a #115 · « Geschafft » donné pour le roll ×4 alors que « ↗ Steigend » n'était pas choisi. Acceptation : « L'étape du roll attend le sens demandé. » (zone validation)
+- **N33** · lotB/a #163, P100 · l'aide « Spur für Spur » parle de « mit/ohne Sends », mais aucun réglage Sends n'existe à l'export en pistes séparées. Acceptation : « Le choix avec ou sans envois que l'aide promet est là. »
+- **N34** · lotB/a #133 · « Bring mich hin » (Y aller) laisse le pli des effets fermé sous la carte ; la consigne dit « Clipper », l'effet s'appelle « Soft Clipper ». Acceptation : « Y aller ouvre l'endroit où ajouter l'effet, avec son vrai nom. » (zone aides)
+- **N35** · lotB/a #50, #17, #57 · la consigne parle de F2, C3 et G♭ ; le piano roll n'étiquette que C2 et écrit F♯ ; « G♭ in Takt 3 » sur une boucle de 2 mesures. Acceptation : « Les notes de la consigne se lisent telles quelles dans la grille. »
 
 ## Revus, toujours là (déjà connus, non recomptés)
 
 - Écrans qui bougent sous le doigt (lotA/d #126).
 - Pas de case pointillée au ch. 12 (lotA/b #138).
+- lotB/a : nom de pad « Kick FX » au lieu de « Studio-Kick » (#20), « Kopieren » au lieu de la phrase de la consigne (#78), « Bravo » et « Beispiel übersprungen » ensemble (#91), brique « 8 Takte » annoncée à 2 (#99), « Alle Pads » coupé (#27), pistes séparées sans Acid 303 ni Remix (#164).
 - Techno ch. 3 : textes coupés à 200 % en ar et à 130 % en ja (robot).
 
 ## Écarts de méthode
@@ -107,10 +110,10 @@ LOTB_GENES
 
 ## Verdict
 
-0 bloquant, NB_GRAVES graves, NB_GENES gênes neufs. Le robot ne voit rien ; les sièges trouvent surtout des validations d'étapes trop souples ou trop strictes, et la carte du tuto qui cache ce qu'elle demande.
+0 bloquant, 1 grave, 35 gênes neufs. Le robot ne voit rien ; les sièges trouvent surtout des validations d'étapes trop souples ou trop strictes, et la carte du tuto qui cache ce qu'elle demande.
 
 ## Liste triée par zone (pour les lots de réparation)
 
-1. **Tuto, validation et aides** (`ui/tuto/…` contrôle d'étapes, Montre-moi, Y aller) : G1, N1 à N12 → un lot de 13.
-2. **Tuto, carte et textes** (carte du tuto, recettes des chapitres, noms) : N13 à N25 → un lot de 13.
-3. **Langues, tablette, police** (i18n, mise en page) : N26 à N31 LOTB_ZONE3 → trop petit seul : à joindre au prochain lot i18n.
+1. **Tuto, validation et aides** (`ui/tuto/…` contrôle d'étapes, Montre-moi, Y aller) : G1, N1 à N12, N32, N34 → un lot de 15.
+2. **Tuto, carte et textes** (carte du tuto, recettes des chapitres, noms) : N13 à N25, N35 → un lot de 14.
+3. **Langues, tablette, police** (i18n, mise en page) : N26 à N31, N33 → 7, trop petit seul : à joindre au prochain lot i18n ou export.

@@ -1,0 +1,38 @@
+Écran 60 (1920x1200)
+dessin @ 960,36
+texte « 808 » @ 898,108
+texte « Schließen » @ 1345,108
+bouton « Stumm » @ 565,189
+bouton « Solo » @ 686,189
+texte « Lautstärke » @ 919,258
+texte « +0,0 dB » @ 1375,258
+curseur [état « +0,0 dB », à 80 %, poignée @ 1230,327] @ 960,327
+texte « Panorama » @ 560,400
+bouton « ? » @ 637,399
+texte « Mitte » @ 1390,399
+curseur [état « Mitte », à 50 %, poignée @ 960,472] @ 960,472
+bouton (barres de son) «  Was spielt » @ 729,559
+bouton (courbe) «  Kurven » @ 1191,559
+texte « Effekte » @ 539,625
+texte « Aktive Effekte: 0 von 8 » @ 619,670
+bouton ✕ «   Effektliste schließen » @ 960,727
+texte « Tippe auf die gewünschten Effekte: Sie werden nacheinander angehängt, der Reihe nach. » @ 910,782
+texte « Verzerrung & Farbe » @ 603,820
+bouton + « Equalizer » @ 588,880
+bouton + « Sättigung » @ 768,880
+bouton + « Bitcrusher » @ 954,880
+bouton + « Parametrischer EQ » @ 1185,880
+bouton + « Altes Vinyl » @ 596,955
+bouton + « Walkie-Talkie » @ 803,955
+bouton + « Distortion » @ 1005,955
+bouton + « Hörbarer Bass » @ 1212,955
+texte « Filter & Bewegung » @ 597,1015
+bouton + « Chorus » @ 578,1075
+bouton + « Filter » @ 723,1075
+bouton + « Flanger » @ 870,1075
+bouton + « Phaser » @ 1026,1075
+bouton + « Tremolo » @ 1187,1075
+bouton + « Wah-Wah » @ 590,1150
+bouton + « Auto-Pan » @ 771,1150
+bouton + « Wobble » @ 941,1150
+texte « Raum » [coupé] @ 534,1197

@@ -1,0 +1,69 @@
+Écran 66 (1920x1200)
+icône (dossier ouvert) ✓ « Mein Projekt 1 Gespeichert » @ 699,42
+texte « Pro » @ 1425,42
+icône ↶ @ 1497,42
+icône ↷ [désactivé] @ 1569,42
+icône ● @ 1641,42
+bouton ▶ « dieser Teil » @ 1716,42
+bouton ▶ « der Song » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 130  BPM » @ 73,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Struktur » @ 60,193
+onglet (touches de piano) « Sounds » @ 60,280
+onglet (curseurs) « Mix » [sélectionné] @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Mehr » @ 60,541
+image (courbe) @ 0,0
+bouton « ? » @ 301,195
+icône (étincelles) «  Pad-Effekte » @ 903,196
+texte « Lautstärken » @ 218,196
+texte « Drums » @ 204,283
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 177,358
+bouton (casque) [état « aus »] @ 231,358
+curseur [état « +0,0 dB », à 80 %, poignée @ 204,427] @ 204,472
+texte « +0,0 » @ 204,566
+icône (étincelles) « 3 » @ 204,604
+texte « Acid 303 » @ 324,283
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 297,358
+bouton (casque) [état « aus »] @ 351,358
+curseur [état « +0,0 dB », à 80 %, poignée @ 324,427] @ 324,472
+texte « +0,0 » @ 324,566
+texte « 808 » @ 444,283
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 417,358
+bouton (casque) [état « aus »] @ 471,358
+curseur [état « +0,0 dB », à 80 %, poignée @ 444,427] @ 444,472
+texte « +0,0 » @ 444,566
+icône (étincelles) « 1 » @ 444,604
+texte « Remix » @ 564,283
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 537,358
+bouton (casque) [état « aus »] @ 591,358
+curseur [état « +0,0 dB », à 80 %, poignée @ 564,427] @ 564,472
+texte « +0,0 » @ 564,566
+titre « KURVEN » [état « Aufgeklappt »] @ 1363,222
+bouton « ? » @ 1206,222
+bouton ● « Aufnehmen » @ 1775,222
+texte « Lass eine Einstellung sich von selbst bewegen: Wähl sie aus und zeichne ihre Kurve (mit dem Finger oder eine Linie mit zwei Taps). » @ 1465,297
+bouton + «  Eine Einstellung automatisieren » @ 1272,372
+bouton (vagues) «  Was spielt » @ 1609,372
+texte « Noch bewegt sich nichts. Idee: der Filter eines Pads, der sich über 8 Takte öffnet. » @ 1421,433
+titre « MASTER-AUSGANG » [état « Aufgeklappt »] @ 1196,531
+bouton « ? » @ 1318,531
+texte « Lautstärke: — » @ 1123,577
+texte « Master-Lautstärke » [coupé] @ 1425,643
+texte « −6,0 dB » [coupé] @ 1837,646
+texte « Die Roboterstimme Kapitel 4/14 · Schritt 2/2 · 1/2 · Pro » @ 885,702
+icône (liste) « Kapitel » @ 1788,702
+icône ⌄ @ 1863,702
+texte « Beispiel übersprungen, ohne es anzuhören. » @ 235,780
+texte « Du bist dran: Erstell die Melodie-Spur („Roboterstimme“). Takt 1: F, F, F, A♭, A♭, G♭, in 3-3-2, kurze Noten. „Kopieren“: Sie bleibt auf allen Akkorden gleich. » @ 888,822
+texte « ▸ Warum? » @ 960,864
+bouton ⊕ «   Melodie-Spur erstellen » @ 960,927
+bouton ▶ «  Beispiel anhören » @ 487,1011
+bouton (œil) «  Zeig's mir » @ 1432,1011
+icône ← «  Zurück » @ 92,1092
+icône « Weiter  » → @ 1831,1092
+texte « ●  REC » @ 1692,1170
+texte « ✎  Notieren » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedback-Modus » @ 828,1170

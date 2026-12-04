@@ -1,0 +1,75 @@
+Écran 171 (1920x1200)
+icône (dossier ouvert) ✓ « Night Drift Gespeichert » @ 699,42
+texte « Pro » @ 1425,42
+icône ↶ @ 1497,42
+icône ↷ [désactivé] @ 1569,42
+icône ● @ 1641,42
+bouton ▶ « dieser Teil » @ 1716,42
+bouton ▶ « der Song » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 130  BPM » @ 73,114
+icône « Refrain Takt 9/92 » ▾ @ 218,114
+bouton (flèches en boucle) « Loop » [état « aus »] @ 1772,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Struktur » @ 60,193
+onglet (touches de piano) « Sounds » @ 60,280
+onglet (curseurs) « Mix » [sélectionné] @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Mehr » @ 60,541
+image (courbe) @ 0,0
+bouton « ? » @ 301,195
+icône (étincelles) «  Pad-Effekte » @ 903,196
+texte « Lautstärken » @ 218,196
+texte « Drums » @ 204,283
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 177,358
+bouton (casque) [état « aus »] @ 231,358
+curseur [état « +0,0 dB », à 80 %, poignée @ 204,442] @ 204,511
+texte « +0,0 » @ 204,644
+icône (étincelles) « 3 » @ 204,682
+texte « Acid 303 » @ 324,283
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 297,358
+bouton (casque) [état « aus »] @ 351,358
+curseur [état « +0,0 dB », à 80 %, poignée @ 324,442] @ 324,511
+texte « +0,0 » @ 324,644
+texte « 808 » @ 444,283
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 417,358
+bouton (casque) [état « aus »] @ 471,358
+curseur [état « +0,0 dB », à 80 %, poignée @ 444,442] @ 444,511
+texte « +0,0 » @ 444,644
+icône (étincelles) « 1 » @ 444,682
+texte « Melodie » @ 564,283
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 537,358
+bouton (casque) [état « aus »] @ 591,358
+curseur [état « -3,3 dB », à 66 %, poignée @ 564,474] @ 564,511
+texte « -3,3 » @ 564,644
+texte « Akkorde » @ 684,283
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 657,358
+bouton (casque) [état « aus »] @ 711,358
+curseur [état « -12,4 dB », à 39 %, poignée @ 684,535] @ 684,511
+texte « -12,4 » @ 684,644
+icône (étincelles) « 2 » @ 684,682
+texte « Remix » @ 804,283
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 777,358
+bouton (casque) [état « aus »] @ 831,358
+curseur [état « +0,0 dB », à 80 %, poignée @ 804,442] @ 804,511
+texte « +0,0 » @ 804,644
+bouton « Mit den Effekten des Master-Ausgangs » [coupé] @ 1276,163
+texte « Ohne die Effekte und den Limiter des Master-Ausgangs: Zusammengelegt ergeben die Spuren wieder den Mix. » @ 1465,234
+bouton « Fertige Datei 48 kHz · 32 Bit Gleitkomma » ⌄ @ 1444,310
+bouton « ? » @ 1856,310
+bouton (touches de piano) « MIDI-Datei der Noten erstellen (ganzer Song) » › @ 1465,402
+bouton « Eine Datei pro Spur erstellen » @ 1465,492
+texte « Gespeichert in Musik › BenStudio: Night-Drift-01-drums-20261204-151546.wav, Night-Drift-02-808-20261204-151549.wav, Night-Drift-03-melodie-20261204-151550.wav, Night-Drift-04-akkorde-20261204-151552.wav » @ 1465,594
+bouton « Die 4 Dateien teilen » @ 1465,696
+texte « Exportiere deinen Track Tutorial geschafft: Bravo! · Pro » @ 885,780
+icône (liste) « Kapitel » @ 1788,780
+icône ⌄ @ 1863,780
+image (coupe) @ 42,864
+texte « Bravo, dein Track ist fertig! Du kannst alles nochmal anhören und weiter ändern. » @ 547,864
+bouton ▶ «  Meinen Song anhören » @ 960,930
+bouton ↺ «  Tutorial neu starten » @ 960,1011
+bouton ✕ «  Tutorial schließen » @ 960,1092
+texte « ●  REC » @ 1692,1170
+texte « ✎  Notieren » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedback-Modus » @ 828,1170

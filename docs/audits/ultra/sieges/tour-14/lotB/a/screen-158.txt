@@ -1,0 +1,4 @@
+Écran 158 (1920x1200)
+texte « Spur für Spur » @ 692,489
+texte « Eine Datei pro Spur (Drums, Bass, Synth…), um den Song in einer anderen Software weiterzumachen. Mit oder ohne Sends: Hall und Echo bleiben auf jeder Spur oder kommen extra. » @ 960,582
+texte « Verstanden » @ 1266,699

@@ -1,0 +1,31 @@
+Écran 13 (1920x1200)
+dessin @ 960,600
+dessin @ 960,415
+texte « Tempo » @ 559,487
+bouton « ? » @ 636,487
+texte « Schließen » @ 1345,487
+icône − @ 540,581
+texte « 13 » @ 931,581
+icône + @ 1380,581
+texte «  BPM » @ 1003,591
+texte « Zwischen 40 und 300 » @ 960,654
+bouton « 70 » @ 544,717
+bouton « 90 » @ 633,717
+bouton « 120 » @ 730,717
+bouton « 140 » @ 835,717
+bouton « 174 » @ 940,717
+bouton « ½ » @ 1033,717
+bouton « ×2 » @ 1117,717
+bouton « 1 » @ 653,801
+bouton « 2 » @ 960,801
+bouton « 3 » @ 1267,801
+bouton « 4 » @ 653,882
+bouton « 5 » @ 960,882
+bouton « 6 » @ 1267,882
+bouton « 7 » @ 653,963
+bouton « 8 » @ 960,963
+bouton « 9 » @ 1267,963
+bouton ⌫ @ 653,1044
+bouton « 0 » @ 960,1044
+bouton « OK » [désactivé] @ 1267,1044
+bouton (doigt qui touche) « Im Takt tippen Tippe hier auf jeden Schlag: Das Tempo folgt. » @ 960,1134

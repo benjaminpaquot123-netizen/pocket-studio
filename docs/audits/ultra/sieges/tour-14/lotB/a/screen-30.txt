@@ -1,0 +1,78 @@
+Écran 30 (1920x1200)
+icône (dossier ouvert) ✓ « Mein Projekt 1 Gespeichert » @ 660,42
+texte « Pro » @ 1347,42
+bouton « A » ▾ @ 1422,42
+icône ↶ @ 1497,42
+icône ↷ [désactivé] @ 1569,42
+icône ● @ 1641,42
+bouton ▶ « dieser Teil » @ 1716,42
+bouton ▶ « der Song » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 130  BPM » @ 73,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Struktur » @ 60,193
+onglet (touches de piano) « Sounds » [sélectionné] @ 60,280
+onglet (curseurs) « Mix » @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Mehr » @ 60,541
+onglet « Drums 16 Pads » [sélectionné] @ 196,180
+onglet « Vocals Mikrofon » @ 341,180
+onglet « Remix Trennen » @ 488,180
+bouton + «  Spur » @ 642,180
+bouton « Kick FX » @ 243,270
+bouton « 808 FX » @ 463,270
+bouton « Snare FX » @ 684,270
+bouton « Snare 2 » @ 905,270
+bouton « Clap FX » @ 243,351
+bouton « Hi-Hat L 30 » @ 463,351
+bouton « Offene Hi-Hat R 30 » @ 684,351
+bouton « Tiefes Tom » @ 905,351
+bouton « Mittleres Tom R 45 » @ 243,432
+bouton « Hohes Tom » @ 463,432
+bouton « Rim R 50 » @ 684,432
+bouton « Cowbell » @ 905,432
+bouton « Becken FX R 40 » @ 243,513
+bouton « Shaker L 50 » @ 463,513
+bouton « Conga » @ 684,513
+bouton « Zap » @ 905,513
+bouton « Kit: Phonk » ▾ @ 229,594
+texte « Pads klingen, Kästchen behalten die Schläge. Lang drücken: Sound ändern. » @ 672,594
+titre « STEPS: HI-HAT » [coupé, état « Aufgeklappt »] @ 1386,231
+bouton « ? » [coupé] @ 1275,231
+bouton « Alle Pads » [coupé] @ 1805,232
+texte « Hi-Hat · Noch 9 gestrichelte Kästchen hier » @ 1291,309
+bouton « 1 » [état « leer, gestrichelt: antippen »] @ 1101,417
+bouton [état « leer »] @ 1205,418
+bouton [état « leer, gestrichelt: antippen »] @ 1309,418
+bouton [état « leer »] @ 1413,418
+bouton « 2 » [état « leer, gestrichelt: antippen »] @ 1517,418
+bouton [état « leer »] @ 1621,418
+bouton [état « leer, gestrichelt: antippen »] @ 1725,418
+bouton [état « leer »] @ 1829,418
+bouton « 3 » [état « leer, gestrichelt: antippen »] @ 1101,546
+bouton [état « leer »] @ 1205,547
+bouton [état « leer, gestrichelt: antippen »] @ 1309,547
+bouton [état « leer »] @ 1413,547
+bouton « 4 » [état « leer, gestrichelt: antippen »] @ 1517,547
+bouton [état « leer »] @ 1621,547
+bouton [état « leer, gestrichelt: antippen »] @ 1725,547
+bouton [état « leer, gestrichelt: antippen »] @ 1829,547
+bouton « Schläge » [coupé, sélectionné] @ 1119,645
+bouton « Rolls » [coupé] @ 1241,645
+bouton « Panorama » [coupé] @ 1374,645
+bouton « Tonhöhe » [coupé] @ 1527,645
+bouton « Velocity » [coupé] @ 1669,645
+texte « Der Beat Kapitel 2/14 · Schritt 4/6 · 1/2 · Pro » @ 885,705
+icône (liste) « Kapitel » @ 1788,705
+icône ⌄ @ 1863,705
+texte « Du bist dran: „Auf 2 Takte umstellen“, dann beim Pad „Hi-Hat“ die gestrichelten Kästchen („Füllen 1/2“ setzt jeden zweiten Schlag). Dann Takt 2, Kästchen 15 und 16: auf jedes lange drücken, je „Roll“ ×2: ein kleiner Roll, die den Loop antreibt. » @ 960,804
+texte « ▸ Warum? » @ 960,864
+bouton ⊕ «   Auf 2 Takte umstellen » @ 960,927
+bouton ▶ «  Beispiel anhören » @ 487,1011
+bouton (œil) «  Zeig's mir » @ 1432,1011
+icône ← «  Zurück » @ 92,1092
+icône « Weiter  » → @ 1831,1092
+texte « ●  REC » @ 1692,1170
+texte « ✎  Notieren » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedback-Modus » @ 828,1170

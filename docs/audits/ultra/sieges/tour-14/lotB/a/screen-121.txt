@@ -1,0 +1,100 @@
+Écran 121 (1920x1200)
+icône (dossier ouvert) ✓ « Mein Projekt 1 Gespeichert » @ 615,42
+texte « Pro » @ 1258,42
+bouton « A · Refrain » ▾ @ 1377,42
+icône ↶ @ 1497,42
+icône ↷ [désactivé] @ 1569,42
+icône ● @ 1641,42
+bouton ▶ « dieser Teil » @ 1716,42
+bouton ▶ « der Song » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 130  BPM » @ 73,114
+icône « Refrain Takt 9/92 » ▾ @ 218,114
+bouton (flèches en boucle) « Loop » [état « aus »] @ 1772,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Struktur » @ 60,193
+onglet (touches de piano) « Sounds » [sélectionné] @ 60,280
+onglet (curseurs) « Mix » @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Mehr » @ 60,541
+onglet « Drums 16 Pads » [sélectionné] @ 196,180
+onglet « Vocals Mikrofon » @ 341,180
+onglet « Remix Trennen » @ 488,180
+bouton « 808 » @ 608,180
+bouton « Melodie Roboterstimme » @ 758,180
+bouton « Akkorde Orgel » @ 930,180
+bouton + «  Spur » @ 1082,180
+bouton « Kick FX » @ 243,305
+bouton « 808 FX » @ 463,305
+bouton « Snare FX » @ 684,305
+bouton « Snare 2 » @ 905,305
+bouton « Clap FX » @ 243,457
+bouton « Hi-Hat L 30 » @ 463,457
+bouton « Offene Hi-Hat R 30 » @ 684,457
+bouton « Tiefes Tom » @ 905,457
+bouton « Mittleres Tom R 45 » @ 243,609
+bouton « Hohes Tom » @ 463,609
+bouton « Rim R 50 » @ 684,609
+bouton « Cowbell » @ 905,609
+bouton « Becken FX R 40 » @ 243,761
+bouton « Shaker L 50 » @ 463,761
+bouton « Conga » @ 684,761
+bouton « Zap » @ 905,761
+bouton « Kit: Phonk » ▾ @ 229,878
+texte « Pads klingen, Kästchen behalten die Schläge. Lang drücken: Sound ändern. » @ 672,878
+titre « STEPS: BECKEN · REFRAIN » [coupé, état « Aufgeklappt »] @ 1386,226
+bouton « ? » [coupé] @ 1397,226
+bouton « Alle Pads » [coupé] @ 1805,228
+texte « Takt » @ 1075,301
+bouton « ? » @ 1118,300
+texte « ◀ » [désactivé] @ 1185,300
+bouton « 1 » [sélectionné] @ 1266,300
+bouton « 2 » @ 1347,300
+texte « ▶ » @ 1428,300
+bouton « Folgen » @ 1532,300
+texte « Takt 1/2 » @ 1106,368
+texte « Becken » @ 1107,397
+bouton « 1 » [état « Schlag, Stärke 100 % »] @ 1101,492
+bouton [état « leer »] @ 1205,493
+bouton [état « leer »] @ 1309,493
+bouton [état « leer »] @ 1413,493
+bouton « 2 » [état « leer »] @ 1517,493
+bouton [état « leer »] @ 1621,493
+bouton [état « leer »] @ 1725,493
+bouton [état « leer »] @ 1829,493
+bouton « 3 » [état « leer »] @ 1101,621
+bouton [état « leer »] @ 1205,622
+bouton [état « leer »] @ 1309,622
+bouton [état « leer »] @ 1413,622
+bouton « 4 » [état « leer »] @ 1517,622
+bouton [état « leer »] @ 1621,622
+bouton [état « leer »] @ 1725,622
+bouton [état « leer »] @ 1829,622
+bouton « Schläge » [sélectionné] @ 1119,732
+bouton « Rolls » @ 1241,732
+bouton « Panorama » @ 1374,732
+bouton « Tonhöhe » @ 1527,732
+bouton « Velocity » @ 1669,732
+texte « alles » @ 1149,816
+texte « 1/2 » @ 1225,816
+texte « 1/4 » @ 1300,816
+texte « ⇠ » @ 1457,816
+texte « ⇢ » @ 1532,816
+texte « Löschen » @ 1627,816
+texte « Leeren · Takt 1 » @ 1772,816
+texte « Füllen » @ 1081,816
+texte « Versatz » @ 1383,816
+texte « Tippe auf ein Kästchen, um einen Schlag hinzuzufügen, wisch mit dem Finger, um mehrere zu malen. Lang auf einen Schlag drücken: Stärke und Rolls (×2 bis ×8). » @ 1465,891
+bouton « 1 Takt » [coupé] @ 1177,943
+bouton « 2 » [coupé, sélectionné] @ 1276,943
+bouton « 3 » [coupé] @ 1357,943
+bouton « 4 » [coupé] @ 1438,943
+texte « Die Übergänge Kapitel 10/14 · Erledigt · Pro » @ 885,993
+icône (liste) « Kapitel » @ 1788,993
+icône ⌃ @ 1863,993
+icône (coupe) « Bravo, Kapitel geschafft! » @ 840,1092
+icône « Nächstes Kapitel » → @ 1779,1092
+texte « ●  REC » @ 1692,1170
+texte « ✎  Notieren » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedback-Modus » @ 828,1170

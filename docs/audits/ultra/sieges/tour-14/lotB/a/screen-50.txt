@@ -1,0 +1,58 @@
+Écran 50 (1920x1200)
+icône (dossier ouvert) ✓ « Mein Projekt 1 Gespeichert » @ 660,42
+texte « Pro » @ 1347,42
+bouton « A » ▾ @ 1422,42
+icône ↶ @ 1497,42
+icône ↷ [désactivé] @ 1569,42
+icône ● @ 1641,42
+bouton ▶ « dieser Teil » @ 1716,42
+bouton ▶ « der Song » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 130  BPM » @ 73,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Struktur » @ 60,193
+onglet (touches de piano) « Sounds » [sélectionné] @ 60,280
+onglet (curseurs) « Mix » @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Mehr » @ 60,541
+onglet « Drums 16 Pads » @ 196,183
+onglet « Vocals Mikrofon » @ 341,183
+onglet « Remix Trennen » @ 488,183
+bouton « 808 » ⋮ @ 627,183
+icône ♪ « Sound » @ 763,183
+bouton « Effekte » @ 908,183
+bouton + «  Spur » @ 1067,183
+bouton « Akkorde » @ 223,273
+bouton « Ghost-Bass » @ 378,273
+texte « Im Takt 50 % » @ 552,273
+texte « 100 % » @ 691,273
+texte « Löschen » [désactivé] @ 807,273
+bouton « 808 · Takt 1/8 Noch 5 gestrichelte Noten zu tippen » @ 1020,354
+texte « Takt » @ 198,411
+bouton « 1 » @ 600,423
+bouton « 2 » @ 1320,423
+bouton « 3 » [coupé] @ 1783,423
+texte « G♭ » [coupé] @ 198,467
+texte « F » @ 198,496
+texte « E » @ 198,530
+texte « E♭ » @ 198,564
+texte « D » @ 198,598
+texte « D♭ » @ 198,632
+texte « C2 » @ 198,666
+texte « H » @ 198,700
+texte « B » @ 198,734
+texte « A » @ 198,768
+texte « A♭ » @ 198,802
+texte « G » @ 198,836
+texte « G♭ » @ 198,870
+texte « F » @ 198,904
+texte « E » [coupé] @ 198,933
+dessin [coupé] @ 1062,700
+texte « Die 808 Kapitel 3/14 · Schritt 2/3 · 2/2 · Pro » @ 885,993
+icône (liste) « Kapitel » @ 1788,993
+icône ⌃ @ 1863,993
+icône « Du bist dran: Erstell die Bass-Spur („808-Bass“). Takt 1: F2 auf den 3 Kicks, dann C3, das unter F3 weiterklingt: das Gleiten zur Oktave. „Kopieren“: Sie folgt dem Akkord (G♭ in Takt 3, die ♭II). Lesen » ⌃ @ 960,1092
+texte « ●  REC » @ 1692,1170
+texte « ✎  Notieren » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedback-Modus » @ 828,1170

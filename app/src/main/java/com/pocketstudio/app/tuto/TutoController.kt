@@ -594,13 +594,7 @@ class TutoController(
      * « sans 贝斯, 和弦 » read half in French.
      */
     internal fun listed(items: List<String>, lang: com.pocketstudio.model.i18n.Lang = com.pocketstudio.model.i18n.I18n.lang): String =
-        items.joinToString(
-            when (lang) {
-                com.pocketstudio.model.i18n.Lang.ZH_CN, com.pocketstudio.model.i18n.Lang.JA -> "、"
-                com.pocketstudio.model.i18n.Lang.AR -> "، "
-                else -> ", "
-            },
-        )
+        listedIn(items, lang)
 
     /** « Posé : Clap, Basse. »: the lines and tracks « Poser ce qui manque » really changed from [before] to [after], null when none. */
     private fun laid(before: Project, after: Project): String? {
@@ -1105,6 +1099,16 @@ class TutoController(
     }
 
     companion object {
+        /** [listed]'s words, for the companion's own lines too (lot L32, REV-252: « イントロ, Aメロ » in Japanese). */
+        internal fun listedIn(items: List<String>, lang: com.pocketstudio.model.i18n.Lang = com.pocketstudio.model.i18n.I18n.lang): String =
+            items.joinToString(
+                when (lang) {
+                    com.pocketstudio.model.i18n.Lang.ZH_CN, com.pocketstudio.model.i18n.Lang.JA -> "、"
+                    com.pocketstudio.model.i18n.Lang.AR -> "، "
+                    else -> ", "
+                },
+            )
+
         /** Where [have] (the user's parts) stands against [wanted] (the order a step asks for), as [orderText] says it. */
         internal fun orderLine(wanted: List<String>, have: List<String>): String {
             // Tour 9, F078: a course's « Outro » is no part the user can add: it is made with the Intro button
@@ -1115,7 +1119,7 @@ class TutoController(
             val shown = { l: String -> com.pocketstudio.model.Scene.shownLabel(button(l)) }
             val k = have.indices.firstOrNull { have[it] != wanted.getOrNull(it) }
             return when {
-                k == null -> com.pocketstudio.model.i18n.tr("Encore : %s.", wanted.drop(have.size).joinToString(", ", transform = shown))
+                k == null -> com.pocketstudio.model.i18n.tr("Encore : %s.", listedIn(wanted.drop(have.size).map(shown)))
                 k == 0 -> com.pocketstudio.model.i18n.tr("Pas dans l'ordre : le morceau commence par « %s ».", shown(wanted[0]))
                 else -> com.pocketstudio.model.i18n.tr("Pas dans l'ordre : après « %1\$s » vient « %2\$s ». Le menu ⋮ d'une partie la retire, ou en insère une autre après.", shown(wanted[k - 1]), shown(wanted[k]))
             }

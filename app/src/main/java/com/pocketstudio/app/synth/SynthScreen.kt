@@ -272,7 +272,8 @@ fun SynthScreen(
         // them); only a box taller than a phone lying down reaches past 220 dp.
         val keyboardHeight = (maxHeight * 0.45f).coerceIn(110.dp, 300.dp)
         // Lying down: the take's card beside the keys may grow up to this (REV-164, L25).
-        val sideMax = (maxHeight * 0.65f).coerceAtLeast(keyboardHeight)
+        // (never more than leaves the bars, the chips and the paddings their room above it).
+        val sideMax = minOf(maxHeight * 0.65f, maxHeight - 140.dp).coerceAtLeast(keyboardHeight)
         // Audit final (09): the device lying down, not only the box wider than high. An A11 upright
         // at 130 %, or any phone upright with the Guide's panel open, gave a box wider than high and
         // the lying-down branch squeezed two octaves into ~18 dp keys.

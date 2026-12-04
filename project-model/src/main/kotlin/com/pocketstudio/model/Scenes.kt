@@ -122,6 +122,9 @@ data class SongPart(
 ) {
     fun plays(key: String) = key !in muted
 
+    /** Whether line [key] of the song's drawing is lit here: a stem of the remix goes dark with the remix's own column. */
+    fun shows(key: String): Boolean = plays(key) && (Remix.stemOfKey(key) == null || plays(REMIX))
+
     /** The scene track [key] plays in this part. */
     fun sceneFor(key: String): Int = play[key] ?: scene
 
@@ -180,9 +183,7 @@ internal fun Project.syncScenes(): Project {
     val trackIds = tracks.mapTo(HashSet()) { it.id }
     val all = scenes.take(Scene.MAX).mapIndexed { i, s -> if (i == index) s else s.cleaned(trackIds) }
     // Empty scenes at the end go when nothing uses them (a tap on a far slot leaves no trail of them).
-    val used = song.flatMap { listOf(it.scene) + it.play.values }.toSet() +
-        automation.flatMap { lane -> lane.sceneValues.filterValues { v -> v.any { it != null } }.keys } +
-        scenesWithTakes() + mixer.insertScenes
+    val used = scenesInUse()
     var size = all.size
     // A slot only tapped has the lengths a fresh one gets (switchScene); one whose length the user changed stays.
     val fresh = Scene()
@@ -358,6 +359,30 @@ fun Project.moveScene(from: Int, to: Int, replace: Boolean = false): Project {
         },
     ).showing(list, map(synced.scene))
 }
+
+/**
+ * Empty scene [index] taken out (REV-73): the scenes after it close up and everything that names
+ * them follows. Null when it is not empty, is the only one, or something still uses it.
+ */
+fun Project.removeEmptyScene(index: Int): Project? {
+    val synced = syncScenes()
+    val count = synced.allScenes.size
+    if (count < 2 || index !in 0 until count || !synced.allScenes[index].isEmpty || index in synced.scenesInUse()) return null
+    // One swap at a time carries it to the end: each swap renames what names the scenes it passes.
+    // The scene shown stays shown; if it is the one going, the one before it takes its place.
+    val shown = synced.scene.let { if (it < index) it else (it - 1).coerceAtLeast(0) }
+    var p = synced
+    for (i in index until count - 1) p = p.moveScene(i, i + 1)
+    // A swap's own tidy-up may already have dropped it (empty, unnamed, last): never take a full scene instead.
+    val list = p.allScenes.let { if (it.size == count) it.dropLast(1) else it }
+    return p.showing(list, shown.coerceAtMost(list.size - 1)).syncScenes()
+}
+
+/** The scenes something names: the song's parts, per-scene curves, audio takes and effects played in some scenes only. */
+internal fun Project.scenesInUse(): Set<Int> =
+    song.flatMap { listOf(it.scene) + it.play.values }.toSet() +
+        automation.flatMap { lane -> lane.sceneValues.filterValues { v -> v.any { it != null } }.keys } +
+        scenesWithTakes() + mixer.insertScenes
 
 /**
  * Copies the current scene into [index] (to start a variation from it), its per-scene automation
@@ -619,8 +644,32 @@ fun songIndexAfterMove(index: Int, from: Int, to: Int): Int = when {
     else -> index
 }
 
-/** Where song part [index] is once a part was inserted at [at] (a part inserted at its place pushes it on). */
-fun songIndexAfterInsert(index: Int, at: Int): Int = if (at <= index) index + 1 else index
+/**
+ * Where song part [index] is once a part was inserted at [at]. [explicit] (a part placed by its
+ * own index): one inserted at its place pushes it on; otherwise (the part playing, followed) only
+ * one inserted before it does, so a part inserted right after the part on now comes next.
+ */
+fun songIndexAfterInsert(index: Int, at: Int, explicit: Boolean = true): Int =
+    if (if (explicit) at <= index else at < index) index + 1 else index
+
+/**
+ * Where part [index] of song [before] is in song [after] (Annuler, Rétablir), when [after] differs
+ * from [before] by parts added, removed or changed in one place: the parts before and after that
+ * place keep their part; -1 when part [index] is in the place that changed (or is not there).
+ */
+fun songIndexAcross(before: List<SongPart>, after: List<SongPart>, index: Int): Int {
+    if (index !in before.indices) return -1
+    val min = minOf(before.size, after.size)
+    var head = 0
+    while (head < min && before[head] == after[head]) head++
+    var tail = 0
+    while (tail < min - head && before[before.size - 1 - tail] == after[after.size - 1 - tail]) tail++
+    return when {
+        index < head -> index
+        index >= before.size - tail -> index + after.size - before.size
+        else -> -1
+    }
+}
 
 /**
  * Song playback: the part that follows part [playing] when [queued] (a part chosen to come next,

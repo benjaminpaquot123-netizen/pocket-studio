@@ -280,7 +280,7 @@ open class ScenariosVraisEcransTest {
         val text = try {
             jouer(v, "quitter_en_jouant", courtMs = 500)
         } catch (e: IllegalStateException) {
-            throw AssertionError("${e.message} ; pompe : ${pump(v)}", e)
+            throw AssertionError("${e.message} ; pump: ${runCatching { pump(v) }.getOrElse { "pump failed: $it" }}", e)
         }
         assertTrue(text, text.contains("rouvert") && !text.startsWith("non mesuré"))
         assertTrue(v.touched.toString(), "project_autre_robot" in v.touched && "project_${first.id}" in v.touched)

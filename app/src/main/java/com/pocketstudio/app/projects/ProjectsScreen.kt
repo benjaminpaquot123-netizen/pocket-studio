@@ -429,8 +429,15 @@ fun whenText(time: Long, now: Long): String {
     }
 }
 
-/** A date the way the interface's language writes it: 21/10/2026 in French and British English, 21-10-2026 in Dutch. */
+/** A date the way the interface's language writes it: 21/10/2026 in French, 21-10-2026 in Dutch, 21.10.2026 in German, 2026/10/21 in Japanese. */
 fun shortDate(time: Long, lang: Lang = I18n.lang): String {
-    val pattern = if (lang == Lang.NL) "dd-MM-yyyy" else "dd/MM/yyyy"
+    // REV-91: the language's own order and separator (fixed here, not the phone's library: the same on every phone).
+    val pattern = when (lang) {
+        Lang.NL -> "dd-MM-yyyy"
+        Lang.DE, Lang.PL, Lang.TR -> "dd.MM.yyyy"
+        Lang.JA, Lang.ZH_CN -> "yyyy/MM/dd"
+        Lang.KO -> "yyyy. MM. dd."
+        else -> "dd/MM/yyyy"
+    }
     return SimpleDateFormat(pattern, lang.locale).format(Date(time))
 }

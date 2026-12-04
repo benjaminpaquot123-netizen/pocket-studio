@@ -118,11 +118,42 @@ class BodyHeardTest {
         val jungle = StarterWizard.style("jungle")!!
         val db = assertNotNull_(jungle.loop?.db, "jungle's loop has its own level")
         assertTrue("under LOOP_DB", db <= StarterWizard.LOOP_DB - 4f)
-        for (s in STYLE_RECIPES) if (s.id != "jungle") assertNull(s.id, s.loop?.db)
-        val p = build(trap().copy(loop = StarterWizard.LoopSpec("p", "l.wav", bars = 4, db = db)),
-            StarterWizard.Extras(loop = StarterWizard.LoopSound("loop.wav", "Loop", 3.0, 90.0)))
+        for (s in STYLE_RECIPES) if (s.id !in setOf("jungle", "liquid_dnb")) assertNull(s.id, s.loop?.db)
+        // L05, LOT-SON-NIVEAUX-3: the real jungle song (its own lines, body, loop and mix), not a copy of trap.
+        val loop = jungle.loop!!
+        val p = build(jungle, StarterWizard.Extras(loop = StarterWizard.LoopSound(loop.sound, "Loop", 3.0, jungle.bpm)))
+        assertEquals("a jungle song", "jungle", p.style)
         val t = p.audioTracks.single { it.name == StarterWizard.LOOP_TRACK }
         assertEquals(WizardMix.fader(db), p.mixer.channels[AudioTrack.mixerChannel(t.id)].volume, 1e-6f)
+    }
+
+    @Test
+    fun theDnbKickIsNotSmearedByItsBreak() {
+        // Lot SON-DNB (D1-D3): the break loop at LOOP_DB smeared jump up, liquid and neurofunk's kick into mush.
+        for (id in listOf("jump_up", "neurofunk")) assertNull(id, StarterWizard.style(id)!!.loop)
+        val liquid = assertNotNull_(StarterWizard.style("liquid_dnb")!!.loop?.db, "liquid's break has its own level")
+        assertTrue("far under its kick: $liquid", liquid <= -18f)
+    }
+
+    @Test
+    fun theDubstepOpensOnAPad() {
+        // Lot SON-DNB (D6): a pad sets the mood from the first bar.
+        val dubstep = StarterWizard.style("dubstep")!!
+        // The chords stay out of the intro: the texture is the pad there, so it must be a bright one
+        // (« Nappe chaude » measured 20 dB under the intro; « Souffle » sits level with its mids).
+        assertEquals("Souffle", dubstep.melody.texture)
+        val p = build(dubstep)
+        val texture = assertNotNull_(p.tracks.firstOrNull { it.name == StarterWizard.TEXTURE_TRACK }, "a texture track")
+        assertTrue("heard in the first scene", p.scenes.first().trackNotes[texture.id]?.notes?.isNotEmpty() == true)
+    }
+
+    @Test
+    fun theRetroTechnoKickIsTheDriven909() {
+        // Lot SON-DNB (D5): the clean 909 kick vanished on a phone; the driven 909 (acid techno's) keeps its
+        // full-band punch and gains presence in the phone band. A layer under it smeared the hit (double onsets).
+        val retro = StarterWizard.style("retro_techno")!!
+        assertEquals("acid_techno", retro.kit[Role.Kick])
+        assertTrue(retro.lines.single { it.role == Role.Kick }.layers.isEmpty())
     }
 
     @Test

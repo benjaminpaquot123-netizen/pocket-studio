@@ -223,10 +223,22 @@ class SmokeTest {
         // replayed until the output peaks (the bar of the starter groove is no quiet sound).
         InstrumentationRegistry.getInstrumentation().runOnMainSync { if (rhythm.transport.value.playing) rhythm.stop() }
         compose.waitUntil(10_000) { NativeEngine.currentStep() == -1 }
-        Thread.sleep(1500)
-        NativeEngine.streamInfo()  // the peak is taken at each look: what the song left goes here
-        Thread.sleep(300)
-        val quiet = NativeEngine.streamInfo().peak
+        // Rest level: the peak is taken at each look, so each look covers the 300 ms before it. The
+        // tails of the song (reverb, delay, releases) die out on their own: wait for a quiet look
+        // (up to 10 s), and if the output never rests, say which strips still sound.
+        var quiet = 1f
+        val restUntil = System.currentTimeMillis() + 10_000
+        NativeEngine.streamInfo()
+        while (System.currentTimeMillis() < restUntil) {
+            Thread.sleep(300)
+            quiet = NativeEngine.streamInfo().peak
+            if (quiet < 0.02f) break
+        }
+        if (quiet >= 0.02f) {
+            val meters = FloatArray(NativeEngine.METERS).also { NativeEngine.mixerMeters(it) }
+            val loud = meters.withIndex().filter { it.value > 0.01f }.joinToString { "${it.index}:%.3f".format(it.value) }
+            android.util.Log.i("RealUse", "output never rests after stop: peak $quiet, meters $loud")
+        }
         var resampledPeak = 0f
         for (attempt in 0 until 20) {
             InstrumentationRegistry.getInstrumentation().runOnMainSync { NativeEngine.triggerPad(10, 1f) }

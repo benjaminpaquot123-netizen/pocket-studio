@@ -103,7 +103,11 @@ class EnduranceTest {
                     compose.waitForIdle()
                 }
             }
-            waitFor("the audio stream", 20) { NativeEngine.streamInfo().let { it.running && it.callbacks > 0 } }
+            // The test's clock moves while waiting: the jump up opens in half a second, and without
+            // frames its « Ouverture du projet… » never gives way to the app, whose start opens the sound.
+            waitFor("the audio stream", 20, tick = { compose.mainClock.advanceTimeByFrame() }) {
+                NativeEngine.streamInfo().let { it.running && it.callbacks > 0 }
+            }
             RealUse.describeStream()
             val rounds = ArrayList<Round>()
             val end = System.currentTimeMillis() + (minutes * 60_000).toLong()

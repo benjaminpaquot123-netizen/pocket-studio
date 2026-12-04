@@ -456,17 +456,22 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
  */
 object NewProjectName {
     @Volatile var suggested: String = "Mon projet 1"
-    private val asked = java.util.concurrent.atomic.AtomicReference<Pair<String, Long>?>(null)
+    private class Asked(val name: String, val until: Long)
+    private val asked = java.util.concurrent.atomic.AtomicReference<Asked?>(null)
     // The song is made right after the page asks (a minute is ample): a name asked for a creation that failed is not
     // carried to a later one.
     private const val KEEP_MS = 60_000L
 
-    fun ask(name: String?) {
-        asked.set(name?.trim()?.take(ProjectCatalog.MAX_NAME)?.ifBlank { null }?.let { it to System.currentTimeMillis() })
+    /** LOT-TUTO-ECRANS-3: « Fais-moi un morceau » makes its song after its own steps, longer than a minute. */
+    const val WIZARD_KEEP_MS = 15 * 60_000L
+
+    /** [keepMs]: how long the name waits for its song (a minute; the wizard's steps, [WIZARD_KEEP_MS]). */
+    fun ask(name: String?, keepMs: Long = KEEP_MS) {
+        asked.set(name?.trim()?.take(ProjectCatalog.MAX_NAME)?.ifBlank { null }?.let { Asked(it, System.currentTimeMillis() + keepMs) })
     }
 
     fun take(): String? = takeAt(System.currentTimeMillis())
 
     /** [take] as if it were [now] (tests). */
-    internal fun takeAt(now: Long): String? = asked.getAndSet(null)?.takeIf { now - it.second < KEEP_MS }?.first
+    internal fun takeAt(now: Long): String? = asked.getAndSet(null)?.takeIf { now < it.until }?.name
 }

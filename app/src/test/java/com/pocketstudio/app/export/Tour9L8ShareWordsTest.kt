@@ -51,12 +51,21 @@ class Tour9L8ShareWordsTest {
         walk(root)
     }
 
+    /** The line beside the clock (« 6 parties »): the clock's own row, read alone. */
+    private fun partsLine(): String {
+        val clock = compose.onAllNodes(hasTestTag("share_duration"), useUnmergedTree = true).fetchSemanticsNodes().single()
+        val row = checkNotNull(clock.parent) { "the clock has no row" }
+        return row.children.filter { it.id != clock.id }.joinToString(" ") { n ->
+            n.config.getOrElseNullable(androidx.compose.ui.semantics.SemanticsProperties.Text) { null }?.joinToString(" ") ?: ""
+        }
+    }
+
     @Test
     fun theSongsRowsAreSaidBesideItsParts() {
         // Lot UI-RESTES, CS-8 (tour 13): « 23 » here, 6 parts elsewhere. The parts are counted the same way on every
         // screen (distinct parts); the song's rows (a part played again counts again) are no longer said as a number.
         compose.setContent { PocketStudioTheme { ShareSheetContent(ShareSheetUi("Mon tube", 180, parts = 6, rows = 23, checks = emptyList()), ShareSheetActions()) } }
-        val said = allText()
+        val said = partsLine()
         assertTrue(said, said.contains("6 parties"))
         assertFalse("the 23 rows are said as a second count of parts: $said", said.contains("23"))
     }
@@ -66,7 +75,7 @@ class Tour9L8ShareWordsTest {
         // L05, LOT-UI-RESTES-2: « 23 » is looked for on the parts' line, not anywhere on the sheet (a song of 1:23 does
         // not say its rows).
         compose.setContent { PocketStudioTheme { ShareSheetContent(ShareSheetUi("Mon tube", 83, parts = 6, rows = 23, checks = emptyList()), ShareSheetActions()) } }
-        val said = allText()
+        val said = partsLine()
         assertTrue(said, said.contains("6 parties"))
         assertFalse("the 23 rows are said as a second count of parts: $said", said.contains("23"))
     }

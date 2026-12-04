@@ -102,9 +102,33 @@ internal fun Modifier.launchOnPress(
  * (a column's key, null for a row or « ■ Tout », which reach every column).
  */
 internal class PressLedger {
-    /** Pass a press on; true when it launched (what the grid's press returned). */
-    fun press(button: String, key: String?, launch: () -> Boolean): Boolean = launch()
+    private var count = 0L
+    /** Each button's press still to take back (its number). */
+    private val byButton = HashMap<String, Long>()
+    /** The last press on each column, and the last on a row or « ■ Tout » (every column). */
+    private val byKey = HashMap<String, Long>()
+    private var lastRow = 0L
 
-    /** The finger on [button] slid on: [take] takes its launch back. */
-    fun retract(button: String, key: String?, take: () -> Unit) = take()
+    /** Pass a press on; true when it launched (what the grid's press returned). */
+    fun press(button: String, key: String?, launch: () -> Boolean): Boolean {
+        val launched = launch()
+        if (!launched) {
+            byButton.remove(button)
+            return false
+        }
+        val n = ++count
+        byButton[button] = n
+        if (key == null) lastRow = n else byKey[key] = n
+        return true
+    }
+
+    /**
+     * The finger on [button] slid on: [take] takes its launch back, unless a finger pressed the same
+     * column since (a row reaches every column): the grid holds that later launch, which stays.
+     */
+    fun retract(button: String, key: String?, take: () -> Unit) {
+        val n = byButton.remove(button) ?: return
+        val later = if (key == null) count > n else (byKey[key] ?: 0L) > n || lastRow > n
+        if (!later) take()
+    }
 }

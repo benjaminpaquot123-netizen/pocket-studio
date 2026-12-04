@@ -343,7 +343,7 @@ class SongShapeTest {
     fun theSummaryNamesTheSections() {
         val s = style("house")
         val plan = StarterWizard.planFor(s, s.lines.filter { !it.off }.map { it.role }.toSet(), StarterWizard.defaultParts(s), false)
-        assertEquals(listOf("Intro", "Groove", "Montée", "Drop", "Break", "Montée", "Drop", "Intro"), StarterWizard.songSectionTitles(s, plan))
+        assertEquals(listOf("Intro", "Groove", "Montée", "Drop", "Break", "Montée", "Drop", "Intro", "Fin"), StarterWizard.songSectionTitles(s, plan))
         // The variants' names are shown translated, numbered as copies are ("Drop 2").
         val drop2 = plan.sceneLabels.indexOf("Drop 2")
         assertEquals("Drop 2", plan.title(drop2))

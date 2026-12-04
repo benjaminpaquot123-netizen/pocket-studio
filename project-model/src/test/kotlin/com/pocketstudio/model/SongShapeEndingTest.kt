@@ -21,14 +21,14 @@ class SongShapeEndingTest {
         for (s in StarterWizard.STYLES) {
             val p = song(s)
             assertTrue(s.id, p.allScenes.size <= Scene.MAX)
-            assertTrue("${s.id} ${p.label(p.song.last())}", p.label(p.song.last()).startsWith(PartIntents.ENDING_LABEL))
-            // After the first Drop (or Refrain), no part is named Intro any more.
-            val first = p.song.indexOfFirst { p.label(it).startsWith("Drop") || p.label(it).startsWith("Refrain") }
-            if (first >= 0) assertFalse(s.id, p.song.drop(first).any { p.label(it).startsWith("Intro") })
-            // The ending plays what the intro plays (its sounds, no new line).
-            val fin = p.allScenes.first { it.label == PartIntents.ENDING_LABEL }
-            val lanes = { sc: Scene -> sc.drums.lanes.indices.filter { sc.drums.lanes[it].hits.isNotEmpty() }.toSet() }
-            assertTrue(s.id, lanes(p.allScenes[0]).containsAll(lanes(fin)))
+            // Without room for its own scene (the fills first: detroit, retro techno), the song ends as before.
+            if (p.allScenes.none { it.label == PartIntents.ENDING_LABEL }) {
+                assertTrue(s.id, p.allScenes.size == Scene.MAX - DrumArrangement.FREE_SLOTS)
+                continue
+            }
+            assertTrue("${s.id} ${p.label(p.song.last())}", p.label(p.song.last()) == PartIntents.ENDING_LABEL)
+            // The ending plays the Intro's section again (its curves close as the outro's).
+            assertTrue(s.id, StarterWizard.songSections(p).last().scene == StarterWizard.songSections(p).first().scene)
         }
     }
 

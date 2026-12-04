@@ -102,3 +102,4 @@
 - 18 h 5e : L12 fini bb352e45 (8,60 $ ; REV-145, 71, 101, 11 faits ; 43, 58, 59 pas reproduits ; bloqués REV-119, 126, 127, 129 (audibles), 48, 100, 111 appli → restes). L12 rejoint le paquet l10 (L10 + L11 + L12, après chm). L13 ouvert (session_014RxrDJm8BUa3J9kMmP3KfD, eq/l13-son-dsp-a depuis eq/l12-moteur-coeur-b).
 - 18 h 5f : FIX-CHM fini 3b87a0b7 (5,64 $, archivée) : émulateur vert (CI 960, encore en cours pour le reste). Attente 960 → entrée de chm, puis paquet l10 (L10 + L11 + L12).
 - 18 h 5g : mx rouge (CI 958 : SpacesTest geste synth, ScenariosVraisEcrans projets) → FIX-MX ouvert (session_014RxrDP9RyUKsMSyHhzB7xF, eq/fix-mx) ; rv18b + ccr lancé (11e50e2c1).
+- 18 h 5h : fix-chm vert (CI 960) mais sans l'intégration (recouvre shards.py) → paquet chm2 = fix-chm + ccr lancé (2d968ada9).

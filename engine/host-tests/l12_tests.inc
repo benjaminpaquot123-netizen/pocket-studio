@@ -100,10 +100,39 @@ void testKitVersionKeepsKickSettings() {
     std::printf("  next project's kick tune %.1f\n", double(nextProject));
     CHECK(std::fabs(nextProject - 80.0f) > 0.5f);
 }
+
+// REV-71: a beat that lands while a strip plays nothing (no sound in this block) is not left
+// waiting: the chopper on it stays on the song's beat when the strip plays again.
+std::vector<float> chopperAfter(bool silentStrip) {
+    ps::Mixer mixer;
+    mixer.prepare(kRate);
+    mixer.setLimiter(false);
+    mixer.setStepFrames(200.0);  // a beat of 800 frames, a sixteenth of 200
+    mixer.setInsertType(2, 0, ps::InsertSlot::ChopperFx);
+    const int n = 256;
+    std::vector<float> zero(n, 0.0f), ones(1024, 0.5f), out(2048 * 2);
+    const float* first[ps::Mixer::kChannels] = {};
+    first[2] = silentStrip ? nullptr : zero.data();
+    mixer.sidechainEvent(100, false, true);
+    mixer.process(first, nullptr, out.data(), n, 2);
+    const float* second[ps::Mixer::kChannels] = {};
+    second[2] = ones.data();
+    mixer.process(second, nullptr, out.data(), 1024, 2);
+    return std::vector<float>(out.begin(), out.begin() + 2048);
+}
+
+void testBeatNotLeftWaiting() {
+    const auto heard = chopperAfter(false), silent = chopperAfter(true);
+    float worst = 0.0f;
+    for (size_t i = 2 * 400; i < heard.size(); ++i) worst = std::max(worst, std::fabs(heard[i] - silent[i]));
+    std::printf("  chopper after a beat on a silent strip: worst gap %.4f\n", double(worst));
+    CHECK(worst < 0.02f);
+}
 }  // namespace l12
 
 #define PS_L12_TESTS \
     {"l12_held_note_crosses_the_bar", l12::testHeldNoteCrossesTheBar}, \
     {"l12_tempo_and_refit_in_one_block", l12::testTempoAndRefitInOneBlock}, \
     {"l12_refused_commands_counted", l12::testRefusedCommandsCounted}, \
-    {"l12_kit_version_keeps_kick_settings", l12::testKitVersionKeepsKickSettings},
+    {"l12_kit_version_keeps_kick_settings", l12::testKitVersionKeepsKickSettings}, \
+    {"l12_beat_not_left_waiting", l12::testBeatNotLeftWaiting},

@@ -31,4 +31,16 @@ class L07BenTestTest {
         val tout = Rapport.markdown(lines, steps, emptyList(), tout = true)
         assertFalse(tout.lines().first { it.startsWith("| Étape B") }.contains("✅"))
     }
+    /** V18-9: a note written during a step without its name (a robot helper's) carries the step's name in the logbook. */
+    @Test
+    fun everyNoteWrittenDuringAStepCarriesItsName() {
+        val carnet = Carnet(tmp.newFile("carnet.tsv"))
+        val step = Etape("mix_top", "Haut du Mix", 60_000) { carnet.add(Carnet.NOTE, "", "retour en haut du Mix"); "ok" }
+        Passage(carnet, listOf(step)).run()
+        val note = carnet.lines().first { it.kind == Carnet.NOTE && it.text == "retour en haut du Mix" }
+        assertEquals("mix_top", note.step)
+        // Outside a step, an empty name stays empty (the run's own lines).
+        carnet.add(Carnet.NOTE, "", "après")
+        assertEquals("", carnet.lines().last().step)
+    }
 }

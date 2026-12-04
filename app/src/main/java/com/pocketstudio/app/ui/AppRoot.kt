@@ -2574,6 +2574,8 @@ fun AppRoot() {
                     selectScene = rhythmVm::selectScene, newScene = rhythmVm::newScene,
                     // Tour 9, D10: « Renommer » in the « A ▾ » menu names the part, as Structure does.
                     renameScene = rhythmVm::renameScene,
+                    canRemoveScene = rhythmVm::canRemoveScene,
+                    removeScene = rhythmVm::removeEmptyScene,
                     share = shareSong,
                     mode = { modeSwitchOpen = true },
                     // Mode simple: « Envoyer » is a tab; the rest of the app in « ⋯ ».
@@ -3022,6 +3024,8 @@ fun AppRoot() {
                                     duplicate = rhythmVm::duplicateScene,
                                     newScene = rhythmVm::newScene,
                                     clear = rhythmVm::clearScene,
+                                    canRemoveScene = rhythmVm::canRemoveScene,
+                                    removeScene = rhythmVm::removeEmptyScene,
                                     rename = rhythmVm::renameScene,
                                     moveScene = rhythmVm::moveScene,
                                     addPart = rhythmVm::addSongPart,

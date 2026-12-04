@@ -199,6 +199,10 @@ class SessionActions(
     val newScene: () -> Unit = {},
     /** Empties the scene shown. */
     val clear: () -> Unit = {},
+    /** REV-73: whether scene (index) can be taken out (empty, not the only one, nothing names it). */
+    val canRemoveScene: (Int) -> Boolean = { false },
+    /** REV-73: empty scene (index) taken out, the scenes after it closing up (one undo step). */
+    val removeScene: (Int) -> Unit = {},
     /** Names scene (index) after a song section (blank: its letter alone). */
     val rename: (Int, String) -> Unit = { _, _ -> },
     /** Scene (first) dragged onto slot (second): moved or swapped, or put in its place (third: replace). */

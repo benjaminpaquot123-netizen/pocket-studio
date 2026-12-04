@@ -63,6 +63,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -147,6 +148,9 @@ class TopBarActions(
     /** Tour 9, D10: « Renommer » in the scene chip's menu names a part (index, section or free name), as Structure does. */
     // Null: no « Renommer » in the menu (a name given there would go nowhere until the caller wires it).
     val renameScene: ((Int, String) -> Unit)? = null,
+    /** REV-73: « Supprimer » in the scene chip's menu takes out the part shown when it is empty and unused. */
+    val canRemoveScene: (Int) -> Boolean = { false },
+    val removeScene: (Int) -> Unit = {},
     /** ⤴ « Prêt à partager ? »: the song checked, then shared (on every tab). */
     val share: () -> Unit = {},
     /**

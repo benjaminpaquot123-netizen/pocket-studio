@@ -552,6 +552,11 @@ sealed class TutoNeed {
      * « Montre-moi » of those chapters does; [chapter], the first of them with something left to do (1: the first).
      */
     data class Course(val chapter: Int) : TutoNeed()
+    /**
+     * Tour 14, G1: the curve drawn on a « Boucle » lane (the app's new lane) where the step asks « Par partie »:
+     * « Par partie » moves it into the part [label] (a loop curve would sweep in every part, b/280).
+     */
+    data class PerPart(val label: String) : TutoNeed()
 }
 
 /** What a frame of « Montre-moi » sounds: pad [lane], or [pitches] on track [track]. */
@@ -1202,6 +1207,21 @@ object TutoChecks {
                 else -> false
             }
         }
+    }
+
+    /**
+     * Tour 14, G1: [p] with the curve of [shape] drawn on a « Boucle » lane of [role]'s cutoff moved into the part
+     * [label] (« Par partie »); null when no such curve is drawn or the part is not made.
+     */
+    internal fun loopToPart(p: Project, role: String, label: String, shape: String): Project? {
+        val part = sceneLabelled(p, label).takeIf { it >= 0 } ?: return null
+        val lane = p.automation.firstOrNull { l ->
+            l.mode == AutomationLane.LOOP && cutoffOf(p, l.target, role) &&
+                shaped(l.values.take(l.loopSteps.takeIf { it > 0 } ?: l.values.size).filterNotNull(), shape)
+        } ?: return null
+        val line = lane.values.take(lane.loopSteps.takeIf { it > 0 } ?: lane.values.size).let { it + List(AutomationLane.STEPS - it.size) { null } }
+        val moved = lane.copy(mode = AutomationLane.PER_SCENE, values = List(AutomationLane.STEPS) { null }, sceneValues = mapOf(part to line))
+        return p.copy(automation = p.automation.map { if (it === lane) moved else it })
     }
 
     /** [v] has [shape]: "rise" ends a [RISE] over its start, "fall" under it, "wave" climbs that much and comes back down. */
@@ -2468,6 +2488,7 @@ object TutoChecks {
         is TutoNeed.Lengths -> lengths(p, step.song)?.let { it to null }
         is TutoNeed.Scene -> namedScene(p, need.label).takeIf { it >= 0 }?.let { p.switchScene(it) to null }
         is TutoNeed.Course -> withEarlier(step, p, target, level).takeIf { it !== p }?.let { it to null }
+        is TutoNeed.PerPart -> loopToPart(p, step.target.ifEmpty { "pad" }, need.label, step.check.substringAfter(':', "").ifEmpty { RISE_SHAPE })?.let { it to null }
     }
 
     /**

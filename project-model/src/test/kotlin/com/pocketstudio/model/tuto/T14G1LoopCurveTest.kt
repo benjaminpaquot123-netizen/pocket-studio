@@ -5,7 +5,9 @@ import com.pocketstudio.model.AutomationLane
 import com.pocketstudio.model.EffectType
 import com.pocketstudio.model.InstrumentTrack
 import com.pocketstudio.model.Project
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -52,11 +54,17 @@ class T14G1LoopCurveTest {
         val p = upTo("deep_house", "filter")
         assertFalse("not done before the curve", TutoChecks.done(s, p, target, null))
         val drawn = appFilterLane(p, "pad", List(16) { i -> 0.1f + 0.9f * i / 15f })
-        assertTrue("a rising curve drawn on the Accords' filter ticks the step", TutoChecks.done(s, drawn, target, null))
-        val flat = appFilterLane(p, "pad", List(16) { 0.5f })
-        assertFalse("a flat curve does not", TutoChecks.done(s, flat, target, null))
-        val falling = appFilterLane(p, "pad", List(16) { i -> 1f - 0.9f * i / 15f })
-        assertFalse("a falling curve does not", TutoChecks.done(s, falling, target, null))
+        // A loop curve sweeps in every part (b/280): the panel's button « Par partie » moves it into the Break.
+        val need = TutoChecks.need(s, drawn, target, null)
+        assertEquals(TutoNeed.PerPart("Break"), need)
+        val moved = TutoChecks.fulfil(need!!, s, drawn, target)!!.first
+        assertTrue("« Par partie » on the rising curve ticks the step", TutoChecks.done(s, moved, target, null))
+        assertEquals("one lane, now « Par partie »", AutomationLane.PER_SCENE, moved.automation.single().mode)
+        for ((what, v) in listOf("flat" to List(16) { 0.5f }, "falling" to List(16) { i -> 1f - 0.9f * i / 15f })) {
+            val q = appFilterLane(p, "pad", v)
+            assertNotEquals("a $what curve gets no « Par partie »", TutoNeed.PerPart("Break"), TutoChecks.need(s, q, target, null))
+            assertFalse("a $what curve does not tick", TutoChecks.done(s, q, target, null))
+        }
     }
 
     @Test

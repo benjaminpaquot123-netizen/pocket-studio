@@ -582,6 +582,12 @@ internal class Curve(val shape: String) : TutoKind {
     override fun workPart(step: TutoStep, p: Project) = partsOf(step).first()
     override fun cited(step: TutoStep) = partsOf(step)
 
+    /** Tour 14, G1: a curve drawn on a « Boucle » lane: « Par partie » moves it into the part (else the part, shown). */
+    override fun requires(step: TutoStep, p: Project, target: TutoTarget): TutoNeed? {
+        val label = partsOf(step).first()
+        return if (TutoChecks.loopToPart(p, step.target.ifEmpty { "pad" }, label, shape) != null) TutoNeed.PerPart(label) else super.requires(step, p, target)
+    }
+
     /** N1 (tour 9, series 3): the loop curve is written on the step's part's own loop, so the show ends on that part, where it is drawn. */
     override fun frames(step: TutoStep, p: Project, target: TutoTarget, level: TutoLevel?, end: Project): TutoFrames? {
         if (shape != TutoChecks.LOOP_SHAPE) return TutoKind.NO_FRAMES

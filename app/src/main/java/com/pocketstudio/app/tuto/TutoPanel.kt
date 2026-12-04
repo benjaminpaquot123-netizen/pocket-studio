@@ -721,6 +721,7 @@ fun needLabel(need: TutoNeed, style: String? = null): String = when (need) {
     is TutoNeed.Scene -> tr("Aller dans la partie « %s »", Scene.shownLabel(need.label))
     is TutoNeed.Copy -> tr("Copier sur les mesures suivantes")
     is TutoNeed.Course -> tr("Poser ce qui manque")
+    is TutoNeed.PerPart -> tr("Par partie")
 }
 
 /**

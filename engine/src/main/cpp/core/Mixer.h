@@ -321,6 +321,14 @@ private:
         float mix = 1.0f;  // 0: passed by, 1: heard
     };
     std::array<std::array<Gate, kInserts>, kChannels> gates_{};
+    // Charge (CHARGE-MOTEUR): frames each slot has had silence in and (almost) silence out, steady in
+    // its scene. Past kQuietFrames an effect that keeps no time of its own (settlesInSilence) is not
+    // run on silence: it would give back silence (under kQuietPeak), and most pads' strips are silent
+    // most of the time. Any change to the slot (a setting, its gate, its type) wakes it.
+    std::array<std::array<int, kInserts>, kChannels> quiet_{};
+    static constexpr int kQuietFrames = 96000;    // 2 s at 48 kHz: past the longest release
+    static constexpr float kQuietPeak = 1e-6f;    // -120 dBFS
+    void wake(int ch, int slot) { quiet_[static_cast<size_t>(ch)][static_cast<size_t>(slot)] = 0; }
     struct GateEvent {
         int ch, slot, offset;
         bool on;

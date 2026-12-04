@@ -1,0 +1,22 @@
+#0 SIEGE lang=fr device=phone font=100 mode=- theme=- fresh=reel gestes.max=900 lit=oui main=both amenee=-
+#0 OPTION ? fresh=reel : mode et thème ne sont pas réglés d'avance (la personne les choisit)
+#0 PREMIER ECRAN reel_s=5.5 simule_s=2.4 jvm_s=11.3 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE be61232306 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 485 1164
+#1 DOIGT scroll_hint « ↓ 4 autres »
+#2 ROUTE welcome | MODE simple | EMPREINTE b9dee4fa01 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > glisse 294 1000 294 300
+#2 DOIGT welcome_remix « Extraire la voix d'une chanson »
+#3 ROUTE welcome | MODE simple | EMPREINTE 2fdd89df1d | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 294 194
+#3 DOIGT welcome_empty « Partir de zéro »
+#4 ROUTE mode_step | MODE simple | EMPREINTE 84dbc93672 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 294 1025
+#4 DOIGT mode_card_pro « Pro »
+#5 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE d33dbe97b9 | project=p-eb584d57 no tuto
+#5 SON Son : rien ne joue.

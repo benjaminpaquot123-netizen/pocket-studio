@@ -216,6 +216,8 @@ fun PadLiveScreen(
     levels: PadLevels = remember { PadLevels() },
     /** Lot B3: « Fête » shown (tests). */
     partyAtStart: Boolean = false,
+    /** Lot L22, RET-177: « Tempo calé sur … · Annuler » (the tabs' banner is hidden under Pad Live); null: none. */
+    banner: (@Composable () -> Unit)? = null,
 ) {
     var party by rememberSaveable { mutableStateOf(partyAtStart) }
     if (party) {
@@ -263,6 +265,7 @@ fun PadLiveScreen(
         val lying = padLiveLying(maxWidth, maxHeight)
         val side = padLiveSidePanel(maxWidth)
         val notes: @Composable () -> Unit = {
+            banner?.invoke()
             ui.busy?.let {
                 Text(it, style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary, modifier = Modifier.testTag("padlive_busy"))
             }
@@ -278,7 +281,7 @@ fun PadLiveScreen(
                 // Tour 11, mo12: the pads now fill the height too, so the notes get a fixed room under them (laid over
                 // it, the grid never measured against it): showing or hiding a note never moves nor shrinks a pad.
                 Box(Modifier.fillMaxWidth().weight(1f)) {
-                    PadsGrid(ui, actions, clock, held, readLevels, levels, settings = { settingsOf = it }, Modifier.fillMaxSize(), room = NOTES_ROOM, notesShown = ui.busy != null || ui.message != null || ui.takeDone)
+                    PadsGrid(ui, actions, clock, held, readLevels, levels, settings = { settingsOf = it }, Modifier.fillMaxSize(), room = NOTES_ROOM, notesShown = banner != null || ui.busy != null || ui.message != null || ui.takeDone)
                     Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) { notes() }
                 }
                 PadLiveControls(ui, actions, more, toggleMore = { more = !more }, held, party = { party = true })

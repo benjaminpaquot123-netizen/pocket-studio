@@ -296,6 +296,8 @@ class I18nCatalogTest {
             "LibraryScreen.kt: option.name.substringBefore(\" · \")",
             // The style's name, as in the assistant (checked by ModelTextsTest).
             "LibraryScreen.kt: style.name",
+            // Tour 14, N12/N14: « Kit : … » says the project's style (checked by ModelTextsTest).
+            "KitAndPadSheets.kt: own.name",
             "PianoRoll.kt: g.scale.label",
             "PianoRoll.kt: m.label",
             "PianoRoll.kt: pr.label",

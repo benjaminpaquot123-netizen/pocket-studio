@@ -11,6 +11,7 @@ import java.util.zip.ZipInputStream
 object ZipPack {
     const val MAX_ENTRY_BYTES = 64L * 1024 * 1024
     const val MAX_TOTAL_BYTES = 256L * 1024 * 1024
+    const val MAX_ENTRIES = 10_000
 
     class TooBigException : Exception("archive trop grosse")
 

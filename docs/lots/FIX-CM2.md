@@ -13,3 +13,6 @@ Cause : les deux nouveaux boutons de COMPO-MODELE traduits en indonésien avec �
 - Tour6LanguagesTest : 9/9 vert ; `:project-model:test` entier vert.
 - app CountWordsTest vert ; `python3 scripts/ci/shards.py policy` OK.
 - Test et liste d'exceptions inchangés.
+
+## Relecture neuve
+Sous-agent neuf : OK. Libellés naturels (verbe + nombre, usage des boutons −/+), « birama » partout ailleurs en indonésien, JSON valide, seules les deux valeurs changent.

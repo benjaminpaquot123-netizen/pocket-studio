@@ -421,6 +421,7 @@ private fun PadLiveBar(ui: PadLiveUi, actions: PadLiveActions, record: @Composab
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     PadLiveBack(actions)
                     PadLiveTitle(Modifier.weight(1f))
+                    PadLiveBarHelp()
                     Box(Modifier.testTag("padlive_rec")) { record() }
                 }
                 Row(
@@ -436,10 +437,11 @@ private fun PadLiveBar(ui: PadLiveUi, actions: PadLiveActions, record: @Composab
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 PadLiveBack(actions)
                 PadLiveTitle(Modifier.weight(1f))
+                PadLiveBarHelp()
                 PadLivePlay(ui, actions)
-                Spacer(Modifier.width(8.dp))
-                PadLiveTempo(ui, actions)
                 Spacer(Modifier.width(6.dp))
+                PadLiveTempo(ui, actions)
+                Spacer(Modifier.width(4.dp))
                 Box(Modifier.testTag("padlive_rec")) { record() }
             }
         }
@@ -453,10 +455,21 @@ private fun PadLiveBack(actions: PadLiveActions) {
     }
 }
 
-/** Lot D2: smaller before it is cut (« Pad… » on a 360 dp phone), in every language. */
+/** Lot D2: smaller before it is cut (« Pad… » on a 360 dp phone), in every language; lot L22: on two lines, words whole, before it shrinks. */
 @Composable
 private fun PadLiveTitle(modifier: Modifier) {
-    com.pocketstudio.ui.FitText(tr("Pad Live"), modifier.testTag("padlive_title"), MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+    com.pocketstudio.ui.FitText(tr("Pad Live"), modifier.testTag("padlive_title"), MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, maxLines = 2)
+}
+
+/** Lot L22, LOT-AIDE-2: the bar's « ? » (the tempo, REC), with the texts of their own help. */
+@Composable
+private fun PadLiveBarHelp() {
+    val tempo = com.pocketstudio.app.help.ScreenHelp.TEMPO_SET
+    val take = com.pocketstudio.app.help.Glossary.LIVE_TAKE
+    com.pocketstudio.ui.HelpDot(
+        com.pocketstudio.ui.Help(tr("Pad Live"), tempo.term + " : " + tempo.text + "\n\n" + take.term + " : " + take.text),
+        about = listOf("padlive_tempo", "padlive_tempo_less", "padlive_tempo_more", "padlive_rec", "live_record"),
+    )
 }
 
 @Composable

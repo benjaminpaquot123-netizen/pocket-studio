@@ -5206,3 +5206,27 @@ private const val START_TUTO = "tuto"
  */
 internal fun Modifier.studioCover(covered: Boolean, color: Color): Modifier =
     if (covered) drawWithContent { drawContent(); drawRect(color) } else this
+
+/**
+ * REV-1 (end): opening the sound can take the driver a second; the screen never waits for it. [open] returns at
+ * once, the stream opens off the main thread and [open]'s follow-up runs back on the caller's scope. A [close]
+ * that comes while the stream is still opening wins: the stream is shut again as soon as it is open.
+ */
+internal class SoundOpener(
+    private val start: () -> Boolean,
+    private val stop: () -> Unit,
+    private val io: kotlinx.coroutines.CoroutineDispatcher = kotlinx.coroutines.Dispatchers.IO,
+) {
+    @Volatile private var wanted = false
+
+    fun open(scope: kotlinx.coroutines.CoroutineScope, then: (Boolean) -> Unit): kotlinx.coroutines.Job {
+        wanted = true
+        val ok = start()
+        return scope.launch { then(ok) }
+    }
+
+    fun close() {
+        wanted = false
+        stop()
+    }
+}

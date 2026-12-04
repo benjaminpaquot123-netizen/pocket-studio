@@ -753,8 +753,27 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         syncEngine()
     }
 
+    /** The mix version last sent to the engine (-1: none yet). */
+    private var mixVersionInEngine = -1
+
+    /** Tests: how many times a new mix version started the live loudness estimate over. */
+    internal var loudnessResetsForTest = 0
+
+    /**
+     * L26 (REV-147 m13): another mix version is other music for the live target (the Drop mode's « settled »
+     * level): its estimate starts over, as with another project.
+     */
+    private fun mixVersionSent(version: Int) {
+        if (mixVersionInEngine >= 0 && version != mixVersionInEngine) {
+            loudnessResetsForTest++
+            if (NativeEngine.isAvailable) NativeEngine.resetLoudnessEstimate()
+        }
+        mixVersionInEngine = version
+    }
+
     /** Sends the whole project to the engine, e.g. after the audio stream (re)started. */
     fun syncEngine(p: Project = project.value) {
+        mixVersionSent(p.mixVersion)
         if (!NativeEngine.isAvailable) return
         val dropped = NativeEngine.droppedCommands
         NativeEngine.setStaging(false)  // whatever happened before, edits go to the playing scene

@@ -301,8 +301,8 @@ class ScenariosTour10(
          */
         const val SIMPLE_PLUS = "plus_home?,plus_projects,plus_files?,plus_voice,plus_library,plus_mine,plus_remix,tool_Aide,tool_Reglages,plus_mode,plus_live,plus_bug?,tool_Recette"
 
-        /** The Plus page's own buttons, not entries. */
-        private val PLUS_BOUTONS = setOf("plus_back", "plus_leave")
+        /** The Plus page's own buttons and its scrolling box (AppSpaces: plus_tiles_*), not entries. */
+        private val PLUS_BOUTONS = setOf("plus_back", "plus_leave", "plus_tiles_full", "plus_tiles_compact", "plus_tiles_list")
         private const val ANGLAIS = "Solo on|\\bMute\\b|\\bUndo\\b|\\bRedo\\b"
 
         /** One check per fix (the acceptance sentence is its oracle). */

@@ -45,6 +45,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -744,40 +745,52 @@ private fun TimelineTools(
     setLoop: (IntRange?) -> Unit, modifier: Modifier,
 ) {
     val p = ui.project
-    Row(
-        modifier.height(52.dp).fadingHorizontalScroll().padding(horizontal = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-    ) {
-        ToolPill(tr("Suivre"), follow, "timeline_follow", Icons.Filled.KeyboardDoubleArrowRight) { setFollow(!follow) }
-        val loop = ui.loop
-        ToolPill(
-            when {
-                loop == null -> tr("Boucle")
-                loop.first == loop.last -> tr("Boucle %d", loop.first + 1)
-                else -> tr("Boucle %1\$d–%2\$d", loop.first + 1, loop.last + 1)
-            },
-            loop != null, "timeline_loop", Icons.Filled.Repeat,
+    val loop = ui.loop
+    val followLabel = tr("Suivre")
+    val loopLabel = when {
+        loop == null -> tr("Boucle")
+        loop.first == loop.last -> tr("Boucle %d", loop.first + 1)
+        else -> tr("Boucle %1\$d–%2\$d", loop.first + 1, loop.last + 1)
+    }
+    // ECRANS-RESTES E2: when the line with its words would run under the fade (« Boucl› »), the two switches show
+    // their icon alone (the word stays their spoken name): no word is ever half hidden by the fade.
+    val measurer = rememberTextMeasurer()
+    val style = MaterialTheme.typography.labelLarge
+    val density = LocalDensity.current
+    BoxWithConstraints(modifier) {
+        val words = with(density) {
+            listOf(followLabel, loopLabel).sumOf { measurer.measure(it, style, maxLines = 1).size.width.toDp().value.toDouble() + 44.0 }
+        }
+        val icons = 48.0 * (1 + (if (ui.lanes.isNotEmpty()) 1 else 0) + (if (openHelp != null) 1 else 0))
+        val gaps = 4.0 * (1 + (if (ui.lanes.isNotEmpty()) 1 else 0) + (if (openHelp != null) 1 else 0) + 1)
+        val compact = words + icons + gaps + 8.0 > maxWidth.value
+        Row(
+            Modifier.fillMaxWidth().height(52.dp).fadingHorizontalScroll().padding(horizontal = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            if (loop != null) {
-                setLoop(null)
-            } else {
-                // The part playing, or the first one on the screen.
-                val part = ui.songIndex.takeIf { it >= 0 }
-                    ?: p.partAtStep((view.scrollX / (view.barPx / view.stepsPerBar)).toInt()).takeIf { it >= 0 } ?: 0
-                setLoop(songLoopOf(part, part, p.song.size))
+            ToolPill(followLabel, follow, "timeline_follow", Icons.Filled.KeyboardDoubleArrowRight, compact) { setFollow(!follow) }
+            ToolPill(loopLabel, loop != null, "timeline_loop", Icons.Filled.Repeat, compact) {
+                if (loop != null) {
+                    setLoop(null)
+                } else {
+                    // The part playing, or the first one on the screen.
+                    val part = ui.songIndex.takeIf { it >= 0 }
+                        ?: p.partAtStep((view.scrollX / (view.barPx / view.stepsPerBar)).toInt()).takeIf { it >= 0 } ?: 0
+                    setLoop(songLoopOf(part, part, p.song.size))
+                }
             }
-        }
-        if (ui.lanes.isNotEmpty()) {
+            if (ui.lanes.isNotEmpty()) {
+                ToolIcon(
+                    Icons.AutoMirrored.Filled.ShowChart, if (showLanes) tr("Cacher les courbes") else tr("Montrer les courbes"), "timeline_lanes", on = showLanes,
+                ) { setLanes(!showLanes) }
+            }
             ToolIcon(
-                Icons.AutoMirrored.Filled.ShowChart, if (showLanes) tr("Cacher les courbes") else tr("Montrer les courbes"), "timeline_lanes", on = showLanes,
-            ) { setLanes(!showLanes) }
+                if (tall) Icons.Filled.UnfoldLess else Icons.Filled.UnfoldMore,
+                if (tall) tr("Pistes moins hautes") else tr("Pistes plus hautes"), "timeline_height", on = tall,
+            ) { setTall(!tall) }
+            if (openHelp != null) HelpIcon(openHelp)
         }
-        ToolIcon(
-            if (tall) Icons.Filled.UnfoldLess else Icons.Filled.UnfoldMore,
-            if (tall) tr("Pistes moins hautes") else tr("Pistes plus hautes"), "timeline_height", on = tall,
-        ) { setTall(!tall) }
-        if (openHelp != null) HelpIcon(openHelp)
     }
 }
 
@@ -797,16 +810,17 @@ private fun HelpIcon(open: () -> Unit) = ToolIcon(Icons.AutoMirrored.Filled.Help
 
 /** A switch of the tool line: an icon and a word, lit in the accent when on. */
 @Composable
-private fun ToolPill(label: String, on: Boolean, tag: String, icon: ImageVector, toggle: () -> Unit) {
+private fun ToolPill(label: String, on: Boolean, tag: String, icon: ImageVector, iconOnly: Boolean = false, toggle: () -> Unit) {
     Row(
-        Modifier.heightIn(min = 40.dp).clip(RoundedCornerShape(20.dp))
+        Modifier.heightIn(min = 40.dp).then(if (iconOnly) Modifier.widthIn(min = 44.dp) else Modifier).clip(RoundedCornerShape(20.dp))
             .background(if (on) Neon.Cyan.copy(alpha = 0.22f) else Neon.SurfaceHigh.copy(alpha = 0.55f))
-            .clickable(onClick = toggle).semantics { selected = on }.padding(start = 8.dp, end = 12.dp).testTag(tag),
+            .clickable(onClick = toggle).semantics { selected = on; if (iconOnly) contentDescription = label }
+            .padding(start = if (iconOnly) 0.dp else 8.dp, end = if (iconOnly) 0.dp else 12.dp).testTag(tag),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        horizontalArrangement = if (iconOnly) Arrangement.Center else Arrangement.spacedBy(6.dp),
     ) {
-        Icon(icon, contentDescription = null, tint = if (on) Neon.Cyan else Neon.TextSecondary, modifier = Modifier.size(18.dp))
-        Text(label, style = MaterialTheme.typography.labelLarge, color = if (on) Neon.Cyan else Neon.TextPrimary, maxLines = 1)
+        Icon(icon, contentDescription = null, tint = if (on) Neon.Cyan else Neon.TextSecondary, modifier = Modifier.size(if (iconOnly) 22.dp else 18.dp))
+        if (!iconOnly) Text(label, style = MaterialTheme.typography.labelLarge, color = if (on) Neon.Cyan else Neon.TextPrimary, maxLines = 1)
     }
 }
 

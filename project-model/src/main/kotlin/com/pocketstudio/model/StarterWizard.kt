@@ -2295,7 +2295,10 @@ object StarterWizard {
         var last: String? = null
         for (part in songOf(style, full)) {
             val label = labels.getOrNull(part.scene) ?: continue
-            val section = stem.matchEntire(label)?.groupValues?.get(1)?.takeIf { it in labels } ?: label
+            // The assistant's « Fin » (LOT-COMPO-MODELE-1) plays the Intro again: one section with the outro, which
+            // the summary then says « Fin » (it was « Drop → Intro → Fin »).
+            val section = if (label == PartIntents.ENDING_LABEL && "Intro" in labels) "Intro"
+            else stem.matchEntire(label)?.groupValues?.get(1)?.takeIf { it in labels } ?: label
             if (section != last) out += full.title(labels.indexOf(section))
             last = section
         }

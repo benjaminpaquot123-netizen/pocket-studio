@@ -93,10 +93,10 @@ class AcidcoreSounds(unittest.TestCase):
     """PRO-49: acidcore has new melodic sounds (303 and lead)."""
 
     def test_new_303(self):
-        self.assertNotEqual(styles()['acidcore']['acid']['sound'], 'Hurleur')
+        self.assertEqual(styles()['acidcore']['acid']['sound'], 'Carré saturé')
 
     def test_new_lead(self):
-        self.assertNotEqual(styles()['acidcore']['lead']['sound'], 'Lead acide')
+        self.assertEqual(styles()['acidcore']['lead']['sound'], 'Lead trance')
 
 
 class BreakBelowDrop(unittest.TestCase):

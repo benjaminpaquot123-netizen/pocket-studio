@@ -1793,3 +1793,4 @@
 - 2026-12-04 13 h 2x : BENTEST-V18 ouvert à 6 défauts (W1-W6) malgré la règle « 5 au plus » d'il y a 10 min : demande pressante de Benjamin, défauts tous du même rapport. Retour arrière : aucun.
 - 2026-12-04 14 h 2x : BENTEST-V18 a coûté 7,59 $ (> 2 $) : même règle que V17 (lots BenTest courts, tests ciblés). Retour arrière : aucun.
 - 2026-12-04 15 h 0x : six discussions au travail au lieu de trois (3 correcteurs + 3 testeurs IA) : demande directe de Benjamin (« autant que possible », puis « une session IA tutos et deux musiques ») ; les testeurs jouent un commit nommé (d90274353), donc aucun conflit avec les correcteurs. Retour arrière : revenir à trois à la fin de cette vague.
+- 2026-12-04 15 h 2x : RETOUR-V18 ouvert à 5 défauts et en 7e discussion (règles « pas de lot sous 6 » et plafond de 3 dérogées) : demande directe de Benjamin de réparer les échecs du rapport v18. Retour arrière : aucun ; les rouges de charge restent à CHARGE-MOTEUR.

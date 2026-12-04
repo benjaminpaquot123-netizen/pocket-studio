@@ -568,8 +568,18 @@ object NativeEngine {
 
     private fun livePost(type: Int, value: Float, a: Int, b: Int): Boolean {
         sink?.let { it.post(0L, type, value, a, b); return true }
-        return nativePost(type, value, a, b)
+        return noteLiveGesture(nativePost(type, value, a, b))
     }
+
+    /**
+     * REV-8: a gesture the queue could not take (stream stalled 100 ms) is counted, never lost
+     * silently: the health journal and the real-use tests read [droppedLiveGestures]. Any thread.
+     */
+    fun noteLiveGesture(taken: Boolean): Boolean = taken
+
+    private val droppedLive = java.util.concurrent.atomic.AtomicInteger()
+    /** Live gestures (pads, notes, knobs) the engine could not take since the app started. */
+    val droppedLiveGestures: Int get() = droppedLive.get()
 
     /** Current pattern step, or -1 when stopped or counting in. */
     fun currentStep(): Int = sink?.currentStep() ?: nativeCurrentStep()

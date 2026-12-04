@@ -1791,3 +1791,4 @@
 - 2026-12-04 12 h 30 : Benjamin veut une mise à jour de BenStudio Test qui garde les tests déjà joués, donne le rapport tout de suite et découpe en petites parties. Choix : lot BENTEST-V17 (7 défauts) depuis l'intégration, parties de 30 tests, compilée en local et envoyée dès le « fini » (dérogation BenStudio Test déjà admise). Retour arrière : parties plus grandes si 30 est trop court.
 - 2026-12-04 13 h 1x : BENTEST-V17 a coûté 10,84 $ (> 2 $) : les lots BenTest suivants restent à 5 défauts au plus, tests ciblés seulement. Retour arrière : revenir à 7 défauts si le coût retombe.
 - 2026-12-04 13 h 2x : BENTEST-V18 ouvert à 6 défauts (W1-W6) malgré la règle « 5 au plus » d'il y a 10 min : demande pressante de Benjamin, défauts tous du même rapport. Retour arrière : aucun.
+- 2026-12-04 14 h 2x : BENTEST-V18 a coûté 7,59 $ (> 2 $) : même règle que V17 (lots BenTest courts, tests ciblés). Retour arrière : aucun.

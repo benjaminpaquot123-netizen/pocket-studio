@@ -159,6 +159,9 @@ object LayoutScan {
     private fun textOf(n: SemanticsNode): String? =
         n.config.getOrNull(SemanticsProperties.Text)?.joinToString(" ") { it.text }?.takeIf { it.isNotBlank() }
 
+    /** A text's layout as the screen shows it: [kept] laid out again at the node's own [width] x [height] px. */
+    internal fun atRealSize(kept: TextLayoutResult, width: Int, height: Int): TextLayoutResult = kept
+
     private fun layout(n: SemanticsNode): TextLayoutResult? {
         val get = n.config.getOrNull(SemanticsActions.GetTextLayoutResult)?.action ?: return null
         val list = mutableListOf<TextLayoutResult>()

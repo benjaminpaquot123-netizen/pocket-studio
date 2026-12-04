@@ -893,7 +893,7 @@ internal val STYLE_RECIPES: List<Style> = listOf(
         kitSounds = mapOf(Role.Clap to "sel_edm:clap"),
         effects = listOf(StyleFx("bass", preset = "pump"), StyleFx("pad", preset = "pump", reverb = 0.35f), StyleFx("lead", reverb = 0.3f, delay = 0.25f), StyleFx("clap", reverb = 0.25f), StyleFx("master", insert = "OTT", params = listOf(0.25f, 0.5f, 0.5f, 0.5f))),
         drop = Layers(setOf(Role.Ride, Role.Perc2), setOf()),
-        breakWith = Layers(setOf(), setOf(Part.Pad)),
+        breakWith = Layers(setOf(Role.Hat), setOf(Part.Pad)),
         riser = true,
         sweeps = listOf(Sweep("pad", mapOf(1 to (0.35f to 0.8f), 3 to (0.25f to 0.6f)))),
     ),

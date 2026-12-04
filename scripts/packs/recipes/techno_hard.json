@@ -1049,7 +1049,8 @@
    "perc2"
   ],
   "break": [
-   "chords"
+   "chords",
+   "hat"
   ],
   "counter": {
    "sound": "Pluck",

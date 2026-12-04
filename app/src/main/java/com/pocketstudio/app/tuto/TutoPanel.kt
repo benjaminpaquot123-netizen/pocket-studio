@@ -2298,14 +2298,17 @@ fun TutoKeySheetContent(harmony: com.pocketstudio.model.Harmony, wanted: com.poc
     // Tour 9, F018 (t9-11: « G » touched first, « Dorian » was chosen by itself): on a song without a key, the scale and
     // the root are chosen one by one, each shown chosen at once, and the key is set only once both are.
     val off = harmony.scale == com.pocketstudio.model.Scale.Off
+    // Tour 14, N8 (seat lotA/a #25): « Montre-moi » shows the scale first, on the song's old root: that root is not shown
+    // chosen (nor named) until the demonstration reaches the one the card asks for, or the sheet reads « Do · Majeure ».
+    val rootLater = demo && !off && harmony.root != wanted.root
     var scale by remember(harmony) { mutableStateOf(if (off) null else harmony.scale) }
-    var root by remember(harmony) { mutableStateOf(if (off) null else harmony.root) }
+    var root by remember(harmony) { mutableStateOf(if (off || rootLater) null else harmony.root) }
     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(bottom = 24.dp).testTag("tuto_key_sheet"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(tr("Tonalité du morceau"), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
             TextButton(onClick = close, modifier = Modifier.testTag("tuto_key_close")) { Text(tr("Fermer")) }
         }
-        val now = if (harmony.scale == com.pocketstudio.model.Scale.Off) tr("aucune") else "${com.pocketstudio.model.NoteNames.key(harmony.root, english)} · ${tr(harmony.scale.label)}"
+        val now = if (harmony.scale == com.pocketstudio.model.Scale.Off || rootLater) tr("aucune") else "${com.pocketstudio.model.NoteNames.key(harmony.root, english)} · ${tr(harmony.scale.label)}"
         // Tour 9, T25: always two lines high, so « aucune » becoming « Fa · Phrygienne » does not move the chips below.
         Text(
             tr("Tonalité du morceau : %s", now), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary, minLines = 2, maxLines = 2,

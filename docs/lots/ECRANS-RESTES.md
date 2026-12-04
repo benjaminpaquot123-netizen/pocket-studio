@@ -19,4 +19,6 @@ Branche `eq/ecrans-restes` (partie du paquet `eq/rapport-v16`). Source des défa
 - Barre compacte à 200 % : chaque nom prend sa propre taille (« Mix » grand, « Mon morceau » petit) ; entier, mais inégal entre voisins (DESIGN principe 11).
 
 ## Vérifications
-- selftest.sh : voir plus bas. tuto-sweep.sh : voir plus bas.
+- tuto-sweep.sh (tête c72760301) : 0 ligne validation, 0 ligne texte, 0 grave. Écran : 9 « amenee-ratee » (sév. banc, techno ch. 3, surtout pliable : mêmes que dans RHYTHM-TETE, défaut du banc, hors lot) et 6 « texte-coupe » de finition (« 1/4 », « 1/2 », « الكل », « ملء », « 1 → », « ? » : Rythme et piano roll, écrans non touchés par ce lot).
+- selftest.sh : SELFTEST_PLACEHOLDER
+- Relecture neuve : rien de grave. Point 1 (un appui sur Boucle pouvait faire basculer la ligne en icônes) corrigé en c72760301 (mesure du plus long libellé de boucle). Points 2 et 3 (faibles) laissés : seuil de bascule estimé (marges fixes de 44 dp et 48 dp), et en icônes seules le nom n'est lu que par TalkBack.

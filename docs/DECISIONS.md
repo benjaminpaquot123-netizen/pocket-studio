@@ -1804,3 +1804,5 @@
 - 2026-12-04 : coût TOUR 14 COMPO ACIDCORE 12,53 $ (> 2 $) : morceau de 3 min en mode Pro plus rapport ; les compos testeurs coûtent plus, gardées pour les tours de recherche seulement. Retour arrière : morceau de 90 s.
 - 2026-12-04 : coût L29 PROJETS 6,04 $ (> 2 $) ; taille gardée. 7 défauts bloqués hors fichiers → lot PROJETS-2 (app/audio/, app/library/, project-model) après L10.
 - 2026-12-04 : coût TOUR 14 TUTOS 44,53 $ (> 2 $, très au-dessus) : sièges IA de tous niveaux sur tous les tutos. Prochain tour tuto : robot complet + 3 sièges au plus, un chapitre ciblé chacun. Retour arrière : tour complet seulement sur demande de Benjamin.
+- 2026-12-04 : MISC-23 contre G15 : on garde G15 (Recette visible en Simple) ; MISC-23 vérifie la liste voulue de la page Plus en Simple (lot L07). Raison : G15 décidé le 2026-11-11, MISC-23 mesurait mal. Retour arrière : retirer Recette de AppSpaces.simplePlusEntries.
+- 2026-12-04 : coût RETOUR-V18 6,13 $ (> 2 $) ; taille gardée. Rapports v16/v18 jamais dans l'intégration (paquet rv18 par cherry-pick).

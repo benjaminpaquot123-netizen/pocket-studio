@@ -179,12 +179,13 @@ fun ProjectsScreen(
             val window = androidx.compose.ui.platform.LocalConfiguration.current
             val font = androidx.compose.ui.platform.LocalDensity.current.fontScale
             if (window.screenHeightDp < SHORT_HEIGHT_DP && window.screenWidthDp >= WIDE_ROW_DP && font < BIG_FONT) {
+                // The buttons as high as the link row beside them (56 dp): one even line.
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Button(onClick = actions.wizard, modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("project_wizard")) {
+                    Button(onClick = actions.wizard, modifier = Modifier.weight(1f).heightIn(min = 56.dp).testTag("project_wizard")) {
                         Icon(Icons.Filled.AutoAwesome, contentDescription = null)
                         Text("  " + tr("Fais-moi un morceau"), style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
-                    OutlinedButton(onClick = { setChoosingStart(true) }, modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("project_new")) {
+                    OutlinedButton(onClick = { setChoosingStart(true) }, modifier = Modifier.weight(1f).heightIn(min = 56.dp).testTag("project_new")) {
                         Icon(Icons.Filled.Add, contentDescription = null)
                         Text("  " + tr("Nouveau morceau"), style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }

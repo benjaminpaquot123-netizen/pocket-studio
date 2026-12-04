@@ -113,7 +113,10 @@ class TechnoStylesTest {
         // Its supersaw chords hit in short stabs: the track says so.
         assertEquals(listOf("Basse", "Stabs", "Lead"), listOf(bass.name, pad.name, lead.name))
         assertTrue(breakScene.synthNotes.notes.isEmpty())
-        assertTrue(breakScene.trackNotes.getValue(pad.id).notes.isNotEmpty() && breakScene.trackNotes.getValue(lead.id).notes.isNotEmpty())
+        // REV-185: the Break keeps its stabs and its hats, the lead waits for the Drop, so it sits clearly below the Drop.
+        assertTrue(breakScene.trackNotes.getValue(pad.id).notes.isNotEmpty())
+        assertTrue(breakScene.drums.lanes[TR.Hat.lane].hits.isNotEmpty())
+        assertTrue(breakScene.trackNotes.getValue(lead.id).notes.isEmpty())
         // S5: the bass and the stabs pump once, together, in the Musique bus under the kick's sound (no pump of their own).
         val pump = EffectType.PUMP.ordinal
         val bus = p.mixer.musicBus!!

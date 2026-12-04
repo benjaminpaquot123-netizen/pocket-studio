@@ -16,6 +16,7 @@ import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.PocketStudioTheme
 import org.junit.After
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Rule
 import org.junit.rules.ExternalResource
 import org.junit.Test
@@ -34,8 +35,8 @@ import java.time.Duration
 @Config(qualifiers = "w360dp-h780dp-port-hdpi")
 class Tour6TutoLineGoTest {
     /**
-     * REV-254 (seed 5): a class run earlier left its step and a touch on the line not yet seen, the note was brought into view and the line no longer
-     * pointed away. The leak is planted here on purpose, before the test's own set-up: the test must not inherit it.
+     * REV-254 (seed 5): a class run earlier left its step and a touch on the line not yet seen; the note was brought
+     * into view and the line no longer pointed away. The leak is planted here on purpose, before the test's own set-up: the test must not inherit it.
      */
     @get:Rule(order = 0)
     val hintsLeftByAnEarlierClass = object : ExternalResource() {
@@ -50,6 +51,10 @@ class Tour6TutoLineGoTest {
     val compose = createAndroidComposeRule<ComponentActivity>()
 
     private val t = NoteClip.TICKS_PER_STEP
+
+    /** Whatever an earlier class left, the test starts from the hints of a fresh start. */
+    @Before
+    fun fresh() = TutoHints.reset()
 
     @After
     fun end() = TutoHints.reset()

@@ -53,3 +53,10 @@ probable est un processus tué par le système en arrière-plan, pas un plantage
   fenêtres où ils se taisent doivent coûter moins que celles où ils jouent. Rouge avant (×3,00 en moyenne, ×2,11 au
   pire bloc), vert après (×0,97 / ×0,99).
 - `charge_quiet_strip_wakes_on_its_first_hit` : un insert endormi se réveille sur le premier coup (pic > 0,05).
+
+## Relecture neuve (sous-agent, callback)
+Rien de grave : aucune allocation, aucun verrou, aucun log ni JNI ajouté ; réveils couverts (réglage, porte,
+échange d'insert) ; aucun des 9 types n'a de LFO ni d'état qui évolue sur du silence au-delà de 2 s.
+Notes mineures, laissées : `postQuiet_` pas remis à zéro au chargement d'un preset (sans effet audible) ; 2 s
+comptées en images à 48 kHz ; le test de réveil reste faible (il passerait aussi sans le saut) ; le saut du synthé
+n'a pas de test à lui ; le test de budget est un rapport de temps (minimum de 3 passages contre le bruit de la CI).

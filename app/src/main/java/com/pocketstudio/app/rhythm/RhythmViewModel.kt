@@ -150,6 +150,8 @@ import com.pocketstudio.model.withBeatsPerBar
 import com.pocketstudio.model.followSongIndex
 import com.pocketstudio.model.songIndexAfterRemoval
 import com.pocketstudio.model.songIndexAfterMove
+import com.pocketstudio.model.songIndexAfterInsert
+import com.pocketstudio.model.songIndexAcross
 import com.pocketstudio.model.songNextIndexLooped
 import com.pocketstudio.model.splitSongPart
 import com.pocketstudio.model.renameScene
@@ -3657,7 +3659,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val first = p.scene.takeIf { p.song.isEmpty() && p.allScenes.getOrNull(it)?.isEmpty == false }
         val place = if (first != null) 1 else (at ?: p.songEndPlace()).coerceIn(0, p.song.size)
         val following = songPlaying()
-        val newPart: (Int) -> Int? = { k -> if (k >= place) k + 1 else k }
+        val newPart: (Int) -> Int? = { k -> songIndexAfterInsert(k, place) }
         // The new scene made (a copy, or an empty one) and placed in the song while it is the one shown (an empty scene
         // at the end that nothing uses yet is dropped by any other step), then the scene shown before.
         fun made(q: Project): Project = (if (copy) q.copySceneTo(target) else q)
@@ -3674,7 +3676,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         // Playing: the song plays on (a part placed before the one on now moves it on); the screens show the new part at the next bar.
         session.edit { made(it) }
         followExportPart(p.song, newPart)
-        if (following) followSongEdit { i, explicit -> if (if (explicit) place <= i else place < i) i + 1 else i }
+        if (following) followSongEdit { i, explicit -> songIndexAfterInsert(i, place, explicit) }
         selectScene(target)
     }
 
@@ -3689,9 +3691,9 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val before = project.value.song
         session.edit { it.insertSongPart(place, scene) }
         if (project.value.song == before) return  // refused (a scene no longer there): nothing moved
-        followExportPart(before) { k -> if (k >= place) k + 1 else k }
+        followExportPart(before) { k -> songIndexAfterInsert(k, place) }
         // Playing: the part on now keeps playing; one inserted right after it comes next.
-        if (following) followSongEdit { i, explicit -> if (if (explicit) place <= i else place < i) i + 1 else i }
+        if (following) followSongEdit { i, explicit -> songIndexAfterInsert(i, place, explicit) }
     }
 
     private val _done = MutableStateFlow<String?>(null)
@@ -3748,8 +3750,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val following = songPlaying()
         val before = project.value.song
         session.edit { it.duplicateSongPart(index) }
-        followExportPart(before) { k -> if (k > index) k + 1 else k }
-        if (following) followSongEdit { i, explicit -> if (if (explicit) index + 1 <= i else index + 1 < i) i + 1 else i }
+        followExportPart(before) { k -> songIndexAfterInsert(k, index + 1) }
+        if (following) followSongEdit { i, explicit -> songIndexAfterInsert(i, index + 1, explicit) }
     }
 
     /** Song part [from] moved to place [to] (one undo step): up or down the song. */
@@ -10633,11 +10635,13 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                 syncEngine()
                 return
             }
-            // The part chosen to come next (« ensuite ») stays chosen when the step left it where it
-            // was (a part added, removed or changed by the step: the usual order again).
+            // The part chosen to come next (« ensuite ») stays chosen, at its place in the song the step
+            // brought back (REV-82: Annuler gives back exactly the state before); one the step changed
+            // or took away: the usual order again.
             val song = project.value.song
-            val chosen = songBefore?.getOrNull(ui.queued)?.takeIf { ui.removed == null && songBefore.size == song.size }
-            val queued = if (chosen != null && song[ui.queued] == chosen) ui.queued else -1
+            val queued = if (songBefore == null || ui.removed != null || ui.queued < 0) -1
+            else songIndexAcross(songBefore, song, ui.queued).takeIf { it >= 0 && song[it] == songBefore[ui.queued] }
+                ?: ui.queued.takeIf { songBefore.size == song.size && song.getOrNull(it) == songBefore[it] } ?: -1
             _sessionUi.value = SessionUi(songIndex = index, queued = queued)
             syncEngine()  // the part on now, with its muted tracks
             if (NativeEngine.isAvailable) stageSongPart()

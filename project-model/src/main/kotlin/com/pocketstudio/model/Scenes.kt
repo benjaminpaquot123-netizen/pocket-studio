@@ -619,8 +619,32 @@ fun songIndexAfterMove(index: Int, from: Int, to: Int): Int = when {
     else -> index
 }
 
-/** Where song part [index] is once a part was inserted at [at] (a part inserted at its place pushes it on). */
-fun songIndexAfterInsert(index: Int, at: Int): Int = if (at <= index) index + 1 else index
+/**
+ * Where song part [index] is once a part was inserted at [at]. [explicit] (a part placed by its
+ * own index): one inserted at its place pushes it on; otherwise (the part playing, followed) only
+ * one inserted before it does, so a part inserted right after the part on now comes next.
+ */
+fun songIndexAfterInsert(index: Int, at: Int, explicit: Boolean = true): Int =
+    if (if (explicit) at <= index else at < index) index + 1 else index
+
+/**
+ * Where part [index] of song [before] is in song [after] (Annuler, Rétablir), when [after] differs
+ * from [before] by parts added, removed or changed in one place: the parts before and after that
+ * place keep their part; -1 when part [index] is in the place that changed (or is not there).
+ */
+fun songIndexAcross(before: List<SongPart>, after: List<SongPart>, index: Int): Int {
+    if (index !in before.indices) return -1
+    val min = minOf(before.size, after.size)
+    var head = 0
+    while (head < min && before[head] == after[head]) head++
+    var tail = 0
+    while (tail < min - head && before[before.size - 1 - tail] == after[after.size - 1 - tail]) tail++
+    return when {
+        index < head -> index
+        index >= before.size - tail -> index + after.size - before.size
+        else -> -1
+    }
+}
 
 /**
  * Song playback: the part that follows part [playing] when [queued] (a part chosen to come next,

@@ -310,7 +310,7 @@
    "target": "bass",
    "kind": "decide",
    "simple": true,
-   "title": "La 808 : la basse qui suit le kick",
+   "title": "La basse : son et motif",
    "why": "Une basse ronde et profonde venue du reggae et du dub : elle chante une petite mélodie lente, deux fois moins pressée que la batterie.",
    "simpleTitle": "La basse",
    "simpleWhy": "Le son grave qui fait bouger le corps, sur les notes des accords.",
@@ -364,7 +364,7 @@
      }
     }
    ],
-   "lexicon": "808"
+   "lexicon": "bass"
   },
   {
    "id": "sound.pad",
@@ -551,42 +551,6 @@
     }
    ],
    "lexicon": "buildup"
-  },
-  {
-   "id": "layers.808",
-   "stage": 2,
-   "target": "bass",
-   "kind": "decide",
-   "title": "Un kick court par-dessus la 808",
-   "why": "Sur un téléphone la 808 disparaît : le claquant du kick la fait entendre.",
-   "applicable": [
-    "has:bass",
-    "has:kick"
-   ],
-   "done": [
-    "layered:808"
-   ],
-   "proposals": [
-    {
-     "id": "keep",
-     "label": "Garder",
-     "why": "Ce qui est là sonne déjà juste : on n'y touche pas.",
-     "action": {
-      "type": "keep"
-     }
-    },
-    {
-     "id": "kit",
-     "label": "Choisir le kick",
-     "why": "Un kick court, qui claque, sans grave à lui.",
-     "action": {
-      "type": "open",
-      "spot": "rhythm.kit",
-      "target": "kick"
-     }
-    }
-   ],
-   "lexicon": "808"
   },
   {
    "id": "fx.review",
@@ -1663,7 +1627,7 @@
      }
     }
    ],
-   "lexicon": "808"
+   "lexicon": "bass"
   },
   {
    "id": "mix.reference",

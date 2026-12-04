@@ -225,7 +225,8 @@ class Style:
         self.sub = bool(bass.get("sub"))
         self.switch = bass.get("switch", "")
         sound = bass.get("sound", "")
-        self.bass808 = "808" in sound or "808" in self.drums
+        # A synth bass a pack's 808 only replaces (« pack:…:808|Basse ronde ») is that synth: no 808 words.
+        self.bass808 = ("808" in sound and "|" not in sound) or "808" in self.drums
         self.acid = bool((r.get("acid") or {}).get("use"))
         vocal = r.get("vocal")
         # A vocal is its type, or {type, sample} when the style names its own sample.

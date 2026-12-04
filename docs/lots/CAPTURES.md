@@ -28,9 +28,17 @@ regardé en paires avant (git HEAD) / après (nouvel enregistrement), images ent
 | tablet/* (lot 3) | 27 | rhythm, guide_card | « Tous les pads » sur sa ligne, « Volume » sans nom de piste, barre du haut compacte |
 | tour6/* | 3 | shell_guide_panel_end_pro_100 | différence de quelques pixels (« Suivre » coupé pareil avant/après) |
 | scale130/fr_* (lot 3) | 6 | fr_song_chords_strip, fr_drum_poly_chance | voir SUSPECT pour fr_song_chords_strip ; les autres : mêmes causes que les écrans d'origine |
+| i18n/de_*, i18n/pseudo-rtl_* (lot 4) | 10 | de_session, pseudo-rtl_rhythm | session : parties repliées (lot cm) ; « Tous les pads » sur sa ligne ; textes dans la bonne langue |
+| nav/* (lot 4) | 7 | launch, structure | carte « Continuer » sans « · 3 parties » ; le reste au pixel près |
+| tabA11/* | 41 | nav_live, 130_nav_live, land_nav_structure | « mesure » → « Arrêté » sur le bouton d'arrêt du Live ; quelques pixels |
+| tablet8/land_* | 23 | land_top_bar | barre étroite : le dossier seul (voulu, Tour11TopBarNameTest) |
+| tablet/*, sizes/large_*, tour9_l5a_acid_ar_* (lot 4) | 8 | simple_mix, large_padlive, acid_ar_pro_130 | différences de quelques pixels ; arabe : une ligne de texte de moins |
+| scale130/fr_* (lot 4) | 6 | fr_take_picker | « Écouter seule » neutre, « Nouvelle prise » sur une ligne |
+| tour10/roll_360_200_de, tour10-L4/f105_tuto_130 | 2 | les deux | « Einfach » orange ; tuto 130 % au pixel près |
 
 ## K3 : SUSPECT, non enregistrés (un lot à part)
 
 | Capture | Ce qu'on voit |
 |---|---|
 | scale130/fr_song_chords_strip.png | Le test (WriteScreenshotTest.songChordsStrip) montre « la carte du morceau avec « Accords du morceau » sous son horloge ». Après : ni « Accords du morceau », ni « 20 mesures · 0:39 » ; seules les parties A/B/C. Le bandeau, sujet de la capture, a disparu. (La version nl l'avait déjà perdu avant ce lot.) |
+| tour10-L4/f105_tuto_200.png | Tour10CoquilleTopBarTest à 200 % : le sujet est l'indicateur du haut (« Partie … mes. … »). Après : le panneau Guide ouvert prend tout l'écran, la barre du haut et l'indicateur sont hors écran ; on ne voit qu'un « Guide » et un grand vide au-dessus des onglets. (Le test passe, l'indicateur existe hors de la vue.) |

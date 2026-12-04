@@ -1802,3 +1802,4 @@
 - 2026-12-04 : coût L02 APPAREIL 6,72 $ (> 2 $) : 9 défauts émulateur ; taille gardée.
 - 2026-12-04 : coût L03 CONSTRUCTION 5,26 $ (> 2 $) ; taille gardée. EC-42 (étiquettes git) attend un moyen de pousser des étiquettes (403 du proxy).
 - 2026-12-04 : coût TOUR 14 COMPO ACIDCORE 12,53 $ (> 2 $) : morceau de 3 min en mode Pro plus rapport ; les compos testeurs coûtent plus, gardées pour les tours de recherche seulement. Retour arrière : morceau de 90 s.
+- 2026-12-04 : coût L29 PROJETS 6,04 $ (> 2 $) ; taille gardée. 7 défauts bloqués hors fichiers → lot PROJETS-2 (app/audio/, app/library/, project-model) après L10.

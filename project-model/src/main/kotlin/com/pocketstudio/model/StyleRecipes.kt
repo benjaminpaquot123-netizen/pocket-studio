@@ -631,6 +631,7 @@ internal val STYLE_RECIPES: List<Style> = listOf(
             bassOctave = 2, leadPattern = "R---..R---..O/R-R---..R---..3---", arpRate = 24, leadOctave = 4,
             packSounds = mapOf(Part.Pad to "sel_techno:stab", Part.Lead to "retro_techno:stab"),
             parts = setOf(Part.Bass, Part.Lead),
+            acid = AcidRecipe("R.RO.R3.R.O.R5R.", "x...x.....x...x.", "..x.....x.....x."),
             signature = Part.Lead,
             tips = mapOf(Part.Bass to "Une basse simple qui suit le rythme du riff, plus bas : c'est le riff qui fait tout.", Part.Pad to "À la place du riff : le « hoover » tenu sur une note, énorme, comme dans Mentasm. Coupe le lead si tu l'allumes.", Part.Lead to "Le riff ! Un accord frappé (ou le « hoover ») qui tourne en boucle dans tout le morceau : toute la salle le reconnaît dès la première note."),
             leadGlide = true,

@@ -69,5 +69,13 @@
   "dans le triolet": "dentro da tercina",
   "triolet, %1$d coups sur %2$d cases": "tercina, %1$d batidas em %2$d casas",
   "Fin (partie)": "Fim",
-  "Les pads sonnent, les cases gardent les coups. Appui long : changer le son.": "Os pads soam, os quadrados guardam as batidas. Toque e segure: trocar o som."
+  "Les pads sonnent, les cases gardent les coups. Appui long : changer le son.": "Os pads soam, os quadrados guardam as batidas. Toque e segure: trocar o som.",
+  "Un son reste pour qu'elle ne soit pas muette.": "Um som fica para que ela não fique muda.",
+  "Fait : un Couplet ajouté à la fin du morceau": "Feito: uma Estrofe adicionada no fim da música",
+  "Une mesure de moins": "Um compasso a menos",
+  "Une mesure de plus": "Um compasso a mais",
+  "%d bouts": "%d pedaços",
+  "Voir les bouts": "Ver os pedaços",
+  "Cacher les bouts": "Esconder os pedaços",
+  "Ajouter un Couplet": "Adicionar uma estrofe"
 }

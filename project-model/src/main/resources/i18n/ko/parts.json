@@ -69,5 +69,13 @@
   "dans le triolet": "셋잇단 안",
   "triolet, %1$d coups sur %2$d cases": "셋잇단, %2$d칸에 %1$d번",
   "Fin (partie)": "끝",
-  "Les pads sonnent, les cases gardent les coups. Appui long : changer le son.": "패드는 소리를 내고, 칸은 히트를 저장해요. 길게 누르기: 사운드 바꾸기."
+  "Les pads sonnent, les cases gardent les coups. Appui long : changer le son.": "패드는 소리를 내고, 칸은 히트를 저장해요. 길게 누르기: 사운드 바꾸기.",
+  "Un son reste pour qu'elle ne soit pas muette.": "무음이 되지 않도록 소리 하나가 남아요.",
+  "Fait : un Couplet ajouté à la fin du morceau": "완료: 곡 끝에 벌스를 추가했어요",
+  "Une mesure de moins": "한 마디 줄이기",
+  "Une mesure de plus": "한 마디 늘리기",
+  "%d bouts": "%d조각",
+  "Voir les bouts": "조각 보기",
+  "Cacher les bouts": "조각 숨기기",
+  "Ajouter un Couplet": "벌스 추가"
 }

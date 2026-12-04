@@ -69,5 +69,13 @@
   "dans le triolet": "w trioli",
   "triolet, %1$d coups sur %2$d cases": "triola, %1$d uderzeń na %2$d polach",
   "Fin (partie)": "Koniec",
-  "Les pads sonnent, les cases gardent les coups. Appui long : changer le son.": "Pady grają dźwięk, komórki trzymają uderzenia. Przytrzymaj: zmień dźwięk."
+  "Les pads sonnent, les cases gardent les coups. Appui long : changer le son.": "Pady grają dźwięk, komórki trzymają uderzenia. Przytrzymaj: zmień dźwięk.",
+  "Un son reste pour qu'elle ne soit pas muette.": "Jeden dźwięk zostaje, żeby nie była cicha.",
+  "Fait : un Couplet ajouté à la fin du morceau": "Gotowe: zwrotka dodana na końcu utworu",
+  "Une mesure de moins": "Jeden takt mniej",
+  "Une mesure de plus": "Jeden takt więcej",
+  "%d bouts": "%d kawałki",
+  "Voir les bouts": "Pokaż kawałki",
+  "Cacher les bouts": "Ukryj kawałki",
+  "Ajouter un Couplet": "Dodaj zwrotkę"
 }

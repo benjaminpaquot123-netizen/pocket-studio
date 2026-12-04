@@ -303,10 +303,10 @@
    "glide": true
   },
   "acid": {
-   "use": false,
-   "pattern": "",
-   "accents": "",
-   "slides": ""
+   "use": true,
+   "pattern": "R.RO.R3.R.O.R5R.",
+   "accents": "x...x.....x...x.",
+   "slides": "..x.....x.....x."
   },
   "defaults": {
    "bass": true,

@@ -417,6 +417,36 @@ fun Project.sceneView(index: Int): Project = if (index == scene) this else switc
 /** Steps scene [index] lasts in this project's time signature. */
 fun Project.sceneSteps(index: Int): Int = allScenes.getOrNull(index)?.stepsFor(stepsPerBar) ?: stepsPerBar
 
+/**
+ * The song's sections: runs of song parts that are one part of the song for the listener, the
+ * variations of a part (« Drop 2 » after « Drop ») and the pieces of the same scene side by side.
+ * Two parts of their own (another name, or a blank one on another scene) stay apart.
+ */
+fun Project.songSections(): List<IntRange> = songSections(song, allScenes.map { it.label })
+
+private val SECTION_STEM = Regex("""^(.+) \d+$""")
+
+/** The scene whose section scene [scene] (named among [labels]) belongs to: « Groove 2 » and « Drop + » to « Groove » and « Drop ». */
+fun sectionScene(scene: Int, labels: List<String>): Int {
+    val label = labels.getOrNull(scene)?.takeIf { it.isNotBlank() } ?: return scene
+    // C4: « Drop + » (the energy 4 piece) belongs to its Drop too.
+    val plain = label.removeSuffix(Scene.ENERGY_SUFFIX)
+    val base = SECTION_STEM.matchEntire(plain)?.groupValues?.get(1) ?: plain.takeIf { it != label } ?: return scene
+    return labels.indexOf(base).takeIf { it in labels.indices && it != scene } ?: scene
+}
+
+/** [song]'s sections, its scenes named [labels] (see [Project.songSections]). */
+fun songSections(song: List<SongPart>, labels: List<String>): List<IntRange> {
+    fun key(scene: Int) = sectionScene(scene, labels)
+    val out = ArrayList<IntRange>()
+    var start = 0
+    for (j in song.indices) {
+        if (j > 0 && key(song[j].scene) != key(song[j - 1].scene)) { out += start until j; start = j }
+    }
+    if (song.isNotEmpty()) out += start until song.size
+    return out
+}
+
 /** Every track key a song part can mute, in timeline order. */
 val Project.partKeys: List<String> get() =
     listOf(SongPart.DRUMS, SongPart.ACID) + instrumentTracks.map { SongPart.inst(it.id) } + audioTracks.map { SongPart.audio(it.id) }

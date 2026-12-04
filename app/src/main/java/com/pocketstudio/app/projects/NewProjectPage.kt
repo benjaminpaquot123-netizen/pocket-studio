@@ -103,12 +103,16 @@ internal fun NewProjectPage(
     var others by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     // CS-G2: the style of the empty project (null: none, as before).
     var emptyStyle by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
+    // Lot TUTO-ECRANS, P-g12: the new song's name, the next free one written in already (see [NameField]).
+    // Saved with the name: after a restart (language changed), the untouched default is still recognised as such.
+    val defaultName = androidx.compose.runtime.saveable.rememberSaveable { com.pocketstudio.model.DefaultNames.shown(NewProjectName.suggested) }
+    var name by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(defaultName) }
     if (learning) {
         // Retour: back on « Simple ou Pro ? », one step at a time.
         androidx.activity.compose.BackHandler { learning = false }
         val simple = com.pocketstudio.app.settings.observedSettings().simpleMode
         com.pocketstudio.app.tuto.TutoChooser(
-            start = { style, level -> learning = false; pending = null; leave(); actions.learn(style, level) },
+            start = { style, level -> learning = false; pending = null; NewProjectName.ask(null); leave(); actions.learn(style, level) },
             close = { learning = false },
             simple = simple,
             fixedLevel = if (simple) com.pocketstudio.model.tuto.TutoLevel.Facile else com.pocketstudio.model.tuto.TutoLevel.Pro,
@@ -132,6 +136,7 @@ internal fun NewProjectPage(
             Modifier.fillMaxSize().verticalScroll(hint.scroll).testTag("new_project_list"),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
+            NameField(name, !busy, Modifier.scrollHintItem(hint)) { name = it }
             BigChoice(Icons.Filled.School, tr("J'apprends"), tr("Tu fais tout le morceau toi-même, étape par étape : je t'explique et je vérifie."),
                 Neon.Acid, !busy, "start_learn", Modifier.scrollHintItem(hint)) { pending = START_LEARN }
             BigChoice(Icons.Filled.Bolt, tr("Fais-moi un morceau"), tr("Choisis un style : l'appli fait le morceau, le Guide t'aide à le finir."),
@@ -170,6 +175,8 @@ internal fun NewProjectPage(
             if (asking == START_LEARN) learning = true
             else {
                 pending = null
+                // The wizard and « Mon style » name their song in their own steps; the others ask here.
+                NewProjectName.ask(name.trim().takeIf { asksName(asking) && it != defaultName })
                 startOf(asking, starters, actions, leave)
             }
         }
@@ -194,6 +201,41 @@ private const val START_STARTER = "starter:"
 private const val START_QUICK = "quick:"
 private const val START_CUSTOM = "custom:"
 private const val START_EMPTY = "empty:"
+
+/** P-g12: the ways to start that make the song at once (not the wizard's, which has its own steps). */
+private fun asksName(key: String) = key.startsWith(START_EMPTY) || key.startsWith(START_STARTER) || key.startsWith(START_QUICK)
+
+/**
+ * Lot TUTO-ECRANS, P-g12 (every new song was « Mon projet 3 », renamed afterwards in « Mes projets »): « Nom du
+ * morceau » at the top of the page, the next free name written in already; the song made by « Je pars de zéro », a
+ * starting beat or a style in one touch takes it. No step more: one touch still makes the song.
+ */
+@Composable
+private fun NameField(name: String, enabled: Boolean, modifier: Modifier, change: (String) -> Unit) {
+    // A row that opens a small window, as « Renommer » in « Mes projets »: no text field inside the scrolling list (its
+    // focus scrolls the list by an animation, and a stray touch would bring up the keyboard).
+    var editing by androidx.compose.runtime.remember { mutableStateOf(false) }
+    TextButton(onClick = { editing = true }, enabled = enabled, modifier = modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("new_project_name")) {
+        Text(tr("Nom du morceau") + " : " + name + "  ✎", style = MaterialTheme.typography.bodyLarge, color = Neon.TextPrimary,
+            maxLines = 2, modifier = Modifier.fillMaxWidth())
+    }
+    if (editing) {
+        var typed by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(name) }
+        com.pocketstudio.ui.ScaledAlertDialog(
+            onDismissRequest = { editing = false },
+            title = { Text(tr("Nom du morceau")) },
+            text = {
+                com.pocketstudio.app.ui.NameField(typed, { typed = it }, com.pocketstudio.model.ProjectCatalog.MAX_NAME, tr("Nom du morceau"),
+                    modifier = Modifier.testTag("new_project_name_field"))
+            },
+            confirmButton = {
+                TextButton(onClick = { change(typed.trim()); editing = false }, enabled = typed.isNotBlank(),
+                    modifier = Modifier.testTag("new_project_name_ok")) { Text(tr("OK")) }
+            },
+            dismissButton = { TextButton(onClick = { editing = false }) { Text(tr("Annuler")) } },
+        )
+    }
+}
 
 /** Runs the way to start [key] stands for, once its mode is chosen. */
 private fun startOf(key: String, starters: List<ProjectStarter>, actions: ProjectsActions, leave: () -> Unit) {

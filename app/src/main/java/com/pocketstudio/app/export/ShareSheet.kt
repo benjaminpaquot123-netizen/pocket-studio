@@ -326,6 +326,8 @@ data class ShareSheetUi(
     val loop: LoopPick? = null,
     /** Lot 6, U2: the loudness the file aims at (the project's target, LUFS); null: no target. */
     val exportLufs: Double? = null,
+    /** C9: the last export's file and folder, said once it is made ([exportDoneText]); null: none yet. */
+    val done: String? = null,
 )
 
 /** Lot 6, U2: what the file of [p] aims at (its one loudness target), in LUFS; null without a target. */
@@ -469,6 +471,8 @@ fun ShareSheetContent(
                 Icon(Icons.Filled.Close, contentDescription = tr("Fermer"), tint = Neon.TextSecondary)
             }
         }
+        // C9: the file the last export made, and its folder, right under the title (no need to look for it).
+        ui.done?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary, modifier = Modifier.testTag("share_done")) }
         // « Partager » renames the project too (a default « Mon projet 3 » becomes the name typed): the label says so.
         // Lot 6, U16 (seat F a #66): otherwise the label is « Nom » alone (it read « Nom du morceau envoyé », « already
         // sent? », after a share closed without sending); the line under it says the project keeps its name.
@@ -975,6 +979,8 @@ fun ShareSheetRoute(
             // a « streaming » or a « club » file is two touches away without slipping into Pro.
             target = com.pocketstudio.app.mixer.TargetPick.of(project),
             loop = if (project.song.isEmpty()) LoopPick.of(export.bars, export.sceneBars, export.audioBars) else null,
+            done = export.files.takeIf { !export.running && export.error == null && it.isNotEmpty() }
+                ?.let { files -> exportDoneText(files.map { it.name }, export.savedInMusic) },
         )
     )
     val actions = (

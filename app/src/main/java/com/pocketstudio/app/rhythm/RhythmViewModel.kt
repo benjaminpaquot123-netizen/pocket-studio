@@ -3283,6 +3283,12 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      */
     private var playFromByEditing = false
 
+    /**
+     * Lot RESTES, R1 (C11): the part last chosen in « Jouer depuis… » (-1: none). « ▶ le morceau » starts there, else
+     * from bar 1; where the song stopped or a part looped is not a choice.
+     */
+    private var playFromChosen = -1
+
     /** [playFrom] if it is still a part of the song (parts removed since: the start). */
     private fun playFromNow(): Int = _playFrom.value.takeIf { it in project.value.song.indices } ?: 0
 
@@ -3866,6 +3872,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         }
         loopPartOff()
         _playFrom.value = 0
+        playFromChosen = -1
         playStartsForTest?.add("song 0")
         playSongFrom(0)
     }
@@ -3912,6 +3919,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         if (index !in song.indices) return
         loopPartOff()
         _playFrom.value = index
+        playFromChosen = index
         playFromByEditing = false
         if (!NativeEngine.isAvailable) return
         val ui = _sessionUi.value
@@ -4170,6 +4178,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         else if (_transport.value.playing) toggleTransport()
         // Played to its end: ▶ starts it from the top again.
         _playFrom.value = 0
+        playFromChosen = -1
     }
 
     // --- Live grid (« Live » page): each track launches its own scene on a global quantum -------
@@ -5936,6 +5945,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         if (_take.value is com.pocketstudio.app.live.TakeUi.Done) _take.value = com.pocketstudio.app.live.TakeUi.Ready
         session.edit { it.restoreVersion(index, System.currentTimeMillis()) }
         _playFrom.value = 0
+        playFromChosen = -1
         syncEngine()
         // Its pads' sounds (on disk, not in memory while it was put aside) come back to the pads.
         reloadMissingSamples()
@@ -8285,9 +8295,9 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         }
     }.distinctUntilChanged().stateIn(viewModelScope, SharingStarted.WhileSubscribed(1000), false)
 
-    /** Each scene's section name, by scene ("" for its letter alone): the effects box's « Joue dans ». */
-    val sceneLabels: StateFlow<List<String>> = project.map { p -> p.allScenes.map { it.label } }.distinctUntilChanged()
-        .stateIn(viewModelScope, SharingStarted.Eagerly, project.value.allScenes.map { it.label })
+    /** Each scene's section name, by scene ("" for its letter alone), a part out of the song marked: the effects box's « Joue dans ». */
+    val sceneLabels: StateFlow<List<String>> = project.map { p -> com.pocketstudio.app.mixer.playsInLabels(p) }.distinctUntilChanged()
+        .stateIn(viewModelScope, SharingStarted.Eagerly, com.pocketstudio.app.mixer.playsInLabels(project.value))
 
     /** Who reads the meters now: of the screens watching them (the mixer, an effects box), one polls. */
     private var meterPoller: Any? = null
@@ -9656,7 +9666,9 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /** New character, same tuning and volume. */
-    fun randomAcid() = applyAcidSound(SoundLibrary.randomAcid(keep = project.value.acid.sound))
+    /** Lot RESTES, R3 (B4): the bench seeds the acid draw so a replay makes the same song; the app keeps its randomness. */
+    internal var acidRandomForTest: kotlin.random.Random? = null
+    fun randomAcid() = applyAcidSound(SoundLibrary.randomAcid(acidRandomForTest ?: kotlin.random.Random.Default, keep = project.value.acid.sound))
 
     private fun pushSynth(patch: SynthPatch, id: Int = track) {
         if (!NativeEngine.isAvailable) return
@@ -9820,16 +9832,21 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     /**
      * « ▶ le morceau »: the song, from where ▶ starts it (« Jouer depuis… »; « ⟳ Partie » off). Playing it, a touch
-     * stops; a part looping, the song takes over at the next bar. No song yet: the part open, as ▶ always did.
+     * stops; a part looping, the song starts again from there. No song yet: the part open, as ▶ always did.
      */
     fun toggleWholeSong() {
         if (_transport.value.playing) {
-            if (!_loopPart.value || project.value.song.isEmpty()) togglePlay() else setLoopPart(false)
-            return
+            if (!_loopPart.value || project.value.song.isEmpty()) {
+                togglePlay()
+                return
+            }
+            // Lot RESTES, R1 (C11): a part looping, the song starts again from its start (bar 1, or the part chosen
+            // in « Jouer depuis… »), not from where the loop happens to be.
+            togglePlay()
         }
         if (project.value.song.isNotEmpty()) loopPartOff()
         // Tour 7, lot 4, D1: the button says the song; a part picked to edit is not where it starts.
-        if (playFromByEditing) _playFrom.value = 0
+        _playFrom.value = playFromChosen.takeIf { it in project.value.song.indices } ?: 0
         playFromByEditing = false
         togglePlay()
     }
@@ -9879,7 +9896,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             }
             // A take ends before the transport does: its last launches are read while they still count.
             endPerformanceOnStop()
-            // Stopped during the song: ▶ goes on from the part it stopped in (the song's end sets the start again).
+            // Stopped during the song: plain ▶ goes on from the part it stopped in (the song's end sets the start again);
+            // « ▶ le morceau » (toggleWholeSong) starts from bar 1 or the « Jouer depuis… » choice (lot RESTES, R1).
             _sessionUi.value.songIndex.takeIf { it >= 0 && _sessionUi.value.removed == null }?.let {
                 _playFrom.value = it
                 playFromByEditing = false
@@ -11001,11 +11019,30 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         if (NativeEngine.isAvailable) NativeEngine.setLoudnessTarget(loudnessLufs(project.value))
     }
 
+    /**
+     * Lot RESTES, R2 (S-g21): the style of the course being played (null: no course). A tutorial's project
+     * keeps no style of its own, yet its target, its badge and its export aim at the course's.
+     */
+    @Volatile private var courseStyle: String? = null
+
+    /** The course style the loudness target follows (tests). */
+    internal val courseStyleForTest: String? get() = courseStyle
+
+    /** The target [p] is brought to here: its own, or its course's when it has no style (lot RESTES, R2). */
+    internal fun targetLufsOf(p: Project): Float? = com.pocketstudio.model.LoudnessTargets.of(p, courseStyle)
+
+    /** Lot RESTES, R2: a course of [style] starts (null: it ends); the live target follows at once. */
+    fun setCourseStyle(style: String?) {
+        if (courseStyle == style) return
+        courseStyle = style
+        if (NativeEngine.isAvailable) NativeEngine.setLoudnessTarget(loudnessLufs(project.value))
+    }
+
     private fun loudnessLufs(p: Project): Float? {
         // Lot E: syncEngine sends the target from here (live, or into an export being described): the
         // master pro's settings go with it, to the same engine.
         pushMasterPro(p)
-        return com.pocketstudio.model.LoudnessTargets.of(p)
+        return targetLufsOf(p)
     }
 
     /** Lot E: the pro target's mode, the ceiling and the limiter's settings (the defaults: the master as before). */
@@ -11274,7 +11311,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             val mixBands = if (out.extension == "wav") com.pocketstudio.app.export.Bands.of(out) else null
             com.pocketstudio.app.export.ProReport.write(
                 out, tags.title, settings.format.name.uppercase(), rate, bits,
-                com.pocketstudio.model.LoudnessTargets.of(p), ceilingDb, report, decodedPeak,
+                targetLufsOf(p), ceilingDb, report, decodedPeak,
                 mixBands, masterPro.referenceBands(), p.mixer.pro?.referenceName,
             )
         }.onFailure { AppLog.add("Export : rapport impossible (${it.message})") }.getOrNull()
@@ -11786,7 +11823,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                 _export.value = _export.value.copy(running = false, files = done, savedInMusic = musicOk, reportInDocuments = reportOk, stage = null, loudness = loudness,
                     truePeakDb = truePeak, seconds = seconds, lossDb = loss, decodedPeakDb = decodedPeak, writtenRate = writtenRate,
                     writtenBits = writtenBits, writtenFormat = settings.format, sharing = false, proReport = proReport, madeFrom = ExportUi.madeHash(made),
-                    targetLufs = com.pocketstudio.model.LoudnessTargets.of(p)?.toDouble(),
+                    targetLufs = targetLufsOf(p)?.toDouble(),
                     targetChoice = com.pocketstudio.model.LoudnessTargets.choiceOf(p.mixer),
                     targetWholeSong = com.pocketstudio.model.LoudnessTargets.wholeSong(p.mixer) || p.mixVersion < Project.MIX_V2)
                 ending = tr("Fichier prêt : %s", done.joinToString(", ") { it.name })

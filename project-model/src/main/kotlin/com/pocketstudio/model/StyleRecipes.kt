@@ -799,7 +799,7 @@ internal val STYLE_RECIPES: List<Style> = listOf(
         kitSounds = mapOf(Role.Kick to "sel_hard:kick"),
         form = SongForm.Build,
         effects = listOf(StyleFx("kick", preset = "distortion"), StyleFx("snare", reverb = 0.3f), StyleFx("pad", reverb = 0.25f), StyleFx("master", insert = "OTT", params = listOf(0.3f, 0.5f, 0.5f, 0.5f)), StyleFx("pad", insert = "PARAM_EQ", params = listOf(0.392f, 0.4167f, 0.2416f, 0.0f))),
-        breakWith = Layers(setOf(), setOf(Part.Pad)),
+        breakWith = Layers(setOf(Role.Hat), setOf(Part.Pad)),
         riser = true,
         sweeps = listOf(Sweep("pad", mapOf(1 to (0.3f to 1.0f), 3 to (0.25f to 0.6f)))),
     ),

@@ -104,10 +104,9 @@ class BreakBelowDrop(unittest.TestCase):
     it keeps only its chords, under a low-pass that stays half closed (keeping the lead too measured only +0.2 LU)."""
 
     def test_break_keeps_its_chords_only(self):
-        # trance and hard techno keep their hats too: a Break needs two layers (SongBodyTest), and the hats sit low.
-        want = {'trance': ['chords', 'hat'], 'gabber': ['chords'], 'hard_techno': ['chords', 'hat']}
-        for sid, layers in want.items():
-            self.assertEqual(styles()[sid].get('break', []), layers, sid)
+        # They keep their hats too: a Break needs two layers (SongBodyTest), and the hats sit low.
+        for sid in ('trance', 'hard_techno', 'gabber'):
+            self.assertEqual(styles()[sid].get('break', []), ['chords', 'hat'], sid)
 
     def test_break_sweep_stays_closed(self):
         for sid in ('trance', 'hard_techno', 'gabber'):

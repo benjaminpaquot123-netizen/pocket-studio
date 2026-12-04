@@ -518,7 +518,8 @@
   "build": true,
   "riser": true,
   "break": [
-   "chords"
+   "chords",
+   "hat"
   ],
   "sweeps": [
    {

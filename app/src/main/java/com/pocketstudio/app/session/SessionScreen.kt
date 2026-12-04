@@ -725,6 +725,13 @@ private fun SongClock(ui: SessionScreenUi, totalBars: Int) {
 /** "2 mes." ("1 mes.": one bar, singular in other languages). */
 private fun barsLabel(bars: Int) = com.pocketstudio.app.ui.barsShort(bars)
 
+/** A part's length on its row: « × 2  ·  8 mes. » (non-breaking inside each piece). */
+internal fun partLengthWords(part: SongPart, bars: Int): String =
+    (if (part.bars == null) "×\u00A0${part.repeats}  ·  " else "") + barsLabel(bars).replace(' ', '\u00A0')
+
+/** What − ([by] −1) or + (+1) does on a part of its own length [bars] (null: its repeats change instead). */
+internal fun SongPart.lengthStep(bars: Int, by: Int): PartIntent? = null
+
 /** A label and two choices side by side ([second] chosen when [secondOn]). */
 @Composable
 private fun ChoiceRow(label: String, first: String, second: String, secondOn: Boolean, choose: (Boolean) -> Unit, tag: String) {
@@ -806,7 +813,7 @@ private fun PartRow(i: Int, part: SongPart, ui: SessionScreenUi, actions: Sessio
                 // Audit stage 1: smaller before its end is lost (« · joue » dropped in 12 languages on a phone).
                 com.pocketstudio.ui.FitText(
                     // (Non-breaking spaces inside « × 2 » and « 2 mes. »: two lines break between them, never inside.)
-                    (if (part.bars == null) "×\u00A0${part.repeats}  ·  " else "") + barsLabel(ui.barsOf(part)).replace(' ', '\u00A0') +
+                    partLengthWords(part, ui.barsOf(part)) +
                         // L27 (MODELE-4): a piece made of other parts' tracks says so.
                         (if (part.mixed) "  ·  " + tr("mélange") else "") +
                         when {

@@ -283,4 +283,23 @@ class StemBoardScreenTest {
         compose.onNodeWithTag("remix_project").assertExists()
         compose.onNodeWithTag("remix_open_board").assertDoesNotExist()
     }
+
+    /** REV-196 (L23): « → Pad » laisse choisir le pad. Besides « → Pad » (the first free one), the pad can be chosen. */
+    @Test
+    fun thePadCanBeChosenBesidesTheFirstFreeOne() {
+        val state = StemBoardView(frames)
+        val actions = FakeActions()
+        show(state, actions)
+        compose.onNodeWithTag("board_track_3").performTouchInput {
+            down(Offset(width * 0.2f, centerY))
+            moveTo(Offset(width * 0.5f, centerY))
+            up()
+        }
+        val sel = StemSelection("song", 3, state.selStart, state.selEnd)
+        compose.onNodeWithTag("board_to_pad_pick").assertExists("no way to choose the pad: « → Pad » always takes the first free one")
+        compose.onNodeWithTag("board_to_pad_pick").performScrollTo().performClick()
+        val (sent, dest) = actions.sent.single()
+        assertEquals(sel, sent)
+        assertTrue("choosing the pad sent it to the first free one", dest is StemDestination.Pad && dest != StemDestination.Pad())
+    }
 }

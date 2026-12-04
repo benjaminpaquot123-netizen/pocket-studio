@@ -189,6 +189,55 @@ open class ScenariosVraisEcransTest {
         assertEquals(1, v.count("tab_Structure", false))
     }
 
+    /** FIX-P4C: every row of « Mes projets » with its place, and the list's scroll range (a lazy row off screen has no node). */
+    private fun geo(): String {
+        val out = StringBuilder()
+        runCatching {
+            val tagKey = androidx.compose.ui.semantics.SemanticsProperties.TestTag
+            val rows = compose.onAllNodes(androidx.compose.ui.test.SemanticsMatcher("project tag") { n -> n.config.getOrElseNullable(tagKey) { null }?.startsWith("project") == true }, useUnmergedTree = true)
+                .fetchSemanticsNodes(atLeastOneRootRequired = false)
+            out.append("geometry=").append(rows.joinToString { "${it.config[tagKey]}@${it.boundsInRoot}" })
+            val lists = compose.onAllNodes(androidx.compose.ui.test.hasScrollAction(), useUnmergedTree = true).fetchSemanticsNodes(atLeastOneRootRequired = false)
+            out.append(" ; scrollables=").append(lists.joinToString {
+                val r = it.config.getOrElseNullable(androidx.compose.ui.semantics.SemanticsProperties.VerticalScrollAxisRange) { null }
+                "${it.boundsInRoot} v=${r?.value?.invoke()}/${r?.maxValue?.invoke()}"
+            }).append(" ; ")
+        }.onFailure { out.append("geometry unreadable: ").append(it).append(" ; ") }
+        return out.toString()
+    }
+
+    /**
+     * FIX-P4C diagnosis (CI 958, 965: the model held the other project, the list showed only the open one for 20 s):
+     * Compose's state pump as it stands (its « sent » flag, its dispatcher's posted flags and queues), what the test's
+     * own wait throws, then each way out tried in turn, and whether the other project's row is there after it.
+     */
+    private fun pump(v: Vrai): String {
+        fun field(c: Class<*>, o: Any?, n: String) = runCatching { c.getDeclaredField(n).apply { isAccessible = true }.get(o) }.getOrElse { "?" }
+        fun shown() = runCatching { v.tags(Regex("project_.+")).any { it == "project_autre_robot" } }.getOrElse { false }
+        val out = StringBuilder()
+        runCatching {
+            val gsm = Class.forName("androidx.compose.ui.platform.GlobalSnapshotManager")
+            out.append("sent=").append(field(gsm, null, "sent")).append(", started=").append(field(gsm, null, "started"))
+            val ui = Class.forName("androidx.compose.ui.platform.AndroidUiDispatcher")
+            val main = ((field(ui, null, "Main\$delegate") as Lazy<*>).value as kotlin.coroutines.CoroutineContext)[kotlin.coroutines.ContinuationInterceptor]
+            for (n in listOf("scheduledTrampolineDispatch", "scheduledFrameDispatch", "toRunTrampolined", "toRunOnFrame")) out.append(", ").append(n).append('=').append(field(ui, main, n))
+        }.onFailure { out.append("pump unreadable: ").append(it) }
+        out.append(geo())
+        out.append(", autoAdvance=").append(compose.mainClock.autoAdvance)
+        out.append(", waitForIdle=").append(runCatching { compose.waitForIdle(); "ok" }.getOrElse { it.toString().take(300) })
+        out.append(", after a wait: ").append(shown())
+        compose.runOnUiThread { androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications() }
+        runCatching { compose.waitForIdle() }
+        out.append(", after sendApplyNotifications: ").append(shown())
+        compose.runOnUiThread { com.pocketstudio.app.human.BenchPristine.reviveComposePump() }
+        runCatching { compose.waitForIdle() }
+        out.append(", after the pump revived: ").append(shown())
+        runCatching { compose.mainClock.advanceTimeBy(1_000) }
+        runCatching { compose.waitForIdle() }
+        out.append(", after 1 s of frames: ").append(shown())
+        return out.toString()
+    }
+
     /** Runs the scenario [id] as the robot does (its reset first, its oracle at the end). */
     private fun jouer(v: Vrai, id: String, courtMs: Long = 3_000): String = scenarios(v, courtMs).etapes().first { it.name == id }.work(Long.MAX_VALUE)
 
@@ -228,7 +277,11 @@ open class ScenariosVraisEcransTest {
         val first = v.projet()
         val store = ProjectOpening.projectStore(h.app)
         store.save("autre_robot", h.vm.project.value.copy(name = "Autre"))
-        val text = jouer(v, "quitter_en_jouant", courtMs = 500)
+        val text = try {
+            jouer(v, "quitter_en_jouant", courtMs = 500)
+        } catch (e: IllegalStateException) {
+            throw AssertionError("${e.message} ; pompe : ${pump(v)}", e)
+        }
         assertTrue(text, text.contains("rouvert") && !text.startsWith("non mesuré"))
         assertTrue(v.touched.toString(), "project_autre_robot" in v.touched && "project_${first.id}" in v.touched)
         assertEquals(first.id, h.vm.projectId)

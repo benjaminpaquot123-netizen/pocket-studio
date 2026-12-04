@@ -1621,9 +1621,7 @@ private fun DrawScope.drawPreview(
     val tickW = (stepPx * 0.5f).coerceIn(1.5.dp.toPx(), 3.dp.toPx())
     val tickH = (rowGap * 0.72f).coerceIn(2.dp.toPx(), 12.dp.toPx())
     val bar = (height / 9f).coerceIn(2.dp.toPx(), 5.dp.toPx())
-    var base = -(fromSteps % loop)
-    var guard = 0
-    while (base < partSteps && guard++ < 4096) {
+    for (base in previewPasses(fromSteps, partSteps, loop, left, stepPx, width)) {
         val loopLeft = left + base * stepPx
         // Loops wholly off the screen are skipped.
         if (loopLeft + loop * stepPx >= 0f && loopLeft <= width) {
@@ -1648,8 +1646,17 @@ private fun DrawScope.drawPreview(
             }
             line?.let { drawPath(it, ink.copy(alpha = 0.35f), style = Stroke(1.dp.toPx())) }
         }
-        base += loop
     }
+}
+
+/**
+ * The passes of a [loop] of steps over a part of [partSteps] steps whose clip starts at [left], the track
+ * [fromSteps] into its loop: each pass's first step (negative for the one it carries on into).
+ */
+internal fun previewPasses(fromSteps: Int, partSteps: Int, loop: Int, left: Float, stepPx: Float, width: Float): IntProgression {
+    val start = -(fromSteps % loop)
+    val last = minOf(partSteps - 1, start + 4095 * loop)
+    return IntProgression.fromClosedRange(start, maxOf(last, start - 1), loop)
 }
 
 /**

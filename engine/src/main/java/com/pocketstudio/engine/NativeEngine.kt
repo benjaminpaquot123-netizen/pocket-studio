@@ -573,9 +573,12 @@ object NativeEngine {
 
     /**
      * REV-8: a gesture the queue could not take (stream stalled 100 ms) is counted, never lost
-     * silently: the health journal and the real-use tests read [droppedLiveGestures]. Any thread.
+     * silently: it shows in [droppedLiveGestures] (reports and tests can read it). Any thread.
      */
-    fun noteLiveGesture(taken: Boolean): Boolean = taken
+    fun noteLiveGesture(taken: Boolean): Boolean {
+        if (!taken) droppedLive.incrementAndGet()
+        return taken
+    }
 
     private val droppedLive = java.util.concurrent.atomic.AtomicInteger()
     /** Live gestures (pads, notes, knobs) the engine could not take since the app started. */

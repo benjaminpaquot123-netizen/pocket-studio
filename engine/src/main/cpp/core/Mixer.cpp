@@ -627,6 +627,24 @@ void Mixer::processChunk(const float* const* channels, const float* const* right
             }
             chunkKey_ = keyBuf_.data();
         }
+        // REV-160: a track's key is the track with its layers (a note on a layer alone keys too).
+        const int keyTrack = keyCh_ == trackStrip(0) ? 0 : keyCh_ >= trackStrip(1) && keyCh_ < trackStrip(1) + kLayerTracks - 1 ? keyCh_ - 4 : -1;
+        if (keyTrack >= 0 && keyTrack < kLayerTracks) {
+            for (int k = 0; k < kLayersPerTrack; ++k) {
+                const int ch = layerChannel(keyTrack, k);
+                const float* ll = channels[ch];
+                if (!ll) continue;
+                const float* lr = rights && rights[ch] ? rights[ch] : ll;
+                if (!chunkKey_) {
+                    std::fill(keyBuf_.begin(), keyBuf_.begin() + n, 0.0f);
+                    chunkKey_ = keyBuf_.data();
+                }
+                for (int i = 0; i < n; ++i) {
+                    const float v = 0.5f * (ll[offset + i] + lr[offset + i]);
+                    if (std::isfinite(v)) keyBuf_[static_cast<size_t>(i)] += v;
+                }
+            }
+        }
     }
 
     fedPre_.fill(false);

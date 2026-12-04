@@ -5902,7 +5902,10 @@ void testDrumPanAndStepPitch() {
         render(engine, 6000 * 4, 256);
         engine.post({ps::CommandType::SetDrumStepDetail, 1.0f, ps::DrumKit::Kick, 0 | (64 << 16)});
         engine.post({ps::CommandType::SetTransport, 1.0f, 0});
-        const auto centre = render(engine, 6000, 256);
+        auto centre = render(engine, 6000, 256);
+        // REV-32: the kick still rings from its last hit, so its pan glides over 2 ms (no jump).
+        constexpr int kPanGlide = 2 * 96;
+        centre.erase(centre.begin(), centre.begin() + size_t(kLate + kPanGlide) * kChannels);
         CHECK(std::fabs(energy(centre, 0) / energy(centre, 1) - 1.0) < 0.01);
         // A new SetDrumHit puts the step back to plain (the pad's own pan again).
         engine.post({ps::CommandType::SetDrumHit, 1.0f, ps::DrumKit::Kick, 0});
@@ -5911,7 +5914,7 @@ void testDrumPanAndStepPitch() {
         engine.post({ps::CommandType::SetTransport, 1.0f, 0});
         auto again = render(engine, 6000, 256);
         // (The centred kick still rings in the limiter's look-ahead until the new hit cuts it.)
-        again.erase(again.begin(), again.begin() + size_t(kLate) * kChannels);
+        again.erase(again.begin(), again.begin() + size_t(kLate + kPanGlide) * kChannels);
         CHECK(energy(again, 1) < energy(again, 0) * 1e-6);
     }
     {
@@ -8221,6 +8224,7 @@ void testCommandBudgetPerCallback() {
 #include "l11_tests.inc"
 #include "l12_tests.inc"
 #include "l13_tests.inc"
+#include "l14_tests.inc"
 
 int main(int argc, char** argv) {
     const char* only = nullptr;  // a test's name: run that one alone
@@ -8245,6 +8249,7 @@ int main(int argc, char** argv) {
         PS_L11_TESTS
         PS_L12_TESTS
         PS_L13_TESTS
+        PS_L14_TESTS
         {"spsc_queue", testSpscQueue},
         {"pad_strips", testPadStrips},
         {"spsc_float_ring", testSpscFloatRing},

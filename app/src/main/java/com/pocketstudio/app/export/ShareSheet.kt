@@ -338,7 +338,12 @@ data class ShareSheetUi(
  * the target the file aims at; [lossDb]: what the chain takes off; [wholeSong]: the target is the whole song's (else the
  * Drop's, whose own loudness the sheet does not read: the reason alone is said then). Null: reached, or nothing to say.
  */
-internal fun shareShortLine(lufs: Double?, targetLufs: Double?, lossDb: Double?, wholeSong: Boolean): String? = null
+internal fun shareShortLine(lufs: Double?, targetLufs: Double?, lossDb: Double?, wholeSong: Boolean): String? {
+    if (targetLufs == null || lossDb == null) return null
+    if (wholeSong) return TargetReach.short(targetLufs, lufs, null, lossDb)?.let { TargetReach.words(it, targetLufs) + " " + TargetReach.why() }
+    // The Drop's target: at the Drop's cap (as [TargetReach.short] reads it, 0.5 LU from it), the Drop stays under.
+    return TargetReach.why().takeIf { lossDb >= TargetReach.CAP_DROP - 0.5 }
+}
 
 /**
  * Lot 6, U2: what the file of [p] aims at (its one loudness target), in LUFS; null without a target. Lot CAPTURES-SUITE,

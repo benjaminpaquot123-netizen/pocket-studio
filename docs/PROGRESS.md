@@ -1,6 +1,6 @@
 # Avancement
 
-> **PAQUET CAP ENTRÉ (2026-12-04 07 h 4x)** : CI 932 verte (19 succès) sur 125295f04 (CAPTURES : 523 captures réenregistrées ; 42 restent périmées : écrans suspects, instables, captures sous build/) ; « tenté ». Avant : cm entré. Au travail : CAPTURES-SUITE (eq/captures-suite). Suite : paquet cs, puis file vide.
+**PAQUET CS ENTRÉ (2026-12-04 12 h 1x)** : CI 935 verte (18 succès) sur 55a339b33 (CAPTURES-SUITE : S1, S4, I1, I2, B1, R2 ; BENTEST-V16 : contrôles d'abord puis scénarios jamais joués, v16 envoyée à Benjamin) ; « tenté ». 6 captures encore périmées. Avant : cap entré. Au travail : personne. Suite : S2 (Spaces.kt, barre d'onglets à 200 %) et S3 (fondu TimelineTools) à grouper dans un lot plein ; file vide sinon.
 
 > **PAUSE (2026-11-28 19 h 20, Benjamin : « Mets tout en pause »)** : chantier des sons arrêté, aucune discussion ouverte, rien d'intégré. eq/son-integration (e12457be2) non fusionnée ; sauvegarde 7a46fad10 ; fils ouverts : kicks absents et parasites dans les rendus, acidcore, sons-packs-8 (brouillon), catalogue remis sur sons-packs-6 (75/75 liens OK) et correctif « lien disparu » (keep_published.py) fusionné le 2026-11-28 20 h 35, CI verte. Ne rien relancer sans Benjamin.
 

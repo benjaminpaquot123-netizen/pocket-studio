@@ -12,6 +12,33 @@ object Retest {
     /** The step that must stay last (it ends the run with the screen off). */
     const val DERNIERE = "ecran_eteint"
 
+    /** The checklist's title of the fixes to check (v15 and v16), played first by « Contrôler puis découvrir ». */
+    const val A_CONTROLER = "À contrôler"
+
+    /** Every fix check, v15 then v16. */
+    val CONTROLES: List<String> get() = ScenariosV15.CORRECTIFS + ScenariosV16.CORRECTIFS
+
+    /** The checks of [CONTROLES] among [ids] not yet seen green in the kept run ([feux]: last light per step). */
+    fun aControler(ids: List<String>, feux: Map<String, Feu?>): List<String> = CONTROLES.filter { it in ids && feux[it] != Feu.VERT }
+
+    /** The other steps of [ids] the kept run never played (all of them without a kept run), in their order. */
+    fun jamaisJoues(ids: List<String>, feux: Map<String, Feu?>): List<String> =
+        ids.filter { it !in PREALABLES && it != DERNIERE && it !in CONTROLES && feux[it] == null }
+
+    /**
+     * « Contrôler puis découvrir » (Benjamin, 2026-12-04): the checks not yet seen green, then only the scenarios
+     * never played, the screen-off step last; [choisir] keeps that order. « Tout tester » still plays everything.
+     */
+    fun controlerPuisDecouvrir(ids: List<String>, feux: Map<String, Feu?>): Set<String> =
+        (aControler(ids, feux) + jamaisJoues(ids, feux) + listOf(DERNIERE).filter { it in ids }).toSet()
+
+    /** The home's counter: « À contrôler : n vérifiés, m à revoir · Jamais joués : k ». */
+    fun texteControler(ids: List<String>, feux: Map<String, Feu?>): String {
+        val revoir = aControler(ids, feux).size
+        val verifies = CONTROLES.count { it in ids } - revoir
+        return "À contrôler : $verifies vérifiés, $revoir à revoir · Jamais joués : ${jamaisJoues(ids, feux).size}"
+    }
+
     /**
      * What every subset needs first, run unseen in the checklist: the studio opened in front. Without it a retest
      * started from BenStudio Test's screen drove the studio stopped under it (v6 run, 2026-11-12: five steps failed
@@ -48,11 +75,18 @@ object Retest {
         val vus = avec.map { it.name }.toSet()
         return avec + ScenariosTour10.LISTE.filter { it.id !in vus }.map { s ->
             Etape(s.id, s.label, s.maxMs) { error("contrôle du tour 10 joué hors de sa liste") }
+        }.let { t10 ->
+            // Same for the checks of the fixes since v14 ([ScenariosV15]).
+            val dejaLa = t10.map { it.name }.toSet()
+            t10 + (ScenariosV15.LISTE + ScenariosV16.LISTE).filter { it.id !in dejaLa }.map { s ->
+                Etape(s.id, s.label, s.maxMs) { error("contrôle joué hors de sa liste") }
+            }
         }
     }
 
     /** The checklist's title for [id]. */
     fun groupe(id: String): String = when {
+        id.startsWith("v15_fix_") || id.startsWith("v16_fix_") -> A_CONTROLER
         id.startsWith("t10_fix_") -> CORRECTIFS_T10
         id.startsWith("t10_") -> "Tour 10"
         id in CHARGE -> "Charge"
@@ -78,15 +112,30 @@ object Retest {
     fun texteCorrectifs(feux: Map<String, Feu?>): String =
         correctifs(feux).let { (n, m) -> "Correctifs : $n vérifiés, $m à revoir" }
 
-    /** The groups' order on the checklist. */
-    val GROUPES = listOf(CORRECTIFS_T10, "Tour 10", "Styles", "Charge", "Parties", "Effets", "Live", "Exports", "Guide", "Épreuves du téléphone", "Autres")
+    /** The fixes-since-v14 checks in [feux] (by step): how many are green, how many are not (red, grey, never played). */
+    fun correctifsV15(feux: Map<String, Feu?>): Pair<Int, Int> {
+        val verts = ScenariosV15.CORRECTIFS.count { feux[it] == Feu.VERT }
+        return verts to ScenariosV15.CORRECTIFS.size - verts
+    }
 
-    /** [etapes] reduced to the [PREALABLES] then [choisies], in their order, [DERNIERE] last whatever the order was. */
+    /** The home's line: « Correctifs v15 : n vérifiés, m à revoir ». */
+    fun texteCorrectifsV15(feux: Map<String, Feu?>): String =
+        correctifsV15(feux).let { (n, m) -> "Correctifs v15 : $n vérifiés, $m à revoir" }
+
+    /** The groups' order on the checklist. */
+    val GROUPES = listOf(A_CONTROLER, CORRECTIFS_T10, "Tour 10", "Styles", "Charge", "Parties", "Effets", "Live", "Exports", "Guide", "Épreuves du téléphone", "Autres")
+
+    /**
+     * [etapes] reduced to the [PREALABLES] then [choisies]: the checks of [CONTROLES] first (their order), the others
+     * in their order, [DERNIERE] last whatever the order was.
+     */
     fun choisir(etapes: List<Etape>, choisies: Set<String>): List<Etape> {
         val kept = etapes.filter { it.name in choisies || it.name in PREALABLES }
         val first = kept.filter { it.name in PREALABLES }
-        val rest = kept - first.toSet()
-        return first + rest.filter { it.name != DERNIERE } + rest.filter { it.name == DERNIERE }
+        val rest = kept.filter { it.name !in PREALABLES }
+        val parNom = rest.associateBy { it.name }
+        val controles = CONTROLES.mapNotNull { parNom[it] }
+        return first + controles + rest.filter { it.name != DERNIERE && it.name !in CONTROLES } + rest.filter { it.name == DERNIERE }
     }
 
     /** How many steps Benjamin chose in [etapes] (the [PREALABLES] are not his). */

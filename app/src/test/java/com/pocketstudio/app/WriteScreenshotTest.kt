@@ -1,6 +1,7 @@
 package com.pocketstudio.app
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.Modifier
@@ -72,17 +73,27 @@ open class WriteScreenshotTest : ScreenshotTest() {
         ).sanitized()
     }
 
-    /** Morceau: the song card with « Accords du morceau » under its clock. */
+    /**
+     * Morceau: the song card with « Accords du morceau ». Lot CAPTURES-SUITE, S1: the clock and the chords' strip sit
+     * above the parts A/B/C (in view at 130 %).
+     */
     @Test
-    fun songChordsStrip() = shoot("song_chords_strip") {
-        val p = song()
-        com.pocketstudio.app.session.SessionScreen(
-            com.pocketstudio.app.session.SessionScreenUi(
-                scenes = List(Scene.MAX) { p.scenes.getOrNull(it) }, current = 0, pending = null, song = p.song, songIndex = -1, playing = false,
-                tempoBpm = 122.0, chords = com.pocketstudio.app.session.songChordsStrip(p, SettingsStore.state.value.englishNotes),
-            ),
-            com.pocketstudio.app.session.SessionActions(),
-        )
+    fun songChordsStrip() {
+        shoot("song_chords_strip") {
+            val p = song()
+            com.pocketstudio.app.session.SessionScreen(
+                com.pocketstudio.app.session.SessionScreenUi(
+                    scenes = List(Scene.MAX) { p.scenes.getOrNull(it) }, current = 0, pending = null, song = p.song, songIndex = -1, playing = false,
+                    tempoBpm = 122.0, chords = com.pocketstudio.app.session.songChordsStrip(p, SettingsStore.state.value.englishNotes),
+                ),
+                com.pocketstudio.app.session.SessionActions(),
+            )
+        }
+        compose.waitForIdle()
+        fun top(tag: String) = compose.onNodeWithTag(tag, useUnmergedTree = true).fetchSemanticsNode().boundsInRoot.top
+        val firstPart = top("part_open_0")
+        org.junit.Assert.assertTrue("the clock above the parts", top("song_clock") < firstPart)
+        org.junit.Assert.assertTrue("the chords' strip above the parts", top("song_chords") < firstPart)
     }
 
     /** « Accords du morceau »: a progression being heard (« Appliquer » lit), each part's chords, the tracks that follow. */

@@ -1793,9 +1793,10 @@ internal fun AllPadsGrid(project: Project, bar: Int, currentStep: Int, actions: 
 private const val PAD_NAME_MIN_SCALE = 0.5f
 
 /**
- * A card's head with a chip at its end, side by side while the head holds on one line beside the chip; else the chip
- * goes under the head (tour 9, seen at 130 and 200 %: « Tous les pads » kept its width and squeezed « Pas : Kick »
- * into a column of one word per line).
+ * A card's head with a chip at its end, side by side while the head holds beside the chip on two lines at most with
+ * no word broken; else the chip goes under the head (tour 9, seen at 130 and 200 %: « Tous les pads » kept its width
+ * and squeezed « Pas : Kick » into a column of one word per line). Lot CAPTURES-SUITE, S4: a head of two lines keeps
+ * the chip beside it, so the card does not grow by a line and push « Décalage / Effacer » half under the Guide bar.
  */
 @Composable
 private fun HeadBesideChip(head: @Composable () -> Unit, chip: @Composable () -> Unit) {
@@ -1804,7 +1805,12 @@ private fun HeadBesideChip(head: @Composable () -> Unit, chip: @Composable () ->
         val loose = constraints.copy(minWidth = 0, minHeight = 0)
         val chipPlaced = chips.first().measure(loose)
         val headMeasurable = heads.first()
-        val beside = headMeasurable.maxIntrinsicWidth(androidx.compose.ui.unit.Constraints.Infinity) + gap + chipPlaced.width <= constraints.maxWidth
+        val inf = androidx.compose.ui.unit.Constraints.Infinity
+        val avail = constraints.maxWidth - gap - chipPlaced.width
+        val oneLine = headMeasurable.maxIntrinsicWidth(inf) <= avail
+        val twoLinesWhole = avail > 0 && headMeasurable.minIntrinsicWidth(inf) <= avail &&
+            headMeasurable.maxIntrinsicHeight(avail) <= 2 * headMeasurable.maxIntrinsicHeight(inf) + 1
+        val beside = oneLine || twoLinesWhole
         if (beside) {
             val headPlaced = headMeasurable.measure(loose.copy(minWidth = constraints.maxWidth - gap - chipPlaced.width, maxWidth = constraints.maxWidth - gap - chipPlaced.width))
             val height = maxOf(headPlaced.height, chipPlaced.height)

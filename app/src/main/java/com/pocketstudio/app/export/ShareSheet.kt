@@ -330,8 +330,11 @@ data class ShareSheetUi(
     val done: String? = null,
 )
 
-/** Lot 6, U2: what the file of [p] aims at (its one loudness target), in LUFS; null without a target. */
-fun shareExportLufs(p: Project): Double? = LoudnessTargets.of(p)?.toDouble()
+/**
+ * Lot 6, U2: what the file of [p] aims at (its one loudness target), in LUFS; null without a target. Lot CAPTURES-SUITE,
+ * R2: an unstyled project in a course of [courseStyle] aims at that style's target, as its export does.
+ */
+fun shareExportLufs(p: Project, courseStyle: String? = null): Double? = LoudnessTargets.of(p, courseStyle)?.toDouble()
 
 class ShareSheetActions(
     val setName: (String) -> Unit = {},
@@ -968,16 +971,18 @@ fun ShareSheetRoute(
     // T5-8MES: the length Mix shows and sends (the default loop until one is picked), not a second count of its own.
     val loopBars = export.bars
     val levels = shareLevels(project, loudness, hard)
+    // Lot CAPTURES-SUITE, R2: in a course (the tuto drill), the target said is the course style's, the one exported.
+    val courseStyle = rhythmVm.courseStyleForTest
     val checks = remember(project, levels, loopBars) { shareChecks(project, com.pocketstudio.app.ui.mixerStrips(project), levels, loopBars) }
     val ui = (
         ShareSheetUi(
             name = name, seconds = shareSeconds(project, loopBars), parts = project.song.map { it.scene }.distinct().size, rows = project.song.size,
             renameProject = renameOn, checks = checks, projectName = project.name, rightsProject = project,
             format = prefs.format, playing = transport.playing, running = export.running, canLower = levels.canLower, lufs = levels.lufs,
-            truePeakDb = levels.truePeakDb, lossDb = levels.lossDb, exportLufs = shareExportLufs(project),
+            truePeakDb = levels.truePeakDb, lossDb = levels.lossDb, exportLufs = shareExportLufs(project, courseStyle),
             // Tour 6, seat A c (E1): the target is offered in the Mode simple too (plain words, SimpleTargetPicker), so
             // a « streaming » or a « club » file is two touches away without slipping into Pro.
-            target = com.pocketstudio.app.mixer.TargetPick.of(project),
+            target = com.pocketstudio.app.mixer.TargetPick.of(project, courseStyle),
             loop = if (project.song.isEmpty()) LoopPick.of(export.bars, export.sceneBars, export.audioBars) else null,
             done = export.files.takeIf { !export.running && export.error == null && it.isNotEmpty() }
                 ?.let { files -> exportDoneText(files.map { it.name }, export.savedInMusic) },

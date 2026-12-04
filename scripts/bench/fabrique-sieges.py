@@ -8,7 +8,7 @@ The promise field lists catalogue ids and free promises: « P093 ; P094 ; libre:
 most). An id is taken from docs/audits/ultra/promesses-catalogue.tsv (its text, as the screen writes it); a free one
 gets the id « tN-<lot><seat>-k ». The same id twice in one seat is refused. Writes <round>/lot<X>/<s>/start.txt,
 <round>/briefs/<X><s>.txt and <round>/sieges.tsv (with the resolved ids). Standard library only (round 5's fabrique.py,
-kept in the scratchpad until now, made general)."""
+kept in the scratchpad until now, made general). A round of several seats needs two languages at least."""
 import json
 import os
 import re
@@ -84,6 +84,10 @@ def main(argv):
     cat = catalogue()
     rows = [l.rstrip("\n").split("\t") for l in open(os.path.join(t, "sieges-proposes.tsv"), encoding="utf-8")
             if l.strip() and not l.startswith(("#", "lot\t"))]
+    # ULTRA-P0-A: a round of several seats all in one language never tries the app's other languages: refused.
+    langs = {(r + [""] * 3)[2].strip() for r in rows}
+    if len(rows) > 1 and len(langs) == 1:
+        raise SystemExit(f"{len(rows)} sièges, tous en langue « {langs.pop()} » : au moins deux langues par tour (colonne lang de sieges-proposes.tsv)")
     os.makedirs(os.path.join(t, "briefs"), exist_ok=True)
     out = []
     for r in rows:

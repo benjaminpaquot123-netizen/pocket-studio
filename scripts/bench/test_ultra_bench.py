@@ -644,7 +644,7 @@ def niveaux_levels(d):
     write(os.path.join(tour, "sieges-proposes.tsv"),
           "A\ta\tfr\tphone\t100\tpro\t-\tboucle-imposee\t80\tPro\tP006\t4\n"
           "A\tb\tfr\tphone\t100\tsimple\t-\tlibre\t40\tCurieux\tP006\n"
-          "A\tc\tfr\tphone\t100\tsimple\t-\tlibre\t40\tCurieux\tP006\tX\n")
+          "A\tc\ten\tphone\t100\tsimple\t-\tlibre\t40\tCurieux\tP006\tX\n")
     run(fab, tour)
     check("niveau=4" in open(os.path.join(tour, "lotA", "a", "start.txt"), encoding="utf-8").read(), "start.txt carries the level")
     check(os.path.isfile(os.path.join(tour, "lotA", "a", "boucle.json")), "the imposed loop's sheet is in the seat")

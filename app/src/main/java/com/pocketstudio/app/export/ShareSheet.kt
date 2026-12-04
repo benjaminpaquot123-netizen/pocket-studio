@@ -984,8 +984,7 @@ fun ShareSheetRoute(
             // a « streaming » or a « club » file is two touches away without slipping into Pro.
             target = com.pocketstudio.app.mixer.TargetPick.of(project, courseStyle),
             loop = if (project.song.isEmpty()) LoopPick.of(export.bars, export.sceneBars, export.audioBars) else null,
-            done = export.files.takeIf { !export.running && export.error == null && it.isNotEmpty() }
-                ?.let { files -> exportDoneText(files.map { it.name }, export.savedInMusic) },
+            done = shareDoneLine(export, project),
         )
     )
     val actions = (
@@ -1034,3 +1033,8 @@ fun ShareSheetRoute(
     )
     if (page) ShareSheetContent(ui, actions, page = true, simple = simple) else ShareSheet(ui, actions, simple)
 }
+
+/** The sheet's end line: what the last export made and where it is (null while none is done). */
+internal fun shareDoneLine(export: com.pocketstudio.app.rhythm.ExportUi, project: Project): String? =
+    export.files.takeIf { !export.running && export.error == null && it.isNotEmpty() }
+        ?.let { files -> exportDoneText(files.map { it.name }, export.savedInMusic) }

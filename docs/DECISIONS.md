@@ -1806,3 +1806,4 @@
 - 2026-12-04 : coût TOUR 14 TUTOS 44,53 $ (> 2 $, très au-dessus) : sièges IA de tous niveaux sur tous les tutos. Prochain tour tuto : robot complet + 3 sièges au plus, un chapitre ciblé chacun. Retour arrière : tour complet seulement sur demande de Benjamin.
 - 2026-12-04 : MISC-23 contre G15 : on garde G15 (Recette visible en Simple) ; MISC-23 vérifie la liste voulue de la page Plus en Simple (lot L07). Raison : G15 décidé le 2026-11-11, MISC-23 mesurait mal. Retour arrière : retirer Recette de AppSpaces.simplePlusEntries.
 - 2026-12-04 : coût RETOUR-V18 6,13 $ (> 2 $) ; taille gardée. Rapports v16/v18 jamais dans l'intégration (paquet rv18 par cherry-pick).
+- 2026-12-04 : coût ECRANS-RESTES 8,34 $ (> 2 $) ; taille gardée. RV-BACK (Retour des feuilles) rangé dans L17 plutôt qu'un lot RETOUR-2 : même fichiers (ui-components, AppRoot). Retour arrière : lot à part.

@@ -97,3 +97,11 @@ Relecture neuve (sous-agent, 20 paires) : OK, ses 2 remarques de chevauchement p
 | I2 | fait | Tour7Guide2LookTest ne passe plus par `HumanTester.shot` (qui force l'écriture) : capture Roborazzi normale (enregistrée au record, comparée au compare), morceau arrêté avant la photo, tête de lecture immobile. |
 | B1 | fait | Tour9L4CapturesTest, Tour9L15CapturesTest, Tour9L5bTutoCapturesTest écrivent sous `app/screenshots/tour9-L4`, `tour9-L15`, `tour9-L5b` (35 références commitées) au lieu de `build/` : une CI neuve les compare au lieu de les compter « ajoutées ». Choix du circuit normal plutôt qu'une exclusion : ces écrans (rythme 360 dp, panneau du tuto en 6 langues) méritent d'être comparés. Chaque classe vérifie que ses références existent. |
 | R2 | fait | Feuille de partage d'un projet du tuto en parcours drill : la cible dite est −8,5 (celle de l'export), plus −9. `shareExportLufs(project, courseStyle)` lit le style du parcours (`RhythmViewModel.courseStyleForTest` en test). Test : export/CapturesSuiteR2ShareTargetTest. |
+
+**Relecture neuve (CAPTURES-SUITE)** : rien de grave. Points mineurs laissés :
+- La bande des accords compte des groupes et non des parties (« et %d autres parties », `take(6)`) : le texte vit dans `SongChords.kt`, hors liste.
+- Le titre d'une ligne fusionnée n'a pas de `maxLines` : il peut prendre trois lignes (capture nav/alone_tracks).
+- `RhythmViewModel.courseStyleForTest` sert aussi en production et n'est pas un état Compose (fichier hors liste).
+- La garde « deux lignes » de `HeadBesideChip` suppose un simple Text en en-tête.
+- Tour9L4 ne prouve pas que l'en-tête passe bien sur deux lignes ; R2 ne remet pas `setCourseStyle(null)` dans un `finally` ; les tests `referencesAreKept` vérifient seulement la présence des fichiers ; un import mal rangé dans WriteScreenshotTest.
+- Captures en retard sur la base, laissées telles quelles (hors de mes écrans) : `tour10-L4/f105_tuto_200` (l'écran de S2 à 200 %) et `nav/land_guide_plan` (barre latérale « ⋮ », « Volume »). Petit bruit au compare (au plus 5 niveaux, 0 pixel au-delà de 8) sur `tour9_l6_*_scene_menu_rename` et `tour7/guide2_plus_pro_*`.

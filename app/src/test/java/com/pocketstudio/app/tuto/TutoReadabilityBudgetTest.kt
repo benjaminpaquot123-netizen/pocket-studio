@@ -9,6 +9,7 @@ import com.pocketstudio.model.tuto.TutoCourse
 import com.pocketstudio.model.tuto.TutoLevel
 import com.pocketstudio.model.tuto.TutoStep
 import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
@@ -59,6 +60,8 @@ class TutoReadabilityBudgetTest {
         assertTrue("${fresh.size} Facile consignes out of the panel's budget (style/step lang state scale width lines/budget):\n" +
             fresh.take(60).joinToString("\n"), fresh.isEmpty())
         assertTrue("${known.size} exceptions: the list only shrinks (frozen at $FACILE_FROZEN)", known.size <= FACILE_FROZEN)
+        // REV-255: the cap is the count itself, so a deleted exception cannot be put back under a loose cap.
+        assertEquals("${known.size} exceptions: lower FACILE_FROZEN to the count", FACILE_FROZEN, known.size)
     }
 
     /** Tour 8, garde-fous: an exception whose consigne now fits (shortened, or gone) makes this red with its name. */

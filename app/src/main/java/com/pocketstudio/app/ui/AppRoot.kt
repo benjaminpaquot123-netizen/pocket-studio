@@ -1826,18 +1826,17 @@ fun AppRoot() {
             SettingsStore.update(context) { it.copy(simpleMode = rec) }
         }
     }
-    var modeSeen by remember { mutableStateOf<Boolean?>(null) }
-    LaunchedEffect(simple) {
-        val before = modeSeen
-        modeSeen = simple
-        if (before == null || before == simple || startingNew || CurrentProject.isNone(rhythmVm.projectId)) return@LaunchedEffect
-        com.pocketstudio.app.settings.ProjectModes.set(context, rhythmVm.projectId, simple)
+    // REV-199: the open project keeps only a mode chosen on its own screens (the chip, Réglages, « Autres exports »),
+    // never any change of the mode shown: a start's choice landing before its new project opens raced `follow` and
+    // was written into the project still open.
+    val keepModeHere: (Boolean) -> Unit = { v ->
+        if (!startingNew && !CurrentProject.isNone(rhythmVm.projectId)) com.pocketstudio.app.settings.ProjectModes.set(context, rhythmVm.projectId, v)
     }
     // The top bar's mode chip: the change of mode, with what it changes.
     var modeSwitchOpen by rememberSaveable { mutableStateOf(false) }
     if (modeSwitchOpen) {
         com.pocketstudio.app.ui.ModeSwitchDialog(
-            simple, choose = { v -> com.pocketstudio.app.settings.ProjectModes.choose(context, v) }, close = { modeSwitchOpen = false },
+            simple, choose = { v -> com.pocketstudio.app.settings.ProjectModes.choose(context, v); keepModeHere(v) }, close = { modeSwitchOpen = false },
         )
     }
     // G3: a track's sheet; its layers and its sound open over it (the sheet waits underneath).
@@ -1870,7 +1869,7 @@ fun AppRoot() {
             // exports » says it goes to the full mode, and does.
             toMixer = if (simple) null else ({ tab = AppTab.Mixeur; mixerFocus = com.pocketstudio.app.mixer.Where.Master }),
             otherExports = {
-                if (simple) SettingsStore.update(context) { it.copy(simpleMode = false) }
+                if (simple) { SettingsStore.update(context) { it.copy(simpleMode = false) }; keepModeHere(false) }
                 // Tour 6, seat A c (gesture 13): Pro's files keep the format chosen here (M4A), never WAV by themselves.
                 carryShareFormat()
                 go(AppTab.Mixeur)
@@ -2227,6 +2226,7 @@ fun AppRoot() {
                     u, goTo = { tuto.goTo(it); tutoChapters = false },
                     setLevel = { level ->
                         SettingsStore.update(context) { it.copy(simpleMode = level == com.pocketstudio.model.tuto.TutoLevel.Facile) }
+                        keepModeHere(level == com.pocketstudio.model.tuto.TutoLevel.Facile)
                         tuto.setLevel(level)
                     },
                     quit = { tuto.quit(); tutoChapters = false }, close = { tutoChapters = false },
@@ -3999,7 +3999,7 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
                                     settings,
                                     AppInfo.versionLabel,
                                     SettingsActions(
-                                        update = { t -> SettingsStore.update(context, t) },
+                                        update = { t -> val was = SettingsStore.state.value.simpleMode; SettingsStore.update(context, t); SettingsStore.state.value.simpleMode.let { if (it != was) keepModeHere(it) } },
                                         // The default settings also open every folded card (a beginner may not find a fold again).
                                         reset = {
                                             SettingsStore.reset(context)
@@ -4097,7 +4097,7 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
                                 toStructure = { go(AppTab.Morceau) },
                                 // Audit final (01 M6, 05, 08): no « Voir dans Mix » (it left the Mode simple without a word).
                                 toMixer = null,
-                                otherExports = { SettingsStore.update(context) { it.copy(simpleMode = false) }; carryShareFormat(); go(AppTab.Mixeur); mixerFocus = com.pocketstudio.app.mixer.Where.Export },
+                                otherExports = { SettingsStore.update(context) { it.copy(simpleMode = false) }; keepModeHere(false); carryShareFormat(); go(AppTab.Mixeur); mixerFocus = com.pocketstudio.app.mixer.Where.Export },
                                 video = { showVideo = true },
                                 page = true,
                                 sendProject = zipSender::sendOpen,

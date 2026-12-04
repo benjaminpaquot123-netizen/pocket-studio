@@ -44,7 +44,7 @@ class V16BenTestTest {
     @Test
     fun withoutAKeptRunTheChecksComeFirstThenEverythingElseTheScreenOffLast() {
         val choix = Retest.controlerPuisDecouvrir(ids, emptyMap())
-        val joue = Retest.choisir(all, choix).map { it.name }
+        val joue = Robot.subset(all, Robot.TOUT, choix).map { it.name }
         val reste = ids.filter { it !in controles && it != Retest.DERNIERE }
         assertEquals(listOf("ouverture") + controles + reste + Retest.DERNIERE, joue)
     }
@@ -55,7 +55,7 @@ class V16BenTestTest {
         val rouge = ids.first { it !in controles && it !in neufs && it != Retest.DERNIERE }
         val feux = ids.filter { it !in neufs && !it.startsWith("v16_") }.associateWith { Feu.VERT } +
             mapOf(rouge to Feu.ROUGE, ScenariosV15.CORRECTIFS[1] to Feu.GRIS, ScenariosV15.CORRECTIFS[2] to Feu.ROUGE, ScenariosV16.CORRECTIFS[0] to Feu.ROUGE)
-        val joue = Retest.choisir(all, Retest.controlerPuisDecouvrir(ids, feux)).map { it.name }
+        val joue = Robot.subset(all, Robot.TOUT, Retest.controlerPuisDecouvrir(ids, feux)).map { it.name }
         val aControler = listOf(ScenariosV15.CORRECTIFS[1], ScenariosV15.CORRECTIFS[2]) + ScenariosV16.CORRECTIFS
         assertEquals(listOf("ouverture") + aControler + neufs + Retest.DERNIERE, joue)
         // The home says it before the touch.

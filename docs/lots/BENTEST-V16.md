@@ -68,3 +68,10 @@ Les scénarios déjà joués (verts ou non) ne sont pas rejoués par ce bouton. 
 | FIX-CM | COMPO-MODELE | œil de Benjamin : « Voir les bouts (N) » / « Cacher les bouts (N) » ; « ? » d'aide dans Le morceau. Tests du parcours : sans geste |
 | FIX-CM2 | COMPO-MODELE | œil de Benjamin : en indonésien, « Kurang/Tambah satu birama » sur + et − |
 | CAPTURES | CAPTURES | sans geste : captures de référence |
+
+## Relecture neuve (points restants)
+
+- Les contrôles C1, C5, C11 et FIX-TE2 visent la partie 0 ou 1 du morceau ouvert ; si elle est repliée dans un
+  groupe de bouts, le contrôle sort rouge sans que le correctif soit en cause (à regarder avant de conclure).
+  C4 sort rouge si le morceau n'a aucun groupe de bouts.
+- La liste « Retester les corrections » joue aussi les contrôles en premier (même ordre que le bouton principal).

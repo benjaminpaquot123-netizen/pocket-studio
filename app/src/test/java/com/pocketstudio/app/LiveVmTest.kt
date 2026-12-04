@@ -2,6 +2,7 @@ package com.pocketstudio.app
 
 import android.app.Application
 import androidx.test.core.app.ApplicationProvider
+import com.pocketstudio.app.rhythm.ClosingSaves
 import com.pocketstudio.app.rhythm.RhythmViewModel
 import com.pocketstudio.app.live.TakeUi
 import com.pocketstudio.model.AutoTarget
@@ -504,6 +505,9 @@ class LiveVmTest {
         journals.beforeMove = { Thread.sleep(3500) }
         val again = try {
             owner.clear()  // onCleared, Recording
+            // The test waits for what a slow machine may take, not the app's 3 s: the journal, then the closing saves.
+            assertTrue("the journal written", journals.awaitIdle(30_000))
+            ClosingSaves.awaitIdleBlocking(30_000)
             screens.open { RhythmViewModel(app) }
         } finally {
             journals.beforeMove = null

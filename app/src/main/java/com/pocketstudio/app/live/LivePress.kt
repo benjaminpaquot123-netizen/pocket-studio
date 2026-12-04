@@ -95,3 +95,16 @@ internal fun Modifier.launchOnPress(
         if (hold != null) customActions = listOf(CustomAccessibilityAction(holdLabel) { onHold?.invoke(); true })
     }
 }
+
+/**
+ * REV-130 (two fingers on one Live column): the grid's presses in order, so that a finger sliding
+ * away takes back only its own launch. Each button ([button]: one gesture at a time) presses [key]
+ * (a column's key, null for a row or « ■ Tout », which reach every column).
+ */
+internal class PressLedger {
+    /** Pass a press on; true when it launched (what the grid's press returned). */
+    fun press(button: String, key: String?, launch: () -> Boolean): Boolean = launch()
+
+    /** The finger on [button] slid on: [take] takes its launch back. */
+    fun retract(button: String, key: String?, take: () -> Unit) = take()
+}

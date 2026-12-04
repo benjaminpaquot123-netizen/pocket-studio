@@ -23,3 +23,14 @@ regardé en paires avant (git HEAD) / après (nouvel enregistrement), images ent
 | sizes/* | 7 | compact_cut_structure | durées des bouts non choisis grisées |
 | tour9_* (racine), tour9/*, tour9-L8/* | 14 | l5a_ready_pro_100, l6_360dp_200pc_ar_structure_after_adds, l6_411dp_scene_menu_rename, d06_dotted_notes_simple_fr_200, share_ar | barre du haut compacte (« Mon morceau » à côté du dossier), puce « Simple » orange, puce « Son » dans la rangée des pistes, partage arabe : une ligne de moins |
 | tour10-L4/* | 2 | f107_saved_130 | « 120 BPM » sur deux lignes, « Intro mes. 1/8 » (ee1d210f : la barre garde « mes. ») |
+| cut_screen*, library_*, lying/*, learn_* (racine) | 10 | cut_screen, library_shelves, take_sheet_ui130, learn_midi_hint | « projet » → « morceau » (fiche de prise), espacements des rayons, panneau des potards remonté ; durées des bouts non choisis grisées |
+| partage/tabA11_* | 5 | tabA11_130_ready_song | message de fin qui dit le fichier et son dossier (C9) |
+| tablet/* (lot 3) | 27 | rhythm, guide_card | « Tous les pads » sur sa ligne, « Volume » sans nom de piste, barre du haut compacte |
+| tour6/* | 3 | shell_guide_panel_end_pro_100 | différence de quelques pixels (« Suivre » coupé pareil avant/après) |
+| scale130/fr_* (lot 3) | 6 | fr_song_chords_strip, fr_drum_poly_chance | voir SUSPECT pour fr_song_chords_strip ; les autres : mêmes causes que les écrans d'origine |
+
+## K3 : SUSPECT, non enregistrés (un lot à part)
+
+| Capture | Ce qu'on voit |
+|---|---|
+| scale130/fr_song_chords_strip.png | Le test (WriteScreenshotTest.songChordsStrip) montre « la carte du morceau avec « Accords du morceau » sous son horloge ». Après : ni « Accords du morceau », ni « 20 mesures · 0:39 » ; seules les parties A/B/C. Le bandeau, sujet de la capture, a disparu. (La version nl l'avait déjà perdu avant ce lot.) |

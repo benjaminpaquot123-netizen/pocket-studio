@@ -95,6 +95,10 @@ jobs:
           # LOT-BANC-COMPO-1: a bench run without -Pbench.render exports the song through ps_render, not a test tone.
           if 'it.systemProperty("ps.bench.render", benchRenderBinary' not in open('app/build.gradle.kts').read():
               bad.append('LOT-BANC-COMPO-1: a bench without -Pbench.render still exports a test tone')
+          # LOT-AUDIT-3-5: the audit's emulator steps (stage 3 « 4b ») run in CI, every night, not only by hand.
+          nightly = yaml.safe_load(open('.github/workflows/nightly.yml'))
+          if not any('scripts/audit-emulator.sh' in str(j) for j in nightly['jobs'].values()):
+              bad.append('LOT-AUDIT-3-5: no CI job runs scripts/audit-emulator.sh (stage 3 emulator steps)')
           for b in bad: print('::error::' + b)
           sys.exit(1 if bad else 0)
           PY

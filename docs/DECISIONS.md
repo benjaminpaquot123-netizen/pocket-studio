@@ -1806,3 +1806,11 @@
 - 2026-12-04 : coût TOUR 14 TUTOS 44,53 $ (> 2 $, très au-dessus) : sièges IA de tous niveaux sur tous les tutos. Prochain tour tuto : robot complet + 3 sièges au plus, un chapitre ciblé chacun. Retour arrière : tour complet seulement sur demande de Benjamin.
 - 2026-12-04 : MISC-23 contre G15 : on garde G15 (Recette visible en Simple) ; MISC-23 vérifie la liste voulue de la page Plus en Simple (lot L07). Raison : G15 décidé le 2026-11-11, MISC-23 mesurait mal. Retour arrière : retirer Recette de AppSpaces.simplePlusEntries.
 - 2026-12-04 : coût RETOUR-V18 6,13 $ (> 2 $) ; taille gardée. Rapports v16/v18 jamais dans l'intégration (paquet rv18 par cherry-pick).
+- 2026-12-04 : coût ECRANS-RESTES 8,34 $ (> 2 $) ; taille gardée. RV-BACK (Retour des feuilles) rangé dans L17 plutôt qu'un lot RETOUR-2 : même fichiers (ui-components, AppRoot). Retour arrière : lot à part.
+- 2026-12-04 : coût SON-DNB 9,97 $ (> 2 $) ; taille gardée (lot son avec rendus en direct). Retour arrière : lots son plus petits.
+- 2026-12-04 : coût L22 PADS LIVE 6,59 $ (> 2 $) ; taille gardée (lots de 8 à 15 défauts). Retour arrière : lots plus petits.
+- 2026-12-04 : REV-42 (envois pads pré-groupe) et REV-45 (crêtes du limiteur) laissés tels quels : les corriger changerait le son des morceaux existants ; garde ajoutée par L10. Retour arrière : option de mix nouvelle version pour les nouveaux projets. Coût L10 9,72 $ (> 2 $) ; taille gardée (lot moteur avec live-bench).
+- 2026-12-04 : coût L04 BANC-HUMAIN 14,49 $ (> 2 $) : lots banc suivants plus courts (8 défauts au plus). Paquet hb attend un 2e lot avant sa CI (runners saturés, 5 CI en file). Retour arrière : lancer sa CI seule.
+- 2026-12-04 : coût L01 TESTS-CREUX 10,59 $ (> 2 $) : taille gardée (lots déjà découpés par zone). Retour arrière : aucun.
+- 2026-12-04 : paquet hb, réparation faite par le chef lui-même (3 lignes KNOWN_SKIPS, 40eace8cb) plutôt qu'une discussion neuve : les deux lots sont archivés, une ouverture coûte plus que le correctif. Retour arrière : revert de 40eace8cb.
+- 2026-12-04 : EN-COURS coupé au jour en cours (5e535327b, discussion quota de Benjamin) : la veille part en archive chaque matin. CI : un paquet ne part qu'avec une tête figée, 3 paquets en contrôle au plus à la fois (file GitHub saturée). Retour arrière : revert du commit.

@@ -79,6 +79,8 @@ object CurrentProject {
         if (id == get(context)) return null
         val made = prefs.getString(STARTER, null)
         prefs.edit().remove(STARTER_ID).remove(STARTER).commit()
+        // REV-229 (m2): no project open after the rescue, which said « gardé tel quel »: kept, as said.
+        if (isNone(get(context))) return null
         val now = runCatching { load(id) }.getOrNull() ?: return null
         if (made == null || com.pocketstudio.model.ProjectJson.encode(now) != made) return null
         // Relecture tour 2: work not in project.json yet (a take written but not yet on its track, in takes/ and samples/;

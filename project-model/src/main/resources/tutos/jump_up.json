@@ -557,7 +557,7 @@
           "text": "À toi : dans Mix, touche le nom de la piste « Accords », puis dans « Réverbe et écho », monte « Envoi réverbe ». Fais pareil sur la tranche du pad « Caisse ».",
           "check": "send:0",
           "spot": "mixer.strip",
-          "target": "pad",
+          "target": "pad,snare",
           "listen": "fx:reverb"
         },
         {

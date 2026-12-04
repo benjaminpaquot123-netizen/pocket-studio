@@ -693,8 +693,8 @@ object TutoChecks {
      */
     fun sendChannels(p: Project, bus: Int, step: TutoStep? = null): List<Int> {
         val roles = step?.target?.split(',')?.map { it.trim() }?.filter { it.isNotEmpty() }.orEmpty()
-        // Any target but the jump up's own reverb (« pad »: its chords and its snare) names the strips (the echo on the bass alone).
-        if (roles.isNotEmpty() && !(bus == 0 && roles == listOf("pad"))) return roles.mapNotNull { r -> stripOf(p, r) }
+        // A target names the strips the text names (« pad,snare »: the chords and the snare; « pad »: the Accords alone, T14 N1).
+        if (roles.isNotEmpty()) return roles.mapNotNull { r -> stripOf(p, r) }
         return if (bus == 0) listOfNotNull(trackFor(p, "pad")?.let(InstrumentTrack::mixerChannel), Mixer.FIRST_PAD + laneOf("snare"))
         else listOfNotNull(trackFor(p, "lead")?.let(InstrumentTrack::mixerChannel))
     }

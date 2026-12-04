@@ -1306,7 +1306,33 @@ object TutoChecks {
         val bass = trackFor(p, "bass") ?: return null
         val notes = p.track(bass).notes.takeIf { it.notes.isNotEmpty() } ?: return null
         val (q, id) = p.instrumentTracks.firstOrNull { it.id != bass && roleOf(p, it.id) == "sub" }?.let { p to it.id } ?: partTrack(p, "sub", target) ?: return null
-        return q.withTrack(q.track(id).copy(name = "Sub", notes = q.track(id).notes.withSteps(notes.steps).copy(notes = subOf(notes.notes))))
+        val made = q.withTrack(q.track(id).copy(name = "Sub", notes = q.track(id).notes.withSteps(notes.steps).copy(notes = subOf(notes.notes))))
+        return withBassLowCut(made, bass)
+    }
+
+    /** The « Coupe-bas » of the EQ paramétrique the tuto puts on the Basse over its Sub: about 100 Hz (20 Hz x 25^v). */
+    internal const val SUB_LOW_CUT = 0.5f
+
+    /**
+     * L33 (REV-198): the Basse over the Sub loses its own lows, as the assistant does, so that the two never pile up:
+     * the low cut of an EQ paramétrique (not a filter, which a curve step would sweep), in a free slot that leaves
+     * one for the Pompe, or the strip's own EQ paramétrique when it has no low cut; [p] unchanged otherwise.
+     */
+    private fun withBassLowCut(p: Project, bass: Int): Project {
+        val ch = InstrumentTrack.mixerChannel(bass)
+        val inserts = p.mixer.channels.getOrNull(ch)?.inserts ?: return p
+        val eq = inserts.indexOfFirst { it.effect == EffectType.PARAM_EQ }
+        val edited = when {
+            eq >= 0 -> inserts[eq].takeIf { it.params.getOrElse(3) { 0f } < 0.01f }?.let { i ->
+                inserts.toMutableList().also { it[eq] = i.copy(params = i.params.toMutableList().also { l -> while (l.size < 4) l += 0f; l[3] = SUB_LOW_CUT }) }
+            }
+            inserts.count { it.effect == EffectType.NONE } >= 2 -> inserts.toMutableList().also {
+                it[inserts.indexOfFirst { i -> i.effect == EffectType.NONE }] =
+                    Insert(EffectType.PARAM_EQ.ordinal, EffectType.PARAM_EQ.defaults.toMutableList().also { l -> l[3] = SUB_LOW_CUT })
+            }
+            else -> null
+        } ?: return p
+        return withChannels(p, listOf(ch)) { it.copy(inserts = edited) }
     }
 
     /**

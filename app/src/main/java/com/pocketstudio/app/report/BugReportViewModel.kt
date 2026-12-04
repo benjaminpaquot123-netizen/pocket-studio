@@ -75,7 +75,11 @@ class BugReportViewModel(private val app: Application) : AndroidViewModel(app) {
     init {
         // Pictures of an earlier report the app was closed on: nothing points at them any more.
         val startedAt = System.currentTimeMillis() - 1_000
-        viewModelScope.launch(Dispatchers.IO) { runCatching { shotsDir.listFiles { f -> f.lastModified() < startedAt }?.forEach { it.delete() } } }
+        viewModelScope.launch(Dispatchers.IO) {
+            runCatching { shotsDir.listFiles { f -> f.lastModified() < startedAt }?.forEach { it.delete() } }
+            // A report zip shared earlier: Android's share menu is long done with it.
+            runCatching { File(app.cacheDir, "exports").listFiles { f -> f.name.startsWith(ZIP_PREFIX) && f.lastModified() < startedAt }?.forEach { it.delete() } }
+        }
     }
 
     /** Opens the sheet from [from] (a word for the journal): the screen is captured first. */
@@ -219,7 +223,7 @@ class BugReportViewModel(private val app: Application) : AndroidViewModel(app) {
         val project = runCatching { this.project?.invoke() }.getOrNull()
         val input = input(s, project)
         val md = BugReportText.markdown(input)
-        val journal = JournalJson.current(listOf("app" to "${input.versionName} (${input.versionCode})", "device" to input.device, "android" to input.android))
+        val journal = JournalJson.current(listOf("app" to "${input.versionName} (${input.versionCode})", "device" to input.device, "android" to input.android, "language" to input.language))
         val projectJson = if (s.attachProject) runCatching { project?.json?.invoke() }.getOrNull() else null
         val shots = zipShots(s).map { (shot, name) -> BugReportZip.Shot(shot.file, name) }
         _state.update { it.copy(busy = true, message = null) }
@@ -227,7 +231,7 @@ class BugReportViewModel(private val app: Application) : AndroidViewModel(app) {
             val zip = withContext(Dispatchers.IO) {
                 runCatching {
                     val dir = File(app.cacheDir, "exports")
-                    dir.listFiles { f -> f.name.startsWith("rapport-pocket-studio-") }?.forEach { it.delete() }
+                    dir.listFiles { f -> f.name.startsWith(ZIP_PREFIX) }?.forEach { it.delete() }
                     val extraFiles = listOfNotNull(s.crashJournal?.let { "journal-plantage.json" to it })
                     BugReportZip.write(File(dir, BugReportZip.fileName(input.createdAtMs)), md, journal, shots, projectJson, extraFiles)
                 }.onFailure { Journal.error("rapport", it) }.getOrNull()
@@ -245,13 +249,18 @@ class BugReportViewModel(private val app: Application) : AndroidViewModel(app) {
         }
     }
 
-    private fun save(bitmap: Bitmap, source: BugShot.Source): BugShot? = runCatching {
-        shotsDir.mkdirs()
-        val id = synchronized(this) { nextId++ }
-        val file = File(shotsDir, "shot-$id-${System.currentTimeMillis()}.png")
-        file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
-        BugShot(id, file, thumbnail(bitmap), source)
-    }.onFailure { Journal.error("capture", it) }.getOrNull()
+    /** Writes [bitmap] (a full screen) to the cache, then frees it: only the thumbnail stays in memory. */
+    private fun save(bitmap: Bitmap, source: BugShot.Source): BugShot? = try {
+        runCatching {
+            shotsDir.mkdirs()
+            val id = synchronized(this) { nextId++ }
+            val file = File(shotsDir, "shot-$id-${System.currentTimeMillis()}.png")
+            file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            BugShot(id, file, thumbnail(bitmap), source)
+        }.onFailure { Journal.error("capture", it) }.getOrNull()
+    } finally {
+        bitmap.recycle()
+    }
 
     private fun copyPicked(uri: Uri): BugShot? = runCatching {
         shotsDir.mkdirs()
@@ -266,7 +275,8 @@ class BugReportViewModel(private val app: Application) : AndroidViewModel(app) {
         val id = synchronized(this) { nextId++ }
         val file = File(shotsDir, "picked-$id-${System.currentTimeMillis()}.$ext")
         val input = app.contentResolver.openInputStream(uri) ?: error("no stream")
-        input.use { inp ->
+        // A copy that fails half way leaves nothing behind in the cache.
+        runCatching { input.use { inp ->
             file.outputStream().use { out ->
                 val buf = ByteArray(64 * 1024)
                 var total = 0L
@@ -278,19 +288,23 @@ class BugReportViewModel(private val app: Application) : AndroidViewModel(app) {
                     out.write(buf, 0, n)
                 }
             }
-        }
+        } }.onFailure { file.delete() }.getOrThrow()
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeFile(file.path, bounds)
         var sample = 1
         while (bounds.outHeight / (sample * 2) >= THUMB_HEIGHT) sample *= 2
         val small = BitmapFactory.decodeFile(file.path, BitmapFactory.Options().apply { inSampleSize = sample })
-        BugShot(id, file, small?.let { thumbnail(it) }, BugShot.Source.PICKED)
+        val thumb = small?.let { thumbnail(it) }
+        small?.recycle()
+        BugShot(id, file, thumb, BugShot.Source.PICKED)
     }.onFailure { Journal.error("image ajoutée", it) }.getOrNull()
 
     private fun thumbnail(b: Bitmap): ImageBitmap? = runCatching {
         val h = THUMB_HEIGHT
         val w = (b.width.toFloat() * h / b.height.coerceAtLeast(1)).toInt().coerceAtLeast(1)
-        Bitmap.createScaledBitmap(b, w, h, true).asImageBitmap()
+        val scaled = Bitmap.createScaledBitmap(b, w, h, true)
+        // Already the right size, Android gives [b] itself back: a copy, so that [b] can be freed.
+        (if (scaled === b) b.copy(b.config ?: Bitmap.Config.ARGB_8888, false) else scaled).asImageBitmap()
     }.getOrNull()
 
     override fun onCleared() {
@@ -301,6 +315,7 @@ class BugReportViewModel(private val app: Application) : AndroidViewModel(app) {
     companion object {
         /** Pictures added besides the automatic capture. */
         const val MAX_ADDED = 5
+        const val ZIP_PREFIX = "rapport-pocket-studio-"
         const val MAX_TEXT = 4000
         const val THUMB_HEIGHT = 240
         const val MAX_PICKED_BYTES = 20L * 1024 * 1024

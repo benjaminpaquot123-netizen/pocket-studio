@@ -51,6 +51,8 @@ class SeparationService : Service() {
     private var running = false
     private var wakeLock: PowerManager.WakeLock? = null
     private var lastPercent = -1
+    /** The job this service runs ([JOB_SEPARATION] or [JOB_GENERATION]): its « Annuler » names it. */
+    @Volatile private var currentJob: String? = null
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -58,9 +60,10 @@ class SeparationService : Service() {
         // Always honour the foreground promise first, even for a request we then ignore.
         // Platform call on purpose: androidx ServiceCompat (core 1.19) masks out types newer than
         // its table, turning mediaProcessing into "none", which Android 14+ refuses with a crash.
+        if (!running) currentJob = jobOf(intent?.action)
         startForeground(NOTIFICATION_ID, notification(tr("Préparation…"), null), foregroundType())
         when (intent?.action) {
-            ACTION_CANCEL -> {
+            ACTION_CANCEL -> if (cancelApplies(if (running) currentJob else null, intent.getStringExtra(EXTRA_JOB))) {
                 cancelled.set(true)
                 if (!running) finish()
             }
@@ -160,6 +163,7 @@ class SeparationService : Service() {
 
     private fun finish() {
         running = false
+        currentJob = null
         wakeLock?.let { if (it.isHeld) it.release() }
         wakeLock = null
         ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
@@ -289,7 +293,7 @@ class SeparationService : Service() {
         val percent = fraction?.let { (it * 100).roundToInt() } ?: -1
         if (percent == lastPercent) return
         lastPercent = percent
-        if (canNotify()) NotificationManagerCompat.from(this).notify(NOTIFICATION_ID, notification(title, fraction))
+        post(NOTIFICATION_ID, notification(title, fraction))
     }
 
     private fun notifyEnd(state: SeparationState) {
@@ -298,8 +302,7 @@ class SeparationService : Service() {
             is SeparationState.Failed -> state.message
             else -> return
         }
-        if (!canNotify()) return
-        NotificationManagerCompat.from(this).notify(
+        post(
             DONE_NOTIFICATION_ID,
             NotificationCompat.Builder(this, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_notification)
@@ -311,8 +314,13 @@ class SeparationService : Service() {
         )
     }
 
-    private fun canNotify() = Build.VERSION.SDK_INT < 33 ||
-        ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+    /** Posts only with the notification permission, checked here so lint sees it (Android 13+). */
+    private fun post(id: Int, notification: Notification) {
+        if (Build.VERSION.SDK_INT >= 33 &&
+            ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) return
+        NotificationManagerCompat.from(this).notify(id, notification)
+    }
 
     // Touching the notification opens the Remix page (MainActivity reads the extra).
     private fun openApp() = PendingIntent.getActivity(
@@ -327,8 +335,12 @@ class SeparationService : Service() {
                 setShowBadge(false)
             },
         )
+        // The button names its own job: it never stops another one started later.
+        val job = currentJob ?: JOB_SEPARATION
         val cancel = PendingIntent.getService(
-            this, 2, Intent(this, SeparationService::class.java).setAction(ACTION_CANCEL), PendingIntent.FLAG_IMMUTABLE,
+            this, if (job == JOB_GENERATION) 5 else 2,
+            Intent(this, SeparationService::class.java).setAction(ACTION_CANCEL).putExtra(EXTRA_JOB, job),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
         return NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_notification)
@@ -411,6 +423,18 @@ class SeparationService : Service() {
         private const val ACTION_DOWNLOAD_GENERATION = "com.pocketstudio.DOWNLOAD_GENERATION_MODEL"
         private const val ACTION_CANCEL = "com.pocketstudio.CANCEL_SEPARATION"
         private const val EXTRA_NAME = "name"
+        const val EXTRA_JOB = "job"
+        const val JOB_SEPARATION = "separation"
+        const val JOB_GENERATION = "generation"
+
+        private fun jobOf(action: String?) = when (action) {
+            ACTION_DOWNLOAD_GENERATION -> JOB_GENERATION
+            ACTION_SEPARATE, ACTION_DOWNLOAD_MODEL -> JOB_SEPARATION
+            else -> null
+        }
+
+        /** A cancel that names another job than the running one is ignored (REV-29). */
+        internal fun cancelApplies(running: String?, asked: String?) = running == null || asked == null || running == asked
 
         fun separate(context: Context, uri: Uri, name: String) = start(
             context,
@@ -424,8 +448,18 @@ class SeparationService : Service() {
         fun downloadGenerationModel(context: Context) =
             start(context, Intent(context, SeparationService::class.java).setAction(ACTION_DOWNLOAD_GENERATION))
 
+        /** Stops the separation (or its model download) only. */
         fun cancel(context: Context) {
-            if (SeparationJob.state.value.busy || GenerationJob.download.value is ModelDownload.Running) start(context, Intent(context, SeparationService::class.java).setAction(ACTION_CANCEL))
+            if (SeparationJob.state.value.busy) {
+                start(context, Intent(context, SeparationService::class.java).setAction(ACTION_CANCEL).putExtra(EXTRA_JOB, JOB_SEPARATION))
+            }
+        }
+
+        /** Stops the generation model download only. */
+        fun cancelGenerationDownload(context: Context) {
+            if (GenerationJob.download.value is ModelDownload.Running) {
+                start(context, Intent(context, SeparationService::class.java).setAction(ACTION_CANCEL).putExtra(EXTRA_JOB, JOB_GENERATION))
+            }
         }
 
         private fun start(context: Context, intent: Intent) = ContextCompat.startForegroundService(context, intent)

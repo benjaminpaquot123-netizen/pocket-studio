@@ -279,6 +279,8 @@ def main():
     with tempfile.TemporaryDirectory() as d:
         seats_from_ids(d)
     with tempfile.TemporaryDirectory() as d:
+        one_language_tour(d)
+    with tempfile.TemporaryDirectory() as d:
         niveaux_levels(d)
     with tempfile.TemporaryDirectory() as d:
         comebacks(d)
@@ -642,7 +644,7 @@ def niveaux_levels(d):
     write(os.path.join(tour, "sieges-proposes.tsv"),
           "A\ta\tfr\tphone\t100\tpro\t-\tboucle-imposee\t80\tPro\tP006\t4\n"
           "A\tb\tfr\tphone\t100\tsimple\t-\tlibre\t40\tCurieux\tP006\n"
-          "A\tc\tfr\tphone\t100\tsimple\t-\tlibre\t40\tCurieux\tP006\tX\n")
+          "A\tc\ten\tphone\t100\tsimple\t-\tlibre\t40\tCurieux\tP006\tX\n")
     run(fab, tour)
     check("niveau=4" in open(os.path.join(tour, "lotA", "a", "start.txt"), encoding="utf-8").read(), "start.txt carries the level")
     check(os.path.isfile(os.path.join(tour, "lotA", "a", "boucle.json")), "the imposed loop's sheet is in the seat")
@@ -690,6 +692,27 @@ def seats_from_ids(d):
     write(os.path.join(tour, "sieges-proposes.tsv"), "A\ta\tfr\tphone\t100\tsimple\t-\tpadlive\t40\tEnfant\tP001 ; P002 ; P003 ; P004 ; P005\t1\n")
     out = run(os.path.join(HERE, "fabrique-sieges.py"), tour)
     check("1 sièges" in out and open(os.path.join(tour, "briefs", "Aa.txt"), encoding="utf-8").read().count("  - id=") == 5, "5 promises pass whole")
+
+
+def one_language_tour(d):
+    """ULTRA-P0-A (rest): a round whose seats all have the same language is refused (the app's other languages never
+    tried); one seat alone may have any."""
+    tour = os.path.join(d, "tour-9")
+    os.makedirs(tour)
+    fab = os.path.join(HERE, "fabrique-sieges.py")
+    write(os.path.join(tour, "sieges-proposes.tsv"),
+          "A\ta\tfr\tphone\t100\tsimple\t-\tpadlive\t40\tEnfant\tP006\t1\n"
+          "A\tb\tfr\ttablet\t130\tpro\t-\tlibre\t40\tCurieux\tP006\tX\n")
+    r = subprocess.run([sys.executable, "-I", fab, tour], capture_output=True, text=True)
+    check(r.returncode != 0 and "langue" in (r.stdout + r.stderr) and "fr" in (r.stdout + r.stderr),
+          "two seats, both in French: refused, naming the language:\n" + r.stdout + r.stderr)
+    check(not os.path.exists(os.path.join(tour, "sieges.tsv")), "a refused round writes no sieges.tsv")
+    write(os.path.join(tour, "sieges-proposes.tsv"),
+          "A\ta\tfr\tphone\t100\tsimple\t-\tpadlive\t40\tEnfant\tP006\t1\n"
+          "A\tb\tja\ttablet\t130\tpro\t-\tlibre\t40\tCurieux\tP006\tX\n")
+    check("2 sièges" in run(fab, tour), "two languages pass")
+    write(os.path.join(tour, "sieges-proposes.tsv"), "A\ta\tfr\tphone\t100\tsimple\t-\tpadlive\t40\tEnfant\tP006\t1\n")
+    check("1 sièges" in run(fab, tour), "one seat alone passes")
 
 
 def banc7_budget_and_launcher_stall(d):

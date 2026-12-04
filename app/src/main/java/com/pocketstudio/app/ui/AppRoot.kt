@@ -2115,6 +2115,9 @@ fun AppRoot() {
         )
     }
     val tutoUi by tuto.ui.collectAsStateWithLifecycle()
+    // Lot RESTES, R2 (S-g21): a tutorial's project has no style; its loudness target (engine, badge, export) is its course's.
+    val courseStyle = tutoUi?.progress?.takeIf { it.active }?.style
+    LaunchedEffect(courseStyle) { rhythmVm.setCourseStyle(courseStyle) }
     // « Mode retours »: the screen shown and the tutorial's step, in its event log (French, for whoever reads it).
     LaunchedEffect(tab, toolPage) { com.pocketstudio.app.retours.Retours.screen(tab.name + (toolPage?.takeIf { tab == AppTab.Outils }?.let { " › ${it.name}" } ?: "")) }
     LaunchedEffect(tutoUi?.chapter, tutoUi?.step, tutoUi == null) { com.pocketstudio.app.retours.Retours.tutoAt(tutoUi?.let(::tutoWhere) ?: "") }
@@ -3478,8 +3481,8 @@ WithPartHeader(rhythmVm, simple, shown = !rollFirst) { partModifier ->
                                 loudness = { loudness.value },
                                 target = com.pocketstudio.model.LoudnessTargets.choiceOf(project.mixer),
                                 freeLufs = project.mixer.pro?.targetLufs,
-                                styleLufs = com.pocketstudio.model.LoudnessTargets.forStyle(project.style, project.mixVersion),
-                                styleName = com.pocketstudio.app.mixer.shownStyleName(project.style),
+                                styleLufs = com.pocketstudio.model.LoudnessTargets.forStyle(com.pocketstudio.model.LoudnessTargets.styleOf(project, courseStyle), project.mixVersion),
+                                styleName = com.pocketstudio.app.mixer.shownStyleName(com.pocketstudio.model.LoudnessTargets.styleOf(project, courseStyle)),
                                 // Audit ultra round 3 (n° 12): a file made before the song changed is not offered; the tracks without a file said.
                                 exportStale = remember(export, project) { export.staleFor(project) },
                                 stemSkips = remember(project, export.what) {

@@ -133,10 +133,10 @@ internal fun targetHint(choice: TargetChoice, lufs: Float?, styleLufs: Float? = 
  */
 data class TargetPick(val choice: TargetChoice, val styleLufs: Float = LoudnessTargets.DEFAULT_LUFS, val freeLufs: Float? = null, val styleName: String? = null) {
     companion object {
-        /** The project's target as Mix shows it. */
-        fun of(p: com.pocketstudio.model.Project): TargetPick = TargetPick(
-            LoudnessTargets.choiceOf(p.mixer), LoudnessTargets.forStyle(p.style, p.mixVersion), p.mixer.pro?.targetLufs, shownStyleName(p.style),
-        )
+        /** The project's target as Mix shows it ([courseStyle]: the course it is played in, lot RESTES R2). */
+        fun of(p: com.pocketstudio.model.Project, courseStyle: String? = null): TargetPick = LoudnessTargets.styleOf(p, courseStyle).let { style ->
+            TargetPick(LoudnessTargets.choiceOf(p.mixer), LoudnessTargets.forStyle(style, p.mixVersion), p.mixer.pro?.targetLufs, shownStyleName(style))
+        }
     }
 }
 

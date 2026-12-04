@@ -83,6 +83,18 @@ class Tour9MixFinishTest {
         compose.waitForIdle()
     }
 
+    /**
+     * REV-249 (tour 5, seat F b: the Mix in German at 200 %): every title of the Mix is whole: « KURVEN » was squeezed
+     * into 27 dp beside « Aufnehmen », « Master-Lautstärke » broke at its hyphen. « Meine Exporte » lives in export/.
+     */
+    @Test
+    fun rev249_theMixsTitlesAreWholeInGermanAt200() {
+        showPro()
+        speak(Lang.DE)
+        val cut = CutWords.under(compose, "mixer").filterNot { "export_my_exports" in it.tags }
+        assertTrue(cut.joinToString("\n"), cut.isEmpty())
+    }
+
     /** F023 « Dans le Mix, chaque tranche garde son nom lisible en entier, même après avoir fait défiler » (« Drum / s »). */
     @Test
     fun f023_eachStripKeepsItsNameWholeAfterAScroll() {

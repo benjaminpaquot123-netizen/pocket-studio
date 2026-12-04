@@ -85,6 +85,12 @@ object DefaultNames {
     /** The pad's sound cut from the [stem] part (one of "Batterie", "Basse", "Autres", "Voix") of the separated song [song]. */
     fun stemPad(stem: String, song: String): String = "$stem$JOIN$song".take(40)
 
+    /**
+     * REV-98: the name an older version gave a pad cut from the stem of [song] (« Batterie Da Funk »,
+     * no dot) as [stemPad] writes it today; null for any other name (« Batterie live » stays).
+     */
+    fun oldStemPad(name: String, song: String): String? = null
+
     /** The sound of pad [pad] (0..15) loaded from the drum kit [kit] (its preset name, as `tr` knows it). */
     fun kitPad(kit: String, pad: Int): String = "${kit.take(18)}$JOIN${KIT_PADS[pad]}"
 

@@ -3,6 +3,7 @@ package com.pocketstudio.app.restes
 import android.app.Application
 import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.app.rhythm.RhythmViewModel
+import com.pocketstudio.model.RemixCell
 import com.pocketstudio.model.SongPart
 import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.renameScene
@@ -50,5 +51,18 @@ class RestesARemoveSceneTest {
         val vm = vm()
         vm.removeEmptyScene(0)
         assertEquals(3, vm.project.value.allScenes.size)
+    }
+
+    @Test
+    fun aRemixPassageFollowsItsSceneAndKeepsTheRemovedOneAlive() {
+        val vm = vm()
+        vm.session.edit { p -> p.copy(remix = p.remix.copy(cells = listOf(RemixCell(scene = 2, file = "a.wav", name = "A")))) }
+        vm.removeEmptyScene(1)
+        assertEquals(listOf(1), vm.project.value.remix.cells.map { it.scene })
+        val w = vm()
+        w.session.edit { p -> p.copy(remix = p.remix.copy(cells = listOf(RemixCell(scene = 1, file = "b.wav", name = "B")))) }
+        assertFalse("a scene with a Remix passage is not empty", w.canRemoveScene(1))
+        w.removeEmptyScene(1)
+        assertEquals(3, w.project.value.allScenes.size)
     }
 }

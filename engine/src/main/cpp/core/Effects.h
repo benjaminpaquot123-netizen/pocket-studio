@@ -548,7 +548,7 @@ public:
         if (framesPerSixteenth > 0.0) beatFrames_ = std::max<int64_t>(1, std::llround(4.0 * framesPerSixteenth));
     }
     // The song's swing (0..0.75): the second sixteenth of each pair starts that much of a step late.
-    void setSwing(double swing) { (void)swing; }
+    void setSwing(double swing) { swing_ = std::isfinite(swing) ? std::clamp(swing, 0.0, 0.75) : 0.0; }
     void process(float* l, float* r, int n);
     float gain() const { return gain_; }  // tests
 
@@ -557,6 +557,7 @@ private:
     std::array<float, 4> p_{0.0f, 1.0f, 0.2f, 0.0f};
     float gain_ = 1.0f;
     int64_t sinceBeat_ = 0, beatFrames_ = 24000;  // 120 BPM until the song tells
+    double swing_ = 0.0;
     int pending_ = -1;
 };
 
@@ -785,6 +786,7 @@ public:
     const Ducker& ducker() const { return pump_; }          // tests
     // Sidechain events (only the Pump type listens). `beat`: the step is a quarter note.
     void setStepFrames(double framesPerSixteenth);
+    void setSwing(double swing) { chopper_.setSwing(swing); }  // the song's (the chopper's sixteenths)
     // `step`: the transport step it is (-1: unknown), for the wobble's phase.
     void sidechain(int offset, bool kick, bool beat, int step = -1) {
         if (type_ == Pump && !pump_.audioKey() && (pump_.everyBeat() ? beat : kick)) pump_.trigger(offset);

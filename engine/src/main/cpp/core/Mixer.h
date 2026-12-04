@@ -226,7 +226,12 @@ public:
     }
     const LongFxPool& longFxPool() const { return *pool_; }  // tests
     // The song's swing (0..0.75), for the choppers' sixteenths.
-    void setSwing(double swing) { (void)swing; }
+    void setSwing(double swing) {
+        for (auto& c : chops_) c.setSwing(swing);
+        for (auto& strip : inserts_) {
+            for (auto& slot : strip) slot.setSwing(swing);
+        }
+    }
     void setStepFrames(double framesPerSixteenth) {
         if (framesPerSixteenth > 0.0) stepFrames_ = framesPerSixteenth;
         delay_.setStepFrames(framesPerSixteenth);

@@ -1,6 +1,8 @@
 # Avancement
 
-**PAQUET BV18 ENTRÉ (2026-12-04 15 h 0x)** : CI 939 verte sur b33050142 (BENTEST-V18 : robot du rapport v16 relancé, raisons des plantages, rejeu une fois ; « tenté », v18 envoyée à Benjamin). 6 captures périmées. Au travail : SON-DNB (session_014RxrDNJGmLMfpoSgf5WNUw), CHARGE-MOTEUR (session_014RxrDNy5P5GJG1mzZ5g9SX), TOUR 14 TUTOS (session_014RxrDMnDFUewpYZu9Q1RTB) ; à ouvrir : ECRANS-RESTES, deux compositeurs IA (acidcore, trap). Objectif (Benjamin, 15 h 3x) : tout le connu corrigé puis v19 ; TRI-CONNUS (session_014RxrDMECAkGRwfAGpR8QJ2) dresse la liste gelée. Suite : paquets des lots à leur « fini », puis lots de la liste.
+**PAQUET RE ENTRÉ (18 h 5c).** En CI : fix-chm (955), mx (958), er2. Prêts : rv18b, mo, L31. Ouvert : L28 (+ L12, L33, L16, FIX-CHM, L08).
+
+> **PAQUET BV18 ENTRÉ (2026-12-04 15 h 0x)** : CI 939 verte sur b33050142 (BENTEST-V18 : robot du rapport v16 relancé, raisons des plantages, rejeu une fois ; « tenté », v18 envoyée à Benjamin). 6 captures périmées. Au travail : SON-DNB (session_014RxrDNJGmLMfpoSgf5WNUw), CHARGE-MOTEUR (session_014RxrDNy5P5GJG1mzZ5g9SX), TOUR 14 TUTOS (session_014RxrDMnDFUewpYZu9Q1RTB) ; à ouvrir : ECRANS-RESTES, deux compositeurs IA (acidcore, trap). Objectif (Benjamin, 15 h 3x) : tout le connu corrigé puis v19 ; TRI-CONNUS (session_014RxrDMECAkGRwfAGpR8QJ2) dresse la liste gelée. Suite : paquets des lots à leur « fini », puis lots de la liste.
 
 > **PAUSE (2026-11-28 19 h 20, Benjamin : « Mets tout en pause »)** : chantier des sons arrêté, aucune discussion ouverte, rien d'intégré. eq/son-integration (e12457be2) non fusionnée ; sauvegarde 7a46fad10 ; fils ouverts : kicks absents et parasites dans les rendus, acidcore, sons-packs-8 (brouillon), catalogue remis sur sons-packs-6 (75/75 liens OK) et correctif « lien disparu » (keep_published.py) fusionné le 2026-11-28 20 h 35, CI verte. Ne rien relancer sans Benjamin.
 

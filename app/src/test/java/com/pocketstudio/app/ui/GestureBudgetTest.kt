@@ -424,8 +424,11 @@ class GestureBudgetTest {
         }
         val p = vm.project.value
         assertEquals(com.pocketstudio.model.Project.KIT_V3, p.kitVersion)
-        assertTrue(p.drums.lanes.all { it.sample == null })
-        compose.onNodeWithTag("kit_chip").assertTextContains("Studio", substring = true)
+        // L26: the user's own sound (« Kick de ma voix ») stays on its pad; the kit's sounds go.
+        assertEquals("Kick de ma voix", p.drums.lanes[0].sample?.name)
+        assertTrue(p.drums.lanes.drop(1).all { it.sample == null })
+        // A pad with its own sound: the chip still says the kit is the user's mix.
+        compose.onNodeWithTag("kit_chip").assertTextContains("Perso", substring = true)
         vm.undoDone()
         assertEquals(before.drums.lanes[0].sample, vm.project.value.drums.lanes[0].sample)
         assertEquals(before.kitVersion, vm.project.value.kitVersion)

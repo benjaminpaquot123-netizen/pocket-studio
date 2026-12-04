@@ -146,6 +146,8 @@ class SessionScreenUi(
     val partSteps: List<Int>? = null,
     /** The part sheet of part (index), from the project (null: built from what this screen knows). */
     val sheetOf: (Int) -> PartSheetUi? = { null },
+    /** L27 (SESSION-SYNTH-3): the project as it is now, so the part sheet says what a touch did (as on the timeline). */
+    val project: () -> com.pocketstudio.model.Project? = { null },
     /** Versions of the song Live takes put aside (« Versions du morceau »). */
     val versions: Int = 0,
     /** Phase 37: each scene of the song with its chords' names (« Accords du morceau »); empty: not shown. */
@@ -375,6 +377,22 @@ private fun TimelineMiniMap(ui: SessionScreenUi) {
 }
 
 /** Lot CAPTURES-SUITE, S1: the parts playing the same chords, named together on one entry, in the song's order. */
+/** The song's size last shown, and the folded row opened because a part was just added to it. */
+private class SectionGrowth(var size: Int) {
+    var key: String? = null
+
+    /** Whether the song grew since the last time; a song that shrank forgets the row opened. */
+    fun seen(now: Int): Boolean {
+        val grew = now > size
+        if (now != size) key = null
+        size = now
+        return grew
+    }
+}
+
+/** How many parts each line of [sameChordsTogether] holds, in its order. */
+internal fun sameChordsSizes(parts: List<Pair<String, List<String>>>): List<Int> = parts.groupBy { it.second }.map { it.value.size }
+
 internal fun sameChordsTogether(parts: List<Pair<String, List<String>>>): List<Pair<String, List<String>>> =
     parts.groupBy { it.second }.map { (chords, same) -> same.joinToString(", ") { it.first } to chords }
 
@@ -428,7 +446,7 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
         // Phase 37: the song's chords, every part, a touch from changing them all.
         // S1: parts with the same chords share one line (« A · Intro, B · Couplet »), so the strip above them stays short
         // and the first part stays in a phone's view (SpacesTest).
-        if (ui.song.isNotEmpty() && ui.chords.isNotEmpty()) SongChordsStrip(sameChordsTogether(ui.chords), actions.openChords)
+        if (ui.song.isNotEmpty() && ui.chords.isNotEmpty()) SongChordsStrip(sameChordsTogether(ui.chords), sameChordsSizes(ui.chords), actions.openChords)
         // Tour 8, R (seat 3a #23): the part just added is brought into view whole too (on a small screen, the buttons
         // below brought into view pushed it above the top edge).
         val lastRow = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
@@ -437,18 +455,33 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
         val lastModifier = Modifier.bringIntoViewRequester(lastRow).onGloballyPositioned { lastShown = it.boundsInRoot().height }
         // C4: the pieces a part was written in (« Groove 2 », « Drop + », a mixed piece) show as one row, folded.
         val labels = ui.scenes.map { it?.label.orEmpty() }
-        var opened by rememberSaveable { mutableStateOf(emptyList<Int>()) }
+        // L27 (MODELE-4): a folded row is known by its part and which of that part's rows it is, never by its number:
+        // a part added before it does not open or fold another one.
+        var opened by rememberSaveable { mutableStateOf(emptyList<String>()) }
+        val seen = HashMap<Int, Int>()
+        // A part just added to a row of its own part shows open: the new part is in view, not folded away (T9 add).
+        val growth = remember { SectionGrowth(ui.song.size) }
+        var refold by remember { mutableStateOf(0) }
+        refold.let { } // Read here: a touch that folds the row just opened draws the card again.
+        val grew = growth.seen(ui.song.size)
         songSections(ui.song, labels).forEach { section ->
             val pieces = section.map { ui.song[it] }
-            val grouped = section.count() > 1 && pieces.any { it.mixed || it.scene != pieces[0].scene }
+            // L27 (MODELE-3): the same part put several times by hand is one row too.
+            val grouped = section.count() > 1
+            val base = sectionScene(pieces[0].scene, labels)
+            val sectionKey = "$base#${seen.merge(base, 1, Int::plus)}"
+            if (grew && grouped && section.last == ui.song.lastIndex) growth.key = sectionKey
             // A row's state (its open sheet) follows its index, as it did before the grouping: a part moved by an add
             // (« Montée avant ») never shows the sheet opened on another part.
             if (!grouped) section.forEach { i -> key(i) {
                 PartRow(i, ui.song[i], ui, actions, insertAfter = { inserting = it }, modifier = if (i == ui.song.lastIndex) lastModifier else Modifier)
             } } else {
-                val open = section.first in opened
-                key("section", section.first) { SectionRow(section, sectionScene(pieces[0].scene, labels), ui, actions, open,
-                    toggle = { opened = if (open) opened - section.first else opened + section.first },
+                val open = sectionKey in opened || sectionKey == growth.key
+                key("section", section.first) { SectionRow(section, base, ui, actions, open,
+                    toggle = {
+                        if (open && sectionKey == growth.key) { growth.key = null; refold++ }
+                        opened = if (open) opened - sectionKey else opened + sectionKey
+                    },
                     insertAfter = { inserting = it },
                     modifier = if (!open && section.last == ui.song.lastIndex) lastModifier else Modifier) }
                 if (open) section.forEach { i -> key(i) {
@@ -768,6 +801,8 @@ private fun PartRow(i: Int, part: SongPart, ui: SessionScreenUi, actions: Sessio
                 com.pocketstudio.ui.FitText(
                     // (Non-breaking spaces inside « × 2 » and « 2 mes. »: two lines break between them, never inside.)
                     (if (part.bars == null) "×\u00A0${part.repeats}  ·  " else "") + barsLabel(ui.barsOf(part)).replace(' ', '\u00A0') +
+                        // L27 (MODELE-4): a piece made of other parts' tracks says so.
+                        (if (part.mixed) "  ·  " + tr("mélange") else "") +
                         when {
                         active -> "  ·  " + tr("joue")
                         next -> "  ·  " + tr("ensuite")
@@ -813,6 +848,7 @@ private fun PartSheetHost(i: Int, part: SongPart, ui: SessionScreenUi, actions: 
             remove = { actions.removePart(i) },
             rename = rename,
         ),
+        project = ui.project(),
     )
 }
 

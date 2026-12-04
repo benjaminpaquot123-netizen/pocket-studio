@@ -101,6 +101,25 @@ class Tour10BenTestTest {
 
     private fun feux(c: Carnet, step: String) = c.lines().filter { it.kind == Carnet.FEU && it.step == step }.map { Feu.of(it.text.substringBefore(';')) }
 
+    /** V16-1: a part folded in a group of pieces (C1, C5, C11, FIX-TE2) is unfolded first, then touched. */
+    @Test
+    fun aFoldedPartIsUnfoldedBeforeItIsTouched() {
+        val c = Carnet(File(tmp.root, "c.tsv"))
+        val e = Ecran(mutableSetOf("tab_Structure", "song_section_open_0", "song_section_open_3"))
+        e.onClick = {
+            when (it) {
+                "song_section_open_0" -> e.tags += listOf("part_open_0", "part_open_1", "part_open_2", "part_play_0", "part_play_1")
+                "part_open_1" -> e.tags += "part_sheet"
+            }
+        }
+        assertTrue(joueur(e, c).jouerRecette("f", "studio;tap=tab_Structure;tap=part_open_1;vu=part_sheet").startsWith("vérifié"))
+        assertEquals(listOf("tab_Structure", "song_section_open_0", "part_open_1"), e.clics)
+        // Already shown: touched as is, nothing folded or unfolded.
+        e.clics.clear()
+        joueur(e, c).jouerRecette("g", "tap=part_play_0")
+        assertEquals(listOf("part_play_0"), e.clics)
+    }
+
     @Test
     fun aSheetThatBackClosesIsGreenOneThatStaysIsRed() {
         val c = Carnet(File(tmp.root, "c.tsv"))

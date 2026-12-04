@@ -84,4 +84,15 @@ class L17CoquilleTest {
         compose.waitForIdle()
         assertEquals("the chip's choice is kept with the open project", true, ProjectModes.of(h.app, "l17-chip"))
     }
+
+    /** REV-225: « En Pro sur un téléphone de 411 dp, ↶ ● ▶ restent sur une ligne en Sons comme en Structure et Mix. » */
+    @Test
+    fun theTopBarKeepsOneLineOnSons() {
+        h.start(simple = false)
+        for (tab in listOf("tab_Sons", "tab_Mix")) {
+            compose.onNodeWithTag(tab).performClick()
+            compose.waitForIdle()
+            assertTrue("$tab: the project's name took a line of its own above ↶ ● ▶", !has("top_project_line"))
+        }
+    }
 }

@@ -33,17 +33,20 @@ class HumanTesterWaitsWhatMovesTest : HumanTester("waits") {
         begin()
         val worker = Thread({ spinInPlace() }, "DefaultDispatcher-worker-rev233").apply { isDaemon = true; start() }
         SeparationJob.set(SeparationState.Separating("rev233", 0.5f))
-        val began = System.currentTimeMillis()
+        var second = 0L
         try {
             play("attends 1")
+            val began = System.currentTimeMillis()
             play("attends 1")
+            second = System.currentTimeMillis() - began
         } finally {
             spin = false
             worker.join(2_000)
             SeparationJob.set(SeparationState.Idle)
         }
-        val spent = System.currentTimeMillis() - began
-        assertTrue("two « attends 1 » on a worker that does not move took $spent ms (at most one still wait: ${HumanTester.STILL_MS} ms)",
-            spent < HumanTester.STILL_MS + 8_000)
+        // The first one waits [STILL_MS] (nothing has been seen yet); the second, nothing new seen, no longer does (each
+        // gesture's own rest, at most 5 s with a busy worker, stays).
+        assertTrue("the second « attends 1 » on a worker that does not move took $second ms (a still wait is ${HumanTester.STILL_MS} ms)",
+            second < HumanTester.STILL_MS - 5_000)
     }
 }

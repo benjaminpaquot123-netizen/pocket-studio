@@ -374,6 +374,10 @@ private fun TimelineMiniMap(ui: SessionScreenUi) {
     }
 }
 
+/** Lot CAPTURES-SUITE, S1: the parts playing the same chords, named together on one entry, in the song's order. */
+internal fun sameChordsTogether(parts: List<Pair<String, List<String>>>): List<Pair<String, List<String>>> =
+    parts.groupBy { it.second }.map { (chords, same) -> same.joinToString(", ") { it.first } to chords }
+
 @Composable
 private fun LiveSection(live: LivePadsUi?, liveActions: LivePadsActions, actions: SessionActions) {
     FoldSection(tr("Jouer en direct")) {
@@ -415,6 +419,16 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
                 Text(tr("Versions du morceau (%d)", ui.versions))
             }
         }
+        // Where the song is (time, bar, a line over the parts). Lot CAPTURES-SUITE, S1: the clock and the chords' strip
+        // sit above the parts again (under the buttons they fell off a phone's view at 130 %). Above the parts, what an
+        // add makes appear is taken back by the add's own scroll (D08): the buttons stay under the finger, the new part
+        // shows right above them (T3 only forbade them between the parts and the buttons).
+        val totalBars = ui.song.sumOf { ui.barsOf(it) }
+        if (totalBars > 0) SongClock(ui, totalBars)
+        // Phase 37: the song's chords, every part, a touch from changing them all.
+        // S1: parts with the same chords share one line (« A · Intro, B · Couplet »), so the strip above them stays short
+        // and the first part stays in a phone's view (SpacesTest).
+        if (ui.song.isNotEmpty() && ui.chords.isNotEmpty()) SongChordsStrip(sameChordsTogether(ui.chords), actions.openChords)
         // Tour 8, R (seat 3a #23): the part just added is brought into view whole too (on a small screen, the buttons
         // below brought into view pushed it above the top edge).
         val lastRow = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
@@ -498,8 +512,8 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
         }
         // Tour 9, series 4, T3 (seat f, ch12, phone360 over the tuto's panel): what the first add made appear between
         // the parts and the buttons (the clock, the chords' strip, the repeats' help) pushed them by a third of the view,
-        // and the new part could not show above buttons kept under the finger. They now sit under the buttons: an add
-        // only puts its row above them.
+        // and the new part could not show above buttons kept under the finger. The help sits under the buttons, the clock
+        // and the chords above the parts (S1): an add only puts its row above the buttons.
         // Tour 8, T0c (seat 3a #14): why − / + can be greyed (a fixed length, or one repeat left), near them;
         // above the parts it pushed the first one off a phone's screen (SpacesTest).
         if (ui.song.isNotEmpty()) {
@@ -508,11 +522,6 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
                 style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.testTag("song_repeats_help"),
             )
         }
-        // Where the song is (time, bar, a line over the parts).
-        val totalBars = ui.song.sumOf { ui.barsOf(it) }
-        if (totalBars > 0) SongClock(ui, totalBars)
-        // Phase 37: the song's chords, every part, a touch from changing them all.
-        if (ui.song.isNotEmpty() && ui.chords.isNotEmpty()) SongChordsStrip(ui.chords, actions.openChords)
         // ▶ in the top bar plays the song (a part touched above plays from it): no second button here.
         // Everything acting on the sound (effects, sends, curves), each with a way to where it is set.
         val playingScene = ui.song.getOrNull(ui.shownSongIndex)?.scene

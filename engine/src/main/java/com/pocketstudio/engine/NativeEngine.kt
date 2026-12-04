@@ -1250,7 +1250,11 @@ class StreamSwitch(private val open: () -> Boolean, private val close: () -> Uni
         Thread(r, "ps-audio-stream").apply { isDaemon = true }
     }
 
-    fun start(): Boolean = thread.submit<Boolean> { open() }.get()
+    fun start(): Boolean = try {
+        thread.submit<Boolean> { open() }.get()
+    } catch (e: java.util.concurrent.ExecutionException) {
+        throw e.cause ?: e  // the native error itself, readable in a crash report
+    }
 
     fun stop() {
         thread.execute { close() }

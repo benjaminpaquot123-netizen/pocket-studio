@@ -107,6 +107,9 @@ fun TempoSheet(tempoBpm: Double, actions: TempoActions, onClose: () -> Unit) {
     val close: () -> Unit = { scope.launch { state.hide() }.invokeOnCompletion { onClose() } }
     var draft by rememberSaveable(stateSaver = TempoDraftSaver) { mutableStateOf(TempoDraft()) }
     val typed: (TempoDraft) -> Unit = { draft = it }
+    // BenStudio Test v18, F131: a Retour sent to the studio's own window (predictive back, the robot) went to the
+    // timeline's handler under the sheet. Registered after it, this one takes Retour first: the sheet closes, nothing else.
+    androidx.activity.compose.BackHandler { close() }
     ScaledBottomSheet(
         onDismissRequest = onClose, sheetState = state, containerColor = Neon.Surface, modifier = Modifier.testTag("tempo_sheet"), scrolls = true,
         header = {

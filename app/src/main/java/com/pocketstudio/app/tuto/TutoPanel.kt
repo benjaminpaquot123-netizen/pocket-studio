@@ -447,7 +447,7 @@ private const val TUTO_LINE_BIG_FONT = 1.5f
 private val ARROWS_BESIDE = setOf(Primary.DO, Primary.MARK, Primary.MINE, Primary.LISTEN)
 
 /** Width of an arrow with its word beside the main button at a very big font ([ArrowWithWord]). */
-private val ARROW_WORD_WIDTH = 64.dp
+private val ARROW_WORD_WIDTH = 52.dp
 
 /**
  * An arrow of the step with its word under it (« Précédent », « Suivant »), as the « Chapitres » button: the word is
@@ -461,7 +461,7 @@ private fun ArrowWithWord(icon: androidx.compose.ui.graphics.vector.ImageVector,
     Column(
         Modifier
             .width(ARROW_WORD_WIDTH)
-            .heightIn(min = 48.dp)
+            .height(48.dp)
             .clip(RoundedCornerShape(8.dp))
             .clickable(enabled = enabled, role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
             .testTag(tag)
@@ -469,7 +469,7 @@ private fun ArrowWithWord(icon: androidx.compose.ui.graphics.vector.ImageVector,
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(20.dp))
+        Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(18.dp))
         OneLineIfItFits(word, base.copy(fontSize = base.fontSize * cap, lineHeight = base.lineHeight * cap, color = tint, textAlign = TextAlign.Center))
     }
 }

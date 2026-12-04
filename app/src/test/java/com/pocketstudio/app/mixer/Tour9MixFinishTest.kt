@@ -162,6 +162,21 @@ class Tour9MixFinishTest {
         assertEquals("the channels at rest built again at each frame", built, fitProbeRestLists)
     }
 
+    /** REV-265 « fitProbe n'alloue pas à chaque recomposition »: a fader dragged (one volume each frame) builds nothing either. */
+    @Test
+    fun rev265_aFaderDragBuildsNoRestListAtEachFrame() {
+        val channels = Project().mixer.channels
+        var frame by mutableIntStateOf(0)
+        compose.setContent {
+            val now = channels.mapIndexed { i, c -> if (i == 0) c.copy(volume = 0.5f + frame * 0.01f) else c }
+            PocketStudioTheme { Box(Modifier.fillMaxSize()) { MixerScreen(now, { FloatArray(NativeEngine.METERS) }, MixerActions()) } }
+        }
+        compose.waitForIdle()
+        val built = fitProbeRestLists
+        repeat(5) { frame++; compose.waitForIdle() }
+        assertEquals("the channels at rest built again while a fader moved", built, fitProbeRestLists)
+    }
+
     /**
      * F026 « Dans le Mix simple, tous les noms des tranches ont la même taille de texte » and F027 « Toutes les tranches
      * tiennent dans l'écran, alignées à la même hauteur, même à 130 % » (« Sortie » cut at the right edge, the Batterie

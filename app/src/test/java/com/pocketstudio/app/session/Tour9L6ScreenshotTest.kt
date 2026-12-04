@@ -66,10 +66,19 @@ class Tour9L6ScreenshotTest {
         }
         compose.onNodeWithTag("song_what_plays").performScrollTo()
         repeat(2) { compose.onNodeWithTag("add_part_0").performClick(); compose.mainClock.advanceTimeBy(500); compose.waitForIdle() }
+        // Lot CAPTURES-SUITE, I1: the press ripple of « + A » and the menu's opening run to their end before each shot,
+        // so a pass catches no animation frame of its own and the capture is the same at every pass.
+        settle()
         captureScreenRoboImage("screenshots/tour9_l6_${name}_structure_after_adds.png")
         compose.onNodeWithTag("top_scene").performClick()
-        compose.waitForIdle()
+        settle()
         captureScreenRoboImage("screenshots/tour9_l6_${name}_scene_menu_rename.png")
+    }
+
+    private fun settle() {
+        compose.waitForIdle()
+        compose.mainClock.advanceTimeBy(3_000)
+        compose.waitForIdle()
     }
 
     @Test @Config(qualifiers = "w360dp-h640dp")

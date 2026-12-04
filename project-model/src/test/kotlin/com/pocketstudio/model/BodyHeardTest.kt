@@ -118,11 +118,36 @@ class BodyHeardTest {
         val jungle = StarterWizard.style("jungle")!!
         val db = assertNotNull_(jungle.loop?.db, "jungle's loop has its own level")
         assertTrue("under LOOP_DB", db <= StarterWizard.LOOP_DB - 4f)
-        for (s in STYLE_RECIPES) if (s.id != "jungle") assertNull(s.id, s.loop?.db)
+        for (s in STYLE_RECIPES) if (s.id !in setOf("jungle", "liquid_dnb")) assertNull(s.id, s.loop?.db)
         val p = build(trap().copy(loop = StarterWizard.LoopSpec("p", "l.wav", bars = 4, db = db)),
             StarterWizard.Extras(loop = StarterWizard.LoopSound("loop.wav", "Loop", 3.0, 90.0)))
         val t = p.audioTracks.single { it.name == StarterWizard.LOOP_TRACK }
         assertEquals(WizardMix.fader(db), p.mixer.channels[AudioTrack.mixerChannel(t.id)].volume, 1e-6f)
+    }
+
+    @Test
+    fun theDnbKickIsNotSmearedByItsBreak() {
+        // Lot SON-DNB (D1-D3): the break loop at LOOP_DB smeared jump up, liquid and neurofunk's kick into mush.
+        for (id in listOf("jump_up", "neurofunk")) assertNull(id, StarterWizard.style(id)!!.loop)
+        val liquid = assertNotNull_(StarterWizard.style("liquid_dnb")!!.loop?.db, "liquid's break has its own level")
+        assertTrue("far under its kick: $liquid", liquid <= -18f)
+    }
+
+    @Test
+    fun theDubstepOpensOnAPad() {
+        // Lot SON-DNB (D6): a pad sets the mood from the first bar.
+        val dubstep = StarterWizard.style("dubstep")!!
+        assertNotNull(dubstep.melody.texture)
+        val p = build(dubstep)
+        val texture = assertNotNull_(p.tracks.firstOrNull { it.name == StarterWizard.TEXTURE_TRACK }, "a texture track")
+        assertTrue("heard in the first scene", p.scenes.first().trackNotes[texture.id]?.notes?.isNotEmpty() == true)
+    }
+
+    @Test
+    fun theRetroTechnoKickIsLayered() {
+        // Lot SON-DNB (D5): the bare 909 kick vanished on a phone; a studio kick plays under it.
+        val kick = StarterWizard.style("retro_techno")!!.lines.single { it.role == Role.Kick }
+        assertTrue(kick.layers.isNotEmpty())
     }
 
     @Test

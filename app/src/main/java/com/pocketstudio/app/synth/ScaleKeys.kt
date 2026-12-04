@@ -37,6 +37,32 @@ import com.pocketstudio.model.Harmony
 import com.pocketstudio.model.Scale
 import com.pocketstudio.ui.Neon
 
+/** REV-118 (L25): the highest key any layout shows, Do8 (the piano roll's highest row too). */
+internal const val KEYS_TOP = 108
+
+/** How the full piano from [first] is drawn: its octaves, and a closing Do on top. */
+internal data class KeysSpan(val octaves: Int, val topC: Boolean)
+
+/** The full piano's [wide] octaves from [first]. */
+internal fun keysSpan(first: Int, wide: Int): KeysSpan = KeysSpan(wide, false)
+
+/** The Scale layout's keys from [octaveStart]: the key's notes over an octave and the octave. */
+internal fun scaleKeyNotes(octaveStart: Int, harmony: Harmony): List<Int> {
+    val scale = if (harmony.scale == Scale.Off) Scale.Major else harmony.scale
+    val root = if (harmony.scale == Scale.Off) 0 else Math.floorMod(harmony.root, 12)
+    return scale.intervals.map { octaveStart + root + it } + (octaveStart + root + 12)
+}
+
+/** The highest note [layout]'s keys play at [octave] (what [PlayKeys] draws). */
+internal fun playKeysTop(layout: KeyLayout, octave: Int, wideOctaves: Int, harmony: Harmony): Int {
+    val first = 12 * (octave + 1)
+    return when (layout) {
+        KeyLayout.TwoOctaves -> keysSpan(first, wideOctaves).let { first + 12 * it.octaves - if (it.topC) 0 else 1 }
+        KeyLayout.OneOctave -> first + 12
+        KeyLayout.Scale -> scaleKeyNotes(first, harmony).max()
+    }
+}
+
 /**
  * The keys to play, in the layout chosen above them: piano ([KeyLayout.TwoOctaves] wide, or one
  * octave from Do to Do with every note named) or the notes of the key only ([KeyLayout.Scale]).
@@ -58,10 +84,12 @@ internal fun PlayKeys(
     val first = 12 * (octave + 1)
     when (layout) {
         // The Do keys are named, to find one's way on the keyboard.
-        KeyLayout.TwoOctaves -> Keyboard(
-            firstNote = first, octaves = wideOctaves, onNoteOn = onNoteOn, onNoteOff = onNoteOff, height = height,
-            harmony = harmony, tag = tag, keyTag = keyTag, label = { n -> if (n % 12 == 0) noteName(n, english) else null },
-        )
+        KeyLayout.TwoOctaves -> keysSpan(first, wideOctaves).let { span ->
+            Keyboard(
+                firstNote = first, octaves = span.octaves, onNoteOn = onNoteOn, onNoteOff = onNoteOff, height = height,
+                harmony = harmony, tag = tag, keyTag = keyTag, topC = span.topC, label = { n -> if (n % 12 == 0) noteName(n, english) else null },
+            )
+        }
         KeyLayout.OneOctave -> Keyboard(
             firstNote = first, octaves = 1, onNoteOn = onNoteOn, onNoteOff = onNoteOff, height = height,
             harmony = harmony, tag = tag, keyTag = keyTag, topC = true, label = { n -> noteName(n, english) },
@@ -88,7 +116,7 @@ private fun ScaleKeys(
 ) {
     val scale = if (harmony.scale == Scale.Off) Scale.Major else harmony.scale
     val root = if (harmony.scale == Scale.Off) 0 else Math.floorMod(harmony.root, 12)
-    val notes = scale.intervals.map { octaveStart + root + it } + (octaveStart + root + 12)
+    val notes = scaleKeyNotes(octaveStart, harmony)
     val key = Harmony(root, scale)
     Row(Modifier.fillMaxWidth().height(height).testTag(tag), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         notes.forEachIndexed { i, note ->

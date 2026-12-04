@@ -1601,8 +1601,17 @@ object TutoChecks {
         else {
             val id = trackFor(p, role) ?: (if (step.target.isEmpty()) trackFor(p, "lead") else null) ?: return null
             val ch = InstrumentTrack.mixerChannel(id)
-            val withFilter = p.mixer.channels.getOrNull(ch)?.inserts?.indexOfFirst { it.effect == EffectType.FILTER }?.takeIf { it >= 0 }?.let { p to it }
-                ?: withInsert(p, ch, Insert(EffectType.FILTER.ordinal, listOf(1f, 0.25f, 0f, 1f)))?.let { q -> q to q.mixer.channels[ch].inserts.indexOfFirst { it.effect == EffectType.FILTER } }
+            val filter = Insert(EffectType.FILTER.ordinal, listOf(1f, 0.25f, 0f, 1f))
+            val inserts = p.mixer.channels.getOrNull(ch)?.inserts.orEmpty()
+            // L33, REV-262: a loop step over my song curve on the strip's filter: a lane holds one kind of curve, so
+            // the loop goes on a filter of its own (the one free slot), my song curve kept.
+            fun songDrawn(slot: Int) = p.automation.any { l -> l.target == AutoTarget(AutoTarget.INSERT_PARAM, ch, slot, 0) && l.mode == AutomationLane.SONG && drawn(l) }
+            val filters = inserts.indices.filter { inserts[it].effect == EffectType.FILTER }
+            val free = inserts.indexOfFirst { it.effect == EffectType.NONE }
+            val withFilter = (if (shape == LOOP_SHAPE) filters.firstOrNull { !songDrawn(it) } else filters.firstOrNull())?.let { p to it }
+                ?: (if (shape == LOOP_SHAPE && filters.isNotEmpty() && free >= 0) withChannels(p, listOf(ch)) { c -> c.copy(inserts = c.inserts.toMutableList().also { l -> l[free] = filter }) }?.let { it to free } else null)
+                ?: filters.firstOrNull()?.let { p to it }
+                ?: withInsert(p, ch, filter)?.let { q -> q to q.mixer.channels[ch].inserts.indexOfFirst { it.effect == EffectType.FILTER } }
                 ?: return null
             withFilter.first to AutoTarget(AutoTarget.INSERT_PARAM, ch, withFilter.second, 0)
         }
@@ -1610,7 +1619,10 @@ object TutoChecks {
         var q = p0
         val mine = q.automation.firstOrNull { it.target == t }
         if (mine == null && q.automation.size >= AutomationLane.MAX_LANES) {
-            val free = q.automation.indexOfFirst { !drawn(it) }.takeIf { it >= 0 } ?: return null
+            // L33, REV-262: every lane drawn, the step still done: the curve with the fewest points makes room.
+            fun points(l: AutomationLane) = l.values.count { it != null } + l.sceneValues.values.sumOf { v -> v.count { it != null } } + l.songValues.count { it != null }
+            val free = q.automation.indexOfFirst { !drawn(it) }.takeIf { it >= 0 }
+                ?: q.automation.indices.minByOrNull { points(q.automation[it]) } ?: return null
             q = q.copy(automation = q.automation.filterIndexed { i, _ -> i != free })
         }
         // A loop curve drawn on that knob: it goes on in every part, the step's part gets the step's curve.

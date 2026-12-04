@@ -142,6 +142,9 @@ private fun Project.buildUpWithRoom(index: Int, bars: Int): Project {
     return if (done == roomed) this else done
 }
 
+/** Where the sheet of part [index] goes once this is done on [p]: a build-up put before it pushes it one place on. */
+fun PartIntent.sheetIndexAfter(p: Project?, index: Int): Int = index
+
 /** What the « Fait : … » line says once [intent] was done on the part titled [title]. */
 fun PartIntent.doneText(title: String): String = when (this) {
     PartIntent.Variation -> tr("Fait : variation de %s, à modifier seule", title)

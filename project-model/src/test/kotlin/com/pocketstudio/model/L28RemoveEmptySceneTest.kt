@@ -48,3 +48,20 @@ class L28RemoveEmptySceneTest {
         assertNull("out of range", p.removeEmptyScene(7))
     }
 }
+
+/** Fresh review: an empty scene with no name used to take the last full scene with it. */
+class L28RemoveUnnamedEmptySceneTest {
+    @Test
+    fun anUnnamedEmptySceneTakesNothingElseWithIt() {
+        var p = Project().sanitized()
+        p = p.copy(drums = p.drums.toggle(0, 0)).switchScene(1).switchScene(2)
+        p = p.copy(drums = p.drums.toggle(1, 4)).renameScene(2, "Drop").switchScene(0)
+        p = p.copy(song = listOf(SongPart(0), SongPart(2))).sanitized()
+        val full = p.allScenes[2].drums
+        val q = p.removeEmptyScene(1)
+        org.junit.Assert.assertNotNull("an empty scene can go", q)
+        org.junit.Assert.assertEquals(2, q!!.allScenes.size)
+        org.junit.Assert.assertEquals("the full scene is still there", full, q.allScenes[1].drums)
+        org.junit.Assert.assertEquals("Drop", q.allScenes[1].label)
+    }
+}

@@ -90,19 +90,17 @@ object MelodyBuilder {
             return index
         }
 
-        /** The first scale index strictly above [index] whose pitch is in [tones]. */
-        fun above(index: Int, tones: Set<Int>): Int {
-            var i = index + 1
-            while (Math.floorMod(pitch(i), 12) !in tones) i++
-            return i
-        }
+        /**
+         * The first scale index strictly above [index] whose pitch is in [tones]. An octave holds every
+         * pitch class of the scale, so the search stops after 7 steps: a tone outside the scale (or
+         * none) gives the next step instead of looping for ever.
+         */
+        fun above(index: Int, tones: Set<Int>): Int =
+            (index + 1..index + 7).firstOrNull { Math.floorMod(pitch(it), 12) in tones } ?: (index + 1)
 
-        /** The first scale index strictly below [index] whose pitch is in [tones]. */
-        fun below(index: Int, tones: Set<Int>): Int {
-            var i = index - 1
-            while (Math.floorMod(pitch(i), 12) !in tones) i--
-            return i
-        }
+        /** The first scale index strictly below [index] whose pitch is in [tones] (the same guard as [above]). */
+        fun below(index: Int, tones: Set<Int>): Int =
+            (index - 1 downTo index - 7).firstOrNull { Math.floorMod(pitch(it), 12) in tones } ?: (index - 1)
     }
 
     /** The key of [style] in [mood]: its harmony, its four chords, whether sevenths are chord tones. */

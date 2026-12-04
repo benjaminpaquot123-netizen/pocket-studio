@@ -542,7 +542,13 @@ fun Project.withCouplet(): Project {
     val slot = freeSceneSlot() ?: return this
     val basses = bassTrackIds().toSet()
     val copied = copyScene(main, slot, PartIntents.COUPLET_LABEL)
-    val thinned = copied.editScene(slot) { s -> s.copy(trackNotes = s.trackNotes.mapValues { (id, clip) -> if (id in basses) clip else clip.copy(notes = emptyList()) }) }
+    // Its drums and its basses: the other tracks and the 303 line (LOT-COMPO-MODELE-4) stay in the Drop.
+    val thinned = copied.editScene(slot) { s ->
+        s.copy(
+            trackNotes = s.trackNotes.mapValues { (id, clip) -> if (id in basses) clip else clip.copy(notes = emptyList()) },
+            acid = s.acid.copy(steps = s.acid.steps.map { it.copy(gate = false) }),
+        )
+    }
     val made = thinned.takeIf { it.partHeard(SongPart(slot)) } ?: copied
     val done = made.insertSongPart(made.songEndPlace(), slot)
     return if (done.song.size == song.size) this else done

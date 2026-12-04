@@ -85,6 +85,7 @@ object LicensesData {
         Entry("Profils de tonalité de Krumhansl et Kessler (1982)", "Données d'une publication scientifique"),
         Entry("Packs styles", "Sorties du modèle, licence Stability AI Community (« Powered by Stability AI »)"),
         Entry("Packs « Sélection » (sel_*, 2026-11-28) : sons choisis par Benjamin", "CC0-1.0 (batterie maison drum_synth.py, boucles maison, sons CC0 listés par auteur dans chaque pack.json) ; GPL-3.0-or-later (basses et synthés rendus par le synthé libre Surge XT) ; licence Stability AI Community (sub et basses générées par Stable Audio Open, « Powered by Stability AI », mention dans la Bibliothèque)"),
+        Entry("Freesound : 8 voix courtes (« yeah », « skrrt », « brrr », « kick it ») de unfa (155893), riippumattog (872174), bogenseeberg (475444), Artmasterrich (345424), JapanYoshiTheGamer (384981), elliottdj (685910), melisandepope (572602), jackieAZ (400630)", "CC0-1.0 (vérifiée sur chaque page)"),
         Entry("Kenney audio (Kenney Vleugels) : RPG Audio, Impact Sounds, Interface Sounds, Casino Audio, UI Audio, Digital Audio, Sci-fi Sounds, Voiceover Pack, Music Jingles", "CC0-1.0 (vérifiée sur chaque page et dans License.txt)"),
         Entry("Sons de fête de Pocket Studio (klaxons, sirènes, lasers, montées, chutes, sifflet)", "Originaux, à nous (synthèse maison : oscillateurs, bruit, filtres, écho ; aucun enregistrement ni extrait de disque)"),
         Entry("Kenney Voiceover Pack (8 voix : « Go go go! », « Ready », « Level up! »…)", "CC0-1.0"),

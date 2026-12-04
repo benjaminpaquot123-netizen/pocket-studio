@@ -568,8 +568,21 @@ object NativeEngine {
 
     private fun livePost(type: Int, value: Float, a: Int, b: Int): Boolean {
         sink?.let { it.post(0L, type, value, a, b); return true }
-        return nativePost(type, value, a, b)
+        return noteLiveGesture(nativePost(type, value, a, b))
     }
+
+    /**
+     * REV-8: a gesture the queue could not take (stream stalled 100 ms) is counted, never lost
+     * silently: it shows in [droppedLiveGestures] (reports and tests can read it). Any thread.
+     */
+    fun noteLiveGesture(taken: Boolean): Boolean {
+        if (!taken) droppedLive.incrementAndGet()
+        return taken
+    }
+
+    private val droppedLive = java.util.concurrent.atomic.AtomicInteger()
+    /** Live gestures (pads, notes, knobs) the engine could not take since the app started. */
+    val droppedLiveGestures: Int get() = droppedLive.get()
 
     /** Current pattern step, or -1 when stopped or counting in. */
     fun currentStep(): Int = sink?.currentStep() ?: nativeCurrentStep()
@@ -632,8 +645,15 @@ object NativeEngine {
         )
     }
 
-    external fun start(): Boolean
-    external fun stop()
+    /** Opens the audio stream (on [streamSwitch]'s thread; waits behind a stop still closing). */
+    fun start(): Boolean = loaded && streamSwitch.start()
+    /** Closes the audio stream without blocking the caller (REV-1: never freezes the screen). */
+    fun stop() {
+        if (loaded) streamSwitch.stop()
+    }
+    private val streamSwitch by lazy { StreamSwitch(::nativeStart, ::nativeStop) }
+    private external fun nativeStart(): Boolean
+    private external fun nativeStop()
     /**
      * An output device appeared or went (headphones, Bluetooth): when the sound was cut and could
      * not come back yet, the engine tries again at once instead of at its next delay. Never blocks.
@@ -1218,6 +1238,33 @@ enum class LatencyStart { Ok, MicUnavailable, OutputFailed, NotForeground, MicSi
 
 /** Order must match RoundTripMeter::Failure. */
 enum class LatencyFailure { None, NoInput, SilentInput, LowConfidence, Interrupted }
+
+/**
+ * Opens and closes the audio stream on its own thread (REV-1): closing fades out for up to 40 ms
+ * and the driver may take far longer, never on the screen's thread. One thread, so a start queued
+ * after a stop runs after it (the order the app asked for). [stop] returns at once; [start] waits
+ * for its own result (the app needs it), behind a stop still running.
+ */
+class StreamSwitch(private val open: () -> Boolean, private val close: () -> Unit) {
+    private val thread = java.util.concurrent.Executors.newSingleThreadExecutor { r ->
+        Thread(r, "ps-audio-stream").apply { isDaemon = true }
+    }
+
+    fun start(): Boolean = try {
+        thread.submit<Boolean> { open() }.get()
+    } catch (e: java.util.concurrent.ExecutionException) {
+        throw e.cause ?: e  // the native error itself, readable in a crash report
+    }
+
+    fun stop() {
+        thread.execute { close() }
+    }
+
+    /** Waits until every queued switch has run (tests). */
+    fun settle() {
+        thread.submit {}.get()
+    }
+}
 
 data class LatencyResult(
     val valid: Boolean,

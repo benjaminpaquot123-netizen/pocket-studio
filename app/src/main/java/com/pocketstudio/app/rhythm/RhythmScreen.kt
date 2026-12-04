@@ -1735,6 +1735,8 @@ private fun SlicerPanel(s: SlicerUi, info: SampleInfo, lane: Int, color: Color, 
 /** Every pad's steps for one bar: rows of pads, tap a cell to add or remove a hit. */
 @Composable
 internal fun AllPadsGrid(project: Project, bar: Int, currentStep: Int, actions: RhythmActions) = com.pocketstudio.ui.LeftToRight {
+    val latestActions by rememberUpdatedState(actions)
+    val latestLanes by rememberUpdatedState(project.drums.lanes)
     Column(verticalArrangement = Arrangement.spacedBy(2.dp), modifier = Modifier.testTag("all_pads_grid")) {
         // Tour 11, lot R, N3: the tutorial's crosses on this bar said over all the pads (the pad's own line is not here).
         val crosses = com.pocketstudio.app.tuto.TutoHints.erase.orEmpty().entries.sumOf { (lane, steps) ->
@@ -1754,6 +1756,46 @@ internal fun AllPadsGrid(project: Project, bar: Int, currentStep: Int, actions: 
                 Text(DrumKitInfo.names[lane], style = MaterialTheme.typography.labelSmall, maxLines = 1,
                     color = if (l.hits.keys.none { it < project.drums.steps }) Neon.TextSecondary else Neon.TextPrimary, modifier = Modifier.width(72.dp),
                     overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                // AC-7 (tour 14 acidcore, gêne 7): a finger drawn along a row paints its pad's cells (or erases them,
+                // when the first cell had a hit), as on the pad's own grid; one undo step per stroke.
+                Row(horizontalArrangement = Arrangement.spacedBy(2.dp), modifier = Modifier.weight(1f).testTag("all_pads_cells_$lane")
+                    .pointerInput(lane, bar, project.stepsPerBar, project.drums.steps) {
+                        val per = project.stepsPerBar
+                        val loopSteps = project.drums.steps
+                        fun cellAt(at: androidx.compose.ui.geometry.Offset): Int? {
+                            if (size.width <= 0) return null
+                            val col = (at.x / size.width * per).toInt().coerceIn(0, per - 1)
+                            return (bar * per + col).takeIf { it < loopSteps }
+                        }
+                        awaitEachGesture {
+                            val down = awaitFirstDown(requireUnconsumed = false)
+                            val drag = awaitHorizontalTouchSlopOrCancellation(down.id) { change, _ -> change.consume() }
+                                ?: return@awaitEachGesture
+                            val first = cellAt(down.position)
+                            val on = first == null || latestLanes.getOrNull(lane)?.hits?.get(first) == null
+                            // The row's pad becomes the selected one: paintStep paints the selected pad.
+                            latestActions.selectPad(lane)
+                            var last = first
+                            try {
+                                first?.let { latestActions.paintStep(it, on) }
+                                fun paint(at: androidx.compose.ui.geometry.Offset) {
+                                    val step = cellAt(at)
+                                    if (step != null && step != last) {
+                                        last = step
+                                        latestActions.paintStep(step, on)
+                                    }
+                                }
+                                paint(drag.position)
+                                horizontalDrag(drag.id) { change ->
+                                    paint(change.position)
+                                    change.consume()
+                                }
+                            } finally {
+                                latestActions.paintEnd()
+                            }
+                        }
+                    },
+                ) {
                 for (col in 0 until project.stepsPerBar) {
                     val step = bar * project.stepsPerBar + col
                     val hit = l.hits[step]
@@ -1782,6 +1824,7 @@ internal fun AllPadsGrid(project: Project, bar: Int, currentStep: Int, actions: 
                             com.pocketstudio.app.tuto.TutoEraseCell()
                         }
                     }
+                }
                 }
             }
         }

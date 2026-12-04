@@ -1113,15 +1113,19 @@ fun AppRoot() {
     val roundTrip by Metrics.roundTripMs.collectAsStateWithLifecycle()
 
     // The audio stream lives while the app is visible, and in the background while it plays.
+    // REV-1 (end): the driver's open runs off the main thread, the screen never freezes while it starts.
+    val soundScope = rememberCoroutineScope()
+    val soundOpener = remember(engineAvailable) { SoundOpener(start = { engineAvailable && NativeEngine.start() }, stop = { NativeEngine.stop() }) }
     LifecycleEventEffect(Lifecycle.Event.ON_START) {
         rhythmVm.visible = true
-        val started = engineAvailable && NativeEngine.start()
-        AppLog.add(if (started) "Premier plan : son ouvert" else "Premier plan : son NON ouvert (moteur ${if (engineAvailable) "présent" else "absent"})")
-        if (started) {
-            studioVm.pushAll()
-            rhythmVm.engineStarted()
-            NativeEngine.setMetronomeLevel(SettingsStore.state.value.metronomeLevel)
-            NativeEngine.setBufferBursts(SettingsStore.state.value.bufferBursts)
+        soundOpener.open(soundScope) { started ->
+            AppLog.add(if (started) "Premier plan : son ouvert" else "Premier plan : son NON ouvert (moteur ${if (engineAvailable) "présent" else "absent"})")
+            if (started) {
+                studioVm.pushAll()
+                rhythmVm.engineStarted()
+                NativeEngine.setMetronomeLevel(SettingsStore.state.value.metronomeLevel)
+                NativeEngine.setBufferBursts(SettingsStore.state.value.bufferBursts)
+            }
         }
     }
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
@@ -1138,7 +1142,7 @@ fun AppRoot() {
         // While the transport plays, PlaybackService keeps the music going in the background.
         val keep = rhythmVm.keepsRunningInBackground
         AppLog.add(if (keep) "Arrière-plan : la lecture continue" else "Arrière-plan : son fermé")
-        if (engineAvailable && !keep) NativeEngine.stop()
+        if (engineAvailable && !keep) soundOpener.close()
     }
     val saveError by rhythmVm.session.lastSaveError.collectAsStateWithLifecycle()
     val notice by rhythmVm.notice.collectAsStateWithLifecycle()
@@ -5221,8 +5225,13 @@ internal class SoundOpener(
 
     fun open(scope: kotlinx.coroutines.CoroutineScope, then: (Boolean) -> Unit): kotlinx.coroutines.Job {
         wanted = true
-        val ok = start()
-        return scope.launch { then(ok) }
+        return scope.launch {
+            val ok = kotlinx.coroutines.withContext(io) {
+                // A close came first (its stop already ran): shut the stream this start has just opened.
+                start().also { if (it && !wanted) stop() }
+            }
+            if (wanted) then(ok)
+        }
     }
 
     fun close() {

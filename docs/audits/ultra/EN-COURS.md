@@ -114,3 +114,4 @@
 - 19 h 3a : L28 fini 9d80969d (eq/l28-morceau, base eq/paquet-mo), 15,09 $, archivée. 13 faits, bloqués : REV-23 (moteur), REV-73 bouton, Acidcore grave 1 et 3, Trap N3 → restes. Entre avec fix-mo (même base mo) : paquet mo2 = fix-mo + L28 + intégration dès que FIX-MO dit fini.
 - 19 h 3b : paquet chm2 vert (CI 966) entré par le portail. Suivant : paquet l10 (L10 à L13).
 - 19 h 3c : paquet l10 (L10 à L13 + intégration) 7a85e9776 en CI ; rc refait sur l'intégration (b9bd950d3), part à la prochaine place libre.
+- 19 h 3d : paquet tu vert (CI 967) entré (seul fichier commun avec chm2 : scripts/ci/shards.py, morceaux séparés, selftest et policy verts après fusion). T14-TUTO à ouvrir.

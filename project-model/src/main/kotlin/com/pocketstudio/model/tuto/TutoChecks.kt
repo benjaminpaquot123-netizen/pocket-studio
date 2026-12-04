@@ -170,7 +170,12 @@ class TutoTarget private constructor(base: StarterWizard.Style) {
     /** [course]'s line of [role] over [c] (made long enough for one phrase), null when it has none. */
     private fun lineClip(course: TutoCourse, role: String, c: NoteClip): NoteClip? {
         val line = course.lines[role] ?: return null
-        val phrase = parseLine(line, c.notes.firstOrNull()?.velocity ?: 0.85f)
+        // Its notes as strong as the assistant's on average (LOT-AUDIT-1-3: its first note, an accent, made a
+        // whole bass line at full strength, 3 dB over the assistant's, and the Drop's mids sank under it).
+        // The line's own soft notes (« 0.6 ») stay clearly softer than its others (Tour9TutoSoftNotesTest).
+        val average = c.notes.map { it.velocity }.average().takeIf { !it.isNaN() }?.toFloat() ?: 0.85f
+        val soft = entries(line).mapNotNull { it.velocity }.filter { it < 1f }.maxOrNull()
+        val phrase = parseLine(line, if (soft == null) average else maxOf(average, minOf(1f, soft + 0.25f)))
         val steps = phraseSteps(course, role, phrase)
         val clip = if (c.steps < steps) c.withSteps(steps) else c
         return fitted(clip, phrase, steps, if (role in course.follow) chordDegrees else null, harmony, floorOf(role))

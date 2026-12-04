@@ -482,10 +482,10 @@ class StarterWizardTest {
         com.pocketstudio.model.i18n.I18n.lang = com.pocketstudio.model.i18n.Lang.EN
         try {
             val house = StarterWizard.build(StarterWizard.style("house")!!, StarterWizard.style("house")!!.lines.associate { it.role to null })
-            // G0: the last Drop's own scene (« Drop 3 ») after the others.
-            assertEquals(listOf("Intro", "Groove", "Drop", "Break", "Intro 2", "Montée", "Montée 2", "Drop 2", "Drop 3"), house.allScenes.filter { !it.isDrumBar() }.map { it.label })
+            // G0: the last Drop's own scene (« Drop 3 ») after the others, then the « Fin ».
+            assertEquals(listOf("Intro", "Groove", "Drop", "Break", "Intro 2", "Montée", "Montée 2", "Drop 2", "Drop 3", "Fin"), house.allScenes.filter { !it.isDrumBar() }.map { it.label })
             // Then the one-bar drum scenes (fills, crashes), named too.
-            assertTrue(house.allScenes.drop(9).all { it.isDrumBar() })
+            assertTrue(house.allScenes.drop(10).all { it.isDrumBar() })
             assertEquals("D · Break", house.sceneTitle(3))
             assertEquals(listOf("F · Build-up", "G · Build-up 2", "H · Drop 2"), (5..7).map { house.sceneTitle(it) })
             val pop = StarterWizard.build(StarterWizard.style("pop")!!, emptyMap())

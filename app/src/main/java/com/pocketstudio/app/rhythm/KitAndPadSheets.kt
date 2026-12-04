@@ -205,6 +205,8 @@ data class PadSheetUi(
     val pro: Boolean = false,
     /** The pad's velocity layers: name and the velocity (1..127) each starts from. */
     val layers: List<Pair<String, Int>> = emptyList(),
+    /** The pad is fitted to the tempo (« calé au tempo »): it plays its fitted copy only, its layers wait. */
+    val fitted: Boolean = false,
 )
 
 fun padSheetUi(p: Project, lane: Int, sounds: List<String>, alone: Boolean = false, pro: Boolean = false): PadSheetUi {
@@ -213,6 +215,7 @@ fun padSheetUi(p: Project, lane: Int, sounds: List<String>, alone: Boolean = fal
     return PadSheetUi(
         lane, padName(p, lane), strip?.volume ?: 0.8f, p.drums.lanes[lane].pan, strip?.mute == true, sample != null, sounds, alone,
         pro = pro, layers = sample?.layers.orEmpty().map { DefaultNames.shownSample(it.name) to it.from },
+        fitted = (sample?.fitBeats ?: 0) > 0,
     )
 }
 
@@ -321,6 +324,13 @@ private fun PadLayers(ui: PadSheetUi, actions: PadSheetActions) {
         tr("Frappe forte : un autre son. Le son du pad garde les coups doux."),
         style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
     )
+    if (ui.fitted) {
+        // LOT-AUDIT-3-1: a pad fitted to the tempo plays its fitted copy only; a layer added there was never heard.
+        Text(
+            tr("Pad calé au tempo : ses couches ne jouent pas. Remets-le à sa vitesse pour les entendre."),
+            style = MaterialTheme.typography.bodySmall, color = Neon.Acid, modifier = Modifier.testTag("pad_layers_fitted"),
+        )
+    }
     ui.layers.forEachIndexed { i, (name, from) ->
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(name, Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyMedium)
@@ -332,7 +342,7 @@ private fun PadLayers(ui: PadSheetUi, actions: PadSheetActions) {
             onValueChange = { actions.setLayerFrom(i, it.roundToInt()) }, label = name, valueText = tr("dès %s", percent((from * 100f / 127f).roundToInt())), modifier = Modifier.testTag("pad_layer_slider_$i"),
         )
     }
-    if (ui.layers.size < com.pocketstudio.model.PadLayer.MAX && ui.sounds.isNotEmpty()) {
+    if (!ui.fitted && ui.layers.size < com.pocketstudio.model.PadLayer.MAX && ui.sounds.isNotEmpty()) {
         OutlinedButton(onClick = { choosing = !choosing }, modifier = Modifier.heightIn(min = 48.dp).testTag("pad_layer_add")) {
             Text(if (choosing) tr("Fermer") else tr("Ajouter une couche"))
         }

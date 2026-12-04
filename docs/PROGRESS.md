@@ -1,6 +1,6 @@
 # Avancement
 
-**PAQUET TU ENTRÉ (19 h 3d, CI 967), après CHM2 (CI 966).** En CI : sb, er3, rv18b (relance), l10. Prêt : rc. En réparation : FIX-MO (+ L28), FIX-MX2, FIX-P4C ; L14 au travail ; T14-TUTO s'ouvre.
+**PAQUET L15 ENTRÉ (21 h 5a, CI 984 verte : moteur côté appli), après MO2, L14, RC, L10, ER3, L09.** En CI : mx2, t14a, l34, l35. Au travail : T14-TUTO-2, FIX-P4D, RESTES-A. Puis RESTES-B, captures. Avant la v19 : lot BENTEST-V19.
 
 > **PAQUET BV18 ENTRÉ (2026-12-04 15 h 0x)** : CI 939 verte sur b33050142 (BENTEST-V18 : robot du rapport v16 relancé, raisons des plantages, rejeu une fois ; « tenté », v18 envoyée à Benjamin). 6 captures périmées. Au travail : SON-DNB (session_014RxrDNJGmLMfpoSgf5WNUw), CHARGE-MOTEUR (session_014RxrDNy5P5GJG1mzZ5g9SX), TOUR 14 TUTOS (session_014RxrDMnDFUewpYZu9Q1RTB) ; à ouvrir : ECRANS-RESTES, deux compositeurs IA (acidcore, trap). Objectif (Benjamin, 15 h 3x) : tout le connu corrigé puis v19 ; TRI-CONNUS (session_014RxrDMECAkGRwfAGpR8QJ2) dresse la liste gelée. Suite : paquets des lots à leur « fini », puis lots de la liste.
 

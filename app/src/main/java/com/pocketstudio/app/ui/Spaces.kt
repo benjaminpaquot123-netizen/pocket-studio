@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.background
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.rememberScrollState
@@ -254,8 +255,10 @@ fun SpaceRail(entries: List<NavEntry>) {
 @Composable
 private fun CompactBarItem(e: NavEntry, minLabel: androidx.compose.ui.unit.TextUnit, place: Modifier) {
     val color = if (e.selected) Neon.Cyan else Neon.TextSecondary
+    // ECRANS-RESTES E1: never fillMaxHeight() here: the NavigationBar only sets a minimum height, so at 200 % the bar
+    // stretched over the whole screen. The bar's own 80 dp at least, more only when two big lines need it.
     Column(
-        place.fillMaxHeight()
+        place.heightIn(min = 80.dp)
             .selectable(selected = e.selected, role = androidx.compose.ui.semantics.Role.Tab, onClick = e.onClick)
             .testTag("tab_${e.key}").spot("tab_${e.key}", e.hint)
             .padding(horizontal = 1.dp),

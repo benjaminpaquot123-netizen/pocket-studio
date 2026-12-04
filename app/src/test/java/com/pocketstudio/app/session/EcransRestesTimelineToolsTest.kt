@@ -10,6 +10,8 @@ import com.pocketstudio.model.Project
 import com.pocketstudio.model.SongPart
 import com.pocketstudio.model.copySceneTo
 import com.pocketstudio.ui.PocketStudioTheme
+import androidx.compose.ui.test.onRoot
+import com.github.takahirom.roborazzi.captureRoboImage
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -28,7 +30,7 @@ class EcransRestesTimelineToolsTest {
     @get:Rule
     val compose = createComposeRule()
 
-    private fun render() {
+    private fun render(shot: String) {
         val p = Project(drums = DrumPattern().toggle(0, 0)).sanitized().copySceneTo(1)
             .let { it.copy(song = listOf(SongPart(0, 1), SongPart(1, 1))).sanitized() }
         compose.setContent {
@@ -40,6 +42,7 @@ class EcransRestesTimelineToolsTest {
             }
         }
         compose.waitForIdle()
+        compose.onRoot().captureRoboImage("screenshots/ecrans-restes/$shot.png")
     }
 
     /** The pills' right edge stays clear of the 28 dp fade, or the pill is not there as a word at all. */
@@ -61,7 +64,7 @@ class EcransRestesTimelineToolsTest {
     @Test
     @Config(qualifiers = "w360dp-h780dp-xxhdpi")
     fun phoneToolsAreNotHalfUnderTheFade() {
-        render()
+        render("timeline_tools_phone")
         val p = problems()
         assertTrue(p.joinToString("\n"), p.isEmpty())
     }
@@ -69,7 +72,7 @@ class EcransRestesTimelineToolsTest {
     @Test
     @Config(qualifiers = "w360dp-h780dp-xxhdpi", fontScale = 2f)
     fun bigTextToolsAreNotHalfUnderTheFade() {
-        render()
+        render("timeline_tools_200")
         val p = problems()
         assertTrue(p.joinToString("\n"), p.isEmpty())
     }
@@ -77,7 +80,7 @@ class EcransRestesTimelineToolsTest {
     @Test
     @Config(qualifiers = "w800dp-h1280dp-xhdpi")
     fun aWideScreenKeepsTheWords() {
-        render()
+        render("timeline_tools_tablet")
         for (tag in listOf("timeline_follow", "timeline_loop")) {
             val n = compose.onNode(hasTestTag(tag)).fetchSemanticsNode()
             val text = n.config.getOrElseNullable(androidx.compose.ui.semantics.SemanticsProperties.Text) { null }?.joinToString { it.text }

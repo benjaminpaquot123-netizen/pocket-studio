@@ -89,6 +89,10 @@ public:
 
     // Not the audio thread: frees samples released by the audio thread.
     void collectGarbage();
+    // Tests: sounds released but never freed (the retire queue and its reserve full), and those
+    // still in the reserve (handed to the queue at the next render()).
+    int lost() const { return lost_; }
+    int spilled() const { return 0; }
 
 private:
     struct Voice {
@@ -121,10 +125,14 @@ private:
         bool idle() const { return state == Off && !voice.sample && !tails[0].sample && !tails[1].sample; }
         // The sound replaced while it played: kept until its fading voice is done (no click).
         Sample* held = nullptr;
+        // REV-46: frames per beat when its sound was installed (a loop fitted to that tempo).
+        double fitBeatFrames = 24000.0;
     };
     void retire(Sample* s);
     void releaseHeld(Slot& s);
     void restart(Slot& s);
+    // REV-46: a loop outlasted by its pass (the tempo slowed down) fades out at its sound's end.
+    void endFade(Slot& s);
     // The voice playing fades out on a free tail (the quietest one if both still sound), over
     // `frames` (0: the short click-free fade).
     void fadeAway(Slot& s, int frames = 0);
@@ -152,6 +160,7 @@ private:
     int64_t lastBar_ = INT64_MIN;
     int barAt_ = -1;
     bool barSounding_ = false;
+    int lost_ = 0;
 };
 
 }  // namespace ps

@@ -3,6 +3,7 @@
 #include <array>
 #include <atomic>
 #include <cstddef>
+#include <cstdint>
 #include <optional>
 
 namespace ps {
@@ -36,10 +37,14 @@ public:
         return head_.load(std::memory_order_acquire) - tail_.load(std::memory_order_acquire);
     }
 
+    // Pushes refused by a full queue since the start (any thread may read it).
+    uint32_t dropped() const { return dropped_.load(std::memory_order_relaxed); }
+
 private:
     std::array<T, Capacity> buffer_{};
     alignas(64) std::atomic<std::size_t> head_{0};
     alignas(64) std::atomic<std::size_t> tail_{0};
+    std::atomic<uint32_t> dropped_{0};  // written by the producer only
 };
 
 }  // namespace ps

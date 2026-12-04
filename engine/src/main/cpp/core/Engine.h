@@ -572,6 +572,8 @@ public:
     // Consumer side of the launch events (one thread). False when none is waiting.
     bool popLaunchEvent(LaunchEvent& e) { return launchEvents_.pop(e); }
     static constexpr int kLaunchEvents = 256;
+    // Launch events a full queue refused (the app not reading): it reads slotTag() instead.
+    uint32_t launchEventsDropped() const { return launchEvents_.dropped(); }
     // Increments every time a lane is triggered (pad lights, tests).
     uint32_t laneTriggerCount(int lane) const { return laneTriggers_[lane].load(std::memory_order_relaxed); }
     // Number of metronome clicks triggered since startup (tests).

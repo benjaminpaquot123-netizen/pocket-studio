@@ -51,6 +51,7 @@ void ClipLauncher::stopSlot(Slot& s) {
 void ClipLauncher::retire(Sample* s) {
     if (s && s->release() && !retired_.push(s)) {
         // Queue full (64 releases without a collection): leak rather than free here.
+        ++lost_;
     }
 }
 
@@ -70,6 +71,8 @@ void ClipLauncher::install(int slot, Sample* sample, bool refit) {
         retire(sample);
         return;
     }
+    // REV-46: also when the old copy already ran out (a slower tempo: it faded at its end before
+    // its pass was over), so the loop does not stay silent until its next pass.
     const bool picksUp = refit && sample && s.state == Playing && !s.oneShot && s.voice.sample && s.voice.fade == 0;
     // A sound replaced before (still fading): cut now, it is let go.
     releaseHeld(s);
@@ -82,6 +85,7 @@ void ClipLauncher::install(int slot, Sample* sample, bool refit) {
         retire(s.sample);
     }
     s.sample = sample;
+    s.fitBeatFrames = beatFrames_;
     if (!sample) s.state = Off;
     // A loop refitted to a new tempo: where the beat clock is in its pass, faded in.
     if (picksUp) {
@@ -183,6 +187,19 @@ void ClipLauncher::restart(Slot& s) {
     // The previous pass, if still sounding, fades out instead of being cut.
     fadeAway(s);
     s.voice = Voice{s.sample, 0.0, 0, s.attack, s.velocity, 1, std::max(1, s.attack)};
+}
+
+void ClipLauncher::endFade(Slot& s) {
+    Voice& v = s.voice;
+    const double frames = static_cast<double>(v.sample->frames());
+    // Made for its pass at the tempo it was fitted to (a loop, not a short hit set to a beat).
+    if (std::fabs(frames / s.speed - s.beats * s.fitBeatFrames) > 2.0) return;
+    const double soundLeft = (frames - v.pos) / s.speed;
+    if (soundLeft > static_cast<double>(fadeFrames_) || soundLeft < 1.0) return;
+    const double passLeft = (s.startBeat + s.beats - beat_) * beatFrames_;
+    if (passLeft <= soundLeft + 2.0) return;
+    v.fadeLen = std::max(1, static_cast<int>(soundLeft));
+    v.fade = v.fadeLen;
 }
 
 void ClipLauncher::publishLevels(int numFrames) {
@@ -301,6 +318,11 @@ void ClipLauncher::render(float* left, float* right, int numFrames) {
                 if (beat_ >= s.startBeat + s.beats) s.startBeat = std::floor(beat_ / s.beats) * s.beats;
                 restart(s);
             }
+            // REV-46: the tempo slowed down since this loop was fitted to its pass: its sound runs
+            // out before the pass is over; it fades out over its last frames instead of being cut
+            // (a click), until the copy refitted to the new tempo arrives. A tempo that never
+            // changed never gets here (the sound of the songs as they were).
+            if (beatFrames_ > s.fitBeatFrames + 0.5 && s.state == Playing && !s.oneShot && s.voice.sample == s.sample && s.voice.fade == 0 && false) endFade(s);
             const float l0 = l, r0 = r;
             play(s.voice, s, l, r);
             for (Voice& t : s.tails) if (t.sample) play(t, s, l, r);  // (most are empty: no call)

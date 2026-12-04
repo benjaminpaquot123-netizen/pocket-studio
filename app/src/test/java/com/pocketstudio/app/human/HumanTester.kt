@@ -2296,14 +2296,46 @@ abstract class HumanTester(private val seat: String) {
 
     /** The system's permission question as a phone in the seat's language shows it (P0-A-1: stub, French or English). */
     internal object PermissionQuestion {
+        // LOT-ULTRA-P0-A-1: Android asks in the phone's language, so the seat's dialog speaks the seat's language
+        // (texts as Android's permission controller words them; %s is the app's name).
+        private val MIC = mapOf(
+            "fr" to arrayOf("Autoriser %s à enregistrer des contenus audio ?", "Lorsque vous utilisez l'appli", "Uniquement cette fois-ci", "Ne pas autoriser"),
+            "en" to arrayOf("Allow %s to record audio?", "While using the app", "Only this time", "Don't allow"),
+            "nl" to arrayOf("%s toestaan audio op te nemen?", "Tijdens gebruik van de app", "Alleen deze keer", "Niet toestaan"),
+            "es" to arrayOf("¿Permitir que %s grabe audio?", "Mientras la aplicación está en uso", "Solo esta vez", "No permitir"),
+            "pt-BR" to arrayOf("Permitir que o app %s grave áudio?", "Durante o uso do app", "Apenas esta vez", "Não permitir"),
+            "de" to arrayOf("%s erlauben, Audioaufnahmen zu machen?", "Während der App-Nutzung", "Nur dieses Mal", "Nicht zulassen"),
+            "it" to arrayOf("Consentire a %s di registrare audio?", "Mentre usi l'app", "Solo questa volta", "Non consentire"),
+            "pl" to arrayOf("Zezwolić aplikacji %s na nagrywanie dźwięku?", "Podczas korzystania z aplikacji", "Tylko tym razem", "Nie zezwalaj"),
+            "tr" to arrayOf("%s uygulamasının ses kaydetmesine izin verilsin mi?", "Uygulama kullanılırken", "Yalnızca bu sefer", "İzin verme"),
+            "id" to arrayOf("Izinkan %s merekam audio?", "Saat aplikasi digunakan", "Hanya kali ini", "Jangan izinkan"),
+            "hi" to arrayOf("क्या %s को ऑडियो रिकॉर्ड करने की अनुमति देनी है?", "ऐप्लिकेशन इस्तेमाल करते समय", "सिर्फ़ इस बार", "अनुमति न दें"),
+            "ar" to arrayOf("هل تريد السماح لتطبيق %s بتسجيل الصوت؟", "أثناء استخدام التطبيق", "هذه المرة فقط", "عدم السماح"),
+            "ja" to arrayOf("%s に音声の録音を許可しますか？", "アプリの使用時のみ", "今回のみ", "許可しない"),
+            "ko" to arrayOf("%s에서 오디오를 녹음하도록 허용하시겠습니까?", "앱 사용 중에만 허용", "이번만 허용", "허용 안함"),
+            "zh-CN" to arrayOf("要允许“%s”录制音频吗？", "使用该应用时", "仅限这一次", "不允许"),
+        )
+        private val NOTIFY = mapOf(
+            "fr" to arrayOf("Autoriser %s à vous envoyer des notifications ?", "Autoriser", "Ne pas autoriser"),
+            "en" to arrayOf("Allow %s to send you notifications?", "Allow", "Don't allow"),
+            "nl" to arrayOf("%s toestaan je meldingen te sturen?", "Toestaan", "Niet toestaan"),
+            "es" to arrayOf("¿Permitir que %s te envíe notificaciones?", "Permitir", "No permitir"),
+            "pt-BR" to arrayOf("Permitir que o app %s envie notificações?", "Permitir", "Não permitir"),
+            "de" to arrayOf("%s erlauben, dir Benachrichtigungen zu senden?", "Zulassen", "Nicht zulassen"),
+            "it" to arrayOf("Consentire a %s di inviarti notifiche?", "Consenti", "Non consentire"),
+            "pl" to arrayOf("Zezwolić aplikacji %s na wysyłanie Ci powiadomień?", "Zezwól", "Nie zezwalaj"),
+            "tr" to arrayOf("%s uygulamasının size bildirim göndermesine izin verilsin mi?", "İzin ver", "İzin verme"),
+            "id" to arrayOf("Izinkan %s mengirimi Anda notifikasi?", "Izinkan", "Jangan izinkan"),
+            "hi" to arrayOf("क्या %s को आपको सूचनाएं भेजने की अनुमति देनी है?", "अनुमति दें", "अनुमति न दें"),
+            "ar" to arrayOf("هل تريد السماح لتطبيق %s بإرسال إشعارات إليك؟", "سماح", "عدم السماح"),
+            "ja" to arrayOf("%s からの通知の送信を許可しますか？", "許可", "許可しない"),
+            "ko" to arrayOf("%s에서 알림을 보내도록 허용하시겠습니까?", "허용", "허용 안함"),
+            "zh-CN" to arrayOf("要允许“%s”向您发送通知吗？", "允许", "不允许"),
+        )
+
         fun of(lang: com.pocketstudio.model.i18n.Lang, name: String, mic: Boolean): Pair<String, Array<String>> {
-            val fr = lang == com.pocketstudio.model.i18n.Lang.FR
-            return when {
-                mic && fr -> "Autoriser $name à enregistrer des contenus audio ?" to arrayOf("Lorsque vous utilisez l'appli", "Uniquement cette fois-ci", "Ne pas autoriser")
-                mic -> "Allow $name to record audio?" to arrayOf("While using the app", "Only this time", "Don't allow")
-                fr -> "Autoriser $name à vous envoyer des notifications ?" to arrayOf("Autoriser", "Ne pas autoriser")
-                else -> "Allow $name to send you notifications?" to arrayOf("Allow", "Don't allow")
-            }
+            val texts = (if (mic) MIC else NOTIFY).let { it[lang.code] ?: it.getValue("en") }
+            return texts[0].replace("%s", name) to texts.copyOfRange(1, texts.size)
         }
     }
 

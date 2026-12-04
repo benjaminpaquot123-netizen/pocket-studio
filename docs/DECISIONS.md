@@ -1808,3 +1808,4 @@
 - 2026-12-04 : coût RETOUR-V18 6,13 $ (> 2 $) ; taille gardée. Rapports v16/v18 jamais dans l'intégration (paquet rv18 par cherry-pick).
 - 2026-12-04 : coût ECRANS-RESTES 8,34 $ (> 2 $) ; taille gardée. RV-BACK (Retour des feuilles) rangé dans L17 plutôt qu'un lot RETOUR-2 : même fichiers (ui-components, AppRoot). Retour arrière : lot à part.
 - 2026-12-04 : coût SON-DNB 9,97 $ (> 2 $) ; taille gardée (lot son avec rendus en direct). Retour arrière : lots son plus petits.
+- 2026-12-04 : coût L22 PADS LIVE 6,59 $ (> 2 $) ; taille gardée (lots de 8 à 15 défauts). Retour arrière : lots plus petits.

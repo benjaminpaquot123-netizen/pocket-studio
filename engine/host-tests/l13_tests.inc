@@ -65,8 +65,36 @@ void testSaturatorCompensationGlides() {
     CHECK(worst < 0.25);
 }
 
+
+// Review of REV-146: a track never puts its 808 to sleep, so a key pressed while another has been
+// held for 3.2 s still slides (legato), quietly from where the note was: no new strike.
+void testTrack808HeldKeyStillSlides() {
+    ps::Track808 t;
+    t.prepare(kRate);
+    const int at = kRate * 32 / 10;
+    std::vector<float> out(static_cast<size_t>(at + kRate / 10), 0.0f);
+    t.noteOn(36, 1.0f, 0);
+    t.render(out.data(), at);
+    t.noteOn(43, 1.0f, 0);
+    t.render(out.data() + at, kRate / 10);
+    ps::Track808 f;
+    f.prepare(kRate);
+    std::vector<float> fresh(static_cast<size_t>(kRate / 10), 0.0f);
+    f.noteOn(43, 1.0f, 0);
+    f.render(fresh.data(), kRate / 10);
+    double a = 0.0, b = 0.0;
+    for (int i = 0; i < 48; ++i) {
+        a += static_cast<double>(out[static_cast<size_t>(at + i)]) * out[static_cast<size_t>(at + i)];
+        b += static_cast<double>(fresh[static_cast<size_t>(i)]) * fresh[static_cast<size_t>(i)];
+    }
+    const double ratio = std::sqrt(a / std::max(1e-20, b));
+    std::printf("  track 808, key pressed after 3.2 s held / a fresh strike, first ms: %.3f\n", ratio);
+    CHECK(ratio < 0.5);
+}
+
 }  // namespace l13
 
 #define PS_L13_TESTS \
     {"l13_808_wakes_fresh", l13::test808WakesFresh}, \
-    {"l13_saturator_compensation_glides", l13::testSaturatorCompensationGlides},
+    {"l13_saturator_compensation_glides", l13::testSaturatorCompensationGlides}, \
+    {"l13_track808_held_key_still_slides", l13::testTrack808HeldKeyStillSlides},

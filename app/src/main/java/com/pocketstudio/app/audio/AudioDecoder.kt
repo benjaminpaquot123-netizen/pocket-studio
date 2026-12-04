@@ -115,11 +115,11 @@ object AudioDecoder {
      */
     fun scan(
         context: Context, uri: Uri, maxSeconds: Double, isCancelled: () -> Boolean,
-        progress: (Float) -> Unit = {}, sample: (channels: Int, v: Float) -> Unit,
+        progress: (Float) -> Unit = {}, sample: SampleSink,
     ): Pair<Int, Int> {
         val sink = object : FoldingSink() {
             override fun add(v: Float) {
-                sample(outChannels, v)
+                sample.sample(outChannels, v)
                 size++
             }
         }
@@ -222,6 +222,11 @@ object AudioDecoder {
     /** Audit stage 3: a header with no channels or an impossible rate fails cleanly, before any sample. */
     internal fun checkFormat(rate: Int, channels: Int) {
         if (rate !in RATES || channels !in 1..MAX_CHANNELS) throw IOException(tr("format audio illisible"))
+    }
+
+    /** REV-156 (4): one decoded sample, primitives all the way (a Kotlin function type boxed both, per sample). */
+    fun interface SampleSink {
+        fun sample(channels: Int, v: Float)
     }
 
     /** Receives decoded samples; folds more than two channels into stereo (odd ones left, even ones right). */

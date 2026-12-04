@@ -11169,7 +11169,10 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      */
     @Volatile private var courseStyle: String? = null
 
-    /** The course style the loudness target follows (tests). */
+    /** The course style the loudness target follows (the share sheet says its target). */
+    val courseStyleNow: String? get() = courseStyle
+
+    /** The course style the loudness target follows (tests; the share sheet moves to [courseStyleNow]). */
     internal val courseStyleForTest: String? get() = courseStyle
 
     /** The target [p] is brought to here: its own, or its course's when it has no style (lot RESTES, R2). */
@@ -11933,7 +11936,17 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                                     AppLog.add("M4A : crête décodée trop haute, ${checked.renders} rendu(s), ${checked.encodings} encodage(s), limiteur à " +
                                         "${"%.1f".format(checked.ceiling)} dBTP, gain ${"%.2f".format(checked.gain)}")
                                 }
-                                if (solo == null) decodedPeak = checked.decodedPeakDb
+                                if (solo == null) {
+                                    decodedPeak = checked.decodedPeakDb
+                                    // LOT-COMPO-SORTIE-2: encoded lower, the file is quieter than the mix measured: every
+                                    // reading said (card, « Mesures pro », the report beside it) is the file's.
+                                    if (checked.gain < 1f) {
+                                        loudness = m4aShownLufs(loudness, checked.gain)
+                                        proReport = m4aShownReport(proReport, checked.gain)
+                                        report = m4aShownReport(report, checked.gain)
+                                        truePeak = truePeak?.let { m4aShownLufs(it, checked.gain) }
+                                    }
+                                }
                             } catch (e: Exception) {
                                 // A file half written is never shared.
                                 packed.delete()
@@ -12322,6 +12335,23 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 }
 
 /** A pan as the journal says it, in French whatever the app's language (the report is read in French). */
+/**
+ * LOT-COMPO-SORTIE-2: the loudness an M4A says, [lufs] of the mix measured before encoding, moved by the
+ * [gain] the M4A guard encoded it at (1: unchanged; lower: the file is that much quieter).
+ */
+internal fun m4aShownLufs(lufs: Double?, gain: Float): Double? =
+    if (lufs == null || gain >= 1f || gain <= 0f) lufs else lufs + 20.0 * kotlin.math.log10(gain.toDouble())
+
+/** LOT-COMPO-SORTIE-2: the readings of [r] moved by the M4A guard's [gain] (levels, not ranges nor correlation). */
+internal fun m4aShownReport(r: com.pocketstudio.engine.ExportReport?, gain: Float): com.pocketstudio.engine.ExportReport? {
+    if (r == null || gain >= 1f || gain <= 0f) return r
+    val db = 20.0 * kotlin.math.log10(gain.toDouble())
+    return r.copy(
+        lufs = r.lufs?.plus(db), truePeakDb = r.truePeakDb + db, loudLufs = r.loudLufs?.plus(db),
+        maxMomentary = r.maxMomentary?.plus(db), maxShortTerm = r.maxShortTerm?.plus(db), monoLufs = r.monoLufs?.plus(db),
+    )
+}
+
 internal fun journalPan(pan: Float): String = when {
     pan < -0.05f -> "G ${(-pan * 100).roundToInt()}"
     pan > 0.05f -> "D ${(pan * 100).roundToInt()}"

@@ -8220,6 +8220,7 @@ void testCommandBudgetPerCallback() {
 #include "l10_tests.inc"
 #include "l11_tests.inc"
 #include "l12_tests.inc"
+#include "l13_tests.inc"
 
 int main(int argc, char** argv) {
     const char* only = nullptr;  // a test's name: run that one alone
@@ -8243,6 +8244,7 @@ int main(int argc, char** argv) {
         PS_L10_TESTS
         PS_L11_TESTS
         PS_L12_TESTS
+        PS_L13_TESTS
         {"spsc_queue", testSpscQueue},
         {"pad_strips", testPadStrips},
         {"spsc_float_ring", testSpscFloatRing},

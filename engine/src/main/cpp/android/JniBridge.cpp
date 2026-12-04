@@ -34,11 +34,11 @@ ps::AudioHost& host() {
 
 extern "C" {
 
-JNIEXPORT jboolean JNICALL Java_com_pocketstudio_engine_NativeEngine_start(JNIEnv*, jobject) {
+JNIEXPORT jboolean JNICALL Java_com_pocketstudio_engine_NativeEngine_nativeStart(JNIEnv*, jobject) {
     return host().start() ? JNI_TRUE : JNI_FALSE;
 }
 
-JNIEXPORT void JNICALL Java_com_pocketstudio_engine_NativeEngine_stop(JNIEnv*, jobject) {
+JNIEXPORT void JNICALL Java_com_pocketstudio_engine_NativeEngine_nativeStop(JNIEnv*, jobject) {
     host().stop();
 }
 

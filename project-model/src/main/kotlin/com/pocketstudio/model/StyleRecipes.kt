@@ -738,7 +738,7 @@ internal val STYLE_RECIPES: List<Style> = listOf(
         kitSounds = mapOf(Role.Kick to "sel_hard:kick"),
         effects = listOf(StyleFx("bass", preset = "fat_bass", insert = "PUMP"), StyleFx("kick", preset = "punch"), StyleFx("clap", reverb = 0.2f), StyleFx("pad", reverb = 0.2f), StyleFx("rumble", preset = "rumble"), StyleFx("master", insert = "OTT", params = listOf(0.25f, 0.5f, 0.5f, 0.5f)), StyleFx("pad", insert = "PARAM_EQ", params = listOf(0.392f, 0.4167f, 0.2416f, 0.0f)), StyleFx("lead", insert = "PARAM_EQ", params = listOf(0.392f, 0.4167f, 0.2416f, 0.0f))),
         drop = Layers(setOf(Role.Ride), setOf()),
-        breakWith = Layers(setOf(), setOf(Part.Pad)),
+        breakWith = Layers(setOf(Role.Hat), setOf(Part.Pad)),
         riser = true,
         sweeps = listOf(Sweep("pad", mapOf(3 to (0.25f to 0.6f)))),
     ),

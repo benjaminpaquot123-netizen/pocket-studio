@@ -615,7 +615,7 @@ internal val STYLE_RECIPES: List<Style> = listOf(
         "retro_techno", "Rétro techno", "Techno", 128.0,
         "Les raves belges et hollandaises de 1991 : un énorme synthé qui hurle (le « hoover ») tourne en boucle sur une 909 sèche.",
         listOf(
-            Line(Role.Kick, "X...X...X...X...", "Le kick de la boîte à rythmes 909, sec et puissant, comme dans les raves de 1991."),
+            Line(Role.Kick, "X...X...X...X...", "Le kick de la boîte à rythmes 909, sec et puissant, comme dans les raves de 1991.", layers = listOf("techno")),
             Line(Role.Clap, "....X.......X...", "Le clap 909 sur les temps 2 et 4 claque comme dans un hangar."),
             Line(Role.OpenHat, "..X...X...X...X.", "Le charley ouvert entre les kicks fait le « tchi » qui pousse à sauter."),
             Line(Role.Hat, "xo.oxo.oxo.oxo.o", "Les charleys fermés remplissent les trous pour que ça file vite."),
@@ -969,7 +969,7 @@ internal val STYLE_RECIPES: List<Style> = listOf(
         effects = listOf(StyleFx("lead", delay = 0.3f), StyleFx("bass", insert = "PUMP"), StyleFx("pad", insert = "PUMP", params = listOf(0.45f, 0.4f, 0.0f)), StyleFx("pad", insert = "AUTO_PAN", reverb = 0.35f, params = listOf(0.72f, 0.3f, 0.0f)), StyleFx("pad", insert = "CHORUS", params = listOf(0.3f, 0.4f, 0.4f, 0.35f))),
         riser = true,
         sweeps = listOf(Sweep("pad", mapOf(1 to (0.25f to 1.0f)))),
-        loop = StarterWizard.LoopSpec("sel_dnb", "break", bars = 4),
+        loop = StarterWizard.LoopSpec("sel_dnb", "break", bars = 4, db = -20.0f),
     ),
     Style(
         "neurofunk", "Neurofunk", "Bass music", 174.0,
@@ -1003,7 +1003,6 @@ internal val STYLE_RECIPES: List<Style> = listOf(
         breakWith = Layers(setOf(Role.Hat, Role.Perc), setOf(Part.Pad, Part.Lead)),
         riser = true,
         sweeps = listOf(Sweep("pad", mapOf(1 to (0.25f to 1.0f)))),
-        loop = StarterWizard.LoopSpec("sel_dnb", "break", bars = 4),
     ),
     Style(
         "jungle", "Jungle", "Bass music", 165.0,
@@ -1071,7 +1070,6 @@ internal val STYLE_RECIPES: List<Style> = listOf(
         riser = true,
         sweeps = listOf(Sweep("pad", mapOf(1 to (0.25f to 1.0f)))),
         vocal = Vocal.Shout,
-        loop = StarterWizard.LoopSpec("sel_dnb", "break", bars = 4),
     ),
     Style(
         "dubstep", "Dubstep", "Bass music", 140.0,
@@ -1096,6 +1094,7 @@ internal val STYLE_RECIPES: List<Style> = listOf(
             tips = mapOf(Part.Bass to "La « wobble » : un filtre s'ouvre et se ferme en rythme sur chaque note tenue, ça fait « wob wob ». À la fin, elle monte d'une note, juste assez pour faire frissonner.", Part.Pad to "Une nappe sombre avec de l'écho, dès l'intro et seule dans la pause : elle pose le décor avant que la basse n'arrive.", Part.Lead to "Quelques notes de cloche, rares et inquiétantes, avec beaucoup d'écho : à allumer pour l'ambiance."),
             subBass = true,
             leadKind = LeadKind.Riff,
+            texture = "Nappe chaude",
         ),
         references = listOf("Skrillex – Scary Monsters and Nice Sprites (2010)", "Rusko – Cockney Thug (2007)", "Benga & Coki – Night (2007)", "Skream – Midnight Request Line (2005)", "Digital Mystikz – Anti War Dub (2006)"),
         kit = mapOf(Role.Kick to "sel_dubstep"),

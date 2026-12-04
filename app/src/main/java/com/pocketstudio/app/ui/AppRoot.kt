@@ -862,6 +862,8 @@ fun AppRoot() {
         com.pocketstudio.app.tuto.TutoResume.pick(projectsVm.state.value.projects, tutoStore::load, style, level)?.let { (id, progress) ->
             tutoStore.save(id, progress.copy(active = true))
             SettingsStore.update(context) { it.copy(simpleMode = level == com.pocketstudio.model.tuto.TutoLevel.Facile) }
+            // REV-199 review: the level chosen here is that project's own mode (written by its id: no race with `follow`).
+            com.pocketstudio.app.settings.ProjectModes.set(context, id, level == com.pocketstudio.model.tuto.TutoLevel.Facile)
             Toast.makeText(context, tr("Ton tuto reprend là où tu l'avais laissé."), Toast.LENGTH_LONG).show()
             showProjects = false
             projectsNewOnly = false

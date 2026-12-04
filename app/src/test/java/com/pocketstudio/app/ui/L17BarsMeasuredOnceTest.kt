@@ -28,6 +28,7 @@ class L17BarsMeasuredOnceTest {
     fun aBarChangeDoesNotMeasureTheWordsAgain() {
         var bar by mutableIntStateOf(1)
         // A strip too short for any line: every choice is tried, at every size.
+        barsMeasured = 0 // shared by every test of this sandbox: count this one's only
         compose.setContent { PocketStudioTheme { Box(Modifier.size(width = 40.dp, height = 4.dp)) { BarsFitting(bar, 84, Color.White) } } }
         compose.waitForIdle()
         val first = barsMeasured

@@ -402,13 +402,73 @@ def voice(state, j, m):
     return ("reussie", f"{clips} prise(s) sur une piste audio") if clips else ("non", "aucune prise")
 
 
+# LOT-ULTRA-P0-A-3: the « exports » mission's two targets (LUFS), 1 LU either way, true peak at most -1 dBTP.
+EXPORT_TARGETS = (("Spotify", -14.0), ("club", -9.0))
+EXPORT_TOLERANCE_LU = 1.0
+EXPORT_PEAK_DBTP = -1.0
+
+
+def _loudness(path):
+    """(integrated LUFS, true peak dBTP) of an audio file, by ffprobe (an audio stream) and ffmpeg's ebur128 (4x
+    true peak); None when the file has no audio stream, does not decode, or ffmpeg is absent."""
+    import shutil
+    import subprocess
+    if not shutil.which("ffprobe") or not shutil.which("ffmpeg"):
+        return None
+    probe = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=codec_type",
+                            "-of", "csv=p=0", path], capture_output=True, text=True)
+    if probe.returncode != 0 or "audio" not in probe.stdout:
+        return None
+    run = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", path, "-af", "ebur128=peak=true", "-f", "null", "-"],
+                         capture_output=True, text=True)
+    summary = run.stderr.rsplit("Summary:", 1)[-1] if run.returncode == 0 else ""
+    lufs = re.search(r"I:\s*(-?[\d.]+|-inf) LUFS", summary)
+    peak = re.search(r"Peak:\s*(-?[\d.]+|-inf) dBFS", summary)
+    if not lufs or not peak:
+        return None
+    return float(lufs.group(1)), float(peak.group(1))
+
+
+def _db(x):
+    return f"{x:.1f}".replace("-", "−").replace(".", ",")
+
+
 def exports(state, j, m):
-    files = sorted(set(state.get("shared", [])))
-    if len(files) >= 2:
-        return "reussie", "fichiers : " + ", ".join(files) + " (cibles non mesurées ici : ffprobe à brancher)"
-    if files:
-        return "partielle", "un seul fichier : " + files[0]
-    return "non", "aucun fichier"
+    """exports: « Exporter pour Spotify et pour le club »: the shared audio files, measured (ffprobe, ffmpeg ebur128):
+    one at -14 LUFS and one at -9 LUFS (1 LU either way), each with its true peak at most -1 dBTP."""
+    seat = state.get("_seat", "")
+    names = sorted(set(state.get("shared", [])))
+    paths = [p for p in sorted(glob.glob(os.path.join(seat, "etat", "partage", "*"))) if os.path.isfile(p)]
+    if not names and not paths:
+        return "non", "aucun fichier"
+    if not paths:
+        # Only the journal's names (etat/ without the files): nothing to measure.
+        return ("partielle" if len(names) < 2 else "inconnu"), "fichiers : " + ", ".join(names) + " (absents de etat/partage : niveaux non mesurés)"
+    import shutil
+    if not shutil.which("ffprobe") or not shutil.which("ffmpeg"):
+        return "inconnu", "ffmpeg absent : niveaux non mesurés (" + ", ".join(os.path.basename(p) for p in paths) + ")"
+    measured = []
+    for p in paths:
+        lv = _loudness(p)
+        if lv is not None:
+            measured.append((os.path.basename(p), lv[0], lv[1]))
+    if not measured:
+        return "non", "aucun fichier audio lisible : " + ", ".join(os.path.basename(p) for p in paths)
+    said = "; ".join(f"{n} {_db(l)} LUFS, crête {_db(pk)} dBTP" for n, l, pk in measured)
+    done, missing, used = [], [], set()
+    for target, lufs in EXPORT_TARGETS:
+        hit = next((n for n, l, pk in measured if n not in used and abs(l - lufs) <= EXPORT_TOLERANCE_LU
+                    and pk <= EXPORT_PEAK_DBTP + 0.05), None)
+        if hit:
+            used.add(hit)
+            done.append(f"{target} ({_db(lufs)} LUFS) : {hit}")
+        else:
+            missing.append(f"{target} ({_db(lufs)} LUFS ±1, crête ≤ −1 dBTP)")
+    if not missing:
+        return "reussie", "; ".join(done) + " — " + said
+    if done:
+        return "partielle", "manque : " + ", ".join(missing) + " — " + said
+    return "non", "manque : " + ", ".join(missing) + " — " + said
 
 
 def simple_only(state, j, m):

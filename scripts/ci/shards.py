@@ -179,6 +179,7 @@ KNOWN_SKIPS = {
     "com.pocketstudio.app.synth.Tour10EditionRollGermanTest": 1,
     "com.pocketstudio.app.synth.Tour10EditionRollHintTest": 1,
     "com.pocketstudio.app.synth.Tour8KeyboardBigFontTest": 1,
+    "com.pocketstudio.app.tuto.T11G7GridAtArrivalTest": 1,  # 2026-12-04, lot L33 (EC-46 guard): a seat, skips off the bench
     "com.pocketstudio.app.tuto.T9D09CopyOneTouchTest": 1,
     "com.pocketstudio.app.tuto.T9F034DemoShowsThePartMadeTest": 1,
     "com.pocketstudio.app.tuto.Tour6TutoCellsPanel100Test": 1,

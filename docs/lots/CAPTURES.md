@@ -84,3 +84,16 @@ chaque CI neuve ; impossible à régler dans les fichiers de ce lot (il faudrait
 
 Enregistrées : 523. SUSPECT : 4. Instables : 6. Orphelines : 0.
 Relecture neuve (sous-agent, 20 paires) : OK, ses 2 remarques de chevauchement passées en SUSPECT ci-dessus.
+
+## Suite (lot CAPTURES-SUITE, branche eq/captures-suite)
+
+| Défaut | État | Ce qui a changé |
+|---|---|---|
+| S1 | fait | Structure (Mode simple) : la pendule du morceau et la bande des accords passent au-dessus des parties ; des parties aux mêmes accords tiennent sur une seule ligne (`sameChordsTogether`, SessionScreen.kt). Test : WriteScreenshotTest. |
+| S2 | bloqué | Cause dans `ui/Spaces.kt` (hors liste) : à 200 %, chaque onglet a moins de 52 dp, `CompactBarItem` garde `fillMaxHeight()` dans la NavigationBar, la barre d'onglets s'étire (684 px sur 780) et recouvre la barre du haut. Appelé depuis AppRoot.kt (bottomBar). |
+| S3 | bloqué | Le fondu qui mange « Boucle » vient de `Modifier.fadingHorizontalScroll()` (ui-components FadingScroll.kt) posé dans `session/TimelineScreen.kt` (TimelineTools) ; GuideNav.kt n'y est pour rien. Deux fichiers hors liste. |
+| S4 | fait | Carte des pas : « Tous les pads » reste à côté d'un en-tête de deux lignes entières (aucun mot coupé), au lieu de prendre une ligne à lui ; la carte ne grandit plus et « Décalage / Effacer » reste entier au-dessus de la barre Guide (RhythmScreen.kt, `HeadBesideChip`). À 200 % sur 360 dp, l'en-tête ne tient pas : la puce reste dessous, comme au tour 9. Test : Tour9L4CapturesTest.allPadsStaysBesideATwoLineHead ; capture nav/rhythm_scrolled_under_part. |
+| I1 | fait | Tour9L6ScreenshotTest attend la fin de l'effet d'appui de « + A » et de l'ouverture du menu (horloge avancée de 3 s) avant chaque capture ; aucun seuil élargi. |
+| I2 | fait | Tour7Guide2LookTest ne passe plus par `HumanTester.shot` (qui force l'écriture) : capture Roborazzi normale (enregistrée au record, comparée au compare), morceau arrêté avant la photo, tête de lecture immobile. |
+| B1 | fait | Tour9L4CapturesTest, Tour9L15CapturesTest, Tour9L5bTutoCapturesTest écrivent sous `app/screenshots/tour9-L4`, `tour9-L15`, `tour9-L5b` (35 références commitées) au lieu de `build/` : une CI neuve les compare au lieu de les compter « ajoutées ». Choix du circuit normal plutôt qu'une exclusion : ces écrans (rythme 360 dp, panneau du tuto en 6 langues) méritent d'être comparés. Chaque classe vérifie que ses références existent. |
+| R2 | fait | Feuille de partage d'un projet du tuto en parcours drill : la cible dite est −8,5 (celle de l'export), plus −9. `shareExportLufs(project, courseStyle)` lit le style du parcours (`RhythmViewModel.courseStyleForTest` en test). Test : export/CapturesSuiteR2ShareTargetTest. |

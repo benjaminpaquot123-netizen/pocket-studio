@@ -174,9 +174,11 @@ fun ProjectsScreen(
             }
             // Lot L17 (CI 946): on a short window (a phone lying down) the three ways in took the height of the list and
             // left room for a single project: there they share one line, the list keeps its rows.
-            // Only where the line is wide enough for the three whole names (not a narrow split window, not a big font).
+            // Only where the line is wide enough for the three whole names (not a narrow split window, not a big font: the
+            // font size the screen is drawn at, the phone's and the interface's own, below 130 %, where the names are cut).
             val window = androidx.compose.ui.platform.LocalConfiguration.current
-            if (window.screenHeightDp < SHORT_HEIGHT_DP && window.screenWidthDp >= WIDE_ROW_DP && window.fontScale <= 1.3f) {
+            val font = androidx.compose.ui.platform.LocalDensity.current.fontScale
+            if (window.screenHeightDp < SHORT_HEIGHT_DP && window.screenWidthDp >= WIDE_ROW_DP && font < BIG_FONT) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                     Button(onClick = actions.wizard, modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("project_wizard")) {
                         Icon(Icons.Filled.AutoAwesome, contentDescription = null)
@@ -186,10 +188,8 @@ fun ProjectsScreen(
                         Icon(Icons.Filled.Add, contentDescription = null)
                         Text("  " + tr("Nouveau morceau"), style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
-                    TextButton(onClick = actions.importZip, modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("project_import")) {
-                        Icon(Icons.Filled.Unarchive, contentDescription = null)
-                        Text("  " + tr("Importer un morceau (.zip)"), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    }
+                    // It opens Android's file picker: the shared link row here too (chantier 2, G3), never an orange sentence.
+                    com.pocketstudio.ui.LinkRow(tr("Importer un morceau (.zip)"), onClick = actions.importZip, modifier = Modifier.weight(1f).testTag("project_import"), icon = Icons.Filled.Unarchive)
                 }
             } else {
                 // The guided song first: the main action for a beginner.
@@ -466,3 +466,5 @@ fun shortDate(time: Long, lang: Lang = I18n.lang): String {
 /** Below this window height (dp), the ways in of « Mes projets » share one line (lot L17). */
 private const val SHORT_HEIGHT_DP = 560
 private const val WIDE_ROW_DP = 600
+/** From this font size (130 %), the three names no longer fit one line: they stay one under the other. */
+private const val BIG_FONT = 1.3f

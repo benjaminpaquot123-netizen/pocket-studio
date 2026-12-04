@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="licenses_title">Licenties</string>
+    <string name="licenses_intro">De vrije bouwstenen waaruit BenStudio bestaat, en hun licenties.</string>
+    <string name="licenses_back">Terug</string>
+</resources>

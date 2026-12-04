@@ -36,6 +36,24 @@ val benTestCommit: String = if (!benTest) "" else runCatching {
     providers.exec { commandLine("git", "rev-parse", "--short", "HEAD") }.standardOutput.asText.get().trim()
 }.getOrDefault("?")
 
+// Lot L03 (LOT-BANC-COMPO-1): ps_render for the benches that were not handed one (-Pbench.render), built once
+// from engine/bench into build/bench-tools (the same CMake project as scripts/song-bench.sh and scripts/ecoute.sh).
+val benchRenderDefault = listOf("bench.out", "bench.live", "human.dir", "persona.dir")
+    .any { k -> providers.gradleProperty(k).isPresent } && !providers.gradleProperty("bench.render").isPresent
+val benchRenderDir = rootProject.layout.buildDirectory.dir("bench-tools").get().asFile
+val benchRenderBinary = File(benchRenderDir, "ps_render")
+val benchRenderConfigure = tasks.register<Exec>("benchRenderConfigure") {
+    description = "Configures engine/bench (ps_render) for the benches."
+    commandLine("cmake", "-S", rootProject.file("engine/bench").absolutePath, "-B", benchRenderDir.absolutePath,
+        "-DCMAKE_BUILD_TYPE=Release")
+}
+val benchRenderTool = tasks.register<Exec>("benchRenderTool") {
+    description = "Builds ps_render, the real export of the benches run without -Pbench.render."
+    dependsOn(benchRenderConfigure)
+    commandLine("cmake", "--build", benchRenderDir.absolutePath, "-j", Runtime.getRuntime().availableProcessors().toString(),
+        "--target", "ps_render")
+}
+
 android {
     namespace = "com.pocketstudio.app"
     compileSdk = 37
@@ -144,6 +162,13 @@ android {
                     providers.gradleProperty(key).orNull?.let { value -> it.systemProperty("ps.$key", value) }
                 }
                 if (providers.gradleProperty("human.dir").isPresent) it.maxParallelForks = 4
+                // Lot L03 (LOT-BANC-COMPO-1): a bench run without -Pbench.render exported a fixed test tone, not the song.
+                // Now a bench (seats, songs) builds ps_render itself and exports through it; an empty
+                // -Pbench.render= keeps the stand-in tone on purpose (the CI's unit tests set no bench property).
+                if (benchRenderDefault) {
+                    it.dependsOn(benchRenderTool)
+                    it.systemProperty("ps.bench.render", benchRenderBinary.absolutePath)
+                }
                 // Lot SONS-D-OFFICE: the benches hear the styles' default sounds with no option (PackStore copies them from
                 // the assets); other tests start with no pack. -Pdefault.sounds=0|1 forces it (0: the "before" of a listening).
                 val benches = listOf("bench.out", "bench.live", "bench.render", "real.projects", "human.dir", "persona.dir")

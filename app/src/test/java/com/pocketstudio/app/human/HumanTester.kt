@@ -1106,7 +1106,7 @@ abstract class HumanTester(private val seat: String) {
     internal fun reachTag(tag: String): Pair<Float, Float>? {
         // Tour 8, banc9 (point j): « Mes projets » still loading shows its wheel, not its rows (as Coquille2SeatTest waits).
         val waits = waitWhileListLoads(tag)
-        if (centerOf(tag) == null && centerOf("projects_loading") != null) benchJournal?.appendText(BenchFlags.flag(turnNow, "reach.loading", "« $tag » après le chargement", "projects_loading encore là", waits * 500L, routeNow()) + "\n")
+        if (centerOf(tag) == null && centerOf("projects_loading") != null) listStillLoading(tag, waits)
         val first = centerOf(tag) ?: return null
         if (tag.startsWith("vue_")) return first
         // PLAN-RESTE R.6 (re-reads of banc-r1): an element the screen shows whole is touched where it is, as a finger does.
@@ -1119,7 +1119,7 @@ abstract class HumanTester(private val seat: String) {
             generateSequence(taggedNodes(tag).fetchSemanticsNodes().first().parent) { it.parent }
                 .any { it.config.contains(androidx.compose.ui.semantics.SemanticsActions.ScrollBy) }
         }.getOrDefault(false)
-        if (!scrolls) return first
+        if (!scrolls) return touchedBlind(tag, first)
         if (runCatching { taggedNodes(tag)[0].performScrollTo() }.isSuccess) play("attends 0.5")
         repeat(8) {
             val at = centerOf(tag) ?: return null
@@ -1134,13 +1134,41 @@ abstract class HumanTester(private val seat: String) {
         return aim(tag) ?: centerOf(tag)
     }
 
+    /** REV-266: what the bench said it skipped or guessed, journal or not (read by its own tests). */
+    internal val benchSaid = mutableListOf<String>()
+
+    /**
+     * REV-266: a line the bench says about itself (a shape it could not read, a target touched blind, a list that never came):
+     * in the seat's journal when there is one, else printed as « BANC … » (the test's output), and kept in [benchSaid].
+     */
+    internal fun benchSay(line: String) {
+        benchSaid += line
+        benchJournal?.appendText("#$turnNow $line\n") ?: println(line)
+    }
+
+    /**
+     * REV-266: a target cut by an edge whose drawn part is too small for a finger, in no list that scrolls: nothing brings
+     * it closer, so its middle is touched (where a person would try), and the bench says so instead of guessing in silence.
+     */
+    internal fun touchedBlind(tag: String, at: Pair<Float, Float>): Pair<Float, Float> {
+        benchSay("BANC « $tag » coupé par un bord, dans aucune liste qui défile : touché à l'aveugle en ${at.first.toInt()},${at.second.toInt()}")
+        return at
+    }
+
+    /** REV-266: « Mes projets » still loading after the wait: a flag in a seat's journal, a « BANC » line otherwise. */
+    internal fun listStillLoading(tag: String, waits: Int) {
+        benchJournal?.appendText(BenchFlags.flag(turnNow, "reach.loading", "« $tag » après le chargement", "projects_loading encore là", waits * 500L, routeNow()) + "\n")
+        benchSaid += "BANC « $tag » introuvable : projects_loading encore là après $waits attentes"
+        if (benchJournal == null) println(benchSaid.last())
+    }
+
     private fun inMiddle(at: Pair<Float, Float>) = at.second in 0.2f * screenHeight..0.8f * screenHeight
 
     /**
      * The middle of what is drawn of the node tagged [tag] (see [SeatOptions.drawnAim]), or null when that part is too small
      * for a finger. Tour 8, banc9 (point c): a shape the bench cannot read is said in the seat's journal, not taken as drawn.
      */
-    private fun aim(tag: String): Pair<Float, Float>? = runCatching {
+    internal fun aim(tag: String): Pair<Float, Float>? = runCatching {
         val n = taggedNodes(tag).fetchSemanticsNodes().first()
         val m = app.resources.displayMetrics
         val p = BenchWindows.drawnPosition(n, m)
@@ -1149,7 +1177,7 @@ abstract class HumanTester(private val seat: String) {
             SeatOptions.Box(p.x, p.y, p.x + n.size.width, p.y + n.size.height), SeatOptions.Box(d.left, d.top, d.right, d.bottom),
             m.widthPixels, m.heightPixels, m.density,
         )
-    }.getOrElse { e -> benchJournal?.appendText("#$turnNow BANC forme de « $tag » illisible : ${e.message}\n"); null }
+    }.getOrElse { e -> benchSay("BANC forme de « $tag » illisible : ${e.javaClass.simpleName}: ${e.message}"); null }
 
     /** The buttons (nodes that take a touch) inside the nodes tagged [tag]: a container's middle is its button only when it holds one. */
     private fun actionablesIn(tag: String): Int = runCatching {
@@ -1644,7 +1672,7 @@ abstract class HumanTester(private val seat: String) {
     /** For the bench's own tests (PLAN-RESTE 5.10): runs at the start of each gesture, to provoke an exception there. */
     internal var beforeGesture: ((String) -> Unit)? = null
 
-    private fun play(cmd: String) {
+    internal fun play(cmd: String) {
         beforeGesture?.invoke(cmd)
         followTextDialogs()
         // PLAN-RESTE 5.3 (control 4): a gesture made in (or closing) a window with a text field is timed in real seconds.
@@ -1900,6 +1928,12 @@ abstract class HumanTester(private val seat: String) {
         // Lot « verdicts »: who held the wait (a busy worker), how often it was seen, and where it was the last time.
         val heldBy = LinkedHashMap<String, Pair<Int, List<StackTraceElement>>>()
         val started = System.currentTimeMillis()
+        // REV-233: the last « attends » gave up (nothing moved, or the cap): while the same work is seen (same heartbeat,
+        // same busy worker in the same frames), this one does not pay that wait again. A busy worker still holds the first
+        // wait: real work spinning in one loop looks the same as a stuck one (BenchSeparationWaitTest).
+        if (stillSeen.isNotEmpty() && (slowBenchWorkBusy() || SeparationJob.state.value.busy) &&
+            workSignature(separation?.beats ?: 0L, busyWorker()) in stillSeen) return
+        stillSeen = emptySet()
         // The separation's own flag too: between two of its steps (or before its service ran) no thread is in the stand-in.
         while (slowBenchWorkBusy() || SeparationJob.state.value.busy) {
             val now = System.currentTimeMillis()
@@ -1909,12 +1943,14 @@ abstract class HumanTester(private val seat: String) {
             if (b != beats) heldBy["battement du remplaçant (BenchSeparation)"] = ((heldBy["battement du remplaçant (BenchSeparation)"]?.first ?: 0) + 1) to emptyList()
             if (b != beats || busy != null) { beats = b; movedAt = now }
             if (now - movedAt >= STILL_MS) {
+                stillSeen = setOf(workSignature(b, busy))
                 // A stand-in that stopped moving is the bench's; the flag alone is what the app shows (a phone shows it too).
                 if (slowBenchWorkBusy()) say("Banc : le remplaçant du banc (téléchargement ou séparation) n'avance plus depuis ${STILL_MS / 1000} s : l'attente s'arrête là. Note-le dans « incidents-banc » avec banc?: temps.")
                 break
             }
             if (now >= until) {
                 say("Banc : le travail en cours (téléchargement ou séparation) n'est pas fini après ${SLOW_WORK_CAP_MS / 1000} s d'attente réelle ; attends encore. Si cela dure, note-le dans « incidents-banc » avec banc?: temps : ce peut être le banc ou l'appli.")
+                stillSeen = setOf(workSignature(b, busy))
                 heldWait(heldBy, started)
                 return
             }
@@ -1929,6 +1965,13 @@ abstract class HumanTester(private val seat: String) {
         heldWait(heldBy, started)
         if (waited) settle(200)
     }
+
+    /** REV-233: what was seen when the last « attends » ended on « nothing moves » (empty: it did not). */
+    private var stillSeen: Set<String> = emptySet()
+
+    /** REV-233: the stand-in's heartbeat and the busy worker's frames (class and method, no line), to tell moving from spinning. */
+    private fun workSignature(beats: Long, busy: Thread?): String =
+        "$beats|" + (busy?.let { t -> t.name + ":" + t.stackTrace.take(12).joinToString(";") { "${it.className}.${it.methodName}" } } ?: "-")
 
     /** [waitHeldBy] for this « attends », printed too (the test's output): each thread that held it, seen N times (50 ms apart), its last stack. */
     private fun heldWait(heldBy: Map<String, Pair<Int, List<StackTraceElement>>>, started: Long) {
@@ -2227,21 +2270,9 @@ abstract class HumanTester(private val seat: String) {
             if (req === permissionAsked) return@onActivity
             permissionAsked = req
             val perms = req.requestedPermissions
-            val fr = options.lang == com.pocketstudio.model.i18n.Lang.FR
-            val name = a.applicationInfo.loadLabel(a.packageManager)
+            val name = a.applicationInfo.loadLabel(a.packageManager).toString()
             val mic = perms.any { it == android.Manifest.permission.RECORD_AUDIO }
-            val title = when {
-                mic && fr -> "Autoriser $name à enregistrer des contenus audio ?"
-                mic -> "Allow $name to record audio?"
-                fr -> "Autoriser $name à vous envoyer des notifications ?"
-                else -> "Allow $name to send you notifications?"
-            }
-            val choices = when {
-                mic && fr -> arrayOf("Lorsque vous utilisez l'appli", "Uniquement cette fois-ci", "Ne pas autoriser")
-                mic -> arrayOf("While using the app", "Only this time", "Don't allow")
-                fr -> arrayOf("Autoriser", "Ne pas autoriser")
-                else -> arrayOf("Allow", "Don't allow")
-            }
+            val (title, choices) = PermissionQuestion.of(options.lang, name, mic)
             fun answer(granted: Boolean) {
                 if (granted) shadowOf(app).grantPermissions(*perms) else shadowOf(app).denyPermissions(*perms)
                 // Round 1 (lot banc): the microphone granted, an audio track's take starts now: on the engine's microphone.
@@ -2261,6 +2292,51 @@ abstract class HumanTester(private val seat: String) {
     }
 
     private var permissionAsked: Any? = null
+
+    /** The system's permission question as a phone in the seat's language shows it (P0-A-1: stub, French or English). */
+    internal object PermissionQuestion {
+        // LOT-ULTRA-P0-A-1: Android asks in the phone's language, so the seat's dialog speaks the seat's language
+        // (texts as Android's permission controller words them; %s is the app's name).
+        private val MIC = mapOf(
+            "fr" to arrayOf("Autoriser %s à enregistrer des contenus audio ?", "Lorsque vous utilisez l'appli", "Uniquement cette fois-ci", "Ne pas autoriser"),
+            "en" to arrayOf("Allow %s to record audio?", "While using the app", "Only this time", "Don't allow"),
+            "nl" to arrayOf("%s toestaan audio op te nemen?", "Tijdens gebruik van de app", "Alleen deze keer", "Niet toestaan"),
+            "es" to arrayOf("¿Permitir que %s grabe audio?", "Mientras la aplicación está en uso", "Solo esta vez", "No permitir"),
+            "pt-BR" to arrayOf("Permitir que o app %s grave áudio?", "Durante o uso do app", "Apenas esta vez", "Não permitir"),
+            "de" to arrayOf("%s erlauben, Audioaufnahmen zu machen?", "Während der App-Nutzung", "Nur dieses Mal", "Nicht zulassen"),
+            "it" to arrayOf("Consentire a %s di registrare audio?", "Mentre usi l'app", "Solo questa volta", "Non consentire"),
+            "pl" to arrayOf("Zezwolić aplikacji %s na nagrywanie dźwięku?", "Podczas korzystania z aplikacji", "Tylko tym razem", "Nie zezwalaj"),
+            "tr" to arrayOf("%s uygulamasının ses kaydetmesine izin verilsin mi?", "Uygulama kullanılırken", "Yalnızca bu sefer", "İzin verme"),
+            "id" to arrayOf("Izinkan %s merekam audio?", "Saat aplikasi digunakan", "Hanya kali ini", "Jangan izinkan"),
+            "hi" to arrayOf("क्या %s को ऑडियो रिकॉर्ड करने की अनुमति देनी है?", "ऐप्लिकेशन इस्तेमाल करते समय", "सिर्फ़ इस बार", "अनुमति न दें"),
+            "ar" to arrayOf("هل تريد السماح لتطبيق %s بتسجيل الصوت؟", "أثناء استخدام التطبيق", "هذه المرة فقط", "عدم السماح"),
+            "ja" to arrayOf("%s に音声の録音を許可しますか？", "アプリの使用時のみ", "今回のみ", "許可しない"),
+            "ko" to arrayOf("%s에서 오디오를 녹음하도록 허용하시겠습니까?", "앱 사용 중에만 허용", "이번만 허용", "허용 안함"),
+            "zh-CN" to arrayOf("要允许“%s”录制音频吗？", "使用该应用时", "仅限这一次", "不允许"),
+        )
+        private val NOTIFY = mapOf(
+            "fr" to arrayOf("Autoriser %s à vous envoyer des notifications ?", "Autoriser", "Ne pas autoriser"),
+            "en" to arrayOf("Allow %s to send you notifications?", "Allow", "Don't allow"),
+            "nl" to arrayOf("%s toestaan je meldingen te sturen?", "Toestaan", "Niet toestaan"),
+            "es" to arrayOf("¿Permitir que %s te envíe notificaciones?", "Permitir", "No permitir"),
+            "pt-BR" to arrayOf("Permitir que o app %s envie notificações?", "Permitir", "Não permitir"),
+            "de" to arrayOf("%s erlauben, dir Benachrichtigungen zu senden?", "Zulassen", "Nicht zulassen"),
+            "it" to arrayOf("Consentire a %s di inviarti notifiche?", "Consenti", "Non consentire"),
+            "pl" to arrayOf("Zezwolić aplikacji %s na wysyłanie Ci powiadomień?", "Zezwól", "Nie zezwalaj"),
+            "tr" to arrayOf("%s uygulamasının size bildirim göndermesine izin verilsin mi?", "İzin ver", "İzin verme"),
+            "id" to arrayOf("Izinkan %s mengirimi Anda notifikasi?", "Izinkan", "Jangan izinkan"),
+            "hi" to arrayOf("क्या %s को आपको सूचनाएं भेजने की अनुमति देनी है?", "अनुमति दें", "अनुमति न दें"),
+            "ar" to arrayOf("هل تريد السماح لتطبيق %s بإرسال إشعارات إليك؟", "سماح", "عدم السماح"),
+            "ja" to arrayOf("%s からの通知の送信を許可しますか？", "許可", "許可しない"),
+            "ko" to arrayOf("%s에서 알림을 보내도록 허용하시겠습니까?", "허용", "허용 안함"),
+            "zh-CN" to arrayOf("要允许“%s”向您发送通知吗？", "允许", "不允许"),
+        )
+
+        fun of(lang: com.pocketstudio.model.i18n.Lang, name: String, mic: Boolean): Pair<String, Array<String>> {
+            val texts = (if (mic) MIC else NOTIFY).let { it[lang.code] ?: it.getValue("en") }
+            return texts[0].replace("%s", name) to texts.copyOfRange(1, texts.size)
+        }
+    }
 
     /** What a person would hear now (the pads' own sounds are not heard here, but the Remix's parts are). */
     protected fun heard(): String = buildList {

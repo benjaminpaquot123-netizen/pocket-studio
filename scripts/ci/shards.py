@@ -134,6 +134,9 @@ KNOWN_SKIPS = {
     "com.pocketstudio.app.human.Tour9TutoKickCellsTest": 1,
     "com.pocketstudio.app.human.Tour9TutoSwingInSightTest": 1,
     "com.pocketstudio.app.human.Tour10L5NoticeScreenTest": 1,  # 2026-12-01 correctif P5: tour 10 seat, assumeTrue(-Phuman.dir), measured 1
+    "com.pocketstudio.app.human.HumanTesterSaysWhatItSkipsTest": 1,  # 2026-12-04 lot L04: bench seat, assumeTrue(-Phuman.dir)
+    "com.pocketstudio.app.human.HumanTesterWaitsWhatMovesTest": 1,  # 2026-12-04 lot L04: bench seat, assumeTrue(-Phuman.dir)
+    "com.pocketstudio.app.human.PunchPlaceTest": 1,  # 2026-12-04 lot L01: bench seat, assumeTrue(-Phuman.dir)
     "com.pocketstudio.app.human.Zone3DialogDiagTest": 1,
     "com.pocketstudio.app.human.Zone3JourneysTest": 1,
     "com.pocketstudio.app.human.Zone3Round2Test": 1,
@@ -176,6 +179,7 @@ KNOWN_SKIPS = {
     "com.pocketstudio.app.synth.Tour10EditionRollGermanTest": 1,
     "com.pocketstudio.app.synth.Tour10EditionRollHintTest": 1,
     "com.pocketstudio.app.synth.Tour8KeyboardBigFontTest": 1,
+    "com.pocketstudio.app.tuto.T11G7GridAtArrivalTest": 1,  # 2026-12-04, lot L33 (EC-46 guard): a seat, skips off the bench
     "com.pocketstudio.app.tuto.T9D09CopyOneTouchTest": 1,
     "com.pocketstudio.app.tuto.T9F034DemoShowsThePartMadeTest": 1,
     "com.pocketstudio.app.tuto.Tour6TutoCellsPanel100Test": 1,
@@ -654,9 +658,10 @@ def cmd_selftest(_args):
     return 1 if fails else 0
 
 
-# CLAUDE.md (Livraison): versionCode = CI run number + 100. GitHub expressions cannot add, so every job that builds
-# or names the version sets it with this one shell line, the same everywhere (tour 11, G7).
-VERSION_LINE = 'echo "VERSION_CODE=$((GITHUB_RUN_NUMBER + 100))" >> "$GITHUB_ENV"'
+# CLAUDE.md (Livraison): versionCode = CI run number + 100, never below a published Release (lot L03, REV-4: the
+# « quick » job computes it once, output « version_code »). Every job that builds or names the version sets it with
+# this one shell line, the same everywhere (tour 11, G7).
+VERSION_LINE = 'echo "VERSION_CODE=${{ needs.quick.outputs.version_code }}" >> "$GITHUB_ENV"'
 VERSION_JOBS = ("tests", "sound", "live", "apk", "publish")
 
 

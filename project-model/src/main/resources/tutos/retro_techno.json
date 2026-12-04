@@ -156,6 +156,15 @@
           "spot": "notes.track",
           "target": "bass",
           "listen": "parts:kick,bass"
+        },
+        {
+          "id": "bass_pump",
+          "levels": "p",
+          "text": "À toi : dans Mix, mets l'effet « Pompe » sur la piste Basse : elle se baisse à chaque kick, et le kick passe devant.",
+          "check": "insert:PUMP",
+          "spot": "mixer.strip",
+          "target": "bass",
+          "listen": "parts:kick,bass"
         }
       ]
     },

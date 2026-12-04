@@ -64,9 +64,13 @@ public:
     // (the kick 6 dB down, the hats bright and 17 dB up: WizardMix.KIT_LUFS_V2); 3, « kit v3 »
     // (phase 34): the kick is the short studio kick, the second kick its hard variant, the hats
     // get a bright sizzle layer and the clap four bursts with air. From the next hits on.
+    // The kicks take their version's settings only when they change sound (into or out of v3): a
+    // SetKitVersion sent again keeps the tune a SetPadVoiceParam gave them.
     void setVersion(int version) {
-        version_ = std::clamp(version, 1, 3);
-        applyVersion();
+        const int next = std::clamp(version, 1, 3);
+        const bool kicksChange = (next >= 3) != (version_ >= 3);
+        version_ = next;
+        applyVersion(kicksChange ? kAllKicks : kNoKick);
     }
     int version() const { return version_; }
     // Real-time safe: the pad plays `kind` from its next hit on (its settings kept).
@@ -123,7 +127,11 @@ private:
 
     float renderVoice(int voice, bool trig, float velocity);
     float renderStudio(int voice, int kind, bool trig, float velocity);
-    void applyVersion();  // the voices' settings that differ in kit v2 and v3 (real-time safe)
+    // The voices' settings that differ in kit v2 and v3 (real-time safe). kicks: kAllKicks, kNoKick
+    // (the hats only), or the one kick voice that came back to the kit's own voice.
+    static constexpr int kAllKicks = -1;
+    static constexpr int kNoKick = -2;
+    void applyVersion(int kicks);
     // Calls sink(voice, frame, value, gainLeft, gainRight) for every sample a voice adds.
     template <typename Sink> void renderTo(int numFrames, Sink&& sink);
 

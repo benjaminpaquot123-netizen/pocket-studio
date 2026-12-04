@@ -220,13 +220,18 @@ void DrumKit::prepare(int sampleRate) {
     sizzleClosedCoef_ = decayFor(0.018f, sampleRate);
     sizzleOpenCoef_ = decayFor(0.16f, sampleRate);
     clapAirCoef_ = decayFor(0.03f, sampleRate);
-    applyVersion();
+    applyVersion(kAllKicks);
 }
 
 void DrumKit::setKind(int voice, int kind) {
     if (voice < 0 || voice >= kVoices || kind < 0 || kind >= kKinds) return;
     const auto idx = static_cast<size_t>(voice);
-    if (kind_[idx] == kind) return;
+    if (kind_[idx] == kind) {
+        // A pad set to the kit's own voice again (the app does it before a project's settings)
+        // drops the last project's tune: kit v3's kick takes its studio settings again.
+        if (kind == KitVoice) applyVersion(voice);
+        return;
+    }
     kind_[idx] = kind;
     Pro& p = pro_[idx];
     p.settings = defaultsFor(kind);
@@ -241,8 +246,9 @@ void DrumKit::setKind(int voice, int kind) {
     p.rumble.env = 0.0f;
     // The recorded kick's settings too: a pad switched to it never keeps another style's file or gain.
     p.sample = SampleKick{};
-    // Back to the kit's own voice: kit v3's kicks take their studio settings again.
-    if (kind == KitVoice) applyVersion();
+    // Back to the kit's own voice: this kick takes its kit v3 studio settings again (the other
+    // kick keeps its own).
+    if (kind == KitVoice) applyVersion(voice);
 }
 
 void DrumKit::setVoiceParam(int voice, int param, float value) {
@@ -289,10 +295,11 @@ float DrumKit::voiceParam(int voice, int param) const {
     }
 }
 
-void DrumKit::applyVersion() {
+void DrumKit::applyVersion(int kicks) {
     // Kit v3's two kicks are the studio kick and its hard variant, with their settings (a
     // SetPadVoiceParam after the version tunes them); back to v1 or v2, the kit's own kicks.
     for (int voice : {static_cast<int>(Kick), static_cast<int>(Kick2)}) {
+        if (kicks != kAllKicks && kicks != voice) continue;
         const auto idx = static_cast<size_t>(voice);
         if (kind_[idx] != KitVoice) continue;
         Pro& p = pro_[idx];

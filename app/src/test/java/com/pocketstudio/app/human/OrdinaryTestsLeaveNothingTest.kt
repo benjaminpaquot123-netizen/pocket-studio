@@ -98,6 +98,41 @@ class OrdinaryTestsLeaveNothingTest {
         }
     }
 
+    /**
+     * L01, REV-260 (CI 936, line 91 of the case above: « red itself, by name: null »): when the held workers let go, one
+     * takes the app's work from the queue; for a moment the queue is empty and no worker is in the app's code yet, and the
+     * check, seeing nothing, said the work had ended. That moment is made 40 ms long here (a worker preempted on a loaded
+     * machine): the work taken must still be caught once it reaches the app's code.
+     */
+    @Test
+    fun c_anOrdinaryTestWhoseWorkIsTakenButNotYetRunIsRedItself() {
+        val name = "c_anOrdinaryTestWhoseWorkIsTakenButNotYetRunIsRedItself"
+        val cores = Runtime.getRuntime().availableProcessors().coerceAtLeast(2)
+        val held = java.util.concurrent.CountDownLatch(cores)
+        val release = java.util.concurrent.CountDownLatch(1)
+        val hold = benchhold.HeldWorker(held, release)
+        repeat(cores) { kotlinx.coroutines.Dispatchers.Default.dispatch(kotlin.coroutines.EmptyCoroutineContext, hold) }
+        val releaser = Thread { Thread.sleep(300); release.countDown() }.apply { start() }
+        val stop = java.util.concurrent.atomic.AtomicBoolean(false)
+        val ran = java.util.concurrent.CountDownLatch(1)
+        // The app's work (this class's code), reached only after the worker's gap in code that is not the app's.
+        val late = benchhold.LateHand(release, 40) { ran.countDown(); while (!stop.get()) Thread.sleep(20) }
+        try {
+            assertTrue("every worker held", held.await(30, java.util.concurrent.TimeUnit.SECONDS))
+            kotlinx.coroutines.Dispatchers.Default.dispatch(kotlin.coroutines.EmptyCoroutineContext, late)
+            assertTrue("the work waits in the queue when the check is asked", BenchPristine.queuedWork() > 0)
+            val m = javaClass.getMethod(name)
+            val e = runCatching { (app as com.pocketstudio.app.StrictTestApplication).afterTest(m) }.exceptionOrNull()
+            assertTrue("red itself, by name: $e", e is AssertionError && name in e.message.orEmpty())
+            assertTrue("naming the work: ${e?.message}", "OrdinaryTestsLeaveNothingTest" in e?.message.orEmpty() && "worker" in e?.message.orEmpty())
+            assertTrue("the app's work did run", ran.count == 0L)
+        } finally {
+            stop.set(true)
+            release.countDown()
+            releaser.join(5_000)
+        }
+    }
+
     private fun leavesTheAppsWorkRunning(name: String) {
         val stop = java.util.concurrent.atomic.AtomicBoolean(false)
         val running = java.util.concurrent.CountDownLatch(1)

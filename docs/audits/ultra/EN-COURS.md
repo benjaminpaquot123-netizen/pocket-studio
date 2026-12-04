@@ -104,3 +104,4 @@
 - 18 h 5g : mx rouge (CI 958 : SpacesTest geste synth, ScenariosVraisEcrans projets) → FIX-MX ouvert (session_014RxrDP9RyUKsMSyHhzB7xF, eq/fix-mx) ; rv18b + ccr lancé (11e50e2c1).
 - 18 h 5h : fix-chm vert (CI 960) mais sans l'intégration (recouvre shards.py) → paquet chm2 = fix-chm + ccr lancé (2d968ada9).
 - 18 h 5i : L33 fini 23b2281f5 (14,44 $, archivé) → paquet tu = L33 + L32 + ccr, prêt dc7992235 (T11G7 ajouté aux skips connus), lancé dès qu'une place se libère. Restes : KICK-CORRIGE-3 (GuideAnalyzer.kt), message accord mixte REV-275 (i18n). T14-TUTO s'ouvre quand tu est entré.
+- 18 h 5j : er2 rouge (CI 961 : LinkRowEverywhere project_import, CaptureMatrixPhoneLand projects_fr_1.3, en-tête Mes projets de L17) → FIX-ER2 ouvert (session_014RxrDMJF1G13YN9SvFXCfq, eq/fix-er2) ; paquet tu lancé (dc7992235).

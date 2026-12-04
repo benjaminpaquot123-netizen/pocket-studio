@@ -517,12 +517,20 @@
   "notes": "The overdriven TR-909 kick IS the bass: tuned to the key and distorted until it 'sings' the root. The built-in kick sits at 47 Hz (F#1), so the key is F#: the kick plays the root, and its distortion (distortion preset) adds the audible harmonics. A pack kick is not retuned (no per-recipe pad pitch yet). The bass part stays off; if used, it doubles the kick on F#1. Early Rotterdam 150-180 BPM, 190-200 by the mid-90s. Top layer: a hoover/choir stab held on the 1, plus a piercing minor riff in 8ths over a pedal root (lead, off). Closed hats moved off the open hat's steps.",
   "build": true,
   "riser": true,
+  "break": [
+   "chords",
+   "lead"
+  ],
   "sweeps": [
    {
     "on": "chords",
     "groove": [
      0.3,
      1.0
+    ],
+    "break": [
+     0.3,
+     0.75
     ]
    }
   ]

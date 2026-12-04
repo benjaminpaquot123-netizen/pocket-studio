@@ -370,7 +370,7 @@ internal val STYLE_RECIPES: List<Style> = listOf(
         sweeps = listOf(Sweep("bass", mapOf(3 to (0.3f to 0.85f)))),
         vocal = Vocal.Answer,
         vocalSample = "vocal_chops:vocal_12",
-        mix = StarterWizard.StyleMix(glueBlend = 0.6f, busDrive = 0.55f),
+        mix = StarterWizard.StyleMix(glueBlend = 0.6f, busDrive = 0.35f),
     ),
     Style(
         "uk_garage", "UK Garage", "House", 132.0,
@@ -738,8 +738,9 @@ internal val STYLE_RECIPES: List<Style> = listOf(
         kitSounds = mapOf(Role.Kick to "sel_hard:kick"),
         effects = listOf(StyleFx("bass", preset = "fat_bass", insert = "PUMP"), StyleFx("kick", preset = "punch"), StyleFx("clap", reverb = 0.2f), StyleFx("pad", reverb = 0.2f), StyleFx("rumble", preset = "rumble"), StyleFx("master", insert = "OTT", params = listOf(0.25f, 0.5f, 0.5f, 0.5f)), StyleFx("pad", insert = "PARAM_EQ", params = listOf(0.392f, 0.4167f, 0.2416f, 0.0f)), StyleFx("lead", insert = "PARAM_EQ", params = listOf(0.392f, 0.4167f, 0.2416f, 0.0f))),
         drop = Layers(setOf(Role.Ride), setOf()),
+        breakWith = Layers(setOf(), setOf(Part.Pad, Part.Lead)),
         riser = true,
-        sweeps = listOf(Sweep("pad", mapOf(3 to (0.3f to 0.9f)))),
+        sweeps = listOf(Sweep("pad", mapOf(3 to (0.3f to 0.75f)))),
     ),
     Style(
         "acid_techno", "Acid techno", "Techno", 138.0,
@@ -798,8 +799,9 @@ internal val STYLE_RECIPES: List<Style> = listOf(
         kitSounds = mapOf(Role.Kick to "sel_hard:kick"),
         form = SongForm.Build,
         effects = listOf(StyleFx("kick", preset = "distortion"), StyleFx("snare", reverb = 0.3f), StyleFx("pad", reverb = 0.25f), StyleFx("master", insert = "OTT", params = listOf(0.3f, 0.5f, 0.5f, 0.5f)), StyleFx("pad", insert = "PARAM_EQ", params = listOf(0.392f, 0.4167f, 0.2416f, 0.0f))),
+        breakWith = Layers(setOf(), setOf(Part.Pad, Part.Lead)),
         riser = true,
-        sweeps = listOf(Sweep("pad", mapOf(1 to (0.3f to 1.0f)))),
+        sweeps = listOf(Sweep("pad", mapOf(1 to (0.3f to 1.0f), 3 to (0.3f to 0.75f)))),
     ),
     Style(
         "acidcore", "Acidcore", "Techno", 185.0,
@@ -891,8 +893,9 @@ internal val STYLE_RECIPES: List<Style> = listOf(
         kitSounds = mapOf(Role.Clap to "sel_edm:clap"),
         effects = listOf(StyleFx("bass", preset = "pump"), StyleFx("pad", preset = "pump", reverb = 0.35f), StyleFx("lead", reverb = 0.3f, delay = 0.25f), StyleFx("clap", reverb = 0.25f), StyleFx("master", insert = "OTT", params = listOf(0.25f, 0.5f, 0.5f, 0.5f))),
         drop = Layers(setOf(Role.Ride, Role.Perc2), setOf()),
+        breakWith = Layers(setOf(), setOf(Part.Pad, Part.Lead)),
         riser = true,
-        sweeps = listOf(Sweep("pad", mapOf(1 to (0.35f to 0.8f), 3 to (0.3f to 1.0f)))),
+        sweeps = listOf(Sweep("pad", mapOf(1 to (0.35f to 0.8f), 3 to (0.3f to 0.7f)))),
     ),
     Style(
         "dnb", "Drum & bass", "Bass music", 174.0,

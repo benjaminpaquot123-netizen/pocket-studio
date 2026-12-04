@@ -93,7 +93,7 @@ class GenerateViewModel(app: Application) : AndroidViewModel(app) {
         SeparationService.downloadGenerationModel(getApplication())
     }
 
-    fun cancelDownload() = SeparationService.cancel(getApplication())
+    fun cancelDownload() = SeparationService.cancelGenerationDownload(getApplication())
 
     fun removeModel() {
         if (GenerationJob.generating.get()) return

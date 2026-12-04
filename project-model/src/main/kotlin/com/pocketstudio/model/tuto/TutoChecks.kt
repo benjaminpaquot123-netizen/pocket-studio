@@ -845,7 +845,7 @@ object TutoChecks {
     fun asksSoft(step: TutoStep): Boolean = wordsOf(step).all { "« Doux »" in it }
 
     /** The words a step shows: at its level ([TutoStep.shownAt]), else both levels'. */
-    private fun wordsOf(step: TutoStep): List<String> =
+    internal fun wordsOf(step: TutoStep): List<String> =
         step.shownAt?.let { listOf(step.textFor(it)) } ?: listOfNotNull(step.text, step.textPro)
 
     /** Words asking for softer or harder hits (« un coup doux », « fantômes », « plus forts sur les temps »). */

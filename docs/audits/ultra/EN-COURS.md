@@ -71,10 +71,10 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-04 · paquet 9 : CI 953 verte ; juge 166 (avant ?) ; captures 17 périmées
-  - tête : 8ed3c4e8 · paquet suivant : fermé tant que ce n'est pas vert
+- 2026-12-04 · paquet 9 : CI 956 verte ; juge 166 (avant ?) ; captures 12 périmées
+  - tête : 5b261708 · paquet suivant : fermé tant que ce n'est pas vert
   - juge : pas de paquet d'avant dans scripts/bench/portail-paquets.tsv : comparaison sautée (docs/audits/ultra/portail/2026-11-25-tour-9-gr-styles2/selftest-chantier.txt)
-  - captures 17 périmées (travail « Build, unit tests, screenshots »)
+  - captures 12 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
 - 17 h 3z : L27 SESSION FINI 55285fcc (6,57 $, archivée) ; tenté CAPTURES-3/4, MODELE-3/4, SESSION-SYNTH-3 partiel ; bloqués MODELE-1/2 et Couplet PartIntents (→ L30), SORTIE-6, AUDIT-1-4, RET-206c, SYNTH-3 AppRoot:3009 (→ L17). Ajouté au paquet lv (8ed3c4e83 = ccr + L21 + L05 + L27, CI en attente d'une place). Ouvert L30 MODELE session_014RxrDNwzephCfK2N8GLnaA (eq/l30-modele, depuis eq/l27-session).
 - 17 h 4x : paquet er CI 946 ROUGE : ScenariosVraisEcransTabletteTest#theSongIsLeftWhilePlayingForAnotherProjectThenComesBackIntact (autre projet absent de « Mes projets ») + 53 captures du guide changées → extrait envoyé à L17 (bâti sur er). Une place de CI libérée → paquet lv lancé.
@@ -97,3 +97,4 @@
 - 18 h 4c : L07 BANC-BENTEST FINI fb77da90 (9,84 $, archivée) : RV-R4, RV-MISC23, V18-9, V17-2/3/4 faits, EC-27/28 déjà faits ; tentés V16-11, V16-1, EC-29 ; bloqués V18-1 (Remise.kt → restes), V16-1 C4 (ScenariosV16.kt → restes). Shard 4/6 trop long de la CI 945 : aucun test ne pend seul, rien changé (à surveiller). Paquet rv18b = l07 (contient rv18) + ccr (eq/paquet-rv18b 30ad2d472, poussé ; CI à la prochaine place libre, après er2).
 - 18 h 5a : paquet lv (L21 + L05 + L27) entré, CI 953 verte, 17 captures périmées ; conflit BodyHeardTest (union des deux), :project-model:test vert en local. Paquet er2 en CI. RVM FINI 892e93e6 (15,27 $, archivée ; bloqués : pliage des puces et « Écouter » → live/, ShareSheet.kt:975, WavExporter.copyToMusic, écran d'accueil, LibraryScreen.kt → restes). L30 MODELE FINI de73d04d (11,31 $, archivée ; REV-50 et REV-35 écrans, REV-251 DrumKitInfo.kt → restes). Paquet mo = L06 + RVM + L30 (eq/paquet-mo, à refaire sur ccr puis CI). L28 ouvrable.
 - 18 h 5b : L31 fini 391f15c2 (9,09 $ ; REV-131 bloqué TakeJournalStore/LiveTakeJournals, REV-155 partiel bloqué MainViewModel/CrashReporter/JournalFiles, REV-30 annulation bloquée AppRoot/RhythmViewModel, LOT-AUDIT-0-1 branchement via L17 → restes) ; L31 va dans un paquet. L28 ouvert (session_014RxrDKJancbuALLD3XFsYv, eq/l28-morceau depuis eq/paquet-mo).
+- 18 h 5c : paquet re (L24, L26) CI 956 verte → ENTRÉ. Place libre → lancer mo (refait sur ccr).

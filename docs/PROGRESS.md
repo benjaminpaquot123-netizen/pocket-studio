@@ -1,6 +1,6 @@
 # Avancement
 
-**PAQUET LV ENTRÉ (2026-12-04 18 h 5x)** : CI 953 verte sur 8ed3c4e83 (L21 live, L05 banc tests, L27 session ; « tenté » ; conflit BodyHeardTest réglé, tests du modèle verts). Avant : hb, l22. 17 captures périmées (à réenregistrer dans un lot captures). Objectif : vider la liste connue (docs/audits/ultra/LISTE-CONNUE.md sur eq/tri-connus), puis compiler la v19 sans redemander (feu vert de Benjamin 17 h 55). En CI : re (956), fix-chm (955), mx (L25+L18+L23), er2 (L17) ; prêts : rv18b (L07), mo (L06+RVM+L30, à remettre à jour) ; à ouvrir : L28 (A/session + Scenes.kt). Prochaine étape : à chaque CI verte, entrer le paquet ; à chaque « fini », ranger et ouvrir le lot libre suivant.
+**PAQUET RE ENTRÉ (18 h 5c).** En CI : fix-chm (955), mx (958), er2. Prêts : rv18b, mo, L31. Ouvert : L28 (+ L12, L33, L16, FIX-CHM, L08).
 
 > **PAQUET BV18 ENTRÉ (2026-12-04 15 h 0x)** : CI 939 verte sur b33050142 (BENTEST-V18 : robot du rapport v16 relancé, raisons des plantages, rejeu une fois ; « tenté », v18 envoyée à Benjamin). 6 captures périmées. Au travail : SON-DNB (session_014RxrDNJGmLMfpoSgf5WNUw), CHARGE-MOTEUR (session_014RxrDNy5P5GJG1mzZ5g9SX), TOUR 14 TUTOS (session_014RxrDMnDFUewpYZu9Q1RTB) ; à ouvrir : ECRANS-RESTES, deux compositeurs IA (acidcore, trap). Objectif (Benjamin, 15 h 3x) : tout le connu corrigé puis v19 ; TRI-CONNUS (session_014RxrDMECAkGRwfAGpR8QJ2) dresse la liste gelée. Suite : paquets des lots à leur « fini », puis lots de la liste.
 

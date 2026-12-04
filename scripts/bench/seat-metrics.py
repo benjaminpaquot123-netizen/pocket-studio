@@ -444,6 +444,9 @@ def exports(state, j, m):
     if not paths:
         # Only the journal's names (etat/ without the files): nothing to measure.
         return ("partielle" if len(names) < 2 else "inconnu"), "fichiers : " + ", ".join(names) + " (absents de etat/partage : niveaux non mesurés)"
+    import shutil
+    if not shutil.which("ffprobe") or not shutil.which("ffmpeg"):
+        return "inconnu", "ffmpeg absent : niveaux non mesurés (" + ", ".join(os.path.basename(p) for p in paths) + ")"
     measured = []
     for p in paths:
         lv = _loudness(p)

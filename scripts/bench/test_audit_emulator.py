@@ -19,7 +19,8 @@ echo "$*" >> "$FAKE_LOG"
 case "$*" in
   "logcat -d"*) cat "$FAKE_LOGCAT" 2>/dev/null ;;
   *"am start -W"*) printf 'Status: ok\nTotalTime: 900\n' ;;
-  *"dumpsys package com.pocketstudio"*) printf 'firstInstallTime=2026-01-01 10:00:00\nlastUpdateTime=2026-01-02 10:00:00\nandroid.permission.POST_NOTIFICATIONS: granted=false\n' ;;
+  *"dumpsys package com.pocketstudio"*) t=2026-01-01; [ -n "$FAKE_WIPE" ] && grep -q "install -r" "$FAKE_LOG" && t=2026-03-03
+    printf "firstInstallTime=$t 10:00:00\nlastUpdateTime=2026-01-02 10:00:00\nandroid.permission.POST_NOTIFICATIONS: granted=false\n" ;;
   *"dumpsys deviceidle whitelist"*) printf 'system-excidle,com.android.shell,1000\n' ;;
   *"bmgr backupnow"*) printf 'Package com.pocketstudio with result: Success\nBackup finished with result: Success\n' ;;
   *"dumpsys window"*) printf 'mCurrentFocus=Window{1 u0 com.pocketstudio/com.pocketstudio.app.MainActivity}\n' ;;
@@ -30,7 +31,7 @@ exit 0
 '''
 
 
-def run(tmp, crash):
+def run(tmp, crash, wipe=False):
     bindir = os.path.join(tmp, "bin")
     os.makedirs(bindir, exist_ok=True)
     adb = os.path.join(bindir, "adb")
@@ -44,7 +45,7 @@ def run(tmp, crash):
     with open(logcat, "w") as f:
         f.write("12-04 10:00:00.000 E/AndroidRuntime( 123): FATAL EXCEPTION: main\n"
                 "12-04 10:00:00.000 E/AndroidRuntime( 123): Process: com.pocketstudio, PID: 123\n" if crash else "")
-    env = dict(os.environ, PATH=bindir + os.pathsep + os.environ["PATH"], FAKE_LOG=log, FAKE_LOGCAT=logcat, SETTLE="0")
+    env = dict(os.environ, PATH=bindir + os.pathsep + os.environ["PATH"], FAKE_LOG=log, FAKE_LOGCAT=logcat, SETTLE="0", FAKE_WIPE="1" if wipe else "")
     p = subprocess.run(["bash", SCRIPT, os.path.join(tmp, "new.apk"), "--previous", os.path.join(tmp, "old.apk"), "--out", out],
                        capture_output=True, text=True, env=env, timeout=120)
     calls = open(log).read().splitlines() if os.path.exists(log) else []
@@ -83,6 +84,14 @@ def main():
         p, _, summary = run(tmp, crash=True)
         if p.returncode == 0 or "FAIL" not in summary:
             failures.append(f"a crash of the app in the log did not fail the run ({p.returncode}): {summary!r}")
+    with tempfile.TemporaryDirectory() as tmp:
+        p, _, summary = run(tmp, crash=False, wipe=True)
+        if p.returncode == 0 or "perdues" not in summary:
+            failures.append(f"data lost by the install over (first install time changed) did not fail the run: {summary!r}")
+    with tempfile.TemporaryDirectory() as tmp:
+        p = subprocess.run(["bash", SCRIPT, __file__, "--out"], capture_output=True, text=True)
+        if p.returncode != 2:
+            failures.append(f"« --out » with no value: exit {p.returncode}, not the usage error 2")
     if failures:
         print("test_audit_emulator: FAILED\n  " + "\n  ".join(failures))
         return 1

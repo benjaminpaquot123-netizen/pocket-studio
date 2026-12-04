@@ -121,6 +121,7 @@ void* valloc(size_t n) {
 void* pvalloc(size_t n) {
     countNew();
     const size_t page = static_cast<size_t>(sysconf(_SC_PAGESIZE));
+    if (n > SIZE_MAX - page) return nullptr;  // as glibc: no size to round up to
     return __libc_memalign(page, n ? (n + page - 1) / page * page : page);
 }
 void free(void* p) {

@@ -22,6 +22,7 @@ shift
 PREV=""
 OUT="$ROOT/app/build/first-launch"
 while [ $# -gt 0 ]; do
+    [ $# -ge 2 ] || { echo "$1: a value is missing" >&2; exit 2; }
     case "$1" in
         --previous) PREV="$2"; shift 2 ;;
         --out) OUT="$2"; shift 2 ;;
@@ -58,7 +59,8 @@ adb install -r "$APK" > "$OUT/install.txt" 2>&1 && grep -q Success "$OUT/install
     || fail "installation de $(basename "$APK")$([ -n "$PREV" ] && echo " par-dessus la précédente")"
 if [ -n "$PREV" ]; then
     after="$(first_install)"
-    [ -n "$before" ] && [ "$before" != "$after" ] && fail "installation par-dessus : la première installation a changé ($before → $after), les données sont perdues"
+    if [ -z "$before" ] || [ -z "$after" ]; then note "installation par-dessus : première installation illisible (dumpsys)"
+    elif [ "$before" != "$after" ]; then fail "installation par-dessus : la première installation a changé ($before → $after), les données sont perdues"; fi
     note "installation par-dessus l'APK précédente : faite (première installation $after)"
 else
     note "installation par-dessus : non jouée (pas d'--previous), installation neuve seulement"

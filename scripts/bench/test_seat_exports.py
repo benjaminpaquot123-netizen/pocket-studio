@@ -52,8 +52,8 @@ def seat(root, name, files):
 
 def main():
     if not shutil.which("ffprobe") or not shutil.which("ffmpeg"):
-        print("test_seat_exports: ffmpeg/ffprobe absent, SKIPPED")
-        return 0
+        print("test_seat_exports: FAILED\n  ffmpeg/ffprobe absent: the exports oracle cannot be checked (install ffmpeg)")
+        return 1
     fails = []
     with tempfile.TemporaryDirectory() as root:
         good, log = seat(root, "good", [("spotify.wav", -14.0), ("club.wav", -9.0)])

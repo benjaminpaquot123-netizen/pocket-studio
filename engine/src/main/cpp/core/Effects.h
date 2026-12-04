@@ -240,6 +240,8 @@ public:
     }
     // A kick lands `offset` frames into the next process() call.
     void trigger(int offset) { pending_ = offset; }
+    // REV-71: the strip skipped an n-frame block; a trigger inside it is dropped, not left waiting.
+    void missBeat(int n) { if (pending_ >= n) pending_ -= n; else pending_ = -1; }
     bool everyBeat() const { return p_[2] >= 0.5f; }
     bool audioKey() const { return p_[3] >= 0.5f; }
     // `key` (audio key mode only): n frames of the mixer's key, mono (null: none).
@@ -537,6 +539,8 @@ public:
     void reset() { gain_ = 1.0f; sinceBeat_ = 0; pending_ = -1; }
     // A beat lands `offset` frames into the next process() call: the pattern starts again there.
     void beat(int offset) { pending_ = offset; }
+    // REV-71: the strip skipped an n-frame block; the beat inside it still sets the grid.
+    void missBeat(int n) { if (pending_ >= 0) { if (pending_ < n) sinceBeat_ = n - pending_; pending_ = -1; } }
     // Starting to play [frames] after the last beat (it counts only while it plays): in phase at once.
     void syncTo(int64_t frames) { sinceBeat_ = std::max<int64_t>(0, frames); pending_ = -1; }
     // The song's tempo, from the sequencer every block: a beat is four sixteenths.
@@ -593,6 +597,7 @@ public:
     void prepare(float rate) { rate_ = rate; }
     void setParam(int p, float v);
     void reset() { phase_ = 0.0; pending_ = -1; }
+    void missBeat(int) { pending_ = -1; }  // REV-71: no beat left waiting past a skipped block
     void setStepFrames(double framesPerSixteenth) { if (framesPerSixteenth > 0.0) stepFrames_ = framesPerSixteenth; }
     void beat(int offset) { pending_ = offset; }
     void process(float* l, float* r, int n);
@@ -689,6 +694,7 @@ public:
     void setStepFrames(double framesPerSixteenth) { if (framesPerSixteenth > 0.0) stepFrames_ = framesPerSixteenth; }
     // A beat lands `offset` frames into the next process(); `step`: the transport step it is (-1: unknown).
     void beat(int offset, int step) { pending_ = offset; pendingStep_ = step; }
+    void missBeat(int) { pending_ = -1; pendingStep_ = -1; }  // REV-71
     void process(float* l, float* r, int n);
     static double stepsOf(float v);  // sixteenths per LFO cycle
     static float shape(int shape, double phase);  // 0..1
@@ -784,6 +790,8 @@ public:
         if (type_ == AutoPanFx && beat) autoPan_.beat(offset);
         if (type_ == WobbleFx && beat) wobble_.beat(offset, step);
     }
+    // REV-71: the strip skipped this n-frame block (silent or gated off): its beats are not kept for later.
+    void missBeats(int n) { pump_.missBeat(n); chopper_.missBeat(n); autoPan_.missBeat(n); wobble_.missBeat(n); }
     const Wobble& wobble() const { return wobble_; }  // tests
     const SoftClipper& clipper() const { return clipper_; }  // tests
     // S5: the mixer's sidechain key for the next process() call (n frames, mono; null: none). Only
@@ -1005,6 +1013,7 @@ public:
             if (!used_[i]) {
                 used_[i] = true;
                 units_[i].reset();
+                ++clears_;
                 return &units_[i];
             }
         }
@@ -1016,8 +1025,10 @@ public:
         }
     }
     int available() const { return static_cast<int>(std::count(used_.begin(), used_.end(), false)); }
+    int clears() const { return clears_; }  // tests: units cleared while borrowed
 
 private:
+    int clears_ = 0;
     std::array<T, N> units_{};
     std::array<bool, N> used_{};
 };

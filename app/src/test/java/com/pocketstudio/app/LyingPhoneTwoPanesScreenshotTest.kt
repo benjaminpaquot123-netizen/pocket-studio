@@ -32,6 +32,12 @@ class LyingPhoneTwoPanesScreenshotTest : ScreenshotTest() {
             .fetchSemanticsNodes().map { it.boundsInRoot }.filter { it.width > width * 0.3f }
         val left = columns.any { it.right <= width * 0.55f }
         val right = columns.any { it.left >= width * 0.45f }
+        // The census (ScreenScanTest) draws this method again on its upright phone (400 dp): one column is right
+        // there. The lying size itself is held by this class's images (verifyRoborazzi).
+        if (width / compose.density.density < 640f) {
+            assertTrue("$name: one column on an upright phone (scrolling boxes: $columns, screen $width px)", !(left && right))
+            return
+        }
         assertTrue("$name: two columns side by side (scrolling boxes: $columns, screen $width px)", left && right)
     }
 }

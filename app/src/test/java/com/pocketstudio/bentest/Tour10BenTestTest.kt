@@ -120,6 +120,18 @@ class Tour10BenTestTest {
         assertEquals(listOf("part_play_0"), e.clics)
     }
 
+    /** MISC-23 on the phone: the Plus page's scrolling box (plus_tiles_*) is not one of its entries. */
+    @Test
+    fun simplesPlusPageWithItsScrollBoxIsGreen() {
+        val c = Carnet(File(tmp.root, "c.tsv"))
+        val voulues = ScenariosTour10.SIMPLE_PLUS.split(',').filterNot { it.endsWith("?") }
+        val e = Ecran((voulues + listOf("plus_back", "plus_tiles_full")).toMutableSet())
+        val ok = joueur(e, c).jouerRecette("m", "seules=${ScenariosTour10.SIMPLE_PLUS}")
+        assertTrue(ok, ok.startsWith("vérifié"))
+        e.tags += "tool_Mixer"
+        assertTrue(runCatching { joueur(e, c).jouerRecette("n", "seules=${ScenariosTour10.SIMPLE_PLUS}") }.isFailure)
+    }
+
     @Test
     fun aSheetThatBackClosesIsGreenOneThatStaysIsRed() {
         val c = Carnet(File(tmp.root, "c.tsv"))

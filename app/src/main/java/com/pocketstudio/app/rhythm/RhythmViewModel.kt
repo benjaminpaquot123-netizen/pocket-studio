@@ -5320,6 +5320,10 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     /** Tests (no engine): the transport step the take's clock reads. */
     internal var takeClockForTest = -1
 
+    /** Tests: what the phone's notification was last told (REC, its chronometer). */
+    internal var playbackShownForTest = PlaybackStatus()
+        private set
+
     /** Transport steps since play (-1 stopped or counting in). */
     private fun takeClock(): Int = if (NativeEngine.isAvailable) NativeEngine.transportStep() else takeClockForTest
 
@@ -10214,7 +10218,10 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                 val recording = live || take != null
                 // The chronometer starts with what is really recorded, as the take's own time does.
                 if (!recording) since = 0L else if (since == 0L && (live || take == true)) since = System.currentTimeMillis()
-                PlaybackService.update(PlaybackStatus(song.first, song.second, recording, since, microphone = take != null))
+                PlaybackStatus(song.first, song.second, recording, since, microphone = take != null).let {
+                    playbackShownForTest = it
+                    PlaybackService.update(it)
+                }
             }
         }
         viewModelScope.launch {

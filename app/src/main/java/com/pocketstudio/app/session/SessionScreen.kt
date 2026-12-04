@@ -725,12 +725,16 @@ private fun SongClock(ui: SessionScreenUi, totalBars: Int) {
 /** "2 mes." ("1 mes.": one bar, singular in other languages). */
 private fun barsLabel(bars: Int) = com.pocketstudio.app.ui.barsShort(bars)
 
-/** A part's length on its row: « × 2  ·  8 mes. » (non-breaking inside each piece). */
+/**
+ * A part's length on its row, always in bars first: « 8 mes.  ·  × 2 », « 32 mes. » (L28, acidcore gêne 12: « × 16 »
+ * next to « 32 mes. » before). Non-breaking inside each piece.
+ */
 internal fun partLengthWords(part: SongPart, bars: Int): String =
-    (if (part.bars == null) "×\u00A0${part.repeats}  ·  " else "") + barsLabel(bars).replace(' ', '\u00A0')
+    barsLabel(bars).replace(' ', '\u00A0') + (if (part.bars == null && part.repeats > 1) "  ·  ×\u00A0${part.repeats}" else "")
 
-/** What − ([by] −1) or + (+1) does on a part of its own length [bars] (null: its repeats change instead). */
-internal fun SongPart.lengthStep(bars: Int, by: Int): PartIntent? = null
+/** What − ([by] −1) or + (+1) does on a part of its own length [bars]: one bar less or more (null: its repeats change instead, or no room). */
+internal fun SongPart.lengthStep(bars: Int, by: Int): PartIntent? =
+    if (this.bars == null) null else (bars + by).takeIf { it in 1..SongPart.MAX_BARS && it != bars }?.let { PartIntent.Bars(it) }
 
 /** A label and two choices side by side ([second] chosen when [secondOn]). */
 @Composable
@@ -831,9 +835,9 @@ private fun PartRow(i: Int, part: SongPart, ui: SessionScreenUi, actions: Sessio
                 )
             }
         }
-        if (!stacked) PartButtons(i, part, actions, open = openSheet)
+        if (!stacked) PartButtons(i, part, ui.barsOf(part), actions, open = openSheet)
     }
-        if (stacked) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) { PartButtons(i, part, actions, open = openSheet) }
+        if (stacked) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) { PartButtons(i, part, ui.barsOf(part), actions, open = openSheet) }
     }
     }
 }
@@ -930,12 +934,19 @@ private fun SectionRow(section: IntRange, scene: Int, ui: SessionScreenUi, actio
     if (renamePart) RenameSceneDialog(first.scene, ui.label(first.scene), onDone = { label -> actions.rename(first.scene, label); renamePart = false }, onDismiss = { renamePart = false })
 }
 
-/** A part's −, + (its repeats) and ⋮ (its sheet). */
+/** A part's −, + (its repeats, or a bar of its own length) and ⋮ (its sheet). */
 @Composable
-private fun PartButtons(i: Int, part: SongPart, actions: SessionActions, open: () -> Unit) {
-    // A part written from the live grid has its own length: no repeats.
-    IconButton(onClick = { actions.setRepeats(i, part.repeats - 1) }, enabled = part.bars == null && part.repeats > 1) { Icon(Icons.Filled.Remove, contentDescription = tr("Une fois de moins")) }
-    IconButton(onClick = { actions.setRepeats(i, part.repeats + 1) }, enabled = part.bars == null && part.repeats < SongPart.MAX_REPEATS) { Icon(Icons.Filled.Add, contentDescription = tr("Une fois de plus")) }
+private fun PartButtons(i: Int, part: SongPart, bars: Int, actions: SessionActions, open: () -> Unit) {
+    if (part.bars != null) {
+        // L28 (acidcore gêne 12): a part of its own length (written from the live grid) changes a bar at a time.
+        val less = part.lengthStep(bars, -1)
+        val more = part.lengthStep(bars, +1)
+        IconButton(onClick = { less?.let { actions.partIntent(i, it) } }, enabled = less != null) { Icon(Icons.Filled.Remove, contentDescription = tr("Une mesure de moins")) }
+        IconButton(onClick = { more?.let { actions.partIntent(i, it) } }, enabled = more != null) { Icon(Icons.Filled.Add, contentDescription = tr("Une mesure de plus")) }
+    } else {
+        IconButton(onClick = { actions.setRepeats(i, part.repeats - 1) }, enabled = part.repeats > 1) { Icon(Icons.Filled.Remove, contentDescription = tr("Une fois de moins")) }
+        IconButton(onClick = { actions.setRepeats(i, part.repeats + 1) }, enabled = part.repeats < SongPart.MAX_REPEATS) { Icon(Icons.Filled.Add, contentDescription = tr("Une fois de plus")) }
+    }
     IconButton(onClick = open, modifier = Modifier.testTag("part_menu_$i")) { Icon(Icons.Filled.MoreVert, contentDescription = tr("Plus d'actions")) }
 }
 

@@ -62,6 +62,16 @@ class Tour9L8ShareWordsTest {
     }
 
     @Test
+    fun aClockWithTheRowsNumberIsNotTakenForTheRows() {
+        // L05, LOT-UI-RESTES-2: « 23 » is looked for on the parts' line, not anywhere on the sheet (a song of 1:23 does
+        // not say its rows).
+        compose.setContent { PocketStudioTheme { ShareSheetContent(ShareSheetUi("Mon tube", 83, parts = 6, rows = 23, checks = emptyList()), ShareSheetActions()) } }
+        val said = allText()
+        assertTrue(said, said.contains("6 parties"))
+        assertFalse("the 23 rows are said as a second count of parts: $said", said.contains("23"))
+    }
+
+    @Test
     fun noRepeatNoExtraWords() {
         compose.setContent { PocketStudioTheme { ShareSheetContent(ShareSheetUi("Mon tube", 180, parts = 6, rows = 6, checks = emptyList()), ShareSheetActions()) } }
         assertFalse(allText().contains("reprises"))

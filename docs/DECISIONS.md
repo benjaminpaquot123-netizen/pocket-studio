@@ -1799,3 +1799,4 @@
 - 2026-12-04 · TRI-CONNUS a coûté 16,18 $ (> 2 $) : lecture de toutes les sources en une discussion ; les prochains tris se coupent par source. La consigne « fermer la PR #60 » de la liste n'est pas suivie (interdit permanent). Retour arrière : aucun.
 - 2026-12-04 · TOUR 14 COMPO TRAP a coûté 10,29 $ (> 2 $) : rejeu complet du morceau plus remise des sons à la main. Les prochains compositeurs s'arrêtent au premier rendu écoutable. Retour arrière : aucun.
 - 2026-12-04 : coût CHARGE-MOTEUR 9,81 $ (> 2 $) : lot de 9 défauts moteur avec mesures ; taille gardée (les lots moteur mesurent, ils coûtent plus). Retour arrière : couper L10 en deux si elle dépasse 12 $.
+- 2026-12-04 : coût L02 APPAREIL 6,72 $ (> 2 $) : 9 défauts émulateur ; taille gardée.

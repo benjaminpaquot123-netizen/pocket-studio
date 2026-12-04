@@ -214,7 +214,22 @@ class ScenariosTour10(
 
     /** A touch; a button the robot cannot find is grey: the check did not run, it did not fail. */
     private fun toucher(tag: String) {
+        deplier(tag)
         runCatching { j.tap(tag, attenteMs) }.onFailure { throw Gris("« $tag » introuvable (${it.message?.take(80)})") }
+        j.idle(PAUSE_MS)
+    }
+
+    /**
+     * V16-1: a part's row or ▶ (part_open_N, part_play_N) not on screen while its piece is folded in a group of
+     * pieces (« Voir les bouts »): the group that holds it, the last one starting at N or before, is unfolded first.
+     */
+    private fun deplier(tag: String) {
+        val n = PARTIE.matchEntire(tag)?.groupValues?.get(1)?.toIntOrNull() ?: return
+        if (j.exists(tag)) return
+        val groupe = runCatching { ecran() }.getOrDefault(emptyList())
+            .mapNotNull { GROUPE.matchEntire(it)?.groupValues?.get(1)?.toIntOrNull() }
+            .filter { it <= n }.maxOrNull() ?: return
+        runCatching { j.tap("song_section_open_$groupe", attenteMs) }
         j.idle(PAUSE_MS)
     }
 
@@ -248,6 +263,8 @@ class ScenariosTour10(
         const val PREFIXE = "t10|"
         const val GRANDE_POLICE = 1.3f
         const val TABLETTE_DP = 600
+        private val PARTIE = Regex("part_(?:open|play)_(\\d+)")
+        private val GROUPE = Regex("song_section_open_(\\d+)")
         private const val PAUSE_MS = 600L
         private const val ROTATION_MS = 1_500L
         /** The last pad's peak may be lower than its loudest neighbour's, not under this share of it. */

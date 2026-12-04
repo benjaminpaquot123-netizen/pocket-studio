@@ -181,10 +181,22 @@ object Robot {
         _etat.value = etatDe(point, lines, steps, passage, nExtraits(context))
     }
 
+    /**
+     * The test a run stopped in, as the home names it: the last test begun and never ended (V4), or, the app killed
+     * between two tests (V17-2), the next one to play. Null with nothing begun, a part over or the run over.
+     */
+    internal fun interrompu(point: Progression.Point, lines: List<Carnet.Ligne>, steps: List<Etape>): String? {
+        if (point.fini || point.partieFinie != null) return null
+        point.label?.let { return it }
+        if (lines.none { it.kind == Carnet.DEBUT }) return null
+        val ended = lines.filter { it.kind == Carnet.REUSSI || it.kind == Carnet.ECHEC || it.kind == Carnet.PLANTAGE }.map { it.step }.toSet()
+        val again = Reprise.aRejouer(lines, steps.map { it.name })
+        return (steps.firstOrNull { it.name !in ended || it.name in again } ?: steps.lastOrNull())?.label
+    }
+
     /** The home's state from the logbook: a run over, a part over, or a run stopped in a test. */
     private fun etatDe(point: Progression.Point, lines: List<Carnet.Ligne>, steps: List<Etape>, passage: String, extraits: Int) = Etat(
-        // The last test begun and never ended, the only one the run can have stopped in (V4).
-        interrompu = if (!point.fini && point.partieFinie == null) point.label else null,
+        interrompu = interrompu(point, lines, steps),
         verdict = if (point.fini) verdict(lines, steps, passage) else null,
         passage = passage,
         extraits = extraits,

@@ -62,7 +62,10 @@ class GenerationCancelTest {
             java.io.RandomAccessFile(GenerationModel.file(app, spec).apply { parentFile!!.mkdirs() }, "rw").use { it.setLength(spec.sizeBytes) }
         }
         val intent = Intent(app, SeparationService::class.java).setAction("com.pocketstudio.DOWNLOAD_GENERATION_MODEL")
-        val service = Robolectric.buildService(SeparationService::class.java, intent).create().startCommand(0, 1).get()
+        // onStartCommand called directly: the main looper (paused) does not run the end of the
+        // download (finish() removes the notification) before the notification is read.
+        val service = Robolectric.buildService(SeparationService::class.java, intent).create().get()
+        service.onStartCommand(intent, 0, 1)
         val n = shadowOf(service).lastForegroundNotification
         val cancel = n.actions.single()
         val saved = shadowOf(cancel.actionIntent).savedIntent

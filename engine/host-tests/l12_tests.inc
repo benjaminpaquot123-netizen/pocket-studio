@@ -128,6 +128,20 @@ void testBeatNotLeftWaiting() {
     std::printf("  chopper after a beat on a silent strip: worst gap %.4f\n", double(worst));
     CHECK(worst < 0.02f);
 }
+
+// REV-101: a unit never used since prepare() is already silent: borrowing it in the audio callback
+// clears nothing (only a unit given back and borrowed again is cleared).
+void testPoolTakesCleanUnitsFirst() {
+    auto pool = std::make_unique<ps::LongFxPool>();
+    pool->prepare(kRate);
+    std::array<ps::InsertReverb*, ps::LongFxPool::kReverbs> taken{};
+    for (auto& t : taken) t = pool->reverbs.take();
+    std::printf("  clears on first borrow: %d\n", pool->reverbs.clears());
+    CHECK(pool->reverbs.clears() == 0);
+    pool->reverbs.give(taken[3]);
+    CHECK(pool->reverbs.take() == taken[3]);
+    CHECK(pool->reverbs.clears() == 1);  // a used unit still comes back silent
+}
 }  // namespace l12
 
 #define PS_L12_TESTS \
@@ -135,4 +149,5 @@ void testBeatNotLeftWaiting() {
     {"l12_tempo_and_refit_in_one_block", l12::testTempoAndRefitInOneBlock}, \
     {"l12_refused_commands_counted", l12::testRefusedCommandsCounted}, \
     {"l12_kit_version_keeps_kick_settings", l12::testKitVersionKeepsKickSettings}, \
-    {"l12_beat_not_left_waiting", l12::testBeatNotLeftWaiting},
+    {"l12_beat_not_left_waiting", l12::testBeatNotLeftWaiting}, \
+    {"l12_pool_takes_clean_units_first", l12::testPoolTakesCleanUnitsFirst},

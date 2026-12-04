@@ -10397,6 +10397,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     fun addPadLayer(lane: Int, pcm: Pcm, name: String): Boolean {
         val own = project.value.drums.lanes.getOrNull(lane)?.sample ?: return false
         if (own.layers.size >= PadLayer.MAX) return false
+        // LOT-AUDIT-3-1: fitted to the tempo, the pad plays its fitted copy only: a layer would never be heard.
+        if (own.fitBeats > 0) return false
         if (_sampleTask.value is SampleTask.Busy || _sampleTask.value is SampleTask.Recording) return false
         sampleJob(tr("Pose du son sur le pad %d…", lane + 1), lane = lane, place = { p, added ->
             val base = p.drums.lanes.getOrNull(lane)?.sample

@@ -37,7 +37,8 @@ jobs:
       - name: Bench tests and pre-flight, as on a brand new runner
         run: |
           # The bench's « regarde » (scripts/human-act.py) draws with Pillow; -I only sees the system packages.
-          python3 -I -c 'import PIL' 2> /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends python3-pil > /dev/null; }
+          # The L03 checks below read the workflow with PyYAML (system package too).
+          python3 -I -c 'import PIL, yaml' 2> /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends python3-pil python3-yaml > /dev/null; }
           scripts/bench/pre-vol.sh --ci --rapide
           # The unit tests' shards (lot « ci-rapide »): the split and its check, on toy classes.
           python3 -I scripts/ci/shards.py selftest
@@ -49,6 +50,33 @@ jobs:
           python3 -I scripts/ci/test_audio_thread_lint.py
           # SELF-REL (tour 11): selftest.sh plays test_release_demandee.sh; test_pre_vol.sh keeps its place (pre-vol.sh).
           bash scripts/bench/test_selftest_couvre.sh
+          # Lot L03 (docs/lots/L03.md): the delivery rules this workflow must keep (one check per defect).
+          python3 -I - <<'PY'
+          import re, sys, yaml
+          ci = yaml.safe_load(open('.github/workflows/ci.yml'))
+          text = open('.github/workflows/ci.yml').read()
+          bad = []
+          # EC-42: the catalogue's sounds are fetched by a fixed « sons- » tag, never by a commit of an eq/ branch.
+          if re.search(r'raw\.githubusercontent\.com/benjaminpaquot123-netizen/pocket-studio/[0-9a-f]{40}/',
+                       open('scripts/packs/libraries.json').read()):
+              bad.append('EC-42: scripts/packs/libraries.json points at raw commits, use a sons- tag')
+          pub = ci['jobs']['publish']['steps']
+          runs = '\n'.join(s.get('run', '') for s in pub)
+          # LOT-AUDIT-0-2: R8's mapping goes with every Release.
+          if not any(s.get('with', {}).get('name') == 'r8-mapping' for s in pub) or 'mapping.txt' not in runs:
+              bad.append('LOT-AUDIT-0-2: the publish job does not attach mapping.txt to the Release')
+          # REV-3: one preview per branch.
+          if 'preview-${' not in runs:
+              bad.append('REV-3: the preview is shared by every pull request')
+          # REV-4: one version code per run, never below a published one (computed once, in this job).
+          if text.count('GITHUB_RUN_NUMBER' + ' + 100') > 1 or 'version_code' not in ci['jobs']['quick'].get('outputs', {}):
+              bad.append('REV-4: the version code is the bare run number in some job')
+          # LOT-RESTES-2: one submodule fetch at a time when several ABIs configure together.
+          if 'file(LOCK' not in open('engine/third_party/open303.cmake').read():
+              bad.append('LOT-RESTES-2: open303.cmake fetches the submodules without a lock')
+          for b in bad: print('::error::' + b)
+          sys.exit(1 if bad else 0)
+          PY
           # G2 (tour 11): every first-parent merge of the integration this head holds is the portal's. Last: it fetches
           # the integration and deepens the shallow checkout.
           scripts/bench/garde-integration.sh --fetch
@@ -445,7 +473,8 @@ jobs:
         run: |
           python3 -I scripts/bench/test_cpu_report.py
           # The bench's « regarde » (scripts/human-act.py) draws with Pillow; -I only sees the system packages.
-          python3 -I -c 'import PIL' 2> /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends python3-pil > /dev/null; }
+          # The L03 checks below read the workflow with PyYAML (system package too).
+          python3 -I -c 'import PIL, yaml' 2> /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends python3-pil python3-yaml > /dev/null; }
           python3 -I scripts/bench/test_ultra_bench.py
           ./scripts/real-projects.sh
       # Endurance on Linux, short: a 2-minute song looped for 10 minutes (parts staged by the app

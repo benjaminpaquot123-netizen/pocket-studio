@@ -40,10 +40,15 @@ regardé en paires avant (git HEAD) / après (nouvel enregistrement), images ent
 | scale130/nl_nav_* | 22 | nl_nav_launch | carte « Doorgaan » sans nombre de parties ; texte néerlandais |
 | tour7/guide2_* | 10 | guide2_guide_pro_130, guide2_plus_simple_100 | « mes. 83/176 », « Sauvegardé » coché ; quelques pixels |
 | tour9_l5a_* (racine, lot 5), tour10/roll_360_200_fr | 7 | acidwords_pro_130, ready_simple_130, roll_360_200_fr | « Y aller » au lieu de « Je le fais », kit de 5 Mo ; barre du haut compacte ; « Simple » orange |
+| tablet/* (lot 6) | 53 | song_chords_strip, sheet_layers, land_session, land_nav_plus_settings | session : horloge et « Accords du morceau » passés sous la liste des parties (lot cm) ; « Volume » seul ; barre du haut compacte |
+| i18n/ar_*, de_*, hi_guide_* (lot 6) | 8 | ar_guide_card, ar_simple_mix | « Jump-up DnB » entier, « Sauvegardé » ; textes dans la bonne langue |
+| nav/land_*, nav/pad_*, nav/rhythm_scrolled_under_part, nav/simple_track_delete | 15 | land_live, pad_sound_name_whole, rhythm_scrolled_under_part, simple_track_delete | « Arrêté » sur le bouton d'arrêt, « Sauvegardé », « Tous les pads » sur sa ligne, « Écouter seule » neutre |
+| remix_*, piano_roll_tout_voir (racine, lot 6) | 7 | remix_song_mix, remix_stem_edits, piano_roll_tout_voir | « chanson » au lieu de « morceau » ; quelques pixels |
+| sizes/medium_*, scale130/fr_simple_mix*, tabA11/130_land_* | 17 | medium_padlive, fr_simple_mix_muet, 130_land_nav_mix | quelques pixels ; flèche de défilement des pistes |
 
 ## K3 : SUSPECT, non enregistrés (un lot à part)
 
 | Capture | Ce qu'on voit |
 |---|---|
-| scale130/fr_song_chords_strip.png | Le test (WriteScreenshotTest.songChordsStrip) montre « la carte du morceau avec « Accords du morceau » sous son horloge ». Après : ni « Accords du morceau », ni « 20 mesures · 0:39 » ; seules les parties A/B/C. Le bandeau, sujet de la capture, a disparu. (La version nl l'avait déjà perdu avant ce lot.) |
+| scale130/fr_song_chords_strip.png | Le test (WriteScreenshotTest.songChordsStrip) montre « la carte du morceau avec « Accords du morceau » sous son horloge ». Après : ni « Accords du morceau », ni « 20 mesures · 0:39 » ; seules les parties A/B/C. Le bandeau, sujet de la capture, est sorti de l'écran : la tablette (tablet/song_chords_strip) montre que l'horloge et le bandeau sont passés sous la liste des parties ; à 130 % sur téléphone, ils tombent hors de la vue capturée. (La version nl l'avait déjà perdu avant ce lot.) |
 | tour10-L4/f105_tuto_200.png | Tour10CoquilleTopBarTest à 200 % : le sujet est l'indicateur du haut (« Partie … mes. … »). Après : le panneau Guide ouvert prend tout l'écran, la barre du haut et l'indicateur sont hors écran ; on ne voit qu'un « Guide » et un grand vide au-dessus des onglets. (Le test passe, l'indicateur existe hors de la vue.) |

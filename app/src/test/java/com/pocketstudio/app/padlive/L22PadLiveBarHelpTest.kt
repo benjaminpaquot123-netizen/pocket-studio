@@ -46,6 +46,11 @@ class L22PadLiveBarHelpTest {
         val play = compose.onNodeWithTag("padlive_play").getBoundsInRoot()
         assertTrue("the « ? » is on the bar ($d, ▶ $play)", d.top < play.bottom && d.bottom > play.top)
         assertTrue("the « ? » after the title ($d, title $title)", d.left >= title.right)
+        // Review: the « ? » costs neither the title nor REC their room at 360 dp.
+        assertTrue("the title kept its room ($title)", (title.right - title.left) > androidx.compose.ui.unit.Dp(30f))
+        val rec = compose.onNodeWithTag("padlive_rec").getBoundsInRoot()
+        val root = compose.onNodeWithTag("padlive").getBoundsInRoot()
+        assertTrue("REC stays whole on the screen ($rec, screen $root)", rec.right <= root.right && (rec.right - rec.left) > androidx.compose.ui.unit.Dp(0f))
         dot.performClick()
         compose.waitForIdle()
         compose.onNodeWithText("Enregistrer ma performance", substring = true).assertIsDisplayed()

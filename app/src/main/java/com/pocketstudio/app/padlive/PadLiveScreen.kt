@@ -265,12 +265,15 @@ fun PadLiveScreen(
         val lying = padLiveLying(maxWidth, maxHeight)
         val side = padLiveSidePanel(maxWidth)
         val notes: @Composable () -> Unit = {
-            banner?.invoke()
+            // L22 review: the tempo banner (12 s at most) is the only note while it shows, a loading line apart:
+            // two notes together outgrew NOTES_ROOM and covered the pads' bottom row (mo12).
+            val bannerOnly = banner != null && ui.busy == null
+            if (bannerOnly) banner?.invoke()
             ui.busy?.let {
                 Text(it, style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary, modifier = Modifier.testTag("padlive_busy"))
             }
-            if (ui.busy == null) ui.message?.let { PadLiveMessage(it, actions.messageShown) }
-            if (ui.takeDone) PerfLine(ui, actions)
+            if (!bannerOnly && ui.busy == null) ui.message?.let { PadLiveMessage(it, actions.messageShown) }
+            if (!bannerOnly && ui.takeDone) PerfLine(ui, actions)
         }
         if (!lying) {
             Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(10.dp)) {

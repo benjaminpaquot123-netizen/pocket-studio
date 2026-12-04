@@ -136,6 +136,31 @@ class HumanLucasBugsTest : HumanTester("lucas-bugs") {
     }
 
     /**
+     * The emulator's JourneyTest (Journey.openPartSheet, Structure › Parties › ⋮) on a piece of a folded part: a
+     * « Drop » then its « Drop 2 » show as one row (C4), the sheet of the second piece still opens.
+     */
+    @Test
+    fun theJourneyOpensTheSheetOfAPieceOfAFoldedPart() {
+        begin()
+        tap(centerOfText("Partir de zéro"), "Partir de zéro")
+        tap(centerOf("mode_card_pro"), "Pro")
+        act("attends 2")
+        val vm = rhythm()!!
+        vm.toggleHit(0, 0)
+        vm.newScene()
+        vm.toggleHit(0, 4)
+        vm.renameScene(0, "Drop")
+        vm.renameScene(1, "Drop 2")
+        while (project()!!.song.size < 2) vm.addSongPart(project()!!.song.size)
+        act("attends 1")
+        assertEquals(listOf(0, 1), project()!!.song.map { it.scene })
+        val j = com.pocketstudio.app.journey.Journey(compose)
+        j.tap("tab_Structure")
+        j.openPartSheet(1)
+        assertTrue("the sheet of part 2", j.exists("part_sheet"))
+    }
+
+    /**
      * c/115-118: two quick touches on « Créer la piste Basse »: the first opened the Clavier, the
      * second fell on its grid and wrote a stray note (screen-118.png; without the guard, this test
      * shows the same note). As the bench plays them: one after the other, at the same place.

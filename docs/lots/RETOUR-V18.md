@@ -14,3 +14,10 @@ Source : rapport BenStudio Test v18 (`docs/rapports/v18/rapport.md`, lignes 31 e
 - **MISC-23 contre G15** : en Simple, la page Plus montre Recette (`AppSpaces.simplePlusEntries`, voulu par DECISIONS 2026-11-11 G15, et EN-COURS dit « G15, reste tel quel »). Maintenant que le contrôle mesure, MISC-23 sera **rouge** sur le téléphone. Il faut trancher : retirer Recette du Simple, ou changer la phrase de MISC-23.
 - **Autres feuilles au-dessus de la timeline** : le robot envoie Retour au dispatcher de l'activité (`Robot.retour`), pas à la fenêtre de la feuille. Toute feuille sans son propre `BackHandler` (ShareSheet, PartSheet, TrackSheet, SongVersionsSheet, etc.) a donc le même défaut que F131. C'est le cas de `moyen_retour_partage` et `pro_retour_chaine` (Partager puis Retour). La règle « partout » se fait en un seul endroit, `ui-components/Windows.kt` (`ScaledBottomSheet`), ou bien dans `AppRoot` (le `BackHandler` de la timeline, hors `backOn`). Les deux sont hors de la liste.
 - Captures : aucun écran n'a changé visuellement (un `BackHandler` sans rendu, des recettes du robot). Il n'y a donc pas de capture à refaire.
+
+## Constat et relecture
+- Self-test `scripts/bench/selftest.sh` vert sur c7b58acd + note : 382 verts, 0 rouge, 0 en quarantaine.
+- Relecture neuve (sous-agent) : rien de grave. Points mineurs, laissés tels quels :
+  - le `BackHandler` de la feuille reste actif pendant qu'elle glisse vers le bas : un second Retour rappelle `onClose`, qui se contente de passer un drapeau à faux, donc sans effet (ça se rangerait avec `enabled = state.targetValue != Hidden`) ;
+  - après une rotation, l'ordre des `BackHandler` n'a pas été vérifié pour les appels `UnderTopBar` de la timeline (`AppRoot` 2882 et 2922) ;
+  - `Scenarios.aide()` touche encore `tab_Plus` directement (il est hors du diff, ça marche tant que `tab_Plus` est là en Pro).

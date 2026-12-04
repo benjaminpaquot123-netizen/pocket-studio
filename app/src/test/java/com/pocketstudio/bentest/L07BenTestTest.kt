@@ -2,6 +2,7 @@ package com.pocketstudio.bentest
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -85,5 +86,30 @@ class L07BenTestTest {
         s.retour()
         assertTrue(carnet.lines().none { it.kind == Carnet.FAUSSE })
         assertEquals(0, back)
+    }
+}
+
+/** V17-2: the app killed between two tests (no test open, no part over): the home still offers « Reprendre ». */
+class L07RepriseTest {
+    private fun l(kind: String, step: String) = Carnet.Ligne(0, kind, step, "")
+    private val steps = (1..5).map { Etape("t$it", "Test $it", 1_000) { "ok" } }
+
+    @Test
+    fun anAppKilledBetweenTwoTestsOffersToResumeAtTheNextOne() {
+        val lines = (1..2).flatMap { listOf(l(Carnet.DEBUT, "t$it"), l(Carnet.REUSSI, "t$it")) }
+        assertEquals("Test 3", Robot.interrompu(Progression.de(lines, steps), lines, steps))
+    }
+
+    @Test
+    fun nothingPlayedOrARunOverOffersNothing() {
+        assertNull(Robot.interrompu(Progression.de(emptyList(), steps), emptyList(), steps))
+        val over = steps.flatMap { listOf(l(Carnet.DEBUT, it.name), l(Carnet.REUSSI, it.name)) } + l(Carnet.FINI, "")
+        assertNull(Robot.interrompu(Progression.de(over, steps), over, steps))
+    }
+
+    @Test
+    fun aTestLeftOpenIsTheOneNamed() {
+        val lines = listOf(l(Carnet.DEBUT, "t1"), l(Carnet.REUSSI, "t1"), l(Carnet.DEBUT, "t2"))
+        assertEquals("Test 2", Robot.interrompu(Progression.de(lines, steps), lines, steps))
     }
 }

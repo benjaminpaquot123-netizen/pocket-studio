@@ -66,8 +66,10 @@ class HouseKickAndBite(unittest.TestCase):
 class TechHouseLoudness(unittest.TestCase):
     """RET-229: tech house is louder and its kick hits."""
 
-    def test_bus_drive_raised(self):
-        self.assertGreaterEqual(styles()['tech_house']['mix']['bus_drive'], 0.5)
+    def test_bus_drive_keeps_the_kick_hit(self):
+        # Measured live (L16): a drum bus drive of 0.55 flattened the kick hit (lift 1.3 -> -0.2 dB); the density
+        # comes from the master saturation instead.
+        self.assertLessEqual(styles()['tech_house']['mix']['bus_drive'], 0.35)
 
     def test_master_saturation(self):
         self.assertIn('SATURATION', [f.get('insert') for f in fx_on(styles()['tech_house'], 'master')])

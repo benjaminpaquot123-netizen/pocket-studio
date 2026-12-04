@@ -588,7 +588,7 @@
   ],
   "mix": {
    "glue_blend": 0.6,
-   "bus_drive": 0.55
+   "bus_drive": 0.35
   }
  },
  {

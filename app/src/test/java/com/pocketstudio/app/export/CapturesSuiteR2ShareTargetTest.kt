@@ -10,6 +10,7 @@ import com.pocketstudio.model.LoudnessTarget
 import com.pocketstudio.ui.PocketStudioTheme
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -49,6 +50,7 @@ class CapturesSuiteR2ShareTargetTest {
         val said = compose.onNodeWithTag("share_loudness").fetchSemanticsNode().config
             .getOrNull(SemanticsProperties.Text)?.joinToString { it.text }.orEmpty()
         assertTrue("the sheet says drill's −8,5: $said", said.contains("−8,5") || said.contains("−8.5"))
+        assertEquals(-8.5, shareExportLufs(vm.project.value, "drill")!!, 1e-6)
         vm.setCourseStyle(null)
     }
 }

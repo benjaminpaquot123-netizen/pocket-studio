@@ -182,9 +182,9 @@ class SongFollowTest {
         val p = song()
         val q = p.withBeatsPerBar(3).followPartLengths(p)
         assertEquals(12, q.stepsPerBar)
-        // In 3/4 the one-bar scene A lasts two bars (its 16-step piano roll): the bars added hold.
-        assertEquals(listOf(0, 24, 48), q.song.indices.map { q.songStepOf(it) })
-        assertEquals(listOf(0.1f, 0.1f, 0.2f, 0.3f, 0.4f, 0.4f), q.points())
+        // In 3/4 the one-bar scene A stays one bar (its piano roll too, REV-98): each part keeps its bars and points.
+        assertEquals(listOf(0, 12, 36), q.song.indices.map { q.songStepOf(it) })
+        assertEquals(listOf(0.1f, 0.2f, 0.3f, 0.4f), q.points())
         assertEquals(q.songStepOf(2) + 4, q.clipStart())  // 4 steps into the last part
     }
 

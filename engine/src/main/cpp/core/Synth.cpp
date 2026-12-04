@@ -24,6 +24,8 @@ int octaveFor(float v) { return v < 0.33f ? -1 : (v < 0.66f ? 0 : 1); }
 void Synth::prepare(int sampleRate) {
     if (prepared_ && sampleRate == sampleRate_) return;
     sampleRate_ = sampleRate;
+    postQuietFrames_ = 2 * sampleRate;  // 2 s at any rate
+    postQuiet_ = 0;
     const float sr = static_cast<float>(sampleRate);
     for (auto& v : voices_) {
         v.osc1.Init(sr);
@@ -119,6 +121,7 @@ void Synth::setBeatFrames(double frames) {
 
 void Synth::setParam(Param p, float value) {
     if (p < 0 || p >= ParamCount || !clampSetting(params_[static_cast<size_t>(p)], value, 0.0f, 1.0f)) return;
+    postQuiet_ = 0;  // a new setting (a preset loading) wakes the post stages
     if (p == Lfo1Rate) lfo1_.SetFreq(0.05f * std::pow(400.0f, param(Lfo1Rate)));
     if (p == Lfo2Rate || p == Lfo2Sync) updateSweepRate();
     // Taken at the next render, between two chunks (after a dip to silence when notes sound).
@@ -602,13 +605,13 @@ void Synth::render(float* left, float* right, int numFrames) {
                 float in = 0.0f;
                 for (int i = 0; i < n; ++i) in = std::max(in, std::max(std::fabs(tmpL_[static_cast<size_t>(i)]), std::fabs(tmpR_[static_cast<size_t>(i)])));
                 const bool settled = layerNow_ == param(MidLayer);
-                if (in == 0.0f && settled && postQuiet_ >= kPostQuietFrames) {
+                if (in == 0.0f && settled && postQuiet_ >= postQuietFrames_) {
                     // Silence in, silence out: tmpL_ and tmpR_ stay silent.
                 } else {
                     postProcess(tmpL_.data(), tmpR_.data(), n, wide);
                     float out = 0.0f;
                     for (int i = 0; i < n; ++i) out = std::max(out, std::max(std::fabs(tmpL_[static_cast<size_t>(i)]), std::fabs(tmpR_[static_cast<size_t>(i)])));
-                    postQuiet_ = in == 0.0f && settled && out < 1e-6f ? std::min(postQuiet_ + n, kPostQuietFrames) : 0;
+                    postQuiet_ = in == 0.0f && settled && out < 1e-6f ? std::min(postQuiet_ + n, postQuietFrames_) : 0;
                 }
             }
             if (overWanted_ != oversampled_ || duckGain_ < 1.0f) {

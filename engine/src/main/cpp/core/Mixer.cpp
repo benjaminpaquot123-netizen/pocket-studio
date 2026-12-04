@@ -7,6 +7,7 @@ namespace ps {
 
 void Mixer::prepare(int sampleRate) {
     const auto rate = static_cast<float>(sampleRate);
+    quietFrames_ = 2 * sampleRate;  // 2 s at any rate
     for (auto& s : strips_) {
         s.gainL.configure(rate, 15.0f);
         s.gainR.configure(rate, 15.0f);
@@ -287,13 +288,13 @@ void Mixer::processInserts(int ch, float* l, float* r, int n) {
         auto& quiet = quiet_[static_cast<size_t>(ch)][k];
         if (!swapping && g.on && g.mix >= 1.0f) {
             const bool silentIn = blockPeak(l, r, n) == 0.0f;
-            if (silentIn && quiet >= kQuietFrames && settlesInSilence(slot.type())) {
+            if (silentIn && quiet >= quietFrames_ && settlesInSilence(slot.type())) {
                 meterReduction(ch, k, slot);
                 continue;  // silence in, silence out: l and r stay silent
             }
             slot.setKey(chunkKey_);
             slot.process(l, r, n);
-            quiet = silentIn && blockPeak(l, r, n) < kQuietPeak ? std::min(quiet + n, kQuietFrames) : 0;
+            quiet = silentIn && blockPeak(l, r, n) < kQuietPeak ? std::min(quiet + n, quietFrames_) : 0;
             meterReduction(ch, k, slot);
             continue;
         }
@@ -302,6 +303,7 @@ void Mixer::processInserts(int ch, float* l, float* r, int n) {
             // Not in this scene: the sound goes through untouched (an effect waiting goes in now).
             if (sw.type >= 0) swapNow(ch, static_cast<int>(k), sw.type, true);
             sw.fade = 1.0f;
+            slot.missBeats(n);  // REV-71: its beats are not kept for when it plays again
             continue;
         }
         // Gliding in or out (a scene's « Joue dans », an effect swapped): the dry sound and the
@@ -625,6 +627,24 @@ void Mixer::processChunk(const float* const* channels, const float* const* right
             }
             chunkKey_ = keyBuf_.data();
         }
+        // REV-160: a track's key is the track with its layers (a note on a layer alone keys too).
+        const int keyTrack = keyCh_ == trackStrip(0) ? 0 : keyCh_ >= trackStrip(1) && keyCh_ < trackStrip(1) + kLayerTracks - 1 ? keyCh_ - 4 : -1;
+        if (keyTrack >= 0 && keyTrack < kLayerTracks) {
+            for (int k = 0; k < kLayersPerTrack; ++k) {
+                const int ch = layerChannel(keyTrack, k);
+                const float* ll = channels[ch];
+                if (!ll) continue;
+                const float* lr = rights && rights[ch] ? rights[ch] : ll;
+                if (!chunkKey_) {
+                    std::fill(keyBuf_.begin(), keyBuf_.begin() + n, 0.0f);
+                    chunkKey_ = keyBuf_.data();
+                }
+                for (int i = 0; i < n; ++i) {
+                    const float v = 0.5f * (ll[offset + i] + lr[offset + i]);
+                    if (std::isfinite(v)) keyBuf_[static_cast<size_t>(i)] += v;
+                }
+            }
+        }
     }
 
     fedPre_.fill(false);
@@ -639,6 +659,9 @@ void Mixer::processChunk(const float* const* channels, const float* const* right
         if (!channels[ch]) {  // an unused track or pad
             stripLevel_[static_cast<size_t>(ch)] = 0.0f;
             finishSwaps(ch);  // not heard: an effect waiting goes in now
+            // REV-71: a beat given for this block is not left waiting to fire in a later one.
+            for (auto& slot : inserts_[static_cast<size_t>(ch)]) slot.missBeats(n);
+            chops_[static_cast<size_t>(ch)].missBeat(n);
             continue;
         }
         const float* inL = channels[ch] + offset;

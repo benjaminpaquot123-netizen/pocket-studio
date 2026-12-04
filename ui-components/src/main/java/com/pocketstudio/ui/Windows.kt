@@ -115,6 +115,10 @@ fun ScaledBottomSheet(
     header: (@Composable ColumnScope.() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    // BenStudio Test v18 (F131, RV-BACK): a Retour sent to the activity (predictive back, the robot) went to the
+    // screen under the sheet (the timeline's handler: the tab changed, the sheet stayed). Registered after the screen's
+    // own handlers, this one takes Retour first, on every sheet that rises from the bottom: the sheet closes, nothing else.
+    androidx.activity.compose.BackHandler { onDismissRequest() }
     ModalBottomSheet(
         onDismissRequest = onDismissRequest,
         modifier = modifier,

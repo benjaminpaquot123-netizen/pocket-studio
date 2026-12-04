@@ -129,6 +129,10 @@ struct Bass808 {
     float clickEnv = 0.0f;
     float ampCoef = 0.9999f;
     int holdLeft = 0;  // frames the level holds before it falls (a long 808 note sustains)
+    int age = 0;       // frames played since the last hit (saturates)
+    // The kit puts its 808 to sleep this long after its last hit (DrumKit kKindMaxSeconds): a hit
+    // after that is a new note, never a glide from the level it fell asleep at (REVIEW m7).
+    static constexpr float kAwakeSeconds = 3.0f;
     OnePole clickHp, toneLp;
     uint32_t noise = 0x9E3779B9u;
 
@@ -156,7 +160,9 @@ struct Bass808 {
     void hit(int sampleRate, const Settings& s, float velocity, float pitch, int glideFrames) {
         const float target = std::clamp(noteHz(std::clamp(s.tune + pitch, 12.0f, 72.0f)), 20.0f, 400.0f);
         setDecay(sampleRate, s);
-        if (sounding() && glideFrames > 0) {
+        const bool awake = age < static_cast<int>(kAwakeSeconds * static_cast<float>(sampleRate));
+        age = 0;
+        if (sounding() && awake && glideFrames > 0) {
             // Legato: the body goes on, its pitch slides to the new note (exponential: equal
             // semitones per frame), its level moves to the new velocity over 3 ms.
             targetHz = target;
@@ -175,6 +181,7 @@ struct Bass808 {
         clickEnv = velocity * s.click;
     }
     float process(int sampleRate, const Settings& s) {
+        if (age < (1 << 30)) ++age;
         if (!sounding() && clickEnv < 1e-5f) return 0.0f;
         if (glideLeft > 0) {
             hz *= glideRatio;

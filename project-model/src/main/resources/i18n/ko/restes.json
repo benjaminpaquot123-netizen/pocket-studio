@@ -18,6 +18,7 @@
   "Dans le Live, REC enregistre tout ce que tu joues (cases, pads, effets, notes). À l'arrêt, ta prise devient ton morceau : une nouvelle version, ou ajoutée à la suite. « Annuler » la retire d'un coup ; l'ancien morceau reste dans « Versions ».": "Live에서 REC는 연주한 모든 것(칸, 패드, 이펙트, 노트)을 녹음해요. 멈추면 테이크가 곡이 돼요: 새 버전으로, 또는 뒤에 추가해서. “취소”로 한 번에 되돌리고, 이전 곡은 “버전”에 남아요.",
   "dès %s": "%s부터",
   "Frappe forte : un autre son. Le son du pad garde les coups doux.": "세게 치면 다른 소리. 약하게 치면 패드 원래 소리.",
+  "Pad calé au tempo : ses couches ne jouent pas. Remets-le à sa vitesse pour les entendre.": "패드가 템포에 맞춰져 있어요: 레이어가 재생되지 않아요. 들으려면 원래 속도로 되돌리세요.",
   "format audio illisible": "읽을 수 없는 오디오 형식",
   "Pages et packs": "페이지와 팩",
   "Garde le doigt sur un effet : il joue tant que tu appuies, puis tout revient. Filtre et Roulement : monte le doigt pour régler le son ou la vitesse des coups. Avec « Plus » : Montée (un souffle qui monte), Chute (la musique freine), Bégaie (le son se hache).": "이펙트에 손가락을 대고 있으면 누르는 동안만 걸리고, 떼면 원래대로 돌아와요. 필터와 롤: 손가락을 위로 밀어 소리나 연타 속도를 조절해요. “더보기”에서는 빌드업(올라가는 바람 소리), 드롭(음악이 느려짐), 스터터(소리가 잘게 끊김).",

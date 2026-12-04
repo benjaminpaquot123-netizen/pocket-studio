@@ -45,6 +45,8 @@ class HouseSignatureTest {
                 StarterWizard.StyleFx("lead", delay = 0.3f),
                 StarterWizard.StyleFx("clap", reverb = 0.15f),
                 StarterWizard.StyleFx("kick", preset = "punch"),
+                // L16 (RET-229): louder and denser through a master saturation, the drum bus left as it was.
+                StarterWizard.StyleFx("master", insert = "SATURATION", params = listOf(0.2f, 1f, 1f, 0.7f)),
             ),
             s.effects,
         )
@@ -64,7 +66,9 @@ class HouseSignatureTest {
         assertTrue("glides", acid.slides.count { it == 'x' } >= 4)
         assertTrue("the filter and more turned along the song", acid.moves.size >= 3)
         assertTrue("the cutoff moves in every section", acid.moves.maxOf { it.sections.size } >= 4)
-        assertTrue("a kick that hits", s.effects.any { it.target == "kick" && it.preset == "punch" })
+        // L16 (RET-208): the punch preset on the 909 made the kick odd; the hit now comes from acid techno's saturated 909.
+        assertEquals("a kick that hits: the saturated 909", "acid_techno", s.kit[StarterWizard.Role.Kick])
+        assertTrue("no punch on top of it", s.effects.none { it.target == "kick" && it.preset == "punch" })
     }
 
     @Test

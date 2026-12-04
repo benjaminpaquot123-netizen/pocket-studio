@@ -67,6 +67,7 @@ KNOWN_SKIPS = {
     "com.pocketstudio.app.I18nPseudoRtlScreenshotTest": 129,
     "com.pocketstudio.app.I18nPseudoScreenshotTest": 129,
     "com.pocketstudio.app.I18nScreenshotTest": 125,
+    "com.pocketstudio.app.LyingPhoneTwoPanesScreenshotTest": 135,  # 2026-12-04, L28 REV-90: keeps settings and generate_result only
     "com.pocketstudio.app.MainThreadIoTest": 1,
     "com.pocketstudio.app.MySoundsScreenshotTest": 137,
     "com.pocketstudio.app.RecordScale130DutchScreenshotTest": 137,

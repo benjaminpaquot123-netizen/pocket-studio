@@ -1,0 +1,74 @@
+Écran 192 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 139,42
+texte « Pro » @ 306,42
+bouton « A » ▾ @ 381,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 160  BPM » @ 73,114
+icône (flèches en boucle) « Drop 1 en boucle 1/1 » ▾ @ 238,114
+bouton (flèches en boucle) « Boucler » [allumé, état « activé »] @ 425,114
+bouton « ? » @ 543,114
+onglet « Voix Micro » [coupé] @ 62,186
+onglet « Remix Séparer » @ 178,186
+bouton « Lead acide » ⋮ @ 350,186
+icône ♪ « Son » @ 508,186
+image ← @ 10,187
+image → @ 577,187
+image (flèches en boucle) @ 30,249
+texte « Partie : A · Drop 1 » @ 138,249
+texte « En boucle (⟳ Boucler). ▶ joue cette partie seule. » @ 239,277
+icône (poubelle et traits) «  Vider » [désactivé] @ 508,351
+bouton « Clavier » [sélectionné] @ 78,351
+bouton « Notes » @ 203,351
+bouton ● «  Enregistrer ma mélodie » @ 217,444
+icône (chronomètre) «  1 » @ 471,444
+bouton « ? » @ 548,444
+icône − @ 347,561
+icône + @ 510,561
+texte « Octave 3 » @ 428,561
+titre « CLAVIER » [état « Déplié »] @ 130,561
+bouton « ? » @ 197,561
+bouton « Accords » @ 109,645
+bouton « Pads » @ 236,645
+bouton « 2 octaves » [sélectionné] @ 116,729
+bouton « 1 octave » @ 265,729
+bouton « Gamme » @ 404,729
+bouton « Do » [coupé] @ 60,865
+bouton @ 77,845
+bouton [coupé] @ 96,865
+bouton @ 113,845
+bouton [coupé] @ 132,865
+bouton [coupé] @ 168,865
+bouton @ 185,845
+bouton [coupé] @ 204,865
+bouton @ 221,845
+bouton [coupé] @ 240,865
+bouton @ 257,845
+bouton [coupé] @ 276,865
+bouton « Do » [coupé] @ 312,865
+bouton @ 329,845
+bouton [coupé] @ 348,865
+bouton @ 365,845
+bouton [coupé] @ 384,865
+bouton [coupé] @ 420,865
+bouton @ 437,845
+bouton [coupé] @ 456,865
+bouton @ 473,845
+bouton [coupé] @ 492,865
+bouton @ 509,845
+bouton [coupé] @ 528,865
+bouton (boussole) « Guide  · Ajoute une mélodie 38 % » ⌃ [état « replié »] @ 294,990
+icône ↶ « Annuler » @ 69,1062
+icône ↷ « Rétablir » [désactivé] @ 175,1062
+bouton ▶ « le morceau » @ 288,1062
+texte « 160 Tempo » @ 407,1062
+icône (trois points reliés) « Partager » @ 519,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

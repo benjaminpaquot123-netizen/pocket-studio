@@ -1,0 +1,37 @@
+Écran 21 (588x1278)
+texte « Changer le son » @ 144,35
+icône ▶ @ 474,48
+icône ✕ @ 546,48
+texte « Pour le pad 1 (Kick) » @ 113,69
+titre « NOUVEAUX SONS » [état « Déplié »] @ 267,144
+texte « 84 » @ 519,144
+texte « Nouveaux packs : 31 · mises à jour : 53 (337,9 Mo). » @ 294,204
+bouton « Tout compléter » @ 294,282
+onglet ◎ « Kicks » [sélectionné] @ 82,387
+onglet ○ « Caisses claires » @ 268,387
+onglet (main) « Claps » @ 454,387
+onglet « Charleys fermés » (points en rond) [coupé] @ 549,387
+titre « SONS » [état « Déplié »] @ 94,474
+champ (loupe) contenu « kick » @ 294,546
+icône ✕ @ 510,546
+bouton ◎ « Kick ✓ Sur le pad maintenant » [sélectionné] @ 294,649
+icône ☆ @ 365,649
+bouton « Poser » @ 467,649
+bouton ◎ « Kick 2 » @ 294,758
+icône ☆ @ 365,758
+bouton « Poser » @ 467,758
+bouton ◎ « Kick 1 Acid techno » @ 294,866
+icône ☆ @ 365,866
+bouton « Poser » @ 467,866
+bouton ◎ « Kick 2 Afro house » @ 294,974
+icône ☆ @ 365,974
+bouton « Poser » @ 467,974
+bouton ◎ « Kick 2 Afrobeats » @ 294,1082
+icône ☆ @ 365,1082
+bouton « Poser » @ 467,1082
+bouton ◎ « Kick 3 Amapiano » @ 294,1190
+icône ☆ @ 365,1190
+bouton « Poser » @ 467,1190
+bouton ◎ « Kick 2 Disco / funk » [coupé] @ 294,1264
+icône ☆ [coupé] @ 365,1273
+bouton « Poser » [coupé] @ 467,1273

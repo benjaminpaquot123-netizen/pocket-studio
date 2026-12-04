@@ -1,0 +1,257 @@
+Écran 34 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 139,42
+texte « Pro » @ 306,42
+bouton « A » ▾ @ 381,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 160  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Batterie 16 pads » [sélectionné] @ 81,183
+onglet « Voix Micro » @ 215,183
+onglet « Remix Séparer » @ 345,183
+bouton « Synthé » @ 477,183
+bouton + «  Piste » [coupé] @ 555,183
+image → @ 577,184
+texte « Partie : A » @ 67,243
+bouton ● «  Enregistrer mes pads » [coupé] @ 244,287
+icône (chronomètre) «  1 » [coupé] @ 526,287
+bouton (horloge et flèche) «  Garder ce que je viens de jouer » @ 294,358
+titre « PAS : TOUS LES PADS » [état « Déplié »] @ 192,466
+bouton « ? » @ 320,466
+bouton « Tous les pads » [sélectionné] @ 450,466
+texte « Kick » @ 96,531
+bouton [sélectionné] @ 163,530
+bouton @ 187,530
+bouton @ 211,530
+bouton @ 235,530
+bouton [sélectionné] @ 260,530
+bouton @ 285,530
+bouton @ 310,530
+bouton @ 335,530
+bouton [sélectionné] @ 360,530
+bouton @ 385,530
+bouton @ 410,530
+bouton @ 435,530
+bouton [sélectionné] @ 460,530
+bouton @ 485,530
+bouton @ 510,530
+bouton @ 535,530
+texte « Kick 2 » @ 96,567
+bouton @ 163,566
+bouton @ 187,566
+bouton @ 211,566
+bouton @ 235,566
+bouton @ 260,566
+bouton @ 285,566
+bouton @ 310,566
+bouton @ 335,566
+bouton @ 360,566
+bouton @ 385,566
+bouton @ 410,566
+bouton @ 435,566
+bouton @ 460,566
+bouton @ 485,566
+bouton @ 510,566
+bouton @ 535,566
+texte « Caisse » @ 96,603
+bouton @ 163,602
+bouton @ 187,602
+bouton @ 211,602
+bouton @ 235,602
+bouton @ 260,602
+bouton @ 285,602
+bouton @ 310,602
+bouton @ 335,602
+bouton @ 360,602
+bouton @ 385,602
+bouton @ 410,602
+bouton @ 435,602
+bouton @ 460,602
+bouton @ 485,602
+bouton @ 510,602
+bouton @ 535,602
+texte « Caisse 2 » @ 96,639
+bouton @ 163,638
+bouton @ 187,638
+bouton @ 211,638
+bouton @ 235,638
+bouton @ 260,638
+bouton @ 285,638
+bouton @ 310,638
+bouton @ 335,638
+bouton @ 360,638
+bouton @ 385,638
+bouton @ 410,638
+bouton @ 435,638
+bouton @ 460,638
+bouton @ 485,638
+bouton @ 510,638
+bouton @ 535,638
+texte « Clap » @ 96,675
+bouton @ 163,674
+bouton @ 187,674
+bouton @ 211,674
+bouton @ 235,674
+bouton [sélectionné] @ 260,674
+bouton @ 285,674
+bouton @ 310,674
+bouton @ 335,674
+bouton @ 360,674
+bouton @ 385,674
+bouton @ 410,674
+bouton @ 435,674
+bouton [sélectionné] @ 460,674
+bouton @ 485,674
+bouton @ 510,674
+bouton @ 535,674
+texte « Charley » @ 96,711
+bouton @ 163,710
+bouton @ 187,710
+bouton @ 211,710
+bouton @ 235,710
+bouton @ 260,710
+bouton @ 285,710
+bouton @ 310,710
+bouton @ 335,710
+bouton @ 360,710
+bouton @ 385,710
+bouton @ 410,710
+bouton @ 435,710
+bouton @ 460,710
+bouton @ 485,710
+bouton @ 510,710
+bouton @ 535,710
+texte « Charley ouvert » @ 96,747
+bouton @ 163,746
+bouton @ 187,746
+bouton [sélectionné] @ 211,746
+bouton @ 235,746
+bouton @ 260,746
+bouton @ 285,746
+bouton [sélectionné] @ 310,746
+bouton @ 335,746
+bouton @ 360,746
+bouton @ 385,746
+bouton [sélectionné] @ 410,746
+bouton @ 435,746
+bouton @ 460,746
+bouton @ 485,746
+bouton [sélectionné] @ 510,746
+bouton @ 535,746
+texte « Tom grave » @ 96,783
+bouton @ 163,782
+bouton @ 187,782
+bouton @ 211,782
+bouton @ 235,782
+bouton @ 260,782
+bouton @ 285,782
+bouton @ 310,782
+bouton @ 335,782
+bouton @ 360,782
+bouton @ 385,782
+bouton @ 410,782
+bouton @ 435,782
+bouton @ 460,782
+bouton @ 485,782
+bouton @ 510,782
+bouton @ 535,782
+texte « Tom médium » @ 96,819
+bouton @ 163,818
+bouton @ 187,818
+bouton @ 211,818
+bouton @ 235,818
+bouton @ 260,818
+bouton @ 285,818
+bouton @ 310,818
+bouton @ 335,818
+bouton @ 360,818
+bouton @ 385,818
+bouton @ 410,818
+bouton @ 435,818
+bouton @ 460,818
+bouton @ 485,818
+bouton @ 510,818
+bouton @ 535,818
+texte « Tom aigu » @ 96,855
+bouton @ 163,854
+bouton @ 187,854
+bouton @ 211,854
+bouton @ 235,854
+bouton @ 260,854
+bouton @ 285,854
+bouton @ 310,854
+bouton @ 335,854
+bouton @ 360,854
+bouton @ 385,854
+bouton @ 410,854
+bouton @ 435,854
+bouton @ 460,854
+bouton @ 485,854
+bouton @ 510,854
+bouton @ 535,854
+texte « Rim » @ 96,891
+bouton @ 163,890
+bouton @ 187,890
+bouton @ 211,890
+bouton @ 235,890
+bouton @ 260,890
+bouton @ 285,890
+bouton @ 310,890
+bouton @ 335,890
+bouton @ 360,890
+bouton @ 385,890
+bouton @ 410,890
+bouton @ 435,890
+bouton @ 460,890
+bouton @ 485,890
+bouton @ 510,890
+bouton @ 535,890
+texte « Cowbell » @ 96,927
+bouton @ 163,926
+bouton @ 187,926
+bouton @ 211,926
+bouton @ 235,926
+bouton @ 260,926
+bouton @ 285,926
+bouton @ 310,926
+bouton @ 335,926
+bouton @ 360,926
+bouton @ 385,926
+bouton @ 410,926
+bouton @ 435,926
+bouton @ 460,926
+bouton @ 485,926
+bouton @ 510,926
+bouton @ 535,926
+texte « Cymbale » [coupé] @ 96,952
+bouton [coupé] @ 163,950
+bouton [coupé] @ 187,950
+bouton [coupé] @ 211,950
+bouton [coupé] @ 235,950
+bouton [coupé] @ 260,950
+bouton [coupé] @ 285,950
+bouton [coupé] @ 310,950
+bouton [coupé] @ 335,950
+bouton [coupé] @ 360,950
+bouton [coupé] @ 385,950
+bouton [coupé] @ 410,950
+bouton [coupé] @ 435,950
+bouton [coupé] @ 460,950
+bouton [coupé] @ 485,950
+bouton [coupé] @ 510,950
+bouton [coupé] @ 535,950
+bouton (boussole) « Guide  · Ajoute une basse 20 % » ⌃ [état « replié »] @ 294,990
+icône ↶ « Annuler » @ 69,1062
+icône ↷ « Rétablir » [désactivé] @ 175,1062
+bouton ▶ « le morceau » @ 288,1062
+texte « 160 Tempo » @ 407,1062
+icône (trois points reliés) « Partager » @ 519,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

@@ -1,0 +1,42 @@
+Écran 221 (588x1278)
+dessin @ 294,36
+texte « Batterie » @ 248,108
+texte « Fermer » @ 509,108
+bouton « 1. Compresseur » [sélectionné] @ 294,189
+icône ⏻ @ 312,261
+icône ⌃ [désactivé] @ 384,261
+icône ⌄ [désactivé] @ 456,261
+icône ✕ @ 528,261
+bouton « Tout » [sélectionné] @ 186,339
+bouton « A · Drop 1 » @ 315,339
+bouton « B · Pont » @ 461,339
+bouton « C · Intro » [coupé] @ 549,339
+texte « Joue dans : » @ 77,339
+texte « Réduction » @ 74,405
+texte « 0 dB » @ 540,405
+texte « Seuil » @ 256,444
+texte « -16 dB » @ 526,444
+curseur [état « -16 dB », à 60 %, poignée @ 346,495] @ 294,495
+texte « Ratio » @ 267,546
+texte « 1,8:1 » @ 537,546
+curseur [état « 1,8:1 », à 20 %, poignée @ 135,597] @ 294,597
+texte « Attaque » @ 258,648
+texte « 0,4 ms » @ 528,648
+curseur [état « 0,4 ms », à 20 %, poignée @ 135,699] @ 294,699
+texte « Relâche » @ 261,750
+texte « 60 ms » @ 531,750
+curseur [état « 60 ms », à 30 %, poignée @ 188,801] @ 294,801
+texte « Gain » @ 253,852
+texte « +0,0 dB » @ 523,852
+curseur [état « +0,0 dB », à 0 %, poignée @ 30,903] @ 294,903
+texte « Gain auto » @ 276,954
+texte « Oui » @ 546,954
+curseur [état « Oui », à 100 %, poignée @ 558,1005] @ 294,1005
+texte « Détection » @ 261,1056
+texte « Crêtes » @ 531,1056
+curseur [état « Crêtes », à 0 %, poignée @ 30,1107] @ 294,1107
+texte « Filtre des graves » @ 261,1158
+texte « Aucun » @ 531,1158
+curseur [état « Aucun », à 0 %, poignée @ 30,1209] @ 294,1209
+texte « Mélange » @ 259,1260
+texte « 100 % » @ 529,1260

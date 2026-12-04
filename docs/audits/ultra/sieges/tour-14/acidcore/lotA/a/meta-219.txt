@@ -1,0 +1,2 @@
+route=dialogue:strip_sheet
+nouvelle=0

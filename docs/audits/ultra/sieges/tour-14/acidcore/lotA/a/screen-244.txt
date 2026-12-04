@@ -1,0 +1,51 @@
+Écran 244 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 178,42
+texte « Pro » @ 384,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 160  BPM » @ 73,114
+icône « Intro mes. 1/120 » ▾ @ 228,114
+bouton (flèches en boucle) [état « désactivé »] @ 462,114
+bouton « ? » @ 543,114
+onglet « Ligne du temps » @ 125,186
+onglet « Parties » [sélectionné] @ 286,186
+titre « LE MORCEAU » [état « Déplié »] @ 154,247
+bouton « ? » @ 245,247
+texte « Touche une partie pour régler sa longueur ; ▶ écoute le morceau à partir d'elle. » @ 294,308
+texte « 120 mesures · 3:00 » @ 294,359
+bouton « Accords du morceau C · Intro, E · Montée, A · Drop 1, B · Pont, F · Fin Do Touche pour changer les accords de tout le morceau. » @ 294,510
+icône ▶ @ 78,657
+texte « C · Intro × 16  ·  16 mes. » @ 222,657
+icône − @ 366,657
+icône + [désactivé] @ 438,657
+icône ⋮ @ 510,657
+icône ▶ @ 78,753
+texte « E · Montée × 16  ·  16 mes. » @ 222,753
+icône − @ 366,753
+icône + [désactivé] @ 438,753
+icône ⋮ @ 510,753
+icône ▶ @ 78,849
+texte « A · Drop 1 32 mes. » @ 222,849
+icône − [désactivé] @ 366,849
+icône + [désactivé] @ 438,849
+icône ⋮ @ 510,849
+icône ▶ [coupé] @ 78,928
+texte « B · Pont × 16  ·  16 mes. » [coupé] @ 222,928
+icône − [coupé] @ 366,934
+icône + [désactivé, coupé] @ 438,934
+icône ⋮ [coupé] @ 510,934
+bouton (boussole) « Guide  · Le style, le tempo et la tonalité 44 % » ⌃ [état « replié »] @ 294,990
+icône ↶ « Annuler » @ 69,1062
+icône ↷ « Rétablir » [désactivé] @ 175,1062
+bouton ▶ « le morceau » @ 288,1062
+texte « 160 Tempo » @ 407,1062
+icône (trois points reliés) « Partager » @ 519,1062
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

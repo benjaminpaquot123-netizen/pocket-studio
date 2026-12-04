@@ -1,0 +1,45 @@
+Écran 223 (588x1278)
+dessin @ 294,36
+texte « Acid 303 » @ 248,108
+texte « Fermer » @ 509,108
+bouton « Muet » @ 74,189
+bouton « Solo » @ 185,189
+texte « Volume » @ 253,258
+texte « -2,3 dB » @ 523,258
+curseur [état « -2,3 dB », à 70 %, poignée @ 400,327] @ 294,327
+texte « Place » @ 55,400
+bouton « ? » @ 107,399
+texte « Gauche 19 » @ 508,399
+curseur [état « Gauche 19 », à 40 %, poignée @ 246,472] @ 294,472
+bouton (barres de son) «  Ce qui bouge (1) » @ 156,559
+bouton (courbe) «  Courbes » @ 432,559
+texte « Effets » @ 53,625
+texte « Effets en place : 2 sur 8 » @ 144,670
+icône ⏻ @ 312,727
+icône ⌃ [désactivé] @ 384,727
+icône ⌄ @ 456,727
+icône ✕ @ 528,727
+bouton « 1. Distorsion » @ 150,727
+bouton « Tout » [sélectionné] @ 186,805
+bouton « A · Drop 1 » @ 315,805
+bouton « B · Pont » @ 461,805
+bouton « C · Intro » [coupé] @ 549,805
+texte « Joue dans : » @ 77,805
+bouton « 2. Réverbe » @ 150,883
+icône ⏻ @ 312,883
+icône ⌃ @ 384,883
+icône ⌄ [désactivé] @ 456,883
+icône ✕ @ 528,883
+texte « Joue dans : » @ 77,961
+bouton « Tout » [sélectionné] @ 186,961
+bouton « A · Drop 1 » @ 315,961
+bouton « B · Pont » @ 461,961
+bouton « C · Intro » [coupé] @ 549,961
+texte « Un effet peut ne jouer que dans certaines parties : touche ses lettres. » @ 294,1030
+bouton + «   Ajouter un effet » @ 294,1099
+bouton « ? » @ 301,1171
+texte « Ambiances toutes prêtes » @ 152,1172
+bouton « Pour : Acid 303 » [sélectionné] @ 127,1241
+bouton ★ « Favoris » @ 314,1241
+bouton « Ambiance » @ 473,1241
+bouton « Couleur » [coupé] @ 561,1241

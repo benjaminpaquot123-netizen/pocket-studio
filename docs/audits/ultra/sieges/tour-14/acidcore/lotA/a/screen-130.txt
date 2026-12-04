@@ -1,0 +1,8 @@
+Écran 130 (588x1278)
+texte « Partie à modifier » @ 230,111
+texte « A · Drop 1 » @ 272,168
+texte « B · Pont » @ 272,240
+icône ✓ « C · Intro » @ 272,312
+texte « D · Drop 1 + » @ 272,384
+icône + « Nouvelle partie vide » @ 272,458
+icône (crayon) « Renommer » @ 272,530

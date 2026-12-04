@@ -1,0 +1,28 @@
+Écran 12 (588x1278)
+dessin @ 294,36
+bouton « Drum & bass » @ 156,110
+bouton « Dubstep » @ 432,110
+bouton « Gabber » @ 156,202
+bouton « Grime » @ 432,202
+bouton « Hard techno » @ 156,298
+bouton « Jersey club » @ 432,298
+bouton « Jungle » @ 156,394
+bouton « LinnDrum » @ 432,394
+bouton « Liquid DnB » @ 156,490
+bouton « Lo-fi hip-hop » @ 432,490
+bouton « Minimal » @ 156,586
+bouton « Neurofunk » @ 432,586
+bouton « Phonk » @ 156,682
+bouton « Pop » @ 432,682
+bouton « Reggaeton » @ 156,778
+bouton « Riddim » @ 432,778
+bouton « Roland TR-808 » @ 156,874
+bouton « Roland TR-909 » @ 432,874
+bouton « Speed garage » @ 156,970
+bouton « Synthwave » @ 432,970
+bouton « Sélection Boom bap » @ 156,1066
+bouton « Sélection Drill » @ 432,1066
+bouton « Sélection Drum & bass » @ 156,1162
+bouton « Sélection Dubstep » @ 432,1162
+bouton « Sélection Hard » [coupé] @ 156,1247
+bouton « Sélection Techno » [coupé] @ 432,1247

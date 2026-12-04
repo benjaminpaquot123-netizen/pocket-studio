@@ -1,0 +1,43 @@
+Écran 232 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 178,42
+texte « Pro » @ 384,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 160  BPM » @ 73,114
+icône (flèches en boucle) « Drop 1 en boucle 1/1 » ▾ @ 238,114
+bouton (flèches en boucle) « Boucler » [allumé, état « activé »] @ 425,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+bouton « Voir les courbes » [coupé] @ 165,174
+bouton « Ce qui joue » [coupé] @ 423,174
+titre « COURBES » [état « Déplié »] @ 195,304
+bouton « ? » @ 208,304
+bouton ● « Enregistrer » @ 447,304
+texte « Fais bouger un réglage tout seul : choisis-le, puis dessine sa courbe (au doigt, ou une ligne en deux touches). » @ 294,392
+bouton + «  Automatiser un réglage » @ 218,481
+bouton (vagues) «  Ce qui joue » @ 152,562
+texte « Page Live » @ 121,635
+texte « Vider » @ 416,652
+icône (poubelle) @ 510,652
+texte « Live : Montée » @ 109,672
+texte « Un effet de la page Live, sur tout le mélange. » @ 402,730
+bouton « Boucle » @ 102,808
+bouton « Par partie » @ 245,808
+bouton « Morceau » [sélectionné] @ 397,808
+bouton « 1 point par mesure » [sélectionné] @ 160,889
+bouton « 1 point par temps (¼ de mesure) » [coupé] @ 229,950
+bouton (boussole) « Guide  · Le style, le tempo et la tonalité 44 % » ⌃ [état « replié »] @ 294,990
+icône ↶ « Annuler » @ 69,1062
+icône ↷ « Rétablir » [désactivé] @ 175,1062
+bouton ▶ « le morceau » @ 288,1062
+texte « 160 Tempo » @ 407,1062
+icône (trois points reliés) « Partager » @ 519,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

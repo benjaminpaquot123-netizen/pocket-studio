@@ -1,0 +1,38 @@
+Écran 213 (588x1278)
+dessin @ 294,36
+texte « Acid 303 » @ 248,108
+texte « Fermer » @ 509,108
+texte « Joue dans : » @ 77,167
+bouton « Tout » [coupé, sélectionné] @ 186,172
+bouton « A · Drop 1 » [coupé] @ 315,172
+bouton « B · Pont » [coupé] @ 461,172
+bouton « C · Intro » [coupé] @ 549,172
+texte « Pousse le son dans le rouge : chaud (overdrive), baveux (fuzz), tranchant (écrêtage) ou métallique (repliement). » @ 294,236
+texte « Drive » @ 266,278
+texte « 45 % » @ 536,278
+curseur [état « 45 % », à 45 %, poignée @ 267,329] @ 294,329
+texte « Tonalité » @ 254,380
+texte « 5,2 kHz » @ 524,380
+curseur [état « 5,2 kHz », à 60 %, poignée @ 346,431] @ 294,431
+texte « Type » @ 245,482
+texte « Overdrive » @ 515,482
+curseur [état « Overdrive », à 0 %, poignée @ 30,533] @ 294,533
+texte « Mélange » @ 259,584
+texte « 100 % » @ 529,584
+curseur [état « 100 % », à 100 %, poignée @ 558,635] @ 294,635
+texte « Un effet peut ne jouer que dans certaines parties : touche ses lettres. » @ 294,704
+bouton ✕ «   Fermer la liste des effets » @ 294,773
+texte « Touche les effets voulus, ils s'ajoutent à la suite, dans l'ordre. » @ 294,842
+texte « Distorsion & couleur » @ 129,893
+bouton + « Égaliseur » @ 109,953
+bouton + « Saturation » @ 293,953
+bouton + « Bitcrusher » @ 114,1028
+bouton + « EQ paramétrique » @ 335,1028
+bouton + « Vieux vinyle » @ 123,1103
+bouton + « Talkie-walkie » @ 338,1103
+bouton + « Distorsion » @ 114,1178
+bouton + « Basse audible » @ 321,1178
+texte « Filtres & mouvement » @ 129,1238
+bouton + « Chorus » [coupé] @ 98,1276
+bouton + « Filtre » [coupé] @ 243,1276
+bouton + « Flanger » [coupé] @ 390,1276

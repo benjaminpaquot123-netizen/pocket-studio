@@ -1,0 +1,47 @@
+Écran 225 (588x1278)
+dessin @ 294,36
+texte « Acid 303 » @ 248,108
+texte « Fermer » @ 509,108
+texte « Joue dans : » @ 77,167
+bouton « Tout » [coupé] @ 186,172
+bouton « A · Drop 1 » [coupé, sélectionné] @ 315,172
+bouton « B · Pont » [coupé] @ 461,172
+bouton « C · Intro » [coupé] @ 549,172
+icône ⏻ @ 312,245
+icône ⌃ @ 384,245
+icône ⌄ [désactivé] @ 456,245
+icône ✕ @ 528,245
+bouton « 2. Réverbe » @ 150,245
+bouton « Tout » [sélectionné] @ 186,323
+bouton « A · Drop 1 » @ 315,323
+bouton « B · Pont » @ 461,323
+bouton « C · Intro » [coupé] @ 549,323
+texte « Joue dans : » @ 77,323
+texte « Un effet peut ne jouer que dans certaines parties : touche ses lettres. » @ 294,392
+bouton + «   Ajouter un effet » @ 294,461
+texte « Ambiances toutes prêtes » @ 152,534
+bouton « ? » @ 301,533
+bouton « Pour : Acid 303 » [sélectionné] @ 127,603
+bouton ★ « Favoris » @ 314,603
+bouton « Ambiance » @ 473,603
+bouton « Couleur » [coupé] @ 561,603
+bouton « Acide » @ 145,687
+bouton « Techno » @ 271,687
+bouton « DnB » @ 389,687
+bouton « Dubstep » [coupé] @ 504,687
+texte « Style : » @ 53,687
+bouton « Dub profond » @ 112,771
+bouton « Basse grasse » @ 303,771
+bouton « Wob dubstep » @ 116,843
+bouton « Croustillant » @ 302,843
+bouton « Avion à réaction » @ 131,915
+bouton « Pompe » @ 307,915
+bouton « Sans effet » @ 453,915
+texte « Touche une ambiance pour l'essayer : tu peux toujours revenir avec Annuler. » @ 294,990
+texte « Garde le doigt sur une ambiance pour l'écouter ; lâche, le son revient. » @ 294,1056
+bouton « ? » @ 224,1116
+texte « Pad XY, haut-bas : » @ 109,1116
+bouton « Espace » [sélectionné] @ 86,1186
+bouton « Saleté » @ 213,1186
+bouton « Mouvement » @ 364,1186
+texte « ↑ Lointain » @ 294,1246

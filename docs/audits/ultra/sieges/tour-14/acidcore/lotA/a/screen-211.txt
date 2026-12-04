@@ -1,0 +1,30 @@
+Écran 211 (588x1278)
+dessin @ 294,36
+texte « Acid 303 » @ 248,108
+texte « Fermer » @ 509,108
+bouton « Muet » @ 74,189
+bouton « Solo » @ 185,189
+texte « Volume » @ 253,258
+texte « -2,3 dB » @ 523,258
+curseur [état « -2,3 dB », à 70 %, poignée @ 400,327] @ 294,327
+texte « Place » @ 55,400
+bouton « ? » @ 107,399
+texte « Gauche 19 » @ 508,399
+curseur [état « Gauche 19 », à 40 %, poignée @ 246,472] @ 294,472
+bouton (barres de son) «  Ce qui bouge (1) » @ 156,559
+bouton (courbe) «  Courbes » @ 432,559
+texte « Effets » @ 53,625
+texte « Effets en place : 0 sur 8 » @ 144,670
+texte « Aucun pour l'instant : ajoute un effet, ou touche une ambiance toute prête. » @ 294,718
+bouton ✕ «   Fermer la liste des effets » @ 294,787
+texte « Touche les effets voulus, ils s'ajoutent à la suite, dans l'ordre. » @ 294,856
+texte « Distorsion & couleur » @ 129,907
+bouton + « Égaliseur » @ 109,967
+bouton + « Saturation » @ 293,967
+bouton + « Bitcrusher » @ 114,1042
+bouton + « EQ paramétrique » @ 335,1042
+bouton + « Vieux vinyle » @ 123,1117
+bouton + « Talkie-walkie » @ 338,1117
+bouton + « Distorsion » @ 114,1192
+bouton + « Basse audible » @ 321,1192
+texte « Filtres & mouvement » @ 129,1252

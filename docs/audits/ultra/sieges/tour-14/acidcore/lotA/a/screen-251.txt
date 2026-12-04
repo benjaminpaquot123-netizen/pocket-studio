@@ -1,0 +1,9 @@
+Écran 251 (588x1278)
+icône (maison) «  Accueil » @ 95,54
+texte « Mes projets » @ 371,54
+bouton (étincelles) «   Fais-moi un morceau » @ 294,147
+bouton + «   Nouveau morceau : style, démo ou vide » @ 294,243
+bouton (boîte, flèche vers le haut) « Importer un morceau (.zip) » › @ 294,339
+bouton « Acidcore Lucie OUVERT à l'instant · 160 BPM · 120 mes. · 3:00 » @ 294,478
+icône ⋮ @ 534,479
+icône (trois points reliés) « Partager mon morceau » @ 196,510

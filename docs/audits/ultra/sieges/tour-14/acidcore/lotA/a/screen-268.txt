@@ -1,0 +1,8 @@
+Écran 268 (588x1278)
+texte « C'est prêt » @ 121,493
+texte « Acidcore-Lucie-morceau-club-20261204-145831.wav, une copie est aussi dans Musique › BenStudio. » @ 294,571
+texte « −8,0 LUFS intégrés · crête −3,6 dBTP » @ 204,620
+texte « WAV, 48 kHz, 24 bits · 3 min 0 s » @ 180,653
+texte « Cible : Club · −8 LUFS » @ 137,686
+texte « Voir mes fichiers » @ 347,772
+texte « OK » @ 508,772

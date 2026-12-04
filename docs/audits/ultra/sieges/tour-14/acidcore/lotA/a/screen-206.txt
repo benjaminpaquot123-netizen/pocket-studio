@@ -1,0 +1,37 @@
+Écran 206 (588x1278)
+dessin @ 294,36
+texte « Lead acide » @ 248,108
+texte « Fermer » @ 509,108
+bouton « 1. Écho ping-pong » [sélectionné] @ 294,189
+icône ⏻ @ 312,261
+icône ⌃ [désactivé] @ 384,261
+icône ⌄ [désactivé] @ 456,261
+icône ✕ @ 528,261
+bouton « Tout » [sélectionné] @ 186,339
+bouton « A · Drop 1 » @ 315,339
+bouton « B · Pont » @ 461,339
+bouton « C · Intro » [coupé] @ 549,339
+texte « Joue dans : » @ 77,339
+texte « Un écho qui rebondit de gauche à droite, en rythme : large et vivant. » @ 294,408
+texte « Temps » @ 276,450
+texte « 1/8 » @ 546,450
+curseur [état « 1/8 », à 25 %, poignée @ 162,501] @ 294,501
+texte « Répétitions » @ 266,552
+texte « 45 % » @ 536,552
+curseur [état « 45 % », à 45 %, poignée @ 267,603] @ 294,603
+texte « Tonalité » @ 254,654
+texte « 4,2 kHz » @ 524,654
+curseur [état « 4,2 kHz », à 55 %, poignée @ 320,705] @ 294,705
+texte « Mélange » @ 266,756
+texte « 35 % » @ 536,756
+curseur [état « 35 % », à 35 %, poignée @ 214,807] @ 294,807
+texte « Un effet peut ne jouer que dans certaines parties : touche ses lettres. » @ 294,876
+bouton ✕ «   Fermer la liste des effets » @ 294,945
+texte « Touche les effets voulus, ils s'ajoutent à la suite, dans l'ordre. » @ 294,1014
+texte « Distorsion & couleur » @ 129,1065
+bouton + « Égaliseur » @ 109,1125
+bouton + « Saturation » @ 293,1125
+bouton + « Bitcrusher » @ 114,1200
+bouton + « EQ paramétrique » @ 335,1200
+bouton + « Vieux vinyle » [coupé] @ 123,1264
+bouton + « Talkie-walkie » [coupé] @ 338,1264

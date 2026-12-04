@@ -1,0 +1,25 @@
+Écran 51 (588x1278)
+dessin @ 294,36
+texte « Son de : Synthé » @ 150,93
+texte « Fermer » @ 509,120
+texte « Touche un son : il remplace celui de cette piste dans tout le morceau. » @ 239,141
+champ (loupe) contenu « acid » @ 294,225
+icône ✕ @ 528,225
+bouton (éclair) (dents de scie) « Lead acide Scie · tenu » @ 294,322
+bouton (dé) « Au hasard » @ 156,414
+bouton ★ « Garder ce son » @ 432,414
+texte « « Garder ce son » le range dans tes favoris, pour tous tes projets. » @ 294,489
+titre « INSTRUMENTS RÉELS » @ 152,543
+texte « Enregistrés note par note. À télécharger une seule fois (Wi-Fi conseillé) ; en attendant, la piste joue un son de synthé. » @ 294,607
+bouton (touches de piano) « Piano à queue À télécharger : 11 Mo » @ 294,708
+icône ▶ @ 516,708
+bouton (touches de piano) « Piano de concert À télécharger : 16 Mo » @ 294,816
+icône ▶ @ 516,816
+bouton (vagues) « Cordes À télécharger : 9 Mo » @ 294,924
+icône ▶ @ 516,924
+bouton (vagues) « Cordes pizzicato À télécharger : 2 Mo » @ 294,1032
+icône ▶ @ 516,1032
+bouton (mégaphone) « Cuivres À télécharger : 6 Mo » @ 294,1140
+icône ▶ @ 516,1140
+bouton (souffle) « Bois À télécharger : 7 Mo » [coupé] @ 294,1239
+icône ▶ @ 516,1248

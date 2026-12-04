@@ -1,0 +1,22 @@
+Écran 23 (588x1278)
+texte « Changer le son » @ 144,35
+icône ▶ @ 474,48
+icône ✕ @ 546,48
+texte « Pour le pad 1 (Kick) » @ 113,69
+titre « NOUVEAUX SONS » [état « Déplié »] @ 267,144
+texte « 84 » @ 519,144
+texte « Nouveaux packs : 31 · mises à jour : 53 (337,9 Mo). » @ 294,204
+bouton « Tout compléter » @ 294,282
+onglet ◎ « Kicks » [sélectionné] @ 82,387
+onglet ○ « Caisses claires » @ 268,387
+onglet (main) « Claps » @ 454,387
+onglet « Charleys fermés » (points en rond) [coupé] @ 549,387
+titre « SONS » [état « Déplié »] @ 94,474
+champ (loupe) « Chercher un son (caisse, conga, sirène…) » contenu «  » @ 294,564
+bouton (neuf points) « Sons intégrés 2 sons » › @ 294,679
+bouton (neuf points) « Autres sons du kit 14 sons » › @ 294,778
+bouton (cotillons) « Fête 22 sons » › @ 294,877
+bouton (éclair) « Techno 9 sons » › @ 294,976
+bouton ♪ « Autres 23 sons » › @ 294,1075
+texte « Touche ☆ sur un son pour le retrouver dans « Favoris ». » @ 294,1158
+texte « Touche un son pour l'écouter, « Poser » pour le mettre sur le pad 1 (Kick). » @ 294,1224

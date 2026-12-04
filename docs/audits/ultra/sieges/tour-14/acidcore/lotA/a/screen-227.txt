@@ -1,0 +1,50 @@
+Écran 227 (588x1278)
+dessin @ 294,36
+texte « Acid 303 » @ 248,108
+texte « Fermer » @ 509,108
+curseur [coupé, état « Gauche 19 », à 40 %, poignée @ 246,155] @ 294,155
+bouton (barres de son) «  Ce qui bouge (1) » @ 156,209
+bouton (courbe) «  Courbes » @ 432,209
+texte « Effets » @ 53,275
+texte « Effets en place : 2 sur 8 » @ 144,320
+bouton « 1. Distorsion » @ 150,377
+icône ⏻ @ 312,377
+icône ⌃ [désactivé] @ 384,377
+icône ⌄ @ 456,377
+icône ✕ @ 528,377
+bouton « Tout » [sélectionné] @ 186,455
+bouton « A · Drop 1 » @ 315,455
+bouton « B · Pont » @ 461,455
+bouton « C · Intro » [coupé] @ 549,455
+texte « Joue dans : » @ 77,455
+icône ⏻ @ 312,533
+icône ⌃ @ 384,533
+icône ⌄ [désactivé] @ 456,533
+icône ✕ @ 528,533
+bouton « 2. Réverbe » @ 150,533
+bouton « Tout » [sélectionné] @ 186,611
+bouton « A · Drop 1 » @ 315,611
+bouton « B · Pont » @ 461,611
+bouton « C · Intro » [coupé] @ 549,611
+texte « Joue dans : » @ 77,611
+texte « Un effet peut ne jouer que dans certaines parties : touche ses lettres. » @ 294,680
+bouton + «   Ajouter un effet » @ 294,749
+texte « Ambiances toutes prêtes » @ 152,822
+bouton « ? » @ 301,821
+bouton « Pour : Acid 303 » [sélectionné] @ 127,891
+bouton ★ « Favoris » @ 314,891
+bouton « Ambiance » @ 473,891
+bouton « Couleur » [coupé] @ 561,891
+bouton « Acide » @ 145,975
+bouton « Techno » @ 271,975
+bouton « DnB » @ 389,975
+bouton « Dubstep » [coupé] @ 504,975
+texte « Style : » @ 53,975
+bouton « Dub profond » @ 112,1059
+bouton « Basse grasse » @ 303,1059
+bouton « Wob dubstep » @ 116,1131
+bouton « Croustillant » @ 302,1131
+bouton « Avion à réaction » @ 131,1203
+bouton « Pompe » @ 307,1203
+bouton « Sans effet » @ 453,1203
+texte « Touche une ambiance pour l'essayer : tu peux toujours revenir avec Annuler. » [coupé] @ 294,1264

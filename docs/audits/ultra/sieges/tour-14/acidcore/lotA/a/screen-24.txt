@@ -1,0 +1,34 @@
+Écran 24 (588x1278)
+texte « Changer le son » @ 144,35
+icône ▶ @ 474,48
+icône ✕ @ 546,48
+texte « Pour le pad 1 (Kick) » @ 113,69
+titre « NOUVEAUX SONS » [état « Déplié »] @ 267,144
+texte « 84 » @ 519,144
+texte « Nouveaux packs : 31 · mises à jour : 53 (337,9 Mo). » @ 294,204
+bouton « Tout compléter » @ 294,282
+onglet ◎ « Kicks » [sélectionné] @ 82,387
+onglet ○ « Caisses claires » @ 268,387
+onglet (main) « Claps » @ 454,387
+onglet « Charleys fermés » (points en rond) [coupé] @ 549,387
+titre « SONS » [état « Déplié »] @ 94,474
+champ (loupe) contenu « gabber » @ 294,546
+icône ✕ @ 510,546
+bouton ◎ « Kick 2 Gabber » @ 294,648
+icône ☆ @ 365,648
+bouton « Poser » @ 467,648
+bouton (main) « Clap 1 Gabber » @ 294,756
+icône ☆ @ 365,756
+bouton « Poser » @ 467,756
+bouton (points en rond) « Charley ouvert 1 Gabber » @ 294,864
+icône ☆ @ 365,864
+bouton « Poser » @ 467,864
+bouton (éclair) « Stab 4 Gabber » @ 294,972
+icône ☆ @ 365,972
+bouton « Poser » @ 467,972
+bouton ◎ « Grosse caisse 1 Sélection Hard » @ 294,1080
+icône ☆ @ 365,1080
+bouton « Poser » @ 467,1080
+texte « Touche un son pour l'écouter, « Poser » pour le mettre sur le pad 1 (Kick). » @ 294,1167
+titre « PACKS DE SONS » [coupé, état « Déplié »] @ 171,1269
+bouton « ? » [coupé] @ 278,1269

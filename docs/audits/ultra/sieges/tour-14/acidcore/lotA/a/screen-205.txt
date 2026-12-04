@@ -1,0 +1,35 @@
+Écran 205 (588x1278)
+dessin @ 294,36
+texte « Lead acide » @ 248,108
+texte « Fermer » @ 509,108
+bouton ✕ «   Fermer la liste des effets » [coupé] @ 294,169
+texte « Touche les effets voulus, ils s'ajoutent à la suite, dans l'ordre. » @ 294,218
+texte « Distorsion & couleur » @ 129,269
+bouton + « Égaliseur » @ 109,329
+bouton + « Saturation » @ 293,329
+bouton + « Bitcrusher » @ 114,404
+bouton + « EQ paramétrique » @ 335,404
+bouton + « Vieux vinyle » @ 123,479
+bouton + « Talkie-walkie » @ 338,479
+bouton + « Distorsion » @ 114,554
+bouton + « Basse audible » @ 321,554
+texte « Filtres & mouvement » @ 129,614
+bouton + « Chorus » @ 98,674
+bouton + « Filtre » @ 243,674
+bouton + « Flanger » @ 390,674
+bouton + « Phaser » @ 96,749
+bouton + « Trémolo » @ 257,749
+bouton + « Wah-wah » @ 431,749
+bouton + « Auto-pan » @ 109,824
+bouton + « Wobble » @ 279,824
+texte « Espace » @ 62,884
+bouton + « Élargisseur » @ 119,944
+bouton + « Écho » @ 285,944
+bouton + « Écho ping-pong » @ 143,1019
+bouton + « Réverbe » @ 349,1019
+texte « Dynamique » @ 83,1079
+bouton + « Compresseur » @ 130,1139
+bouton + « Pompe » @ 317,1139
+bouton + « Noise gate » @ 115,1214
+bouton + « OTT multibande » @ 335,1214
+bouton + « Écrêteur doux » [coupé] @ 132,1271

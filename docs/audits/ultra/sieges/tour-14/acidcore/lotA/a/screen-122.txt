@@ -1,0 +1,34 @@
+Écran 122 (588x1278)
+dessin @ 294,36
+texte « Partie 2 · A · Drop 1 » @ 172,96
+texte « Fermer » @ 509,108
+texte « 32 mes.  ·  jouée 2 fois » @ 141,129
+texte « Fait : énergie 4 sur A · Drop 1 » @ 167,174
+texte « Jouée 2 fois dans le morceau. Modifier : » @ 224,219
+bouton (étincelles) « Celle-ci seulement » @ 156,291
+bouton (crayon) « Toutes les 2 » @ 432,291
+bouton (barres de son) « Fill à la fin » @ 156,390
+bouton ❚❚ « Break après · 4 mes. » @ 432,390
+bouton ❚❚ « Break après · 8 mes. » @ 156,489
+bouton (courbe qui monte) « Montée avant · 4 mes. » @ 432,489
+bouton (courbe qui monte) « Montée avant · 8 mes. » @ 156,588
+bouton (haut-parleur et ondes) « Fondu d'entrée » @ 432,588
+bouton (haut-parleur et une onde) « Fondu de sortie » @ 156,687
+bouton (drapeau) « Ajouter une fin » @ 432,687
+bouton + « Ajouter un Couplet » @ 156,786
+texte « Énergie : 4 » @ 78,858
+bouton « 1 · nappes » @ 100,924
+bouton « 2 · + basse » @ 265,924
+bouton « 3 · + batterie » @ 443,924
+bouton « 4 · à fond » [sélectionné] @ 96,1005
+texte « Longueur » @ 72,1071
+champ « mesures » contenu « 32 » @ 364,1150
+icône ✕ @ 411,1157
+icône − @ 60,1150
+icône + @ 141,1150
+texte « ×2 » @ 229,1150
+texte « OK » [désactivé] @ 499,1150
+texte « Partie » @ 54,1229
+icône (crayon) « Renommer » [coupé] @ 114,1268
+icône ↑ « Monter » [coupé] @ 282,1268
+icône ↓ « Descendre » [coupé] @ 450,1268

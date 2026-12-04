@@ -1,0 +1,46 @@
+Écran 128 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 139,42
+texte « Pro » @ 306,42
+bouton « C » ▾ @ 381,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 160  BPM » @ 73,114
+icône « Drop 1 mes. 65/88 » ▾ @ 228,114
+bouton (flèches en boucle) [état « désactivé »] @ 462,114
+bouton « ? » @ 543,114
+onglet « Batterie 16 pads » @ 79,183
+onglet « Acid 303 Boucle acide » [sélectionné] @ 246,183
+onglet « Voix Micro » @ 401,183
+onglet « Remix Séparer » [coupé] @ 516,183
+image → @ 577,184
+texte « Partie : C · Intro » @ 100,243
+icône ← @ 78,324
+texte « Classiques » @ 330,324
+bouton (vagues) (dents de scie) « Acide de base Scie » @ 294,415
+bouton (vagues) (dents de scie) « Squelchy Scie · piquant » @ 294,514
+bouton (vagues) (créneaux) « Da Funk Carré » @ 294,613
+bouton (dé) « Au hasard » @ 165,705
+bouton ★ « Garder ce son » @ 423,705
+texte « « Garder ce son » le range dans tes favoris, pour tous tes projets. » @ 294,780
+bouton ● « Enregistrer » @ 141,855
+texte « Enregistre tes mouvements de bouton pendant la lecture. » @ 399,855
+curseur [coupé, état « 25 », à 25 %, poignée @ 86,928] @ 92,928
+curseur [coupé, état « 85 », à 85 %, poignée @ 201,928] @ 193,928
+curseur [coupé, état « 75 », à 75 %, poignée @ 300,928] @ 294,928
+curseur [coupé, état « 25 », à 25 %, poignée @ 389,928] @ 395,928
+curseur [coupé, état « 80 », à 80 %, poignée @ 503,928] @ 496,928
+bouton (boussole) « Guide  · Ajoute une mélodie 34 % » ⌃ [état « replié »] @ 294,990
+icône ↶ « Annuler » @ 69,1062
+icône ↷ « Rétablir » [désactivé] @ 175,1062
+bouton ▶ « le morceau » @ 288,1062
+texte « 160 Tempo » @ 407,1062
+icône (trois points reliés) « Partager » @ 519,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

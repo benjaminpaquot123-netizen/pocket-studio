@@ -1,0 +1,26 @@
+Écran 262 (588x1278)
+dessin @ 294,127
+texte « Prêt à partager ? » @ 161,199
+icône ✕ @ 522,199
+champ « Nom » contenu « Acidcore Lucie » @ 294,302
+icône ✕ @ 522,309
+bouton ▶ «  Écouter » @ 466,405
+texte « 3:00 » @ 66,405
+texte « 5 parties » @ 160,410
+bouton « Streaming » @ 235,495
+bouton « Club » @ 369,495
+texte « Volume visé » @ 89,495
+bouton « Auto (style) » @ 114,576
+bouton « Désactivée » [sélectionné] @ 289,576
+bouton « ? » @ 400,576
+texte (rond coché) « Tout est prêt : aucun solo oublié, aucune piste coupée. » @ 294,660
+bouton (clap de cinéma) «   Vidéo pour les réseaux · 30 s » @ 294,744
+bouton (notes sur une pile) « Autres fichiers Piste par piste, MIDI, FLAC… dans Mix » › @ 272,840
+bouton « ? » @ 536,840
+bouton (boîte, flèche vers le bas) « Partager le morceau (.zip) Pour un autre appareil ou une copie de sécurité » › @ 272,942
+bouton « ? » @ 536,942
+bouton « M4A · pour partager » [sélectionné] @ 157,1038
+bouton « WAV · qualité max » @ 414,1038
+bouton (trois points reliés) «   Partager » @ 294,1134
+bouton (dossier) « Mes fichiers Retrouver et partager : M4A, WAV, vidéo, .zip » › @ 272,1236
+bouton « ? » @ 536,1236

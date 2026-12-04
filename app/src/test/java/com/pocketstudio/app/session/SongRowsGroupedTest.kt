@@ -68,6 +68,7 @@ class SongRowsGroupedTest {
         compose.onNodeWithTag("song_section_open_4").performScrollTo().performClick()
         compose.waitForIdle()
         for (piece in listOf(4, 5, 6)) compose.onNodeWithTag("part_open_$piece").performScrollTo()
-        compose.onAllNodesWithText("mélange", substring = true).assertCountEquals(0)
+        // L27 (LOT-COMPO-MODELE-4): once opened, the mixed piece (and only it) says so.
+        compose.onAllNodesWithText("mélange", substring = true).assertCountEquals(1)
     }
 }

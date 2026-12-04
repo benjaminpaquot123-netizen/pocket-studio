@@ -3285,9 +3285,53 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     /**
      * Lot RESTES, R1 (C11): the part last chosen in « Jouer depuis… » (-1: none). « ▶ le morceau » starts there, else
-     * from bar 1; where the song stopped or a part looped is not a choice.
+     * from bar 1; where the song stopped or a part looped is not a choice. L26 (LOT-RESTES-1): it is the part, not the
+     * place: a part removed or moved before it, an Annuler, keep it; the chosen part removed: bar 1 again.
      */
-    private var playFromChosen = -1
+    private var playFromChosen: Int
+        get() = chosenPartIn(project.value.song) ?: -1
+        set(value) {
+            chosenPartFor.clear()
+            chosenPartLast = null
+            if (value >= 0) recordChosenPart(project.value.song, value)
+        }
+
+    /** The chosen part's place for each version of the song it was followed through (null: none). */
+    private val chosenPartFor = object : LinkedHashMap<List<SongPart>, Int?>() {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<List<SongPart>, Int?>?) = size > 256
+    }
+    private var chosenPartLast: List<SongPart>? = null
+
+    private fun recordChosenPart(song: List<SongPart>, k: Int?) {
+        chosenPartFor[song] = k
+        chosenPartLast = song
+    }
+
+    /**
+     * The chosen part's place in [song] (null: none). A known version: its place. Otherwise, from the last one known:
+     * the same part at the same place, else the one place holding that same part, else (changed in place, as many
+     * parts) the same place, else none.
+     */
+    private fun chosenPartIn(song: List<SongPart>): Int? {
+        if (chosenPartFor.containsKey(song)) return chosenPartFor[song]?.takeIf { it in song.indices }
+        val last = chosenPartLast ?: return null
+        val k = chosenPartFor[last]?.takeIf { it in last.indices } ?: return null
+        val part = last[k]
+        val place = when {
+            song.getOrNull(k) == part -> k
+            song.count { it == part } == 1 -> song.indexOf(part)
+            song.size == last.size -> k
+            else -> null
+        }
+        recordChosenPart(song, place)
+        return place
+    }
+
+    /** A song edit ([before] → the song now, [map]: a place in [before] to its place now): the chosen part follows. */
+    private fun followChosenPart(before: List<SongPart>, map: (Int) -> Int?) {
+        val k = chosenPartIn(before) ?: return
+        recordChosenPart(project.value.song, map(k)?.takeIf { it in project.value.song.indices })
+    }
 
     /** [playFrom] if it is still a part of the song (parts removed since: the start). */
     private fun playFromNow(): Int = _playFrom.value.takeIf { it in project.value.song.indices } ?: 0
@@ -3700,6 +3744,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      * part without a word.
      */
     private fun followExportPart(before: List<SongPart>, map: (Int) -> Int?) {
+        followChosenPart(before, map)
         if (_export.value.pro.part == null) return
         val k = exportPartIn(before) ?: return  // already the whole song (an unknown version)
         recordExportPart(project.value.song, map(k)?.takeIf { it in project.value.song.indices })

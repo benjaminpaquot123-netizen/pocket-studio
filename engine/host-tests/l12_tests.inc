@@ -141,6 +141,12 @@ void testPoolTakesCleanUnitsFirst() {
     pool->reverbs.give(taken[3]);
     CHECK(pool->reverbs.take() == taken[3]);
     CHECK(pool->reverbs.clears() == 1);  // a used unit still comes back silent
+    // A stream restart prepares the pool again while a slot still holds a unit: given back later, it
+    // is cleared before the next borrow (its tail must not play on another track).
+    pool->prepare(kRate);
+    pool->reverbs.give(taken[5]);
+    CHECK(pool->reverbs.take() == taken[5]);
+    CHECK(pool->reverbs.clears() == 2);
 }
 }  // namespace l12
 

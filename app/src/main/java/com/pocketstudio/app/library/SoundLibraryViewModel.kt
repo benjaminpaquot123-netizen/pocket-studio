@@ -1097,7 +1097,8 @@ class SoundLibraryViewModel(app: Application) : AndroidViewModel(app) {
     fun chooseAcidSound(label: String) {
         _wizard.update { w ->
             val sound = WizardAcid.sound(label, w.acidPattern?.sound ?: AcidSound()) ?: return@update w
-            w.copy(acidSound = sound, acidSoundName = label)
+            // A preset sets every knob again: the style's curves come back with it (review of L35).
+            w.copy(acidSound = sound, acidSoundName = label, acidTurned = emptySet())
         }
         refreshAcidDemo()
     }

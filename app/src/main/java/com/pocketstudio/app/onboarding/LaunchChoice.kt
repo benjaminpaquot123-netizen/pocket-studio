@@ -355,7 +355,10 @@ private fun ContinueCard(ui: LaunchUi, onClick: () -> Unit, modifier: Modifier) 
     ) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             // REV-248 (L35): a row that wraps, so a large font puts the mode under « Continuer » rather than splitting it.
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp),
+                itemVerticalAlignment = Alignment.CenterVertically,
+            ) {
                 Text(tr("Continuer"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = color)
                 // The project's own mode (owner, 2026-10-29), said quietly.
                 Text(

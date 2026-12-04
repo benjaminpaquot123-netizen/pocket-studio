@@ -1811,3 +1811,4 @@
 - 2026-12-04 : coût L22 PADS LIVE 6,59 $ (> 2 $) ; taille gardée (lots de 8 à 15 défauts). Retour arrière : lots plus petits.
 - 2026-12-04 : REV-42 (envois pads pré-groupe) et REV-45 (crêtes du limiteur) laissés tels quels : les corriger changerait le son des morceaux existants ; garde ajoutée par L10. Retour arrière : option de mix nouvelle version pour les nouveaux projets. Coût L10 9,72 $ (> 2 $) ; taille gardée (lot moteur avec live-bench).
 - 2026-12-04 : coût L04 BANC-HUMAIN 14,49 $ (> 2 $) : lots banc suivants plus courts (8 défauts au plus). Paquet hb attend un 2e lot avant sa CI (runners saturés, 5 CI en file). Retour arrière : lancer sa CI seule.
+- 2026-12-04 : coût L01 TESTS-CREUX 10,59 $ (> 2 $) : taille gardée (lots déjà découpés par zone). Retour arrière : aucun.

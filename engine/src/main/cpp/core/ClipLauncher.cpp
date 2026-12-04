@@ -10,6 +10,8 @@ ClipLauncher::~ClipLauncher() {
         if (s.held && s.held->release()) delete s.held;
         s.sample = s.held = nullptr;
     }
+    for (int i = 0; i < spilled_; ++i) delete spill_[static_cast<size_t>(i)];
+    spilled_ = 0;
     collectGarbage();
 }
 
@@ -49,10 +51,19 @@ void ClipLauncher::stopSlot(Slot& s) {
 }
 
 void ClipLauncher::retire(Sample* s) {
-    if (s && s->release() && !retired_.push(s)) {
-        // Queue full (64 releases without a collection): leak rather than free here.
-        ++lost_;
-    }
+    if (!s || !s->release() || retired_.push(s)) return;
+    // REV-22: queue full (64 releases without a collection): kept in the reserve, handed to the
+    // queue at the next render(); only beyond it, leaked rather than freed here.
+    if (spilled_ < static_cast<int>(spill_.size())) spill_[static_cast<size_t>(spilled_++)] = s;
+    else ++lost_;
+}
+
+void ClipLauncher::drainSpill() {
+    int k = 0;
+    while (k < spilled_ && retired_.push(spill_[static_cast<size_t>(k)])) ++k;
+    if (k == 0) return;
+    for (int i = k; i < spilled_; ++i) spill_[static_cast<size_t>(i - k)] = spill_[static_cast<size_t>(i)];
+    spilled_ -= k;
 }
 
 void ClipLauncher::collectGarbage() {
@@ -73,7 +84,7 @@ void ClipLauncher::install(int slot, Sample* sample, bool refit) {
     }
     // REV-46: also when the old copy already ran out (a slower tempo: it faded at its end before
     // its pass was over), so the loop does not stay silent until its next pass.
-    const bool picksUp = refit && sample && s.state == Playing && !s.oneShot && s.voice.sample && s.voice.fade == 0;
+    const bool picksUp = refit && sample && s.state == Playing && !s.oneShot;
     // A sound replaced before (still fading): cut now, it is let go.
     releaseHeld(s);
     // The sounding pass fades out (audit 13: it was cut, a click), the old sound held until it is
@@ -275,6 +286,7 @@ void ClipLauncher::align() {
 }
 
 void ClipLauncher::render(float* left, float* right, int numFrames) {
+    if (spilled_ > 0) drainSpill();
     const double perFrame = 1.0 / beatFrames_;
     // Only the slots up to the last one with something sounding or waiting are walked each frame
     // (a slot only wakes up through a command, between blocks): Pad Live's pages left empty cost nothing.
@@ -322,7 +334,7 @@ void ClipLauncher::render(float* left, float* right, int numFrames) {
             // out before the pass is over; it fades out over its last frames instead of being cut
             // (a click), until the copy refitted to the new tempo arrives. A tempo that never
             // changed never gets here (the sound of the songs as they were).
-            if (beatFrames_ > s.fitBeatFrames + 0.5 && s.state == Playing && !s.oneShot && s.voice.sample == s.sample && s.voice.fade == 0 && false) endFade(s);
+            if (beatFrames_ > s.fitBeatFrames + 0.5 && s.state == Playing && !s.oneShot && s.voice.sample == s.sample && s.voice.fade == 0) endFade(s);
             const float l0 = l, r0 = r;
             play(s.voice, s, l, r);
             for (Voice& t : s.tails) if (t.sample) play(t, s, l, r);  // (most are empty: no call)

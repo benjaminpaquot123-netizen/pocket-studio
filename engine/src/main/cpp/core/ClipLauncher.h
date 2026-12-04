@@ -92,7 +92,7 @@ public:
     // Tests: sounds released but never freed (the retire queue and its reserve full), and those
     // still in the reserve (handed to the queue at the next render()).
     int lost() const { return lost_; }
-    int spilled() const { return 0; }
+    int spilled() const { return spilled_; }
 
 private:
     struct Voice {
@@ -129,6 +129,7 @@ private:
         double fitBeatFrames = 24000.0;
     };
     void retire(Sample* s);
+    void drainSpill();
     void releaseHeld(Slot& s);
     void restart(Slot& s);
     // REV-46: a loop outlasted by its pass (the tempo slowed down) fades out at its sound's end.
@@ -161,6 +162,9 @@ private:
     int barAt_ = -1;
     bool barSounding_ = false;
     int lost_ = 0;
+    // REV-22: released samples the full retire queue could not take (audio thread only).
+    std::array<Sample*, 256> spill_{};
+    int spilled_ = 0;
 };
 
 }  // namespace ps

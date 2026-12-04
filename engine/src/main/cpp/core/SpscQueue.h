@@ -18,7 +18,11 @@ public:
     bool push(const T& item) {
         const auto head = head_.load(std::memory_order_relaxed);
         const auto tail = tail_.load(std::memory_order_acquire);
-        if (head - tail == Capacity) return false;
+        if (head - tail == Capacity) {
+            // REV-111: counted (one producer: a plain store, no read-modify-write needed).
+            dropped_.store(dropped_.load(std::memory_order_relaxed) + 1, std::memory_order_relaxed);
+            return false;
+        }
         buffer_[head & (Capacity - 1)] = item;
         head_.store(head + 1, std::memory_order_release);
         return true;

@@ -1219,6 +1219,16 @@ enum class LatencyStart { Ok, MicUnavailable, OutputFailed, NotForeground, MicSi
 /** Order must match RoundTripMeter::Failure. */
 enum class LatencyFailure { None, NoInput, SilentInput, LowConfidence, Interrupted }
 
+/**
+ * Opens and closes the audio stream (REV-1). Stub: runs both on the caller's thread.
+ */
+class StreamSwitch(private val open: () -> Boolean, private val close: () -> Unit) {
+    fun start(): Boolean = open()
+    fun stop() = close()
+    /** Waits until every queued switch has run (tests). */
+    fun settle() {}
+}
+
 data class LatencyResult(
     val valid: Boolean,
     val latencyMs: Double,

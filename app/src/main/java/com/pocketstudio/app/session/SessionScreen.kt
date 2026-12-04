@@ -458,6 +458,10 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
         // L27 (MODELE-4): a folded row is known by its part and which of that part's rows it is, never by its number:
         // a part added before it does not open or fold another one.
         var opened by rememberSaveable { mutableStateOf(emptyList<String>()) }
+        // L28 (REV-86, acidcore 5): the part whose sheet is open, kept here, not in its row: « Monter » / « Descendre »
+        // keep the sheet open and it follows its part to its new place.
+        var openPart by rememberSaveable { mutableStateOf(-1) }
+        var renameScene by rememberSaveable { mutableStateOf(-1) }
         val seen = HashMap<Int, Int>()
         // A part just added to a row of its own part shows open: the new part is in view, not folded away (T9 add).
         val growth = remember { SectionGrowth(ui.song.size) }
@@ -474,7 +478,7 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
             // A row's state (its open sheet) follows its index, as it did before the grouping: a part moved by an add
             // (« Montée avant ») never shows the sheet opened on another part.
             if (!grouped) section.forEach { i -> key(i) {
-                PartRow(i, ui.song[i], ui, actions, insertAfter = { inserting = it }, modifier = if (i == ui.song.lastIndex) lastModifier else Modifier)
+                PartRow(i, ui.song[i], ui, actions, openSheet = { openPart = i }, modifier = if (i == ui.song.lastIndex) lastModifier else Modifier)
             } } else {
                 val open = sectionKey in opened || sectionKey == growth.key
                 key("section", section.first) { SectionRow(section, base, ui, actions, open,
@@ -485,11 +489,15 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
                     insertAfter = { inserting = it },
                     modifier = if (!open && section.last == ui.song.lastIndex) lastModifier else Modifier) }
                 if (open) section.forEach { i -> key(i) {
-                    PartRow(i, ui.song[i], ui, actions, insertAfter = { inserting = it },
+                    PartRow(i, ui.song[i], ui, actions, openSheet = { openPart = i },
                         modifier = Modifier.padding(start = 16.dp).then(if (i == ui.song.lastIndex) lastModifier else Modifier))
                 } }
             }
         }
+        if (openPart in ui.song.indices) PartSheetHost(openPart, ui.song[openPart], ui, actions, insertAfter = { inserting = it },
+            close = { openPart = -1 }, rename = { renameScene = ui.song[openPart].scene }, moved = { openPart = it })
+        // Round 3, n° 35: the part's name, from its own sheet (its brick's name: every part of that brick is renamed).
+        if (renameScene >= 0) RenameSceneDialog(renameScene, ui.label(renameScene), onDone = { label -> actions.rename(renameScene, label); renameScene = -1 }, onDismiss = { renameScene = -1 })
         // Testers (lot « tuto 3 »): each part added pushes these buttons down (a row more above, the chords' strip).
         // Tour 9, D08 (~19 seats): bringing them back into view after a frame made the list jump. Now the screen scrolls
         // by what the add pushed them, in the same layout pass: the button touched stays under the finger.
@@ -729,15 +737,13 @@ private fun ChoiceRow(label: String, first: String, second: String, secondOn: Bo
 
 /** One line of the song: a touch plays from it; repeats; a long press or ⋮ opens its sheet (intentions, move, copy, remove). */
 @Composable
-private fun PartRow(i: Int, part: SongPart, ui: SessionScreenUi, actions: SessionActions, insertAfter: (Int) -> Unit, modifier: Modifier = Modifier) {
+private fun PartRow(i: Int, part: SongPart, ui: SessionScreenUi, actions: SessionActions, openSheet: () -> Unit, modifier: Modifier = Modifier) {
     val active = i == ui.shownSongIndex
     val next = i == ui.upcoming
     val shape = RoundedCornerShape(10.dp)
     val fill = Neon.Magenta.copy(alpha = 0.22f)
     val start = ui.partStarts.getOrElse(i) { 0 }
     val length = ui.partLengths.getOrElse(i) { 1 }.coerceAtLeast(1)
-    var sheetOpen by rememberSaveable { mutableStateOf(false) }
-    var renamePart by rememberSaveable { mutableStateOf(false) }
     // mo1, mo10 (tour 11): at a big text size the name and its status squeezed between ▶ and −, +, ⋮ read « B · Cou… »
     // and one word a line; when the name does not fit beside the buttons, the buttons go on a line under it.
     androidx.compose.foundation.layout.BoxWithConstraints(modifier.fillMaxWidth()) {
@@ -774,7 +780,7 @@ private fun PartRow(i: Int, part: SongPart, ui: SessionScreenUi, actions: Sessio
                 modifier = Modifier.width(48.dp).heightIn(min = 56.dp).clip(shape)
                     .combinedClickable(
                         role = Role.Button, onClickLabel = tr("Jouer à partir de cette partie"),
-                        onLongClickLabel = tr("Variation, fill, break…"), onLongClick = { sheetOpen = true },
+                        onLongClickLabel = tr("Variation, fill, break…"), onLongClick = openSheet,
                     ) { actions.playPart(i) }
                     .spot("part_play_$i", if (i == 0) tr("Jouer · appui long : Fill") else null)
                     .testTag("part_play_$i"),
@@ -785,8 +791,8 @@ private fun PartRow(i: Int, part: SongPart, ui: SessionScreenUi, actions: Sessio
                 Modifier.weight(1f).heightIn(min = 56.dp).clip(shape)
                     .combinedClickable(
                         role = Role.Button, onClickLabel = tr("Plus d'actions"),
-                        onLongClickLabel = tr("Variation, fill, break…"), onLongClick = { sheetOpen = true },
-                    ) { sheetOpen = true }
+                        onLongClickLabel = tr("Variation, fill, break…"), onLongClick = openSheet,
+                    ) { openSheet() }
                     // Room on the left: the tuto's frame around ▶ stays off the part's name.
                     .padding(start = 8.dp, end = 6.dp)
                     .testTag("part_open_$i"),
@@ -818,19 +824,16 @@ private fun PartRow(i: Int, part: SongPart, ui: SessionScreenUi, actions: Sessio
                 )
             }
         }
-        if (!stacked) PartButtons(i, part, actions, open = { sheetOpen = true })
+        if (!stacked) PartButtons(i, part, actions, open = openSheet)
     }
-        if (stacked) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) { PartButtons(i, part, actions, open = { sheetOpen = true }) }
+        if (stacked) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) { PartButtons(i, part, actions, open = openSheet) }
     }
     }
-    if (sheetOpen) PartSheetHost(i, part, ui, actions, insertAfter, close = { sheetOpen = false }, rename = { renamePart = true })
-    // Round 3, n° 35: the part's name, from its own sheet (its brick's name: every part of that brick is renamed).
-    if (renamePart) RenameSceneDialog(part.scene, ui.label(part.scene), onDone = { label -> actions.rename(part.scene, label); renamePart = false }, onDismiss = { renamePart = false })
 }
 
 /** The sheet of part [i] (intentions, move, copy, remove); [close] when it is done or the part is gone. */
 @Composable
-private fun PartSheetHost(i: Int, part: SongPart, ui: SessionScreenUi, actions: SessionActions, insertAfter: (Int) -> Unit, close: () -> Unit, rename: () -> Unit) {
+private fun PartSheetHost(i: Int, part: SongPart, ui: SessionScreenUi, actions: SessionActions, insertAfter: (Int) -> Unit, close: () -> Unit, rename: () -> Unit, moved: (Int) -> Unit) {
     val sheet = ui.sheet(i)
     if (sheet == null) {
         LaunchedEffect(Unit) { close() }
@@ -841,8 +844,8 @@ private fun PartSheetHost(i: Int, part: SongPart, ui: SessionScreenUi, actions: 
         sheet, onIntent = { actions.partIntent(i, it) }, close = close,
         more = PartMoreActions(
             whatPlays = { actions.whatPlays(part.scene) },
-            moveUp = if (i > 0) ({ actions.movePart(i, i - 1) }) else null,
-            moveDown = if (i < ui.song.lastIndex) ({ actions.movePart(i, i + 1) }) else null,
+            moveUp = if (i > 0) ({ actions.movePart(i, i - 1); moved(i - 1) }) else null,
+            moveDown = if (i < ui.song.lastIndex) ({ actions.movePart(i, i + 1); moved(i + 1) }) else null,
             duplicate = if (!full) ({ actions.duplicatePart(i) }) else null,
             insertAfter = if (!full) ({ insertAfter(i) }) else null,
             remove = { actions.removePart(i) },
@@ -914,7 +917,8 @@ private fun SectionRow(section: IntRange, scene: Int, ui: SessionScreenUi, actio
             Icon(Icons.Filled.MoreVert, contentDescription = tr("Plus d'actions"))
         }
     }
-    if (sheetOpen && !open) PartSheetHost(section.first, first, ui, actions, insertAfter, close = { sheetOpen = false }, rename = { renamePart = true })
+    // A folded row's sheet names its first piece: a move takes that piece out of the row, so the sheet closes.
+    if (sheetOpen && !open) PartSheetHost(section.first, first, ui, actions, insertAfter, close = { sheetOpen = false }, rename = { renamePart = true }, moved = { sheetOpen = false })
     if (renamePart) RenameSceneDialog(first.scene, ui.label(first.scene), onDone = { label -> actions.rename(first.scene, label); renamePart = false }, onDismiss = { renamePart = false })
 }
 

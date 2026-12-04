@@ -268,8 +268,9 @@ fun PartSheet(ui: PartSheetUi, onIntent: (PartIntent) -> Unit, close: () -> Unit
         PartSheetContent(ui, { said = it.saidIn(project, ui.index, ui); onIntent(it) }, close, more?.let { m ->
             PartMoreActions(
                 whatPlays = { close(); m.whatPlays() },
-                moveUp = m.moveUp?.let { f -> { close(); f() } },
-                moveDown = m.moveDown?.let { f -> { close(); f() } },
+                // L28 (acidcore, gêne 5): a move keeps the sheet open on its part (three places up: three touches).
+                moveUp = m.moveUp,
+                moveDown = m.moveDown,
                 duplicate = m.duplicate?.let { f -> { close(); f() } },
                 insertAfter = m.insertAfter?.let { f -> { close(); f() } },
                 remove = { close(); m.remove() },

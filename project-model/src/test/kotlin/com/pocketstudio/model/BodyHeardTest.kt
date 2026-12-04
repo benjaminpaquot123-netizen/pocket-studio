@@ -137,17 +137,21 @@ class BodyHeardTest {
     fun theDubstepOpensOnAPad() {
         // Lot SON-DNB (D6): a pad sets the mood from the first bar.
         val dubstep = StarterWizard.style("dubstep")!!
-        assertNotNull(dubstep.melody.texture)
+        // The chords stay out of the intro: the texture is the pad there, so it must be a bright one
+        // (« Nappe chaude » measured 20 dB under the intro; « Souffle » sits level with its mids).
+        assertEquals("Souffle", dubstep.melody.texture)
         val p = build(dubstep)
         val texture = assertNotNull_(p.tracks.firstOrNull { it.name == StarterWizard.TEXTURE_TRACK }, "a texture track")
         assertTrue("heard in the first scene", p.scenes.first().trackNotes[texture.id]?.notes?.isNotEmpty() == true)
     }
 
     @Test
-    fun theRetroTechnoKickIsLayered() {
-        // Lot SON-DNB (D5): the bare 909 kick vanished on a phone; a studio kick plays under it.
-        val kick = StarterWizard.style("retro_techno")!!.lines.single { it.role == Role.Kick }
-        assertTrue(kick.layers.isNotEmpty())
+    fun theRetroTechnoKickIsTheDriven909() {
+        // Lot SON-DNB (D5): the clean 909 kick vanished on a phone; the driven 909 (acid techno's) keeps its
+        // full-band punch and gains presence in the phone band. A layer under it smeared the hit (double onsets).
+        val retro = StarterWizard.style("retro_techno")!!
+        assertEquals("acid_techno", retro.kit[Role.Kick])
+        assertTrue(retro.lines.single { it.role == Role.Kick }.layers.isEmpty())
     }
 
     @Test

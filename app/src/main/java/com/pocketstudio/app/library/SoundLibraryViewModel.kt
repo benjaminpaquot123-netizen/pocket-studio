@@ -17,6 +17,7 @@ import com.pocketstudio.app.rhythm.DrumKitInfo
 import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.engine.OfflineExport
 import com.pocketstudio.model.AcidPattern
+import com.pocketstudio.model.routesPad
 import com.pocketstudio.model.AcidSound
 import com.pocketstudio.model.PackIndex
 import com.pocketstudio.model.WizardAcid
@@ -967,6 +968,8 @@ class SoundLibraryViewModel(app: Application) : AndroidViewModel(app) {
                         NativeEngine.setInsertParam(ch, slot, k, v)
                     }
                     strip.sends.forEachIndexed { bus, v -> NativeEngine.setSend(ch, bus, v) }
+                    // REV-107: played through that strip, as the song routes it (else its effects are set but never heard).
+                    NativeEngine.setPadStrip(line.role.lane, strip.routesPad())
                 }
                 // The 303 heard with the beat sounds as in the song: through the style's effects on
                 // the acid line, the drums and the master (Acidcore's saturation and OTT).

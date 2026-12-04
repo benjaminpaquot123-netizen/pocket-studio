@@ -14,6 +14,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -174,11 +176,23 @@ fun ProjectsScreen(
             }
             // Lot L17 (CI 946): on a short window (a phone lying down) the three ways in took the height of the list and
             // left room for a single project: there they share one line, the list keeps its rows.
-            // Only where the line is wide enough for the three whole names (not a narrow split window, not a big font: the
-            // font size the screen is drawn at, the phone's and the interface's own, below 130 %, where the names are cut).
+            // Only where the two button names fit whole in a third of the line (FIX-ER2 reste): measured in the language, the
+            // font and the width the screen is drawn at, not a fixed font size, so a long language never comes cut.
             val window = androidx.compose.ui.platform.LocalConfiguration.current
-            val font = androidx.compose.ui.platform.LocalDensity.current.fontScale
-            if (window.screenHeightDp < SHORT_HEIGHT_DP && window.screenWidthDp >= WIDE_ROW_DP && font < BIG_FONT) {
+            val wizardName = "  " + tr("Fais-moi un morceau")
+            val newName = "  " + tr("Nouveau morceau")
+            val nameStyle = MaterialTheme.typography.titleSmall
+            val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+            androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val third = (maxWidth - 16.dp) / 3
+            val pad = androidx.compose.material3.ButtonDefaults.ContentPadding
+            val dir = androidx.compose.ui.platform.LocalLayoutDirection.current
+            val room = third - pad.calculateStartPadding(dir) - pad.calculateEndPadding(dir) - 24.dp
+            val roomPx = with(androidx.compose.ui.platform.LocalDensity.current) { room.roundToPx() }
+            val namesFit = roomPx > 0 && listOf(wizardName, newName).all { name ->
+                measurer.measure(name, nameStyle, maxLines = 1, softWrap = false).size.width <= roomPx
+            }
+            if (window.screenHeightDp < SHORT_HEIGHT_DP && namesFit) {
                 // The buttons as high as the link row beside them (56 dp): one even line.
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                     Button(onClick = actions.wizard, modifier = Modifier.weight(1f).heightIn(min = 56.dp).testTag("project_wizard")) {
@@ -204,6 +218,7 @@ fun ProjectsScreen(
                 }
                 // Chantier 2 (G3): it opens Android's file picker: the shared link row.
                 com.pocketstudio.ui.LinkRow(tr("Importer un morceau (.zip)"), onClick = actions.importZip, modifier = Modifier.testTag("project_import"), icon = Icons.Filled.Unarchive)
+            }
             }
             ui.deleted?.let { (_, name) ->
                 Card(colors = CardDefaults.cardColors(containerColor = Neon.SurfaceHigh), modifier = Modifier.testTag("project_deleted")) {
@@ -466,6 +481,3 @@ fun shortDate(time: Long, lang: Lang = I18n.lang): String {
 
 /** Below this window height (dp), the ways in of « Mes projets » share one line (lot L17). */
 private const val SHORT_HEIGHT_DP = 560
-private const val WIDE_ROW_DP = 600
-/** From this font size (130 %), the three names no longer fit one line: they stay one under the other. */
-private const val BIG_FONT = 1.3f

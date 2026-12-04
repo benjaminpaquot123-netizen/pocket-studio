@@ -371,6 +371,8 @@ object Robot {
 
     /** « Envoyer le rapport »: the zip written, then Android's share menu (nothing leaves by itself). */
     fun share(context: Context): Boolean {
+        // V17-3: the share menu over the robot's screen during a run is not an exit of the app.
+        sorties?.envoi()
         val zip = writeReport(context)
         return WavExporter.share(context, listOf(zip.zip), "Envoyer le rapport", subject = "BenStudio Test : rapport ${AppInfo.versionName}")
     }
@@ -485,7 +487,9 @@ internal class Tracker : Application.ActivityLifecycleCallbacks {
     override fun onActivityStopped(activity: Activity) {
         if (activity !is MainActivity) return
         val on = activity.getSystemService(android.os.PowerManager::class.java)?.isInteractive ?: true
-        sorties?.arret(ecranAllume = on, rotation = activity.isChangingConfigurations)
+        // v16-11: a newer studio already resumed over this one (the app's own screen): the app never left.
+        val remplace = studio != null && studio !== activity
+        sorties?.arret(ecranAllume = on, rotation = activity.isChangingConfigurations, remplace = remplace)
     }
     override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) = Unit
 

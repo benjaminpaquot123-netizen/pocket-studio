@@ -61,7 +61,7 @@ class L27SongCardTest {
         compose.setContent {
             PocketStudioTheme {
                 androidx.compose.foundation.layout.Box(Modifier.width(200.dp)) {
-                    SongChordsStrip(sameChordsTogether(chords), {})
+                    SongChordsStrip(sameChordsTogether(chords)) {}
                 }
             }
         }

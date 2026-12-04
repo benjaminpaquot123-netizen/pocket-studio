@@ -1792,3 +1792,4 @@
 - 2026-12-04 13 h 1x : BENTEST-V17 a coûté 10,84 $ (> 2 $) : les lots BenTest suivants restent à 5 défauts au plus, tests ciblés seulement. Retour arrière : revenir à 7 défauts si le coût retombe.
 - 2026-12-04 13 h 2x : BENTEST-V18 ouvert à 6 défauts (W1-W6) malgré la règle « 5 au plus » d'il y a 10 min : demande pressante de Benjamin, défauts tous du même rapport. Retour arrière : aucun.
 - 2026-12-04 14 h 2x : BENTEST-V18 a coûté 7,59 $ (> 2 $) : même règle que V17 (lots BenTest courts, tests ciblés). Retour arrière : aucun.
+- 2026-12-04 15 h 0x : six discussions au travail au lieu de trois (3 correcteurs + 3 testeurs IA) : demande directe de Benjamin (« autant que possible », puis « une session IA tutos et deux musiques ») ; les testeurs jouent un commit nommé (d90274353), donc aucun conflit avec les correcteurs. Retour arrière : revenir à trois à la fin de cette vague.

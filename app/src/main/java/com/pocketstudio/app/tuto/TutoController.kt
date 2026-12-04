@@ -455,7 +455,11 @@ class TutoController(
             c == "gap" -> TutoGo(GuideOpen(s.spot, s.target), TutoChecks.toErase(s, p)?.keys?.minOrNull() ?: pad, spot = spot)
             // A part whose notes the user writes (the Drop 2's bass): its dotted notes, once the part is shown.
             c.startsWith("part:") -> target?.let { TutoChecks.ghostNotes(s, p, it) }?.let { TutoGo(notes = it.first, spot = spot) } ?: plain
-            else -> plain
+            // T14 N7: the dotted cells' pad and the bar of the first one still empty (bar 1 done, bar 2 shown).
+            else -> hint(p.drums.steps)?.let { (lane, cells) ->
+                val hits = p.drums.lanes.getOrNull(lane)?.hits?.keys.orEmpty()
+                cells.filter { it < p.drums.steps && it !in hits }.minOrNull()?.let { plain.copy(pad = lane, bar = it / p.stepsPerBar.coerceAtLeast(1)) }
+            } ?: plain
         }
     }
 

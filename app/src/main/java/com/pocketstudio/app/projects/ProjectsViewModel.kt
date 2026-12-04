@@ -465,5 +465,8 @@ object NewProjectName {
         asked.set(name?.trim()?.take(ProjectCatalog.MAX_NAME)?.ifBlank { null }?.let { it to System.currentTimeMillis() })
     }
 
-    fun take(): String? = asked.getAndSet(null)?.takeIf { System.currentTimeMillis() - it.second < KEEP_MS }?.first
+    fun take(): String? = takeAt(System.currentTimeMillis())
+
+    /** [take] as if it were [now] (tests). */
+    internal fun takeAt(now: Long): String? = asked.getAndSet(null)?.takeIf { now - it.second < KEEP_MS }?.first
 }

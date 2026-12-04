@@ -44,8 +44,8 @@ class HumanTesterWaitsWhatMovesTest : HumanTester("waits") {
             worker.join(2_000)
             SeparationJob.set(SeparationState.Idle)
         }
-        // The first one waits [STILL_MS] (nothing has been seen yet); the second, nothing new seen, no longer does (each
-        // gesture's own rest, at most 5 s with a busy worker, stays).
+        // The first one waits (a busy worker may be real work: up to the cap); the second, the same work seen, no longer
+        // does (each gesture's own rest, at most 5 s with a busy worker, stays).
         assertTrue("the second « attends 1 » on a worker that does not move took $second ms (a still wait is ${HumanTester.STILL_MS} ms)",
             second < HumanTester.STILL_MS - 5_000)
     }

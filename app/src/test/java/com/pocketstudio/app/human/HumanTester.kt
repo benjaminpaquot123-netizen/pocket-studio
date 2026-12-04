@@ -1928,10 +1928,9 @@ abstract class HumanTester(private val seat: String) {
         // Lot « verdicts »: who held the wait (a busy worker), how often it was seen, and where it was the last time.
         val heldBy = LinkedHashMap<String, Pair<Int, List<StackTraceElement>>>()
         val started = System.currentTimeMillis()
-        // REV-233: a worker spinning in place (RUNNABLE, the same few frames over and over) has not moved; only a stack
-        // not seen yet in this wait counts.
-        val seenHere = HashSet<String>()
-        // REV-233: the last « attends » ended on « nothing moves »: while nothing new is seen since, this one does not wait again.
+        // REV-233: the last « attends » gave up (nothing moved, or the cap): while the same work is seen (same heartbeat,
+        // same busy worker in the same frames), this one does not pay that wait again. A busy worker still holds the first
+        // wait: real work spinning in one loop looks the same as a stuck one (BenchSeparationWaitTest).
         if (stillSeen.isNotEmpty() && (slowBenchWorkBusy() || SeparationJob.state.value.busy) &&
             workSignature(separation?.beats ?: 0L, busyWorker()) in stillSeen) return
         stillSeen = emptySet()
@@ -1942,16 +1941,16 @@ abstract class HumanTester(private val seat: String) {
             val busy = busyWorker()
             busy?.let { t -> heldBy[t.name] = ((heldBy[t.name]?.first ?: 0) + 1) to t.stackTrace.take(12) }
             if (b != beats) heldBy["battement du remplaçant (BenchSeparation)"] = ((heldBy["battement du remplaçant (BenchSeparation)"]?.first ?: 0) + 1) to emptyList()
-            val seen = workSignature(b, busy)
-            if (b != beats || (busy != null && seenHere.add(seen))) { beats = b; movedAt = now }
+            if (b != beats || busy != null) { beats = b; movedAt = now }
             if (now - movedAt >= STILL_MS) {
-                stillSeen = seenHere + seen
+                stillSeen = setOf(workSignature(b, busy))
                 // A stand-in that stopped moving is the bench's; the flag alone is what the app shows (a phone shows it too).
                 if (slowBenchWorkBusy()) say("Banc : le remplaçant du banc (téléchargement ou séparation) n'avance plus depuis ${STILL_MS / 1000} s : l'attente s'arrête là. Note-le dans « incidents-banc » avec banc?: temps.")
                 break
             }
             if (now >= until) {
                 say("Banc : le travail en cours (téléchargement ou séparation) n'est pas fini après ${SLOW_WORK_CAP_MS / 1000} s d'attente réelle ; attends encore. Si cela dure, note-le dans « incidents-banc » avec banc?: temps : ce peut être le banc ou l'appli.")
+                stillSeen = setOf(workSignature(b, busy))
                 heldWait(heldBy, started)
                 return
             }

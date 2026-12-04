@@ -71,4 +71,15 @@ class T14Tuto2TextsTest {
         val bad = tuto(Lang.AR).values.filter { Regex("(?<!أند )بيس").containsMatchIn(it) }
         assertTrue(bad.take(5).joinToString("\n"), bad.isEmpty())
     }
+
+    /** N18 (P055): every course opens with « Avant de commencer » (lo-fi, boom bap, trap… had none), in both levels. */
+    @Test
+    fun everyCourseSaysBeforeYouStart() {
+        val bad = TutoCourse.STYLES.filter { style ->
+            listOf(TutoLevel.Facile, TutoLevel.Pro).any { level ->
+                TutoCourse.of(style)!!.chaptersFor(level).flatMap { it.steps }.none { it.id == "ready" }
+            }
+        }
+        assertTrue(bad.joinToString(), bad.isEmpty())
+    }
 }

@@ -1783,3 +1783,4 @@
 - 2026-12-03 23 h 55 : lot FIX-TE2 coût 2,05 $ (> 2 $ de peu, rouge de CI à 2 tests). Taille de lot inchangée. Retour : sans objet.
 - 2026-12-04 00 h 1x : lot RESTES coût 9,13 $ (> 2 $) : 7 défauts de 7 zones, dont un vrai M4A par ffmpeg et le patch open303 ; trop de zones pour un lot. Choix : plus de lots « restes » mêlant plus de 3 zones. Retour : regrouper comme avant.
 - 2026-12-04 00 h 1y : lot COMPO-MODELE coût 16,75 $ (> 2 $) : 6 défauts de composition touchant modèle, styles et banc. Choix : les prochains lots composition se coupent en 3-4 défauts d'un même fichier. Retour : lots de 6.
+- 2026-12-04 : FIX-CM coûte 5,33 $ pour 4 tests rouges (> 2 $). Raison : un correctif de CI doit relire le gros lot fautif. Suite : un lot composition se teste sur ScreenScan, CountWords et les parcours Journey avant son « fini ». Retour arrière : aucun.

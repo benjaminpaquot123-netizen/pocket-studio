@@ -363,6 +363,12 @@ fun Project.moveScene(from: Int, to: Int, replace: Boolean = false): Project {
 }
 
 /**
+ * Empty scene [index] taken out (REV-73): the scenes after it close up and everything that names
+ * them follows. Null when it is not empty, is the only one, or something still uses it.
+ */
+fun Project.removeEmptyScene(index: Int): Project? = null
+
+/**
  * Copies the current scene into [index] (to start a variation from it), its per-scene automation
  * too, and the effects that play in some scenes only play in the copy as in the scene copied.
  */

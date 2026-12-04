@@ -759,7 +759,7 @@ Relecture neuve : 0 grave, 3 moyens, 7 mineurs. Pas de changement du moteur.
 - Restant : un projet vide seulement renommé part sans corbeille ; tests de `isUntouched` légers ; deux sondages d'état quand les pads plein écran s'ouvrent depuis le Live ; `PadClock` sans test dédié ; toucher un pad vide en plein écran relâche les effets ; `drawPreview` reparcourt les boucles depuis 0 ; état de la vue écrit pendant la composition.
 - Tri L09 (2026-12-04, lu dans le code) :
   - projet vide seulement renommé sans corbeille : encore là (`ProjectCatalog.kt:434` compare sans le nom) : à un lot (MINEURS-31-32), décision d'abord (voulu ou non).
-  - tests de `isUntouched` légers : encore là (`ProjectCatalogTest.kt:176-182`, trois cas) : à un lot de tests (MINEURS-31-32).
+  - tests de `isUntouched` légers : encore là (`ProjectCatalogTest.kt:176-182`, quatre vérifications) : à un lot de tests (MINEURS-31-32).
   - `PadClock` sans test dédié : encore là (aucune mention sous `app/src/test`) : à un lot de tests (MINEURS-31-32).
   - `drawPreview` : en partie fait (`TimelineScreen.kt:1624-1629` part de `-(fromSteps % loop)` et saute les boucles hors écran) ; la boucle parcourt encore chaque passage (garde 4096) : à un lot (MINEURS-31-32).
   - deux sondages à l'ouverture des pads plein écran, pad vide qui relâche les effets : non relus en détail ici, à un lot (MINEURS-31-32), rejeu d'abord.

@@ -23,3 +23,11 @@ Tous les défauts sont « tentés » : un testeur neuf doit les constater.
 
 Bilan : 8 faits, 6 bloqués (fichiers interdits), 1 pas un défaut.
 Vérifications de fin : voir le dernier commit de la branche.
+
+## Relecture neuve (sous-agent, rien de grave)
+Remarques mineures laissées pour un lot suivant :
+- `TutoKind.kt` `fits` : un fader tiré tout en bas (0) ne coche jamais une étape « baisse » ouverte (log10(0) = -inf).
+- `TutoKind.kt` `rampOf` : lit les textes Facile et Pro ensemble ; une carte dont seul le texte Pro demande « ↗ Montant » attendrait ce sens au niveau Facile (aucune aujourd'hui).
+- `TutoController.kt` : le nouveau repli `else -> hint(...)` lit `project.value` alors que la mesure vient de `p`.
+- `TutoChecks.kt` `loopToPart` : suppose une courbe de boucle de STEPS valeurs au plus.
+- `TutoKind.kt` `Curve.requires` : une deuxième courbe « Boucle » restante garde le besoin « Par partie » à l'écran.

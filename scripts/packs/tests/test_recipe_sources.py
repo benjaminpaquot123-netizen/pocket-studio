@@ -40,6 +40,14 @@ class RecipeSources(unittest.TestCase):
         flute = next(p for p in bois['parts'] if p['sfz'] == 'FluteSusVib.sfz')
         self.assertEqual(flute['keys'], bois['recipes']['flute'])
 
+    def test_every_instrument_part_open_to_recipes_is_named_by_one(self):
+        # Lot L16 (LOT-SON-INTEGRATION-M2-1): an instrument part no recipe names any more is closed again.
+        named = ''.join(p.read_text() for p in (PACKS_DIR / 'recipes').glob('*.json'))
+        inst = json.loads((PACKS_DIR / 'instruments.json').read_text())
+        for i in inst['instruments']:
+            for part in i.get('recipes', {}):
+                self.assertTrue(f"lib:{i['id']}:{part}" in named, f"{i['id']}: {part} is open to recipes but unused")
+
     def test_only_whitelisted_packs_are_open_to_recipes(self):
         lib = json.loads((PACKS_DIR / 'libraries.json').read_text())
         licences = {s['id']: s['licence'] for s in lib['sources']}

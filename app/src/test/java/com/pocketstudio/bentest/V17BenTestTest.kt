@@ -1,5 +1,11 @@
 package com.pocketstudio.bentest
 
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -7,6 +13,9 @@ import org.junit.Assert.assertNull
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 import java.io.File
 
 /** BenStudio Test v17 (Benjamin's v16 run, 2026-12-04, test 83 of 240). */
@@ -104,5 +113,69 @@ class V17PartiesTest {
         assertEquals(1, lines.count { it.kind == Carnet.PLANTAGE && it.step == "t1" })
         assertEquals(listOf("t2", "t3"), played)
         assertTrue(lines.any { it.kind == Carnet.FINI })
+    }
+}
+
+/** V1, V2, V3, V5 on the home screen. */
+@RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "w360dp-h780dp")
+class V17EcranTest {
+    @get:Rule
+    val compose = createAndroidComposeRule<ComponentActivity>()
+
+    @get:Rule
+    val tmp = TemporaryFolder()
+
+    /** V1: v16's logbook read by v17 (nothing empties it): the home counts what was played and offers to go on. */
+    @Test
+    fun theHomeCountsTheTestsAlreadyPlayed() {
+        val carnet = Carnet(File(tmp.root, "carnet.tsv"))
+        val steps = (1..240).map { Etape("t$it", "Test $it", 1_000) { "ok" } }
+        (1..83).forEach { carnet.add(Carnet.DEBUT, "t$it"); carnet.add(Carnet.REUSSI, "t$it") }
+        carnet.add(Carnet.DEBUT, "t84")
+        val point = Progression.de(Carnet(File(tmp.root, "carnet.tsv")).lines(), steps)
+        assertEquals("partiel : 83 sur 240", point.partiel())
+        compose.setContent { BenTestScreen(Robot.Etat(interrompu = point.label, joues = point.joues, passage = Robot.TOUT), emptyList(), BenTestActions()) }
+        compose.onNodeWithTag("bentest_joues").assertTextEquals("83 tests déjà joués")
+        compose.onNodeWithTag("bentest_reprendre").assertExists()
+        compose.onNodeWithTag("bentest_envoyer_maintenant").assertExists()
+    }
+
+    /** V2: the report can go during a run, the run going on. */
+    @Test
+    fun theReportCanBeSentDuringARun() {
+        var sent = 0
+        compose.setContent { BenTestScreen(Robot.Etat(running = true, step = "Test 5", numero = 5, total = 30), emptyList(), BenTestActions(send = { sent++ })) }
+        compose.onNodeWithTag("bentest_envoyer_maintenant").performClick()
+        assertEquals(1, sent)
+    }
+
+    /** V3: between two parts, the part's report and the next part. */
+    @Test
+    fun aPartOverOffersItsReportAndTheNextPart() {
+        var sent = 0
+        var resumed = 0
+        compose.setContent { BenTestScreen(Robot.Etat(partieFinie = "Partie 1 sur 8 finie", joues = 30, passage = Robot.TOUT), emptyList(), BenTestActions(send = { sent++ }, resume = { resumed++ })) }
+        compose.onNodeWithTag("bentest_partie_finie").assertTextEquals("Partie 1 sur 8 finie")
+        compose.onNodeWithTag("bentest_envoyer_partie").performClick()
+        compose.onNodeWithTag("bentest_partie_suivante").performClick()
+        assertEquals(1 to 1, sent to resumed)
+        compose.onNodeWithTag("bentest_tout").assertDoesNotExist()
+    }
+
+    /** V5: « Tout recommencer » asks first; Annuler keeps everything. */
+    @Test
+    fun startingOverAsksFirst() {
+        var resets = 0
+        compose.setContent { BenTestScreen(Robot.Etat(interrompu = "Test 84", joues = 83, passage = Robot.TOUT), emptyList(), BenTestActions(reset = { resets++ })) }
+        compose.onNodeWithTag("bentest_recommencer").performClick()
+        compose.onNodeWithText("Tout effacer ?").assertExists()
+        compose.onNodeWithText("Les tests déjà joués seront perdus.").assertExists()
+        compose.onNodeWithTag("bentest_annuler").performClick()
+        assertEquals(0, resets)
+        compose.onNodeWithText("Tout effacer ?").assertDoesNotExist()
+        compose.onNodeWithTag("bentest_recommencer").performClick()
+        compose.onNodeWithTag("bentest_effacer").performClick()
+        assertEquals(1, resets)
     }
 }

@@ -1,6 +1,6 @@
 # Avancement
 
-**PAQUET HB ENTRÉ (2026-12-04 18 h 4x)** : CI 952 verte sur 40eace8cb (L04 banc humain + L01 tests creux ; « tenté »). Avant : l22 entré. 6 captures périmées connues. Objectif : vider la liste connue (docs/audits/ultra/LISTE-CONNUE.md sur eq/tri-connus), puis compiler la v19 sans redemander (feu vert de Benjamin 17 h 55). En CI : lv (953), re (956), fix-chm (955), mx = L25 + L18 + L23 (343a67028) ; rv18 attend L07, er attend L17 ; à monter : L06 + le prochain fini. Prochaine étape : à chaque CI verte, entrer le paquet ; à chaque « fini », ranger et ouvrir le lot libre suivant.
+**PAQUET RE ENTRÉ (18 h 5c).** En CI : fix-chm (955), mx (958), er2. Prêts : rv18b, mo, L31. Ouvert : L28 (+ L12, L33, L16, FIX-CHM, L08).
 
 > **PAQUET BV18 ENTRÉ (2026-12-04 15 h 0x)** : CI 939 verte sur b33050142 (BENTEST-V18 : robot du rapport v16 relancé, raisons des plantages, rejeu une fois ; « tenté », v18 envoyée à Benjamin). 6 captures périmées. Au travail : SON-DNB (session_014RxrDNJGmLMfpoSgf5WNUw), CHARGE-MOTEUR (session_014RxrDNy5P5GJG1mzZ5g9SX), TOUR 14 TUTOS (session_014RxrDMnDFUewpYZu9Q1RTB) ; à ouvrir : ECRANS-RESTES, deux compositeurs IA (acidcore, trap). Objectif (Benjamin, 15 h 3x) : tout le connu corrigé puis v19 ; TRI-CONNUS (session_014RxrDMECAkGRwfAGpR8QJ2) dresse la liste gelée. Suite : paquets des lots à leur « fini », puis lots de la liste.
 

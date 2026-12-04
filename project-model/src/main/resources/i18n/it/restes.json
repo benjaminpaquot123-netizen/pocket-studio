@@ -59,5 +59,10 @@
   "Projets retrouvés dans la sauvegarde du téléphone : %d. Leurs sons n'y étaient pas : choisis-les à nouveau sur les pads et les pistes.": "Progetti ritrovati nel backup del telefono: %d. I loro suoni non c'erano: sceglili di nuovo sui pad e sulle tracce.",
   "Sans style": "Senza stile",
   "Style du morceau vide : %s ▾": "Stile del brano vuoto: %s ▾",
-  "Toutes les parties, sans les longues reprises : un titre d'environ 3 minutes.": "Tutte le parti, senza le lunghe ripetizioni: un brano di circa 3 minuti."
+  "Toutes les parties, sans les longues reprises : un titre d'environ 3 minutes.": "Tutte le parti, senza le lunghe ripetizioni: un brano di circa 3 minuti.",
+  "1 passage": "1 passaggio",
+  "%d passages": "%d passaggi",
+  "1 partie différente": "1 parte diversa",
+  "%d parties différentes": "%d parti diverse",
+  "« Partager » renomme « %s » en « %s ».": "“Condividi” rinomina “%s” in “%s”."
 }

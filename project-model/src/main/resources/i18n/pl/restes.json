@@ -59,5 +59,10 @@
   "Projets retrouvés dans la sauvegarde du téléphone : %d. Leurs sons n'y étaient pas : choisis-les à nouveau sur les pads et les pistes.": "Projekty odzyskane z kopii zapasowej telefonu: %d. Nie było w niej ich dźwięków: wybierz je ponownie na padach i ścieżkach.",
   "Sans style": "Bez stylu",
   "Style du morceau vide : %s ▾": "Styl pustego utworu: %s ▾",
-  "Toutes les parties, sans les longues reprises : un titre d'environ 3 minutes.": "Wszystkie części, bez długich powtórek: utwór około 3 minut."
+  "Toutes les parties, sans les longues reprises : un titre d'environ 3 minutes.": "Wszystkie części, bez długich powtórek: utwór około 3 minut.",
+  "1 passage": "1 fragment",
+  "%d passages": "%d fragmentów",
+  "1 partie différente": "1 inna część",
+  "%d parties différentes": "%d różnych części",
+  "« Partager » renomme « %s » en « %s ».": "„Udostępnij” zmienia nazwę „%s” na „%s”."
 }

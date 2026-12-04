@@ -50,6 +50,9 @@ class Carnet(val file: File, private val clock: () -> Long = System::currentTime
         /** « Écoute au micro »'s numbers: « bruit;csv », « courbe;csv », « empreinte;style;… », « anomalie;… » (EcouteMicro.kt). */
         const val MICRO = "micro"
 
+        /** A part of a long run (V3, parts of [Passage.partie] tests): « debut », then « fin k/n » when it is played. */
+        const val PARTIE = "partie"
+
         /** A logbook's text read back (a report zip's carnet.tsv too). */
         fun lire(text: String): List<Ligne> = text.lines().mapNotNull { raw ->
             // A line cut by the crash itself (half written) is left out.
@@ -101,6 +104,8 @@ class Passage(
     private val onCrash: (String) -> Unit = {},
     /** Notes « Test 3 sur 12 : réussi / raté » after each step (the robot's runs). */
     private val compteur: Boolean = false,
+    /** Parts of at most this many tests (0: the whole list at once). */
+    val partie: Int = 0,
 ) {
     /** How many tests this run launches (the list after the retest's cut). */
     val total: Int get() = etapes.size

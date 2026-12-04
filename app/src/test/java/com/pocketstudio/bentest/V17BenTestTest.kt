@@ -1,6 +1,8 @@
 package com.pocketstudio.bentest
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Assert.assertNull
 import org.junit.Rule
 import org.junit.Test
@@ -44,4 +46,64 @@ class V17BenTestTest {
 
     @Suppress("unused")
     private fun carnet() = Carnet(File(tmp.root, "c.tsv"))
+}
+
+/** V3: « Contrôler puis découvrir » and « Tout tester » in parts of 30 tests at most. */
+class V17PartiesTest {
+    @get:Rule
+    val tmp = TemporaryFolder()
+
+    private fun l(kind: String, step: String, text: String = "") = Carnet.Ligne(0, kind, step, text)
+    private val played = ArrayList<String>()
+    private fun etapes(n: Int) = (1..n).map { i -> Etape("t$i", "Test $i", 1_000) { played += "t$i"; "ok" } }
+
+    @Test
+    fun aLongRunIsPlayedInPartsOfThirtyAndNoTestTwice() {
+        val carnet = Carnet(File(tmp.root, "c.tsv"))
+        val steps = etapes(70)
+        fun passage() = Passage(carnet, steps, compteur = true, partie = 30)
+        passage().run()
+        assertEquals(30, played.size)
+        assertFalse(passage().finished())
+        assertEquals("Partie 1 sur 3 finie", Progression.de(carnet.lines(), steps).partieFinie)
+        passage().run()
+        assertEquals(60, played.size)
+        assertEquals("Partie 2 sur 3 finie", Progression.de(carnet.lines(), steps).partieFinie)
+        passage().run()
+        assertEquals(steps.map { it.name }, played)
+        assertTrue(passage().finished())
+        assertNull(Progression.de(carnet.lines(), steps).partieFinie)
+        assertEquals(70, Progression.de(carnet.lines(), steps).joues)
+    }
+
+    /** v16's logbook (83 played, the 84th begun when the update killed the app): the next part plays it again, then 29 more. */
+    @Test
+    fun aTestCutByAnUpdateResumesInTheNextPart() {
+        val carnet = Carnet(File(tmp.root, "c.tsv"))
+        val steps = etapes(240)
+        (1..83).forEach { carnet.add(Carnet.DEBUT, "t$it"); carnet.add(Carnet.REUSSI, "t$it") }
+        carnet.add(Carnet.DEBUT, "t84")
+        Passage(carnet, steps, partie = 30).run()
+        assertEquals((84..113).map { "t$it" }, played)
+        val lines = carnet.lines()
+        assertTrue(lines.none { it.kind == Carnet.PLANTAGE })
+        assertEquals(113, Progression.de(lines, steps).joues)
+        assertEquals("Partie 1 sur 5 finie", Progression.de(lines, steps).partieFinie)
+    }
+
+    /** A test that kills the app every time is played twice at most, then noted as a crash: the run always ends. */
+    @Test
+    fun aTestCutTwiceIsACrash() {
+        val carnet = Carnet(File(tmp.root, "c.tsv"))
+        val steps = etapes(3)
+        carnet.add(Carnet.DEBUT, "t1")
+        Passage(carnet, listOf(Etape("t1", "Test 1", 1_000) { throw ThreadDeath() }) + steps.drop(1), partie = 30).let { p ->
+            runCatching { p.run() }
+        }
+        Passage(carnet, steps, partie = 30).run()
+        val lines = carnet.lines()
+        assertEquals(1, lines.count { it.kind == Carnet.PLANTAGE && it.step == "t1" })
+        assertEquals(listOf("t2", "t3"), played)
+        assertTrue(lines.any { it.kind == Carnet.FINI })
+    }
 }

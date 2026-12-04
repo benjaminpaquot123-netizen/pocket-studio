@@ -18,6 +18,8 @@ object Progression {
         val joues: Int,
         /** True once the run wrote its end. */
         val fini: Boolean,
+        /** « Partie k sur n finie » when the run stands at the end of a part, else null. */
+        val partieFinie: String? = null,
     )
 
     private val FINS = setOf(Carnet.REUSSI, Carnet.ECHEC, Carnet.PLANTAGE)

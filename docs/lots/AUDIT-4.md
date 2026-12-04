@@ -57,7 +57,25 @@ Constats :
 - Partout : crête vraie sous −1 dBTP, aucun échantillon à pleine échelle, aucun NaN, DC < 1e-4.
 
 ## 5. Chiffres de fin de lot
-(non complétés : lot arrêté avant sa dernière mesure ; chiffres avant/après relevés par l’orchestrateur au rangement, voir REVIEW)
+Complétés le 2026-12-04 (lot L09) depuis les notes : l'équipe s'est arrêtée avant sa dernière mesure ; les chiffres avant/après sont ceux relevés par l'orchestrateur au rangement (`docs/REVIEW.md`, ligne « Audit, étage 4 », 2026-11-03), ceux du rendu viennent des §1 à §4 ci-dessus. Les commits du lot ne sont plus dans l'historique court de la branche (clone partiel) : pas de sha cité.
+
+| Mesure | Avant | Après | Source |
+|---|---|---|---|
+| `m17_worst_case_live_cpu_bench`, moyenne (conteneur chargé) | 22 à 23 % | 18,6 à 19,7 % | REVIEW, rangement |
+| `m17_worst_case_live_cpu_bench`, p99 | 35 à 45 % | 30,7 à 40,4 % | REVIEW, rangement |
+| Saturation / distorsion / clipper (effet seul) | 100 % | −38 % / −25 % / −30 à −45 % | §1 |
+| OTT (effet seul) | 100 % | −25 % | §1 |
+| Chaîne master (instructions) | 100 % | −7 % | §1 |
+| Rendu des 3 projets de référence (export, Spotify, Club : 9 rendus) | référence fx-int | identique au bit (résidu −∞) | §1 |
+| `a4_worst_case_at_every_buffer_and_rate` (14 configurations) | — (nouveau) | 16 à 23 % du tampon, 0 allocation, ni NaN ni saturation | §2 |
+| `a4_ten_minutes_at_44k_changing_buffers` | — (nouveau) | 0,94 trame au pire, 0 allocation | §2 |
+| `s4_no_alloc_and_cpu` (borne 15 %) | 14,4 à 19,2 % | idem (instructions à 0,1 % près) | §1, restes CPU |
+| Sonie `petit` / `enorme` / `brouillon-jumpup`, export | — | −9,3 / −9,5 (vise −7,5) / −9,0 LUFS | §4 |
+| Master Club (cible −9) | — | `enorme` −10,6 ; `brouillon-jumpup` −9,1 LUFS | §4 |
+| Master Spotify (cible −14) | — | `enorme` −14,2 ; `brouillon-jumpup` −14,0 LUFS | §4 |
+| Crête vraie, partout | — | sous −1 dBTP (−1,17 à −1,19), aucun NaN, DC < 1e-4 | §4 |
+
+Non mesuré (reste) : la charge de l'interface pendant le son (§2, « voir le §5 ») n'a pas de chiffre écrit ; à reprendre seulement par une trace sur le téléphone (point 5 de la liste d'écoute).
 
 ## Décisions à recopier (DECISIONS.md)
 - 2026-11-03 : optimisations du fil audio seulement bit à bit (rendu maître identique, §6) ; le logarithme par table de la saturation, plus rapide mais pas identique au bit sur un morceau entier, est retiré. Retour arrière : le commit « table logarithm » de fx-s4.

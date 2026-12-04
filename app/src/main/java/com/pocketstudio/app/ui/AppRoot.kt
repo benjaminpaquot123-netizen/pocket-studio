@@ -2944,12 +2944,7 @@ fun AppRoot() {
             Box(Modifier.weight(1f)) {
                 // Coming back to the Mixeur tab starts it again at the top: a new key drops its old scroll position
                 // (saved across rotations, so a rebuild keeps the count).
-                var mixerVisit by rememberSaveable { mutableIntStateOf(0) }
-                val shownTab = remember { arrayOf(tab) }
-                if (shownTab[0] != tab) {
-                    if (tab == AppTab.Mixeur) mixerVisit++
-                    shownTab[0] = tab
-                }
+                val mixerVisit = rememberMixerVisit(tab)
                 Column(Modifier.fillMaxSize()) {
                 // Phase 36: the Sons space's tracks as chips above every editor (the Mode simple's
                 // Clavier: its instrument tracks alone; its Rythme: none).
@@ -5238,4 +5233,19 @@ internal class SoundOpener(
         wanted = false
         stop()
     }
+}
+
+/**
+ * The Mixeur's visit number (saved across rotations): it changes once for each visit, so a key on it starts the
+ * Mixeur again at the top each time it is shown again.
+ */
+@Composable
+internal fun rememberMixerVisit(tab: AppTab): Int {
+    var mixerVisit by rememberSaveable { mutableIntStateOf(0) }
+    val shownTab = remember { arrayOf(tab) }
+    if (shownTab[0] != tab) {
+        if (tab == AppTab.Mixeur) mixerVisit++
+        shownTab[0] = tab
+    }
+    return mixerVisit
 }

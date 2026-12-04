@@ -1,40 +1,58 @@
 package com.pocketstudio.app
 
+import android.app.Application
+import androidx.test.core.app.ApplicationProvider
+import com.pocketstudio.app.record.TakeSource
 import com.pocketstudio.app.rhythm.HeldKeys
+import com.pocketstudio.app.rhythm.RhythmViewModel
+import com.pocketstudio.model.NoteClip
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import java.io.File
 
+@RunWith(RobolectricTestRunner::class)
 class HeldKeysTest {
-    /** Plays chord keys like the view model: the pitches that really start and stop sounding. */
-    private class Keyboard {
-        val keys = HeldKeys()
-        val sounding = mutableSetOf<Int>()
-        val retriggered = mutableListOf<Int>()
+    private val app: Application = ApplicationProvider.getApplicationContext()
 
-        fun chordOn(root: Int, notes: List<Int>) {
-            keys.pressChord(root, notes)
-            notes.forEach { p -> if (keys.press(p, track = 0).alreadyHeld) retriggered += p else sounding += p }
-        }
-
-        fun chordOff(root: Int) {
-            keys.releaseChord(root)!!.forEach { p -> if (keys.release(p, fallbackTrack = 0) != null) sounding -= p }
-        }
-    }
-
+    /**
+     * REV-79: the real view model's chord keys (not a copy of its logic), heard through a take:
+     * a note shared by two chord keys keeps sounding until the last of them lets go.
+     */
     @Test
     fun overlappingChordsKeepTheSharedNotesUntilTheLastKeyLetsGo() {
-        val k = Keyboard()
-        k.chordOn(60, listOf(60, 64, 67))  // C major
-        k.chordOn(57, listOf(57, 60, 64))  // A minor: shares C and E
-        assertEquals(listOf(60, 64), k.retriggered)
-        k.chordOff(60)
-        // C and E are still held by the A minor key; only G stops.
-        assertEquals(setOf(57, 60, 64), k.sounding)
-        k.chordOff(57)
-        assertTrue(k.sounding.isEmpty())
+        File(app.filesDir, "projects").deleteRecursively()
+        val vm = RhythmViewModel(app).also { it.playingForTest = true }
+        val c = vm.project.value.harmony.chord(60)
+        val a = vm.project.value.harmony.chord(57)
+        val shared = c.intersect(a.toSet())
+        assertTrue("the two chords share notes: $c / $a", shared.isNotEmpty())
+        vm.recordTake(TakeSource.KEYS)
+        fun at(step: Double) {
+            vm.recordPositionForTest = step
+            vm.playedClockForTest = step
+        }
+        at(1.0); vm.synthChordOn(60)
+        at(3.0); vm.synthChordOn(57)
+        at(5.0); vm.synthChordOff(60)
+        at(9.0); vm.synthChordOff(57)
+        vm.recordTake(TakeSource.KEYS)
+        val t = NoteClip.TICKS_PER_STEP
+        val notes = vm.project.value.synthNotes.notes
+        // Every pitch of the second chord (shared ones included) sounds until its key lets go.
+        a.forEach { p ->
+            val last = notes.filter { it.pitch == p }.maxByOrNull { it.start }
+            assertEquals("pitch $p ends with the A key: $notes", 9 * t, last!!.start + last.length)
+        }
+        // Only the first chord's own notes stop with its key.
+        (c - a.toSet()).forEach { p ->
+            val n = notes.single { it.pitch == p }
+            assertEquals("pitch $p ends with the C key: $notes", 5 * t, n.start + n.length)
+        }
     }
 
     @Test

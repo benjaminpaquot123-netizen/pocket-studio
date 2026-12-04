@@ -18,6 +18,7 @@
   "Dans le Live, REC enregistre tout ce que tu joues (cases, pads, effets, notes). À l'arrêt, ta prise devient ton morceau : une nouvelle version, ou ajoutée à la suite. « Annuler » la retire d'un coup ; l'ancien morceau reste dans « Versions ».": "In the Live, REC records everything you play (cells, pads, effects, notes). When you stop, your take becomes your song: a new version, or added after it. “Cancel” removes it at once; the old song stays in “Versions”.",
   "dès %s": "from %s",
   "Frappe forte : un autre son. Le son du pad garde les coups doux.": "Hard hits: another sound. The pad's own sound keeps the soft hits.",
+  "Pad calé au tempo : ses couches ne jouent pas. Remets-le à sa vitesse pour les entendre.": "Pad fitted to the tempo: its layers don't play. Set it back to its own speed to hear them.",
   "format audio illisible": "unreadable audio format",
   "Pages et packs": "Pages and packs",
   "Garde le doigt sur un effet : il joue tant que tu appuies, puis tout revient. Filtre et Roulement : monte le doigt pour régler le son ou la vitesse des coups. Avec « Plus » : Montée (un souffle qui monte), Chute (la musique freine), Bégaie (le son se hache).": "Keep your finger on an effect: it plays as long as you press, then everything comes back. Filter and Roll: slide your finger up to set the sound or the speed of the hits. With “More”: Build-up (a rising whoosh), Drop (the music brakes), Stutter (the sound is chopped).",

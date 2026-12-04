@@ -5242,10 +5242,13 @@ internal class SoundOpener(
 @Composable
 internal fun rememberMixerVisit(tab: AppTab): Int {
     var mixerVisit by rememberSaveable { mutableIntStateOf(0) }
-    val shownTab = remember { arrayOf(tab) }
-    if (shownTab[0] != tab) {
-        if (tab == AppTab.Mixeur) mixerVisit++
-        shownTab[0] = tab
+    // The tab last seen: written in an effect only, never read while composing (no pass of its own).
+    var seenTab by rememberSaveable { mutableStateOf(tab) }
+    // Leaving the Mixeur turns its number, so the next visit arrives with it already new (one pass, no write
+    // while composing, a rotation on the Mixeur counts nothing).
+    LaunchedEffect(tab) {
+        if (seenTab == AppTab.Mixeur && tab != AppTab.Mixeur) mixerVisit++
+        seenTab = tab
     }
     return mixerVisit
 }

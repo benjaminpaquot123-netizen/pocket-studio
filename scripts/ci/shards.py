@@ -657,9 +657,10 @@ def cmd_selftest(_args):
     return 1 if fails else 0
 
 
-# CLAUDE.md (Livraison): versionCode = CI run number + 100. GitHub expressions cannot add, so every job that builds
-# or names the version sets it with this one shell line, the same everywhere (tour 11, G7).
-VERSION_LINE = 'echo "VERSION_CODE=$((GITHUB_RUN_NUMBER + 100))" >> "$GITHUB_ENV"'
+# CLAUDE.md (Livraison): versionCode = CI run number + 100, never below a published Release (lot L03, REV-4: the
+# « quick » job computes it once, output « version_code »). Every job that builds or names the version sets it with
+# this one shell line, the same everywhere (tour 11, G7).
+VERSION_LINE = 'echo "VERSION_CODE=${{ needs.quick.outputs.version_code }}" >> "$GITHUB_ENV"'
 VERSION_JOBS = ("tests", "sound", "live", "apk", "publish")
 
 

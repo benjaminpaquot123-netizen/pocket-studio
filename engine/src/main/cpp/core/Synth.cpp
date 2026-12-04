@@ -598,7 +598,19 @@ void Synth::render(float* left, float* right, int numFrames) {
                 if (wide) renderVoices<true, false>(from, from + n);
                 else renderVoices<false, false>(from, from + n);
             }
-            postProcess(tmpL_.data(), tmpR_.data(), n, wide);
+            {
+                float in = 0.0f;
+                for (int i = 0; i < n; ++i) in = std::max(in, std::max(std::fabs(tmpL_[static_cast<size_t>(i)]), std::fabs(tmpR_[static_cast<size_t>(i)])));
+                const bool settled = layerNow_ == param(MidLayer);
+                if (in == 0.0f && settled && postQuiet_ >= kPostQuietFrames) {
+                    // Silence in, silence out: tmpL_ and tmpR_ stay silent.
+                } else {
+                    postProcess(tmpL_.data(), tmpR_.data(), n, wide);
+                    float out = 0.0f;
+                    for (int i = 0; i < n; ++i) out = std::max(out, std::max(std::fabs(tmpL_[static_cast<size_t>(i)]), std::fabs(tmpR_[static_cast<size_t>(i)])));
+                    postQuiet_ = in == 0.0f && settled && out < 1e-6f ? std::min(postQuiet_ + n, kPostQuietFrames) : 0;
+                }
+            }
             if (overWanted_ != oversampled_ || duckGain_ < 1.0f) {
                 // Oversampling switched: down to silence, the switch between two chunks, back up.
                 const bool down = overWanted_ != oversampled_;

@@ -169,7 +169,7 @@ void AcidTrack::render(float* mono, int numFrames) {
             } else {
                 voice_->trigger(pending_.key, pending_.accent);
             }
-            ++notesPlayed_;
+            notesPlayed_.store(notesPlayed_.load(std::memory_order_relaxed) + 1, std::memory_order_relaxed);
             sounding_ = true;
             releaseCountdown_ = pending_.releaseAfter;
             pending_.offset = -1;

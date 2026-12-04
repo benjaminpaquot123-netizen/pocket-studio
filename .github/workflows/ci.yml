@@ -92,6 +92,9 @@ jobs:
           # LOT-RESTES-2: one submodule fetch at a time when several ABIs configure together.
           if 'file(LOCK' not in open('engine/third_party/open303.cmake').read():
               bad.append('LOT-RESTES-2: open303.cmake fetches the submodules without a lock')
+          # LOT-BANC-COMPO-1: a bench run without -Pbench.render exports the song through ps_render, not a test tone.
+          if 'it.systemProperty("ps.bench.render", benchRenderBinary' not in open('app/build.gradle.kts').read():
+              bad.append('LOT-BANC-COMPO-1: a bench without -Pbench.render still exports a test tone')
           for b in bad: print('::error::' + b)
           sys.exit(1 if bad else 0)
           PY

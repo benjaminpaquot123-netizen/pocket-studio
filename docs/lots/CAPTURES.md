@@ -35,6 +35,11 @@ regardé en paires avant (git HEAD) / après (nouvel enregistrement), images ent
 | tablet/*, sizes/large_*, tour9_l5a_acid_ar_* (lot 4) | 8 | simple_mix, large_padlive, acid_ar_pro_130 | différences de quelques pixels ; arabe : une ligne de texte de moins |
 | scale130/fr_* (lot 4) | 6 | fr_take_picker | « Écouter seule » neutre, « Nouvelle prise » sur une ligne |
 | tour10/roll_360_200_de, tour10-L4/f105_tuto_130 | 2 | les deux | « Einfach » orange ; tuto 130 % au pixel près |
+| my_sounds_*, remix_*, projects_new*, wizard_pad, library_style_offer, tuto_app_* (racine, lot 5) | 13 | my_sounds_library, remix_home, projects_new, wizard_pad, library_style_offer, remix_board_button, tuto_app_bass | « Nom du morceau » en tête de Nouveau morceau (P-g12) ; « chansons » au lieu de « morceaux » dans Séparer ; son conseillé du style House (Hoover) ; tailles des packs mises à jour ; noms plus longs dans la bibliothèque |
+| nav/land_guide_*, scale130/fr_guide_* | 18 | land_guide_panel, fr_guide_card | « Volume » sans nom de piste (lots guide) |
+| scale130/nl_nav_* | 22 | nl_nav_launch | carte « Doorgaan » sans nombre de parties ; texte néerlandais |
+| tour7/guide2_* | 10 | guide2_guide_pro_130, guide2_plus_simple_100 | « mes. 83/176 », « Sauvegardé » coché ; quelques pixels |
+| tour9_l5a_* (racine, lot 5), tour10/roll_360_200_fr | 7 | acidwords_pro_130, ready_simple_130, roll_360_200_fr | « Y aller » au lieu de « Je le fais », kit de 5 Mo ; barre du haut compacte ; « Simple » orange |
 
 ## K3 : SUSPECT, non enregistrés (un lot à part)
 

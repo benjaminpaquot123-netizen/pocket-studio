@@ -43,14 +43,18 @@ class CapturesSuiteR2ShareTargetTest {
         vm.setLoudnessTarget(LoudnessTarget.AUTO)
         assertNull("a tutorial project keeps no style of its own", vm.project.value.style)
         vm.setCourseStyle("drill")
-        compose.setContent {
-            PocketStudioTheme { ShareSheetRoute(vm, SharePrefs(app), close = {}, toStructure = {}, toMixer = null, otherExports = {}) }
+        // Lot L19 (LOT-CAPTURES-5): the course's style is let go even when an assertion fails.
+        try {
+            compose.setContent {
+                PocketStudioTheme { ShareSheetRoute(vm, SharePrefs(app), close = {}, toStructure = {}, toMixer = null, otherExports = {}) }
+            }
+            compose.waitForIdle()
+            val said = compose.onNodeWithTag("share_loudness").fetchSemanticsNode().config
+                .getOrNull(SemanticsProperties.Text)?.joinToString { it.text }.orEmpty()
+            assertTrue("the sheet says drill's −8,5: $said", said.contains("−8,5") || said.contains("−8.5"))
+            assertEquals(-8.5, shareExportLufs(vm.project.value, "drill")!!, 1e-6)
+        } finally {
+            vm.setCourseStyle(null)
         }
-        compose.waitForIdle()
-        val said = compose.onNodeWithTag("share_loudness").fetchSemanticsNode().config
-            .getOrNull(SemanticsProperties.Text)?.joinToString { it.text }.orEmpty()
-        assertTrue("the sheet says drill's −8,5: $said", said.contains("−8,5") || said.contains("−8.5"))
-        assertEquals(-8.5, shareExportLufs(vm.project.value, "drill")!!, 1e-6)
-        vm.setCourseStyle(null)
     }
 }

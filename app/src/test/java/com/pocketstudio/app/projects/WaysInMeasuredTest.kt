@@ -72,6 +72,7 @@ class WaysInMeasuredTest {
     @Config(qualifiers = "w800dp-h360dp")
     fun aNameTooLongAtThisSizeStacksTheWaysIn() {
         show(Lang.FR)
+        assertTrue("the ways in still share one line", top("project_new") > top("project_wizard") + 1f)
         val cut = tags.flatMap { cut(it) }
         assertTrue("names cut: $cut", cut.isEmpty())
     }

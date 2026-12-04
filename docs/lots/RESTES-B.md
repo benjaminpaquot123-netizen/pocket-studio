@@ -18,3 +18,7 @@
 ## À savoir
 - Les captures de l'accueil et de « Nouveau morceau » changent de texte (nouvelle phrase de « Partir de zéro »).
 - « Mes projets » couché : en français à 100 %, les noms ne tiennent pas entiers dans un tiers de ligne (720 dp de large au plus) : les entrées passent l'une sous l'autre ; elles partagent la ligne à plus petite police.
+
+## Relecture neuve (sous-agent, 2026-12-04)
+- Rien de grave. Ajouté : le test vérifie aussi que les entrées passent l'une sous l'autre.
+- Noté, pas fait : le lien « Importer un morceau (.zip) » (deux lignes au plus) n'est pas mesuré, seuls les deux boutons le sont ; le test de vitesse de REV-5 compare la somme brute sur un modèle sans bruit (la latence est, elle, vérifiée sur l'enregistrement bruité).

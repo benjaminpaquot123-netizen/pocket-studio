@@ -8380,10 +8380,9 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             emit(false)
             return@flow
         }
-        var busy = false
+        val watch = com.pocketstudio.app.mixer.CpuBusyWatch()
         while (true) {
-            busy = com.pocketstudio.app.mixer.cpuBusyNext(busy, NativeEngine.cpuLoadNow())
-            emit(busy)
+            emit(watch.next(NativeEngine.cpuLoadNow(), NativeEngine.streamInfo().callbacks))
             kotlinx.coroutines.delay(500)
         }
     }.distinctUntilChanged().stateIn(viewModelScope, SharingStarted.WhileSubscribed(1000), false)

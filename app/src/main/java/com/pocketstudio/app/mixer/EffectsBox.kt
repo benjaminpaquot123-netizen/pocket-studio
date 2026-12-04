@@ -148,13 +148,18 @@ fun EffectsCard(ui: EffectsUi) {
  */
 fun cpuBusyNext(busy: Boolean, load: Float): Boolean = if (busy) load > 0.6f else load >= 0.8f
 
-/** The warning over time (REV-104). */
+/**
+ * The warning over time (REV-104): a load is only believed while the audio thread still runs, i.e. while its
+ * callbacks count moves. A stopped stream keeps its last smoothed load; the warning then goes out.
+ */
 class CpuBusyWatch {
     private var busy = false
+    private var lastCallbacks = -1L
 
-    @Suppress("UNUSED_PARAMETER")
     fun next(load: Float, callbacks: Long): Boolean {
-        busy = cpuBusyNext(busy, load)
+        val running = lastCallbacks < 0 || callbacks != lastCallbacks
+        lastCallbacks = callbacks
+        busy = cpuBusyNext(busy, if (running) load else 0f)
         return busy
     }
 }

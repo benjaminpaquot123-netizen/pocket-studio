@@ -114,7 +114,7 @@ internal fun FloatingKeyboard(
                         Icon(Icons.Filled.KeyboardArrowDown, contentDescription = tr("Ranger le clavier"))
                     }
                 }
-                if (chordPads) ChordPads(harmony, 12 * (octave + 1), actions.noteOn, actions.noteOff, height = keysHeight)
+                if (chordPads) ChordPads(harmony, 12 * (octave + 1), actions.noteOn, actions.noteOff, height = keysHeight, tag = "float_chord_pads")
                 else PlayKeys(keyLayout, octave, octaves, harmony, english, keyOn, keyOff, keysHeight, tag = "float_keyboard_keys", keyTag = "float_key")
             }
         }

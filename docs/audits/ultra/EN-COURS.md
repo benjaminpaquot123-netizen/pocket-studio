@@ -115,3 +115,4 @@
 - 19 h 3b : paquet chm2 vert (CI 966) entré par le portail. Suivant : paquet l10 (L10 à L13).
 - 19 h 3c : paquet l10 (L10 à L13 + intégration) 7a85e9776 en CI ; rc refait sur l'intégration (b9bd950d3), part à la prochaine place libre.
 - 19 h 3d : paquet tu vert (CI 967) entré (seul fichier commun avec chm2 : scripts/ci/shards.py, morceaux séparés, selftest et policy verts après fusion). T14-TUTO à ouvrir.
+- 19 h 3e : T14-TUTO-1 ouvert (session_014RxrDMneJUrCA9MioA3AtP, eq/t14-tuto-1 : G1, N1-N12, N32, N34). T14-TUTO-2 (N13-N25, N35) après lui.

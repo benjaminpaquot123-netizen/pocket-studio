@@ -62,6 +62,16 @@ class CarteFonctionsTest {
         assertTrue("$empty empty cells (at most $emptyCellsAtMost): a new gap in the map", empty <= emptyCellsAtMost)
     }
 
+    /**
+     * Lot L09 reste: the ceiling follows the map. Left at 25 when only 17 cells were empty, eight new gaps could open
+     * unseen; lowered each time cells are filled, it is exactly the number of empty cells.
+     */
+    @Test
+    fun theCeilingIsTheNumberOfEmptyCells() {
+        val empty = rows().sumOf { r -> r.drop(1).count { it == "VIDE" } }
+        assertEquals("emptyCellsAtMost must be lowered to the map's $empty empty cells", empty, emptyCellsAtMost)
+    }
+
     /** Column « Aide »: each function has its word in the Lexique (Outils › Aide), with its plain explanation. */
     @Test
     fun everyFunctionHasItsWordInTheLexicon() {

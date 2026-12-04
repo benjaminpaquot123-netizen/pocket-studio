@@ -1,0 +1,79 @@
+// L12 MOTEUR-COEUR-B (docs/lots/L12.md): the sequencer and the rest of the engine's core.
+// Included by engine_tests.cpp (kept apart to ease merging).
+
+namespace l12 {
+
+// REV-43: a note held across the bar line of a two-bar line (steps 12 to 20 of 32) sounds to its
+// end, not cut at the bar (step 16).
+void testHeldNoteCrossesTheBar() {
+    ps::Engine engine(kRate);
+    const int t = 2;
+    engine.post({ps::CommandType::SetTempo, 120.0f});
+    engine.post({ps::CommandType::SetTrackOn, 1.0f, t});
+    engine.post({ps::CommandType::SetSynthSteps, 0.0f, 32 | (t << 16)});
+    engine.post({ps::CommandType::SetSynthNote, 0.9f, 0 | (t << 16), ps::NoteTrack::pack(12 * 24, 8 * 24, 57)});
+    engine.post({ps::CommandType::SetSynthNoteCount, 0.0f, 1 | (t << 16)});
+    engine.post({ps::CommandType::SetTransport, 1.0f, 0});
+    render(engine, 6000 * 13, 256);
+    const int during = engine.synthActiveVoices(t);
+    render(engine, 6000 * 4 + 3000, 256);  // step 17.5: past the bar, before the note's end
+    const int pastBar = engine.notesPending(t);
+    std::printf("  voices in the note %d; at step 17.5 the note-off still waits: %d\n", during, pastBar);
+    CHECK(during == 1);
+    CHECK(pastBar == 1);
+}
+
+
+// L11 rest: a tempo change and the loop refitted to it reach the engine in the same block. The new
+// copy picks up where the beat clock is in its pass, counted at the new tempo: the same place as
+// when the tempo came one block before (a ramp loop: its value says where it plays).
+static float refitHeard(bool sameBlock) {
+    ps::Engine engine(kRate);
+    const int bar120 = 4 * 24000;
+    const int bar100 = 4 * 28800;
+    auto ramp = [](int frames) {
+        std::vector<float> d(size_t(frames) * 2);
+        for (int i = 0; i < frames; ++i) d[size_t(i) * 2] = d[size_t(i) * 2 + 1] = 0.5f * float(i) / float(frames);
+        return ps::Sample::create(d.data(), frames, 2, kRate, kRate);
+    };
+    ps::Command pad{ps::CommandType::InstallClip, 0.0f, 0};
+    pad.sample = ramp(bar120);
+    engine.post(pad);
+    engine.post({ps::CommandType::SetClipParam, 4.0f, 0, ps::ClipLauncher::Beats});
+    engine.post({ps::CommandType::SetTempo, 120.0f});
+    engine.post({ps::CommandType::SetTransport, 1.0f, 0});
+    engine.post({ps::CommandType::ToggleClip, 0.0f, 0});
+    render(engine, bar120 + bar120 / 2, 96);
+    engine.post({ps::CommandType::SetTempo, 100.0f});
+    if (!sameBlock) render(engine, 96, 96);
+    ps::Command refit{ps::CommandType::InstallClip, 0.0f, 0 | ps::kRefit};
+    refit.sample = ramp(bar100);
+    engine.post(refit);
+    render(engine, sameBlock ? 96 * 11 : 96 * 10, 96);
+    std::vector<float> out(96 * 2);
+    engine.process(nullptr, 0, 0, out.data(), 96, 2);
+    return out[0];
+}
+
+void testTempoAndRefitInOneBlock() {
+    const float apart = refitHeard(false), together = refitHeard(true);
+    std::printf("  ramp heard, tempo a block before: %.4f; in the same block: %.4f\n", double(apart), double(together));
+    CHECK(apart > 0.01f);
+    CHECK(std::fabs(apart - together) < 0.01f);
+}
+
+// REV-111 (engine part): the commands a full queue refused are counted, for the app to read.
+void testRefusedCommandsCounted() {
+    ps::Engine engine(kRate);
+    int refused = 0;
+    for (int i = 0; i < 5000; ++i) if (!engine.post({ps::CommandType::SetGain, 0.5f})) ++refused;
+    std::printf("  refused %d, counted %u\n", refused, engine.commandsDropped());
+    CHECK(refused > 0);
+    CHECK(engine.commandsDropped() == static_cast<uint32_t>(refused));
+}
+}  // namespace l12
+
+#define PS_L12_TESTS \
+    {"l12_held_note_crosses_the_bar", l12::testHeldNoteCrossesTheBar}, \
+    {"l12_tempo_and_refit_in_one_block", l12::testTempoAndRefitInOneBlock}, \
+    {"l12_refused_commands_counted", l12::testRefusedCommandsCounted},

@@ -347,13 +347,17 @@
   "drop": [
    "ride"
   ],
+  "break": [
+   "chords",
+   "lead"
+  ],
   "riser": true,
   "sweeps": [
    {
     "on": "chords",
     "break": [
      0.3,
-     0.9
+     0.75
     ]
    }
   ]
@@ -1029,13 +1033,17 @@
     ],
     "break": [
      0.3,
-     1.0
+     0.7
     ]
    }
   ],
   "drop": [
    "ride",
    "perc2"
+  ],
+  "break": [
+   "chords",
+   "lead"
   ],
   "counter": {
    "sound": "Pluck",

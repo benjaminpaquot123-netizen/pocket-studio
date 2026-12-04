@@ -12,3 +12,5 @@ Branche : eq/fix-mo (depuis eq/paquet-mo).
 Hors liste stricte : `app/src/test/resources/audit/recensement-acceptes.tsv` (une ligne ; le fichier de plafonds du test 4).
 
 Vérifié : tests ciblés verts, `:project-model:test` entier vert, classes app `library.*`, `onboarding.*`, `audit.ScreenScanTest`, `LyingPhoneTwoPanesScreenshotTest` vertes ; self-test du banc.
+
+Relecture neuve (sous-agent) : aucun problème grave. Classe couchée à 800 dp, donc sa vérification des deux colonnes reste entière ; `songSectionTitles` n'a qu'un appelant (`songSummary`) ; les 14 JSON sont valides et leur clé est identique. Petit point laissé : une scène « Intro » placée ailleurs qu'en tête afficherait « Intro » au lieu de « Fin » (cas théorique, l'assistant commence toujours par l'Intro).

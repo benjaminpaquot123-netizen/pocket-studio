@@ -283,8 +283,11 @@ class GuideViewModel(
      */
     fun measure() {
         if (measurer == null || measuring.value || !canMeasure() || playing()) return
-        scope.launch(measures) { if (!measured()) measureNow(say = false) }
+        scope.launch(measures) { if (!measured()) measureNow(say = false, auto = true) }
     }
+
+    /** L24, REV-178: an automatic measure that failed is said once, not at every card of the levels; again after one worked. */
+    @Volatile private var autoFailSaid = false
 
     /** G4 review: every measure running (about 15 renders each) stops: the music starts, the panel closes. */
     fun cancelMeasure() {
@@ -295,7 +298,7 @@ class GuideViewModel(
      * One measure now, or the one running waited for; false when it could not be taken (said in
      * [notices] when [say]: asked for by a button).
      */
-    private suspend fun measureNow(say: Boolean = true): Boolean {
+    private suspend fun measureNow(say: Boolean = true, auto: Boolean = false): Boolean {
         val m = measurer ?: return false
         measureLock.lock()
         measuring.value = true
@@ -305,7 +308,8 @@ class GuideViewModel(
             val p = session.project.value
             val measures = m(p)
             if (measures == null) {
-                if (say) _notices.tryEmit(tr("Le Guide n'a pas pu écouter le morceau ici."))
+                if (say || (auto && !autoFailSaid)) _notices.tryEmit(tr("Le Guide n'a pas pu écouter le morceau ici."))
+                if (auto) autoFailSaid = true
                 return false
             }
             val now = session.project.value
@@ -313,6 +317,7 @@ class GuideViewModel(
             if (!same) return false
             session.editQuietly { cur -> cur.copy(guide = cur.guide.copy(measures = measures)) }
             measureCount++
+            autoFailSaid = false
             return true
         } finally {
             measuring.value = false

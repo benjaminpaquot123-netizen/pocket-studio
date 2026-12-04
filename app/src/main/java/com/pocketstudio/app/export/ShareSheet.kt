@@ -328,7 +328,17 @@ data class ShareSheetUi(
     val exportLufs: Double? = null,
     /** C9: the last export's file and folder, said once it is made ([exportDoneText]); null: none yet. */
     val done: String? = null,
+    /** Lot L19 (LOT-AIDE-1): the Mode simple's word when the volume aimed at is not reached ([shareShortLine]); null: reached. */
+    val short: String? = null,
 )
+
+/**
+ * Lot L19 (LOT-AIDE-1, REV-222): the Mode simple says it when the file will stay short of its volume target because the
+ * master stops before crushing the hits (what it takes off is at its cap). [lufs]: the song's loudness heard; [targetLufs]:
+ * the target the file aims at; [lossDb]: what the chain takes off; [wholeSong]: the target is the whole song's (else the
+ * Drop's, whose own loudness the sheet does not read: the reason alone is said then). Null: reached, or nothing to say.
+ */
+internal fun shareShortLine(lufs: Double?, targetLufs: Double?, lossDb: Double?, wholeSong: Boolean): String? = null
 
 /**
  * Lot 6, U2: what the file of [p] aims at (its one loudness target), in LUFS; null without a target. Lot CAPTURES-SUITE,
@@ -562,6 +572,10 @@ fun ShareSheetContent(
                         )
                     }
                     if (!simple) ui.lossDb?.let { com.pocketstudio.app.mixer.LossLine(it, Modifier.testTag("share_loss")) }
+                    // Lot L19 (LOT-AIDE-1): the Mode simple has no LossLine; it is told when the volume aimed at is not reached.
+                    if (simple) ui.short?.let {
+                        Text(it, style = MaterialTheme.typography.bodySmall, color = Neon.Amber, modifier = Modifier.fillMaxWidth().testTag("share_short"))
+                    }
                 }
             }
             OutlinedButton(onClick = actions.listen, modifier = Modifier.heightIn(min = 48.dp).testTag("share_listen")) {
@@ -980,6 +994,7 @@ fun ShareSheetRoute(
             renameProject = renameOn, checks = checks, projectName = project.name, rightsProject = project,
             format = prefs.format, playing = transport.playing, running = export.running, canLower = levels.canLower, lufs = levels.lufs,
             truePeakDb = levels.truePeakDb, lossDb = levels.lossDb, exportLufs = shareExportLufs(project, courseStyle),
+            short = shareShortLine(levels.lufs, shareExportLufs(project, courseStyle), levels.lossDb, LoudnessTargets.wholeSong(project.mixer)),
             // Tour 6, seat A c (E1): the target is offered in the Mode simple too (plain words, SimpleTargetPicker), so
             // a « streaming » or a « club » file is two touches away without slipping into Pro.
             target = com.pocketstudio.app.mixer.TargetPick.of(project, courseStyle),

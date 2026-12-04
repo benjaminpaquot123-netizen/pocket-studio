@@ -76,3 +76,4 @@
   - juge : pas de paquet d'avant dans scripts/bench/portail-paquets.tsv : comparaison sautée (docs/audits/ultra/portail/2026-11-25-tour-9-gr-styles2/selftest-chantier.txt)
   - captures 6 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
+- 17 h 3z : L27 SESSION FINI 55285fcc (6,57 $, archivée) ; tenté CAPTURES-3/4, MODELE-3/4, SESSION-SYNTH-3 partiel ; bloqués MODELE-1/2 et Couplet PartIntents (→ L30), SORTIE-6, AUDIT-1-4, RET-206c, SYNTH-3 AppRoot:3009 (→ L17). Ajouté au paquet lv (8ed3c4e83 = ccr + L21 + L05 + L27, CI en attente d'une place). Ouvert L30 MODELE session_014RxrDNwzephCfK2N8GLnaA (eq/l30-modele, depuis eq/l27-session).

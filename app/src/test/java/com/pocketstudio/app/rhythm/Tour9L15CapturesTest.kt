@@ -71,6 +71,16 @@ class Tour9L15CapturesTest {
         compose.onRoot().captureRoboImage("build/outputs/roborazzi/tour9-L15/$name.png")
     }
 
+    /**
+     * Lot CAPTURES-SUITE, B1: « Une CI neuve ne compte plus ces captures comme ajoutées »: each capture of this class
+     * has its reference kept under app/screenshots, so Roborazzi's compare finds it and a fresh CI compares it.
+     */
+    @Test
+    fun referencesAreKept() = listOf(
+        "ligne_tuto_100", "ligne_tuto_200", "ligne_tuto_200_autre_pad", "ligne_tuto_200_ici", "swing_100", "swing_200",
+        "rythme_360_100", "rythme_360_130", "rythme_360_200",
+    ).forEach { org.junit.Assert.assertTrue("no reference for $it", java.io.File("screenshots/tour9-L15/$it.png").isFile) }
+
     @Test fun lineAt100() = line("ligne_tuto_100", 1f, here = 0, elsewhere = 3 to 5)
     @Test fun lineAt200() = line("ligne_tuto_200", 2f, here = 0, elsewhere = 3 to 5)
     @Test fun lineAt200OtherPad() = line("ligne_tuto_200_autre_pad", 2f, here = 0, elsewhere = null, toPad = "Caisse claire" to {})

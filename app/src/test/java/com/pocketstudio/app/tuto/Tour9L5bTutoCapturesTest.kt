@@ -87,6 +87,13 @@ class Tour9L5bTutoCapturesTest(private val name: String, private val lang: Strin
         compose.onRoot().captureRoboImage("build/l5b-captures/${name}_$font.png")
     }
 
+    /**
+     * Lot CAPTURES-SUITE, B1: « Une CI neuve ne compte plus ces captures comme ajoutées »: each capture of this class
+     * has its reference kept under app/screenshots, so Roborazzi's compare finds it and a fresh CI compares it.
+     */
+    @Test
+    fun referenceIsKept() = assertTrue("no reference for ${name}_$font", java.io.File("screenshots/tour9-L5b/${name}_$font.png").isFile)
+
     @After
     fun french() {
         SettingsStore.update(ApplicationProvider.getApplicationContext()) { it.copy(language = Lang.FR, englishNotes = false) }

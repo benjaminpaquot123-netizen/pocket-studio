@@ -5,7 +5,7 @@
 // the OfflineRenderer: what is heard on the phone, not what an export writes.
 //
 //   ps_live [--seconds S (90)] [--burst N (96)] [--wav out.wav] [--csv out.csv] [--solo ch[,ch...]] [--quiet]
-//           [--cpu-scale X (3)] [--buffer-bursts B (2)] [--cpu-out times.f32] [--alloc-probe] <in.pslive>
+//           [--cpu-scale X (3)] [--buffer-bursts B (2)] [--cpu-out times.f32] [--alloc-probe [valloc|pvalloc]] <in.pslive>
 //
 // --solo: those mixer channels alone (posted with the app's first pause, after the project is loaded:
 // the song's basses, META bass, for the « basse au téléphone » column). The recording's own solo
@@ -23,7 +23,7 @@
 // over 0.3, 20x the RMS of the 16 steps before and after it, twice any such step of the 4 s around
 // it: a discontinuity; best effort, a hit's attack or a 303's edge is not one), ALLOC (the audio
 // callback allocated or freed heap memory: the real-time rule; not counted under AddressSanitizer;
-// --alloc-probe makes one such call itself, for the self-test),
+// --alloc-probe [valloc|pvalloc] makes one such call itself, for the self-test),
 // DRIFT (a loop of the song, when it starts over, 1 dB louder or softer than its first time round,
 // or its live gain 1.5 dB away: a soak over many loops). Exit 4 when something is flagged.
 //
@@ -56,6 +56,9 @@
 #include <vector>
 
 #include <time.h>
+#if defined(__GLIBC__)
+#include <malloc.h>  // pvalloc
+#endif
 
 #include "Engine.h"
 #include "MasterChain.h"
@@ -233,7 +236,8 @@ struct Player {
     bool quiet = false;
     // The self-test's probe (--alloc-probe): one heap call inside the callback's window, which the
     // ALLOC check must see (scripts/bench/live_selftest.py).
-    bool allocProbe = false;
+    // 1: operator new; 2: valloc; 3: pvalloc (--alloc-probe valloc|pvalloc).
+    int allocProbe = 0;
     // This second.
     double sumSq = 0.0;
     float peak = 0.0f, jump = 0.0f, lowestFade = 1.0f, lastL = 0.0f, lastR = 0.0f;
@@ -258,8 +262,17 @@ struct Player {
         const double t0 = threadSeconds();
         engine.process(nullptr, 0, 0, block.data(), burst, 2);
         if (allocProbe && cpu.size() == 100) {
-            g_probe = ::operator new(16);  // a direct call: never elided, as a new-expression may be
-            ::operator delete(g_probe);
+            if (allocProbe == 1) {
+                g_probe = ::operator new(16);  // a direct call: never elided, as a new-expression may be
+                ::operator delete(g_probe);
+            } else {
+#if defined(__GLIBC__)
+                g_probe = allocProbe == 2 ? valloc(16) : pvalloc(16);
+#else
+                g_probe = valloc(16);
+#endif
+                free(g_probe);
+            }
         }
         const double t1 = threadSeconds();
         g_inCallback = false;
@@ -564,7 +577,7 @@ int main(int argc, char** argv) {
     int burst = 96, bufferBursts = 2;
     double cpuScale = 3.0;
     std::string cpuPath;
-    bool allocProbe = false;
+    int allocProbe = 0;
     std::vector<int> solo;
     bool soloing = false;  // --solo given: the recording's own solo commands are left out
     for (int i = 1; i < argc; ++i) {
@@ -576,7 +589,11 @@ int main(int argc, char** argv) {
         else if (!std::strcmp(argv[i], "--cpu-scale") && i + 1 < argc) cpuScale = std::max(0.01, std::atof(argv[++i]));
         else if (!std::strcmp(argv[i], "--buffer-bursts") && i + 1 < argc) bufferBursts = std::max(1, std::atoi(argv[++i]));
         else if (!std::strcmp(argv[i], "--cpu-out") && i + 1 < argc) cpuPath = argv[++i];
-        else if (!std::strcmp(argv[i], "--alloc-probe")) allocProbe = true;
+        else if (!std::strcmp(argv[i], "--alloc-probe")) {
+            allocProbe = 1;
+            if (i + 1 < argc && !std::strcmp(argv[i + 1], "valloc")) allocProbe = 2, ++i;
+            else if (i + 1 < argc && !std::strcmp(argv[i + 1], "pvalloc")) allocProbe = 3, ++i;
+        }
         else if (!std::strcmp(argv[i], "--solo") && i + 1 < argc) {
             std::istringstream list(argv[++i]);
             std::string ch;

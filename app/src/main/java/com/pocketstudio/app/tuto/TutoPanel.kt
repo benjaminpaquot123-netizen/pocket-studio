@@ -429,6 +429,34 @@ private const val TUTO_LINE_BIG_FONT = 1.5f
 /** The main buttons beside which the step's two arrows stand at a very big font ([ActionBar]). */
 private val ARROWS_BESIDE = setOf(Primary.DO, Primary.MARK, Primary.MINE, Primary.LISTEN)
 
+/** Width of an arrow with its word beside the main button at a very big font ([ArrowWithWord]). */
+private val ARROW_WORD_WIDTH = 64.dp
+
+/**
+ * An arrow of the step with its word under it (« Précédent », « Suivant »), as the « Chapitres » button: the word is
+ * capped at 130 % and made smaller to hold the arrow's width, never « … » (lot L32, LOT-TUTO-ECRANS-4).
+ */
+@Composable
+private fun ArrowWithWord(icon: androidx.compose.ui.graphics.vector.ImageVector, word: String, tag: String, enabled: Boolean, onClick: () -> Unit) {
+    val cap = minOf(1f, 1.3f / LocalDensity.current.fontScale)
+    val base = MaterialTheme.typography.labelSmall
+    val tint = if (enabled) Neon.Amber else Neon.Amber.copy(alpha = 0.38f)
+    Column(
+        Modifier
+            .width(ARROW_WORD_WIDTH)
+            .heightIn(min = 48.dp)
+            .clip(RoundedCornerShape(8.dp))
+            .clickable(enabled = enabled, role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
+            .testTag(tag)
+            .padding(vertical = 2.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+    ) {
+        Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(20.dp))
+        OneLineIfItFits(word, base.copy(fontSize = base.fontSize * cap, lineHeight = base.lineHeight * cap, color = tint, textAlign = TextAlign.Center))
+    }
+}
+
 /** How small the line's words may get to stay on one line (still bigger than at 100 %); under it they wrap (F050). */
 private const val TUTO_LINE_LEAST_SCALE = 0.55f
 
@@ -1656,18 +1684,14 @@ private fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine: 
     val back = ui.chapter > 0 || ui.step > 0
     // Lot TUTO-ECRANS (360 dp at 200 %): the main button alone, « ← Précédent » and « Suivant → » under it took a row of
     // their own, and the grid's cells went under the panel. With a very big font and no other button, the two arrows
-    // stand beside the main button (their words for TalkBack).
+    // stand beside the main button, each with its word under it (lot L32, LOT-TUTO-ECRANS-4: icons alone said nothing).
     val arrowsBeside = secondaries.isEmpty() && primary in ARROWS_BESIDE &&
         LocalDensity.current.fontScale >= TUTO_LINE_BIG_FONT
     if (arrowsBeside) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = actions.previous, enabled = back && ui.demo == null, modifier = Modifier.testTag("tuto_prev")) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = tr("Précédent"), tint = Neon.Amber, modifier = Modifier.size(24.dp))
-            }
+            ArrowWithWord(Icons.AutoMirrored.Filled.ArrowBack, tr("Précédent"), "tuto_prev", back && ui.demo == null, actions.previous)
             Box(Modifier.weight(1f)) { primaryButton() }
-            IconButton(onClick = actions.next, enabled = ui.demo == null, modifier = Modifier.testTag("tuto_next")) {
-                Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = tr("Suivant"), tint = Neon.Amber, modifier = Modifier.size(24.dp))
-            }
+            ArrowWithWord(Icons.AutoMirrored.Filled.ArrowForward, tr("Suivant"), "tuto_next", ui.demo == null, actions.next)
         }
         return
     }

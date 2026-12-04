@@ -257,12 +257,24 @@ fun BenTestScreen(etat: Robot.Etat, granted: List<Triple<String, String, Boolean
                     ) { Text(if (n > 0) "Retester $n étape" + (if (n > 1) "s" else "") else "Coche au moins une étape") }
                     OutlinedButton(onClick = { liste = false }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("bentest_retest_retour")) { Text("Retour") }
                 } else if (etat.interrompu == null && etat.verdict == null) {
+                    // « Contrôler puis découvrir » (Benjamin, 2026-12-04): the checks not seen green, then only the never played.
+                    val ids = candidats.map { it.id }
+                    val feux = candidats.associate { it.id to it.feu }
+                    Text(
+                        "Contrôler puis découvrir : le robot rejoue d'abord les correctifs à contrôler, puis seulement les scénarios jamais joués, et laisse l'écran s'éteindre à la fin. Chargeur branché, volume à moitié.",
+                        color = Neon.TextSecondary,
+                    )
+                    Text(Retest.texteControler(ids, feux), color = Neon.TextSecondary, modifier = Modifier.testTag("bentest_controler_compte"))
+                    Button(
+                        onClick = { actions.startRetest(Retest.controlerPuisDecouvrir(ids, feux)) },
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("bentest_controler"),
+                    ) { Text("Contrôler puis découvrir") }
                     Text(
                         "Tout tester : environ 1 heure, sans rien toucher. Avant : chargeur branché, pièce calme, « Ne pas déranger » activé, volume à moitié. " +
                             "Le robot joue les 37 styles, fait 4 exports, mesure la latence, suit le Guide, tourne l'écran, puis laisse l'écran s'éteindre.",
                         color = Neon.TextSecondary,
                     )
-                    Button(onClick = actions.startTout, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("bentest_tout")) { Text("Tout tester") }
+                    OutlinedButton(onClick = actions.startTout, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("bentest_tout")) { Text("Tout tester") }
                     Text("Refaire les ratés : ${Scenarios.liste(Scenarios.RATES).size} scénarios ratés ou non mesurés la dernière fois. Son allumé, volume à moitié, sans couper ni quitter l'appli.", color = Neon.TextSecondary)
                     Button(onClick = actions.startRates, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("bentest_rates")) { Text("Refaire les ratés") }
                     Text("Partie 1 : ${Scenarios.liste(Scenarios.PARTIE_1).size} scénarios, environ ${Scenarios.liste(Scenarios.PARTIE_1).sumOf { it.estimeS } / 60} minutes. Le robot rejoue chaque correction depuis la v11 et remesure les trois échecs du rapport 0.22.1-7.", color = Neon.TextSecondary)

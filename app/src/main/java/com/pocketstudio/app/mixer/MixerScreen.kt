@@ -657,7 +657,8 @@ class HardLimiting {
 @Composable
 private fun MasterGain(db: Float, setDb: (Float) -> Unit) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text(tr("Volume général"), Modifier.weight(1f))
+        // REV-249: « Master-Lautstärke » at 200 % broke at its hyphen; it shrinks to one line instead.
+        com.pocketstudio.ui.WholeWordsText(tr("Volume général"), Modifier.weight(1f), maxLines = 1)
         Text(masterDbLabel(db), style = MonoStyle, color = Neon.Cyan)
     }
     ProSlider(

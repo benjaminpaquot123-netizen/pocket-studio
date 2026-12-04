@@ -1525,3 +1525,6 @@ internal fun restartsOnEdit(playing: SoundRef?, preparing: SoundRef?): Boolean =
 
 /** « 3 packs installés », singular for one. */
 internal fun packsInstalled(n: Int): String = trCount(n, "1 pack installé", "%d packs installés")
+
+/** The style the song is built from, as the assistant left it (REV-106). */
+internal fun songStyle(w: WizardUi, style: StarterWizard.Style): StarterWizard.Style = style

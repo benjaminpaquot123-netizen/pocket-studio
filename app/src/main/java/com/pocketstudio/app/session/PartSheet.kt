@@ -74,7 +74,6 @@ import com.pocketstudio.model.partEnergy
 import com.pocketstudio.model.partPlayedTimes
 import com.pocketstudio.model.partSteps
 import com.pocketstudio.model.sceneTitle
-import com.pocketstudio.model.songStepOf
 import com.pocketstudio.model.variationOfPart
 import com.pocketstudio.model.withEnding
 import com.pocketstudio.model.withPartBars
@@ -130,14 +129,13 @@ fun PartIntent.applyTo(p: Project, index: Int): Project = when (this) {
 }
 
 /**
- * Tour 12, pro seat: « Montée avant · 8 mes. » rises over 8 bars even when the song holds fewer
- * before the part: the bars missing are added first, a part playing the scene before again.
+ * « Montée avant · N mes. »: N bars of build-up are added just before the part, a part of their own playing the
+ * scene before again (lot L28, acidcore grave 2: only a curve over the bars already there said « Fait » with
+ * nothing new in the list), and the rise runs over them. Tour 12, pro seat: always the full N bars.
  */
 private fun Project.buildUpWithRoom(index: Int, bars: Int): Project {
-    if (index <= 0 || index !in song.indices) return buildUpBefore(index, bars)
-    val missing = bars - songStepOf(index) / stepsPerBar
-    if (missing <= 0 || song.size >= SongPart.MAX_PARTS) return buildUpBefore(index, bars)
-    val roomed = insertSongPart(index, song[index - 1].scene).withPartBars(index, missing)
+    if (index <= 0 || index !in song.indices || song.size >= SongPart.MAX_PARTS) return buildUpBefore(index, bars)
+    val roomed = insertSongPart(index, song[index - 1].scene).withPartBars(index, bars)
     if (roomed.song.size == song.size) return buildUpBefore(index, bars)
     val done = roomed.buildUpBefore(index + 1, bars)
     return if (done == roomed) this else done

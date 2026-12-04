@@ -87,6 +87,8 @@ class JniSignatureTest {
             val n = c[name]
             when {
                 n == null -> out += "$name: no C function"
+                n.params != k.params -> out += "$name: Kotlin ${k.params}, C ${n.params}"
+                n.ret != k.ret -> out += "$name: returns ${k.ret} in Kotlin, ${n.ret} in C"
             }
         }
         for (name in c.keys - kotlin.keys) out += "$name: C function without its Kotlin side"

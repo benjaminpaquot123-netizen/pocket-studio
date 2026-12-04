@@ -61,6 +61,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.pocketstudio.model.Project
+import com.pocketstudio.model.Scene
 import com.pocketstudio.model.SongPart
 import com.pocketstudio.model.buildUpBefore
 import com.pocketstudio.model.breakAfter
@@ -240,9 +241,21 @@ fun PartIntent.saidIn(before: Project?, index: Int, ui: PartSheetUi): String? = 
     // C1: at energy 2 a part that would go silent keeps a sound, and the sheet says so.
     this is PartIntent.Energy && before != null && applyTo(before, index) != before && before.energyKeepsASound(index, level) ->
         doneText(ui.title) + " " + tr("Un son reste pour qu'elle ne soit pas muette.")
+    // L28 (acidcore gêne 8): energy 4 that makes a « + » variant names it (a part of its own in the list).
+    this is PartIntent.Energy && before != null && before.energyVariantMade(applyTo(before, index)) != null ->
+        doneText(ui.title) + ". " + before.energyVariantMade(applyTo(before, index))!!
     before == null || applyTo(before, index) != before -> doneText(ui.title)
     this is PartIntent.Energy || this is PartIntent.Length || this is PartIntent.Bars || this == PartIntent.Double -> null
     else -> refusal()
+}
+
+/** « Partie « B · Drop 1 + » créée (copie de « A · Drop 1 »). » when [after] holds an energy variant [this] had not. */
+private fun Project.energyVariantMade(after: Project): String? {
+    val made = after.allScenes.indices.firstOrNull { i ->
+        after.allScenes[i].label.endsWith(Scene.ENERGY_SUFFIX) && allScenes.getOrNull(i)?.label != after.allScenes[i].label
+    } ?: return null
+    val base = after.song.firstOrNull { it.play[SongPart.DRUMS] == made }?.scene ?: return null
+    return tr("Partie « %1\$s » créée (copie de « %2\$s »).", after.sceneTitle(made), after.sceneTitle(base))
 }
 
 /**

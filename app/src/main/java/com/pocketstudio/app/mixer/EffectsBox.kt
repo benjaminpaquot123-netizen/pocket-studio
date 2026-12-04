@@ -213,9 +213,10 @@ fun InsertChain(ch: Int, inserts: List<Insert>, actions: MixerActions, alsoSet: 
                     removed = { if (open == i) open = -1 }, level = level,
                 )
             }
-            // « Joue dans »: only worth it with several scenes (song sections), or to say it plays nowhere.
+            // « Joue dans »: worth it with several scenes (song sections), to say it plays nowhere, or (LOT-COMPO-SORTIE-5)
+            // when the effect is kept to some parts already, so a one-part song still shows it and « Tout » undoes it.
             val nowhere = ins.scenes?.let { s -> s.isEmpty() || (labels.isNotEmpty() && s.none { it in scenes }) } == true
-            if (scenes.size > 1 || nowhere) PlaysIn(ch, i, ins, labels, scenes, nowhere, actions)
+            if (scenes.size > 1 || nowhere || ins.scenes != null) PlaysIn(ch, i, ins, labels, scenes, nowhere, actions)
             if (open == i) InsertEditor(ch, i, ins, actions)
         }
         if (scenes.size > 1 && used.isNotEmpty()) {
@@ -321,15 +322,19 @@ internal fun playsInLabels(p: com.pocketstudio.model.Project): List<String> {
 /** The scenes « Joue dans » offers, by index. */
 internal fun playsInShown(labels: List<String>): List<Int> = labels.indices.filter { labels[it] != OUT_OF_SONG }
 
-/** [Insert.scenesToggled] over the offered scenes only: all of them picked is « Tout ». */
-private fun Insert.scenesToggledAmong(scene: Int, shown: List<Int>): Set<Int>? {
+/**
+ * [Insert.scenesToggled] over the offered scenes only: all of them picked is « Tout ». LOT-COMPO-SORTIE-5: the parts out
+ * of the song ([OUT_OF_SONG], not offered) keep the effect, so a part played alone live sounds as it did.
+ */
+private fun Insert.scenesToggledAmong(scene: Int, shown: List<Int>, labels: List<String>): Set<Int>? {
     val now = scenes?.filter { it in shown }?.toSet()
     val next = when {
         now == null || now.isEmpty() -> setOf(scene)
         scene in now -> now - scene
         else -> now + scene
     }
-    return if (next.isEmpty() || shown.all { it in next }) null else next.sorted().toSet()
+    if (next.isEmpty() || shown.all { it in next }) return null
+    return (next + labels.indices.filter { labels[it] == OUT_OF_SONG }).sorted().toSet()
 }
 
 /** Around a chip's name: its padding, its light and the gap to it. */
@@ -368,7 +373,7 @@ private fun PlaysIn(ch: Int, slot: Int, ins: Insert, labels: List<String>, shown
             val letter = Scene.NAMES.getOrElse(i) { "?" }
             FilterChip(
                 selected = ins.scenes?.contains(i) == true,
-                onClick = { actions.setInsertScenes(ch, slot, ins.scenesToggledAmong(i, shown)) },
+                onClick = { actions.setInsertScenes(ch, slot, ins.scenesToggledAmong(i, shown, labels)) },
                 label = { Text(if (label.isBlank()) letter else "$letter · ${Scene.shownLabel(label)}", maxLines = 1, softWrap = false) },
                 colors = colours, modifier = Modifier.testTag("fx_scene_${ch}_${slot}_$i"),
             )

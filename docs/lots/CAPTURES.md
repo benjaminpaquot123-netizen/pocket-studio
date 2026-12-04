@@ -15,7 +15,7 @@ regardé en paires avant (git HEAD) / après (nouvel enregistrement), images ent
 | nav/rythme_empty_project, nav/alone_*, nav/sheet_*, nav/simple_mix* | 12 | rythme_empty_project | « Sauvegardé » affiché, noms des pads réduits pour tenir dans la case, « PAS : … » sur sa ligne ; lot cases entières au-dessus du panneau tuto (b6f35d51) |
 | partage/* | 8 | 130_loop_pro, 130_ready_song | « La suite », « Nom du morceau », message de fin qui dit le fichier et son dossier (C9, 5f5483cc), nom demandé (P-g12) |
 | padlive* (racine) | 12 | padlive_small | étoile → « Défi » avec libellé ; petites retouches de la grille |
-| scale130/* | 60+ | fr_learn_midi_hint, nl_learn_midi_panel | même cause que les écrans d'origine (barre, guide, tuto) ; mise en page à 130 % |
+| scale130/* (lots 1-2) | ~60 | fr_learn_midi_hint, nl_learn_midi_panel | même cause que les écrans d'origine (barre, guide, tuto) ; mise en page à 130 % |
 | tour10/mix_pro_360_200_fr | 1 | elle-même | ligne Guide sur une seule ligne (« Guide · Ajoute … ») au lieu de deux |
 | i18n/* | 25 | hi_rhythm, hi_session, ar_session, ja_welcome, nl_rhythm | réorganisation de l'écran session (parties repliées, lot cm), « Alle pads » sur sa ligne, flèche de défilement des puces ; textes dans la bonne langue |
 | tablet8/* | 41 | live_grid, projects, top_bar | barre du haut étroite : le dossier seul, sans nom (voulu, Tour11TopBarNameTest « A bar too narrow shows the folder alone ») ; puces « Pistes » ; reste au pixel près |
@@ -52,3 +52,35 @@ regardé en paires avant (git HEAD) / après (nouvel enregistrement), images ent
 |---|---|
 | scale130/fr_song_chords_strip.png | Le test (WriteScreenshotTest.songChordsStrip) montre « la carte du morceau avec « Accords du morceau » sous son horloge ». Après : ni « Accords du morceau », ni « 20 mesures · 0:39 » ; seules les parties A/B/C. Le bandeau, sujet de la capture, est sorti de l'écran : la tablette (tablet/song_chords_strip) montre que l'horloge et le bandeau sont passés sous la liste des parties ; à 130 % sur téléphone, ils tombent hors de la vue capturée. (La version nl l'avait déjà perdu avant ce lot.) |
 | tour10-L4/f105_tuto_200.png | Tour10CoquilleTopBarTest à 200 % : le sujet est l'indicateur du haut (« Partie … mes. … »). Après : le panneau Guide ouvert prend tout l'écran, la barre du haut et l'indicateur sont hors écran ; on ne voit qu'un « Guide » et un grand vide au-dessus des onglets. (Le test passe, l'indicateur existe hors de la vue.) |
+| nav/land_guide_plan.png | Relecture neuve : la nouvelle flèche de défilement des puces recouvre la fin de « Boucle » (« Boucl› »). Chevauchement : version d'avant gardée. |
+| nav/rhythm_scrolled_under_part.png | Relecture neuve : « Tous les pads » sur sa ligne pousse la rangée « Décalage / Effacer » à moitié sous la barre Guide (entière avant). Élément à demi caché : version d'avant gardée. |
+
+Changements vus à la relecture, sans cause écrite plus haut (pas suspects, enregistrés) :
+tablet/land_nav_guide_ready (piste « Piano » devenue « Stabs », lignes « Filtre Coupure » / « Coupure ») ;
+nav/sons_synth_take (« mes. 1/4 » → « en boucle 1/4 ») ; tablet/nav_launch (couleurs des cartes Remix et Défis).
+Cause probable : lots déjà entrés dans l'intégration (contenu de démo, barre « mes. », couleurs) ; à confirmer par le tri.
+
+## K4 : orphelines
+
+0. Le réenregistrement a réécrit les 983 PNG de app/screenshots (date de modification de chacun
+postérieure au début du lot 1) : chaque PNG est produit par un test. Rien supprimé.
+
+## K1 / K5 : 2e passage (compareRoborazziDebug, 6 lots de la CI)
+
+Lot 1 : 0 différente. Lot 2 : 3 (instables). Lot 3 : 1 (SUSPECT). Lot 4 : 1 (SUSPECT). Lot 5 : 0. Lot 6 : 0.
+Plus les 2 SUSPECT de la relecture, gardés à l'ancienne version (différeront aussi).
+Hors app/screenshots : 13 « ajoutées » en lots 3 et 5 (app/build/outputs/roborazzi/tour9-L4/*, tour9-L15/*),
+et en CI les app/build/l5b-captures/f0xx_* : ces tests écrivent sous build/, elles reviennent « ajoutées » à
+chaque CI neuve ; impossible à régler dans les fichiers de ce lot (il faudrait changer les tests).
+
+### Instables
+
+| Capture | Ce qui bouge |
+|---|---|
+| tour9_l6_360dp_scene_menu_rename.png, tour9_l6_360dp_200pc_ar_scene_menu_rename.png, tour9_l6_411dp_scene_menu_rename.png | le bouton « + A » : effet d'appui pris à un instant différent (0,0004 à 0,0015 %) |
+| tour7/guide2_guide_pro_130.png, guide2_plus_pro_100.png, guide2_plus_pro_130.png | écrites directement par Tour7Guide2LookTest à chaque passage : tête de lecture déplacée d'un pixel, fond de l'onglet Mix ; version enregistrée gardée |
+
+## Bilan
+
+Enregistrées : 523. SUSPECT : 4. Instables : 6. Orphelines : 0.
+Relecture neuve (sous-agent, 20 paires) : OK, ses 2 remarques de chevauchement passées en SUSPECT ci-dessus.

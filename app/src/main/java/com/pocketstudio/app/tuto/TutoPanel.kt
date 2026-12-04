@@ -252,6 +252,9 @@ object TutoHints {
      * page under it) has settled, [TutoRefocusAfterFold] asks the roll for the dotted notes again ([focus]).
      */
     var refocusAfterFold by mutableStateOf(false)
+    /** Tour 14, N34: the step shown asks for an effect on the master (check "master"): the Mix's « Sortie générale »
+     * unfolds its « Effets », where it is added (« Y aller » rang the card, its fold stayed shut under it). */
+    var masterEffects by mutableStateOf(false)
     /** The panel's top when [armRefocus] armed [refocusAfterFold] (NaN: armed without it, waits for a move). */
     var refocusFrom = Float.NaN
 

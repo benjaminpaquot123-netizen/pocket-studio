@@ -11,9 +11,22 @@ if(NOT EXISTS ${OPEN303_ROOT}/rosic_MipMappedWaveTable.cpp)
     get_filename_component(_ps_repo ${CMAKE_CURRENT_LIST_DIR}/../.. ABSOLUTE)
     find_package(Git QUIET)
     if(GIT_FOUND AND EXISTS ${_ps_repo}/.gitmodules)
-        message(STATUS "Engine submodules missing: git submodule update --init --depth=1 -- engine/third_party")
-        execute_process(COMMAND ${GIT_EXECUTABLE} submodule update --init --depth=1 -- engine/third_party
-                        WORKING_DIRECTORY ${_ps_repo} RESULT_VARIABLE _ps_sub_rc)
+        # Gradle configures every ABI at once: one fetch at a time (a lock in the git dir, never committed),
+        # and the ones that waited find the sources there and skip it.
+        execute_process(COMMAND ${GIT_EXECUTABLE} rev-parse --absolute-git-dir WORKING_DIRECTORY ${_ps_repo}
+                        OUTPUT_VARIABLE _ps_git_dir OUTPUT_STRIP_TRAILING_WHITESPACE RESULT_VARIABLE _ps_git_rc)
+        if(NOT _ps_git_rc EQUAL 0 OR _ps_git_dir STREQUAL "")
+            set(_ps_git_dir ${CMAKE_BINARY_DIR})
+        endif()
+        file(LOCK ${_ps_git_dir}/ps-engine-submodules.lock GUARD FILE TIMEOUT 900 RESULT_VARIABLE _ps_lock_rc)
+        if(NOT EXISTS ${OPEN303_ROOT}/rosic_MipMappedWaveTable.cpp)
+            message(STATUS "Engine submodules missing: git submodule update --init --depth=1 -- engine/third_party")
+            execute_process(COMMAND ${GIT_EXECUTABLE} submodule update --init --depth=1 -- engine/third_party
+                            WORKING_DIRECTORY ${_ps_repo} RESULT_VARIABLE _ps_sub_rc)
+        endif()
+        if(_ps_lock_rc EQUAL 0)
+            file(LOCK ${_ps_git_dir}/ps-engine-submodules.lock RELEASE)
+        endif()
     endif()
     if(NOT EXISTS ${OPEN303_ROOT}/rosic_MipMappedWaveTable.cpp)
         message(FATAL_ERROR "Open303 sources missing (${OPEN303_ROOT}): run "

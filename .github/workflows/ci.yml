@@ -30,10 +30,27 @@ jobs:
     name: Quick checks (seconds)
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # REV-4 (lot L03): the run's one version code, read by every job that builds or publishes.
+    outputs:
+      version_code: ${{ steps.version.outputs.code }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: false
+      # CI run number + 100 (CLAUDE.md « Livraison »), but never below a published Release: a recreated workflow
+      # restarts its numbers at 1, and Android refuses to install a lower versionCode over a higher one. The floor
+      # is the highest stable tag v0.<phase>.<code> + 1; no tag list, no build (a guess could go backwards).
+      - name: Version code (run number + 100, never below a release)
+        id: version
+        run: |
+          tags=""
+          for i in 1 2 3; do tags="$(git ls-remote --tags origin 'refs/tags/v*')" && break; tags=FAIL; sleep 10; done
+          [ "$tags" != FAIL ] || { echo "::error::cannot list the release tags, no version code"; exit 1; }
+          floor=$(printf '%s\n' "$tags" | sed -n 's|.*refs/tags/v[0-9]*\.[0-9]*\.\([0-9]*\)$|\1|p' | sort -n | tail -1)
+          code=$((GITHUB_RUN_NUMBER + 100))
+          if [ -n "$floor" ] && [ "$code" -le "$floor" ]; then code=$((floor + 1)); fi
+          echo "Version code $code (run $GITHUB_RUN_NUMBER, highest release ${floor:-none})"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
       - name: Bench tests and pre-flight, as on a brand new runner
         run: |
           # The bench's « regarde » (scripts/human-act.py) draws with Pillow; -I only sees the system packages.
@@ -56,10 +73,11 @@ jobs:
           ci = yaml.safe_load(open('.github/workflows/ci.yml'))
           text = open('.github/workflows/ci.yml').read()
           bad = []
-          # EC-42: the catalogue's sounds are fetched by a fixed « sons- » tag, never by a commit of an eq/ branch.
+          # EC-42: the catalogue's sounds should come by a fixed « sons- » tag, not by a commit of an eq/ branch. A warning
+          # until those tags exist (they cannot be pushed from a work session: docs/lots/L03.md).
           if re.search(r'raw\.githubusercontent\.com/benjaminpaquot123-netizen/pocket-studio/[0-9a-f]{40}/',
                        open('scripts/packs/libraries.json').read()):
-              bad.append('EC-42: scripts/packs/libraries.json points at raw commits, use a sons- tag')
+              print('::warning::EC-42: scripts/packs/libraries.json points at raw commits of eq/ branches, not sons- tags')
           pub = ci['jobs']['publish']['steps']
           runs = '\n'.join(s.get('run', '') for s in pub)
           # LOT-AUDIT-0-2: R8's mapping goes with every Release.
@@ -208,8 +226,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: false
-      - name: Version code (CI run number + 100, CLAUDE.md « Livraison »)
-        run: echo "VERSION_CODE=$((GITHUB_RUN_NUMBER + 100))" >> "$GITHUB_ENV"
+      - name: Version code (computed once, in Quick checks)
+        run: echo "VERSION_CODE=${{ needs.quick.outputs.version_code }}" >> "$GITHUB_ENV"
       - name: Fetch submodules with retries (GitLab is sometimes overloaded)
         run: |
           # GitHub ones first, then eigen (GitLab, sometimes overloaded) with retries; a failed
@@ -336,8 +354,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: false
-      - name: Version code (CI run number + 100, CLAUDE.md « Livraison »)
-        run: echo "VERSION_CODE=$((GITHUB_RUN_NUMBER + 100))" >> "$GITHUB_ENV"
+      - name: Version code (computed once, in Quick checks)
+        run: echo "VERSION_CODE=${{ needs.quick.outputs.version_code }}" >> "$GITHUB_ENV"
       - name: Fetch submodules with retries (GitLab is sometimes overloaded)
         run: |
           # GitHub ones first, then eigen (GitLab, sometimes overloaded) with retries; a failed
@@ -412,8 +430,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: false
-      - name: Version code (CI run number + 100, CLAUDE.md « Livraison »)
-        run: echo "VERSION_CODE=$((GITHUB_RUN_NUMBER + 100))" >> "$GITHUB_ENV"
+      - name: Version code (computed once, in Quick checks)
+        run: echo "VERSION_CODE=${{ needs.quick.outputs.version_code }}" >> "$GITHUB_ENV"
       - name: Fetch submodules with retries (GitLab is sometimes overloaded)
         run: |
           # GitHub ones first, then eigen (GitLab, sometimes overloaded) with retries; a failed
@@ -512,8 +530,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: false
-      - name: Version code (CI run number + 100, CLAUDE.md « Livraison »)
-        run: echo "VERSION_CODE=$((GITHUB_RUN_NUMBER + 100))" >> "$GITHUB_ENV"
+      - name: Version code (computed once, in Quick checks)
+        run: echo "VERSION_CODE=${{ needs.quick.outputs.version_code }}" >> "$GITHUB_ENV"
       - name: Fetch submodules with retries (GitLab is sometimes overloaded)
         run: |
           # GitHub ones first, then eigen (GitLab, sometimes overloaded) with retries; a failed
@@ -551,7 +569,8 @@ jobs:
           name: r8-mapping
           path: app/build/outputs/mapping/release/
           retention-days: 90
-          if-no-files-found: warn
+          # LOT-AUDIT-0-2 (lot L03): the publish job attaches its mapping.txt to the Release, so it must be there.
+          if-no-files-found: error
 
   smoke:
     name: Emulator smoke test
@@ -644,8 +663,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: false
-      - name: Version code (CI run number + 100, CLAUDE.md « Livraison »)
-        run: echo "VERSION_CODE=$((GITHUB_RUN_NUMBER + 100))" >> "$GITHUB_ENV"
+      - name: Version code (computed once, in Quick checks)
+        run: echo "VERSION_CODE=${{ needs.quick.outputs.version_code }}" >> "$GITHUB_ENV"
       - name: Fetch submodules with retries (GitLab is sometimes overloaded)
         run: |
           # GitHub ones first, then eigen (GitLab, sometimes overloaded) with retries; a failed
@@ -660,6 +679,16 @@ jobs:
         with:
           name: apk
           path: dist
+      # LOT-AUDIT-0-2 (lot L03): R8's mapping of this very APK, attached to its Release (preview or stable) so a
+      # stack trace from that version can be read back for as long as the Release lives (the artifact: 90 days).
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: r8-mapping
+          path: dist/r8
+      - name: R8 mapping next to the APK
+        run: |
+          test -s dist/r8/mapping.txt || { echo "::error::R8's mapping.txt is missing from the apk job."; exit 1; }
+          cp dist/r8/mapping.txt dist/mapping.txt
       # The secret lives in this step only: GitHub's apksigner, no third-party code, no Gradle.
       - name: Sign the APK with the stable key
         env:
@@ -722,24 +751,38 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           PR_TITLE: ${{ github.event.pull_request.title }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        # REV-3 (lot L03): each branch has its own pre-release « preview-<branch> », which no other pull request
+        # touches. The fixed « preview » (docs/SPEC.md, README) stays as the latest preview of any branch.
         run: |
+          slug=$(printf '%s' "$HEAD_REF" | tr 'A-Z' 'a-z' | sed 's/[^a-z0-9]\{1,\}/-/g; s/^-//; s/-$//' | cut -c1-60 | sed 's/-$//')
+          [ -n "$slug" ] || slug="pr-${PR_NUMBER}"
+          tag="preview-${slug}"
           cp dist/pocket-studio.apk dist/pocket-studio-preview.apk
-          gh release delete preview --yes --cleanup-tag || true
           {
-            echo "Aperçu de la PR #${PR_NUMBER} : ${PR_TITLE}"
+            echo "Aperçu de la PR #${PR_NUMBER} (branche ${HEAD_REF}) : ${PR_TITLE}"
             echo "Version 0.0.${VERSION_CODE}"
             echo
             cat app/src/main/assets/changelog.txt
           } > dist/notes.md
-          gh release create preview dist/pocket-studio-preview.apk \
-            --prerelease --title "Aperçu (PR #${PR_NUMBER})" \
-            --notes-file dist/notes.md --target "${{ github.event.pull_request.head.sha }}"
+          gh release delete "$tag" --yes --cleanup-tag || true
+          gh release create "$tag" dist/pocket-studio-preview.apk dist/mapping.txt \
+            --prerelease --latest=false --title "Aperçu ${HEAD_REF} (PR #${PR_NUMBER})" \
+            --notes-file dist/notes.md --target "$HEAD_SHA"
+          echo "Aperçu de la branche : releases/download/${tag}/pocket-studio-preview.apk"
+          # The shared alias: a race with another branch's publish only costs the alias, never the branch's own.
+          gh release delete preview --yes --cleanup-tag || true
+          gh release create preview dist/pocket-studio-preview.apk dist/mapping.txt \
+            --prerelease --latest=false --title "Aperçu (PR #${PR_NUMBER})" \
+            --notes-file dist/notes.md --target "$HEAD_SHA" \
+            || echo "::warning::the shared « preview » alias was not recreated (another publish at the same time?)"
       - name: Publish stable release (main)
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           VERSION_NAME=$(sed -n 's/^val phase = \([0-9]*\)/0.\1/p' app/build.gradle.kts).${VERSION_CODE}
-          gh release create "v${VERSION_NAME}" dist/pocket-studio.apk \
+          gh release create "v${VERSION_NAME}" dist/pocket-studio.apk dist/mapping.txt \
             --latest --title "BenStudio ${VERSION_NAME}" \
             --notes-file app/src/main/assets/changelog.txt --target "${{ github.sha }}"

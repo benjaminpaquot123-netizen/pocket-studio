@@ -35,7 +35,7 @@ import org.robolectric.annotation.GraphicsMode
 /**
  * Tour 9, lot L5b: the tuto's panel on a 360 dp phone, at 100 and 130 % font, on a step (or a chapter title)
  * whose words the lot changed, in the language of the finding. The step is found by the new words, so the test
- * also proves the panel shows them. Images: app/build/l5b-captures/<case>_<font>.png.
+ * also proves the panel shows them. Images: app/screenshots/tour9-L5b/<case>_<font>.png (lot CAPTURES-SUITE, B1).
  */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -84,7 +84,7 @@ class Tour9L5bTutoCapturesTest(private val name: String, private val lang: Strin
             }
         }
         compose.waitForIdle()
-        compose.onRoot().captureRoboImage("build/l5b-captures/${name}_$font.png")
+        compose.onRoot().captureRoboImage("screenshots/tour9-L5b/${name}_$font.png")
     }
 
     /**

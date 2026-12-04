@@ -58,7 +58,7 @@ class Tour9L4CapturesTest {
             }
         }
         compose.waitForIdle()
-        compose.onRoot().captureRoboImage("build/outputs/roborazzi/tour9-L4/$name.png")
+        compose.onRoot().captureRoboImage("screenshots/tour9-L4/$name.png")
     }
 
     /**

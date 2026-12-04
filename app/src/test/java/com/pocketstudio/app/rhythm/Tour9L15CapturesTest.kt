@@ -52,7 +52,7 @@ class Tour9L15CapturesTest {
             }
         }
         compose.waitForIdle()
-        compose.onRoot().captureRoboImage("build/outputs/roborazzi/tour9-L15/$name.png")
+        compose.onRoot().captureRoboImage("screenshots/tour9-L15/$name.png")
     }
 
     private fun line(name: String, fontScale: Float, here: Int, elsewhere: Pair<Int, Int>?, toPad: Pair<String, () -> Unit>? = null) {
@@ -68,7 +68,7 @@ class Tour9L15CapturesTest {
             }
         }
         compose.waitForIdle()
-        compose.onRoot().captureRoboImage("build/outputs/roborazzi/tour9-L15/$name.png")
+        compose.onRoot().captureRoboImage("screenshots/tour9-L15/$name.png")
     }
 
     /**
@@ -98,7 +98,7 @@ class Tour9L15CapturesTest {
             }
         }
         compose.waitForIdle()
-        compose.onNodeWithTag(SWING_SPOT).performScrollTo().captureRoboImage("build/outputs/roborazzi/tour9-L15/$name.png")
+        compose.onNodeWithTag(SWING_SPOT).performScrollTo().captureRoboImage("screenshots/tour9-L15/$name.png")
     }
 
     @Test fun swingAt100() = swing("swing_100", 1f)

@@ -20,7 +20,10 @@ object Progression {
         val fini: Boolean,
         /** « Partie k sur n finie » when the run stands at the end of a part, else null. */
         val partieFinie: String? = null,
-    )
+    ) {
+        /** « partiel : 83 sur 240 » for a report sent before the run's end, null once it is over. */
+        fun partiel(): String? = if (fini) null else "partiel : $joues sur $total"
+    }
 
     private val FINS = setOf(Carnet.REUSSI, Carnet.ECHEC, Carnet.PLANTAGE)
 
@@ -38,6 +41,16 @@ object Progression {
             total = etapes.size,
             joues = ids.count { it in ended },
             fini = lines.any { it.kind == Carnet.FINI },
+            partieFinie = partieFinie(lines),
         )
+    }
+
+    /** « Partie k sur n finie » when the last part line is its end, nothing begun since and the run not over. */
+    private fun partieFinie(lines: List<Carnet.Ligne>): String? {
+        if (lines.any { it.kind == Carnet.FINI }) return null
+        val i = lines.indexOfLast { it.kind == Carnet.PARTIE }
+        if (i < 0 || lines.drop(i + 1).any { it.kind == Carnet.DEBUT }) return null
+        val (k, n) = lines[i].text.removePrefix("fin ").split('/').takeIf { lines[i].text.startsWith("fin ") && it.size == 2 } ?: return null
+        return "Partie $k sur $n finie"
     }
 }

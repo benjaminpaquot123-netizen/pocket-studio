@@ -60,7 +60,14 @@ object Robot {
         /** « Test [numero] sur [total] » while the robot works (0 when no run is counted). */
         val numero: Int = 0,
         val total: Int = 0,
+        /** « Partie 2 sur 8 finie » between two parts of a long run (V3). */
+        val partieFinie: String? = null,
+        /** Tests of the run already played (kept across updates, V1). */
+        val joues: Int = 0,
     )
+
+    /** A long run (« Contrôler puis découvrir », « Tout tester ») is played in parts of this many tests (V3). */
+    const val PARTIE = 30
 
     /** The essai éclair (T0) and « Tout tester » (T1, niveau 1). */
     const val ECLAIR = "eclair"
@@ -161,14 +168,19 @@ object Robot {
         val steps = etapes(context, passage)
         val point = Progression.de(lines, steps)
         val finished = point.fini
-        _etat.value = Etat(
-            // The last test begun and never ended, the only one the run can have stopped in (V4).
-            interrompu = if (!finished) point.label else null,
-            verdict = if (finished) verdict(lines, steps, passage) else null,
-            passage = passage,
-            extraits = nExtraits(context),
-        )
+        _etat.value = etatDe(point, lines, steps, passage, nExtraits(context))
     }
+
+    /** The home's state from the logbook: a run over, a part over, or a run stopped in a test. */
+    private fun etatDe(point: Progression.Point, lines: List<Carnet.Ligne>, steps: List<Etape>, passage: String, extraits: Int) = Etat(
+        // The last test begun and never ended, the only one the run can have stopped in (V4).
+        interrompu = if (!point.fini && point.partieFinie == null) point.label else null,
+        verdict = if (point.fini) verdict(lines, steps, passage) else null,
+        passage = passage,
+        extraits = extraits,
+        partieFinie = point.partieFinie,
+        joues = point.joues,
+    )
 
     /** Starts (or picks up, [passage] null) the essai éclair or « Tout tester ». */
     fun start(app: Application, passage: String? = null, retest: Set<String>? = null, paquet: String? = null) {
@@ -213,7 +225,7 @@ object Robot {
             val steps = subset(all, which, retest(app))
             // A scenario the app died in: its clues (the ones taken as it died, else the screen now).
             val clues = if (which == SCENARIOS) Scenarios(Journey(driver), NativeSonde, appli, c, shots, ecran = driver::ecran, saisir = driver::saisir, regler = driver::regler, paquet = paquet(app), enHaut = driver::enHaut, texte = driver::texte, taillePolice = driver::taillePolice) else null
-            val passage = Passage(c, steps, crashText = { CrashReporter.pendingCrash() }, onCrash = { clues?.apresPlantage(it) }, compteur = true)
+            val passage = Passage(c, steps, crashText = { CrashReporter.pendingCrash() }, onCrash = { clues?.apresPlantage(it) }, compteur = true, partie = if (which == TOUT) PARTIE else 0)
             Garde.installer(app, shots)
             runCatching {
                 passage.run { e ->
@@ -233,7 +245,8 @@ object Robot {
                 val f = derniereFile(app)
                 Retest.ecrire(f, Retest.fusion(Retest.lire(f), Rapport.feux(c.lines(), passage.etapes)))
             }
-            _etat.value = Etat(verdict = verdict(c.lines(), passage.etapes, which), passage = which, extraits = nExtraits(app))
+            val lines = c.lines()
+            _etat.value = etatDe(Progression.de(lines, passage.etapes), lines, passage.etapes, which, nExtraits(app))
             bringBack(app)
         }
     }
@@ -319,7 +332,8 @@ object Robot {
         val lines = runCatching { c.lines() }.getOrDefault(emptyList())
         val passage = passage(context)
         val steps = runCatching { etapes(context, passage) }.getOrDefault(emptyList())
-        val about = about(context)
+        // V2: a report sent before the run's end says how far it went.
+        val about = about(context) + listOfNotNull(Progression.de(lines, steps).partiel()?.let { "Rapport" to it })
         val texts = buildList {
             // Always sendable: a part that cannot be written says so, the others go.
             fun part(name: String, text: () -> String?) = runCatching(text).fold({ t -> t?.let { add(name to it) } }, { add(name to "illisible : $it") })

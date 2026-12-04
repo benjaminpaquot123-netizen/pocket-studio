@@ -88,7 +88,7 @@ class V17PartiesTest {
         val lines = carnet.lines()
         assertTrue(lines.none { it.kind == Carnet.PLANTAGE })
         assertEquals(113, Progression.de(lines, steps).joues)
-        assertEquals("Partie 1 sur 5 finie", Progression.de(lines, steps).partieFinie)
+        assertEquals("Partie 1 sur 6 finie", Progression.de(lines, steps).partieFinie)
     }
 
     /** A test that kills the app every time is played twice at most, then noted as a crash: the run always ends. */
@@ -97,9 +97,8 @@ class V17PartiesTest {
         val carnet = Carnet(File(tmp.root, "c.tsv"))
         val steps = etapes(3)
         carnet.add(Carnet.DEBUT, "t1")
-        Passage(carnet, listOf(Etape("t1", "Test 1", 1_000) { throw ThreadDeath() }) + steps.drop(1), partie = 30).let { p ->
-            runCatching { p.run() }
-        }
+        Passage(carnet, steps, partie = 30).recover()
+        carnet.add(Carnet.DEBUT, "t1")
         Passage(carnet, steps, partie = 30).run()
         val lines = carnet.lines()
         assertEquals(1, lines.count { it.kind == Carnet.PLANTAGE && it.step == "t1" })

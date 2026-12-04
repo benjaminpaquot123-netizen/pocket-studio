@@ -397,8 +397,11 @@ class GuideViewModel(
             val out = if (now === before) worked else transform(now)
             out.problem?.let { _notices.tryEmit(it) }
             if (out.project == now) return@launch
-            session.edit(tag = GuideEdit(cardId, what)) { cur -> if (cur === now) out.project else cur }
-            if (session.project.value !== now) onEdited(now)
+            var applied = false
+            session.edit(tag = GuideEdit(cardId, what)) { cur -> if (cur === now) out.project.also { applied = true } else cur }
+            // L24, REV-228: overtaken by another change (the edit's own beforeChange included), nothing went in: nothing said.
+            if (!applied || session.project.value === now) return@launch
+            onEdited(now)
             done?.let(said)
             edits++
             after?.invoke()

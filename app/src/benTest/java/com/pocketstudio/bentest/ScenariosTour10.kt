@@ -125,6 +125,23 @@ class ScenariosTour10(
                         if (attendre(attenteMs) { ecran().none { re.containsMatchIn(it) } }) vu += "$arg absent"
                         else throw Rouge("encore à l'écran : ${ecran().filter { re.containsMatchIn(it) }.take(5)}")
                     }
+                    "seules" -> {
+                        // Exactly these entries: each one without « ? » is there, nothing else of the page's is.
+                        val voulues = arg.split(',').map { it.trim() }.filter { it.isNotEmpty() }
+                        val permises = voulues.map { it.removeSuffix("?") }.toSet()
+                        val requises = voulues.filterNot { it.endsWith("?") }
+                        val entree = Regex("^(tool_|plus_).+")
+                        var manque: List<String> = requises
+                        var deTrop: List<String> = emptyList()
+                        val juste = attendre(attenteMs) {
+                            val vues = ecran().filter { entree.matches(it) && it !in PLUS_BOUTONS }.toSet()
+                            manque = requises.filter { it !in vues }
+                            deTrop = vues.filter { it !in permises }.sorted()
+                            manque.isEmpty() && deTrop.isEmpty()
+                        }
+                        if (!juste) throw Rouge(listOfNotNull(manque.takeIf { it.isNotEmpty() }?.let { "absentes : ${it.joinToString(",")}" }, deTrop.takeIf { it.isNotEmpty() }?.let { "en trop : ${it.joinToString(",")}" }).joinToString(" ; "))
+                        vu += "${requises.size} tuiles attendues, aucune en trop"
+                    }
                     "memo" -> memo = texte(arg) ?: throw Gris("« $arg » sans texte")
                     "change" -> if (attendre(attenteMs) { texte(arg) != memo }) vu += "$arg : $memo → ${texte(arg)}" else throw Rouge("« $arg » reste à « $memo »")
                     "egal" -> if (attendre(attenteMs) { texte(arg) == memo }) vu += "$arg revient à « $memo »" else throw Rouge("« $arg » à « ${texte(arg)} » au lieu de « $memo »")
@@ -240,7 +257,7 @@ class ScenariosTour10(
         val OPS = setOf(
             "grand", "tablette", "fr", "studio", "choix", "simple", "tap", "tapsi", "unde", "pause", "paysage", "debout", "retour",
             "jouer", "arreter", "jouerarreter", "charge", "propre", "sonne", "arret", "tampon0", "tampon", "scen", "cretes",
-            "vu", "pasvu", "vuexp", "pasvuexp", "memo", "change", "egal", "sansmots",
+            "vu", "pasvu", "vuexp", "pasvuexp", "seules", "memo", "change", "egal", "sansmots",
         )
 
         private fun ctrl(code: String, suffixe: String, label: String, oracle: String, estimeS: Int, recette: String) = Scenario(
@@ -260,6 +277,15 @@ class ScenariosTour10(
         private const val PLUS = "unde=tab_Plus,top_more,thumb_more"
         private const val PARTAGER = "unde=top_share,thumb_share"
         private const val AIDE = "studio;$PLUS;tap=tool_Aide;vu=help_page"
+
+        /**
+         * RV-MISC23 (the chef's call: G15 kept, Recette stays in Simple): the tiles of Simple's Plus page, as
+         * AppSpaces.simplePlusEntries makes them (private to the app: kept in step by hand); « ? »: shown only when offered.
+         */
+        const val SIMPLE_PLUS = "plus_home?,plus_projects,plus_files?,plus_voice,plus_library,plus_mine,plus_remix,tool_Aide,tool_Reglages,plus_mode,plus_live,plus_bug?,tool_Recette"
+
+        /** The Plus page's own buttons, not entries. */
+        private val PLUS_BOUTONS = setOf("plus_back", "plus_leave")
         private const val ANGLAIS = "Solo on|\\bMute\\b|\\bUndo\\b|\\bRedo\\b"
 
         /** One check per fix (the acceptance sentence is its oracle). */
@@ -271,7 +297,7 @@ class ScenariosTour10(
         } + listOf(
             ctrl("T10-PAD6", "", "le pad 6 s'entend", "Dans le Live, le pad 6 s'entend aussi fort que ses voisins.", 30, "cretes=3,4,5"),
             ctrl("F131", "", "Retour ferme la feuille d'abord", "Retour ferme d'abord la feuille ouverte ; il ne sort du projet qu'en dernier.", 15, "studio;tap=top_tempo;vu=tempo_sheet;retour;pasvu=tempo_sheet;$STUDIO_ONGLETS"),
-            ctrl("MISC-23", "", "pas de Recette en Simple", "En mode Simple, Plus ne montre pas la tuile Recette.", 20, "simple;$PLUS;vuexp=^(tool_|plus_).+;pasvu=tool_Recette"),
+            ctrl("MISC-23", "", "Plus en Simple : ses seules tuiles", "En mode Simple, Plus montre ses tuiles à lui, Recette comprise, et aucune du mode Pro.", 20, "simple;$PLUS;seules=$SIMPLE_PLUS"),
             ctrl("mo26", "", "pas de Hz ni dB en Simple", "En mode Simple, je ne lis ni Hz, ni dB, ni « mes. », ni « Acid 303 ».", 20, "fr;simple;sansmots=\\b(Hz|dB)\\b|mes\\.|Acid 303;tapsi=tab_simple_Mix;sansmots=\\b(Hz|dB)\\b|mes\\.|Acid 303"),
             ctrl("mo9", "", "aucun mot anglais", "Je ne lis aucun mot anglais dans l'appli en français (Solo on, Mute…).", 20, "fr;studio;sansmots=$ANGLAIS;tap=tab_Mix;sansmots=$ANGLAIS"),
             ctrl("mo4", "", "« morceau », pas « projet »", "Je ne lis jamais « projet » pour mon morceau (sauf « Mes projets »).", 20, "fr;studio;tap=top_projects;vu=projects;sansmots=(?i)(?<!mes )\\bprojets?\\b(?! \\(\\.zip\\)| pour l)"),

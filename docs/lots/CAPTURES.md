@@ -89,7 +89,7 @@ Relecture neuve (sous-agent, 20 paires) : OK, ses 2 remarques de chevauchement p
 
 | Défaut | État | Ce qui a changé |
 |---|---|---|
-| S1 | fait | Structure (Mode simple) : la pendule du morceau et la bande des accords passent au-dessus des parties ; des parties aux mêmes accords tiennent sur une seule ligne (`sameChordsTogether`, SessionScreen.kt). Test : WriteScreenshotTest. |
+| S1 | fait | Structure (Mode simple) : la pendule du morceau et la bande des accords passent au-dessus des parties ; des parties aux mêmes accords tiennent sur une seule ligne (`sameChordsTogether`, SessionScreen.kt). Test : WriteScreenshotTest.songChordsStrip (les vérifications vivent dans la capture déjà recensée). |
 | S2 | bloqué | Cause dans `ui/Spaces.kt` (hors liste) : à 200 %, chaque onglet a moins de 52 dp, `CompactBarItem` garde `fillMaxHeight()` dans la NavigationBar, la barre d'onglets s'étire (684 px sur 780) et recouvre la barre du haut. Appelé depuis AppRoot.kt (bottomBar). |
 | S3 | bloqué | Le fondu qui mange « Boucle » vient de `Modifier.fadingHorizontalScroll()` (ui-components FadingScroll.kt) posé dans `session/TimelineScreen.kt` (TimelineTools) ; GuideNav.kt n'y est pour rien. Deux fichiers hors liste. |
 | S4 | fait | Carte des pas : « Tous les pads » reste à côté d'un en-tête de deux lignes entières (aucun mot coupé), au lieu de prendre une ligne à lui ; la carte ne grandit plus et « Décalage / Effacer » reste entier au-dessus de la barre Guide (RhythmScreen.kt, `HeadBesideChip`). À 200 % sur 360 dp, l'en-tête ne tient pas : la puce reste dessous, comme au tour 9. Test : Tour9L4CapturesTest.allPadsStaysBesideATwoLineHead ; capture nav/rhythm_scrolled_under_part. |

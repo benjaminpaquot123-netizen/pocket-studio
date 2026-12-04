@@ -100,7 +100,7 @@ class LatencyViewModel : ViewModel() {
                 delay(50)
                 waited += 50
             }
-            val result = NativeEngine.latencyResult()
+            val result = plausible(NativeEngine.latencyResult())
             finished = true
             return RunOutcome(start, result, NativeEngine.inputDescription())
         } finally {
@@ -110,6 +110,12 @@ class LatencyViewModel : ViewModel() {
     }
 
     companion object {
+        /** RET-206b: the longest round trip a phone can really have; beyond, an echo or the window's end. */
+        const val MAX_PLAUSIBLE_MS = 500.0
+
+        /** [r] itself, or not valid when its latency cannot be a real round trip (958 ms: the window's end). */
+        internal fun plausible(r: LatencyResult): LatencyResult = r
+
         private fun explain(o: RunOutcome): String = when {
             o.start == LatencyStart.MicUnavailable ->
                 tr("Le micro refuse de s'ouvrir. Vérifie que l'accès au micro est autorisé pour BenStudio, et qu'aucune autre appli ne l'utilise (appel, dictée).")

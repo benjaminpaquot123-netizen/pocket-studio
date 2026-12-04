@@ -396,15 +396,18 @@ class I18nCatalogTest {
         )
     }
 
-    /** Relecture tour 1 (intégration): the welcome card cut « Acid / 303 » over two lines; in every language it stays whole. */
+    /**
+     * Relecture tour 1 kept « Acid 303 » whole on the welcome card; Acidcore grave 3 (lot RESTES-B) took the Acid 303
+     * out of the promise (a blank song shows no Acid track): in every language the line names a drum kit and a synth only.
+     */
     @Test
-    fun theWelcomeLineKeepsAcid303Whole() {
-        val key = "Aucune note : une batterie, une Acid\u00A0303 et un synthé attendent les tiennes."
+    fun theWelcomeLinePromisesNoAcid303() {
+        val key = "Aucune note : une batterie et un synthé attendent les tiennes."
         assertTrue(key in keys())
         for (lang in Lang.entries) {
             I18n.lang = lang
             val shown = tr(key)
-            assertTrue("$lang: $shown", "Acid\u00A0303" in shown && "Acid 303" !in shown)
+            assertTrue("$lang: $shown", "303" !in shown && shown.isNotBlank())
         }
         I18n.lang = Lang.FR
     }

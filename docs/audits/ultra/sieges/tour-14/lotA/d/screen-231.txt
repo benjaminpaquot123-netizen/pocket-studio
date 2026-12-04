@@ -1,0 +1,59 @@
+Écran 231 (588x1278)
+icône (dossier ouvert) ✓ « Mi proyecto 1 » @ 176,42
+bouton « Pro » @ 381,42
+icône ● @ 456,42
+bouton ▶ « esta parte » @ 535,42
+bouton « 120 BPM » @ 46,123
+icône « Break comp. 49/96 » ▾ @ 202,123
+bouton (flèches en boucle) [état « desactivado »] @ 462,123
+bouton « ? » @ 543,123
+texte « Desliza un fader para el volumen; toca el nombre de una pista para sus efectos y curvas. » [coupé] @ 294,183
+texte « Batería » [coupé] @ 27,270
+bouton (casque) [coupé, état « desactivado »] @ 27,345
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 22,436] @ 22,516
+texte « Acid 303 » @ 105,270
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 78,345
+bouton (casque) [état « desactivado »] @ 132,345
+curseur [état « +0,0 dB », à 80 %, poignée @ 105,436] @ 105,516
+texte « +0,0 » @ 105,671
+texte « Bajo » @ 225,270
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 198,345
+bouton (casque) [état « desactivado »] @ 252,345
+curseur [état « +0,0 dB », à 80 %, poignée @ 225,436] @ 225,516
+texte « +0,0 » @ 225,671
+icône (étincelles) « 1 » @ 225,713
+texte « Sub » @ 345,270
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 318,345
+bouton (casque) [état « desactivado »] @ 372,345
+curseur [état « +0,0 dB », à 80 %, poignée @ 345,436] @ 345,516
+texte « +0,0 » @ 345,671
+icône (étincelles) « 1 » @ 345,713
+texte « Acordes » @ 465,270
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 438,345
+bouton (casque) [état « desactivado »] @ 492,345
+curseur [état « +0,0 dB », à 80 %, poignée @ 465,436] @ 465,516
+texte « +0,0 » @ 465,671
+icône (étincelles) « 3 » @ 446,713
+texte « 1 » @ 500,713
+image (courbe) @ 481,713
+bouton › @ 546,475
+image (courbe) @ 0,0
+texte « Curvas y efectos » [coupé] @ 216,796
+texte « La mezcla Capítulo 12/14 · Paso 1/1 · Pro » @ 202,852
+icône (liste) « Capítulos » @ 439,853
+icône ⌃ @ 531,853
+icône « Te toca: en Mix, baja un poco los faders de Acordes y de Melodía. Leer » ⌃ @ 294,965
+icône ↶ « Deshacer » @ 68,1061
+icône ↷ « Rehacer » [désactivé] @ 176,1061
+bouton ▶ « la canción » @ 290,1061
+texte « 120 Tempo » @ 405,1061
+icône (trois points reliés) « Compartir » @ 518,1061
+onglet (ligne brisée et points) « Estructura » @ 54,1158
+onglet (touches de piano) « Sonidos » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Más » @ 534,1158
+texte « ●  REC » @ 356,1248
+texte « ✎  Anotar » @ 454,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 160,1248

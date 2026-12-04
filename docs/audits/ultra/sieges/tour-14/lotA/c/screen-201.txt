@@ -1,0 +1,73 @@
+Écran 201 (900x1509)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 270,42
+texte « Pro » @ 567,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ▶ « this part » @ 855,42
+bouton « 92  BPM » @ 65,114
+icône (flèches en boucle) « Verse looping bar 1/8 » ▾ @ 230,114
+bouton (flèches en boucle) « Loop » [état « off »] @ 752,114
+bouton « ? » @ 855,114
+bouton « ? » @ 148,195
+icône (étincelles) «  Pad effects » @ 777,196
+texte « Volumes » @ 81,196
+texte « Slide a fader for the volume; tap a track's name for its effects and curves. » @ 370,236
+texte « Drums » @ 84,316
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 57,391
+bouton (casque) [état « off »] @ 111,391
+curseur [état « +0.0 dB », à 80 %, poignée @ 84,482] @ 84,562
+texte « +0.0 » @ 84,713
+icône (étincelles) « 2 » @ 84,751
+texte « Acid 303 » @ 204,316
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 177,391
+bouton (casque) [état « off »] @ 231,391
+curseur [état « +0.0 dB », à 80 %, poignée @ 204,482] @ 204,562
+texte « +0.0 » @ 204,713
+texte « Bass » @ 324,316
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 297,391
+bouton (casque) [état « off »] @ 351,391
+curseur [état « +0.0 dB », à 80 %, poignée @ 324,482] @ 324,562
+texte « +0.0 » @ 324,713
+texte « Chords » @ 444,316
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 417,391
+bouton (casque) [état « off »] @ 471,391
+curseur [état « +0.0 dB », à 80 %, poignée @ 444,482] @ 444,562
+texte « +0.0 » @ 444,713
+icône (étincelles) « 1 » @ 444,751
+texte « Melody » @ 564,316
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 537,391
+bouton (casque) [état « off »] @ 591,391
+curseur [état « +0.0 dB », à 80 %, poignée @ 564,482] @ 564,562
+texte « +0.0 » @ 564,713
+texte « Remix » @ 684,316
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 657,391
+bouton (casque) [état « off »] @ 711,391
+curseur [état « +0.0 dB », à 80 %, poignée @ 684,482] @ 684,562
+texte « +0.0 » @ 684,713
+image (courbe) @ 60,861
+texte « Curves and effects » @ 203,847
+texte « Nothing moves yet: open a filter, raise a volume… » @ 317,878
+bouton « Automate » @ 243,940
+bouton « What's playing » @ 657,940
+titre « CURVES » [coupé, état « Expanded »] @ 371,1058
+texte « ? » [coupé] @ 193,1058
+bouton ● « Record » [coupé] @ 779,1056
+icône (liste) « Chapters » @ 759,1110
+texte « Effects Chapter 11/14 · Step 2/2 · Pro » @ 366,1110
+icône ⌃ @ 843,1110
+icône « Your turn: in Mix, put the “Bitcrusher” effect (the grit of old 12-bit samplers, like the SP-1200) on the “Kick” pad, then on the “Snare” pad. Keep it light. Read » ⌃ @ 450,1209
+icône ↶ « Undo » @ 124,1293
+icône ↷ « Redo » [désactivé] @ 284,1293
+bouton ■ « the song » @ 444,1293
+texte « 92 Tempo » @ 610,1293
+icône (trois points reliés) « Share » @ 776,1293
+onglet (ligne brisée et points) « Structure » @ 85,1389
+onglet (touches de piano) « Sounds » @ 268,1389
+onglet (curseurs) « Mix » [sélectionné] @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « More » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

@@ -1,0 +1,73 @@
+Écran 99 (900x1509)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 231,42
+texte « Pro » @ 489,42
+bouton « A » ▾ @ 564,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ▶ « this part » @ 855,42
+bouton « 92  BPM » @ 65,114
+bouton « ? » @ 855,114
+onglet « Drums 16 pads » [sélectionné] @ 76,183
+onglet « Vocals Microphone » @ 236,183
+onglet « Remix Split » @ 389,183
+bouton + «  Track » @ 537,183
+bouton « Kick FX » [coupé] @ 123,250
+bouton « Kick 2 » [coupé] @ 341,250
+bouton « Snare FX » [coupé] @ 559,250
+bouton « Snare 2 » [coupé] @ 777,250
+bouton « Clap FX » @ 123,330
+bouton « Hi-hat L 30 » @ 341,330
+bouton « Open hi-hat R 30 » @ 559,330
+bouton « Low tom » @ 777,330
+bouton « Mid tom R 45 » @ 123,428
+bouton « High tom FX » @ 341,428
+bouton « Rim R 50 » @ 559,428
+bouton « Cowbell » @ 777,428
+bouton « Cymbal FX R 40 » @ 123,526
+bouton « Shaker L 50 » @ 341,526
+bouton « Conga » @ 559,526
+bouton « Zap » @ 777,526
+bouton « Kit: Custom » ▾ @ 116,614
+texte « Tap a pad to hear it; its cells hold the hits. Long press: change the sound. » @ 554,614
+bouton ● «  Record my pads » @ 206,698
+icône (chronomètre) «  1 » @ 449,698
+bouton (horloge et flèche) «  Keep what I just played » @ 693,698
+titre « STEPS: SNARE » [état « Expanded »] @ 377,805
+bouton « ? » @ 262,805
+bouton « All pads » @ 791,806
+texte « ◀ » @ 164,890
+texte « ▶ » [désactivé] @ 407,890
+texte « Bar » @ 59,891
+bouton « ? » @ 97,890
+bouton « 1 » @ 245,890
+bouton « 2 » [sélectionné] @ 326,890
+bouton « Follow » @ 510,890
+texte « Bar 2/2 » @ 92,958
+texte « Snare » @ 88,987
+bouton « 1 » [coupé, état « empty »] @ 90,1042
+bouton [coupé, état « empty »] @ 192,1042
+bouton [coupé, état « empty »] @ 294,1042
+bouton [coupé, état « empty »] @ 397,1042
+bouton « 2 » [coupé, état « hit, strength 100 % »] @ 500,1042
+bouton [coupé, état « empty »] @ 603,1042
+bouton [coupé, état « empty »] @ 706,1042
+bouton [coupé, état « empty »] @ 809,1042
+icône (liste) « Chapters » @ 759,1110
+texte « The drums Chapter 2/14 · Step 5/8 · Pro » @ 366,1110
+icône ⌃ @ 843,1110
+icône « Your turn: the “late” snare. On the “Snare” pad, hold each strong hit, then set “Hit timing” to +10 ms: it arrives a hair after the beat, nonchalant. Read » ⌃ @ 450,1209
+icône ↶ « Undo » @ 124,1293
+icône ↷ « Redo » [désactivé] @ 284,1293
+bouton ▶ « the song » @ 444,1293
+texte « 92 Tempo » @ 610,1293
+icône (trois points reliés) « Share » @ 776,1293
+onglet (ligne brisée et points) « Structure » @ 85,1389
+onglet (touches de piano) « Sounds » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « More » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

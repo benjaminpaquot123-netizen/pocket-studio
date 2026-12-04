@@ -1,0 +1,61 @@
+Écran 54 (588x1278)
+icône (dossier ouvert) ✓ « Mi proyecto 1 Guardado » @ 136,42
+bouton « Pro » @ 302,42
+bouton « A » ▾ @ 380,42
+icône ● @ 456,42
+bouton ▶ « esta parte » @ 535,42
+bouton « 120 BPM » @ 46,123
+bouton « ? » @ 543,123
+onglet « Batería 16 pads » [sélectionné] @ 89,204
+onglet « Voz Micro » @ 237,204
+onglet « Remix Separar » @ 385,204
+bouton «  Pista » + [coupé] @ 519,205
+image → @ 577,205
+texte « Hi-hat » [coupé] @ 100,257
+bouton « 1 » [état « golpe, fuerza 100 % »] @ 70,330
+bouton [état « vacío »] @ 133,330
+bouton [état « golpe, fuerza 100 % »] @ 197,331
+bouton [état « golpe, fuerza 20 % »] @ 261,331
+bouton « 2 » [état « golpe, fuerza 100 % »] @ 325,331
+bouton [état « vacío »] @ 389,331
+bouton [état « golpe, fuerza 100 % »] @ 453,331
+bouton [état « golpe, fuerza 100 % »] @ 517,331
+bouton « 3 » [état « golpe, fuerza 100 % »] @ 70,409
+bouton [état « vacío »] @ 133,409
+bouton [état « golpe, fuerza 100 % »] @ 197,410
+bouton [état « golpe, fuerza 100 % »] @ 261,410
+bouton « 4 » [état « golpe, fuerza 100 % »] @ 325,410
+bouton [état « vacío »] @ 389,410
+bouton [état « golpe, fuerza 100 % »] @ 453,410
+bouton [état « golpe, fuerza 100 % »] @ 517,410
+bouton « Golpes » [sélectionné] @ 114,495
+bouton « Redobles » @ 279,495
+bouton « Pan » @ 423,495
+bouton « Tono » [coupé] @ 513,495
+texte « todo » @ 186,579
+texte « 1/2 » @ 269,579
+texte « 1/4 » @ 344,579
+texte « Rellenar » @ 91,579
+texte « ⇠ » @ 284,651
+texte « ⇢ » @ 359,651
+texte « Borrar » @ 453,651
+texte « Desplazamiento » @ 148,651
+texte « Toca una casilla para añadir un golpe, desliza el dedo para pintar varios. Mantén pulsado un golpe: fuerza y redobles (×2 a ×8). » [coupé] @ 294,750
+texte « El beat Capítulo 2/14 · Paso 5/9 · Pro » @ 202,852
+icône (liste) « Capítulos » @ 439,853
+icône ⌃ @ 531,853
+icône « Te toca: en el pad “Hi-hat”, los golpes de los tiempos (casillas 1, 2, 3, 4) deben quedar en “Suave”, los de entre los tiempos en “Fuerte”: mantén pulsado un golpe y luego “Suave” o “Fuerte”. “Copiar en los compases siguientes” cuando el 1.er compás esté listo. Leer » ⌃ @ 294,965
+icône ↶ « Deshacer » @ 68,1061
+icône ↷ « Rehacer » [désactivé] @ 176,1061
+bouton ▶ « la canción » @ 290,1061
+texte « 120 Tempo » @ 405,1061
+icône (trois points reliés) « Compartir » @ 518,1061
+onglet (ligne brisée et points) « Estructura » @ 54,1158
+onglet (touches de piano) « Sonidos » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Más » @ 534,1158
+texte « ●  REC » @ 356,1248
+texte « ✎  Anotar » @ 454,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 160,1248

@@ -1,0 +1,54 @@
+Écran 21 (588x1278)
+icône (dossier ouvert) ✓ « Mi proyecto 1 Guardado » @ 136,42
+bouton « Pro » @ 302,42
+bouton « A » ▾ @ 380,42
+icône ● @ 456,42
+bouton ▶ « esta parte » @ 535,42
+bouton « 120 BPM » @ 46,123
+bouton « ? » @ 543,123
+onglet « Batería 16 pads » [sélectionné] @ 89,204
+onglet « Voz Micro » @ 237,204
+onglet « Remix Separar » @ 385,204
+bouton «  Pista » + [coupé] @ 519,205
+image → @ 577,205
+texte « Kick · Quedan 4 casillas punteadas aquí » [coupé] @ 298,277
+bouton « 1 » [état « vacía, punteada: tócala »] @ 70,360
+bouton [état « vacío »] @ 133,360
+bouton [état « vacío »] @ 197,361
+bouton [état « vacío »] @ 261,361
+bouton « 2 » [état « vacía, punteada: tócala »] @ 325,361
+bouton [état « vacío »] @ 389,361
+bouton [état « vacío »] @ 453,361
+bouton [état « vacío »] @ 517,361
+bouton « 3 » [état « vacía, punteada: tócala »] @ 70,439
+bouton [état « vacío »] @ 133,439
+bouton [état « vacío »] @ 197,440
+bouton [état « vacío »] @ 261,440
+bouton « 4 » [état « vacía, punteada: tócala »] @ 325,440
+bouton [état « vacío »] @ 389,440
+bouton [état « vacío »] @ 453,440
+bouton [état « vacío »] @ 517,440
+texte « El beat Capítulo 2/14 · Paso 2/9 · Pro » @ 202,527
+icône (liste) « Capítulos » @ 439,528
+icône ⌄ @ 531,528
+texte « Te toca: el kick en los 4 tiempos, redondo y sin clic. » @ 294,639
+texte « ▸ ¿Por qué? » @ 294,714
+bouton (doigt qui touche) «   Llévame » @ 294,783
+bouton ▶ «  Escuchar el ejemplo » @ 154,881
+bouton (œil) «  Muéstramelo » @ 433,881
+icône ← «  Anterior » @ 112,976
+icône « Siguiente  » → @ 466,976
+icône ↶ « Deshacer » @ 68,1061
+icône ↷ « Rehacer » [désactivé] @ 176,1061
+bouton ▶ « la canción » @ 290,1061
+texte « 120 Tempo » @ 405,1061
+icône (trois points reliés) « Compartir » @ 518,1061
+onglet (ligne brisée et points) « Estructura » @ 54,1158
+onglet (touches de piano) « Sonidos » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Más » @ 534,1158
+texte « ●  REC » @ 356,1248
+texte « ✎  Anotar » @ 454,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 160,1248

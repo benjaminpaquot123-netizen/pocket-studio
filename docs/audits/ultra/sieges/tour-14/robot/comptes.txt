@@ -1,0 +1,5 @@
+== validation.tsv: 0 lignes
+== text.tsv: 0 lignes
+== screen.tsv: 15 lignes
+  banc      amenee-ratee                     9
+  finition  texte-coupe                      6

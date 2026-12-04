@@ -1,0 +1,53 @@
+Écran 180 (588x1278)
+icône (dossier ouvert) ✓ @ 161,42
+bouton « Simple » @ 367,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 84 Tempo » @ 83,144
+texte « Couplet mesure 13/64 » @ 309,144
+bouton « ? » @ 543,144
+icône « Partie : C · Couplet » ▾ @ 213,240
+texte « Mesure 2/2 » @ 162,302
+texte « Caisse · 1 coup en trop ici (barré) » @ 298,348
+bouton « 1 » [état « vide »] @ 70,416
+bouton [état « vide »] @ 133,416
+bouton [état « vide »] @ 197,417
+bouton [état « vide »] @ 261,417
+bouton « 2 » [état « coup, force 100 % »] @ 325,417
+bouton [état « vide »] @ 389,417
+bouton [état « vide »] @ 453,417
+bouton [état « vide »] @ 517,417
+bouton « 3 » [état « vide »] @ 70,495
+bouton [état « vide »] @ 133,495
+bouton [état « vide »] @ 197,496
+bouton [état « vide »] @ 261,496
+bouton « 4 » [état « coup, force 100 %, barré : à enlever »] @ 325,496
+bouton [état « vide »] @ 389,496
+bouton [état « vide »] @ 453,496
+bouton [état « vide »] @ 517,496
+texte « Remplir » @ 110,581
+texte « tout » @ 232,581
+texte « 1/2 » @ 326,581
+texte « 1/4 » @ 411,581
+texte « Décalage » @ 136,653
+texte « ⇠ » @ 260,653
+texte « ⇢ » @ 335,653
+texte « Effacer » @ 455,653
+texte « Vider · Mesure 2 » @ 210,725
+texte « Touche une case pour ajouter un coup, glisse le doigt pour en peindre plusieurs. Appui long sur un coup : force et roulements (×2 à ×8). » [coupé] @ 294,801
+icône « À toi : dernière mesure, efface les coups de kick et de caisse du dernier temps. Lire » ⌃ @ 258,921
+icône ⌃ @ 531,921
+icône ▶ « le morceau » @ 273,1047
+texte « 84 Tempo » @ 432,1046
+icône ↶ « Annuler » @ 49,1047
+image ↷ @ 135,1035
+icône ⋮ « Plus » @ 539,1046
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » [sélectionné] @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 314,1248
+texte « ✎  Noter » @ 437,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 135,1248

@@ -1,0 +1,36 @@
+Écran 112 (588x1278)
+dessin @ 294,36
+texte « Sub » @ 240,108
+texte « Cerrar » @ 501,108
+icône ⏻ @ 312,189
+icône ⌃ [désactivé] @ 384,189
+icône ⌄ [désactivé] @ 456,189
+icône ✕ @ 528,189
+bouton « 1. Bombeo » [sélectionné] @ 150,189
+texte « Profundidad » @ 258,251
+texte « 70 % » @ 528,252
+curseur [état « 70 % », à 70 %, poignée @ 399,308] @ 294,308
+texte « Release » @ 243,364
+texte « 135 ms » @ 513,365
+curseur [état « 135 ms », à 40 %, poignée @ 241,421] @ 294,421
+texte « Dispara » @ 247,477
+texte « Bombo » @ 517,478
+curseur [état « Bombo », à 0 %, poignée @ 30,534] @ 294,534
+texte « Reacciona a » @ 109,590
+texte « Los golpes de la cuadrícula » @ 379,591
+curseur [état « Los golpes de la cuadrícula », à 0 %, poignée @ 30,647] @ 294,647
+bouton ✕ «   Cerrar la lista de efectos » @ 294,725
+texte « Toca los efectos que quieras: se añaden uno tras otro, en orden. » @ 294,803
+texte « Distorsión y color » @ 143,868
+bouton + « Ecualizador » @ 140,934
+bouton + « Saturación » @ 375,934
+bouton + « Bitcrusher » @ 131,1009
+bouton + « EQ paramétrico » @ 389,1009
+bouton + « Vinilo viejo » @ 135,1084
+bouton + « Walkie-talkie » @ 381,1084
+bouton + « Distorsión » @ 129,1159
+bouton + « Bajo audible » @ 363,1159
+texte « Filtros y movimiento » @ 161,1224
+bouton + « Chorus » [coupé] @ 110,1272
+bouton + « Filtro » [coupé] @ 276,1272
+bouton + « Flanger » [coupé] @ 444,1272

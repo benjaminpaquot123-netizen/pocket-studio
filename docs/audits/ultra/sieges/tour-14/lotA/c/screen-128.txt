@@ -1,0 +1,77 @@
+Écran 128 (900x1509)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 231,42
+texte « Pro » @ 489,42
+bouton « A » ▾ @ 564,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ▶ « this part » @ 855,42
+bouton « 92  BPM » @ 65,114
+bouton « ? » @ 855,114
+onglet « Drums 16 pads » [sélectionné] @ 76,183
+onglet « Vocals Microphone » @ 236,183
+onglet « Remix Split » @ 389,183
+bouton + «  Track » @ 537,183
+bouton « ? » @ 97,272
+texte « ◀ » @ 164,272
+bouton « 1 » @ 245,272
+bouton « 2 » [sélectionné] @ 326,272
+texte « ▶ » [désactivé] @ 407,272
+bouton « Follow » @ 510,272
+texte « Bar » @ 59,273
+texte « Bar 2/2 » @ 92,340
+texte « Shaker » @ 94,369
+bouton « 1 » [état « empty »] @ 90,441
+bouton [état « empty »] @ 192,441
+bouton [état « hit, strength 100 % »] @ 294,441
+bouton [état « empty »] @ 397,441
+bouton « 2 » [état « empty »] @ 500,441
+bouton [état « empty »] @ 603,441
+bouton [état « hit, strength 100 % »] @ 706,441
+bouton [état « empty »] @ 809,441
+bouton « 3 » [état « empty »] @ 90,522
+bouton [état « empty »] @ 192,522
+bouton [état « hit, strength 100 % »] @ 294,522
+bouton [état « empty »] @ 397,522
+bouton « 4 » [état « empty »] @ 500,522
+bouton [état « empty »] @ 603,522
+bouton [état « hit, strength 100 % »] @ 706,522
+bouton [état « empty »] @ 809,522
+bouton « Hits » [sélectionné] @ 87,608
+bouton « Rolls » @ 189,608
+bouton « Pan » @ 290,608
+bouton « Pitch » @ 392,608
+bouton « Velocity » @ 515,608
+texte « all » @ 109,692
+texte « 1/2 » @ 184,692
+texte « 1/4 » @ 259,692
+texte « ⇠ » @ 388,692
+texte « ⇢ » @ 463,692
+texte « Clear » @ 541,692
+texte « Clear · Bar 2 » @ 659,692
+texte « Fill » @ 56,692
+texte « Shift » @ 328,692
+texte « Tap a cell to add a hit, slide your finger to paint several. Long press on a hit: strength and rolls (×2 to ×8). » @ 450,767
+texte « The drums Chapter 2/14 · Step 8/8 · Pro » @ 366,855
+icône (liste) « Chapters » @ 759,855
+icône ⌄ @ 843,855
+texte « Listen to all your drums for a few seconds, then to the example's. » @ 392,936
+texte « ▸ Why? » @ 450,978
+bouton ▶ «   Listen to your result » @ 450,1044
+bouton ▶ «  Listen to the example » @ 450,1128
+icône ← «  Previous » @ 101,1209
+icône « Next  » → @ 820,1209
+icône ↶ « Undo » @ 124,1293
+icône ↷ « Redo » [désactivé] @ 284,1293
+bouton ▶ « the song » @ 444,1293
+texte « 92 Tempo » @ 610,1293
+icône (trois points reliés) « Share » @ 776,1293
+onglet (ligne brisée et points) « Structure » @ 85,1389
+onglet (touches de piano) « Sounds » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « More » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

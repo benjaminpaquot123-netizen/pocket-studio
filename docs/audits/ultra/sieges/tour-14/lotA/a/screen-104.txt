@@ -1,0 +1,52 @@
+Écran 104 (588x1278)
+icône (dossier ouvert) ✓ @ 161,42
+bouton « Simple » @ 367,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 84 Tempo » @ 83,144
+bouton « ? » @ 543,144
+icône « Partie : A » ▾ @ 121,240
+texte « Mesure 2/2 » @ 162,302
+texte « Bord de caisse · Encore 1 case en pointillé ici » @ 298,358
+bouton « 1 » [état « vide »] @ 70,435
+bouton [état « vide »] @ 133,435
+bouton [état « vide »] @ 197,436
+bouton [état « coup, force 100 % »] @ 261,436
+bouton « 2 » [état « vide »] @ 325,436
+bouton [état « vide »] @ 389,436
+bouton [état « vide »] @ 453,436
+bouton [état « coup, force 100 % »] @ 517,436
+bouton « 3 » [état « vide »] @ 70,514
+bouton [état « vide »] @ 133,514
+bouton [état « vide »] @ 197,515
+bouton [état « coup, force 100 % »] @ 261,515
+bouton « 4 » [état « vide »] @ 325,515
+bouton [état « vide »] @ 389,515
+bouton [état « vide »] @ 453,515
+bouton [état « vide, en pointillé : à toucher »] @ 517,515
+texte « Remplir » @ 110,600
+texte « tout » @ 232,600
+texte « 1/2 » @ 326,600
+texte « 1/4 » @ 411,600
+texte « Décalage » @ 136,672
+texte « ⇠ » @ 260,672
+texte « ⇢ » @ 335,672
+texte « Effacer » @ 455,672
+texte « Vider · Mesure 2 » @ 210,744
+texte « Touche une case pour ajouter un coup, glisse le doigt pour en peindre plusieurs. Appui long sur un coup : force et roulements (×2 à ×8). » [coupé] @ 294,798
+icône « À toi : sur le pad « Bord de caisse », touche les cases en pointillé. Lire » ⌃ @ 258,897
+icône ⌃ @ 531,897
+texte « 84 Tempo » @ 432,1022
+icône ↶ « Annuler » @ 49,1023
+image ↷ @ 135,1011
+icône ▶ « le morceau » @ 273,1023
+icône ⋮ « Plus » @ 539,1022
+onglet (lignes et note) « Mon morceau » @ 54,1146
+onglet (quatre carrés) « Rythme » [sélectionné] @ 174,1146
+onglet (touches de piano) « Clavier » @ 294,1146
+onglet (curseurs) « Mix » @ 414,1146
+onglet (trois points reliés) « Partager » @ 534,1146
+texte « ●  REC » @ 314,1248
+texte « ✎  Noter » @ 437,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 135,1248

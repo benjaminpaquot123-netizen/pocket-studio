@@ -1,0 +1,6 @@
+Écran 3 (900x1509)
+icône ← @ 54,271
+texte « Simple or Pro? » @ 486,271
+texte « The mode also sets the tutorial's level. You can change mode any time with the chip at the top. » @ 450,361
+bouton « Simple To get started: 5 tabs, big buttons and everyday words. With the Simple tutorial » @ 229,1151
+bouton « Pro To go further: every tool, structure, sounds, mix and live. With the Pro tutorial » @ 670,1151

@@ -1,0 +1,61 @@
+Écran 205 (900x1509)
+— au-dessus : dialogue —
+image (rond coché) @ 335,48
+texte « Well done, you did it! » @ 470,48
+— dessous —
+texte « Effects · pad 3 (Boom bap selection · Snare) » @ 425,60
+texte « Effects in place: 2 of 8 » @ 165,123
+bouton « 1. Widener » @ 306,180
+icône ⏻ @ 597,180
+icône ⌃ [désactivé] @ 669,180
+icône ⌄ @ 741,180
+icône ✕ @ 813,180
+texte « Plays in: » @ 89,258
+bouton « All » [sélectionné] @ 175,258
+bouton « A · Chorus » @ 301,258
+bouton « B · Intro » @ 453,258
+bouton « C · Verse » @ 596,258
+bouton « 2. Bitcrusher » [sélectionné] @ 306,336
+icône ⏻ @ 597,336
+icône ⌃ @ 669,336
+icône ⌄ [désactivé] @ 741,336
+icône ✕ @ 813,336
+bouton « All » [sélectionné] @ 175,414
+bouton « A · Chorus » @ 301,414
+bouton « B · Intro » @ 453,414
+bouton « C · Verse » @ 596,414
+texte « Plays in: » @ 89,414
+texte « Bits » @ 421,471
+texte « 9 bits » @ 820,471
+curseur [état « 9 bits », à 50 %, poignée @ 450,522] @ 450,522
+texte « Sample rate » @ 436,573
+texte « ÷4 » @ 835,573
+curseur [état « ÷4 », à 30 %, poignée @ 298,624] @ 450,624
+texte « Mix » @ 418,675
+texte « 100% » @ 817,675
+curseur [état « 100% », à 100 %, poignée @ 828,726] @ 450,726
+texte « Volume » @ 425,777
+texte « 98% » @ 824,777
+curseur [état « 98% », à 70 %, poignée @ 601,828] @ 450,828
+texte « An effect can play in some parts only: tap their letters. » @ 297,883
+bouton ✕ «   Close the effects list » @ 450,939
+texte « Tap the effects you want: they are added one after another, in order. » @ 358,994
+texte « Distortion & colour » @ 147,1032
+bouton + « Equaliser » @ 136,1092
+bouton + « Saturation » @ 320,1092
+bouton + « Bitcrusher » @ 509,1092
+bouton + « Parametric EQ » @ 717,1092
+bouton + « Old vinyl » @ 132,1167
+bouton + « Walkie-talkie » @ 327,1167
+bouton + « Distortion » @ 527,1167
+bouton + « Audible bass » @ 727,1167
+texte « Filters & movement » @ 149,1227
+bouton + « Chorus » @ 125,1287
+bouton + « Filter » @ 270,1287
+bouton + « Flanger » @ 417,1287
+bouton + « Phaser » @ 573,1287
+bouton + « Tremolo » @ 734,1287
+bouton + « Wah-wah » [coupé] @ 137,1351
+bouton + « Auto-pan » [coupé] @ 317,1351
+bouton + « Wobble » [coupé] @ 487,1351
+texte « Close » @ 801,1437

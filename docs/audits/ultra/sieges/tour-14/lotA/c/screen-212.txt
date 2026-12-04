@@ -1,0 +1,50 @@
+Écran 212 (900x1509)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 270,42
+texte « Pro » @ 567,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ▶ « this part » @ 855,42
+bouton « 92  BPM » @ 65,114
+icône (flèches en boucle) « Verse looping bar 1/8 » ▾ @ 230,114
+bouton (flèches en boucle) « Loop » [état « off »] @ 752,114
+bouton « ? » @ 855,114
+image (courbe) @ 0,0
+texte « Target loudness » @ 122,159
+bouton « ? » [coupé] @ 223,162
+bouton « Auto (Boom bap) · −10 LUFS » @ 210,228
+bouton « Club · −8 LUFS » @ 487,228
+bouton « Streaming · −14 LUFS » @ 176,309
+bouton « Apple Music · −16 LUFS » @ 464,309
+bouton « Free » @ 664,309
+bouton « Off » [sélectionné] @ 760,309
+texte « The loudness stays as you set it; the output is only protected from distortion. » @ 389,370
+bouton « Advanced: pro master Ceiling −1.0 dB · attack and release · bass in mono · A/B listening · reference » ⌄ @ 450,433
+bouton « Effects None » ⌄ @ 450,520
+bouton « Spectrum analyser » @ 163,606
+titre « REVERB AND ECHO » [coupé, état « Expanded »] @ 185,721
+bouton « ? » [coupé] @ 307,721
+icône (liste) « Chapters » @ 759,786
+texte « Mastering Chapter 13/14 · Step 1/1 · Pro » @ 366,786
+icône ⌄ @ 843,786
+texte « Your turn: in “Master output”, set “Target loudness” to “Auto (style)”: it aims for about -10 LUFS, quieter than trap. Boom bap keeps its dynamics: no clipper. » @ 450,903
+texte « ▸ Why? » @ 450,981
+bouton (doigt qui touche) «   Take me there » @ 450,1044
+bouton ▶ «  Listen to the example » @ 232,1128
+bouton (œil) «  Show me » @ 667,1128
+icône ← «  Previous » @ 101,1209
+icône « Next  » → @ 820,1209
+icône ↶ « Undo » @ 124,1293
+icône ↷ « Redo » [désactivé] @ 284,1293
+bouton ■ « the song » @ 444,1293
+texte « 92 Tempo » @ 610,1293
+icône (trois points reliés) « Share » @ 776,1293
+onglet (ligne brisée et points) « Structure » @ 85,1389
+onglet (touches de piano) « Sounds » @ 268,1389
+onglet (curseurs) « Mix » [sélectionné] @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « More » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

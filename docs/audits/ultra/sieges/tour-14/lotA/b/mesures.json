@@ -1,0 +1,47 @@
+{
+  "siege": "b",
+  "niveau": "1",
+  "options": {
+    "lang": "ar",
+    "device": "phone",
+    "font": "100",
+    "mode": "simple",
+    "gestes.max": "260",
+    "mission": "tuto-facile",
+    "timeout.minutes": "30",
+    "niveau": "1"
+  },
+  "mesures": {
+    "gestes": 154,
+    "images": 14,
+    "gestes_premier_son": 8,
+    "gestes_premier_partage": 152,
+    "touchers_a_vide": 21,
+    "touchers_desactives": 0,
+    "retours": 0,
+    "retours_immediats": 0,
+    "ecrans": 159,
+    "ecrans_revisites": 5,
+    "defilements_sans_toucher": 4,
+    "appels_aide": 0,
+    "abandon": null,
+    "gels": 0,
+    "moteur_absent": 0,
+    "refus_pouce": 0,
+    "constats_layout": 196,
+    "plantage": false,
+    "fin": "fin",
+    "premier_ecran_s": {
+      "reel": 13.0,
+      "simule": 2.4,
+      "jvm": 26.2,
+      "travail_de_fond": false,
+      "vide": false,
+      "attente_banc": 0.0,
+      "verdict": "-"
+    }
+  },
+  "mission": "tuto-facile",
+  "resultat": "reussie",
+  "pourquoi": "« afrobeats » en Facile : 39 étape(s), 15 chapitre(s) entier(s) sur 15, Bravo"
+}

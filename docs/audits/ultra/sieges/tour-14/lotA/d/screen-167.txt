@@ -1,0 +1,36 @@
+Écran 167 (588x1278)
+icône (dossier ouvert) ✓ « Mi proyecto 1 » @ 176,42
+bouton « Pro » @ 381,42
+icône ● @ 456,42
+bouton ▶ « esta parte » @ 535,42
+bouton « 120 BPM » @ 46,123
+bouton « ? » @ 543,123
+onglet « Línea de tiempo » [désactivé] @ 156,204
+onglet « Partes » [sélectionné] @ 355,204
+titre « LA CANCIÓN » [coupé, état « Desplegado »] @ 170,292
+bouton « ? » [coupé] @ 276,292
+texte « Construye tus partes Capítulo 8/14 · Paso 6/6 · 1/2 · Pro » @ 202,377
+icône (liste) « Capítulos » @ 439,378
+icône ⌄ @ 531,378
+texte « Paso saltado sin hacerlo: sigue pendiente, el final del tutorial te lo recordará. » @ 294,522
+texte « Te toca: crea el Fin: la batería y las percusiones, para el DJ. » @ 294,639
+texte « ▸ ¿Por qué? » @ 294,714
+bouton ⊕ «   Crear la parte “Fin” » @ 294,783
+bouton ▶ «  Escuchar el ejemplo » @ 154,881
+bouton (œil) «  Muéstramelo » @ 433,881
+icône ← «  Anterior » @ 112,976
+icône « Siguiente  » → @ 466,976
+icône ↶ « Deshacer » @ 68,1061
+icône ↷ « Rehacer » [désactivé] @ 176,1061
+bouton ▶ « la canción » @ 290,1061
+texte « 120 Tempo » @ 405,1061
+icône (trois points reliés) « Compartir » @ 518,1061
+onglet (ligne brisée et points) « Estructura » [sélectionné] @ 54,1158
+onglet (touches de piano) « Sonidos » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Más » @ 534,1158
+texte « ●  REC » @ 356,1248
+texte « ✎  Anotar » @ 454,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 160,1248

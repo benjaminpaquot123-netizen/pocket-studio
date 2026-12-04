@@ -1,0 +1,66 @@
+Écran 207 (900x1509)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 270,42
+texte « Pro » @ 567,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ▶ « this part » @ 855,42
+bouton « 92  BPM » @ 65,114
+icône (flèches en boucle) « Verse looping bar 6/8 » ▾ @ 230,114
+bouton (flèches en boucle) « Loop » [état « off »] @ 752,114
+bouton « ? » @ 855,114
+bouton (haut-parleur et ondes) [coupé, allumé, état « on »] @ 57,163
+bouton (casque) [coupé, état « off »] @ 111,163
+curseur [état « +0.0 dB », à 80 %, poignée @ 84,244] @ 84,324
+texte « +0.0 » @ 84,475
+icône (étincelles) « 2 » @ 84,513
+bouton (haut-parleur et ondes) [coupé, allumé, état « on »] @ 177,163
+bouton (casque) [coupé, état « off »] @ 231,163
+curseur [état « +0.0 dB », à 80 %, poignée @ 204,244] @ 204,324
+texte « +0.0 » @ 204,475
+bouton (haut-parleur et ondes) [coupé, allumé, état « on »] @ 297,163
+bouton (casque) [coupé, état « off »] @ 351,163
+curseur [état « +0.0 dB », à 80 %, poignée @ 324,244] @ 324,324
+texte « +0.0 » @ 324,475
+bouton (haut-parleur et ondes) [coupé, allumé, état « on »] @ 417,163
+bouton (casque) [coupé, état « off »] @ 471,163
+curseur [état « +0.0 dB », à 80 %, poignée @ 444,244] @ 444,324
+texte « +0.0 » @ 444,475
+icône (étincelles) « 1 » @ 444,513
+bouton (haut-parleur et ondes) [coupé, allumé, état « on »] @ 537,163
+bouton (casque) [coupé, état « off »] @ 591,163
+curseur [état « +0.0 dB », à 80 %, poignée @ 564,244] @ 564,324
+texte « +0.0 » @ 564,475
+bouton (haut-parleur et ondes) [coupé, allumé, état « on »] @ 657,163
+bouton (casque) [coupé, état « off »] @ 711,163
+curseur [état « +0.0 dB », à 80 %, poignée @ 684,244] @ 684,324
+texte « +0.0 » @ 684,475
+image (courbe) @ 60,623
+texte « Curves and effects » @ 203,609
+texte « Nothing moves yet: open a filter, raise a volume… » @ 317,640
+bouton « Automate » @ 243,702
+bouton « What's playing » @ 657,702
+icône (liste) « Chapters » @ 759,822
+texte « The mix Chapter 12/14 · Step 1/2 · Pro » @ 366,822
+icône ⌄ @ 843,822
+texte « Your turn: in Mix, lower “Chords” and “Melody” a little: the kick and the snare in front, the loop behind, the voice in the middle. » @ 450,921
+texte « ▸ Why? » @ 450,981
+bouton (doigt qui touche) «   Take me there » @ 450,1044
+bouton ▶ «  Listen to the example » @ 232,1128
+bouton (œil) «  Show me » @ 667,1128
+icône ← «  Previous » @ 101,1209
+icône « Next  » → @ 820,1209
+icône ↶ « Undo » @ 124,1293
+icône ↷ « Redo » [désactivé] @ 284,1293
+bouton ■ « the song » @ 444,1293
+texte « 92 Tempo » @ 610,1293
+icône (trois points reliés) « Share » @ 776,1293
+onglet (ligne brisée et points) « Structure » @ 85,1389
+onglet (touches de piano) « Sounds » @ 268,1389
+onglet (curseurs) « Mix » [sélectionné] @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « More » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

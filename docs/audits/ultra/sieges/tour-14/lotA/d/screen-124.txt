@@ -1,0 +1,38 @@
+Écran 124 (588x1278)
+icône (dossier ouvert) ✓ « Mi proyecto 1 » @ 176,42
+bouton « Pro » @ 381,42
+icône ● @ 456,42
+bouton ▶ « esta parte » @ 535,42
+bouton « 120 BPM » @ 46,123
+bouton « ? » @ 543,123
+image (courbe) @ 0,0
+bouton « ? » @ 213,218
+icône (étincelles) «  Efectos del pad » @ 416,218
+texte « Volúmenes » @ 113,218
+texte « Desliza un fader para el volumen; toca el nombre de una pista para sus efectos y curvas. » [coupé] @ 294,254
+texte « Los acordes de Kerri Chandler Capítulo 4/14 · Paso 2/3 · 1/2 · Pro » @ 202,346
+icône (liste) « Capítulos » @ 439,346
+icône ⌄ @ 531,346
+texte « Ejemplo saltado sin escucharlo. » @ 232,470
+texte « Te toca: crea la pista Acordes. Fm9 sin fundamental (La♭ Do Mi♭ Sol), justo después de los tiempos, dos compases; “Copiar” los baja a B♭9 (Re Fa La♭ Do): la misma forma desplazada, el “movimiento paralelo” de Kerri Chandler. » [coupé] @ 294,546
+texte « ▸ ¿Por qué? » @ 294,621
+icône « Seguir leyendo » ⌄ @ 294,675
+bouton ⊕ «   Crear la pista Acordes » @ 294,783
+bouton ▶ «  Escuchar el ejemplo » @ 154,881
+bouton (œil) «  Muéstramelo » @ 433,881
+icône ← «  Anterior » @ 112,976
+icône « Siguiente  » → @ 466,976
+icône ↶ « Deshacer » @ 68,1061
+icône ↷ « Rehacer » [désactivé] @ 176,1061
+bouton ▶ « la canción » @ 290,1061
+texte « 120 Tempo » @ 405,1061
+icône (trois points reliés) « Compartir » @ 518,1061
+onglet (ligne brisée et points) « Estructura » @ 54,1158
+onglet (touches de piano) « Sonidos » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Más » @ 534,1158
+texte « ●  REC » @ 356,1248
+texte « ✎  Anotar » @ 454,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 160,1248

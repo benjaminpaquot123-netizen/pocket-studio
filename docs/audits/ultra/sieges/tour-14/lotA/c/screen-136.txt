@@ -1,0 +1,61 @@
+Écran 136 (900x1509)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 231,42
+texte « Pro » @ 489,42
+bouton « A » ▾ @ 564,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ▶ « this part » @ 855,42
+bouton « 92  BPM » @ 65,114
+bouton « ? » @ 855,114
+onglet « Drums 16 pads » @ 76,186
+onglet « Vocals Microphone » @ 236,186
+onglet « Remix Split » @ 389,186
+bouton « Bass Sub » ⋮ @ 522,186
+icône ♪ « Sound » @ 662,186
+bouton « Effects » @ 807,186
+image → @ 889,187
+texte « Part: A » @ 55,249
+bouton « Chords » @ 104,321
+bouton « Ghost bass » @ 252,321
+texte « In time 50% » @ 418,321
+texte « 100% » @ 549,321
+texte « Clear » [désactivé] @ 645,321
+bouton « Bass · bar 1/8 3 more dotted notes to tap » @ 450,402
+texte « bar » @ 84,459
+bouton « 1 » @ 486,471
+bouton « 2 » [coupé] @ 853,471
+texte « A » [coupé] @ 84,507
+texte « A♭ » @ 84,531
+texte « G » @ 84,573
+texte « G♭ » @ 84,615
+texte « F » @ 84,657
+texte « E » @ 84,699
+texte « E♭ » @ 84,741
+texte « D » @ 84,783
+texte « D♭ » @ 84,825
+texte « C2 » @ 84,867
+texte « B » @ 84,909
+texte « B♭ » @ 84,951
+texte « A » @ 84,993
+texte « A♭ » @ 84,1035
+texte « G » [coupé] @ 84,1059
+dessin [coupé] @ 492,783
+icône (liste) « Chapters » @ 759,1110
+texte « The bass Chapter 3/14 · Step 2/3 · 2/2 · Pro » @ 366,1110
+icône ⌃ @ 843,1110
+icône « Your turn: create the Bass track. Bar 1: D3 on the kicks, short notes. “Copy”: bar 2 goes down to B♭ (chord VI), bar 3 comes back to D. Bar 4: B♭, then C climbing back to D. “Copy”. Read » ⌃ @ 450,1209
+icône ↶ « Undo » @ 124,1293
+icône ↷ « Redo » [désactivé] @ 284,1293
+bouton ▶ « the song » @ 444,1293
+texte « 92 Tempo » @ 610,1293
+icône (trois points reliés) « Share » @ 776,1293
+onglet (ligne brisée et points) « Structure » @ 85,1389
+onglet (touches de piano) « Sounds » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « More » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

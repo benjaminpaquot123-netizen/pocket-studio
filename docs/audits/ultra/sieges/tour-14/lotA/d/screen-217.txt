@@ -1,0 +1,16 @@
+Écran 217 (588x1278)
+texte « ¿Qué quieres mover? » @ 248,177
+texte « 1. Elige la pista: » @ 154,248
+bouton « Batería » [sélectionné] @ 131,323
+bouton « Acid 303 » @ 314,323
+bouton « Bajo » @ 112,404
+bouton « Sub » @ 241,404
+bouton « Acordes » @ 398,404
+bouton « Melodía » @ 137,485
+bouton « Remix » @ 307,485
+bouton « Reverb y eco compartidos » @ 261,566
+texte « 2. Lo que se mueve en “Batería”: » @ 270,640
+texte « Batería » @ 120,702
+bouton « Filtro (barrido) Añade un filtro a esta pista y haz que se abra o se cierre: el efecto que más se oye. » @ 294,820
+bouton « Volumen Más o menos fuerte: fundidos, entradas, cortes. » [coupé] @ 294,967
+texte « Cerrar » @ 474,1091

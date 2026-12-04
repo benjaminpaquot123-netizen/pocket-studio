@@ -1,0 +1,8 @@
+Écran 241 (588x1278)
+texte « Está listo » @ 121,448
+texte « Mi-canción-club-20261204-144951.m4a, también hay una copia en Música › BenStudio. » @ 294,560
+texte « −8,0 LUFS integrados · pico −3,6 dBTP » @ 268,646
+texte « M4A, 48 kHz, 256 kb/s · 3 min 12 s » @ 245,688
+texte « Objetivo: Club · −8 LUFS » @ 183,730
+texte « Ver mis archivos » @ 322,820
+texte « OK » @ 508,820

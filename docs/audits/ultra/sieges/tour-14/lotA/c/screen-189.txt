@@ -1,0 +1,68 @@
+Écran 189 (900x1509)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 270,42
+texte « Pro » @ 567,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ▶ « this part » @ 855,42
+bouton « 92  BPM » @ 65,114
+icône (flèches en boucle) « Verse looping bar 1/8 » ▾ @ 230,114
+bouton (flèches en boucle) « Loop » [état « off »] @ 752,114
+bouton « ? » @ 855,114
+onglet « Timeline » @ 91,186
+onglet « Parts » [sélectionné] @ 208,186
+bouton « Song chords B · Intro F  Dm  F  Dm  F  Dm  F  Dm C · Verse, A · Chorus Dm  B♭  Dm  Dm  Dm  B♭  Dm  Dm Tap to change the chords of the whole song. » [coupé] @ 450,234
+icône ▶ @ 78,306
+texte « B · Intro 4 bars » @ 378,306
+icône − [désactivé] @ 678,306
+icône + [désactivé] @ 750,306
+icône ⋮ @ 822,306
+icône ▶ @ 78,402
+texte « C · Verse 16 bars » @ 378,402
+icône − [désactivé] @ 678,402
+icône + [désactivé] @ 750,402
+icône ⋮ @ 822,402
+icône ▶ @ 78,498
+texte « A · Chorus 8 bars » @ 378,498
+icône − [désactivé] @ 678,498
+icône + [désactivé] @ 750,498
+icône ⋮ @ 822,498
+icône ▶ @ 78,594
+texte « C · Verse 16 bars » @ 378,594
+icône − [désactivé] @ 678,594
+icône + [désactivé] @ 750,594
+icône ⋮ @ 822,594
+icône ▶ @ 78,690
+texte « A · Chorus 8 bars » @ 378,690
+icône − [désactivé] @ 678,690
+icône + [désactivé] @ 750,690
+icône ⋮ @ 822,690
+icône ▶ [coupé] @ 78,759
+texte « C · Verse 16 bars » [coupé] @ 378,759
+icône − [désactivé, coupé] @ 678,765
+icône + [désactivé, coupé] @ 750,765
+icône ⋮ [coupé] @ 822,765
+icône (liste) « Chapters » @ 759,822
+texte « Transitions Chapter 10/14 · Step 1/1 · Pro » @ 366,822
+icône ⌄ @ 843,822
+texte « Your turn: in the “Verse” part, last bar, clear the kick hits on the last beat (tap each red cross): the drums “breathe” just before the Chorus. » @ 450,921
+texte « ▸ Why? » @ 450,981
+bouton (doigt qui touche) «   Take me there » @ 450,1044
+bouton ▶ «  Listen to the example » @ 232,1128
+bouton (œil) «  Show me » @ 667,1128
+icône ← «  Previous » @ 101,1209
+icône « Next  » → @ 820,1209
+icône ↶ « Undo » @ 124,1293
+icône ↷ « Redo » [désactivé] @ 284,1293
+bouton ■ « the song » @ 444,1293
+texte « 92 Tempo » @ 610,1293
+icône (trois points reliés) « Share » @ 776,1293
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 85,1389
+onglet (touches de piano) « Sounds » @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « More » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

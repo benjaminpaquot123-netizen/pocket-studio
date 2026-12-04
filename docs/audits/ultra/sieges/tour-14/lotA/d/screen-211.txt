@@ -1,0 +1,29 @@
+Écran 211 (588x1278)
+dessin @ 294,36
+texte « Efectos del pad » @ 231,108
+texte « Cerrar » @ 501,108
+bouton « Pad 1 · Kick » [sélectionné] @ 126,189
+bouton « Pad 2 · Kick 2 » @ 353,189
+bouton « Pad 3 · Caja » @ 129,261
+bouton « Pad 4 · Caja 2 » @ 361,261
+bouton « Pad 5 · Clap » @ 129,333
+bouton « Pad 6 · Hi-hat » @ 360,333
+bouton « Pad 7 · Hi-hat abierto » @ 192,405
+bouton « Pad 8 · Tom grave » @ 170,477
+bouton « Pad 9 · Tom medio » @ 173,549
+bouton « Pad 10 · Tom agudo » @ 180,621
+bouton « Pad 11 · Rim » @ 449,621
+bouton « Pad 12 · Cowbell » @ 160,693
+bouton « Pad 13 · Platillo » @ 431,693
+bouton « Pad 14 · Shaker » @ 153,765
+bouton « Pad 15 · Conga » @ 416,765
+bouton « Pad 16 · Zap » @ 130,837
+texte « Efectos · pad 1 (Kick) » @ 164,908
+texte « Efectos en uso: 0 de 8 » @ 176,964
+texte « Ninguno por ahora: añade un efecto o toca un ambiente ya listo. » @ 294,1027
+bouton + «   Añadir un efecto » @ 294,1105
+texte « Ambientes ya listos » @ 157,1178
+bouton « ? » @ 312,1178
+bouton « Para: Kick » [sélectionné] @ 117,1249
+bouton ★ « Favoritos » @ 319,1249
+bouton « Ambiente » [coupé] @ 495,1249

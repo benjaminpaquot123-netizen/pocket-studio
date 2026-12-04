@@ -1,0 +1,55 @@
+Écran 95 (900x1509)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 231,42
+texte « Pro » @ 489,42
+bouton « A » ▾ @ 564,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ▶ « this part » @ 855,42
+bouton « 92  BPM » @ 65,114
+bouton « ? » @ 855,114
+onglet « Drums 16 pads » [sélectionné] @ 76,183
+onglet « Vocals Microphone » @ 236,183
+onglet « Remix Split » @ 389,183
+bouton + «  Track » @ 537,183
+bouton (marque-page et +) «  Keep in my library » [coupé] @ 450,248
+texte « Adjust the sound: start, end, pitch… » @ 245,329
+bouton (dossier ouvert) «  Import » @ 243,413
+bouton (micro) «  Mic » @ 657,413
+texte « Pack onto the next pads: » @ 154,474
+bouton (dossier ouvert) « Folder » › @ 243,542
+bouton (dossier ouvert) « .zip » › @ 657,542
+texte « 1 bar » @ 316,632
+texte « 2 bars » @ 419,632
+texte « 4 bars » @ 530,632
+texte « Capture the whole song: » @ 153,632
+texte « Back to the Hi-hat sound » @ 187,716
+bouton « Metronome » @ 125,848
+bouton « Count-in » @ 290,848
+bouton « ? » @ 393,848
+bouton « Effects » @ 800,848
+bouton « ? » @ 133,917
+texte « Swing » @ 77,918
+texte « 24% » @ 833,917
+texte « Target: 27% » @ 98,964
+texte « − » @ 85,1026
+curseur [état « 24% », à 23 %, poignée @ 285,1026] @ 450,1026
+texte « + » @ 814,1026
+icône (liste) « Chapters » @ 759,1110
+texte « The drums Chapter 2/14 · Step 4/8 · Pro » @ 366,1110
+icône ⌃ @ 843,1110
+icône (rond coché) « Passed Next step » → @ 450,1209
+icône ↶ « Undo » @ 124,1293
+icône ↷ « Redo » [désactivé] @ 284,1293
+bouton ▶ « the song » @ 444,1293
+texte « 92 Tempo » @ 610,1293
+icône (trois points reliés) « Share » @ 776,1293
+onglet (ligne brisée et points) « Structure » @ 85,1389
+onglet (touches de piano) « Sounds » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « More » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

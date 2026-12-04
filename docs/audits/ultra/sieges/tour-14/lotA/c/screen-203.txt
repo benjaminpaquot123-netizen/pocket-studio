@@ -1,0 +1,50 @@
+Écran 203 (900x1509)
+texte « Effects · pad 3 (Boom bap selection · Snare) » @ 425,60
+texte « Effects in place: 1 of 8 » @ 163,123
+bouton « 1. Widener » @ 306,180
+icône ⏻ @ 597,180
+icône ⌃ [désactivé] @ 669,180
+icône ⌄ [désactivé] @ 741,180
+icône ✕ @ 813,180
+texte « Plays in: » @ 89,258
+bouton « All » [sélectionné] @ 175,258
+bouton « A · Chorus » @ 301,258
+bouton « B · Intro » @ 453,258
+bouton « C · Verse » @ 596,258
+texte « An effect can play in some parts only: tap their letters. » @ 297,313
+bouton + «   Add an effect » @ 450,369
+texte « Also set on this sound: » @ 169,435
+texte « Shared reverb » @ 425,468
+texte « 42% » @ 824,468
+curseur [état « 42% », à 41 %, poignée @ 386,522] @ 450,522
+bouton « ? » @ 264,594
+texte « Ready-made vibes » @ 147,595
+bouton « For: Drums » [sélectionné] @ 132,664
+bouton ★ « Favourites » @ 312,664
+bouton « Ambience » @ 488,664
+bouton « Colour » @ 633,664
+bouton « Dirt » @ 744,664
+bouton « Motion » [coupé] @ 822,664
+texte « Style: » @ 77,748
+bouton « Acid » @ 161,748
+bouton « Techno » @ 281,748
+bouton « DnB » @ 399,748
+bouton « Dubstep » @ 521,748
+bouton « House » @ 656,748
+bouton « Lo-fi » @ 772,748
+bouton « Punch » @ 108,832
+bouton « EDM pump » @ 255,832
+bouton « Crunchy » @ 413,832
+bouton « Lo-Fi Tape » @ 569,832
+bouton « Small room » @ 739,832
+bouton « Rumble » @ 114,904
+bouton « No effect » @ 258,904
+texte « Tap a vibe to try it: you can always go back with Undo. » @ 450,979
+texte « Keep your finger on a vibe to hear it; let go and your sound comes back. » @ 378,1031
+bouton « ? » @ 248,1078
+texte « XY pad, up-down: » @ 134,1078
+bouton « Space » [sélectionné] @ 107,1148
+bouton « Dirt » @ 216,1148
+bouton « Motion » @ 328,1148
+texte « ↑ Distant » @ 450,1208
+texte « Close » @ 801,1437

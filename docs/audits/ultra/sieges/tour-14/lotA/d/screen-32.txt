@@ -1,0 +1,58 @@
+Écran 32 (588x1278)
+icône (dossier ouvert) ✓ « Mi proyecto 1 Guardado » @ 136,42
+bouton « Pro » @ 302,42
+bouton « A » ▾ @ 380,42
+icône ● @ 456,42
+bouton ▶ « esta parte » @ 535,42
+bouton « 120 BPM » @ 46,123
+bouton « ? » @ 543,123
+onglet « Batería 16 pads » [sélectionné] @ 89,204
+onglet « Voz Micro » @ 237,204
+onglet « Remix Separar » @ 385,204
+bouton «  Pista » + [coupé] @ 519,205
+image → @ 577,205
+texte « Clap » [coupé] @ 89,257
+bouton « 1 » [état « vacío »] @ 70,331
+bouton [état « vacío »] @ 133,331
+bouton [état « vacío »] @ 197,332
+bouton [état « vacío »] @ 261,332
+bouton « 2 » [état « golpe, fuerza 50 % »] @ 325,332
+bouton [état « vacío »] @ 389,332
+bouton [état « vacío »] @ 453,332
+bouton [état « vacío »] @ 517,332
+bouton « 3 » [état « vacío »] @ 70,410
+bouton [état « vacío »] @ 133,410
+bouton [état « vacío »] @ 197,411
+bouton [état « vacío »] @ 261,411
+bouton « 4 » [état « golpe, fuerza 100 % »] @ 325,411
+bouton [état « vacío »] @ 389,411
+bouton [état « vacío »] @ 453,411
+bouton [état « vacío »] @ 517,411
+bouton « Golpes » [coupé, sélectionné] @ 114,492
+bouton « Redobles » [coupé] @ 279,492
+bouton « Pan » [coupé] @ 423,492
+bouton « Tono » [coupé] @ 513,492
+texte « El beat Capítulo 2/14 · Paso 3/9 · Pro » @ 202,562
+icône (liste) « Capítulos » @ 439,563
+icône ⌄ @ 531,563
+image (coupe) @ 57,697
+texte « ¡Bravo, lo has conseguido! » @ 271,660
+texte « Escucha tu resultado y toca “Paso siguiente” cuando quieras. » @ 319,717
+bouton ▶ «  Escuchar tu resultado » @ 154,881
+bouton ▶ «  Escuchar el ejemplo » @ 433,881
+icône ← «  Anterior » @ 112,976
+bouton « Paso siguiente  » → @ 432,976
+icône ↶ « Deshacer » @ 68,1061
+icône ↷ « Rehacer » [désactivé] @ 176,1061
+bouton ▶ « la canción » @ 290,1061
+texte « 120 Tempo » @ 405,1061
+icône (trois points reliés) « Compartir » @ 518,1061
+onglet (ligne brisée et points) « Estructura » @ 54,1158
+onglet (touches de piano) « Sonidos » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Más » @ 534,1158
+texte « ●  REC » @ 356,1248
+texte « ✎  Anotar » @ 454,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 160,1248

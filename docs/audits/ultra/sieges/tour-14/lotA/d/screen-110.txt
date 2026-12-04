@@ -1,0 +1,29 @@
+Écran 110 (588x1278)
+dessin @ 294,36
+texte « Sub » @ 240,108
+texte « Cerrar » @ 501,108
+bouton « Mudo » @ 87,189
+bouton « Solo » @ 217,189
+texte « Volumen » @ 241,263
+texte « +0,0 dB » @ 511,263
+curseur [état « +0,0 dB », à 80 %, poignée @ 452,337] @ 294,337
+texte « Pan » @ 51,411
+bouton « ? » @ 100,411
+texte « Centro » @ 517,411
+curseur [état « Centro », à 50 %, poignée @ 294,485] @ 294,485
+bouton (barres de son) «  Lo que suena » @ 156,572
+bouton (courbe) «  Curvas » @ 432,572
+texte « Efectos » @ 75,643
+texte « Efectos en uso: 0 de 8 » @ 176,699
+texte « Ninguno por ahora: añade un efecto o toca un ambiente ya listo. » @ 294,762
+bouton ✕ «   Cerrar la lista de efectos » @ 294,840
+texte « Toca los efectos que quieras: se añaden uno tras otro, en orden. » @ 294,918
+texte « Distorsión y color » @ 143,983
+bouton + « Ecualizador » @ 140,1049
+bouton + « Saturación » @ 375,1049
+bouton + « Bitcrusher » @ 131,1124
+bouton + « EQ paramétrico » @ 389,1124
+bouton + « Vinilo viejo » @ 135,1199
+bouton + « Walkie-talkie » @ 381,1199
+bouton + « Distorsión » [coupé] @ 129,1264
+bouton + « Bajo audible » [coupé] @ 363,1264

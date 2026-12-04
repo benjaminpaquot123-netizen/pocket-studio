@@ -1,0 +1,15 @@
+Écran 7 (588x1278)
+texte « أتعلّم » @ 458,48
+icône ← @ 528,48
+texte « تصنع المقطوعة كلها بنفسك، خطوة بخطوة: أنا أشرح وأتحقق. » @ 303,120
+texte « اختر أسلوبك » @ 507,177
+bouton « Drill 142 BPM » → [coupé] @ 294,226
+bouton « Phonk 130 BPM » → @ 294,301
+bouton « Boom bap 92 BPM » → @ 294,415
+bouton « Grime 140 BPM » → @ 294,529
+bouton « Jersey club 140 BPM » → @ 294,643
+bouton « Lo-fi hip-hop 84 BPM » → @ 294,757
+bouton « Reggaeton 96 BPM » → @ 294,871
+bouton « Afrobeats 105 BPM » → @ 294,985
+bouton « Synthwave 105 BPM » → @ 294,1099
+bouton « Pop 116 BPM » → @ 294,1213

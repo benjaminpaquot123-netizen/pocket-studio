@@ -1,0 +1,35 @@
+Écran 139 (588x1278)
+icône (dossier ouvert) ✓ @ 161,42
+bouton « Simple » @ 367,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 84 Tempo » @ 83,144
+bouton « ? » @ 543,144
+image ← @ 10,231
+bouton « Accords Rhodes FM » [coupé] @ 86,230
+bouton « Basse sub » @ 240,230
+bouton « Mélodie filtrée » ⋮ @ 448,230
+image → @ 577,231
+texte « Ta première partie : le Refrain Chapitre 6/13 · Étape 1/2 · Facile » @ 199,376
+icône (liste) « Chapitres » @ 436,376
+icône ⌄ @ 531,376
+texte « Écoute ta boucle quelques secondes (tout ce que tu as fait), puis l'exemple. Tout joue en même temps : c'est le Refrain, la partie la plus pleine. » [coupé] @ 294,574
+icône « Lire la suite » ⌄ @ 294,672
+bouton ▶ «   Écouter ton résultat » @ 294,747
+bouton ▶ «  Écouter l'exemple » @ 294,833
+icône ← «  Précédent » @ 156,919
+icône « Suivant  » → @ 458,919
+texte « 84 Tempo » @ 432,1022
+icône ↶ « Annuler » @ 49,1023
+image ↷ @ 135,1011
+icône ▶ « le morceau » @ 273,1023
+icône ⋮ « Plus » @ 539,1022
+onglet (lignes et note) « Mon morceau » @ 54,1146
+onglet (quatre carrés) « Rythme » @ 174,1146
+onglet (touches de piano) « Clavier » [sélectionné] @ 294,1146
+onglet (curseurs) « Mix » @ 414,1146
+onglet (trois points reliés) « Partager » @ 534,1146
+texte « ●  REC » @ 314,1248
+texte « ✎  Noter » @ 437,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 135,1248

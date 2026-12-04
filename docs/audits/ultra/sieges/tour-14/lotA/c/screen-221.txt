@@ -1,0 +1,50 @@
+Écran 221 (900x1509)
+icône (dossier ouvert) ✓ « My song Saved » @ 270,42
+texte « Pro » @ 567,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ▶ « this part » @ 855,42
+bouton « 92  BPM » @ 65,114
+icône (flèches en boucle) « Verse looping bar 7/8 » ▾ @ 230,114
+bouton (flèches en boucle) « Loop » [état « off »] @ 752,114
+bouton « ? » @ 855,114
+image (courbe) @ 0,0
+texte « Fade-out » @ 87,170
+bouton « None » @ 94,233
+bouton « Short (3 s) » [sélectionné] @ 233,233
+bouton « Long (8 s) » @ 397,233
+bouton « Advanced Track by track · FLAC · MIDI · 48 kHz · 24 bits » ⌄ @ 450,318
+bouton « Make the song file » @ 450,404
+texte « Saved in Music › BenStudio: My-song-20261204-144759.wav » @ 323,465
+texte « ✓ Ready to share » @ 131,506
+texte « Length: 3 min 29 s » @ 127,537
+texte « Level: on target (Auto (style)) » @ 175,567
+texte « Peak: under the limit, no clipping » @ 191,597
+texte « WAV, 48 kHz, 24-bit » @ 134,627
+texte « −10.0 LUFS integrated · peak −5.1 dBTP » @ 220,674
+bouton « ? » @ 420,674
+texte « Target: Auto (style) · −10 LUFS » @ 180,721
+bouton « Share » @ 450,783
+texte « Export your song Tutorial finished: well done! · Pro » @ 366,867
+icône (liste) « Chapters » @ 759,867
+icône ⌄ @ 843,867
+image (coupe) @ 42,966
+texte « Well done, your song is finished! You can listen to it all again and keep changing it. » @ 477,966
+bouton ■ «  Stop » @ 450,1047
+bouton ↺ «  Restart the tutorial » @ 450,1128
+bouton ✕ «  Close the tutorial » @ 450,1209
+icône ↶ « Undo » @ 124,1293
+icône ↷ « Redo » [désactivé] @ 284,1293
+bouton ■ « the song » @ 444,1293
+texte « 92 Tempo » @ 610,1293
+icône (trois points reliés) « Share » @ 776,1293
+onglet (ligne brisée et points) « Structure » @ 85,1389
+onglet (touches de piano) « Sounds » @ 268,1389
+onglet (curseurs) « Mix » [sélectionné] @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « More » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

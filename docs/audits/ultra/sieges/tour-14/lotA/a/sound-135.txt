@@ -1,0 +1,2 @@
+Son : rien ne joue.
+Banc : l'écran ne s'est pas posé en 8 s sous le banc (Robolectric) ; il continue image par image. Ce n'est pas un défaut de l'appli.

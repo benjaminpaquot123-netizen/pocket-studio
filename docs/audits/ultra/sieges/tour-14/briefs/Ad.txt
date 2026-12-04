@@ -1,0 +1,11 @@
+First read and follow docs/audits/ultra/sieges/tour-14/consignes-testeur.md (method v2) and write your report with EXACTLY its template.
+SEAT=docs/audits/ultra/sieges/tour-14/lotA/d (seat d, lot A; lang es, device phone, font 130, mode pro, options -, mission tuto-pro, budget 260 gestures).
+Profile (id t14-Ad): Confirmé, 41 ans, DJ deep house, police 130 %, hispanophone : choisis le tuto du style deep_house (Pro) et suis-le jusqu'au « Bravo » ; saute une étape qu'il connaît puis revient la faire ; vérifie que chaque consigne colle à ce qu'il voit et que l'espagnol emploie les mots de l'écran. Act as this person (habits, patience, vocabulary).
+Mission tuto-pro; its 3 goals (ids, the bench checks them): chap1 (1er chapitre fini), chap3 (3e chapitre fini), bravo (« Bravo » du tuto).
+Promises to check, one « promesse: » line each in your report, with its id (one line per id, never twice):
+  - id=P059 | « Bravo, c'est réussi ! » / « Réussi » / « Fait » (le tuto dit que l'étape est bonne)
+  - id=P061 | « Bravo, ton morceau est fini ! Tu peux tout réécouter et continuer à le changer. »
+  - id=P063 | « Le mode choisit aussi le niveau du tuto. » / « Avec le tuto Facile »
+  - id=P020 | « ↶ ↷ Annuler et rétablir : on peut toujours revenir en arrière. » / « Une erreur ? ↶ répare tout, autant de fois que tu veux. »
+Your report docs/audits/ultra/sieges/tour-14/lotA/d/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
+Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.

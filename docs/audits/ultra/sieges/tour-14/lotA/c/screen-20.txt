@@ -1,0 +1,70 @@
+Écran 20 (900x1509)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 231,42
+texte « Pro » @ 489,42
+bouton « A » ▾ @ 564,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ▶ « this part » @ 855,42
+bouton « 92  BPM » @ 65,114
+bouton « ? » @ 855,114
+onglet « Drums 16 pads » [sélectionné] @ 76,183
+onglet « Vocals Microphone » @ 236,183
+onglet « Remix Split » @ 389,183
+bouton + «  Track » @ 537,183
+bouton « Kick FX » @ 123,286
+bouton « Kick 2 » @ 341,286
+bouton « Snare FX » @ 559,286
+bouton « Snare 2 » @ 777,286
+bouton « Clap FX » @ 123,384
+bouton « Hi-hat L 30 » @ 341,384
+bouton « Open hi-hat R 30 » @ 559,384
+bouton « Low tom » @ 777,384
+bouton « Mid tom R 45 » @ 123,482
+bouton « High tom FX » @ 341,482
+bouton « Rim R 50 » @ 559,482
+bouton « Cowbell » @ 777,482
+bouton « Cymbal FX R 40 » @ 123,580
+bouton « Shaker L 50 » @ 341,580
+bouton « Conga » @ 559,580
+bouton « Zap » @ 777,580
+bouton « Kit: Custom » ▾ @ 116,668
+texte « Tap a pad to hear it; its cells hold the hits. Long press: change the sound. » @ 554,668
+titre « STEPS: KICK » [état « Expanded »] @ 377,775
+bouton « ? » @ 242,775
+bouton « All pads » @ 791,776
+texte « Kick » @ 80,860
+bouton « 1 » [état « empty »] @ 90,945
+bouton [état « empty »] @ 192,945
+bouton [état « empty »] @ 294,945
+bouton [état « empty »] @ 397,945
+bouton « 2 » [état « empty »] @ 500,945
+bouton [état « empty »] @ 603,945
+bouton [état « empty »] @ 706,945
+bouton [état « empty »] @ 809,945
+bouton « 3 » [état « empty »] @ 90,1025
+bouton [état « empty »] @ 192,1025
+bouton [état « empty »] @ 294,1025
+bouton [état « empty »] @ 397,1025
+bouton « 4 » [état « empty »] @ 500,1025
+bouton [état « empty »] @ 603,1025
+bouton [état « empty »] @ 706,1025
+bouton [état « empty »] @ 809,1025
+icône (liste) « Chapters » @ 759,1110
+texte « Tempo and key Chapter 1/14 · Step 3/3 · Pro » @ 366,1110
+icône ⌃ @ 843,1110
+icône « Your turn: set the key to D minor, “Minor” scale, “D” tonic: the double bass sounds round on D3, the piano warm in the mids. “Take me there” opens the “Song key” sheet. Read » ⌃ @ 450,1209
+icône ↶ « Undo » @ 124,1293
+icône ↷ « Redo » [désactivé] @ 284,1293
+bouton ▶ « the song » @ 444,1293
+texte « 92 Tempo » @ 610,1293
+icône (trois points reliés) « Share » @ 776,1293
+onglet (ligne brisée et points) « Structure » @ 85,1389
+onglet (touches de piano) « Sounds » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « More » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

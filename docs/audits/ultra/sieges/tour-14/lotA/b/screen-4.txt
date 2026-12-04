@@ -1,0 +1,16 @@
+Écran 4 (588x1278)
+texte « أتعلّم » @ 458,48
+icône ← @ 528,48
+texte « تصنع المقطوعة كلها بنفسك، خطوة بخطوة: أنا أشرح وأتحقق. » @ 303,120
+texte « اختر أسلوبك » @ 507,177
+bouton « Acidcore 185 BPM » → [coupé] @ 294,219
+bouton « Trance 138 BPM » → @ 294,287
+bouton « House 122 BPM » → @ 294,401
+bouton « Deep house 120 BPM » → @ 294,515
+bouton « Tech house 126 BPM » → @ 294,629
+bouton « Acid house 130 BPM » → @ 294,743
+bouton « UK Garage 132 BPM » → @ 294,857
+bouton « Drum & bass 174 BPM » → @ 294,971
+bouton « Jump-up DnB 174 BPM » → @ 294,1085
+bouton « Dubstep 140 BPM » → @ 294,1199
+bouton « Minimal 128 BPM » → [coupé] @ 294,1263

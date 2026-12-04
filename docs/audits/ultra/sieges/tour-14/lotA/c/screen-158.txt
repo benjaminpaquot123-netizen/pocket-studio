@@ -1,0 +1,62 @@
+Écran 158 (900x1509)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 231,42
+texte « Pro » @ 489,42
+bouton « A » ▾ @ 564,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ▶ « this part » @ 855,42
+bouton « 92  BPM » @ 65,114
+bouton « ? » @ 855,114
+onglet « Drums 16 pads » [coupé] @ 64,186
+onglet « Vocals Microphone » @ 203,186
+onglet « Remix Split » @ 356,186
+bouton « Bass Sub » @ 470,186
+bouton « Chords Electric piano » @ 618,186
+bouton « Melody Strings » ⋮ @ 798,186
+image ← @ 10,187
+image → @ 889,187
+texte « Part: A » @ 55,249
+bouton « Chords » @ 104,321
+bouton « Ghost bass » @ 252,321
+texte « In time 50% » @ 418,321
+texte « 100% » @ 549,321
+texte « Clear » @ 645,321
+bouton « Melody · bar 2/8 1 more dotted note, further on → Tap here » @ 450,402
+texte « bar » @ 84,459
+bouton « 1 » @ 486,471
+bouton « 2 » [coupé] @ 853,471
+texte « E » [coupé] @ 84,507
+texte « E♭ » @ 84,531
+texte « D » @ 84,573
+texte « D♭ » @ 84,615
+texte « C5 » @ 84,657
+texte « B » @ 84,699
+texte « B♭ » @ 84,741
+texte « A » @ 84,783
+texte « A♭ » @ 84,825
+texte « G » @ 84,867
+texte « G♭ » @ 84,909
+texte « F » @ 84,951
+texte « E » @ 84,993
+texte « E♭ » @ 84,1035
+texte « D » [coupé] @ 84,1059
+dessin [coupé] @ 492,783
+icône (liste) « Chapters » @ 759,1110
+texte « The melody Chapter 5/14 · Step 1/1 · 2/2 · Pro » @ 366,1110
+icône ⌃ @ 843,1110
+icône « Your turn: create the Melody track (electric piano): D, A, F, then held D. “Copy”: the answer a fifth lower, in the scale (A, E, C, then held A), landing as 9ths and 7ths on the chords. Read » ⌃ @ 450,1209
+icône ↶ « Undo » @ 124,1293
+icône ↷ « Redo » [désactivé] @ 284,1293
+bouton ▶ « the song » @ 444,1293
+texte « 92 Tempo » @ 610,1293
+icône (trois points reliés) « Share » @ 776,1293
+onglet (ligne brisée et points) « Structure » @ 85,1389
+onglet (touches de piano) « Sounds » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « More » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

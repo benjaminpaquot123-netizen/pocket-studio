@@ -1,0 +1,17 @@
+Écran 6 (900x1509)
+icône ← @ 60,48
+texte « I'm learning » @ 198,48
+texte « You make the whole song yourself, step by step: I explain and I check. » @ 422,117
+texte « Choose your style » @ 131,168
+bouton « Gabber 175 BPM » → [coupé] @ 450,234
+bouton « Afro house 122 BPM » → @ 450,329
+bouton « Speed garage 130 BPM » → @ 450,443
+bouton « Amapiano 112 BPM » → @ 450,557
+bouton « Disco / funk 116 BPM » → @ 450,671
+bouton « Liquid DnB 174 BPM » → @ 450,785
+bouton « Neurofunk 174 BPM » → @ 450,899
+bouton « Jungle 165 BPM » → @ 450,1013
+bouton « Riddim 140 BPM » → @ 450,1127
+bouton « Trap 140 BPM » → @ 450,1241
+bouton « Drill 142 BPM » → @ 450,1355
+bouton « Phonk 130 BPM » → [coupé] @ 450,1457

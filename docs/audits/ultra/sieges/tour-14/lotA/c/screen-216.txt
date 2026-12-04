@@ -1,0 +1,30 @@
+Écran 216 (900x1509)
+dessin @ 450,339
+texte « Ready to share? » @ 157,411
+icône ✕ @ 834,411
+champ « Song name » contenu « My song » @ 450,514
+icône ✕ @ 834,521
+texte « 3:29 » @ 66,601
+texte « 3 parts » @ 152,606
+bouton ■ «  Stop » @ 793,636
+texte « Volume: −10.0, the usual volume of your style » @ 367,634
+texte « details » @ 619,670
+bouton « ? » @ 683,669
+interrupteur « “Share” also renames the song “My project 1”. » [coché] @ 450,745
+bouton « Streaming » @ 276,835
+bouton « Club » @ 410,835
+bouton « Auto (style) » [sélectionné] @ 552,835
+bouton « Off » @ 686,835
+texte « Target loudness » @ 110,835
+bouton « ? » @ 757,835
+texte (rond coché) « All set: no solo left on, no track muted. » @ 450,905
+bouton (clap de cinéma) «   Video for social media · 30 s » @ 450,975
+bouton (notes sur une pile) « More files Track by track, MIDI, FLAC… in Mix » › @ 428,1071
+bouton « ? » @ 848,1071
+bouton (boîte, flèche vers le bas) « Share the song (.zip) For another device or a backup copy » › @ 428,1173
+bouton « ? » @ 848,1173
+bouton « M4A · for sharing » [sélectionné] @ 144,1269
+bouton « WAV · max quality » @ 387,1269
+bouton (trois points reliés) «   Share » @ 450,1365
+bouton (dossier) « My files Find and share: M4A, WAV, video, .zip » › @ 428,1467
+bouton « ? » @ 848,1467

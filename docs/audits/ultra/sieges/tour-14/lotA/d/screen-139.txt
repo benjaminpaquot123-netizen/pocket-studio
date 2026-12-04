@@ -1,0 +1,60 @@
+Écran 139 (588x1278)
+icône (dossier ouvert) ✓ « Mi proyecto 1 Guardado » @ 136,42
+bouton « Pro » @ 302,42
+bouton « A » ▾ @ 380,42
+icône ● @ 456,42
+bouton ▶ « esta parte » @ 535,42
+bouton « 120 BPM » @ 46,123
+bouton « ? » @ 543,123
+bouton « Bajo redondo » [coupé] @ 49,204
+bouton « Sub puro » @ 137,204
+bouton « Acordes Piano FM » @ 277,204
+bouton « Melodía Voz robot » ⋮ @ 466,204
+image ← @ 10,205
+image → @ 577,205
+texte « Parte: A » @ 74,273
+texte « − » [coupé] @ 162,301
+texte « + » [coupé] @ 361,301
+texte « A tiempo 50 % » [coupé] @ 499,351
+bouton « Acordes » @ 123,351
+bouton « Bajo fantasma » @ 329,351
+bouton « Melodía · compás 1/8 Quedan 3 notas punteadas por tocar » @ 294,462
+texte « comp. » @ 69,554
+bouton « 1 » @ 321,562
+dessin @ 69,600
+dessin @ 69,610
+dessin @ 69,620
+dessin @ 69,630
+dessin @ 69,640
+dessin @ 69,650
+dessin @ 69,660
+dessin @ 69,670
+dessin @ 69,680
+dessin @ 69,690
+dessin @ 69,700
+dessin @ 69,710
+dessin @ 69,720
+dessin @ 69,730
+dessin @ 69,740
+dessin @ 69,750
+dessin @ 69,760
+dessin [coupé] @ 69,765
+dessin [coupé] @ 321,680
+texte « La voz Capítulo 5/14 · Paso 1/2 · 2/2 · Pro » @ 202,834
+icône (liste) « Capítulos » @ 439,835
+icône ⌃ @ 531,835
+icône « Te toca: crea la pista Melodía (una voz): un chop en el compás 1, la respuesta (Do, La♭) en el compás 4, nada en medio. Leer » ⌃ @ 294,965
+icône ↶ « Deshacer » @ 68,1061
+icône ↷ « Rehacer » [désactivé] @ 176,1061
+bouton ▶ « la canción » @ 290,1061
+texte « 120 Tempo » @ 405,1061
+icône (trois points reliés) « Compartir » @ 518,1061
+onglet (ligne brisée et points) « Estructura » @ 54,1158
+onglet (touches de piano) « Sonidos » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Más » @ 534,1158
+texte « ●  REC » @ 356,1248
+texte « ✎  Anotar » @ 454,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 160,1248

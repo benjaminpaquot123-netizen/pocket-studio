@@ -1,0 +1,39 @@
+Écran 244 (588x1278)
+icône (dossier ouvert) ✓ « Mi canción » @ 176,42
+bouton « Pro » @ 381,42
+icône ● @ 456,42
+bouton ▶ « esta parte » @ 535,42
+bouton « 120 BPM » @ 46,123
+icône « Break comp. 49/96 » ▾ @ 202,123
+bouton (flèches en boucle) [état « desactivado »] @ 462,123
+bouton « ? » @ 543,123
+image (courbe) @ 0,0
+bouton « Lo que suena » [coupé] @ 294,166
+titre « CURVAS » [état « Desplegado »] @ 205,270
+bouton « ? » @ 219,270
+bouton ● « Grabar » @ 457,270
+texte « Haz que un ajuste se mueva solo: elígelo y dibuja su curva (con el dedo, o una línea en dos toques). » [coupé] @ 294,351
+texte « Los efectos Capítulo 11/14 · Paso 2/2 · Pro » @ 202,435
+icône (liste) « Capítulos » @ 439,436
+icône ⌄ @ 531,436
+texte « Te toca: automatiza el “Corte” del filtro de la pista “Acordes” en el Break: una curva que sube del principio al final, el piano se abre. » @ 294,593
+texte « ▸ ¿Por qué? » @ 294,714
+bouton (doigt qui touche) «   Llévame » @ 294,783
+bouton ▶ «  Escuchar el ejemplo » @ 154,881
+bouton (œil) «  Muéstramelo » @ 433,881
+icône ← «  Anterior » @ 112,976
+icône « Siguiente  » → @ 466,976
+icône ↶ « Deshacer » @ 68,1061
+icône ↷ « Rehacer » [désactivé] @ 176,1061
+bouton ▶ « la canción » @ 290,1061
+texte « 120 Tempo » @ 405,1061
+icône (trois points reliés) « Compartir » @ 518,1061
+onglet (ligne brisée et points) « Estructura » @ 54,1158
+onglet (touches de piano) « Sonidos » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Más » @ 534,1158
+texte « ●  REC » @ 356,1248
+texte « ✎  Anotar » @ 454,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 160,1248

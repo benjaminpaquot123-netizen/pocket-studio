@@ -1,0 +1,19 @@
+Écran 238 (588x1278)
+dessin @ 294,244
+texte « ¿Listo para compartir? » @ 230,304
+icône ✕ @ 522,331
+bouton « ↓ Más abajo » @ 134,357
+champ « Nombre de la canción » contenu « Mi canción » @ 294,454
+icône ✕ @ 522,462
+texte « 3:12 » @ 71,549
+texte « 6 partes » @ 182,551
+texte « Volumen: −8,0, fuerte, como la música de club » @ 171,626
+bouton ▶ «  Escuchar » @ 441,629
+texte « detalles » @ 207,705
+bouton « ? » @ 289,705
+interrupteur « “Compartir” también cambia el nombre de la canción “Mi proyecto 1”. » [coché] @ 294,802
+bouton « M4A · para compartir » [sélectionné] @ 199,928
+bouton « WAV · calidad máx. » @ 185,1009
+bouton (trois points reliés) «   Compartir » @ 294,1105
+bouton (dossier) « Mis archivos Encontrar y compartir: M4A, WAV, vídeo, .zip » › @ 271,1221
+bouton « ? » @ 535,1221

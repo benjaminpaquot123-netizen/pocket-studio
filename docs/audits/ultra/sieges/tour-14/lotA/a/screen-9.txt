@@ -1,0 +1,11 @@
+Écran 9 (588x1278)
+texte « J'apprends » @ 242,48
+icône ← @ 60,48
+texte « Tu fais tout le morceau toi-même, étape par étape : je t'explique et je vérifie. » @ 294,225
+texte « Choisis ton style » @ 194,397
+bouton « Riddim 140 BPM » → [coupé] @ 294,483
+bouton « Trap 140 BPM » → @ 294,610
+bouton « Drill 142 BPM » → @ 294,776
+bouton « Phonk 130 BPM » → @ 294,942
+bouton « Boom bap 92 BPM » → @ 294,1108
+bouton « Grime 140 BPM » → [coupé] @ 294,1231

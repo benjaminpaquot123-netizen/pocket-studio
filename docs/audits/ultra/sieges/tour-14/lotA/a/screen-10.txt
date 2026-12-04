@@ -1,0 +1,11 @@
+Écran 10 (588x1278)
+texte « J'apprends » @ 242,48
+icône ← @ 60,48
+texte « Tu fais tout le morceau toi-même, étape par étape : je t'explique et je vérifie. » @ 294,225
+texte « Choisis ton style » @ 194,397
+bouton → « Boom bap 92 BPM » [coupé] @ 294,471
+bouton « Grime 140 BPM » → @ 294,586
+bouton « Jersey club 140 BPM » → @ 294,752
+bouton « Lo-fi hip-hop 84 BPM » → @ 294,918
+bouton « Reggaeton 96 BPM » → @ 294,1084
+bouton « Afrobeats 105 BPM » → [coupé] @ 294,1219

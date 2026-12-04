@@ -1,0 +1,11 @@
+Écran 8 (588x1278)
+texte « J'apprends » @ 242,48
+icône ← @ 60,48
+texte « Tu fais tout le morceau toi-même, étape par étape : je t'explique et je vérifie. » @ 294,225
+texte « Choisis ton style » @ 194,397
+bouton « Disco / funk 116 BPM » → [coupé] @ 294,495
+bouton « Liquid DnB 174 BPM » → @ 294,634
+bouton « Neurofunk 174 BPM » → @ 294,800
+bouton « Jungle 165 BPM » → @ 294,966
+bouton « Riddim 140 BPM » → @ 294,1132
+bouton → « Trap 140 BPM » [coupé] @ 294,1243

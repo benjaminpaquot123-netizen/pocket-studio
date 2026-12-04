@@ -1,0 +1,52 @@
+Écran 85 (588x1278)
+icône (dossier ouvert) ✓ @ 161,42
+bouton « Simple » @ 367,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 84 Tempo » @ 83,144
+bouton « ? » @ 543,144
+icône « Partie : A » ▾ @ 121,240
+texte « Mesure 2/2 » @ 162,302
+texte « Charley · Encore 6 cases en pointillé ici » @ 286,344
+bouton « 1 » [état « coup, force 100 % »] @ 70,408
+bouton [état « vide »] @ 133,408
+bouton [état « coup, force 100 % »] @ 197,409
+bouton [état « coup, force 100 % »] @ 261,409
+bouton « 2 » [état « coup, force 100 % »] @ 325,409
+bouton [état « vide »] @ 389,409
+bouton [état « coup, force 100 % »] @ 453,409
+bouton [état « vide »] @ 517,409
+bouton « 3 » [état « vide, en pointillé : à toucher »] @ 70,487
+bouton [état « vide »] @ 133,487
+bouton [état « vide, en pointillé : à toucher »] @ 197,488
+bouton [état « vide, en pointillé : à toucher »] @ 261,488
+bouton « 4 » [état « vide, en pointillé : à toucher »] @ 325,488
+bouton [état « vide »] @ 389,488
+bouton [état « vide, en pointillé : à toucher »] @ 453,488
+bouton [état « vide, en pointillé : à toucher »] @ 517,488
+texte « Remplir » @ 110,573
+texte « tout » @ 232,573
+texte « 1/2 » @ 326,573
+texte « 1/4 » @ 411,573
+texte « Décalage » @ 136,645
+texte « ⇠ » @ 260,645
+texte « ⇢ » @ 335,645
+texte « Effacer » @ 455,645
+texte « Vider · Mesure 2 » @ 210,717
+texte « Touche une case pour ajouter un coup, glisse le doigt pour en peindre plusieurs. Appui long sur un coup : force et roulements (×2 à ×8). » [coupé] @ 294,785
+icône « À toi : sur le pad « Charley », touche les cases en pointillé. Lire » ⌃ @ 258,897
+icône ⌃ @ 531,897
+texte « 84 Tempo » @ 432,1022
+icône ↶ « Annuler » @ 49,1023
+image ↷ @ 135,1011
+icône ▶ « le morceau » @ 273,1023
+icône ⋮ « Plus » @ 539,1022
+onglet (lignes et note) « Mon morceau » @ 54,1146
+onglet (quatre carrés) « Rythme » [sélectionné] @ 174,1146
+onglet (touches de piano) « Clavier » @ 294,1146
+onglet (curseurs) « Mix » @ 414,1146
+onglet (trois points reliés) « Partager » @ 534,1146
+texte « ●  REC » @ 314,1248
+texte « ✎  Noter » @ 437,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 135,1248

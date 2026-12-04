@@ -1,0 +1,71 @@
+Écran 211 (900x1509)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 270,42
+texte « Pro » @ 567,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ▶ « this part » @ 855,42
+bouton « 92  BPM » @ 65,114
+icône (flèches en boucle) « Verse looping bar 1/8 » ▾ @ 230,114
+bouton (flèches en boucle) « Loop » [état « off »] @ 752,114
+bouton « ? » @ 855,114
+bouton (haut-parleur et ondes) [coupé, allumé, état « on »] @ 57,147
+curseur [état « +0.0 dB », à 80 %, poignée @ 84,185] @ 84,226
+bouton (casque) [coupé, état « off »] @ 111,147
+texte « +0.0 » @ 84,312
+icône (étincelles) « 2 » @ 84,350
+bouton (haut-parleur et ondes) [coupé, allumé, état « on »] @ 177,147
+curseur [état « +0.0 dB », à 80 %, poignée @ 204,185] @ 204,226
+bouton (casque) [coupé, état « off »] @ 231,147
+texte « +0.0 » @ 204,312
+bouton (haut-parleur et ondes) [coupé, allumé, état « on »] @ 297,147
+curseur [état « +0.0 dB », à 80 %, poignée @ 324,185] @ 324,226
+bouton (casque) [coupé, état « off »] @ 351,147
+texte « +0.0 » @ 324,312
+bouton (haut-parleur et ondes) [coupé, allumé, état « on »] @ 417,147
+curseur [état « -5.4 dB », à 58 %, poignée @ 444,214] @ 444,226
+bouton (casque) [coupé, état « off »] @ 471,147
+texte « -5.4 » @ 444,312
+icône (étincelles) « 1 » @ 444,350
+bouton (haut-parleur et ondes) [coupé, allumé, état « on »] @ 537,147
+curseur [état « -5.4 dB », à 58 %, poignée @ 564,214] @ 564,226
+bouton (casque) [coupé, état « off »] @ 591,147
+texte « -5.4 » @ 564,312
+bouton (haut-parleur et ondes) [coupé, allumé, état « on »] @ 657,147
+curseur [état « +0.0 dB », à 80 %, poignée @ 684,185] @ 684,226
+bouton (casque) [coupé, état « off »] @ 711,147
+texte « +0.0 » @ 684,312
+image (courbe) @ 60,460
+texte « Curves and effects » @ 203,446
+texte « Nothing moves yet: open a filter, raise a volume… » @ 317,477
+bouton « Automate » @ 243,539
+bouton « What's playing » @ 657,539
+titre « CURVES » [état « Expanded »] @ 371,674
+bouton « ? » @ 193,674
+bouton ● « Record » @ 779,674
+texte « Make a setting move on its own: pick it, then draw its curve (with your finger, or a line in two taps). » @ 450,749
+bouton + «  Automate a setting » @ 195,821
+bouton (vagues) «  What's playing » @ 490,821
+texte « The mix Chapter 12/14 · Done · Pro » @ 366,903
+icône (liste) « Chapters » @ 759,903
+icône ⌄ @ 843,903
+image (coupe) @ 57,1007
+texte « Well done, chapter finished! » @ 235,993
+texte « Listen to your song as it is now, then go on to the next chapter: “Mastering”. » @ 430,1021
+icône ← @ 57,1209
+bouton ■ «  Stop » @ 294,1209
+bouton « Next chapter  » → @ 594,1209
+icône ↶ « Undo » @ 124,1293
+icône ↷ « Redo » [désactivé] @ 284,1293
+bouton ■ « the song » @ 444,1293
+texte « 92 Tempo » @ 610,1293
+icône (trois points reliés) « Share » @ 776,1293
+onglet (ligne brisée et points) « Structure » @ 85,1389
+onglet (touches de piano) « Sounds » @ 268,1389
+onglet (curseurs) « Mix » [sélectionné] @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « More » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

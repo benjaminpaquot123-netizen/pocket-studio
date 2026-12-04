@@ -1,0 +1,16 @@
+sev	famille	tuto	niveau	chapitre	langue	appareil	police	quoi
+finition	texte-coupe	techno	Facile	3	ar	foldable	200	texte coupé à l'écran : texte « 1/4 » [coupé] @ 315,640
+finition	texte-coupe	techno	Facile	3	ar	foldable	200	texte coupé à l'écran : texte « 1/2 » [coupé] @ 230,640
+finition	texte-coupe	techno	Facile	3	ar	foldable	200	texte coupé à l'écran : texte « الكل » [coupé] @ 144,638
+finition	texte-coupe	techno	Facile	3	ar	foldable	200	texte coupé à l'écran : texte « ملء » [coupé] @ 70,639
+finition	texte-coupe	techno	Pro	3	ar	phone360	200	texte coupé à l'écran : texte « 1 → » [coupé] @ 74,496
+banc	amenee-ratee	techno	Pro	3	de	foldable	200	le banc n'a pas pu ouvrir le chapitre : amenée tuto:techno:3 : le tuto repris n'est jamais venu
+banc	amenee-ratee	techno	Facile	3	de	foldable	200	le banc n'a pas pu ouvrir le chapitre : amenée tuto:techno:3 : le tuto repris n'est jamais venu
+banc	amenee-ratee	techno	Pro	3	fr	foldable	200	le banc n'a pas pu ouvrir le chapitre : amenée tuto:techno:3 : le tuto repris n'est jamais venu
+banc	amenee-ratee	techno	Facile	3	fr	foldable	200	le banc n'a pas pu ouvrir le chapitre : amenée tuto:techno:3 : le tuto repris n'est jamais venu
+banc	amenee-ratee	techno	Pro	3	hi	foldable	200	le banc n'a pas pu ouvrir le chapitre : amenée tuto:techno:3 : le tuto repris n'est jamais venu
+banc	amenee-ratee	techno	Facile	3	hi	foldable	200	le banc n'a pas pu ouvrir le chapitre : amenée tuto:techno:3 : le tuto repris n'est jamais venu
+banc	amenee-ratee	techno	Pro	3	ja	foldable	200	le banc n'a pas pu ouvrir le chapitre : amenée tuto:techno:3 : le tuto repris n'est jamais venu
+banc	amenee-ratee	techno	Facile	3	ja	foldable	200	le banc n'a pas pu ouvrir le chapitre : amenée tuto:techno:3 : le tuto repris n'est jamais venu
+banc	amenee-ratee	techno	Pro	3	ja	phone360	100	le banc n'a pas pu ouvrir le chapitre : amenée tuto:techno:3 : le tuto repris n'est jamais venu
+finition	texte-coupe	techno	Pro	3	ja	phone360	130	texte coupé à l'écran : texte « ? » [coupé] @ 301,330

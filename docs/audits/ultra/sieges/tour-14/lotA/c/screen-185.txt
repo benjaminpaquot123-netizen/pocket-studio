@@ -1,0 +1,53 @@
+Écran 185 (900x1509)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 270,42
+texte « Pro » @ 567,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ▶ « this part » @ 855,42
+bouton « 92  BPM » @ 65,114
+icône (flèches en boucle) « Verse looping bar 6/8 » ▾ @ 230,114
+bouton (flèches en boucle) « Loop » [état « off »] @ 752,114
+bouton « ? » @ 855,114
+onglet « Timeline » @ 91,186
+onglet « Parts » [sélectionné] @ 208,186
+icône ▶ [coupé] @ 78,219
+texte « C · Verse × 1  ·  8 bars » [coupé] @ 378,219
+icône ▶ @ 78,276
+texte « A · Chorus × 1  ·  8 bars » @ 378,276
+icône − [désactivé] @ 678,276
+icône + @ 750,276
+icône ⋮ @ 822,276
+texte « Add: » @ 65,345
+bouton « + A · Chorus » @ 142,408
+bouton « + B · Intro » @ 337,408
+bouton « + C · Verse » @ 524,408
+bouton « + New part (copy of C · Verse) » @ 231,489
+bouton « + New empty part » @ 557,489
+texte « − / + : repeats. Grey: fixed length (suggested or Live) or just once. » @ 341,550
+bouton (barres de son) «   What's playing in the song » @ 450,609
+texte « Arrange your parts Chapter 9/14 · Step 1/2 · Pro » @ 366,690
+icône (liste) « Chapters » @ 759,690
+icône ⌄ @ 843,690
+texte « Still to add: Intro. » @ 105,768
+texte « Your turn: in “Structure”, under “Add”, tap in order the buttons ending in Intro, Verse, Chorus, Verse, Chorus, Verse, Chorus, then Intro for the Outro. The next step gives them their length. » @ 450,846
+texte « ▸ Why? » @ 450,924
+bouton (doigt qui touche) «   Take me there » @ 450,1044
+bouton ▶ «  Listen to the example » @ 232,1128
+bouton (œil) «  Show me » @ 667,1128
+icône ← «  Previous » @ 101,1209
+icône « Next  » → @ 820,1209
+icône ↶ « Undo » @ 124,1293
+icône ↷ « Redo » [désactivé] @ 284,1293
+bouton ■ « the song » @ 444,1293
+texte « 92 Tempo » @ 610,1293
+icône (trois points reliés) « Share » @ 776,1293
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 85,1389
+onglet (touches de piano) « Sounds » @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « More » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

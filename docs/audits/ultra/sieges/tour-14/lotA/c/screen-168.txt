@@ -1,0 +1,64 @@
+Écran 168 (900x1509)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 270,42
+texte « Pro » @ 567,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ■ « this part » @ 855,42
+bouton « 92  BPM » @ 65,114
+icône (flèches en boucle) « Chorus looping bar 4/8 » [désactivé] @ 217,114
+bouton « ? » @ 855,114
+onglet « Timeline » [désactivé] @ 91,186
+onglet « Parts » [sélectionné] @ 208,186
+titre « THE SONG » [état « Expanded »] @ 140,279
+bouton « ? » @ 217,279
+texte « The timeline puts your parts in order, each with its length in bars. Add them in order. » @ 422,326
+texte « Add: » @ 65,367
+bouton « + New part (copy of A · Chorus) » @ 449,430
+bouton « + A · Chorus » @ 142,430
+bouton « + New empty part » @ 169,511
+bouton (barres de son) «   What's playing in the song » [coupé] @ 450,581
+texte « Understanding parts Chapter 7/14 · Step 2/4 · Pro » @ 366,651
+icône (liste) « Chapters » @ 759,651
+icône ⌄ @ 843,651
+texte « Listen to the Intro: the loop alone, like a record just put on. » @ 351,732
+texte « Intro » @ 50,780
+texte « 4 » @ 50,804
+texte « Energy » @ 55,771
+texte « Verse » @ 166,780
+texte « 16 » @ 166,804
+texte « Chorus » @ 295,780
+texte « 8 » @ 295,804
+texte « Verse » @ 423,780
+texte « 16 » @ 423,804
+texte « Chorus » @ 552,780
+texte « 8 » @ 552,804
+texte « Verse » @ 680,780
+texte « 16 » @ 680,804
+texte « Chorus » @ 809,780
+texte « 8 » @ 809,804
+texte « Outro » @ 55,849
+texte « 4 » @ 55,873
+texte «  Intro » @ 61,910
+texte «  Verse » @ 146,910
+texte «  Chorus » @ 242,910
+texte «  Outro » @ 337,910
+texte « Each number: the part's length in bars. » @ 197,940
+texte « ▸ Why? » @ 450,978
+bouton ▶ «  Listen to the example » @ 450,1125
+icône ← «  Previous » @ 101,1209
+icône « Next  » → @ 820,1209
+icône ↶ « Undo » @ 124,1293
+icône ↷ « Redo » [désactivé] @ 284,1293
+bouton ■ « the song » @ 444,1293
+texte « 92 Tempo » @ 610,1293
+icône (trois points reliés) « Share » @ 776,1293
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 85,1389
+onglet (touches de piano) « Sounds » @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « More » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

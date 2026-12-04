@@ -1,0 +1,35 @@
+Écran 109 (588x1278)
+dessin @ 294,36
+texte « Sub » @ 240,108
+texte « Cerrar » @ 501,108
+bouton « Mudo » @ 87,189
+bouton « Solo » @ 217,189
+texte « Volumen » @ 241,263
+texte « +0,0 dB » @ 511,263
+curseur [état « +0,0 dB », à 80 %, poignée @ 452,337] @ 294,337
+texte « Pan » @ 51,411
+bouton « ? » @ 100,411
+texte « Centro » @ 517,411
+curseur [état « Centro », à 50 %, poignée @ 294,485] @ 294,485
+bouton (barres de son) «  Lo que suena » @ 156,572
+bouton (courbe) «  Curvas » @ 432,572
+texte « Efectos » @ 75,643
+texte « Efectos en uso: 0 de 8 » @ 176,699
+texte « Ninguno por ahora: añade un efecto o toca un ambiente ya listo. » @ 294,762
+bouton + «   Añadir un efecto » @ 294,840
+texte « Ambientes ya listos » @ 157,913
+bouton « ? » @ 312,913
+bouton « Para: Sub » [sélectionné] @ 114,984
+bouton ★ « Favoritos » @ 312,984
+bouton « Ambiente » [coupé] @ 492,984
+texte « Estilo: » @ 60,1068
+bouton « Ácido » @ 169,1068
+bouton « Techno » @ 317,1068
+bouton « DnB » @ 453,1068
+bouton « Dubstep » [coupé] @ 539,1068
+bouton « Bajo gordo » @ 122,1152
+bouton « Growl » @ 293,1152
+bouton « Wob dubstep » @ 139,1224
+bouton « Reese DnB » @ 361,1224
+bouton « Bombeo EDM » [coupé] @ 140,1275
+bouton « Bombeo » [coupé] @ 345,1275

@@ -1,0 +1,32 @@
+Écran 116 (588x1278)
+dessin @ 294,36
+texte « Bajo » @ 240,108
+texte « Cerrar » @ 501,108
+bouton ✕ «   Cerrar la lista de efectos » [coupé] @ 294,170
+texte « Toca los efectos que quieras: se añaden uno tras otro, en orden. » @ 294,230
+texte « Distorsión y color » @ 143,295
+bouton + « Ecualizador » @ 140,361
+bouton + « Saturación » @ 375,361
+bouton + « Bitcrusher » @ 131,436
+bouton + « EQ paramétrico » @ 389,436
+bouton + « Vinilo viejo » @ 135,511
+bouton + « Walkie-talkie » @ 381,511
+bouton + « Distorsión » @ 129,586
+bouton + « Bajo audible » @ 363,586
+texte « Filtros y movimiento » @ 161,651
+bouton + « Chorus » @ 110,717
+bouton + « Filtro » @ 276,717
+bouton + « Flanger » @ 444,717
+bouton + « Phaser » @ 108,792
+bouton + « Trémolo » @ 293,792
+bouton + « Wah-wah » @ 126,867
+bouton + « Auto-pan » @ 339,867
+bouton + « Wobble » @ 112,942
+texte « Espacio » @ 78,1007
+bouton + « Ensanchador » @ 149,1073
+bouton + « Eco » @ 346,1073
+bouton + « Eco ping-pong » @ 161,1148
+bouton + « Reverb » @ 392,1148
+texte « Dinámica » @ 87,1213
+bouton + « Compresor » [coupé] @ 136,1266
+bouton + « Bombeo » [coupé] @ 350,1266

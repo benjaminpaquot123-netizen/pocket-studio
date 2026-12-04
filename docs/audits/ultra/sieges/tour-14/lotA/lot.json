@@ -1,0 +1,10 @@
+{
+  "fichiers_hors_lot": [
+    "dépôt : docs/audits/ultra/sieges/tour-14/lotB/selftest-attendus.txt",
+    "dépôt : docs/audits/ultra/sieges/tour-14/lotB/selftest-passes.txt",
+    "dépôt : docs/audits/ultra/sieges/tour-14/lotB/selftest-profils.txt",
+    "dépôt : docs/audits/ultra/sieges/tour-14/lotB/selftest-sauts-refuses.txt",
+    "dépôt : docs/audits/ultra/sieges/tour-14/lotB/selftest-scripts.log"
+  ],
+  "rapports_refuses": []
+}

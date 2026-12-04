@@ -1,0 +1,44 @@
+Écran 224 (588x1278)
+icône (dossier ouvert) ✓ « Mi proyecto 1 » @ 176,42
+bouton « Pro » @ 381,42
+icône ● @ 456,42
+bouton ▶ « esta parte » @ 535,42
+bouton « 120 BPM » @ 46,123
+icône « Break comp. 49/96 » ▾ @ 202,123
+bouton (flèches en boucle) [état « desactivado »] @ 462,123
+bouton « ? » @ 543,123
+image (courbe) @ 0,0
+texte « Suavizar » [coupé] @ 131,172
+icône (loupe −) [désactivé, coupé] @ 254,169
+texte « ×1 » [coupé] @ 308,163
+icône (loupe +) [coupé] @ 362,169
+texte « Dibuja con el dedo; dos toques rápidos borran un punto. “Suavizar” alisa un trazo tembloroso, “Deshacer” lo quita. » @ 294,264
+texte « 18,0 kHz » @ 93,356
+texte « 849 Hz » @ 94,443
+texte « 40 Hz » @ 94,533
+texte « compás » @ 93,586
+texte « 1 » @ 146,586
+texte « 2 » @ 247,586
+texte « 3 » @ 347,586
+texte « 4 » @ 446,586
+titre « SALIDA GENERAL » [état « Desplegado »] @ 201,697
+bouton « ? » @ 337,697
+texte « Volumen: — » @ 123,749
+texte « Los efectos Capítulo 11/14 · Paso 2/2 · 2/2 · Pro » @ 202,834
+icône (liste) « Capítulos » @ 439,835
+icône ⌃ @ 531,835
+icône « Te toca: automatiza el “Corte” del filtro de la pista “Acordes” en el Break: una curva que sube del principio al final, el piano se abre. Leer » ⌃ @ 294,965
+icône ↶ « Deshacer » @ 68,1061
+icône ↷ « Rehacer » [désactivé] @ 176,1061
+bouton ▶ « la canción » @ 290,1061
+texte « 120 Tempo » @ 405,1061
+icône (trois points reliés) « Compartir » @ 518,1061
+onglet (ligne brisée et points) « Estructura » @ 54,1158
+onglet (touches de piano) « Sonidos » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Más » @ 534,1158
+texte « ●  REC » @ 356,1248
+texte « ✎  Anotar » @ 454,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 160,1248

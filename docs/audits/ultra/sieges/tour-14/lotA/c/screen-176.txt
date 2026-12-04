@@ -1,0 +1,49 @@
+Écran 176 (900x1509)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 270,42
+texte « Pro » @ 567,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ■ « this part » @ 855,42
+bouton « 92  BPM » @ 65,114
+icône (flèches en boucle) « Intro looping bar 1/8 » [désactivé] @ 217,114
+bouton « ? » @ 855,114
+onglet « Timeline » [désactivé] @ 91,186
+onglet « Parts » [sélectionné] @ 208,186
+titre « THE SONG » [état « Expanded »] @ 140,279
+bouton « ? » @ 217,279
+texte « The timeline puts your parts in order, each with its length in bars. Add them in order. » @ 422,326
+texte « Add: » @ 65,367
+bouton « + New part (copy of B · Intro) » @ 615,430
+bouton « + A · Chorus » @ 142,430
+bouton « + B · Intro » @ 337,430
+bouton « + New empty part » @ 169,511
+bouton (barres de son) «   What's playing in the song » @ 450,595
+titre « SONG SETTINGS » [état « Expanded »] @ 450,661
+texte « At the end: » @ 95,727
+bouton « stop » [sélectionné] @ 208,727
+bouton « start over » @ 338,727
+icône (liste) « Chapters » @ 759,822
+texte « Build your parts Chapter 8/14 · Step 2/2 · 1/2 · Pro » @ 366,822
+icône ⌄ @ 843,822
+texte « Your turn: create the Verse from the Chorus: without the electric piano phrase, without the shaker or the open hi-hat. » @ 450,921
+texte « ▸ Why? » @ 450,981
+bouton ⊕ «   Create the “Verse” part » @ 450,1044
+bouton ▶ «  Listen to the example » @ 232,1128
+bouton (œil) «  Show me » @ 667,1128
+icône ← «  Previous » @ 101,1209
+icône « Next  » → @ 820,1209
+icône ↶ « Undo » @ 124,1293
+icône ↷ « Redo » [désactivé] @ 284,1293
+bouton ■ « the song » @ 444,1293
+texte « 92 Tempo » @ 610,1293
+icône (trois points reliés) « Share » @ 776,1293
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 85,1389
+onglet (touches de piano) « Sounds » @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « More » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

@@ -1,0 +1,62 @@
+Écran 187 (900x1509)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 270,42
+texte « Pro » @ 567,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ▶ « this part » @ 855,42
+bouton « 92  BPM » @ 65,114
+icône (flèches en boucle) « Verse looping bar 7/8 » ▾ @ 230,114
+bouton (flèches en boucle) « Loop » [état « off »] @ 752,114
+bouton « ? » @ 855,114
+onglet « Timeline » @ 91,186
+onglet « Parts » [sélectionné] @ 208,186
+bouton « Song chords B · Intro F  Dm  F  Dm  F  Dm  F  Dm C · Verse, A · Chorus Dm  B♭  Dm  Dm  Dm  B♭  Dm  Dm Tap to change the chords of the whole song. » [coupé] @ 450,234
+icône ▶ @ 78,306
+texte « B · Intro × 1  ·  8 bars » @ 378,306
+icône − [désactivé] @ 678,306
+icône + @ 750,306
+icône ⋮ @ 822,306
+icône ▶ @ 78,402
+texte « C · Verse × 1  ·  8 bars » @ 378,402
+icône − [désactivé] @ 678,402
+icône + @ 750,402
+icône ⋮ @ 822,402
+icône ▶ @ 78,498
+texte « A · Chorus × 1  ·  8 bars » @ 378,498
+icône − [désactivé] @ 678,498
+icône + @ 750,498
+icône ⋮ @ 822,498
+icône ▶ @ 78,594
+texte « C · Verse × 1  ·  8 bars » @ 378,594
+icône − [désactivé] @ 678,594
+icône + @ 750,594
+icône ⋮ @ 822,594
+icône ▶ @ 78,690
+texte « A · Chorus × 1  ·  8 bars » @ 378,690
+icône − [désactivé] @ 678,690
+icône + @ 750,690
+icône ⋮ @ 822,690
+icône (liste) « Chapters » @ 759,786
+texte « Arrange your parts Chapter 9/14 · Step 2/2 · 1/2 · Pro » @ 366,786
+icône ⌄ @ 843,786
+texte « Your turn: give each part its length: Intro 4 bars, Verse 16, Chorus 8, Outro 4. Tap a part, then under “Length”, type the number of bars and “OK”. “Set the suggested lengths” does it all at once. » @ 450,903
+texte « ▸ Why? » @ 450,981
+bouton ⊕ «   Set the suggested lengths » @ 450,1044
+bouton (œil) «  Show me » @ 450,1128
+icône ← «  Previous » @ 101,1209
+icône « Next  » → @ 820,1209
+icône ↶ « Undo » @ 124,1293
+icône ↷ « Redo » [désactivé] @ 284,1293
+bouton ■ « the song » @ 444,1293
+texte « 92 Tempo » @ 610,1293
+icône (trois points reliés) « Share » @ 776,1293
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 85,1389
+onglet (touches de piano) « Sounds » @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « More » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

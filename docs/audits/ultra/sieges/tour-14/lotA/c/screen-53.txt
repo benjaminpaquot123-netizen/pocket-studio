@@ -1,0 +1,83 @@
+Écran 53 (900x1509)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 231,42
+texte « Pro » @ 489,42
+bouton « A » ▾ @ 564,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ▶ « this part » @ 855,42
+bouton « 92  BPM » @ 65,114
+bouton « ? » @ 855,114
+onglet « Drums 16 pads » [sélectionné] @ 76,183
+onglet « Vocals Microphone » @ 236,183
+onglet « Remix Split » @ 389,183
+bouton + «  Track » @ 537,183
+texte « Bar » [coupé] @ 59,232
+bouton « ? » [coupé] @ 97,235
+texte « ◀ » [désactivé, coupé] @ 164,239
+bouton « 1 » [coupé, sélectionné] @ 245,236
+bouton « 2 » [coupé] @ 326,236
+texte « ▶ » [coupé] @ 407,239
+bouton « Follow » [coupé] @ 510,236
+texte « Bar 1/2 » @ 90,294
+texte « Bar 2 · 4 cells → » @ 750,310
+texte « Snare · 2 more dotted cells here » @ 224,323
+bouton « 1 » [état « empty »] @ 90,395
+bouton [état « empty »] @ 192,395
+bouton [état « empty »] @ 294,395
+bouton [état « empty »] @ 397,395
+bouton « 2 » [état « empty, dotted: tap it »] @ 500,395
+bouton [état « empty »] @ 603,395
+bouton [état « empty »] @ 706,395
+bouton [état « empty »] @ 809,395
+bouton « 3 » [état « empty »] @ 90,476
+bouton [état « empty »] @ 192,476
+bouton [état « empty »] @ 294,476
+bouton [état « empty »] @ 397,476
+bouton « 4 » [état « empty, dotted: tap it »] @ 500,476
+bouton [état « empty »] @ 603,476
+bouton [état « empty »] @ 706,476
+bouton [état « empty »] @ 809,476
+bouton « Hits » [sélectionné] @ 87,562
+bouton « Rolls » @ 189,562
+bouton « Pan » @ 290,562
+bouton « Pitch » @ 392,562
+bouton « Velocity » @ 515,562
+texte « all » @ 109,646
+texte « 1/2 » @ 184,646
+texte « 1/4 » @ 259,646
+texte « ⇠ » [désactivé] @ 388,646
+texte « ⇢ » [désactivé] @ 463,646
+texte « Clear » [désactivé] @ 541,646
+texte « Clear · Bar 1 » [désactivé] @ 657,646
+texte « Fill » @ 56,646
+texte « Shift » @ 328,646
+texte « Tap a cell to add a hit, slide your finger to paint several. Long press on a hit: strength and rolls (×2 to ×8). » @ 450,721
+bouton « 1 bar » [coupé] @ 167,773
+bouton « 2 » [coupé, sélectionné] @ 261,773
+bouton « 3 » [coupé] @ 342,773
+bouton « 4 » [coupé] @ 423,773
+icône (liste) « Chapters » @ 759,822
+texte « The drums Chapter 2/14 · Step 2/8 · Pro » @ 366,822
+icône ⌄ @ 843,822
+texte « Your turn: on the “Snare” pad: 2 and 4, and the two (soft) ghost notes in bar 2 that make the groove roll. » @ 450,921
+texte « ▸ Why? » @ 450,981
+bouton (doigt qui touche) «   Take me there » @ 450,1044
+bouton ▶ «  Listen to the example » @ 232,1128
+bouton (œil) «  Show me » @ 667,1128
+icône ← «  Previous » @ 101,1209
+icône « Next  » → @ 820,1209
+icône ↶ « Undo » @ 124,1293
+icône ↷ « Redo » [désactivé] @ 284,1293
+bouton ▶ « the song » @ 444,1293
+texte « 92 Tempo » @ 610,1293
+icône (trois points reliés) « Share » @ 776,1293
+onglet (ligne brisée et points) « Structure » @ 85,1389
+onglet (touches de piano) « Sounds » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « More » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

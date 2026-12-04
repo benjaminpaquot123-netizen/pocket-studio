@@ -1,0 +1,60 @@
+Écran 28 (588x1278)
+icône (dossier ouvert) ✓ « مشروعي 1 » @ 405,42
+bouton « بسيط » @ 192,42
+icône ● @ 117,42
+bouton ▶ « هذا الجزء » @ 45,42
+bouton « 105  السرعة » @ 513,126
+bouton « ? » @ 45,126
+icône « الجزء: A » ▾ @ 519,204
+texte « ▶ » @ 423,279
+texte « ◀ » [désactivé] @ 180,279
+bouton « 2 » @ 342,279
+bouton « 1 » [sélectionné] @ 261,279
+bouton « ? » @ 113,279
+texte « مازورة » @ 67,280
+bouton « تتبّع » @ 82,360
+texte « المازورة 1/2 » @ 101,430
+texte « الطبل الكبير 1 · بقيت هنا 3 خانات منقّطة » @ 219,465
+texte « المازورة 2 · 4 خانات → » @ 425,525
+texte « 1 → » @ 60,588
+bouton [état « فارغ »] @ 517,651
+bouton [état « فارغة، منقّطة: المسها »] @ 453,651
+bouton [état « فارغ »] @ 389,651
+bouton « 2 » [état « فارغ »] @ 325,651
+bouton [état « فارغ »] @ 261,651
+bouton [état « فارغ »] @ 197,651
+bouton [état « فارغ »] @ 133,650
+bouton « 1 » [état « فارغة، منقّطة: المسها »] @ 70,650
+bouton [état « فارغ »] @ 517,730
+bouton [état « فارغ »] @ 453,730
+bouton [état « فارغ »] @ 389,730
+bouton « 4 » [état « فارغ »] @ 325,730
+bouton [état « فارغ »] @ 261,730
+bouton [état « فارغ »] @ 197,730
+bouton [état « فارغ »] @ 133,729
+bouton « 3 » [état « فارغة، منقّطة: المسها »] @ 70,729
+texte « ⇢ » [désactivé, coupé] @ 471,803
+texte « ⇠ » [désactivé, coupé] @ 396,803
+texte « 1/4 » [coupé] @ 260,803
+texte « 1/2 » [coupé] @ 185,803
+texte « الكل » [coupé] @ 110,803
+texte « الإزاحة » [coupé] @ 332,810
+texte « ملء » [coupé] @ 56,810
+texte « الكيك والريم الفصل 3/15 · الخطوة 1/2 · 2/2 · سهل » @ 366,869
+icône (liste) « الفصول » @ 129,869
+icône ⌃ @ 57,869
+icône « دورك: على باد الكيك، اضغط الخانات المنقّطة. اقرأ » ⌃ @ 294,971
+icône ↶ « تراجع » @ 516,1060
+image ↷ @ 408,1046
+bouton ▶ « الأغنية » @ 300,1060
+texte « 105 السرعة » @ 186,1060
+icône ⋮ « المزيد » @ 72,1060
+onglet (lignes et note) « أغنيتي » @ 534,1158
+onglet (quatre carrés) « الإيقاع » [sélectionné] @ 414,1158
+onglet (touches de piano) « لوحة المفاتيح » @ 294,1158
+onglet (curseurs) « المكس » @ 174,1158
+onglet (trois points reliés) « مشاركة » @ 54,1158
+texte « ●  REC » @ 228,1248
+texte « ✎  دوّن » @ 132,1248
+texte « ⋯ » @ 48,1248
+texte « وضع الملاحظات » @ 426,1248

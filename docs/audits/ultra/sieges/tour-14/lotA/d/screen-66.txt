@@ -1,0 +1,19 @@
+Écran 66 (588x1278)
+texte « Grabar » @ 44,18
+texte « Mis proyectos » @ 89,18
+texte « Parte en edición » @ 101,36
+texte « Volúmenes » @ 71,18
+texte « Tocar en directo » @ 101,36
+texte « Proyectos, ayuda » @ 101,36
+texte « Reproducir esta parte » @ 376,123
+texte « Tempo » @ 141,123
+texte « Tus pistas » @ 294,316
+texte « Desliza para colocar » @ 294,491
+bouton « Ocultar las etiquetas » @ 150,924
+bouton « 🐞 Informar de un error » @ 450,924
+texte « Orden de las partes » @ 112,1054
+texte « Tus pistas » @ 307,1072
+texte « ●  REC » @ 356,1248
+texte « ✎  Anotar » @ 454,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 160,1248

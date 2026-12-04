@@ -1,0 +1,4 @@
+lang=ar device=phone font=100 mode=simple
+lang=en device=tablet8 font=100 mode=pro
+lang=es device=phone font=130 mode=pro
+lang=fr device=phone font=200 mode=simple

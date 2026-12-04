@@ -1,0 +1,55 @@
+Écran 204 (900x1509)
+texte « Effects · pad 3 (Boom bap selection · Snare) » @ 425,60
+texte « Effects in place: 1 of 8 » @ 163,123
+bouton « 1. Widener » @ 306,180
+icône ⏻ @ 597,180
+icône ⌃ [désactivé] @ 669,180
+icône ⌄ [désactivé] @ 741,180
+icône ✕ @ 813,180
+texte « Plays in: » @ 89,258
+bouton « All » [sélectionné] @ 175,258
+bouton « A · Chorus » @ 301,258
+bouton « B · Intro » @ 453,258
+bouton « C · Verse » @ 596,258
+texte « An effect can play in some parts only: tap their letters. » @ 297,313
+bouton ✕ «   Close the effects list » @ 450,369
+texte « Tap the effects you want: they are added one after another, in order. » @ 358,424
+texte « Distortion & colour » @ 147,462
+bouton + « Equaliser » @ 136,522
+bouton + « Saturation » @ 320,522
+bouton + « Bitcrusher » @ 509,522
+bouton + « Parametric EQ » @ 717,522
+bouton + « Old vinyl » @ 132,597
+bouton + « Walkie-talkie » @ 327,597
+bouton + « Distortion » @ 527,597
+bouton + « Audible bass » @ 727,597
+texte « Filters & movement » @ 149,657
+bouton + « Chorus » @ 125,717
+bouton + « Filter » @ 270,717
+bouton + « Flanger » @ 417,717
+bouton + « Phaser » @ 573,717
+bouton + « Tremolo » @ 734,717
+bouton + « Wah-wah » @ 137,792
+bouton + « Auto-pan » @ 317,792
+bouton + « Wobble » @ 487,792
+texte « Space » @ 83,852
+bouton + « Widener » @ 130,912
+bouton + « Echo » @ 281,912
+bouton + « Ping-pong echo » @ 472,912
+bouton + « Reverb » @ 672,912
+texte « Dynamics » @ 103,972
+bouton + « Compressor » @ 150,1032
+bouton + « Pump » @ 325,1032
+bouton + « Noise gate » @ 492,1032
+bouton + « Multiband OTT » @ 706,1032
+bouton + « Soft clipper » @ 146,1107
+texte « Creative » @ 94,1167
+bouton + « Robot » @ 118,1227
+bouton + « Chopper » @ 274,1227
+bouton + « Frequency shifter » @ 490,1227
+bouton + « Tape stop » @ 712,1227
+texte « Also set on this sound: » @ 169,1293
+texte « Shared reverb » @ 425,1326
+texte « 42% » @ 824,1326
+curseur [coupé, état « 42% », à 41 %, poignée @ 386,1362] @ 450,1362
+texte « Close » @ 801,1437

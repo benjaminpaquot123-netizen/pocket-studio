@@ -1,0 +1,36 @@
+Écran 151 (588x1278)
+icône (dossier ouvert) ✓ « Mi proyecto 1 » @ 176,42
+bouton « Pro » @ 381,42
+icône ● @ 456,42
+bouton ▶ « esta parte » @ 535,42
+bouton « 120 BPM » @ 46,123
+bouton « ? » @ 543,123
+onglet « Línea de tiempo » [désactivé] @ 156,204
+onglet « Partes » [sélectionné] @ 355,204
+titre « LA CANCIÓN » [état « Desplegado »] @ 170,298
+bouton « ? » @ 276,298
+texte « La línea de tiempo pone tus partes en orden, cada una con su duración en compases. Añádelos en orden. » [coupé] @ 294,364
+texte « Tu primera parte: el Groove Capítulo 6/14 · Hecho · Pro » @ 202,467
+icône (liste) « Capítulos » @ 439,467
+icône ⌄ @ 531,467
+image (coupe) @ 57,604
+texte « ¡Bravo, capítulo terminado! » @ 275,585
+texte « Ejemplo saltado sin escucharlo. » @ 279,624
+bouton ▶ «  Escuchar mi canción » @ 154,881
+bouton ▶ «  Escuchar el ejemplo » @ 433,881
+icône ← «  Anterior » @ 112,976
+bouton « Capítulo siguiente  » → @ 407,976
+icône ↶ « Deshacer » @ 68,1061
+icône ↷ « Rehacer » [désactivé] @ 176,1061
+bouton ▶ « la canción » @ 290,1061
+texte « 120 Tempo » @ 405,1061
+icône (trois points reliés) « Compartir » @ 518,1061
+onglet (ligne brisée et points) « Estructura » [sélectionné] @ 54,1158
+onglet (touches de piano) « Sonidos » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Más » @ 534,1158
+texte « ●  REC » @ 356,1248
+texte « ✎  Anotar » @ 454,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 160,1248

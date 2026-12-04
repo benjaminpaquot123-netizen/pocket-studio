@@ -1,0 +1,36 @@
+Écran 92 (900x1509)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 270,42
+texte « Pro » @ 567,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ▶ « this part » @ 855,42
+bouton « 92  BPM » @ 65,114
+bouton « ? » @ 855,114
+bouton (maison) « Home Keep going, new song, Remix… » › @ 450,210
+bouton (dossier ouvert) « My projects Open, create, duplicate, share a song » › @ 450,315
+bouton (dossier) « My files Find and share: M4A, WAV, video, .zip » › @ 450,420
+bouton (? dans un rond) « Help Quick tour, the Guide, the glossary » › @ 450,525
+bouton (drapeau) « My first song, with the Guide Its first cards, from the style to sharing » › @ 450,630
+bouton (livre ouvert) « Music words, to listen to Each word with a sound example » › @ 450,735
+bouton (roue dentée) « Settings Language, theme, size, sound, simple mode » › @ 450,840
+bouton (interrupteur) « Switch to Simple mode Five tabs: My song, Rhythm, Keyboard, Mix, Share » › @ 450,945
+bouton (touches de piano) « MIDI keyboard Connect a keyboard, learn knobs » › [coupé] @ 450,1032
+icône (liste) « Chapters » @ 759,1110
+texte « The drums Chapter 2/14 · Step 4/8 · Pro » @ 366,1110
+icône ⌃ @ 843,1110
+icône « Your turn: swing at 27 % set on the app's slider, i.e. 60 % swing on an MPC (58% is classic, 62% jazzier). It delays every other sixteenth. Read » ⌃ @ 450,1209
+icône ↶ « Undo » @ 124,1293
+icône ↷ « Redo » [désactivé] @ 284,1293
+bouton ▶ « the song » @ 444,1293
+texte « 92 Tempo » @ 610,1293
+icône (trois points reliés) « Share » @ 776,1293
+onglet (ligne brisée et points) « Structure » @ 85,1389
+onglet (touches de piano) « Sounds » @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « More » [sélectionné] @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

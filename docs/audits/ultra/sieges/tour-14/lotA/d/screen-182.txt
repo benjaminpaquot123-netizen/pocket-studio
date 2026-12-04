@@ -1,0 +1,46 @@
+Écran 182 (588x1278)
+icône (dossier ouvert) ✓ « Mi proyecto 1 » @ 176,42
+bouton « Pro » @ 381,42
+icône ● @ 456,42
+bouton ▶ « esta parte » @ 535,42
+bouton « 120 BPM » @ 46,123
+icône « Intro comp. 1/96 » ▾ @ 193,123
+bouton (flèches en boucle) [état « desactivado »] @ 462,123
+bouton « ? » @ 543,123
+onglet « Línea de tiempo » @ 156,204
+onglet « Partes » [sélectionné] @ 355,204
+bouton « Acordes de la canción B · Intro, F · Fin Fa m  Fa m  Fa m  Fa m  Fa m  Fa m  Fa m  Fa m C · Subida La♭  La♭  Fa m  Fa m  La♭  La♭  Fa m  Fa m D · Drop, G · Drop 2 Fa m  Fa m  Si♭  Si♭  Fa m  Fa m  Si♭  Si♭ E · Break Fa m  La♭  Fa m  La♭  Fa m  La♭  Fa m  La♭ Toca para cambiar los acordes de toda la canción. » [coupé] @ 294,252
+icône ▶ @ 78,324
+texte « B · Intro 28 comp. » @ 222,324
+icône − [désactivé] @ 366,324
+icône + [désactivé] @ 438,324
+icône ⋮ @ 510,324
+icône ▶ [coupé] @ 78,386
+texte « C · Subida 4 comp. » [coupé] @ 222,386
+icône − [désactivé, coupé] @ 366,392
+icône + [désactivé, coupé] @ 438,392
+icône ⋮ [coupé] @ 510,392
+texte « Las transiciones Capítulo 10/14 · Paso 1/3 · 1/2 · Pro » @ 202,463
+icône (liste) « Capítulos » @ 439,464
+icône ⌄ @ 531,464
+texte « Te toca: un fill de toms 909 en el penúltimo tiempo de la Subida, justo antes del tiempo de silencio. » @ 294,616
+texte « ▸ ¿Por qué? » @ 294,714
+bouton ⊕ «   Ir a la parte “Subida” » @ 294,783
+bouton ▶ «  Escuchar el ejemplo » @ 154,881
+bouton (œil) «  Muéstramelo » @ 433,881
+icône ← «  Anterior » @ 112,976
+icône « Siguiente  » → @ 466,976
+icône ↶ « Deshacer » @ 68,1061
+icône ↷ « Rehacer » [désactivé] @ 176,1061
+bouton ▶ « la canción » @ 290,1061
+texte « 120 Tempo » @ 405,1061
+icône (trois points reliés) « Compartir » @ 518,1061
+onglet (ligne brisée et points) « Estructura » [sélectionné] @ 54,1158
+onglet (touches de piano) « Sonidos » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Más » @ 534,1158
+texte « ●  REC » @ 356,1248
+texte « ✎  Anotar » @ 454,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 160,1248

@@ -1,0 +1,84 @@
+Écran 115 (900x1509)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 231,42
+texte « Pro » @ 489,42
+bouton « A » ▾ @ 564,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ▶ « this part » @ 855,42
+bouton « 92  BPM » @ 65,114
+bouton « ? » @ 855,114
+onglet « Drums 16 pads » [sélectionné] @ 76,183
+onglet « Vocals Microphone » @ 236,183
+onglet « Remix Split » @ 389,183
+bouton + «  Track » @ 537,183
+titre « STEPS: OPEN HI-HAT » [état « Expanded »] @ 377,267
+bouton « ? » @ 328,267
+bouton « All pads » @ 791,268
+texte « ◀ » @ 164,352
+texte « ▶ » [désactivé] @ 407,352
+texte « Bar » @ 59,353
+bouton « ? » @ 97,352
+bouton « 1 » @ 245,352
+bouton « 2 » [sélectionné] @ 326,352
+bouton « Follow » @ 510,352
+texte « Bar 2/2 » @ 92,420
+texte « Open hi-hat · 1 more dotted cell here » @ 247,449
+bouton « 1 » [état « empty »] @ 90,521
+bouton [état « empty »] @ 192,521
+bouton [état « empty »] @ 294,521
+bouton [état « empty »] @ 397,521
+bouton « 2 » [état « empty »] @ 500,521
+bouton [état « empty »] @ 603,521
+bouton [état « empty »] @ 706,521
+bouton [état « empty »] @ 809,521
+bouton « 3 » [état « empty »] @ 90,602
+bouton [état « empty »] @ 192,602
+bouton [état « empty »] @ 294,602
+bouton [état « empty »] @ 397,602
+bouton « 4 » [état « empty »] @ 500,602
+bouton [état « empty »] @ 603,602
+bouton [état « empty, dotted: tap it »] @ 706,602
+bouton [état « empty »] @ 809,602
+bouton « Hits » [sélectionné] @ 87,688
+bouton « Rolls » @ 189,688
+bouton « Pan » @ 290,688
+bouton « Pitch » @ 392,688
+bouton « Velocity » @ 515,688
+texte « all » @ 109,772
+texte « 1/2 » @ 184,772
+texte « 1/4 » @ 259,772
+texte « ⇠ » [désactivé] @ 388,772
+texte « ⇢ » [désactivé] @ 463,772
+texte « Clear » [désactivé] @ 541,772
+texte « Clear · Bar 2 » [désactivé] @ 659,772
+texte « Fill » @ 56,772
+texte « Shift » @ 328,772
+texte « Tap a cell to add a hit, slide your finger to paint several. Long press on a hit: strength and rolls (×2 to ×8). » @ 450,847
+bouton « 1 bar » @ 167,922
+bouton « 2 » [sélectionné] @ 261,922
+bouton « 3 » @ 342,922
+bouton « 4 » @ 423,922
+texte « Length » @ 76,922
+texte « − » @ 292,1006
+texte « + » [désactivé] @ 469,1006
+texte « This pad loops over » @ 141,1006
+texte « 32 steps » @ 381,1006
+icône (liste) « Chapters » @ 759,1110
+texte « The drums Chapter 2/14 · Step 6/8 · Pro » @ 366,1110
+icône ⌃ @ 843,1110
+icône « Your turn: on the “Open hi-hat” pad, the dotted cell at the very end of bar 2: it relaunches the loop. Read » ⌃ @ 450,1209
+icône ↶ « Undo » @ 124,1293
+icône ↷ « Redo » [désactivé] @ 284,1293
+bouton ▶ « the song » @ 444,1293
+texte « 92 Tempo » @ 610,1293
+icône (trois points reliés) « Share » @ 776,1293
+onglet (ligne brisée et points) « Structure » @ 85,1389
+onglet (touches de piano) « Sounds » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « More » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

@@ -1,0 +1,56 @@
+Écran 91 (900x1509)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 231,42
+texte « Pro » @ 489,42
+bouton « A » ▾ @ 564,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ▶ « this part » @ 855,42
+bouton « 92  BPM » @ 65,114
+bouton « ? » @ 855,114
+onglet « Drums 16 pads » [sélectionné] @ 76,183
+onglet « Vocals Microphone » @ 236,183
+onglet « Remix Split » @ 389,183
+bouton + «  Track » @ 537,183
+bouton (dossier ouvert) « Folder » › [coupé] @ 243,238
+bouton (dossier ouvert) « .zip » › [coupé] @ 657,238
+texte « 1 bar » @ 316,302
+texte « 2 bars » @ 419,302
+texte « 4 bars » @ 530,302
+texte « Capture the whole song: » @ 153,302
+texte « Back to the Hi-hat sound » @ 187,386
+bouton « Metronome » @ 125,518
+bouton « Count-in » @ 290,518
+bouton « ? » @ 393,518
+bouton « Effects » @ 800,518
+texte « Swing » @ 77,588
+bouton « ? » @ 133,587
+texte « 0% » @ 840,587
+texte « Target: 27% » @ 98,634
+texte « − » [désactivé] @ 85,696
+curseur [état « 0% », à 0 %, poignée @ 135,696] @ 450,696
+texte « + » @ 814,696
+icône (liste) « Chapters » @ 759,822
+texte « The drums Chapter 2/14 · Step 4/8 · Pro » @ 366,822
+icône ⌄ @ 843,822
+texte « Your turn: swing at 27 % set on the app's slider, i.e. 60 % swing on an MPC (58% is classic, 62% jazzier). It delays every other sixteenth. » @ 450,921
+texte « ▸ Why? » @ 450,981
+bouton (doigt qui touche) «   Take me there » @ 450,1044
+bouton ▶ «  Listen to the example » @ 232,1128
+bouton (œil) «  Show me » @ 667,1128
+icône ← «  Previous » @ 101,1209
+icône « Next  » → @ 820,1209
+icône ↶ « Undo » @ 124,1293
+icône ↷ « Redo » [désactivé] @ 284,1293
+bouton ▶ « the song » @ 444,1293
+texte « 92 Tempo » @ 610,1293
+icône (trois points reliés) « Share » @ 776,1293
+onglet (ligne brisée et points) « Structure » @ 85,1389
+onglet (touches de piano) « Sounds » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « More » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

@@ -1,0 +1,43 @@
+Écran 107 (588x1278)
+icône (dossier ouvert) ✓ « Mi proyecto 1 Guardado » @ 136,42
+bouton « Pro » @ 302,42
+bouton « A » ▾ @ 380,42
+icône ● @ 456,42
+bouton ▶ « esta parte » @ 535,42
+bouton « 120 BPM » @ 46,123
+bouton « ? » @ 543,123
+onglet « Voz Micro » [coupé] @ 59,204
+onglet « Remix Separar » @ 183,204
+bouton « Bajo redondo » @ 344,204
+bouton « Sub puro » ⋮ @ 497,204
+image ← @ 10,205
+image → @ 577,205
+texte « Parte: A » @ 74,273
+texte « comp. » @ 69,316
+bouton « 2 » @ 321,324
+dessin @ 69,366
+dessin [coupé] @ 69,377
+dessin [coupé] @ 321,367
+texte « El bajo Capítulo 3/14 · Paso 4/4 · Pro » @ 202,428
+icône (liste) « Capítulos » @ 439,429
+icône ⌄ @ 531,429
+texte « Te toca: en Mix, pon el efecto “Bombeo” en el Sub y luego en el Bajo: se apartan en cada kick (sidechain rápido). » @ 294,586
+bouton (doigt qui touche) «   Llévame » @ 294,783
+bouton ▶ «  Escuchar el ejemplo » @ 154,881
+bouton (œil) «  Muéstramelo » @ 433,881
+icône ← «  Anterior » @ 112,976
+icône « Siguiente  » → @ 466,976
+icône ↶ « Deshacer » @ 68,1061
+icône ↷ « Rehacer » [désactivé] @ 176,1061
+bouton ▶ « la canción » @ 290,1061
+texte « 120 Tempo » @ 405,1061
+icône (trois points reliés) « Compartir » @ 518,1061
+onglet (ligne brisée et points) « Estructura » @ 54,1158
+onglet (touches de piano) « Sonidos » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Más » @ 534,1158
+texte « ●  REC » @ 356,1248
+texte « ✎  Anotar » @ 454,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 160,1248

@@ -1,0 +1,52 @@
+Écran 215 (900x1509)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 270,42
+texte « Pro » @ 567,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ▶ « this part » @ 855,42
+bouton « 92  BPM » @ 65,114
+icône (flèches en boucle) « Verse looping bar 3/8 » ▾ @ 230,114
+bouton (flèches en boucle) « Loop » [état « off »] @ 752,114
+bouton « ? » @ 855,114
+image (courbe) @ 0,0
+bouton « Streaming · −14 LUFS » @ 176,179
+bouton « Apple Music · −16 LUFS » @ 464,179
+bouton « Free » @ 664,179
+bouton « Off » @ 760,179
+texte « The loudness of songs in this style (−10 LUFS), measured on the loudest passage. The output rises or falls gently to get there; the export gets as close as it can without crushing the sound. » @ 450,267
+bouton « Advanced: pro master Ceiling −1.0 dB · attack and release · bass in mono · A/B listening · reference » ⌄ @ 450,357
+bouton « Effects None » ⌄ @ 450,444
+bouton « Spectrum analyser » @ 163,530
+titre « REVERB AND ECHO » [état « Expanded »] @ 185,650
+bouton « ? » @ 307,650
+texte « Shared by every channel: set how much each channel sends here in its effects. The echo follows the tempo. » @ 450,711
+texte « Reverb » @ 77,765
+texte « Size » @ 212,807
+texte « 60% » @ 407,807
+texte « Damping » @ 638,807
+texte « 50% » @ 833,807
+curseur [état « 60% », à 60 %, poignée @ 274,858] @ 237,858
+curseur [état « 50% », à 50 %, poignée @ 663,858] @ 663,858
+texte « Export your song Chapter 14/14 · Step 2/2 · Pro » @ 366,936
+icône (liste) « Chapters » @ 759,936
+icône ⌄ @ 843,936
+texte « Your turn: export your song and share it. » @ 249,1017
+texte « ▸ Why? » @ 450,1059
+bouton (doigt qui touche) «   Take me there » @ 450,1125
+icône ← «  Previous » @ 101,1209
+icône « Next  » → @ 820,1209
+icône ↶ « Undo » @ 124,1293
+icône ↷ « Redo » [désactivé] @ 284,1293
+bouton ■ « the song » @ 444,1293
+texte « 92 Tempo » @ 610,1293
+icône (trois points reliés) « Share » @ 776,1293
+onglet (ligne brisée et points) « Structure » @ 85,1389
+onglet (touches de piano) « Sounds » @ 268,1389
+onglet (curseurs) « Mix » [sélectionné] @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « More » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

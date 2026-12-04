@@ -1,0 +1,7 @@
+Écran 157 (588x1278)
+texte « شارك أغنيتي · أغنيتي-الأغنية-20261204-144649.m4a » @ 294,460
+bouton « WhatsApp » @ 294,554
+bouton « Messages » @ 294,626
+bouton « Gmail » @ 294,698
+bouton « Drive » @ 294,770
+bouton « Files » @ 294,842

@@ -1,0 +1,57 @@
+Écran 194 (900x1509)
+— au-dessus : dialogue —
+image (rond coché) @ 335,48
+texte « Well done, you did it! » @ 470,48
+— dessous —
+texte « Effects · pad 3 (Boom bap selection · Snare) » @ 425,60
+texte « Ready-made vibes » [coupé] @ 147,115
+bouton « ? » [coupé] @ 264,118
+bouton « For: Drums » [sélectionné] @ 132,176
+bouton ★ « Favourites » @ 312,176
+bouton « Ambience » @ 488,176
+bouton « Colour » @ 633,176
+bouton « Dirt » @ 744,176
+bouton « Motion » [coupé] @ 822,176
+texte « Style: » @ 77,260
+bouton « Acid » @ 161,260
+bouton « Techno » @ 281,260
+bouton « DnB » @ 399,260
+bouton « Dubstep » @ 521,260
+bouton « House » @ 656,260
+bouton « Lo-fi » @ 772,260
+bouton « Punch » @ 108,344
+bouton « EDM pump » @ 255,344
+bouton « Crunchy » @ 413,344
+bouton « Lo-Fi Tape » @ 569,344
+bouton « Small room » @ 739,344
+bouton « Rumble » @ 114,416
+bouton « No effect » @ 258,416
+texte « Tap a vibe to try it: you can always go back with Undo. » @ 450,491
+texte « Keep your finger on a vibe to hear it; let go and your sound comes back. » @ 378,543
+bouton « ? » @ 248,590
+texte « XY pad, up-down: » @ 134,590
+bouton « Space » [sélectionné] @ 107,660
+bouton « Dirt » @ 216,660
+bouton « Motion » @ 328,660
+texte « ↑ Distant » @ 450,720
+texte « ← Dark » @ 234,1005
+texte « ↓ Dry » @ 450,1005
+texte « Bright → » @ 665,1005
+texte « Slide your finger to mangle the sound live. Double tap: back to the original sound. » @ 420,1042
+curseur [état « Neutral », à 50 %, poignée @ 151,1107] @ 151,1107
+texte « Colour » @ 151,1161
+texte « Neutral » @ 150,1186
+curseur [état « 0 », à 0 %, poignée @ 332,1107] @ 350,1107
+texte « Dirt » @ 350,1161
+texte « 0 » @ 350,1186
+curseur [état « 0 », à 0 %, poignée @ 531,1107] @ 549,1107
+texte « Motion » @ 549,1161
+texte « 0 » @ 549,1186
+curseur [état « 0 », à 0 %, poignée @ 731,1107] @ 749,1107
+texte « Space » @ 749,1161
+texte « 0 » @ 749,1186
+texte « Shared reverb and echo » @ 172,1227
+texte « reverb send » @ 425,1281
+texte « 41% » @ 815,1281
+curseur [état « 41% », à 41 %, poignée @ 386,1332] @ 450,1332
+texte « Close » @ 801,1437

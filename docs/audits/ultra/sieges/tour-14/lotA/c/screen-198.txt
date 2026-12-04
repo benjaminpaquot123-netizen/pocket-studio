@@ -1,0 +1,61 @@
+Écran 198 (900x1509)
+texte « Effects · pad 1 (Boom bap selection · Kick) » @ 410,60
+texte « Effects in place: 0 of 8 » @ 165,123
+texte « None yet: add an effect, or tap a ready-made vibe. » @ 281,157
+bouton ✕ «   Close the effects list » @ 450,213
+texte « Tap the effects you want: they are added one after another, in order. » @ 358,268
+texte « Distortion & colour » @ 147,306
+bouton + « Equaliser » @ 136,366
+bouton + « Saturation » @ 320,366
+bouton + « Bitcrusher » @ 509,366
+bouton + « Parametric EQ » @ 717,366
+bouton + « Old vinyl » @ 132,441
+bouton + « Walkie-talkie » @ 327,441
+bouton + « Distortion » @ 527,441
+bouton + « Audible bass » @ 727,441
+texte « Filters & movement » @ 149,501
+bouton + « Chorus » @ 125,561
+bouton + « Filter » @ 270,561
+bouton + « Flanger » @ 417,561
+bouton + « Phaser » @ 573,561
+bouton + « Tremolo » @ 734,561
+bouton + « Wah-wah » @ 137,636
+bouton + « Auto-pan » @ 317,636
+bouton + « Wobble » @ 487,636
+texte « Space » @ 83,696
+bouton + « Widener » @ 130,756
+bouton + « Echo » @ 281,756
+bouton + « Ping-pong echo » @ 472,756
+bouton + « Reverb » @ 672,756
+texte « Dynamics » @ 103,816
+bouton + « Compressor » @ 150,876
+bouton + « Pump » @ 325,876
+bouton + « Noise gate » @ 492,876
+bouton + « Multiband OTT » @ 706,876
+bouton + « Soft clipper » @ 146,951
+texte « Creative » @ 94,1011
+bouton + « Robot » @ 118,1071
+bouton + « Chopper » @ 274,1071
+bouton + « Frequency shifter » @ 490,1071
+bouton + « Tape stop » @ 712,1071
+texte « Ready-made vibes » @ 147,1144
+bouton « ? » @ 264,1143
+bouton « For: Drums » [sélectionné] @ 132,1213
+bouton ★ « Favourites » @ 312,1213
+bouton « Ambience » @ 488,1213
+bouton « Colour » @ 633,1213
+bouton « Dirt » @ 744,1213
+bouton « Motion » [coupé] @ 822,1213
+bouton « Acid » @ 161,1297
+bouton « Techno » @ 281,1297
+bouton « DnB » @ 399,1297
+bouton « Dubstep » @ 521,1297
+bouton « House » @ 656,1297
+bouton « Lo-fi » @ 772,1297
+texte « Style: » @ 77,1297
+bouton « Punch » [coupé] @ 108,1361
+bouton « EDM pump » [coupé] @ 255,1361
+bouton « Crunchy » [coupé] @ 413,1361
+bouton « Lo-Fi Tape » [coupé] @ 569,1361
+bouton « Small room » [coupé] @ 739,1361
+texte « Close » @ 801,1437

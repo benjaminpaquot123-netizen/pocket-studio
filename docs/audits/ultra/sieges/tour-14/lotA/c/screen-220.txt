@@ -1,0 +1,8 @@
+Écran 220 (900x1509)
+texte « It's ready » @ 185,624
+texte « My-song-20261204-144759.wav, a copy is also in Music › BenStudio. » @ 449,687
+texte « −10.0 LUFS integrated · peak −5.1 dBTP » @ 281,721
+texte « WAV, 48 kHz, 24-bit · 3 min 29 s » @ 251,754
+texte « Target: Auto (style) · −10 LUFS » @ 241,787
+texte « See my files » @ 616,873
+texte « OK » @ 752,873

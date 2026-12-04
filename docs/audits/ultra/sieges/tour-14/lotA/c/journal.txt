@@ -1,0 +1,1080 @@
+#0 SIEGE lang=en device=tablet8 font=100 mode=pro theme=- fresh=non gestes.max=260 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=12.8 simule_s=2.4 jvm_s=26.0 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE 1650411a9a | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 804 1395
+#1 DOIGT scroll_hint « ↓ 2 more »
+#2 ROUTE launch | MODE pro | EMPREINTE ee7d7915db | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 450 1380
+#2 DOIGT launch_learn « I'm learning »
+#3 ROUTE dialogue:mode_step | MODE pro | EMPREINTE 3e2178d047 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 670 1151
+#3 DOIGT mode_card_pro « Pro »
+#4 ROUTE dialogue:tuto_chooser | MODE pro | EMPREINTE 0d947c4b54 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > glisse 450 1300 450 300
+#4 DOIGT tuto_style_deep_house « Deep house »
+#5 ROUTE dialogue:tuto_chooser | MODE pro | EMPREINTE 8ccf4d65c4 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > glisse 450 1300 450 300
+#5 DOIGT tuto_style_afro_house « Afro house »
+#6 ROUTE dialogue:tuto_chooser | MODE pro | EMPREINTE 70b6e865eb | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > glisse 450 1300 450 300
+#6 DOIGT rien
+#7 ROUTE dialogue:tuto_chooser | MODE pro | EMPREINTE 2e58e6ece5 | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 450 646
+#7 DOIGT tuto_style_boom_bap « Boom bap »
+#8 ROUTE tab_Sons | MODE pro | EMPREINTE b0fcb7b809 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=ref done=0 chapters=- playing=false
+#8 SON Son : rien ne joue.
+#8 LAYOUT TARGET « ▸ Why? » 572 x 20 dp (touch 572 x 48)
+#8 > touche 450 1125
+#8 DOIGT tuto_listen «  Listen to the example »
+#9 ROUTE tab_Sons | MODE pro | EMPREINTE 2b33212d04 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=ref done=0 chapters=- playing=false
+#9 SON Son : l'exemple du tuto joue (encore 7 s).
+#9 > touche 820 1209
+#9 DOIGT tuto_next « Next  »
+#10 ROUTE tab_Sons | MODE pro | EMPREINTE 0dd7c1b60e | project=p-e9720de1 tuto=boom_bap/Pro active=true step=tempo done=1 chapters=- playing=false
+#10 SON Son : rien ne joue.
+#10 > touche 73 114
+#10 DOIGT top_tempo « Tempo: 120 BPM »
+#11 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE ea24408f68 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=tempo done=1 chapters=- playing=false
+#11 SON Son : rien ne joue.
+#11 LAYOUT OVERLAP « Tempo » over the touchable « Close sheet » (73 x 28 dp)
+#11 LAYOUT OVERLAP « ? » over the touchable « Close sheet » (7 x 15 dp)
+#11 LAYOUT OVERLAP « Close » over the touchable « Close sheet » (39 x 20 dp)
+#11 LAYOUT OVERLAP « 120 » over the touchable « Close sheet » (86 x 53 dp)
+#11 LAYOUT OVERLAP «  BPM » over the touchable « Close sheet » (39 x 24 dp)
+#11 LAYOUT OVERLAP « Between 40 and 300 » over the touchable « Close sheet » (139 x 20 dp)
+#11 LAYOUT OVERLAP « 70 » over the touchable « Close sheet » (21 x 19 dp)
+#11 LAYOUT OVERLAP « 90 » over the touchable « Close sheet » (21 x 19 dp)
+#11 LAYOUT OVERLAP « 120 » over the touchable « Close sheet » (32 x 19 dp)
+#11 LAYOUT OVERLAP « 140 » over the touchable « Close sheet » (32 x 19 dp)
+#11 LAYOUT OVERLAP « 174 » over the touchable « Close sheet » (32 x 19 dp)
+#11 LAYOUT OVERLAP « ½ » over the touchable « Close sheet » (14 x 24 dp)
+#11 LAYOUT OVERLAP « ×2 » over the touchable « Close sheet » (21 x 24 dp)
+#11 LAYOUT OVERLAP « 1 » over the touchable « Close sheet » (14 x 27 dp)
+#11 LAYOUT OVERLAP « 2 » over the touchable « Close sheet » (14 x 27 dp)
+#11 LAYOUT OVERLAP « 3 » over the touchable « Close sheet » (14 x 27 dp)
+#11 LAYOUT OVERLAP « 4 » over the touchable « Close sheet » (14 x 27 dp)
+#11 LAYOUT OVERLAP « 5 » over the touchable « Close sheet » (14 x 27 dp)
+#11 LAYOUT OVERLAP « 6 » over the touchable « Close sheet » (14 x 27 dp)
+#11 LAYOUT OVERLAP « 7 » over the touchable « Close sheet » (14 x 27 dp)
+#11 LAYOUT OVERLAP « 8 » over the touchable « Close sheet » (14 x 27 dp)
+#11 LAYOUT OVERLAP « 9 » over the touchable « Close sheet » (14 x 27 dp)
+#11 LAYOUT OVERLAP « 0 » over the touchable « Close sheet » (14 x 27 dp)
+#11 LAYOUT OVERLAP « OK » over the touchable « Close sheet » (33 x 27 dp)
+#11 LAYOUT OVERLAP « Tap in time » over the touchable « Close sheet » (84 x 24 dp)
+#11 LAYOUT OVERLAP « Tap here on each beat: the tempo follows. » over the touchable « Close sheet » (253 x 18 dp)
+#11 > touche 737 1257
+#11 DOIGT tempo_key_9 « 9 »
+#12 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE d2f8a8ba13 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=tempo done=1 chapters=- playing=false
+#12 SON Son : rien ne joue.
+#12 LAYOUT OVERLAP « 9 » over the touchable « Close sheet » (29 x 53 dp)
+#12 > touche 450 1083
+#12 DOIGT tempo_key_2 « 2 »
+#13 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE c4fddd8db9 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=tempo done=1 chapters=- playing=false
+#13 SON Son : rien ne joue.
+#13 LAYOUT OVERLAP « 92 » over the touchable « Close sheet » (57 x 53 dp)
+#13 > touche 737 1344
+#13 DOIGT tempo_key_ok « OK »
+#14 ROUTE tab_Sons | MODE pro | EMPREINTE 8ba848a60c | project=p-e9720de1 tuto=boom_bap/Pro active=true step=tempo done=2 chapters=- playing=false
+#14 SON Son : rien ne joue.
+#14 > touche 577 1209
+#14 DOIGT tuto_next_big « Next step  »
+#15 ROUTE tab_Sons | MODE pro | EMPREINTE 530685616d | project=p-e9720de1 tuto=boom_bap/Pro active=true step=key done=2 chapters=- playing=false
+#15 SON Son : rien ne joue.
+#15 > touche 667 1128
+#15 DOIGT tuto_show «  Show me »
+#16 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE 7ce230b159 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=key done=2 chapters=- playing=false
+#16 SON Son : rien ne joue.
+#16 LAYOUT OVERLAP « Song key » over the touchable « Close sheet » (98 x 28 dp)
+#16 LAYOUT OVERLAP « Song key: none » over the touchable « Close sheet » (102 x 20 dp)
+#16 LAYOUT OVERLAP « Scale » over the touchable « Close sheet » (37 x 20 dp)
+#16 LAYOUT OVERLAP « Major » over the touchable « Close sheet » (43 x 24 dp)
+#16 LAYOUT OVERLAP « Minor » over the touchable « Close sheet » (43 x 24 dp)
+#16 LAYOUT OVERLAP « Dorian » over the touchable « Close sheet » (49 x 24 dp)
+#16 LAYOUT OVERLAP « Minor penta » over the touchable « Close sheet » (91 x 24 dp)
+#16 LAYOUT OVERLAP « Major penta » over the touchable « Close sheet » (90 x 24 dp)
+#16 LAYOUT OVERLAP « Blues » over the touchable « Close sheet » (42 x 24 dp)
+#16 LAYOUT OVERLAP « Phrygian » over the touchable « Close sheet » (66 x 24 dp)
+#16 LAYOUT OVERLAP « Harmonic minor » over the touchable « Close sheet » (120 x 24 dp)
+#16 LAYOUT OVERLAP « Key » over the touchable « Close sheet » (25 x 20 dp)
+#16 LAYOUT OVERLAP « C » over the touchable « Close sheet » (12 x 24 dp)
+#16 LAYOUT OVERLAP « C♯ » over the touchable « Close sheet » (21 x 24 dp)
+#16 LAYOUT OVERLAP « D » over the touchable « Close sheet » (11 x 24 dp)
+#16 LAYOUT OVERLAP « E♭ » over the touchable « Close sheet » (15 x 24 dp)
+#16 LAYOUT OVERLAP « E » over the touchable « Close sheet » (9 x 24 dp)
+#16 LAYOUT OVERLAP « F » over the touchable « Close sheet » (9 x 24 dp)
+#16 LAYOUT OVERLAP « F♯ » over the touchable « Close sheet » (18 x 24 dp)
+#16 LAYOUT OVERLAP « G » over the touchable « Close sheet » (12 x 24 dp)
+#16 LAYOUT OVERLAP « A♭ » over the touchable « Close sheet » (17 x 24 dp)
+#16 LAYOUT OVERLAP « A » over the touchable « Close sheet » (11 x 24 dp)
+#16 LAYOUT OVERLAP « B♭ » over the touchable « Close sheet » (16 x 24 dp)
+#16 LAYOUT OVERLAP « B » over the touchable « Close sheet » (11 x 24 dp)
+#16 LAYOUT OVERLAP « Done! The song's colour is chosen. » over the touchable « Close sheet » (275 x 24 dp)
+#16 LAYOUT OVERLAP « Back to the tutorial » over the touchable « Close sheet » (132 x 20 dp)
+#16 > attends 4
+#17 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE d5465bd00b | project=p-e9720de1 tuto=boom_bap/Pro active=true step=key done=2 chapters=- playing=false
+#17 SON Son : rien ne joue.
+#17 LAYOUT OVERLAP « Song key: D · Minor » over the touchable « Close sheet » (129 x 20 dp)
+#17 LAYOUT OVERLAP « Minor » over the touchable « Close sheet » (46 x 24 dp)
+#17 > touche 828 768
+#17 DOIGT tuto_key_close « Close »
+#18 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 5f9b1ffdb4 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=key done=2 chapters=- playing=false
+#18 SON Son : rien ne joue.
+#18 LAYOUT CONTRAST « Stop » 3.91:1 (needs 4.5:1, 14 sp)
+#18 > attends 4
+#19 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE e1e14b529e | project=p-e9720de1 tuto=boom_bap/Pro active=true step=key done=2 chapters=- playing=false
+#19 SON Son : rien ne joue.
+#19 > attends 4
+#20 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE ec18e90965 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=key done=2 chapters=- playing=false
+#20 SON Son : rien ne joue.
+#20 LAYOUT CUT « Your turn: set the key to D minor, “Minor” scale, “D” tonic: the double bass sounds round on D3, the piano warm in the mids. “Take me there” opens the “Song key” sheet. » ellipsized (« … »)
+#20 > touche 843 1110
+#20 DOIGT tuto_fold
+#21 ROUTE tab_Sons | MODE pro | EMPREINTE 530685616d | project=p-e9720de1 tuto=boom_bap/Pro active=true step=key done=2 chapters=- playing=false
+#21 SON Son : rien ne joue.
+#21 > touche 450 1042
+#21 DOIGT tuto_do « Take me there »
+#22 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE 7ce230b159 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=key done=2 chapters=- playing=false
+#22 SON Son : rien ne joue.
+#22 > touche 216 975
+#22 DOIGT tuto_scale_Minor « Minor »
+#23 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE 90aaef8295 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=key done=2 chapters=- playing=false
+#23 SON Son : rien ne joue.
+#23 > touche 244 1188
+#23 DOIGT tuto_root_2 « D »
+#24 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE a2eaa66a98 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=key done=3 chapters=1 playing=false
+#24 SON Son : rien ne joue.
+#24 > touche 828 768
+#24 DOIGT tuto_key_close « Close »
+#25 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 38784ca9a3 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=key done=3 chapters=1 playing=false
+#25 SON Son : rien ne joue.
+#25 > touche 780 1209
+#25 DOIGT tuto_chapter_next_folded « Next chapter »
+#26 ROUTE tab_Sons | MODE pro | EMPREINTE 569c17c1b0 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=kick_do done=3 chapters=1 playing=false
+#26 SON Son : rien ne joue.
+#26 LAYOUT CONTRAST « ? » 1.32:1 (needs 4.5:1, 12 sp)
+#26 LAYOUT CONTRAST « All pads » 1.26:1 (needs 4.5:1, 14 sp)
+#26 LAYOUT CONTRAST « 1 » 3.58:1 (needs 4.5:1, 12 sp)
+#26 > touche 450 1044
+#26 DOIGT tuto_need «   Switch to 2 bars »
+#27 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 59d07e4985 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=kick_do done=3 chapters=1 playing=false
+#27 SON Son : rien ne joue.
+#27 LAYOUT CONTRAST « All pads » 1.28:1 (needs 4.5:1, 14 sp)
+#27 > touche 90 475
+#27 DOIGT step_0 « Step 1 »
+#28 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 98948889bd | project=p-e9720de1 tuto=boom_bap/Pro active=true step=kick_do done=3 chapters=1 playing=false
+#28 SON Son : rien ne joue.
+#28 LAYOUT CONTRAST « ⇠ » 4.36:1 (needs 4.5:1, 14 sp)
+#28 > touche 706 475
+#28 DOIGT step_6 « Step 7 »
+#29 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE b83eb98b10 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=kick_do done=3 chapters=1 playing=false
+#29 SON Son : rien ne joue.
+#29 > touche 294 556
+#29 DOIGT step_10 « Step 11 »
+#30 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE ba4a80b725 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=kick_do done=3 chapters=1 playing=false
+#30 SON Son : rien ne joue.
+#30 > touche 326 306
+#30 DOIGT drum_page_1 « 2 »
+#31 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 2d9c9ec2e0 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=kick_do done=3 chapters=1 playing=false
+#31 SON Son : rien ne joue.
+#31 > touche 90 475
+#31 DOIGT step_16 « Step 1 »
+#32 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 6a634bd299 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=kick_do done=3 chapters=1 playing=false
+#32 SON Son : rien ne joue.
+#32 > touche 294 475
+#32 DOIGT step_18 « Step 3 »
+#33 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 3bb4b910ad | project=p-e9720de1 tuto=boom_bap/Pro active=true step=kick_do done=3 chapters=1 playing=false
+#33 SON Son : rien ne joue.
+#33 > touche 294 556
+#33 DOIGT step_26 « Step 11 »
+#34 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 2c4b2c0dae | project=p-e9720de1 tuto=boom_bap/Pro active=true step=kick_do done=3 chapters=1 playing=false
+#34 SON Son : rien ne joue.
+#34 > touche 603 556
+#34 DOIGT step_29 « Step 14 »
+#35 ROUTE tab_Sons | MODE pro | EMPREINTE 3949c8fdb0 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=kick_do done=3 chapters=1 playing=false
+#35 SON Son : rien ne joue.
+#35 LAYOUT CONTRAST « Bar » 1.90:1 (needs 4.5:1, 14 sp)
+#35 LAYOUT CONTRAST « ? » 1.62:1 (needs 4.5:1, 12 sp)
+#35 LAYOUT CONTRAST « ◀ » 1.35:1 (needs 4.5:1, 14 sp)
+#35 LAYOUT CONTRAST « 1 » 1.48:1 (needs 4.5:1, 14 sp)
+#35 LAYOUT CONTRAST « 2 » 2.43:1 (needs 4.5:1, 14 sp)
+#35 LAYOUT CONTRAST « Follow » 1.50:1 (needs 4.5:1, 14 sp)
+#35 > appui-long 603 476
+#35 DOIGT step_29 « Step 14 »
+#36 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 9df9b95df0 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=kick_do done=3 chapters=1 playing=false
+#36 SON Son : rien ne joue.
+#36 > touche 456 646
+#36 DOIGT roll_force_2 « Soft »
+#37 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE a50a449a14 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=kick_do done=3 chapters=1 playing=false
+#37 SON Son : rien ne joue.
+#37 > touche 598 568
+#37 DOIGT roll_close
+#38 ROUTE tab_Sons | MODE pro | EMPREINTE 3949c8fdb0 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=kick_do done=3 chapters=1 playing=false
+#38 SON Son : rien ne joue.
+#38 > touche 450 1044
+#38 DOIGT tuto_do «   Take me there »
+#39 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 5c50390ea8 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=kick_do done=3 chapters=1 playing=false
+#39 SON Son : rien ne joue.
+#39 > touche 843 1110
+#39 DOIGT tuto_fold
+#40 ROUTE tab_Sons | MODE pro | EMPREINTE 3949c8fdb0 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=kick_do done=3 chapters=1 playing=false
+#40 SON Son : rien ne joue.
+#40 > touche 667 1128
+#40 DOIGT tuto_show «  Show me »
+#41 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE f7944e3447 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=kick_do done=3 chapters=1 playing=false
+#41 SON Son : rien ne joue.
+#41 > attends 2
+#42 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE ff0c16f294 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=kick_do done=3 chapters=1 playing=false
+#42 SON Son : rien ne joue.
+#42 > attends 3
+#43 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 5c50390ea8 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=kick_do done=3 chapters=1 playing=false
+#43 SON Son : rien ne joue.
+#43 > appui-long 294 475
+#43 DOIGT step_18 « Step 3 »
+#44 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 3ca720a80f | project=p-e9720de1 tuto=boom_bap/Pro active=true step=kick_do done=3 chapters=1 playing=false
+#44 SON Son : rien ne joue.
+#44 > touche 339 646
+#44 DOIGT rien (texte « Velocity »)
+#45 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 3ca720a80f | project=p-e9720de1 tuto=boom_bap/Pro active=true step=kick_do done=3 chapters=1 playing=false
+#45 SON Son : rien ne joue.
+#45 > touche 551 645
+#45 DOIGT roll_force_5 « Medium »
+#46 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 42e19c7f9c | project=p-e9720de1 tuto=boom_bap/Pro active=true step=kick_do done=4 chapters=1 playing=false
+#46 SON Son : rien ne joue.
+#46 > touche 810 567
+#46 DOIGT step_31 « Step 16 »
+#47 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 6be07fc75d | project=p-e9720de1 tuto=boom_bap/Pro active=true step=kick_do done=3 chapters=1 playing=false
+#47 SON Son : rien ne joue.
+#47 > touche 809 556
+#47 DOIGT step_31 « Step 16 »
+#48 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 42e19c7f9c | project=p-e9720de1 tuto=boom_bap/Pro active=true step=kick_do done=4 chapters=1 playing=false
+#48 SON Son : rien ne joue.
+#48 > appui-long 603 556
+#48 DOIGT step_29 « Step 14 »
+#49 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 329d1cbfaa | project=p-e9720de1 tuto=boom_bap/Pro active=true step=kick_do done=4 chapters=1 playing=false
+#49 SON Son : rien ne joue.
+#49 > touche 339 726
+#49 DOIGT roll_force_5 « Medium »
+#50 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE f38bfb39f9 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=kick_do done=4 chapters=1 playing=false
+#50 SON Son : rien ne joue.
+#50 > touche 598 648
+#50 DOIGT roll_close
+#51 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 42e19c7f9c | project=p-e9720de1 tuto=boom_bap/Pro active=true step=kick_do done=4 chapters=1 playing=false
+#51 SON Son : rien ne joue.
+#51 > touche 843 1110
+#51 DOIGT tuto_fold
+#52 ROUTE tab_Sons | MODE pro | EMPREINTE 91385534eb | project=p-e9720de1 tuto=boom_bap/Pro active=true step=kick_do done=4 chapters=1 playing=false
+#52 SON Son : rien ne joue.
+#52 LAYOUT CONTRAST « Bar » 1.89:1 (needs 4.5:1, 14 sp)
+#52 LAYOUT CONTRAST « ? » 1.64:1 (needs 4.5:1, 12 sp)
+#52 LAYOUT CONTRAST « ◀ » 1.36:1 (needs 4.5:1, 14 sp)
+#52 LAYOUT CONTRAST « 1 » 1.50:1 (needs 4.5:1, 14 sp)
+#52 LAYOUT CONTRAST « 2 » 2.41:1 (needs 4.5:1, 14 sp)
+#52 LAYOUT CONTRAST « Follow » 1.46:1 (needs 4.5:1, 14 sp)
+#52 > touche 708 1206
+#52 DOIGT tuto_next_big « Next step  »
+#53 ROUTE tab_Sons | MODE pro | EMPREINTE 8561cf5514 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=snare_do done=4 chapters=1 playing=false
+#53 SON Son : rien ne joue.
+#53 LAYOUT CONTRAST « ? » 1.52:1 (needs 4.5:1, 12 sp)
+#53 LAYOUT CONTRAST « 1 » 1.84:1 (needs 4.5:1, 14 sp)
+#53 LAYOUT CONTRAST « 2 » 1.60:1 (needs 4.5:1, 14 sp)
+#53 LAYOUT CONTRAST « ▶ » 1.37:1 (needs 4.5:1, 14 sp)
+#53 LAYOUT CONTRAST « Follow » 1.51:1 (needs 4.5:1, 14 sp)
+#53 LAYOUT CONTRAST « 2 » 3.04:1 (needs 4.5:1, 12 sp)
+#53 > touche 450 1044
+#53 DOIGT tuto_do «   Take me there »
+#54 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 2d1f609dc8 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=snare_do done=4 chapters=1 playing=false
+#54 SON Son : rien ne joue.
+#54 LAYOUT CONTRAST « STEPS: SNARE » 1.32:1 (needs 4.5:1, 12 sp)
+#54 LAYOUT CONTRAST « 2 » 2.43:1 (needs 4.5:1, 12 sp)
+#54 LAYOUT CONTRAST « 4 » 3.65:1 (needs 4.5:1, 12 sp)
+#54 > touche 500 475
+#54 DOIGT step_4 « Step 5 »
+#55 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 384bfe5d82 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=snare_do done=4 chapters=1 playing=false
+#55 SON Son : rien ne joue.
+#55 LAYOUT CONTRAST « 4 » 2.67:1 (needs 4.5:1, 12 sp)
+#55 > touche 500 556
+#55 DOIGT step_12 « Step 13 »
+#56 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 98be2d8c03 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=snare_do done=4 chapters=1 playing=false
+#56 SON Son : rien ne joue.
+#56 > touche 326 306
+#56 DOIGT drum_page_1 « 2 »
+#57 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 99c726f5b1 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=snare_do done=4 chapters=1 playing=false
+#57 SON Son : rien ne joue.
+#57 > touche 500 475
+#57 DOIGT step_20 « Step 5 »
+#58 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE c36b2ea25c | project=p-e9720de1 tuto=boom_bap/Pro active=true step=snare_do done=4 chapters=1 playing=false
+#58 SON Son : rien ne joue.
+#58 > touche 397 556
+#58 DOIGT step_27 « Step 12 »
+#59 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 0adac72643 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=snare_do done=4 chapters=1 playing=false
+#59 SON Son : rien ne joue.
+#59 LAYOUT CONTRAST « 4 » 3.41:1 (needs 4.5:1, 12 sp)
+#59 > touche 500 556
+#59 DOIGT step_28 « Step 13 »
+#60 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 12aebb9702 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=snare_do done=4 chapters=1 playing=false
+#60 SON Son : rien ne joue.
+#60 > touche 809 556
+#60 DOIGT step_31 « Step 16 »
+#61 ROUTE tab_Sons | MODE pro | EMPREINTE 4a0ea0264d | project=p-e9720de1 tuto=boom_bap/Pro active=true step=snare_do done=4 chapters=1 playing=false
+#61 SON Son : rien ne joue.
+#61 > appui-long 397 476
+#61 DOIGT step_27 « Step 12 »
+#62 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 75e7167f9b | project=p-e9720de1 tuto=boom_bap/Pro active=true step=snare_do done=4 chapters=1 playing=false
+#62 SON Son : rien ne joue.
+#62 > touche 422 646
+#62 DOIGT roll_force_2 « Soft »
+#63 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE fcadc63619 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=snare_do done=4 chapters=1 playing=false
+#63 SON Son : rien ne joue.
+#63 > touche 564 568
+#63 DOIGT roll_close
+#64 ROUTE tab_Sons | MODE pro | EMPREINTE 4a0ea0264d | project=p-e9720de1 tuto=boom_bap/Pro active=true step=snare_do done=4 chapters=1 playing=false
+#64 SON Son : rien ne joue.
+#64 > appui-long 809 476
+#64 DOIGT step_31 « Step 16 »
+#65 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE a2baac3e87 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=snare_do done=4 chapters=1 playing=false
+#65 SON Son : rien ne joue.
+#65 > touche 662 646
+#65 DOIGT roll_force_2 « Soft »
+#66 ROUTE tab_Sons | MODE pro | EMPREINTE 93930767f7 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=snare_do done=5 chapters=1 playing=false
+#66 SON Son : rien ne joue.
+#66 LAYOUT CONTRAST « Bar » 1.96:1 (needs 4.5:1, 14 sp)
+#66 LAYOUT CONTRAST « ◀ » 1.43:1 (needs 4.5:1, 14 sp)
+#66 LAYOUT CONTRAST « 1 » 1.51:1 (needs 4.5:1, 14 sp)
+#66 > touche 804 568
+#66 DOIGT rien
+#67 ROUTE tab_Sons | MODE pro | EMPREINTE 93930767f7 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=snare_do done=5 chapters=1 playing=false
+#67 SON Son : rien ne joue.
+#67 > touche 708 1206
+#67 DOIGT tuto_next_big « Next step  »
+#68 ROUTE tab_Sons | MODE pro | EMPREINTE 8f2a2cb08c | project=p-e9720de1 tuto=boom_bap/Pro active=true step=hat_do done=5 chapters=1 playing=false
+#68 SON Son : rien ne joue.
+#68 LAYOUT CONTRAST « 1 » 3.23:1 (needs 4.5:1, 12 sp)
+#68 > touche 450 1044
+#68 DOIGT tuto_do «   Take me there »
+#69 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 0e9bf17174 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=hat_do done=5 chapters=1 playing=false
+#69 SON Son : rien ne joue.
+#69 LAYOUT CONTRAST « STEPS: HI-HAT » 1.24:1 (needs 4.5:1, 12 sp)
+#69 LAYOUT CONTRAST « ? » 1.38:1 (needs 4.5:1, 12 sp)
+#69 LAYOUT CONTRAST « 1 » 2.56:1 (needs 4.5:1, 12 sp)
+#69 LAYOUT CONTRAST « 2 » 3.73:1 (needs 4.5:1, 12 sp)
+#69 LAYOUT CONTRAST « 3 » 3.74:1 (needs 4.5:1, 12 sp)
+#69 LAYOUT CONTRAST « 4 » 3.86:1 (needs 4.5:1, 12 sp)
+#69 > touche 90 475
+#69 DOIGT step_0 « Step 1 »
+#70 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 7dd18d47ea | project=p-e9720de1 tuto=boom_bap/Pro active=true step=hat_do done=5 chapters=1 playing=false
+#70 SON Son : rien ne joue.
+#70 > touche 294 475
+#70 DOIGT step_2 « Step 3 »
+#71 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 5340a4bb34 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=hat_do done=5 chapters=1 playing=false
+#71 SON Son : rien ne joue.
+#71 LAYOUT CONTRAST « 2 » 3.23:1 (needs 4.5:1, 12 sp)
+#71 > touche 500 475
+#71 DOIGT step_4 « Step 5 »
+#72 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE b3930d7399 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=hat_do done=5 chapters=1 playing=false
+#72 SON Son : rien ne joue.
+#72 > touche 706 475
+#72 DOIGT step_6 « Step 7 »
+#73 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE d509b929ca | project=p-e9720de1 tuto=boom_bap/Pro active=true step=hat_do done=5 chapters=1 playing=false
+#73 SON Son : rien ne joue.
+#73 > touche 809 475
+#73 DOIGT step_7 « Step 8 »
+#74 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE c6a3fe6bce | project=p-e9720de1 tuto=boom_bap/Pro active=true step=hat_do done=5 chapters=1 playing=false
+#74 SON Son : rien ne joue.
+#74 LAYOUT CONTRAST « 3 » 3.23:1 (needs 4.5:1, 12 sp)
+#74 > touche 90 556
+#74 DOIGT step_8 « Step 9 »
+#75 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 6836c31a73 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=hat_do done=5 chapters=1 playing=false
+#75 SON Son : rien ne joue.
+#75 > touche 294 556
+#75 DOIGT step_10 « Step 11 »
+#76 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 0fa400041e | project=p-e9720de1 tuto=boom_bap/Pro active=true step=hat_do done=5 chapters=1 playing=false
+#76 SON Son : rien ne joue.
+#76 LAYOUT CONTRAST « 4 » 3.60:1 (needs 4.5:1, 12 sp)
+#76 > touche 500 556
+#76 DOIGT step_12 « Step 13 »
+#77 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 51295773d2 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=hat_do done=5 chapters=1 playing=false
+#77 SON Son : rien ne joue.
+#77 > touche 706 556
+#77 DOIGT step_14 « Step 15 »
+#78 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE efc79f823b | project=p-e9720de1 tuto=boom_bap/Pro active=true step=hat_do done=5 chapters=1 playing=false
+#78 SON Son : rien ne joue.
+#78 > touche 809 556
+#78 DOIGT step_15 « Step 16 »
+#79 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 6aac358fdb | project=p-e9720de1 tuto=boom_bap/Pro active=true step=hat_do done=5 chapters=1 playing=false
+#79 SON Son : rien ne joue.
+#79 > touche 326 306
+#79 DOIGT drum_page_1 « 2 »
+#80 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 6e2fa5eab6 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=hat_do done=5 chapters=1 playing=false
+#80 SON Son : rien ne joue.
+#80 > touche 90 475
+#80 DOIGT step_16 « Step 1 »
+#81 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 5e22ac7c0a | project=p-e9720de1 tuto=boom_bap/Pro active=true step=hat_do done=5 chapters=1 playing=false
+#81 SON Son : rien ne joue.
+#81 > touche 294 475
+#81 DOIGT step_18 « Step 3 »
+#82 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 199a4d3299 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=hat_do done=5 chapters=1 playing=false
+#82 SON Son : rien ne joue.
+#82 > touche 500 475
+#82 DOIGT step_20 « Step 5 »
+#83 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 3b9faf7b00 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=hat_do done=5 chapters=1 playing=false
+#83 SON Son : rien ne joue.
+#83 > touche 706 475
+#83 DOIGT step_22 « Step 7 »
+#84 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 004aa2e4f1 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=hat_do done=5 chapters=1 playing=false
+#84 SON Son : rien ne joue.
+#84 > touche 809 475
+#84 DOIGT step_23 « Step 8 »
+#85 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 9b4d87a311 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=hat_do done=5 chapters=1 playing=false
+#85 SON Son : rien ne joue.
+#85 > touche 90 556
+#85 DOIGT step_24 « Step 9 »
+#86 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 05b0e84f42 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=hat_do done=5 chapters=1 playing=false
+#86 SON Son : rien ne joue.
+#86 > touche 294 556
+#86 DOIGT step_26 « Step 11 »
+#87 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 3bafddd483 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=hat_do done=5 chapters=1 playing=false
+#87 SON Son : rien ne joue.
+#87 > touche 500 556
+#87 DOIGT step_28 « Step 13 »
+#88 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 1f5222c6f5 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=hat_do done=5 chapters=1 playing=false
+#88 SON Son : rien ne joue.
+#88 > touche 706 556
+#88 DOIGT step_30 « Step 15 »
+#89 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE b811dc0036 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=hat_do done=5 chapters=1 playing=false
+#89 SON Son : rien ne joue.
+#89 > touche 809 556
+#89 DOIGT step_31 « Step 16 »
+#90 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 14e7deae01 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=hat_do done=6 chapters=1 playing=false
+#90 SON Son : rien ne joue.
+#90 > touche 450 1209
+#90 DOIGT tuto_next_folded « Passed »
+#91 ROUTE tab_Sons | MODE pro | EMPREINTE a3b661ac73 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=swing done=6 chapters=1 playing=false
+#91 SON Son : rien ne joue.
+#91 > touche 815 1389
+#91 DOIGT tab_Plus « More »
+#92 ROUTE plus/tab_Plus | MODE pro | EMPREINTE 89e3d727ba | project=p-e9720de1 tuto=boom_bap/Pro active=true step=swing done=6 chapters=1 playing=false
+#92 SON Son : rien ne joue.
+#92 LAYOUT CONTRAST « Connect a keyboard, learn knobs » 4.35:1 (needs 4.5:1, 13 sp)
+#92 > touche 843 1110
+#92 DOIGT tuto_fold
+#93 ROUTE tab_Plus | MODE pro | EMPREINTE bcb34eb1fd | project=p-e9720de1 tuto=boom_bap/Pro active=true step=swing done=6 chapters=1 playing=false
+#93 SON Son : rien ne joue.
+#93 > touche 450 1044
+#93 DOIGT tuto_do «   Take me there »
+#94 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 200a155e95 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=swing done=6 chapters=1 playing=false
+#94 SON Son : rien ne joue.
+#94 LAYOUT CONTRAST «  Keep in my library » 3.81:1 (needs 4.5:1, 14 sp)
+#94 LAYOUT CONTRAST « Target: 27% » 3.47:1 (needs 4.5:1, 13 sp)
+#94 LAYOUT CONTRAST « + » 3.53:1 (needs 4.5:1, 16 sp)
+#94 > glisse 135 1026 305 1026
+#94 DOIGT dans:rhythm_swing « Swing »
+#95 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE f398e3b25a | project=p-e9720de1 tuto=boom_bap/Pro active=true step=swing done=7 chapters=1 playing=false
+#95 SON Son : rien ne joue.
+#95 > touche 450 1209
+#95 DOIGT tuto_next_folded « Passed »
+#96 ROUTE tab_Sons | MODE pro | EMPREINTE 2c3b192fd2 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=snare_late done=7 chapters=1 playing=false
+#96 SON Son : rien ne joue.
+#96 LAYOUT CONTRAST « Hi-hat » 2.90:1 (needs 3.0:1, 14 sp)
+#96 > touche 450 1044
+#96 DOIGT tuto_do «   Take me there »
+#97 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 0ebe69e2aa | project=p-e9720de1 tuto=boom_bap/Pro active=true step=snare_late done=7 chapters=1 playing=false
+#97 SON Son : rien ne joue.
+#97 LAYOUT CONTRAST « Bar » 1.24:1 (needs 4.5:1, 14 sp)
+#97 LAYOUT CONTRAST « ? » 1.22:1 (needs 4.5:1, 12 sp)
+#97 LAYOUT CONTRAST « 2 » 1.65:1 (needs 4.5:1, 14 sp)
+#97 > glisse 450 400 450 1000
+#97 DOIGT rien
+#98 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 303ff5a778 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=snare_late done=7 chapters=1 playing=false
+#98 SON Son : rien ne joue.
+#98 LAYOUT CONTRAST « Kick 2 » 2.13:1 (needs 4.5:1, 14 sp)
+#98 LAYOUT CONTRAST « Snare » 3.15:1 (needs 4.5:1, 14 sp)
+#98 LAYOUT CONTRAST « Snare 2 » 1.87:1 (needs 4.5:1, 14 sp)
+#98 LAYOUT CONTRAST « Hi-hat » 4.41:1 (needs 4.5:1, 14 sp)
+#98 > touche 559 260
+#98 DOIGT pad_2 « Snare »
+#99 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE f2a7168cfe | project=p-e9720de1 tuto=boom_bap/Pro active=true step=snare_late done=7 chapters=1 playing=false
+#99 SON Son : le pad « Snare » sonne.
+#99 LAYOUT CONTRAST « Snare » 4.18:1 (needs 4.5:1, 14 sp)
+#99 LAYOUT CONTRAST «  Record my pads » 2.78:1 (needs 4.5:1, 14 sp)
+#99 > glisse 450 1000 450 450
+#99 DOIGT rien
+#100 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE e99227f986 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=snare_late done=7 chapters=1 playing=false
+#100 SON Son : rien ne joue.
+#100 > appui-long 500 521
+#100 DOIGT step_20 « Step 5 »
+#101 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE bd571baba0 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=snare_late done=7 chapters=1 playing=false
+#101 SON Son : rien ne joue.
+#101 > glisse 591 805 620 805
+#101 DOIGT roll_offset « Hit 5 timing »
+#102 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 2524ba8c67 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=snare_late done=7 chapters=1 playing=false
+#102 SON Son : rien ne joue.
+#102 > glisse 608 805 648 805
+#102 DOIGT roll_offset « Hit 5 timing »
+#103 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE f8848dbabc | project=p-e9720de1 tuto=boom_bap/Pro active=true step=snare_late done=7 chapters=1 playing=false
+#103 SON Son : rien ne joue.
+#103 > glisse 638 805 652 805
+#103 DOIGT roll_offset « Hit 5 timing »
+#104 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 01de699f30 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=snare_late done=7 chapters=1 playing=false
+#104 SON Son : rien ne joue.
+#104 > glisse 642 805 650 805
+#104 DOIGT roll_offset « Hit 5 timing »
+#105 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE cae36d6a0e | project=p-e9720de1 tuto=boom_bap/Pro active=true step=snare_late done=7 chapters=1 playing=false
+#105 SON Son : rien ne joue.
+#105 > glisse 644 805 656 805
+#105 DOIGT roll_offset « Hit 5 timing »
+#106 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE ea7b53e42a | project=p-e9720de1 tuto=boom_bap/Pro active=true step=snare_late done=7 chapters=1 playing=false
+#106 SON Son : rien ne joue.
+#106 > touche 846 613
+#106 DOIGT roll_close
+#107 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE e99227f986 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=snare_late done=7 chapters=1 playing=false
+#107 SON Son : rien ne joue.
+#107 > appui-long 500 602
+#107 DOIGT step_28 « Step 13 »
+#108 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE f6cde2465e | project=p-e9720de1 tuto=boom_bap/Pro active=true step=snare_late done=7 chapters=1 playing=false
+#108 SON Son : rien ne joue.
+#108 > glisse 591 886 656 886
+#108 DOIGT roll_offset « Hit 13 timing »
+#109 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE c9552799d9 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=snare_late done=7 chapters=1 playing=false
+#109 SON Son : rien ne joue.
+#109 > touche 846 694
+#109 DOIGT roll_close
+#110 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE e99227f986 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=snare_late done=7 chapters=1 playing=false
+#110 SON Son : rien ne joue.
+#110 > touche 245 353
+#110 DOIGT drum_page_0 « 1 »
+#111 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE c3d6ce7ea4 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=snare_late done=7 chapters=1 playing=false
+#111 SON Son : rien ne joue.
+#111 > appui-long 500 521
+#111 DOIGT step_4 « Step 5 »
+#112 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE bd571baba0 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=snare_late done=7 chapters=1 playing=false
+#112 SON Son : rien ne joue.
+#112 > glisse 591 805 656 805
+#112 DOIGT roll_offset « Hit 5 timing »
+#113 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 503823ba81 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=snare_late done=8 chapters=1 playing=false
+#113 SON Son : rien ne joue.
+#113 > touche 450 1209
+#113 DOIGT tuto_next_folded « Passed »
+#114 ROUTE tab_Sons | MODE pro | EMPREINTE 888fcd3f41 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=ohat_do done=8 chapters=1 playing=false
+#114 SON Son : rien ne joue.
+#114 > touche 450 1044
+#114 DOIGT tuto_do «   Take me there »
+#115 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE f544f7c98f | project=p-e9720de1 tuto=boom_bap/Pro active=true step=ohat_do done=8 chapters=1 playing=false
+#115 SON Son : rien ne joue.
+#115 > touche 706 602
+#115 DOIGT step_30 « Step 15 »
+#116 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 1f5fe739b4 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=ohat_do done=9 chapters=1 playing=false
+#116 SON Son : rien ne joue.
+#116 > touche 450 1209
+#116 DOIGT tuto_next_folded « Passed »
+#117 ROUTE tab_Sons | MODE pro | EMPREINTE cb2c1c1518 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=shaker_do done=9 chapters=1 playing=false
+#117 SON Son : rien ne joue.
+#117 > touche 450 1044
+#117 DOIGT tuto_do «   Take me there »
+#118 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 4292c434bc | project=p-e9720de1 tuto=boom_bap/Pro active=true step=shaker_do done=9 chapters=1 playing=false
+#118 SON Son : rien ne joue.
+#118 > touche 294 521
+#118 DOIGT step_2 « Step 3 »
+#119 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE da85fd98a1 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=shaker_do done=9 chapters=1 playing=false
+#119 SON Son : rien ne joue.
+#119 > touche 706 521
+#119 DOIGT step_6 « Step 7 »
+#120 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE c2af5fec3d | project=p-e9720de1 tuto=boom_bap/Pro active=true step=shaker_do done=9 chapters=1 playing=false
+#120 SON Son : rien ne joue.
+#120 > touche 294 602
+#120 DOIGT step_10 « Step 11 »
+#121 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE a6d35064ed | project=p-e9720de1 tuto=boom_bap/Pro active=true step=shaker_do done=9 chapters=1 playing=false
+#121 SON Son : rien ne joue.
+#121 > touche 706 602
+#121 DOIGT step_14 « Step 15 »
+#122 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 22373d7d6e | project=p-e9720de1 tuto=boom_bap/Pro active=true step=shaker_do done=9 chapters=1 playing=false
+#122 SON Son : rien ne joue.
+#122 > touche 326 353
+#122 DOIGT drum_page_1 « 2 »
+#123 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 2ee9b17623 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=shaker_do done=9 chapters=1 playing=false
+#123 SON Son : rien ne joue.
+#123 > touche 294 521
+#123 DOIGT step_18 « Step 3 »
+#124 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 434b92e6b3 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=shaker_do done=9 chapters=1 playing=false
+#124 SON Son : rien ne joue.
+#124 > touche 706 521
+#124 DOIGT step_22 « Step 7 »
+#125 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE c3dcf158cf | project=p-e9720de1 tuto=boom_bap/Pro active=true step=shaker_do done=9 chapters=1 playing=false
+#125 SON Son : rien ne joue.
+#125 > touche 294 602
+#125 DOIGT step_26 « Step 11 »
+#126 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE cc8d6c21ff | project=p-e9720de1 tuto=boom_bap/Pro active=true step=shaker_do done=9 chapters=1 playing=false
+#126 SON Son : rien ne joue.
+#126 > touche 706 602
+#126 DOIGT step_30 « Step 15 »
+#127 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE d7528f3a65 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=shaker_do done=10 chapters=1,2 playing=false
+#127 SON Son : rien ne joue.
+#127 > touche 450 1209
+#127 DOIGT tuto_next_folded « Passed »
+#128 ROUTE tab_Sons | MODE pro | EMPREINTE bc9105062f | project=p-e9720de1 tuto=boom_bap/Pro active=true step=drums_hear done=10 chapters=1,2 playing=false
+#128 SON Son : rien ne joue.
+#128 > touche 450 1044
+#128 DOIGT tuto_play_mine «   Listen to your result »
+#129 ROUTE tab_Sons | MODE pro | EMPREINTE 5d53d14f5d | project=p-e9720de1 tuto=boom_bap/Pro active=true step=drums_hear done=10 chapters=1,2 playing=true
+#129 SON Son : la musique du projet joue en boucle.
+#129 LAYOUT CONTRAST « Bar 2/2 » 4.38:1 (needs 4.5:1, 13 sp)
+#129 > attends 6
+#130 ROUTE tab_Sons | MODE pro | EMPREINTE 45e9971e7b | project=p-e9720de1 tuto=boom_bap/Pro active=true step=drums_hear done=10 chapters=1,2 playing=true
+#130 SON Son : la musique du projet joue en boucle.
+#130 > touche 450 1128
+#130 DOIGT tuto_listen «  Listen to the example »
+#131 ROUTE tab_Sons | MODE pro | EMPREINTE 68ad7e0e47 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=drums_hear done=10 chapters=1,2 playing=false
+#131 SON Son : l'exemple du tuto joue (encore 3 s).
+#131 > attends 8
+#132 ROUTE tab_Sons | MODE pro | EMPREINTE 0bee9e3501 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=drums_hear done=11 chapters=1,2 playing=false
+#132 SON Son : rien ne joue.
+#132 > touche 725 1206
+#132 DOIGT tuto_next_big « Next chapter  »
+#133 ROUTE tab_Sons | MODE pro | EMPREINTE 9884b81d78 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=bass_hear done=11 chapters=1,2 playing=false
+#133 SON Son : rien ne joue.
+#133 > touche 450 1125
+#133 DOIGT tuto_listen «  Listen to the example »
+#134 ROUTE tab_Sons | MODE pro | EMPREINTE 23c43e2548 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=bass_hear done=11 chapters=1,2 playing=false
+#134 SON Son : l'exemple du tuto joue (encore 3 s).
+#134 > touche 820 1209
+#134 DOIGT tuto_next « Next  »
+#135 ROUTE tab_Sons | MODE pro | EMPREINTE f05ad3ea1c | project=p-e9720de1 tuto=boom_bap/Pro active=true step=bass_do done=12 chapters=1,2 playing=false
+#135 SON Son : rien ne joue.
+#135 > touche 450 1044
+#135 DOIGT tuto_need «   Create the Bass track »
+#136 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 591c66a494 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=bass_do done=12 chapters=1,2 playing=false
+#136 SON Son : rien ne joue.
+#136 LAYOUT CUT « Your turn: create the Bass track. Bar 1: D3 on the kicks, short notes. “Copy”: bar 2 goes down to B♭ (chord VI), bar 3 comes back to D. Bar 4: B♭, then C climbing back to D. “Copy”. » ellipsized (« … »)
+#136 > touche 240 783
+#136 DOIGT rien
+#137 ROUTE synth/tab_Sons | MODE pro | EMPREINTE d8a6c2e070 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=bass_do done=12 chapters=1,2 playing=false
+#137 SON Son : 1 note du synthé.
+#137 > touche 440 783
+#137 DOIGT rien
+#138 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 75e298436e | project=p-e9720de1 tuto=boom_bap/Pro active=true step=bass_do done=12 chapters=1,2 playing=false
+#138 SON Son : 1 note du synthé.
+#138 > touche 665 783
+#138 DOIGT rien
+#139 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 007641bd75 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=bass_do done=13 chapters=1,2 playing=false
+#139 SON Son : 1 note du synthé.
+#139 > touche 450 1209
+#139 DOIGT tuto_next_folded « Passed »
+#140 ROUTE tab_Sons | MODE pro | EMPREINTE f865b3cddf | project=p-e9720de1 tuto=boom_bap/Pro active=true step=bass_end done=13 chapters=1,2 playing=false
+#140 SON Son : rien ne joue.
+#140 > touche 797 402
+#140 DOIGT tuto_roll_copy « Copy »
+#141 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 9a48a38a4a | project=p-e9720de1 tuto=boom_bap/Pro active=true step=bass_end done=13 chapters=1,2 playing=false
+#141 SON Son : rien ne joue.
+#141 > touche 450 402
+#141 DOIGT tuto_notes_left « Bass · bar 1/8 »
+#142 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 0b0a304c91 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=bass_end done=13 chapters=1,2 playing=false
+#142 SON Son : rien ne joue.
+#142 > touche 665 723
+#142 DOIGT rien
+#143 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 0e912292c8 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=bass_end done=13 chapters=1,2 playing=false
+#143 SON Son : 1 note du synthé.
+#143 > touche 797 402
+#143 DOIGT tuto_roll_copy « Copy »
+#144 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 968995dfc5 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=bass_end done=14 chapters=1,2,3 playing=false
+#144 SON Son : rien ne joue.
+#144 > touche 780 1209
+#144 DOIGT tuto_chapter_next_folded « Next chapter »
+#145 ROUTE tab_Sons | MODE pro | EMPREINTE 7e56151942 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=pad_hear done=14 chapters=1,2,3 playing=false
+#145 SON Son : rien ne joue.
+#145 LAYOUT CONTRAST « G♭ » 1.22:1 (needs 4.5:1, 12 sp)
+#145 > touche 450 1125
+#145 DOIGT tuto_listen «  Listen to the example »
+#146 ROUTE tab_Sons | MODE pro | EMPREINTE 8669806f37 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=pad_hear done=14 chapters=1,2,3 playing=false
+#146 SON Son : l'exemple du tuto joue (encore 3 s).
+#146 > touche 820 1209
+#146 DOIGT tuto_next « Next  »
+#147 ROUTE tab_Sons | MODE pro | EMPREINTE 964d0411bd | project=p-e9720de1 tuto=boom_bap/Pro active=true step=pad_do done=15 chapters=1,2,3 playing=false
+#147 SON Son : rien ne joue.
+#147 > touche 450 1044
+#147 DOIGT tuto_need «   Create the Chords track »
+#148 ROUTE synth/tab_Sons | MODE pro | EMPREINTE ecf6a52020 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=pad_do done=15 chapters=1,2,3 playing=false
+#148 SON Son : rien ne joue.
+#148 LAYOUT CUT « Your turn: create the Chords track. Bar 1: Dm9 without its root (F, A, C, E), 3 times, the last one ahead of the beat. “Copy”: bar 2 in B♭maj9 (D, F, A, C), then the 2-bar loop repeats. » ellipsized (« … »)
+#148 > touche 285 579
+#148 DOIGT rien
+#149 ROUTE synth/tab_Sons | MODE pro | EMPREINTE b3f7f49add | project=p-e9720de1 tuto=boom_bap/Pro active=true step=pad_do done=15 chapters=1,2,3 playing=false
+#149 SON Son : 4 notes du synthé.
+#149 > touche 575 579
+#149 DOIGT rien
+#150 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 74ae8b066e | project=p-e9720de1 tuto=boom_bap/Pro active=true step=pad_do done=15 chapters=1,2,3 playing=false
+#150 SON Son : 4 notes du synthé.
+#150 > touche 755 579
+#150 DOIGT rien
+#151 ROUTE synth/tab_Sons | MODE pro | EMPREINTE db96a3ee39 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=pad_do done=16 chapters=1,2,3 playing=false
+#151 SON Son : 4 notes du synthé.
+#151 > touche 450 1209
+#151 DOIGT tuto_next_folded « Passed »
+#152 ROUTE tab_Sons | MODE pro | EMPREINTE af2f179e2f | project=p-e9720de1 tuto=boom_bap/Pro active=true step=pad_end done=16 chapters=1,2,3 playing=false
+#152 SON Son : rien ne joue.
+#152 > touche 797 402
+#152 DOIGT tuto_roll_copy « Copy »
+#153 ROUTE tab_Sons | MODE pro | EMPREINTE d64d51c40b | project=p-e9720de1 tuto=boom_bap/Pro active=true step=pad_end done=17 chapters=1,2,3,4 playing=false
+#153 SON Son : rien ne joue.
+#153 > touche 725 1206
+#153 DOIGT tuto_next_big « Next chapter  »
+#154 ROUTE tab_Sons | MODE pro | EMPREINTE bae9eab955 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=lead_do done=17 chapters=1,2,3,4 playing=false
+#154 SON Son : rien ne joue.
+#154 > touche 450 1044
+#154 DOIGT tuto_need «   Create the Melody track »
+#155 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 1915c9c2cb | project=p-e9720de1 tuto=boom_bap/Pro active=true step=lead_do done=17 chapters=1,2,3,4 playing=false
+#155 SON Son : rien ne joue.
+#155 LAYOUT CUT « Your turn: create the Melody track (electric piano): D, A, F, then held D. “Copy”: the answer a fifth lower, in the scale (A, E, C, then held A), landing as 9ths and 7ths on the chords. » ellipsized (« … »)
+#155 > touche 195 573
+#155 DOIGT rien
+#156 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 8d17dc91f3 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=lead_do done=17 chapters=1,2,3,4 playing=false
+#156 SON Son : 1 note du synthé.
+#156 > touche 553 783
+#156 DOIGT rien
+#157 ROUTE synth/tab_Sons | MODE pro | EMPREINTE a0fd07ccbf | project=p-e9720de1 tuto=boom_bap/Pro active=true step=lead_do done=17 chapters=1,2,3,4 playing=false
+#157 SON Son : 1 note du synthé.
+#157 > touche 733 951
+#157 DOIGT rien
+#158 ROUTE synth/tab_Sons | MODE pro | EMPREINTE ca0d816e90 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=lead_do done=17 chapters=1,2,3,4 playing=false
+#158 SON Son : 1 note du synthé.
+#158 > touche 450 402
+#158 DOIGT tuto_notes_left « Melody · bar 2/8 »
+#159 ROUTE synth/tab_Sons | MODE pro | EMPREINTE e2d766ce6d | project=p-e9720de1 tuto=boom_bap/Pro active=true step=lead_do done=17 chapters=1,2,3,4 playing=false
+#159 SON Son : rien ne joue.
+#159 > touche 250 783
+#159 DOIGT rien
+#160 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 25cabd9129 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=lead_do done=17 chapters=1,2,3,4 playing=false
+#160 SON Son : 1 note du synthé.
+#160 > touche 797 402
+#160 DOIGT tuto_roll_copy « Copy »
+#161 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 23bbd1d576 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=lead_do done=18 chapters=1,2,3,4,5 playing=false
+#161 SON Son : rien ne joue.
+#161 > touche 780 1209
+#161 DOIGT tuto_chapter_next_folded « Next chapter »
+#162 ROUTE tab_Sons | MODE pro | EMPREINTE 0f6e8c7e53 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=groove_hear done=18 chapters=1,2,3,4,5 playing=false
+#162 SON Son : rien ne joue.
+#162 > touche 450 1044
+#162 DOIGT tuto_play_mine «   Listen to your result »
+#163 ROUTE tab_Sons | MODE pro | EMPREINTE cc161fcb7c | project=p-e9720de1 tuto=boom_bap/Pro active=true step=groove_hear done=18 chapters=1,2,3,4,5 playing=true
+#163 SON Son : la musique du projet joue en boucle.
+#163 > touche 820 1209
+#163 DOIGT tuto_next « Next  »
+#164 ROUTE tab_Sons | MODE pro | EMPREINTE 7f4f317dee | project=p-e9720de1 tuto=boom_bap/Pro active=true step=groove_name done=19 chapters=1,2,3,4,5 playing=true
+#164 SON Son : la musique du projet joue en boucle.
+#164 > touche 450 1044
+#164 DOIGT tuto_need «   Name the part “Chorus” »
+#165 ROUTE tab_Structure | MODE pro | EMPREINTE fc1ed8381d | project=p-e9720de1 tuto=boom_bap/Pro active=true step=groove_name done=20 chapters=1,2,3,4,5,6 playing=true
+#165 SON Son : la musique du projet joue en boucle.
+#165 > touche 725 1206
+#165 DOIGT tuto_next_big « Next chapter  »
+#166 ROUTE tab_Structure | MODE pro | EMPREINTE 8d5e3d9da1 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=brick done=20 chapters=1,2,3,4,5,6 playing=true
+#166 SON Son : la musique du projet joue en boucle.
+#166 LAYOUT OVERLAP « Each number: the part's length in bars. » over «  Intro » (31 x 18 dp)
+#166 LAYOUT OVERLAP « Each number: the part's length in bars. » over «  Verse » (38 x 18 dp)
+#166 LAYOUT OVERLAP « Each number: the part's length in bars. » over «  Chorus » (47 x 18 dp)
+#166 LAYOUT OVERLAP « Each number: the part's length in bars. » over «  Outro » (37 x 18 dp)
+#166 LAYOUT CONTRAST « 16 » 3.85:1 (needs 4.5:1, 12 sp)
+#166 > touche 450 1125
+#166 DOIGT tuto_mark «   Got it »
+#167 ROUTE tab_Structure | MODE pro | EMPREINTE df3664dbb7 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=brick done=21 chapters=1,2,3,4,5,6,7 playing=true
+#167 SON Son : la musique du projet joue en boucle.
+#167 > touche 577 1209
+#167 DOIGT tuto_next_big « Next step  »
+#168 ROUTE tab_Structure | MODE pro | EMPREINTE c6a623914e | project=p-e9720de1 tuto=boom_bap/Pro active=true step=map_intro done=21 chapters=1,2,3,4,5,6,7 playing=true
+#168 SON Son : la musique du projet joue en boucle.
+#168 LAYOUT OVERLAP « Intro » over « Energy » (31 x 10 dp)
+#168 LAYOUT CONTRAST « Intro » 4.15:1 (needs 4.5:1, 12 sp)
+#168 LAYOUT CONTRAST « 4 » 2.79:1 (needs 4.5:1, 12 sp)
+#168 LAYOUT CONTRAST « Energy » 4.15:1 (needs 4.5:1, 12 sp)
+#168 > touche 820 1209
+#168 DOIGT tuto_next « Next  »
+#169 ROUTE tab_Structure | MODE pro | EMPREINTE 0543ed9704 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=map_intro done=22 chapters=1,2,3,4,5,6,7 playing=true
+#169 SON Son : la musique du projet joue en boucle.
+#169 > touche 577 1209
+#169 DOIGT tuto_next_big « Next step  »
+#170 ROUTE tab_Structure | MODE pro | EMPREINTE 45fdab3e65 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=map_couplet done=22 chapters=1,2,3,4,5,6,7 playing=true
+#170 SON Son : la musique du projet joue en boucle.
+#170 LAYOUT OVERLAP « Each number: the part's length in bars. » over «  Verse » (40 x 18 dp)
+#170 LAYOUT CONTRAST « Verse » 3.15:1 (needs 4.5:1, 12 sp)
+#170 LAYOUT CONTRAST « 16 » 2.12:1 (needs 4.5:1, 12 sp)
+#170 > touche 820 1209
+#170 DOIGT tuto_next « Next  »
+#171 ROUTE tab_Structure | MODE pro | EMPREINTE b89ddaaab7 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=map_couplet done=23 chapters=1,2,3,4,5,6,7 playing=true
+#171 SON Son : la musique du projet joue en boucle.
+#171 > touche 577 1209
+#171 DOIGT tuto_next_big « Next step  »
+#172 ROUTE tab_Structure | MODE pro | EMPREINTE c5cb5f08ce | project=p-e9720de1 tuto=boom_bap/Pro active=true step=map_refrain done=23 chapters=1,2,3,4,5,6,7 playing=true
+#172 SON Son : la musique du projet joue en boucle.
+#172 LAYOUT OVERLAP « Each number: the part's length in bars. » over «  Chorus » (51 x 18 dp)
+#172 LAYOUT CONTRAST « Chorus » 4.19:1 (needs 4.5:1, 12 sp)
+#172 LAYOUT CONTRAST « 8 » 2.81:1 (needs 4.5:1, 12 sp)
+#172 > touche 820 1209
+#172 DOIGT tuto_next « Next  »
+#173 ROUTE tab_Structure | MODE pro | EMPREINTE 516882d851 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=map_refrain done=24 chapters=1,2,3,4,5,6,7 playing=true
+#173 SON Son : la musique du projet joue en boucle.
+#173 > touche 725 1206
+#173 DOIGT tuto_next_big « Next chapter  »
+#174 ROUTE tab_Structure | MODE pro | EMPREINTE 6e2280ffac | project=p-e9720de1 tuto=boom_bap/Pro active=true step=make_intro done=24 chapters=1,2,3,4,5,6,7 playing=true
+#174 SON Son : la musique du projet joue en boucle.
+#174 LAYOUT CONTRAST « stay on my part » 2.87:1 (needs 4.5:1, 14 sp)
+#174 > touche 450 1044
+#174 DOIGT tuto_need «   Create the “Intro” part »
+#175 ROUTE tab_Structure | MODE pro | EMPREINTE 0abc5df797 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=make_intro done=25 chapters=1,2,3,4,5,6,7 playing=true
+#175 SON Son : la musique du projet joue en boucle.
+#175 > touche 708 1206
+#175 DOIGT tuto_next_big « Next step  »
+#176 ROUTE tab_Structure | MODE pro | EMPREINTE abaa2773b5 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=make_couplet done=25 chapters=1,2,3,4,5,6,7 playing=true
+#176 SON Son : la musique du projet joue en boucle.
+#176 > touche 450 1044
+#176 DOIGT tuto_need «   Create the “Verse” part »
+#177 ROUTE tab_Structure | MODE pro | EMPREINTE 219117acda | project=p-e9720de1 tuto=boom_bap/Pro active=true step=make_couplet done=26 chapters=1,2,3,4,5,6,7,8 playing=true
+#177 SON Son : la musique du projet joue en boucle.
+#177 > touche 725 1206
+#177 DOIGT tuto_next_big « Next chapter  »
+#178 ROUTE tab_Structure | MODE pro | EMPREINTE 8e830f7b2a | project=p-e9720de1 tuto=boom_bap/Pro active=true step=song_order done=26 chapters=1,2,3,4,5,6,7,8 playing=true
+#178 SON Son : la musique du projet joue en boucle.
+#178 > touche 337 408
+#178 DOIGT add_part_1 « + B · Intro »
+#179 ROUTE tab_Structure | MODE pro | EMPREINTE 2c63f49577 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=song_order done=26 chapters=1,2,3,4,5,6,7,8 playing=true
+#179 SON Son : la musique du projet joue en boucle.
+#179 > touche 524 408
+#179 DOIGT add_part_2 « + C · Verse »
+#180 ROUTE tab_Structure | MODE pro | EMPREINTE dedf811047 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=song_order done=26 chapters=1,2,3,4,5,6,7,8 playing=true
+#180 SON Son : la musique du projet joue en boucle.
+#180 > touche 142 408
+#180 DOIGT add_part_0 « + A · Chorus »
+#181 ROUTE tab_Structure | MODE pro | EMPREINTE 21281f5fe4 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=song_order done=26 chapters=1,2,3,4,5,6,7,8 playing=true
+#181 SON Son : la musique du projet joue en boucle.
+#181 > touche 524 408
+#181 DOIGT add_part_2 « + C · Verse »
+#182 ROUTE tab_Structure | MODE pro | EMPREINTE 553106e785 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=song_order done=26 chapters=1,2,3,4,5,6,7,8 playing=true
+#182 SON Son : la musique du projet joue en boucle.
+#182 > touche 142 408
+#182 DOIGT add_part_0 « + A · Chorus »
+#183 ROUTE tab_Structure | MODE pro | EMPREINTE d572b473c6 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=song_order done=26 chapters=1,2,3,4,5,6,7,8 playing=true
+#183 SON Son : la musique du projet joue en boucle.
+#183 LAYOUT CONTRAST « + C · Verse » 4.43:1 (needs 4.5:1, 14 sp)
+#183 > touche 524 408
+#183 DOIGT add_part_2 « + C · Verse »
+#184 ROUTE tab_Structure | MODE pro | EMPREINTE 5bdb1be344 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=song_order done=26 chapters=1,2,3,4,5,6,7,8 playing=true
+#184 SON Son : la musique du projet joue en boucle.
+#184 > touche 142 408
+#184 DOIGT add_part_0 « + A · Chorus »
+#185 ROUTE tab_Structure | MODE pro | EMPREINTE 9e1d944658 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=song_order done=26 chapters=1,2,3,4,5,6,7,8 playing=true
+#185 SON Son : la musique du projet joue en boucle.
+#185 LAYOUT CONTRAST « + C · Verse » 4.38:1 (needs 4.5:1, 14 sp)
+#185 > touche 337 408
+#185 DOIGT add_part_1 « + B · Intro »
+#186 ROUTE tab_Structure | MODE pro | EMPREINTE 32f726eca0 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=song_order done=27 chapters=1,2,3,4,5,6,7,8 playing=true
+#186 SON Son : la musique du projet joue en boucle.
+#186 > touche 708 1206
+#186 DOIGT tuto_next_big « Next step  »
+#187 ROUTE tab_Structure | MODE pro | EMPREINTE b86b2a6bde | project=p-e9720de1 tuto=boom_bap/Pro active=true step=song_phrases done=27 chapters=1,2,3,4,5,6,7,8 playing=true
+#187 SON Son : la musique du projet joue en boucle.
+#187 > touche 450 1044
+#187 DOIGT tuto_need «   Set the suggested lengths »
+#188 ROUTE tab_Structure | MODE pro | EMPREINTE 4c9aff6001 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=song_phrases done=28 chapters=1,2,3,4,5,6,7,8,9 playing=true
+#188 SON Son : la musique du projet joue en boucle.
+#188 > touche 594 1209
+#188 DOIGT tuto_next_big « Next chapter  »
+#189 ROUTE tab_Structure | MODE pro | EMPREINTE e7c51251c1 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=gap done=28 chapters=1,2,3,4,5,6,7,8,9 playing=true
+#189 SON Son : la musique du projet joue en boucle.
+#189 > touche 450 1044
+#189 DOIGT tuto_do «   Take me there »
+#190 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE b935c4b3a5 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=gap done=28 chapters=1,2,3,4,5,6,7,8,9 playing=true
+#190 SON Son : la musique du projet joue en boucle.
+#190 > touche 500 518
+#190 DOIGT step_60 « Step 13 »
+#191 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE c61e9cfada | project=p-e9720de1 tuto=boom_bap/Pro active=true step=gap done=29 chapters=1,2,3,4,5,6,7,8,9,10 playing=true
+#191 SON Son : la musique du projet joue en boucle.
+#191 > touche 780 1209
+#191 DOIGT tuto_chapter_next_folded « Next chapter »
+#192 ROUTE tab_Sons | MODE pro | EMPREINTE bedbf320ac | project=p-e9720de1 tuto=boom_bap/Pro active=true step=reverb done=29 chapters=1,2,3,4,5,6,7,8,9,10 playing=true
+#192 SON Son : la musique du projet joue en boucle.
+#192 LAYOUT CONTRAST « Bar 4/4 » 4.20:1 (needs 4.5:1, 13 sp)
+#192 > touche 450 1044
+#192 DOIGT tuto_do «   Take me there »
+#193 ROUTE dialogue:effects_box_18 | MODE pro | EMPREINTE 76ef10e328 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=reverb done=29 chapters=1,2,3,4,5,6,7,8,9,10 playing=true
+#193 SON Son : la musique du projet joue en boucle.
+#193 LAYOUT CONTRAST « ? » 3.93:1 (needs 4.5:1, 12 sp)
+#193 LAYOUT CONTRAST « ? » 3.84:1 (needs 4.5:1, 12 sp)
+#193 LAYOUT CONTRAST « Neutral » 3.63:1 (needs 4.5:1, 12 sp)
+#193 LAYOUT CONTRAST « 0 » 3.63:1 (needs 4.5:1, 12 sp)
+#193 LAYOUT CONTRAST « Shared reverb and echo » 3.63:1 (needs 4.5:1, 14 sp)
+#193 LAYOUT CONTRAST « 0% » 3.63:1 (needs 4.5:1, 14 sp)
+#193 LAYOUT CONTRAST « Close » 3.63:1 (needs 4.5:1, 14 sp)
+#193 > glisse 72 1320 400 1320
+#193 DOIGT send_18_0 « reverb send »
+#194 ROUTE dialogue:tuto_ticked_toast | MODE pro | EMPREINTE b52a47869a | project=p-e9720de1 tuto=boom_bap/Pro active=true step=reverb done=30 chapters=1,2,3,4,5,6,7,8,9,10 playing=true
+#194 SON Son : la musique du projet joue en boucle.
+#194 LAYOUT CONTRAST « Ready-made vibes » 3.63:1 (needs 4.5:1, 14 sp)
+#194 LAYOUT CONTRAST « 41% » 3.63:1 (needs 4.5:1, 14 sp)
+#194 > touche 801 1437
+#194 DOIGT fx_close « Close »
+#195 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 40bfd1a99e | project=p-e9720de1 tuto=boom_bap/Pro active=true step=reverb done=30 chapters=1,2,3,4,5,6,7,8,9,10 playing=true
+#195 SON Son : la musique du projet joue en boucle.
+#195 > touche 450 1209
+#195 DOIGT tuto_next_folded « Passed »
+#196 ROUTE tab_Mix | MODE pro | EMPREINTE 639f7365f1 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=crush done=30 chapters=1,2,3,4,5,6,7,8,9,10 playing=true
+#196 SON Son : la musique du projet joue en boucle.
+#196 > touche 450 1044
+#196 DOIGT tuto_do «   Take me there »
+#197 ROUTE dialogue:effects_box_16 | MODE pro | EMPREINTE 4e47cd779a | project=p-e9720de1 tuto=boom_bap/Pro active=true step=crush done=30 chapters=1,2,3,4,5,6,7,8,9,10 playing=true
+#197 SON Son : la musique du projet joue en boucle.
+#197 LAYOUT CONTRAST « Effects in place: 0 of 8 » 3.63:1 (needs 4.5:1, 14 sp)
+#197 LAYOUT CONTRAST « 0 » 3.58:1 (needs 4.5:1, 12 sp)
+#197 > touche 450 213
+#197 DOIGT fx_add_16 «   Add an effect »
+#198 ROUTE dialogue:effects_box_16 | MODE pro | EMPREINTE dfdfef9501 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=crush done=30 chapters=1,2,3,4,5,6,7,8,9,10 playing=true
+#198 SON Son : la musique du projet joue en boucle.
+#198 LAYOUT CONTRAST « Distortion & colour » 3.63:1 (needs 4.5:1, 14 sp)
+#198 LAYOUT CONTRAST « Filters & movement » 3.63:1 (needs 4.5:1, 14 sp)
+#198 LAYOUT CONTRAST « Space » 3.63:1 (needs 4.5:1, 14 sp)
+#198 LAYOUT CONTRAST « Dynamics » 3.63:1 (needs 4.5:1, 14 sp)
+#198 LAYOUT CONTRAST « Creative » 3.63:1 (needs 4.5:1, 14 sp)
+#198 > touche 509 366
+#198 DOIGT fx_pick_16_BITCRUSHER « Bitcrusher »
+#199 ROUTE dialogue:effects_box_16 | MODE pro | EMPREINTE e05e30e770 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=crush done=30 chapters=1,2,3,4,5,6,7,8,9,10 playing=true
+#199 SON Son : la musique du projet joue en boucle.
+#199 LAYOUT CONTRAST « Effects in place: 1 of 8 » 3.63:1 (needs 4.5:1, 14 sp)
+#199 LAYOUT CONTRAST « 9 bits » 3.63:1 (needs 4.5:1, 14 sp)
+#199 LAYOUT CONTRAST « ÷4 » 3.63:1 (needs 4.5:1, 14 sp)
+#199 LAYOUT CONTRAST « 100% » 3.63:1 (needs 4.5:1, 14 sp)
+#199 LAYOUT CONTRAST « 98% » 3.63:1 (needs 4.5:1, 14 sp)
+#199 > glisse 828 570 300 570
+#199 DOIGT fxp_16_0_2 « Mix »
+#200 ROUTE dialogue:effects_box_16 | MODE pro | EMPREINTE 6fb3290ec9 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=crush done=30 chapters=1,2,3,4,5,6,7,8,9,10 playing=true
+#200 SON Son : la musique du projet joue en boucle.
+#200 LAYOUT CONTRAST « 32% » 3.63:1 (needs 4.5:1, 14 sp)
+#200 > touche 801 1437
+#200 DOIGT fx_close « Close »
+#201 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE b8375554ed | project=p-e9720de1 tuto=boom_bap/Pro active=true step=crush done=30 chapters=1,2,3,4,5,6,7,8,9,10 playing=true
+#201 SON Son : la musique du projet joue en boucle.
+#201 > touche 843 1110
+#201 DOIGT tuto_fold
+#202 ROUTE tab_Mix | MODE pro | EMPREINTE 0117d87d76 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=crush done=30 chapters=1,2,3,4,5,6,7,8,9,10 playing=true
+#202 SON Son : la musique du projet joue en boucle.
+#202 > touche 450 1044
+#202 DOIGT tuto_do «   Take me there »
+#203 ROUTE dialogue:effects_box_18 | MODE pro | EMPREINTE 9ef661a687 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=crush done=30 chapters=1,2,3,4,5,6,7,8,9,10 playing=true
+#203 SON Son : la musique du projet joue en boucle.
+#203 LAYOUT CONTRAST « Also set on this sound: » 3.63:1 (needs 4.5:1, 14 sp)
+#203 LAYOUT CONTRAST « 42% » 3.63:1 (needs 4.5:1, 14 sp)
+#203 > touche 450 369
+#203 DOIGT fx_add_18 «   Add an effect »
+#204 ROUTE dialogue:effects_box_18 | MODE pro | EMPREINTE d15296cbab | project=p-e9720de1 tuto=boom_bap/Pro active=true step=crush done=30 chapters=1,2,3,4,5,6,7,8,9,10 playing=true
+#204 SON Son : la musique du projet joue en boucle.
+#204 > touche 509 522
+#204 DOIGT fx_pick_18_BITCRUSHER « Bitcrusher »
+#205 ROUTE dialogue:tuto_ticked_toast | MODE pro | EMPREINTE 5c7b697b21 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=crush done=31 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=true
+#205 SON Son : la musique du projet joue en boucle.
+#205 LAYOUT CONTRAST « Effects in place: 2 of 8 » 3.63:1 (needs 4.5:1, 14 sp)
+#205 > touche 801 1437
+#205 DOIGT fx_close « Close »
+#206 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE a015fdb333 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=crush done=31 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=true
+#206 SON Son : la musique du projet joue en boucle.
+#206 > touche 780 1209
+#206 DOIGT tuto_chapter_next_folded « Next chapter »
+#207 ROUTE tab_Mix | MODE pro | EMPREINTE b3a9e96ef4 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=levels done=31 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=true
+#207 SON Son : la musique du projet joue en boucle.
+#207 > glisse 437 244 437 300
+#207 DOIGT volume_5 « Volume of Chords »
+#208 ROUTE tab_Mix | MODE pro | EMPREINTE 655dced6d5 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=levels done=31 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=true
+#208 SON Son : la musique du projet joue en boucle.
+#208 > glisse 557 244 557 300
+#208 DOIGT volume_6 « Volume of Melody »
+#209 ROUTE tab_Mix | MODE pro | EMPREINTE 319e421aa8 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=levels done=32 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=true
+#209 SON Son : la musique du projet joue en boucle.
+#209 > touche 708 1206
+#209 DOIGT tuto_next_big « Next step  »
+#210 ROUTE tab_Mix | MODE pro | EMPREINTE 0499b854eb | project=p-e9720de1 tuto=boom_bap/Pro active=true step=meters done=32 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=true
+#210 SON Son : la musique du projet joue en boucle.
+#210 > touche 450 1125
+#210 DOIGT tuto_mark «   Got it »
+#211 ROUTE tab_Mix | MODE pro | EMPREINTE e0bc5aa832 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=meters done=33 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=true
+#211 SON Son : la musique du projet joue en boucle.
+#211 > touche 594 1209
+#211 DOIGT tuto_next_big « Next chapter  »
+#212 ROUTE tab_Mix | MODE pro | EMPREINTE 702e44625d | project=p-e9720de1 tuto=boom_bap/Pro active=true step=loudness done=33 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=true
+#212 SON Son : la musique du projet joue en boucle.
+#212 LAYOUT OVERLAP « Target loudness » over the touchable « Tempo: 92 BPM Change the tempo » (53 x 4 dp)
+#212 LAYOUT OVERLAP « Target loudness » over the touchable « Play from a part » (47 x 4 dp)
+#212 > touche 210 228
+#212 DOIGT loudness_target_AUTO « Auto (Boom bap) · −10 LUFS »
+#213 ROUTE tab_Mix | MODE pro | EMPREINTE 51ea857203 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=loudness done=34 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=true
+#213 SON Son : la musique du projet joue en boucle.
+#213 > touche 725 1206
+#213 DOIGT tuto_next_big « Next chapter  »
+#214 ROUTE tab_Mix | MODE pro | EMPREINTE fc1886aa35 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=formats done=34 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=true
+#214 SON Son : la musique du projet joue en boucle.
+#214 LAYOUT OVERLAP « Streaming · −14 LUFS » over the touchable « Tempo: 92 BPM Change the tempo » (37 x 4 dp)
+#214 LAYOUT OVERLAP « Streaming · −14 LUFS » over the touchable « Play from a part » (103 x 4 dp)
+#214 LAYOUT OVERLAP « Off » over the touchable « Loop the part instead of playing the son » (21 x 4 dp)
+#214 > touche 450 1125
+#214 DOIGT tuto_mark «   Got it »
+#215 ROUTE tab_Mix | MODE pro | EMPREINTE a0a750dab8 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=share done=35 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=true
+#215 SON Son : la musique du projet joue en boucle.
+#215 > touche 776 1293
+#215 DOIGT thumb_share « Share my song »
+#215 DIALOGUE 0.4 s
+#216 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 0db7cf0fc2 | project=p-e9720de1 tuto=boom_bap/Pro active=true step=share done=35 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=true
+#216 SON Son : la musique du projet joue en boucle.
+#216 LAYOUT OVERLAP « Ready to share? » over the touchable « Close sheet » (169 x 28 dp)
+#216 LAYOUT OVERLAP « Song name » over the touchable « Close sheet » (68 x 18 dp)
+#216 LAYOUT OVERLAP « 3:29 » over the touchable « Close sheet » (48 x 27 dp)
+#216 LAYOUT OVERLAP « 3 parts » over the touchable « Close sheet » (47 x 20 dp)
+#216 LAYOUT OVERLAP « Volume: −10.0, the usual volume of your style » over the touchable « Close sheet » (273 x 18 dp)
+#216 LAYOUT OVERLAP « details » over the touchable « Close sheet » (35 x 9 dp)
+#216 LAYOUT OVERLAP «  Stop » over the touchable « Close sheet » (35 x 20 dp)
+#216 LAYOUT OVERLAP « “Share” also renames the song “My project 1”. » over the touchable « Close sheet » (275 x 18 dp)
+#216 LAYOUT OVERLAP « Target loudness » over the touchable « Close sheet » (106 x 20 dp)
+#216 LAYOUT OVERLAP « Streaming » over the touchable « Close sheet » (70 x 20 dp)
+#216 LAYOUT OVERLAP « Club » over the touchable « Close sheet » (32 x 20 dp)
+#216 LAYOUT OVERLAP « Auto (style) » over the touchable « Close sheet » (80 x 20 dp)
+#216 LAYOUT OVERLAP « Off » over the touchable « Close sheet » (21 x 20 dp)
+#216 LAYOUT OVERLAP « All set: no solo left on, no track muted. » over the touchable « Close sheet » (254 x 20 dp)
+#216 LAYOUT OVERLAP «   Video for social media · 30 s » over the touchable « Close sheet » (55 x 20 dp)
+#216 LAYOUT OVERLAP « More files » over the touchable « Close sheet » (67 x 20 dp)
+#216 LAYOUT OVERLAP « Track by track, MIDI, FLAC… in Mix » over the touchable « Close sheet » (210 x 18 dp)
+#216 LAYOUT OVERLAP « Share the song (.zip) » over the touchable « Close sheet » (140 x 20 dp)
+#216 LAYOUT OVERLAP « For another device or a backup copy » over the touchable « Close sheet » (222 x 18 dp)
+#216 LAYOUT OVERLAP « M4A · for sharing » over the touchable « Close sheet » (119 x 20 dp)
+#216 LAYOUT OVERLAP « WAV · max quality » over the touchable « Close sheet » (123 x 20 dp)
+#216 LAYOUT OVERLAP «   Share » over the touchable « Close sheet » (54 x 24 dp)
+#216 LAYOUT OVERLAP « My files » over the touchable « Close sheet » (54 x 20 dp)
+#216 LAYOUT OVERLAP « Find and share: M4A, WAV, video, .zip » over the touchable « Close sheet » (229 x 18 dp)
+#216 > touche 387 1269
+#216 DOIGT share_format_Wav « WAV · max quality »
+#216 DIALOGUE 0.2 s
+#217 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE bbeb8ec4cb | project=p-e9720de1 tuto=boom_bap/Pro active=true step=share done=35 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=true
+#217 SON Son : la musique du projet joue en boucle.
+#217 > touche 450 1365
+#217 DOIGT share_go «   Share »
+#217 DIALOGUE 0.3 s
+#218 ROUTE dialogue:share_progress | MODE pro | EMPREINTE b854f90f2f | project=p-e9720de1 tuto=boom_bap/Pro active=true step=share done=35 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=true
+#218 SON Son : la musique du projet joue en boucle ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#218 > attends 20
+#218 PARTAGE My-song-20261204-144759.wav
+#218 DIALOGUE 1.6 s
+#219 ROUTE dialogue:« Share my song · My-song-202612 » | MODE pro | EMPREINTE 437290fcdc | project=p-e9720de1 tuto=boom_bap/Pro active=true step=share done=36 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=true
+#219 SON Son : la musique du projet joue en boucle.
+#219 > touche 450 860
+#219 DOIGT vue « Drive »
+#219 DIALOGUE 0.2 s
+#220 ROUTE dialogue:share_bilan | MODE pro | EMPREINTE 6c26b2457b | project=p-e9720de1 tuto=boom_bap/Pro active=true step=share done=36 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=true
+#220 SON Son : la musique du projet joue en boucle.
+#220 LAYOUT CONTRAST « −10.0 LUFS integrated · peak −5.1 dBTP » 4.27:1 (needs 4.5:1, 13 sp)
+#220 > touche 752 873
+#220 DOIGT share_bilan_ok « OK »
+#220 DIALOGUE 0.2 s
+#221 ROUTE tab_Mix | MODE pro | EMPREINTE 26de81524e | project=p-e9720de1 tuto=boom_bap/Pro active=true step=share done=36 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=true
+#221 SON Son : la musique du projet joue en boucle.
+#221 > fin
+#221 BENCH-VERDICT ok where=seat.fin
+#221 FIN : fin

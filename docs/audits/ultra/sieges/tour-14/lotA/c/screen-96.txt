@@ -1,0 +1,77 @@
+Écran 96 (900x1509)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 231,42
+texte « Pro » @ 489,42
+bouton « A » ▾ @ 564,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ▶ « this part » @ 855,42
+bouton « 92  BPM » @ 65,114
+bouton « ? » @ 855,114
+onglet « Drums 16 pads » [sélectionné] @ 76,183
+onglet « Vocals Microphone » @ 236,183
+onglet « Remix Split » @ 389,183
+bouton + «  Track » @ 537,183
+texte « Hi-hat » @ 90,236
+bouton « 1 » [état « hit, strength 100 % »] @ 90,307
+bouton [état « empty »] @ 192,307
+bouton [état « hit, strength 100 % »] @ 294,307
+bouton [état « empty »] @ 397,307
+bouton « 2 » [état « hit, strength 100 % »] @ 500,307
+bouton [état « empty »] @ 603,307
+bouton [état « hit, strength 100 % »] @ 706,307
+bouton [état « hit, strength 100 % »] @ 809,307
+bouton « 3 » [état « hit, strength 100 % »] @ 90,388
+bouton [état « empty »] @ 192,388
+bouton [état « hit, strength 100 % »] @ 294,388
+bouton [état « empty »] @ 397,388
+bouton « 4 » [état « hit, strength 100 % »] @ 500,388
+bouton [état « empty »] @ 603,388
+bouton [état « hit, strength 100 % »] @ 706,388
+bouton [état « hit, strength 100 % »] @ 809,388
+bouton « Hits » [sélectionné] @ 87,474
+bouton « Rolls » @ 189,474
+bouton « Pan » @ 290,474
+bouton « Pitch » @ 392,474
+bouton « Velocity » @ 515,474
+texte « all » @ 109,558
+texte « 1/2 » @ 184,558
+texte « 1/4 » @ 259,558
+texte « ⇠ » @ 388,558
+texte « ⇢ » @ 463,558
+texte « Clear » @ 541,558
+texte « Clear · Bar 2 » @ 659,558
+texte « Fill » @ 56,558
+texte « Shift » @ 328,558
+texte « Tap a cell to add a hit, slide your finger to paint several. Long press on a hit: strength and rolls (×2 to ×8). » @ 450,633
+texte « Length » @ 76,708
+bouton « 1 bar » @ 167,708
+bouton « 2 » [sélectionné] @ 261,708
+bouton « 3 » @ 342,708
+bouton « 4 » @ 423,708
+texte « − » [coupé] @ 292,768
+texte « + » [désactivé, coupé] @ 469,768
+icône (liste) « Chapters » @ 759,822
+texte « The drums Chapter 2/14 · Step 5/8 · Pro » @ 366,822
+icône ⌄ @ 843,822
+texte « Your turn: the “late” snare. On the “Snare” pad, hold each strong hit, then set “Hit timing” to +10 ms: it arrives a hair after the beat, nonchalant. » @ 450,921
+texte « ▸ Why? » @ 450,981
+bouton (doigt qui touche) «   Take me there » @ 450,1044
+bouton ▶ «  Listen to the example » @ 232,1128
+bouton (œil) «  Show me » @ 667,1128
+icône ← «  Previous » @ 101,1209
+icône « Next  » → @ 820,1209
+icône ↶ « Undo » @ 124,1293
+icône ↷ « Redo » [désactivé] @ 284,1293
+bouton ▶ « the song » @ 444,1293
+texte « 92 Tempo » @ 610,1293
+icône (trois points reliés) « Share » @ 776,1293
+onglet (ligne brisée et points) « Structure » @ 85,1389
+onglet (touches de piano) « Sounds » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « More » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

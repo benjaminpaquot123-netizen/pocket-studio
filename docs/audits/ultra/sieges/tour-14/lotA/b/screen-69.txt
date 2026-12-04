@@ -1,0 +1,50 @@
+Écran 69 (588x1278)
+icône (dossier ouvert) ✓ « مشروعي 1 » @ 405,42
+bouton « بسيط » @ 192,42
+icône ● @ 117,42
+bouton ▶ « هذا الجزء » @ 45,42
+bouton « 105  السرعة » @ 513,126
+bouton « ? » @ 45,126
+bouton « باص مستدير » ⋮ @ 510,210
+icône ♪ « الصوت » @ 376,210
+bouton + «  المسار » @ 231,210
+icône « الجزء: A » ▾ @ 519,288
+texte « مسح » [coupé] @ 544,375
+texte « 100% » @ 492,375
+texte « ضبط 50% » @ 375,375
+bouton « باص شبحي » @ 235,375
+bouton « الكوردات » @ 102,375
+bouton « باص · المازورة 1/8 بقيت 3 نوتات منقّطة للمس » @ 294,456
+bouton « 1 » @ 321,525
+texte « مازورة » @ 69,516
+dessin [coupé] @ 321,689
+dessin [coupé] @ 69,566
+dessin @ 69,585
+dessin @ 69,608
+dessin @ 69,631
+dessin @ 69,654
+dessin @ 69,677
+dessin @ 69,700
+texte « دو1 » @ 69,723
+dessin @ 69,746
+dessin @ 69,769
+dessin @ 69,792
+dessin [coupé] @ 69,812
+texte « الباص الفصل 5/15 · الخطوة 2/3 · 2/2 · سهل » @ 366,869
+icône (liste) « الفصول » @ 129,869
+icône ⌃ @ 57,869
+icône « دورك: اضغط النوتات المنقّطة الـ5 في المازورة 1. اقرأ » ⌃ @ 294,971
+icône ↶ « تراجع » @ 516,1060
+image ↷ @ 408,1046
+bouton ▶ « الأغنية » @ 300,1060
+texte « 105 السرعة » @ 186,1060
+icône ⋮ « المزيد » @ 72,1060
+onglet (lignes et note) « أغنيتي » @ 534,1158
+onglet (quatre carrés) « الإيقاع » @ 414,1158
+onglet (touches de piano) « لوحة المفاتيح » [sélectionné] @ 294,1158
+onglet (curseurs) « المكس » @ 174,1158
+onglet (trois points reliés) « مشاركة » @ 54,1158
+texte « ●  REC » @ 228,1248
+texte « ✎  دوّن » @ 132,1248
+texte « ⋯ » @ 48,1248
+texte « وضع الملاحظات » @ 426,1248

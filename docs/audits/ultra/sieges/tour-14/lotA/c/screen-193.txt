@@ -1,0 +1,53 @@
+Écran 193 (900x1509)
+texte « Effects · pad 3 (Boom bap selection · Snare) » @ 425,60
+texte « Ready-made vibes » [coupé] @ 147,109
+texte « ? » [coupé] @ 264,112
+bouton « For: Drums » [sélectionné] @ 132,164
+bouton ★ « Favourites » @ 312,164
+bouton « Ambience » @ 488,164
+bouton « Colour » @ 633,164
+bouton « Dirt » @ 744,164
+bouton « Motion » [coupé] @ 822,164
+bouton « Acid » @ 161,248
+bouton « Techno » @ 281,248
+bouton « DnB » @ 399,248
+bouton « Dubstep » @ 521,248
+bouton « House » @ 656,248
+bouton « Lo-fi » @ 772,248
+texte « Style: » @ 77,248
+bouton « Punch » @ 108,332
+bouton « EDM pump » @ 255,332
+bouton « Crunchy » @ 413,332
+bouton « Lo-Fi Tape » @ 569,332
+bouton « Small room » @ 739,332
+bouton « Rumble » @ 114,404
+bouton « No effect » @ 258,404
+texte « Tap a vibe to try it: you can always go back with Undo. » @ 450,479
+texte « Keep your finger on a vibe to hear it; let go and your sound comes back. » @ 378,531
+bouton « ? » @ 248,578
+texte « XY pad, up-down: » @ 134,578
+bouton « Space » [sélectionné] @ 107,648
+bouton « Dirt » @ 216,648
+bouton « Motion » @ 328,648
+texte « ↑ Distant » @ 450,708
+texte « ← Dark » @ 234,993
+texte « ↓ Dry » @ 450,993
+texte « Bright → » @ 665,993
+texte « Slide your finger to mangle the sound live. Double tap: back to the original sound. » @ 420,1030
+curseur [état « Neutral », à 50 %, poignée @ 151,1095] @ 151,1095
+texte « Colour » @ 151,1149
+texte « Neutral » @ 150,1174
+curseur [état « 0 », à 0 %, poignée @ 332,1095] @ 350,1095
+texte « Dirt » @ 350,1149
+texte « 0 » @ 350,1174
+curseur [état « 0 », à 0 %, poignée @ 531,1095] @ 549,1095
+texte « Motion » @ 549,1149
+texte « 0 » @ 549,1174
+curseur [état « 0 », à 0 %, poignée @ 731,1095] @ 749,1095
+texte « Space » @ 749,1149
+texte « 0 » @ 749,1174
+texte « Shared reverb and echo » @ 172,1215
+texte « reverb send » @ 432,1269
+texte « 0% » @ 822,1269
+curseur [état « 0% », à 0 %, poignée @ 72,1320] @ 450,1320
+texte « Close » @ 801,1437

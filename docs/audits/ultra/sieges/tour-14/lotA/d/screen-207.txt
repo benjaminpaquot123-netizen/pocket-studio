@@ -1,0 +1,33 @@
+Écran 207 (588x1278)
+dessin @ 294,36
+texte « Acordes » @ 240,108
+texte « Cerrar » @ 501,108
+texte « Toca un ambiente para probarlo: siempre puedes volver con Deshacer. » @ 294,193
+texte « Mantén el dedo en un ambiente para escucharlo; suelta y vuelve tu sonido. » @ 294,277
+texte « Pad XY, arriba-abajo: » @ 152,348
+bouton « ? » @ 311,347
+bouton « Espacio » [sélectionné] @ 102,418
+bouton « Suciedad » @ 277,418
+bouton « Movimiento » @ 469,418
+texte « ↑ Lejano » @ 294,482
+texte « ← Oscuro » @ 134,775
+texte « ↓ Seco » @ 294,775
+texte « Brillante → » @ 453,775
+texte « Desliza el dedo para retorcer el sonido en directo. Dos toques: vuelta al sonido original. » @ 294,839
+curseur [état « Neutro », à 50 %, poignée @ 92,926] @ 92,926
+texte « Color » @ 92,988
+texte « Neutro » @ 92,1026
+curseur [état « 0 », à 0 %, poignée @ 209,926] @ 227,926
+texte « Suciedad » @ 226,988
+texte « 0 » @ 226,1026
+curseur [état « 0 », à 0 %, poignée @ 344,926] @ 362,926
+texte « Movimiento » @ 362,988
+texte « 0 » @ 361,1026
+curseur [état « 0 », à 0 %, poignée @ 479,926] @ 497,926
+texte « Espacio » @ 496,988
+texte « 0 » @ 496,1026
+texte « Reverb y eco compartidos » @ 202,1075
+texte « Acordes ✓ · Caja: después » @ 199,1138
+texte « Envío reverb » @ 258,1176
+texte « 48 % » @ 519,1177
+curseur [état « 48 % », à 48 %, poignée @ 287,1233] @ 294,1233

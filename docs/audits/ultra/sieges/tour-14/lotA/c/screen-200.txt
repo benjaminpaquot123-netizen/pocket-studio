@@ -1,0 +1,52 @@
+Écran 200 (900x1509)
+texte « Effects · pad 1 (Boom bap selection · Kick) » @ 410,60
+texte « Effects in place: 1 of 8 » @ 163,123
+bouton « 1. Bitcrusher » [sélectionné] @ 306,180
+icône ⏻ @ 597,180
+icône ⌃ [désactivé] @ 669,180
+icône ⌄ [désactivé] @ 741,180
+icône ✕ @ 813,180
+texte « Plays in: » @ 89,258
+bouton « All » [sélectionné] @ 175,258
+bouton « A · Chorus » @ 301,258
+bouton « B · Intro » @ 453,258
+bouton « C · Verse » @ 596,258
+texte « Bits » @ 421,315
+texte « 9 bits » @ 820,315
+curseur [état « 9 bits », à 50 %, poignée @ 450,366] @ 450,366
+texte « Sample rate » @ 436,417
+texte « ÷4 » @ 835,417
+curseur [état « ÷4 », à 30 %, poignée @ 298,468] @ 450,468
+texte « Mix » @ 425,519
+texte « 32% » @ 824,519
+curseur [état « 32% », à 31 %, poignée @ 312,570] @ 450,570
+texte « Volume » @ 425,621
+texte « 98% » @ 824,621
+curseur [état « 98% », à 70 %, poignée @ 601,672] @ 450,672
+texte « An effect can play in some parts only: tap their letters. » @ 297,727
+bouton ✕ «   Close the effects list » @ 450,783
+texte « Tap the effects you want: they are added one after another, in order. » @ 358,838
+texte « Distortion & colour » @ 147,876
+bouton + « Equaliser » @ 136,936
+bouton + « Saturation » @ 320,936
+bouton + « Bitcrusher » @ 509,936
+bouton + « Parametric EQ » @ 717,936
+bouton + « Old vinyl » @ 132,1011
+bouton + « Walkie-talkie » @ 327,1011
+bouton + « Distortion » @ 527,1011
+bouton + « Audible bass » @ 727,1011
+texte « Filters & movement » @ 149,1071
+bouton + « Chorus » @ 125,1131
+bouton + « Filter » @ 270,1131
+bouton + « Flanger » @ 417,1131
+bouton + « Phaser » @ 573,1131
+bouton + « Tremolo » @ 734,1131
+bouton + « Wah-wah » @ 137,1206
+bouton + « Auto-pan » @ 317,1206
+bouton + « Wobble » @ 487,1206
+texte « Space » @ 83,1266
+bouton + « Widener » @ 130,1326
+bouton + « Echo » @ 281,1326
+bouton + « Ping-pong echo » @ 472,1326
+bouton + « Reverb » @ 672,1326
+texte « Close » @ 801,1437

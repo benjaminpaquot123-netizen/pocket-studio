@@ -1,0 +1,30 @@
+Écran 146 (588x1278)
+texte « Efectos · Melodía » @ 211,62
+bouton « Espacio » [sélectionné] @ 129,138
+bouton « Suciedad » @ 304,138
+bouton « Movimiento » [coupé] @ 469,138
+texte « ↑ Lejano » @ 294,202
+texte « ← Oscuro » @ 148,495
+texte « ↓ Seco » @ 294,495
+texte « Brillante → » @ 440,495
+texte « Desliza el dedo para retorcer el sonido en directo. Dos toques: vuelta al sonido original. » @ 294,577
+curseur [état « Neutro », à 50 %, poignée @ 112,682] @ 112,682
+texte « Color » @ 112,740
+texte « Neutro » @ 112,774
+curseur [état « 0 », à 0 %, poignée @ 215,682] @ 233,682
+texte « Suciedad » @ 232,740
+texte « 0 » @ 232,774
+curseur [état « 0 », à 0 %, poignée @ 336,682] @ 354,682
+texte « Movimiento » @ 354,741
+texte « 0 » @ 354,775
+curseur [état « 0 », à 0 %, poignée @ 458,682] @ 476,682
+texte « Espacio » @ 476,740
+texte « 0 » @ 476,774
+texte « Reverb y eco compartidos » @ 229,824
+texte « Envío reverb » @ 267,880
+texte « 0 % » @ 510,881
+curseur [état « 0 % », à 0 %, poignée @ 72,952] @ 294,952
+texte « Envío eco » @ 267,1032
+texte « 0 % » @ 501,1033
+curseur [état « 0 % », à 0 %, poignée @ 72,1089] @ 294,1089
+texte « Cerrar » @ 474,1206

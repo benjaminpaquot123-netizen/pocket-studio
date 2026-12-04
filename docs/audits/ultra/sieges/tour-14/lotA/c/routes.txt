@@ -1,0 +1,21 @@
+launch
+dialogue:mode_step
+dialogue:tuto_chooser
+tab_Sons
+dialogue:tempo_sheet
+dialogue:tuto_key_sheet
+rhythm/tab_Sons
+dialogue:roll_menu
+plus/tab_Plus
+tab_Plus
+synth/tab_Sons
+tab_Structure
+dialogue:effects_box_18
+dialogue:tuto_ticked_toast
+mixer/tab_Mix
+tab_Mix
+dialogue:effects_box_16
+dialogue:share_sheet
+dialogue:share_progress
+dialogue:« Share my song · My-song-202612 »
+dialogue:share_bilan

@@ -1,0 +1,50 @@
+Écran 124 (588x1278)
+icône (dossier ouvert) ✓ @ 161,42
+bouton « Simple » @ 367,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 84 Tempo » @ 83,144
+bouton « ? » @ 543,144
+bouton « Accords Rhodes FM » @ 143,262
+bouton « Basse sub » ⋮ @ 383,262
+icône ♪ « Son » [coupé] @ 529,262
+image → @ 577,263
+dessin [coupé] @ 69,321
+dessin @ 69,333
+dessin @ 69,356
+dessin @ 69,379
+dessin @ 69,402
+dessin @ 69,425
+dessin @ 69,448
+dessin @ 69,471
+dessin @ 69,494
+texte « Do1 » @ 69,517
+dessin @ 69,540
+dessin @ 69,563
+dessin @ 69,586
+dessin @ 69,609
+dessin @ 69,632
+dessin @ 69,655
+dessin @ 69,678
+dessin @ 69,701
+dessin @ 69,724
+dessin @ 69,747
+dessin @ 69,770
+texte « Do0 » @ 69,793
+dessin [coupé] @ 321,562
+icône « À toi : touche les 3 notes en pointillé de la mesure 1. Lire » ⌃ @ 258,897
+icône ⌃ @ 531,897
+texte « 84 Tempo » @ 432,1022
+icône ↶ « Annuler » @ 49,1023
+image ↷ @ 135,1011
+icône ▶ « le morceau » @ 273,1023
+icône ⋮ « Plus » @ 539,1022
+onglet (lignes et note) « Mon morceau » @ 54,1146
+onglet (quatre carrés) « Rythme » @ 174,1146
+onglet (touches de piano) « Clavier » [sélectionné] @ 294,1146
+onglet (curseurs) « Mix » @ 414,1146
+onglet (trois points reliés) « Partager » @ 534,1146
+texte « ●  REC » @ 314,1248
+texte « ✎  Noter » @ 437,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 135,1248

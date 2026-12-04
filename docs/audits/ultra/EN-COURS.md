@@ -120,3 +120,4 @@
 - 20 h 0a : consigne de Benjamin : tests de la v19 alignés sur les derniers sons et réglages → lot BENTEST-V19 avant la compilation (PROMESSES, DECISIONS).
 - 20 h 0b : rv18b vert à la relance unique (CI 965 essai 2), entré (aucun fichier commun). Le test instable reste à FIX-P4C.
 - 20 h 0c : FIX-MO fini 3c08bc6d (3,59 $, archivée) : I18n (phrase RVM), « Fin » en double (StarterWizard), recensement settings couché. Paquet mo2 = fix-mo + L28 + intégration, 07a9ec85d en CI.
+- 20 h 1a : L14 fini 75ffbd78 (8,27 $) : faits REV-32/64/70/78, partiel REV-160, déjà faits REV-33/47/53/54/55/56 ; restes REV-115, REV-166, fin de REV-160. Contient L13 : paquet l14 après l'entrée de l10. L15 s'ouvre à la prochaine place libre.

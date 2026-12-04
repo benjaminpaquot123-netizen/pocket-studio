@@ -251,10 +251,15 @@ object TutoHints {
      * Lot TUTO-RESTES, S-g18: « Y aller » took the user to the piano roll and folds the panel; once the panel (and the
      * page under it) has settled, [TutoRefocusAfterFold] asks the roll for the dotted notes again ([focus]).
      */
-    var refocusAfterFold = false
+    var refocusAfterFold by mutableStateOf(false)
+    /** The panel's top when [armRefocus] armed [refocusAfterFold] (NaN: armed without it, waits for a move). */
+    var refocusFrom = Float.NaN
 
-    /** Arms [refocusAfterFold] for « Y aller » to the roll. */
-    fun armRefocus() { refocusAfterFold = true }
+    /**
+     * Arms [refocusAfterFold] for « Y aller » to the roll. Lot L32 (LOT-TUTO-RESTES-2): a panel that then does not move
+     * (nothing to fold) disarms it after a while, else a later move of the panel made the roll jump once more.
+     */
+    fun armRefocus() { refocusFrom = panelTop; refocusAfterFold = true }
 
     /**
      * Every field back to its default. A test that drove a real screen (the piano roll, the grid) leaves these set;
@@ -265,7 +270,7 @@ object TutoHints {
     fun reset() {
         swing = null; cells = null; longPress = emptySet(); notes = null; acid = null; fading = null; send = null; focus = 0; focusSeen = 0; focusTouched = -1; demo = false
         erase = null; knobs = emptySet(); strip = null; sendNote = null; active = false; ticked = 0; banner = null; gridInSight = false; soundButtonInSight = false; rollInSight = false
-        step = null; copy = null; page = null; copyOnGrid = false; copyInSight = 0; panelTop = Float.MAX_VALUE; refocusAfterFold = false
+        step = null; copy = null; page = null; copyOnGrid = false; copyInSight = 0; panelTop = Float.MAX_VALUE; refocusAfterFold = false; refocusFrom = Float.NaN
     }
 }
 
@@ -273,8 +278,16 @@ object TutoHints {
 @Composable
 fun TutoRefocusAfterFold() {
     val top = TutoHints.panelTop
-    androidx.compose.runtime.LaunchedEffect(top) {
-        if (!TutoHints.refocusAfterFold) return@LaunchedEffect
+    val armed = TutoHints.refocusAfterFold
+    androidx.compose.runtime.LaunchedEffect(top, armed) {
+        if (!armed) return@LaunchedEffect
+        if (top == TutoHints.refocusFrom) {
+            // Lot L32: the panel has not moved since « Y aller » (nothing folds): the roll is already placed; past the
+            // fold's time, nothing stays armed for a later, unrelated move.
+            kotlinx.coroutines.delay(REFOCUS_GIVE_UP_MS)
+            TutoHints.refocusAfterFold = false
+            return@LaunchedEffect
+        }
         // Each move of the panel starts the wait again: the roll is asked once the fold (and the page) has settled.
         kotlinx.coroutines.delay(REFOCUS_SETTLE_MS)
         TutoHints.refocusAfterFold = false
@@ -283,6 +296,7 @@ fun TutoRefocusAfterFold() {
 }
 
 private const val REFOCUS_SETTLE_MS = 350L
+private const val REFOCUS_GIVE_UP_MS = 1500L
 
 /**
  * Tour 11, N6: the modifier of a screen's own « Copier » for the copy step: counted in [TutoHints.copyInSight] while it

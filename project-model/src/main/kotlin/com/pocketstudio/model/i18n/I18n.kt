@@ -372,8 +372,8 @@ fun trCount(n: Int, one: String, other: String, vararg args: Any?): String {
     val lang = I18n.lang
     val category = pluralOf(lang.code, n.toLong())
     // REV-231: French (and Portuguese, Hindi) say « 0 mesure »: 0 takes the singular, its « 1 » said as the count.
-    if (category == Plural.ONE && I18n.pseudo == null) {
-        if ('%' in one) return tr(one, *values)
+    // A singular with other values (« Joue dans 1 partie sur %d. ») gets its plural form instead: its args are the plural's.
+    if (category == Plural.ONE && I18n.pseudo == null && '%' !in one) {
         val shown = tr(one)
         val single = Regex("""(?<!\d)1(?!\d)""")
         if (single.findAll(shown).count() == 1) return shown.replace(single, String.format(lang.locale, "%d", n))

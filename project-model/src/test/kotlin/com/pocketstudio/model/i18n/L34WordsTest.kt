@@ -38,6 +38,8 @@ class L34WordsTest {
         assertEquals("0 partie", trCount(0, "1 partie", "%d parties"))
         assertEquals("1 mesure", trCount(1, "1 mesure", "%d mesures"))
         assertEquals("2 mesures", trCount(2, "1 mesure", "%d mesures"))
+        // A singular with other values keeps the plural's (review): never « Joue dans 1 partie sur 0. ».
+        assertEquals("Joue dans 0 parties sur 8.", trCount(0, "Joue dans 1 partie sur %d.", "Joue dans %1\$d parties sur %2\$d.", 0, 8))
     }
 
     /** REV-92: English says « song » for the song; « track » only where French says piste/voie/stem. */
@@ -85,12 +87,12 @@ class L34WordsTest {
     @Test
     fun plainWordsOnTheMixScreens() {
         I18n.lang = Lang.FR
-        assertEquals("Tout remettre à normal", tr("Tout à zéro"))
+        assertEquals("Tout remettre à la normale", tr("Tout à zéro"))
         assertEquals("Enregistrer autrement", tr("Autres fichiers"))
         assertEquals("Montrer le bouton", tr("Voir le réglage"))
         assertEquals("Montrer le bouton : Écho", tr("Voir le réglage : %s", "Écho"))
         val help = "Monte le curseur de ce qui doit s'entendre, baisse ce qui gêne. Sous « Sortie », un mot juge le volume final : « Bien » ou « Fort et propre », c'est prêt à partager ; « Ça sature », baisse la sortie. « Tout à zéro » remet les volumes du départ."
-        assertTrue(tr(help), "« Tout remettre à normal »" in tr(help))
+        assertTrue(tr(help), "« Tout remettre à la normale »" in tr(help))
     }
 
     /** T14-N33: the stems help promises no with/without-sends choice, in no language. */

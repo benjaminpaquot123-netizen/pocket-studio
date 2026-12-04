@@ -31,12 +31,12 @@ internal val L34_FRENCH_WORDS: Map<String, String> = mapOf(
         "📁 Le nom du morceau : touche-le pour ouvrir, créer ou partager tes morceaux.",
     "BenStudio s'est fermé deux fois en ouvrant « %s ». Le projet est gardé tel quel : rouvre-le depuis Mes projets, ou commence un projet vide." to
         "BenStudio s'est fermé deux fois en ouvrant « %s ». Le morceau est gardé tel quel : rouvre-le depuis Mes projets, ou commence un morceau vide.",
-    "Tout à zéro" to "Tout remettre à normal",
+    "Tout à zéro" to "Tout remettre à la normale",
     "Autres fichiers" to "Enregistrer autrement",
     "Voir le réglage" to "Montrer le bouton",
     "Voir le réglage : %s" to "Montrer le bouton : %s",
     "Monte le curseur de ce qui doit s'entendre, baisse ce qui gêne. Sous « Sortie », un mot juge le volume final : « Bien » ou « Fort et propre », c'est prêt à partager ; « Ça sature », baisse la sortie. « Tout à zéro » remet les volumes du départ." to
-        "Monte le curseur de ce qui doit s'entendre, baisse ce qui gêne. Sous « Sortie », un mot juge le volume final : « Bien » ou « Fort et propre », c'est prêt à partager ; « Ça sature », baisse la sortie. « Tout remettre à normal » remet les volumes du départ.",
+        "Monte le curseur de ce qui doit s'entendre, baisse ce qui gêne. Sous « Sortie », un mot juge le volume final : « Bien » ou « Fort et propre », c'est prêt à partager ; « Ça sature », baisse la sortie. « Tout remettre à la normale » remet les volumes du départ.",
     "Un fichier par piste (batterie, basse, synthé…), pour continuer le morceau dans un autre logiciel. Avec ou sans les envois : la réverbe et l'écho restent sur chaque piste, ou à part." to
         "Un fichier par piste (batterie, basse, synthé…), pour continuer le morceau dans un autre logiciel.",
 )

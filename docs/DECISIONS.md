@@ -1829,3 +1829,5 @@
 - 2026-12-04 : T14-TUTO-1 a coûté 18,03 $ (> 2 $) : lot tuto à 15 défauts et robot complet ; T14-TUTO-2 reçoit une cible de 8 $ et une consigne de lecture étroite. Retour arrière : lots tuto plus petits si ça recommence.
 - 2026-12-04 : L34 a coûté 11,56 $ (> 2 $, 13 défauts de mots sur 14 langues) ; FIX-P4D reçoit une cible de 6 $. Retour arrière : lots i18n à 8 défauts si ça recommence.
 - 2026-12-04 : L35 a coûté 15,11 $ (> 2 $) ; les lots de cette journée coûtent 11 à 18 $ : RESTES-A reçoit une cible de 8 $ et une lecture étroite. Retour arrière : lots à 8 défauts si la cible n'est pas tenue.
+- 2026-12-04 : T14-TUTO-2 a coûté 8,06 $ (cible 6 à 8 $ presque tenue) ; on garde lots de 8 à 10 défauts et lecture étroite. Retour arrière : lots de 6 si le suivant dépasse 9 $.
+- 2026-12-04 : RESTES-A a coûté 10,67 $ (> 9 $) : les lots suivants passent à 6 défauts. REV-169 et REV-34 fermés comme introuvables (cités sans description). Retour arrière : rouvrir si un testeur les retrouve.

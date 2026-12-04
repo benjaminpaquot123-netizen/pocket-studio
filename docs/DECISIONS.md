@@ -1820,3 +1820,4 @@
 - 2026-12-04 : Benjamin : « Vérifie que la v19 tout les tests sont bien avec les derniers sons et dernière réglages ». Choix : un lot BENTEST-V19 juste avant la compilation (après L14, L15, rc et tout lot de son) qui relit chaque valeur attendue des scénarios BenStudio Test contre les sons et styles du moment et refait les références d'écoute au banc ; la v19 ne se compile qu'avec ce lot vert. Retour arrière : aucun.
 - 2026-12-04 : FIX-MO a coûté 3,59 $ (au-dessus de 2 $) : quatre rouges de causes différentes dans un paquet de trois lots. Choix : garder un correcteur par paquet rouge. Retour arrière : un correcteur par test si ça remonte.
 - 2026-12-04 · L14 a coûté 8,27 $ (> 2 $) : lots son à 10 défauts au plus, comme les écrans. Retour arrière : revenir à 13.
+- 2026-12-04 · FIX-MX2 a coûté 3,93 $ : un correcteur par paquet rouge, fiche plus étroite (un test). L15 coupé à 10 défauts (REV-169, REV-34 aux restes). Retour arrière : rouvrir un lot.

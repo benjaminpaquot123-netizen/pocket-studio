@@ -64,4 +64,11 @@ class T14Tuto2TextsTest {
             .filter { (_, t) -> listOf("mesure 3", "bar 3", "Takt 3", "maat 3", "compás 3", "battuta 3", "compasso 3").any { t.contains(it) } }
         assertTrue(bad.joinToString("\n"), bad.isEmpty())
     }
+
+    /** N15: in Arabic the bass is « باص » on the track, so the cards say « باص » too (« درام أند بيس » is the genre). */
+    @Test
+    fun arabicBassHasTheTrackName() {
+        val bad = tuto(Lang.AR).values.filter { Regex("(?<!أند )بيس").containsMatchIn(it) }
+        assertTrue(bad.take(5).joinToString("\n"), bad.isEmpty())
+    }
 }

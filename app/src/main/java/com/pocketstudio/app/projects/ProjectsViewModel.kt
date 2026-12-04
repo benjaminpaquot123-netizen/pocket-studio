@@ -279,7 +279,18 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Blank and never edited, without a Live take in progress (its journal lives outside the project). */
     private fun untouched(id: String): Boolean =
-        catalog.isUntouched(id) && !com.pocketstudio.app.rhythm.LiveTakeJournals.of(getApplication()).file(id).exists()
+        (catalog.isUntouched(id) || blankBeforeTheNewKick(id)) && !com.pocketstudio.app.rhythm.LiveTakeJournals.of(getApplication()).file(id).exists()
+
+    /**
+     * LOT-KICK-CORRIGE-4: a blank song saved before the new kick (its master leveled, nothing else: no kick voice, no
+     * music bus) is blank too, so thrown away rather than trashed.
+     */
+    private fun blankBeforeTheNewKick(id: String): Boolean {
+        val p = runCatching { catalog.store.load(id) }.getOrNull() ?: return false
+        val old = Project(name = "").started(ownDrums = true).sanitized()
+        if (p.copy(name = "") != old) return false
+        return java.io.File(catalog.store.folder(id), com.pocketstudio.model.ProjectCatalog.SAMPLES).let { !it.exists() || it.list().isNullOrEmpty() }
+    }
 
     /** A line under the buttons of « Mes projets ». */
     fun say(message: String, ok: Boolean = false) {

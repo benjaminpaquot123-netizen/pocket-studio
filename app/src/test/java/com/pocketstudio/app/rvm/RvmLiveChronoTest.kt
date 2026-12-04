@@ -28,6 +28,7 @@ class RvmLiveChronoTest {
         File(app.filesDir, "projects").deleteRecursively()
         val vm = RhythmViewModel(app)
         vm.toggleHit(0, 0)
+        vm.liveCountInForTest = true
         vm.takeClockForTest = -1  // counting in
         vm.toggleRecord()
         repeat(10) { idle() }

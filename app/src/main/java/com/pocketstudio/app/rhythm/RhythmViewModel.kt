@@ -3520,8 +3520,10 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      */
     fun moveScene(from: Int, to: Int, replace: Boolean = false) {
         if (from == to || from !in project.value.allScenes.indices || to !in 0 until Scene.MAX) return
-        // A take records into its scene's slot (as for Annuler, the take ends first).
-        if (_recording.value || _audioRecording.value != null || _takeSaving.value) {
+        // A take records into its scene's slot (as for Annuler, the take ends first). A Live take
+        // names its launches by scene: moved in the middle, it would write the wrong music (REV-114).
+        val liveTake = _take.value.let { it.running || it is com.pocketstudio.app.live.TakeUi.Writing }
+        if (_recording.value || _audioRecording.value != null || _takeSaving.value || liveTake) {
             _notice.value = tr("Arrête d'abord l'enregistrement pour déplacer une partie.")
             return
         }
@@ -6382,6 +6384,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         playRatio = playRatioNow
         pushRemixStart(p)
         if (loaded != null && ratio != 1.0 && fitted == null) stretchStems(loaded, p.remix.setId!!, ratio)
+        if (loaded != null && _stemOverview.value == null) readOverview(loaded)
         if (ratio == 1.0 && (stretched != null || remixStretchJob?.isActive == true)) dropStretched()
         p.remix.stems.forEachIndexed { i, m ->
             NativeEngine.setStemParam(i, 0, m.volume)
@@ -6481,10 +6484,28 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             if (wanted.seconds <= 0) session.editQuietly { p -> if (p.remix.setId == id) p.copy(remix = p.remix.copy(seconds = remixSeconds.value)) else p }
             pushRemix()
             old?.close()  // the engine keeps its own reference until it lets go
-            _stemOverview.value = withContext(Dispatchers.Default) {
+            readOverview(loaded)
+            AppLog.add("Remix : « ${wanted.name} » chargé (${loaded.frames / OfflineExport.SAMPLE_RATE} s)")
+        }
+    }
+
+    private var overviewJob: kotlinx.coroutines.Job? = null
+    private var overviewFor: NativeStems? = null
+
+    /**
+     * The four waveforms of [loaded] (worker thread). REV-224: a read gone wrong leaves them null,
+     * and the next touch on the remix ([pushRemix]) reads them again, never null for good.
+     */
+    private fun readOverview(loaded: NativeStems) {
+        if (overviewJob?.isActive == true && overviewFor === loaded) return
+        overviewJob?.cancel()
+        overviewFor = loaded
+        overviewJob = viewModelScope.launch {
+            val read = withContext(Dispatchers.Default) {
                 runCatching { StemOverview(List(4) { loaded.peaks(it, OVERVIEW_BUCKETS) }, loaded.frames) }.getOrNull()
             }
-            AppLog.add("Remix : « ${wanted.name} » chargé (${loaded.frames / OfflineExport.SAMPLE_RATE} s)")
+            // Still the song loaded (not one let go meanwhile).
+            if (stems === loaded) _stemOverview.value = read
         }
     }
 
@@ -9006,15 +9027,34 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         recordDepth = session.undoDepth
         heldNotes.clear()
         if (!_transport.value.playing) beforeSwap = null
+        val countIn = com.pocketstudio.app.settings.SettingsStore.state.value.recordCountIn
+        val countsIn = !_transport.value.playing && countIn > 0 && (NativeEngine.isAvailable || liveCountInForTest)
         _recording.value = true
+        if (!countsIn) _liveTaking.value = true
         AppLog.add("Enregistrement en direct")
         if (!_transport.value.playing) {
             _transport.value = _transport.value.copy(playing = true)
             if (NativeEngine.isAvailable) {
                 applySongCurves(project.value, project.value.scene)
-                enginePlay(com.pocketstudio.app.settings.SettingsStore.state.value.recordCountIn, aloneSongStep())
+                enginePlay(countIn, aloneSongStep())
             }
+            if (countsIn) watchLiveCountIn()
             PlaybackService.start(getApplication())
+        }
+    }
+
+    /** REV-66: the live take really records (a take started stopped counts in first: its chronometer waits). */
+    private val _liveTaking = MutableStateFlow(false)
+    private var liveCountInJob: kotlinx.coroutines.Job? = null
+    /** Tests: without the engine, [takeClockForTest] plays its count-in. */
+    internal var liveCountInForTest = false
+
+    private fun watchLiveCountIn() {
+        liveCountInJob?.cancel()
+        liveCountInJob = viewModelScope.launch {
+            // The transport counts in below step 0 (the engine takes the ▶ within a buffer).
+            do kotlinx.coroutines.delay(20) while (_recording.value && takeClock() < 0)
+            if (_recording.value) _liveTaking.value = true
         }
     }
 
@@ -9035,6 +9075,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         heldNotes.keys.toList().forEach { writeNoteOff(it) }
         if (takeSpreads) spreadMelody()
         _recording.value = false
+        liveCountInJob?.cancel()
+        _liveTaking.value = false
         val before = recordBefore
         before?.let { followTakeNotes(it) }
         before?.let { session.commitQuietEdits(it, recordDepth) }
@@ -10214,9 +10256,11 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                 _recording,
                 // null: no take; false: the microphone opens or counts in; true: it records.
                 _audioRecording.map { it?.let { take -> !take.waiting } }.distinctUntilChanged(),
-            ) { song, live, take -> Triple(song, live, take) }.collect { (song, live, take) ->
-                val recording = live || take != null
-                // The chronometer starts with what is really recorded, as the take's own time does.
+                _liveTaking,
+            ) { song, live, take, taking -> Triple(song, taking, take) to (live || take != null) }.collect { (state, recording) ->
+                val (song, live, take) = state
+                // The chronometer starts with what is really recorded, as the take's own time does
+                // (a live take started stopped: after its count-in, REV-66).
                 if (!recording) since = 0L else if (since == 0L && (live || take == true)) since = System.currentTimeMillis()
                 PlaybackStatus(song.first, song.second, recording, since, microphone = take != null).let {
                     playbackShownForTest = it

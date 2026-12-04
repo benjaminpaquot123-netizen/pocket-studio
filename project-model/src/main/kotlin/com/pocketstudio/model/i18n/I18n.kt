@@ -233,7 +233,7 @@ object I18n {
      * Keys whose French is a word another key already is, shown in French as their value (audit ultra round 1,
      * n° 40: « Annuler » is both « Cancel » and « Undo »; the undo arrow said « Cancel » in English).
      */
-    val FRENCH_SHOWN: Map<String, String> = mapOf("Annuler (défaire)" to "Annuler")
+    val FRENCH_SHOWN: Map<String, String> = mapOf("Annuler (défaire)" to "Annuler") + L34_FRENCH_WORDS
 
     fun t(fr: String): String {
         val text = if (everyday) EVERYDAY[fr] ?: fr else fr
@@ -371,6 +371,13 @@ fun trCount(n: Int, one: String, other: String, vararg args: Any?): String {
     if (n == 1) return if ('%' in one) tr(one, *values) else tr(one)
     val lang = I18n.lang
     val category = pluralOf(lang.code, n.toLong())
+    // REV-231: French (and Portuguese, Hindi) say « 0 mesure »: 0 takes the singular, its « 1 » said as the count.
+    if (category == Plural.ONE && I18n.pseudo == null) {
+        if ('%' in one) return tr(one, *values)
+        val shown = tr(one)
+        val single = Regex("""(?<!\d)1(?!\d)""")
+        if (single.findAll(shown).count() == 1) return shown.replace(single, String.format(lang.locale, "%d", n))
+    }
     if (lang != Lang.FR && category != Plural.OTHER && I18n.pseudo == null) {
         I18n.table(lang)["$other|${category.key}"]?.takeIf { it.isNotEmpty() }?.let { return String.format(lang.locale, it, *values) }
     }

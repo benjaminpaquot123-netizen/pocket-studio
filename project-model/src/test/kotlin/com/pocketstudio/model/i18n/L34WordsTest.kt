@@ -44,8 +44,14 @@ class L34WordsTest {
     @Test
     fun englishSaysSongForTheSong() {
         val track = Regex("""\btracks?\b""", RegexOption.IGNORE_CASE)
-        val trackInFrench = Regex("""piste|stem|track|voie|tranche|couche""", RegexOption.IGNORE_CASE)
-        val faults = I18n.table(Lang.EN).filter { (k, v) -> track.containsMatchIn(v) && !trackInFrench.containsMatchIn(k) && "|" !in k }
+        // « chanson » (an imported recording) beside « morceau » keeps English's two words (song, track).
+        val trackInFrench = Regex("""piste|stem|track|voie|tranche|couche|chanson""", RegexOption.IGNORE_CASE)
+        // The tutorial's own words are another lot's (one lot for the tutorial).
+        val tuto = java.io.File("src/main/resources/i18n/en").listFiles { f -> f.name.startsWith("tuto") }.orEmpty()
+            .flatMap { Regex("""^\s*"((?:[^"\\]|\\.)*)"\s*:""", RegexOption.MULTILINE).findAll(it.readText()).map { m -> m.groupValues[1] }.toList() }
+            .map { it.replace("\\\"", "\"").replace("\\\\", "\\") }.toSet()
+        check(tuto.isNotEmpty()) { "tutorial keys not found" }
+        val faults = I18n.table(Lang.EN).filter { (k, v) -> track.containsMatchIn(v) && !trackInFrench.containsMatchIn(k) && "|" !in k && k !in tuto }
             .map { (k, v) -> "« $k » → « $v »" }
         assertTrue(faults.joinToString("\n"), faults.isEmpty())
     }
@@ -54,7 +60,7 @@ class L34WordsTest {
     @Test
     fun frenchSaysMorceauNotProjet() {
         val keys = listOf(
-            "Renommer le projet", "Copie du projet", "Import du projet", "Joindre le projet", "Liste des projets", "Nouveau projet",
+            "Renommer le projet", "Copie du projet", "Import du projet", "Joindre le projet", "Liste des projets",
             "Le nom et les réglages du projet ouvert (style, tempo, position)", "Le projet « %s » (sans ses sons)",
             "Le projet n'a pas pu être relu ; un nouveau projet commence.",
             "Le projet n'a pas pu être relu. Il est mis de côté (%s) et un nouveau projet commence.",

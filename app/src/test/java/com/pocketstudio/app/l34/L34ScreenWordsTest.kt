@@ -84,7 +84,10 @@ class L34ScreenWordsTest {
         val layout = mutableListOf<androidx.compose.ui.text.TextLayoutResult>()
         words.config[SemanticsActions.GetTextLayoutResult].action!!(layout)
         val text = layout.first()
-        assertFalse("« + Pista » cut: ${text.layoutInput.text}", text.hasVisualOverflow || text.lineCount > 1)
+        // Whole: one line, as wide as its words need, not cut in height (an unbounded row gives the text infinite room,
+        // so the layout's own overflow flag cannot be read here).
+        val cut = text.lineCount > 1 || text.didOverflowHeight || text.size.width < text.multiParagraph.maxIntrinsicWidth - 1f
+        assertFalse("« + Pista » cut: ${text.layoutInput.text} ${text.size} of ${text.multiParagraph.maxIntrinsicWidth} wide", cut)
         assertTrue("words ${words.boundsInRoot} inside ${button.boundsInRoot}",
             words.boundsInRoot.right <= button.boundsInRoot.right + 1f && words.boundsInRoot.bottom <= button.boundsInRoot.bottom + 1f)
     }

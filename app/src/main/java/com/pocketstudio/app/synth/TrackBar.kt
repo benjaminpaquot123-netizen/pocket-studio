@@ -283,7 +283,8 @@ fun TrackBar(
         if (ui.tracks.size < InstrumentTrack.MAX) {
             OutlinedButton(onClick = { if (ui.addKind != null) choosing = true else ui.add() }, modifier = Modifier.heightIn(min = 44.dp, max = chipMax).testTag("track_add")) {
                 Icon(Icons.Filled.Add, contentDescription = null, Modifier.size(18.dp))
-                Text(tr(" Piste"))
+                // T14-N30: one line, never cut (« + Pista » at 130 %).
+                Text(tr(" Piste"), maxLines = 1, modifier = Modifier.testTag("track_add_text"))
             }
         }
     }

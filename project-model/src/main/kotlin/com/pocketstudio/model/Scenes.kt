@@ -183,9 +183,7 @@ internal fun Project.syncScenes(): Project {
     val trackIds = tracks.mapTo(HashSet()) { it.id }
     val all = scenes.take(Scene.MAX).mapIndexed { i, s -> if (i == index) s else s.cleaned(trackIds) }
     // Empty scenes at the end go when nothing uses them (a tap on a far slot leaves no trail of them).
-    val used = song.flatMap { listOf(it.scene) + it.play.values }.toSet() +
-        automation.flatMap { lane -> lane.sceneValues.filterValues { v -> v.any { it != null } }.keys } +
-        scenesWithTakes() + mixer.insertScenes
+    val used = scenesInUse()
     var size = all.size
     // A slot only tapped has the lengths a fresh one gets (switchScene); one whose length the user changed stays.
     val fresh = Scene()
@@ -366,7 +364,24 @@ fun Project.moveScene(from: Int, to: Int, replace: Boolean = false): Project {
  * Empty scene [index] taken out (REV-73): the scenes after it close up and everything that names
  * them follows. Null when it is not empty, is the only one, or something still uses it.
  */
-fun Project.removeEmptyScene(index: Int): Project? = null
+fun Project.removeEmptyScene(index: Int): Project? {
+    val synced = syncScenes()
+    val count = synced.allScenes.size
+    if (count < 2 || index !in 0 until count || !synced.allScenes[index].isEmpty || index in synced.scenesInUse()) return null
+    // One swap at a time carries it to the end: each swap renames what names the scenes it passes.
+    // The scene shown stays shown; if it is the one going, the one before it takes its place.
+    val shown = synced.scene.let { if (it < index) it else (it - 1).coerceAtLeast(0) }
+    var p = synced
+    for (i in index until count - 1) p = p.moveScene(i, i + 1)
+    val list = p.allScenes.dropLast(1)
+    return p.showing(list, shown).syncScenes()
+}
+
+/** The scenes something names: the song's parts, per-scene curves, audio takes and effects played in some scenes only. */
+internal fun Project.scenesInUse(): Set<Int> =
+    song.flatMap { listOf(it.scene) + it.play.values }.toSet() +
+        automation.flatMap { lane -> lane.sceneValues.filterValues { v -> v.any { it != null } }.keys } +
+        scenesWithTakes() + mixer.insertScenes
 
 /**
  * Copies the current scene into [index] (to start a variation from it), its per-scene automation

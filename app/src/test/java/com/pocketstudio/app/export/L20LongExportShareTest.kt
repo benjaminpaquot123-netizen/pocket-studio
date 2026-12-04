@@ -20,7 +20,10 @@ class L20LongExportShareTest {
     private val dir get() = File(app.cacheDir, "exports").apply { mkdirs() }
 
     @After
-    fun end() = ExportRun.end(null)
+    fun end() {
+        ExportRun.end(null)
+        ExportRun.startedAt = null
+    }
 
     @Test
     fun theFirstTrackOfAnExportLongerThanAnHourIsStillThereToShare() {
@@ -30,6 +33,18 @@ class L20LongExportShareTest {
         val firstTrack = File(dir, "first-track.wav").apply { writeText("x"); setLastModified(now - 61 * 60_000L) }
         WavExporter.newFile(app, "second track")
         assertTrue("the export's first file was deleted while it ran", firstTrack.exists())
+    }
+
+    @Test
+    fun theFirstTrackIsStillThereToShareFromTheResultWindow() {
+        // « Partager » comes after the export ends; a MIDI or project share made meanwhile asks for a file too.
+        val now = System.currentTimeMillis()
+        ExportRun.begin(app, "Pistes") {}
+        ExportRun.startedAt = now - 62 * 60_000L
+        val firstTrack = File(dir, "first-track.wav").apply { writeText("x"); setLastModified(now - 61 * 60_000L) }
+        ExportRun.end("Prêt")
+        WavExporter.newFile(app, "song.mid")
+        assertTrue("the ended export's first file was deleted before it could be shared", firstTrack.exists())
     }
 
     @Test

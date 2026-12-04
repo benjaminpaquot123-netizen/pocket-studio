@@ -13,7 +13,8 @@ if(NOT EXISTS ${OPEN303_ROOT}/rosic_MipMappedWaveTable.cpp)
     if(GIT_FOUND AND EXISTS ${_ps_repo}/.gitmodules)
         # Gradle configures every ABI at once: one fetch at a time (a lock in the git dir, never committed),
         # and the ones that waited find the sources there and skip it.
-        execute_process(COMMAND ${GIT_EXECUTABLE} rev-parse --absolute-git-dir WORKING_DIRECTORY ${_ps_repo}
+        # The common git dir: worktrees of one clone share their submodules' fetch, and so the lock.
+        execute_process(COMMAND ${GIT_EXECUTABLE} rev-parse --path-format=absolute --git-common-dir WORKING_DIRECTORY ${_ps_repo}
                         OUTPUT_VARIABLE _ps_git_dir OUTPUT_STRIP_TRAILING_WHITESPACE RESULT_VARIABLE _ps_git_rc)
         if(NOT _ps_git_rc EQUAL 0 OR _ps_git_dir STREQUAL "")
             set(_ps_git_dir ${CMAKE_BINARY_DIR})

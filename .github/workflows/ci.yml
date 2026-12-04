@@ -765,6 +765,8 @@ jobs:
         run: |
           slug=$(printf '%s' "$HEAD_REF" | tr 'A-Z' 'a-z' | sed 's/[^a-z0-9]\{1,\}/-/g; s/^-//; s/-$//' | cut -c1-60 | sed 's/-$//')
           [ -n "$slug" ] || slug="pr-${PR_NUMBER}"
+          # Two branch names can fold to one slug (eq/a_b, eq/a-b): a short hash of the real name keeps them apart.
+          slug="${slug}-$(printf '%s' "$HEAD_REF" | sha1sum | cut -c1-6)"
           tag="preview-${slug}"
           cp dist/pocket-studio.apk dist/pocket-studio-preview.apk
           {

@@ -58,7 +58,7 @@ class HumanTesterLayoutScanTruthTest {
         assertTrue("setup: « Avancé » at 6 px is ellipsized", (0 until narrow.lineCount).any { narrow.isLineEllipsized(it) })
         val real = LayoutScan.atRealSize(narrow, 400, 60)
         assertFalse("« Avancé » in a 400 px box read as ellipsized (its 6 px intrinsic layout was judged)", (0 until real.lineCount).any { real.isLineEllipsized(it) })
-        val wide = measured("Un texte bien trop long pour sa case", 4000)
+        val wide = measured("Un texte bien trop long pour sa case", Constraints.Infinity)
         val cut = LayoutScan.atRealSize(wide, 60, 60)
         assertTrue("a long text in a 60 px box not read as ellipsized (its unbounded layout was judged)", (0 until cut.lineCount).any { cut.isLineEllipsized(it) })
     }

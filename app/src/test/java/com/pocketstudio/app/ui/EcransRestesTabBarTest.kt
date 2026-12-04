@@ -23,6 +23,11 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.unit.LayoutDirection
+import com.github.takahirom.roborazzi.captureRoboImage
 import org.robolectric.annotation.GraphicsMode
 
 /**
@@ -40,15 +45,24 @@ class EcransRestesTabBarTest {
     private val labels = listOf("Mon morceau", "Rythme", "Clavier", "Sons", "Mix", "Partager", "Plus")
 
     @Test
-    fun compactTabsKeepABarAndWholeNames() {
+    fun compactTabsKeepABarAndWholeNames() = check(LayoutDirection.Ltr, "tab_bar_200")
+
+    /** The same bar read right to left (Arabic). */
+    @Test
+    fun rightToLeftTabsKeepABarAndWholeNames() = check(LayoutDirection.Rtl, "tab_bar_200_rtl")
+
+    private fun check(dir: LayoutDirection, shot: String) {
         compose.setContent {
-            PocketStudioTheme {
-                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
-                    SpaceBar(labels.mapIndexed { i, l -> NavEntry("t$i", l, l, Icons.Filled.Star, i == 0) {} })
+            CompositionLocalProvider(LocalLayoutDirection provides dir) {
+                PocketStudioTheme {
+                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
+                        SpaceBar(labels.mapIndexed { i, l -> NavEntry("t$i", l, l, Icons.Filled.Star, i == 0) {} })
+                    }
                 }
             }
         }
         compose.waitForIdle()
+        compose.onRoot().captureRoboImage("screenshots/ecrans-restes/$shot.png")
         val problems = ArrayList<String>()
         val bar = compose.onNodeWithTag("space_bar").getBoundsInRoot()
         val h = bar.bottom - bar.top

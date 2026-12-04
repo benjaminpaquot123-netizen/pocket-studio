@@ -219,6 +219,23 @@ class SmokeTest {
         compose.waitUntil(30_000) { rhythm.project.value.drums.lanes[10].sample != null }
         assertEquals("Morceau 1 mesure", rhythm.project.value.drums.lanes[10].sample!!.name)
         assertEquals(1, rhythm.project.value.drums.lanes[9].sample!!.fitBeats)
+        // The resampled bar is heard, not only named (REV-14): the song stopped, its tail gone, pad 10
+        // replayed until the output peaks (the bar of the starter groove is no quiet sound).
+        InstrumentationRegistry.getInstrumentation().runOnMainSync { if (rhythm.transport.value.playing) rhythm.stop() }
+        compose.waitUntil(10_000) { NativeEngine.currentStep() == -1 }
+        Thread.sleep(1500)
+        NativeEngine.streamInfo()  // the peak is taken at each look: what the song left goes here
+        Thread.sleep(300)
+        val quiet = NativeEngine.streamInfo().peak
+        var resampledPeak = 0f
+        for (attempt in 0 until 20) {
+            InstrumentationRegistry.getInstrumentation().runOnMainSync { NativeEngine.triggerPad(10, 1f) }
+            Thread.sleep(150)
+            resampledPeak = maxOf(resampledPeak, Metrics.streamInfo.value.peak, NativeEngine.streamInfo().peak)
+            if (resampledPeak > 0.05f && resampledPeak > 2 * quiet) break
+        }
+        android.util.Log.i("RealUse", "resampled pad: peak $resampledPeak (quiet before: $quiet)")
+        assertTrue("the resampled bar plays on pad 10 (peak $resampledPeak, quiet before $quiet)", resampledPeak > 0.05f && resampledPeak > 2 * quiet)
 
         // Piano roll: the Notes view opens and a note added through the screen's path is kept.
         // Sons (phase 36): the synth track's chip opens its editor.

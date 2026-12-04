@@ -44,7 +44,8 @@ class L35LineDemoPadFxTest {
         @Synchronized override fun exportCreate(): Long = next++
         override fun exportRender(target: Long, path: String, frames: Long, tailFrames: Long, fadeOutFrames: Long, autoTail: Boolean, floatWav: Boolean, sampleRate: Int, bits: Int) =
             ExportResult.Cancelled
-        override fun exportRenderFloat(target: Long, frames: Long, tailFrames: Long): FloatArray = FloatArray(0)
+        // A short quiet render: the kit voices it stands for are read (an empty one would end the preview early).
+        override fun exportRenderFloat(target: Long, frames: Long, tailFrames: Long): FloatArray = FloatArray(2 * 4_800) { 0.1f }
         override fun exportDestroy(target: Long) = Unit
     }
 

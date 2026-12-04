@@ -18,6 +18,7 @@
   "Dans le Live, REC enregistre tout ce que tu joues (cases, pads, effets, notes). À l'arrêt, ta prise devient ton morceau : une nouvelle version, ou ajoutée à la suite. « Annuler » la retire d'un coup ; l'ancien morceau reste dans « Versions ».": "在 Live 里，REC 会录下你弹的一切（格子、打击垫、效果、音符）。停止后，录音就成为你的曲子：作为新版本，或接在后面。“取消”一次撤掉它；旧曲子留在“版本”里。",
   "dès %s": "从 %s 起",
   "Frappe forte : un autre son. Le son du pad garde les coups doux.": "重击：换一个声音。轻击仍是打击垫自己的声音。",
+  "Pad calé au tempo : ses couches ne jouent pas. Remets-le à sa vitesse pour les entendre.": "打击垫已对齐速度：它的层不会播放。恢复到原速度即可听到。",
   "format audio illisible": "无法读取的音频格式",
   "Pages et packs": "页面和音色包",
   "Garde le doigt sur un effet : il joue tant que tu appuies, puis tout revient. Filtre et Roulement : monte le doigt pour régler le son ou la vitesse des coups. Avec « Plus » : Montée (un souffle qui monte), Chute (la musique freine), Bégaie (le son se hache).": "手指按住一个效果：按着时生效，松开后一切恢复。滤波器和滚奏：手指往上滑可调声音或连击速度。在“更多”里：渐强段（上升的呼啸声）、下坠（音乐刹车）、结巴（声音被切碎）。",

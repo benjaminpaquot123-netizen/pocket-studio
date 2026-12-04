@@ -119,3 +119,4 @@
 - 19 h 3f : paquet sb vert (CI 968) entré (aucun fichier commun avec chm2 et tu). rc refait sur l'intégration et lancé.
 - 20 h 0a : consigne de Benjamin : tests de la v19 alignés sur les derniers sons et réglages → lot BENTEST-V19 avant la compilation (PROMESSES, DECISIONS).
 - 20 h 0b : rv18b vert à la relance unique (CI 965 essai 2), entré (aucun fichier commun). Le test instable reste à FIX-P4C.
+- 20 h 0c : FIX-MO fini 3c08bc6d (3,59 $, archivée) : I18n (phrase RVM), « Fin » en double (StarterWizard), recensement settings couché. Paquet mo2 = fix-mo + L28 + intégration, 07a9ec85d en CI.

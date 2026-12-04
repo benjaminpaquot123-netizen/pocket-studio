@@ -11,3 +11,14 @@ Branche `eq/bentest-v18`, base 4e24a16e. Rouge : 6dcf2c3c.
 | W4 : un plantage note sa raison (carnet et rapport.md) | `Passage.recover` remplit un PLANTAGE vide avec `ApplicationExitInfo` (`Reprise.raisonSortie`) ou « appli tuée sans raison lue » | `aCrashAlwaysNotesItsReason`, `androidsExitReasonsReadInFrench` |
 | W5 : reprise : réussi non rejoué, raté robot rejoué une fois, vrai raté compté, accueil « N déjà faits, M à rejouer » | `Reprise.aRejouer` + note `REJOUEE_ROBOT` ; `Passage.remaining`, `Progression.Point.aRejouer/accueil`, libellé `bentest_joues` | `theRobotsOwnFailuresArePlayedAgainOnce`, `aMissingMarkAfterAPassIsARealFailure`, `theHomeSaysHowManyAreDone` |
 | W6 : versionCode benTest 18, changelog 5 lignes, réplique neuve | `app/build.gradle.kts`, `changelog.txt` (Arthur, Livre VI) | `versionAndChangelog` |
+
+Vert : 6af6fcee (260 tests `com.pocketstudio.bentest.*` verts, `-PbenTest :app:compileReleaseKotlin` compile).
+
+## Relecture neuve (sous-agent, après le vert)
+
+| Point | Gravité | Suite |
+|---|---|---|
+| Un test rejoué pour le robot qui plante pendant sa reprise n'était pas vu comme planté (sa vieille fin comptait) | grave | corrigé : `recover` regarde la fin après le dernier début ; test `aCrashDuringARobotReplayIsCounted` |
+| Le retour au studio mangeait le temps du test suivant (minuterie armée avant) | grave | corrigé : `avant` passe avant l'armement, avec son propre temps (150 s) ; test `theCleanUpComesBeforeTheTestIsArmed` |
+| Après un plantage en cours de passage, la pastille n'était pas rendue | mineur | corrigé : l'état d'origine est gardé dans `bentest/bulle.txt` jusqu'à la fin du passage |
+| La note « studio rouvert » peut s'écrire sans écran prêt lu | mineur | laissé (note seulement) |

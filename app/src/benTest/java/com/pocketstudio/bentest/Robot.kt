@@ -22,6 +22,7 @@ import com.pocketstudio.app.report.CrashReporter
 import com.pocketstudio.app.report.JournalJson
 import com.pocketstudio.app.rhythm.RhythmViewModel
 import com.pocketstudio.app.rhythm.ProjectOpening
+import com.pocketstudio.app.settings.SettingsStore
 import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.model.EffectType
 import com.pocketstudio.model.Project
@@ -75,6 +76,9 @@ object Robot {
 
     /** A long run (« Contrôler puis découvrir », « Tout tester ») is played in parts of this many tests (V3). */
     const val PARTIE = 30
+
+    /** The time the way back to the studio has after a failure (v18, W3). */
+    private const val REMISE_MS = 150_000L
 
     /** The essai éclair (T0) and « Tout tester » (T1, niveau 1). */
     const val ECLAIR = "eclair"
@@ -251,10 +255,21 @@ object Robot {
             val clues = if (which == SCENARIOS) Scenarios(Journey(driver), NativeSonde, appli, c, shots, ecran = driver::ecran, saisir = driver::saisir, regler = driver::regler, paquet = paquet(app), enHaut = driver::enHaut, texte = driver::texte, taillePolice = driver::taillePolice) else null
             // v18 (W2, W3): before each test the feedback bubble is put away, and after a failure the robot goes back to the studio.
             val remise = Remise(Journey(driver), appli, c, EssaiEclair(Journey(driver), NativeSonde, appli, c, shots, ecran = driver::ecran))
-            val bulle = com.pocketstudio.app.settings.SettingsStore.state.value.retoursMode
+            // The bubble as Benjamin left it, kept on file so a run picked up after a crash still gives it back.
+            val bulleFile = File(dir(app), "bulle.txt")
+            if (!bulleFile.isFile) runCatching { bulleFile.parentFile?.mkdirs(); bulleFile.writeText(SettingsStore.state.value.retoursMode.toString()) }
+            val bulle = runCatching { bulleFile.readText().trim() == "true" }.getOrDefault(false)
             val passage = Passage(
                 c, steps, crashText = { CrashReporter.pendingCrash() }, onCrash = { clues?.apresPlantage(it) }, compteur = true, partie = if (which == TOUT) PARTIE else 0,
-                avant = { e, rate -> ecarterPastille(app, main); if (rate) remise.avant(e.name) },
+                avant = { e, rate ->
+                    ecarterPastille(app, main)
+                    if (rate) {
+                        // The way back to the studio has its own time (the test's is armed after it).
+                        Garde.etape(e.name, REMISE_MS)
+                        driver.deadlineMs = System.currentTimeMillis() + REMISE_MS
+                        remise.avant(e.name)
+                    }
+                },
                 raisonPlantage = { since -> derniereSortie(app, since) },
             )
             Garde.installer(app, shots)
@@ -266,7 +281,8 @@ object Robot {
                     _etat.update { it.copy(step = e.label, numero = passage.numero(e), total = passage.total) }
                 }
             }.onFailure { c.add(Carnet.NOTE, "robot", "arrêt : $it") }
-            if (bulle) runCatching { main.run { com.pocketstudio.app.settings.SettingsStore.update(app) { it.copy(retoursMode = true) } } }
+            if (bulle) runCatching { main.run { SettingsStore.update(app) { it.copy(retoursMode = true) } } }
+            if (passage.finished()) bulleFile.delete()
             Garde.etape(null)
             sorties.etape = null
             tracker.sorties = null

@@ -121,8 +121,10 @@ class Passage(
     /** Steps begun and never ended (the app died in them), each noted once as a crash. Returns their names. */
     fun recover(): List<String> {
         val lines = carnet.lines()
-        val ended = lines.filter { it.kind == Carnet.REUSSI || it.kind == Carnet.ECHEC || it.kind == Carnet.PLANTAGE }.map { it.step }.toSet()
-        val crashed = lines.filter { it.kind == Carnet.DEBUT && it.step !in ended }.map { it.step }.distinct()
+        // A step whose last beginning has no end after it (v18: a test played again for the robot keeps its old end).
+        val crashed = lines.filter { it.kind == Carnet.DEBUT }.map { it.step }.distinct().filter { step ->
+            lines.indexOfLast { it.step == step && it.kind == Carnet.DEBUT } > lines.indexOfLast { it.step == step && (it.kind == Carnet.REUSSI || it.kind == Carnet.ECHEC || it.kind == Carnet.PLANTAGE) }
+        }
         val really = crashed.filter { step ->
             val text = runCatching { crashText() }.getOrNull()?.lineSequence()?.take(12)?.joinToString("\n").orEmpty()
             // Report 0.22.1-9: the app left (an exit noted since the step began), then gone with no crash read: the owner
@@ -191,9 +193,10 @@ class Passage(
         for (e in todo) {
             val before = carnet.lines()
             if (e.name in Reprise.aRejouer(before, listOf(e.name))) carnet.add(Carnet.NOTE, e.name, Reprise.REJOUEE_ROBOT)
-            onStep(e)
             // v18 (W2, W3): the robot's clean-up before each test, back to a known screen after a failure; never stops the run.
+            // Before [onStep], so it never eats the test's own time.
             runCatching { avant(e, Reprise.precedentRate(before)) }
+            onStep(e)
             carnet.add(Carnet.DEBUT, e.name)
             val start = clock()
             val deadline = start + e.maxMs

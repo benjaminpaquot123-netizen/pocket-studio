@@ -118,6 +118,26 @@ class V18BenTestTest {
         assertEquals(0, after.aRejouer)
     }
 
+    /** W5: a test played again for the robot whose replay crashed is a crash, not its old robot failure. */
+    @Test
+    fun aCrashDuringARobotReplayIsCounted() {
+        val c = Carnet(File(tmp.root, "c.tsv"))
+        c.add(Carnet.DEBUT, "x"); c.add(Carnet.ECHEC, "x", "contrôle joué hors de sa liste")
+        c.add(Carnet.NOTE, "x", Reprise.REJOUEE_ROBOT); c.add(Carnet.DEBUT, "x")
+        val p = Passage(c, listOf(Etape("x", "x", 10_000) { "ok" }), crashText = { null })
+        assertEquals(listOf("x"), p.recover())
+        assertEquals(Carnet.PLANTAGE, c.lines().last { it.step == "x" && it.kind != Carnet.NOTE }.kind)
+        assertTrue(p.remaining().isEmpty())
+    }
+
+    /** W3: the clean-up comes before the test is armed (its time is its own). */
+    @Test
+    fun theCleanUpComesBeforeTheTestIsArmed() {
+        val order = mutableListOf<String>()
+        Passage(Carnet(File(tmp.root, "c.tsv")), listOf(Etape("a", "a", 10_000) { "ok" }), avant = { _, _ -> order += "avant" }).run { order += "arme" }
+        assertEquals(listOf("avant", "arme"), order)
+    }
+
     /** W5: a « nothing tagged » after a test that passed is the app's own failure, not a cascade. */
     @Test
     fun aMissingMarkAfterAPassIsARealFailure() {

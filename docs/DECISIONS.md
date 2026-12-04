@@ -1814,3 +1814,4 @@
 - 2026-12-04 : coût L01 TESTS-CREUX 10,59 $ (> 2 $) : taille gardée (lots déjà découpés par zone). Retour arrière : aucun.
 - 2026-12-04 : paquet hb, réparation faite par le chef lui-même (3 lignes KNOWN_SKIPS, 40eace8cb) plutôt qu'une discussion neuve : les deux lots sont archivés, une ouverture coûte plus que le correctif. Retour arrière : revert de 40eace8cb.
 - 2026-12-04 : EN-COURS coupé au jour en cours (5e535327b, discussion quota de Benjamin) : la veille part en archive chaque matin. CI : un paquet ne part qu'avec une tête figée, 3 paquets en contrôle au plus à la fois (file GitHub saturée). Retour arrière : revert du commit.
+- 2026-12-04 : L17 COQUILLE a coûté 21,46 $ (au-dessus de 2 $) : lot de 13 défauts + 2 ajouts chef + 49 captures du guide. Choix : plus d'ajout chef en cours de lot, les captures du guide en lot à part. Retour arrière : revenir aux lots avec ajouts si les nouveaux coûtent autant.

@@ -216,6 +216,8 @@ fun PadLiveScreen(
     levels: PadLevels = remember { PadLevels() },
     /** Lot B3: « Fête » shown (tests). */
     partyAtStart: Boolean = false,
+    /** Lot L22, RET-177: « Tempo calé sur … · Annuler » (the tabs' banner is hidden under Pad Live); null: none. */
+    banner: (@Composable () -> Unit)? = null,
 ) {
     var party by rememberSaveable { mutableStateOf(partyAtStart) }
     if (party) {
@@ -263,11 +265,15 @@ fun PadLiveScreen(
         val lying = padLiveLying(maxWidth, maxHeight)
         val side = padLiveSidePanel(maxWidth)
         val notes: @Composable () -> Unit = {
+            // L22 review: the tempo banner (12 s at most) is the only note while it shows, a loading line apart:
+            // two notes together outgrew NOTES_ROOM and covered the pads' bottom row (mo12).
+            val bannerOnly = banner != null && ui.busy == null
+            if (bannerOnly) banner?.invoke()
             ui.busy?.let {
                 Text(it, style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary, modifier = Modifier.testTag("padlive_busy"))
             }
-            if (ui.busy == null) ui.message?.let { PadLiveMessage(it, actions.messageShown) }
-            if (ui.takeDone) PerfLine(ui, actions)
+            if (!bannerOnly && ui.busy == null) ui.message?.let { PadLiveMessage(it, actions.messageShown) }
+            if (!bannerOnly && ui.takeDone) PerfLine(ui, actions)
         }
         if (!lying) {
             Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -278,7 +284,7 @@ fun PadLiveScreen(
                 // Tour 11, mo12: the pads now fill the height too, so the notes get a fixed room under them (laid over
                 // it, the grid never measured against it): showing or hiding a note never moves nor shrinks a pad.
                 Box(Modifier.fillMaxWidth().weight(1f)) {
-                    PadsGrid(ui, actions, clock, held, readLevels, levels, settings = { settingsOf = it }, Modifier.fillMaxSize(), room = NOTES_ROOM, notesShown = ui.busy != null || ui.message != null || ui.takeDone)
+                    PadsGrid(ui, actions, clock, held, readLevels, levels, settings = { settingsOf = it }, Modifier.fillMaxSize(), room = NOTES_ROOM, notesShown = banner != null || ui.busy != null || ui.message != null || ui.takeDone)
                     Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) { notes() }
                 }
                 PadLiveControls(ui, actions, more, toggleMore = { more = !more }, held, party = { party = true })
@@ -418,6 +424,7 @@ private fun PadLiveBar(ui: PadLiveUi, actions: PadLiveActions, record: @Composab
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     PadLiveBack(actions)
                     PadLiveTitle(Modifier.weight(1f))
+                    PadLiveBarHelp()
                     Box(Modifier.testTag("padlive_rec")) { record() }
                 }
                 Row(
@@ -433,10 +440,11 @@ private fun PadLiveBar(ui: PadLiveUi, actions: PadLiveActions, record: @Composab
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 PadLiveBack(actions)
                 PadLiveTitle(Modifier.weight(1f))
+                PadLiveBarHelp()
                 PadLivePlay(ui, actions)
-                Spacer(Modifier.width(8.dp))
-                PadLiveTempo(ui, actions)
                 Spacer(Modifier.width(6.dp))
+                PadLiveTempo(ui, actions)
+                Spacer(Modifier.width(4.dp))
                 Box(Modifier.testTag("padlive_rec")) { record() }
             }
         }
@@ -450,10 +458,21 @@ private fun PadLiveBack(actions: PadLiveActions) {
     }
 }
 
-/** Lot D2: smaller before it is cut (« Pad… » on a 360 dp phone), in every language. */
+/** Lot D2: smaller before it is cut (« Pad… » on a 360 dp phone), in every language; lot L22: on two lines, words whole, before it shrinks. */
 @Composable
 private fun PadLiveTitle(modifier: Modifier) {
-    com.pocketstudio.ui.FitText(tr("Pad Live"), modifier.testTag("padlive_title"), MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+    com.pocketstudio.ui.FitText(tr("Pad Live"), modifier.testTag("padlive_title"), MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, maxLines = 2)
+}
+
+/** Lot L22, LOT-AIDE-2: the bar's « ? » (the tempo, REC), with the texts of their own help. */
+@Composable
+private fun PadLiveBarHelp() {
+    val tempo = com.pocketstudio.app.help.ScreenHelp.TEMPO_SET
+    val take = com.pocketstudio.app.help.Glossary.LIVE_TAKE
+    com.pocketstudio.ui.HelpDot(
+        com.pocketstudio.ui.Help(tr("Pad Live"), tempo.term + " : " + tempo.text + "\n\n" + take.term + " : " + take.text),
+        about = listOf("padlive_tempo", "padlive_tempo_less", "padlive_tempo_more", "padlive_rec", "live_record"),
+    )
 }
 
 @Composable

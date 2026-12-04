@@ -233,7 +233,7 @@ private fun PartChords(part: ChordPartUi, choices: List<Pair<Int, String>>, acti
  * « Accords du morceau ».
  */
 @Composable
-internal fun SongChordsStrip(parts: List<Pair<String, List<String>>>, open: () -> Unit) {
+internal fun SongChordsStrip(parts: List<Pair<String, List<String>>>, sizes: List<Int> = List(parts.size) { 1 }, open: () -> Unit) {
     val shape = RoundedCornerShape(12.dp)
     Column(
         Modifier.fillMaxWidth().background(Neon.Surface, shape).border(1.dp, Neon.Outline, shape)
@@ -245,11 +245,14 @@ internal fun SongChordsStrip(parts: List<Pair<String, List<String>>>, open: () -
             // Tour 10, mo1: at large font the part's name was cut at 140 dp; it now has its own line,
             // whole, and the chords follow under it.
             Column(Modifier.fillMaxWidth().testTag("song_chords_part"), verticalArrangement = Arrangement.spacedBy(0.dp)) {
-                Text(title, style = MaterialTheme.typography.labelLarge, color = Neon.TextSecondary, modifier = Modifier.testTag("song_chords_part_name"))
+                // L27 (CAPTURES-4): a line many parts share keeps to two lines.
+                Text(title, style = MaterialTheme.typography.labelLarge, color = Neon.TextSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.testTag("song_chords_part_name"))
                 Text(chords.joinToString("  "), style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
-        if (parts.size > 6) Text(com.pocketstudio.model.i18n.trCount(parts.size - 6, "… et 1 autre partie", "… et %d autres parties"), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+        // L27 (CAPTURES-3): the parts hidden, not the lines.
+        val hidden = sizes.drop(6).sum()
+        if (parts.size > 6) Text(com.pocketstudio.model.i18n.trCount(hidden, "… et 1 autre partie", "… et %d autres parties"), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
         Text(tr("Touche pour changer les accords de tout le morceau."), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
     }
 }

@@ -24,7 +24,10 @@ object Progression {
 
     fun de(lines: List<Carnet.Ligne>, etapes: List<Etape>): Point {
         val ended = lines.filter { it.kind in FINS }.map { it.step }.toSet()
-        val enCours = lines.lastOrNull { it.kind == Carnet.DEBUT && it.step !in ended }?.step
+        // Only the last test begun can be in progress, and only while no end follows it. The v16 screen took the last
+        // begun « of those never ended anywhere »: one left behind (Guide sur House) came back while 15 others played.
+        val last = lines.indexOfLast { it.kind == Carnet.DEBUT }
+        val enCours = if (last < 0) null else lines[last].step.takeIf { s -> lines.drop(last + 1).none { it.step == s && it.kind in FINS } }
         val ids = etapes.map { it.name }
         return Point(
             enCours = enCours,

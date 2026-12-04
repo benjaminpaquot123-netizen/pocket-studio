@@ -159,11 +159,11 @@ object Robot {
         val lines = c.lines()
         val passage = passage(context)
         val steps = etapes(context, passage)
-        val finished = lines.any { it.kind == Carnet.FINI }
-        val ended = lines.filter { it.kind == Carnet.REUSSI || it.kind == Carnet.ECHEC || it.kind == Carnet.PLANTAGE }.map { it.step }.toSet()
-        val dead = lines.lastOrNull { it.kind == Carnet.DEBUT && it.step !in ended }?.step
+        val point = Progression.de(lines, steps)
+        val finished = point.fini
         _etat.value = Etat(
-            interrompu = if (!finished) dead?.let { d -> steps.firstOrNull { it.name == d }?.label ?: d } else null,
+            // The last test begun and never ended, the only one the run can have stopped in (V4).
+            interrompu = if (!finished) point.label else null,
             verdict = if (finished) verdict(lines, steps, passage) else null,
             passage = passage,
             extraits = nExtraits(context),

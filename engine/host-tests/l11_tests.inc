@@ -74,6 +74,35 @@ void testTempoChangeRefitNoClickNoSilence() {
     }
 }
 
+// REV-46, review: at a steady tempo a looping pad plays its sound exactly as before (the end fade
+// never runs), a fitted loop and a pitched one alike.
+void testSteadyTempoLoopUntouched() {
+    for (const float pitch : {0.0f, 12.0f}) {
+        ps::ClipLauncher clips;
+        clips.prepare(kRate);
+        clips.setBeatFrames(24000.0);
+        clips.setParam(0, ps::ClipLauncher::Beats, 1.0f);
+        clips.setParam(0, ps::ClipLauncher::Pitch, pitch);
+        ps::Sample* sound = loopSound(pitch > 0.0f ? 48000 : 24000);
+        sound->retain();
+        clips.install(0, sound);
+        clips.toggle(0, true);
+        PadRun run;
+        run.render(clips, 24000 * 3);
+        float worst = 0.0f;
+        for (size_t i = 0; i < run.out.size(); ++i) {
+            const size_t k = (i % 24000) * (pitch > 0.0f ? 2 : 1);
+            worst = std::max(worst, std::fabs(run.out[i] - sound->data()[k]));
+        }
+        std::printf("  steady tempo, pitch %.0f: largest difference from the sound %.6f\n", pitch, worst);
+        CHECK(worst < 1e-6f);
+        clips.install(0, nullptr);
+        clips.render(run.out.data(), run.out.data(), 1);
+        clips.collectGarbage();
+        if (sound->release()) delete sound;
+    }
+}
+
 // REV-22: 300 sounds replaced on one pad in a burst (a resync of a big project) before the UI
 // collects: none is lost (the queue of 64 spills into a reserve the audio thread drains).
 void testRetiredBurstLosesNothing() {
@@ -120,6 +149,7 @@ void testFullQueueCountsDrops() {
 
 #define PS_L11_TESTS \
     {"l11_tempo_change_refit_no_click_no_silence", l11::testTempoChangeRefitNoClickNoSilence}, \
+    {"l11_steady_tempo_loop_untouched", l11::testSteadyTempoLoopUntouched}, \
     {"l11_retired_burst_loses_nothing", l11::testRetiredBurstLosesNothing}, \
     {"l11_command_queue_full_says_so", l11::testCommandQueueFullSaysSo}, \
     {"l11_full_queue_counts_drops", l11::testFullQueueCountsDrops},

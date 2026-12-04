@@ -84,10 +84,15 @@ fun kitName(p: Project): String {
     // Tour 9, F061 (t9-35): the tutorial's kit keeps a studio voice's name on its pad (« Rumble », « 808 »): the kit
     // is still the pack's, not « Perso ».
     val named = samples.filterNot { it in com.pocketstudio.model.PadVoice.NAMES }.ifEmpty { samples }
-    val kit = named.map { it.substringBefore(" · ", "") }.toSet().singleOrNull()?.takeIf { it.isNotBlank() } ?: return tr("Perso")
+    val kits = named.map { it.substringBefore(" · ", "") }.toSet()
+    val own = p.style?.let(com.pocketstudio.model.StarterWizard::style)
+    // Tour 14, N12: a style whose own kit mixes packs (boom bap: its kick and snare, another pack's hats) is still the
+    // style's kit, not « Perso », as long as every pad comes from a pack and no more packs than the style uses.
+    val ownPacks = own?.kit?.values?.toSet()?.size ?: 0
+    if (own != null && kits.size in 2..ownPacks && kits.none { it.isBlank() }) return tr(own.name)
+    val kit = kits.singleOrNull()?.takeIf { it.isNotBlank() } ?: return tr("Perso")
     // Tour 14, N14: a style borrowing another style's pack (afrobeats' kick is boom bap's) names the kit after its own
     // style, not the lender's.
-    val own = p.style?.let(com.pocketstudio.model.StarterWizard::style)
     if (own != null && kit != own.name && com.pocketstudio.model.StarterWizard.STYLES.any { it.name == kit }) return tr(own.name)
     return DefaultNames.shownSample(named.first()).substringBefore(" · ").ifBlank { kit }
 }

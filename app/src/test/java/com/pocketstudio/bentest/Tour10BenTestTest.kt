@@ -138,6 +138,56 @@ class Tour10BenTestTest {
         assertEquals(listOf(Feu.VERT), feux(c, "r2"))
     }
 
+    private fun recette(id: String) = ScenariosTour10.LISTE.first { it.id == id }.geste!!
+
+    /**
+     * BenStudio Test v18, MISC-23 (grey, « ni tab_Plus ni top_more à l'écran »): in Simple, « Plus » is the thumb bar's
+     * ⋮ (thumb_more) when ↶ sits at the thumb. The check opens it and reads the tiles: no Recette green, Recette red,
+     * never grey for a button it did not look for.
+     */
+    @Test
+    fun misc23OpensSimplesPlusThroughTheThumbBarAndMeasures() {
+        val c = Carnet(File(tmp.root, "c.tsv"))
+        val simple = mutableSetOf("top_mode", "tab_Structure", "thumb_more", "thumb_play")
+        fun ecran(recette: Boolean) = Ecran(simple.toMutableSet()).also { e ->
+            e.onClick = {
+                when (it) {
+                    "mode_card_simple" -> e.tags += "tab_simple_Morceau"
+                    "top_mode" -> e.tags += "mode_card_simple"
+                    "thumb_more" -> e.tags += listOf("plus", "plus_home", "tool_Aide") + (if (recette) listOf("tool_Recette") else emptyList())
+                }
+            }
+        }
+        val id = "t10_fix_misc_23"
+        val ok = joueur(ecran(false), c).jouerRecette(id, recette(id))
+        assertTrue(ok, ok.startsWith("vérifié"))
+        assertEquals(listOf(Feu.VERT), feux(c, id))
+        val e = ecran(true)
+        assertTrue(runCatching { joueur(e, c).jouerRecette("${id}_r", recette(id)) }.isFailure)
+        assertEquals(listOf(Feu.ROUGE), feux(c, "${id}_r"))
+        assertTrue(e.clics.toString(), "thumb_more" in e.clics)
+    }
+
+    /**
+     * BenStudio Test v18, mo5 (grey, « top_share introuvable »): with ↶ at the thumb, « Partager » is the thumb bar's
+     * (thumb_share). The check finds it and reads the sheet's words; every recipe that opens Partager does the same.
+     */
+    @Test
+    fun mo5FindsTheRealShareButtonAndReadsTheWords() {
+        val c = Carnet(File(tmp.root, "c.tsv"))
+        fun ecran(mot: String) = Ecran(mutableSetOf("tab_Structure", "thumb_share", "thumb_play")).also { e ->
+            e.onClick = { if (it == "thumb_share") { e.tags += listOf("share_sheet", "share_title"); e.textes["share_title"] = mot } }
+        }
+        val id = "t10_fix_mo5"
+        val ok = joueur(ecran("Partager mon morceau"), c).jouerRecette(id, recette(id))
+        assertTrue(ok, ok.startsWith("vérifié"))
+        assertEquals(listOf(Feu.VERT), feux(c, id))
+        assertTrue(runCatching { joueur(ecran("Renvoyer l'export"), c).jouerRecette("${id}_r", recette(id)) }.isFailure)
+        assertEquals(listOf(Feu.ROUGE), feux(c, "${id}_r"))
+        val toutes = ScenariosTour10.LISTE + ScenariosV15.LISTE
+        for (s in toutes) assertTrue(s.id, s.geste?.contains("tap=top_share") != true && s.geste?.contains("tap=top_more") != true)
+    }
+
     @Test
     fun soundChecksReadTheEngine() {
         val c = Carnet(File(tmp.root, "c.tsv"))

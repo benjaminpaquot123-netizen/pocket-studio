@@ -166,6 +166,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlin.math.abs
+import kotlin.math.floor
 import kotlin.math.roundToInt
 
 /** A song curve drawn under its track: lane [index] of the project's automation, [key] its track (null: the whole mix), [label] in words. */
@@ -1655,8 +1656,17 @@ private fun DrawScope.drawPreview(
  */
 internal fun previewPasses(fromSteps: Int, partSteps: Int, loop: Int, left: Float, stepPx: Float, width: Float): IntProgression {
     val start = -(fromSteps % loop)
-    val last = minOf(partSteps - 1, start + 4095 * loop)
-    return IntProgression.fromClosedRange(start, maxOf(last, start - 1), loop)
+    var first = start
+    var last = minOf(partSteps - 1, start + 4095 * loop)
+    if (stepPx > 0f && left.isFinite() && width.isFinite()) {
+        // Only the passes on screen (phase 32, REVIEW: a long loop zoomed in walked them all), one
+        // spare pass on each side for the rounding.
+        val skip = floor((-left / stepPx - start) / loop.toDouble()).toLong() - 1
+        val upTo = floor(((width - left) / stepPx - start) / loop.toDouble()).toLong() + 1
+        if (skip > 0) first = (start + minOf(skip, Int.MAX_VALUE.toLong() / loop) * loop).toInt().coerceAtMost(partSteps)
+        last = minOf(partSteps.toLong() - 1, start + upTo.coerceAtLeast(-1) * loop).toInt()
+    }
+    return IntProgression.fromClosedRange(first, maxOf(last, first - 1), loop)
 }
 
 /**

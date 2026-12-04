@@ -112,6 +112,27 @@ class BodyHeardTest {
     }
 
     @Test
+    fun theDefaultLoopLevelIsFrozen() {
+        // Lot L16 (LOT-SON-NIVEAUX-1): a loop without its own level sits at LOOP_DB (-6 dB), fader 0.8 * 10^(-6/40).
+        assertEquals(-6f, StarterWizard.LOOP_DB, 0f)
+        val p = build(trap().copy(loop = StarterWizard.LoopSpec("p", "l.wav", bars = 2)),
+            StarterWizard.Extras(loop = StarterWizard.LoopSound("loop.wav", "Loop", 3.0, 90.0)))
+        val t = p.audioTracks.single { it.name == StarterWizard.LOOP_TRACK }
+        assertEquals(0.5663f, p.mixer.channels[AudioTrack.mixerChannel(t.id)].volume, 1e-4f)
+    }
+
+    @Test
+    fun aLoopLevelOutOfBoundsCannotEnter() {
+        // Lot L16 (LOT-SON-NIVEAUX-2): the recipe script takes -24..0 dB; the model refuses the rest too.
+        for (db in listOf(0.5f, 6f, -24.5f, -60f, Float.NaN)) {
+            val refused = runCatching { StarterWizard.LoopSpec("p", "l.wav", db = db) }.isFailure
+            assertTrue("db $db refused", refused)
+        }
+        for (db in listOf(0f, -6f, -24f)) StarterWizard.LoopSpec("p", "l.wav", db = db)
+        StarterWizard.LoopSpec("p", "l.wav")
+    }
+
+    @Test
     fun theJungleBreakSitsUnderItsKick() {
         // Lot SON-NIVEAUX: jungle's break loop at LOOP_DB covered its studio kick (punch 2.96 dB): it sits lower, the
         // other styles' loops keep LOOP_DB.

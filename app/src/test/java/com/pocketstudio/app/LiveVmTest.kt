@@ -498,8 +498,16 @@ class LiveVmTest {
         vm.launchPad(SongPart.DRUMS, 1)
         vm.liveLaunchedForTest(LiveSlots.DRUMS, 1, 32)
         vm.takeClockForTest = 45
-        owner.clear()  // onCleared, Recording
-        val again = screens.open { RhythmViewModel(app) }
+        // L01, REV-165: in the full suite the shared machine was slow to write the journal, past the 3 s the next
+        // opening waits for it. Here its write is held 3.5 s the same way.
+        val journals = vm.journalsForTest
+        journals.beforeMove = { Thread.sleep(3500) }
+        val again = try {
+            owner.clear()  // onCleared, Recording
+            screens.open { RhythmViewModel(app) }
+        } finally {
+            journals.beforeMove = null
+        }
         assertEquals(2, again.project.value.song.size)
         assertTrue(again.notice.value!!.contains("gardée"))
     }

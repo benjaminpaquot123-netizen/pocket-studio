@@ -1,5 +1,5 @@
-BenStudio Test v16 : d'abord contrôler, ensuite découvrir. Perceval : « La patience est un plat qui se mange sans sauce. »
-- Nouveau bouton « Contrôler puis découvrir » : les correctifs à contrôler passent en premier.
-- Ensuite, seulement les scénarios jamais joués ; ceux déjà vus ne sont pas rejoués.
-- 7 nouveaux contrôles : énergie 2, rétro techno, bouts groupés, ×2, + et −, ▶ le morceau, barre du haut.
-- « Tout tester » rejoue toujours tout, et l'écran s'éteint toujours en dernier.
+BenStudio Test v17 : rien de perdu. Bohort : « Fort heureusement, je tiens à préciser que l'incident n'a fait aucune victime. »
+- La mise à jour garde tous les tests déjà joués : l'accueil dit combien.
+- Les longs passages se jouent par parties de 30 tests, avec le rapport de chaque partie.
+- « Envoyer le rapport maintenant » marche à tout moment, même pendant un passage.
+- « Tout recommencer » demande avant d'effacer, et la ligne « Étape » suit le bon test.

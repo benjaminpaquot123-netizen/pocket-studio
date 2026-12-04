@@ -191,6 +191,7 @@ fun BenTestScreen(etat: Robot.Etat, granted: List<Triple<String, String, Boolean
                     )
                 }
                 etat.step?.let { Text("Étape : $it", color = Neon.Cyan, modifier = Modifier.testTag("bentest_step")) }
+                EnvoyerMaintenant(actions)
             }
             else -> {
                 Text("Préparation", style = MaterialTheme.typography.titleMedium, color = Neon.TextPrimary)
@@ -198,8 +199,14 @@ fun BenTestScreen(etat: Robot.Etat, granted: List<Triple<String, String, Boolean
                     if (ok) Text("✓ ${label.removePrefix("Autoriser ")} : autorisé", color = Neon.Acid, modifier = Modifier.testTag("bentest_ok_$permission"))
                     else OutlinedButton(onClick = { actions.allow(permission) }, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("bentest_allow_$permission")) { Text(label) }
                 }
+                if (etat.joues > 0) Text("${etat.joues} test" + (if (etat.joues > 1) "s" else "") + " déjà joué" + (if (etat.joues > 1) "s" else ""), color = Neon.TextPrimary, modifier = Modifier.testTag("bentest_joues"))
+                etat.partieFinie?.let {
+                    Text(it, style = MaterialTheme.typography.titleMedium, color = Neon.TextPrimary, modifier = Modifier.testTag("bentest_partie_finie"))
+                    Button(onClick = actions.send, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("bentest_envoyer_partie")) { Text("Envoyer le rapport de cette partie") }
+                    Button(onClick = actions.resume, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("bentest_partie_suivante")) { Text("Partie suivante") }
+                }
                 etat.interrompu?.let {
-                    Text("Le passage s'est arrêté pendant « $it ». Le plantage sera noté et le robot passera à la suite.", color = Neon.Amber, modifier = Modifier.testTag("bentest_interrompu"))
+                    Text("Le passage s'est arrêté pendant « $it ». Le robot reprendra là, puis passera à la suite.", color = Neon.Amber, modifier = Modifier.testTag("bentest_interrompu"))
                     Button(onClick = actions.resume, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("bentest_reprendre")) { Text("Reprendre") }
                 }
                 etat.verdict?.let {
@@ -210,12 +217,15 @@ fun BenTestScreen(etat: Robot.Etat, granted: List<Triple<String, String, Boolean
                     )
                     Button(onClick = actions.send, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("bentest_envoyer")) { Text("Envoyer le rapport") }
                 }
-                if (etat.interrompu == null && etat.verdict == null && micro) {
+                // The report can always go, even mid-run (V2); a part or a run over has its own button.
+                if (etat.verdict == null && etat.partieFinie == null) EnvoyerMaintenant(actions)
+                val libre = etat.interrompu == null && etat.verdict == null && etat.partieFinie == null
+                if (libre && micro) {
                     Text("Écoute au micro", style = MaterialTheme.typography.titleMedium, color = Neon.TextPrimary)
                     Text(EcouteMicro.PHRASE, color = Neon.TextPrimary, modifier = Modifier.testTag("bentest_micro_phrase"))
                     Button(onClick = { micro = false; actions.startMicro() }, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("bentest_micro_go")) { Text("Commencer") }
                     OutlinedButton(onClick = { micro = false }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("bentest_micro_retour")) { Text("Retour") }
-                } else if (etat.interrompu == null && etat.verdict == null && liste) {
+                } else if (libre && liste) {
                     Text("Retester les corrections : coche les étapes à refaire", style = MaterialTheme.typography.titleMedium, color = Neon.TextPrimary)
                     if (coches.none { it.value }) {
                         Text(
@@ -256,7 +266,7 @@ fun BenTestScreen(etat: Robot.Etat, granted: List<Triple<String, String, Boolean
                         enabled = n > 0, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("bentest_retest_go"),
                     ) { Text(if (n > 0) "Retester $n étape" + (if (n > 1) "s" else "") else "Coche au moins une étape") }
                     OutlinedButton(onClick = { liste = false }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("bentest_retest_retour")) { Text("Retour") }
-                } else if (etat.interrompu == null && etat.verdict == null) {
+                } else if (libre) {
                     // « Contrôler puis découvrir » (Benjamin, 2026-12-04): the checks not seen green, then only the never played.
                     val ids = candidats.map { it.id }
                     val feux = candidats.associate { it.id to it.feu }
@@ -297,11 +307,26 @@ fun BenTestScreen(etat: Robot.Etat, granted: List<Triple<String, String, Boolean
                     Text(Retest.texteCorrectifs(candidats.associate { it.id to it.feu }), color = Neon.TextSecondary, modifier = Modifier.testTag("bentest_correctifs_compte"))
                     OutlinedButton(onClick = { actions.startRetest(ScenariosTour10.CORRECTIFS.toSet()) }, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("bentest_correctifs")) { Text("Contrôler les correctifs") }
                 }
-                if (etat.interrompu != null || etat.verdict != null) {
-                    OutlinedButton(onClick = actions.reset, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("bentest_recommencer")) { Text("Tout recommencer") }
+                if (!libre) {
+                    var effacer by remember { mutableStateOf(false) }
+                    OutlinedButton(onClick = { effacer = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("bentest_recommencer")) { Text("Tout recommencer") }
+                    // V5: the logbook is never lost by one touch.
+                    if (effacer) androidx.compose.material3.AlertDialog(
+                        onDismissRequest = { effacer = false },
+                        title = { Text("Tout effacer ?") },
+                        text = { Text("Les tests déjà joués seront perdus.") },
+                        confirmButton = { androidx.compose.material3.TextButton(onClick = { effacer = false; actions.reset() }, modifier = Modifier.testTag("bentest_effacer")) { Text("Effacer") } },
+                        dismissButton = { androidx.compose.material3.TextButton(onClick = { effacer = false }, modifier = Modifier.testTag("bentest_annuler")) { Text("Annuler") } },
+                    )
                 }
                 etat.message?.let { Text(it, color = Neon.TextSecondary) }
             }
         }
     }
+}
+
+/** « Envoyer le rapport maintenant »: the report so far, the run going on (V2). */
+@Composable
+private fun EnvoyerMaintenant(actions: BenTestActions) {
+    OutlinedButton(onClick = actions.send, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("bentest_envoyer_maintenant")) { Text("Envoyer le rapport maintenant") }
 }

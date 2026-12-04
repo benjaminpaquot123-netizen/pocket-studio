@@ -50,6 +50,10 @@ class Carnet(val file: File, private val clock: () -> Long = System::currentTime
         /** « Écoute au micro »'s numbers: « bruit;csv », « courbe;csv », « empreinte;style;… », « anomalie;… » (EcouteMicro.kt). */
         const val MICRO = "micro"
 
+        /** A part of a long run (V3, parts of [Passage.partie] tests): « debut », then « fin k/n » when it is played. */
+        const val PARTIE = "partie"
+        const val PARTIE_DEBUT = "debut"
+
         /** A logbook's text read back (a report zip's carnet.tsv too). */
         fun lire(text: String): List<Ligne> = text.lines().mapNotNull { raw ->
             // A line cut by the crash itself (half written) is left out.
@@ -101,6 +105,8 @@ class Passage(
     private val onCrash: (String) -> Unit = {},
     /** Notes « Test 3 sur 12 : réussi / raté » after each step (the robot's runs). */
     private val compteur: Boolean = false,
+    /** Parts of at most this many tests (0: the whole list at once). */
+    val partie: Int = 0,
 ) {
     /** How many tests this run launches (the list after the retest's cut). */
     val total: Int get() = etapes.size
@@ -121,6 +127,15 @@ class Passage(
                 carnet.add(Carnet.NOTE, step, REJOUEE)
                 return@filter false
             }
+            // V3, a run in parts: a test cut by an update or a crash resumes in the next part, once (its crash noted).
+            if (partie > 0 && jamaisRejouee(lines, step)) {
+                if (text.isNotBlank()) {
+                    carnet.add(Carnet.NOTE, step, "$COUPEE\n$text")
+                    runCatching { onCrash(step) }
+                }
+                carnet.add(Carnet.NOTE, step, REJOUEE_PARTIE)
+                return@filter false
+            }
             carnet.add(Carnet.PLANTAGE, step, text)
             // Its clues never stop the run.
             runCatching { onCrash(step) }
@@ -136,8 +151,13 @@ class Passage(
         return from >= 0 && lines.drop(from).any { it.step == step && it.kind == Carnet.FAUSSE }
     }
 
+    private fun jamaisRejouee(lines: List<Carnet.Ligne>, step: String) =
+        lines.none { it.step == step && it.kind == Carnet.NOTE && (it.text == REJOUEE || it.text == REJOUEE_PARTIE) }
+
     private companion object {
         const val REJOUEE = "interrompue par une sortie de l'appli, sans plantage lu : rejouée"
+        const val REJOUEE_PARTIE = "coupée (mise à jour ou plantage) : rejouée dans la partie suivante"
+        const val COUPEE = "plantage lu pendant ce test :"
     }
 
     /** The steps still to do (none ended, in its order). */
@@ -153,7 +173,8 @@ class Passage(
     /** Runs what is left, step by step; [onStep] hears each one as it begins. */
     fun run(onStep: (Etape) -> Unit = {}) {
         recover()
-        for (e in remaining()) {
+        val todo = remaining().let { if (partie > 0) it.take(place()) else it }
+        for (e in todo) {
             onStep(e)
             carnet.add(Carnet.DEBUT, e.name)
             val start = clock()
@@ -175,6 +196,25 @@ class Passage(
                 carnet.add(Carnet.NOTE, e.name, "Test ${numero(e)} sur $total : ${if (failed) "raté" else "réussi"}")
             }
         }
+        val rest = remaining().size
+        if (partie > 0 && rest > 0) {
+            val k = carnet.lines().count { it.kind == Carnet.PARTIE && it.text == Carnet.PARTIE_DEBUT }
+            carnet.add(Carnet.PARTIE, "", "fin $k/${k + (rest + partie - 1) / partie}")
+            return
+        }
         if (!finished()) carnet.add(Carnet.FINI, "")
+    }
+
+    /** Opens a part when none is open and says how many tests it still has room for. */
+    private fun place(): Int {
+        var lines = carnet.lines()
+        if (lines.lastOrNull { it.kind == Carnet.PARTIE }?.text != Carnet.PARTIE_DEBUT) {
+            carnet.add(Carnet.PARTIE, "", Carnet.PARTIE_DEBUT)
+            lines = carnet.lines()
+        }
+        val from = lines.indexOfLast { it.kind == Carnet.PARTIE }
+        val ids = etapes.map { it.name }.toSet()
+        val done = lines.drop(from).filter { it.kind == Carnet.REUSSI || it.kind == Carnet.ECHEC || it.kind == Carnet.PLANTAGE }.map { it.step }.filter { it in ids }.toSet()
+        return (partie - done.size).coerceAtLeast(0)
     }
 }

@@ -761,19 +761,18 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     /**
      * L26 (REV-147 m13): another mix version is other music for the live target (the Drop mode's « settled »
-     * level): its estimate starts over, as with another project.
+     * level): its estimate starts over, as with another project. True when the version changed (the caller resets).
      */
-    private fun mixVersionSent(version: Int) {
-        if (mixVersionInEngine >= 0 && version != mixVersionInEngine) {
-            loudnessResetsForTest++
-            if (NativeEngine.isAvailable) NativeEngine.resetLoudnessEstimate()
-        }
+    private fun mixVersionSent(version: Int): Boolean {
+        val changed = mixVersionInEngine >= 0 && version != mixVersionInEngine
+        if (changed) loudnessResetsForTest++
         mixVersionInEngine = version
+        return changed
     }
 
     /** Sends the whole project to the engine, e.g. after the audio stream (re)started. */
     fun syncEngine(p: Project = project.value) {
-        mixVersionSent(p.mixVersion)
+        val newMix = mixVersionSent(p.mixVersion)
         if (!NativeEngine.isAvailable) return
         val dropped = NativeEngine.droppedCommands
         NativeEngine.setStaging(false)  // whatever happened before, edits go to the playing scene
@@ -783,6 +782,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         NativeEngine.setKitVersion(p.kitVersion)
         NativeEngine.setSoundVersion(p.soundVersion)
         NativeEngine.setMixVersion(p.mixVersion)
+        // After the new version is in the queue: no block of the old mix feeds the fresh estimate.
+        if (newMix) NativeEngine.resetLoudnessEstimate()
         pushPadVoices(p)
         NativeEngine.setDrumSeed(p.drumSeed)
         pushDrumPattern(p.drums)
@@ -2171,7 +2172,10 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     private fun nameOfItsOwn(name: String, lane: Int): String {
         val p = project.value
         val others = p.drums.lanes.indices.filter { it != lane }.map { padName(p, it) }.toSet()
-        return if (com.pocketstudio.model.DefaultNames.shownOnPad(name) in others) "$name (pad ${lane + 1})" else name
+        if (com.pocketstudio.model.DefaultNames.shownOnPad(name) !in others) return name
+        // PadSamples keeps 40 characters: the pad's number is never the part cut.
+        val suffix = " (pad ${lane + 1})"
+        return name.take(40 - suffix.length) + suffix
     }
 
     /** On the first free live pad, its length in beats fitted to the tempo. */
@@ -7437,13 +7441,14 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /**
-     * A sound a kit put on a pad (« <kit> · Caisse », [com.pocketstudio.model.DefaultNames.kitPad], or a kit voice
-     * rendered as « Kick »), not one the user recorded, imported or cut: another kit replaces it.
+     * A sound a kit put on pad [lane] (« <kit> · <that pad's name> », [com.pocketstudio.model.DefaultNames.kitPad]),
+     * not one the user recorded, imported, cut or took from the library (« Kick », « Ma voix · Kick » on pad 3):
+     * another kit replaces it.
      */
-    private fun isKitSound(sample: com.pocketstudio.model.PadSample?): Boolean {
+    private fun isKitSound(sample: com.pocketstudio.model.PadSample?, lane: Int): Boolean {
         val name = sample?.name ?: return false
-        val names = com.pocketstudio.model.DefaultNames
-        return name in names.KIT_VOICES || (name.contains(" · ") && name.substringAfterLast(" · ") in names.KIT_PADS)
+        val pad = com.pocketstudio.model.DefaultNames.KIT_PADS.getOrNull(lane) ?: return false
+        return name.contains(" · ") && name.substringAfterLast(" · ") == pad
     }
 
     /**
@@ -7462,7 +7467,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                 session.edit { p ->
                     p.copy(
                         kitVersion = version,
-                        drums = p.drums.copy(lanes = p.drums.lanes.map { if (isKitSound(it.sample)) it.copy(sample = null) else it }),
+                        drums = p.drums.copy(lanes = p.drums.lanes.mapIndexed { lane, it -> if (isKitSound(it.sample, lane)) it.copy(sample = null) else it }),
                         padVoices = p.padVoices.filterValues { !it.isKick },
                     )
                 }

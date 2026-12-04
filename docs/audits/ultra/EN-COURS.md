@@ -113,3 +113,4 @@
 - 19 h 2c : rv18b rouge (CI 965) sur le seul ScenariosVraisEcransTabletteTest « quitter en jouant » (autre_robot connu, pas affiché) : relance unique des jobs rouges. Même test rouge sur mx : L01 l'avait dit « déjà fait » à tort → FIX-P4C (session_014RxrDMWiqKhUbkxZNtKZti, eq/fix-p4c depuis l'intégration, banc seul).
 - 19 h 3a : L28 fini 9d80969d (eq/l28-morceau, base eq/paquet-mo), 15,09 $, archivée. 13 faits, bloqués : REV-23 (moteur), REV-73 bouton, Acidcore grave 1 et 3, Trap N3 → restes. Entre avec fix-mo (même base mo) : paquet mo2 = fix-mo + L28 + intégration dès que FIX-MO dit fini.
 - 19 h 3b : paquet chm2 vert (CI 966) entré par le portail. Suivant : paquet l10 (L10 à L13).
+- 19 h 3c : paquet l10 (L10 à L13 + intégration) 7a85e9776 en CI ; rc refait sur l'intégration (b9bd950d3), part à la prochaine place libre.

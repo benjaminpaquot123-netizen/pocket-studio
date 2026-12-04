@@ -127,3 +127,4 @@
 - 20 h 3a : paquet rc vert (CI 973), entré (L16).
 - 20 h 4a : mo2 rouge (CI 976) : LyingPhoneTwoPanesScreenshotTest (L28 REV-90) saute 135 tests non déclarés. Ligne KNOWN_SKIPS ajoutée par le chef (déclaration seule), intégration refusionnée : mo2 5409aac5a relancé.
 - 20 h 4b : FIX-P4C bloqué (pas reproductible), 11,95 $, archivé ; son diagnostic seul (message du test « quitter le morceau en jouant ») part en paquet p4c de1ea4d15, en CI.
+- 21 h 0a : L34 MOTS ouvert (session_014RxrDJqZazu7uREeXFXyet, eq/l34-mots, 13 défauts : C-2/REV-212, COMPO-MODELE-5, TUTO-ECRANS-2, REV-124/92/242/231/88/243, ECRANS-RESTES-1, T14-N28/N30/N33). N26, N27, N29, N31 → T14-TUTO-2 ou restes. Au travail : T14-TUTO-1, L15, L34.

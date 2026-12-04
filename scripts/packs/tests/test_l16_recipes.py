@@ -101,9 +101,9 @@ class AcidcoreSounds(unittest.TestCase):
 
 class BreakBelowDrop(unittest.TestCase):
     """REV-185: the trance, hard techno and gabber Break is clearly below the Drop (Drop - Break >= +4 on the song bench):
-    it keeps only its chords, under a low-pass that stays half closed (keeping the lead too measured only +0.2 LU)."""
+    it keeps its chords, under a low-pass that stays half closed, and its hats (keeping the lead too measured only +0.2 LU)."""
 
-    def test_break_keeps_its_chords_only(self):
+    def test_break_keeps_its_chords_and_hats(self):
         # They keep their hats too: a Break needs two layers (SongBodyTest), and the hats sit low.
         for sid in ('trance', 'hard_techno', 'gabber'):
             self.assertEqual(styles()[sid].get('break', []), ['chords', 'hat'], sid)

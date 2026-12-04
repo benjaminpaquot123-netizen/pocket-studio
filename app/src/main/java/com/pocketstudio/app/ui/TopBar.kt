@@ -743,6 +743,15 @@ private fun SceneChip(scene: SceneChipUi, full: Boolean, maxWidth: Dp, actions: 
                 },
                 modifier = Modifier.testTag("scene_rename"),
             )
+            if (scene.current in scene.empty && actions.canRemoveScene(scene.current)) DropdownMenuItem(
+                text = { Text(tr("Supprimer")) },
+                leadingIcon = { Icon(Icons.Filled.Delete, contentDescription = null, tint = Neon.RedText) },
+                onClick = {
+                    open = false
+                    actions.removeScene(scene.current)
+                },
+                modifier = Modifier.testTag("scene_remove"),
+            )
         }
     }
 }

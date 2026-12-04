@@ -999,7 +999,12 @@ private fun ScenesCard(ui: SessionScreenUi, actions: SessionActions, rename: (In
                 if (named) tr("Renommer la brique %s", letter) else tr("Nommer la brique %s", letter), true, { rename(ui.current) }, "scene_rename", Modifier.weight(1f))
             SceneAction(Icons.Filled.Add, tr("Nouvelle"), tr("Nouvelle brique vide"), true, actions.newScene, "scene_new", Modifier.weight(1f))
             SceneAction(Icons.Filled.ContentCopy, tr("Dupliquer"), tr("Dupliquer la brique %s", letter), true, actions.duplicate, "scene_duplicate", Modifier.weight(1f))
-            SceneAction(Icons.Filled.DeleteSweep, tr("Vider"), tr("Vider la brique %s", letter), !empty, actions.clear, "scene_clear", Modifier.weight(1f))
+            // REV-73: an empty scene nothing uses has nothing to empty: its tool takes it out instead.
+            if (empty && actions.canRemoveScene(ui.current)) {
+                SceneAction(Icons.Filled.Delete, tr("Supprimer"), tr("Supprimer %s", letter), true, { actions.removeScene(ui.current) }, "scene_remove", Modifier.weight(1f))
+            } else {
+                SceneAction(Icons.Filled.DeleteSweep, tr("Vider"), tr("Vider la brique %s", letter), !empty, actions.clear, "scene_clear", Modifier.weight(1f))
+            }
         }
     }
 }

@@ -71,9 +71,32 @@ void testRefusedCommandsCounted() {
     CHECK(refused > 0);
     CHECK(engine.commandsDropped() == static_cast<uint32_t>(refused));
 }
+
+// REV-145 (m6): a kick left on « the kit's voice » keeps a setting the app gave it when the kit's
+// version comes again, or when the other kick goes back to the kit's voice.
+void testKitVersionKeepsKickSettings() {
+    ps::Engine engine(kRate);
+    engine.post({ps::CommandType::SetKitVersion, 3.0f});
+    engine.post({ps::CommandType::SetPadVoiceParam, 80.0f, ps::DrumKit::Kick, ps::DrumKit::Tune});
+    engine.post({ps::CommandType::SetPadVoiceParam, 0.9f, ps::DrumKit::Kick2, ps::DrumKit::Drive});
+    render(engine, 256, 256);
+    engine.post({ps::CommandType::SetKitVersion, 3.0f});
+    render(engine, 256, 256);
+    const float afterVersion = engine.drums().voiceParam(ps::DrumKit::Kick, ps::DrumKit::Tune);
+    engine.post({ps::CommandType::SetPadVoice, float(ps::DrumKit::KickStudio), ps::DrumKit::Kick2});
+    engine.post({ps::CommandType::SetPadVoice, float(ps::DrumKit::KitVoice), ps::DrumKit::Kick2});
+    engine.post({ps::CommandType::SetPadVoiceParam, 0.9f, ps::DrumKit::Kick2, ps::DrumKit::Drive});
+    render(engine, 256, 256);
+    const float afterOther = engine.drums().voiceParam(ps::DrumKit::Kick, ps::DrumKit::Tune);
+    std::printf("  kick tune 80 Hz: after the version again %.1f, after the other kick's switch %.1f\n",
+                double(afterVersion), double(afterOther));
+    CHECK(std::fabs(afterVersion - 80.0f) < 0.01f);
+    CHECK(std::fabs(afterOther - 80.0f) < 0.01f);
+}
 }  // namespace l12
 
 #define PS_L12_TESTS \
     {"l12_held_note_crosses_the_bar", l12::testHeldNoteCrossesTheBar}, \
     {"l12_tempo_and_refit_in_one_block", l12::testTempoAndRefitInOneBlock}, \
-    {"l12_refused_commands_counted", l12::testRefusedCommandsCounted},
+    {"l12_refused_commands_counted", l12::testRefusedCommandsCounted}, \
+    {"l12_kit_version_keeps_kick_settings", l12::testKitVersionKeepsKickSettings},

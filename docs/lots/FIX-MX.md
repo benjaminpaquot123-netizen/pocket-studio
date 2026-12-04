@@ -19,3 +19,18 @@ Correcteur, eq/fix-mx. No code change: both causes are outside the fiche's files
 - CI trace: the model held both projects, loading=false, but only the open project's row had nodes.
 - Not L23: StemStore/RemixViewModel are not on the « Mes projets » path (no caller in app/projects/).
 - Reads as the known CI instability of this class (CORRECTIF-P4B): a rerun of the shard is the next measure.
+
+# FIX-MX2 : SpacesTest fixed, REV-240 kept (LinkRow.kt)
+- Option: the 6 dp margin above and below the words applies only when they need it, i.e. when the words
+  wrap (max intrinsic width > the width given) or the font is enlarged (fontScale > 1). A one-line row keeps
+  its 56 dp minimum, as before L18. Simplest option: one file, AppSpaces.kt (forbidden) untouched, and REV-240
+  is about wrapped words, which keep their margin. On a phone, one-line title + subtitle already sit inside 56 dp.
+- Measured (Robolectric, fake fonts): « Mes pistes » rows 84 → 72 dp; the Lead row top 568 dp, on screen.
+- Tests: SpacesTest 9/9; LinkRowMarginTest 2/2 (new: a one-line row stays at 56 dp); LinkRowEverywhereTest and
+  Tour6ExportsSaveLabelTest green.
+- Roborazzi (targeted screens): 75 failures with the fix, 73 on the paquet head; the reds are the paquet's own
+  (synth, record, mixer). Only new red: Tour9L6 smallPhone, an anti-aliasing diff on the scene menu « + A »
+  button, not a LinkRow (its 411dp and ar variants are red on the base too). share_sheet: « Mes fichiers »
+  wraps and keeps its margin, as wanted.
+- Fresh review: nothing serious. Minor: an explicit `\n` is not seen as wrapping (no caller has one);
+  autoSize text could measure its shrunk size; fontScale 1.05 already adds the margin.

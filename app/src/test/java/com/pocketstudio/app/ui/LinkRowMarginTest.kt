@@ -44,4 +44,13 @@ class LinkRowMarginTest {
         assertTrue("the title touches the top: ${(top.top - row.top) / density} dp", top.top - row.top >= 6f * density - 0.5f)
         assertTrue("the last line touches the bottom: ${(row.bottom - bottom.bottom) / density} dp", row.bottom - bottom.bottom >= 6f * density - 0.5f)
     }
+
+    /** FIX-MX (SpacesTest « Mes pistes »): a row whose words hold on one line keeps its 56 dp, no margin added. */
+    @Test
+    fun aShortRowStaysAt56Dp() {
+        compose.setContent { PocketStudioTheme { LinkRow("Batterie", {}, Modifier.width(300.dp).testTag("row"), subtitle = "Changer le son") } }
+        compose.waitForIdle()
+        val h = compose.onNodeWithTag("row").fetchSemanticsNode().boundsInRoot.height / compose.density.density
+        assertTrue("a one-line row grew: $h dp", h < 56.5f)
+    }
 }

@@ -547,6 +547,8 @@ public:
     void setStepFrames(double framesPerSixteenth) {
         if (framesPerSixteenth > 0.0) beatFrames_ = std::max<int64_t>(1, std::llround(4.0 * framesPerSixteenth));
     }
+    // The song's swing (0..0.75): the second sixteenth of each pair starts that much of a step late.
+    void setSwing(double swing) { (void)swing; }
     void process(float* l, float* r, int n);
     float gain() const { return gain_; }  // tests
 

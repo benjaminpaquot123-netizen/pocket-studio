@@ -1798,3 +1798,7 @@
 - 2026-12-04 15 h 3x : OBJECTIF de Benjamin : « corriger tout ce qui est connu et ensuite faire la v19 ». La v19 (BenStudio Test) part quand la liste connue (TRI-CONNUS, eq/tri-connus) est vide et les paquets entrés ; elle remplace l'attente de 15 h 3x. Retour arrière : à sa demande.
 - 2026-12-04 · TRI-CONNUS a coûté 16,18 $ (> 2 $) : lecture de toutes les sources en une discussion ; les prochains tris se coupent par source. La consigne « fermer la PR #60 » de la liste n'est pas suivie (interdit permanent). Retour arrière : aucun.
 - 2026-12-04 · TOUR 14 COMPO TRAP a coûté 10,29 $ (> 2 $) : rejeu complet du morceau plus remise des sons à la main. Les prochains compositeurs s'arrêtent au premier rendu écoutable. Retour arrière : aucun.
+- 2026-12-04 : coût CHARGE-MOTEUR 9,81 $ (> 2 $) : lot de 9 défauts moteur avec mesures ; taille gardée (les lots moteur mesurent, ils coûtent plus). Retour arrière : couper L10 en deux si elle dépasse 12 $.
+- 2026-12-04 : coût L02 APPAREIL 6,72 $ (> 2 $) : 9 défauts émulateur ; taille gardée.
+- 2026-12-04 : coût L03 CONSTRUCTION 5,26 $ (> 2 $) ; taille gardée. EC-42 (étiquettes git) attend un moyen de pousser des étiquettes (403 du proxy).
+- 2026-12-04 : coût TOUR 14 COMPO ACIDCORE 12,53 $ (> 2 $) : morceau de 3 min en mode Pro plus rapport ; les compos testeurs coûtent plus, gardées pour les tours de recherche seulement. Retour arrière : morceau de 90 s.

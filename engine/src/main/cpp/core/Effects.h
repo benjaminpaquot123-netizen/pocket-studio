@@ -1005,16 +1005,25 @@ private:
 template <class T, int N>
 class UnitPool {
 public:
+    // Off the audio thread: every unit ready and silent.
     void prepare(float rate) {
-        for (auto& u : units_) u.prepare(rate);
+        for (size_t i = 0; i < units_.size(); ++i) {
+            units_[i].prepare(rate);
+            units_[i].reset();
+            clean_[i] = true;
+        }
     }
+    // Audio thread. REV-101: a unit still silent since prepare() goes first and costs nothing; only
+    // a unit given back and borrowed again is cleared here.
     T* take() {
         for (size_t i = 0; i < units_.size(); ++i) {
+            if (!used_[i] && clean_[i]) return borrow(i);
+        }
+        for (size_t i = 0; i < units_.size(); ++i) {
             if (!used_[i]) {
-                used_[i] = true;
                 units_[i].reset();
                 ++clears_;
-                return &units_[i];
+                return borrow(i);
             }
         }
         return nullptr;
@@ -1028,7 +1037,13 @@ public:
     int clears() const { return clears_; }  // tests: units cleared while borrowed
 
 private:
+    T* borrow(size_t i) {
+        used_[i] = true;
+        clean_[i] = false;
+        return &units_[i];
+    }
     int clears_ = 0;
+    std::array<bool, N> clean_{};
     std::array<T, N> units_{};
     std::array<bool, N> used_{};
 };

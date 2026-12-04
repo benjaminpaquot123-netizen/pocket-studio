@@ -111,3 +111,18 @@
 - 19 h 2a : L16 fini f1836fbd5 (eq/l16-son-recettes, 19,60 $, archivé) : EC-40, SON-INTEGRATION-M2-1, SON-NIVEAUX-1/2, REV-185 hard techno et gabber faits ; tentés PRO-49, RET-208, RET-219, RET-229, REV-185 trance ; non reproduits PRO-14, RET-218, REV-172 ; bloqué RET-282b. MP3 avant-après (7 styles) envoyés à Benjamin. Paquet rc (L16 + intégration) prêt : eq/paquet-rc d1f8d5867, à lancer au prochain créneau CI.
 - 19 h 2b : FIX-ER2 fini ecef8aaa2 (en-tête de Mes projets lit LocalDensity.fontScale, Importer = LinkRow, 56 dp ; reste : seuil fixe 1,3). Paquet er3 (fix-er2 + intégration) 8c813a3d1 lancé.
 - 19 h 2c : rv18b rouge (CI 965) sur le seul ScenariosVraisEcransTabletteTest « quitter en jouant » (autre_robot connu, pas affiché) : relance unique des jobs rouges. Même test rouge sur mx : L01 l'avait dit « déjà fait » à tort → FIX-P4C (session_014RxrDMWiqKhUbkxZNtKZti, eq/fix-p4c depuis l'intégration, banc seul).
+- 19 h 3a : L28 fini 9d80969d (eq/l28-morceau, base eq/paquet-mo), 15,09 $, archivée. 13 faits, bloqués : REV-23 (moteur), REV-73 bouton, Acidcore grave 1 et 3, Trap N3 → restes. Entre avec fix-mo (même base mo) : paquet mo2 = fix-mo + L28 + intégration dès que FIX-MO dit fini.
+- 19 h 3b : paquet chm2 vert (CI 966) entré par le portail. Suivant : paquet l10 (L10 à L13).
+- 19 h 3c : paquet l10 (L10 à L13 + intégration) 7a85e9776 en CI ; rc refait sur l'intégration (b9bd950d3), part à la prochaine place libre.
+- 19 h 3d : paquet tu vert (CI 967) entré (seul fichier commun avec chm2 : scripts/ci/shards.py, morceaux séparés, selftest et policy verts après fusion). T14-TUTO à ouvrir.
+- 19 h 3e : T14-TUTO-1 ouvert (session_014RxrDMneJUrCA9MioA3AtP, eq/t14-tuto-1 : G1, N1-N12, N32, N34). T14-TUTO-2 (N13-N25, N35) après lui.
+- 19 h 3f : paquet sb vert (CI 968) entré (aucun fichier commun avec chm2 et tu). rc refait sur l'intégration et lancé.
+- 20 h 0a : consigne de Benjamin : tests de la v19 alignés sur les derniers sons et réglages → lot BENTEST-V19 avant la compilation (PROMESSES, DECISIONS).
+- 20 h 0b : rv18b vert à la relance unique (CI 965 essai 2), entré (aucun fichier commun). Le test instable reste à FIX-P4C.
+- 20 h 0c : FIX-MO fini 3c08bc6d (3,59 $, archivée) : I18n (phrase RVM), « Fin » en double (StarterWizard), recensement settings couché. Paquet mo2 = fix-mo + L28 + intégration, 07a9ec85d en CI.
+- 20 h 1a : L14 fini 75ffbd78 (8,27 $) : faits REV-32/64/70/78, partiel REV-160, déjà faits REV-33/47/53/54/55/56 ; restes REV-115, REV-166, fin de REV-160. Contient L13 : paquet l14 après l'entrée de l10. L15 s'ouvre à la prochaine place libre.
+- 20 h 1b : paquet er3 vert (CI 969), entré.
+- 20 h 2a : paquet l10 vert (CI 971), entré (L10 à L13). Paquet l14 (L14 + intégration) lancé.
+- 20 h 2b : FIX-MX2 fini 7d1cc2d4 (3,93 $, archivé) ; paquet mx2 f52471fe8 en CI. L15 ouvert (session_014RxrDLdBkrnMEVH9qDfHoz, eq/l15-moteur-appli, 10 défauts ; REV-169 et REV-34 vont aux restes). En CI : rc, mo2, l14, mx2.
+- 20 h 3a : paquet rc vert (CI 973), entré (L16).
+- 20 h 4a : mo2 rouge (CI 976) : LyingPhoneTwoPanesScreenshotTest (L28 REV-90) saute 135 tests non déclarés. Ligne KNOWN_SKIPS ajoutée par le chef (déclaration seule), intégration refusionnée : mo2 5409aac5a relancé.

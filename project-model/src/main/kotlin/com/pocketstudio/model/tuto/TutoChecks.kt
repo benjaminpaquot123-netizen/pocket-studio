@@ -170,7 +170,12 @@ class TutoTarget private constructor(base: StarterWizard.Style) {
     /** [course]'s line of [role] over [c] (made long enough for one phrase), null when it has none. */
     private fun lineClip(course: TutoCourse, role: String, c: NoteClip): NoteClip? {
         val line = course.lines[role] ?: return null
-        val phrase = parseLine(line, c.notes.firstOrNull()?.velocity ?: 0.85f)
+        // Its notes as strong as the assistant's on average (LOT-AUDIT-1-3: its first note, an accent, made a
+        // whole bass line at full strength, 3 dB over the assistant's, and the Drop's mids sank under it).
+        // The line's own soft notes (« 0.6 ») stay clearly softer than its others (Tour9TutoSoftNotesTest).
+        val average = c.notes.map { it.velocity }.average().takeIf { !it.isNaN() }?.toFloat() ?: 0.85f
+        val soft = entries(line).mapNotNull { it.velocity }.filter { it < 1f }.maxOrNull()
+        val phrase = parseLine(line, if (soft == null) average else maxOf(average, minOf(1f, soft + 0.25f)))
         val steps = phraseSteps(course, role, phrase)
         val clip = if (c.steps < steps) c.withSteps(steps) else c
         return fitted(clip, phrase, steps, if (role in course.follow) chordDegrees else null, harmony, floorOf(role))
@@ -919,9 +924,11 @@ object TutoChecks {
         val top = wanted.maxOfOrNull { it.velocity } ?: return true
         val (soft, loud) = wanted.partition { it.velocity <= top - NOTE_NUANCE }
         if (soft.isEmpty() || loud.isEmpty()) return true
-        val played = mine.groupBy { it.pitch to it.start }.mapValues { (_, same) -> same.maxOf { it.velocity } }
-        val loudest = loud.mapNotNull { played[it.pitch to it.start] }.maxOrNull() ?: return false
-        return soft.all { w -> played[w.pitch to w.start]?.let { it <= loudest - NOTE_SOFTER } ?: false }
+        // L33, REV-275: notes stacked on one place: a soft place reads its softest (the one set in « Force »), a loud
+        // place its loudest; a loud copy no longer hides the soft note.
+        val same = mine.groupBy { it.pitch to it.start }
+        val loudest = loud.mapNotNull { w -> same[w.pitch to w.start]?.maxOf { it.velocity } }.maxOrNull() ?: return false
+        return soft.all { w -> same[w.pitch to w.start]?.minOf { it.velocity }?.let { it <= loudest - NOTE_SOFTER } ?: false }
     }
 
     /** The notes [mine] hold every one of [wanted] (its pitch, its start): the dotted notes all written. */
@@ -1304,7 +1311,33 @@ object TutoChecks {
         val bass = trackFor(p, "bass") ?: return null
         val notes = p.track(bass).notes.takeIf { it.notes.isNotEmpty() } ?: return null
         val (q, id) = p.instrumentTracks.firstOrNull { it.id != bass && roleOf(p, it.id) == "sub" }?.let { p to it.id } ?: partTrack(p, "sub", target) ?: return null
-        return q.withTrack(q.track(id).copy(name = "Sub", notes = q.track(id).notes.withSteps(notes.steps).copy(notes = subOf(notes.notes))))
+        val made = q.withTrack(q.track(id).copy(name = "Sub", notes = q.track(id).notes.withSteps(notes.steps).copy(notes = subOf(notes.notes))))
+        return withBassLowCut(made, bass)
+    }
+
+    /** The « Coupe-bas » of the EQ paramétrique the tuto puts on the Basse over its Sub: about 100 Hz (20 Hz x 25^v). */
+    internal const val SUB_LOW_CUT = 0.5f
+
+    /**
+     * L33 (REV-198): the Basse over the Sub loses its own lows, as the assistant does, so that the two never pile up:
+     * the low cut of an EQ paramétrique (not a filter, which a curve step would sweep), in a free slot that leaves
+     * one for the Pompe, or the strip's own EQ paramétrique when it has no low cut; [p] unchanged otherwise.
+     */
+    private fun withBassLowCut(p: Project, bass: Int): Project {
+        val ch = InstrumentTrack.mixerChannel(bass)
+        val inserts = p.mixer.channels.getOrNull(ch)?.inserts ?: return p
+        val eq = inserts.indexOfFirst { it.effect == EffectType.PARAM_EQ }
+        val edited = when {
+            eq >= 0 -> inserts[eq].takeIf { it.params.getOrElse(3) { 0f } < 0.01f }?.let { i ->
+                inserts.toMutableList().also { it[eq] = i.copy(params = i.params.toMutableList().also { l -> while (l.size < 4) l += 0f; l[3] = SUB_LOW_CUT }) }
+            }
+            inserts.count { it.effect == EffectType.NONE } >= 2 -> inserts.toMutableList().also {
+                it[inserts.indexOfFirst { i -> i.effect == EffectType.NONE }] =
+                    Insert(EffectType.PARAM_EQ.ordinal, EffectType.PARAM_EQ.defaults.toMutableList().also { l -> l[3] = SUB_LOW_CUT })
+            }
+            else -> null
+        } ?: return p
+        return withChannels(p, listOf(ch)) { it.copy(inserts = edited) }
     }
 
     /**
@@ -1601,8 +1634,17 @@ object TutoChecks {
         else {
             val id = trackFor(p, role) ?: (if (step.target.isEmpty()) trackFor(p, "lead") else null) ?: return null
             val ch = InstrumentTrack.mixerChannel(id)
-            val withFilter = p.mixer.channels.getOrNull(ch)?.inserts?.indexOfFirst { it.effect == EffectType.FILTER }?.takeIf { it >= 0 }?.let { p to it }
-                ?: withInsert(p, ch, Insert(EffectType.FILTER.ordinal, listOf(1f, 0.25f, 0f, 1f)))?.let { q -> q to q.mixer.channels[ch].inserts.indexOfFirst { it.effect == EffectType.FILTER } }
+            val filter = Insert(EffectType.FILTER.ordinal, listOf(1f, 0.25f, 0f, 1f))
+            val inserts = p.mixer.channels.getOrNull(ch)?.inserts.orEmpty()
+            // L33, REV-262: a loop step over my song curve on the strip's filter: a lane holds one kind of curve, so
+            // the loop goes on a filter of its own (the one free slot), my song curve kept.
+            fun songDrawn(slot: Int) = p.automation.any { l -> l.target == AutoTarget(AutoTarget.INSERT_PARAM, ch, slot, 0) && l.mode == AutomationLane.SONG && drawn(l) }
+            val filters = inserts.indices.filter { inserts[it].effect == EffectType.FILTER }
+            val free = inserts.indexOfFirst { it.effect == EffectType.NONE }
+            val withFilter = (if (shape == LOOP_SHAPE) filters.firstOrNull { !songDrawn(it) } else filters.firstOrNull())?.let { p to it }
+                ?: (if (shape == LOOP_SHAPE && filters.isNotEmpty() && free >= 0) withChannels(p, listOf(ch)) { c -> c.copy(inserts = c.inserts.toMutableList().also { l -> l[free] = filter }) }?.let { it to free } else null)
+                ?: filters.firstOrNull()?.let { p to it }
+                ?: withInsert(p, ch, filter)?.let { q -> q to q.mixer.channels[ch].inserts.indexOfFirst { it.effect == EffectType.FILTER } }
                 ?: return null
             withFilter.first to AutoTarget(AutoTarget.INSERT_PARAM, ch, withFilter.second, 0)
         }
@@ -1610,6 +1652,7 @@ object TutoChecks {
         var q = p0
         val mine = q.automation.firstOrNull { it.target == t }
         if (mine == null && q.automation.size >= AutomationLane.MAX_LANES) {
+            // Only an empty lane makes room: a drawn curve of mine is never removed (fresh review of L33).
             val free = q.automation.indexOfFirst { !drawn(it) }.takeIf { it >= 0 } ?: return null
             q = q.copy(automation = q.automation.filterIndexed { i, _ -> i != free })
         }

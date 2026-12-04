@@ -7,6 +7,7 @@ namespace ps {
 
 void Mixer::prepare(int sampleRate) {
     const auto rate = static_cast<float>(sampleRate);
+    quietFrames_ = 2 * sampleRate;  // 2 s at any rate
     for (auto& s : strips_) {
         s.gainL.configure(rate, 15.0f);
         s.gainR.configure(rate, 15.0f);
@@ -187,6 +188,7 @@ void Mixer::swapNow(int ch, int slot, int type, bool fadeIn) {
     auto& sw = swaps_[static_cast<size_t>(ch)][static_cast<size_t>(slot)];
     const bool on = sw.type >= 0 ? sw.gateOn : true;
     s.setType(type);
+    wake(ch, slot);
     // Another effect in the slot plays in every scene until a SetInsertOn says otherwise (the
     // gate of the one before must not keep it silent); put in while the strip sounds, it glides in.
     auto& g = gates_[static_cast<size_t>(ch)][static_cast<size_t>(slot)];
@@ -225,6 +227,7 @@ void Mixer::setInsertParam(int ch, int slot, int param, float v) {
         return;
     }
     inserts_[static_cast<size_t>(ch)][static_cast<size_t>(slot)].setParam(param, v);
+    wake(ch, slot);
 }
 
 void Mixer::setInsertOn(int ch, int slot, bool on) {
@@ -248,7 +251,30 @@ void Mixer::applyGate(int ch, int slot, bool on) {
     // Back from silence: no tail or LFO left from the scene it last played in.
     if (on && !g.on && g.mix <= 0.0f) inserts_[static_cast<size_t>(ch)][static_cast<size_t>(slot)].reset();
     g.on = on;
+    wake(ch, slot);
 }
+
+namespace {
+// The effects that keep no time of their own (no LFO, beat, delay line or noise of their own): left
+// alone on silence long enough, they hold nothing but silence, and they pick up again from where
+// they were as they would have.
+bool settlesInSilence(int type) {
+    switch (type) {
+        case InsertSlot::Eq:
+        case InsertSlot::Comp:
+        case InsertSlot::Saturation:
+        case InsertSlot::GateFx:
+        case InsertSlot::ParamEqFx:
+        case InsertSlot::DistortionFx:
+        case InsertSlot::OttFx:
+        case InsertSlot::ClipperFx:
+        case InsertSlot::BassExciterFx:
+            return true;
+        default:
+            return false;
+    }
+}
+}  // namespace
 
 void Mixer::processInserts(int ch, float* l, float* r, int n) {
     auto& strip = inserts_[static_cast<size_t>(ch)];
@@ -259,16 +285,25 @@ void Mixer::processInserts(int ch, float* l, float* r, int n) {
         auto& g = gates[k];
         auto& sw = swaps[k];
         const bool swapping = sw.type >= 0 || sw.fade < 1.0f;
+        auto& quiet = quiet_[static_cast<size_t>(ch)][k];
         if (!swapping && g.on && g.mix >= 1.0f) {
+            const bool silentIn = blockPeak(l, r, n) == 0.0f;
+            if (silentIn && quiet >= quietFrames_ && settlesInSilence(slot.type())) {
+                meterReduction(ch, k, slot);
+                continue;  // silence in, silence out: l and r stay silent
+            }
             slot.setKey(chunkKey_);
             slot.process(l, r, n);
+            quiet = silentIn && blockPeak(l, r, n) < kQuietPeak ? std::min(quiet + n, quietFrames_) : 0;
             meterReduction(ch, k, slot);
             continue;
         }
+        quiet = 0;
         if (!g.on && g.mix <= 0.0f) {
             // Not in this scene: the sound goes through untouched (an effect waiting goes in now).
             if (sw.type >= 0) swapNow(ch, static_cast<int>(k), sw.type, true);
             sw.fade = 1.0f;
+            slot.missBeats(n);  // REV-71: its beats are not kept for when it plays again
             continue;
         }
         // Gliding in or out (a scene's « Joue dans », an effect swapped): the dry sound and the
@@ -606,6 +641,9 @@ void Mixer::processChunk(const float* const* channels, const float* const* right
         if (!channels[ch]) {  // an unused track or pad
             stripLevel_[static_cast<size_t>(ch)] = 0.0f;
             finishSwaps(ch);  // not heard: an effect waiting goes in now
+            // REV-71: a beat given for this block is not left waiting to fire in a later one.
+            for (auto& slot : inserts_[static_cast<size_t>(ch)]) slot.missBeats(n);
+            chops_[static_cast<size_t>(ch)].missBeat(n);
             continue;
         }
         const float* inL = channels[ch] + offset;

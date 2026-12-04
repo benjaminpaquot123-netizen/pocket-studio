@@ -122,7 +122,10 @@ object StarterWizard {
      * Format v2 (f): a loop of a pack ([sound] a file of [pack]) on an audio track, [bars] long, stretched to the tempo,
      * at [db] (null: [LOOP_DB]; a break loop sits lower, under its kick).
      */
-    data class LoopSpec(val pack: String, val sound: String, val bars: Int = 1, val db: Float? = null)
+    data class LoopSpec(val pack: String, val sound: String, val bars: Int = 1, val db: Float? = null) {
+        // The recipe script's bounds (recipes_to_kotlin.py): a level out of them cannot enter the app.
+        init { require(db == null || db in -24f..0f) { "loop db -24..0, got $db" } }
+    }
 
     /**
      * Format v2 (h): [pump] the parts ducked by the kick ("808", "chords"); [glueBlend] the drum bus's compressor

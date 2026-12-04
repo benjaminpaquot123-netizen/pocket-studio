@@ -208,6 +208,17 @@ class RecipeFormatV2Test {
     }
 
     @Test
+    fun theLoopLevelIsReadAndBounded() {
+        // Lot L16 (EC-40): the converter reads a loop's "db" and refuses one out of -24..0 dB.
+        val t = trap()
+        val text = accepted(t.with("loop" to json("""{"sound": "trap:loop_bells", "bars": 4, "db": -10}""")))
+        assertTrue(text, "loop = StarterWizard.LoopSpec(\"trap\", \"loop_bells\", bars = 4, db = -10.0f)," in text)
+        for (db in listOf("3", "-30", "\"-6\"", "true")) {
+            refused(t.with("loop" to json("""{"sound": "trap:loop_bells", "bars": 4, "db": $db}""")), "loop db $db")
+        }
+    }
+
+    @Test
     fun doubleTextureLoopVocalMixAndBodyAreRead() {
         val t = trap()
         val chords = t["chords"]!!.jsonObject

@@ -269,6 +269,22 @@ open class ScenariosVraisEcransTest {
         assertTrue(Scenarios.liste(Scenarios.COMPLET).first { it.id == "changer_partie_10" }.maxMs <= 180_000)
     }
 
+    /**
+     * Lot L17 (CI 946, tablet; before 791 to 910): the other project's row was below the fold of « Mes projets » (a lazy
+     * list draws only the rows on screen), and the scenario looked only at the rows drawn. Here the screen is short.
+     */
+    @Test
+    @Config(qualifiers = "w891dp-h411dp")
+    fun theOtherProjectIsFoundWhenItsRowIsBelowTheFold() {
+        h.start()
+        val v = Vrai()
+        val first = v.projet()
+        ProjectOpening.projectStore(h.app).save("autre_robot", h.vm.project.value.copy(name = "Autre"))
+        val text = jouer(v, "quitter_en_jouant", courtMs = 500)
+        assertTrue(text, text.contains("rouvert") && !text.startsWith("non mesuré"))
+        assertTrue(v.touched.toString(), "project_autre_robot" in v.touched && "project_${first.id}" in v.touched)
+    }
+
     /** Chef 2c: Mes projets while the song plays, another project opened, then the first one again: intact, silent after ■. */
     @Test
     fun theSongIsLeftWhilePlayingForAnotherProjectThenComesBackIntact() {

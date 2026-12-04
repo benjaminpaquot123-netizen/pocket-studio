@@ -310,7 +310,7 @@
    "target": "bass",
    "kind": "decide",
    "simple": true,
-   "title": "La 808 : la basse qui suit le kick",
+   "title": "La basse : son et motif",
    "why": "Une basse ronde et grave, entre les coups de grosse caisse, qui se baisse à chaque coup (l'effet « pompe ») ; à la fin de la deuxième mesure elle monte d'une note pour relancer.",
    "simpleTitle": "La basse",
    "simpleWhy": "Le son grave qui fait bouger le corps, sur les notes des accords.",
@@ -364,7 +364,7 @@
      }
     }
    ],
-   "lexicon": "808"
+   "lexicon": "bass"
   },
   {
    "id": "sound.pad",
@@ -1679,7 +1679,7 @@
      }
     }
    ],
-   "lexicon": "808"
+   "lexicon": "bass"
   },
   {
    "id": "mix.reference",

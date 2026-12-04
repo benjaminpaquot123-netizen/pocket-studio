@@ -616,14 +616,14 @@
    "pattern": "....O-......5-......O-......3-..",
    "arp_rate": 24,
    "octave": 4,
-   "sound": "Lead acide"
+   "sound": "Lead trance"
   },
   "acid": {
    "use": true,
    "pattern": "RRORROR2RROR3RO7RRORROR2RO5O3O2O",
    "accents": "..x..x....x...x...x..x...x...x.x",
    "slides": ".x.......x...x...x....x.......xx",
-   "sound": "Hurleur",
+   "sound": "Carré saturé",
    "knobs": {
     "cutoff": 0.4,
     "resonance": 0.8,

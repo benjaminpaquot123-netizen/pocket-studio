@@ -759,7 +759,9 @@ private fun TimelineTools(
     val density = LocalDensity.current
     BoxWithConstraints(modifier) {
         val words = with(density) {
-            listOf(followLabel, loopLabel).sumOf { measurer.measure(it, style, maxLines = 1).size.width.toDp().value.toDouble() + 44.0 }
+            // The loop's longest form counts, so a touch on « Boucle » never flips the line to icons under the finger.
+            val longestLoop = tr("Boucle %1\$d–%2\$d", p.song.size.coerceAtLeast(1), p.song.size.coerceAtLeast(1))
+            listOf(followLabel, longestLoop).sumOf { measurer.measure(it, style, maxLines = 1).size.width.toDp().value.toDouble() + 44.0 }
         }
         val icons = 48.0 * (1 + (if (ui.lanes.isNotEmpty()) 1 else 0) + (if (openHelp != null) 1 else 0))
         val gaps = 4.0 * (1 + (if (ui.lanes.isNotEmpty()) 1 else 0) + (if (openHelp != null) 1 else 0) + 1)

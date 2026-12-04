@@ -92,6 +92,13 @@ void testKitVersionKeepsKickSettings() {
                 double(afterVersion), double(afterOther));
     CHECK(std::fabs(afterVersion - 80.0f) < 0.01f);
     CHECK(std::fabs(afterOther - 80.0f) < 0.01f);
+    // The next project: the app sets every pad to the kit's voice first; the old tune goes.
+    engine.post({ps::CommandType::SetKitVersion, 3.0f});
+    engine.post({ps::CommandType::SetPadVoice, float(ps::DrumKit::KitVoice), ps::DrumKit::Kick});
+    render(engine, 256, 256);
+    const float nextProject = engine.drums().voiceParam(ps::DrumKit::Kick, ps::DrumKit::Tune);
+    std::printf("  next project's kick tune %.1f\n", double(nextProject));
+    CHECK(std::fabs(nextProject - 80.0f) > 0.5f);
 }
 }  // namespace l12
 

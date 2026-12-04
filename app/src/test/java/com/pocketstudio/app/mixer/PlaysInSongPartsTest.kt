@@ -58,9 +58,32 @@ class PlaysInSongPartsTest {
         compose.onNodeWithTag("fx_scene_0_0_0").assertExists()
         compose.onNodeWithTag("fx_scene_0_0_2").assertExists()
         compose.onAllNodesWithTag("fx_scene_0_0_1").assertCountEquals(0)
-        // Picking one of the two parts keeps the effect to it.
+        // Picking one of the two parts keeps the effect to it, among the song's parts (LOT-COMPO-SORTIE-5: B,
+        // out of the song, keeps it too, so playing B alone live still has the effect).
         compose.onNodeWithTag("fx_scene_0_0_2").performClick()
-        assertEquals(setOf(2), picked)
+        assertEquals(setOf(1, 2), picked)
+    }
+
+    /** LOT-COMPO-SORTIE-5 « "Joue dans" visible même sur un morceau d'une partie ». */
+    @Test
+    fun aOnePartSongShowsAnEffectKeptToThatPart() {
+        val onePart = threeParts.copy(song = listOf(SongPart(scene = 0)))
+        val inserts = Mixer.sanitizeInserts(listOf(Insert.of(EffectType.DISTORTION).copy(scenes = setOf(0))))
+        val actions = MixerActions(scenes = MutableStateFlow(playsInLabels(onePart)))
+        compose.setContent { PocketStudioTheme { InsertChain(0, inserts, actions) } }
+        compose.onNodeWithTag("fx_scenes_0_0").assertExists()
+        compose.onNodeWithTag("fx_scene_0_0_all").performClick()
+    }
+
+    /** LOT-COMPO-SORTIE-5 « effet audible hors morceau »: a part played alone live, out of the song, keeps the effect. */
+    @Test
+    fun anEffectKeptToSongPartsStillPlaysInThePartsOutOfTheSong() {
+        val inserts = Mixer.sanitizeInserts(listOf(Insert.of(EffectType.DISTORTION)))
+        var picked: Set<Int>? = setOf(-1)
+        val actions = MixerActions(scenes = MutableStateFlow(playsInLabels(threeParts)), setInsertScenes = { _, _, s -> picked = s })
+        compose.setContent { PocketStudioTheme { InsertChain(0, inserts, actions) } }
+        compose.onNodeWithTag("fx_scene_0_0_0").performClick()
+        assertEquals("B is out of the song: the effect still plays there", setOf(0, 1), picked)
     }
 
     @Test

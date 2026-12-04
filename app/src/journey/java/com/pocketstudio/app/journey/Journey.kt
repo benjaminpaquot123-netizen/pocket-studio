@@ -202,6 +202,12 @@ class Journey(private val driver: JourneyDriver, private val log: (String) -> Un
             // The switch's crossfade: a touch during it can land on the view that leaves.
             awaitGone("timeline_screen")
         }
+        // The list drawn first (rows or folded parts), so a row not yet there is never taken for a folded piece.
+        val end = System.currentTimeMillis() + 15_000
+        while (tagsMatching(Regex("part_menu_\\d+|song_section_open_\\d+")).isEmpty()) {
+            check(System.currentTimeMillis() < end) { "no part row on Parties after 15000 ms" }
+            idle(50)
+        }
         // C4: a piece of a folded part (« Drop 2 » after « Drop ») has its ⋮ once its part's row is opened.
         if (!exists("part_menu_$part")) (part downTo 0).firstOrNull { exists("song_section_open_$it") }?.let { tap("song_section_open_$it") }
         tap("part_menu_$part")

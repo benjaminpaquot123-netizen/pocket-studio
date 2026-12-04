@@ -21,3 +21,4 @@ Base : eq/paquet-cm 57d3f4aa2 (lot COMPO-MODELE + intégration). Branche eq/fix-
 - D4: Journey.openPartSheet opens the folded section row first when the piece's ⋮ is hidden; proven by HumanLucasBugsTest#theJourneyOpensTheSheetOfAPieceOfAFoldedPart.
 - Screenshots: only nav/guide_spot.png re-recorded (the screen D2 touches). Other baselines (remix_*, tour9_l6_*, guide_*) already differ on the base 57d3f4aa (paquet-cm's C4-C6, CI only compares): left to the paquet.
 - Out of list, noted: « Replier Déplié » spoken label of fold_Le morceau (Components.kt, pre-existing).
+- Review: openPartSheet waits for Parties' first row before looking for the piece's ⋮ (a list not yet drawn is never taken for a folded piece).

@@ -18,6 +18,7 @@
   "Dans le Live, REC enregistre tout ce que tu joues (cases, pads, effets, notes). À l'arrêt, ta prise devient ton morceau : une nouvelle version, ou ajoutée à la suite. « Annuler » la retire d'un coup ; l'ancien morceau reste dans « Versions ».": "Live では REC で演奏したすべて（マス、パッド、エフェクト、ノート）を録音します。止めると、テイクが曲になります：新しいバージョンにするか、後ろに追加するか。「キャンセル」で一度に取り消せ、前の曲は「バージョン」に残ります。",
   "dès %s": "%s から",
   "Frappe forte : un autre son. Le son du pad garde les coups doux.": "強く叩くと別の音。弱い打撃はパッド本来の音のまま。",
+  "Pad calé au tempo : ses couches ne jouent pas. Remets-le à sa vitesse pour les entendre.": "パッドはテンポに合わせてあります：レイヤーは鳴りません。聴くには元の速さに戻してください。",
   "format audio illisible": "読み取れない音声形式",
   "Pages et packs": "ページとパック",
   "Garde le doigt sur un effet : il joue tant que tu appuies, puis tout revient. Filtre et Roulement : monte le doigt pour régler le son ou la vitesse des coups. Avec « Plus » : Montée (un souffle qui monte), Chute (la musique freine), Bégaie (le son se hache).": "エフェクトに指を置いたままにすると、押している間だけかかり、離すと元に戻ります。フィルターとロール：指を上にずらすと音や連打の速さを調整できます。「その他」では：ビルドアップ（上がっていくノイズ）、ドロップ（音楽が減速）、スタッター（音が細かく刻まれる）。",

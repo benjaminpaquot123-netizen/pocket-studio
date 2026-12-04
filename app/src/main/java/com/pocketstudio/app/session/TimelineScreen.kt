@@ -1322,7 +1322,7 @@ private fun TimelineRuler(
             LaunchedEffect(Unit) { sheetFor = null }
         } else {
             PartSheet(
-                sheet, onIntent = { actions.partIntent(i, it) }, close = { sheetFor = null },
+                sheet, onIntent = { val next = it.sheetIndexAfter(p, i); actions.partIntent(i, it); sheetFor = if (it == PartIntent.EditAll) null else next }, close = { sheetFor = null },
                 more = timelinePartMore(p, i, actions) { renaming = p.song.getOrNull(i)?.scene },
                 project = p,
             )
@@ -1459,7 +1459,7 @@ private fun TimelineGrid(
                     val cl = left + gap
                     val cw = (right - left - 2 * gap).coerceAtLeast(1f)
                     val color = trackColors[row.key] ?: row.color
-                    if (!part.plays(row.key)) {
+                    if (!part.shows(row.key)) {
                         // Silent here: a dashed outline, the empty slot it would fill.
                         drawRoundRect(color.copy(alpha = 0.05f), Offset(cl, top), Size(cw, h), radius)
                         drawRoundRect(color.copy(alpha = 0.32f), Offset(cl, top), Size(cw, h), radius, style = dashed)
@@ -1596,7 +1596,7 @@ private fun TimelineGrid(
                     val r = CLIP_RADIUS.toPx()
                     lines.forEachIndexed { li, line ->
                         val row = line.row ?: return@forEachIndexed
-                        if (!part.plays(row.key)) return@forEachIndexed
+                        if (!part.shows(row.key)) return@forEachIndexed
                         val color = trackColors[row.key] ?: row.color
                         val top = lineTops[li] + padV
                         val h = lineHeights[li] - 2 * padV
@@ -1812,7 +1812,7 @@ private fun ClipMenuAt(m: ClipMenu, ui: TimelineUi, actions: TimelineActions, cl
         )
     }
     if (sheet && sheetUi != null) {
-        PartSheet(sheetUi, onIntent = { actions.partIntent(m.part, it) }, close = close, project = p)
+        PartSheet(sheetUi, onIntent = { actions.partIntent(m.part, it); if (it == PartIntent.EditAll) close() }, close = close, project = p)
     }
     if (inserting) {
         TimelineScenePicker(

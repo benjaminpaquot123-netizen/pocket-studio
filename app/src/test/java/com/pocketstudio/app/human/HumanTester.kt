@@ -1106,7 +1106,7 @@ abstract class HumanTester(private val seat: String) {
     internal fun reachTag(tag: String): Pair<Float, Float>? {
         // Tour 8, banc9 (point j): « Mes projets » still loading shows its wheel, not its rows (as Coquille2SeatTest waits).
         val waits = waitWhileListLoads(tag)
-        if (centerOf(tag) == null && centerOf("projects_loading") != null) benchJournal?.appendText(BenchFlags.flag(turnNow, "reach.loading", "« $tag » après le chargement", "projects_loading encore là", waits * 500L, routeNow()) + "\n")
+        if (centerOf(tag) == null && centerOf("projects_loading") != null) listStillLoading(tag, waits)
         val first = centerOf(tag) ?: return null
         if (tag.startsWith("vue_")) return first
         // PLAN-RESTE R.6 (re-reads of banc-r1): an element the screen shows whole is touched where it is, as a finger does.
@@ -1119,7 +1119,7 @@ abstract class HumanTester(private val seat: String) {
             generateSequence(taggedNodes(tag).fetchSemanticsNodes().first().parent) { it.parent }
                 .any { it.config.contains(androidx.compose.ui.semantics.SemanticsActions.ScrollBy) }
         }.getOrDefault(false)
-        if (!scrolls) return first
+        if (!scrolls) return touchedBlind(tag, first)
         if (runCatching { taggedNodes(tag)[0].performScrollTo() }.isSuccess) play("attends 0.5")
         repeat(8) {
             val at = centerOf(tag) ?: return null
@@ -1134,13 +1134,24 @@ abstract class HumanTester(private val seat: String) {
         return aim(tag) ?: centerOf(tag)
     }
 
+    /** REV-266: what the bench said it skipped or guessed, journal or not (read by its own tests). */
+    internal val benchSaid = mutableListOf<String>()
+
+    /** REV-266 (red stub): a target cut by an edge in no scrolling list, touched at its middle. */
+    internal fun touchedBlind(tag: String, at: Pair<Float, Float>): Pair<Float, Float> = at
+
+    /** REV-266 (red stub): « Mes projets » still loading after the wait. */
+    internal fun listStillLoading(tag: String, waits: Int) {
+        benchJournal?.appendText(BenchFlags.flag(turnNow, "reach.loading", "« $tag » après le chargement", "projects_loading encore là", waits * 500L, routeNow()) + "\n")
+    }
+
     private fun inMiddle(at: Pair<Float, Float>) = at.second in 0.2f * screenHeight..0.8f * screenHeight
 
     /**
      * The middle of what is drawn of the node tagged [tag] (see [SeatOptions.drawnAim]), or null when that part is too small
      * for a finger. Tour 8, banc9 (point c): a shape the bench cannot read is said in the seat's journal, not taken as drawn.
      */
-    private fun aim(tag: String): Pair<Float, Float>? = runCatching {
+    internal fun aim(tag: String): Pair<Float, Float>? = runCatching {
         val n = taggedNodes(tag).fetchSemanticsNodes().first()
         val m = app.resources.displayMetrics
         val p = BenchWindows.drawnPosition(n, m)
@@ -1644,7 +1655,7 @@ abstract class HumanTester(private val seat: String) {
     /** For the bench's own tests (PLAN-RESTE 5.10): runs at the start of each gesture, to provoke an exception there. */
     internal var beforeGesture: ((String) -> Unit)? = null
 
-    private fun play(cmd: String) {
+    internal fun play(cmd: String) {
         beforeGesture?.invoke(cmd)
         followTextDialogs()
         // PLAN-RESTE 5.3 (control 4): a gesture made in (or closing) a window with a text field is timed in real seconds.

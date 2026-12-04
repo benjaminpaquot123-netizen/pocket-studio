@@ -152,7 +152,8 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
                         app, load = { id -> store.load(id) }, folder = { id -> store.folder(id) },
                         journaled = { id -> com.pocketstudio.app.rhythm.LiveTakeJournals.of(app).file(id).exists() },
                     )?.let { id ->
-                        runCatching { catalog.deleteForever(catalog.delete(id)) }.onSuccess { AppLog.add("Premier projet inutilisé effacé") }
+                        // REV-229 (m1): to the trash, never gone for good at once (a comparison wrong one day leaves a way back).
+                        runCatching { catalog.delete(id) }.onSuccess { AppLog.add("Premier projet inutilisé mis à la corbeille") }
                         forgetGoneJournals()
                     }
                 }
@@ -182,7 +183,7 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
             project.name.isBlank() || project.name == Project().name -> project.copy(name = catalog.nextName(ignoring = replacing))
             else -> project
         }
-        val id = catalog.create(named.asNewProject())
+        val id = catalog.create(named.started(ownDrums = project.name == REMIX || project.guide.start.isNotEmpty()))
         ProjectModes.set(getApplication(), id, simple)
         refreshNow()
         withContext(Dispatchers.Main) { then(id) }
@@ -204,7 +205,7 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
             project.name.isBlank() -> project.copy(name = catalog.nextName())
             else -> project.copy(name = catalog.freeName(project.name))
         }
-        val id = catalog.create(named.asNewProject()) { dir ->
+        val id = catalog.create(named.started(ownDrums = true)) { dir ->
             dir.mkdirs()
             sounds.forEach { (name, pcm) -> com.pocketstudio.app.audio.FloatWav.write(java.io.File(dir, name), pcm) }
         }
@@ -279,7 +280,18 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Blank and never edited, without a Live take in progress (its journal lives outside the project). */
     private fun untouched(id: String): Boolean =
-        catalog.isUntouched(id) && !com.pocketstudio.app.rhythm.LiveTakeJournals.of(getApplication()).file(id).exists()
+        (catalog.isUntouched(id) || blankBeforeTheNewKick(id)) && !com.pocketstudio.app.rhythm.LiveTakeJournals.of(getApplication()).file(id).exists()
+
+    /**
+     * LOT-KICK-CORRIGE-4: a blank song saved before the new kick (its master leveled, nothing else: no kick voice, no
+     * music bus) is blank too, so thrown away rather than trashed.
+     */
+    private fun blankBeforeTheNewKick(id: String): Boolean {
+        val p = runCatching { catalog.store.load(id) }.getOrNull() ?: return false
+        val old = Project(name = "").started(ownDrums = true).sanitized()
+        if (p.copy(name = "") != old) return false
+        return java.io.File(catalog.store.folder(id), com.pocketstudio.model.ProjectCatalog.SAMPLES).let { !it.exists() || it.list().isNullOrEmpty() }
+    }
 
     /** A line under the buttons of « Mes projets ». */
     fun say(message: String, ok: Boolean = false) {
@@ -431,6 +443,20 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
     private companion object {
         /** How long a deletion waits for the last saves of a screen that closed. */
         const val CLOSING_WAIT_MS = 10_000L
+
+        /** The name a Remix's own project is made under (« Extraire la voix », « Remixer une chanson »). */
+        const val REMIX = "Remix"
+
+        /**
+         * [this] as a new project starts. LOT-KICK-CORRIGE-2: a song that brings its own drums (the library's, « Fais-moi
+         * un morceau », a remix, a guide mission) only gets the new project's master level; the new kick and the room
+         * made for it ([asNewProject]) are for « Partir de zéro » and the starters.
+         */
+        fun Project.started(ownDrums: Boolean): Project = when {
+            !ownDrums -> asNewProject()
+            mixer.masterDb == 0f -> copy(mixer = mixer.copy(masterDb = com.pocketstudio.model.Mixer.NEW_PROJECT_DB))
+            else -> this
+        }
     }
 }
 
@@ -442,14 +468,22 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
  */
 object NewProjectName {
     @Volatile var suggested: String = "Mon projet 1"
-    private val asked = java.util.concurrent.atomic.AtomicReference<Pair<String, Long>?>(null)
+    private class Asked(val name: String, val until: Long)
+    private val asked = java.util.concurrent.atomic.AtomicReference<Asked?>(null)
     // The song is made right after the page asks (a minute is ample): a name asked for a creation that failed is not
     // carried to a later one.
     private const val KEEP_MS = 60_000L
 
-    fun ask(name: String?) {
-        asked.set(name?.trim()?.take(ProjectCatalog.MAX_NAME)?.ifBlank { null }?.let { it to System.currentTimeMillis() })
+    /** LOT-TUTO-ECRANS-3: « Fais-moi un morceau » makes its song after its own steps, longer than a minute. */
+    const val WIZARD_KEEP_MS = 15 * 60_000L
+
+    /** [keepMs]: how long the name waits for its song (a minute; the wizard's steps, [WIZARD_KEEP_MS]). */
+    fun ask(name: String?, keepMs: Long = KEEP_MS) {
+        asked.set(name?.trim()?.take(ProjectCatalog.MAX_NAME)?.ifBlank { null }?.let { Asked(it, System.currentTimeMillis() + keepMs) })
     }
 
-    fun take(): String? = asked.getAndSet(null)?.takeIf { System.currentTimeMillis() - it.second < KEEP_MS }?.first
+    fun take(): String? = takeAt(System.currentTimeMillis())
+
+    /** [take] as if it were [now] (tests). */
+    internal fun takeAt(now: Long): String? = asked.getAndSet(null)?.takeIf { now < it.until }?.name
 }

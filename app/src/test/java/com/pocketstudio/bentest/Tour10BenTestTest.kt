@@ -142,30 +142,34 @@ class Tour10BenTestTest {
 
     /**
      * BenStudio Test v18, MISC-23 (grey, « ni tab_Plus ni top_more à l'écran »): in Simple, « Plus » is the thumb bar's
-     * ⋮ (thumb_more) when ↶ sits at the thumb. The check opens it and reads the tiles: no Recette green, Recette red,
-     * never grey for a button it did not look for.
+     * ⋮ (thumb_more) when ↶ sits at the thumb. RV-MISC23 (the chef's call: G15 kept, Recette stays in Simple): the check
+     * reads that the page shows exactly Simple's entries, Recette included; a Pro entry or a missing one is red.
      */
     @Test
     fun misc23OpensSimplesPlusThroughTheThumbBarAndMeasures() {
         val c = Carnet(File(tmp.root, "c.tsv"))
         val simple = mutableSetOf("top_mode", "tab_Structure", "thumb_more", "thumb_play")
-        fun ecran(recette: Boolean) = Ecran(simple.toMutableSet()).also { e ->
+        val entrees = listOf("plus_back", "plus_leave", "plus_home", "plus_projects", "plus_voice", "plus_library", "plus_mine", "plus_remix", "tool_Aide", "tool_Reglages", "plus_mode", "plus_live", "plus_bug", "tool_Recette")
+        fun ecran(tuiles: List<String>) = Ecran(simple.toMutableSet()).also { e ->
             e.onClick = {
                 when (it) {
                     "mode_card_simple" -> e.tags += "tab_simple_Morceau"
                     "top_mode" -> e.tags += "mode_card_simple"
-                    "thumb_more" -> e.tags += listOf("plus", "plus_home", "tool_Aide") + (if (recette) listOf("tool_Recette") else emptyList())
+                    "thumb_more" -> e.tags += listOf("plus") + tuiles
                 }
             }
         }
         val id = "t10_fix_misc_23"
-        val ok = joueur(ecran(false), c).jouerRecette(id, recette(id))
+        val ok = joueur(ecran(entrees), c).jouerRecette(id, recette(id))
         assertTrue(ok, ok.startsWith("vérifié"))
         assertEquals(listOf(Feu.VERT), feux(c, id))
-        val e = ecran(true)
-        assertTrue(runCatching { joueur(e, c).jouerRecette("${id}_r", recette(id)) }.isFailure)
-        assertEquals(listOf(Feu.ROUGE), feux(c, "${id}_r"))
-        assertTrue(e.clics.toString(), "thumb_more" in e.clics)
+        // A Pro entry shown in Simple, or one of Simple's missing (Recette included), is red.
+        for ((n, tuiles) in listOf(entrees + "tool_Midi", entrees - "tool_Recette", entrees - "plus_voice").withIndex()) {
+            val e = ecran(tuiles)
+            assertTrue(runCatching { joueur(e, c).jouerRecette("${id}_r$n", recette(id)) }.isFailure)
+            assertEquals(listOf(Feu.ROUGE), feux(c, "${id}_r$n"))
+            assertTrue(e.clics.toString(), "thumb_more" in e.clics)
+        }
     }
 
     /**

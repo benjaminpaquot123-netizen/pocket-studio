@@ -1803,3 +1803,4 @@
 - 2026-12-04 : coût L03 CONSTRUCTION 5,26 $ (> 2 $) ; taille gardée. EC-42 (étiquettes git) attend un moyen de pousser des étiquettes (403 du proxy).
 - 2026-12-04 : coût TOUR 14 COMPO ACIDCORE 12,53 $ (> 2 $) : morceau de 3 min en mode Pro plus rapport ; les compos testeurs coûtent plus, gardées pour les tours de recherche seulement. Retour arrière : morceau de 90 s.
 - 2026-12-04 : coût L29 PROJETS 6,04 $ (> 2 $) ; taille gardée. 7 défauts bloqués hors fichiers → lot PROJETS-2 (app/audio/, app/library/, project-model) après L10.
+- 2026-12-04 : coût TOUR 14 TUTOS 44,53 $ (> 2 $, très au-dessus) : sièges IA de tous niveaux sur tous les tutos. Prochain tour tuto : robot complet + 3 sièges au plus, un chapitre ciblé chacun. Retour arrière : tour complet seulement sur demande de Benjamin.

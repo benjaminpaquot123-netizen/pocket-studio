@@ -50,7 +50,10 @@ object ExportRun {
     @Volatile
     private var cancel: (() -> Unit)? = null
 
-    /** When the export running now began (wall clock, ms); null when none runs. */
+    /**
+     * When the latest export began (wall clock, ms); null before any. Kept after it ends: its files
+     * are shared from the result window, so the private folder's cleanup spares them until the next export.
+     */
     @Volatile
     internal var startedAt: Long? = null
 
@@ -72,7 +75,6 @@ object ExportRun {
     fun end(message: String?) {
         ended = message
         cancel = null
-        startedAt = null
         _state.value = null
     }
 

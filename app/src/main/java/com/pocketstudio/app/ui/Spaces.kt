@@ -175,8 +175,9 @@ fun SpaceBar(entries: List<NavEntry>) = BoxWithConstraints {
     // no room left for a word there, so a narrower one of ours keeps the name (two lines, smaller, never under 11 sp seen).
     val narrow = perTab < 52.dp
     val light = rememberTabLight(entries, vertical = false)
-    // Never under 11 sp as seen at 100 %: with a bigger text size, a word may go down to that size on screen.
-    val minLabel = (11f / androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceAtLeast(1f)).sp
+    // Never under 11 sp as seen at 100 %: with a bigger text size, a word may go down to that size on screen. L17: the
+    // interface's own size (UiScaled leaves fontScale at 1) counts too, or « Structure » ended « Struct… » at 200 %.
+    val minLabel = (11f / (androidx.compose.ui.platform.LocalDensity.current.fontScale * com.pocketstudio.ui.LocalUiScale.current).coerceAtLeast(1f)).sp
     // L17, ECRANS-RESTES-3: one size for every name (DESIGN.md, principle 11): the largest at which all of them are whole.
     val itemWidth = (maxWidth - BAR_ITEM_GAP * (entries.size - 1).coerceAtLeast(0)) / entries.size.coerceAtLeast(1)
     val barStyle = when {

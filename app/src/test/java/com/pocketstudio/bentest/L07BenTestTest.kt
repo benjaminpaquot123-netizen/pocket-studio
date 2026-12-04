@@ -43,4 +43,17 @@ class L07BenTestTest {
         carnet.add(Carnet.NOTE, "", "après")
         assertEquals("", carnet.lines().last().step)
     }
+    /** V17-4: in a run in parts, a crash read during a test stays a crash (not a note, and not played again into a success). */
+    @Test
+    fun aCrashReadDuringATestInPartsStaysACrash() {
+        val carnet = Carnet(tmp.newFile("c.tsv"))
+        val played = mutableListOf<String>()
+        val steps = (1..3).map { i -> Etape("t$i", "Test $i", 1_000) { played += "t$i"; "ok" } }
+        carnet.add(Carnet.DEBUT, "t1")
+        Passage(carnet, steps, partie = 30, crashText = { "java.lang.IllegalStateException: boom" }).run()
+        val lines = carnet.lines()
+        assertEquals(1, lines.count { it.kind == Carnet.PLANTAGE && it.step == "t1" && "boom" in it.text })
+        assertEquals(listOf("t2", "t3"), played)
+        assertEquals("0 réussie, 0 ratée, 1 plantage", Rapport.bilan(lines, steps.take(1)).verdict())
+    }
 }

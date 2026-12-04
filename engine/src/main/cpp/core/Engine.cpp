@@ -144,6 +144,8 @@ void Engine::applyCommand(const Command& command) {
             break;
         case CommandType::SetTempo:
             sequencer_.setTempo(command.value);
+            // A loop refitted to this tempo may arrive in the same block: it is fitted to the new beat.
+            clips_.setBeatFrames(sequencer_.samplesPerStep() * Sequencer::kStepsPerBeat);
             break;
         case CommandType::SetKitVersion:
             if (std::isfinite(command.value)) drums_.setVersion(static_cast<int>(std::lround(command.value)));
@@ -1776,6 +1778,7 @@ void Engine::process(const float* input, int numInputFrames, int inputChannels,
     while (blockPeak > previous &&
            !peak_.compare_exchange_weak(previous, blockPeak, std::memory_order_acq_rel)) {
     }
+    for (size_t k = 0; k < voicesSeen_.size(); ++k) voicesSeen_[k].store(tracks_[k].synth.activeVoices(), std::memory_order_relaxed);
     callbacks_.fetch_add(1, std::memory_order_relaxed);
     frames_.fetch_add(static_cast<uint64_t>(numFrames), std::memory_order_relaxed);
     if (numFrames > 0 && sampleRate_ > 0) {

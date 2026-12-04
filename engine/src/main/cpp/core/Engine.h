@@ -436,6 +436,8 @@ public:
 
     // Producer side; callers must serialise (single producer).
     bool post(const Command& command) { return commands_.push(command); }
+    // REV-111: the commands a full queue refused since the engine was made (read by the producer).
+    uint32_t commandsDropped() const { return commands_.dropped(); }
     // How much of the queue one callback applies (0, the default: everything). The phone's stream
     // sets kLiveCommandBudget: a full resync (thousands of commands) is spread over a few callbacks
     // instead of making one of them miss its deadline; switching an effect type (a long one clears
@@ -579,7 +581,8 @@ public:
     // Number of metronome clicks triggered since startup (tests).
     Mixer& mixer() { return mixer_; }
     const DrumKit& drums() const { return drums_; }  // tests
-    int synthActiveVoices(int track = 0) const { return tracks_[static_cast<size_t>(track)].synth.activeVoices(); }
+    // REV-11: what the last callback left sounding, readable from any thread.
+    int synthActiveVoices(int track = 0) const { return voicesSeen_[static_cast<size_t>(track)].load(std::memory_order_relaxed); }
     int sampledActiveVoices(int track) const { return tracks_[static_cast<size_t>(track)].sampled.activeVoices(); }  // tests
     int multiActiveVoices(int track) const { return tracks_[static_cast<size_t>(track)].multi.activeVoices(); }  // tests
     int notesPending(int track = 0) const { return tracks_[static_cast<size_t>(track)].notes.pendingCount(); }  // tests
@@ -624,6 +627,7 @@ private:
     RoundTripMeter meter_;
 
     Sequencer sequencer_;
+    std::array<std::atomic<int>, kTracks> voicesSeen_{};  // synthActiveVoices(), set at each callback's end
     Metronome metronome_;
     DrumKit drums_;
     AcidTrack acid_;

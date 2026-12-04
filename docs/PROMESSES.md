@@ -72,3 +72,4 @@
 - [x] 2026-12-04 BenStudio Test v16 : d'abord tout ce qui doit être contrôlé (correctifs v15 + depuis), ensuite les scénarios jamais joués ; compilée en local et envoyée dès le lot BENTEST-V16 fini. Tenu le 2026-12-04 10 h 5x (compilée depuis a05a858e2, envoyée par fichier).
 - [x] 2026-12-04 BenStudio Test v17 : mise à jour par-dessus la v16 qui garde les tests déjà joués, bouton « Envoyer le rapport maintenant », parties de 30 tests, étape affichée juste, confirmation avant « Tout recommencer » ; compilée en local et envoyée dès le lot BENTEST-V17 fini.
 - [x] 2026-12-04 BenStudio Test v18 : le robot ne refait plus les erreurs du rapport v16 (contrôles sautés, pastille sous le doigt, robot perdu, plantages sans raison) et ne rejoue pas les tests déjà réussis ; compilée en local et envoyée dès le lot BENTEST-V18 fini.
+- [ ] 2026-12-04 · Corriger tout ce qui est connu, puis faire la BenStudio Test v19 · en cours (TRI-CONNUS + lots)

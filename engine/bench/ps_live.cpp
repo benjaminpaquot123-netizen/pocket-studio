@@ -58,6 +58,7 @@
 #include <time.h>
 #if defined(__GLIBC__)
 #include <malloc.h>  // pvalloc
+#include <unistd.h>  // sysconf
 #endif
 
 #include "Engine.h"
@@ -69,8 +70,9 @@
 // while g_inCallback is set: the real-time rule says none. Counted where every allocation goes
 // through on glibc: malloc, calloc, realloc, aligned_alloc, posix_memalign, memalign and free,
 // interposed here and handed to glibc's own (__libc_*). operator new and delete (plain, array,
-// sized, nothrow, aligned) come down to those in libstdc++. Not counted: valloc and pvalloc (never
-// used by the engine), and under AddressSanitizer (it owns the allocator) or without glibc.
+// sized, nothrow, aligned) come down to those in libstdc++. valloc and pvalloc too (REV-157: glibc's
+// own go round the interposed malloc). Not counted under AddressSanitizer (it owns the allocator)
+// or without glibc.
 static thread_local bool g_inCallback = false;
 static std::atomic<long> g_callbackNews{0}, g_callbackDeletes{0};
 #if !defined(__SANITIZE_ADDRESS__) && defined(__GLIBC__)
@@ -111,6 +113,15 @@ int posix_memalign(void** out, size_t alignment, size_t n) {
     if (!p && n) return 12;  // ENOMEM
     *out = p;
     return 0;
+}
+void* valloc(size_t n) {
+    countNew();
+    return __libc_memalign(static_cast<size_t>(sysconf(_SC_PAGESIZE)), n);
+}
+void* pvalloc(size_t n) {
+    countNew();
+    const size_t page = static_cast<size_t>(sysconf(_SC_PAGESIZE));
+    return __libc_memalign(page, n ? (n + page - 1) / page * page : page);
 }
 void free(void* p) {
     if (p && g_inCallback) g_callbackDeletes.fetch_add(1, std::memory_order_relaxed);

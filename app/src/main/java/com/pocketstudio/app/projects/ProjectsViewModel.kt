@@ -152,7 +152,8 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
                         app, load = { id -> store.load(id) }, folder = { id -> store.folder(id) },
                         journaled = { id -> com.pocketstudio.app.rhythm.LiveTakeJournals.of(app).file(id).exists() },
                     )?.let { id ->
-                        runCatching { catalog.deleteForever(catalog.delete(id)) }.onSuccess { AppLog.add("Premier projet inutilisé effacé") }
+                        // REV-229 (m1): to the trash, never gone for good at once (a comparison wrong one day leaves a way back).
+                        runCatching { catalog.delete(id) }.onSuccess { AppLog.add("Premier projet inutilisé mis à la corbeille") }
                         forgetGoneJournals()
                     }
                 }

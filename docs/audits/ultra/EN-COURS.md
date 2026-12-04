@@ -370,8 +370,8 @@ Pas avant : le rangement du tour 8 (branches de sièges, revue, PR vers `main`),
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-04 · paquet 9 : CI 937 verte ; juge 166 (avant ?) ; captures 8 périmées
-  - tête : 4e24a16e · paquet suivant : fermé tant que ce n'est pas vert
+- 2026-12-04 · paquet 9 : CI 939 verte ; juge 166 (avant ?) ; captures 6 périmées
+  - tête : b3305014 · paquet suivant : fermé tant que ce n'est pas vert
   - juge : pas de paquet d'avant dans scripts/bench/portail-paquets.tsv : comparaison sautée (docs/audits/ultra/portail/2026-11-25-tour-9-gr-styles2/selftest-chantier.txt)
-  - captures 8 périmées (travail « Build, unit tests, screenshots »)
+  - captures 6 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->

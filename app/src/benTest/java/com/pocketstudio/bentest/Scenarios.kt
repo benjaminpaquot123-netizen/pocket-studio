@@ -2365,7 +2365,7 @@ class Scenarios(
                         Feu.GRIS -> if (nonMesure != null) NON_MESURE else NON_CONCLUANT
                         Feu.ROUGE -> ECHOUE
                     },
-                    nonMesure ?: if (end?.kind == Carnet.PLANTAGE) "$PLANTAGE : " + end.text.ifBlank { PLANTAGE_SANS_CAUSE } else listOfNotNull(end?.text?.takeIf { it.isNotBlank() }, why.joinToString(", ").takeIf { it.isNotEmpty() && end?.kind == Carnet.REUSSI && feu != Feu.VERT }).joinToString(" ; "),
+                    nonMesure ?: if (end?.kind == Carnet.PLANTAGE) "$PLANTAGE : " + end.text.takeUnless { it.isBlank() || it == Reprise.APPLI_TUEE }.orEmpty().ifBlank { PLANTAGE_SANS_CAUSE } else listOfNotNull(end?.text?.takeIf { it.isNotBlank() }, why.joinToString(", ").takeIf { it.isNotEmpty() && end?.kind == Carnet.REUSSI && feu != Feu.VERT }).joinToString(" ; "),
                     if (begin != null && end != null) (end.atMs - begin.atMs) / 1000 else null,
                     mesures + if (nonMesure != null) emptyList() else mediane(s.id, mine),
                     mine.filter { it.kind == Carnet.NOTE && it.text.startsWith("$INDICE;") }.lastOrNull()?.let { l -> l.text.removePrefix("$INDICE;").split(';').mapNotNull { f -> f.split('=', limit = 2).takeIf { it.size == 2 }?.let { it[0] to it[1] } } }.orEmpty(),

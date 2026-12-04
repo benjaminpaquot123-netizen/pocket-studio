@@ -984,7 +984,7 @@ fun ShareSheetRoute(
             // a « streaming » or a « club » file is two touches away without slipping into Pro.
             target = com.pocketstudio.app.mixer.TargetPick.of(project, courseStyle),
             loop = if (project.song.isEmpty()) LoopPick.of(export.bars, export.sceneBars, export.audioBars) else null,
-            done = shareDoneLine(export, project),
+            done = remember(export, project) { shareDoneLine(export, project) },
         )
     )
     val actions = (
@@ -1034,7 +1034,15 @@ fun ShareSheetRoute(
     if (page) ShareSheetContent(ui, actions, page = true, simple = simple) else ShareSheet(ui, actions, simple)
 }
 
-/** The sheet's end line: what the last export made and where it is (null while none is done). */
-internal fun shareDoneLine(export: com.pocketstudio.app.rhythm.ExportUi, project: Project): String? =
-    export.files.takeIf { !export.running && export.error == null && it.isNotEmpty() }
-        ?.let { files -> exportDoneText(files.map { it.name }, export.savedInMusic) }
+/**
+ * The sheet's end line: what the last export made and where it is (null while none is done). Lot L19
+ * (LOT-COMPO-SORTIE-3): the sound only, never the .txt report beside it, and nothing once the song changed since
+ * ([ExportUi.staleFor]: those files are not what is heard any more). REV-232: the song's hash is only worked out
+ * when there are files, and the caller keeps the line per (export, project).
+ */
+internal fun shareDoneLine(export: com.pocketstudio.app.rhythm.ExportUi, project: Project): String? {
+    if (export.running || export.error != null || export.files.isEmpty()) return null
+    val sounds = export.files.filterNot { it.name.endsWith(".txt", ignoreCase = true) }
+    if (sounds.isEmpty() || export.staleFor(project)) return null
+    return exportDoneText(sounds.map { it.name }, export.savedInMusic)
+}

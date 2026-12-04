@@ -848,6 +848,7 @@ private fun PartSheetHost(i: Int, part: SongPart, ui: SessionScreenUi, actions: 
             remove = { actions.removePart(i) },
             rename = rename,
         ),
+        project = ui.project(),
     )
 }
 

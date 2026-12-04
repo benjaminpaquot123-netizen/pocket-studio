@@ -1,5 +1,5 @@
-Tuto relu de fond en comble : « C'est pas faux. »
-- Les consignes du tuto sont plus courtes, dans tous les styles et toutes les langues.
-- Une consigne = un seul geste à faire, plus de phrases à tiroirs.
-- Le panneau du tuto replié ne coupe plus les mots ; « Lire la suite » montre le reste.
-- La carte du kit n'affiche plus de consigne tronquée.
+BenStudio Test v16 : d'abord contrôler, ensuite découvrir. Perceval : « La patience est un plat qui se mange sans sauce. »
+- Nouveau bouton « Contrôler puis découvrir » : les correctifs à contrôler passent en premier.
+- Ensuite, seulement les scénarios jamais joués ; ceux déjà vus ne sont pas rejoués.
+- 7 nouveaux contrôles : énergie 2, rétro techno, bouts groupés, ×2, + et −, ▶ le morceau, barre du haut.
+- « Tout tester » rejoue toujours tout, et l'écran s'éteint toujours en dernier.

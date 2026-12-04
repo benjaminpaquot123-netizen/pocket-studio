@@ -1424,7 +1424,7 @@ private fun TimelineGrid(
                     val cl = left + gap
                     val cw = (right - left - 2 * gap).coerceAtLeast(1f)
                     val color = trackColors[row.key] ?: row.color
-                    if (!part.plays(row.key)) {
+                    if (!part.shows(row.key)) {
                         // Silent here: a dashed outline, the empty slot it would fill.
                         drawRoundRect(color.copy(alpha = 0.05f), Offset(cl, top), Size(cw, h), radius)
                         drawRoundRect(color.copy(alpha = 0.32f), Offset(cl, top), Size(cw, h), radius, style = dashed)
@@ -1561,7 +1561,7 @@ private fun TimelineGrid(
                     val r = CLIP_RADIUS.toPx()
                     lines.forEachIndexed { li, line ->
                         val row = line.row ?: return@forEachIndexed
-                        if (!part.plays(row.key)) return@forEachIndexed
+                        if (!part.shows(row.key)) return@forEachIndexed
                         val color = trackColors[row.key] ?: row.color
                         val top = lineTops[li] + padV
                         val h = lineHeights[li] - 2 * padV

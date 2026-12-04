@@ -123,7 +123,7 @@ data class SongPart(
     fun plays(key: String) = key !in muted
 
     /** Whether line [key] of the song's drawing is lit here: a stem of the remix goes dark with the remix's own column. */
-    fun shows(key: String): Boolean = plays(key)
+    fun shows(key: String): Boolean = plays(key) && (Remix.stemOfKey(key) == null || plays(REMIX))
 
     /** The scene track [key] plays in this part. */
     fun sceneFor(key: String): Int = play[key] ?: scene

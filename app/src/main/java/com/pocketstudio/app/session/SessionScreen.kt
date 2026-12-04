@@ -361,7 +361,7 @@ private fun TimelineMiniMap(ui: SessionScreenUi) {
             val w = (size.width * lengths.getOrElse(i) { 0 } / total - gap).coerceAtLeast(1f)
             if (i == ui.shownSongIndex) drawRect(playing.copy(alpha = 0.18f), androidx.compose.ui.geometry.Offset(left, 0f), androidx.compose.ui.geometry.Size(w, size.height))
             rows.forEachIndexed { r, row ->
-                if (!part.plays(row.key)) return@forEachIndexed
+                if (!part.shows(row.key)) return@forEachIndexed
                 drawRect(
                     row.color.copy(alpha = if (i == ui.shownSongIndex) 0.95f else 0.7f),
                     androidx.compose.ui.geometry.Offset(left, r * rowH + gap / 2), androidx.compose.ui.geometry.Size(w, (rowH - gap).coerceAtLeast(1f)),

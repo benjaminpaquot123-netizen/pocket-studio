@@ -35,7 +35,7 @@ import androidx.compose.ui.unit.dp
  * A line that opens something (rule 12 of docs/DESIGN.md, « Un lien a l'air d'un lien »; hands-on audit G3): a filled
  * row with rounded corners, its icon (or a [leading] mark) on the left, its [title] in the text's colour, what it is for
  * under it ([subtitle]), the chevron › on the right. Never an orange sentence alone: the orange stays for the screen's
- * main action. At least 56 dp high (its words centred in it, no padding above and below that would make a row of them taller than the old lines); its words wrap (two lines each at most), never cut to « … » at a big font.
+ * main action. At least 56 dp high (its words centred in it; 6 dp above and below them, inside that height, so wrapped words never touch the edges, REV-240); its words wrap (two lines each at most), never cut to « … » at a big font.
  * [modifier] lands on the touchable row (its test tag, its Guide spot).
  */
 @Composable
@@ -58,7 +58,7 @@ fun LinkRow(
     Row(
         modifier.fillMaxWidth().heightIn(min = 56.dp).clip(LinkRowShape).background(Neon.SurfaceHigh.copy(alpha = 0.55f))
             .clickable(enabled = enabled, onClickLabel = clickLabel, role = Role.Button, onClick = onClick)
-            .padding(start = 12.dp, end = 4.dp)
+            .padding(start = 12.dp, end = 4.dp, top = 6.dp, bottom = 6.dp)
             .alpha(if (enabled) 1f else 0.45f),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),

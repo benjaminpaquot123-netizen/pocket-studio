@@ -34,6 +34,6 @@ class LicensesListTest {
     fun testOnlyAndBenchOnlyBricksAreLeftOut() {
         val names = LicensesData.ENTRIES.map { it.name }
         listOf("Robolectric", "Roborazzi", "JUnit 4", "SciPy").forEach { assertTrue("$it is not in the app", it !in names) }
-        listOf("Oboe", "ONNX Runtime", "Jetpack Compose").forEach { n -> assertTrue("$n is listed", names.any { it == n }) }
+        listOf("Oboe", "ONNX Runtime", "Jetpack Compose (BOM)").forEach { n -> assertTrue("$n is listed", names.any { it == n }) }
     }
 }

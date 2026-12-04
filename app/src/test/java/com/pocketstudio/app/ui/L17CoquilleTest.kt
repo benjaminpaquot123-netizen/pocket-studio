@@ -5,7 +5,11 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.click
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
+import com.pocketstudio.app.settings.ProjectModes
+import com.pocketstudio.app.settings.SettingsStore
+import org.junit.Assert.assertEquals
 import com.pocketstudio.app.nav.AppHarness
 import org.junit.After
 import org.junit.Assert.assertTrue
@@ -53,5 +57,31 @@ class L17CoquilleTest {
         compose.waitForIdle()
         assertTrue("one Retour left the part sheet on screen", !has("part_sheet"))
         assertTrue("one Retour closed the sheet and also left the timeline", has("timeline_ruler"))
+    }
+
+    /**
+     * REV-199: « Pas de course entre choix du mode et follow. » A mode shown that the open project's user did not choose
+     * there (a start's choice landing before its new project opens) is never written into the open project.
+     */
+    @Test
+    fun aModeNotChosenHereIsNotKeptByTheOpenProject() {
+        h.start(simple = false, projectId = "l17-mode")
+        compose.waitForIdle()
+        assertEquals("the open project takes the mode it opens in", false, ProjectModes.of(h.app, "l17-mode"))
+        compose.runOnUiThread { SettingsStore.update(h.app) { it.copy(simpleMode = true) } }
+        compose.waitForIdle()
+        assertEquals("a mode shown without a choice here rewrote the open project's mode", false, ProjectModes.of(h.app, "l17-mode"))
+    }
+
+    /** REV-199: the mode chosen with the top bar's chip is the open project's own, kept with it. */
+    @Test
+    fun theChipsChoiceIsKeptByTheOpenProject() {
+        h.start(simple = false, projectId = "l17-chip")
+        compose.waitForIdle()
+        compose.onNodeWithTag("top_mode").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("mode_card_simple").performClick()
+        compose.waitForIdle()
+        assertEquals("the chip's choice is kept with the open project", true, ProjectModes.of(h.app, "l17-chip"))
     }
 }

@@ -753,8 +753,26 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         syncEngine()
     }
 
+    /** The mix version last sent to the engine (-1: none yet). */
+    private var mixVersionInEngine = -1
+
+    /** Tests: how many times a new mix version started the live loudness estimate over. */
+    internal var loudnessResetsForTest = 0
+
+    /**
+     * L26 (REV-147 m13): another mix version is other music for the live target (the Drop mode's « settled »
+     * level): its estimate starts over, as with another project. True when the version changed (the caller resets).
+     */
+    private fun mixVersionSent(version: Int): Boolean {
+        val changed = mixVersionInEngine >= 0 && version != mixVersionInEngine
+        if (changed) loudnessResetsForTest++
+        mixVersionInEngine = version
+        return changed
+    }
+
     /** Sends the whole project to the engine, e.g. after the audio stream (re)started. */
     fun syncEngine(p: Project = project.value) {
+        val newMix = mixVersionSent(p.mixVersion)
         if (!NativeEngine.isAvailable) return
         val dropped = NativeEngine.droppedCommands
         NativeEngine.setStaging(false)  // whatever happened before, edits go to the playing scene
@@ -764,6 +782,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         NativeEngine.setKitVersion(p.kitVersion)
         NativeEngine.setSoundVersion(p.soundVersion)
         NativeEngine.setMixVersion(p.mixVersion)
+        // After the new version is in the queue: no block of the old mix feeds the fresh estimate.
+        if (newMix) NativeEngine.resetLoudnessEstimate()
         pushPadVoices(p)
         NativeEngine.setDrumSeed(p.drumSeed)
         pushDrumPattern(p.drums)
@@ -2139,8 +2159,23 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     fun placeOnPad(pcm: Pcm, name: String, oneShot: Boolean = false): Boolean {
         if (_sampleTask.value is SampleTask.Busy || _sampleTask.value is SampleTask.Recording) return false
         // A library one-shot loses its silent tail; a loop or a phrase keeps its length.
-        sampleJob(tr("Pose du son sur le pad %d…", _transport.value.selectedPad + 1)) { padSamples.add(if (oneShot) pcm.withoutTail() else pcm, name) }
+        val lane = _transport.value.selectedPad
+        val own = nameOfItsOwn(name, lane)
+        sampleJob(tr("Pose du son sur le pad %d…", lane + 1)) { padSamples.add(if (oneShot) pcm.withoutTail() else pcm, own) }
         return true
+    }
+
+    /**
+     * L26 AC-6: a sound shown like another pad (« Kick 2 » from the library while pad 1 is « Kick 2 ») would make
+     * two pads with one name; it gets the pad's number (« Kick 2 (pad 5) »). A free name is kept as it is.
+     */
+    private fun nameOfItsOwn(name: String, lane: Int): String {
+        val p = project.value
+        val others = p.drums.lanes.indices.filter { it != lane }.map { padName(p, it) }.toSet()
+        if (com.pocketstudio.model.DefaultNames.shownOnPad(name) !in others) return name
+        // PadSamples keeps 40 characters: the pad's number is never the part cut.
+        val suffix = " (pad ${lane + 1})"
+        return name.take(40 - suffix.length) + suffix
     }
 
     /** On the first free live pad, its length in beats fitted to the tempo. */
@@ -3285,9 +3320,53 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     /**
      * Lot RESTES, R1 (C11): the part last chosen in « Jouer depuis… » (-1: none). « ▶ le morceau » starts there, else
-     * from bar 1; where the song stopped or a part looped is not a choice.
+     * from bar 1; where the song stopped or a part looped is not a choice. L26 (LOT-RESTES-1): it is the part, not the
+     * place: a part removed or moved before it, an Annuler, keep it; the chosen part removed: bar 1 again.
      */
-    private var playFromChosen = -1
+    private var playFromChosen: Int
+        get() = chosenPartIn(project.value.song) ?: -1
+        set(value) {
+            chosenPartFor.clear()
+            chosenPartLast = null
+            if (value >= 0) recordChosenPart(project.value.song, value)
+        }
+
+    /** The chosen part's place for each version of the song it was followed through (null: none). */
+    private val chosenPartFor = object : LinkedHashMap<List<SongPart>, Int?>() {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<List<SongPart>, Int?>?) = size > 256
+    }
+    private var chosenPartLast: List<SongPart>? = null
+
+    private fun recordChosenPart(song: List<SongPart>, k: Int?) {
+        chosenPartFor[song] = k
+        chosenPartLast = song
+    }
+
+    /**
+     * The chosen part's place in [song] (null: none). A known version: its place. Otherwise, from the last one known:
+     * the same part at the same place, else the one place holding that same part, else (changed in place, as many
+     * parts) the same place, else none.
+     */
+    private fun chosenPartIn(song: List<SongPart>): Int? {
+        if (chosenPartFor.containsKey(song)) return chosenPartFor[song]?.takeIf { it in song.indices }
+        val last = chosenPartLast ?: return null
+        val k = chosenPartFor[last]?.takeIf { it in last.indices } ?: return null
+        val part = last[k]
+        val place = when {
+            song.getOrNull(k) == part -> k
+            song.count { it == part } == 1 -> song.indexOf(part)
+            song.size == last.size -> k
+            else -> null
+        }
+        recordChosenPart(song, place)
+        return place
+    }
+
+    /** A song edit ([before] → the song now, [map]: a place in [before] to its place now): the chosen part follows. */
+    private fun followChosenPart(before: List<SongPart>, map: (Int) -> Int?) {
+        val k = chosenPartIn(before) ?: return
+        recordChosenPart(project.value.song, map(k)?.takeIf { it in project.value.song.indices })
+    }
 
     /** [playFrom] if it is still a part of the song (parts removed since: the start). */
     private fun playFromNow(): Int = _playFrom.value.takeIf { it in project.value.song.indices } ?: 0
@@ -3700,6 +3779,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      * part without a word.
      */
     private fun followExportPart(before: List<SongPart>, map: (Int) -> Int?) {
+        followChosenPart(before, map)
         if (_export.value.pro.part == null) return
         val k = exportPartIn(before) ?: return  // already the whole song (an unknown version)
         recordExportPart(project.value.song, map(k)?.takeIf { it in project.value.song.indices })
@@ -7361,8 +7441,19 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /**
-     * « Kit ▾ »: kit [id] (see [kitChoices]) on the 16 pads, the whole kit replaced (the pads'
-     * own sounds too), one undo step. A kit built in is the engine's voices; the others are sounds
+     * A sound a kit put on pad [lane] (« <kit> · <that pad's name> », [com.pocketstudio.model.DefaultNames.kitPad]),
+     * not one the user recorded, imported, cut or took from the library (« Kick », « Ma voix · Kick » on pad 3):
+     * another kit replaces it.
+     */
+    private fun isKitSound(sample: com.pocketstudio.model.PadSample?, lane: Int): Boolean {
+        val name = sample?.name ?: return false
+        val pad = com.pocketstudio.model.DefaultNames.KIT_PADS.getOrNull(lane) ?: return false
+        return name.contains(" · ") && name.substringAfterLast(" · ") == pad
+    }
+
+    /**
+     * « Kit ▾ »: kit [id] (see [kitChoices]) on the 16 pads, the whole kit replaced (a built-in kit
+     * keeps the user's own sounds: L26, REV-147 m14), one undo step. A kit built in is the engine's voices; the others are sounds
      * prepared first (the busy line under the pads says so).
      */
     fun chooseKit(id: String) {
@@ -7372,9 +7463,11 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             "builtin" -> {
                 val version = rest.toIntOrNull()?.coerceIn(Project.KIT_V1, Project.KIT_V3) ?: return
                 // The kit's kicks replace the studio kicks; the 808 and the rumble (the song's bass) stay.
+                // L26 (REV-147 m14): an earlier kit's sounds give way; the user's own sounds stay on their pads.
                 session.edit { p ->
                     p.copy(
-                        kitVersion = version, drums = p.drums.copy(lanes = p.drums.lanes.map { it.copy(sample = null) }),
+                        kitVersion = version,
+                        drums = p.drums.copy(lanes = p.drums.lanes.mapIndexed { lane, it -> if (isKitSound(it.sample, lane)) it.copy(sample = null) else it }),
                         padVoices = p.padVoices.filterValues { !it.isKick },
                     )
                 }

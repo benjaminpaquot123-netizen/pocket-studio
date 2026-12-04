@@ -3,6 +3,7 @@ package com.pocketstudio.app.projects
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -70,6 +71,54 @@ class NewProjectNameTest {
         touchEmptyAndMode()
         assertEquals(true, made)
         assertEquals("Nuit blanche", NewProjectName.take())
+    }
+
+    private fun typeName(typed: String) {
+        compose.mainClock.autoAdvance = false
+        compose.onNodeWithTag("new_project_name").performScrollTo().performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+        repeat(5) { compose.mainClock.advanceTimeBy(200); org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle() }
+        compose.onNodeWithTag("new_project_name_field").performTextReplacement(typed)
+        compose.onNodeWithTag("new_project_name_ok").performClick()
+        compose.mainClock.advanceTimeBy(1_000)
+        compose.mainClock.autoAdvance = true
+        compose.waitForIdle()
+    }
+
+    private fun pickMode() {
+        compose.waitForIdle()
+        if (compose.onAllNodesWithTag("mode_card_simple").fetchSemanticsNodes().isNotEmpty()) compose.onNodeWithTag("mode_card_simple").performClick()
+        compose.waitForIdle()
+    }
+
+    /** LOT-TUTO-ECRANS-3: « J'apprends » makes its song with the name typed on the page. */
+    @Test
+    fun learningCarriesTheTypedName() {
+        var started: String? = null
+        I18n.lang = Lang.FR
+        compose.setContent { PocketStudioTheme { NewProjectPage(starters, QuickUi(), ProjectsActions(learn = { style, _ -> started = style }), close = {}) } }
+        typeName("Mon tuto")
+        compose.onNodeWithTag("start_learn").performScrollTo().performClick()
+        pickMode()
+        val style = compose.onAllNodes(androidx.compose.ui.test.SemanticsMatcher("tuto style") { n ->
+            n.config.getOrElseNullable(androidx.compose.ui.semantics.SemanticsProperties.TestTag) { null }?.startsWith("tuto_style_") == true
+        }).onFirst()
+        style.performScrollTo().performClick()
+        compose.waitForIdle()
+        assertEquals(true, started != null)
+        assertEquals("Mon tuto", NewProjectName.take())
+    }
+
+    /** LOT-TUTO-ECRANS-3: « Fais-moi un morceau » too, though its steps take longer than a minute. */
+    @Test
+    fun theWizardCarriesTheTypedNamePastItsSteps() {
+        var opened = false
+        I18n.lang = Lang.FR
+        compose.setContent { PocketStudioTheme { NewProjectPage(starters, QuickUi(), ProjectsActions(wizard = { opened = true }), close = {}) } }
+        typeName("Ma commande")
+        compose.onNodeWithTag("starter_wizard").performScrollTo().performClick()
+        pickMode()
+        assertEquals(true, opened)
+        assertEquals("Ma commande", NewProjectName.takeAt(System.currentTimeMillis() + 5 * 60_000L))
     }
 
     @Test

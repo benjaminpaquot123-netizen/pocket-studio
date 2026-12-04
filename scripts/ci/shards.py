@@ -134,6 +134,9 @@ KNOWN_SKIPS = {
     "com.pocketstudio.app.human.Tour9TutoKickCellsTest": 1,
     "com.pocketstudio.app.human.Tour9TutoSwingInSightTest": 1,
     "com.pocketstudio.app.human.Tour10L5NoticeScreenTest": 1,  # 2026-12-01 correctif P5: tour 10 seat, assumeTrue(-Phuman.dir), measured 1
+    "com.pocketstudio.app.human.HumanTesterSaysWhatItSkipsTest": 1,  # 2026-12-04 lot L04: bench seat, assumeTrue(-Phuman.dir)
+    "com.pocketstudio.app.human.HumanTesterWaitsWhatMovesTest": 1,  # 2026-12-04 lot L04: bench seat, assumeTrue(-Phuman.dir)
+    "com.pocketstudio.app.human.PunchPlaceTest": 1,  # 2026-12-04 lot L01: bench seat, assumeTrue(-Phuman.dir)
     "com.pocketstudio.app.human.Zone3DialogDiagTest": 1,
     "com.pocketstudio.app.human.Zone3JourneysTest": 1,
     "com.pocketstudio.app.human.Zone3Round2Test": 1,

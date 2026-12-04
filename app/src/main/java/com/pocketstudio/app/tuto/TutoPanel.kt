@@ -253,6 +253,9 @@ object TutoHints {
      */
     var refocusAfterFold = false
 
+    /** Arms [refocusAfterFold] for « Y aller » to the roll. */
+    fun armRefocus() { refocusAfterFold = true }
+
     /**
      * Every field back to its default. A test that drove a real screen (the piano roll, the grid) leaves these set;
      * the next test must not read them (Tour 6: `Tour6TutoPanelAlreadyTest` turned red after `Tour6TutoFlechesRollTest`,

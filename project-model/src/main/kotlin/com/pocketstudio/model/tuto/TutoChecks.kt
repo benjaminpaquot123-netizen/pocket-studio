@@ -919,9 +919,11 @@ object TutoChecks {
         val top = wanted.maxOfOrNull { it.velocity } ?: return true
         val (soft, loud) = wanted.partition { it.velocity <= top - NOTE_NUANCE }
         if (soft.isEmpty() || loud.isEmpty()) return true
-        val played = mine.groupBy { it.pitch to it.start }.mapValues { (_, same) -> same.maxOf { it.velocity } }
-        val loudest = loud.mapNotNull { played[it.pitch to it.start] }.maxOrNull() ?: return false
-        return soft.all { w -> played[w.pitch to w.start]?.let { it <= loudest - NOTE_SOFTER } ?: false }
+        // L33, REV-275: notes stacked on one place: a soft place reads its softest (the one set in « Force »), a loud
+        // place its loudest; a loud copy no longer hides the soft note.
+        val same = mine.groupBy { it.pitch to it.start }
+        val loudest = loud.mapNotNull { w -> same[w.pitch to w.start]?.maxOf { it.velocity } }.maxOrNull() ?: return false
+        return soft.all { w -> same[w.pitch to w.start]?.minOf { it.velocity }?.let { it <= loudest - NOTE_SOFTER } ?: false }
     }
 
     /** The notes [mine] hold every one of [wanted] (its pitch, its start): the dotted notes all written. */

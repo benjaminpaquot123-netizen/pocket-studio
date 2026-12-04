@@ -96,8 +96,10 @@ class ClosingWhilePlayingTest {
                 j.await("live_screen")
                 j.tap("tab_Structure")
                 if (round % 2 == 1) {
-                    // A rotation tears the composition down and builds it again while the music plays.
-                    // Wait for the new activity in the new orientation, not the old one still on screen.
+                    // A rotation while the music plays. MainActivity handles orientation changes itself
+                    // (android:configChanges in the manifest): the same activity stays and its
+                    // composition is laid out again in the new orientation, never recreated. So wait
+                    // for that same activity, resumed, to carry the new orientation.
                     for ((orientation, wanted) in listOf(
                         ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE to Configuration.ORIENTATION_LANDSCAPE,
                         ActivityInfo.SCREEN_ORIENTATION_PORTRAIT to Configuration.ORIENTATION_PORTRAIT,
@@ -106,7 +108,7 @@ class ClosingWhilePlayingTest {
                         scenario.onActivity { it.requestedOrientation = orientation }
                         waitFor("the screen turned", 20) {
                             runCatching { scenario.state }.getOrNull() == Lifecycle.State.RESUMED &&
-                                activityOf(scenario).let { it !== old && it.resources.configuration.orientation == wanted }
+                                activityOf(scenario).let { it === old && it.resources.configuration.orientation == wanted }
                         }
                         j.awaitAny("space_bar", "space_rail", timeoutMs = 20_000)
                     }

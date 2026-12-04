@@ -51,5 +51,51 @@ class TrapChime(unittest.TestCase):
         self.assertFalse([s for s in sounds if 'Cloche' in s or 'flute' in s], sounds)
 
 
+class HouseKickAndBite(unittest.TestCase):
+    """RET-219: the house kick hits hard in earphones, the melody has a biting effect."""
+
+    def test_kick_is_punched(self):
+        self.assertIn('punch', [f.get('preset') for f in fx_on(styles()['house'], 'kick')])
+
+    def test_lead_has_bite(self):
+        inserts = [f.get('insert') for f in fx_on(styles()['house'], 'lead')]
+        self.assertIn('SATURATION', inserts)
+        self.assertIn('PHASER', inserts)
+
+
+class TechHouseLoudness(unittest.TestCase):
+    """RET-229: tech house is louder and its kick hits."""
+
+    def test_bus_drive_raised(self):
+        self.assertGreaterEqual(styles()['tech_house']['mix']['bus_drive'], 0.5)
+
+    def test_master_saturation(self):
+        self.assertIn('SATURATION', [f.get('insert') for f in fx_on(styles()['tech_house'], 'master')])
+
+
+class AcidHouseKickAndEntries(unittest.TestCase):
+    """RET-208: the acid house kick is no longer odd and the lines do not all start at once."""
+
+    def test_kick_is_the_saturated_909(self):
+        s = styles()['acid_house']
+        self.assertEqual(s['drums'][0]['source'], 'acid_techno')
+        self.assertNotIn('punch', [f.get('preset') for f in fx_on(s, 'kick')])
+
+    def test_hats_wait_for_the_drop(self):
+        drop = styles()['acid_house']['drop']
+        for role in ('hat', 'open_hat', 'shaker', 'perc'):
+            self.assertIn(role, drop)
+
+
+class AcidcoreSounds(unittest.TestCase):
+    """PRO-49: acidcore has new melodic sounds (303 and lead)."""
+
+    def test_new_303(self):
+        self.assertNotEqual(styles()['acidcore']['acid']['sound'], 'Hurleur')
+
+    def test_new_lead(self):
+        self.assertNotEqual(styles()['acidcore']['lead']['sound'], 'Lead acide')
+
+
 if __name__ == '__main__':
     unittest.main()

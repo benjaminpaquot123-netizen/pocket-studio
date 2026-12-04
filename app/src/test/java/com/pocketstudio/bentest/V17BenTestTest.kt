@@ -53,8 +53,6 @@ class V17BenTestTest {
         assertEquals(1, p.joues)
     }
 
-    @Suppress("unused")
-    private fun carnet() = Carnet(File(tmp.root, "c.tsv"))
 }
 
 /** V3: « Contrôler puis découvrir » and « Tout tester » in parts of 30 tests at most. */

@@ -167,7 +167,6 @@ object Robot {
         val passage = passage(context)
         val steps = etapes(context, passage)
         val point = Progression.de(lines, steps)
-        val finished = point.fini
         _etat.value = etatDe(point, lines, steps, passage, nExtraits(context))
     }
 

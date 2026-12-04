@@ -13,3 +13,10 @@ BenStudio Test v17, over Benjamin's v16 run (« Contrôler puis découvrir », 2
 | V7 changelog | Réécrit, réplique de Bohort. | `changelog.txt` |
 
 État : tenté (constat sur le téléphone de Benjamin à faire).
+
+## Relecture neuve (sous-agent, 2026-12-04) : rien de grave
+Corrigé : variable morte dans `Robot.look()`, aide de test inutile. Restes notés, hors fiche :
+- Appli tuée entre deux tests (ni début ouvert, ni fin de partie) : l'accueil propose les départs, pas « Reprendre » ; « Tout tester » reprend bien, « Contrôler puis découvrir » recalcule sa liste (ancien, v16).
+- « Envoyer le rapport maintenant » pendant un passage ouvre le partage par-dessus le studio : le test en cours peut noter une sortie et un temps faussé (rien n'est perdu).
+- Un plantage lu pendant un test ensuite rejoué n'est plus qu'une note.
+- versionCode 17 en dur : la prochaine BenStudio Test devra le monter.

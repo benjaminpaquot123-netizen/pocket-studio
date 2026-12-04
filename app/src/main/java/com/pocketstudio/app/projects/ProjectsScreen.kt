@@ -206,7 +206,7 @@ fun ProjectsScreen(
                     // It opens Android's file picker: the shared link row here too (chantier 2, G3), never an orange sentence.
                     com.pocketstudio.ui.LinkRow(tr("Importer un morceau (.zip)"), onClick = actions.importZip, modifier = Modifier.weight(1f).testTag("project_import"), icon = Icons.Filled.Unarchive)
                 }
-            } else {
+            } else Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 // The guided song first: the main action for a beginner.
                 Button(onClick = actions.wizard, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("project_wizard")) {
                     Icon(Icons.Filled.AutoAwesome, contentDescription = null)

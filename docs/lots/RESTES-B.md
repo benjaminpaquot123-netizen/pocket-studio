@@ -7,7 +7,7 @@
 | L33 KICK-CORRIGE-3 | tenté | f8d55a73f / 196bd70cf | Sur un morceau neuf jamais touché, l'étape « sidechain » du guide ne se coche pas seule ; un vrai réglage de pompe la coche (GuideAnalyzerTest) |
 | Acidcore grave 3 | tenté | f5c005b9b / e555b6fd0 | « Partir de zéro » ne promet plus d'Acid 303 : « Aucune note : une batterie et un synthé attendent les tiennes. », en 15 langues (NewSongWordsTest, I18nCatalogTest) |
 | LOT-TUTO-ECRANS-2 | tenté | f5c005b9b / e555b6fd0 | « Nom du morceau : X » est une seule phrase traduite (ordre et ponctuation propres à chaque langue) |
-| FIX-ER2 (BIG_FONT) | tenté | 0e712ccd3 / voir journal | Téléphone couché : les trois entrées de « Mes projets » partagent une ligne seulement si leurs noms tiennent entiers (mesurés dans la langue, la police et la largeur du moment) ; sinon l'une sous l'autre, jamais coupés (WaysInMeasuredTest) |
+| FIX-ER2 (BIG_FONT) | tenté | 0e712ccd3 / voir le commit « vert: FIX-ER2 » | Téléphone couché : les trois entrées de « Mes projets » partagent une ligne seulement si leurs noms tiennent entiers (mesurés dans la langue, la police et la largeur du moment) ; sinon l'une sous l'autre, jamais coupés (WaysInMeasuredTest) |
 
 ## Restes (avec la raison)
 - REV-23/49 (piste muette éditée pendant la lecture devient audible) : la correction passe par RhythmViewModel.kt, interdit ici (lot RESTES-A).

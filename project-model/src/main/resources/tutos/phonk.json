@@ -133,7 +133,7 @@
         {
           "id": "bass_do",
           "text": "À toi : touche les 5 notes en pointillé de la mesure 1.",
-          "textPro": "À toi : crée la piste Basse (« Basse 808 »). Mesure 1 : Fa1 sur les 3 kicks, puis Do2 qui dure sous Fa2 : le glissé vers l'octave. « Copier » : elle suit l'accord (Sol♭ à la mesure 3, le ♭II).",
+          "textPro": "À toi : crée la piste Basse (« Basse 808 »). Mesure 1 : Fa1 sur les 3 kicks, puis Do2 qui dure sous Fa2 : le glissé vers l'octave. « Copier » : elle suit l'accord (Sol♭ au 3e accord, le ♭II).",
           "check": "notes:bass",
           "length": 16,
           "spot": "notes.track",
@@ -203,7 +203,7 @@
         {
           "id": "pad_do",
           "text": "À toi : touche la note du bas de chaque accord en pointillé de la mesure 1 : tout l'accord se pose.",
-          "textPro": "À toi : crée la piste Accords (une nappe) : Fa mineur tenu une mesure, puis « Copier » : Sol♭ majeur à la mesure 3, le ♭II du phrygien.",
+          "textPro": "À toi : crée la piste Accords (une nappe) : Fa mineur tenu une mesure, puis « Copier » : Sol♭ majeur au 3e accord, le ♭II du phrygien.",
           "check": "notes:pad",
           "length": 16,
           "spot": "notes.track",
@@ -384,7 +384,7 @@
         {
           "id": "clipper",
           "levels": "p",
-          "text": "À toi : dans « Sortie générale », ajoute l'effet « Écrêteur » : il coupe les pointes pour que tout sonne plus fort et plus sale.",
+          "text": "À toi : dans « Sortie générale », ajoute l'effet « Écrêteur doux » : il coupe les pointes pour que tout sonne plus fort et plus sale.",
           "why": "Les producteurs de phonk poussent leur master plus fort que raisonnable : c'est le son du style.",
           "check": "master",
           "spot": "mixer.master",

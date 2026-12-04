@@ -54,11 +54,14 @@ class T14Tuto2TextsTest {
         assertTrue(bad.joinToString("\n"), bad.isEmpty())
     }
 
-    /** N35: the phonk notes are spelt as the piano roll writes them (sharps), and no bar the loop may not have. */
+    /**
+     * N35: the phonk ♭II is placed on the 3rd chord, not in a « bar 3 » the clip may not have (the notes keep the key's
+     * flats: once the course's key is set, the piano roll spells them so, [com.pocketstudio.model.Harmony.noteName]).
+     */
     @Test
     fun phonkNotesReadAsTheGridWritesThem() {
         val bad = listOf("bass_do", "lead_do", "pad_do").flatMap { shown("phonk", it) }
-            .filter { (_, t) -> t.contains("♭") && !t.contains("♭II") || t.contains("Ges") || Regex("♭(?!II)").containsMatchIn(t) || t.contains("mesure 3") || t.contains("bar 3") }
+            .filter { (_, t) -> listOf("mesure 3", "bar 3", "Takt 3", "maat 3", "compás 3", "battuta 3", "compasso 3").any { t.contains(it) } }
         assertTrue(bad.joinToString("\n"), bad.isEmpty())
     }
 }

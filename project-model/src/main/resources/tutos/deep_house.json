@@ -83,8 +83,8 @@
         },
         {
           "id": "hat_do",
-          "text": "À toi : pad « Charley », touche les cases en pointillé : fort entre les temps, doux autour.",
-          "textPro": "À toi : les charleys, le contretemps fort et les fantômes doux autour.",
+          "text": "À toi : pad « Charley », touche les cases en pointillé.",
+          "textPro": "À toi : les charleys sur les cases en pointillé ; fort ou doux, ce sera juste après.",
           "check": "lane:hat",
           "spot": "rhythm.pattern",
           "target": "hat",
@@ -93,7 +93,7 @@
         {
           "id": "hat_vel",
           "levels": "p",
-          "text": "À toi : sur le pad « Charley », les coups des temps (cases 1, 2, 3, 4) doivent rester en « Doux », ceux entre les temps en « Fort » : appui long sur un coup, puis « Doux » ou « Fort ». « Copier sur les mesures suivantes » quand la 1re mesure est prête.",
+          "text": "À toi : sur le pad « Charley », les coups des temps (cases 1, 5, 9, 13) doivent rester en « Doux », ceux entre les temps en « Fort » : appui long sur un coup, puis « Doux » ou « Fort ». « Copier sur les mesures suivantes » quand la 1re mesure est prête.",
           "why": "Le swing vient autant des forces que du décalage : des fantômes doux autour d'un contretemps fort.",
           "check": "velocity:hat",
           "spot": "rhythm.pattern",

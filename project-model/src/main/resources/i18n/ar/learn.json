@@ -124,7 +124,7 @@
   "Au centre": "في الوسط",
   "Placés": "موزَّع",
   "Volume final (LUFS)": "علوّ الصوت النهائي (LUFS)",
-  "Le volume moyen du morceau entier, mesuré en LUFS : vers −14 pour le streaming, vers −8 en club. Plus le chiffre est proche de 0, plus c'est fort.": "متوسط علوّ الأغنية كلها، مقاسًا بـLUFS: نحو ‎-14 للـStreaming، ونحو ‎-8 في النادي. كلما اقترب الرقم من 0 كان أعلى.",
+  "Le volume moyen du morceau entier, mesuré en LUFS : vers −14 pour le streaming, vers −8 en club. Plus le chiffre est proche de 0, plus c'est fort.": "متوسط علوّ الأغنية كلها، مقاسًا بـLUFS: نحو ‎-14 للبث، ونحو ‎-8 في النادي. كلما اقترب الرقم من 0 كان أعلى.",
   "%1$s · %2$s": "%1$s · %2$s",
   "%s connecté — prêt à jouer": "%s متصل — جاهز للعزف",
   "%s coupé": "%s مكتوم",

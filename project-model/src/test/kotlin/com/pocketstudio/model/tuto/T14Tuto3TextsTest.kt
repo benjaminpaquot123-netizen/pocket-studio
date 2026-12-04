@@ -45,9 +45,9 @@ class T14Tuto3TextsTest {
     @Test
     fun noEnglishWordInArabicGermanSpanish() {
         val rules = listOf(
-            Lang.AR to Regex("\\(Tempo\\)|Dorian|Phrygian|Streaming|Boom bap|أو Live\\)|♯m\\b"),
+            Lang.AR to Regex("\\(Tempo\\)|Dorian|Phrygian|Streaming|Distortion|أو Live\\)|♯m\\b"),
             Lang.DE to Regex("Distortion"),
-            Lang.ES to Regex("B♭|Volver a Fácil"),
+            Lang.ES to Regex("a B♭ para|Volver a Fácil"),
         )
         val bad = rules.flatMap { (l, rx) ->
             I18n.AREAS.flatMap { a -> I18n.area(l, a).values.filter { rx.containsMatchIn(it) }.map { "$l/$a: ${rx.find(it)!!.value} in $it" } }

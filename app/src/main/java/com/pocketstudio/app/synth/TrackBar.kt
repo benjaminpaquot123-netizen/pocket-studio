@@ -269,7 +269,7 @@ fun TrackBar(
                 TextButton(
                     onClick = { change(t.id) },
                     contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 8.dp),
-                    modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = said }.testTag("track_sound_${t.id}"),
+                    modifier = Modifier.revealEnd().heightIn(min = 48.dp).semantics { contentDescription = said }.testTag("track_sound_${t.id}"),
                 ) {
                     Icon(Icons.Filled.MusicNote, contentDescription = null, tint = color, modifier = Modifier.size(20.dp))
                     Text(tr("Son"), color = color, maxLines = 1, modifier = Modifier.padding(start = 4.dp))
@@ -376,5 +376,19 @@ internal fun Modifier.shownWhen(selected: Boolean): Modifier = if (!selected) th
     if (reveal == null) this else onPlaced { c ->
         val x = c.positionInParent().x.toInt()
         reveal.target = x..(x + c.size.width)
+    }
+}
+
+/**
+ * T14-TUTO-3, N29: the lit chip's « ♪ Son » button follows it; the reveal reaches its end too, so the tutorial's
+ * « Son » is never left cut at the row's edge (« Sou→ » on a tablet). Placed after the chip, it stretches its target.
+ */
+internal fun Modifier.revealEnd(): Modifier = composed {
+    val reveal = LocalRowReveal.current
+    if (reveal == null) this else onPlaced { c ->
+        val x = c.positionInParent().x.toInt()
+        val first = reveal.target?.first?.coerceAtMost(x) ?: x
+        val end = x + c.size.width
+        if (reveal.target != first..end) reveal.target = first..end
     }
 }

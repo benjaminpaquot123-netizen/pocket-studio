@@ -252,8 +252,10 @@ object TutoHints {
      * page under it) has settled, [TutoRefocusAfterFold] asks the roll for the dotted notes again ([focus]).
      */
     var refocusAfterFold by mutableStateOf(false)
-    /** Tour 14, N34: the step shown asks for an effect on the master (check "master"): the Mix's « Sortie générale »
-     * unfolds its « Effets », where it is added (« Y aller » rang the card, its fold stayed shut under it). */
+    /**
+     * Tour 14, N34: the step shown asks for an effect on the master (check "master"): the Mix's « Sortie générale »
+     * unfolds its « Effets », where it is added (« Y aller » rang the card, its fold stayed shut under it).
+     */
     var masterEffects by mutableStateOf(false)
     /** The panel's top when [armRefocus] armed [refocusAfterFold] (NaN: armed without it, waits for a move). */
     var refocusFrom = Float.NaN
@@ -273,7 +275,7 @@ object TutoHints {
     fun reset() {
         swing = null; cells = null; longPress = emptySet(); notes = null; acid = null; fading = null; send = null; focus = 0; focusSeen = 0; focusTouched = -1; demo = false
         erase = null; knobs = emptySet(); strip = null; sendNote = null; active = false; ticked = 0; banner = null; gridInSight = false; soundButtonInSight = false; rollInSight = false
-        step = null; copy = null; page = null; copyOnGrid = false; copyInSight = 0; panelTop = Float.MAX_VALUE; refocusAfterFold = false; refocusFrom = Float.NaN
+        step = null; copy = null; page = null; copyOnGrid = false; copyInSight = 0; panelTop = Float.MAX_VALUE; refocusAfterFold = false; refocusFrom = Float.NaN; masterEffects = false
     }
 }
 
@@ -801,6 +803,8 @@ fun TutoPanel(
     // Control seat Da-10 (ch. 3, Japanese): in that lower room « Lire la suite » moved a long instruction by a line in
     // a window of two and a half: no effect to the eye. There, one touch on it gives the words their usual room back
     // (the whole instruction, as before the lower room), for this step, until the panel is folded.
+    androidx.compose.runtime.SideEffect { TutoHints.masterEffects = step.check == "master" && !ui.bravo }
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { TutoHints.masterEffects = false } }
     var readAll by remember(step.id, ui.open, ui.progress.level) { mutableStateOf(false) }
     // The words' whole height, measured while « Lire la suite » unfolds them (0: not yet).
     var wholeWords by remember(step.id, ui.open, ui.progress.level, readAll) { mutableIntStateOf(0) }
@@ -845,7 +849,8 @@ fun TutoPanel(
     // starts again whole and sheds nothing: the instruction and the kit offer are read whole (Tour 7 D14).
     // « Déplier » ([cellLetOpen]) or another room (a rotation, a foldable opened) starts it again whole.
     var cellLetOpen by remember(step.id, ui.progress.level, TutoHints.arrivals) { mutableStateOf(false) }
-    var cellShed by remember(step.id, ui.open, ui.progress.level, readAll, cellLetOpen, room, ceiling) { mutableIntStateOf(0) }
+    // Tour 14 (seat lotA/d #137, 130 %): the step done, « Bravo » has no cells left: the shed head and capped words come back.
+    var cellShed by remember(step.id, ui.open, ui.progress.level, readAll, cellLetOpen, room, ceiling, ui.bravo) { mutableIntStateOf(0) }
     // Tour 9 (portal, L13): the kit offer pinned under the words raises the panel's cap on every step (F016: the map's
     // steps only), by its height and what the instruction's line and a half still lacks ([kitMissing]).
     val kitShown = step.id != READY_STEP && kit != null && ui.demo == null && !ui.bravo && shedAt < 2 && cellShed < 1
@@ -2150,13 +2155,13 @@ fun TutoChapterList(ui: TutoUi, goTo: (Int) -> Unit, setLevel: (TutoLevel) -> Un
             }
         } else {
             OutlinedButton(onClick = { setLevel(TutoLevel.Facile) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("tuto_to_easy")) {
-                Text(tr("Revenir en Facile"))
+                Text(tr("Revenir en Simple"))
             }
         }
         // Owner (2026-10-28, 2A): start again from an empty project, the same style and level (this one is kept).
         OutlinedButton(onClick = restart, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("tuto_restart")) {
             Icon(Icons.Filled.Replay, contentDescription = null, modifier = Modifier.size(18.dp))
-            Text(" " + tr("Recommencer le tuto (nouveau projet vide)"))
+            Text(" " + tr("Recommencer le tuto (nouveau morceau vide)"))
         }
         TextButton(onClick = quit, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("tuto_quit")) {
             Text(tr("Quitter le tuto (tu pourras le reprendre)"), color = Neon.TextSecondary)

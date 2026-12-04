@@ -7406,8 +7406,18 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /**
-     * « Kit ▾ »: kit [id] (see [kitChoices]) on the 16 pads, the whole kit replaced (the pads'
-     * own sounds too), one undo step. A kit built in is the engine's voices; the others are sounds
+     * A sound a kit put on a pad (« <kit> · Caisse », [com.pocketstudio.model.DefaultNames.kitPad], or a kit voice
+     * rendered as « Kick »), not one the user recorded, imported or cut: another kit replaces it.
+     */
+    private fun isKitSound(sample: com.pocketstudio.model.PadSample?): Boolean {
+        val name = sample?.name ?: return false
+        val names = com.pocketstudio.model.DefaultNames
+        return name in names.KIT_VOICES || (name.contains(" · ") && name.substringAfterLast(" · ") in names.KIT_PADS)
+    }
+
+    /**
+     * « Kit ▾ »: kit [id] (see [kitChoices]) on the 16 pads, the whole kit replaced (a built-in kit
+     * keeps the user's own sounds: L26, REV-147 m14), one undo step. A kit built in is the engine's voices; the others are sounds
      * prepared first (the busy line under the pads says so).
      */
     fun chooseKit(id: String) {
@@ -7417,9 +7427,11 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             "builtin" -> {
                 val version = rest.toIntOrNull()?.coerceIn(Project.KIT_V1, Project.KIT_V3) ?: return
                 // The kit's kicks replace the studio kicks; the 808 and the rumble (the song's bass) stay.
+                // L26 (REV-147 m14): an earlier kit's sounds give way; the user's own sounds stay on their pads.
                 session.edit { p ->
                     p.copy(
-                        kitVersion = version, drums = p.drums.copy(lanes = p.drums.lanes.map { it.copy(sample = null) }),
+                        kitVersion = version,
+                        drums = p.drums.copy(lanes = p.drums.lanes.map { if (isKitSound(it.sample)) it.copy(sample = null) else it }),
                         padVoices = p.padVoices.filterValues { !it.isKick },
                     )
                 }

@@ -297,9 +297,9 @@ class StemBoardScreenTest {
         }
         val sel = StemSelection("song", 3, state.selStart, state.selEnd)
         compose.onNodeWithTag("board_to_pad_pick").assertExists("no way to choose the pad: « → Pad » always takes the first free one")
-        compose.onNodeWithTag("board_to_pad_pick").performScrollTo().performClick()
+        compose.onNodeWithTag("board_to_pad_pick").performClick()
         val (sent, dest) = actions.sent.single()
         assertEquals(sel, sent)
-        assertTrue("choosing the pad sent it to the first free one", dest is StemDestination.Pad && dest != StemDestination.Pad())
+        assertEquals("choosing the pad sent it to the first free one", StemDestination.Pad(ask = true), dest)
     }
 }

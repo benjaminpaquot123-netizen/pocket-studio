@@ -33,9 +33,10 @@ Coups lus sur la piste batterie seule sous 150 Hz ; « punch » = hausse du nive
   lus pour 210, punch 2,4 dB) : retiré. Quatre variantes comparées au banc ; la 909 saturée garde le
   punch et gagne +1,2 dB au téléphone. La 909 + kit gagnait +1,7 dB au téléphone mais perdait 3 dB de punch.
 - D6 : la nappe d'accords ne joue pas dans l'intro (piste seule : silence les 12 premières secondes),
-  seul le sub y est (le grave fait presque tout le niveau). La texture « Nappe chaude » y restait
-  à −31 dB, 20 dB sous le mix : inaudible. « Souffle » monte à −26 dB, au niveau des médiums du mix
-  (−25 dB entre 200 Hz et 8 kHz). Variantes mesurées : Nappe −31, Cordes −31, Vent −31, Souffle −26.
+  seul le sub y est (le grave fait presque tout le niveau). Le Dubstep n'avait aucune texture ;
+  un premier essai (« Nappe chaude ») restait à −31 dB, 20 dB sous le mix : inaudible. « Souffle » monte
+  à −26 dB, au niveau des médiums du mix (−25 dB entre 200 Hz et 8 kHz). Variantes mesurées : Nappe −31,
+  Cordes −31, Vent −31, Souffle −26.
 
 ## Déjà fait (mesuré, rien changé)
 
@@ -68,3 +69,9 @@ voix ni effet en plus ; leur crête au téléphone (113 à 122 %) relève du mot
   Dubstep, Drum & bass, Gabber), et 0 sur les 10 styles du passage « avant ».
 - `:project-model:test` : 1383 tests, 0 échec. `./scripts/host-tests.sh` : ALL PASSED.
 - Avant/après à l'oreille : page privée (5 MP3, 40 s avant, 1 s, 40 s après), url dans le « fini ».
+
+## Relecture neuve
+
+Rien de grave. Mineurs : le test « kick de la Rétro techno sans couche » ne protège que contre un retour
+de la couche ; le conseil du kick de la Rétro techno dit encore « sec et puissant » (texte gardé : un
+texte neuf demande ses traductions, hors de ce lot) ; rapport précisé sur la texture d'avant du Dubstep.

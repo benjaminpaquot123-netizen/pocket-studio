@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.human.BenchCoverTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-04T14:15:26.754Z" hostname="vm" time="0.253">
+  <properties/>
+  <testcase name="aCardBesideTheButtonCoversNothing" classname="com.pocketstudio.app.human.BenchCoverTest" time="0.074"/>
+  <testcase name="aBottomBarButtonUnderAFullScreenBodyIsNotCovered" classname="com.pocketstudio.app.human.BenchCoverTest" time="0.053"/>
+  <testcase name="aRingDrawnOverTheButtonLetsTheTouchThrough" classname="com.pocketstudio.app.human.BenchCoverTest" time="0.041"/>
+  <testcase name="aCardDrawnOverTheButtonCoversIt" classname="com.pocketstudio.app.human.BenchCoverTest" time="0.039"/>
+  <testcase name="theFingerFailsOnACoveredButtonAndSaysWhoCoversWhom" classname="com.pocketstudio.app.human.BenchCoverTest" time="0.042"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

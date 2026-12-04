@@ -1,0 +1,6 @@
+Écran 29 (588x1278)
+texte « Tout compléter ? » @ 181,492
+texte « 84 packs, 337,9 Mo en tout. Ils arrivent l'un après l'autre ; si la connexion coupe, ça reprend où ça s'était arrêté. » @ 294,585
+texte « Tu n'es pas en Wi-Fi : ça compte sur ton forfait mobile. Mieux vaut attendre le Wi-Fi. » @ 294,672
+texte « Annuler » @ 322,774
+texte « Télécharger » @ 472,774

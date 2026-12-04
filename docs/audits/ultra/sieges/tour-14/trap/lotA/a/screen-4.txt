@@ -1,0 +1,28 @@
+Écran 4 (588x1278)
+dessin @ 294,36
+texte « Kit de batterie » @ 136,93
+bouton « Fermer » @ 491,120
+texte « Touche un kit : il remplace les sons des 16 pads. Annuler le remet. » @ 212,141
+texte « Dans l'appli » @ 84,198
+bouton « Studio » @ 156,270
+bouton « Classique » @ 432,270
+bouton « Trap (808) » @ 156,366
+bouton « Drill (808) » @ 432,366
+bouton « Drum & bass » @ 156,462
+texte « Packs téléchargés » @ 117,534
+bouton « Acid techno » @ 156,606
+bouton « Afro house » @ 432,606
+bouton « Afrobeats » @ 156,702
+bouton « Amapiano » @ 432,702
+bouton « Disco / funk » @ 156,798
+bouton « Drill » @ 432,798
+bouton « Drum & bass » @ 156,894
+bouton « Dubstep » @ 432,894
+bouton « Gabber » @ 156,990
+bouton « Grime » @ 432,990
+bouton « Hard techno » @ 156,1086
+bouton « Jersey club » @ 432,1086
+bouton « Jungle » @ 156,1182
+bouton « LinnDrum » @ 432,1182
+bouton « Liquid DnB » [coupé] @ 156,1257
+bouton « Lo-fi hip-hop » [coupé] @ 432,1257

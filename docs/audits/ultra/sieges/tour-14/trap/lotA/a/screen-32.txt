@@ -1,0 +1,36 @@
+Écran 32 (588x1278)
+texte « Changer le son » @ 144,35
+icône ▶ @ 474,48
+icône ✕ @ 546,48
+texte « Pour le pad 3 (Caisse) » @ 126,69
+titre « NOUVEAUX SONS » [état « Déplié »] @ 267,144
+texte « 84 » @ 519,144
+texte « Nouveaux packs : 31 · mises à jour : 53 (337,9 Mo). » @ 294,204
+bouton « Tout compléter » @ 294,282
+onglet ◎ « Grosses caisses » @ 138,387
+onglet ○ « Caisses claires » [sélectionné] @ 380,387
+onglet (main) « Claquements de mains » [coupé] @ 536,387
+titre « SONS » [état « Déplié »] @ 94,474
+champ (loupe) contenu « trap » @ 294,546
+icône ✕ @ 510,546
+bouton (éclair) « Stab 1 Sélection Trap » @ 294,648
+icône ☆ @ 365,648
+bouton « Poser » @ 467,648
+bouton ◎ « Grosse caisse 2 Trap » @ 294,756
+icône ☆ @ 365,756
+bouton « Poser » @ 467,756
+bouton (main) « Clap 3 Trap » @ 294,864
+icône ☆ @ 365,864
+bouton « Poser » @ 467,864
+bouton (points en rond) « Charley 2 Trap » @ 294,972
+icône ☆ @ 365,972
+bouton « Poser » @ 467,972
+bouton (points en rond) « Charley ouvert 1 Trap » @ 294,1080
+icône ☆ @ 365,1080
+bouton « Poser » @ 467,1080
+bouton (disque) « Percu 3 Trap » @ 294,1188
+icône ☆ @ 365,1188
+bouton « Poser » @ 467,1188
+bouton (tête qui parle) « Yeah 1 Voix : ad-libs rap » [coupé] @ 294,1263
+icône ☆ [coupé] @ 365,1272
+bouton « Poser » [coupé] @ 467,1272

@@ -1,0 +1,36 @@
+Écran 33 (588x1278)
+texte « Changer le son » @ 144,35
+icône ▶ @ 474,48
+icône ✕ @ 546,48
+texte « Pour le pad 3 (Caisse) » @ 126,69
+bouton ◎ « Grosse caisse 2 Trap » [coupé] @ 294,125
+icône ☆ @ 365,118
+bouton « Poser » @ 467,118
+bouton (main) « Clap 3 Trap » @ 294,226
+icône ☆ @ 365,226
+bouton « Poser » @ 467,226
+bouton (points en rond) « Charley 2 Trap » @ 294,334
+icône ☆ @ 365,334
+bouton « Poser » @ 467,334
+bouton (points en rond) « Charley ouvert 1 Trap » @ 294,442
+icône ☆ @ 365,442
+bouton « Poser » @ 467,442
+bouton (disque) « Percu 3 Trap » @ 294,550
+icône ☆ @ 365,550
+bouton « Poser » @ 467,550
+bouton (tête qui parle) « Yeah 1 Voix : ad-libs rap » @ 294,658
+icône ☆ @ 365,658
+bouton « Poser » @ 467,658
+bouton (tête qui parle) « Skrrt 1 Voix : ad-libs rap » @ 294,766
+icône ☆ @ 365,766
+bouton « Poser » @ 467,766
+bouton (tête qui parle) « Brrr 1 Voix : ad-libs rap » @ 294,874
+icône ☆ @ 365,874
+bouton « Poser » @ 467,874
+texte « Touche un son pour l'écouter, « Poser » pour le mettre sur le pad 3 (Caisse). » @ 294,961
+titre « PACKS DE SONS » [état « Déplié »] @ 171,1075
+bouton « ? » @ 278,1075
+texte « À télécharger seulement si tu veux ; chaque pack se supprime d'un geste pour libérer la place. » @ 294,1136
+bouton (nuage et flèche) «  Tout télécharger (84 packs, 337,9 Mo) » @ 294,1211
+texte « 808 modernes » [coupé] @ 125,1271
+bouton « Télécharger » [coupé] @ 448,1271

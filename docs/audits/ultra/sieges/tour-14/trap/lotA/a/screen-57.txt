@@ -1,0 +1,41 @@
+Écran 57 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 163,42
+bouton « Simple » @ 368,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 140  Tempo » @ 83,114
+icône « A mesure 1/1 » ▾ @ 248,114
+bouton « ? » @ 543,114
+bouton › « Synthé Changer le son » [coupé] @ 219,150
+bouton ▶ [coupé] @ 435,147
+icône (curseurs) [coupé] @ 510,144
+titre « LE MORCEAU » [état « Déplié »] @ 154,244
+bouton « ? » @ 245,244
+texte « Touche une partie pour régler sa longueur ; ▶ écoute le morceau à partir d'elle. » @ 294,305
+texte « 1 mesure · 0:02 » @ 294,356
+bouton « Accords du morceau A Do Touche pour changer les accords de tout le morceau. » @ 294,507
+icône ▶ @ 78,654
+texte « A × 1  ·  1 mes. » @ 222,654
+icône − [désactivé] @ 366,654
+icône + @ 438,654
+icône ⋮ @ 510,654
+texte « Ajouter : » @ 83,723
+bouton « + Nouvelle partie (copie de A) » @ 347,786
+bouton « + A » @ 96,786
+bouton « + Nouvelle partie vide » @ 190,867
+texte « − / + : répétitions. Gris : durée fixée (conseillée ou Live) ou 1 seule fois. » [coupé] @ 294,934
+bouton (boussole) « Guide  · Ajoute une basse 28 % » ⌃ [état « replié »] @ 294,990
+icône ↶ « Annuler » @ 69,1062
+image ↷ @ 175,1052
+bouton ▶ « le morceau » @ 288,1062
+texte « 140 Tempo » @ 407,1062
+icône ⋮ « Plus » @ 519,1062
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

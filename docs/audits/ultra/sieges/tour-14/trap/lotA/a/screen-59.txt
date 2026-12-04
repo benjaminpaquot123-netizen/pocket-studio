@@ -1,0 +1,32 @@
+Écran 59 (588x1278)
+dessin @ 294,36
+texte « Partie 1 · A » @ 107,96
+texte « Fermer » @ 509,108
+texte « 1 mes. » @ 58,129
+texte « Jouée 1 fois dans le morceau. Modifier : » @ 222,174
+bouton (étincelles) « Variation » @ 156,246
+bouton (crayon) « Toutes les parties » [désactivé] @ 432,246
+bouton (barres de son) « Fill à la fin » @ 156,345
+bouton ❚❚ « Break après · 4 mes. » @ 432,345
+bouton ❚❚ « Break après · 8 mes. » @ 156,444
+bouton (courbe qui monte) « Montée avant · 4 mes. » [désactivé] @ 432,444
+bouton (courbe qui monte) « Montée avant · 8 mes. » [désactivé] @ 156,543
+bouton (haut-parleur et ondes) « Fondu d'entrée » @ 432,543
+bouton (haut-parleur et une onde) « Fondu de sortie » @ 156,642
+bouton (drapeau) « Ajouter une fin » @ 432,642
+bouton + « Ajouter un Couplet » @ 156,741
+texte « Énergie : 3 » @ 77,813
+bouton « 1 · nappes » @ 100,879
+bouton « 2 · + basse » @ 265,879
+bouton « 3 · + batterie » [sélectionné] @ 443,879
+bouton « 4 · à fond » @ 96,960
+texte « Longueur » @ 72,1026
+champ « mesures » contenu «  » @ 364,1105
+icône − [désactivé] @ 60,1105
+icône + @ 141,1105
+texte « ×2 » @ 229,1105
+texte « OK » [désactivé] @ 499,1105
+texte « Partie » @ 54,1184
+icône (crayon) « Renommer » [coupé] @ 114,1246
+icône ↑ « Monter » [désactivé, coupé] @ 282,1246
+icône ↓ « Descendre » [désactivé, coupé] @ 450,1246

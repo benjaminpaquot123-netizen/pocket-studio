@@ -1,0 +1,36 @@
+Écran 15 (588x1278)
+texte « Changer le son » @ 144,35
+icône ▶ @ 474,48
+icône ✕ @ 546,48
+texte « Pour le pad 2 (Grosse caisse 2) » @ 167,69
+titre « NOUVEAUX SONS » [état « Déplié »] @ 267,144
+texte « 84 » @ 519,144
+texte « Nouveaux packs : 31 · mises à jour : 53 (337,9 Mo). » @ 294,204
+bouton « Tout compléter » @ 294,282
+onglet ◎ « Grosses caisses » [sélectionné] @ 138,387
+onglet ○ « Caisses claires » @ 380,387
+onglet (main) « Claquements de mains » [coupé] @ 536,387
+titre « SONS » [état « Déplié »] @ 94,474
+champ (loupe) contenu « 808 » @ 294,546
+icône ✕ @ 510,546
+bouton ○ « Caisse claire 1 Roland TR-808 » @ 294,648
+icône ☆ @ 365,648
+bouton « Poser » @ 467,648
+bouton (enceinte) « 808 1 Sélection Boom bap » @ 294,756
+icône ☆ @ 365,756
+bouton « Poser » @ 467,756
+bouton (enceinte) « 808 1 Sélection Drill » @ 294,864
+icône ☆ @ 365,864
+bouton « Poser » @ 467,864
+bouton (enceinte) « 808 1 Sélection Drum & bass » @ 294,972
+icône ☆ @ 365,972
+bouton « Poser » @ 467,972
+bouton (enceinte) « 808 1 Sélection House » @ 294,1080
+icône ☆ @ 365,1080
+bouton « Poser » @ 467,1080
+bouton (enceinte) « 808 1 Sélection Lo-fi » @ 294,1188
+icône ☆ @ 365,1188
+bouton « Poser » @ 467,1188
+bouton (enceinte) « 808 1 Sélection Pop » [coupé] @ 294,1263
+icône ☆ [coupé] @ 365,1272
+bouton « Poser » [coupé] @ 467,1272

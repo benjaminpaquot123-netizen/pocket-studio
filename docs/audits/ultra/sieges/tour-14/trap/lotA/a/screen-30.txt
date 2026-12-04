@@ -1,0 +1,23 @@
+Écran 30 (588x1278)
+texte « Changer le son » @ 144,35
+icône ▶ @ 474,48
+icône ✕ @ 546,48
+texte « Pour le pad 3 (Caisse) » @ 126,69
+titre « NOUVEAUX SONS » [état « Déplié »] @ 267,144
+texte « 84 » @ 519,144
+texte « Nouveaux packs : 31 · mises à jour : 53 (337,9 Mo). » @ 294,204
+bouton « Tout compléter » @ 294,282
+onglet ◎ « Grosses caisses » @ 138,387
+onglet ○ « Caisses claires » [sélectionné] @ 380,387
+onglet (main) « Claquements de mains » [coupé] @ 536,387
+titre « SONS » [état « Déplié »] @ 94,474
+champ (loupe) « Chercher un son (caisse, conga, sirène…) » contenu «  » @ 294,564
+bouton (neuf points) « Sons intégrés 3 sons » › @ 294,679
+bouton (neuf points) « Autres sons du kit 13 sons » › @ 294,778
+bouton (cotillons) « Fête 22 sons » › @ 294,877
+bouton ♪ « Autres 15 sons » › @ 294,976
+texte « Touche ☆ sur un son pour le retrouver dans « Favoris ». » @ 294,1059
+texte « Touche un son pour l'écouter, « Poser » pour le mettre sur le pad 3 (Caisse). » @ 294,1125
+titre « PACKS DE SONS » [état « Déplié »] @ 171,1239
+bouton « ? » @ 278,1239
+texte « À télécharger seulement si tu veux ; chaque pack se supprime d'un geste pour libérer la place. » [coupé] @ 294,1275

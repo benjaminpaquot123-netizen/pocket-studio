@@ -1,0 +1,27 @@
+Écran 6 (588x1278)
+dessin @ 294,36
+bouton « Liquid DnB » [coupé] @ 156,108
+bouton « Lo-fi hip-hop » [coupé] @ 432,108
+bouton « Minimal » @ 156,198
+bouton « Neurofunk » @ 432,198
+bouton « Phonk » @ 156,294
+bouton « Pop » @ 432,294
+bouton « Reggaeton » @ 156,390
+bouton « Riddim » @ 432,390
+bouton « Roland TR-808 » @ 156,486
+bouton « Roland TR-909 » @ 432,486
+bouton « Speed garage » @ 156,582
+bouton « Synthwave » @ 432,582
+bouton « Sélection Boom bap » @ 156,678
+bouton « Sélection Drill » @ 432,678
+bouton « Sélection Drum & bass » @ 156,774
+bouton « Sélection Dubstep » @ 432,774
+bouton « Sélection Hard » @ 156,870
+bouton « Sélection Techno » @ 432,870
+bouton « Tech house » @ 156,966
+bouton « Techno » @ 432,966
+bouton « Techno de Detroit » @ 156,1062
+bouton « Techno industrielle » @ 432,1062
+bouton « Trance » @ 156,1158
+bouton « Trap » @ 432,1158
+bouton « UK Garage » [coupé] @ 156,1245

@@ -1,0 +1,22 @@
+Écran 155 (588x1278)
+icône ✕ @ 534,277
+texte « Coup 16 » @ 258,277
+texte « Force » @ 47,355
+bouton « Fort » [sélectionné] @ 133,355
+bouton « Moyen » @ 243,355
+bouton « Doux » @ 359,355
+texte « Décalage du coup 16 » @ 261,412
+texte « +0 ms » @ 537,412
+curseur [état « +0 ms », à 50 %, poignée @ 294,469] @ 294,469
+texte « Roulement » @ 73,547
+bouton « ×1 » [sélectionné] @ 177,547
+bouton « ×2 » @ 258,547
+bouton « ×3 » @ 341,547
+bouton « ×4 » @ 425,547
+bouton « ×6 » @ 508,547
+bouton « ×8 » @ 56,619
+texte « Triolet » @ 51,676
+bouton « 3 sur 2 cases » [désactivé] @ 111,733
+bouton « ↗ Montant » [désactivé] @ 96,811
+bouton « Égal » [désactivé, sélectionné] @ 227,811
+bouton « ↘ Descendant » [désactivé] @ 376,811

@@ -1,0 +1,49 @@
+Écran 167 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 163,42
+bouton « Simple » @ 368,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 140  Tempo » @ 83,114
+icône « Refrain mesure 81/104 » ▾ @ 269,114
+bouton « ? » @ 543,114
+bouton « ▶ Partie en boucle » @ 404,192
+texte « Mix » @ 48,193
+texte «  · Mon projet 1 » @ 148,193
+bouton « ? » @ 239,192
+bouton « ? » @ 545,192
+bouton « ↺ Tout à zéro » @ 110,273
+texte « À toi : monte ce qui doit s'entendre, baisse ce qui gêne. Touche ▶ pour écouter une piste seule. » @ 297,363
+bouton « Batterie ▾ » [coupé, état « ouvert »] @ 274,456
+curseur [état « Normal », à 80 %, poignée @ 84,550] @ 84,633
+texte « Grosse caisse 1 » @ 210,521
+curseur [état « Normal », à 80 %, poignée @ 210,583] @ 210,637
+texte « Normal » @ 210,743
+bouton ▶ @ 210,789
+texte « Claquement de mains 3 » @ 342,521
+curseur [état « Normal », à 80 %, poignée @ 342,583] @ 342,637
+texte « Normal » @ 342,743
+bouton ▶ @ 342,789
+texte « Charley 2 » @ 474,520
+curseur [état « Normal », à 80 %, poignée @ 474,582] @ 474,636
+texte « Normal » @ 474,742
+bouton ▶ @ 474,788
+texte « Normal » @ 84,790
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 55,850
+bouton ▶ @ 109,840
+bouton › @ 546,659
+texte « Aucun conseil pour l'instant : règle à l'oreille. » [coupé] @ 254,942
+bouton (boussole) « Guide  · Ajoute une basse 33 % » ⌃ [état « replié »] @ 294,990
+icône ↶ « Annuler » @ 69,1062
+image ↷ @ 175,1052
+bouton ▶ « le morceau » @ 288,1062
+texte « 140 Tempo » @ 407,1062
+icône ⋮ « Plus » @ 519,1062
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » [sélectionné] @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

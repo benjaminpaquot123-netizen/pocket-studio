@@ -1,0 +1,61 @@
+Écran 174 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 163,42
+bouton « Simple » @ 368,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 140  Tempo » @ 83,114
+icône « Intro mesure 1/104 » ▾ @ 262,114
+bouton « ? » @ 543,114
+icône « Partie : E · Intro » ▾ @ 114,180
+bouton « Kit : Perso » ▾ [coupé] @ 109,247
+texte « Les pads sonnent, les cases gardent les coups. Appui long : changer le son. » @ 391,242
+titre « PAS : CHARLEY OUVERT · INTRO » [état « Déplié »] @ 192,350
+bouton « ? » @ 320,350
+bouton « Tous les pads » @ 450,350
+bouton « 1 » [état « vide »] @ 70,433
+bouton [état « vide »] @ 133,433
+bouton [état « vide »] @ 197,434
+bouton [état « vide »] @ 261,434
+bouton « 2 » [état « vide »] @ 325,434
+bouton [état « vide »] @ 389,434
+bouton [état « vide »] @ 453,434
+bouton [état « vide »] @ 517,434
+bouton « 3 » [état « vide »] @ 70,512
+bouton [état « vide »] @ 133,512
+bouton [état « vide »] @ 197,513
+bouton [état « vide »] @ 261,513
+bouton « 4 » [état « vide »] @ 325,513
+bouton [état « vide »] @ 389,513
+bouton [état « vide »] @ 453,513
+bouton [état « vide »] @ 517,513
+texte « tout » @ 152,598
+texte « 1/2 » @ 227,598
+texte « 1/4 » @ 302,598
+texte « Remplir » @ 77,598
+texte « ⇠ » [désactivé] @ 179,670
+texte « ⇢ » [désactivé] @ 254,670
+texte « Effacer » [désactivé] @ 342,670
+texte « Décalage » @ 95,670
+texte « Touche une case pour ajouter un coup, glisse le doigt pour en peindre plusieurs. Appui long sur un coup : force et roulements (×2 à ×8). » @ 294,758
+bouton « 1 mesure » [sélectionné] @ 215,847
+bouton « 2 » @ 330,847
+bouton « 3 » @ 411,847
+bouton « 4 » @ 492,847
+texte « Longueur » @ 89,847
+titre « SON DU PAD » [coupé, état « Déplié »] @ 151,948
+bouton « ? » [coupé] @ 239,948
+bouton (boussole) « Guide  · Ajoute une basse 33 % » ⌃ [état « replié »] @ 294,990
+icône ↶ « Annuler » @ 69,1062
+image ↷ @ 175,1052
+bouton ▶ « le morceau » @ 288,1062
+texte « 140 Tempo » @ 407,1062
+icône ⋮ « Plus » @ 519,1062
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » [sélectionné] @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

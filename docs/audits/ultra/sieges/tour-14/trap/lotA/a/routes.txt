@@ -1,0 +1,19 @@
+welcome
+mode_step
+rhythm/tab_simple_Rythme
+dialogue:kit_sheet
+dialogue:tempo_sheet
+dialogue:library
+dialogue:library_all_metered
+dialogue:roll_menu
+session/tab_simple_Morceau
+dialogue:part_sheet
+dialogue:section_Intro
+dialogue:part_header_menu
+synth/tab_simple_Clavier
+simple_mix/tab_simple_Mix
+dialogue:projects
+share_sheet/tab_simple_Envoyer
+dialogue:share_progress
+dialogue:« Partager mon morceau · Trap-Nu »
+dialogue:share_bilan

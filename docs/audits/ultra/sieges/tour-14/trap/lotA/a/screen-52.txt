@@ -1,0 +1,22 @@
+Écran 52 (588x1278)
+icône ✕ @ 534,198
+texte « Coup 8 » @ 258,198
+texte « Force » @ 47,276
+bouton « Fort » [sélectionné] @ 133,276
+bouton « Moyen » @ 243,276
+bouton « Doux » @ 359,276
+texte « Décalage du coup 8 » @ 261,333
+texte « +0 ms » @ 537,333
+curseur [état « +0 ms », à 50 %, poignée @ 294,390] @ 294,390
+bouton « ×1 » [sélectionné] @ 177,468
+bouton « ×2 » @ 258,468
+bouton « ×3 » @ 341,468
+bouton « ×4 » @ 425,468
+bouton « ×6 » @ 508,468
+texte « Roulement » @ 73,468
+bouton « ×8 » @ 56,540
+texte « Triolet » @ 51,597
+bouton « 3 sur 2 cases » @ 111,654
+bouton « ↗ Montant » [désactivé] @ 96,732
+bouton « Égal » [désactivé, sélectionné] @ 227,732
+bouton « ↘ Descendant » [désactivé] @ 376,732

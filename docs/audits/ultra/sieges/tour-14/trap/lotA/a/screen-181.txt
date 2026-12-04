@@ -1,0 +1,8 @@
+Écran 181 (588x1278)
+texte « Partie à modifier » @ 124,243
+texte « A · Couplet » @ 221,300
+texte « B · Refrain » @ 221,372
+texte « C · Pont » @ 221,444
+texte « D · Fin » @ 221,516
+texte « E · Intro » @ 221,588
+texte « + Nouvelle partie (copie de C · Pont) » @ 221,662

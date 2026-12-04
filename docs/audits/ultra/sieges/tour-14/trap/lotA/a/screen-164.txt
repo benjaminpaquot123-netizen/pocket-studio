@@ -1,0 +1,63 @@
+Écran 164 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 163,42
+bouton « Simple » @ 368,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 140  Tempo » @ 83,114
+icône « Refrain mesure 81/104 » ▾ @ 269,114
+bouton « ? » @ 543,114
+bouton « Synthé » ⋮ @ 90,186
+icône ♪ « Son » @ 229,186
+bouton + «  Piste » @ 367,186
+icône « Partie : B · Refrain » ▾ @ 127,264
+bouton « Clavier » [sélectionné] @ 78,354
+bouton « Notes » @ 203,354
+icône (poubelle et traits) «  Vider » [désactivé] @ 508,354
+bouton ● «  Enregistrer ma mélodie » @ 217,447
+icône (chronomètre) «  1 » @ 471,447
+bouton « ? » @ 548,447
+bouton (horloge et flèche) «  Garder ce que je viens de jouer » @ 294,543
+icône − @ 347,660
+icône + @ 510,660
+texte « Octave 3 » @ 428,660
+titre « CLAVIER » [état « Déplié »] @ 130,660
+bouton « ? » @ 197,660
+bouton « Do » @ 60,820
+bouton @ 77,776
+bouton @ 96,820
+bouton @ 113,776
+bouton @ 132,820
+bouton @ 168,820
+bouton @ 185,776
+bouton @ 204,820
+bouton @ 221,776
+bouton @ 240,820
+bouton @ 257,776
+bouton @ 276,820
+bouton « Do » @ 312,820
+bouton @ 329,776
+bouton @ 348,820
+bouton @ 365,776
+bouton @ 384,820
+bouton @ 420,820
+bouton @ 437,776
+bouton @ 456,820
+bouton @ 473,776
+bouton @ 492,820
+bouton @ 509,776
+bouton @ 528,820
+bouton (boussole) « Guide  · Ajoute une basse 33 % » ⌃ [état « replié »] @ 294,990
+icône ↶ « Annuler » @ 69,1062
+image ↷ @ 175,1052
+bouton ▶ « le morceau » @ 288,1062
+texte « 140 Tempo » @ 407,1062
+icône ⋮ « Plus » @ 519,1062
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » [sélectionné] @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

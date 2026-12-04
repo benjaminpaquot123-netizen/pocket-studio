@@ -1825,3 +1825,4 @@
 - 2026-12-04 · FIX-P4C a coûté 11,95 $ sans reproduire le rouge : on fait entrer le diagnostic seul, on relit son message au prochain rouge, puis un lot neuf avec la cause (Fable si elle reste floue, sur accord de Benjamin). Retour arrière : retirer le diagnostic du test.
 - 2026-12-04 · L15 a coûté 4,36 $ (moteur, JNI) : lots moteur gardés à 10 défauts au plus. Retour arrière : rouvrir un lot.
 - 2026-12-04 · L09 (texte seul) a coûté 5,63 $ : la lecture du code pour remplir la carte coûte ; les prochains lots de notes restent à 7 défauts. Retour arrière : rouvrir un lot.
+- 2026-12-04 · mx2 rouge pour une traduction manquante : le chef ajoute lui-même les 14 traductions d'une seule phrase (texte seul, test ciblé vert) au lieu d'ouvrir une 4e discussion. Retour arrière : ouvrir un correcteur.

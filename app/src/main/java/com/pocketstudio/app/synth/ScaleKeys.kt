@@ -43,14 +43,23 @@ internal const val KEYS_TOP = 108
 /** How the full piano from [first] is drawn: its octaves, and a closing Do on top. */
 internal data class KeysSpan(val octaves: Int, val topC: Boolean)
 
-/** The full piano's [wide] octaves from [first]. */
-internal fun keysSpan(first: Int, wide: Int): KeysSpan = KeysSpan(wide, false)
+/**
+ * The full piano's [wide] octaves from [first]; at the top of the range (REV-118) only the octaves that
+ * stay under Do8, closed by Do8 itself, so no key is drawn that plays nothing.
+ */
+internal fun keysSpan(first: Int, wide: Int): KeysSpan {
+    if (first + 12 * wide - 1 <= KEYS_TOP) return KeysSpan(wide, false)
+    val octaves = maxOf(1, (KEYS_TOP - first) / 12)
+    return KeysSpan(octaves, first + 12 * octaves <= KEYS_TOP)
+}
 
 /** The Scale layout's keys from [octaveStart]: the key's notes over an octave and the octave. */
 internal fun scaleKeyNotes(octaveStart: Int, harmony: Harmony): List<Int> {
     val scale = if (harmony.scale == Scale.Off) Scale.Major else harmony.scale
     val root = if (harmony.scale == Scale.Off) 0 else Math.floorMod(harmony.root, 12)
-    return scale.intervals.map { octaveStart + root + it } + (octaveStart + root + 12)
+    // REV-118: at the top of the range, the key's octave an octave lower rather than notes above Do8.
+    val start = if (octaveStart + root + 12 > KEYS_TOP) octaveStart - 12 else octaveStart
+    return scale.intervals.map { start + root + it } + (start + root + 12)
 }
 
 /** The highest note [layout]'s keys play at [octave] (what [PlayKeys] draws). */

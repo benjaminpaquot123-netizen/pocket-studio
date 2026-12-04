@@ -1774,4 +1774,5 @@ internal fun chordsLeft(left: List<Note>): Int = left.map { it.start }.distinct(
  * leave the chords.
  */
 internal fun bassSingleNotes(bassTrack: Boolean, trackName: String?, singleFor: String?, tutoOn: Boolean): Pair<String?, Boolean>? =
-    if (bassTrack && singleFor != trackName) trackName to !tutoOn else null
+    // During the tutorial the chords stay and the track is not marked: once it is over, the bass goes to single notes.
+    if (bassTrack && !tutoOn && singleFor != trackName) trackName to true else null

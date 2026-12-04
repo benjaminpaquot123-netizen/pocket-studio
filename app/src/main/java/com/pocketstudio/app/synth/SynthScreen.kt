@@ -271,6 +271,8 @@ fun SynthScreen(
         // Tour 11, T17: a phone's 220 dp cap left the keys in a tablet's bottom third lying down (180 dp of nothing above
         // them); only a box taller than a phone lying down reaches past 220 dp.
         val keyboardHeight = (maxHeight * 0.45f).coerceIn(110.dp, 300.dp)
+        // Lying down: the take's card beside the keys may grow up to this (REV-164, L25).
+        val sideMax = (maxHeight * 0.65f).coerceAtLeast(keyboardHeight)
         // Audit final (09): the device lying down, not only the box wider than high. An A11 upright
         // at 130 %, or any phone upright with the Guide's panel open, gave a box wider than high and
         // the lying-down branch squeezed two octaves into ~18 dp keys.
@@ -429,11 +431,13 @@ fun SynthScreen(
                     }
                 }
                 if (record != null) {
-                    // The keys' height for the row: the take's card scrolls beside them rather than push them off a phone lying down.
-                    Row(Modifier.fillMaxWidth().height(keyboardHeight).testTag("synth_keys_row"), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    // The take's card beside the keys: at least the keys' height, up to most of the screen (REV-164, L25:
+                    // held to the keys' height, « Garder » sat under the fold of its own scroll after a take); the
+                    // settings above give way, the card scrolls only past that.
+                    Row(Modifier.fillMaxWidth().heightIn(min = keyboardHeight).testTag("synth_keys_row"), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                         Box(Modifier.weight(1f)) { keys() }
                         Column(
-                            Modifier.width(recordWidth).heightIn(max = keyboardHeight).verticalScroll(rememberScrollState()).testTag("synth_record_side"),
+                            Modifier.width(recordWidth).heightIn(max = sideMax).verticalScroll(rememberScrollState()).testTag("synth_record_side"),
                             verticalArrangement = Arrangement.Center,
                         ) { record(true) }
                     }
@@ -483,7 +487,7 @@ fun SynthScreen(
                 record?.invoke(false)
                 KeyboardCard(octave, octaves = uprightOctaves, height = if (tabletUpright) 190.dp else 150.dp, actions = actions, harmony = harmony, chordKeys = chordKeys,
                     onChordKeys = { chordKeys = it }, keyOn = keyOn, keyOff = keyOff, play = play, playActions = playActions,
-                    chordPads = chordPads, onChordPads = { chordPads = it }, modifier = trackKeyboard,
+                    chordPads = chordPads, onChordPads = { chordPads = it }, keysModifier = trackKeyboard,
                     keyLayout = keyLayout, onKeyLayout = setKeyLayout, english = english, simple = simple)
                 }
                 // The same sound sections, in the same order, as in Notes mode.
@@ -581,6 +585,8 @@ private fun KeyboardCard(
     simple: Boolean = false,
     /** The Mode simple with big letters: the keys stand above the card (the card keeps its title, octave and chips). */
     keysAbove: Boolean = false,
+    /** REV-38 (L25): what follows the keys themselves (the keyboard that follows reads them, not the whole card). */
+    keysModifier: Modifier = Modifier,
 ) {
     NeonCard(modifier = modifier) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -588,7 +594,7 @@ private fun KeyboardCard(
             Box(Modifier.weight(1f))
             OctaveControl(octave, actions)
         }
-        if (simple && !keysAbove) {
+        if (simple && !keysAbove) Box(keysModifier) {
             if (chordPads) ChordPads(harmony, 12 * (octave + 1), actions.noteOn, actions.noteOff, height = height)
             else PlayKeys(keyLayout, octave, octaves, harmony, english, keyOn, keyOff, height)
         }
@@ -603,8 +609,10 @@ private fun KeyboardCard(
             }
         }
         if (simple) return@NeonCard
-        if (chordPads) ChordPads(harmony, 12 * (octave + 1), actions.noteOn, actions.noteOff, height = height)
-        else PlayKeys(keyLayout, octave, octaves, harmony, english, keyOn, keyOff, height)
+        Box(keysModifier) {
+            if (chordPads) ChordPads(harmony, 12 * (octave + 1), actions.noteOn, actions.noteOff, height = height)
+            else PlayKeys(keyLayout, octave, octaves, harmony, english, keyOn, keyOff, height)
+        }
         play?.let { PlayPanel(it, playActions) }
     }
 }
@@ -663,7 +671,7 @@ private fun KeyLayoutChips(keyLayout: KeyLayout, onKeyLayout: (KeyLayout) -> Uni
 
 @Composable
 private fun ChordPadsChip(on: Boolean, onChange: (Boolean) -> Unit) {
-    FilterChip(selected = on, onClick = { onChange(!on) }, label = { Text(tr("Pads")) }, colors = chipColors(),
+    FilterChip(selected = on, onClick = { onChange(!on) }, label = { Text(tr("Pads d'accords")) }, colors = chipColors(),
         modifier = Modifier.testTag("chord_pads_switch"))
 }
 

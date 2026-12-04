@@ -337,7 +337,10 @@ class SongArrangementTest {
                 SongPart(0, 1, play = mapOf(SongPart.ACID to 1), from = mapOf(SongPart.DRUMS to 1), bars = 3),
             ),
         ).sanitized()
+        // L01, REV-154: the wait for a lone touch is the double-tap timeout the screen itself uses, not a fixed delay.
+        var doubleTap = 0L
         compose.setContent {
+            doubleTap = androidx.compose.ui.platform.LocalViewConfiguration.current.doubleTapTimeoutMillis
             PocketStudioTheme {
                 com.pocketstudio.app.session.TimelineScreen(
                     com.pocketstudio.app.session.TimelineUi(
@@ -361,7 +364,8 @@ class SongArrangementTest {
         val inDrums = with(compose.density) { androidx.compose.ui.geometry.Offset(16.dp.toPx(), 32.dp.toPx()) }
         compose.onNodeWithTag("timeline_grid").performTouchInput { click(inDrums) }
         // Phase 36: two touches on a clip open it, so one touch waits to know it is alone.
-        compose.mainClock.advanceTimeBy(600)
+        assertTrue("the screen's double-tap timeout read", doubleTap > 0)
+        compose.mainClock.advanceTimeBy(doubleTap + 1)
         compose.waitForIdle()
         assertEquals(listOf("0 drums"), toggled)
         // A long press: the clip's actions, then « Changer de scène… ».

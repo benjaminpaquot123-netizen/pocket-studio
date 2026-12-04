@@ -128,13 +128,15 @@ class PerfShare(private val vm: RhythmViewModel) {
 
     /** « Partager le son »: the song the take wrote, in [format], through the app's own share. */
     fun shareSound(format: ExportFormat) {
-        if (job?.isActive == true) return
+        // A cancelled share still ending (its cleanup runs) counts too: a new one would see its notice closed.
+        if (job?.isCompleted == false) return
         vm.shareSong(format)
     }
 
     /** « Partager les pistes »: one WAV per pad of the last take, then Android's share menu. */
     fun shareStems(context: Context) {
-        if (job?.isActive == true) return
+        // A cancelled share still ending (its cleanup runs) counts too: a new one would see its notice closed.
+        if (job?.isCompleted == false) return
         if (vm.export.value.running) {
             _stems.value = PerfStemsUi.Failed(tr("Un export est déjà en cours : attends qu'il finisse."))
             return
@@ -198,14 +200,14 @@ class PerfShare(private val vm: RhythmViewModel) {
         }
     }
 
+    /** Cancels: the job is kept until it has ended, so nothing new starts while it cleans up. */
     fun cancel() {
         job?.cancel()
-        job = null
     }
 
     /** The sheet closed: what it said goes. */
     fun reset() {
-        if (job?.isActive != true) _stems.value = PerfStemsUi.Idle
+        if (job?.isCompleted != false) _stems.value = PerfStemsUi.Idle
     }
 }
 

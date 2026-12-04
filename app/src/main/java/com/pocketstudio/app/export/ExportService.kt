@@ -50,10 +50,15 @@ object ExportRun {
     @Volatile
     private var cancel: (() -> Unit)? = null
 
+    /** When the export running now began (wall clock, ms); null when none runs. */
+    @Volatile
+    internal var startedAt: Long? = null
+
     /** An export starts: the service shows it and keeps the app alive while the screen is elsewhere. */
     fun begin(context: Context, title: String, cancel: () -> Unit) {
         this.cancel = cancel
         ended = null
+        startedAt = System.currentTimeMillis()
         _state.value = Running(title)
         ExportService.start(context)
     }
@@ -67,6 +72,7 @@ object ExportRun {
     fun end(message: String?) {
         ended = message
         cancel = null
+        startedAt = null
         _state.value = null
     }
 

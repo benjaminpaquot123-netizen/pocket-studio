@@ -125,6 +125,23 @@ class ScenariosTour10(
                         if (attendre(attenteMs) { ecran().none { re.containsMatchIn(it) } }) vu += "$arg absent"
                         else throw Rouge("encore à l'écran : ${ecran().filter { re.containsMatchIn(it) }.take(5)}")
                     }
+                    "seules" -> {
+                        // Exactly these entries: each one without « ? » is there, nothing else of the page's is.
+                        val voulues = arg.split(',').map { it.trim() }.filter { it.isNotEmpty() }
+                        val permises = voulues.map { it.removeSuffix("?") }.toSet()
+                        val requises = voulues.filterNot { it.endsWith("?") }
+                        val entree = Regex("^(tool_|plus_).+")
+                        var manque: List<String> = requises
+                        var deTrop: List<String> = emptyList()
+                        val juste = attendre(attenteMs) {
+                            val vues = ecran().filter { entree.matches(it) && it !in PLUS_BOUTONS }.toSet()
+                            manque = requises.filter { it !in vues }
+                            deTrop = vues.filter { it !in permises }.sorted()
+                            manque.isEmpty() && deTrop.isEmpty()
+                        }
+                        if (!juste) throw Rouge(listOfNotNull(manque.takeIf { it.isNotEmpty() }?.let { "absentes : ${it.joinToString(",")}" }, deTrop.takeIf { it.isNotEmpty() }?.let { "en trop : ${it.joinToString(",")}" }).joinToString(" ; "))
+                        vu += "${requises.size} tuiles attendues, aucune en trop"
+                    }
                     "memo" -> memo = texte(arg) ?: throw Gris("« $arg » sans texte")
                     "change" -> if (attendre(attenteMs) { texte(arg) != memo }) vu += "$arg : $memo → ${texte(arg)}" else throw Rouge("« $arg » reste à « $memo »")
                     "egal" -> if (attendre(attenteMs) { texte(arg) == memo }) vu += "$arg revient à « $memo »" else throw Rouge("« $arg » à « ${texte(arg)} » au lieu de « $memo »")
@@ -197,7 +214,22 @@ class ScenariosTour10(
 
     /** A touch; a button the robot cannot find is grey: the check did not run, it did not fail. */
     private fun toucher(tag: String) {
+        deplier(tag)
         runCatching { j.tap(tag, attenteMs) }.onFailure { throw Gris("« $tag » introuvable (${it.message?.take(80)})") }
+        j.idle(PAUSE_MS)
+    }
+
+    /**
+     * V16-1: a part's row or ▶ (part_open_N, part_play_N) not on screen while its piece is folded in a group of
+     * pieces (« Voir les bouts »): the group that holds it, the last one starting at N or before, is unfolded first.
+     */
+    private fun deplier(tag: String) {
+        val n = PARTIE.matchEntire(tag)?.groupValues?.get(1)?.toIntOrNull() ?: return
+        if (j.exists(tag)) return
+        val groupe = runCatching { ecran() }.getOrDefault(emptyList())
+            .mapNotNull { GROUPE.matchEntire(it)?.groupValues?.get(1)?.toIntOrNull() }
+            .filter { it <= n }.maxOrNull() ?: return
+        runCatching { j.tap("song_section_open_$groupe", attenteMs) }
         j.idle(PAUSE_MS)
     }
 
@@ -231,6 +263,8 @@ class ScenariosTour10(
         const val PREFIXE = "t10|"
         const val GRANDE_POLICE = 1.3f
         const val TABLETTE_DP = 600
+        private val PARTIE = Regex("part_(?:open|play)_(\\d+)")
+        private val GROUPE = Regex("song_section_open_(\\d+)")
         private const val PAUSE_MS = 600L
         private const val ROTATION_MS = 1_500L
         /** The last pad's peak may be lower than its loudest neighbour's, not under this share of it. */
@@ -240,7 +274,7 @@ class ScenariosTour10(
         val OPS = setOf(
             "grand", "tablette", "fr", "studio", "choix", "simple", "tap", "tapsi", "unde", "pause", "paysage", "debout", "retour",
             "jouer", "arreter", "jouerarreter", "charge", "propre", "sonne", "arret", "tampon0", "tampon", "scen", "cretes",
-            "vu", "pasvu", "vuexp", "pasvuexp", "memo", "change", "egal", "sansmots",
+            "vu", "pasvu", "vuexp", "pasvuexp", "seules", "memo", "change", "egal", "sansmots",
         )
 
         private fun ctrl(code: String, suffixe: String, label: String, oracle: String, estimeS: Int, recette: String) = Scenario(
@@ -255,8 +289,20 @@ class ScenariosTour10(
         val LOURDS_T10 = listOf("phonk", "liquid_dnb", "reggaeton", "industrial_techno", "drill", "deep_house", "jungle", "grime", "jump_up")
 
         private const val STUDIO_ONGLETS = "vuexp=^tab_.+"
-        private const val PLUS = "unde=tab_Plus,top_more"
+        // BenStudio Test v18 (MISC-23, mo5): with ↶ at the thumb, « Plus » and « Partager » leave the top bar for the
+        // thumb bar (thumb_more in Simple, thumb_share in Pro): the checks look for every place they can be.
+        private const val PLUS = "unde=tab_Plus,top_more,thumb_more"
+        private const val PARTAGER = "unde=top_share,thumb_share"
         private const val AIDE = "studio;$PLUS;tap=tool_Aide;vu=help_page"
+
+        /**
+         * RV-MISC23 (the chef's call: G15 kept, Recette stays in Simple): the tiles of Simple's Plus page, as
+         * AppSpaces.simplePlusEntries makes them (private to the app: kept in step by hand); « ? »: shown only when offered.
+         */
+        const val SIMPLE_PLUS = "plus_home?,plus_projects,plus_files?,plus_voice,plus_library,plus_mine,plus_remix,tool_Aide,tool_Reglages,plus_mode,plus_live,plus_bug?,tool_Recette"
+
+        /** The Plus page's own buttons and its scrolling box (AppSpaces: plus_tiles_*), not entries. */
+        private val PLUS_BOUTONS = setOf("plus_back", "plus_leave", "plus_tiles_full", "plus_tiles_compact", "plus_tiles_list")
         private const val ANGLAIS = "Solo on|\\bMute\\b|\\bUndo\\b|\\bRedo\\b"
 
         /** One check per fix (the acceptance sentence is its oracle). */
@@ -268,11 +314,11 @@ class ScenariosTour10(
         } + listOf(
             ctrl("T10-PAD6", "", "le pad 6 s'entend", "Dans le Live, le pad 6 s'entend aussi fort que ses voisins.", 30, "cretes=3,4,5"),
             ctrl("F131", "", "Retour ferme la feuille d'abord", "Retour ferme d'abord la feuille ouverte ; il ne sort du projet qu'en dernier.", 15, "studio;tap=top_tempo;vu=tempo_sheet;retour;pasvu=tempo_sheet;$STUDIO_ONGLETS"),
-            ctrl("MISC-23", "", "pas de Recette en Simple", "En mode Simple, Plus ne montre pas la tuile Recette.", 20, "simple;$PLUS;vuexp=^(tool_|plus_).+;pasvu=tool_Recette"),
+            ctrl("MISC-23", "", "Plus en Simple : ses seules tuiles", "En mode Simple, Plus montre ses tuiles à lui, Recette comprise, et aucune du mode Pro.", 20, "simple;$PLUS;seules=$SIMPLE_PLUS"),
             ctrl("mo26", "", "pas de Hz ni dB en Simple", "En mode Simple, je ne lis ni Hz, ni dB, ni « mes. », ni « Acid 303 ».", 20, "fr;simple;sansmots=\\b(Hz|dB)\\b|mes\\.|Acid 303;tapsi=tab_simple_Mix;sansmots=\\b(Hz|dB)\\b|mes\\.|Acid 303"),
             ctrl("mo9", "", "aucun mot anglais", "Je ne lis aucun mot anglais dans l'appli en français (Solo on, Mute…).", 20, "fr;studio;sansmots=$ANGLAIS;tap=tab_Mix;sansmots=$ANGLAIS"),
             ctrl("mo4", "", "« morceau », pas « projet »", "Je ne lis jamais « projet » pour mon morceau (sauf « Mes projets »).", 20, "fr;studio;tap=top_projects;vu=projects;sansmots=(?i)(?<!mes )\\bprojets?\\b(?! \\(\\.zip\\)| pour l)"),
-            ctrl("mo5", "", "partout « Partager »", "La même action s'appelle partout « Partager » : je ne lis ni « Renvoyer » ni « l'export ».", 15, "fr;studio;tap=top_share;vu=share_sheet;sansmots=Renvoyer|l'export"),
+            ctrl("mo5", "", "partout « Partager »", "La même action s'appelle partout « Partager » : je ne lis ni « Renvoyer » ni « l'export ».", 15, "fr;studio;$PARTAGER;vu=share_sheet;sansmots=Renvoyer|l'export"),
             ctrl("MISC-17", "", "jamais « tuto Facile »", "Je ne lis pas « tuto Facile » : le mode s'appelle Simple partout.", 15, "fr;$AIDE;sansmots=(?i)tuto facile"),
             ctrl("MISC-05", "", "fermer le choix du mode", "Je peux fermer le choix du mode, la carte Pro est là.", 15, "studio;tap=top_mode;vu=mode_card_pro;vu=mode_switch_close;tap=mode_switch_close;pasvu=mode_switch"),
             ctrl("G-2", "", "reprendre en paysage", "En paysage, la grande carte de l'accueil me laisse rouvrir mon morceau d'une touche.", 20, "choix;paysage;vu=launch_continue;tap=launch_continue;$STUDIO_ONGLETS"),
@@ -296,7 +342,7 @@ class ScenariosTour10(
             neuf("curieux_aide", C, "Curieux : ouvrir l'Aide", "la page d'Aide s'ouvre", 15, AIDE),
             neuf("curieux_tuto_choix", C, "Curieux : le choix des tutos, puis retour", "le choix des tutos s'ouvre et son bouton retour le ferme", 20, "$AIDE;tap=help_tuto;vu=tuto_chooser;tap=tuto_chooser_back;pasvu=tuto_chooser"),
             neuf("curieux_padlive_retour", C, "Curieux : les pads, puis Retour", "Retour depuis les pads ramène à l'accueil", 15, "choix;tap=launch_padlive;vu=padlive_title;retour;vu=launch"),
-            neuf("curieux_partager_ferme", C, "Curieux : ouvrir et fermer Partager", "la feuille Partager se ferme par sa croix", 15, "studio;tap=top_share;vu=share_sheet;tap=share_close;pasvu=share_sheet"),
+            neuf("curieux_partager_ferme", C, "Curieux : ouvrir et fermer Partager", "la feuille Partager se ferme par sa croix", 15, "studio;$PARTAGER;vu=share_sheet;tap=share_close;pasvu=share_sheet"),
             neuf("curieux_lecture_pouce", C, "Curieux : le gros bouton lecture", "le gros bouton lance le son et l'arrête", 15, "studio;tap=thumb_play;sonne;tap=thumb_play;arret"),
             neuf("curieux_mode_simple", C, "Curieux : passer en mode Simple", "les onglets du mode Simple apparaissent", 15, "simple;vuexp=^tab_simple_.+"),
             neuf("curieux_mots_accueil", C, "Curieux : l'accueil en français", "aucun mot anglais (project, song, play, start) à l'accueil", 10, "fr;choix;sansmots=(?i)\\b(project|song|play|start)\\b"),
@@ -308,15 +354,15 @@ class ScenariosTour10(
             neuf("motive_simple_jouer", M, "Débutant motivé : jouer en mode Simple", "le son sort et s'arrête en mode Simple", 20, "simple;jouer;sonne;arreter;arret"),
             neuf("motive_aide_retour", M, "Débutant motivé : l'Aide, puis Retour", "Retour ferme l'Aide", 15, "$AIDE;retour;pasvu=help_page"),
             neuf("motive_tuto_retour", M, "Débutant motivé : le choix des tutos, puis Retour", "Retour ferme le choix des tutos", 20, "$AIDE;tap=help_tuto;vu=tuto_chooser;retour;pasvu=tuto_chooser"),
-            neuf("motive_grand_partage", M, "Débutant motivé en grande police : Partager", "en grande police, la croix de Partager est là et ferme la feuille", 15, "grand;studio;tap=top_share;vu=share_close;tap=share_close;pasvu=share_sheet"),
+            neuf("motive_grand_partage", M, "Débutant motivé en grande police : Partager", "en grande police, la croix de Partager est là et ferme la feuille", 15, "grand;studio;$PARTAGER;vu=share_close;tap=share_close;pasvu=share_sheet"),
 
-            neuf("moyen_retour_partage", Y, "Moyen : Retour ferme Partager", "Retour ferme la feuille Partager, le studio reste", 15, "studio;tap=top_share;vu=share_sheet;retour;pasvu=share_sheet;$STUDIO_ONGLETS"),
+            neuf("moyen_retour_partage", Y, "Moyen : Retour ferme Partager", "Retour ferme la feuille Partager, le studio reste", 15, "studio;$PARTAGER;vu=share_sheet;retour;pasvu=share_sheet;$STUDIO_ONGLETS"),
             neuf("moyen_paysage_jouer", Y, "Moyen : tourner le téléphone en jouant", "le son continue sans décrochage quand on tourne le téléphone", 25, "studio;jouer;paysage;pause=3000;sonne;propre;debout;arreter"),
             neuf("moyen_simple_onglets_jouer", Y, "Moyen : changer d'onglet en Simple en jouant", "le son continue sans décrochage d'un onglet Simple à l'autre", 25, "simple;jouer;tap=tab_simple_Mix;tap=tab_simple_Morceau;sonne;propre;arreter"),
             neuf("moyen_tempo_jouer", Y, "Moyen : le tempo en jouant", "le tempo change pendant la lecture sans décrochage", 25, "studio;memo=top_tempo;jouer;tap=top_tempo_plus;tap=top_tempo_plus;change=top_tempo;sonne;propre;tap=top_tempo_minus;tap=top_tempo_minus;egal=top_tempo;arreter"),
             neuf("moyen_mode_ferme", Y, "Moyen : Retour ferme le choix du mode", "Retour ferme le choix du mode", 15, "studio;tap=top_mode;vu=mode_switch;retour;pasvu=mode_switch"),
             neuf("moyen_reprise_accueil", Y, "Moyen : reprendre depuis l'accueil", "la carte de l'accueil rouvre le studio", 20, "choix;tap=launch_continue;$STUDIO_ONGLETS"),
-            neuf("moyen_mots_partage", Y, "Moyen : Partager en français", "aucun mot anglais (share, export, file) dans Partager", 15, "fr;studio;tap=top_share;vu=share_sheet;sansmots=(?i)\\b(share|export|file)\\b"),
+            neuf("moyen_mots_partage", Y, "Moyen : Partager en français", "aucun mot anglais (share, export, file) dans Partager", 15, "fr;studio;$PARTAGER;vu=share_sheet;sansmots=(?i)\\b(share|export|file)\\b"),
             neuf("moyen_tuto_simple", Y, "Moyen : les tutos en mode Simple", "le choix des tutos s'ouvre en mode Simple et Retour le ferme", 25, "simple;$PLUS;tap=tool_Aide;vu=help_page;tap=help_tuto;vu=tuto_chooser;retour;pasvu=tuto_chooser"),
 
             neuf("confirme_jouer_arreter_20", F, "Confirmé : 20 départs-arrêts rapides", "aucun décrochage et la lecture s'arrête après 20 départs", 40, "studio;jouerarreter=20;propre;arret"),
@@ -324,7 +370,7 @@ class ScenariosTour10(
             neuf("confirme_charge_hard_techno", F, "Confirmé : hard techno sous charge", "aucun bloc à plus de 100 % pendant 15 s de hard techno", 75, "scen=style:hard_techno;jouer;charge=15000;propre;arreter"),
             neuf("confirme_paysage_retour", F, "Confirmé : Retour en paysage", "en paysage, Retour ferme la feuille du tempo et laisse le studio", 20, "studio;paysage;tap=top_tempo;vu=tempo_sheet;retour;pasvu=tempo_sheet;$STUDIO_ONGLETS;debout"),
             neuf("confirme_simple_en_jouant", F, "Confirmé : passer en Simple en jouant", "le passage en Simple pendant la lecture ne fait aucun décrochage", 25, "studio;jouer;simple;propre"),
-            neuf("confirme_partage_jouer", F, "Confirmé : Partager pendant la lecture", "le son continue sans décrochage, feuille Partager ouverte puis fermée", 25, "studio;jouer;tap=top_share;vu=share_sheet;sonne;tap=share_close;pasvu=share_sheet;sonne;propre;arreter"),
+            neuf("confirme_partage_jouer", F, "Confirmé : Partager pendant la lecture", "le son continue sans décrochage, feuille Partager ouverte puis fermée", 25, "studio;jouer;$PARTAGER;vu=share_sheet;sonne;tap=share_close;pasvu=share_sheet;sonne;propre;arreter"),
             neuf("confirme_padlive_defi", F, "Confirmé : le Défi des pads", "le Défi s'ouvre et montre ses points", 20, "choix;tap=launch_padlive;tap=padlive_challenge_open;vu=padlive_challenge_dots"),
             neuf("confirme_tablette_live", F, "Confirmé sur tablette : jouer dans le Live", "sur tablette, le Live lance et arrête le son", 25, "tablette;studio;tap=tab_Live;vu=live_screen;tap=live_play;sonne;tap=live_play;arret"),
 
@@ -332,7 +378,7 @@ class ScenariosTour10(
             neuf("pro_tablette_paysage", P, "Pro sur tablette : le studio couché", "sur tablette couchée, le studio s'ouvre et joue", 30, "tablette;paysage;studio;$STUDIO_ONGLETS;jouer;sonne;arreter;debout"),
             neuf("pro_grand_mode", P, "Pro en grande police : fermer le choix du mode", "en grande police, la croix du choix du mode est là et le ferme", 15, "grand;studio;tap=top_mode;vu=mode_switch_close;tap=mode_switch_close;pasvu=mode_switch"),
             neuf("pro_grand_reprise", P, "Pro en grande police : reprendre", "en grande police, la carte de l'accueil rouvre le studio", 20, "grand;choix;tap=launch_continue;$STUDIO_ONGLETS"),
-            neuf("pro_retour_chaine", P, "Pro : Retour, feuille après feuille", "Retour ferme Partager, puis la feuille du tempo, et laisse le studio", 25, "studio;tap=top_share;vu=share_sheet;retour;pasvu=share_sheet;tap=top_tempo;vu=tempo_sheet;retour;pasvu=tempo_sheet;$STUDIO_ONGLETS"),
+            neuf("pro_retour_chaine", P, "Pro : Retour, feuille après feuille", "Retour ferme Partager, puis la feuille du tempo, et laisse le studio", 25, "studio;$PARTAGER;vu=share_sheet;retour;pasvu=share_sheet;tap=top_tempo;vu=tempo_sheet;retour;pasvu=tempo_sheet;$STUDIO_ONGLETS"),
             neuf("pro_jouer_arreter_50", P, "Pro : 50 départs-arrêts rapides", "aucun décrochage et la lecture s'arrête après 50 départs", 80, "studio;jouerarreter=50;propre;arret"),
             neuf("pro_charge_reggaeton_paysage", P, "Pro : reggaeton couché sous charge", "aucun bloc à plus de 100 % pendant 15 s de reggaeton, téléphone couché", 80, "scen=style:reggaeton;paysage;jouer;charge=15000;propre;arreter;debout"),
             neuf("pro_mots_partout", P, "Pro : aucun mot anglais, onglet après onglet", "aucun mot anglais dans le studio, le Mix, les Sons et le Live", 30, "fr;studio;sansmots=$ANGLAIS|\\bShare\\b|\\bSettings\\b|\\bLoading\\b;tap=tab_Mix;sansmots=$ANGLAIS;tap=tab_Sons;sansmots=$ANGLAIS;tap=tab_Live;sansmots=$ANGLAIS"),

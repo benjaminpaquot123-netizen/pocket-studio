@@ -148,6 +148,17 @@ fun EffectsCard(ui: EffectsUi) {
  */
 fun cpuBusyNext(busy: Boolean, load: Float): Boolean = if (busy) load > 0.6f else load >= 0.8f
 
+/** The warning over time (REV-104). */
+class CpuBusyWatch {
+    private var busy = false
+
+    @Suppress("UNUSED_PARAMETER")
+    fun next(load: Float, callbacks: Long): Boolean {
+        busy = cpuBusyNext(busy, load)
+        return busy
+    }
+}
+
 /**
  * Each family's colour in the list. Tour 10, mo3 / T2: one accent for all of them (DESIGN principle 15: orange is
  * « choisi »), no yellow, violet or blue next to it; the family's name says which it is.

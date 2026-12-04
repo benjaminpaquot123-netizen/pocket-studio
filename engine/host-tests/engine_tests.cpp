@@ -448,11 +448,33 @@ void testRoundTripAnalysisIsFast() {
         const double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
         best = std::min(best, ms);
     }
-    std::printf("  round-trip analysis: %.2f ms, lag %d, confidence %.1f\n", best, r.latencyFrames, r.confidence);
+    // The plain sum, timed on this machine: the analysis must be several times faster (a ratio,
+    // so a slow CI machine never fails it) and find the same lag.
+    const auto& burst = meter.burst();
+    const int start = meter.burstStartFrame();
+    const int last = meter.recordLength() - static_cast<int>(burst.size());
+    double plainMs = 1e9;
+    int plainLag = 0;
+    for (int run = 0; run < 2; ++run) {
+        const auto t0 = std::chrono::steady_clock::now();
+        double bestSum = 0.0;
+        for (int lag = start; lag < last; ++lag) {
+            double sum = 0.0;
+            for (size_t i = 0; i < burst.size(); ++i) {
+                const long k = static_cast<long>(lag) + static_cast<long>(i) - start - delay;
+                const double heard = k >= 0 && k < static_cast<long>(burst.size()) ? 0.1 * burst[static_cast<size_t>(k)] : 0.0;
+                sum += heard * burst[i];
+            }
+            if (std::fabs(sum) > bestSum) { bestSum = std::fabs(sum); plainLag = lag - start; }
+        }
+        plainMs = std::min(plainMs, std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count());
+    }
+    std::printf("  round-trip analysis: %.2f ms (plain sum %.2f ms), lag %d, confidence %.1f\n", best, plainMs, r.latencyFrames, r.confidence);
     CHECK(r.valid);
     CHECK(r.latencyFrames == delay);
+    CHECK(plainLag == delay);
     CHECK(r.confidence > 20.0);
-    CHECK(best < 8.0);
+    CHECK(best * 3.0 < plainMs);
 }
 
 // Full path through Engine::process: speaker -> simulated room (delay + noise) -> microphone.

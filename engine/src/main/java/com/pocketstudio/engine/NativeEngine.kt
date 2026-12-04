@@ -632,8 +632,15 @@ object NativeEngine {
         )
     }
 
-    external fun start(): Boolean
-    external fun stop()
+    /** Opens the audio stream (on [streamSwitch]'s thread; waits behind a stop still closing). */
+    fun start(): Boolean = loaded && streamSwitch.start()
+    /** Closes the audio stream without blocking the caller (REV-1: never freezes the screen). */
+    fun stop() {
+        if (loaded) streamSwitch.stop()
+    }
+    private val streamSwitch by lazy { StreamSwitch(::nativeStart, ::nativeStop) }
+    private external fun nativeStart(): Boolean
+    private external fun nativeStop()
     /**
      * An output device appeared or went (headphones, Bluetooth): when the sound was cut and could
      * not come back yet, the engine tries again at once instead of at its next delay. Never blocks.
@@ -1220,13 +1227,26 @@ enum class LatencyStart { Ok, MicUnavailable, OutputFailed, NotForeground, MicSi
 enum class LatencyFailure { None, NoInput, SilentInput, LowConfidence, Interrupted }
 
 /**
- * Opens and closes the audio stream (REV-1). Stub: runs both on the caller's thread.
+ * Opens and closes the audio stream on its own thread (REV-1): closing fades out for up to 40 ms
+ * and the driver may take far longer, never on the screen's thread. One thread, so a start queued
+ * after a stop runs after it (the order the app asked for). [stop] returns at once; [start] waits
+ * for its own result (the app needs it), behind a stop still running.
  */
 class StreamSwitch(private val open: () -> Boolean, private val close: () -> Unit) {
-    fun start(): Boolean = open()
-    fun stop() = close()
+    private val thread = java.util.concurrent.Executors.newSingleThreadExecutor { r ->
+        Thread(r, "ps-audio-stream").apply { isDaemon = true }
+    }
+
+    fun start(): Boolean = thread.submit<Boolean> { open() }.get()
+
+    fun stop() {
+        thread.execute { close() }
+    }
+
     /** Waits until every queued switch has run (tests). */
-    fun settle() {}
+    fun settle() {
+        thread.submit {}.get()
+    }
 }
 
 data class LatencyResult(

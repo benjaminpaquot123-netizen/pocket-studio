@@ -66,8 +66,9 @@ class Tour9L8ShareWordsTest {
         // screen (distinct parts); the song's rows (a part played again counts again) are no longer said as a number.
         compose.setContent { PocketStudioTheme { ShareSheetContent(ShareSheetUi("Mon tube", 180, parts = 6, rows = 23, checks = emptyList()), ShareSheetActions()) } }
         val said = partsLine()
-        assertTrue(said, said.contains("6 parties"))
-        assertFalse("the 23 rows are said as a second count of parts: $said", said.contains("23"))
+        // Trap N3 (RESTES-A) over CS-8: the 23 rows are said, but as passages, never as a second count of parts.
+        assertTrue(said, said.contains("23 passages") && said.contains("6 parties différentes"))
+        assertFalse("the 23 rows are said as parts: $said", said.contains("23 parties"))
     }
 
     @Test
@@ -76,8 +77,9 @@ class Tour9L8ShareWordsTest {
         // not say its rows).
         compose.setContent { PocketStudioTheme { ShareSheetContent(ShareSheetUi("Mon tube", 83, parts = 6, rows = 23, checks = emptyList()), ShareSheetActions()) } }
         val said = partsLine()
-        assertTrue(said, said.contains("6 parties"))
-        assertFalse("the 23 rows are said as a second count of parts: $said", said.contains("23"))
+        // Trap N3 (RESTES-A) over CS-8: the 23 rows are said, but as passages, never as a second count of parts.
+        assertTrue(said, said.contains("23 passages") && said.contains("6 parties différentes"))
+        assertFalse("the 23 rows are said as parts: $said", said.contains("23 parties"))
     }
 
     @Test
@@ -98,7 +100,7 @@ class Tour9L8ShareWordsTest {
                 )
             }
         }
-        assertTrue(allText().contains("renomme aussi le morceau"))
+        assertTrue(allText().contains("renomme « Mon projet 3 » en « Mon tube »"))
         compose.onNodeWithTag("share_rename_project").performScrollTo().performClick()
         compose.waitForIdle()
         assertEquals(false, asked)

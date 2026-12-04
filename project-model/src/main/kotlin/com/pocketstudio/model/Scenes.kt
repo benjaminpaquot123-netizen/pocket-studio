@@ -184,7 +184,12 @@ internal fun Project.syncScenes(): Project {
         automation.flatMap { lane -> lane.sceneValues.filterValues { v -> v.any { it != null } }.keys } +
         scenesWithTakes() + mixer.insertScenes
     var size = all.size
-    while (size - 1 > index && all[size - 1].isEmpty && all[size - 1].label.isBlank() && size - 1 !in used) size--
+    // A slot only tapped has the lengths a fresh one gets (switchScene); one whose length the user changed stays.
+    val fresh = Scene()
+    fun tapped(s: Scene) = s.drums.steps == fresh.drums.steps && s.acid.length == fresh.acid.length &&
+        s.synthNotes.steps == fresh.synthNotes.steps &&
+        s.trackNotes.all { (id, clip) -> clip.steps == fresh.synthNotes.steps || clip.steps == tracks.firstOrNull { it.id == id }?.notes?.steps }
+    while (size - 1 > index && all[size - 1].isEmpty && all[size - 1].label.isBlank() && size - 1 !in used && tapped(all[size - 1])) size--
     val list = if (index == scene) withEditsInBarCopies(all.take(size), index, scenes[index].drums, drums) else all.take(size)
     return copy(
         scene = index,
@@ -520,10 +525,25 @@ fun Project.withBeatsPerBar(beats: Int): Project {
             loopSteps = (bars * to).coerceAtMost(AudioClip.MAX_LOOP / to * to),
         )
     }
+    // Notes and the 303 keep their number of bars too (REV-98: a one-bar loop in 3/4 stayed 16
+    // steps, so the scene lasted two bars). Notes past a shorter end stay hidden and come back.
+    fun convert(c: NoteClip): NoteClip {
+        val bars = ((c.steps + from - 1) / from).coerceAtLeast(1)
+        return c.copy(steps = (bars * to).coerceIn(NoteClip.MIN_STEPS, NoteClip.MAX_STEPS / to * to))
+    }
+    fun convert(a: AcidPattern): AcidPattern {
+        val bars = ((a.length + from - 1) / from).coerceAtLeast(1)
+        return a.copy(length = (bars * to).coerceAtMost(AcidPattern.MAX_STEPS / to * to))
+    }
     return copy(
         beatsPerBar = to / 4,
         drums = convert(drums),
-        scenes = scenes.map { it.copy(drums = convert(it.drums)) },
+        acid = convert(acid),
+        synthNotes = convert(synthNotes),
+        tracks = tracks.map { t -> t.copy(notes = convert(t.notes)) },
+        scenes = scenes.map { s ->
+            s.copy(drums = convert(s.drums), acid = convert(s.acid), synthNotes = convert(s.synthNotes), trackNotes = s.trackNotes.mapValues { (_, c) -> convert(c) })
+        },
         audioTracks = audioTracks.map { t -> t.copy(clip = t.clip?.let(::convert)) },
     ).sanitized()
 }

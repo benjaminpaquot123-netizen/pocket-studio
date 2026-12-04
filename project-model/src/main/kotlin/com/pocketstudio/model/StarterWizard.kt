@@ -965,6 +965,8 @@ object StarterWizard {
         val stem = Regex("""^(.+) \d+$""")
         fun key(scene: Int): Int {
             val label = labels.getOrNull(scene)?.takeIf { it.isNotBlank() } ?: return scene
+            // The assistant's « Fin » (LOT-COMPO-MODELE-1) plays the Intro again: the outro of the Intro's section.
+            if (label == PartIntents.ENDING_LABEL) labels.indexOf("Intro").takeIf { it in 0 until scene }?.let { return it }
             val section = stem.matchEntire(label)?.groupValues?.get(1) ?: return scene
             return labels.indexOf(section).takeIf { it in 0 until scene } ?: scene
         }

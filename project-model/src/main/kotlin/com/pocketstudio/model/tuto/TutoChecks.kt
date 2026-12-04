@@ -1652,10 +1652,8 @@ object TutoChecks {
         var q = p0
         val mine = q.automation.firstOrNull { it.target == t }
         if (mine == null && q.automation.size >= AutomationLane.MAX_LANES) {
-            // L33, REV-262: every lane drawn, the step still done: the curve with the fewest points makes room.
-            fun points(l: AutomationLane) = l.values.count { it != null } + l.sceneValues.values.sumOf { v -> v.count { it != null } } + l.songValues.count { it != null }
-            val free = q.automation.indexOfFirst { !drawn(it) }.takeIf { it >= 0 }
-                ?: q.automation.indices.minByOrNull { points(q.automation[it]) } ?: return null
+            // Only an empty lane makes room: a drawn curve of mine is never removed (fresh review of L33).
+            val free = q.automation.indexOfFirst { !drawn(it) }.takeIf { it >= 0 } ?: return null
             q = q.copy(automation = q.automation.filterIndexed { i, _ -> i != free })
         }
         // A loop curve drawn on that knob: it goes on in every part, the step's part gets the step's curve.

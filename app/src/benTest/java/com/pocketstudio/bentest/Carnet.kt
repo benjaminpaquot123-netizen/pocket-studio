@@ -107,6 +107,10 @@ class Passage(
     private val compteur: Boolean = false,
     /** Parts of at most this many tests (0: the whole list at once). */
     val partie: Int = 0,
+    /** Hears each step before it begins, with whether the last test ended failed or crashed. */
+    private val avant: (Etape, Boolean) -> Unit = { _, _ -> },
+    /** Why the app died since [Long] (Android's exit reason), for a crash with nothing read. */
+    private val raisonPlantage: (Long) -> String = { Reprise.APPLI_TUEE },
 ) {
     /** How many tests this run launches (the list after the retest's cut). */
     val total: Int get() = etapes.size

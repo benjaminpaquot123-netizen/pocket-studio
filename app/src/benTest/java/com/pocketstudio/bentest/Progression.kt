@@ -20,7 +20,10 @@ object Progression {
         val fini: Boolean,
         /** « Partie k sur n finie » when the run stands at the end of a part, else null. */
         val partieFinie: String? = null,
+        val aRejouer: Int = 0,
     ) {
+        fun accueil(): String = ""
+
         /** « partiel : 83 sur 240 » for a report sent before the run's end, null once it is over. */
         fun partiel(): String? = if (fini) null else "partiel : $joues sur $total"
     }

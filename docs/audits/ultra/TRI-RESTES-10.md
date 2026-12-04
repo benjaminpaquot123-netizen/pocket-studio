@@ -235,10 +235,17 @@ Rangé par le chef (G13, 2026-12-02). Rejeu d'abord : un défaut déjà juste se
 
 ## Hors plan (G13, rangé par le chef le 2026-12-02)
 
-- F035, F038 : non reproduits au tour 9 (Tour9TutoAfterTheDemoTest et Tour9TutoGoToThePartTest verts, gardés) : fermés.
-- F041 : la phrase contredit `Tour6TutoCellsPanel100Test` (cases guides exigées sur « Passer à 2 mesures ») ; le chef tranche pour le test (ligne DECISIONS 2026-12-02) : fermé.
-- R30, R42, R43 : idées long terme (MIDI, refaire l'audit, « son pro »), pas des défauts.
-- R207 à R231 : goût des sons, à l'oreille de Benjamin (ligne SONS-207-231 ci-dessous) ; les sons libres sont entrés, rien à coder sans son nouvel avis.
+Classement L09 (2026-12-04), chacun : fait (commit), sans objet, ou renvoyé à un lot nommé.
+
+| ID | Classement | Preuve |
+|---|---|---|
+| F035 | sans objet (non reproduit) | `Tour9TutoAfterTheDemoTest` vert au tour 9, gardé comme garde-fou. |
+| F038 | sans objet (non reproduit) | `Tour9TutoGoToThePartTest` vert au tour 9, gardé comme garde-fou. |
+| F041 | sans objet (tranché pour le test) | La phrase contredit `Tour6TutoCellsPanel100Test` (cases guides exigées sur « Passer à 2 mesures ») ; le chef a tranché (DECISIONS 2026-12-02). |
+| R30 | sans objet (idée long terme : MIDI) | Pas un défaut. |
+| R42 | sans objet (idée long terme : refaire l'audit) | Pas un défaut. |
+| R43 | sans objet (idée long terme : « son pro ») | Pas un défaut. |
+| R207 à R231 | sans objet côté code ; renvoyés à la ligne SONS-207-231 ci-dessous (avis de Benjamin à l'oreille) | Goût des sons ; les sons libres sont entrés, rien à coder sans son nouvel avis. |
 
 ## À part : ce qui ne se corrige pas sans Benjamin, un testeur ou le chef (15)
 

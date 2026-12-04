@@ -129,3 +129,4 @@
 - 20 h 4b : FIX-P4C bloqué (pas reproductible), 11,95 $, archivé ; son diagnostic seul (message du test « quitter le morceau en jouant ») part en paquet p4c de1ea4d15, en CI.
 - 21 h 0a : L34 MOTS ouvert (session_014RxrDJqZazu7uREeXFXyet, eq/l34-mots, 13 défauts : C-2/REV-212, COMPO-MODELE-5, TUTO-ECRANS-2, REV-124/92/242/231/88/243, ECRANS-RESTES-1, T14-N28/N30/N33). N26, N27, N29, N31 → T14-TUTO-2 ou restes. Au travail : T14-TUTO-1, L15, L34.
 - 21 h 0b : L15 fini f242beca (4,36 $, archivé) : faits REV-152, REV-8, RET-206b, REV-1 en partie ; déjà faits REV-65/72/6/171 ; restes REV-5, REV-128 (cœur), fin de REV-1 (AppRoot.kt). Paquet l15 0a8f0cde0 en CI. L09 DOCS ouvert (session_014RxrDNUwxkMYrCxaKx1Uk1, eq/l09-docs, texte seul). Au travail : T14-TUTO-1, L34, L09.
+- 21 h 1a : L09 DOCS fini 33635be5 (5,63 $, archivé), texte seul : entré directement (CI du parent).

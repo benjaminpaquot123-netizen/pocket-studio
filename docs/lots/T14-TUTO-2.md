@@ -24,5 +24,10 @@ Branche `eq/t14-tuto-2`, partie de `origin/eq/t14-tuto-1`. Rouge puis vert pour 
 
 ## Tests de fin
 - project-model : I18nCatalogTest, *Tuto*, T14Tuto2TextsTest, T11KitAwayTest : verts.
-- app : com.pocketstudio.app.tuto.* et les tests du kit (voir le commit) : voir la ligne finale.
-- tuto-sweep.sh, selftest.sh : voir la ligne finale.
+- app : com.pocketstudio.app.tuto.*, T14KitNameFollowsStyle, Lot6VmTutoKitName, Tour9L15KitSoundNames, L26KitKeepsOwnSounds, Kit808, RemixVoiceVm : verts.
+- tuto-sweep.sh : validation 0 ligne, texte 0 ligne, écran 14 lignes (techno seulement, banc/amenée-ratée et finition/texte-coupé, cours non touché) : 0 chapitre bloqué, 0 grave neuf.
+- selftest.sh : vert (382 verts, 0 rouge, 166 sautés).
+- Relecture neuve (sous-agent) : rien de grave. Deux points mineurs, en restes :
+  - kitName N12 compte les packs sans vérifier que ce sont ceux du style (deux packs étrangers mis à la main dans un projet boom bap affichent « Boom bap ») : il faut une table id de pack → nom (PackPicks n'a que les ids) ;
+  - kitName N14 : un pack portant le nom d'un autre style, choisi à la main, s'affiche au nom du style du projet.
+- Hors lot, vu par la relecture : synthwave.json, étape hat_vel, dit encore « cases 1, 2, 3, 4 » (même faute que N2).

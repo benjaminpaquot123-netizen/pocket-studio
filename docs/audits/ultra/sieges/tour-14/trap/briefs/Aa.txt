@@ -1,0 +1,11 @@
+First read and follow docs/audits/ultra/sieges/tour-14/trap/consignes-testeur.md (method v2) and write your report with EXACTLY its template.
+SEAT=docs/audits/ultra/sieges/tour-14/trap/lotA/a (seat a, lot A; lang fr, device phone, font 100, mode simple, options -, mission simple, budget 700 gestures).
+Profile (id t14-trap): Débutant motivé, 22 ans, fan de trap, jamais fait de musique : en mode Simple seulement, pars de zéro, choisis le style Trap et construis un morceau complet de 3 minutes (± 10 s) avec une vraie forme : intro, couplet, refrain, couplet 2, refrain, pont, refrain, fin. Tu veux les sons du style : 808 qui tient, charleys en roulements (triolets, doubles), caisse claire trap ; si l'appli te propose des sons génériques au lieu de ceux-là, note-le. Varie les parties, règle le mix simplement (808 et kick qui s'entendent), sauvegarde, ressors du projet et rouvre-le, puis exporte le morceau. Note chaque geste introuvable ou chose impossible en Simple. Act as this person (habits, patience, vocabulary).
+Mission simple; its 3 goals (ids, the bench checks them): son (un son joue), partie (une 2e partie), jamais-pro (jamais passé en Pro).
+Promises to check, one « promesse: » line each in your report, with its id (one line per id, never twice):
+  - id=t14-trap-1 | le morceau dure 3 min (± 10 s)
+  - id=t14-trap-2 | le projet rouvert est identique (parties, sons, réglages)
+  - id=t14-trap-3 | l export se retrouve et dure la même chose que le morceau
+  - id=t14-trap-4 | le style Trap propose ses sons (808, charleys en roulements, caisse claire trap)
+Your report docs/audits/ultra/sieges/tour-14/trap/lotA/a/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
+Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.

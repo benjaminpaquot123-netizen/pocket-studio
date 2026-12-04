@@ -83,15 +83,18 @@ void testSilentStripsStayInBudget() {
 }
 
 // Waking: the first hit after seconds of silence goes through its strip's effects at once (none of
-// it lost to the skipped silence), as when every effect ran on the silence.
-void testQuietStripWakesOnItsFirstHit() {
+// it lost to the skipped silence), as when every effect ran on the silence. Strong (L10): the insert
+// is proven asleep before the hit (the test fails without the skip), and the hit sounds as the same
+// hit played at once, never asleep.
+float firstKickPeak(int silentBlocks, bool* asleep) {
     using S = ps::InsertSlot;
     ps::Engine engine(kRate);
     const int slot = ps::Mixer::kDrums * ps::Mixer::kInserts;
     engine.post({ps::CommandType::SetInsertType, 0.0f, slot, S::ClipperFx});
     engine.post({ps::CommandType::SetTempo, 120.0f});
     std::vector<float> out(kBlock * kChannels);
-    for (int i = 0; i < static_cast<int>(3 * kRate) / kBlock; ++i) engine.process(nullptr, 0, 0, out.data(), kBlock, kChannels);
+    for (int i = 0; i < silentBlocks; ++i) engine.process(nullptr, 0, 0, out.data(), kBlock, kChannels);
+    if (asleep != nullptr) *asleep = engine.mixer().insertAsleep(ps::Mixer::kDrums, 0);
     engine.post({ps::CommandType::SetDrumHit, 1.0f, ps::DrumKit::Kick, 0});
     engine.post({ps::CommandType::SetTransport, 1.0f, 0});
     float peak = 0.0f;
@@ -99,13 +102,121 @@ void testQuietStripWakesOnItsFirstHit() {
         engine.process(nullptr, 0, 0, out.data(), kBlock, kChannels);
         for (float v : out) peak = std::max(peak, std::fabs(v));
     }
-    std::printf("  first kick after 3 s of silence through a clipper: peak %.3f\n", peak);
+    return peak;
+}
+
+void testQuietStripWakesOnItsFirstHit() {
+    bool asleep = false;
+    const float peak = firstKickPeak(static_cast<int>(3 * kRate) / kBlock, &asleep);
+    const float awake = firstKickPeak(1, nullptr);
+    std::printf("  first kick after 3 s of silence through a clipper: asleep %d, peak %.4f (never asleep %.4f)\n",
+                asleep ? 1 : 0, peak, awake);
+    CHECK(asleep);  // the clipper was skipped on the silence
     CHECK(peak > 0.05f);
     CHECK(std::isfinite(peak));
+    CHECK(std::fabs(peak - awake) < 0.01f * awake);  // nothing of the hit lost to the sleep
+}
+
+// The synth's post stages (drive, mid layer) sleep on silence, and the first note after the sleep
+// sounds as a note played on a synth that never slept (LOT-CHARGE-MOTEUR-5).
+ps::Synth& postSynth(ps::Synth& synth, int rate) {
+    synth.prepare(rate);
+    synth.setParam(ps::Synth::Drive, 1.0f);
+    synth.setParam(ps::Synth::MidLayer, 0.5f);
+    synth.setParam(ps::Synth::Lfo1ToPitch, 0.0f);
+    synth.setParam(ps::Synth::Lfo2ToCutoff, 0.0f);
+    return synth;
+}
+
+void renderFrames(ps::Synth& synth, int frames) {
+    std::vector<float> l(kBlock), r(kBlock);
+    for (int done = 0; done < frames; done += kBlock) {
+        const int n = std::min(kBlock, frames - done);
+        std::fill(l.begin(), l.end(), 0.0f);
+        std::fill(r.begin(), r.end(), 0.0f);
+        synth.render(l.data(), r.data(), n);
+    }
+}
+
+double noteRms(ps::Synth& synth) {
+    synth.noteOn(45, 1.0f);
+    std::vector<float> l(kBlock), r(kBlock);
+    double sum = 0.0;
+    int count = 0;
+    for (int done = 0; done < kRate / 2; done += kBlock) {
+        std::fill(l.begin(), l.end(), 0.0f);
+        std::fill(r.begin(), r.end(), 0.0f);
+        synth.render(l.data(), r.data(), kBlock);
+        for (int i = 0; i < kBlock; ++i) sum += double(l[static_cast<size_t>(i)]) * l[static_cast<size_t>(i)] + double(r[static_cast<size_t>(i)]) * r[static_cast<size_t>(i)];
+        count += 2 * kBlock;
+    }
+    return std::sqrt(sum / count);
+}
+
+void testSynthPostSleepsAndWakes() {
+    ps::Synth slept, fresh;
+    postSynth(slept, kRate);
+    postSynth(fresh, kRate);
+    renderFrames(slept, 3 * kRate);
+    renderFrames(fresh, kRate / 2);
+    const bool asleep = slept.postAsleep(), freshAsleep = fresh.postAsleep();
+    const double a = noteRms(slept), b = noteRms(fresh);
+    std::printf("  synth post stages: asleep after 3 s %d (0.5 s: %d), first note %.2f dB vs never asleep\n",
+                asleep ? 1 : 0, freshAsleep ? 1 : 0, 20.0 * std::log10(a / b));
+    CHECK(asleep);
+    CHECK(!freshAsleep);
+    CHECK(!slept.postAsleep());  // the note woke them
+    CHECK(b > 1e-3);
+    CHECK(std::fabs(20.0 * std::log10(a / b)) < 0.1);
+}
+
+// Loading a preset (its settings, one by one) wakes the post stages (LOT-CHARGE-MOTEUR-3).
+void testSynthPresetWakesPost() {
+    ps::Synth synth;
+    postSynth(synth, kRate);
+    renderFrames(synth, 3 * kRate);
+    const bool before = synth.postAsleep();
+    synth.setParam(ps::Synth::Cutoff, 0.8f);
+    std::printf("  synth post stages: asleep %d, after a preset's setting %d\n", before ? 1 : 0, synth.postAsleep() ? 1 : 0);
+    CHECK(before);
+    CHECK(!synth.postAsleep());
+}
+
+// The 2 s of quiet before a sleep are 2 s at every rate (LOT-CHARGE-MOTEUR-6).
+void testQuietIsTwoSecondsAtEveryRate() {
+    using S = ps::InsertSlot;
+    for (int rate : {44100, 48000, 96000}) {
+        ps::Engine engine(rate);
+        const int slot = ps::Mixer::kDrums * ps::Mixer::kInserts;
+        engine.post({ps::CommandType::SetInsertType, 0.0f, slot, S::ClipperFx});
+        std::vector<float> out(kBlock * kChannels);
+        const auto run = [&](int frames) {
+            for (int done = 0; done < frames; done += kBlock) engine.process(nullptr, 0, 0, out.data(), kBlock, kChannels);
+        };
+        run(rate * 3 / 2);
+        const bool early = engine.mixer().insertAsleep(ps::Mixer::kDrums, 0);
+        run(rate);
+        const bool late = engine.mixer().insertAsleep(ps::Mixer::kDrums, 0);
+        ps::Synth synth;
+        postSynth(synth, rate);
+        renderFrames(synth, rate * 3 / 2);
+        const bool synthEarly = synth.postAsleep();
+        renderFrames(synth, rate);
+        const bool synthLate = synth.postAsleep();
+        std::printf("  %d Hz: insert asleep at 1.5 s %d, 2.5 s %d; synth %d, %d\n", rate, early ? 1 : 0, late ? 1 : 0,
+                    synthEarly ? 1 : 0, synthLate ? 1 : 0);
+        CHECK(!early);
+        CHECK(late);
+        CHECK(!synthEarly);
+        CHECK(synthLate);
+    }
 }
 
 }  // namespace charge
 
 #define PS_CHARGE_TESTS                                                         \
     {"charge_silent_strips_stay_in_budget", charge::testSilentStripsStayInBudget}, \
-    {"charge_quiet_strip_wakes_on_its_first_hit", charge::testQuietStripWakesOnItsFirstHit},
+    {"charge_quiet_strip_wakes_on_its_first_hit", charge::testQuietStripWakesOnItsFirstHit},     \
+    {"charge_synth_post_sleeps_and_wakes", charge::testSynthPostSleepsAndWakes},                 \
+    {"charge_synth_preset_wakes_post", charge::testSynthPresetWakesPost},                         \
+    {"charge_quiet_is_two_seconds_at_every_rate", charge::testQuietIsTwoSecondsAtEveryRate},

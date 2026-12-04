@@ -72,6 +72,8 @@ public:
     int latency() const { return chain_->latency(); }
 
     void prepare(int sampleRate);
+    // Charge (CHARGE-MOTEUR): the insert sleeps on silence, skipped (tests).
+    bool insertAsleep(int ch, int slot) const { return quiet_[static_cast<size_t>(ch)][static_cast<size_t>(slot)] >= kQuietFrames; }
     void setVolume(int ch, float v);   // 0..1 (0.8 = unity, up to +2 dB); kMaster: the master fader (after the
                                        // master chain, at most unity: the song's fades)
     void setPan(int ch, float pan);    // -1..1

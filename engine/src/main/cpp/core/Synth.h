@@ -102,6 +102,8 @@ public:
 
     void prepare(int sampleRate);  // not real-time safe the first time (filter setup)
     void setParam(Param param, float value);  // value 0..1
+    // Charge (CHARGE-MOTEUR): the post stages sleep on silence (tests).
+    bool postAsleep() const { return postQuiet_ >= kPostQuietFrames; }
     float param(Param param) const { return params_[static_cast<size_t>(param)]; }
 
     void noteOn(int midiNote, float velocity, int frameOffset = 0);

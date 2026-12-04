@@ -204,8 +204,9 @@ class ToutTester(
 
     /** Partager › « Vidéo pour les réseaux » › Créer: the MP4 read back (9:16 standing), then the share menu it opens left. */
     private fun video(started: Long, step: String = "export_video"): String {
-        if (!j.exists("top_share")) j.tap("tab_Structure")
-        j.tap("top_share")
+        if (!j.exists("top_share") && !j.exists("thumb_share")) j.tap("tab_Structure")
+        // BenStudio Test v18 (mo5): with ↶ at the thumb, « Partager » is the thumb bar's.
+        j.tap(if (j.exists("top_share")) "top_share" else "thumb_share")
         j.await("share_video", 30_000)
         j.tap("share_video")
         j.await("video_create", 30_000)

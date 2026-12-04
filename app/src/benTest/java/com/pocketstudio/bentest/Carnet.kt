@@ -138,14 +138,10 @@ class Passage(
                 carnet.add(Carnet.NOTE, step, REJOUEE)
                 return@filter false
             }
-            // V3, a run in parts: a test cut by an update or a crash resumes in the next part, once (its crash noted).
-            if (partie > 0 && jamaisRejouee(lines, step)) {
-                if (text.isNotBlank()) {
-                    carnet.add(Carnet.NOTE, step, "$COUPEE\n$text")
-                    runCatching { onCrash(step) }
-                } else {
-                    carnet.add(Carnet.NOTE, step, "$COUPEE\n${raison(lines, step)}")
-                }
+            // V3, a run in parts: a test cut by an update (no crash read) resumes in the next part, once.
+            // V17-4: a crash read stays a crash, never a note a replay turns into a success.
+            if (partie > 0 && text.isBlank() && jamaisRejouee(lines, step)) {
+                carnet.add(Carnet.NOTE, step, "$COUPEE\n${raison(lines, step)}")
                 carnet.add(Carnet.NOTE, step, REJOUEE_PARTIE)
                 return@filter false
             }
@@ -177,7 +173,7 @@ class Passage(
     private companion object {
         const val REJOUEE = "interrompue par une sortie de l'appli, sans plantage lu : rejouée"
         const val REJOUEE_PARTIE = "coupée (mise à jour ou plantage) : rejouée dans la partie suivante"
-        const val COUPEE = "plantage lu pendant ce test :"
+        const val COUPEE = "coupé pendant ce test :"
     }
 
     /** The steps still to do (none ended, or failed by the robot and not played again yet: v18), in its order. */

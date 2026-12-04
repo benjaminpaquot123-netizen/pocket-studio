@@ -984,12 +984,31 @@ private fun RulerCorner(width: Dp, colors: TimelinePalette) {
         }.padding(start = 12.dp),
     ) {
         Box(Modifier.height(BAND_H), contentAlignment = Alignment.CenterStart) {
-            Text(tr("Parties"), style = MaterialTheme.typography.labelSmall, color = Neon.TextSecondary, maxLines = 1)
+            RulerLabel(tr("Parties"), BAND_H)
         }
         Box(Modifier.height(BARS_H), contentAlignment = Alignment.CenterStart) {
-            Text(tr("Mesures"), style = MaterialTheme.typography.labelSmall, color = Neon.TextSecondary, maxLines = 1)
+            RulerLabel(tr("Mesures"), BARS_H)
         }
     }
+}
+
+/**
+ * REV-248 (L35): the ruler's bands keep their height (the canvas draws the parts and the bars in them), so a large
+ * font, or a script with taller lines (Arabic, Chinese), shrinks the corner's label just enough to stay in its band.
+ */
+@Composable
+private fun RulerLabel(text: String, band: Dp) {
+    val style = MaterialTheme.typography.labelSmall
+    val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+    val bandPx = with(LocalDensity.current) { band.toPx() }
+    val tall = remember(text, style, measurer) { measurer.measure(text, style, maxLines = 1).size.height.toFloat() }
+    // A hair under the band: the line's height is not exactly linear in the font's size.
+    val room = (bandPx / tall.coerceAtLeast(1f)) * 0.97f
+    val fitted = if (room >= 1f) style else style.copy(
+        fontSize = style.fontSize * room,
+        lineHeight = if (style.lineHeight.isSp) style.lineHeight * room else style.lineHeight,
+    )
+    Text(text, style = fitted, color = Neon.TextSecondary, maxLines = 1)
 }
 
 /** A track's header: its colour, its name, M and S (its mixer channel); on one line when [wide] and low. */

@@ -340,6 +340,7 @@ fun LaunchScreen(ui: LaunchUi, actions: LaunchActions) {
 }
 
 /** « Continuer »: the last project's name, its style, its length and when it was last changed. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ContinueCard(ui: LaunchUi, onClick: () -> Unit, modifier: Modifier) {
     val shape = RoundedCornerShape(18.dp)
@@ -353,7 +354,8 @@ private fun ContinueCard(ui: LaunchUi, onClick: () -> Unit, modifier: Modifier) 
         horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            // REV-248 (L35): a row that wraps, so a large font puts the mode under « Continuer » rather than splitting it.
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(tr("Continuer"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = color)
                 // The project's own mode (owner, 2026-10-29), said quietly.
                 Text(

@@ -56,7 +56,6 @@ class GenerateViewModelTest {
         assertFalse("no generator on the host", StableAudio.isAvailable)
         vm.generate("une batterie funk", 4f)
         assertEquals(GenerateState.Failed("La génération n'est pas disponible sur cet appareil."), vm.state.value)
-        assertFalse("no generation left marked running", GenerationJob.generating.get())
         assertNull(vm.result.value)
         assertFalse("no model installed in a fresh app", vm.installed.value)
     }

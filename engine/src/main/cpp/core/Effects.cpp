@@ -1161,6 +1161,24 @@ constexpr const char* kChopPatterns[Chopper::kPatterns] = {"x.x.", "xx.x", "x..x
 
 void Chopper::setParam(int p, float v) { setClamped(p_, p, v); }
 
+namespace {
+// The chopper's step at `pos` frames into a beat of `beat` frames, in `split` steps: with the
+// song's swing, the second sixteenth of each pair starts swing x a sixteenth late (the sequencer's
+// grid); in 32nds, each (swung) sixteenth splits in two halves.
+int chopStep(int64_t pos, int64_t beat, double swing, int split) {
+    if (swing <= 0.0) return static_cast<int>(pos * split / beat);
+    const double sixteenth = static_cast<double>(beat) / 4.0;
+    const double first = sixteenth * (1.0 + swing);
+    const double p = static_cast<double>(pos);
+    const int pair = std::min(1, static_cast<int>(p / (2.0 * sixteenth)));
+    const double inPair = p - pair * 2.0 * sixteenth;
+    const bool second = inPair >= first;
+    const double frac = second ? (inPair - first) / (sixteenth * (1.0 - swing)) : inPair / first;
+    const int six = pair * 2 + (second ? 1 : 0);
+    return split == 8 ? six * 2 + (frac >= 0.5 ? 1 : 0) : six;
+}
+}  // namespace
+
 void Chopper::process(float* l, float* r, int n) {
     const char* pattern = kChopPatterns[std::min(kPatterns - 1, static_cast<int>(p_[0] * kPatterns))];
     const float depth = p_[1];
@@ -1170,7 +1188,7 @@ void Chopper::process(float* l, float* r, int n) {
         if (i == pending_) {
             sinceBeat_ = 0;  // the song's beat: the pattern starts again here
         }
-        const int step = static_cast<int>((sinceBeat_ % beatFrames_) * split / beatFrames_);
+        const int step = chopStep(sinceBeat_ % beatFrames_, beatFrames_, swing_, split);
         const bool on = pattern[step % 4] == 'x';
         const float target = on ? 1.0f : 1.0f - depth;
         gain_ += (target - gain_) * smooth;

@@ -148,6 +148,13 @@ private:
     std::array<float, kVoices> pendingPan_{};
     std::array<float, kVoices> pendingPitch_{};
     std::array<int, kVoices> pendingGlide_{};
+    // REV-64: a second hit for the same render (a swung roll, MIDI notes grouped in a block), the
+    // later of the two: it takes the first's place once that one has struck.
+    std::array<int, kVoices> next_{};
+    std::array<float, kVoices> nextVelocity_{};
+    std::array<float, kVoices> nextPan_{};
+    std::array<float, kVoices> nextPitch_{};
+    std::array<int, kVoices> nextGlide_{};
     // A recorded kick played back (KickSample): its settings and its read heads. A new hit fades
     // the one still sounding out over kXfadeFrames (no click), then reads from the start.
     struct SampleKick {
@@ -181,6 +188,10 @@ private:
     float sizzleClosed_ = 0.0f, sizzleOpen_ = 0.0f, clapAir_ = 0.0f;
     float sizzleClosedCoef_ = 0.99f, sizzleOpenCoef_ = 0.999f, clapAirCoef_ = 0.99f;
     std::array<float, kVoices> gainL_ = filled(1.0f), gainR_ = filled(1.0f);
+    // REV-32: a hit on a voice still ringing glides its pan to the new one over kPanGlideFrames.
+    static constexpr int kPanGlideFrames = 96;
+    std::array<int, kVoices> panGlide_{};
+    std::array<float, kVoices> panStepL_{}, panStepR_{}, panToL_{}, panToR_{};
     static constexpr std::array<float, kVoices> filled(float v) {
         std::array<float, kVoices> a{};
         for (auto& x : a) x = v;

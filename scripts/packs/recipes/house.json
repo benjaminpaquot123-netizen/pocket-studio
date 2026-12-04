@@ -155,6 +155,31 @@
      0.4,
      0
     ]
+   },
+   {
+    "on": "kick",
+    "preset": "punch"
+   },
+   {
+    "on": "lead",
+    "insert": "SATURATION",
+    "params": [
+     0.35,
+     1.0,
+     0.6,
+     0.7,
+     1.0
+    ]
+   },
+   {
+    "on": "lead",
+    "insert": "PHASER",
+    "params": [
+     0.25,
+     0.6,
+     0.4,
+     0.35
+    ]
    }
   ],
   "notes": "Roland TR-909 drums (707 percussion) with a light shuffle (MPC ~57%). The piano riff (Korg M1 / real piano, played in the middle register) is the hook of piano/anthem house (Move Your Body, Promised Land), in rhythmic unison with a bouncy root-octave bass. Optional 16th-note Juno arpeggio as in Frankie Knuckles/Jamie Principle 'Your Love'. A soft ghost kick on the last 16th adds 'jack' (left out: the beginner's rule is one kick per beat). Happy major I-IV-vi-V first.",
@@ -528,6 +553,16 @@
    {
     "on": "kick",
     "preset": "punch"
+   },
+   {
+    "on": "master",
+    "insert": "SATURATION",
+    "params": [
+     0.2,
+     1.0,
+     1.0,
+     0.7
+    ]
    }
   ],
   "notes": "The bassline is the hook: short gritty notes rolling on the offbeats between the kicks, hard sidechain. Hats on the offbeat 16ths (pushed by the swing) with a short offbeat open hat; a rim/cowbell riff over two bars. Harmony is minimal (one organ stab or none, off by default); spoken or chopped vocal shouts carry the top line (on by default). Keys like F, F# or G minor; 124-128 BPM.",
@@ -914,7 +949,7 @@
    {
     "role": "kick",
     "pattern": "X...X...X...X...",
-    "source": "tr909",
+    "source": "acid_techno",
     "tip_fr": "La grosse caisse de la 909 sur chaque temps, courte et qui frappe fort : c'est elle qui tient la 303 qui couine."
    },
    {
@@ -1102,14 +1137,11 @@
      0.2416,
      0
     ]
-   },
-   {
-    "on": "kick",
-    "preset": "punch"
    }
   ],
   "notes": "The TB-303 is the whole track: one looped pattern with octave jumps, accents and slides, looped while cutoff and resonance are slowly turned. A little grit and echo on it. Raw drum-machine drums (909 since lot L9): continuous hats, cowbell on the offbeats. No chords in Acid Tracks; a held string-machine pad (Voodoo Ray) is optional, as are the bass and the lead. Cutoff and resonance now move slowly along the song (song automation of the 303 knobs): opening a little through each section, a slow sweep in the Break. Lot L9: acid techno today (Charlotte de Witte, Amelie Lens): 130 BPM, a 909 kick punched, a one-bar Squelchy riff, high resonance, more accents and glides, cutoff, resonance and envelope moving in every section.",
   "drop": [
+   "hat",
    "open_hat",
    "shaker",
    "perc"

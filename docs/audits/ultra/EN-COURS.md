@@ -124,3 +124,4 @@
 - 20 h 1b : paquet er3 vert (CI 969), entré.
 - 20 h 2a : paquet l10 vert (CI 971), entré (L10 à L13). Paquet l14 (L14 + intégration) lancé.
 - 20 h 2b : FIX-MX2 fini 7d1cc2d4 (3,93 $, archivé) ; paquet mx2 f52471fe8 en CI. L15 ouvert (session_014RxrDLdBkrnMEVH9qDfHoz, eq/l15-moteur-appli, 10 défauts ; REV-169 et REV-34 vont aux restes). En CI : rc, mo2, l14, mx2.
+- 20 h 3a : paquet rc vert (CI 973), entré (L16).

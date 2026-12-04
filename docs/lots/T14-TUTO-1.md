@@ -22,7 +22,7 @@ Tous les défauts sont « tentés » : un testeur neuf doit les constater.
 | N34 | bloqué | — | Le pli des effets du master est un état local de `MixerScreen.kt:290` (hors liste) ; et « Écrêteur » contre « Écrêteur doux » demande de changer un texte traduit (`i18n/*/tuto_hiphop.json`). |
 
 Bilan : 8 faits, 6 bloqués (fichiers interdits), 1 pas un défaut.
-Vérifications de fin : voir le dernier commit de la branche.
+Vérifications de fin : tuto-sweep 0 chapitre bloqué, 0 grave (15 lignes banc/finition, toutes techno ch. 3, hors lot) ; selftest.sh vert (382 verts, 0 rouge) ; :project-model:test vert ; tests tuto de l'appli verts ; shards.py selftest et policy verts. Captures : aucune (logique des coches ; seul N8 change un mot montré par « Montre-moi », sans nouvel élément d'écran).
 
 ## Relecture neuve (sous-agent, rien de grave)
 Remarques mineures laissées pour un lot suivant :

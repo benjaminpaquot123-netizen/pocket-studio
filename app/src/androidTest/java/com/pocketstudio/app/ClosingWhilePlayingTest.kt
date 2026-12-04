@@ -50,6 +50,7 @@ class ClosingWhilePlayingTest {
         RealUse.freshInstall()
     }
 
+    @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
     @Test
     fun prefetchCompositionIsNotPausable() {
         ActivityScenario.launch(MainActivity::class.java).use {

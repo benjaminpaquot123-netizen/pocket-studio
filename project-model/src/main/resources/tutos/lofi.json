@@ -60,6 +60,12 @@
       "why": "En lo-fi, on commence par les accords : quatre accords de jazz au piano électrique, qui tournent sans jamais se « résoudre ». Tout le reste les accompagne.",
       "steps": [
         {
+          "id": "ready",
+          "text": "Avant de commencer : les sons de batterie sont déjà réglés pour ce style. Tout est prêt : tu n'as rien à régler.",
+          "textPro": "Déjà prêt pour toi : des sons de batterie réglés pour ce style. Chaque piste que tu créeras arrivera avec son son conseillé.",
+          "check": "manual"
+        },
+        {
           "id": "pad_hear",
           "text": "Écoute les accords seuls.",
           "check": "listen",

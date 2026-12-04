@@ -59,6 +59,12 @@
       "why": "Le secret de la drill : la caisse claire tombe sur le 3e temps de la 1re mesure, puis sur le 4e de la 2e. Ce retard tire le rythme vers l'avant.",
       "steps": [
         {
+          "id": "ready",
+          "text": "Avant de commencer : les sons de batterie sont déjà réglés pour ce style. Tout est prêt : tu n'as rien à régler.",
+          "textPro": "Déjà prêt pour toi : des sons de batterie réglés pour ce style. Chaque piste que tu créeras arrivera avec son son conseillé.",
+          "check": "manual"
+        },
+        {
           "id": "snare_hear",
           "text": "Écoute la caisse claire avec le kick : la 2e caisse arrive un temps plus tard que la 1re.",
           "check": "listen",

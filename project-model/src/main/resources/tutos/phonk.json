@@ -60,6 +60,12 @@
       "why": "Une batterie qui cogne : un kick lourd, un clap sur le 2e et le 4e temps (on compte 1, 2, 3, 4), une caisse claire empilée sur un clap sur deux, des charleys rapides.",
       "steps": [
         {
+          "id": "ready",
+          "text": "Avant de commencer : les sons de batterie sont déjà réglés pour ce style. Tout est prêt : tu n'as rien à régler.",
+          "textPro": "Déjà prêt pour toi : des sons de batterie réglés pour ce style. Chaque piste que tu créeras arrivera avec son son conseillé.",
+          "check": "manual"
+        },
+        {
           "id": "kick_do",
           "text": "À toi : sur le pad « Kick studio » (le bouton qui joue le kick), touche les 3 cases en pointillé.",
           "check": "lane:kick",

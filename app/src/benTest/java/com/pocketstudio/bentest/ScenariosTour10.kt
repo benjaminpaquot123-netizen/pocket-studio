@@ -65,7 +65,7 @@ class ScenariosTour10(
                 val nom = op.substringBefore('=')
                 val arg = op.substringAfter('=', "")
                 when (nom) {
-                    "grand" -> echellePolice().let { if (it == null || it < GRANDE_POLICE) throw Gris("police à ${it ?: "?"}, pas en grande police") }
+                    "grand" -> echellePolice().let { if (it == null || it < GRANDE_POLICE) throw Gris(grandePolice(it)) }
                     "tablette" -> largeurDp().let { if (it == null || it < TABLETTE_DP) throw Gris("écran de ${it ?: "?"} dp, pas une tablette") }
                     "fr" -> langue().let { if (it != "fr") throw Gris("téléphone en « $it », pas en français") }
                     "studio" -> aller("le studio") { auStudio() }
@@ -177,6 +177,8 @@ class ScenariosTour10(
             if (couche) runCatching { orienter(null); j.idle(ROTATION_MS) }
             // v19 (FIX-PADLIVE): a full screen the recipe opened (Pad Live) is closed before the way back to the studio.
             runCatching { if (j.exists("padlive_back")) { j.tap("padlive_back", attenteMs); attendre(attenteMs) { !j.exists("padlive") } } }
+            // v21 (D1): a sheet the recipe left open (Partager) is closed, and checked gone, before the next test.
+            runCatching { Remise.fermerFeuilles(j, retour) }
             runCatching { auStudio() }
         }
     }
@@ -271,6 +273,12 @@ class ScenariosTour10(
         const val PREFIXE = "t10|"
         const val GRANDE_POLICE = 1.3f
         const val TABLETTE_DP = 600
+
+        /** The gesture Benjamin does once (v21, D6): Android lets no app set the font size, the robot cannot do it. */
+        const val GESTE_POLICE = "Réglages du téléphone › Affichage › Taille de la police au maximum, puis relance ce test"
+
+        /** The grey light of a test meant for the big font, played with [echelle]: what to do to play it. */
+        fun grandePolice(echelle: Float?): String = "à faire avec la grande police (police à ${echelle ?: "?"}) : $GESTE_POLICE"
         private val PARTIE = Regex("part_(?:open|play)_(\\d+)")
         private val ATTENTE = Regex("(.+)@(\\d+)")
         private val GROUPE = Regex("song_section_open_(\\d+)")

@@ -148,13 +148,13 @@ class V19BenTestTest {
     @Test
     fun versionAndChangelog() {
         val gradle = File(app, "build.gradle.kts").readText()
-        // v20 (FABLE-PADS-V20): installs over v19; the changelog below is the chef's file (v20).
-        assertTrue(gradle.contains("if (benTest && envVersionCode == null) versionCode = 20"))
+        // v21 (ROBOT-V21): installs over v20.
+        assertTrue(gradle.contains("if (benTest && envVersionCode == null) versionCode = 21"))
         val log = File(app, "src/main/assets/changelog.txt").readText()
         val lines = log.lines().filter { it.isNotBlank() }
         assertTrue(lines.size <= 5)
-        assertTrue(lines.first().startsWith("BenStudio Test v20"))
-        assertTrue(listOf("Je suis le Roi Arthur", "Fort heureusement", "C'est pas faux", "La patience est un plat").none { log.contains(it) })
+        assertTrue(lines.first().startsWith("BenStudio Test v21"))
+        assertTrue(listOf("Je suis le Roi Arthur", "Fort heureusement", "C'est pas faux", "La patience est un plat", "Salut, Sire", "J'arrive quand j'arrive").none { log.contains(it) })
         val quote = Regex("«([^»]+)»").find(lines.first())!!.groupValues[1].trim()
         assertTrue("the line is a real one from docs/KAAMELOTT.md", File(root, "docs/KAAMELOTT.md").readText().contains(quote))
     }

@@ -1,6 +1,6 @@
 # Avancement
 
-**PAQUET V20 ENTRÉ (2026-12-05 15 h 5x, CI 1032 verte au 2e essai, RvmOverviewRetryTest instable hors lot) : FABLE-PADS-V20 (pads du robot, « Tout tester » dans l'ordre, voiture, « En bref »).** ROBOT-V21 fini (baeac22be : Partager refermé, rejeu sous fenêtre, recettes périmées N29/P-g12/REV-73/CS-G1, grande police), v21 compilée en local et envoyée (« tenté »). Prochaine étape : paquet eq/paquet-v21 (ccr + eq/robot-v21) en CI puis entrée ; attendre le rapport v21 de Benjamin. Captures périmées connues : tour7/guide2_plus_pro_100, tour9_l6_411dp_scene_menu_rename.
+PAQUET V21 ENTRÉ (2026-12-05, CI 1034 verte, ROBOT-V21). En cours : SON-BOOMBAP, SON-DNB-MELODIE, SON-JUNGLE, MOTEUR-V21 (à garder, enchaîne sur ROBOT-V22). Prochaine étape : fusionner chaque lot fini en paquet (StyleRecipes.kt régénéré), puis ROBOT-V22 sur le rapport v21.
 
 > **PAQUET BV18 ENTRÉ (2026-12-04 15 h 0x)** : CI 939 verte sur b33050142 (BENTEST-V18 : robot du rapport v16 relancé, raisons des plantages, rejeu une fois ; « tenté », v18 envoyée à Benjamin). 6 captures périmées. Au travail : SON-DNB (session_014RxrDNJGmLMfpoSgf5WNUw), CHARGE-MOTEUR (session_014RxrDNy5P5GJG1mzZ5g9SX), TOUR 14 TUTOS (session_014RxrDMnDFUewpYZu9Q1RTB) ; à ouvrir : ECRANS-RESTES, deux compositeurs IA (acidcore, trap). Objectif (Benjamin, 15 h 3x) : tout le connu corrigé puis v19 ; TRI-CONNUS (session_014RxrDMECAkGRwfAGpR8QJ2) dresse la liste gelée. Suite : paquets des lots à leur « fini », puis lots de la liste.
 

@@ -76,9 +76,9 @@ class EcouteMicroTest {
         }
     }
 
-    private fun run(granted: Boolean): Pair<Carnet, List<Etape>> {
+    private fun run(granted: Boolean, ailleurs: String? = null): Pair<Carnet, List<Etape>> {
         val carnet = Carnet(File(tmp.root, "carnet.tsv"))
-        val e = EcouteMicro(prep, micro(granted), hp, carnet, File(tmp.root, "sons"), ecouteMs = 6_000, bruitMs = 3_000, balayageS = 6.0).etapes()
+        val e = EcouteMicro(prep, micro(granted), hp, carnet, File(tmp.root, "sons"), ecouteMs = 6_000, bruitMs = 3_000, balayageS = 6.0, ailleurs = { ailleurs }).etapes()
         Passage(carnet, e).run()
         return carnet to e
     }
@@ -164,6 +164,20 @@ class EcouteMicroTest {
         assertTrue("nothing played, nothing listened to: $log", log.isEmpty())
         val feux = Rapport.feux(lines, etapes)
         assertTrue("not a green light for a step not done: $feux", feux.values.all { it == Feu.GRIS })
+    }
+
+    @Test
+    fun inTheCarEveryMicrophoneStepIsGreyAndSaysWhy() {
+        // FABLE-PADS-V20, 4: Benjamin's phone played through the car; the microphone hears nothing of the phone there.
+        val why = SortieSon.VOITURE + " (sortie : Bluetooth (A2DP))"
+        val (carnet, etapes) = run(granted = true, ailleurs = why)
+        val lines = carnet.lines()
+        assertEquals(etapes.size, lines.count { it.kind == Carnet.REUSSI && it.text == "passée : $why" })
+        assertEquals("each step says why, in grey", etapes.size, lines.count { it.kind == Carnet.FEU && it.text == Feu.GRIS.mot + ";" + why })
+        assertEquals("the reason is kept for the report's summary", etapes.size, lines.count { it.kind == Carnet.NOTE && it.text == ToutTester.NON_MESURE + ";" + why })
+        assertTrue("nothing played, nothing listened to: $log", log.isEmpty())
+        assertTrue("never red, never green", Rapport.feux(lines, etapes).values.all { it == Feu.GRIS })
+        assertTrue(lines.none { it.kind == Carnet.ECHEC })
     }
 
     @Test

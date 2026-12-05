@@ -157,6 +157,26 @@ class ToutTesterTest {
 
     // --- The run ------------------------------------------------------------------------------------------
 
+    @Test
+    fun inTheCarTheRoundTripIsNotMeasuredAndNeverRed() {
+        // FABLE-PADS-V20, 4: the sound went out through the car (Android Auto); a round trip measured there was red.
+        val c = Carnet(File(tmp.root, "carnet.tsv"))
+        var measured = 0
+        val why = SortieSon.VOITURE + " (sortie : Bluetooth (A2DP))"
+        val t = ToutTester(Journey(Screen(setOf("space_bar", "tab_Mix"))), Still, object : Appli {
+            override fun ouvrirStudio() = Unit
+            override fun export() = Appli.ExportVu(false, emptyList(), null)
+            override fun capture(file: File) = false
+            override fun demander(question: String, maxMs: Long): Boolean? = null
+            override fun latence(): Double? { measured++; return 412.0 }
+            override fun sonAilleurs(): String? = why
+        }, c, tmp.root)
+        assertEquals("non mesuré : $why", t.latence())
+        assertEquals("no measure is even tried", 0, measured)
+        assertEquals(Feu.GRIS.mot + ";" + why, c.lines().single { it.kind == Carnet.FEU }.text)
+        assertEquals(ToutTester.NON_MESURE + ";" + why, c.lines().single { it.kind == Carnet.NOTE }.text)
+    }
+
     private class Screen(val tags: Set<String>) : JourneyDriver {
         override fun count(tag: String, merged: Boolean) = if (tag in tags) 1 else 0
         override fun bounds(tag: String) = Rect(0f, 0f, 10f, 10f)

@@ -129,6 +129,9 @@ interface Appli {
     /** Whether the app may record from the microphone (RECORD_AUDIO); null: unknown. */
     fun microAutorise(): Boolean? = null
 
+    /** Why the phone's speaker cannot be measured now ([SortieSon.raison]: the car, a headset), null when it plays. */
+    fun sonAilleurs(): String? = null
+
     /** The phone's media volume (STREAM_MUSIC) and its silent mode, read before a measure through the speaker; null: unknown. */
     fun volume(): Volume? = null
 

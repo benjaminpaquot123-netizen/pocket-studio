@@ -50,6 +50,8 @@ class EcouteMicro(
     private val balayageS: Double = 12.0,
     private val styles: List<String> = STYLES,
     private val horloge: () -> Long = System::currentTimeMillis,
+    /** [SortieSon.raison] now: the car or a headset plays, so the microphone would hear nothing of the phone. */
+    private val ailleurs: () -> String? = { null },
 ) {
     fun etapes(): List<Etape> = buildList {
         add(etape("micro_ouverture", "Ouverture du studio", 120_000) { prep.ouverture(); "studio ouvert" })

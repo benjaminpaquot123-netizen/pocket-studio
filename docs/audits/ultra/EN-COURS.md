@@ -146,3 +146,4 @@
 - 22 h 4b : RESTES-C ouvert (session_014RxrDMubFX3Fm4TN2yA4qB, eq/restes-c, 6 défauts : REV-73 bouton, fin REV-1, mixerVisit, annuler pads Live, drawPreview, projet renommé). Au travail : RESTES-B, T14-TUTO-3, RESTES-C.
 - 22 h 5a : RESTES-B fini 63922cc6 (10,86 $, archivé) : 6 tentés (L09, REV-5, KICK-CORRIGE-3, Acidcore 3, TUTO-ECRANS-2, FIX-ER2). Restes : REV-23/49 (RhythmViewModel, après RESTES-C), REV-128 (trop gros, lot à lui), RET-282b (StyleRecipes + choix Benjamin), REV-275 (zone tuto, après TUTO-3). Paquet rb 81592cf92 en CI. Aucun lot libre de 6 défauts : place laissée vide jusqu'à RESTES-C ou TUTO-3.
 - 0 h 1a : paquet mx2 entré (CI 994 verte, le relancement LiveSongRecorder est passé).
+- 0 h 2a : paquet t14a entré (CI 997 verte). l34 (995) et l35 (996) encore en cours après 90 min (file des machines chargée) : attentes réarmées.

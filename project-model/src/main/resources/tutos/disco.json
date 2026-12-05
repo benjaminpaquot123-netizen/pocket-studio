@@ -360,7 +360,7 @@
       "steps": [
         {
           "id": "fill",
-          "text": "À toi : dans la partie « Montée », dernière mesure, pad « Caisse » : appui long sur le dernier coup avant le dernier temps, puis « Roulement » ×3 ou ×4.",
+          "text": "À toi : « Montée », dernière mesure, « Caisse » : appui long sur le dernier coup, puis « Roulement » ×4.",
           "textPro": "À toi : dans la dernière mesure de la Montée, appui long sur le dernier coup de « Caisse », et « ×4 » sous « Roulement ».",
           "check": "fill",
           "spot": "rhythm.pattern",

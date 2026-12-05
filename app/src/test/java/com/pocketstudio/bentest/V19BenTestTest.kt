@@ -1,0 +1,116 @@
+package com.pocketstudio.bentest
+
+import com.pocketstudio.model.EffectType
+import com.pocketstudio.model.StarterWizard
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import java.io.File
+
+/**
+ * BenStudio Test v19 (lot BENTEST-V19, Benjamin 2026-12-04: « tous les tests bien avec les derniers sons et derniers
+ * réglages »): every style, effect and screen tag a scenario names exists in today's app, so no check plays a name
+ * that has gone.
+ */
+class V19BenTestTest {
+    private val app = File(".").canonicalFile.let { if (File(it, "src/benTest").isDirectory) it else File(it, "app") }
+    private val root = app.parentFile
+
+    /** Every scenario of every list (the run's, the checks', the parts'). */
+    private val scenarios = Scenarios.TOUTES
+
+    private fun recipeOps(s: Scenarios.Scenario): List<Pair<String, String>> {
+        val g = s.geste ?: return emptyList()
+        val body = listOf(ScenariosTour10.PREFIXE, ScenariosV15.PREFIXE, ScenariosV16.PREFIXE).firstOrNull { g.startsWith(it) }?.let { g.removePrefix(it) }
+            ?: return emptyList()
+        return body.split(';').filter { it.isNotBlank() }.map { it.substringBefore('=') to it.substringAfter('=', "") }
+    }
+
+    /** The style ids a scenario's line names (« style:x », « export:x:f », « relance:x », « guide:x », « scen=style:x », style tags). */
+    private fun stylesOf(s: Scenarios.Scenario): List<String> {
+        val out = ArrayList<String>()
+        val g = s.geste ?: return out
+        val parts = g.split(':')
+        if (parts[0] in setOf("style", "export", "relance", "guide") && parts.size > 1) out += parts[1]
+        for ((op, arg) in recipeOps(s)) {
+            if (op == "scen" && arg.startsWith("style:")) out += arg.removePrefix("style:")
+            for (t in arg.split(',')) TAG_STYLE.find(t)?.let { m -> m.groupValues[1].takeIf { it !in TAG_NOT_STYLE }?.let { out += it } }
+        }
+        return out
+    }
+
+    @Test
+    fun everyStyleAScenarioNamesIsInTodaysCatalogue() {
+        val known = StarterWizard.STYLES.map { it.id }.toSet()
+        val named = scenarios.flatMap { s -> stylesOf(s).map { s.id to it } } +
+            (QuestionsOreille.STYLES + EcouteMicro.STYLES + EssaiEclair.STYLES + ScenariosV15.STYLES + Scenarios.STYLES_NEUFS +
+                Scenarios.EXPORTS_STYLES.map { it.first } + ToutTester.LOURDS + ToutTester.GUIDE + Epreuves.STYLE).map { "liste" to it }
+        assertTrue("the scenarios name styles", named.size > 50)
+        val gone = named.filter { it.second !in known }
+        assertEquals("styles named by a scenario but absent from the catalogue", emptyList<Pair<String, String>>(), gone)
+    }
+
+    /** The check itself turns red on a name that has gone (a style line, a recipe's style, a style card). */
+    @Test
+    fun aGoneStyleIsCaught() {
+        val known = StarterWizard.STYLES.map { it.id }.toSet()
+        for (g in listOf("style:zz_gone", "export:zz_gone:wav", "${ScenariosV16.PREFIXE}scen=style:zz_gone", "${ScenariosV16.PREFIXE}vu=wizard_style_zz_gone")) {
+            val named = stylesOf(Scenarios.Scenario("x", "x", Scenarios.NIVEAU_MESURE, 1L, 1, "", g))
+            assertEquals(g, listOf("zz_gone"), named.filter { it !in known })
+        }
+        assertTrue(!inApp("zz_gone_tag_never_written"))
+    }
+
+    @Test
+    fun everyEffectAScenarioNamesIsInTodaysCatalogue() {
+        val known = EffectType.entries.map { it.name }.toSet()
+        val named = scenarios.mapNotNull { s -> s.geste?.split(':')?.takeIf { it[0] == "effet" }?.let { s.id to it[1] } }
+        assertTrue("the scenarios name effects", named.size > 20)
+        assertEquals(emptyList<Pair<String, String>>(), named.filter { it.second !in known })
+    }
+
+    /** All the app's sources (screens and modules), where a tag must be written. */
+    private val mainText: String by lazy {
+        listOf("app/src/main", "ui-components/src/main", "project-model/src/main").map { File(root, it) }.filter { it.isDirectory }
+            .flatMap { d -> d.walkTopDown().filter { it.isFile && it.extension == "kt" }.toList() }
+            .joinToString("\n") { it.readText() }
+    }
+
+    /** [tag] is written in the app: as is, or as a template whose fixed start it begins with (« part_open_$i »). */
+    private fun inApp(tag: String): Boolean {
+        if (mainText.contains("\"$tag\"")) return true
+        return tag.indices.filter { tag[it] == '_' }.any { i -> mainText.contains("\"${tag.substring(0, i + 1)}$") }
+    }
+
+    @Test
+    fun everyScreenTagARecipeTouchesOrLooksForIsInTodaysApp() {
+        val ops = setOf("tap", "tapsi", "unde", "vu", "pasvu", "memo", "change", "egal")
+        val named = scenarios.flatMap { s -> recipeOps(s).filter { it.first in ops }.flatMap { (_, a) -> a.split(',').map { s.id to it } } }
+        assertTrue("the recipes name tags", named.size > 100)
+        val gone = named.filter { !inApp(it.second) }.distinct()
+        assertEquals("tags a recipe needs but the app no longer has", emptyList<Pair<String, String>>(), gone)
+    }
+
+    @Test
+    fun everyTagTheRobotsCodeTouchesIsInTodaysApp() {
+        val dir = File(app, "src/benTest/java/com/pocketstudio/bentest")
+        val call = Regex("""\bj\.(?:tap|await|exists|awaitGone|enabledHere|text|textOf)\("([a-z][A-Za-z0-9_]*)"""")
+        val named = (dir.listFiles()!!.filter { it.extension == "kt" }.flatMap { f -> call.findAll(f.readText()).map { f.name to it.groupValues[1] } } +
+            (EssaiEclair.STUDIO.toList() + EssaiEclair.SCREENS.flatMap { listOf(it.second, it.third) } + EssaiEclair.PLAY + EssaiEclair.REPERES +
+                Epreuves.DRUMS_NAME).map { "constantes" to it }).distinct()
+        assertTrue("the robot names tags", named.size > 50)
+        val gone = named.filter { !inApp(it.second) && it.second !in ROBOT_OWN }
+        assertEquals("tags the robot's code needs but the app no longer has", emptyList<Pair<String, String>>(), gone)
+    }
+
+    companion object {
+        /** A style id inside a screen tag (the assistant's style cards, the one-touch styles). */
+        val TAG_STYLE = Regex("^(?:wizard_style_choose_|wizard_style_|one_touch_)([a-z_0-9]+)$")
+
+        /** Tags shaped like a style tag that hold the whole row (« one_touch_styles »). */
+        val TAG_NOT_STYLE = setOf("styles")
+
+        /** Tags BenStudio Test's own screens carry (not the app's). */
+        val ROBOT_OWN = emptySet<String>()
+    }
+}

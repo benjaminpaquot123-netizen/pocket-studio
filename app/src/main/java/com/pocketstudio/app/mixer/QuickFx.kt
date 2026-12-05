@@ -194,7 +194,7 @@ fun QuickFxPanel(ch: Int, channel: Channel, actions: QuickFxActions, kind: Sound
         Text(tr("Garde le doigt sur une ambiance pour l'écouter ; lâche, le son revient."),
             style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
         if (!compact) {
-            XyPad(ch, channel.macros, actions)
+            XyPad(ch, channel.macros, actions, tapSets = false)
             MacroKnobs(ch, channel.macros, actions)
         }
     }
@@ -265,6 +265,8 @@ internal fun XyPad(
     backdrop: (() -> FloatArray?)? = null,
     /** The macro up-down, fixed (no chips to choose it: the Live page's modes do that). */
     yFixed: Int? = null,
+    /** L02 (DIALOG-89): false in a page that scrolls, where a touch that lifts at once is a scroll's start, not a setting. */
+    tapSets: Boolean = true,
 ) {
     var chosenY by rememberSaveable(ch) { mutableIntStateOf(Macros.SPACE) }
     val yMacro = yFixed ?: chosenY
@@ -313,9 +315,9 @@ internal fun XyPad(
                         }
                     }
                 }
-                .pointerInput(ch) {
+                .pointerInput(ch, tapSets) {
                     detectTapGestures(
-                        onTap = { at ->
+                        onTap = if (!tapSets) null else { at ->
                             set(ch, Macros.COLOR, (at.x / size.width).coerceIn(0f, 1f), currentY, xyValue(at.y, size.height.toFloat(), XY_INSET.toPx()))
                         },
                         onDoubleTap = { set(ch, Macros.COLOR, Macros.DEFAULTS[Macros.COLOR], currentY, Macros.DEFAULTS[currentY]) },

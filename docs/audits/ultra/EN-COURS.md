@@ -6,6 +6,7 @@
 
 > **TOUR 10 LANCÉ (2026-12-01 11 h 10)** : plan docs/audits/ultra/PLAN-TOUR-10.md rangé (42a5c00e2), règles du chef collées dans CLAUDE.md. Discussions : L5 banc-CI session_014RxrDJuWTfJ7qUWHb6FZPr (eq/tour-10-l5), L1 son-sortie session_014RxrDNydsaNRiu5YHVqygL (eq/tour-10-l1), testeurs tuto/son/écrans (eq/test-*-10). En vérification : eq/paquet-tuto-2 (CI 663), eq/paquet-kicks-libres ebaaa6291. À garder : session_014RxrDLDG62Zmjyucpqb6xk (kicks, attend « reçu »). File : L2, L3, L4 (dès qu'un testeur finit), A2, L6 (après paquet-tuto), L7 (après P1).
 
+> **2026-12-06 00 h 0x** : paquet son ENTRÉ (CI 1040 verte, da3344a67) : SON-BOOMBAP, SON-DNB-MELODIE, SON-JUNGLE, FIX-DNB-DROP. Suivant : paquet l02 (eq/paquet-l02), BenStudio Test v22.
 > **2026-12-05 23 h 5x** : L02-MIXAGE fini e35122b9 (11,77 $, archivée) : corrigés 9/14 (CMA-50, 64, 69, 72, DIALOG-85, 87, 88, 89) ; CMA-73 pas reproduit (test vert) ; laissés CMA-51, DIALOG-04, DIALOG-08 (→ L28, tuto), DIALOG-07 (AppRoot → lot AppRoot), SONS-52 (SimpleMix → lot SimpleMix). Paquet l02 à monter après l'entrée du paquet son. Paquet son : CI 1039 rouge (guide dnb non régénéré), corrigé da3344a67, CI relancée. Ouvert L01-TUTO session_014RxrDNF9jvY5Xj5XAxiSZb (eq/l01-tuto, 16 défauts).
 > **2026-12-05 23 h 1x** : nuit, une seule équipe (Benjamin). FIX-DNB-DROP fini b94609a4 (6,31 $), fusionné dans eq/paquet-son cdb46f666 (StyleRecipes régénéré), CI lancée. Ouvert L02-MIXAGE session_014RxrDKSLMtzNwwwbBaNasW (eq/l02-mixage ; fichiers mixer/Console, EffectsBox, MixerScreen, QuickFx, EffectsPanel). Suivant : BenStudio Test v22 après le paquet son.
 
@@ -106,11 +107,8 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-05 · paquet 9 : CI 1039 rouge (Unit tests (shard 1/6), Build, unit tests, screenshots) ; juge 166 (avant 166) ; captures 4 périmées
-  - tête : cdb46f66 · paquet suivant : fermé tant que ce n'est pas vert
-  - CI 1039 : Unit tests (shard 1/6) : rouge
-  - CI 1039 : Build, unit tests, screenshots : rouge
-  - CI 1039 : Publish APK : sauté
+- 2026-12-05 · paquet 9 : CI 1040 verte ; juge 166 (avant 166) ; captures 4 périmées
+  - tête : da3344a6 · paquet suivant : fermé tant que ce n'est pas vert
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
   - captures 4 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->

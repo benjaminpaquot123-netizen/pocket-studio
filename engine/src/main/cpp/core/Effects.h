@@ -1010,9 +1010,13 @@ private:
 template <class T, int N>
 class UnitPool {
 public:
+    // Off the audio thread, before prepare(): only the first `n` units are prepared and lent (REV-100:
+    // a preview's engine holds a few); the others never get their seconds of memory.
+    void setLimit(int n) { limit_ = static_cast<size_t>(std::clamp(n, 0, N)); }
+    int limit() const { return static_cast<int>(limit_); }
     // Off the audio thread: every unit ready and silent.
     void prepare(float rate) {
-        for (size_t i = 0; i < units_.size(); ++i) {
+        for (size_t i = 0; i < limit_; ++i) {
             units_[i].prepare(rate);
             units_[i].reset();
             clean_[i] = !used_[i];  // a unit a slot still holds plays on and fills again
@@ -1021,10 +1025,10 @@ public:
     // Audio thread. REV-101: a unit still silent since prepare() goes first and costs nothing; only
     // a unit given back and borrowed again is cleared here.
     T* take() {
-        for (size_t i = 0; i < units_.size(); ++i) {
+        for (size_t i = 0; i < limit_; ++i) {
             if (!used_[i] && clean_[i]) return borrow(i);
         }
-        for (size_t i = 0; i < units_.size(); ++i) {
+        for (size_t i = 0; i < limit_; ++i) {
             if (!used_[i]) {
                 units_[i].reset();
                 ++clears_;
@@ -1041,7 +1045,9 @@ public:
             }
         }
     }
-    int available() const { return static_cast<int>(std::count(used_.begin(), used_.end(), false)); }
+    int available() const {
+        return static_cast<int>(std::count(used_.begin(), used_.begin() + static_cast<std::ptrdiff_t>(limit_), false));
+    }
     int clears() const { return clears_; }  // tests: units cleared while borrowed
 
 private:
@@ -1051,6 +1057,7 @@ private:
         return &units_[i];
     }
     int clears_ = 0;
+    size_t limit_ = N;
     std::array<bool, N> clean_{};
     std::array<T, N> units_{};
     std::array<bool, N> used_{};
@@ -1062,6 +1069,31 @@ public:
     // each: 3.05 s, a half note at 40 BPM), 1.8 MB of reverbs (0.15 MB) and 2.5 MB of tape stops
     // (0.41 MB) at 48 kHz, 18.4 MB in all per engine (the export's engine holds the same while it renders).
     static constexpr int kEchoes = 12, kReverbs = 12, kTapeStops = 6;
+    // REV-100 / REV-128: how many units of each kind are prepared and lent.
+    struct Size {
+        int echoes = kEchoes, reverbs = kReverbs, tapeStops = kTapeStops;
+    };
+    // A preview's engine (a sound, a pack, a short render heard from the library): a few units,
+    // about 4.8 MB in all. A preview with no more long effects than these sounds the same.
+    static constexpr Size kPreview{3, 3, 2};
+    // The size the next LongFxPool built on this thread takes (a Mixer's, in an Engine's
+    // constructor): set for the scope of one engine's construction, never in the audio thread.
+    class SizeScope {
+    public:
+        explicit SizeScope(Size size) : previous_(next()) { next() = size; }
+        ~SizeScope() { next() = previous_; }
+        SizeScope(const SizeScope&) = delete;
+        SizeScope& operator=(const SizeScope&) = delete;
+
+    private:
+        Size previous_;
+    };
+    LongFxPool() : size_(next()) {
+        echoes.setLimit(size_.echoes);
+        reverbs.setLimit(size_.reverbs);
+        tapeStops.setLimit(size_.tapeStops);
+    }
+    const Size& size() const { return size_; }
     void prepare(float rate) {
         echoes.prepare(rate);
         reverbs.prepare(rate);
@@ -1070,6 +1102,13 @@ public:
     UnitPool<InsertEcho, kEchoes> echoes;
     UnitPool<InsertReverb, kReverbs> reverbs;
     UnitPool<TapeStop, kTapeStops> tapeStops;
+
+private:
+    static Size& next() {
+        static thread_local Size size;
+        return size;
+    }
+    Size size_;
 };
 
 // DJ isolator (« kills »): three bands split at 250 Hz and 2.5 kHz (Linkwitz-Riley, 24 dB per

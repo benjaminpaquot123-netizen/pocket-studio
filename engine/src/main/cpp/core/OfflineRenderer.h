@@ -25,7 +25,13 @@ class OfflineRenderer {
 public:
     enum class Result { Ok, IoError, Cancelled };
 
-    explicit OfflineRenderer(int sampleRate = 48000);
+    // REV-128: a preview (a sound, a pack, a short render heard from the library) gets a light
+    // engine: its mixer's pool of long effects holds LongFxPool::kPreview units, not the export's
+    // full set (about 4.8 MB instead of 18.4). Chosen at creation, never changed afterwards.
+    enum class Kind { Export, Preview };
+    explicit OfflineRenderer(int sampleRate = 48000, Kind kind = Kind::Export);
+    Kind kind() const { return kind_; }
+    Engine& engine() { return *engine_; }
     ~OfflineRenderer();
 
     // Posts a command, draining the queue into the engine when it is full. After scheduleFrom(f)
@@ -135,6 +141,7 @@ private:
     int64_t nextDue() const;
 
     int sampleRate_;
+    Kind kind_;
     std::unique_ptr<Engine> engine_;
     int64_t scheduleAt_ = -1;
     int64_t fadeOut_ = 0;

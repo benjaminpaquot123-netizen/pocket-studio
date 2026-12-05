@@ -82,7 +82,8 @@ class MutedSongPlayTest {
             .copy(song = List(3) { SongPart(0, muted = setOf(SongPart.DRUMS)) })
         val vm = playing(engine, p)
         playThrough(vm)
-        // CMD_SET_DRUM_HIT (10): velocity in value.
+        // CMD_SET_DRUM_HIT (10): velocity in value. The part changes did push the drum pattern (the check below means something).
+        assertTrue("a part change pushed the drums", engine.posts.any { it[0] == 10 })
         val heard = engine.posts.filter { it[0] == 10 && (it[1] as Float) > 0f }
         assertTrue("the muted drums get no hit at a part change: $heard", heard.isEmpty())
         vm.togglePlay(); idle(300)

@@ -120,7 +120,7 @@
   "… et %d autre (liste ≡)": "… i jeszcze %d (lista ≡)",
   "… et %d autres (liste ≡)": "… i jeszcze %d (lista ≡)",
   "Revenir à l'étape": "Wróć do kroku",
-  "Recommencer le tuto (nouveau projet vide)": "Zacznij kurs od nowa (nowy pusty projekt)",
+  "Recommencer le tuto (nouveau morceau vide)": "Zacznij kurs od nowa (nowy pusty utwór)",
   "aucune": "brak",
   "Tonalité du morceau : %s": "Tonacja utworu: %s",
   "Tonalité du morceau": "Tonacja utworu",
@@ -168,5 +168,6 @@
   "LUFS : la mesure du volume qu'on entend ; plus le chiffre est près de 0, plus c'est fort.": "LUFS: miara słyszalnej głośności; im liczba bliżej 0, tym głośniej.",
   "Streaming : la musique écoutée en ligne (Spotify, Deezer, YouTube…), qui baisse le son des morceaux trop forts.": "Streaming: muzyka słuchana online (Spotify, Deezer, YouTube…), która ścisza zbyt głośne utwory.",
   "Il reste à adoucir des coups : appui long sur le coup, puis « Doux ».": "Trzeba jeszcze złagodzić kilka uderzeń: przytrzymaj uderzenie, potem „Miękki”.",
-  "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "Trzeba jeszcze złagodzić kilka nut: w pasie „Siła” pod siatką przeciągnij w dół pod każdą miękką nutą."
+  "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "Trzeba jeszcze złagodzić kilka nut: w pasie „Siła” pod siatką przeciągnij w dół pod każdą miękką nutą.",
+  "Il reste à adoucir des notes : cet accord mêle notes douces et fortes. Passe en « ⬚ Sélectionner », touche la note douce, puis glisse vers le bas sous elle dans le couloir « Force » sous la grille.": "Trzeba jeszcze złagodzić kilka nut: ten akord łączy nuty miękkie i mocne. Przejdź do „⬚ Zaznacz”, dotknij miękkiej nuty, a potem w pasie „Siła” pod siatką przeciągnij pod nią w dół."
 }

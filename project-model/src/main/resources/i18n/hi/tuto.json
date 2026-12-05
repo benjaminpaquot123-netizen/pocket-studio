@@ -120,7 +120,7 @@
   "… et %d autre (liste ≡)": "… और %d (लिस्ट ≡)",
   "… et %d autres (liste ≡)": "… और %d (लिस्ट ≡)",
   "Revenir à l'étape": "स्टेप पर वापस जाओ",
-  "Recommencer le tuto (nouveau projet vide)": "ट्यूटोरियल फिर से शुरू करो (नया ख़ाली प्रोजेक्ट)",
+  "Recommencer le tuto (nouveau morceau vide)": "ट्यूटोरियल फिर से शुरू करो (नया ख़ाली गाना)",
   "aucune": "कोई नहीं",
   "Tonalité du morceau : %s": "गाने की key: %s",
   "Tonalité du morceau": "गाने की स्केल",
@@ -168,5 +168,6 @@
   "LUFS : la mesure du volume qu'on entend ; plus le chiffre est près de 0, plus c'est fort.": "LUFS: सुनाई देने वाली आवाज़ का माप; अंक 0 के जितना पास, उतना तेज़।",
   "Streaming : la musique écoutée en ligne (Spotify, Deezer, YouTube…), qui baisse le son des morceaux trop forts.": "स्ट्रीमिंग: ऑनलाइन सुना जाने वाला संगीत (Spotify, Deezer, YouTube…), जो बहुत तेज़ गानों की आवाज़ कम कर देता है।",
   "Il reste à adoucir des coups : appui long sur le coup, puis « Doux ».": "कुछ हिट अभी नरम करने बाकी हैं: हिट को लंबा दबाओ, फिर “सॉफ़्ट”।",
-  "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "कुछ नोट अभी नरम करने बाकी हैं: ग्रिड के नीचे “वेलोसिटी” पट्टी में, हर नरम नोट के नीचे नीचे की ओर खींचो।"
+  "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "कुछ नोट अभी नरम करने बाकी हैं: ग्रिड के नीचे “वेलोसिटी” पट्टी में, हर नरम नोट के नीचे नीचे की ओर खींचो।",
+  "Il reste à adoucir des notes : cet accord mêle notes douces et fortes. Passe en « ⬚ Sélectionner », touche la note douce, puis glisse vers le bas sous elle dans le couloir « Force » sous la grille.": "कुछ नोट अभी नरम करने बाकी हैं: इस कॉर्ड में नरम और तेज़ नोट मिले हुए हैं। “⬚ चुनो” पर जाओ, नरम नोट को छुओ, फिर ग्रिड के नीचे “वेलोसिटी” पट्टी में उसके नीचे नीचे की ओर खींचो।"
 }

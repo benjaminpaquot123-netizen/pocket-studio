@@ -120,7 +120,7 @@
   "… et %d autre (liste ≡)": "… en nog %d (lijst ≡)",
   "… et %d autres (liste ≡)": "… en nog %d (lijst ≡)",
   "Revenir à l'étape": "Terug naar de stap",
-  "Recommencer le tuto (nouveau projet vide)": "Tutorial opnieuw beginnen (nieuw leeg project)",
+  "Recommencer le tuto (nouveau morceau vide)": "Tutorial opnieuw beginnen (nieuw leeg nummer)",
   "aucune": "geen",
   "Tonalité du morceau : %s": "Toonsoort van het nummer: %s",
   "Tonalité du morceau": "Toonsoort van het nummer",
@@ -168,5 +168,6 @@
   "LUFS : la mesure du volume qu'on entend ; plus le chiffre est près de 0, plus c'est fort.": "LUFS: de maat voor hoe luid een nummer klinkt; hoe dichter bij 0, hoe luider.",
   "Streaming : la musique écoutée en ligne (Spotify, Deezer, YouTube…), qui baisse le son des morceaux trop forts.": "Streaming: muziek die je online luistert (Spotify, Deezer, YouTube…), die te luide nummers zachter zet.",
   "Il reste à adoucir des coups : appui long sur le coup, puis « Doux ».": "Er moeten nog slagen zachter: houd de slag ingedrukt, dan „Zacht”.",
-  "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "Er moeten nog noten zachter: sleep in de baan „Kracht” onder het raster omlaag onder elke zachte noot."
+  "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "Er moeten nog noten zachter: sleep in de baan „Kracht” onder het raster omlaag onder elke zachte noot.",
+  "Il reste à adoucir des notes : cet accord mêle notes douces et fortes. Passe en « ⬚ Sélectionner », touche la note douce, puis glisse vers le bas sous elle dans le couloir « Force » sous la grille.": "Er moeten nog noten zachter: dit akkoord mengt zachte en harde noten. Ga naar „⬚ Selecteren”, tik op de zachte noot en sleep dan in de baan „Kracht” onder het raster omlaag eronder."
 }

@@ -2150,10 +2150,10 @@ fun TutoChapterList(ui: TutoUi, goTo: (Int) -> Unit, setLevel: (TutoLevel) -> Un
                 Text(tr("Revenir en Facile"))
             }
         }
-        // Owner (2026-10-28, 2A): start again from an empty project, the same style and level (this one is kept).
+        // Owner (2026-10-28, 2A): start again from an empty song, the same style and level (this one is kept).
         OutlinedButton(onClick = restart, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("tuto_restart")) {
             Icon(Icons.Filled.Replay, contentDescription = null, modifier = Modifier.size(18.dp))
-            Text(" " + tr("Recommencer le tuto (nouveau projet vide)"))
+            Text(" " + tr("Recommencer le tuto (nouveau morceau vide)"))
         }
         TextButton(onClick = quit, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("tuto_quit")) {
             Text(tr("Quitter le tuto (tu pourras le reprendre)"), color = Neon.TextSecondary)

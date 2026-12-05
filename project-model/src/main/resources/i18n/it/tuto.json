@@ -120,7 +120,7 @@
   "… et %d autre (liste ≡)": "… e %d altro (lista ≡)",
   "… et %d autres (liste ≡)": "… e %d altri (lista ≡)",
   "Revenir à l'étape": "Torna al passo",
-  "Recommencer le tuto (nouveau projet vide)": "Ricomincia il tutorial (nuovo progetto vuoto)",
+  "Recommencer le tuto (nouveau morceau vide)": "Ricomincia il tutorial (nuovo brano vuoto)",
   "aucune": "nessuna",
   "Tonalité du morceau : %s": "Tonalità del brano: %s",
   "Tonalité du morceau": "Tonalità del brano",
@@ -168,5 +168,6 @@
   "LUFS : la mesure du volume qu'on entend ; plus le chiffre est près de 0, plus c'est fort.": "LUFS: la misura del volume che si sente; più il numero è vicino a 0, più è forte.",
   "Streaming : la musique écoutée en ligne (Spotify, Deezer, YouTube…), qui baisse le son des morceaux trop forts.": "Streaming: la musica ascoltata online (Spotify, Deezer, YouTube…), che abbassa i brani troppo forti.",
   "Il reste à adoucir des coups : appui long sur le coup, puis « Doux ».": "Restano dei colpi da ammorbidire: tieni premuto il colpo, poi “Morbido”.",
-  "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "Restano delle note da ammorbidire: nella corsia “Velocity” sotto la griglia, trascina verso il basso sotto ogni nota morbida."
+  "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "Restano delle note da ammorbidire: nella corsia “Velocity” sotto la griglia, trascina verso il basso sotto ogni nota morbida.",
+  "Il reste à adoucir des notes : cet accord mêle notes douces et fortes. Passe en « ⬚ Sélectionner », touche la note douce, puis glisse vers le bas sous elle dans le couloir « Force » sous la grille.": "Restano delle note da ammorbidire: questo accordo mescola note morbide e forti. Passa a “⬚ Seleziona”, tocca la nota morbida, poi trascina verso il basso sotto di essa nella corsia “Velocity” sotto la griglia."
 }

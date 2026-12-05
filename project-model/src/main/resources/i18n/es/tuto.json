@@ -120,7 +120,7 @@
   "… et %d autre (liste ≡)": "… y %d más (lista ≡)",
   "… et %d autres (liste ≡)": "… y %d más (lista ≡)",
   "Revenir à l'étape": "Volver al paso",
-  "Recommencer le tuto (nouveau projet vide)": "Empezar de nuevo el tutorial (proyecto nuevo vacío)",
+  "Recommencer le tuto (nouveau morceau vide)": "Empezar de nuevo el tutorial (canción nueva vacía)",
   "aucune": "ninguna",
   "Tonalité du morceau : %s": "Tonalidad del tema: %s",
   "Tonalité du morceau": "Tonalidad del tema",
@@ -168,5 +168,6 @@
   "LUFS : la mesure du volume qu'on entend ; plus le chiffre est près de 0, plus c'est fort.": "LUFS: la medida del volumen que se oye; cuanto más cerca de 0, más fuerte.",
   "Streaming : la musique écoutée en ligne (Spotify, Deezer, YouTube…), qui baisse le son des morceaux trop forts.": "Streaming: la música que se escucha en línea (Spotify, Deezer, YouTube…), que baja el volumen de las canciones demasiado fuertes.",
   "Il reste à adoucir des coups : appui long sur le coup, puis « Doux ».": "Aún hay golpes que suavizar: mantén pulsado el golpe y luego “Suave”.",
-  "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "Aún hay notas que suavizar: en la franja “Fuerza” bajo la cuadrícula, desliza hacia abajo bajo cada nota suave."
+  "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "Aún hay notas que suavizar: en la franja “Fuerza” bajo la cuadrícula, desliza hacia abajo bajo cada nota suave.",
+  "Il reste à adoucir des notes : cet accord mêle notes douces et fortes. Passe en « ⬚ Sélectionner », touche la note douce, puis glisse vers le bas sous elle dans le couloir « Force » sous la grille.": "Aún hay notas que suavizar: este acorde mezcla notas suaves y fuertes. Pasa a “⬚ Seleccionar”, toca la nota suave y luego desliza hacia abajo bajo ella en la franja “Fuerza” bajo la cuadrícula."
 }

@@ -120,7 +120,7 @@
   "… et %d autre (liste ≡)": "…还有 %d 个（列表 ≡）",
   "… et %d autres (liste ≡)": "…还有 %d 个（列表 ≡）",
   "Revenir à l'étape": "回到这一步",
-  "Recommencer le tuto (nouveau projet vide)": "重新开始教程（新的空项目）",
+  "Recommencer le tuto (nouveau morceau vide)": "重新开始教程（新的空歌曲）",
   "aucune": "无",
   "Tonalité du morceau : %s": "曲子的调：%s",
   "Tonalité du morceau": "歌曲调性",
@@ -168,5 +168,6 @@
   "LUFS : la mesure du volume qu'on entend ; plus le chiffre est près de 0, plus c'est fort.": "LUFS：听起来有多响的度量；数字越接近 0，越响。",
   "Streaming : la musique écoutée en ligne (Spotify, Deezer, YouTube…), qui baisse le son des morceaux trop forts.": "流媒体：在线听的音乐（Spotify、Deezer、YouTube……），太响的歌会被调小音量。",
   "Il reste à adoucir des coups : appui long sur le coup, puis « Doux ».": "还有几下需要变轻：长按这一下，然后选“柔和”。",
-  "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "还有几个音需要变轻：在网格下方的“力度”栏里，在每个轻音下面往下拖。"
+  "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "还有几个音需要变轻：在网格下方的“力度”栏里，在每个轻音下面往下拖。",
+  "Il reste à adoucir des notes : cet accord mêle notes douces et fortes. Passe en « ⬚ Sélectionner », touche la note douce, puis glisse vers le bas sous elle dans le couloir « Force » sous la grille.": "还有几个音需要变轻：这个和弦里轻音和重音混在一起。切换到“⬚ 选择”，点一下要变轻的音，再在网格下方的“力度”栏里，在它下面往下拖。"
 }

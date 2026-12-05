@@ -120,7 +120,7 @@
   "… et %d autre (liste ≡)": "… dan %d lainnya (daftar ≡)",
   "… et %d autres (liste ≡)": "… dan %d lainnya (daftar ≡)",
   "Revenir à l'étape": "Kembali ke langkah",
-  "Recommencer le tuto (nouveau projet vide)": "Ulangi tutorial (proyek kosong baru)",
+  "Recommencer le tuto (nouveau morceau vide)": "Ulangi tutorial (lagu kosong baru)",
   "aucune": "tidak ada",
   "Tonalité du morceau : %s": "Nada dasar lagu: %s",
   "Tonalité du morceau": "Kunci nada lagu",
@@ -168,5 +168,6 @@
   "LUFS : la mesure du volume qu'on entend ; plus le chiffre est près de 0, plus c'est fort.": "LUFS: ukuran seberapa keras lagu terdengar; makin dekat ke 0, makin keras.",
   "Streaming : la musique écoutée en ligne (Spotify, Deezer, YouTube…), qui baisse le son des morceaux trop forts.": "Streaming: musik yang didengar online (Spotify, Deezer, YouTube…), yang mengecilkan lagu yang terlalu keras.",
   "Il reste à adoucir des coups : appui long sur le coup, puis « Doux ».": "Masih ada pukulan yang perlu dilembutkan: tekan lama pukulannya, lalu “Lembut”.",
-  "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "Masih ada not yang perlu dilembutkan: di jalur “Velocity” di bawah grid, geser ke bawah di bawah tiap not lembut."
+  "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "Masih ada not yang perlu dilembutkan: di jalur “Velocity” di bawah grid, geser ke bawah di bawah tiap not lembut.",
+  "Il reste à adoucir des notes : cet accord mêle notes douces et fortes. Passe en « ⬚ Sélectionner », touche la note douce, puis glisse vers le bas sous elle dans le couloir « Force » sous la grille.": "Masih ada not yang perlu dilembutkan: akor ini mencampur not lembut dan keras. Pindah ke “⬚ Pilih”, sentuh not lembutnya, lalu geser ke bawah di bawahnya di jalur “Velocity” di bawah grid."
 }

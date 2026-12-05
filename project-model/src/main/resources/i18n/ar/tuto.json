@@ -120,7 +120,7 @@
   "… et %d autre (liste ≡)": "… وعنصر آخر (%d) (القائمة ≡)",
   "… et %d autres (liste ≡)": "… و%d أخرى (القائمة ≡)",
   "Revenir à l'étape": "العودة إلى الخطوة",
-  "Recommencer le tuto (nouveau projet vide)": "إعادة الدرس (مشروع جديد فارغ)",
+  "Recommencer le tuto (nouveau morceau vide)": "إعادة الدرس (أغنية جديدة فارغة)",
   "aucune": "لا شيء",
   "Tonalité du morceau : %s": "نغمة المقطوعة: %s",
   "Tonalité du morceau": "مقام المقطوعة",
@@ -168,5 +168,6 @@
   "LUFS : la mesure du volume qu'on entend ; plus le chiffre est près de 0, plus c'est fort.": "LUFS: مقياس علوّ الصوت كما نسمعه؛ كلما اقترب الرقم من 0 كان أعلى.",
   "Streaming : la musique écoutée en ligne (Spotify, Deezer, YouTube…), qui baisse le son des morceaux trop forts.": "البث: الموسيقى المسموعة عبر الإنترنت (Spotify وDeezer وYouTube…)، وهو يخفض صوت الأغاني المرتفعة جدًا.",
   "Il reste à adoucir des coups : appui long sur le coup, puis « Doux ».": "ما زالت بعض الضربات بحاجة إلى تليين: اضغط مطوّلًا على الضربة، ثم «ناعم».",
-  "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "ما زالت بعض النوتات بحاجة إلى تليين: في شريط «قوة الضربة» تحت الشبكة، اسحب للأسفل تحت كل نوتة ناعمة."
+  "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "ما زالت بعض النوتات بحاجة إلى تليين: في شريط «قوة الضربة» تحت الشبكة، اسحب للأسفل تحت كل نوتة ناعمة.",
+  "Il reste à adoucir des notes : cet accord mêle notes douces et fortes. Passe en « ⬚ Sélectionner », touche la note douce, puis glisse vers le bas sous elle dans le couloir « Force » sous la grille.": "ما زالت بعض النوتات بحاجة إلى تليين: هذا الكورد يمزج نوتات ناعمة وقوية. انتقل إلى «⬚ تحديد»، المس النوتة الناعمة، ثم اسحب للأسفل تحتها في شريط «قوة الضربة» تحت الشبكة."
 }

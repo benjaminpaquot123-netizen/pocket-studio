@@ -120,7 +120,7 @@
   "… et %d autre (liste ≡)": "…ほか %d 個（リスト ≡）",
   "… et %d autres (liste ≡)": "…ほか %d 個（リスト ≡）",
   "Revenir à l'étape": "ステップに戻る",
-  "Recommencer le tuto (nouveau projet vide)": "チュートリアルをやり直す（新しい空のプロジェクト）",
+  "Recommencer le tuto (nouveau morceau vide)": "チュートリアルをやり直す（新しい空の曲）",
   "aucune": "なし",
   "Tonalité du morceau : %s": "曲のキー：%s",
   "Tonalité du morceau": "曲のキー",
@@ -168,5 +168,6 @@
   "LUFS : la mesure du volume qu'on entend ; plus le chiffre est près de 0, plus c'est fort.": "LUFS：耳で感じる音量のものさし。数字が 0 に近いほど大きい。",
   "Streaming : la musique écoutée en ligne (Spotify, Deezer, YouTube…), qui baisse le son des morceaux trop forts.": "ストリーミング：ネットで聴く音楽（Spotify、Deezer、YouTube…）。大きすぎる曲は音量を下げられる。",
   "Il reste à adoucir des coups : appui long sur le coup, puis « Doux ».": "まだ弱くする打音があります：打音を長押しして「ソフト」。",
-  "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "まだ弱くする音があります：グリッドの下の「ベロシティ」レーンで、弱くする音の下を下へドラッグ。"
+  "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "まだ弱くする音があります：グリッドの下の「ベロシティ」レーンで、弱くする音の下を下へドラッグ。",
+  "Il reste à adoucir des notes : cet accord mêle notes douces et fortes. Passe en « ⬚ Sélectionner », touche la note douce, puis glisse vers le bas sous elle dans le couloir « Force » sous la grille.": "まだ弱くする音があります：この和音には弱い音と強い音が混ざっています。「⬚ 選択」に切り替え、弱くする音をタップしてから、グリッドの下の「ベロシティ」レーンでその音の下を下へドラッグ。"
 }

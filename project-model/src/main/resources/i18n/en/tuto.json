@@ -120,7 +120,7 @@
   "… et %d autre (liste ≡)": "… and %d more (list ≡)",
   "… et %d autres (liste ≡)": "… and %d more (list ≡)",
   "Revenir à l'étape": "Back to the step",
-  "Recommencer le tuto (nouveau projet vide)": "Restart the tutorial (new empty project)",
+  "Recommencer le tuto (nouveau morceau vide)": "Restart the tutorial (new empty song)",
   "aucune": "none",
   "Tonalité du morceau : %s": "Song key: %s",
   "Tonalité du morceau": "Song key",
@@ -168,5 +168,6 @@
   "LUFS : la mesure du volume qu'on entend ; plus le chiffre est près de 0, plus c'est fort.": "LUFS: the measure of how loud a song sounds; the closer the number is to 0, the louder.",
   "Streaming : la musique écoutée en ligne (Spotify, Deezer, YouTube…), qui baisse le son des morceaux trop forts.": "Streaming: music played online (Spotify, Deezer, YouTube…), which turns down songs that are too loud.",
   "Il reste à adoucir des coups : appui long sur le coup, puis « Doux ».": "Some hits still need to be softer: hold the hit, then “Soft”.",
-  "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "Some notes still need to be softer: in the “Velocity” lane under the grid, drag down under each soft note."
+  "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "Some notes still need to be softer: in the “Velocity” lane under the grid, drag down under each soft note.",
+  "Il reste à adoucir des notes : cet accord mêle notes douces et fortes. Passe en « ⬚ Sélectionner », touche la note douce, puis glisse vers le bas sous elle dans le couloir « Force » sous la grille.": "Some notes still need to be softer: this chord mixes soft and loud notes. Switch to “⬚ Select”, tap the soft note, then drag down under it in the “Velocity” lane under the grid."
 }

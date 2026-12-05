@@ -120,7 +120,7 @@
   "… et %d autre (liste ≡)": "… und %d weiterer (Liste ≡)",
   "… et %d autres (liste ≡)": "… und %d weitere (Liste ≡)",
   "Revenir à l'étape": "Zurück zum Schritt",
-  "Recommencer le tuto (nouveau projet vide)": "Tutorial neu starten (neues leeres Projekt)",
+  "Recommencer le tuto (nouveau morceau vide)": "Tutorial neu starten (neuer leerer Song)",
   "aucune": "keine",
   "Tonalité du morceau : %s": "Tonart des Tracks: %s",
   "Tonalité du morceau": "Tonart des Tracks",
@@ -168,5 +168,6 @@
   "LUFS : la mesure du volume qu'on entend ; plus le chiffre est près de 0, plus c'est fort.": "LUFS: das Maß dafür, wie laut ein Song klingt; je näher die Zahl an 0, desto lauter.",
   "Streaming : la musique écoutée en ligne (Spotify, Deezer, YouTube…), qui baisse le son des morceaux trop forts.": "Streaming: Musik, die online gehört wird (Spotify, Deezer, YouTube …) und zu laute Songs leiser macht.",
   "Il reste à adoucir des coups : appui long sur le coup, puis « Doux ».": "Einige Schläge müssen noch sanfter werden: Schlag lange drücken, dann „Sanft“.",
-  "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "Einige Noten müssen noch sanfter werden: in der Spur „Velocity“ unter dem Raster unter jeder sanften Note nach unten ziehen."
+  "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "Einige Noten müssen noch sanfter werden: in der Spur „Velocity“ unter dem Raster unter jeder sanften Note nach unten ziehen.",
+  "Il reste à adoucir des notes : cet accord mêle notes douces et fortes. Passe en « ⬚ Sélectionner », touche la note douce, puis glisse vers le bas sous elle dans le couloir « Force » sous la grille.": "Einige Noten müssen noch sanfter werden: Dieser Akkord mischt sanfte und laute Noten. Wechsle zu „⬚ Auswählen“, tippe die sanfte Note an und ziehe dann in der Spur „Velocity“ unter dem Raster unter ihr nach unten."
 }

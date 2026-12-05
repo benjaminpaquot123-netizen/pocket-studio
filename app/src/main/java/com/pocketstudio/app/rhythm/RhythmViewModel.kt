@@ -8445,10 +8445,11 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             emit(false)
             return@flow
         }
-        var busy = false
+        val watch = com.pocketstudio.app.mixer.CpuBusyWatch()
         while (true) {
-            busy = com.pocketstudio.app.mixer.cpuBusyNext(busy, NativeEngine.cpuLoadNow())
-            emit(busy)
+            // An engine stood in for (tests, the bench) has no stream: no native call, its load reads 0 (as cpuLoadNow).
+            val callbacks = if (NativeEngine.sink != null) 0L else NativeEngine.streamInfo().callbacks
+            emit(watch.next(NativeEngine.cpuLoadNow(), callbacks))
             kotlinx.coroutines.delay(500)
         }
     }.distinctUntilChanged().stateIn(viewModelScope, SharingStarted.WhileSubscribed(1000), false)
@@ -9620,7 +9621,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         pushTakeNotes(scenes)
         if ((hits.isNotEmpty() || replacedHits.isNotEmpty()) && NativeEngine.isAvailable) {
             (hits.map { it.first } + replacedHits.keys.map { it.first }).distinct().forEach { scene ->
-                if (playsNow(LiveSlots.DRUMS, scene) || scene == project.value.scene) {
+                // A track muted in the song part playing now stays silent: what it holds goes with the next part.
+                if (playsNow(LiveSlots.DRUMS, scene) || (scene == project.value.scene && !waitsFor(LiveSlots.DRUMS))) {
                     val drums = project.value.sceneView(scene).drums
                     drums.lanes.forEachIndexed { lane, l -> for (s in 0 until drums.engineReach) pushHitNow(lane, s, l.hits[s], loopOf(drums, lane)) }
                 }

@@ -17,6 +17,7 @@ import com.pocketstudio.app.rhythm.DrumKitInfo
 import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.engine.OfflineExport
 import com.pocketstudio.model.AcidPattern
+import com.pocketstudio.model.routesPad
 import com.pocketstudio.model.AcidSound
 import com.pocketstudio.model.PackIndex
 import com.pocketstudio.model.WizardAcid
@@ -143,6 +144,8 @@ data class WizardUi(
     val acidSound: AcidSound? = null,
     /** The quick sound picked for the 303 ([WizardAcid.SOUNDS] label), if any. */
     val acidSoundName: String? = null,
+    /** The 303 knobs ([AcidSound.values] index) turned by hand on its step: the style's curves leave them to the finger. */
+    val acidTurned: Set<Int> = emptySet(),
     /** How busy a generated 303 line is (0..1), as on the Acide tab. */
     val acidDensity: Float = AcidPattern().density,
     /** « Motifs de basse »: the grid the bass plays ([com.pocketstudio.model.BassPatterns] id; null: the style's own line). */
@@ -967,6 +970,8 @@ class SoundLibraryViewModel(app: Application) : AndroidViewModel(app) {
                         NativeEngine.setInsertParam(ch, slot, k, v)
                     }
                     strip.sends.forEachIndexed { bus, v -> NativeEngine.setSend(ch, bus, v) }
+                    // REV-107: played through that strip, as the song routes it (else its effects are set but never heard).
+                    NativeEngine.setPadStrip(line.role.lane, strip.routesPad())
                 }
                 // The 303 heard with the beat sounds as in the song: through the style's effects on
                 // the acid line, the drums and the master (Acidcore's saturation and OTT).
@@ -1092,14 +1097,15 @@ class SoundLibraryViewModel(app: Application) : AndroidViewModel(app) {
     fun chooseAcidSound(label: String) {
         _wizard.update { w ->
             val sound = WizardAcid.sound(label, w.acidPattern?.sound ?: AcidSound()) ?: return@update w
-            w.copy(acidSound = sound, acidSoundName = label)
+            // A preset sets every knob again: the style's curves come back with it (review of L35).
+            w.copy(acidSound = sound, acidSoundName = label, acidTurned = emptySet())
         }
         refreshAcidDemo()
     }
 
     /** Turns one of the 303's knobs (index as in [AcidSound.values]: 0 cutoff, 1 resonance). */
     fun setAcidKnob(index: Int, value: Float) {
-        _wizard.update { w -> w.acidPattern?.let { w.copy(acidSound = it.sound.with(index, value)) } ?: w }
+        _wizard.update { w -> w.acidPattern?.let { w.copy(acidSound = it.sound.with(index, value), acidTurned = w.acidTurned + index) } ?: w }
         refreshAcidDemo()
     }
 
@@ -1292,7 +1298,7 @@ class SoundLibraryViewModel(app: Application) : AndroidViewModel(app) {
     private fun withStyle(w: WizardUi, style: StarterWizard.Style, installed: List<PackManifest>): WizardUi = w.copy(
         styleId = style.id, step = 1, rows = StarterWizard.withBody(style).lines.associate { it.role to defaultRow(it.role, style.id, installed).copy(enabled = !it.off) },
         mood = style.melody.mood,
-        acidNotes = null, acidSound = null, acidSoundName = null, acidDensity = AcidPattern().density,
+        acidNotes = null, acidSound = null, acidSoundName = null, acidTurned = emptySet(), acidDensity = AcidPattern().density,
         // The recipe's parts on (the riddim's bass alone, no bass under the gabber's kick, the
         // acid styles' 303 alone); the others can be ticked on their step.
         parts = StarterWizard.Part.entries.associateWith { PartRow(it in StarterWizard.defaultParts(style), StarterWizard.soundsFor(it, style, installed).first()) },
@@ -1389,7 +1395,7 @@ class SoundLibraryViewModel(app: Application) : AndroidViewModel(app) {
         AppLog.add("Assistant : morceau ${style.name}, ${sounds.size} lignes, ${parts.size} pistes mélodiques")
         // Its live pads are prepared once it is open and its sounds loaded (RhythmViewModel.fillLivePads).
         val extras = bodyExtras(style, sounds, files)
-        val project = StarterWizard.build(style, sounds, w.mood, parts, acid = w.acidPlays, chosenAcid = w.acidPattern, extras = extras).copy(livePadsPending = true)
+        val project = StarterWizard.build(songStyle(w, style), sounds, w.mood, parts, acid = w.acidPlays, chosenAcid = w.acidPattern, extras = extras).copy(livePadsPending = true)
         // The song's 303 cutoff follows a curve (acid styles): the guide says how to take it over.
         val guide = songGuide(
             style.name, w.plan, inKey = w.mood != null, song = songSummary(style, w.plan), acid = w.acidPlays,
@@ -1522,3 +1528,11 @@ internal fun restartsOnEdit(playing: SoundRef?, preparing: SoundRef?): Boolean =
 
 /** « 3 packs installés », singular for one. */
 internal fun packsInstalled(n: Int): String = trCount(n, "1 pack installé", "%d packs installés")
+
+/** The style the song is built from, as the assistant left it (REV-106). */
+internal fun songStyle(w: WizardUi, style: StarterWizard.Style): StarterWizard.Style {
+    val acid = style.melody.acid ?: return style
+    if (w.acidTurned.isEmpty()) return style
+    // A knob turned on the 303 step stays where the finger left it: its curve along the song goes.
+    return style.copy(melody = style.melody.copy(acid = acid.copy(moves = acid.moves.filter { it.param !in w.acidTurned })))
+}

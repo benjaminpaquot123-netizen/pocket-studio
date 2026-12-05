@@ -26,3 +26,15 @@ Banc d'écoute, « basse au téléphone » (vers 300 Hz) sous la cible de −14 
 - N34 : « Y aller » vers le master.
 - Les couches du pad à la limite de l'écran.
 - Le tuto (N7, N8, N9, N11, N32), le Golpe (N4, N25), « Tout à zéro » à 200 %, le projet vide renommé.
+
+Vert : ff291f81 (282 tests `com.pocketstudio.bentest.*` verts, `-PbenTest :app:compileReleaseKotlin` compile).
+
+## Relecture neuve (sous-agent, après le vert)
+
+| Point | Gravité | Suite |
+|---|---|---|
+| FIX-ER2 touchait « Mes projets » sans être sur l'onglet Structure (faux rouge possible) | mineur | corrigé : `tapsi=tab_Structure` avant, comme le reste du robot |
+| REV-73 dépend du projet ouvert (toutes les parties prises : pas de partie neuve) | mineur | `tapsi=tab_Structure` ajouté ; un gris ici veut dire « tenté », à revoir à l'œil |
+| Le test des repères laissait passer un onglet ou une aide inventés (`tab_Bidule`) et ne lisait pas `vuexp` | mineur | corrigé : le dernier mot d'un repère à gabarit doit exister dans l'appli ; `vuexp`/`pasvuexp` lus ; rouge prouvé par `aGoneStyleIsCaught` (`tab_Bidule`, `help_zz gone`) |
+| LOT-AIDE-2 gris sur un téléphone pas en français | mineur | laissé (garde `fr` voulue) |
+| `assertFalse` inutilisé dans V18BenTestTest | — | faux : encore utilisé |

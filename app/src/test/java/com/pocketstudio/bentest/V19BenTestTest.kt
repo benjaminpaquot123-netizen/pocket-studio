@@ -59,6 +59,8 @@ class V19BenTestTest {
             assertEquals(g, listOf("zz_gone"), named.filter { it !in known })
         }
         assertTrue(!inApp("zz_gone_tag_never_written"))
+        // A template's word end must exist too: a gone tab or help term is caught.
+        assertTrue(inApp("tab_Sons") && !inApp("tab_Bidule") && !inApp("help_zz gone"))
     }
 
     @Test
@@ -76,16 +78,23 @@ class V19BenTestTest {
             .joinToString("\n") { it.readText() }
     }
 
-    /** [tag] is written in the app: as is, or as a template whose fixed start it begins with (« part_open_$i »). */
+    /**
+     * [tag] is written in the app: as is, or as a template whose fixed start it begins with (« part_open_$i »); a
+     * template's last word (« tab_Sons », « help_Pad Live ») must itself be a word of the app (a literal or an enum name), so « tab_Bidule » fails.
+     */
     private fun inApp(tag: String): Boolean {
         if (mainText.contains("\"$tag\"")) return true
-        return tag.indices.filter { tag[it] == '_' }.any { i -> mainText.contains("\"${tag.substring(0, i + 1)}$") }
+        return tag.indices.filter { tag[it] == '_' }.any { i ->
+            val rest = tag.substring(i + 1).substringAfterLast('_')
+            mainText.contains("\"${tag.substring(0, i + 1)}$") && (rest.isEmpty() || rest.all { it.isDigit() || it == '_' } || Regex("(?<![A-Za-z0-9_])" + Regex.escape(rest) + "(?![A-Za-z0-9_])").containsMatchIn(mainText))
+        }
     }
 
     @Test
     fun everyScreenTagARecipeTouchesOrLooksForIsInTodaysApp() {
         val ops = setOf("tap", "tapsi", "unde", "vu", "pasvu", "memo", "change", "egal")
-        val named = scenarios.flatMap { s -> recipeOps(s).filter { it.first in ops }.flatMap { (_, a) -> a.split(',').map { s.id to it } } }
+        val named = scenarios.flatMap { s -> recipeOps(s).filter { it.first in ops }.flatMap { (_, a) -> a.split(',').map { s.id to it } } } +
+            scenarios.flatMap { s -> recipeOps(s).filter { it.first == "vuexp" || it.first == "pasvuexp" }.map { s.id to it.second.removePrefix("^") }.filter { (_, t) -> Regex("^[a-z][A-Za-z0-9_]*_$").matches(t) } }
         assertTrue("the recipes name tags", named.size > 100)
         val gone = named.filter { !inApp(it.second) }.distinct()
         assertEquals("tags a recipe needs but the app no longer has", emptyList<Pair<String, String>>(), gone)

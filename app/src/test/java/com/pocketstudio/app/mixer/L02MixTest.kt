@@ -171,4 +171,15 @@ class L02MixTest {
         compose.waitForIdle()
         assertEquals(listOf(1 to "underwater"), applied)
     }
+
+    /** DIALOG-89: « Quand je fais défiler la feuille d'une piste, mon doigt ne règle pas le pad XY par erreur » (a touch to stop the page). */
+    @Test
+    fun dialog89_aTouchOnThePadAwayFromItsDotSetsNothing() {
+        compose.setContent { PocketStudioTheme { Column(Modifier.verticalScroll(rememberScrollState())) { QuickFxPanel(1, Channel(), actions.quick) } } }
+        compose.waitForIdle()
+        compose.onNodeWithTag("xy_pad_1").performScrollTo().performTouchInput { click(Offset(width * 0.9f, height * 0.15f)) }
+        compose.mainClock.advanceTimeBy(1000)
+        compose.waitForIdle()
+        assertTrue("the pad moved: $pairs", pairs.isEmpty())
+    }
 }

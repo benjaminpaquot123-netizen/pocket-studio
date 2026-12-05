@@ -6,6 +6,8 @@
 
 > **TOUR 10 LANCÉ (2026-12-01 11 h 10)** : plan docs/audits/ultra/PLAN-TOUR-10.md rangé (42a5c00e2), règles du chef collées dans CLAUDE.md. Discussions : L5 banc-CI session_014RxrDJuWTfJ7qUWHb6FZPr (eq/tour-10-l5), L1 son-sortie session_014RxrDNydsaNRiu5YHVqygL (eq/tour-10-l1), testeurs tuto/son/écrans (eq/test-*-10). En vérification : eq/paquet-tuto-2 (CI 663), eq/paquet-kicks-libres ebaaa6291. À garder : session_014RxrDLDG62Zmjyucpqb6xk (kicks, attend « reçu »). File : L2, L3, L4 (dès qu'un testeur finit), A2, L6 (après paquet-tuto), L7 (après P1).
 
+> **2026-12-05 22 h 0x** : FABLE-INSTABLES fini 08b7c0ce (I1 règle Compose v2, I2 faux disque ; « tenté », passages shard arrêtés par Benjamin), coût 35,27 $, archivée. Paquet eq/paquet-instables 7a752eeb8, CI lancée. Suite proposée : migrer les classes v1 + AppHarness vers la règle v2, par lots.
+
 > **2026-12-05 17 h 4x** : paquet-v21 ENTRÉ (CI 1034 verte sur 5da57f51e) : ROBOT-V21. 6 captures périmées : celles connues de l'intégration (lot robot sans écran de l'appli).
 
 > **2026-12-05 20 h 3y** : SON-DNB-MELODIE ne s'est pas réveillé (archivée sans travail). Ouvert FIX-DNB-DROP session_014RxrDNL3RxMdejuHw2qEV6 (eq/fix-dnb-drop depuis eq/paquet-son, bass.json bloc dnb).

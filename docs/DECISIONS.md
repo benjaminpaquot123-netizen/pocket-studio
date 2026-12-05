@@ -1865,3 +1865,4 @@
 - 2026-12-05 : coût MOTEUR-V21 14,10 $ (> 2 $) : lot moteur à 5 défauts, long rejeu des mesures ; règle : lot moteur à 3 défauts au plus. Retour arrière : revenir à 5 si le coût par défaut baisse.
 - 2026-12-05 : FABLE-INSTABLES à 2 tests (sous les 6 défauts), demandé par Benjamin ; Fable car déjà « corrigé » deux fois puis revenu. Retour arrière : Opus si Fable bloque.
 - 2026-12-05 : coût ROBOT-V22 11,08 $ (> 2 $) : 5 défauts dans une discussion déjà chargée (110 k) ; règle : lot robot dans une discussion neuve. Retour arrière : reprise d'une discussion si elle est sous 60 k.
+- 2026-12-05 : coût FABLE-INSTABLES 35,27 $ (> 2 $) : Fable, enquête longue sur une course Compose ; règle : Fable seulement pour une panne revenue après deux corrections. Retour arrière : Opus d'abord si le coût ne baisse pas.

@@ -324,6 +324,7 @@ class Scenarios(
             if (j.exists(sheet)) runCatching { j.tap("${sheet}_close"); j.awaitGone(sheet, 5_000) }
         }
         if (j.exists("tempo_sheet")) runCatching { j.tap("tempo_close"); j.awaitGone("tempo_sheet", 5_000) }
+        if (j.exists(BARRE_NOM)) runCatching { j.tap("rename_project_cancel"); j.awaitGone(BARRE_NOM, 5_000) }
         runCatching { mixEnHaut() }
     }
 
@@ -487,8 +488,11 @@ class Scenarios(
             ouvrirBandeau(ch)
             // The strip already shows the effects it came with: one chip more, not « a chip ».
             val shown = j.tagsMatching(chips).size
-            j.tap("fx_add_$ch")
-            j.await("fx_picker_$ch")
+            try {
+                ouvrirChoixEffets(ch, EFFETS)
+            } catch (x: ChoixEffetsFerme) {
+                return nonMesure(EFFETS, x.message.orEmpty())
+            }
             toucherJusqua("fx_pick_${ch}_$EFFET", EFFET) { n(lu().effets) == n(before) + 1 }
             added = attendre(5_000) { n(lu().effets) == n(before) + 1 }
             chip = attendre(5_000) { j.tagsMatching(chips).size == shown + 1 }
@@ -552,12 +556,27 @@ class Scenarios(
 
     private fun lecture(step: String, ms: Long): String {
         auStudio()
-        val by = e.lancerLecture()
-        val b = t.ecouter(step, ms)
-        e.arreter()
+        // v21: a 12 s song listened to 2 min stops at its end, which is no fault: shorter than the listening, it plays
+        // its part in a loop (« Boucler la partie »), put back after.
+        val duree = lu().dureeS
+        val court = duree > 0 && duree * 1000 < ms
+        val boucle = court && j.exists(BOUCLE) && runCatching { j.tap(BOUCLE) }.isSuccess
+        if (court) carnet.add(Carnet.NOTE, step, "le morceau dure ${fmt(duree)} s, moins que les ${ms / 1000} s d'écoute : " + if (boucle) "lecture en boucle (« Boucler la partie »)" else "pas de bouton « Boucler la partie »")
+        val by: String
+        val b: Ecoute.Bilan
+        try {
+            by = e.lancerLecture()
+            b = t.ecouter(step, ms)
+        } finally {
+            e.arreter()
+            if (boucle) runCatching { j.tap(BOUCLE) }
+        }
         ecoute(step, b)
         feuEcoute(step, b)
         check(b.reads > 0) { "aucune mesure" }
+        if (court && b.playing * 2 < b.reads) {
+            return nonMesure(step, "le morceau ne dure que ${fmt(duree)} s, moins que les ${ms / 1000} s d'écoute, et la lecture s'est arrêtée à sa fin" + if (boucle) " malgré « Boucler la partie »" else " (pas de bouton « Boucler la partie »)")
+        }
         check(b.playing * 2 >= b.reads) { "la lecture s'est arrêtée toute seule : ${b.text()}" }
         check(!b.nonFinite) { "valeur invalide (NaN) dans le son" }
         return "lecture par $by : ${b.text()}"
@@ -1206,6 +1225,34 @@ class Scenarios(
         ouvrirBandeau(ch)
     }
 
+    /**
+     * Strip [ch]'s effect list (« Ajouter un effet ») open, three tries (v21: the touch opened the song's rename bar
+     * instead, five effects failed on « fx_picker_0 introuvable »). The rename bar is cancelled and said in the
+     * logbook, the strip's sheet reopened if it closed; still no list: [ChoixEffetsFerme], a reason, not the app's red.
+     */
+    private fun ouvrirChoixEffets(ch: Int, step: String) {
+        var renommage = false
+        repeat(3) { essai ->
+            if (j.exists("fx_picker_$ch")) return
+            if (j.exists(BARRE_NOM)) {
+                renommage = true
+                carnet.add(Carnet.NOTE, step, "la barre de renommage du morceau s'est ouverte à la place du choix d'effets : annulée, essai ${essai + 1}")
+                runCatching { j.tap("rename_project_cancel"); j.awaitGone(BARRE_NOM, 3_000) }
+            }
+            if (!j.exists("strip_sheet")) runCatching { bandeau(ch) }
+            runCatching { j.tap("fx_add_$ch") }
+            if (attendre(3_000) { j.exists("fx_picker_$ch") }) return
+        }
+        if (j.exists(BARRE_NOM)) renommage = true
+        throw ChoixEffetsFerme(
+            if (renommage) "le choix d'effets de la piste ${ch + 1} ne s'ouvre pas : « Ajouter un effet » ouvre le renommage du morceau à la place (3 essais)"
+            else "le choix d'effets de la piste ${ch + 1} ne s'ouvre pas après 3 essais sur « Ajouter un effet »",
+        )
+    }
+
+    /** The effect list did not open: the robot could not reach it, said as « non mesuré » with the reason. */
+    private class ChoixEffetsFerme(why: String) : IllegalStateException(why)
+
     /** The strip's « ⋯ », its list back at the top first, three tries (2026-11-22: 14 sheets never opened, the Mix scrolled down). */
     private fun ouvrirBandeau(ch: Int) {
         runCatching { mixEnHaut() }
@@ -1289,6 +1336,12 @@ class Scenarios(
 
     private val UNDO = arrayOf("top_undo", "thumb_undo")
 
+    /** « ⟳ Partie »: ▶ loops the part being edited while it is on. */
+    private val BOUCLE = "top_loop_part"
+
+    /** The song's rename bar (opened by a touch on the song's name). */
+    private val BARRE_NOM = "rename_project_bar"
+
     /** How long a pad heard is listened to more for its peak. */
     private val PAD_ECOUTE_MS = 1_000L
 
@@ -1298,10 +1351,7 @@ class Scenarios(
         try {
             for (type in types) {
                 val n = lu().effets.getOrNull(ch).orEmpty().size
-                if (!j.exists("fx_picker_$ch")) {
-                    j.tap("fx_add_$ch")
-                    j.await("fx_picker_$ch")
-                }
+                ouvrirChoixEffets(ch, step)
                 val ok = runCatching { toucherJusqua("fx_pick_${ch}_$type", type) { lu().effets.getOrNull(ch).orEmpty().size == n + 1 } }
                     .map { attendre(5_000) { lu().effets.getOrNull(ch).orEmpty().size == n + 1 } }
                 // Report 0.22.1-7: freq shift failed with no clue; the fx_/strip_ tags on the screen say where the sheet was.
@@ -1621,7 +1671,11 @@ class Scenarios(
         val ch = place(1) ?: return nonMesure(step, "aucune des $PISTES_MAX premières pistes n'a de place libre")
         val before = lu().effets[ch].sorted()
         val want = (before + type).sorted()
-        ajouter(ch, listOf(type), step)
+        try {
+            ajouter(ch, listOf(type), step)
+        } catch (x: ChoixEffetsFerme) {
+            return nonMesure(step, x.message.orEmpty())
+        }
         check(lu().effets[ch].sorted() == want) { "la piste ${ch + 1} a ${lu().effets[ch].joinToString(", ")} (attendu : ${want.joinToString(", ")})" }
         val d = surDisque { it.effets.getOrNull(ch).orEmpty().sorted() == want }
         check(d != null && d.effets.getOrNull(ch).orEmpty().sorted() == want) { "$type n'est pas enregistré sur le disque (piste ${ch + 1})" }
@@ -1721,9 +1775,8 @@ class Scenarios(
 
     /**
      * Structure › a part's « ⋯ » › [tag] (a « Montée » of N bars: part_buildup_N), then « Annuler ». Oracle: the song's
-     * build-up curve gets its points in the project and on the disk; the parts stay as they are, unless the song holds
-     * fewer than N bars before the part: then one part makes the room (P-G2, `buildUpWithRoom`). « Annuler » takes
-     * the curve, and that part, back.
+     * build-up curve gets its points in the project and on the disk, and one part more: the N bars of build-up are a
+     * part of their own before the part (`buildUpWithRoom`, tour 12). « Annuler » takes the curve, and that part, back.
      */
     private fun montee(step: String, tag: String): String {
         auStudio()
@@ -1741,8 +1794,8 @@ class Scenarios(
         if (!there) return nonMesure(step, "pas de « $tag » dans la feuille de la partie ${PARTIE + 1}")
         check(attendre(5_000) { lu().montee != before.montee }) { "pas de courbe de montée après le geste : ${lu().montee} points (avant : ${before.montee})" }
         val after = lu()
-        val attendu = before.parties + partiesPourLaMontee(before, tag)
-        check(after.parties == attendu) { "${after.parties} parties après la montée (avant : ${before.parties}, attendu : $attendu) : une montée ajoute une courbe, et une partie seulement s'il manque des mesures avant" }
+        val attendu = before.parties + partiesPourLaMontee(before)
+        check(after.parties == attendu) { "${after.parties} parties après la montée (avant : ${before.parties}, attendu : $attendu) : une montée ajoute sa propre partie avant la partie ${PARTIE + 1}, et sa courbe" }
         val d = surDisque { it.montee == after.montee }
         check(d?.montee == after.montee) { "${d?.montee ?: "aucun fichier"} points de montée sur le disque (attendu : ${after.montee})" }
         if (annuler() == null) return nonMesure(step, "pas de bouton « Annuler » dans la barre (réglage de l'appli)")
@@ -1753,12 +1806,12 @@ class Scenarios(
         return "courbe de montée : ${before.montee} points, puis ${after.montee}, enregistrée, ${before.parties} parties puis ${after.parties}, puis ${before.montee} points et ${before.parties} parties après « Annuler »"
     }
 
-    /** The part a « Montée » ([tag]: part_buildup_N) adds before part [PARTIE] of [vu]: 1 when fewer than N bars come before it (P-G2), else 0. */
-    private fun partiesPourLaMontee(vu: ProjetVu, tag: String): Int {
-        val bars = tag.substringAfterLast('_').toIntOrNull() ?: return 0
-        if (vu.mesuresAvant.size != vu.parties || PARTIE !in 1 until vu.parties || vu.parties >= com.pocketstudio.model.SongPart.MAX_PARTS) return 0
-        return if (vu.mesuresAvant[PARTIE] < bars) 1 else 0
-    }
+    /**
+     * The part a « Montée » adds before part [PARTIE] of [vu]: always 1 when there is a part before it and room for
+     * one more (the app's `buildUpWithRoom`, tour 12: always the full N bars, a part of their own), else 0.
+     */
+    private fun partiesPourLaMontee(vu: ProjetVu): Int =
+        if (PARTIE in 1 until vu.parties && vu.parties < com.pocketstudio.model.SongPart.MAX_PARTS) 1 else 0
 
     /** Intermediate: the screens [tabs] (tab, its marker) opened while the song plays. Oracle: the transport plays at each one, and sound comes out. */
     private fun lectureEcrans(step: String, tabs: List<Pair<String, String>>): String {
@@ -2133,7 +2186,7 @@ class Scenarios(
             add(Scenario("partie_inserer", "Moyen : insérer une partie puis annuler", NIVEAU_MOYEN, 90_000, 12, "une partie de plus (projet, disque), puis comme avant", "partie:part_insert_$PARTIE:1"))
             add(Scenario("partie_retirer", "Moyen : retirer une partie puis annuler", NIVEAU_MOYEN, 90_000, 12, "une partie de moins (projet, disque), puis comme avant", "partie:part_remove_$PARTIE:-1"))
             add(Scenario("partie_dupliquer", "Moyen : dupliquer une partie puis annuler", NIVEAU_MOYEN, 90_000, 12, "une partie de plus (projet, disque), puis comme avant", "partie:part_duplicate_$PARTIE:1"))
-            add(Scenario("partie_montee", "Pro : une montée avant une partie, puis annuler", NIVEAU_PRO, 90_000, 12, "une courbe de montée (projet, disque), autant de parties, puis comme avant", "montee:part_buildup_4"))
+            add(Scenario("partie_montee", "Pro : une montée avant une partie, puis annuler", NIVEAU_PRO, 90_000, 12, "une courbe de montée et une partie de plus (projet, disque), puis comme avant", "montee:part_buildup_4"))
             add(Scenario("partie_fin", "Pro : ajouter une fin, puis annuler", NIVEAU_PRO, 90_000, 12, "une partie de plus (projet, disque), puis comme avant", "partie:part_ending:1"))
             for (i in 1..7) add(Scenario("pad_${i + 1}", "Débutant : le pad ${i + 1} du Live", NIVEAU_DEBUTANT, 60_000, 8, "le moteur joue et la crête du son", "pad:$i"))
             add(Scenario("lecture_mix", "Moyen : ouvrir le Mix en jouant", NIVEAU_MOYEN, 90_000, 12, "le transport joue sur le Mix, le son sort", "ecrans:mix"))
@@ -2212,7 +2265,7 @@ class Scenarios(
             Scenario(P2_AIDE, "Curieux : ouvrir l'aide puis revenir", NIVEAU_CURIEUX, 60_000, 10, "la page d'aide à l'écran, puis fermée par « retour »"),
             Scenario(P2_LIVE, "Débutant motivé : jouer le Live et lire son compteur", NIVEAU_MOTIVE, 60_000, 12, "le compteur sans « Arrêté » en jouant, avec « Arrêté » à l'arrêt"),
             Scenario("p2_export_video_house", "Moyen : une vidéo 9:16 d'un morceau house", NIVEAU_MOYEN, 600_000, 90, "le MP4 relu : durée, crête, debout en 9:16", "export:house:video"),
-            Scenario("p2_montee_confirme", "Confirmé : une montée avant le Drop, puis annuler", NIVEAU_CONFIRME, 90_000, 12, "une courbe de montée (projet, disque), autant de parties, puis comme avant", "montee:part_buildup_4"),
+            Scenario("p2_montee_confirme", "Confirmé : une montée avant le Drop, puis annuler", NIVEAU_CONFIRME, 90_000, 12, "une courbe de montée et une partie de plus (projet, disque), puis comme avant", "montee:part_buildup_4"),
             Scenario(P2_STEMS, "Pro : exporter les pistes séparées", NIVEAU_PRO, 600_000, 90, "un fichier par piste, tous de la même longueur (±0,05 s)"),
         )
 

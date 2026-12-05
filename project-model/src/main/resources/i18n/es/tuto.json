@@ -172,7 +172,7 @@
   "Il reste à adoucir les coups des cases %s : appui long sur chacun, puis « Doux ».": "Aún hay golpes que suavizar, en las casillas %s: mantén pulsado cada uno y luego “Suave”.",
   "Il reste à adoucir une note d'un accord : touche « ⬚ Sélectionner », puis la note douce, puis glisse vers le bas sous elle dans le couloir « Force ».": "Aún hay que suavizar una nota de un acorde: toca “⬚ Seleccionar”, luego la nota suave, y desliza hacia abajo bajo ella en la franja “Fuerza”.",
   "mesure %1$d : %2$s": "compás %1$d: %2$s",
-  "Glisse vers le bas le curseur entouré : « %s ».": "Desliza hacia abajo el control rodeado: «%s».",
+  "Glisse vers le bas le curseur entouré : « %s ».": "Desliza hacia abajo el control rodeado: “%s”.",
   "notes : %d": "notas: %d",
   "accents : %d": "acentos: %d",
   "slides : %d": "slides: %d",

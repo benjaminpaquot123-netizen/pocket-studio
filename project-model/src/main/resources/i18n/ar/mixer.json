@@ -326,5 +326,8 @@
   "Mémoire insuffisante pendant la séparation : ferme des applis ou prends un morceau plus court.": "ذاكرة غير كافية أثناء التقسيم: أغلق بعض التطبيقات أو اختر أغنية أقصر.",
   "Sur 1 mesure.": "على مازورة واحدة.",
   "Place · %s": "الموضع · %s",
-  "Courbes et effets": "المنحنيات والمؤثرات"
+  "Courbes et effets": "المنحنيات والمؤثرات",
+  "Remplacer tes effets ?": "استبدال مؤثراتك؟",
+  "Cette ambiance remplace les effets que tu as réglés sur cette piste.": "هذا الجو يستبدل المؤثرات التي ضبطتها على هذا المسار.",
+  "Remplacer": "استبدال"
 }

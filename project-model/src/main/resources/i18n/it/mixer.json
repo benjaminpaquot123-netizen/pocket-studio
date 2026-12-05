@@ -326,5 +326,8 @@
   "Mémoire insuffisante pendant la séparation : ferme des applis ou prends un morceau plus court.": "Memoria insufficiente durante la separazione: chiudi qualche app o prendi un brano più corto.",
   "Sur 1 mesure.": "Su 1 battuta.",
   "Place · %s": "Pan · %s",
-  "Courbes et effets": "Curve ed effetti"
+  "Courbes et effets": "Curve ed effetti",
+  "Remplacer tes effets ?": "Sostituire i tuoi effetti?",
+  "Cette ambiance remplace les effets que tu as réglés sur cette piste.": "Questa atmosfera sostituisce gli effetti che hai regolato su questa traccia.",
+  "Remplacer": "Sostituisci"
 }

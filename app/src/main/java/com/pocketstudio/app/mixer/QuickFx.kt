@@ -106,6 +106,22 @@ fun QuickFxPanel(ch: Int, channel: Channel, actions: QuickFxActions, kind: Sound
     }
     // The ambience a finger holds (heard, not chosen).
     var auditioning by remember(ch) { mutableStateOf<String?>(null) }
+    // L02 (DIALOG-85): over a chain set by hand (no ready-made ambience matches it), an ambience asks before it overwrites.
+    var pending by remember(ch) { mutableStateOf<String?>(null) }
+    val handSet = current == null && channel.inserts.any { it.effect != com.pocketstudio.model.EffectType.NONE }
+    val choose: (String) -> Unit = { id -> if (handSet) pending = id else actions.applyFx(ch, id) }
+    pending?.let { id ->
+        com.pocketstudio.ui.ScaledAlertDialog(
+            onDismissRequest = { pending = null },
+            modifier = Modifier.testTag("fx_overwrite"),
+            title = { Text(tr("Remplacer tes effets ?")) },
+            text = { Text(tr("Cette ambiance remplace les effets que tu as réglés sur cette piste.")) },
+            confirmButton = {
+                TextButton(onClick = { pending = null; actions.applyFx(ch, id) }, modifier = Modifier.testTag("fx_overwrite_ok")) { Text(tr("Remplacer")) }
+            },
+            dismissButton = { TextButton(onClick = { pending = null }, modifier = Modifier.testTag("fx_overwrite_cancel")) { Text(tr("Annuler")) } },
+        )
+    }
     Column(Modifier.fillMaxWidth().testTag("quick_fx_$ch"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         // Tour 9, F021 (t9-33): the effects window covers the course's card; a step ticked here is said over it.
         com.pocketstudio.app.tuto.TutoTickedOverWindow()
@@ -143,7 +159,7 @@ fun QuickFxPanel(ch: Int, channel: Channel, actions: QuickFxActions, kind: Sound
         }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             shown.forEach { p ->
-                FilterChip(selected = current?.id == p.id || auditioning == p.id, onClick = { actions.applyFx(ch, p.id) },
+                FilterChip(selected = current?.id == p.id || auditioning == p.id, onClick = { choose(p.id) },
                     label = { Text((if (p.id in favourites) "★ " else "") + tr(p.name)) },
                     colors = chipColors,
                     modifier = Modifier.holdToListen { on ->
@@ -151,7 +167,7 @@ fun QuickFxPanel(ch: Int, channel: Channel, actions: QuickFxActions, kind: Sound
                         actions.audition(ch, if (on) p.id else null)
                     }.testTag("fx_preset_${p.id}"))
             }
-            FilterChip(selected = current?.id == FxPresets.NONE.id, onClick = { actions.applyFx(ch, FxPresets.NONE.id) },
+            FilterChip(selected = current?.id == FxPresets.NONE.id, onClick = { choose(FxPresets.NONE.id) },
                 label = { Text(tr(FxPresets.NONE.name)) }, colors = chipColors, modifier = Modifier.testTag("fx_preset_none"))
         }
         val heldName = auditioning?.let(FxPresets::byId)?.let { tr(it.name) }

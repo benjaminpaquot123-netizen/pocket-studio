@@ -326,5 +326,8 @@
   "Mémoire insuffisante pendant la séparation : ferme des applis ou prends un morceau plus court.": "Ayrıştırma sırasında bellek yetersiz: birkaç uygulamayı kapat ya da daha kısa bir şarkı seç.",
   "Sur 1 mesure.": "1 ölçü boyunca.",
   "Place · %s": "Pan · %s",
-  "Courbes et effets": "Eğriler ve efektler"
+  "Courbes et effets": "Eğriler ve efektler",
+  "Remplacer tes effets ?": "Efektlerin değiştirilsin mi?",
+  "Cette ambiance remplace les effets que tu as réglés sur cette piste.": "Bu ambiyans, bu kanalda ayarladığın efektlerin yerini alır.",
+  "Remplacer": "Değiştir"
 }

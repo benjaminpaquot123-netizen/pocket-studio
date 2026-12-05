@@ -326,5 +326,8 @@
   "Mémoire insuffisante pendant la séparation : ferme des applis ou prends un morceau plus court.": "分離中にメモリが不足しました。アプリを閉じるか、もっと短い曲を選んでね。",
   "Sur 1 mesure.": "1小節かけて。",
   "Place · %s": "パン · %s",
-  "Courbes et effets": "カーブとエフェクト"
+  "Courbes et effets": "カーブとエフェクト",
+  "Remplacer tes effets ?": "エフェクトを置き換えますか？",
+  "Cette ambiance remplace les effets que tu as réglés sur cette piste.": "このアンビエンスは、このトラックで設定したエフェクトを置き換えます。",
+  "Remplacer": "置き換える"
 }

@@ -326,5 +326,8 @@
   "Mémoire insuffisante pendant la séparation : ferme des applis ou prends un morceau plus court.": "分离时内存不足：关掉一些应用，或选一首短一点的歌。",
   "Sur 1 mesure.": "持续 1 小节。",
   "Place · %s": "声像 · %s",
-  "Courbes et effets": "曲线和效果"
+  "Courbes et effets": "曲线和效果",
+  "Remplacer tes effets ?": "替换你的效果？",
+  "Cette ambiance remplace les effets que tu as réglés sur cette piste.": "这个氛围会替换你在这条音轨上设置的效果。",
+  "Remplacer": "替换"
 }

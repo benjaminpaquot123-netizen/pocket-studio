@@ -326,5 +326,8 @@
   "Mémoire insuffisante pendant la séparation : ferme des applis ou prends un morceau plus court.": "Za mało pamięci podczas rozdzielania: zamknij kilka aplikacji albo wybierz krótszy utwór.",
   "Sur 1 mesure.": "Przez 1 takt.",
   "Place · %s": "Pan · %s",
-  "Courbes et effets": "Krzywe i efekty"
+  "Courbes et effets": "Krzywe i efekty",
+  "Remplacer tes effets ?": "Zastąpić twoje efekty?",
+  "Cette ambiance remplace les effets que tu as réglés sur cette piste.": "Ten klimat zastąpi efekty ustawione przez ciebie na tej ścieżce.",
+  "Remplacer": "Zastąp"
 }

@@ -326,5 +326,8 @@
   "Mémoire insuffisante pendant la séparation : ferme des applis ou prends un morceau plus court.": "सेपरेशन के दौरान मेमोरी कम पड़ी: कुछ ऐप्स बंद करो या छोटा गाना लो।",
   "Sur 1 mesure.": "1 बार पर।",
   "Place · %s": "पैन · %s",
-  "Courbes et effets": "कर्व्स और इफ़ेक्ट्स"
+  "Courbes et effets": "कर्व्स और इफ़ेक्ट्स",
+  "Remplacer tes effets ?": "अपने इफ़ेक्ट बदलें?",
+  "Cette ambiance remplace les effets que tu as réglés sur cette piste.": "यह माहौल इस ट्रैक पर तुम्हारे सेट किए इफ़ेक्ट बदल देगा।",
+  "Remplacer": "बदलें"
 }

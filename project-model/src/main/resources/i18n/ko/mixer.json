@@ -326,5 +326,8 @@
   "Mémoire insuffisante pendant la séparation : ferme des applis ou prends un morceau plus court.": "분리하는 동안 메모리가 부족했어요. 앱을 몇 개 닫거나 더 짧은 곡을 고르세요.",
   "Sur 1 mesure.": "1마디 동안.",
   "Place · %s": "팬 · %s",
-  "Courbes et effets": "곡선과 이펙트"
+  "Courbes et effets": "곡선과 이펙트",
+  "Remplacer tes effets ?": "이펙트를 바꿀까요?",
+  "Cette ambiance remplace les effets que tu as réglés sur cette piste.": "이 분위기는 이 트랙에서 설정한 이펙트를 바꿉니다.",
+  "Remplacer": "바꾸기"
 }

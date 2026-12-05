@@ -326,5 +326,8 @@
   "Mémoire insuffisante pendant la séparation : ferme des applis ou prends un morceau plus court.": "Te weinig geheugen tijdens het splitsen: sluit wat apps of kies een korter nummer.",
   "Sur 1 mesure.": "Over 1 maat.",
   "Place · %s": "Panning · %s",
-  "Courbes et effets": "Curven en effecten"
+  "Courbes et effets": "Curven en effecten",
+  "Remplacer tes effets ?": "Je effecten vervangen?",
+  "Cette ambiance remplace les effets que tu as réglés sur cette piste.": "Deze sfeer vervangt de effecten die je op dit spoor hebt ingesteld.",
+  "Remplacer": "Vervangen"
 }

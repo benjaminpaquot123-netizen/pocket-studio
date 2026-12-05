@@ -831,7 +831,14 @@ private fun StepGrid(
         val latestHits by rememberUpdatedState(hits)
         val latestActions by rememberUpdatedState(actions)
         val loopSteps = project.drums.steps
-        if (rtl) Text("1 →", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = Neon.Cyan, modifier = Modifier.testTag("grid_reading_dir"))
+        // T14-TUTO-4, N26: one text « 1 → » in a right-to-left line is drawn « → 1 » (the bidi order): the grid reads
+        // left to right, so its mark is laid out left to right too, cell 1 first and the arrow after it.
+        if (rtl) androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Ltr) {
+            Row(Modifier.fillMaxWidth().testTag("grid_reading_dir"), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text("1", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = Neon.Cyan, modifier = Modifier.testTag("grid_reading_one"))
+                Text("→", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = Neon.Cyan, modifier = Modifier.testTag("grid_reading_arrow"))
+            }
+        }
         Box { Column(
             verticalArrangement = Arrangement.spacedBy(4.dp),
             // Revealed with the bar pages and the tuto's line over it (where the cells left are, a touch away).

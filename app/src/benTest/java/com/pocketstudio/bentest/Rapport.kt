@@ -11,11 +11,13 @@ import java.util.Locale
  */
 object Rapport {
     /** [nonConcluantes]: ended without a failure, but their last light is grey (not measured): never counted as passed (RV-R4). */
-    data class Bilan(val reussies: Int, val ratees: Int, val plantages: Int, val restantes: Int, val nonConcluantes: Int = 0) {
+    /** [robot]: failed because of the robot, not the app (v21, D2): never in [ratees] nor [plantages]. */
+    data class Bilan(val reussies: Int, val ratees: Int, val plantages: Int, val restantes: Int, val nonConcluantes: Int = 0, val robot: Int = 0) {
         fun verdict(): String = buildList {
             add("$reussies réussie" + if (reussies > 1) "s" else "")
             add("$ratees ratée" + if (ratees > 1) "s" else "")
             add("$plantages plantage" + if (plantages > 1) "s" else "")
+            if (robot > 0) add("$robot ratée" + (if (robot > 1) "s" else "") + " à cause du robot")
             if (nonConcluantes > 0) add("$nonConcluantes non concluante" + if (nonConcluantes > 1) "s" else "")
             if (restantes > 0) add("$restantes pas faite" + if (restantes > 1) "s" else "")
         }.joinToString(", ")
@@ -37,7 +39,8 @@ object Rapport {
         val end = lines.lastOrNull { it.step == e.name && it.kind in ENDS }?.kind
         e.name to when (end) {
             null -> null
-            Carnet.ECHEC, Carnet.PLANTAGE -> Feu.ROUGE
+            // v21 (D2): a window left open by the robot is not the app's red.
+            Carnet.ECHEC, Carnet.PLANTAGE -> if (Reprise.causeRobot(lines, e.name)) Feu.GRIS else Feu.ROUGE
             else -> if (faussee(lines, e.name)) Feu.GRIS else Feu.pire(lumieres(lines, e.name).map { it.first })
         }
     }
@@ -65,9 +68,21 @@ object Rapport {
     fun bilan(lines: List<Carnet.Ligne>, etapes: List<Etape>): Bilan {
         fun last(step: String) = lines.lastOrNull { it.step == step && it.kind in ENDS }?.kind
         val gris = feux(lines, etapes).filterValues { it == Feu.GRIS }.keys
-        val ends = etapes.map { last(it.name) }
         val passed = etapes.filter { last(it.name) == Carnet.REUSSI }
-        return Bilan(passed.count { it.name !in gris }, ends.count { it == Carnet.ECHEC }, ends.count { it == Carnet.PLANTAGE }, ends.count { it == null }, passed.count { it.name in gris })
+        val robot = etapes.filter { last(it.name).let { k -> k == Carnet.ECHEC || k == Carnet.PLANTAGE } && Reprise.causeRobot(lines, it.name) }.map { it.name }.toSet()
+        val ends = etapes.filter { it.name !in robot }.map { last(it.name) }
+        return Bilan(passed.count { it.name !in gris }, ends.count { it == Carnet.ECHEC }, ends.count { it == Carnet.PLANTAGE }, ends.count { it == null }, passed.count { it.name in gris }, robot.size)
+    }
+
+    /**
+     * v21 (D7): a red of the app is « confirmed » when it cannot be the robot's or a one-off: a crash, a red light
+     * measured on a test that ended, or a failure seen at least twice. A failure seen once is « à confirmer ».
+     */
+    fun confirme(lines: List<Carnet.Ligne>, step: String): Boolean {
+        val end = lines.lastOrNull { it.step == step && it.kind in ENDS }?.kind ?: return false
+        if (end == Carnet.PLANTAGE) return true
+        if (end == Carnet.REUSSI) return true
+        return lines.count { it.step == step && it.kind == Carnet.ECHEC } >= 2
     }
 
     /** The summary on top of rapport.md, in plain French: how many tests, greens, bugs of the app, set aside, and what to do next. */
@@ -77,6 +92,7 @@ object Rapport {
         val verts = ArrayList<Etape>()
         val oranges = ArrayList<Etape>()
         val bugs = ArrayList<Etape>()
+        val aConfirmer = ArrayList<Etape>()
         val robot = ArrayList<Etape>()
         val ailleurs = ArrayList<Etape>()
         val gris = ArrayList<Etape>()
@@ -85,7 +101,11 @@ object Rapport {
             val end = lines.lastOrNull { it.step == e.name && it.kind in ENDS }?.kind
             when {
                 end == null -> restantes++
-                end != Carnet.REUSSI -> (if (Reprise.causeRobot(lines, e.name)) robot else bugs) += e
+                end != Carnet.REUSSI -> when {
+                    Reprise.causeRobot(lines, e.name) -> robot += e
+                    confirme(lines, e.name) -> bugs += e
+                    else -> aConfirmer += e
+                }
                 feux[e.name] == Feu.ROUGE -> bugs += e
                 feux[e.name] == Feu.GRIS -> (if (pourquoi(lines, e.name).orEmpty().contains(SortieSon.AILLEURS)) ailleurs else gris) += e
                 feux[e.name] == Feu.ORANGE -> { verts += e; oranges += e }
@@ -97,6 +117,7 @@ object Rapport {
             if (restantes > 0) add("relance « Tout tester », il reprend où il s'est arrêté")
             if (ailleurs.isNotEmpty()) add("refais les tests de son hors de la voiture, téléphone posé, sans Bluetooth ni casque")
             if (bugs.isNotEmpty()) add("envoie ce rapport, les bugs de la liste sont à corriger")
+            else if (aConfirmer.isNotEmpty()) add("envoie ce rapport, les rouges à confirmer sont à vérifier")
             if (isEmpty() && Reprise.aRejouer(lines, robot.map { it.name }).isNotEmpty()) add("relance « Tout tester », les ratés du robot se rejouent une fois")
             if (isEmpty()) add(if (cote == 0) "rien, tout est vert" else "rien, aucun bug de l'appli")
         }
@@ -104,7 +125,10 @@ object Rapport {
             n(etapes.size, "test prévu", "tests prévus") + ", " + n(etapes.size - restantes, "joué") + (if (restantes > 0) ", $restantes pas encore " + (if (restantes > 1) "joués" else "joué") else "") + ".",
             n(verts.size, "vert") + (if (oranges.isNotEmpty()) " (dont ${oranges.size} à surveiller, feu orange)" else "") + ".",
             n(bugs.size, "vrai bug de l'appli", "vrais bugs de l'appli") +
-                (if (bugs.isNotEmpty()) " : " + bugs.take(BUGS_CITES).joinToString(", ") { it.label } + (if (bugs.size > BUGS_CITES) ", et ${bugs.size - BUGS_CITES} de plus (tableau plus bas)" else "") else "") + ".",
+                cites(bugs) + ".",
+        ) + listOfNotNull(
+            aConfirmer.takeIf { it.isNotEmpty() }?.let { n(it.size, "rouge à confirmer", "rouges à confirmer") + " (raté une seule fois, peut-être pas l'appli)" + cites(it) + "." },
+        ) + listOf(
             n(cote, "mis de côté", "mis de côté") + (
                 if (cote > 0) {
                     ", ce n'est pas l'appli : " + buildList {
@@ -119,6 +143,10 @@ object Rapport {
             "À faire ensuite : " + faire.joinToString(" ; ") + ".",
         )
     }
+
+    /** « : A, B, et 3 de plus (tableau plus bas) », or nothing for none. */
+    private fun cites(l: List<Etape>): String = if (l.isEmpty()) "" else " : " + l.take(BUGS_CITES).joinToString(", ") { it.label } +
+        (if (l.size > BUGS_CITES) ", et ${l.size - BUGS_CITES} de plus (tableau plus bas)" else "")
 
     /** How many bugs the summary names before « et N de plus ». */
     private const val BUGS_CITES = 8
@@ -152,7 +180,7 @@ object Rapport {
             val end = lines.lastOrNull { it.step == e.name && it.kind in ENDS }
             val result = when (end?.kind) {
                 Carnet.REUSSI -> if (feux[e.name] == Feu.GRIS) "⚪ non concluant" else "✅ réussie"
-                Carnet.ECHEC -> "❌ ratée"
+                Carnet.ECHEC -> if (feux[e.name] == Feu.GRIS) "⚪ $ROBOT" else "❌ ratée"
                 Carnet.PLANTAGE -> "💥 plantage"
                 else -> "pas faite"
             }
@@ -195,10 +223,14 @@ object Rapport {
     /** Why a step is not green: its worst light's reason. */
     private fun pourquoi(lines: List<Carnet.Ligne>, step: String): String? {
         if (faussee(lines, step)) return "chronométrage faussé : sortie de l'appli"
+        if (lines.lastOrNull { it.step == step && it.kind in ENDS }?.kind.let { it == Carnet.ECHEC || it == Carnet.PLANTAGE } && Reprise.causeRobot(lines, step)) return ROBOT
         val l = lumieres(lines, step)
         val worst = Feu.pire(l.map { it.first })
         return l.filter { it.first == worst && it.second.isNotBlank() }.joinToString(", ") { it.second }.ifEmpty { null }
     }
+
+    /** Why a test the robot failed is grey. */
+    const val ROBOT = "raté à cause du robot"
 
     private val PASTILLES = mapOf(Feu.VERT to "🟢", Feu.ORANGE to "🟠", Feu.ROUGE to "🔴", Feu.GRIS to "⚪")
 

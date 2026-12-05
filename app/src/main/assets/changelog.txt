@@ -1,5 +1,5 @@
-BenStudio Test v20 : le robot ne reste plus coincé sur le Pad Live. Roparzh : « J'arrive quand j'arrive et puis c'est tout. »
-- Le Pad Live s'ouvre, se vérifie et se referme à chaque test ; le suivant repart bien du studio.
-- « Tout tester » joue d'abord les tests jamais joués, puis ceux à rejouer.
-- En voiture (Bluetooth, Android Auto) : latence et micro en gris, « le son passe par la voiture ».
-- Le rapport commence par « En bref ».
+BenStudio Test v21 : le robot referme ses fenêtres. Yvain : « Vous pouvez pas savoir comment on est trop jouasse d'être là ! »
+- La feuille Partager se referme après son test ; le test suivant touche bien le studio.
+- Un test raté à cause d'une fenêtre restée ouverte se rejoue tout de suite, et ne compte jamais comme un bug de l'appli.
+- Les tests de la grande police disent le geste à faire quand la police est normale.
+- En bref et l'en-tête du rapport donnent les mêmes chiffres ; un rouge vu une seule fois est « à confirmer ».

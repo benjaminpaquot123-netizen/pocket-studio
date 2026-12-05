@@ -17,11 +17,14 @@ class Remise(
     fun avantEtape(step: String, rate: Boolean, lignes: List<Carnet.Ligne>) {
         // v19 (FIX-PADLIVE): a screen a test opened late (Pad Live's slow first launch) lands after it, failed or not.
         val ferme = fermerPleinEcran(step)
+        // v21 (D1): a sheet a test left open (Partager) covers the studio, whose tags the robot still reads.
+        val feuille = runCatching { fermerFeuilles(j) { appli.retour() } }.getOrNull()
+        if (feuille != null) carnet.add(Carnet.NOTE, step, "feuille « $feuille » restée ouverte : elle est refermée")
         val cible = cascade(lignes)
         when {
             cible != null -> aZero(step, cible)
             // Pad Live's ← goes home: the test after it starts in the studio, as after a failure.
-            rate || ferme -> avant(step)
+            rate || ferme || feuille != null -> avant(step)
         }
     }
 
@@ -82,7 +85,9 @@ class Remise(
             }
             for (i in 0 until ESSAIS) {
                 runCatching { essai.fermerAssistant() }
-                if (PRET.any { j.exists(it) }) break
+                // v21 (D1): the studio's tags are read under a sheet; ready only once no sheet covers them.
+                runCatching { fermerFeuilles(j) { appli.retour() } }
+                if (PRET.any { j.exists(it) } && feuilleOuverte(j) == null) break
                 appli.retour()
                 j.idle(800)
             }
@@ -103,6 +108,54 @@ class Remise(
             Regex("nothing (?:enabled )?tagged (.+?) after"),
             Regex("(\\S+) (?:is not there once|still there)"),
         )
+
+        /**
+         * v21 (D1): the sheets drawn over a screen, each with the buttons that close it (none: the phone's « retour »).
+         * Any other tag ending in « _sheet » is closed by « retour » too.
+         */
+        val FEUILLES: Map<String, List<String>> = linkedMapOf(
+            "share_sheet" to listOf("share_close", "share_done"),
+            "part_sheet" to listOf("part_sheet_done", "part_sheet_close"),
+            "pad_sheet" to listOf("pad_sheet_close"),
+            "strip_sheet" to listOf("strip_sheet_close"),
+            "track_sheet" to listOf("track_sheet_close"),
+            "tempo_sheet" to listOf("tempo_close"),
+            "automate_sheet" to listOf("automate_close"),
+            "acid_sound_sheet" to listOf("acid_sound_close"),
+            "bug_sheet" to listOf("bug_close"),
+            "kit_sheet" to emptyList(),
+            "track_add_sheet" to emptyList(),
+            "track_menu_sheet" to emptyList(),
+            "simple_track_sheet" to emptyList(),
+            "song_chords_sheet" to emptyList(),
+            "tl_part_sheet" to emptyList(),
+            "padlive_take_sheet" to emptyList(),
+            "guide_sheet" to emptyList(),
+        )
+
+        /** Never closed: the robot's own note sheet, not the app's. */
+        private val GARDEES = setOf("retours_note_sheet")
+        private val FEUILLE = Regex(".+_sheet")
+
+        /** The sheet open on the screen, else null. */
+        fun feuilleOuverte(j: Journey): String? = FEUILLES.keys.firstOrNull { j.exists(it) }
+            ?: runCatching { j.tagsMatching(FEUILLE) }.getOrDefault(emptyList()).firstOrNull { it !in GARDEES }
+
+        /**
+         * Closes every sheet open (its close button, else [retour]) and checks it went; the first one met, else null.
+         * Throws nothing on a sheet that stays: the step after says what it sees.
+         */
+        fun fermerFeuilles(j: Journey, retour: () -> Unit): String? {
+            var premiere: String? = null
+            for (i in 0 until ESSAIS + 1) {
+                val feuille = feuilleOuverte(j) ?: return premiere
+                if (premiere == null) premiere = feuille
+                val bouton = FEUILLES[feuille].orEmpty().firstOrNull { j.exists(it) }
+                if (bouton != null) runCatching { j.tap(bouton, 2_000) }.onFailure { retour() } else retour()
+                runCatching { j.awaitGone(feuille, 2_000) }
+            }
+            return premiere
+        }
 
         /** The tag a failure's text says it could not find (or see go), else null. */
         fun cible(text: String): String? = CIBLES.firstNotNullOfOrNull { it.find(text)?.groupValues?.get(1) }

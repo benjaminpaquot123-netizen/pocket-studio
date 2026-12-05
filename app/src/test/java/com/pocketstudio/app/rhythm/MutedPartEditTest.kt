@@ -103,6 +103,10 @@ class MutedPartEditTest {
         idle(100)
         val heard = engine.posts.filter { it[0] == 10 && (it[1] as Float) > 0f }
         assertTrue("the muted drums get no hit: $heard", heard.isEmpty())
+        // « Refaire » started a new take: it ends, and the song stops, while the bench engine is still there.
+        if (vm.recording.value) vm.recordTake(com.pocketstudio.app.record.TakeSource.PADS)
+        vm.togglePlay()
+        idle(300)
     }
 
     @Test

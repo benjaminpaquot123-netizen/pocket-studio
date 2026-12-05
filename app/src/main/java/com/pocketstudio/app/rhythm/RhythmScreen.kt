@@ -16,6 +16,9 @@ import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.awaitHorizontalTouchSlopOrCancellation
 import androidx.compose.foundation.gestures.horizontalDrag
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.LaunchedEffect
@@ -376,7 +379,31 @@ private fun askedPad(project: Project): Int? {
 }
 
 /** What a reveal of the cells keeps in sight above them: the bar pages, the tuto's line. */
-private val STEP_CELLS_HEAD = listOf("step_pages", com.pocketstudio.app.tuto.TUTO_GRID_LINE_SPOT)
+private val STEP_CELLS_HEAD = listOf("step_pages", com.pocketstudio.app.tuto.TUTO_GRID_LINE_SPOT, "grid_reading_dir")
+
+/**
+ * T14-TUTO-4, defect 5 (sweep, techno ch. 3: « Décalage ⇠ ⇢ », « Remplir 1/2 1/4 » half under the tutorial's card, the
+ * grid's « ? » half under « Partie : A »): while the tutorial is on, a row of the grid the page's edge cuts is not drawn
+ * (nor said, nor touched) until it shows whole, as the page's fading top does over the pads. [on] false: nothing.
+ */
+@Composable
+private fun Modifier.wholeInTuto(on: Boolean): Modifier {
+    if (!on) return this
+    var cut by remember { mutableStateOf(false) }
+    return this
+        .onGloballyPositioned { c ->
+            val r = c.boundsInWindow()
+            cut = c.size.height > 0 && c.size.width > 0 && (r.height < c.size.height - 1f || r.width < c.size.width - 1f)
+        }
+        .then(
+            if (!cut) Modifier
+            else Modifier.alpha(0f).clearAndSetSemantics {}.pointerInput(Unit) {
+                awaitPointerEventScope {
+                    while (true) awaitPointerEvent(androidx.compose.ui.input.pointer.PointerEventPass.Initial).changes.forEach { it.consume() }
+                }
+            },
+        )
+}
 
 /** Lying down, what the pads' column holds besides four rows: its padding, the kit's line, the gaps. */
 private val LYING_ROOM = 24.dp + 24.dp + 48.dp + 8.dp
@@ -749,13 +776,13 @@ private fun StepGrid(
         // only has room for its letter on a narrow phone); a long name wraps.
         val section = if (project.allScenes.size > 1) " · " + com.pocketstudio.model.Scene.shownLabel(project.sceneLabel(project.scene)).ifBlank { com.pocketstudio.model.Scene.NAMES.getOrElse(project.scene) { "?" } } else ""
         HeadBesideChip(
-            head = {
+            head = { Box(Modifier.wholeInTuto(tutoActive)) {
                 SectionLabel(
                     (if (allPads) tr("Pas : tous les pads") else tr("Pas : %s", padName(project, lane))) + section,
                     // Round 3, n° 34 (seat D d): in the Mode simple the « ? » spoke of rolls, place and pitch it has not.
                     color = if (allPads) Neon.Cyan else color, help = Glossary.stepFor(simple), foldKey = "Pas",
                 )
-            },
+            } },
             chip = {
                 FilterChip(selected = allPads, onClick = { allPads = !allPads }, label = { Text(tr("Tous les pads"), maxLines = 1, softWrap = false) }, colors = chipColors,
                     modifier = Modifier.testTag("all_pads"))
@@ -834,7 +861,7 @@ private fun StepGrid(
         // T14-TUTO-4, N26: one text « 1 → » in a right-to-left line is drawn « → 1 » (the bidi order): the grid reads
         // left to right, so its mark is laid out left to right too, cell 1 first and the arrow after it.
         if (rtl) androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Ltr) {
-            Row(Modifier.fillMaxWidth().testTag("grid_reading_dir"), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            Row(Modifier.fillMaxWidth().spot("grid_reading_dir").testTag("grid_reading_dir").wholeInTuto(tutoActive), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text("1", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = Neon.Cyan, modifier = Modifier.testTag("grid_reading_one"))
                 Text("→", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = Neon.Cyan, modifier = Modifier.testTag("grid_reading_arrow"))
             }
@@ -1088,7 +1115,7 @@ private fun StepGrid(
         var filled by remember(lane) { mutableStateOf(false) }
         val padMuted = project.mixer.channels.getOrNull(com.pocketstudio.model.Mixer.padChannel(lane))?.mute == true
         FlowRow(itemVerticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(tr("Remplir"), style = MaterialTheme.typography.bodySmall)
+            Text(tr("Remplir"), style = MaterialTheme.typography.bodySmall, modifier = Modifier.wholeInTuto(tutoActive))
             // Tour 9, S56: during a tutorial step asking for cells on this pad, a fill places those cells (on its grid,
             // else all of them) and keeps the hits there: the pad's fill wiped them and added cells the step's check refused.
             val dotted = com.pocketstudio.app.tuto.TutoHints.cells?.takeIf { tutoActive && it.first == lane }?.second
@@ -1101,23 +1128,23 @@ private fun StepGrid(
                         actions.paintEnd()
                     }
                     filled = true
-                }, contentPadding = tight, modifier = small.testTag("fill_$every")) { Text(label) }
+                }, contentPadding = tight, modifier = small.testTag("fill_$every").wholeInTuto(tutoActive)) { Text(label) }
             }
             // Tour 9, F053: the pad's rotate says what it does and is not drawn like the bar arrows (◀ ▶ turn the page).
             // The word and its two arrows wrap together (an arrow alone on the next line read as another tool).
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+            Row(Modifier.wholeInTuto(tutoActive), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(tr("Décalage"), style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(start = 6.dp))
                 TextButton(onClick = { actions.rotate(-1) }, enabled = hits.isNotEmpty(), contentPadding = tight,
                     modifier = small.semantics { contentDescription = tr("Décalage") + " −1" }.testTag("rotate_left")) { Text("⇠") }
                 TextButton(onClick = { actions.rotate(1) }, enabled = hits.isNotEmpty(), contentPadding = tight,
                     modifier = small.semantics { contentDescription = tr("Décalage") + " +1" }.testTag("rotate_right")) { Text("⇢") }
             }
-            TextButton(onClick = actions.clearPad, enabled = hits.isNotEmpty(), contentPadding = tight, modifier = small.testTag("clear_pad")) { Text(tr("Effacer"), maxLines = 1, softWrap = false) }
+            TextButton(onClick = actions.clearPad, enabled = hits.isNotEmpty(), contentPadding = tight, modifier = small.testTag("clear_pad").wholeInTuto(tutoActive)) { Text(tr("Effacer"), maxLines = 1, softWrap = false) }
             // Tour 9, S76: the bar shown emptied in one touch (this pad; the other bars keep theirs; one undo step).
             if (bars > 1) {
                 val inBar = hits.keys.filter { it / per == bar }
                 TextButton(onClick = { inBar.forEach { actions.paintStep(it, false) }; actions.paintEnd() }, enabled = inBar.isNotEmpty(), contentPadding = tight,
-                    modifier = small.testTag("clear_bar")) { Text(tr("Vider") + " · " + tr("Mesure %d", bar + 1), maxLines = 1, softWrap = false) }
+                    modifier = small.testTag("clear_bar").wholeInTuto(tutoActive)) { Text(tr("Vider") + " · " + tr("Mesure %d", bar + 1), maxLines = 1, softWrap = false) }
             }
         }
         if (filled && padMuted) {

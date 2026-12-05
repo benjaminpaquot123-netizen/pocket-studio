@@ -928,7 +928,7 @@ internal val STYLE_RECIPES: List<Style> = listOf(
         kit = mapOf(Role.Snare to "sel_dnb", Role.Hat to "sel_dnb", Role.OpenHat to "sel_dnb", Role.Perc to "sel_dnb"),
         kitSounds = mapOf(Role.Snare to "sel_dnb:snare", Role.Hat to "sel_dnb:hat", Role.OpenHat to "sel_dnb:open_hat", Role.Perc to "sel_dnb:perc"),
         form = SongForm.Build,
-        effects = listOf(StyleFx("bass", insert = "PUMP"), StyleFx("pad", reverb = 0.3f), StyleFx("snare", reverb = 0.15f), StyleFx("pad", insert = "PUMP", params = listOf(0.55f, 0.4f, 0.0f))),
+        effects = listOf(StyleFx("bass", preset = "growl", insert = "PUMP"), StyleFx("pad", reverb = 0.3f), StyleFx("snare", reverb = 0.15f), StyleFx("pad", insert = "PUMP", params = listOf(0.55f, 0.4f, 0.0f))),
         breakWith = Layers(setOf(Role.Hat, Role.Perc), setOf(Part.Pad, Part.Lead)),
         riser = true,
         sweeps = listOf(Sweep("pad", mapOf(1 to (0.25f to 1.0f)))),

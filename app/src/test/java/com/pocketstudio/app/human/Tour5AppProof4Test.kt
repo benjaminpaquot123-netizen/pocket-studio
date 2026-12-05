@@ -123,7 +123,7 @@ class Tour5AppProof4Test {
             targetChoice = TargetChoice.AUTO, targetLufs = -8.0)
         val lines = shareReportLines(done, simple = true)
         val levels = lines.filter { it.startsWith("Niveau") }
-        assertEquals("one level line, against the target: $lines", listOf("Niveau : à la cible (Auto (style))"), levels)
+        assertEquals("one level line, against the target: $lines", listOf("Niveau : à la cible · Auto (style)"), levels)
         assertTrue("the rest of the report is still there: $lines", lines.any { it.startsWith("Durée") } && lines.any { "M4A" in it })
         // Without a target, the plain words of the loudness stay (nothing else says the level).
         val free = shareReportLines(done.copy(targetChoice = TargetChoice.OFF, targetLufs = null), simple = true)

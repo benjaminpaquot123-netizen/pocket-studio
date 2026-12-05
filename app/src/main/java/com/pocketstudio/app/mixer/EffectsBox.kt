@@ -149,6 +149,22 @@ fun EffectsCard(ui: EffectsUi) {
 fun cpuBusyNext(busy: Boolean, load: Float): Boolean = if (busy) load > 0.6f else load >= 0.8f
 
 /**
+ * The warning over time (REV-104): a load is only believed while the audio thread still runs, i.e. while its
+ * callbacks count moves. A stopped stream keeps its last smoothed load; the warning then goes out.
+ */
+class CpuBusyWatch {
+    private var busy = false
+    private var lastCallbacks = -1L
+
+    fun next(load: Float, callbacks: Long): Boolean {
+        val running = lastCallbacks < 0 || callbacks != lastCallbacks
+        lastCallbacks = callbacks
+        busy = cpuBusyNext(busy, if (running) load else 0f)
+        return busy
+    }
+}
+
+/**
  * Each family's colour in the list. Tour 10, mo3 / T2: one accent for all of them (DESIGN principle 15: orange is
  * « choisi »), no yellow, violet or blue next to it; the family's name says which it is.
  */

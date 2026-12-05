@@ -86,6 +86,12 @@ data class ExportBilan(
         if (targetLufs == null || choice == TargetChoice.OFF) return null
         val name = LoudnessTargets.label(choice, null)
         val gap = gapLu()
+        // REV-243: a name already in brackets (« Auto (style) ») follows a dot, never doubled brackets.
+        if (name.any { it == '(' || it == '（' }) return when {
+            gap == null -> tr("Niveau : à la cible · %s", name)
+            gap < 0 -> tr("Niveau : moins fort que la cible · %s", name)
+            else -> tr("Niveau : plus fort que la cible · %s", name)
+        }
         return when {
             gap == null -> tr("Niveau : à la cible (%s)", name)
             gap < 0 -> tr("Niveau : moins fort que la cible (%s)", name)

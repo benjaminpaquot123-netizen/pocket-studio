@@ -44,6 +44,7 @@ fun ChordPads(
     onNoteOn: (Int, Float) -> Unit,
     onNoteOff: (Int) -> Unit,
     height: Dp = 150.dp,
+    tag: String = "chord_pads",
     english: Boolean = com.pocketstudio.app.settings.englishNotes(),
 ) {
     val pads = harmony.chordPads(octaveRoot)
@@ -63,21 +64,21 @@ fun ChordPads(
             held[n] = count - 1
         }
     }
-    Column(Modifier.fillMaxWidth().testTag("chord_pads"), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(Modifier.fillMaxWidth().testTag(tag), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         // The chords of the scale the pads play: the minor's for the minor pentatonic and the blues, the major's for « Libre ».
         val key = harmony.chordKey
         Text(tr("Accords de %s %s", key.keyName(english), tr(key.scale.label).inSentence()), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
-            modifier = Modifier.testTag("chord_pads_title"))
+            modifier = Modifier.testTag("${tag}_title"))
         for (row in 0 until 2) {
             Row(Modifier.fillMaxWidth().height((height - 24.dp) / 2), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                pads.drop(row * 4).take(4).forEach { pad -> ChordPadKey(pad, english, Modifier.weight(1f).fillMaxHeight(), on, off) }
+                pads.drop(row * 4).take(4).forEach { pad -> ChordPadKey(pad, english, Modifier.weight(1f).fillMaxHeight(), on, off, tag.removeSuffix("s")) }
             }
         }
     }
 }
 
 @Composable
-private fun ChordPadKey(pad: ChordPad, english: Boolean, modifier: Modifier, onNoteOn: (Int, Float) -> Unit, onNoteOff: (Int) -> Unit) {
+private fun ChordPadKey(pad: ChordPad, english: Boolean, modifier: Modifier, onNoteOn: (Int, Float) -> Unit, onNoteOff: (Int) -> Unit, padTag: String) {
     var down by remember { mutableStateOf(false) }
     // Tonic chords (I) stand out: they sound like "home".
     val home = pad.degree % 7 == 0
@@ -99,7 +100,7 @@ private fun ChordPadKey(pad: ChordPad, english: Boolean, modifier: Modifier, onN
                     }
                 })
             }
-            .testTag("chord_pad_${pad.degree}"),
+            .testTag("${padTag}_${pad.degree}"),
         contentAlignment = Alignment.Center,
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {

@@ -181,3 +181,4 @@
 - 9 h 1a : relance de CI 1026 : le test instable passe, mais « Build » rouge pour une vraie raison : GuideCheckBusyScreenshotTest (FIX-CV19) saute 8 tests voulus, non déclarés. Déclarés par le chef dans shards.py (une ligne) sur eq/paquet-cv19 (c5cd68464), CI relancée.
 - 9 h 3a : Benjamin « Compile » : v19 compilée en local depuis l'intégration (91e7309fd, avec bv19, sans cv19 dont la CI tourne : il manque seulement la feuille Partager en Pro à 130 % et les captures).
 - 9 h 5a : v19 envoyée à Benjamin (check-apk OK, versionCode 19).
+- 10 h 1a : paquet cv19 entré (CI 1027 verte, aucun chevauchement).

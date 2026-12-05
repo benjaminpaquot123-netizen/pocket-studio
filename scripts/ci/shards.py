@@ -148,6 +148,7 @@ KNOWN_SKIPS = {
     "com.pocketstudio.app.live.LiveRemixCellScreenshotTest": 137,
     "com.pocketstudio.app.mixer.MixRetapBackToTopTest": 1,
     "com.pocketstudio.app.mixer.Tour7MixEntryAboveGuideTest": 1,
+    "com.pocketstudio.app.nav.GuideCheckBusyScreenshotTest": 8,  # 2026-12-05, FIX-CV19: keeps the check capture only
     "com.pocketstudio.app.nav.GuideArabicScreenshotTest": 7,
     "com.pocketstudio.app.nav.GuideGermanScreenshotTest": 7,
     "com.pocketstudio.app.nav.GuideHindiScreenshotTest": 7,

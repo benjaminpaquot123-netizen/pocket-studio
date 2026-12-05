@@ -45,6 +45,8 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.layoutId
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.positionInParent
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -751,8 +753,12 @@ internal fun shareSigned(text: String): String =
 
 private val SIGNED = Regex("""[−\-+][0-9٠-٩۰-۹](?:[0-9٠-٩۰-۹.,٫٬]*[0-9٠-٩۰-۹])?""")
 
-/** One line of [SnapColumn]: where it starts and ends, in pixels; [whole]: never to be cut by the edge ([WHOLE_LINE]). */
-internal data class SnapLine(val top: Int, val bottom: Int, val whole: Boolean)
+/**
+ * One line of [SnapColumn]: where it starts and ends, in pixels; [whole]: never to be cut by the edge ([WHOLE_LINE]);
+ * [rows]: for a whole line made of rows (« Volume visé » and its chips), where each row after the first starts, from the
+ * line's top: the edge may fall between two of them ([SnapRows]).
+ */
+internal data class SnapLine(val top: Int, val bottom: Int, val whole: Boolean, val rows: List<Int> = emptyList())
 
 /** The lines of [SnapColumn], top to bottom. */
 internal data class SnapStops(val lines: List<SnapLine> = emptyList())
@@ -767,7 +773,26 @@ internal const val WHOLE_LINE = "whole_line"
  */
 internal fun snapHeight(stops: SnapStops, pad: Int, max: Int): Int {
     val cut = stops.lines.firstOrNull { pad + it.bottom > max } ?: return max
-    return if (cut.whole && pad + cut.top < max && pad + cut.top > 0) pad + cut.top else max
+    if (!cut.whole || pad + cut.top >= max || pad + cut.top <= 0) return max
+    // Lot FIX-CV19, C1: a whole line of rows (« Volume visé », two rows of chips at 130 %) is cut between two of its rows,
+    // not at its top: cut whole, it left a band of empty room above the pinned row and hid the target as the sheet opened.
+    return pad + cut.top + (cut.rows.lastOrNull { pad + cut.top + it < max } ?: 0)
+}
+
+/**
+ * The layout id of a [WHOLE_LINE] made of rows (a [FlowRow] of chips): [rows] is where each row after the first starts,
+ * from the line's top, as its chips report it once placed ([SnapLine.rows]).
+ */
+internal class SnapRows {
+    var rows by mutableStateOf(emptyList<Int>())
+    private val tops = HashMap<Int, Int>()
+
+    /** Chip [index] now starts [top] px below the line's top. */
+    fun placed(index: Int, top: Int) {
+        if (tops.put(index, top) == top) return
+        val starts = tops.values.distinct().sorted().drop(1)
+        if (starts != rows) rows = starts
+    }
 }
 
 /** A column of lines [gap] apart that says where each line is ([onStops]), for [snapHeight]. */
@@ -781,7 +806,8 @@ private fun SnapColumn(modifier: Modifier, gap: androidx.compose.ui.unit.Dp, onS
         var y = 0
         placeables.forEachIndexed { i, p ->
             if (i > 0) y += g
-            lines += SnapLine(y, y + p.height, measurables[i].layoutId == WHOLE_LINE)
+            val id = measurables[i].layoutId
+            lines += SnapLine(y, y + p.height, id == WHOLE_LINE || id is SnapRows, (id as? SnapRows)?.rows.orEmpty())
             y += p.height
         }
         onStops(SnapStops(lines))
@@ -807,20 +833,24 @@ private fun SimpleTargetPicker(pick: com.pocketstudio.app.mixer.TargetPick, choo
     // on two rows, did not fit above the pinned row on a phone, and the page opened without « Streaming » and « Club ».
     // One flowing block instead: the words, the chips, the « ? ». Lot UI-RESTES, P-g15: « Désactivée » is always
     // offered, so the limiter is cut from any preset (Club included), not only when it already is the target.
+    // Lot FIX-CV19, C1: a whole line, but the edge may fall between its rows of chips ([SnapRows]).
+    val targets = com.pocketstudio.app.mixer.quickTargets(pick.choice)
+    val snap = remember(targets.size) { SnapRows() }
     FlowRow(
-        Modifier.layoutId(WHOLE_LINE).testTag("share_target"), itemVerticalAlignment = Alignment.CenterVertically,
+        Modifier.layoutId(snap).testTag("share_target"), itemVerticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Text(tr("Volume visé"), style = MaterialTheme.typography.bodyMedium)
         // The common choices, in the same order as Pro, with plain names (« Club », « Streaming »), no LUFS.
-        com.pocketstudio.app.mixer.quickTargets(pick.choice)
-            .forEach { c ->
-                FilterChip(
-                    selected = pick.choice == c, onClick = { if (c != pick.choice) choose(c) }, enabled = enabled,
-                    label = { Text(com.pocketstudio.model.LoudnessTargets.label(c, null), color = sharePillInk(pick.choice == c)) },
-                    colors = sharePillColors(), modifier = Modifier.heightIn(min = 48.dp).testTag("share_target_${c.name}"),
-                )
-            }
+        targets.forEachIndexed { i, c ->
+            FilterChip(
+                selected = pick.choice == c, onClick = { if (c != pick.choice) choose(c) }, enabled = enabled,
+                label = { Text(com.pocketstudio.model.LoudnessTargets.label(c, null), color = sharePillInk(pick.choice == c)) },
+                colors = sharePillColors(),
+                modifier = Modifier.heightIn(min = 48.dp).testTag("share_target_${c.name}")
+                    .onPlaced { snap.placed(i, it.positionInParent().y.toInt()) },
+            )
+        }
         // Its « ? », in plain words made of the level's own (translated) words: no LUFS in the Mode simple.
         com.pocketstudio.ui.HelpDot(
             com.pocketstudio.ui.Help(tr("Volume visé"), listOf(

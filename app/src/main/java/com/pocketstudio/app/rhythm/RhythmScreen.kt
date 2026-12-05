@@ -379,8 +379,12 @@ private fun askedPad(project: Project): Int? {
         ?.firstOrNull { (l, s) -> project.drums.lanes.getOrNull(l)?.hits?.let { h -> s.any { it in h } } == true }?.key
 }
 
-/** What a reveal of the cells keeps in sight above them: the bar pages, the tuto's line. */
-private val STEP_CELLS_HEAD = listOf("step_pages", com.pocketstudio.app.tuto.TUTO_GRID_LINE_SPOT, "grid_reading_dir")
+/**
+ * What a reveal of the cells keeps in sight above them: the bar pages, the tuto's line. FIX-T144 (CI 1013, Arabic at
+ * 200 %): not the right-to-left « 1 → » line, which then was the nearest one, kept alone with the first row; the tuto's
+ * line went out of sight and that row stayed under the panel. Cut, it is not drawn ([wholeInTuto]).
+ */
+private val STEP_CELLS_HEAD = listOf("step_pages", com.pocketstudio.app.tuto.TUTO_GRID_LINE_SPOT)
 
 /**
  * T14-TUTO-4, defect 5 (sweep, techno ch. 3: « Décalage ⇠ ⇢ », « Remplir 1/2 1/4 » half under the tutorial's card, the

@@ -38,7 +38,12 @@ class BoomBapQuietBackgroundTest {
 
     @Test
     fun theRecipeAsksForNoNoisyInsert() {
-        assertTrue(style.effects.none { it.insert == EffectType.VINYL.name || it.insert == EffectType.RADIO.name })
+        // The old-record wobble may stay (it is the boom bap colour), but only with crackles and age at 0.
+        val noisy = style.effects.filter {
+            it.insert == EffectType.RADIO.name ||
+                (it.insert == EffectType.VINYL.name && (it.params.size < 3 || it.params[1] > 0f || it.params[2] > 0f))
+        }
+        assertTrue("$noisy", noisy.isEmpty())
     }
 
     @Test

@@ -42,7 +42,14 @@ Branche `eq/fable-instables` (depuis `ccr-80af1a1b-mn0wec` à `5e887dd5`). Corre
 
 ## Passages du shard dans l'ordre de la CI
 
-(rempli en fin de lot)
+Shard de `ScenariosVraisEcransTest` d'après `scripts/ci/shards.py plan` à la tête de la branche : 6/6 (180 classes,
+1 826 tests ; la classe tablette est en 3/6, `RvmOverviewRetryTest` en 2/6). Cache coupé, `cleanTestDebugUnitTest`
+à chaque passage.
+
+- Shard 6/6 : **3 passages verts sur 3** (environ 18 min chacun, 0 rouge).
+- Shards 2/6 et 3/6 : pas joués.
+- Arrêté à 3 sur 20 à la demande de Benjamin (2026-12-05 : « On stoppe ») : 20 passages auraient pris environ
+  11 heures. Les deux correctifs restent donc **« tentés »** au sens de FIX-P4C, jusqu'au constat des prochaines CI.
 
 ## Proposition au chef (hors de mes fichiers)
 

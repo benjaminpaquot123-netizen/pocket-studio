@@ -182,4 +182,14 @@ class L02MixTest {
         compose.waitForIdle()
         assertTrue("the pad moved: $pairs", pairs.isEmpty())
     }
+
+    /** DIALOG-88: « Quand je lis une valeur de macro ou de placement, je vois son unité ou son échelle. » */
+    @Test
+    fun dialog88_panAndColourValuesShowTheirScale() {
+        assertTrue(consolePanLabel(-0.3f), consolePanLabel(-0.3f).contains("%"))
+        assertTrue(consolePanLabel(0.45f), consolePanLabel(0.45f).contains("%"))
+        assertTrue(macroText(Macros.COLOR, 0.9f), macroText(Macros.COLOR, 0.9f).contains("%"))
+        assertTrue(macroText(Macros.COLOR, 0.1f), macroText(Macros.COLOR, 0.1f).contains("%"))
+        assertTrue(macroText(Macros.SPACE, 0.4f), macroText(Macros.SPACE, 0.4f).contains("%"))
+    }
 }

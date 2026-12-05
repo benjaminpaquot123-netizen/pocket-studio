@@ -37,8 +37,11 @@ data class StemSelection(
 
 /** Where a stretch goes. */
 sealed interface StemDestination {
-    /** A drum pad: [pad], or the first free one when null (never one that has a sound of its own without asking). */
-    data class Pad(val pad: Int? = null) : StemDestination
+    /**
+     * A drum pad: [pad], or the first free one when null (never one that has a sound of its own without asking).
+     * [ask] (REV-196, L23): the user picks the pad in the list of the 16 pads, even with some free.
+     */
+    data class Pad(val pad: Int? = null, val ask: Boolean = false) : StemDestination
 
     /** A new instrument track that plays the stretch on the keyboard (its pitch follows the keys). */
     data object Instrument : StemDestination

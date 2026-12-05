@@ -534,7 +534,7 @@
           "levels": "p",
           "check": "send:0",
           "spot": "mixer.strip",
-          "target": "pad",
+          "target": "pad,snare",
           "listen": "fx:reverb"
         },
         {

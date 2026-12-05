@@ -83,6 +83,8 @@ import com.pocketstudio.model.track
 import com.pocketstudio.model.withFx
 import com.pocketstudio.model.withTrack
 import kotlin.math.ceil
+import kotlin.math.log10
+import kotlin.math.pow
 import kotlin.math.roundToInt
 import com.pocketstudio.model.tuto.TutoChecks.KNOB_STEP_PCT
 import com.pocketstudio.model.tuto.TutoChecks.OPEN_HAT_LANE
@@ -582,6 +584,12 @@ internal class Curve(val shape: String) : TutoKind {
     override fun workPart(step: TutoStep, p: Project) = partsOf(step).first()
     override fun cited(step: TutoStep) = partsOf(step)
 
+    /** Tour 14, G1: a curve drawn on a « Boucle » lane: « Par partie » moves it into the part (else the part, shown). */
+    override fun requires(step: TutoStep, p: Project, target: TutoTarget): TutoNeed? {
+        val label = partsOf(step).first()
+        return if (TutoChecks.loopToPart(p, step.target.ifEmpty { "pad" }, label, shape) != null) TutoNeed.PerPart(label) else super.requires(step, p, target)
+    }
+
     /** N1 (tour 9, series 3): the loop curve is written on the step's part's own loop, so the show ends on that part, where it is drawn. */
     override fun frames(step: TutoStep, p: Project, target: TutoTarget, level: TutoLevel?, end: Project): TutoFrames? {
         if (shape != TutoChecks.LOOP_SHAPE) return TutoKind.NO_FRAMES
@@ -618,13 +626,44 @@ internal class Volumes(val check: String?) : Changed() {
         if (check == null) return super.done(step, p, target, armed)
         val base = armed as? List<*> ?: return false
         val chans = volumeChannels(p, check)
-        return chans.isNotEmpty() && chans.all { ch -> (base.getOrNull(ch) as? Float)?.let { p.mixer.channels.getOrNull(ch)?.volume?.let { v -> v < it - 0.005f } } == true }
+        val written = written(step)
+        return chans.isNotEmpty() && chans.all { ch ->
+            (base.getOrNull(ch) as? Float)?.let { was -> p.mixer.channels.getOrNull(ch)?.volume?.let { v -> v < was - 0.005f && fits(was, v, written) } } == true
+        }
     }
 
     override fun shown(step: TutoStep, p: Project, target: TutoTarget, level: TutoLevel?): Project? {
         val chans = if (check == null) listOfNotNull(trackFor(p, "pad"), trackFor(p, "lead")).map(InstrumentTrack::mixerChannel)
             else volumeChannels(p, check).takeIf { it.isNotEmpty() } ?: return null
-        return withChannels(p, chans) { it.copy(volume = it.volume * 0.8f) }
+        // T14 N9: the first level the card writes (« Normal » becomes « −1 »), else a fifth lower.
+        val factor = written(step)?.let { 10f.pow(-it.first / 40f) } ?: 0.8f
+        return withChannels(p, chans) { it.copy(volume = it.volume * factor) }
+    }
+
+    /**
+     * T14 N9 (seats lotA/a #186, lotA/b #152): the levels the card writes under the fader (« −1 », « −2 »…), as the fader's
+     * own words count them; null when it writes none. The range is open when they end in « … » (« −1 », « −2 »… : lower).
+     */
+    private fun written(step: TutoStep): Written? {
+        val words = TutoChecks.wordsOf(step).map { t -> LEVEL.findAll(t).toList() }.filter { it.isNotEmpty() }
+        if (words.isEmpty() || words.size < TutoChecks.wordsOf(step).size) return null
+        val all = words.flatten()
+        val open = words.all { it.last().groupValues[2].isNotEmpty() }
+        return Written(all.minOf { it.groupValues[1].toInt() }, all.maxOf { it.groupValues[1].toInt() }, open)
+    }
+
+    /** From [was] to [now] (0.8 = unity, the gain squared: the fader's words), lowered by a level [written] allows. */
+    private fun fits(was: Float, now: Float, written: Written?): Boolean {
+        if (written == null) return true
+        val down = -(40 * log10(now / was)).roundToInt()
+        return down >= written.first && (written.open || down <= written.last)
+    }
+
+    private data class Written(val first: Int, val last: Int, val open: Boolean)
+
+    private companion object {
+        /** « −1 », « −2 »… : the minus sign, the whole number, then « … » when the list goes on. */
+        val LEVEL = Regex("""«\s*[−-](\d+)\s*»(…?)""")
     }
 }
 
@@ -809,8 +848,18 @@ internal object DrumFill : TutoKind {
         val window = (end - beat) until end
         val hits = lanesOf(fillRole(step), target).flatMap { l -> d.lanes.getOrNull(l)?.hits?.filterKeys { it in window }?.values.orEmpty() }
         // A roll ×3 or more; a tom fill (a pad the part does not build up, a step that asks no « Roulement »): 3 hits or more in that beat.
-        hits.any { it.repeats >= FILL_REPEATS } || (!rolls(step, target) && hits.size >= FILL_REPEATS)
+        val ramp = rampOf(step)
+        hits.any { it.repeats >= FILL_REPEATS && (ramp == 0 || it.ramp == ramp) } || (!rolls(step, target) && hits.size >= FILL_REPEATS)
     } ?: false
+
+    // Tour 14, N32 (phonk Pro, seat lotB/a #115): the card asking « ↗ Montant » (or « ↘ Descendant ») waits for that way.
+    private fun rampOf(step: TutoStep) = listOfNotNull(step.text, step.textPro).joinToString(" ").let { t ->
+        when {
+            "« ↗ Montant »" in t -> 1
+            "« ↘ Descendant »" in t -> -1
+            else -> 0
+        }
+    }
 
     // The step's words ask for the roll (« Roulement » ×4, tour 9 F034: the demo laid a tom fill instead).
     private fun rolls(step: TutoStep, target: TutoTarget) =
@@ -825,7 +874,7 @@ internal object DrumFill : TutoKind {
         q.copy(drums = q.drums.copy(lanes = q.drums.lanes.mapIndexed { i, l ->
             when {
                 i != lane -> l
-                rolls(step, target) -> l.copy(hits = l.hits + (at to (l.hits[at] ?: Hit(1f)).copy(repeats = 4)))
+                rolls(step, target) -> l.copy(hits = l.hits + (at to (l.hits[at] ?: Hit(1f)).copy(repeats = 4, ramp = rampOf(step))))
                 // A tom fill: the empty 16ths of the last beat, louder and louder; as many as the words count (tour 11,
                 // synthwave « 3 cases à la suite »: the whole beat lit 4), the last ones before the silence.
                 else -> {

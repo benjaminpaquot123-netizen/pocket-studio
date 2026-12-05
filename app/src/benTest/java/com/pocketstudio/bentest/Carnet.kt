@@ -225,27 +225,41 @@ class Passage(
             carnet.etape = e.name
             runCatching { avant(e, Reprise.precedentRate(before)) }
             onStep(e)
-            carnet.add(Carnet.DEBUT, e.name)
-            val start = clock()
-            val deadline = start + e.maxMs
-            val result = runCatching { e.work(deadline) }
-            carnet.etape = null
-            val took = clock() - start
-            val skewed = carnet.lines().let { l -> l.drop(l.indexOfLast { it.step == e.name && it.kind == Carnet.DEBUT }.coerceAtLeast(0)) }.any { it.step == e.name && it.kind == Carnet.FAUSSE }
-            result.fold(
-                onSuccess = { text ->
-                    if (took > e.maxMs && !skewed) carnet.add(Carnet.ECHEC, e.name, "trop longue : ${took / 1000} s (au plus ${e.maxMs / 1000} s). $text")
-                    else carnet.add(Carnet.REUSSI, e.name, text)
-                },
-                onFailure = { t ->
-                    if (t is PasseExterne) carnet.add(Carnet.REUSSI, e.name, "${Externe.RAISON} : ${t.tag}")
-                    else carnet.add(Carnet.ECHEC, e.name, (if (t is EtapeTropLongue) "trop longue : " else "") + (t.message ?: t.javaClass.simpleName).take(400)) },
-            )
+            jouer(e)
+            // v21 (D2): a failure the robot caused (a window left open by the test before) is played again once, right
+            // away, after the way back: never a red of the app.
+            val now = carnet.lines()
+            if (e.name in Reprise.aRejouer(now, listOf(e.name))) {
+                carnet.add(Carnet.NOTE, e.name, Reprise.REJOUEE_ROBOT)
+                carnet.etape = e.name
+                runCatching { avant(e, true) }
+                jouer(e)
+            }
             if (compteur) {
                 val failed = carnet.lines().lastOrNull { it.step == e.name && (it.kind == Carnet.REUSSI || it.kind == Carnet.ECHEC) }?.kind == Carnet.ECHEC
                 carnet.add(Carnet.NOTE, e.name, "Test ${numero(e)} sur $total : ${if (failed) "raté" else "réussi"}")
             }
         }
+    }
+
+    /** Plays [e] once and writes its end. */
+    private fun jouer(e: Etape) {
+        carnet.add(Carnet.DEBUT, e.name)
+        val start = clock()
+        val deadline = start + e.maxMs
+        val result = runCatching { e.work(deadline) }
+        carnet.etape = null
+        val took = clock() - start
+        val skewed = carnet.lines().let { l -> l.drop(l.indexOfLast { it.step == e.name && it.kind == Carnet.DEBUT }.coerceAtLeast(0)) }.any { it.step == e.name && it.kind == Carnet.FAUSSE }
+        result.fold(
+            onSuccess = { text ->
+                if (took > e.maxMs && !skewed) carnet.add(Carnet.ECHEC, e.name, "trop longue : ${took / 1000} s (au plus ${e.maxMs / 1000} s). $text")
+                else carnet.add(Carnet.REUSSI, e.name, text)
+            },
+            onFailure = { t ->
+                if (t is PasseExterne) carnet.add(Carnet.REUSSI, e.name, "${Externe.RAISON} : ${t.tag}")
+                else carnet.add(Carnet.ECHEC, e.name, (if (t is EtapeTropLongue) "trop longue : " else "") + (t.message ?: t.javaClass.simpleName).take(400)) },
+        )
     }
 
     /** Opens a part when none is open and says how many tests it still has room for. */

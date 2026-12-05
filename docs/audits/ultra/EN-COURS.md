@@ -176,3 +176,4 @@
 - 6 h 5a : FIX-CV19 fini e6dcc87c (4,87 $, archivée) : C1 ShareSheet coupe entre rangées de « Volume visé », C2 course côté test. Paquet cv19 refait = fix-cv19 + intégration (8a90fc54f), ancienne CI annulée, nouvelle lancée. En CI : bv19, cv19.
 - 7 h 1a : paquet bv19 entré (CI 1021 verte, aucun chevauchement).
 - 7 h 4a : CI 1023 de cv19 rouge sur un seul test tablette ancien (ScenariosVraisEcransTabletteTest, hors fichiers du lot) : cv19 reconstruit sur l'intégration (5a6c755b7), une relance.
+- 8 h 0a : CI 1026 de cv19 rouge, même test (variante téléphone), vert sur ccr seul : lot FIX-CV19B ouvert (session_014RxrDKP4ALdrzmRPWySbBp, branche eq/fix-cv19b).

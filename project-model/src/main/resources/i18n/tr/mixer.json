@@ -329,5 +329,9 @@
   "Courbes et effets": "Eğriler ve efektler",
   "Remplacer tes effets ?": "Efektlerin değiştirilsin mi?",
   "Cette ambiance remplace les effets que tu as réglés sur cette piste.": "Bu ambiyans, bu kanalda ayarladığın efektlerin yerini alır.",
-  "Remplacer": "Değiştir"
+  "Remplacer": "Değiştir",
+  "Gauche %s": "Sol %s",
+  "Droite %s": "Sağ %s",
+  "Sombre %s": "Koyu %s",
+  "Brillant %s": "Parlak %s"
 }

@@ -329,5 +329,9 @@
   "Courbes et effets": "Curvas y efectos",
   "Remplacer tes effets ?": "¿Reemplazar tus efectos?",
   "Cette ambiance remplace les effets que tu as réglés sur cette piste.": "Este ambiente reemplaza los efectos que ajustaste en esta pista.",
-  "Remplacer": "Reemplazar"
+  "Remplacer": "Reemplazar",
+  "Gauche %s": "Izquierda %s",
+  "Droite %s": "Derecha %s",
+  "Sombre %s": "Oscuro %s",
+  "Brillant %s": "Brillante %s"
 }

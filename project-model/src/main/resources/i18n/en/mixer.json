@@ -329,5 +329,9 @@
   "Courbes et effets": "Curves and effects",
   "Remplacer tes effets ?": "Replace your effects?",
   "Cette ambiance remplace les effets que tu as réglés sur cette piste.": "This ambience replaces the effects you set on this track.",
-  "Remplacer": "Replace"
+  "Remplacer": "Replace",
+  "Gauche %s": "Left %s",
+  "Droite %s": "Right %s",
+  "Sombre %s": "Dark %s",
+  "Brillant %s": "Bright %s"
 }

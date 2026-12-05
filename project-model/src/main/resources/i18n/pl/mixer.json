@@ -329,5 +329,9 @@
   "Courbes et effets": "Krzywe i efekty",
   "Remplacer tes effets ?": "Zastąpić twoje efekty?",
   "Cette ambiance remplace les effets que tu as réglés sur cette piste.": "Ten klimat zastąpi efekty ustawione przez ciebie na tej ścieżce.",
-  "Remplacer": "Zastąp"
+  "Remplacer": "Zastąp",
+  "Gauche %s": "Lewo %s",
+  "Droite %s": "Prawo %s",
+  "Sombre %s": "Ciemny %s",
+  "Brillant %s": "Jasny %s"
 }

@@ -329,5 +329,9 @@
   "Courbes et effets": "カーブとエフェクト",
   "Remplacer tes effets ?": "エフェクトを置き換えますか？",
   "Cette ambiance remplace les effets que tu as réglés sur cette piste.": "このアンビエンスは、このトラックで設定したエフェクトを置き換えます。",
-  "Remplacer": "置き換える"
+  "Remplacer": "置き換える",
+  "Gauche %s": "左 %s",
+  "Droite %s": "右 %s",
+  "Sombre %s": "暗さ %s",
+  "Brillant %s": "明るさ %s"
 }

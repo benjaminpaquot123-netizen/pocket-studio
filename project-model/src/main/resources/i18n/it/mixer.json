@@ -329,5 +329,9 @@
   "Courbes et effets": "Curve ed effetti",
   "Remplacer tes effets ?": "Sostituire i tuoi effetti?",
   "Cette ambiance remplace les effets que tu as réglés sur cette piste.": "Questa atmosfera sostituisce gli effetti che hai regolato su questa traccia.",
-  "Remplacer": "Sostituisci"
+  "Remplacer": "Sostituisci",
+  "Gauche %s": "Sinistra %s",
+  "Droite %s": "Destra %s",
+  "Sombre %s": "Scuro %s",
+  "Brillant %s": "Brillante %s"
 }

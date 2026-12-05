@@ -519,10 +519,11 @@ private fun PadSheet(channels: List<Channel>, actions: MixerActions, padNames: (
 
 /** A strip's pan in words (« Gauche 30 », « Centre »): shown and said by TalkBack. */
 internal fun consolePanLabel(v: Float): String {
+    // L02 (DIALOG-88): « Gauche 30 % »: the scale said, as the macros' values.
     val pan = (v * 100).roundToInt()
     return when {
-        pan < -2 -> tr("Gauche %d", -pan)
-        pan > 2 -> tr("Droite %d", pan)
+        pan < -2 -> tr("Gauche %s", com.pocketstudio.model.i18n.percent(-pan))
+        pan > 2 -> tr("Droite %s", com.pocketstudio.model.i18n.percent(pan))
         else -> tr("Centre")
     }
 }

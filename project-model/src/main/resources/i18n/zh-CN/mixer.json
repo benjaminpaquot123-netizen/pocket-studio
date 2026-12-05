@@ -329,5 +329,9 @@
   "Courbes et effets": "曲线和效果",
   "Remplacer tes effets ?": "替换你的效果？",
   "Cette ambiance remplace les effets que tu as réglés sur cette piste.": "这个氛围会替换你在这条音轨上设置的效果。",
-  "Remplacer": "替换"
+  "Remplacer": "替换",
+  "Gauche %s": "左 %s",
+  "Droite %s": "右 %s",
+  "Sombre %s": "暗 %s",
+  "Brillant %s": "明亮 %s"
 }

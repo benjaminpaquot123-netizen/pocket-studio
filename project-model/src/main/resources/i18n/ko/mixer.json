@@ -329,5 +329,9 @@
   "Courbes et effets": "곡선과 이펙트",
   "Remplacer tes effets ?": "이펙트를 바꿀까요?",
   "Cette ambiance remplace les effets que tu as réglés sur cette piste.": "이 분위기는 이 트랙에서 설정한 이펙트를 바꿉니다.",
-  "Remplacer": "바꾸기"
+  "Remplacer": "바꾸기",
+  "Gauche %s": "왼쪽 %s",
+  "Droite %s": "오른쪽 %s",
+  "Sombre %s": "어둡게 %s",
+  "Brillant %s": "밝게 %s"
 }

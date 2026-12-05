@@ -411,11 +411,12 @@ private fun MacroKnobRow(ch: Int, macros: List<Float>, actions: QuickFxActions, 
 }
 
 internal fun macroText(m: Int, v: Float): String {
+    // L02 (DIALOG-88): each value with its scale (« Brillant 40 % », « 25 % »), never a bare number.
     if (m == Macros.COLOR) {
         val c = ((v - 0.5f) * 200).roundToInt()
         return when {
-            c < -2 -> tr("Sombre %d", -c)
-            c > 2 -> tr("Brillant %d", c)
+            c < -2 -> tr("Sombre %s", com.pocketstudio.model.i18n.percent(-c))
+            c > 2 -> tr("Brillant %s", com.pocketstudio.model.i18n.percent(c))
             else -> tr("Neutre")
         }
     }

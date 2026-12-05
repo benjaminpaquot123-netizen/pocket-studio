@@ -329,5 +329,9 @@
   "Courbes et effets": "Curven en effecten",
   "Remplacer tes effets ?": "Je effecten vervangen?",
   "Cette ambiance remplace les effets que tu as réglés sur cette piste.": "Deze sfeer vervangt de effecten die je op dit spoor hebt ingesteld.",
-  "Remplacer": "Vervangen"
+  "Remplacer": "Vervangen",
+  "Gauche %s": "Links %s",
+  "Droite %s": "Rechts %s",
+  "Sombre %s": "Donker %s",
+  "Brillant %s": "Helder %s"
 }

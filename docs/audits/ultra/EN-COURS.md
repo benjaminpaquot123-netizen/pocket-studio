@@ -71,11 +71,8 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-05 · paquet 9 : CI 1032 rouge (Unit tests (shard 2/6), Build, unit tests, screenshots) ; juge 166 (avant 166) ; captures 2 périmées
+- 2026-12-05 · paquet 9 : CI 1032 verte ; juge 166 (avant 166) ; captures 2 périmées
   - tête : c0dd5be1 · paquet suivant : fermé tant que ce n'est pas vert
-  - CI 1032 : Unit tests (shard 2/6) : rouge
-  - CI 1032 : Build, unit tests, screenshots : rouge
-  - CI 1032 : Publish APK : sauté
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
   - captures 2 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
@@ -195,4 +192,5 @@
 - 2026-12-05 14 h 4x : FABLE-PADS-V20 fini f2dea9401 (défauts 1-5 et 7 faits, 6 « tenté » non reproduit), archivé, coût 50,11 $. APK v20 compilée en local et envoyée. Paquet eq/paquet-v20 (8f1537a99 : lot + changelog v20 + ccr), CI lancée.
 - 2026-12-05 14 h 4x : premier rapport v20 de Benjamin (eq/rapport-v20-1 cc2d94147, 30 joués : 6 verts, 13 rouges, 11 non concluants ; pads réglés). Cascade : feuille Partager laissée ouverte après P-g15 (18 étapes). Ouvert : ROBOT-V21 session_014RxrDKkw3md6q8LMc7pPHs (eq/robot-v21, D1-D8, fichiers bentest + changelog + ligne versionCode benTest).
 - 2026-12-05 15 h 4x : ROBOT-V21 fini baeac22be (D3-D5 recettes périmées, 0 vrai bug de l'appli ; D1, D2, D6, D7 « tenté » ; D8 v21 fait), archivé, coût 11,40 $. APK v21 compilée en local depuis baeac22be et envoyée. CI 1032 (paquet-v20) rouge sur RvmOverviewRetryTest (instable connu, hors lot) : jobs rouges relancés une fois.
+- 2026-12-05 15 h 5x : CI 1032 verte au rejeu (c0dd5be1) : paquet-v20 ENTRÉ (« Merge team paquet-v20 (FABLE-PADS-V20) »). 2 captures périmées déjà présentes dans les CI vertes d'avant (hors lot). Suivant : eq/paquet-v21 (ROBOT-V21).
 - 2026-12-05 12 h 3x : paquet padlive CI 1030 verte : entré dans ccr (MENUS-V19 + FIX-PADLIVE). FIX-PADLIVE archivé (8,00 $).

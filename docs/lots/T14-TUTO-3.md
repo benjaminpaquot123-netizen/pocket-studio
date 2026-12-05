@@ -17,4 +17,8 @@ Branche `eq/t14-tuto-3`, partie de `origin/eq/t14-tuto-2` avec l'intégration du
 - **N31, mots gardés** : es « kick » (le pad s'appelle Kick), accords B♭9 (symboles), de « Auto (Stil) », « Rolls », « ×2 », ar badges FX/L/R (RhythmScreen), noms de styles en lettres latines (Boom bap), es Envío/Corte/pad de percusión/Copiar : mots justes ou hors fichiers permis.
 
 ## Tests de fin
-Voir le dernier commit de la branche (résultats notés ci-dessous à la fin du lot).
+- project-model : I18nCatalogTest, *Tuto*, T14Tuto3TextsTest : verts.
+- app : T14Tuto3* (Bravo, effets du master, bouton Son), TrackAddWholeTest, Lot6UiTrackBarMoreTest, com.pocketstudio.app.tuto.* : verts.
+- tuto-sweep.sh : validation 0 ligne, texte 0 ligne, écran 25 lignes, toutes techno ch. 3 (banc/amenée-ratée 9, finition/texte-coupé 16 : textes de la grille rythme sous la carte, RhythmScreen interdit) : 0 chapitre bloqué, 0 grave neuf.
+- selftest.sh : vert (382 verts, 0 rouge, 166 sautés).
+- Relecture neuve (sous-agent) : rien de grave ; écriture inutile de la cible de défilement corrigée (dernier commit). Restes mineurs : le lien TutoPanel → masterEffects n'a pas de test à lui (le pliage du Mix en a un) ; deux TutoPanel à la fois effaceraient l'indice au premier démontage (cas non rencontré).

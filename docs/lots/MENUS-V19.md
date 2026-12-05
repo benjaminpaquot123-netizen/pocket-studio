@@ -38,3 +38,10 @@ Branche `eq/menus-v19`. Fichier de l'appli touché : `app/src/benTest/java/com/p
 
 - `./gradlew -q :app:testDebugUnitTest --tests 'com.pocketstudio.bentest.*'`
 - `./gradlew -q -PbenTest :app:assembleRelease` puis `bash scripts/bentest/check-apk.sh app/build/outputs/apk/release/app-release.apk`
+
+## Relecture neuve (sous-agent)
+
+Rien de grave : tous les états de l'écran ont été suivis (passage en cours, interrompu, verdict, sous-écrans micro et
+liste, accueil), les comptes ne se chevauchent pas, `check-apk.sh` est sain. Points mineurs traités : le test vérifie
+maintenant « Tout recommencer » et sa confirmation à l'accueil, et les comptes attendus sont écrits en dur (1 et 2).
+Noté sans changement : quand tout est fait, « Contrôler puis découvrir » lance seulement l'étape finale (comme avant).

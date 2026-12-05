@@ -63,6 +63,14 @@ class MenusV19Test {
         compose.onNodeWithTag("bentest_envoyer_maintenant").assertExists()
     }
 
+    /** Once something was played, « Tout recommencer » is at the home's bottom and asks first. */
+    @Test
+    fun theFreshStartStaysAndAsksFirst() {
+        compose.setContent { BenTestScreen(Robot.Etat(joues = 3), emptyList(), BenTestActions()) }
+        compose.onNodeWithTag("bentest_recommencer").performScrollTo().performClick()
+        compose.onNodeWithTag("bentest_effacer").assertExists()
+    }
+
     /** « Ce qui reste » counts with Retest's own sums; the main button plays « Contrôler puis découvrir »; ratés only when some. */
     @Test
     fun whatIsLeftIsCountedAndTheRatesButtonOnlyWhenSome() {
@@ -78,8 +86,8 @@ class MenusV19Test {
         compose.setContent { BenTestScreen(Robot.Etat(), emptyList(), BenTestActions(startRetest = { launched = it }), candidats, rates = rates) }
         val ids = candidats.map { it.id }
         val feux = candidats.associate { it.id to it.feu }
-        compose.onNodeWithTag("bentest_reste_controler").assertTextContains("${Retest.aControler(ids, feux).size} correction", substring = true)
-        compose.onNodeWithTag("bentest_reste_jamais").assertTextContains("${Retest.jamaisJoues(ids, feux).size} scénarios jamais joués", substring = true)
+        compose.onNodeWithTag("bentest_reste_controler").assertTextContains("1 correction", substring = true)
+        compose.onNodeWithTag("bentest_reste_jamais").assertTextContains("2 scénarios jamais joués", substring = true)
         compose.onNodeWithTag("bentest_reste_rates").assertTextContains("3 ratés", substring = true)
         compose.onNodeWithTag("bentest_reste_fini").assertDoesNotExist()
         compose.onNodeWithTag("bentest_rates").assertExists()

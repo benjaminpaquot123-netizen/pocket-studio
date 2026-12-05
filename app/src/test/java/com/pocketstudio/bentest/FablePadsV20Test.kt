@@ -234,4 +234,49 @@ class FablePadsV20Test {
             assertFalse("$id: no clean-up was needed", b.c.lines().any { it.kind == Carnet.NOTE && (it.text.contains("resté ouvert") || it.text.contains("ratée")) })
         }
     }
+
+    private fun etapes(vararg names: String, work: (String) -> String = { "ok" }) = names.map { n -> Etape(n, n, 60_000) { work(n) } }
+
+    private fun joues(c: Carnet, from: Int = 0) = c.lines().drop(from).filter { it.kind == Carnet.DEBUT }.map { it.step }
+
+    /** Défaut 2: a test the robot failed is played again once, after the tests never played, not first at the restart. */
+    @Test
+    fun aTestFailedByTheRobotComesBackAfterTheFreshOnes() {
+        val c = Carnet(tmp.newFile())
+        c.add(Carnet.DEBUT, "a"); c.add(Carnet.REUSSI, "a", "ok")
+        c.add(Carnet.DEBUT, "b"); c.add(Carnet.ECHEC, "b", "padlive_title touché sous une autre fenêtre")
+        val p = Passage(c, etapes("a", "b", "c", "d", Retest.DERNIERE), crashText = { null })
+        assertEquals(listOf("c", "d", "b", Retest.DERNIERE), p.remaining().map { it.name })
+        val from = c.lines().size
+        p.run { }
+        assertEquals(listOf("c", "d", "b", Retest.DERNIERE), joues(c, from))
+    }
+
+    /** Défaut 2: a test cut by a restart (the owner closed the app in it) is not the one the new run opens with. */
+    @Test
+    fun aTestCutByARestartIsNotPlayedTwiceInARow() {
+        val c = Carnet(tmp.newFile())
+        c.add(Carnet.DEBUT, "a"); c.add(Carnet.REUSSI, "a", "ok")
+        c.add(Carnet.DEBUT, "b"); c.add(Carnet.FAUSSE, "b", "sortie de l'appli")
+        val from = c.lines().size
+        Passage(c, etapes("a", "b", "c", "d"), crashText = { null }).run { }
+        assertEquals(listOf("c", "d", "b"), joues(c, from))
+    }
+
+    /** Défaut 2: « tout tester » never plays the same screen's check twice in a row at its start (Pad Live twice in v19). */
+    @Test
+    fun theFirstChecksOfToutTesterChangeScreenEachTime() {
+        fun ecran(s: Scenarios.Scenario): String {
+            val g = s.geste.orEmpty()
+            return when {
+                "launch_padlive" in g -> "padlive"
+                "top_projects" in g -> "projets"
+                "tab_Sons" in g -> "sons"
+                else -> "structure"
+            }
+        }
+        val screens = ScenariosV19.CONTROLES.map(::ecran)
+        assertTrue("two checks in a row on one screen: $screens", screens.zipWithNext().none { (a, b) -> a == b })
+        assertTrue("at least three screens in the first four checks: $screens", screens.take(4).toSet().size >= 3)
+    }
 }

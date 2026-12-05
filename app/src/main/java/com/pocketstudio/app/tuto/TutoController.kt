@@ -1079,7 +1079,7 @@ class TutoController(
             softSaid = u.current.id
             // Lot 5 (T14 everywhere): words that only say « un coup doux » do not say how: said here.
             // Tuto restes 2: a note step's softness is set in the piano roll's « Force » lane, not by a long press.
-            val left = if (u.current.check.startsWith("notes:")) SOFT_NOTES_LEFT else SOFT_LEFT
+            val left = if (u.current.check.startsWith("notes:")) softNotesLeft(TutoChecks.ghostNotes(u.current, p, t)?.second) else SOFT_LEFT
             // Tour 10, MIN-5: kept in French, shown in the app's language of the moment (TutoPanel's shownMade): the
             // language changed while the step is shown, the hint follows it.
             _ui.value = _ui.value?.copy(open = true, made = _ui.value?.made ?: left)
@@ -1137,11 +1137,25 @@ class TutoController(
         /** The same for a note step ([TutoChecks.notesNuanced]): its strength is the « Force » lane under the grid. */
         internal const val SOFT_NOTES_LEFT = "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce."
 
-        /** RESTES-D 3 (REV-275): the hint for a note step's [wanted] notes (stub). */
-        internal fun softNotesLeft(wanted: List<com.pocketstudio.model.Note>?): String = SOFT_NOTES_LEFT
+        /**
+         * RESTES-D 3 (REV-275): a chord mixing soft and loud notes on one start has one bar in the « Force » lane for
+         * them all (PianoRoll's VelocityLane moves every note of the touched start, or the selected ones only): the soft
+         * note is selected first.
+         */
+        internal const val SOFT_CHORD_LEFT = "Il reste à adoucir des notes : cet accord mêle notes douces et fortes. Passe en « ⬚ Sélectionner », touche la note douce, puis glisse vers le bas sous elle dans le couloir « Force » sous la grille."
+
+        /** A start of [wanted] holds a soft note and a loud one (soft as [TutoChecks.notesNuanced]: 0.15 under the loudest). */
+        internal fun mixedChord(wanted: List<com.pocketstudio.model.Note>): Boolean {
+            val top = wanted.maxOfOrNull { it.velocity } ?: return false
+            return wanted.groupBy { it.start }.values.any { at -> at.any { it.velocity <= top - 0.15f } && at.any { it.velocity > top - 0.15f } }
+        }
+
+        /** The hint for a note step whose [wanted] notes are only too loud. */
+        internal fun softNotesLeft(wanted: List<com.pocketstudio.model.Note>?): String =
+            if (wanted != null && mixedChord(wanted)) SOFT_CHORD_LEFT else SOFT_NOTES_LEFT
 
         /** The hints [TutoPanel] translates when shown (MIN-5): kept in French in [TutoUi.made]. */
-        internal val SOFT_HINTS = setOf(SOFT_LEFT, SOFT_NOTES_LEFT)
+        internal val SOFT_HINTS = setOf(SOFT_LEFT, SOFT_NOTES_LEFT, SOFT_CHORD_LEFT)
 
         /** [made] as shown: a soft hint in the app's language of the moment, any other text as made. */
         fun shownMade(made: String?): String? = made?.let { if (it in SOFT_HINTS) com.pocketstudio.model.i18n.tr(it) else it }

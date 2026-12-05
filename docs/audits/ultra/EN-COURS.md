@@ -8,6 +8,14 @@
 
 > **2026-12-05 17 h 4x** : paquet-v21 ENTRÉ (CI 1034 verte sur 5da57f51e) : ROBOT-V21. 6 captures périmées : celles connues de l'intégration (lot robot sans écran de l'appli).
 
+> **2026-12-05 19 h 2x** : Benjamin : « Envois une discussion fable pour les rater au hasard ». Ouvert FABLE-INSTABLES session_014RxrDLSmRpfiRZVUS3dPAF (Fable, eq/fable-instables : I1 ScenariosVraisEcransTest « autre projet sous le pli », I2 RvmOverviewRetryTest ; app/src/test seulement, app/src/benTest reste à ROBOT-V22).
+
+> **2026-12-05 18 h 4x** : paquet moteur 6ba96220d CI 1036 verte (même test benTest « autre projet » vert ici : rouge de la 1035 = instable, noté pour ROBOT-V22) → MOTEUR-V21 entré dans l'intégration. Discussion gardée (ROBOT-V22 en cours).
+
+> **2026-12-05 18 h 3x** : paquet son c1c745e35 CI 1035 rouge : banc son « Drop dnb pas ≥ +1,5 dB au-dessus de sa Montée au téléphone » → SON-DNB-MELODIE réveillé (session_014RxrDJTR5VbQTermiTu2eF). Aussi rouge : benTest ScenariosVraisEcransTest#theOtherProjectIsFoundWhenItsRowIsBelowTheFold (« aucun autre projet visible »), hors des fichiers du paquet son : à rejouer avec la correction ; s'il revient, il part à ROBOT-V22.
+
+> **2026-12-05 18 h** : MOTEUR-V21 fini 07ecd1a5f (E1 tenté, E2 fait, E3 tenté téléphone, E4 hors moteur, E5 fait), coût 14,10 $. Paquet eq/paquet-moteur 6ba96220d, CI lancée. ROBOT-V22 envoyé à la même discussion (eq/robot-v22 : effets, lecture 2 min, montée, grime, titres clairs partout).
+
 > **2026-12-05 17 h 3x** : Benjamin : les discussions finies se ferment, sauf MOTEUR-V21 (session_014RxrDLc9k7K8dQAdtZWofg, **à garder**) qui enchaîne sur la suite (ROBOT-V22, reste du rapport v21) après son « fini ».
 
 > **2026-12-05 17 h 2x** : SON-JUNGLE = session_014RxrDMfeNETVy8TkG7wZaz. Ouvert MOTEUR-V21 session_014RxrDLc9k7K8dQAdtZWofg (eq/moteur-v21 : E1 latence/sortie partagée, E2 freq shift 179 %, E3 pics de charge > 100 %, E4 écart 4,7 blocs ; AudioHost.*, Effects.*, ExtraEffects.cpp, engine/host-tests). Lot suivant (après le moteur) : ROBOT-V22 sur le rapport v21 (5 effets fx_picker_0, lecture 2 min sur morceau de 12 s, montée 27/26, grime non concluant, images lentes Structure/Sons).
@@ -85,8 +93,8 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-05 · paquet 9 : CI 1034 verte ; juge 166 (avant 166) ; captures 6 périmées
-  - tête : 5da57f51 · paquet suivant : fermé tant que ce n'est pas vert
+- 2026-12-05 · paquet 9 : CI 1036 verte ; juge 166 (avant 166) ; captures 6 périmées
+  - tête : 6ba96220 · paquet suivant : fermé tant que ce n'est pas vert
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
   - captures 6 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->

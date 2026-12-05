@@ -1680,6 +1680,11 @@ void Engine::renderBlock(float* output, int numFrames, int outputChannels) {
     }
 }
 
+namespace {
+// The share of a block's time a live callback gives to commands (MOTEUR-V21 E3).
+constexpr double kCommandTimeShare = 0.2;
+}  // namespace
+
 void Engine::process(const float* input, int numInputFrames, int inputChannels,
                      float* output, int numFrames, int outputChannels) {
     DenormalGuard denormals;
@@ -1687,10 +1692,20 @@ void Engine::process(const float* input, int numInputFrames, int inputChannels,
     const auto started = std::chrono::steady_clock::now();
     Command command;
     int budget = commandBudget_ > 0 ? commandBudget_ : std::numeric_limits<int>::max();
+    // MOTEUR-V21 E3: a live stream also stops once the commands have used their share of the
+    // block's time (a song load on a slow phone took most of a block in a few callbacks); the rest
+    // waits for the next callback. A staged scene is still taken whole.
+    const auto commandsUntil =
+        started + std::chrono::nanoseconds(static_cast<int64_t>(kCommandTimeShare * 1e9 * numFrames / sampleRate_));
+    int applied = 0;
     while ((budget > 0 || staging_) && commands_.pop(command)) {
         const bool heavy = command.type == CommandType::SetInsertType || command.type == CommandType::ClearInserts;
         budget -= heavy ? kHeavyCommand : 1;
         applyCommand(command);
+        // A clock read every 16 commands (and after each heavy one): about 25 ns, no lock.
+        if (commandBudget_ > 0 && !staging_ && (heavy || (++applied & 15) == 0) &&
+            std::chrono::steady_clock::now() >= commandsUntil)
+            break;
     }
 
     // How the microphone lines up with the output (see align_): measured before this callback's input.

@@ -44,4 +44,16 @@ for t in $TAGS; do
     grep -qx -F "$t" <<<"$app_strings" || missing="$missing $t"
 done
 [ -z "$missing" ] || { echo "FAIL: tags no longer set by the app after R8:$missing" >&2; exit 1; }
+
+# MENUS-V19: BenStudio Test's home has its main button and the folded « Autres tests »; the gone menus are gone.
+robot_strings="$(awk '
+    /Class descriptor/ { robot = ($0 ~ /Lcom\/pocketstudio\/bentest\//) }
+    /const-string/ && robot { if (match($0, /"[^"]*"/)) print substr($0, RSTART + 1, RLENGTH - 2) }
+' "$DEX_DIR/dump.txt" | sort -u)"
+for t in bentest_controler bentest_autres bentest_reste bentest_pourquoi; do
+    grep -qx -F "$t" <<<"$robot_strings" || { echo "FAIL: home tag $t missing" >&2; exit 1; }
+done
+for t in bentest_partie1 bentest_partie2 bentest_scenarios_complets bentest_correctifs; do
+    ! grep -qx -F "$t" <<<"$robot_strings" || { echo "FAIL: gone menu $t still on the home" >&2; exit 1; }
+done
 echo "BenStudio Test OK: $pkg, signed, robot in, $(wc -w <<<"$TAGS") tags set by the app ($(du -h "$APK" | cut -f1))"

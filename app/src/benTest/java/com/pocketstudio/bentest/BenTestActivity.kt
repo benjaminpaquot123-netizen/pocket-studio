@@ -10,6 +10,8 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -27,6 +29,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -34,6 +37,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -41,8 +45,11 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
+import com.pocketstudio.ui.LocalFolding
 import com.pocketstudio.ui.Neon
+import com.pocketstudio.ui.NeonCard
 import com.pocketstudio.ui.PocketStudioTheme
+import com.pocketstudio.ui.SectionLabel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -161,16 +168,26 @@ class BenTestActions(
 
 /** The screen, from [etat] alone ([granted]: each permission, its button's words, given or not). */
 @Composable
-fun BenTestScreen(etat: Robot.Etat, granted: List<Triple<String, String, Boolean>>, actions: BenTestActions, candidats: List<Robot.Candidat> = emptyList()) {
+fun BenTestScreen(
+    etat: Robot.Etat, granted: List<Triple<String, String, Boolean>>, actions: BenTestActions, candidats: List<Robot.Candidat> = emptyList(),
+    /** « Ratés de la dernière fois » (the same list « Refaire les ratés » plays). */
+    rates: Int = Scenarios.liste(Scenarios.RATES).size,
+) {
     var liste by remember { mutableStateOf(false) }
     var micro by remember { mutableStateOf(false) }
+    // « Autres tests », folded by default; kept while « Écoute au micro » or the checklist is open.
+    var autres by remember { mutableStateOf(false) }
     val coches = remember(candidats) { mutableStateMapOf<String, Boolean>().apply { candidats.forEach { put(it.id, it.coche) } } }
     Column(
         Modifier.fillMaxSize().background(Neon.Background).safeDrawingPadding().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("BenStudio Test", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, color = Neon.TextPrimary)
-        Text("Le robot teste l'appli tout seul. Tes projets de la vraie appli ne risquent rien.", color = Neon.TextSecondary)
+        Text("BenStudio Test v19", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, color = Neon.TextPrimary, modifier = Modifier.testTag("bentest_titre"))
+        val surAccueil = etat.question == null && !etat.running && etat.interrompu == null && etat.verdict == null && etat.partieFinie == null && !micro && !liste
+        if (surAccueil) Text(
+            "Pourquoi tester : le robot joue l'appli sur ton téléphone, et le rapport dit au chef ce qui marche vraiment. Tes projets ne risquent rien.",
+            color = Neon.TextPrimary, modifier = Modifier.testTag("bentest_pourquoi"),
+        ) else Text("Le robot teste l'appli tout seul. Tes projets de la vraie appli ne risquent rien.", color = Neon.TextSecondary)
         val question = etat.question
         when {
             question != null -> {
@@ -218,8 +235,9 @@ fun BenTestScreen(etat: Robot.Etat, granted: List<Triple<String, String, Boolean
                     Button(onClick = actions.send, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("bentest_envoyer")) { Text("Envoyer le rapport") }
                 }
                 // The report can always go, even mid-run (V2); a part or a run over has its own button.
-                if (etat.verdict == null && etat.partieFinie == null) EnvoyerMaintenant(actions)
                 val libre = etat.interrompu == null && etat.verdict == null && etat.partieFinie == null
+                val accueil = libre && !micro && !liste
+                if (etat.verdict == null && etat.partieFinie == null && !accueil) EnvoyerMaintenant(actions)
                 if (libre && micro) {
                     Text("Écoute au micro", style = MaterialTheme.typography.titleMedium, color = Neon.TextPrimary)
                     Text(EcouteMicro.PHRASE, color = Neon.TextPrimary, modifier = Modifier.testTag("bentest_micro_phrase"))
@@ -267,49 +285,19 @@ fun BenTestScreen(etat: Robot.Etat, granted: List<Triple<String, String, Boolean
                     ) { Text(if (n > 0) "Retester $n étape" + (if (n > 1) "s" else "") else "Coche au moins une étape") }
                     OutlinedButton(onClick = { liste = false }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("bentest_retest_retour")) { Text("Retour") }
                 } else if (libre) {
-                    // « Contrôler puis découvrir » (Benjamin, 2026-12-04): the checks not seen green, then only the never played.
-                    val ids = candidats.map { it.id }
-                    val feux = candidats.associate { it.id to it.feu }
-                    Text(
-                        "Contrôler puis découvrir : le robot rejoue d'abord les correctifs à contrôler, puis seulement les scénarios jamais joués, et laisse l'écran s'éteindre à la fin. Chargeur branché, volume à moitié.",
-                        color = Neon.TextSecondary,
-                    )
-                    Text(Retest.texteControler(ids, feux), color = Neon.TextSecondary, modifier = Modifier.testTag("bentest_controler_compte"))
-                    Button(
-                        onClick = { actions.startRetest(Retest.controlerPuisDecouvrir(ids, feux)) },
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("bentest_controler"),
-                    ) { Text("Contrôler puis découvrir") }
-                    Text(
-                        "Tout tester : environ 1 heure, sans rien toucher. Avant : chargeur branché, pièce calme, « Ne pas déranger » activé, volume à moitié. " +
-                            "Le robot joue les 37 styles, fait 4 exports, mesure la latence, suit le Guide, tourne l'écran, puis laisse l'écran s'éteindre.",
-                        color = Neon.TextSecondary,
-                    )
-                    OutlinedButton(onClick = actions.startTout, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("bentest_tout")) { Text("Tout tester") }
-                    Text("Refaire les ratés : ${Scenarios.liste(Scenarios.RATES).size} scénarios ratés ou non mesurés la dernière fois. Son allumé, volume à moitié, sans couper ni quitter l'appli.", color = Neon.TextSecondary)
-                    Button(onClick = actions.startRates, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("bentest_rates")) { Text("Refaire les ratés") }
-                    Text("Partie 1 : ${Scenarios.liste(Scenarios.PARTIE_1).size} scénarios, environ ${Scenarios.liste(Scenarios.PARTIE_1).sumOf { it.estimeS } / 60} minutes. Le robot rejoue chaque correction depuis la v11 et remesure les trois échecs du rapport 0.22.1-7.", color = Neon.TextSecondary)
-                    OutlinedButton(onClick = actions.startPartie1, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("bentest_partie1")) { Text("Partie 1 : les bugs corrigés") }
-                    Text("Partie 2 : ${Scenarios.liste(Scenarios.PARTIE_2).size} scénarios, environ ${Scenarios.liste(Scenarios.PARTIE_2).sumOf { it.estimeS } / 60} minutes. Le robot joue des gestes neufs comme un curieux, un débutant motivé, un moyen, un confirmé et un pro.", color = Neon.TextSecondary)
-                    OutlinedButton(onClick = actions.startPartie2, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("bentest_partie2")) { Text("Partie 2 : tous les niveaux") }
-                    Text("Scénarios rapides : ${Scenarios.liste(Scenarios.RAPIDE).size} scénarios, environ 7 minutes, sans rien toucher. Le robot joue comme un débutant, un moyen et un pro : morceau, projet enregistré, break, effet, Live, export, latence, décrochages.", color = Neon.TextSecondary)
-                    OutlinedButton(onClick = actions.startScenarios, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("bentest_scenarios")) { Text("Scénarios rapides") }
-                    Text("Scénarios complets : ${Scenarios.LISTE.size} scénarios, de 30 minutes à 1 heure, chargeur branché. En plus : tous les styles, chaque effet, chaque piste, les pads, les tempos extrêmes, les répétitions, le Guide sur 3 styles.", color = Neon.TextSecondary)
-                    OutlinedButton(onClick = actions.startScenariosComplets, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("bentest_scenarios_complets")) { Text("Scénarios complets") }
-                    Text("Essai éclair : environ 5 minutes. Le robot fait 3 morceaux, 1 export, visite 5 écrans, puis te pose 1 question.", color = Neon.TextSecondary)
-                    OutlinedButton(onClick = actions.start, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("bentest_lancer")) { Text("Lancer l'essai éclair") }
-                    Text("Questions à l'oreille : environ 10 minutes. Le robot lance les morceaux, une question à la fois s'affiche en haut de l'écran : ✅ ou ❌.", color = Neon.TextSecondary)
-                    OutlinedButton(onClick = actions.startOreille, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("bentest_oreille")) { Text("Questions à l'oreille") }
-                    Text("Tests guidés : environ 5 minutes, avec toi. Le robot te demande de brancher ou débrancher ton casque, puis d'allumer l'économie d'énergie.", color = Neon.TextSecondary)
-                    OutlinedButton(onClick = actions.startGuides, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("bentest_guides")) { Text("Tests guidés") }
-                    Text("Écoute au micro : environ 5 minutes, téléphone posé, pièce calme. Le robot écoute le haut-parleur avec le micro.", color = Neon.TextSecondary)
-                    OutlinedButton(onClick = { micro = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("bentest_micro")) { Text("Écoute au micro") }
-                    OutlinedButton(onClick = { liste = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("bentest_retest")) { Text("Retester les corrections") }
-                    Text(Retest.texteCorrectifs(candidats.associate { it.id to it.feu }), color = Neon.TextSecondary, modifier = Modifier.testTag("bentest_correctifs_compte"))
-                    OutlinedButton(onClick = { actions.startRetest(ScenariosTour10.CORRECTIFS.toSet()) }, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("bentest_correctifs")) { Text("Contrôler les correctifs") }
+                    Accueil(etat, actions, candidats, rates, ouvert = autres, ouvrir = { autres = !autres }, micro = { micro = true }, liste = { liste = true })
                 }
-                if (!libre) {
+                if (!libre || accueil) {
                     var effacer by remember { mutableStateOf(false) }
-                    OutlinedButton(onClick = { effacer = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("bentest_recommencer")) { Text("Tout recommencer") }
+                    if (accueil) {
+                        // MENUS-V19: at the home's bottom, smaller text; « Tout recommencer » once something was played.
+                        OutlinedButton(onClick = actions.send, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("bentest_envoyer_maintenant")) {
+                            Text("Envoyer le rapport maintenant", style = MaterialTheme.typography.bodyMedium)
+                        }
+                        if (etat.joues > 0 || etat.aRejouer > 0) OutlinedButton(onClick = { effacer = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("bentest_recommencer")) {
+                            Text("Tout recommencer", style = MaterialTheme.typography.bodyMedium)
+                        }
+                    } else OutlinedButton(onClick = { effacer = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("bentest_recommencer")) { Text("Tout recommencer") }
                     // V5: the logbook is never lost by one touch.
                     if (effacer) androidx.compose.material3.AlertDialog(
                         onDismissRequest = { effacer = false },
@@ -330,3 +318,74 @@ fun BenTestScreen(etat: Robot.Etat, granted: List<Triple<String, String, Boolean
 private fun EnvoyerMaintenant(actions: BenTestActions) {
     OutlinedButton(onClick = actions.send, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("bentest_envoyer_maintenant")) { Text("Envoyer le rapport maintenant") }
 }
+
+/**
+ * The home (lot MENUS-V19, Benjamin 2026-12-05: « Pourquoi tester, qu'est-ce qui reste, parce qu'il y a trop de
+ * menus »): what is left, counted, one main button, « Refaire les ratés » only when some failed, the other tests folded.
+ */
+@Composable
+private fun Accueil(
+    etat: Robot.Etat, actions: BenTestActions, candidats: List<Robot.Candidat>, rates: Int,
+    ouvert: Boolean, ouvrir: () -> Unit, micro: () -> Unit, liste: () -> Unit,
+) {
+    val ids = candidats.map { it.id }
+    val feux = candidats.associate { it.id to it.feu }
+    val aControler = Retest.aControler(ids, feux).size
+    val jamais = Retest.jamaisJoues(ids, feux).size
+    CompositionLocalProvider(LocalFolding provides false) {
+        NeonCard(Modifier.testTag("bentest_reste")) {
+            SectionLabel("Ce qui reste")
+            if (aControler == 0 && jamais == 0 && rates == 0) {
+                Text("Tout est fait : rien à contrôler, rien de neuf, aucun raté. Tu peux quand même relancer un test plus bas.", color = Neon.Acid, modifier = Modifier.testTag("bentest_reste_fini"))
+            } else {
+                Text("${pluriel(aControler, "correction")} à contrôler", color = Neon.TextPrimary, modifier = Modifier.testTag("bentest_reste_controler"))
+                Text("${pluriel(jamais, "scénario")} jamais ${if (jamais > 1) "joués" else "joué"}", color = Neon.TextPrimary, modifier = Modifier.testTag("bentest_reste_jamais"))
+                Text("${pluriel(rates, "raté")} de la dernière fois", color = Neon.TextPrimary, modifier = Modifier.testTag("bentest_reste_rates"))
+            }
+        }
+    }
+    Text(
+        "Le robot contrôle d'abord les corrections, puis joue seulement ce qu'il n'a jamais joué. Avant : chargeur branché, volume à moitié.",
+        color = Neon.TextSecondary, modifier = Modifier.testTag("bentest_controler_prepa"),
+    )
+    Button(
+        onClick = { actions.startRetest(Retest.controlerPuisDecouvrir(ids, feux)) },
+        modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp).testTag("bentest_controler"),
+    ) { Text("Contrôler puis découvrir", style = MaterialTheme.typography.titleMedium) }
+    if (rates > 0) OutlinedButton(onClick = actions.startRates, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("bentest_rates")) {
+        Text("Refaire les ratés (${rates})")
+    }
+    CompositionLocalProvider(LocalFolding provides false) {
+        NeonCard {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(onClickLabel = if (ouvert) "Replier" else "Déplier", onClick = ouvrir).testTag("bentest_autres"),
+            ) {
+                Box(Modifier.weight(1f)) { SectionLabel("Autres tests") }
+                Text(if (ouvert) "▴" else "▾", color = Neon.TextSecondary)
+            }
+            if (ouvert) {
+                AutreTest("Tout tester", "Tout, environ 1 heure, sans rien toucher.", "bentest_tout", actions.startTout)
+                AutreTest("Scénarios rapides", "Débutant, moyen et pro, environ 7 minutes.", "bentest_scenarios", actions.startScenarios)
+                AutreTest("Questions à l'oreille", "Tu réponds ✅ ou ❌ à ce que tu entends, 10 minutes.", "bentest_oreille", actions.startOreille)
+                AutreTest("Tests guidés", "Avec toi : casque, économie d'énergie, 5 minutes.", "bentest_guides", actions.startGuides)
+                AutreTest("Écoute au micro", "Le micro écoute le haut-parleur, pièce calme, 5 minutes.", "bentest_micro", micro)
+                AutreTest("Essai éclair", "3 morceaux, 1 export, 1 question, 5 minutes.", "bentest_lancer", actions.start)
+                AutreTest("Retester les corrections", "Tu coches toi-même les étapes à refaire.", "bentest_retest", liste)
+            }
+        }
+    }
+}
+
+/** One line of « Autres tests »: its name and what it does, short. */
+@Composable
+private fun AutreTest(titre: String, ligne: String, tag: String, onClick: () -> Unit) {
+    OutlinedButton(onClick = onClick, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag(tag)) {
+        Column(Modifier.fillMaxWidth()) {
+            Text(titre, color = Neon.TextPrimary)
+            Text(ligne, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+        }
+    }
+}
+
+private fun pluriel(n: Int, mot: String) = "$n $mot" + if (n > 1) "s" else ""

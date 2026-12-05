@@ -75,7 +75,21 @@ class InAppDriver(
     }
 
     private fun nodes(merged: Boolean): List<Found> =
-        roots().flatMap { r -> r.semanticsOwner.getAllSemanticsNodes(mergingEnabled = merged).map { Found(it, r) } }
+        roots().flatMap { r -> shown(r.semanticsOwner.getAllSemanticsNodes(mergingEnabled = merged)).map { Found(it, r) } }
+
+    /**
+     * [all] without what a full screen drawn in the same window covers: Pad Live is drawn over the studio, whose tags
+     * stay in the tree (v19 run, 2026-12-04: « top_projects » found and touched under it, every test after it failed).
+     * When one shows, only its own nodes are on screen.
+     */
+    private fun shown(all: List<SemanticsNode>): List<SemanticsNode> {
+        val cover = all.lastOrNull { it.config.getOrNull(SemanticsProperties.TestTag) in PLEIN_ECRAN && !hidden(it) } ?: return all
+        return all.filter { n ->
+            var p: SemanticsNode? = n
+            while (p != null && p.id != cover.id) p = p.parent
+            p != null
+        }
+    }
 
     private fun tagged(tag: String, merged: Boolean) = nodes(merged).filter { f ->
         // « texte:Renommer »: an item the app gives no tag (a menu's), found by the words it shows.
@@ -132,7 +146,7 @@ class InAppDriver(
     fun enHaut() {
         main.run {
             val top = roots().lastOrNull() ?: return@run
-            for (n in top.semanticsOwner.getAllSemanticsNodes(mergingEnabled = false)) {
+            for (n in shown(top.semanticsOwner.getAllSemanticsNodes(mergingEnabled = false))) {
                 val by = n.config.getOrNull(SemanticsActions.ScrollBy)?.action ?: continue
                 val range = n.config.getOrNull(SemanticsProperties.VerticalScrollAxisRange) ?: continue
                 by(0f, if (range.reverseScrolling) 1e6f else -1e6f)
@@ -163,7 +177,7 @@ class InAppDriver(
     fun ecran(): List<String> = main.run {
         val out = LinkedHashSet<String>()
         for (r in roots().asReversed()) {
-            for (n in r.semanticsOwner.getAllSemanticsNodes(mergingEnabled = false)) {
+            for (n in shown(r.semanticsOwner.getAllSemanticsNodes(mergingEnabled = false))) {
                 val tag = n.config.getOrNull(SemanticsProperties.TestTag) ?: continue
                 if (hidden(n)) continue
                 val b = n.boundsInWindow
@@ -296,6 +310,9 @@ class InAppDriver(
     companion object {
         /** The prefix of a pseudo-tag that finds a node by its words ([tagged]). */
         const val TEXTE = "texte:"
+
+        /** Full screens drawn over the studio in its own window: while one shows, the screen under it is not read. */
+        val PLEIN_ECRAN = setOf("padlive")
 
         /** A finger's press, well under a long press (400 ms and more). */
         const val PRESS_MS = 60L

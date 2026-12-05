@@ -301,6 +301,7 @@ class RetestApresEclairTest {
             }
         }
         val j = Journey(driver)
+        j.tap("bentest_autres")
         j.tap("bentest_retest")
         j.tap("bentest_retest_rien")
         j.await("bentest_retest_aide")

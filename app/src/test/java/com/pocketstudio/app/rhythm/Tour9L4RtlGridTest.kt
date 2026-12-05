@@ -42,5 +42,9 @@ class Tour9L4RtlGridTest {
         val second = compose.onNodeWithTag("step_1").getBoundsInRoot()
         assertTrue("cell 1 is not the leftmost: $first / $second", first.left < second.left)
         assertTrue("« 1 → » is not over cell 1: $mark / $first", mark.left < first.right && mark.bottom <= first.top + 1.0.let { androidx.compose.ui.unit.Dp(it.toFloat()) })
+        // T14-TUTO-4, N26: « 1 », then the arrow on its right, pointing the way the grid reads (never « → 1 »).
+        val one = compose.onNodeWithTag("grid_reading_one", useUnmergedTree = true).getBoundsInRoot()
+        val arrow = compose.onNodeWithTag("grid_reading_arrow", useUnmergedTree = true).getBoundsInRoot()
+        assertTrue("the arrow is not right of « 1 »: $one / $arrow", one.right <= arrow.left && one.left < first.right)
     }
 }

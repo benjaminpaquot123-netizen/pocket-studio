@@ -172,16 +172,26 @@ class Passage(
 
     private companion object {
         const val REJOUEE = "interrompue par une sortie de l'appli, sans plantage lu : rejouée"
-        const val REJOUEE_PARTIE = "coupée (mise à jour ou plantage) : rejouée dans la partie suivante"
+        const val REJOUEE_PARTIE = "coupée (mise à jour ou plantage) : rejouée après les tests jamais joués"
         const val COUPEE = "coupé pendant ce test :"
     }
 
-    /** The steps still to do (none ended, or failed by the robot and not played again yet: v18), in its order. */
+    /**
+     * The steps still to do: those never begun first, in the list's order ([Retest.PREALABLES] always first), then those to play again (failed by the
+     * robot and not played again yet: v18; begun and cut by a restart), the run's closing step last. v20: a test to play
+     * again never opens the next run, so the same test is never played twice in a row.
+     */
     fun remaining(): List<Etape> {
         val lines = carnet.lines()
         val again = Reprise.aRejouer(lines, etapes.map { it.name })
         val done = lines.filter { it.kind == Carnet.REUSSI || it.kind == Carnet.ECHEC || it.kind == Carnet.PLANTAGE }.map { it.step }.toSet() - again
-        return etapes.filter { it.name !in done }
+        val begun = lines.filter { it.kind == Carnet.DEBUT }.map { it.step }.toSet()
+        val todo = etapes.filter { it.name !in done }
+        val (last, others) = todo.partition { it.name == Retest.DERNIERE }
+        // The opening steps stay first, played again or not: the others need what they set up.
+        val (pre, rest) = others.partition { it.name in Retest.PREALABLES }
+        val (replays, fresh) = rest.partition { it.name in begun }
+        return pre + fresh + replays + last
     }
 
     /** True once every step is ended (the run is over). */

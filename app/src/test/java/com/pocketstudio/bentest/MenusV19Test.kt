@@ -43,7 +43,7 @@ class MenusV19Test {
     @Test
     fun theHomeSaysWhyWhatIsLeftAndHasOneMainButton() {
         compose.setContent { BenTestScreen(Robot.Etat(), emptyList(), BenTestActions()) }
-        compose.onNodeWithTag("bentest_titre").assertTextContains("BenStudio Test v19")
+        compose.onNodeWithTag("bentest_titre").assertTextContains("BenStudio Test v20")
         compose.onNodeWithTag("bentest_pourquoi").assertTextContains("robot", substring = true)
         compose.onNodeWithTag("bentest_pourquoi").assertTextContains("rapport", substring = true)
         compose.onNodeWithTag("bentest_reste").assertExists()

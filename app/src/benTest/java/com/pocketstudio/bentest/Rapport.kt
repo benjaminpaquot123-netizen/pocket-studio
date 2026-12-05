@@ -70,13 +70,74 @@ object Rapport {
         return Bilan(passed.count { it.name !in gris }, ends.count { it == Carnet.ECHEC }, ends.count { it == Carnet.PLANTAGE }, ends.count { it == null }, passed.count { it.name in gris })
     }
 
+    /** The summary on top of rapport.md, in plain French: how many tests, greens, bugs of the app, set aside, and what to do next. */
+    fun enBref(lines: List<Carnet.Ligne>, etapes: List<Etape>): List<String> {
+        fun n(count: Int, one: String, many: String = one + "s") = "$count " + if (count > 1) many else one
+        val feux = feux(lines, etapes)
+        val verts = ArrayList<Etape>()
+        val oranges = ArrayList<Etape>()
+        val bugs = ArrayList<Etape>()
+        val robot = ArrayList<Etape>()
+        val ailleurs = ArrayList<Etape>()
+        val gris = ArrayList<Etape>()
+        var restantes = 0
+        for (e in etapes) {
+            val end = lines.lastOrNull { it.step == e.name && it.kind in ENDS }?.kind
+            when {
+                end == null -> restantes++
+                end != Carnet.REUSSI -> (if (Reprise.causeRobot(lines, e.name)) robot else bugs) += e
+                feux[e.name] == Feu.ROUGE -> bugs += e
+                feux[e.name] == Feu.GRIS -> (if (pourquoi(lines, e.name).orEmpty().contains(SortieSon.AILLEURS)) ailleurs else gris) += e
+                feux[e.name] == Feu.ORANGE -> { verts += e; oranges += e }
+                else -> verts += e
+            }
+        }
+        val cote = robot.size + ailleurs.size + gris.size
+        val faire = buildList {
+            if (restantes > 0) add("relance « Tout tester », il reprend où il s'est arrêté")
+            if (ailleurs.isNotEmpty()) add("refais les tests de son hors de la voiture, téléphone posé, sans Bluetooth ni casque")
+            if (bugs.isNotEmpty()) add("envoie ce rapport, les bugs de la liste sont à corriger")
+            if (isEmpty() && Reprise.aRejouer(lines, robot.map { it.name }).isNotEmpty()) add("relance « Tout tester », les ratés du robot se rejouent une fois")
+            if (isEmpty()) add(if (cote == 0) "rien, tout est vert" else "rien, aucun bug de l'appli")
+        }
+        return listOf(
+            n(etapes.size, "test prévu", "tests prévus") + ", " + n(etapes.size - restantes, "joué") + (if (restantes > 0) ", $restantes pas encore " + (if (restantes > 1) "joués" else "joué") else "") + ".",
+            n(verts.size, "vert") + (if (oranges.isNotEmpty()) " (dont ${oranges.size} à surveiller, feu orange)" else "") + ".",
+            n(bugs.size, "vrai bug de l'appli", "vrais bugs de l'appli") +
+                (if (bugs.isNotEmpty()) " : " + bugs.take(BUGS_CITES).joinToString(", ") { it.label } + (if (bugs.size > BUGS_CITES) ", et ${bugs.size - BUGS_CITES} de plus (tableau plus bas)" else "") else "") + ".",
+            n(cote, "mis de côté", "mis de côté") + (
+                if (cote > 0) {
+                    ", ce n'est pas l'appli : " + buildList {
+                        if (robot.isNotEmpty()) add(n(robot.size, "raté", "ratés") + " à cause du robot")
+                        if (ailleurs.isNotEmpty()) add(n(ailleurs.size, "pas mesurable", "pas mesurables") + " (le son passe par la voiture ou un casque)")
+                        if (gris.isNotEmpty()) add(n(gris.size, "non concluant"))
+                    }.joinToString(", ")
+                } else {
+                    ""
+                }
+                ) + ".",
+            "À faire ensuite : " + faire.joinToString(" ; ") + ".",
+        )
+    }
+
+    /** How many bugs the summary names before « et N de plus ». */
+    private const val BUGS_CITES = 8
+
     /** [about]: the app's version and commit, the device, Android. */
     /** [tout]: « Tout tester » (each step's light, the verdict in lights). */
     /** [micro]: « Écoute au micro » (lights, its section). */
     /** [scenarios]: « Scénarios » (the verdict counts as resume.md does: a red light fails a scenario that ended). */
-    fun markdown(lines: List<Carnet.Ligne>, etapes: List<Etape>, about: List<Pair<String, String>>, tout: Boolean = false, retest: Int? = null, oreille: Boolean = false, micro: Boolean = false, scenarios: Boolean = false): String = buildString {
+    /** [enBref]: the summary on top, for « Tout tester » alone (never with [micro] or [scenarios]). */
+    fun markdown(lines: List<Carnet.Ligne>, etapes: List<Etape>, about: List<Pair<String, String>>, tout: Boolean = false, retest: Int? = null, oreille: Boolean = false, micro: Boolean = false, scenarios: Boolean = false, enBref: Boolean = tout): String = buildString {
         appendLine(if (micro) "# BenStudio Test : écoute au micro" else if (oreille) "# BenStudio Test : questions à l'oreille" else if (tout) "# BenStudio Test : tout tester" else "# BenStudio Test : essai éclair")
         appendLine()
+        // The summary speaks of « Tout tester » (what to play again): only on its report.
+        if (enBref && !micro && !scenarios) {
+            appendLine("## En bref")
+            appendLine()
+            enBref(lines, etapes).forEach { appendLine("- $it") }
+            appendLine()
+        }
         if (retest != null) { appendLine("**${Retest.entete(retest)}**"); appendLine() }
         about.forEach { (k, v) -> appendLine("- $k : $v") }
         appendLine()

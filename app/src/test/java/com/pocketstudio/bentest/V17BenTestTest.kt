@@ -83,7 +83,8 @@ class V17PartiesTest {
         assertEquals(70, Progression.de(carnet.lines(), steps).joues)
     }
 
-    /** v16's logbook (83 played, the 84th begun when the update killed the app): the next part plays it again, then 29 more. */
+    /** v16's logbook (83 played, the 84th begun when the update killed the app): the next part goes on with 30 fresh tests; the cut one is played
+     * again after them (v20: never the same test twice in a row). */
     @Test
     fun aTestCutByAnUpdateResumesInTheNextPart() {
         val carnet = Carnet(File(tmp.root, "c.tsv"))
@@ -91,7 +92,8 @@ class V17PartiesTest {
         (1..83).forEach { carnet.add(Carnet.DEBUT, "t$it"); carnet.add(Carnet.REUSSI, "t$it") }
         carnet.add(Carnet.DEBUT, "t84")
         Passage(carnet, steps, partie = 30).run()
-        assertEquals((84..113).map { "t$it" }, played)
+        assertEquals((85..114).map { "t$it" }, played)
+        assertEquals("t84", Passage(carnet, steps, partie = 30).remaining().last().name)
         val lines = carnet.lines()
         assertTrue(lines.none { it.kind == Carnet.PLANTAGE })
         assertEquals(113, Progression.de(lines, steps).joues)

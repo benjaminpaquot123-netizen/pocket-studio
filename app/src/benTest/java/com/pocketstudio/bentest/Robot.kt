@@ -78,7 +78,7 @@ object Robot {
     const val PARTIE = 30
 
     /** The time the way back to the studio has after a failure (v18, W3). */
-    private const val REMISE_MS = 150_000L
+    private const val REMISE_MS = 60_000L
 
     /** The essai éclair (T0) and « Tout tester » (T1, niveau 1). */
     const val ECLAIR = "eclair"
@@ -152,7 +152,7 @@ object Robot {
                 if (!retest || retest(context) != null) Retest.avecScenarios(v19, Scenarios(j, NativeSonde, NoAppli, carnet(context), captures(context), paquet = Scenarios.COMPLET).etapes()) else v19
             }
             OREILLE -> QuestionsOreille(Pose(EssaiEclair(j, NativeSonde, NoAppli, carnet(context), captures(context)), j), NativeSonde, NoAppli, carnet(context), captures(context)).etapes()
-            MICRO -> EcouteMicro(Pose(EssaiEclair(j, NativeSonde, NoAppli, carnet(context), captures(context)), j), MicroReel(context), HautParleurReel(context), carnet(context), sons(context)).etapes()
+            MICRO -> EcouteMicro(Pose(EssaiEclair(j, NativeSonde, NoAppli, carnet(context), captures(context)), j), MicroReel(context), HautParleurReel(context), carnet(context), sons(context), ailleurs = { SortieSon.lire(context) }).etapes()
             SCENARIOS -> Scenarios(j, NativeSonde, NoAppli, carnet(context), captures(context), paquet = paquet(context)).etapes()
             GUIDES -> Epreuves(j, NativeSonde, NoAppli, carnet(context), captures(context)).guides()
             else -> EssaiEclair(j, NativeSonde, NoAppli, carnet(context), captures(context)).etapes()
@@ -259,7 +259,7 @@ object Robot {
                 }
                 MICRO -> {
                     val essai = EssaiEclair(Journey(driver), NativeSonde, appli, c, shots, ecran = driver::ecran)
-                    EcouteMicro(Pose(essai, Journey(driver)), MicroReel(app), HautParleurReel(app), c, sons(app)).etapes()
+                    EcouteMicro(Pose(essai, Journey(driver)), MicroReel(app), HautParleurReel(app), c, sons(app), ailleurs = appli::sonAilleurs).etapes()
                 }
                 SCENARIOS -> Scenarios(Journey(driver), NativeSonde, appli, c, shots, ecran = driver::ecran, saisir = driver::saisir, regler = driver::regler, paquet = paquet(app), enHaut = driver::enHaut, texte = driver::texte, taillePolice = driver::taillePolice).etapes()
                 GUIDES -> Epreuves(Journey(driver), NativeSonde, appli, c, shots, ecran = driver::ecran).guides()
@@ -401,7 +401,7 @@ object Robot {
         val texts = buildList {
             // Always sendable: a part that cannot be written says so, the others go.
             fun part(name: String, text: () -> String?) = runCatching(text).fold({ t -> t?.let { add(name to it) } }, { add(name to "illisible : $it") })
-            part("rapport.md") { Rapport.markdown(lines, steps, about, tout = passage == TOUT || passage == MICRO || passage == SCENARIOS || passage == GUIDES, retest = if (passage == TOUT) retest(context)?.let { Retest.choisies(steps) } else null, oreille = passage == OREILLE, micro = passage == MICRO, scenarios = passage == SCENARIOS) }
+            part("rapport.md") { Rapport.markdown(lines, steps, about, tout = passage == TOUT || passage == MICRO || passage == SCENARIOS || passage == GUIDES, enBref = passage == TOUT, retest = if (passage == TOUT) retest(context)?.let { Retest.choisies(steps) } else null, oreille = passage == OREILLE, micro = passage == MICRO, scenarios = passage == SCENARIOS) }
             part("mesures.json") { Rapport.json(lines, about) }
             if (passage == SCENARIOS) {
                 part("scenarios.json") { Scenarios.json(lines, about) }
@@ -585,6 +585,34 @@ private class AppliReelle(private val app: Application, private val main: MainTh
         store.list().mapNotNull { id -> runCatching { store.load(id) }.getOrNull()?.let { id to disque(it) } }.toMap()
     }.getOrNull()
 
+    override fun projetLive(): Boolean? = main.run {
+        val a = tracker.studio as? ComponentActivity ?: return@run null
+        ViewModelProvider(a)[RhythmViewModel::class.java].project.value.padLive.home
+    }
+
+    override fun projetId(): String? = main.run {
+        val a = tracker.studio as? ComponentActivity ?: return@run null
+        ViewModelProvider(a)[RhythmViewModel::class.java].projectId
+    }
+
+    override fun chansons(): Set<String>? = runCatching {
+        com.pocketstudio.app.projects.projectCatalog(app).list().filter { !it.padLive && !it.unreadable }.map { it.id }.toSet()
+    }.getOrNull()
+
+    /** By the list's own model, as « Mes projets › Nouveau » does (its name, its mode, the list refreshed), without opening it. */
+    override fun creerChanson(): String? {
+        val made = java.util.concurrent.atomic.AtomicReference<String?>(null)
+        val asked = main.run {
+            val a = tracker.studio as? ComponentActivity ?: return@run false
+            ViewModelProvider(a)[com.pocketstudio.app.projects.ProjectsViewModel::class.java]
+                .create(com.pocketstudio.app.ui.PROJECT_STARTERS.first().second()) { id -> made.set(id) }
+            true
+        }
+        if (asked != true) return null
+        attendre(15_000) { made.get() != null }
+        return made.get()
+    }
+
     /** Waits (on the robot's thread) until [ok], at most [ms]. */
     private fun attendre(ms: Long, ok: () -> Boolean): Boolean {
         val end = System.currentTimeMillis() + ms
@@ -727,6 +755,8 @@ private class AppliReelle(private val app: Application, private val main: MainTh
     override fun microAutorise(): Boolean? = runCatching {
         app.checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) == android.content.pm.PackageManager.PERMISSION_GRANTED
     }.getOrNull()
+
+    override fun sonAilleurs(): String? = SortieSon.lire(app)
 
     override fun volume(): Appli.Volume? = runCatching {
         val audio = app.getSystemService(android.media.AudioManager::class.java) ?: return@runCatching null

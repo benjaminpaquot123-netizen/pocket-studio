@@ -1,5 +1,5 @@
-BenStudio Test v21 : le robot referme ses fenêtres. Yvain : « Vous pouvez pas savoir comment on est trop jouasse d'être là ! »
-- La feuille Partager se referme après son test ; le test suivant touche bien le studio.
-- Un test raté à cause d'une fenêtre restée ouverte se rejoue tout de suite, et ne compte jamais comme un bug de l'appli.
-- Les tests de la grande police disent le geste à faire quand la police est normale.
-- En bref et l'en-tête du rapport donnent les mêmes chiffres ; un rouge vu une seule fois est « à confirmer ».
+BenStudio Test v22 : le son et le robot remis d'aplomb. Léodagan : « Moi, j'étais sûr qu'ils reviendraient crevés ; ils sont vivants, un succès. Mieux, une surprise. »
+- Plus que les tests encore à faire ou pas encore verts, avec des titres clairs partout.
+- Boom bap, mélodie drum'n'bass, jungle et drop drum'n'bass retravaillés.
+- Le robot ouvre les effets par le bouton FX et écoute 2 minutes sans tourner en rond.
+- Moteur : décalage de fréquence réparé, moins de pics de charge.

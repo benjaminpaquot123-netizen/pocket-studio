@@ -148,7 +148,8 @@ class V19BenTestTest {
     @Test
     fun versionAndChangelog() {
         val gradle = File(app, "build.gradle.kts").readText()
-        assertTrue(gradle.contains("if (benTest && envVersionCode == null) versionCode = 19"))
+        // v20 (FABLE-PADS-V20): installs over v19; the changelog below is the chef's file, still v19's until he writes v20's.
+        assertTrue(gradle.contains("if (benTest && envVersionCode == null) versionCode = 20"))
         val log = File(app, "src/main/assets/changelog.txt").readText()
         val lines = log.lines().filter { it.isNotBlank() }
         assertTrue(lines.size <= 5)

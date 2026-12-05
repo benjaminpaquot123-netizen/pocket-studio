@@ -21,7 +21,7 @@ class V19BenTestTest {
 
     private fun recipeOps(s: Scenarios.Scenario): List<Pair<String, String>> {
         val g = s.geste ?: return emptyList()
-        val body = listOf(ScenariosTour10.PREFIXE, ScenariosV15.PREFIXE, ScenariosV16.PREFIXE).firstOrNull { g.startsWith(it) }?.let { g.removePrefix(it) }
+        val body = listOf(ScenariosTour10.PREFIXE, ScenariosV15.PREFIXE, ScenariosV16.PREFIXE, ScenariosV19.PREFIXE).firstOrNull { g.startsWith(it) }?.let { g.removePrefix(it) }
             ?: return emptyList()
         return body.split(';').filter { it.isNotBlank() }.map { it.substringBefore('=') to it.substringAfter('=', "") }
     }
@@ -101,6 +101,38 @@ class V19BenTestTest {
         assertTrue("the robot names tags", named.size > 50)
         val gone = named.filter { !inApp(it.second) && it.second !in ROBOT_OWN }
         assertEquals("tags the robot's code needs but the app no longer has", emptyList<Pair<String, String>>(), gone)
+    }
+
+    /** V3: one check per visible fix since v18, every step one the robot knows, in every list it must be in. */
+    @Test
+    fun theV19ChecksAreWiredEverywhere() {
+        val v19 = ScenariosV19.LISTE
+        assertTrue("at least five checks", v19.size >= 5)
+        assertEquals(v19.size, v19.map { it.id }.distinct().size)
+        for (s in v19) {
+            assertTrue(s.id, s.id.startsWith("v19_fix_") && s.geste!!.startsWith(ScenariosV19.PREFIXE))
+            assertTrue(s.id, s.id in Scenarios.TOUTES.map { it.id })
+            assertEquals(s.id, Retest.A_CONTROLER, Retest.groupe(s.id))
+            val unknown = recipeOps(s).map { it.first }.filter { it !in ScenariosTour10.OPS }
+            assertEquals(s.id, emptyList<String>(), unknown)
+        }
+        assertEquals("the v19 checks come first among the checks", ScenariosV19.CORRECTIFS, Retest.CONTROLES.take(v19.size))
+        val offered = Retest.avecScenarios(emptyList(), emptyList()).map { it.name }
+        assertTrue("the checklist offers them", offered.containsAll(ScenariosV19.CORRECTIFS))
+    }
+
+    /** V3: « Tout tester » plays the v19 checks first, right after opening the studio, each once. */
+    @Test
+    fun toutTesterPlaysTheV19ChecksFirst() {
+        fun e(n: String) = Etape(n, n, 1L) { "" }
+        val tout = listOf(e("ouverture"), e("style_dnb_froid"), e("export_wav"), e(Retest.DERNIERE))
+        val scen = (listOf("partie_x") + ScenariosV19.CORRECTIFS.reversed()).map { e(it) }
+        val names = Retest.v19EnTete(tout, scen).map { it.name }
+        assertEquals(listOf("ouverture") + ScenariosV19.CORRECTIFS + listOf("style_dnb_froid", "export_wav", Retest.DERNIERE), names)
+        // Already in the list: moved to the front, never twice; with a chosen subset, they still lead.
+        assertEquals(names, Retest.v19EnTete(Retest.v19EnTete(tout, scen), scen).map { it.name })
+        val chosen = Retest.choisir(Retest.v19EnTete(tout, scen), setOf("export_wav", ScenariosV19.CORRECTIFS.last()))
+        assertEquals(listOf("ouverture", ScenariosV19.CORRECTIFS.last(), "export_wav"), chosen.map { it.name })
     }
 
     companion object {

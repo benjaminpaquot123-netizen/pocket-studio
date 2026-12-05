@@ -206,6 +206,22 @@ class PartIntentsTest {
         assertEquals(PartIntents.FADE_FLOOR, curve[13], 1e-6f)
     }
 
+    /**
+     * Acidcore grave 1: a last part of kick and bass only (no pad, no melody) must not end in silence:
+     * the « Fin » keeps the basses playing under its fade, only the kicks go.
+     */
+    @Test
+    fun anEndingWithoutAPadKeepsTheBassesSoTheSongEndsInMusic() {
+        val base = song()
+        val noPad = base.withTrack(base.track(2).copy(notes = NoteClip())).sanitized()
+        val p = noPad.withEnding()
+        val end = p.song.last()
+        assertEquals(PartIntents.ENDING_LABEL, p.sceneLabel(end.scene))
+        assertTrue(p.allScenes[end.scene].drums.lanes[kick].hits.isEmpty())
+        assertTrue("the bass plays on in the Fin", end.plays(SongPart.inst(1)))
+        assertTrue(p.partView(end).instrumentTracks.any { it.id == 1 && it.notes.notes.isNotEmpty() })
+    }
+
     @Test
     fun energyTakesLayersOutAndPutsThemBack() {
         val p = song()

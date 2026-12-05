@@ -166,6 +166,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlin.math.abs
+import kotlin.math.floor
 import kotlin.math.roundToInt
 
 /** A song curve drawn under its track: lane [index] of the project's automation, [key] its track (null: the whole mix), [label] in words. */
@@ -1640,9 +1641,7 @@ private fun DrawScope.drawPreview(
     val tickW = (stepPx * 0.5f).coerceIn(1.5.dp.toPx(), 3.dp.toPx())
     val tickH = (rowGap * 0.72f).coerceIn(2.dp.toPx(), 12.dp.toPx())
     val bar = (height / 9f).coerceIn(2.dp.toPx(), 5.dp.toPx())
-    var base = -(fromSteps % loop)
-    var guard = 0
-    while (base < partSteps && guard++ < 4096) {
+    for (base in previewPasses(fromSteps, partSteps, loop, left, stepPx, width)) {
         val loopLeft = left + base * stepPx
         // Loops wholly off the screen are skipped.
         if (loopLeft + loop * stepPx >= 0f && loopLeft <= width) {
@@ -1667,8 +1666,26 @@ private fun DrawScope.drawPreview(
             }
             line?.let { drawPath(it, ink.copy(alpha = 0.35f), style = Stroke(1.dp.toPx())) }
         }
-        base += loop
     }
+}
+
+/**
+ * The passes of a [loop] of steps over a part of [partSteps] steps whose clip starts at [left], the track
+ * [fromSteps] into its loop: each pass's first step (negative for the one it carries on into).
+ */
+internal fun previewPasses(fromSteps: Int, partSteps: Int, loop: Int, left: Float, stepPx: Float, width: Float): IntProgression {
+    val start = -(fromSteps % loop)
+    var first = start
+    var last = minOf(partSteps - 1, start + 4095 * loop)
+    if (stepPx > 0f && left.isFinite() && width.isFinite()) {
+        // Only the passes on screen (phase 32, REVIEW: a long loop zoomed in walked them all), one
+        // spare pass on each side for the rounding.
+        val skip = floor((-left / stepPx - start) / loop.toDouble()).toLong() - 1
+        val upTo = floor(((width - left) / stepPx - start) / loop.toDouble()).toLong() + 1
+        if (skip > 0) first = (start + minOf(skip, Int.MAX_VALUE.toLong() / loop) * loop).toInt().coerceAtMost(partSteps)
+        last = minOf(partSteps.toLong() - 1, start + upTo.coerceAtLeast(-1) * loop).toInt()
+    }
+    return IntProgression.fromClosedRange(first, maxOf(last, first - 1), loop)
 }
 
 /**

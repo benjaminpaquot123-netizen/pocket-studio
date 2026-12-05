@@ -747,8 +747,8 @@ Relecture neuve : 0 grave, 3 moyens, 8 mineurs. Aucun changement du moteur ni du
 - Corrigé : les pads live du morceau se calculent sur le projet tel qu'il est après le chargement des sons ; la boucle de la Ligne du temps s'arrête en la quittant ; aperçus des clips simplifiés en zoom arrière (plus de milliers de dessins par image) ; « ouvrir dans l'éditeur » pendant la lecture n'ajoute plus d'étape d'annulation ; la carte des familles s'ouvre sur un style en préparation.
 - Restant : un Annuler juste après le remplissage des pads live peut redemander leur calcul au prochain chargement (sans perte) ; état écrit pendant la composition (`mixerVisit`, onglet vu) ; piste de travail non suivie dans Synthé ; `stepsPerBar` figé dans le suivi et animations de zoom superposées (corrigés en phase 32) ; boucle non recalée après coupe/insertion/déplacement d'une partie ; vue Notes forcée une fois après restauration ; halo du potard qui peut revenir ; tests manquants : `fillLivePads`, recalage de la boucle, grille Live sans défilement.
 - Tri L09 (2026-12-04, lu dans le code ; lot proposé « MINEURS-31-32 », zones Live, Ligne du temps, Projets) :
-  - Annuler après le remplissage des pads live : à un lot (MINEURS-31-32) ; sans perte, `fillLivePads` relancé par `livePadsPending` (`RhythmViewModel.kt:7916`).
-  - `mixerVisit` écrit pendant la composition : encore là (`AppRoot.kt:2941-2945`, incrément dans le corps composable) : à un lot (MINEURS-31-32).
+  - Annuler après le remplissage des pads live : fait, lot RESTES-C (b7d4efec : le remplissage passe dans toutes les étapes d'annulation ; test `RestesCFillLivePadsTest`, qui couvre aussi `fillLivePads`).
+  - `mixerVisit` écrit pendant la composition : fait, lot RESTES-C (f989123d : `rememberMixerVisit`, compté dans un effet).
   - piste de travail non suivie dans Synthé, boucle non recalée après coupe/insertion/déplacement, vue Notes forcée après restauration, halo du potard : non relus en détail ici, à un lot (MINEURS-31-32), rejeu d'abord.
   - `stepsPerBar` figé et zooms superposés : fait en phase 32 (voir ce fichier ; sha non trouvable, clone court).
   - tests manquants (`fillLivePads` appelé seulement par `human/HumanTester.kt`, recalage de la boucle, grille Live sans défilement) : à un lot de tests (MINEURS-31-32).
@@ -758,12 +758,12 @@ Relecture neuve : 0 grave, 3 moyens, 7 mineurs. Pas de changement du moteur.
 - Corrigé : un projet avec une prise Live en cours n'est jamais supprimé sans corbeille ; si la sauvegarde échoue avant la suppression du projet ouvert, il reste en place ; barres du téléphone comptées (pads plein écran par-dessus le Live ne les font plus réapparaître).
 - Restant : un projet vide seulement renommé part sans corbeille ; tests de `isUntouched` légers ; deux sondages d'état quand les pads plein écran s'ouvrent depuis le Live ; `PadClock` sans test dédié ; toucher un pad vide en plein écran relâche les effets ; `drawPreview` reparcourt les boucles depuis 0 ; état de la vue écrit pendant la composition.
 - Tri L09 (2026-12-04, lu dans le code) :
-  - projet vide seulement renommé sans corbeille : encore là (`ProjectCatalog.kt:434` compare sans le nom) : à un lot (MINEURS-31-32), décision d'abord (voulu ou non).
-  - tests de `isUntouched` légers : encore là (`ProjectCatalogTest.kt:176-182`, quatre vérifications) : à un lot de tests (MINEURS-31-32).
-  - `PadClock` sans test dédié : encore là (aucune mention sous `app/src/test`) : à un lot de tests (MINEURS-31-32).
-  - `drawPreview` : en partie fait (`TimelineScreen.kt:1624-1629` part de `-(fromSteps % loop)` et saute les boucles hors écran) ; la boucle parcourt encore chaque passage (garde 4096) : à un lot (MINEURS-31-32).
+  - projet vide seulement renommé sans corbeille : fait, lot RESTES-C (c77724b8 : un nom tapé compte comme une modification ; décision du chef). Reste hors lot : `blankBeforeTheNewKick` (`ProjectsViewModel.kt`) compare encore sans le nom, pour les vieux projets vides.
+  - tests de `isUntouched` légers : fait, lot RESTES-C (b8de6206 : `aBlankProjectTheUserRenamedIsTouched`).
+  - `PadClock` sans test dédié : fait, lot RESTES-C (c66f0322 : `PadClockTest`).
+  - `drawPreview` : fait, lot RESTES-C (a3953644 : `previewPasses` ne donne que les passages à l'écran).
   - deux sondages à l'ouverture des pads plein écran, pad vide qui relâche les effets : non relus en détail ici, à un lot (MINEURS-31-32), rejeu d'abord.
-  - état de la vue écrit pendant la composition : même cas que `mixerVisit` (phase 31) : à un lot (MINEURS-31-32).
+  - état de la vue écrit pendant la composition : fait avec `mixerVisit`, lot RESTES-C (f989123d).
 
 ## Phase 33 (relecture neuve, complète)
 Relecture neuve de toute la phase (« Finir son morceau » + son mesuré et honnête) : 1 grave, 8 moyens, 22 mineurs. Le cœur DSP est propre (aucune allocation, verrou, journal ni JNI dans `process()` ; tout préalloué dans `prepare()` ; paramètres qui glissent) ; les chiffres tiennent (cible −8 à l'export : −8,04 LUFS, TP −1,16 dBTP ; en direct −8,99 après 60 s ; repliement ≤ −70 dB ; 44,1 kHz / 16 bits : TP −1,10). Les problèmes étaient aux coutures entre les quatre chantiers.

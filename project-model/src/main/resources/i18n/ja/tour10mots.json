@@ -14,6 +14,7 @@
   "Morceau sauvegardé : %s": "曲を保存しました：%s",
   "Importer un morceau (.zip)": "曲を読み込む（.zip）",
   "Nom du morceau": "曲名",
+  "Nom du morceau : %s": "曲名：%s",
   "Le morceau de la corbeille et ses sons seront effacés pour de bon. Impossible de revenir en arrière.": "ゴミ箱の曲とその音は完全に消去されます。元には戻せません。",
   "Les %d morceaux de la corbeille et leurs sons seront effacés pour de bon. Impossible de revenir en arrière.": "ゴミ箱の %d 曲とその音は完全に消去されます。元には戻せません。",
   "Aucun morceau pour l'instant": "まだ曲がありません",

@@ -337,7 +337,10 @@ class GuideFacts private constructor(val project: Project, val song: GuideSong) 
         predicates["returns"] = (0 until Buses.COUNT).all { i -> b.getOrNull(i)?.let { it.getOrElse(Buses.LOW_CUT) { 0f } > 0.01f && it.getOrElse(Buses.HIGH_CUT) { 1f } < 0.99f } == true }
         val bassStrips = (playing(GuideRoles.BASS) + playing(GuideRoles.SUB) + playing(GuideRoles.BASS2)).map { it.channel }.toSet()
         val bus = p.mixer.musicBus
-        predicates["sidechain"] = (p.mixer.sidechainKey >= 0 && bus != null && (bus.depth > 0.05f || bus.lowDepth > 0.05f) && bus.members.any { it in bassStrips }) ||
+        // L33 KICK-CORRIGE-3: a new project's automatic duck (Project.withNewKick: 0.3 / 1.0 / 0.7), left untouched,
+        // is not the learner's sidechain.
+        val automatic = bus != null && abs(bus.depth - 0.3f) < 0.001f && abs(bus.lowDepth - 1f) < 0.001f && abs(bus.release - 0.7f) < 0.001f
+        predicates["sidechain"] = (p.mixer.sidechainKey >= 0 && bus != null && !automatic && (bus.depth > 0.05f || bus.lowDepth > 0.05f) && bus.members.any { it in bassStrips }) ||
             bassStrips.any { ch -> p.mixer.channels.getOrNull(ch)?.inserts?.any { it.effect == EffectType.PUMP && !it.bypass } == true }
 
         // The arrangement.

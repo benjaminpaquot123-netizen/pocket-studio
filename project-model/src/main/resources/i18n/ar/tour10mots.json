@@ -14,6 +14,7 @@
   "Morceau sauvegardé : %s": "تم حفظ الأغنية: %s",
   "Importer un morceau (.zip)": "استيراد أغنية (‎.zip)",
   "Nom du morceau": "اسم الأغنية",
+  "Nom du morceau : %s": "اسم المقطوعة: %s",
   "Le morceau de la corbeille et ses sons seront effacés pour de bon. Impossible de revenir en arrière.": "ستُمحى الأغنية الموجودة في السلة وأصواتها نهائيًا. لا يمكن التراجع عن هذا.",
   "Les %d morceaux de la corbeille et leurs sons seront effacés pour de bon. Impossible de revenir en arrière.": "ستُمحى الأغاني الموجودة في السلة (%d) وأصواتها نهائيًا. لا يمكن التراجع عن هذا.",
   "Aucun morceau pour l'instant": "لا أغاني بعد",

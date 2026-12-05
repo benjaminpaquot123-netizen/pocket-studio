@@ -98,8 +98,9 @@ class Tour8ShareListenAndPartsTest : HumanTester("t8-share") {
         val song = project()!!.song
         val distinct = song.map { it.scene }.distinct().size
         assertTrue("the song plays a part twice: ${song.map { it.scene }}", distinct < song.size)
-        val said = trCount(distinct, "1 partie", "%d parties")
-        val wrong = trCount(song.size, "1 partie", "%d parties")
+        // Trap N3 (RESTES-A): a song that plays a part again says its rows as passages, and its distinct parts beside them.
+        val said = trCount(distinct, "1 partie différente", "%d parties différentes")
+        val wrong = trCount(song.size, "1 partie différente", "%d parties différentes")
         val lines = screenLines()
         assertTrue("$lang $device $font %: « $said » not said (${song.size} rows, $distinct parts)\n" + lines.joinToString("\n"), lines.any { said in it })
         assertTrue("$lang $device $font %: « $wrong » said, a part counted twice\n" + lines.joinToString("\n"), lines.none { wrong in it })

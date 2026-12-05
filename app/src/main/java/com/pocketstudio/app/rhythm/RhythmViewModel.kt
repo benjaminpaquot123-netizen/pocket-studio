@@ -155,6 +155,7 @@ import com.pocketstudio.model.songIndexAcross
 import com.pocketstudio.model.songNextIndexLooped
 import com.pocketstudio.model.splitSongPart
 import com.pocketstudio.model.renameScene
+import com.pocketstudio.model.removeEmptyScene
 import com.pocketstudio.model.moveScene
 import com.pocketstudio.model.SceneMove
 import com.pocketstudio.model.insertSongPart
@@ -3513,6 +3514,37 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     fun renameScene(index: Int, label: String) {
         if (index !in project.value.allScenes.indices) return
         session.edit { it.renameScene(index, label) }
+    }
+
+    /** REV-73: whether scene [index] can be taken out (empty, not the only one, nothing names it). */
+    fun canRemoveScene(index: Int): Boolean =
+        project.value.removeEmptyScene(index) != null && project.value.remix.cells.none { it.scene == index }
+
+    /**
+     * REV-73: empty scene [index] taken out, the scenes after it closing up (one undo step). What plays goes
+     * on: the scene heard, the one waiting and the song parts follow their scene's new place.
+     */
+    fun removeEmptyScene(index: Int) {
+        if (!canRemoveScene(index)) return
+        val liveTake = _take.value.let { it.running || it is com.pocketstudio.app.live.TakeUi.Writing }
+        if (_recording.value || _audioRecording.value != null || _takeSaving.value || liveTake) {
+            _notice.value = tr("Arrête d'abord l'enregistrement pour déplacer une partie.")
+            return
+        }
+        val map = { s: Int -> if (s > index) s - 1 else s }
+        val heard = sceneHeard()?.let(map)
+        followSceneMove(map)
+        // A Remix passage goes with its scene (REV-216, as for moveScene).
+        session.edit { p ->
+            val next = p.removeEmptyScene(index) ?: return@edit p
+            next.copy(remix = next.remix.copy(cells = p.remix.cells.map { it.copy(scene = map(it.scene)) }.sortedBy { it.scene }))
+        }
+        if (heard != null && _sessionUi.value.songIndex >= 0) {
+            syncEngine()
+            stageSongPart()
+        } else {
+            followPlaybackAfterHistory(heard)
+        }
     }
 
     /**
@@ -7955,8 +7987,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      * A song the assistant made ([Project.livePadsPending]): each track's loop of the scene where it
      * plays fullest, the riser's impact and the whole scene go onto the free live pads
      * ([com.pocketstudio.model.LivePadPlan]), rendered offline from the song as written, one by one
-     * on a private engine (as « Rééchantillonner » records the song). One quiet step at the end (an
-     * « Annuler » of the user's own edits never meets it); pads already set stay. Interrupted (the
+     * on a private engine (as « Rééchantillonner » records the song). One quiet change at the end, put in every
+     * undo and redo step (an « Annuler » never meets it nor takes the pads off); pads already set stay. Interrupted (the
      * project closed), it starts over next time; failed, the pads stay empty and it is not tried again.
      */
     private fun fillLivePads() {
@@ -8007,7 +8039,9 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             } catch (e: OutOfMemoryError) {
                 AppLog.add("Pads live du morceau : mémoire insuffisante")
             }
-            session.editQuietly { q ->
+            // In every undo and redo step too: an « Annuler » of an edit made while they were rendered keeps
+            // the pads (else they came off, and were rendered again at the next opening).
+            session.editEverywhere { q ->
                 var live = q.live
                 var next = 0
                 for (clip in made) {

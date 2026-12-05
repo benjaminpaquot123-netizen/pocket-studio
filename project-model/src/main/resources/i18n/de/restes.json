@@ -59,5 +59,10 @@
   "Projets retrouvés dans la sauvegarde du téléphone : %d. Leurs sons n'y étaient pas : choisis-les à nouveau sur les pads et les pistes.": "Projekte aus der Sicherung des Handys wiederhergestellt: %d. Ihre Sounds waren nicht dabei: Wähle sie auf den Pads und Spuren neu aus.",
   "Sans style": "Ohne Stil",
   "Style du morceau vide : %s ▾": "Stil des leeren Songs: %s ▾",
-  "Toutes les parties, sans les longues reprises : un titre d'environ 3 minutes.": "Alle Teile, ohne die langen Wiederholungen: ein Titel von etwa 3 Minuten."
+  "Toutes les parties, sans les longues reprises : un titre d'environ 3 minutes.": "Alle Teile, ohne die langen Wiederholungen: ein Titel von etwa 3 Minuten.",
+  "1 passage": "1 Durchgang",
+  "%d passages": "%d Durchgänge",
+  "1 partie différente": "1 verschiedener Teil",
+  "%d parties différentes": "%d verschiedene Teile",
+  "« Partager » renomme « %s » en « %s ».": "„Teilen“ benennt „%s“ in „%s“ um."
 }

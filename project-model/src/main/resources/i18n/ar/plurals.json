@@ -166,5 +166,11 @@
   "Créer le fichier de %d mesures|many": "إنشاء ملف من %d مازورة",
   "%d autres|two": "اثنان آخران",
   "%d autres|few": "%d أخرى",
-  "%d autres|many": "%d آخر"
+  "%d autres|many": "%d آخر",
+  "%d passages|two": "مقطعان",
+  "%d passages|few": "%d مقاطع",
+  "%d passages|many": "%d مقطعًا",
+  "%d parties différentes|two": "جزءان مختلفان",
+  "%d parties différentes|few": "%d أجزاء مختلفة",
+  "%d parties différentes|many": "%d جزءًا مختلفًا"
 }

@@ -1842,3 +1842,4 @@
 - 2026-12-05 : coût de BENTEST-V19 8,20 $ (relecture de tous les scénarios, banc 5 styles) : au-dessus de 2 $, lot unique avant la v19, pas de changement de taille. Constat basse sous −14 dB (dnb, techno) noté pour un lot de son après la v19 (moins de 6 défauts, ne retarde pas la v19). Retour arrière : lot de son avant la v19 si Benjamin le demande.
 - 2026-12-05 : FIX-CV19 ouvert avec 2 défauts (moins de 6) : petit lot accepté parce que la SUSPECT de la feuille Partager peut être un vrai défaut visible et doit être tranchée avant la v19. Retour arrière : aucun.
 - 2026-12-05 : coût de FIX-CV19 4,87 $ pour 2 défauts : au-dessus de 2 $, lot de déblocage ; les petits lots de déblocage restent permis seulement avant une version. Retour arrière : aucun.
+- 2026-12-05 : FIX-CV19B coûte 7,14 $ (> 2 $) pour un test instable préexistant ; la prochaine fois, chercher le test dans les CI rouges de l'intégration avant d'ouvrir un lot. Retour arrière : aucun.

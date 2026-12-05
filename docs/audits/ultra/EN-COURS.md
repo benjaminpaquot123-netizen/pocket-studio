@@ -177,3 +177,4 @@
 - 7 h 1a : paquet bv19 entré (CI 1021 verte, aucun chevauchement).
 - 7 h 4a : CI 1023 de cv19 rouge sur un seul test tablette ancien (ScenariosVraisEcransTabletteTest, hors fichiers du lot) : cv19 reconstruit sur l'intégration (5a6c755b7), une relance.
 - 8 h 0a : CI 1026 de cv19 rouge, même test (variante téléphone), vert sur ccr seul : lot FIX-CV19B ouvert (session_014RxrDKP4ALdrzmRPWySbBp, branche eq/fix-cv19b).
+- 8 h 4a : FIX-CV19B bloqué (7,14 $) : pas cv19, test instable déjà rouge sur l'intégration seule (CI 993, 1014 : « autre projet » invisible sur fenêtre haute, vert en local) ; détail eq/fix-cv19b 81363f86. Une relance des jobs rouges de CI 1026. Fable proposé à Benjamin pour ce test instable.

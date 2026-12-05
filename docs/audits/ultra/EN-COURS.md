@@ -182,3 +182,5 @@
 - 9 h 3a : Benjamin « Compile » : v19 compilée en local depuis l'intégration (91e7309fd, avec bv19, sans cv19 dont la CI tourne : il manque seulement la feuille Partager en Pro à 130 % et les captures).
 - 9 h 5a : v19 envoyée à Benjamin (check-apk OK, versionCode 19).
 - 10 h 1a : paquet cv19 entré (CI 1027 verte, aucun chevauchement).
+
+- 2026-12-05 10 h 4x : lot MENUS-V19 ouvert (accueil BenStudio Test refait, eq/menus-v19), puis recompilation v19 (versionCode 19 gardé : même numéro se réinstalle par-dessus).

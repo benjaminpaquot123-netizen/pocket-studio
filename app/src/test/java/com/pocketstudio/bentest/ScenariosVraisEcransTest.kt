@@ -323,6 +323,7 @@ open class ScenariosVraisEcransTest {
         }
         val drawn = java.util.concurrent.atomic.AtomicBoolean(false)
         val main = Thread.currentThread()
+        val name = com.pocketstudio.app.projects.NewProjectName.suggested
         val reading = "(list being read)"
         androidx.compose.runtime.Composer.setTracer(object : androidx.compose.runtime.CompositionTracer {
             override fun isTraceInProgress() = opening.get() && !drawn.get()
@@ -342,6 +343,7 @@ open class ScenariosVraisEcransTest {
             jouer(v, "quitter_en_jouant", courtMs = 500)
         } finally {
             androidx.compose.runtime.Composer.setTracer(null)
+            if (com.pocketstudio.app.projects.NewProjectName.suggested == reading) com.pocketstudio.app.projects.NewProjectName.suggested = name
             watch.dispose()
             go.complete(Unit)
             println("FABLE-INSTABLES replay: window drawn while the list was held = ${drawn.get()}, list told to Compose from thread = ${teller.get()} (test thread = ${main.name})")

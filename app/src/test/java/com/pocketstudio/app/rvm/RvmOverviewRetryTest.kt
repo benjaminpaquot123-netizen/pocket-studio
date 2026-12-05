@@ -45,7 +45,8 @@ class RvmOverviewRetryTest {
          */
         @Volatile var failedReadEndsFirst = false
         @Volatile private var loads = 0
-        private var landed = false
+        var landed = false
+            private set
         override fun post(target: Long, type: Int, value: Float, a: Int, b: Int) {
             if (!failedReadEndsFirst || landed || loads == 0 || Looper.myLooper() != Looper.getMainLooper()) return
             // The load is sending the remix, between its two asks: the worker fails its read...
@@ -131,5 +132,6 @@ class RvmOverviewRetryTest {
     fun theWaveformsStayAwayWhenTheFailedReadEndsBeforeTheLoadAsksAgain() {
         sink.failedReadEndsFirst = true
         theWaveformsComeBackOnTheNextTryAfterOneFailedRead()
+        assertTrue("the failed read never ended before the load asked again: nothing was replayed", sink.landed)
     }
 }

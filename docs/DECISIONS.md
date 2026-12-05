@@ -1843,3 +1843,4 @@
 - 2026-12-05 : FIX-CV19 ouvert avec 2 défauts (moins de 6) : petit lot accepté parce que la SUSPECT de la feuille Partager peut être un vrai défaut visible et doit être tranchée avant la v19. Retour arrière : aucun.
 - 2026-12-05 : coût de FIX-CV19 4,87 $ pour 2 défauts : au-dessus de 2 $, lot de déblocage ; les petits lots de déblocage restent permis seulement avant une version. Retour arrière : aucun.
 - 2026-12-05 : FIX-CV19B coûte 7,14 $ (> 2 $) pour un test instable préexistant ; la prochaine fois, chercher le test dans les CI rouges de l'intégration avant d'ouvrir un lot. Retour arrière : aucun.
+- 2026-12-05 : le chef déclare lui-même les 8 sauts voulus de GuideCheckBusyScreenshotTest dans scripts/ci/shards.py (une ligne, c5cd68464) au lieu d'ouvrir un lot : correction mécanique d'une ligne, un lot coûterait plus de 5 $. Retour arrière : retirer la ligne.

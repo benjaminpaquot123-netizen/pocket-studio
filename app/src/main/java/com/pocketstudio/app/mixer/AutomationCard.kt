@@ -418,8 +418,9 @@ fun AutomationCard(
     val spotIndex = if (ui.focusLane >= 0) -1 else spot?.let { s -> ui.lanes.indexOfFirst { it.target == s.lane.target } } ?: -1
     val shown = if (spotIndex >= 0) ui.copy(focusLane = spotIndex) else ui
     NeonCard(accent = Neon.Amber, modifier = modifier.testTag("automation")) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            SectionLabel(tr("Courbes"), Modifier.weight(1f), color = Neon.Amber, help = Glossary.AUTOMATION)
+        // REV-249: at 200 % in German « Aufnehmen » left « KURVEN » 27 dp; the record chip then goes under the title.
+        FlowRow(itemVerticalAlignment = Alignment.CenterVertically) {
+            SectionLabel(tr("Courbes"), Modifier.weight(1f).widthIn(min = 120.dp), color = Neon.Amber, help = Glossary.AUTOMATION)
             FilterChip(
                 selected = ui.recording, onClick = actions.toggleRecord,
                 label = { Text(tr("Enregistrer")) },

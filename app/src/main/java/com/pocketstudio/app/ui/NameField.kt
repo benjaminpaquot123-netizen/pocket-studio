@@ -5,6 +5,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -40,6 +41,9 @@ fun NameField(
     if (field.text != name) field = TextFieldValue(name, TextRange(name.length))
     // The focus just came (a touch on the field): the touch's own cursor does not undo the selection.
     var focusing by remember { mutableStateOf(false) }
+    // REV-230 m5: only the touch's own cursor, right with the focus, is swallowed; a focus without a touch (keyboard,
+    // TalkBack) forgets it soon, so the user's first cursor move is kept.
+    FocusSettles(focusing) { focusing = false }
     var full by remember { mutableStateOf(false) }
     OutlinedTextField(
         value = field,
@@ -99,6 +103,9 @@ fun SelectAllTextField(
     if (field.text != value) field = TextFieldValue(value, TextRange(value.length))
     // The focus just came (a touch on the field): the touch's own cursor does not undo the selection.
     var focusing by remember { mutableStateOf(false) }
+    // REV-230 m5: only the touch's own cursor, right with the focus, is swallowed; a focus without a touch (keyboard,
+    // TalkBack) forgets it soon, so the user's first cursor move is kept.
+    FocusSettles(focusing) { focusing = false }
     OutlinedTextField(
         value = field,
         onValueChange = { v ->
@@ -138,3 +145,15 @@ private fun clearButton(text: String, clear: () -> Unit): (@Composable () -> Uni
         }
     })
 
+/** How long after a focus the touch's own cursor may still come (it comes in the same frames). */
+private const val TOUCH_CURSOR_MS = 300L
+
+@Composable
+private fun FocusSettles(focusing: Boolean, settle: () -> Unit) {
+    LaunchedEffect(focusing) {
+        if (focusing) {
+            kotlinx.coroutines.delay(TOUCH_CURSOR_MS)
+            settle()
+        }
+    }
+}

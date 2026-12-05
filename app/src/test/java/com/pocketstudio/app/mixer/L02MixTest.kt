@@ -81,4 +81,18 @@ class L02MixTest {
         compose.waitForIdle()
         assertEquals(1, compose.onAllNodesWithTag("strip_sheet").fetchSemanticsNodes().size)
     }
+
+    /** CMA-72: « Dans le Mix, je trouve la tranche du pad (Caisse, Clap) et son envoi de réverb » from the drums' strip. */
+    @Test
+    fun cma72_theDrumsStripLeadsToEachPadAndItsReverbSend() {
+        console()
+        compose.onNodeWithTag("strip_more_0").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("strip_pads_0").performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("pad_fx_1").performClick()
+        compose.waitForIdle()
+        val ch = Mixer.padChannel(1)
+        compose.onNodeWithTag("send_${ch}_0").performScrollTo().assertIsDisplayed()
+    }
 }

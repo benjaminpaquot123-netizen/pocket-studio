@@ -137,7 +137,10 @@ void testSameSound() {
                 worst = std::max(worst, static_cast<double>(std::fabs(aR[static_cast<size_t>(i)] - bR[static_cast<size_t>(i)])));
                 finite = finite && std::isfinite(aL[static_cast<size_t>(i)]) && std::isfinite(aR[static_cast<size_t>(i)]);
             }
-            std::printf("  shift %.4f feedback %.1f: largest difference %.2e\n", shift, fb, worst);
+            double moved = 0.0;
+            for (int i = 0; i < frames; ++i) moved = std::max(moved, static_cast<double>(std::fabs(aL[static_cast<size_t>(i)] - inL[static_cast<size_t>(i)])));
+            std::printf("  shift %.4f feedback %.1f: largest difference %.2e (changed the input by up to %.2f)\n", shift, fb, worst, moved);
+            CHECK(moved > 0.05);
             CHECK(finite);
             CHECK(worst < 2e-5);  // -94 dB: the same sound
         }
@@ -156,9 +159,9 @@ void testCost() {
     ps::FreqShifter fx;
     fx.prepare(static_cast<float>(kRate));
     fx.setParam(0, 0.7f);
-    fx.setParam(1, 0.5f);
+    fx.setParam(1, 0.0f);  // the effect's default: no feedback (with it, the loop is serial anyway)
     RefShifter ref;
-    ref.p = {0.7f, 0.5f, 0.5f, 0.0f};
+    ref.p = {0.7f, 0.0f, 0.5f, 0.0f};
     using Clock = std::chrono::steady_clock;
     double bestNew = 1e9, bestRef = 1e9;
     for (int round = 0; round < 5; ++round) {

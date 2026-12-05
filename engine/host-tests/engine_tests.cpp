@@ -416,6 +416,72 @@ void testRoundTripMeter() {
     CHECK(dead.inputFrames == 0);
 }
 
+// REV-5: the latency analysis ran a brute-force correlation (~100 ms on a phone). It is now
+// fast (FFT) and finds the same lag and confidence as the plain sum it replaces.
+void testRoundTripAnalysisIsFast() {
+    ps::RoundTripMeter meter;
+    meter.prepare(kRate);
+    meter.start();
+    const int delay = 777;
+    const int block = 192;
+    std::vector<float> out(static_cast<size_t>(block) * kChannels);
+    std::vector<float> spoken;  // everything the speaker played, mono
+    std::vector<float> in(static_cast<size_t>(block));
+    std::mt19937 rng(7);
+    std::normal_distribution<float> dist(0.0f, 0.004f);
+    int guard = 0;
+    while (meter.state() == ps::RoundTripMeter::State::Running && ++guard < 100000) {
+        const size_t from = spoken.size();
+        for (int i = 0; i < block; ++i) {
+            const long k = static_cast<long>(from) + i - delay;
+            in[static_cast<size_t>(i)] = (k >= 0 ? 0.1f * spoken[static_cast<size_t>(k)] : 0.0f) + dist(rng);
+        }
+        meter.process(in.data(), block, 1, out.data(), block, kChannels);
+        for (int i = 0; i < block; ++i) spoken.push_back(out[static_cast<size_t>(i) * kChannels]);
+    }
+    CHECK(meter.state() == ps::RoundTripMeter::State::Done);
+    double best = 1e9;
+    ps::RoundTripMeter::Result r;
+    for (int run = 0; run < 3; ++run) {
+        const auto t0 = std::chrono::steady_clock::now();
+        r = meter.analyze();
+        const double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
+        best = std::min(best, ms);
+    }
+    // The plain sum, timed on this machine: the analysis must be several times faster (a ratio,
+    // so a slow CI machine never fails it) and find the same lag.
+    const auto& burst = meter.burst();
+    const int start = meter.burstStartFrame();
+    const int last = meter.recordLength() - static_cast<int>(burst.size());
+    double plainMs = 1e9;
+    int plainLag = 0;
+    for (int run = 0; run < 2; ++run) {
+        const auto t0 = std::chrono::steady_clock::now();
+        double bestSum = 0.0;
+        for (int lag = start; lag < last; ++lag) {
+            double sum = 0.0;
+            for (size_t i = 0; i < burst.size(); ++i) {
+                const long k = static_cast<long>(lag) + static_cast<long>(i) - start - delay;
+                const double heard = k >= 0 && k < static_cast<long>(burst.size()) ? 0.1 * burst[static_cast<size_t>(k)] : 0.0;
+                sum += heard * burst[i];
+            }
+            if (std::fabs(sum) > bestSum) { bestSum = std::fabs(sum); plainLag = lag - start; }
+        }
+        plainMs = std::min(plainMs, std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count());
+    }
+    std::printf("  round-trip analysis: %.2f ms (plain sum %.2f ms), lag %d, confidence %.1f\n", best, plainMs, r.latencyFrames, r.confidence);
+    CHECK(r.valid);
+    CHECK(r.latencyFrames == delay);
+    CHECK(plainLag == delay);
+    CHECK(r.confidence > 20.0);
+#if defined(__SANITIZE_ADDRESS__)
+    // Under AddressSanitizer every memory access is instrumented, which flattens the speed ratio:
+    // the speed claim is checked by the plain host-tests job, correctness above still runs here.
+#else
+    CHECK(best * 3.0 < plainMs);
+#endif
+}
+
 // Full path through Engine::process: speaker -> simulated room (delay + noise) -> microphone.
 void testLatencyTestThroughEngine() {
     constexpr int kDelay = 777;
@@ -8261,6 +8327,7 @@ int main(int argc, char** argv) {
         {"settings_survive_prepare", testSettingsSurvivePrepare},
         {"reference_render", testReferenceRender},
         {"round_trip_meter", testRoundTripMeter},
+        {"round_trip_analysis_fast", testRoundTripAnalysisIsFast},
         {"latency_test_through_engine", testLatencyTestThroughEngine},
         {"sequencer_timing", testSequencerTiming},
         {"sequencer_swing", testSequencerSwing},

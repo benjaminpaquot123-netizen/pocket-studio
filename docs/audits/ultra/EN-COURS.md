@@ -155,3 +155,4 @@
 - 0 h 4e : FIX-L34 fini 8c3af846 (6,77 $, archivé). Paquet l34 refait dessus avec l'intégration (569ffe7a0), CI lancée. Au travail : T14-TUTO-4, FIX-T14C. Place libre : 1.
 - 1 h 5a : paquet rc entré (CI 1004 verte, 782a92b20). CI 1005 (l35) rouge sur RvmOverviewRetryTest seul, test que l35 ne touche pas, vert dans les CI 1002 et 1004 : un seul rejeu des jobs rouges (instable à suivre s'il revient).
 - 1 h 5b : FIX-T14C fini 038ccde7 (2,30 $, archivé) : 3 rouges de t14c verts et un test de garde. Paquet t14c refait dessus avec l'intégration (bca26e4cb), CI lancée. Au travail : T14-TUTO-4 seul (sa base t14c devra prendre fix-t14c).
+- 2 h 5c : paquet rb entré (CI 1006 verte, sans fichier commun avec rc).

@@ -189,9 +189,7 @@
   "drums": [
    {
     "role": "kick",
-    "layers": [
-     "kit:kick"
-    ],
+    "layers": ["kit:kick"],
     "pattern": "X.........X.....X.x.......X.....",
     "source": "liquid_dnb",
     "tip_fr": "Le « two-step » (un coup sur le 1, un autre juste après le 3), avec un petit coup en plus au début de la deuxième mesure pour faire rouler."
@@ -526,9 +524,7 @@
   "drums": [
    {
     "role": "kick",
-    "layers": [
-     "kit:kick"
-    ],
+    "layers": ["kit:kick"],
     "pattern": "X.X.......Xx....X.X.......X.....",
     "source": "jungle",
     "tip_fr": "Les grosses caisses de l'« Amen » : un solo de batterie de quelques secondes sur un disque de 1969, découpé et accéléré dans des milliers de morceaux. Deux coups rapprochés au début, deux autres après le 3."
@@ -1389,9 +1385,7 @@
   "drums": [
    {
     "role": "kick",
-    "layers": [
-     "kit:kick"
-    ],
+    "layers": ["kit:kick"],
     "pattern": "X...X...X...X...",
     "source": "pop",
     "tip_fr": "Grosse caisse sur chaque temps au refrain, comme la pop disco ; au couplet, seulement sur le 1 et le 3, avec un petit coup juste avant le 3 pour faire rebondir.",

@@ -15,7 +15,7 @@ il faut la refaire. » Seul le bloc `dnb` de `scripts/packs/recipes/bass.json` e
 ## Correction (M1)
 
 - Ambiance par défaut : joyeuse ; progression I–V–vi–IV en fa majeur (la classique, positive).
-- Accords : triades jouées par « Nappe chaude » (une note par touche), plus la nappe du pack.
+- Accords : triades jouées par « Nappe chaude » (une note par touche) ; la nappe du pack est retirée.
 - Lead : « Pluck » (doux), un riff sur les notes des accords, au lieu du « Supersaw ».
 - Test `DnbMelodyMusicalTest` (rouge `0ed7b777`, vert `ac1be974`) : instrument d'accords à une note,
   lead dans la gamme, aucun demi-ton ni triton dans les accords, frottement du lead ≤ 5 %, ambiance

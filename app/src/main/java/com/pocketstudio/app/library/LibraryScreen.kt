@@ -25,6 +25,8 @@ import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.CloudDownload
+import com.pocketstudio.ui.LinkRow
+import androidx.compose.material.icons.filled.LibraryMusic
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -483,19 +485,28 @@ private fun PackList(ui: LibraryUi, actions: LibraryActions, show: (String) -> U
                             outdated && packs.queue == null -> OutlinedButton(onClick = { actions.download(entry.id) }, modifier = Modifier.testTag("library_update_${entry.id}")) {
                                 Text(tr("Mettre à jour"))
                             }
-                            installed -> Row {
-                                // Audit ultra round 1, n° 12: a pack downloaded was nowhere to be found (« Supprimer » only).
-                                TextButton(onClick = { show(entry.name) }, modifier = Modifier.testTag("library_show_${entry.id}")) { Text(tr("Voir ses sons")) }
-                                TextButton(onClick = { deleting = entry.id }, modifier = Modifier.testTag("library_delete_${entry.id}")) {
-                                    Text(tr("Supprimer"), color = Neon.RedText)
-                                }
+                            installed -> TextButton(onClick = { deleting = entry.id }, modifier = Modifier.testTag("library_delete_${entry.id}")) {
+                                Text(tr("Supprimer"), color = Neon.RedText)
                             }
                             else -> OutlinedButton(onClick = { actions.download(entry.id) }, modifier = Modifier.testTag("library_download_${entry.id}")) {
                                 Text(tr("Télécharger"))
                             }
                         }
                     }
+                    // Audit ultra round 1, n° 12: a pack downloaded was nowhere to be found (« Supprimer » only).
+                    // Tour 10, mo27: what opens its sounds is a link row (rule 12), under the pack's line.
+                    if (installed && progress == null && !(outdated && packs.queue == null)) {
+                        LinkRow(
+                            tr("Voir ses sons"), onClick = { show(entry.name) },
+                            modifier = Modifier.testTag("library_show_${entry.id}"), icon = Icons.Filled.LibraryMusic,
+                        )
+                    }
                 }
+                // Some packs' sounds come out of Stable Audio Open: its licence asks for the mention.
+                Text(
+                    "Powered by Stability AI · Stable Audio Open, " + tr("licence Stability AI Community."),
+                    style = MaterialTheme.typography.labelSmall, color = Neon.TextSecondary, modifier = Modifier.testTag("library_powered"),
+                )
             }
         }
     }

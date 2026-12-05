@@ -637,6 +637,10 @@ private fun BoardActionsBar(ui: StemBoardUi, state: StemBoardView, actions: Stem
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 val padding = PaddingValues(horizontal = 10.dp, vertical = 6.dp)
                 OutlinedButton(onClick = { actions.send(sel, StemDestination.Pad()) }, contentPadding = padding, modifier = Modifier.testTag("board_to_pad")) { Text("→ Pad") }
+                // REV-196 (L23): « → Pad » takes the first free pad; this one lets the user choose it.
+                OutlinedButton(onClick = { actions.send(sel, StemDestination.Pad(ask = true)) }, contentPadding = padding, modifier = Modifier.testTag("board_to_pad_pick")) {
+                    Text("→ " + tr("Choisir le pad"))
+                }
                 OutlinedButton(onClick = { actions.send(sel, StemDestination.Instrument) }, contentPadding = padding, modifier = Modifier.testTag("board_to_instrument")) {
                     Text("→ " + tr("Instrument"))
                 }
@@ -662,7 +666,7 @@ private fun BoardActionsBar(ui: StemBoardUi, state: StemBoardView, actions: Stem
         message?.let { said ->
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(said, style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary, modifier = Modifier.weight(1f).testTag("board_message"))
-                TextButton(onClick = actions::dismissMessage, modifier = Modifier.testTag("board_message_ok")) { Text("OK") }
+                TextButton(onClick = actions::dismissMessage, modifier = Modifier.testTag("board_message_ok")) { Text(tr("OK")) }
             }
         }
     }

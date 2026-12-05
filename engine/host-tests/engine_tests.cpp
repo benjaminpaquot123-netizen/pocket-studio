@@ -27,6 +27,7 @@
 #include "DrumKit.h"
 #include "Effects.h"
 #include "Mixer.h"
+#include "OutputFade.h"
 #include "PlaitsSynth.h"
 #include "PlateReverb.h"
 #include "OfflineRenderer.h"
@@ -413,6 +414,72 @@ void testRoundTripMeter() {
     CHECK(!dead.valid);
     CHECK(dead.failure == ps::RoundTripMeter::Failure::NoInput);
     CHECK(dead.inputFrames == 0);
+}
+
+// REV-5: the latency analysis ran a brute-force correlation (~100 ms on a phone). It is now
+// fast (FFT) and finds the same lag and confidence as the plain sum it replaces.
+void testRoundTripAnalysisIsFast() {
+    ps::RoundTripMeter meter;
+    meter.prepare(kRate);
+    meter.start();
+    const int delay = 777;
+    const int block = 192;
+    std::vector<float> out(static_cast<size_t>(block) * kChannels);
+    std::vector<float> spoken;  // everything the speaker played, mono
+    std::vector<float> in(static_cast<size_t>(block));
+    std::mt19937 rng(7);
+    std::normal_distribution<float> dist(0.0f, 0.004f);
+    int guard = 0;
+    while (meter.state() == ps::RoundTripMeter::State::Running && ++guard < 100000) {
+        const size_t from = spoken.size();
+        for (int i = 0; i < block; ++i) {
+            const long k = static_cast<long>(from) + i - delay;
+            in[static_cast<size_t>(i)] = (k >= 0 ? 0.1f * spoken[static_cast<size_t>(k)] : 0.0f) + dist(rng);
+        }
+        meter.process(in.data(), block, 1, out.data(), block, kChannels);
+        for (int i = 0; i < block; ++i) spoken.push_back(out[static_cast<size_t>(i) * kChannels]);
+    }
+    CHECK(meter.state() == ps::RoundTripMeter::State::Done);
+    double best = 1e9;
+    ps::RoundTripMeter::Result r;
+    for (int run = 0; run < 3; ++run) {
+        const auto t0 = std::chrono::steady_clock::now();
+        r = meter.analyze();
+        const double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
+        best = std::min(best, ms);
+    }
+    // The plain sum, timed on this machine: the analysis must be several times faster (a ratio,
+    // so a slow CI machine never fails it) and find the same lag.
+    const auto& burst = meter.burst();
+    const int start = meter.burstStartFrame();
+    const int last = meter.recordLength() - static_cast<int>(burst.size());
+    double plainMs = 1e9;
+    int plainLag = 0;
+    for (int run = 0; run < 2; ++run) {
+        const auto t0 = std::chrono::steady_clock::now();
+        double bestSum = 0.0;
+        for (int lag = start; lag < last; ++lag) {
+            double sum = 0.0;
+            for (size_t i = 0; i < burst.size(); ++i) {
+                const long k = static_cast<long>(lag) + static_cast<long>(i) - start - delay;
+                const double heard = k >= 0 && k < static_cast<long>(burst.size()) ? 0.1 * burst[static_cast<size_t>(k)] : 0.0;
+                sum += heard * burst[i];
+            }
+            if (std::fabs(sum) > bestSum) { bestSum = std::fabs(sum); plainLag = lag - start; }
+        }
+        plainMs = std::min(plainMs, std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count());
+    }
+    std::printf("  round-trip analysis: %.2f ms (plain sum %.2f ms), lag %d, confidence %.1f\n", best, plainMs, r.latencyFrames, r.confidence);
+    CHECK(r.valid);
+    CHECK(r.latencyFrames == delay);
+    CHECK(plainLag == delay);
+    CHECK(r.confidence > 20.0);
+#if defined(__SANITIZE_ADDRESS__)
+    // Under AddressSanitizer every memory access is instrumented, which flattens the speed ratio:
+    // the speed claim is checked by the plain host-tests job, correctness above still runs here.
+#else
+    CHECK(best * 3.0 < plainMs);
+#endif
 }
 
 // Full path through Engine::process: speaker -> simulated room (delay + noise) -> microphone.
@@ -828,6 +895,39 @@ ps::AcidStep note(int n, bool accent = false, bool slide = false) {
     s.slide = slide;
     s.gate = true;
     return s;
+}
+
+// Report 0.22.1 (28/11): a native crash in Open303's MipMappedWaveTable::generateMipMap, reached from an export's
+// Engine built on its own thread. generateMipMap kept its spectrum and loop indices in function statics, shared by
+// every voice of the process: two exports (or the live engine and an export) built at once scribbled over each other.
+// Acid tracks built on many threads at once must each sound exactly like one built alone.
+void testAcidBuiltOnManyThreadsSoundsTheSame() {
+    auto play = [] {
+        ps::AcidTrack acid;
+        acid.prepare(kRate);
+        acid.setLength(16);
+        for (int s = 0; s < 16; s += 2) acid.setStep(s, note(s % 12, (s & 4) != 0, (s & 8) != 0));
+        return renderAcid(acid, 16);
+    };
+    const auto reference = play();
+    constexpr int kThreads = 8, kRounds = 6;
+    std::atomic<int> mismatches{0}, done{0};
+    std::atomic<bool> go{false};
+    std::vector<std::thread> threads;
+    for (int t = 0; t < kThreads; ++t) {
+        threads.emplace_back([&] {
+            while (!go.load()) std::this_thread::yield();
+            for (int r = 0; r < kRounds; ++r) {
+                if (play() != reference) mismatches.fetch_add(1);
+                done.fetch_add(1);
+            }
+        });
+    }
+    go.store(true);
+    for (auto& th : threads) th.join();
+    std::printf("  %d acid tracks built on %d threads, %d sound different from one built alone\n", done.load(), kThreads, mismatches.load());
+    CHECK(done.load() == kThreads * kRounds);
+    CHECK(mismatches.load() == 0);
 }
 
 void testAcidStepPacking() {
@@ -5868,7 +5968,10 @@ void testDrumPanAndStepPitch() {
         render(engine, 6000 * 4, 256);
         engine.post({ps::CommandType::SetDrumStepDetail, 1.0f, ps::DrumKit::Kick, 0 | (64 << 16)});
         engine.post({ps::CommandType::SetTransport, 1.0f, 0});
-        const auto centre = render(engine, 6000, 256);
+        auto centre = render(engine, 6000, 256);
+        // REV-32: the kick still rings from its last hit, so its pan glides over 2 ms (no jump).
+        constexpr int kPanGlide = 2 * 96;
+        centre.erase(centre.begin(), centre.begin() + size_t(kLate + kPanGlide) * kChannels);
         CHECK(std::fabs(energy(centre, 0) / energy(centre, 1) - 1.0) < 0.01);
         // A new SetDrumHit puts the step back to plain (the pad's own pan again).
         engine.post({ps::CommandType::SetDrumHit, 1.0f, ps::DrumKit::Kick, 0});
@@ -5877,7 +5980,7 @@ void testDrumPanAndStepPitch() {
         engine.post({ps::CommandType::SetTransport, 1.0f, 0});
         auto again = render(engine, 6000, 256);
         // (The centred kick still rings in the limiter's look-ahead until the new hit cuts it.)
-        again.erase(again.begin(), again.begin() + size_t(kLate) * kChannels);
+        again.erase(again.begin(), again.begin() + size_t(kLate + kPanGlide) * kChannels);
         CHECK(energy(again, 1) < energy(again, 0) * 1e-6);
     }
     {
@@ -8177,6 +8280,18 @@ void testCommandBudgetPerCallback() {
 #include "audit4_tests.inc"
 #include "hardtechno_tests.inc"
 #include "speakerkick_tests.inc"
+#include "randrace_tests.inc"
+#include "outputfade_tests.inc"
+#include "buffertuner_tests.inc"
+#include "freekicks_tests.inc"
+#include "craq_tests.inc"
+#include "charge_tests.inc"
+#include "l10_tests.inc"
+#include "l11_tests.inc"
+#include "l12_tests.inc"
+#include "l13_tests.inc"
+#include "l14_tests.inc"
+#include "rev128_tests.inc"
 
 int main(int argc, char** argv) {
     const char* only = nullptr;  // a test's name: run that one alone
@@ -8191,6 +8306,18 @@ int main(int argc, char** argv) {
         PS_AUDIT4_TESTS
         PS_HARDTECHNO_TESTS
         PS_SPEAKERKICK_TESTS
+        PS_RANDRACE_TESTS
+        PS_OUTPUTFADE_TESTS
+        PS_BUFFERTUNER_TESTS
+        PS_FREEKICKS_TESTS
+        PS_CRAQ_TESTS
+        PS_CHARGE_TESTS
+        PS_L10_TESTS
+        PS_L11_TESTS
+        PS_L12_TESTS
+        PS_L13_TESTS
+        PS_L14_TESTS
+        PS_REV128_TESTS
         {"spsc_queue", testSpscQueue},
         {"pad_strips", testPadStrips},
         {"spsc_float_ring", testSpscFloatRing},
@@ -8202,6 +8329,7 @@ int main(int argc, char** argv) {
         {"settings_survive_prepare", testSettingsSurvivePrepare},
         {"reference_render", testReferenceRender},
         {"round_trip_meter", testRoundTripMeter},
+        {"round_trip_analysis_fast", testRoundTripAnalysisIsFast},
         {"latency_test_through_engine", testLatencyTestThroughEngine},
         {"sequencer_timing", testSequencerTiming},
         {"sequencer_swing", testSequencerSwing},
@@ -8221,6 +8349,7 @@ int main(int argc, char** argv) {
         {"kicks_are_punchy", testKicksArePunchy},
         {"toms_have_body", testTomsHaveBody},
         {"acid_step_packing", testAcidStepPacking},
+        {"acid_built_on_many_threads", testAcidBuiltOnManyThreadsSoundsTheSame},
         {"acid_notes_on_step", testAcidNotesStartOnTheStep},
         {"acid_live_note", testAcidLiveNoteHoldsOverRests},
         {"acid_accent", testAcidAccentIsLouder},
@@ -8374,6 +8503,7 @@ int main(int argc, char** argv) {
         {"bass_808", studio_tests::testBass808},
         {"bass_808_in_the_engine", studio_tests::testBass808ThroughTheEngine},
         {"studio_kicks", studio_tests::testStudioKicks},
+        {"studio_kick_no_bounce", studio_tests::testStudioKickNoBounce},
         {"kit_v3", studio_tests::testKitV3},
         {"pad_layers", studio_tests::testPadLayers},
         {"kit_v3_cpu", studio_tests::testKitV3CpuBudget},

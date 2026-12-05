@@ -1,0 +1,75 @@
+Écran 105 (588x1278)
+icône (dossier ouvert) ✓ « 我的项目 1 已保存 » @ 110,42
+bouton « 专业 » @ 248,42
+bouton « A » ▾ @ 324,42
+bouton ● @ 399,42
+bouton ▶ « 这个段落 » @ 471,42
+icône (trois points reliés) @ 543,42
+bouton « 132  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « 鼓 16 个打击垫 » [coupé] @ 43,186
+onglet « 人声 麦克风 » @ 131,186
+onglet « Remix 分离 » @ 254,186
+bouton « 贝斯 Plaits » @ 371,186
+bouton « 和弦 Pluck » ⋮ @ 499,186
+image ← @ 10,187
+image → @ 577,187
+texte « 段落：A » @ 58,249
+texte « 小节 » [coupé] @ 69,279
+bouton « 1 » [coupé] @ 321,289
+dessin [coupé] @ 69,322
+dessin @ 69,335
+dessin @ 69,349
+dessin @ 69,363
+dessin @ 69,377
+dessin @ 69,391
+dessin @ 69,405
+dessin @ 69,419
+dessin @ 69,433
+dessin @ 69,447
+dessin @ 69,461
+dessin @ 69,475
+dessin @ 69,489
+dessin @ 69,503
+dessin @ 69,517
+dessin @ 69,531
+dessin @ 69,545
+dessin @ 69,559
+dessin @ 69,573
+dessin @ 69,587
+dessin @ 69,601
+dessin @ 69,615
+dessin @ 69,629
+dessin @ 69,643
+dessin @ 69,657
+dessin @ 69,671
+dessin @ 69,685
+dessin @ 69,699
+dessin @ 69,713
+dessin @ 69,727
+dessin @ 69,741
+dessin @ 69,755
+dessin @ 69,769
+dessin @ 69,783
+dessin @ 69,797
+dessin @ 69,811
+dessin [coupé] @ 69,824
+dessin [coupé] @ 321,573
+icône (liste) « 章节 » @ 459,878
+texte « 短促和弦（和弦） 第 6/16 章 · 第 1/2 步 · 专业 » @ 222,878
+icône ⌃ @ 531,878
+icône « 轮到你：创建和弦音轨（音色“Pluck”，短促的拨弦音，dub 回声），然后写第 1 小节：两个 F 小调 stab，错开拍点（第 4 步和第 11 步）。 阅读 » ⌃ @ 294,977
+icône ↶ « 撤销 » @ 72,1062
+icône ↷ « 重做 » [désactivé] @ 180,1062
+bouton ▶ « 歌曲 » @ 288,1062
+texte « 132 速度 » @ 402,1062
+icône (trois points reliés) « 分享 » @ 516,1062
+onglet (ligne brisée et points) « 结构 » @ 54,1158
+onglet (touches de piano) « 音色 » [sélectionné] @ 174,1158
+onglet (curseurs) « 混音 » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋯ « 更多 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  记一笔 » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « 反馈模式 » @ 162,1248

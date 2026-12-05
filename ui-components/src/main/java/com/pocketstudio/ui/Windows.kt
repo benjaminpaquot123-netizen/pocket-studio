@@ -115,6 +115,10 @@ fun ScaledBottomSheet(
     header: (@Composable ColumnScope.() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    // BenStudio Test v18 (F131, RV-BACK): a Retour sent to the activity (predictive back, the robot) went to the
+    // screen under the sheet (the timeline's handler: the tab changed, the sheet stayed). Registered after the screen's
+    // own handlers, this one takes Retour first, on every sheet that rises from the bottom: the sheet closes, nothing else.
+    androidx.activity.compose.BackHandler { onDismissRequest() }
     ModalBottomSheet(
         onDismissRequest = onDismissRequest,
         modifier = modifier,
@@ -202,4 +206,15 @@ fun ScaledPopup(
     content: @Composable () -> Unit,
 ) {
     Popup(alignment = alignment, offset = offset, onDismissRequest = onDismissRequest, properties = properties) { RescaledWindow(content) }
+}
+
+/** A Popup at the interface size, placed by [popupPositionProvider] (e.g. across the top of its window). */
+@Composable
+fun ScaledPopup(
+    popupPositionProvider: androidx.compose.ui.window.PopupPositionProvider,
+    onDismissRequest: (() -> Unit)? = null,
+    properties: PopupProperties = PopupProperties(),
+    content: @Composable () -> Unit,
+) {
+    Popup(popupPositionProvider = popupPositionProvider, onDismissRequest = onDismissRequest, properties = properties) { RescaledWindow(content) }
 }

@@ -31,8 +31,8 @@
         },
         {
           "id": "tempo",
-          "text": "À toi : règle le tempo (la vitesse du morceau) sur 174 BPM, 174 battements par minute. « Je le fais » ouvre la fiche Tempo.",
-          "textPro": "À toi : règle le tempo sur 174 BPM. « Je le fais » ouvre la fiche Tempo.",
+          "text": "À toi : règle le tempo (la vitesse du morceau) sur 174 BPM, 174 battements par minute. « Y aller » ouvre la fiche Tempo.",
+          "textPro": "À toi : règle le tempo sur 174 BPM. « Y aller » ouvre la fiche Tempo.",
           "why": "Le neurofunk vit entre 172 et 174 : la vitesse de la drum & bass.",
           "check": "tempo",
           "spot": "tempo",
@@ -41,8 +41,8 @@
         },
         {
           "id": "key",
-          "text": "À toi : une couleur très sombre. « Je le fais » ouvre la fiche Tonalité : touche « Phrygienne », puis « Fa# ».",
-          "textPro": "À toi : règle la tonalité sur Fa# phrygien, gamme « Phrygienne », tonique « Fa# » : le Sol, juste au-dessus de la tonique, grince ; c'est la menace du neurofunk. Ici, « Je le fais » ouvre la fiche Tonalité ; hors du tuto, elle se règle sous le piano roll de chaque piste, dans « Gamme et accords ».",
+          "text": "À toi : une couleur très sombre. « Y aller » ouvre la fiche Tonalité : touche « Phrygienne », puis « Fa# ».",
+          "textPro": "À toi : règle la tonalité sur Fa# phrygien, gamme « Phrygienne », tonique « Fa# » : le Sol, juste au-dessus de la tonique, grince ; c'est la menace du neurofunk. Ici, « Y aller » ouvre la fiche Tonalité ; hors du tuto, elle se règle sous le piano roll de chaque piste, dans « Gamme et accords ».",
           "why": "Toutes les notes que tu poseras ensuite suivront cette gamme : rien ne sonnera faux. Pas besoin de retenir ces mots.",
           "check": "key",
           "spot": "tuto.key",
@@ -59,7 +59,7 @@
         {
           "id": "ready",
           "text": "Avant de commencer : sur un pad, « FX » veut dire qu'un effet y est déjà posé (il rend le son plus percutant), « G 30 » ou « D 45 » que le son est placé un peu à gauche ou à droite. Tout est prêt : tu n'as rien à régler.",
-          "textPro": "Déjà prêt pour toi, pour que ça sonne neurofunk tout de suite : le kit « Drum & bass » (sous les pads) ; des effets sur plusieurs pads (le badge « FX » : par exemple un compresseur et une saturation sur le kick et la caisse claire) ; compresseur, saturation et clipper sur la tranche « Batterie » ; des pads placés à gauche ou à droite (« G 30 », « D 45 »). Chaque piste que tu créeras arrivera avec son son conseillé. « Acid 303 », « Voix » et « Remix » sont dans tout projet : le tuto ne s'en sert pas.",
+          "textPro": "Déjà prêt pour sonner neurofunk : le kit « Drum & bass » ; des effets sur des pads (« FX ») ; compresseur, saturation et clipper sur « Batterie » ; des pads à gauche ou à droite (« G 30 », « D 45 »). Tes pistes auront leur son conseillé. « Acid 303 », « Voix » et « Remix » ne servent pas ici.",
           "check": "manual"
         },
         {
@@ -71,8 +71,8 @@
         },
         {
           "id": "kick_do",
-          "text": "À toi : sur le pad du kick, touche les cases en pointillé des 2 mesures. Un coup arrive plus tôt : c'est voulu.",
-          "textPro": "À toi : sur le pad du kick, touche les cases en pointillé des 2 mesures : le two-step, et dans la 2e mesure le kick avancé avant le 3 avec son rebond.",
+          "text": "À toi : sur le pad « Kick », touche les cases en pointillé des 2 mesures. Un coup arrive plus tôt : c'est voulu.",
+          "textPro": "À toi : sur le pad « Kick », touche les cases en pointillé des 2 mesures : le two-step, et dans la 2e mesure le kick avancé avant le 3 avec son rebond.",
           "check": "lane:kick",
           "spot": "rhythm.pattern",
           "target": "kick",
@@ -132,7 +132,7 @@
         },
         {
           "id": "perc_do",
-          "text": "À toi : sur le pad de percussion, touche les cases en pointillé des 2 mesures : des petits bruits décalés.",
+          "text": "À toi : sur le pad « Rim », touche les cases en pointillé des 2 mesures : des petits bruits décalés.",
           "why": "Décalés par rapport aux temps, ils sonnent comme une machine qui cliquette.",
           "check": "lane:perc",
           "spot": "rhythm.pattern",
@@ -458,7 +458,7 @@
           "id": "fill",
           "text": "À toi : dans la dernière mesure de la Montée, appui long sur le dernier coup de « Caisse », et « ×4 » sous « Roulement ».",
           "textPro": "À toi : dans la partie « Montée », dernière mesure, pad « Caisse » : appui long sur le dernier coup avant le dernier temps, puis « Roulement » ×3 ou ×4.",
-          "why": "Entre deux parties, un petit événement prévient l'oreille : un roulement, un silence. Ici, une dernière rafale avant le silence.",
+          "why": "Entre deux parties, un petit événement prévient l'oreille : un roulement, un silence. Ici, une rafale avant le silence.",
           "check": "fill",
           "spot": "rhythm.pattern",
           "target": "snare",
@@ -502,7 +502,7 @@
           "levels": "p",
           "check": "send:0",
           "spot": "mixer.strip",
-          "target": "pad",
+          "target": "pad,snare",
           "listen": "fx:reverb"
         },
         {
@@ -531,7 +531,7 @@
       "steps": [
         {
           "id": "levels",
-          "text": "À toi : dans l'onglet « Mix », baisse un peu le curseur de la piste « Accords », puis celui de la piste « Mélodie ». Sous le curseur, « Normal » devient « −2 », « −4 »… : plus bas, moins fort.",
+          "text": "À toi : dans l'onglet « Mix », baisse un peu le curseur de la piste « Accords », puis celui de la piste « Mélodie ». Sous le curseur, « Normal » devient « −1 », « −2 »… : plus bas, moins fort.",
           "textPro": "À toi : dans Mix, baisse un peu le fader de la piste « Accords » et celui de la piste « Mélodie ».",
           "check": "changed:volumes:pad,lead",
           "spot": "mixer.strip",
@@ -575,7 +575,7 @@
       "steps": [
         {
           "id": "formats",
-          "text": "WAV pour un DJ (la qualité studio), M4A pour tes amis (un fichier léger), pistes séparées pour un remix.",
+          "text": "WAV pour un DJ (la qualité studio), M4A pour tes amis (un fichier léger).",
           "levels": "p",
           "check": "manual"
         },

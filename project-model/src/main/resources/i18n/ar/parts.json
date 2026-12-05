@@ -69,5 +69,13 @@
   "dans le triolet": "داخل الثلاثية",
   "triolet, %1$d coups sur %2$d cases": "ثلاثية، %1$d ضربات على %2$d خانات",
   "Fin (partie)": "النهاية",
-  "Les pads sonnent, les cases gardent les coups. Appui long : changer le son.": "البادات تُصدر الصوت، والخانات تحفظ الضربات. ضغطة مطوّلة: تغيير الصوت."
+  "Les pads sonnent, les cases gardent les coups. Appui long : changer le son.": "البادات تُصدر الصوت، والخانات تحفظ الضربات. ضغطة مطوّلة: تغيير الصوت.",
+  "Un son reste pour qu'elle ne soit pas muette.": "يبقى صوت واحد حتى لا تصبح صامتة.",
+  "Fait : un Couplet ajouté à la fin du morceau": "تم: أُضيف مقطع في نهاية الأغنية",
+  "Une mesure de moins": "مازورة أقل",
+  "Une mesure de plus": "مازورة إضافية",
+  "%d bouts": "القطع: %d",
+  "Voir les bouts": "عرض القطع",
+  "Cacher les bouts": "إخفاء القطع",
+  "Ajouter un Couplet": "إضافة مقطع Couplet"
 }

@@ -135,10 +135,29 @@ class DrumFeelTest {
 
     @Test
     fun theStudioVoicesOnTheirPads() {
+        // Lot KICK-STYLES: the kick lifted these mixes by less than 4 dB; they now play the free kick, louder.
+        for (id in listOf("afrobeats", "deep_house", "gabber", "liquid_dnb")) assertTrue(id, id in StudioDrums.FREE_KICKS)
+        // Benjamin, 2026-12-01, after the before/after MP3s: minimal and jungle keep their studio kick.
+        assertTrue("minimal" !in StudioDrums.FREE_KICKS)
+        assertTrue("jungle" !in StudioDrums.FREE_KICKS)
+        assertEquals(11, StudioDrums.FREE_KICKS.size)
+        assertEquals(1f, WizardMix.kickTrimDb(style("afrobeats")), 1e-6f)
+        assertEquals(0f, WizardMix.kickTrimDb(style("reggaeton")), 1e-6f)
         for ((s, p) in songs) {
             assertEquals(s.id, Project.KIT_V3, p.kitVersion)
             val kick = p.padVoices[Role.Kick.lane]
             when {
+                // KICKS-LIBRES.md: these styles play a free recorded kick, its file and gain per style.
+                s.id in StudioDrums.FREE_KICKS -> {
+                    val free = StudioDrums.FREE_KICKS.getValue(s.id)
+                    assertEquals(s.id, PadVoice.KICK_SAMPLE, kick?.kind)
+                    assertEquals(s.id, free.sample.toFloat(), kick?.param(PadVoice.SAMPLE))
+                    assertEquals(s.id, free.gain, kick?.param(PadVoice.GAIN))
+                    val pitch = kick?.param(PadVoice.PITCH) ?: 0f
+                    assertTrue(s.id, kotlin.math.abs(pitch) <= 3f)
+                    // Never tuned under the band's floor: a slower tail rings on into the next steps.
+                    assertTrue("${s.id} $pitch", free.tailHz * Math.pow(2.0, pitch / 12.0) >= 43.0 - 1e-3)
+                }
                 s.id in StudioDrums.HARD_KICK -> assertEquals(s.id, PadVoice.KICK_HARD, kick?.kind)
                 // Final audit (report 12): the 808 styles' kick in the 808's key too.
                 s.family in setOf("House", "Techno") || s.id in StudioDrums.BASS_808 -> assertEquals(s.id, PadVoice.KICK_STUDIO, kick?.kind)

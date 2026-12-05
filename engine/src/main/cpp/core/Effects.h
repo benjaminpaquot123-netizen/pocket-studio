@@ -240,6 +240,8 @@ public:
     }
     // A kick lands `offset` frames into the next process() call.
     void trigger(int offset) { pending_ = offset; }
+    // REV-71: the strip skipped an n-frame block; a trigger inside it is dropped, not left waiting.
+    void missBeat(int n) { if (pending_ >= n) pending_ -= n; else pending_ = -1; }
     bool everyBeat() const { return p_[2] >= 0.5f; }
     bool audioKey() const { return p_[3] >= 0.5f; }
     // `key` (audio key mode only): n frames of the mixer's key, mono (null: none).
@@ -506,6 +508,7 @@ private:
     double wow_ = 0.0, flutter_ = 0.0;
     float wowNow_ = 0.0f;  // the wow knob, smoothed: turning it never jumps the read point
     float lp1L_ = 0, lp2L_ = 0, lp1R_ = 0, lp2R_ = 0, click_ = 0.0f;
+    float pop_ = 0.0f;  // the click rounded by a low-pass: a soft pop, never a full-band edge
     uint32_t seed_ = 0x9E3779B9u;
 };
 
@@ -536,12 +539,16 @@ public:
     void reset() { gain_ = 1.0f; sinceBeat_ = 0; pending_ = -1; }
     // A beat lands `offset` frames into the next process() call: the pattern starts again there.
     void beat(int offset) { pending_ = offset; }
+    // REV-71: the strip skipped an n-frame block; the beat inside it still sets the grid.
+    void missBeat(int n) { if (pending_ >= 0) { if (pending_ < n) sinceBeat_ = n - pending_; pending_ = -1; } }
     // Starting to play [frames] after the last beat (it counts only while it plays): in phase at once.
     void syncTo(int64_t frames) { sinceBeat_ = std::max<int64_t>(0, frames); pending_ = -1; }
     // The song's tempo, from the sequencer every block: a beat is four sixteenths.
     void setStepFrames(double framesPerSixteenth) {
         if (framesPerSixteenth > 0.0) beatFrames_ = std::max<int64_t>(1, std::llround(4.0 * framesPerSixteenth));
     }
+    // The song's swing (0..0.75): the second sixteenth of each pair starts that much of a step late.
+    void setSwing(double swing) { swing_ = std::isfinite(swing) ? std::clamp(swing, 0.0, 0.75) : 0.0; }
     void process(float* l, float* r, int n);
     float gain() const { return gain_; }  // tests
 
@@ -550,6 +557,7 @@ private:
     std::array<float, 4> p_{0.0f, 1.0f, 0.2f, 0.0f};
     float gain_ = 1.0f;
     int64_t sinceBeat_ = 0, beatFrames_ = 24000;  // 120 BPM until the song tells
+    double swing_ = 0.0;
     int pending_ = -1;
 };
 
@@ -592,6 +600,7 @@ public:
     void prepare(float rate) { rate_ = rate; }
     void setParam(int p, float v);
     void reset() { phase_ = 0.0; pending_ = -1; }
+    void missBeat(int) { pending_ = -1; }  // REV-71: no beat left waiting past a skipped block
     void setStepFrames(double framesPerSixteenth) { if (framesPerSixteenth > 0.0) stepFrames_ = framesPerSixteenth; }
     void beat(int offset) { pending_ = offset; }
     void process(float* l, float* r, int n);
@@ -688,6 +697,7 @@ public:
     void setStepFrames(double framesPerSixteenth) { if (framesPerSixteenth > 0.0) stepFrames_ = framesPerSixteenth; }
     // A beat lands `offset` frames into the next process(); `step`: the transport step it is (-1: unknown).
     void beat(int offset, int step) { pending_ = offset; pendingStep_ = step; }
+    void missBeat(int) { pending_ = -1; pendingStep_ = -1; }  // REV-71
     void process(float* l, float* r, int n);
     static double stepsOf(float v);  // sixteenths per LFO cycle
     static float shape(int shape, double phase);  // 0..1
@@ -776,6 +786,7 @@ public:
     const Ducker& ducker() const { return pump_; }          // tests
     // Sidechain events (only the Pump type listens). `beat`: the step is a quarter note.
     void setStepFrames(double framesPerSixteenth);
+    void setSwing(double swing) { chopper_.setSwing(swing); }  // the song's (the chopper's sixteenths)
     // `step`: the transport step it is (-1: unknown), for the wobble's phase.
     void sidechain(int offset, bool kick, bool beat, int step = -1) {
         if (type_ == Pump && !pump_.audioKey() && (pump_.everyBeat() ? beat : kick)) pump_.trigger(offset);
@@ -783,6 +794,9 @@ public:
         if (type_ == AutoPanFx && beat) autoPan_.beat(offset);
         if (type_ == WobbleFx && beat) wobble_.beat(offset, step);
     }
+    // REV-71: the strip skipped this n-frame block (no sound on it, or gated off): its beats are not
+    // kept for later. (The silent-input skip only covers types that hold no beat.)
+    void missBeats(int n) { pump_.missBeat(n); chopper_.missBeat(n); autoPan_.missBeat(n); wobble_.missBeat(n); }
     const Wobble& wobble() const { return wobble_; }  // tests
     const SoftClipper& clipper() const { return clipper_; }  // tests
     // S5: the mixer's sidechain key for the next process() call (n frames, mono; null: none). Only
@@ -996,27 +1010,55 @@ private:
 template <class T, int N>
 class UnitPool {
 public:
+    // Off the audio thread, before prepare(): only the first `n` units are prepared and lent (REV-100:
+    // a preview's engine holds a few); the others never get their seconds of memory.
+    void setLimit(int n) { limit_ = static_cast<size_t>(std::clamp(n, 0, N)); }
+    int limit() const { return static_cast<int>(limit_); }
+    // Off the audio thread: every unit ready and silent.
     void prepare(float rate) {
-        for (auto& u : units_) u.prepare(rate);
+        for (size_t i = 0; i < limit_; ++i) {
+            units_[i].prepare(rate);
+            units_[i].reset();
+            clean_[i] = !used_[i];  // a unit a slot still holds plays on and fills again
+        }
     }
+    // Audio thread. REV-101: a unit still silent since prepare() goes first and costs nothing; only
+    // a unit given back and borrowed again is cleared here.
     T* take() {
-        for (size_t i = 0; i < units_.size(); ++i) {
+        for (size_t i = 0; i < limit_; ++i) {
+            if (!used_[i] && clean_[i]) return borrow(i);
+        }
+        for (size_t i = 0; i < limit_; ++i) {
             if (!used_[i]) {
-                used_[i] = true;
                 units_[i].reset();
-                return &units_[i];
+                ++clears_;
+                return borrow(i);
             }
         }
         return nullptr;
     }
     void give(T* unit) {
         for (size_t i = 0; i < units_.size(); ++i) {
-            if (&units_[i] == unit) used_[i] = false;
+            if (&units_[i] == unit) {
+                used_[i] = false;
+                clean_[i] = false;  // it played: cleared on its next borrow
+            }
         }
     }
-    int available() const { return static_cast<int>(std::count(used_.begin(), used_.end(), false)); }
+    int available() const {
+        return static_cast<int>(std::count(used_.begin(), used_.begin() + static_cast<std::ptrdiff_t>(limit_), false));
+    }
+    int clears() const { return clears_; }  // tests: units cleared while borrowed
 
 private:
+    T* borrow(size_t i) {
+        used_[i] = true;
+        clean_[i] = false;
+        return &units_[i];
+    }
+    int clears_ = 0;
+    size_t limit_ = N;
+    std::array<bool, N> clean_{};
     std::array<T, N> units_{};
     std::array<bool, N> used_{};
 };
@@ -1027,6 +1069,31 @@ public:
     // each: 3.05 s, a half note at 40 BPM), 1.8 MB of reverbs (0.15 MB) and 2.5 MB of tape stops
     // (0.41 MB) at 48 kHz, 18.4 MB in all per engine (the export's engine holds the same while it renders).
     static constexpr int kEchoes = 12, kReverbs = 12, kTapeStops = 6;
+    // REV-100 / REV-128: how many units of each kind are prepared and lent.
+    struct Size {
+        int echoes = kEchoes, reverbs = kReverbs, tapeStops = kTapeStops;
+    };
+    // A preview's engine (a sound, a pack, a short render heard from the library): a few units,
+    // about 6.4 MB in all (reverbs are cheap). A preview with no more long effects than these sounds the same.
+    static constexpr Size kPreview{4, 6, 2};
+    // The size the next LongFxPool built on this thread takes (a Mixer's, in an Engine's
+    // constructor): set for the scope of one engine's construction, never in the audio thread.
+    class SizeScope {
+    public:
+        explicit SizeScope(Size size) : previous_(next()) { next() = size; }
+        ~SizeScope() { next() = previous_; }
+        SizeScope(const SizeScope&) = delete;
+        SizeScope& operator=(const SizeScope&) = delete;
+
+    private:
+        Size previous_;
+    };
+    LongFxPool() : size_(next()) {
+        echoes.setLimit(size_.echoes);
+        reverbs.setLimit(size_.reverbs);
+        tapeStops.setLimit(size_.tapeStops);
+    }
+    const Size& size() const { return size_; }
     void prepare(float rate) {
         echoes.prepare(rate);
         reverbs.prepare(rate);
@@ -1035,6 +1102,13 @@ public:
     UnitPool<InsertEcho, kEchoes> echoes;
     UnitPool<InsertReverb, kReverbs> reverbs;
     UnitPool<TapeStop, kTapeStops> tapeStops;
+
+private:
+    static Size& next() {
+        static thread_local Size size;
+        return size;
+    }
+    Size size_;
 };
 
 // DJ isolator (« kills »): three bands split at 250 Hz and 2.5 kHz (Linkwitz-Riley, 24 dB per

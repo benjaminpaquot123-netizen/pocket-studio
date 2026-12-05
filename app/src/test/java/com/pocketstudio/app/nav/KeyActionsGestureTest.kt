@@ -1,5 +1,6 @@
 package com.pocketstudio.app.nav
 
+import com.pocketstudio.app.oneShare
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextContains
@@ -248,7 +249,7 @@ open class KeyActionsGestureTest {
     fun sharing() {
         start()
         compose.withinGestures("Partager", budget("Partager")) {
-            tap("top_share")
+            tap(compose.oneShare())
             tap("share_go")
         }
         // No engine in the tests: the export says so, the sheet is gone.
@@ -260,7 +261,7 @@ open class KeyActionsGestureTest {
     fun exportingAWav() {
         start()
         compose.withinGestures("Exporter en WAV", budget("Exporter en WAV")) {
-            tap("top_share")
+            tap(compose.oneShare())
             tap("share_format_Wav")
             tap("share_go")
         }

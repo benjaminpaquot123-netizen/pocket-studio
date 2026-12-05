@@ -1,5 +1,5 @@
-Tuto relu de fond en comble : « C'est pas faux. »
-- Les consignes du tuto sont plus courtes, dans tous les styles et toutes les langues.
-- Une consigne = un seul geste à faire, plus de phrases à tiroirs.
-- Le panneau du tuto replié ne coupe plus les mots ; « Lire la suite » montre le reste.
-- La carte du kit n'affiche plus de consigne tronquée.
+BenStudio Test v19 : tous les tests suivent les sons et les réglages du moment. Perceval : « Salut, Sire. Je trouve qu'il fait beau, mais encore frais, mais beau ! »
+- Chaque style, effet et bouton qu'un test cherche existe bien dans l'appli d'aujourd'hui (un test le vérifie).
+- Six nouveaux contrôles des corrections depuis la v18, joués en premier dans « Tout tester ».
+- Supprimer une partie vide, le « ? » du Pad Live, « Mes projets » couché, « + Piste » en grande police.
+- L'écoute en direct refaite avec les sons du moment : 5 styles sur 5 sans fondu, silence ni saut.

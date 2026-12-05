@@ -59,7 +59,7 @@ fun RenameProjectBar(current: String, onDone: (String) -> Unit, onDismiss: () ->
     ) {
         // n° 26 (seat F d): the limit said under the name (« 12/40 », then « 40 caractères au plus »), never a silent cut.
         NameField(
-            name.text, { name = TextFieldValue(it, TextRange(it.length)) }, ProjectCatalog.MAX_NAME, tr("Nom du projet"),
+            name.text, { name = TextFieldValue(it, TextRange(it.length)) }, ProjectCatalog.MAX_NAME, tr("Nom du morceau"),
             modifier = Modifier.weight(1f).focusRequester(focus).testTag("rename_project_field"),
             onDone = { if (ok) onDone(name.text) },
         )

@@ -28,8 +28,8 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.animation.core.animateFloat
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -40,10 +40,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.shadow
@@ -54,6 +50,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -66,6 +63,8 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
@@ -119,6 +118,11 @@ class TopBarUi(
      */
     val undo: Boolean = true,
     /**
+     * Report 0.22.1: the thumb's bar right under the page holds ↶ and ↷. Up here ↶ then shows only with ↷ beside it
+     * (on a narrow phone ↷ has no room: ↶ alone looked like « Rétablir » was gone).
+     */
+    val undoAtThumb: Boolean = false,
+    /**
      * Tour 5, chantier 4 (Benjamin's 2B): the top ▶ is « ▶ cette partie » (the part open, looped); it shows ■ while that
      * part loops. Defaults to [playing] (one ▶ for whatever plays, as before).
      */
@@ -141,6 +145,12 @@ class TopBarActions(
     val toggleRecord: () -> Unit = {},
     val selectScene: (Int) -> Unit = {},
     val newScene: () -> Unit = {},
+    /** Tour 9, D10: « Renommer » in the scene chip's menu names a part (index, section or free name), as Structure does. */
+    // Null: no « Renommer » in the menu (a name given there would go nowhere until the caller wires it).
+    val renameScene: ((Int, String) -> Unit)? = null,
+    /** REV-73: « Supprimer » in the scene chip's menu takes out the part shown when it is empty and unused. */
+    val canRemoveScene: (Int) -> Boolean = { false },
+    val removeScene: (Int) -> Unit = {},
     /** ⤴ « Prêt à partager ? »: the song checked, then shared (on every tab). */
     val share: () -> Unit = {},
     /**
@@ -239,6 +249,43 @@ private val PROJECT_FOLDER_ROOM = 52.dp
 /** Next to the mode chip, the name keeps this much text at the usual size (« Mon prem… »), more as the text grows. */
 private val PROJECT_NAME_TEXT = 56.dp
 
+/**
+ * « ✓ Sauvegardé » under (or next to) the project's name. Tour 9, F107 (« Enregistré » gone, « Mon projet 1 » alone): a
+ * word that does not fit is set a size smaller, then tighter, then without its tick, before the tick is left alone (never « Sauv… »).
+ */
+@Composable
+private fun SavedWord(modifier: Modifier = Modifier, word: Boolean = true) = androidx.compose.foundation.layout.BoxWithConstraints(modifier) {
+  // Tried again from the largest size when the room changes (the phone turned, a chip gone).
+  var step by remember(maxWidth, word) { mutableStateOf(if (word) 0 else SAVED_STEPS + 1) }
+  Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.testTag("top_saved")) {
+    // Tour 10, F107 (a lone tick at 200 %): the last try before the tick alone is the word alone, the tick's room given to it.
+    if (step != SAVED_STEPS) Icon(Icons.Filled.Check, contentDescription = if (step > SAVED_STEPS) tr("Sauvegardé") else null, tint = Neon.Acid, modifier = Modifier.size(if (step == 0) 16.dp else 14.dp))
+    val base = if (step == 0) MaterialTheme.typography.labelMedium else MaterialTheme.typography.labelSmall
+    if (step <= SAVED_STEPS) Text(
+        tr("Sauvegardé"), style = base.copy(letterSpacing = if (step >= 2) (-0.02).em else 0.sp, fontWeight = FontWeight.Bold), color = Neon.Acid,
+        maxLines = 1, softWrap = false, overflow = TextOverflow.Clip, onTextLayout = { if (it.hasVisualOverflow && step <= SAVED_STEPS) step++ },
+        // Tour 10, F107: with a big text size, the word goes down to 11 sp as seen at 100 % before its tick is left alone.
+        autoSize = com.pocketstudio.ui.WholeWordsAutoSize(neverUnder11(), base.fontSize),
+        modifier = Modifier.padding(start = if (step == 0) 2.dp else if (step == SAVED_STEPS) 0.dp else 1.dp).graphicsLayer { alpha = if (step > SAVED_STEPS) 0f else 1f },
+    )
+  }
+}
+
+private const val SAVED_STEPS = 3
+
+/** The song's name in the bar: its style, on one to three lines, and where « ✓ Sauvegardé » goes. */
+private data class NameFit(val style: androidx.compose.ui.text.TextStyle, val lines: Int, val status: NameStatus)
+
+/** « ✓ Sauvegardé » (or « REC dans … ») under the name, its tick alone under it, or on the folder (no room under). */
+private enum class NameStatus { Word, Tick, Folder }
+
+/** « ✓ Sauvegardé » at 11 sp as seen at 100 %, with its tick. */
+private val SAVED_ROOM = 76.dp
+
+/** 11 sp as seen at 100 % (DESIGN.md): with a bigger text size, a word may go down to that size on screen. */
+@Composable
+private fun neverUnder11() = (11f / androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceAtLeast(1f)).sp
+
 private val TOP_SHEEN = Color.White.copy(alpha = 0.06f)
 private val FOOT_SHADE = Color.Black.copy(alpha = 0.32f)
 private val FOOT_LIGHT = Color.White.copy(alpha = 0.07f)
@@ -252,7 +299,44 @@ private val GLOSS = Brush.verticalGradient(0f to Color.White.copy(alpha = 0.2f),
  * play strip right under it.
  */
 @Composable
-fun TopBar(ui: TopBarUi, actions: TopBarActions) = androidx.compose.foundation.layout.BoxWithConstraints(
+fun TopBar(
+    ui: TopBarUi,
+    actions: TopBarActions,
+    // The naming dialog (index, name shown, done, dismiss): Structure's own. Under Robolectric a dialog holding a text
+    // field never goes idle, so a test draws the same fields without the window.
+    nameDialog: @Composable (Int, String, (String) -> Unit, () -> Unit) -> Unit = { i, shown, done, dismiss ->
+        com.pocketstudio.app.session.RenameSceneDialog(i, shown, done, dismiss)
+    },
+) {
+    // Tour 9, D10: « Renommer » in the scene menu opens it, outside the bar's BoxWithConstraints. The part named is
+    // the one touched, kept until the dialog closes (another part picked meanwhile is not renamed instead).
+    var naming by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<Int?>(null) }
+    val named = ui.scene
+    if (named == null) naming = null
+    TopBarRow(ui, actions, onRename = { naming = named?.current })
+    val index = naming
+    if (index != null && named != null) {
+        // The same dialog as Structure's, given the part's saved name (as Structure does), not its title as shown.
+        val shown = named.titles.getOrElse(index) { "" }.substringAfter(" · ", "")
+        nameDialog(index, storedSceneLabel(shown), { label -> actions.renameScene?.invoke(index, label); naming = null }, { naming = null })
+    }
+}
+
+/**
+ * A part's saved name from its title as the bar shows it (Scene.shownLabel in the interface's language): « Ritornello 2 »
+ * back to « Refrain 2 », « Drop + » kept, any name typed as it is. Review G1: the project keeps its names in French.
+ */
+internal fun storedSceneLabel(shown: String): String {
+    val keys = Scene.SECTIONS + Scene.DRUM_LABELS
+    keys.firstOrNull { Scene.sectionName(it) == shown }?.let { return it }
+    if (shown.endsWith(Scene.ENERGY_SUFFIX)) return storedSceneLabel(shown.removeSuffix(Scene.ENERGY_SUFFIX)) + Scene.ENERGY_SUFFIX
+    val numbered = Regex("""^(.+) (\d+)$""").matchEntire(shown) ?: return shown
+    val (section, n) = numbered.destructured
+    return Scene.SECTIONS.firstOrNull { Scene.sectionName(it) == section }?.let { "$it $n" } ?: shown
+}
+
+@Composable
+private fun TopBarRow(ui: TopBarUi, actions: TopBarActions, onRename: () -> Unit) = androidx.compose.foundation.layout.BoxWithConstraints(
     Modifier.fillMaxWidth()
         .background(Brush.verticalGradient(listOf(lerp(Neon.Surface, Color.Black, 0.12f), lerp(Neon.Background, Color.Black, 0.1f))))
         // A machined edge (lot « design pro »): a faint light line on top, a dark one then a light one at the foot.
@@ -270,12 +354,24 @@ fun TopBar(ui: TopBarUi, actions: TopBarActions) = androidx.compose.foundation.l
     // Each ▶ has its word under it (tour 5, chantier 4): as wide as the word, never cut, at any text size and language.
     val (partStyle, partRoom) = playWord(tr("cette partie"))
     val (songStyle, songRoom) = playWord(tr("le morceau"))
+    // Tour 11, MISC-07 (principle 14): with the thumb's bar up, ⤴ / ⋮ live there only. Their room is not handed to the
+    // fit: given to it, the name was judged to fit in the row and then hidden there (f105_new_part_130, fresh check).
+    val shareHere = !ui.undoAtThumb
     val rowWidth = (if (ui.undo) maxWidth else maxWidth + BUTTON) - (partRoom - BUTTON)
     // A narrow bar (the keys on a small phone at 130 %): « ▶ le morceau » goes up to the name's line, at its end.
     val songOnTop = ui.songButton && rowWidth - songRoom - PLAY_GAP - (if (ui.redoFirst) BUTTON else 0.dp) < ALWAYS_SHOWN + PROJECT_ICON
-    val fitted = topBarLayout(if (songOnTop || !ui.songButton) rowWidth else rowWidth - songRoom - PLAY_GAP, ui.scene != null, modeChip = ui.mode?.let(::modeChipRoom), redoFirst = ui.redoFirst, fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale)
+    val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
+    fun fit(w: Dp) = topBarLayout(if (songOnTop || !ui.songButton) w else w - songRoom - PLAY_GAP, ui.scene != null, modeChip = ui.mode?.let(::modeChipRoom), redoFirst = ui.redoFirst, fontScale = fontScale)
+    // Report 0.22.1: ↶ at the thumb and no room for ↷ here: ↶ is not shown up here either, its 48 dp go to the rest
+    // (on Sons the name had gone to a line of its own). ↷ stays at the thumb with it.
+    val fitted = fit(rowWidth).let { if (ui.undo && ui.undoAtThumb && !(it.showRedo && ui.redo)) fit(rowWidth + BUTTON).copy(showRedo = false) else it }
+    // Tour 9, F107: the name keeps its place in the row (a line of its own took the screens' height, the keys and
+    // the labels lying down); « Sauvegardé » is tried smaller before its tick is left alone (SavedWord).
+    val barWidth = maxWidth
     val layout = if (songOnTop) fitted.copy(projectName = false, modeInRow = false) else fitted
     val showRedo = layout.showRedo && ui.redo
+    // Report 0.22.1: ↶ and ↷ go together; ↷ without room here, both stay at the thumb only.
+    val showUndo = ui.undo && (!ui.undoAtThumb || showRedo)
     androidx.compose.foundation.layout.Column {
     // Squeezed (a small phone with a big text size): the project's name gets a line of its own
     // above the buttons (never gone), the folder alone stays in the row.
@@ -289,20 +385,31 @@ fun TopBar(ui: TopBarUi, actions: TopBarActions) = androidx.compose.foundation.l
                 .testTag("top_project_line"),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(
-                ui.projectName, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f),
-            )
-            if (ui.recordInto != null) {
-                Text(tr("REC dans %s", ui.recordInto), style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.sp), color = Neon.RedText, maxLines = 1, modifier = Modifier.testTag("top_record_into"))
-            } else if (ui.saved) {
-                Icon(Icons.Filled.Check, contentDescription = tr("Sauvegardé"), tint = Neon.Acid, modifier = Modifier.size(16.dp).testTag("top_saved"))
+            // Tour 10, F107 (« Mon … » and a lone tick at 200 %): « ✓ Sauvegardé » under the name, as in the row, so
+            // neither takes the other's room; the name goes over up to three lines (whole words, a size smaller) before « … ».
+            // With « le morceau » here too and no room left for the word next to them (200 %), the mode chip goes under it.
+            val chipHere = ui.mode != null && !layout.modeInRow
+            val chipUnder = chipHere && songOnTop && barWidth - 18.dp - songRoom - modeChipRoom(ui.mode!!) < SAVED_ROOM
+            androidx.compose.foundation.layout.Column(Modifier.weight(1f)) {
+                val nameStyle = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold)
+                Text(
+                    ui.projectName, style = nameStyle, maxLines = 3, overflow = TextOverflow.Ellipsis,
+                    autoSize = com.pocketstudio.ui.WholeWordsAutoSize(neverUnder11(), nameStyle.fontSize),
+                )
+                if (ui.recordInto != null) {
+                    Text(tr("REC dans %s", ui.recordInto), style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.sp), color = Neon.RedText, maxLines = 1, modifier = Modifier.testTag("top_record_into"))
+                } else if (ui.saved) SavedWord()
+                if (chipUnder) ModeChip(ui.mode!!, actions.mode)
             }
-            if (ui.mode != null && !layout.modeInRow) ModeChip(ui.mode, actions.mode)
+            if (chipHere && !chipUnder) ModeChip(ui.mode!!, actions.mode)
             if (songOnTop) NamedPlay(tr("le morceau"), songStyle, tr("Jouer le morceau"), ui.songPlaying, "top_song", songRoom, actions.playSong)
         }
     }
 
+    // Tour 11, mo25: a name on three lines (or none) leaves no room under it: « ✓ Sauvegardé » goes on the folder.
+    // Fresh review (correctif CSB): set from the name box during layout, so the folder follows one frame later (a
+    // one-frame lag when the fit changes, no loop: the value is stable on the next pass).
+    var statusOnFolder by remember { mutableStateOf(false) }
     Row(
         Modifier.fillMaxWidth().height(56.dp).padding(horizontal = 6.dp).testTag("top_bar"),
         verticalAlignment = Alignment.CenterVertically,
@@ -326,16 +433,59 @@ fun TopBar(ui: TopBarUi, actions: TopBarActions) = androidx.compose.foundation.l
                     Icon(Icons.Filled.FolderOpen, contentDescription = tr("Mes projets"), tint = Neon.OnAccent, modifier = Modifier.size(18.dp))
                 }
                 // Tour 5, moyens2: the folder alone (no name in the bar), « ✓ Sauvegardé » and « REC dans … » stay, on it.
-                if (!layout.nameShown) FolderStatus(ui, Modifier.align(Alignment.BottomEnd).offset(x = 3.dp, y = 3.dp))
+                if (!layout.nameShown || (layout.projectName && statusOnFolder)) FolderStatus(ui, Modifier.align(Alignment.BottomEnd).offset(x = 3.dp, y = 3.dp))
             }
-            if (layout.projectName && layout.nameShown) androidx.compose.foundation.layout.Column {
-                // Testers (lot « tuto 4 »): « Mon pro… »: a name that does not fit is set a size smaller first.
-                var smaller by remember(ui.projectName) { mutableStateOf(false) }
-                Text(
-                    ui.projectName, style = if (smaller) MaterialTheme.typography.titleSmall else MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,
-                    maxLines = 1, overflow = TextOverflow.Ellipsis, onTextLayout = { if (!smaller && it.hasVisualOverflow) smaller = true },
+            if (layout.projectName && layout.nameShown) androidx.compose.foundation.layout.BoxWithConstraints nameBox@{ val room = this@nameBox.maxWidth; val tall = this@nameBox.maxHeight; androidx.compose.foundation.layout.Column {
+                // Testers (lot « tuto 4 »): « Mon pro… »: a name that does not fit gets smaller, step by step (tried again
+                // at its usual size when the room changes). Tour 11, mo25 (« Mon pre… » on Sons in Pro): down to 11 sp as
+                // seen at 100 %; a name still too long there goes on two lines, whole words (never « … », never rolling by:
+                // a rolling name was drawn past its box, CI 46743911076). Lines no taller than the words (the row is 56 dp
+                // high, « ✓ Sauvegardé » under it: a 200 % font let a full-height line run over the row's bottom); on two
+                // lines « ✓ Sauvegardé » keeps its word when it still fits under them, else its tick alone; on three, the
+                // whole height is the name's and the tick goes on the folder; a name that does not fit even so (a long
+                // word, a very narrow bar) is not shown in the row (the folder alone, as on the narrowest bars).
+                val nameStyle = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
+                val savedStyle = MaterialTheme.typography.labelSmall
+                val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+                val density = androidx.compose.ui.platform.LocalDensity.current
+                val floor = neverUnder11().value
+                val savedText = tr("Sauvegardé")
+                val fitted = remember(ui.projectName, room, tall, nameStyle, savedStyle, floor, density, savedText) {
+                    with(density) {
+                        fun at(size: Float) = nameStyle.copy(fontSize = size.sp, lineHeight = (size * 1.2f).sp)
+                        val sizes = generateSequence(nameStyle.fontSize.value) { it - 0.5f }.takeWhile { it >= floor - 0.01f }.map(::at)
+                        val wide = androidx.compose.ui.unit.Constraints(maxWidth = room.roundToPx().coerceAtLeast(1))
+                        val savedTall = measurer.measure(savedText, savedStyle.copy(fontSize = floor.sp), maxLines = 1).size.height.toDp()
+                        // One line, as the Text lays it out (its width in pixels, and no taller than the bar: a 200 % font).
+                        sizes.firstNotNullOfOrNull { st ->
+                            measurer.measure(ui.projectName, st, softWrap = false, maxLines = 1, constraints = wide)
+                                .takeIf { !it.hasVisualOverflow }?.size?.height?.toDp()?.takeIf { it <= tall }?.let { st to it }
+                        }?.let { (st, h) ->
+                            return@with NameFit(st, 1, if (h + savedTall <= tall) NameStatus.Word else if (h + 14.dp <= tall) NameStatus.Tick else NameStatus.Folder)
+                        }
+                        fun whole(st: androidx.compose.ui.text.TextStyle, lines: Int) = measurer.measure(ui.projectName, st, maxLines = lines, constraints = wide)
+                            .takeIf { it.lineCount <= lines && com.pocketstudio.ui.WholeWordsAutoSize.fits(it, ui.projectName) }?.size?.height?.toDp()
+                        // Two lines with « ✓ Sauvegardé » (or its tick) under them.
+                        sizes.firstNotNullOfOrNull { st -> whole(st, 2)?.takeIf { it + 14.dp <= tall }?.let { st to it } }
+                            ?.let { (st, h) -> return@with NameFit(st, 2, if (h + savedTall <= tall) NameStatus.Word else NameStatus.Tick) }
+                        // Up to three lines, the whole height: the tick goes on the folder.
+                        sizes.firstOrNull { st -> whole(st, 3)?.let { it <= tall } == true }?.let { return@with NameFit(it, 3, NameStatus.Folder) }
+                        // Not even so (a long word on a narrow bar): no name in the row, never cut; the folder keeps the tick.
+                        null
+                    }
+                }
+                // « REC dans … » has no tick of its own: with no room for its words under the name, it goes on the folder.
+                val onFolder = fitted == null || fitted.status == NameStatus.Folder || (fitted.status == NameStatus.Tick && ui.recordInto != null)
+                SideEffect { statusOnFolder = onFolder }
+                if (fitted != null) Text(
+                    ui.projectName, style = fitted.style, maxLines = fitted.lines,
+                    // A layout callback keeps the text's own layout for TalkBack and the tests (without one, Compose lays it
+                    // out again for them in the whole box's width and calls it wider than it is: « the project's name whole »).
+                    onTextLayout = {},
                 )
-                if (ui.recordInto != null) {
+                if (fitted == null || onFolder) {
+                    // On the folder (above).
+                } else if (ui.recordInto != null) {
                     Text(
                         tr("REC dans %s", ui.recordInto), style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.sp), color = Neon.RedText,
                         maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.testTag("top_record_into"),
@@ -343,24 +493,16 @@ fun TopBar(ui: TopBarUi, actions: TopBarActions) = androidx.compose.foundation.l
                 } else if (ui.saved) {
                     // Nothing to save by hand: said where the project is named, quietly.
                     // Audit ultra round 1, n° 26 (seat B b: « une minuscule coche »): the tick and its word larger, in the accent.
-                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.testTag("top_saved")) {
-                        Icon(Icons.Filled.Check, contentDescription = null, tint = Neon.Acid, modifier = Modifier.size(16.dp))
-                        // Too narrow for the word (a small phone): the tick alone, never "E…".
-                        var cut by remember { mutableStateOf(false) }
-                        Text(
-                            tr("Sauvegardé"), style = MaterialTheme.typography.labelMedium.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Bold), color = Neon.Acid,
-                            maxLines = 1, softWrap = false, overflow = TextOverflow.Clip, onTextLayout = { cut = it.hasVisualOverflow },
-                            modifier = Modifier.padding(start = 2.dp).graphicsLayer { alpha = if (cut) 0f else 1f },
-                        )
-                    }
+                    // Its word does not fit under the name, even smaller: the tick alone (the word said to TalkBack).
+                    SavedWord(word = fitted.status == NameStatus.Word)
                 }
-            }
+            } }
         }
         if (ui.mode != null && layout.modeInRow) ModeChip(ui.mode, actions.mode)
         if (ui.scene != null && layout.scene != SceneChipMode.Hidden) {
-            SceneChip(ui.scene, layout.scene == SceneChipMode.Full, layout.sceneMaxWidth, actions)
+            SceneChip(ui.scene, layout.scene == SceneChipMode.Full, layout.sceneMaxWidth, actions, onRename)
         }
-        if (ui.undo) IconButton(onClick = actions.undo, enabled = ui.canUndo, modifier = Modifier.spot("top_undo", tr("Annuler (défaire)")).testTag("top_undo")) {
+        if (showUndo) IconButton(onClick = actions.undo, enabled = ui.canUndo, modifier = Modifier.spot("top_undo", tr("Annuler (défaire)")).testTag("top_undo")) {
             Icon(Icons.AutoMirrored.Filled.Undo, contentDescription = tr("Annuler la dernière action"))
         }
         if (showRedo) {
@@ -369,14 +511,25 @@ fun TopBar(ui: TopBarUi, actions: TopBarActions) = androidx.compose.foundation.l
             }
         }
         // Record: a red dot, pulsing and glowing while armed.
-        val blink = rememberInfiniteTransition(label = "rec")
-        // Audit final (22): towards full, so with animations turned off (the scale at 0) the dot stays plain.
-        val alpha by blink.animateFloat(0.35f, 1f, infiniteRepeatable(tween(500), RepeatMode.Reverse), label = "recAlpha")
-        IconButton(onClick = actions.toggleRecord, modifier = Modifier.spot("top_record", tr("Enregistrer")).testTag("top_record")) {
+        // Report 0.22.1-7 (lights/frames): the pulse ran on every frame of every tab even when nothing recorded, and was
+        // read while composing, so the bar was composed and the window drawn again at each vsync (Live: 594 frames in
+        // 5 s). It runs only while recording, steps on the shared grid of what moves, and is read only when drawing.
+        val pulse = rememberRecPulse(ui.recording)
+        IconButton(
+            onClick = actions.toggleRecord,
+            modifier = Modifier.spot("top_record", tr("Enregistrer")).testTag("top_record")
+                .semantics { recPulse = if (pulse != null) "pulsing" else "still" },
+        ) {
+            val rest = Neon.TextSecondary.copy(alpha = 0.5f)
+            val red = Neon.Red
             Box(
                 Modifier.size(30.dp).clip(CircleShape)
                     .background(if (ui.recording) Neon.Red.copy(alpha = 0.18f) else Color.Transparent)
-                    .border(1.5.dp, if (ui.recording) Neon.Red.copy(alpha = alpha) else Neon.TextSecondary.copy(alpha = 0.5f), CircleShape),
+                    .drawBehind {
+                        val w = 1.5.dp.toPx()
+                        val color = if (ui.recording) red.copy(alpha = pulse?.value ?: 1f) else rest
+                        drawCircle(color, radius = size.minDimension / 2f - w / 2f, style = androidx.compose.ui.graphics.drawscope.Stroke(w))
+                    },
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
@@ -387,8 +540,8 @@ fun TopBar(ui: TopBarUi, actions: TopBarActions) = androidx.compose.foundation.l
                         ui.recording -> tr("Arrêter l'enregistrement")
                         else -> tr("Enregistrer ce que je joue")
                     },
-                    tint = if (ui.recording) Neon.Red.copy(alpha = alpha) else Neon.Red.copy(alpha = 0.7f),
-                    modifier = Modifier.size(14.dp),
+                    tint = if (ui.recording) Neon.Red else Neon.Red.copy(alpha = 0.7f),
+                    modifier = Modifier.size(14.dp).graphicsLayer { alpha = pulse?.value ?: 1f },
                 )
             }
         }
@@ -400,7 +553,9 @@ fun TopBar(ui: TopBarUi, actions: TopBarActions) = androidx.compose.foundation.l
         if (ui.songButton && !songOnTop) Spacer(Modifier.width(PLAY_GAP))
         if (ui.songButton && !songOnTop) NamedPlay(tr("le morceau"), songStyle, tr("Jouer le morceau"), ui.songPlaying, "top_song", songRoom, actions.playSong)
         val more = actions.more
-        if (more != null) {
+        if (!shareHere) {
+            // One ⤴ and one ⋮ per screen (DESIGN, principle 14): the thumb's bar right under the page has them.
+        } else if (more != null) {
             // Mode simple: « Partager » is a tab; the rest of the app is on the Plus page.
             IconButton(onClick = more, modifier = Modifier.spot("top_more", tr("Plus de choix")).testTag("top_more")) {
                 Icon(Icons.Filled.MoreVert, contentDescription = tr("Plus de choix"), tint = Neon.TextPrimary)
@@ -516,7 +671,7 @@ private fun NamedPlay(word: String, style: androidx.compose.ui.text.TextStyle, t
 
 /** The scene being edited ("A · Intro ▾"): a touch lists every scene to pick another, or a new empty one. */
 @Composable
-private fun SceneChip(scene: SceneChipUi, full: Boolean, maxWidth: Dp, actions: TopBarActions) {
+private fun SceneChip(scene: SceneChipUi, full: Boolean, maxWidth: Dp, actions: TopBarActions, onRename: () -> Unit) {
     var open by remember { mutableStateOf(false) }
     val title = scene.titles.getOrElse(scene.current) { Scene.NAMES.getOrElse(scene.current) { "?" } }
     val letter = Scene.NAMES.getOrElse(scene.current) { "?" }
@@ -578,6 +733,50 @@ private fun SceneChip(scene: SceneChipUi, full: Boolean, maxWidth: Dp, actions: 
                 },
                 modifier = Modifier.testTag("scene_new"),
             )
+            // Tour 9, D10 (seats 27, 37, 08, 23, 48, 60, 63): the part was named from Structure only.
+            if (actions.renameScene != null) DropdownMenuItem(
+                text = { Text(tr("Renommer")) },
+                leadingIcon = { Icon(Icons.Filled.Edit, contentDescription = null, tint = Neon.Cyan) },
+                onClick = {
+                    open = false
+                    onRename()
+                },
+                modifier = Modifier.testTag("scene_rename"),
+            )
+            if (scene.current in scene.empty && actions.canRemoveScene(scene.current)) DropdownMenuItem(
+                text = { Text(tr("Supprimer")) },
+                leadingIcon = { Icon(Icons.Filled.Delete, contentDescription = null, tint = Neon.RedText) },
+                onClick = {
+                    open = false
+                    actions.removeScene(scene.current)
+                },
+                modifier = Modifier.testTag("scene_remove"),
+            )
         }
     }
+}
+
+/** Tests: whether the record dot pulses ("pulsing") or stays still ("still"). */
+val RecPulseKey = androidx.compose.ui.semantics.SemanticsPropertyKey<String>("RecPulse")
+private var androidx.compose.ui.semantics.SemanticsPropertyReceiver.recPulse by RecPulseKey
+
+/**
+ * The record dot's pulse (0.35 to 1 and back each second) while [recording], stepped on the shared grid of what moves;
+ * null when nothing records or animations are off (the dot stays plain). Read it only when drawing.
+ */
+@Composable
+private fun rememberRecPulse(recording: Boolean): androidx.compose.runtime.State<Float>? {
+    if (!recording || com.pocketstudio.ui.rememberReducedMotion()) return null
+    val pulse = remember { androidx.compose.runtime.mutableFloatStateOf(1f) }
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        val start = androidx.compose.runtime.withFrameNanos { it }
+        while (true) {
+            com.pocketstudio.ui.withInfiniteMovingFrame { t ->
+                val ms = ((t - start) / 1_000_000L) % 1000L
+                val up = if (ms < 500L) ms / 500f else (1000L - ms) / 500f
+                pulse.floatValue = 1f - 0.65f * androidx.compose.animation.core.FastOutSlowInEasing.transform(up)
+            }
+        }
+    }
+    return pulse
 }

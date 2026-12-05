@@ -171,6 +171,20 @@ class ToutTesterTest {
     }
 
     @Test
+    fun aListeningWhoseWindowIsGoneBeforeItsFirstCheckStillReadsTheSound() {
+        // CI 630: a stall left fewer than a second of reads in the 60 ms window, so « silence, 0 s ».
+        val loud = object : Sonde { override fun lire() = Sonde.Lecture(0, 0.2f, 0.5f, false, true, true) }
+        val t = ToutTester(Journey(Screen(emptySet())), loud, object : Appli {
+            override fun ouvrirStudio() = Unit
+            override fun export() = Appli.ExportVu(false, emptyList(), null)
+            override fun capture(file: File) = false
+            override fun demander(question: String, maxMs: Long): Boolean? = null
+        }, Carnet(File(tmp.root, "w.tsv")), tmp.root)
+        val b = t.ecouter("effet_chorus", 0)
+        assertTrue(b.text(), b.secondes.any { it.peakDb > Ecoute.SILENCE_DB })
+    }
+
+    @Test
     fun theRunPlaysEveryStyleWithTheHeavyOnesColdAndHotAndEndsWithTheScreenOff() {
         val names = ToutTester(Journey(Screen(emptySet())), Still, object : Appli {
             override fun ouvrirStudio() = Unit
@@ -190,6 +204,34 @@ class ToutTesterTest {
     }
 
     @Test
+    fun `rouge - an export that stays on the whole song is retried then refused before it starts`() {
+        // Report 0.22.1-6: the first of three exports while playing came out 306 s long, the whole song, though the
+        // bench had touched « La partie en boucle ». The bench now reads the choice back before « Exporter ».
+        val clicks = mutableListOf<String>()
+        val tags = setOf("space_bar", "tab_Mix", "mixer", "export_what_Loop", "export_format_M4a", "export")
+        val driver = object : JourneyDriver {
+            override fun count(tag: String, merged: Boolean) = if (tag in tags) 1 else 0
+            override fun bounds(tag: String) = Rect(0f, 0f, 10f, 10f)
+            override fun scrollTo(tag: String) = Unit
+            override fun click(tag: String) { clicks += tag }
+            override fun idle(ms: Long) = Thread.sleep(minOf(ms, 5))
+            override fun tags(pattern: Regex) = tags.filter { pattern.matches(it) }
+        }
+        val c = Carnet(File(tmp.root, "x.tsv"))
+        val t = ToutTester(Journey(driver), Still, object : Appli {
+            override fun ouvrirStudio() = Unit
+            override fun export() = Appli.ExportVu(false, emptyList(), null, quoi = "Song")
+            override fun capture(file: File) = false
+            override fun demander(question: String, maxMs: Long): Boolean? = null
+        }, c, tmp.root)
+        val err = runCatching { t.export("m4a") }.exceptionOrNull()
+        assertTrue("$err", err?.message?.contains("morceau entier") == true)
+        assertEquals(2, clicks.count { it == "export_what_Loop" })
+        assertTrue("export" !in clicks)
+        assertTrue(c.lines().any { it.kind == Carnet.NOTE && "boucle" in it.text })
+    }
+
+    @Test
     fun theLatencyIsThreeRoundTripsAndTheirMedian() {
         val c = Carnet(File(tmp.root, "l.tsv"))
         val ms = ArrayDeque(listOf(44.5, null, 61.0))
@@ -206,17 +248,55 @@ class ToutTesterTest {
     }
 
     @Test
+    fun `rouge - a slow round trip says which microphone and speaker path it went through`() {
+        // Report 0.22.1: 83.48 ms against 70, and nothing said whether the microphone or the speaker took the time.
+        val c = Carnet(File(tmp.root, "m.tsv"))
+        val t = ToutTester(Journey(Screen(setOf("space_bar", "tab_Mix"))), Still, object : Appli {
+            override fun ouvrirStudio() = Unit
+            override fun export() = Appli.ExportVu(false, emptyList(), null)
+            override fun capture(file: File) = false
+            override fun demander(question: String, maxMs: Long): Boolean? = null
+            override fun latence(): Double? = 83.48
+            override fun latenceMode() = "micro brut, exclusif ; sortie 192 x 2 échantillons, exclusive, MMAP, estimée 21.30 ms"
+        }, c, tmp.root)
+        val said = t.latence()
+        assertTrue(said, "micro brut, exclusif" in said && "estimée 21.30 ms" in said)
+        assertTrue(c.lines().any { it.kind == Carnet.NOTE && it.text == "mode;micro brut, exclusif ; sortie 192 x 2 échantillons, exclusive, MMAP, estimée 21.30 ms" })
+    }
+
+    @Test
     fun `vert - the true worst block and the longest gap light a played song`() {
         fun light(w: Float, g: Float) = Feux.style(Ecoute.bilan(reads(5) { i -> steady(i).copy(cpuWorst = if (i == 3) w else 0.2f, gapWorst = if (i == 4) g else 1f) }, 3))
         assertEquals(Feu.VERT, light(0.69f, 1f).first)
         assertEquals(Feu.ORANGE to "pire bloc vrai 70 %", light(0.7f, 1f))
         assertEquals(Feu.ORANGE, light(1f, 1f).first)
-        assertEquals(Feu.ROUGE to "pire bloc vrai 120 %", light(1.2f, 1f))
-        assertEquals(Feu.ORANGE to "plus long écart 1,5 blocs", light(0.2f, 1.5f))
-        assertEquals(Feu.ROUGE, light(0.2f, 2.1f).first)
-        assertEquals(Feu.ORANGE, light(0.2f, 2f).first)
+        assertEquals(Feu.ORANGE, light(1.5f, 1f).first)
+        assertEquals(Feu.ROUGE to "pire bloc vrai 160 %", light(1.6f, 1f))
+        assertEquals(Feu.VERT, light(0.2f, 2f).first)
+        assertEquals(Feu.ORANGE to "plus long écart 2,5 blocs", light(0.2f, 2.5f))
+        // Tour 9, C3: a gap over 4 blocks with no dropout counted is orange at most (the gap is divided by the block before).
+        assertEquals(Feu.ORANGE, light(0.2f, 4.1f).first)
+        assertEquals(Feu.ORANGE, light(0.2f, 4f).first)
         // Unknown (0): no light from it.
         assertEquals(Feu.VERT, Feux.style(Ecoute.bilan(reads(5) { steady(it) }, 3)).first)
+    }
+
+    @Test
+    fun `vert - a gap over 4 blocks is red only with a dropout counted, and it is read in ms beside the buffer`() {
+        fun bilan(xruns: Int) = Ecoute.bilan(
+            reads(5) { i -> steady(i).copy(xruns = if (i == 19) 3 + xruns else 3, gapWorst = if (i == 4) 4.3f else 1f, blocMs = 5.33f, tamponBlocs = 2f) }, 3,
+        )
+        val quiet = bilan(0)
+        assertEquals(Feu.ORANGE, Feux.style(quiet).first)
+        assertTrue(Feux.style(quiet).second, "plus long écart 4,3 blocs (≈ 22,9 ms ; tampon 2 blocs de 5,3 ms)" in Feux.style(quiet).second)
+        assertTrue(Feux.depasses(quiet).toString(), Feux.depasses(quiet).isEmpty())
+        assertTrue(quiet.text(), "≈ 22,9 ms ; tampon 2 blocs de 5,3 ms" in quiet.text())
+        val heard = bilan(1)
+        assertEquals(Feu.ROUGE, Feux.style(heard).first)
+        assertTrue(Feux.depasses(heard).toString(), Feux.depasses(heard).any { "plus long écart 4,3 blocs (≈ 22,9 ms" in it && "contre 4 blocs au plus" in it })
+        // The block unknown: the gap in blocks alone, as before.
+        val bare = Ecoute.bilan(reads(5) { i -> steady(i).copy(gapWorst = if (i == 4) 4.3f else 1f) }, 3)
+        assertTrue(Feux.style(bare).second, Feux.style(bare).second == "plus long écart 4,3 blocs")
     }
 
     @Test
@@ -229,5 +309,33 @@ class ToutTesterTest {
         // Nothing known from the engine: neither the blocks nor a level, nothing invented.
         val none = Ecoute.bilan(reads(5) { steady(it).copy(lufs = Float.NaN) }, 3).text()
         assertTrue(none, !none.contains("pire bloc vrai") && !none.contains("LUFS"))
+    }
+
+    @Test
+    fun `rouge - the new song's guide is awaited once the assistant has left, not the old song's behind it`() {
+        // Report 0.22.1 (reggaeton): the song before's « ready » card stood behind the assistant still open, the run
+        // took it for the new one and touched « Écouter le drop » under the assistant.
+        var polls = 0
+        val clicks = ArrayList<String>()
+        val driver = object : JourneyDriver {
+            fun tagsNow() = buildSet {
+                add("guide_card_start.ready"); add("guide_option_drop")
+                if ("wizard_create_now" !in clicks || polls < 20) { add("wizard"); add("wizard_create_now") }
+            }
+            override fun count(tag: String, merged: Boolean): Int { if ("wizard_create_now" in clicks) polls++; return if (tag in tagsNow()) 1 else 0 }
+            override fun bounds(tag: String) = Rect(0f, 0f, 10f, 10f)
+            override fun scrollTo(tag: String) = Unit
+            override fun click(tag: String) { if ("wizard" in tagsNow() && tag == "guide_option_drop") clicks += "UNDER:$tag" else clicks += tag }
+            override fun idle(ms: Long) = Unit
+            override fun tags(pattern: Regex) = tagsNow().filter { pattern.matches(it) }
+        }
+        val t = ToutTester(Journey(driver), Still, object : Appli {
+            override fun ouvrirStudio() = Unit
+            override fun export() = Appli.ExportVu(false, emptyList(), null)
+            override fun capture(file: File) = false
+            override fun demander(question: String, maxMs: Long): Boolean? = null
+        }, Carnet(File(tmp.root, "w.tsv")), tmp.root)
+        t.creerMaintenant()
+        assertTrue("the assistant is still open: $clicks", !Journey(driver).exists("wizard"))
     }
 }

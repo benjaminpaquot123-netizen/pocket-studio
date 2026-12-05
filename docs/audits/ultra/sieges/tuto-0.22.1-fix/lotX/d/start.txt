@@ -1,0 +1,11 @@
+lang=zh-CN
+device=phone
+font=100
+fresh=reel
+gestes.max=300
+mission=tuto-pro
+niveau=1
+timeout.minutes=30
+rejeu=/tmp/claude-0/-home-user-pocket-studio/babfb2ff-4924-54da-98d3-a2b679ae6b65/scratchpad/orig4t/d
+rejeu.n=236
+rejeu.attendu=教程完成：太棒了！

@@ -43,7 +43,7 @@
         },
         {
           "id": "tempo",
-          "text": "À toi : règle le tempo (la vitesse du morceau) sur 105 BPM, 105 battements par minute. « Je le fais » ouvre la fiche Tempo.",
+          "text": "À toi : règle le tempo (la vitesse du morceau) sur 105 BPM, 105 battements par minute. « Y aller » ouvre la fiche Tempo.",
           "textPro": "À toi : règle le tempo sur 105 BPM, celui de Midnight City (M83).",
           "check": "tempo",
           "spot": "tempo",
@@ -52,8 +52,8 @@
         },
         {
           "id": "key",
-          "text": "À toi : « Je le fais » ouvre la fiche Tonalité : touche les deux boutons entourés.",
-          "textPro": "À toi : règle la tonalité sur La mineur, celle de Nightcall (Kavinsky). « Je le fais » ouvre la fiche Tonalité.",
+          "text": "À toi : « Y aller » ouvre la fiche Tonalité : touche les deux boutons entourés.",
+          "textPro": "À toi : règle la tonalité sur La mineur, celle de Nightcall (Kavinsky). « Y aller » ouvre la fiche Tonalité.",
           "why": "Toutes les notes que tu poseras ensuite suivront cette gamme : rien ne sonnera faux.",
           "check": "key",
           "spot": "tuto.key",
@@ -70,7 +70,7 @@
         {
           "id": "ready",
           "text": "Avant de commencer : le kit de la synthwave est déjà chargé, avec une caisse claire et des charleys de LinnDrum, la boîte à rythmes star des années 80. Tu n'as rien à régler.",
-          "textPro": "Déjà prêt : caisse claire et charleys LinnDrum, et les réglages de « Fais-moi un morceau » pour ce style (volumes, place gauche-droite, effets des pads). Chaque piste que tu créeras arrivera avec son son conseillé.",
+          "textPro": "Déjà prêt : caisse claire et charleys LinnDrum, et les réglages du style (volumes, place gauche-droite, effets des pads). Chaque piste que tu créeras arrivera avec son son conseillé.",
           "check": "manual"
         },
         {
@@ -128,7 +128,7 @@
         {
           "id": "hat_vel",
           "levels": "p",
-          "text": "À toi : sur le pad « Charley », mets en « Doux » les 4 coups sur les temps (cases 1, 2, 3, 4) : appui long sur le coup, puis « Doux ». Ceux entre les temps restent forts : ça pousse vers l'avant.",
+          "text": "À toi : sur le pad « Charley », mets en « Doux » les 4 coups sur les temps (cases 1, 5, 9, 13) : appui long sur le coup, puis « Doux ». Ceux entre les temps restent forts : ça pousse vers l'avant.",
           "check": "velocity:hat",
           "spot": "rhythm.pattern",
           "target": "hat",
@@ -138,10 +138,10 @@
           "id": "toms_do",
           "levels": "p",
           "text": "À toi : « Passer à 2 mesures », puis sur le pad des toms, les 4 cases en pointillé à la fin de la mesure 2 : un roulement de batteur pour relancer.",
-          "check": "lane:perc",
+          "check": "lane:tom",
           "spot": "rhythm.pattern",
-          "target": "perc",
-          "listen": "drums:kick,snare,clap,hat,perc"
+          "target": "tom",
+          "listen": "drums:kick,snare,clap,hat,tom"
         },
         {
           "id": "ohat_do",
@@ -156,7 +156,7 @@
           "id": "drums_hear",
           "text": "Écoute ta batterie quelques secondes, puis celle de l'exemple.",
           "check": "listen",
-          "listen": "drums:kick,snare,clap,hat,perc,open_hat",
+          "listen": "drums:kick,snare,clap,hat,tom,open_hat",
           "hearMine": true
         }
       ]
@@ -297,7 +297,7 @@
           "id": "groove_hear",
           "text": "Écoute ta boucle quelques secondes, puis l'exemple.",
           "check": "listen",
-          "listen": "parts:kick,snare,clap,hat,perc,open_hat,bass,pad,lead",
+          "listen": "parts:kick,snare,clap,hat,tom,open_hat,bass,pad,lead",
           "hearMine": true
         },
         {
@@ -387,7 +387,7 @@
           "textPro": "À toi : crée le Pré-refrain : la batterie s'efface (plus de kick, de caisse ni de charleys), il reste les toms, la basse et les accords.",
           "check": "part:Pré-refrain:nokick",
           "spot": "song.parts",
-          "keep": "perc,bass,pad",
+          "keep": "tom,bass,pad",
           "listen": "vs:Couplet:Pré-refrain",
           "why": "Retirer la batterie crée un manque : tout le monde attend qu'elle revienne au Refrain."
         },
@@ -396,7 +396,7 @@
           "text": "À toi : crée le Post-refrain : tout, sauf les accords.",
           "check": "part:Post-refrain:nopad",
           "spot": "song.parts",
-          "keep": "kick,snare,clap,hat,perc,open_hat,bass,lead",
+          "keep": "kick,snare,clap,hat,tom,open_hat,bass,lead",
           "listen": "vs:Refrain:Post-refrain",
           "why": "Sans les accords, le hook ressort."
         },
@@ -448,7 +448,7 @@
           "textPro": "À toi : dans la partie « Pré-refrain », dernière mesure, pad des toms : touche 3 cases à la suite juste avant le dernier temps, un roulement de batteur.",
           "check": "fill",
           "spot": "rhythm.pattern",
-          "target": "perc",
+          "target": "tom",
           "part": "Pré-refrain",
           "listen": "part:Pré-refrain"
         },
@@ -539,7 +539,7 @@
       "steps": [
         {
           "id": "levels",
-          "text": "À toi : dans l'onglet « Mix », baisse un peu les curseurs « Accords » et « Mélodie ». Sous le curseur, « Normal » devient « −2 ».",
+          "text": "À toi : dans l'onglet « Mix », baisse un peu les curseurs « Accords » et « Mélodie ». Sous le curseur, « Normal » devient « −1 ».",
           "textPro": "À toi : baisse un peu les faders « Accords » et « Mélodie ».",
           "check": "changed:volumes:pad,lead",
           "spot": "mixer.strip",

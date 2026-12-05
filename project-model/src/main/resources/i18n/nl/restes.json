@@ -18,6 +18,7 @@
   "Dans le Live, REC enregistre tout ce que tu joues (cases, pads, effets, notes). À l'arrêt, ta prise devient ton morceau : une nouvelle version, ou ajoutée à la suite. « Annuler » la retire d'un coup ; l'ancien morceau reste dans « Versions ».": "In de Live neemt REC alles op wat je speelt (vakken, pads, effecten, noten). Als je stopt, wordt je opname je nummer: een nieuwe versie, of erachter toegevoegd. ‘Annuleren’ haalt hem in één keer weg; het oude nummer blijft in ‘Versies’.",
   "dès %s": "vanaf %s",
   "Frappe forte : un autre son. Le son du pad garde les coups doux.": "Harde slag: een ander geluid. Het geluid van de pad houdt de zachte slagen.",
+  "Pad calé au tempo : ses couches ne jouent pas. Remets-le à sa vitesse pour les entendre.": "Pad op het tempo gezet: de lagen spelen niet. Zet hem terug op zijn eigen snelheid om ze te horen.",
   "format audio illisible": "onleesbaar audioformaat",
   "Pages et packs": "Pagina's en pakketten",
   "Garde le doigt sur un effet : il joue tant que tu appuies, puis tout revient. Filtre et Roulement : monte le doigt pour régler le son ou la vitesse des coups. Avec « Plus » : Montée (un souffle qui monte), Chute (la musique freine), Bégaie (le son se hache).": "Houd je vinger op een effect: het speelt zolang je drukt, daarna komt alles terug. Filter en Roll: schuif je vinger omhoog om de klank of de snelheid van de slagen te kiezen. Met ‘Meer’: Opbouw (een ruis die stijgt), Drop (de muziek remt af), Stotteren (de klank wordt gehakt).",
@@ -52,7 +53,16 @@
   "Avec les envois, chaque piste garde sa réverbe et son écho. Sans, ils sont dans des fichiers à part : tu les règles toi-même dans l'autre logiciel.": "Met de sends houdt elk spoor zijn galm en echo. Zonder staan ze in aparte bestanden: je stelt ze zelf in in de andere software.",
   "D'autres sons pour le même pad, selon la force du coup : les coups doux gardent le son du pad, les coups forts en jouent un autre. La batterie sonne plus vivante.": "Andere geluiden voor dezelfde pad, afhankelijk van hoe hard je slaat: zachte slagen houden het geluid van de pad, harde spelen een ander. De drums klinken levendiger.",
   "%1$s LUFS au lieu de %2$s : plus fort, le son s'écraserait.": "%1$s LUFS in plaats van %2$s: luider zou de klank geplet worden.",
+  "Drop : %1$s LUFS au lieu de %2$s : plus fort, le son s'écraserait.": "Drop: %1$s LUFS in plaats van %2$s: luider zou de klank geplet worden.",
   "Le master s'arrête avant d'écraser les coups : le morceau garde son punch, un peu moins fort que la cible.": "De master stopt voordat hij de klappen plet: het nummer houdt zijn punch, iets zachter dan het doel.",
   "Gros pads": "Grote pads",
-  "Projets retrouvés dans la sauvegarde du téléphone : %d. Leurs sons n'y étaient pas : choisis-les à nouveau sur les pads et les pistes.": "Projecten teruggevonden in de back-up van de telefoon: %d. Hun geluiden zaten er niet in: kies ze opnieuw op de pads en sporen."
+  "Projets retrouvés dans la sauvegarde du téléphone : %d. Leurs sons n'y étaient pas : choisis-les à nouveau sur les pads et les pistes.": "Projecten teruggevonden in de back-up van de telefoon: %d. Hun geluiden zaten er niet in: kies ze opnieuw op de pads en sporen.",
+  "Sans style": "Zonder stijl",
+  "Style du morceau vide : %s ▾": "Stijl van het lege nummer: %s ▾",
+  "Toutes les parties, sans les longues reprises : un titre d'environ 3 minutes.": "Alle delen, zonder de lange herhalingen: een nummer van ongeveer 3 minuten.",
+  "1 passage": "1 passage",
+  "%d passages": "%d passages",
+  "1 partie différente": "1 ander deel",
+  "%d parties différentes": "%d verschillende delen",
+  "« Partager » renomme « %s » en « %s ».": "‘Delen’ hernoemt ‘%s’ naar ‘%s’."
 }

@@ -60,7 +60,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.pocketstudio.app.library.QuickUi
-import com.pocketstudio.app.library.familyLook
 import com.pocketstudio.model.StarterWizard
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.ui.Neon
@@ -93,18 +92,27 @@ internal fun NewProjectPage(
     val busy = quick.creating != null
     // Leaving the page ends a demo still playing.
     DisposableEffect(Unit) { onDispose { actions.stopDemo() } }
+    // Tour 11, T5-DEMO-VIDE: with no project the page is the whole screen and stays after « Retour »: the demo stops anyway.
+    val closing = { actions.stopDemo(); close() }
+    androidx.activity.compose.BackHandler(enabled = !busy) { closing() }
     val context = androidx.compose.ui.platform.LocalContext.current
     // The way to start touched, waiting for « Simple ou Pro ? » (kept through a rotation): see [startOf].
     var pending by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
     var learning by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     // Before the steps below: « Autres façons de commencer » stays open on the way back from them.
     var others by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    // CS-G2: the style of the empty project (null: none, as before).
+    var emptyStyle by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
+    // Lot TUTO-ECRANS, P-g12: the new song's name, the next free one written in already (see [NameField]).
+    // Saved with the name: after a restart (language changed), the untouched default is still recognised as such.
+    val defaultName = androidx.compose.runtime.saveable.rememberSaveable { com.pocketstudio.model.DefaultNames.shown(NewProjectName.suggested) }
+    var name by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(defaultName) }
     if (learning) {
         // Retour: back on « Simple ou Pro ? », one step at a time.
         androidx.activity.compose.BackHandler { learning = false }
         val simple = com.pocketstudio.app.settings.observedSettings().simpleMode
         com.pocketstudio.app.tuto.TutoChooser(
-            start = { style, level -> learning = false; pending = null; leave(); actions.learn(style, level) },
+            start = { style, level -> learning = false; pending = null; NewProjectName.ask(typedName(name, defaultName)); leave(); actions.learn(style, level) },
             close = { learning = false },
             simple = simple,
             fixedLevel = if (simple) com.pocketstudio.model.tuto.TutoLevel.Facile else com.pocketstudio.model.tuto.TutoLevel.Pro,
@@ -116,10 +124,10 @@ internal fun NewProjectPage(
     val asking = pending
     Column(Modifier.fillMaxSize().then(if (asking != null) Modifier.clearAndSetSemantics {} else Modifier).padding(horizontal = 12.dp, vertical = 8.dp).testTag("new_project"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = close, enabled = !busy, modifier = Modifier.testTag("new_project_back")) {
+            IconButton(onClick = closing, enabled = !busy, modifier = Modifier.testTag("new_project_back")) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = tr("Retour"))
             }
-            Text(tr("Nouveau projet"), style = MaterialTheme.typography.headlineSmall, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+            Text(tr("Nouveau morceau"), style = MaterialTheme.typography.headlineSmall, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
         }
         // Rule 17 (hands-on audit G9): the page says when more waits below (a fade, « ↓ 2 autres »).
         val hint = com.pocketstudio.ui.rememberScrollHint()
@@ -128,16 +136,21 @@ internal fun NewProjectPage(
             Modifier.fillMaxSize().verticalScroll(hint.scroll).testTag("new_project_list"),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
+            NameField(name, !busy, Modifier.scrollHintItem(hint)) { name = it }
             BigChoice(Icons.Filled.School, tr("J'apprends"), tr("Tu fais tout le morceau toi-même, étape par étape : je t'explique et je vérifie."),
                 Neon.Acid, !busy, "start_learn", Modifier.scrollHintItem(hint)) { pending = START_LEARN }
             BigChoice(Icons.Filled.Bolt, tr("Fais-moi un morceau"), tr("Choisis un style : l'appli fait le morceau, le Guide t'aide à le finir."),
                 Neon.Cyan, !busy, "starter_wizard", Modifier.scrollHintItem(hint)) { pending = START_WIZARD }
             // Hands-on audit G11: the home screen's promise « Un style en une touche » kept here, one touch on a style.
             OneTouchStyles(quick, busy, Modifier.scrollHintItem(hint)) { pending = START_QUICK + it }
-            BigChoice(Icons.Filled.Edit, tr("Je pars de zéro"), tr("Aucune note : une batterie, une Acid\u00A0303 et un synthé attendent les tiennes."),
-                Neon.Amber, !busy, "start_empty", Modifier.scrollHintItem(hint)) {
-                starters.indexOfFirst { it.group == StarterGroup.Empty }.takeIf { it >= 0 }?.let { pending = START_STARTER + it }
+            BigChoice(Icons.Filled.Edit, tr("Je pars de zéro"), tr("Aucune note : une batterie et un synthé attendent les tiennes."),
+                Neon.TextSecondary, !busy, "start_empty", Modifier.scrollHintItem(hint)) {
+                if (actions.createEmpty != null) pending = START_EMPTY + emptyStyle.orEmpty()
+                else starters.indexOfFirst { it.group == StarterGroup.Empty }.takeIf { it >= 0 }?.let { pending = START_STARTER + it }
             }
+            // Lot UI-RESTES, CS-G2 (tour 13: « Partir de zéro » made a project without a style, its level target and
+            // tempo left to chance): a style chosen before the touch, « Sans style » as before by default.
+            if (actions.createEmpty != null) EmptyStyle(emptyStyle, !busy, Modifier.scrollHintItem(hint)) { emptyStyle = it }
             val open = others || busy || quick.error != null
             // Rule 13: a fold says what it hides.
             com.pocketstudio.ui.Disclosure(
@@ -147,7 +160,7 @@ internal fun NewProjectPage(
                     com.pocketstudio.ui.Hidden(tr("Rythme de départ")),
                     com.pocketstudio.ui.Hidden(tr("Démos")),
                     actions.remix?.let { com.pocketstudio.ui.Hidden(tr("Remix")) },
-                    com.pocketstudio.ui.Hidden(tr("Importer un projet")),
+                    com.pocketstudio.ui.Hidden(tr("Importer un morceau")),
                 ),
                 open = open, onToggle = { if (!busy) others = !others },
                 modifier = Modifier.scrollHintItem(hint).testTag("start_others"),
@@ -162,6 +175,10 @@ internal fun NewProjectPage(
             if (asking == START_LEARN) learning = true
             else {
                 pending = null
+                // LOT-TUTO-ECRANS-3: a name typed here names every way's song (the wizard's after its steps); « Mon style »
+                // names its style in its own step. Left as written in, the song keeps its own (a style's, a beat's).
+                val typed = typedName(name, defaultName)?.takeIf { !asking.startsWith(START_CUSTOM) }
+                if (asking == START_WIZARD) NewProjectName.ask(typed, NewProjectName.WIZARD_KEEP_MS) else NewProjectName.ask(typed)
                 startOf(asking, starters, actions, leave)
             }
         }
@@ -185,6 +202,42 @@ private const val START_WIZARD = "wizard"
 private const val START_STARTER = "starter:"
 private const val START_QUICK = "quick:"
 private const val START_CUSTOM = "custom:"
+private const val START_EMPTY = "empty:"
+
+/** P-g12: the name typed in « Nom du morceau », null when left as written in (the catalog's own free name then). */
+private fun typedName(name: String, defaultName: String) = name.trim().takeIf { it != defaultName }
+
+/**
+ * Lot TUTO-ECRANS, P-g12 (every new song was « Mon projet 3 », renamed afterwards in « Mes projets »): « Nom du
+ * morceau » at the top of the page, the next free name written in already; the song made by « Je pars de zéro », a
+ * starting beat or a style in one touch takes it. No step more: one touch still makes the song.
+ */
+@Composable
+private fun NameField(name: String, enabled: Boolean, modifier: Modifier, change: (String) -> Unit) {
+    // A row that opens a small window, as « Renommer » in « Mes projets »: no text field inside the scrolling list (its
+    // focus scrolls the list by an animation, and a stray touch would bring up the keyboard).
+    var editing by androidx.compose.runtime.remember { mutableStateOf(false) }
+    TextButton(onClick = { editing = true }, enabled = enabled, modifier = modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("new_project_name")) {
+        Text(tr("Nom du morceau : %s", name) + "  ✎", style = MaterialTheme.typography.bodyLarge, color = Neon.TextPrimary,
+            maxLines = 2, modifier = Modifier.fillMaxWidth())
+    }
+    if (editing) {
+        var typed by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(name) }
+        com.pocketstudio.ui.ScaledAlertDialog(
+            onDismissRequest = { editing = false },
+            title = { Text(tr("Nom du morceau")) },
+            text = {
+                com.pocketstudio.app.ui.NameField(typed, { typed = it }, com.pocketstudio.model.ProjectCatalog.MAX_NAME, tr("Nom du morceau"),
+                    modifier = Modifier.testTag("new_project_name_field"))
+            },
+            confirmButton = {
+                TextButton(onClick = { change(typed.trim()); editing = false }, enabled = typed.isNotBlank(),
+                    modifier = Modifier.testTag("new_project_name_ok")) { Text(tr("OK")) }
+            },
+            dismissButton = { TextButton(onClick = { editing = false }) { Text(tr("Annuler")) } },
+        )
+    }
+}
 
 /** Runs the way to start [key] stands for, once its mode is chosen. */
 private fun startOf(key: String, starters: List<ProjectStarter>, actions: ProjectsActions, leave: () -> Unit) {
@@ -193,6 +246,32 @@ private fun startOf(key: String, starters: List<ProjectStarter>, actions: Projec
         key.startsWith(START_STARTER) -> key.removePrefix(START_STARTER).toIntOrNull()?.takeIf { it in starters.indices }?.let { leave(); actions.create(it) }
         key.startsWith(START_QUICK) -> actions.quickStyle(key.removePrefix(START_QUICK))
         key.startsWith(START_CUSTOM) -> actions.customStyle(key.removePrefix(START_CUSTOM))
+        key.startsWith(START_EMPTY) -> actions.createEmpty?.let { leave(); it(key.removePrefix(START_EMPTY).ifEmpty { null }) }
+    }
+}
+
+/**
+ * CS-G2: « Style : Sans style ▾ » under « Je pars de zéro », a menu of the assistant's styles: the empty project takes
+ * its tempo and its level target ([com.pocketstudio.model.Project.style]).
+ */
+@Composable
+private fun EmptyStyle(style: String?, enabled: Boolean, modifier: Modifier, pick: (String?) -> Unit) {
+    var open by androidx.compose.runtime.remember { mutableStateOf(false) }
+    val name = style?.let(com.pocketstudio.model.StarterWizard::style)?.let { s -> tr(s.name) } ?: tr("Sans style")
+    Box(modifier.fillMaxWidth().padding(start = 12.dp)) {
+        TextButton(onClick = { open = true }, enabled = enabled, modifier = Modifier.heightIn(min = 48.dp).testTag("start_empty_style")) {
+            Text(tr("Style du morceau vide : %s ▾", name), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
+        }
+        com.pocketstudio.ui.ScaledDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            androidx.compose.material3.DropdownMenuItem(
+                text = { Text(tr("Sans style")) }, onClick = { open = false; pick(null) }, modifier = Modifier.testTag("start_empty_style_none"),
+            )
+            com.pocketstudio.model.StarterWizard.STYLES.forEach { s ->
+                androidx.compose.material3.DropdownMenuItem(
+                    text = { Text(tr(s.name)) }, onClick = { open = false; pick(s.id) }, modifier = Modifier.testTag("start_empty_style_${s.id}"),
+                )
+            }
+        }
     }
 }
 
@@ -216,8 +295,9 @@ private fun BigChoice(icon: ImageVector, title: String, line: String, accent: an
     }
 }
 
-/** The five styles of [OneTouchStyles], one per family a beginner knows by name. */
-internal val ONE_TOUCH_STYLES = listOf("techno", "house", "trap", "pop", "lofi")
+/** The six styles of [OneTouchStyles], one per family a beginner knows by name. */
+// Tour 12, CS-G2: Dubstep among them (it was six touches away, under « Autres façons de commencer » › Bass music).
+internal val ONE_TOUCH_STYLES = listOf("techno", "house", "trap", "pop", "lofi", "dubstep")
 
 /**
  * Hands-on audit G11 (« Un style en une touche » promised on the home screen took 5 touches): a card of its own, the
@@ -229,7 +309,8 @@ internal val ONE_TOUCH_STYLES = listOf("techno", "house", "trap", "pop", "lofi")
 @Composable
 private fun OneTouchStyles(quick: QuickUi, busy: Boolean, modifier: Modifier, pick: (String) -> Unit) {
     val shape = RoundedCornerShape(18.dp)
-    val accent = ONE_TOUCH_COLOR
+    // Tour 11, mo3 (T12): the accent orange, no violet (DESIGN rule 15).
+    val accent = Neon.Cyan
     Column(
         modifier.fillMaxWidth()
             .showcasePanel(shape, accent = accent.copy(alpha = 0.8f), edge = 1.5.dp, wash = 0.17f)
@@ -256,13 +337,12 @@ private fun OneTouchStyles(quick: QuickUi, busy: Boolean, modifier: Modifier, pi
     }
 }
 
-/** The card's colour: the Bass music family's violet (no new accent, rule 15). */
-private val ONE_TOUCH_COLOR = androidx.compose.ui.graphics.Color(0xFFB388FF)
 
 /** One style of [OneTouchStyles]: its name in a pill of its family's colour; a wheel in it while its song is prepared. */
 @Composable
 private fun OneTouchChip(s: StarterWizard.Style, preparing: Boolean, enabled: Boolean, onClick: () -> Unit) {
-    val color = familyLook(s.family).second
+    // Tour 11, mo3 (T12): every style in the accent orange (the families' colours were blue, violet and yellow).
+    val color = Neon.Cyan
     val pill = RoundedCornerShape(50)
     Row(
         Modifier.heightIn(min = 48.dp).clip(pill).background(color.copy(alpha = if (preparing) 0.32f else 0.16f))
@@ -325,7 +405,7 @@ private fun OtherStarts(starters: List<ProjectStarter>, quick: QuickUi, actions:
             // The Remix opens on the project already open: no new project, no mode to choose.
             Icons.Filled.Album, !busy) { leave(); remix() }
     }
-    StarterRow(tr("Importer un projet (.zip)"), tr("Un projet envoyé depuis un autre téléphone."), "import", Icons.Filled.FolderOpen, !busy) { actions.importZip() }
+    StarterRow(tr("Importer un morceau (.zip)"), tr("Un morceau envoyé depuis un autre téléphone."), "import", Icons.Filled.FolderOpen, !busy) { actions.importZip() }
 }
 
 /** A simple starter (the starting beat, the empty project): an icon, its name, a line, a chevron. */
@@ -345,7 +425,8 @@ private fun StarterRow(title: String, description: String, tag: String, icon: Im
             }
             Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
                 Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                Text(description, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                // Tour 11, A4-L5b: the whole line, whatever the text size (was cut on « … » at 200 %).
+                Text(description, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
             }
             Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, tint = Neon.TextSecondary)
         }
@@ -380,8 +461,8 @@ private fun DemoRow(s: ProjectStarter, index: Int, quick: QuickUi, actions: Proj
                 }
             }
             Column(Modifier.weight(1f).padding(start = 12.dp, end = 4.dp)) {
-                Text(tr(s.title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                Text(tr(s.description), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(tr(s.title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                Text(tr(s.description), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
             }
         }
     }
@@ -396,7 +477,8 @@ private fun DemoRow(s: ProjectStarter, index: Int, quick: QuickUi, actions: Proj
 private fun QuickStyleCard(s: StarterWizard.Style, quick: QuickUi, ask: (String) -> Unit) {
     val preparing = quick.creating == s.id
     val busy = quick.creating != null
-    val color = familyLook(s.family).second
+    // Tour 11, mo3 (T12): every style in the accent orange (the families' colours were blue, violet and yellow).
+    val color = Neon.Cyan
     Card(
         colors = CardDefaults.cardColors(containerColor = Neon.SurfaceHigh),
         border = if (preparing) BorderStroke(1.5.dp, Neon.Cyan) else null,
@@ -407,7 +489,7 @@ private fun QuickStyleCard(s: StarterWizard.Style, quick: QuickUi, ask: (String)
             Column(Modifier.weight(1f).padding(start = 12.dp, end = 4.dp, top = 10.dp, bottom = 2.dp)) {
                 Row(Modifier.padding(end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(tr(s.name), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = if (preparing) Neon.Cyan else Neon.TextPrimary,
-                        maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+                        modifier = Modifier.weight(1f))
                     Text("${s.bpm.roundToInt()} BPM · ${com.pocketstudio.app.library.StyleLengths.label(s)}", style = MaterialTheme.typography.labelMedium, color = color, maxLines = 1,
                         modifier = Modifier.padding(start = 8.dp).clip(RoundedCornerShape(50)).background(color.copy(alpha = 0.16f)).padding(horizontal = 8.dp, vertical = 2.dp))
                 }
@@ -418,7 +500,7 @@ private fun QuickStyleCard(s: StarterWizard.Style, quick: QuickUi, ask: (String)
                     }
                 } else {
                     Text(tr(s.description), style = MaterialTheme.typography.bodySmall, color = Neon.TextPrimary.copy(alpha = 0.72f),
-                        maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(end = 8.dp))
+                        modifier = Modifier.padding(end = 8.dp))
                 }
                 // The touch on the card makes the song; the assistant is the second, quieter way.
                 // Two lines, not one row: neither is ever cut, whatever the language or the text size.

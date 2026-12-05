@@ -183,6 +183,8 @@ class InAppDriverTest {
         assertEquals(1, started)
         // Nothing run yet: « Tout tester » first; once over, its verdict in lights.
         etat = Robot.Etat()
+        // MENUS-V19: « Tout tester » is under the folded « Autres tests ».
+        j.tap("bentest_autres")
         j.await("bentest_tout")
         j.tap("bentest_tout")
         assertEquals(1, tout)
@@ -206,6 +208,32 @@ class InAppDriverTest {
         }
         assertEquals(true, onMain)
         assertEquals("boum", failure?.message)
+    }
+
+    /**
+     * FIX-PADLIVE: Pad Live is drawn over the studio in the same window, the studio's nodes still in the tree. The
+     * robot reads only Pad Live then: the studio's « top_projects » is not on screen, as for a finger.
+     */
+    @Test
+    fun theStudioUnderPadLiveIsNotReadAsOnScreen() {
+        var padlive by mutableStateOf(true)
+        compose.setContent {
+            Box(Modifier.fillMaxSize()) {
+                Column {
+                    Box(Modifier.size(80.dp).testTag("top_projects"))
+                    Box(Modifier.size(80.dp).testTag("space_bar"))
+                }
+                if (padlive) Box(Modifier.fillMaxSize().testTag("padlive")) { Box(Modifier.size(80.dp).testTag("padlive_back")) }
+            }
+        }
+        compose.waitForIdle()
+        assertEquals("the studio under Pad Live", 0, driver.count("top_projects", true))
+        assertEquals(1, driver.count("padlive_back", true))
+        assertTrue("the screen's tags: ${driver.ecran()}", "space_bar" !in driver.ecran() && "padlive" in driver.ecran())
+        assertTrue(driver.tags(Regex(".+")).none { it == "top_projects" })
+        padlive = false
+        compose.waitForIdle()
+        assertEquals("Pad Live closed: the studio again", 1, driver.count("top_projects", true))
     }
 
     private object NoSound : Sonde {

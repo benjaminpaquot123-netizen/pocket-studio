@@ -99,7 +99,8 @@ class StarterWizardTest {
 
     @Test
     fun melodicPartsAreInTheKeyAndLocked() {
-        for (style in StarterWizard.STYLES) {
+        // On the styles without their format v2 body (its tracks: BodyHeardTest, StyleBodyTest).
+        for (style in StarterWizard.STYLES.map { PlainStyles.plain(it) }) {
             // The proposed sounds exist in the library, and the bass rhythm is a bar.
             StarterWizard.Part.entries.forEach { part ->
                 val first = StarterWizard.soundsFor(part, style).first()
@@ -259,8 +260,9 @@ class StarterWizardTest {
             assertEquals(line.role.title, expected, p.drumsIn(line.role))
         }
         val (bass, pad, lead) = p.instrumentTracks
-        // The pop's chords are a piano: its track is named so (a beginner looks for « le piano »).
-        assertEquals(listOf("Basse", "Piano", "Lead"), listOf(bass.name, pad.name, lead.name))
+        // The pop's chords are now the chosen stab of the selection pack, no longer a piano: « Accords »
+        // (a beginner does not look for a piano that is not there; StyleRecipes falls back to the preset).
+        assertEquals(listOf("Basse", "Accords", "Lead"), listOf(bass.name, pad.name, lead.name))
         assertEquals(listOf(false, true, true, false), p.notesIn(bass.id))
         assertEquals(listOf(false, false, true, true), p.notesIn(pad.id))
         assertEquals(listOf(true, true, true, true), p.notesIn(lead.id))
@@ -342,7 +344,7 @@ class StarterWizardTest {
         val club = StarterWizard.scenePlan(setOf(R.Kick, R.Hat), setOf(P.Bass, P.Pad), acid = false, signature = P.Pad, form = StarterWizard.SongForm.Club)
         assertEquals(setOf(0, 1, 2, 3), club.parts[P.Pad])
         // Built: a style whose chords are its signature has them in every scene.
-        val boomBap = StarterWizard.style("boom_bap")!!.let { it.copy(melody = it.melody.copy(signature = P.Pad)) }
+        val boomBap = PlainStyles.plain("boom_bap").let { it.copy(melody = it.melody.copy(signature = P.Pad)) }
         val parts = listOf(P.Bass, P.Pad).associateWith { StarterWizard.soundsFor(it, boomBap).first() }
         val p = StarterWizard.build(boomBap, boomBap.lines.associate { it.role to null }, StarterWizard.Mood.Dark, parts)
         // Its Pont too (the chords without kick nor bass), and every variant of the song.
@@ -480,10 +482,10 @@ class StarterWizardTest {
         com.pocketstudio.model.i18n.I18n.lang = com.pocketstudio.model.i18n.Lang.EN
         try {
             val house = StarterWizard.build(StarterWizard.style("house")!!, StarterWizard.style("house")!!.lines.associate { it.role to null })
-            // G0: the last Drop's own scene (« Drop 3 ») after the others.
-            assertEquals(listOf("Intro", "Groove", "Drop", "Break", "Intro 2", "Montée", "Montée 2", "Drop 2", "Drop 3"), house.allScenes.filter { !it.isDrumBar() }.map { it.label })
+            // G0: the last Drop's own scene (« Drop 3 ») after the others, then the « Fin ».
+            assertEquals(listOf("Intro", "Groove", "Drop", "Break", "Intro 2", "Montée", "Montée 2", "Drop 2", "Drop 3", "Fin"), house.allScenes.filter { !it.isDrumBar() }.map { it.label })
             // Then the one-bar drum scenes (fills, crashes), named too.
-            assertTrue(house.allScenes.drop(9).all { it.isDrumBar() })
+            assertTrue(house.allScenes.drop(10).all { it.isDrumBar() })
             assertEquals("D · Break", house.sceneTitle(3))
             assertEquals(listOf("F · Build-up", "G · Build-up 2", "H · Drop 2"), (5..7).map { house.sceneTitle(it) })
             val pop = StarterWizard.build(StarterWizard.style("pop")!!, emptyMap())
@@ -509,9 +511,10 @@ class StarterWizardTest {
                 val spec = plan.variants[i - plan.count]
                 assertEquals("${style.name} $mood ${sc.label}", sc.label, spec.label)
                 val roles = sc.drums.lanes.indices.filter { sc.drums.lanes[it].hits.isNotEmpty() }.mapNotNull { lane -> R.entries.firstOrNull { it.lane == lane } }
-                // G0: the last Drop's scene adds a layer of its own (an open hat, a percussion, claps).
+                // G0: the last Drop's scene adds a layer of its own (an open hat, a percussion, claps). Pad 8
+                // is the toms fill's high tom (DrumHumanizer); pad 9 stays the snap's (format v2).
                 val layer = if (spec.extra) setOf(R.OpenHat, R.Perc2, R.Hat, R.Clap) else emptySet()
-                assertTrue("${style.name} $mood ${sc.label} $roles", roles.all { it in lines.keys || it == R.Ride || it in layer || (on808 && it == R.Bass808) })
+                assertTrue("${style.name} $mood ${sc.label} $roles", roles.all { it in lines.keys || it == R.Ride || it in layer || (on808 && it == R.Bass808) || it == R.Tom })
             }
             // Cumulative over the first three (a line in a section is in every section after it); with a
             // Montée, what the Intro and the Montée play is in the Drop, and the Montée has no kick; a rap
@@ -600,7 +603,8 @@ class StarterWizardTest {
 
     @Test
     fun theStylesEffectsGoOnWhatIsUsed() {
-        val base = StarterWizard.style("lofi")!!
+        // Without a counter-melody, a riser or a vocal: their tracks would take mixer channels of their own.
+        val base = PlainStyles.plain("lofi").let { it.copy(melody = it.melody.copy(counter = null), riser = false, vocal = null) }
         val style = base.copy(
             effects = listOf(
                 StarterWizard.StyleFx("pad", insert = "VINYL"),
@@ -666,6 +670,53 @@ class StarterWizardTest {
         assertEquals(emptySet<P>(), StarterWizard.defaultParts(StarterWizard.style("acid_techno")!!))
         assertEquals(emptySet<P>(), StarterWizard.defaultParts(StarterWizard.style("acid_house")!!))
         for (s in StarterWizard.STYLES) assertEquals(s.name, s.melody.parts, StarterWizard.defaultParts(s))
+    }
+
+    /** C2 « Un morceau Rétro techno de l'assistant fait entendre sa ligne Acid au moins dans les grooves et les drops. » */
+    @Test
+    fun aRetroTechnoSongPlaysItsAcidLineInTheGroovesAndDrops() {
+        val style = StarterWizard.style("retro_techno")!!
+        assertTrue(style.melody.acid != null)
+        val lines = style.lines.associate { it.role to null as PadSample? }
+        for (parts in listOf(StarterWizard.defaultParts(style), P.entries.toSet())) {
+            val p = StarterWizard.build(style, lines, StarterWizard.Mood.Dark, parts.associateWith { StarterWizard.soundsFor(it, style).first() })
+            val labels = p.allScenes.map { it.label }
+            // The Groove builds up layer by layer (its first piece may still be drums alone): each Groove and
+            // Drop section plays the line, its main scene and every Drop piece in full.
+            var checked = 0
+            for (stem in listOf("Groove", "Drop")) {
+                val pieces = p.song.filter { labels.getOrNull(it.scene).orEmpty().substringBefore(' ') == stem }
+                assertTrue("no $stem", pieces.isNotEmpty())
+                checked++
+                assertTrue("$stem plays no acid note", pieces.any { p.partView(it).acid.steps.any { s -> s.gate } })
+                for (part in pieces) {
+                    val label = labels[part.scene]
+                    if (label == stem || stem == "Drop") assertTrue("$label plays no acid note", p.partView(part).acid.steps.any { it.gate })
+                }
+            }
+            assertTrue(checked > 0)
+        }
+    }
+
+    /** C6 « Je peux ajouter une partie Couplet à mon morceau Dubstep. » */
+    @Test
+    fun dubstepACoupletPartIsAddedInOneGesture() {
+        val style = StarterWizard.style("dubstep")!!
+        val lines = style.lines.associate { it.role to null as PadSample? }
+        for (parts in listOf(StarterWizard.defaultParts(style), P.entries.toSet())) {
+            val p = StarterWizard.build(style, lines, StarterWizard.Mood.Dark, parts.associateWith { StarterWizard.soundsFor(it, style).first() })
+            val once = p.withCouplet()
+            assertEquals(p.song.size + 1, once.song.size)
+            val added = once.song[once.songEndPlace() - 1]
+            assertEquals("Couplet", once.sceneLabel(added.scene))
+            assertTrue("the Couplet plays something", once.partHeard(added))
+            // Its drums and its bass, not the whole Drop.
+            assertTrue(once.partView(added).drums.lanes.any { it.hits.isNotEmpty() })
+            // Again: the same Couplet once more, no new scene.
+            val twice = once.withCouplet()
+            assertEquals(once.song.size + 1, twice.song.size)
+            assertEquals(added.scene, twice.song[twice.songEndPlace() - 1].scene)
+        }
     }
 }
 

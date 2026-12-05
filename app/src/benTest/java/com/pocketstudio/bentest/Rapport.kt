@@ -10,11 +10,13 @@ import java.util.Locale
  * agent's tables) from the logbook, with the verdict in plain words.
  */
 object Rapport {
-    data class Bilan(val reussies: Int, val ratees: Int, val plantages: Int, val restantes: Int) {
+    /** [nonConcluantes]: ended without a failure, but their last light is grey (not measured): never counted as passed (RV-R4). */
+    data class Bilan(val reussies: Int, val ratees: Int, val plantages: Int, val restantes: Int, val nonConcluantes: Int = 0) {
         fun verdict(): String = buildList {
             add("$reussies réussie" + if (reussies > 1) "s" else "")
             add("$ratees ratée" + if (ratees > 1) "s" else "")
             add("$plantages plantage" + if (plantages > 1) "s" else "")
+            if (nonConcluantes > 0) add("$nonConcluantes non concluante" + if (nonConcluantes > 1) "s" else "")
             if (restantes > 0) add("$restantes pas faite" + if (restantes > 1) "s" else "")
         }.joinToString(", ")
     }
@@ -62,21 +64,24 @@ object Rapport {
 
     fun bilan(lines: List<Carnet.Ligne>, etapes: List<Etape>): Bilan {
         fun last(step: String) = lines.lastOrNull { it.step == step && it.kind in ENDS }?.kind
+        val gris = feux(lines, etapes).filterValues { it == Feu.GRIS }.keys
         val ends = etapes.map { last(it.name) }
-        return Bilan(ends.count { it == Carnet.REUSSI }, ends.count { it == Carnet.ECHEC }, ends.count { it == Carnet.PLANTAGE }, ends.count { it == null })
+        val passed = etapes.filter { last(it.name) == Carnet.REUSSI }
+        return Bilan(passed.count { it.name !in gris }, ends.count { it == Carnet.ECHEC }, ends.count { it == Carnet.PLANTAGE }, ends.count { it == null }, passed.count { it.name in gris })
     }
 
     /** [about]: the app's version and commit, the device, Android. */
     /** [tout]: « Tout tester » (each step's light, the verdict in lights). */
     /** [micro]: « Écoute au micro » (lights, its section). */
-    fun markdown(lines: List<Carnet.Ligne>, etapes: List<Etape>, about: List<Pair<String, String>>, tout: Boolean = false, retest: Int? = null, oreille: Boolean = false, micro: Boolean = false): String = buildString {
+    /** [scenarios]: « Scénarios » (the verdict counts as resume.md does: a red light fails a scenario that ended). */
+    fun markdown(lines: List<Carnet.Ligne>, etapes: List<Etape>, about: List<Pair<String, String>>, tout: Boolean = false, retest: Int? = null, oreille: Boolean = false, micro: Boolean = false, scenarios: Boolean = false): String = buildString {
         appendLine(if (micro) "# BenStudio Test : écoute au micro" else if (oreille) "# BenStudio Test : questions à l'oreille" else if (tout) "# BenStudio Test : tout tester" else "# BenStudio Test : essai éclair")
         appendLine()
         if (retest != null) { appendLine("**${Retest.entete(retest)}**"); appendLine() }
         about.forEach { (k, v) -> appendLine("- $k : $v") }
         appendLine()
-        appendLine("**Verdict : ${if (oreille) QuestionsOreille.verdict(lines) else bilan(lines, etapes).verdict()}**")
-        val feux = if (tout) feux(lines, etapes) else emptyMap()
+        appendLine("**Verdict : ${if (oreille) QuestionsOreille.verdict(lines) else if (scenarios) Scenarios.verdict(lines) else bilan(lines, etapes).verdict()}**")
+        val feux = feux(lines, etapes)
         if (tout) appendLine("\n**Feux : ${bilanFeux(lines, etapes).verdict()}**")
         appendLine()
         appendLine(if (tout) "| Étape | Feu | Résultat | Durée | Ce qu'il a vu |" else "| Étape | Résultat | Durée | Ce qu'il a vu |")
@@ -85,7 +90,7 @@ object Rapport {
             val begin = lines.lastOrNull { it.step == e.name && it.kind == Carnet.DEBUT }
             val end = lines.lastOrNull { it.step == e.name && it.kind in ENDS }
             val result = when (end?.kind) {
-                Carnet.REUSSI -> "✅ réussie"
+                Carnet.REUSSI -> if (feux[e.name] == Feu.GRIS) "⚪ non concluant" else "✅ réussie"
                 Carnet.ECHEC -> "❌ ratée"
                 Carnet.PLANTAGE -> "💥 plantage"
                 else -> "pas faite"

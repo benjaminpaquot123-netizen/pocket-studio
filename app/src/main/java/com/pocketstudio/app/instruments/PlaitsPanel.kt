@@ -34,7 +34,9 @@ internal fun PlaitsPanel(ui: InstrumentUi) {
     )
     PlaitsPatch.FAMILIES.forEach { (family, models) ->
         val look = SoundLooks.of(family)
-        FoldSection(tr(family), color = look.color, foldKey = "Plaits : $family", spacing = 8.dp, subtle = true) {
+        // Tour 9, series 3, N8: a melody's sound showed drum buttons up front; the drums start folded (open on a drum sound).
+        val drums = family == "Batterie" && p.model !in models
+        FoldSection(tr(family), color = look.color, foldKey = "Plaits : $family", spacing = 8.dp, subtle = true, startFolded = drums) {
             TileGrid(models.size) { k, m ->
                 val model = models[k]
                 SoundTile(
@@ -65,7 +67,9 @@ internal fun PlaitsPanel(ui: InstrumentUi) {
         }
         if (asked != null) {
             // Dashed and found by the step's ring and « Montre-moi », as the synth's own knob would be.
-            Column(Modifier.fillMaxWidth().spot("synth_knob_$asked").then(com.pocketstudio.app.tuto.tutoDashed()).padding(6.dp).testTag("tuto_knob_$asked")) { body() }
+            // Tour 9, T22: the step's other knobs (« Résonance », drawn over « Coupure ») kept in sight with this one.
+            val others = com.pocketstudio.app.tuto.TutoHints.knobs.filter { it != asked }.map { "synth_knob_$it" }
+            Column(Modifier.fillMaxWidth().spot("synth_knob_$asked", revealFrom = others).then(com.pocketstudio.app.tuto.tutoDashed()).padding(6.dp).testTag("tuto_knob_$asked")) { body() }
         } else body()
     }
 }

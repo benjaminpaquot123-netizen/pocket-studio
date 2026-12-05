@@ -69,5 +69,13 @@
   "dans le triolet": "ट्रिपलेट के अंदर",
   "triolet, %1$d coups sur %2$d cases": "ट्रिपलेट, %2$d खानों में %1$d चोट",
   "Fin (partie)": "अंत",
-  "Les pads sonnent, les cases gardent les coups. Appui long : changer le son.": "पैड बजते हैं, खाने हिट्स रखते हैं। लॉन्ग प्रेस: साउंड बदलो।"
+  "Les pads sonnent, les cases gardent les coups. Appui long : changer le son.": "पैड बजते हैं, खाने हिट्स रखते हैं। लॉन्ग प्रेस: साउंड बदलो।",
+  "Un son reste pour qu'elle ne soit pas muette.": "एक आवाज़ बची रहती है ताकि यह चुप न हो।",
+  "Fait : un Couplet ajouté à la fin du morceau": "हो गया: गाने के अंत में एक अंतरा जोड़ा",
+  "Une mesure de moins": "एक बार कम",
+  "Une mesure de plus": "एक बार ज़्यादा",
+  "%d bouts": "%d टुकड़े",
+  "Voir les bouts": "टुकड़े दिखाएँ",
+  "Cacher les bouts": "टुकड़े छिपाएँ",
+  "Ajouter un Couplet": "एक अंतरा जोड़ें"
 }

@@ -3,7 +3,7 @@ package com.pocketstudio.app.journey
 import androidx.compose.ui.geometry.Rect
 
 /**
- * What [Journey] does on the screen, six moves and nothing else, by the screens' test tags in
+ * What [Journey] does on the screen, seven moves and nothing else, by the screens' test tags in
  * every window of the app (the activity, its dialogs and sheets). Two drivers: the compose test
  * rule's (sharedTest, the tests' paths) and the in-app one of « BenStudio Test » (src/benTest:
  * it reads Compose's semantics tree and sends real touches).
@@ -26,4 +26,7 @@ interface JourneyDriver {
 
     /** The tags on screen that match [pattern] (the keys of a keyboard, the cells of a grid). */
     fun tags(pattern: Regex): List<String>
+
+    /** Whether the one node tagged [tag] takes a touch (report 0.22.1: in Pro ↷ shows greyed until there is something to redo). */
+    fun enabled(tag: String): Boolean = true
 }

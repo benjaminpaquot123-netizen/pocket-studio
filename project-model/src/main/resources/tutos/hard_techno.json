@@ -34,8 +34,8 @@
         },
         {
           "id": "tempo",
-          "text": "À toi : règle le tempo (la vitesse du morceau) sur 150 BPM, 150 battements par minute. « Je le fais » ouvre la fiche Tempo.",
-          "textPro": "À toi : règle le tempo sur 150 BPM. « Je le fais » ouvre la fiche Tempo.",
+          "text": "À toi : règle le tempo (la vitesse du morceau) sur 150 BPM, 150 battements par minute. « Y aller » ouvre la fiche Tempo.",
+          "textPro": "À toi : règle le tempo sur 150 BPM. « Y aller » ouvre la fiche Tempo.",
           "check": "tempo",
           "spot": "tempo",
           "listen": "drums:kick",
@@ -43,8 +43,8 @@
         },
         {
           "id": "key",
-          "text": "À toi : choisis la couleur du morceau, très sombre : Fa♯ phrygien. « Je le fais » ouvre la fiche Tonalité, les bons boutons y sont entourés.",
-          "textPro": "À toi : règle la tonalité sur Fa♯ phrygien. Ton kick et ton rumble sont accordés sur Fa♯ : ils sonnent avec le reste comme un seul instrument. « Je le fais » ouvre la fiche Tonalité.",
+          "text": "À toi : choisis la couleur du morceau, très sombre : Fa♯ phrygien. « Y aller » ouvre la fiche Tonalité, les bons boutons y sont entourés.",
+          "textPro": "À toi : règle la tonalité sur Fa♯ phrygien. Ton kick et ton rumble sont accordés sur Fa♯ : ils sonnent avec le reste comme un seul instrument. « Y aller » ouvre la fiche Tonalité.",
           "why": "Phrygien : une gamme sombre. Le kick est accordé sur la note du morceau : grave et notes ne se battent pas.",
           "check": "key",
           "spot": "tuto.key",
@@ -61,7 +61,7 @@
         {
           "id": "ready",
           "text": "Avant de commencer : ton kit est déjà celui de la hard techno : un kick dur et saturé, accordé sur la note du morceau, et son rumble. Tu n'as rien à régler.",
-          "textPro": "Déjà prêt : le kick dur de « Fais-moi un morceau » (saturé, enveloppe de hauteur courte, accordé sur Fa♯), le rumble (préset « rumble » : réverbe, distorsion, passe-bas), le punch et l'OTT léger sur le master."
+          "textPro": "Déjà prêt : le kick dur (saturé, enveloppe de hauteur courte, accordé sur Fa♯), le rumble (préset « rumble » : réverbe, distorsion, passe-bas), le punch et l'OTT léger sur le master."
         },
         {
           "id": "kick_hear",
@@ -362,7 +362,7 @@
         },
         {
           "id": "make_fin",
-          "text": "À toi : crée la Fin : le kick, le rumble et les charleys.",
+          "text": "À toi : crée la Fin : le kick, le rumble, les charleys et la percussion.",
           "check": "part:Fin:less",
           "spot": "song.parts",
           "keep": "kick,rumble,hat,perc",
@@ -524,7 +524,7 @@
       "steps": [
         {
           "id": "formats",
-          "text": "WAV pour un DJ (la qualité studio), M4A pour tes amis (un fichier léger), pistes séparées pour un remix.",
+          "text": "WAV pour un DJ (la qualité studio), M4A pour tes amis (un fichier léger).",
           "levels": "p"
         },
         {

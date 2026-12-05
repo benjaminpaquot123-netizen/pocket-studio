@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -40,6 +42,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -52,9 +55,8 @@ import com.pocketstudio.app.settings.ProjectModes
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.ScaledDialog
+import com.pocketstudio.ui.WholeWordsAutoSize
 
-/** The Simple mode's colour (sky blue: green means « playing »); Pro takes the app's accent. */
-internal val SIMPLE_COLOR = Color(0xFF5BB8F5)
 
 /** The mode's name as the interface says it: « Simple » or « Pro » (inside, Pro is the full mode). */
 fun modeName(simple: Boolean): String = if (simple) tr("Simple") else tr("Pro")
@@ -65,7 +67,7 @@ fun simpleModeBlurb(): String = tr("Pour débuter : %d onglets, de gros boutons 
 /**
  * The step every new project goes through (owner, 2026-10-29): « Simple ou Pro ? », two big
  * cards, none chosen beforehand; the last choice made carries a « Ton dernier choix » mark.
- * [tuto]: for « J'apprends », each card says the tutorial's level it gives (Simple: Facile).
+ * [tuto]: for « J'apprends », each card says the tutorial's level it gives (Simple: the simple one).
  */
 @Composable
 fun ModeStep(choose: (simple: Boolean) -> Unit, back: () -> Unit, tuto: Boolean = false) {
@@ -80,7 +82,9 @@ fun ModeStep(choose: (simple: Boolean) -> Unit, back: () -> Unit, tuto: Boolean 
             Column(
                 Modifier.fillMaxSize().verticalScroll(rememberScrollState()).heightIn(min = screen)
                     .padding(horizontal = 12.dp, vertical = 8.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
+                // Tour 11, R204: the room the picture cannot fill is shared above the title and below the cards, the
+                // whole step in the middle, never a dark band inside it (lot TUTO-ECRANS: on a phone too, after « J'apprends »).
+                verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     IconButton(onClick = back, modifier = Modifier.testTag("mode_step_back")) {
@@ -90,12 +94,12 @@ fun ModeStep(choose: (simple: Boolean) -> Unit, back: () -> Unit, tuto: Boolean 
                 }
                 Text(
                     if (tuto) tr("Le mode choisit aussi le niveau du tuto. Tu pourras changer de mode à tout moment avec la pastille en haut.")
-                    else tr("Comment veux-tu voir ce projet ? Tu pourras changer à tout moment avec la pastille en haut."),
+                    else tr("Comment veux-tu voir ce morceau ? Tu pourras changer à tout moment avec la pastille en haut."),
                     style = MaterialTheme.typography.bodyLarge, color = Neon.TextSecondary, modifier = Modifier.padding(horizontal = 4.dp),
                 )
                 // Tour 7, D1 (grave, owner 2026-11-14): the space the cards leave above them (they stay where a thumb
                 // reaches) was a dark hole that read as « loading »; it shows the two modes' screens, big, instead.
-                ModesPreview(Modifier.weight(1f).fillMaxWidth())
+                ModesPreview(Modifier.weight(1f, fill = false).fillMaxWidth())
                 ModeCards(mark = last?.let { it to tr("Ton dernier choix") }, tuto = tuto, wide = wide, choose = choose)
             }
         }
@@ -103,16 +107,18 @@ fun ModeStep(choose: (simple: Boolean) -> Unit, back: () -> Unit, tuto: Boolean 
 }
 
 /**
- * The two modes' little screens side by side, as big as the [modifier]'s room allows (up to 260 dp high), centred;
+ * The two modes' little screens side by side, as big as the [modifier]'s room allows (up to 520 dp high), centred;
  * nothing when the room is too short (landscape, big text).
  */
 @Composable
 private fun ModesPreview(modifier: Modifier) {
     BoxWithConstraints(modifier, contentAlignment = Alignment.Center) {
-        val high = minOf(maxHeight - 16.dp, 260.dp)
+        // Tour 11, R204: as high as the width lets the two pictures stand side by side (each is 58/84 as wide as
+        // high, 28 dp between), up to 520 dp: on a tall screen the 260 dp cap left a 400 dp dark band.
+        val high = minOf(maxHeight - 16.dp, (maxWidth - 28.dp) * (84f / 116f), 520.dp)
         if (high >= 72.dp) {
             Row(Modifier.testTag("mode_step_picture"), horizontalArrangement = Arrangement.spacedBy(28.dp), verticalAlignment = Alignment.CenterVertically) {
-                ModePicture(true, SIMPLE_COLOR, high)
+                ModePicture(true, Neon.Cyan, high)
                 ModePicture(false, Neon.Cyan, high)
             }
         }
@@ -128,7 +134,7 @@ fun ModeCards(mark: Pair<Boolean, String>?, tuto: Boolean = false, wide: Boolean
     val simple: @Composable (Modifier) -> Unit = { m ->
         ModeCard(
             true, tr("Simple"), simpleModeBlurb(),
-            if (tuto) tr("Avec le tuto Facile") else null, mark?.takeIf { it.first }?.second, m,
+            if (tuto) tr("Avec le tuto Simple") else null, mark?.takeIf { it.first }?.second, m,
         ) { choose(true) }
     }
     val pro: @Composable (Modifier) -> Unit = { m ->
@@ -148,37 +154,109 @@ fun ModeCards(mark: Pair<Boolean, String>?, tuto: Boolean = false, wide: Boolean
     }
 }
 
-/** One mode: its little picture, its name, who it is for and what is seen, a chevron-less big touch. */
+/**
+ * One mode: its little picture, its name, who it is for and what is seen, a chevron-less big touch.
+ * Tour 10, mo16 and MISC-05: with big text the badge goes under the name instead of « En ce mom… » (or a lone dot),
+ * the picture steps aside when the words would have too little room, and the words shrink rather than split.
+ */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ModeCard(simple: Boolean, title: String, line: String, tuto: String?, mark: String?, modifier: Modifier, onClick: () -> Unit) {
-    val color = if (simple) SIMPLE_COLOR else Neon.Cyan
+    // Tour 11, mo3: both modes in the accent orange (the sky blue was a third accent, DESIGN rule 15).
+    val color = Neon.Cyan
     val shape = RoundedCornerShape(18.dp)
-    Row(
-        modifier.heightIn(min = 120.dp)
+    // A plain Layout, not BoxWithConstraints: side by side on a tablet the cards take their height from intrinsics
+    // (Row.height(IntrinsicSize.Min)), which a subcomposition cannot give.
+    androidx.compose.ui.layout.Layout(
+        content = {
+            ModePicture(simple, color)
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(
+                        title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, color = color,
+                        modifier = Modifier.align(Alignment.CenterVertically),
+                    )
+                    if (mark != null) {
+                        Text(
+                            mark, style = MaterialTheme.typography.labelMedium, color = color, maxLines = 1, softWrap = false,
+                            autoSize = WholeWordsAutoSize(9.sp, MaterialTheme.typography.labelMedium.fontSize),
+                            modifier = Modifier.align(Alignment.CenterVertically).clip(RoundedCornerShape(50))
+                                .background(color.copy(alpha = 0.16f)).padding(horizontal = 8.dp, vertical = 2.dp).testTag("mode_mark"),
+                        )
+                    }
+                }
+                Text(
+                    line, style = MaterialTheme.typography.bodyLarge, color = Neon.TextPrimary.copy(alpha = 0.88f),
+                    autoSize = WholeWordsAutoSize(11.sp, MaterialTheme.typography.bodyLarge.fontSize),
+                )
+                if (tuto != null) Text(
+                    tuto, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = color,
+                    autoSize = WholeWordsAutoSize(10.sp, MaterialTheme.typography.bodyMedium.fontSize),
+                )
+            }
+        },
+        modifier = modifier.heightIn(min = 120.dp)
             .showcasePanel(shape, accent = color.copy(alpha = 0.85f), edge = if (mark != null) 2.dp else 1.5.dp, wash = 0.15f)
             .clickable(role = Role.Button, onClick = onClick)
             .padding(16.dp)
             .testTag(if (simple) "mode_card_simple" else "mode_card_pro"),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
-        ModePicture(simple, color)
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, color = color)
-                if (mark != null) {
-                    Text(
-                        mark, style = MaterialTheme.typography.labelMedium, color = color, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.clip(RoundedCornerShape(50)).background(color.copy(alpha = 0.16f))
-                            .padding(horizontal = 8.dp, vertical = 2.dp).testTag("mode_mark"),
-                    )
-                }
-            }
-            Text(line, style = MaterialTheme.typography.bodyLarge, color = Neon.TextPrimary.copy(alpha = 0.88f))
-            if (tuto != null) Text(tuto, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = color)
+        measurePolicy = ModeCardPolicy,
+    )
+}
+
+/** Picture beside the words while they keep 170 « 100 % text » dp; heights given straight for Row.height(IntrinsicSize.Min). */
+private object ModeCardPolicy : androidx.compose.ui.layout.MeasurePolicy {
+    private fun androidx.compose.ui.unit.Density.picture(width: Int) =
+        width != androidx.compose.ui.unit.Constraints.Infinity && (width.toDp() - PICTURE_ROOM) / maxOf(1f, fontScale) >= 170.dp
+
+    override fun androidx.compose.ui.layout.MeasureScope.measure(
+        ms: List<androidx.compose.ui.layout.Measurable>, c: androidx.compose.ui.unit.Constraints,
+    ): androidx.compose.ui.layout.MeasureResult {
+        val picture = c.hasBoundedWidth && picture(c.maxWidth)
+        val gap = 16.dp.roundToPx()
+        val pic = if (picture) ms[0].measure(androidx.compose.ui.unit.Constraints()) else null
+        val room = if (c.hasBoundedWidth) c.maxWidth - (pic?.let { it.width + gap } ?: 0) else androidx.compose.ui.unit.Constraints.Infinity
+        val words = ms[1].measure(
+            androidx.compose.ui.unit.Constraints(
+                minWidth = if (c.hasBoundedWidth) room.coerceAtLeast(0) else 0, maxWidth = room.coerceAtLeast(0), maxHeight = c.maxHeight,
+            ),
+        )
+        val w = if (c.hasBoundedWidth) c.maxWidth else (pic?.let { it.width + gap } ?: 0) + words.width
+        val h = maxOf(words.height, pic?.height ?: 0, c.minHeight).coerceAtMost(c.maxHeight)
+        return layout(w, h) {
+            pic?.place(0, (h - pic.height) / 2)
+            words.place(pic?.let { it.width + gap } ?: 0, (h - words.height) / 2)
         }
     }
+
+    private fun androidx.compose.ui.layout.IntrinsicMeasureScope.height(
+        ms: List<androidx.compose.ui.layout.IntrinsicMeasurable>, width: Int, max: Boolean,
+    ): Int {
+        val pic = picture(width)
+        val room = if (pic) (width - ms[0].maxIntrinsicWidth(Int.MAX_VALUE) - 16.dp.roundToPx()).coerceAtLeast(0) else width
+        val words = if (max) ms[1].maxIntrinsicHeight(room) else ms[1].minIntrinsicHeight(room)
+        return maxOf(words, if (pic) ms[0].maxIntrinsicHeight(Int.MAX_VALUE) else 0)
+    }
+
+    override fun androidx.compose.ui.layout.IntrinsicMeasureScope.minIntrinsicHeight(
+        ms: List<androidx.compose.ui.layout.IntrinsicMeasurable>, width: Int,
+    ) = height(ms, width, max = false)
+
+    override fun androidx.compose.ui.layout.IntrinsicMeasureScope.maxIntrinsicHeight(
+        ms: List<androidx.compose.ui.layout.IntrinsicMeasurable>, width: Int,
+    ) = height(ms, width, max = true)
+
+    override fun androidx.compose.ui.layout.IntrinsicMeasureScope.minIntrinsicWidth(
+        ms: List<androidx.compose.ui.layout.IntrinsicMeasurable>, height: Int,
+    ) = ms[1].minIntrinsicWidth(height)
+
+    override fun androidx.compose.ui.layout.IntrinsicMeasureScope.maxIntrinsicWidth(
+        ms: List<androidx.compose.ui.layout.IntrinsicMeasurable>, height: Int,
+    ) = ms[0].maxIntrinsicWidth(height) + 16.dp.roundToPx() + ms[1].maxIntrinsicWidth(height)
 }
+
+/** The picture (58 dp) and the gap after it (16 dp). */
+private val PICTURE_ROOM = 74.dp
 
 /**
  * A little phone screen: Simple, four big pads and four big tabs; Pro, a grid of steps, a row of
@@ -243,7 +321,8 @@ fun ModeStepDialog(choose: (Boolean) -> Unit, back: () -> Unit, tuto: Boolean = 
  */
 @Composable
 fun ModeChip(simple: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val color = if (simple) SIMPLE_COLOR else Neon.Cyan
+    // Tour 11, mo3: both modes in the accent orange (the sky blue was a third accent, DESIGN rule 15).
+    val color = Neon.Cyan
     val name = modeName(simple)
     Box(
         modifier.heightIn(min = 48.dp).widthIn(min = 48.dp).clip(RoundedCornerShape(12.dp))
@@ -278,17 +357,21 @@ internal fun modeChipMax(simple: Boolean) = if (simple) 72.dp else 56.dp
 fun ModeSwitchDialog(simple: Boolean, choose: (Boolean) -> Unit, close: () -> Unit) {
     ScaledDialog(onDismissRequest = close, properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(color = Neon.Background, shape = RoundedCornerShape(20.dp), modifier = Modifier.padding(16.dp).widthIn(max = 560.dp)) {
-            Column(
-                Modifier.verticalScroll(rememberScrollState()).padding(16.dp).testTag("mode_switch"),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                Text(tr("Mode de ce projet"), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-                Text(
-                    tr("Ton morceau ne change pas : seuls les écrans et les mots changent. Ce projet garde le mode choisi."),
-                    style = MaterialTheme.typography.bodyLarge, color = Neon.TextSecondary,
-                )
-                ModeCards(mark = simple to tr("En ce moment"), choose = { v -> if (v != simple) choose(v); close() })
-                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
+            // Tour 10, MISC-05: « Fermer » stays under the cards, outside what scrolls (big text pushed it out of sight).
+            Column(Modifier.padding(vertical = 8.dp)) {
+                Column(
+                    Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp)
+                        .testTag("mode_switch"),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Text(tr("Mode de ce morceau"), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+                    Text(
+                        tr("Ton morceau ne change pas : seuls les écrans et les mots changent. Il garde le mode choisi."),
+                        style = MaterialTheme.typography.bodyLarge, color = Neon.TextSecondary,
+                    )
+                    ModeCards(mark = simple to tr("En ce moment"), choose = { v -> if (v != simple) choose(v); close() })
+                }
+                Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp), contentAlignment = Alignment.CenterEnd) {
                     TextButton(onClick = close, modifier = Modifier.heightIn(min = 48.dp).testTag("mode_switch_close")) { Text(tr("Fermer")) }
                 }
             }

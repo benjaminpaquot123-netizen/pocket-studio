@@ -35,8 +35,8 @@
         },
         {
           "id": "tempo",
-          "text": "À toi : règle le tempo (la vitesse du morceau) sur 140 BPM, 140 battements par minute. « Je le fais » ouvre la fiche Tempo.",
-          "textPro": "À toi : règle le tempo sur 140 BPM. « Je le fais » ouvre la fiche Tempo.",
+          "text": "À toi : règle le tempo (la vitesse du morceau) sur 140 BPM, 140 battements par minute. « Y aller » ouvre la fiche Tempo.",
+          "textPro": "À toi : règle le tempo sur 140 BPM. « Y aller » ouvre la fiche Tempo.",
           "check": "tempo",
           "spot": "tempo",
           "listen": "drums:kick,hat",
@@ -44,8 +44,8 @@
         },
         {
           "id": "key",
-          "text": "À toi : « Je le fais » ouvre la fiche Tonalité : touche les deux boutons entourés.",
-          "textPro": "À toi : règle la tonalité sur Mi mineur, gamme « Mineure », tonique « Mi » : la basse carrée grogne sur Mi2, son sub tient Mi1. « Je le fais » ouvre la fiche Tonalité.",
+          "text": "À toi : « Y aller » ouvre la fiche Tonalité : touche les deux boutons entourés.",
+          "textPro": "À toi : règle la tonalité sur Mi mineur, gamme « Mineure », tonique « Mi » : la basse carrée grogne sur Mi2, son sub tient Mi1. « Y aller » ouvre la fiche Tonalité.",
           "why": "Toutes les notes que tu poseras ensuite suivront cette gamme : rien ne sonnera faux.",
           "check": "key",
           "spot": "tuto.key",
@@ -60,6 +60,12 @@
       "titlePro": "Le beat",
       "why": "Une batterie sèche, pleine de trous : le kick joue avec la basse, le clap tombe sur le 2e et le 4e temps (on compte 1, 2, 3, 4), et un petit clic remplace les charleys.",
       "steps": [
+        {
+          "id": "ready",
+          "text": "Avant de commencer : les sons de batterie sont déjà réglés pour ce style. Tout est prêt : tu n'as rien à régler.",
+          "textPro": "Déjà prêt pour toi : des sons de batterie réglés pour ce style. Chaque piste que tu créeras arrivera avec son son conseillé.",
+          "check": "manual"
+        },
         {
           "id": "kick_do",
           "text": "À toi : sur le pad « Kick », touche les cases en pointillé des 2 mesures.",
@@ -175,13 +181,13 @@
     },
     {
       "id": "lead",
-      "title": "Le lead chiptune",
-      "why": "Un son de vieille console de jeu qui reprend le riff de la basse tout en haut : le côté « sonnerie de téléphone » du grime de 2003.",
+      "title": "Le Supersaw",
+      "why": "Le « Supersaw », un son large et froid, reprend le riff de la basse tout en haut : il n'arrive qu'au refrain, glacé et carré.",
       "steps": [
         {
           "id": "lead_do",
           "text": "À toi : touche les 5 notes en pointillé de la mesure 1.",
-          "textPro": "À toi : crée la piste Mélodie (« Lead chiptune ») : le riff de basse trois octaves plus haut, mesure 1, puis « Copier ».",
+          "textPro": "À toi : crée la piste Mélodie (« Supersaw ») : le riff de basse trois octaves plus haut, mesure 1, puis « Copier ».",
           "check": "notes:lead",
           "length": 16,
           "spot": "notes.track",
@@ -241,7 +247,7 @@
         },
         {
           "id": "map_couplet",
-          "text": "Écoute le Couplet : sans le lead chiptune. Puis sa 2e moitié, presque nue : kick, clap et basse seulement.",
+          "text": "Écoute le Couplet : sans le Supersaw. Puis sa 2e moitié, presque nue : kick, clap et basse seulement.",
           "why": "8 mesures pleines, 8 mesures nues : comme « Pulse X », le tout premier grime.",
           "check": "listen",
           "listen": "vs:Couplet:Couplet 2"
@@ -268,7 +274,7 @@
         },
         {
           "id": "make_couplet",
-          "text": "À toi : crée le Couplet à partir du Refrain : sans le lead chiptune, avec des charleys plus simples.",
+          "text": "À toi : crée le Couplet à partir du Refrain : sans le Supersaw, avec des charleys plus simples.",
           "check": "part:Couplet:nolead+less",
           "spot": "song.parts",
           "listen": "vs:Refrain:Couplet",
@@ -360,7 +366,7 @@
         {
           "id": "delay",
           "levels": "p",
-          "text": "À toi : dans Mix, sur la piste « Mélodie », monte « Envoi écho » : le lead chiptune rebondit.",
+          "text": "À toi : dans Mix, sur la piste « Mélodie », monte « Envoi écho » : le Supersaw rebondit.",
           "check": "send:1",
           "spot": "mixer.strip",
           "target": "lead",
@@ -385,7 +391,7 @@
       "steps": [
         {
           "id": "levels",
-          "text": "À toi : dans l'onglet « Mix », baisse un peu les curseurs « Accords » et « Mélodie ». Sous le curseur, « Normal » devient « −2 ».",
+          "text": "À toi : dans l'onglet « Mix », baisse un peu les curseurs « Accords » et « Mélodie ». Sous le curseur, « Normal » devient « −1 ».",
           "textPro": "À toi : dans Mix, baisse un peu « Accords » et « Mélodie » : la basse, le sub et le clap devant.",
           "check": "changed:volumes:pad,lead",
           "spot": "mixer.strip",
@@ -423,7 +429,7 @@
         {
           "id": "formats",
           "levels": "p",
-          "text": "WAV pour un rappeur qui enregistre dessus (la qualité studio), M4A pour tes amis (un fichier léger), pistes séparées pour un ingénieur du son.",
+          "text": "WAV pour un rappeur qui enregistre dessus (la qualité studio), M4A pour tes amis (un fichier léger).",
           "check": "manual"
         },
         {

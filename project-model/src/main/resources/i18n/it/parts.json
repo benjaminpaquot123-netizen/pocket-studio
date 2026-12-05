@@ -69,5 +69,13 @@
   "dans le triolet": "nella terzina",
   "triolet, %1$d coups sur %2$d cases": "terzina, %1$d colpi su %2$d caselle",
   "Fin (partie)": "Fine",
-  "Les pads sonnent, les cases gardent les coups. Appui long : changer le son.": "I pad suonano, le caselle tengono i colpi. Pressione lunga: cambia il suono."
+  "Les pads sonnent, les cases gardent les coups. Appui long : changer le son.": "I pad suonano, le caselle tengono i colpi. Pressione lunga: cambia il suono.",
+  "Un son reste pour qu'elle ne soit pas muette.": "Resta un suono perché non sia muta.",
+  "Fait : un Couplet ajouté à la fin du morceau": "Fatto: una Strofa aggiunta alla fine del brano",
+  "Une mesure de moins": "Una battuta in meno",
+  "Une mesure de plus": "Una battuta in più",
+  "%d bouts": "%d pezzi",
+  "Voir les bouts": "Mostra i pezzi",
+  "Cacher les bouts": "Nascondi i pezzi",
+  "Ajouter un Couplet": "Aggiungi una strofa"
 }

@@ -11,10 +11,15 @@ import java.io.FileOutputStream
 class Carnet(val file: File, private val clock: () -> Long = System::currentTimeMillis) {
     data class Ligne(val atMs: Long, val kind: String, val step: String, val text: String)
 
+    /** The step running now ([Passage] sets it): a line written with no step's name during it carries this one (v18-9). */
+    @Volatile
+    var etape: String? = null
+
     @Synchronized
     fun add(kind: String, step: String, text: String = "") {
         file.parentFile?.mkdirs()
-        val line = listOf(clock().toString(), kind, step, text).joinToString("\t") { escape(it) } + "\n"
+        val named = if (step.isEmpty() && kind != PARTIE && kind != FINI) etape ?: step else step
+        val line = listOf(clock().toString(), kind, named, text).joinToString("\t") { escape(it) } + "\n"
         FileOutputStream(file, true).use { out ->
             out.write(line.toByteArray(Charsets.UTF_8))
             // On the disk before the next move: the step that crashes the app is the one the logbook names.
@@ -49,6 +54,10 @@ class Carnet(val file: File, private val clock: () -> Long = System::currentTime
 
         /** « Écoute au micro »'s numbers: « bruit;csv », « courbe;csv », « empreinte;style;… », « anomalie;… » (EcouteMicro.kt). */
         const val MICRO = "micro"
+
+        /** A part of a long run (V3, parts of [Passage.partie] tests): « debut », then « fin k/n » when it is played. */
+        const val PARTIE = "partie"
+        const val PARTIE_DEBUT = "debut"
 
         /** A logbook's text read back (a report zip's carnet.tsv too). */
         fun lire(text: String): List<Ligne> = text.lines().mapNotNull { raw ->
@@ -97,20 +106,81 @@ class Passage(
     val etapes: List<Etape>,
     private val clock: () -> Long = System::currentTimeMillis,
     private val crashText: () -> String? = { null },
+    /** Hears each step the app died in, once noted (the clues of what the screen shows now). */
+    private val onCrash: (String) -> Unit = {},
+    /** Notes « Test 3 sur 12 : réussi / raté » after each step (the robot's runs). */
+    private val compteur: Boolean = false,
+    /** Parts of at most this many tests (0: the whole list at once). */
+    val partie: Int = 0,
+    /** Hears each step before it begins, with whether the last test ended failed or crashed. */
+    private val avant: (Etape, Boolean) -> Unit = { _, _ -> },
+    /** Why the app died since [Long] (Android's exit reason), for a crash with nothing read. */
+    private val raisonPlantage: (Long) -> String = { Reprise.APPLI_TUEE },
 ) {
+    /** How many tests this run launches (the list after the retest's cut). */
+    val total: Int get() = etapes.size
+
+    /** « Test [numero] sur [total] »: the place of [e] in the launched list (1 for the first). */
+    fun numero(e: Etape): Int = etapes.indexOfFirst { it.name == e.name } + 1
+
     /** Steps begun and never ended (the app died in them), each noted once as a crash. Returns their names. */
     fun recover(): List<String> {
         val lines = carnet.lines()
-        val ended = lines.filter { it.kind == Carnet.REUSSI || it.kind == Carnet.ECHEC || it.kind == Carnet.PLANTAGE }.map { it.step }.toSet()
-        val crashed = lines.filter { it.kind == Carnet.DEBUT && it.step !in ended }.map { it.step }.distinct()
-        crashed.forEach { carnet.add(Carnet.PLANTAGE, it, crashText()?.lineSequence()?.take(12)?.joinToString("\n").orEmpty()) }
-        return crashed
+        // A step whose last beginning has no end after it (v18: a test played again for the robot keeps its old end).
+        val crashed = lines.filter { it.kind == Carnet.DEBUT }.map { it.step }.distinct().filter { step ->
+            lines.indexOfLast { it.step == step && it.kind == Carnet.DEBUT } > lines.indexOfLast { it.step == step && (it.kind == Carnet.REUSSI || it.kind == Carnet.ECHEC || it.kind == Carnet.PLANTAGE) }
+        }
+        val really = crashed.filter { step ->
+            val text = runCatching { crashText() }.getOrNull()?.lineSequence()?.take(12)?.joinToString("\n").orEmpty()
+            // Report 0.22.1-9: the app left (an exit noted since the step began), then gone with no crash read: the owner
+            // closed it and started it again. The step is run again, once; a second time it is a crash, so a run always ends.
+            if (text.isBlank() && quitteeSansPlantage(lines, step)) {
+                carnet.add(Carnet.NOTE, step, REJOUEE)
+                return@filter false
+            }
+            // V3, a run in parts: a test cut by an update (no crash read) resumes in the next part, once.
+            // V17-4: a crash read stays a crash, never a note a replay turns into a success.
+            if (partie > 0 && text.isBlank() && jamaisRejouee(lines, step)) {
+                carnet.add(Carnet.NOTE, step, "$COUPEE\n${raison(lines, step)}")
+                carnet.add(Carnet.NOTE, step, REJOUEE_PARTIE)
+                return@filter false
+            }
+            // v18 (W4): a crash always says why, Android's exit reason at least, else that none was read.
+            carnet.add(Carnet.PLANTAGE, step, text.ifBlank { raison(lines, step) })
+            // Its clues never stop the run.
+            runCatching { onCrash(step) }
+            true
+        }
+        return really
     }
 
-    /** The steps still to do (none ended, in its order). */
+    /** Why the app died during [step] (Android's reason since it began), never blank. */
+    private fun raison(lines: List<Carnet.Ligne>, step: String): String {
+        val since = lines.lastOrNull { it.step == step && it.kind == Carnet.DEBUT }?.atMs ?: 0L
+        return runCatching { raisonPlantage(since) }.getOrNull()?.takeIf { it.isNotBlank() } ?: Reprise.APPLI_TUEE
+    }
+
+    /** [step] noted an exit from the app since it last began, and was never run again for one. */
+    private fun quitteeSansPlantage(lines: List<Carnet.Ligne>, step: String): Boolean {
+        if (lines.any { it.step == step && it.kind == Carnet.NOTE && it.text == REJOUEE }) return false
+        val from = lines.indexOfLast { it.step == step && it.kind == Carnet.DEBUT }
+        return from >= 0 && lines.drop(from).any { it.step == step && it.kind == Carnet.FAUSSE }
+    }
+
+    private fun jamaisRejouee(lines: List<Carnet.Ligne>, step: String) =
+        lines.none { it.step == step && it.kind == Carnet.NOTE && (it.text == REJOUEE || it.text == REJOUEE_PARTIE) }
+
+    private companion object {
+        const val REJOUEE = "interrompue par une sortie de l'appli, sans plantage lu : rejouée"
+        const val REJOUEE_PARTIE = "coupée (mise à jour ou plantage) : rejouée dans la partie suivante"
+        const val COUPEE = "coupé pendant ce test :"
+    }
+
+    /** The steps still to do (none ended, or failed by the robot and not played again yet: v18), in its order. */
     fun remaining(): List<Etape> {
         val lines = carnet.lines()
-        val done = lines.filter { it.kind == Carnet.REUSSI || it.kind == Carnet.ECHEC || it.kind == Carnet.PLANTAGE }.map { it.step }.toSet()
+        val again = Reprise.aRejouer(lines, etapes.map { it.name })
+        val done = lines.filter { it.kind == Carnet.REUSSI || it.kind == Carnet.ECHEC || it.kind == Carnet.PLANTAGE }.map { it.step }.toSet() - again
         return etapes.filter { it.name !in done }
     }
 
@@ -120,12 +190,36 @@ class Passage(
     /** Runs what is left, step by step; [onStep] hears each one as it begins. */
     fun run(onStep: (Etape) -> Unit = {}) {
         recover()
-        for (e in remaining()) {
+        val todo = remaining().let { if (partie > 0) it.take(place()) else it }
+        try {
+            runSteps(todo, onStep)
+        } finally {
+            carnet.etape = null
+        }
+        val rest = remaining().size
+        if (partie > 0 && rest > 0) {
+            val k = carnet.lines().count { it.kind == Carnet.PARTIE && it.text == Carnet.PARTIE_DEBUT }
+            carnet.add(Carnet.PARTIE, "", "fin $k/${k + (rest + partie - 1) / partie}")
+            return
+        }
+        if (!finished()) carnet.add(Carnet.FINI, "")
+    }
+
+    /** The steps of one go, each named in the logbook while it runs ([Carnet.etape]). */
+    private fun runSteps(todo: List<Etape>, onStep: (Etape) -> Unit) {
+        for (e in todo) {
+            val before = carnet.lines()
+            if (e.name in Reprise.aRejouer(before, listOf(e.name))) carnet.add(Carnet.NOTE, e.name, Reprise.REJOUEE_ROBOT)
+            // v18 (W2, W3): the robot's clean-up before each test, back to a known screen after a failure; never stops the run.
+            // Before [onStep], so it never eats the test's own time.
+            carnet.etape = e.name
+            runCatching { avant(e, Reprise.precedentRate(before)) }
             onStep(e)
             carnet.add(Carnet.DEBUT, e.name)
             val start = clock()
             val deadline = start + e.maxMs
             val result = runCatching { e.work(deadline) }
+            carnet.etape = null
             val took = clock() - start
             val skewed = carnet.lines().let { l -> l.drop(l.indexOfLast { it.step == e.name && it.kind == Carnet.DEBUT }.coerceAtLeast(0)) }.any { it.step == e.name && it.kind == Carnet.FAUSSE }
             result.fold(
@@ -137,7 +231,23 @@ class Passage(
                     if (t is PasseExterne) carnet.add(Carnet.REUSSI, e.name, "${Externe.RAISON} : ${t.tag}")
                     else carnet.add(Carnet.ECHEC, e.name, (if (t is EtapeTropLongue) "trop longue : " else "") + (t.message ?: t.javaClass.simpleName).take(400)) },
             )
+            if (compteur) {
+                val failed = carnet.lines().lastOrNull { it.step == e.name && (it.kind == Carnet.REUSSI || it.kind == Carnet.ECHEC) }?.kind == Carnet.ECHEC
+                carnet.add(Carnet.NOTE, e.name, "Test ${numero(e)} sur $total : ${if (failed) "raté" else "réussi"}")
+            }
         }
-        if (!finished()) carnet.add(Carnet.FINI, "")
+    }
+
+    /** Opens a part when none is open and says how many tests it still has room for. */
+    private fun place(): Int {
+        var lines = carnet.lines()
+        if (lines.lastOrNull { it.kind == Carnet.PARTIE }?.text != Carnet.PARTIE_DEBUT) {
+            carnet.add(Carnet.PARTIE, "", Carnet.PARTIE_DEBUT)
+            lines = carnet.lines()
+        }
+        val from = lines.indexOfLast { it.kind == Carnet.PARTIE }
+        val ids = etapes.map { it.name }.toSet()
+        val done = lines.drop(from).filter { it.kind == Carnet.REUSSI || it.kind == Carnet.ECHEC || it.kind == Carnet.PLANTAGE }.map { it.step }.filter { it in ids }.toSet()
+        return (partie - done.size).coerceAtLeast(0)
     }
 }

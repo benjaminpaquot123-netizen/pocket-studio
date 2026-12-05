@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -101,6 +102,8 @@ class WizardActions(
     val setMood: (StarterWizard.Mood?) -> Unit = {},
     /** n° 33: the short version (true) or the whole song. */
     val setShort: (Boolean) -> Unit = {},
+    /** CS-G1: the middle length (about 3 minutes), offered where the whole song lasts 5 to 6. */
+    val setMedium: () -> Unit = {},
     val setPartEnabled: (StarterWizard.Part, Boolean) -> Unit = { _, _ -> },
     val setAcidEnabled: (Boolean) -> Unit = {},
     /** The 303's step editor: a touch (next note), a long touch (accent, slide). */
@@ -411,15 +414,17 @@ private fun LineStep(
     val role = line.role
     val color = DrumKitInfo.colors[role.lane]
     NeonCard(modifier = Modifier.testTag("wizard_line_${role.id}")) {
-        SectionLabel(tr(role.title), color = color)
+        // REV-68: the switch on the title's row, so a folded card (its title row only) can still turn the line on or off.
+        Row(Modifier.height(IntrinsicSize.Min), verticalAlignment = Alignment.CenterVertically) {
+            SectionLabel(tr(role.title), Modifier.weight(1f).fillMaxHeight(), color = color)
+            Text(tr("Utiliser cette ligne"), style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.End,
+                modifier = Modifier.weight(1f, fill = false).padding(horizontal = 8.dp))
+            Switch(checked = row?.enabled ?: false, onCheckedChange = { actions.setEnabled(role, it) }, modifier = Modifier.testTag("wizard_enabled").named(tr("Utiliser cette ligne")))
+        }
         Text(tr(role.explanation), style = MaterialTheme.typography.bodyLarge)
         Text(styleTip(style, line.tip), style = MaterialTheme.typography.bodyMedium, fontStyle = FontStyle.Italic, color = Neon.TextSecondary)
         PlainWordsLines(role.explanation, line.tip)
         PatternPreview(line.pattern, color)
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(tr("Utiliser cette ligne"), modifier = Modifier.weight(1f))
-            Switch(checked = row?.enabled ?: false, onCheckedChange = { actions.setEnabled(role, it) }, modifier = Modifier.testTag("wizard_enabled").named(tr("Utiliser cette ligne")))
-        }
         plan.lines[role]?.let { SceneBadge(it, plan) }
     }
     if (row == null || !row.enabled) {
@@ -475,6 +480,10 @@ private fun StylePacks(style: StarterWizard.Style, packs: PacksUi, actions: Wiza
         if (readyNote) packs.readyNote?.let { ReadyLine(it, Modifier.testTag("wizard_style_packs_ready")) }
         return
     }
+    // D2: they come on their own the first time the style shows them; meanwhile the style plays its default sounds.
+    androidx.compose.runtime.LaunchedEffect(style.id) {
+        AutoStylePacks.take(style, missing, packs.downloading.keys).forEach { actions.download(it.id) }
+    }
     val downloading = missing.mapNotNull { packs.downloading[it.id] }
     NeonCard(accent = Neon.Cyan, modifier = Modifier.testTag("wizard_style_packs")) {
         SectionLabel(tr("Les vrais sons du style"))
@@ -495,6 +504,21 @@ private fun StylePacks(style: StarterWizard.Style, packs: PacksUi, actions: Wiza
     }
 }
 
+/** Lot SONS-D-OFFICE, D2: the style's missing packs fetched on their own when the style is chosen. */
+internal object AutoStylePacks {
+    /** Off in JVM tests (no network there, steady captures) unless a test turns it on. */
+    val default = android.os.Build.FINGERPRINT != "robolectric"
+    @Volatile var on = default
+    /** The styles already tried in this run: one try each, so no loop with no network (the card and its button stay). */
+    private val tried = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
+
+    fun reset() = tried.clear()
+
+    /** The packs to fetch now for [style]: its [missing] ones not [downloading], the first time only. */
+    fun take(style: StarterWizard.Style, missing: List<PackEntry>, downloading: Set<String>): List<PackEntry> =
+        if (!on || missing.isEmpty() || !tried.add(style.id)) emptyList() else missing.filter { it.id !in downloading }
+}
+
 /**
  * [style]'s packs (its machines, its melodic sources, its own pack) in the catalogue and not on the
  * phone; the machine of line [first] first (the Acidcore kick's Gabber, then the TR-909).
@@ -503,7 +527,8 @@ internal fun missingStylePacks(style: StarterWizard.Style, catalogue: List<PackE
     val machine = first?.let { style.kit[it] }
     return style.packs.sortedBy { if (it == machine) 0 else 1 }
         .mapNotNull { id -> catalogue.firstOrNull { it.id == id } }
-        .filter { e -> installed.none { it.id == e.id } }
+        // The app's default sounds (version 0) are a slice of a pack: the whole pack is still to fetch.
+        .filter { e -> installed.none { it.id == e.id && it.version >= e.version } }
 }
 
 private fun mb(bytes: Long) =
@@ -512,7 +537,8 @@ private fun mb(bytes: Long) =
 /** The style's own pack: to download (with its size), downloading, or there (and deletable). */
 @Composable
 private fun PackOffer(style: StarterWizard.Style, packs: PacksUi, actions: WizardActions, offer: Boolean = true) {
-    val installed = packs.installed.firstOrNull { it.id == style.id }
+    // The app's default sounds (version 0) do not count: the whole pack is still offered.
+    val installed = packs.installed.firstOrNull { it.id == style.id && it.version > 0 }
     val entry: PackEntry? = (packs.index as? IndexState.Ready)?.index?.packs?.firstOrNull { it.id == style.id }
     val progress = packs.downloading[style.id]
     when {
@@ -696,8 +722,9 @@ private fun AcidSoundCard(line: com.pocketstudio.model.AcidPattern, ui: WizardUi
         SectionLabel(tr("Le son de la 303"), foldKey = "Le son de la 303")
         androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             com.pocketstudio.model.WizardAcid.SOUNDS.forEach { (acidSoundLabel, _) ->
+                // Tour 11, mo2: a chosen chip is the accent, never the « good » green.
                 FamilyChip(
-                    tr(acidSoundLabel), Icons.Filled.GraphicEq, Neon.Acid, selected = ui.acidSoundName == acidSoundLabel,
+                    tr(acidSoundLabel), Icons.Filled.GraphicEq, Neon.Cyan, selected = ui.acidSoundName == acidSoundLabel,
                     onClick = { actions.chooseAcidSound(acidSoundLabel) }, modifier = Modifier.testTag("wizard_acid_sound_$acidSoundLabel"),
                 )
             }
@@ -764,7 +791,7 @@ private fun SummaryStep(ui: WizardUi, style: StarterWizard.Style) {
         }
     }
     Text(
-        tr("« Créer le morceau » ouvre un nouveau projet : chaque son est sur son pad et le rythme est dans la grille.") + " " +
+        tr("« Créer le morceau » le crée : chaque son est sur son pad et le rythme est dans la grille.") + " " +
             tr("Une petite visite te montre ensuite comment jouer tout le morceau et écouter chaque partie."),
         style = MaterialTheme.typography.bodyMedium,
     )
@@ -910,16 +937,37 @@ private fun MoodStep(style: StarterWizard.Style, mood: StarterWizard.Mood?, pack
 private fun LengthChoice(ui: WizardUi, style: StarterWizard.Style, actions: WizardActions) {
     NeonCard(modifier = Modifier.testTag("wizard_length")) {
         SectionLabel(tr("Durée du morceau"))
+        // Lot UI-RESTES, CS-G1 (tour 13: « Court ~50 s / Complet ~5 min », nothing about 3 minutes): in techno and
+        // bass music, whose whole song lasts 5 to 6 minutes, a middle « Moyen » of about 3.
+        val lengths = if (com.pocketstudio.model.SongShape.isLong(style)) listOf(Length.Short, Length.Medium, Length.Full) else listOf(Length.Short, Length.Full)
+        val chosen = when {
+            ui.short -> Length.Short
+            ui.medium && Length.Medium in lengths -> Length.Medium
+            else -> Length.Full
+        }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-            listOf(true, false).forEach { isShort ->
-                val selected = ui.short == isShort
-                val words = if (isShort) tr("Court") else tr("Complet")
-                val time = ui.copy(short = isShort).let { u -> duration(StarterWizard.songSeconds(u.style ?: style, u.plan)) }
+            lengths.forEach { length ->
+                val selected = chosen == length
+                val words = when (length) {
+                    Length.Short -> tr("Court")
+                    Length.Medium -> tr("Moyen")
+                    Length.Full -> tr("Complet")
+                }
+                val time = ui.copy(short = length == Length.Short, medium = length == Length.Medium)
+                    .let { u -> duration(StarterWizard.songSeconds(u.style ?: style, u.plan)) }
                 NeonCard(
                     accent = if (selected) Neon.Cyan else Neon.Outline,
                     modifier = Modifier.weight(1f)
-                        .selectable(selected, role = androidx.compose.ui.semantics.Role.RadioButton) { actions.setShort(isShort) }
-                        .testTag(if (isShort) "wizard_length_short" else "wizard_length_full"),
+                        .selectable(selected, role = androidx.compose.ui.semantics.Role.RadioButton) {
+                            if (length == Length.Medium) actions.setMedium() else actions.setShort(length == Length.Short)
+                        }
+                        .testTag(
+                            when (length) {
+                                Length.Short -> "wizard_length_short"
+                                Length.Medium -> "wizard_length_medium"
+                                Length.Full -> "wizard_length_full"
+                            },
+                        ),
                 ) {
                     Text(words, style = MaterialTheme.typography.titleMedium, color = if (selected) Neon.Cyan else Neon.TextPrimary)
                     Text(tr("environ %s", time), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
@@ -927,12 +975,18 @@ private fun LengthChoice(ui: WizardUi, style: StarterWizard.Style, actions: Wiza
             }
         }
         Text(
-            if (ui.short) tr("Une intro, la montée et le moment fort : de quoi faire une vidéo ou essayer vite.")
-            else tr("Le morceau entier, avec ses parties qui reviennent, comme un vrai titre."),
+            when (chosen) {
+                Length.Short -> tr("Une intro, la montée et le moment fort : de quoi faire une vidéo ou essayer vite.")
+                Length.Medium -> tr("Toutes les parties, sans les longues reprises : un titre d'environ 3 minutes.")
+                Length.Full -> tr("Le morceau entier, avec ses parties qui reviennent, comme un vrai titre.")
+            },
             style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
         )
     }
 }
+
+/** The song lengths [LengthChoice] offers. */
+private enum class Length { Short, Medium, Full }
 
 /** One melodic part: what it does, use it or not, and its sound from the library (heard on its first bar). */
 @Composable

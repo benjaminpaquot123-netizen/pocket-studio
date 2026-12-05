@@ -35,8 +35,8 @@
         },
         {
           "id": "tempo",
-          "text": "À toi : règle le tempo (la vitesse du morceau) sur 92 BPM, 92 battements par minute. « Je le fais » ouvre la fiche Tempo.",
-          "textPro": "À toi : règle le tempo sur 92 BPM. « Je le fais » ouvre la fiche Tempo.",
+          "text": "À toi : règle le tempo (la vitesse du morceau) sur 92 BPM, 92 battements par minute. « Y aller » ouvre la fiche Tempo.",
+          "textPro": "À toi : règle le tempo sur 92 BPM. « Y aller » ouvre la fiche Tempo.",
           "check": "tempo",
           "spot": "tempo",
           "listen": "drums:kick,hat",
@@ -44,8 +44,8 @@
         },
         {
           "id": "key",
-          "text": "À toi : « Je le fais » ouvre la fiche Tonalité : touche les deux boutons entourés.",
-          "textPro": "À toi : règle la tonalité sur Ré mineur, gamme « Mineure », tonique « Ré » : la contrebasse sonne ronde sur Ré2, le piano chaud dans le médium. « Je le fais » ouvre la fiche Tonalité.",
+          "text": "À toi : « Y aller » ouvre la fiche Tonalité : touche les deux boutons entourés.",
+          "textPro": "À toi : règle la tonalité sur Ré mineur, gamme « Mineure », tonique « Ré » : la contrebasse sonne ronde sur Ré2, le piano chaud dans le médium. « Y aller » ouvre la fiche Tonalité.",
           "why": "Toutes les notes que tu poseras ensuite suivront cette gamme : rien ne sonnera faux.",
           "check": "key",
           "spot": "tuto.key",
@@ -60,6 +60,12 @@
       "titlePro": "La batterie",
       "why": "Le kick (« boom ») rebondit juste après les temps, la caisse claire (« bap ») claque sur le 2e et le 4e temps (on compte 1, 2, 3, 4 dans chaque mesure).",
       "steps": [
+        {
+          "id": "ready",
+          "text": "Avant de commencer : les sons de batterie sont déjà réglés pour ce style. Tout est prêt : tu n'as rien à régler.",
+          "textPro": "Déjà prêt pour toi : des sons de batterie réglés pour ce style. Chaque piste que tu créeras arrivera avec son son conseillé.",
+          "check": "manual"
+        },
         {
           "id": "kick_do",
           "text": "À toi : sur le pad « Kick », touche les cases en pointillé des 2 mesures.",
@@ -89,7 +95,7 @@
         },
         {
           "id": "swing",
-          "text": "À toi : sous la grille, monte le curseur « Swing » jusqu'à 27 %.",
+          "text": "À toi : monte le curseur « Swing » jusqu'à 27 %.",
           "textPro": "À toi : swing à 27 % sur le curseur de l'appli, soit 60 % sur une MPC (58 % pour le classique, 62 % pour un son plus jazz). Il retarde une double croche sur deux.",
           "why": "Le swing retarde une petite note sur deux : c'est le « balancement » des boîtes à rythmes des années 90.",
           "check": "swing",
@@ -214,12 +220,12 @@
     {
       "id": "lead",
       "title": "La mélodie",
-      "why": "Une phrase de piano électrique sur 4 mesures : trois notes et une note longue, puis la même phrase plus bas, comme une réponse.",
+      "why": "Une phrase de cordes sur 4 mesures : trois notes et une note longue, puis la même phrase plus bas, comme une réponse.",
       "steps": [
         {
           "id": "lead_do",
           "text": "À toi : touche les 3 notes en pointillé de la mesure 1.",
-          "textPro": "À toi : crée la piste Mélodie (piano électrique) : Ré, La, Fa, puis Ré tenu. « Copier » : la réponse une quinte plus bas, dans la gamme (La, Mi, Do, puis La tenu), qui tombe en 9e et 7e sur les accords.",
+          "textPro": "À toi : crée la piste Mélodie (cordes) : Ré, La, Fa, puis Ré tenu. « Copier » : la réponse une quinte plus bas, dans la gamme (La, Mi, Do, puis La tenu), qui tombe en 9e et 7e sur les accords.",
           "why": "Une question, puis sa réponse plus bas, avec du vide entre les notes : comme un musicien de jazz qui laisse respirer.",
           "check": "notes:lead",
           "length": 16,
@@ -280,7 +286,7 @@
         },
         {
           "id": "map_couplet",
-          "text": "Écoute le Couplet : la batterie, la basse et la boucle, sans la phrase de piano électrique. La voix prend sa place.",
+          "text": "Écoute le Couplet : la batterie, la basse et la boucle, sans la phrase de cordes. La voix prend sa place.",
           "check": "listen",
           "listen": "part:Couplet"
         },
@@ -308,7 +314,7 @@
         },
         {
           "id": "make_couplet",
-          "text": "À toi : crée le Couplet à partir du Refrain : sans la phrase de piano électrique, sans le shaker ni le charley ouvert.",
+          "text": "À toi : crée le Couplet à partir du Refrain : sans la phrase de cordes, sans le shaker ni le charley ouvert.",
           "why": "La boucle continue, la mélodie s'efface : la voix du rappeur devient la mélodie.",
           "check": "part:Couplet:nolead+less",
           "spot": "song.parts",
@@ -403,7 +409,7 @@
       "steps": [
         {
           "id": "levels",
-          "text": "À toi : dans l'onglet « Mix », baisse un peu les curseurs « Accords » et « Mélodie ». Sous le curseur, « Normal » devient « −2 ».",
+          "text": "À toi : dans l'onglet « Mix », baisse un peu les curseurs « Accords » et « Mélodie ». Sous le curseur, « Normal » devient « −1 ».",
           "textPro": "À toi : dans Mix, baisse un peu « Accords » et « Mélodie » : le kick et la caisse devant, la boucle derrière, la voix au milieu.",
           "check": "changed:volumes:pad,lead",
           "spot": "mixer.strip",
@@ -441,7 +447,7 @@
         {
           "id": "formats",
           "levels": "p",
-          "text": "WAV pour un rappeur qui enregistre dessus (la qualité studio), M4A pour tes amis (un fichier léger), pistes séparées pour un ingénieur du son.",
+          "text": "WAV pour un rappeur qui enregistre dessus (la qualité studio), M4A pour tes amis (un fichier léger).",
           "check": "manual"
         },
         {

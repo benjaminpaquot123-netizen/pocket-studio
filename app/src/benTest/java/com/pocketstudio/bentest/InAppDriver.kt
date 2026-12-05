@@ -75,9 +75,85 @@ class InAppDriver(
     }
 
     private fun nodes(merged: Boolean): List<Found> =
-        roots().flatMap { r -> r.semanticsOwner.getAllSemanticsNodes(mergingEnabled = merged).map { Found(it, r) } }
+        roots().flatMap { r -> shown(r.semanticsOwner.getAllSemanticsNodes(mergingEnabled = merged)).map { Found(it, r) } }
 
-    private fun tagged(tag: String, merged: Boolean) = nodes(merged).filter { it.node.config.getOrNull(SemanticsProperties.TestTag) == tag }
+    /**
+     * [all] without what a full screen drawn in the same window covers: Pad Live is drawn over the studio, whose tags
+     * stay in the tree (v19 run, 2026-12-04: « top_projects » found and touched under it, every test after it failed).
+     * When one shows, only its own nodes are on screen.
+     */
+    private fun shown(all: List<SemanticsNode>): List<SemanticsNode> {
+        val cover = all.lastOrNull { it.config.getOrNull(SemanticsProperties.TestTag) in PLEIN_ECRAN && !hidden(it) } ?: return all
+        return all.filter { n ->
+            var p: SemanticsNode? = n
+            while (p != null && p.id != cover.id) p = p.parent
+            p != null
+        }
+    }
+
+    private fun tagged(tag: String, merged: Boolean) = nodes(merged).filter { f ->
+        // « texte:Renommer »: an item the app gives no tag (a menu's), found by the words it shows.
+        if (tag.startsWith(TEXTE)) f.node.config.getOrNull(SemanticsProperties.Text)?.any { it.text == tag.removePrefix(TEXTE) } == true
+        else f.node.config.getOrNull(SemanticsProperties.TestTag) == tag
+    }
+
+    /** Types [text] in the field tagged [tag] (its whole content replaced, as the keyboard's own « coller » would). False: no such field. */
+    fun saisir(tag: String, text: String): Boolean = main.run {
+        val action = tagged(tag, merged = true).lastOrNull()?.node?.config?.getOrNull(SemanticsActions.SetText)?.action
+        action?.invoke(androidx.compose.ui.text.AnnotatedString(text)) == true
+    }.also { if (it) main.pause(FRAME_MS * 4) }
+
+    /** Sets the slider tagged [tag] to [value] (its own accessibility action, as TalkBack does). False: no such slider. */
+    fun regler(tag: String, value: Float): Boolean = main.run {
+        val action = tagged(tag, merged = true).lastOrNull()?.node?.config?.getOrNull(SemanticsActions.SetProgress)?.action
+        action?.invoke(value) == true
+    }.also { if (it) main.pause(FRAME_MS * 4) }
+
+    /** Every vertical list of the top window back at its top (its own accessibility action, as TalkBack's scroll). */
+    /** The text of the node tagged [tag] (its words, else its description); null: no such node. */
+    fun texte(tag: String): String? = main.run {
+        tagged(tag, true).lastOrNull()?.node?.config?.let { c ->
+            c.getOrNull(SemanticsProperties.Text)?.joinToString(" ") { it.text } ?: c.getOrNull(SemanticsProperties.ContentDescription)?.joinToString(" ")
+        }
+    }
+
+    /** The font size (sp) the node tagged [tag] draws its text with; null: no such node or no text laid out. */
+    fun taillePolice(tag: String): Float? = main.run {
+        val f = tagged(tag, false).lastOrNull() ?: tagged(tag, true).lastOrNull() ?: return@run null
+        val get = f.node.config.getOrNull(SemanticsActions.GetTextLayoutResult)?.action ?: return@run null
+        val out = ArrayList<androidx.compose.ui.text.TextLayoutResult>()
+        if (get(out) != true) return@run null
+        out.firstOrNull()?.let(::tailleDessinee)
+    }
+
+    /**
+     * The size the text is drawn with: its layout keeps the size asked for, an auto-sized text (FitText) is drawn
+     * smaller; that size is the asked one times the width its lines take over the width it would take at that size.
+     */
+    private fun tailleDessinee(r: androidx.compose.ui.text.TextLayoutResult): Float? {
+        val asked = r.layoutInput.style.fontSize.takeIf { it.isSp }?.value ?: return null
+        val text = r.layoutInput.text
+        if (text.isEmpty()) return asked
+        val measurer = androidx.compose.ui.text.TextMeasurer(r.layoutInput.fontFamilyResolver, r.layoutInput.density, r.layoutInput.layoutDirection)
+        fun natural(t: String) = measurer.measure(t, r.layoutInput.style, softWrap = false, maxLines = 1).multiParagraph.maxIntrinsicWidth
+        val space = (natural("a a") - natural("aa")).coerceAtLeast(0f)
+        val drawn = (0 until r.lineCount).sumOf { (r.getLineRight(it) - r.getLineLeft(it)).toDouble() }.toFloat() + space * (r.lineCount - 1)
+        val whole = natural(text.text)
+        if (whole <= 0f || r.isLineEllipsized(r.lineCount - 1)) return asked
+        return asked * (drawn / whole).coerceAtMost(1f)
+    }
+
+    fun enHaut() {
+        main.run {
+            val top = roots().lastOrNull() ?: return@run
+            for (n in shown(top.semanticsOwner.getAllSemanticsNodes(mergingEnabled = false))) {
+                val by = n.config.getOrNull(SemanticsActions.ScrollBy)?.action ?: continue
+                val range = n.config.getOrNull(SemanticsProperties.VerticalScrollAxisRange) ?: continue
+                by(0f, if (range.reverseScrolling) 1e6f else -1e6f)
+            }
+        }
+        main.pause(FRAME_MS * 4)
+    }
 
     private fun one(tag: String): Found {
         val all = tagged(tag, merged = true)
@@ -89,6 +165,8 @@ class InAppDriver(
 
     override fun bounds(tag: String): Rect = main.run { one(tag).node.boundsInWindow }
 
+    override fun enabled(tag: String): Boolean = main.run { !one(tag).node.config.contains(SemanticsProperties.Disabled) }
+
     override fun tags(pattern: Regex): List<String> =
         main.run { nodes(merged = false).mapNotNull { it.node.config.getOrNull(SemanticsProperties.TestTag) }.filter { pattern.matches(it) } }
 
@@ -99,13 +177,24 @@ class InAppDriver(
     fun ecran(): List<String> = main.run {
         val out = LinkedHashSet<String>()
         for (r in roots().asReversed()) {
-            for (n in r.semanticsOwner.getAllSemanticsNodes(mergingEnabled = false)) {
+            for (n in shown(r.semanticsOwner.getAllSemanticsNodes(mergingEnabled = false))) {
                 val tag = n.config.getOrNull(SemanticsProperties.TestTag) ?: continue
+                if (hidden(n)) continue
                 val b = n.boundsInWindow
                 if (b.width > 0f && b.height > 0f) out += tag
             }
         }
         out.toList()
+    }
+
+    /** True when an ancestor (or [n]) clears its semantics: the app hides it (a covered screen), no one reads it. */
+    private fun hidden(n: androidx.compose.ui.semantics.SemanticsNode): Boolean {
+        var p: androidx.compose.ui.semantics.SemanticsNode? = n
+        while (p != null) {
+            if (p.config.isClearingSemantics) return true
+            p = p.parent
+        }
+        return false
     }
 
     /** Hears what a finger could not have done (a touch on a node another window covers), once per tag. */
@@ -219,6 +308,12 @@ class InAppDriver(
     }
 
     companion object {
+        /** The prefix of a pseudo-tag that finds a node by its words ([tagged]). */
+        const val TEXTE = "texte:"
+
+        /** Full screens drawn over the studio in its own window: while one shows, the screen under it is not read. */
+        val PLEIN_ECRAN = setOf("padlive")
+
         /** A finger's press, well under a long press (400 ms and more). */
         const val PRESS_MS = 60L
         const val FRAME_MS = 17L

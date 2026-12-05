@@ -53,4 +53,30 @@ class ZipPackTest {
         assertEquals(2, dir.listFiles()!!.size)  // the others were not left behind
         dir.deleteRecursively()
     }
+
+    /** AUDIT-3-3 / REV-221: an ignored entry is never inflated (its broken data does not stop the pack). */
+    @Test
+    fun anIgnoredEntryIsNeverInflated() {
+        val dir = Files.createTempDirectory("zp").toFile()
+        val data = zip("notes.txt" to ByteArray(5000) { (it % 7).toByte() }, "a.wav" to byteArrayOf(1))
+        // The first byte of notes.txt's deflate data: an invalid block type, read only if it is inflated.
+        val start = 30 + "notes.txt".length
+        data[start] = 0xFF.toByte()
+        val files = ZipPack.extractAudio(data.inputStream(), dir, 16, exts)
+        assertEquals(listOf("a.wav"), files.map { it.second })
+        dir.deleteRecursively()
+    }
+
+    /** REV-76: an archive of countless entries is refused, not walked to its end. */
+    @Test(expected = ZipPack.TooBigException::class)
+    fun tooManyEntriesAreRefused() {
+        val dir = Files.createTempDirectory("zp").toFile()
+        try {
+            val entries = (0..ZipPack.MAX_ENTRIES).map { "f$it.txt" to ByteArray(0) }.toTypedArray()
+            ZipPack.extractAudio(zip(*entries).inputStream(), dir, 16, exts)
+        } finally {
+            assertFalse(dir.exists())
+            dir.parentFile.listFiles()!!.filter { it.name.startsWith(dir.name) }.forEach { it.deleteRecursively() }
+        }
+    }
 }

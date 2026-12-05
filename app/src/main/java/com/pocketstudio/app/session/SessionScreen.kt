@@ -2,7 +2,6 @@
 
 package com.pocketstudio.app.session
 
-import com.pocketstudio.ui.shrinkToFit
 import com.pocketstudio.ui.pressScale
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.foundation.relocation.bringIntoViewRequester
@@ -37,6 +36,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.ExpandLess
+import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.ArrowDownward
 import androidx.compose.material.icons.filled.ArrowUpward
 import androidx.compose.material.icons.filled.ContentCopy
@@ -76,7 +77,9 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.unit.IntOffset
 import kotlin.math.roundToInt
 import androidx.compose.ui.Alignment
@@ -89,15 +92,21 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.key
 import androidx.compose.material.icons.filled.GraphicEq
 import com.pocketstudio.app.help.Glossary
 import com.pocketstudio.model.Scene
+import com.pocketstudio.model.sectionScene
+import com.pocketstudio.model.songSections
 import com.pocketstudio.model.SongPart
+import com.pocketstudio.ui.HelpAbout
 import com.pocketstudio.ui.FoldSection
 import com.pocketstudio.ui.MonoStyle
 import com.pocketstudio.ui.Neon
@@ -137,6 +146,8 @@ class SessionScreenUi(
     val partSteps: List<Int>? = null,
     /** The part sheet of part (index), from the project (null: built from what this screen knows). */
     val sheetOf: (Int) -> PartSheetUi? = { null },
+    /** L27 (SESSION-SYNTH-3): the project as it is now, so the part sheet says what a touch did (as on the timeline). */
+    val project: () -> com.pocketstudio.model.Project? = { null },
     /** Versions of the song Live takes put aside (« Versions du morceau »). */
     val versions: Int = 0,
     /** Phase 37: each scene of the song with its chords' names (« Accords du morceau »); empty: not shown. */
@@ -188,6 +199,10 @@ class SessionActions(
     val newScene: () -> Unit = {},
     /** Empties the scene shown. */
     val clear: () -> Unit = {},
+    /** REV-73: whether scene (index) can be taken out (empty, not the only one, nothing names it). */
+    val canRemoveScene: (Int) -> Boolean = { false },
+    /** REV-73: empty scene (index) taken out, the scenes after it closing up (one undo step). */
+    val removeScene: (Int) -> Unit = {},
     /** Names scene (index) after a song section (blank: its letter alone). */
     val rename: (Int, String) -> Unit = { _, _ -> },
     /** Scene (first) dragged onto slot (second): moved or swapped, or put in its place (third: replace). */
@@ -254,7 +269,7 @@ fun SessionScreen(
             top?.invoke()
             if (entries) LiveEntry(actions.openLive)
             if (entries) TimelineEntry(ui, actions)
-            SongCard(ui, actions, simple)
+            SongCard(ui, actions, simple, rename = { renaming = it })
         },
         // A wide screen: the live pads right under the scenes, in reach without scrolling.
         second = {
@@ -272,7 +287,7 @@ fun SessionScreen(
             if (entries) TimelineEntry(ui, actions)
             // The Mode simple: the tracks first (their sounds and volumes, what a beginner changes), then the parts.
             if (simple) tracks?.invoke()
-            SongCard(ui, actions, simple)
+            SongCard(ui, actions, simple, rename = { renaming = it })
             if (!simple) {
                 ScenesCard(ui, actions, rename = { renaming = it })
                 if (entries) LiveSection(live, liveActions, actions)
@@ -350,7 +365,7 @@ private fun TimelineMiniMap(ui: SessionScreenUi) {
             val w = (size.width * lengths.getOrElse(i) { 0 } / total - gap).coerceAtLeast(1f)
             if (i == ui.shownSongIndex) drawRect(playing.copy(alpha = 0.18f), androidx.compose.ui.geometry.Offset(left, 0f), androidx.compose.ui.geometry.Size(w, size.height))
             rows.forEachIndexed { r, row ->
-                if (!part.plays(row.key)) return@forEachIndexed
+                if (!part.shows(row.key)) return@forEachIndexed
                 drawRect(
                     row.color.copy(alpha = if (i == ui.shownSongIndex) 0.95f else 0.7f),
                     androidx.compose.ui.geometry.Offset(left, r * rowH + gap / 2), androidx.compose.ui.geometry.Size(w, (rowH - gap).coerceAtLeast(1f)),
@@ -365,6 +380,26 @@ private fun TimelineMiniMap(ui: SessionScreenUi) {
     }
 }
 
+/** Lot CAPTURES-SUITE, S1: the parts playing the same chords, named together on one entry, in the song's order. */
+/** The song's size last shown, and the folded row opened because a part was just added to it. */
+private class SectionGrowth(var size: Int) {
+    var key: String? = null
+
+    /** Whether the song grew since the last time; a song that shrank forgets the row opened. */
+    fun seen(now: Int): Boolean {
+        val grew = now > size
+        if (now != size) key = null
+        size = now
+        return grew
+    }
+}
+
+/** How many parts each line of [sameChordsTogether] holds, in its order. */
+internal fun sameChordsSizes(parts: List<Pair<String, List<String>>>): List<Int> = parts.groupBy { it.second }.map { it.value.size }
+
+internal fun sameChordsTogether(parts: List<Pair<String, List<String>>>): List<Pair<String, List<String>>> =
+    parts.groupBy { it.second }.map { (chords, same) -> same.joinToString(", ") { it.first } to chords }
+
 @Composable
 private fun LiveSection(live: LivePadsUi?, liveActions: LivePadsActions, actions: SessionActions) {
     FoldSection(tr("Jouer en direct")) {
@@ -374,10 +409,13 @@ private fun LiveSection(live: LivePadsUi?, liveActions: LivePadsActions, actions
 }
 
 @Composable
-private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boolean = false) {
+private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boolean = false, rename: (Int) -> Unit = {}) {
     var inserting by rememberSaveable { mutableStateOf<Int?>(null) }
     NeonCard(accent = Neon.Magenta) {
         SectionLabel(tr("Le morceau"), color = Neon.Magenta, help = Glossary.SONG)
+        // Tour 10, F106 (8 parts in the Mode avancé, 130 %): the room the tuto keeps over the add buttons is measured
+        // from the help sentence's top, so the sentence stays whole under the top bar (72 dp cut its first line).
+        var helpTop by remember { mutableStateOf<Float?>(null) }
         Text(
             when {
                 // Tour 6, N14 (seats C b #19, E c #27): « vide » was said while a part played in a loop: the order is empty,
@@ -386,10 +424,16 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
                 ui.song.isEmpty() && (ui.playing || ui.scenes.any { it != null && !it.isEmpty } || ui.rows.any { it.takeSteps > 0 }) ->
                     tr("La ligne du temps met tes parties dans l'ordre, chacune avec sa durée en mesures.") + " " + tr("Ajoute-les dans l'ordre.")
                 ui.song.isEmpty() -> tr("Ton morceau est vide : ajoute tes parties dans l'ordre où elles jouent (Intro, Couplet, Refrain…).")
-                ui.songIndex >= 0 -> tr("Touche une partie : elle joue juste après celle en cours.")
-                else -> tr("Touche une partie pour écouter le morceau à partir d'elle.")
+                // F104: a touch opens the part's settings; ▶ plays it.
+                ui.songIndex >= 0 -> tr("Touche une partie pour régler sa longueur ; ▶ la joue juste après celle en cours.")
+                else -> tr("Touche une partie pour régler sa longueur ; ▶ écoute le morceau à partir d'elle.")
             },
             style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
+            // F106 (seats t9-12, t9-36): named so the tuto's missions can point at it.
+            // Tour 9 L6: when it speaks of the parts, it explains their touch and their ▶ (no « ? » needed beside them).
+            modifier = Modifier.onGloballyPositioned { helpTop = it.positionInRoot().y }.spot(SONG_HELP_SPOT)
+                .then(if (ui.song.isNotEmpty()) Modifier.semantics { set(HelpAbout, listOf("part_open_#", "part_play_#", "song_section_open_#", "song_section_play_#")) } else Modifier)
+                .testTag("song_help"),
         )
         // What Live takes put aside: one touch to see and bring back an earlier song.
         if (ui.versions > 0) {
@@ -397,34 +441,131 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
                 Text(tr("Versions du morceau (%d)", ui.versions))
             }
         }
-        // Where the song is (time, bar, a line over the parts), right above them.
+        // Where the song is (time, bar, a line over the parts). Lot CAPTURES-SUITE, S1: the clock and the chords' strip
+        // sit above the parts again (under the buttons they fell off a phone's view at 130 %). Above the parts, what an
+        // add makes appear is taken back by the add's own scroll (D08): the buttons stay under the finger, the new part
+        // shows right above them (T3 only forbade them between the parts and the buttons).
         val totalBars = ui.song.sumOf { ui.barsOf(it) }
         if (totalBars > 0) SongClock(ui, totalBars)
         // Phase 37: the song's chords, every part, a touch from changing them all.
-        if (ui.song.isNotEmpty() && ui.chords.isNotEmpty()) SongChordsStrip(ui.chords, actions.openChords)
-        ui.song.forEachIndexed { i, part -> PartRow(i, part, ui, actions, insertAfter = { inserting = it }) }
-        // Testers (lot « tuto 3 »): each part added pushes these buttons down (a row more above, the chords' strip):
-        // after an add they are brought back into view, never left under the bottom of the screen.
+        // S1: parts with the same chords share one line (« A · Intro, B · Couplet »), so the strip above them stays short
+        // and the first part stays in a phone's view (SpacesTest).
+        if (ui.song.isNotEmpty() && ui.chords.isNotEmpty()) SongChordsStrip(sameChordsTogether(ui.chords), sameChordsSizes(ui.chords), actions.openChords)
+        // Tour 8, R (seat 3a #23): the part just added is brought into view whole too (on a small screen, the buttons
+        // below brought into view pushed it above the top edge).
+        val lastRow = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+        // How much of the last part is on the screen (Tour 11, G2c, below).
+        var lastShown by remember { mutableStateOf(0f) }
+        val lastModifier = Modifier.bringIntoViewRequester(lastRow).onGloballyPositioned { lastShown = it.boundsInRoot().height }
+        // C4: the pieces a part was written in (« Groove 2 », « Drop + », a mixed piece) show as one row, folded.
+        val labels = ui.scenes.map { it?.label.orEmpty() }
+        // L27 (MODELE-4): a folded row is known by its part and which of that part's rows it is, never by its number:
+        // a part added before it does not open or fold another one.
+        var opened by rememberSaveable { mutableStateOf(emptyList<String>()) }
+        // L28 (REV-86, acidcore 5): the part whose sheet is open, kept here, not in its row: « Monter » / « Descendre »
+        // keep the sheet open and it follows its part to its new place.
+        var openPart by rememberSaveable { mutableStateOf(-1) }
+        var renameScene by rememberSaveable { mutableStateOf(-1) }
+        val seen = HashMap<Int, Int>()
+        // A part just added to a row of its own part shows open: the new part is in view, not folded away (T9 add).
+        val growth = remember { SectionGrowth(ui.song.size) }
+        var refold by remember { mutableStateOf(0) }
+        refold.let { } // Read here: a touch that folds the row just opened draws the card again.
+        val grew = growth.seen(ui.song.size)
+        songSections(ui.song, labels).forEach { section ->
+            val pieces = section.map { ui.song[it] }
+            // L27 (MODELE-3): the same part put several times by hand is one row too.
+            val grouped = section.count() > 1
+            val base = sectionScene(pieces[0].scene, labels)
+            val sectionKey = "$base#${seen.merge(base, 1, Int::plus)}"
+            if (grew && grouped && section.last == ui.song.lastIndex) growth.key = sectionKey
+            // A row's state (its open sheet) follows its index, as it did before the grouping: a part moved by an add
+            // (« Montée avant ») never shows the sheet opened on another part.
+            if (!grouped) section.forEach { i -> key(i) {
+                PartRow(i, ui.song[i], ui, actions, openSheet = { openPart = i }, modifier = if (i == ui.song.lastIndex) lastModifier else Modifier)
+            } } else {
+                val open = sectionKey in opened || sectionKey == growth.key
+                key("section", section.first) { SectionRow(section, base, ui, actions, open,
+                    toggle = {
+                        if (open && sectionKey == growth.key) { growth.key = null; refold++ }
+                        opened = if (open) opened - sectionKey else opened + sectionKey
+                    },
+                    insertAfter = { inserting = it },
+                    modifier = if (!open && section.last == ui.song.lastIndex) lastModifier else Modifier) }
+                if (open) section.forEach { i -> key(i) {
+                    PartRow(i, ui.song[i], ui, actions, openSheet = { openPart = i },
+                        modifier = Modifier.padding(start = 16.dp).then(if (i == ui.song.lastIndex) lastModifier else Modifier))
+                } }
+            }
+        }
+        if (openPart in ui.song.indices) PartSheetHost(openPart, ui.song[openPart], ui, actions, insertAfter = { inserting = it },
+            close = { openPart = -1 }, rename = { renameScene = ui.song[openPart].scene }, moved = { openPart = it })
+        // Round 3, n° 35: the part's name, from its own sheet (its brick's name: every part of that brick is renamed).
+        if (renameScene >= 0) RenameSceneDialog(renameScene, ui.label(renameScene), onDone = { label -> actions.rename(renameScene, label); renameScene = -1 }, onDismiss = { renameScene = -1 })
+        // Testers (lot « tuto 3 »): each part added pushes these buttons down (a row more above, the chords' strip).
+        // Tour 9, D08 (~19 seats): bringing them back into view after a frame made the list jump. Now the screen scrolls
+        // by what the add pushed them, in the same layout pass: the button touched stays under the finger.
         val addRow = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+        val scroller = remember { androidx.compose.ui.input.nestedscroll.NestedScrollDispatcher() }
+        val noScroll = remember { object : androidx.compose.ui.input.nestedscroll.NestedScrollConnection {} }
+        val songSize by rememberUpdatedState(ui.song.size)
+        // Where the buttons were (y in the root) and the song's size the add is waiting for.
+        var anchor by remember { mutableStateOf<Pair<Float, Int>?>(null) }
+        var addRowY by remember { mutableStateOf(0f) }
         var added by remember { mutableStateOf(false) }
+        // Tour 9, T3 (ch11, a short view over the tuto's panel): set when the add's own scroll kept the buttons in place
+        // (the screen took all of it); the buttons' bring-into-view below then moved them again, away from the finger.
+        var compensated by remember { mutableStateOf(false) }
+        fun touched() { added = true; compensated = false; anchor = addRowY to (ui.song.size + 1) }
         LaunchedEffect(ui.song.size) {
             if (added) {
                 added = false
-                kotlinx.coroutines.delay(50)
-                runCatching { addRow.bringIntoView() }
+                androidx.compose.runtime.withFrameNanos { }
+                anchor = null
+                // The buttons kept their place: bringing them into view again moved them off the finger (T3).
+                if (!compensated) runCatching { addRow.bringIntoView() }
+                // A no-op when both fit; otherwise the new part wins, the buttons start right under it. Tour 11, G2c
+                // (seat Cb, 161): not when the buttons were kept under the finger and the new part already shows: a tall
+                // new row (its − / + on a second line) brought in whole pushed them 47 px down, the next touch fell in the
+                // void. A part out of sight still wins (Tour 8, R).
+                if (!compensated || lastShown < 1f) runCatching { lastRow.bringIntoView() }
+                compensated = false
             }
         }
-        Text(if (ui.song.isEmpty()) tr("Ajouter :") else tr("Ajouter à la fin :"), style = MaterialTheme.typography.bodyMedium)
+        // F100: one title before and after an add (« à la fin » and its change read as a new list).
+        Text(tr("Ajouter :"), style = MaterialTheme.typography.bodyMedium)
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp),
-            modifier = Modifier.bringIntoViewRequester(addRow).spot("song_add").testTag("song_add"),
+            modifier = Modifier.nestedScroll(noScroll, scroller).bringIntoViewRequester(addRow)
+                .onGloballyPositioned { c ->
+                    val y = c.positionInRoot().y
+                    val wait = anchor
+                    if (wait != null && songSize >= wait.second && kotlin.math.abs(y - wait.first) > 0.5f) {
+                        anchor = null
+                        // Content up by what it moved down: a drag of the same length upwards, given to the screen's scroll.
+                        val push = androidx.compose.ui.geometry.Offset(0f, wait.first - y)
+                        val took = scroller.dispatchPostScroll(androidx.compose.ui.geometry.Offset.Zero, push, androidx.compose.ui.input.nestedscroll.NestedScrollSource.UserInput)
+                        compensated = kotlin.math.abs(took.y - push.y) < 1f
+                    } else addRowY = y
+                }
+                .spot("song_add", roomAbove = addRoom(helpTop, addRowY, ui.song.isEmpty())).testTag("song_add"),
         ) {
             ui.scenes.forEachIndexed { i, s ->
-                if (s != null) OutlinedButton(onClick = { added = true; actions.addPart(i) }, enabled = ui.song.size < SongPart.MAX_PARTS, modifier = Modifier.testTag("add_part_$i")) {
-                    Text("+ ${ui.title(i)}", maxLines = 1, softWrap = false)
-                }
+                if (s != null) AddPartButton(i, ui, enabled = ui.song.size < SongPart.MAX_PARTS, add = { touched(); actions.addPart(i) }, rename = rename, whatPlays = { actions.whatPlays(i) })
             }
-            NewPartButtons(ui, enabled = ui.song.size < SongPart.MAX_PARTS) { copy -> added = true; actions.newPart(copy, null) }
+            NewPartButtons(ui, enabled = ui.song.size < SongPart.MAX_PARTS) { copy -> touched(); actions.newPart(copy, null) }
+        }
+        // Tour 9, series 4, T3 (seat f, ch12, phone360 over the tuto's panel): what the first add made appear between
+        // the parts and the buttons (the clock, the chords' strip, the repeats' help) pushed them by a third of the view,
+        // and the new part could not show above buttons kept under the finger. The help sits under the buttons, the clock
+        // and the chords above the parts (S1): an add only puts its row above the buttons.
+        // Tour 8, T0c (seat 3a #14): why − / + can be greyed (a fixed length, or one repeat left), near them;
+        // above the parts it pushed the first one off a phone's screen (SpacesTest).
+        if (ui.song.isNotEmpty()) {
+            Text(
+                tr("− / + : répétitions. Gris : durée fixée (conseillée ou Live) ou 1 seule fois."),
+                style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.testTag("song_repeats_help"),
+            )
         }
         // ▶ in the top bar plays the song (a part touched above plays from it): no second button here.
         // Everything acting on the sound (effects, sends, curves), each with a way to where it is set.
@@ -472,8 +613,50 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
     }
 }
 
+/**
+ * Tour 10, F106: the room kept over the add buttons when the tuto shows them. With no part yet, from the help sentence's
+ * top (it sits right above them); otherwise the 72 dp the added part's row needs.
+ */
+@Composable
+private fun addRoom(helpTop: Float?, addTop: Float, empty: Boolean): androidx.compose.ui.unit.Dp {
+    val min = 72.dp
+    if (!empty || helpTop == null || addTop <= helpTop) return min
+    return maxOf(min, with(androidx.compose.ui.platform.LocalDensity.current) { (addTop - helpTop).toDp() } + 4.dp)
+}
+
 /** "1:05" from seconds. */
 private fun clock(seconds: Int) = "%d:%02d".format(seconds / 60, seconds % 60)
+
+/**
+ * F102: « + A · Intro » adds the part on a touch; a long press opens its menu (rename, what plays in it) and adds nothing
+ * (an OutlinedButton took a long press for a touch). Drawn as the outlined buttons beside it.
+ */
+@Composable
+private fun AddPartButton(i: Int, ui: SessionScreenUi, enabled: Boolean, add: () -> Unit, rename: (Int) -> Unit, whatPlays: () -> Unit) {
+    var menu by remember { mutableStateOf(false) }
+    val shape = RoundedCornerShape(50)
+    Box {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier.heightIn(min = 48.dp).padding(vertical = 4.dp).clip(shape)
+                .border(1.dp, if (enabled) MaterialTheme.colorScheme.outline else MaterialTheme.colorScheme.outline.copy(alpha = 0.38f), shape)
+                .combinedClickable(
+                    enabled = enabled, role = Role.Button, onLongClickLabel = tr("Plus d'actions"),
+                    onLongClick = { menu = true }, onClick = add,
+                )
+                .padding(horizontal = 24.dp, vertical = 10.dp).testTag("add_part_$i"),
+        ) {
+            Text(
+                "+ ${ui.title(i)}", maxLines = 1, softWrap = false, style = MaterialTheme.typography.labelLarge,
+                color = if (enabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
+            )
+        }
+        com.pocketstudio.ui.ScaledDropdownMenu(expanded = menu, onDismissRequest = { menu = false }, modifier = Modifier.testTag("add_part_menu")) {
+            DropdownMenuItem(text = { Text(tr("Renommer")) }, onClick = { menu = false; rename(i) }, modifier = Modifier.testTag("add_part_menu_rename"))
+            DropdownMenuItem(text = { Text(tr("Ce qui joue dans %s", ui.title(i))) }, onClick = { menu = false; whatPlays() }, modifier = Modifier.testTag("add_part_menu_what_plays"))
+        }
+    }
+}
 
 /**
  * Audit ultra round 1, n° 24 (seat B b gave up: « je ne trouvais nulle part comment créer une deuxième partie »):
@@ -483,11 +666,15 @@ private fun clock(seconds: Int) = "%d:%02d".format(seconds / 60, seconds % 60)
 @Composable
 private fun NewPartButtons(ui: SessionScreenUi, enabled: Boolean, onNew: (Boolean) -> Unit) {
     val free = ui.scenes.count { it == null || it.isEmpty } > 0 || ui.scenes.size < Scene.MAX
-    OutlinedButton(onClick = { onNew(true) }, enabled = enabled && free, modifier = Modifier.heightIn(min = 48.dp).testTag("add_part_new_copy")) {
-        Text(tr("+ Nouvelle partie (copie de %s)", ui.title(ui.current)), maxLines = 1, softWrap = false)
+    // F103: a copy of an empty part is an empty part: only « vide » is offered then.
+    if (ui.scenes.getOrNull(ui.current)?.isEmpty == false) {
+        OutlinedButton(onClick = { onNew(true) }, enabled = enabled && free, modifier = Modifier.heightIn(min = 48.dp).testTag("add_part_new_copy")) {
+            // F108: a long part name goes on a second line instead of being cut (Arabic, big font, small phone).
+            Text(tr("+ Nouvelle partie (copie de %s)", ui.title(ui.current)))
+        }
     }
     OutlinedButton(onClick = { onNew(false) }, enabled = enabled && free, modifier = Modifier.heightIn(min = 48.dp).testTag("add_part_new_empty")) {
-        Text(tr("+ Nouvelle partie vide"), maxLines = 1, softWrap = false)
+        Text(tr("+ Nouvelle partie vide"))
     }
 }
 
@@ -542,6 +729,17 @@ private fun SongClock(ui: SessionScreenUi, totalBars: Int) {
 /** "2 mes." ("1 mes.": one bar, singular in other languages). */
 private fun barsLabel(bars: Int) = com.pocketstudio.app.ui.barsShort(bars)
 
+/**
+ * A part's length on its row, always in bars first: « 8 mes.  ·  × 2 », « 32 mes. » (L28, acidcore gêne 12: « × 16 »
+ * next to « 32 mes. » before). Non-breaking inside each piece.
+ */
+internal fun partLengthWords(part: SongPart, bars: Int): String =
+    barsLabel(bars).replace(' ', '\u00A0') + (if (part.bars == null && part.repeats > 1) "  ·  ×\u00A0${part.repeats}" else "")
+
+/** What − ([by] −1) or + (+1) does on a part of its own length [bars]: one bar less or more (null: its repeats change instead, or no room). */
+internal fun SongPart.lengthStep(bars: Int, by: Int): PartIntent? =
+    if (this.bars == null) null else (bars + by).takeIf { it in 1..SongPart.MAX_BARS && it != bars }?.let { PartIntent.Bars(it) }
+
 /** A label and two choices side by side ([second] chosen when [secondOn]). */
 @Composable
 private fun ChoiceRow(label: String, first: String, second: String, secondOn: Boolean, choose: (Boolean) -> Unit, tag: String) {
@@ -554,17 +752,25 @@ private fun ChoiceRow(label: String, first: String, second: String, secondOn: Bo
 
 /** One line of the song: a touch plays from it; repeats; a long press or ⋮ opens its sheet (intentions, move, copy, remove). */
 @Composable
-private fun PartRow(i: Int, part: SongPart, ui: SessionScreenUi, actions: SessionActions, insertAfter: (Int) -> Unit) {
+private fun PartRow(i: Int, part: SongPart, ui: SessionScreenUi, actions: SessionActions, openSheet: () -> Unit, modifier: Modifier = Modifier) {
     val active = i == ui.shownSongIndex
     val next = i == ui.upcoming
     val shape = RoundedCornerShape(10.dp)
     val fill = Neon.Magenta.copy(alpha = 0.22f)
     val start = ui.partStarts.getOrElse(i) { 0 }
     val length = ui.partLengths.getOrElse(i) { 1 }.coerceAtLeast(1)
-    var sheetOpen by rememberSaveable { mutableStateOf(false) }
-    var renamePart by rememberSaveable { mutableStateOf(false) }
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
+    // mo1, mo10 (tour 11): at a big text size the name and its status squeezed between ▶ and −, +, ⋮ read « B · Cou… »
+    // and one word a line; when the name does not fit beside the buttons, the buttons go on a line under it.
+    androidx.compose.foundation.layout.BoxWithConstraints(modifier.fillMaxWidth()) {
+    val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val name = ui.title(part.scene)
+    val nameWidth = androidx.compose.runtime.remember(name, density, measurer) { with(density) {
+        measurer.measure(name, androidx.compose.ui.text.TextStyle(fontSize = 18.sp, fontWeight = FontWeight.Bold), maxLines = 1, softWrap = false).size.width.toDp()
+    } }
+    // ▶ (48), the column's padding (14), the three buttons (3 × 48) and a little air.
+    val stacked = nameWidth > maxWidth - 48.dp - 14.dp - 144.dp - 4.dp
+    Column(
         modifier = Modifier.fillMaxWidth().clip(shape)
             .background(if (active) Neon.Magenta.copy(alpha = 0.16f) else Color.Transparent)
             // How far the part playing has got: filled from the left, read only when drawn.
@@ -577,19 +783,36 @@ private fun PartRow(i: Int, part: SongPart, ui: SessionScreenUi, actions: Sessio
             .border(1.dp, if (next) Neon.Amber else if (active) Neon.Magenta.copy(alpha = 0.6f) else Color.Transparent, shape)
             .testTag("part_$i"),
     ) {
+    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.weight(1f).heightIn(min = 56.dp).clip(shape)
-                .combinedClickable(
-                    role = Role.Button, onClickLabel = tr("Jouer à partir de cette partie"),
-                    onLongClickLabel = tr("Variation, fill, break…"), onLongClick = { sheetOpen = true },
-                ) { actions.playPart(i) }
-                .padding(horizontal = 6.dp)
-                .spot("part_play_$i", if (i == 0) tr("Jouer · appui long : Fill") else null)
-                .testTag("part_play_$i"),
+            modifier = Modifier.weight(1f).heightIn(min = 56.dp).clip(shape),
         ) {
-            Icon(Icons.Filled.PlayArrow, contentDescription = null, tint = if (active) Neon.Magenta else Neon.TextSecondary, modifier = Modifier.size(20.dp))
-            Column(Modifier.padding(start = 6.dp)) {
+            // F104: ▶ plays from the part (a long press: its sheet, as before); a touch on the part opens its settings.
+            // A thumb wide (48 dp, review G2): the only « play from here » now a touch on the part opens it.
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier.width(48.dp).heightIn(min = 56.dp).clip(shape)
+                    .combinedClickable(
+                        role = Role.Button, onClickLabel = tr("Jouer à partir de cette partie"),
+                        onLongClickLabel = tr("Variation, fill, break…"), onLongClick = openSheet,
+                    ) { actions.playPart(i) }
+                    .spot("part_play_$i", if (i == 0) tr("Jouer · appui long : Fill") else null)
+                    .testTag("part_play_$i"),
+            ) {
+                Icon(Icons.Filled.PlayArrow, contentDescription = tr("Jouer à partir de cette partie"), tint = if (active) Neon.Magenta else Neon.TextSecondary, modifier = Modifier.size(20.dp))
+            }
+            Column(
+                Modifier.weight(1f).heightIn(min = 56.dp).clip(shape)
+                    .combinedClickable(
+                        role = Role.Button, onClickLabel = tr("Plus d'actions"),
+                        onLongClickLabel = tr("Variation, fill, break…"), onLongClick = openSheet,
+                    ) { openSheet() }
+                    // Room on the left: the tuto's frame around ▶ stays off the part's name.
+                    .padding(start = 8.dp, end = 6.dp)
+                    .testTag("part_open_$i"),
+                verticalArrangement = Arrangement.Center,
+            ) {
                 // A narrow row (a big text size): the name goes on a second line, never « B · Co… ».
                 Text(
                     ui.title(part.scene), fontSize = 18.sp, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis,
@@ -598,13 +821,16 @@ private fun PartRow(i: Int, part: SongPart, ui: SessionScreenUi, actions: Sessio
                 // Audit stage 1: smaller before its end is lost (« · joue » dropped in 12 languages on a phone).
                 com.pocketstudio.ui.FitText(
                     // (Non-breaking spaces inside « × 2 » and « 2 mes. »: two lines break between them, never inside.)
-                    (if (part.bars == null) "×\u00A0${part.repeats}  ·  " else "") + barsLabel(ui.barsOf(part)).replace(' ', '\u00A0') +
-                        (if (part.mixed) "  ·  " + tr("mélange") else "") + when {
+                    partLengthWords(part, ui.barsOf(part)) +
+                        // L27 (MODELE-4): a piece made of other parts' tracks says so.
+                        (if (part.mixed) "  ·  " + tr("mélange") else "") +
+                        when {
                         active -> "  ·  " + tr("joue")
                         next -> "  ·  " + tr("ensuite")
                         else -> ""
                     },
-                    style = MonoStyle, maxLines = 2, min = 11.sp,
+                    // A third line at a big text size (review G2: the thumb-wide ▶ took 16 dp from it).
+                    style = MonoStyle, maxLines = 3, min = 11.sp,
                     color = when {
                         next -> Neon.Amber
                         active -> Neon.Magenta
@@ -613,33 +839,119 @@ private fun PartRow(i: Int, part: SongPart, ui: SessionScreenUi, actions: Sessio
                 )
             }
         }
-        // A part written from the live grid has its own length: no repeats.
-        IconButton(onClick = { actions.setRepeats(i, part.repeats - 1) }, enabled = part.bars == null && part.repeats > 1) { Icon(Icons.Filled.Remove, contentDescription = tr("Une fois de moins")) }
-        IconButton(onClick = { actions.setRepeats(i, part.repeats + 1) }, enabled = part.bars == null && part.repeats < SongPart.MAX_REPEATS) { Icon(Icons.Filled.Add, contentDescription = tr("Une fois de plus")) }
-        IconButton(onClick = { sheetOpen = true }, modifier = Modifier.testTag("part_menu_$i")) { Icon(Icons.Filled.MoreVert, contentDescription = tr("Plus d'actions")) }
+        if (!stacked) PartButtons(i, part, ui.barsOf(part), actions, open = openSheet)
     }
-    if (sheetOpen) {
-        val sheet = ui.sheet(i)
-        if (sheet == null) {
-            sheetOpen = false
-        } else {
-            val full = ui.song.size >= SongPart.MAX_PARTS
-            PartSheet(
-                sheet, onIntent = { actions.partIntent(i, it) }, close = { sheetOpen = false },
-                more = PartMoreActions(
-                    whatPlays = { actions.whatPlays(part.scene) },
-                    moveUp = if (i > 0) ({ actions.movePart(i, i - 1) }) else null,
-                    moveDown = if (i < ui.song.lastIndex) ({ actions.movePart(i, i + 1) }) else null,
-                    duplicate = if (!full) ({ actions.duplicatePart(i) }) else null,
-                    insertAfter = if (!full) ({ insertAfter(i) }) else null,
-                    remove = { actions.removePart(i) },
-                    rename = { renamePart = true },
-                ),
+        if (stacked) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) { PartButtons(i, part, ui.barsOf(part), actions, open = openSheet) }
+    }
+    }
+}
+
+/** The sheet of part [i] (intentions, move, copy, remove); [close] when it is done or the part is gone. */
+@Composable
+private fun PartSheetHost(i: Int, part: SongPart, ui: SessionScreenUi, actions: SessionActions, insertAfter: (Int) -> Unit, close: () -> Unit, rename: () -> Unit, moved: (Int) -> Unit) {
+    val sheet = ui.sheet(i)
+    if (sheet == null) {
+        LaunchedEffect(Unit) { close() }
+        return
+    }
+    val full = ui.song.size >= SongPart.MAX_PARTS
+    PartSheet(
+        // L28 (SYNTH-4): « Toutes les N » opens the part's editor: the sheet goes, not left over it.
+        sheet, onIntent = { val next = it.sheetIndexAfter(ui.project(), i); actions.partIntent(i, it); if (it == PartIntent.EditAll) close() else if (next != i) moved(next) }, close = close,
+        more = PartMoreActions(
+            whatPlays = { actions.whatPlays(part.scene) },
+            moveUp = if (i > 0) ({ actions.movePart(i, i - 1); moved(i - 1) }) else null,
+            moveDown = if (i < ui.song.lastIndex) ({ actions.movePart(i, i + 1); moved(i + 1) }) else null,
+            duplicate = if (!full) ({ actions.duplicatePart(i) }) else null,
+            insertAfter = if (!full) ({ insertAfter(i) }) else null,
+            remove = { actions.removePart(i) },
+            rename = rename,
+        ),
+        project = ui.project(),
+    )
+}
+
+/**
+ * C4: the pieces of one part of the song ([section]: « Groove », « Groove 2 », a mixed piece…) as one row named after
+ * [scene]: ▶ plays from its first piece, a touch shows or hides the pieces (each with its own row and sheet).
+ */
+@Composable
+private fun SectionRow(section: IntRange, scene: Int, ui: SessionScreenUi, actions: SessionActions, open: Boolean, toggle: () -> Unit, insertAfter: (Int) -> Unit, modifier: Modifier = Modifier) {
+    var sheetOpen by rememberSaveable { mutableStateOf(false) }
+    var renamePart by rememberSaveable { mutableStateOf(false) }
+    val first = ui.song[section.first]
+    val active = ui.shownSongIndex in section
+    val next = ui.upcoming in section
+    val shape = RoundedCornerShape(10.dp)
+    val bars = section.sumOf { ui.barsOf(ui.song[it]) }
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = modifier.fillMaxWidth().clip(shape)
+            .background(if (active) Neon.Magenta.copy(alpha = 0.16f) else Color.Transparent)
+            .border(1.dp, if (next) Neon.Amber else if (active) Neon.Magenta.copy(alpha = 0.6f) else Color.Transparent, shape)
+            .testTag("song_section_${section.first}"),
+    ) {
+        // (Also the row of its first piece while folded: what is done from its ⋮ starts there.)
+        if (!open) Box(Modifier.size(0.dp).testTag("part_${section.first}"))
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier.width(48.dp).heightIn(min = 56.dp).clip(shape)
+                .clickable(role = Role.Button, onClickLabel = tr("Jouer à partir de cette partie")) { actions.playPart(section.first) }
+                .testTag("song_section_play_${section.first}"),
+        ) {
+            Icon(Icons.Filled.PlayArrow, contentDescription = tr("Jouer à partir de cette partie"), tint = if (active) Neon.Magenta else Neon.TextSecondary, modifier = Modifier.size(20.dp))
+        }
+        Column(
+            Modifier.weight(1f).heightIn(min = 56.dp).clip(shape)
+                .clickable(role = Role.Button, onClickLabel = if (open) tr("Cacher les bouts") else tr("Voir les bouts"), onClick = toggle)
+                .padding(start = 8.dp, end = 6.dp)
+                .testTag("song_section_open_${section.first}"),
+            verticalArrangement = Arrangement.Center,
+        ) {
+            Text(ui.title(scene), fontSize = 18.sp, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis, color = if (active) Neon.Magenta else Neon.TextPrimary)
+            com.pocketstudio.ui.FitText(
+                // What the touch does, and how many pieces (always 2 or more: no counted word, no plural to get wrong).
+                barsLabel(bars).replace(' ', '\u00A0') + "  ·  " + (if (open) tr("Cacher les bouts") else tr("Voir les bouts")) + " (${section.count()})" + when {
+                    active -> "  ·  " + tr("joue")
+                    next -> "  ·  " + tr("ensuite")
+                    else -> ""
+                },
+                style = MonoStyle, maxLines = 3, min = 11.sp,
+                color = when {
+                    next -> Neon.Amber
+                    active -> Neon.Magenta
+                    else -> Neon.TextSecondary
+                },
             )
         }
+        Icon(
+            if (open) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, contentDescription = null,
+            tint = Neon.TextSecondary, modifier = Modifier.padding(end = 4.dp).size(24.dp),
+        )
+        // Folded, the part keeps its ⋮: the sheet of its first piece (an ending, a build-up, a bar more start there).
+        if (!open) IconButton(onClick = { sheetOpen = true }, modifier = Modifier.testTag("part_menu_${section.first}")) {
+            Icon(Icons.Filled.MoreVert, contentDescription = tr("Plus d'actions"))
+        }
     }
-    // Round 3, n° 35: the part's name, from its own sheet (its brick's name: every part of that brick is renamed).
-    if (renamePart) RenameSceneDialog(part.scene, ui.label(part.scene), onDone = { label -> actions.rename(part.scene, label); renamePart = false }, onDismiss = { renamePart = false })
+    // A folded row's sheet names its first piece: a move takes that piece out of the row, so the sheet closes.
+    if (sheetOpen && !open) PartSheetHost(section.first, first, ui, actions, insertAfter, close = { sheetOpen = false }, rename = { renamePart = true }, moved = { sheetOpen = false })
+    if (renamePart) RenameSceneDialog(first.scene, ui.label(first.scene), onDone = { label -> actions.rename(first.scene, label); renamePart = false }, onDismiss = { renamePart = false })
+}
+
+/** A part's −, + (its repeats, or a bar of its own length) and ⋮ (its sheet). */
+@Composable
+private fun PartButtons(i: Int, part: SongPart, bars: Int, actions: SessionActions, open: () -> Unit) {
+    if (part.bars != null) {
+        // L28 (acidcore gêne 12): a part of its own length (written from the live grid) changes a bar at a time.
+        val less = part.lengthStep(bars, -1)
+        val more = part.lengthStep(bars, +1)
+        IconButton(onClick = { less?.let { actions.partIntent(i, it) } }, enabled = less != null) { Icon(Icons.Filled.Remove, contentDescription = tr("Une mesure de moins")) }
+        IconButton(onClick = { more?.let { actions.partIntent(i, it) } }, enabled = more != null) { Icon(Icons.Filled.Add, contentDescription = tr("Une mesure de plus")) }
+    } else {
+        IconButton(onClick = { actions.setRepeats(i, part.repeats - 1) }, enabled = part.repeats > 1) { Icon(Icons.Filled.Remove, contentDescription = tr("Une fois de moins")) }
+        IconButton(onClick = { actions.setRepeats(i, part.repeats + 1) }, enabled = part.repeats < SongPart.MAX_REPEATS) { Icon(Icons.Filled.Add, contentDescription = tr("Une fois de plus")) }
+    }
+    IconButton(onClick = open, modifier = Modifier.testTag("part_menu_$i")) { Icon(Icons.Filled.MoreVert, contentDescription = tr("Plus d'actions")) }
 }
 
 @Composable
@@ -687,7 +999,12 @@ private fun ScenesCard(ui: SessionScreenUi, actions: SessionActions, rename: (In
                 if (named) tr("Renommer la brique %s", letter) else tr("Nommer la brique %s", letter), true, { rename(ui.current) }, "scene_rename", Modifier.weight(1f))
             SceneAction(Icons.Filled.Add, tr("Nouvelle"), tr("Nouvelle brique vide"), true, actions.newScene, "scene_new", Modifier.weight(1f))
             SceneAction(Icons.Filled.ContentCopy, tr("Dupliquer"), tr("Dupliquer la brique %s", letter), true, actions.duplicate, "scene_duplicate", Modifier.weight(1f))
-            SceneAction(Icons.Filled.DeleteSweep, tr("Vider"), tr("Vider la brique %s", letter), !empty, actions.clear, "scene_clear", Modifier.weight(1f))
+            // REV-73: an empty scene nothing uses has nothing to empty: its tool takes it out instead.
+            if (empty && actions.canRemoveScene(ui.current)) {
+                SceneAction(Icons.Filled.Delete, tr("Supprimer"), tr("Supprimer %s", letter), true, { actions.removeScene(ui.current) }, "scene_remove", Modifier.weight(1f))
+            } else {
+                SceneAction(Icons.Filled.DeleteSweep, tr("Vider"), tr("Vider la brique %s", letter), !empty, actions.clear, "scene_clear", Modifier.weight(1f))
+            }
         }
     }
 }
@@ -880,10 +1197,11 @@ private fun SceneButton(i: Int, ui: SessionScreenUi, actions: SessionActions, dr
     ) {
         // Audit stage 1: a short tile (a phone lying down, a big font, a tall script) shows its three lines
         // a little smaller instead of losing the last one (« 1 batt » cut under « Intro »).
-        Column(Modifier.shrinkToFit(), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(Scene.NAMES[i], fontSize = 22.sp, fontWeight = FontWeight.Bold, color = content, lineHeight = 24.sp)
+        // F109/F110: too wide too (a big font, a long name, « 8 mes. »), the three lines shrink whole: never « .. » nor « 8 » alone.
+        Column(Modifier.fitWhole(), horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(Scene.NAMES[i], fontSize = 22.sp, fontWeight = FontWeight.Bold, color = content, lineHeight = 24.sp, maxLines = 1, softWrap = false)
             if (label.isNotBlank()) {
-                Text(Scene.shownLabel(label), fontSize = 12.sp, fontWeight = FontWeight.Medium, color = content, maxLines = 1, overflow = TextOverflow.Ellipsis, lineHeight = 14.sp)
+                Text(Scene.shownLabel(label), fontSize = 12.sp, fontWeight = FontWeight.Medium, color = content, maxLines = 1, softWrap = false, lineHeight = 14.sp)
             }
             Text(
                 when {
@@ -891,11 +1209,33 @@ private fun SceneButton(i: Int, ui: SessionScreenUi, actions: SessionActions, dr
                     empty -> tr("vide")
                     else -> barsLabel(scene!!.stepsFor(ui.stepsPerBar) / ui.stepsPerBar)
                 },
-                fontSize = 11.sp, color = content.copy(alpha = 0.8f), maxLines = 1, lineHeight = 13.sp,
+                fontSize = 11.sp, color = content.copy(alpha = 0.8f), maxLines = 1, softWrap = false, lineHeight = 13.sp,
             )
         }
     }
 }
+
+/**
+ * Content measured at its natural size, then drawn whole and smaller, centred, when it is wider or taller than the
+ * room given (`shrinkToFit` only looks at the height). Content that fits is untouched.
+ */
+private fun Modifier.fitWhole(): Modifier = this.then(
+    Modifier.layout { measurable, constraints ->
+        // A finite width, the content's own: right-to-left lines measured in an endless width land off their box.
+        val natural = measurable.maxIntrinsicWidth(Constraints.Infinity)
+        val placeable = measurable.measure(Constraints(maxWidth = natural))
+        val roomW = if (constraints.hasBoundedWidth) constraints.maxWidth else placeable.width
+        val roomH = if (constraints.hasBoundedHeight) constraints.maxHeight else placeable.height
+        val scale = minOf(1f, if (placeable.width > 0) roomW.toFloat() / placeable.width else 1f, if (placeable.height > 0) roomH.toFloat() / placeable.height else 1f)
+        val w = minOf(placeable.width, roomW).coerceAtLeast(constraints.minWidth)
+        val h = minOf(placeable.height, roomH).coerceAtLeast(constraints.minHeight)
+        layout(w, h) {
+            val x = (w - placeable.width) / 2
+            val y = (h - placeable.height) / 2
+            if (scale == 1f) placeable.place(x, y) else placeable.placeWithLayer(x, y) { scaleX = scale; scaleY = scale }
+        }
+    },
+)
 
 /** Names scene [index]: a song section in one touch, or any name typed. */
 @Composable
@@ -964,3 +1304,6 @@ private fun ScenePickerDialog(title: String, ui: SessionScreenUi, onPick: (Int) 
         dismissButton = { TextButton(onClick = onDismiss) { Text(tr("Annuler")) } },
     )
 }
+
+/** F106: the Structure's help sentence, named for the tuto's missions. */
+private const val SONG_HELP_SPOT = "song_help"

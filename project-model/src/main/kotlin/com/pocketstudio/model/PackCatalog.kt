@@ -51,9 +51,18 @@ object PackSearch {
         return hits
     }
 
-    /** Lower case, no accents, words of letters and digits of any script (round 3, n° 33: « 스네어 », « 军鼓 » were nothing). */
+    /**
+     * Lower case, no accents, words of letters and digits of any script (round 3, n° 33: « 스네어 », « 军鼓 » were nothing).
+     * Only the accents of Latin, Greek and Cyrillic letters go (L34 reste 8): a Hindi vowel sign or a Japanese dakuten is
+     * part of its word (« ガ » is not « カ »), so the marks stay and the text is put back together.
+     */
     fun fold(s: String): String =
-        Normalizer.normalize(s.lowercase(), Normalizer.Form.NFD).replace(Regex("\\p{M}+"), "").replace(Regex("[^\\p{L}\\p{N}]+"), " ").trim()
+        Normalizer.normalize(
+            Normalizer.normalize(s.lowercase(), Normalizer.Form.NFD).replace(ACCENTS, "").replace(Regex("[^\\p{L}\\p{M}\\p{N}]+"), " ").trim(),
+            Normalizer.Form.NFC,
+        )
+
+    private val ACCENTS = Regex("(?<=[\\p{IsLatin}\\p{IsGreek}\\p{IsCyrillic}])\\p{M}+")
 }
 
 /**

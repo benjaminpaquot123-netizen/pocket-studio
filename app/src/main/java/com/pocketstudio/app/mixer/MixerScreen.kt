@@ -42,6 +42,7 @@ import com.pocketstudio.model.Buses
 import com.pocketstudio.model.Channel
 import com.pocketstudio.model.EffectType
 import com.pocketstudio.model.Insert
+import com.pocketstudio.model.hasPoints
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ShowChart
 import androidx.compose.material3.IconButton
@@ -50,6 +51,8 @@ import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import kotlinx.coroutines.launch
 import androidx.compose.material3.Icon
@@ -145,12 +148,18 @@ data class MixerActions(
 
 val EXPORT_BARS = listOf(1, 2, 4, 8, 16)
 
+/** The marks a locale's number may carry (Arabic letter mark, left-to-right and right-to-left marks). */
+private const val BIDI_MARKS = "\u061C\u200E\u200F"
+
 /** Fader position (0.8 = unity, quadratic law, as in the engine) shown in dB. */
 fun faderDb(v: Float): String {
-    if (v <= 0.001f) return "−∞ dB"
+    // Tour 9 (F030, « ∞− », « 12− » in Arabic): the whole value left to right, and no bidi mark from the locale's
+    // minus sign (Android's Arabic « ؜- » puts the sign after the digits).
+    if (v <= 0.001f) return com.pocketstudio.model.i18n.ltrNumber("−∞ dB")
     val gain = (v / 0.8f) * (v / 0.8f)
     val db = 20 * log10(gain)
-    return com.pocketstudio.model.i18n.ltrNumber((if (db >= 0) "+" else "") + String.format(com.pocketstudio.model.i18n.I18n.lang.locale, "%.1f dB", db))
+    val shown = String.format(com.pocketstudio.model.i18n.I18n.lang.locale, "%.1f dB", db).filterNot { it in BIDI_MARKS }
+    return com.pocketstudio.model.i18n.ltrNumber((if (db >= 0) "+" else "") + shown)
 }
 
 /**
@@ -210,15 +219,20 @@ fun MixerScreen(
     stemSkips: List<String> = emptyList(),
 ) {
     val exportCard = androidx.compose.runtime.remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+    // Tour 11, T5-Fb-13: the effects opened over the mixer (« Voir le réglage ») follow the curves as the music plays.
+    androidx.compose.runtime.SideEffect { PlayedCurves.ui = automation }
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { PlayedCurves.ui = null } }
     val automationCard = androidx.compose.runtime.remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
     val masterCard = androidx.compose.runtime.remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
     val busesCard = androidx.compose.runtime.remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+    val exportTitle = androidx.compose.runtime.remember { WholeTitle() }
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     androidx.compose.runtime.LaunchedEffect(focus) {
         when (focus) {
             Where.Master -> masterCard.bringIntoView()
             Where.Buses -> busesCard.bringIntoView()
-            Where.Export -> exportCard.bringIntoView()
+            // Tour 9, T35: brought in by its foot, the card left « Avancé » cut in half under the tempo bar.
+            Where.Export -> { exportCard.bringIntoView(); exportTitle.reveal() }
             // The lane itself is brought into view by the automation card.
             is Where.Lane -> automationCard.bringIntoView()
             else -> return@LaunchedEffect
@@ -227,7 +241,8 @@ fun MixerScreen(
         onFocused()
     }
     val lanesOn = androidx.compose.runtime.remember(automation.lanes) {
-        automation.lanes.groupingBy { it.target.ch.takeIf { _ -> it.target.kind != com.pocketstudio.model.AutoTarget.BUS_PARAM && it.target.kind != com.pocketstudio.model.AutoTarget.LIVE } ?: -1 }.eachCount()
+        // Relecture T13 (as P-g11's card): a lane left empty moves nothing; one setting counts once.
+        automation.lanes.filter { it.hasPoints }.distinctBy { it.target }.groupingBy { it.target.ch.takeIf { _ -> it.target.kind != com.pocketstudio.model.AutoTarget.BUS_PARAM && it.target.kind != com.pocketstudio.model.AutoTarget.LIVE } ?: -1 }.eachCount()
     }
     // On a tablet the channel strips stay on the left; the master, buses, automation and export on the right.
     val lyingDown = androidx.compose.ui.platform.LocalConfiguration.current.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
@@ -239,14 +254,11 @@ fun MixerScreen(
     FitFaders(
         fit = !lying && songTracks == null && maxHeight != Dp.Infinity, paneWidth = paneWidth, paneHeight = maxHeight - 24.dp,
         fallback = consoleFaderHeight(maxHeight, lying),
-        probe = { f, hint ->
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Console(strips, channels, meters, actions, lanesOn, openMoves = {}, openCurves = {}, faderHeight = f, hint = hint)
-                AutomationEntry(automation.lanes.size, show = {}, overview = {})
-            }
-        },
+        probe = fitProbe(strips, channels, lanesOn, automation.lanes.movingCount()),
     ) { faderHeight, hint ->
-    com.pocketstudio.ui.AdaptivePanes(Modifier.testTag("mixer"), first = {
+    // Tour 8 (mixer8): turned lying down, the page goes from one column to two; each pane's content moves there with
+    // its state (a strip's open sheet, the console's scroll, the master's open « Effets ») instead of starting again.
+    val firstNow = androidx.compose.runtime.rememberUpdatedState<@Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit> {
         // Phase 36: the console first, every fader in sight; automation and « Ce qui joue » right under it.
         Console(
             strips, channels, meters, actions, lanesOn,
@@ -255,8 +267,9 @@ fun MixerScreen(
             faderHeight = faderHeight, hint = hint,
         )
         songTracks?.invoke()
-        AutomationEntry(automation.lanes.size, show = { scope.launch { automationCard.bringIntoView() } }, overview = { overview(null) })
-    }, second = {
+        AutomationEntry(automation.lanes.movingCount(), show = { scope.launch { automationCard.bringIntoView() } }, overview = { overview(null) })
+    }
+    val secondNow = androidx.compose.runtime.rememberUpdatedState<@Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit> {
         AutomationCard(
             automation.copy(focusLane = (focus as? Where.Lane)?.lane ?: -1), channels, master,
             automationActions.copy(overview = { overview(null) }), strips,
@@ -275,6 +288,9 @@ fun MixerScreen(
             MasterLoudnessPanel(loudness, target, freeLufs, styleLufs, actions.chooseTarget, styleName)
             MasterProPanel(actions.pro) { meters().getOrElse(LIMITER_METER) { 1f } }
             var open by rememberSaveable { mutableStateOf(false) }
+            // Tour 14, N34: a tutorial step asking for a master effect unfolds them (the user may fold them again).
+            val tutoAsks = com.pocketstudio.app.tuto.TutoHints.masterEffects
+            androidx.compose.runtime.LaunchedEffect(tutoAsks) { if (tutoAsks) open = true }
             EffectsToggle(effectsSummary(master), open, Modifier.testTag("master_effects")) { open = !open }
             if (open) InsertChain(MASTER_CHANNEL, master, actions)
             FilterChip(selected = analyserOpen, onClick = { setAnalyser(!analyserOpen) }, label = { Text(tr("Analyseur de spectre")) },
@@ -283,11 +299,41 @@ fun MixerScreen(
         }
         androidx.compose.foundation.layout.Box(Modifier.bringIntoViewRequester(busesCard)) { BusesCard(buses, actions) }
         ExportCard(export, actions, hasSong, Modifier.bringIntoViewRequester(exportCard),
-            target = TargetPick(target, styleLufs, freeLufs, styleName), stale = exportStale, stemSkips = stemSkips)
-    })
+            target = TargetPick(target, styleLufs, freeLufs, styleName), stale = exportStale, stemSkips = stemSkips, title = exportTitle)
+    }
+    val firstPane = androidx.compose.runtime.remember {
+        androidx.compose.runtime.movableContentWithReceiverOf<androidx.compose.foundation.layout.ColumnScope> { firstNow.value(this) }
+    }
+    val secondPane = androidx.compose.runtime.remember {
+        androidx.compose.runtime.movableContentWithReceiverOf<androidx.compose.foundation.layout.ColumnScope> { secondNow.value(this) }
+    }
+    com.pocketstudio.ui.AdaptivePanes(Modifier.testTag("mixer"), first = { firstPane() }, second = { secondPane() })
     }
     }
 }
+
+/**
+ * Tour 8 (mixer8): [FitFaders]' probe reads nothing a fader moves (the channels at rest, no meters, no actions), so it
+ * stays the same lambda while a fader is dragged and the unseen probes are not composed again at each frame.
+ */
+@Composable
+private fun fitProbe(strips: List<StripInfo>, channels: List<Channel>, lanesOn: Map<Int, Int>, lanes: Int): @Composable (Dp, Boolean) -> Unit {
+    // F141: built once per set of channels (a list equal to the last one, as each frame hands it, builds nothing).
+    // REV-265: a fader dragged hands a new list at each frame that differs by one volume only: the rest list is kept.
+    val rest = androidx.compose.runtime.remember { RestChannels() }
+    val probeChannels = rest.of(channels)
+    return androidx.compose.runtime.remember(strips, probeChannels, lanesOn, lanes) {
+        { f: Dp, hint: Boolean ->
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Console(strips, probeChannels, NO_METERS, PROBE_ACTIONS, lanesOn, openMoves = {}, openCurves = {}, faderHeight = f, hint = hint)
+                AutomationEntry(lanes, show = {}, overview = {})
+            }
+        }
+    }
+}
+
+private val NO_METERS: () -> FloatArray = { FloatArray(0) }
+private val PROBE_ACTIONS = MixerActions()
 
 /**
  * Tour 7 (D3): the faders' height that lets the console and the automation entry ([probe], measured unseen at
@@ -359,6 +405,38 @@ internal val LocalFitProbe = androidx.compose.runtime.staticCompositionLocalOf {
 @androidx.annotation.VisibleForTesting
 internal var fitProbeCompositions = 0
 
+/** Tour 9 (F141): how many times [fitProbe] built its list of channels at rest (one per channel and build). */
+@androidx.annotation.VisibleForTesting
+internal var fitProbeRestLists = 0
+
+/** The channels at rest (volume 0) of [fitProbe], built again only when something but a volume changed. */
+private class RestChannels {
+    private var last: List<Channel>? = null
+    private var rest: List<Channel> = emptyList()
+
+    fun of(channels: List<Channel>): List<Channel> {
+        val before = last
+        if (before === channels) return rest
+        if (before == null || !sameButVolume(before, channels)) {
+            fitProbeRestLists++
+            rest = channels.map { it.copy(volume = 0f) }
+        }
+        last = channels
+        return rest
+    }
+
+    private fun sameButVolume(a: List<Channel>, b: List<Channel>): Boolean {
+        if (a.size != b.size) return false
+        for (i in a.indices) {
+            val x = a[i]
+            val y = b[i]
+            if (x === y) continue
+            if (x.pan != y.pan || x.mute != y.mute || x.solo != y.solo || x.inserts != y.inserts || x.sends != y.sends || x.macros != y.macros) return false
+        }
+        return true
+    }
+}
+
 /** What [FitFaders] measures by: whether to fit, the pane's size, the faders' height otherwise. */
 private data class FitPane(val fit: Boolean, val width: Dp, val height: Dp, val fallback: Dp)
 
@@ -383,6 +461,9 @@ private class ShownSlot {
 /** The lowest fader [FitFaders] gives, as lying down (a finger's reach). */
 private val FIT_FADER_MIN = 80.dp
 
+/** T13 P-g11: the settings a curve moves (a lane opened but left empty moves nothing; one setting counts once). */
+internal fun List<com.pocketstudio.model.AutomationLane>.movingCount(): Int = filter { it.hasPoints }.map { it.target }.distinct().size
+
 /** Automation near the top of the mixer: how many curves move, a touch to them, a touch to « Ce qui joue ». */
 @Composable
 private fun AutomationEntry(lanes: Int, show: () -> Unit, overview: () -> Unit) {
@@ -401,15 +482,41 @@ private fun AutomationEntry(lanes: Int, show: () -> Unit, overview: () -> Unit) 
                 )
             }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            androidx.compose.material3.Button(
-                onClick = show, modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("automation_entry_open"),
-                colors = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = Neon.Amber, contentColor = Neon.OnAccent),
-            ) { com.pocketstudio.ui.FitText(if (lanes == 0) tr("Automatiser") else tr("Voir les courbes"), style = androidx.compose.material3.LocalTextStyle.current) }
-            androidx.compose.material3.OutlinedButton(onClick = overview, modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("automation_entry_overview")) {
-                com.pocketstudio.ui.FitText(tr("Ce qui joue"), style = androidx.compose.material3.LocalTextStyle.current)
+        // Tour 11, mo22: the two words keep one size (« Automatiseren » no smaller than « Wat speelt »): side by side when
+        // both stand whole at the buttons' own size, else one button under the other, each across the card.
+        androidx.compose.foundation.layout.BoxWithConstraints {
+            val openWord = if (lanes == 0) tr("Automatiser") else tr("Voir les courbes")
+            val overviewWord = tr("Ce qui joue")
+            val style = MaterialTheme.typography.labelLarge
+            // Each button: half the row less the gap, less its own side padding (24 dp each side).
+            val side = wordsFit(listOf(openWord, overviewWord), style, (maxWidth - 8.dp) / 2 - 48.dp)
+            val open = @Composable { m: Modifier ->
+                androidx.compose.material3.Button(
+                    onClick = show, modifier = m.heightIn(min = 48.dp).testTag("automation_entry_open"),
+                    colors = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = Neon.Amber, contentColor = Neon.OnAccent),
+                ) { com.pocketstudio.ui.FitText(openWord, style = style) }
+            }
+            val look = @Composable { m: Modifier ->
+                androidx.compose.material3.OutlinedButton(onClick = overview, modifier = m.heightIn(min = 48.dp).testTag("automation_entry_overview")) {
+                    com.pocketstudio.ui.FitText(overviewWord, style = style)
+                }
+            }
+            if (side) {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { open(Modifier.weight(1f)); look(Modifier.weight(1f)) }
+            } else {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { open(Modifier.fillMaxWidth()); look(Modifier.fillMaxWidth()) }
             }
         }
+    }
+}
+
+/** Whether each of [words] stands on one line within [room] at [style]'s own size. */
+@Composable
+private fun wordsFit(words: List<String>, style: androidx.compose.ui.text.TextStyle, room: Dp): Boolean {
+    val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+    val px = with(androidx.compose.ui.platform.LocalDensity.current) { room.toPx() }
+    return androidx.compose.runtime.remember(words, style, px, measurer) {
+        words.all { measurer.measure(it, style, maxLines = 1, softWrap = false).size.width <= px }
     }
 }
 
@@ -553,7 +660,8 @@ class HardLimiting {
 @Composable
 private fun MasterGain(db: Float, setDb: (Float) -> Unit) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text(tr("Volume général"), Modifier.weight(1f))
+        // REV-249: « Master-Lautstärke » at 200 % broke at its hyphen; it shrinks to one line instead.
+        com.pocketstudio.ui.WholeWordsText(tr("Volume général"), Modifier.weight(1f), maxLines = 1)
         Text(masterDbLabel(db), style = MonoStyle, color = Neon.Cyan)
     }
     ProSlider(
@@ -577,6 +685,22 @@ private fun EffectsToggle(summary: String, open: Boolean, modifier: Modifier = M
 }
 
 /**
+ * Tour 9, lot « tuto-fix-0.22.1 » (T35, seat d, screen 225): a title a scroll to its card leaves cut by the list's top edge
+ * (under the tempo bar) is brought in whole; one wholly out of sight or wholly seen stays where it is.
+ */
+internal class WholeTitle {
+    val requester = androidx.compose.foundation.relocation.BringIntoViewRequester()
+    var coords: androidx.compose.ui.layout.LayoutCoordinates? = null
+
+    suspend fun reveal() {
+        androidx.compose.runtime.withFrameNanos { }
+        val c = coords?.takeIf { it.isAttached } ?: return
+        val seen = c.boundsInWindow().height
+        if (seen > 0.5f && seen < c.size.height - 0.5f) requester.bringIntoView()
+    }
+}
+
+/**
  * What « Avancé » of the export card holds, said on it closed (chantier 2, G4): « Piste par piste · FLAC · sans limiteur ·
  * MIDI · 48 kHz · 24 bits », a choice made (not the default one) marked to be drawn in orange.
  */
@@ -586,7 +710,8 @@ internal fun advancedSummary(export: ExportUi): List<com.pocketstudio.ui.Hidden>
         com.pocketstudio.ui.Hidden(tr("Piste par piste"), stems),
         com.pocketstudio.ui.Hidden("FLAC", export.format == ExportFormat.Flac),
         if (stems) com.pocketstudio.ui.Hidden(tr("avec la sortie générale"), true).takeIf { export.stemsWithMaster }
-        else com.pocketstudio.ui.Hidden(tr("sans limiteur"), true).takeIf { export.noLimiter },
+        // Tour 11, G5: said only when the export really goes without it (M4A and FLAC keep it).
+        else com.pocketstudio.ui.Hidden(tr("sans limiteur"), true).takeIf { !export.limited },
         com.pocketstudio.ui.Hidden(tr("MIDI")),
         com.pocketstudio.ui.Hidden(com.pocketstudio.app.export.finalFileSummary(export), com.pocketstudio.app.export.finalFileChanged(export)),
     )
@@ -601,6 +726,8 @@ internal fun ExportCard(
     stale: Boolean = false,
     /** Audit ultra round 3 (n° 12, seat F d 54): the tracks « Piste par piste » gives no file, and why. */
     stemSkips: List<String> = emptyList(),
+    /** Tour 9, T35: the « Avancé » title, shown whole when a scroll to the card leaves it cut. */
+    title: WholeTitle = androidx.compose.runtime.remember { WholeTitle() },
 ) {
     val chipColors = pillColors(Neon.Acid)
     NeonCard(modifier, accent = Neon.Acid) {
@@ -683,7 +810,8 @@ internal fun ExportCard(
         // Advanced: separate tracks, FLAC, the notes as MIDI. Open by itself when one is in use.
         var advanced by rememberSaveable { mutableStateOf(export.what == ExportWhat.Stems || export.format == ExportFormat.Flac) }
         // Chantier 2 (G4, recette tel-06): the shared fold, closed it says what it holds (a changed value in orange).
-        com.pocketstudio.ui.Disclosure(tr("Avancé"), advancedSummary(export), advanced, { advanced = !advanced }, Modifier.testTag("export_advanced"))
+        com.pocketstudio.ui.Disclosure(tr("Avancé"), advancedSummary(export), advanced, { advanced = !advanced },
+            Modifier.bringIntoViewRequester(title.requester).onGloballyPositioned { title.coords = it }.testTag("export_advanced"))
         if (advanced) {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 FilterChip(
@@ -707,16 +835,19 @@ internal fun ExportCard(
                         modifier = Modifier.testTag("export_stems_master"),
                     )
                 } else {
+                    // Tour 11, G5 (seat Ba): in M4A and FLAC the limiter stays, so the chip is neither chosen nor
+                    // choosable there, like the line under it says.
+                    val wav = export.format == ExportFormat.Wav
                     FilterChip(
-                        selected = export.noLimiter, onClick = { actions.setExportNoLimiter(!export.noLimiter) },
-                        enabled = !export.running, label = { Text(tr("Sans limiteur (pour le mastering)")) }, colors = chipColors,
+                        selected = export.noLimiter && wav, onClick = { actions.setExportNoLimiter(!export.noLimiter) },
+                        enabled = !export.running && wav, label = { Text(tr("Sans limiteur (pour le mastering)")) }, colors = chipColors,
                         modifier = Modifier.testTag("export_no_limiter"),
                     )
                 }
             }
             val pro = when {
                 // M4A and FLAC cannot hold peaks over 0 dBFS: the limiter stays rather than clip them.
-                export.limiterOff && export.format != ExportFormat.Wav ->
+                (export.limiterOff || export.what != ExportWhat.Stems) && export.format != ExportFormat.Wav ->
                     tr("En M4A et en FLAC, le limiteur reste en place : sans lui, les pointes seraient écrêtées. Choisis WAV pour t'en passer.")
                 export.what == ExportWhat.Stems && export.stemsWithMaster -> tr("Chaque piste passe par les effets et le limiteur de la sortie générale, comme si elle jouait seule.")
                 export.what == ExportWhat.Stems -> tr("Sans les effets ni le limiteur de la sortie générale : remises ensemble, les pistes redonnent le mix.")
@@ -785,7 +916,7 @@ internal fun ExportCard(
         val resultInView = androidx.compose.runtime.remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
         val filesAtOpen = androidx.compose.runtime.remember { export.files }
         androidx.compose.runtime.LaunchedEffect(export.files) {
-            if (export.files.isNotEmpty() && export.files != filesAtOpen) { kotlinx.coroutines.delay(60); resultInView.bringIntoView() }
+            if (export.files.isNotEmpty() && export.files != filesAtOpen) { kotlinx.coroutines.delay(60); resultInView.bringIntoView(); title.reveal() }
         }
         if (export.files.isNotEmpty()) Column(Modifier.bringIntoViewRequester(resultInView).testTag("export_result"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             // Audit ultra round 2 (n° 10): where the file is, in every report (a WAV said « Prêt : » alone).

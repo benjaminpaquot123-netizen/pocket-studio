@@ -50,10 +50,18 @@ object ExportRun {
     @Volatile
     private var cancel: (() -> Unit)? = null
 
+    /**
+     * When the latest export began (wall clock, ms); null before any. Kept after it ends: its files
+     * are shared from the result window, so the private folder's cleanup spares them until the next export.
+     */
+    @Volatile
+    internal var startedAt: Long? = null
+
     /** An export starts: the service shows it and keeps the app alive while the screen is elsewhere. */
     fun begin(context: Context, title: String, cancel: () -> Unit) {
         this.cancel = cancel
         ended = null
+        startedAt = System.currentTimeMillis()
         _state.value = Running(title)
         ExportService.start(context)
     }
@@ -71,6 +79,32 @@ object ExportRun {
     }
 
     internal fun cancelNow() = cancel?.invoke()
+}
+
+/**
+ * C9: what an export made, said where the user is: the file's name and the folder it is in (Musique › BenStudio when
+ * its copy went there, otherwise the app's « Mes fichiers »).
+ */
+internal fun exportDoneText(names: List<String>, inMusic: Boolean): String {
+    val files = names.joinToString(", ")
+    val say: (String) -> String =
+        if (inMusic) { it -> tr("Sauvegardé dans Musique › BenStudio : %s", it) } else { it -> tr("Le fichier est dans Mes fichiers : %s.", it) }
+    return nameOnItsOwnLine(say, files)
+}
+
+/**
+ * T14-N28: the file's name on a line of its own, isolated (a right-to-left sentence keeps it whole and in order),
+ * so a long name is never cut after « Musique › BenStudio : ». A sentence with words after the name stays as it is.
+ */
+internal fun nameOnItsOwnLine(say: (String) -> String, name: String): String {
+    val mark = "\u0000"
+    val shown = say(mark)
+    val at = shown.indexOf(mark)
+    if (at < 0) return say(name)
+    val head = shown.substring(0, at).trimEnd()
+    val tail = shown.substring(at + mark.length)
+    if (tail.any { it.isLetterOrDigit() }) return say(name)
+    return "$head\n\u2068$name\u2069$tail"
 }
 
 /**

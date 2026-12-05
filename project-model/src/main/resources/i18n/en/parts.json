@@ -69,5 +69,13 @@
   "dans le triolet": "in the triplet",
   "triolet, %1$d coups sur %2$d cases": "triplet, %1$d hits over %2$d cells",
   "Fin (partie)": "End",
-  "Les pads sonnent, les cases gardent les coups. Appui long : changer le son.": "Tap a pad to hear it; its cells hold the hits. Long press: change the sound."
+  "Les pads sonnent, les cases gardent les coups. Appui long : changer le son.": "Tap a pad to hear it; its cells hold the hits. Long press: change the sound.",
+  "Un son reste pour qu'elle ne soit pas muette.": "One sound stays so it is never silent.",
+  "Fait : un Couplet ajouté à la fin du morceau": "Done: a Verse added at the end of the song",
+  "Une mesure de moins": "One bar less",
+  "Une mesure de plus": "One bar more",
+  "%d bouts": "%d pieces",
+  "Voir les bouts": "Show the pieces",
+  "Cacher les bouts": "Hide the pieces",
+  "Ajouter un Couplet": "Add a Verse"
 }

@@ -1,0 +1,110 @@
+package com.pocketstudio.app.rvm
+
+import android.app.Application
+import android.os.Looper
+import androidx.test.core.app.ApplicationProvider
+import com.pocketstudio.app.remix.SongInfo
+import com.pocketstudio.app.remix.StemSet
+import com.pocketstudio.app.remix.StemStore
+import com.pocketstudio.app.rhythm.RhythmViewModel
+import com.pocketstudio.engine.CommandSink
+import com.pocketstudio.engine.ExportResult
+import com.pocketstudio.engine.NativeEngine
+import com.pocketstudio.model.DrumPattern
+import com.pocketstudio.model.Project
+import com.pocketstudio.model.ProjectStore
+import org.junit.After
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
+import java.io.File
+import java.time.Duration
+
+/**
+ * REV-224: « Après un échec des pics, l'aperçu revient au prochain essai, il ne reste pas vide pour toujours. »
+ * The first waveform read fails (a read gone wrong); the next touch on the remix brings the waveforms.
+ */
+@RunWith(RobolectricTestRunner::class)
+class RvmOverviewRetryTest {
+    private val app: Application = ApplicationProvider.getApplicationContext()
+    private val store = ProjectStore(File(app.filesDir, "projects"))
+
+    private class Sink : CommandSink {
+        private var next = 100L
+        @Volatile var peaksFailures = 1
+        @Volatile var peaksCalls = 0
+        override fun post(target: Long, type: Int, value: Float, a: Int, b: Int) = Unit
+        override fun scheduleFrom(target: Long, frame: Long) = Unit
+        override fun install(target: Long, kind: CommandSink.Install, index: Int, sample: Long) = Unit
+        @Synchronized override fun sampleCreate(data: FloatArray, channels: Int, sampleRate: Int): Long = next++
+        override fun sampleFrames(handle: Long): Long = 4800L
+        override fun sampleRelease(handle: Long) = Unit
+        @Synchronized override fun exportCreate(): Long = next++
+        override fun exportRender(target: Long, path: String, frames: Long, tailFrames: Long, fadeOutFrames: Long, autoTail: Boolean, floatWav: Boolean, sampleRate: Int, bits: Int): ExportResult =
+            ExportResult.Cancelled
+        override fun exportRenderFloat(target: Long, frames: Long, tailFrames: Long): FloatArray = FloatArray(0)
+        override fun exportDestroy(target: Long) = Unit
+        @Synchronized override fun stemsLoad(paths: Array<String>): Long = next++
+        override fun stemsFrames(handle: Long): Long = 48_000L * 20
+        override fun stemsExtract(handle: Long, stem: Int, start: Long, count: Long): FloatArray = FloatArray(0)
+        @Synchronized override fun stemsPeaks(handle: Long, stem: Int, buckets: Int): FloatArray {
+            peaksCalls++
+            if (peaksFailures > 0) {
+                peaksFailures--
+                error("read failed")
+            }
+            return FloatArray(buckets) { 0.5f }
+        }
+        override fun stemsStretched(handle: Long, ratio: Double): Long = 9_000L
+        override fun stemsRelease(handle: Long): Boolean = true
+        override fun stemPosition(): Long = -1L
+    }
+
+    private val sink = Sink()
+
+    @After
+    fun tearDown() {
+        NativeEngine.sink = null
+        com.pocketstudio.app.projects.CurrentProject.set(app, RhythmViewModel.PROJECT_ID)
+    }
+
+    private fun idle() = shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(50))
+
+    private fun waitUntil(what: String, check: () -> Boolean) {
+        val until = System.currentTimeMillis() + 60_000
+        while (!check()) {
+            assertTrue(what, System.currentTimeMillis() < until)
+            idle()
+            Thread.sleep(5)
+        }
+    }
+
+    private fun stemSet(): StemSet {
+        val dir = StemStore.dirFor(app, "song-rev224")
+        dir.mkdirs()
+        listOf("drums", "bass", "other", "vocals").forEach { File(dir, "$it.wav").writeBytes(ByteArray(44)) }
+        return StemStore.commit(dir, "Ma chanson", 20.0, SongInfo(bpm = 120.0, firstBeat = 0.0, root = 9, minor = true))
+    }
+
+    @Test
+    fun theWaveformsComeBackOnTheNextTryAfterOneFailedRead() {
+        val id = "rev224-${System.nanoTime()}"
+        store.save(id, Project(tempoBpm = 120.0, drums = DrumPattern(steps = 16).toggle(0, 0)).sanitized().copy(name = id))
+        com.pocketstudio.app.projects.CurrentProject.set(app, id)
+        NativeEngine.sink = sink
+        val vm = RhythmViewModel(app)
+        waitUntil("the project never opened") { vm.project.value.name == id }
+        vm.useSong(stemSet())
+        waitUntil("the stems never loaded") { !vm.remixLoading.value && sink.peaksCalls > 0 }
+        repeat(10) { idle() }
+        assertNull("the first read failed: no waveform yet", vm.stemOverview.value)
+        // The next try: any touch on the remix (here a stem's volume).
+        vm.setStemVolume(0, 0.8f)
+        waitUntil("the waveforms never came after one failed read") { vm.stemOverview.value != null }
+        assertNotNull(vm.stemOverview.value)
+    }
+}

@@ -1,5 +1,6 @@
 #include "AudioHost.h"
 
+#include "OutputTuning.h"
 #include "ReopenBackoff.h"
 
 #include <android/log.h>
@@ -77,8 +78,9 @@ bool AudioHost::openOutputLocked(oboe::SharingMode sharing) {
         output_.reset();
         return false;
     }
-    // Two bursts is the usual sweet spot between latency and glitch safety (user setting).
-    output_->setBufferSizeInFrames(output_->getFramesPerBurst() * bufferBursts_);
+    // Two bursts is the usual sweet spot between latency and glitch safety (user setting),
+    // grown by info() after underruns (tunedBursts_), kept across reopens.
+    output_->setBufferSizeInFrames(output_->getFramesPerBurst() * tunedBursts_);
     output_->setPerformanceHintEnabled(true);
     LOGI("output: rate=%d burst=%d api=%s sharing=%s", output_->getSampleRate(),
          output_->getFramesPerBurst(), output_->getAudioApi() == oboe::AudioApi::AAudio ? "AAudio" : "OpenSL",
@@ -122,6 +124,14 @@ void AudioHost::closeLocked() {
         auto xruns = output_->getXRunCount();
         if (xruns) xrunBase_ += xruns.value();
         lastXruns_ = xrunBase_;
+        // Ramp the music down before the stream stops (a note or a tail cut on a step pops in the
+        // speaker). The callback never takes lock_; 10 ms of ramp, given up after 40 ms.
+        if (output_->getState() == oboe::StreamState::Started) {
+            fade_.requestSilence(true);
+            for (int waited = 0; waited < 40 && !fade_.silent(); ++waited) {
+                std::this_thread::sleep_for(std::chrono::milliseconds(1));
+            }
+        }
         output_->stop();
         output_->close();
         output_.reset();
@@ -140,6 +150,7 @@ void AudioHost::restoreOutputLocked() {
         return;
     }
     engine_.prepare(output_->getSampleRate());
+    fade_.reset();  // no callback yet: the first sound ramps in (no pop)
     // Revue neuve (MINEUR 1): a stream that does not start is not left open as if alive.
     if (output_->requestStart() != oboe::Result::OK) {
         closeLocked();
@@ -158,6 +169,7 @@ bool AudioHost::start() {
         return false;
     }
     engine_.prepare(output_->getSampleRate());
+    fade_.reset();  // no callback yet: the first sound ramps in (no pop)
     if (output_->requestStart() != oboe::Result::OK) {
         closeLocked();
         scheduleReviveLocked();
@@ -185,6 +197,7 @@ bool AudioHost::reopenOutputLocked() {
     if (!openOutputLocked()) return false;
     // No audio thread runs here (the stream is not started yet): the engine may be prepared.
     engine_.prepare(output_->getSampleRate());
+    fade_.reset();  // no callback yet: the first sound ramps in (no pop)
     if (output_->requestStart() != oboe::Result::OK) {
         closeLocked();
         return false;
@@ -235,8 +248,15 @@ void AudioHost::stop() {
 
 void AudioHost::setBufferBursts(int bursts) {
     std::lock_guard<std::mutex> guard(lock_);
-    bufferBursts_ = bursts < 1 ? 1 : (bursts > 8 ? 8 : bursts);
-    if (output_) output_->setBufferSizeInFrames(output_->getFramesPerBurst() * bufferBursts_);
+    const int clamped = bursts < 1 ? 1 : (bursts > 8 ? 8 : bursts);
+    // A new user choice restarts the tuning; the same value sent again (every app start or
+    // rotation) keeps what the underruns taught.
+    if (clamped != bufferBursts_) {
+        tunedBursts_ = clamped;
+        tunedQuietSinceMs_ = 0;
+    }
+    bufferBursts_ = clamped;
+    if (output_) output_->setBufferSizeInFrames(output_->getFramesPerBurst() * tunedBursts_);
 }
 
 bool AudioHost::post(const Command& command) {
@@ -276,6 +296,7 @@ AudioHost::LatencyStart AudioHost::startLatencyTest() {
         return LatencyStart::OutputFailed;
     }
     engine_.prepare(output_->getSampleRate());
+    fade_.reset();  // no callback yet: the first sound ramps in (no pop)
     if (output_->requestStart() != oboe::Result::OK) {
         describeLocked("haut-parleur bloqué");
         closeLocked();
@@ -370,6 +391,7 @@ oboe::DataCallbackResult AudioHost::onAudioReady(oboe::AudioStream* stream, void
         }
     }
     engine_.process(in, inFrames, 1, out, numFrames, stream->getChannelCount());
+    fade_.apply(out, numFrames, stream->getChannelCount());
     return oboe::DataCallbackResult::Continue;
 }
 
@@ -537,6 +559,28 @@ StreamInfo AudioHost::info() {
     auto xruns = output_->getXRunCount();
     if (xruns) lastXruns_ = xrunBase_ + xruns.value();
     info.xruns = lastXruns_;
+    // Underruns since the last poll: one more burst of buffer (crackles heard on the phone with
+    // two bursts and a callback that sometimes runs long); ten quiet seconds: one burst back,
+    // down to the user's choice, so latency recovers. Here, never in the callback.
+    if (info.framesPerBurst > 0) {
+        const int64_t nowMs = std::chrono::duration_cast<std::chrono::milliseconds>(
+                                  std::chrono::steady_clock::now().time_since_epoch()).count();
+        if (tunedQuietSinceMs_ == 0) tunedQuietSinceMs_ = nowMs;
+        int64_t quietSince = tunedQuietSinceMs_;
+        const int wanted = BufferTuner::next(tunedBursts_, lastXruns_ - tunedXruns_, nowMs, quietSince,
+                                             bufferBursts_, info.bufferCapacity / info.framesPerBurst);
+        if (wanted != tunedBursts_) {
+            auto set = output_->setBufferSizeInFrames(info.framesPerBurst * wanted);
+            if (set) {
+                tunedBursts_ = wanted;
+                tunedQuietSinceMs_ = quietSince;
+                info.bufferSize = set.value();
+            }
+        } else {
+            tunedQuietSinceMs_ = quietSince;
+        }
+    }
+    tunedXruns_ = lastXruns_;
     auto latency = output_->calculateLatencyMillis();
     info.outputLatencyMs = latency ? latency.value() : -1.0;
     std::lock_guard<std::mutex> last(infoLock_);

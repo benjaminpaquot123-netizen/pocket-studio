@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "Engine.h"
+#include "OutputFade.h"
 #include "SpscFloatRing.h"
 
 namespace ps {
@@ -122,6 +123,8 @@ private:
     // Callback count when a full queue last failed to drain (stream stopped); guarded by postLock_.
     uint64_t stalledAt_ = UINT64_MAX;
     Engine engine_;
+    // The stream's ends ramp (no pop when the sound opens or closes): apply() on the audio thread only.
+    OutputFade fade_;
     std::shared_ptr<oboe::AudioStream> output_;
     std::shared_ptr<oboe::AudioStream> input_;
     // A stream Oboe is closing after a disconnect (headphones, Bluetooth): taken out of output_ /
@@ -147,6 +150,9 @@ private:
     std::atomic<bool> testInterrupted_{false};
     bool wantRunning_ = false;
     int bufferBursts_ = 2;
+    int tunedBursts_ = 2;  // bufferBursts_ grown after underruns (BufferTuner); guarded by lock_
+    int tunedXruns_ = 0;   // xrun total already answered by the tuning; guarded by lock_
+    int64_t tunedQuietSinceMs_ = 0;  // steady-clock start of the quiet stretch (0 = not yet); guarded by lock_
     int xrunBase_ = 0;
     int lastXruns_ = 0;
     int restarts_ = 0;  // guarded by lock_; see StreamInfo::restarts

@@ -166,7 +166,8 @@ class Tour6Tuto4TechnoTest {
         for (s in chapter("parts").steps.filter { it.check.startsWith("part:") }) {
             val label = s.check.removePrefix("part:").substringBefore(':')
             for (fr in texts(s)) {
-                if ("« Créer la partie « $label » »" !in seen(fr, s)) bad += "fr ${s.id}: not « Créer la partie « $label » »: $fr"
+                // Tour 9 L5a (F058): the button's words, never inside a second pair of « » (« « Créer la partie « Intro » » »).
+                if ("Créer la partie « $label »" !in seen(fr, s)) bad += "fr ${s.id}: not Créer la partie « $label »: $fr"
                 for (l in langs) {
                     val button = tr(l, "Créer la partie « %s »")
                     val shown = Regex(Regex.escape(button.substringBefore("%s")) + ".+?" + Regex.escape(button.substringAfter("%s")))
@@ -178,7 +179,7 @@ class Tour6Tuto4TechnoTest {
     }
 
     /**
-     * M5 (seat D a): the fader's marks (+4, 0, −12, −∞, SimpleMix) and the export's « Niveau » and « Pas de saturation »
+     * M5 (seat D a): the fader's marks (+4, 0, −12, −∞, SimpleMix) and the share sheet's « Volume » and « Tout est prêt » (tour 9, T31a)
      * (ExportCheck) said in one simple sentence, in every language.
      */
     @Test
@@ -188,11 +189,11 @@ class Tour6Tuto4TechnoTest {
             listOf("+4", "−12", "−∞").filter { it !in t }.forEach { bad += "levels: no « $it »: $t" }
         }
         val share = step("share").text
-        listOf("Niveau", "Pas de saturation").filter { !quotes(share, it) }.forEach { bad += "fr share: no « $it »: $share" }
+        listOf("Volume", "Tout est prêt").filter { !quotes(share, it) }.forEach { bad += "fr share: no « $it »: $share" }
         for (l in langs) {
             val t = tr(l, share)
-            val level = tr(l, "Niveau : %s").split(':', '：').first().trim()
-            val clean = tr(l, "Pas de saturation.").trimEnd('.', '。', '।')
+            val level = tr(l, "Volume : —").split(':', '：').first().trim()
+            val clean = tr(l, "Tout est prêt : aucun solo oublié, aucune piste coupée.").split(':', '：').first().trim()
             listOf(level, clean).filter { !quotes(t, it) }.forEach { bad += "${l.code} share: no « $it »: $t" }
         }
         report("marks or export words not said", bad)
@@ -273,6 +274,9 @@ class Tour6Tuto4TechnoTest {
             if (!TutoChecks.done(s, p, target)) p = TutoChecks.show(s, p, target) ?: error("${s.id}: no Montre-moi")
         }
         val gap = step("gap")
+        // Tour 9, T23: a gap with no target crosses out the user's own hits, which no fixed words can name
+        // (Tour7TutoGapWordsMatchCrossesTest holds that it then names no pad and no count).
+        if (gap.target.isBlank()) return
         val words = gap.textFor(TutoLevel.Pro)
         val d = p.switchScene(p.allScenes.indexOfFirst { it.label == "Montée" }).drums
         val cells = TutoChecks.gapCells(gap, target)
@@ -402,8 +406,17 @@ class Tour6Tuto4TechnoTest {
         val crosses = TutoChecks.toErase(step("gap"), p.switchScene(montee), target)!!.values.sumOf { it.size }
         if (crosses == 0) bad += "gap: nothing to erase in the Montée"
         val gap = step("gap")
-        for (fr in listOf(gap.textFor(TutoLevel.Pro))) for (t in listOf(fr) + langs.map { tr(it, fr) }) {
+        // Tour 9, T23: with no target, the crosses are the user's own hits: no fixed count (Tour7TutoGapWordsMatchCrossesTest).
+        if (gap.target.isNotBlank()) for (fr in listOf(gap.textFor(TutoLevel.Pro))) for (t in listOf(fr) + langs.map { tr(it, fr) }) {
             if (!Regex("(?<![\\d−-])$crosses(?!\\d)").containsMatchIn(t)) bad += "gap: the $crosses crosses not counted: $t"
+        }
+        // Tour 8 (T0c): the Facile words count theirs too (Tour7TutoGapWordsMatchCrossesTest holds the French count);
+        // every translation says the same number.
+        val facile = gap.textFor(TutoLevel.Facile)
+        val counted = Regex("(?<![\\d−-])(\\d+)(?!\\d)").findAll(facile).map { it.value }.toList()
+        if (counted.isEmpty() && gap.target.isNotBlank()) bad += "fr Facile gap: no count: $facile"
+        for (l in langs) tr(l, facile).let { t ->
+            for (n in counted) if (!Regex("(?<![\\d−-])$n(?!\\d)").containsMatchIn(t)) bad += "${l.code} Facile gap: no « $n »: $t"
         }
         val share = step("share").text
         if (!Regex("« −14 ».*streaming").containsMatchIn(share)) bad += "fr share: « −14 » not explained: $share"
@@ -437,7 +450,7 @@ class Tour6Tuto4TechnoTest {
         fun form(word: String, lang: Lang): Regex = when (word) {
             "groove" -> Regex("(?i)groove|グルーヴ|그루브|律动|ग्रूव|غروف")
             "offbeat" -> Regex("(?i)contretemps|offbeat|contratiempo|controtemp|contratempo|levare|ऑफ़बीट|裏拍|엇박|업비트|反拍|معاكس|أنصاف النبضات|słab\\w* częś|ara vuruş")
-            else -> if (lang in alone) Regex("(?i)solo (olvidad|dimenticat|esquecid)") else Regex("(?i)solo|ソロ|솔로|独奏|منفرد")
+            else -> if (lang in alone) Regex("(?i)solo (olvidad|dimenticat|esquecid)|(en|in|em) solo \\(") else Regex("(?i)solo|ソロ|솔로|独奏|منفرد")
         }
         // Where each word is explained: a chapter's title (« title:<chapter> ») or a step's own text.
         val explained = mapOf("groove" to "title:groove", "offbeat" to "open_hat_do", "solo" to "share")

@@ -5,7 +5,7 @@
   "key": "F minor",
   "chords": "i i VI VII",
   "lines": {
-    "bass": "0:F1:6 7:F1:2 10:F1:5 16:F1:6 23:F1:2 26:F1:5 30:F2:1.5 32:Db1:6 39:Db1:2 42:Db1:5 48:Eb1:6 55:Eb1:2 58:Eb1:5 62:Eb2:1.5",
+    "bass": "0:F1:5 7:F1:2 10:F1:4 16:F1:5 23:F1:2 26:F1:5 30:F2:1.5 32:Db1:5 39:Db1:2 42:Db1:4 48:Eb1:5 55:Eb1:2 58:Eb1:5 62:Eb2:1.5",
     "pad": "0:F3+Ab3+C4:16 16:F3+Ab3+C4:16 32:Db3+F3+Ab3:16 48:Eb3+G3+Bb3:16",
     "lead": "0:F6:4 6:C6:2 10:Ab5:2 16:F5:4 22:Ab5:2 26:C6:2 30:Eb6:2"
   },
@@ -27,15 +27,15 @@
       "steps": [
         {
           "id": "ref",
-          "text": "Écoute un extrait de trap fini : l'Intro (la cloche seule), puis le Refrain, où la 808 (la basse très grave) tombe avec le kick.",
-          "textPro": "Écoute un extrait de trap fini : l'Intro (la cloche seule), puis le Refrain, où la 808 (la basse très grave) tombe avec le kick. C'est un instrumental : un rappeur posera sa voix dessus. Tu vas le construire brique par brique.",
+          "text": "Écoute un extrait de trap fini : l'Intro (la mélodie seule), puis le Refrain, où la 808 (la basse très grave) tombe avec le kick.",
+          "textPro": "Écoute un extrait de trap fini : l'Intro (la mélodie seule), puis le Refrain, où la 808 (la basse très grave) tombe avec le kick. C'est un instrumental : un rappeur posera sa voix dessus. Tu vas le construire brique par brique.",
           "check": "listen",
           "listen": "song"
         },
         {
           "id": "tempo",
-          "text": "À toi : règle le tempo sur 140 BPM. « Je le fais » ouvre la fiche Tempo.",
-          "textPro": "À toi : règle le tempo sur 140 BPM. « Je le fais » ouvre la fiche Tempo.",
+          "text": "À toi : règle le tempo sur 140 BPM. « Y aller » ouvre la fiche Tempo.",
+          "textPro": "À toi : règle le tempo sur 140 BPM. « Y aller » ouvre la fiche Tempo.",
           "check": "tempo",
           "spot": "tempo",
           "listen": "drums:kick,hat",
@@ -43,8 +43,8 @@
         },
         {
           "id": "key",
-          "text": "À toi : « Je le fais » ouvre la fiche Tonalité : touche les deux boutons entourés.",
-          "textPro": "À toi : règle la tonalité sur Fa mineur, gamme « Mineure », tonique « Fa ». La 808 joue ainsi sur Fa1, 44 Hz : assez grave pour trembler, assez haut pour que la saturation l'entende au téléphone. « Je le fais » ouvre la fiche Tonalité.",
+          "text": "À toi : « Y aller » ouvre la fiche Tonalité : touche les deux boutons entourés.",
+          "textPro": "À toi : règle la tonalité sur Fa mineur, gamme « Mineure », tonique « Fa ». La 808 joue ainsi sur Fa1, 44 Hz : assez grave pour trembler, assez haut pour que la saturation l'entende au téléphone. « Y aller » ouvre la fiche Tonalité.",
           "why": "Toutes les notes que tu poseras ensuite suivront cette gamme : rien ne sonnera faux.",
           "check": "key",
           "spot": "tuto.key",
@@ -58,6 +58,12 @@
       "title": "Le kick",
       "why": "Le kick (la grosse caisse) tape peu en trap : trois coups par mesure, toujours avec une note de 808. À eux deux, c'est un seul gros coup.",
       "steps": [
+        {
+          "id": "ready",
+          "text": "Avant de commencer : les sons de batterie sont déjà réglés pour ce style. Tout est prêt : tu n'as rien à régler.",
+          "textPro": "Déjà prêt pour toi : des sons de batterie réglés pour ce style. Chaque piste que tu créeras arrivera avec son son conseillé.",
+          "check": "manual"
+        },
         {
           "id": "kick_hear",
           "text": "Écoute le kick de la trap, seul : court, il laisse le grave à la 808.",
@@ -117,7 +123,7 @@
         {
           "id": "hat_rolls",
           "levels": "p",
-          "text": "À toi : « Passer à 2 mesures », puis sur le pad « Charley », les cases en pointillé (« Remplir 1/2 » pose les croches d'un geste). Mesure 1, le 4e temps en triolets : appui long sur la case 13, « Triolet » › « 3 sur 2 cases », puis pareil sur la case 15. Mesure 2, les roulements : case 10, « Roulement » ×3 (3 coups dans la case) ; cases 13 à 16, ×2 chacune, « ↗ Montant » (la rafale grimpe en force jusqu'au 1 suivant).",
+          "text": "À toi : « Passer à 2 mesures », puis sur « Charley », les cases en pointillé (« Remplir 1/2 » pose les croches). Mesure 1 : appui long sur la case 13, « Triolet » › « 3 sur 2 cases », pareil case 15. Mesure 2 : case 10, « Roulement » ×3 ; cases 13 à 16, ×2 chacune, « ↗ Montant » (la rafale monte).",
           "why": "Triolets dans une mesure, rafale dans l'autre : jamais deux mesures pareilles, sinon ça sonne « preset ».",
           "check": "lane:hat:rolls",
           "spot": "rhythm.pattern",
@@ -224,18 +230,18 @@
     {
       "id": "lead",
       "title": "La mélodie",
-      "why": "La cloche joue une petite phrase de 2 mesures, du début à la fin : c'est elle qu'on retient. Elle ne bouge pas quand l'accord change.",
+      "why": "La « Basse pincée », jouée tout en haut, fait une petite phrase de 2 mesures, du début à la fin : c'est elle qu'on retient. Elle ne bouge pas quand l'accord change.",
       "steps": [
         {
           "id": "lead_hear",
-          "text": "Écoute la mélodie de cloche avec la 808.",
+          "text": "Écoute la mélodie en « Basse pincée » avec la 808.",
           "check": "listen",
           "listen": "parts:bass,lead"
         },
         {
           "id": "lead_do",
           "text": "À toi : touche les 3 notes en pointillé de la mesure 1.",
-          "textPro": "À toi : crée la piste Mélodie (« Cloche FM ») et écris ses 2 mesures : Fa, Do, La♭, puis Fa, La♭, Do, Mi♭, environ une note par temps, avec des trous. « Copier » : elle reste la même sur Ré♭ et Mi♭, où ses notes deviennent des tensions (7e majeure, 9e) : le côté mélancolique.",
+          "textPro": "À toi : crée la piste Mélodie (« Basse pincée ») et écris ses 2 mesures : Fa, Do, La♭, puis Fa, La♭, Do, Mi♭, environ une note par temps, avec des trous. « Copier » : elle reste la même sur Ré♭ et Mi♭, où ses notes deviennent des tensions (7e majeure, 9e) : le côté mélancolique.",
           "why": "Une phrase courte, répétée, avec du vide : le rappeur s'en souvient et il a de la place.",
           "check": "notes:lead",
           "length": 16,
@@ -291,7 +297,7 @@
         },
         {
           "id": "map_intro",
-          "text": "Écoute l'Intro : la cloche seule. C'est là que le rappeur se prépare (et que le producteur glisse sa signature, le « tag »).",
+          "text": "Écoute l'Intro : la mélodie seule. C'est là que le rappeur se prépare (et que le producteur glisse sa signature, le « tag »).",
           "check": "listen",
           "listen": "part:Intro"
         },
@@ -325,7 +331,7 @@
         {
           "id": "make_intro",
           "text": "À toi : crée l'Intro à partir du Refrain : seule la mélodie reste.",
-          "why": "La cloche seule donne envie sans tout montrer : quand le kick et la 808 arrivent, ça tombe d'un coup.",
+          "why": "La mélodie seule donne envie sans tout montrer : quand le kick et la 808 arrivent, ça tombe d'un coup.",
           "check": "part:Intro:nokick+nobass",
           "spot": "song.parts",
           "listen": "vs:Intro:Refrain",
@@ -407,7 +413,7 @@
     {
       "id": "fx",
       "title": "Les effets",
-      "why": "La réverbe (l'écho d'une grande salle) donne de l'espace au clap et aux cordes ; l'écho répète la cloche en rythme.",
+      "why": "La réverbe (l'écho d'une grande salle) donne de l'espace au clap et aux cordes ; l'écho répète la mélodie en rythme.",
       "steps": [
         {
           "id": "reverb_hear",
@@ -428,7 +434,7 @@
         {
           "id": "delay",
           "levels": "p",
-          "text": "À toi : dans Mix, sur la piste « Mélodie », monte « Envoi écho » : chaque note de cloche se répète, comme dans les beats de Metro Boomin.",
+          "text": "À toi : dans Mix, sur la piste « Mélodie », monte « Envoi écho » : chaque note de la mélodie se répète, comme dans les beats de Metro Boomin.",
           "check": "send:1",
           "spot": "mixer.strip",
           "target": "lead",
@@ -444,7 +450,7 @@
       "steps": [
         {
           "id": "levels",
-          "text": "À toi : dans l'onglet « Mix », baisse un peu les curseurs « Accords » et « Mélodie ». Sous le curseur, « Normal » devient « −2 ».",
+          "text": "À toi : dans l'onglet « Mix », baisse un peu les curseurs « Accords » et « Mélodie ». Sous le curseur, « Normal » devient « −1 ».",
           "textPro": "À toi : dans Mix, baisse un peu les faders « Accords » et « Mélodie » : le kick et la 808 devant, les cordes loin derrière.",
           "check": "changed:volumes:pad,lead",
           "spot": "mixer.strip",
@@ -482,7 +488,7 @@
         {
           "id": "formats",
           "levels": "p",
-          "text": "WAV pour un rappeur qui enregistre dessus (la qualité studio), M4A pour tes amis (un fichier léger), pistes séparées pour un ingénieur du son.",
+          "text": "WAV pour un rappeur qui enregistre dessus (la qualité studio), M4A pour tes amis (un fichier léger).",
           "check": "manual"
         },
         {

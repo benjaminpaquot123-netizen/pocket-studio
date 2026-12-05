@@ -51,12 +51,13 @@ class Tour6MixerNamesTest {
 
     @Test
     fun duringTheProTutorialTheMixNamesTheAcidAsSonsDoes() {
-        val target = TutoTarget.of("house")!!
+        // Tour 9, T17: a course with a 303 (house's has none: its tutorial no longer shows the « Acid 303 » chip).
+        val target = TutoTarget.of("acid_house")!!
         TutoTestHooks.kitOffer = false
         TutoTestHooks.player = ears
         h.start(simple = false, build = {
             session.edit { target.blank() }
-            PrefsTutoStore(h.app).save(projectId, TutoProgress("house", TutoLevel.Pro))
+            PrefsTutoStore(h.app).save(projectId, TutoProgress("acid_house", TutoLevel.Pro))
         })
         assertTrue("the tutorial runs", shell.reached { shell.has("tuto_panel") })
         shell.tap("tab_Sons")

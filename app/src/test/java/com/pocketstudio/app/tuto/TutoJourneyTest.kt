@@ -22,6 +22,7 @@ import com.pocketstudio.model.track
 import com.pocketstudio.model.tuto.TutoChecks
 import com.pocketstudio.model.tuto.TutoCourse
 import com.pocketstudio.model.tuto.TutoLevel
+import com.pocketstudio.model.tuto.TutoPlay
 import com.pocketstudio.model.tuto.TutoProgress
 import com.pocketstudio.model.tuto.TutoStep
 import com.pocketstudio.model.tuto.TutoTarget
@@ -38,6 +39,14 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import java.time.Duration
 import kotlin.math.abs
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.yield
 
 /**
  * Owner (2026-10-28): every course of `tutos/` (jump up first, each style's file then: a course
@@ -50,7 +59,7 @@ import kotlin.math.abs
  */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h780dp")
-class TutoJourneyTest(private val style: String, private val level: TutoLevel, private val langTag: String) {
+class TutoJourneyTest(private val style: String, private val level: TutoLevel, private val langTag: String, private val load: String) {
     companion object {
         /**
          * Audit ultra (§2): French on every run; German (the longest texts) and Arabic (right to left) at
@@ -61,9 +70,34 @@ class TutoJourneyTest(private val style: String, private val level: TutoLevel, p
 
         // The French case keeps its old name (« jump_up Pro »); another language says its code after it.
         @JvmStatic
-        @ParameterizedRobolectricTestRunner.Parameters(name = "{0} {1}{2}")
+        @ParameterizedRobolectricTestRunner.Parameters(name = "{0} {1}{2}{3}")
         fun courses(): List<Array<Any>> = LANGS.flatMap { l ->
-            TutoCourse.STYLES.flatMap { s -> TutoLevel.entries.map { arrayOf<Any>(s, it, if (l == Lang.FR) "" else " ${l.code}") } }
+            TutoCourse.STYLES.flatMap { s -> TutoLevel.entries.map { arrayOf<Any>(s, it, if (l == Lang.FR) "" else " ${l.code}", "") } }
+        } + listOf(arrayOf<Any>("jump_up", TutoLevel.Facile, "", LOADED))
+
+        /**
+         * Tour 9 (banc, « TutoJourneyTest instable »): jump_up sometimes failed under a heavy load (« tuto_do » not found).
+         * The tutorial's looks run off the main thread (TutoController.check on Dispatchers.Default): this case keeps those
+         * threads busy, so that its buttons land late every time, as on a loaded machine, and the journey must wait for them.
+         */
+        const val LOADED = " sous charge"
+        private const val HOG_MS = 300L
+    }
+
+    private val loaded = load == LOADED
+    private var hog: Job? = null
+
+    /** Dispatchers.Default kept busy (twice as many spinners as its threads, each giving way every [HOG_MS]) until [end]. */
+    private fun loadTheWorkers() {
+        val scope = CoroutineScope(Dispatchers.Default + Job().also { hog = it })
+        repeat(2 * Runtime.getRuntime().availableProcessors().coerceAtLeast(2)) {
+            scope.launch {
+                while (isActive) {
+                    val until = System.nanoTime() + HOG_MS * 1_000_000
+                    while (System.nanoTime() < until) Unit
+                    yield()
+                }
+            }
         }
     }
 
@@ -86,6 +120,8 @@ class TutoJourneyTest(private val style: String, private val level: TutoLevel, p
 
     @After
     fun end() {
+        hog?.let { runBlocking { it.cancelAndJoin() } }
+        hog = null
         com.pocketstudio.app.learn.SpotChecks.log = null
         TutoTestHooks.player = null
         TutoTestHooks.kitOffer = true
@@ -121,6 +157,11 @@ class TutoJourneyTest(private val style: String, private val level: TutoLevel, p
     private fun unfold() {
         if (has("tuto_folded_text") || has("tuto_next_folded") || has("tuto_need_folded") || has("tuto_chapter_end_folded")) click("tuto_fold")
         await("unfolded") { has("tuto_prev") }
+        // Tour 11, G1: over the roll's dotted notes, as over the grid's cells, it opens squeezed first; « Déplier » again.
+        if (has("tuto_compact") && !has("tuto_text")) {
+            click("tuto_fold")
+            await("unfolded whole") { has("tuto_text") }
+        }
     }
 
     private fun closeSheet() {
@@ -137,6 +178,7 @@ class TutoJourneyTest(private val style: String, private val level: TutoLevel, p
 
     private fun journey(level: TutoLevel) {
         TutoTestHooks.player = player
+        if (loaded) loadTheWorkers()
         // n° 19–20: every control a step points at (« Je le fais », its button, « Montre-moi ») is checked once shown.
         com.pocketstudio.app.learn.SpotChecks.log = mutableListOf()
         // Offline, whatever the catalogue: the built-in kit (the offer is TutoKitTest's).
@@ -172,6 +214,8 @@ class TutoJourneyTest(private val style: String, private val level: TutoLevel, p
             }
             val start = p()
             val depth = h.vm.session.undoDepth
+            // Tour 11, G1: over the roll's dotted notes the panel arrives squeezed (as over the cells): read whole first.
+            if (has("tuto_compact") && !has("tuto_text")) unfold()
             // « Montre-moi »: shown, then taken back; never ticks, never in « Annuler ».
             // The share: only the app sees the song go out (no « Montre-moi » can share it).
             if (!has("tuto_show") && !s.manual && !s.listening && !s.check.startsWith("changed:synth") && s.check != "shared") noDemo += s.id
@@ -276,9 +320,18 @@ class TutoJourneyTest(private val style: String, private val level: TutoLevel, p
                 closeSheet()
             }
             c.startsWith("lane:") -> {
-                if (has("tuto_need")) click("tuto_need")
-                await("need met") { !has("tuto_need") }
-                if (!has("tuto_do")) unfold()
+                // Tour 9 (banc, « TutoJourneyTest instable »): the step's button is set by a look made off the main thread
+                // (TutoController.check): under load it lands after the screen was read (the panel folded, « Ajouter … »
+                // instead of « Je le fais »). What the project needs (the same rule, TutoPlay.button) is waited for on
+                // the screen, the panel open, before it is touched.
+                if (TutoPlay.button(s, p(), target, null, level) != null) {
+                    await("${s.id}: its button") { unfold(); has("tuto_need") }
+                    click("tuto_need")
+                }
+                await("${s.id}: « Je le fais »") {
+                    unfold()
+                    TutoPlay.button(s, p(), target, null, level) == null && !has("tuto_need") && has("tuto_do")
+                }
                 click("tuto_do")
                 // Tour 7: a Facile piece that only asks for « Doux » (techno clap_2) finds its cells all hit: none is dotted.
                 val softOnly = TutoChecks.onlySoftnessMissing(s, p(), target)
@@ -302,12 +355,17 @@ class TutoJourneyTest(private val style: String, private val level: TutoLevel, p
                 }
                 // Tour 6, T3: a step that says « appui long dessus, puis « Doux » » has its soft cells played so, as a user does:
                 // a long press on the hit (its menu), « Doux », then the menu's « Fermer ».
-                if (TutoChecks.asksSoft(s)) {
+                // Lot 5: a step whose words ask softer hits in other words (« plus forts », « accent »…) is checked so too.
+                if (TutoChecks.softChecked(s.copy(shownAt = level), target)) {
                     val line = target.line(TutoChecks.argOf(c))!!
-                    val soft = StarterWizard.hits(line, p().drums.steps).filterValues { it.velocity < 0.5f }.keys.filter { it in cells }
-                    assertTrue("${s.id}: asks for « Doux », no soft cell", soft.isNotEmpty())
+                    val soft = StarterWizard.hits(line, p().drums.steps).filterValues { it.velocity < TutoChecks.SOFT_LINE }.keys.filter { it in cells }
+                    if (TutoChecks.asksSoft(s)) assertTrue("${s.id}: asks for « Doux », no soft cell", soft.isNotEmpty())
                     for (cell in soft.sorted()) {
-                        assertTrue("${s.id}: soft cell $cell not on the screen", has("step_$cell"))
+                        val shown = has("step_$cell") &&
+                            compose.onNodeWithTag("step_$cell", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot.width > 0f
+                        if (TutoChecks.asksSoft(s)) assertTrue("${s.id}: soft cell $cell not on the screen", shown)
+                        // Lot 5: a cell off the screen (the next bar, past a narrow phone's width): its hit's « Doux » as the menu sets it.
+                        if (!shown) { h.vm.setHitVelocity(cell, 0.2f); compose.waitForIdle(); continue }
                         compose.onNodeWithTag("step_$cell").performTouchInput { longClick() }
                         compose.waitForIdle()
                         await("${s.id}: the hit's menu") { has("roll_menu") }
@@ -326,16 +384,21 @@ class TutoJourneyTest(private val style: String, private val level: TutoLevel, p
                 }
             }
             // "triplet:<role>": a triplet put on a hit of the pad as a user would (long press › « Triolet » › « 3 sur 2 cases »),
-            // where the style's line has one, else on the last beat of the first bar.
+            // where the style's line has them (every one: trap's step says cells 13 and 15, tour 9 F032), else on the
+            // last beat of the first bar.
             c.startsWith("triplet:") -> {
                 if (has("tuto_do")) click("tuto_do")
                 val role = c.removePrefix("triplet:")
                 h.vm.selectPad(TutoChecks.laneOf(role))
                 val line = target.line(role)!!
-                val cell = StarterWizard.hits(line, p().drums.steps).entries.firstOrNull { it.value.span > 1 }?.key ?: 12
-                if (p().drums.lanes[TutoChecks.laneOf(role)].hits[cell] == null) h.vm.toggleStep(cell)
-                h.vm.setSpread(cell, 3, 2, 0)
-                compose.waitForIdle()
+                val steps = p().drums.steps
+                val cells = StarterWizard.hits(line, steps).filter { (s, hit) -> hit.isTriplet && s + hit.span <= steps }.keys.sorted()
+                    .ifEmpty { listOf(12) }
+                for (cell in cells) {
+                    if (p().drums.lanes[TutoChecks.laneOf(role)].hits[cell] == null) h.vm.toggleStep(cell)
+                    h.vm.setSpread(cell, 3, 2, 0)
+                    compose.waitForIdle()
+                }
                 closeSheetIfAny()
             }
             c == "velocity:hat" -> {
@@ -398,7 +461,14 @@ class TutoJourneyTest(private val style: String, private val level: TutoLevel, p
                     assertTrue("${s.id}: $rounds rounds", ++rounds < 8)
                     await("${s.id}: the dotted notes of now") { TutoHints.notes?.second == TutoChecks.ghostNotes(s, p(), target)?.second }
                     val have = p().track(track).notes.notes
-                    TutoHints.notes!!.second.filter { g -> have.none { it.pitch == g.pitch && it.start == g.start } }.forEach { h.vm.addNote(it) }
+                    val fresh = TutoHints.notes!!.second.filter { g -> have.none { it.pitch == g.pitch && it.start == g.start } }
+                    // Tuto restes 2: a notes step whose words ask softer notes has them played as a user does: each note
+                    // touched in (default strength), then the soft ones lowered in the « Force » lane under the grid.
+                    if (c.startsWith("notes:") && TutoChecks.softChecked(s.copy(shownAt = level), target)) {
+                        fresh.forEach { h.vm.addNote(it.copy(velocity = 0.85f)) }
+                        compose.waitForIdle()
+                        fresh.filter { it.velocity != 0.85f }.forEach { g -> h.vm.changeNote(g.copy(velocity = 0.85f), g) }
+                    } else fresh.forEach { h.vm.addNote(it) }
                     copy(s)
                     compose.waitForIdle()
                 }
@@ -442,8 +512,9 @@ class TutoJourneyTest(private val style: String, private val level: TutoLevel, p
             }
             else -> {
                 // The part a transition works in, then the gesture (a mixer's, a curve's, a pad's) as its target has it.
-                if (has("tuto_need")) click("tuto_need")
-                if (has("tuto_do")) click("tuto_do")
+                val before = content(p())
+                val buttons = listOf("tuto_need", "tuto_do").filter { has(it) }
+                buttons.forEach { click(it) }
                 // Testers (lot « tuto 3 »): the hits to take away are crossed out where they are, their bar shown.
                 if (c == "gap") {
                     // The page turns to the bar holding them once the last touch was seen (the composition's clock).
@@ -451,9 +522,17 @@ class TutoJourneyTest(private val style: String, private val level: TutoLevel, p
                     await("${s.id}: the hits to take away, crossed out") { has("tuto_erase") }
                 }
                 closeSheetIfAny()
+                // Tour 8 (T0b): « Je le fais » on an effect step makes the gesture itself; then nothing is left to
+                // replay, but the step must be done, else there was no way to do it.
                 val done = TutoChecks.show(s, p(), target)
-                assertNotNull("${s.id}: no way to do it", done)
-                h.vm.session.edit { done!! }
+                if (done == null) {
+                    assertTrue("${s.id}: neither done by \"Je le fais\" nor doable", TutoChecks.done(s, p(), target, null))
+                    // Tour 10, REV-3: done, but by its button, not by a project that already held it (a dead button passed).
+                    assertTrue("${s.id}: no button to do it", buttons.isNotEmpty())
+                    assertTrue("${s.id}: its button ${buttons} changed nothing", content(p()) != before)
+                } else {
+                    h.vm.session.edit { done }
+                }
             }
         }
     }
@@ -463,8 +542,11 @@ class TutoJourneyTest(private val style: String, private val level: TutoLevel, p
         await("${s.id}: its copy button") { s.id in progress().done || h.vm.project.value.let { TutoChecks.need(s, it, target) } != null }
         if (s.id in progress().done) return
         // Clara (2026-10-28, n° 2): the button was hidden in the folded panel; it is on the folded line itself now.
-        await("${s.id}: the button") { has("tuto_need") || has("tuto_need_folded") }
-        val tag = if (has("tuto_need_folded")) "tuto_need_folded" else "tuto_need"
+        // Tour 11 N6: while the screen shows its own « Copier » (the roll's, the grid line's), the panel shows none; the
+        // screen's out of sight (jump up « pad_3 »: the roll's scrolled away), the panel's is the one to touch.
+        val tags = listOf("tuto_need_folded", "tuto_need", "tuto_roll_copy", "tuto_grid_copy")
+        await("${s.id}: the button") { tags.any { has(it) } }
+        val tag = tags.first { has(it) }
         seen(s, tag)
         click(tag)
     }

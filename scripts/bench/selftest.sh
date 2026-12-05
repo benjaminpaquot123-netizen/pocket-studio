@@ -9,6 +9,8 @@
 #             length, play head, note takes, rename dialogs, Tout couper / ■, share, microphone, pads, amenées…), and
 #             every class that carries a @KnownDefect anywhere else in the unit tests (audit « banc crédible » A.3:
 #             ChallengeControllerTest today); the list is scripts/bench/selftest-attendus.py's;
+#   charge    the amenées and the flags of each failure path again, every processor busy (PS_SELFTEST_LOAD spinners,
+#             default: one per processor);
 #   scripts   scripts/bench/test_ultra_bench.py (fuser, metrics, dashboard).
 # Banc fiable 1.2: the verdict is read test by test from the JUnit results, not from Gradle's exit code. A red test
 # forbids the lot unless it is in scripts/bench/selftest-quarantaine.txt (named in the stamp); every skipped test is
@@ -16,6 +18,52 @@
 # skipped as a whole is red, and so is a skip that is not in scripts/bench/selftest-sauts-connus.txt. That list is
 # bounded: only the seat entry point `drive` of a class inheriting HumanTester may be there (selftest-attendus.py).
 set -euo pipefail
+# Lot BANC-COMPO-2: the launch scripts' own cases (seconds, no Gradle: a stub gradlew/gradle-file.sh in a toy copy).
+#   scripts/bench/selftest.sh --cas   -> those cases only.
+#   B2 « Le banc accepte un chemin relatif. »: real-projects.sh hands Gradle absolute tool paths when TOOLS is relative.
+#   B3 « Le rejeu se lance avec le self-test déjà fait. »: human-replay.sh starts on the source lot's green stamp.
+cas_scripts() {
+  local root toy rc=0 out
+  root="$(cd "$(dirname "$0")/../.." && pwd)"
+  toy="$(mktemp -d)"
+  trap 'rm -rf "$toy"' RETURN
+  # B2: a toy root with the real script and a gradlew that writes its arguments.
+  mkdir -p "$toy/b2/scripts" "$toy/b2/app/src/test/resources/real-projects" "$toy/b2/outils" "$toy/b2/ailleurs"
+  cp "$root/scripts/real-projects.sh" "$toy/b2/scripts/"
+  printf '#!/usr/bin/env bash\nprintf "%%s\\n" "$@" > "%s/b2/gradle-args.txt"\n' "$toy" > "$toy/b2/gradlew"
+  chmod +x "$toy/b2/gradlew"
+  if (cd "$toy/b2/ailleurs" && TOOLS=../outils bash ../scripts/real-projects.sh --out "$toy/b2/sortie") >/dev/null 2>&1 \
+      && grep -qx -- "-Preal.live=$toy/b2/outils/ps_live" "$toy/b2/gradle-args.txt" \
+      && grep -qx -- "-Preal.render=$toy/b2/outils/ps_render" "$toy/b2/gradle-args.txt"; then :
+  else echo "cas B2 rouge : TOOLS relatif non normalisé ($(grep -- '-Preal.live' "$toy/b2/gradle-args.txt" 2>/dev/null))" >&2; rc=1; fi
+  # B3: a played lot (seat a, screen-1.txt) whose stamp tampon.sh accepts, and a stub Gradle queue that writes the verdict.
+  mkdir -p "$toy/b3/scripts/bench" "$toy/b3/lot/a"
+  cp "$root/scripts/human-replay.sh" "$root/scripts/human-tester.sh" "$toy/b3/scripts/"
+  printf 'lang=fr\n' > "$toy/b3/lot/a/start.txt"; printf 'ecran\n' > "$toy/b3/lot/a/screen-1.txt"
+  printf '#!/usr/bin/env bash\n[ "$1" = verifie ] && [ "$(cd "$2" && pwd)" = "%s/b3/lot" ] || { echo "tampon : aucun selftest.ok dans $2" >&2; exit 1; }\n' "$toy" \
+    > "$toy/b3/scripts/bench/tampon.sh"
+  printf 'import sys\n' > "$toy/b3/scripts/bench/sortie-de-siege.py"; printf 'import sys\n' > "$toy/b3/scripts/bench/seat-metrics.py"
+  printf '#!/usr/bin/env bash\nfor a in "$@"; do case "$a" in -Phuman.dir=*) d="${a#-Phuman.dir=}";; esac; done\necho reproduit > "$d/a/rejeu.txt"\n' \
+    > "$toy/b3/scripts/bench/gradle-file.sh"
+  chmod +x "$toy/b3/scripts/bench/"*.sh "$toy/b3/scripts/"*.sh
+  out="$(env -u PS_SKIP_SELFTEST bash "$toy/b3/scripts/human-replay.sh" "$toy/b3/lot/a" 1 2>&1 || true)"
+  [ "$out" = reproduit ] || { echo "cas B3 rouge : le rejeu ne part pas sur le tampon du lot source ($out)" >&2; rc=1; }
+  # B3, the other side: a folder whose seats are not all replays of one stamped lot keeps the refusal.
+  mkdir -p "$toy/b3/autre/a"; printf 'lang=fr\n' > "$toy/b3/autre/a/start.txt"
+  if (cd "$toy/b3" && bash scripts/human-tester.sh "$toy/b3/autre") >/dev/null 2>&1; then
+    echo "cas B3 rouge : un lot sans tampon a démarré" >&2; rc=1; fi
+  # B3, review: a hand-made seat that names the stamped seat but changes its options (or goes on live) keeps the refusal.
+  mkdir -p "$toy/b3/fait-main/a"; printf 'lang=en\nrejeu=%s\nrejeu.n=1\n' "$toy/b3/lot/a" > "$toy/b3/fait-main/a/start.txt"
+  if (cd "$toy/b3" && bash scripts/human-tester.sh "$toy/b3/fait-main") >/dev/null 2>&1; then
+    echo "cas B3 rouge : un siège fait main (autres options) a démarré sur le tampon du lot rejoué" >&2; rc=1; fi
+  mkdir -p "$toy/b3/puis/a"; printf 'lang=fr\nrejeu=%s\nrejeu.n=1\nrejeu.puis=main\n' "$toy/b3/lot/a" > "$toy/b3/puis/a/start.txt"
+  if (cd "$toy/b3" && bash scripts/human-tester.sh "$toy/b3/puis") >/dev/null 2>&1; then
+    echo "cas B3 rouge : un rejeu qui passe la main a démarré sur le tampon du lot rejoué" >&2; rc=1; fi
+  rm -rf "$toy"
+  [ "$rc" -eq 0 ] && echo "cas des scripts : verts"
+  return "$rc"
+}
+if [ "${1:-}" = "--cas" ]; then cas_scripts; exit; fi
 lot="$(cd "${1:?usage: scripts/bench/selftest.sh <lot folder>}" && pwd)"
 cd "$(dirname "$0")/../.."
 fail() { echo "SELFTEST ROUGE : $*" >&2; rm -f "$lot/selftest.ok"; exit 1; }
@@ -39,10 +87,25 @@ orphans=$(ps -eo ppid=,args= | awk '$1 == 1 && /GradleWorkerMain/' | wc -l)
 machine="machine : ${free_gb} Go disque, ${mem_gb} Go mémoire, ${daemons:-0} démon(s), 0 orphelin"
 
 python3 -I scripts/bench/test_ultra_bench.py >"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc (voir $lot/selftest-scripts.log)"
+[ ! -f scripts/human-replay.sh ] || cas_scripts >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, cas des scripts de lancement (voir $lot/selftest-scripts.log)"
 [ ! -f scripts/bench/test_portail3.py ] || python3 -I scripts/bench/test_portail3.py >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, portail3 (voir $lot/selftest-scripts.log)"
 [ ! -f scripts/bench/test_stable.py ] || python3 -I scripts/bench/test_stable.py >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, ci-rouge (voir $lot/selftest-scripts.log)"
 [ ! -f scripts/bench/test_portail4.py ] || python3 -I scripts/bench/test_portail4.py >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, portail4 (voir $lot/selftest-scripts.log)"
 [ ! -f scripts/bench/test_constate.py ] || python3 -I scripts/bench/test_constate.py >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, constate (voir $lot/selftest-scripts.log)"
+[ ! -f scripts/bench/test_plan_couvre.py ] || python3 -I scripts/bench/test_plan_couvre.py >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, plan-couvre (voir $lot/selftest-scripts.log)"
+[ ! -f scripts/bench/test_porte_paquet.py ] || python3 -I scripts/bench/test_porte_paquet.py >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, porte-paquet (voir $lot/selftest-scripts.log)"
+[ ! -f scripts/bench/test_live_bench_report.py ] || python3 -I scripts/bench/test_live_bench_report.py >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, rapport d'écoute (voir $lot/selftest-scripts.log)"
+[ ! -f scripts/bench/test_seat_exports.py ] || python3 -I scripts/bench/test_seat_exports.py >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, exports des sièges (voir $lot/selftest-scripts.log)"
+[ ! -f scripts/bench/test_audit_emulator.py ] || python3 -I scripts/bench/test_audit_emulator.py >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, premier lancement (voir $lot/selftest-scripts.log)"
+# Tour 11 (T11-B) guards: integration merges, open lots, intended judge gaps, closed verdicts (seconds each).
+[ ! -f scripts/bench/test_garde_integration.sh ] || bash scripts/bench/test_garde_integration.sh >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, garde-intégration (voir $lot/selftest-scripts.log)"
+[ ! -f scripts/bench/test_lots_ouverts.sh ] || bash scripts/bench/test_lots_ouverts.sh >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, lots ouverts (voir $lot/selftest-scripts.log)"
+[ ! -f scripts/bench/test_juge_voulus.py ] || python3 -I scripts/bench/test_juge_voulus.py >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, juge voulus (voir $lot/selftest-scripts.log)"
+[ ! -f scripts/bench/test_verdicts_fermes.py ] || python3 -I scripts/bench/test_verdicts_fermes.py >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, verdicts fermés (voir $lot/selftest-scripts.log)"
+# SELF-REL (tour 11): the release-signing gate on toy promise files (≈ 75 s, Gradle offline).
+[ ! -f scripts/bench/test_release_demandee.sh ] || bash scripts/bench/test_release_demandee.sh >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, release demandée (voir $lot/selftest-scripts.log)"
+# test_pre_vol.sh (≈ 6 min) is not played here: its place is the CI « Quick checks », through pre-vol.sh --ci --rapide
+# (run_bare, a brand new runner), and every pre-vol.sh by hand; scripts/bench/test_selftest_couvre.sh keeps it so.
 
 junit="$lot/junit"
 rm -rf "$junit"; mkdir -p "$junit"
@@ -71,11 +134,11 @@ run_tests() {
 }
 rm -f "$lot/selftest-gradle-echecs.txt"
 # Banc fiable 3.2 (control 13): the amenées are checked on the profiles of THIS lot's seats (their start.txt, the
-# bench's own keys), not only on round 1's ten.
+# bench's own keys), not only on round 1's ten; tour 9: a seat's own tutorial anchor (amenee=tuto:…) on its profile too.
 profiles=()
 for st in "$lot"/*/start.txt; do
   [ -f "$st" ] || continue
-  line="$({ grep -E '^(lang|device|font|mode|main|lit|theme)=' "$st" || true; } | tr '\n' ' ' | sed 's/ *$//')"
+  line="$({ grep -E '^(lang|device|font|mode|main|lit|theme)=|^amenee=tuto:' "$st" || true; } | tr '\n' ' ' | sed 's/ *$//')"
   [ -n "$line" ] && profiles+=("$line")
 done
 profile_arg=()
@@ -85,6 +148,15 @@ if [ ${#profiles[@]} -gt 0 ]; then
 fi
 run_tests banc "${profile_arg[@]}" --tests 'com.pocketstudio.app.human.Bench*' --tests 'com.pocketstudio.app.human.Tour*AppProof*Test'
 run_tests renommage --tests 'com.pocketstudio.app.human.Tour*IdleTest'
+# Tour 9, banc A: the amenées once more with every processor busy, as when a whole round of seats shares the machine
+# (the refusal « les chapitres n'est jamais venu » of seats t9-16 and t9-38 only showed under load). The spinners are
+# this script's own children: stopped as soon as the pass ends, and by the trap whatever stops the script.
+spinners=()
+stop_load() { [ ${#spinners[@]} -eq 0 ] || kill "${spinners[@]}" 2>/dev/null || true; spinners=(); }
+trap stop_load EXIT
+for _ in $(seq "${PS_SELFTEST_LOAD:-$(nproc)}"); do ( while :; do :; done ) & spinners+=($!); done
+run_tests charge "${profile_arg[@]}" --tests 'com.pocketstudio.app.human.BenchAmenee*' --tests 'com.pocketstudio.app.human.BenchFlagPathsTest'
+stop_load
 defect_args=()
 while read -r pass cls; do
   [ "$pass" = defauts ] && defect_args+=(--tests "$cls")

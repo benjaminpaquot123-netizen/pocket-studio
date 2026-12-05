@@ -22,6 +22,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.pocketstudio.app.export.Loudness
 import com.pocketstudio.app.help.Glossary
+import com.pocketstudio.app.learn.spot
 import com.pocketstudio.app.rhythm.ExportUi
 import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.model.LoudnessTarget
@@ -39,17 +40,19 @@ import kotlin.math.roundToInt
 internal fun loudnessText(value: Float): String =
     if (value <= NativeEngine.LOUDNESS_NONE + 1f || !value.isFinite()) "—" else LoudnessTargets.format(value.toDouble())
 
-/** « Volume −8,1 · fort, comme en club »: the master's short-term loudness, in a number and in words (the units are under « Détails »). */
+/** « Volume −8,1 LUFS · fort, comme en club »: the master's short-term loudness, in a number with its unit (REV-249) and in words. */
 internal fun loudnessChipText(values: FloatArray): String {
     val lufs = values.getOrElse(NativeEngine.LOUDNESS_SHORT_TERM) { NativeEngine.LOUDNESS_NONE }
     val text = loudnessText(lufs)
-    return if (text == "—") tr("Volume : —") else tr("Volume %1\$s · %2\$s", text, Loudness.describe(lufs.toDouble()))
+    return if (text == "—") tr("Volume : —") else tr("Volume %1\$s · %2\$s", "$text LUFS", Loudness.describe(lufs.toDouble()))
 }
 
-/** « −8,1 LUFS · TP −1,2 »: the master's short-term loudness and its true peak since ▶, for whoever knows the units. */
-internal fun loudnessDetailsText(values: FloatArray): String =
-    tr("%s LUFS · TP %s", loudnessText(values.getOrElse(NativeEngine.LOUDNESS_SHORT_TERM) { NativeEngine.LOUDNESS_NONE }),
-        loudnessText(values.getOrElse(NativeEngine.LOUDNESS_TRUE_PEAK) { NativeEngine.LOUDNESS_NONE }))
+/** « −8,1 LUFS · TP −1,2 dBTP »: the master's short-term loudness and its true peak since ▶, each with its unit (REV-249). */
+internal fun loudnessDetailsText(values: FloatArray): String {
+    val peak = loudnessText(values.getOrElse(NativeEngine.LOUDNESS_TRUE_PEAK) { NativeEngine.LOUDNESS_NONE })
+    return tr("%s LUFS · TP %s", loudnessText(values.getOrElse(NativeEngine.LOUDNESS_SHORT_TERM) { NativeEngine.LOUDNESS_NONE }),
+        if (peak == "—") peak else "$peak dBTP")
+}
 
 /**
  * Holds the highest of the last [readings] values given: the true peak of the last 50 ms
@@ -132,10 +135,10 @@ internal fun targetHint(choice: TargetChoice, lufs: Float?, styleLufs: Float? = 
  */
 data class TargetPick(val choice: TargetChoice, val styleLufs: Float = LoudnessTargets.DEFAULT_LUFS, val freeLufs: Float? = null, val styleName: String? = null) {
     companion object {
-        /** The project's target as Mix shows it. */
-        fun of(p: com.pocketstudio.model.Project): TargetPick = TargetPick(
-            LoudnessTargets.choiceOf(p.mixer), LoudnessTargets.forStyle(p.style, p.mixVersion), p.mixer.pro?.targetLufs, shownStyleName(p.style),
-        )
+        /** The project's target as Mix shows it ([courseStyle]: the course it is played in, lot RESTES R2). */
+        fun of(p: com.pocketstudio.model.Project, courseStyle: String? = null): TargetPick = LoudnessTargets.styleOf(p, courseStyle).let { style ->
+            TargetPick(LoudnessTargets.choiceOf(p.mixer), LoudnessTargets.forStyle(style, p.mixVersion), p.mixer.pro?.targetLufs, shownStyleName(style))
+        }
     }
 }
 
@@ -238,7 +241,7 @@ internal fun MasterLoudnessPanel(
         Text(tr("Volume visé"), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f, fill = false))
     }
     val colors = pillColors(Neon.Cyan)
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    FlowRow(Modifier.spot("mixer_target"), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         TARGET_CHOICES.forEach { c ->
             // « Libre » reads its value only once chosen (until then, the name alone).
             val lufs = if (c == TargetChoice.FREE && choice != TargetChoice.FREE) null else LoudnessTargets.shown(c, styleLufs, freeLufs)

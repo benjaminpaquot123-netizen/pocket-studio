@@ -129,6 +129,10 @@ struct Bass808 {
     float clickEnv = 0.0f;
     float ampCoef = 0.9999f;
     int holdLeft = 0;  // frames the level holds before it falls (a long 808 note sustains)
+    int age = 0;       // frames played since the last hit (saturates)
+    // The kit puts its 808 to sleep this long after its last hit (DrumKit kKindMaxSeconds): a hit
+    // after that is a new note, never a glide from the level it fell asleep at (REVIEW m7).
+    static constexpr float kAwakeSeconds = 3.0f;
     OnePole clickHp, toneLp;
     uint32_t noise = 0x9E3779B9u;
 
@@ -156,7 +160,9 @@ struct Bass808 {
     void hit(int sampleRate, const Settings& s, float velocity, float pitch, int glideFrames) {
         const float target = std::clamp(noteHz(std::clamp(s.tune + pitch, 12.0f, 72.0f)), 20.0f, 400.0f);
         setDecay(sampleRate, s);
-        if (sounding() && glideFrames > 0) {
+        const bool awake = age < static_cast<int>(kAwakeSeconds * static_cast<float>(sampleRate));
+        age = 0;
+        if (sounding() && awake && glideFrames > 0) {
             // Legato: the body goes on, its pitch slides to the new note (exponential: equal
             // semitones per frame), its level moves to the new velocity over 3 ms.
             targetHz = target;
@@ -175,6 +181,7 @@ struct Bass808 {
         clickEnv = velocity * s.click;
     }
     float process(int sampleRate, const Settings& s) {
+        if (age < (1 << 30)) ++age;
         if (!sounding() && clickEnv < 1e-5f) return 0.0f;
         if (glideLeft > 0) {
             hz *= glideRatio;
@@ -234,13 +241,13 @@ struct Bass808 {
 };
 
 // A short 909-style kick: a sine with a fast two-stage pitch envelope (about 4 x the tune down
-// to it), a separate sub layer at the tune, a click / attack layer (noise through a band-pass
+// to it), a sub layer on the body's own phase, a click / attack layer (noise through a band-pass
 // around 3 kHz plus the first half-cycle brightened), and a soft clip. -40 dB within 350 ms by
 // default. The hard variant (gabber): more drive into the clip, a longer and deeper sweep, and a
 // low-pass after the clip: the « doof ».
 struct StudioKick {
     bool hard = false;
-    float phase = 0.0f, subPhase = 0.0f;
+    float phase = 0.0f;
     float fast = 0.0f, slow = 0.0f;  // pitch envelopes
     float amp = 0.0f, subAmp = 0.0f, clickEnv = 0.0f;
     float ampCoef = 0.999f, subCoef = 0.999f, fastCoef = 0.99f, slowCoef = 0.999f;
@@ -262,7 +269,7 @@ struct StudioKick {
     }
     void hit(int sampleRate, const Settings& s, float velocity) {
         configure(sampleRate, s);
-        phase = subPhase = 0.0f;
+        phase = 0.0f;
         fast = slow = 1.0f;
         amp = velocity;
         subAmp = velocity * std::clamp(s.sub, 0.0f, 1.0f);
@@ -278,10 +285,12 @@ struct StudioKick {
         slow *= slowCoef;
         phase += f / static_cast<float>(sampleRate);
         if (phase >= 1.0f) phase -= 1.0f;
-        subPhase += tune / static_cast<float>(sampleRate);
-        if (subPhase >= 1.0f) subPhase -= 1.0f;
+        // The sub rides the body's own phase (« le kick creux », retour 271): on a phase of its own
+        // at the tune it beat against the sweeping body (the sum dipped and rose two or three times
+        // in the first 50 ms, « une planche qui rebondit ») and then sat at a tune-dependent offset
+        // from it (up to -9 dB of the sum: hollow). Locked, it only ever adds to the body.
         const float body = sineOf(phase) * amp;
-        const float sub = sineOf(subPhase) * subAmp;
+        const float sub = sineOf(phase) * subAmp;
         amp *= ampCoef;
         subAmp *= subCoef;
         noise ^= noise << 13;

@@ -18,6 +18,7 @@
   "Dans le Live, REC enregistre tout ce que tu joues (cases, pads, effets, notes). À l'arrêt, ta prise devient ton morceau : une nouvelle version, ou ajoutée à la suite. « Annuler » la retire d'un coup ; l'ancien morceau reste dans « Versions ».": "Di Live, REC merekam semua yang kamu mainkan (kotak, pad, efek, not). Saat berhenti, rekamanmu jadi lagumu: versi baru, atau ditambahkan sesudahnya. “Batal” menghapusnya sekaligus; lagu lama tetap ada di “Versi”.",
   "dès %s": "mulai %s",
   "Frappe forte : un autre son. Le son du pad garde les coups doux.": "Pukulan keras: suara lain. Suara pad sendiri tetap untuk pukulan pelan.",
+  "Pad calé au tempo : ses couches ne jouent pas. Remets-le à sa vitesse pour les entendre.": "Pad disesuaikan ke tempo: lapisannya tidak berbunyi. Kembalikan ke kecepatannya untuk mendengarnya.",
   "format audio illisible": "format audio tidak terbaca",
   "Pages et packs": "Halaman dan paket",
   "Garde le doigt sur un effet : il joue tant que tu appuies, puis tout revient. Filtre et Roulement : monte le doigt pour régler le son ou la vitesse des coups. Avec « Plus » : Montée (un souffle qui monte), Chute (la musique freine), Bégaie (le son se hache).": "Tahan jarimu di satu efek: efeknya jalan selama kamu menekan, lalu semua kembali. Filter dan Roll: geser jari ke atas untuk mengatur suara atau kecepatan pukulan. Dengan “Lainnya”: Build-up (desis yang naik), Turun (musik mengerem), Gagap (suara terpotong-potong).",
@@ -52,7 +53,16 @@
   "Avec les envois, chaque piste garde sa réverbe et son écho. Sans, ils sont dans des fichiers à part : tu les règles toi-même dans l'autre logiciel.": "Dengan send, setiap trek tetap punya reverb dan echo-nya. Tanpa send, keduanya ada di file terpisah: kamu atur sendiri di software lain.",
   "D'autres sons pour le même pad, selon la force du coup : les coups doux gardent le son du pad, les coups forts en jouent un autre. La batterie sonne plus vivante.": "Suara lain untuk pad yang sama, tergantung kerasnya pukulan: pukulan pelan tetap memakai suara pad, pukulan keras memainkan suara lain. Drumnya terdengar lebih hidup.",
   "%1$s LUFS au lieu de %2$s : plus fort, le son s'écraserait.": "%1$s LUFS, bukan %2$s: lebih keras lagi, suaranya bakal tergencet.",
+  "Drop : %1$s LUFS au lieu de %2$s : plus fort, le son s'écraserait.": "Drop: %1$s LUFS, bukan %2$s: lebih keras lagi, suaranya bakal tergencet.",
   "Le master s'arrête avant d'écraser les coups : le morceau garde son punch, un peu moins fort que la cible.": "Master berhenti sebelum menggencet pukulan: lagunya tetap bertenaga, sedikit lebih pelan dari target.",
   "Gros pads": "Pad besar",
-  "Projets retrouvés dans la sauvegarde du téléphone : %d. Leurs sons n'y étaient pas : choisis-les à nouveau sur les pads et les pistes.": "Proyek yang ditemukan di cadangan ponsel: %d. Suaranya tidak ikut: pilih lagi di pad dan trek."
+  "Projets retrouvés dans la sauvegarde du téléphone : %d. Leurs sons n'y étaient pas : choisis-les à nouveau sur les pads et les pistes.": "Proyek yang ditemukan di cadangan ponsel: %d. Suaranya tidak ikut: pilih lagi di pad dan trek.",
+  "Sans style": "Tanpa gaya",
+  "Style du morceau vide : %s ▾": "Gaya lagu kosong: %s ▾",
+  "Toutes les parties, sans les longues reprises : un titre d'environ 3 minutes.": "Semua bagian, tanpa pengulangan panjang: lagu sekitar 3 menit.",
+  "1 passage": "1 bagian lagu",
+  "%d passages": "%d bagian lagu",
+  "1 partie différente": "1 bagian berbeda",
+  "%d parties différentes": "%d bagian berbeda",
+  "« Partager » renomme « %s » en « %s ».": "“Bagikan” mengganti nama “%s” menjadi “%s”."
 }

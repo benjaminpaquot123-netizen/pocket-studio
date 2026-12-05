@@ -28,7 +28,7 @@
         },
         {
           "id": "tempo",
-          "text": "À toi : règle le tempo sur 112 BPM, plus lent que la house. « Je le fais » ouvre la fiche Tempo.",
+          "text": "À toi : règle le tempo sur 112 BPM, plus lent que la house. « Y aller » ouvre la fiche Tempo.",
           "textPro": "À toi : règle le tempo sur 112 BPM (l'amapiano vit entre 108 et 115).",
           "check": "tempo",
           "spot": "tempo",
@@ -37,8 +37,8 @@
         },
         {
           "id": "key",
-          "text": "À toi : mets le morceau en Sol, gamme « Dorienne ». « Je le fais » ouvre la fiche Tonalité.",
-          "textPro": "À toi : règle la tonalité sur Sol dorien : Gm9 et C9, des accords de jazz. « Je le fais » ouvre la fiche Tonalité.",
+          "text": "À toi : mets le morceau en Sol, gamme « Dorienne ». « Y aller » ouvre la fiche Tonalité.",
+          "textPro": "À toi : règle la tonalité sur Sol dorien : Gm9 et C9, des accords de jazz. « Y aller » ouvre la fiche Tonalité.",
           "check": "key",
           "spot": "tuto.key",
           "listen": "parts:pad",
@@ -69,7 +69,7 @@
         {
           "id": "kick_do",
           "text": "À toi : sur le pad « Kick », touche les 4 cases en pointillé : un kick doux et rond sur chaque temps.",
-          "textPro": "À toi : le kick sur les 4 temps, en « Moyen » : il laisse la place au log drum.",
+          "textPro": "À toi : le kick sur les 4 temps, en « Moyen » (appui long) : il laisse la place au log drum.",
           "check": "lane:kick",
           "spot": "rhythm.pattern",
           "target": "kick",
@@ -95,7 +95,7 @@
         },
         {
           "id": "conga_do",
-          "text": "À toi : sur le pad « Conga », touche les 8 cases en pointillé : la clave.",
+          "text": "À toi : sur le pad « Shaker », touche les 8 cases en pointillé : la clave.",
           "textPro": "À toi : la conga en clave : le 2, juste avant le 3, entre le 3 et le 4, le 4.",
           "check": "lane:perc2",
           "spot": "rhythm.pattern",

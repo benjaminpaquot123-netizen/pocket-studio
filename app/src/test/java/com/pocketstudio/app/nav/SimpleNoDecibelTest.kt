@@ -1,5 +1,6 @@
 package com.pocketstudio.app.nav
 
+import com.pocketstudio.app.oneMore
 import android.os.Looper
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.semantics.SemanticsNode
@@ -86,7 +87,7 @@ class SimpleNoDecibelTest {
         tap("tab_simple_Rythme"); seen += said("Rythme")
         tap("tab_simple_Clavier"); seen += said("Clavier")
         tap("tab_simple_Envoyer"); seen += said("Envoyer")
-        tap("top_more"); seen += said("Plus (⋮)")
+        tap(compose.oneMore()); seen += said("Plus (⋮)")
         noDb(seen)
     }
 

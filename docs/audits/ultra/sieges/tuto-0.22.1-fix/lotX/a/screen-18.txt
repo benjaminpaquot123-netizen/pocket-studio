@@ -1,0 +1,30 @@
+Écran 18 (540x1170)
+dessin @ 270,60
+texte « गाने की स्केल » @ 209,132
+texte « बंद करो » @ 455,132
+texte « गाने की key: F · Phrygian » @ 176,224
+texte « स्केल » @ 52,300
+bouton « मेजर » @ 79,372
+bouton « माइनर » @ 208,372
+bouton « Dorian » @ 357,372
+bouton « माइनर पेंटा » @ 113,453
+bouton « मेजर पेंटा » @ 292,453
+bouton « Blues » @ 92,534
+bouton ✓ « Phrygian » [sélectionné] @ 261,534
+bouton « हार्मोनिक माइनर » @ 145,615
+texte « Key » @ 50,686
+bouton « C » @ 63,758
+bouton « C♯ » @ 157,758
+bouton « D » @ 252,758
+bouton « E♭ » @ 341,758
+bouton « E » @ 430,758
+bouton ✓ « F » [sélectionné] @ 63,839
+bouton « F♯ » @ 155,839
+bouton « G » @ 248,839
+bouton « A♭ » @ 339,839
+bouton « A » @ 430,839
+bouton « B♭ » @ 66,920
+bouton « B » @ 156,920
+image (rond coché) @ 58,1006
+texte « हो गया! गाने का रंग चुन लिया गया। » @ 287,1006
+bouton « ट्यूटोरियल पर वापस जाओ » @ 270,1095

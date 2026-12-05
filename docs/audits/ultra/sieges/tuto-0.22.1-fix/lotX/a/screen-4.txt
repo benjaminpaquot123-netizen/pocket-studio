@@ -1,0 +1,13 @@
+Écran 4 (540x1170)
+icône ← @ 60,48
+texte « मैं सीख रहा हूँ » @ 195,48
+texte « पूरा ट्रैक तुम खुद बनाते हो, कदम दर कदम: मैं समझाता हूँ और जाँचता हूँ। » @ 270,145
+texte « अपनी स्टाइल चुनो » @ 129,229
+bouton « Industrial techno 136 BPM » → [coupé] @ 270,301
+bouton « Retro techno 128 BPM » → @ 270,406
+bouton « Acidcore 185 BPM » → @ 270,539
+bouton « Trance 138 BPM » → @ 270,672
+bouton « House 122 BPM » → @ 270,805
+bouton « Deep house 120 BPM » → @ 270,938
+bouton « Tech house 126 BPM » → @ 270,1071
+bouton « Acid house 130 BPM » → [coupé] @ 270,1150

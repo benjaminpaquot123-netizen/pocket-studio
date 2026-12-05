@@ -349,6 +349,7 @@ private fun RemixPanes(
         }
     }
     val start: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit = { RemixStart(ui, actions, openBoard, openCut, pick, download) }
+    val phoneScroll = rememberScrollState()
     androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
         val lying = com.pocketstudio.ui.twoPanes(maxWidth, maxHeight)
         val height = maxHeight
@@ -363,18 +364,21 @@ private fun RemixPanes(
         }
         when {
             ui.sets.isEmpty() && lying -> com.pocketstudio.ui.ReadingWidth { centred(Modifier.fillMaxSize().padding(horizontal = 6.dp), start) }
-            ui.sets.isEmpty() -> com.pocketstudio.ui.ReadingWidth {
-                Column(
-                    Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(12.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                    content = start,
-                )
-            }
             lying -> Row(Modifier.fillMaxSize().padding(horizontal = 6.dp)) {
                 centred(Modifier.weight(1f).fillMaxHeight(), start)
                 centred(Modifier.weight(1f).fillMaxHeight(), cards)
             }
-            else -> com.pocketstudio.ui.AdaptivePanes(spacing = 12.dp, first = start, second = cards)
+            // REV-89 (L23): one column and one scroll, with or without songs: the first song no longer swaps the
+            // column for a new one back at its top.
+            else -> com.pocketstudio.ui.ReadingWidth {
+                Column(
+                    Modifier.fillMaxSize().verticalScroll(phoneScroll).padding(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    start()
+                    cards()
+                }
+            }
         }
     }
 }

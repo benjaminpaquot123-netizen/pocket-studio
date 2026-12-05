@@ -552,6 +552,11 @@ sealed class TutoNeed {
      * « Montre-moi » of those chapters does; [chapter], the first of them with something left to do (1: the first).
      */
     data class Course(val chapter: Int) : TutoNeed()
+    /**
+     * Tour 14, G1: the curve drawn on a « Boucle » lane (the app's new lane) where the step asks « Par partie »:
+     * « Par partie » moves it into the part [label] (a loop curve would sweep in every part, b/280).
+     */
+    data class PerPart(val label: String) : TutoNeed()
 }
 
 /** What a frame of « Montre-moi » sounds: pad [lane], or [pitches] on track [track]. */
@@ -688,8 +693,8 @@ object TutoChecks {
      */
     fun sendChannels(p: Project, bus: Int, step: TutoStep? = null): List<Int> {
         val roles = step?.target?.split(',')?.map { it.trim() }?.filter { it.isNotEmpty() }.orEmpty()
-        // Any target but the jump up's own reverb (« pad »: its chords and its snare) names the strips (the echo on the bass alone).
-        if (roles.isNotEmpty() && !(bus == 0 && roles == listOf("pad"))) return roles.mapNotNull { r -> stripOf(p, r) }
+        // A target names the strips the text names (« pad,snare »: the chords and the snare; « pad »: the Accords alone, T14 N1).
+        if (roles.isNotEmpty()) return roles.mapNotNull { r -> stripOf(p, r) }
         return if (bus == 0) listOfNotNull(trackFor(p, "pad")?.let(InstrumentTrack::mixerChannel), Mixer.FIRST_PAD + laneOf("snare"))
         else listOfNotNull(trackFor(p, "lead")?.let(InstrumentTrack::mixerChannel))
     }
@@ -840,7 +845,7 @@ object TutoChecks {
     fun asksSoft(step: TutoStep): Boolean = wordsOf(step).all { "« Doux »" in it }
 
     /** The words a step shows: at its level ([TutoStep.shownAt]), else both levels'. */
-    private fun wordsOf(step: TutoStep): List<String> =
+    internal fun wordsOf(step: TutoStep): List<String> =
         step.shownAt?.let { listOf(step.textFor(it)) } ?: listOfNotNull(step.text, step.textPro)
 
     /** Words asking for softer or harder hits (« un coup doux », « fantômes », « plus forts sur les temps »). */
@@ -1202,6 +1207,21 @@ object TutoChecks {
                 else -> false
             }
         }
+    }
+
+    /**
+     * Tour 14, G1: [p] with the curve of [shape] drawn on a « Boucle » lane of [role]'s cutoff moved into the part
+     * [label] (« Par partie »); null when no such curve is drawn or the part is not made.
+     */
+    internal fun loopToPart(p: Project, role: String, label: String, shape: String): Project? {
+        val part = sceneLabelled(p, label).takeIf { it >= 0 } ?: return null
+        val lane = p.automation.firstOrNull { l ->
+            l.mode == AutomationLane.LOOP && cutoffOf(p, l.target, role) &&
+                shaped(l.values.take(l.loopSteps.takeIf { it > 0 } ?: l.values.size).filterNotNull(), shape)
+        } ?: return null
+        val line = lane.values.take(lane.loopSteps.takeIf { it > 0 } ?: lane.values.size).let { it + List(AutomationLane.STEPS - it.size) { null } }
+        val moved = lane.copy(mode = AutomationLane.PER_SCENE, values = List(AutomationLane.STEPS) { null }, sceneValues = mapOf(part to line))
+        return p.copy(automation = p.automation.map { if (it === lane) moved else it })
     }
 
     /** [v] has [shape]: "rise" ends a [RISE] over its start, "fall" under it, "wave" climbs that much and comes back down. */
@@ -2468,6 +2488,7 @@ object TutoChecks {
         is TutoNeed.Lengths -> lengths(p, step.song)?.let { it to null }
         is TutoNeed.Scene -> namedScene(p, need.label).takeIf { it >= 0 }?.let { p.switchScene(it) to null }
         is TutoNeed.Course -> withEarlier(step, p, target, level).takeIf { it !== p }?.let { it to null }
+        is TutoNeed.PerPart -> loopToPart(p, step.target.ifEmpty { "pad" }, need.label, step.check.substringAfter(':', "").ifEmpty { RISE_SHAPE })?.let { it to null }
     }
 
     /**

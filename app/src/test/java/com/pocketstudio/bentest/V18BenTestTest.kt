@@ -108,7 +108,8 @@ class V18BenTestTest {
         assertEquals(4, p.aRejouer)
         assertEquals("2 déjà faits, 4 à rejouer", p.accueil())
         Passage(c, steps).run()
-        assertEquals(listOf("liste", "fenetre", "cascade", "plante", "neuf"), played)
+        // v20: the test never played first, then those to play again.
+        assertEquals(listOf("neuf", "liste", "fenetre", "cascade", "plante"), played)
         // « fenetre » failed again for the robot: counted now, never a third time.
         played.clear()
         Passage(c, steps).run()

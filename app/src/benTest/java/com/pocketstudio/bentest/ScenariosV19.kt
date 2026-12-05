@@ -29,10 +29,11 @@ object ScenariosV19 {
         // activity's handlers) does not close: it closed Pad Live under it instead, and the check failed on the robot.
         ctrl("LOT-AIDE-2", "le « ? » du Pad Live", "La barre du Pad Live a un bouton « ? » qui explique le tempo et la prise.", 15,
             "fr;$PAD_LIVE;vu=help_Pad Live;$PAD_LIVE_FERME"),
-        ctrl("L22", "le titre du Pad Live en grande police", "En grande police, le titre du Pad Live est là, sur deux lignes au plus.", 15, "grand;$PAD_LIVE;$PAD_LIVE_FERME"),
+        // v20: never two checks in a row on the same screen (Pad Live twice in a row in v19).
         ctrl("FIX-ER2", "Mes projets couché", "Téléphone couché, « Mes projets » montre ses trois entrées (assistant, nouveau, importer).", 20,
             "studio;tapsi=tab_Structure;paysage;tap=top_projects;vu=project_wizard;vu=project_new;vu=project_import;debout"),
         ctrl("N29", "le bouton Son de la piste", "Dans Sons, le bouton « ♪ Son » de la piste allumée est à l'écran.", 15, "studio;tap=tab_Sons;vuexp=^track_sound_"),
+        ctrl("L22", "le titre du Pad Live en grande police", "En grande police, le titre du Pad Live est là, sur deux lignes au plus.", 15, "grand;$PAD_LIVE;$PAD_LIVE_FERME"),
         ctrl("T14-N30", "« + Piste » en grande police", "En grande police, le bouton « + Piste » est là avec son texte.", 15, "grand;studio;tap=tab_Sons;vu=track_add;vu=track_add_text"),
     )
 

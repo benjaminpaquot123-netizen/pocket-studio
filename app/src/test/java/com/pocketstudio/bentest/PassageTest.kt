@@ -69,7 +69,8 @@ class PassageTest {
         val done = ArrayList<String>()
         val clues = ArrayList<String>()
         Passage(c, steps(done), crashText = { null }, onCrash = { clues += it }).run()
-        assertEquals(listOf("b", "c"), done)
+        // v20: after the test never played, so the same test is never played twice in a row.
+        assertEquals(listOf("c", "b"), done)
         assertEquals(0, c.lines().count { it.kind == Carnet.PLANTAGE })
         assertEquals(Carnet.REUSSI, c.lines().last { it.step == "b" && it.kind != Carnet.NOTE && it.kind != Carnet.DEBUT }.kind)
         assertTrue(c.lines().any { it.kind == Carnet.NOTE && it.step == "b" && it.text.contains("rejouée") })

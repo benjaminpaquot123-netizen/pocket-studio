@@ -8,6 +8,8 @@
 
 > **2026-12-05 17 h 4x** : paquet-v21 ENTRÉ (CI 1034 verte sur 5da57f51e) : ROBOT-V21. 6 captures périmées : celles connues de l'intégration (lot robot sans écran de l'appli).
 
+> **2026-12-05 19 h 3x** : ROBOT-V22 fini 91e8541a (R1 effets par le bouton FX, R2 boucle avant 2 min, R3 attente du robot fausse (montée +1 partie voulue), R4 rejeu unique après arrière-plan, R5 titres clairs), coût 11,08 $ (25,18 − 14,10). Paquet eq/paquet-robot 321f4bd74, CI lancée. MOTEUR-V21 reste « à garder ».
+
 > **2026-12-05 19 h 2x** : Benjamin : « Envois une discussion fable pour les rater au hasard ». Ouvert FABLE-INSTABLES session_014RxrDLSmRpfiRZVUS3dPAF (Fable, eq/fable-instables : I1 ScenariosVraisEcransTest « autre projet sous le pli », I2 RvmOverviewRetryTest ; app/src/test seulement, app/src/benTest reste à ROBOT-V22).
 
 > **2026-12-05 18 h 4x** : paquet moteur 6ba96220d CI 1036 verte (même test benTest « autre projet » vert ici : rouge de la 1035 = instable, noté pour ROBOT-V22) → MOTEUR-V21 entré dans l'intégration. Discussion gardée (ROBOT-V22 en cours).

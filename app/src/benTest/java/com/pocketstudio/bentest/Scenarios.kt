@@ -1397,7 +1397,11 @@ class Scenarios(
         val ch = place(TROIS.size) ?: return nonMesure(EFFETS_PLUSIEURS, "aucune des $PISTES_MAX premières pistes n'a ${TROIS.size} places libres")
         val was = lu().effets[ch].sorted()
         val want = (was + TROIS).sorted()
-        ajouter(ch, TROIS)
+        try {
+            ajouter(ch, TROIS, EFFETS_PLUSIEURS)
+        } catch (x: ChoixEffetsFerme) {
+            return nonMesure(EFFETS_PLUSIEURS, x.message.orEmpty())
+        }
         check(lu().effets[ch].sorted() == want) { "la piste ${ch + 1} a ${lu().effets[ch].joinToString(", ")} (attendu : ${want.joinToString(", ")})" }
         val d = surDisque { it.effets.getOrNull(ch).orEmpty().sorted() == want }
         check(d != null && d.effets.getOrNull(ch).orEmpty().sorted() == want) { "les trois effets ne sont pas enregistrés sur le disque (piste ${ch + 1})" }
@@ -1419,7 +1423,11 @@ class Scenarios(
         auStudio()
         val ch = place(1) ?: return nonMesure(ANNULER_EFFET, "aucune des $PISTES_MAX premières pistes n'a de place libre")
         val before = lu().effets[ch].sorted()
-        ajouter(ch, listOf(EFFET_ANNULE))
+        try {
+            ajouter(ch, listOf(EFFET_ANNULE), ANNULER_EFFET)
+        } catch (x: ChoixEffetsFerme) {
+            return nonMesure(ANNULER_EFFET, x.message.orEmpty())
+        }
         if (annuler() == null) return nonMesure(ANNULER_EFFET, "pas de bouton « Annuler » dans la barre (réglage de l'appli)")
         toucherAnnuler()
         check(attendre(5_000) { lu().effets[ch].sorted() == before }) { "« Annuler » ne retire pas l'effet : ${lu().effets[ch].joinToString(", ")} sur la piste ${ch + 1}" }

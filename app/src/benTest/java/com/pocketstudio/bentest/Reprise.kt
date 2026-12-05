@@ -18,7 +18,8 @@ object Reprise {
 
     /** True when [step]'s last try was cut by an exit from the app and the test was never played again for one. */
     fun aRejouerApresSortie(lines: List<Carnet.Ligne>, step: String): Boolean {
-        if (lines.any { it.step == step && it.kind == Carnet.NOTE && it.text == REJOUEE_SORTIE }) return false
+        // One replay per test in all: one already played again by the robot-replay path is not played a third time.
+        if (lines.any { it.step == step && it.kind == Carnet.NOTE && (it.text == REJOUEE_SORTIE || it.text == REJOUEE_ROBOT) }) return false
         val from = lines.indexOfLast { it.step == step && it.kind == Carnet.DEBUT }
         return from >= 0 && lines.drop(from).any { it.step == step && it.kind == Carnet.FAUSSE }
     }

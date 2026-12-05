@@ -27,3 +27,9 @@ Source : rapport v21 (67 passés, 10 échoués, 1 non concluant). Fichiers touch
 
 ## Hors lot (noté, pas corrigé)
 - Images lentes : Structure 49 %, Sons 48 % (défaut de l'appli, pas du robot).
+
+## Relecture neuve (dernier commit)
+- Corrigé : un test coupé par une sortie de l'appli et déjà rejoué par le robot n'est pas rejoué une troisième fois (`Reprise.aRejouerApresSortie`).
+- Corrigé : « plusieurs effets » et « annuler un effet » disent « non concluant » avec la raison si le choix d'effets ne s'ouvre pas (plus de plantage du scénario).
+- Noté, non corrigé : l'interrupteur de boucle (R2) s'éteint s'il était déjà allumé avant le test ; cas rare, la lecture s'arrête alors à la fin du morceau et le verdict reste « non concluant ».
+- Noté : la ligne FAUSSE s'écrit après la lecture ; le test reste gris, sans risque.

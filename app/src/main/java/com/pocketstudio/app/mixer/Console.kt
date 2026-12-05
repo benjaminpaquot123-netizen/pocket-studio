@@ -242,7 +242,9 @@ private fun ConsoleStrip(info: StripInfo, c: Channel, meter: () -> Float, action
             modifier = if (first) Modifier.spot("console_fader", tr("Glisse : volume")) else Modifier,
         )
         Text(faderDb(c.volume).replace(" dB", ""), style = MonoStyle.copy(fontSize = 12.sp), color = Neon.Cyan, maxLines = 1)
-        val active = c.inserts.count { it.effect != com.pocketstudio.model.EffectType.NONE }
+        // L02 (DIALOG-87): an ambience made of quick controls only (« Sous l'eau ») counts too, one per control moved.
+        val active = c.inserts.count { it.effect != com.pocketstudio.model.EffectType.NONE } +
+            com.pocketstudio.model.Macros.sanitized(c.macros).withIndex().count { (i, v) -> kotlin.math.abs(v - com.pocketstudio.model.Macros.DEFAULTS[i]) > 0.01f }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
             if (active > 0) {
                 // S-g11 (seat Ac): the effects badge opens the strip's effects, as its name does. Seen at least

@@ -14,6 +14,7 @@
   "Morceau sauvegardé : %s": "Canción guardada: %s",
   "Importer un morceau (.zip)": "Importar una canción (.zip)",
   "Nom du morceau": "Nombre de la canción",
+  "Nom du morceau : %s": "Nombre de la canción: %s",
   "Le morceau de la corbeille et ses sons seront effacés pour de bon. Impossible de revenir en arrière.": "La canción de la papelera y sus sonidos se borrarán para siempre. No se puede deshacer.",
   "Les %d morceaux de la corbeille et leurs sons seront effacés pour de bon. Impossible de revenir en arrière.": "Las %d canciones de la papelera y sus sonidos se borrarán para siempre. No se puede deshacer.",
   "Aucun morceau pour l'instant": "Aún no hay canciones",

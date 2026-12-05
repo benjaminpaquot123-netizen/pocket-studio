@@ -59,5 +59,10 @@
   "Projets retrouvés dans la sauvegarde du téléphone : %d. Leurs sons n'y étaient pas : choisis-les à nouveau sur les pads et les pistes.": "फ़ोन के बैकअप में मिले प्रोजेक्ट: %d. उनकी आवाज़ें उसमें नहीं थीं: पैड और ट्रैक पर उन्हें फिर से चुनो.",
   "Sans style": "कोई शैली नहीं",
   "Style du morceau vide : %s ▾": "खाली गाने की शैली: %s ▾",
-  "Toutes les parties, sans les longues reprises : un titre d'environ 3 minutes.": "सारे हिस्से, लंबे दोहराव के बिना: लगभग 3 मिनट का गाना।"
+  "Toutes les parties, sans les longues reprises : un titre d'environ 3 minutes.": "सारे हिस्से, लंबे दोहराव के बिना: लगभग 3 मिनट का गाना।",
+  "1 passage": "1 हिस्सा",
+  "%d passages": "%d हिस्से",
+  "1 partie différente": "1 अलग पार्ट",
+  "%d parties différentes": "%d अलग पार्ट",
+  "« Partager » renomme « %s » en « %s ».": "“शेयर करें” “%s” का नाम बदलकर “%s” कर देता है।"
 }

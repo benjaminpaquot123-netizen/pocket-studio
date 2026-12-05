@@ -14,6 +14,7 @@
   "Morceau sauvegardé : %s": "곡 저장됨: %s",
   "Importer un morceau (.zip)": "곡 가져오기 (.zip)",
   "Nom du morceau": "곡 이름",
+  "Nom du morceau : %s": "곡 이름: %s",
   "Le morceau de la corbeille et ses sons seront effacés pour de bon. Impossible de revenir en arrière.": "휴지통의 곡과 그 사운드가 완전히 지워져요. 되돌릴 수 없어요.",
   "Les %d morceaux de la corbeille et leurs sons seront effacés pour de bon. Impossible de revenir en arrière.": "휴지통의 곡 %d개와 그 사운드가 완전히 지워져요. 되돌릴 수 없어요.",
   "Aucun morceau pour l'instant": "아직 곡이 없어요",

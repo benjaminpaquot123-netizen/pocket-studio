@@ -59,5 +59,10 @@
   "Projets retrouvés dans la sauvegarde du téléphone : %d. Leurs sons n'y étaient pas : choisis-les à nouveau sur les pads et les pistes.": "Projects found in the phone's backup: %d. Their sounds were not in it: choose them again on the pads and tracks.",
   "Sans style": "No style",
   "Style du morceau vide : %s ▾": "Empty song's style: %s ▾",
-  "Toutes les parties, sans les longues reprises : un titre d'environ 3 minutes.": "Every part, without the long repeats: a song of about 3 minutes."
+  "Toutes les parties, sans les longues reprises : un titre d'environ 3 minutes.": "Every part, without the long repeats: a song of about 3 minutes.",
+  "1 passage": "1 passage",
+  "%d passages": "%d passages",
+  "1 partie différente": "1 different part",
+  "%d parties différentes": "%d different parts",
+  "« Partager » renomme « %s » en « %s ».": "“Share” renames “%s” to “%s”."
 }

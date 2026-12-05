@@ -15,7 +15,7 @@ class CarteFonctionsTest {
     private val map = File("../docs/audits/CARTE-FONCTIONS.md").readText()
 
     /** The cells « VIDE » when the map was made (2026-11-03); lower it as they are filled, never raise it. */
-    private val emptyCellsAtMost = 25
+    private val emptyCellsAtMost = 17
 
     private fun rows(): List<List<String>> = map.lines()
         .filter { it.startsWith("| ") && !it.startsWith("| Fonction") && !it.startsWith("|---") }
@@ -60,6 +60,16 @@ class CarteFonctionsTest {
         val filled = rows().sumOf { r -> r.drop(1).count { "::" in it } }
         println("CarteFonctions: $filled cells with a test, $empty empty")
         assertTrue("$empty empty cells (at most $emptyCellsAtMost): a new gap in the map", empty <= emptyCellsAtMost)
+    }
+
+    /**
+     * Lot L09 reste: the ceiling follows the map. Left at 25 when only 17 cells were empty, eight new gaps could open
+     * unseen; lowered each time cells are filled, it is exactly the number of empty cells.
+     */
+    @Test
+    fun theCeilingIsTheNumberOfEmptyCells() {
+        val empty = rows().sumOf { r -> r.drop(1).count { it == "VIDE" } }
+        assertEquals("emptyCellsAtMost must be lowered to the map's $empty empty cells", empty, emptyCellsAtMost)
     }
 
     /** Column « Aide »: each function has its word in the Lexique (Outils › Aide), with its plain explanation. */

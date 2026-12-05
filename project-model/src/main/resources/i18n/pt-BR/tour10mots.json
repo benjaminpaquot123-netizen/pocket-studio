@@ -14,6 +14,7 @@
   "Morceau sauvegardé : %s": "Música salva: %s",
   "Importer un morceau (.zip)": "Importar uma música (.zip)",
   "Nom du morceau": "Nome da música",
+  "Nom du morceau : %s": "Nome da música: %s",
   "Le morceau de la corbeille et ses sons seront effacés pour de bon. Impossible de revenir en arrière.": "A música da lixeira e seus sons serão apagados de vez. Não dá para desfazer.",
   "Les %d morceaux de la corbeille et leurs sons seront effacés pour de bon. Impossible de revenir en arrière.": "As %d músicas da lixeira e seus sons serão apagados de vez. Não dá para desfazer.",
   "Aucun morceau pour l'instant": "Nenhuma música por enquanto",

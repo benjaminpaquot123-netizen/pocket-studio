@@ -509,7 +509,7 @@ fun ShareSheetContent(
         val old = ui.projectName?.let { DefaultNames.shown(it).trim() }?.takeIf { it.isNotEmpty() && it != ui.name.trim() }
         val sentence: (@Composable (Modifier) -> Unit)? = old?.let {
             { m: Modifier ->
-                if (renames) Text(tr("« Partager » renomme aussi le morceau « %s ».", it), style = MaterialTheme.typography.bodySmall,
+                if (renames) Text(tr("« Partager » renomme « %s » en « %s ».", it, ui.name.trim()), style = MaterialTheme.typography.bodySmall,
                     color = Neon.TextSecondary, modifier = m.testTag("share_renames"))
                 else Text(tr("Le morceau garde son nom « %s ».", it), style = MaterialTheme.typography.bodySmall,
                     color = Neon.TextSecondary, modifier = m.testTag("share_keeps_name"))
@@ -544,7 +544,12 @@ fun ShareSheetContent(
                     Text(
                         // Lot UI-RESTES, CS-8 (tour 13): one count of parts, the distinct ones, the same on every screen
                         // (the rows, « avec les reprises : 23 », read as a second number of parts).
-                        if (ui.parts == 0) tr("une partie en boucle") else trCount(ui.parts, "1 partie", "%d parties"),
+                        // Trap N3, T14 N16: a song whose rows repeat parts says both counts (« 8 passages · 3 parties
+                        // différentes »); the distinct count alone read as the song's length.
+                        if (ui.parts == 0) tr("une partie en boucle")
+                        else if (ui.rows > ui.parts) trCount(ui.rows, "1 passage", "%d passages") + " · " +
+                            trCount(ui.parts, "1 partie différente", "%d parties différentes")
+                        else trCount(ui.parts, "1 partie", "%d parties"),
                         style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary, modifier = Modifier.padding(start = 10.dp).weight(1f, fill = false),
                     )
                 }

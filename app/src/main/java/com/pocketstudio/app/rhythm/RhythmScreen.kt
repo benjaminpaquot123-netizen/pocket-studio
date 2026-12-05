@@ -35,6 +35,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.clickable
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -694,7 +695,13 @@ private fun StepGrid(
     var rollStep by rememberSaveable { mutableIntStateOf(-1) }
     // Testers (lot « tuto 4 »): a step ticked closes a hit's menu (its first touch on « Étape suivante » only closed it).
     val tutoTicked = com.pocketstudio.app.tuto.TutoHints.ticked
-    LaunchedEffect(tutoTicked) { rollStep = -1 }
+    // T14 (N4, N25): the long press that puts a hit also ticks the tutorial's step a moment later; that one tick must not
+    // close the force sheet it just opened (the next touch fell on « ? »). One tick only, within a short window.
+    var keepSheetUntil by remember { mutableLongStateOf(0L) }
+    LaunchedEffect(tutoTicked) {
+        if (keepSheetUntil > 0L && android.os.SystemClock.uptimeMillis() <= keepSheetUntil) keepSheetUntil = 0L
+        else { keepSheetUntil = 0L; rollStep = -1 }
+    }
     val ownSound = project.drums.lanes[lane].sample != null
     var allPads by rememberSaveable { mutableStateOf(false) }
     // « Tuto de A à Z »: its dotted cells on this pad still to touch. Testers (lot « tuto 3 »): the bar holding
@@ -964,7 +971,10 @@ private fun StepGrid(
                                             // empty cell gets its hit AND the menu at once (« Doux » one long press away, as the tutorial says).
                                             if (ownerHit != null) rollStep = at
                                             else if (step < project.drums.steps) {
-                                                if (hit == null) actions.cycleVelocity(step)
+                                                if (hit == null) {
+                                                    keepSheetUntil = android.os.SystemClock.uptimeMillis() + 1500L
+                                                    actions.cycleVelocity(step)
+                                                }
                                                 rollStep = step
                                             } else actions.cycleVelocity(step)
                                         },

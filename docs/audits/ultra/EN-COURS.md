@@ -8,6 +8,8 @@
 
 > **2026-12-05 17 h 4x** : paquet-v21 ENTRÉ (CI 1034 verte sur 5da57f51e) : ROBOT-V21. 6 captures périmées : celles connues de l'intégration (lot robot sans écran de l'appli).
 
+> **2026-12-05 20 h 0x** : paquet robot CI 1037 rouge, seul ScenariosVraisEcransTest#theSongIsLeftWhilePlayingForAnotherProjectThenComesBackIntact (même « aucun autre projet visible », shard 1, après ScenariosTest) = l'instable que FABLE-INSTABLES traite. Un seul rejeu des jobs rouges.
+
 > **2026-12-05 19 h 3x** : ROBOT-V22 fini 91e8541a (R1 effets par le bouton FX, R2 boucle avant 2 min, R3 attente du robot fausse (montée +1 partie voulue), R4 rejeu unique après arrière-plan, R5 titres clairs), coût 11,08 $ (25,18 − 14,10). Paquet eq/paquet-robot 321f4bd74, CI lancée. MOTEUR-V21 reste « à garder ».
 
 > **2026-12-05 19 h 2x** : Benjamin : « Envois une discussion fable pour les rater au hasard ». Ouvert FABLE-INSTABLES session_014RxrDLSmRpfiRZVUS3dPAF (Fable, eq/fable-instables : I1 ScenariosVraisEcransTest « autre projet sous le pli », I2 RvmOverviewRetryTest ; app/src/test seulement, app/src/benTest reste à ROBOT-V22).
@@ -95,10 +97,13 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-05 · paquet 9 : CI 1036 verte ; juge 166 (avant 166) ; captures 6 périmées
-  - tête : 6ba96220 · paquet suivant : fermé tant que ce n'est pas vert
+- 2026-12-05 · paquet 9 : CI 1037 rouge (Unit tests (shard 1/6), Build, unit tests, screenshots) ; juge 166 (avant 166) ; captures 4 périmées
+  - tête : 321f4bd7 · paquet suivant : fermé tant que ce n'est pas vert
+  - CI 1037 : Unit tests (shard 1/6) : rouge
+  - CI 1037 : Build, unit tests, screenshots : rouge
+  - CI 1037 : Publish APK : sauté
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
-  - captures 6 périmées (travail « Build, unit tests, screenshots »)
+  - captures 4 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
 - 17 h 3z : L27 SESSION FINI 55285fcc (6,57 $, archivée) ; tenté CAPTURES-3/4, MODELE-3/4, SESSION-SYNTH-3 partiel ; bloqués MODELE-1/2 et Couplet PartIntents (→ L30), SORTIE-6, AUDIT-1-4, RET-206c, SYNTH-3 AppRoot:3009 (→ L17). Ajouté au paquet lv (8ed3c4e83 = ccr + L21 + L05 + L27, CI en attente d'une place). Ouvert L30 MODELE session_014RxrDNwzephCfK2N8GLnaA (eq/l30-modele, depuis eq/l27-session).
 - 17 h 4x : paquet er CI 946 ROUGE : ScenariosVraisEcransTabletteTest#theSongIsLeftWhilePlayingForAnotherProjectThenComesBackIntact (autre projet absent de « Mes projets ») + 53 captures du guide changées → extrait envoyé à L17 (bâti sur er). Une place de CI libérée → paquet lv lancé.

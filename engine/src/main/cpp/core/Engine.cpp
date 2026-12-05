@@ -1702,8 +1702,9 @@ void Engine::process(const float* input, int numInputFrames, int inputChannels,
         const bool heavy = command.type == CommandType::SetInsertType || command.type == CommandType::ClearInserts;
         budget -= heavy ? kHeavyCommand : 1;
         applyCommand(command);
-        // A clock read every 16 commands (and after each heavy one): about 25 ns, no lock.
-        if (commandBudget_ > 0 && !staging_ && (heavy || (++applied & 15) == 0) &&
+        // A clock read every 16 light commands: about 25 ns, no lock. Heavy commands (effect
+        // switches) are already held back by their weight in the budget.
+        if (commandBudget_ > 0 && !staging_ && !heavy && (++applied & 15) == 0 &&
             std::chrono::steady_clock::now() >= commandsUntil)
             break;
     }

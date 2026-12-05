@@ -14,3 +14,16 @@ Notes
 - Sous Robolectric, `hasVisualOverflow` ment pour un texte court (il déborde « en largeur ») : le test regarde la hauteur et les « … ».
 - ab8478e8 porte aussi les 14 traductions du message REV-275 (fichiers tuto.json communs).
 - Aucun siège HumanTester ajouté : rien à mettre dans KNOWN_SKIPS.
+
+## Fin de lot
+- Self-test : vert (382 verts, 0 rouges, 0 en quarantaine, 166 sautés).
+- Balayage du tuto (`scripts/bench/tuto-sweep.sh`) :
+  - 0 chapitre bloqué (validation.tsv vide) ;
+  - 0 grave ;
+  - 25 lignes d'écran, toutes mineures : 16 « finition texte-coupe » et 9 « banc amenee-ratee ».
+- Relecture neuve : rien de grave. Suite donnée :
+  - MutedSongPlayTest vérifie maintenant qu'un changement de partie envoie bien la batterie (cb73a413).
+  - Restent mineurs :
+    - mixedChord groupe les notes par départ exact, alors que le couloir les groupe par seizième.
+    - Le seuil vient des mesures montrées.
+  - REV-23 et le point 5 : « déjà fait, garde ajoutée » (aucun code de l'appli changé pour eux).

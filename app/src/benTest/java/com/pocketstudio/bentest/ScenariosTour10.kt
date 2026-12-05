@@ -296,7 +296,7 @@ class ScenariosTour10(
 
         private fun ctrl(code: String, suffixe: String, label: String, oracle: String, estimeS: Int, recette: String) = Scenario(
             "t10_fix_" + code.lowercase().replace(Regex("[^a-z0-9]+"), "_") + (if (suffixe.isEmpty()) "" else "_$suffixe"),
-            "Correctif $code : $label", Scenarios.NIVEAU_MESURE, maxOf(60_000L, estimeS * 3_000L), estimeS, oracle, PREFIXE + recette,
+            Scenarios.phrase(Scenarios.clair(label)), Scenarios.NIVEAU_MESURE, maxOf(60_000L, estimeS * 3_000L), estimeS, oracle, PREFIXE + recette, code,
         )
 
         private fun neuf(id: String, niveau: String, label: String, oracle: String, estimeS: Int, recette: String) =
@@ -343,7 +343,7 @@ class ScenariosTour10(
         )
 
         /** Each check's defects (its id → the codes of PLAN-TOUR-10 and TRI-ECRANS-10). */
-        val DEFAUTS: Map<String, List<String>> = CONTROLES.associate { it.id to listOf(it.label.removePrefix("Correctif ").substringBefore(" : ")) }
+        val DEFAUTS: Map<String, List<String>> = CONTROLES.associate { it.id to listOf(it.code) }
 
         /** The checks the home counts and its button plays. */
         val CORRECTIFS: List<String> = CONTROLES.map { it.id }

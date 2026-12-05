@@ -13,6 +13,17 @@ object Reprise {
     /** The note before a test failed by the robot is played again (once: a second failure counts). */
     const val REJOUEE_ROBOT = "raté à cause du robot : rejoué une fois"
 
+    /** The note before a test cut by an exit from the app is played again (once: cut a second time, it stays grey). */
+    const val REJOUEE_SORTIE = "l'appli est passée en arrière-plan : ramenée au premier plan, test rejoué une fois"
+
+    /** True when [step]'s last try was cut by an exit from the app and the test was never played again for one. */
+    fun aRejouerApresSortie(lines: List<Carnet.Ligne>, step: String): Boolean {
+        // One replay per test in all: one already played again by the robot-replay path is not played a third time.
+        if (lines.any { it.step == step && it.kind == Carnet.NOTE && (it.text == REJOUEE_SORTIE || it.text == REJOUEE_ROBOT) }) return false
+        val from = lines.indexOfLast { it.step == step && it.kind == Carnet.DEBUT }
+        return from >= 0 && lines.drop(from).any { it.step == step && it.kind == Carnet.FAUSSE }
+    }
+
     private val ENDS = setOf(Carnet.REUSSI, Carnet.ECHEC, Carnet.PLANTAGE)
     private val FAILS = setOf(Carnet.ECHEC, Carnet.PLANTAGE)
 

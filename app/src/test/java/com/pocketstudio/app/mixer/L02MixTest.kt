@@ -95,4 +95,33 @@ class L02MixTest {
         val ch = Mixer.padChannel(1)
         compose.onNodeWithTag("send_${ch}_0").performScrollTo().assertIsDisplayed()
     }
+
+    /** CMA-73: « je vois qu'il y a d'autres tranches à droite et je peux y aller en glissant » (from a fader too). */
+    @Test
+    fun cma73_moreStripsAreToldAndASideSlideOnAFaderBringsThem() {
+        val strips = BASIC_STRIPS + Mixer.TRACK_STRIPS.drop(4).take(4).mapIndexed { i, ch -> StripInfo(ch, "Piste ${i + 5}") }
+        console(strips = strips)
+        compose.onNodeWithTag("console_more_right").assertIsDisplayed()
+        val last = strips.last().ch
+        compose.onNodeWithTag("volume_1").performTouchInput {
+            swipe(Offset(width * 0.3f, height * 0.5f), Offset(-width * 6f, height * 0.5f), durationMillis = 300)
+        }
+        compose.waitForIdle()
+        compose.onNodeWithTag("volume_$last").assertIsDisplayed()
+    }
+
+    /** CMA-69: « Une piste muette a son vumètre à zéro. » */
+    @Test
+    fun cma69_aMutedStripsMeterStaysAtZero() {
+        val channels = Project().mixer.channels.mapIndexed { i, c -> if (i == 0 || i == 2) c.copy(mute = true) else c }
+        val meters = FloatArray(NativeEngine.METERS).also { it[0] = 0.8f }
+        console(channels = channels, meters = meters)
+        compose.mainClock.advanceTimeBy(500)
+        val lit = compose.onNodeWithTag("volume_0").captureToImage().asAndroidBitmap()
+        val still = compose.onNodeWithTag("volume_2").captureToImage().asAndroidBitmap()
+        assertEquals(still.width, lit.width)
+        var diff = 0
+        for (x in 0 until lit.width) for (y in 0 until lit.height) if (lit.getPixel(x, y) != still.getPixel(x, y)) diff++
+        assertEquals("a muted strip draws no level", 0, diff)
+    }
 }

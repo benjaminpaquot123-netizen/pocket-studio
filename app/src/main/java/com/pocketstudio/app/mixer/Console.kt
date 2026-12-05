@@ -235,8 +235,10 @@ private fun ConsoleStrip(info: StripInfo, c: Channel, meter: () -> Float, action
             com.pocketstudio.app.ui.MuteToggle(c.mute, name, "mute_$index", color = Neon.Red, size = androidx.compose.ui.unit.DpSize(32.dp, 40.dp)) { actions.toggleMute(index) }
             com.pocketstudio.app.ui.SoloToggle(c.solo, name, "solo_$index", size = androidx.compose.ui.unit.DpSize(32.dp, 40.dp)) { actions.toggleSolo(index) }
         }
+        // L02 (CMA-69): a muted strip plays nothing, its meter stays at zero (the engine still reads the level before the mute).
+        val muted: () -> Float = if (c.mute) ({ 0f }) else meter
         VerticalFader(
-            c.volume, { actions.setVolume(index, it) }, meter, tr("Volume de %s", name), "volume_$index", height = faderHeight,
+            c.volume, { actions.setVolume(index, it) }, muted, tr("Volume de %s", name), "volume_$index", height = faderHeight,
             modifier = if (first) Modifier.spot("console_fader", tr("Glisse : volume")) else Modifier,
         )
         Text(faderDb(c.volume).replace(" dB", ""), style = MonoStyle.copy(fontSize = 12.sp), color = Neon.Cyan, maxLines = 1)

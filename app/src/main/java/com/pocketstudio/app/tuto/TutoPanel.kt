@@ -472,10 +472,10 @@ private val ARROW_WORD_WIDTH = 52.dp
  * capped at 130 % and made smaller to hold the arrow's width, never « … » (lot L32, LOT-TUTO-ECRANS-4).
  */
 @Composable
-private fun ArrowWithWord(icon: androidx.compose.ui.graphics.vector.ImageVector, word: String, tag: String, enabled: Boolean, onClick: () -> Unit) {
+private fun ArrowWithWord(icon: androidx.compose.ui.graphics.vector.ImageVector, word: String, tag: String, enabled: Boolean, onClick: () -> Unit, color: androidx.compose.ui.graphics.Color = Neon.Amber) {
     val cap = minOf(1f, 1.3f / LocalDensity.current.fontScale)
     val base = MaterialTheme.typography.labelSmall
-    val tint = if (enabled) Neon.Amber else Neon.Amber.copy(alpha = 0.38f)
+    val tint = if (enabled) color else color.copy(alpha = 0.38f)
     Column(
         Modifier
             .width(ARROW_WORD_WIDTH)
@@ -1195,7 +1195,9 @@ fun TutoPanel(
             // Control « tuto2 »: unfolded by « Lire la suite », the panel covers the cells to touch: « Réduire » gives them back.
             if (readAll) LessWords { readAll = false }
             }
-            ActionBar(ui, canShow, actions, mine, minePlaying, mineFirst, few = shedAt >= 3, copyOnScreen = copyOnScreen)
+            // T14-TUTO-4 (sweep, techno ch. 3: foldable at 200 %, ja at 100 %): the head shed for the cells took « Chapitres »
+            // with it, and nothing led to the chapters any more: it comes back between the arrows.
+            ActionBar(ui, canShow, actions, mine, minePlaying, mineFirst, few = shedAt >= 3, copyOnScreen = copyOnScreen, headGone = !(shedAt < 1 && cellShed < 2))
         }
     }
 }
@@ -1611,7 +1613,7 @@ private fun primaryOf(ui: TutoUi, mineFirst: Boolean): Primary {
  * shares its width (two lines of text at 130 %), the arrows turn round in a right-to-left language.
  */
 @Composable
-private fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine: Boolean, minePlaying: Boolean, mineFirst: Boolean, few: Boolean = false, copyOnScreen: Boolean = false, goInSight: Boolean = false) {
+private fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine: Boolean, minePlaying: Boolean, mineFirst: Boolean, few: Boolean = false, copyOnScreen: Boolean = false, goInSight: Boolean = false, headGone: Boolean = false) {
     val step = ui.current
     val primary = if (copyOnScreen) Primary.NONE else primaryOf(ui, mineFirst).let { if (goInSight && it == Primary.DO && step.spot != TutoController.KEY_SPOT) Primary.NONE else it }
     val busy = ui.preparing || ui.playing
@@ -1779,7 +1781,9 @@ private fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine: 
         // Testers: two ways on (« Étape suivante » and « Suivant → ») puzzled them; the step done has only the filled one,
         // in « Suivant → »'s place (n° 23, F004).
         if (primary == Primary.NEXT) Box(Modifier.weight(1f).padding(start = 8.dp), contentAlignment = Alignment.CenterEnd) { nextBig(Modifier) }
-        else Box(Modifier.weight(1f))
+        else Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+            if (headGone) ArrowWithWord(Icons.AutoMirrored.Filled.List, tr("Chapitres"), "tuto_chapters", still, actions.chapters, Neon.TextPrimary)
+        }
         if (primary != Primary.NEXT) TextButton(onClick = actions.next, enabled = still, modifier = Modifier.heightIn(min = 44.dp).testTag("tuto_next")) {
             Text(tr("Suivant") + " ", maxLines = 1)
             Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, modifier = Modifier.size(18.dp))

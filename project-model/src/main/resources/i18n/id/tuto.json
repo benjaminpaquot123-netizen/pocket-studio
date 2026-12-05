@@ -172,5 +172,9 @@
   "Il reste à adoucir les coups des cases %s : appui long sur chacun, puis « Doux ».": "Masih ada pukulan yang perlu dilembutkan, di kotak %s: tekan lama tiap pukulan, lalu “Lembut”.",
   "Il reste à adoucir une note d'un accord : touche « ⬚ Sélectionner », puis la note douce, puis glisse vers le bas sous elle dans le couloir « Force ».": "Satu not dari akor masih perlu dilembutkan: ketuk “⬚ Pilih”, lalu not yang lembut, lalu geser ke bawah di bawahnya di jalur “Velocity”.",
   "mesure %1$d : %2$s": "birama %1$d: %2$s",
-  "Glisse vers le bas le curseur entouré : « %s ».": "Geser ke bawah penggeser yang dilingkari: “%s”."
+  "Glisse vers le bas le curseur entouré : « %s ».": "Geser ke bawah penggeser yang dilingkari: “%s”.",
+  "notes : %d": "not: %d",
+  "accents : %d": "aksen: %d",
+  "slides : %d": "slide: %d",
+  "Ta ligne 303 n'est pas encore celle demandée. À revoir : %s.": "Garis 303-mu belum seperti yang diminta. Perlu diperbaiki: %s."
 }

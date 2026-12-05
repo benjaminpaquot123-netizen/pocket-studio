@@ -172,5 +172,9 @@
   "Il reste à adoucir les coups des cases %s : appui long sur chacun, puis « Doux ».": "还有几下需要变轻，在第 %s 格：长按每一下，然后选“柔和”。",
   "Il reste à adoucir une note d'un accord : touche « ⬚ Sélectionner », puis la note douce, puis glisse vers le bas sous elle dans le couloir « Force ».": "和弦里还有一个音需要变轻：点“⬚ 选择”，再点那个轻音，然后在“力度”栏里它的下面往下拖。",
   "mesure %1$d : %2$s": "第 %1$d 小节：%2$s",
-  "Glisse vers le bas le curseur entouré : « %s ».": "把圈出的推子往下拖：“%s”。"
+  "Glisse vers le bas le curseur entouré : « %s ».": "把圈出的推子往下拖：“%s”。",
+  "notes : %d": "音符：%d",
+  "accents : %d": "重音：%d",
+  "slides : %d": "滑音：%d",
+  "Ta ligne 303 n'est pas encore celle demandée. À revoir : %s.": "你的 303 旋律还不是要求的那条。需要修改：%s。"
 }

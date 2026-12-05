@@ -172,5 +172,9 @@
   "Il reste à adoucir les coups des cases %s : appui long sur chacun, puis « Doux ».": "Trzeba jeszcze złagodzić uderzenia w polach %s: przytrzymaj każde, potem „Miękki”.",
   "Il reste à adoucir une note d'un accord : touche « ⬚ Sélectionner », puis la note douce, puis glisse vers le bas sous elle dans le couloir « Force ».": "Trzeba jeszcze złagodzić nutę akordu: dotknij „⬚ Zaznacz”, potem miękkiej nuty, potem przeciągnij w dół pod nią w pasie „Siła”.",
   "mesure %1$d : %2$s": "takt %1$d: %2$s",
-  "Glisse vers le bas le curseur entouré : « %s ».": "Przesuń w dół zakreślony suwak: „%s”."
+  "Glisse vers le bas le curseur entouré : « %s ».": "Przesuń w dół zakreślony suwak: „%s”.",
+  "notes : %d": "nuty: %d",
+  "accents : %d": "akcenty: %d",
+  "slides : %d": "slajdy: %d",
+  "Ta ligne 303 n'est pas encore celle demandée. À revoir : %s.": "Twoja linia 303 to jeszcze nie ta, o którą chodzi. Do poprawy: %s."
 }

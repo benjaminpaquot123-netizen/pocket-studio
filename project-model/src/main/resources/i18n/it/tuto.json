@@ -172,5 +172,9 @@
   "Il reste à adoucir les coups des cases %s : appui long sur chacun, puis « Doux ».": "Restano dei colpi da ammorbidire, nelle caselle %s: tieni premuto ognuno, poi “Morbido”.",
   "Il reste à adoucir une note d'un accord : touche « ⬚ Sélectionner », puis la note douce, puis glisse vers le bas sous elle dans le couloir « Force ».": "Resta da ammorbidire una nota di un accordo: tocca “⬚ Seleziona”, poi la nota morbida, poi trascina verso il basso sotto di essa nella corsia “Velocity”.",
   "mesure %1$d : %2$s": "battuta %1$d: %2$s",
-  "Glisse vers le bas le curseur entouré : « %s ».": "Trascina in basso il cursore cerchiato: «%s»."
+  "Glisse vers le bas le curseur entouré : « %s ».": "Trascina in basso il cursore cerchiato: «%s».",
+  "notes : %d": "note: %d",
+  "accents : %d": "accenti: %d",
+  "slides : %d": "slide: %d",
+  "Ta ligne 303 n'est pas encore celle demandée. À revoir : %s.": "La tua linea 303 non è ancora quella richiesta. Da rivedere: %s."
 }

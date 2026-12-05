@@ -172,5 +172,9 @@
   "Il reste à adoucir les coups des cases %s : appui long sur chacun, puis « Doux ».": "아직 부드럽게 할 타격이 있어요(칸 %s): 각각 길게 누른 뒤 “부드럽게”.",
   "Il reste à adoucir une note d'un accord : touche « ⬚ Sélectionner », puis la note douce, puis glisse vers le bas sous elle dans le couloir « Force ».": "화음 속 한 음을 아직 부드럽게 해야 해요: “⬚ 선택”을 누르고, 부드러운 음을 누른 뒤, “벨로시티” 레인에서 그 아래를 아래로 끌어요.",
   "mesure %1$d : %2$s": "%1$d마디: %2$s",
-  "Glisse vers le bas le curseur entouré : « %s ».": "동그라미 친 슬라이더를 아래로 밀어요: “%s”."
+  "Glisse vers le bas le curseur entouré : « %s ».": "동그라미 친 슬라이더를 아래로 밀어요: “%s”.",
+  "notes : %d": "음: %d",
+  "accents : %d": "악센트: %d",
+  "slides : %d": "슬라이드: %d",
+  "Ta ligne 303 n'est pas encore celle demandée. À revoir : %s.": "303 라인이 아직 요청한 라인과 달라요. 고칠 곳: %s."
 }

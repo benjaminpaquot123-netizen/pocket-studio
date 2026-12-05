@@ -172,5 +172,9 @@
   "Il reste à adoucir les coups des cases %s : appui long sur chacun, puis « Doux ».": "Ainda falta suavizar toques, nas casas %s: segure cada um e depois “Suave”.",
   "Il reste à adoucir une note d'un accord : touche « ⬚ Sélectionner », puis la note douce, puis glisse vers le bas sous elle dans le couloir « Force ».": "Ainda falta suavizar uma nota de um acorde: toque em “⬚ Selecionar”, depois na nota suave, e arraste para baixo sob ela na faixa “Intensidade”.",
   "mesure %1$d : %2$s": "compasso %1$d: %2$s",
-  "Glisse vers le bas le curseur entouré : « %s ».": "Deslize para baixo o controle circulado: “%s”."
+  "Glisse vers le bas le curseur entouré : « %s ».": "Deslize para baixo o controle circulado: “%s”.",
+  "notes : %d": "notas: %d",
+  "accents : %d": "acentos: %d",
+  "slides : %d": "slides: %d",
+  "Ta ligne 303 n'est pas encore celle demandée. À revoir : %s.": "Sua linha 303 ainda não é a pedida. A revisar: %s."
 }

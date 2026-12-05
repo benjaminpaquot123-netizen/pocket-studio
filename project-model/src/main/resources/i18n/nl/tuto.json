@@ -172,5 +172,9 @@
   "Il reste à adoucir les coups des cases %s : appui long sur chacun, puis « Doux ».": "Er moeten nog slagen zachter, in de vakjes %s: houd elke slag ingedrukt, dan „Zacht”.",
   "Il reste à adoucir une note d'un accord : touche « ⬚ Sélectionner », puis la note douce, puis glisse vers le bas sous elle dans le couloir « Force ».": "Een noot van een akkoord moet nog zachter: tik op „⬚ Selecteren”, dan op de zachte noot, en sleep in de baan „Kracht” eronder omlaag.",
   "mesure %1$d : %2$s": "maat %1$d: %2$s",
-  "Glisse vers le bas le curseur entouré : « %s ».": "Schuif de omcirkelde schuifregelaar omlaag: ‘%s’."
+  "Glisse vers le bas le curseur entouré : « %s ».": "Schuif de omcirkelde schuifregelaar omlaag: ‘%s’.",
+  "notes : %d": "noten: %d",
+  "accents : %d": "accenten: %d",
+  "slides : %d": "slides: %d",
+  "Ta ligne 303 n'est pas encore celle demandée. À revoir : %s.": "Je 303-lijn is nog niet de gevraagde. Nog na te kijken: %s."
 }

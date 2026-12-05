@@ -88,6 +88,7 @@ class RetestCandidatsTest {
         )
         var launched: Set<String>? = null
         compose.setContent { BenTestScreen(Robot.Etat(), emptyList(), BenTestActions(startRetest = { launched = it }), candidats) }
+        compose.onNodeWithTag("bentest_autres").performScrollTo().performClick()
         compose.onNodeWithTag("bentest_retest").performScrollTo().performClick()
         compose.onNodeWithTag("bentest_retest_lancer").assertTextEquals("Lancer les 2 cochées")
         compose.onNodeWithTag("bentest_retest_style_house").assertIsOn()

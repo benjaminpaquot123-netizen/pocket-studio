@@ -7,6 +7,10 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.assertTextContains
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -57,5 +61,41 @@ class MenusV19Test {
         noOldVersion()
         // The report and the fresh start stay, at the bottom.
         compose.onNodeWithTag("bentest_envoyer_maintenant").assertExists()
+    }
+
+    /** « Ce qui reste » counts with Retest's own sums; the main button plays « Contrôler puis découvrir »; ratés only when some. */
+    @Test
+    fun whatIsLeftIsCountedAndTheRatesButtonOnlyWhenSome() {
+        val check = Retest.CONTROLES.first()
+        val candidats = listOf(
+            Robot.Candidat(check, "Contrôle", Feu.ROUGE, true),
+            Robot.Candidat("style_neuf_a", "Neuf A", null, false, "Styles"),
+            Robot.Candidat("style_neuf_b", "Neuf B", null, false, "Styles"),
+            Robot.Candidat("latence", "Latence", Feu.VERT, false, "Autres"),
+        )
+        var launched: Set<String>? = null
+        var rates by mutableStateOf(3)
+        compose.setContent { BenTestScreen(Robot.Etat(), emptyList(), BenTestActions(startRetest = { launched = it }), candidats, rates = rates) }
+        val ids = candidats.map { it.id }
+        val feux = candidats.associate { it.id to it.feu }
+        compose.onNodeWithTag("bentest_reste_controler").assertTextContains("${Retest.aControler(ids, feux).size} correction", substring = true)
+        compose.onNodeWithTag("bentest_reste_jamais").assertTextContains("${Retest.jamaisJoues(ids, feux).size} scénarios jamais joués", substring = true)
+        compose.onNodeWithTag("bentest_reste_rates").assertTextContains("3 ratés", substring = true)
+        compose.onNodeWithTag("bentest_reste_fini").assertDoesNotExist()
+        compose.onNodeWithTag("bentest_rates").assertExists()
+        compose.onNodeWithTag("bentest_controler").performScrollTo().performClick()
+        assertEquals(Retest.controlerPuisDecouvrir(ids, feux), launched)
+        rates = 0
+        compose.waitForIdle()
+        compose.onNodeWithTag("bentest_rates").assertDoesNotExist()
+    }
+
+    @Test
+    fun everythingDoneIsSaid() {
+        val candidats = Retest.CONTROLES.map { Robot.Candidat(it, it, Feu.VERT, false) } + Robot.Candidat("latence", "Latence", Feu.VERT, false, "Autres")
+        compose.setContent { BenTestScreen(Robot.Etat(), emptyList(), BenTestActions(), candidats, rates = 0) }
+        compose.onNodeWithTag("bentest_reste_fini").assertTextContains("Tout est fait", substring = true)
+        compose.onNodeWithTag("bentest_rates").assertDoesNotExist()
+        compose.onNodeWithTag("bentest_controler").assertExists()
     }
 }

@@ -32,6 +32,8 @@ class BoutonMicroTest {
             BenTestScreen(etat, listOf(Triple("android.permission.RECORD_AUDIO", "Autoriser le micro", false)), BenTestActions(startMicro = { started++ }))
         }
         val j = Journey(ComposeRuleDriver(compose))
+        // MENUS-V19: « Écoute au micro » is under the folded « Autres tests ».
+        j.tap("bentest_autres")
         assertTrue("« Écoute au micro » on the screen", j.exists("bentest_micro"))
         j.tap("bentest_micro")
         j.await("bentest_micro_phrase")

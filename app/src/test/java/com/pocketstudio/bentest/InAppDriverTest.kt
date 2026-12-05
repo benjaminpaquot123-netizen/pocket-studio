@@ -183,6 +183,8 @@ class InAppDriverTest {
         assertEquals(1, started)
         // Nothing run yet: « Tout tester » first; once over, its verdict in lights.
         etat = Robot.Etat()
+        // MENUS-V19: « Tout tester » is under the folded « Autres tests ».
+        j.tap("bentest_autres")
         j.await("bentest_tout")
         j.tap("bentest_tout")
         assertEquals(1, tout)

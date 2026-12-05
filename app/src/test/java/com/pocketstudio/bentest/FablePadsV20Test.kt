@@ -263,6 +263,16 @@ class FablePadsV20Test {
         assertEquals(listOf("c", "d", "b"), joues(c, from))
     }
 
+    /** Review: the opening step every other one needs stays first when it has to be played again. */
+    @Test
+    fun theOpeningStepCutByARestartStillComesFirst() {
+        val pre = Retest.PREALABLES.first()
+        val c = Carnet(tmp.newFile())
+        c.add(Carnet.DEBUT, pre); c.add(Carnet.FAUSSE, pre, "sortie de l'appli")
+        val p = Passage(c, etapes(pre, "a", "b", Retest.DERNIERE), crashText = { null })
+        assertEquals(listOf(pre, "a", "b", Retest.DERNIERE), p.remaining().map { it.name })
+    }
+
     /** Défaut 2: « tout tester » never plays the same screen's check twice in a row at its start (Pad Live twice in v19). */
     @Test
     fun theFirstChecksOfToutTesterChangeScreenEachTime() {

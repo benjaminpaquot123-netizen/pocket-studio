@@ -33,10 +33,10 @@ object SortieSon {
      * Why nothing can be measured, or null when the phone's own speaker plays. [routed]: the outputs
      * (AudioDeviceInfo.TYPE_*) music goes to, empty when Android would not say; [connected]: every output plugged in.
      */
-    fun raison(routed: List<Int>, connected: List<Int>): String? = ailleurs(routed, connected)?.first
+    fun raison(routed: List<Int>, connected: List<Int>, bluetoothPlays: Boolean = true): String? = ailleurs(routed, connected, bluetoothPlays)?.first
 
     /** [raison] with the output (AudioDeviceInfo.TYPE_*) that takes the music, to name it. */
-    fun ailleurs(routed: List<Int>, connected: List<Int>): Pair<String, Int>? {
+    fun ailleurs(routed: List<Int>, connected: List<Int>, bluetoothPlays: Boolean = true): Pair<String, Int>? {
         if (routed.isNotEmpty()) {
             // Android says where music goes: the speaker among them is measured, whatever else is paired.
             if (routed.any { it in SPEAKER }) return null

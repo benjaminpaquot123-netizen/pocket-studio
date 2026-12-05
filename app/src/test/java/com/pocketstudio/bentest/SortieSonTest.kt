@@ -42,4 +42,13 @@ class SortieSonTest {
             assertEquals("type $type", SortieSon.CASQUE, SortieSon.raison(listOf(type), listOf(earpiece, speaker, type)))
         }
     }
+
+    /** Review: before Android 13, a Bluetooth device that is paired but does not carry the music leaves the speaker measured. */
+    @Test
+    fun anOlderAndroidWithBluetoothPairedButSilentStillMeasuresTheSpeaker() {
+        assertNull(SortieSon.raison(emptyList(), listOf(earpiece, speaker, a2dp), bluetoothPlays = false))
+        assertNull(SortieSon.raison(emptyList(), listOf(earpiece, speaker, AudioDeviceInfo.TYPE_BLUETOOTH_SCO), bluetoothPlays = false))
+        assertEquals("a car on a wire is no Bluetooth", SortieSon.VOITURE, SortieSon.raison(emptyList(), listOf(speaker, AudioDeviceInfo.TYPE_BUS), bluetoothPlays = false))
+        assertEquals("Android 13 says where music goes: that wins", SortieSon.VOITURE, SortieSon.raison(listOf(a2dp), listOf(speaker, a2dp), bluetoothPlays = false))
+    }
 }

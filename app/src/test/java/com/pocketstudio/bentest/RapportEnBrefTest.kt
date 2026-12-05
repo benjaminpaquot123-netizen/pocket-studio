@@ -1,6 +1,7 @@
 package com.pocketstudio.bentest
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -76,5 +77,27 @@ class RapportEnBrefTest {
             listOf("2 tests prévus, 0 joué, 2 pas encore joués.", "0 vert.", "0 vrai bug de l'appli.", "0 mis de côté.", "À faire ensuite : relance « Tout tester », il reprend où il s'est arrêté."),
             Rapport.enBref(emptyList(), etapes.take(2)),
         )
+    }
+
+    /** Review: the summary speaks of « Tout tester »; the microphone and scenario reports do not carry it. */
+    @Test
+    fun onlyToutTesterCarriesTheSummary() {
+        val about = listOf("Version" to "0.22.1 (20)")
+        assertTrue("## En bref" in Rapport.markdown(carnet().lines(), etapes, about, tout = true))
+        assertFalse("## En bref" in Rapport.markdown(carnet().lines(), etapes, about, tout = true, micro = true))
+        assertFalse("## En bref" in Rapport.markdown(carnet().lines(), etapes, about, tout = true, scenarios = true))
+        assertFalse("## En bref" in Rapport.markdown(carnet().lines(), etapes, about, tout = true, enBref = false))
+    }
+
+    /** Review: a test the robot failed again after its one replay is not promised another one. */
+    @Test
+    fun aRobotFailureAlreadyReplayedIsNotPromisedAgain() {
+        val c = Carnet(File(tmp.root, "c3.tsv"))
+        val one = etapes.filter { it.name == "robot" }
+        c.add(Carnet.DEBUT, "robot"); c.add(Carnet.ECHEC, "robot", "pad_3 touché sous une autre fenêtre")
+        assertEquals("À faire ensuite : relance « Tout tester », les ratés du robot se rejouent une fois.", Rapport.enBref(c.lines(), one).last())
+        c.add(Carnet.NOTE, "robot", Reprise.REJOUEE_ROBOT)
+        c.add(Carnet.DEBUT, "robot"); c.add(Carnet.ECHEC, "robot", "pad_3 touché sous une autre fenêtre")
+        assertEquals("À faire ensuite : rien, aucun bug de l'appli.", Rapport.enBref(c.lines(), one).last())
     }
 }

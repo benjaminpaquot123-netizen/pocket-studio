@@ -717,7 +717,7 @@ class SoundLibraryViewModel(app: Application) : AndroidViewModel(app) {
         kitCache[voice]?.let { return it }
         if (!NativeEngine.isAvailable) return null
         // A private engine costs tens of milliseconds to build: not on the main thread (never lost if cancelled).
-        val job = finishOrRelease(Dispatchers.Default, OfflineExport::close) { OfflineExport() }!!
+        val job = finishOrRelease(Dispatchers.Default, OfflineExport::close) { OfflineExport(preview = true) }!!
         val data = try {
             NativeEngine.captureInto(job) {
                 // The kit of the assistant's songs (kit v3, each voice at kit v2's level for its role): WizardMix places these sounds by those levels.
@@ -809,7 +809,7 @@ class SoundLibraryViewModel(app: Application) : AndroidViewModel(app) {
         if (!NativeEngine.isAvailable) return null
         val sync = demoSync ?: return null
         val demo = com.pocketstudio.model.Demos.ALL.getOrNull(index)?.third?.invoke() ?: return null
-        val job = finishOrRelease(Dispatchers.Default, OfflineExport::close) { OfflineExport() }!!
+        val job = finishOrRelease(Dispatchers.Default, OfflineExport::close) { OfflineExport(preview = true) }!!
         val data = try {
             NativeEngine.captureInto(job) {
                 sync(demo)
@@ -898,7 +898,7 @@ class SoundLibraryViewModel(app: Application) : AndroidViewModel(app) {
         val ticks = bars * 16 * com.pocketstudio.model.NoteClip.TICKS_PER_STEP
         val natives = ArrayList<com.pocketstudio.engine.NativeSample?>()
         // A private engine costs tens of milliseconds to build: not on the main thread (never lost if cancelled).
-        val job = finishOrRelease(Dispatchers.Default, OfflineExport::close) { OfflineExport() }!!
+        val job = finishOrRelease(Dispatchers.Default, OfflineExport::close) { OfflineExport(preview = true) }!!
         val data = try {
             // Resampled to 48 kHz off the main thread, and always kept so that the finally below frees them.
             withContext(Dispatchers.Default + NonCancellable) {

@@ -1,6 +1,8 @@
 package com.pocketstudio.bentest
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
@@ -49,5 +51,25 @@ class RobotV22Test {
         passer(c, listOf(t))
         assertEquals(2, essais)
         assertEquals(Feu.GRIS, Rapport.feux(c.lines(), listOf(t))["grime"])
+    }
+
+    /** R5: every title shown in BenStudio Test is a short French sentence: no « Correctif X : », no fix code, no id. */
+    @Test
+    fun theTitlesAreClearFrenchSentences() {
+        val tous = Scenarios.liste(Scenarios.TOUS) + ScenariosV19.CONTROLES
+        val code = Regex("""\b([A-Z]{1,4}[0-9]+|[A-Z0-9]+-[A-Za-z0-9]+|mo[0-9]+|[A-Za-z]+-v[0-9]+)\b""")
+        for (s in tous) {
+            assertFalse(s.label, s.label.startsWith("Correctif") || s.label.startsWith("Partie 1"))
+            assertFalse(s.label, code.containsMatchIn(s.label) || s.label.contains('_'))
+            assertTrue(s.label, s.label.first().isUpperCase() || !s.label.first().isLetter())
+        }
+        // The ids and the codes behind them stay: old reports and logbooks are read again.
+        assertEquals(listOf("REV-73"), ScenariosV19.DEFAUTS["v19_fix_rev_73"])
+        assertEquals(listOf("P-g15"), ScenariosV15.DEFAUTS["v15_fix_p_g15"])
+        assertTrue(ScenariosTour10.DEFAUTS.values.all { it.single().isNotBlank() })
+        val feux = emptyMap<String, Feu?>()
+        assertFalse(Retest.texteCorrectifs(feux).startsWith("Correctif"))
+        assertFalse(Retest.texteCorrectifsV15(feux).contains("v15"))
+        assertFalse(Retest.GROUPES.any { it.startsWith("Correctifs") || it.contains("Tour 10") })
     }
 }

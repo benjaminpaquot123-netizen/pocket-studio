@@ -45,7 +45,7 @@ class T14Tuto4ReadOnKeepsCellsTest(private val lang: String, private val device:
         @ParameterizedRobolectricTestRunner.Parameters(name = "{0} {1} {2} {3}")
         fun cases(): List<Array<String>> = listOf(
             arrayOf("fr", "foldable", "simple", "200"), arrayOf("ja", "phone360", "pro", "100"),
-            arrayOf("de", "foldable", "pro", "130"), arrayOf("hi", "foldable", "simple", "200"),
+            arrayOf("de", "foldable", "pro", "130"), arrayOf("hi", "foldable", "simple", "200"), arrayOf("de", "foldable", "pro", "200"),
         )
     }
 }

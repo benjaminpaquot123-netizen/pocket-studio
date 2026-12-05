@@ -184,3 +184,4 @@
 - 10 h 1a : paquet cv19 entré (CI 1027 verte, aucun chevauchement).
 
 - 2026-12-05 10 h 4x : lot MENUS-V19 ouvert (accueil BenStudio Test refait, eq/menus-v19), puis recompilation v19 (versionCode 19 gardé : même numéro se réinstalle par-dessus).
+- 2026-12-05 11 h 1x : lot FIX-PADLIVE ouvert (session_014RxrDLgb8fJg5UkzpDnkzT, eq/fix-padlive depuis eq/menus-v19 ; fichiers : bentest Robot/InAppDriver/ScenariosV19/ScenariosTour10/Remise/Reprise/Garde + tests bentest + docs/lots/FIX-PADLIVE.md). Paquet prévu avec eq/paquet-menus, puis v19 recompilée.

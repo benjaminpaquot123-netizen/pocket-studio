@@ -107,8 +107,12 @@ open class GuideScreenshotTest {
     }) {
         tap("guide_bar"); compose.onNodeWithTag("guide_effects").performScrollTo()
     }
+    /** Before the check's card shows (its measure starts there): [GuideCheckBusyScreenshotTest] keeps the workers busy. */
+    protected open fun beforeCheck() = Unit
+
     /** G4: a check of stage 6, the phone's speaker. */
     @Test fun check() = shot("check") {
+        beforeCheck()
         tap("guide_bar"); tap("guide_stage_6"); tap("guide_item_mix.phone")
     }
     @Test fun spot() = shot("spot") {

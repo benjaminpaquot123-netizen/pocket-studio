@@ -8,6 +8,8 @@
 
 > **2026-12-05 17 h 4x** : paquet-v21 ENTRÉ (CI 1034 verte sur 5da57f51e) : ROBOT-V21. 6 captures périmées : celles connues de l'intégration (lot robot sans écran de l'appli).
 
+> **2026-12-05 20 h 3y** : SON-DNB-MELODIE ne s'est pas réveillé (archivée sans travail). Ouvert FIX-DNB-DROP session_014RxrDNL3RxMdejuHw2qEV6 (eq/fix-dnb-drop depuis eq/paquet-son, bass.json bloc dnb).
+
 > **2026-12-05 20 h 3x** : CI 1037 verte au rejeu unique → ROBOT-V22 entré. Reste avant BenStudio Test v22 : correction dnb du paquet son (SON-DNB-MELODIE réveillé), FABLE-INSTABLES au travail.
 
 > **2026-12-05 20 h 0x** : paquet robot CI 1037 rouge, seul ScenariosVraisEcransTest#theSongIsLeftWhilePlayingForAnotherProjectThenComesBackIntact (même « aucun autre projet visible », shard 1, après ScenariosTest) = l'instable que FABLE-INSTABLES traite. Un seul rejeu des jobs rouges.

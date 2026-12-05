@@ -147,4 +147,28 @@ class L02MixTest {
         assertTrue(layouts.isNotEmpty())
         assertFalse("« Ce qui bouge (12) » is cut", layouts.first().hasVisualOverflow)
     }
+
+    /** DIALOG-85: « Quand je choisis une ambiance sur une piste déjà réglée, l'appli me prévient avant d'écraser ma chaîne. » */
+    @Test
+    fun dialog85_anAmbienceOverAHandSetChainAsksFirst() {
+        val mine = Channel(inserts = listOf(Insert(EffectType.EQ.ordinal, listOf(0.9f, 0.1f, 0.7f))) + List(Mixer.INSERTS - 1) { Insert() })
+        compose.setContent { PocketStudioTheme { Column(Modifier.verticalScroll(rememberScrollState())) { QuickFxPanel(1, mine, actions.quick) } } }
+        compose.waitForIdle()
+        compose.onNodeWithTag("fx_preset_underwater").performClick()
+        compose.waitForIdle()
+        assertTrue("nothing overwritten before the answer", applied.isEmpty())
+        compose.onNodeWithTag("fx_overwrite_ok").performClick()
+        compose.waitForIdle()
+        assertEquals(listOf(1 to "underwater"), applied)
+    }
+
+    /** DIALOG-85, the other way: a track still as it came (or on a ready-made ambience) takes the next one at once. */
+    @Test
+    fun dialog85_anAmbienceOverNothingHandSetIsTakenAtOnce() {
+        compose.setContent { PocketStudioTheme { Column(Modifier.verticalScroll(rememberScrollState())) { QuickFxPanel(1, Channel(), actions.quick) } } }
+        compose.waitForIdle()
+        compose.onNodeWithTag("fx_preset_underwater").performClick()
+        compose.waitForIdle()
+        assertEquals(listOf(1 to "underwater"), applied)
+    }
 }

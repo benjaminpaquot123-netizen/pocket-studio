@@ -122,3 +122,4 @@ Voir `docs/audits/ultra/EN-COURS.md`, même rubrique.
 
 - 2026-12-05 18 h 4x : MOTEUR-V21 entré (CI 1036 verte). En cours : correction dnb du paquet son (CI 1035 rouge), ROBOT-V22. Ensuite : BenStudio Test v22, puis lots TRI-BASE (12 bloquants d'abord).
 - 2026-12-05 20 h 3x : ROBOT-V22 entré (CI 1037 verte au rejeu). Attente : dnb (paquet son), FABLE-INSTABLES. Puis BenStudio Test v22.
+- 2026-12-05 22 h : paquet-instables ENTRÉ (CI 1038 verte) : FABLE-INSTABLES, deux tests qui ratent au hasard « tentés ».

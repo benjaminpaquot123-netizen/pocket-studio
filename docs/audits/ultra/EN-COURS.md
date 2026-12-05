@@ -6,7 +6,7 @@
 
 > **TOUR 10 LANCÉ (2026-12-01 11 h 10)** : plan docs/audits/ultra/PLAN-TOUR-10.md rangé (42a5c00e2), règles du chef collées dans CLAUDE.md. Discussions : L5 banc-CI session_014RxrDJuWTfJ7qUWHb6FZPr (eq/tour-10-l5), L1 son-sortie session_014RxrDNydsaNRiu5YHVqygL (eq/tour-10-l1), testeurs tuto/son/écrans (eq/test-*-10). En vérification : eq/paquet-tuto-2 (CI 663), eq/paquet-kicks-libres ebaaa6291. À garder : session_014RxrDLDG62Zmjyucpqb6xk (kicks, attend « reçu »). File : L2, L3, L4 (dès qu'un testeur finit), A2, L6 (après paquet-tuto), L7 (après P1).
 
-> **2026-12-05 22 h 0x** : FABLE-INSTABLES fini 08b7c0ce (I1 règle Compose v2, I2 faux disque ; « tenté », passages shard arrêtés par Benjamin), coût 35,27 $, archivée. Paquet eq/paquet-instables 7a752eeb8, CI lancée. Suite proposée : migrer les classes v1 + AppHarness vers la règle v2, par lots.
+> **2026-12-05 22 h 0x** : FABLE-INSTABLES fini 08b7c0ce (I1 règle Compose v2, I2 faux disque ; « tenté », passages shard arrêtés par Benjamin), coût 35,27 $, archivée. Paquet eq/paquet-instables 7a752eeb8 ENTRÉ (CI 1038 verte, 2 captures périmées connues). Suite proposée : migrer les classes v1 + AppHarness vers la règle v2, par lots.
 
 > **2026-12-05 17 h 4x** : paquet-v21 ENTRÉ (CI 1034 verte sur 5da57f51e) : ROBOT-V21. 6 captures périmées : celles connues de l'intégration (lot robot sans écran de l'appli).
 
@@ -103,10 +103,10 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-05 · paquet 9 : CI 1037 verte ; juge 166 (avant 166) ; captures 4 périmées
-  - tête : 321f4bd7 · paquet suivant : fermé tant que ce n'est pas vert
+- 2026-12-05 · paquet 9 : CI 1038 verte ; juge 166 (avant 166) ; captures 2 périmées
+  - tête : 7a752eeb · paquet suivant : fermé tant que ce n'est pas vert
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
-  - captures 4 périmées (travail « Build, unit tests, screenshots »)
+  - captures 2 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
 - 17 h 3z : L27 SESSION FINI 55285fcc (6,57 $, archivée) ; tenté CAPTURES-3/4, MODELE-3/4, SESSION-SYNTH-3 partiel ; bloqués MODELE-1/2 et Couplet PartIntents (→ L30), SORTIE-6, AUDIT-1-4, RET-206c, SYNTH-3 AppRoot:3009 (→ L17). Ajouté au paquet lv (8ed3c4e83 = ccr + L21 + L05 + L27, CI en attente d'une place). Ouvert L30 MODELE session_014RxrDNwzephCfK2N8GLnaA (eq/l30-modele, depuis eq/l27-session).
 - 17 h 4x : paquet er CI 946 ROUGE : ScenariosVraisEcransTabletteTest#theSongIsLeftWhilePlayingForAnotherProjectThenComesBackIntact (autre projet absent de « Mes projets ») + 53 captures du guide changées → extrait envoyé à L17 (bâti sur er). Une place de CI libérée → paquet lv lancé.

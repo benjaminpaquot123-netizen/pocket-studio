@@ -51,7 +51,7 @@ internal val STYLE_RECIPES: List<Style> = listOf(
         references = listOf("Nekfeu – On verra (2015)", "IAM – Petit frère (1997)", "Mobb Deep – Shook Ones, Pt. II (1995)", "Nas – N.Y. State of Mind (1994)", "Gang Starr – Mass Appeal (1994)", "Pete Rock & CL Smooth – They Reminisce Over You (T.R.O.Y.) (1992)"),
         kit = mapOf(Role.Kick to "sel_boom_bap", Role.Snare to "sel_boom_bap", Role.Hat to "mpc60"),
         kitSounds = mapOf(Role.Kick to "sel_boom_bap:kick", Role.Snare to "sel_boom_bap:snare"),
-        effects = listOf(StyleFx("pad", preset = "warm_vinyl"), StyleFx("pad", insert = "VINYL"), StyleFx("pad", insert = "PARAM_EQ", params = listOf(0.392f, 0.4167f, 0.2416f, 0.0f)), StyleFx("pad", reverb = 0.15f), StyleFx("lead", reverb = 0.2f, delay = 0.15f)),
+        effects = listOf(StyleFx("pad", preset = "warm_vinyl"), StyleFx("pad", insert = "VINYL", params = listOf(0.4f, 0.0f, 0.0f, 1.0f)), StyleFx("pad", insert = "PARAM_EQ", params = listOf(0.392f, 0.4167f, 0.2416f, 0.0f)), StyleFx("pad", reverb = 0.15f), StyleFx("lead", reverb = 0.2f, delay = 0.15f)),
         mix = StarterWizard.StyleMix(glueBlend = 0.6f, busDrive = 0.35f),
     ),
     Style(

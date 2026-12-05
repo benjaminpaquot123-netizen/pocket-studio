@@ -14,7 +14,7 @@ class V16BenTestTest {
     private val tout = listOf("ouverture", "accueil", "styles", Retest.DERNIERE).map { Etape(it, it, 1_000) { "ok" } }
     private val all = Retest.avecScenarios(tout, Scenarios.liste(Scenarios.COMPLET).map { s -> Etape(s.id, s.label, s.maxMs) { "ok" } })
     private val ids = Retest.proposees(all).map { it.name }
-    private val controles = ScenariosV15.CORRECTIFS + ScenariosV16.CORRECTIFS
+    private val controles = Retest.CONTROLES // v19 checks lead since BENTEST-V19
 
     @Test
     fun eachV16FixHasItsCheckWithAPlainFrenchTitle() {

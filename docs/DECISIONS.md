@@ -1833,3 +1833,4 @@
 - 2026-12-04 : RESTES-A a coûté 10,67 $ (> 9 $) : les lots suivants passent à 6 défauts. REV-169 et REV-34 fermés comme introuvables (cités sans description). Retour arrière : rouvrir si un testeur les retrouve.
 - 2026-12-04 : RESTES-B a coûté 10,86 $ : même constat que RESTES-A, lots de 6 défauts confirmés.
 - 2026-12-05 : correctif chef d'une ligne (coréen, registre 해요체) sur le paquet rc au lieu d'un lot : un mot, test ciblé vert en local, éviter une discussion de plus. Retour arrière : revert de bef8fa080.
+- 2026-12-05 : correctif chef sur le paquet rb (clé de test allemande suivie, ratio de vitesse non vérifié sous ASan, la justesse oui) : deux lignes, plus court qu'un lot. Retour arrière : revert de 76222017e.

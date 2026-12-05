@@ -46,6 +46,21 @@ class OldBlankProjectTest {
         assertTrue("thrown away, not in the trash", catalog.trashed().isEmpty())
     }
 
+    /** FIX-L34: « Un ancien projet vide que j'ai renommé n'est pas remplacé ni effacé. » */
+    @Test
+    fun anOldBlankSongTheUserRenamedIsKept() {
+        val catalog = projectCatalog(app)
+        val id = catalog.create(oldBlank("Ma ballade"))
+        val vm = ProjectsViewModel(app)
+        var untouched: Boolean? = null
+        vm.checkUntouched(id) { untouched = it }
+        waitFor("the check") { untouched != null }
+        assertEquals("a name typed by the user is an edit", false, untouched)
+        vm.delete(catalog.info(id)!!)
+        waitFor("the deletion") { catalog.list().isEmpty() && !vm.state.value.busy }
+        assertEquals("deleted to the trash, where it can come back", 1, catalog.trashed().size)
+    }
+
     @Test
     fun anOldSongSomeoneChangedIsNotThrownAway() {
         val catalog = projectCatalog(app)

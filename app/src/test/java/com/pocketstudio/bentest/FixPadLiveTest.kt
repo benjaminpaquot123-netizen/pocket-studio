@@ -188,6 +188,26 @@ class FixPadLiveTest {
         assertReussi(b.c, "suivant")
     }
 
+    /** Défaut 1, after a success: Pad Live's ← goes home, so the next test (no « studio » first) still finds the studio. */
+    @Test
+    fun aLatePadLiveClosedByTheRobotLeavesTheStudioInFront() {
+        val b = banc(Telephone(), attenteMs = 50)
+        b.tel.padliveDelayMs = 60_000
+        passer(b, "ouvre" to "choix;tap=launch_padlive", "suivant" to "tap=top_projects;vu=project_wizard")
+        assertReussi(b.c, "ouvre")
+        assertReussi(b.c, "suivant")
+        assertTrue("the closing is noted", b.c.lines().any { it.kind == Carnet.NOTE && it.text.contains("resté ouvert") })
+    }
+
+    /** Défaut 4, once: the reset is not done again before every test while the same target keeps missing. */
+    @Test
+    fun aCascadeResetsOnlyOnce() {
+        val b = banc(Telephone(), attenteMs = 50)
+        val rate = "vu=nowhere"
+        passer(b, "a" to rate, "b" to rate, "c" to rate, "d" to rate, "e" to rate)
+        assertEquals(1, b.c.lines().count { it.kind == Carnet.NOTE && it.text.startsWith("remise à zéro") })
+    }
+
     /** Défaut 4: the same target missing three tests in a row starts everything again (back to the studio). */
     @Test
     fun aCascadeOfTheSameMissingTargetResetsTheApp() {

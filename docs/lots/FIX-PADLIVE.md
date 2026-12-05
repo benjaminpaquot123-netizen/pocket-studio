@@ -33,3 +33,12 @@ studio lus « sous » le Pad Live.
 - `FixPadLiveTest` (faux téléphone : Pad Live en retard, studio lu dessous) : rouge avant, vert après.
 - `InAppDriverTest.theStudioUnderPadLiveIsNotReadAsOnScreen` (Robolectric) : rouge avant, vert après.
 - Non joué sur appareil.
+
+## Relecture neuve
+
+- Après un Pad Live refermé par le robot (même après un succès), on revient au studio : sa flèche mène à l'accueil.
+- Une seule remise à zéro par cascade ; les cibles se lisent seulement dans les messages d'échec connus.
+- Tests ajoutés : `aLatePadLiveClosedByTheRobotLeavesTheStudioInFront`, `aCascadeResetsOnlyOnce`.
+- Reste (non bloquant) : le faux téléphone ne passe pas par le filtre d'`InAppDriver` (couvert à part par
+  `InAppDriverTest`).
+- Non joué sur appareil.

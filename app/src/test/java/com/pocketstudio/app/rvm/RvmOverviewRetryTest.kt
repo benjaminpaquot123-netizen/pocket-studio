@@ -26,7 +26,9 @@ import java.time.Duration
 
 /**
  * REV-224: « Après un échec des pics, l'aperçu revient au prochain essai, il ne reste pas vide pour toujours. »
- * The first waveform read fails (a read gone wrong); the next touch on the remix brings the waveforms.
+ * The waveform reads fail (reads gone wrong); once they work again, the next touch on the remix brings
+ * the waveforms. The reads fail for as long as the test says, not once: loading a song asks for its
+ * waveforms twice, and a single failure was used up by the first ask whenever it ended before the second.
  */
 @RunWith(RobolectricTestRunner::class)
 class RvmOverviewRetryTest {
@@ -35,7 +37,7 @@ class RvmOverviewRetryTest {
 
     private class Sink : CommandSink {
         private var next = 100L
-        @Volatile var peaksFailures = 1
+        @Volatile var peaksFail = true
         @Volatile var peaksCalls = 0
         /**
          * Replay of the CI red (run 1005): true makes the failed read end before the load asks for
@@ -72,10 +74,7 @@ class RvmOverviewRetryTest {
         override fun stemsExtract(handle: Long, stem: Int, start: Long, count: Long): FloatArray = FloatArray(0)
         @Synchronized override fun stemsPeaks(handle: Long, stem: Int, buckets: Int): FloatArray {
             peaksCalls++
-            if (peaksFailures > 0) {
-                peaksFailures--
-                error("read failed")
-            }
+            if (peaksFail) error("read failed")
             return FloatArray(buckets) { 0.5f }
         }
         override fun stemsStretched(handle: Long, ratio: Double): Long = 9_000L
@@ -120,10 +119,11 @@ class RvmOverviewRetryTest {
         vm.useSong(stemSet())
         waitUntil("the stems never loaded") { !vm.remixLoading.value && sink.peaksCalls > 0 }
         repeat(10) { idle() }
-        assertNull("the first read failed: no waveform yet", vm.stemOverview.value)
-        // The next try: any touch on the remix (here a stem's volume).
+        assertNull("the reads failed: no waveform yet", vm.stemOverview.value)
+        // Reading works again. The next try: any touch on the remix (here a stem's volume).
+        sink.peaksFail = false
         vm.setStemVolume(0, 0.8f)
-        waitUntil("the waveforms never came after one failed read") { vm.stemOverview.value != null }
+        waitUntil("the waveforms never came after the failed reads") { vm.stemOverview.value != null }
         assertNotNull(vm.stemOverview.value)
     }
 

@@ -335,6 +335,9 @@ internal val FADER_GRAB = 32.dp
 internal val CAP_GRAB_Y = 20.dp
 internal val CAP_GRAB_X = 21.dp
 
+/** CMA-51: a finger that takes this long to leave its touch slop on a fader's column, off its cap, moves the fader. */
+internal const val SLOW_GRAB_MS = 60L
+
 /**
  * A fader's slide (F024, option A): only a finger landing on the cap (within [CAP_GRAB_Y] of it, at [capY], in pixels
  * from the top; and within [CAP_GRAB_X] of [capX] when given, from the fader's width) takes it; elsewhere nothing is
@@ -347,9 +350,14 @@ internal fun Modifier.capDrag(
     pointerInput(Unit) {
         awaitEachGesture {
             val down = awaitFirstDown()
-            if (kotlin.math.abs(down.position.y - capY()) > CAP_GRAB_Y.toPx()) return@awaitEachGesture
+            val onCap = kotlin.math.abs(down.position.y - capY()) <= CAP_GRAB_Y.toPx()
             if (capX != null && kotlin.math.abs(down.position.x - capX(size.width.toFloat())) > CAP_GRAB_X.toPx()) return@awaitEachGesture
-            val first = awaitVerticalTouchSlopOrCancellation(down.id) { c, _ -> c.consume() } ?: return@awaitEachGesture
+            if (!onCap && capX == null) return@awaitEachGesture
+            // CMA-51: on the cap's own column but off the cap, a slow, deliberate slide still takes the fader (from where
+            // it is, no jump); a quick flick (S-G4) leaves the change to the page, which scrolls.
+            val first = awaitVerticalTouchSlopOrCancellation(down.id) { c, _ ->
+                if (onCap || c.uptimeMillis - down.uptimeMillis >= SLOW_GRAB_MS) c.consume()
+            } ?: return@awaitEachGesture
             val from = start()
             move(from, first.position.y - down.position.y)
             verticalDrag(first.id) { c ->

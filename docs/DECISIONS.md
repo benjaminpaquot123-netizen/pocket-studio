@@ -1854,3 +1854,4 @@
 - 2026-12-05 · Message de méthode envoyé à FABLE-PADS-V20 (pas de vérifications en double, une relecture à la fin), entorse à « aucun complément par message » : consigne de Benjamin (« de pas faire 36 contre-chèques ») qui retire du travail sans ajouter de défaut ; retour arrière : aucun.
 - 2026-12-05 · FABLE-PADS-V20 a coûté 50,11 $ (> 2 $) : prix d'un lot Fable annoncé à Benjamin (~49 $), qu'il a accepté ; pas de changement de taille de lot. Retour arrière : aucun.
 - 2026-12-05 · Lot ROBOT-V21 ouvert en Opus à 8 défauts (≥ 6) sur le premier rapport v20 ; les « vrais bugs » N29/P-g12 sont d'abord vérifiés dans le code avant d'être comptés. Retour arrière : aucun.
+- 2026-12-05 · ROBOT-V21 a coûté 11,40 $ (> 2 $, Opus, 8 défauts) : dans la moyenne des lots robot récents ; pas de changement de taille de lot. Retour arrière : aucun.

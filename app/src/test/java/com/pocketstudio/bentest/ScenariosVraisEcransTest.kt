@@ -111,6 +111,7 @@ open class ScenariosVraisEcransTest {
                 compose.onAllNodes(androidx.compose.ui.test.isRoot(), useUnmergedTree = true).fetchSemanticsNodes().forEach { sb.append("\n root ").append(it.boundsInRoot); walk(it) }
                 runCatching { // DIAG-TEMP
                     val m = androidx.lifecycle.ViewModelProvider(compose.activity)[com.pocketstudio.app.projects.ProjectsViewModel::class.java]
+                    sb.append("\n  subs=").append((m.javaClass.getDeclaredField("_state").apply { isAccessible = true }.get(m) as kotlinx.coroutines.flow.MutableStateFlow<*>).subscriptionCount.value).append(" life=").append(compose.activity.lifecycle.currentState)
                     sb.append("\n  t=").append(System.currentTimeMillis() % 1_000_000).append(" model=").append(m.state.value.projects.map { it.id }).append(" loading=").append(m.state.value.loading).append(" busy=").append(m.state.value.busy)
                 }.onFailure { sb.append("\n  modelErr=").append(it) }
                 val dir = File(h.app.filesDir, "projects")
@@ -150,6 +151,18 @@ open class ScenariosVraisEcransTest {
                     s2.append(" afterSendApply=").append(d.tags(pattern))
                     runCatching { compose.mainClock.advanceTimeByFrame() }; runCatching { compose.waitForIdle() }
                     s2.append(" afterFrame=").append(d.tags(pattern))
+                    runCatching {
+                        val m = androidx.lifecycle.ViewModelProvider(compose.activity)[com.pocketstudio.app.projects.ProjectsViewModel::class.java]
+                        val f = m.javaClass.getDeclaredField("_state").apply { isAccessible = true }.get(m) as kotlinx.coroutines.flow.MutableStateFlow<*>
+                        s2.append(" subs=").append(f.subscriptionCount.value).append(" life=").append(compose.activity.lifecycle.currentState)
+                        compose.activity.window.decorView.let { v -> fun inv(x: android.view.View) { x.requestLayout(); x.invalidate(); (x as? android.view.ViewGroup)?.let { g -> for (i in 0 until g.childCount) inv(g.getChildAt(i)) } }; inv(v) }
+                        d.idle(300)
+                        s2.append(" afterRelayout=").append(d.tags(pattern).size)
+                        m.listNotReadYetForTest(); d.idle(1000)
+                        s2.append(" afterEmpty=").append(d.tags(pattern)).append(" loadingShown=").append(d.count("projects_loading", false)).append(" model=").append(m.state.value.projects.map { it.id })
+                        m.refresh(); d.idle(2000)
+                        s2.append(" afterRefresh=").append(d.tags(pattern)).append(" subs=").append(f.subscriptionCount.value)
+                    }.onFailure { s2.append(" err=").append(it) }
                     println(s2)
                 }
             }

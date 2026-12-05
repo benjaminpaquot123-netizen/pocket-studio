@@ -1838,3 +1838,4 @@
 - 2026-12-05 : coût de T14-TUTO-4 17,69 $ (tuto, balayage complet et selftest à chaque tour) : au-dessus de 2 $ ; les lots tuto suivants passent à 4 défauts et le balayage complet ne se joue qu'une fois, en fin de lot. Retour arrière : 6 défauts si le coût retombe sous 5 $. Ajout de 3 KNOWN_SKIPS par le chef (petit correctif, 0fcb3647e).
 - 2026-12-05 : RESTES-D 7,14 $ (au-dessus de 2 $) : surtout des vérifications « déjà fait » ; règle déjà prise (lots tuto à 4 défauts, un balayage en fin de lot). Désormais le chef vérifie dans docs/lots qu'un défaut n'est pas déjà fait avant de le mettre dans une fiche.
 - 2026-12-05 : coût de REV-128 5,51 $ (moteur léger des aperçus, au-dessus de 2 $) : lot moteur unique, pas de changement de taille pour les lots moteur. Retour arrière : aucun.
+- 2026-12-05 : coût de FIX-T144 6,74 $ (fusion RESTES-D + 2 rouges tuto, balayage) : au-dessus de 2 $ ; règle des lots tuto à 4 défauts maintenue. Retour arrière : aucun.

@@ -191,6 +191,7 @@ internal fun Console(
             StripSheet(
                 st, c, actions, moves[ch] ?: 0, close = { sheetFor = null },
                 openMoves = { sheetFor = null; openMoves(ch) }, openCurves = { sheetFor = null; openCurves(ch) },
+                openPads = { sheetFor = null; padsOpen = true },
             )
         }
     }
@@ -378,6 +379,7 @@ internal fun Modifier.capDrag(
 @Composable
 private fun StripSheet(
     info: StripInfo, c: Channel, actions: MixerActions, moves: Int, close: () -> Unit, openMoves: () -> Unit, openCurves: () -> Unit,
+    openPads: () -> Unit = {},
 ) {
     val name = com.pocketstudio.model.DefaultNames.shown(info.name)
     val index = info.ch
@@ -428,6 +430,13 @@ private fun StripSheet(
                 OutlinedButton(onClick = openCurves, modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("strip_curves_$index")) {
                     Icon(Icons.AutoMirrored.Filled.ShowChart, contentDescription = null, modifier = Modifier.size(18.dp))
                     Text(" " + tr("Courbes"), maxLines = 1)
+                }
+            }
+            // L02 (CMA-72): the drums' sheet leads to each pad's own strip (« Caisse », « Clap ») and its reverb send.
+            if (index == 0) {
+                OutlinedButton(onClick = openPads, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("strip_pads_$index")) {
+                    Icon(Icons.Filled.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Text(" " + tr("  Effets du pad").trim(), maxLines = 2)
                 }
             }
             Text(tr("Effets"), style = MaterialTheme.typography.titleSmall, modifier = Modifier.testTag("effects_$index"))

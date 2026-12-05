@@ -47,3 +47,11 @@ tout le morceau. Le moteur n'est pas en cause (l'effet fait ce qu'on lui demande
 - Écoute en direct (90 s) : 0 alerte, gain +0,0..+3,6 dB, niveau −18,8..−11,9 dBFS (identique à avant).
 - `./scripts/host-tests.sh` : vert (un premier passage rouge sur le banc CPU `m17_worst_case_live_cpu_bench`
   pendant que la machine était chargée par le banc d'écoute ; vert au second passage, moteur non touché).
+
+## Relecture neuve
+
+Sous-agent neuf, sur `7a769a33..fd7c9739` : OK, rien de grave. Vinyle à Craquements 0 et Âge 0 :
+aucun bruit ajouté (pas de terme résiduel ni de plancher, `Effects.cpp` Vinyl) ; paramètres passés dans
+l'ordre, sans mise à l'échelle (`StarterWizard.kt`) ; seul le bloc `boom_bap` change ; le test aurait
+échoué sur l'ancienne recette. Hors lot, signalé : le Lo-fi garde son vinyle par défaut (craquements et
+souffle), à voir si Benjamin s'en plaint.

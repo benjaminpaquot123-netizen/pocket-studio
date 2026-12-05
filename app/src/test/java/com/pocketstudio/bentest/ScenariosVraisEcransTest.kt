@@ -97,75 +97,9 @@ open class ScenariosVraisEcransTest {
          * « Mes projets » rows once its list is read: while « Chargement de la liste… » shows, the list has no row
          * yet (the read runs off the main thread). Waited for on that sign, bounded, never on a fixed delay.
          */
-        var diagMiss = 0 // DIAG-TEMP
         override fun tags(pattern: Regex): List<String> {
             val end = System.currentTimeMillis() + 20_000
             while (d.count("projects_loading", false) > 0 && System.currentTimeMillis() < end) d.idle(50)
-            if (pattern.pattern.startsWith("project_")) { // DIAG-TEMP
-                val sb = StringBuilder("DIAG ")
-                fun walk(n: androidx.compose.ui.semantics.SemanticsNode) {
-                    val t: String? = n.config.let { c -> if (c.contains(androidx.compose.ui.semantics.SemanticsProperties.TestTag)) c[androidx.compose.ui.semantics.SemanticsProperties.TestTag] else null }
-                    if (t != null && t.startsWith("project")) sb.append("\n  ").append(t).append(' ').append(n.boundsInRoot)
-                    n.children.forEach(::walk)
-                }
-                compose.onAllNodes(androidx.compose.ui.test.isRoot(), useUnmergedTree = true).fetchSemanticsNodes().forEach { sb.append("\n root ").append(it.boundsInRoot); walk(it) }
-                runCatching { // DIAG-TEMP
-                    val m = androidx.lifecycle.ViewModelProvider(compose.activity)[com.pocketstudio.app.projects.ProjectsViewModel::class.java]
-                    sb.append("\n  subs=").append((m.javaClass.getDeclaredField("_state").apply { isAccessible = true }.get(m) as kotlinx.coroutines.flow.MutableStateFlow<*>).subscriptionCount.value).append(" life=").append(compose.activity.lifecycle.currentState)
-                    sb.append("\n  t=").append(System.currentTimeMillis() % 1_000_000).append(" model=").append(m.state.value.projects.map { it.id }).append(" loading=").append(m.state.value.loading).append(" busy=").append(m.state.value.busy)
-                }.onFailure { sb.append("\n  modelErr=").append(it) }
-                val dir = File(h.app.filesDir, "projects")
-                dir.walkTopDown().filter { it.isFile }.forEach { sb.append("\n  file ").append(it.relativeTo(dir)).append(' ').append(it.lastModified()) }
-                val cfg = h.app.resources.configuration
-                sb.append("\n  cfg h=").append(cfg.screenHeightDp).append(" w=").append(cfg.screenWidthDp).append(" font=").append(cfg.fontScale).append(" dpi=").append(cfg.densityDpi)
-                    .append(" lang=").append(com.pocketstudio.model.i18n.I18n.lang).append(" everyday=").append(com.pocketstudio.model.i18n.I18n.everyday)
-                for (tag in listOf("project_wizard", "project_new")) compose.onAllNodes(androidx.compose.ui.test.hasAnyAncestor(androidx.compose.ui.test.hasTestTag(tag)) or androidx.compose.ui.test.hasTestTag(tag), useUnmergedTree = true).fetchSemanticsNodes().forEach { n ->
-                    val out = ArrayList<androidx.compose.ui.text.TextLayoutResult>()
-                    n.config.let { c -> if (c.contains(androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult)) c[androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult].action?.invoke(out) }
-                    out.forEach { sb.append("\n  text ").append(tag).append(' ').append(it.layoutInput.text).append(" size=").append(it.size).append(" overflow=").append(it.hasVisualOverflow).append(" density=").append(it.layoutInput.density.density) }
-                }
-                println(sb)
-                if (d.tags(pattern).none { it == "project_autre_robot" } && File(dir, "autre_robot/project.json").exists() && ++diagMiss == 8) { // DIAG-TEMP
-                    val s2 = StringBuilder("DIAG2")
-                    runCatching {
-                        val dispatcher = Class.forName("androidx.compose.ui.platform.AndroidUiDispatcher")
-                        val lazy = dispatcher.getDeclaredField("Main\$delegate").apply { isAccessible = true }.get(null) as Lazy<*>
-                        s2.append(" dispInit=").append(lazy.isInitialized())
-                        val main = (lazy.value as kotlin.coroutines.CoroutineContext)[kotlin.coroutines.ContinuationInterceptor]!!
-                        for (f in listOf("scheduledTrampolineDispatch", "scheduledFrameDispatch", "toRunTrampolined", "toRunOnFrame")) s2.append(' ').append(f).append('=').append(dispatcher.getDeclaredField(f).apply { isAccessible = true }.get(main).let { if (it is Collection<*>) it.size else it })
-                    }.onFailure { s2.append(" dispErr=").append(it) }
-                    runCatching {
-                        val g = Class.forName("androidx.compose.ui.platform.GlobalSnapshotManager")
-                        for (f in g.declaredFields) { f.isAccessible = true; s2.append(" gsm.").append(f.name).append('=').append(runCatching { f.get(null) }.getOrElse { runCatching { f.get(g.getDeclaredField("INSTANCE").get(null)) }.getOrNull() }) }
-                    }.onFailure { s2.append(" gsmErr=").append(it) }
-                    s2.append(" pending=").append(androidx.compose.runtime.snapshots.Snapshot.current.hasPendingChanges())
-                    val sl = org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper())
-                    s2.append(" looperIdle=").append(sl.isIdle).append(" next=").append(sl.nextScheduledTaskTime).append(" clock=").append(android.os.SystemClock.uptimeMillis())
-                    s2.append(" autoAdvance=").append(compose.mainClock.autoAdvance)
-                    s2.append(" waitForIdle=").append(runCatching { compose.waitForIdle() }.exceptionOrNull()?.toString()?.take(300))
-                    s2.append(" afterIdle=").append(d.tags(pattern))
-                    sl.idle()
-                    s2.append(" afterLooperIdle=").append(d.tags(pattern))
-                    androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications()
-                    runCatching { compose.waitForIdle() }
-                    s2.append(" afterSendApply=").append(d.tags(pattern))
-                    runCatching { compose.mainClock.advanceTimeByFrame() }; runCatching { compose.waitForIdle() }
-                    s2.append(" afterFrame=").append(d.tags(pattern))
-                    runCatching {
-                        val m = androidx.lifecycle.ViewModelProvider(compose.activity)[com.pocketstudio.app.projects.ProjectsViewModel::class.java]
-                        val f = m.javaClass.getDeclaredField("_state").apply { isAccessible = true }.get(m) as kotlinx.coroutines.flow.MutableStateFlow<*>
-                        s2.append(" subs=").append(f.subscriptionCount.value).append(" life=").append(compose.activity.lifecycle.currentState)
-                        compose.activity.window.decorView.let { v -> fun inv(x: android.view.View) { x.requestLayout(); x.invalidate(); (x as? android.view.ViewGroup)?.let { g -> for (i in 0 until g.childCount) inv(g.getChildAt(i)) } }; inv(v) }
-                        d.idle(300)
-                        s2.append(" afterRelayout=").append(d.tags(pattern).size)
-                        m.listNotReadYetForTest(); d.idle(1000)
-                        s2.append(" afterEmpty=").append(d.tags(pattern)).append(" loadingShown=").append(d.count("projects_loading", false)).append(" model=").append(m.state.value.projects.map { it.id })
-                        m.refresh(); d.idle(2000)
-                        s2.append(" afterRefresh=").append(d.tags(pattern)).append(" subs=").append(f.subscriptionCount.value)
-                    }.onFailure { s2.append(" err=").append(it) }
-                    println(s2)
-                }
-            }
             return d.tags(pattern)
         }
 
@@ -337,6 +271,82 @@ open class ScenariosVraisEcransTest {
         val projects = androidx.lifecycle.ViewModelProvider(compose.activity, factory)[com.pocketstudio.app.projects.ProjectsViewModel::class.java]
         projects.beforeOperationForTest = { kotlinx.coroutines.delay(1_500) }
         val text = jouer(v, "quitter_en_jouant", courtMs = 500)
+        assertTrue(text, text.contains("rouvert") && !text.startsWith("non mesuré"))
+        assertTrue(v.touched.toString(), "project_autre_robot" in v.touched && "project_${first.id}" in v.touched)
+    }
+
+    /**
+     * FABLE-INSTABLES (CI 1035, 1037: « aucun autre projet visible dans « Mes projets » », one run in a few on a busy
+     * machine). The list is read off the main thread; under this rule's test dispatcher the screen's state was written
+     * from that reading thread. When that write landed while the main thread drew « Mes projets » for the first time
+     * (its window composed, its list not read yet), Compose dropped the change (nobody read that state yet) and the
+     * window kept the old list for good. Replayed here to the instruction: the read is held until the window is being
+     * drawn, then let go while the main thread stands still until that read has ended.
+     */
+    @OptIn(androidx.compose.runtime.InternalComposeTracingApi::class)
+    @Test
+    fun theOtherProjectIsFoundWhenTheListLandsWhileItsWindowIsFirstDrawn() {
+        h.start()
+        val base = ComposeRuleDriver(compose)
+        val opening = java.util.concurrent.atomic.AtomicBoolean(false)
+        val v = Vrai(object : JourneyDriver by base {
+            override fun click(tag: String) {
+                if (tag == "top_projects") opening.set(true)
+                base.click(tag)
+            }
+        })
+        val first = v.projet()
+        ProjectOpening.projectStore(h.app).save("autre_robot", h.vm.project.value.copy(name = "Autre"))
+        val factory = object : androidx.lifecycle.ViewModelProvider.Factory {
+            @Suppress("UNCHECKED_CAST")
+            override fun <T : androidx.lifecycle.ViewModel> create(modelClass: Class<T>): T = modelClass.getConstructor(android.app.Application::class.java).newInstance(h.app)
+        }
+        val projects = androidx.lifecycle.ViewModelProvider(compose.activity, factory)[com.pocketstudio.app.projects.ProjectsViewModel::class.java]
+        // The read asked by « Mes projets » when it opens waits here (the reads asked before pass).
+        val held = java.util.concurrent.CountDownLatch(1)
+        val go = kotlinx.coroutines.CompletableDeferred<Unit>()
+        projects.beforeOperationForTest = {
+            if (opening.get()) {
+                held.countDown()
+                go.await()
+            }
+        }
+        // Which thread tells Compose that the screen's state holds both projects (the report's proof).
+        val teller = java.util.concurrent.atomic.AtomicReference<String?>(null)
+        val watch = androidx.compose.runtime.snapshots.Snapshot.registerApplyObserver { changed, _ ->
+            if (!go.isCompleted) return@registerApplyObserver
+            val both = changed.any { state ->
+                val ui = androidx.compose.runtime.snapshots.Snapshot.global { (state as? androidx.compose.runtime.State<*>)?.value }
+                (ui as? com.pocketstudio.app.projects.ProjectsUi)?.projects?.size == 2
+            }
+            if (both) teller.compareAndSet(null, Thread.currentThread().name)
+        }
+        val drawn = java.util.concurrent.atomic.AtomicBoolean(false)
+        val main = Thread.currentThread()
+        val reading = "(list being read)"
+        androidx.compose.runtime.Composer.setTracer(object : androidx.compose.runtime.CompositionTracer {
+            override fun isTraceInProgress() = opening.get() && !drawn.get()
+            override fun traceEventEnd() = Unit
+            override fun traceEventStart(key: Int, dirty1: Int, dirty2: Int, info: String) {
+                // The window of « Mes projets » starts its first composition: ProjectsScreen, further down, has not read the list.
+                if (Thread.currentThread() !== main || !info.startsWith("com.pocketstudio.ui.RescaledWindow") || !drawn.compareAndSet(false, true)) return
+                if (!held.await(10, java.util.concurrent.TimeUnit.SECONDS)) return
+                // The read ends by writing the next name (ProjectsViewModel.refreshNow, after the list): waited for, no delay.
+                com.pocketstudio.app.projects.NewProjectName.suggested = reading
+                go.complete(Unit)
+                val end = System.currentTimeMillis() + 10_000
+                while (com.pocketstudio.app.projects.NewProjectName.suggested == reading && System.currentTimeMillis() < end) Thread.sleep(1)
+            }
+        })
+        val text = try {
+            jouer(v, "quitter_en_jouant", courtMs = 500)
+        } finally {
+            androidx.compose.runtime.Composer.setTracer(null)
+            watch.dispose()
+            go.complete(Unit)
+            println("FABLE-INSTABLES replay: window drawn while the list was held = ${drawn.get()}, list told to Compose from thread = ${teller.get()} (test thread = ${main.name})")
+        }
+        assertTrue("« Mes projets » was not drawn while its list was held: the replay replayed nothing", drawn.get() && held.count == 0L)
         assertTrue(text, text.contains("rouvert") && !text.startsWith("non mesuré"))
         assertTrue(v.touched.toString(), "project_autre_robot" in v.touched && "project_${first.id}" in v.touched)
     }

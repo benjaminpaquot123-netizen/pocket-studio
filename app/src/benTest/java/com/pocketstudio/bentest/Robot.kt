@@ -147,7 +147,9 @@ object Robot {
         val all = when (passage) {
             // The checklist and a retest offer every scenario too.
             TOUT -> ToutTester(j, NativeSonde, NoAppli, carnet(context), captures(context)).etapes().let { tout ->
-                if (!retest || retest(context) != null) Retest.avecScenarios(tout, Scenarios(j, NativeSonde, NoAppli, carnet(context), captures(context), paquet = Scenarios.COMPLET).etapes()) else tout
+                // Lot BENTEST-V19: the v19 checks are « Tout tester »'s first steps.
+                val v19 = Retest.v19EnTete(tout, Scenarios(j, NativeSonde, NoAppli, carnet(context), captures(context), paquet = Scenarios.TOUS).etapes())
+                if (!retest || retest(context) != null) Retest.avecScenarios(v19, Scenarios(j, NativeSonde, NoAppli, carnet(context), captures(context), paquet = Scenarios.COMPLET).etapes()) else v19
             }
             OREILLE -> QuestionsOreille(Pose(EssaiEclair(j, NativeSonde, NoAppli, carnet(context), captures(context)), j), NativeSonde, NoAppli, carnet(context), captures(context)).etapes()
             MICRO -> EcouteMicro(Pose(EssaiEclair(j, NativeSonde, NoAppli, carnet(context), captures(context)), j), MicroReel(context), HautParleurReel(context), carnet(context), sons(context)).etapes()
@@ -246,9 +248,10 @@ object Robot {
             val shots = captures(app).apply { mkdirs() }
             val all = when (which) {
                 TOUT -> ToutTester(Journey(driver), NativeSonde, appli, c, shots, ecran = driver::ecran).etapes().let { tout ->
-                    // A retest may have chosen scenarios: they run in the same list.
-                    if (retest(app) == null) tout
-                    else Retest.avecScenarios(tout, Scenarios(Journey(driver), NativeSonde, appli, c, shots, ecran = driver::ecran, saisir = driver::saisir, regler = driver::regler, paquet = Scenarios.TOUS, enHaut = driver::enHaut, texte = driver::texte, taillePolice = driver::taillePolice).etapes())
+                    // The v19 checks run first (lot BENTEST-V19); a retest may have chosen scenarios: they run in the same list.
+                    val scen = Scenarios(Journey(driver), NativeSonde, appli, c, shots, ecran = driver::ecran, saisir = driver::saisir, regler = driver::regler, paquet = Scenarios.TOUS, enHaut = driver::enHaut, texte = driver::texte, taillePolice = driver::taillePolice).etapes()
+                    val v19 = Retest.v19EnTete(tout, scen)
+                    if (retest(app) == null) v19 else Retest.avecScenarios(v19, scen)
                 }
                 OREILLE -> {
                     val essai = EssaiEclair(Journey(driver), NativeSonde, appli, c, shots, ecran = driver::ecran)

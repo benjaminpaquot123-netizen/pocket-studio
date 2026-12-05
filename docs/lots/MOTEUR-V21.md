@@ -14,3 +14,4 @@ Fichier du cœur hors liste touché pour E3 : `engine/src/main/cpp/core/Engine.c
 Risques restants :
 - Réglages de mixage : 1024 par callback coûtent environ 0,7 ms sur l'hôte (`Mixer::updateTargets`) et `engine_tests` impose ces 1024 ; les plafonner demande un autre lot (`Mixer.cpp`, `engine_tests.cpp`).
 - Relecture (mineur) : le test de latence garde maintenant le tampon appris (corrigé, 8353d54f) ; loadburst prend le meilleur de trois passages en direct.
+- Banc « après » (`cpu-bench.sh`, 90 s, un passage, modèle téléphone ×3) : 37/37 styles sans alerte au banc d'écoute en direct ; plus aucun pire bloc vers 1 s. Les pics restants tombent au milieu des morceaux, à des moments qui changent d'un passage à l'autre (bruit de la machine partagée : deep house 177 % avant, 185 % après, à 33 s puis 15 s) ; à mesurer sur le téléphone au prochain BenStudio Test.

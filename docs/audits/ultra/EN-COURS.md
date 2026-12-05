@@ -158,3 +158,4 @@
 - 2 h 5c : paquet rb entré (CI 1006 verte, sans fichier commun avec rc).
 - 2 h 5d : CI 1005 (l35) verte au rejeu (RvmOverviewRetryTest instable, à surveiller), mais RhythmViewModel.kt et TimelineScreen.kt touchés aussi par rc/rb : l35 refait sur l'intégration (12f715437, fusion sans conflit), CI relancée.
 - 2 h 5e : CI 1007 (l34) verte, mais chevauche rb (RhythmViewModel.kt, i18n en) : l34 refait sur l'intégration (2387e471b ; conflit restes.json réglé en gardant « song » de L34 et les clés neuves de rb), CI relancée.
+- 2 h 5f : T14-TUTO-4 fini fe6c0cb6 (6 défauts + 1 grave du balayage ; selftest 382/0 ; balayage 0 bloqué), 17,69 $, archivée. Paquet t144 = t14-tuto-4 + paquet-t14c + intégration + KNOWN_SKIPS des 3 sièges T14Tuto4 (chef) : 0fcb3647e, CI lancée. Graves connus d'avant : vélocité non vérifiée (afro_house, disco, liquid_dnb).

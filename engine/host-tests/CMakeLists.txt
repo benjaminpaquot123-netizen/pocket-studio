@@ -59,3 +59,13 @@ target_compile_definitions(analysis_reference PRIVATE
 add_executable(thread_tests thread_tests.cpp)
 target_link_libraries(thread_tests PRIVATE ps_core)
 target_compile_options(thread_tests PRIVATE -Wall -Wextra -Werror)
+
+# MOTEUR-V21 (docs/lots/MOTEUR-V21.md): one small test program per defect, run right after it is
+# built, so that scripts/host-tests.sh (which builds everything) fails when one of them fails.
+foreach(v21 moteur_v21_freqshift)
+    add_executable(${v21} ${v21}.cpp)
+    target_link_libraries(${v21} PRIVATE ps_core)
+    target_compile_options(${v21} PRIVATE -Wall -Wextra -Werror -O2)
+    add_test(NAME ${v21} COMMAND ${v21})
+    add_custom_command(TARGET ${v21} POST_BUILD COMMAND ${v21} VERBATIM)
+endforeach()

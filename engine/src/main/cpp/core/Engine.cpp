@@ -1702,9 +1702,13 @@ void Engine::process(const float* input, int numInputFrames, int inputChannels,
         const bool heavy = command.type == CommandType::SetInsertType || command.type == CommandType::ClearInserts;
         budget -= heavy ? kHeavyCommand : 1;
         applyCommand(command);
-        // A clock read every 16 light commands: about 25 ns, no lock. Heavy commands (effect
-        // switches) are already held back by their weight in the budget.
-        if (commandBudget_ > 0 && !staging_ && !heavy && (++applied & 15) == 0 &&
+        // The clock (about 25 ns, no lock) is read after the commands a song load is made of, as
+        // measured: the transport and track switches (tens of us each on the phone) after each one,
+        // steps and synth settings every 16. Effect switches are held back by their weight in the
+        // budget; mixer settings keep the plain budget (engine_tests command_budget_per_callback).
+        const bool slow = command.type == CommandType::SetTransport || command.type == CommandType::SetTrackOn;
+        const bool many = command.type == CommandType::SetDrumHit || command.type == CommandType::SynthParam;
+        if (commandBudget_ > 0 && !staging_ && (slow || (many && (++applied & 15) == 0)) &&
             std::chrono::steady_clock::now() >= commandsUntil)
             break;
     }

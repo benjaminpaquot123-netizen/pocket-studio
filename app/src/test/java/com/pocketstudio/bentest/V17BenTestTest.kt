@@ -134,7 +134,7 @@ class V17EcranTest {
         (1..83).forEach { carnet.add(Carnet.DEBUT, "t$it"); carnet.add(Carnet.REUSSI, "t$it") }
         carnet.add(Carnet.DEBUT, "t84")
         val point = Progression.de(Carnet(File(tmp.root, "carnet.tsv")).lines(), steps)
-        assertEquals("partiel : 83 sur 240", point.partiel())
+        assertEquals("partiel : 83 joués sur 240", point.partiel())
         compose.setContent { BenTestScreen(Robot.Etat(interrompu = point.label, joues = point.joues, passage = Robot.TOUT), emptyList(), BenTestActions()) }
         compose.onNodeWithTag("bentest_joues").assertTextEquals("83 tests déjà joués")
         compose.onNodeWithTag("bentest_reprendre").assertExists()

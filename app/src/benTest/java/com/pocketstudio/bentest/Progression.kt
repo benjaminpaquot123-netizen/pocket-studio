@@ -26,8 +26,11 @@ object Progression {
         /** The home's line: « 12 déjà faits, 3 à rejouer ». */
         fun accueil(): String = "$joues déjà fait" + (if (joues > 1) "s" else "") + ", $aRejouer à rejouer"
 
-        /** « partiel : 83 sur 240 » for a report sent before the run's end, null once it is over. */
-        fun partiel(): String? = if (fini) null else "partiel : $joues sur $total"
+        /**
+         * « partiel : 83 joués sur 240 » for a report sent before the run's end, null once it is over. v21 (D7): every
+         * test ended counts, the robot's misses to play again included, as « En bref » and the verdict count them.
+         */
+        fun partiel(): String? = if (fini) null else "partiel : ${joues + aRejouer} joué" + (if (joues + aRejouer > 1) "s" else "") + " sur $total"
     }
 
     private val FINS = setOf(Carnet.REUSSI, Carnet.ECHEC, Carnet.PLANTAGE)

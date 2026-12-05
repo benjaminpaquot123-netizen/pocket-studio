@@ -35,7 +35,9 @@ class RapportEnBrefTest {
             listOf(
                 "9 tests prévus, 7 joués, 2 pas encore joués.",
                 "2 verts (dont 1 à surveiller, feu orange).",
-                "2 vrais bugs de l'appli : Test bug, Test plante.",
+                // v21: a red seen once is to confirm; the crash stays a real bug.
+                "1 vrai bug de l'appli : Test plante.",
+                "1 rouge à confirmer (raté une seule fois, peut-être pas l'appli) : Test bug.",
                 "3 mis de côté, ce n'est pas l'appli : 1 raté à cause du robot, 1 pas mesurable (le son passe par la voiture ou un casque), 1 non concluant.",
                 "À faire ensuite : relance « Tout tester », il reprend où il s'est arrêté ; refais les tests de son hors de la voiture, " +
                     "téléphone posé, sans Bluetooth ni casque ; envoie ce rapport, les bugs de la liste sont à corriger.",

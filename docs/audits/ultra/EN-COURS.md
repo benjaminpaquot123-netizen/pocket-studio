@@ -6,6 +6,12 @@
 
 > **TOUR 10 LANCÉ (2026-12-01 11 h 10)** : plan docs/audits/ultra/PLAN-TOUR-10.md rangé (42a5c00e2), règles du chef collées dans CLAUDE.md. Discussions : L5 banc-CI session_014RxrDJuWTfJ7qUWHb6FZPr (eq/tour-10-l5), L1 son-sortie session_014RxrDNydsaNRiu5YHVqygL (eq/tour-10-l1), testeurs tuto/son/écrans (eq/test-*-10). En vérification : eq/paquet-tuto-2 (CI 663), eq/paquet-kicks-libres ebaaa6291. À garder : session_014RxrDLDG62Zmjyucpqb6xk (kicks, attend « reçu »). File : L2, L3, L4 (dès qu'un testeur finit), A2, L6 (après paquet-tuto), L7 (après P1).
 
+> **2026-12-05 17 h 4x** : paquet-v21 ENTRÉ (CI 1034 verte sur 5da57f51e) : ROBOT-V21. 6 captures périmées : celles connues de l'intégration (lot robot sans écran de l'appli).
+
+> **2026-12-05 17 h 3x** : Benjamin : les discussions finies se ferment, sauf MOTEUR-V21 (session_014RxrDLc9k7K8dQAdtZWofg, **à garder**) qui enchaîne sur la suite (ROBOT-V22, reste du rapport v21) après son « fini ».
+
+> **2026-12-05 17 h 2x** : SON-JUNGLE = session_014RxrDMfeNETVy8TkG7wZaz. Ouvert MOTEUR-V21 session_014RxrDLc9k7K8dQAdtZWofg (eq/moteur-v21 : E1 latence/sortie partagée, E2 freq shift 179 %, E3 pics de charge > 100 %, E4 écart 4,7 blocs ; AudioHost.*, Effects.*, ExtraEffects.cpp, engine/host-tests). Lot suivant (après le moteur) : ROBOT-V22 sur le rapport v21 (5 effets fx_picker_0, lecture 2 min sur morceau de 12 s, montée 27/26, grime non concluant, images lentes Structure/Sons).
+
 > **2026-12-05 16 h 08** : 3 lots son (retours Benjamin v20) : SON-BOOMBAP session_014RxrDJhnX2WeXjwzhWiSMs (eq/son-boombap, hiphop.json bloc boom bap), SON-DNB-MELODIE session_014RxrDJTR5VbQTermiTu2eF (eq/son-dnb-melodie, bass.json bloc dnb), SON-JUNGLE (eq/son-jungle, bass.json bloc jungle, ouvert juste après). StyleRecipes.kt régénéré par le chef à chaque fusion. Paquet eq/paquet-v21 (ROBOT-V21) : CI en cours sur 5da57f51e.
 
 > **14 h 43** : T10-AIDE partie 1 fini 5dc7283d (9,79 $ ; G-5, MISC-16, A4-G6, F105-reste, V10, mo16, MISC-05, MISC-13) → paquet P3 avec L7 (20eccd323, CI relancée). Captures à réenregistrer (Nav*Screenshot, UiScale, mode) → lot captures. Plus de lot neuf (arrêt demandé) : au travail L6, PROJETS, PLACE p2, BENTEST.
@@ -13,6 +19,8 @@
 > **14 h 25 · ARRÊT DEMANDÉ** (Benjamin) : plus de lot neuf. Finir L6, L7, AIDE p1, PROJETS, PLACE p2 et les paquets, puis BenStudio Test (scénarios neufs + contrôle des correctifs).
 > **14 h 22** : T10-MOTS fini a8029c26 (coût non relevé : session archivée sans compteur) → paquet P2b avec L4 (c5b673d1b, CI relancée). Restes MOTS : noms de pads en hindi (figés par tuto_*.json → L6 ou après), « Partager le projet (.zip) » ShareSheet.kt:586,591 et « l'export » GuideParcours.kt:230 → T10-SUITE-L4, « projet » dans 9 fichiers (rapport mots.md) → lot suivant. Ouvert : T10-PLACE partie 2 session_014RxrDM9W9bih26fdELsVz2 (eq/tour-10-place2 depuis eq/paquet-ecrans ; mo30 sans Remix, T8, T10 sans Remix, T13, A4-L6, F131-reste, MISC-24). Au travail : L6, L7, T10-AIDE p1, T10-PROJETS, T10-PLACE p2.
 > **14 h 20** : T10-PLACE partie 1 fini f03bd3b4 (8,36 $), ajouté au paquet écrans (CI relancée sur b0da83615). Ouvert : T10-PROJETS session_014RxrDLjyHkR1frz3ygkggS (eq/tour-10-projets : p5, ScenariosVraisEcransTest, plantage Nightly 20 dispose, 3 captures instables, mo17). P2b reconstruit sur l'intégration (6548100ac), CI relancée.
+- 2026-12-05 17 h 5x · SON-DNB-MELODIE fini dbc9a647 (M1 mélodie fa majeur, M2 kick 7,4 → 9,0 dB), MP3 envoyé, archivé, coût 5,25 $. Suites hors lot : lead_tip « synthé large », nappe du pack en accords dans liquid_dnb, drill, house, techno_hard.
+- 2026-12-05 17 h 4x · SON-BOOMBAP fini 0cda5be38 (B1 craquement retiré, B2 kick inchangé), MP3 envoyé, archivé, coût 3,52 $. Attend SON-DNB-MELODIE et SON-JUNGLE pour le paquet son.
 - 17 h 3y : L05 BANC-TESTS FINI d6496368 (9,87 $, archivée) : UI-RESTES-1, UI-RESTES-2, SON-NIVEAUX-3, D-7, AUDIT-2-3, AUDIT-3-2 faits ; REV-254 fait en partie ; AUDIT-3-4, REV-234 tentés ; bloqués : AUDIT-2-4, D-6 (code appli), B-7, REV-239 (fichiers L04), E-2 (mesure longue). Ajouté au paquet lv (L21 + L05 + ccr, eq/paquet-lv 876bae66d, CI en attente d'une place). Ouverts : L06 TESTS-DIVERS session_014RxrDNRKvapCufyuhk34fi (eq/l06-tests-divers), L08 BANC-SCRIPTS session_014RxrDM8MgFYTVCBhwHarWo (eq/l08-banc-scripts).
 - 17 h 3x : paquet rv18 CI 945 ROUGE : « Unit tests (shard 4/6) » coupé à la limite de temps (41 min de tests, d'habitude 22–28), aucun test rouge. Soupçon : TempoSheetBackFirstTest (a8256db0f, F131) qui pend. Lot fautif archivé → ajouté à L07 (bâti sur rv18) avec l'extrait ; rv18 repartira avec L07.
 - 17 h 2x : L21 LIVE FINI 119b3573 (5,27 $, archivée) : REV-130 fait, REV-268 déjà fait 7be78d90 ; 8 bloqués hors live/ : REV-66, REV-83, REV-114, REV-117, REV-216 (RhythmViewModel), REV-77 (session/AppRoot/engine), REV-116 (engine), REV-102 (sans geste : à rejouer). Lot à faire « RVM » (RhythmViewModel, après L26) : REV-66, REV-83, REV-114, REV-117, REV-216, REV-224 (L01), LOT-CAPTURES-5 moitié production. Paquet lv = l21 (eq/paquet-lv, CI pas lancée : attend un 2e lot). Paquet hb : CI 951 rouge en Quick checks (3 sièges neufs absents de KNOWN_SKIPS) → corrigé par le chef 40eace8cb, CI relancée.
@@ -73,10 +81,10 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-05 · paquet 9 : CI 1032 verte ; juge 166 (avant 166) ; captures 2 périmées
-  - tête : c0dd5be1 · paquet suivant : fermé tant que ce n'est pas vert
+- 2026-12-05 · paquet 9 : CI 1034 verte ; juge 166 (avant 166) ; captures 6 périmées
+  - tête : 5da57f51 · paquet suivant : fermé tant que ce n'est pas vert
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
-  - captures 2 périmées (travail « Build, unit tests, screenshots »)
+  - captures 6 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
 - 17 h 3z : L27 SESSION FINI 55285fcc (6,57 $, archivée) ; tenté CAPTURES-3/4, MODELE-3/4, SESSION-SYNTH-3 partiel ; bloqués MODELE-1/2 et Couplet PartIntents (→ L30), SORTIE-6, AUDIT-1-4, RET-206c, SYNTH-3 AppRoot:3009 (→ L17). Ajouté au paquet lv (8ed3c4e83 = ccr + L21 + L05 + L27, CI en attente d'une place). Ouvert L30 MODELE session_014RxrDNwzephCfK2N8GLnaA (eq/l30-modele, depuis eq/l27-session).
 - 17 h 4x : paquet er CI 946 ROUGE : ScenariosVraisEcransTabletteTest#theSongIsLeftWhilePlayingForAnotherProjectThenComesBackIntact (autre projet absent de « Mes projets ») + 53 captures du guide changées → extrait envoyé à L17 (bâti sur er). Une place de CI libérée → paquet lv lancé.

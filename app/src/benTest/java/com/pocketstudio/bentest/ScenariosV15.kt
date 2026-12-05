@@ -32,9 +32,10 @@ object ScenariosV15 {
     val CONTROLES: List<Scenario> = listOf(
         ctrl("CS-G2", "dubstep", "Dubstep en une touche", "Pour un nouveau morceau, Dubstep se choisit d'une seule touche.", 15, "$NOUVEAU;vu=one_touch_styles;vu=one_touch_dubstep"),
         ctrl("CS-G2", "zero", "partir de zéro propose un style", "« Partir de zéro » me propose de choisir un style (ou aucun).", 20, "$NOUVEAU;vu=start_empty_style"),
-        ctrl("CS-G1", "", "longueur Moyen dans l'assistant", "L'assistant me propose la longueur « Moyen » (environ 3 minutes).", 25, "studio;tap=top_projects;tap=project_wizard;vu=wizard;tap=wizard_style_techno;tap=wizard_style_choose_techno;unde=wizard_length_medium,wizard_next;vu=wizard_length_medium"),
-        ctrl("P-g12", "", "le nouveau morceau demande son nom", "Quand je pars de zéro, l'appli me demande le nom du morceau.", 20, "$NOUVEAU;tap=start_empty;tapsi=mode_card_simple;vu=new_project_name"),
-        ctrl("P-g15", "", "limiteur coupable dans Partager", "Dans Partager, je peux toujours choisir « Désactivée » pour le limiteur.", 15, "studio;unde=top_share,thumb_share;vu=share_sheet;vu=share_target_OFF"),
+        ctrl("CS-G1", "", "longueur Moyen dans l'assistant", "L'assistant me propose la longueur « Moyen » (environ 3 minutes).", 25, "studio;tap=top_projects;tap=project_wizard;vu=wizard;tap=wizard_family_Techno;tap=wizard_style_techno;tap=wizard_style_choose_techno;unde=wizard_length_medium,wizard_next;vu=wizard_length_medium"),
+        // v21: the name field is on top of « Nouveau morceau » itself; « Partir de zéro » left that page (recipe out of date).
+        ctrl("P-g12", "", "le nouveau morceau demande son nom", "Quand je pars de zéro, l'appli me demande le nom du morceau.", 20, "$NOUVEAU;vu=new_project_name"),
+        ctrl("P-g15", "", "limiteur coupable dans Partager", "Dans Partager, je peux toujours choisir « Désactivée » pour le limiteur.", 15, "studio;unde=top_share,thumb_share;vu=share_sheet;vu=share_target_OFF;tap=share_close;pasvu=share_sheet"),
         ctrl("CS-9", "", "▶ d'une partie la fait jouer", "Le bouton ▶ d'une partie la fait jouer, et le son sort.", 20, "$STRUCTURE;tap=part_play_0;sonne;arreter"),
         ctrl("P-g7", "", "la fiche de partie reste ouverte", "Quand je rallonge une partie, sa fiche reste ouverte.", 20, "$FICHE;tap=part_longer;pause=600;vu=part_sheet"),
         ctrl("CS-5", "", "la fiche de partie dit « Fait »", "La fiche d'une partie se ferme par son bouton « Fait ».", 15, "$FICHE;vu=part_sheet_done;tap=part_sheet_done;pasvu=part_sheet"),

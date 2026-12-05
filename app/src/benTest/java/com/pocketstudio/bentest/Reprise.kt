@@ -29,7 +29,8 @@ object Reprise {
                 val t = end.text
                 "hors de sa liste" in t || "touché sous une autre fenêtre" in t ||
                     // A mark missing right after another test failed: the screen was left wrong (a cascade).
-                    (t.startsWith("nothing tagged") && precedentRate(lines.subList(0, lines.indexOfLast { it.step == step && it.kind == Carnet.DEBUT }.coerceIn(0, at))))
+                    // The test's own earlier try (a robot failure played again at once, v21) is no cascade: the miss is the app's.
+                    (t.startsWith("nothing tagged") && precedentRate(lines.subList(0, lines.indexOfLast { it.step == step && it.kind == Carnet.DEBUT }.coerceIn(0, at)).filter { it.step != step }))
             }
             else -> false
         }

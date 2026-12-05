@@ -163,3 +163,4 @@
 - 3 h 0b : CI 1009 (t14c) verte mais chevauche rb (I18nCatalogTest.kt) : t14c n'entre pas seul ; il entrera dans t144 (qui le contient avec l'intégration), CI en cours.
 - 3 h 0c : paquet l35 entré (CI 1011 verte, aucun chevauchement).
 - 3 h 1a : CI 1012 (l34) verte, chevauche l35 (RhythmViewModel.kt) : refait sur l'intégration (5088d149b, fusion sans conflit), CI relancée. t144 ne chevauche pas l35.
+- 3 h 2a : paquet t144 rouge (CI 1013, run 47470365013) : BenchTutoAmeneeKitOfferTest#theChapterIsReached[fr pro] (« amenée tuto:techno:3 : le tuto n'est jamais venu ») et RhythmHeadTutoTest#cellsInSightAt200[ar] (aucune case entière au-dessus du tuto à 200 %). T14-TUTO-4 a touché RhythmScreen, TutoController, TutoPanel. Le tuto est la zone de RESTES-D (presque fini) : pas de second lot tuto. Quand RESTES-D dit « fini » : paquet t144 + restes-d + intégration, puis FIX-T144 (ces 2 rouges) dessus.

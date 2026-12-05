@@ -97,9 +97,62 @@ open class ScenariosVraisEcransTest {
          * « Mes projets » rows once its list is read: while « Chargement de la liste… » shows, the list has no row
          * yet (the read runs off the main thread). Waited for on that sign, bounded, never on a fixed delay.
          */
+        var diagMiss = 0 // DIAG-TEMP
         override fun tags(pattern: Regex): List<String> {
             val end = System.currentTimeMillis() + 20_000
             while (d.count("projects_loading", false) > 0 && System.currentTimeMillis() < end) d.idle(50)
+            if (pattern.pattern.startsWith("project_")) { // DIAG-TEMP
+                val sb = StringBuilder("DIAG ")
+                fun walk(n: androidx.compose.ui.semantics.SemanticsNode) {
+                    val t: String? = n.config.let { c -> if (c.contains(androidx.compose.ui.semantics.SemanticsProperties.TestTag)) c[androidx.compose.ui.semantics.SemanticsProperties.TestTag] else null }
+                    if (t != null && t.startsWith("project")) sb.append("\n  ").append(t).append(' ').append(n.boundsInRoot)
+                    n.children.forEach(::walk)
+                }
+                compose.onAllNodes(androidx.compose.ui.test.isRoot(), useUnmergedTree = true).fetchSemanticsNodes().forEach { sb.append("\n root ").append(it.boundsInRoot); walk(it) }
+                runCatching { // DIAG-TEMP
+                    val m = androidx.lifecycle.ViewModelProvider(compose.activity)[com.pocketstudio.app.projects.ProjectsViewModel::class.java]
+                    sb.append("\n  t=").append(System.currentTimeMillis() % 1_000_000).append(" model=").append(m.state.value.projects.map { it.id }).append(" loading=").append(m.state.value.loading).append(" busy=").append(m.state.value.busy)
+                }.onFailure { sb.append("\n  modelErr=").append(it) }
+                val dir = File(h.app.filesDir, "projects")
+                dir.walkTopDown().filter { it.isFile }.forEach { sb.append("\n  file ").append(it.relativeTo(dir)).append(' ').append(it.lastModified()) }
+                val cfg = h.app.resources.configuration
+                sb.append("\n  cfg h=").append(cfg.screenHeightDp).append(" w=").append(cfg.screenWidthDp).append(" font=").append(cfg.fontScale).append(" dpi=").append(cfg.densityDpi)
+                    .append(" lang=").append(com.pocketstudio.model.i18n.I18n.lang).append(" everyday=").append(com.pocketstudio.model.i18n.I18n.everyday)
+                for (tag in listOf("project_wizard", "project_new")) compose.onAllNodes(androidx.compose.ui.test.hasAnyAncestor(androidx.compose.ui.test.hasTestTag(tag)) or androidx.compose.ui.test.hasTestTag(tag), useUnmergedTree = true).fetchSemanticsNodes().forEach { n ->
+                    val out = ArrayList<androidx.compose.ui.text.TextLayoutResult>()
+                    n.config.let { c -> if (c.contains(androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult)) c[androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult].action?.invoke(out) }
+                    out.forEach { sb.append("\n  text ").append(tag).append(' ').append(it.layoutInput.text).append(" size=").append(it.size).append(" overflow=").append(it.hasVisualOverflow).append(" density=").append(it.layoutInput.density.density) }
+                }
+                println(sb)
+                if (d.tags(pattern).none { it == "project_autre_robot" } && File(dir, "autre_robot/project.json").exists() && ++diagMiss == 8) { // DIAG-TEMP
+                    val s2 = StringBuilder("DIAG2")
+                    runCatching {
+                        val dispatcher = Class.forName("androidx.compose.ui.platform.AndroidUiDispatcher")
+                        val lazy = dispatcher.getDeclaredField("Main\$delegate").apply { isAccessible = true }.get(null) as Lazy<*>
+                        s2.append(" dispInit=").append(lazy.isInitialized())
+                        val main = (lazy.value as kotlin.coroutines.CoroutineContext)[kotlin.coroutines.ContinuationInterceptor]!!
+                        for (f in listOf("scheduledTrampolineDispatch", "scheduledFrameDispatch", "toRunTrampolined", "toRunOnFrame")) s2.append(' ').append(f).append('=').append(dispatcher.getDeclaredField(f).apply { isAccessible = true }.get(main).let { if (it is Collection<*>) it.size else it })
+                    }.onFailure { s2.append(" dispErr=").append(it) }
+                    runCatching {
+                        val g = Class.forName("androidx.compose.ui.platform.GlobalSnapshotManager")
+                        for (f in g.declaredFields) { f.isAccessible = true; s2.append(" gsm.").append(f.name).append('=').append(runCatching { f.get(null) }.getOrElse { runCatching { f.get(g.getDeclaredField("INSTANCE").get(null)) }.getOrNull() }) }
+                    }.onFailure { s2.append(" gsmErr=").append(it) }
+                    s2.append(" pending=").append(androidx.compose.runtime.snapshots.Snapshot.current.hasPendingChanges())
+                    val sl = org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper())
+                    s2.append(" looperIdle=").append(sl.isIdle).append(" next=").append(sl.nextScheduledTaskTime).append(" clock=").append(android.os.SystemClock.uptimeMillis())
+                    s2.append(" autoAdvance=").append(compose.mainClock.autoAdvance)
+                    s2.append(" waitForIdle=").append(runCatching { compose.waitForIdle() }.exceptionOrNull()?.toString()?.take(300))
+                    s2.append(" afterIdle=").append(d.tags(pattern))
+                    sl.idle()
+                    s2.append(" afterLooperIdle=").append(d.tags(pattern))
+                    androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications()
+                    runCatching { compose.waitForIdle() }
+                    s2.append(" afterSendApply=").append(d.tags(pattern))
+                    runCatching { compose.mainClock.advanceTimeByFrame() }; runCatching { compose.waitForIdle() }
+                    s2.append(" afterFrame=").append(d.tags(pattern))
+                    println(s2)
+                }
+            }
             return d.tags(pattern)
         }
 

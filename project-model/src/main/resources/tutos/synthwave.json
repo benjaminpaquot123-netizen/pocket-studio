@@ -128,7 +128,7 @@
         {
           "id": "hat_vel",
           "levels": "p",
-          "text": "À toi : sur le pad « Charley », mets en « Doux » les 4 coups sur les temps (cases 1, 2, 3, 4) : appui long sur le coup, puis « Doux ». Ceux entre les temps restent forts : ça pousse vers l'avant.",
+          "text": "À toi : sur le pad « Charley », mets en « Doux » les 4 coups sur les temps (cases 1, 5, 9, 13) : appui long sur le coup, puis « Doux ». Ceux entre les temps restent forts : ça pousse vers l'avant.",
           "check": "velocity:hat",
           "spot": "rhythm.pattern",
           "target": "hat",

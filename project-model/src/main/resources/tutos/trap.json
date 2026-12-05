@@ -59,6 +59,12 @@
       "why": "Le kick (la grosse caisse) tape peu en trap : trois coups par mesure, toujours avec une note de 808. À eux deux, c'est un seul gros coup.",
       "steps": [
         {
+          "id": "ready",
+          "text": "Avant de commencer : les sons de batterie sont déjà réglés pour ce style. Tout est prêt : tu n'as rien à régler.",
+          "textPro": "Déjà prêt pour toi : des sons de batterie réglés pour ce style. Chaque piste que tu créeras arrivera avec son son conseillé.",
+          "check": "manual"
+        },
+        {
           "id": "kick_hear",
           "text": "Écoute le kick de la trap, seul : court, il laisse le grave à la 808.",
           "check": "listen",

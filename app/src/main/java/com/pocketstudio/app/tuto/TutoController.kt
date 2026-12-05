@@ -144,6 +144,9 @@ data class TutoUi(
     val atEnd: Boolean = false,
     /** What the step's main button just made, in words (« Créer la partie Intro »: what it took out). */
     val made: String? = null,
+    /** T14-TUTO-4, T14 N3: the loop cells (from 0) [made]'s [TutoController.SOFT_CELLS_LEFT] names, and the cells of a bar. */
+    val softCells: List<Int> = emptyList(),
+    val softPerBar: Int = 16,
     /**
      * Tour 6 (N20): the step shown was ticked with no gesture since it was reached (the project already held what it
      * asks): the panel says « Déjà fait » rather than « Bravo » for a touch never made.
@@ -1079,10 +1082,16 @@ class TutoController(
             softSaid = u.current.id
             // Lot 5 (T14 everywhere): words that only say « un coup doux » do not say how: said here.
             // Tuto restes 2: a note step's softness is set in the piano roll's « Force » lane, not by a long press.
-            val left = if (u.current.check.startsWith("notes:")) SOFT_NOTES_LEFT else SOFT_LEFT
+            val (left, cells) = softLeft(u.current, p, t)
             // Tour 10, MIN-5: kept in French, shown in the app's language of the moment (TutoPanel's shownMade): the
             // language changed while the step is shown, the hint follows it.
-            _ui.value = _ui.value?.copy(open = true, made = _ui.value?.made ?: left)
+            _ui.value = _ui.value?.let { if (it.made != null) it.copy(open = true) else it.copy(open = true, made = left, softCells = cells, softPerBar = p.stepsPerBar) }
+        }
+        // T14-TUTO-4, T14 N3: one of the cells named softened, the hint names those left (never an empty list).
+        else if (found.isEmpty() && _ui.value?.current?.id == u.current.id && softSaid == u.current.id && _ui.value?.made in SOFT_HINTS &&
+            TutoChecks.onlySoftnessMissing(u.current, p, t)) {
+            val (left, cells) = softLeft(u.current, p, t)
+            if (_ui.value?.made != left || _ui.value?.softCells != cells) _ui.value = _ui.value?.copy(made = left, softCells = cells, softPerBar = p.stepsPerBar)
         }
         // The softness made since: the step ticks, its « Bravo » not taken by the hint.
         if (u.current.id in found && _ui.value?.made in SOFT_HINTS) _ui.value = _ui.value?.copy(made = null)
@@ -1097,6 +1106,9 @@ class TutoController(
         }
         return found.isEmpty() || _ui.value?.progress == u.progress
     }
+
+    /** The hint of a step whose softness alone is missing ([SOFT_HINTS]) and the cells it names (T14 N3, REV-275). */
+    private fun softLeft(step: TutoStep, p: Project, t: TutoTarget): Pair<String, List<Int>> = softLeftOf(step, p, t)
 
     private fun audible(pcm: FloatArray): Boolean {
         var peak = 0f
@@ -1137,11 +1149,44 @@ class TutoController(
         /** The same for a note step ([TutoChecks.notesNuanced]): its strength is the « Force » lane under the grid. */
         internal const val SOFT_NOTES_LEFT = "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce."
 
+        /** T14-TUTO-4, T14 N3: the same, naming the cells to soften (« ne dit pas lesquelles »); %s: [cellsText]. */
+        internal const val SOFT_CELLS_LEFT = "Il reste à adoucir les coups des cases %s : appui long sur chacun, puis « Doux »."
+
+        /**
+         * REV-275: a soft note stacked with a loud one on the same start (a mixed chord): the « Force » lane sets every
+         * note of that start, unless one is selected first.
+         */
+        internal const val SOFT_CHORD_LEFT =
+            "Il reste à adoucir une note d'un accord : touche « ⬚ Sélectionner », puis la note douce, puis glisse vers le bas sous elle dans le couloir « Force »."
+
+        /** A bar of [cellsText] when the loop has more than one (« mesure 2 : 5, 13 »). */
+        internal const val SOFT_BAR = "mesure %1\$d : %2\$s"
+
         /** The hints [TutoPanel] translates when shown (MIN-5): kept in French in [TutoUi.made]. */
-        internal val SOFT_HINTS = setOf(SOFT_LEFT, SOFT_NOTES_LEFT)
+        internal val SOFT_HINTS = setOf(SOFT_LEFT, SOFT_NOTES_LEFT, SOFT_CELLS_LEFT, SOFT_CHORD_LEFT)
 
         /** [made] as shown: a soft hint in the app's language of the moment, any other text as made. */
         fun shownMade(made: String?): String? = made?.let { if (it in SOFT_HINTS) com.pocketstudio.model.i18n.tr(it) else it }
+
+        /** [TutoUi.made] as shown, with the cells [SOFT_CELLS_LEFT] names. */
+        fun shownMade(ui: TutoUi): String? =
+            if (ui.made == SOFT_CELLS_LEFT) com.pocketstudio.model.i18n.tr(SOFT_CELLS_LEFT, cellsText(ui.softCells, ui.softPerBar)) else shownMade(ui.made)
+
+        /** [cells] (loop cells from 0) as the grid numbers them: from 1 in each bar, the bar said when past the first. */
+        internal fun cellsText(cells: List<Int>, perBar: Int, lang: com.pocketstudio.model.i18n.Lang = com.pocketstudio.model.i18n.I18n.lang): String {
+            val per = perBar.coerceAtLeast(1)
+            val bars = cells.sorted().groupBy { it / per }
+            if (bars.keys.all { it == 0 }) return listedIn(cells.sorted().map { (it + 1).toString() }, lang)
+            return bars.entries.joinToString(if (lang == com.pocketstudio.model.i18n.Lang.AR) "؛ " else "; ") { (b, cs) ->
+                com.pocketstudio.model.i18n.tr(SOFT_BAR, b + 1, listedIn(cs.map { (it % per + 1).toString() }, lang))
+            }
+        }
+
+        /** [softLeft], for tests: the hint of [step] and the cells it names. */
+        internal fun softLeftOf(step: TutoStep, p: Project, t: TutoTarget): Pair<String, List<Int>> = when {
+            step.check.startsWith("notes:") -> (if (TutoChecks.softInMixedChord(step, p, t)) SOFT_CHORD_LEFT else SOFT_NOTES_LEFT) to emptyList()
+            else -> TutoChecks.softCellsLeft(step, p, t).map { it - 1 }.let { if (it.isEmpty()) SOFT_LEFT to it else SOFT_CELLS_LEFT to it }
+        }
 
         /** A send counts from here (as [TutoChecks.done]). */
         private const val SENT = 0.05f

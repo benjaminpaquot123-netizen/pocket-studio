@@ -13,7 +13,7 @@
   "Chaque nombre : la durée de la partie en mesures.": "Cada número: a duração da parte em compassos.",
   "Tuto de A à Z": "Tutorial de A a Z",
   "Continuer en Pro (tous les outils)": "Continuar no Pro (todas as ferramentas)",
-  "Revenir en Facile": "Voltar ao Fácil",
+  "Revenir en Simple": "Voltar ao Simples",
   "Quitter le tuto (tu pourras le reprendre)": "Sair do tutorial (você pode retomar)",
   "J'apprends": "Estou aprendendo",
   "Une quinzaine de chapitres, des mots simples, les écrans du Mode simple.": "Uns quinze capítulos, palavras simples, as telas do Modo simples.",
@@ -120,7 +120,7 @@
   "… et %d autre (liste ≡)": "… e mais %d (lista ≡)",
   "… et %d autres (liste ≡)": "… e mais %d (lista ≡)",
   "Revenir à l'étape": "Voltar à etapa",
-  "Recommencer le tuto (nouveau projet vide)": "Recomeçar o tutorial (novo projeto vazio)",
+  "Recommencer le tuto (nouveau morceau vide)": "Recomeçar o tutorial (nova música vazia)",
   "aucune": "nenhuma",
   "Tonalité du morceau : %s": "Tom da música: %s",
   "Tonalité du morceau": "Tonalidade da música",
@@ -168,5 +168,8 @@
   "LUFS : la mesure du volume qu'on entend ; plus le chiffre est près de 0, plus c'est fort.": "LUFS: a medida do volume que a gente ouve; quanto mais perto de 0, mais forte.",
   "Streaming : la musique écoutée en ligne (Spotify, Deezer, YouTube…), qui baisse le son des morceaux trop forts.": "Streaming: a música ouvida on-line (Spotify, Deezer, YouTube…), que abaixa o som das faixas altas demais.",
   "Il reste à adoucir des coups : appui long sur le coup, puis « Doux ».": "Ainda falta suavizar alguns toques: segure o toque e depois “Suave”.",
-  "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "Ainda falta suavizar algumas notas: na faixa “Intensidade” abaixo da grade, arraste para baixo sob cada nota suave."
+  "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "Ainda falta suavizar algumas notas: na faixa “Intensidade” abaixo da grade, arraste para baixo sob cada nota suave.",
+  "Il reste à adoucir les coups des cases %s : appui long sur chacun, puis « Doux ».": "Ainda falta suavizar toques, nas casas %s: segure cada um e depois “Suave”.",
+  "Il reste à adoucir une note d'un accord : touche « ⬚ Sélectionner », puis la note douce, puis glisse vers le bas sous elle dans le couloir « Force ».": "Ainda falta suavizar uma nota de um acorde: toque em “⬚ Selecionar”, depois na nota suave, e arraste para baixo sob ela na faixa “Intensidade”.",
+  "mesure %1$d : %2$s": "compasso %1$d: %2$s"
 }

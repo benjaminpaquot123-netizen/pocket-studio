@@ -169,3 +169,4 @@
 - 4 h 2a : REV-128 fini f18bdf29e (5,51 $, archivée). Paquet rev128 08ee6f82a (fusion sans conflit), CI lancée. Au travail : FIX-T144.
 - 4 h 3a : paquet rev128 entré (CI 1017 verte, aucun chevauchement).
 - 5 h 3a : FIX-T144 fini 0627e8d8 (6,74 $, archivée), contient déjà l'intégration : paquet t144 = 0627e8d8, CI lancée. Plus aucune équipe au travail.
+- 6 h 0a : paquet t144 entré (CI 1019 verte, aucun chevauchement). File vide ; suite : captures puis BENTEST-V19.

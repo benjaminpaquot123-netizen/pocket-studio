@@ -266,10 +266,12 @@ fun TrackBar(
             // Lot 6, N18 (seat C b, screen 10): a word beside the ♪ (« Son »): the note alone did not say what it does.
             if (selected) ui.changeSound?.let { change ->
                 val said = tr("Changer le son de %s", com.pocketstudio.model.DefaultNames.shown(t.name))
+                // FIX-T14C: in the Mode simple, stretching the reveal to « Son » scrolled the row and pushed its first
+                // chip (Acid 303) out of sight; there the reveal reaches « Son » only while the tutorial runs.
                 TextButton(
                     onClick = { change(t.id) },
                     contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 8.dp),
-                    modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = said }.testTag("track_sound_${t.id}"),
+                    modifier = (if (!ui.simple || com.pocketstudio.app.tuto.TutoHints.active) Modifier.revealEnd() else Modifier).heightIn(min = 48.dp).semantics { contentDescription = said }.testTag("track_sound_${t.id}"),
                 ) {
                     Icon(Icons.Filled.MusicNote, contentDescription = null, tint = color, modifier = Modifier.size(20.dp))
                     Text(tr("Son"), color = color, maxLines = 1, modifier = Modifier.padding(start = 4.dp))
@@ -360,10 +362,18 @@ private fun RowMoreSign(forward: Boolean, modifier: Modifier, iconTag: String) {
 
 /** APK 228: where the lit chip of a [TrackBar] sits in its row, to scroll it into view. */
 internal class RowReveal {
-    var target by mutableStateOf<IntRange?>(null)
+    private var shown by mutableStateOf<IntRange?>(null)
+    var target: IntRange?
+        get() = shown
+        set(v) { shown = v; RowRevealProbe.writes++ }
+    /** Where the lit chip was last placed (not observed): what its « Son » button's reveal stretches. */
+    var chip: IntRange? = null
     /** The target the row was last brought to (not observed). */
     var lastShown: IntRange? = null
 }
+
+/** Test probe: how many times a row's reveal target was written (a placement loop writes it without end). */
+internal object RowRevealProbe { var writes = 0 }
 
 internal val LocalRowReveal = androidx.compose.runtime.staticCompositionLocalOf<RowReveal?> { null }
 
@@ -376,6 +386,28 @@ internal fun Modifier.shownWhen(selected: Boolean): Modifier = if (!selected) th
     val reveal = LocalRowReveal.current
     if (reveal == null) this else onPlaced { c ->
         val x = c.positionInParent().x.toInt()
-        reveal.target = x..(x + c.size.width)
+        val chip = x..(x + c.size.width)
+        reveal.chip = chip
+        // Already holding the chip and stretched from one of its edges over its « Son » button ([revealEnd], on
+        // either side: right of it, or left of it in a right-to-left row): no write, no needless recomposition.
+        val t = reveal.target
+        val holds = t != null && t.first <= chip.first && t.last >= chip.last && (t.first == chip.first || t.last == chip.last)
+        if (!holds) reveal.target = chip
+    }
+}
+
+/**
+ * T14-TUTO-3, N29: the lit chip's « ♪ Son » button follows it; the reveal reaches its end too, so the tutorial's
+ * « Son » is never left cut at the row's edge (« Sou→ » on a tablet). Placed after the chip, it stretches its target.
+ */
+internal fun Modifier.revealEnd(): Modifier = composed {
+    val reveal = LocalRowReveal.current
+    if (reveal == null) this else onPlaced { c ->
+        val x = c.positionInParent().x.toInt()
+        // FIX-T14C: the union of the chip and its « Son » button. In a right-to-left row the button sits left of the
+        // chip: its own range alone lost the chip, which wrote it back, and so on at each placement (a frozen screen).
+        val chip = reveal.chip ?: reveal.target ?: (x..x)
+        val whole = minOf(chip.first, x)..maxOf(chip.last, x + c.size.width)
+        if (reveal.target != whole) reveal.target = whole
     }
 }

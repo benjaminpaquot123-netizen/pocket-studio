@@ -13,7 +13,7 @@
   "Chaque nombre : la durée de la partie en mesures.": "Each number: the part's length in bars.",
   "Tuto de A à Z": "A to Z tutorial",
   "Continuer en Pro (tous les outils)": "Continue in Pro (every tool)",
-  "Revenir en Facile": "Back to Easy",
+  "Revenir en Simple": "Back to Simple",
   "Quitter le tuto (tu pourras le reprendre)": "Quit the tutorial (you can resume it)",
   "J'apprends": "I'm learning",
   "Une quinzaine de chapitres, des mots simples, les écrans du Mode simple.": "About fifteen chapters, simple words, the Simple mode's screens.",
@@ -120,7 +120,7 @@
   "… et %d autre (liste ≡)": "… and %d more (list ≡)",
   "… et %d autres (liste ≡)": "… and %d more (list ≡)",
   "Revenir à l'étape": "Back to the step",
-  "Recommencer le tuto (nouveau projet vide)": "Restart the tutorial (new empty project)",
+  "Recommencer le tuto (nouveau morceau vide)": "Restart the tutorial (new empty song)",
   "aucune": "none",
   "Tonalité du morceau : %s": "Song key: %s",
   "Tonalité du morceau": "Song key",
@@ -168,5 +168,8 @@
   "LUFS : la mesure du volume qu'on entend ; plus le chiffre est près de 0, plus c'est fort.": "LUFS: the measure of how loud a song sounds; the closer the number is to 0, the louder.",
   "Streaming : la musique écoutée en ligne (Spotify, Deezer, YouTube…), qui baisse le son des morceaux trop forts.": "Streaming: music played online (Spotify, Deezer, YouTube…), which turns down songs that are too loud.",
   "Il reste à adoucir des coups : appui long sur le coup, puis « Doux ».": "Some hits still need to be softer: hold the hit, then “Soft”.",
-  "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "Some notes still need to be softer: in the “Velocity” lane under the grid, drag down under each soft note."
+  "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "Some notes still need to be softer: in the “Velocity” lane under the grid, drag down under each soft note.",
+  "Il reste à adoucir les coups des cases %s : appui long sur chacun, puis « Doux ».": "Some hits still need to be softer, on cells %s: hold each one, then “Soft”.",
+  "Il reste à adoucir une note d'un accord : touche « ⬚ Sélectionner », puis la note douce, puis glisse vers le bas sous elle dans le couloir « Force ».": "A note of a chord still needs to be softer: tap “⬚ Select”, then the soft note, then drag down under it in the “Velocity” lane.",
+  "mesure %1$d : %2$s": "bar %1$d: %2$s"
 }

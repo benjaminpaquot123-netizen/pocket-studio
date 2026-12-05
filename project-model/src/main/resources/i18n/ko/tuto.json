@@ -13,7 +13,7 @@
   "Chaque nombre : la durée de la partie en mesures.": "각 숫자: 파트의 길이(마디).",
   "Tuto de A à Z": "A부터 Z까지 튜토리얼",
   "Continuer en Pro (tous les outils)": "프로로 계속하기 (모든 도구)",
-  "Revenir en Facile": "쉬움으로 돌아가기",
+  "Revenir en Simple": "간단으로 돌아가기",
   "Quitter le tuto (tu pourras le reprendre)": "튜토리얼 나가기 (나중에 이어 할 수 있어요)",
   "J'apprends": "배울래요",
   "Une quinzaine de chapitres, des mots simples, les écrans du Mode simple.": "열다섯 개 정도의 챕터, 쉬운 말, 간단 모드 화면.",
@@ -120,7 +120,7 @@
   "… et %d autre (liste ≡)": "… 외 %d개 (목록 ≡)",
   "… et %d autres (liste ≡)": "… 외 %d개 (목록 ≡)",
   "Revenir à l'étape": "단계로 돌아가기",
-  "Recommencer le tuto (nouveau projet vide)": "튜토리얼 다시 시작 (빈 새 프로젝트)",
+  "Recommencer le tuto (nouveau morceau vide)": "튜토리얼 다시 시작 (빈 새 곡)",
   "aucune": "없음",
   "Tonalité du morceau : %s": "곡의 키: %s",
   "Tonalité du morceau": "곡의 키",
@@ -168,5 +168,8 @@
   "LUFS : la mesure du volume qu'on entend ; plus le chiffre est près de 0, plus c'est fort.": "LUFS: 귀로 느끼는 음량의 단위, 숫자가 0에 가까울수록 커요.",
   "Streaming : la musique écoutée en ligne (Spotify, Deezer, YouTube…), qui baisse le son des morceaux trop forts.": "스트리밍: 온라인으로 듣는 음악 (Spotify, Deezer, YouTube…), 너무 큰 곡은 소리를 줄여요.",
   "Il reste à adoucir des coups : appui long sur le coup, puis « Doux ».": "아직 부드럽게 할 타격이 있어요: 타격을 길게 누른 뒤 “부드럽게”.",
-  "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "아직 부드럽게 할 음이 있어요: 그리드 아래 “벨로시티” 레인에서 부드러운 음 아래를 아래로 끌어요."
+  "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "아직 부드럽게 할 음이 있어요: 그리드 아래 “벨로시티” 레인에서 부드러운 음 아래를 아래로 끌어요.",
+  "Il reste à adoucir les coups des cases %s : appui long sur chacun, puis « Doux ».": "아직 부드럽게 할 타격이 있어요(칸 %s): 각각 길게 누른 뒤 “부드럽게”.",
+  "Il reste à adoucir une note d'un accord : touche « ⬚ Sélectionner », puis la note douce, puis glisse vers le bas sous elle dans le couloir « Force ».": "화음 속 한 음을 아직 부드럽게 해야 해요: “⬚ 선택”을 누르고, 부드러운 음을 누른 뒤, “벨로시티” 레인에서 그 아래를 아래로 끌어요.",
+  "mesure %1$d : %2$s": "%1$d마디: %2$s"
 }

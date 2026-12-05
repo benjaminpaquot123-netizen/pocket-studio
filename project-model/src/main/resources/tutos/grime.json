@@ -61,6 +61,12 @@
       "why": "Une batterie sèche, pleine de trous : le kick joue avec la basse, le clap tombe sur le 2e et le 4e temps (on compte 1, 2, 3, 4), et un petit clic remplace les charleys.",
       "steps": [
         {
+          "id": "ready",
+          "text": "Avant de commencer : les sons de batterie sont déjà réglés pour ce style. Tout est prêt : tu n'as rien à régler.",
+          "textPro": "Déjà prêt pour toi : des sons de batterie réglés pour ce style. Chaque piste que tu créeras arrivera avec son son conseillé.",
+          "check": "manual"
+        },
+        {
           "id": "kick_do",
           "text": "À toi : sur le pad « Kick », touche les cases en pointillé des 2 mesures.",
           "textPro": "À toi : « Passer à 2 mesures », puis le kick décalé des 2 mesures : il joue avec la basse, pas sur chaque temps (l'héritage du UK garage).",

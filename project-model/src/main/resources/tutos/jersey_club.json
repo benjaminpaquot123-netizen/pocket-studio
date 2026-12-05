@@ -55,6 +55,12 @@
       "why": "Cinq coups de kick par mesure, de plus en plus serrés vers la fin : « boum, boum, boum-boum-boum ». C'est tout le jersey club : le reste, c'est de la décoration.",
       "steps": [
         {
+          "id": "ready",
+          "text": "Avant de commencer : les sons de batterie sont déjà réglés pour ce style. Tout est prêt : tu n'as rien à régler.",
+          "textPro": "Déjà prêt pour toi : des sons de batterie réglés pour ce style. Chaque piste que tu créeras arrivera avec son son conseillé.",
+          "check": "manual"
+        },
+        {
           "id": "kick_hear",
           "text": "Écoute les cinq kicks seuls.",
           "check": "listen",

@@ -288,6 +288,9 @@ fun MixerScreen(
             MasterLoudnessPanel(loudness, target, freeLufs, styleLufs, actions.chooseTarget, styleName)
             MasterProPanel(actions.pro) { meters().getOrElse(LIMITER_METER) { 1f } }
             var open by rememberSaveable { mutableStateOf(false) }
+            // Tour 14, N34: a tutorial step asking for a master effect unfolds them (the user may fold them again).
+            val tutoAsks = com.pocketstudio.app.tuto.TutoHints.masterEffects
+            androidx.compose.runtime.LaunchedEffect(tutoAsks) { if (tutoAsks) open = true }
             EffectsToggle(effectsSummary(master), open, Modifier.testTag("master_effects")) { open = !open }
             if (open) InsertChain(MASTER_CHANNEL, master, actions)
             FilterChip(selected = analyserOpen, onClick = { setAnalyser(!analyserOpen) }, label = { Text(tr("Analyseur de spectre")) },

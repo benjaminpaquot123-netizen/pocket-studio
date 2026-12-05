@@ -13,7 +13,7 @@
   "Chaque nombre : la durée de la partie en mesures.": "Setiap angka: panjang bagian dalam birama.",
   "Tuto de A à Z": "Tutorial dari A sampai Z",
   "Continuer en Pro (tous les outils)": "Lanjut di Pro (semua alat)",
-  "Revenir en Facile": "Kembali ke Mudah",
+  "Revenir en Simple": "Kembali ke Simpel",
   "Quitter le tuto (tu pourras le reprendre)": "Keluar dari tutorial (bisa dilanjutkan nanti)",
   "J'apprends": "Aku belajar",
   "Une quinzaine de chapitres, des mots simples, les écrans du Mode simple.": "Sekitar lima belas bab, kata-kata sederhana, layar Mode sederhana.",
@@ -120,7 +120,7 @@
   "… et %d autre (liste ≡)": "… dan %d lainnya (daftar ≡)",
   "… et %d autres (liste ≡)": "… dan %d lainnya (daftar ≡)",
   "Revenir à l'étape": "Kembali ke langkah",
-  "Recommencer le tuto (nouveau projet vide)": "Ulangi tutorial (proyek kosong baru)",
+  "Recommencer le tuto (nouveau morceau vide)": "Ulangi tutorial (lagu kosong baru)",
   "aucune": "tidak ada",
   "Tonalité du morceau : %s": "Nada dasar lagu: %s",
   "Tonalité du morceau": "Kunci nada lagu",
@@ -168,5 +168,8 @@
   "LUFS : la mesure du volume qu'on entend ; plus le chiffre est près de 0, plus c'est fort.": "LUFS: ukuran seberapa keras lagu terdengar; makin dekat ke 0, makin keras.",
   "Streaming : la musique écoutée en ligne (Spotify, Deezer, YouTube…), qui baisse le son des morceaux trop forts.": "Streaming: musik yang didengar online (Spotify, Deezer, YouTube…), yang mengecilkan lagu yang terlalu keras.",
   "Il reste à adoucir des coups : appui long sur le coup, puis « Doux ».": "Masih ada pukulan yang perlu dilembutkan: tekan lama pukulannya, lalu “Lembut”.",
-  "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "Masih ada not yang perlu dilembutkan: di jalur “Velocity” di bawah grid, geser ke bawah di bawah tiap not lembut."
+  "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "Masih ada not yang perlu dilembutkan: di jalur “Velocity” di bawah grid, geser ke bawah di bawah tiap not lembut.",
+  "Il reste à adoucir les coups des cases %s : appui long sur chacun, puis « Doux ».": "Masih ada pukulan yang perlu dilembutkan, di kotak %s: tekan lama tiap pukulan, lalu “Lembut”.",
+  "Il reste à adoucir une note d'un accord : touche « ⬚ Sélectionner », puis la note douce, puis glisse vers le bas sous elle dans le couloir « Force ».": "Satu not dari akor masih perlu dilembutkan: ketuk “⬚ Pilih”, lalu not yang lembut, lalu geser ke bawah di bawahnya di jalur “Velocity”.",
+  "mesure %1$d : %2$s": "birama %1$d: %2$s"
 }

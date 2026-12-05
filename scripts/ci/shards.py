@@ -58,6 +58,9 @@ KNOWN_IGNORED = {
     "com.pocketstudio.app.human.Zone3DialogDiagTest": 1,   # Robolectric: a text field in a Dialog never idles
 }
 KNOWN_SKIPS = {
+    "com.pocketstudio.app.tuto.T14Tuto4AmeneeFoldableTest": 2,
+    "com.pocketstudio.app.tuto.T14Tuto4GridTextsWholeTest": 6,
+    "com.pocketstudio.app.tuto.T14Tuto4ReadOnKeepsCellsTest": 5,
     "com.pocketstudio.app.BrowserScreenshotTest": 137,
     "com.pocketstudio.app.I18nArabicScreenshotTest": 129,
     "com.pocketstudio.app.I18nDutchScreenshotTest": 125,

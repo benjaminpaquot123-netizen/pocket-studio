@@ -1,5 +1,52 @@
 #pragma once
 
+// MOTEUR-V21 E1 (docs/lots/MOTEUR-V21.md): the output-opening policy sits first and depends on
+// nothing Android, so the host tests include this header with PS_OUTPUT_POLICY_ONLY and prove it.
+#include <cstdint>
+
+namespace ps {
+
+struct OutputOpenPolicy {
+    // Result of one open: the stream could not be opened, or it opened shared, or exclusive.
+    enum Got : int { Failed = -1, Shared = 0, Exclusive = 1 };
+    struct Outcome {
+        Got got = Failed;
+        int attempts = 0;
+    };
+
+    // Opens the output. open(bool exclusive) -> Got; close() closes what open() returned;
+    // sleepMs(int) waits; log(const char* what, int a, int b) writes the engine log (never the
+    // audio thread: this runs where streams are opened).
+    template <typename Open, typename Close, typename Sleep, typename Log>
+    static Outcome open(bool wantExclusive, Open&& open, Close&& close, Sleep&& sleepMs, Log&& log) {
+        (void)close;
+        (void)sleepMs;
+        (void)log;
+        Outcome out;
+        out.got = open(wantExclusive);
+        out.attempts = 1;
+        return out;
+    }
+
+    // Underruns the buffer tuning may answer: newXruns seen msSinceStart after the stream started.
+    static int countableXruns(int newXruns, int64_t msSinceStart) {
+        (void)msSinceStart;
+        return newXruns;
+    }
+
+    // Bursts of buffer for a freshly opened output: tunedBursts is what underruns taught,
+    // userBursts the user's setting.
+    static int burstsAtOpen(int tunedBursts, int userBursts, bool latencyTest) {
+        (void)userBursts;
+        (void)latencyTest;
+        return tunedBursts;
+    }
+};
+
+}  // namespace ps
+
+#ifndef PS_OUTPUT_POLICY_ONLY
+
 #include <oboe/Oboe.h>
 
 #include <atomic>
@@ -169,3 +216,5 @@ private:
 };
 
 }  // namespace ps
+
+#endif  // PS_OUTPUT_POLICY_ONLY

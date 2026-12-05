@@ -108,7 +108,8 @@ fun QuickFxPanel(ch: Int, channel: Channel, actions: QuickFxActions, kind: Sound
     var auditioning by remember(ch) { mutableStateOf<String?>(null) }
     // L02 (DIALOG-85): over a chain set by hand (no ready-made ambience matches it), an ambience asks before it overwrites.
     var pending by remember(ch) { mutableStateOf<String?>(null) }
-    val handSet = current == null && channel.inserts.any { it.effect != com.pocketstudio.model.EffectType.NONE }
+    val handSet = current == null && (channel.inserts.any { it.effect != com.pocketstudio.model.EffectType.NONE } ||
+        Macros.sanitized(channel.macros).withIndex().any { (i, v) -> kotlin.math.abs(v - Macros.DEFAULTS[i]) > 0.01f })
     val choose: (String) -> Unit = { id -> if (handSet) pending = id else actions.applyFx(ch, id) }
     pending?.let { id ->
         com.pocketstudio.ui.ScaledAlertDialog(

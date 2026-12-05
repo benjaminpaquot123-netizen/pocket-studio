@@ -162,6 +162,20 @@ class L02MixTest {
         assertEquals(listOf(1 to "underwater"), applied)
     }
 
+    /** DIALOG-85: « Annuler » keeps the chain; quick controls set by hand count as a set chain too. */
+    @Test
+    fun dialog85_cancelKeepsHandSetQuickControls() {
+        val mine = Channel(macros = listOf(0.5f, 0.7f, 0f, 0f))
+        compose.setContent { PocketStudioTheme { Column(Modifier.verticalScroll(rememberScrollState())) { QuickFxPanel(1, mine, actions.quick) } } }
+        compose.waitForIdle()
+        compose.onNodeWithTag("fx_preset_underwater").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("fx_overwrite_cancel").performClick()
+        compose.waitForIdle()
+        assertTrue("cancel overwrote the chain: $applied", applied.isEmpty())
+        assertEquals(0, compose.onAllNodesWithTag("fx_overwrite").fetchSemanticsNodes().size)
+    }
+
     /** DIALOG-85, the other way: a track still as it came (or on a ready-made ambience) takes the next one at once. */
     @Test
     fun dialog85_anAmbienceOverNothingHandSetIsTakenAtOnce() {

@@ -375,7 +375,9 @@ internal fun Modifier.shownWhen(selected: Boolean): Modifier = if (!selected) th
     val reveal = LocalRowReveal.current
     if (reveal == null) this else onPlaced { c ->
         val x = c.positionInParent().x.toInt()
-        reveal.target = x..(x + c.size.width)
+        // Already its own start, stretched over its « Son » button ([revealEnd]): no write, no needless recomposition.
+        val t = reveal.target
+        if (t == null || t.first != x || t.last < x + c.size.width) reveal.target = x..(x + c.size.width)
     }
 }
 

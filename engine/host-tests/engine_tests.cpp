@@ -474,7 +474,12 @@ void testRoundTripAnalysisIsFast() {
     CHECK(r.latencyFrames == delay);
     CHECK(plainLag == delay);
     CHECK(r.confidence > 20.0);
+#if defined(__SANITIZE_ADDRESS__)
+    // Under AddressSanitizer every memory access is instrumented, which flattens the speed ratio:
+    // the speed claim is checked by the plain host-tests job, correctness above still runs here.
+#else
     CHECK(best * 3.0 < plainMs);
+#endif
 }
 
 // Full path through Engine::process: speaker -> simulated room (delay + noise) -> microphone.

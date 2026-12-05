@@ -199,6 +199,10 @@ class SessionActions(
     val newScene: () -> Unit = {},
     /** Empties the scene shown. */
     val clear: () -> Unit = {},
+    /** REV-73: whether scene (index) can be taken out (empty, not the only one, nothing names it). */
+    val canRemoveScene: (Int) -> Boolean = { false },
+    /** REV-73: empty scene (index) taken out, the scenes after it closing up (one undo step). */
+    val removeScene: (Int) -> Unit = {},
     /** Names scene (index) after a song section (blank: its letter alone). */
     val rename: (Int, String) -> Unit = { _, _ -> },
     /** Scene (first) dragged onto slot (second): moved or swapped, or put in its place (third: replace). */
@@ -995,7 +999,12 @@ private fun ScenesCard(ui: SessionScreenUi, actions: SessionActions, rename: (In
                 if (named) tr("Renommer la brique %s", letter) else tr("Nommer la brique %s", letter), true, { rename(ui.current) }, "scene_rename", Modifier.weight(1f))
             SceneAction(Icons.Filled.Add, tr("Nouvelle"), tr("Nouvelle brique vide"), true, actions.newScene, "scene_new", Modifier.weight(1f))
             SceneAction(Icons.Filled.ContentCopy, tr("Dupliquer"), tr("Dupliquer la brique %s", letter), true, actions.duplicate, "scene_duplicate", Modifier.weight(1f))
-            SceneAction(Icons.Filled.DeleteSweep, tr("Vider"), tr("Vider la brique %s", letter), !empty, actions.clear, "scene_clear", Modifier.weight(1f))
+            // REV-73: an empty scene nothing uses has nothing to empty: its tool takes it out instead.
+            if (empty && actions.canRemoveScene(ui.current)) {
+                SceneAction(Icons.Filled.Delete, tr("Supprimer"), tr("Supprimer %s", letter), true, { actions.removeScene(ui.current) }, "scene_remove", Modifier.weight(1f))
+            } else {
+                SceneAction(Icons.Filled.DeleteSweep, tr("Vider"), tr("Vider la brique %s", letter), !empty, actions.clear, "scene_clear", Modifier.weight(1f))
+            }
         }
     }
 }

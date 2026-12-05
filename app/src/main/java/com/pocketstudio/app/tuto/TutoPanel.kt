@@ -1750,7 +1750,9 @@ internal fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine:
     // language) they get a row of their own, « ← Précédent » and « Suivant → » in words under them (it was « Éco… »
     // twice and an arrow).
     val nextWords = if (chapterEnd) tr("Chapitre suivant") else tr("Étape suivante")
-    val beside = primary == Primary.NEXT && besideFits(words, nextWords)
+    // FIX-T144 (CI 1013): with the head shed, the way to the chapters stands in the steps' row; the other buttons
+    // then keep a row of their own, not to crowd it.
+    val beside = primary == Primary.NEXT && !headGone && besideFits(words, nextWords)
     // The step done's one way on, filled, at the row's end where « Suivant → » stands while the step is on.
     val nextBig: @Composable (Modifier) -> Unit = { m ->
         Button(
@@ -1785,7 +1787,12 @@ internal fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine:
         }
         // Testers: two ways on (« Étape suivante » and « Suivant → ») puzzled them; the step done has only the filled one,
         // in « Suivant → »'s place (n° 23, F004).
-        if (primary == Primary.NEXT) Box(Modifier.weight(1f).padding(start = 8.dp), contentAlignment = Alignment.CenterEnd) { nextBig(Modifier) }
+        // FIX-T144 (CI 1013, fr pro): a step done with the head shed held only « Étape suivante → »: the chapters
+        // stood nowhere. « Chapitres » stays between the steps, as while the step is on.
+        if (primary == Primary.NEXT) Row(Modifier.weight(1f).padding(start = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.End), verticalAlignment = Alignment.CenterVertically) {
+            if (headGone) ArrowWithWord(Icons.AutoMirrored.Filled.List, tr("Chapitres"), "tuto_chapters", still, actions.chapters, Neon.TextPrimary)
+            nextBig(Modifier.weight(1f, fill = false))
+        }
         else Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
             if (headGone) ArrowWithWord(Icons.AutoMirrored.Filled.List, tr("Chapitres"), "tuto_chapters", still, actions.chapters, Neon.TextPrimary)
         }

@@ -51,6 +51,12 @@ Shard de `ScenariosVraisEcransTest` d'après `scripts/ci/shards.py plan` à la t
 - Arrêté à 3 sur 20 à la demande de Benjamin (2026-12-05 : « On stoppe ») : 20 passages auraient pris environ
   11 heures. Les deux correctifs restent donc **« tentés »** au sens de FIX-P4C, jusqu'au constat des prochaines CI.
 
+## Relecture neuve
+
+Rien de grave. Deux petits points corrigés (`db1ae1d1`) : le rejeu I2 vérifie qu'il a bien rejoué, et le rejeu I1 rend
+le nom de nouveau projet qu'il avait emprunté. Après correction : `RvmOverviewRetryTest` 2 sur 2 vert, rejeu I1 vert
+(téléphone et tablette).
+
 ## Proposition au chef (hors de mes fichiers)
 
 Le même piège guette toute classe de `app/src/test` sur la règle v1 qui affiche l'appli et dont un modèle publie

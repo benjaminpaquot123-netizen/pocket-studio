@@ -133,4 +133,18 @@ class L02MixTest {
         console(channels = channels)
         compose.onNodeWithTag("strip_fx_0").assertIsDisplayed()
     }
+
+    /** CMA-64: « À 200 %, je lis en entier « Ce qui bouge… » sous la tranche. » */
+    @Test
+    @Config(fontScale = 2.0f)
+    fun cma64_atTwiceTheTextTheMovesButtonReadsWhole() {
+        console(moves = mapOf(0 to 12))
+        compose.onNodeWithTag("strip_more_0").performClick()
+        compose.waitForIdle()
+        val node = compose.onNodeWithText("Ce qui bouge (12)", substring = true).performScrollTo().fetchSemanticsNode()
+        val layouts = mutableListOf<TextLayoutResult>()
+        node.config.getOrNull(SemanticsActions.GetTextLayoutResult)?.action?.invoke(layouts)
+        assertTrue(layouts.isNotEmpty())
+        assertFalse("« Ce qui bouge (12) » is cut", layouts.first().hasVisualOverflow)
+    }
 }

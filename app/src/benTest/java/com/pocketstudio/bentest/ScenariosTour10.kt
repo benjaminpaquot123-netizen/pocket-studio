@@ -331,7 +331,7 @@ class ScenariosTour10(
             ctrl("MISC-17", "", "jamais « tuto Facile »", "Je ne lis pas « tuto Facile » : le mode s'appelle Simple partout.", 15, "fr;$AIDE;sansmots=(?i)tuto facile"),
             ctrl("MISC-05", "", "fermer le choix du mode", "Je peux fermer le choix du mode, la carte Pro est là.", 15, "studio;tap=top_mode;vu=mode_card_pro;vu=mode_switch_close;tap=mode_switch_close;pasvu=mode_switch"),
             ctrl("G-2", "", "reprendre en paysage", "En paysage, la grande carte de l'accueil me laisse rouvrir mon morceau d'une touche.", 20, "choix;paysage;vu=launch_continue;tap=launch_continue;$STUDIO_ONGLETS"),
-            ctrl("mo11", "", "titre et Défi du Live", "Je lis le titre et « Défi » en haut des pads du Live.", 15, "choix;tap=launch_padlive;vu=padlive_title;vu=padlive_challenge_open"),
+            ctrl("mo11", "", "titre et Défi du Live", "Je lis le titre et « Défi » en haut des pads du Live.", 15, "choix;tap=launch_padlive;vu=padlive_title@30000;vu=padlive_challenge_open;tap=padlive_back;pasvu=padlive@5000"),
         )
 
         /** Each check's defects (its id → the codes of PLAN-TOUR-10 and TRI-ECRANS-10). */
@@ -350,7 +350,7 @@ class ScenariosTour10(
         val NEUFS: List<Scenario> = listOf(
             neuf("curieux_aide", C, "Curieux : ouvrir l'Aide", "la page d'Aide s'ouvre", 15, AIDE),
             neuf("curieux_tuto_choix", C, "Curieux : le choix des tutos, puis retour", "le choix des tutos s'ouvre et son bouton retour le ferme", 20, "$AIDE;tap=help_tuto;vu=tuto_chooser;tap=tuto_chooser_back;pasvu=tuto_chooser"),
-            neuf("curieux_padlive_retour", C, "Curieux : les pads, puis Retour", "Retour depuis les pads ramène à l'accueil", 15, "choix;tap=launch_padlive;vu=padlive_title;retour;vu=launch"),
+            neuf("curieux_padlive_retour", C, "Curieux : les pads, puis Retour", "Retour depuis les pads ramène à l'accueil", 15, "choix;tap=launch_padlive;vu=padlive_title@30000;retour;pasvu=padlive@5000;vu=launch"),
             neuf("curieux_partager_ferme", C, "Curieux : ouvrir et fermer Partager", "la feuille Partager se ferme par sa croix", 15, "studio;$PARTAGER;vu=share_sheet;tap=share_close;pasvu=share_sheet"),
             neuf("curieux_lecture_pouce", C, "Curieux : le gros bouton lecture", "le gros bouton lance le son et l'arrête", 15, "studio;tap=thumb_play;sonne;tap=thumb_play;arret"),
             neuf("curieux_mode_simple", C, "Curieux : passer en mode Simple", "les onglets du mode Simple apparaissent", 15, "simple;vuexp=^tab_simple_.+"),
@@ -380,7 +380,7 @@ class ScenariosTour10(
             neuf("confirme_paysage_retour", F, "Confirmé : Retour en paysage", "en paysage, Retour ferme la feuille du tempo et laisse le studio", 20, "studio;paysage;tap=top_tempo;vu=tempo_sheet;retour;pasvu=tempo_sheet;$STUDIO_ONGLETS;debout"),
             neuf("confirme_simple_en_jouant", F, "Confirmé : passer en Simple en jouant", "le passage en Simple pendant la lecture ne fait aucun décrochage", 25, "studio;jouer;simple;propre"),
             neuf("confirme_partage_jouer", F, "Confirmé : Partager pendant la lecture", "le son continue sans décrochage, feuille Partager ouverte puis fermée", 25, "studio;jouer;$PARTAGER;vu=share_sheet;sonne;tap=share_close;pasvu=share_sheet;sonne;propre;arreter"),
-            neuf("confirme_padlive_defi", F, "Confirmé : le Défi des pads", "le Défi s'ouvre et montre ses points", 20, "choix;tap=launch_padlive;tap=padlive_challenge_open;vu=padlive_challenge_dots"),
+            neuf("confirme_padlive_defi", F, "Confirmé : le Défi des pads", "le Défi s'ouvre et montre ses points", 20, "choix;tap=launch_padlive;vu=padlive_title@30000;tap=padlive_challenge_open;vu=padlive_challenge_dots;tap=padlive_back;pasvu=padlive@5000"),
             neuf("confirme_tablette_live", F, "Confirmé sur tablette : jouer dans le Live", "sur tablette, le Live lance et arrête le son", 25, "tablette;studio;tap=tab_Live;vu=live_screen;tap=live_play;sonne;tap=live_play;arret"),
 
             neuf("pro_charge_jungle_30s", P, "Pro : 30 s de jungle sous charge", "aucun bloc à plus de 100 % ni décrochage pendant 30 s de jungle", 100, "scen=style:jungle;jouer;charge=30000;propre;arreter"),

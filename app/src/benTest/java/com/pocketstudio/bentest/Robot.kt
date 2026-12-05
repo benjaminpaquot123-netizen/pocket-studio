@@ -78,7 +78,7 @@ object Robot {
     const val PARTIE = 30
 
     /** The time the way back to the studio has after a failure (v18, W3). */
-    private const val REMISE_MS = 150_000L
+    private const val REMISE_MS = 60_000L
 
     /** The essai éclair (T0) and « Tout tester » (T1, niveau 1). */
     const val ECLAIR = "eclair"
@@ -584,6 +584,34 @@ private class AppliReelle(private val app: Application, private val main: MainTh
         val store = ProjectOpening.projectStore(app)
         store.list().mapNotNull { id -> runCatching { store.load(id) }.getOrNull()?.let { id to disque(it) } }.toMap()
     }.getOrNull()
+
+    override fun projetLive(): Boolean? = main.run {
+        val a = tracker.studio as? ComponentActivity ?: return@run null
+        ViewModelProvider(a)[RhythmViewModel::class.java].project.value.padLive.home
+    }
+
+    override fun projetId(): String? = main.run {
+        val a = tracker.studio as? ComponentActivity ?: return@run null
+        ViewModelProvider(a)[RhythmViewModel::class.java].projectId
+    }
+
+    override fun chansons(): Set<String>? = runCatching {
+        com.pocketstudio.app.projects.projectCatalog(app).list().filter { !it.padLive && !it.unreadable }.map { it.id }.toSet()
+    }.getOrNull()
+
+    /** By the list's own model, as « Mes projets › Nouveau » does (its name, its mode, the list refreshed), without opening it. */
+    override fun creerChanson(): String? {
+        val made = java.util.concurrent.atomic.AtomicReference<String?>(null)
+        val asked = main.run {
+            val a = tracker.studio as? ComponentActivity ?: return@run false
+            ViewModelProvider(a)[com.pocketstudio.app.projects.ProjectsViewModel::class.java]
+                .create(com.pocketstudio.app.ui.PROJECT_STARTERS.first().second()) { id -> made.set(id) }
+            true
+        }
+        if (asked != true) return null
+        attendre(15_000) { made.get() != null }
+        return made.get()
+    }
 
     /** Waits (on the robot's thread) until [ok], at most [ms]. */
     private fun attendre(ms: Long, ok: () -> Boolean): Boolean {

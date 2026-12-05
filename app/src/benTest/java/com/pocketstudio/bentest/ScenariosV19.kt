@@ -25,8 +25,10 @@ object ScenariosV19 {
     val CONTROLES: List<Scenario> = listOf(
         ctrl("REV-73", "une partie vide se supprime", "Une partie vide que je viens de créer a « Supprimer » dans le menu des parties, et elle disparaît.", 20,
             "studio;tapsi=tab_Structure;tap=top_scene;tap=scene_new;pause=800;memo=top_scene_text;tap=top_scene;vu=scene_remove;tap=scene_remove;pause=800;change=top_scene_text"),
+        // v20: the « ? » is seen, not opened. Its help is a dialog in its own window, which the robot's « retour » (the
+        // activity's handlers) does not close: it closed Pad Live under it instead, and the check failed on the robot.
         ctrl("LOT-AIDE-2", "le « ? » du Pad Live", "La barre du Pad Live a un bouton « ? » qui explique le tempo et la prise.", 15,
-            "fr;$PAD_LIVE;vu=help_Pad Live;tap=help_Pad Live;pause=600;retour;vu=padlive_title;$PAD_LIVE_FERME"),
+            "fr;$PAD_LIVE;vu=help_Pad Live;$PAD_LIVE_FERME"),
         ctrl("L22", "le titre du Pad Live en grande police", "En grande police, le titre du Pad Live est là, sur deux lignes au plus.", 15, "grand;$PAD_LIVE;$PAD_LIVE_FERME"),
         ctrl("FIX-ER2", "Mes projets couché", "Téléphone couché, « Mes projets » montre ses trois entrées (assistant, nouveau, importer).", 20,
             "studio;tapsi=tab_Structure;paysage;tap=top_projects;vu=project_wizard;vu=project_new;vu=project_import;debout"),

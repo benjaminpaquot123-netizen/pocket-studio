@@ -47,6 +47,18 @@ interface Appli {
     /** Every project on the disk (« Mes projets »): its id to what its file holds; null when it cannot be read here. */
     fun projets(): Map<String, ProjetVu.Disque>? = null
 
+    /** Whether the open project is Pad Live's own (« Continuer » then reopens Pad Live, never the studio); null when unknown. */
+    fun projetLive(): Boolean? = null
+
+    /** The open project's id (cheap: nothing read from the disk); null when unknown. */
+    fun projetId(): String? = null
+
+    /** The songs « Mes projets » lists (never Pad Live's project, never an unreadable one); null when it cannot be read here. */
+    fun chansons(): Set<String>? = null
+
+    /** A new song on the disk (not opened), as « Mes projets › Nouveau » makes one; its id, null when not possible here. */
+    fun creerChanson(): String? = null
+
     /** The song's part the app plays (its index); null when unknown here or not playing. */
     fun partieJouee(): Int? = null
 
@@ -421,16 +433,66 @@ class EssaiEclair(
         j.await("launch")
     }
 
+    /** The last song the studio showed: the one opened again after Pad Live took its place. */
+    private var dernierMorceau: String? = null
+
+    /** Pad Live in front: closed by its own « ← » (else the phone's « retour »), which leads home. */
+    private fun fermerPadLive() {
+        if (!j.exists("padlive")) return
+        if (j.exists("padlive_back")) runCatching { j.tap("padlive_back", 2_000) }.onFailure { appli.retour() } else appli.retour()
+        j.awaitGone("padlive", 5_000)
+        j.awaitAny("launch", "projects", *STUDIO, timeoutMs = 10_000)
+    }
+
+    /** From home or « Mes projets », with Pad Live's project open: a song opened from the list (made when there is none). */
+    private fun ouvrirMorceau() {
+        var ids = appli.chansons() ?: error("le projet ouvert est celui du Pad Live et la liste des morceaux ne se lit pas ici")
+        var cree = false
+        if (ids.isEmpty()) {
+            ids = setOf(appli.creerChanson() ?: error("le projet ouvert est celui du Pad Live et aucun morceau ne peut être créé"))
+            cree = true
+        }
+        if (!j.exists("projects")) {
+            j.tap("launch_projects")
+            j.await("projects")
+        }
+        fun visible() = ids.filter { j.exists("project_$it") }.let { v -> v.firstOrNull { it == dernierMorceau } ?: v.firstOrNull() }
+        if (!attendre(20_000) { visible() != null } && !cree) {
+            // Songs there but none on the screen (a long list, Pad Live's project on top): a new one comes first.
+            ids = setOf(appli.creerChanson() ?: error("aucun morceau visible dans « Mes projets » et aucun ne peut être créé"))
+            cree = true
+            attendre(20_000) { visible() != null }
+        }
+        val id = visible() ?: error("le morceau à rouvrir n'apparaît pas dans « Mes projets »")
+        j.tap("project_$id")
+        carnet.add(Carnet.NOTE, "robot", "le projet ouvert était celui du Pad Live : " + (if (cree) "un morceau est créé et ouvert" else "un morceau est rouvert") + " pour retrouver le studio")
+        j.awaitAny(*STUDIO, "padlive", "wizard", "new_project", timeoutMs = 30_000)
+        fermerAssistant()
+    }
+
     /** From anywhere to the open song with the Pro tabs (the top bar's mode chip › Pro when the app is in the Mode simple). */
     internal fun auStudioPro() {
         if (j.exists("welcome")) plusTard()
         fermerAssistant()
-        if (j.exists("projects") && !j.exists("launch")) {
-            j.tap("projects_back")
-            j.await("launch")
+        fermerPadLive()
+        // v20: once Pad Live was opened its « Live » project is the open one, and « Continuer » reopens Pad Live (by
+        // design): the studio then only comes by opening a song from « Mes projets ».
+        if ((j.exists("launch") || j.exists("projects")) && appli.projetLive() == true) {
+            ouvrirMorceau()
+        } else {
+            if (j.exists("projects") && !j.exists("launch")) {
+                j.tap("projects_back")
+                j.await("launch")
+            }
+            if (j.exists("launch")) j.continueLastProject()
         }
-        if (j.exists("launch")) j.continueLastProject()
-        j.awaitAny(*STUDIO, timeoutMs = 30_000)
+        j.awaitAny(*STUDIO, "padlive", timeoutMs = 30_000)
+        if (j.exists("padlive")) {
+            fermerPadLive()
+            ouvrirMorceau()
+            j.awaitAny(*STUDIO, timeoutMs = 30_000)
+        }
+        if (appli.projetLive() == false) appli.projetId()?.let { dernierMorceau = it }
         if (j.exists("guide_panel")) runCatching { j.tap("guide_bar") }
         if (!j.exists("tab_Mix")) {
             j.tap("top_mode")

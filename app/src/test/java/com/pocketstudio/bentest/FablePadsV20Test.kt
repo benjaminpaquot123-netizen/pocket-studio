@@ -78,7 +78,7 @@ class FablePadsV20Test {
                         songs.forEach { add("project_$it") }
                         if (live) add("project_$LIVE")
                     }
-                    else -> addAll(listOf("space_bar", "tab_Mix", "tab_Live", "tab_Structure", "tab_Sons", "top_projects", "top_mode"))
+                    else -> addAll(listOf("space_bar", "tab_Mix", "tab_Live", "tab_Structure", "tab_Sons", "track_sound_0", "top_projects", "top_mode"))
                 }
             }
         }
@@ -137,6 +137,14 @@ class FablePadsV20Test {
         }
 
         override fun studioDevant() = true
+        override fun projetLive(): Boolean? = open == LIVE
+        override fun chansons(): Set<String>? = songs.toSet()
+        override fun creerChanson(): String? {
+            created++
+            return "song${songs.size + 2}".also { songs += it }
+        }
+
+        override fun projetId(): String? = open
         override fun export() = Appli.ExportVu(false, emptyList(), null)
         override fun capture(file: File) = false
         override fun demander(question: String, maxMs: Long): Boolean? = null

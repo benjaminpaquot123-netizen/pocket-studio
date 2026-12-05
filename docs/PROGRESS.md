@@ -119,3 +119,5 @@ Page courte, lue par le chef à chaque début de session. Tout ce qui date d'ava
 
 ## Ce qui n'est pas vert
 Voir `docs/audits/ultra/EN-COURS.md`, même rubrique.
+
+- 2026-12-05 18 h 4x : MOTEUR-V21 entré (CI 1036 verte). En cours : correction dnb du paquet son (CI 1035 rouge), ROBOT-V22. Ensuite : BenStudio Test v22, puis lots TRI-BASE (12 bloquants d'abord).

@@ -147,7 +147,8 @@ void testTuningAcrossReopens() {
         answered = xruns;
     };
     auto openStream = [&](bool latencyTest) {
-        tuned = Policy::burstsAtOpen(tuned, user, latencyTest);
+        const int bursts = Policy::burstsAtOpen(tuned, user, latencyTest);
+        if (!latencyTest) tuned = bursts;  // as AudioHost::openOutput: the test keeps what was learned
         startedAt = nowMs;
     };
     openStream(false);
@@ -165,6 +166,13 @@ void testTuningAcrossReopens() {
     CHECK(tuned == user);
     CHECK(Policy::burstsAtOpen(5, 2, true) == 2);   // a latency test measures the smallest buffer
     CHECK(Policy::burstsAtOpen(5, 2, false) == 5);  // a reopen keeps what underruns taught
+
+    // A size learned from underruns survives a latency test (the test measures with its own).
+    tuned = 4;
+    openStream(true);
+    openStream(false);
+    CHECK(tuned == 4);
+    tuned = user;
 
     // A real underrun once the stream runs still grows the buffer.
     nowMs += 3000;

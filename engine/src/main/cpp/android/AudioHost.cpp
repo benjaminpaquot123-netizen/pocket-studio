@@ -107,9 +107,10 @@ bool AudioHost::openOutputLocked(oboe::SharingMode sharing, bool latencyTest) {
     }
     // Two bursts is the usual sweet spot between latency and glitch safety (user setting),
     // grown by info() after underruns (tunedBursts_), kept across reopens; the latency test
-    // measures with the user's setting.
-    tunedBursts_ = OutputOpenPolicy::burstsAtOpen(tunedBursts_, bufferBursts_, latencyTest);
-    output_->setBufferSizeInFrames(output_->getFramesPerBurst() * tunedBursts_);
+    // measures with the user's setting and leaves the learned size for the next usual output.
+    const int bursts = OutputOpenPolicy::burstsAtOpen(tunedBursts_, bufferBursts_, latencyTest);
+    if (!latencyTest) tunedBursts_ = bursts;
+    output_->setBufferSizeInFrames(output_->getFramesPerBurst() * bursts);
     output_->setPerformanceHintEnabled(true);
     outputOpenedMs_ = steadyNowMs();
     LOGI("output: rate=%d burst=%d buffer=%d api=%s sharing=%s mmap=%d attempts=%d", output_->getSampleRate(),

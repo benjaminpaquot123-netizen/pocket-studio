@@ -1855,3 +1855,4 @@
 - 2026-12-05 · FABLE-PADS-V20 a coûté 50,11 $ (> 2 $) : prix d'un lot Fable annoncé à Benjamin (~49 $), qu'il a accepté ; pas de changement de taille de lot. Retour arrière : aucun.
 - 2026-12-05 · Lot ROBOT-V21 ouvert en Opus à 8 défauts (≥ 6) sur le premier rapport v20 ; les « vrais bugs » N29/P-g12 sont d'abord vérifiés dans le code avant d'être comptés. Retour arrière : aucun.
 - 2026-12-05 · ROBOT-V21 a coûté 11,40 $ (> 2 $, Opus, 8 défauts) : dans la moyenne des lots robot récents ; pas de changement de taille de lot. Retour arrière : aucun.
+- 2026-12-05 · Trois lots son ouverts en même temps (SON-BOOMBAP, SON-DNB-MELODIE, SON-JUNGLE), dont deux dans scripts/packs/recipes/bass.json, à la demande de Benjamin (« tu peux déjà ouvrir 3 discussions séparées ») : dérogation à « un fichier = un lot » ; chaque lot ne touche que son bloc de style, le chef régénère StyleRecipes.kt à la fusion. Retour arrière : fusionner un seul lot à la fois.

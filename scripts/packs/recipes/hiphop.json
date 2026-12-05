@@ -136,7 +136,8 @@
    },
    {
     "on": "chords",
-    "insert": "VINYL"
+    "insert": "VINYL",
+    "params": [0.4, 0.0, 0.0, 1.0]
    },
    {
     "on": "chords",

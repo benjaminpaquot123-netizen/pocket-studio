@@ -15,6 +15,7 @@
   "bpm": 174,
   "swing": 0.05,
   "root": "F",
+  "default_mood": "happy",
   "drums": [
    {
     "role": "kick",
@@ -65,10 +66,10 @@
    "happy": {
     "scale": "major",
     "degrees": [
-     5,
-     3,
      0,
-     4
+     4,
+     5,
+     3
     ]
    },
    "future": {
@@ -93,9 +94,9 @@
   "chords": {
    "type": "pad",
    "rhythm": "X---------------",
-   "voicing": "seventh",
+   "voicing": "triad",
    "octave": 4,
-   "sound": "pack:sel_dnb:pad|Nappe"
+   "sound": "Nappe chaude"
   },
   "bass": {
    "pattern": "R-------..R-----R-------..R--/O-R-------..R-----R---5---..R-3-..",
@@ -107,10 +108,10 @@
   },
   "lead": {
    "type": "riff",
-   "pattern": "R---..5---..O---..5-..3-R-------....O-..7-..5---..3-R-----------",
+   "pattern": "O---5---3-5-O---5---3---R-------O---5---3-5-O-5-3---5---R-------",
    "arp_rate": 0,
    "octave": 4,
-   "sound": "Supersaw"
+   "sound": "Pluck"
   },
   "acid": {
    "use": false,
@@ -130,6 +131,7 @@
   "fx": [
    {
     "on": "bass",
+    "preset": "growl",
     "insert": "PUMP"
    },
    {
@@ -523,14 +525,13 @@
   "drums": [
    {
     "role": "kick",
-    "layers": ["kit:kick"],
     "pattern": "X.X.......Xx....X.X.......X.....",
-    "source": "jungle",
+    "source": "lib:jungle:kick_20",
     "tip_fr": "Les grosses caisses de l'« Amen » : un solo de batterie de quelques secondes sur un disque de 1969, découpé et accéléré dans des milliers de morceaux. Deux coups rapprochés au début, deux autres après le 3."
    },
    {
     "role": "snare",
-    "pattern": "....X..o.x..X..o....X..o.3....X.",
+    "pattern": "....X....x..X.......X....3....X.",
     "source": "lib:sel_dnb:snare",
     "tip_fr": "La caisse claire de l'Amen avec ses petits coups en cascade et un roulement ; dans la 2e mesure, le dernier coup arrive en retard : c'est la signature."
    },
@@ -656,6 +657,16 @@
    },
    {
     "on": "snare",
+    "insert": "PARAM_EQ",
+    "params": [
+     0.5,
+     0.5,
+     0.4,
+     0.63
+    ]
+   },
+   {
+    "on": "snare",
     "reverb": 0.15
    }
   ],
@@ -671,7 +682,7 @@
   "loop": {
    "sound": "sel_dnb:break",
    "bars": 4,
-   "db": -12
+   "db": -20
   }
  },
  {

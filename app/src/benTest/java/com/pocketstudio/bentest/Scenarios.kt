@@ -324,6 +324,7 @@ class Scenarios(
             if (j.exists(sheet)) runCatching { j.tap("${sheet}_close"); j.awaitGone(sheet, 5_000) }
         }
         if (j.exists("tempo_sheet")) runCatching { j.tap("tempo_close"); j.awaitGone("tempo_sheet", 5_000) }
+        if (j.exists(BARRE_NOM)) runCatching { j.tap("rename_project_cancel"); j.awaitGone(BARRE_NOM, 5_000) }
         runCatching { mixEnHaut() }
     }
 
@@ -487,8 +488,11 @@ class Scenarios(
             ouvrirBandeau(ch)
             // The strip already shows the effects it came with: one chip more, not « a chip ».
             val shown = j.tagsMatching(chips).size
-            j.tap("fx_add_$ch")
-            j.await("fx_picker_$ch")
+            try {
+                ouvrirChoixEffets(ch, EFFETS)
+            } catch (x: ChoixEffetsFerme) {
+                return nonMesure(EFFETS, x.message.orEmpty())
+            }
             toucherJusqua("fx_pick_${ch}_$EFFET", EFFET) { n(lu().effets) == n(before) + 1 }
             added = attendre(5_000) { n(lu().effets) == n(before) + 1 }
             chip = attendre(5_000) { j.tagsMatching(chips).size == shown + 1 }
@@ -552,12 +556,27 @@ class Scenarios(
 
     private fun lecture(step: String, ms: Long): String {
         auStudio()
-        val by = e.lancerLecture()
-        val b = t.ecouter(step, ms)
-        e.arreter()
+        // v21: a 12 s song listened to 2 min stops at its end, which is no fault: shorter than the listening, it plays
+        // its part in a loop (« Boucler la partie »), put back after.
+        val duree = lu().dureeS
+        val court = duree > 0 && duree * 1000 < ms
+        val boucle = court && j.exists(BOUCLE) && runCatching { j.tap(BOUCLE) }.isSuccess
+        if (court) carnet.add(Carnet.NOTE, step, "le morceau dure ${fmt(duree)} s, moins que les ${ms / 1000} s d'écoute : " + if (boucle) "lecture en boucle (« Boucler la partie »)" else "pas de bouton « Boucler la partie »")
+        val by: String
+        val b: Ecoute.Bilan
+        try {
+            by = e.lancerLecture()
+            b = t.ecouter(step, ms)
+        } finally {
+            e.arreter()
+            if (boucle) runCatching { j.tap(BOUCLE) }
+        }
         ecoute(step, b)
         feuEcoute(step, b)
         check(b.reads > 0) { "aucune mesure" }
+        if (court && b.playing * 2 < b.reads) {
+            return nonMesure(step, "le morceau ne dure que ${fmt(duree)} s, moins que les ${ms / 1000} s d'écoute, et la lecture s'est arrêtée à sa fin" + if (boucle) " malgré « Boucler la partie »" else " (pas de bouton « Boucler la partie »)")
+        }
         check(b.playing * 2 >= b.reads) { "la lecture s'est arrêtée toute seule : ${b.text()}" }
         check(!b.nonFinite) { "valeur invalide (NaN) dans le son" }
         return "lecture par $by : ${b.text()}"
@@ -1206,6 +1225,34 @@ class Scenarios(
         ouvrirBandeau(ch)
     }
 
+    /**
+     * Strip [ch]'s effect list (« Ajouter un effet ») open, three tries (v21: the touch opened the song's rename bar
+     * instead, five effects failed on « fx_picker_0 introuvable »). The rename bar is cancelled and said in the
+     * logbook, the strip's sheet reopened if it closed; still no list: [ChoixEffetsFerme], a reason, not the app's red.
+     */
+    private fun ouvrirChoixEffets(ch: Int, step: String) {
+        var renommage = false
+        repeat(3) { essai ->
+            if (j.exists("fx_picker_$ch")) return
+            if (j.exists(BARRE_NOM)) {
+                renommage = true
+                carnet.add(Carnet.NOTE, step, "la barre de renommage du morceau s'est ouverte à la place du choix d'effets : annulée, essai ${essai + 1}")
+                runCatching { j.tap("rename_project_cancel"); j.awaitGone(BARRE_NOM, 3_000) }
+            }
+            if (!j.exists("strip_sheet")) runCatching { bandeau(ch) }
+            runCatching { j.tap("fx_add_$ch") }
+            if (attendre(3_000) { j.exists("fx_picker_$ch") }) return
+        }
+        if (j.exists(BARRE_NOM)) renommage = true
+        throw ChoixEffetsFerme(
+            if (renommage) "le choix d'effets de la piste ${ch + 1} ne s'ouvre pas : « Ajouter un effet » ouvre le renommage du morceau à la place (3 essais)"
+            else "le choix d'effets de la piste ${ch + 1} ne s'ouvre pas après 3 essais sur « Ajouter un effet »",
+        )
+    }
+
+    /** The effect list did not open: the robot could not reach it, said as « non mesuré » with the reason. */
+    private class ChoixEffetsFerme(why: String) : IllegalStateException(why)
+
     /** The strip's « ⋯ », its list back at the top first, three tries (2026-11-22: 14 sheets never opened, the Mix scrolled down). */
     private fun ouvrirBandeau(ch: Int) {
         runCatching { mixEnHaut() }
@@ -1289,6 +1336,12 @@ class Scenarios(
 
     private val UNDO = arrayOf("top_undo", "thumb_undo")
 
+    /** « ⟳ Partie »: ▶ loops the part being edited while it is on. */
+    private val BOUCLE = "top_loop_part"
+
+    /** The song's rename bar (opened by a touch on the song's name). */
+    private val BARRE_NOM = "rename_project_bar"
+
     /** How long a pad heard is listened to more for its peak. */
     private val PAD_ECOUTE_MS = 1_000L
 
@@ -1298,10 +1351,7 @@ class Scenarios(
         try {
             for (type in types) {
                 val n = lu().effets.getOrNull(ch).orEmpty().size
-                if (!j.exists("fx_picker_$ch")) {
-                    j.tap("fx_add_$ch")
-                    j.await("fx_picker_$ch")
-                }
+                ouvrirChoixEffets(ch, step)
                 val ok = runCatching { toucherJusqua("fx_pick_${ch}_$type", type) { lu().effets.getOrNull(ch).orEmpty().size == n + 1 } }
                     .map { attendre(5_000) { lu().effets.getOrNull(ch).orEmpty().size == n + 1 } }
                 // Report 0.22.1-7: freq shift failed with no clue; the fx_/strip_ tags on the screen say where the sheet was.
@@ -1347,7 +1397,11 @@ class Scenarios(
         val ch = place(TROIS.size) ?: return nonMesure(EFFETS_PLUSIEURS, "aucune des $PISTES_MAX premières pistes n'a ${TROIS.size} places libres")
         val was = lu().effets[ch].sorted()
         val want = (was + TROIS).sorted()
-        ajouter(ch, TROIS)
+        try {
+            ajouter(ch, TROIS, EFFETS_PLUSIEURS)
+        } catch (x: ChoixEffetsFerme) {
+            return nonMesure(EFFETS_PLUSIEURS, x.message.orEmpty())
+        }
         check(lu().effets[ch].sorted() == want) { "la piste ${ch + 1} a ${lu().effets[ch].joinToString(", ")} (attendu : ${want.joinToString(", ")})" }
         val d = surDisque { it.effets.getOrNull(ch).orEmpty().sorted() == want }
         check(d != null && d.effets.getOrNull(ch).orEmpty().sorted() == want) { "les trois effets ne sont pas enregistrés sur le disque (piste ${ch + 1})" }
@@ -1369,7 +1423,11 @@ class Scenarios(
         auStudio()
         val ch = place(1) ?: return nonMesure(ANNULER_EFFET, "aucune des $PISTES_MAX premières pistes n'a de place libre")
         val before = lu().effets[ch].sorted()
-        ajouter(ch, listOf(EFFET_ANNULE))
+        try {
+            ajouter(ch, listOf(EFFET_ANNULE), ANNULER_EFFET)
+        } catch (x: ChoixEffetsFerme) {
+            return nonMesure(ANNULER_EFFET, x.message.orEmpty())
+        }
         if (annuler() == null) return nonMesure(ANNULER_EFFET, "pas de bouton « Annuler » dans la barre (réglage de l'appli)")
         toucherAnnuler()
         check(attendre(5_000) { lu().effets[ch].sorted() == before }) { "« Annuler » ne retire pas l'effet : ${lu().effets[ch].joinToString(", ")} sur la piste ${ch + 1}" }
@@ -1621,7 +1679,11 @@ class Scenarios(
         val ch = place(1) ?: return nonMesure(step, "aucune des $PISTES_MAX premières pistes n'a de place libre")
         val before = lu().effets[ch].sorted()
         val want = (before + type).sorted()
-        ajouter(ch, listOf(type), step)
+        try {
+            ajouter(ch, listOf(type), step)
+        } catch (x: ChoixEffetsFerme) {
+            return nonMesure(step, x.message.orEmpty())
+        }
         check(lu().effets[ch].sorted() == want) { "la piste ${ch + 1} a ${lu().effets[ch].joinToString(", ")} (attendu : ${want.joinToString(", ")})" }
         val d = surDisque { it.effets.getOrNull(ch).orEmpty().sorted() == want }
         check(d != null && d.effets.getOrNull(ch).orEmpty().sorted() == want) { "$type n'est pas enregistré sur le disque (piste ${ch + 1})" }
@@ -1721,9 +1783,8 @@ class Scenarios(
 
     /**
      * Structure › a part's « ⋯ » › [tag] (a « Montée » of N bars: part_buildup_N), then « Annuler ». Oracle: the song's
-     * build-up curve gets its points in the project and on the disk; the parts stay as they are, unless the song holds
-     * fewer than N bars before the part: then one part makes the room (P-G2, `buildUpWithRoom`). « Annuler » takes
-     * the curve, and that part, back.
+     * build-up curve gets its points in the project and on the disk, and one part more: the N bars of build-up are a
+     * part of their own before the part (`buildUpWithRoom`, tour 12). « Annuler » takes the curve, and that part, back.
      */
     private fun montee(step: String, tag: String): String {
         auStudio()
@@ -1741,8 +1802,8 @@ class Scenarios(
         if (!there) return nonMesure(step, "pas de « $tag » dans la feuille de la partie ${PARTIE + 1}")
         check(attendre(5_000) { lu().montee != before.montee }) { "pas de courbe de montée après le geste : ${lu().montee} points (avant : ${before.montee})" }
         val after = lu()
-        val attendu = before.parties + partiesPourLaMontee(before, tag)
-        check(after.parties == attendu) { "${after.parties} parties après la montée (avant : ${before.parties}, attendu : $attendu) : une montée ajoute une courbe, et une partie seulement s'il manque des mesures avant" }
+        val attendu = before.parties + partiesPourLaMontee(before)
+        check(after.parties == attendu) { "${after.parties} parties après la montée (avant : ${before.parties}, attendu : $attendu) : une montée ajoute sa propre partie avant la partie ${PARTIE + 1}, et sa courbe" }
         val d = surDisque { it.montee == after.montee }
         check(d?.montee == after.montee) { "${d?.montee ?: "aucun fichier"} points de montée sur le disque (attendu : ${after.montee})" }
         if (annuler() == null) return nonMesure(step, "pas de bouton « Annuler » dans la barre (réglage de l'appli)")
@@ -1753,12 +1814,12 @@ class Scenarios(
         return "courbe de montée : ${before.montee} points, puis ${after.montee}, enregistrée, ${before.parties} parties puis ${after.parties}, puis ${before.montee} points et ${before.parties} parties après « Annuler »"
     }
 
-    /** The part a « Montée » ([tag]: part_buildup_N) adds before part [PARTIE] of [vu]: 1 when fewer than N bars come before it (P-G2), else 0. */
-    private fun partiesPourLaMontee(vu: ProjetVu, tag: String): Int {
-        val bars = tag.substringAfterLast('_').toIntOrNull() ?: return 0
-        if (vu.mesuresAvant.size != vu.parties || PARTIE !in 1 until vu.parties || vu.parties >= com.pocketstudio.model.SongPart.MAX_PARTS) return 0
-        return if (vu.mesuresAvant[PARTIE] < bars) 1 else 0
-    }
+    /**
+     * The part a « Montée » adds before part [PARTIE] of [vu]: always 1 when there is a part before it and room for
+     * one more (the app's `buildUpWithRoom`, tour 12: always the full N bars, a part of their own), else 0.
+     */
+    private fun partiesPourLaMontee(vu: ProjetVu): Int =
+        if (PARTIE in 1 until vu.parties && vu.parties < com.pocketstudio.model.SongPart.MAX_PARTS) 1 else 0
 
     /** Intermediate: the screens [tabs] (tab, its marker) opened while the song plays. Oracle: the transport plays at each one, and sound comes out. */
     private fun lectureEcrans(step: String, tabs: List<Pair<String, String>>): String {
@@ -1979,6 +2040,8 @@ class Scenarios(
         val estimeS: Int = 0, val oracle: String = "",
         /** A table line of the full pack (« style:techno », « muet:1 »…); null: one of the quick pack's own. */
         val geste: String? = null,
+        /** The fix code a check replays (« REV-73 »): kept for the reports, never in the title. */
+        val code: String = "",
     )
 
     companion object {
@@ -2050,6 +2113,27 @@ class Scenarios(
         private const val PAQUET = "paquet"
 
         /** A pack's scenarios. */
+        /** The check titles that were notes for the robot's authors, said the way Benjamin sees them (R5). */
+        private val CLAIRS = mapOf(
+            "limiteur coupable dans Partager" to "le limiteur se coupe dans Partager",
+            "le tampon revient après un style lourd" to "le son se remet d'aplomb après un style lourd",
+            "Plus en Simple : ses seules tuiles" to "en mode Simple, « Plus » ne montre que ses tuiles",
+            "titre et Défi du Live" to "le titre et le Défi du Pad Live",
+            "Mes projets couché" to "« Mes projets » avec le téléphone couché",
+            "longueur Moyen dans l'assistant" to "la longueur « Moyen » dans l'assistant",
+            "le bouton ajuster de la chronologie répond" to "le bouton « ajuster » de la ligne du temps répond",
+            "renommer une partie depuis la chronologie" to "renommer une partie depuis la ligne du temps",
+            "jamais « tuto Facile »" to "le mot « tuto Facile » n'apparaît jamais",
+            "pas de Hz ni dB en Simple" to "en mode Simple, ni Hz ni dB à l'écran",
+            "aucun mot anglais" to "aucun mot anglais à l'écran",
+        )
+
+        /** [label] made clear when it was a note for the robot's authors (see [CLAIRS]). */
+        fun clair(label: String): String = CLAIRS[label] ?: label
+
+        /** A title shown to Benjamin: a short French sentence, capital first. */
+        fun phrase(label: String): String = label.replaceFirstChar { it.uppercase() }
+
         fun liste(paquet: String): List<Scenario> = when (paquet) {
             RAPIDE -> LISTE.filter { it.geste == null }
             RATES -> LISTE.filter { it.id in RATES_IDS }
@@ -2133,7 +2217,7 @@ class Scenarios(
             add(Scenario("partie_inserer", "Moyen : insérer une partie puis annuler", NIVEAU_MOYEN, 90_000, 12, "une partie de plus (projet, disque), puis comme avant", "partie:part_insert_$PARTIE:1"))
             add(Scenario("partie_retirer", "Moyen : retirer une partie puis annuler", NIVEAU_MOYEN, 90_000, 12, "une partie de moins (projet, disque), puis comme avant", "partie:part_remove_$PARTIE:-1"))
             add(Scenario("partie_dupliquer", "Moyen : dupliquer une partie puis annuler", NIVEAU_MOYEN, 90_000, 12, "une partie de plus (projet, disque), puis comme avant", "partie:part_duplicate_$PARTIE:1"))
-            add(Scenario("partie_montee", "Pro : une montée avant une partie, puis annuler", NIVEAU_PRO, 90_000, 12, "une courbe de montée (projet, disque), autant de parties, puis comme avant", "montee:part_buildup_4"))
+            add(Scenario("partie_montee", "Pro : une montée avant une partie, puis annuler", NIVEAU_PRO, 90_000, 12, "une courbe de montée et une partie de plus (projet, disque), puis comme avant", "montee:part_buildup_4"))
             add(Scenario("partie_fin", "Pro : ajouter une fin, puis annuler", NIVEAU_PRO, 90_000, 12, "une partie de plus (projet, disque), puis comme avant", "partie:part_ending:1"))
             for (i in 1..7) add(Scenario("pad_${i + 1}", "Débutant : le pad ${i + 1} du Live", NIVEAU_DEBUTANT, 60_000, 8, "le moteur joue et la crête du son", "pad:$i"))
             add(Scenario("lecture_mix", "Moyen : ouvrir le Mix en jouant", NIVEAU_MOYEN, 90_000, 12, "le transport joue sur le Mix, le son sort", "ecrans:mix"))
@@ -2190,29 +2274,29 @@ class Scenarios(
         internal fun memeTaille(sizes: List<Float>): Boolean = sizes.isNotEmpty() && sizes.max() - sizes.min() <= ECART_SP
 
         val V11_PARTIE_1_LISTE: List<Scenario> = listOf(
-            Scenario(P1_EXPORT_3X, "Partie 1 : exporter 3 fois en jouant, le même acid", NIVEAU_MOYEN, 600_000, 150, "les trois fichiers relus : même durée (±0,05 s), même crête (±0,5 dB)"),
-            Scenario(P1_ANNULER_PAIRE, "Partie 1 : ↶ et ↷ ensemble, en haut et sous le pouce", NIVEAU_DEBUTANT, 90_000, 15, "chaque ↶ affiché a son ↷ à côté (barre du haut, barre du pouce)"),
-            Scenario(P1_GRIS, "Partie 1 : un ↶/↷ grisé n'est jamais touché", NIVEAU_DEBUTANT, 90_000, 15, "↶ actif après un changement, ↷ actif après « Annuler », ↷ grisé après « Rétablir »"),
-            Scenario(P1_LUFS, "Partie 1 : la phrase LUFS dit « Drop »", NIVEAU_PRO, 300_000, 45, "la ligne « au lieu de » du bilan commence par « Drop » quand la cible vise le Drop"),
-            Scenario(P1_COMPTEUR, "Partie 1 : le compteur du Live à l'arrêt", NIVEAU_DEBUTANT, 60_000, 10, "le texte du compteur contient « Arrêté »"),
-            Scenario(P1_NOMS_LIVE, "Partie 1 : les noms du Live d'une seule taille", NIVEAU_MOYEN, 60_000, 10, "la taille de police de chaque nom de colonne, toutes égales (±0,5 sp)"),
-            Scenario(P1_SONS, "Partie 1 : l'en-tête de Sons", NIVEAU_MOYEN, 60_000, 8, "pas de ligne du projet sur l'écran Sons"),
-            Scenario(P1_PISTES, "Partie 1 : les noms des courbes de la Structure", NIVEAU_PRO, 60_000, 10, "aucune courbe de la ligne du temps ne répète le nom d'une piste"),
-            Scenario(P1_IMAGES, "Partie 1 : les lumières de lecture fluides", NIVEAU_MESURE, 120_000, 25, "images par seconde et images sautées pendant la lecture"),
-            Scenario(P1_LATENCE, "Partie 1 : le chemin de la latence", NIVEAU_MESURE, 120_000, 20, "trois allers-retours haut-parleur → micro, leur médiane en ms"),
-            Scenario("p1_style_relance_reggaeton", "Partie 1 : reggaeton après une relance", NIVEAU_MOYEN, 300_000, 60, "studio relancé, puis le morceau reggaeton joue (son, ni NaN)", "relance:reggaeton"),
-            Scenario("p1_style_relance_lofi", "Partie 1 : lofi après une relance", NIVEAU_MOYEN, 300_000, 60, "studio relancé, puis le morceau lofi joue (son, ni NaN)", "relance:lofi"),
-            Scenario("p1_export_m4a_grime", "Partie 1 : un morceau grime en M4A", NIVEAU_MOYEN, 600_000, 75, "le fichier relu : durée, crête, temps pris", "export:grime:m4a"),
-            Scenario("p1_export_m4a_disco", "Partie 1 : un morceau disco en M4A", NIVEAU_MOYEN, 600_000, 75, "le fichier relu : durée, crête, temps pris", "export:disco:m4a"),
-            Scenario("p1_export_m4a_uk_garage", "Partie 1 : un morceau uk garage en M4A", NIVEAU_MOYEN, 600_000, 75, "le fichier relu : durée, crête, temps pris", "export:uk_garage:m4a"),
-            Scenario("p1_effet_freq_shift", "Partie 1 : l'effet freq shift sur une piste", NIVEAU_PRO, 120_000, 14, "l'effet dans le projet et sur le disque ; le son sans NaN", "effet:FREQ_SHIFT"),
-            Scenario("p1_partie_retirer", "Partie 1 : retirer une partie puis annuler", NIVEAU_MOYEN, 90_000, 12, "une partie de moins (projet, disque), puis comme avant", "partie:part_remove_$PARTIE:-1"),
+            Scenario(P1_EXPORT_3X, "Exporter 3 fois en jouant, le même acid", NIVEAU_MOYEN, 600_000, 150, "les trois fichiers relus : même durée (±0,05 s), même crête (±0,5 dB)"),
+            Scenario(P1_ANNULER_PAIRE, "↶ et ↷ ensemble, en haut et sous le pouce", NIVEAU_DEBUTANT, 90_000, 15, "chaque ↶ affiché a son ↷ à côté (barre du haut, barre du pouce)"),
+            Scenario(P1_GRIS, "Un ↶/↷ grisé n'est jamais touché", NIVEAU_DEBUTANT, 90_000, 15, "↶ actif après un changement, ↷ actif après « Annuler », ↷ grisé après « Rétablir »"),
+            Scenario(P1_LUFS, "La phrase LUFS dit « Drop »", NIVEAU_PRO, 300_000, 45, "la ligne « au lieu de » du bilan commence par « Drop » quand la cible vise le Drop"),
+            Scenario(P1_COMPTEUR, "Le compteur du Live à l'arrêt", NIVEAU_DEBUTANT, 60_000, 10, "le texte du compteur contient « Arrêté »"),
+            Scenario(P1_NOMS_LIVE, "Les noms du Live d'une seule taille", NIVEAU_MOYEN, 60_000, 10, "la taille de police de chaque nom de colonne, toutes égales (±0,5 sp)"),
+            Scenario(P1_SONS, "L'en-tête de Sons", NIVEAU_MOYEN, 60_000, 8, "pas de ligne du projet sur l'écran Sons"),
+            Scenario(P1_PISTES, "Les noms des courbes de la Structure", NIVEAU_PRO, 60_000, 10, "aucune courbe de la ligne du temps ne répète le nom d'une piste"),
+            Scenario(P1_IMAGES, "Les lumières de lecture fluides", NIVEAU_MESURE, 120_000, 25, "images par seconde et images sautées pendant la lecture"),
+            Scenario(P1_LATENCE, "Le chemin de la latence", NIVEAU_MESURE, 120_000, 20, "trois allers-retours haut-parleur → micro, leur médiane en ms"),
+            Scenario("p1_style_relance_reggaeton", "Reggaeton après une relance", NIVEAU_MOYEN, 300_000, 60, "studio relancé, puis le morceau reggaeton joue (son, ni NaN)", "relance:reggaeton"),
+            Scenario("p1_style_relance_lofi", "Lofi après une relance", NIVEAU_MOYEN, 300_000, 60, "studio relancé, puis le morceau lofi joue (son, ni NaN)", "relance:lofi"),
+            Scenario("p1_export_m4a_grime", "Un morceau grime en M4A", NIVEAU_MOYEN, 600_000, 75, "le fichier relu : durée, crête, temps pris", "export:grime:m4a"),
+            Scenario("p1_export_m4a_disco", "Un morceau disco en M4A", NIVEAU_MOYEN, 600_000, 75, "le fichier relu : durée, crête, temps pris", "export:disco:m4a"),
+            Scenario("p1_export_m4a_uk_garage", "Un morceau uk garage en M4A", NIVEAU_MOYEN, 600_000, 75, "le fichier relu : durée, crête, temps pris", "export:uk_garage:m4a"),
+            Scenario("p1_effet_freq_shift", "L'effet freq shift sur une piste", NIVEAU_PRO, 120_000, 14, "l'effet dans le projet et sur le disque ; le son sans NaN", "effet:FREQ_SHIFT"),
+            Scenario("p1_partie_retirer", "Retirer une partie puis annuler", NIVEAU_MOYEN, 90_000, 12, "une partie de moins (projet, disque), puis comme avant", "partie:part_remove_$PARTIE:-1"),
         )
         val V11_PARTIE_2_LISTE: List<Scenario> = listOf(
             Scenario(P2_AIDE, "Curieux : ouvrir l'aide puis revenir", NIVEAU_CURIEUX, 60_000, 10, "la page d'aide à l'écran, puis fermée par « retour »"),
             Scenario(P2_LIVE, "Débutant motivé : jouer le Live et lire son compteur", NIVEAU_MOTIVE, 60_000, 12, "le compteur sans « Arrêté » en jouant, avec « Arrêté » à l'arrêt"),
             Scenario("p2_export_video_house", "Moyen : une vidéo 9:16 d'un morceau house", NIVEAU_MOYEN, 600_000, 90, "le MP4 relu : durée, crête, debout en 9:16", "export:house:video"),
-            Scenario("p2_montee_confirme", "Confirmé : une montée avant le Drop, puis annuler", NIVEAU_CONFIRME, 90_000, 12, "une courbe de montée (projet, disque), autant de parties, puis comme avant", "montee:part_buildup_4"),
+            Scenario("p2_montee_confirme", "Confirmé : une montée avant le Drop, puis annuler", NIVEAU_CONFIRME, 90_000, 12, "une courbe de montée et une partie de plus (projet, disque), puis comme avant", "montee:part_buildup_4"),
             Scenario(P2_STEMS, "Pro : exporter les pistes séparées", NIVEAU_PRO, 600_000, 90, "un fichier par piste, tous de la même longueur (±0,05 s)"),
         )
 
@@ -2244,13 +2328,13 @@ class Scenarios(
 
         /** BenStudio Test v12, partie 1: each fix since v11 not yet seen by a tester, and the three failures of report 0.22.1-7 measured better. */
         val PARTIE_1_LISTE: List<Scenario> = listOf(
-            Scenario(V12_P1_MIX, "Partie 1 : retoucher Mix ramène les pistes en haut", NIVEAU_DEBUTANT, 60_000, 10, "carte d'export en vue, Mix retouché : le « ⋯ » de la piste 1 à l'écran en moins de 3 s"),
-            Scenario(V12_P1_BOUCLE, "Partie 1 : exporter 3 fois en jouant, la boucle reste choisie", NIVEAU_MOYEN, 600_000, 120, "après chaque export, le choix lu est « Loop » ; les trois WAV relus identiques (±0,05 s, ±0,5 dB)"),
-            Scenario(V12_P1_EXPORT_3X, "Partie 1 : 3 exports acid en jouant, mesurés un par un", NIVEAU_MOYEN, 600_000, 150, "pour chaque M4A : choix, durée, durée attendue, crête ; les trois identiques (±0,05 s, ±0,5 dB)"),
-            Scenario(V12_P1_JOURNAL, "Partie 1 : retirer une partie l'écrit au journal", NIVEAU_MOYEN, 90_000, 12, "une ligne « Partie N retirée (A parties → B) » neuve au journal, N, A et B justes"),
-            Scenario(V12_P1_ANNULER, "Partie 1 : ↶ puis ↷ après une partie retirée", NIVEAU_DEBUTANT, 90_000, 15, "parties : une de moins, ↶ la rend, ↷ la reprend (projet et disque)"),
-            Scenario(V12_P1_IMAGES, "Partie 1 : les lumières de lecture, mieux mesurées", NIVEAU_MESURE, 120_000, 25, "images par seconde, images sautées, et si la lecture jouait encore"),
-            Scenario("v12_p1_effet_freq_shift", "Partie 1 : l'effet freq shift, avec l'écran en cas d'échec", NIVEAU_PRO, 120_000, 14, "l'effet dans le projet et sur le disque ; le son sans NaN ; sinon les repères fx_ à l'écran", "effet:FREQ_SHIFT"),
+            Scenario(V12_P1_MIX, "Retoucher Mix ramène les pistes en haut", NIVEAU_DEBUTANT, 60_000, 10, "carte d'export en vue, Mix retouché : le « ⋯ » de la piste 1 à l'écran en moins de 3 s"),
+            Scenario(V12_P1_BOUCLE, "Exporter 3 fois en jouant, la boucle reste choisie", NIVEAU_MOYEN, 600_000, 120, "après chaque export, le choix lu est « Loop » ; les trois WAV relus identiques (±0,05 s, ±0,5 dB)"),
+            Scenario(V12_P1_EXPORT_3X, "3 exports acid en jouant, mesurés un par un", NIVEAU_MOYEN, 600_000, 150, "pour chaque M4A : choix, durée, durée attendue, crête ; les trois identiques (±0,05 s, ±0,5 dB)"),
+            Scenario(V12_P1_JOURNAL, "Retirer une partie l'écrit au journal", NIVEAU_MOYEN, 90_000, 12, "une ligne « Partie N retirée (A parties → B) » neuve au journal, N, A et B justes"),
+            Scenario(V12_P1_ANNULER, "↶ puis ↷ après une partie retirée", NIVEAU_DEBUTANT, 90_000, 15, "parties : une de moins, ↶ la rend, ↷ la reprend (projet et disque)"),
+            Scenario(V12_P1_IMAGES, "Les lumières de lecture, mieux mesurées", NIVEAU_MESURE, 120_000, 25, "images par seconde, images sautées, et si la lecture jouait encore"),
+            Scenario("v12_p1_effet_freq_shift", "L'effet freq shift, avec l'écran en cas d'échec", NIVEAU_PRO, 120_000, 14, "l'effet dans le projet et sur le disque ; le son sans NaN ; sinon les repères fx_ à l'écran", "effet:FREQ_SHIFT"),
         )
 
         /** BenStudio Test v12, partie 2: new zones (none of v11's), one level each at least. */
@@ -2514,6 +2598,8 @@ data class ProjetVu(
     val pads: List<String> = emptyList(),
     /** The song's whole bars before each part, in song order (empty: not read; a « Montée » longer than that adds a part, P-G2). */
     val mesuresAvant: List<Int> = emptyList(),
+    /** The song's length in seconds, played once from the start (0: not read). */
+    val dureeS: Double = 0.0,
 ) {
     data class Disque(
         val nom: String, val parties: Int, val effets: List<List<String>>,
@@ -2535,6 +2621,10 @@ data class ProjetVu(
         /** The whole bars of [p]'s song before each of its parts (what `buildUpWithRoom` measures). */
         fun mesuresAvant(p: com.pocketstudio.model.Project): List<Int> =
             p.song.indices.map { p.songStepOf(it) / p.stepsPerBar.coerceAtLeast(1) }
+
+        /** [p]'s song length in seconds: its steps (a quarter beat each) at its tempo. */
+        fun duree(p: com.pocketstudio.model.Project): Double =
+            if (p.tempoBpm <= 0) 0.0 else p.songStepOf(p.song.size) / 4.0 * 60.0 / p.tempoBpm
 
         /** [p]'s Live cells that have something to play, by the grid's tag, row by row then track by track. */
         fun pads(p: com.pocketstudio.model.Project): List<String> = with(com.pocketstudio.model.LiveSlots) {

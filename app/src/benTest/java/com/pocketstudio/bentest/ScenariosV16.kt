@@ -17,7 +17,7 @@ object ScenariosV16 {
 
     private fun ctrl(code: String, suffixe: String, label: String, oracle: String, estimeS: Int, recette: String) = Scenario(
         "v16_fix_" + code.lowercase().replace(Regex("[^a-z0-9]+"), "_") + (if (suffixe.isEmpty()) "" else "_$suffixe"),
-        "Correctif $code : $label", Scenarios.NIVEAU_MESURE, maxOf(60_000L, estimeS * 3_000L), estimeS, oracle, PREFIXE + recette,
+        Scenarios.phrase(Scenarios.clair(label)), Scenarios.NIVEAU_MESURE, maxOf(60_000L, estimeS * 3_000L), estimeS, oracle, PREFIXE + recette, code,
     )
 
     private const val STRUCTURE = "studio;tap=tab_Structure"
@@ -35,7 +35,7 @@ object ScenariosV16 {
     )
 
     /** Each check's defect code. */
-    val DEFAUTS: Map<String, List<String>> = CONTROLES.associate { it.id to listOf(it.label.removePrefix("Correctif ").substringBefore(" : ")) }
+    val DEFAUTS: Map<String, List<String>> = CONTROLES.associate { it.id to listOf(it.code) }
 
     /** The checks the home counts with the v15 ones. */
     val CORRECTIFS: List<String> = CONTROLES.map { it.id }

@@ -235,6 +235,14 @@ class Passage(
                 runCatching { avant(e, true) }
                 jouer(e)
             }
+            // ROBOT-V22 (R4): the app went to the background during the test (its light grey, « faussé »): back to the
+            // studio in front, the test is played again once; cut a second time, it stays grey.
+            if (Reprise.aRejouerApresSortie(carnet.lines(), e.name)) {
+                carnet.add(Carnet.NOTE, e.name, Reprise.REJOUEE_SORTIE)
+                carnet.etape = e.name
+                runCatching { avant(e, true) }
+                jouer(e)
+            }
             if (compteur) {
                 val failed = carnet.lines().lastOrNull { it.step == e.name && (it.kind == Carnet.REUSSI || it.kind == Carnet.ECHEC) }?.kind == Carnet.ECHEC
                 carnet.add(Carnet.NOTE, e.name, "Test ${numero(e)} sur $total : ${if (failed) "raté" else "réussi"}")

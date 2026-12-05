@@ -654,23 +654,18 @@ public:
     static float shiftHz(float v);
 
 private:
-    struct Allpass2 {
-        float a2 = 0, x1 = 0, x2 = 0, y1 = 0, y2 = 0;
-        float run(float x) {
-            const float y = a2 * (x + y2) - x2;
-            x2 = x1; x1 = x; y2 = y1; y1 = y;
-            return y;
-        }
-    };
-    struct Hilbert {
-        std::array<Allpass2, 4> a, b;
-        float aDelay = 0;
+    // MOTEUR-V21 E2: the four allpass chains (left a, left b, right a, right b) run side by side,
+    // one lane each, so a sample costs four vector stages instead of sixteen scalar ones.
+    typedef float Lanes4 __attribute__((vector_size(16)));
+    struct Hilbert4 {
+        Lanes4 a2[4], x1[4], x2[4], y1[4], y2[4];
+        float aDelayL = 0, aDelayR = 0;
         void init();
-        void run(float x, float& re, float& im);
+        void run(float xl, float xr, float& reL, float& imL, float& reR, float& imR);
     };
     float rate_ = 48000;
     std::array<float, 4> p_{0.6f, 0.0f, 0.5f, 0.0f};
-    Hilbert hL_, hR_;
+    Hilbert4 h_{};
     double phase_ = 0.0;
     float fbL_ = 0, fbR_ = 0;
 };

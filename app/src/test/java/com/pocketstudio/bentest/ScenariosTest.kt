@@ -41,6 +41,16 @@ class ScenariosTest {
         var breakAdds = true
         /** Touches on an action (an effect chip, a part's button) that the phone loses (report 0.22.1-3). */
         var lostTouches = 0
+        /** v21: the touch on « Ajouter un effet » opened the song's rename bar instead, this many times (no effect picker). */
+        var renameOnFxAdd = 0
+        var renameBar = false
+        /** v21: the song ends after this many readings and the transport stops (null: never), unless « Boucler la partie » is on. */
+        var songEndsAfter: Int? = null
+        var songReads = 0
+        var loop = false
+        var loopShown = true
+        /** The song's length the robot reads (s; 0: not read). */
+        var dureeS = 0.0
         /** Touches on a part's button that close its sheet and do nothing (report 0.22.1-6: the button gone, no second try). */
         var closingLosses = 0
         /** The Mix left scrolled down on its export card (report 0.22.1-5): no strip's « ⋯ » on screen, a touch on « Mix » again does nothing. */
@@ -140,6 +150,8 @@ class ScenariosTest {
                 "launch" -> { add("launch"); add("launch_continue") }
                 else -> {
                     addAll(listOf("space_bar", "tab_Mix", "tab_Live", "tab_Structure"))
+                    if (renameBar) addAll(listOf("rename_project_bar", "rename_project_cancel"))
+                    if (loopShown && tab != "Live") add("top_loop_part")
                     if (tab != "Live") addAll(listOf("top_projects", "thumb_play"))
                     if (undoShown) add(if (undoAtThumb) "thumb_undo" else "top_undo")
                     if (undoShown && (greyedShown || redo.isNotEmpty())) add(if (redoAtThumb || undoAtThumb) "thumb_redo" else "top_redo")
@@ -194,12 +206,13 @@ class ScenariosTest {
                 tag == "top_projects" -> where = "projects"
                 tag == "projects_back" -> where = "launch"
                 tag == "launch_continue" -> { where = "studio"; id = reopens }
-                tag == "thumb_play" -> playing = !playing
+                tag == "thumb_play" -> { playing = !playing; songReads = 0 }
+                tag == "top_loop_part" -> loop = !loop
                 tag == "live_play" -> if (!playing) playing = true else if (liveStops) playing = false
                 tag.startsWith("part_menu_") -> { sheet = "part"; removing = false }
                 tag == "part_break_4" -> { sheet = ""; if (breakAdds) change { parties++ } }
-                // A Montée draws its curve before the part (buildUpBefore): no part more.
-                tag == "part_buildup_4" -> { sheet = ""; if (breakAdds) change { montee += 3 } }
+                // A Montée adds its own part before the part and draws its curve there (buildUpWithRoom, tour 12).
+                tag == "part_buildup_4" -> { sheet = ""; if (breakAdds) change { montee += 3; parties++ } }
                 tag in listOf("part_ending", "part_insert_1", "part_duplicate_1") -> { sheet = ""; if (breakAdds) change { parties++ } }
                 tag == "part_remove_1" -> removing = !removing
                 tag == "part_remove_confirm_1" -> {
@@ -227,7 +240,8 @@ class ScenariosTest {
                 tag.startsWith("project_delete_") -> { if (deletes) others.remove(tag.removePrefix("project_delete_")); menu = null }
                 tag.startsWith("strip_more_") -> sheet = "strip" + tag.removePrefix("strip_more_")
                 tag == "strip_sheet_close" -> { sheet = ""; picker = false }
-                tag.startsWith("fx_add_") -> picker = !picker
+                tag.startsWith("fx_add_") -> if (renameOnFxAdd > 0) { renameOnFxAdd--; renameBar = true } else picker = !picker
+                tag == "rename_project_cancel" -> renameBar = false
                 tag.startsWith("fx_pick_") -> {
                     val ch = tag.split('_')[2].toInt()
                     val type = tag.split('_').drop(3).joinToString("_")
@@ -239,6 +253,7 @@ class ScenariosTest {
         override fun lire(): Sonde.Lecture {
             if (playing && dropouts) xruns++
             if (behind && stopsBehind) playing = false
+            if (playing && tab != "Live" && !loop && songEndsAfter != null && ++songReads > songEndsAfter!!) playing = false
             if (playing && tab == "Live" && liveStopsAfter != null && ++liveReads > liveStopsAfter!!) playing = false
             val sound = playing && (tab != "Live" || liveSound)
             return Sonde.Lecture(xruns, 0.2f, if (sound) peaks.removeFirstOrNull() ?: level else 0f, playing && nan, true, playing, cpuWorst = 0.3f, gapWorst = 1f)
@@ -250,7 +265,7 @@ class ScenariosTest {
         var shots = false
         override fun capture(file: File): Boolean = shots && runCatching { file.writeText("jpg") }.isSuccess
         override fun demander(question: String, maxMs: Long): Boolean? = null
-        override fun projet() = ProjetVu(id, "Mon morceau", parties, effets, disque, tempo, muets, solos, volumes, pans, montee, padTags())
+        override fun projet() = ProjetVu(id, "Mon morceau", parties, effets, disque, tempo, muets, solos, volumes, pans, montee, padTags(), mesuresAvant = List(parties) { it * 8 }, dureeS = dureeS)
 
         /** A strip sheet's slider set (InAppDriver.regler). */
         fun regler(tag: String, value: Float): Boolean {
@@ -873,6 +888,52 @@ class ScenariosTest {
         assertEquals(Scenarios.ECHOUE, played(Studio().apply { undoWorks = false }, "partie_montee").only("partie_montee").resultat)
         assertEquals(Scenarios.ECHOUE, played(Studio().apply { undoWorks = false }, "partie_fin").only("partie_fin").resultat)
         assertEquals(Scenarios.NON_MESURE, played(Studio().apply { undoShown = false }, "partie_inserer").only("partie_inserer").resultat)
+    }
+
+    /** ROBOT-V22 R3: a « Montée » adds its own part before the part (the app's buildUpWithRoom): the robot expects it. */
+    @Test
+    fun aBuildUpAddsOnePartAsTheAppDoes() {
+        val s = Studio()
+        val r = played(s, "partie_montee").only("partie_montee")
+        assertEquals(r.detail, Scenarios.PASSE, r.resultat)
+        assertEquals(4, s.parties)
+    }
+
+    /** ROBOT-V22 R1: the touch on « Ajouter un effet » opened the rename bar: closed, the list opened again, the effect put. */
+    @Test
+    fun theRenameBarIsClosedAndTheEffectPickerOpened() {
+        val s = Studio().apply { renameOnFxAdd = 1 }
+        val r = played(s, "effet_chorus").only("effet_chorus")
+        assertEquals(r.detail, Scenarios.PASSE, r.resultat)
+        assertFalse(s.renameBar)
+    }
+
+    /** ROBOT-V22 R1: the list never opens: « non mesuré » saying why, never a red of the app. */
+    @Test
+    fun anEffectPickerThatNeverOpensSaysWhy() {
+        val s = Studio().apply { renameOnFxAdd = 100 }
+        val r = played(s, "effet_chorus").only("effet_chorus")
+        assertEquals(r.detail, Scenarios.NON_MESURE, r.resultat)
+        assertTrue(r.detail, r.detail.contains("renommage"))
+    }
+
+    /** ROBOT-V22 R2: a song shorter than the 2 min listened to plays in a loop (« Boucler la partie »), then the loop is put back. */
+    @Test
+    fun aShortSongIsLoopedForTheLongListening() {
+        val s = Studio().apply { songEndsAfter = 4; dureeS = 0.1 }
+        val r = played(s, Scenarios.LECTURE_LONGUE).only(Scenarios.LECTURE_LONGUE)
+        assertEquals(r.detail, Scenarios.PASSE, r.resultat)
+        assertTrue("the loop chip was touched", "top_loop_part" in s.touched)
+        assertFalse("the loop is put back", s.loop)
+    }
+
+    /** ROBOT-V22 R2: no loop chip and the song ends: « non mesuré » with the reason, never a red for a short song. */
+    @Test
+    fun aShortSongWithoutLoopIsInconclusiveNotFailed() {
+        val s = Studio().apply { songEndsAfter = 4; dureeS = 0.1; loopShown = false }
+        val r = played(s, Scenarios.LECTURE_LONGUE).only(Scenarios.LECTURE_LONGUE)
+        assertEquals(r.detail, Scenarios.NON_MESURE, r.resultat)
+        assertTrue(r.detail, r.detail.contains("ne dure que"))
     }
 
     @Test

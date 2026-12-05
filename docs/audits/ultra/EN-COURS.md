@@ -6,7 +6,25 @@
 
 > **TOUR 10 LANCÉ (2026-12-01 11 h 10)** : plan docs/audits/ultra/PLAN-TOUR-10.md rangé (42a5c00e2), règles du chef collées dans CLAUDE.md. Discussions : L5 banc-CI session_014RxrDJuWTfJ7qUWHb6FZPr (eq/tour-10-l5), L1 son-sortie session_014RxrDNydsaNRiu5YHVqygL (eq/tour-10-l1), testeurs tuto/son/écrans (eq/test-*-10). En vérification : eq/paquet-tuto-2 (CI 663), eq/paquet-kicks-libres ebaaa6291. À garder : session_014RxrDLDG62Zmjyucpqb6xk (kicks, attend « reçu »). File : L2, L3, L4 (dès qu'un testeur finit), A2, L6 (après paquet-tuto), L7 (après P1).
 
+> **2026-12-05 22 h 0x** : FABLE-INSTABLES fini 08b7c0ce (I1 règle Compose v2, I2 faux disque ; « tenté », passages shard arrêtés par Benjamin), coût 35,27 $, archivée. Paquet eq/paquet-instables 7a752eeb8 ENTRÉ (CI 1038 verte, 2 captures périmées connues). Suite proposée : migrer les classes v1 + AppHarness vers la règle v2, par lots.
+
 > **2026-12-05 17 h 4x** : paquet-v21 ENTRÉ (CI 1034 verte sur 5da57f51e) : ROBOT-V21. 6 captures périmées : celles connues de l'intégration (lot robot sans écran de l'appli).
+
+> **2026-12-05 20 h 3y** : SON-DNB-MELODIE ne s'est pas réveillé (archivée sans travail). Ouvert FIX-DNB-DROP session_014RxrDNL3RxMdejuHw2qEV6 (eq/fix-dnb-drop depuis eq/paquet-son, bass.json bloc dnb).
+
+> **2026-12-05 20 h 3x** : CI 1037 verte au rejeu unique → ROBOT-V22 entré. Reste avant BenStudio Test v22 : correction dnb du paquet son (SON-DNB-MELODIE réveillé), FABLE-INSTABLES au travail.
+
+> **2026-12-05 20 h 0x** : paquet robot CI 1037 rouge, seul ScenariosVraisEcransTest#theSongIsLeftWhilePlayingForAnotherProjectThenComesBackIntact (même « aucun autre projet visible », shard 1, après ScenariosTest) = l'instable que FABLE-INSTABLES traite. Un seul rejeu des jobs rouges.
+
+> **2026-12-05 19 h 3x** : ROBOT-V22 fini 91e8541a (R1 effets par le bouton FX, R2 boucle avant 2 min, R3 attente du robot fausse (montée +1 partie voulue), R4 rejeu unique après arrière-plan, R5 titres clairs), coût 11,08 $ (25,18 − 14,10). Paquet eq/paquet-robot 321f4bd74, CI lancée. MOTEUR-V21 reste « à garder ».
+
+> **2026-12-05 19 h 2x** : Benjamin : « Envois une discussion fable pour les rater au hasard ». Ouvert FABLE-INSTABLES session_014RxrDLSmRpfiRZVUS3dPAF (Fable, eq/fable-instables : I1 ScenariosVraisEcransTest « autre projet sous le pli », I2 RvmOverviewRetryTest ; app/src/test seulement, app/src/benTest reste à ROBOT-V22).
+
+> **2026-12-05 18 h 4x** : paquet moteur 6ba96220d CI 1036 verte (même test benTest « autre projet » vert ici : rouge de la 1035 = instable, noté pour ROBOT-V22) → MOTEUR-V21 entré dans l'intégration. Discussion gardée (ROBOT-V22 en cours).
+
+> **2026-12-05 18 h 3x** : paquet son c1c745e35 CI 1035 rouge : banc son « Drop dnb pas ≥ +1,5 dB au-dessus de sa Montée au téléphone » → SON-DNB-MELODIE réveillé (session_014RxrDJTR5VbQTermiTu2eF). Aussi rouge : benTest ScenariosVraisEcransTest#theOtherProjectIsFoundWhenItsRowIsBelowTheFold (« aucun autre projet visible »), hors des fichiers du paquet son : à rejouer avec la correction ; s'il revient, il part à ROBOT-V22.
+
+> **2026-12-05 18 h** : MOTEUR-V21 fini 07ecd1a5f (E1 tenté, E2 fait, E3 tenté téléphone, E4 hors moteur, E5 fait), coût 14,10 $. Paquet eq/paquet-moteur 6ba96220d, CI lancée. ROBOT-V22 envoyé à la même discussion (eq/robot-v22 : effets, lecture 2 min, montée, grime, titres clairs partout).
 
 > **2026-12-05 17 h 3x** : Benjamin : les discussions finies se ferment, sauf MOTEUR-V21 (session_014RxrDLc9k7K8dQAdtZWofg, **à garder**) qui enchaîne sur la suite (ROBOT-V22, reste du rapport v21) après son « fini ».
 
@@ -19,6 +37,10 @@
 > **14 h 25 · ARRÊT DEMANDÉ** (Benjamin) : plus de lot neuf. Finir L6, L7, AIDE p1, PROJETS, PLACE p2 et les paquets, puis BenStudio Test (scénarios neufs + contrôle des correctifs).
 > **14 h 22** : T10-MOTS fini a8029c26 (coût non relevé : session archivée sans compteur) → paquet P2b avec L4 (c5b673d1b, CI relancée). Restes MOTS : noms de pads en hindi (figés par tuto_*.json → L6 ou après), « Partager le projet (.zip) » ShareSheet.kt:586,591 et « l'export » GuideParcours.kt:230 → T10-SUITE-L4, « projet » dans 9 fichiers (rapport mots.md) → lot suivant. Ouvert : T10-PLACE partie 2 session_014RxrDM9W9bih26fdELsVz2 (eq/tour-10-place2 depuis eq/paquet-ecrans ; mo30 sans Remix, T8, T10 sans Remix, T13, A4-L6, F131-reste, MISC-24). Au travail : L6, L7, T10-AIDE p1, T10-PROJETS, T10-PLACE p2.
 > **14 h 20** : T10-PLACE partie 1 fini f03bd3b4 (8,36 $), ajouté au paquet écrans (CI relancée sur b0da83615). Ouvert : T10-PROJETS session_014RxrDLjyHkR1frz3ygkggS (eq/tour-10-projets : p5, ScenariosVraisEcransTest, plantage Nightly 20 dispose, 3 captures instables, mo17). P2b reconstruit sur l'intégration (6548100ac), CI relancée.
+- 2026-12-05 18 h 3x · TRI-BASE fini 59ea671e, fusionné (texte seul) : 963 clés → 573 défauts uniques (43 corrigés, 17 banc/voulu/idée, 513 ouverts : 12 bloquants, 58 graves, 287 gênes, 156 détails), 42 lots proposés (TRI-BASE.md). Coût 17,35 $. Archivé.
+- 2026-12-05 18 h 2x · Benjamin : « Ensuite renome plus clairement les titres dans benstudio test ». Ajouté à ROBOT-V22 (mêmes fichiers app/src/benTest, un fichier = un lot) : noms de scénarios, de vérifications (plus de « Correctif REV-73 »), d’écrans et de boutons en français clair, vus de l’Tilisateur.
+- 2026-12-05 18 h 1x · TRI-BASE ouvert (session_014RxrDMztk9zdgLHVQC9E64, eq/tri-base) : regrouper les 963 clés « nouveau » de base.tsv en défauts uniques, demande de Benjamin (« Ouvre une discussion pour faire le tri »).
+- 2026-12-05 18 h 0x · SON-JUNGLE fini 042319bc (J1 un seul kick, caisse nette ; J2 break gardé), MP3 envoyé, archivé, coût 7,40 $. Paquet son eq/paquet-son c1c745e35 (3 lots + kick jungle dans app/build.gradle.kts), CI lancée.
 - 2026-12-05 17 h 5x · SON-DNB-MELODIE fini dbc9a647 (M1 mélodie fa majeur, M2 kick 7,4 → 9,0 dB), MP3 envoyé, archivé, coût 5,25 $. Suites hors lot : lead_tip « synthé large », nappe du pack en accords dans liquid_dnb, drill, house, techno_hard.
 - 2026-12-05 17 h 4x · SON-BOOMBAP fini 0cda5be38 (B1 craquement retiré, B2 kick inchangé), MP3 envoyé, archivé, coût 3,52 $. Attend SON-DNB-MELODIE et SON-JUNGLE pour le paquet son.
 - 17 h 3y : L05 BANC-TESTS FINI d6496368 (9,87 $, archivée) : UI-RESTES-1, UI-RESTES-2, SON-NIVEAUX-3, D-7, AUDIT-2-3, AUDIT-3-2 faits ; REV-254 fait en partie ; AUDIT-3-4, REV-234 tentés ; bloqués : AUDIT-2-4, D-6 (code appli), B-7, REV-239 (fichiers L04), E-2 (mesure longue). Ajouté au paquet lv (L21 + L05 + ccr, eq/paquet-lv 876bae66d, CI en attente d'une place). Ouverts : L06 TESTS-DIVERS session_014RxrDNRKvapCufyuhk34fi (eq/l06-tests-divers), L08 BANC-SCRIPTS session_014RxrDM8MgFYTVCBhwHarWo (eq/l08-banc-scripts).
@@ -81,10 +103,10 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-05 · paquet 9 : CI 1034 verte ; juge 166 (avant 166) ; captures 6 périmées
-  - tête : 5da57f51 · paquet suivant : fermé tant que ce n'est pas vert
+- 2026-12-05 · paquet 9 : CI 1038 verte ; juge 166 (avant 166) ; captures 2 périmées
+  - tête : 7a752eeb · paquet suivant : fermé tant que ce n'est pas vert
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
-  - captures 6 périmées (travail « Build, unit tests, screenshots »)
+  - captures 2 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
 - 17 h 3z : L27 SESSION FINI 55285fcc (6,57 $, archivée) ; tenté CAPTURES-3/4, MODELE-3/4, SESSION-SYNTH-3 partiel ; bloqués MODELE-1/2 et Couplet PartIntents (→ L30), SORTIE-6, AUDIT-1-4, RET-206c, SYNTH-3 AppRoot:3009 (→ L17). Ajouté au paquet lv (8ed3c4e83 = ccr + L21 + L05 + L27, CI en attente d'une place). Ouvert L30 MODELE session_014RxrDNwzephCfK2N8GLnaA (eq/l30-modele, depuis eq/l27-session).
 - 17 h 4x : paquet er CI 946 ROUGE : ScenariosVraisEcransTabletteTest#theSongIsLeftWhilePlayingForAnotherProjectThenComesBackIntact (autre projet absent de « Mes projets ») + 53 captures du guide changées → extrait envoyé à L17 (bâti sur er). Une place de CI libérée → paquet lv lancé.

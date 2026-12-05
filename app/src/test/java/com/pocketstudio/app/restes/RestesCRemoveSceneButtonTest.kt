@@ -7,8 +7,11 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.dp
+import com.github.takahirom.roborazzi.captureRoboImage
+import com.github.takahirom.roborazzi.captureScreenRoboImage
 import com.pocketstudio.app.session.SessionActions
 import com.pocketstudio.app.session.SessionScreen
 import com.pocketstudio.app.session.SessionScreenUi
@@ -26,6 +29,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 
 /**
  * Lot RESTES-C, REV-73 (button): « Le bouton fait ce que REV-73 décrit, visible et cliquable, sans effet ailleurs. »
@@ -34,6 +38,7 @@ import org.robolectric.annotation.Config
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w411dp-h2000dp")
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
 class RestesCRemoveSceneButtonTest {
     @get:Rule val compose = createComposeRule()
 
@@ -63,7 +68,9 @@ class RestesCRemoveSceneButtonTest {
         val cleared = mutableListOf<Int>()
         structure(current = 1, removable = true, removed, cleared)
         assertEquals(0, compose.onAllNodesWithTag("scene_clear").fetchSemanticsNodes().size)
-        compose.onNodeWithTag("scene_remove").performScrollTo().performClick()
+        compose.onNodeWithTag("scene_remove").performScrollTo()
+        compose.onRoot().captureRoboImage("screenshots/restes-c/structure_remove_scene.png")
+        compose.onNodeWithTag("scene_remove").performClick()
         assertEquals(listOf(1), removed)
         assertEquals(emptyList<Int>(), cleared)
     }
@@ -99,6 +106,8 @@ class RestesCRemoveSceneButtonTest {
             }
         }
         compose.onNodeWithTag("top_scene").performClick()
+        compose.waitForIdle()
+        captureScreenRoboImage("screenshots/restes-c/topbar_remove_scene.png")
         compose.onNodeWithTag("scene_remove").performClick()
         assertEquals(listOf(1), removed)
         assertEquals(emptyList<Int>(), picked)

@@ -2032,6 +2032,8 @@ class Scenarios(
         val estimeS: Int = 0, val oracle: String = "",
         /** A table line of the full pack (« style:techno », « muet:1 »…); null: one of the quick pack's own. */
         val geste: String? = null,
+        /** The fix code a check replays (« REV-73 »): kept for the reports, never in the title. */
+        val code: String = "",
     )
 
     companion object {
@@ -2103,6 +2105,27 @@ class Scenarios(
         private const val PAQUET = "paquet"
 
         /** A pack's scenarios. */
+        /** The check titles that were notes for the robot's authors, said the way Benjamin sees them (R5). */
+        private val CLAIRS = mapOf(
+            "limiteur coupable dans Partager" to "le limiteur se coupe dans Partager",
+            "le tampon revient après un style lourd" to "le son se remet d'aplomb après un style lourd",
+            "Plus en Simple : ses seules tuiles" to "en mode Simple, « Plus » ne montre que ses tuiles",
+            "titre et Défi du Live" to "le titre et le Défi du Pad Live",
+            "Mes projets couché" to "« Mes projets » avec le téléphone couché",
+            "longueur Moyen dans l'assistant" to "la longueur « Moyen » dans l'assistant",
+            "le bouton ajuster de la chronologie répond" to "le bouton « ajuster » de la ligne du temps répond",
+            "renommer une partie depuis la chronologie" to "renommer une partie depuis la ligne du temps",
+            "jamais « tuto Facile »" to "le mot « tuto Facile » n'apparaît jamais",
+            "pas de Hz ni dB en Simple" to "en mode Simple, ni Hz ni dB à l'écran",
+            "aucun mot anglais" to "aucun mot anglais à l'écran",
+        )
+
+        /** [label] made clear when it was a note for the robot's authors (see [CLAIRS]). */
+        fun clair(label: String): String = CLAIRS[label] ?: label
+
+        /** A title shown to Benjamin: a short French sentence, capital first. */
+        fun phrase(label: String): String = label.replaceFirstChar { it.uppercase() }
+
         fun liste(paquet: String): List<Scenario> = when (paquet) {
             RAPIDE -> LISTE.filter { it.geste == null }
             RATES -> LISTE.filter { it.id in RATES_IDS }
@@ -2243,23 +2266,23 @@ class Scenarios(
         internal fun memeTaille(sizes: List<Float>): Boolean = sizes.isNotEmpty() && sizes.max() - sizes.min() <= ECART_SP
 
         val V11_PARTIE_1_LISTE: List<Scenario> = listOf(
-            Scenario(P1_EXPORT_3X, "Partie 1 : exporter 3 fois en jouant, le même acid", NIVEAU_MOYEN, 600_000, 150, "les trois fichiers relus : même durée (±0,05 s), même crête (±0,5 dB)"),
-            Scenario(P1_ANNULER_PAIRE, "Partie 1 : ↶ et ↷ ensemble, en haut et sous le pouce", NIVEAU_DEBUTANT, 90_000, 15, "chaque ↶ affiché a son ↷ à côté (barre du haut, barre du pouce)"),
-            Scenario(P1_GRIS, "Partie 1 : un ↶/↷ grisé n'est jamais touché", NIVEAU_DEBUTANT, 90_000, 15, "↶ actif après un changement, ↷ actif après « Annuler », ↷ grisé après « Rétablir »"),
-            Scenario(P1_LUFS, "Partie 1 : la phrase LUFS dit « Drop »", NIVEAU_PRO, 300_000, 45, "la ligne « au lieu de » du bilan commence par « Drop » quand la cible vise le Drop"),
-            Scenario(P1_COMPTEUR, "Partie 1 : le compteur du Live à l'arrêt", NIVEAU_DEBUTANT, 60_000, 10, "le texte du compteur contient « Arrêté »"),
-            Scenario(P1_NOMS_LIVE, "Partie 1 : les noms du Live d'une seule taille", NIVEAU_MOYEN, 60_000, 10, "la taille de police de chaque nom de colonne, toutes égales (±0,5 sp)"),
-            Scenario(P1_SONS, "Partie 1 : l'en-tête de Sons", NIVEAU_MOYEN, 60_000, 8, "pas de ligne du projet sur l'écran Sons"),
-            Scenario(P1_PISTES, "Partie 1 : les noms des courbes de la Structure", NIVEAU_PRO, 60_000, 10, "aucune courbe de la ligne du temps ne répète le nom d'une piste"),
-            Scenario(P1_IMAGES, "Partie 1 : les lumières de lecture fluides", NIVEAU_MESURE, 120_000, 25, "images par seconde et images sautées pendant la lecture"),
-            Scenario(P1_LATENCE, "Partie 1 : le chemin de la latence", NIVEAU_MESURE, 120_000, 20, "trois allers-retours haut-parleur → micro, leur médiane en ms"),
-            Scenario("p1_style_relance_reggaeton", "Partie 1 : reggaeton après une relance", NIVEAU_MOYEN, 300_000, 60, "studio relancé, puis le morceau reggaeton joue (son, ni NaN)", "relance:reggaeton"),
-            Scenario("p1_style_relance_lofi", "Partie 1 : lofi après une relance", NIVEAU_MOYEN, 300_000, 60, "studio relancé, puis le morceau lofi joue (son, ni NaN)", "relance:lofi"),
-            Scenario("p1_export_m4a_grime", "Partie 1 : un morceau grime en M4A", NIVEAU_MOYEN, 600_000, 75, "le fichier relu : durée, crête, temps pris", "export:grime:m4a"),
-            Scenario("p1_export_m4a_disco", "Partie 1 : un morceau disco en M4A", NIVEAU_MOYEN, 600_000, 75, "le fichier relu : durée, crête, temps pris", "export:disco:m4a"),
-            Scenario("p1_export_m4a_uk_garage", "Partie 1 : un morceau uk garage en M4A", NIVEAU_MOYEN, 600_000, 75, "le fichier relu : durée, crête, temps pris", "export:uk_garage:m4a"),
-            Scenario("p1_effet_freq_shift", "Partie 1 : l'effet freq shift sur une piste", NIVEAU_PRO, 120_000, 14, "l'effet dans le projet et sur le disque ; le son sans NaN", "effet:FREQ_SHIFT"),
-            Scenario("p1_partie_retirer", "Partie 1 : retirer une partie puis annuler", NIVEAU_MOYEN, 90_000, 12, "une partie de moins (projet, disque), puis comme avant", "partie:part_remove_$PARTIE:-1"),
+            Scenario(P1_EXPORT_3X, "Exporter 3 fois en jouant, le même acid", NIVEAU_MOYEN, 600_000, 150, "les trois fichiers relus : même durée (±0,05 s), même crête (±0,5 dB)"),
+            Scenario(P1_ANNULER_PAIRE, "↶ et ↷ ensemble, en haut et sous le pouce", NIVEAU_DEBUTANT, 90_000, 15, "chaque ↶ affiché a son ↷ à côté (barre du haut, barre du pouce)"),
+            Scenario(P1_GRIS, "Un ↶/↷ grisé n'est jamais touché", NIVEAU_DEBUTANT, 90_000, 15, "↶ actif après un changement, ↷ actif après « Annuler », ↷ grisé après « Rétablir »"),
+            Scenario(P1_LUFS, "La phrase LUFS dit « Drop »", NIVEAU_PRO, 300_000, 45, "la ligne « au lieu de » du bilan commence par « Drop » quand la cible vise le Drop"),
+            Scenario(P1_COMPTEUR, "Le compteur du Live à l'arrêt", NIVEAU_DEBUTANT, 60_000, 10, "le texte du compteur contient « Arrêté »"),
+            Scenario(P1_NOMS_LIVE, "Les noms du Live d'une seule taille", NIVEAU_MOYEN, 60_000, 10, "la taille de police de chaque nom de colonne, toutes égales (±0,5 sp)"),
+            Scenario(P1_SONS, "L'en-tête de Sons", NIVEAU_MOYEN, 60_000, 8, "pas de ligne du projet sur l'écran Sons"),
+            Scenario(P1_PISTES, "Les noms des courbes de la Structure", NIVEAU_PRO, 60_000, 10, "aucune courbe de la ligne du temps ne répète le nom d'une piste"),
+            Scenario(P1_IMAGES, "Les lumières de lecture fluides", NIVEAU_MESURE, 120_000, 25, "images par seconde et images sautées pendant la lecture"),
+            Scenario(P1_LATENCE, "Le chemin de la latence", NIVEAU_MESURE, 120_000, 20, "trois allers-retours haut-parleur → micro, leur médiane en ms"),
+            Scenario("p1_style_relance_reggaeton", "Reggaeton après une relance", NIVEAU_MOYEN, 300_000, 60, "studio relancé, puis le morceau reggaeton joue (son, ni NaN)", "relance:reggaeton"),
+            Scenario("p1_style_relance_lofi", "Lofi après une relance", NIVEAU_MOYEN, 300_000, 60, "studio relancé, puis le morceau lofi joue (son, ni NaN)", "relance:lofi"),
+            Scenario("p1_export_m4a_grime", "Un morceau grime en M4A", NIVEAU_MOYEN, 600_000, 75, "le fichier relu : durée, crête, temps pris", "export:grime:m4a"),
+            Scenario("p1_export_m4a_disco", "Un morceau disco en M4A", NIVEAU_MOYEN, 600_000, 75, "le fichier relu : durée, crête, temps pris", "export:disco:m4a"),
+            Scenario("p1_export_m4a_uk_garage", "Un morceau uk garage en M4A", NIVEAU_MOYEN, 600_000, 75, "le fichier relu : durée, crête, temps pris", "export:uk_garage:m4a"),
+            Scenario("p1_effet_freq_shift", "L'effet freq shift sur une piste", NIVEAU_PRO, 120_000, 14, "l'effet dans le projet et sur le disque ; le son sans NaN", "effet:FREQ_SHIFT"),
+            Scenario("p1_partie_retirer", "Retirer une partie puis annuler", NIVEAU_MOYEN, 90_000, 12, "une partie de moins (projet, disque), puis comme avant", "partie:part_remove_$PARTIE:-1"),
         )
         val V11_PARTIE_2_LISTE: List<Scenario> = listOf(
             Scenario(P2_AIDE, "Curieux : ouvrir l'aide puis revenir", NIVEAU_CURIEUX, 60_000, 10, "la page d'aide à l'écran, puis fermée par « retour »"),
@@ -2297,13 +2320,13 @@ class Scenarios(
 
         /** BenStudio Test v12, partie 1: each fix since v11 not yet seen by a tester, and the three failures of report 0.22.1-7 measured better. */
         val PARTIE_1_LISTE: List<Scenario> = listOf(
-            Scenario(V12_P1_MIX, "Partie 1 : retoucher Mix ramène les pistes en haut", NIVEAU_DEBUTANT, 60_000, 10, "carte d'export en vue, Mix retouché : le « ⋯ » de la piste 1 à l'écran en moins de 3 s"),
-            Scenario(V12_P1_BOUCLE, "Partie 1 : exporter 3 fois en jouant, la boucle reste choisie", NIVEAU_MOYEN, 600_000, 120, "après chaque export, le choix lu est « Loop » ; les trois WAV relus identiques (±0,05 s, ±0,5 dB)"),
-            Scenario(V12_P1_EXPORT_3X, "Partie 1 : 3 exports acid en jouant, mesurés un par un", NIVEAU_MOYEN, 600_000, 150, "pour chaque M4A : choix, durée, durée attendue, crête ; les trois identiques (±0,05 s, ±0,5 dB)"),
-            Scenario(V12_P1_JOURNAL, "Partie 1 : retirer une partie l'écrit au journal", NIVEAU_MOYEN, 90_000, 12, "une ligne « Partie N retirée (A parties → B) » neuve au journal, N, A et B justes"),
-            Scenario(V12_P1_ANNULER, "Partie 1 : ↶ puis ↷ après une partie retirée", NIVEAU_DEBUTANT, 90_000, 15, "parties : une de moins, ↶ la rend, ↷ la reprend (projet et disque)"),
-            Scenario(V12_P1_IMAGES, "Partie 1 : les lumières de lecture, mieux mesurées", NIVEAU_MESURE, 120_000, 25, "images par seconde, images sautées, et si la lecture jouait encore"),
-            Scenario("v12_p1_effet_freq_shift", "Partie 1 : l'effet freq shift, avec l'écran en cas d'échec", NIVEAU_PRO, 120_000, 14, "l'effet dans le projet et sur le disque ; le son sans NaN ; sinon les repères fx_ à l'écran", "effet:FREQ_SHIFT"),
+            Scenario(V12_P1_MIX, "Retoucher Mix ramène les pistes en haut", NIVEAU_DEBUTANT, 60_000, 10, "carte d'export en vue, Mix retouché : le « ⋯ » de la piste 1 à l'écran en moins de 3 s"),
+            Scenario(V12_P1_BOUCLE, "Exporter 3 fois en jouant, la boucle reste choisie", NIVEAU_MOYEN, 600_000, 120, "après chaque export, le choix lu est « Loop » ; les trois WAV relus identiques (±0,05 s, ±0,5 dB)"),
+            Scenario(V12_P1_EXPORT_3X, "3 exports acid en jouant, mesurés un par un", NIVEAU_MOYEN, 600_000, 150, "pour chaque M4A : choix, durée, durée attendue, crête ; les trois identiques (±0,05 s, ±0,5 dB)"),
+            Scenario(V12_P1_JOURNAL, "Retirer une partie l'écrit au journal", NIVEAU_MOYEN, 90_000, 12, "une ligne « Partie N retirée (A parties → B) » neuve au journal, N, A et B justes"),
+            Scenario(V12_P1_ANNULER, "↶ puis ↷ après une partie retirée", NIVEAU_DEBUTANT, 90_000, 15, "parties : une de moins, ↶ la rend, ↷ la reprend (projet et disque)"),
+            Scenario(V12_P1_IMAGES, "Les lumières de lecture, mieux mesurées", NIVEAU_MESURE, 120_000, 25, "images par seconde, images sautées, et si la lecture jouait encore"),
+            Scenario("v12_p1_effet_freq_shift", "L'effet freq shift, avec l'écran en cas d'échec", NIVEAU_PRO, 120_000, 14, "l'effet dans le projet et sur le disque ; le son sans NaN ; sinon les repères fx_ à l'écran", "effet:FREQ_SHIFT"),
         )
 
         /** BenStudio Test v12, partie 2: new zones (none of v11's), one level each at least. */

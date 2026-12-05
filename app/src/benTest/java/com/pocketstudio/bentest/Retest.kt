@@ -99,7 +99,7 @@ object Retest {
     fun groupe(id: String): String = when {
         id.startsWith("v15_fix_") || id.startsWith("v16_fix_") || id.startsWith("v19_fix_") -> A_CONTROLER
         id.startsWith("t10_fix_") -> CORRECTIFS_T10
-        id.startsWith("t10_") -> "Tour 10"
+        id.startsWith("t10_") -> PARCOURS
         id in CHARGE -> "Charge"
         id.startsWith("style") -> "Styles"
         id.startsWith("partie") || id == "structure" -> "Parties"
@@ -111,7 +111,10 @@ object Retest {
         else -> "Autres"
     }
 
-    private const val CORRECTIFS_T10 = "Correctifs du tour 10"
+    /** The tour 10 journeys by user level. */
+    const val PARCOURS = "Parcours par niveau"
+
+    private const val CORRECTIFS_T10 = "Anciennes réparations"
 
     /** The tour 10 checks in [feux] (by step): how many are green, how many are not (red, grey, never played). */
     fun correctifs(feux: Map<String, Feu?>): Pair<Int, Int> {
@@ -119,9 +122,9 @@ object Retest {
         return verts to ScenariosTour10.CORRECTIFS.size - verts
     }
 
-    /** The home's line: « Correctifs : n vérifiés, m à revoir ». */
+    /** The home's line: « Anciennes réparations : n confirmées, m à revoir ». */
     fun texteCorrectifs(feux: Map<String, Feu?>): String =
-        correctifs(feux).let { (n, m) -> "Correctifs : $n vérifiés, $m à revoir" }
+        correctifs(feux).let { (n, m) -> "Anciennes réparations : $n confirmées, $m à revoir" }
 
     /** The fixes-since-v14 checks in [feux] (by step): how many are green, how many are not (red, grey, never played). */
     fun correctifsV15(feux: Map<String, Feu?>): Pair<Int, Int> {
@@ -129,12 +132,12 @@ object Retest {
         return verts to ScenariosV15.CORRECTIFS.size - verts
     }
 
-    /** The home's line: « Correctifs v15 : n vérifiés, m à revoir ». */
+    /** The home's line: « Réparations récentes : n confirmées, m à revoir ». */
     fun texteCorrectifsV15(feux: Map<String, Feu?>): String =
-        correctifsV15(feux).let { (n, m) -> "Correctifs v15 : $n vérifiés, $m à revoir" }
+        correctifsV15(feux).let { (n, m) -> "Réparations récentes : $n confirmées, $m à revoir" }
 
     /** The groups' order on the checklist. */
-    val GROUPES = listOf(A_CONTROLER, CORRECTIFS_T10, "Tour 10", "Styles", "Charge", "Parties", "Effets", "Live", "Exports", "Guide", "Épreuves du téléphone", "Autres")
+    val GROUPES = listOf(A_CONTROLER, CORRECTIFS_T10, PARCOURS, "Styles", "Charge", "Parties", "Effets", "Live", "Exports", "Guide", "Épreuves du téléphone", "Autres")
 
     /**
      * [etapes] reduced to the [PREALABLES] then [choisies]: the checks of [CONTROLES] first (their order), the others

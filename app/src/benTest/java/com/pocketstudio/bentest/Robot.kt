@@ -278,11 +278,10 @@ object Robot {
                 c, steps, crashText = { CrashReporter.pendingCrash() }, onCrash = { clues?.apresPlantage(it) }, compteur = true, partie = if (which == TOUT) PARTIE else 0,
                 avant = { e, rate ->
                     ecarterPastille(app, main)
-                    if (rate) {
-                        // The way back to the studio has its own time (the test's is armed after it).
-                        Garde.etape(e.name, REMISE_MS)
-                        driver.deadlineMs = System.currentTimeMillis() + REMISE_MS
-                    }
+                    // The way back to the studio has its own time (the test's is armed after it); v19 (FIX-PADLIVE): before
+                    // every test, a screen opened late is closed even after a success.
+                    Garde.etape(e.name, REMISE_MS)
+                    driver.deadlineMs = System.currentTimeMillis() + REMISE_MS
                     remise.avantEtape(e.name, rate, c.lines())
                 },
                 raisonPlantage = { since -> derniereSortie(app, since) },

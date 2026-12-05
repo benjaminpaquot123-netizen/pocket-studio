@@ -15,7 +15,55 @@ class Remise(
 ) {
     /** Before each test ([Passage]'s « avant »): [rate] when the one before failed, [lignes] the logbook so far. */
     fun avantEtape(step: String, rate: Boolean, lignes: List<Carnet.Ligne>) {
-        if (rate) avant(step)
+        // v19 (FIX-PADLIVE): a screen a test opened late (Pad Live's slow first launch) lands after it, failed or not.
+        fermerPleinEcran(step)
+        val cible = cascade(lignes)
+        when {
+            cible != null -> aZero(step, cible)
+            rate -> avant(step)
+        }
+    }
+
+    /** Closes a full screen drawn over the studio (Pad Live), by its own « retour » arrow, else the phone's. */
+    private fun fermerPleinEcran(step: String) {
+        runCatching {
+            for (i in 0 until ESSAIS + 1) {
+                val ouvert = InAppDriver.PLEIN_ECRAN.firstOrNull { j.exists(it) } ?: return
+                if (i == 0) carnet.add(Carnet.NOTE, step, "écran « $ouvert » resté ouvert : il est refermé")
+                if (j.exists("padlive_back")) runCatching { j.tap("padlive_back", 2_000) }.onFailure { appli.retour() } else appli.retour()
+                j.idle(800)
+            }
+        }
+    }
+
+    /**
+     * The target three tests in a row could not find (the last three ends failed on the same one), else null: the
+     * app is on a screen the ordinary way back does not leave.
+     */
+    private fun cascade(lignes: List<Carnet.Ligne>): String? {
+        val fins = lignes.filter { it.kind == Carnet.REUSSI || it.kind == Carnet.ECHEC || it.kind == Carnet.PLANTAGE }.takeLast(CASCADE)
+        if (fins.size < CASCADE || fins.any { it.kind != Carnet.ECHEC }) return null
+        val cibles = fins.map { cible(it.text) ?: return null }
+        return cibles.first().takeIf { c -> cibles.all { it == c } }
+    }
+
+    /** Everything again: back until home, the studio reopened if it left, then the studio in Pro as at the start. */
+    private fun aZero(step: String, cible: String) {
+        runCatching {
+            for (i in 0 until ESSAIS + 1) {
+                if (appli.studioDevant() == false || ACCUEIL.any { j.exists(it) }) break
+                runCatching { essai.fermerAssistant() }
+                appli.retour()
+                j.idle(800)
+            }
+            if (appli.studioDevant() == false) {
+                appli.ouvrirStudio()
+                runCatching { j.awaitAny("intro", "welcome", "launch", "projects", "wizard", *EssaiEclair.STUDIO, timeoutMs = 30_000) }
+                runCatching { j.awaitGone("intro", 60_000) }
+            }
+            essai.auStudioPro()
+        }.onFailure { carnet.add(Carnet.NOTE, step, "remise à zéro (« $cible » introuvable $CASCADE fois) : ratée ($it)") }
+            .onSuccess { carnet.add(Carnet.NOTE, step, "remise à zéro : « $cible » introuvable $CASCADE fois de suite, retour à l'accueil puis au studio") }
     }
 
     fun avant(step: String) {
@@ -37,8 +85,19 @@ class Remise(
             .onSuccess { carnet.add(Carnet.NOTE, step, "remise après un échec : studio rouvert") }
     }
 
-    private companion object {
+    internal companion object {
         val PRET = listOf(*EssaiEclair.STUDIO, "launch", "projects", "welcome")
+        private val ACCUEIL = listOf("launch", "projects", "welcome")
         const val ESSAIS = 3
+        const val CASCADE = 3
+
+        private val CIBLES = listOf(
+            Regex("«\\s*(.+?)\\s*»"),
+            Regex("nothing (?:enabled )?tagged (\\S+)"),
+            Regex("(\\S+) (?:is not there once|still there)"),
+        )
+
+        /** The tag a failure's text says it could not find (or see go), else null. */
+        fun cible(text: String): String? = CIBLES.firstNotNullOfOrNull { it.find(text)?.groupValues?.get(1) }
     }
 }

@@ -118,8 +118,8 @@ class ScenariosTour10(
                     }
                     "scen" -> vu += delegue(step, arg).take(120)
                     "cretes" -> vu += cretes(step, arg)
-                    "vu" -> if (attendre(attenteMs) { j.exists(arg) }) vu += "$arg là" else throw Rouge("« $arg » n'apparaît pas")
-                    "pasvu" -> if (attendre(attenteMs) { !j.exists(arg) }) vu += "$arg absent" else throw Rouge("« $arg » est encore à l'écran")
+                    "vu" -> attente(arg).let { (tag, ms) -> if (attendre(ms) { j.exists(tag) }) vu += "$tag là" else throw Rouge("« $tag » n'apparaît pas") }
+                    "pasvu" -> attente(arg).let { (tag, ms) -> if (attendre(ms) { !j.exists(tag) }) vu += "$tag absent" else throw Rouge("« $tag » est encore à l'écran") }
                     "vuexp" -> Regex(arg).let { re -> if (attendre(attenteMs) { ecran().any { re.containsMatchIn(it) } }) vu += "$arg là" else throw Rouge("rien de « $arg » à l'écran") }
                     "pasvuexp" -> Regex(arg).let { re ->
                         if (attendre(attenteMs) { ecran().none { re.containsMatchIn(it) } }) vu += "$arg absent"
@@ -175,6 +175,8 @@ class ScenariosTour10(
         } finally {
             runCatching { arreter() }
             if (couche) runCatching { orienter(null); j.idle(ROTATION_MS) }
+            // v19 (FIX-PADLIVE): a full screen the recipe opened (Pad Live) is closed before the way back to the studio.
+            runCatching { if (j.exists("padlive_back")) { j.tap("padlive_back", attenteMs); attendre(attenteMs) { !j.exists("padlive") } } }
             runCatching { auStudio() }
         }
     }
@@ -247,6 +249,12 @@ class ScenariosTour10(
         return "pire bloc ${(pire * 100).toInt()} %"
     }
 
+    /** « tag@ms »: a reading that waits [ms] (a screen slow to open the first time), else the usual wait. */
+    private fun attente(arg: String): Pair<String, Long> {
+        val m = ATTENTE.matchEntire(arg) ?: return arg to attenteMs
+        return m.groupValues[1] to m.groupValues[2].toLong()
+    }
+
     private fun attendre(ms: Long, ok: () -> Boolean): Boolean {
         val end = System.currentTimeMillis() + ms
         while (true) {
@@ -264,6 +272,7 @@ class ScenariosTour10(
         const val GRANDE_POLICE = 1.3f
         const val TABLETTE_DP = 600
         private val PARTIE = Regex("part_(?:open|play)_(\\d+)")
+        private val ATTENTE = Regex("(.+)@(\\d+)")
         private val GROUPE = Regex("song_section_open_(\\d+)")
         private const val PAUSE_MS = 600L
         private const val ROTATION_MS = 1_500L

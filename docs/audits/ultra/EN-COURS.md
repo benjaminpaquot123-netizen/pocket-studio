@@ -162,3 +162,4 @@
 - 3 h 0a : REV-128 ouvert (session_014RxrDKAuvSJteFLskpGrR3, eq/rev128 : REV-128, REV-100, appels d'aperçu ; lot à part, moins de 6 défauts car chantier moteur). RESTES-D ouvert (session_014RxrDJrrUkfRDxkQ3mf7G7, eq/restes-d : REV-23, REV-49, REV-275, Nom du morceau, Bravo 130 %, « projet » TutoPanel). En CI : l35 (12f715437), l34 (2387e471b), t14c (bca26e4cb), t144 (0fcb3647e). Reste hors lot : FIX-P4E (Fable, attend Benjamin), RET-282b (choix Benjamin), RvmOverviewRetryTest instable.
 - 3 h 0b : CI 1009 (t14c) verte mais chevauche rb (I18nCatalogTest.kt) : t14c n'entre pas seul ; il entrera dans t144 (qui le contient avec l'intégration), CI en cours.
 - 3 h 0c : paquet l35 entré (CI 1011 verte, aucun chevauchement).
+- 3 h 1a : CI 1012 (l34) verte, chevauche l35 (RhythmViewModel.kt) : refait sur l'intégration (5088d149b, fusion sans conflit), CI relancée. t144 ne chevauche pas l35.

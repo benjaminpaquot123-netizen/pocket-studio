@@ -293,3 +293,4 @@ Format : `- [ ] AAAA-MM-JJ · écran / capture · ce que dit Benjamin` ; `- [x]`
 - 2026-12-05 10 h 3x : « Recompile le V19, mais regarde un peu tous les menus qu'il y a à l'entrée… c'est un peu le foutoir… Refais tous les menus à l'entrée pour être sûr que tout est clair. Pourquoi tester, qu'est-ce qui reste, parce qu'il y a trop de menus. » → lot MENUS-V19
 - 2026-12-05 12 h : deux fichiers Drive envoyés (liens hors dépôt, scratchpad/liens-retours.txt) après la v19 aux menus refaits ; Benjamin : « Ça plante deux fois ». À analyser sur demande.
 - 2026-12-05 14 h : Benjamin : la réparation du Pad Live n'avait rien changé (pads 2 × 4 min) ; Fable vaut sa dépense (« ça devenait un peu trop brouillon, le BenStudio Test »). Pris en compte (FABLE-PADS-V20).
+- 2026-12-05 14 h : Benjamin apprécie qu'on lui signale le coût d'un lot (8 $, 49 $ pour Fable) : « franchement, je trouve ça génial ». À garder : dire le coût quand un lot sort de l'ordinaire.

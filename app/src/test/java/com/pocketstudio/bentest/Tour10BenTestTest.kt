@@ -45,7 +45,7 @@ class Tour10BenTestTest {
         }
         assertEquals(9, ScenariosTour10.DEFAUTS.count { "T10-CPU" in it.value })
         assertEquals(ScenariosTour10.CONTROLES.map { it.id }, ScenariosTour10.CORRECTIFS)
-        assertTrue(ScenariosTour10.CONTROLES.all { it.id.startsWith("t10_fix_") && it.label.startsWith("Correctif ") })
+        assertTrue(ScenariosTour10.CONTROLES.all { it.id.startsWith("t10_fix_") && it.code.isNotBlank() })
     }
 
     @Test
@@ -53,10 +53,10 @@ class Tour10BenTestTest {
         val f = ScenariosTour10.CORRECTIFS
         val feux = mapOf(f[0] to Feu.VERT, f[1] to Feu.ROUGE, f[2] to Feu.GRIS, "latence" to Feu.VERT)
         assertEquals(1 to f.size - 1, Retest.correctifs(feux))
-        assertEquals("Correctifs : 1 vérifiés, ${f.size - 1} à revoir", Retest.texteCorrectifs(feux))
-        assertEquals("Correctifs du tour 10", Retest.groupe(f[0]))
-        assertEquals("Tour 10", Retest.groupe(ScenariosTour10.NEUFS[0].id))
-        assertTrue("Correctifs du tour 10" in Retest.GROUPES && "Tour 10" in Retest.GROUPES)
+        assertEquals("Anciennes réparations : 1 confirmées, ${f.size - 1} à revoir", Retest.texteCorrectifs(feux))
+        assertEquals("Anciennes réparations", Retest.groupe(f[0]))
+        assertEquals(Retest.PARCOURS, Retest.groupe(ScenariosTour10.NEUFS[0].id))
+        assertTrue("Anciennes réparations" in Retest.GROUPES && Retest.PARCOURS in Retest.GROUPES)
     }
 
     @Test

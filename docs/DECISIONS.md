@@ -1864,3 +1864,4 @@
 - 2026-12-05 · TRI-BASE a coûté 17,35 $ (sous-agents par tour sur 963 clés) : un tri futur se fait par tranche de 200 clés au plus, sans sous-agent par tour ; retour arrière : revenir au tri complet si les doublons passent entre les tranches.
 - 2026-12-05 : coût MOTEUR-V21 14,10 $ (> 2 $) : lot moteur à 5 défauts, long rejeu des mesures ; règle : lot moteur à 3 défauts au plus. Retour arrière : revenir à 5 si le coût par défaut baisse.
 - 2026-12-05 : FABLE-INSTABLES à 2 tests (sous les 6 défauts), demandé par Benjamin ; Fable car déjà « corrigé » deux fois puis revenu. Retour arrière : Opus si Fable bloque.
+- 2026-12-05 : coût ROBOT-V22 11,08 $ (> 2 $) : 5 défauts dans une discussion déjà chargée (110 k) ; règle : lot robot dans une discussion neuve. Retour arrière : reprise d'une discussion si elle est sous 60 k.

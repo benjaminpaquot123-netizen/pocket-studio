@@ -14,7 +14,7 @@ object ScenariosV19 {
 
     private fun ctrl(code: String, label: String, oracle: String, estimeS: Int, recette: String) = Scenario(
         "v19_fix_" + code.lowercase().replace(Regex("[^a-z0-9]+"), "_"),
-        "Correctif $code : $label", Scenarios.NIVEAU_MESURE, maxOf(60_000L, estimeS * 3_000L), estimeS, oracle, PREFIXE + recette,
+        Scenarios.phrase(Scenarios.clair(label)), Scenarios.NIVEAU_MESURE, maxOf(60_000L, estimeS * 3_000L), estimeS, oracle, PREFIXE + recette, code,
     )
 
     // FIX-PADLIVE (v19 run): Pad Live's first launch takes more than 3 s on the phone; the checks wait for it, then close it.
@@ -38,7 +38,7 @@ object ScenariosV19 {
     )
 
     /** Each check's defect code. */
-    val DEFAUTS: Map<String, List<String>> = CONTROLES.associate { it.id to listOf(it.label.removePrefix("Correctif ").substringBefore(" : ")) }
+    val DEFAUTS: Map<String, List<String>> = CONTROLES.associate { it.id to listOf(it.code) }
 
     /** The checks, in the order they are played. */
     val CORRECTIFS: List<String> = CONTROLES.map { it.id }

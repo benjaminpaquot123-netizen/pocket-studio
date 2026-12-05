@@ -25,8 +25,8 @@ class V16BenTestTest {
         assertTrue(v16.all { it in toutes })
         assertEquals(toutes.size, toutes.toSet().size)
         for (s in ScenariosV16.LISTE) {
-            assertTrue(s.id, s.label.startsWith("Correctif ") && s.oracle.isNotBlank() && s.estimeS > 0 && s.estimeS * 1000L <= s.maxMs)
-            val titre = s.label.substringAfter(" : ")
+            assertTrue(s.id, s.code.isNotBlank() && s.oracle.isNotBlank() && s.estimeS > 0 && s.estimeS * 1000L <= s.maxMs)
+            val titre = s.label
             assertTrue(s.id, titre.isNotBlank() && '_' !in titre && !Regex("(?i)\\b(check|play|song|part|fix)\\b").containsMatchIn(titre))
             val r = s.geste!!
             assertTrue(s.id, r.startsWith(ScenariosV16.PREFIXE))

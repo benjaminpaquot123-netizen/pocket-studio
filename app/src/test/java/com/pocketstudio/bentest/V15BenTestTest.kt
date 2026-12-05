@@ -24,8 +24,8 @@ class V15BenTestTest {
         for (c in listOf("CS-G2", "CS-G1", "P-g12", "P-g15", "CS-9", "P-g7", "CS-5", "CS-7", "P-G2", "P-g10", "SON-v15")) assertTrue(c, c in codes)
         assertEquals(ScenariosV15.STYLES.size, ScenariosV15.DEFAUTS.count { "SON-v15" in it.value })
         for (s in ScenariosV15.LISTE) {
-            assertTrue(s.id, s.label.startsWith("Correctif ") && s.oracle.isNotBlank() && s.estimeS > 0 && s.estimeS * 1000L <= s.maxMs)
-            val titre = s.label.substringAfter(" : ")
+            assertTrue(s.id, s.code.isNotBlank() && s.oracle.isNotBlank() && s.estimeS > 0 && s.estimeS * 1000L <= s.maxMs)
+            val titre = s.label
             assertTrue(s.id, titre.isNotBlank() && '_' !in titre && !Regex("(?i)\\b(check|play|song|part|fix)\\b").containsMatchIn(titre))
             val r = s.geste!!
             assertTrue(s.id, r.startsWith(ScenariosV15.PREFIXE))
@@ -43,7 +43,7 @@ class V15BenTestTest {
         assertEquals(ScenariosV15.CONTROLES.map { it.id }, f)
         val feux = mapOf(f[0] to Feu.VERT, f[1] to Feu.ROUGE, f[2] to Feu.GRIS, ScenariosTour10.CORRECTIFS[0] to Feu.VERT)
         assertEquals(1 to f.size - 1, Retest.correctifsV15(feux))
-        assertEquals("Correctifs v15 : 1 vérifiés, ${f.size - 1} à revoir", Retest.texteCorrectifsV15(feux))
+        assertEquals("Réparations récentes : 1 confirmées, ${f.size - 1} à revoir", Retest.texteCorrectifsV15(feux))
         assertEquals(Retest.A_CONTROLER, Retest.groupe(f[0]))
         assertTrue(Retest.A_CONTROLER in Retest.GROUPES)
     }
@@ -57,8 +57,8 @@ class V15BenTestTest {
         assertTrue(ScenariosTour10.LISTE.all { it.id in ids })
         assertEquals(ids.size, ids.toSet().size)
         // Tour 10's checks keep their group, their count and their line on the home.
-        assertEquals("Correctifs du tour 10", Retest.groupe(ScenariosTour10.CORRECTIFS[0]))
-        assertEquals("Tour 10", Retest.groupe(ScenariosTour10.NEUFS[0].id))
+        assertEquals("Anciennes réparations", Retest.groupe(ScenariosTour10.CORRECTIFS[0]))
+        assertEquals(Retest.PARCOURS, Retest.groupe(ScenariosTour10.NEUFS[0].id))
         assertEquals(0 to ScenariosTour10.CORRECTIFS.size, Retest.correctifs(ScenariosV15.CORRECTIFS.associateWith { Feu.VERT }))
         assertEquals(ScenariosTour10.CONTROLES.size + ScenariosTour10.NEUFS.size, ScenariosTour10.LISTE.size)
     }

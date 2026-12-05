@@ -257,6 +257,19 @@ object TutoHints {
      * unfolds its « Effets », where it is added (« Y aller » rang the card, its fold stayed shut under it).
      */
     var masterEffects by mutableStateOf(false)
+
+    /** T14-TUTO-4: what each panel shown asks of [masterEffects]; one taken away keeps what the others ask. */
+    private val masterAsks = HashMap<Any, Boolean>()
+
+    fun askMaster(panel: Any, asks: Boolean) {
+        masterAsks[panel] = asks
+        masterEffects = masterAsks.values.any { it }
+    }
+
+    fun dropMaster(panel: Any) {
+        masterAsks.remove(panel)
+        masterEffects = masterAsks.values.any { it }
+    }
     /** The panel's top when [armRefocus] armed [refocusAfterFold] (NaN: armed without it, waits for a move). */
     var refocusFrom = Float.NaN
 
@@ -275,7 +288,7 @@ object TutoHints {
     fun reset() {
         swing = null; cells = null; longPress = emptySet(); notes = null; acid = null; fading = null; send = null; focus = 0; focusSeen = 0; focusTouched = -1; demo = false
         erase = null; knobs = emptySet(); strip = null; sendNote = null; active = false; ticked = 0; banner = null; gridInSight = false; soundButtonInSight = false; rollInSight = false
-        step = null; copy = null; page = null; copyOnGrid = false; copyInSight = 0; panelTop = Float.MAX_VALUE; refocusAfterFold = false; refocusFrom = Float.NaN; masterEffects = false
+        step = null; copy = null; page = null; copyOnGrid = false; copyInSight = 0; panelTop = Float.MAX_VALUE; refocusAfterFold = false; refocusFrom = Float.NaN; masterEffects = false; masterAsks.clear()
     }
 }
 
@@ -803,8 +816,10 @@ fun TutoPanel(
     // Control seat Da-10 (ch. 3, Japanese): in that lower room « Lire la suite » moved a long instruction by a line in
     // a window of two and a half: no effect to the eye. There, one touch on it gives the words their usual room back
     // (the whole instruction, as before the lower room), for this step, until the panel is folded.
-    androidx.compose.runtime.SideEffect { TutoHints.masterEffects = step.check == "master" && !ui.bravo }
-    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { TutoHints.masterEffects = false } }
+    // T14-TUTO-4: each panel says its own ask (two panels on, the one taken away cleared the other's).
+    val panel = remember { Any() }
+    androidx.compose.runtime.SideEffect { TutoHints.askMaster(panel, step.check == "master" && !ui.bravo) }
+    androidx.compose.runtime.DisposableEffect(panel) { onDispose { TutoHints.dropMaster(panel) } }
     var readAll by remember(step.id, ui.open, ui.progress.level) { mutableStateOf(false) }
     // The words' whole height, measured while « Lire la suite » unfolds them (0: not yet).
     var wholeWords by remember(step.id, ui.open, ui.progress.level, readAll) { mutableIntStateOf(0) }

@@ -1,7 +1,7 @@
 package com.pocketstudio.bentest
 
 import androidx.activity.ComponentActivity
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import com.pocketstudio.app.journey.ComposeRuleDriver
 import com.pocketstudio.app.journey.Journey
 import com.pocketstudio.app.journey.JourneyDriver
@@ -271,6 +271,84 @@ open class ScenariosVraisEcransTest {
         val projects = androidx.lifecycle.ViewModelProvider(compose.activity, factory)[com.pocketstudio.app.projects.ProjectsViewModel::class.java]
         projects.beforeOperationForTest = { kotlinx.coroutines.delay(1_500) }
         val text = jouer(v, "quitter_en_jouant", courtMs = 500)
+        assertTrue(text, text.contains("rouvert") && !text.startsWith("non mesuré"))
+        assertTrue(v.touched.toString(), "project_autre_robot" in v.touched && "project_${first.id}" in v.touched)
+    }
+
+    /**
+     * FABLE-INSTABLES (CI 1035, 1037: « aucun autre projet visible dans « Mes projets » », one run in a few on a busy
+     * machine). The list is read off the main thread; under this rule's test dispatcher the screen's state was written
+     * from that reading thread. When that write landed while the main thread drew « Mes projets » for the first time
+     * (its window composed, its list not read yet), Compose dropped the change (nobody read that state yet) and the
+     * window kept the old list for good. Replayed here to the instruction: the read is held until the window is being
+     * drawn, then let go while the main thread stands still until that read has ended.
+     */
+    @OptIn(androidx.compose.runtime.InternalComposeTracingApi::class)
+    @Test
+    fun theOtherProjectIsFoundWhenTheListLandsWhileItsWindowIsFirstDrawn() {
+        h.start()
+        val base = ComposeRuleDriver(compose)
+        val opening = java.util.concurrent.atomic.AtomicBoolean(false)
+        val v = Vrai(object : JourneyDriver by base {
+            override fun click(tag: String) {
+                if (tag == "top_projects") opening.set(true)
+                base.click(tag)
+            }
+        })
+        val first = v.projet()
+        ProjectOpening.projectStore(h.app).save("autre_robot", h.vm.project.value.copy(name = "Autre"))
+        val factory = object : androidx.lifecycle.ViewModelProvider.Factory {
+            @Suppress("UNCHECKED_CAST")
+            override fun <T : androidx.lifecycle.ViewModel> create(modelClass: Class<T>): T = modelClass.getConstructor(android.app.Application::class.java).newInstance(h.app)
+        }
+        val projects = androidx.lifecycle.ViewModelProvider(compose.activity, factory)[com.pocketstudio.app.projects.ProjectsViewModel::class.java]
+        // The read asked by « Mes projets » when it opens waits here (the reads asked before pass).
+        val held = java.util.concurrent.CountDownLatch(1)
+        val go = kotlinx.coroutines.CompletableDeferred<Unit>()
+        projects.beforeOperationForTest = {
+            if (opening.get()) {
+                held.countDown()
+                go.await()
+            }
+        }
+        // Which thread tells Compose that the screen's state holds both projects (the report's proof).
+        val teller = java.util.concurrent.atomic.AtomicReference<String?>(null)
+        val watch = androidx.compose.runtime.snapshots.Snapshot.registerApplyObserver { changed, _ ->
+            if (!go.isCompleted) return@registerApplyObserver
+            val both = changed.any { state ->
+                val ui = androidx.compose.runtime.snapshots.Snapshot.global { (state as? androidx.compose.runtime.State<*>)?.value }
+                (ui as? com.pocketstudio.app.projects.ProjectsUi)?.projects?.size == 2
+            }
+            if (both) teller.compareAndSet(null, Thread.currentThread().name)
+        }
+        val drawn = java.util.concurrent.atomic.AtomicBoolean(false)
+        val main = Thread.currentThread()
+        val name = com.pocketstudio.app.projects.NewProjectName.suggested
+        val reading = "(list being read)"
+        androidx.compose.runtime.Composer.setTracer(object : androidx.compose.runtime.CompositionTracer {
+            override fun isTraceInProgress() = opening.get() && !drawn.get()
+            override fun traceEventEnd() = Unit
+            override fun traceEventStart(key: Int, dirty1: Int, dirty2: Int, info: String) {
+                // The window of « Mes projets » starts its first composition: ProjectsScreen, further down, has not read the list.
+                if (Thread.currentThread() !== main || !info.startsWith("com.pocketstudio.ui.RescaledWindow") || !drawn.compareAndSet(false, true)) return
+                if (!held.await(10, java.util.concurrent.TimeUnit.SECONDS)) return
+                // The read ends by writing the next name (ProjectsViewModel.refreshNow, after the list): waited for, no delay.
+                com.pocketstudio.app.projects.NewProjectName.suggested = reading
+                go.complete(Unit)
+                val end = System.currentTimeMillis() + 10_000
+                while (com.pocketstudio.app.projects.NewProjectName.suggested == reading && System.currentTimeMillis() < end) Thread.sleep(1)
+            }
+        })
+        val text = try {
+            jouer(v, "quitter_en_jouant", courtMs = 500)
+        } finally {
+            androidx.compose.runtime.Composer.setTracer(null)
+            if (com.pocketstudio.app.projects.NewProjectName.suggested == reading) com.pocketstudio.app.projects.NewProjectName.suggested = name
+            watch.dispose()
+            go.complete(Unit)
+            println("FABLE-INSTABLES replay: window drawn while the list was held = ${drawn.get()}, list told to Compose from thread = ${teller.get()} (test thread = ${main.name})")
+        }
+        assertTrue("« Mes projets » was not drawn while its list was held: the replay replayed nothing", drawn.get() && held.count == 0L)
         assertTrue(text, text.contains("rouvert") && !text.startsWith("non mesuré"))
         assertTrue(v.touched.toString(), "project_autre_robot" in v.touched && "project_${first.id}" in v.touched)
     }

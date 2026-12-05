@@ -259,6 +259,8 @@ class ToutTester(
 
     /** Three round trips (the speaker heard by the microphone), their median for the light. */
     fun latence(step: String = "latence"): String {
+        // Lot FABLE-PADS-V20, 4: in the car (Bluetooth, Android Auto) or on a headset the speaker is silent; not a fault.
+        appli.sonAilleurs()?.let { return nonMesure(step, it) }
         // Through the speaker and the microphone: with the sound cut, a « measure » is the room's noise (the Xiaomi's 501.71 ms).
         appli.volume()?.takeIf { it.coupe() }?.let { return nonMesure(step, "$SON_COUPE (${it.text()})") }
         // Tour 9, C5: without RECORD_AUDIO the engine answers MicUnavailable; that is the phone's setting, not a fault.

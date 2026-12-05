@@ -61,7 +61,13 @@ class EcouteMicro(
     }
 
     private fun etape(name: String, label: String, maxMs: Long, work: () -> String) = Etape(name, label, maxMs) {
-        if (!micro.autorise()) {
+        val why = ailleurs()
+        if (why != null) {
+            // In the car or on a headset the microphone hears nothing of the phone: grey, with the reason, never red.
+            carnet.add(Carnet.FEU, name, Feu.GRIS.mot + ";" + why)
+            carnet.add(Carnet.NOTE, name, ToutTester.NON_MESURE + ";" + why)
+            "passée : $why"
+        } else if (!micro.autorise()) {
             carnet.add(Carnet.FEU, name, Feu.GRIS.mot + ";micro refusé")
             REFUSE
         } else work()

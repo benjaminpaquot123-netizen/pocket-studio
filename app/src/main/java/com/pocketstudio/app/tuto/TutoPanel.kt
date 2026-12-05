@@ -860,12 +860,15 @@ fun TutoPanel(
     // touch on the grid in sight, the open panel (406 dp at 100 % with the kit offer) covered every row of them. Measured
     // over the screen's least room ([TUTO_SCREEN_LEAST], unscaled: the cells keep their size), it lets go one stage at a
     // time ([cellShed]): 1, the kit offer and « Pourquoi ? »; 2, its head and the words to two lines (they scroll,
-    // « Lire la suite »); 3, it shows its compact row, « Déplier » there gives it whole. Read on (« Lire la suite »), it
-    // starts again whole and sheds nothing: the instruction and the kit offer are read whole (Tour 7 D14).
+    // « Lire la suite »); 3, it shows its compact row, « Déplier » there gives it whole. Read on (« Lire la suite »), the
+    // words unfold whole (Tour 7 D14) and what was shed for the cells stays shed (T14-TUTO-4).
     // « Déplier » ([cellLetOpen]) or another room (a rotation, a foldable opened) starts it again whole.
     var cellLetOpen by remember(step.id, ui.progress.level, TutoHints.arrivals) { mutableStateOf(false) }
     // Tour 14 (seat lotA/d #137, 130 %): the step done, « Bravo » has no cells left: the shed head and capped words come back.
-    var cellShed by remember(step.id, ui.open, ui.progress.level, readAll, cellLetOpen, room, ceiling, ui.bravo) { mutableIntStateOf(0) }
+    // T14-TUTO-4 (sweep, techno ch. 3: « Lire la suite » brought the head, the kit offer and « Pourquoi ? » back and the
+    // panel covered every cell to touch): read on, what was shed for the cells stays shed; only the words unfold whole.
+    var cellShed by remember(step.id, ui.open, ui.progress.level, cellLetOpen, room, ceiling, ui.bravo) { mutableIntStateOf(0) }
+    val wordsShed = if (readAll) 0 else cellShed
     // Tour 9 (portal, L13): the kit offer pinned under the words raises the panel's cap on every step (F016: the map's
     // steps only), by its height and what the instruction's line and a half still lacks ([kitMissing]).
     val kitShown = step.id != READY_STEP && kit != null && ui.demo == null && !ui.bravo && shedAt < 2 && cellShed < 1
@@ -1071,7 +1074,7 @@ fun TutoPanel(
             }
             // The step's words, or in their place « Bravo » or « Montre-moi »'s caption: never one more block.
             // At least a line and a half of room (the « Bravo » banner fits where a one-line step was).
-            val most = if (cellShed >= 2) with(density) { (MaterialTheme.typography.bodyLarge.lineHeight * 2).toDp() } else if (cellsToTouch) GRID_WORDS_MAX else 240.dp
+            val most = if (wordsShed >= 2) with(density) { (MaterialTheme.typography.bodyLarge.lineHeight * 2).toDp() } else if (cellsToTouch) GRID_WORDS_MAX else 240.dp
             // Audit ultra (« le panneau tient »): words longer than the room scroll, and say so at the bottom.
             // The words take the room « Pourquoi ? » and « Lire la suite » leave them (measured first, no frame late).
             // A phone on its side leaves the words a line or two: « Pourquoi ? » goes back in them there (« Lire la suite »
@@ -1182,7 +1185,7 @@ fun TutoPanel(
             if (why != null && whyPinned && ((shedAt < 2 && cellShed < 1) || whyOpen) && (!ui.bravo || whyOpen)) Why(why, whyOpen, Modifier.layoutId(WHY_ROOM)) { whyOpen = !whyOpen; held = 0 }
             // Its room kept while the words scroll at all (shown or not, nothing moves when the end is reached).
             // Reading (D14), only once the panel has let all it could go and the words still do not fit: they page on.
-            if (scrolls && (!reading || shedAt >= 3 || cellShed >= 2)) MoreWords(words.canScrollForward, Modifier.layoutId(MORE_ROOM).onSizeChanged { moreHeight = it.height }) {
+            if (scrolls && (!reading || shedAt >= 3 || wordsShed >= 2)) MoreWords(words.canScrollForward, Modifier.layoutId(MORE_ROOM).onSizeChanged { moreHeight = it.height }) {
                 // The first touch unfolds the whole instruction; where the screen is too short for it, the next ones page on.
                 if (!readAll) readAll = true
                 else {

@@ -54,4 +54,6 @@ J2 : ça reste de la Jungle (break rapide, roulement, sub, boucle de break toujo
 
 ## Relecture neuve
 
-Voir le dernier commit du lot.
+Sous-agent neuf, sur les commits du lot : seul le bloc « jungle » change (JSON valide, PARAM_EQ de la même forme que les autres styles, Kotlin régénéré conforme) ; le test vérifie de vraies choses et échouait sur l'ancienne recette ; aucun nom de pack ni de vendeur dans ce rapport ; les autres tests qui touchent la Jungle tiennent.
+
+Un point hors de mes fichiers, laissé au chef : la liste des sons par défaut dans `app/build.gradle.kts` (ligne 263) nomme encore le kick `kick_03` de la Jungle. Il faut y mettre `jungle/kick_20.flac 030208a045b910245c4ea82251a5081eff3985493eeddc8c4ccbf4e136d212a0`, sinon `SonReelTest` rougit avec les vrais packs, et un téléphone qui n'a que les sons par défaut retombe sur le premier kick du pack.

@@ -334,7 +334,6 @@ private fun Modifier.foldToggle(key: String, folded: Boolean, set: ((Boolean) ->
             beforeToggle()
             set?.invoke(!folded) ?: store.setFolded(key, !folded)
         }
-        .semantics { stateDescription = if (folded) tr("Replié") else tr("Déplié") }
         .heightIn(min = 24.dp)
         .testTag("fold_$key")
 }

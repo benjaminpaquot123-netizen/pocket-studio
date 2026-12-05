@@ -9621,7 +9621,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         pushTakeNotes(scenes)
         if ((hits.isNotEmpty() || replacedHits.isNotEmpty()) && NativeEngine.isAvailable) {
             (hits.map { it.first } + replacedHits.keys.map { it.first }).distinct().forEach { scene ->
-                if (playsNow(LiveSlots.DRUMS, scene) || scene == project.value.scene) {
+                // A track muted in the song part playing now stays silent: what it holds goes with the next part.
+                if (playsNow(LiveSlots.DRUMS, scene) || (scene == project.value.scene && !waitsFor(LiveSlots.DRUMS))) {
                     val drums = project.value.sceneView(scene).drums
                     drums.lanes.forEachIndexed { lane, l -> for (s in 0 until drums.engineReach) pushHitNow(lane, s, l.hits[s], loopOf(drums, lane)) }
                 }

@@ -1137,6 +1137,9 @@ class TutoController(
         /** The same for a note step ([TutoChecks.notesNuanced]): its strength is the « Force » lane under the grid. */
         internal const val SOFT_NOTES_LEFT = "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce."
 
+        /** RESTES-D 3 (REV-275): the hint for a note step's [wanted] notes (stub). */
+        internal fun softNotesLeft(wanted: List<com.pocketstudio.model.Note>?): String = SOFT_NOTES_LEFT
+
         /** The hints [TutoPanel] translates when shown (MIN-5): kept in French in [TutoUi.made]. */
         internal val SOFT_HINTS = setOf(SOFT_LEFT, SOFT_NOTES_LEFT)
 

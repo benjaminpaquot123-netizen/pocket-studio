@@ -29,13 +29,15 @@ object SortieSon {
         AudioDeviceInfo.TYPE_BLE_SPEAKER, AudioDeviceInfo.TYPE_BLE_BROADCAST, AudioDeviceInfo.TYPE_BUS,
     )
 
+    private val BLUETOOTH = WIRELESS - AudioDeviceInfo.TYPE_BUS
+
     /**
      * Why nothing can be measured, or null when the phone's own speaker plays. [routed]: the outputs
      * (AudioDeviceInfo.TYPE_*) music goes to, empty when Android would not say; [connected]: every output plugged in.
      */
     fun raison(routed: List<Int>, connected: List<Int>, bluetoothPlays: Boolean = true): String? = ailleurs(routed, connected, bluetoothPlays)?.first
 
-    /** [raison] with the output (AudioDeviceInfo.TYPE_*) that takes the music, to name it. */
+    /** [raison] with the output (AudioDeviceInfo.TYPE_*) that takes the music, to name it. [bluetoothPlays]: read only when [routed] is empty. */
     fun ailleurs(routed: List<Int>, connected: List<Int>, bluetoothPlays: Boolean = true): Pair<String, Int>? {
         if (routed.isNotEmpty()) {
             // Android says where music goes: the speaker among them is measured, whatever else is paired.
@@ -44,7 +46,8 @@ object SortieSon {
             return routed.firstOrNull { it !in PHONE }?.let { VOITURE to it }
         }
         // Android would not say (before Android 13): a plugged wireless output or a headset takes the music.
-        connected.firstOrNull { it in WIRELESS }?.let { return VOITURE to it }
+        // A Bluetooth output that is paired but does not carry the music leaves the speaker playing.
+        connected.firstOrNull { it in WIRELESS && (bluetoothPlays || it !in BLUETOOTH) }?.let { return VOITURE to it }
         return connected.firstOrNull { it in HEADSET }?.let { CASQUE to it }
     }
 
@@ -54,6 +57,8 @@ object SortieSon {
         val music = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build()
         val routed = if (Build.VERSION.SDK_INT >= 33) audio.getAudioDevicesForAttributes(music).map { it.type } else emptyList()
         val connected = audio.getDevices(AudioManager.GET_DEVICES_OUTPUTS).map { it.type }
-        ailleurs(routed, connected)?.let { (why, type) -> "$why (sortie : ${AudioRoute.typeName(type)})" }
+        @Suppress("DEPRECATION")
+        val plays = Build.VERSION.SDK_INT >= 33 || audio.isBluetoothA2dpOn || audio.isBluetoothScoOn
+        ailleurs(routed, connected, plays)?.let { (why, type) -> "$why (sortie : ${AudioRoute.typeName(type)})" }
     }.getOrNull()
 }

@@ -177,7 +177,7 @@ class Passage(
     }
 
     /**
-     * The steps still to do: those never begun first, in the list's order, then those to play again (failed by the
+     * The steps still to do: those never begun first, in the list's order ([Retest.PREALABLES] always first), then those to play again (failed by the
      * robot and not played again yet: v18; begun and cut by a restart), the run's closing step last. v20: a test to play
      * again never opens the next run, so the same test is never played twice in a row.
      */
@@ -188,8 +188,10 @@ class Passage(
         val begun = lines.filter { it.kind == Carnet.DEBUT }.map { it.step }.toSet()
         val todo = etapes.filter { it.name !in done }
         val (last, others) = todo.partition { it.name == Retest.DERNIERE }
-        val (replays, fresh) = others.partition { it.name in begun }
-        return fresh + replays + last
+        // The opening steps stay first, played again or not: the others need what they set up.
+        val (pre, rest) = others.partition { it.name in Retest.PREALABLES }
+        val (replays, fresh) = rest.partition { it.name in begun }
+        return pre + fresh + replays + last
     }
 
     /** True once every step is ended (the run is over). */

@@ -73,3 +73,16 @@ Reste hors de mes fichiers : `app/src/main/assets/changelog.txt` commence encore
 - `RapportEnBrefTest` : rouge avant, vert après.
 - `MenusV19Test`, `V19BenTestTest` : v20.
 - Non joué sur appareil (pas d'émulateur possible ici : pas de KVM).
+
+## Relecture neuve
+
+Un sous-agent qui n'a pas écrit le code a relu tout le lot. Ni plantage, ni boucle, ni mauvais fil. Trois points,
+corrigés (rouge puis vert) :
+- le test d'ouverture, coupé ou raté par le robot, passait derrière tous les autres à la relance : il reste premier ;
+- « En bref » s'affichait aussi sur les rapports du micro, des scénarios et des guides : seulement « Tout tester » ;
+  et il ne promet plus de rejouer un raté du robot déjà rejoué une fois ;
+- avant Android 13, un Bluetooth appairé mais muet mettait les mesures en gris : le haut-parleur est mesuré.
+
+Reste noté, sans gravité : le pire chemin de la remise (ouvrir un morceau depuis « Mes projets ») peut dépasser
+ses 60 s ; la remise est alors notée et le test suivant part quand même.
+Suite complète du robot : 311 tests verts avant ces trois corrections, classes touchées vertes après.

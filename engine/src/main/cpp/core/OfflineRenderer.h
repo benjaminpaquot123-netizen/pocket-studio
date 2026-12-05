@@ -27,7 +27,7 @@ public:
 
     // REV-128: a preview (a sound, a pack, a short render heard from the library) gets a light
     // engine: its mixer's pool of long effects holds LongFxPool::kPreview units, not the export's
-    // full set (about 4.8 MB instead of 18.4). Chosen at creation, never changed afterwards.
+    // full set (about 6.4 MB instead of 18.4). Chosen at creation, never changed afterwards.
     enum class Kind { Export, Preview };
     explicit OfflineRenderer(int sampleRate = 48000, Kind kind = Kind::Export);
     Kind kind() const { return kind_; }

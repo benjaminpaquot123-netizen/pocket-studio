@@ -2700,6 +2700,25 @@ object TutoRollHint {
             .minByOrNull { if (y(it, v) < v.top) v.top - y(it, v) else y(it, v) + v.rowPx - v.bottom }
     }
 
+    /**
+     * Lot L01, TUTOB-24 (tour 9, t9-20: « 3 notes in bars 1 and 2 », the third out on the right with no sign; the line
+     * counts every note left, tour 9 T5): the dotted note left out of the time in sight while [next] is whole in sight
+     * and none of its time is out of the rows ([aside]): the nearest later one, else the nearest earlier one; null: none.
+     * Only pointed to: a touch keeps lighting the notes in sight, and goes to it once they are laid (no back and forth).
+     */
+    fun beyond(left: List<Note>, v: TutoRollView, barSteps: Int = 0): Note? {
+        if (v.right <= v.left) return null
+        val n = next(left, v, barSteps) ?: return null
+        val rows = v.rowPx > 0f && v.bottom - v.top >= v.rowPx - 1f
+        if (!inTime(n, v) || (rows && !inRows(n, v)) || aside(left, v, barSteps) != null) return null
+        val out = left.filter { !inTime(it, v) }
+        return out.filter { x(it, v) >= v.left }.minByOrNull { x(it, v) } ?: out.maxByOrNull { x(it, v) }
+    }
+
+    /** Where [beyond] is along the time: [TutoWay.Later] or [TutoWay.Earlier]; null: no such note (said on the line only). */
+    fun further(left: List<Note>, v: TutoRollView, barSteps: Int = 0): TutoWay? =
+        beyond(left, v, barSteps)?.let { if (x(it, v) >= v.left) TutoWay.Later else TutoWay.Earlier }
+
     /** Where [aside] is from the rows in sight: [TutoWay.Higher] or [TutoWay.Lower]; null: no such note. */
     fun also(left: List<Note>, v: TutoRollView, barSteps: Int = 0): TutoWay? =
         aside(left, v, barSteps)?.let { if (y(it, v) < v.top) TutoWay.Higher else TutoWay.Lower }

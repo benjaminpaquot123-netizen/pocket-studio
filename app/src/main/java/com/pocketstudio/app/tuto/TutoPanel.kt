@@ -575,7 +575,9 @@ fun tutoChordsLeft(left: Int, way: com.pocketstudio.model.tuto.TutoWay?, also: c
     if (way == null) return when (also) {
         com.pocketstudio.model.tuto.TutoWay.Higher -> "↑ $said"
         com.pocketstudio.model.tuto.TutoWay.Lower -> "↓ $said"
-        else -> said
+        com.pocketstudio.model.tuto.TutoWay.Later -> "→ $said"
+        com.pocketstudio.model.tuto.TutoWay.Earlier -> "← $said"
+        null -> said
     }
     return when (way) {
         com.pocketstudio.model.tuto.TutoWay.Higher -> "$said ↑"
@@ -595,7 +597,11 @@ fun tutoNotesLeft(left: Int, way: com.pocketstudio.model.tuto.TutoWay?, also: co
     way == com.pocketstudio.model.tuto.TutoWay.Earlier -> trCount(left, "← Encore %d note en pointillé, plus tôt", "← Encore %d notes en pointillé, plus tôt")
     // [also]: some are in sight, one more is over or under the rows in sight (control « tuto2 », seat a): the arrow alone,
     // at the head of the line (at its end « Touche ici » cut it off on a 360 dp phone).
-    else -> when (also) { com.pocketstudio.model.tuto.TutoWay.Higher -> "↑ "; com.pocketstudio.model.tuto.TutoWay.Lower -> "↓ "; else -> "" } +
+    // TUTOB-24: or one more out of the time in sight (« → », « ← »).
+    else -> when (also) {
+        com.pocketstudio.model.tuto.TutoWay.Higher -> "↑ "; com.pocketstudio.model.tuto.TutoWay.Lower -> "↓ "
+        com.pocketstudio.model.tuto.TutoWay.Later -> "→ "; com.pocketstudio.model.tuto.TutoWay.Earlier -> "← "; null -> ""
+    } +
         trCount(left, "Encore %d note en pointillé à toucher", "Encore %d notes en pointillé à toucher")
 }
 

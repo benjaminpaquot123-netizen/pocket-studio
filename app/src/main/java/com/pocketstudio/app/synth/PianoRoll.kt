@@ -1666,12 +1666,15 @@ private fun TutoNotesLeft(
                 stepPx = stepPx, rowPx = if (rows) rowPx else 0f, high = high,
             )
             val way = com.pocketstudio.model.tuto.TutoRollHint.way(aimed, shown, barSteps)
+            // TUTOB-24 (tour 9, t9-20): one more note out of the time in sight, said on the line (« → »), never touched
+            // to (a touch keeps lighting the notes in sight: no back and forth).
             val also = com.pocketstudio.model.tuto.TutoRollHint.also(aimed, shown, barSteps)
-            way to also
+            Triple(way, also, com.pocketstudio.model.tuto.TutoRollHint.further(aimed, shown, barSteps))
         }
     }
     val way = ways.first
     val also = ways.second
+    val further = ways.third
     // Tour 9 T5: every dotted note left, wherever the roll is (it said « Encore 9 » then « Encore 2 » as the roll was
     // scrolled, nothing written); the arrows of [way] and [also] still say where the ones out of sight are.
     val count = left.size
@@ -1717,8 +1720,8 @@ private fun TutoNotesLeft(
             Text(
                 if (copy != null) com.pocketstudio.app.tuto.tutoMotifDone()
                 else if (left.isEmpty() && strays > 0) com.pocketstudio.app.tuto.tutoNotesStray(strays)
-                else if (chords) com.pocketstudio.app.tuto.tutoChordsLeft(chordsLeft(left), way, also)
-                else com.pocketstudio.app.tuto.tutoNotesLeft(count, way, also),
+                else if (chords) com.pocketstudio.app.tuto.tutoChordsLeft(chordsLeft(left), way, also ?: further)
+                else com.pocketstudio.app.tuto.tutoNotesLeft(count, way, also ?: further),
                 style = MaterialTheme.typography.labelLarge,
                 color = if ((left.isEmpty() && strays == 0) || copy != null) Neon.Acid else Neon.Amber, maxLines = 2,
                 // Tour 11 (G2): at 130 % the count took one line, then two (« ↑ Encore 4… »), then one again: the grid moved

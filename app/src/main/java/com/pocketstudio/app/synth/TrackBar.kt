@@ -359,10 +359,16 @@ private fun RowMoreSign(forward: Boolean, modifier: Modifier, iconTag: String) {
 
 /** APK 228: where the lit chip of a [TrackBar] sits in its row, to scroll it into view. */
 internal class RowReveal {
-    var target by mutableStateOf<IntRange?>(null)
+    private var shown by mutableStateOf<IntRange?>(null)
+    var target: IntRange?
+        get() = shown
+        set(v) { shown = v; RowRevealProbe.writes++ }
     /** The target the row was last brought to (not observed). */
     var lastShown: IntRange? = null
 }
+
+/** Test probe: how many times a row's reveal target was written (a placement loop writes it without end). */
+internal object RowRevealProbe { var writes = 0 }
 
 internal val LocalRowReveal = androidx.compose.runtime.staticCompositionLocalOf<RowReveal?> { null }
 

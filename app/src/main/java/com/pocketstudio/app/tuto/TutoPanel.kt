@@ -1618,7 +1618,7 @@ private fun primaryOf(ui: TutoUi, mineFirst: Boolean): Primary {
  * shares its width (two lines of text at 130 %), the arrows turn round in a right-to-left language.
  */
 @Composable
-private fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine: Boolean, minePlaying: Boolean, mineFirst: Boolean, few: Boolean = false, copyOnScreen: Boolean = false, goInSight: Boolean = false, headGone: Boolean = false) {
+internal fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine: Boolean, minePlaying: Boolean, mineFirst: Boolean, few: Boolean = false, copyOnScreen: Boolean = false, goInSight: Boolean = false, headGone: Boolean = false) {
     val step = ui.current
     val primary = if (copyOnScreen) Primary.NONE else primaryOf(ui, mineFirst).let { if (goInSight && it == Primary.DO && step.spot != TutoController.KEY_SPOT) Primary.NONE else it }
     val busy = ui.preparing || ui.playing

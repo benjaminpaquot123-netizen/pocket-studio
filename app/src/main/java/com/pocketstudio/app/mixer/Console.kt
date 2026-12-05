@@ -212,20 +212,23 @@ private fun ConsoleStrip(info: StripInfo, c: Channel, meter: () -> Float, action
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        Box(Modifier.fillMaxWidth().height(4.dp).background(tint, RoundedCornerShape(2.dp)))
-        // The name opens the strip's sheet (effects, pan, curves): a 48 dp touch, two lines at most.
-        Box(
-            Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(8.dp))
+        // The name opens the strip's sheet (effects, pan, curves): a 48 dp touch, two lines at most. L02 (CMA-50): its
+        // colour bar above it is part of the same head, and opens it too (a finger aimed at the strip's top).
+        Column(
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp))
                 .clickable(role = androidx.compose.ui.semantics.Role.Button, onClickLabel = tr("Effets et courbes de %s", name), onClick = open)
                 .then(if (first) Modifier.spot("console_name", tr("Effets, courbes")) else Modifier)
                 .testTag("strip_more_$index"),
-            contentAlignment = Alignment.Center,
+            verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            // Tour 9 (F023, « Drum / s »): smaller before a word is cut in two, as the Mode simple's heads.
-            com.pocketstudio.ui.FitText(
-                name, style = MaterialTheme.typography.labelMedium.copy(lineHeight = 14.sp), fontWeight = FontWeight.Bold,
-                textAlign = TextAlign.Center, maxLines = 2, min = 7.sp,
-            )
+            Box(Modifier.fillMaxWidth().height(4.dp).background(tint, RoundedCornerShape(2.dp)))
+            Box(Modifier.fillMaxWidth().heightIn(min = 48.dp), contentAlignment = Alignment.Center) {
+                // Tour 9 (F023, « Drum / s »): smaller before a word is cut in two, as the Mode simple's heads.
+                com.pocketstudio.ui.FitText(
+                    name, style = MaterialTheme.typography.labelMedium.copy(lineHeight = 14.sp), fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.Center, maxLines = 2, min = 7.sp,
+                )
+            }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             com.pocketstudio.app.ui.MuteToggle(c.mute, name, "mute_$index", color = Neon.Red, size = androidx.compose.ui.unit.DpSize(32.dp, 40.dp)) { actions.toggleMute(index) }

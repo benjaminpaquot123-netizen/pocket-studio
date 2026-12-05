@@ -1,6 +1,6 @@
 # Avancement
 
-**PAQUET CV19 ENTRÉ (10 h 1a, CI 1027 verte : CAPTURES-V19, FIX-CV19), après l'envoi de la BenStudio Test v19 (9 h 5a, intégration 91e7309fd, sans cv19).** Plus aucune équipe au travail. Restes : test instable « autre projet sous le pli » (Fable proposé), FIX-P4E (Fable), RET-282b, RvmOverviewRetryTest, 3 graves vélocité, basse sous −14 dB (prochain lot de son).
+**PAQUET PADLIVE ENTRÉ (12 h 3x, CI 1030 verte : MENUS-V19 accueil BenStudio Test refait, FIX-PADLIVE robot qui referme le Pad Live), v19 envoyée depuis sa tête 292c7bffb.** Au travail : FABLE-PADS-V20 (Fable, session_014RxrDLfaNHUjd9J6qJpCA6, eq/fable-pads-v20 : pads 2 × 4 min, cascade, test instable « autre projet sous le pli », son en voiture, rapport clair, v20). Restes :
 
 > **PAQUET BV18 ENTRÉ (2026-12-04 15 h 0x)** : CI 939 verte sur b33050142 (BENTEST-V18 : robot du rapport v16 relancé, raisons des plantages, rejeu une fois ; « tenté », v18 envoyée à Benjamin). 6 captures périmées. Au travail : SON-DNB (session_014RxrDNJGmLMfpoSgf5WNUw), CHARGE-MOTEUR (session_014RxrDNy5P5GJG1mzZ5g9SX), TOUR 14 TUTOS (session_014RxrDMnDFUewpYZu9Q1RTB) ; à ouvrir : ECRANS-RESTES, deux compositeurs IA (acidcore, trap). Objectif (Benjamin, 15 h 3x) : tout le connu corrigé puis v19 ; TRI-CONNUS (session_014RxrDMECAkGRwfAGpR8QJ2) dresse la liste gelée. Suite : paquets des lots à leur « fini », puis lots de la liste.
 

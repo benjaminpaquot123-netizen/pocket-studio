@@ -71,11 +71,8 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-05 · paquet 9 : CI 1029 rouge (Unit tests (shard 1/6), Build, unit tests, screenshots) ; juge 166 (avant 166) ; captures 4 périmées
-  - tête : 6ec38fd0 · paquet suivant : fermé tant que ce n'est pas vert
-  - CI 1029 : Unit tests (shard 1/6) : rouge
-  - CI 1029 : Build, unit tests, screenshots : rouge
-  - CI 1029 : Publish APK : sauté
+- 2026-12-05 · paquet 9 : CI 1030 verte ; juge 166 (avant 166) ; captures 4 périmées
+  - tête : 292c7bff · paquet suivant : fermé tant que ce n'est pas vert
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
   - captures 4 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
@@ -192,3 +189,4 @@
 - 2026-12-05 12 h 0x : FIX-PADLIVE fini 57e5154d (cause : Pad Live lent à ouvrir + tags du studio lus sous lui ; remise avant chaque test, cascade cassée). Paquet padlive (eq/paquet-padlive 292c7bffb = menus + padlive + ccr) lancé en CI.
 - 2026-12-05 12 h 2x : lot FABLE-ROBOT-V20 ouvert en Fable avec l'accord de Benjamin (session_014RxrDN75Zp4PSR4jGfZY5h, eq/fable-robot-v20 depuis eq/paquet-padlive 292c7bffb ; fichiers : app/src/benTest/**, tests bentest, scripts/bentest/**, ligne versionCode benTest, docs/lots/FABLE-ROBOT-V20.md ; 7 défauts dont le test instable « autre projet sous le pli »).
 - 2026-12-05 12 h 2y : FABLE-ROBOT-V20 arrêté au bout d'une minute (1,44 $, archivé, aucun code) : Benjamin précise que le robot a passé 2 × 4 min sur les pads. Fiche réécrite, pads en tête : lot FABLE-PADS-V20 (session_014RxrDLfaNHUjd9J6qJpCA6, eq/fable-pads-v20 depuis eq/paquet-padlive 292c7bffb ; mêmes fichiers).
+- 2026-12-05 12 h 3x : paquet padlive CI 1030 verte : entré dans ccr (MENUS-V19 + FIX-PADLIVE). FIX-PADLIVE archivé.

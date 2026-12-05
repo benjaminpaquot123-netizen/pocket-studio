@@ -135,6 +135,20 @@ class V19BenTestTest {
         assertEquals(listOf("ouverture", ScenariosV19.CORRECTIFS.last(), "export_wav"), chosen.map { it.name })
     }
 
+    /** V5: BenStudio Test v19 installs over v18; its changelog is five lines at most, with a line not used before. */
+    @Test
+    fun versionAndChangelog() {
+        val gradle = File(app, "build.gradle.kts").readText()
+        assertTrue(gradle.contains("if (benTest && envVersionCode == null) versionCode = 19"))
+        val log = File(app, "src/main/assets/changelog.txt").readText()
+        val lines = log.lines().filter { it.isNotBlank() }
+        assertTrue(lines.size <= 5)
+        assertTrue(lines.first().startsWith("BenStudio Test v19"))
+        assertTrue(listOf("Je suis le Roi Arthur", "Fort heureusement", "C'est pas faux", "La patience est un plat").none { log.contains(it) })
+        val quote = Regex("«([^»]+)»").find(lines.first())!!.groupValues[1].trim()
+        assertTrue("the line is a real one from docs/KAAMELOTT.md", File(root, "docs/KAAMELOTT.md").readText().contains(quote))
+    }
+
     companion object {
         /** A style id inside a screen tag (the assistant's style cards, the one-touch styles). */
         val TAG_STYLE = Regex("^(?:wizard_style_choose_|wizard_style_|one_touch_)([a-z_0-9]+)$")

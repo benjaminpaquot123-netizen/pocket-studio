@@ -64,8 +64,8 @@ android {
         minSdk = 31
         targetSdk = 37
         versionCode = ciVersionCode
-        // BenStudio Test v17 installs over v16 (built locally at 1): its own number, the real app's untouched.
-        if (benTest && envVersionCode == null) versionCode = 18
+        // BenStudio Test v19 installs over v18 (built locally at 1): its own number, the real app's untouched.
+        if (benTest && envVersionCode == null) versionCode = 19
         versionName = "0.$phase.$ciVersionCode"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "GITHUB_REPO", "\"benjaminpaquot123-netizen/pocket-studio\"")

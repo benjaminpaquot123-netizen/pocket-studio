@@ -15,8 +15,20 @@ object Retest {
     /** The checklist's title of the fixes to check (v15 and v16), played first by « Contrôler puis découvrir ». */
     const val A_CONTROLER = "À contrôler"
 
-    /** Every fix check, v15 then v16. */
-    val CONTROLES: List<String> get() = ScenariosV15.CORRECTIFS + ScenariosV16.CORRECTIFS
+    /** Every fix check: v19's first (the newest fixes), then v15 and v16. */
+    val CONTROLES: List<String> get() = ScenariosV19.CORRECTIFS + ScenariosV15.CORRECTIFS + ScenariosV16.CORRECTIFS
+
+    /**
+     * « Tout tester » with the v19 checks first (lot BENTEST-V19): right after the [PREALABLES], in their order, each
+     * once, taken from [scenarios]; [tout]'s other steps keep their order.
+     */
+    fun v19EnTete(tout: List<Etape>, scenarios: List<Etape>): List<Etape> {
+        val ids = ScenariosV19.CORRECTIFS
+        val v19 = ids.mapNotNull { id -> tout.firstOrNull { it.name == id } ?: scenarios.firstOrNull { it.name == id } }
+        val reste = tout.filter { it.name !in ids }
+        val i = reste.indexOfFirst { it.name !in PREALABLES }.let { if (it < 0) reste.size else it }
+        return reste.take(i) + v19 + reste.drop(i)
+    }
 
     /** The checks of [CONTROLES] among [ids] not yet seen green in the kept run ([feux]: last light per step). */
     fun aControler(ids: List<String>, feux: Map<String, Feu?>): List<String> = CONTROLES.filter { it in ids && feux[it] != Feu.VERT }
@@ -77,7 +89,7 @@ object Retest {
         val t10 = ScenariosTour10.LISTE.filter { it.id !in vus }.map { s ->
             Etape(s.id, s.label, s.maxMs) { error("contrôle du tour 10 joué hors de sa liste") }
         }
-        val fix = (ScenariosV15.LISTE + ScenariosV16.LISTE).distinctBy { it.id }.filter { it.id !in vus && t10.none { e -> e.name == it.id } }.map { s ->
+        val fix = (ScenariosV19.LISTE + ScenariosV15.LISTE + ScenariosV16.LISTE).distinctBy { it.id }.filter { it.id !in vus && t10.none { e -> e.name == it.id } }.map { s ->
             Etape(s.id, s.label, s.maxMs) { error("contrôle joué hors de sa liste") }
         }
         return avec + t10 + fix
@@ -85,7 +97,7 @@ object Retest {
 
     /** The checklist's title for [id]. */
     fun groupe(id: String): String = when {
-        id.startsWith("v15_fix_") || id.startsWith("v16_fix_") -> A_CONTROLER
+        id.startsWith("v15_fix_") || id.startsWith("v16_fix_") || id.startsWith("v19_fix_") -> A_CONTROLER
         id.startsWith("t10_fix_") -> CORRECTIFS_T10
         id.startsWith("t10_") -> "Tour 10"
         id in CHARGE -> "Charge"

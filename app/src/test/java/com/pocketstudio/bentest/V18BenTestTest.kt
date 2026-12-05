@@ -154,16 +154,4 @@ class V18BenTestTest {
         val steps = listOf("a", "b").map { Etape(it, it, 1) { "" } }
         assertEquals("1 déjà fait, 0 à rejouer", Progression.de(listOf(l(Carnet.DEBUT, "a"), l(Carnet.REUSSI, "a")), steps).accueil())
     }
-
-    /** W6: v18 installs over v17; its changelog in five lines, with a fresh Kaamelott line. */
-    @Test
-    fun versionAndChangelog() {
-        val gradle = listOf(File("build.gradle.kts"), File("app/build.gradle.kts")).first { it.isFile && it.readText().contains("benTest") }.readText()
-        assertTrue(gradle.contains("if (benTest && envVersionCode == null) versionCode = 18"))
-        val log = listOf(File("src/main/assets/changelog.txt"), File("app/src/main/assets/changelog.txt")).first { it.isFile }.readText()
-        val lines = log.lines().filter { it.isNotBlank() }
-        assertTrue(lines.size <= 5)
-        assertTrue(lines.first().startsWith("BenStudio Test v18"))
-        assertFalse(log.contains("Fort heureusement") || log.contains("Attila") || log.contains("Guenièvre"))
-    }
 }

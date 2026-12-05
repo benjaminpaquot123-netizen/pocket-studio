@@ -83,6 +83,18 @@ class Tour9MixFinishTest {
         compose.waitForIdle()
     }
 
+    /**
+     * REV-249 (tour 5, seat F b: the Mix in German at 200 %): every title of the Mix is whole: « KURVEN » was squeezed
+     * into 27 dp beside « Aufnehmen », « Master-Lautstärke » broke at its hyphen. « Meine Exporte » lives in export/.
+     */
+    @Test
+    fun rev249_theMixsTitlesAreWholeInGermanAt200() {
+        showPro()
+        speak(Lang.DE)
+        val cut = CutWords.under(compose, "mixer").filterNot { "export_my_exports" in it.tags }
+        assertTrue(cut.joinToString("\n"), cut.isEmpty())
+    }
+
     /** F023 « Dans le Mix, chaque tranche garde son nom lisible en entier, même après avoir fait défiler » (« Drum / s »). */
     @Test
     fun f023_eachStripKeepsItsNameWholeAfterAScroll() {
@@ -160,6 +172,21 @@ class Tour9MixFinishTest {
         val built = fitProbeRestLists
         repeat(5) { frame++; compose.waitForIdle() }
         assertEquals("the channels at rest built again at each frame", built, fitProbeRestLists)
+    }
+
+    /** REV-265 « fitProbe n'alloue pas à chaque recomposition »: a fader dragged (one volume each frame) builds nothing either. */
+    @Test
+    fun rev265_aFaderDragBuildsNoRestListAtEachFrame() {
+        val channels = Project().mixer.channels
+        var frame by mutableIntStateOf(0)
+        compose.setContent {
+            val now = channels.mapIndexed { i, c -> if (i == 0) c.copy(volume = 0.5f + frame * 0.01f) else c }
+            PocketStudioTheme { Box(Modifier.fillMaxSize()) { MixerScreen(now, { FloatArray(NativeEngine.METERS) }, MixerActions()) } }
+        }
+        compose.waitForIdle()
+        val built = fitProbeRestLists
+        repeat(5) { frame++; compose.waitForIdle() }
+        assertEquals("the channels at rest built again while a fader moved", built, fitProbeRestLists)
     }
 
     /**

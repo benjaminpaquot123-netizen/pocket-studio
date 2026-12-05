@@ -163,6 +163,20 @@ class StemBoardRouterTest {
         assertTrue(host.pads.isEmpty())
     }
 
+    /** REV-196 (L23): « → Choisir le pad » asks which pad even with free ones, and puts it on the pad picked. */
+    @Test
+    fun choosingThePadAsksEvenWithFreePads() {
+        val host = Host(beat())
+        val r = router(host)
+        r.send(sel(), StemDestination.Pad(ask = true))
+        assertTrue("free pads: nothing asked, the first one taken", host.live.isEmpty() && host.pads.isEmpty())
+        assertEquals(listOf(sel()), r.state.value.pick!!.sels)
+        r.pickPad(6)
+        assertEquals(6, host.pads.single().single().lane)
+        r.sendPieces(listOf(sel(), sel(start = 200_000, end = 210_000)), StemDestination.Pad(ask = true))
+        assertEquals(2, r.state.value.pick!!.sels.size)
+    }
+
     @Test
     fun aPadPlayedInAnotherSceneOrHoldingASoundIsNotFree() {
         var p = beat()

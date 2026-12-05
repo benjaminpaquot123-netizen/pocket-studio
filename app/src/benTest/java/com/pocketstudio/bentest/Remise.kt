@@ -13,6 +13,11 @@ class Remise(
     private val carnet: Carnet,
     private val essai: EssaiEclair,
 ) {
+    /** Before each test ([Passage]'s « avant »): [rate] when the one before failed, [lignes] the logbook so far. */
+    fun avantEtape(step: String, rate: Boolean, lignes: List<Carnet.Ligne>) {
+        if (rate) avant(step)
+    }
+
     fun avant(step: String) {
         runCatching {
             if (appli.studioDevant() == false) {

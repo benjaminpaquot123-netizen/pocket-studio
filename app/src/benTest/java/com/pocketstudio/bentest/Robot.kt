@@ -282,8 +282,8 @@ object Robot {
                         // The way back to the studio has its own time (the test's is armed after it).
                         Garde.etape(e.name, REMISE_MS)
                         driver.deadlineMs = System.currentTimeMillis() + REMISE_MS
-                        remise.avant(e.name)
                     }
+                    remise.avantEtape(e.name, rate, c.lines())
                 },
                 raisonPlantage = { since -> derniereSortie(app, since) },
             )

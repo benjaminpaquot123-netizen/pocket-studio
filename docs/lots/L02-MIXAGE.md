@@ -30,3 +30,12 @@ Corrigés : 9/14. Partiels : aucun. Laissés : CMA-51, CMA-73, DIALOG-04, DIALOG
 
 ## Captures
 `app/screenshots/tour9/mix_pro.png` réenregistrée (coins de la barre de couleur, désormais dans la tête cliquable de la tranche, CMA-50) ; écran entier regardé, rien d'autre ne bouge.
+
+## Relecture neuve (sous-agent)
+Rien de grave. Repris : une ambiance prévient aussi quand seuls les réglages rapides ont été touchés à la main, et « Annuler » est prouvé (`L02MixTest#dialog85_cancelKeepsHandSetQuickControls`).
+Notés, hors lot :
+- `RhythmScreen.kt:1646` affiche encore « Gauche %d » / « Droite %d » sans « % ». Demande : ce fichier, pour le raccord avec DIALOG-88.
+- Une piste coupée par le solo d'une autre garde son vumètre (CMA-69 ne couvre que la piste muette).
+- Le badge compte chaque réglage rapide déplacé (voulu par DIALOG-87).
+- La tranche du pad suppose que la batterie est sur le canal 0.
+- CMA-72 prouve que l'envoi s'affiche, pas qu'on le règle.

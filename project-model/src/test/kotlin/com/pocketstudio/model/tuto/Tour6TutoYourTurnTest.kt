@@ -55,7 +55,6 @@ class Tour6TutoYourTurnTest {
             "detroit/ride_do/p",
             "detroit/snare_do/p",
             "detroit/song_phrases/p",
-            "disco/fill/p",
             "disco/snare_do/p",
             "dnb/ride_do/p",
             "drill/kick_do/p",

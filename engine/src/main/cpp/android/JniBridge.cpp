@@ -854,6 +854,12 @@ JNIEXPORT jlong JNICALL Java_com_pocketstudio_engine_NativeEngine_exportCreate(J
     return reinterpret_cast<jlong>(new ps::OfflineRenderer(48000));
 }
 
+// REV-128: a preview's private engine (a sound, a pack, a short render heard before use) holds a
+// small pool of long effects (OfflineRenderer::Kind::Preview), chosen here, at its creation.
+JNIEXPORT jlong JNICALL Java_com_pocketstudio_engine_NativeEngine_exportCreatePreview(JNIEnv*, jobject) {
+    return reinterpret_cast<jlong>(new ps::OfflineRenderer(48000, ps::OfflineRenderer::Kind::Preview));
+}
+
 JNIEXPORT void JNICALL Java_com_pocketstudio_engine_NativeEngine_exportPost(JNIEnv*, jobject, jlong handle, jint type,
                                                                           jfloat value, jint a, jint b) {
     renderer(handle)->post({static_cast<ps::CommandType>(type), value, a, b});

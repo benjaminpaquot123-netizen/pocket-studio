@@ -1074,8 +1074,8 @@ public:
         int echoes = kEchoes, reverbs = kReverbs, tapeStops = kTapeStops;
     };
     // A preview's engine (a sound, a pack, a short render heard from the library): a few units,
-    // about 4.8 MB in all. A preview with no more long effects than these sounds the same.
-    static constexpr Size kPreview{3, 3, 2};
+    // about 6.4 MB in all (reverbs are cheap). A preview with no more long effects than these sounds the same.
+    static constexpr Size kPreview{4, 6, 2};
     // The size the next LongFxPool built on this thread takes (a Mixer's, in an Engine's
     // constructor): set for the scope of one engine's construction, never in the audio thread.
     class SizeScope {

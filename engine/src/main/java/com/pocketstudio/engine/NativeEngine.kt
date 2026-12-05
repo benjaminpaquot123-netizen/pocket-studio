@@ -1210,6 +1210,8 @@ object NativeEngine {
 
     // Export natives stay public: `internal` would mangle their JNI names. Use OfflineExport.
     external fun exportCreate(): Long
+    /** REV-128: a light private engine for a preview (few long effects); see [OfflineExport.preview]. */
+    external fun exportCreatePreview(): Long
     private external fun exportPost(handle: Long, type: Int, value: Float, a: Int, b: Int)
     private external fun exportScheduleFrom(handle: Long, frame: Long)
     external fun exportRender(handle: Long, path: String, frames: Long, tail: Long): Int

@@ -52,7 +52,7 @@ void testPreviewHoldsLessMemory() {
     std::printf("  engine held: export %.1f MB, preview %.1f MB (%.1f MB less)\n", double(full) * mb, double(light) * mb,
                 double(full - std::min(full, light)) * mb);
     CHECK(full > light);
-    // The pool's 18.4 MB become about 4.8: well over 10 MB saved per preview.
+    // The pool's 18.4 MB become about 6.4: well over 10 MB saved per preview.
     CHECK(full - std::min(full, light) > size_t(10) * 1024 * 1024);
 #else
     std::printf("  skipped (needs glibc's malloc, not AddressSanitizer's)\n");
@@ -110,7 +110,7 @@ void testPreviewNoAllocationWhenPoolIsShort() {
     for (int i = 0; i < 20; ++i) engine.process(nullptr, 0, 0, out.data(), 512, 2);
     g_allocations = 0;
     g_countAllocations = true;
-    // Eight echoes on the drums and the first strips: more than the preview's three.
+    // Eight echoes on the drums and the first strips: more than the preview's four.
     for (int k = 0; k < ps::Mixer::kInserts; ++k) engine.post({ps::CommandType::SetInsertType, 0.0f, k, S::EchoFx});
     for (int i = 0; i < 100; ++i) engine.process(nullptr, 0, 0, out.data(), 512, 2);
     g_countAllocations = false;

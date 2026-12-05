@@ -1,6 +1,6 @@
 # Avancement
 
-**PAQUET BV19 ENTRÉ (7 h 1a, CI 1021 verte : BENTEST-V19, tests de la v19 avec les sons et réglages du moment), après T144, REV128, L34, L35, RB, RC, T14A, MX2, L15, MO2, L14, L10, ER3, L09.** En CI : cv19 (CAPTURES-V19 + FIX-CV19). Puis compilation de la v19 (BenStudio Test, en local).
+**BENSTUDIO TEST V19 ENVOYÉE (9 h 5a, compilée en local depuis l'intégration 91e7309fd, versionCode 19).** En CI : paquet cv19 (captures + feuille Partager Pro 130 %, sauts déclarés, c5cd68464) : l'entrer s'il est vert. Restes : test instable « autre projet sous le pli » (Fable proposé), FIX-P4E (Fable), RET-282b, RvmOverviewRetryTest, 3 graves vélocité, basse sous −14 dB.
 
 > **PAQUET BV18 ENTRÉ (2026-12-04 15 h 0x)** : CI 939 verte sur b33050142 (BENTEST-V18 : robot du rapport v16 relancé, raisons des plantages, rejeu une fois ; « tenté », v18 envoyée à Benjamin). 6 captures périmées. Au travail : SON-DNB (session_014RxrDNJGmLMfpoSgf5WNUw), CHARGE-MOTEUR (session_014RxrDNy5P5GJG1mzZ5g9SX), TOUR 14 TUTOS (session_014RxrDMnDFUewpYZu9Q1RTB) ; à ouvrir : ECRANS-RESTES, deux compositeurs IA (acidcore, trap). Objectif (Benjamin, 15 h 3x) : tout le connu corrigé puis v19 ; TRI-CONNUS (session_014RxrDMECAkGRwfAGpR8QJ2) dresse la liste gelée. Suite : paquets des lots à leur « fini », puis lots de la liste.
 

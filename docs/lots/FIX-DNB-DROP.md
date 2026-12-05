@@ -64,3 +64,9 @@ Variantes essayées (téléphone, D1 / D2 / D3) :
 
 - MP3 avant/après (40 s avant, 1 s de pause, 40 s après ; joué par `ps_live`, de la fin de la Montée
   au premier Drop) en page Artifact privée, jamais dans git.
+
+## Relecture neuve (sous-agent)
+
+- OK : seule la ligne `"preset": "growl"` du bloc dnb change ; JSON valide ; « growl » est un preset de
+  basse connu ; le générateur tourne (37 styles) et ne diffère que par cette ligne ; rien de sensible.
+- À faire par le chef : régénérer `StyleRecipes.kt` à la fusion (sinon `StyleRecipesUpToDateTest` rouge).

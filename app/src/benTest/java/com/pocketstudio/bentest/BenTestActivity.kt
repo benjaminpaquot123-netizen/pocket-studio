@@ -182,7 +182,7 @@ fun BenTestScreen(
         Modifier.fillMaxSize().background(Neon.Background).safeDrawingPadding().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("BenStudio Test v19", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, color = Neon.TextPrimary, modifier = Modifier.testTag("bentest_titre"))
+        Text("BenStudio Test v20", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, color = Neon.TextPrimary, modifier = Modifier.testTag("bentest_titre"))
         val surAccueil = etat.question == null && !etat.running && etat.interrompu == null && etat.verdict == null && etat.partieFinie == null && !micro && !liste
         if (surAccueil) Text(
             "Pourquoi tester : le robot joue l'appli sur ton téléphone, et le rapport dit au chef ce qui marche vraiment. Tes projets ne risquent rien.",

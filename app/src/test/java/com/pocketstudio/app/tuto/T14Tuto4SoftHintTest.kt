@@ -68,7 +68,9 @@ class T14Tuto4SoftHintTest {
         I18n.lang = Lang.FR
         assertEquals("4, 12", TutoController.cellsText(listOf(11, 3), 16))
         assertEquals("mesure 1 : 4; mesure 2 : 5, 13", TutoController.cellsText(listOf(3, 20, 28), 16))
-        val ui = TutoUi(made = TutoController.SOFT_CELLS_LEFT, softCells = listOf(3, 11), softPerBar = 16)
+        val chapters = TutoCourse.of("techno")!!.chaptersFor(TutoLevel.Facile)
+        val ui = TutoUi(com.pocketstudio.model.tuto.TutoProgress("techno", TutoLevel.Facile, current = chapters[0].steps[0].id), chapters, 0, 0)
+            .copy(made = TutoController.SOFT_CELLS_LEFT, softCells = listOf(3, 11), softPerBar = 16)
         assertTrue(TutoController.shownMade(ui)!!.contains("4, 12"))
         I18n.lang = Lang.EN
         val en = TutoController.shownMade(ui)!!

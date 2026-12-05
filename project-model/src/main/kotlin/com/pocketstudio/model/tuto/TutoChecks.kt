@@ -878,6 +878,28 @@ object TutoChecks {
         return scenesOf(p, partOf(step)).any { laneMatches(it.drums, lanesOf(arg, target), line, p.stepsPerBar, rolls = c.endsWith(":rolls"), soft = false) }
     }
 
+    /**
+     * T14-TUTO-4, T14 N3 (« ne dit pas lesquelles »): the cells (counted from 1) of a "lane:" step's soft dots still
+     * played loud, in the first part where every dotted cell is hit; empty when there is none to name.
+     */
+    fun softCellsLeft(step: TutoStep, p: Project, target: TutoTarget): List<Int> {
+        val c = step.check
+        if (!c.startsWith("lane:")) return emptyList()
+        val arg = argOf(c)
+        val line = target.line(arg, partOf(step)) ?: return emptyList()
+        val lanes = lanesOf(arg, target)
+        val d = scenesOf(p, partOf(step)).firstOrNull { laneMatches(it.drums, lanes, line, p.stepsPerBar, rolls = c.endsWith(":rolls"), soft = false) }?.drums
+            ?: return emptyList()
+        val hits = HashMap<Int, Hit>()
+        lanes.forEach { l -> d.lanes.getOrNull(l)?.hits?.forEach { (s, h) -> if (s < d.steps) hits[s] = h } }
+        return StarterWizard.hits(line, d.steps).filter { (s, h) -> h.velocity < SOFT_LINE && (hits[s]?.velocity ?: 1f) > SOFT_LINE }
+            .keys.sorted().map { it + 1 }
+    }
+
+    /** REV-275: a "notes:" step's soft note still too loud shares its start with a loud one ([Notes.softInMixedChord]). */
+    fun softInMixedChord(step: TutoStep, p: Project, target: TutoTarget): Boolean =
+        (TutoKind.of(step.check) as? Notes)?.softInMixedChord(step, p, target) ?: false
+
     /** Whether one of [lanes] holds a triplet ([Hit.isTriplet]) inside the loop. */
     internal fun hasTriplet(d: DrumPattern, lanes: Set<Int>): Boolean =
         lanes.any { l -> d.lanes.getOrNull(l)?.hits?.any { (s, h) -> s < d.steps && h.isTriplet } == true }

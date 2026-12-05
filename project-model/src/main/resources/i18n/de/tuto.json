@@ -168,5 +168,8 @@
   "LUFS : la mesure du volume qu'on entend ; plus le chiffre est près de 0, plus c'est fort.": "LUFS: das Maß dafür, wie laut ein Song klingt; je näher die Zahl an 0, desto lauter.",
   "Streaming : la musique écoutée en ligne (Spotify, Deezer, YouTube…), qui baisse le son des morceaux trop forts.": "Streaming: Musik, die online gehört wird (Spotify, Deezer, YouTube …) und zu laute Songs leiser macht.",
   "Il reste à adoucir des coups : appui long sur le coup, puis « Doux ».": "Einige Schläge müssen noch sanfter werden: Schlag lange drücken, dann „Sanft“.",
-  "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "Einige Noten müssen noch sanfter werden: in der Spur „Velocity“ unter dem Raster unter jeder sanften Note nach unten ziehen."
+  "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "Einige Noten müssen noch sanfter werden: in der Spur „Velocity“ unter dem Raster unter jeder sanften Note nach unten ziehen.",
+  "Il reste à adoucir les coups des cases %s : appui long sur chacun, puis « Doux ».": "Einige Schläge müssen noch sanfter werden, in den Feldern %s: jeden lange drücken, dann „Sanft“.",
+  "Il reste à adoucir une note d'un accord : touche « ⬚ Sélectionner », puis la note douce, puis glisse vers le bas sous elle dans le couloir « Force ».": "Eine Note eines Akkords muss noch sanfter werden: tippe „⬚ Auswählen“, dann die sanfte Note, dann in der Spur „Velocity“ unter ihr nach unten ziehen.",
+  "mesure %1$d : %2$s": "Takt %1$d: %2$s"
 }

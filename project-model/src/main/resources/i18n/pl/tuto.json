@@ -168,5 +168,8 @@
   "LUFS : la mesure du volume qu'on entend ; plus le chiffre est près de 0, plus c'est fort.": "LUFS: miara słyszalnej głośności; im liczba bliżej 0, tym głośniej.",
   "Streaming : la musique écoutée en ligne (Spotify, Deezer, YouTube…), qui baisse le son des morceaux trop forts.": "Streaming: muzyka słuchana online (Spotify, Deezer, YouTube…), która ścisza zbyt głośne utwory.",
   "Il reste à adoucir des coups : appui long sur le coup, puis « Doux ».": "Trzeba jeszcze złagodzić kilka uderzeń: przytrzymaj uderzenie, potem „Miękki”.",
-  "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "Trzeba jeszcze złagodzić kilka nut: w pasie „Siła” pod siatką przeciągnij w dół pod każdą miękką nutą."
+  "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "Trzeba jeszcze złagodzić kilka nut: w pasie „Siła” pod siatką przeciągnij w dół pod każdą miękką nutą.",
+  "Il reste à adoucir les coups des cases %s : appui long sur chacun, puis « Doux ».": "Trzeba jeszcze złagodzić uderzenia w polach %s: przytrzymaj każde, potem „Miękki”.",
+  "Il reste à adoucir une note d'un accord : touche « ⬚ Sélectionner », puis la note douce, puis glisse vers le bas sous elle dans le couloir « Force ».": "Trzeba jeszcze złagodzić nutę akordu: dotknij „⬚ Zaznacz”, potem miękkiej nuty, potem przeciągnij w dół pod nią w pasie „Siła”.",
+  "mesure %1$d : %2$s": "takt %1$d: %2$s"
 }

@@ -479,6 +479,29 @@ internal class Notes(val role: String) : TutoKind {
         }
     } ?: false
 
+    /**
+     * T14-TUTO-4, REV-275: the dotted notes written in a part, and one of its soft notes still too loud stacked on the
+     * start of a loud one (a mixed chord): the « Force » lane sets every note of that start unless one is selected.
+     */
+    fun softInMixedChord(step: TutoStep, p: Project, target: TutoTarget): Boolean = target.roleNotes(role)?.let { wanted ->
+        trackFor(p, role)?.let { id ->
+            val until = if (step.length <= 0) null else step.length * NoteClip.TICKS_PER_STEP
+            val mine = own(step, wanted.notes)
+            val top = mine.maxOfOrNull { it.velocity } ?: return@let false
+            val (soft, loud) = mine.partition { it.velocity <= top - TutoChecks.NOTE_NUANCE }
+            val mixed = soft.filter { s -> loud.any { it.start == s.start } }
+            if (mixed.isEmpty()) return@let false
+            p.allScenes.indices.map { sceneNotes(p, it, id) }.filter { it.isNotEmpty() }
+                .ifEmpty { listOf(p.track(id).notes.notes) }
+                .filter { notesExact(it, mine, wanted.notes, until) }
+                .any { have ->
+                    val same = have.groupBy { it.pitch to it.start }
+                    val loudest = loud.mapNotNull { w -> same[w.pitch to w.start]?.maxOf { it.velocity } }.maxOrNull() ?: return@any false
+                    mixed.any { w -> same[w.pitch to w.start]?.minOf { it.velocity }?.let { it > loudest - TutoChecks.NOTE_SOFTER } ?: false }
+                }
+        }
+    } ?: false
+
     override fun shown(step: TutoStep, p: Project, target: TutoTarget, level: TutoLevel?): Project? {
         val all = target.roleNotes(role) ?: return null
         // A step cut in two: the demo lays its own bars only, as its check reads them.

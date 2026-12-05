@@ -168,5 +168,8 @@
   "LUFS : la mesure du volume qu'on entend ; plus le chiffre est près de 0, plus c'est fort.": "LUFS: مقياس علوّ الصوت كما نسمعه؛ كلما اقترب الرقم من 0 كان أعلى.",
   "Streaming : la musique écoutée en ligne (Spotify, Deezer, YouTube…), qui baisse le son des morceaux trop forts.": "البث: الموسيقى المسموعة عبر الإنترنت (Spotify وDeezer وYouTube…)، وهو يخفض صوت الأغاني المرتفعة جدًا.",
   "Il reste à adoucir des coups : appui long sur le coup, puis « Doux ».": "ما زالت بعض الضربات بحاجة إلى تليين: اضغط مطوّلًا على الضربة، ثم «ناعم».",
-  "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "ما زالت بعض النوتات بحاجة إلى تليين: في شريط «قوة الضربة» تحت الشبكة، اسحب للأسفل تحت كل نوتة ناعمة."
+  "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "ما زالت بعض النوتات بحاجة إلى تليين: في شريط «قوة الضربة» تحت الشبكة، اسحب للأسفل تحت كل نوتة ناعمة.",
+  "Il reste à adoucir les coups des cases %s : appui long sur chacun, puis « Doux ».": "ما زالت بعض الضربات بحاجة إلى تليين، في الخانات %s: اضغط مطوّلًا على كل واحدة، ثم «ناعم».",
+  "Il reste à adoucir une note d'un accord : touche « ⬚ Sélectionner », puis la note douce, puis glisse vers le bas sous elle dans le couloir « Force ».": "ما زالت نوتة من تآلف بحاجة إلى تليين: اضغط «⬚ تحديد»، ثم النوتة الناعمة، ثم اسحب للأسفل تحتها في شريط «قوة الضربة».",
+  "mesure %1$d : %2$s": "المازورة %1$d: %2$s"
 }

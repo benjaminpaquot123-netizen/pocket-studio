@@ -168,5 +168,8 @@
   "LUFS : la mesure du volume qu'on entend ; plus le chiffre est près de 0, plus c'est fort.": "LUFS: de maat voor hoe luid een nummer klinkt; hoe dichter bij 0, hoe luider.",
   "Streaming : la musique écoutée en ligne (Spotify, Deezer, YouTube…), qui baisse le son des morceaux trop forts.": "Streaming: muziek die je online luistert (Spotify, Deezer, YouTube…), die te luide nummers zachter zet.",
   "Il reste à adoucir des coups : appui long sur le coup, puis « Doux ».": "Er moeten nog slagen zachter: houd de slag ingedrukt, dan „Zacht”.",
-  "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "Er moeten nog noten zachter: sleep in de baan „Kracht” onder het raster omlaag onder elke zachte noot."
+  "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "Er moeten nog noten zachter: sleep in de baan „Kracht” onder het raster omlaag onder elke zachte noot.",
+  "Il reste à adoucir les coups des cases %s : appui long sur chacun, puis « Doux ».": "Er moeten nog slagen zachter, in de vakjes %s: houd elke slag ingedrukt, dan „Zacht”.",
+  "Il reste à adoucir une note d'un accord : touche « ⬚ Sélectionner », puis la note douce, puis glisse vers le bas sous elle dans le couloir « Force ».": "Een noot van een akkoord moet nog zachter: tik op „⬚ Selecteren”, dan op de zachte noot, en sleep in de baan „Kracht” eronder omlaag.",
+  "mesure %1$d : %2$s": "maat %1$d: %2$s"
 }

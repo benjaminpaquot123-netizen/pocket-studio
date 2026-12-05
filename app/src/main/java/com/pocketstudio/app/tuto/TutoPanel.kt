@@ -1105,10 +1105,10 @@ fun TutoPanel(
                 when {
                     ui.demo != null -> DemoCaption(ui.demo)
                     ui.bravo -> {
-                        BravoBanner(mine, TutoController.shownMade(ui.made), nextChapter = ui.chapterDoneNext(), missing = ui.chapterLeft(), already = alreadyWords(ui))
+                        BravoBanner(mine, TutoController.shownMade(ui), nextChapter = ui.chapterDoneNext(), missing = ui.chapterLeft(), already = alreadyWords(ui))
                     }
                     else -> {
-                        TutoController.shownMade(ui.made)?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = Neon.Acid, modifier = Modifier.testTag("tuto_made")) }
+                        TutoController.shownMade(ui)?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = Neon.Acid, modifier = Modifier.testTag("tuto_made")) }
                         // Tour 6 (N20): reached done, never touched: said, not left to look like a mistake.
                         val alreadySaid = alreadyWords(ui)
                         alreadySaid?.let { words ->

@@ -168,5 +168,8 @@
   "LUFS : la mesure du volume qu'on entend ; plus le chiffre est près de 0, plus c'est fort.": "LUFS: duyduğumuz ses yüksekliğinin ölçüsü; sayı 0'a ne kadar yakınsa o kadar yüksek.",
   "Streaming : la musique écoutée en ligne (Spotify, Deezer, YouTube…), qui baisse le son des morceaux trop forts.": "Streaming: çevrimiçi dinlenen müzik (Spotify, Deezer, YouTube…); fazla yüksek şarkıların sesini kısar.",
   "Il reste à adoucir des coups : appui long sur le coup, puis « Doux ».": "Bazı vuruşların hâlâ yumuşaması gerekiyor: vuruşa uzun bas, sonra “Yumuşak”.",
-  "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "Bazı notaların hâlâ yumuşaması gerekiyor: ızgaranın altındaki “Güç” şeridinde her yumuşak notanın altında aşağı kaydır."
+  "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "Bazı notaların hâlâ yumuşaması gerekiyor: ızgaranın altındaki “Güç” şeridinde her yumuşak notanın altında aşağı kaydır.",
+  "Il reste à adoucir les coups des cases %s : appui long sur chacun, puis « Doux ».": "Bazı vuruşların hâlâ yumuşaması gerekiyor, %s kutularında: her birine uzun bas, sonra “Yumuşak”.",
+  "Il reste à adoucir une note d'un accord : touche « ⬚ Sélectionner », puis la note douce, puis glisse vers le bas sous elle dans le couloir « Force ».": "Bir akordun bir notasının hâlâ yumuşaması gerekiyor: “⬚ Seç”e dokun, sonra yumuşak notaya, sonra “Güç” şeridinde onun altında aşağı kaydır.",
+  "mesure %1$d : %2$s": "ölçü %1$d: %2$s"
 }

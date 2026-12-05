@@ -168,5 +168,8 @@
   "LUFS : la mesure du volume qu'on entend ; plus le chiffre est près de 0, plus c'est fort.": "LUFS：听起来有多响的度量；数字越接近 0，越响。",
   "Streaming : la musique écoutée en ligne (Spotify, Deezer, YouTube…), qui baisse le son des morceaux trop forts.": "流媒体：在线听的音乐（Spotify、Deezer、YouTube……），太响的歌会被调小音量。",
   "Il reste à adoucir des coups : appui long sur le coup, puis « Doux ».": "还有几下需要变轻：长按这一下，然后选“柔和”。",
-  "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "还有几个音需要变轻：在网格下方的“力度”栏里，在每个轻音下面往下拖。"
+  "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "还有几个音需要变轻：在网格下方的“力度”栏里，在每个轻音下面往下拖。",
+  "Il reste à adoucir les coups des cases %s : appui long sur chacun, puis « Doux ».": "还有几下需要变轻，在第 %s 格：长按每一下，然后选“柔和”。",
+  "Il reste à adoucir une note d'un accord : touche « ⬚ Sélectionner », puis la note douce, puis glisse vers le bas sous elle dans le couloir « Force ».": "和弦里还有一个音需要变轻：点“⬚ 选择”，再点那个轻音，然后在“力度”栏里它的下面往下拖。",
+  "mesure %1$d : %2$s": "第 %1$d 小节：%2$s"
 }

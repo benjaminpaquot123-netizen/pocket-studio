@@ -170,3 +170,4 @@
 - 4 h 3a : paquet rev128 entré (CI 1017 verte, aucun chevauchement).
 - 5 h 3a : FIX-T144 fini 0627e8d8 (6,74 $, archivée), contient déjà l'intégration : paquet t144 = 0627e8d8, CI lancée. Plus aucune équipe au travail.
 - 6 h 0a : paquet t144 entré (CI 1019 verte, aucun chevauchement). File vide ; suite : captures puis BENTEST-V19.
+- 6 h 1a : ouverts CAPTURES-V19 (session_014RxrDM2WT8mRMvciu2HgH7, eq/captures-v19, app/screenshots + docs/lots/CAPTURES-V19.md ; 236 périmées de CI 1019) et BENTEST-V19 (session_014RxrDKpPAz6ECYLeALS2f7, eq/bentest-v19, app/src/benTest, tests bentest, scripts/bentest, ligne benTest, changelog). Fichiers disjoints. Puis compilation de la v19.

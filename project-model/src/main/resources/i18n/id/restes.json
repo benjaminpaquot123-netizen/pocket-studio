@@ -59,5 +59,10 @@
   "Projets retrouvés dans la sauvegarde du téléphone : %d. Leurs sons n'y étaient pas : choisis-les à nouveau sur les pads et les pistes.": "Proyek yang ditemukan di cadangan ponsel: %d. Suaranya tidak ikut: pilih lagi di pad dan trek.",
   "Sans style": "Tanpa gaya",
   "Style du morceau vide : %s ▾": "Gaya lagu kosong: %s ▾",
-  "Toutes les parties, sans les longues reprises : un titre d'environ 3 minutes.": "Semua bagian, tanpa pengulangan panjang: lagu sekitar 3 menit."
+  "Toutes les parties, sans les longues reprises : un titre d'environ 3 minutes.": "Semua bagian, tanpa pengulangan panjang: lagu sekitar 3 menit.",
+  "1 passage": "1 bagian lagu",
+  "%d passages": "%d bagian lagu",
+  "1 partie différente": "1 bagian berbeda",
+  "%d parties différentes": "%d bagian berbeda",
+  "« Partager » renomme « %s » en « %s ».": "“Bagikan” mengganti nama “%s” menjadi “%s”."
 }

@@ -29,7 +29,7 @@ object PartIntents {
     /** The build-up (« Montée ») just before the part it leads to. */
     const val BUILD_UP_TOP = 0.85f
 
-    /** Where a fade-out lands on its last bar (−22 dB; the engine holds the last point). */
+    /** Where a fade-out lands on its last bar (−40 dB on the master's square law; the engine holds the last point). */
     const val FADE_FLOOR = 0.08f
 
     /** Fills by style family: a snare roll, a run down the toms, or hats that climb (see [fillOf]). */
@@ -328,7 +328,8 @@ private fun Project.fade(index: Int, inward: Boolean): Project {
 }
 
 /**
- * « Fin »: a real ending after the last part: a copy of it without the kicks and the basses,
+ * « Fin »: a real ending after the last part: a copy of it without the kicks and the basses (the basses stay
+ * when nothing else would play a note: kick and bass only),
  * [PartIntents.BARS] bars long, the riser's impact on its first beat when the project has that
  * track, the whole mix fading out over it, and the song stops there. Unchanged when scenes or
  * parts are all taken.
@@ -349,8 +350,14 @@ fun Project.withEnding(): Project {
     }
     val sceneBars = (p.sceneSteps(slot) / stepsPerBar).coerceAtLeast(1)
     val n = PartIntents.BARS
-    val muted = (last.muted + p.bassKeys()) - listOfNotNull(riser?.let { SongPart.inst(it) }).toSet()
-    val added = if (n % sceneBars == 0) SongPart(slot, n / sceneBars, muted) else SongPart(slot, 1, muted, bars = n)
+    val riserKey = listOfNotNull(riser?.let { SongPart.inst(it) }).toSet()
+    fun part(muted: Set<String>) = if (n % sceneBars == 0) SongPart(slot, n / sceneBars, muted) else SongPart(slot, 1, muted, bars = n)
+    // Acidcore grave 1: the basses go only when a melody or a pad still plays over the fade; a part of
+    // kick and bass alone keeps its basses, or the « Fin » would fade out over silence.
+    val withoutBasses = part((last.muted + p.bassKeys()) - riserKey)
+    val view = p.copy(song = p.song + withoutBasses).partView(withoutBasses)
+    val melodyLeft = view.instrumentTracks.any { it.id != riser && it.notes.notes.isNotEmpty() }
+    val added = if (melodyLeft) withoutBasses else part(last.muted - riserKey)
     p = p.copy(song = p.song + added, songLoops = false)
         .followArrangement(this, song.indices.toList() + null)
     val ending = p.song.lastIndex

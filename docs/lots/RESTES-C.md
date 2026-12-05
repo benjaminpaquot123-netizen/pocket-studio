@@ -14,6 +14,6 @@ La branche contient d'abord la fusion de `origin/eq/restes-a` (061ca3ad) : les f
 
 Reste hors liste : `ProjectsViewModel.blankBeforeTheNewKick` compare encore sans le nom (anciens projets vides) ; `KoreanRegisterTest` (project-model) rouge à cause de `ko/restes.json` venu de RESTES-A (« Partager » renomme…), hors de ce lot.
 
-Tests de fin : tests ciblés verts ; tests `*Timeline*`, `OldBlankProjectTest`, `ProjectsSafetyTest` verts ; `shards.py selftest` et `policy` OK ; 0 lien symbolique.
+Tests de fin : tests ciblés verts ; tests `*Timeline*`, `OldBlankProjectTest`, `ProjectsSafetyTest` verts ; `shards.py selftest` et `policy` OK ; 0 lien symbolique ; self-test du banc vert (382 verts, 0 rouge, 166 sautés).
 
 Relecture neuve (sous-agent) : rien de grave. Détails acceptés : course très brève sur un aller-retour arrière-plan / premier plan pendant l'ouverture du son (`AppRoot.kt` `SoundOpener`) ; plafond de 4096 passages retiré quand le zoom est connu (borné par la largeur de l'écran) ; le numéro de visite du Mixeur change à la sortie ; `canRemoveScene` lu sans abonnement (se met à jour avec la partie courante).

@@ -71,10 +71,13 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-04 · paquet 9 : CI 956 verte ; juge 166 (avant ?) ; captures 12 périmées
-  - tête : 5b261708 · paquet suivant : fermé tant que ce n'est pas vert
-  - juge : pas de paquet d'avant dans scripts/bench/portail-paquets.tsv : comparaison sautée (docs/audits/ultra/portail/2026-11-25-tour-9-gr-styles2/selftest-chantier.txt)
-  - captures 12 périmées (travail « Build, unit tests, screenshots »)
+- 2026-12-05 · paquet 9 : CI 1029 rouge (Unit tests (shard 1/6), Build, unit tests, screenshots) ; juge 166 (avant 166) ; captures 4 périmées
+  - tête : 6ec38fd0 · paquet suivant : fermé tant que ce n'est pas vert
+  - CI 1029 : Unit tests (shard 1/6) : rouge
+  - CI 1029 : Build, unit tests, screenshots : rouge
+  - CI 1029 : Publish APK : sauté
+  - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
+  - captures 4 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
 - 17 h 3z : L27 SESSION FINI 55285fcc (6,57 $, archivée) ; tenté CAPTURES-3/4, MODELE-3/4, SESSION-SYNTH-3 partiel ; bloqués MODELE-1/2 et Couplet PartIntents (→ L30), SORTIE-6, AUDIT-1-4, RET-206c, SYNTH-3 AppRoot:3009 (→ L17). Ajouté au paquet lv (8ed3c4e83 = ccr + L21 + L05 + L27, CI en attente d'une place). Ouvert L30 MODELE session_014RxrDNwzephCfK2N8GLnaA (eq/l30-modele, depuis eq/l27-session).
 - 17 h 4x : paquet er CI 946 ROUGE : ScenariosVraisEcransTabletteTest#theSongIsLeftWhilePlayingForAnotherProjectThenComesBackIntact (autre projet absent de « Mes projets ») + 53 captures du guide changées → extrait envoyé à L17 (bâti sur er). Une place de CI libérée → paquet lv lancé.
@@ -184,3 +187,5 @@
 - 10 h 1a : paquet cv19 entré (CI 1027 verte, aucun chevauchement).
 
 - 2026-12-05 10 h 4x : lot MENUS-V19 ouvert (accueil BenStudio Test refait, eq/menus-v19), puis recompilation v19 (versionCode 19 gardé : même numéro se réinstalle par-dessus).
+- 2026-12-05 11 h 1x : lot FIX-PADLIVE ouvert (session_014RxrDLgb8fJg5UkzpDnkzT, eq/fix-padlive depuis eq/menus-v19 ; fichiers : bentest Robot/InAppDriver/ScenariosV19/ScenariosTour10/Remise/Reprise/Garde + tests bentest + docs/lots/FIX-PADLIVE.md). Paquet prévu avec eq/paquet-menus, puis v19 recompilée.
+- 2026-12-05 11 h 4x : paquet menus CI 1029 rouge deux fois (relance comprise) sur le test instable connu « autre projet sous le pli » (ScenariosVraisEcransTabletteTest, déjà rouge sur ccr seul : CI 993, 1014 ; P4D, P4E, CV19B sans remède). Pas la faute des menus : le paquet se refait avec FIX-PADLIVE (nouvelle tête, nouvelle CI). Fable reproposé à Benjamin pour ce test.

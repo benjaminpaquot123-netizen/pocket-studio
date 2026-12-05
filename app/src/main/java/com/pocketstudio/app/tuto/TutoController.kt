@@ -183,6 +183,8 @@ data class TutoUi(
             c.startsWith("lane:") -> TutoChecks.laneOf(TutoChecks.argOf(c))
             c == "velocity:hat" -> TutoChecks.laneOf("hat")
             c.startsWith("triplet:") -> TutoChecks.laneOf(TutoChecks.argOf(c))
+            // T14 N11: « la caisse claire en retard » (offset:snare:late) is on the snare's pad, not the one shown.
+            c.startsWith("offset:") -> TutoChecks.laneOf(c.removePrefix("offset:").substringBefore(':'))
             c == "fill" || c == "gap" -> TutoChecks.laneOf("snare")
             c == "crash" -> TutoChecks.CRASH_LANE
             // Tour 6 (N6): a drum variation in a part (« ajoute quelques coups … dans le Drop 2 »): the pad its target names
@@ -455,7 +457,11 @@ class TutoController(
             c == "gap" -> TutoGo(GuideOpen(s.spot, s.target), TutoChecks.toErase(s, p)?.keys?.minOrNull() ?: pad, spot = spot)
             // A part whose notes the user writes (the Drop 2's bass): its dotted notes, once the part is shown.
             c.startsWith("part:") -> target?.let { TutoChecks.ghostNotes(s, p, it) }?.let { TutoGo(notes = it.first, spot = spot) } ?: plain
-            else -> plain
+            // T14 N7: the dotted cells' pad and the bar of the first one still empty (bar 1 done, bar 2 shown).
+            else -> hint(p.drums.steps)?.let { (lane, cells) ->
+                val hits = p.drums.lanes.getOrNull(lane)?.hits?.keys.orEmpty()
+                cells.filter { it < p.drums.steps && it !in hits }.minOrNull()?.let { plain.copy(pad = lane, bar = it / p.stepsPerBar.coerceAtLeast(1)) }
+            } ?: plain
         }
     }
 

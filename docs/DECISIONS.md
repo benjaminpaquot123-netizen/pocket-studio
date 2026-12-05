@@ -1831,3 +1831,4 @@
 - 2026-12-04 : L35 a coûté 15,11 $ (> 2 $) ; les lots de cette journée coûtent 11 à 18 $ : RESTES-A reçoit une cible de 8 $ et une lecture étroite. Retour arrière : lots à 8 défauts si la cible n'est pas tenue.
 - 2026-12-04 : T14-TUTO-2 a coûté 8,06 $ (cible 6 à 8 $ presque tenue) ; on garde lots de 8 à 10 défauts et lecture étroite. Retour arrière : lots de 6 si le suivant dépasse 9 $.
 - 2026-12-04 : RESTES-A a coûté 10,67 $ (> 9 $) : les lots suivants passent à 6 défauts. REV-169 et REV-34 fermés comme introuvables (cités sans description). Retour arrière : rouvrir si un testeur les retrouve.
+- 2026-12-04 : RESTES-B a coûté 10,86 $ : même constat que RESTES-A, lots de 6 défauts confirmés.

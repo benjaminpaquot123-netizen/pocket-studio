@@ -40,17 +40,19 @@ import kotlin.math.roundToInt
 internal fun loudnessText(value: Float): String =
     if (value <= NativeEngine.LOUDNESS_NONE + 1f || !value.isFinite()) "—" else LoudnessTargets.format(value.toDouble())
 
-/** « Volume −8,1 · fort, comme en club »: the master's short-term loudness, in a number and in words (the units are under « Détails »). */
+/** « Volume −8,1 LUFS · fort, comme en club »: the master's short-term loudness, in a number with its unit (REV-249) and in words. */
 internal fun loudnessChipText(values: FloatArray): String {
     val lufs = values.getOrElse(NativeEngine.LOUDNESS_SHORT_TERM) { NativeEngine.LOUDNESS_NONE }
     val text = loudnessText(lufs)
-    return if (text == "—") tr("Volume : —") else tr("Volume %1\$s · %2\$s", text, Loudness.describe(lufs.toDouble()))
+    return if (text == "—") tr("Volume : —") else tr("Volume %1\$s · %2\$s", "$text LUFS", Loudness.describe(lufs.toDouble()))
 }
 
-/** « −8,1 LUFS · TP −1,2 »: the master's short-term loudness and its true peak since ▶, for whoever knows the units. */
-internal fun loudnessDetailsText(values: FloatArray): String =
-    tr("%s LUFS · TP %s", loudnessText(values.getOrElse(NativeEngine.LOUDNESS_SHORT_TERM) { NativeEngine.LOUDNESS_NONE }),
-        loudnessText(values.getOrElse(NativeEngine.LOUDNESS_TRUE_PEAK) { NativeEngine.LOUDNESS_NONE }))
+/** « −8,1 LUFS · TP −1,2 dBTP »: the master's short-term loudness and its true peak since ▶, each with its unit (REV-249). */
+internal fun loudnessDetailsText(values: FloatArray): String {
+    val peak = loudnessText(values.getOrElse(NativeEngine.LOUDNESS_TRUE_PEAK) { NativeEngine.LOUDNESS_NONE })
+    return tr("%s LUFS · TP %s", loudnessText(values.getOrElse(NativeEngine.LOUDNESS_SHORT_TERM) { NativeEngine.LOUDNESS_NONE }),
+        if (peak == "—") peak else "$peak dBTP")
+}
 
 /**
  * Holds the highest of the last [readings] values given: the true peak of the last 50 ms

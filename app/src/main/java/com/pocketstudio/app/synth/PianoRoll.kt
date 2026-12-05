@@ -280,9 +280,9 @@ fun PianoRoll(
     // from the chords' track shown before); once per track shown, so the user's own « Accords » on it stays.
     val bassTrack = trackName?.let { com.pocketstudio.model.TrackRoles.isBassName(it) } == true
     var singleFor by rememberSaveable { mutableStateOf<String?>(null) }
-    if (bassTrack && singleFor != trackName) {
-        singleFor = trackName
-        if (hints.isEmpty()) chordMode = false
+    bassSingleNotes(bassTrack, trackName, singleFor, tutoOn = hints.isNotEmpty())?.let { (consumed, single) ->
+        singleFor = consumed
+        if (single) chordMode = false
     }
     // Tour 9 (F114): off until asked: ticked on a melody or a chords track, the bass shown under it puzzled testers.
     var showGhosts by rememberSaveable { mutableStateOf(false) }
@@ -1717,7 +1717,7 @@ private fun TutoNotesLeft(
             Text(
                 if (copy != null) com.pocketstudio.app.tuto.tutoMotifDone()
                 else if (left.isEmpty() && strays > 0) com.pocketstudio.app.tuto.tutoNotesStray(strays)
-                else if (chords) com.pocketstudio.app.tuto.tutoChordsLeft(left.map { it.start }.distinct().size, way, also)
+                else if (chords) com.pocketstudio.app.tuto.tutoChordsLeft(chordsLeft(left), way, also)
                 else com.pocketstudio.app.tuto.tutoNotesLeft(count, way, also),
                 style = MaterialTheme.typography.labelLarge,
                 color = if ((left.isEmpty() && strays == 0) || copy != null) Neon.Acid else Neon.Amber, maxLines = 2,
@@ -1764,3 +1764,15 @@ internal suspend fun rollPulseLoop(out: androidx.compose.runtime.MutableFloatSta
         }
     }
 }
+
+/** REV-253 (L25): the chords still to touch among the tutorial's [left] notes: one per start, whatever its notes. */
+internal fun chordsLeft(left: List<Note>): Int = left.map { it.start }.distinct().size
+
+/**
+ * LOT-SESSION-SYNTH-6 (L25): a bass track opened in the roll goes to single notes once per track
+ * ([singleFor] remembers it). Null: nothing to do; else the track now remembered and whether to
+ * leave the chords.
+ */
+internal fun bassSingleNotes(bassTrack: Boolean, trackName: String?, singleFor: String?, tutoOn: Boolean): Pair<String?, Boolean>? =
+    // During the tutorial the chords stay and the track is not marked: once it is over, the bass goes to single notes.
+    if (bassTrack && !tutoOn && singleFor != trackName) trackName to true else null

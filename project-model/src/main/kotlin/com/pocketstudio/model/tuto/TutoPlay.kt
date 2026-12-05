@@ -131,7 +131,8 @@ object TutoPlay {
     fun takenBack(step: TutoStep, p: Project, target: TutoTarget, base: Any? = null): Boolean =
         undone(step, p, target) ||
             if (step.check.startsWith("changed:")) base != null && !done(step, p, target, base)
-            else asksAGesture(step) && !done(step, p, target, null)
+            // T14 N5: a track its button made (the Sub), taken away by « Annuler »: the step is to do again.
+            else (asksAGesture(step) || step.check.startsWith("track:")) && !done(step, p, target, null)
 
     /**
      * Whether the words of [step] ask for a gesture in the project beyond its main button: not a part to make

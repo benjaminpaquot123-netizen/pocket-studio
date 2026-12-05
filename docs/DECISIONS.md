@@ -1839,3 +1839,4 @@
 - 2026-12-05 : RESTES-D 7,14 $ (au-dessus de 2 $) : surtout des vérifications « déjà fait » ; règle déjà prise (lots tuto à 4 défauts, un balayage en fin de lot). Désormais le chef vérifie dans docs/lots qu'un défaut n'est pas déjà fait avant de le mettre dans une fiche.
 - 2026-12-05 : coût de REV-128 5,51 $ (moteur léger des aperçus, au-dessus de 2 $) : lot moteur unique, pas de changement de taille pour les lots moteur. Retour arrière : aucun.
 - 2026-12-05 : coût de FIX-T144 6,74 $ (fusion RESTES-D + 2 rouges tuto, balayage) : au-dessus de 2 $ ; règle des lots tuto à 4 défauts maintenue. Retour arrière : aucun.
+- 2026-12-05 : coût de BENTEST-V19 8,20 $ (relecture de tous les scénarios, banc 5 styles) : au-dessus de 2 $, lot unique avant la v19, pas de changement de taille. Constat basse sous −14 dB (dnb, techno) noté pour un lot de son après la v19 (moins de 6 défauts, ne retarde pas la v19). Retour arrière : lot de son avant la v19 si Benjamin le demande.

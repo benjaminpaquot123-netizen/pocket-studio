@@ -1861,3 +1861,4 @@
 - 2026-12-05 · SON-BOOMBAP a coûté 3,52 $ (> 2 $) : les lots son avec MP3 avant-après se limitent à un style par lot (déjà le cas) et un seul rendu de variantes ; retour arrière : revenir aux lots son libres si la qualité baisse.
 - 2026-12-05 · SON-DNB-MELODIE a coûté 5,25 $ (> 2 $, deux défauts dont une mélodie refaite) : même règle que SON-BOOMBAP, un seul rendu de variantes ; les nappes en accords des 4 autres styles iront dans un seul lot son plus tard.
 - 2026-12-05 · SON-JUNGLE a coûté 7,40 $ (6 variantes au banc) : au-delà de 3 variantes, l'équipe s'arrête et garde la meilleure ; les trois lots son ont coûté 16 $ en tout, un lot son = un seul défaut à l'avenir.
+- 2026-12-05 · TRI-BASE a coûté 17,35 $ (sous-agents par tour sur 963 clés) : un tri futur se fait par tranche de 200 clés au plus, sans sous-agent par tour ; retour arrière : revenir au tri complet si les doublons passent entre les tranches.

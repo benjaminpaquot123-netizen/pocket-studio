@@ -30,7 +30,7 @@ class T9S3LanguageSlipsTest {
 
     @Test
     fun germanNoNotesLineIsWhole() {
-        val v = I18n.area(Lang.DE, "tour1nav")["Aucune note : une batterie, une Acid 303 et un synthé attendent les tiennes."]!!
+        val v = I18n.area(Lang.DE, "tour1nav")["Aucune note : une batterie et un synthé attendent les tiennes."]!!
         assertEquals(true, v.endsWith("warten auf deine Noten."))
     }
 }

@@ -1834,3 +1834,4 @@
 - 2026-12-04 : RESTES-B a coûté 10,86 $ : même constat que RESTES-A, lots de 6 défauts confirmés.
 - 2026-12-05 : correctif chef d'une ligne (coréen, registre 해요체) sur le paquet rc au lieu d'un lot : un mot, test ciblé vert en local, éviter une discussion de plus. Retour arrière : revert de bef8fa080.
 - 2026-12-05 : correctif chef sur le paquet rb (clé de test allemande suivie, ratio de vitesse non vérifié sous ASan, la justesse oui) : deux lignes, plus court qu'un lot. Retour arrière : revert de 76222017e.
+- 2026-12-05 : FIX-T14C a coûté 2,30 $ pour 4 défauts : petit lot accepté parce qu'il débloque un paquet rouge, la taille ordinaire des lots reste à 6.

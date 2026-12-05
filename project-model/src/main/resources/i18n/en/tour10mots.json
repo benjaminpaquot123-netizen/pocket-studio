@@ -14,6 +14,7 @@
   "Morceau sauvegardé : %s": "Song saved: %s",
   "Importer un morceau (.zip)": "Import a song (.zip)",
   "Nom du morceau": "Song name",
+  "Nom du morceau : %s": "Song name: %s",
   "Le morceau de la corbeille et ses sons seront effacés pour de bon. Impossible de revenir en arrière.": "The song in the bin and its sounds will be erased for good. This can't be undone.",
   "Les %d morceaux de la corbeille et leurs sons seront effacés pour de bon. Impossible de revenir en arrière.": "The %d songs in the bin and their sounds will be erased for good. This can't be undone.",
   "Aucun morceau pour l'instant": "No songs yet",

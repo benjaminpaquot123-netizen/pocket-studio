@@ -143,7 +143,7 @@ internal fun NewProjectPage(
                 Neon.Cyan, !busy, "starter_wizard", Modifier.scrollHintItem(hint)) { pending = START_WIZARD }
             // Hands-on audit G11: the home screen's promise « Un style en une touche » kept here, one touch on a style.
             OneTouchStyles(quick, busy, Modifier.scrollHintItem(hint)) { pending = START_QUICK + it }
-            BigChoice(Icons.Filled.Edit, tr("Je pars de zéro"), tr("Aucune note : une batterie, une Acid\u00A0303 et un synthé attendent les tiennes."),
+            BigChoice(Icons.Filled.Edit, tr("Je pars de zéro"), tr("Aucune note : une batterie et un synthé attendent les tiennes."),
                 Neon.TextSecondary, !busy, "start_empty", Modifier.scrollHintItem(hint)) {
                 if (actions.createEmpty != null) pending = START_EMPTY + emptyStyle.orEmpty()
                 else starters.indexOfFirst { it.group == StarterGroup.Empty }.takeIf { it >= 0 }?.let { pending = START_STARTER + it }
@@ -218,7 +218,7 @@ private fun NameField(name: String, enabled: Boolean, modifier: Modifier, change
     // focus scrolls the list by an animation, and a stray touch would bring up the keyboard).
     var editing by androidx.compose.runtime.remember { mutableStateOf(false) }
     TextButton(onClick = { editing = true }, enabled = enabled, modifier = modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("new_project_name")) {
-        Text(tr("Nom du morceau") + " : " + name + "  ✎", style = MaterialTheme.typography.bodyLarge, color = Neon.TextPrimary,
+        Text(tr("Nom du morceau : %s", name) + "  ✎", style = MaterialTheme.typography.bodyLarge, color = Neon.TextPrimary,
             maxLines = 2, modifier = Modifier.fillMaxWidth())
     }
     if (editing) {

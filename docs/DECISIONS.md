@@ -1835,3 +1835,4 @@
 - 2026-12-05 : correctif chef d'une ligne (coréen, registre 해요체) sur le paquet rc au lieu d'un lot : un mot, test ciblé vert en local, éviter une discussion de plus. Retour arrière : revert de bef8fa080.
 - 2026-12-05 : correctif chef sur le paquet rb (clé de test allemande suivie, ratio de vitesse non vérifié sous ASan, la justesse oui) : deux lignes, plus court qu'un lot. Retour arrière : revert de 76222017e.
 - 2026-12-05 : FIX-T14C a coûté 2,30 $ pour 4 défauts : petit lot accepté parce qu'il débloque un paquet rouge, la taille ordinaire des lots reste à 6.
+- 2026-12-05 : coût de T14-TUTO-4 17,69 $ (tuto, balayage complet et selftest à chaque tour) : au-dessus de 2 $ ; les lots tuto suivants passent à 4 défauts et le balayage complet ne se joue qu'une fois, en fin de lot. Retour arrière : 6 défauts si le coût retombe sous 5 $. Ajout de 3 KNOWN_SKIPS par le chef (petit correctif, 0fcb3647e).

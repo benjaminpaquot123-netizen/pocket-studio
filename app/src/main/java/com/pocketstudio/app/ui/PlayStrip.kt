@@ -462,7 +462,8 @@ private fun LoopPartChip(on: Boolean, set: (Boolean) -> Unit, iconOnly: Boolean 
         contentAlignment = Alignment.Center,
     ) {
         Row(
-            Modifier.height(CHIP_HEIGHT).clip(shape)
+            // REV-248 (L35): at least the chip's height, taller when a large font needs it (the strip grows with it).
+            Modifier.heightIn(min = CHIP_HEIGHT).clip(shape)
                 .background(if (on) Neon.Cyan else Color.Transparent)
                 .border(1.dp, if (on) Neon.Cyan else Neon.Outline, shape)
                 .padding(start = 8.dp, end = if (iconOnly) 8.dp else 12.dp),

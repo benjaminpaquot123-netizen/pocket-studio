@@ -8,6 +8,8 @@
 
 > **2026-12-05 17 h 4x** : paquet-v21 ENTRÉ (CI 1034 verte sur 5da57f51e) : ROBOT-V21. 6 captures périmées : celles connues de l'intégration (lot robot sans écran de l'appli).
 
+> **2026-12-05 18 h 3x** : paquet son c1c745e35 CI 1035 rouge : banc son « Drop dnb pas ≥ +1,5 dB au-dessus de sa Montée au téléphone » → SON-DNB-MELODIE réveillé (session_014RxrDJTR5VbQTermiTu2eF). Aussi rouge : benTest ScenariosVraisEcransTest#theOtherProjectIsFoundWhenItsRowIsBelowTheFold (« aucun autre projet visible »), hors des fichiers du paquet son : à rejouer avec la correction ; s'il revient, il part à ROBOT-V22.
+
 > **2026-12-05 18 h** : MOTEUR-V21 fini 07ecd1a5f (E1 tenté, E2 fait, E3 tenté téléphone, E4 hors moteur, E5 fait), coût 14,10 $. Paquet eq/paquet-moteur 6ba96220d, CI lancée. ROBOT-V22 envoyé à la même discussion (eq/robot-v22 : effets, lecture 2 min, montée, grime, titres clairs partout).
 
 > **2026-12-05 17 h 3x** : Benjamin : les discussions finies se ferment, sauf MOTEUR-V21 (session_014RxrDLc9k7K8dQAdtZWofg, **à garder**) qui enchaîne sur la suite (ROBOT-V22, reste du rapport v21) après son « fini ».
@@ -87,10 +89,14 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-05 · paquet 9 : CI 1034 verte ; juge 166 (avant 166) ; captures 6 périmées
-  - tête : 5da57f51 · paquet suivant : fermé tant que ce n'est pas vert
+- 2026-12-05 · paquet 9 : CI 1035 rouge (Sound benches (song, trap,dnb), Unit tests (shard 6/6), Build, unit tests, screenshots) ; juge 166 (avant 166) ; captures 3 périmées
+  - tête : c1c745e3 · paquet suivant : fermé tant que ce n'est pas vert
+  - CI 1035 : Sound benches (song, trap,dnb) : rouge
+  - CI 1035 : Unit tests (shard 6/6) : rouge
+  - CI 1035 : Build, unit tests, screenshots : rouge
+  - CI 1035 : Publish APK : sauté
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
-  - captures 6 périmées (travail « Build, unit tests, screenshots »)
+  - captures 3 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
 - 17 h 3z : L27 SESSION FINI 55285fcc (6,57 $, archivée) ; tenté CAPTURES-3/4, MODELE-3/4, SESSION-SYNTH-3 partiel ; bloqués MODELE-1/2 et Couplet PartIntents (→ L30), SORTIE-6, AUDIT-1-4, RET-206c, SYNTH-3 AppRoot:3009 (→ L17). Ajouté au paquet lv (8ed3c4e83 = ccr + L21 + L05 + L27, CI en attente d'une place). Ouvert L30 MODELE session_014RxrDNwzephCfK2N8GLnaA (eq/l30-modele, depuis eq/l27-session).
 - 17 h 4x : paquet er CI 946 ROUGE : ScenariosVraisEcransTabletteTest#theSongIsLeftWhilePlayingForAnotherProjectThenComesBackIntact (autre projet absent de « Mes projets ») + 53 captures du guide changées → extrait envoyé à L17 (bâti sur er). Une place de CI libérée → paquet lv lancé.

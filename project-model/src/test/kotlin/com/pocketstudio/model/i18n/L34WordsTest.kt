@@ -87,12 +87,13 @@ class L34WordsTest {
     @Test
     fun plainWordsOnTheMixScreens() {
         I18n.lang = Lang.FR
-        assertEquals("Tout remettre à la normale", tr("Tout à zéro"))
+        // FIX-L34: short enough to stay whole on the simple mix at the phone's font 200 %.
+        assertEquals("Tout remettre", tr("Tout à zéro"))
         assertEquals("Enregistrer autrement", tr("Autres fichiers"))
         assertEquals("Montrer le bouton", tr("Voir le réglage"))
         assertEquals("Montrer le bouton : Écho", tr("Voir le réglage : %s", "Écho"))
         val help = "Monte le curseur de ce qui doit s'entendre, baisse ce qui gêne. Sous « Sortie », un mot juge le volume final : « Bien » ou « Fort et propre », c'est prêt à partager ; « Ça sature », baisse la sortie. « Tout à zéro » remet les volumes du départ."
-        assertTrue(tr(help), "« Tout remettre à la normale »" in tr(help))
+        assertTrue(tr(help), "« Tout remettre »" in tr(help))
     }
 
     /** T14-N33: the stems help promises no with/without-sends choice, in no language. */

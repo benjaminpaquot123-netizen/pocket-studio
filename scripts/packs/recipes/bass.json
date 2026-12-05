@@ -131,6 +131,7 @@
   "fx": [
    {
     "on": "bass",
+    "preset": "growl",
     "insert": "PUMP"
    },
    {

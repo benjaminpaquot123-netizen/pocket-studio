@@ -8,6 +8,8 @@
 
 > **2026-12-05 17 h 4x** : paquet-v21 ENTRÉ (CI 1034 verte sur 5da57f51e) : ROBOT-V21. 6 captures périmées : celles connues de l'intégration (lot robot sans écran de l'appli).
 
+> **2026-12-05 18 h** : MOTEUR-V21 fini 07ecd1a5f (E1 tenté, E2 fait, E3 tenté téléphone, E4 hors moteur, E5 fait), coût 14,10 $. Paquet eq/paquet-moteur 6ba96220d, CI lancée. ROBOT-V22 envoyé à la même discussion (eq/robot-v22 : effets, lecture 2 min, montée, grime, titres clairs partout).
+
 > **2026-12-05 17 h 3x** : Benjamin : les discussions finies se ferment, sauf MOTEUR-V21 (session_014RxrDLc9k7K8dQAdtZWofg, **à garder**) qui enchaîne sur la suite (ROBOT-V22, reste du rapport v21) après son « fini ».
 
 > **2026-12-05 17 h 2x** : SON-JUNGLE = session_014RxrDMfeNETVy8TkG7wZaz. Ouvert MOTEUR-V21 session_014RxrDLc9k7K8dQAdtZWofg (eq/moteur-v21 : E1 latence/sortie partagée, E2 freq shift 179 %, E3 pics de charge > 100 %, E4 écart 4,7 blocs ; AudioHost.*, Effects.*, ExtraEffects.cpp, engine/host-tests). Lot suivant (après le moteur) : ROBOT-V22 sur le rapport v21 (5 effets fx_picker_0, lecture 2 min sur morceau de 12 s, montée 27/26, grime non concluant, images lentes Structure/Sons).

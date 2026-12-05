@@ -32,3 +32,20 @@ Base : `origin/ccr-80af1a1b-mn0wec` (6ea2fec35). Branche : `eq/captures-v19`.
 | partage/130_loop_pro.png | En Pro à 130 %, la feuille Partager perd toute la ligne « Volume visé », la vérification « Pas encore de morceau », « Vidéo » et « Autres fichiers » ; grande zone sombre vide en bas. Contredit le test (en Pro, la feuille montre aussi le volume visé) et le code (en Pro, la ligne du volume est toujours là). À regarder par un correcteur de la feuille Partager. |
 
 La CI suivante doit lire 0 capture périmée, hors cette SUSPECT.
+
+## Relecture neuve (10 paires tirées au hasard, sous-agent neuf)
+
+| Capture | Changement vu | Verdict |
+|---|---|---|
+| instruments.png | « Pads » devient « Pads d'accords » | OK |
+| nav/land_guide_plan.png | barre de la ligne du temps en icônes seules, « Boucle » n'est plus coupé ; piste « Volume » | OK |
+| bug_sheet_crash.png | « Joindre le projet » devient « Joindre le morceau » | OK |
+| nav/land_simple_keys.png | « Pads d'accords », barre resserrée sans rien couper | OK |
+| nav/guide_ready.png | Guide 25 % devient 23 % | OK |
+| nav/land_sons_synth_take.png | « Pads d'accords » | OK |
+| mixer_export.png | « AUTRES FICHIERS » devient « ENREGISTRER AUTREMENT » | OK |
+| nav/alone_card.png | « VOIR LE RÉGLAGE » devient « MONTRER LE BOUTON » | OK |
+| nav/land_guide_panel.png | même barre compactée, rien de coupé | OK |
+| tabA11/130_nav_structure.png | barre en icônes seules, plus rien de caché | OK |
+
+Point mineur vu par la relecture (pas un défaut de capture) : dans la nouvelle barre de la ligne du temps, l'icône courbe n'a pas de fond en pastille, contrairement à ses voisines.

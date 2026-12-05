@@ -751,8 +751,12 @@ internal fun shareSigned(text: String): String =
 
 private val SIGNED = Regex("""[−\-+][0-9٠-٩۰-۹](?:[0-9٠-٩۰-۹.,٫٬]*[0-9٠-٩۰-۹])?""")
 
-/** One line of [SnapColumn]: where it starts and ends, in pixels; [whole]: never to be cut by the edge ([WHOLE_LINE]). */
-internal data class SnapLine(val top: Int, val bottom: Int, val whole: Boolean)
+/**
+ * One line of [SnapColumn]: where it starts and ends, in pixels; [whole]: never to be cut by the edge ([WHOLE_LINE]);
+ * [rows]: for a whole line made of rows (« Volume visé » and its chips), where each row after the first starts, from the
+ * line's top: the edge may fall between two of them ([SnapRows]).
+ */
+internal data class SnapLine(val top: Int, val bottom: Int, val whole: Boolean, val rows: List<Int> = emptyList())
 
 /** The lines of [SnapColumn], top to bottom. */
 internal data class SnapStops(val lines: List<SnapLine> = emptyList())

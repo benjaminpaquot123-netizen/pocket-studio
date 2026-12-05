@@ -466,8 +466,18 @@ class TutoController(
             else -> hint(p.drums.steps)?.let { (lane, cells) ->
                 val hits = p.drums.lanes.getOrNull(lane)?.hits?.keys.orEmpty()
                 cells.filter { it < p.drums.steps && it !in hits }.minOrNull()?.let { plain.copy(pad = lane, bar = it / p.stepsPerBar.coerceAtLeast(1)) }
-            } ?: plain
+            } ?: if (c.startsWith("changed:drums:")) plain.copy(bar = namedBar(s, p)) else plain
         }
+    }
+
+    /**
+     * Lot L01, TUTOA-26: the bar a drum variation's card names (« touche 4 cases … de la mesure 1 »), from 0, else the
+     * part's first: « Je le fais » opens the grid where the card says, not on the page left open before.
+     */
+    private fun namedBar(s: TutoStep, p: Project): Int {
+        val level = _ui.value?.progress?.level ?: TutoLevel.Facile
+        val bars = (p.drums.steps / p.stepsPerBar.coerceAtLeast(1)).coerceAtLeast(1)
+        return (BAR_NAMED.find(s.textFor(level))?.groupValues?.get(1)?.toIntOrNull()?.minus(1) ?: 0).coerceIn(0, bars - 1)
     }
 
     /** Each instrument track of [p] with its role (what the tutorial calls it: "bass", "pad"…). */
@@ -1134,6 +1144,9 @@ class TutoController(
     }
 
     companion object {
+        /** Lot L01, TUTOA-26: « mesure 1 » in a card (its French source, what [TutoStep.textFor] gives). */
+        private val BAR_NAMED = Regex("""\bmesure (\d+)\b""")
+
         /** Lot L01, SONS-05: « Ta ligne 303 n'est pas encore celle demandée. À revoir : notes 2, accents 5. » */
         internal fun acidFixText(f: TutoChecks.AcidFix): String {
             val items = listOfNotNull(

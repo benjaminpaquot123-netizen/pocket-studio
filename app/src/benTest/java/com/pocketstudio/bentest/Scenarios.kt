@@ -2514,6 +2514,8 @@ data class ProjetVu(
     val pads: List<String> = emptyList(),
     /** The song's whole bars before each part, in song order (empty: not read; a « Montée » longer than that adds a part, P-G2). */
     val mesuresAvant: List<Int> = emptyList(),
+    /** The song's length in seconds, played once from the start (0: not read). */
+    val dureeS: Double = 0.0,
 ) {
     data class Disque(
         val nom: String, val parties: Int, val effets: List<List<String>>,
@@ -2535,6 +2537,10 @@ data class ProjetVu(
         /** The whole bars of [p]'s song before each of its parts (what `buildUpWithRoom` measures). */
         fun mesuresAvant(p: com.pocketstudio.model.Project): List<Int> =
             p.song.indices.map { p.songStepOf(it) / p.stepsPerBar.coerceAtLeast(1) }
+
+        /** [p]'s song length in seconds: its steps (a quarter beat each) at its tempo. */
+        fun duree(p: com.pocketstudio.model.Project): Double =
+            if (p.tempoBpm <= 0) 0.0 else p.songStepOf(p.song.size) / 4.0 * 60.0 / p.tempoBpm
 
         /** [p]'s Live cells that have something to play, by the grid's tag, row by row then track by track. */
         fun pads(p: com.pocketstudio.model.Project): List<String> = with(com.pocketstudio.model.LiveSlots) {

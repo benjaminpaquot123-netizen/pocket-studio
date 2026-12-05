@@ -151,6 +151,27 @@ class RobotV21Test {
         assertEquals(0, Rapport.bilanFeux(lines, listOf(t)).rouges)
     }
 
+    /** D2 (fresh review): a robot miss played again that then misses a mark the app lacks is the app's red, not a cascade. */
+    @Test
+    fun aRealMissAfterTheReplayStaysRed() {
+        val b = banc()
+        var essai = 0
+        val t = Etape("t", "t", 60_000) {
+            if (essai++ == 0) {
+                b.tel.couvert = 1
+                b.tel.click("tab_Structure")
+            } else {
+                b.tel.click("absent")
+            }
+            "fait"
+        }
+        passer(b, listOf(t))
+        val lines = b.c.lines()
+        assertEquals(2, lines.count { it.step == "t" && it.kind == Carnet.DEBUT })
+        assertEquals(Feu.ROUGE, Rapport.feux(lines, listOf(t))["t"])
+        assertEquals(1, Rapport.bilan(lines, listOf(t)).ratees)
+    }
+
     /** D3, D4, D5: the out-of-date recipes now follow the app's screens. */
     @Test
     fun theOutOfDateRecipesFollowTheApp() {

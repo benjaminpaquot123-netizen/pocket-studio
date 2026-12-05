@@ -14,32 +14,57 @@ struct OutputOpenPolicy {
         int attempts = 0;
     };
 
+    // Waits before each new try when exclusive was asked and a shared stream came back: an
+    // exclusive endpoint is often still held a few ms after the previous exclusive stream closed
+    // (the latency test closes the usual output and opens its own at once).
+    static constexpr int kRetryDelaysMs[2] = {20, 50};
+    static constexpr int kRetries = 2;
+    // Underruns reported this long after a stream started are the start itself (every new
+    // stream reports some on many phones), not a buffer too small.
+    static constexpr int64_t kStartupSettleMs = 500;
+
     // Opens the output. open(bool exclusive) -> Got; close() closes what open() returned;
     // sleepMs(int) waits; log(const char* what, int a, int b) writes the engine log (never the
     // audio thread: this runs where streams are opened).
     template <typename Open, typename Close, typename Sleep, typename Log>
     static Outcome open(bool wantExclusive, Open&& open, Close&& close, Sleep&& sleepMs, Log&& log) {
-        (void)close;
-        (void)sleepMs;
-        (void)log;
         Outcome out;
         out.got = open(wantExclusive);
         out.attempts = 1;
+        if (!wantExclusive) return out;
+        for (int retry = 0; retry < kRetries && out.got == Shared; ++retry) {
+            log("output: exclusive asked, shared given; attempt, retry in ms", out.attempts, kRetryDelaysMs[retry]);
+            close();
+            sleepMs(kRetryDelaysMs[retry]);
+            out.got = open(true);
+            ++out.attempts;
+            if (out.got == Failed) {
+                // Never leave the output closed: a shared stream plays.
+                log("output: exclusive retry failed to open; attempt, fallback to shared", out.attempts, 0);
+                out.got = open(false);
+                ++out.attempts;
+                return out;
+            }
+        }
+        if (out.got == Shared) {
+            log("output: device refused exclusive, stays shared (smallest buffer); attempts, retries", out.attempts,
+                kRetries);
+        } else if (out.got == Exclusive && out.attempts > 1) {
+            log("output: exclusive granted; attempts, retries allowed", out.attempts, kRetries);
+        }
         return out;
     }
 
     // Underruns the buffer tuning may answer: newXruns seen msSinceStart after the stream started.
     static int countableXruns(int newXruns, int64_t msSinceStart) {
-        (void)msSinceStart;
-        return newXruns;
+        return msSinceStart < kStartupSettleMs ? 0 : newXruns;
     }
 
     // Bursts of buffer for a freshly opened output: tunedBursts is what underruns taught,
-    // userBursts the user's setting.
+    // userBursts the user's setting. A latency test measures with the user's setting (the
+    // smallest buffer); its underruns, if any, still grow it as usual.
     static int burstsAtOpen(int tunedBursts, int userBursts, bool latencyTest) {
-        (void)userBursts;
-        (void)latencyTest;
-        return tunedBursts;
+        return latencyTest ? userBursts : tunedBursts;
     }
 };
 
@@ -153,7 +178,8 @@ public:
     void onErrorAfterClose(oboe::AudioStream* stream, oboe::Result error) override;
 
 private:
-    bool openOutputLocked(oboe::SharingMode sharing = oboe::SharingMode::Exclusive);
+    // latencyTest: the round-trip test's own output, opened with the user's buffer setting.
+    bool openOutputLocked(oboe::SharingMode sharing = oboe::SharingMode::Exclusive, bool latencyTest = false);
     bool openInputLocked();
     void closeLocked();
     void restoreOutputLocked();
@@ -200,6 +226,7 @@ private:
     int tunedBursts_ = 2;  // bufferBursts_ grown after underruns (BufferTuner); guarded by lock_
     int tunedXruns_ = 0;   // xrun total already answered by the tuning; guarded by lock_
     int64_t tunedQuietSinceMs_ = 0;  // steady-clock start of the quiet stretch (0 = not yet); guarded by lock_
+    int64_t outputOpenedMs_ = 0;     // steady-clock time the output was opened (start-up underruns); guarded by lock_
     int xrunBase_ = 0;
     int lastXruns_ = 0;
     int restarts_ = 0;  // guarded by lock_; see StreamInfo::restarts

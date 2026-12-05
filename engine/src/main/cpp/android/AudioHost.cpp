@@ -59,32 +59,64 @@ AudioHost::~AudioHost() {
     if (reviver_.joinable()) reviver_.join();
 }
 
-bool AudioHost::openOutputLocked(oboe::SharingMode sharing) {
-    oboe::AudioStreamBuilder builder;
-    builder.setDirection(oboe::Direction::Output)
-        ->setPerformanceMode(oboe::PerformanceMode::LowLatency)
-        ->setSharingMode(sharing)
-        ->setFormat(oboe::AudioFormat::Float)
-        ->setChannelCount(kOutputChannels)
-        ->setSampleRate(kSampleRate)
-        ->setSampleRateConversionQuality(oboe::SampleRateConversionQuality::Medium)
-        ->setUsage(oboe::Usage::Media)
-        ->setContentType(oboe::ContentType::Music)
-        ->setDataCallback(this)
-        ->setErrorCallback(this);
-    const auto result = builder.openStream(output_);
-    if (result != oboe::Result::OK) {
-        LOGW("openStream(output) failed: %s", oboe::convertToText(result));
+namespace {
+int64_t steadyNowMs() {
+    return std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch())
+        .count();
+}
+}  // namespace
+
+bool AudioHost::openOutputLocked(oboe::SharingMode sharing, bool latencyTest) {
+    auto openOnce = [this](bool exclusive) {
+        oboe::AudioStreamBuilder builder;
+        builder.setDirection(oboe::Direction::Output)
+            ->setPerformanceMode(oboe::PerformanceMode::LowLatency)
+            ->setSharingMode(exclusive ? oboe::SharingMode::Exclusive : oboe::SharingMode::Shared)
+            ->setFormat(oboe::AudioFormat::Float)
+            ->setChannelCount(kOutputChannels)
+            ->setSampleRate(kSampleRate)
+            ->setSampleRateConversionQuality(oboe::SampleRateConversionQuality::Medium)
+            ->setUsage(oboe::Usage::Media)
+            ->setContentType(oboe::ContentType::Music)
+            ->setDataCallback(this)
+            ->setErrorCallback(this);
+        const auto result = builder.openStream(output_);
+        if (result != oboe::Result::OK) {
+            LOGW("openStream(output, %s) failed: %s", exclusive ? "exclusive" : "shared", oboe::convertToText(result));
+            output_.reset();
+            return OutputOpenPolicy::Failed;
+        }
+        return output_->getSharingMode() == oboe::SharingMode::Exclusive ? OutputOpenPolicy::Exclusive
+                                                                          : OutputOpenPolicy::Shared;
+    };
+    // MOTEUR-V21 E1: AAudio hands a shared stream without an error when exclusive is refused
+    // (endpoint still held by the stream just closed): try again a few ms later, and say why in
+    // the log when the output stays shared. Never in the audio callback: streams open here.
+    const auto outcome = OutputOpenPolicy::open(
+        sharing == oboe::SharingMode::Exclusive, openOnce,
+        [this] {
+            if (!output_) return;
+            output_->close();
+            output_.reset();
+        },
+        [](int ms) { std::this_thread::sleep_for(std::chrono::milliseconds(ms)); },
+        [](const char* what, int a, int b) { LOGW("%s: %d, %d", what, a, b); });
+    if (outcome.got == OutputOpenPolicy::Failed || !output_) {
         output_.reset();
         return false;
     }
     // Two bursts is the usual sweet spot between latency and glitch safety (user setting),
-    // grown by info() after underruns (tunedBursts_), kept across reopens.
+    // grown by info() after underruns (tunedBursts_), kept across reopens; the latency test
+    // measures with the user's setting.
+    tunedBursts_ = OutputOpenPolicy::burstsAtOpen(tunedBursts_, bufferBursts_, latencyTest);
     output_->setBufferSizeInFrames(output_->getFramesPerBurst() * tunedBursts_);
     output_->setPerformanceHintEnabled(true);
-    LOGI("output: rate=%d burst=%d api=%s sharing=%s", output_->getSampleRate(),
-         output_->getFramesPerBurst(), output_->getAudioApi() == oboe::AudioApi::AAudio ? "AAudio" : "OpenSL",
-         output_->getSharingMode() == oboe::SharingMode::Exclusive ? "exclusive" : "shared");
+    outputOpenedMs_ = steadyNowMs();
+    LOGI("output: rate=%d burst=%d buffer=%d api=%s sharing=%s mmap=%d attempts=%d", output_->getSampleRate(),
+         output_->getFramesPerBurst(), output_->getBufferSizeInFrames(),
+         output_->getAudioApi() == oboe::AudioApi::AAudio ? "AAudio" : "OpenSL",
+         output_->getSharingMode() == oboe::SharingMode::Exclusive ? "exclusive" : "shared",
+         oboe::OboeExtensions::isMMapUsed(output_.get()) ? 1 : 0, outcome.attempts);
     return true;
 }
 
@@ -289,7 +321,7 @@ AudioHost::LatencyStart AudioHost::startLatencyTest() {
     const auto& config = kLatencyConfigs[config_];
 
     // 1. Speaker first, playing silence.
-    if (!openOutputLocked(config.outputSharing)) {
+    if (!openOutputLocked(config.outputSharing, true)) {
         describeLocked("haut-parleur refusé");
         advanceConfigLocked();
         restoreOutputLocked();
@@ -563,11 +595,13 @@ StreamInfo AudioHost::info() {
     // two bursts and a callback that sometimes runs long); ten quiet seconds: one burst back,
     // down to the user's choice, so latency recovers. Here, never in the callback.
     if (info.framesPerBurst > 0) {
-        const int64_t nowMs = std::chrono::duration_cast<std::chrono::milliseconds>(
-                                  std::chrono::steady_clock::now().time_since_epoch()).count();
+        const int64_t nowMs = steadyNowMs();
         if (tunedQuietSinceMs_ == 0) tunedQuietSinceMs_ = nowMs;
         int64_t quietSince = tunedQuietSinceMs_;
-        const int wanted = BufferTuner::next(tunedBursts_, lastXruns_ - tunedXruns_, nowMs, quietSince,
+        // MOTEUR-V21 E1: the underruns of a stream's first moments are its start, not a short
+        // buffer (each latency measure reopened the streams and grew the buffer 2 -> 5 bursts).
+        const int newXruns = OutputOpenPolicy::countableXruns(lastXruns_ - tunedXruns_, nowMs - outputOpenedMs_);
+        const int wanted = BufferTuner::next(tunedBursts_, newXruns, nowMs, quietSince,
                                              bufferBursts_, info.bufferCapacity / info.framesPerBurst);
         if (wanted != tunedBursts_) {
             auto set = output_->setBufferSizeInFrames(info.framesPerBurst * wanted);

@@ -15,6 +15,7 @@
   "bpm": 174,
   "swing": 0.05,
   "root": "F",
+  "default_mood": "happy",
   "drums": [
    {
     "role": "kick",
@@ -65,10 +66,10 @@
    "happy": {
     "scale": "major",
     "degrees": [
-     5,
-     3,
      0,
-     4
+     4,
+     5,
+     3
     ]
    },
    "future": {
@@ -93,9 +94,9 @@
   "chords": {
    "type": "pad",
    "rhythm": "X---------------",
-   "voicing": "seventh",
+   "voicing": "triad",
    "octave": 4,
-   "sound": "pack:sel_dnb:pad|Nappe"
+   "sound": "Nappe chaude"
   },
   "bass": {
    "pattern": "R-------..R-----R-------..R--/O-R-------..R-----R---5---..R-3-..",
@@ -107,10 +108,10 @@
   },
   "lead": {
    "type": "riff",
-   "pattern": "R---..5---..O---..5-..3-R-------....O-..7-..5---..3-R-----------",
+   "pattern": "O---5---3-5-O---5---3---R-------O---5---3-5-O-5-3---5---R-------",
    "arp_rate": 0,
    "octave": 4,
-   "sound": "Supersaw"
+   "sound": "Pluck"
   },
   "acid": {
    "use": false,

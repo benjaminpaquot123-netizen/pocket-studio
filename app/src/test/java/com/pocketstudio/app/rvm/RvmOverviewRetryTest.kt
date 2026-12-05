@@ -37,7 +37,26 @@ class RvmOverviewRetryTest {
         private var next = 100L
         @Volatile var peaksFailures = 1
         @Volatile var peaksCalls = 0
-        override fun post(target: Long, type: Int, value: Float, a: Int, b: Int) = Unit
+        /**
+         * Replay of the CI red (run 1005): true makes the failed read end before the load asks for
+         * the waveforms a second time, as when the worker fails before the main thread suspends.
+         */
+        @Volatile var failedReadEndsFirst = false
+        @Volatile private var loads = 0
+        private var landed = false
+        override fun post(target: Long, type: Int, value: Float, a: Int, b: Int) {
+            if (!failedReadEndsFirst || landed || loads == 0 || Looper.myLooper() != Looper.getMainLooper()) return
+            // The load is sending the remix, between its two asks: the worker fails its read...
+            val until = System.currentTimeMillis() + 100
+            while (peaksCalls == 0 && System.currentTimeMillis() < until) Thread.sleep(1)
+            if (peaksCalls == 0) return  // not asked yet (the command before the first ask)
+            landed = true
+            // ... and the failed read lands now, before the second ask.
+            repeat(20) {
+                Thread.sleep(5)
+                shadowOf(Looper.getMainLooper()).idle()
+            }
+        }
         override fun scheduleFrom(target: Long, frame: Long) = Unit
         override fun install(target: Long, kind: CommandSink.Install, index: Int, sample: Long) = Unit
         @Synchronized override fun sampleCreate(data: FloatArray, channels: Int, sampleRate: Int): Long = next++
@@ -48,7 +67,7 @@ class RvmOverviewRetryTest {
             ExportResult.Cancelled
         override fun exportRenderFloat(target: Long, frames: Long, tailFrames: Long): FloatArray = FloatArray(0)
         override fun exportDestroy(target: Long) = Unit
-        @Synchronized override fun stemsLoad(paths: Array<String>): Long = next++
+        @Synchronized override fun stemsLoad(paths: Array<String>): Long = next++.also { loads++ }
         override fun stemsFrames(handle: Long): Long = 48_000L * 20
         override fun stemsExtract(handle: Long, stem: Int, start: Long, count: Long): FloatArray = FloatArray(0)
         @Synchronized override fun stemsPeaks(handle: Long, stem: Int, buckets: Int): FloatArray {
@@ -106,5 +125,11 @@ class RvmOverviewRetryTest {
         vm.setStemVolume(0, 0.8f)
         waitUntil("the waveforms never came after one failed read") { vm.stemOverview.value != null }
         assertNotNull(vm.stemOverview.value)
+    }
+
+    @Test
+    fun theWaveformsStayAwayWhenTheFailedReadEndsBeforeTheLoadAsksAgain() {
+        sink.failedReadEndsFirst = true
+        theWaveformsComeBackOnTheNextTryAfterOneFailedRead()
     }
 }

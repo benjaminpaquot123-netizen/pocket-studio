@@ -171,5 +171,6 @@
   "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "まだ弱くする音があります：グリッドの下の「ベロシティ」レーンで、弱くする音の下を下へドラッグ。",
   "Il reste à adoucir les coups des cases %s : appui long sur chacun, puis « Doux ».": "まだ弱くする打音があります（マス %s）：それぞれ長押しして「ソフト」。",
   "Il reste à adoucir une note d'un accord : touche « ⬚ Sélectionner », puis la note douce, puis glisse vers le bas sous elle dans le couloir « Force ».": "和音の中にまだ弱くする音があります：「⬚ 選択」を押し、弱くする音を押してから、「ベロシティ」レーンでその下を下へドラッグ。",
-  "mesure %1$d : %2$s": "%1$d 小節目：%2$s"
+  "mesure %1$d : %2$s": "%1$d 小節目：%2$s",
+  "Glisse vers le bas le curseur entouré : « %s ».": "丸で囲んだスライダーを下にドラッグ：「%s」。"
 }

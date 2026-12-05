@@ -171,5 +171,6 @@
   "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "Einige Noten müssen noch sanfter werden: in der Spur „Velocity“ unter dem Raster unter jeder sanften Note nach unten ziehen.",
   "Il reste à adoucir les coups des cases %s : appui long sur chacun, puis « Doux ».": "Einige Schläge müssen noch sanfter werden, in den Feldern %s: jeden lange drücken, dann „Sanft“.",
   "Il reste à adoucir une note d'un accord : touche « ⬚ Sélectionner », puis la note douce, puis glisse vers le bas sous elle dans le couloir « Force ».": "Eine Note eines Akkords muss noch sanfter werden: tippe „⬚ Auswählen“, dann die sanfte Note, dann in der Spur „Velocity“ unter ihr nach unten ziehen.",
-  "mesure %1$d : %2$s": "Takt %1$d: %2$s"
+  "mesure %1$d : %2$s": "Takt %1$d: %2$s",
+  "Glisse vers le bas le curseur entouré : « %s ».": "Zieh den eingekreisten Regler nach unten: „%s“."
 }

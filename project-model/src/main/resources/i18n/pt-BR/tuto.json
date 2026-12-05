@@ -171,5 +171,6 @@
   "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "Ainda falta suavizar algumas notas: na faixa “Intensidade” abaixo da grade, arraste para baixo sob cada nota suave.",
   "Il reste à adoucir les coups des cases %s : appui long sur chacun, puis « Doux ».": "Ainda falta suavizar toques, nas casas %s: segure cada um e depois “Suave”.",
   "Il reste à adoucir une note d'un accord : touche « ⬚ Sélectionner », puis la note douce, puis glisse vers le bas sous elle dans le couloir « Force ».": "Ainda falta suavizar uma nota de um acorde: toque em “⬚ Selecionar”, depois na nota suave, e arraste para baixo sob ela na faixa “Intensidade”.",
-  "mesure %1$d : %2$s": "compasso %1$d: %2$s"
+  "mesure %1$d : %2$s": "compasso %1$d: %2$s",
+  "Glisse vers le bas le curseur entouré : « %s ».": "Deslize para baixo o controle circulado: “%s”."
 }

@@ -171,5 +171,6 @@
   "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "Masih ada not yang perlu dilembutkan: di jalur “Velocity” di bawah grid, geser ke bawah di bawah tiap not lembut.",
   "Il reste à adoucir les coups des cases %s : appui long sur chacun, puis « Doux ».": "Masih ada pukulan yang perlu dilembutkan, di kotak %s: tekan lama tiap pukulan, lalu “Lembut”.",
   "Il reste à adoucir une note d'un accord : touche « ⬚ Sélectionner », puis la note douce, puis glisse vers le bas sous elle dans le couloir « Force ».": "Satu not dari akor masih perlu dilembutkan: ketuk “⬚ Pilih”, lalu not yang lembut, lalu geser ke bawah di bawahnya di jalur “Velocity”.",
-  "mesure %1$d : %2$s": "birama %1$d: %2$s"
+  "mesure %1$d : %2$s": "birama %1$d: %2$s",
+  "Glisse vers le bas le curseur entouré : « %s ».": "Geser ke bawah penggeser yang dilingkari: “%s”."
 }

@@ -660,7 +660,10 @@ class TutoController(
         go?.let { _goes.tryEmit(it) }
         // Tour 9, F033: it takes the user there and leaves the gesture to them (it made the send, the insert or the
         // curve itself and the step ticked with nothing done); « Montre-moi » shows it, the user does it.
-        _ui.value = u.copy(bravo = false, open = false)
+        // Lot L01, TUTOA-29 (t9-14): the console moved a little and nothing said what to do; the folded line names the
+        // ringed fader and the gesture (the user still makes it).
+        val said = go?.strip?.let { ch -> stripName(project.value, ch) }?.takeIf { it != "?" }?.let { com.pocketstudio.model.i18n.tr(LOWER_STRIP, it) }
+        _ui.value = u.copy(bravo = false, open = false, made = said ?: u.made)
     }
 
     /** The step's main button ([TutoUi.need]): what it needs, made in one undo step, then its screen. */
@@ -1164,6 +1167,9 @@ class TutoController(
 
         /** The hints [TutoPanel] translates when shown (MIN-5): kept in French in [TutoUi.made]. */
         internal val SOFT_HINTS = setOf(SOFT_LEFT, SOFT_NOTES_LEFT, SOFT_CELLS_LEFT, SOFT_CHORD_LEFT)
+
+        /** « Je le fais » on a volumes step: the ringed fader, named, and the gesture to make. */
+        internal const val LOWER_STRIP = "Glisse vers le bas le curseur entouré : « %s »."
 
         /** [made] as shown: a soft hint in the app's language of the moment, any other text as made. */
         fun shownMade(made: String?): String? = made?.let { if (it in SOFT_HINTS) com.pocketstudio.model.i18n.tr(it) else it }

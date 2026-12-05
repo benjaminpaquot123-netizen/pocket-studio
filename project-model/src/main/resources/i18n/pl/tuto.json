@@ -171,5 +171,6 @@
   "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "Trzeba jeszcze złagodzić kilka nut: w pasie „Siła” pod siatką przeciągnij w dół pod każdą miękką nutą.",
   "Il reste à adoucir les coups des cases %s : appui long sur chacun, puis « Doux ».": "Trzeba jeszcze złagodzić uderzenia w polach %s: przytrzymaj każde, potem „Miękki”.",
   "Il reste à adoucir une note d'un accord : touche « ⬚ Sélectionner », puis la note douce, puis glisse vers le bas sous elle dans le couloir « Force ».": "Trzeba jeszcze złagodzić nutę akordu: dotknij „⬚ Zaznacz”, potem miękkiej nuty, potem przeciągnij w dół pod nią w pasie „Siła”.",
-  "mesure %1$d : %2$s": "takt %1$d: %2$s"
+  "mesure %1$d : %2$s": "takt %1$d: %2$s",
+  "Glisse vers le bas le curseur entouré : « %s ».": "Przesuń w dół zakreślony suwak: „%s”."
 }

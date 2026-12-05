@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -413,15 +414,17 @@ private fun LineStep(
     val role = line.role
     val color = DrumKitInfo.colors[role.lane]
     NeonCard(modifier = Modifier.testTag("wizard_line_${role.id}")) {
-        SectionLabel(tr(role.title), color = color)
+        // REV-68: the switch on the title's row, so a folded card (its title row only) can still turn the line on or off.
+        Row(Modifier.height(IntrinsicSize.Min), verticalAlignment = Alignment.CenterVertically) {
+            SectionLabel(tr(role.title), Modifier.weight(1f).fillMaxHeight(), color = color)
+            Text(tr("Utiliser cette ligne"), style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.End,
+                modifier = Modifier.weight(1f, fill = false).padding(horizontal = 8.dp))
+            Switch(checked = row?.enabled ?: false, onCheckedChange = { actions.setEnabled(role, it) }, modifier = Modifier.testTag("wizard_enabled").named(tr("Utiliser cette ligne")))
+        }
         Text(tr(role.explanation), style = MaterialTheme.typography.bodyLarge)
         Text(styleTip(style, line.tip), style = MaterialTheme.typography.bodyMedium, fontStyle = FontStyle.Italic, color = Neon.TextSecondary)
         PlainWordsLines(role.explanation, line.tip)
         PatternPreview(line.pattern, color)
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(tr("Utiliser cette ligne"), modifier = Modifier.weight(1f))
-            Switch(checked = row?.enabled ?: false, onCheckedChange = { actions.setEnabled(role, it) }, modifier = Modifier.testTag("wizard_enabled").named(tr("Utiliser cette ligne")))
-        }
         plan.lines[role]?.let { SceneBadge(it, plan) }
     }
     if (row == null || !row.enabled) {

@@ -1,0 +1,61 @@
+package com.pocketstudio.bentest
+
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.assertTextContains
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+/**
+ * Lot MENUS-V19 (Benjamin, 2026-12-05: « Refais tous les menus à l'entrée pour être sûr que tout est clair. Pourquoi
+ * tester, qu'est-ce qui reste, parce qu'il y a trop de menus. »): the home says why, what is left, has one main
+ * button, and keeps the other tests in a folded « Autres tests ».
+ */
+@RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "w360dp-h780dp")
+class MenusV19Test {
+    @get:Rule
+    val compose = createAndroidComposeRule<ComponentActivity>()
+
+    private val autres = listOf("bentest_tout", "bentest_scenarios", "bentest_oreille", "bentest_guides", "bentest_micro", "bentest_lancer", "bentest_retest")
+    private val partis = listOf("bentest_partie1", "bentest_partie2", "bentest_scenarios_complets", "bentest_correctifs")
+    private val vieux = listOf("v11", "v15", "v16", "v17", "v18", "0.22", "tour 10")
+
+    private fun noOldVersion() {
+        for (v in vieux) {
+            val hits = compose.onAllNodesWithText(v, substring = true, ignoreCase = true).fetchSemanticsNodes()
+            assertTrue("« $v » still on the home", hits.isEmpty())
+        }
+    }
+
+    @Test
+    fun theHomeSaysWhyWhatIsLeftAndHasOneMainButton() {
+        compose.setContent { BenTestScreen(Robot.Etat(), emptyList(), BenTestActions()) }
+        compose.onNodeWithTag("bentest_titre").assertTextContains("BenStudio Test v19")
+        compose.onNodeWithTag("bentest_pourquoi").assertTextContains("robot", substring = true)
+        compose.onNodeWithTag("bentest_pourquoi").assertTextContains("rapport", substring = true)
+        compose.onNodeWithTag("bentest_reste").assertExists()
+        compose.onNodeWithTag("bentest_controler").assertExists()
+        compose.onNodeWithTag("bentest_controler_prepa").assertTextContains("chargeur", substring = true)
+        // Folded by default: the other tests are not on the screen.
+        compose.onNodeWithTag("bentest_autres").assertExists()
+        autres.forEach { compose.onNodeWithTag(it).assertDoesNotExist() }
+        (partis).forEach { compose.onNodeWithTag(it).assertDoesNotExist() }
+        noOldVersion()
+        // Unfolded: each other test, still none of the gone ones, no old version.
+        compose.onNodeWithTag("bentest_autres").performScrollTo().performClick()
+        autres.forEach { compose.onNodeWithTag(it).assertExists() }
+        partis.forEach { compose.onNodeWithTag(it).assertDoesNotExist() }
+        noOldVersion()
+        // The report and the fresh start stay, at the bottom.
+        compose.onNodeWithTag("bentest_envoyer_maintenant").assertExists()
+    }
+}

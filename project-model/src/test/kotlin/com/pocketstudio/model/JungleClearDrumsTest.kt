@@ -8,10 +8,19 @@ import org.junit.Test
 /**
  * Lot SON-JUNGLE (J1): jungle's drums were a mush. Live (ps_live, 150 s), its 2.4 written kicks a second read as
  * 6 to 9 low hits a second: the snares' body under 150 Hz, a cascade of soft ghosts on top of the humanizer's
- * own, and the break loop at -12 dB with its own kicks all hit the low band between the kicks.
+ * own, and the break loop at -12 dB with its own kicks all hit the low band between the kicks. Most of all, the
+ * kit kick layered under the pack kick hit a second low bump a step after each kick: each kick heard twice.
  */
 class JungleClearDrumsTest {
     private val jungle = StarterWizard.style("jungle")!!
+
+    @Test
+    fun eachKickIsHeardOnce() {
+        // One clean pack kick (a single low bump), no kit kick under it: live, the low hits read are the written kicks.
+        val kick = jungle.lines.first { it.role == Role.Kick }
+        assertTrue("no layer under the jungle kick: ${kick.layers}", kick.layers.isEmpty())
+        assertTrue("one chosen pack kick: ${jungle.kitSounds[Role.Kick]}", jungle.kitSounds[Role.Kick] == "jungle:kick_20")
+    }
 
     @Test
     fun theSnareLeavesTheLowsToTheKick() {

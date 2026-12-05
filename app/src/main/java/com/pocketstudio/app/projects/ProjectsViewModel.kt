@@ -288,7 +288,7 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
      */
     private fun blankBeforeTheNewKick(id: String): Boolean {
         val p = runCatching { catalog.store.load(id) }.getOrNull() ?: return false
-        // A name the user typed is an edit (FIX-L34, as ProjectCatalog.isUntouched since RESTES-C).
+        // A name the user typed is an edit (FIX-L34; ProjectCatalog.isUntouched gets the same rule in lot RESTES-C).
         if (!(p.name.isBlank() || p.name == Project().name || APP_NAME.matches(p.name))) return false
         val old = Project(name = "").started(ownDrums = true).sanitized()
         if (p.copy(name = "") != old) return false

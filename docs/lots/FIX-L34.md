@@ -11,3 +11,8 @@ Base : eq/paquet-l34 (d246b3355) + origin/ccr-80af1a1b-mn0wec (fusion aae0e74c).
 
 Fin : I18nCatalogTest, SimpleMixWholeWordsTest, MutedPartEditTest, OldBlankProjectTest, ProjectsSafetyTest verts ;
 `shards.py selftest` et `policy` OK ; liens symboliques : 0.
+
+Relecture neuve (sous-agent, lecture seule) : pas de défaut bloquant.
+- Le blanc récent renommé passe par `ProjectCatalog.isUntouched` : sa règle du nom vient du lot RESTES-C (c77724b8, eq/restes-c), pas d'ici (un fichier = un lot) ; commentaire corrigé.
+- Anciens noms « Mon morceau », « Mon premier rythme » : un blanc ainsi nommé va désormais à la corbeille (sans perte).
+- La garde de removeTake s'appuie sur la grille Live divergente, comme `pushDrumPattern`.

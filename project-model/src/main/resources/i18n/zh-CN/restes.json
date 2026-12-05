@@ -59,5 +59,10 @@
   "Projets retrouvés dans la sauvegarde du téléphone : %d. Leurs sons n'y étaient pas : choisis-les à nouveau sur les pads et les pistes.": "从手机备份中找回的项目：%d 个。其中没有声音：请在打击垫和音轨上重新选择。",
   "Sans style": "无风格",
   "Style du morceau vide : %s ▾": "空歌曲风格：%s ▾",
-  "Toutes les parties, sans les longues reprises : un titre d'environ 3 minutes.": "所有段落，没有长重复：一首约 3 分钟的曲子。"
+  "Toutes les parties, sans les longues reprises : un titre d'environ 3 minutes.": "所有段落，没有长重复：一首约 3 分钟的曲子。",
+  "1 passage": "1 个段落",
+  "%d passages": "%d 个段落",
+  "1 partie différente": "1 个不同部分",
+  "%d parties différentes": "%d 个不同部分",
+  "« Partager » renomme « %s » en « %s ».": "“分享”会将“%s”重命名为“%s”。"
 }

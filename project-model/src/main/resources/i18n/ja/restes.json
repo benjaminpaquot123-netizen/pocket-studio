@@ -59,5 +59,10 @@
   "Projets retrouvés dans la sauvegarde du téléphone : %d. Leurs sons n'y étaient pas : choisis-les à nouveau sur les pads et les pistes.": "スマホのバックアップから見つかったプロジェクト：%d。音は入っていませんでした：パッドとトラックで選び直してね。",
   "Sans style": "スタイルなし",
   "Style du morceau vide : %s ▾": "空の曲のスタイル：%s ▾",
-  "Toutes les parties, sans les longues reprises : un titre d'environ 3 minutes.": "すべてのパート、長い繰り返しなし：約3分の曲。"
+  "Toutes les parties, sans les longues reprises : un titre d'environ 3 minutes.": "すべてのパート、長い繰り返しなし：約3分の曲。",
+  "1 passage": "1パッセージ",
+  "%d passages": "%dパッセージ",
+  "1 partie différente": "異なるパート1つ",
+  "%d parties différentes": "異なるパート%d個",
+  "« Partager » renomme « %s » en « %s ».": "「共有」で「%s」を「%s」に名前変更します。"
 }

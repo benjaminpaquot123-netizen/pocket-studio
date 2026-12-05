@@ -540,8 +540,8 @@ fun AppRoot() {
             // Not saved (a full phone): stay here rather than reopen this project without its latest edits.
             val failed = rhythmVm.session.lastSaveError.value
             if (failed != null) {
-                val text = if (failed.isStorageFull()) tr("Le projet n'a pas pu être sauvegardé (appareil plein ?) : libère de la place avant d'en ouvrir un autre.")
-                    else tr("Le projet n'a pas pu être sauvegardé (%s) : il reste ouvert, réessaie dans un instant.", failed.forUser())
+                val text = if (failed.isStorageFull()) tr("Le morceau n'a pas pu être sauvegardé (appareil plein ?) : libère de la place avant d'en ouvrir un autre.")
+                    else tr("Le morceau n'a pas pu être sauvegardé (%s) : il reste ouvert, réessaie dans un instant.", failed.forUser())
                 Toast.makeText(context, text, Toast.LENGTH_LONG).show()
                 switching = false
                 tabAsked = false
@@ -1015,7 +1015,7 @@ fun AppRoot() {
                                     // So « untouched » is judged on what is really saved; a save that fails (phone full)
                                     // keeps the project where it is rather than risk deleting unsaved work.
                                     if (!rhythmVm.flushNow()) {
-                                        projectsVm.say(tr("Le projet n'a pas pu être enregistré : il reste là (stockage plein ?)."))
+                                        projectsVm.say(tr("Le morceau n'a pas pu être enregistré : il reste là (stockage plein ?)."))
                                         return@launch
                                     }
                                     // The latest other project opens; the last one closes (lot 1: zero projects is
@@ -1113,15 +1113,19 @@ fun AppRoot() {
     val roundTrip by Metrics.roundTripMs.collectAsStateWithLifecycle()
 
     // The audio stream lives while the app is visible, and in the background while it plays.
+    // REV-1 (end): the driver's open runs off the main thread, the screen never freezes while it starts.
+    val soundScope = rememberCoroutineScope()
+    val soundOpener = remember(engineAvailable) { SoundOpener(start = { engineAvailable && NativeEngine.start() }, stop = { NativeEngine.stop() }) }
     LifecycleEventEffect(Lifecycle.Event.ON_START) {
         rhythmVm.visible = true
-        val started = engineAvailable && NativeEngine.start()
-        AppLog.add(if (started) "Premier plan : son ouvert" else "Premier plan : son NON ouvert (moteur ${if (engineAvailable) "présent" else "absent"})")
-        if (started) {
-            studioVm.pushAll()
-            rhythmVm.engineStarted()
-            NativeEngine.setMetronomeLevel(SettingsStore.state.value.metronomeLevel)
-            NativeEngine.setBufferBursts(SettingsStore.state.value.bufferBursts)
+        soundOpener.open(soundScope) { started ->
+            AppLog.add(if (started) "Premier plan : son ouvert" else "Premier plan : son NON ouvert (moteur ${if (engineAvailable) "présent" else "absent"})")
+            if (started) {
+                studioVm.pushAll()
+                rhythmVm.engineStarted()
+                NativeEngine.setMetronomeLevel(SettingsStore.state.value.metronomeLevel)
+                NativeEngine.setBufferBursts(SettingsStore.state.value.bufferBursts)
+            }
         }
     }
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
@@ -1138,7 +1142,7 @@ fun AppRoot() {
         // While the transport plays, PlaybackService keeps the music going in the background.
         val keep = rhythmVm.keepsRunningInBackground
         AppLog.add(if (keep) "Arrière-plan : la lecture continue" else "Arrière-plan : son fermé")
-        if (engineAvailable && !keep) NativeEngine.stop()
+        if (engineAvailable && !keep) soundOpener.close()
     }
     val saveError by rhythmVm.session.lastSaveError.collectAsStateWithLifecycle()
     val notice by rhythmVm.notice.collectAsStateWithLifecycle()
@@ -1412,7 +1416,7 @@ fun AppRoot() {
                 val what = listOfNotNull(set.info.bpm.takeIf { it > 0 }?.let { "%.0f BPM".format(it) }, set.info.keyLabel)
                 val said = when {
                     !adopted -> tr("Ton morceau garde son tempo (%s) : la chanson s'y cale, sans changer de hauteur.", "%.0f BPM".format(rhythmVm.project.value.tempoBpm))
-                    what.isNotEmpty() -> tr("Projet calé : %s", what.joinToString(", "))
+                    what.isNotEmpty() -> tr("Morceau calé : %s", what.joinToString(", "))
                     else -> null
                 }
                 said?.let { android.widget.Toast.makeText(context, it, android.widget.Toast.LENGTH_SHORT).show() }
@@ -1657,7 +1661,7 @@ fun AppRoot() {
         // Audit ultra round 2, zone 1, n° 4 (seat A b: « Remix » left behind in silence): Pad Live has its own project, said.
         val left = rhythmVm.project.value.takeIf { p -> !noProject && !p.padLive.home && (home == null || home.id != rhythmVm.projectId) && (p.remix.setId != null || p.hasMusicOfItsOwn()) }
         if (left != null) {
-            Toast.makeText(context, tr("Pad Live a son propre projet « Live » : « %s » t'attend dans Mes projets.", com.pocketstudio.model.DefaultNames.shown(left.name)), Toast.LENGTH_LONG).show()
+            Toast.makeText(context, tr("Pad Live a son propre morceau « Live » : « %s » t'attend dans Mes projets.", com.pocketstudio.model.DefaultNames.shown(left.name)), Toast.LENGTH_LONG).show()
         }
         when {
             home == null -> projectsVm.create(com.pocketstudio.model.PadLive.newProject()) { id -> openProject(id) }
@@ -2574,6 +2578,8 @@ fun AppRoot() {
                     selectScene = rhythmVm::selectScene, newScene = rhythmVm::newScene,
                     // Tour 9, D10: « Renommer » in the « A ▾ » menu names the part, as Structure does.
                     renameScene = rhythmVm::renameScene,
+                    canRemoveScene = rhythmVm::canRemoveScene,
+                    removeScene = rhythmVm::removeEmptyScene,
                     share = shareSong,
                     mode = { modeSwitchOpen = true },
                     // Mode simple: « Envoyer » is a tab; the rest of the app in « ⋯ ».
@@ -2938,12 +2944,7 @@ fun AppRoot() {
             Box(Modifier.weight(1f)) {
                 // Coming back to the Mixeur tab starts it again at the top: a new key drops its old scroll position
                 // (saved across rotations, so a rebuild keeps the count).
-                var mixerVisit by rememberSaveable { mutableIntStateOf(0) }
-                val shownTab = remember { arrayOf(tab) }
-                if (shownTab[0] != tab) {
-                    if (tab == AppTab.Mixeur) mixerVisit++
-                    shownTab[0] = tab
-                }
+                val mixerVisit = rememberMixerVisit(tab)
                 Column(Modifier.fillMaxSize()) {
                 // Phase 36: the Sons space's tracks as chips above every editor (the Mode simple's
                 // Clavier: its instrument tracks alone; its Rythme: none).
@@ -3022,6 +3023,8 @@ fun AppRoot() {
                                     duplicate = rhythmVm::duplicateScene,
                                     newScene = rhythmVm::newScene,
                                     clear = rhythmVm::clearScene,
+                                    canRemoveScene = rhythmVm::canRemoveScene,
+                                    removeScene = rhythmVm::removeEmptyScene,
                                     rename = rhythmVm::renameScene,
                                     moveScene = rhythmVm::moveScene,
                                     addPart = rhythmVm::addSongPart,
@@ -3603,7 +3606,7 @@ WithPartHeader(rhythmVm, simple, shown = !rollFirst) { partModifier ->
                                 androidx.activity.compose.BackHandler { remixFrom = null; go(from) }
                                 TextButton(onClick = { remixFrom = null; go(from) }, modifier = Modifier.heightIn(min = 48.dp).testTag("remix_back")) {
                                     Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null, modifier = Modifier.size(18.dp))
-                                    Text(" " + if (from == AppTab.Morceau) tr("Mon morceau") else tr("Retour au projet"))
+                                    Text(" " + if (from == AppTab.Morceau) tr("Mon morceau") else tr("Retour au morceau"))
                                 }
                             }
                             // Scrollable: whole words on a small phone or with big text (never "Remi/x").
@@ -3903,7 +3906,7 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
                                             null -> {
                                                 rhythmVm.useSong(set, choice = com.pocketstudio.model.SongImport.defaults(now).copy(bricks = false), asSource = true)
                                                 // Audit ultra round 2, zone 1, n° 7 (seat A b: « Annuler » lit up, nothing said): what came in, said.
-                                                Toast.makeText(context, tr("« %s » est dans ton projet, muette, pour la découper (la flèche retour l'enlève).", set.name), Toast.LENGTH_LONG).show()
+                                                Toast.makeText(context, tr("« %s » est dans ton morceau, muette, pour la découper (la flèche retour l'enlève).", set.name), Toast.LENGTH_LONG).show()
                                             }
                                             else -> { songImportFromHome = false; songImport = set to (preview?.takeIf { it.setId == set.id }?.on ?: remixVm.heardFor(set.id)) }
                                         }
@@ -5202,3 +5205,50 @@ private const val START_TUTO = "tuto"
  */
 internal fun Modifier.studioCover(covered: Boolean, color: Color): Modifier =
     if (covered) drawWithContent { drawContent(); drawRect(color) } else this
+
+/**
+ * REV-1 (end): opening the sound can take the driver a second; the screen never waits for it. [open] returns at
+ * once, the stream opens off the main thread and [open]'s follow-up runs back on the caller's scope. A [close]
+ * that comes while the stream is still opening wins: the stream is shut again as soon as it is open.
+ */
+internal class SoundOpener(
+    private val start: () -> Boolean,
+    private val stop: () -> Unit,
+    private val io: kotlinx.coroutines.CoroutineDispatcher = kotlinx.coroutines.Dispatchers.IO,
+) {
+    @Volatile private var wanted = false
+
+    fun open(scope: kotlinx.coroutines.CoroutineScope, then: (Boolean) -> Unit): kotlinx.coroutines.Job {
+        wanted = true
+        return scope.launch {
+            val ok = kotlinx.coroutines.withContext(io) {
+                // A close came first (its stop already ran): shut the stream this start has just opened.
+                start().also { if (it && !wanted) stop() }
+            }
+            if (wanted) then(ok)
+        }
+    }
+
+    fun close() {
+        wanted = false
+        stop()
+    }
+}
+
+/**
+ * The Mixeur's visit number (saved across rotations): it changes once for each visit, so a key on it starts the
+ * Mixeur again at the top each time it is shown again.
+ */
+@Composable
+internal fun rememberMixerVisit(tab: AppTab): Int {
+    var mixerVisit by rememberSaveable { mutableIntStateOf(0) }
+    // The tab last seen: written in an effect only, never read while composing (no pass of its own).
+    var seenTab by rememberSaveable { mutableStateOf(tab) }
+    // Leaving the Mixeur turns its number, so the next visit arrives with it already new (one pass, no write
+    // while composing, a rotation on the Mixeur counts nothing).
+    LaunchedEffect(tab) {
+        if (seenTab == AppTab.Mixeur && tab != AppTab.Mixeur) mixerVisit++
+        seenTab = tab
+    }
+    return mixerVisit
+}

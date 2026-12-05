@@ -6,6 +6,8 @@
 
 > **TOUR 10 LANCÉ (2026-12-01 11 h 10)** : plan docs/audits/ultra/PLAN-TOUR-10.md rangé (42a5c00e2), règles du chef collées dans CLAUDE.md. Discussions : L5 banc-CI session_014RxrDJuWTfJ7qUWHb6FZPr (eq/tour-10-l5), L1 son-sortie session_014RxrDNydsaNRiu5YHVqygL (eq/tour-10-l1), testeurs tuto/son/écrans (eq/test-*-10). En vérification : eq/paquet-tuto-2 (CI 663), eq/paquet-kicks-libres ebaaa6291. À garder : session_014RxrDLDG62Zmjyucpqb6xk (kicks, attend « reçu »). File : L2, L3, L4 (dès qu'un testeur finit), A2, L6 (après paquet-tuto), L7 (après P1).
 
+> **2026-12-05 17 h 3x** : Benjamin : les discussions finies se ferment, sauf MOTEUR-V21 (session_014RxrDLc9k7K8dQAdtZWofg, **à garder**) qui enchaîne sur la suite (ROBOT-V22, reste du rapport v21) après son « fini ».
+
 > **2026-12-05 17 h 2x** : SON-JUNGLE = session_014RxrDMfeNETVy8TkG7wZaz. Ouvert MOTEUR-V21 session_014RxrDLc9k7K8dQAdtZWofg (eq/moteur-v21 : E1 latence/sortie partagée, E2 freq shift 179 %, E3 pics de charge > 100 %, E4 écart 4,7 blocs ; AudioHost.*, Effects.*, ExtraEffects.cpp, engine/host-tests). Lot suivant (après le moteur) : ROBOT-V22 sur le rapport v21 (5 effets fx_picker_0, lecture 2 min sur morceau de 12 s, montée 27/26, grime non concluant, images lentes Structure/Sons).
 
 > **2026-12-05 16 h 08** : 3 lots son (retours Benjamin v20) : SON-BOOMBAP session_014RxrDJhnX2WeXjwzhWiSMs (eq/son-boombap, hiphop.json bloc boom bap), SON-DNB-MELODIE session_014RxrDJTR5VbQTermiTu2eF (eq/son-dnb-melodie, bass.json bloc dnb), SON-JUNGLE (eq/son-jungle, bass.json bloc jungle, ouvert juste après). StyleRecipes.kt régénéré par le chef à chaque fusion. Paquet eq/paquet-v21 (ROBOT-V21) : CI en cours sur 5da57f51e.

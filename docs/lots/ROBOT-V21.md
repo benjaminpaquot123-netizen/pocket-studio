@@ -13,3 +13,5 @@ Les correctifs du robot restent « tenté » tant qu'ils n'ont pas tourné sur u
 | D6 L22, T14-N30 | police du téléphone à 1.0, le robot ne peut pas la changer | tenté : feu gris « à faire avec la grande police » avec le geste |
 | D7 en-tête | « partiel » ne comptait que les verts et rouges ; un seul échec comptait comme vrai bug | tenté : « partiel » compte tous les joués (30 sur 246) ; vrai bug = plantage ou rouge vu deux fois ; sinon « rouge à confirmer » |
 | D8 version | | fait : versionCode benTest 21, changelog « BenStudio Test v21 » |
+
+Relecture neuve : un vrai manque de l'appli après le rejeu d'un raté robot passait gris (règle de cascade sur son propre premier essai) : corrigé, reste rouge (test `aRealMissAfterTheReplayStaysRed`). `guide_sheet` et `tl_part_sheet` ne sont pas des feuilles : jamais refermées. Un plantage robot s'affiche « raté à cause du robot » dans le tableau.

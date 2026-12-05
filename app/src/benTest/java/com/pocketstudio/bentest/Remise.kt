@@ -128,13 +128,14 @@ class Remise(
             "track_menu_sheet" to emptyList(),
             "simple_track_sheet" to emptyList(),
             "song_chords_sheet" to emptyList(),
-            "tl_part_sheet" to emptyList(),
             "padlive_take_sheet" to emptyList(),
-            "guide_sheet" to emptyList(),
         )
 
-        /** Never closed: the robot's own note sheet, not the app's. */
-        private val GARDEES = setOf("retours_note_sheet")
+        /**
+         * Never closed: the robot's own note sheet, and two tags named « _sheet » that are no sheet (the Guide card's
+         * « Voir le réglage » row, always drawn beside the studio lying down; a timeline menu item).
+         */
+        private val GARDEES = setOf("retours_note_sheet", "guide_sheet", "tl_part_sheet")
         private val FEUILLE = Regex(".+_sheet")
 
         /** The sheet open on the screen, else null. */

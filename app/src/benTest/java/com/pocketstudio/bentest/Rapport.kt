@@ -181,7 +181,7 @@ object Rapport {
             val result = when (end?.kind) {
                 Carnet.REUSSI -> if (feux[e.name] == Feu.GRIS) "⚪ non concluant" else "✅ réussie"
                 Carnet.ECHEC -> if (feux[e.name] == Feu.GRIS) "⚪ $ROBOT" else "❌ ratée"
-                Carnet.PLANTAGE -> "💥 plantage"
+                Carnet.PLANTAGE -> if (feux[e.name] == Feu.GRIS) "⚪ $ROBOT" else "💥 plantage"
                 else -> "pas faite"
             }
             val took = if (begin != null && end != null && end.kind != Carnet.PLANTAGE) "${(end.atMs - begin.atMs) / 1000} s" else ""

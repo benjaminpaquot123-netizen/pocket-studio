@@ -124,4 +124,13 @@ class L02MixTest {
         for (x in 0 until lit.width) for (y in 0 until lit.height) if (lit.getPixel(x, y) != still.getPixel(x, y)) diff++
         assertEquals("a muted strip draws no level", 0, diff)
     }
+
+    /** DIALOG-87: « Quand je pose une ambiance, le compteur « effets actifs » montre les effets ajoutés. » */
+    @Test
+    fun dialog87_anAmbienceOfQuickControlsOnlyIsCountedOnTheStrip() {
+        val underwater = FxPresets.byId("underwater")!!
+        val channels = Project().mixer.channels.mapIndexed { i, c -> if (i == 0) c.withFx(underwater) else c }
+        console(channels = channels)
+        compose.onNodeWithTag("strip_fx_0").assertIsDisplayed()
+    }
 }

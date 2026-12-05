@@ -117,7 +117,7 @@ class LearnViewModel(app: Application) : AndroidViewModel(app) {
         if (!NativeEngine.isAvailable) return null
         val parts = ArrayList<FloatArray>()
         for (take in example.takes) {
-            val job = finishOrRelease(Dispatchers.Default, OfflineExport::close) { OfflineExport() }!!
+            val job = finishOrRelease(Dispatchers.Default, OfflineExport::close) { OfflineExport(preview = true) }!!
             val data = try {
                 NativeEngine.captureInto(job) {
                     sync(take)

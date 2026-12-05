@@ -167,3 +167,4 @@
 - 4 h 0a : RESTES-D fini 0b895c9d (7,14 $, archivée) : REV-275 et « projet » faits ; REV-23, Bravo 130 % : gardes ; REV-49, Nom du morceau : déjà faits. Fusion avec t144 en conflit (REV-275 fait deux fois, TutoController + 15 tuto.json). FIX-T144 ouvert (session_014RxrDN198G98LHt6KUEm3z, eq/fix-t144 depuis eq/paquet-t144 : fusion de restes-d en gardant REV-275 de T14-TUTO-4, puis les 2 rouges de CI 1013). Au travail : REV-128, FIX-T144. En CI : l34 (5088d149b).
 - 4 h 1a : paquet l34 entré (CI 1015 verte, aucun chevauchement).
 - 4 h 2a : REV-128 fini f18bdf29e (5,51 $, archivée). Paquet rev128 08ee6f82a (fusion sans conflit), CI lancée. Au travail : FIX-T144.
+- 4 h 3a : paquet rev128 entré (CI 1017 verte, aucun chevauchement).

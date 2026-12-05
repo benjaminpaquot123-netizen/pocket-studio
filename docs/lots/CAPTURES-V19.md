@@ -49,3 +49,8 @@ La CI suivante doit lire 0 capture périmée, hors cette SUSPECT.
 | tabA11/130_nav_structure.png | barre en icônes seules, plus rien de caché | OK |
 
 Point mineur vu par la relecture (pas un défaut de capture) : dans la nouvelle barre de la ligne du temps, l'icône courbe n'a pas de fond en pastille, contrairement à ses voisines.
+
+## Vérification (verifyRoborazziDebug, 74 classes touchées)
+5186 tests, 2 rouges :
+- partage/130_loop_pro.png : la SUSPECT ci-dessus, attendu.
+- nav/land_guide_check.png : instable selon l'ordre des tests. Classe seule (GuidePhoneLandscapeScreenshotTest) : verte, avec le bandeau « Le Guide n'a pas pu écouter le morceau ici. ». Jouée après d'autres classes dans la même JVM : le bandeau n'apparaît plus (le message « dit une fois », L24 REV-178, garde un état d'une classe à l'autre). Capture gardée avec le bandeau. À corriger côté test (remettre l'état « déjà dit » à zéro entre les tests), hors de ce lot.

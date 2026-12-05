@@ -955,7 +955,9 @@ fun TutoPanel(
             .onGloballyPositioned { val b = it.boundsInWindow().bottom; if (b != bottomPx) bottomPx = b },
     ) {
         Column(
-            Modifier.then(if (reading) Modifier.heightIn(max = reach) else Modifier)
+            // T14-TUTO-4 (sweep, techno ch. 3, German at 200 % on a foldable): the whole words read on rose over every
+            // cell to touch. With cells in sight, reading stops at their least room: the panel sheds as it reads (D14).
+            Modifier.then(if (reading) Modifier.heightIn(max = if (cellGuard) minOf(reach, with(density) { cellPx.toDp() }) else reach) else Modifier)
                 .then(if (holding) Modifier.height(with(density) { held.toDp() }) else Modifier)
                 .onSizeChanged {
                     if (!compact && it.height > 0) fullHeight = it.height

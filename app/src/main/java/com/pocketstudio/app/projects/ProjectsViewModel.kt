@@ -288,6 +288,8 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
      */
     private fun blankBeforeTheNewKick(id: String): Boolean {
         val p = runCatching { catalog.store.load(id) }.getOrNull() ?: return false
+        // A name the user typed is an edit (FIX-L34, as ProjectCatalog.isUntouched since RESTES-C).
+        if (!(p.name.isBlank() || p.name == Project().name || APP_NAME.matches(p.name))) return false
         val old = Project(name = "").started(ownDrums = true).sanitized()
         if (p.copy(name = "") != old) return false
         return java.io.File(catalog.store.folder(id), com.pocketstudio.model.ProjectCatalog.SAMPLES).let { !it.exists() || it.list().isNullOrEmpty() }
@@ -443,6 +445,9 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
     private companion object {
         /** How long a deletion waits for the last saves of a screen that closed. */
         const val CLOSING_WAIT_MS = 10_000L
+
+        /** The names ProjectCatalog.nextName gives on its own (« Mon projet », « Mon projet 7 »). */
+        val APP_NAME = Regex("""Mon projet( \d+)?""")
 
         /** The name a Remix's own project is made under (« Extraire la voix », « Remixer une chanson »). */
         const val REMIX = "Remix"

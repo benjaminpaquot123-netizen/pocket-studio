@@ -8,6 +8,8 @@
 
 > **2026-12-05 17 h 4x** : paquet-v21 ENTRÉ (CI 1034 verte sur 5da57f51e) : ROBOT-V21. 6 captures périmées : celles connues de l'intégration (lot robot sans écran de l'appli).
 
+> **2026-12-05 19 h 2x** : Benjamin : « Envois une discussion fable pour les rater au hasard ». Ouvert FABLE-INSTABLES session_014RxrDLSmRpfiRZVUS3dPAF (Fable, eq/fable-instables : I1 ScenariosVraisEcransTest « autre projet sous le pli », I2 RvmOverviewRetryTest ; app/src/test seulement, app/src/benTest reste à ROBOT-V22).
+
 > **2026-12-05 18 h 4x** : paquet moteur 6ba96220d CI 1036 verte (même test benTest « autre projet » vert ici : rouge de la 1035 = instable, noté pour ROBOT-V22) → MOTEUR-V21 entré dans l'intégration. Discussion gardée (ROBOT-V22 en cours).
 
 > **2026-12-05 18 h 3x** : paquet son c1c745e35 CI 1035 rouge : banc son « Drop dnb pas ≥ +1,5 dB au-dessus de sa Montée au téléphone » → SON-DNB-MELODIE réveillé (session_014RxrDJTR5VbQTermiTu2eF). Aussi rouge : benTest ScenariosVraisEcransTest#theOtherProjectIsFoundWhenItsRowIsBelowTheFold (« aucun autre projet visible »), hors des fichiers du paquet son : à rejouer avec la correction ; s'il revient, il part à ROBOT-V22.

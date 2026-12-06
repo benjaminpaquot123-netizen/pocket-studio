@@ -157,6 +157,11 @@ data class TutoUi(
      * step: a new project's own tempo, « 100 » under « House 122 BPM »); shown under them, null: nothing.
      */
     val note: String? = null,
+    /**
+     * Lot L28-TUTO-1, CMA-70 (seat, Mix: « 好了 现在轮到你 » and then nothing to touch): the step whose « Montre-moi » just
+     * handed over; while it is still to do, its folded line keeps « Je le fais ».
+     */
+    val shown: String? = null,
 ) {
     val current: TutoStep get() = chapters[chapter].steps[step]
     val total: Int get() = chapters.sumOf { it.steps.size }

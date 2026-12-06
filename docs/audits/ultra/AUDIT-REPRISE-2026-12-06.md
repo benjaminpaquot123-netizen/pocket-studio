@@ -75,42 +75,70 @@ Chaque lot relit ces gros fichiers depuis zéro (mémoire courte), et la règle 
 
 ## 8. Dix équipes en parallèle (Benjamin, 2026-12-06 au soir : « À la reprise ça sera dix équipes en parallèle »)
 
-Mesure : avec le découpage actuel de `FILE-PRIORITE.md` et la règle « un fichier = un seul lot ouvert, le tuto = une seule zone », dix équipes ne trouvent pas dix lots libres.
+Version 2, après relecture par un relecteur neuf le même soir (Benjamin : « Fait relire ta méthode pour 10 équipes »). La première version se trompait sur trois points ; ils sont corrigés ici et listés en 8.5.
 
-- Vague 1 (9 lots) : 6 passes de 2, 2, 2, 1, 1, 1 lots. Deux équipes occupées au mieux.
-- Vagues 1 et 2 ensemble (48 lots) : 16 passes de 8, 6, 4, 5, 6, 4, 2, 2, 2, 3, puis six passes d'un seul lot. Trois lots de front en moyenne.
-- Cause : 16 des 48 lots touchent la zone tuto (ils passent donc un par un), et les fichiers chauds de la section 4 sont partagés par 7 à 12 lots.
+### 8.1 Mesure de départ
 
-Pour nourrir dix équipes, la file se redécoupe **par couloir de fichiers** et non plus par zone d'écran. Dix couloirs qui ne partagent aucun fichier ; chaque équipe garde son couloir du début à la fin et y traite ses défauts par gravité (bloquants, graves, gênes).
+Avec le découpage actuel de `FILE-PRIORITE.md` et la règle « un fichier = un seul lot ouvert, le tuto = une seule zone », dix équipes ne trouvent pas dix lots libres : trois lots de front en moyenne sur les vagues 1 et 2 (48 lots, 16 passes), deux au mieux sur la vague 1. Cause : 16 des 48 lots touchent le tuto, et les fichiers chauds de la section 4 sont partagés par 7 à 12 lots.
 
-| Couloir | Fichiers propres |
-|---|---|
-| 1. Tuto et Guide | `tuto/*`, `guide/*`, `tutos/*.json`, `i18n/*/tuto_*.json` |
-| 2. Coquille | `AppRoot.kt`, `TopBar.kt`, `AppSpaces.kt`, `ModeChoice.kt`, `PlayStrip.kt`, `ThumbBar.kt` |
-| 3. Accueil et projets | `onboarding/*`, `projects/*` |
-| 4. Export et partage | `export/*` (dont `ShareSheet.kt`) |
-| 5. Morceau | `session/*`, `PartHeader.kt`, `PartSheet.kt` |
-| 6. Pads live et Live | `padlive/*`, `live/*` |
-| 7. Piano roll et synthé | `synth/*`, `record/*`, `midi/*`, `acid/*` |
-| 8. Rythme | `rhythm/*` (dont `RhythmViewModel.kt`) |
-| 9. Mixage et bibliothèque | `mixer/*`, `library/*`, `sounds/*` |
-| 10. Remix et pistes audio | `remix/*`, `audiotracks/*` |
+### 8.2 Les couloirs (une file de lots par couloir)
 
-Règles qui vont avec :
+Un couloir est une liste de fichiers et une **file de lots**, pas une équipe à vie : chaque lot reste une discussion neuve (règle des 200 k), qui lit la note de fin du lot précédent du même couloir. Un seul lot ouvert par couloir.
 
-1. **Un lot de tri d'abord** (texte seul, une discussion) : il réécrit `FILE-PRIORITE.md` en dix colonnes à partir de `TRI-BASE.md`. Un défaut à cheval sur deux couloirs va au couloir du fichier où se fait la correction ; l'autre couloir reçoit une ligne « à raccorder ».
-2. **Traductions hors tuto** (`i18n/*/*.json`) : aucun couloir ne les possède. Chaque équipe écrit ses phrases dans un fichier à elle (`i18n/fr/attente-<couloir>.json`), et un onzième rôle, le « maître des textes », les verse dans les catalogues à chaque paquet. C'est la leçon du tour 7 (deux lots, la même phrase, `I18nCatalogTest` rouge).
-3. **CI** : dix « fini » ne font pas dix CI. Paquets de trois ou quatre couloirs, une CI par paquet, donc trois CI de front. Le pré-vol « textes » (recommandation 2) devient indispensable : à dix, un rouge de texte bloque trois équipes.
-4. **L31-CI élargi passe seul, avant l'ouverture des dix** : dix équipes sur une CI qui rougit au hasard, c'est dix fois la relance.
-5. **Ouverture deux par deux** (Maven Central répond 429 au-delà de deux machines neuves à la fois) : compter une demi-heure pour avoir les dix au travail.
-6. **Mémoire du chef** : dix équipes, c'est dix « fini » et trois CI par heure. Le chef ne lit que des conclusions d'une ligne et passe la main à une discussion neuve dès 200 k.
-7. **Coût** : le prix par défaut ne baisse pas, la vitesse monte. À 10,7 $ le lot, dix équipes dépensent environ 100 $ par passe ; les vagues 1 et 2 (≈ 520 $) tiennent en cinq ou six passes au lieu de quarante-huit lots à la file.
+Charge mesurée par le relecteur sur les 437 défauts (part propre / borne haute si l'on compte les défauts à cheval / bloquants et graves) :
 
-`CLAUDE.md` dit encore « trois discussions au travail en plus du chef » : à remplacer par dix à la reprise, par le chef, avec la date.
+| Couloir | Fichiers propres | Défauts |
+|---|---|---|
+| 0. Commun (une seule équipe, ou le chef) | `ui/*` partagé (`TempoSheet`, `RenameProjectBar`, `NameField`, `Plurals.kt`, `MainViewModel`, `UnderTopBar`), `project-model/*` hors i18n, `ui-components/*`, `engine/*`, `StyleRecipes.kt` (généré), `learn/`, `help/`, `settings/`, `analysis/`, `recette/`, `report/`, `audio/`, `playback/`, `instruments/`, `generate/`, `retours/`, tests à la racine de `app/src/test` | à compter au tri |
+| 1a. Tuto, moteur et panneau | `tuto/*` (code), `guide/*` | 50 / 133 / 36 à partager entre 1a et 1b |
+| 1b. Tuto, leçons | `tutos/*.json`, `i18n/*/tuto_*.json`, un style par lot | idem |
+| 2. Coquille | `AppRoot.kt`, `TopBar.kt`, `AppSpaces.kt`, `ModeChoice.kt`, `PlayStrip.kt`, `ThumbBar.kt` | 29 / 84 / 18 |
+| 3. Accueil, projets et Rythme | `onboarding/*`, `projects/*`, `rhythm/*` sauf `RhythmViewModel.kt` | 24 / 71 / 29 |
+| 4. Export et partage | `export/*` | 28 / 60 / 18 |
+| 5. Morceau | `session/*`, `PartHeader.kt`, `PartSheet.kt` | 28 / 78 / 12 |
+| 6. Pads live et Live | `padlive/*`, `live/*` | 26 / 66 / 24 |
+| 7. Piano roll et synthé | `synth/*`, `record/*`, `midi/*`, `acid/*` | 30 / 78 / 24 |
+| 8. Mixage et bibliothèque | `mixer/*`, `library/*`, `sounds/*` | 42 / 102 / 18 |
+| 9. Remix et pistes audio | `remix/*`, `audiotracks/*` | 32 / 65 / 11 |
+
+`RhythmViewModel.kt` (12 412 lignes, appelé depuis 18 dossiers) n'appartient à aucun couloir d'écran : il va au couloir 0, un lot à la fois. Les deux couloirs tuto ne se marchent pas dessus tant que 1a ne touche pas aux leçons et 1b pas au code ; le balayage du robot reste commun (un seul à la fois, avant l'entrée de l'un ou de l'autre).
+
+### 8.3 Règles qui vont avec
+
+1. **L31-CI élargi passe seul, avant tout** (recommandation 1) : dix équipes sur une CI qui rougit au hasard, c'est dix fois la relance.
+2. **Un lot de tri ensuite** (texte seul, une discussion) : il réécrit `FILE-PRIORITE.md` par couloir à partir de `TRI-BASE.md`. Aujourd'hui 41 des 48 lots des vagues 1 et 2 touchent plusieurs couloirs (P01 en touche cinq) : chaque défaut va au couloir du fichier où se fait la correction, l'autre couloir reçoit une ligne « à raccorder ». Un défaut qui n'a de correction que dans le couloir 0 y va.
+3. **Traductions : une zone par couloir, pas de maître des textes.** Le français est la clé dans le code, il n'y a pas de dossier `i18n/fr/`, et `I18nCatalogTest` refuse à la fois une phrase sans ses 14 traductions et une traduction en avance. Donc : le lot de tri crée un fichier par couloir dans chaque langue (`couloir2.json`…) et l'inscrit une fois dans `I18n.AREAS` ; chaque équipe traduit ses phrases neuves dans sa zone, dans son lot. Les zones existantes ne se touchent que depuis le couloir 0.
+4. **Cliquets à compteur exact** (`TutoReadabilityBudgetTest.FACILE_FROZEN = 374`, la liste `never1` de `CountWordsTest`) : deux lots parallèles qui les bougent se cassent l'un l'autre. Seul le couloir 1a (tuto) ou le couloir 0 les modifie ; le lot L31-CI les passe si possible en « ne monte jamais » plutôt qu'en égalité.
+5. **Paquets de deux ou trois lots** (`CLAUDE.md` : trois au plus). Avec un risque de rouge de 30 % par lot, un paquet de quatre n'est vert qu'une fois sur quatre. Pré-vol « textes » (recommandation 2) obligatoire dans chaque fiche.
+6. **CI de front** : trois CI = environ 51 jobs en même temps. Le plafond de jobs simultanés du compte GitHub n'est pas vérifié : à mesurer au premier paquet double, avant d'en lancer trois.
+7. **Ouverture deux par deux**, et pas plus de six machines neuves par heure (Maven Central, 429) : avec des lots d'une heure, le renouvellement continu plafonne lui aussi vers six à huit équipes.
+8. **Taille des lots à trancher par le chef** : `CLAUDE.md` dit « 8 à 15 défauts, pas moins de 6 », `FILE-PRIORITE.md` dit « 6 au plus » pour le tuto. Proposition : 6 à 8 partout, 6 au plus en tuto.
+9. **Mémoire du chef** : conclusions d'une ligne seulement, relais à une discussion neuve dès 200 k.
+10. **Captures** : la CI compare sans rougir (`compareRoborazziDebug`), donc les captures périmées s'accumulent en silence ; un seul lot à la fin (recommandation 8).
+
+### 8.4 Combien d'équipes, vraiment
+
+- **Six équipes de front, c'est tenable dès la reprise** (après L31-CI et le lot de tri) : huit à dix couloirs ouverts à tour de rôle, paquets de deux ou trois, deux CI de front.
+- **Dix, seulement si** : le plafond de jobs GitHub le permet, le tuto tient bien en deux couloirs, et le couloir 0 ne devient pas le bouchon. À essayer après deux paquets verts à six, pas avant.
+- Coût : le prix par défaut ne baisse pas, la vitesse monte. Vagues 1 et 2 ≈ 520 $, en huit à dix passes à six équipes.
+
+`CLAUDE.md` dit encore « trois discussions au travail en plus du chef » : à remplacer à la reprise, par le chef, avec la date et le nombre retenu.
+
+### 8.5 Ce que la relecture a corrigé
+
+| Version 1 | Constat | Version 2 |
+|---|---|---|
+| Dix couloirs « qui ne partagent aucun fichier » | Faux : 41 lots sur 48 à cheval, onze dossiers sans couloir, `RhythmViewModel.kt` partout | Couloir 0 « commun », tri par fichier de correction |
+| « Chaque équipe garde son couloir du début à la fin » | Contredit « un lot = une discussion neuve » | Un couloir = une file de lots |
+| Maître des textes et `i18n/fr/attente-*.json` | Pas de dossier `fr`, et le test de catalogue le refuse | Une zone de traduction par couloir |
+| Paquets de trois ou quatre | Règle : trois au plus ; quatre = vert une fois sur quatre | Deux ou trois |
+| Tuto en un seul couloir | 50 à 133 défauts : c'est le bouchon | Deux couloirs tuto, Accueil et Rythme fusionnés |
+| « Dix » | CI et Maven plafonnent | Six d'abord, dix après preuve |
 
 ## 7. Ce qui n'est pas vert
 
 - `eq/l31-ci` : deux rouges (pluriels pl/ar, shard 1 trop long). Quatre lots finis attendent derrière.
 - 437 défauts ouverts, dont 6 bloquants et 47 graves.
 - Test de vitesse moteur : vert, mais rougit au hasard selon la charge.
-- `FILE-PRIORITE.md` n'est pas découpée pour dix équipes (trois lots libres de front en moyenne) : lot de tri à faire avant d'ouvrir.
+- `FILE-PRIORITE.md` n'est pas découpée par couloir (trois lots libres de front en moyenne) : lot de tri à faire avant d'ouvrir.
+- Dix équipes : pas prouvé. Six tenables après L31-CI et le tri ; plafond de jobs GitHub non mesuré.

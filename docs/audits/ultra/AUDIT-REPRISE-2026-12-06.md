@@ -62,7 +62,7 @@ Chaque lot relit ces gros fichiers depuis zéro (mémoire courte), et la règle 
 3. **Un lot « AppRoot » tôt** (juste après P01) : les 8 restes connus (TUTOB-31, TUTOA-61, grille sur le mauvais pad, TUTOB-57, DIALOG-07, TUTOA-24, TUTOB-22, SEA-72…). Tant qu'il n'existe pas, chaque lot en laisse deux ou trois de plus.
 4. **Vague 2 regroupée par fichier pour les six fichiers chauds** (un lot ShareSheet, un lot TutoPanel, un lot SessionScreen, un lot PadLiveScreen, un lot TopBar, un lot PianoRoll) au lieu de les rouvrir 8 à 12 fois. Le découpage par zone reste pour le reste. Gain attendu : une dizaine de lots et beaucoup de relectures.
 5. **Lots de tuto : 6 défauts au plus, jamais 16** (c'est déjà la règle de `FILE-PRIORITE.md` ; L01-TUTO à 16 défauts est le contre-exemple à ne pas refaire).
-6. **Vague 1 en paires qui ne se touchent pas**, si Benjamin rouvre deux équipes : (P01, P04), (P02, P06), (P03, P05), (P07, P09), puis P08. Cinq passes au lieu de neuf ; P01, les bloquants, part toujours en premier. En l'état de la consigne « une seule équipe », l'ordre P01 à P09 reste bon, sauf P07 et P08 qui partagent `PianoRoll.kt`, `RecordBar.kt`, `SynthScreen.kt` : les fondre en deux lots par fichier plutôt que par zone.
+6. **Dix équipes : voir la section 8.** Elle remplace l'idée des paires.
 7. **Vague 3 : s'arrêter avant, sauf les textes.** Benjamin, le 6 décembre : « bloquants, ensuite intermédiaire et puis c'est tout ». Les 25 lots de détails (≈ 270 $) ne sont donc pas à faire. Exception rentable : P69 à P73 (traductions, fichiers par langue, sans risque de conflit) peuvent tenir en deux lots.
 8. **Captures périmées** : un seul lot, à la toute fin de la vague 2, pas avant (chaque lot d'écran en périme de nouvelles).
 
@@ -73,8 +73,44 @@ Chaque lot relit ces gros fichiers depuis zéro (mémoire courte), et la règle 
 - PR #60 : brouillon de test pour l'APK du tour 9, à ne pas fusionner.
 - MOTEUR-V21 : discussion « à garder », inchangé.
 
+## 8. Dix équipes en parallèle (Benjamin, 2026-12-06 au soir : « À la reprise ça sera dix équipes en parallèle »)
+
+Mesure : avec le découpage actuel de `FILE-PRIORITE.md` et la règle « un fichier = un seul lot ouvert, le tuto = une seule zone », dix équipes ne trouvent pas dix lots libres.
+
+- Vague 1 (9 lots) : 6 passes de 2, 2, 2, 1, 1, 1 lots. Deux équipes occupées au mieux.
+- Vagues 1 et 2 ensemble (48 lots) : 16 passes de 8, 6, 4, 5, 6, 4, 2, 2, 2, 3, puis six passes d'un seul lot. Trois lots de front en moyenne.
+- Cause : 16 des 48 lots touchent la zone tuto (ils passent donc un par un), et les fichiers chauds de la section 4 sont partagés par 7 à 12 lots.
+
+Pour nourrir dix équipes, la file se redécoupe **par couloir de fichiers** et non plus par zone d'écran. Dix couloirs qui ne partagent aucun fichier ; chaque équipe garde son couloir du début à la fin et y traite ses défauts par gravité (bloquants, graves, gênes).
+
+| Couloir | Fichiers propres |
+|---|---|
+| 1. Tuto et Guide | `tuto/*`, `guide/*`, `tutos/*.json`, `i18n/*/tuto_*.json` |
+| 2. Coquille | `AppRoot.kt`, `TopBar.kt`, `AppSpaces.kt`, `ModeChoice.kt`, `PlayStrip.kt`, `ThumbBar.kt` |
+| 3. Accueil et projets | `onboarding/*`, `projects/*` |
+| 4. Export et partage | `export/*` (dont `ShareSheet.kt`) |
+| 5. Morceau | `session/*`, `PartHeader.kt`, `PartSheet.kt` |
+| 6. Pads live et Live | `padlive/*`, `live/*` |
+| 7. Piano roll et synthé | `synth/*`, `record/*`, `midi/*`, `acid/*` |
+| 8. Rythme | `rhythm/*` (dont `RhythmViewModel.kt`) |
+| 9. Mixage et bibliothèque | `mixer/*`, `library/*`, `sounds/*` |
+| 10. Remix et pistes audio | `remix/*`, `audiotracks/*` |
+
+Règles qui vont avec :
+
+1. **Un lot de tri d'abord** (texte seul, une discussion) : il réécrit `FILE-PRIORITE.md` en dix colonnes à partir de `TRI-BASE.md`. Un défaut à cheval sur deux couloirs va au couloir du fichier où se fait la correction ; l'autre couloir reçoit une ligne « à raccorder ».
+2. **Traductions hors tuto** (`i18n/*/*.json`) : aucun couloir ne les possède. Chaque équipe écrit ses phrases dans un fichier à elle (`i18n/fr/attente-<couloir>.json`), et un onzième rôle, le « maître des textes », les verse dans les catalogues à chaque paquet. C'est la leçon du tour 7 (deux lots, la même phrase, `I18nCatalogTest` rouge).
+3. **CI** : dix « fini » ne font pas dix CI. Paquets de trois ou quatre couloirs, une CI par paquet, donc trois CI de front. Le pré-vol « textes » (recommandation 2) devient indispensable : à dix, un rouge de texte bloque trois équipes.
+4. **L31-CI élargi passe seul, avant l'ouverture des dix** : dix équipes sur une CI qui rougit au hasard, c'est dix fois la relance.
+5. **Ouverture deux par deux** (Maven Central répond 429 au-delà de deux machines neuves à la fois) : compter une demi-heure pour avoir les dix au travail.
+6. **Mémoire du chef** : dix équipes, c'est dix « fini » et trois CI par heure. Le chef ne lit que des conclusions d'une ligne et passe la main à une discussion neuve dès 200 k.
+7. **Coût** : le prix par défaut ne baisse pas, la vitesse monte. À 10,7 $ le lot, dix équipes dépensent environ 100 $ par passe ; les vagues 1 et 2 (≈ 520 $) tiennent en cinq ou six passes au lieu de quarante-huit lots à la file.
+
+`CLAUDE.md` dit encore « trois discussions au travail en plus du chef » : à remplacer par dix à la reprise, par le chef, avec la date.
+
 ## 7. Ce qui n'est pas vert
 
 - `eq/l31-ci` : deux rouges (pluriels pl/ar, shard 1 trop long). Quatre lots finis attendent derrière.
 - 437 défauts ouverts, dont 6 bloquants et 47 graves.
 - Test de vitesse moteur : vert, mais rougit au hasard selon la charge.
+- `FILE-PRIORITE.md` n'est pas découpée pour dix équipes (trois lots libres de front en moyenne) : lot de tri à faire avant d'ouvrir.

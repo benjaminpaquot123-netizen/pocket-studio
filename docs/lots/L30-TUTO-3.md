@@ -18,3 +18,6 @@ Branche `eq/l30-tuto-3`, base `1bb7744e` (L30-TUTO-2).
 - Ciblés, verts : L30Tuto3IntroSaysWhatPlaysTest, L30Tuto3QuitKeepsOneGuideTest, L30Tuto3BravoItalianTest, L30Tuto3GermanWordsTest, Tour6TutoPanelPartMadeTest, Tour7TutoPartMadeTest, Tour7TutoPartMadeSourceTest, Tour9L5bTutoWordsTest, Tour9L14TutoPanelTest, Tour9TutoPartMadeInItsLanguageTest, L30TutoPartSaysWhatPlaysTest, L29Tuto1TwoBassesTest, Tour6TutoOrderRaceTest, TutoLot5ControllerTest, Tour6TutoLooksTest, L30Tuto2DemoEndTest.
 - TutoReadabilityBudgetTest et TutoLot4Test verts (aucune exception Facile à retirer, cliquet Pro inchangé).
 - `:project-model:test` complet vert ; `scripts/bench/selftest.sh --cas` vert.
+
+## Relecture neuve (sous-agent)
+Rien de grave. partMade : « Dedans » liste bien le contenu de la nouvelle partie, jamais vide, phrase présente dans les 14 langues. JSON allemands : clés et marqueurs intacts. Mineurs notés : un même nom affiché pourrait sortir dans « sans » et « Dedans » (cas limite déjà là) ; la vérification du Clap du test Intro est faible. SEA-44 et TUTOB-37 restent « pas reproduits », pas « corrigés ».

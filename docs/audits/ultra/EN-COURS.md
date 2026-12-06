@@ -116,14 +116,13 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-06 · paquet 9 : CI 1052 rouge (Unit tests (shard 1/6), Unit tests (shard 2/6), Build, unit tests, screenshots) ; juge 166 (avant 166) ; captures 9 périmées
-  - tête : 969c9d8d · paquet suivant : fermé tant que ce n'est pas vert
-  - CI 1052 : Unit tests (shard 1/6) : rouge
-  - CI 1052 : Unit tests (shard 2/6) : rouge
-  - CI 1052 : Build, unit tests, screenshots : rouge
-  - CI 1052 : Publish APK : sauté
+- 2026-12-06 · paquet 9 : CI 1053 rouge (Unit tests (shard 1/6), Build, unit tests, screenshots) ; juge 166 (avant 166) ; captures 7 périmées
+  - tête : dac1d3db · paquet suivant : fermé tant que ce n'est pas vert
+  - CI 1053 : Unit tests (shard 1/6) : rouge
+  - CI 1053 : Build, unit tests, screenshots : rouge
+  - CI 1053 : Publish APK : sauté
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
-  - captures 9 périmées (travail « Build, unit tests, screenshots »)
+  - captures 7 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
 - 17 h 3z : L27 SESSION FINI 55285fcc (6,57 $, archivée) ; tenté CAPTURES-3/4, MODELE-3/4, SESSION-SYNTH-3 partiel ; bloqués MODELE-1/2 et Couplet PartIntents (→ L30), SORTIE-6, AUDIT-1-4, RET-206c, SYNTH-3 AppRoot:3009 (→ L17). Ajouté au paquet lv (8ed3c4e83 = ccr + L21 + L05 + L27, CI en attente d'une place). Ouvert L30 MODELE session_014RxrDNwzephCfK2N8GLnaA (eq/l30-modele, depuis eq/l27-session).
 - 17 h 4x : paquet er CI 946 ROUGE : ScenariosVraisEcransTabletteTest#theSongIsLeftWhilePlayingForAnotherProjectThenComesBackIntact (autre projet absent de « Mes projets ») + 53 captures du guide changées → extrait envoyé à L17 (bâti sur er). Une place de CI libérée → paquet lv lancé.
@@ -254,3 +253,4 @@
 - 2026-12-06 15 h 3x : L30-TUTO-3 fini 867bf777 (SONS-63, TUTOB-33 reste B tentés ; SEA-44, TUTOB-37 pas reproduits ; laissés CMA-40 → tr/guide.json, TUTOB-33 reste A → tutos/detroit.json ou phrase neuve en 14 langues), archivé, coût 8,40 $. Paquet l09 (eq/paquet-l09 dac1d3db2 = l08 + l30-tuto-3) en CI à côté de l08. Ouvert : L31-GUIDE-1 session_014RxrDMZewv9y6hWhiBpSWM (eq/l31-guide-1 depuis 867bf777 : SEA-43, SEA-62, TUTOA-43, CMA-104, TUTOA-46, CMA-40). Restent en L31 : CMA-58, SEA-22, SEA-39, TUTOA-44, TUTOA-45, TUTOB-37 (pas reproduit) + TUTOB-33 reste A.
 - 2026-12-06 15 h 5x : file refaite par gravité (Benjamin) : docs/audits/ultra/FILE-PRIORITE.md, 73 lots (P01 = 6 bloquants ; P02-P09 graves ; P10-P48 gênes ; P49-P73 détails). Elle remplace la suite L32-L41 de TRI-BASE. Pause après L31-GUIDE-1.
 - 2026-12-06 16 h 0x · CI 1052 (l08) rouge : CountWordsTest, formes plurielles pl/ar manquantes pour « Efface %d coups ici (croix rouges) » (e8493a4c0, TUTOB-34). Confié à L31-GUIDE-1 en défaut 7 « CI-L08 » (pl/ar plurals.json permis en plus). l08/l09 n'entrent pas ; tout passera par le paquet l10 (ccr + eq/l31-guide-1).
+- 2026-12-06 15 h 4x · CI 1053 (l09) rouge : « Unit tests (shard 1/6) » coupé à 45 min sans résultat (même chose sur 1052 ; 24 min sur ccr avant L30). Suspects : nouveaux tests Compose L30. Confié à L31-GUIDE-1 en défaut 8 « CI-SHARD1 ».

@@ -11,10 +11,10 @@ import org.junit.Test
  */
 class L29TutoGestureSaidTest {
     private val gesture = Regex(
-        """\b(touche|touches|appui|appuie|glisse|monte|baisse|choisis|mets|écris|nomme|règle|crée|ouvre|pose|ajoute|tourne|""" +
+        """(?<!\p{L})(touche|touches|appui|appuie|glisse|monte|baisse|choisis|mets|écris|nomme|règle|crée|ouvre|pose|ajoute|tourne|""" +
             """copie|efface|lance|écoute|tape|garde|enlève|change|donne|passe|joue|coupe|remplace|recopie|déplace|allonge|""" +
             """raccourcis|place|fais|active|coche|range|enregistre|exporte|partage|télécharge|charge|prends|remets|vide|""" +
-            """étire|dessine|laisse|descends|ramène|retire|supprime|renomme)\b""",
+            """étire|dessine|laisse|descends|ramène|retire|supprime|renomme)(?!\p{L})""",
         RegexOption.IGNORE_CASE,
     )
 

@@ -848,8 +848,8 @@ object TutoChecks {
     internal fun wordsOf(step: TutoStep): List<String> =
         step.shownAt?.let { listOf(step.textFor(it)) } ?: listOfNotNull(step.text, step.textPro)
 
-    /** Words asking for softer or harder hits (« un coup doux », « fantômes », « plus forts sur les temps »). */
-    private val SOFT_WORDS = Regex("""vélocité|\bdoux\b|\bdouces?\b|fantômes?|plus forts?\b|accent|nuance""", RegexOption.IGNORE_CASE)
+    /** Words asking for softer or harder hits (« un coup doux », « fantômes », « plus forts sur les temps », « à deux forces »: L28 SONS-16). */
+    private val SOFT_WORDS = Regex("""vélocité|\bdoux\b|\bdouces?\b|fantômes?|plus forts?\b|accent|nuance|deux forces""", RegexOption.IGNORE_CASE)
 
     /**
      * Lot 5 (T14 everywhere): a drum step whose words, at the level shown, ask for softer hits, or name « Doux »

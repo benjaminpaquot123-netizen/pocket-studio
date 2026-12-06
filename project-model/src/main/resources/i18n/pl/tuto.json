@@ -176,5 +176,7 @@
   "notes : %d": "nuty: %d",
   "accents : %d": "akcenty: %d",
   "slides : %d": "slajdy: %d",
-  "Ta ligne 303 n'est pas encore celle demandée. À revoir : %s.": "Twoja linia 303 to jeszcze nie ta, o którą chodzi. Do poprawy: %s."
+  "Ta ligne 303 n'est pas encore celle demandée. À revoir : %s.": "Twoja linia 303 to jeszcze nie ta, o którą chodzi. Do poprawy: %s.",
+  "✓ Étape réussie : ferme cette fenêtre pour la suite.": "✓ Krok zaliczony: zamknij to okno, aby iść dalej.",
+  "Monte « %1$s » : %2$s": "Podnieś „%1$s”: %2$s"
 }

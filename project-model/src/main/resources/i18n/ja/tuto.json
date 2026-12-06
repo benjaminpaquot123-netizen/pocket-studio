@@ -176,5 +176,7 @@
   "notes : %d": "音程: %d",
   "accents : %d": "アクセント: %d",
   "slides : %d": "スライド: %d",
-  "Ta ligne 303 n'est pas encore celle demandée. À revoir : %s.": "303のラインはまだ指定どおりではありません。直すところ: %s。"
+  "Ta ligne 303 n'est pas encore celle demandée. À revoir : %s.": "303のラインはまだ指定どおりではありません。直すところ: %s。",
+  "✓ Étape réussie : ferme cette fenêtre pour la suite.": "✓ ステップ完了：このウィンドウを閉じて次へ進みましょう。",
+  "Monte « %1$s » : %2$s": "「%1$s」を上げましょう：%2$s"
 }

@@ -176,5 +176,7 @@
   "notes : %d": "notas: %d",
   "accents : %d": "acentos: %d",
   "slides : %d": "slides: %d",
-  "Ta ligne 303 n'est pas encore celle demandée. À revoir : %s.": "Sua linha 303 ainda não é a pedida. A revisar: %s."
+  "Ta ligne 303 n'est pas encore celle demandée. À revoir : %s.": "Sua linha 303 ainda não é a pedida. A revisar: %s.",
+  "✓ Étape réussie : ferme cette fenêtre pour la suite.": "✓ Etapa concluída: feche esta janela para continuar.",
+  "Monte « %1$s » : %2$s": "Aumente “%1$s”: %2$s"
 }

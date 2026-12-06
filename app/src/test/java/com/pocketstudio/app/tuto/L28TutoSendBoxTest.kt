@@ -140,7 +140,7 @@ class L28TutoSendBoxTest {
         compose.setContent { PocketStudioTheme { com.pocketstudio.app.mixer.EffectsBox(ch, channel.value, MixerActions()) } }
         compose.waitForIdle()
         compose.onNodeWithTag("tuto_box_card").assertExists()
-        compose.onNodeWithTag("tuto_box_card", useUnmergedTree = true).assertTextContains("Envoi", substring = true)
+        compose.onNodeWithTag("tuto_box_card").assertTextContains("Envoi", substring = true)
         // The send made: the project changes, the note is read again (AppRoot), the step ticks and goes on.
         flow.value = flow.value.copy(mixer = flow.value.mixer.copy(channels = flow.value.mixer.channels.mapIndexed { i, s ->
             if (i == ch) s.copy(sends = s.sends.mapIndexed { b, v -> if (b == bus) 0.5f else v }) else s
@@ -150,6 +150,6 @@ class L28TutoSendBoxTest {
         TutoHints.sendNote = c.sendNote(flow.value)
         compose.waitForIdle()
         compose.onNodeWithTag("tuto_box_card").assertExists()
-        compose.onNodeWithTag("tuto_box_card", useUnmergedTree = true).assertTextContains("✓", substring = true)
+        compose.onNodeWithTag("tuto_box_card").assertTextContains("✓", substring = true)
     }
 }

@@ -176,5 +176,7 @@
   "notes : %d": "notes: %d",
   "accents : %d": "accents: %d",
   "slides : %d": "slides: %d",
-  "Ta ligne 303 n'est pas encore celle demandée. À revoir : %s.": "Your 303 line isn't the one asked for yet. To fix: %s."
+  "Ta ligne 303 n'est pas encore celle demandée. À revoir : %s.": "Your 303 line isn't the one asked for yet. To fix: %s.",
+  "✓ Étape réussie : ferme cette fenêtre pour la suite.": "✓ Step done: close this window to go on.",
+  "Monte « %1$s » : %2$s": "Raise “%1$s”: %2$s"
 }

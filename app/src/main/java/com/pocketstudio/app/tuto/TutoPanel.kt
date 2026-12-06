@@ -2637,3 +2637,32 @@ private fun countFits(
     val laid = measurer.measure(title, style, maxLines = lines, density = density, constraints = androidx.compose.ui.unit.Constraints(maxWidth = room))
     return !laid.hasVisualOverflow && !com.pocketstudio.ui.splitsAWord(laid, title)
 }
+
+/**
+ * Lot L28-TUTO-1, DIALOG-08 (tester: the effects box covered the tutorial's card while a send went up, nothing said
+ * the step was done): the box is a window over the panel, so a send step's card is in the box of a strip it names
+ * (« Monte « Envoi écho » : Mélodie »), and says « ✓ Étape réussie » once the sends are up or the step ticked, even
+ * after the tutorial went on to the next step (its card then kept until the box closes).
+ */
+@Composable
+fun TutoSendCard(ch: Int) {
+    if (!TutoHints.active) return
+    val parts = TutoHints.sendParts?.takeIf { (_, s) -> s.any { it.first == ch } }
+    var last by remember(ch) { mutableStateOf(parts) }
+    if (parts != null && parts != last) SideEffect { last = parts }
+    val ticks = remember(ch) { TutoHints.ticked }
+    val (bus, strips) = parts ?: last ?: return
+    val done = TutoHints.ticked > ticks || strips.all { it.third }
+    val send = tr("Envoi %s", tr(com.pocketstudio.model.Buses.NAMES.getOrElse(bus) { "Réverbe" }).inSentence())
+    val names = strips.joinToString(" · ") { (_, name, sent) -> if (sent) "$name ✓" else name }
+    Column(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(Neon.Amber.copy(alpha = 0.10f)).padding(10.dp)
+            .semantics(mergeDescendants = true) { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite }.testTag("tuto_box_card"),
+    ) {
+        Text(tr("Tuto de A à Z"), style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = Neon.Amber)
+        Text(
+            if (done) tr("✓ Étape réussie : ferme cette fenêtre pour la suite.") else tr("Monte « %1\$s » : %2\$s", send, names),
+            style = MaterialTheme.typography.bodyMedium,
+        )
+    }
+}

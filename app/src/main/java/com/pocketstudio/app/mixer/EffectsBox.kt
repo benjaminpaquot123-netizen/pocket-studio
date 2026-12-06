@@ -71,6 +71,8 @@ import com.pocketstudio.ui.pillColors
 @Composable
 fun EffectsBox(ch: Int, channel: Channel, actions: MixerActions, compact: Boolean = false, more: (() -> Unit)? = null) {
     Column(Modifier.fillMaxWidth().testTag("effects_box_$ch"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        // DIALOG-08: the tutorial's send step stays in sight over its panel, and says when it is done.
+        if (!compact) com.pocketstudio.app.tuto.TutoSendCard(ch)
         InsertChain(ch, channel.inserts, actions, alsoSet = channel.alsoSet())
         AlsoSet(ch, channel, actions)
         QuickFxPanel(ch, channel, actions.quick, kind = actions.kindOf(ch), compact = compact)

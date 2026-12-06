@@ -116,13 +116,13 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-06 · paquet 9 : CI 1048 rouge (Unit tests (shard 1/6), Build, unit tests, screenshots) ; juge 166 (avant 166) ; captures 5 périmées
-  - tête : 51d387b9 · paquet suivant : fermé tant que ce n'est pas vert
-  - CI 1048 : Unit tests (shard 1/6) : rouge
-  - CI 1048 : Build, unit tests, screenshots : rouge
-  - CI 1048 : Publish APK : sauté
+- 2026-12-06 · paquet 9 : CI 1049 rouge (Unit tests (shard 3/6), Build, unit tests, screenshots) ; juge 166 (avant 166) ; captures 8 périmées
+  - tête : 92fb4cc1 · paquet suivant : fermé tant que ce n'est pas vert
+  - CI 1049 : Unit tests (shard 3/6) : rouge
+  - CI 1049 : Build, unit tests, screenshots : rouge
+  - CI 1049 : Publish APK : sauté
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
-  - captures 5 périmées (travail « Build, unit tests, screenshots »)
+  - captures 8 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
 - 17 h 3z : L27 SESSION FINI 55285fcc (6,57 $, archivée) ; tenté CAPTURES-3/4, MODELE-3/4, SESSION-SYNTH-3 partiel ; bloqués MODELE-1/2 et Couplet PartIntents (→ L30), SORTIE-6, AUDIT-1-4, RET-206c, SYNTH-3 AppRoot:3009 (→ L17). Ajouté au paquet lv (8ed3c4e83 = ccr + L21 + L05 + L27, CI en attente d'une place). Ouvert L30 MODELE session_014RxrDNwzephCfK2N8GLnaA (eq/l30-modele, depuis eq/l27-session).
 - 17 h 4x : paquet er CI 946 ROUGE : ScenariosVraisEcransTabletteTest#theSongIsLeftWhilePlayingForAnotherProjectThenComesBackIntact (autre projet absent de « Mes projets ») + 53 captures du guide changées → extrait envoyé à L17 (bâti sur er). Une place de CI libérée → paquet lv lancé.
@@ -245,3 +245,4 @@
 - 2026-12-06 10 h 0x : L29-TUTO-1 fini c9f6142a (SONS-78, TUTOA-32/34/35/37, SWING-TEXTES, CI-L04 tentés ; puce Acid AppSpaces laissée), archivé, coût 15,60 $. Paquet l05 (eq/paquet-l05 51d387b90 = ccr + paquet-l04 + l29-tuto-1) en CI ; l04 n'entre pas seul. Ouvert : L29-TUTO-2 (eq/l29-tuto-2 depuis l05 : TUTOA-50, 51, 54, 60, 61, 65).
 - 2026-12-06 10 h 3x : CI 1048 (paquet l05) rouge : TutoLot4Test#aStepDoneKeepsItsWordsAboveItsButtons (tuto_next_big introuvable) et TutoReadabilityBudgetTest (Pro 3578 > cliquet 3577), cassés par L29-TUTO-1. Confié à L29-TUTO-2 (défaut 7 CI-L05). l05 n'entre pas ; paquet l06 = l05 + l29-tuto-2.
 - 2026-12-06 11 h 2x : L29-TUTO-2 fini d336da0f (TUTOA-50, 51, 54, 60, 61, 65, CI-L05 tentés ; Toast TUTOA-61 au lancement laissé, AppRoot), archivé, coût 18,57 $. Paquet l06 (eq/paquet-l06 92fb4cc11 = ccr + l05 + l29-tuto-2) en CI. Ouvert : L29-TUTO-3 (eq/l29-tuto-3 depuis l06 : TUTOA-67, TUTOB-25 à 29).
+- 2026-12-06 11 h 5x : CI 1049 (paquet l06) rouge : TutoReadabilityBudgetTest#everyFacileExceptionStillMisses (4 exceptions techno/share de, id, ja, pl rentrent désormais). Confié à L29-TUTO-3 (défaut 7 CI-L06). 8 captures périmées (5 connues + acid ar/acidwords, d06_dotted) : pour le lot captures. l06 n'entre pas ; paquet l07 = l06 + l29-tuto-3.

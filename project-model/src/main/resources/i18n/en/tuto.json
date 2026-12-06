@@ -200,5 +200,7 @@
   "Hoover : un gros synthé qui hurle, typique de la rave des années 90.": "Hoover: a big screaming synth, typical of 90s rave.",
   "Stab : un accord court et sec, joué comme un coup.": "Stab: a short, dry chord, played like a hit.",
   "Riff : une petite phrase qui revient en boucle.": "Riff: a little phrase that keeps coming back.",
-  "LFO : ce qui fait bouger le son en boucle, tout seul (un vibrato, un « wouah »).": "LFO: what makes the sound move in a loop by itself (a vibrato, a “wah”)."
+  "LFO : ce qui fait bouger le son en boucle, tout seul (un vibrato, un « wouah »).": "LFO: what makes the sound move in a loop by itself (a vibrato, a “wah”).",
+  "Efface %d coup ici (croix rouge)": "Erase %d hit here (red cross)",
+  "Efface %d coups ici (croix rouges)": "Erase %d hits here (red crosses)"
 }

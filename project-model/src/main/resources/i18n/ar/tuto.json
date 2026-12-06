@@ -200,5 +200,7 @@
   "Hoover : un gros synthé qui hurle, typique de la rave des années 90.": "هوفر: مُركِّب صوت ضخم يعوي، من سمات الريف في التسعينيات.",
   "Stab : un accord court et sec, joué comme un coup.": "ستاب: كورد قصير وجاف، يُعزف كضربة.",
   "Riff : une petite phrase qui revient en boucle.": "ريف: جملة قصيرة تعود باستمرار.",
-  "LFO : ce qui fait bouger le son en boucle, tout seul (un vibrato, un « wouah »).": "LFO: ما يجعل الصوت يتحرك في حلقة من تلقاء نفسه (اهتزاز، «واو»)."
+  "LFO : ce qui fait bouger le son en boucle, tout seul (un vibrato, un « wouah »).": "LFO: ما يجعل الصوت يتحرك في حلقة من تلقاء نفسه (اهتزاز، «واو»).",
+  "Efface %d coup ici (croix rouge)": "امسح %d ضربة هنا (علامة × حمراء)",
+  "Efface %d coups ici (croix rouges)": "امسح الضربات هنا (علامات × حمراء): %d"
 }

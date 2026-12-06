@@ -428,8 +428,9 @@ fun TutoGridLine(
     val said = TutoHints.banner
     androidx.compose.runtime.LaunchedEffect(said) { if (said != null) { kotlinx.coroutines.delay(TUTO_BANNER_MS); if (TutoHints.banner == said) TutoHints.banner = null } }
     val count = when {
-        // n° 34: a hit too many (crossed out) is said as such, not as a dotted cell to touch.
-        here > 0 && erasing -> trCount(here, "%d coup en trop ici (barré)", "%d coups en trop ici (barrés)")
+        // n° 34: the hits to erase are said apart from the dotted cells to touch; L30, TUTOB-34: as the step's order,
+        // « Efface … (croix rouges) », the crosses the cells show, not « en trop » like a fault.
+        here > 0 && erasing -> tutoNotesStray(here)
         here > 0 -> trCount(here, "Encore %d case en pointillé ici", "Encore %d cases en pointillé ici")
         else -> null
     }
@@ -582,9 +583,10 @@ fun tutoRollWhere(track: String?, bar: Int, bars: Int): String =
 
 /**
  * Tour 11, B1: over the piano roll, the dotted notes all written but [n] wrong ones beside them, crossed out on the grid
- * (the drum grid's words for its hits to take away).
+ * (the drum grid's words for its hits to take away). L30, TUTOB-34: said as what to do, in the words of the step
+ * (« touche chaque croix rouge »).
  */
-fun tutoNotesStray(n: Int): String = trCount(n, "%d coup en trop ici (barré)", "%d coups en trop ici (barrés)")
+fun tutoNotesStray(n: Int): String = trCount(n, "Efface %d coup ici (croix rouge)", "Efface %d coups ici (croix rouges)")
 
 /** Over the piano roll, the notes to write by hand all written: « Copier » beside it does the rest. */
 fun tutoMotifDone(): String = tr("Motif posé ! La suite se copie :")

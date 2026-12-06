@@ -200,5 +200,7 @@
   "Hoover : un gros synthé qui hurle, typique de la rave des années 90.": "Hoover: 90'lar rave'inin tipik, uluyan büyük synth'i.",
   "Stab : un accord court et sec, joué comme un coup.": "Stab: bir darbe gibi çalınan kısa, kuru bir akor.",
   "Riff : une petite phrase qui revient en boucle.": "Riff: sürekli geri dönen küçük bir cümle.",
-  "LFO : ce qui fait bouger le son en boucle, tout seul (un vibrato, un « wouah »).": "LFO: sesi kendi kendine döngüde hareket ettiren şey (bir vibrato, bir “vav”)."
+  "LFO : ce qui fait bouger le son en boucle, tout seul (un vibrato, un « wouah »).": "LFO: sesi kendi kendine döngüde hareket ettiren şey (bir vibrato, bir “vav”).",
+  "Efface %d coup ici (croix rouge)": "Burada %d vuruşu sil (kırmızı çarpı)",
+  "Efface %d coups ici (croix rouges)": "Burada %d vuruşu sil (kırmızı çarpılar)"
 }

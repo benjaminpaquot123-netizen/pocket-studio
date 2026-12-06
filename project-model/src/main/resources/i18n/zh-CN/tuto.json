@@ -200,5 +200,7 @@
   "Hoover : un gros synthé qui hurle, typique de la rave des années 90.": "Hoover：一种嘶吼般的大合成器，90 年代锐舞的招牌。",
   "Stab : un accord court et sec, joué comme un coup.": "Stab：短促干脆的和弦，像一记重击。",
   "Riff : une petite phrase qui revient en boucle.": "Riff：一小段反复出现的乐句。",
-  "LFO : ce qui fait bouger le son en boucle, tout seul (un vibrato, un « wouah »).": "LFO：让声音自己循环变化的东西（颤音、“哇”声）。"
+  "LFO : ce qui fait bouger le son en boucle, tout seul (un vibrato, un « wouah »).": "LFO：让声音自己循环变化的东西（颤音、“哇”声）。",
+  "Efface %d coup ici (croix rouge)": "删掉这里的 %d 下（红叉）",
+  "Efface %d coups ici (croix rouges)": "删掉这里的 %d 下（红叉）"
 }

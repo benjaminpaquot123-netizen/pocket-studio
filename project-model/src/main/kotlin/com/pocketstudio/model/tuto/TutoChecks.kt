@@ -1016,7 +1016,20 @@ object TutoChecks {
     internal fun lanesOf(role: String) = ROLE_LANES[role] ?: setOf(laneOf(role))
 
     /** Whether [step] is done in [p] ([baseline]: the [signature] when it began, for "changed:…"). */
-    fun done(step: TutoStep, p: Project, target: TutoTarget, baseline: Any? = null): Boolean = TutoKind.of(step.check).done(step, p, target, baseline)
+    fun done(step: TutoStep, p: Project, target: TutoTarget, baseline: Any? = null): Boolean {
+        val kind = TutoKind.of(step.check)
+        if (kind !is Lane) return kind.done(step, p, target, baseline)
+        // TUTOA-51: a line laid on a loop the course already made longer (« Passer à 2 mesures ») wants every bar of
+        // that loop, so a one-bar loop holding the first bar right does not tick a step whose words count two.
+        val bars = loopBefore(step, p, target)
+        if (bars <= 1) return kind.done(step, p, target, baseline)
+        val line = target.line(kind.role, partOf(step)) ?: return false
+        val cells = bars * p.stepsPerBar
+        return scenesOf(p, partOf(step)).any {
+            it.drums.steps >= cells &&
+                laneMatches(it.drums, lanesOf(kind.role, target), line, p.stepsPerBar, rolls = kind.rolls, soft = softChecked(step, target))
+        }
+    }
 
     /** A hit counts as played early or late from this many ms off its cell. */
     const val OFFSET_MS = 5f
@@ -1383,7 +1396,10 @@ object TutoChecks {
             val other = if (StudioDrums.isDnbKick(p.padVoices[0])) p.copy(padVoices = p.padVoices - 0) else StudioDrums.withDnbKit(p)
             return clean(p).let { mine -> clean(other).takeIf { it != mine } }
         }
-        val shown: Project = TutoKind.of(c).shown(step, p, target, level) ?: return null
+        val kind = TutoKind.of(c)
+        // TUTOA-51: the answer of a line on a longer loop shows every bar of it (the dots on both bars).
+        val base = if (kind is Lane) withSteps(p, loopBefore(step, p, target) * p.stepsPerBar) else p
+        val shown: Project = kind.shown(step, base, target, level) ?: return null
         return clean(p).let { mine -> clean(shown).takeIf { it != mine } }
     }
 

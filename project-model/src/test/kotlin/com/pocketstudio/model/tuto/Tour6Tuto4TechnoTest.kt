@@ -483,10 +483,12 @@ class Tour6Tuto4TechnoTest {
     fun theSwingStepSaysTheRangeTheCheckAccepts() {
         val target = TutoTarget.of("techno")!!
         val swing = TutoChecks.swingShown(target.style.swing)
+        // L28-TUTO-2, SONS-61: the check takes the value to the point (SWING_POINTS = 0), so the step says that value, no range.
         val (low, high) = (swing - TutoChecks.SWING_POINTS) to (swing + TutoChecks.SWING_POINTS)
         val bad = ArrayList<String>()
         for (fr in texts(step("swing"))) {
-            if ("de $low à $high %" !in fr) bad += "fr swing: not « de $low à $high % »: $fr"
+            if (low == high) { if ("$swing % pile" !in fr) bad += "fr swing: not « $swing % pile »: $fr" }
+            else if ("de $low à $high %" !in fr) bad += "fr swing: not « de $low à $high % »: $fr"
             for (l in langs) tr(l, fr).let { t -> listOf(low, high).filter { n -> !Regex("(?<!\\d)$n(?!\\d)").containsMatchIn(t) }.forEach { bad += "${l.code} swing: no $it: $t" } }
         }
         report("swing steps that do not say what counts", bad)

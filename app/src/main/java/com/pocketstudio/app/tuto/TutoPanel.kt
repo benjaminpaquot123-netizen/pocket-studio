@@ -1021,8 +1021,14 @@ fun TutoPanel(
                 progress(Modifier.fillMaxWidth())
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.testTag("tuto_compact")) {
                     Box(Modifier.weight(1f)) { FoldedLine(ui, done, if (squeezed) actions.withToggle { cellLetOpen = true } else actions, names) }
-                    if (squeezed) IconButton(onClick = { cellLetOpen = true }, modifier = Modifier.testTag("tuto_fold")) {
-                        Icon(Icons.Filled.ExpandLess, contentDescription = tr("Déplier"))
+                    if (squeezed) {
+                        IconButton(onClick = { cellLetOpen = true }, modifier = Modifier.testTag("tuto_fold")) {
+                            Icon(Icons.Filled.ExpandLess, contentDescription = tr("Déplier"))
+                        }
+                        // L29, TUTOA-35: the arrow to fold the card away and free the work under it stays here too.
+                        IconButton(onClick = actions.toggle, modifier = Modifier.testTag("tuto_fold_down")) {
+                            Icon(Icons.Filled.ExpandMore, contentDescription = tr("Replier"))
+                        }
                     } else fold()
                 }
                 // Squeezed, the step's buttons stay (« Je le fais » first): the user still acts from here.

@@ -151,6 +151,8 @@
   "Accords en pointillé à toucher : %d": "टैप करने के लिए बिंदुदार कॉर्ड: %d",
   "Break : un moment plus calme, le kick et la basse se taisent.": "ब्रेक: शांत पल, किक और बेस चुप हो जाते हैं।",
   "Exemple passé sans l'écouter.": "उदाहरण बिना सुने छोड़ दिया।",
+  "Ton résultat est entendu. Écoute maintenant l'exemple pour finir l'étape.": "तुम्हारा नतीजा सुन लिया गया। यह चरण पूरा करने के लिए अब उदाहरण सुनो।",
+  "L'exemple est entendu. Écoute maintenant ton résultat pour finir l'étape.": "उदाहरण सुन लिया गया। यह चरण पूरा करने के लिए अब अपना नतीजा सुनो।",
   "Partie « %1$s » créée (copie de « %2$s »).": "पार्ट “%1$s” बन गया (“%2$s” की कॉपी)।",
   "Partie « %1$s » créée (copie de « %2$s ») : sans %3$s.": "पार्ट “%1$s” बन गया (“%2$s” की कॉपी)। इसमें से हटाए गए: %3$s।",
   "Poser ce qui manque": "जो कम है वह जोड़ें",
@@ -200,5 +202,7 @@
   "Hoover : un gros synthé qui hurle, typique de la rave des années 90.": "हूवर: 90 के दशक के रेव का खास, चीखता हुआ बड़ा सिंथ।",
   "Stab : un accord court et sec, joué comme un coup.": "स्टैब: छोटा, सूखा कॉर्ड, एक चोट की तरह बजाया जाता है।",
   "Riff : une petite phrase qui revient en boucle.": "रिफ़: एक छोटा वाक्यांश जो बार-बार लौटता है।",
-  "LFO : ce qui fait bouger le son en boucle, tout seul (un vibrato, un « wouah »).": "LFO: जो आवाज़ को अपने-आप लूप में हिलाता है (वाइब्रेटो, “वाह”)।"
+  "LFO : ce qui fait bouger le son en boucle, tout seul (un vibrato, un « wouah »).": "LFO: जो आवाज़ को अपने-आप लूप में हिलाता है (वाइब्रेटो, “वाह”)।",
+  "Efface %d coup ici (croix rouge)": "यहाँ %d थाप मिटाओ (लाल क्रॉस)",
+  "Efface %d coups ici (croix rouges)": "यहाँ %d थापें मिटाओ (लाल क्रॉस)"
 }

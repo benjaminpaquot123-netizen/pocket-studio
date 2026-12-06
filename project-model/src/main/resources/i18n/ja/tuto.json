@@ -151,6 +151,8 @@
   "Accords en pointillé à toucher : %d": "タップする点線のコード：%d",
   "Break : un moment plus calme, le kick et la basse se taisent.": "ブレイク：静かになる部分。キックとベースが止まります。",
   "Exemple passé sans l'écouter.": "お手本を聴かずにスキップしました。",
+  "Ton résultat est entendu. Écoute maintenant l'exemple pour finir l'étape.": "あなたの結果を聴きました。ステップを終えるには、次にお手本を聴いてください。",
+  "L'exemple est entendu. Écoute maintenant ton résultat pour finir l'étape.": "お手本を聴きました。ステップを終えるには、次にあなたの結果を聴いてください。",
   "Partie « %1$s » créée (copie de « %2$s »).": "パート「%1$s」を作りました（「%2$s」のコピー）。",
   "Partie « %1$s » créée (copie de « %2$s ») : sans %3$s.": "パート「%1$s」を作りました（「%2$s」のコピー）：%3$sなし。",
   "Poser ce qui manque": "足りないものを置く",
@@ -200,5 +202,7 @@
   "Hoover : un gros synthé qui hurle, typique de la rave des années 90.": "フーバー：90年代レイブ定番の、叫ぶような太いシンセ。",
   "Stab : un accord court et sec, joué comme un coup.": "スタブ：一撃のように弾く、短く乾いたコード。",
   "Riff : une petite phrase qui revient en boucle.": "リフ：何度も戻ってくる短いフレーズ。",
-  "LFO : ce qui fait bouger le son en boucle, tout seul (un vibrato, un « wouah »).": "LFO：音をひとりでにループで揺らすもの（ビブラートや「ワウ」）。"
+  "LFO : ce qui fait bouger le son en boucle, tout seul (un vibrato, un « wouah »).": "LFO：音をひとりでにループで揺らすもの（ビブラートや「ワウ」）。",
+  "Efface %d coup ici (croix rouge)": "ここの%d打を消そう（赤い×）",
+  "Efface %d coups ici (croix rouges)": "ここの%d打を消そう（赤い×）"
 }

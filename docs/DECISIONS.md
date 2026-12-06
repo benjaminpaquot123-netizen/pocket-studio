@@ -1871,3 +1871,4 @@
 - 2026-12-05 23 h 5x : coût L02-MIXAGE 11,77 $ (> 2 $) pour 9 défauts sur 14 : 5 défauts hors de ses fichiers. Règle : un lot ne prend que les défauts dont tous les fichiers sont dans sa liste ; les autres vont au lot du fichier.
 
 - 2026-12-06 : coût L01-TUTO 25,49 $ (> 2 $) pour 16 défauts dont 4 corrigés. Choix : lots du tuto ramenés à 8 défauts au plus. Raison : coût et contexte (137 k). Retour arrière : revenir à 16 si le coût par défaut baisse.
+- 2026-12-06 : L02-I18N a coûté 2,60 $ (> 2 $) : 35 captures refaites, le coût vient des captures ; lots de traduction gardés petits. Retour arrière : aucun.

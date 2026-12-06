@@ -2620,8 +2620,17 @@ object TutoChecks {
         return p.copy(song = song).takeIf { it.song != p.song }
     }
 
-    /** The notes [step] asks for on its track, shown in dotted outline: (track, notes); null when none. */
-    fun ghostNotes(step: TutoStep, p: Project, target: TutoTarget): Pair<Int, List<Note>>? = TutoKind.of(step.check).ghosts(step, p, target)
+    /**
+     * The notes [step] asks for on its track, shown in dotted outline: (track, notes); null when none.
+     * L29-TUTO-3, TUTOB-25: once the step is done, only the notes already written stay dotted, none left to write (the
+     * Drop 2 made « d'un seul geste » still counted 3 notes to write under « Réussi »).
+     */
+    fun ghostNotes(step: TutoStep, p: Project, target: TutoTarget): Pair<Int, List<Note>>? {
+        val g = TutoKind.of(step.check).ghosts(step, p, target) ?: return null
+        if (!done(step, p, target)) return g
+        val have = sceneNotes(p, p.scene, g.first).map { it.pitch to it.start }.toSet()
+        return g.first to g.second.filter { (it.pitch to it.start) in have }
+    }
 
     /**
      * « Montre-moi »: the step's target put in step by step ([TutoDemo.frames], from what the user

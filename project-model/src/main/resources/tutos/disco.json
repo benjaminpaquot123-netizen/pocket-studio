@@ -154,7 +154,7 @@
         },
         {
           "id": "bass_3",
-          "text": "À toi : écris enfin les 8 notes de la mesure 4.",
+          "text": "À toi : écris enfin les 7 notes de la mesure 4.",
           "levels": "f",
           "check": "notes:bass",
           "spot": "notes.track",

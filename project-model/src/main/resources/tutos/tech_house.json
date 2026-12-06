@@ -145,7 +145,7 @@
         },
         {
           "id": "bass_2",
-          "text": "À toi : touche les 8 notes de la mesure 2.",
+          "text": "À toi : touche les 7 notes de la mesure 2.",
           "levels": "f",
           "check": "notes:bass",
           "length": 48,

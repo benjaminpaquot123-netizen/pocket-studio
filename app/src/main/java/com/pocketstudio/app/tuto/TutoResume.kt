@@ -23,4 +23,20 @@ object TutoResume {
             ?.filter { !(pr.level == TutoLevel.Pro && it.listening) } ?: return true
         return steps.all { it.id in pr.done }
     }
+
+    /** A course not finished ([finished]), in the project [projectId] named [projectName] (as « Mes projets » shows it). */
+    data class UnderWay(val projectId: String, val projectName: String, val progress: TutoProgress)
+
+    /**
+     * TUTOA-61 (« techno 132 bpm » held a House course, lost from sight): every course under way in [projects]
+     * (most recent first), so « J'apprends » and « Mes projets » can say which project holds one.
+     */
+    fun underWay(projects: List<ProjectInfo>, load: (String) -> TutoProgress?): List<UnderWay> = emptyList()
+
+    /** [u] in one line: its style, its level, its project. */
+    fun line(u: UnderWay): String = ""
+
+    internal const val UNDER_WAY = "Tuto %1\$s (%2\$s) en cours dans le projet « %3\$s »."
+    internal const val UNDER_WAY_NOTE = "Un autre style ou un autre niveau part dans un nouveau projet : celui-là t'attend dans « Mes projets »."
+    internal const val UNDER_WAY_TAG = "tuto en cours"
 }

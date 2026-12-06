@@ -1009,8 +1009,12 @@ object TutoChecks {
         return hits.count { if (early) it.offset <= -OFFSET_MS else it.offset >= OFFSET_MS } * 2 >= hits.size
     }
 
-    /** The swing that counts as the style's: the slider's number (%), give or take this many points (a finger is not exact). */
-    const val SWING_POINTS = 3
+    /**
+     * The swing that counts as the style's: the slider's number (%), give or take this many points. L28-TUTO-2, SONS-61:
+     * 3 points ticked « 7 % » at 4 % (before the value was reached); the step marks its value on the slider and « − » / « + »
+     * reach it to the point, so it ticks at that value only.
+     */
+    const val SWING_POINTS = 0
 
     /** A swing as the Rythme slider shows it: its share of [com.pocketstudio.model.Project.MAX_SWING], in whole %. */
     fun swingShown(swing: Double): Int = Math.round(swing / com.pocketstudio.model.Project.MAX_SWING * 100).toInt()

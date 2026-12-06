@@ -179,5 +179,6 @@
   "Ta ligne 303 n'est pas encore celle demandée. À revoir : %s.": "तुम्हारी 303 लाइन अभी माँगी गई लाइन नहीं है। ठीक करना है: %s।",
   "✓ Étape réussie : ferme cette fenêtre pour la suite.": "✓ चरण पूरा: आगे बढ़ने के लिए यह विंडो बंद करें।",
   "Monte « %1$s » : %2$s": "“%1$s” बढ़ाएँ: %2$s",
-  "Je le fais": "ख़ुद करें"
+  "Je le fais": "ख़ुद करें",
+  "En cours · il reste l'étape %d": "चल रहा है · चरण %d बाकी है"
 }

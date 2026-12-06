@@ -427,13 +427,14 @@ fun TutoGridLine(
 ) {
     val said = TutoHints.banner
     androidx.compose.runtime.LaunchedEffect(said) { if (said != null) { kotlinx.coroutines.delay(TUTO_BANNER_MS); if (TutoHints.banner == said) TutoHints.banner = null } }
-    val status = when {
-        said != null -> said
+    val count = when {
         // n° 34: a hit too many (crossed out) is said as such, not as a dotted cell to touch.
         here > 0 && erasing -> trCount(here, "%d coup en trop ici (barré)", "%d coups en trop ici (barrés)")
         here > 0 -> trCount(here, "Encore %d case en pointillé ici", "Encore %d cases en pointillé ici")
         else -> null
     }
+    // L28-TUTO-2, SONS-83: a message no longer takes the count's place for its few seconds: both are said.
+    val status = listOfNotNull(said, count).joinToString(" · ").ifEmpty { null }
     // F048 (tour 9): the pad is on the line right over the cells, with what to do there, so it stays in sight even
     // when the screen's fixed head covers the bar line above it, and while a message shows.
     val near = if (status != null && pad.isNotBlank() && status.contains(pad)) status else listOfNotNull(pad.takeIf { it.isNotBlank() }, status).joinToString(" · ")
@@ -670,6 +671,11 @@ fun TutoKitCard(
     /** The kit is on the phone already, the course under way: « Mettre ces sons » ([download]) rather than a download. */
     onPhone: Boolean = false,
 ) {
+    // L28-TUTO-2, TUTOA-23: « Plus tard » closes the card at once. After a failed load it only cleared the error, and the
+    // offer behind it showed the card again: a second touch was needed.
+    var put by androidx.compose.runtime.saveable.rememberSaveable(style) { androidx.compose.runtime.mutableStateOf(false) }
+    if (put) return
+    val later: () -> Unit = { put = true; later() }
     val shape = RoundedCornerShape(12.dp)
     val pinned = LocalKitPinned.current
     // Tour 9 F016 (t9-28): the size never breaks between its figure and its unit.
@@ -1815,10 +1821,9 @@ internal fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine:
         // hit « Suivant » and got « Cette étape n'est pas encore faite ». They stay in their place, inert.
         val still = ui.demo == null
         if (beside && secondaries.isNotEmpty()) {
-            // Only the arrow (its words for TalkBack): the row is the other buttons'.
-            IconButton(onClick = actions.previous, enabled = back && still, modifier = Modifier.testTag("tuto_prev")) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = tr("Précédent"), modifier = Modifier.size(20.dp))
-            }
+            // L28-TUTO-2, TUTOA-33: an arrow alone said nothing to the eye (« 上一步 » only for TalkBack): the arrow
+            // with « Précédent » written under it, as at a very big font.
+            ArrowWithWord(Icons.AutoMirrored.Filled.ArrowBack, tr("Précédent"), "tuto_prev", back && still, actions.previous)
             secondaries.forEach { it() }
             // Tour 7 (D7) and tour 9 F004/F005: one way on only, the filled one, where « Suivant → » stood.
             // Testers (lot « tuto 5 »): the way on stays where « Suivant → » was (a quick touch there replayed the example).
@@ -1934,8 +1939,8 @@ private fun besideFits(words: List<String>, nextWords: String): Boolean {
             val buttons = words.map { (longest(it) + px(" ")) * floor + (18.dp + 6.dp + 10.dp * 2 + 2.dp).toPx() }
             // The filled way on (F004): its longest word, its arrow, its padding.
             val next = longest(nextWords) * floor + (18.dp + 6.dp + 10.dp * 2).toPx()
-            // The panel's padding (14 dp each side), « ← » (48 dp), the gaps (6 dp).
-            val room = (width - 28.dp - 48.dp - 6.dp * (words.size + 1)).toPx()
+            // The panel's padding (14 dp each side), « ← » with « Précédent » under it (ARROW_WORD_WIDTH), the gaps (6 dp).
+            val room = (width - 28.dp - ARROW_WORD_WIDTH - 6.dp * (words.size + 1)).toPx()
             // Tour 9 (F014 under F004): the buttons and the way on share the row evenly (each weighs one): each fits its share.
             val share = room / (words.size + 1)
             (buttons + next).all { it <= share }
@@ -2218,7 +2223,16 @@ fun TutoChapterList(ui: TutoUi, goTo: (Int) -> Unit, setLevel: (TutoLevel) -> Un
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text("${i + 1}", style = MaterialTheme.typography.titleMedium, color = Neon.Cyan, modifier = Modifier.width(32.dp))
-                    Text(tutoText(c.title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                    // L28-TUTO-2, TUTOA-11: the chapter being played says so, with the step that keeps it from its tick
+                    // (an example passed with « Suivant » unheard), not a bare « 0/2 ».
+                    val first = c.steps.indexOfFirst { !ui.settled(it) }
+                    Column(Modifier.weight(1f)) {
+                        Text(tutoText(c.title), style = MaterialTheme.typography.titleMedium)
+                        if (i == ui.chapter && !whole) Text(
+                            tr("En cours · il reste l'étape %d", first + 1), style = MaterialTheme.typography.bodySmall, color = Neon.Amber,
+                            modifier = Modifier.testTag("tuto_chapter_now"),
+                        )
+                    }
                     if (whole) Icon(Icons.Filled.CheckCircle, contentDescription = tr("Fait"), tint = Neon.Acid)
                     else Text("$count/${c.steps.size}", color = Neon.TextSecondary)
                 }

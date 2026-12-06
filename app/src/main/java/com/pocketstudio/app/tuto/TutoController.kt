@@ -290,8 +290,12 @@ class TutoController(
         scope.launch { looks() }
     }
 
-    /** The tutorial was saved for this project but quit: « Reprendre le tuto » can bring it back. */
-    val resumable: Boolean get() = _ui.value == null && store.load(projectId)?.let { TutoCourse.of(it.style) != null } == true
+    /**
+     * The tutorial was saved for this project but quit before its end: « Reprendre le tuto » can bring it back.
+     * L29-TUTO-3, TUTOA-67: a course finished then closed leaves no line over the page (a new course starts from « Tuto » in the tools).
+     */
+    val resumable: Boolean get() = _ui.value == null &&
+        store.load(projectId)?.let { TutoCourse.of(it.style) != null && !tutoCourseFinished(it) } == true
 
     /** The style and level saved for this project (« Recommencer le tuto » starts them again in a new project). */
     val saved: TutoProgress? get() = store.load(projectId)

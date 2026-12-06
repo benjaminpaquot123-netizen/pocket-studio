@@ -97,7 +97,19 @@ object TutoKit {
      * volume figure such as −14 or « LUFS », a drum machine's number, the dorian mode, a ghost note); French keys,
      * translated where shown. Pro: none.
      */
-    fun plainNotes(text: String, level: TutoLevel): List<String> = emptyList()
+    fun plainNotes(text: String, level: TutoLevel): List<String> = if (level == TutoLevel.Pro) emptyList() else listOfNotNull(
+        PLAIN_LOUD.takeIf { "LUFS" in text || "−14" in text || DECIBELS.containsMatchIn(text) },
+        PLAIN_MACHINES.takeIf { MACHINES.containsMatchIn(text) },
+        PLAIN_DORIAN.takeIf { "dorien" in text.lowercase() },
+        PLAIN_GHOST.takeIf { "fantôme" in text },
+    )
+
+    private val DECIBELS = Regex("""−\d+(,\d+)? dB""")
+    private val MACHINES = Regex("""\b(909|808|707|303)\b""")
+    const val PLAIN_LOUD = "−14, −8 : plus le chiffre est près de 0, plus c'est fort."
+    const val PLAIN_MACHINES = "909, 808, 707, 303 : des machines à rythmes et à basse des années 80, célèbres ; l'appli a leurs sons."
+    const val PLAIN_DORIAN = "Dorien (ou « Dorienne ») : une gamme mineure, douce et un peu jazz."
+    const val PLAIN_GHOST = "Note fantôme : un coup très doux, qu'on entend à peine."
 
     fun readyText(text: String, pending: Boolean): String =
         if (pending && "Plus tard" !in text && ("kit" in text || text.startsWith("Déjà prêt"))) READY_PENDING else text

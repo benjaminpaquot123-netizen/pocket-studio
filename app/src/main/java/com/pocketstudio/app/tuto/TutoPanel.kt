@@ -1184,7 +1184,7 @@ fun TutoPanel(
                         if (alreadySaid == null) {
                             Row(verticalAlignment = Alignment.Top) {
                                 if (done) Icon(Icons.Filled.CheckCircle, contentDescription = tr("Fait"), tint = Neon.Acid, modifier = Modifier.padding(end = 6.dp).size(20.dp).testTag("tuto_step_done"))
-                                Text(momentWords(ui) ?: tutoWords(shownText(ui, step.id, kit != null || kitAway), names), style = MaterialTheme.typography.bodyLarge, onTextLayout = { laid[0] = it },
+                                Text(momentWords(ui) ?: (tutoWords(shownText(ui, step.id, kit != null || kitAway), names) + plainNotes(ui)), style = MaterialTheme.typography.bodyLarge, onTextLayout = { laid[0] = it },
                                     modifier = Modifier.testTag("tuto_text").onGloballyPositioned { c ->
                                         val t = laid[0] ?: return@onGloballyPositioned
                                         put("text", c) { base -> (0 until t.lineCount).map { base + t.getLineTop(it) to base + t.getLineBottom(it) } }
@@ -1357,6 +1357,10 @@ private val CHAPTERS_WIDTH = 78.dp
 
 /** The screen's height (dp) from which « Pourquoi ? » is pinned under the words (a phone upright, a tablet; not on its side). */
 private const val WHY_PINNED_SCREEN = 480
+
+/** L29-TUTO-2, TUTOA-50: in Facile, the trade words of the step's words explained, one plain line each, under them. */
+private fun plainNotes(ui: TutoUi): String =
+    TutoKit.plainNotes(ui.current.textFor(ui.progress.level), ui.progress.level).joinToString("") { "\n" + tr(it) }
 
 /** The courses' first step, « ton kit est déjà celui du style… Tu n'as rien à régler »: no kit offer under it. */
 private const val READY_STEP = "ready"

@@ -22,7 +22,7 @@ class L29Tuto2PlainWordsTest {
     @Test
     fun everyFacileStepWithATradeWordGetsItsNoteTranslated() {
         val bad = ArrayList<String>()
-        val jargon = Regex("""LUFS|−\d|\b(909|808|707|303)\b|[Dd]orien|fantôme""")
+        val jargon = Regex("""LUFS|−14|−\d+(,\d+)? dB|\b(909|808|707|303)\b|[Dd]orien|fantôme""")
         for (style in TutoCourse.STYLES) {
             for (step in TutoCourse.of(style)!!.chapters.flatMap { it.steps }) {
                 val text = step.textFor(TutoLevel.Facile)

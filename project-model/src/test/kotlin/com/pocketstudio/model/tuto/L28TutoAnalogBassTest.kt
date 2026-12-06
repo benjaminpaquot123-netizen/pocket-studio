@@ -1,6 +1,7 @@
 package com.pocketstudio.model.tuto
 
 import com.pocketstudio.model.SoundLibrary
+import com.pocketstudio.model.track
 import com.pocketstudio.model.guide.GuideSheets
 import com.pocketstudio.model.i18n.I18n
 import org.junit.Assert.assertTrue

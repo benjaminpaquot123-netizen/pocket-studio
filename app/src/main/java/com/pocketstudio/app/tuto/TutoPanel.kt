@@ -1821,10 +1821,9 @@ internal fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine:
         // hit « Suivant » and got « Cette étape n'est pas encore faite ». They stay in their place, inert.
         val still = ui.demo == null
         if (beside && secondaries.isNotEmpty()) {
-            // Only the arrow (its words for TalkBack): the row is the other buttons'.
-            IconButton(onClick = actions.previous, enabled = back && still, modifier = Modifier.testTag("tuto_prev")) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = tr("Précédent"), modifier = Modifier.size(20.dp))
-            }
+            // L28-TUTO-2, TUTOA-33: an arrow alone said nothing to the eye (« 上一步 » only for TalkBack): the arrow
+            // with « Précédent » written under it, as at a very big font.
+            ArrowWithWord(Icons.AutoMirrored.Filled.ArrowBack, tr("Précédent"), "tuto_prev", back && still, actions.previous)
             secondaries.forEach { it() }
             // Tour 7 (D7) and tour 9 F004/F005: one way on only, the filled one, where « Suivant → » stood.
             // Testers (lot « tuto 5 »): the way on stays where « Suivant → » was (a quick touch there replayed the example).

@@ -770,7 +770,7 @@ private fun PartRow(i: Int, part: SongPart, ui: SessionScreenUi, actions: Sessio
     } }
     // ▶ (48), the column's padding (14), the three buttons (3 × 48) and a little air.
     val stacked = nameWidth > maxWidth - 48.dp - 14.dp - 144.dp - 4.dp
-    val lengthStep = com.pocketstudio.app.tuto.TutoHints.partLength
+    val lengthStep = com.pocketstudio.app.tuto.TutoHints.active && com.pocketstudio.app.tuto.TutoHints.partLength
     Column(
         modifier = Modifier.fillMaxWidth().clip(shape)
             .background(if (active) Neon.Magenta.copy(alpha = 0.16f) else Color.Transparent)

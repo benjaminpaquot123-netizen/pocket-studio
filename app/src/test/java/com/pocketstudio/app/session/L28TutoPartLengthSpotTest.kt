@@ -33,11 +33,11 @@ import org.robolectric.annotation.GraphicsMode
 class L28TutoPartLengthSpotTest {
     @get:Rule val compose = createComposeRule()
 
-    @After fun end() { TutoHints.partLength = false }
+    @After fun end() { TutoHints.partLength = false; TutoHints.active = false }
 
     @Test @Config(qualifiers = "w360dp-h780dp")
     fun sea09_theLengthStepFramesThePartNotItsPlayButton() {
-        TutoHints.partLength = true
+        TutoHints.active = true; TutoHints.partLength = true
         val spots = SpotRegistry()
         var plays = 0
         compose.setContent {

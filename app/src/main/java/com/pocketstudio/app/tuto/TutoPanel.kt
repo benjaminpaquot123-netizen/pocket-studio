@@ -309,6 +309,7 @@ object TutoHints {
      */
     @androidx.annotation.VisibleForTesting
     fun reset() {
+        partLength = false
         swing = null; cells = null; longPress = emptySet(); notes = null; acid = null; fading = null; send = null; focus = 0; focusSeen = 0; focusTouched = -1; demo = false
         erase = null; knobs = emptySet(); strip = null; sendNote = null; sendParts = null; active = false; ticked = 0; banner = null; gridInSight = false; soundButtonInSight = false; rollInSight = false
         step = null; copy = null; page = null; copyOnGrid = false; copyInSight = 0; panelTop = Float.MAX_VALUE; refocusAfterFold = false; refocusFrom = Float.NaN; masterEffects = false; masterAsks.clear()
@@ -1504,7 +1505,7 @@ private fun FoldedLine(ui: TutoUi, done: Boolean, actions: TutoActions, names: (
             Icon(Icons.Filled.Visibility, contentDescription = null, tint = Neon.Amber, modifier = Modifier.size(20.dp))
             Text(demoWords(ui.demo), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f).padding(start = 8.dp))
-            // Lot L28-TUTO-1, CMA-70: « À toi maintenant » hands over with the way to do it (doIt puts the project back first).
+            // Lot L28-TUTO-1, CMA-70: « À toi maintenant » hands over with the way to do it (the project is already back during FADING).
             if (ui.demo == TutoDemoPhase.FADING && ui.current.spot.isNotEmpty()) DoChip(actions.doIt)
             else TextButton(onClick = actions.stopDemo, modifier = Modifier.testTag("tuto_show")) { Text(tr("Arrêter"), maxLines = 1) }
         }
@@ -2668,8 +2669,10 @@ fun TutoSendCard(ch: Int) {
     val parts = TutoHints.sendParts?.takeIf { (_, s) -> s.any { it.first == ch } }
     var last by remember(ch) { mutableStateOf(parts) }
     if (parts != null && parts != last) SideEffect { last = parts }
-    val ticks = remember(ch) { TutoHints.ticked }
-    val (bus, strips) = parts ?: last ?: return
+    val shown = parts ?: last ?: return
+    // The tick count when THIS send step showed up: a card opened during an earlier step must not read « réussie ».
+    val ticks = remember(ch, shown.first, shown.second.map { it.first }) { TutoHints.ticked }
+    val (bus, strips) = shown
     val done = TutoHints.ticked > ticks || strips.all { it.third }
     val send = com.pocketstudio.app.mixer.sendLabel(bus)
     val names = strips.joinToString(" · ") { (_, name, sent) -> if (sent) "$name ✓" else name }

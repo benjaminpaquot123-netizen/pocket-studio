@@ -145,7 +145,7 @@
         },
         {
           "id": "bass_2",
-          "text": "À toi : touche les 8 notes de la mesure 2.",
+          "text": "À toi : touche les 7 notes de la mesure 2.",
           "levels": "f",
           "check": "notes:bass",
           "length": 48,
@@ -430,7 +430,8 @@
         },
         {
           "id": "crash",
-          "text": "À toi : une cymbale sur la toute première case de « Drop B ».",
+          "text": "À toi : une cymbale sur la toute première case de « Drop B ». Touche cette case.",
+          "textPro": "À toi : une cymbale sur la toute première case de « Drop B ».",
           "check": "crash",
           "spot": "rhythm.pattern",
           "part": "Drop B",

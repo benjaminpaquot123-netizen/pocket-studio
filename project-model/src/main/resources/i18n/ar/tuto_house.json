@@ -622,7 +622,7 @@
   "À toi : touche les 5 notes de la mesure 2.": "دورك: اضغط النوتات الـ5 في المازورة 2.",
   "À toi : touche les 7 notes de la mesure 2, sur Ré.": "دورك: اضغط النوتات الـ7 في المازورة 2، على ري.",
   "À toi : touche les 8 notes de la mesure 1 : la montée La, Do, Mi, Sol, La.": "دورك: اضغط النوتات الـ8 في المازورة 1: الصعود لا، دو، مي، صول، لا.",
-  "À toi : touche les 8 notes de la mesure 2.": "دورك: اضغط النوتات الـ8 في المازورة 2.",
+  "À toi : touche les 7 notes de la mesure 2.": "دورك: اضغط النوتات الـ7 في المازورة 2.",
   "À toi : touche les 8 notes en pointillé de la mesure 1.": "دورك: اضغط النوتات المنقّطة الـ8 في المازورة 1.",
   "À toi : touche les cases en pointillé des 2 mesures : 2 et 4, plus des coups doux.": "دورك: اضغط الخانات المنقّطة في المازورتين: 2 و4، وضربات خفيفة.",
   "À toi : touche les notes en pointillé de la mesure 1 (La grave, La aigu).": "دورك: اضغط النوتات المنقّطة في المازورة 1 (لا منخفضة، لا عالية).",
@@ -633,5 +633,7 @@
   "À toi : écris les 2 notes plus graves de la mesure 4 : la réponse.": "دورك: اكتب النوتتين الأخفض في المازورة 4: الجواب.",
   "À toi : écris les 4 notes de la mesure 4.": "دورك: اكتب النوتات الـ4 في المازورة 4.",
   "À toi : écris les 8 notes de la mesure 2.": "دورك: اكتب النوتات الـ8 في المازورة 2.",
-  "La caisse un peu en retard traîne derrière le kick : le 2-step boite et se balance encore plus.": "الطبلة المتأخرة قليلًا تنجرّ خلف الكيك: يعرج الـ 2-step ويتمايل أكثر."
+  "La caisse un peu en retard traîne derrière le kick : le 2-step boite et se balance encore plus.": "الطبلة المتأخرة قليلًا تنجرّ خلف الكيك: يعرج الـ 2-step ويتمايل أكثر.",
+  "À toi : une cymbale sur la toute première case de « Drop B ». Touche cette case.": "دورك: صنج على أول خانة تمامًا في «دروب B». اضغط هذه الخانة.",
+  "À toi : une cymbale sur la toute première case du Drop. Touche cette case.": "دورك: صنج على أول خانة تمامًا في الدروب. اضغط هذه الخانة."
 }

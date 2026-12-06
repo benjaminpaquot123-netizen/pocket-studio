@@ -21,7 +21,7 @@
   "À toi : sur le pad « Charley ouvert », la case en pointillé tout à la fin de la mesure 2 : il relance la boucle.": "Sua vez: no pad “Hi-hat aberto”, a casa pontilhada bem no fim do compasso 2: ele reacende o loop.",
   "À toi : sur le pad « Shaker », les 8 cases en pointillé, entre les temps : un shaker discret qui n'arrivera qu'au Refrain.": "Sua vez: no pad “Shaker”, as 8 casas pontilhadas, entre os tempos: um shaker discreto que só vai entrar no Refrão.",
   "Pas de 808 ici : une basse courte et ronde, comme une contrebasse, qui tape avec le kick.": "Nada de 808 aqui: um baixo curto e redondo, como um contrabaixo, que bate junto com o kick.",
-  "À toi : touche « Copier sur les mesures suivantes » : les mesures 2 et 3 s'écrivent. Touche ensuite les 3 notes de la mesure 4, puis « Copier » encore.": "Sua vez: toque em “Copiar nos próximos compassos”: os compassos 2 e 3 são escritos. Depois toque nas 3 notas do compasso 4, e em “Copiar” de novo.",
+  "À toi : touche « Copier sur les mesures suivantes » : les mesures 2 et 3 s'écrivent. Touche ensuite la note de la mesure 4, puis « Copier » encore.": "Sua vez: toque em “Copiar nos próximos compassos”: os compassos 2 e 3 são escritos. Depois toque na nota do compasso 4, e em “Copiar” de novo.",
   "À toi : crée la piste Basse. Mesure 1 : Ré2 sur les kicks, notes courtes. « Copier » : la mesure 2 descend sur Si♭ (l'accord VI), la 3 revient sur Ré. Mesure 4 : Si♭, puis Do qui remonte vers le Ré. « Copier ».": "Sua vez: crie a faixa Baixo. Compasso 1: Ré2 nos kicks, notas curtas. “Copiar”: o compasso 2 desce para Si♭ (o acorde VI), o 3 volta para Ré. Compasso 4: Si♭, depois Dó que sobe de volta para Ré. “Copiar”.",
   "Sans basse, ta boucle n'a pas de fond.": "Sem baixo, seu loop não tem fundo.",
   "La boucle": "O loop",
@@ -420,5 +420,15 @@
   "À toi : crée le Couplet à partir du Refrain : sans le Supersaw, avec des charleys plus simples.": "Sua vez: crie o Verso a partir do Refrão: sem o Supersaw, com hi-hats mais simples.",
   "À toi : dans Mix, sur la piste « Mélodie », monte « Envoi écho » : le Supersaw rebondit.": "Sua vez: no Mix, na faixa “Melodia”, aumente o “Envio de eco”: o Supersaw quica.",
   "Avant de commencer : les sons de batterie sont déjà réglés pour ce style. Tout est prêt : tu n'as rien à régler.": "Antes de começar: os sons de bateria já estão ajustados para este estilo. Está tudo pronto: você não precisa ajustar nada.",
-  "Déjà prêt pour toi : des sons de batterie réglés pour ce style. Chaque piste que tu créeras arrivera avec son son conseillé.": "Já pronto para você: sons de bateria ajustados para este estilo. Cada faixa que você criar vai chegar com o som recomendado."
+  "Déjà prêt pour toi : des sons de batterie réglés pour ce style. Chaque piste que tu créeras arrivera avec son son conseillé.": "Já pronto para você: sons de bateria ajustados para este estilo. Cada faixa que você criar vai chegar com o som recomendado.",
+  "À toi : un peu de swing, 16 % sur le curseur « Swing » : les doubles croches d'entre les temps arrivent un poil en retard, les charleys sautillent. Glisse le curseur « Swing ».": "Sua vez: um pouco de swing, 16 % só, no controle “Swing”: as semicolcheias entre os tempos chegam um tiquinho atrasadas, e os hi-hats saltitam. Deslize o controle “Swing”.",
+  "À toi : sur le pad « Clap », les 2 cases en pointillé : le 2e et le 4e temps. Touche ces cases.": "Sua vez: no pad “Clap”, as 2 casas pontilhadas: o 2º e o 4º tempo. Toque nessas casas.",
+  "À toi : sur le pad « Caisse », la case en pointillé : pile sous le 2e clap. Touche cette case.": "Sua vez: no pad “Caixa”, a casa pontilhada: bem debaixo do 2º clap. Toque nessa casa.",
+  "À toi : sur le pad « Charley ouvert », la case en pointillé à la fin de chaque mesure. Touche cette case.": "Sua vez: no pad “Hi-hat aberto”, a casa pontilhada no fim de cada compasso. Toque nessa casa.",
+  "À toi : sur le pad « Shaker », les 8 cases en pointillé, entre les temps : un shaker discret qui n'arrivera qu'au Refrain. Touche ces cases.": "Sua vez: no pad “Shaker”, as 8 casas pontilhadas, entre os tempos: um shaker discreto que só vai entrar no Refrão. Toque nessas casas.",
+  "À toi : sur le pad « Clap », les cases en pointillé : le 2e et le 4e temps. Touche ces cases.": "Sua vez: no pad “Clap”, as casas pontilhadas: o 2º e o 4º tempo. Toque nessas casas.",
+  "À toi : sur le pad « Charley », touche les cases en pointillé : des croches, qui tiennent le tempo.": "Sua vez: no pad “Hi-hat”, toque nas casas pontilhadas: colcheias, que seguram o andamento.",
+  "À toi : sur le pad « Charley », les 8 cases en pointillé, entre les temps. Touche ces cases.": "Sua vez: no pad “Hi-hat”, as 8 casas pontilhadas, entre os tempos. Toque nessas casas.",
+  "À toi : sur le pad « Rim », touche les cases en pointillé : de petits « toc » entre les kicks.": "Sua vez: no pad “Rim”, toque nas casas pontilhadas: pequenos “tocs” entre os kicks.",
+  "À toi : sur le pad « Charley ouvert », touche les 4 cases en pointillé : il répondra aux kicks au Refrain.": "Sua vez: no pad “Hi-hat aberto”, toque nas 4 casas pontilhadas: ele vai responder aos kicks no Refrão."
 }

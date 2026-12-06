@@ -21,7 +21,7 @@
   "Congas et swing": "Conga dan swing",
   "Les congas (des tambours qu'on frappe à la main) répondent au kick dans ses trous : question, réponse.": "Conga (drum yang dipukul dengan tangan) menjawab kick di celah-celahnya: tanya, jawab.",
   "À toi : les congas sur 2 mesures (« Passer à 2 mesures »), dans les trous du kick.": "Giliranmu: conga di 2 birama (“Ubah ke 2 birama”), di celah-celah kick.",
-  "À toi : du swing, environ 20 % : les doubles croches paires arrivent un peu en retard. Tout sur la grille, c'est l'erreur n° 1 qui rend un afrobeats raide.": "Giliranmu: swing, sekitar 20 %: not 1/16 genap datang sedikit terlambat. Semua pas di grid adalah kesalahan nomor 1 yang membuat afrobeats kaku.",
+  "À toi : du swing, 20 % pile : les doubles croches paires arrivent un peu en retard. Tout sur la grille, c'est l'erreur n° 1 qui rend un afrobeats raide.": "Giliranmu: swing, tepat 20 %: not 1/16 genap datang sedikit terlambat. Semua pas di grid adalah kesalahan nomor 1 yang membuat afrobeats kaku.",
   "À toi : avec l'outil « Force », règle le « Décalage du coup » de la moitié des congas à +5 ms ou plus : elles traînent un tout petit peu, comme un percussionniste.": "Giliranmu: dengan alat “Velocity”, atur “Geser pukulan” separuh conga ke +5 ms atau lebih: mereka sedikit sekali terseret, seperti pemain perkusi.",
   "Écoute tes percussions quelques secondes, puis celles de l'exemple.": "Dengarkan perkusimu beberapa detik, lalu perkusi contohnya.",
   "Une basse ronde, jouée comme par un bassiste : la note de l'accord sur le 1, puis deux petites notes qui mènent à l'accord suivant.": "Bass yang bulat, dimainkan seperti oleh bassist: not akor di ketukan 1, lalu dua not kecil yang menuju akor berikutnya.",
@@ -286,6 +286,7 @@
   "À toi : touche « Créer la piste Mélodie », puis les 3 notes en pointillé de la mesure 1.": "Giliranmu: sentuh “Buat trek Melodi”, lalu 3 not bergaris putus di birama 1.",
   "À toi : touche « Créer la piste Mélodie », puis les 6 notes en pointillé de la mesure 1.": "Giliranmu: sentuh “Buat trek Melodi”, lalu 6 not bergaris putus di birama 1.",
   "À toi : écris enfin les 8 notes de la mesure 4.": "Giliranmu: terakhir, tulis 8 not di birama 4.",
+  "À toi : écris enfin les 7 notes de la mesure 4.": "Giliranmu: terakhir, tulis 7 not di birama 4.",
   "À toi : touche « Créer la piste Accords », puis la note du bas de chaque accord en pointillé de la mesure 1 : tout l'accord se pose.": "Giliranmu: sentuh “Buat trek Akor”, lalu not bawah yang bergaris putus dari tiap akor di birama 1: seluruh akor terpasang.",
   "À toi : touche les 3 notes de la mesure 2.": "Giliranmu: sentuh 3 not di birama 2.",
   "À toi : touche les 2 notes de la mesure 4, puis « Copier » encore.": "Giliranmu: sentuh 2 not di birama 4, lalu “Salin” lagi.",
@@ -314,5 +315,14 @@
   "Écoute un extrait de synthwave fini : le Pré-refrain (la batterie s'efface, ça monte), puis le Refrain (tout revient).": "Dengarkan cuplikan lagu synthwave yang sudah jadi: Pre-chorus (drum menghilang, suasananya naik), lalu Reff (semuanya kembali).",
   "Des congas un peu en retard, c'est la main du percussionniste : le groove respire au lieu de taper comme une machine.": "Conga yang sedikit terlambat adalah tangan pemain perkusi: groove bernapas, tidak memukul seperti mesin.",
   "Le riff en « Arpège » (les notes jouées l'une après l'autre) : une question, une réponse, puis un silence. Il ouvre le morceau et revient à chaque refrain, comme dans Despacito.": "Riff “Arpeggio” (not-not yang dimainkan satu per satu): pertanyaan, jawaban, lalu hening. Ia membuka lagu dan kembali di tiap reff, seperti di Despacito.",
-  "Écoute l'Intro : le riff et les accords, sans batterie (Despacito aussi commence sans batterie).": "Dengarkan Intro: riff dan akor, tanpa drum (Despacito juga dimulai tanpa drum)."
+  "Écoute l'Intro : le riff et les accords, sans batterie (Despacito aussi commence sans batterie).": "Dengarkan Intro: riff dan akor, tanpa drum (Despacito juga dimulai tanpa drum).",
+  "À toi : « Passer à 2 mesures », puis sur le pad des timbales, les 4 cases en pointillé à la fin de la mesure 2 : un petit roulement qui relance la boucle. Touche ces cases.": "Giliranmu: “Ubah ke 2 birama”, lalu di pad timbales, 4 kotak bergaris putus di akhir birama 2: roll kecil yang menghidupkan lagi loop-nya. Sentuh kotak-kotak ini.",
+  "À toi : le charley ouvert, une case juste avant la fin de la mesure : il relance le dembow au Refrain. Touche cette case.": "Giliranmu: hi-hat terbuka, satu kotak tepat sebelum akhir birama: ia menghidupkan lagi dembow di Reff. Sentuh kotak ini.",
+  "À toi : un tout petit peu de swing (11 %) : les doubles croches paires arrivent un poil en retard, le groove chaloupe. Glisse le curseur « Swing ».": "Giliranmu: sedikit sekali swing (11 %): not 1/16 genap datang sedikit sekali terlambat, groove-nya bergoyang. Geser slider “Swing”.",
+  "À toi : dans la partie « Refrain », une cymbale sur la toute première case. Touche cette case.": "Giliranmu: di bagian “Reff”, simbal di kotak paling pertama. Sentuh kotak ini.",
+  "À toi : du swing, 20 % pile : les doubles croches paires arrivent un peu en retard. Tout sur la grille, c'est l'erreur n° 1 qui rend un afrobeats raide. Glisse le curseur « Swing ».": "Giliranmu: swing, tepat 20 %: not 1/16 genap datang sedikit terlambat. Semua pas di grid adalah kesalahan nomor 1 yang membuat afrobeats kaku. Geser slider “Swing”.",
+  "À toi : « Passer à 2 mesures », puis sur le pad des toms, les 4 cases en pointillé à la fin de la mesure 2 : un roulement de batteur pour relancer. Touche ces cases.": "Giliranmu: “Ubah ke 2 birama”, lalu di pad tom, 4 kotak bergaris putus di akhir birama 2: roll ala drummer untuk menghidupkan lagi loop-nya. Sentuh kotak-kotak ini.",
+  "À toi : le charley ouvert sur chaque contretemps (4 cases, entre les temps) : il arrivera au Refrain. Touche ces cases.": "Giliranmu: hi-hat terbuka di tiap offbeat (4 kotak, di antara ketukan): ia akan masuk di Reff. Sentuh kotak-kotak ini.",
+  "À toi : le shaker, doux, entre les temps (4 cases). Touche ces cases.": "Giliranmu: shaker, lembut, di antara ketukan (4 kotak). Sentuh kotak-kotak ini.",
+  "À toi : la 2e percussion sur 2 et 4, avec le clap : un shaker plus appuyé, là où les disques mettent un tambourin. Touche ces cases.": "Giliranmu: perkusi ke-2 di 2 dan 4, bersama clap: shaker yang lebih tegas, di tempat rekaman-rekaman memakai tamborin. Sentuh kotak-kotak ini."
 }

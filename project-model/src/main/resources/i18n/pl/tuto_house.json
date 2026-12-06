@@ -622,7 +622,7 @@
   "À toi : touche les 5 notes de la mesure 2.": "Twoja kolej: dotknij 5 nut w takcie 2.",
   "À toi : touche les 7 notes de la mesure 2, sur Ré.": "Twoja kolej: dotknij 7 nut w takcie 2, na D.",
   "À toi : touche les 8 notes de la mesure 1 : la montée La, Do, Mi, Sol, La.": "Twoja kolej: dotknij 8 nut w takcie 1: wznoszenie A, C, E, G, A.",
-  "À toi : touche les 8 notes de la mesure 2.": "Twoja kolej: dotknij 8 nut w takcie 2.",
+  "À toi : touche les 7 notes de la mesure 2.": "Twoja kolej: dotknij 7 nut w takcie 2.",
   "À toi : touche les 8 notes en pointillé de la mesure 1.": "Twoja kolej: dotknij 8 kropkowanych nut w takcie 1.",
   "À toi : touche les cases en pointillé des 2 mesures : 2 et 4, plus des coups doux.": "Twoja kolej: dotknij kropkowanych pól w 2 taktach: 2 i 4 oraz ciche uderzenia.",
   "À toi : touche les notes en pointillé de la mesure 1 (La grave, La aigu).": "Twoja kolej: dotknij kropkowanych nut w takcie 1 (niskie A, wysokie A).",
@@ -633,5 +633,7 @@
   "À toi : écris les 2 notes plus graves de la mesure 4 : la réponse.": "Twoja kolej: napisz 2 niższe nuty w takcie 4: odpowiedź.",
   "À toi : écris les 4 notes de la mesure 4.": "Twoja kolej: napisz 4 nuty w takcie 4.",
   "À toi : écris les 8 notes de la mesure 2.": "Twoja kolej: napisz 8 nut w takcie 2.",
-  "La caisse un peu en retard traîne derrière le kick : le 2-step boite et se balance encore plus.": "Werbel trochę spóźniony ciągnie się za stopą: 2-step kuleje i buja jeszcze bardziej."
+  "La caisse un peu en retard traîne derrière le kick : le 2-step boite et se balance encore plus.": "Werbel trochę spóźniony ciągnie się za stopą: 2-step kuleje i buja jeszcze bardziej.",
+  "À toi : une cymbale sur la toute première case de « Drop B ». Touche cette case.": "Twoja kolej: talerz na pierwszym polu „Drop B”. Dotknij tego pola.",
+  "À toi : une cymbale sur la toute première case du Drop. Touche cette case.": "Twoja kolej: talerz na pierwszym polu Dropu. Dotknij tego pola."
 }

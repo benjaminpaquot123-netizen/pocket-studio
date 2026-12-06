@@ -137,7 +137,8 @@
         {
           "id": "toms_do",
           "levels": "p",
-          "text": "À toi : « Passer à 2 mesures », puis sur le pad des toms, les 4 cases en pointillé à la fin de la mesure 2 : un roulement de batteur pour relancer.",
+          "text": "À toi : « Passer à 2 mesures », puis sur le pad des toms, les 4 cases en pointillé à la fin de la mesure 2 : un roulement de batteur pour relancer. Touche ces cases.",
+          "textPro": "À toi : « Passer à 2 mesures », puis sur le pad des toms, les 4 cases en pointillé à la fin de la mesure 2 : un roulement de batteur pour relancer.",
           "check": "lane:tom",
           "spot": "rhythm.pattern",
           "target": "tom",
@@ -146,7 +147,8 @@
         {
           "id": "ohat_do",
           "levels": "p",
-          "text": "À toi : le charley ouvert sur chaque contretemps (4 cases, entre les temps) : il arrivera au Refrain.",
+          "text": "À toi : le charley ouvert sur chaque contretemps (4 cases, entre les temps) : il arrivera au Refrain. Touche ces cases.",
+          "textPro": "À toi : le charley ouvert sur chaque contretemps (4 cases, entre les temps) : il arrivera au Refrain.",
           "check": "lane:open_hat",
           "spot": "rhythm.pattern",
           "target": "open_hat",
@@ -464,7 +466,8 @@
         },
         {
           "id": "crash",
-          "text": "À toi : dans la partie « Refrain », une cymbale sur la toute première case.",
+          "text": "À toi : dans la partie « Refrain », une cymbale sur la toute première case. Touche cette case.",
+          "textPro": "À toi : dans la partie « Refrain », une cymbale sur la toute première case.",
           "check": "crash",
           "spot": "rhythm.pattern",
           "part": "Refrain",

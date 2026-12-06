@@ -147,6 +147,8 @@ data class TutoUi(
     /** T14-TUTO-4, T14 N3: the loop cells (from 0) [made]'s [TutoController.SOFT_CELLS_LEFT] names, and the cells of a bar. */
     val softCells: List<Int> = emptyList(),
     val softPerBar: Int = 16,
+    /** L29-TUTO-2, TUTOA-65: the loop cells (from 0) whose triplet [TutoController.ROLLS_LEFT] names (its rolls: [softCells]). */
+    val tripletCells: List<Int> = emptyList(),
     /**
      * Tour 6 (N20): the step shown was ticked with no gesture since it was reached (the project already held what it
      * asks): the panel says « Déjà fait » rather than « Bravo » for a touch never made.
@@ -288,8 +290,12 @@ class TutoController(
         scope.launch { looks() }
     }
 
-    /** The tutorial was saved for this project but quit: « Reprendre le tuto » can bring it back. */
-    val resumable: Boolean get() = _ui.value == null && store.load(projectId)?.let { TutoCourse.of(it.style) != null } == true
+    /**
+     * The tutorial was saved for this project but quit before its end: « Reprendre le tuto » can bring it back.
+     * L29-TUTO-3, TUTOA-67: a course finished then closed leaves no line over the page (a new course starts from « Tuto » in the tools).
+     */
+    val resumable: Boolean get() = _ui.value == null &&
+        store.load(projectId)?.let { TutoCourse.of(it.style) != null && !tutoCourseFinished(it) } == true
 
     /** The style and level saved for this project (« Recommencer le tuto » starts them again in a new project). */
     val saved: TutoProgress? get() = store.load(projectId)
@@ -389,8 +395,9 @@ class TutoController(
             markDone()
             // Tour 7 (D7): counted, and said so (« Weiter » on an example never heard ticked it without a word).
             // Tour 9, T1: not when it plays, is being made, or began to play (« Suivant » while listening said it was skipped).
-            val heardSome = u.playing || u.preparing || listenedStep == u.current.id || player.heard() > 0
-            if (u.current.listening && !heardSome) _ui.value = _ui.value?.copy(made = com.pocketstudio.model.i18n.tr("Exemple passé sans l'écouter."))
+            // L29-TUTO-1, TUTOA-34 (t9-23, t9-33): the user's own music heard on a « ta boucle, puis l'exemple » step counts too.
+            val heardSome = u.playing || u.preparing || listenedStep == u.current.id || player.heard() > 0 || heard?.first == u.current.id
+            if (u.current.listening && !heardSome) _ui.value = _ui.value?.copy(made = skippedLine())
             return
         }
         // N23: the chapter's « Bravo » on a step before its last one (done before): « Chapitre suivant » is the next chapter.
@@ -432,6 +439,13 @@ class TutoController(
         // chapter goes to the end as before.
         val ends = u.chapter < u.chapters.lastIndex && u.current.id !in u.progress.done &&
             (u.step == c.steps.lastIndex || c.steps.all { it.id == u.current.id || u.settled(it) })
+        // L29-TUTO-2, TUTOA-60 (« Bravo » on the step before the last, the last never seen ticked): the steps after this one
+        // already done, the chapter's « Bravo » is shown on its last step, reached ticked (« Déjà fait »).
+        val tail = c.steps.drop(u.step + 1)
+        if (ends && tail.isNotEmpty() && tail.all { it.id in u.progress.done }) {
+            save(u.progress.copy(done = u.progress.done + u.current.id, current = c.steps.last().id), bravo = true)
+            return
+        }
         tick(setOf(u.current.id), advance = !ends, bravo = ends)
     }
 
@@ -718,6 +732,10 @@ class TutoController(
         if (need is TutoNeed.Part && p !== before) _ui.value = _ui.value?.copy(made = partMade(before, p, need.label, step))
         // Fresh review of « fable-repar » (M2): « Poser ce qui manque » says what it laid too, by name.
         else if (need is TutoNeed.Course && p !== before) _ui.value = _ui.value?.copy(made = laid(before, p))
+        // L29, SONS-78: in a 303 style, the « Basse » track made sits next to « Acid 303 »; which bass the steps mean, in words.
+        else if (need is TutoNeed.Track && need.role == "bass" && p !== before && t.acid != null) _ui.value = _ui.value?.copy(
+            made = com.pocketstudio.model.i18n.tr("Piste Basse créée. « Acid 303 » est une autre machine, à part : les étapes du tuto parlent de cette piste Basse."),
+        )
         val go = made?.let { TutoGo(notes = it, spot = false) } ?: goFor(step, p, spot = false)
         go?.let { _goes.tryEmit(it) }
         // Lot « tuto-flèches » (seat H a): « Copier » done and notes still to write (the last bar): the roll goes to
@@ -882,7 +900,9 @@ class TutoController(
         val step = u.current
         stopDemo()
         pauseMusic()
-        _ui.value = u.copy(preparing = true, failed = false)
+        // L29-TUTO-1, TUTOA-34 (t9-12): « Exemple passé sans l'écouter. » said of the step before is not said of this one,
+        // whose example the user now listens to.
+        _ui.value = u.copy(preparing = true, failed = false, made = u.made.takeUnless { it == skippedLine() })
         listenJob = scope.launch {
             val example = withContext(worker) { TutoChecks.example(step, t) }
             val pcm = example?.let { render(it) }
@@ -918,6 +938,8 @@ class TutoController(
             }
         }
     }
+
+    private fun skippedLine() = com.pocketstudio.model.i18n.tr("Exemple passé sans l'écouter.")
 
     fun stopListening() {
         listenJob?.cancel()
@@ -1033,6 +1055,8 @@ class TutoController(
         // folded, one line « Tuto fini : bravo ! » and no way on. The tick that finishes the course opens the end's card.
         val finishes = !u.finished && u.copy(progress = u.progress.copy(done = done)).finished
         save(u.progress.copy(done = done, current = next.id), bravo = bravo && !moveOn && u.current.id in ids, atEnd = (moveOn && after == null) || finishes)
+        // L29-TUTO-1, TUTOA-34: the step shown, now done, is not said skipped (the line was the step before's).
+        if (!moveOn && u.current.id in ids && u.made == skippedLine()) _ui.value = _ui.value?.copy(made = null)
     }
 
     /**
@@ -1132,6 +1156,16 @@ class TutoController(
         }
         // The softness made since: the step ticks, its « Bravo » not taken by the hint.
         if (u.current.id in found && _ui.value?.made in SOFT_HINTS) _ui.value = _ui.value?.copy(made = null)
+        // L29-TUTO-2, TUTOA-65 (tour 9: every dotted cell hit, not a word of the rolls ×3 and the triplets left): the
+        // cells whose roll or triplet is still to make are named, the folded panel opened once; gone once all made.
+        if (_ui.value?.current?.id == u.current.id && u.current.id !in found && (_ui.value?.made == null || _ui.value?.made == ROLLS_LEFT)) {
+            val left = rollsHintOf(u.current, p, t)
+            val ui = _ui.value
+            if (left == null) { if (ui?.made == ROLLS_LEFT) _ui.value = ui.copy(made = null) }
+            else if (ui != null && (ui.made != ROLLS_LEFT || ui.softCells != left.second || ui.tripletCells != left.third))
+                _ui.value = ui.copy(made = ROLLS_LEFT, softCells = left.second, tripletCells = left.third, softPerBar = p.stepsPerBar, open = ui.open || ui.made != ROLLS_LEFT)
+        }
+        if (u.current.id in found && _ui.value?.made == ROLLS_LEFT) _ui.value = _ui.value?.copy(made = null)
         // The step's note follows the project (the tempo once set: nothing more to say).
         if (_ui.value?.current?.id == u.current.id) noteFor(u.current, p).let { n -> if (_ui.value?.note != n) _ui.value = _ui.value?.copy(note = n) }
         // Testers (lot « tuto 5 »: seven parts in a wrong order, not a word): what is missing, or where the order goes wrong.
@@ -1222,6 +1256,18 @@ class TutoController(
         /** A bar of [cellsText] when the loop has more than one (« mesure 2 : 5, 13 »). */
         internal const val SOFT_BAR = "mesure %1\$d : %2\$s"
 
+        /**
+         * L29-TUTO-2, TUTOA-65: a rolls step's dotted cells all hit, some roll or triplet still to make: the cells
+         * named ([TutoUi.softCells] the rolls, [TutoUi.tripletCells] the triplets), each a line of [ROLLS_CELLS] / [TRIPLET_CELLS].
+         */
+        internal const val ROLLS_LEFT = "Il reste des roulements ou des triolets à poser."
+        internal const val ROLLS_CELLS = "Roulement à poser, %s : appui long sur la case, puis « Roulement »."
+        internal const val TRIPLET_CELLS = "Triolet à poser, %s : appui long sur la case, puis « Triolet » › « 3 sur 2 cases »."
+
+        /** [ROLLS_CELLS]' and [TRIPLET_CELLS]' cells: of a one-bar loop, else bar by bar (the hint names bar 2's « 10 », not « 26 »). */
+        internal const val PLACES = "cases %s"
+        internal const val BAR_PLACES = "mesure %1\$d, cases %2\$s"
+
         /** The hints [TutoPanel] translates when shown (MIN-5): kept in French in [TutoUi.made]. */
         internal val SOFT_HINTS = setOf(SOFT_LEFT, SOFT_NOTES_LEFT, SOFT_CELLS_LEFT, SOFT_CHORD_LEFT)
 
@@ -1233,7 +1279,8 @@ class TutoController(
 
         /** [TutoUi.made] as shown, with the cells [SOFT_CELLS_LEFT] names. */
         fun shownMade(ui: TutoUi): String? =
-            if (ui.made == SOFT_CELLS_LEFT) com.pocketstudio.model.i18n.tr(SOFT_CELLS_LEFT, cellsText(ui.softCells, ui.softPerBar)) else shownMade(ui.made)
+            if (ui.made == ROLLS_LEFT) rollsText(ui)
+            else if (ui.made == SOFT_CELLS_LEFT) com.pocketstudio.model.i18n.tr(SOFT_CELLS_LEFT, cellsText(ui.softCells, ui.softPerBar)) else shownMade(ui.made)
 
         /** [cells] (loop cells from 0) as the grid numbers them: from 1 in each bar, the bar said when past the first. */
         internal fun cellsText(cells: List<Int>, perBar: Int, lang: com.pocketstudio.model.i18n.Lang = com.pocketstudio.model.i18n.I18n.lang): String {
@@ -1244,6 +1291,26 @@ class TutoController(
                 com.pocketstudio.model.i18n.tr(SOFT_BAR, b + 1, listedIn(cs.map { (it % per + 1).toString() }, lang))
             }
         }
+
+        /** TUTOA-65: [ROLLS_LEFT] as shown, a line for the rolls and one for the triplets left. */
+        private fun rollsText(ui: TutoUi): String = listOfNotNull(
+            ui.softCells.takeIf { it.isNotEmpty() }?.let { com.pocketstudio.model.i18n.tr(ROLLS_CELLS, placesText(it, ui)) },
+            ui.tripletCells.takeIf { it.isNotEmpty() }?.let { com.pocketstudio.model.i18n.tr(TRIPLET_CELLS, placesText(it, ui)) },
+        ).ifEmpty { listOf(com.pocketstudio.model.i18n.tr(ROLLS_LEFT)) }.joinToString("\n")
+
+        /** [cells] as [PLACES] or [BAR_PLACES]: bar by bar when the hint names a cell past the first bar. */
+        private fun placesText(cells: List<Int>, ui: TutoUi): String {
+            val per = ui.softPerBar.coerceAtLeast(1)
+            val lang = com.pocketstudio.model.i18n.I18n.lang
+            if ((ui.softCells + ui.tripletCells).all { it < per }) return com.pocketstudio.model.i18n.tr(PLACES, listedIn(cells.sorted().map { (it + 1).toString() }, lang))
+            return cells.sorted().groupBy { it / per }.entries.joinToString(if (lang == com.pocketstudio.model.i18n.Lang.AR) "؛ " else "; ") { (b, cs) ->
+                com.pocketstudio.model.i18n.tr(BAR_PLACES, b + 1, listedIn(cs.map { (it % per + 1).toString() }, lang))
+            }
+        }
+
+        /** TUTOA-65: the hint of a rolls step whose cells are hit but some roll or triplet missing, its roll cells and triplet cells (from 0). */
+        internal fun rollsHintOf(step: TutoStep, p: Project, t: TutoTarget): Triple<String, List<Int>, List<Int>>? =
+            TutoChecks.rollsLeft(step, p, t)?.let { (rolls, triplets) -> Triple(ROLLS_LEFT, rolls.map { it - 1 }, triplets.map { it - 1 }) }
 
         /** [softLeft], for tests: the hint of [step] and the cells it names. */
         internal fun softLeftOf(step: TutoStep, p: Project, t: TutoTarget): Pair<String, List<Int>> = when {

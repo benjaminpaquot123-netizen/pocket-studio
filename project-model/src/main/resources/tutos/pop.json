@@ -144,7 +144,8 @@
         {
           "id": "shaker_do",
           "levels": "p",
-          "text": "À toi : le shaker, doux, entre les temps (4 cases).",
+          "text": "À toi : le shaker, doux, entre les temps (4 cases). Touche ces cases.",
+          "textPro": "À toi : le shaker, doux, entre les temps (4 cases).",
           "check": "lane:perc",
           "spot": "rhythm.pattern",
           "target": "perc",
@@ -153,7 +154,8 @@
         {
           "id": "perc2_do",
           "levels": "p",
-          "text": "À toi : la 2e percussion sur 2 et 4, avec le clap : un shaker plus appuyé, là où les disques mettent un tambourin.",
+          "text": "À toi : la 2e percussion sur 2 et 4, avec le clap : un shaker plus appuyé, là où les disques mettent un tambourin. Touche ces cases.",
+          "textPro": "À toi : la 2e percussion sur 2 et 4, avec le clap : un shaker plus appuyé, là où les disques mettent un tambourin.",
           "check": "lane:perc2",
           "spot": "rhythm.pattern",
           "target": "perc2",
@@ -465,7 +467,8 @@
         },
         {
           "id": "crash",
-          "text": "À toi : dans la partie « Refrain », une cymbale sur la toute première case.",
+          "text": "À toi : dans la partie « Refrain », une cymbale sur la toute première case. Touche cette case.",
+          "textPro": "À toi : dans la partie « Refrain », une cymbale sur la toute première case.",
           "check": "crash",
           "spot": "rhythm.pattern",
           "part": "Refrain",

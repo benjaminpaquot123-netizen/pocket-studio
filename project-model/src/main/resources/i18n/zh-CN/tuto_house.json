@@ -622,7 +622,7 @@
   "À toi : touche les 5 notes de la mesure 2.": "轮到你：点第 2 小节的 5 个音。",
   "À toi : touche les 7 notes de la mesure 2, sur Ré.": "轮到你：点第 2 小节的 7 个音，在 D 上。",
   "À toi : touche les 8 notes de la mesure 1 : la montée La, Do, Mi, Sol, La.": "轮到你：点第 1 小节的 8 个音：上行 A、C、E、G、A。",
-  "À toi : touche les 8 notes de la mesure 2.": "轮到你：点第 2 小节的 8 个音。",
+  "À toi : touche les 7 notes de la mesure 2.": "轮到你：点第 2 小节的 7 个音。",
   "À toi : touche les 8 notes en pointillé de la mesure 1.": "轮到你：点第 1 小节的 8 个虚线音。",
   "À toi : touche les cases en pointillé des 2 mesures : 2 et 4, plus des coups doux.": "轮到你：点 2 个小节的虚线格子：2 和 4，再加几下轻的。",
   "À toi : touche les notes en pointillé de la mesure 1 (La grave, La aigu).": "轮到你：点第 1 小节的虚线音（低音 A、高音 A）。",
@@ -633,5 +633,7 @@
   "À toi : écris les 2 notes plus graves de la mesure 4 : la réponse.": "轮到你：写第 4 小节更低的 2 个音：回应。",
   "À toi : écris les 4 notes de la mesure 4.": "轮到你：写第 4 小节的 4 个音。",
   "À toi : écris les 8 notes de la mesure 2.": "轮到你：写第 2 小节的 8 个音。",
-  "La caisse un peu en retard traîne derrière le kick : le 2-step boite et se balance encore plus.": "稍微拖后的军鼓落在底鼓后面：2-step 更加一瘸一拐、摇摆起来。"
+  "La caisse un peu en retard traîne derrière le kick : le 2-step boite et se balance encore plus.": "稍微拖后的军鼓落在底鼓后面：2-step 更加一瘸一拐、摇摆起来。",
+  "À toi : une cymbale sur la toute première case de « Drop B ». Touche cette case.": "轮到你：在“高潮 B”的第一格加一声镲片。点这个格子。",
+  "À toi : une cymbale sur la toute première case du Drop. Touche cette case.": "轮到你：在高潮的第一格加一声镲片。点这个格子。"
 }

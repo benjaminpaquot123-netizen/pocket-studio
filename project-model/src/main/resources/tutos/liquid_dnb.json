@@ -126,7 +126,8 @@
         },
         {
           "id": "ohat_do",
-          "text": "À toi : sur le pad « Charley ouvert », la case en pointillé de chaque mesure : il respire juste avant la mesure suivante.",
+          "text": "À toi : sur le pad « Charley ouvert », touche la case en pointillé de chaque mesure : il respire juste avant la mesure suivante.",
+          "textPro": "À toi : sur le pad « Charley ouvert », la case en pointillé de chaque mesure : il respire juste avant la mesure suivante.",
           "check": "lane:open_hat",
           "spot": "rhythm.pattern",
           "target": "open_hat",
@@ -153,8 +154,8 @@
         },
         {
           "id": "swing",
-          "text": "À toi : monte le swing jusqu'à la valeur entourée, environ 13 %.",
-          "textPro": "À toi : un peu de swing, environ 13 % : les doubles croches paires arrivent un poil en retard.",
+          "text": "À toi : monte le swing jusqu'à la valeur entourée, 13 % pile.",
+          "textPro": "À toi : un peu de swing, 13 % pile : les doubles croches paires arrivent un poil en retard.",
           "why": "Le liquid vient de la soul et du jazz : un rythme trop droit y sonne raide.",
           "check": "swing",
           "spot": "rhythm.swing",

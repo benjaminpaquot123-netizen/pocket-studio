@@ -21,7 +21,7 @@
   "Congas et swing": "Congas e swing",
   "Les congas (des tambours qu'on frappe à la main) répondent au kick dans ses trous : question, réponse.": "As congas (tambores tocados com a mão) respondem ao kick nos buracos dele: pergunta e resposta.",
   "À toi : les congas sur 2 mesures (« Passer à 2 mesures »), dans les trous du kick.": "Sua vez: as congas em 2 compassos (“Passar para 2 compassos”), nos buracos do kick.",
-  "À toi : du swing, environ 20 % : les doubles croches paires arrivent un peu en retard. Tout sur la grille, c'est l'erreur n° 1 qui rend un afrobeats raide.": "Sua vez: swing, uns 20%: as semicolcheias pares chegam um pouco atrasadas. Tudo na grade é o erro nº 1 que deixa um afrobeats duro.",
+  "À toi : du swing, 20 % pile : les doubles croches paires arrivent un peu en retard. Tout sur la grille, c'est l'erreur n° 1 qui rend un afrobeats raide.": "Sua vez: swing, exatos 20%: as semicolcheias pares chegam um pouco atrasadas. Tudo na grade é o erro nº 1 que deixa um afrobeats duro.",
   "À toi : avec l'outil « Force », règle le « Décalage du coup » de la moitié des congas à +5 ms ou plus : elles traînent un tout petit peu, comme un percussionniste.": "Sua vez: com a ferramenta “Intensidade”, ajuste o “Deslocamento da batida” de metade das congas para +5 ms ou mais: elas se arrastam um tiquinho, como um percussionista.",
   "Écoute tes percussions quelques secondes, puis celles de l'exemple.": "Ouça suas percussões por alguns segundos, depois as do exemplo.",
   "Une basse ronde, jouée comme par un bassiste : la note de l'accord sur le 1, puis deux petites notes qui mènent à l'accord suivant.": "Um baixo redondo, tocado como por um baixista: a nota do acorde no 1, depois duas notinhas que levam ao acorde seguinte.",
@@ -286,6 +286,7 @@
   "À toi : touche « Créer la piste Mélodie », puis les 3 notes en pointillé de la mesure 1.": "Sua vez: toque em “Criar a faixa Melodia”, depois nas 3 notas pontilhadas do compasso 1.",
   "À toi : touche « Créer la piste Mélodie », puis les 6 notes en pointillé de la mesure 1.": "Sua vez: toque em “Criar a faixa Melodia”, depois nas 6 notas pontilhadas do compasso 1.",
   "À toi : écris enfin les 8 notes de la mesure 4.": "Sua vez: por fim, escreva as 8 notas do compasso 4.",
+  "À toi : écris enfin les 7 notes de la mesure 4.": "Sua vez: por fim, escreva as 7 notas do compasso 4.",
   "À toi : touche « Créer la piste Accords », puis la note du bas de chaque accord en pointillé de la mesure 1 : tout l'accord se pose.": "Sua vez: toque em “Criar a faixa Acordes”, depois na nota de baixo de cada acorde pontilhado do compasso 1: o acorde inteiro é colocado.",
   "À toi : touche les 3 notes de la mesure 2.": "Sua vez: toque nas 3 notas do compasso 2.",
   "À toi : touche les 2 notes de la mesure 4, puis « Copier » encore.": "Sua vez: toque nas 2 notas do compasso 4, e em “Copiar” de novo.",
@@ -314,5 +315,14 @@
   "Écoute un extrait de synthwave fini : le Pré-refrain (la batterie s'efface, ça monte), puis le Refrain (tout revient).": "Ouça um trecho de synthwave pronto: o Pré-refrão (a bateria some, a coisa sobe), depois o Refrão (tudo volta).",
   "Des congas un peu en retard, c'est la main du percussionniste : le groove respire au lieu de taper comme une machine.": "Congas um pouco atrasadas são a mão do percussionista: o groove respira em vez de bater como uma máquina.",
   "Le riff en « Arpège » (les notes jouées l'une après l'autre) : une question, une réponse, puis un silence. Il ouvre le morceau et revient à chaque refrain, comme dans Despacito.": "O riff em “Arpejo” (as notas tocadas uma depois da outra): uma pergunta, uma resposta, depois um silêncio. Ele abre a música e volta em cada refrão, como em Despacito.",
-  "Écoute l'Intro : le riff et les accords, sans batterie (Despacito aussi commence sans batterie).": "Ouça a Intro: o riff e os acordes, sem bateria (Despacito também começa sem bateria)."
+  "Écoute l'Intro : le riff et les accords, sans batterie (Despacito aussi commence sans batterie).": "Ouça a Intro: o riff e os acordes, sem bateria (Despacito também começa sem bateria).",
+  "À toi : « Passer à 2 mesures », puis sur le pad des timbales, les 4 cases en pointillé à la fin de la mesure 2 : un petit roulement qui relance la boucle. Touche ces cases.": "Sua vez: “Passar para 2 compassos”, depois, no pad dos timbales, as 4 casas pontilhadas no fim do compasso 2: um rufinho que reacende o loop. Toque nessas casas.",
+  "À toi : le charley ouvert, une case juste avant la fin de la mesure : il relance le dembow au Refrain. Touche cette case.": "Sua vez: o hi-hat aberto, uma casa logo antes do fim do compasso: ele reacende o dembow no Refrão. Toque nessa casa.",
+  "À toi : un tout petit peu de swing (11 %) : les doubles croches paires arrivent un poil en retard, le groove chaloupe. Glisse le curseur « Swing ».": "Sua vez: só um pouquinho de swing (11%): as semicolcheias pares chegam um tiquinho atrasadas, e o groove ginga. Deslize o controle “Swing”.",
+  "À toi : dans la partie « Refrain », une cymbale sur la toute première case. Touche cette case.": "Sua vez: na parte “Refrão”, um prato na primeiríssima casa. Toque nessa casa.",
+  "À toi : du swing, 20 % pile : les doubles croches paires arrivent un peu en retard. Tout sur la grille, c'est l'erreur n° 1 qui rend un afrobeats raide. Glisse le curseur « Swing ».": "Sua vez: swing, exatos 20%: as semicolcheias pares chegam um pouco atrasadas. Tudo na grade é o erro nº 1 que deixa um afrobeats duro. Deslize o controle “Swing”.",
+  "À toi : « Passer à 2 mesures », puis sur le pad des toms, les 4 cases en pointillé à la fin de la mesure 2 : un roulement de batteur pour relancer. Touche ces cases.": "Sua vez: “Passar para 2 compassos”, depois, no pad dos toms, as 4 casas pontilhadas no fim do compasso 2: um rufo de baterista para reacender. Toque nessas casas.",
+  "À toi : le charley ouvert sur chaque contretemps (4 cases, entre les temps) : il arrivera au Refrain. Touche ces cases.": "Sua vez: o hi-hat aberto em cada contratempo (4 casas, entre os tempos): ele vai entrar no Refrão. Toque nessas casas.",
+  "À toi : le shaker, doux, entre les temps (4 cases). Touche ces cases.": "Sua vez: o shaker, suave, entre os tempos (4 casas). Toque nessas casas.",
+  "À toi : la 2e percussion sur 2 et 4, avec le clap : un shaker plus appuyé, là où les disques mettent un tambourin. Touche ces cases.": "Sua vez: a 2ª percussão no 2 e no 4, com o clap: um shaker mais marcado, onde os discos colocam um pandeiro. Toque nessas casas."
 }

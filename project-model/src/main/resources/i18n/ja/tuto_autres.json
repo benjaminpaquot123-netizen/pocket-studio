@@ -21,7 +21,7 @@
   "Congas et swing": "コンガとスウィング",
   "Les congas (des tambours qu'on frappe à la main) répondent au kick dans ses trous : question, réponse.": "コンガ（手で叩く太鼓）はキックの隙間で答える：問いと答え。",
   "À toi : les congas sur 2 mesures (« Passer à 2 mesures »), dans les trous du kick.": "あなたの番：2小節にわたるコンガ（「2 小節にする」）、キックの隙間に。",
-  "À toi : du swing, environ 20 % : les doubles croches paires arrivent un peu en retard. Tout sur la grille, c'est l'erreur n° 1 qui rend un afrobeats raide.": "あなたの番：スウィングを約 20 % に：偶数の16分が少し遅れて来る。全部グリッドぴったりは、アフロビーツを硬くするいちばんのミス。",
+  "À toi : du swing, 20 % pile : les doubles croches paires arrivent un peu en retard. Tout sur la grille, c'est l'erreur n° 1 qui rend un afrobeats raide.": "あなたの番：スウィングをちょうど 20 % に：偶数の16分が少し遅れて来る。全部グリッドぴったりは、アフロビーツを硬くするいちばんのミス。",
   "À toi : avec l'outil « Force », règle le « Décalage du coup » de la moitié des congas à +5 ms ou plus : elles traînent un tout petit peu, comme un percussionniste.": "あなたの番：「ベロシティ」ツールで、コンガの半分の「タイミング」を +5 ms 以上にしよう：パーカッション奏者みたいに、ほんの少し遅れる。",
   "Écoute tes percussions quelques secondes, puis celles de l'exemple.": "自分のパーカッションを数秒聴いて、次に例のパーカッションを聴こう。",
   "Une basse ronde, jouée comme par un bassiste : la note de l'accord sur le 1, puis deux petites notes qui mènent à l'accord suivant.": "ベーシストが弾くような丸いベース：1拍目にコードの音、次に次のコードへ導く小さな2音。",
@@ -286,6 +286,7 @@
   "À toi : touche « Créer la piste Mélodie », puis les 3 notes en pointillé de la mesure 1.": "あなたの番：「メロディトラックを作る」をタップして、1小節目の点線の3音をタップ。",
   "À toi : touche « Créer la piste Mélodie », puis les 6 notes en pointillé de la mesure 1.": "あなたの番：「メロディトラックを作る」をタップして、1小節目の点線の6音をタップ。",
   "À toi : écris enfin les 8 notes de la mesure 4.": "あなたの番：最後に4小節目の8音を書こう。",
+  "À toi : écris enfin les 7 notes de la mesure 4.": "あなたの番：最後に4小節目の7音を書こう。",
   "À toi : touche « Créer la piste Accords », puis la note du bas de chaque accord en pointillé de la mesure 1 : tout l'accord se pose.": "あなたの番：「コードトラックを作る」をタップして、1小節目の点線の各コードの下のノートをタップ：コード全体が置ける。",
   "À toi : touche les 3 notes de la mesure 2.": "あなたの番：2小節目の3音をタップ。",
   "À toi : touche les 2 notes de la mesure 4, puis « Copier » encore.": "あなたの番：4小節目の2音をタップして、もう一度「コピー」。",
@@ -314,5 +315,14 @@
   "Écoute un extrait de synthwave fini : le Pré-refrain (la batterie s'efface, ça monte), puis le Refrain (tout revient).": "完成したシンセウェーブを聴いてみよう：プレサビ（ドラムが消えて盛り上がる）、そしてサビ（全部戻る）。",
   "Des congas un peu en retard, c'est la main du percussionniste : le groove respire au lieu de taper comme une machine.": "少し遅れたコンガはパーカッション奏者の手：グルーヴが機械みたいに叩かず、息をする。",
   "Le riff en « Arpège » (les notes jouées l'une après l'autre) : une question, une réponse, puis un silence. Il ouvre le morceau et revient à chaque refrain, comme dans Despacito.": "「アルペジオ」のリフ（音をひとつずつ順に鳴らす）：問いかけ、答え、そして無音。「Despacito」みたいに、曲の始まりを告げてサビのたびに戻ってくる。",
-  "Écoute l'Intro : le riff et les accords, sans batterie (Despacito aussi commence sans batterie).": "イントロを聴こう：リフとコード、ドラムなし（「Despacito」もドラムなしで始まる）。"
+  "Écoute l'Intro : le riff et les accords, sans batterie (Despacito aussi commence sans batterie).": "イントロを聴こう：リフとコード、ドラムなし（「Despacito」もドラムなしで始まる）。",
+  "À toi : « Passer à 2 mesures », puis sur le pad des timbales, les 4 cases en pointillé à la fin de la mesure 2 : un petit roulement qui relance la boucle. Touche ces cases.": "あなたの番：「2 小節にする」、次にティンバレスのパッドで、2小節目の終わりの点線の4マス：ループを押し出す小さなロール。このマスたちをタップしよう。",
+  "À toi : le charley ouvert, une case juste avant la fin de la mesure : il relance le dembow au Refrain. Touche cette case.": "あなたの番：オープンハイハットを、小節の終わりの直前に1マス：サビでデンボウを押し出す。このマスをタップしよう。",
+  "À toi : un tout petit peu de swing (11 %) : les doubles croches paires arrivent un poil en retard, le groove chaloupe. Glisse le curseur « Swing ».": "あなたの番：スウィングをほんの少し（11 %）：偶数の16分がほんの少し遅れて、グルーヴが揺れる。「スウィング」スライダーを動かそう。",
+  "À toi : dans la partie « Refrain », une cymbale sur la toute première case. Touche cette case.": "あなたの番：「サビ」パートで、いちばん最初のマスにシンバル。このマスをタップしよう。",
+  "À toi : du swing, 20 % pile : les doubles croches paires arrivent un peu en retard. Tout sur la grille, c'est l'erreur n° 1 qui rend un afrobeats raide. Glisse le curseur « Swing ».": "あなたの番：スウィングをちょうど 20 % に：偶数の16分が少し遅れて来る。全部グリッドぴったりは、アフロビーツを硬くするいちばんのミス。「スウィング」スライダーを動かそう。",
+  "À toi : « Passer à 2 mesures », puis sur le pad des toms, les 4 cases en pointillé à la fin de la mesure 2 : un roulement de batteur pour relancer. Touche ces cases.": "あなたの番：「2 小節にする」、次にタムのパッドで、2小節目の終わりの点線の4マス：押し出すためのドラマーのロール。このマスたちをタップしよう。",
+  "À toi : le charley ouvert sur chaque contretemps (4 cases, entre les temps) : il arrivera au Refrain. Touche ces cases.": "あなたの番：オープンハイハットを裏拍ごとに（拍の間の4マス）：サビで入ってくる。このマスたちをタップしよう。",
+  "À toi : le shaker, doux, entre les temps (4 cases). Touche ces cases.": "あなたの番：シェイカー、弱めに、拍の間に（4マス）。このマスたちをタップしよう。",
+  "À toi : la 2e percussion sur 2 et 4, avec le clap : un shaker plus appuyé, là où les disques mettent un tambourin. Touche ces cases.": "あなたの番：2つ目のパーカッションを2拍目と4拍目に、クラップといっしょに：レコードならタンバリンを入れる場所に、強めのシェイカー。このマスたちをタップしよう。"
 }

@@ -19,7 +19,9 @@ import org.robolectric.annotation.Config
 
 /**
  * Tour 9, lot L14, F019 (t9-10, t9-61, t9-63, t9-72): a tutorial finished then quit still offered « Reprendre le tuto »
- * (nothing left to resume). Finished: « Recommencer » only; not finished: « Reprendre » as before.
+ * (nothing left to resume). Not finished: « Reprendre » as before.
+ * L29-TUTO-3, TUTOA-67 (tour 6, seat Bb#216: after « Tutorial schließen » on a course finished, its line « … neu starten »
+ * sat on « Sound ändern », cut): « Quand je ferme le tutoriel fini, sa barre disparaît et libère le bouton du dessous. »
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h780dp-xhdpi")
@@ -44,15 +46,15 @@ class Tour9L14TutoEndTest {
             session.edit { target.blank() }
             PrefsTutoStore(h.app).save(projectId, TutoProgress("house", TutoLevel.Facile, done, steps.last().id, active = false))
         })
-        assertTrue("the tutorial's line under the page", shell.reached { shell.has("tuto_restart_quit") })
-        shell.idle(300)
+        if (!finished) assertTrue("the tutorial's line under the page", shell.reached { shell.has("tuto_restart_quit") })
+        else shell.idle(1500)
     }
 
     @Test
-    fun finishedTutorialOffersNoResume() {
+    fun finishedTutorialClosedLeavesNoLine() {
         quit(finished = true)
         assertFalse("« Reprendre le tuto » on a tutorial finished", shell.has("tuto_resume"))
-        assertTrue("« Recommencer le tuto »", shell.has("tuto_restart_quit"))
+        assertFalse("the finished tutorial's line still over the page", shell.has("tuto_restart_quit"))
     }
 
     @Test

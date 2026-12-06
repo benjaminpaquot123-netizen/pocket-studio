@@ -21,7 +21,7 @@
   "À toi : sur le pad « Charley ouvert », la case en pointillé tout à la fin de la mesure 2 : il relance la boucle.": "Giliranmu: di pad “Hi-hat terbuka”, kotak bergaris putus di paling akhir birama 2: ia menghidupkan lagi loop-nya.",
   "À toi : sur le pad « Shaker », les 8 cases en pointillé, entre les temps : un shaker discret qui n'arrivera qu'au Refrain.": "Giliranmu: di pad “Shaker”, 8 kotak bergaris putus, di antara ketukan: shaker samar yang baru masuk di Reff.",
   "Pas de 808 ici : une basse courte et ronde, comme une contrebasse, qui tape avec le kick.": "Tidak ada 808 di sini: bass pendek dan bulat, seperti kontrabas, yang memukul bersama kick.",
-  "À toi : touche « Copier sur les mesures suivantes » : les mesures 2 et 3 s'écrivent. Touche ensuite les 3 notes de la mesure 4, puis « Copier » encore.": "Giliranmu: sentuh “Salin ke birama berikutnya”: birama 2 dan 3 tertulis. Lalu sentuh 3 not di birama 4, lalu “Salin” lagi.",
+  "À toi : touche « Copier sur les mesures suivantes » : les mesures 2 et 3 s'écrivent. Touche ensuite la note de la mesure 4, puis « Copier » encore.": "Giliranmu: sentuh “Salin ke birama berikutnya”: birama 2 dan 3 tertulis. Lalu sentuh not di birama 4, lalu “Salin” lagi.",
   "À toi : crée la piste Basse. Mesure 1 : Ré2 sur les kicks, notes courtes. « Copier » : la mesure 2 descend sur Si♭ (l'accord VI), la 3 revient sur Ré. Mesure 4 : Si♭, puis Do qui remonte vers le Ré. « Copier ».": "Giliranmu: buat trek Bass. Birama 1: D3 di kick, not pendek. “Salin”: birama 2 turun ke B♭ (akor VI), birama 3 kembali ke D. Birama 4: B♭, lalu C yang naik kembali ke D. “Salin”.",
   "Sans basse, ta boucle n'a pas de fond.": "Tanpa bass, loop-mu tidak punya dasar.",
   "La boucle": "Loop",
@@ -420,5 +420,15 @@
   "À toi : crée le Couplet à partir du Refrain : sans le Supersaw, avec des charleys plus simples.": "Giliranmu: buat Verse dari Reff: tanpa Supersaw, dengan hi-hat yang lebih sederhana.",
   "À toi : dans Mix, sur la piste « Mélodie », monte « Envoi écho » : le Supersaw rebondit.": "Giliranmu: di Mix, di trek “Melodi”, naikkan “Send echo”: Supersaw memantul.",
   "Avant de commencer : les sons de batterie sont déjà réglés pour ce style. Tout est prêt : tu n'as rien à régler.": "Sebelum mulai: suara drum sudah disetel untuk gaya ini. Semuanya siap: tidak ada yang perlu kamu atur.",
-  "Déjà prêt pour toi : des sons de batterie réglés pour ce style. Chaque piste que tu créeras arrivera avec son son conseillé.": "Sudah siap untukmu: suara drum yang disetel untuk gaya ini. Tiap trek yang kamu buat akan datang dengan suara yang disarankan."
+  "Déjà prêt pour toi : des sons de batterie réglés pour ce style. Chaque piste que tu créeras arrivera avec son son conseillé.": "Sudah siap untukmu: suara drum yang disetel untuk gaya ini. Tiap trek yang kamu buat akan datang dengan suara yang disarankan.",
+  "À toi : un peu de swing, 16 % sur le curseur « Swing » : les doubles croches d'entre les temps arrivent un poil en retard, les charleys sautillent. Glisse le curseur « Swing ».": "Giliranmu: sedikit swing, 16 % saja, di slider “Swing”: not 1/16 di antara ketukan datang sedikit terlambat, hi-hat melompat-lompat. Geser slider “Swing”.",
+  "À toi : sur le pad « Clap », les 2 cases en pointillé : le 2e et le 4e temps. Touche ces cases.": "Giliranmu: di pad “Clap”, 2 kotak bergaris putus: ketukan 2 dan 4. Sentuh kotak-kotak ini.",
+  "À toi : sur le pad « Caisse », la case en pointillé : pile sous le 2e clap. Touche cette case.": "Giliranmu: di pad “Snare”, kotak bergaris putus: tepat di bawah clap ke-2. Sentuh kotak ini.",
+  "À toi : sur le pad « Charley ouvert », la case en pointillé à la fin de chaque mesure. Touche cette case.": "Giliranmu: di pad “Hi-hat terbuka”, kotak bergaris putus di akhir tiap birama. Sentuh kotak ini.",
+  "À toi : sur le pad « Shaker », les 8 cases en pointillé, entre les temps : un shaker discret qui n'arrivera qu'au Refrain. Touche ces cases.": "Giliranmu: di pad “Shaker”, 8 kotak bergaris putus, di antara ketukan: shaker samar yang baru masuk di Reff. Sentuh kotak-kotak ini.",
+  "À toi : sur le pad « Clap », les cases en pointillé : le 2e et le 4e temps. Touche ces cases.": "Giliranmu: di pad “Clap”, kotak bergaris putus: ketukan 2 dan 4. Sentuh kotak-kotak ini.",
+  "À toi : sur le pad « Charley », touche les cases en pointillé : des croches, qui tiennent le tempo.": "Giliranmu: di pad “Hi-hat”, sentuh kotak bergaris putus: not 1/8, yang menjaga tempo.",
+  "À toi : sur le pad « Charley », les 8 cases en pointillé, entre les temps. Touche ces cases.": "Giliranmu: di pad “Hi-hat”, 8 kotak bergaris putus, di antara ketukan. Sentuh kotak-kotak ini.",
+  "À toi : sur le pad « Rim », touche les cases en pointillé : de petits « toc » entre les kicks.": "Giliranmu: di pad “Rim”, sentuh kotak bergaris putus: “tok” kecil di antara kick.",
+  "À toi : sur le pad « Charley ouvert », touche les 4 cases en pointillé : il répondra aux kicks au Refrain.": "Giliranmu: di pad “Hi-hat terbuka”, sentuh 4 kotak bergaris putus: ia akan menjawab kick di Reff."
 }

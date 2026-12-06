@@ -21,7 +21,7 @@
   "À toi : sur le pad « Charley ouvert », la case en pointillé tout à la fin de la mesure 2 : il relance la boucle.": "دورك: على باد «هاي هات مفتوح»، الخانة المنقّطة في نهاية المازورة 2 تمامًا: يعيد إطلاق الحلقة.",
   "À toi : sur le pad « Shaker », les 8 cases en pointillé, entre les temps : un shaker discret qui n'arrivera qu'au Refrain.": "دورك: على باد «شيكر»، الخانات المنقّطة الـ8، بين النبضات: شيكر خفيف لن يدخل إلا في اللازمة.",
   "Pas de 808 ici : une basse courte et ronde, comme une contrebasse, qui tape avec le kick.": "لا 808 هنا: باص قصير ومستدير، ككونترباص، يدق مع الكيك.",
-  "À toi : touche « Copier sur les mesures suivantes » : les mesures 2 et 3 s'écrivent. Touche ensuite les 3 notes de la mesure 4, puis « Copier » encore.": "دورك: اضغط «انسخ إلى المازورات التالية»: تُكتب المازورتان 2 و3. ثم اضغط النوتات الـ3 في المازورة 4، ثم «نسخ» مجددًا.",
+  "À toi : touche « Copier sur les mesures suivantes » : les mesures 2 et 3 s'écrivent. Touche ensuite la note de la mesure 4, puis « Copier » encore.": "دورك: اضغط «انسخ إلى المازورات التالية»: تُكتب المازورتان 2 و3. ثم اضغط النوتة في المازورة 4، ثم «نسخ» مجددًا.",
   "À toi : crée la piste Basse. Mesure 1 : Ré2 sur les kicks, notes courtes. « Copier » : la mesure 2 descend sur Si♭ (l'accord VI), la 3 revient sur Ré. Mesure 4 : Si♭, puis Do qui remonte vers le Ré. « Copier ».": "دورك: أنشئ مسار الباص. المازورة 1: ‏D3 على ضربات الكيك، نوتات قصيرة. «نسخ»: المازورة 2 تنزل إلى سي♭ (الكورد VI)، والثالثة تعود إلى ري. المازورة 4: ‏سي♭، ثم دو التي تصعد نحو ري. «نسخ».",
   "Sans basse, ta boucle n'a pas de fond.": "بلا باص، لا قاع لحلقتك.",
   "La boucle": "الحلقة",
@@ -420,5 +420,15 @@
   "À toi : crée le Couplet à partir du Refrain : sans le Supersaw, avec des charleys plus simples.": "دورك: أنشئ المقطع من اللازمة: بلا ‏Supersaw، مع هاي هات أبسط.",
   "À toi : dans Mix, sur la piste « Mélodie », monte « Envoi écho » : le Supersaw rebondit.": "دورك: في «المكس»، على مسار «اللحن»، ارفع «إرسال صدى»: ‏Supersaw يرتد.",
   "Avant de commencer : les sons de batterie sont déjà réglés pour ce style. Tout est prêt : tu n'as rien à régler.": "قبل البدء: أصوات الدرامز مضبوطة مسبقًا لهذا الأسلوب. كل شيء جاهز: لا شيء عليك ضبطه.",
-  "Déjà prêt pour toi : des sons de batterie réglés pour ce style. Chaque piste que tu créeras arrivera avec son son conseillé.": "جاهز لك مسبقًا: أصوات درامز مضبوطة لهذا الأسلوب. كل مسار ستنشئه سيأتي بصوته المقترح."
+  "Déjà prêt pour toi : des sons de batterie réglés pour ce style. Chaque piste que tu créeras arrivera avec son son conseillé.": "جاهز لك مسبقًا: أصوات درامز مضبوطة لهذا الأسلوب. كل مسار ستنشئه سيأتي بصوته المقترح.",
+  "À toi : un peu de swing, 16 % sur le curseur « Swing » : les doubles croches d'entre les temps arrivent un poil en retard, les charleys sautillent. Glisse le curseur « Swing ».": "دورك: قليل من التأرجح: ‏16 % تأرجح على منزلق «تأرجح»: أجزاء السادس عشر بين النبضات تصل متأخرة بشعرة، والهاي هات يتقافز. حرّك منزلق «تأرجح».",
+  "À toi : sur le pad « Clap », les 2 cases en pointillé : le 2e et le 4e temps. Touche ces cases.": "دورك: على باد «تصفيق»، الخانتان المنقّطتان: النبضتان 2 و4. اضغط هذه الخانات.",
+  "À toi : sur le pad « Caisse », la case en pointillé : pile sous le 2e clap. Touche cette case.": "دورك: على باد «سنير»، الخانة المنقّطة: تحت التصفيق الثاني تمامًا. اضغط هذه الخانة.",
+  "À toi : sur le pad « Charley ouvert », la case en pointillé à la fin de chaque mesure. Touche cette case.": "دورك: على باد «هاي هات مفتوح»، الخانة المنقّطة في نهاية كل مازورة. اضغط هذه الخانة.",
+  "À toi : sur le pad « Shaker », les 8 cases en pointillé, entre les temps : un shaker discret qui n'arrivera qu'au Refrain. Touche ces cases.": "دورك: على باد «شيكر»، الخانات المنقّطة الـ8، بين النبضات: شيكر خفيف لن يدخل إلا في اللازمة. اضغط هذه الخانات.",
+  "À toi : sur le pad « Clap », les cases en pointillé : le 2e et le 4e temps. Touche ces cases.": "دورك: على باد «تصفيق»، الخانات المنقّطة: النبضتان 2 و4. اضغط هذه الخانات.",
+  "À toi : sur le pad « Charley », touche les cases en pointillé : des croches, qui tiennent le tempo.": "دورك: على باد «هاي هات»، اضغط الخانات المنقّطة: أثمان، تحفظ السرعة.",
+  "À toi : sur le pad « Charley », les 8 cases en pointillé, entre les temps. Touche ces cases.": "دورك: على باد «هاي هات»، الخانات المنقّطة الـ8، بين النبضات. اضغط هذه الخانات.",
+  "À toi : sur le pad « Rim », touche les cases en pointillé : de petits « toc » entre les kicks.": "دورك: على باد «ريم»، اضغط الخانات المنقّطة: ضربات «طق» صغيرة بين ضربات الكيك.",
+  "À toi : sur le pad « Charley ouvert », touche les 4 cases en pointillé : il répondra aux kicks au Refrain.": "دورك: على باد «هاي هات مفتوح»، اضغط الخانات المنقّطة الـ4: سيجيب ضربات الكيك في اللازمة."
 }

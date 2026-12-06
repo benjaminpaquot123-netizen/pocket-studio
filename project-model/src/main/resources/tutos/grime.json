@@ -77,7 +77,8 @@
         },
         {
           "id": "clap_do",
-          "text": "À toi : sur le pad « Clap », les cases en pointillé : le 2e et le 4e temps.",
+          "text": "À toi : sur le pad « Clap », les cases en pointillé : le 2e et le 4e temps. Touche ces cases.",
+          "textPro": "À toi : sur le pad « Clap », les cases en pointillé : le 2e et le 4e temps.",
           "check": "lane:clap",
           "spot": "rhythm.pattern",
           "target": "clap",
@@ -95,7 +96,8 @@
         },
         {
           "id": "hat_do",
-          "text": "À toi : sur le pad « Charley », les cases en pointillé : des croches, qui tiennent le tempo.",
+          "text": "À toi : sur le pad « Charley », touche les cases en pointillé : des croches, qui tiennent le tempo.",
+          "textPro": "À toi : sur le pad « Charley », les cases en pointillé : des croches, qui tiennent le tempo.",
           "why": "Pas de rafales de charleys en grime : c'est une habitude de la drill, pas d'ici.",
           "check": "lane:hat",
           "spot": "rhythm.pattern",

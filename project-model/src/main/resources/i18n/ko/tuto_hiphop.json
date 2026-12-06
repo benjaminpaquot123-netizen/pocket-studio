@@ -21,7 +21,7 @@
   "À toi : sur le pad « Charley ouvert », la case en pointillé tout à la fin de la mesure 2 : il relance la boucle.": "직접 해 보세요: “오픈 하이햇” 패드에서 2마디 맨 끝의 점선 칸: 루프를 다시 밀어 줘요.",
   "À toi : sur le pad « Shaker », les 8 cases en pointillé, entre les temps : un shaker discret qui n'arrivera qu'au Refrain.": "직접 해 보세요: “셰이커” 패드에서 박 사이의 점선 칸 8개: 후렴에서만 나오는 은은한 셰이커예요.",
   "Pas de 808 ici : une basse courte et ronde, comme une contrebasse, qui tape avec le kick.": "여기엔 808이 없어요. 콘트라베이스처럼 짧고 둥근 베이스가 킥과 함께 쳐요.",
-  "À toi : touche « Copier sur les mesures suivantes » : les mesures 2 et 3 s'écrivent. Touche ensuite les 3 notes de la mesure 4, puis « Copier » encore.": "직접 해 보세요: “다음 마디에 복사”를 탭하세요. 2마디와 3마디가 써져요. 그다음 4마디의 노트 3개를 탭하고 다시 “복사”.",
+  "À toi : touche « Copier sur les mesures suivantes » : les mesures 2 et 3 s'écrivent. Touche ensuite la note de la mesure 4, puis « Copier » encore.": "직접 해 보세요: “다음 마디에 복사”를 탭하세요. 2마디와 3마디가 써져요. 그다음 4마디의 노트를 탭하고 다시 “복사”.",
   "À toi : crée la piste Basse. Mesure 1 : Ré2 sur les kicks, notes courtes. « Copier » : la mesure 2 descend sur Si♭ (l'accord VI), la 3 revient sur Ré. Mesure 4 : Si♭, puis Do qui remonte vers le Ré. « Copier ».": "직접 해 보세요: 베이스 트랙을 만드세요. 1마디: 킥 위에 D3, 짧은 노트. “복사”: 2마디는 B♭(VI 코드)으로 내려가고, 3마디는 D로 돌아와요. 4마디: B♭, 그다음 D 쪽으로 올라가는 C. “복사”.",
   "Sans basse, ta boucle n'a pas de fond.": "베이스가 없으면 루프에 바닥이 없어요.",
   "La boucle": "루프",
@@ -420,5 +420,15 @@
   "À toi : crée le Couplet à partir du Refrain : sans le Supersaw, avec des charleys plus simples.": "직접 해 보세요: 후렴에서 벌스를 만드세요. 슈퍼소우 없이, 더 단순한 하이햇으로.",
   "À toi : dans Mix, sur la piste « Mélodie », monte « Envoi écho » : le Supersaw rebondit.": "직접 해 보세요: 믹스에서 “멜로디” 트랙의 “에코 센드”를 올리세요. 슈퍼소우가 튕겨요.",
   "Avant de commencer : les sons de batterie sont déjà réglés pour ce style. Tout est prêt : tu n'as rien à régler.": "시작하기 전에: 드럼 소리는 이 스타일에 맞게 이미 맞춰져 있어요. 다 준비됐어요. 설정할 건 없어요.",
-  "Déjà prêt pour toi : des sons de batterie réglés pour ce style. Chaque piste que tu créeras arrivera avec son son conseillé.": "이미 준비됐어요: 이 스타일에 맞춘 드럼 소리. 새로 만드는 트랙은 모두 추천 사운드로 들어와요."
+  "Déjà prêt pour toi : des sons de batterie réglés pour ce style. Chaque piste que tu créeras arrivera avec son son conseillé.": "이미 준비됐어요: 이 스타일에 맞춘 드럼 소리. 새로 만드는 트랙은 모두 추천 사운드로 들어와요.",
+  "À toi : un peu de swing, 16 % sur le curseur « Swing » : les doubles croches d'entre les temps arrivent un poil en retard, les charleys sautillent. Glisse le curseur « Swing ».": "직접 해 보세요: 스윙을 조금, “스윙” 슬라이더에서 16 % swing. 박 사이의 16분음표가 아주 살짝 늦게 오고, 하이햇이 통통 튀어요. “스윙” 슬라이더를 밀어 보세요.",
+  "À toi : sur le pad « Clap », les 2 cases en pointillé : le 2e et le 4e temps. Touche ces cases.": "직접 해 보세요: “클랩” 패드의 점선 칸 2개: 2박과 4박. 이 칸들을 탭하세요.",
+  "À toi : sur le pad « Caisse », la case en pointillé : pile sous le 2e clap. Touche cette case.": "직접 해 보세요: “스네어” 패드의 점선 칸: 두 번째 클랩 바로 아래. 이 칸을 탭하세요.",
+  "À toi : sur le pad « Charley ouvert », la case en pointillé à la fin de chaque mesure. Touche cette case.": "직접 해 보세요: “오픈 하이햇” 패드에서 마디마다 끝의 점선 칸. 이 칸을 탭하세요.",
+  "À toi : sur le pad « Shaker », les 8 cases en pointillé, entre les temps : un shaker discret qui n'arrivera qu'au Refrain. Touche ces cases.": "직접 해 보세요: “셰이커” 패드에서 박 사이의 점선 칸 8개: 후렴에서만 나오는 은은한 셰이커예요. 이 칸들을 탭하세요.",
+  "À toi : sur le pad « Clap », les cases en pointillé : le 2e et le 4e temps. Touche ces cases.": "직접 해 보세요: “클랩” 패드의 점선 칸: 2박과 4박. 이 칸들을 탭하세요.",
+  "À toi : sur le pad « Charley », touche les cases en pointillé : des croches, qui tiennent le tempo.": "직접 해 보세요: “하이햇” 패드의 점선 칸을 탭하세요: 템포를 지키는 8분음표.",
+  "À toi : sur le pad « Charley », les 8 cases en pointillé, entre les temps. Touche ces cases.": "직접 해 보세요: “하이햇” 패드에서 박 사이의 점선 칸 8개. 이 칸들을 탭하세요.",
+  "À toi : sur le pad « Rim », touche les cases en pointillé : de petits « toc » entre les kicks.": "직접 해 보세요: “림” 패드의 점선 칸을 탭하세요: 킥 사이의 작은 “똑”.",
+  "À toi : sur le pad « Charley ouvert », touche les 4 cases en pointillé : il répondra aux kicks au Refrain.": "직접 해 보세요: “오픈 하이햇” 패드의 점선 칸 4개를 탭하세요: 후렴에서 킥에 대답할 거예요."
 }

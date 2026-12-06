@@ -21,7 +21,7 @@
   "À toi : sur le pad « Charley ouvert », la case en pointillé tout à la fin de la mesure 2 : il relance la boucle.": "तुम्हारी बारी: “Open hi-hat” पैड पर बार 2 के बिल्कुल आख़िर का डॉटेड खाना: ये लूप को फिर से धक्का देता है।",
   "À toi : sur le pad « Shaker », les 8 cases en pointillé, entre les temps : un shaker discret qui n'arrivera qu'au Refrain.": "तुम्हारी बारी: “Shaker” पैड पर बीट्स के बीच 8 डॉटेड खाने: एक हल्का shaker जो सिर्फ़ मुखड़ा में आएगा।",
   "Pas de 808 ici : une basse courte et ronde, comme une contrebasse, qui tape avec le kick.": "यहाँ कोई 808 नहीं: एक छोटा, गोल बेस, double bass जैसा, जो kick के साथ पड़ता है।",
-  "À toi : touche « Copier sur les mesures suivantes » : les mesures 2 et 3 s'écrivent. Touche ensuite les 3 notes de la mesure 4, puis « Copier » encore.": "तुम्हारी बारी: “अगले बार पर कॉपी करो” दबाओ: बार 2 और 3 लिख जाते हैं। फिर बार 4 के 3 नोट्स दबाओ, फिर से “कॉपी”।",
+  "À toi : touche « Copier sur les mesures suivantes » : les mesures 2 et 3 s'écrivent. Touche ensuite la note de la mesure 4, puis « Copier » encore.": "तुम्हारी बारी: “अगले बार पर कॉपी करो” दबाओ: बार 2 और 3 लिख जाते हैं। फिर बार 4 का नोट दबाओ, फिर से “कॉपी”।",
   "À toi : crée la piste Basse. Mesure 1 : Ré2 sur les kicks, notes courtes. « Copier » : la mesure 2 descend sur Si♭ (l'accord VI), la 3 revient sur Ré. Mesure 4 : Si♭, puis Do qui remonte vers le Ré. « Copier ».": "तुम्हारी बारी: बेस ट्रैक बनाओ। बार 1: kicks पर D3, छोटे नोट्स। “कॉपी”: बार 2 B♭ (कॉर्ड VI) पर उतरता है, 3 वापस D पर। बार 4: B♭, फिर C जो D की ओर चढ़ता है। “कॉपी”।",
   "Sans basse, ta boucle n'a pas de fond.": "बेस के बिना तुम्हारे लूप की कोई ज़मीन नहीं।",
   "La boucle": "लूप",
@@ -420,5 +420,15 @@
   "À toi : crée le Couplet à partir du Refrain : sans le Supersaw, avec des charleys plus simples.": "तुम्हारी बारी: मुखड़ा से अंतरा बनाओ: बिना Supersaw के, ज़्यादा सिंपल hi-hats के साथ।",
   "À toi : dans Mix, sur la piste « Mélodie », monte « Envoi écho » : le Supersaw rebondit.": "तुम्हारी बारी: मिक्स में “मेलोडी” ट्रैक पर “Echo सेंड” बढ़ाओ: Supersaw उछलता है।",
   "Avant de commencer : les sons de batterie sont déjà réglés pour ce style. Tout est prêt : tu n'as rien à régler.": "शुरू करने से पहले: ड्रम के साउंड इस स्टाइल के लिए पहले से सेट हैं। सब तैयार है: तुम्हें कुछ सेट नहीं करना।",
-  "Déjà prêt pour toi : des sons de batterie réglés pour ce style. Chaque piste que tu créeras arrivera avec son son conseillé.": "तुम्हारे लिए पहले से तैयार: इस स्टाइल के लिए सेट किए ड्रम साउंड। तुम जो भी ट्रैक बनाओगे वो अपने सुझाए साउंड के साथ आएगा।"
+  "Déjà prêt pour toi : des sons de batterie réglés pour ce style. Chaque piste que tu créeras arrivera avec son son conseillé.": "तुम्हारे लिए पहले से तैयार: इस स्टाइल के लिए सेट किए ड्रम साउंड। तुम जो भी ट्रैक बनाओगे वो अपने सुझाए साउंड के साथ आएगा।",
+  "À toi : un peu de swing, 16 % sur le curseur « Swing » : les doubles croches d'entre les temps arrivent un poil en retard, les charleys sautillent. Glisse le curseur « Swing ».": "तुम्हारी बारी: थोड़ा swing, “Swing” स्लाइडर पर 16 % swing: बीट्स के बीच के सोलहवें नोट्स ज़रा-सा देर से आते हैं, hi-hats फुदकते हैं। “Swing” स्लाइडर खिसकाओ।",
+  "À toi : sur le pad « Clap », les 2 cases en pointillé : le 2e et le 4e temps. Touche ces cases.": "तुम्हारी बारी: “Clap” पैड पर 2 डॉटेड खाने: दूसरी और चौथी बीट। ये खाने दबाओ।",
+  "À toi : sur le pad « Caisse », la case en pointillé : pile sous le 2e clap. Touche cette case.": "तुम्हारी बारी: “Snare” पैड पर डॉटेड खाना: ठीक दूसरे clap के नीचे। यह खाना दबाओ।",
+  "À toi : sur le pad « Charley ouvert », la case en pointillé à la fin de chaque mesure. Touche cette case.": "तुम्हारी बारी: “Open hi-hat” पैड पर हर बार के आख़िर का डॉटेड खाना। यह खाना दबाओ।",
+  "À toi : sur le pad « Shaker », les 8 cases en pointillé, entre les temps : un shaker discret qui n'arrivera qu'au Refrain. Touche ces cases.": "तुम्हारी बारी: “Shaker” पैड पर बीट्स के बीच 8 डॉटेड खाने: एक हल्का shaker जो सिर्फ़ मुखड़ा में आएगा। ये खाने दबाओ।",
+  "À toi : sur le pad « Clap », les cases en pointillé : le 2e et le 4e temps. Touche ces cases.": "तुम्हारी बारी: “Clap” पैड पर डॉटेड खाने: दूसरी और चौथी बीट। ये खाने दबाओ।",
+  "À toi : sur le pad « Charley », touche les cases en pointillé : des croches, qui tiennent le tempo.": "तुम्हारी बारी: “Hi-hat” पैड पर डॉटेड खाने दबाओ: आठवें नोट्स, जो टेम्पो थामते हैं।",
+  "À toi : sur le pad « Charley », les 8 cases en pointillé, entre les temps. Touche ces cases.": "तुम्हारी बारी: “Hi-hat” पैड पर बीट्स के बीच 8 डॉटेड खाने। ये खाने दबाओ।",
+  "À toi : sur le pad « Rim », touche les cases en pointillé : de petits « toc » entre les kicks.": "तुम्हारी बारी: “Rim” पैड पर डॉटेड खाने दबाओ: kicks के बीच छोटे “टॉक”।",
+  "À toi : sur le pad « Charley ouvert », touche les 4 cases en pointillé : il répondra aux kicks au Refrain.": "तुम्हारी बारी: “Open hi-hat” पैड पर 4 डॉटेड खाने दबाओ: मुखड़े में kicks का जवाब।"
 }

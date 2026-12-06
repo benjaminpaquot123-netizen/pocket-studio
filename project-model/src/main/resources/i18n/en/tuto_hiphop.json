@@ -21,7 +21,7 @@
   "À toi : sur le pad « Charley ouvert », la case en pointillé tout à la fin de la mesure 2 : il relance la boucle.": "Your turn: on the “Open hi-hat” pad, the dotted cell at the very end of bar 2: it relaunches the loop.",
   "À toi : sur le pad « Shaker », les 8 cases en pointillé, entre les temps : un shaker discret qui n'arrivera qu'au Refrain.": "Your turn: on the “Shaker” pad, the 8 dotted cells, between the beats: a discreet shaker that will only come in at the Chorus.",
   "Pas de 808 ici : une basse courte et ronde, comme une contrebasse, qui tape avec le kick.": "No 808 here: a short, round bass, like a double bass, hitting with the kick.",
-  "À toi : touche « Copier sur les mesures suivantes » : les mesures 2 et 3 s'écrivent. Touche ensuite les 3 notes de la mesure 4, puis « Copier » encore.": "Your turn: tap “Copy to the next bars”: bars 2 and 3 are written. Then tap the 3 notes of bar 4, then “Copy” again.",
+  "À toi : touche « Copier sur les mesures suivantes » : les mesures 2 et 3 s'écrivent. Touche ensuite la note de la mesure 4, puis « Copier » encore.": "Your turn: tap “Copy to the next bars”: bars 2 and 3 are written. Then tap the note of bar 4, then “Copy” again.",
   "À toi : crée la piste Basse. Mesure 1 : Ré2 sur les kicks, notes courtes. « Copier » : la mesure 2 descend sur Si♭ (l'accord VI), la 3 revient sur Ré. Mesure 4 : Si♭, puis Do qui remonte vers le Ré. « Copier ».": "Your turn: create the Bass track. Bar 1: D3 on the kicks, short notes. “Copy”: bar 2 goes down to B♭ (chord VI), bar 3 comes back to D. Bar 4: B♭, then C climbing back to D. “Copy”.",
   "Sans basse, ta boucle n'a pas de fond.": "Without a bass, your loop has no foundation.",
   "La boucle": "The loop",
@@ -420,5 +420,15 @@
   "À toi : crée le Couplet à partir du Refrain : sans le Supersaw, avec des charleys plus simples.": "Your turn: create the Verse from the Chorus: without the Supersaw, with simpler hi-hats.",
   "À toi : dans Mix, sur la piste « Mélodie », monte « Envoi écho » : le Supersaw rebondit.": "Your turn: in Mix, on the “Melody” track, raise “Echo send”: the Supersaw bounces.",
   "Avant de commencer : les sons de batterie sont déjà réglés pour ce style. Tout est prêt : tu n'as rien à régler.": "Before you start: the drum sounds are already set for this style. Everything is ready: you have nothing to set.",
-  "Déjà prêt pour toi : des sons de batterie réglés pour ce style. Chaque piste que tu créeras arrivera avec son son conseillé.": "Already set for you: drum sounds tuned for this style. Every track you create will come with its suggested sound."
+  "Déjà prêt pour toi : des sons de batterie réglés pour ce style. Chaque piste que tu créeras arrivera avec son son conseillé.": "Already set for you: drum sounds tuned for this style. Every track you create will come with its suggested sound.",
+  "À toi : un peu de swing, 16 % sur le curseur « Swing » : les doubles croches d'entre les temps arrivent un poil en retard, les charleys sautillent. Glisse le curseur « Swing ».": "Your turn: a little swing, 16 % set on the “Swing” slider: the sixteenths between the beats arrive a hair late, the hi-hats skip. Slide the “Swing” slider.",
+  "À toi : sur le pad « Clap », les 2 cases en pointillé : le 2e et le 4e temps. Touche ces cases.": "Your turn: on the “Clap” pad, the 2 dotted cells: beats 2 and 4. Tap these cells.",
+  "À toi : sur le pad « Caisse », la case en pointillé : pile sous le 2e clap. Touche cette case.": "Your turn: on the “Snare” pad, the dotted cell: right under the 2nd clap. Tap this cell.",
+  "À toi : sur le pad « Charley ouvert », la case en pointillé à la fin de chaque mesure. Touche cette case.": "Your turn: on the “Open hi-hat” pad, the dotted cell at the end of each bar. Tap this cell.",
+  "À toi : sur le pad « Shaker », les 8 cases en pointillé, entre les temps : un shaker discret qui n'arrivera qu'au Refrain. Touche ces cases.": "Your turn: on the “Shaker” pad, the 8 dotted cells, between the beats: a discreet shaker that will only come in at the Chorus. Tap these cells.",
+  "À toi : sur le pad « Clap », les cases en pointillé : le 2e et le 4e temps. Touche ces cases.": "Your turn: on the “Clap” pad, the dotted cells: beats 2 and 4. Tap these cells.",
+  "À toi : sur le pad « Charley », touche les cases en pointillé : des croches, qui tiennent le tempo.": "Your turn: on the “Hi-hat” pad, tap the dotted cells: eighths, keeping time.",
+  "À toi : sur le pad « Charley », les 8 cases en pointillé, entre les temps. Touche ces cases.": "Your turn: on the “Hi-hat” pad, the 8 dotted cells, between the beats. Tap these cells.",
+  "À toi : sur le pad « Rim », touche les cases en pointillé : de petits « toc » entre les kicks.": "Your turn: on the “Rim” pad, tap the dotted cells: little “tocks” between the kicks.",
+  "À toi : sur le pad « Charley ouvert », touche les 4 cases en pointillé : il répondra aux kicks au Refrain.": "Your turn: on the “Open hi-hat” pad, tap the 4 dotted cells: it will answer the kicks in the Chorus."
 }

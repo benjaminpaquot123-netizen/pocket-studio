@@ -145,7 +145,8 @@
         {
           "id": "swing",
           "levels": "p",
-          "text": "À toi : un peu de swing, 16 % sur le curseur « Swing » : les doubles croches d'entre les temps arrivent un poil en retard, les charleys sautillent.",
+          "text": "À toi : un peu de swing, 16 % sur le curseur « Swing » : les doubles croches d'entre les temps arrivent un poil en retard, les charleys sautillent. Glisse le curseur « Swing ».",
+          "textPro": "À toi : un peu de swing, 16 % sur le curseur « Swing » : les doubles croches d'entre les temps arrivent un poil en retard, les charleys sautillent.",
           "why": "Les producteurs drill swinguent les charleys de 8 à 15 % : le sautillement sans perdre la raideur.",
           "check": "swing",
           "spot": "rhythm.swing",

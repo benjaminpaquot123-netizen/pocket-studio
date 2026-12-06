@@ -21,7 +21,7 @@
   "À toi : sur le pad « Charley ouvert », la case en pointillé tout à la fin de la mesure 2 : il relance la boucle.": "Nu jij: op de pad ‘Open hi-hat’ het gestippelde vakje helemaal aan het eind van maat 2: hij geeft de loop een zet.",
   "À toi : sur le pad « Shaker », les 8 cases en pointillé, entre les temps : un shaker discret qui n'arrivera qu'au Refrain.": "Nu jij: op de pad ‘Shaker’ de 8 gestippelde vakjes, tussen de tellen: een bescheiden shaker die pas in het Refrein komt.",
   "Pas de 808 ici : une basse courte et ronde, comme une contrebasse, qui tape avec le kick.": "Geen 808 hier: een korte, ronde bas, als een contrabas, die met de kick meeslaat.",
-  "À toi : touche « Copier sur les mesures suivantes » : les mesures 2 et 3 s'écrivent. Touche ensuite les 3 notes de la mesure 4, puis « Copier » encore.": "Nu jij: tik op ‘Kopiëren naar de volgende maten’: maat 2 en 3 worden geschreven. Tik daarna op de 3 noten van maat 4, en nog eens ‘Kopiëren’.",
+  "À toi : touche « Copier sur les mesures suivantes » : les mesures 2 et 3 s'écrivent. Touche ensuite la note de la mesure 4, puis « Copier » encore.": "Nu jij: tik op ‘Kopiëren naar de volgende maten’: maat 2 en 3 worden geschreven. Tik daarna op de noot van maat 4, en nog eens ‘Kopiëren’.",
   "À toi : crée la piste Basse. Mesure 1 : Ré2 sur les kicks, notes courtes. « Copier » : la mesure 2 descend sur Si♭ (l'accord VI), la 3 revient sur Ré. Mesure 4 : Si♭, puis Do qui remonte vers le Ré. « Copier ».": "Nu jij: maak het spoor Bas. Maat 1: D3 op de kicks, korte noten. ‘Kopiëren’: maat 2 zakt naar B♭ (het VI-akkoord), maat 3 komt terug op D. Maat 4: B♭, dan C die terugklimt naar D. ‘Kopiëren’.",
   "Sans basse, ta boucle n'a pas de fond.": "Zonder bas heeft je loop geen bodem.",
   "La boucle": "De loop",
@@ -420,5 +420,15 @@
   "À toi : crée le Couplet à partir du Refrain : sans le Supersaw, avec des charleys plus simples.": "Nu jij: maak het Couplet vanuit het Refrein: zonder de Supersaw, met eenvoudiger hi-hats.",
   "À toi : dans Mix, sur la piste « Mélodie », monte « Envoi écho » : le Supersaw rebondit.": "Nu jij: zet in Mix op het spoor ‘Melodie’ de ‘Echo-send’ hoger: de Supersaw stuitert.",
   "Avant de commencer : les sons de batterie sont déjà réglés pour ce style. Tout est prêt : tu n'as rien à régler.": "Voor je begint: de drumklanken staan al goed voor deze stijl. Alles is klaar: je hoeft niets in te stellen.",
-  "Déjà prêt pour toi : des sons de batterie réglés pour ce style. Chaque piste que tu créeras arrivera avec son son conseillé.": "Al klaar voor je: drumklanken afgestemd op deze stijl. Elk spoor dat je maakt, komt met zijn aanbevolen klank."
+  "Déjà prêt pour toi : des sons de batterie réglés pour ce style. Chaque piste que tu créeras arrivera avec son son conseillé.": "Al klaar voor je: drumklanken afgestemd op deze stijl. Elk spoor dat je maakt, komt met zijn aanbevolen klank.",
+  "À toi : un peu de swing, 16 % sur le curseur « Swing » : les doubles croches d'entre les temps arrivent un poil en retard, les charleys sautillent. Glisse le curseur « Swing ».": "Nu jij: een beetje swing; 16 % stel je in op de schuif ‘Swing’: de zestienden tussen de tellen komen een haartje te laat, de hi-hats huppelen. Schuif de schuif ‘Swing’.",
+  "À toi : sur le pad « Clap », les 2 cases en pointillé : le 2e et le 4e temps. Touche ces cases.": "Nu jij: op de pad ‘Clap’ de 2 gestippelde vakjes: de 2e en de 4e tel. Tik deze vakjes aan.",
+  "À toi : sur le pad « Caisse », la case en pointillé : pile sous le 2e clap. Touche cette case.": "Nu jij: op de pad ‘Snare’ het gestippelde vakje: precies onder de 2e clap. Tik dit vakje aan.",
+  "À toi : sur le pad « Charley ouvert », la case en pointillé à la fin de chaque mesure. Touche cette case.": "Nu jij: op de pad ‘Open hi-hat’ het gestippelde vakje aan het eind van elke maat. Tik dit vakje aan.",
+  "À toi : sur le pad « Shaker », les 8 cases en pointillé, entre les temps : un shaker discret qui n'arrivera qu'au Refrain. Touche ces cases.": "Nu jij: op de pad ‘Shaker’ de 8 gestippelde vakjes, tussen de tellen: een bescheiden shaker die pas in het Refrein komt. Tik deze vakjes aan.",
+  "À toi : sur le pad « Clap », les cases en pointillé : le 2e et le 4e temps. Touche ces cases.": "Nu jij: op de pad ‘Clap’ de gestippelde vakjes: de 2e en de 4e tel. Tik deze vakjes aan.",
+  "À toi : sur le pad « Charley », touche les cases en pointillé : des croches, qui tiennent le tempo.": "Nu jij: tik op de pad ‘Hi-hat’ de gestippelde vakjes aan: achtsten, die het tempo vasthouden.",
+  "À toi : sur le pad « Charley », les 8 cases en pointillé, entre les temps. Touche ces cases.": "Nu jij: op de pad ‘Hi-hat’ de 8 gestippelde vakjes, tussen de tellen. Tik deze vakjes aan.",
+  "À toi : sur le pad « Rim », touche les cases en pointillé : de petits « toc » entre les kicks.": "Nu jij: tik op de pad ‘Rim’ de gestippelde vakjes aan: kleine ‘tok’-jes tussen de kicks.",
+  "À toi : sur le pad « Charley ouvert », touche les 4 cases en pointillé : il répondra aux kicks au Refrain.": "Nu jij: tik op de pad ‘Open hi-hat’ de 4 gestippelde vakjes aan: hij antwoordt de kicks in het Refrein."
 }

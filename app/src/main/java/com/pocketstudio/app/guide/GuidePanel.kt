@@ -293,8 +293,11 @@ fun GuidePanel(
         val bar = others.firstOrNull()?.height ?: 0
         val room = if (constraints.hasBoundedHeight) constraints.maxHeight - fixed else Int.MAX_VALUE
         val wanted = if (height != null) height.roundToPx() - bar else room
-        val scrollHeight = wanted.coerceAtMost(room).coerceAtLeast(0)
-        val box = measurables.first { it.layoutId == SCROLL_ID }.measure(loose.copy(minHeight = scrollHeight, maxHeight = scrollHeight))
+        val scroll = measurables.first { it.layoutId == SCROLL_ID }
+        // Unbounded and no height asked (never so today): the scroll part takes its own height rather than an infinite one.
+        val scrollHeight = if (wanted == Int.MAX_VALUE) scroll.maxIntrinsicHeight(constraints.maxWidth)
+        else wanted.coerceAtMost(room).coerceAtLeast(0)
+        val box = scroll.measure(loose.copy(minHeight = scrollHeight, maxHeight = scrollHeight))
         val width = constraints.maxWidth
         layout(width, (fixed + scrollHeight).coerceIn(constraints.minHeight, constraints.maxHeight)) {
             var y = 0

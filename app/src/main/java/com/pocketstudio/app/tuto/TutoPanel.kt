@@ -1046,7 +1046,6 @@ fun TutoPanel(
                     // Only when the title still fits whole beside it (French at 200 %: « Les transitions : les passages entre
                     // les parties » was cut by the counter): the title first.
                     androidx.compose.foundation.layout.BoxWithConstraints {
-                        val titleLines = if (headShed >= 2) 2 else 3
                         val count = "${ui.chapter + 1}/${ui.chapters.size}"
                         val measurer = androidx.compose.ui.text.rememberTextMeasurer()
                         val density = androidx.compose.ui.platform.LocalDensity.current
@@ -1054,6 +1053,15 @@ fun TutoPanel(
                         val countStyle = MaterialTheme.typography.bodySmall
                         val title = tutoText(chapter.title)
                         val width = constraints.maxWidth
+                        // L29-TUTO-3, TUTOB-29 (320 dp at 130 %: « Les transitions : les passages entre les parties » ended
+                        // « … »): the head sheds its third line only when the title still fits whole on two.
+                        val titleLines = if (headShed >= 2 && remember(title, width, density) {
+                                !measurer.measure(
+                                    title, titleStyle.copy(fontWeight = FontWeight.Bold), maxLines = 2,
+                                    constraints = androidx.compose.ui.unit.Constraints(maxWidth = width),
+                                ).hasVisualOverflow
+                            }
+                        ) 2 else 3
                         val withCount = headShed >= 1 && !end && remember(title, count, width, density, titleLines) {
                             countFits(measurer, density, title, titleStyle, count, countStyle, width, titleLines)
                         }

@@ -203,6 +203,24 @@ object TutoHints {
     var strip by mutableStateOf<Int?>(null)
     /** A send step's halves (« Accords ✓ · Caisse : à régler ici »), over its dashed send. */
     var sendNote by mutableStateOf<String?>(null)
+    /**
+     * Lot L28-TUTO-1, DIALOG-04: a send step's bus and strips (channel, name, sent), as [TutoController.sendNote] last
+     * read them; any effects box the user opens on one of them dots its send and has its own note ([sendNoteFor]).
+     */
+    var sendParts by mutableStateOf<Pair<Int, List<Triple<Int, String, Boolean>>>?>(null)
+
+    /** The bus a send step asks of strip [ch]'s box, null when the step does not name [ch]. */
+    fun sendBusFor(ch: Int): Int? = sendParts?.takeIf { (_, s) -> active && s.any { it.first == ch } }?.first
+
+    /** A send step's halves as strip [ch]'s box shows them: « here » is always [ch]; null for a one-strip step. */
+    fun sendNoteFor(ch: Int): String? =
+        sendParts?.second?.takeIf { s -> active && s.size > 1 && s.any { it.first == ch } }?.joinToString(" · ") { (c, name, done) ->
+            when {
+                done -> "$name ✓"
+                c == ch -> tr("%s : à régler ici", name)
+                else -> tr("%s : ensuite", name)
+            }
+        }
     /** The tutorial runs (its panel has the bottom of the screen). */
     var active by mutableStateOf(false)
     /** Goes up each time a step is ticked (a hit's menu closes). */
@@ -287,7 +305,7 @@ object TutoHints {
     @androidx.annotation.VisibleForTesting
     fun reset() {
         swing = null; cells = null; longPress = emptySet(); notes = null; acid = null; fading = null; send = null; focus = 0; focusSeen = 0; focusTouched = -1; demo = false
-        erase = null; knobs = emptySet(); strip = null; sendNote = null; active = false; ticked = 0; banner = null; gridInSight = false; soundButtonInSight = false; rollInSight = false
+        erase = null; knobs = emptySet(); strip = null; sendNote = null; sendParts = null; active = false; ticked = 0; banner = null; gridInSight = false; soundButtonInSight = false; rollInSight = false
         step = null; copy = null; page = null; copyOnGrid = false; copyInSight = 0; panelTop = Float.MAX_VALUE; refocusAfterFold = false; refocusFrom = Float.NaN; masterEffects = false; masterAsks.clear()
     }
 }

@@ -505,6 +505,7 @@ class TutoController(
      * was done): « Accords ✓ · Caisse : à régler ici », null when the step names one strip only.
      */
     fun sendNote(p: Project = project.value): String? {
+        TutoHints.sendParts = sendParts(p)
         val u = _ui.value ?: return null
         val c = u.current.check
         if (!c.startsWith("send:")) return null
@@ -521,6 +522,14 @@ class TutoController(
                 else -> com.pocketstudio.model.i18n.tr("%s : ensuite", name)
             }
         }
+    }
+
+    /** A send step's bus and every strip it names (channel, name, sent), null for any other step (DIALOG-04). */
+    private fun sendParts(p: Project): Pair<Int, List<Triple<Int, String, Boolean>>>? {
+        val step = _ui.value?.current ?: return null
+        if (!step.check.startsWith("send:")) return null
+        val bus = step.check.substringAfter(':').toIntOrNull() ?: return null
+        return bus to TutoChecks.sendChannels(p, bus, step).map { ch -> Triple(ch, stripName(p, ch), sends(p, ch, bus)) }
     }
 
     /**

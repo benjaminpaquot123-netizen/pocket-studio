@@ -312,7 +312,7 @@
           "text": "À toi : crée l'Intro à partir du Groove : le kick, les charleys, le « toc » et les « Accords ».",
           "check": "part:Intro:less+nobass",
           "spot": "song.parts",
-          "keep": "kick,hat,open_hat,perc,pad",
+          "keep": "kick,snare,hat,open_hat,perc,ride,pad",
           "listen": "vs:Drop:Intro"
         },
         {
@@ -355,7 +355,7 @@
           "text": "À toi : crée la Fin : la batterie et les « Accords », sans basse ni cloche.",
           "check": "part:Fin:less",
           "spot": "song.parts",
-          "keep": "kick,hat,open_hat,perc,pad",
+          "keep": "kick,snare,hat,open_hat,perc,ride,pad",
           "listen": "vs:Drop:Intro"
         }
       ]
@@ -471,7 +471,7 @@
         },
         {
           "id": "buses",
-          "text": "Repères : la basse seule au centre, le kick devant, les cordes larges juste derrière, la cloche plus bas encore. Compare au morceau d'exemple.",
+          "text": "Repères : la basse seule au centre, le kick devant, les « Accords » larges juste derrière, la « Mélodie » plus bas encore. Compare au morceau d'exemple.",
           "levels": "p",
           "listen": "song"
         }

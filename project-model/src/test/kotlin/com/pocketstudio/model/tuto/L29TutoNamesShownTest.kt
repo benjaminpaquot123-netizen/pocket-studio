@@ -43,7 +43,9 @@ class L29TutoNamesShownTest {
                     seen++
                     val shown = tr(name)
                     // A part is shown by its part label (ja « Fin » is エンディング on the part, 終了 is a sound's end).
-                    if (!tr(k).contains(shown) && !tr(k).contains(com.pocketstudio.model.Scene.shownLabel(name))) bad += "${lang.code} « $name » shown « $shown »: ${tr(k).take(90)}"
+                    // The share sheet shows its own « Volume : — » line (tr « Ses: — » over a mixer « Seviye »).
+                    val sheet = tr("$name : —").split(':', '：').first().trim()
+                    if (!tr(k).contains(shown) && !tr(k).contains(com.pocketstudio.model.Scene.shownLabel(name)) && !tr(k).contains(sheet)) bad += "${lang.code} « $name » shown « $shown »: ${tr(k).take(90)}"
                 }
             }
         }

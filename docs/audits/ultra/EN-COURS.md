@@ -116,11 +116,11 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-06 · paquet 9 : CI 1047 rouge (Unit tests (shard 2/6), Build, unit tests, screenshots) ; juge 166 (avant 166) ; captures 5 périmées
-  - tête : dc2a28f2 · paquet suivant : fermé tant que ce n'est pas vert
-  - CI 1047 : Unit tests (shard 2/6) : rouge
-  - CI 1047 : Build, unit tests, screenshots : rouge
-  - CI 1047 : Publish APK : sauté
+- 2026-12-06 · paquet 9 : CI 1048 rouge (Unit tests (shard 1/6), Build, unit tests, screenshots) ; juge 166 (avant 166) ; captures 5 périmées
+  - tête : 51d387b9 · paquet suivant : fermé tant que ce n'est pas vert
+  - CI 1048 : Unit tests (shard 1/6) : rouge
+  - CI 1048 : Build, unit tests, screenshots : rouge
+  - CI 1048 : Publish APK : sauté
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
   - captures 5 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
@@ -243,3 +243,4 @@
 - 2026-12-05 15 h 5x : CI 1032 verte au rejeu (c0dd5be1) : paquet-v20 ENTRÉ (« Merge team paquet-v20 (FABLE-PADS-V20) »). 2 captures périmées déjà présentes dans les CI vertes d'avant (hors lot). Suivant : eq/paquet-v21 (ROBOT-V21).
 - 2026-12-05 12 h 3x : paquet padlive CI 1030 verte : entré dans ccr (MENUS-V19 + FIX-PADLIVE). FIX-PADLIVE archivé (8,00 $).
 - 2026-12-06 10 h 0x : L29-TUTO-1 fini c9f6142a (SONS-78, TUTOA-32/34/35/37, SWING-TEXTES, CI-L04 tentés ; puce Acid AppSpaces laissée), archivé, coût 15,60 $. Paquet l05 (eq/paquet-l05 51d387b90 = ccr + paquet-l04 + l29-tuto-1) en CI ; l04 n'entre pas seul. Ouvert : L29-TUTO-2 (eq/l29-tuto-2 depuis l05 : TUTOA-50, 51, 54, 60, 61, 65).
+- 2026-12-06 10 h 3x : CI 1048 (paquet l05) rouge : TutoLot4Test#aStepDoneKeepsItsWordsAboveItsButtons (tuto_next_big introuvable) et TutoReadabilityBudgetTest (Pro 3578 > cliquet 3577), cassés par L29-TUTO-1. Confié à L29-TUTO-2 (défaut 7 CI-L05). l05 n'entre pas ; paquet l06 = l05 + l29-tuto-2.

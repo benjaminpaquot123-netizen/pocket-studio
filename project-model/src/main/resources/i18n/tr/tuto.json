@@ -170,6 +170,18 @@
   "Il reste à adoucir des coups : appui long sur le coup, puis « Doux ».": "Bazı vuruşların hâlâ yumuşaması gerekiyor: vuruşa uzun bas, sonra “Yumuşak”.",
   "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "Bazı notaların hâlâ yumuşaması gerekiyor: ızgaranın altındaki “Güç” şeridinde her yumuşak notanın altında aşağı kaydır.",
   "Il reste à adoucir les coups des cases %s : appui long sur chacun, puis « Doux ».": "Bazı vuruşların hâlâ yumuşaması gerekiyor, %s kutularında: her birine uzun bas, sonra “Yumuşak”.",
+  "Il reste des roulements ou des triolets à poser.": "Hâlâ yerleştirilecek roll veya triole var.",
+  "Roulement à poser, %s : appui long sur la case, puis « Roulement ».": "Roll koy, %s: kutuya uzun bas, sonra “Roll”.",
+  "Triolet à poser, %s : appui long sur la case, puis « Triolet » › « 3 sur 2 cases ».": "Triole koy, %s: kutuya uzun bas, sonra “Triole” › “2 hücreye 3”.",
+  "cases %s": "kutular %s",
+  "mesure %1$d, cases %2$s": "ölçü %1$d, kutular %2$s",
+  "Tuto %1$s (%2$s) en cours dans le morceau « %3$s ».": "%1$s eğitimi (%2$s) “%3$s” parçasında sürüyor.",
+  "Un autre style ou un autre niveau part dans un nouveau morceau : celui-là t'attend dans ta liste de morceaux.": "Başka bir stil ya da seviye yeni bir parçada başlar: o eğitim seni parça listende bekliyor.",
+  "tuto en cours": "eğitim sürüyor",
+  "−14, −8 : plus le chiffre est près de 0, plus c'est fort.": "−14, −8: sayı 0'a ne kadar yakınsa o kadar yüksek.",
+  "909, 808, 707, 303 : des machines à rythmes et à basse des années 80, célèbres ; l'appli a leurs sons.": "909, 808, 707, 303: 80'lerin ünlü ritim ve bas makineleri; uygulamada onların sesleri var.",
+  "Dorien (ou « Dorienne ») : une gamme mineure, douce et un peu jazz.": "Dor: yumuşak ve biraz caz havalı bir minör dizi.",
+  "Note fantôme : un coup très doux, qu'on entend à peine.": "Hayalet nota: zar zor duyulan çok yumuşak bir vuruş.",
   "Il reste à adoucir une note d'un accord : touche « ⬚ Sélectionner », puis la note douce, puis glisse vers le bas sous elle dans le couloir « Force ».": "Bir akordun bir notasının hâlâ yumuşaması gerekiyor: “⬚ Seç”e dokun, sonra yumuşak notaya, sonra “Güç” şeridinde onun altında aşağı kaydır.",
   "mesure %1$d : %2$s": "ölçü %1$d: %2$s",
   "Glisse vers le bas le curseur entouré : « %s ».": "Daire içindeki sürgüyü aşağı kaydır: “%s”.",
@@ -179,5 +191,7 @@
   "Ta ligne 303 n'est pas encore celle demandée. À revoir : %s.": "303 hattın henüz istenen değil. Düzeltilecek: %s.",
   "✓ Étape réussie : ferme cette fenêtre pour la suite.": "✓ Adım tamam: devam etmek için bu pencereyi kapat.",
   "Monte « %1$s » : %2$s": "“%1$s” değerini yükselt: %2$s",
-  "Je le fais": "Ben yaparım"
+  "Je le fais": "Ben yaparım",
+  "En cours · il reste l'étape %d": "Devam ediyor · %d. adım kaldı",
+  "Piste Basse créée. « Acid 303 » est une autre machine, à part : les étapes du tuto parlent de cette piste Basse.": "Bas parçası oluşturuldu. “Acid 303” ayrı bir makine: eğitimin adımları bu Bas parçasıyla ilgili."
 }

@@ -170,6 +170,18 @@
   "Il reste à adoucir des coups : appui long sur le coup, puis « Doux ».": "ما زالت بعض الضربات بحاجة إلى تليين: اضغط مطوّلًا على الضربة، ثم «ناعم».",
   "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "ما زالت بعض النوتات بحاجة إلى تليين: في شريط «قوة الضربة» تحت الشبكة، اسحب للأسفل تحت كل نوتة ناعمة.",
   "Il reste à adoucir les coups des cases %s : appui long sur chacun, puis « Doux ».": "ما زالت بعض الضربات بحاجة إلى تليين، في الخانات %s: اضغط مطوّلًا على كل واحدة، ثم «ناعم».",
+  "Il reste des roulements ou des triolets à poser.": "ما زالت هناك رولات أو ثلاثيات يجب وضعها.",
+  "Roulement à poser, %s : appui long sur la case, puis « Roulement ».": "رول يجب وضعه، %s: اضغط مطوّلًا على الخانة، ثم «رول».",
+  "Triolet à poser, %s : appui long sur la case, puis « Triolet » › « 3 sur 2 cases ».": "ثلاثية يجب وضعها، %s: اضغط مطوّلًا على الخانة، ثم «ثلاثية» › «3 على خانتين».",
+  "cases %s": "الخانات %s",
+  "mesure %1$d, cases %2$s": "المازورة %1$d، الخانات %2$s",
+  "Tuto %1$s (%2$s) en cours dans le morceau « %3$s ».": "درس %1$s (%2$s) جارٍ في المقطوعة «%3$s».",
+  "Un autre style ou un autre niveau part dans un nouveau morceau : celui-là t'attend dans ta liste de morceaux.": "أسلوب آخر أو مستوى آخر يبدأ في مقطوعة جديدة: ذلك الدرس ينتظرك في قائمة مقطوعاتك.",
+  "tuto en cours": "درس جارٍ",
+  "−14, −8 : plus le chiffre est près de 0, plus c'est fort.": "−14، −8: كلما اقترب الرقم من 0، كان الصوت أعلى.",
+  "909, 808, 707, 303 : des machines à rythmes et à basse des années 80, célèbres ; l'appli a leurs sons.": "909، 808، 707، 303: آلات إيقاع وباص شهيرة من الثمانينيات؛ التطبيق فيه أصواتها.",
+  "Dorien (ou « Dorienne ») : une gamme mineure, douce et un peu jazz.": "دوريان: سلّم صغير (مينور)، ناعم وفيه لمسة جاز.",
+  "Note fantôme : un coup très doux, qu'on entend à peine.": "النوتة الشبح: ضربة ناعمة جدًا، بالكاد تُسمع.",
   "Il reste à adoucir une note d'un accord : touche « ⬚ Sélectionner », puis la note douce, puis glisse vers le bas sous elle dans le couloir « Force ».": "ما زالت نوتة من تآلف بحاجة إلى تليين: اضغط «⬚ تحديد»، ثم النوتة الناعمة، ثم اسحب للأسفل تحتها في شريط «قوة الضربة».",
   "mesure %1$d : %2$s": "المازورة %1$d: %2$s",
   "Glisse vers le bas le curseur entouré : « %s ».": "اسحب المؤشر المحاط بدائرة إلى الأسفل: «%s».",
@@ -179,5 +191,7 @@
   "Ta ligne 303 n'est pas encore celle demandée. À revoir : %s.": "خط 303 الخاص بك ليس الخط المطلوب بعد. للمراجعة: %s.",
   "✓ Étape réussie : ferme cette fenêtre pour la suite.": "✓ نجحت الخطوة: أغلق هذه النافذة للمتابعة.",
   "Monte « %1$s » : %2$s": "ارفع «%1$s»: %2$s",
-  "Je le fais": "سأفعلها"
+  "Je le fais": "سأفعلها",
+  "En cours · il reste l'étape %d": "قيد التقدّم · بقيت الخطوة %d",
+  "Piste Basse créée. « Acid 303 » est une autre machine, à part : les étapes du tuto parlent de cette piste Basse.": "تم إنشاء مسار الباص. « Acid 303 » آلة أخرى منفصلة: خطوات الدرس تتحدث عن مسار الباص هذا."
 }

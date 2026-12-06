@@ -170,6 +170,18 @@
   "Il reste à adoucir des coups : appui long sur le coup, puis « Doux ».": "まだ弱くする打音があります：打音を長押しして「ソフト」。",
   "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "まだ弱くする音があります：グリッドの下の「ベロシティ」レーンで、弱くする音の下を下へドラッグ。",
   "Il reste à adoucir les coups des cases %s : appui long sur chacun, puis « Doux ».": "まだ弱くする打音があります（マス %s）：それぞれ長押しして「ソフト」。",
+  "Il reste des roulements ou des triolets à poser.": "まだ置いていないロールか3連符があります。",
+  "Roulement à poser, %s : appui long sur la case, puis « Roulement ».": "ロール（%s）：マスを長押しして「ロール」。",
+  "Triolet à poser, %s : appui long sur la case, puis « Triolet » › « 3 sur 2 cases ».": "3連符（%s）：マスを長押しして「3連符」›「2マスに3打」。",
+  "cases %s": "マス %s",
+  "mesure %1$d, cases %2$s": "%1$d 小節目のマス %2$s",
+  "Tuto %1$s (%2$s) en cours dans le morceau « %3$s ».": "%1$s のチュートリアル（%2$s）が曲「%3$s」で進行中。",
+  "Un autre style ou un autre niveau part dans un nouveau morceau : celui-là t'attend dans ta liste de morceaux.": "ほかのスタイルやレベルは新しい曲で始まります。そちらは曲のリストで待っています。",
+  "tuto en cours": "チュートリアル進行中",
+  "−14, −8 : plus le chiffre est près de 0, plus c'est fort.": "−14、−8：数字が0に近いほど大きい音。",
+  "909, 808, 707, 303 : des machines à rythmes et à basse des années 80, célèbres ; l'appli a leurs sons.": "909、808、707、303：80年代の有名なリズムマシンとベースマシン。アプリにその音が入っています。",
+  "Dorien (ou « Dorienne ») : une gamme mineure, douce et un peu jazz.": "ドリアン：マイナーのスケールで、やわらかく少しジャズっぽい響き。",
+  "Note fantôme : un coup très doux, qu'on entend à peine.": "ゴーストノート：ほとんど聞こえない、とても弱い一打。",
   "Il reste à adoucir une note d'un accord : touche « ⬚ Sélectionner », puis la note douce, puis glisse vers le bas sous elle dans le couloir « Force ».": "和音の中にまだ弱くする音があります：「⬚ 選択」を押し、弱くする音を押してから、「ベロシティ」レーンでその下を下へドラッグ。",
   "mesure %1$d : %2$s": "%1$d 小節目：%2$s",
   "Glisse vers le bas le curseur entouré : « %s ».": "丸で囲んだスライダーを下にドラッグ：「%s」。",
@@ -179,5 +191,7 @@
   "Ta ligne 303 n'est pas encore celle demandée. À revoir : %s.": "303のラインはまだ指定どおりではありません。直すところ: %s。",
   "✓ Étape réussie : ferme cette fenêtre pour la suite.": "✓ ステップ完了：このウィンドウを閉じて次へ進みましょう。",
   "Monte « %1$s » : %2$s": "「%1$s」を上げましょう：%2$s",
-  "Je le fais": "自分でやる"
+  "Je le fais": "自分でやる",
+  "En cours · il reste l'étape %d": "進行中 · 残りはステップ %d",
+  "Piste Basse créée. « Acid 303 » est une autre machine, à part : les étapes du tuto parlent de cette piste Basse.": "ベーストラックを作成しました。「Acid 303」は別のマシンです。チュートリアルの手順はこのベーストラックについてです。"
 }

@@ -170,6 +170,18 @@
   "Il reste à adoucir des coups : appui long sur le coup, puis « Doux ».": "कुछ हिट अभी नरम करने बाकी हैं: हिट को लंबा दबाओ, फिर “सॉफ़्ट”।",
   "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "कुछ नोट अभी नरम करने बाकी हैं: ग्रिड के नीचे “वेलोसिटी” पट्टी में, हर नरम नोट के नीचे नीचे की ओर खींचो।",
   "Il reste à adoucir les coups des cases %s : appui long sur chacun, puis « Doux ».": "कुछ हिट अभी नरम करने बाकी हैं, खाने %s में: हर एक को लंबा दबाओ, फिर “सॉफ़्ट”।",
+  "Il reste des roulements ou des triolets à poser.": "कुछ रोल या ट्रिपलेट अभी लगाने बाकी हैं।",
+  "Roulement à poser, %s : appui long sur la case, puis « Roulement ».": "रोल लगाना है, %s: खाने को लंबा दबाओ, फिर “रोल”।",
+  "Triolet à poser, %s : appui long sur la case, puis « Triolet » › « 3 sur 2 cases ».": "ट्रिपलेट लगाना है, %s: खाने को लंबा दबाओ, फिर “ट्रिपलेट” › “2 खानों में 3”।",
+  "cases %s": "खाने %s",
+  "mesure %1$d, cases %2$s": "बार %1$d, खाने %2$s",
+  "Tuto %1$s (%2$s) en cours dans le morceau « %3$s ».": "%1$s ट्यूटोरियल (%2$s) गाने “%3$s” में चल रहा है।",
+  "Un autre style ou un autre niveau part dans un nouveau morceau : celui-là t'attend dans ta liste de morceaux.": "दूसरा स्टाइल या दूसरा लेवल नए गाने में शुरू होता है: वह वाला तुम्हारी गानों की सूची में इंतज़ार कर रहा है।",
+  "tuto en cours": "ट्यूटोरियल चल रहा है",
+  "−14, −8 : plus le chiffre est près de 0, plus c'est fort.": "−14, −8: संख्या 0 के जितनी पास, आवाज़ उतनी तेज़।",
+  "909, 808, 707, 303 : des machines à rythmes et à basse des années 80, célèbres ; l'appli a leurs sons.": "909, 808, 707, 303: 80 के दशक की मशहूर रिदम और बेस मशीनें; ऐप में उनकी आवाज़ें हैं।",
+  "Dorien (ou « Dorienne ») : une gamme mineure, douce et un peu jazz.": "डोरियन: एक माइनर स्केल, नरम और थोड़ा जैज़ जैसा।",
+  "Note fantôme : un coup très doux, qu'on entend à peine.": "घोस्ट नोट: बहुत हल्की चोट, जो मुश्किल से सुनाई देती है।",
   "Il reste à adoucir une note d'un accord : touche « ⬚ Sélectionner », puis la note douce, puis glisse vers le bas sous elle dans le couloir « Force ».": "एक कॉर्ड का एक नोट अभी नरम करना बाकी है: “⬚ चुनो” दबाओ, फिर नरम नोट, फिर “वेलोसिटी” पट्टी में उसके नीचे नीचे की ओर खींचो।",
   "mesure %1$d : %2$s": "बार %1$d: %2$s",
   "Glisse vers le bas le curseur entouré : « %s ».": "घेरे गए स्लाइडर को नीचे खिसकाएँ: “%s”।",
@@ -179,5 +191,7 @@
   "Ta ligne 303 n'est pas encore celle demandée. À revoir : %s.": "तुम्हारी 303 लाइन अभी माँगी गई लाइन नहीं है। ठीक करना है: %s।",
   "✓ Étape réussie : ferme cette fenêtre pour la suite.": "✓ चरण पूरा: आगे बढ़ने के लिए यह विंडो बंद करें।",
   "Monte « %1$s » : %2$s": "“%1$s” बढ़ाएँ: %2$s",
-  "Je le fais": "ख़ुद करें"
+  "Je le fais": "ख़ुद करें",
+  "En cours · il reste l'étape %d": "चल रहा है · चरण %d बाकी है",
+  "Piste Basse créée. « Acid 303 » est une autre machine, à part : les étapes du tuto parlent de cette piste Basse.": "बेस ट्रैक बन गया। “Acid 303” एक अलग मशीन है: ट्यूटोरियल के चरण इसी बेस ट्रैक की बात करते हैं।"
 }

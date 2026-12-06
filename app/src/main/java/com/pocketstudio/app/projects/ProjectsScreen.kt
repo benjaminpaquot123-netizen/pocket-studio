@@ -364,6 +364,18 @@ private fun ProjectCard(p: ProjectInfo, open: Boolean, now: Long, actions: Proje
                     ).joinToString(" · "),
                     style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
                 )
+                // TUTOA-61: the project holding a course not finished says so (the tutorial is taken up there).
+                val context = androidx.compose.ui.platform.LocalContext.current
+                val tuto = remember(p.id, p.modified) {
+                    com.pocketstudio.app.tuto.PrefsTutoStore(context).load(p.id)?.takeIf { !p.unreadable && !com.pocketstudio.app.tuto.TutoResume.finished(it) }
+                }
+                if (tuto != null) {
+                    Text(
+                        tr("tuto en cours"),
+                        style = MaterialTheme.typography.bodySmall, color = Neon.Cyan, fontWeight = FontWeight.Bold, maxLines = 1,
+                        modifier = Modifier.testTag("project_tuto_${p.id}"),
+                    )
+                }
                 if (open) {
                     TextButton(onClick = actions.shareSong, modifier = Modifier.testTag("project_share_song")) {
                         Icon(Icons.Filled.Share, contentDescription = null, modifier = Modifier.padding(end = 6.dp))

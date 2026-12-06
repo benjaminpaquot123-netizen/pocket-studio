@@ -896,6 +896,26 @@ object TutoChecks {
             .keys.sorted().map { it + 1 }
     }
 
+    /**
+     * L29-TUTO-2, TUTOA-65 (t9-23: every dotted cell hit, nothing moved, not a word of the rolls ×3 and the triplet left):
+     * a "lane:…:rolls" step not done whose dotted cells are all hit, in its first part where they are: the cells (counted
+     * from the loop's first, from 1) whose roll is still to make, then those whose triplet is. Null: nothing of that left.
+     */
+    fun rollsLeft(step: TutoStep, p: Project, target: TutoTarget): Pair<List<Int>, List<Int>>? {
+        val c = step.check
+        if (!c.startsWith("lane:") || !c.endsWith(":rolls") || done(step, p, target)) return null
+        val arg = argOf(c)
+        val line = target.line(arg, partOf(step)) ?: return null
+        val lanes = lanesOf(arg, target)
+        val d = scenesOf(p, partOf(step)).firstOrNull { laneMatches(it.drums, lanes, line, p.stepsPerBar, soft = false) }?.drums ?: return null
+        val hits = HashMap<Int, Hit>()
+        lanes.forEach { l -> d.lanes.getOrNull(l)?.hits?.forEach { (s, h) -> if (s < d.steps) hits[s] = h } }
+        val wanted = StarterWizard.hits(line, d.steps)
+        val rolls = wanted.filter { (s, h) -> h.repeats >= 2 && h.span == 1 && (hits[s]?.repeats ?: 1) != h.repeats }.keys.sorted().map { it + 1 }
+        val triplets = wanted.filter { (s, h) -> h.span != 1 && (hits[s]?.span ?: 1) != h.span }.keys.sorted().map { it + 1 }
+        return (rolls to triplets).takeIf { rolls.isNotEmpty() || triplets.isNotEmpty() }
+    }
+
     /** REV-275: a "notes:" step's soft note still too loud shares its start with a loud one ([Notes.softInMixedChord]). */
     fun softInMixedChord(step: TutoStep, p: Project, target: TutoTarget): Boolean =
         (TutoKind.of(step.check) as? Notes)?.softInMixedChord(step, p, target) ?: false
@@ -996,7 +1016,20 @@ object TutoChecks {
     internal fun lanesOf(role: String) = ROLE_LANES[role] ?: setOf(laneOf(role))
 
     /** Whether [step] is done in [p] ([baseline]: the [signature] when it began, for "changed:…"). */
-    fun done(step: TutoStep, p: Project, target: TutoTarget, baseline: Any? = null): Boolean = TutoKind.of(step.check).done(step, p, target, baseline)
+    fun done(step: TutoStep, p: Project, target: TutoTarget, baseline: Any? = null): Boolean {
+        val kind = TutoKind.of(step.check)
+        if (kind !is Lane) return kind.done(step, p, target, baseline)
+        // TUTOA-51: a line laid on a loop the course already made longer (« Passer à 2 mesures ») wants every bar of
+        // that loop, so a one-bar loop holding the first bar right does not tick a step whose words count two.
+        val bars = loopBefore(step, p, target)
+        if (bars <= 1) return kind.done(step, p, target, baseline)
+        val line = target.line(kind.role, partOf(step)) ?: return false
+        val cells = bars * p.stepsPerBar
+        return scenesOf(p, partOf(step)).any {
+            it.drums.steps >= cells &&
+                laneMatches(it.drums, lanesOf(kind.role, target), line, p.stepsPerBar, rolls = kind.rolls, soft = softChecked(step, target))
+        }
+    }
 
     /** A hit counts as played early or late from this many ms off its cell. */
     const val OFFSET_MS = 5f
@@ -1009,8 +1042,12 @@ object TutoChecks {
         return hits.count { if (early) it.offset <= -OFFSET_MS else it.offset >= OFFSET_MS } * 2 >= hits.size
     }
 
-    /** The swing that counts as the style's: the slider's number (%), give or take this many points (a finger is not exact). */
-    const val SWING_POINTS = 3
+    /**
+     * The swing that counts as the style's: the slider's number (%), give or take this many points. L28-TUTO-2, SONS-61:
+     * 3 points ticked « 7 % » at 4 % (before the value was reached); the step marks its value on the slider and « − » / « + »
+     * reach it to the point, so it ticks at that value only.
+     */
+    const val SWING_POINTS = 0
 
     /** A swing as the Rythme slider shows it: its share of [com.pocketstudio.model.Project.MAX_SWING], in whole %. */
     fun swingShown(swing: Double): Int = Math.round(swing / com.pocketstudio.model.Project.MAX_SWING * 100).toInt()
@@ -1359,7 +1396,10 @@ object TutoChecks {
             val other = if (StudioDrums.isDnbKick(p.padVoices[0])) p.copy(padVoices = p.padVoices - 0) else StudioDrums.withDnbKit(p)
             return clean(p).let { mine -> clean(other).takeIf { it != mine } }
         }
-        val shown: Project = TutoKind.of(c).shown(step, p, target, level) ?: return null
+        val kind = TutoKind.of(c)
+        // TUTOA-51: the answer of a line on a longer loop shows every bar of it (the dots on both bars).
+        val base = if (kind is Lane) withSteps(p, loopBefore(step, p, target) * p.stepsPerBar) else p
+        val shown: Project = kind.shown(step, base, target, level) ?: return null
         return clean(p).let { mine -> clean(shown).takeIf { it != mine } }
     }
 

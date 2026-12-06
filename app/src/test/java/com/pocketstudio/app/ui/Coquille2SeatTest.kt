@@ -233,7 +233,8 @@ class Coquille2SeatTest : HumanTester("coquille2") {
         act("attends 1")
         fun saysThePadShown(at: String) {
             val shown = com.pocketstudio.app.rhythm.padName(v.project.value, v.transport.value.selectedPad)
-            val said = screenLines().mapNotNull { Regex("« → ([^»]+) »").find(it)?.groupValues?.get(1)?.trim() }
+            val said = screenLines().mapNotNull { Regex("« → ([^»]+) »").find(it)?.groupValues?.get(1)?.substringBefore(" · ")?.trim() }
+            // L29, CI-L04: since SONS-83 the line may add what is left to do after « · »; only the pad's name is compared.
             // Fresh review: a line with no « → » at all would pass unseen; the moment checked is the banner's.
             assertTrue("$at: no « → » on the screen:\n" + screen(), said.isNotEmpty())
             assertTrue("$at: « → ${said.joinToString()} » over the grid of « $shown »:\n" + screen(), said.all { it == shown })

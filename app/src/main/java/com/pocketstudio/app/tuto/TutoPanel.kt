@@ -427,13 +427,14 @@ fun TutoGridLine(
 ) {
     val said = TutoHints.banner
     androidx.compose.runtime.LaunchedEffect(said) { if (said != null) { kotlinx.coroutines.delay(TUTO_BANNER_MS); if (TutoHints.banner == said) TutoHints.banner = null } }
-    val status = when {
-        said != null -> said
+    val count = when {
         // n° 34: a hit too many (crossed out) is said as such, not as a dotted cell to touch.
         here > 0 && erasing -> trCount(here, "%d coup en trop ici (barré)", "%d coups en trop ici (barrés)")
         here > 0 -> trCount(here, "Encore %d case en pointillé ici", "Encore %d cases en pointillé ici")
         else -> null
     }
+    // L28-TUTO-2, SONS-83: a message no longer takes the count's place for its few seconds: both are said.
+    val status = listOfNotNull(said, count).joinToString(" · ").ifEmpty { null }
     // F048 (tour 9): the pad is on the line right over the cells, with what to do there, so it stays in sight even
     // when the screen's fixed head covers the bar line above it, and while a message shows.
     val near = if (status != null && pad.isNotBlank() && status.contains(pad)) status else listOfNotNull(pad.takeIf { it.isNotBlank() }, status).joinToString(" · ")
@@ -670,6 +671,11 @@ fun TutoKitCard(
     /** The kit is on the phone already, the course under way: « Mettre ces sons » ([download]) rather than a download. */
     onPhone: Boolean = false,
 ) {
+    // L28-TUTO-2, TUTOA-23: « Plus tard » closes the card at once. After a failed load it only cleared the error, and the
+    // offer behind it showed the card again: a second touch was needed.
+    var put by androidx.compose.runtime.saveable.rememberSaveable(style) { androidx.compose.runtime.mutableStateOf(false) }
+    if (put) return
+    val later: () -> Unit = { put = true; later() }
     val shape = RoundedCornerShape(12.dp)
     val pinned = LocalKitPinned.current
     // Tour 9 F016 (t9-28): the size never breaks between its figure and its unit.
@@ -1015,8 +1021,14 @@ fun TutoPanel(
                 progress(Modifier.fillMaxWidth())
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.testTag("tuto_compact")) {
                     Box(Modifier.weight(1f)) { FoldedLine(ui, done, if (squeezed) actions.withToggle { cellLetOpen = true } else actions, names) }
-                    if (squeezed) IconButton(onClick = { cellLetOpen = true }, modifier = Modifier.testTag("tuto_fold")) {
-                        Icon(Icons.Filled.ExpandLess, contentDescription = tr("Déplier"))
+                    if (squeezed) {
+                        IconButton(onClick = { cellLetOpen = true }, modifier = Modifier.testTag("tuto_fold")) {
+                            Icon(Icons.Filled.ExpandLess, contentDescription = tr("Déplier"))
+                        }
+                        // L29, TUTOA-35: the arrow to fold the card away and free the work under it stays here too.
+                        IconButton(onClick = actions.toggle, modifier = Modifier.testTag("tuto_fold_down")) {
+                            Icon(Icons.Filled.ExpandMore, contentDescription = tr("Replier"))
+                        }
                     } else fold()
                 }
                 // Squeezed, the step's buttons stay (« Je le fais » first): the user still acts from here.
@@ -1172,7 +1184,7 @@ fun TutoPanel(
                         if (alreadySaid == null) {
                             Row(verticalAlignment = Alignment.Top) {
                                 if (done) Icon(Icons.Filled.CheckCircle, contentDescription = tr("Fait"), tint = Neon.Acid, modifier = Modifier.padding(end = 6.dp).size(20.dp).testTag("tuto_step_done"))
-                                Text(momentWords(ui) ?: tutoWords(shownText(ui, step.id, kit != null || kitAway), names), style = MaterialTheme.typography.bodyLarge, onTextLayout = { laid[0] = it },
+                                Text(momentWords(ui) ?: (tutoWords(shownText(ui, step.id, kit != null || kitAway), names) + plainNotes(ui)), style = MaterialTheme.typography.bodyLarge, onTextLayout = { laid[0] = it },
                                     modifier = Modifier.testTag("tuto_text").onGloballyPositioned { c ->
                                         val t = laid[0] ?: return@onGloballyPositioned
                                         put("text", c) { base -> (0 until t.lineCount).map { base + t.getLineTop(it) to base + t.getLineBottom(it) } }
@@ -1345,6 +1357,10 @@ private val CHAPTERS_WIDTH = 78.dp
 
 /** The screen's height (dp) from which « Pourquoi ? » is pinned under the words (a phone upright, a tablet; not on its side). */
 private const val WHY_PINNED_SCREEN = 480
+
+/** L29-TUTO-2, TUTOA-50: in Facile, the trade words of the step's words explained, one plain line each, under them. */
+private fun plainNotes(ui: TutoUi): String =
+    TutoKit.plainNotes(ui.current.textFor(ui.progress.level), ui.progress.level).joinToString("") { "\n" + tr(it) }
 
 /** The courses' first step, « ton kit est déjà celui du style… Tu n'as rien à régler »: no kit offer under it. */
 private const val READY_STEP = "ready"
@@ -1640,11 +1656,11 @@ internal fun mapFocus(listen: String): String? = when {
 /** What the big button of a step does, and its words. */
 private enum class Primary { NEXT, NEED, DO, MARK, MINE, LISTEN, NONE }
 
-private fun primaryOf(ui: TutoUi, mineFirst: Boolean): Primary {
+private fun primaryOf(ui: TutoUi, mineFirst: Boolean, asUndone: Boolean = false): Primary {
     val s = ui.current
     return when {
         // A step done that stays shown (an example heard to its end): on to the next one.
-        s.id in ui.progress.done && !ui.finished -> Primary.NEXT
+        !asUndone && s.id in ui.progress.done && !ui.finished -> Primary.NEXT
         ui.need != null -> Primary.NEED
         s.spot.isNotEmpty() -> Primary.DO
         s.manual -> Primary.MARK
@@ -1664,7 +1680,15 @@ private fun primaryOf(ui: TutoUi, mineFirst: Boolean): Primary {
 @Composable
 internal fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine: Boolean, minePlaying: Boolean, mineFirst: Boolean, few: Boolean = false, copyOnScreen: Boolean = false, goInSight: Boolean = false, headGone: Boolean = false) {
     val step = ui.current
-    val primary = if (copyOnScreen) Primary.NONE else primaryOf(ui, mineFirst).let { if (goInSight && it == Primary.DO && step.spot != TutoController.KEY_SPOT) Primary.NONE else it }
+    // L29, TUTOA-32 (seats t9-06, t9-12): a listening step got done while shown (the example ended, the user's song
+    // played): its big button stays in its place with its role (« Arrêter » stops, « Écouter l'exemple » replays), and
+    // « Suivant → » keeps its own place (no taller « Étape suivante » pushing the rows up). A step already done on
+    // arrival shows its way on alone; so does one with « Bravo » (a listening step never ticks with it).
+    val arrivedDone = remember(step.id) { step.id in ui.progress.done }
+    val kept = if (!copyOnScreen && !arrivedDone && !ui.finished && !ui.bravo && step.id in ui.progress.done)
+        primaryOf(ui, mineFirst, asUndone = true).takeIf { it == Primary.LISTEN || it == Primary.MINE } else null
+    val primary = kept ?: if (copyOnScreen) Primary.NONE else primaryOf(ui, mineFirst).let { if (goInSight && it == Primary.DO && step.spot != TutoController.KEY_SPOT) Primary.NONE else it }
+    val wayOnBig = primary == Primary.NEXT
     val busy = ui.preparing || ui.playing
     val big = Modifier.fillMaxWidth().heightIn(min = 52.dp)
     val filled = ButtonDefaults.buttonColors(containerColor = Neon.Cyan, contentColor = Neon.OnAccent)
@@ -1815,10 +1839,9 @@ internal fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine:
         // hit « Suivant » and got « Cette étape n'est pas encore faite ». They stay in their place, inert.
         val still = ui.demo == null
         if (beside && secondaries.isNotEmpty()) {
-            // Only the arrow (its words for TalkBack): the row is the other buttons'.
-            IconButton(onClick = actions.previous, enabled = back && still, modifier = Modifier.testTag("tuto_prev")) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = tr("Précédent"), modifier = Modifier.size(20.dp))
-            }
+            // L28-TUTO-2, TUTOA-33: an arrow alone said nothing to the eye (« 上一步 » only for TalkBack): the arrow
+            // with « Précédent » written under it, as at a very big font.
+            ArrowWithWord(Icons.AutoMirrored.Filled.ArrowBack, tr("Précédent"), "tuto_prev", back && still, actions.previous)
             secondaries.forEach { it() }
             // Tour 7 (D7) and tour 9 F004/F005: one way on only, the filled one, where « Suivant → » stood.
             // Testers (lot « tuto 5 »): the way on stays where « Suivant → » was (a quick touch there replayed the example).
@@ -1833,14 +1856,14 @@ internal fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine:
         // in « Suivant → »'s place (n° 23, F004).
         // FIX-T144 (CI 1013, fr pro): a step done with the head shed held only « Étape suivante → »: the chapters
         // stood nowhere. « Chapitres » stays between the steps, as while the step is on.
-        if (primary == Primary.NEXT) Row(Modifier.weight(1f).padding(start = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.End), verticalAlignment = Alignment.CenterVertically) {
+        if (wayOnBig) Row(Modifier.weight(1f).padding(start = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.End), verticalAlignment = Alignment.CenterVertically) {
             if (headGone) ArrowWithWord(Icons.AutoMirrored.Filled.List, tr("Chapitres"), "tuto_chapters", still, actions.chapters, Neon.TextPrimary)
             nextBig(Modifier.weight(1f, fill = false))
         }
         else Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
             if (headGone) ArrowWithWord(Icons.AutoMirrored.Filled.List, tr("Chapitres"), "tuto_chapters", still, actions.chapters, Neon.TextPrimary)
         }
-        if (primary != Primary.NEXT) TextButton(onClick = actions.next, enabled = still, modifier = Modifier.heightIn(min = 44.dp).testTag("tuto_next")) {
+        if (!wayOnBig) TextButton(onClick = actions.next, enabled = still, modifier = Modifier.heightIn(min = 44.dp).testTag("tuto_next")) {
             Text(tr("Suivant") + " ", maxLines = 1)
             Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, modifier = Modifier.size(18.dp))
         }
@@ -1874,7 +1897,9 @@ private fun EndCard(ui: TutoUi, actions: TutoActions, names: (String) -> String 
         if (mine) PlayMineButton(actions, minePlaying)
         Text(trCount(left.size, "Il te reste %d étape. Touche-la pour y aller :", "Il te reste %d étapes. Touche-en une pour y aller :"), style = MaterialTheme.typography.bodyMedium,
             modifier = Modifier.testTag("tuto_left_count"))
-        left.take(if (all) left.size else END_LIST).forEach { s ->
+        // L29-TUTO-1, TUTOA-37 (t9-28): « … et 1 autre » took a touch for one row: one more than [END_LIST] is listed whole.
+        val listAll = all || left.size <= END_LIST + 1
+        left.take(if (listAll) left.size else END_LIST).forEach { s ->
             val (c, i) = ui.placeOf(s)
             Row(
                 Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(10.dp)).background(Neon.SurfaceHigh)
@@ -1888,7 +1913,7 @@ private fun EndCard(ui: TutoUi, actions: TutoActions, names: (String) -> String 
                 Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, tint = Neon.Cyan, modifier = Modifier.size(18.dp))
             }
         }
-        if (left.size > END_LIST && !all) TextButton(onClick = { all = true }, modifier = Modifier.heightIn(min = 48.dp).testTag("tuto_end_more")) {
+        if (!listAll) TextButton(onClick = { all = true }, modifier = Modifier.heightIn(min = 48.dp).testTag("tuto_end_more")) {
             Text(trCount(left.size - END_LIST, "… et %d autre (liste ≡)", "… et %d autres (liste ≡)"), style = MaterialTheme.typography.bodyMedium, color = Neon.Cyan)
         }
     }
@@ -1934,8 +1959,8 @@ private fun besideFits(words: List<String>, nextWords: String): Boolean {
             val buttons = words.map { (longest(it) + px(" ")) * floor + (18.dp + 6.dp + 10.dp * 2 + 2.dp).toPx() }
             // The filled way on (F004): its longest word, its arrow, its padding.
             val next = longest(nextWords) * floor + (18.dp + 6.dp + 10.dp * 2).toPx()
-            // The panel's padding (14 dp each side), « ← » (48 dp), the gaps (6 dp).
-            val room = (width - 28.dp - 48.dp - 6.dp * (words.size + 1)).toPx()
+            // The panel's padding (14 dp each side), « ← » with « Précédent » under it (ARROW_WORD_WIDTH), the gaps (6 dp).
+            val room = (width - 28.dp - ARROW_WORD_WIDTH - 6.dp * (words.size + 1)).toPx()
             // Tour 9 (F014 under F004): the buttons and the way on share the row evenly (each weighs one): each fits its share.
             val share = room / (words.size + 1)
             (buttons + next).all { it <= share }
@@ -2218,7 +2243,16 @@ fun TutoChapterList(ui: TutoUi, goTo: (Int) -> Unit, setLevel: (TutoLevel) -> Un
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text("${i + 1}", style = MaterialTheme.typography.titleMedium, color = Neon.Cyan, modifier = Modifier.width(32.dp))
-                    Text(tutoText(c.title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                    // L28-TUTO-2, TUTOA-11: the chapter being played says so, with the step that keeps it from its tick
+                    // (an example passed with « Suivant » unheard), not a bare « 0/2 ».
+                    val first = c.steps.indexOfFirst { !ui.settled(it) }
+                    Column(Modifier.weight(1f)) {
+                        Text(tutoText(c.title), style = MaterialTheme.typography.titleMedium)
+                        if (i == ui.chapter && !whole) Text(
+                            tr("En cours · il reste l'étape %d", first + 1), style = MaterialTheme.typography.bodySmall, color = Neon.Amber,
+                            modifier = Modifier.testTag("tuto_chapter_now"),
+                        )
+                    }
                     if (whole) Icon(Icons.Filled.CheckCircle, contentDescription = tr("Fait"), tint = Neon.Acid)
                     else Text("$count/${c.steps.size}", color = Neon.TextSecondary)
                 }
@@ -2249,7 +2283,11 @@ fun TutoChapterList(ui: TutoUi, goTo: (Int) -> Unit, setLevel: (TutoLevel) -> Un
  * « Bientôt pour les autres styles ».
  */
 @Composable
-fun TutoChooser(start: (style: String, level: TutoLevel) -> Unit, close: () -> Unit, simple: Boolean = true, fixedLevel: TutoLevel? = null) {
+fun TutoChooser(
+    start: (style: String, level: TutoLevel) -> Unit, close: () -> Unit, simple: Boolean = true, fixedLevel: TutoLevel? = null,
+    /** TUTOA-61: the courses under way ([TutoResume.underWay]); null: read from the phone's projects. */
+    others: List<TutoResume.UnderWay>? = null,
+) {
     // [fixedLevel]: given by « Simple ou Pro ? » just before (owner, 2026-10-29): not asked twice.
     var level by rememberSaveable { mutableStateOf(fixedLevel ?: if (simple) TutoLevel.Facile else TutoLevel.Pro) }
     Column(Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 8.dp).testTag("tuto_chooser"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -2261,6 +2299,22 @@ fun TutoChooser(start: (style: String, level: TutoLevel) -> Unit, close: () -> U
         if (fixedLevel == null) Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
             LevelCard(tr("Facile"), tr("Une quinzaine de chapitres, des mots simples, les écrans du Mode simple."), level == TutoLevel.Facile, "tuto_level_easy", Modifier.weight(1f)) { level = TutoLevel.Facile }
             LevelCard(tr("Pro"), tr("Tout le vocabulaire : piano roll, synthé, courbes, envois d'effets, mix et master."), level == TutoLevel.Pro, "tuto_level_pro", Modifier.weight(1f)) { level = TutoLevel.Pro }
+        }
+        // TUTOA-61: a course under way elsewhere is said, with its project, before another one starts.
+        val context = androidx.compose.ui.platform.LocalContext.current
+        val under by androidx.compose.runtime.produceState(others.orEmpty(), others) {
+            if (others == null) value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                runCatching { TutoResume.underWay(com.pocketstudio.app.projects.projectCatalog(context).list(), PrefsTutoStore(context)::load) }.getOrDefault(emptyList())
+            }
+        }
+        if (under.isNotEmpty()) Column(
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Neon.Amber.copy(alpha = 0.14f)).border(1.dp, Neon.Amber, RoundedCornerShape(12.dp))
+                .padding(12.dp).testTag("tuto_under_way"),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            under.take(3).forEach { Text(TutoResume.line(it), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold) }
+            if (under.size > 3) Text("+ ${under.size - 3}", style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+            Text(tr("Un autre style ou un autre niveau part dans un nouveau morceau : celui-là t'attend dans ta liste de morceaux."), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
         }
         Text(tr("Choisis ton style"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -2384,8 +2438,12 @@ fun TutoKeySheetContent(harmony: com.pocketstudio.model.Harmony, wanted: com.poc
     // Tour 14, N8 (seat lotA/a #25): « Montre-moi » shows the scale first, on the song's old root: that root is not shown
     // chosen (nor named) until the demonstration reaches the one the card asks for, or the sheet reads « Do · Majeure ».
     val rootLater = demo && !off && harmony.root != wanted.root
-    var scale by remember(harmony) { mutableStateOf(if (off) null else harmony.scale) }
-    var root by remember(harmony) { mutableStateOf(if (off || rootLater) null else harmony.root) }
+    // L29-TUTO-2, TUTOA-54 (t9-11, t9-15: « Dorian était déjà choisi tout seul »): a song that already had another key
+    // opened the sheet with that key chosen, and one touch changed it. Outside « Montre-moi », nothing is chosen at
+    // opening unless the asked key is already there, and the picks are kept (not reset each time the key changes).
+    val fresh = off || (!demo && (harmony.scale != wanted.scale || harmony.root != wanted.root))
+    var scale by remember(if (demo) harmony else wanted) { mutableStateOf(if (fresh) null else harmony.scale) }
+    var root by remember(if (demo) harmony else wanted) { mutableStateOf(if (fresh || rootLater) null else harmony.root) }
     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(bottom = 24.dp).testTag("tuto_key_sheet"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(tr("Tonalité du morceau"), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))

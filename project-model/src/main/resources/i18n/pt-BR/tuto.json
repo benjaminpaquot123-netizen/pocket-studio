@@ -170,6 +170,18 @@
   "Il reste à adoucir des coups : appui long sur le coup, puis « Doux ».": "Ainda falta suavizar alguns toques: segure o toque e depois “Suave”.",
   "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "Ainda falta suavizar algumas notas: na faixa “Intensidade” abaixo da grade, arraste para baixo sob cada nota suave.",
   "Il reste à adoucir les coups des cases %s : appui long sur chacun, puis « Doux ».": "Ainda falta suavizar toques, nas casas %s: segure cada um e depois “Suave”.",
+  "Il reste des roulements ou des triolets à poser.": "Ainda faltam rufos ou tercinas.",
+  "Roulement à poser, %s : appui long sur la case, puis « Roulement ».": "Rufo a colocar, %s: segure a casa e depois “Rufo”.",
+  "Triolet à poser, %s : appui long sur la case, puis « Triolet » › « 3 sur 2 cases ».": "Tercina a colocar, %s: segure a casa e depois “Tercina” › “3 em 2 casas”.",
+  "cases %s": "casas %s",
+  "mesure %1$d, cases %2$s": "compasso %1$d, casas %2$s",
+  "Tuto %1$s (%2$s) en cours dans le morceau « %3$s ».": "Tutorial %1$s (%2$s) em andamento na música “%3$s”.",
+  "Un autre style ou un autre niveau part dans un nouveau morceau : celui-là t'attend dans ta liste de morceaux.": "Outro estilo ou outro nível começa numa música nova: aquela te espera na sua lista de músicas.",
+  "tuto en cours": "tutorial em andamento",
+  "−14, −8 : plus le chiffre est près de 0, plus c'est fort.": "−14, −8: quanto mais perto de 0 o número, mais alto.",
+  "909, 808, 707, 303 : des machines à rythmes et à basse des années 80, célèbres ; l'appli a leurs sons.": "909, 808, 707, 303: famosas máquinas de ritmo e de baixo dos anos 80; o app tem os sons delas.",
+  "Dorien (ou « Dorienne ») : une gamme mineure, douce et un peu jazz.": "Dórico: uma escala menor, suave e meio jazz.",
+  "Note fantôme : un coup très doux, qu'on entend à peine.": "Nota fantasma: uma batida bem suave, que mal se ouve.",
   "Il reste à adoucir une note d'un accord : touche « ⬚ Sélectionner », puis la note douce, puis glisse vers le bas sous elle dans le couloir « Force ».": "Ainda falta suavizar uma nota de um acorde: toque em “⬚ Selecionar”, depois na nota suave, e arraste para baixo sob ela na faixa “Intensidade”.",
   "mesure %1$d : %2$s": "compasso %1$d: %2$s",
   "Glisse vers le bas le curseur entouré : « %s ».": "Deslize para baixo o controle circulado: “%s”.",
@@ -179,5 +191,7 @@
   "Ta ligne 303 n'est pas encore celle demandée. À revoir : %s.": "Sua linha 303 ainda não é a pedida. A revisar: %s.",
   "✓ Étape réussie : ferme cette fenêtre pour la suite.": "✓ Etapa concluída: feche esta janela para continuar.",
   "Monte « %1$s » : %2$s": "Aumente “%1$s”: %2$s",
-  "Je le fais": "Eu faço"
+  "Je le fais": "Eu faço",
+  "En cours · il reste l'étape %d": "Em andamento · falta o passo %d",
+  "Piste Basse créée. « Acid 303 » est une autre machine, à part : les étapes du tuto parlent de cette piste Basse.": "Faixa Baixo criada. “Acid 303” é outra máquina, à parte: os passos do tutorial falam desta faixa Baixo."
 }

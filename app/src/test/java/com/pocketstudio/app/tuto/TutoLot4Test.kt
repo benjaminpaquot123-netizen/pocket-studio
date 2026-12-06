@@ -316,7 +316,9 @@ class TutoLot4Test {
 
     @Test
     fun aStepDoneKeepsItsWordsAboveItsButtons() {
-        // A listening step done: « Étape suivante », then « Précédent » and « Écouter l'exemple » on one row.
+        // L29-TUTO-2, CI-L05 (CI 1048): since TUTOA-32 a listening step done while shown keeps « Écouter l'exemple » in
+        // its place and « Suivant → » in its own (no « Étape suivante » pushing the rows up); a step reached done shows
+        // « Étape suivante » alone. Either way the words end above the buttons, in the same held height.
         var u by androidx.compose.runtime.mutableStateOf(ui(TutoLevel.Facile, "ref"))
         compose.setContent { PocketStudioTheme { TutoPanel(u, canShow = false, actions = TutoActions(), reducedMotion = true) } }
         compose.waitForIdle()
@@ -326,12 +328,23 @@ class TutoLot4Test {
         val panel = compose.onNodeWithTag("tuto_panel").getBoundsInRoot()
         assertEquals(panelBefore.bottom - panelBefore.top, panel.bottom - panel.top)
         val text = compose.onNodeWithTag("tuto_text").getBoundsInRoot()
-        val next = compose.onNodeWithTag("tuto_next_big").getBoundsInRoot()
         val listen = compose.onNodeWithTag("tuto_listen").getBoundsInRoot()
+        val next = compose.onNodeWithTag("tuto_next").getBoundsInRoot()
         val prev = compose.onNodeWithTag("tuto_prev").getBoundsInRoot()
-        // The words end above the green button (they were cut under it), the example beside « Précédent ».
+        assertTrue("text ${text.bottom} under listen ${listen.top}", text.bottom <= listen.top + 1.dp)
         assertTrue("text ${text.bottom} under next ${next.top}", text.bottom <= next.top + 1.dp)
-        assertTrue(kotlin.math.abs((listen.top - prev.top).value) < 12f)
+        // « Précédent » and « Suivant → » on one row.
+        assertTrue(kotlin.math.abs((next.top - prev.top).value) < 12f)
+    }
+
+    @Test
+    fun aStepReachedDoneHasItsWordsAboveItsWayOn() {
+        val u = ui(TutoLevel.Facile, "ref", done = setOf("ref"))
+        compose.setContent { PocketStudioTheme { TutoPanel(u, canShow = false, actions = TutoActions(), reducedMotion = true) } }
+        compose.waitForIdle()
+        val text2 = compose.onNodeWithTag("tuto_text").getBoundsInRoot()
+        val big = compose.onNodeWithTag("tuto_next_big").getBoundsInRoot()
+        assertTrue("text ${text2.bottom} under next ${big.top}", text2.bottom <= big.top + 1.dp)
     }
 
     @Test

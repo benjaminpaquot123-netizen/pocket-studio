@@ -170,6 +170,18 @@
   "Il reste à adoucir des coups : appui long sur le coup, puis « Doux ».": "Trzeba jeszcze złagodzić kilka uderzeń: przytrzymaj uderzenie, potem „Miękki”.",
   "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "Trzeba jeszcze złagodzić kilka nut: w pasie „Siła” pod siatką przeciągnij w dół pod każdą miękką nutą.",
   "Il reste à adoucir les coups des cases %s : appui long sur chacun, puis « Doux ».": "Trzeba jeszcze złagodzić uderzenia w polach %s: przytrzymaj każde, potem „Miękki”.",
+  "Il reste des roulements ou des triolets à poser.": "Zostały jeszcze rolle lub triole do ustawienia.",
+  "Roulement à poser, %s : appui long sur la case, puis « Roulement ».": "Roll do ustawienia, %s: przytrzymaj pole, potem „Roll”.",
+  "Triolet à poser, %s : appui long sur la case, puis « Triolet » › « 3 sur 2 cases ».": "Triola do ustawienia, %s: przytrzymaj pole, potem „Triola” › „3 na 2 pola”.",
+  "cases %s": "pola %s",
+  "mesure %1$d, cases %2$s": "takt %1$d, pola %2$s",
+  "Tuto %1$s (%2$s) en cours dans le morceau « %3$s ».": "Samouczek %1$s (%2$s) trwa w utworze „%3$s”.",
+  "Un autre style ou un autre niveau part dans un nouveau morceau : celui-là t'attend dans ta liste de morceaux.": "Inny styl lub poziom startuje w nowym utworze: tamten czeka na ciebie na liście utworów.",
+  "tuto en cours": "samouczek w toku",
+  "−14, −8 : plus le chiffre est près de 0, plus c'est fort.": "−14, −8: im bliżej 0 jest liczba, tym głośniej.",
+  "909, 808, 707, 303 : des machines à rythmes et à basse des années 80, célèbres ; l'appli a leurs sons.": "909, 808, 707, 303: słynne automaty perkusyjne i basowe z lat 80.; aplikacja ma ich brzmienia.",
+  "Dorien (ou « Dorienne ») : une gamme mineure, douce et un peu jazz.": "Dorycka: skala molowa, łagodna i trochę jazzowa.",
+  "Note fantôme : un coup très doux, qu'on entend à peine.": "Nuta-duch: bardzo ciche uderzenie, ledwie słyszalne.",
   "Il reste à adoucir une note d'un accord : touche « ⬚ Sélectionner », puis la note douce, puis glisse vers le bas sous elle dans le couloir « Force ».": "Trzeba jeszcze złagodzić nutę akordu: dotknij „⬚ Zaznacz”, potem miękkiej nuty, potem przeciągnij w dół pod nią w pasie „Siła”.",
   "mesure %1$d : %2$s": "takt %1$d: %2$s",
   "Glisse vers le bas le curseur entouré : « %s ».": "Przesuń w dół zakreślony suwak: „%s”.",
@@ -179,5 +191,7 @@
   "Ta ligne 303 n'est pas encore celle demandée. À revoir : %s.": "Twoja linia 303 to jeszcze nie ta, o którą chodzi. Do poprawy: %s.",
   "✓ Étape réussie : ferme cette fenêtre pour la suite.": "✓ Krok zaliczony: zamknij to okno, aby iść dalej.",
   "Monte « %1$s » : %2$s": "Podnieś „%1$s”: %2$s",
-  "Je le fais": "Zrobię to"
+  "Je le fais": "Zrobię to",
+  "En cours · il reste l'étape %d": "W toku · zostaje krok %d",
+  "Piste Basse créée. « Acid 303 » est une autre machine, à part : les étapes du tuto parlent de cette piste Basse.": "Utworzono ścieżkę Bas. „Acid 303” to osobna maszyna: kroki samouczka dotyczą tej ścieżki Bas."
 }

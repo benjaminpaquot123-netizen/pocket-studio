@@ -201,6 +201,11 @@ object TutoHints {
     var knobs by mutableStateOf<Set<Int>>(emptySet())
     /** The mixer strip a step points at ([TutoGo.strip]): the simple Mix opens its drums when it is a drum sound's. */
     var strip by mutableStateOf<Int?>(null)
+    /**
+     * L28 (SEA-09): a step giving the parts their length (« Touche une partie, puis sous « Longueur » »): the frame on
+     * the song's first part goes on its name (a touch opens its sheet, « Longueur » in it), not on ▶ (a touch plays).
+     */
+    var partLength by mutableStateOf(false)
     /** A send step's halves (« Accords ✓ · Caisse : à régler ici »), over its dashed send. */
     var sendNote by mutableStateOf<String?>(null)
     /**
@@ -1499,7 +1504,9 @@ private fun FoldedLine(ui: TutoUi, done: Boolean, actions: TutoActions, names: (
             Icon(Icons.Filled.Visibility, contentDescription = null, tint = Neon.Amber, modifier = Modifier.size(20.dp))
             Text(demoWords(ui.demo), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f).padding(start = 8.dp))
-            TextButton(onClick = actions.stopDemo, modifier = Modifier.testTag("tuto_show")) { Text(tr("Arrêter"), maxLines = 1) }
+            // Lot L28-TUTO-1, CMA-70: « À toi maintenant » hands over with the way to do it (doIt puts the project back first).
+            if (ui.demo == TutoDemoPhase.FADING && ui.current.spot.isNotEmpty()) DoChip(actions.doIt)
+            else TextButton(onClick = actions.stopDemo, modifier = Modifier.testTag("tuto_show")) { Text(tr("Arrêter"), maxLines = 1) }
         }
         ui.atEnd || ui.finished -> Row(
             line.background(Neon.Acid.copy(alpha = 0.14f)).border(1.dp, Neon.Acid, shape).clickable(onClick = actions.toggle).padding(horizontal = 10.dp).testTag("tuto_end_folded"),
@@ -1558,11 +1565,22 @@ private fun FoldedLine(ui: TutoUi, done: Boolean, actions: TutoActions, names: (
             // Lot L01, TUTOA-29: what « Je le fais » left to do (« Glisse vers le bas le curseur entouré : … ») before the step's words.
             Text(TutoController.shownMade(ui) ?: tutoWords(shownText(ui, ui.current.id, kitPending), names), style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f))
-            Row(Modifier.padding(start = 6.dp).testTag("tuto_folded_more"), verticalAlignment = Alignment.CenterVertically) {
+            // CMA-70: the demonstration seen, the step still to do: « Je le fais » rather than « Lire » (the line still unfolds).
+            if (ui.shown == ui.current.id && ui.current.spot.isNotEmpty()) DoChip(actions.doIt)
+            else Row(Modifier.padding(start = 6.dp).testTag("tuto_folded_more"), verticalAlignment = Alignment.CenterVertically) {
                 Text(tr("Lire"), style = MaterialTheme.typography.labelMedium, color = Neon.Cyan, fontWeight = FontWeight.Bold, maxLines = 1)
                 Icon(Icons.Filled.ExpandLess, contentDescription = null, tint = Neon.Cyan, modifier = Modifier.size(18.dp))
             }
         }
+    }
+}
+
+/** CMA-70: « Je le fais » on the folded line after « Montre-moi », one touch. */
+@Composable
+private fun DoChip(onClick: () -> Unit) {
+    TextButton(onClick = onClick, modifier = Modifier.heightIn(min = 48.dp).testTag("tuto_demo_do")) {
+        Icon(Icons.Filled.TouchApp, contentDescription = null, modifier = Modifier.size(18.dp))
+        Text(" " + tr("Je le fais"), fontWeight = FontWeight.Bold, maxLines = 1)
     }
 }
 

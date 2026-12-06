@@ -178,5 +178,6 @@
   "slides : %d": "الانزلاقات: %d",
   "Ta ligne 303 n'est pas encore celle demandée. À revoir : %s.": "خط 303 الخاص بك ليس الخط المطلوب بعد. للمراجعة: %s.",
   "✓ Étape réussie : ferme cette fenêtre pour la suite.": "✓ نجحت الخطوة: أغلق هذه النافذة للمتابعة.",
-  "Monte « %1$s » : %2$s": "ارفع «%1$s»: %2$s"
+  "Monte « %1$s » : %2$s": "ارفع «%1$s»: %2$s",
+  "Je le fais": "سأفعلها"
 }

@@ -178,5 +178,6 @@
   "slides : %d": "slide: %d",
   "Ta ligne 303 n'est pas encore celle demandée. À revoir : %s.": "La tua linea 303 non è ancora quella richiesta. Da rivedere: %s.",
   "✓ Étape réussie : ferme cette fenêtre pour la suite.": "✓ Passo riuscito: chiudi questa finestra per continuare.",
-  "Monte « %1$s » : %2$s": "Alza «%1$s»: %2$s"
+  "Monte « %1$s » : %2$s": "Alza «%1$s»: %2$s",
+  "Je le fais": "Lo faccio io"
 }

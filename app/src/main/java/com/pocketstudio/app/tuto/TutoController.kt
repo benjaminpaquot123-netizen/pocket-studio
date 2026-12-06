@@ -325,6 +325,7 @@ class TutoController(
         stopDemo()
         _ui.value?.let { store.save(projectId, it.progress.copy(active = false)) }
         _ui.value = null
+        TutoHints.partLength = false
         if (TutoPadEar.heard === padEar) TutoPadEar.heard = null
     }
 
@@ -794,6 +795,8 @@ class TutoController(
                 // all it showed): « Créer la piste … » in sight rather than another track's notes without a word.
                 val back = step.manual || step.spot.isEmpty() || _ui.value?.need != null
                 if (_ui.value?.demo != null) _ui.value = _ui.value?.let { it.copy(demo = null, demoCells = null, fade = 0f, gesture = 0, gestureCell = null, gestureDrag = null, open = it.open || (back && it.current.id == step.id)) }
+                // CMA-70: handed over (the whole demonstration seen): its folded line keeps « Je le fais ».
+                if (restored && _ui.value?.current?.id == step.id) _ui.value = _ui.value?.copy(shown = step.id)
                 if (demoJob === coroutineContext[Job]) demoJob = null
                 look()
             }
@@ -1003,7 +1006,10 @@ class TutoController(
             // N20: a step reached done (ticked earlier, by the project or by the user) is said « Déjà fait ».
             already = if (same) kept!!.already else step.id in saved.done,
             note = noteFor(step, project.value),
+            shown = if (same) kept!!.shown else null,
         )
+        // L28 (SEA-09): « Touche une partie, puis sous « Longueur » »: the song's frame goes on the part, not on its ▶.
+        TutoHints.partLength = step.check == "song:phrases"
         // A step already done when it is reached (the key already right) is ticked at once.
         if (moved && before != null) look()
     }

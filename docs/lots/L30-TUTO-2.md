@@ -24,3 +24,10 @@ Branche `eq/l30-tuto-2`, base 0780cafa5.
 - Captures `TutoScreenshotTest` réenregistrées : inchangées, regardées en entier.
 - `scripts/bench/selftest.sh --cas` : vert.
 - Cliquet de lisibilité non relevé.
+
+## Relecture neuve (sous-agent)
+Rien de grave. Notes mineures laissées :
+- Après « Arrêter » la démo, un « Suivant » voulu dans les 1,2 s est ignoré (il faut retoucher) : c'est le prix de TUTOB-53, gardé.
+- « Aller à la partie » arrête la musique même si la partie ne change pas : sans effet gênant.
+- `L30Tuto2DemoFingerTest` est un garde-fou (TUTOB-57 pas reproduit), pas une preuve rouge-vert.
+- `L30Tuto2DemoEndTest` s'appuie sur l'horloge de Robolectric ; une horloge injectée le rendrait plus stable.

@@ -433,6 +433,13 @@ class TutoController(
         // chapter goes to the end as before.
         val ends = u.chapter < u.chapters.lastIndex && u.current.id !in u.progress.done &&
             (u.step == c.steps.lastIndex || c.steps.all { it.id == u.current.id || u.settled(it) })
+        // L29-TUTO-2, TUTOA-60 (« Bravo » on the step before the last, the last never seen ticked): the steps after this one
+        // already done, the chapter's « Bravo » is shown on its last step, reached ticked (« Déjà fait »).
+        val tail = c.steps.drop(u.step + 1)
+        if (ends && tail.isNotEmpty() && tail.all { it.id in u.progress.done }) {
+            save(u.progress.copy(done = u.progress.done + u.current.id, current = c.steps.last().id), bravo = true)
+            return
+        }
         tick(setOf(u.current.id), advance = !ends, bravo = ends)
     }
 

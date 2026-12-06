@@ -626,6 +626,9 @@ class TutoController(
         val out = (full - now).filterNot { b -> writes && b.startsWith("inst:") && b.removePrefix("inst:").toIntOrNull()?.let { TutoChecks.roleOf(after, it) in setOf("bass", "sub") } == true }
             .map { brickName(after, it) }.distinct()
         val name = com.pocketstudio.model.Scene.shownLabel(label)
+        // L30-TUTO-3, TUTOB-33 (t9-30 #20, hi): a list of what is left out alone read as what plays; what stays is said too.
+        val inside = now.map { brickName(after, it) }.distinct().takeIf { it.isNotEmpty() }
+            ?.let { " " + com.pocketstudio.model.i18n.tr("Dedans : %s.", listed(it)) }.orEmpty()
         // Tour 6 (N26): « tout le Groove y joue » only for a part that keeps everything (the Intro 2 leaves out the ride and
         // the riff: a Groove without them yet made it say so all the same).
         // An empty Groove (nothing in it yet): no « tout le Groove y joue », no empty « Dedans : . ».
@@ -634,12 +637,12 @@ class TutoController(
             if (out.isEmpty() && "*" in step.keep.split(',').map { it.trim() } && now.isNotEmpty()) com.pocketstudio.model.i18n.tr("Partie « %1\$s » créée (copie de « %2\$s »).", name, from) + " " +
                 com.pocketstudio.model.i18n.tr("Dedans : %s.", listed(now.map { brickName(after, it) }.distinct()))
             else if (out.isEmpty()) com.pocketstudio.model.i18n.tr("Partie « %1\$s » créée (copie de « %2\$s »).", name, from)
-            else com.pocketstudio.model.i18n.tr("Partie « %1\$s » créée (copie de « %2\$s ») : sans %3\$s.", name, from, listed(out))
+            else com.pocketstudio.model.i18n.tr("Partie « %1\$s » créée (copie de « %2\$s ») : sans %3\$s.", name, from, listed(out)) + inside
         } else if (out.isEmpty() && ("*" !in step.keep.split(',').map { it.trim() } || now.isEmpty())) com.pocketstudio.model.i18n.tr("Partie « %s » créée (copie du Groove).", name)
         // Tour 7 (L10, seat 1d #45): what « tout le Groove » is, said by name (a Groove of a kick alone read as a full one).
         else if (out.isEmpty()) com.pocketstudio.model.i18n.tr("Partie « %s » créée : tout le Groove y joue.", name) + " " +
             com.pocketstudio.model.i18n.tr("Dedans : %s.", listed(now.map { brickName(after, it) }.distinct()))
-        else com.pocketstudio.model.i18n.tr("Partie « %1\$s » créée (copie du Groove) : sans %2\$s.", name, listed(out))
+        else com.pocketstudio.model.i18n.tr("Partie « %1\$s » créée (copie du Groove) : sans %2\$s.", name, listed(out)) + inside
         val more = when {
             writes -> com.pocketstudio.model.i18n.tr("Sa basse est à toi d'écrire : les notes en pointillé.")
             // The pad the part builds up (the Montée's snare, a clap, a hat…), named as the grid names it.

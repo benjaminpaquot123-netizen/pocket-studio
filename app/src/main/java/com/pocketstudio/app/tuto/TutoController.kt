@@ -234,6 +234,8 @@ class TutoController(
     private val frameMs: Long = FRAME_MS,
     private val holdMs: Long = HOLD_MS,
     private val fadeMs: Long = FADE_MS,
+    /** A monotonic clock (ms): when « Montre-moi » handed over (L30-TUTO-2, TUTOB-53). */
+    private val now: () -> Long = { android.os.SystemClock.uptimeMillis() },
 ) {
     private val _ui = MutableStateFlow<TutoUi?>(null)
     val ui: StateFlow<TutoUi?> = _ui.asStateFlow()
@@ -254,6 +256,8 @@ class TutoController(
     /** Tour 9, T1: the step whose example began to play (some of it heard), so « Suivant » does not say it was skipped. */
     private var listenedStep: String? = null
     private var demoJob: Job? = null
+    /** L30-TUTO-2, TUTOB-53: when the demonstration ended and the card came back, and for which step. */
+    private var demoEnded: Pair<String, Long>? = null
 
     /** The step whose « Suivant » already said what leaving it undone costs (the next touch lets it go). */
     private var skipSaid: String? = null
@@ -385,6 +389,11 @@ class TutoController(
 
     private fun move(by: Int) {
         val u = _ui.value ?: return
+        // L30-TUTO-2, TUTOB-53 (tour 9, t9-02): a « Suivant » touched as the demonstration hands over was the finger
+        // going for « Arrêter » (the card unfolded under it): taken as that, it neither goes on nor counts as a first touch.
+        val ended = demoEnded
+        demoEnded = null
+        if (by > 0 && ended != null && ended.first == u.current.id && now() - ended.second < DEMO_END_GRACE_MS) return
         val flat = u.chapters.flatMap { it.steps }
         val at = flat.indexOf(u.current)
         // Tour 6 (N19, grave): an example left by « Suivant » was never counted, and the end held five of them without a
@@ -813,6 +822,8 @@ class TutoController(
                 // all it showed): « Créer la piste … » in sight rather than another track's notes without a word.
                 val back = step.manual || step.spot.isEmpty() || _ui.value?.need != null
                 if (_ui.value?.demo != null) _ui.value = _ui.value?.let { it.copy(demo = null, demoCells = null, fade = 0f, gesture = 0, gestureCell = null, gestureDrag = null, open = it.open || (back && it.current.id == step.id)) }
+                // TUTOB-53 (t9-02): the line's « Arrêter » became the unfolded card's « Suivant » under the finger.
+                if (_ui.value?.current?.id == step.id) demoEnded = step.id to now()
                 // CMA-70: handed over (the whole demonstration seen): its folded line keeps « Je le fais ».
                 if (restored && _ui.value?.current?.id == step.id) _ui.value = _ui.value?.copy(shown = step.id)
                 if (demoJob === coroutineContext[Job]) demoJob = null
@@ -1390,6 +1401,8 @@ class TutoController(
         private const val LEAD_MS = 900L
         const val HOLD_MS = 3200L
         const val FADE_MS = 700L
+        /** L30-TUTO-2, TUTOB-53: how long after « Montre-moi » hands over a « Suivant » is taken as the finger going for « Arrêter ». */
+        const val DEMO_END_GRACE_MS = 1200L
         private const val FADE_TICK = 50L
         private const val LISTEN_POLL_MS = 100L
         /** Nothing went out this long after « Écouter l'exemple »: it says so rather than pretend. */

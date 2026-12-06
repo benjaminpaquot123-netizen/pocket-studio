@@ -1880,3 +1880,4 @@
 | 2026-12-06 | L30-TUTO-1 a coûté 10,14 $ (> 6 $) | plafond tuto maintenu à 6 défauts | revenir à 8 si un lot de 6 coûte moins de 6 $ |
 | 2026-12-06 | Benjamin : « Le tuto c'est le coeur du programme pour les novis. Donc il faut qu'il soit parfait » | le tuto passe en tête de file : tous les lots L30 à L41 du tuto avant les autres zones, restes hors fichiers tuto (RhythmScreen, KitAndPadSheets, AppRoot) regroupés en un lot dédié juste après | revenir à l'ordre de TRI-BASE si Benjamin le demande |
 | 2026-12-06 | L30-TUTO-2 a coûté 14,39 $ (> 6 $) ; TUTOB-37 (GuidePanel/TutoController) pris de L31 pour remplir L30-TUTO-3 à 6 défauts | plafond tuto maintenu à 6 ; pas de discussion pour moins de 6 | rendre TUTOB-37 à L31 si L30-TUTO-3 le laisse |
+| 2026-12-06 | L30-TUTO-3 a coûté 8,40 $ ; paquet l09 lancé sans attendre la CI de l08 (il la contient) | gagner une CI : si l09 est verte, elle entre seule | si l09 rouge et l08 verte, faire entrer l08 seule |

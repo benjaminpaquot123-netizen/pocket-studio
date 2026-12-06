@@ -2,7 +2,7 @@
 
 Demande de Benjamin (2026-12-06) : « trier tous les bloquants dans des lots qui passent en premier, ensuite intermédiaire et puis c'est tout ». Fait depuis `TRI-BASE.md` (groupes ouverts) moins les défauts déjà traités dans un lot depuis le tri (rapports `docs/lots/*` : tentés ou pas reproduits) et ceux du lot en cours (L31-GUIDE-1).
 
-Règles : une vague ne commence que quand la précédente est vide ; dans une vague, la gravité d'abord (les 6 bloquants forment le premier lot), puis le tuto et le Guide (Benjamin : le tuto est le cœur pour les novices), les bloquants avant les graves ; lots de 6 défauts au plus (une même zone) ; un fichier = un seul lot ouvert. Les fichiers exacts de chaque défaut sont dans `TRI-BASE.md` ; la fiche les reprend.
+Règles : une vague ne commence que quand la précédente est vide ; dans une vague, la gravité d'abord (les 6 bloquants forment le premier lot), puis le tuto et le Guide (Benjamin : le tuto est le cœur pour les novices) ; lots de 6 défauts au plus, de même gravité (zones voisines regroupées) ; un fichier = un seul lot ouvert. Les fichiers exacts de chaque défaut sont dans `TRI-BASE.md` ; la fiche les reprend.
 
 Compteur : 6 bloquants, 47 graves, 235 gênes, 149 détails (total 437).
 

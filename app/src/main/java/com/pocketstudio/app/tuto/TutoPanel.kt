@@ -2314,7 +2314,7 @@ fun TutoChooser(
         ) {
             under.take(3).forEach { Text(TutoResume.line(it), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold) }
             if (under.size > 3) Text("+ ${under.size - 3}", style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
-            Text(tr(TutoResume.UNDER_WAY_NOTE), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+            Text(tr("Un autre style ou un autre niveau part dans un nouveau morceau : celui-là t'attend dans ta liste de morceaux."), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
         }
         Text(tr("Choisis ton style"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {

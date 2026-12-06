@@ -371,7 +371,7 @@ private fun ProjectCard(p: ProjectInfo, open: Boolean, now: Long, actions: Proje
                 }
                 if (tuto != null) {
                     Text(
-                        tr(com.pocketstudio.app.tuto.TutoResume.UNDER_WAY_TAG),
+                        tr("tuto en cours"),
                         style = MaterialTheme.typography.bodySmall, color = Neon.Cyan, fontWeight = FontWeight.Bold, maxLines = 1,
                         modifier = Modifier.testTag("project_tuto_${p.id}"),
                     )

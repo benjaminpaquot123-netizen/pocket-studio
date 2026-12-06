@@ -639,7 +639,7 @@
         },
         {
           "id": "share",
-          "text": "À toi : touche « Partager » : l'appli fait un fichier son. « M4A » : léger, pour tes amis ; « WAV » : qualité studio. « Volume » dit si ça sonne fort (« −14 » : comme en streaming). « Tout est prêt » : aucune piste oubliée en solo (seule) ni coupée.",
+          "text": "À toi : touche « Partager » : l'appli fait un fichier son. « M4A » : léger, pour tes amis ; « WAV » : qualité studio. « Volume » dit si ça sonne fort (« −14 » : comme en streaming). « Tout est prêt » : aucune piste oubliée en solo (toute seule) ni coupée.",
           "textPro": "À toi : touche « Partager » et envoie ton morceau. « Tout est prêt : aucun solo oublié » veut dire qu'aucune piste n'est restée en solo, à jouer toute seule.",
           "check": "shared",
           "spot": "share.export"

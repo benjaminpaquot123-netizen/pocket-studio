@@ -62,7 +62,7 @@ class L29Tuto2UnderWayTest {
         compose.setContent {
             PocketStudioTheme { ProjectsScreen(ProjectsUi(projects = listOf(info("a", "techno 132 bpm"), info("c", "sans tuto")), loading = false), "c", emptyList(), ProjectsActions()) }
         }
-        compose.onNodeWithTag("project_tuto_a", useUnmergedTree = true).assertIsDisplayed().assertTextEquals(tr(TutoResume.UNDER_WAY_TAG))
+        compose.onNodeWithTag("project_tuto_a", useUnmergedTree = true).assertIsDisplayed().assertTextEquals(tr("tuto en cours"))
         assertEquals(0, compose.onAllNodes(androidx.compose.ui.test.hasTestTag("project_tuto_c")).fetchSemanticsNodes().size)
     }
 }

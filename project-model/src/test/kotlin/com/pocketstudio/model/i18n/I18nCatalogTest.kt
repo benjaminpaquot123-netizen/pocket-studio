@@ -247,6 +247,10 @@ class I18nCatalogTest {
             "TutoPanel.kt: fr",
             // Tour 6, lot 2, T2: a quote of the course's French text (tutos/*.json), kept only when it is a kit pad's name.
             "TutoPanel.kt: theirs[k]",
+            // L29-TUTO-2, TUTOA-50: the plain notes of Mode simple (TutoKit.PLAIN_*, checked by L29Tuto2PlainWordsTest).
+            "TutoPanel.kt: it",
+            // L29-TUTO-2, TUTOA-61: a course under way, its style's name (StarterWizard styles, checked by ModelTextsTest).
+            "TutoResume.kt: it",
             // The key sheet's scales (Scale, checked by ModelTextsTest).
             "TutoPanel.kt: sc.label",
             "TutoPanel.kt: harmony.scale.label",

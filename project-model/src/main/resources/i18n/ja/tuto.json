@@ -180,5 +180,6 @@
   "✓ Étape réussie : ferme cette fenêtre pour la suite.": "✓ ステップ完了：このウィンドウを閉じて次へ進みましょう。",
   "Monte « %1$s » : %2$s": "「%1$s」を上げましょう：%2$s",
   "Je le fais": "自分でやる",
-  "En cours · il reste l'étape %d": "進行中 · 残りはステップ %d"
+  "En cours · il reste l'étape %d": "進行中 · 残りはステップ %d",
+  "Piste Basse créée. « Acid 303 » est une autre machine, à part : les étapes du tuto parlent de cette piste Basse.": "ベーストラックを作成しました。« Acid 303 » は別のマシンです。チュートリアルの手順はこのベーストラックについてです。"
 }

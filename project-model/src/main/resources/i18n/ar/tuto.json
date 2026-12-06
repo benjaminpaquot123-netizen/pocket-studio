@@ -180,5 +180,6 @@
   "✓ Étape réussie : ferme cette fenêtre pour la suite.": "✓ نجحت الخطوة: أغلق هذه النافذة للمتابعة.",
   "Monte « %1$s » : %2$s": "ارفع «%1$s»: %2$s",
   "Je le fais": "سأفعلها",
-  "En cours · il reste l'étape %d": "قيد التقدّم · بقيت الخطوة %d"
+  "En cours · il reste l'étape %d": "قيد التقدّم · بقيت الخطوة %d",
+  "Piste Basse créée. « Acid 303 » est une autre machine, à part : les étapes du tuto parlent de cette piste Basse.": "تم إنشاء مسار الباص. « Acid 303 » آلة أخرى منفصلة: خطوات الدرس تتحدث عن مسار الباص هذا."
 }

@@ -60,6 +60,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -1281,11 +1282,25 @@ private fun GrooveCard(project: Project, transport: TransportUi, actions: Rhythm
                     onClick = { actions.setSwing((shown - 1).coerceIn(0, 100) / 100.0 * Project.MAX_SWING) }, enabled = shown > 0,
                     modifier = Modifier.semantics { contentDescription = tr("Swing") + " −1" }.testTag("swing_minus"),
                 ) { Text("−", style = MaterialTheme.typography.titleMedium) }
-                ProSlider(
-                    value = (project.swing / Project.MAX_SWING).toFloat(),
-                    onValueChange = { actions.setSwing(it * Project.MAX_SWING) },
-                    label = tr("Swing"), valueText = percent(shown), modifier = Modifier.weight(1f),
-                )
+                // L28-TUTO-2, SONS-61: the step's value is marked on the rail itself, where the thumb must go (the
+                // « Cible » line alone left testers groping along the slider).
+                Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
+                    if (aim != null) androidx.compose.foundation.layout.BoxWithConstraints(
+                        // The Material slider's rail runs inside half its 28 dp thumb at each end.
+                        Modifier.matchParentSize().padding(horizontal = 14.dp).testTag("swing_rail"),
+                        contentAlignment = Alignment.CenterStart,
+                    ) {
+                        Box(
+                            Modifier.offset(x = maxWidth * (aim.coerceIn(0, 100) / 100f) - 2.dp).size(4.dp, 24.dp)
+                                .background(Neon.Amber, androidx.compose.foundation.shape.RoundedCornerShape(2.dp)).testTag("swing_mark"),
+                        )
+                    }
+                    ProSlider(
+                        value = (project.swing / Project.MAX_SWING).toFloat(),
+                        onValueChange = { actions.setSwing(it * Project.MAX_SWING) },
+                        label = tr("Swing"), valueText = percent(shown), modifier = Modifier.fillMaxWidth(),
+                    )
+                }
                 TextButton(
                     onClick = { actions.setSwing((shown + 1).coerceIn(0, 100) / 100.0 * Project.MAX_SWING) }, enabled = shown < 100,
                     modifier = Modifier.semantics { contentDescription = tr("Swing") + " +1" }.testTag("swing_plus"),

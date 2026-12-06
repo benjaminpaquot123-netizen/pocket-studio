@@ -55,7 +55,7 @@
         },
         {
           "id": "swing",
-          "text": "À toi : mets un tout petit peu de swing (7 % ; de 4 à 10 % compte) : les petits charleys traînent à peine, le rythme respire sans boiter.",
+          "text": "À toi : mets un tout petit peu de swing, 7 % pile (la marque sur le curseur) : les petits charleys traînent à peine, le rythme respire sans boiter.",
           "why": "En techno, le swing est léger : juste assez pour que la machine ne sonne pas raide.",
           "levels": "p",
           "check": "swing",

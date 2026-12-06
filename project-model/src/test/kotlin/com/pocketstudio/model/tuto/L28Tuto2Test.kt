@@ -56,4 +56,20 @@ class L28Tuto2Test {
         assertTrue("only $seen swing steps", seen >= 10)
         assertTrue(bad.joinToString("\n"), bad.isEmpty())
     }
+
+    /**
+     * TUTOA-24: with the techno packs on the phone, the kit the tutorial hands over covers the whole drum line-up
+     * (kick and rumble included), not four pads. The model side is whole: the pads left as the studio's in the
+     * tester's run come from how the app loads and names them (RhythmViewModel.loadTutoKit, outside this lot).
+     */
+    @Test
+    fun technoKitCoversKickAndEveryPackPad() {
+        val t = TutoTarget.of("techno")!!
+        val techno = com.pocketstudio.model.PackManifest("techno", "Techno", sounds = listOf("kick", "clap", "hat", "open_hat", "perc").map { com.pocketstudio.model.PackSound("$it.wav", it, it) })
+        val tr909 = com.pocketstudio.model.PackManifest("tr909", "TR-909", sounds = listOf("kick", "snare", "clap", "hat", "open_hat", "perc").map { com.pocketstudio.model.PackSound("9$it.wav", it, it) })
+        val sel = com.pocketstudio.model.PackManifest("sel_techno", "Sel", sounds = listOf("clap", "snare").map { com.pocketstudio.model.PackSound("s$it.wav", it, it) })
+        val sounds = TutoKit.sounds(t, listOf(techno, tr909, sel))
+        assertEquals("kick.wav", sounds.getValue(0).second.file)
+        assertTrue("only ${sounds.keys} pads from the kit", sounds.size >= 6)
+    }
 }

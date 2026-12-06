@@ -26,3 +26,6 @@ Branche `eq/l29-tuto-2`, base 51d387b90.
 - `:project-model:test` vert.
 - Captures Roborazzi réenregistrées (TutoScreenshotTest, ScreenshotTest.projects*) : aucune image changée ; feuille de tonalité et choix du style regardés en entier.
 - `scripts/bench/selftest.sh --cas` : verts.
+
+## Relecture neuve (sous-agent)
+Rien de grave. Corrigé : un triolet manquant n'est plus aussi listé comme roll (TutoChecks.rollsLeft) ; la feuille de tonalité repart si la tonalité demandée change (TutoPanel, clé `wanted`) ; KDoc de readyText remis à sa place. Laissés (mineurs, déjà vrais avant) : loopBefore toutes parties confondues, « Montre-moi » allonge la scène courante, lecture des préférences dans Mes projets au premier affichage.

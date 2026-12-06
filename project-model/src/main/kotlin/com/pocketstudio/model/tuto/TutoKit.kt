@@ -87,12 +87,6 @@ object TutoKit {
     const val READY_PENDING = "Avant de commencer : tes pads ont les sons de batterie de l'appli, réglés pour ce style. Le kit du style n'est pas encore sur tes pads : sa carte te le propose plus loin, et « Plus tard » suffit, le tuto marche avec ces sons. Tu n'as rien à régler."
 
     /**
-     * The ready step's [text] as shown: while the style's kit is [pending] (its card offered), a text that speaks
-     * of the kit as there (« kit », or the Pro « Déjà prêt » listing its sounds) is replaced by [READY_PENDING]; one
-     * that already says what the card does (« Plus tard », the techno) or names no kit (the drum & bass family's pads
-     * and badges) stays.
-     */
-    /**
      * L29-TUTO-2, TUTOA-50: in Facile, under a step's words, a short plain note for each trade word they hold (a
      * volume figure such as −14 or « LUFS », a drum machine's number, the dorian mode, a ghost note); French keys,
      * translated where shown. Pro: none.
@@ -111,6 +105,12 @@ object TutoKit {
     const val PLAIN_DORIAN = "Dorien (ou « Dorienne ») : une gamme mineure, douce et un peu jazz."
     const val PLAIN_GHOST = "Note fantôme : un coup très doux, qu'on entend à peine."
 
+    /**
+     * The ready step's [text] as shown: while the style's kit is [pending] (its card offered), a text that speaks
+     * of the kit as there (« kit », or the Pro « Déjà prêt » listing its sounds) is replaced by [READY_PENDING]; one
+     * that already says what the card does (« Plus tard », the techno) or names no kit (the drum & bass family's pads
+     * and badges) stays.
+     */
     fun readyText(text: String, pending: Boolean): String =
         if (pending && "Plus tard" !in text && ("kit" in text || text.startsWith("Déjà prêt"))) READY_PENDING else text
 

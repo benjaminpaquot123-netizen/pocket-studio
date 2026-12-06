@@ -2442,8 +2442,8 @@ fun TutoKeySheetContent(harmony: com.pocketstudio.model.Harmony, wanted: com.poc
     // opened the sheet with that key chosen, and one touch changed it. Outside « Montre-moi », nothing is chosen at
     // opening unless the asked key is already there, and the picks are kept (not reset each time the key changes).
     val fresh = off || (!demo && (harmony.scale != wanted.scale || harmony.root != wanted.root))
-    var scale by remember(if (demo) harmony else Unit) { mutableStateOf(if (fresh) null else harmony.scale) }
-    var root by remember(if (demo) harmony else Unit) { mutableStateOf(if (fresh || rootLater) null else harmony.root) }
+    var scale by remember(if (demo) harmony else wanted) { mutableStateOf(if (fresh) null else harmony.scale) }
+    var root by remember(if (demo) harmony else wanted) { mutableStateOf(if (fresh || rootLater) null else harmony.root) }
     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(bottom = 24.dp).testTag("tuto_key_sheet"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(tr("Tonalité du morceau"), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))

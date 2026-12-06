@@ -911,7 +911,7 @@ object TutoChecks {
         val hits = HashMap<Int, Hit>()
         lanes.forEach { l -> d.lanes.getOrNull(l)?.hits?.forEach { (s, h) -> if (s < d.steps) hits[s] = h } }
         val wanted = StarterWizard.hits(line, d.steps)
-        val rolls = wanted.filter { (s, h) -> h.repeats >= 2 && (hits[s]?.repeats ?: 1) != h.repeats }.keys.sorted().map { it + 1 }
+        val rolls = wanted.filter { (s, h) -> h.repeats >= 2 && h.span == 1 && (hits[s]?.repeats ?: 1) != h.repeats }.keys.sorted().map { it + 1 }
         val triplets = wanted.filter { (s, h) -> h.span != 1 && (hits[s]?.span ?: 1) != h.span }.keys.sorted().map { it + 1 }
         return (rolls to triplets).takeIf { rolls.isNotEmpty() || triplets.isNotEmpty() }
     }

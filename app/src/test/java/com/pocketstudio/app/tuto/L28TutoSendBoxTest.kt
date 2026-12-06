@@ -104,4 +104,52 @@ class L28TutoSendBoxTest {
         TutoHints.send = other to bus
         assertEquals("the same « here » as when the step itself opened this box", c.sendNote(flow.value), text)
     }
+
+    private fun controllerOn(stepId: String): Pair<TutoController, MutableStateFlow<Project>> {
+        val target = TutoTarget.of("house")!!
+        val song = target.song.copy(mixer = target.song.mixer.copy(channels = target.song.mixer.channels.map { c -> c.copy(sends = c.sends.map { 0f }) }))
+        val flow = MutableStateFlow<Project>(song)
+        val c = TutoController(
+            scope, "p1", flow, edit = { f -> flow.value = flow.value.f() }, store = MemoryStore(),
+            render = { FloatArray(OfflineExport.SAMPLE_RATE) { 0.1f } }, player = Player(), debounceMs = 10,
+        )
+        idle()
+        c.start("house", TutoLevel.Pro)
+        val ch = c.ui.value!!.chapters.indexOfFirst { it.steps.any { s -> s.id == stepId } }
+        c.goTo(ch, c.ui.value!!.chapters[ch].steps.indexOfFirst { it.id == stepId })
+        idle(100)
+        assertEquals(stepId, c.ui.value!!.current.id)
+        return c to flow
+    }
+
+    /**
+     * DIALOG-08 (tester: « effects_box_7 | send_7_1 | affichage »): « Quand je monte un envoi pendant le tuto, la carte
+     * du tuto reste visible et confirme l'étape. » The effects box is a window over the tutorial's panel: the step's
+     * card is in it, and says the step is done once the send is up (even after the step went on to the next one).
+     */
+    @Test
+    fun dialog08_theEffectsBoxCarriesTheTutorialsCardAndConfirmsTheStep() {
+        val (c, flow) = controllerOn("lead_delay")
+        val go = c.place()!!
+        val ch = go.effects!!
+        val bus = go.send!!
+        TutoHints.active = true
+        TutoHints.send = ch to bus
+        TutoHints.sendNote = c.sendNote(flow.value)
+        val channel = androidx.compose.runtime.mutableStateOf(flow.value.mixer.channels[ch])
+        compose.setContent { PocketStudioTheme { com.pocketstudio.app.mixer.EffectsBox(ch, channel.value, MixerActions()) } }
+        compose.waitForIdle()
+        compose.onNodeWithTag("tuto_box_card").assertExists()
+        compose.onNodeWithTag("tuto_box_card", useUnmergedTree = true).assertTextContains("Envoi", substring = true)
+        // The send made: the project changes, the note is read again (AppRoot), the step ticks and goes on.
+        flow.value = flow.value.copy(mixer = flow.value.mixer.copy(channels = flow.value.mixer.channels.mapIndexed { i, s ->
+            if (i == ch) s.copy(sends = s.sends.mapIndexed { b, v -> if (b == bus) 0.5f else v }) else s
+        }))
+        idle(200)
+        channel.value = flow.value.mixer.channels[ch]
+        TutoHints.sendNote = c.sendNote(flow.value)
+        compose.waitForIdle()
+        compose.onNodeWithTag("tuto_box_card").assertExists()
+        compose.onNodeWithTag("tuto_box_card", useUnmergedTree = true).assertTextContains("✓", substring = true)
+    }
 }

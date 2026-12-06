@@ -2224,7 +2224,16 @@ fun TutoChapterList(ui: TutoUi, goTo: (Int) -> Unit, setLevel: (TutoLevel) -> Un
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text("${i + 1}", style = MaterialTheme.typography.titleMedium, color = Neon.Cyan, modifier = Modifier.width(32.dp))
-                    Text(tutoText(c.title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                    // L28-TUTO-2, TUTOA-11: the chapter being played says so, with the step that keeps it from its tick
+                    // (an example passed with « Suivant » unheard), not a bare « 0/2 ».
+                    val first = c.steps.indexOfFirst { !ui.settled(it) }
+                    Column(Modifier.weight(1f)) {
+                        Text(tutoText(c.title), style = MaterialTheme.typography.titleMedium)
+                        if (i == ui.chapter && !whole) Text(
+                            tr("En cours · il reste l'étape %d", first + 1), style = MaterialTheme.typography.bodySmall, color = Neon.Amber,
+                            modifier = Modifier.testTag("tuto_chapter_now"),
+                        )
+                    }
                     if (whole) Icon(Icons.Filled.CheckCircle, contentDescription = tr("Fait"), tint = Neon.Acid)
                     else Text("$count/${c.steps.size}", color = Neon.TextSecondary)
                 }

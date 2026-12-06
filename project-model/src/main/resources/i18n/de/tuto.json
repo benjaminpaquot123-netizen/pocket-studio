@@ -179,5 +179,6 @@
   "Ta ligne 303 n'est pas encore celle demandée. À revoir : %s.": "Deine 303-Linie ist noch nicht die verlangte. Zu korrigieren: %s.",
   "✓ Étape réussie : ferme cette fenêtre pour la suite.": "✓ Schritt geschafft: Schließ dieses Fenster, um weiterzumachen.",
   "Monte « %1$s » : %2$s": "Dreh „%1$s“ auf: %2$s",
-  "Je le fais": "Ich mach's"
+  "Je le fais": "Ich mach's",
+  "En cours · il reste l'étape %d": "Läuft · Schritt %d fehlt noch"
 }

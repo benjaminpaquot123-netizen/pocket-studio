@@ -427,13 +427,14 @@ fun TutoGridLine(
 ) {
     val said = TutoHints.banner
     androidx.compose.runtime.LaunchedEffect(said) { if (said != null) { kotlinx.coroutines.delay(TUTO_BANNER_MS); if (TutoHints.banner == said) TutoHints.banner = null } }
-    val status = when {
-        said != null -> said
+    val count = when {
         // n° 34: a hit too many (crossed out) is said as such, not as a dotted cell to touch.
         here > 0 && erasing -> trCount(here, "%d coup en trop ici (barré)", "%d coups en trop ici (barrés)")
         here > 0 -> trCount(here, "Encore %d case en pointillé ici", "Encore %d cases en pointillé ici")
         else -> null
     }
+    // L28-TUTO-2, SONS-83: a message no longer takes the count's place for its few seconds: both are said.
+    val status = listOfNotNull(said, count).joinToString(" · ").ifEmpty { null }
     // F048 (tour 9): the pad is on the line right over the cells, with what to do there, so it stays in sight even
     // when the screen's fixed head covers the bar line above it, and while a message shows.
     val near = if (status != null && pad.isNotBlank() && status.contains(pad)) status else listOfNotNull(pad.takeIf { it.isNotBlank() }, status).joinToString(" · ")

@@ -1679,9 +1679,9 @@ internal fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine:
     // L29, TUTOA-32 (seats t9-06, t9-12): a listening step got done while shown (the example ended, the user's song
     // played): its big button stays in its place with its role (« Arrêter » stops, « Écouter l'exemple » replays), and
     // « Suivant → » keeps its own place (no taller « Étape suivante » pushing the rows up). A step already done on
-    // arrival shows its way on alone.
+    // arrival shows its way on alone; so does one with « Bravo » (a listening step never ticks with it).
     val arrivedDone = remember(step.id) { step.id in ui.progress.done }
-    val kept = if (!copyOnScreen && !arrivedDone && !ui.finished && step.id in ui.progress.done)
+    val kept = if (!copyOnScreen && !arrivedDone && !ui.finished && !ui.bravo && step.id in ui.progress.done)
         primaryOf(ui, mineFirst, asUndone = true).takeIf { it == Primary.LISTEN || it == Primary.MINE } else null
     val primary = kept ?: if (copyOnScreen) Primary.NONE else primaryOf(ui, mineFirst).let { if (goInSight && it == Primary.DO && step.spot != TutoController.KEY_SPOT) Primary.NONE else it }
     val wayOnBig = primary == Primary.NEXT

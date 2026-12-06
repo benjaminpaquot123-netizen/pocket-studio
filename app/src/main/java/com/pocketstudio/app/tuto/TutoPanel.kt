@@ -671,6 +671,11 @@ fun TutoKitCard(
     /** The kit is on the phone already, the course under way: « Mettre ces sons » ([download]) rather than a download. */
     onPhone: Boolean = false,
 ) {
+    // L28-TUTO-2, TUTOA-23: « Plus tard » closes the card at once. After a failed load it only cleared the error, and the
+    // offer behind it showed the card again: a second touch was needed.
+    var put by androidx.compose.runtime.saveable.rememberSaveable(style) { androidx.compose.runtime.mutableStateOf(false) }
+    if (put) return
+    val later: () -> Unit = { put = true; later() }
     val shape = RoundedCornerShape(12.dp)
     val pinned = LocalKitPinned.current
     // Tour 9 F016 (t9-28): the size never breaks between its figure and its unit.

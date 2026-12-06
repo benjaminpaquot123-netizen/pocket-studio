@@ -6,6 +6,7 @@
 
 > **TOUR 10 LANCÉ (2026-12-01 11 h 10)** : plan docs/audits/ultra/PLAN-TOUR-10.md rangé (42a5c00e2), règles du chef collées dans CLAUDE.md. Discussions : L5 banc-CI session_014RxrDJuWTfJ7qUWHb6FZPr (eq/tour-10-l5), L1 son-sortie session_014RxrDNydsaNRiu5YHVqygL (eq/tour-10-l1), testeurs tuto/son/écrans (eq/test-*-10). En vérification : eq/paquet-tuto-2 (CI 663), eq/paquet-kicks-libres ebaaa6291. À garder : session_014RxrDLDG62Zmjyucpqb6xk (kicks, attend « reçu »). File : L2, L3, L4 (dès qu'un testeur finit), A2, L6 (après paquet-tuto), L7 (après P1).
 
+> **2026-12-06 03 h 1x** : paquet l02 ENTRÉ (CI 1045 verte, 707bc3cf3) : L02-MIXAGE, L01-TUTO, L02-I18N + test de version v22 (CI 1043 rouge par V19BenTestTest, corrigé f1b34268d). 8 captures périmées signalées (avertissement, dont scene_menu_rename instable) → lot captures. Au travail : L28-TUTO-1.
 > **2026-12-06 01 h 2x** : L02-I18N fini ef9eb9b2 (2,60 $, archivée), fusionné dans eq/paquet-l02 e8060c80e, CI relancée. Ouvert L28-TUTO-1 session_014RxrDLegHhj5p7ENibB5g5 (eq/l28-tuto-1 depuis e8060c80e ; CMA-51, DIALOG-04, DIALOG-08, CMA-70, SEA-09, SEA-37, SONS-16, SONS-30 ; fichiers mixer Console/MixerScreen/EffectsBox/EffectsPanel, tuto*, Spotlight, SessionScreen, TrackBar). Reste L28 (7 défauts) → L28-TUTO-2.
 > **2026-12-06 01 h 0x** : L01-TUTO fini c766495a (25,49 $, archivée) : corrigés 4/16 (TUTOA-29, SONS-05, TUTOA-26, TUTOB-24) ; tentés 9 (TUTOA-25, SEA-06, CMA-36, SONS-49, TUTOA-09, TUTOA-27, CMA-32, CMA-41, TUTOA-14 ; sweep 0 bloqué, 0 grave neuf) ; laissés TUTOB-22, SEA-72 (AppRoot/GuideNav → lot AppRoot), CMA-44 (PianoRoll → lot PianoRoll). Fusionné dans eq/paquet-l02 5616afd57. Ouvert L02-I18N session_014RxrDNjy6gritMK9twHTwP (eq/l02-i18n) ; CI du paquet après son « fini ».
 > **2026-12-06 00 h 4x** : paquet l02 CI 1041 ROUGE (fceae8589) : 3 tests de traduction (hi « Remplacer » traduit deux fois ; en/mixer.json « Brillant %d », « Sombre %d » inutilisés ; ko « 바꿉니다 » au lieu du 해요체) + 35 captures à refaire. Correction L02-I18N à ouvrir dès que L01-TUTO finit (une seule équipe de réparation, Benjamin).
@@ -110,13 +111,10 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-06 · paquet 9 : CI 1043 rouge (Unit tests (shard 3/6), Build, unit tests, screenshots) ; juge 166 (avant 166) ; captures 4 périmées
-  - tête : e8060c80 · paquet suivant : fermé tant que ce n'est pas vert
-  - CI 1043 : Unit tests (shard 3/6) : rouge
-  - CI 1043 : Build, unit tests, screenshots : rouge
-  - CI 1043 : Publish APK : sauté
+- 2026-12-06 · paquet 9 : CI 1045 verte ; juge 166 (avant 166) ; captures 8 périmées
+  - tête : 707bc3cf · paquet suivant : fermé tant que ce n'est pas vert
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
-  - captures 4 périmées (travail « Build, unit tests, screenshots »)
+  - captures 8 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
 - 17 h 3z : L27 SESSION FINI 55285fcc (6,57 $, archivée) ; tenté CAPTURES-3/4, MODELE-3/4, SESSION-SYNTH-3 partiel ; bloqués MODELE-1/2 et Couplet PartIntents (→ L30), SORTIE-6, AUDIT-1-4, RET-206c, SYNTH-3 AppRoot:3009 (→ L17). Ajouté au paquet lv (8ed3c4e83 = ccr + L21 + L05 + L27, CI en attente d'une place). Ouvert L30 MODELE session_014RxrDNwzephCfK2N8GLnaA (eq/l30-modele, depuis eq/l27-session).
 - 17 h 4x : paquet er CI 946 ROUGE : ScenariosVraisEcransTabletteTest#theSongIsLeftWhilePlayingForAnotherProjectThenComesBackIntact (autre projet absent de « Mes projets ») + 53 captures du guide changées → extrait envoyé à L17 (bâti sur er). Une place de CI libérée → paquet lv lancé.

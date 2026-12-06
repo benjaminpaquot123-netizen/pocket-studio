@@ -135,10 +135,39 @@ Charge mesurée par le relecteur sur les 437 défauts (part propre / borne haute
 | Tuto en un seul couloir | 50 à 133 défauts : c'est le bouchon | Deux couloirs tuto, Accueil et Rythme fusionnés |
 | « Dix » | CI et Maven plafonnent | Six d'abord, dix après preuve |
 
+## 9. Deuxième relecture, « pour démonter » (Fable, 2026-12-06 tard ; Benjamin : « par un qui sait le démonter »)
+
+Lecture seule, cinq minutes, chiffres remesurés. La section 8 ne tient pas telle quelle : **ce qui limite, ce n'est pas le nombre de couloirs, c'est la porte d'entrée (la CI)**. Cette section fait foi là où elle contredit la section 8.
+
+### 9.1 Constats
+
+1. **Bloquant : la règle 8.3-3 (une zone de traduction par couloir) est inapplicable.** Reformuler une phrase laisse l'ancienne orpheline dans sa zone d'origine, et `I18nCatalogTest.noTranslationIsLeftUnused` rougit tant qu'elle n'est pas retirée des 14 langues, ce que la règle réservait au couloir 0. Mesure : 40 des 42 commits de traduction depuis le 20 novembre touchent une zone existante ; 33 zones sur 78 servent au moins trois couloirs.
+2. **Grave : la même phrase dans deux couloirs.** `aFrenchTextHasOneTranslationAcrossAreas` exige 14 traductions identiques (138 phrases déjà en double : « Fermer », « Continuer », « Nom »). Deux équipes vertes chacune, rouges ensemble. Les pluriels n'ont qu'une zone en dur, `plurals` : c'est le rouge actuel de `eq/l31-ci`.
+3. **Bloquant : la porte d'entrée est en série.** Chaque paquet entré périme la CI des autres (« une tête qui contient l'intégration du moment »). Sur les 40 derniers passages : 24 CI de paquet, 11 vertes, soit 38 % de vert par essai ; CI verte en 33 min. Débit : environ **deux lots entrés par heure**, quand six équipes en produisent six.
+4. **Grave : le tri par texte ne dit pas où se fait la correction.** Vagues 1 et 2 : 288 défauts, 77 à cheval (27 %), 39 touchent le couloir 0. `RhythmViewModel.kt` : cité par un seul défaut, modifié par 38 commits depuis le 20 novembre.
+5. **Grave : le couloir 1b (leçons) est vide** : 0 défaut propre, 7 à cheval ; 1a en a 8. `TutoChecks`, `TutoCourse`, `TutoKit` sont dans `project-model`, et le balayage du robot met de toute façon le tuto en file.
+6. **Mineur : le tableau 8.2 est faux** (la colonne bloquants et graves totalise 190 pour 53 réels ; le couloir 0 n'est pas compté). Offre propre par couloir : 8 à 34 défauts ; à 7 par lot, la moitié des couloirs est vide après trois passes.
+
+### 9.2 Ce qui change (version 3)
+
+1. **D'abord le taux de vert, pas le nombre d'équipes.** L31-CI élargi contient en plus : un script qui retire les traductions orphelines (rouge puis vert), joué par le chef à l'assemblage de chaque paquet ; `:project-model:test` sur la tête assemblée avant de lancer la CI.
+2. **Traductions** : on garde les zones existantes. Pré-vol de chaque lot : chercher la phrase dans toutes les zones et recopier les traductions déjà là. `plurals.json` et les cliquets au couloir 0 seulement.
+3. **Un seul couloir tuto**, avec `project-model/.../tuto/` et `tuto*.json`.
+4. **Un lot « couloir 0 » par passe**, nourri par les « bloqués hors liste » des autres lots, groupés.
+5. **Montée par paliers, sur preuve** :
+   - reprise : **trois équipes** (comme aujourd'hui) pendant que L31-CI répare la porte ;
+   - quatre à cinq quand cinq paquets de suite sont verts à plus de 80 % ;
+   - six avec des paquets empilés (le paquet B se bâtit sur A sans attendre son entrée), pendant trois passes au plus, tant que les couloirs ont de quoi manger ;
+   - **dix : non, tant que la porte prend 33 minutes.** Il n'y a ni le débit ni assez de défauts par couloir.
+
+### 9.3 Non vérifié
+
+Durée réelle d'un lot ; le « 30 % de rouge par lot » ; le plafond de jobs GitHub à plusieurs CI de front ; les fichiers de correction réels (le tri ne lit que `TRI-BASE.md`).
+
 ## 7. Ce qui n'est pas vert
 
 - `eq/l31-ci` : deux rouges (pluriels pl/ar, shard 1 trop long). Quatre lots finis attendent derrière.
 - 437 défauts ouverts, dont 6 bloquants et 47 graves.
 - Test de vitesse moteur : vert, mais rougit au hasard selon la charge.
 - `FILE-PRIORITE.md` n'est pas découpée par couloir (trois lots libres de front en moyenne) : lot de tri à faire avant d'ouvrir.
-- Dix équipes : pas prouvé. Six tenables après L31-CI et le tri ; plafond de jobs GitHub non mesuré.
+- Section 8 contredite par la section 9 : dix équipes ne tient pas, la CI n'est verte que 38 % du temps (11 sur 24).

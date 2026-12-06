@@ -1874,3 +1874,4 @@
 - 2026-12-06 : L02-I18N a coûté 2,60 $ (> 2 $) : 35 captures refaites, le coût vient des captures ; lots de traduction gardés petits. Retour arrière : aucun.
 - 2026-12-06 : L28-TUTO-1 a coûté 13,09 $ (> 2 $) pour 8 défauts tuto ; plafond 8 gardé, à revoir si le suivant dépasse encore 10 $. Retour arrière : lots tuto de 6.
 - 2026-12-06 : L28-TUTO-2 a coûté 12,65 $ (> 10 $) pour 8 défauts tuto ; plafond des lots tuto ramené à 6 (L29-TUTO-1). Retour arrière : remonter à 8 si un lot de 6 coûte moins de 6 $.
+| 2026-12-06 | L29-TUTO-1 a coûté 15,60 $ (> 6 $) | plafond des lots tuto maintenu à 6 défauts | revenir à 8 si un lot de 6 coûte moins de 6 $ |

@@ -3,6 +3,8 @@ package com.pocketstudio.app.nav
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import com.pocketstudio.app.human.ScreenText
+import androidx.compose.ui.test.onRoot
+import com.github.takahirom.roborazzi.captureRoboImage
 import org.junit.After
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
@@ -11,6 +13,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 
 /**
  * L31-GUIDE-1. The Guide's « Ouvrir le clavier » (card « Enregistre une mélodie ») lights « ● Enregistrer ma mélodie » and
@@ -22,6 +25,7 @@ import org.robolectric.annotation.Config
  *   keys' tab the Guide's bar was gone while the bubble sent the user to it.
  */
 @RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
 class L31GuideSpotTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
@@ -71,6 +75,7 @@ class L31GuideSpotTest {
         assertNotNull("the bubble names the Guide's bar: it is there", bar)
         assertTrue("the bubble $bubble sits on the Guide's bar $bar", !bubble.overlaps(bar!!))
         coversNothing(bar)
+        compose.onRoot().captureRoboImage("screenshots/l31-guide/spot_upright.png")
     }
 
     /** CMA-104: lying down, the bubble sends to a bar that is there, whole. */
@@ -84,6 +89,7 @@ class L31GuideSpotTest {
         assertTrue("the Guide's bar is cut: ${node.boundsInRoot} of ${Tour6Shell.whole(node)}", node.boundsInRoot.height >= Tour6Shell.whole(node).height - 1f)
         assertTrue("the bubble ${shell.bounds("guide_spot")} sits on the Guide's bar $bar", !shell.bounds("guide_spot")!!.overlaps(bar!!))
         coversNothing(bar)
+        compose.onRoot().captureRoboImage("screenshots/l31-guide/spot_lying.png")
     }
 
     /** SEA-43: the Guide's bar hides no tab and no key of the keyboard (its bottom row). */

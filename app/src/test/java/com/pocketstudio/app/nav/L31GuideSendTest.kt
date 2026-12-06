@@ -2,6 +2,8 @@ package com.pocketstudio.app.nav
 
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onRoot
+import com.github.takahirom.roborazzi.captureRoboImage
 import org.junit.After
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -9,6 +11,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 
 /**
  * L31-GUIDE-1, SEA-62 (tour 6 lotF/a #23, it, 8" tablet, text at 130 %, Mode simple): on « Condividi » the Guide's open
@@ -16,6 +19,7 @@ import org.robolectric.annotation.Config
  * « Quand le Guide propose ses 4 boutons sur Envoyer, les 4 sont visibles au-dessus de la barre du bas. »
  */
 @RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w600dp-h1006dp-port-hdpi")
 class L31GuideSendTest {
     @get:Rule
@@ -43,5 +47,6 @@ class L31GuideSendTest {
         val cut = seen.filter { it.boundsInRoot.height < Tour6Shell.whole(it).height - 1f || Tour6Shell.whole(it).bottom > floor + 1f }
             .map { "${Tour6Shell.name(it)} laid out at ${Tour6Shell.whole(it)}, in view ${it.boundsInRoot}, the floor at $floor" }
         assertTrue("the Guide's buttons are cut on Condividi:\n" + cut.joinToString("\n"), cut.isEmpty())
+        compose.onRoot().captureRoboImage("screenshots/l31-guide/send_guide_open.png")
     }
 }

@@ -1939,8 +1939,8 @@ private fun besideFits(words: List<String>, nextWords: String): Boolean {
             val buttons = words.map { (longest(it) + px(" ")) * floor + (18.dp + 6.dp + 10.dp * 2 + 2.dp).toPx() }
             // The filled way on (F004): its longest word, its arrow, its padding.
             val next = longest(nextWords) * floor + (18.dp + 6.dp + 10.dp * 2).toPx()
-            // The panel's padding (14 dp each side), « ← » (48 dp), the gaps (6 dp).
-            val room = (width - 28.dp - 48.dp - 6.dp * (words.size + 1)).toPx()
+            // The panel's padding (14 dp each side), « ← » with « Précédent » under it (ARROW_WORD_WIDTH), the gaps (6 dp).
+            val room = (width - 28.dp - ARROW_WORD_WIDTH - 6.dp * (words.size + 1)).toPx()
             // Tour 9 (F014 under F004): the buttons and the way on share the row evenly (each weighs one): each fits its share.
             val share = room / (words.size + 1)
             (buttons + next).all { it <= share }

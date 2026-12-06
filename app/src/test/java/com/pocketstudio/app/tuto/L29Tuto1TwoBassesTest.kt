@@ -21,7 +21,7 @@ import org.robolectric.Shadows.shadowOf
 import java.time.Duration
 
 /**
- * L29, SONS-78 (seat t9-39): in a 303 style, « Créer la piste Basse » made a « Basse » track next to the « Acid 303 »
+ * L29, SONS-78 (seat t9-39): in a style with a 303 line, « Créer la piste Basse » made a « Basse » track next to the « Acid 303 »
  * already there, and nothing said why two basses. Acceptance: « Quand le tuto me fait créer la piste Basse, je n'ai pas
  * deux basses sans savoir pourquoi. » Once the track is made, the panel says what the 303 is beside it.
  */
@@ -52,7 +52,7 @@ class L29Tuto1TwoBassesTest {
     fun theBassTrackMadeSaysWhatThe303Is() {
         val bad = ArrayList<String>()
         var met = 0
-        for (style in listOf("acid_house", "acid_techno", "acidcore")) for (level in TutoLevel.entries) {
+        for (style in com.pocketstudio.model.tuto.TutoCourse.STYLES) for (level in TutoLevel.entries) {
             val target = TutoTarget.of(style) ?: continue
             if (target.acid == null) continue
             val flow = MutableStateFlow<Project>(target.blank())

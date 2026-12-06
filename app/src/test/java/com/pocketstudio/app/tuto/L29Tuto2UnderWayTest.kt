@@ -4,6 +4,8 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertTextEquals
+import com.pocketstudio.model.i18n.tr
 import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.app.projects.ProjectsActions
 import com.pocketstudio.app.projects.ProjectsScreen
@@ -60,7 +62,7 @@ class L29Tuto2UnderWayTest {
         compose.setContent {
             PocketStudioTheme { ProjectsScreen(ProjectsUi(projects = listOf(info("a", "techno 132 bpm"), info("c", "sans tuto")), loading = false), "c", emptyList(), ProjectsActions()) }
         }
-        compose.onNodeWithTag("project_tuto_a").assertIsDisplayed()
+        compose.onNodeWithTag("project_tuto_a", useUnmergedTree = true).assertIsDisplayed().assertTextEquals(tr(TutoResume.UNDER_WAY_TAG))
         assertEquals(0, compose.onAllNodes(androidx.compose.ui.test.hasTestTag("project_tuto_c")).fetchSemanticsNodes().size)
     }
 }

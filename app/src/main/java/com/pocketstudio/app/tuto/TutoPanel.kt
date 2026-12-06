@@ -2296,6 +2296,22 @@ fun TutoChooser(
             LevelCard(tr("Facile"), tr("Une quinzaine de chapitres, des mots simples, les écrans du Mode simple."), level == TutoLevel.Facile, "tuto_level_easy", Modifier.weight(1f)) { level = TutoLevel.Facile }
             LevelCard(tr("Pro"), tr("Tout le vocabulaire : piano roll, synthé, courbes, envois d'effets, mix et master."), level == TutoLevel.Pro, "tuto_level_pro", Modifier.weight(1f)) { level = TutoLevel.Pro }
         }
+        // TUTOA-61: a course under way elsewhere is said, with its project, before another one starts.
+        val context = androidx.compose.ui.platform.LocalContext.current
+        val under by androidx.compose.runtime.produceState(others.orEmpty(), others) {
+            if (others == null) value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                runCatching { TutoResume.underWay(com.pocketstudio.app.projects.projectCatalog(context).list(), PrefsTutoStore(context)::load) }.getOrDefault(emptyList())
+            }
+        }
+        if (under.isNotEmpty()) Column(
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Neon.Amber.copy(alpha = 0.14f)).border(1.dp, Neon.Amber, RoundedCornerShape(12.dp))
+                .padding(12.dp).testTag("tuto_under_way"),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            under.take(3).forEach { Text(TutoResume.line(it), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold) }
+            if (under.size > 3) Text("+ ${under.size - 3}", style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+            Text(tr(TutoResume.UNDER_WAY_NOTE), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+        }
         Text(tr("Choisis ton style"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             val (ready, soon) = StarterWizard.STYLES.partition { it.id in TutoCourse.STYLES }

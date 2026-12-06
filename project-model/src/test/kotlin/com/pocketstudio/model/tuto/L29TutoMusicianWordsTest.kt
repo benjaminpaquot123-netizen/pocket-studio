@@ -15,7 +15,7 @@ class L29TutoMusicianWordsTest {
     /** The trade word as the course writes it, and a word its plain note must hold. */
     private val words = listOf(
         Regex("""[Pp]hrygien""") to "hrygien",
-        Regex("""contretemps""") to "contretemps",
+        Regex("""contretemps""") to "ontretemps",
         Regex("""\bcroches?\b""") to "roche",
         Regex("""\bhoover\b""") to "oover",
         Regex("""\bstabs?\b""") to "tab",

@@ -193,5 +193,12 @@
   "Monte « %1$s » : %2$s": "「%1$s」を上げましょう：%2$s",
   "Je le fais": "自分でやる",
   "En cours · il reste l'étape %d": "進行中 · 残りはステップ %d",
-  "Piste Basse créée. « Acid 303 » est une autre machine, à part : les étapes du tuto parlent de cette piste Basse.": "ベーストラックを作成しました。「Acid 303」は別のマシンです。チュートリアルの手順はこのベーストラックについてです。"
+  "Piste Basse créée. « Acid 303 » est une autre machine, à part : les étapes du tuto parlent de cette piste Basse.": "ベーストラックを作成しました。「Acid 303」は別のマシンです。チュートリアルの手順はこのベーストラックについてです。",
+  "Phrygien : une gamme mineure très sombre, un peu orientale.": "フリジアン：とても暗い、少し東洋的なマイナースケール。",
+  "Contretemps : entre deux temps, là où le pied ne tape pas.": "裏拍：2つの拍の間、足でリズムを取らないところ。",
+  "Croche : un demi-temps ; double croche : un quart de temps.": "8分音符：半拍。16分音符：4分の1拍。",
+  "Hoover : un gros synthé qui hurle, typique de la rave des années 90.": "フーバー：90年代レイブ定番の、叫ぶような太いシンセ。",
+  "Stab : un accord court et sec, joué comme un coup.": "スタブ：一撃のように弾く、短く乾いたコード。",
+  "Riff : une petite phrase qui revient en boucle.": "リフ：何度も戻ってくる短いフレーズ。",
+  "LFO : ce qui fait bouger le son en boucle, tout seul (un vibrato, un « wouah »).": "LFO：音をひとりでにループで揺らすもの（ビブラートや「ワウ」）。"
 }

@@ -193,5 +193,12 @@
   "Monte « %1$s » : %2$s": "‘%1$s’을(를) 올리세요: %2$s",
   "Je le fais": "직접 해볼게요",
   "En cours · il reste l'étape %d": "진행 중 · %d단계가 남았어요",
-  "Piste Basse créée. « Acid 303 » est une autre machine, à part : les étapes du tuto parlent de cette piste Basse.": "베이스 트랙을 만들었어요. “Acid 303”은 별도의 기계예요. 튜토리얼 단계는 이 베이스 트랙에 관한 거예요."
+  "Piste Basse créée. « Acid 303 » est une autre machine, à part : les étapes du tuto parlent de cette piste Basse.": "베이스 트랙을 만들었어요. “Acid 303”은 별도의 기계예요. 튜토리얼 단계는 이 베이스 트랙에 관한 거예요.",
+  "Phrygien : une gamme mineure très sombre, un peu orientale.": "프리지안: 아주 어둡고 약간 동양적인 단음계예요.",
+  "Contretemps : entre deux temps, là où le pied ne tape pas.": "엇박: 두 박 사이, 발로 박자를 짚지 않는 곳이에요.",
+  "Croche : un demi-temps ; double croche : un quart de temps.": "8분음표: 반 박, 16분음표: 4분의 1박이에요.",
+  "Hoover : un gros synthé qui hurle, typique de la rave des années 90.": "후버: 90년대 레이브의 대표적인, 울부짖는 듯한 큰 신스예요.",
+  "Stab : un accord court et sec, joué comme un coup.": "스탭: 한 방처럼 치는 짧고 건조한 코드예요.",
+  "Riff : une petite phrase qui revient en boucle.": "리프: 계속 되돌아오는 짧은 프레이즈예요.",
+  "LFO : ce qui fait bouger le son en boucle, tout seul (un vibrato, un « wouah »).": "LFO: 소리를 스스로 반복해서 움직이게 하는 것(비브라토, “와우”)이에요."
 }

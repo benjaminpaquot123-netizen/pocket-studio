@@ -96,6 +96,13 @@ object TutoKit {
         PLAIN_MACHINES.takeIf { MACHINES.containsMatchIn(text) },
         PLAIN_DORIAN.takeIf { "dorien" in text.lowercase() },
         PLAIN_GHOST.takeIf { "fantôme" in text },
+        PLAIN_PHRYGIAN.takeIf { "phrygien" in text.lowercase() },
+        PLAIN_OFFBEAT.takeIf { "contretemps" in text },
+        PLAIN_EIGHTH.takeIf { EIGHTH.containsMatchIn(text) },
+        PLAIN_HOOVER.takeIf { HOOVER.containsMatchIn(text) },
+        PLAIN_STAB.takeIf { STAB.containsMatchIn(text) },
+        PLAIN_RIFF.takeIf { RIFF.containsMatchIn(text) },
+        PLAIN_LFO.takeIf { LFO.containsMatchIn(text) },
     )
 
     private val DECIBELS = Regex("""−\d+(,\d+)? dB""")
@@ -104,6 +111,20 @@ object TutoKit {
     const val PLAIN_MACHINES = "909, 808, 707, 303 : des machines à rythmes et à basse des années 80, célèbres ; l'appli a leurs sons."
     const val PLAIN_DORIAN = "Dorien (ou « Dorienne ») : une gamme mineure, douce et un peu jazz."
     const val PLAIN_GHOST = "Note fantôme : un coup très doux, qu'on entend à peine."
+
+    // L29-TUTO-3, TUTOB-27: the other trade words a beginner met with nothing to tell what they are.
+    private val EIGHTH = Regex("""(?<!\p{L})croches?(?!\p{L})""")
+    private val HOOVER = Regex("""(?<!\p{L})hoover(?!\p{L})""")
+    private val STAB = Regex("""(?<!\p{L})stabs?(?!\p{L})""")
+    private val RIFF = Regex("""(?<!\p{L})riffs?(?!\p{L})""")
+    private val LFO = Regex("""(?<!\p{L})LFO(?!\p{L})""")
+    const val PLAIN_PHRYGIAN = "Phrygien : une gamme mineure très sombre, un peu orientale."
+    const val PLAIN_OFFBEAT = "Contretemps : entre deux temps, là où le pied ne tape pas."
+    const val PLAIN_EIGHTH = "Croche : un demi-temps ; double croche : un quart de temps."
+    const val PLAIN_HOOVER = "Hoover : un gros synthé qui hurle, typique de la rave des années 90."
+    const val PLAIN_STAB = "Stab : un accord court et sec, joué comme un coup."
+    const val PLAIN_RIFF = "Riff : une petite phrase qui revient en boucle."
+    const val PLAIN_LFO = "LFO : ce qui fait bouger le son en boucle, tout seul (un vibrato, un « wouah »)."
 
     /**
      * The ready step's [text] as shown: while the style's kit is [pending] (its card offered), a text that speaks

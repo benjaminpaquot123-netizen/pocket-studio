@@ -193,5 +193,12 @@
   "Monte « %1$s » : %2$s": "“%1$s” बढ़ाएँ: %2$s",
   "Je le fais": "ख़ुद करें",
   "En cours · il reste l'étape %d": "चल रहा है · चरण %d बाकी है",
-  "Piste Basse créée. « Acid 303 » est une autre machine, à part : les étapes du tuto parlent de cette piste Basse.": "बेस ट्रैक बन गया। “Acid 303” एक अलग मशीन है: ट्यूटोरियल के चरण इसी बेस ट्रैक की बात करते हैं।"
+  "Piste Basse créée. « Acid 303 » est une autre machine, à part : les étapes du tuto parlent de cette piste Basse.": "बेस ट्रैक बन गया। “Acid 303” एक अलग मशीन है: ट्यूटोरियल के चरण इसी बेस ट्रैक की बात करते हैं।",
+  "Phrygien : une gamme mineure très sombre, un peu orientale.": "फ़्रिजियन: एक बहुत गहरा माइनर स्केल, थोड़ा पूर्वी अंदाज़ का।",
+  "Contretemps : entre deux temps, là où le pied ne tape pas.": "ऑफ़बीट: दो बीट्स के बीच, जहाँ पैर ताल नहीं देता।",
+  "Croche : un demi-temps ; double croche : un quart de temps.": "आठवाँ नोट: आधी बीट; सोलहवाँ नोट: चौथाई बीट।",
+  "Hoover : un gros synthé qui hurle, typique de la rave des années 90.": "हूवर: 90 के दशक के रेव का खास, चीखता हुआ बड़ा सिंथ।",
+  "Stab : un accord court et sec, joué comme un coup.": "स्टैब: छोटा, सूखा कॉर्ड, एक चोट की तरह बजाया जाता है।",
+  "Riff : une petite phrase qui revient en boucle.": "रिफ़: एक छोटा वाक्यांश जो बार-बार लौटता है।",
+  "LFO : ce qui fait bouger le son en boucle, tout seul (un vibrato, un « wouah »).": "LFO: जो आवाज़ को अपने-आप लूप में हिलाता है (वाइब्रेटो, “वाह”)।"
 }

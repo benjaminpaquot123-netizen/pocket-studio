@@ -193,5 +193,12 @@
   "Monte « %1$s » : %2$s": "“%1$s” değerini yükselt: %2$s",
   "Je le fais": "Ben yaparım",
   "En cours · il reste l'étape %d": "Devam ediyor · %d. adım kaldı",
-  "Piste Basse créée. « Acid 303 » est une autre machine, à part : les étapes du tuto parlent de cette piste Basse.": "Bas parçası oluşturuldu. “Acid 303” ayrı bir makine: eğitimin adımları bu Bas parçasıyla ilgili."
+  "Piste Basse créée. « Acid 303 » est une autre machine, à part : les étapes du tuto parlent de cette piste Basse.": "Bas parçası oluşturuldu. “Acid 303” ayrı bir makine: eğitimin adımları bu Bas parçasıyla ilgili.",
+  "Phrygien : une gamme mineure très sombre, un peu orientale.": "Frigyen: çok karanlık, biraz doğulu bir minör dizi.",
+  "Contretemps : entre deux temps, là où le pied ne tape pas.": "Ara vuruş: iki vuruşun arası, ayağın vurmadığı yer.",
+  "Croche : un demi-temps ; double croche : un quart de temps.": "Sekizlik: yarım vuruş; on altılık: çeyrek vuruş.",
+  "Hoover : un gros synthé qui hurle, typique de la rave des années 90.": "Hoover: 90'lar rave'inin tipik, uluyan büyük synth'i.",
+  "Stab : un accord court et sec, joué comme un coup.": "Stab: bir darbe gibi çalınan kısa, kuru bir akor.",
+  "Riff : une petite phrase qui revient en boucle.": "Riff: sürekli geri dönen küçük bir cümle.",
+  "LFO : ce qui fait bouger le son en boucle, tout seul (un vibrato, un « wouah »).": "LFO: sesi kendi kendine döngüde hareket ettiren şey (bir vibrato, bir “vav”)."
 }

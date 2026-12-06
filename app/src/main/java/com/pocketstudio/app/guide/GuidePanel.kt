@@ -48,6 +48,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.layoutId
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
@@ -233,16 +234,22 @@ fun GuidePanel(
 ) {
     val scroll = rememberScrollState()
     // Tour 6, G1: « ↓ La suite » adds its own line to the panel while the card goes on below (the card's choices keep the
-    // room they had: GuideJourneyTest's budget).
-    val sized = if (height != null) modifier.fillMaxWidth().height(height + if (scroll.canScrollForward) MORE_BELOW_HEIGHT else 0.dp) else modifier
+    // room they had: GuideJourneyTest's budget). L31-GUIDE-1, SEA-62: so do the card's small actions, on a line of their own
+    // under the scroll (in one pass: the card does not move under a finger when they come).
     // The window's edge beats softly (a double heartbeat), drawn only: the panel is not recomposed for it.
     val beat = rememberGuideBeat(animated = !reducedMotion)
-    Column(sized.background(Neon.Background).guideEdge(beat, Neon.Cyan).testTag("guide_panel")) {
+    val shown = if (ui.loading) null else selected?.let { ui.cards[it] } ?: ui.alerts.firstOrNull() ?: ui.next
+    // Upright on a wide screen only (a tablet): on a phone that line wraps and takes the room of the card's own choices
+    // (Tour7GuideTargetInPanelTest); the panels' heights do not tell them apart (a 360 dp phone gets 264 dp, the 8-inch
+    // tablet at 130 % 261 dp).
+    val actionsApart = height != null && androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp >= ACTIONS_APART_FROM_WIDTH
+    androidx.compose.ui.layout.Layout(
+        modifier = (if (height != null) modifier.fillMaxWidth() else modifier).background(Neon.Background).guideEdge(beat, Neon.Cyan).testTag("guide_panel"),
+        content = {
         GuideBar(ui, open = true, toggle = actions.toggle)
         // Another card shown (decided, picked in the plan): back to the top, where the card is.
-        val shownId = if (ui.loading) null else (selected?.let { ui.cards[it] } ?: ui.alerts.firstOrNull() ?: ui.next)?.id
-        androidx.compose.runtime.LaunchedEffect(shownId) { scroll.animateScrollTo(0) }
-        Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.TopCenter) {
+        androidx.compose.runtime.LaunchedEffect(shown?.id) { scroll.animateScrollTo(0) }
+        Box(Modifier.fillMaxWidth().layoutId(SCROLL_ID), contentAlignment = Alignment.TopCenter) {
             Column(
                 // Tour 6, G1 (seat F a #23: the card's own buttons cut at the panel's edge, no sign of more): the edge
                 // where more waits fades, and the line « ↓ La suite » under it brings it up.
@@ -255,13 +262,13 @@ fun GuidePanel(
                 if (ui.loading) {
                     Text(tr("Le Guide lit ton morceau…"), color = Neon.TextSecondary, modifier = Modifier.testTag("guide_loading").semantics { liveRegion = LiveRegionMode.Polite })
                 } else {
-                    PanelBody(ui, selected, listen, actions, reference, aloneCard)
+                    PanelBody(ui, selected, listen, actions, reference, aloneCard, footer = !actionsApart)
                 }
                 Spacer(Modifier.height(8.dp))
             }
         }
         // A line of its own under the card, never over it (a sign drawn over the card's edge took the touches meant for
-        // the buttons under it); the panel is that line higher while it shows ([sized]): the card keeps its room.
+        // the buttons under it); the panel is that line higher while it shows: the card keeps its room.
         if (scroll.canScrollForward) {
             val scope = androidx.compose.runtime.rememberCoroutineScope()
             MoreBelow {
@@ -269,8 +276,41 @@ fun GuidePanel(
                 scope.launch { scroll.animateScrollBy(scroll.viewportSize * MORE_BELOW_SHARE) }
             }
         }
+        if (shown != null && actionsApart) {
+            val picked = selected != null && shown.id != (ui.alerts.firstOrNull() ?: ui.next)?.id
+            CardActions(
+                shown, picked, actions,
+                Modifier.widthIn(max = 720.dp).fillMaxWidth()
+                    .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
+                    .padding(horizontal = 12.dp).padding(bottom = 2.dp).testTag("guide_card_actions"),
+            )
+        }
+        },
+    ) { measurables, constraints ->
+        val loose = constraints.copy(minWidth = 0, minHeight = 0)
+        val others = measurables.filter { it.layoutId != SCROLL_ID }.map { it.measure(loose) }
+        val fixed = others.sumOf { it.height }
+        val bar = others.firstOrNull()?.height ?: 0
+        val room = if (constraints.hasBoundedHeight) constraints.maxHeight - fixed else Int.MAX_VALUE
+        val wanted = if (height != null) height.roundToPx() - bar else room
+        val scrollHeight = wanted.coerceAtMost(room).coerceAtLeast(0)
+        val box = measurables.first { it.layoutId == SCROLL_ID }.measure(loose.copy(minHeight = scrollHeight, maxHeight = scrollHeight))
+        val width = constraints.maxWidth
+        layout(width, (fixed + scrollHeight).coerceIn(constraints.minHeight, constraints.maxHeight)) {
+            var y = 0
+            others.firstOrNull()?.let { it.placeRelative((width - it.width) / 2, 0); y = it.height }
+            box.placeRelative((width - box.width) / 2, y)
+            y += box.height
+            others.drop(1).forEach { it.placeRelative((width - it.width) / 2, y); y += it.height }
+        }
     }
 }
+
+/** The layout id of the panel's scrolled part (the rest keeps its own height). */
+private const val SCROLL_ID = "guide_scroll"
+
+/** The screen's width (dp) from which the card's small actions stand on their own line under the scroll (SEA-62). */
+private const val ACTIONS_APART_FROM_WIDTH = 440
 
 /** How much of the panel's height « ↓ La suite » scrolls. */
 private const val MORE_BELOW_SHARE = 0.7f
@@ -294,7 +334,7 @@ private fun MoreBelow(onClick: () -> Unit) {
 }
 
 @Composable
-private fun PanelBody(ui: GuideUi, selected: String?, listen: GuideListenUi?, actions: GuidePanelActions, reference: String?, aloneCard: String?) {
+private fun PanelBody(ui: GuideUi, selected: String?, listen: GuideListenUi?, actions: GuidePanelActions, reference: String?, aloneCard: String?, footer: Boolean) {
                 // The bar says the step and how far; « Où on en est » in full comes first only to welcome a
                 // return after days, else under the card (the decision stays in sight on a phone).
                 if (ui.back) WhereWeAre(ui)
@@ -303,7 +343,7 @@ private fun PanelBody(ui: GuideUi, selected: String?, listen: GuideListenUi?, ac
                     val picked = selected != null && shown.id != (ui.alerts.firstOrNull() ?: ui.next)?.id
                     // G4: a card of the levels needs the song's measures (each track alone, mono, phone).
                     androidx.compose.runtime.LaunchedEffect(shown.id, ui.measured) { if (shown.stage == 6 && !ui.measured) actions.measure() }
-                    GuideCard(shown, listen, actions, picked = picked, measuring = ui.measuring, reference = reference, alone = aloneCard == shown.id)
+                    GuideCard(shown, listen, actions, picked = picked, measuring = ui.measuring, reference = reference, alone = aloneCard == shown.id, footer = footer)
                 } else {
                     Text(ui.summary.firstOrNull() ?: tr("Tout est fait"), style = MaterialTheme.typography.titleMedium, modifier = Modifier.testTag("guide_all_done"))
                 }
@@ -388,6 +428,8 @@ fun GuideCard(
     measuring: Boolean = false, reference: String? = null,
     /** Its sound is heard alone in a loop now (« Écouter seul »). */
     alone: Boolean = false,
+    /** False: the panel shows the card's small actions on a line of its own, under its scroll ([CardActions]). */
+    footer: Boolean = true,
 ) {
     val learn = LocalLearn.current
     // A card about one sound (chapter 1: the kick, the bass…): « Écouter seul » first, the loop kept while it shows.
@@ -509,15 +551,28 @@ fun GuideCard(
         val word = SoundGlossary.ALL.firstOrNull { it.key == card.lexicon }
         // G5: the card's word, heard and said in a line before the decision (« pré-entraînement »); the glossary one touch further.
         if (word != null) WordLine(word, learn, actions.stopListen)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(2.dp), modifier = Modifier.padding(top = 4.dp)) {
-            // A card picked in the plan: the way back to the one in progress.
-            if (picked) SmallAction("← " + tr("Revenir à l'étape en cours"), "guide_back_to_next") { actions.select(null) }
-            if (!card.status.settled && card.status != GuideStatus.LATER) SmallAction(tr("Plus tard"), "guide_later") { actions.later(card.id) }
-            if (!card.status.settled) SmallAction(tr("Sauter"), "guide_skip") { actions.skip(card.id) }
-            if (word != null) SmallAction(tr("En savoir plus"), "guide_learn") { learn.open(word.term) }
-            if (card.undoable) SmallAction(tr("Annuler mon choix"), "guide_undo") { actions.undo(card.id) }
-            if (card.status != GuideStatus.SKIPPED) SmallAction(tr("Ne plus proposer"), "guide_refuse") { actions.refuse(card.id) }
-        }
+        if (footer) CardActions(card, picked, actions, Modifier.padding(top = 4.dp))
+    }
+}
+
+/**
+ * The card's small actions: « Plus tard », « Sauter », « En savoir plus », « Annuler mon choix », « Ne plus proposer ».
+ * L31-GUIDE-1, SEA-62 (tablet, 130 %, on Envoyer: the four under the panel's fold, behind the bottom bar):
+ * a wide upright panel (a tablet) shows them on a line of their own under the card's scroll, always in sight.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun CardActions(card: GuideCardUi, picked: Boolean, actions: GuidePanelActions, modifier: Modifier = Modifier) {
+    val learn = LocalLearn.current
+    val word = SoundGlossary.ALL.firstOrNull { it.key == card.lexicon }
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(2.dp), modifier = modifier) {
+        // A card picked in the plan: the way back to the one in progress.
+        if (picked) SmallAction("← " + tr("Revenir à l'étape en cours"), "guide_back_to_next") { actions.select(null) }
+        if (!card.status.settled && card.status != GuideStatus.LATER) SmallAction(tr("Plus tard"), "guide_later") { actions.later(card.id) }
+        if (!card.status.settled) SmallAction(tr("Sauter"), "guide_skip") { actions.skip(card.id) }
+        if (word != null) SmallAction(tr("En savoir plus"), "guide_learn") { learn.open(word.term) }
+        if (card.undoable) SmallAction(tr("Annuler mon choix"), "guide_undo") { actions.undo(card.id) }
+        if (card.status != GuideStatus.SKIPPED) SmallAction(tr("Ne plus proposer"), "guide_refuse") { actions.refuse(card.id) }
     }
 }
 

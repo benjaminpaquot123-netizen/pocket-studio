@@ -1055,7 +1055,7 @@ fun TutoPanel(
                         val width = constraints.maxWidth
                         // L29-TUTO-3, TUTOB-29 (320 dp at 130 %: « Les transitions : les passages entre les parties » ended
                         // « … »): the head sheds its third line only when the title still fits whole on two.
-                        val titleLines = if (headShed >= 2 && remember(title, width, density) {
+                        val titleLines = if (headShed >= 2 && remember(title, width, density, titleStyle) {
                                 !measurer.measure(
                                     title, titleStyle.copy(fontWeight = FontWeight.Bold), maxLines = 2,
                                     constraints = androidx.compose.ui.unit.Constraints(maxWidth = width),

@@ -729,6 +729,9 @@ class TutoController(
         val need = TutoPlay.button(step, project.value, t, base(), u.progress.level) ?: return
         var made: Int? = null
         val before = project.value
+        // L30-TUTO-2, TUTOB-46 (tour 6, B b): « Aller dans la partie » while the song played stayed on the part playing
+        // (the screen follows the playhead): the music stops first, then the part opens.
+        if (need is TutoNeed.Scene) pauseMusic()
         edit {
             val r = TutoPlay.press(need, step, this, t, u.progress.level)
             made = r?.second

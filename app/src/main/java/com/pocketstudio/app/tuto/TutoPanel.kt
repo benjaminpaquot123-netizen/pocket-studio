@@ -2414,8 +2414,12 @@ fun TutoKeySheetContent(harmony: com.pocketstudio.model.Harmony, wanted: com.poc
     // Tour 14, N8 (seat lotA/a #25): « Montre-moi » shows the scale first, on the song's old root: that root is not shown
     // chosen (nor named) until the demonstration reaches the one the card asks for, or the sheet reads « Do · Majeure ».
     val rootLater = demo && !off && harmony.root != wanted.root
-    var scale by remember(harmony) { mutableStateOf(if (off) null else harmony.scale) }
-    var root by remember(harmony) { mutableStateOf(if (off || rootLater) null else harmony.root) }
+    // L29-TUTO-2, TUTOA-54 (t9-11, t9-15: « Dorian était déjà choisi tout seul »): a song that already had another key
+    // opened the sheet with that key chosen, and one touch changed it. Outside « Montre-moi », nothing is chosen at
+    // opening unless the asked key is already there, and the picks are kept (not reset each time the key changes).
+    val fresh = off || (!demo && (harmony.scale != wanted.scale || harmony.root != wanted.root))
+    var scale by remember(if (demo) harmony else Unit) { mutableStateOf(if (fresh) null else harmony.scale) }
+    var root by remember(if (demo) harmony else Unit) { mutableStateOf(if (fresh || rootLater) null else harmony.root) }
     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(bottom = 24.dp).testTag("tuto_key_sheet"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(tr("Tonalité du morceau"), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))

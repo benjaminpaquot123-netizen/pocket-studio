@@ -116,8 +116,12 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-06 · paquet 9 : CI 1050 verte ; juge 166 (avant 166) ; captures 9 périmées
-  - tête : 6b5b6fcc · paquet suivant : fermé tant que ce n'est pas vert
+- 2026-12-06 · paquet 9 : CI 1052 rouge (Unit tests (shard 1/6), Unit tests (shard 2/6), Build, unit tests, screenshots) ; juge 166 (avant 166) ; captures 9 périmées
+  - tête : 969c9d8d · paquet suivant : fermé tant que ce n'est pas vert
+  - CI 1052 : Unit tests (shard 1/6) : rouge
+  - CI 1052 : Unit tests (shard 2/6) : rouge
+  - CI 1052 : Build, unit tests, screenshots : rouge
+  - CI 1052 : Publish APK : sauté
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
   - captures 9 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
@@ -249,3 +253,4 @@
 - 2026-12-06 15 h 1x : L30-TUTO-2 fini 1bb7744e (TUTOB-46, 53, 56, 66 tentés ; TUTOB-57, 62 pas reproduits ; laissés pointillés de variation TutoKind, tutoPlace d'AppRoot peut-être périmé), archivé, coût 14,39 $. Paquet l08 (eq/paquet-l08 969c9d8d8 = ccr + l30-tuto-2, qui contient l30-tuto-1) en CI. Ouvert : L30-TUTO-3 session_014RxrDMnAn7s8EvZ3mjsBwL (eq/l30-tuto-3 depuis 1bb7744e : CMA-40, SEA-44, SONS-63, restes TUTOB-33 pt-BR/hi, TUTOB-37 pris de L31). L31 garde 10 défauts (GuidePanel bloqué jusqu'à la fin de L30-TUTO-3).
 - 2026-12-06 15 h 3x : L30-TUTO-3 fini 867bf777 (SONS-63, TUTOB-33 reste B tentés ; SEA-44, TUTOB-37 pas reproduits ; laissés CMA-40 → tr/guide.json, TUTOB-33 reste A → tutos/detroit.json ou phrase neuve en 14 langues), archivé, coût 8,40 $. Paquet l09 (eq/paquet-l09 dac1d3db2 = l08 + l30-tuto-3) en CI à côté de l08. Ouvert : L31-GUIDE-1 session_014RxrDMZewv9y6hWhiBpSWM (eq/l31-guide-1 depuis 867bf777 : SEA-43, SEA-62, TUTOA-43, CMA-104, TUTOA-46, CMA-40). Restent en L31 : CMA-58, SEA-22, SEA-39, TUTOA-44, TUTOA-45, TUTOB-37 (pas reproduit) + TUTOB-33 reste A.
 - 2026-12-06 15 h 5x : file refaite par gravité (Benjamin) : docs/audits/ultra/FILE-PRIORITE.md, 73 lots (P01 = 6 bloquants ; P02-P09 graves ; P10-P48 gênes ; P49-P73 détails). Elle remplace la suite L32-L41 de TRI-BASE. Pause après L31-GUIDE-1.
+- 2026-12-06 16 h 0x · CI 1052 (l08) rouge : CountWordsTest, formes plurielles pl/ar manquantes pour « Efface %d coups ici (croix rouges) » (e8493a4c0, TUTOB-34). Confié à L31-GUIDE-1 en défaut 7 « CI-L08 » (pl/ar plurals.json permis en plus). l08/l09 n'entrent pas ; tout passera par le paquet l10 (ccr + eq/l31-guide-1).

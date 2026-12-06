@@ -348,6 +348,8 @@ internal val CAP_GRAB_X = 21.dp
  * from the top; and within [CAP_GRAB_X] of [capX] when given, from the fader's width) takes it; elsewhere nothing is
  * consumed and the page scrolls. Once taken, [move] gets the value at the touch ([start]) and how far the finger went
  * down since it touched: the cap follows the finger from the touch on (no dead zone, then no jump, S30).
+ * CMA-51: while the tutorial asks to lower a fader (a volumes step points at a strip), the whole fader takes the
+ * finger, so the step's slide works from anywhere on it; outside that step F024 holds.
  */
 internal fun Modifier.capDrag(
     capY: () -> Float, start: () -> Float, move: (from: Float, dy: Float) -> Unit, capX: ((width: Float) -> Float)? = null,
@@ -355,8 +357,9 @@ internal fun Modifier.capDrag(
     pointerInput(Unit) {
         awaitEachGesture {
             val down = awaitFirstDown()
-            if (kotlin.math.abs(down.position.y - capY()) > CAP_GRAB_Y.toPx()) return@awaitEachGesture
-            if (capX != null && kotlin.math.abs(down.position.x - capX(size.width.toFloat())) > CAP_GRAB_X.toPx()) return@awaitEachGesture
+            val anywhere = com.pocketstudio.app.tuto.TutoHints.active && com.pocketstudio.app.tuto.TutoHints.strip != null
+            if (!anywhere && kotlin.math.abs(down.position.y - capY()) > CAP_GRAB_Y.toPx()) return@awaitEachGesture
+            if (!anywhere && capX != null && kotlin.math.abs(down.position.x - capX(size.width.toFloat())) > CAP_GRAB_X.toPx()) return@awaitEachGesture
             val first = awaitVerticalTouchSlopOrCancellation(down.id) { c, _ -> c.consume() } ?: return@awaitEachGesture
             val from = start()
             move(from, first.position.y - down.position.y)

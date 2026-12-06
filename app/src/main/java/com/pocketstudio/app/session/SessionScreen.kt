@@ -770,6 +770,7 @@ private fun PartRow(i: Int, part: SongPart, ui: SessionScreenUi, actions: Sessio
     } }
     // ▶ (48), the column's padding (14), the three buttons (3 × 48) and a little air.
     val stacked = nameWidth > maxWidth - 48.dp - 14.dp - 144.dp - 4.dp
+    val lengthStep = com.pocketstudio.app.tuto.TutoHints.active && com.pocketstudio.app.tuto.TutoHints.partLength
     Column(
         modifier = Modifier.fillMaxWidth().clip(shape)
             .background(if (active) Neon.Magenta.copy(alpha = 0.16f) else Color.Transparent)
@@ -797,7 +798,7 @@ private fun PartRow(i: Int, part: SongPart, ui: SessionScreenUi, actions: Sessio
                         role = Role.Button, onClickLabel = tr("Jouer à partir de cette partie"),
                         onLongClickLabel = tr("Variation, fill, break…"), onLongClick = openSheet,
                     ) { actions.playPart(i) }
-                    .spot("part_play_$i", if (i == 0) tr("Jouer · appui long : Fill") else null)
+                    .then(if (lengthStep) Modifier else Modifier.spot("part_play_$i", if (i == 0) tr("Jouer · appui long : Fill") else null))
                     .testTag("part_play_$i"),
             ) {
                 Icon(Icons.Filled.PlayArrow, contentDescription = tr("Jouer à partir de cette partie"), tint = if (active) Neon.Magenta else Neon.TextSecondary, modifier = Modifier.size(20.dp))
@@ -808,6 +809,8 @@ private fun PartRow(i: Int, part: SongPart, ui: SessionScreenUi, actions: Sessio
                         role = Role.Button, onClickLabel = tr("Plus d'actions"),
                         onLongClickLabel = tr("Variation, fill, break…"), onLongClick = openSheet,
                     ) { openSheet() }
+                    // L28 (SEA-09): the tuto's « Touche une partie, puis sous « Longueur » » frames the part's name.
+                    .then(if (lengthStep) Modifier.spot("part_play_$i", null) else Modifier)
                     // Room on the left: the tuto's frame around ▶ stays off the part's name.
                     .padding(start = 8.dp, end = 6.dp)
                     .testTag("part_open_$i"),

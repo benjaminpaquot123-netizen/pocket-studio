@@ -85,7 +85,10 @@ fun effectsSummary(inserts: List<Insert>, sends: List<Float> = emptyList()): Str
 @Composable
 fun SendSliders(ch: Int, sends: List<Float>, actions: MixerActions) {
     // « Tuto de A à Z »: the send its step asks for, dotted and brought into view (« Je le fais » opened this box).
-    val asked = com.pocketstudio.app.tuto.TutoHints.send?.takeIf { it.first == ch }?.second
+    // DIALOG-04: also when the user opened, by hand, the box of another strip the step names.
+    val asked = com.pocketstudio.app.tuto.TutoHints.send?.takeIf { it.first == ch }?.second ?: com.pocketstudio.app.tuto.TutoHints.sendBusFor(ch)
+    // The note is this box's: « à régler ici » names [ch]'s strip, whichever box the step itself pointed at.
+    val note = com.pocketstudio.app.tuto.TutoHints.sendNoteFor(ch) ?: com.pocketstudio.app.tuto.TutoHints.sendNote
     sends.forEachIndexed { bus, level ->
         val wanted = bus == asked
         val bring = androidx.compose.runtime.remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
@@ -102,7 +105,7 @@ fun SendSliders(ch: Int, sends: List<Float>, actions: MixerActions) {
             Modifier.fillMaxWidth().bringIntoViewRequester(bring).then(com.pocketstudio.app.tuto.tutoDashed()).padding(6.dp).testTag("tuto_send_$bus"),
         ) {
             // Testers (lot « tuto 4 »): which of the step's strips is done, which is this one.
-            com.pocketstudio.app.tuto.TutoHints.sendNote?.let { Text(it, style = MaterialTheme.typography.labelMedium, color = Neon.Amber, modifier = Modifier.testTag("tuto_send_note")) }
+            note?.let { Text(it, style = MaterialTheme.typography.labelMedium, color = Neon.Amber, modifier = Modifier.testTag("tuto_send_note")) }
             slider()
         } else slider()
     }
@@ -170,4 +173,10 @@ internal fun LabeledSlider(label: String, value: String, v: Float, tag: String, 
             )
         },
     )
+}
+
+/** « Envoi Réverbe » for a bus, shared by the send slider and the tuto's send card (L28 CMA-51). */
+internal fun sendLabel(slot: Int): String {
+    val bus = slot.coerceIn(Buses.NAMES.indices)
+    return tr("Envoi %s", tr(Buses.NAMES[bus]).inSentence())
 }

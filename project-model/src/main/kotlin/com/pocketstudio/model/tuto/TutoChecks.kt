@@ -896,6 +896,26 @@ object TutoChecks {
             .keys.sorted().map { it + 1 }
     }
 
+    /**
+     * L29-TUTO-2, TUTOA-65 (t9-23: every dotted cell hit, nothing moved, not a word of the rolls ×3 and the triplet left):
+     * a "lane:…:rolls" step not done whose dotted cells are all hit, in its first part where they are: the cells (counted
+     * from the loop's first, from 1) whose roll is still to make, then those whose triplet is. Null: nothing of that left.
+     */
+    fun rollsLeft(step: TutoStep, p: Project, target: TutoTarget): Pair<List<Int>, List<Int>>? {
+        val c = step.check
+        if (!c.startsWith("lane:") || !c.endsWith(":rolls") || done(step, p, target)) return null
+        val arg = argOf(c)
+        val line = target.line(arg, partOf(step)) ?: return null
+        val lanes = lanesOf(arg, target)
+        val d = scenesOf(p, partOf(step)).firstOrNull { laneMatches(it.drums, lanes, line, p.stepsPerBar, soft = false) }?.drums ?: return null
+        val hits = HashMap<Int, Hit>()
+        lanes.forEach { l -> d.lanes.getOrNull(l)?.hits?.forEach { (s, h) -> if (s < d.steps) hits[s] = h } }
+        val wanted = StarterWizard.hits(line, d.steps)
+        val rolls = wanted.filter { (s, h) -> h.repeats >= 2 && (hits[s]?.repeats ?: 1) != h.repeats }.keys.sorted().map { it + 1 }
+        val triplets = wanted.filter { (s, h) -> h.span != 1 && (hits[s]?.span ?: 1) != h.span }.keys.sorted().map { it + 1 }
+        return (rolls to triplets).takeIf { rolls.isNotEmpty() || triplets.isNotEmpty() }
+    }
+
     /** REV-275: a "notes:" step's soft note still too loud shares its start with a loud one ([Notes.softInMixedChord]). */
     fun softInMixedChord(step: TutoStep, p: Project, target: TutoTarget): Boolean =
         (TutoKind.of(step.check) as? Notes)?.softInMixedChord(step, p, target) ?: false

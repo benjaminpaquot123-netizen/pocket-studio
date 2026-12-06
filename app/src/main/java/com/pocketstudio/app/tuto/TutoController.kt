@@ -1152,6 +1152,16 @@ class TutoController(
         }
         // The softness made since: the step ticks, its « Bravo » not taken by the hint.
         if (u.current.id in found && _ui.value?.made in SOFT_HINTS) _ui.value = _ui.value?.copy(made = null)
+        // L29-TUTO-2, TUTOA-65 (tour 9: every dotted cell hit, not a word of the rolls ×3 and the triplets left): the
+        // cells whose roll or triplet is still to make are named, the folded panel opened once; gone once all made.
+        if (_ui.value?.current?.id == u.current.id && u.current.id !in found && (_ui.value?.made == null || _ui.value?.made == ROLLS_LEFT)) {
+            val left = rollsHintOf(u.current, p, t)
+            val ui = _ui.value
+            if (left == null) { if (ui?.made == ROLLS_LEFT) _ui.value = ui.copy(made = null) }
+            else if (ui != null && (ui.made != ROLLS_LEFT || ui.softCells != left.second || ui.tripletCells != left.third))
+                _ui.value = ui.copy(made = ROLLS_LEFT, softCells = left.second, tripletCells = left.third, softPerBar = p.stepsPerBar, open = ui.open || ui.made != ROLLS_LEFT)
+        }
+        if (u.current.id in found && _ui.value?.made == ROLLS_LEFT) _ui.value = _ui.value?.copy(made = null)
         // The step's note follows the project (the tempo once set: nothing more to say).
         if (_ui.value?.current?.id == u.current.id) noteFor(u.current, p).let { n -> if (_ui.value?.note != n) _ui.value = _ui.value?.copy(note = n) }
         // Testers (lot « tuto 5 »: seven parts in a wrong order, not a word): what is missing, or where the order goes wrong.
@@ -1247,8 +1257,12 @@ class TutoController(
          * named ([TutoUi.softCells] the rolls, [TutoUi.tripletCells] the triplets), each a line of [ROLLS_CELLS] / [TRIPLET_CELLS].
          */
         internal const val ROLLS_LEFT = "Il reste des roulements ou des triolets à poser."
-        internal const val ROLLS_CELLS = "Roulement à poser cases %s : appui long sur la case, puis « Roulement »."
-        internal const val TRIPLET_CELLS = "Triolet à poser cases %s : appui long sur la case, puis « Triolet » › « 3 sur 2 cases »."
+        internal const val ROLLS_CELLS = "Roulement à poser, %s : appui long sur la case, puis « Roulement »."
+        internal const val TRIPLET_CELLS = "Triolet à poser, %s : appui long sur la case, puis « Triolet » › « 3 sur 2 cases »."
+
+        /** [ROLLS_CELLS]' and [TRIPLET_CELLS]' cells: of a one-bar loop, else bar by bar (the hint names bar 2's « 10 », not « 26 »). */
+        internal const val PLACES = "cases %s"
+        internal const val BAR_PLACES = "mesure %1\$d, cases %2\$s"
 
         /** The hints [TutoPanel] translates when shown (MIN-5): kept in French in [TutoUi.made]. */
         internal val SOFT_HINTS = setOf(SOFT_LEFT, SOFT_NOTES_LEFT, SOFT_CELLS_LEFT, SOFT_CHORD_LEFT)
@@ -1276,12 +1290,23 @@ class TutoController(
 
         /** TUTOA-65: [ROLLS_LEFT] as shown, a line for the rolls and one for the triplets left. */
         private fun rollsText(ui: TutoUi): String = listOfNotNull(
-            ui.softCells.takeIf { it.isNotEmpty() }?.let { com.pocketstudio.model.i18n.tr(ROLLS_CELLS, cellsText(it, ui.softPerBar)) },
-            ui.tripletCells.takeIf { it.isNotEmpty() }?.let { com.pocketstudio.model.i18n.tr(TRIPLET_CELLS, cellsText(it, ui.softPerBar)) },
+            ui.softCells.takeIf { it.isNotEmpty() }?.let { com.pocketstudio.model.i18n.tr(ROLLS_CELLS, placesText(it, ui)) },
+            ui.tripletCells.takeIf { it.isNotEmpty() }?.let { com.pocketstudio.model.i18n.tr(TRIPLET_CELLS, placesText(it, ui)) },
         ).ifEmpty { listOf(com.pocketstudio.model.i18n.tr(ROLLS_LEFT)) }.joinToString("\n")
 
+        /** [cells] as [PLACES] or [BAR_PLACES]: bar by bar when the hint names a cell past the first bar. */
+        private fun placesText(cells: List<Int>, ui: TutoUi): String {
+            val per = ui.softPerBar.coerceAtLeast(1)
+            val lang = com.pocketstudio.model.i18n.I18n.lang
+            if ((ui.softCells + ui.tripletCells).all { it < per }) return com.pocketstudio.model.i18n.tr(PLACES, listedIn(cells.sorted().map { (it + 1).toString() }, lang))
+            return cells.sorted().groupBy { it / per }.entries.joinToString(if (lang == com.pocketstudio.model.i18n.Lang.AR) "؛ " else "; ") { (b, cs) ->
+                com.pocketstudio.model.i18n.tr(BAR_PLACES, b + 1, listedIn(cs.map { (it % per + 1).toString() }, lang))
+            }
+        }
+
         /** TUTOA-65: the hint of a rolls step whose cells are hit but some roll or triplet missing, its roll cells and triplet cells (from 0). */
-        internal fun rollsHintOf(step: TutoStep, p: Project, t: TutoTarget): Triple<String, List<Int>, List<Int>>? = null
+        internal fun rollsHintOf(step: TutoStep, p: Project, t: TutoTarget): Triple<String, List<Int>, List<Int>>? =
+            TutoChecks.rollsLeft(step, p, t)?.let { (rolls, triplets) -> Triple(ROLLS_LEFT, rolls.map { it - 1 }, triplets.map { it - 1 }) }
 
         /** [softLeft], for tests: the hint of [step] and the cells it names. */
         internal fun softLeftOf(step: TutoStep, p: Project, t: TutoTarget): Pair<String, List<Int>> = when {

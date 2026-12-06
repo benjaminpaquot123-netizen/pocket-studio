@@ -61,7 +61,7 @@ class L29Tuto2RollsLeftTest {
         I18n.lang = Lang.FR
         val ui = TutoUiStub.of("trap", TutoLevel.Pro).copy(made = TutoController.ROLLS_LEFT, softCells = listOf(25), tripletCells = listOf(12, 14), softPerBar = 16)
         val fr = TutoController.shownMade(ui)!!
-        assertTrue(fr, fr.contains("mesure 2 : 10") && fr.contains("mesure 1 : 13, 15") && "Roulement" in fr && "Triolet" in fr)
+        assertTrue(fr, fr.contains("mesure 2, cases 10") && fr.contains("mesure 1, cases 13, 15") && "Roulement" in fr && "Triolet" in fr)
         I18n.lang = Lang.EN
         val en = TutoController.shownMade(ui)!!
         assertTrue(en, en.contains("10") && !en.contains("à poser"))

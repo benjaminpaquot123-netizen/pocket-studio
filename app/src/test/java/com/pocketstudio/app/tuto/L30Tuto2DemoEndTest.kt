@@ -107,4 +107,30 @@ class L30Tuto2DemoEndTest {
         idle(50)
         assertTrue("then « Suivant » says what is left: ${c.ui.value!!.made}", c.ui.value!!.made.orEmpty().contains("Suivant"))
     }
+
+    /**
+     * TUTOB-56 (tour 6, seat D b, techno Facile « drums_hear », ko): « Écouter ton résultat » heard, stopped, and nothing
+     * said the step waits for the example too: « Suivant » guessed. The rule: my result heard, the step says what is
+     * left (the example); both heard, it is ticked.
+     */
+    @Test
+    fun myResultHeardSaysTheExampleIsLeftThenTicks() {
+        val flow = MutableStateFlow(upTo("techno", TutoLevel.Facile, "drums_hear"))
+        val c = TutoController(
+            scope, "p3", flow, edit = { f -> flow.value = flow.value.f() }, store = MemoryStore(),
+            render = { FloatArray(OfflineExport.SAMPLE_RATE * 2) { 0.1f } }, player = Quiet, debounceMs = 10,
+        )
+        idle()
+        c.start("techno", TutoLevel.Facile)
+        val ch = c.ui.value!!.chapters.indexOfFirst { it.steps.any { s -> s.id == "drums_hear" } }
+        c.goTo(ch, c.ui.value!!.chapters[ch].steps.indexOfFirst { it.id == "drums_hear" })
+        idle(100)
+        assertEquals("drums_hear", c.ui.value!!.current.id)
+        assertTrue("my drums to hear", c.mineToHear())
+        c.heardMine()
+        idle(50)
+        val u = c.ui.value!!
+        assertFalse("not ticked on mine alone", "drums_hear" in u.progress.done)
+        assertTrue("it says the example is left: ${u.made}", u.made.orEmpty().contains("exemple"))
+    }
 }

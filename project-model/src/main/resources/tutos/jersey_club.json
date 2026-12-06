@@ -101,7 +101,8 @@
       "steps": [
         {
           "id": "hat_do",
-          "text": "À toi : sur le pad « Charley », les 8 cases en pointillé, entre les temps.",
+          "text": "À toi : sur le pad « Charley », les 8 cases en pointillé, entre les temps. Touche ces cases.",
+          "textPro": "À toi : sur le pad « Charley », les 8 cases en pointillé, entre les temps.",
           "check": "lane:hat",
           "spot": "rhythm.pattern",
           "target": "hat",
@@ -109,7 +110,8 @@
         },
         {
           "id": "perc_do",
-          "text": "À toi : sur le pad « Rim », les cases en pointillé : de petits « toc » entre les kicks.",
+          "text": "À toi : sur le pad « Rim », les cases en pointillé : de petits « toc » entre les kicks. Touche ces cases.",
+          "textPro": "À toi : sur le pad « Rim », les cases en pointillé : de petits « toc » entre les kicks.",
           "why": "Dans les vrais morceaux, c'est souvent un grincement de lit (« bed squeak »), coupé d'un vieux disque de 2004 : le clin d'œil du style.",
           "check": "lane:perc",
           "spot": "rhythm.pattern",
@@ -118,7 +120,8 @@
         },
         {
           "id": "ohat_do",
-          "text": "À toi : sur le pad « Charley ouvert », les 4 cases en pointillé : il répondra aux kicks au Refrain.",
+          "text": "À toi : sur le pad « Charley ouvert », les 4 cases en pointillé : il répondra aux kicks au Refrain. Touche ces cases.",
+          "textPro": "À toi : sur le pad « Charley ouvert », les 4 cases en pointillé : il répondra aux kicks au Refrain.",
           "check": "lane:open_hat",
           "spot": "rhythm.pattern",
           "target": "open_hat",

@@ -420,5 +420,15 @@
   "À toi : crée le Couplet à partir du Refrain : sans le Supersaw, avec des charleys plus simples.": "あなたの番：サビから Aメロを作ろう：スーパーソウなし、ハイハットはもっとシンプルに。",
   "À toi : dans Mix, sur la piste « Mélodie », monte « Envoi écho » : le Supersaw rebondit.": "あなたの番：ミックスで「メロディ」トラックの「エコー・センド」を上げよう：スーパーソウが跳ね返る。",
   "Avant de commencer : les sons de batterie sont déjà réglés pour ce style. Tout est prêt : tu n'as rien à régler.": "始める前に：ドラムの音はこのスタイル用にもう調整済み。準備は全部できている：設定することは何もないよ。",
-  "Déjà prêt pour toi : des sons de batterie réglés pour ce style. Chaque piste que tu créeras arrivera avec son son conseillé.": "準備OK：このスタイル用に調整したドラムの音。これから作るトラックにも、おすすめの音が入っているよ。"
+  "Déjà prêt pour toi : des sons de batterie réglés pour ce style. Chaque piste que tu créeras arrivera avec son son conseillé.": "準備OK：このスタイル用に調整したドラムの音。これから作るトラックにも、おすすめの音が入っているよ。",
+  "À toi : un peu de swing, 16 % sur le curseur « Swing » : les doubles croches d'entre les temps arrivent un poil en retard, les charleys sautillent. Glisse le curseur « Swing ».": "あなたの番：スウィングを少し、「スウィング」スライダーで 16 % swing：拍の間の16分がほんの少し遅れて、ハイハットが弾む。「スウィング」スライダーを動かそう。",
+  "À toi : sur le pad « Clap », les 2 cases en pointillé : le 2e et le 4e temps. Touche ces cases.": "あなたの番：「クラップ」パッドで、点線の2マス：2拍目と4拍目。このマスたちをタップしよう。",
+  "À toi : sur le pad « Caisse », la case en pointillé : pile sous le 2e clap. Touche cette case.": "あなたの番：「スネア」パッドで、点線のマス：2つ目のクラップのちょうど下。このマスをタップしよう。",
+  "À toi : sur le pad « Charley ouvert », la case en pointillé à la fin de chaque mesure. Touche cette case.": "あなたの番：「オープンハイハット」パッドで、各小節の終わりの点線のマス。このマスをタップしよう。",
+  "À toi : sur le pad « Shaker », les 8 cases en pointillé, entre les temps : un shaker discret qui n'arrivera qu'au Refrain. Touche ces cases.": "あなたの番：「シェイカー」パッドで、拍の間にある点線の8マス：サビでだけ入る控えめなシェイカー。このマスたちをタップしよう。",
+  "À toi : sur le pad « Clap », les cases en pointillé : le 2e et le 4e temps. Touche ces cases.": "あなたの番：「クラップ」パッドで、点線のマス：2拍目と4拍目。このマスたちをタップしよう。",
+  "À toi : sur le pad « Charley », les cases en pointillé : des croches, qui tiennent le tempo. Touche ces cases.": "あなたの番：「ハイハット」パッドで、点線のマス：テンポを保つ8分音符。このマスたちをタップしよう。",
+  "À toi : sur le pad « Charley », les 8 cases en pointillé, entre les temps. Touche ces cases.": "あなたの番：「ハイハット」パッドで、拍の間にある点線の8マス。このマスたちをタップしよう。",
+  "À toi : sur le pad « Rim », les cases en pointillé : de petits « toc » entre les kicks. Touche ces cases.": "あなたの番：「リム」パッドで、点線のマス：キックの間に小さな「コッ」。このマスたちをタップしよう。",
+  "À toi : sur le pad « Charley ouvert », les 4 cases en pointillé : il répondra aux kicks au Refrain. Touche ces cases.": "あなたの番：「オープンハイハット」パッドで、点線の4マス：サビでキックに答える。このマスたちをタップしよう。"
 }

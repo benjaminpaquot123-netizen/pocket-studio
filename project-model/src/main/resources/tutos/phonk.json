@@ -75,7 +75,8 @@
         },
         {
           "id": "clap_do",
-          "text": "À toi : sur le pad « Clap », les 2 cases en pointillé : le 2e et le 4e temps.",
+          "text": "À toi : sur le pad « Clap », les 2 cases en pointillé : le 2e et le 4e temps. Touche ces cases.",
+          "textPro": "À toi : sur le pad « Clap », les 2 cases en pointillé : le 2e et le 4e temps.",
           "check": "lane:clap",
           "spot": "rhythm.pattern",
           "target": "clap",
@@ -83,7 +84,8 @@
         },
         {
           "id": "snare_do",
-          "text": "À toi : sur le pad « Caisse », la case en pointillé : pile sous le 2e clap.",
+          "text": "À toi : sur le pad « Caisse », la case en pointillé : pile sous le 2e clap. Touche cette case.",
+          "textPro": "À toi : sur le pad « Caisse », la case en pointillé : pile sous le 2e clap.",
           "why": "Deux sons empilés frappent plus fort qu'un seul : en phonk, tout doit cogner.",
           "check": "lane:snare",
           "spot": "rhythm.pattern",
@@ -110,7 +112,8 @@
         },
         {
           "id": "ohat_do",
-          "text": "À toi : sur le pad « Charley ouvert », la case en pointillé à la fin de chaque mesure.",
+          "text": "À toi : sur le pad « Charley ouvert », la case en pointillé à la fin de chaque mesure. Touche cette case.",
+          "textPro": "À toi : sur le pad « Charley ouvert », la case en pointillé à la fin de chaque mesure.",
           "check": "lane:open_hat",
           "spot": "rhythm.pattern",
           "target": "open_hat",

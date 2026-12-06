@@ -133,7 +133,8 @@
         },
         {
           "id": "ohat_do",
-          "text": "À toi : sur le pad « Charley ouvert », la case en pointillé : il relance la boucle.",
+          "text": "À toi : sur le pad « Charley ouvert », la case en pointillé : il relance la boucle. Touche cette case.",
+          "textPro": "À toi : sur le pad « Charley ouvert », la case en pointillé : il relance la boucle.",
           "levels": "p",
           "check": "lane:open_hat",
           "spot": "rhythm.pattern",

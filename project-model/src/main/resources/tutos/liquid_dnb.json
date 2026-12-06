@@ -126,7 +126,8 @@
         },
         {
           "id": "ohat_do",
-          "text": "À toi : sur le pad « Charley ouvert », la case en pointillé de chaque mesure : il respire juste avant la mesure suivante.",
+          "text": "À toi : sur le pad « Charley ouvert », la case en pointillé de chaque mesure : il respire juste avant la mesure suivante. Touche ces cases.",
+          "textPro": "À toi : sur le pad « Charley ouvert », la case en pointillé de chaque mesure : il respire juste avant la mesure suivante.",
           "check": "lane:open_hat",
           "spot": "rhythm.pattern",
           "target": "open_hat",

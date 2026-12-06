@@ -430,7 +430,8 @@
         },
         {
           "id": "crash",
-          "text": "À toi : une cymbale sur la toute première case de « Drop B ».",
+          "text": "À toi : une cymbale sur la toute première case de « Drop B ». Touche cette case.",
+          "textPro": "À toi : une cymbale sur la toute première case de « Drop B ».",
           "check": "crash",
           "spot": "rhythm.pattern",
           "part": "Drop B",

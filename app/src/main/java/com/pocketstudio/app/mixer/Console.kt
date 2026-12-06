@@ -191,6 +191,7 @@ internal fun Console(
             StripSheet(
                 st, c, actions, moves[ch] ?: 0, close = { sheetFor = null },
                 openMoves = { sheetFor = null; openMoves(ch) }, openCurves = { sheetFor = null; openCurves(ch) },
+                openPads = { sheetFor = null; padsOpen = true },
             )
         }
     }
@@ -212,31 +213,38 @@ private fun ConsoleStrip(info: StripInfo, c: Channel, meter: () -> Float, action
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        Box(Modifier.fillMaxWidth().height(4.dp).background(tint, RoundedCornerShape(2.dp)))
-        // The name opens the strip's sheet (effects, pan, curves): a 48 dp touch, two lines at most.
-        Box(
-            Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(8.dp))
+        // The name opens the strip's sheet (effects, pan, curves): a 48 dp touch, two lines at most. L02 (CMA-50): its
+        // colour bar above it is part of the same head, and opens it too (a finger aimed at the strip's top).
+        Column(
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp))
                 .clickable(role = androidx.compose.ui.semantics.Role.Button, onClickLabel = tr("Effets et courbes de %s", name), onClick = open)
                 .then(if (first) Modifier.spot("console_name", tr("Effets, courbes")) else Modifier)
                 .testTag("strip_more_$index"),
-            contentAlignment = Alignment.Center,
+            verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            // Tour 9 (F023, « Drum / s »): smaller before a word is cut in two, as the Mode simple's heads.
-            com.pocketstudio.ui.FitText(
-                name, style = MaterialTheme.typography.labelMedium.copy(lineHeight = 14.sp), fontWeight = FontWeight.Bold,
-                textAlign = TextAlign.Center, maxLines = 2, min = 7.sp,
-            )
+            Box(Modifier.fillMaxWidth().height(4.dp).background(tint, RoundedCornerShape(2.dp)))
+            Box(Modifier.fillMaxWidth().heightIn(min = 48.dp), contentAlignment = Alignment.Center) {
+                // Tour 9 (F023, « Drum / s »): smaller before a word is cut in two, as the Mode simple's heads.
+                com.pocketstudio.ui.FitText(
+                    name, style = MaterialTheme.typography.labelMedium.copy(lineHeight = 14.sp), fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.Center, maxLines = 2, min = 7.sp,
+                )
+            }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             com.pocketstudio.app.ui.MuteToggle(c.mute, name, "mute_$index", color = Neon.Red, size = androidx.compose.ui.unit.DpSize(32.dp, 40.dp)) { actions.toggleMute(index) }
             com.pocketstudio.app.ui.SoloToggle(c.solo, name, "solo_$index", size = androidx.compose.ui.unit.DpSize(32.dp, 40.dp)) { actions.toggleSolo(index) }
         }
+        // L02 (CMA-69): a muted strip plays nothing, its meter stays at zero (the engine still reads the level before the mute).
+        val muted: () -> Float = if (c.mute) ({ 0f }) else meter
         VerticalFader(
-            c.volume, { actions.setVolume(index, it) }, meter, tr("Volume de %s", name), "volume_$index", height = faderHeight,
+            c.volume, { actions.setVolume(index, it) }, muted, tr("Volume de %s", name), "volume_$index", height = faderHeight,
             modifier = if (first) Modifier.spot("console_fader", tr("Glisse : volume")) else Modifier,
         )
         Text(faderDb(c.volume).replace(" dB", ""), style = MonoStyle.copy(fontSize = 12.sp), color = Neon.Cyan, maxLines = 1)
-        val active = c.inserts.count { it.effect != com.pocketstudio.model.EffectType.NONE }
+        // L02 (DIALOG-87): an ambience made of quick controls only (« Sous l'eau ») counts too, one per control moved.
+        val active = c.inserts.count { it.effect != com.pocketstudio.model.EffectType.NONE } +
+            com.pocketstudio.model.Macros.sanitized(c.macros).withIndex().count { (i, v) -> kotlin.math.abs(v - com.pocketstudio.model.Macros.DEFAULTS[i]) > 0.01f }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
             if (active > 0) {
                 // S-g11 (seat Ac): the effects badge opens the strip's effects, as its name does. Seen at least
@@ -367,6 +375,7 @@ internal fun Modifier.capDrag(
 @Composable
 private fun StripSheet(
     info: StripInfo, c: Channel, actions: MixerActions, moves: Int, close: () -> Unit, openMoves: () -> Unit, openCurves: () -> Unit,
+    openPads: () -> Unit = {},
 ) {
     val name = com.pocketstudio.model.DefaultNames.shown(info.name)
     val index = info.ch
@@ -412,11 +421,19 @@ private fun StripSheet(
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(onClick = openMoves, modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("strip_moves_$index")) {
                     Icon(Icons.Filled.GraphicEq, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Text(" " + if (moves > 0) tr("Ce qui bouge (%d)", moves) else tr("Ce qui joue"), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    // L02 (CMA-64): whole at 200 %, on as many lines as it takes (never « Ce qui bouge… »).
+                    Text(" " + if (moves > 0) tr("Ce qui bouge (%d)", moves) else tr("Ce qui joue"), textAlign = TextAlign.Center)
                 }
                 OutlinedButton(onClick = openCurves, modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("strip_curves_$index")) {
                     Icon(Icons.AutoMirrored.Filled.ShowChart, contentDescription = null, modifier = Modifier.size(18.dp))
                     Text(" " + tr("Courbes"), maxLines = 1)
+                }
+            }
+            // L02 (CMA-72): the drums' sheet leads to each pad's own strip (« Caisse », « Clap ») and its reverb send.
+            if (index == 0) {
+                OutlinedButton(onClick = openPads, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("strip_pads_$index")) {
+                    Icon(Icons.Filled.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Text(" " + tr("  Effets du pad").trim(), maxLines = 2)
                 }
             }
             Text(tr("Effets"), style = MaterialTheme.typography.titleSmall, modifier = Modifier.testTag("effects_$index"))
@@ -494,10 +511,11 @@ private fun PadSheet(channels: List<Channel>, actions: MixerActions, padNames: (
 
 /** A strip's pan in words (« Gauche 30 », « Centre »): shown and said by TalkBack. */
 internal fun consolePanLabel(v: Float): String {
+    // L02 (DIALOG-88): « Gauche 30 % »: the scale said, as the macros' values.
     val pan = (v * 100).roundToInt()
     return when {
-        pan < -2 -> tr("Gauche %d", -pan)
-        pan > 2 -> tr("Droite %d", pan)
+        pan < -2 -> tr("Gauche %s", com.pocketstudio.model.i18n.percent(-pan))
+        pan > 2 -> tr("Droite %s", com.pocketstudio.model.i18n.percent(pan))
         else -> tr("Centre")
     }
 }

@@ -29,7 +29,6 @@
   "Acid 303": "Acid 303",
   "Batterie": "ड्रम्स",
   "Boucle": "लूप",
-  "Brillant %d": "ब्राइट %d",
   "Calage du morceau au tempo…": "गाना टेम्पो पर फ़िट हो रहा है…",
   "Ce fichier n'a pas pu être lu (%s).": "ये फ़ाइल पढ़ी नहीं जा सकी (%s)।",
   "Centre": "सेंटर",
@@ -150,7 +149,6 @@
   "Satu": "Sat",
   "Sauvegardé dans Musique › BenStudio : %s": "Music › BenStudio में सेव हुआ: %s",
   "Solo": "सोलो",
-  "Sombre %d": "डार्क %d",
   "Son illisible.": "साउंड पढ़ा नहीं जा सकता।",
   "Son trop court (1 seconde au minimum).": "साउंड बहुत छोटा (कम से कम 1 सेकंड)।",
   "Sortie": "आउटपुट",
@@ -326,5 +324,12 @@
   "Mémoire insuffisante pendant la séparation : ferme des applis ou prends un morceau plus court.": "सेपरेशन के दौरान मेमोरी कम पड़ी: कुछ ऐप्स बंद करो या छोटा गाना लो।",
   "Sur 1 mesure.": "1 बार पर।",
   "Place · %s": "पैन · %s",
-  "Courbes et effets": "कर्व्स और इफ़ेक्ट्स"
+  "Courbes et effets": "कर्व्स और इफ़ेक्ट्स",
+  "Remplacer tes effets ?": "अपने इफ़ेक्ट बदलें?",
+  "Cette ambiance remplace les effets que tu as réglés sur cette piste.": "यह माहौल इस ट्रैक पर तुम्हारे सेट किए इफ़ेक्ट बदल देगा।",
+  "Remplacer": "बदलो",
+  "Gauche %s": "बाएँ %s",
+  "Droite %s": "दाएँ %s",
+  "Sombre %s": "डार्क %s",
+  "Brillant %s": "ब्राइट %s"
 }

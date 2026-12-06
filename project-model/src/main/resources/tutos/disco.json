@@ -360,8 +360,8 @@
       "steps": [
         {
           "id": "fill",
-          "text": "À toi : fin de la Montée, pad « Caisse » : touche les 4 cases du dernier temps.",
-          "textPro": "À toi : un fill de caisse en doubles croches sur le dernier temps de la Montée.",
+          "text": "À toi : « Montée », dernière mesure, « Caisse » : appui long sur le dernier coup, puis « Roulement » ×4.",
+          "textPro": "À toi : dans la dernière mesure de la Montée, appui long sur le dernier coup de « Caisse », et « ×4 » sous « Roulement ».",
           "check": "fill",
           "spot": "rhythm.pattern",
           "target": "snare",

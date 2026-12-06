@@ -575,7 +575,9 @@ fun tutoChordsLeft(left: Int, way: com.pocketstudio.model.tuto.TutoWay?, also: c
     if (way == null) return when (also) {
         com.pocketstudio.model.tuto.TutoWay.Higher -> "↑ $said"
         com.pocketstudio.model.tuto.TutoWay.Lower -> "↓ $said"
-        else -> said
+        com.pocketstudio.model.tuto.TutoWay.Later -> "→ $said"
+        com.pocketstudio.model.tuto.TutoWay.Earlier -> "← $said"
+        null -> said
     }
     return when (way) {
         com.pocketstudio.model.tuto.TutoWay.Higher -> "$said ↑"
@@ -595,7 +597,11 @@ fun tutoNotesLeft(left: Int, way: com.pocketstudio.model.tuto.TutoWay?, also: co
     way == com.pocketstudio.model.tuto.TutoWay.Earlier -> trCount(left, "← Encore %d note en pointillé, plus tôt", "← Encore %d notes en pointillé, plus tôt")
     // [also]: some are in sight, one more is over or under the rows in sight (control « tuto2 », seat a): the arrow alone,
     // at the head of the line (at its end « Touche ici » cut it off on a 360 dp phone).
-    else -> when (also) { com.pocketstudio.model.tuto.TutoWay.Higher -> "↑ "; com.pocketstudio.model.tuto.TutoWay.Lower -> "↓ "; else -> "" } +
+    // TUTOB-24: or one more out of the time in sight (« → », « ← »).
+    else -> when (also) {
+        com.pocketstudio.model.tuto.TutoWay.Higher -> "↑ "; com.pocketstudio.model.tuto.TutoWay.Lower -> "↓ "
+        com.pocketstudio.model.tuto.TutoWay.Later -> "→ "; com.pocketstudio.model.tuto.TutoWay.Earlier -> "← "; null -> ""
+    } +
         trCount(left, "Encore %d note en pointillé à toucher", "Encore %d notes en pointillé à toucher")
 }
 
@@ -1531,7 +1537,8 @@ private fun FoldedLine(ui: TutoUi, done: Boolean, actions: TutoActions, names: (
             line.clickable(onClickLabel = tr("Lire la suite"), onClick = actions.toggle).testTag("tuto_folded_text"),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(tutoWords(shownText(ui, ui.current.id, kitPending), names), style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis,
+            // Lot L01, TUTOA-29: what « Je le fais » left to do (« Glisse vers le bas le curseur entouré : … ») before the step's words.
+            Text(TutoController.shownMade(ui) ?: tutoWords(shownText(ui, ui.current.id, kitPending), names), style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f))
             Row(Modifier.padding(start = 6.dp).testTag("tuto_folded_more"), verticalAlignment = Alignment.CenterVertically) {
                 Text(tr("Lire"), style = MaterialTheme.typography.labelMedium, color = Neon.Cyan, fontWeight = FontWeight.Bold, maxLines = 1)

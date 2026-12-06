@@ -29,7 +29,6 @@
   "Acid 303": "Acid 303",
   "Batterie": "鼓",
   "Boucle": "循环",
-  "Brillant %d": "明亮 %d",
   "Calage du morceau au tempo…": "正在让歌曲对齐速度…",
   "Ce fichier n'a pas pu être lu (%s).": "无法读取这个文件（%s）。",
   "Centre": "居中",
@@ -150,7 +149,6 @@
   "Satu": "饱和",
   "Sauvegardé dans Musique › BenStudio : %s": "已保存到 音乐 › BenStudio：%s",
   "Solo": "独奏",
-  "Sombre %d": "暗 %d",
   "Son illisible.": "无法读取的声音。",
   "Son trop court (1 seconde au minimum).": "声音太短（至少 1 秒）。",
   "Sortie": "输出",
@@ -326,5 +324,12 @@
   "Mémoire insuffisante pendant la séparation : ferme des applis ou prends un morceau plus court.": "分离时内存不足：关掉一些应用，或选一首短一点的歌。",
   "Sur 1 mesure.": "持续 1 小节。",
   "Place · %s": "声像 · %s",
-  "Courbes et effets": "曲线和效果"
+  "Courbes et effets": "曲线和效果",
+  "Remplacer tes effets ?": "替换你的效果？",
+  "Cette ambiance remplace les effets que tu as réglés sur cette piste.": "这个氛围会替换你在这条音轨上设置的效果。",
+  "Remplacer": "替换",
+  "Gauche %s": "左 %s",
+  "Droite %s": "右 %s",
+  "Sombre %s": "暗 %s",
+  "Brillant %s": "明亮 %s"
 }

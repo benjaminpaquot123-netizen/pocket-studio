@@ -29,7 +29,6 @@
   "Acid 303": "Acid 303",
   "Batterie": "ドラム",
   "Boucle": "ループ",
-  "Brillant %d": "明るさ %d",
   "Calage du morceau au tempo…": "曲をテンポに合わせています…",
   "Ce fichier n'a pas pu être lu (%s).": "このファイルを読めませんでした（%s）。",
   "Centre": "センター",
@@ -150,7 +149,6 @@
   "Satu": "Sat",
   "Sauvegardé dans Musique › BenStudio : %s": "ミュージック › BenStudio に保存：%s",
   "Solo": "ソロ",
-  "Sombre %d": "暗さ %d",
   "Son illisible.": "読めない音です。",
   "Son trop court (1 seconde au minimum).": "音が短すぎます（最低1秒）。",
   "Sortie": "出力",
@@ -326,5 +324,12 @@
   "Mémoire insuffisante pendant la séparation : ferme des applis ou prends un morceau plus court.": "分離中にメモリが不足しました。アプリを閉じるか、もっと短い曲を選んでね。",
   "Sur 1 mesure.": "1小節かけて。",
   "Place · %s": "パン · %s",
-  "Courbes et effets": "カーブとエフェクト"
+  "Courbes et effets": "カーブとエフェクト",
+  "Remplacer tes effets ?": "エフェクトを置き換えますか？",
+  "Cette ambiance remplace les effets que tu as réglés sur cette piste.": "このアンビエンスは、このトラックで設定したエフェクトを置き換えます。",
+  "Remplacer": "置き換える",
+  "Gauche %s": "左 %s",
+  "Droite %s": "右 %s",
+  "Sombre %s": "暗さ %s",
+  "Brillant %s": "明るさ %s"
 }

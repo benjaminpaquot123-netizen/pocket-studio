@@ -29,7 +29,6 @@
   "Acid 303": "Acid 303",
   "Batterie": "Drums",
   "Boucle": "Loop",
-  "Brillant %d": "Helder %d",
   "Calage du morceau au tempo…": "Nummer op tempo zetten…",
   "Ce fichier n'a pas pu être lu (%s).": "Dit bestand kon niet worden gelezen (%s).",
   "Centre": "Midden",
@@ -150,7 +149,6 @@
   "Satu": "Sat",
   "Sauvegardé dans Musique › BenStudio : %s": "Opgeslagen in Muziek › BenStudio: %s",
   "Solo": "Solo",
-  "Sombre %d": "Donker %d",
   "Son illisible.": "Onleesbaar geluid.",
   "Son trop court (1 seconde au minimum).": "Geluid te kort (minimaal 1 seconde).",
   "Sortie": "Uitgang",
@@ -326,5 +324,12 @@
   "Mémoire insuffisante pendant la séparation : ferme des applis ou prends un morceau plus court.": "Te weinig geheugen tijdens het splitsen: sluit wat apps of kies een korter nummer.",
   "Sur 1 mesure.": "Over 1 maat.",
   "Place · %s": "Panning · %s",
-  "Courbes et effets": "Curven en effecten"
+  "Courbes et effets": "Curven en effecten",
+  "Remplacer tes effets ?": "Je effecten vervangen?",
+  "Cette ambiance remplace les effets que tu as réglés sur cette piste.": "Deze sfeer vervangt de effecten die je op dit spoor hebt ingesteld.",
+  "Remplacer": "Vervangen",
+  "Gauche %s": "Links %s",
+  "Droite %s": "Rechts %s",
+  "Sombre %s": "Donker %s",
+  "Brillant %s": "Helder %s"
 }

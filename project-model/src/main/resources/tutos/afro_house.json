@@ -190,7 +190,7 @@
         {
           "id": "pad_do",
           "text": "À toi : touche la note du bas de l'accord en pointillé de chaque mesure : tout l'accord se pose. Un seul accord long par mesure.",
-          "textPro": "À toi : crée la piste Accords (une nappe) : Em9 deux mesures, puis Am7 et Gmaj7, tenus une mesure chacun.",
+          "textPro": "À toi : crée la piste Accords (une nappe) sur les pointillés : Em9 (Mi Sol Si Ré Fa♯) deux mesures, puis Am7 (La Do Mi Sol) et Gmaj7 (Si Ré Fa♯ Sol), tenus une mesure chacun.",
           "check": "notes:pad",
           "spot": "notes.track",
           "target": "pad",

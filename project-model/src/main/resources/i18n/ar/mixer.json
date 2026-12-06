@@ -29,7 +29,6 @@
   "Acid 303": "Acid 303",
   "Batterie": "الطبول",
   "Boucle": "تكرار",
-  "Brillant %d": "لامع %d",
   "Calage du morceau au tempo…": "ملاءمة الأغنية مع السرعة…",
   "Ce fichier n'a pas pu être lu (%s).": "تعذّرت قراءة هذا الملف (%s).",
   "Centre": "الوسط",
@@ -150,7 +149,6 @@
   "Satu": "Sat",
   "Sauvegardé dans Musique › BenStudio : %s": "محفوظ في Music › BenStudio: %s",
   "Solo": "عزف منفرد",
-  "Sombre %d": "قاتم %d",
   "Son illisible.": "صوت غير مقروء.",
   "Son trop court (1 seconde au minimum).": "الصوت قصير جدًا (ثانية واحدة على الأقل).",
   "Sortie": "المخرج",
@@ -326,5 +324,12 @@
   "Mémoire insuffisante pendant la séparation : ferme des applis ou prends un morceau plus court.": "ذاكرة غير كافية أثناء التقسيم: أغلق بعض التطبيقات أو اختر أغنية أقصر.",
   "Sur 1 mesure.": "على مازورة واحدة.",
   "Place · %s": "الموضع · %s",
-  "Courbes et effets": "المنحنيات والمؤثرات"
+  "Courbes et effets": "المنحنيات والمؤثرات",
+  "Remplacer tes effets ?": "استبدال مؤثراتك؟",
+  "Cette ambiance remplace les effets que tu as réglés sur cette piste.": "هذا الجو يستبدل المؤثرات التي ضبطتها على هذا المسار.",
+  "Remplacer": "استبدال",
+  "Gauche %s": "يسار %s",
+  "Droite %s": "يمين %s",
+  "Sombre %s": "قاتم %s",
+  "Brillant %s": "لامع %s"
 }

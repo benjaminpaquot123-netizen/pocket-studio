@@ -29,7 +29,6 @@
   "Acid 303": "Acid 303",
   "Batterie": "Drum",
   "Boucle": "Loop",
-  "Brillant %d": "Cerah %d",
   "Calage du morceau au tempo…": "Menyesuaikan lagu ke tempo…",
   "Ce fichier n'a pas pu être lu (%s).": "File ini tidak bisa dibaca (%s).",
   "Centre": "Tengah",
@@ -150,7 +149,6 @@
   "Satu": "Sat",
   "Sauvegardé dans Musique › BenStudio : %s": "Disimpan di Music › BenStudio: %s",
   "Solo": "Solo",
-  "Sombre %d": "Gelap %d",
   "Son illisible.": "Suara tidak terbaca.",
   "Son trop court (1 seconde au minimum).": "Suara terlalu pendek (minimal 1 detik).",
   "Sortie": "Output",
@@ -326,5 +324,12 @@
   "Mémoire insuffisante pendant la séparation : ferme des applis ou prends un morceau plus court.": "Memori kurang saat pemisahan: tutup beberapa aplikasi atau pilih lagu yang lebih pendek.",
   "Sur 1 mesure.": "Sepanjang 1 birama.",
   "Place · %s": "Pan · %s",
-  "Courbes et effets": "Kurva dan efek"
+  "Courbes et effets": "Kurva dan efek",
+  "Remplacer tes effets ?": "Ganti efekmu?",
+  "Cette ambiance remplace les effets que tu as réglés sur cette piste.": "Suasana ini mengganti efek yang kamu atur di trek ini.",
+  "Remplacer": "Ganti",
+  "Gauche %s": "Kiri %s",
+  "Droite %s": "Kanan %s",
+  "Sombre %s": "Gelap %s",
+  "Brillant %s": "Cerah %s"
 }

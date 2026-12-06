@@ -171,5 +171,10 @@
   "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "Bazı notaların hâlâ yumuşaması gerekiyor: ızgaranın altındaki “Güç” şeridinde her yumuşak notanın altında aşağı kaydır.",
   "Il reste à adoucir les coups des cases %s : appui long sur chacun, puis « Doux ».": "Bazı vuruşların hâlâ yumuşaması gerekiyor, %s kutularında: her birine uzun bas, sonra “Yumuşak”.",
   "Il reste à adoucir une note d'un accord : touche « ⬚ Sélectionner », puis la note douce, puis glisse vers le bas sous elle dans le couloir « Force ».": "Bir akordun bir notasının hâlâ yumuşaması gerekiyor: “⬚ Seç”e dokun, sonra yumuşak notaya, sonra “Güç” şeridinde onun altında aşağı kaydır.",
-  "mesure %1$d : %2$s": "ölçü %1$d: %2$s"
+  "mesure %1$d : %2$s": "ölçü %1$d: %2$s",
+  "Glisse vers le bas le curseur entouré : « %s ».": "Daire içindeki sürgüyü aşağı kaydır: “%s”.",
+  "notes : %d": "notalar: %d",
+  "accents : %d": "vurgular: %d",
+  "slides : %d": "slide'lar: %d",
+  "Ta ligne 303 n'est pas encore celle demandée. À revoir : %s.": "303 hattın henüz istenen değil. Düzeltilecek: %s."
 }

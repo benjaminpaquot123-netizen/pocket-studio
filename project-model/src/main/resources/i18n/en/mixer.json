@@ -29,7 +29,6 @@
   "Acid 303": "Acid 303",
   "Batterie": "Drums",
   "Boucle": "Loop",
-  "Brillant %d": "Bright %d",
   "Calage du morceau au tempo…": "Fitting the song to the tempo…",
   "Ce fichier n'a pas pu être lu (%s).": "This file couldn't be read (%s).",
   "Centre": "Centre",
@@ -150,7 +149,6 @@
   "Satu": "Sat",
   "Sauvegardé dans Musique › BenStudio : %s": "Saved in Music › BenStudio: %s",
   "Solo": "Solo",
-  "Sombre %d": "Dark %d",
   "Son illisible.": "Unreadable sound.",
   "Son trop court (1 seconde au minimum).": "Sound too short (1 second minimum).",
   "Sortie": "Output",
@@ -326,5 +324,12 @@
   "Mémoire insuffisante pendant la séparation : ferme des applis ou prends un morceau plus court.": "Not enough memory while splitting: close some apps or pick a shorter song.",
   "Sur 1 mesure.": "Over 1 bar.",
   "Place · %s": "Pan · %s",
-  "Courbes et effets": "Curves and effects"
+  "Courbes et effets": "Curves and effects",
+  "Remplacer tes effets ?": "Replace your effects?",
+  "Cette ambiance remplace les effets que tu as réglés sur cette piste.": "This ambience replaces the effects you set on this track.",
+  "Remplacer": "Replace",
+  "Gauche %s": "Left %s",
+  "Droite %s": "Right %s",
+  "Sombre %s": "Dark %s",
+  "Brillant %s": "Bright %s"
 }

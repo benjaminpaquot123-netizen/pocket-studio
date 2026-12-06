@@ -171,5 +171,10 @@
   "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "कुछ नोट अभी नरम करने बाकी हैं: ग्रिड के नीचे “वेलोसिटी” पट्टी में, हर नरम नोट के नीचे नीचे की ओर खींचो।",
   "Il reste à adoucir les coups des cases %s : appui long sur chacun, puis « Doux ».": "कुछ हिट अभी नरम करने बाकी हैं, खाने %s में: हर एक को लंबा दबाओ, फिर “सॉफ़्ट”।",
   "Il reste à adoucir une note d'un accord : touche « ⬚ Sélectionner », puis la note douce, puis glisse vers le bas sous elle dans le couloir « Force ».": "एक कॉर्ड का एक नोट अभी नरम करना बाकी है: “⬚ चुनो” दबाओ, फिर नरम नोट, फिर “वेलोसिटी” पट्टी में उसके नीचे नीचे की ओर खींचो।",
-  "mesure %1$d : %2$s": "बार %1$d: %2$s"
+  "mesure %1$d : %2$s": "बार %1$d: %2$s",
+  "Glisse vers le bas le curseur entouré : « %s ».": "घेरे गए स्लाइडर को नीचे खिसकाएँ: “%s”।",
+  "notes : %d": "नोट्स: %d",
+  "accents : %d": "एक्सेंट: %d",
+  "slides : %d": "स्लाइड: %d",
+  "Ta ligne 303 n'est pas encore celle demandée. À revoir : %s.": "तुम्हारी 303 लाइन अभी माँगी गई लाइन नहीं है। ठीक करना है: %s।"
 }

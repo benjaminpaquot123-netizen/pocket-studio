@@ -1098,6 +1098,30 @@ object TutoChecks {
     /** Under this tempo the silence before a part is half a beat. */
     internal const val SLOW_BPM = 100.0
 
+    /** What a written 303 line still gets wrong: asked steps with another note (or none), accent or slide (SONS-05). */
+    data class AcidFix(val notes: Int, val accents: Int, val slides: Int)
+
+    /**
+     * Lot L01, SONS-05: a 303 line written (a step on) that is not [target]'s: what to fix in the closest one; null
+     * when none is written, or one plays the line asked.
+     */
+    fun acidToFix(p: Project, target: TutoTarget): AcidFix? {
+        val wanted = target.acid ?: return null
+        val asked = wanted.steps.take(wanted.length).withIndex().filter { it.value.gate }.ifEmpty { return null }
+        val written = p.allScenes.map { it.acid }.filter { a -> a.steps.take(a.length).any { it.gate } }.ifEmpty { return null }
+        if (written.any { acidMatches(it, wanted) }) return null
+        return written.map { mine ->
+            var notes = 0; var accents = 0; var slides = 0
+            for ((i, w) in asked) {
+                val m = mine.steps.getOrNull(i)?.takeIf { i < mine.length && it.gate }
+                if (m == null || TutoTarget.acidPitch(mine.root, m) != TutoTarget.acidPitch(wanted.root, w)) notes++
+                if ((m?.accent ?: false) != w.accent) accents++
+                if ((m?.slide ?: false) != w.slide) slides++
+            }
+            AcidFix(notes, accents, slides)
+        }.minBy { it.notes * 4 + it.accents + it.slides }
+    }
+
     /** The 303 line [mine] plays every step of [wanted] (its note, its accent, its slide), as long or longer. */
     internal fun acidMatches(mine: AcidPattern, wanted: AcidPattern): Boolean {
         if (mine.length < wanted.length) return false
@@ -2675,6 +2699,25 @@ object TutoRollHint {
         return pool(left, barSteps).filter { inTime(it, v) && !inRows(it, v) }
             .minByOrNull { if (y(it, v) < v.top) v.top - y(it, v) else y(it, v) + v.rowPx - v.bottom }
     }
+
+    /**
+     * Lot L01, TUTOB-24 (tour 9, t9-20: « 3 notes in bars 1 and 2 », the third out on the right with no sign; the line
+     * counts every note left, tour 9 T5): the dotted note left out of the time in sight while [next] is whole in sight
+     * and none of its time is out of the rows ([aside]): the nearest later one, else the nearest earlier one; null: none.
+     * Only pointed to: a touch keeps lighting the notes in sight, and goes to it once they are laid (no back and forth).
+     */
+    fun beyond(left: List<Note>, v: TutoRollView, barSteps: Int = 0): Note? {
+        if (v.right <= v.left) return null
+        val n = next(left, v, barSteps) ?: return null
+        val rows = v.rowPx > 0f && v.bottom - v.top >= v.rowPx - 1f
+        if (!inTime(n, v) || (rows && !inRows(n, v)) || aside(left, v, barSteps) != null) return null
+        val out = left.filter { !inTime(it, v) }
+        return out.filter { x(it, v) >= v.left }.minByOrNull { x(it, v) } ?: out.maxByOrNull { x(it, v) }
+    }
+
+    /** Where [beyond] is along the time: [TutoWay.Later] or [TutoWay.Earlier]; null: no such note (said on the line only). */
+    fun further(left: List<Note>, v: TutoRollView, barSteps: Int = 0): TutoWay? =
+        beyond(left, v, barSteps)?.let { if (x(it, v) >= v.left) TutoWay.Later else TutoWay.Earlier }
 
     /** Where [aside] is from the rows in sight: [TutoWay.Higher] or [TutoWay.Lower]; null: no such note. */
     fun also(left: List<Note>, v: TutoRollView, barSteps: Int = 0): TutoWay? =

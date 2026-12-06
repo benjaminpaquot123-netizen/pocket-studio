@@ -29,7 +29,6 @@
   "Acid 303": "Acid 303",
   "Batterie": "Davul",
   "Boucle": "Döngü",
-  "Brillant %d": "Parlak %d",
   "Calage du morceau au tempo…": "Şarkı tempoya oturtuluyor…",
   "Ce fichier n'a pas pu être lu (%s).": "Bu dosya okunamadı (%s).",
   "Centre": "Merkez",
@@ -150,7 +149,6 @@
   "Satu": "Sat",
   "Sauvegardé dans Musique › BenStudio : %s": "Müzik › BenStudio içine kaydedildi: %s",
   "Solo": "Solo",
-  "Sombre %d": "Koyu %d",
   "Son illisible.": "Okunamayan ses.",
   "Son trop court (1 seconde au minimum).": "Ses çok kısa (en az 1 saniye).",
   "Sortie": "Çıkış",
@@ -326,5 +324,12 @@
   "Mémoire insuffisante pendant la séparation : ferme des applis ou prends un morceau plus court.": "Ayrıştırma sırasında bellek yetersiz: birkaç uygulamayı kapat ya da daha kısa bir şarkı seç.",
   "Sur 1 mesure.": "1 ölçü boyunca.",
   "Place · %s": "Pan · %s",
-  "Courbes et effets": "Eğriler ve efektler"
+  "Courbes et effets": "Eğriler ve efektler",
+  "Remplacer tes effets ?": "Efektlerin değiştirilsin mi?",
+  "Cette ambiance remplace les effets que tu as réglés sur cette piste.": "Bu ambiyans, bu kanalda ayarladığın efektlerin yerini alır.",
+  "Remplacer": "Değiştir",
+  "Gauche %s": "Sol %s",
+  "Droite %s": "Sağ %s",
+  "Sombre %s": "Koyu %s",
+  "Brillant %s": "Parlak %s"
 }

@@ -622,7 +622,7 @@
   "À toi : touche les 5 notes de la mesure 2.": "Du bist dran: Tippe auf die 5 Noten in Takt 2.",
   "À toi : touche les 7 notes de la mesure 2, sur Ré.": "Du bist dran: Tippe auf die 7 Noten in Takt 2, auf D.",
   "À toi : touche les 8 notes de la mesure 1 : la montée La, Do, Mi, Sol, La.": "Du bist dran: Tippe auf die 8 Noten in Takt 1: der Aufstieg A, C, E, G, A.",
-  "À toi : touche les 8 notes de la mesure 2.": "Du bist dran: Tippe auf die 8 Noten in Takt 2.",
+  "À toi : touche les 7 notes de la mesure 2.": "Du bist dran: Tippe auf die 7 Noten in Takt 2.",
   "À toi : touche les 8 notes en pointillé de la mesure 1.": "Du bist dran: Tippe auf die 8 gestrichelten Noten in Takt 1.",
   "À toi : touche les cases en pointillé des 2 mesures : 2 et 4, plus des coups doux.": "Du bist dran: Tippe auf die gestrichelten Kästchen der 2 Takte: 2 und 4, dazu leise Schläge.",
   "À toi : touche les notes en pointillé de la mesure 1 (La grave, La aigu).": "Du bist dran: Tippe auf die gestrichelten Noten in Takt 1 (tiefes A, hohes A).",
@@ -633,5 +633,7 @@
   "À toi : écris les 2 notes plus graves de la mesure 4 : la réponse.": "Du bist dran: Schreib die 2 tieferen Noten in Takt 4: die Antwort.",
   "À toi : écris les 4 notes de la mesure 4.": "Du bist dran: Schreib die 4 Noten in Takt 4.",
   "À toi : écris les 8 notes de la mesure 2.": "Du bist dran: Schreib die 8 Noten in Takt 2.",
-  "La caisse un peu en retard traîne derrière le kick : le 2-step boite et se balance encore plus.": "Die Snare etwas zu spät schleppt hinter der Kick her: der 2-Step humpelt und schwingt noch mehr."
+  "La caisse un peu en retard traîne derrière le kick : le 2-step boite et se balance encore plus.": "Die Snare etwas zu spät schleppt hinter der Kick her: der 2-Step humpelt und schwingt noch mehr.",
+  "À toi : une cymbale sur la toute première case de « Drop B ». Touche cette case.": "Du bist dran: ein Becken auf dem allerersten Kästchen von „Drop B“. Tippe auf dieses Kästchen.",
+  "À toi : une cymbale sur la toute première case du Drop. Touche cette case.": "Du bist dran: ein Becken auf dem allerersten Kästchen des Drops. Tippe auf dieses Kästchen."
 }

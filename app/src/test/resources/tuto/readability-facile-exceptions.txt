@@ -6,10 +6,8 @@ techno/share nl OPEN 130% 360dp 13/6
 techno/share es OPEN 130% 360dp 12/6
 techno/share pt-BR OPEN 130% 360dp 12/6
 techno/share de OPEN 130% 360dp 13/6
-techno/share de OPEN 100% 320dp 12/8
 techno/share it OPEN 130% 360dp 11/6
 techno/share pl OPEN 130% 360dp 13/6
-techno/share pl OPEN 100% 320dp 12/8
 techno/share tr OPEN 130% 360dp 14/6
 techno/share id OPEN 130% 360dp 14/6
 techno/share hi OPEN 130% 360dp 12/5
@@ -18,8 +16,6 @@ techno/share ar OPEN 130% 360dp 9/5
 techno/share ja OPEN 130% 360dp 12/5
 techno/share ko OPEN 130% 360dp 10/5
 techno/share zh-CN OPEN 130% 360dp 8/5
-techno/share id OPEN 100% 320dp 9/8
-techno/share ja OPEN 100% 320dp 8/7
 acid_techno/gap fr GRID 100% 360dp 4/3
 acid_techno/gap en GRID 100% 360dp 4/3
 acid_techno/gap nl GRID 100% 360dp 4/3

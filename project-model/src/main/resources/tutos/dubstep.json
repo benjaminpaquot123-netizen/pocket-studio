@@ -134,8 +134,8 @@
         },
         {
           "id": "swing",
-          "text": "À toi : monte le swing (le balancement) jusqu'à la valeur entourée, environ 20 % : les charleys se balancent un peu.",
-          "textPro": "À toi : un swing d'environ 20 % (le « shuffle » des charleys).",
+          "text": "À toi : monte le swing (le balancement) jusqu'à la valeur entourée, 20 % pile : les charleys se balancent un peu.",
+          "textPro": "À toi : un swing de 20 % pile (le « shuffle » des charleys).",
           "why": "Le dubstep vient du dub jamaïcain : un peu de balancement le rend vivant.",
           "check": "swing",
           "spot": "rhythm.swing",

@@ -622,7 +622,7 @@
   "À toi : touche les 5 notes de la mesure 2.": "Tocca a te: tocca le 5 note della battuta 2.",
   "À toi : touche les 7 notes de la mesure 2, sur Ré.": "Tocca a te: tocca le 7 note della battuta 2, su Re.",
   "À toi : touche les 8 notes de la mesure 1 : la montée La, Do, Mi, Sol, La.": "Tocca a te: tocca le 8 note della battuta 1: la salita La, Do, Mi, Sol, La.",
-  "À toi : touche les 8 notes de la mesure 2.": "Tocca a te: tocca le 8 note della battuta 2.",
+  "À toi : touche les 7 notes de la mesure 2.": "Tocca a te: tocca le 7 note della battuta 2.",
   "À toi : touche les 8 notes en pointillé de la mesure 1.": "Tocca a te: tocca le 8 note tratteggiate della battuta 1.",
   "À toi : touche les cases en pointillé des 2 mesures : 2 et 4, plus des coups doux.": "Tocca a te: tocca le caselle tratteggiate delle 2 battute: 2 e 4, più colpi piano.",
   "À toi : touche les notes en pointillé de la mesure 1 (La grave, La aigu).": "Tocca a te: tocca le note tratteggiate della battuta 1 (La grave, La acuto).",
@@ -633,5 +633,7 @@
   "À toi : écris les 2 notes plus graves de la mesure 4 : la réponse.": "Tocca a te: scrivi le 2 note più gravi della battuta 4: la risposta.",
   "À toi : écris les 4 notes de la mesure 4.": "Tocca a te: scrivi le 4 note della battuta 4.",
   "À toi : écris les 8 notes de la mesure 2.": "Tocca a te: scrivi le 8 note della battuta 2.",
-  "La caisse un peu en retard traîne derrière le kick : le 2-step boite et se balance encore plus.": "Il rullante un po' in ritardo si trascina dietro la cassa: il 2-step zoppica e ondeggia ancora di più."
+  "La caisse un peu en retard traîne derrière le kick : le 2-step boite et se balance encore plus.": "Il rullante un po' in ritardo si trascina dietro la cassa: il 2-step zoppica e ondeggia ancora di più.",
+  "À toi : une cymbale sur la toute première case de « Drop B ». Touche cette case.": "Tocca a te: un piatto sulla primissima casella di “Drop B”. Tocca questa casella.",
+  "À toi : une cymbale sur la toute première case du Drop. Touche cette case.": "Tocca a te: un piatto sulla primissima casella del Drop. Tocca questa casella."
 }

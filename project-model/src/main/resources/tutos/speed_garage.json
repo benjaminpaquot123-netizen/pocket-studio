@@ -424,7 +424,7 @@
         },
         {
           "id": "crash",
-          "text": "À toi : une cymbale sur la toute première case du Drop.",
+          "text": "À toi : une cymbale sur la toute première case du Drop. Touche cette case.",
           "textPro": "À toi : pose une cymbale sur le 1er temps du Drop et du Drop 2.",
           "check": "crash",
           "spot": "rhythm.pattern",

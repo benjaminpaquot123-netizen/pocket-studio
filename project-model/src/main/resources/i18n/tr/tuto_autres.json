@@ -21,7 +21,7 @@
   "Congas et swing": "Conga'lar ve swing",
   "Les congas (des tambours qu'on frappe à la main) répondent au kick dans ses trous : question, réponse.": "Conga'lar (elle vurulan davullar) kick'e boşluklarında cevap verir: soru, cevap.",
   "À toi : les congas sur 2 mesures (« Passer à 2 mesures »), dans les trous du kick.": "Sıra sende: 2 ölçü üzerinde conga'lar (“2 ölçüye geç”), kick'in boşluklarında.",
-  "À toi : du swing, environ 20 % : les doubles croches paires arrivent un peu en retard. Tout sur la grille, c'est l'erreur n° 1 qui rend un afrobeats raide.": "Sıra sende: swing, yaklaşık %20: çift on altılıklar biraz geç gelir. Her şeyin ızgarada olması bir afrobeats'i sertleştiren 1 numaralı hatadır.",
+  "À toi : du swing, 20 % pile : les doubles croches paires arrivent un peu en retard. Tout sur la grille, c'est l'erreur n° 1 qui rend un afrobeats raide.": "Sıra sende: swing, tam %20: çift on altılıklar biraz geç gelir. Her şeyin ızgarada olması bir afrobeats'i sertleştiren 1 numaralı hatadır.",
   "À toi : avec l'outil « Force », règle le « Décalage du coup » de la moitié des congas à +5 ms ou plus : elles traînent un tout petit peu, comme un percussionniste.": "Sıra sende: “Güç” aracıyla conga'ların yarısının “Vuruşun kayması”nı +5 ms ya da daha fazlasına ayarla: bir perküsyoncu gibi azıcık geride kalırlar.",
   "Écoute tes percussions quelques secondes, puis celles de l'exemple.": "Perküsyonlarını birkaç saniye dinle, sonra örneğinkileri.",
   "Une basse ronde, jouée comme par un bassiste : la note de l'accord sur le 1, puis deux petites notes qui mènent à l'accord suivant.": "Bir basçı çalıyormuş gibi yuvarlak bir bas: 1'de akorun notası, sonra sonraki akora götüren iki küçük nota.",
@@ -286,6 +286,7 @@
   "À toi : touche « Créer la piste Mélodie », puis les 3 notes en pointillé de la mesure 1.": "Sıra sende: “Melodi kanalını oluştur”a dokun, sonra 1. ölçünün 3 noktalı notasına.",
   "À toi : touche « Créer la piste Mélodie », puis les 6 notes en pointillé de la mesure 1.": "Sıra sende: “Melodi kanalını oluştur”a dokun, sonra 1. ölçünün 6 noktalı notasına.",
   "À toi : écris enfin les 8 notes de la mesure 4.": "Sıra sende: son olarak 4. ölçünün 8 notasını yaz.",
+  "À toi : écris enfin les 7 notes de la mesure 4.": "Sıra sende: son olarak 4. ölçünün 7 notasını yaz.",
   "À toi : touche « Créer la piste Accords », puis la note du bas de chaque accord en pointillé de la mesure 1 : tout l'accord se pose.": "Sıra sende: “Akorlar kanalını oluştur”a dokun, sonra 1. ölçüdeki her noktalı akorun alttaki notasına: bütün akor konur.",
   "À toi : touche les 3 notes de la mesure 2.": "Sıra sende: 2. ölçünün 3 notasına dokun.",
   "À toi : touche les 2 notes de la mesure 4, puis « Copier » encore.": "Sıra sende: 4. ölçünün 2 notasına dokun, sonra yine “Kopyala”.",
@@ -314,5 +315,14 @@
   "Écoute un extrait de synthwave fini : le Pré-refrain (la batterie s'efface, ça monte), puis le Refrain (tout revient).": "Bitmiş bir synthwave parçasından bir kesit dinle: Ön nakarat (davul silinir, yükselir), sonra Nakarat (her şey geri gelir).",
   "Des congas un peu en retard, c'est la main du percussionniste : le groove respire au lieu de taper comme une machine.": "Biraz geciken kongalar perküsyoncunun elidir: groove bir makine gibi vurmak yerine nefes alır.",
   "Le riff en « Arpège » (les notes jouées l'une après l'autre) : une question, une réponse, puis un silence. Il ouvre le morceau et revient à chaque refrain, comme dans Despacito.": "“Arpej” (notaların birbiri ardına çalınması) riff'i: bir soru, bir cevap, sonra bir sessizlik. Parçayı açar ve Despacito'daki gibi her nakaratta geri gelir.",
-  "Écoute l'Intro : le riff et les accords, sans batterie (Despacito aussi commence sans batterie).": "Girişi dinle: riff ve akorlar, davulsuz (Despacito da davulsuz başlar)."
+  "Écoute l'Intro : le riff et les accords, sans batterie (Despacito aussi commence sans batterie).": "Girişi dinle: riff ve akorlar, davulsuz (Despacito da davulsuz başlar).",
+  "À toi : « Passer à 2 mesures », puis sur le pad des timbales, les 4 cases en pointillé à la fin de la mesure 2 : un petit roulement qui relance la boucle. Touche ces cases.": "Sıra sende: “2 ölçüye geç”, sonra timbal pad'inde 2. ölçünün sonundaki 4 noktalı kutu: döngüyü canlandıran küçük bir roll. Bu kutulara dokun.",
+  "À toi : le charley ouvert, une case juste avant la fin de la mesure : il relance le dembow au Refrain. Touche cette case.": "Sıra sende: açık hi-hat, ölçü bitmeden hemen önce bir kutu: Nakaratta dembow'u canlandırır. Bu kutuya dokun.",
+  "À toi : un tout petit peu de swing (11 %) : les doubles croches paires arrivent un poil en retard, le groove chaloupe. Glisse le curseur « Swing ».": "Sıra sende: çok az swing (%11): çift on altılıklar azıcık geç gelir, groove salınır. “Swing” sürgüsünü kaydır.",
+  "À toi : dans la partie « Refrain », une cymbale sur la toute première case. Touche cette case.": "Sıra sende: “Nakarat” bölümünde en ilk kutuda bir zil. Bu kutuya dokun.",
+  "À toi : du swing, 20 % pile : les doubles croches paires arrivent un peu en retard. Tout sur la grille, c'est l'erreur n° 1 qui rend un afrobeats raide. Glisse le curseur « Swing ».": "Sıra sende: swing, tam %20: çift on altılıklar biraz geç gelir. Her şeyin ızgarada olması bir afrobeats'i sertleştiren 1 numaralı hatadır. “Swing” sürgüsünü kaydır.",
+  "À toi : « Passer à 2 mesures », puis sur le pad des toms, les 4 cases en pointillé à la fin de la mesure 2 : un roulement de batteur pour relancer. Touche ces cases.": "Sıra sende: “2 ölçüye geç”, sonra tom pad'inde 2. ölçünün sonundaki 4 noktalı kutu: canlandırmak için bir davulcu roll'u. Bu kutulara dokun.",
+  "À toi : le charley ouvert sur chaque contretemps (4 cases, entre les temps) : il arrivera au Refrain. Touche ces cases.": "Sıra sende: her ara vuruşta açık hi-hat (vuruşların arasında 4 kutu): Nakaratta gelecek. Bu kutulara dokun.",
+  "À toi : le shaker, doux, entre les temps (4 cases). Touche ces cases.": "Sıra sende: shaker, yumuşak, vuruşların arasında (4 kutu). Bu kutulara dokun.",
+  "À toi : la 2e percussion sur 2 et 4, avec le clap : un shaker plus appuyé, là où les disques mettent un tambourin. Touche ces cases.": "Sıra sende: clap'le birlikte 2 ve 4'te 2. perküsyon: plakların tef koyduğu yerde daha vurgulu bir shaker. Bu kutulara dokun."
 }

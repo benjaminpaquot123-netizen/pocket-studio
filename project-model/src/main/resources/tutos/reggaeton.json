@@ -139,7 +139,8 @@
         {
           "id": "timbales_do",
           "levels": "p",
-          "text": "À toi : « Passer à 2 mesures », puis sur le pad des timbales, les 4 cases en pointillé à la fin de la mesure 2 : un petit roulement qui relance la boucle.",
+          "text": "À toi : « Passer à 2 mesures », puis sur le pad des timbales, les 4 cases en pointillé à la fin de la mesure 2 : un petit roulement qui relance la boucle. Touche ces cases.",
+          "textPro": "À toi : « Passer à 2 mesures », puis sur le pad des timbales, les 4 cases en pointillé à la fin de la mesure 2 : un petit roulement qui relance la boucle.",
           "check": "lane:perc",
           "spot": "rhythm.pattern",
           "target": "perc",
@@ -148,7 +149,8 @@
         {
           "id": "ohat_do",
           "levels": "p",
-          "text": "À toi : le charley ouvert, une case juste avant la fin de la mesure : il relance le dembow au Refrain.",
+          "text": "À toi : le charley ouvert, une case juste avant la fin de la mesure : il relance le dembow au Refrain. Touche cette case.",
+          "textPro": "À toi : le charley ouvert, une case juste avant la fin de la mesure : il relance le dembow au Refrain.",
           "check": "lane:open_hat",
           "spot": "rhythm.pattern",
           "target": "open_hat",
@@ -157,7 +159,8 @@
         {
           "id": "swing",
           "levels": "p",
-          "text": "À toi : un tout petit peu de swing (11 %) : les doubles croches paires arrivent un poil en retard, le groove chaloupe.",
+          "text": "À toi : un tout petit peu de swing (11 %) : les doubles croches paires arrivent un poil en retard, le groove chaloupe. Glisse le curseur « Swing ».",
+          "textPro": "À toi : un tout petit peu de swing (11 %) : les doubles croches paires arrivent un poil en retard, le groove chaloupe.",
           "check": "swing",
           "spot": "rhythm.swing",
           "listen": "drums:kick,snare,hat,perc2"
@@ -453,7 +456,8 @@
         },
         {
           "id": "crash",
-          "text": "À toi : dans la partie « Refrain », une cymbale sur la toute première case.",
+          "text": "À toi : dans la partie « Refrain », une cymbale sur la toute première case. Touche cette case.",
+          "textPro": "À toi : dans la partie « Refrain », une cymbale sur la toute première case.",
           "check": "crash",
           "spot": "rhythm.pattern",
           "part": "Refrain",

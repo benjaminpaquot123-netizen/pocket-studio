@@ -116,13 +116,10 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-06 · paquet 9 : CI 1049 rouge (Unit tests (shard 3/6), Build, unit tests, screenshots) ; juge 166 (avant 166) ; captures 8 périmées
-  - tête : 92fb4cc1 · paquet suivant : fermé tant que ce n'est pas vert
-  - CI 1049 : Unit tests (shard 3/6) : rouge
-  - CI 1049 : Build, unit tests, screenshots : rouge
-  - CI 1049 : Publish APK : sauté
+- 2026-12-06 · paquet 9 : CI 1050 verte ; juge 166 (avant 166) ; captures 9 périmées
+  - tête : 6b5b6fcc · paquet suivant : fermé tant que ce n'est pas vert
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
-  - captures 8 périmées (travail « Build, unit tests, screenshots »)
+  - captures 9 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
 - 17 h 3z : L27 SESSION FINI 55285fcc (6,57 $, archivée) ; tenté CAPTURES-3/4, MODELE-3/4, SESSION-SYNTH-3 partiel ; bloqués MODELE-1/2 et Couplet PartIntents (→ L30), SORTIE-6, AUDIT-1-4, RET-206c, SYNTH-3 AppRoot:3009 (→ L17). Ajouté au paquet lv (8ed3c4e83 = ccr + L21 + L05 + L27, CI en attente d'une place). Ouvert L30 MODELE session_014RxrDNwzephCfK2N8GLnaA (eq/l30-modele, depuis eq/l27-session).
 - 17 h 4x : paquet er CI 946 ROUGE : ScenariosVraisEcransTabletteTest#theSongIsLeftWhilePlayingForAnotherProjectThenComesBackIntact (autre projet absent de « Mes projets ») + 53 captures du guide changées → extrait envoyé à L17 (bâti sur er). Une place de CI libérée → paquet lv lancé.
@@ -248,3 +245,4 @@
 - 2026-12-06 11 h 5x : CI 1049 (paquet l06) rouge : TutoReadabilityBudgetTest#everyFacileExceptionStillMisses (4 exceptions techno/share de, id, ja, pl rentrent désormais). Confié à L29-TUTO-3 (défaut 7 CI-L06). 8 captures périmées (5 connues + acid ar/acidwords, d06_dotted) : pour le lot captures. l06 n'entre pas ; paquet l07 = l06 + l29-tuto-3.
 - 2026-12-06 12 h 3x : L29-TUTO-3 fini 98526f65 (TUTOA-67, TUTOB-25 à 29, CI-L06 tentés ; cliquet Facile 378→374 ; laissés grille sur le mauvais pad AppRoot/RhythmViewModel, « 808 808 » CMA-50), archivé, coût 17,29 $. Paquet l07 (eq/paquet-l07 6b5b6fcc0 = ccr + l06 + l29-tuto-3) en CI. Ouvert : L30-TUTO-1 session_014RxrDMyvD8mLb4L6mf28Di (eq/l30-tuto-1 depuis l07 : TUTOB-30 à 34, TUTOB-42).
 - 2026-12-06 13 h 0x : L30-TUTO-1 fini 0780cafa (TUTOB-33, 34 tentés ; TUTOB-30, 42 pas reproduits ; laissés TUTOB-31 KitAndPadSheets/AppRoot, TUTOB-32 voulu FAR_TEMPO, restes 33 pt-BR/hi et 34 RhythmScreen + plurals ar/pl), archivé, coût 10,14 $. Ouvert : L30-TUTO-2 (eq/l30-tuto-2 depuis 0780cafa : TUTOB-46, 53, 56, 57, 62, 66). Restent pour L30-TUTO-3 : CMA-40, SEA-44, SONS-63 + restes de TUTOB-31/33/34 (RhythmScreen, KitAndPadSheets, plurals).
+- 2026-12-06 13 h 1x : CI 1050 (paquet l07) VERTE : l07 ENTRÉ (L28-TUTO-2 + L29-TUTO-1/2/3). 9 captures périmées (hors blocage) pour le lot captures.

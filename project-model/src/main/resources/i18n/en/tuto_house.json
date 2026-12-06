@@ -622,7 +622,7 @@
   "À toi : touche les 5 notes de la mesure 2.": "Your turn: tap the 5 notes of bar 2.",
   "À toi : touche les 7 notes de la mesure 2, sur Ré.": "Your turn: tap the 7 notes of bar 2, on D.",
   "À toi : touche les 8 notes de la mesure 1 : la montée La, Do, Mi, Sol, La.": "Your turn: tap the 8 notes of bar 1: the climb A, C, E, G, A.",
-  "À toi : touche les 8 notes de la mesure 2.": "Your turn: tap the 8 notes of bar 2.",
+  "À toi : touche les 7 notes de la mesure 2.": "Your turn: tap the 7 notes of bar 2.",
   "À toi : touche les 8 notes en pointillé de la mesure 1.": "Your turn: tap the 8 dotted notes of bar 1.",
   "À toi : touche les cases en pointillé des 2 mesures : 2 et 4, plus des coups doux.": "Your turn: tap the dotted cells of the 2 bars: 2 and 4, plus soft hits.",
   "À toi : touche les notes en pointillé de la mesure 1 (La grave, La aigu).": "Your turn: tap the dotted notes of bar 1 (low A, high A).",
@@ -633,5 +633,7 @@
   "À toi : écris les 2 notes plus graves de la mesure 4 : la réponse.": "Your turn: write the 2 lower notes of bar 4: the answer.",
   "À toi : écris les 4 notes de la mesure 4.": "Your turn: write the 4 notes of bar 4.",
   "À toi : écris les 8 notes de la mesure 2.": "Your turn: write the 8 notes of bar 2.",
-  "La caisse un peu en retard traîne derrière le kick : le 2-step boite et se balance encore plus.": "The snare a little late drags behind the kick: the 2-step limps and sways even more."
+  "La caisse un peu en retard traîne derrière le kick : le 2-step boite et se balance encore plus.": "The snare a little late drags behind the kick: the 2-step limps and sways even more.",
+  "À toi : une cymbale sur la toute première case de « Drop B ». Touche cette case.": "Your turn: a cymbal on the very first cell of “Drop B”. Tap this cell.",
+  "À toi : une cymbale sur la toute première case du Drop. Touche cette case.": "Your turn: a cymbal on the very first cell of the Drop. Tap this cell."
 }

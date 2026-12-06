@@ -2671,7 +2671,7 @@ fun TutoSendCard(ch: Int) {
     val ticks = remember(ch) { TutoHints.ticked }
     val (bus, strips) = parts ?: last ?: return
     val done = TutoHints.ticked > ticks || strips.all { it.third }
-    val send = tr("Envoi %s", tr(com.pocketstudio.model.Buses.NAMES.getOrElse(bus) { "Réverbe" }).inSentence())
+    val send = com.pocketstudio.app.mixer.sendLabel(bus)
     val names = strips.joinToString(" · ") { (_, name, sent) -> if (sent) "$name ✓" else name }
     Column(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(Neon.Amber.copy(alpha = 0.10f)).padding(10.dp)

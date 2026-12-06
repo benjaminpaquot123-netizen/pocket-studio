@@ -174,3 +174,6 @@ internal fun LabeledSlider(label: String, value: String, v: Float, tag: String, 
         },
     )
 }
+
+/** « Envoi Réverbe » for a bus, shared by the send slider and the tuto's send card (L28 CMA-51). */
+internal fun sendLabel(bus: Int): String = tr("Envoi %s", tr(Buses.NAMES[bus.coerceIn(Buses.NAMES.indices)]).inSentence())

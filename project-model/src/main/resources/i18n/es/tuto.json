@@ -178,6 +178,6 @@
   "slides : %d": "slides: %d",
   "Ta ligne 303 n'est pas encore celle demandée. À revoir : %s.": "Tu línea 303 aún no es la pedida. Por revisar: %s.",
   "✓ Étape réussie : ferme cette fenêtre pour la suite.": "✓ Paso logrado: cierra esta ventana para seguir.",
-  "Monte « %1$s » : %2$s": "Sube «%1$s»: %2$s",
+  "Monte « %1$s » : %2$s": "Sube “%1$s”: %2$s",
   "Je le fais": "Lo hago yo"
 }

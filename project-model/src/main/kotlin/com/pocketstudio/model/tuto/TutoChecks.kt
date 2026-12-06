@@ -1115,8 +1115,8 @@ object TutoChecks {
             for ((i, w) in asked) {
                 val m = mine.steps.getOrNull(i)?.takeIf { i < mine.length && it.gate }
                 if (m == null || TutoTarget.acidPitch(mine.root, m) != TutoTarget.acidPitch(wanted.root, w)) notes++
-                if (m?.accent != w.accent) accents++
-                if (m?.slide != w.slide) slides++
+                if ((m?.accent ?: false) != w.accent) accents++
+                if ((m?.slide ?: false) != w.slide) slides++
             }
             AcidFix(notes, accents, slides)
         }.minBy { it.notes * 4 + it.accents + it.slides }

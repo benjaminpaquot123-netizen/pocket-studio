@@ -6,6 +6,7 @@
 
 > **TOUR 10 LANCÉ (2026-12-01 11 h 10)** : plan docs/audits/ultra/PLAN-TOUR-10.md rangé (42a5c00e2), règles du chef collées dans CLAUDE.md. Discussions : L5 banc-CI session_014RxrDJuWTfJ7qUWHb6FZPr (eq/tour-10-l5), L1 son-sortie session_014RxrDNydsaNRiu5YHVqygL (eq/tour-10-l1), testeurs tuto/son/écrans (eq/test-*-10). En vérification : eq/paquet-tuto-2 (CI 663), eq/paquet-kicks-libres ebaaa6291. À garder : session_014RxrDLDG62Zmjyucpqb6xk (kicks, attend « reçu »). File : L2, L3, L4 (dès qu'un testeur finit), A2, L6 (après paquet-tuto), L7 (après P1).
 
+> **2026-12-06 05 h 0x** : paquet l04 CI 1047 rouge : Coquille2SeatTest#cymbalGridLineNamesThePadShown (la ligne « → pad » porte maintenant « · reste » depuis SONS-83, le test compare tout le texte). Correction confiée à L29-TUTO-1 (point 7, fiche réécrite) : une seule équipe de nuit ; le paquet l04 n'entre pas seul, l05 = ccr + L28-TUTO-2 + L29-TUTO-1.
 > **2026-12-06 04 h 3x** : L28-TUTO-2 fini a7eecbcb (12,65 $, archivée) : corrigés SONS-61, SONS-83, TUTOA-11, TUTOA-23, TUTOA-33 ; pas reproduits SONS-50, TUTOA-15 (tests gardés) ; laissé TUTOA-24 (RhythmViewModel.loadTutoKit / AppRoot → lot AppRoot). Paquet l04 = ccr + L28-TUTO-2 (eq/paquet-l04 dc2a28f23, CI lancée). Ouvert L29-TUTO-1 session_014RxrDP44GmmN16nkPAsg3g (eq/l29-tuto-1 depuis dc2a28f23 ; SONS-78, TUTOA-32, TUTOA-34, TUTOA-35, TUTOA-37, SWING-TEXTES ; 6 défauts, coût > 10 $). Reste L29 : TUTOA-50, 51, 54, 60, 61, 65, 67, TUTOB-25 à 29 → L29-TUTO-2.
 > **2026-12-06 04 h 2x** : paquet l03 ENTRÉ (CI 1046 verte à la relance, 89579feb4) : L28-TUTO-1. Au travail : L28-TUTO-2.
 > **2026-12-06 04 h 0x** : paquet l03 CI 1046 rouge par moteur_v21_freqshift.cpp:188 (chrono bestNew < 0,6 × bestRef, sensible à la charge du runner ; vert en CI 1045 sur le même moteur, paquet sans code moteur) : une relance du job seule. À faire : lot moteur pour rendre ce test de vitesse robuste.
@@ -115,10 +116,13 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-06 · paquet 9 : CI 1046 verte ; juge 166 (avant 166) ; captures 4 périmées
-  - tête : 89579feb · paquet suivant : fermé tant que ce n'est pas vert
+- 2026-12-06 · paquet 9 : CI 1047 rouge (Unit tests (shard 2/6), Build, unit tests, screenshots) ; juge 166 (avant 166) ; captures 5 périmées
+  - tête : dc2a28f2 · paquet suivant : fermé tant que ce n'est pas vert
+  - CI 1047 : Unit tests (shard 2/6) : rouge
+  - CI 1047 : Build, unit tests, screenshots : rouge
+  - CI 1047 : Publish APK : sauté
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
-  - captures 4 périmées (travail « Build, unit tests, screenshots »)
+  - captures 5 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
 - 17 h 3z : L27 SESSION FINI 55285fcc (6,57 $, archivée) ; tenté CAPTURES-3/4, MODELE-3/4, SESSION-SYNTH-3 partiel ; bloqués MODELE-1/2 et Couplet PartIntents (→ L30), SORTIE-6, AUDIT-1-4, RET-206c, SYNTH-3 AppRoot:3009 (→ L17). Ajouté au paquet lv (8ed3c4e83 = ccr + L21 + L05 + L27, CI en attente d'une place). Ouvert L30 MODELE session_014RxrDNwzephCfK2N8GLnaA (eq/l30-modele, depuis eq/l27-session).
 - 17 h 4x : paquet er CI 946 ROUGE : ScenariosVraisEcransTabletteTest#theSongIsLeftWhilePlayingForAnotherProjectThenComesBackIntact (autre projet absent de « Mes projets ») + 53 captures du guide changées → extrait envoyé à L17 (bâti sur er). Une place de CI libérée → paquet lv lancé.

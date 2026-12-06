@@ -151,6 +151,8 @@
   "Accords en pointillé à toucher : %d": "Dotted chords to tap: %d",
   "Break : un moment plus calme, le kick et la basse se taisent.": "Break: a calmer moment, the kick and the bass go quiet.",
   "Exemple passé sans l'écouter.": "Example skipped without listening.",
+  "Ton résultat est entendu. Écoute maintenant l'exemple pour finir l'étape.": "Your result is heard. Now listen to the example to finish the step.",
+  "L'exemple est entendu. Écoute maintenant ton résultat pour finir l'étape.": "The example is heard. Now listen to your result to finish the step.",
   "Partie « %1$s » créée (copie de « %2$s »).": "Part “%1$s” made (a copy of “%2$s”).",
   "Partie « %1$s » créée (copie de « %2$s ») : sans %3$s.": "Part “%1$s” made (a copy of “%2$s”): without %3$s.",
   "Poser ce qui manque": "Add what is missing",

@@ -151,6 +151,8 @@
   "Accords en pointillé à toucher : %d": "Accordi tratteggiati da toccare: %d",
   "Break : un moment plus calme, le kick et la basse se taisent.": "Break: un momento più calmo, la cassa e il basso tacciono.",
   "Exemple passé sans l'écouter.": "Esempio saltato senza ascoltarlo.",
+  "Ton résultat est entendu. Écoute maintenant l'exemple pour finir l'étape.": "Il tuo risultato è stato ascoltato. Ora ascolta l'esempio per finire il passaggio.",
+  "L'exemple est entendu. Écoute maintenant ton résultat pour finir l'étape.": "L'esempio è stato ascoltato. Ora ascolta il tuo risultato per finire il passaggio.",
   "Partie « %1$s » créée (copie de « %2$s »).": "Parte “%1$s” creata (copia di “%2$s”).",
   "Partie « %1$s » créée (copie de « %2$s ») : sans %3$s.": "Parte “%1$s” creata (copia di “%2$s”): senza %3$s.",
   "Poser ce qui manque": "Metti ciò che manca",

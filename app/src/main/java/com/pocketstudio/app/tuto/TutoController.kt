@@ -981,6 +981,11 @@ class TutoController(
         heard = step.id to now
         val both = !step.hearMine || !mineFor(step, project.value) || (MINE in now && EXAMPLE in now)
         if (both) tick(setOf(step.id), advance = false, bravo = false)
+        // L30-TUTO-2, TUTOB-56 (tour 6, seat D b): « Écouter ton résultat » heard, nothing said the step waits for the
+        // example as well (« Suivant » guessed): what is left is said.
+        else if (_ui.value?.current?.id == step.id) _ui.value = _ui.value?.copy(made =
+            if (MINE in now) com.pocketstudio.model.i18n.tr("Ton résultat est entendu. Écoute maintenant l'exemple pour finir l'étape.")
+            else com.pocketstudio.model.i18n.tr("L'exemple est entendu. Écoute maintenant ton résultat pour finir l'étape."))
     }
 
     // ---- inside ----

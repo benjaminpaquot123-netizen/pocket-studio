@@ -151,6 +151,8 @@
   "Accords en pointillé à toucher : %d": "タップする点線のコード：%d",
   "Break : un moment plus calme, le kick et la basse se taisent.": "ブレイク：静かになる部分。キックとベースが止まります。",
   "Exemple passé sans l'écouter.": "お手本を聴かずにスキップしました。",
+  "Ton résultat est entendu. Écoute maintenant l'exemple pour finir l'étape.": "あなたの結果を聴きました。ステップを終えるには、次にお手本を聴いてください。",
+  "L'exemple est entendu. Écoute maintenant ton résultat pour finir l'étape.": "お手本を聴きました。ステップを終えるには、次にあなたの結果を聴いてください。",
   "Partie « %1$s » créée (copie de « %2$s »).": "パート「%1$s」を作りました（「%2$s」のコピー）。",
   "Partie « %1$s » créée (copie de « %2$s ») : sans %3$s.": "パート「%1$s」を作りました（「%2$s」のコピー）：%3$sなし。",
   "Poser ce qui manque": "足りないものを置く",

@@ -151,6 +151,8 @@
   "Accords en pointillé à toucher : %d": "الكوردات المنقّطة المتبقية للمس: %d",
   "Break : un moment plus calme, le kick et la basse se taisent.": "الفاصل: لحظة أهدأ، يصمت الطبل الكبير والباص.",
   "Exemple passé sans l'écouter.": "تم تخطي المثال دون الاستماع إليه.",
+  "Ton résultat est entendu. Écoute maintenant l'exemple pour finir l'étape.": "سُمعت نتيجتك. استمع الآن إلى المثال لإنهاء الخطوة.",
+  "L'exemple est entendu. Écoute maintenant ton résultat pour finir l'étape.": "سُمع المثال. استمع الآن إلى نتيجتك لإنهاء الخطوة.",
   "Partie « %1$s » créée (copie de « %2$s »).": "تم إنشاء الجزء «%1$s» (نسخة من «%2$s»).",
   "Partie « %1$s » créée (copie de « %2$s ») : sans %3$s.": "تم إنشاء الجزء «%1$s» (نسخة من «%2$s»): بدون %3$s.",
   "Poser ce qui manque": "أضف ما ينقص",

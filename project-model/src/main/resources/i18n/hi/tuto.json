@@ -151,6 +151,8 @@
   "Accords en pointillé à toucher : %d": "टैप करने के लिए बिंदुदार कॉर्ड: %d",
   "Break : un moment plus calme, le kick et la basse se taisent.": "ब्रेक: शांत पल, किक और बेस चुप हो जाते हैं।",
   "Exemple passé sans l'écouter.": "उदाहरण बिना सुने छोड़ दिया।",
+  "Ton résultat est entendu. Écoute maintenant l'exemple pour finir l'étape.": "तुम्हारा नतीजा सुन लिया गया। यह चरण पूरा करने के लिए अब उदाहरण सुनो।",
+  "L'exemple est entendu. Écoute maintenant ton résultat pour finir l'étape.": "उदाहरण सुन लिया गया। यह चरण पूरा करने के लिए अब अपना नतीजा सुनो।",
   "Partie « %1$s » créée (copie de « %2$s »).": "पार्ट “%1$s” बन गया (“%2$s” की कॉपी)।",
   "Partie « %1$s » créée (copie de « %2$s ») : sans %3$s.": "पार्ट “%1$s” बन गया (“%2$s” की कॉपी)। इसमें से हटाए गए: %3$s।",
   "Poser ce qui manque": "जो कम है वह जोड़ें",

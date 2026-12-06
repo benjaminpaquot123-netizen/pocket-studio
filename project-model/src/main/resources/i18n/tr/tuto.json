@@ -151,6 +151,8 @@
   "Accords en pointillé à toucher : %d": "Dokunulacak noktalı akorlar: %d",
   "Break : un moment plus calme, le kick et la basse se taisent.": "Break: daha sakin bir an, kick ve bas susar.",
   "Exemple passé sans l'écouter.": "Örnek dinlenmeden geçildi.",
+  "Ton résultat est entendu. Écoute maintenant l'exemple pour finir l'étape.": "Sonucun dinlendi. Adımı bitirmek için şimdi örneği dinle.",
+  "L'exemple est entendu. Écoute maintenant ton résultat pour finir l'étape.": "Örnek dinlendi. Adımı bitirmek için şimdi kendi sonucunu dinle.",
   "Partie « %1$s » créée (copie de « %2$s »).": "“%1$s” bölümü oluşturuldu (“%2$s” kopyası).",
   "Partie « %1$s » créée (copie de « %2$s ») : sans %3$s.": "“%1$s” bölümü oluşturuldu (“%2$s” kopyası): %3$s olmadan.",
   "Poser ce qui manque": "Eksik olanı ekle",

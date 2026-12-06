@@ -151,6 +151,8 @@
   "Accords en pointillé à toucher : %d": "탭할 점선 코드: %d",
   "Break : un moment plus calme, le kick et la basse se taisent.": "브레이크: 조용해지는 부분, 킥과 베이스가 쉬어요.",
   "Exemple passé sans l'écouter.": "예시를 듣지 않고 건너뛰었어요.",
+  "Ton résultat est entendu. Écoute maintenant l'exemple pour finir l'étape.": "내 결과를 들었어요. 이 단계를 끝내려면 이제 예시를 들어 보세요.",
+  "L'exemple est entendu. Écoute maintenant ton résultat pour finir l'étape.": "예시를 들었어요. 이 단계를 끝내려면 이제 내 결과를 들어 보세요.",
   "Partie « %1$s » créée (copie de « %2$s »).": "“%1$s” 파트를 만들었어요(“%2$s” 복사본).",
   "Partie « %1$s » créée (copie de « %2$s ») : sans %3$s.": "“%1$s” 파트를 만들었어요(“%2$s” 복사본): %3$s 없이.",
   "Poser ce qui manque": "빠진 것 넣기",

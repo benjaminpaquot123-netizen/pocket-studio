@@ -1,6 +1,6 @@
 # Avancement
 
-PAQUETS SON (CI 1040) ET L02 (CI 1045) ENTRÉS (2026-12-06 03 h). Nuit : une seule équipe (Benjamin). Au travail : L28-TUTO-1 (eq/l28-tuto-1). MOTEUR-V21 à garder. Prochaine étape : L28-TUTO-1 fini → paquet, puis L28-TUTO-2 (7 défauts restants de L28), lots TRI-BASE suivants (8 défauts max pour le tuto), lot captures (8 périmées).
+PAQUETS SON, L02 ET L03 ENTRÉS (2026-12-06 04 h). Nuit : une seule équipe (Benjamin). Au travail : L28-TUTO-2 (eq/l28-tuto-2). MOTEUR-V21 à garder. Prochaine étape : L28-TUTO-2 fini → paquet ; puis L29 (avec SONS-78, TUTOA-32), lots TRI-BASE suivants (8 défauts max pour le tuto), lot captures, test de vitesse moteur_v21_freqshift à rendre robuste.
 
 > **PAQUET BV18 ENTRÉ (2026-12-04 15 h 0x)** : CI 939 verte sur b33050142 (BENTEST-V18 : robot du rapport v16 relancé, raisons des plantages, rejeu une fois ; « tenté », v18 envoyée à Benjamin). 6 captures périmées. Au travail : SON-DNB (session_014RxrDNJGmLMfpoSgf5WNUw), CHARGE-MOTEUR (session_014RxrDNy5P5GJG1mzZ5g9SX), TOUR 14 TUTOS (session_014RxrDMnDFUewpYZu9Q1RTB) ; à ouvrir : ECRANS-RESTES, deux compositeurs IA (acidcore, trap). Objectif (Benjamin, 15 h 3x) : tout le connu corrigé puis v19 ; TRI-CONNUS (session_014RxrDMECAkGRwfAGpR8QJ2) dresse la liste gelée. Suite : paquets des lots à leur « fini », puis lots de la liste.
 

@@ -6,6 +6,7 @@
 
 > **TOUR 10 LANCÉ (2026-12-01 11 h 10)** : plan docs/audits/ultra/PLAN-TOUR-10.md rangé (42a5c00e2), règles du chef collées dans CLAUDE.md. Discussions : L5 banc-CI session_014RxrDJuWTfJ7qUWHb6FZPr (eq/tour-10-l5), L1 son-sortie session_014RxrDNydsaNRiu5YHVqygL (eq/tour-10-l1), testeurs tuto/son/écrans (eq/test-*-10). En vérification : eq/paquet-tuto-2 (CI 663), eq/paquet-kicks-libres ebaaa6291. À garder : session_014RxrDLDG62Zmjyucpqb6xk (kicks, attend « reçu »). File : L2, L3, L4 (dès qu'un testeur finit), A2, L6 (après paquet-tuto), L7 (après P1).
 
+> **2026-12-06 04 h 2x** : paquet l03 ENTRÉ (CI 1046 verte à la relance, 89579feb4) : L28-TUTO-1. Au travail : L28-TUTO-2.
 > **2026-12-06 04 h 0x** : paquet l03 CI 1046 rouge par moteur_v21_freqshift.cpp:188 (chrono bestNew < 0,6 × bestRef, sensible à la charge du runner ; vert en CI 1045 sur le même moteur, paquet sans code moteur) : une relance du job seule. À faire : lot moteur pour rendre ce test de vitesse robuste.
 > **2026-12-06 03 h 5x** : L28-TUTO-1 fini aeb274b9 (13,09 $, archivée) : corrigés CMA-51, DIALOG-04, DIALOG-08, CMA-70, SEA-09, SONS-16 ; SONS-30 pas reproduit (test garde) ; SEA-37 laissé (WizardScreen/SongShape → lot L16). Écart : Console.capDrag prend le doigt sur tous les faders pendant une étape de volumes (→ lot mixage suivant). Paquet l03 = ccr + L28-TUTO-1 (eq/paquet-l03 89579feb4, CI lancée). Ouvert L28-TUTO-2 session_014RxrDLZvoTm8HJP8HG2bah (eq/l28-tuto-2 ; SONS-50, SONS-61, SONS-83, TUTOA-11, TUTOA-15, TUTOA-23, TUTOA-24, TUTOA-33). Restes L28 : SONS-78, TUTOA-32 → L29.
 > **2026-12-06 03 h 1x** : paquet l02 ENTRÉ (CI 1045 verte, 707bc3cf3) : L02-MIXAGE, L01-TUTO, L02-I18N + test de version v22 (CI 1043 rouge par V19BenTestTest, corrigé f1b34268d). 8 captures périmées signalées (avertissement, dont scene_menu_rename instable) → lot captures. Au travail : L28-TUTO-1.
@@ -113,10 +114,8 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-06 · paquet 9 : CI 1046 rouge (Engine tests (Linux)) ; juge 166 (avant 166) ; captures 4 périmées
+- 2026-12-06 · paquet 9 : CI 1046 verte ; juge 166 (avant 166) ; captures 4 périmées
   - tête : 89579feb · paquet suivant : fermé tant que ce n'est pas vert
-  - CI 1046 : Engine tests (Linux) : rouge
-  - CI 1046 : Publish APK : sauté
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
   - captures 4 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->

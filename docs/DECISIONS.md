@@ -1877,3 +1877,4 @@
 | 2026-12-06 | L29-TUTO-1 a coûté 15,60 $ (> 6 $) | plafond des lots tuto maintenu à 6 défauts | revenir à 8 si un lot de 6 coûte moins de 6 $ |
 | 2026-12-06 | L29-TUTO-2 a coûté 18,57 $ (> 6 $) | plafond tuto maintenu à 6 défauts | revenir à 8 si un lot de 6 coûte moins de 6 $ |
 | 2026-12-06 | L29-TUTO-3 a coûté 17,29 $ (> 6 $) | plafond tuto maintenu à 6 défauts | revenir à 8 si un lot de 6 coûte moins de 6 $ |
+| 2026-12-06 | L30-TUTO-1 a coûté 10,14 $ (> 6 $) | plafond tuto maintenu à 6 défauts | revenir à 8 si un lot de 6 coûte moins de 6 $ |

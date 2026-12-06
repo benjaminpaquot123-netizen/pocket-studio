@@ -171,5 +171,10 @@
   "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "ما زالت بعض النوتات بحاجة إلى تليين: في شريط «قوة الضربة» تحت الشبكة، اسحب للأسفل تحت كل نوتة ناعمة.",
   "Il reste à adoucir les coups des cases %s : appui long sur chacun, puis « Doux ».": "ما زالت بعض الضربات بحاجة إلى تليين، في الخانات %s: اضغط مطوّلًا على كل واحدة، ثم «ناعم».",
   "Il reste à adoucir une note d'un accord : touche « ⬚ Sélectionner », puis la note douce, puis glisse vers le bas sous elle dans le couloir « Force ».": "ما زالت نوتة من تآلف بحاجة إلى تليين: اضغط «⬚ تحديد»، ثم النوتة الناعمة، ثم اسحب للأسفل تحتها في شريط «قوة الضربة».",
-  "mesure %1$d : %2$s": "المازورة %1$d: %2$s"
+  "mesure %1$d : %2$s": "المازورة %1$d: %2$s",
+  "Glisse vers le bas le curseur entouré : « %s ».": "اسحب المؤشر المحاط بدائرة إلى الأسفل: «%s».",
+  "notes : %d": "النوتات: %d",
+  "accents : %d": "النبرات: %d",
+  "slides : %d": "الانزلاقات: %d",
+  "Ta ligne 303 n'est pas encore celle demandée. À revoir : %s.": "خط 303 الخاص بك ليس الخط المطلوب بعد. للمراجعة: %s."
 }

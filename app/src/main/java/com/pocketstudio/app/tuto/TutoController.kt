@@ -258,6 +258,8 @@ class TutoController(
     private var tracksSeen: Map<Int, String?>? = null
     /** The step whose folded panel was opened because only its cells' softness was missing (once a step). */
     private var softSaid: String? = null
+    /** Lot L01, SONS-05: what the 303 step said to fix in the line written ([acidFixText]), to follow it and take it back. */
+    private var acidSaid: String? = null
 
     /** The user folded the panel ([toggleOpen]): a new step keeps it folded (an automatic fold does not count). */
     private var userFolded = false
@@ -464,8 +466,18 @@ class TutoController(
             else -> hint(p.drums.steps)?.let { (lane, cells) ->
                 val hits = p.drums.lanes.getOrNull(lane)?.hits?.keys.orEmpty()
                 cells.filter { it < p.drums.steps && it !in hits }.minOrNull()?.let { plain.copy(pad = lane, bar = it / p.stepsPerBar.coerceAtLeast(1)) }
-            } ?: plain
+            } ?: if (c.startsWith("changed:drums:")) plain.copy(bar = namedBar(s, p)) else plain
         }
+    }
+
+    /**
+     * Lot L01, TUTOA-26: the bar a drum variation's card names (« touche 4 cases … de la mesure 1 »), from 0, else the
+     * part's first: « Je le fais » opens the grid where the card says, not on the page left open before.
+     */
+    private fun namedBar(s: TutoStep, p: Project): Int {
+        val level = _ui.value?.progress?.level ?: TutoLevel.Facile
+        val bars = (p.drums.steps / p.stepsPerBar.coerceAtLeast(1)).coerceAtLeast(1)
+        return (BAR_NAMED.find(s.textFor(level))?.groupValues?.get(1)?.toIntOrNull()?.minus(1) ?: 0).coerceIn(0, bars - 1)
     }
 
     /** Each instrument track of [p] with its role (what the tutorial calls it: "bass", "pad"…). */
@@ -551,7 +563,9 @@ class TutoController(
 
     /** What « Suivant » says on a step left undone: what the song will miss ([TutoStep.skip]), and that a second touch goes on. */
     private fun skipText(s: TutoStep): String =
-        (if (s.skip.isNotEmpty()) tutoText(s.skip) else com.pocketstudio.model.i18n.tr("Cette étape n'est pas encore faite.")) + " " +
+        // Lot L01, SONS-05: a 303 line written, not the one asked: what to fix, never « Sans 303 ».
+        ((if (s.check == "notes:acid") target?.let { t -> TutoChecks.acidToFix(project.value, t) }?.let(::acidFixText) else null)
+            ?: if (s.skip.isNotEmpty()) tutoText(s.skip) else com.pocketstudio.model.i18n.tr("Cette étape n'est pas encore faite.")) + " " +
             com.pocketstudio.model.i18n.tr("Touche encore « Suivant » pour la passer quand même.")
 
     /**
@@ -660,7 +674,10 @@ class TutoController(
         go?.let { _goes.tryEmit(it) }
         // Tour 9, F033: it takes the user there and leaves the gesture to them (it made the send, the insert or the
         // curve itself and the step ticked with nothing done); « Montre-moi » shows it, the user does it.
-        _ui.value = u.copy(bravo = false, open = false)
+        // Lot L01, TUTOA-29 (t9-14): the console moved a little and nothing said what to do; the folded line names the
+        // ringed fader and the gesture (the user still makes it).
+        val said = go?.strip?.let { ch -> stripName(project.value, ch) }?.takeIf { it != "?" }?.let { com.pocketstudio.model.i18n.tr(LOWER_STRIP, it) }
+        _ui.value = u.copy(bravo = false, open = false, made = said ?: u.made)
     }
 
     /** The step's main button ([TutoUi.need]): what it needs, made in one undo step, then its screen. */
@@ -1104,6 +1121,16 @@ class TutoController(
             val said = if (wanted != have) orderText(u.current, p) else null
             if (said != null && _ui.value?.made != said) _ui.value = _ui.value?.copy(made = said)
         }
+        // Lot L01, SONS-05: a 303 line written, not the one asked: what to fix is said, and follows the line (never over
+        // another word); the line right, the step ticks and it is said no more.
+        if (u.current.check == "notes:acid" && _ui.value?.current?.id == u.current.id) {
+            val said = if (u.current.id in found) null else TutoChecks.acidToFix(p, t)?.let(::acidFixText)
+            val made = _ui.value?.made
+            if (said != made && (made == null || made == acidSaid)) {
+                acidSaid = said
+                _ui.value = _ui.value?.copy(made = said)
+            }
+        }
         return found.isEmpty() || _ui.value?.progress == u.progress
     }
 
@@ -1117,6 +1144,19 @@ class TutoController(
     }
 
     companion object {
+        /** Lot L01, TUTOA-26: « mesure 1 » in a card (its French source, what [TutoStep.textFor] gives). */
+        private val BAR_NAMED = Regex("""\bmesure (\d+)\b""")
+
+        /** Lot L01, SONS-05: « Ta ligne 303 n'est pas encore celle demandée. À revoir : notes 2, accents 5. » */
+        internal fun acidFixText(f: TutoChecks.AcidFix): String {
+            val items = listOfNotNull(
+                f.notes.takeIf { it > 0 }?.let { com.pocketstudio.model.i18n.tr("notes : %d", it) },
+                f.accents.takeIf { it > 0 }?.let { com.pocketstudio.model.i18n.tr("accents : %d", it) },
+                f.slides.takeIf { it > 0 }?.let { com.pocketstudio.model.i18n.tr("slides : %d", it) },
+            )
+            return com.pocketstudio.model.i18n.tr("Ta ligne 303 n'est pas encore celle demandée. À revoir : %s.", listedIn(items))
+        }
+
         /** [listed]'s words, for the companion's own lines too (lot L32, REV-252: « イントロ, Aメロ » in Japanese). */
         internal fun listedIn(items: List<String>, lang: com.pocketstudio.model.i18n.Lang = com.pocketstudio.model.i18n.I18n.lang): String =
             items.joinToString(
@@ -1164,6 +1204,9 @@ class TutoController(
 
         /** The hints [TutoPanel] translates when shown (MIN-5): kept in French in [TutoUi.made]. */
         internal val SOFT_HINTS = setOf(SOFT_LEFT, SOFT_NOTES_LEFT, SOFT_CELLS_LEFT, SOFT_CHORD_LEFT)
+
+        /** « Je le fais » on a volumes step: the ringed fader, named, and the gesture to make. */
+        internal const val LOWER_STRIP = "Glisse vers le bas le curseur entouré : « %s »."
 
         /** [made] as shown: a soft hint in the app's language of the moment, any other text as made. */
         fun shownMade(made: String?): String? = made?.let { if (it in SOFT_HINTS) com.pocketstudio.model.i18n.tr(it) else it }

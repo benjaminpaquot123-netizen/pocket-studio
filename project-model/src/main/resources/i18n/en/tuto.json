@@ -171,5 +171,10 @@
   "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce.": "Some notes still need to be softer: in the “Velocity” lane under the grid, drag down under each soft note.",
   "Il reste à adoucir les coups des cases %s : appui long sur chacun, puis « Doux ».": "Some hits still need to be softer, on cells %s: hold each one, then “Soft”.",
   "Il reste à adoucir une note d'un accord : touche « ⬚ Sélectionner », puis la note douce, puis glisse vers le bas sous elle dans le couloir « Force ».": "A note of a chord still needs to be softer: tap “⬚ Select”, then the soft note, then drag down under it in the “Velocity” lane.",
-  "mesure %1$d : %2$s": "bar %1$d: %2$s"
+  "mesure %1$d : %2$s": "bar %1$d: %2$s",
+  "Glisse vers le bas le curseur entouré : « %s ».": "Drag the circled slider down: “%s”.",
+  "notes : %d": "notes: %d",
+  "accents : %d": "accents: %d",
+  "slides : %d": "slides: %d",
+  "Ta ligne 303 n'est pas encore celle demandée. À revoir : %s.": "Your 303 line isn't the one asked for yet. To fix: %s."
 }

@@ -176,5 +176,8 @@
   "notes : %d": "notalar: %d",
   "accents : %d": "vurgular: %d",
   "slides : %d": "slide'lar: %d",
-  "Ta ligne 303 n'est pas encore celle demandée. À revoir : %s.": "303 hattın henüz istenen değil. Düzeltilecek: %s."
+  "Ta ligne 303 n'est pas encore celle demandée. À revoir : %s.": "303 hattın henüz istenen değil. Düzeltilecek: %s.",
+  "✓ Étape réussie : ferme cette fenêtre pour la suite.": "✓ Adım tamam: devam etmek için bu pencereyi kapat.",
+  "Monte « %1$s » : %2$s": "“%1$s” değerini yükselt: %2$s",
+  "Je le fais": "Ben yaparım"
 }

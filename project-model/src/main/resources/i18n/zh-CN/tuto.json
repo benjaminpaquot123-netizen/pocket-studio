@@ -176,5 +176,8 @@
   "notes : %d": "音符：%d",
   "accents : %d": "重音：%d",
   "slides : %d": "滑音：%d",
-  "Ta ligne 303 n'est pas encore celle demandée. À revoir : %s.": "你的 303 旋律还不是要求的那条。需要修改：%s。"
+  "Ta ligne 303 n'est pas encore celle demandée. À revoir : %s.": "你的 303 旋律还不是要求的那条。需要修改：%s。",
+  "✓ Étape réussie : ferme cette fenêtre pour la suite.": "✓ 这一步完成了：关闭此窗口继续。",
+  "Monte « %1$s » : %2$s": "调高“%1$s”：%2$s",
+  "Je le fais": "我来做"
 }

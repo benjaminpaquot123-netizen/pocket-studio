@@ -176,5 +176,8 @@
   "notes : %d": "noten: %d",
   "accents : %d": "accenten: %d",
   "slides : %d": "slides: %d",
-  "Ta ligne 303 n'est pas encore celle demandée. À revoir : %s.": "Je 303-lijn is nog niet de gevraagde. Nog na te kijken: %s."
+  "Ta ligne 303 n'est pas encore celle demandée. À revoir : %s.": "Je 303-lijn is nog niet de gevraagde. Nog na te kijken: %s.",
+  "✓ Étape réussie : ferme cette fenêtre pour la suite.": "✓ Stap gelukt: sluit dit venster om verder te gaan.",
+  "Monte « %1$s » : %2$s": "Zet „%1$s” hoger: %2$s",
+  "Je le fais": "Ik doe het"
 }

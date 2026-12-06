@@ -157,6 +157,11 @@ data class TutoUi(
      * step: a new project's own tempo, « 100 » under « House 122 BPM »); shown under them, null: nothing.
      */
     val note: String? = null,
+    /**
+     * Lot L28-TUTO-1, CMA-70 (seat, Mix: « 好了 现在轮到你 » and then nothing to touch): the step whose « Montre-moi » just
+     * handed over; while it is still to do, its folded line keeps « Je le fais ».
+     */
+    val shown: String? = null,
 ) {
     val current: TutoStep get() = chapters[chapter].steps[step]
     val total: Int get() = chapters.sumOf { it.steps.size }
@@ -320,6 +325,7 @@ class TutoController(
         stopDemo()
         _ui.value?.let { store.save(projectId, it.progress.copy(active = false)) }
         _ui.value = null
+        TutoHints.partLength = false
         if (TutoPadEar.heard === padEar) TutoPadEar.heard = null
     }
 
@@ -505,6 +511,7 @@ class TutoController(
      * was done): « Accords ✓ · Caisse : à régler ici », null when the step names one strip only.
      */
     fun sendNote(p: Project = project.value): String? {
+        TutoHints.sendParts = sendParts(p)
         val u = _ui.value ?: return null
         val c = u.current.check
         if (!c.startsWith("send:")) return null
@@ -521,6 +528,14 @@ class TutoController(
                 else -> com.pocketstudio.model.i18n.tr("%s : ensuite", name)
             }
         }
+    }
+
+    /** A send step's bus and every strip it names (channel, name, sent), null for any other step (DIALOG-04). */
+    private fun sendParts(p: Project): Pair<Int, List<Triple<Int, String, Boolean>>>? {
+        val step = _ui.value?.current ?: return null
+        if (!step.check.startsWith("send:")) return null
+        val bus = step.check.substringAfter(':').toIntOrNull() ?: return null
+        return bus to TutoChecks.sendChannels(p, bus, step).map { ch -> Triple(ch, stripName(p, ch), sends(p, ch, bus)) }
     }
 
     /**
@@ -780,6 +795,8 @@ class TutoController(
                 // all it showed): « Créer la piste … » in sight rather than another track's notes without a word.
                 val back = step.manual || step.spot.isEmpty() || _ui.value?.need != null
                 if (_ui.value?.demo != null) _ui.value = _ui.value?.let { it.copy(demo = null, demoCells = null, fade = 0f, gesture = 0, gestureCell = null, gestureDrag = null, open = it.open || (back && it.current.id == step.id)) }
+                // CMA-70: handed over (the whole demonstration seen): its folded line keeps « Je le fais ».
+                if (restored && _ui.value?.current?.id == step.id) _ui.value = _ui.value?.copy(shown = step.id)
                 if (demoJob === coroutineContext[Job]) demoJob = null
                 look()
             }
@@ -989,7 +1006,10 @@ class TutoController(
             // N20: a step reached done (ticked earlier, by the project or by the user) is said « Déjà fait ».
             already = if (same) kept!!.already else step.id in saved.done,
             note = noteFor(step, project.value),
+            shown = if (same) kept!!.shown else null,
         )
+        // L28 (SEA-09): « Touche une partie, puis sous « Longueur » »: the song's frame goes on the part, not on its ▶.
+        TutoHints.partLength = step.check == "song:phrases"
         // A step already done when it is reached (the key already right) is ticked at once.
         if (moved && before != null) look()
     }

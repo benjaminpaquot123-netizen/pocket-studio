@@ -201,8 +201,31 @@ object TutoHints {
     var knobs by mutableStateOf<Set<Int>>(emptySet())
     /** The mixer strip a step points at ([TutoGo.strip]): the simple Mix opens its drums when it is a drum sound's. */
     var strip by mutableStateOf<Int?>(null)
+    /**
+     * L28 (SEA-09): a step giving the parts their length (« Touche une partie, puis sous « Longueur » »): the frame on
+     * the song's first part goes on its name (a touch opens its sheet, « Longueur » in it), not on ▶ (a touch plays).
+     */
+    var partLength by mutableStateOf(false)
     /** A send step's halves (« Accords ✓ · Caisse : à régler ici »), over its dashed send. */
     var sendNote by mutableStateOf<String?>(null)
+    /**
+     * Lot L28-TUTO-1, DIALOG-04: a send step's bus and strips (channel, name, sent), as [TutoController.sendNote] last
+     * read them; any effects box the user opens on one of them dots its send and has its own note ([sendNoteFor]).
+     */
+    var sendParts by mutableStateOf<Pair<Int, List<Triple<Int, String, Boolean>>>?>(null)
+
+    /** The bus a send step asks of strip [ch]'s box, null when the step does not name [ch]. */
+    fun sendBusFor(ch: Int): Int? = sendParts?.takeIf { (_, s) -> active && s.any { it.first == ch } }?.first
+
+    /** A send step's halves as strip [ch]'s box shows them: « here » is always [ch]; null for a one-strip step. */
+    fun sendNoteFor(ch: Int): String? =
+        sendParts?.second?.takeIf { s -> active && s.size > 1 && s.any { it.first == ch } }?.joinToString(" · ") { (c, name, done) ->
+            when {
+                done -> "$name ✓"
+                c == ch -> tr("%s : à régler ici", name)
+                else -> tr("%s : ensuite", name)
+            }
+        }
     /** The tutorial runs (its panel has the bottom of the screen). */
     var active by mutableStateOf(false)
     /** Goes up each time a step is ticked (a hit's menu closes). */
@@ -286,8 +309,9 @@ object TutoHints {
      */
     @androidx.annotation.VisibleForTesting
     fun reset() {
+        partLength = false
         swing = null; cells = null; longPress = emptySet(); notes = null; acid = null; fading = null; send = null; focus = 0; focusSeen = 0; focusTouched = -1; demo = false
-        erase = null; knobs = emptySet(); strip = null; sendNote = null; active = false; ticked = 0; banner = null; gridInSight = false; soundButtonInSight = false; rollInSight = false
+        erase = null; knobs = emptySet(); strip = null; sendNote = null; sendParts = null; active = false; ticked = 0; banner = null; gridInSight = false; soundButtonInSight = false; rollInSight = false
         step = null; copy = null; page = null; copyOnGrid = false; copyInSight = 0; panelTop = Float.MAX_VALUE; refocusAfterFold = false; refocusFrom = Float.NaN; masterEffects = false; masterAsks.clear()
     }
 }
@@ -1481,7 +1505,9 @@ private fun FoldedLine(ui: TutoUi, done: Boolean, actions: TutoActions, names: (
             Icon(Icons.Filled.Visibility, contentDescription = null, tint = Neon.Amber, modifier = Modifier.size(20.dp))
             Text(demoWords(ui.demo), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f).padding(start = 8.dp))
-            TextButton(onClick = actions.stopDemo, modifier = Modifier.testTag("tuto_show")) { Text(tr("Arrêter"), maxLines = 1) }
+            // Lot L28-TUTO-1, CMA-70: « À toi maintenant » hands over with the way to do it (the project is already back during FADING).
+            if (ui.demo == TutoDemoPhase.FADING && ui.current.spot.isNotEmpty()) DoChip(actions.doIt)
+            else TextButton(onClick = actions.stopDemo, modifier = Modifier.testTag("tuto_show")) { Text(tr("Arrêter"), maxLines = 1) }
         }
         ui.atEnd || ui.finished -> Row(
             line.background(Neon.Acid.copy(alpha = 0.14f)).border(1.dp, Neon.Acid, shape).clickable(onClick = actions.toggle).padding(horizontal = 10.dp).testTag("tuto_end_folded"),
@@ -1540,11 +1566,22 @@ private fun FoldedLine(ui: TutoUi, done: Boolean, actions: TutoActions, names: (
             // Lot L01, TUTOA-29: what « Je le fais » left to do (« Glisse vers le bas le curseur entouré : … ») before the step's words.
             Text(TutoController.shownMade(ui) ?: tutoWords(shownText(ui, ui.current.id, kitPending), names), style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f))
-            Row(Modifier.padding(start = 6.dp).testTag("tuto_folded_more"), verticalAlignment = Alignment.CenterVertically) {
+            // CMA-70: the demonstration seen, the step still to do: « Je le fais » rather than « Lire » (the line still unfolds).
+            if (ui.shown == ui.current.id && ui.current.spot.isNotEmpty()) DoChip(actions.doIt)
+            else Row(Modifier.padding(start = 6.dp).testTag("tuto_folded_more"), verticalAlignment = Alignment.CenterVertically) {
                 Text(tr("Lire"), style = MaterialTheme.typography.labelMedium, color = Neon.Cyan, fontWeight = FontWeight.Bold, maxLines = 1)
                 Icon(Icons.Filled.ExpandLess, contentDescription = null, tint = Neon.Cyan, modifier = Modifier.size(18.dp))
             }
         }
+    }
+}
+
+/** CMA-70: « Je le fais » on the folded line after « Montre-moi », one touch. */
+@Composable
+private fun DoChip(onClick: () -> Unit) {
+    TextButton(onClick = onClick, modifier = Modifier.heightIn(min = 48.dp).testTag("tuto_demo_do")) {
+        Icon(Icons.Filled.TouchApp, contentDescription = null, modifier = Modifier.size(18.dp))
+        Text(" " + tr("Je le fais"), fontWeight = FontWeight.Bold, maxLines = 1)
     }
 }
 
@@ -2618,4 +2655,35 @@ private fun countFits(
     if (density.fontScale > 1.3f && titleStyle.lineHeight.isSp && size.value > 0f) style = style.copy(lineHeight = (titleStyle.lineHeight.value / size.value).em)
     val laid = measurer.measure(title, style, maxLines = lines, density = density, constraints = androidx.compose.ui.unit.Constraints(maxWidth = room))
     return !laid.hasVisualOverflow && !com.pocketstudio.ui.splitsAWord(laid, title)
+}
+
+/**
+ * Lot L28-TUTO-1, DIALOG-08 (tester: the effects box covered the tutorial's card while a send went up, nothing said
+ * the step was done): the box is a window over the panel, so a send step's card is in the box of a strip it names
+ * (« Monte « Envoi écho » : Mélodie »), and says « ✓ Étape réussie » once the sends are up or the step ticked, even
+ * after the tutorial went on to the next step (its card then kept until the box closes).
+ */
+@Composable
+fun TutoSendCard(ch: Int) {
+    if (!TutoHints.active) return
+    val parts = TutoHints.sendParts?.takeIf { (_, s) -> s.any { it.first == ch } }
+    var last by remember(ch) { mutableStateOf(parts) }
+    if (parts != null && parts != last) SideEffect { last = parts }
+    val shown = parts ?: last ?: return
+    // The tick count when THIS send step showed up: a card opened during an earlier step must not read « réussie ».
+    val ticks = remember(ch, shown.first, shown.second.map { it.first }) { TutoHints.ticked }
+    val (bus, strips) = shown
+    val done = TutoHints.ticked > ticks || strips.all { it.third }
+    val send = com.pocketstudio.app.mixer.sendLabel(bus)
+    val names = strips.joinToString(" · ") { (_, name, sent) -> if (sent) "$name ✓" else name }
+    Column(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(Neon.Amber.copy(alpha = 0.10f)).padding(10.dp)
+            .semantics(mergeDescendants = true) { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite }.testTag("tuto_box_card"),
+    ) {
+        Text(tr("Tuto de A à Z"), style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = Neon.Amber)
+        Text(
+            if (done) tr("✓ Étape réussie : ferme cette fenêtre pour la suite.") else tr("Monte « %1\$s » : %2\$s", send, names),
+            style = MaterialTheme.typography.bodyMedium,
+        )
+    }
 }

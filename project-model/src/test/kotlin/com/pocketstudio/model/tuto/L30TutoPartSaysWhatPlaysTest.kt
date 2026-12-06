@@ -20,6 +20,9 @@ class L30TutoPartSaysWhatPlaysTest {
         val keep = fin.keep.split(',').map { it.trim() }.toSet()
         assertTrue("« la batterie » said, drums $drums, kept $keep", "la batterie" in fin.text && keep.containsAll(drums))
         assertTrue("no bass, no bell: $keep", "bass" !in keep && "lead" !in keep)
+        // The Intro names kick, hats, « toc » and « Accords »; the snare comes in Intro 2 and the ride waits for the Drop.
+        val intro = step("detroit", "make_intro").keep.split(',').map { it.trim() }.toSet()
+        assertTrue("Intro keeps no snare nor ride: $intro", "snare" !in intro && "ride" !in intro)
     }
 
     @Test

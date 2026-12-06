@@ -6,7 +6,7 @@ Branche `eq/l30-tuto-1`, base 6b5b6fcc0. Rouge puis vert par défaut ; « tenté
 - **TUTOB-33** (Detroit, t9-18 #12) : la Fin dit « la batterie » mais ne gardait ni caisse claire ni ride : `make_fin` garde
   maintenant toute la batterie (`kick,snare,hat,open_hat,perc,ride,pad`). Les repères du mix parlaient de « cordes » et de
   « cloche », pistes absentes de l'écran : ils nomment les pistes « Accords » et « Mélodie » (14 langues).
-  Test : `L30TutoPartSaysWhatPlaysTest`.
+  L'Intro garde son kit d'avant (sans caisse ni ride, relecture neuve). Test : `L30TutoPartSaysWhatPlaysTest`.
 - **TUTOB-34** (t9-06 ko, t9-34 ja, tour 6 #61) : le compte des coups à effacer disait « 4 coups en trop ici (barrés) »,
   comme une faute, et « barré » alors que la grille montre des croix rouges. Il dit maintenant la consigne :
   « Efface 4 coups ici (croix rouges) » (grille de batterie et piano roll, 14 langues, pluriels pl et ar). Les consignes

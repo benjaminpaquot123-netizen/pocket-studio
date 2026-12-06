@@ -201,6 +201,6 @@
   "Stab : un accord court et sec, joué comme un coup.": "スタブ：一撃のように弾く、短く乾いたコード。",
   "Riff : une petite phrase qui revient en boucle.": "リフ：何度も戻ってくる短いフレーズ。",
   "LFO : ce qui fait bouger le son en boucle, tout seul (un vibrato, un « wouah »).": "LFO：音をひとりでにループで揺らすもの（ビブラートや「ワウ」）。",
-  "Efface %d coup ici (croix rouge)": "ここの%d回を消そう（赤い×）",
-  "Efface %d coups ici (croix rouges)": "ここの%d回を消そう（赤い×）"
+  "Efface %d coup ici (croix rouge)": "ここの%d打を消そう（赤い×）",
+  "Efface %d coups ici (croix rouges)": "ここの%d打を消そう（赤い×）"
 }

@@ -312,7 +312,7 @@
           "text": "À toi : crée l'Intro à partir du Groove : le kick, les charleys, le « toc » et les « Accords ».",
           "check": "part:Intro:less+nobass",
           "spot": "song.parts",
-          "keep": "kick,snare,hat,open_hat,perc,ride,pad",
+          "keep": "kick,hat,open_hat,perc,pad",
           "listen": "vs:Drop:Intro"
         },
         {

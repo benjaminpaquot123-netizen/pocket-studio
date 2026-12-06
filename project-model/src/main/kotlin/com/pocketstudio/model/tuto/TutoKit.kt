@@ -92,6 +92,13 @@ object TutoKit {
      * that already says what the card does (« Plus tard », the techno) or names no kit (the drum & bass family's pads
      * and badges) stays.
      */
+    /**
+     * L29-TUTO-2, TUTOA-50: in Facile, under a step's words, a short plain note for each trade word they hold (a
+     * volume figure such as −14 or « LUFS », a drum machine's number, the dorian mode, a ghost note); French keys,
+     * translated where shown. Pro: none.
+     */
+    fun plainNotes(text: String, level: TutoLevel): List<String> = emptyList()
+
     fun readyText(text: String, pending: Boolean): String =
         if (pending && "Plus tard" !in text && ("kit" in text || text.startsWith("Déjà prêt"))) READY_PENDING else text
 

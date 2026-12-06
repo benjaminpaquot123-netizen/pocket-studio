@@ -1878,3 +1878,4 @@
 | 2026-12-06 | L29-TUTO-2 a coûté 18,57 $ (> 6 $) | plafond tuto maintenu à 6 défauts | revenir à 8 si un lot de 6 coûte moins de 6 $ |
 | 2026-12-06 | L29-TUTO-3 a coûté 17,29 $ (> 6 $) | plafond tuto maintenu à 6 défauts | revenir à 8 si un lot de 6 coûte moins de 6 $ |
 | 2026-12-06 | L30-TUTO-1 a coûté 10,14 $ (> 6 $) | plafond tuto maintenu à 6 défauts | revenir à 8 si un lot de 6 coûte moins de 6 $ |
+| 2026-12-06 | Benjamin : « Le tuto c'est le coeur du programme pour les novis. Donc il faut qu'il soit parfait » | le tuto passe en tête de file : tous les lots L30 à L41 du tuto avant les autres zones, restes hors fichiers tuto (RhythmScreen, KitAndPadSheets, AppRoot) regroupés en un lot dédié juste après | revenir à l'ordre de TRI-BASE si Benjamin le demande |

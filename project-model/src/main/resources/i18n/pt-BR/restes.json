@@ -18,6 +18,7 @@
   "Dans le Live, REC enregistre tout ce que tu joues (cases, pads, effets, notes). À l'arrêt, ta prise devient ton morceau : une nouvelle version, ou ajoutée à la suite. « Annuler » la retire d'un coup ; l'ancien morceau reste dans « Versions ».": "No Live, o REC grava tudo o que você toca (casas, pads, efeitos, notas). Ao parar, sua gravação vira sua música: uma nova versão, ou adicionada em seguida. “Cancelar” tira de uma vez; a música antiga fica em “Versões”.",
   "dès %s": "a partir de %s",
   "Frappe forte : un autre son. Le son du pad garde les coups doux.": "Batida forte: outro som. O som do pad fica com as batidas leves.",
+  "Pad calé au tempo : ses couches ne jouent pas. Remets-le à sa vitesse pour les entendre.": "Pad ajustado ao tempo: as camadas dele não tocam. Volte-o à velocidade dele para ouvi-las.",
   "format audio illisible": "formato de áudio ilegível",
   "Pages et packs": "Páginas e packs",
   "Garde le doigt sur un effet : il joue tant que tu appuies, puis tout revient. Filtre et Roulement : monte le doigt pour régler le son ou la vitesse des coups. Avec « Plus » : Montée (un souffle qui monte), Chute (la musique freine), Bégaie (le son se hache).": "Mantenha o dedo num efeito: ele toca enquanto você aperta, depois tudo volta. Filtro e Rufo: suba o dedo para ajustar o som ou a velocidade das batidas. Com “Mais”: Subida (um sopro que sobe), Queda (a música freia), Gaguejo (o som fica picotado).",
@@ -52,7 +53,16 @@
   "Avec les envois, chaque piste garde sa réverbe et son écho. Sans, ils sont dans des fichiers à part : tu les règles toi-même dans l'autre logiciel.": "Com os envios, cada faixa mantém seu reverb e seu eco. Sem, eles ficam em arquivos separados: você ajusta no outro programa.",
   "D'autres sons pour le même pad, selon la force du coup : les coups doux gardent le son du pad, les coups forts en jouent un autre. La batterie sonne plus vivante.": "Outros sons para o mesmo pad, conforme a força da batida: batidas leves mantêm o som do pad, as fortes tocam outro. A bateria soa mais viva.",
   "%1$s LUFS au lieu de %2$s : plus fort, le son s'écraserait.": "%1$s LUFS em vez de %2$s: mais alto, o som ficaria esmagado.",
+  "Drop : %1$s LUFS au lieu de %2$s : plus fort, le son s'écraserait.": "Drop: %1$s LUFS em vez de %2$s: mais alto, o som ficaria esmagado.",
   "Le master s'arrête avant d'écraser les coups : le morceau garde son punch, un peu moins fort que la cible.": "O master para antes de esmagar as batidas: a música mantém o punch, um pouco abaixo do alvo.",
   "Gros pads": "Pads grandes",
-  "Projets retrouvés dans la sauvegarde du téléphone : %d. Leurs sons n'y étaient pas : choisis-les à nouveau sur les pads et les pistes.": "Projetos recuperados do backup do celular: %d. Os sons deles não estavam lá: escolha-os de novo nos pads e nas faixas."
+  "Projets retrouvés dans la sauvegarde du téléphone : %d. Leurs sons n'y étaient pas : choisis-les à nouveau sur les pads et les pistes.": "Projetos recuperados do backup do celular: %d. Os sons deles não estavam lá: escolha-os de novo nos pads e nas faixas.",
+  "Sans style": "Sem estilo",
+  "Style du morceau vide : %s ▾": "Estilo da música vazia: %s ▾",
+  "Toutes les parties, sans les longues reprises : un titre d'environ 3 minutes.": "Todas as partes, sem as repetições longas: uma faixa de cerca de 3 minutos.",
+  "1 passage": "1 trecho",
+  "%d passages": "%d trechos",
+  "1 partie différente": "1 parte diferente",
+  "%d parties différentes": "%d partes diferentes",
+  "« Partager » renomme « %s » en « %s ».": "“Compartilhar” renomeia “%s” para “%s”."
 }

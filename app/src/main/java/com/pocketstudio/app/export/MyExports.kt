@@ -84,11 +84,20 @@ object MyExports {
             buildList {
                 while (c.moveToNext()) {
                     val id = c.getLong(0)
-                    add(MyExport(c.getString(1) ?: "", android.content.ContentUris.withAppendedId(collection, id), c.getLong(2), c.getLong(3), c.getString(4), kind))
+                    val uri = android.content.ContentUris.withAppendedId(collection, id)
+                    add(MyExport(c.getString(1) ?: "", uri, bytesOf(context, uri, c.getLong(2)), c.getLong(3), c.getString(4), kind))
                 }
             }
         }.orEmpty()
     }.getOrDefault(emptyList())
+
+    /**
+     * Tour 12, P-g14: the file's own size. Android's index can hold no SIZE yet for a file the app just wrote
+     * (a 69 MB WAV read « 1 Ko »): the file itself is measured, the index's value kept when it cannot be opened.
+     */
+    private fun bytesOf(context: Context, uri: Uri, indexed: Long): Long =
+        runCatching { context.contentResolver.openFileDescriptor(uri, "r")?.use { it.statSize } }.getOrNull()
+            ?.takeIf { it > 0 } ?: indexed
 
     /** « 5 nov. 2026 10:02 · 1,2 Mo ». */
     fun detail(e: MyExport): String {
@@ -124,11 +133,11 @@ fun MyExportsButton(tag: String, modifier: Modifier = Modifier, /** Its name alo
     Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         com.pocketstudio.ui.LinkRow(
             tr("Mes fichiers"), onClick = { open = true }, modifier = Modifier.weight(1f).testTag(tag), icon = Icons.Filled.Folder,
-            subtitle = if (compact) null else tr("Retrouver et renvoyer : M4A, WAV, vidéo, .zip"),
+            subtitle = if (compact) null else tr("Retrouver et partager : M4A, WAV, vidéo, .zip"),
         )
         // Round 3 integration: where these files are, in its « ? ».
         com.pocketstudio.ui.HelpDot(
-            com.pocketstudio.ui.Help(tr("Mes fichiers"), tr("Retrouver et renvoyer : M4A, WAV, vidéo, .zip") + "\n" + MyExports.where()), about = listOf(tag),
+            com.pocketstudio.ui.Help(tr("Mes fichiers"), tr("Retrouver et partager : M4A, WAV, vidéo, .zip") + "\n" + MyExports.where()), about = listOf(tag),
         )
     }
     if (open) MyExportsDialog { open = false }
@@ -195,12 +204,12 @@ internal fun MyExportsList(list: List<MyExport>, send: (MyExport) -> Unit) {
                 name = {
                     Column {
                         FileName(e.name, style = style)
-                        val kind = when (e.kind) { MyExport.Kind.Sound -> null; MyExport.Kind.Video -> tr("vidéo"); MyExport.Kind.Project -> tr("projet") }
+                        val kind = when (e.kind) { MyExport.Kind.Sound -> null; MyExport.Kind.Video -> tr("vidéo"); MyExport.Kind.Project -> tr("morceau") }
                         Text(listOfNotNull(kind, MyExports.detail(e)).joinToString(" · "), style = MaterialTheme.typography.bodySmall,
                             color = Neon.TextSecondary, modifier = Modifier.testTag("my_export_detail"))
                     }
                 },
-                send = { TextButton(onClick = { send(e) }, modifier = Modifier.heightIn(min = 48.dp).testTag("my_export_send")) { Text(tr("Renvoyer")) } },
+                send = { TextButton(onClick = { send(e) }, modifier = Modifier.heightIn(min = 48.dp).testTag("my_export_send")) { Text(tr("Partager")) } },
                 modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp).testTag("my_export"),
             )
         }

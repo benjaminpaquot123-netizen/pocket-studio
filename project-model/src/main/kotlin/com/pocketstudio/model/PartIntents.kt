@@ -11,6 +11,8 @@ object PartIntents {
     const val BREAK_LABEL = "Break"
     const val FILL_LABEL = "Fill"
     const val ENDING_LABEL = "Fin"
+    /** The label of the part [withCouplet] adds. */
+    const val COUPLET_LABEL = "Couplet"
 
     /** Bars a Montée rises over, a Fin lasts, a Break lasts unless asked longer. */
     const val BARS = 4
@@ -27,7 +29,7 @@ object PartIntents {
     /** The build-up (« Montée ») just before the part it leads to. */
     const val BUILD_UP_TOP = 0.85f
 
-    /** Where a fade-out lands on its last bar (−22 dB; the engine holds the last point). */
+    /** Where a fade-out lands on its last bar (−40 dB on the master's square law; the engine holds the last point). */
     const val FADE_FLOOR = 0.08f
 
     /** Fills by style family: a snare roll, a run down the toms, or hats that climb (see [fillOf]). */
@@ -44,8 +46,8 @@ object PartIntents {
     private const val CLAP = 4
     private const val HAT = 5
     private const val TOM_LOW = 7
-    private const val TOM_MID = 8
-    private const val TOM_HIGH = 9
+    // Pad 9 is the Snap's (format v2): a fill never writes it, the toms run on pads 8 and 7.
+    private const val TOM_HIGH = 8
 
     /**
      * The last bar of a part's drums ([bar], [stepsPerBar] steps) with [fill] written over its
@@ -79,9 +81,9 @@ object PartIntents {
                 put(SNARE, spb - 1, 1f, 2, 1)
             }
             Fill.Toms -> {
-                listOf(TOM_HIGH, TOM_MID, TOM_LOW, SNARE).forEach(::clear)
+                listOf(TOM_HIGH, TOM_LOW, SNARE).forEach(::clear)
                 // Down the toms in eighths, two doubled snares to end.
-                val order = listOf(TOM_HIGH, TOM_HIGH, TOM_MID, TOM_MID, TOM_LOW, TOM_LOW, SNARE, SNARE)
+                val order = listOf(TOM_HIGH, TOM_HIGH, TOM_HIGH, TOM_LOW, TOM_LOW, TOM_LOW, SNARE, SNARE)
                 for (i in 0 until n) {
                     val lane = order[(i * order.size / n).coerceIn(0, order.size - 1)]
                     if (lane != SNARE && i % 2 != 0) continue
@@ -326,7 +328,8 @@ private fun Project.fade(index: Int, inward: Boolean): Project {
 }
 
 /**
- * « Fin »: a real ending after the last part: a copy of it without the kicks and the basses,
+ * « Fin »: a real ending after the last part: a copy of it without the kicks and the basses (the basses stay
+ * when nothing else would play a note: kick and bass only),
  * [PartIntents.BARS] bars long, the riser's impact on its first beat when the project has that
  * track, the whole mix fading out over it, and the song stops there. Unchanged when scenes or
  * parts are all taken.
@@ -347,8 +350,14 @@ fun Project.withEnding(): Project {
     }
     val sceneBars = (p.sceneSteps(slot) / stepsPerBar).coerceAtLeast(1)
     val n = PartIntents.BARS
-    val muted = (last.muted + p.bassKeys()) - listOfNotNull(riser?.let { SongPart.inst(it) }).toSet()
-    val added = if (n % sceneBars == 0) SongPart(slot, n / sceneBars, muted) else SongPart(slot, 1, muted, bars = n)
+    val riserKey = listOfNotNull(riser?.let { SongPart.inst(it) }).toSet()
+    fun part(muted: Set<String>) = if (n % sceneBars == 0) SongPart(slot, n / sceneBars, muted) else SongPart(slot, 1, muted, bars = n)
+    // Acidcore grave 1: the basses go only when a melody or a pad still plays over the fade; a part of
+    // kick and bass alone keeps its basses, or the « Fin » would fade out over silence.
+    val withoutBasses = part((last.muted + p.bassKeys()) - riserKey)
+    val view = p.copy(song = p.song + withoutBasses).partView(withoutBasses)
+    val melodyLeft = view.instrumentTracks.any { it.id != riser && it.notes.notes.isNotEmpty() }
+    val added = if (melodyLeft) withoutBasses else part(last.muted - riserKey)
     p = p.copy(song = p.song + added, songLoops = false)
         .followArrangement(this, song.indices.toList() + null)
     val ending = p.song.lastIndex
@@ -367,11 +376,27 @@ fun Project.withEnding(): Project {
 }
 
 /**
+ * Tour 11, G4 (seat Ad): where a part added « at the end » goes: before the song's last part when that part is its
+ * « Fin » ([withEnding]: the song stops there, the mix fades out over it), else after the last part. The ending stays
+ * last, and the new part plays at the mix's level (the fade moves along with the ending).
+ */
+fun Project.songEndPlace(): Int {
+    val last = song.lastOrNull() ?: return 0
+    return if (song.size > 1 && sceneLabel(last.scene) == PartIntents.ENDING_LABEL) song.lastIndex else song.size
+}
+
+/**
  * The energy of part [index], 1 to 4, read from what plays in it: 1 pads (and voices) only,
  * 2 with the basses, 3 with the drums, 4 with the drums' extra layer ([withPartEnergy]).
  */
 fun Project.partEnergy(index: Int): Int {
     val part = song.getOrNull(index) ?: return 3
+    // A fill's or a crash's piece shows its section's level (see [accentPieces]).
+    val section = songSections().firstOrNull { index in it }
+    if (section != null && index in accentPieces(section)) {
+        val own = section.firstOrNull { it !in accentPieces(section) }
+        if (own != null) return partEnergy(own)
+    }
     val drumsOn = part.plays(SongPart.DRUMS)
     val layer = part.play[SongPart.DRUMS]?.let { allScenes.getOrNull(it)?.label?.endsWith(Scene.ENERGY_SUFFIX) } == true
     val bassOn = bassKeys().any { part.plays(it) }
@@ -391,43 +416,99 @@ fun Project.partEnergy(index: Int): Int {
  * pads and the voices keep what they had. The filter's curve is only written when the level
  * asks for it or a curve already moves it.
  */
-fun Project.withPartEnergy(index: Int, level: Int): Project {
-    val part = song.getOrNull(index) ?: return this
+fun Project.withPartEnergy(index: Int, level: Int): Project = partEnergyOf(index, level).first
+
+/**
+ * True when « Énergie » [level] on part [index] would have left one of its pieces silent: a sound
+ * is kept there instead (the voice first, else the bass, else the drums) and the sheet says so.
+ */
+fun Project.energyKeepsASound(index: Int, level: Int): Boolean = partEnergyOf(index, level).second
+
+/** Something sounds in [part]: a drum hit, a 303 note or a track's note (audio tracks aside). */
+fun Project.partHeard(part: SongPart): Boolean {
+    val v = partView(part)
+    return v.drums.lanes.any { it.hits.isNotEmpty() } || v.acid.steps.any { it.gate } || v.instrumentTracks.any { it.notes.notes.isNotEmpty() }
+}
+
+/**
+ * C3: the level goes to every piece of the section part [index] is in ([songSections]): its
+ * variations and mixed pieces follow. C1: a piece the level would silence keeps one sound.
+ */
+private fun Project.partEnergyOf(index: Int, level: Int): Pair<Project, Boolean> {
+    if (song.getOrNull(index) == null) return this to false
+    val section = songSections().firstOrNull { index in it } ?: index..index
     val l = level.coerceIn(1, 4)
     val keys = partKeys
     val bass = bassKeys()
     val kept = (padTrackIds().map { SongPart.inst(it) } + audioTracks.map { SongPart.audio(it.id) }).toSet() + SongPart.REMIX
-    val others = keys.filter { it != SongPart.DRUMS && it !in bass && it !in kept }.toSet()
+    val others = keys.filter { it != SongPart.DRUMS && it !in bass && it !in kept }
     val silent = when (l) {
         1 -> setOf(SongPart.DRUMS) + bass + others
         2 -> setOf(SongPart.DRUMS) + others
         else -> emptySet()
     }
-    var p = editPart(index) { it.copy(muted = silent + (it.muted intersect kept)) }
-    val layer = part.play[SongPart.DRUMS]?.takeIf { allScenes.getOrNull(it)?.label?.endsWith(Scene.ENERGY_SUFFIX) == true }
-    if (l == 4 && layer == null) {
-        val slot = p.freeSceneSlot()
-        if (slot != null) {
-            val base = part.sceneFor(SongPart.DRUMS)
-            val label = (p.allScenes.getOrNull(base)?.label?.ifBlank { null } ?: Scene.NAMES.getOrElse(base) { "?" }).take(Scene.MAX_LABEL - Scene.ENERGY_SUFFIX.length) + Scene.ENERGY_SUFFIX
-            p = p.copyScene(base, slot, label).editScene(slot) { s -> s.copy(drums = PartIntents.withExtraLayer(s.drums, stepsPerBar)) }
-            p = p.editPart(index) { it.copy(play = it.play + (SongPart.DRUMS to slot)) }
+    // What a silent piece gets back first: its voice, else its bass, else its drums.
+    val rescue = others + bass + SongPart.DRUMS
+    var p = this
+    var keptASound = false
+    val layers = HashMap<Int, Int>()
+    // A fill or a crash in the section (drums from another scene) keeps it at 4: the layer goes on the section's own drums.
+    val accents = p.accentPieces(section)
+    for (i in section) {
+        val part = p.song[i]
+        var muted = silent + (part.muted intersect kept)
+        if (muted.isNotEmpty() && p.partHeard(part) && !p.partHeard(part.copy(muted = muted))) {
+            val back = rescue.firstOrNull { it in muted && p.partHeard(part.copy(muted = muted - it)) }
+            if (back != null) { muted = muted - back; keptASound = true }
         }
-    } else if (l < 4 && layer != null) {
-        p = p.editPart(index) { it.copy(play = it.play - SongPart.DRUMS) }
+        p = p.editPart(i) { it.copy(muted = muted) }
+        val layer = part.play[SongPart.DRUMS]?.takeIf { p.allScenes.getOrNull(it)?.label?.endsWith(Scene.ENERGY_SUFFIX) == true }
+        if (l == 4 && layer == null && i !in accents) {
+            val base = part.sceneFor(SongPart.DRUMS)
+            val slot = layers[base] ?: p.freeSceneSlot()?.also { slot ->
+                val label = (p.allScenes.getOrNull(base)?.label?.ifBlank { null } ?: Scene.NAMES.getOrElse(base) { "?" }).take(Scene.MAX_LABEL - Scene.ENERGY_SUFFIX.length) + Scene.ENERGY_SUFFIX
+                p = p.copyScene(base, slot, label).editScene(slot) { s -> s.copy(drums = PartIntents.withExtraLayer(s.drums, stepsPerBar)) }
+                layers[base] = slot
+            }
+            if (slot != null) p = p.editPart(i) { it.copy(play = it.play + (SongPart.DRUMS to slot)) }
+        } else if (l < 4 && layer != null) {
+            p = p.editPart(i) { it.copy(play = it.play - SongPart.DRUMS) }
+        }
     }
-    // The filter: closed a little for 1 and 2, open for 3 and 4 (only when a curve already moves it).
+    // The filter: closed a little for 1 and 2, open for 3 and 4 (only when a curve already moves it), over the whole section.
     val target = AutoTarget.live(AutoTarget.LIVE_FILTER)
     val value = when (l) { 1 -> PartIntents.ENERGY_1_FILTER; 2 -> PartIntents.ENERGY_2_FILTER; else -> PartIntents.FILTER_OPEN }
     if (l <= 2 || p.automation.any { it.target == target }) {
-        val start = p.partBar(index)
-        val end = start + p.partBars(index) - 1
+        val start = p.partBar(section.first)
+        val end = p.partBar(section.last) + p.partBars(section.last) - 1
         if (end < AutomationLane.MAX_SONG_BARS) {
             p = p.withSongLane(target, songOnly = true) { it.withSongZone(start, end, value, PartIntents.FILTER_OPEN, p.songBars) } ?: p
         }
     }
-    return p
+    return p to keptASound
 }
+
+/**
+ * The pieces of [section] whose drums play another scene that is no energy layer (a fill, a crash),
+ * when the section has pieces of its own drums too; none otherwise.
+ */
+private fun Project.accentPieces(section: IntRange): Set<Int> {
+    val accents = section.filter { i ->
+        song[i].play[SongPart.DRUMS]?.let { allScenes.getOrNull(it)?.label?.endsWith(Scene.ENERGY_SUFFIX) != true } == true
+    }.toSet()
+    return if (accents.size < section.count()) accents else emptySet()
+}
+
+/** Bars song part [index] lasts (0 when there is none). */
+fun Project.partBarCount(index: Int): Int = if (song.getOrNull(index) == null) 0 else partBars(index)
+
+/** C5 « + » / « − »: part [index] [by] bars longer (or shorter), one bar at least. */
+fun Project.addPartBars(index: Int, by: Int): Project =
+    if (song.getOrNull(index) == null) this else withPartBars(index, (partBars(index) + by).coerceIn(1, SongPart.MAX_BARS))
+
+/** C5 « ×2 »: part [index] twice as long. */
+fun Project.doublePart(index: Int): Project =
+    if (song.getOrNull(index) == null) this else withPartBars(index, (partBars(index) * 2).coerceAtMost(SongPart.MAX_BARS))
 
 /**
  * Part [index] [bars] bars long: whole passes of its scene when they fit (its repeats), else a
@@ -449,4 +530,33 @@ fun Project.lengthenPart(index: Int, by: Int): Project {
     if (part.bars == null) return withSongRepeats(index, part.repeats + by)
     val sceneBars = (sceneSteps(part.scene) / stepsPerBar).coerceAtLeast(1)
     return withPartBars(index, part.bars + by * sceneBars)
+}
+
+/**
+ * C6 (« Je peux ajouter une partie Couplet à mon morceau Dubstep ») : a « Couplet » part added at
+ * the song's end in one gesture. The scene labelled so when there is one; else a new scene made
+ * from the song's main section (its Drop or its Refrain, else its most played scene) keeping its
+ * drums and its basses only (all of it when that would leave nothing to hear). Unchanged when the
+ * song is full or no scene slot is free.
+ */
+fun Project.withCouplet(): Project {
+    if (song.isEmpty() || song.size >= SongPart.MAX_PARTS) return this
+    val labels = allScenes.map { it.label }
+    labels.indexOf(PartIntents.COUPLET_LABEL).takeIf { it >= 0 }?.let { return insertSongPart(songEndPlace(), it) }
+    val inSong = song.map { it.scene }.toSet()
+    val main = listOf("Drop", "Refrain").firstNotNullOfOrNull { l -> labels.indexOf(l).takeIf { it in inSong } }
+        ?: song.groupingBy { it.scene }.eachCount().maxByOrNull { it.value }!!.key
+    val slot = freeSceneSlot() ?: return this
+    val basses = bassTrackIds().toSet()
+    val copied = copyScene(main, slot, PartIntents.COUPLET_LABEL)
+    // Its drums and its basses: the other tracks and the 303 line (LOT-COMPO-MODELE-4) stay in the Drop.
+    val thinned = copied.editScene(slot) { s ->
+        s.copy(
+            trackNotes = s.trackNotes.mapValues { (id, clip) -> if (id in basses) clip else clip.copy(notes = emptyList()) },
+            acid = s.acid.copy(steps = s.acid.steps.map { it.copy(gate = false) }),
+        )
+    }
+    val made = thinned.takeIf { it.partHeard(SongPart(slot)) } ?: copied
+    val done = made.insertSongPart(made.songEndPlace(), slot)
+    return if (done.song.size == song.size) this else done
 }

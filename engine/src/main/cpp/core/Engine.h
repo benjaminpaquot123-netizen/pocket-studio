@@ -436,6 +436,8 @@ public:
 
     // Producer side; callers must serialise (single producer).
     bool post(const Command& command) { return commands_.push(command); }
+    // REV-111: the commands a full queue refused since the engine was made (read by the producer).
+    uint32_t commandsDropped() const { return commands_.dropped(); }
     // How much of the queue one callback applies (0, the default: everything). The phone's stream
     // sets kLiveCommandBudget: a full resync (thousands of commands) is spread over a few callbacks
     // instead of making one of them miss its deadline; switching an effect type (a long one clears
@@ -572,12 +574,15 @@ public:
     // Consumer side of the launch events (one thread). False when none is waiting.
     bool popLaunchEvent(LaunchEvent& e) { return launchEvents_.pop(e); }
     static constexpr int kLaunchEvents = 256;
+    // Launch events a full queue refused (the app not reading): it reads slotTag() instead.
+    uint32_t launchEventsDropped() const { return launchEvents_.dropped(); }
     // Increments every time a lane is triggered (pad lights, tests).
     uint32_t laneTriggerCount(int lane) const { return laneTriggers_[lane].load(std::memory_order_relaxed); }
     // Number of metronome clicks triggered since startup (tests).
     Mixer& mixer() { return mixer_; }
     const DrumKit& drums() const { return drums_; }  // tests
-    int synthActiveVoices(int track = 0) const { return tracks_[static_cast<size_t>(track)].synth.activeVoices(); }
+    // REV-11: what the last callback left sounding, readable from any thread.
+    int synthActiveVoices(int track = 0) const { return voicesSeen_[static_cast<size_t>(track)].load(std::memory_order_relaxed); }
     int sampledActiveVoices(int track) const { return tracks_[static_cast<size_t>(track)].sampled.activeVoices(); }  // tests
     int multiActiveVoices(int track) const { return tracks_[static_cast<size_t>(track)].multi.activeVoices(); }  // tests
     int notesPending(int track = 0) const { return tracks_[static_cast<size_t>(track)].notes.pendingCount(); }  // tests
@@ -622,6 +627,7 @@ private:
     RoundTripMeter meter_;
 
     Sequencer sequencer_;
+    std::array<std::atomic<int>, kTracks> voicesSeen_{};  // synthActiveVoices(), set at each callback's end
     Metronome metronome_;
     DrumKit drums_;
     AcidTrack acid_;

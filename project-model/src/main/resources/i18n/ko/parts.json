@@ -3,7 +3,7 @@
   "2 · + basse": "2 · + 베이스",
   "3 · + batterie": "3 · + 드럼",
   "4 · à fond": "4 · 풀파워",
-  "Ajouter une fin": "엔딩 더하기",
+  "Ajouter une fin": "끝 더하기",
   "Allonger": "늘리기",
   "Arrête d'abord l'enregistrement pour transformer une partie.": "파트를 바꾸려면 먼저 녹음을 멈추세요.",
   "Break après · 4 mes.": "뒤에 브레이크 · 4마디",
@@ -22,7 +22,7 @@
   "Fait : kit %s sur les 16 pads": "완료: 16패드에 %s 킷",
   "Fait : montée de %1$d mesures avant %2$s": "완료: %2$s 앞에 %1$d마디 빌드업",
   "Fait : nouvelle longueur pour %s": "완료: %s의 새 길이",
-  "Fait : une fin de 4 mesures, le morceau s'arrête là": "완료: 4마디 엔딩, 곡이 여기서 끝나요",
+  "Fait : une fin de 4 mesures, le morceau s'arrête là": "완료: 4마디 끝, 곡이 여기서 끝나요",
   "Fait : variation de %s, à modifier seule": "완료: %s의 변형, 따로 편집할 수 있어요",
   "Fait : énergie %1$d sur %2$s": "완료: %2$s의 에너지 %1$d",
   "Fill": "필인",
@@ -69,5 +69,13 @@
   "dans le triolet": "셋잇단 안",
   "triolet, %1$d coups sur %2$d cases": "셋잇단, %2$d칸에 %1$d번",
   "Fin (partie)": "끝",
-  "Les pads sonnent, les cases gardent les coups. Appui long : changer le son.": "패드는 소리를 내고, 칸은 히트를 저장해요. 길게 누르기: 사운드 바꾸기."
+  "Les pads sonnent, les cases gardent les coups. Appui long : changer le son.": "패드는 소리를 내고, 칸은 히트를 저장해요. 길게 누르기: 사운드 바꾸기.",
+  "Un son reste pour qu'elle ne soit pas muette.": "무음이 되지 않도록 소리 하나가 남아요.",
+  "Fait : un Couplet ajouté à la fin du morceau": "완료: 곡 끝에 벌스를 추가했어요",
+  "Une mesure de moins": "한 마디 줄이기",
+  "Une mesure de plus": "한 마디 늘리기",
+  "%d bouts": "%d조각",
+  "Voir les bouts": "조각 보기",
+  "Cacher les bouts": "조각 숨기기",
+  "Ajouter un Couplet": "벌스 추가"
 }

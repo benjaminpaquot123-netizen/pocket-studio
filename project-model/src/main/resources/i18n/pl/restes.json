@@ -18,6 +18,7 @@
   "Dans le Live, REC enregistre tout ce que tu joues (cases, pads, effets, notes). À l'arrêt, ta prise devient ton morceau : une nouvelle version, ou ajoutée à la suite. « Annuler » la retire d'un coup ; l'ancien morceau reste dans « Versions ».": "W Live REC nagrywa wszystko, co grasz (pola, pady, efekty, nuty). Po zatrzymaniu twoje nagranie staje się utworem: nową wersją albo dodane za nim. „Anuluj” usuwa je od razu; poprzedni utwór zostaje w „Wersje”.",
   "dès %s": "od %s",
   "Frappe forte : un autre son. Le son du pad garde les coups doux.": "Mocne uderzenie: inny dźwięk. Dźwięk padu zostaje dla delikatnych uderzeń.",
+  "Pad calé au tempo : ses couches ne jouent pas. Remets-le à sa vitesse pour les entendre.": "Pad dopasowany do tempa: jego warstwy nie grają. Przywróć mu jego prędkość, aby je usłyszeć.",
   "format audio illisible": "nieczytelny format audio",
   "Pages et packs": "Strony i paczki",
   "Garde le doigt sur un effet : il joue tant que tu appuies, puis tout revient. Filtre et Roulement : monte le doigt pour régler le son ou la vitesse des coups. Avec « Plus » : Montée (un souffle qui monte), Chute (la musique freine), Bégaie (le son se hache).": "Trzymaj palec na efekcie: działa, dopóki naciskasz, potem wszystko wraca. Filtr i Roll: przesuń palec w górę, by ustawić brzmienie albo szybkość uderzeń. Z „Więcej”: Build-up (narastający szum), Spadek (muzyka hamuje), Jąkanie (dźwięk się sieka).",
@@ -52,7 +53,16 @@
   "Avec les envois, chaque piste garde sa réverbe et son écho. Sans, ils sont dans des fichiers à part : tu les règles toi-même dans l'autre logiciel.": "Z wysyłkami każda ścieżka zachowuje swój pogłos i echo. Bez nich są w osobnych plikach: ustawiasz je sam w innym programie.",
   "D'autres sons pour le même pad, selon la force du coup : les coups doux gardent le son du pad, les coups forts en jouent un autre. La batterie sonne plus vivante.": "Inne dźwięki dla tego samego pada, zależnie od siły uderzenia: delikatne uderzenia zostają przy dźwięku pada, mocne grają inny. Perkusja brzmi żywiej.",
   "%1$s LUFS au lieu de %2$s : plus fort, le son s'écraserait.": "%1$s LUFS zamiast %2$s: głośniej dźwięk by się zgniótł.",
+  "Drop : %1$s LUFS au lieu de %2$s : plus fort, le son s'écraserait.": "Drop: %1$s LUFS zamiast %2$s: głośniej dźwięk by się zgniótł.",
   "Le master s'arrête avant d'écraser les coups : le morceau garde son punch, un peu moins fort que la cible.": "Master zatrzymuje się, zanim zgniecie uderzenia: utwór zachowuje swój punch, trochę ciszej niż cel.",
   "Gros pads": "Duże pady",
-  "Projets retrouvés dans la sauvegarde du téléphone : %d. Leurs sons n'y étaient pas : choisis-les à nouveau sur les pads et les pistes.": "Projekty odzyskane z kopii zapasowej telefonu: %d. Nie było w niej ich dźwięków: wybierz je ponownie na padach i ścieżkach."
+  "Projets retrouvés dans la sauvegarde du téléphone : %d. Leurs sons n'y étaient pas : choisis-les à nouveau sur les pads et les pistes.": "Projekty odzyskane z kopii zapasowej telefonu: %d. Nie było w niej ich dźwięków: wybierz je ponownie na padach i ścieżkach.",
+  "Sans style": "Bez stylu",
+  "Style du morceau vide : %s ▾": "Styl pustego utworu: %s ▾",
+  "Toutes les parties, sans les longues reprises : un titre d'environ 3 minutes.": "Wszystkie części, bez długich powtórek: utwór około 3 minut.",
+  "1 passage": "1 fragment",
+  "%d passages": "%d fragmentów",
+  "1 partie différente": "1 inna część",
+  "%d parties différentes": "%d różnych części",
+  "« Partager » renomme « %s » en « %s ».": "„Udostępnij” zmienia nazwę „%s” na „%s”."
 }

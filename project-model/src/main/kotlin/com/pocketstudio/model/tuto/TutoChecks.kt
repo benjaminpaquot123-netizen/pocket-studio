@@ -170,7 +170,12 @@ class TutoTarget private constructor(base: StarterWizard.Style) {
     /** [course]'s line of [role] over [c] (made long enough for one phrase), null when it has none. */
     private fun lineClip(course: TutoCourse, role: String, c: NoteClip): NoteClip? {
         val line = course.lines[role] ?: return null
-        val phrase = parseLine(line, c.notes.firstOrNull()?.velocity ?: 0.85f)
+        // Its notes as strong as the assistant's on average (LOT-AUDIT-1-3: its first note, an accent, made a
+        // whole bass line at full strength, 3 dB over the assistant's, and the Drop's mids sank under it).
+        // The line's own soft notes (« 0.6 ») stay clearly softer than its others (Tour9TutoSoftNotesTest).
+        val average = c.notes.map { it.velocity }.average().takeIf { !it.isNaN() }?.toFloat() ?: 0.85f
+        val soft = entries(line).mapNotNull { it.velocity }.filter { it < 1f }.maxOrNull()
+        val phrase = parseLine(line, if (soft == null) average else maxOf(average, minOf(1f, soft + 0.25f)))
         val steps = phraseSteps(course, role, phrase)
         val clip = if (c.steps < steps) c.withSteps(steps) else c
         return fitted(clip, phrase, steps, if (role in course.follow) chordDegrees else null, harmony, floorOf(role))
@@ -547,6 +552,11 @@ sealed class TutoNeed {
      * « Montre-moi » of those chapters does; [chapter], the first of them with something left to do (1: the first).
      */
     data class Course(val chapter: Int) : TutoNeed()
+    /**
+     * Tour 14, G1: the curve drawn on a « Boucle » lane (the app's new lane) where the step asks « Par partie »:
+     * « Par partie » moves it into the part [label] (a loop curve would sweep in every part, b/280).
+     */
+    data class PerPart(val label: String) : TutoNeed()
 }
 
 /** What a frame of « Montre-moi » sounds: pad [lane], or [pitches] on track [track]. */
@@ -681,10 +691,10 @@ object TutoChecks {
      * ("pad,clap": a track's or a pad's strip each), else the reverb's the « Accords » track and the
      * snare's pad, the echo's the lead.
      */
-    internal fun sendChannels(p: Project, bus: Int, step: TutoStep? = null): List<Int> {
+    fun sendChannels(p: Project, bus: Int, step: TutoStep? = null): List<Int> {
         val roles = step?.target?.split(',')?.map { it.trim() }?.filter { it.isNotEmpty() }.orEmpty()
-        // Any target but the jump up's own reverb (« pad »: its chords and its snare) names the strips (the echo on the bass alone).
-        if (roles.isNotEmpty() && !(bus == 0 && roles == listOf("pad"))) return roles.mapNotNull { r -> stripOf(p, r) }
+        // A target names the strips the text names (« pad,snare »: the chords and the snare; « pad »: the Accords alone, T14 N1).
+        if (roles.isNotEmpty()) return roles.mapNotNull { r -> stripOf(p, r) }
         return if (bus == 0) listOfNotNull(trackFor(p, "pad")?.let(InstrumentTrack::mixerChannel), Mixer.FIRST_PAD + laneOf("snare"))
         else listOfNotNull(trackFor(p, "lead")?.let(InstrumentTrack::mixerChannel))
     }
@@ -810,7 +820,8 @@ object TutoChecks {
         // more than the dotted cells; one there is crossed out on the grid ([toErase]) until it is taken away.
         if (!(mine.containsAll(wanted.keys) && (mine - wanted.keys).isEmpty())) return false
         // Tour 6, T3: a step that asks for « Doux » wants its soft cells soft (« Doux » or « Moyen »), not at 100 %.
-        if (soft && wanted.any { (s, h) -> h.velocity < SOFT_VELOCITY && (hits[s]?.velocity ?: 1f) > SOFT_VELOCITY }) return false
+        // Tour 10, V3: a line's soft 'x' is 0.6, above SOFT_VELOCITY: such a cell played at full strength is not soft either.
+        if (soft && wanted.any { (s, h) -> h.velocity < SOFT_LINE && (hits[s]?.velocity ?: 1f) > SOFT_LINE }) return false
         // "lane:hat:rolls": each roll of the line (trap's hats, a « 3 »: three hits in one cell) rolled there too.
         return !rolls || wanted.all { (s, h) -> (h.repeats < 2 || (hits[s]?.repeats ?: 1) == h.repeats) && (hits[s]?.span ?: 1) == h.span }
     }
@@ -824,11 +835,33 @@ object TutoChecks {
     /** A hit this soft or softer is « doux » (the force menu's « Doux » 0.2 and « Moyen » 0.5; a line's 'o' is 0.35). */
     internal const val SOFT_VELOCITY = 0.5f
 
+    /** Tour 10, V3: a line's cell under this is a soft one (its 'x' 0.6, its 'o' 0.35), and a played hit over it is not. */
+    const val SOFT_LINE = 0.7f
+
     /**
      * A drum step that names the « Doux » button in every level's words (« appui long dessus, puis « Doux » »): its
      * soft cells count only played soft (tour 6, T3). A step that does not ask for it ticks at any strength.
      */
-    fun asksSoft(step: TutoStep): Boolean = listOfNotNull(step.text, step.textPro).all { "« Doux »" in it }
+    fun asksSoft(step: TutoStep): Boolean = wordsOf(step).all { "« Doux »" in it }
+
+    /** The words a step shows: at its level ([TutoStep.shownAt]), else both levels'. */
+    internal fun wordsOf(step: TutoStep): List<String> =
+        step.shownAt?.let { listOf(step.textFor(it)) } ?: listOfNotNull(step.text, step.textPro)
+
+    /** Words asking for softer or harder hits (« un coup doux », « fantômes », « plus forts sur les temps », « à deux forces »: L28 SONS-16). */
+    private val SOFT_WORDS = Regex("""vélocité|\bdoux\b|\bdouces?\b|fantômes?|plus forts?\b|accent|nuance|deux forces""", RegexOption.IGNORE_CASE)
+
+    /**
+     * Lot 5 (T14 everywhere): a drum step whose words, at the level shown, ask for softer hits, or name « Doux »
+     * ([asksSoft]): its soft cells count only played soft. A step read from the file (no level) asks it only by
+     * naming « Doux » in both levels, as before.
+     */
+    fun wantsSoft(step: TutoStep): Boolean =
+        asksSoft(step) || step.shownAt != null && wordsOf(step).all { SOFT_WORDS.containsMatchIn(it) }
+
+    /** [step]'s soft cells checked now: it [wantsSoft] and no later step of its level teaches the softness ([leftToLater]). */
+    fun softChecked(step: TutoStep, target: TutoTarget): Boolean =
+        SOFT_HITS_CHECKED && wantsSoft(step) && LATER_SOFT !in leftToLater(step, target, step.shownAt)
 
     /**
      * A drum step that asks for « Doux » ([asksSoft]) whose dotted cells are all hit, nothing more, in a part it looks
@@ -837,15 +870,71 @@ object TutoChecks {
      */
     fun onlySoftnessMissing(step: TutoStep, p: Project, target: TutoTarget): Boolean {
         val c = step.check
-        if (!c.startsWith("lane:") || !SOFT_HITS_CHECKED || !asksSoft(step) || done(step, p, target)) return false
+        val kind = TutoKind.of(c)
+        if (kind is Notes) return softChecked(step, target) && !done(step, p, target) && kind.matches(step, p, target, soft = false)
+        if (!c.startsWith("lane:") || !softChecked(step, target) || done(step, p, target)) return false
         val arg = argOf(c)
         val line = target.line(arg, partOf(step)) ?: return false
         return scenesOf(p, partOf(step)).any { laneMatches(it.drums, lanesOf(arg, target), line, p.stepsPerBar, rolls = c.endsWith(":rolls"), soft = false) }
     }
 
+    /**
+     * T14-TUTO-4, T14 N3 (« ne dit pas lesquelles »): the cells (counted from 1) of a "lane:" step's soft dots still
+     * played loud, in the first part where every dotted cell is hit; empty when there is none to name.
+     */
+    fun softCellsLeft(step: TutoStep, p: Project, target: TutoTarget): List<Int> {
+        val c = step.check
+        if (!c.startsWith("lane:")) return emptyList()
+        val arg = argOf(c)
+        val line = target.line(arg, partOf(step)) ?: return emptyList()
+        val lanes = lanesOf(arg, target)
+        val d = scenesOf(p, partOf(step)).firstOrNull { laneMatches(it.drums, lanes, line, p.stepsPerBar, rolls = c.endsWith(":rolls"), soft = false) }?.drums
+            ?: return emptyList()
+        val hits = HashMap<Int, Hit>()
+        lanes.forEach { l -> d.lanes.getOrNull(l)?.hits?.forEach { (s, h) -> if (s < d.steps) hits[s] = h } }
+        return StarterWizard.hits(line, d.steps).filter { (s, h) -> h.velocity < SOFT_LINE && (hits[s]?.velocity ?: 1f) > SOFT_LINE }
+            .keys.sorted().map { it + 1 }
+    }
+
+    /**
+     * L29-TUTO-2, TUTOA-65 (t9-23: every dotted cell hit, nothing moved, not a word of the rolls ×3 and the triplet left):
+     * a "lane:…:rolls" step not done whose dotted cells are all hit, in its first part where they are: the cells (counted
+     * from the loop's first, from 1) whose roll is still to make, then those whose triplet is. Null: nothing of that left.
+     */
+    fun rollsLeft(step: TutoStep, p: Project, target: TutoTarget): Pair<List<Int>, List<Int>>? {
+        val c = step.check
+        if (!c.startsWith("lane:") || !c.endsWith(":rolls") || done(step, p, target)) return null
+        val arg = argOf(c)
+        val line = target.line(arg, partOf(step)) ?: return null
+        val lanes = lanesOf(arg, target)
+        val d = scenesOf(p, partOf(step)).firstOrNull { laneMatches(it.drums, lanes, line, p.stepsPerBar, soft = false) }?.drums ?: return null
+        val hits = HashMap<Int, Hit>()
+        lanes.forEach { l -> d.lanes.getOrNull(l)?.hits?.forEach { (s, h) -> if (s < d.steps) hits[s] = h } }
+        val wanted = StarterWizard.hits(line, d.steps)
+        val rolls = wanted.filter { (s, h) -> h.repeats >= 2 && h.span == 1 && (hits[s]?.repeats ?: 1) != h.repeats }.keys.sorted().map { it + 1 }
+        val triplets = wanted.filter { (s, h) -> h.span != 1 && (hits[s]?.span ?: 1) != h.span }.keys.sorted().map { it + 1 }
+        return (rolls to triplets).takeIf { rolls.isNotEmpty() || triplets.isNotEmpty() }
+    }
+
+    /** REV-275: a "notes:" step's soft note still too loud shares its start with a loud one ([Notes.softInMixedChord]). */
+    fun softInMixedChord(step: TutoStep, p: Project, target: TutoTarget): Boolean =
+        (TutoKind.of(step.check) as? Notes)?.softInMixedChord(step, p, target) ?: false
+
     /** Whether one of [lanes] holds a triplet ([Hit.isTriplet]) inside the loop. */
     internal fun hasTriplet(d: DrumPattern, lanes: Set<Int>): Boolean =
         lanes.any { l -> d.lanes.getOrNull(l)?.hits?.any { (s, h) -> s < d.steps && h.isTriplet } == true }
+
+    /**
+     * "triplet:<role>" done in [d]: every triplet the style's line has on that pad where it fits (trap's hats: cells 13
+     * and 15, tour 9, F032: cell 13 alone passed), else any triplet ([hasTriplet]).
+     */
+    internal fun tripletsDone(d: DrumPattern, role: String, target: TutoTarget): Boolean {
+        val lane = laneOf(role)
+        val wanted = target.line(role)?.let { StarterWizard.hits(it, d.steps) }.orEmpty().filter { (s, h) -> h.isTriplet && s + h.span <= d.steps }
+        if (wanted.isEmpty()) return hasTriplet(d, lanesOf(role, target))
+        val have = d.lanes.getOrNull(lane)?.hits.orEmpty()
+        return wanted.keys.all { s -> have[s]?.isTriplet == true }
+    }
 
     /**
      * « Montre-moi » of "triplet:<role>": the triplets of the style's line on that pad where they fit
@@ -867,11 +956,43 @@ object TutoChecks {
         return p.copy(drums = d).takeIf { hasTriplet(d, setOf(lane)) }
     }
 
+    /** A wanted note this much softer than the line's loudest is one of its soft notes ([notesNuanced]). */
+    internal const val NOTE_NUANCE = 0.15f
+
+    /** Played, a soft note is at least this much softer than the loudest of the loud ones ([notesNuanced]). */
+    internal const val NOTE_SOFTER = 0.1f
+
+    /**
+     * Tuto restes 2 (the drums' soft hits for notes): the soft notes of [wanted] (softer than its loudest by
+     * [NOTE_NUANCE]) played in [mine] softer, by [NOTE_SOFTER], than the loudest of its loud ones. Relative, so
+     * lowering the soft notes or raising the loud ones both do. True when [wanted] has no nuance.
+     */
+    internal fun notesNuanced(mine: List<Note>, wanted: List<Note>): Boolean {
+        val top = wanted.maxOfOrNull { it.velocity } ?: return true
+        val (soft, loud) = wanted.partition { it.velocity <= top - NOTE_NUANCE }
+        if (soft.isEmpty() || loud.isEmpty()) return true
+        // L33, REV-275: notes stacked on one place: a soft place reads its softest (the one set in « Force »), a loud
+        // place its loudest; a loud copy no longer hides the soft note.
+        val same = mine.groupBy { it.pitch to it.start }
+        val loudest = loud.mapNotNull { w -> same[w.pitch to w.start]?.maxOf { it.velocity } }.maxOrNull() ?: return false
+        return soft.all { w -> same[w.pitch to w.start]?.minOf { it.velocity }?.let { it <= loudest - NOTE_SOFTER } ?: false }
+    }
+
     /** The notes [mine] hold every one of [wanted] (its pitch, its start): the dotted notes all written. */
     internal fun notesMatch(mine: List<Note>, wanted: List<Note>): Boolean {
         if (wanted.isEmpty()) return false
         val have = mine.map { it.pitch to it.start }.toSet()
         return wanted.all { (it.pitch to it.start) in have }
+    }
+
+    /**
+     * [notesMatch], and no wrong note beside them (tour 9, series 2, U6: « mes notes tombent à côté et le tuto les
+     * accepte »): every note of [mine] that starts before [until] (ticks; all of them when null) is a note of [line].
+     */
+    internal fun notesExact(mine: List<Note>, wanted: List<Note>, line: List<Note>, until: Int?): Boolean {
+        if (!notesMatch(mine, wanted)) return false
+        val allowed = (line + wanted).map { it.pitch to it.start }.toSet()
+        return mine.all { (until != null && it.start >= until) || (it.pitch to it.start) in allowed }
     }
 
     /**
@@ -895,7 +1016,20 @@ object TutoChecks {
     internal fun lanesOf(role: String) = ROLE_LANES[role] ?: setOf(laneOf(role))
 
     /** Whether [step] is done in [p] ([baseline]: the [signature] when it began, for "changed:…"). */
-    fun done(step: TutoStep, p: Project, target: TutoTarget, baseline: Any? = null): Boolean = TutoKind.of(step.check).done(step, p, target, baseline)
+    fun done(step: TutoStep, p: Project, target: TutoTarget, baseline: Any? = null): Boolean {
+        val kind = TutoKind.of(step.check)
+        if (kind !is Lane) return kind.done(step, p, target, baseline)
+        // TUTOA-51: a line laid on a loop the course already made longer (« Passer à 2 mesures ») wants every bar of
+        // that loop, so a one-bar loop holding the first bar right does not tick a step whose words count two.
+        val bars = loopBefore(step, p, target)
+        if (bars <= 1) return kind.done(step, p, target, baseline)
+        val line = target.line(kind.role, partOf(step)) ?: return false
+        val cells = bars * p.stepsPerBar
+        return scenesOf(p, partOf(step)).any {
+            it.drums.steps >= cells &&
+                laneMatches(it.drums, lanesOf(kind.role, target), line, p.stepsPerBar, rolls = kind.rolls, soft = softChecked(step, target))
+        }
+    }
 
     /** A hit counts as played early or late from this many ms off its cell. */
     const val OFFSET_MS = 5f
@@ -908,15 +1042,25 @@ object TutoChecks {
         return hits.count { if (early) it.offset <= -OFFSET_MS else it.offset >= OFFSET_MS } * 2 >= hits.size
     }
 
-    /** The swing that counts as the style's: the slider's number (%), give or take this many points (a finger is not exact). */
-    const val SWING_POINTS = 3
+    /**
+     * The swing that counts as the style's: the slider's number (%), give or take this many points. L28-TUTO-2, SONS-61:
+     * 3 points ticked « 7 % » at 4 % (before the value was reached); the step marks its value on the slider and « − » / « + »
+     * reach it to the point, so it ticks at that value only.
+     */
+    const val SWING_POINTS = 0
 
     /** A swing as the Rythme slider shows it: its share of [com.pocketstudio.model.Project.MAX_SWING], in whole %. */
     fun swingShown(swing: Double): Int = Math.round(swing / com.pocketstudio.model.Project.MAX_SWING * 100).toInt()
 
     /** A curve's shapes: "rise" (the Montée's), "fall", "wave" (up then down again in the part: the techno filter's cycle). */
     const val RISE_SHAPE = "rise"
-    val CURVE_SHAPES = setOf(RISE_SHAPE, "fall", "wave")
+    val CURVE_SHAPES = setOf(RISE_SHAPE, "fall", "wave", LOOP_SHAPE)
+
+    /**
+     * The wave drawn « Par partie » on the part's own loop, once a bar (control seat e of T0b, e-ch13: the
+     * techno filter step asks for that mode and that loop; a song-wide curve is not what it asks).
+     */
+    const val LOOP_SHAPE = "loop"
 
     /**
      * The parts [step] works in ([TutoStep.part], comma separated): by default the Montée for the
@@ -990,6 +1134,30 @@ object TutoChecks {
 
     /** Under this tempo the silence before a part is half a beat. */
     internal const val SLOW_BPM = 100.0
+
+    /** What a written 303 line still gets wrong: asked steps with another note (or none), accent or slide (SONS-05). */
+    data class AcidFix(val notes: Int, val accents: Int, val slides: Int)
+
+    /**
+     * Lot L01, SONS-05: a 303 line written (a step on) that is not [target]'s: what to fix in the closest one; null
+     * when none is written, or one plays the line asked.
+     */
+    fun acidToFix(p: Project, target: TutoTarget): AcidFix? {
+        val wanted = target.acid ?: return null
+        val asked = wanted.steps.take(wanted.length).withIndex().filter { it.value.gate }.ifEmpty { return null }
+        val written = p.allScenes.map { it.acid }.filter { a -> a.steps.take(a.length).any { it.gate } }.ifEmpty { return null }
+        if (written.any { acidMatches(it, wanted) }) return null
+        return written.map { mine ->
+            var notes = 0; var accents = 0; var slides = 0
+            for ((i, w) in asked) {
+                val m = mine.steps.getOrNull(i)?.takeIf { i < mine.length && it.gate }
+                if (m == null || TutoTarget.acidPitch(mine.root, m) != TutoTarget.acidPitch(wanted.root, w)) notes++
+                if ((m?.accent ?: false) != w.accent) accents++
+                if ((m?.slide ?: false) != w.slide) slides++
+            }
+            AcidFix(notes, accents, slides)
+        }.minBy { it.notes * 4 + it.accents + it.slides }
+    }
 
     /** The 303 line [mine] plays every step of [wanted] (its note, its accent, its slide), as long or longer. */
     internal fun acidMatches(mine: AcidPattern, wanted: AcidPattern): Boolean {
@@ -1114,10 +1282,29 @@ object TutoChecks {
             cutoffOf(p, l.target, role) && when (l.mode) {
                 AutomationLane.PER_SCENE -> part >= 0 && ok(l.sceneValues[part].orEmpty())
                 // The part's own bars (its rest after it, reached by a jump, is not its curve), or up to the next bar line.
-                AutomationLane.SONG -> spans.any { (at, bars) -> ok(l.songValues.drop(at).take(bars)) || ok(l.songValues.drop(at).take(bars + 1)) }
+                // The loop step asks for the part's own loop: a curve over the song is another gesture.
+                // Tour 10, REV-1: a curve from the live grid has a point per beat.
+                AutomationLane.SONG -> shape != LOOP_SHAPE && l.pointsPerBar(p.beatsPerBar).coerceAtLeast(1).let { k ->
+                    spans.any { (at, bars) -> ok(l.songValues.drop(at * k).take(bars * k)) || ok(l.songValues.drop(at * k).take(bars * k + 1)) }
+                }
                 else -> false
             }
         }
+    }
+
+    /**
+     * Tour 14, G1: [p] with the curve of [shape] drawn on a « Boucle » lane of [role]'s cutoff moved into the part
+     * [label] (« Par partie »); null when no such curve is drawn or the part is not made.
+     */
+    internal fun loopToPart(p: Project, role: String, label: String, shape: String): Project? {
+        val part = sceneLabelled(p, label).takeIf { it >= 0 } ?: return null
+        val lane = p.automation.firstOrNull { l ->
+            l.mode == AutomationLane.LOOP && cutoffOf(p, l.target, role) &&
+                shaped(l.values.take(l.loopSteps.takeIf { it > 0 } ?: l.values.size).filterNotNull(), shape)
+        } ?: return null
+        val line = lane.values.take(lane.loopSteps.takeIf { it > 0 } ?: lane.values.size).let { it + List(AutomationLane.STEPS - it.size) { null } }
+        val moved = lane.copy(mode = AutomationLane.PER_SCENE, values = List(AutomationLane.STEPS) { null }, sceneValues = mapOf(part to line))
+        return p.copy(automation = p.automation.map { if (it === lane) moved else it })
     }
 
     /** [v] has [shape]: "rise" ends a [RISE] over its start, "fall" under it, "wave" climbs that much and comes back down. */
@@ -1125,7 +1312,7 @@ object TutoChecks {
         if (v.size < 2) return false
         return when (shape) {
             "fall" -> v.last() <= v.first() - RISE
-            "wave" -> v.size >= 3 && (1 until v.size - 1).any { i -> v[i] >= v.first() + RISE && v[i] >= v.last() + RISE }
+            "wave", LOOP_SHAPE -> v.size >= 3 && (1 until v.size - 1).any { i -> v[i] >= v.first() + RISE && v[i] >= v.last() + RISE }
             else -> v.last() >= v.first() + RISE
         }
     }
@@ -1209,7 +1396,10 @@ object TutoChecks {
             val other = if (StudioDrums.isDnbKick(p.padVoices[0])) p.copy(padVoices = p.padVoices - 0) else StudioDrums.withDnbKit(p)
             return clean(p).let { mine -> clean(other).takeIf { it != mine } }
         }
-        val shown: Project = TutoKind.of(c).shown(step, p, target, level) ?: return null
+        val kind = TutoKind.of(c)
+        // TUTOA-51: the answer of a line on a longer loop shows every bar of it (the dots on both bars).
+        val base = if (kind is Lane) withSteps(p, loopBefore(step, p, target) * p.stepsPerBar) else p
+        val shown: Project = kind.shown(step, base, target, level) ?: return null
         return clean(p).let { mine -> clean(shown).takeIf { it != mine } }
     }
 
@@ -1227,7 +1417,33 @@ object TutoChecks {
         val bass = trackFor(p, "bass") ?: return null
         val notes = p.track(bass).notes.takeIf { it.notes.isNotEmpty() } ?: return null
         val (q, id) = p.instrumentTracks.firstOrNull { it.id != bass && roleOf(p, it.id) == "sub" }?.let { p to it.id } ?: partTrack(p, "sub", target) ?: return null
-        return q.withTrack(q.track(id).copy(name = "Sub", notes = q.track(id).notes.withSteps(notes.steps).copy(notes = subOf(notes.notes))))
+        val made = q.withTrack(q.track(id).copy(name = "Sub", notes = q.track(id).notes.withSteps(notes.steps).copy(notes = subOf(notes.notes))))
+        return withBassLowCut(made, bass)
+    }
+
+    /** The « Coupe-bas » of the EQ paramétrique the tuto puts on the Basse over its Sub: about 100 Hz (20 Hz x 25^v). */
+    internal const val SUB_LOW_CUT = 0.5f
+
+    /**
+     * L33 (REV-198): the Basse over the Sub loses its own lows, as the assistant does, so that the two never pile up:
+     * the low cut of an EQ paramétrique (not a filter, which a curve step would sweep), in a free slot that leaves
+     * one for the Pompe, or the strip's own EQ paramétrique when it has no low cut; [p] unchanged otherwise.
+     */
+    private fun withBassLowCut(p: Project, bass: Int): Project {
+        val ch = InstrumentTrack.mixerChannel(bass)
+        val inserts = p.mixer.channels.getOrNull(ch)?.inserts ?: return p
+        val eq = inserts.indexOfFirst { it.effect == EffectType.PARAM_EQ }
+        val edited = when {
+            eq >= 0 -> inserts[eq].takeIf { it.params.getOrElse(3) { 0f } < 0.01f }?.let { i ->
+                inserts.toMutableList().also { it[eq] = i.copy(params = i.params.toMutableList().also { l -> while (l.size < 4) l += 0f; l[3] = SUB_LOW_CUT }) }
+            }
+            inserts.count { it.effect == EffectType.NONE } >= 2 -> inserts.toMutableList().also {
+                it[inserts.indexOfFirst { i -> i.effect == EffectType.NONE }] =
+                    Insert(EffectType.PARAM_EQ.ordinal, EffectType.PARAM_EQ.defaults.toMutableList().also { l -> l[3] = SUB_LOW_CUT })
+            }
+            else -> null
+        } ?: return p
+        return withChannels(p, listOf(ch)) { it.copy(inserts = edited) }
     }
 
     /**
@@ -1246,16 +1462,32 @@ object TutoChecks {
         val acid = role == TutoTarget.ACID
         val id = if (acid) null else trackFor(p, role) ?: return null
         val written = if (acid) acidNotes(p.acid) else p.track(id!!).notes.notes
-        val ticks = if (acid) AcidPattern.MAX_STEPS * NoteClip.TICKS_PER_STEP else p.track(id!!).notes.ticks
         val floor = target.floorOf(followRole(step))
         val bars = lineBars(lineOf(step, target) ?: return null, followKey(step, target), floor)
+        // Tour 9, series 3 (T21): a track made from « + Piste » is one bar long; « Copier » dropped every bar past it and
+        // did nothing. The clip grows to the course's line (its bars copied, its last one to write within it).
+        val ticks = if (acid) AcidPattern.MAX_STEPS * NoteClip.TICKS_PER_STEP else maxOf(p.track(id!!).notes.ticks, minOf(bars.size * BAR_TICKS, NoteClip.MAX_TICKS))
         val have = written.map { it.pitch to it.start }.toSet()
         var b = firstUndone(bars, have).takeIf { it >= 0 && bars[it].from != null } ?: return null
         val copies = ArrayList<Note>()
-        while (b < bars.size && (bars[b].notes.isEmpty() || bars[b].from != null)) {
+        while (b < bars.size && (bars[b].notes.isEmpty() || bars[b].from != null || copiesInto(bars[b], acid))) {
             val bar = bars[b]
+            // Tour 9, T21: the run of copies ends on a bar that repeats an earlier one in part: its shared notes copied,
+            // its own left dotted (written by hand, then « Copier » again for the bars after it).
+            val part = bar.partial
+            if (part != null && copiesInto(bar, acid)) {
+                val there = written.filter { it.start / BAR_TICKS == part } + copies.filter { it.start / BAR_TICKS == part }
+                copies += bar.shared.mapNotNull { n ->
+                    there.firstOrNull { it.pitch == n.pitch && it.start == n.start - (b - part) * BAR_TICKS }?.copy(start = n.start, played = null)
+                }
+                break
+            }
             bar.from?.let { from ->
-                copies += written.filter { it.start / BAR_TICKS == from }.map {
+                // D09: a bar that repeats one this same touch writes (bar 6 as bar 2, itself the first bar moved) is copied
+                // from it too; read from the written notes alone, it was left for a second touch.
+                val there = written.filter { it.start / BAR_TICKS == from }
+                val source = there + copies.filter { c -> c.start / BAR_TICKS == from && there.none { it.pitch == c.pitch && it.start == c.start } }
+                copies += source.map {
                     it.copy(start = it.start + (b - from) * BAR_TICKS, pitch = if (bar.shift == 0) it.pitch else TutoTarget.followed(it.pitch, bar.shift, target.harmony, floor), played = null)
                 }
             }
@@ -1271,8 +1503,9 @@ object TutoChecks {
             for (n in fresh) steps[n.start / NoteClip.TICKS_PER_STEP] = acidOf(n, mine.root)
             return p.copy(acid = mine.copy(steps = steps, length = maxOf(mine.length, want.length)).sanitized())
         }
-        val clip = p.track(id!!).notes
-        return p.withTrack(p.track(id).copy(notes = clip.copy(notes = clip.notes + fresh).sanitized()))
+        val long = p.track(id!!).notes.let { if (it.ticks < ticks) it.withSteps(ticks / NoteClip.TICKS_PER_STEP) else it }
+        val inLong = long.notes.map { it.pitch to it.start }.toSet()
+        return p.withTrack(p.track(id).copy(notes = long.copy(notes = long.notes + fresh.filter { (it.pitch to it.start) !in inLong }).sanitized()))
     }
 
     /**
@@ -1317,7 +1550,16 @@ object TutoChecks {
      * null when it is written by hand; [shift]: the degrees of the key it is moved by there (a line
      * that follows the chords), 0 for the same notes.
      */
-    internal class LineBar(val notes: List<Note>, val from: Int?, val shift: Int = 0)
+    internal class LineBar(
+        val notes: List<Note>, val from: Int?, val shift: Int = 0,
+        /**
+         * Tour 9, T21: a bar written by hand ([from] null) that shares at least half its notes with an earlier bar
+         * (the techno bass's bar 4: bar 1's six F2 and two notes of its own): that bar, and [shared] the notes of this
+         * one found at the same place there. « Copier » writes [shared]; the others stay dotted, written by hand.
+         */
+        val partial: Int? = null,
+        val shared: List<Note> = emptyList(),
+    )
 
     /**
      * The bars of [notes]: each written by hand, or the copy of an earlier bar (the same notes, the
@@ -1336,7 +1578,10 @@ object TutoChecks {
                 if (shape[a].isEmpty()) continue
                 for (d in (-6..6).filter { it != 0 }) if (moved(a, d) == shape[b]) return@mapIndexed LineBar(ns, a, d)
             }
-            LineBar(ns, null)
+            // The earlier bar with the most notes of this one at the same place (the first of them on a tie).
+            val best = (0 until b).map { a -> a to ns.filter { Triple(it.pitch, it.start - b * BAR_TICKS, it.length) in shape[a] } }.maxByOrNull { it.second.size }
+            if (best != null && best.second.isNotEmpty() && best.second.size * 2 >= ns.size) LineBar(ns, null, partial = best.first, shared = best.second)
+            else LineBar(ns, null)
         }
     }
 
@@ -1351,6 +1596,12 @@ object TutoChecks {
 
     /** The first bar with a note still to write (-1: all written). */
     internal fun firstUndone(bars: List<LineBar>, have: Set<Pair<Int, Int>>): Int = bars.indexOfFirst { b -> b.notes.any { (it.pitch to it.start) !in have } }
+
+    /**
+     * A run of « Copier » that reaches [bar] writes its notes shared with an earlier bar ([LineBar.partial]) and stops
+     * there (tour 9, T21); never the 303's steps, nor a bar where the run would start (its text counts it whole).
+     */
+    internal fun copiesInto(bar: LineBar, acid: Boolean): Boolean = !acid && bar.partial != null
 
     /** The whole line [step] asks for (its track's, the Drop 2's moved bass), null for a step with none. */
     internal fun lineOf(step: TutoStep, target: TutoTarget): List<Note>? = TutoKind.of(step.check).line(step, target)
@@ -1485,33 +1736,114 @@ object TutoChecks {
         val role = step.target.ifEmpty { "pad" }
         val shape = step.check.substringAfter(':', "").ifEmpty { RISE_SHAPE }
         val label = partsOf(step).first()
-        val (q, t) = if (role == TutoTarget.ACID) p to AutoTarget(AutoTarget.ACID, AutoTarget.ACID_CHANNEL, 0, 0)
+        val (p0, t) = if (role == TutoTarget.ACID) p to AutoTarget(AutoTarget.ACID, AutoTarget.ACID_CHANNEL, 0, 0)
         else {
             val id = trackFor(p, role) ?: (if (step.target.isEmpty()) trackFor(p, "lead") else null) ?: return null
             val ch = InstrumentTrack.mixerChannel(id)
-            val withFilter = p.mixer.channels.getOrNull(ch)?.inserts?.indexOfFirst { it.effect == EffectType.FILTER }?.takeIf { it >= 0 }?.let { p to it }
-                ?: withInsert(p, ch, Insert(EffectType.FILTER.ordinal, listOf(1f, 0.25f, 0f, 1f)))?.let { q -> q to q.mixer.channels[ch].inserts.indexOfFirst { it.effect == EffectType.FILTER } }
+            val filter = Insert(EffectType.FILTER.ordinal, listOf(1f, 0.25f, 0f, 1f))
+            val inserts = p.mixer.channels.getOrNull(ch)?.inserts.orEmpty()
+            // L33, REV-262: a loop step over my song curve on the strip's filter: a lane holds one kind of curve, so
+            // the loop goes on a filter of its own (the one free slot), my song curve kept.
+            fun songDrawn(slot: Int) = p.automation.any { l -> l.target == AutoTarget(AutoTarget.INSERT_PARAM, ch, slot, 0) && l.mode == AutomationLane.SONG && drawn(l) }
+            val filters = inserts.indices.filter { inserts[it].effect == EffectType.FILTER }
+            val free = inserts.indexOfFirst { it.effect == EffectType.NONE }
+            val withFilter = (if (shape == LOOP_SHAPE) filters.firstOrNull { !songDrawn(it) } else filters.firstOrNull())?.let { p to it }
+                ?: (if (shape == LOOP_SHAPE && filters.isNotEmpty() && free >= 0) withChannels(p, listOf(ch)) { c -> c.copy(inserts = c.inserts.toMutableList().also { l -> l[free] = filter }) }?.let { it to free } else null)
+                ?: filters.firstOrNull()?.let { p to it }
+                ?: withInsert(p, ch, filter)?.let { q -> q to q.mixer.channels[ch].inserts.indexOfFirst { it.effect == EffectType.FILTER } }
                 ?: return null
             withFilter.first to AutoTarget(AutoTarget.INSERT_PARAM, ch, withFilter.second, 0)
         }
-        var lane = AutomationLane(t, mode = AutomationLane.SONG)
+        // Tour 9, F138: the user's own curves are kept. Every lane taken: an empty one makes room (none: nothing to do).
+        var q = p0
+        val mine = q.automation.firstOrNull { it.target == t }
+        if (mine == null && q.automation.size >= AutomationLane.MAX_LANES) {
+            // Only an empty lane makes room: a drawn curve of mine is never removed (fresh review of L33).
+            val free = q.automation.indexOfFirst { !drawn(it) }.takeIf { it >= 0 } ?: return null
+            q = q.copy(automation = q.automation.filterIndexed { i, _ -> i != free })
+        }
+        // A loop curve drawn on that knob: it goes on in every part, the step's part gets the step's curve.
+        val scene0 = sceneLabelled(q, label)
+        if (mine != null && mine.mode == AutomationLane.LOOP && drawn(mine) && scene0 >= 0) {
+            val each = mine.copy(mode = AutomationLane.PER_SCENE, sceneValues = q.allScenes.indices.associateWith { mine.values })
+            q = q.copy(automation = q.automation.map { if (it.target == t) each else it })
+        }
+        if (shape == LOOP_SHAPE) {
+            // « Par partie », on the part's loop: up to the middle of each bar and back down (the filter's cycle).
+            val scene = sceneLabelled(q, label).takeIf { it >= 0 } ?: return null
+            val bar = q.stepsPerBar.coerceAtLeast(2)
+            val steps = q.allScenes[scene].stepsFor(bar).coerceIn(bar, AutomationLane.STEPS)
+            val line = List(AutomationLane.STEPS) { i ->
+                when {
+                    i >= steps -> null
+                    // Every step set: the engine holds a « Par partie » value until the next one (fresh review, no glide).
+                    i % bar <= bar / 2 -> 0.15f + 0.85f * (i % bar) / (bar / 2)
+                    else -> 0.15f + 0.85f * (bar - 1 - i % bar) / (bar - 1 - bar / 2)
+                }
+            }
+            return withPartCurve(q, t, scene, line)
+        }
+        // The lane already « Par partie » (the Drop's loop of ch.13): the curve goes into this part's loop, the other
+        // parts' curves kept (fresh review of the ch.13 fix: a song-wide lane in its place lost the Drop's loop).
+        if (q.automation.any { it.target == t && it.mode == AutomationLane.PER_SCENE } && shape in setOf(RISE_SHAPE, "fall", "wave")) {
+            val scene = sceneLabelled(q, label).takeIf { it >= 0 } ?: return null
+            val steps = q.allScenes[scene].stepsFor(q.stepsPerBar.coerceAtLeast(2)).coerceIn(if (shape == "wave") 3 else 2, AutomationLane.STEPS)
+            val (from, to) = if (shape == "fall") 1f to 0.15f else 0.15f to 1f
+            return withPartCurve(
+                q, t, scene,
+                List(AutomationLane.STEPS) { i ->
+                    val x = i.toFloat() / (steps - 1)
+                    when {
+                        i >= steps -> null
+                        // Tour 9, F138: up to the middle of the part's loop and back down.
+                        shape == "wave" -> 0.15f + 0.85f * (1f - kotlin.math.abs(2f * x - 1f))
+                        else -> from + (to - from) * x
+                    }
+                },
+            )
+        }
         val spans = spansOf(q, label).ifEmpty { listOf(0 to 8) }
+        // Tour 9, F138: the user's song curve kept, the step's curve drawn over the part's own bars only.
+        // Tour 10, REV-1: a curve from the live grid (a point per beat) kept too, the step's points on its beats.
+        val mineSong = mine?.takeIf { it.mode == AutomationLane.SONG }
+        val k = mineSong?.pointsPerBar(q.beatsPerBar)?.coerceAtLeast(1) ?: 1
+        var lane = mineSong
+            ?.let { m -> spans.fold(m) { l, (at, bars) -> (at * k until (at + bars) * k).fold(l) { x, b -> x.withSongPoint(b, null) } } }
+            ?: AutomationLane(t, mode = AutomationLane.SONG)
+        fun AutomationLane.point(bar: Int, v: Float) = withSongPoint(bar * k, v)
+        fun AutomationLane.jump(bar: Int) = withSongJump(bar * k, true)
         // Review (2026-10-29, MOYEN 5): the filter open (its rest) outside the part, reached by a jump. A song curve
         // holds its first point before it: the jungle's chords played their first Drop, before the Montée, with the
         // filter shut at 0.15 (500-2000 Hz of the Drop 40 dB under the assistant's chords).
         val rest = 1f
-        if (spans.first().first > 0) lane = lane.withSongPoint(0, rest)
+        if (spans.first().first > 0 && lane.songValues.take(spans.first().first * k).all { it == null }) lane = lane.point(0, rest)
         for ((at, bars) in spans) {
             lane = when (shape) {
-                "fall" -> lane.withSongPoint(at, 1f).withSongPoint(at + bars - 1, 0.15f)
-                "wave" -> lane.withSongPoint(at, 0.15f).withSongPoint(at + bars / 2, 1f).withSongPoint(at + bars - 1, 0.15f)
-                else -> lane.withSongPoint(at, 0.15f).withSongPoint(at + bars - 1, 1f)
-            }.withSongJump(at, true)
+                "fall" -> lane.point(at, 1f).point(at + bars - 1, 0.15f)
+                "wave" -> lane.point(at, 0.15f).point(at + bars / 2, 1f).point(at + bars - 1, 0.15f)
+                else -> lane.point(at, 0.15f).point(at + bars - 1, 1f)
+            }.jump(at)
         }
         // After each time the part plays: open again at once (where another time of it does not begin there).
-        for ((at, bars) in spans) if (spans.none { it.first == at + bars }) lane = lane.withSongPoint(at + bars, rest).withSongJump(at + bars, true)
-        val kept = q.automation.filterNot { it.target == lane.target }
-        return q.copy(automation = (kept + lane).take(AutomationLane.MAX_LANES))
+        for ((at, bars) in spans) {
+            if (spans.any { it.first == at + bars } || lane.songValues.getOrNull((at + bars) * k) != null) continue
+            lane = lane.point(at + bars, rest).jump(at + bars)
+        }
+        // In the user's lane's place (its order kept), or after the others.
+        val i = q.automation.indexOfFirst { it.target == t }
+        return q.copy(automation = if (i < 0) q.automation + lane else q.automation.mapIndexed { j, l -> if (j == i) lane else l }.filterIndexed { j, l -> j == i || l.target != t })
+    }
+
+    /** [l] has a point drawn: a loop step, a part's step, a song point. */
+    private fun drawn(l: AutomationLane): Boolean =
+        l.values.any { it != null } || l.sceneValues.values.any { v -> v.any { it != null } } || l.songValues.any { it != null }
+
+    /** [q] with [line] as the « Par partie » curve of [scene] on [t]'s lane, the lane's other parts kept. */
+    private fun withPartCurve(q: Project, t: AutoTarget, scene: Int, line: List<Float?>): Project {
+        val was = q.automation.firstOrNull { it.target == t && it.mode == AutomationLane.PER_SCENE }
+        val lane = (was ?: AutomationLane(t, mode = AutomationLane.PER_SCENE)).let { it.copy(sceneValues = it.sceneValues + (scene to line)) }
+        val i = q.automation.indexOfFirst { it.target == t }
+        return q.copy(automation = if (i < 0) q.automation + lane else q.automation.mapIndexed { j, l -> if (j == i) lane else l }.filterIndexed { j, l -> j == i || l.target != t })
     }
 
     /** [edit] made in the scene named [label] (shown, then back on the scene shown before). */
@@ -2011,6 +2343,10 @@ object TutoChecks {
     /** The notes the user has where [step] asks for them (its track; the Drop 2's bass in its part), null when no track. */
     internal fun mineFor(step: TutoStep, p: Project, target: TutoTarget): List<Note>? = TutoKind.of(step.check).mine(step, p, target)
 
+    /** Tour 11, B1: the notes written beside [step]'s dotted ones that keep it from being done (by track), null: none. */
+    fun strays(step: TutoStep, p: Project, target: TutoTarget): Pair<Int, List<Note>>? =
+        TutoKind.of(step.check).strays(step, p, target)?.takeIf { it.second.isNotEmpty() }
+
     /**
      * What [step] needs before the user can do it, null when nothing (or when it is done): the loop
      * long enough for its line, its track, its part, the part it works in. The panel offers it as
@@ -2071,7 +2407,7 @@ object TutoChecks {
         return steps.drop(at + 1).mapNotNull { s ->
             when {
                 s.check == "velocity:$role" -> LATER_SOFT
-                s.check == step.check && partOf(s) == partOf(step) && asksSoft(s) && !asksSoft(step) -> LATER_SOFT
+                s.check == step.check && partOf(s) == partOf(step) && wantsSoft(s) && !wantsSoft(step) -> LATER_SOFT
                 s.check == "triplet:$role" -> LATER_TRIPLET
                 else -> null
             }
@@ -2209,8 +2545,12 @@ object TutoChecks {
         val mine = mineFor(step, p, target) ?: return null
         val bars = lineBars(lineOf(step, target) ?: return null, followKey(step, target), target.floorOf(followRole(step)))
         val first = firstUndone(bars, mine.map { it.pitch to it.start }.toSet()).takeIf { it >= 0 && bars[it].from != null } ?: return null
+        val acid = followRole(step) == TutoTarget.ACID
         var last = first
-        while (last + 1 < bars.size && (bars[last + 1].notes.isEmpty() || bars[last + 1].from != null)) last++
+        while (last + 1 < bars.size && (bars[last + 1].notes.isEmpty() || bars[last + 1].from != null || copiesInto(bars[last + 1], acid))) {
+            last++
+            if (copiesInto(bars[last], acid)) break
+        }
         return first + 1..last + 1
     }
 
@@ -2234,12 +2574,14 @@ object TutoChecks {
         is TutoNeed.Lengths -> lengths(p, step.song)?.let { it to null }
         is TutoNeed.Scene -> namedScene(p, need.label).takeIf { it >= 0 }?.let { p.switchScene(it) to null }
         is TutoNeed.Course -> withEarlier(step, p, target, level).takeIf { it !== p }?.let { it to null }
+        is TutoNeed.PerPart -> loopToPart(p, step.target.ifEmpty { "pad" }, need.label, step.check.substringAfter(':', "").ifEmpty { RISE_SHAPE })?.let { it to null }
     }
 
     /**
      * [p] with its part [label] in the song, wherever the course's order names it and the song lacks it, with the bars
-     * given there: after the part of the song that comes just before it in that order, else before the one that
-     * follows. Unchanged while the song is empty, plays that part already, plays none of the course's parts, or is full.
+     * given there: just before the part of the song that follows it in that order, else after the one that comes
+     * before it (tour 8, seat d: a part of another name between them, the old « Montée » renamed, put the new one
+     * after the Break instead of just before the Drop 2). Unchanged while the song is empty, plays that part already, plays none of the course's parts, or is full.
      */
     internal fun placed(p: Project, label: String, target: TutoTarget): Project {
         val scene = sceneLabelled(p, label).takeIf { it >= 0 } ?: return p
@@ -2260,7 +2602,7 @@ object TutoChecks {
             val mine = wanted.indices.firstOrNull { it !in places && standsFor(q, label, wanted[it].first) } ?: break
             val before = rs.indices.filter { places[it] in 0 until mine }.maxByOrNull { places[it] }
             val after = rs.indices.filter { places[it] > mine }.minByOrNull { places[it] }
-            val at = before?.let { rs[it].last + 1 } ?: after?.let { rs[it].first } ?: break
+            val at = after?.let { rs[it].first } ?: before?.let { rs[it].last + 1 } ?: break
             q = q.copy(song = q.song.take(at) + SongPart(scene, 1, bars = wanted[mine].second) + q.song.drop(at))
         }
         return q
@@ -2278,8 +2620,17 @@ object TutoChecks {
         return p.copy(song = song).takeIf { it.song != p.song }
     }
 
-    /** The notes [step] asks for on its track, shown in dotted outline: (track, notes); null when none. */
-    fun ghostNotes(step: TutoStep, p: Project, target: TutoTarget): Pair<Int, List<Note>>? = TutoKind.of(step.check).ghosts(step, p, target)
+    /**
+     * The notes [step] asks for on its track, shown in dotted outline: (track, notes); null when none.
+     * L29-TUTO-3, TUTOB-25: once the step is done, only the notes already written stay dotted, none left to write (the
+     * Drop 2 made « d'un seul geste » still counted 3 notes to write under « Réussi »).
+     */
+    fun ghostNotes(step: TutoStep, p: Project, target: TutoTarget): Pair<Int, List<Note>>? {
+        val g = TutoKind.of(step.check).ghosts(step, p, target) ?: return null
+        if (!done(step, p, target)) return g
+        val have = sceneNotes(p, p.scene, g.first).map { it.pitch to it.start }.toSet()
+        return g.first to g.second.filter { (it.pitch to it.start) in have }
+    }
 
     /**
      * « Montre-moi »: the step's target put in step by step ([TutoDemo.frames], from what the user
@@ -2398,9 +2749,39 @@ object TutoRollHint {
             .minByOrNull { if (y(it, v) < v.top) v.top - y(it, v) else y(it, v) + v.rowPx - v.bottom }
     }
 
+    /**
+     * Lot L01, TUTOB-24 (tour 9, t9-20: « 3 notes in bars 1 and 2 », the third out on the right with no sign; the line
+     * counts every note left, tour 9 T5): the dotted note left out of the time in sight while [next] is whole in sight
+     * and none of its time is out of the rows ([aside]): the nearest later one, else the nearest earlier one; null: none.
+     * Only pointed to: a touch keeps lighting the notes in sight, and goes to it once they are laid (no back and forth).
+     */
+    fun beyond(left: List<Note>, v: TutoRollView, barSteps: Int = 0): Note? {
+        if (v.right <= v.left) return null
+        val n = next(left, v, barSteps) ?: return null
+        val rows = v.rowPx > 0f && v.bottom - v.top >= v.rowPx - 1f
+        if (!inTime(n, v) || (rows && !inRows(n, v)) || aside(left, v, barSteps) != null) return null
+        val out = left.filter { !inTime(it, v) }
+        return out.filter { x(it, v) >= v.left }.minByOrNull { x(it, v) } ?: out.maxByOrNull { x(it, v) }
+    }
+
+    /** Where [beyond] is along the time: [TutoWay.Later] or [TutoWay.Earlier]; null: no such note (said on the line only). */
+    fun further(left: List<Note>, v: TutoRollView, barSteps: Int = 0): TutoWay? =
+        beyond(left, v, barSteps)?.let { if (x(it, v) >= v.left) TutoWay.Later else TutoWay.Earlier }
+
     /** Where [aside] is from the rows in sight: [TutoWay.Higher] or [TutoWay.Lower]; null: no such note. */
     fun also(left: List<Note>, v: TutoRollView, barSteps: Int = 0): TutoWay? =
         aside(left, v, barSteps)?.let { if (y(it, v) < v.top) TutoWay.Higher else TutoWay.Lower }
+
+    /**
+     * How many dotted notes the line over the roll counts: those in sight ([inTime], and [inRows] once the rows are
+     * measured) while some are, even with one more out of the rows ([also], its arrow says so: tour 8, T0b, seat b in
+     * ja read « あと 8 個 » over 7); all of them when none is in sight ([way] says where they are).
+     */
+    fun counted(left: List<Note>, v: TutoRollView, barSteps: Int = 0): Int {
+        if (left.isEmpty()) return 0
+        if (way(left, v, barSteps) != null) return left.size
+        return left.count { inTime(it, v) && (v.rowPx <= 0f || inRows(it, v)) }.coerceAtLeast(1)
+    }
 
     /** The way to [next] (null: a dotted note is whole in sight, or nothing is measured: « à toucher »). */
     fun way(left: List<Note>, v: TutoRollView, barSteps: Int = 0): TutoWay? {
@@ -2457,6 +2838,30 @@ object TutoRollHint {
         if (inRows(hidden, v.copy(top = v.top + move.second, bottom = v.bottom + move.second))) return move
         val to = if (y(hidden, v) < v.top) y(hidden, v) - v.top else y(hidden, v) + v.rowPx - v.bottom
         return 0f to to + whole(left, v.copy(top = v.top + to, bottom = v.bottom + to), hidden)
+    }
+
+    /**
+     * Tour 8, T0a (house bass: its high and low « La » 13 rows apart, more than the rows above the tutorial's panel;
+     * each touch went to the hidden one, low, high, low… without a note laid): the row height (pixels) at which the
+     * dotted notes of the time in sight all fit the rows in sight, a row to spare, when a touch would go to one out of
+     * the rows ([aside]) that cannot come in with the others. The roll folds its rows to it, then [framed]. Null: no
+     * note out of the rows, they already fit (then [brought] frames them), or rows under [minRow] would be needed.
+     */
+    fun folded(left: List<Note>, v: TutoRollView, barSteps: Int, minRow: Float): Float? {
+        aside(left, v, barSteps) ?: return null
+        val all = pool(left, barSteps).filter { inTime(it, v) }
+        val rows = all.maxOf { it.pitch } - all.minOf { it.pitch } + 1
+        val sight = v.bottom - v.top
+        if (rows * v.rowPx <= sight + 1f) return null
+        return kotlin.math.floor(sight / (rows + 1)).takeIf { it >= minRow && it < v.rowPx }
+    }
+
+    /** How far to move the rows (pixels) so that the dotted notes of the time in sight are in the middle of the rows in sight, none cut. */
+    fun framed(left: List<Note>, v: TutoRollView, barSteps: Int): Float {
+        val all = pool(left, barSteps).filter { inTime(it, v) }
+        if (all.isEmpty() || v.rowPx <= 0f) return 0f
+        val dy = (all.minOf { y(it, v) } + all.maxOf { y(it, v) } + v.rowPx) / 2 - (v.top + v.bottom) / 2
+        return dy + whole(left, v.copy(top = v.top + dy, bottom = v.bottom + dy))
     }
 
     /**

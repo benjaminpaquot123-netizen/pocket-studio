@@ -275,33 +275,43 @@ void Ott::process(float* l, float* r, int n) {
 
 // --- Frequency shifter -----------------------------------------------------------------------
 
-void FreqShifter::Hilbert::init() {
+void FreqShifter::Hilbert4::init() {
     // Olli Niemitalo's 90-degree phase difference network (about 15 Hz..20 kHz at 48 kHz).
     static constexpr float kA[4] = {0.6923878f, 0.9360654322959f, 0.9882295226860f, 0.9987488452737f};
     static constexpr float kB[4] = {0.4021921162426f, 0.8561710882420f, 0.9722909545651f, 0.9952884791278f};
+    const Lanes4 zero = {0.0f, 0.0f, 0.0f, 0.0f};
     for (size_t k = 0; k < 4; ++k) {
-        a[k] = Allpass2{};
-        b[k] = Allpass2{};
-        a[k].a2 = kA[k] * kA[k];
-        b[k].a2 = kB[k] * kB[k];
+        const float a = kA[k] * kA[k], b = kB[k] * kB[k];
+        a2[k] = Lanes4{a, b, a, b};
+        x1[k] = x2[k] = y1[k] = y2[k] = zero;
     }
-    aDelay = 0.0f;
+    aDelayL = aDelayR = 0.0f;
 }
 
-void FreqShifter::Hilbert::run(float x, float& re, float& im) {
-    float ya = x, yb = x;
+void FreqShifter::Hilbert4::run(float xl, float xr, float& reL, float& imL, float& reR, float& imR) {
+    Lanes4 x = {xl, xl, xr, xr};
+    // a2 * (x + y2) - x2, written so that only one multiply-add waits for x: the chain of eight
+    // stages per sample is the shifter's critical path.
+    Lanes4 t[4];
+    for (size_t k = 0; k < 4; ++k) t[k] = a2[k] * y2[k] - x2[k];
     for (size_t k = 0; k < 4; ++k) {
-        ya = a[k].run(ya);
-        yb = b[k].run(yb);
+        const Lanes4 y = a2[k] * x + t[k];
+        x2[k] = x1[k];
+        x1[k] = x;
+        y2[k] = y1[k];
+        y1[k] = y;
+        x = y;
     }
-    re = aDelay;  // the first path, one sample later: then the two are 90 degrees apart
-    aDelay = ya;
-    im = yb;
+    reL = aDelayL;  // the first path, one sample later: then the two are 90 degrees apart
+    aDelayL = x[0];
+    imL = x[1];
+    reR = aDelayR;
+    aDelayR = x[2];
+    imR = x[3];
 }
 
 void FreqShifter::reset() {
-    hL_.init();
-    hR_.init();
+    h_.init();
     phase_ = 0.0;
     fbL_ = fbR_ = 0.0f;
 }
@@ -316,23 +326,39 @@ float FreqShifter::shiftHz(float v) {
 void FreqShifter::process(float* l, float* r, int n) {
     const double inc = shiftHz(p_[0]) / rate_;
     const float feedback = 0.8f * p_[1], mix = p_[2];
+    // MOTEUR-V21 E2: cos and sin once per block (from the exact phase), then a rotation in double
+    // per sample; cos and sin on every sample were most of the shifter's cost. The phase still
+    // advances sample by sample, so the next block starts where the old oscillator would be.
+    // The state lives in locals for the block: stores to l and r could alias the members, which
+    // forced a reload of the whole filter state on every sample.
+    double phase = phase_;
+    double oc = std::cos(kTwoPi * phase), os = std::sin(kTwoPi * phase);
+    const double rc = std::cos(kTwoPi * inc), rs = std::sin(kTwoPi * inc);
+    Hilbert4 h = h_;
+    float fbL = fbL_, fbR = fbR_;
     for (int i = 0; i < n; ++i) {
-        const float c = static_cast<float>(std::cos(kTwoPi * phase_));
-        const float s = static_cast<float>(std::sin(kTwoPi * phase_));
+        const float c = static_cast<float>(oc);
+        const float s = static_cast<float>(os);
+        const double nc = oc * rc - os * rs;
+        os = os * rc + oc * rs;
+        oc = nc;
         const float xl = finiteOr0(l[i]), xr = finiteOr0(r[i]);
-        float re, im;
-        hL_.run(xl + feedback * fbL_, re, im);
-        const float yl = re * c + im * s;
-        hR_.run(xr + feedback * fbR_, re, im);
-        const float yr = re * c + im * s;
-        fbL_ = yl;
-        fbR_ = yr;
+        float reL, imL, reR, imR;
+        h.run(xl + feedback * fbL, xr + feedback * fbR, reL, imL, reR, imR);
+        const float yl = reL * c + imL * s;
+        const float yr = reR * c + imR * s;
+        fbL = yl;
+        fbR = yr;
         l[i] = xl + mix * (yl - xl);
         r[i] = xr + mix * (yr - xr);
-        phase_ += inc;
-        if (phase_ >= 1.0) phase_ -= 1.0;
-        if (phase_ < 0.0) phase_ += 1.0;
+        phase += inc;
+        if (phase >= 1.0) phase -= 1.0;
+        if (phase < 0.0) phase += 1.0;
     }
+    h_ = h;
+    fbL_ = fbL;
+    fbR_ = fbR;
+    phase_ = phase;
 }
 
 // --- Insert echo -----------------------------------------------------------------------------

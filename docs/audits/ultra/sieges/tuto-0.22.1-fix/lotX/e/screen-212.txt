@@ -1,0 +1,29 @@
+Écran 212 (616x1371)
+texte « Colpo 12 » @ 261,126
+icône ✕ @ 540,126
+texte « Velocity » @ 74,191
+bouton « Forte » [sélectionné] @ 78,257
+bouton « Medio » @ 212,257
+bouton « Morbido » @ 366,257
+texte « Spostamento del colpo 12 » @ 255,322
+texte « +0 ms » @ 534,323
+curseur [état « +0 ms », à 50 %, poignée @ 297,388] @ 297,388
+texte « Rullata » @ 65,453
+bouton « ×1 » [sélectionné] @ 58,519
+bouton « ×2 » @ 148,519
+bouton « ×3 » @ 240,519
+bouton « ×4 » @ 334,519
+bouton « ×6 » @ 427,519
+bouton « ×8 » @ 520,519
+texte « Terzina » @ 69,584
+bouton « 3 su 2 caselle » @ 135,650
+bouton « 6 sul tempo » @ 363,650
+bouton « ↗ In salita » [désactivé] @ 110,731
+bouton « Uguale » [désactivé, sélectionné] @ 281,731
+bouton « ↘ In discesa » [désactivé] @ 468,731
+texte « Tutto il battito a ×2 (raffica di 1/32) » @ 271,812
+texte « Probabilità di suonare » @ 166,877
+bouton « 100% » [sélectionné] @ 81,943
+bouton « 75% » @ 205,943
+bouton « 50% » @ 323,943
+bouton « 25% » @ 442,943

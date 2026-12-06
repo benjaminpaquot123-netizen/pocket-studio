@@ -1,5 +1,5 @@
-Tuto relu de fond en comble : « C'est pas faux. »
-- Les consignes du tuto sont plus courtes, dans tous les styles et toutes les langues.
-- Une consigne = un seul geste à faire, plus de phrases à tiroirs.
-- Le panneau du tuto replié ne coupe plus les mots ; « Lire la suite » montre le reste.
-- La carte du kit n'affiche plus de consigne tronquée.
+BenStudio Test v22 : le son et le robot remis d'aplomb. Léodagan : « Moi, j'étais sûr qu'ils reviendraient crevés ; ils sont vivants, un succès. Mieux, une surprise. »
+- Plus que les tests encore à faire ou pas encore verts, avec des titres clairs partout.
+- Boom bap, mélodie drum'n'bass, jungle et drop drum'n'bass retravaillés.
+- Le robot ouvre les effets par le bouton FX et écoute 2 minutes sans tourner en rond.
+- Moteur : décalage de fréquence réparé, moins de pics de charge.

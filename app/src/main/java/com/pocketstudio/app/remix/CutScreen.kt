@@ -41,6 +41,7 @@ import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.ViewDay
 import androidx.compose.material.icons.filled.ViewStream
 import com.pocketstudio.ui.ScaledDropdownMenu
+import com.pocketstudio.ui.fadingVerticalEdges
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
@@ -76,6 +77,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.pocketstudio.model.AutoCut
 import com.pocketstudio.model.CutMagnet
+import com.pocketstudio.model.i18n.I18n
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.i18n.trCount
 import com.pocketstudio.separation.Demucs
@@ -233,8 +235,17 @@ fun CutScreen(
                   // Tour 7, lot 2 D3 (2c #16): a message (« Listo… ») grows the send bar at the scroll's end; the column
                   // follows it down, so the message and the four buttons stay in view instead of going under the bar.
                   val said = busy ?: note ?: message
+                  // Tour 8, R (decoupe2): a message left from before (it lives until « OK ») does not move the column on
+                  // arrival, so the instruction stays on top; only a message that comes while the screen is open does.
+                  // Tour 9, L10 F139: that old message is never followed later either (a work that came and went, leaving it
+                  // under): only a message other than the one found on arrival brings the column down.
+                  val arrived = androidx.compose.runtime.remember { booleanArrayOf(false) }
+                  val old = androidx.compose.runtime.remember { arrayOf(message) }
+                  if (message != old[0]) old[0] = null
                   if (scrollsAll) androidx.compose.runtime.LaunchedEffect(said) {
-                      if (said != null) {
+                      val first = !arrived[0]
+                      arrived[0] = true
+                      if (said != null && !first && said != old[0]) {
                           androidx.compose.runtime.withFrameNanos { }
                           scroll.animateScrollTo(scroll.maxValue)
                       }
@@ -406,7 +417,8 @@ private fun shownPart(model: CutModel, view: StemBoardView): String {
     val bar = model.beat * 4
     val first = (Math.floorDiv(from - model.firstBeat, bar.toLong().coerceAtLeast(1)) + 1).coerceAtLeast(1)
     val last = (Math.floorDiv(to - 1 - model.firstBeat, bar.toLong().coerceAtLeast(1)) + 1).coerceAtLeast(first)
-    return tr("Mes. %1\$d à %2\$d", first.toInt(), last.toInt())
+    // Tour 10, mo26: the Mode simple says « Mesures » in full, no « Mes. ».
+    return if (I18n.everyday) tr("Mesures %1\$d à %2\$d", first.toInt(), last.toInt()) else tr("Mes. %1\$d à %2\$d", first.toInt(), last.toInt())
 }
 
 private fun autoName(a: AutoCut): String = when (a) {
@@ -619,7 +631,11 @@ private fun PieceList(model: CutModel, actions: StemBoardActions, work: State<St
                 Text(if (chosen.size == pieces.size && pieces.isNotEmpty()) tr("Ne rien choisir") else tr("Tout choisir"), color = Neon.Cyan)
             }
         }
-        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        // Tour 10, mo28: tiles 4 to 6 went on under « Phrases / Au temps » with nothing saying so; the list fades out
+        // at its bottom edge while more pieces wait below (rule 17 of docs/DESIGN.md).
+        val list = rememberScrollState()
+        Box(Modifier.fillMaxWidth()) {
+        Column(Modifier.fillMaxWidth().fadingVerticalEdges(list).verticalScroll(list), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             pieces.indices.chunked(3).forEach { row ->
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     row.forEach { i ->
@@ -633,6 +649,9 @@ private fun PieceList(model: CutModel, actions: StemBoardActions, work: State<St
                 }
             }
             Spacer(Modifier.height(4.dp))
+        }
+            // The fade's band, for the tests and the screen scans: what lies under it is meant to be faded.
+            if (list.canScrollForward) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(com.pocketstudio.ui.SCROLL_FADE).testTag("cut_pieces_more"))
         }
     }
 }
@@ -681,7 +700,7 @@ private fun SendBar(model: CutModel, actions: StemBoardActions, work: State<Stem
         if (said != null) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(said, style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary, modifier = Modifier.weight(1f).testTag("cut_message"))
-                if (busy == null) TextButton(onClick = { dismissNote(); actions.dismissMessage() }, modifier = Modifier.testTag("cut_message_ok")) { Text("OK") }
+                if (busy == null) TextButton(onClick = { dismissNote(); actions.dismissMessage() }, modifier = Modifier.testTag("cut_message_ok")) { Text(tr("OK")) }
             }
         }
         if (model.single && hint) SpanHint()

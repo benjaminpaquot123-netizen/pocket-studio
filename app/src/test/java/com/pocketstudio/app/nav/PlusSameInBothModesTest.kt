@@ -1,5 +1,6 @@
 package com.pocketstudio.app.nav
 
+import com.pocketstudio.app.oneMore
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.isDisplayed
@@ -49,7 +50,7 @@ class PlusSameInBothModesTest {
     @Test
     fun theSimpleMoreOpensThePlusPageWithTheRecette() {
         h.start(simple = true)
-        tap("top_more")
+        tap(compose.oneMore())
         assertTrue("⋮ opens the Plus page in the Mode simple", exists("plus"))
         assertFalse("no menu of bare lines any more", exists("top_more_menu"))
         // What the old menu held, as cards (« Mon premier morceau » and « Les mots » are in Aide).

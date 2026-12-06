@@ -32,7 +32,7 @@
         },
         {
           "id": "tempo",
-          "text": "À toi : règle le tempo (la vitesse du morceau) sur 120 BPM. « Je le fais » ouvre la fiche Tempo.",
+          "text": "À toi : règle le tempo (la vitesse du morceau) sur 120 BPM. « Y aller » ouvre la fiche Tempo.",
           "textPro": "À toi : règle le tempo sur 120 BPM, le bas de la fourchette house (116 à 126) : c'est le côté « deep ».",
           "check": "tempo",
           "spot": "tempo",
@@ -41,8 +41,8 @@
         },
         {
           "id": "key",
-          "text": "À toi : mets le morceau en Fa, gamme « Dorienne » (un mineur doux, un peu jazz). « Je le fais » ouvre la fiche Tonalité.",
-          "textPro": "À toi : règle la tonalité sur Fa dorien : Fm9 et B♭9, les deux accords que Kerri Chandler fait tourner toute une nuit. « Je le fais » ouvre la fiche Tonalité.",
+          "text": "À toi : mets le morceau en Fa, gamme « Dorienne » (un mineur doux, un peu jazz). « Y aller » ouvre la fiche Tonalité.",
+          "textPro": "À toi : règle la tonalité sur Fa dorien : Fm9 et B♭9, les deux accords que Kerri Chandler fait tourner toute une nuit. « Y aller » ouvre la fiche Tonalité.",
           "why": "Toutes les notes que tu poseras ensuite suivront cette gamme : rien ne sonnera faux.",
           "check": "key",
           "spot": "tuto.key",
@@ -75,7 +75,7 @@
         {
           "id": "clap_do",
           "text": "À toi : sur le pad « Clap », touche les 2 cases en pointillé, sur 2 et 4.",
-          "textPro": "À toi : le clap sur 2 et 4, en « Moyen » : en deep, il ne claque pas.",
+          "textPro": "À toi : le clap sur 2 et 4, en « Moyen » (appui long) : en deep, il ne claque pas.",
           "check": "lane:clap",
           "spot": "rhythm.pattern",
           "target": "clap",
@@ -83,8 +83,8 @@
         },
         {
           "id": "hat_do",
-          "text": "À toi : pad « Charley », touche les cases en pointillé : fort entre les temps, doux autour.",
-          "textPro": "À toi : les charleys, le contretemps fort et les fantômes doux autour.",
+          "text": "À toi : pad « Charley », touche les cases en pointillé.",
+          "textPro": "À toi : les charleys sur les cases en pointillé ; fort ou doux, ce sera juste après.",
           "check": "lane:hat",
           "spot": "rhythm.pattern",
           "target": "hat",
@@ -93,7 +93,7 @@
         {
           "id": "hat_vel",
           "levels": "p",
-          "text": "À toi : sur le pad « Charley », les coups des temps (cases 1, 2, 3, 4) doivent rester en « Doux », ceux entre les temps en « Fort » : appui long sur un coup, puis « Doux » ou « Fort ». « Copier sur les mesures suivantes » quand la 1re mesure est prête.",
+          "text": "À toi : sur le pad « Charley », les coups des temps (cases 1, 5, 9, 13) doivent rester en « Doux », ceux entre les temps en « Fort » : appui long sur un coup, puis « Doux » ou « Fort ». « Copier sur les mesures suivantes » quand la 1re mesure est prête.",
           "why": "Le swing vient autant des forces que du décalage : des fantômes doux autour d'un contretemps fort.",
           "check": "velocity:hat",
           "spot": "rhythm.pattern",
@@ -111,7 +111,7 @@
         },
         {
           "id": "tom_do",
-          "text": "À toi : sur le pad « Tom médium », touche les 3 cases en pointillé, entre les kicks.",
+          "text": "À toi : sur le pad « Tom médium », touche les 3 cases en pointillé, autour des kicks.",
           "textPro": "À toi : le tom 909 sur les cases 3, 9 et 11 : le motif « rolling » de la deep house.",
           "check": "lane:tom",
           "spot": "rhythm.pattern",
@@ -393,7 +393,7 @@
       "steps": [
         {
           "id": "toms",
-          "text": "À toi : fin de la Montée, pad « Tom médium » : touche les 4 cases de l'avant-dernier temps.",
+          "text": "À toi : fin de la Montée, pad « Tom médium » : touche les 2 cases encore vides de l'avant-dernier temps.",
           "textPro": "À toi : un fill de toms 909 sur l'avant-dernier temps de la Montée, juste avant le temps de silence.",
           "check": "fill",
           "spot": "rhythm.pattern",

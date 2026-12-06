@@ -147,9 +147,10 @@ class LiveRemixCells internal constructor(private val vm: RhythmViewModel) {
         }
     }
 
-    /** What a cell of stem [stem] is called (French, shown translated): « Voix », the song's name for the whole song. */
+    /** What a cell of stem [stem] is called (French, shown translated): « Voix », the song's name for the whole song
+     *  (Tour 10, mo8: an unnamed song is « Chanson » in the user's language). */
     private fun nameOf(stem: Int, p: Project): String =
-        if (stem == RemixCell.WHOLE) p.remix.name.ifBlank { "Chanson" } else StemRouting.stemFrench(stem)
+        if (stem == RemixCell.WHOLE) p.remix.name.ifBlank { tr("Chanson") } else StemRouting.stemFrench(stem)
 
     /**
      * [pcm] (a passage of the song cut at [bpm], the song's tempo; 0: not known) in brick [scene]'s

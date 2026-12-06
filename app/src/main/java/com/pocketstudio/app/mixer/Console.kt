@@ -1,27 +1,34 @@
 package com.pocketstudio.app.mixer
 
-import com.pocketstudio.ui.ScaledBottomSheet
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.Orientation
-import androidx.compose.foundation.gestures.draggable
-import androidx.compose.foundation.gestures.rememberDraggableState
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.awaitVerticalTouchSlopOrCancellation
+import androidx.compose.foundation.gestures.verticalDrag
+import androidx.compose.foundation.gestures.scrollable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.ShowChart
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.GraphicEq
@@ -39,7 +46,6 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -50,6 +56,9 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.contentDescription
@@ -65,19 +74,27 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.pocketstudio.app.help.Glossary
 import com.pocketstudio.app.learn.spot
+import com.pocketstudio.app.ui.showcasePanel
 import com.pocketstudio.model.Channel
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.ui.HelpDot
 import com.pocketstudio.ui.MonoStyle
 import com.pocketstudio.ui.Neon
-import com.pocketstudio.app.ui.showcasePanel
 import com.pocketstudio.ui.ProSlider
-import com.pocketstudio.ui.fadingHorizontalScroll
+import com.pocketstudio.ui.ScaledBottomSheet
+import com.pocketstudio.ui.fadingEdges
 import com.pocketstudio.ui.pillColors
 import kotlin.math.roundToInt
+import kotlinx.coroutines.launch
 
 /** The width of one strip of the console: a dozen of them side by side on a tablet, four or five on a phone. */
 internal val CONSOLE_STRIP_W = 76.dp
+
+/** Tour 10, T8: the widest a strip grows to fill a tablet's card (few tracks: no strip as wide as a phone). */
+internal val CONSOLE_STRIP_MAX_W = 160.dp
+
+/** Tour 10, T8: from this width (a tablet), the strips share the card's width. */
+internal val CONSOLE_WIDE_FROM = 600.dp
 
 /** The fader's own travel, at least (it grows with a big text size, never shrinks under a finger's reach). */
 internal val CONSOLE_FADER_H = 176.dp
@@ -102,33 +119,69 @@ internal fun Console(
     faderHeight: Dp = CONSOLE_FADER_H,
     /** « Glisse un fader… » under the title (left out when the faders were lowered to fit). */
     hint: Boolean = faderHeight >= CONSOLE_FADER_H,
+    /** The pads' names as the project has them (by lane); the built-in kit's names by default. */
+    padNames: (Int) -> String = { com.pocketstudio.app.rhythm.DrumKitInfo.names.getOrElse(it) { "" } },
 ) {
     var sheetFor by rememberSaveable { mutableStateOf<Int?>(null) }
+    var padsOpen by rememberSaveable { mutableStateOf(false) }
     Column(
         Modifier.fillMaxWidth().showcasePanel(RoundedCornerShape(16.dp))
             .padding(vertical = 8.dp).testTag("console"),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         Row(Modifier.padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(tr("Volumes"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = Neon.Cyan, modifier = Modifier.weight(1f))
+            // Tour 9: the card's title in the same colour as « Courbes et effets » below (readable under the help labels' veil).
+            Text(tr("Volumes"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
             HelpDot(Glossary.MUTE_SOLO)
+            // Tour 9 (D12): the pads' own effects and sends, one touch away from the Mix.
+            // As the HelpDot beside it: drawn no taller than the title (a 48 dp row pushed the first fader out of its pane
+            // lying down at 130 %), touched over 48 dp (Compose widens a small target's touch).
+            Row(
+                Modifier.weight(1f).wrapContentWidth(Alignment.End).clip(RoundedCornerShape(8.dp))
+                    .clickable(role = androidx.compose.ui.semantics.Role.Button) { padsOpen = true }
+                    .padding(horizontal = 8.dp, vertical = 4.dp).testTag("console_pads"),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(Icons.Filled.AutoAwesome, contentDescription = null, tint = Neon.Cyan, modifier = Modifier.size(18.dp))
+                // One line, smaller before it wraps.
+                com.pocketstudio.ui.FitText(
+                    " " + tr("  Effets du pad").trim(), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface, textAlign = TextAlign.End, min = 10.sp,
+                )
+            }
         }
         if (hint) Text(
             tr("Glisse un fader pour le volume ; touche le nom d'une piste pour ses effets et ses courbes."),
             style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.padding(horizontal = 12.dp),
         )
-        Row(
-            Modifier.fillMaxWidth().fadingHorizontalScroll().padding(horizontal = 6.dp),
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
-            strips.forEachIndexed { i, st ->
-                ConsoleStrip(
-                    st, channels.getOrElse(st.ch) { Channel() }, { meters().getOrElse(st.ch) { 0f } }, actions, moves[st.ch] ?: 0,
-                    open = { sheetFor = st.ch }, first = i == 0, faderHeight = faderHeight,
-                )
+        val scroll = rememberScrollState()
+        // The tab sits beside the strips, never over them: it covers no control and the row's own end stays faded.
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            // Tour 10, T8: on a tablet the strips share the card's width (wider, up to CONSOLE_STRIP_MAX_W) rather than
+            // huddling on its left; when they do not fit, they keep their own width and the row scrolls.
+            androidx.compose.foundation.layout.BoxWithConstraints(Modifier.weight(1f)) {
+                val room = maxWidth - 12.dp - 4.dp * (strips.size - 1).coerceAtLeast(0)
+                // Tablets only (phones keep their strips as they were); whole dp, 1 dp short, so the row never ends a
+                // pixel wider than the box after rounding (a scroll that would show the tab, narrow the box, hide it…).
+                val stripW = if (strips.isEmpty() || maxWidth < CONSOLE_WIDE_FROM) CONSOLE_STRIP_W
+                else (kotlin.math.floor((room / strips.size).value) - 1f).dp.coerceIn(CONSOLE_STRIP_W, CONSOLE_STRIP_MAX_W)
+                Row(
+                    Modifier.fadingEdges(scroll).horizontalScroll(scroll).padding(horizontal = 6.dp).widthIn(min = maxWidth - 12.dp),
+                    // Room left once they are at their widest: spread around them, as the desk's own channels.
+                    horizontalArrangement = if (maxWidth >= CONSOLE_WIDE_FROM && (stripW + 4.dp) * strips.size <= maxWidth - 8.dp) Arrangement.SpaceAround else Arrangement.spacedBy(4.dp),
+                ) {
+                    strips.forEachIndexed { i, st ->
+                        ConsoleStrip(
+                            st, channels.getOrElse(st.ch) { Channel() }, { meters().getOrElse(st.ch) { 0f } }, actions, moves[st.ch] ?: 0,
+                            open = { sheetFor = st.ch }, first = i == 0, faderHeight = faderHeight, width = stripW,
+                        )
+                    }
+                }
             }
+            MoreTracksTab(scroll, "console_more_right")
         }
     }
+    if (padsOpen) PadSheet(channels, actions, padNames) { padsOpen = false }
     sheetFor?.let { ch ->
         val st = strips.firstOrNull { it.ch == ch }
         val c = channels.getOrNull(ch)
@@ -138,6 +191,7 @@ internal fun Console(
             StripSheet(
                 st, c, actions, moves[ch] ?: 0, close = { sheetFor = null },
                 openMoves = { sheetFor = null; openMoves(ch) }, openCurves = { sheetFor = null; openCurves(ch) },
+                openPads = { sheetFor = null; padsOpen = true },
             )
         }
     }
@@ -145,48 +199,68 @@ internal fun Console(
 
 /** One strip: colour, name (a touch: its sheet), M S, the fader and its meter, the dB, its effects. */
 @Composable
-private fun ConsoleStrip(info: StripInfo, c: Channel, meter: () -> Float, actions: MixerActions, moves: Int, open: () -> Unit, first: Boolean, faderHeight: Dp) {
+private fun ConsoleStrip(info: StripInfo, c: Channel, meter: () -> Float, actions: MixerActions, moves: Int, open: () -> Unit, first: Boolean, faderHeight: Dp, width: Dp = CONSOLE_STRIP_W) {
     val probe = LocalFitProbe.current
     SideEffect { if (!probe) stripCompositions++ }
     val name = com.pocketstudio.model.DefaultNames.shown(info.name)
     val index = info.ch
     val tint = info.color ?: Neon.Cyan
     Column(
-        Modifier.width(CONSOLE_STRIP_W).consoleStrip(RoundedCornerShape(12.dp), 0.35f)
+        Modifier.width(width).consoleStrip(RoundedCornerShape(12.dp), 0.35f)
             // The tutorial rings (and brings into view) the whole strip it names, its name with its fader.
             .spot("console_strip_$index")
             .padding(horizontal = 4.dp, vertical = 6.dp).testTag("strip_$index"),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        Box(Modifier.fillMaxWidth().height(4.dp).background(tint, RoundedCornerShape(2.dp)))
-        // The name opens the strip's sheet (effects, pan, curves): a 48 dp touch, two lines at most.
-        Box(
-            Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(8.dp))
+        // The name opens the strip's sheet (effects, pan, curves): a 48 dp touch, two lines at most. L02 (CMA-50): its
+        // colour bar above it is part of the same head, and opens it too (a finger aimed at the strip's top).
+        Column(
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp))
                 .clickable(role = androidx.compose.ui.semantics.Role.Button, onClickLabel = tr("Effets et courbes de %s", name), onClick = open)
                 .then(if (first) Modifier.spot("console_name", tr("Effets, courbes")) else Modifier)
                 .testTag("strip_more_$index"),
-            contentAlignment = Alignment.Center,
+            verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            Text(
-                name, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center,
-                maxLines = 2, overflow = TextOverflow.Ellipsis, lineHeight = 14.sp,
-            )
+            Box(Modifier.fillMaxWidth().height(4.dp).background(tint, RoundedCornerShape(2.dp)))
+            Box(Modifier.fillMaxWidth().heightIn(min = 48.dp), contentAlignment = Alignment.Center) {
+                // Tour 9 (F023, « Drum / s »): smaller before a word is cut in two, as the Mode simple's heads.
+                com.pocketstudio.ui.FitText(
+                    name, style = MaterialTheme.typography.labelMedium.copy(lineHeight = 14.sp), fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.Center, maxLines = 2, min = 7.sp,
+                )
+            }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             com.pocketstudio.app.ui.MuteToggle(c.mute, name, "mute_$index", color = Neon.Red, size = androidx.compose.ui.unit.DpSize(32.dp, 40.dp)) { actions.toggleMute(index) }
             com.pocketstudio.app.ui.SoloToggle(c.solo, name, "solo_$index", size = androidx.compose.ui.unit.DpSize(32.dp, 40.dp)) { actions.toggleSolo(index) }
         }
+        // L02 (CMA-69): a muted strip plays nothing, its meter stays at zero (the engine still reads the level before the mute).
+        val muted: () -> Float = if (c.mute) ({ 0f }) else meter
         VerticalFader(
-            c.volume, { actions.setVolume(index, it) }, meter, tr("Volume de %s", name), "volume_$index", height = faderHeight,
+            c.volume, { actions.setVolume(index, it) }, muted, tr("Volume de %s", name), "volume_$index", height = faderHeight,
             modifier = if (first) Modifier.spot("console_fader", tr("Glisse : volume")) else Modifier,
         )
         Text(faderDb(c.volume).replace(" dB", ""), style = MonoStyle.copy(fontSize = 12.sp), color = Neon.Cyan, maxLines = 1)
-        val active = c.inserts.count { it.effect != com.pocketstudio.model.EffectType.NONE }
+        // L02 (DIALOG-87): an ambience made of quick controls only (« Sous l'eau ») counts too, one per control moved.
+        val active = c.inserts.count { it.effect != com.pocketstudio.model.EffectType.NONE } +
+            com.pocketstudio.model.Macros.sanitized(c.macros).withIndex().count { (i, v) -> kotlin.math.abs(v - com.pocketstudio.model.Macros.DEFAULTS[i]) > 0.01f }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
             if (active > 0) {
-                Icon(Icons.Filled.AutoAwesome, contentDescription = tr("Effets · %d", active), tint = Neon.Magenta, modifier = Modifier.size(14.dp))
-                Text("$active", style = MaterialTheme.typography.labelSmall, color = Neon.Magenta)
+                // S-g11 (seat Ac): the effects badge opens the strip's effects, as its name does. Seen at least
+                // 24 x 24 dp (ScreenScanTest census, TARGET); its own words (« Effets · 3 », « Effets et courbes de
+                // Basse ») say what it does, as ShareSheet's « La suite »: no « ? » to add (census, HELP).
+                Row(
+                    Modifier.defaultMinSize(minWidth = 24.dp, minHeight = 24.dp).clip(RoundedCornerShape(6.dp))
+                        .clickable(role = androidx.compose.ui.semantics.Role.Button, onClickLabel = tr("Effets et courbes de %s", name), onClick = open)
+                        .padding(horizontal = 2.dp).testTag("strip_fx_$index")
+                        .semantics { set(com.pocketstudio.ui.HelpAbout, listOf("strip_fx_$index")) },
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.Center,
+                ) {
+                    Icon(Icons.Filled.AutoAwesome, contentDescription = tr("Effets · %d", active), tint = Neon.Magenta, modifier = Modifier.size(14.dp))
+                    Text("$active", style = MaterialTheme.typography.labelSmall, color = Neon.Magenta)
+                }
             }
             if (moves > 0) {
                 Icon(Icons.AutoMirrored.Filled.ShowChart, contentDescription = tr("Ce qui bouge sur cette piste"), tint = Neon.Amber, modifier = Modifier.size(14.dp))
@@ -210,13 +284,6 @@ internal fun VerticalFader(
     // The travel's height in pixels (known once drawn) and the value under the finger while it slides
     // (kept apart from the value given back: a slide moves it by as much as the finger goes).
     val travel = remember { floatArrayOf(1f) }
-    val held = remember { floatArrayOf(Float.NaN) }
-    val state = rememberDraggableState { dy ->
-        val from = if (held[0].isNaN()) latest else held[0]
-        val now = (from - dy / travel[0]).coerceIn(0f, 1f)
-        held[0] = now
-        change(now)
-    }
     val off = Neon.SurfaceHigh
     val accent = Neon.Cyan
     val bar = com.pocketstudio.ui.rememberLevelBar(dissolve = 22.dp)
@@ -225,7 +292,12 @@ internal fun VerticalFader(
     val cap = Neon.TextPrimary
     Canvas(
         modifier.width(56.dp).height(height)
-            .draggable(state, Orientation.Vertical, onDragStarted = { held[0] = latest }, onDragStopped = { held[0] = Float.NaN })
+            .onSizeChanged { travel[0] = it.height.toFloat().coerceAtLeast(1f) }
+            .capDrag(
+                { (1f - latest) * travel[0] }, { latest }, { from, dy -> change((from - dy / travel[0]).coerceIn(0f, 1f)) },
+                // S-G4: taken only across the cap's own width, never by the meter beside it.
+                capX = { width -> width * 0.42f },
+            )
             .semantics {
                 contentDescription = description
                 stateDescription = faderDb(value)
@@ -260,6 +332,44 @@ internal fun VerticalFader(
 
 private val CAP_MARK = Color.Black.copy(alpha = 0.6f)
 
+/** F024: a finger that lands this close to a fader's cap takes it; anywhere else on the fader it scrolls the page. */
+internal val FADER_GRAB = 32.dp
+
+/**
+ * S-G4 (seat Ad, font 130 %: a slide down the Mix that landed just beside the Basse cap took it to −∞ dB): how far
+ * above or below a cap's middle (14 dp high) a finger still takes it, and how far across from its middle (30 dp wide)
+ * when the fader says where the cap stands across.
+ */
+internal val CAP_GRAB_Y = 20.dp
+internal val CAP_GRAB_X = 21.dp
+
+/**
+ * A fader's slide (F024, option A): only a finger landing on the cap (within [CAP_GRAB_Y] of it, at [capY], in pixels
+ * from the top; and within [CAP_GRAB_X] of [capX] when given, from the fader's width) takes it; elsewhere nothing is
+ * consumed and the page scrolls. Once taken, [move] gets the value at the touch ([start]) and how far the finger went
+ * down since it touched: the cap follows the finger from the touch on (no dead zone, then no jump, S30).
+ * CMA-51: while the tutorial asks to lower a fader (a volumes step points at a strip), the whole fader takes the
+ * finger, so the step's slide works from anywhere on it; outside that step F024 holds.
+ */
+internal fun Modifier.capDrag(
+    capY: () -> Float, start: () -> Float, move: (from: Float, dy: Float) -> Unit, capX: ((width: Float) -> Float)? = null,
+): Modifier =
+    pointerInput(Unit) {
+        awaitEachGesture {
+            val down = awaitFirstDown()
+            val anywhere = com.pocketstudio.app.tuto.TutoHints.active && com.pocketstudio.app.tuto.TutoHints.strip != null
+            if (!anywhere && kotlin.math.abs(down.position.y - capY()) > CAP_GRAB_Y.toPx()) return@awaitEachGesture
+            if (!anywhere && capX != null && kotlin.math.abs(down.position.x - capX(size.width.toFloat())) > CAP_GRAB_X.toPx()) return@awaitEachGesture
+            val first = awaitVerticalTouchSlopOrCancellation(down.id) { c, _ -> c.consume() } ?: return@awaitEachGesture
+            val from = start()
+            move(from, first.position.y - down.position.y)
+            verticalDrag(first.id) { c ->
+                c.consume()
+                move(from, c.position.y - down.position.y)
+            }
+        }
+    }
+
 /**
  * A strip's sheet: its volume and pan, M and S, its effects (the same box as under each sound),
  * « Ce qui bouge sur cette piste » and its curves.
@@ -268,20 +378,29 @@ private val CAP_MARK = Color.Black.copy(alpha = 0.6f)
 @Composable
 private fun StripSheet(
     info: StripInfo, c: Channel, actions: MixerActions, moves: Int, close: () -> Unit, openMoves: () -> Unit, openCurves: () -> Unit,
+    openPads: () -> Unit = {},
 ) {
     val name = com.pocketstudio.model.DefaultNames.shown(info.name)
     val index = info.ch
     val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    ScaledBottomSheet(onDismissRequest = close, sheetState = state, containerColor = Neon.Surface, modifier = Modifier.testTag("strip_sheet")) {
-        Column(
-            Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+    // Tour 9 (F025): the track's name stays above what scrolls (it went out at the top, « XY… »), whole on two lines at most.
+    ScaledBottomSheet(
+        onDismissRequest = close, sheetState = state, containerColor = Neon.Surface, modifier = Modifier.testTag("strip_sheet"), scrolls = true,
+        header = {
+            Row(Modifier.padding(horizontal = 16.dp).padding(bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(width = 4.dp, height = 22.dp).background(info.color ?: Neon.Cyan, RoundedCornerShape(2.dp)))
-                Text(name, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 8.dp).weight(1f).testTag("strip_sheet_title"))
+                com.pocketstudio.ui.WholeWordsText(
+                    name, Modifier.padding(start = 8.dp).weight(1f).testTag("strip_sheet_title"), style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                )
                 TextButton(onClick = close, modifier = Modifier.testTag("strip_sheet_close")) { Text(tr("Fermer")) }
             }
+        },
+    ) {
+        Column(
+            Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(bottom = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilterChip(selected = c.mute, onClick = { actions.toggleMute(index) }, label = { Text(tr("Muet")) }, colors = pillColors(Neon.Red), modifier = Modifier.testTag("sheet_mute_$index"))
                 FilterChip(selected = c.solo, onClick = { actions.toggleSolo(index) }, label = { Text(tr("Solo")) }, colors = pillColors(), modifier = Modifier.testTag("sheet_solo_$index"))
@@ -305,25 +424,101 @@ private fun StripSheet(
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(onClick = openMoves, modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("strip_moves_$index")) {
                     Icon(Icons.Filled.GraphicEq, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Text(" " + if (moves > 0) tr("Ce qui bouge (%d)", moves) else tr("Ce qui joue"), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    // L02 (CMA-64): whole at 200 %, on as many lines as it takes (never « Ce qui bouge… »).
+                    Text(" " + if (moves > 0) tr("Ce qui bouge (%d)", moves) else tr("Ce qui joue"), textAlign = TextAlign.Center)
                 }
                 OutlinedButton(onClick = openCurves, modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("strip_curves_$index")) {
                     Icon(Icons.AutoMirrored.Filled.ShowChart, contentDescription = null, modifier = Modifier.size(18.dp))
                     Text(" " + tr("Courbes"), maxLines = 1)
                 }
             }
+            // L02 (CMA-72): the drums' sheet leads to each pad's own strip (« Caisse », « Clap ») and its reverb send.
+            if (index == 0) {
+                OutlinedButton(onClick = openPads, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("strip_pads_$index")) {
+                    Icon(Icons.Filled.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Text(" " + tr("  Effets du pad").trim(), maxLines = 2)
+                }
+            }
             Text(tr("Effets"), style = MaterialTheme.typography.titleSmall, modifier = Modifier.testTag("effects_$index"))
-            EffectsBox(index, c, actions)
+            androidx.compose.runtime.CompositionLocalProvider(LocalFxTrackName provides name) { EffectsBox(index, c, actions) }
+        }
+    }
+}
+
+/**
+ * Tour 9 (S34, seats 18 34: « Melodia » off-screen, nothing said): while more strips wait further on, an arrow
+ * stands on the row's far edge (as on the Live's columns), « Voir les autres pistes »; a touch brings the last
+ * ones in, and it goes.
+ */
+@Composable
+internal fun MoreTracksTab(scroll: androidx.compose.foundation.ScrollState, tag: String, modifier: Modifier = Modifier) {
+    if (!scroll.canScrollForward) return
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    // Report 0.22.1-7 (T11): a sideways slide started on the tab scrolls the strips, as one started on them does.
+    val reverse = androidx.compose.foundation.gestures.ScrollableDefaults.reverseDirection(
+        androidx.compose.ui.platform.LocalLayoutDirection.current, androidx.compose.foundation.gestures.Orientation.Horizontal, false,
+    )
+    Box(
+        modifier.size(32.dp, 56.dp).clip(RoundedCornerShape(topStart = 12.dp, bottomStart = 12.dp)).background(Neon.Cyan.copy(alpha = 0.9f))
+            .scrollable(scroll, androidx.compose.foundation.gestures.Orientation.Horizontal, reverseDirection = reverse)
+            .clickable(role = androidx.compose.ui.semantics.Role.Button) { scope.launch { scroll.animateScrollTo(scroll.maxValue) } }
+            .semantics { contentDescription = tr("Voir les autres pistes") }.testTag(tag),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = Neon.OnAccent, modifier = Modifier.size(24.dp))
+    }
+}
+
+/**
+ * Tour 9 (D12, seats 18 49 59: « Envoi réverbe » on the pad « Caisse », not found from the Mix): the pads'
+ * effects and sends, a pad picked by its name, without leaving the Mix.
+ */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class, androidx.compose.material3.ExperimentalMaterial3Api::class)
+@Composable
+private fun PadSheet(channels: List<Channel>, actions: MixerActions, padNames: (Int) -> String, close: () -> Unit) {
+    var lane by rememberSaveable { mutableStateOf(0) }
+    val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    // Tour 9 (F025, the same as a strip's sheet): the title stays above what scrolls.
+    ScaledBottomSheet(
+        onDismissRequest = close, sheetState = state, containerColor = Neon.Surface, modifier = Modifier.testTag("pad_sheet"), scrolls = true,
+        header = {
+            Row(Modifier.padding(horizontal = 16.dp).padding(bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                com.pocketstudio.ui.WholeWordsText(
+                    tr("  Effets du pad").trim(), Modifier.weight(1f).testTag("pad_sheet_head"), style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                )
+                TextButton(onClick = close, modifier = Modifier.testTag("pad_sheet_close")) { Text(tr("Fermer")) }
+            }
+        },
+    ) {
+        Column(
+            Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(bottom = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                for (l in 0 until com.pocketstudio.model.DrumPattern.PAD_COUNT) {
+                    FilterChip(
+                        selected = l == lane, onClick = { lane = l }, label = { Text(tr("Pad %1\$d · %2\$s", l + 1, padNames(l)), maxLines = 1) },
+                        colors = pillColors(), modifier = Modifier.testTag("pad_fx_$l"),
+                    )
+                }
+            }
+            val ch = com.pocketstudio.model.Mixer.padChannel(lane)
+            Text(tr("Effets · %s", tr("pad %1\$d (%2\$s)", lane + 1, padNames(lane))), style = MaterialTheme.typography.titleSmall, modifier = Modifier.testTag("pad_sheet_title"))
+            androidx.compose.runtime.key(lane) {
+                androidx.compose.runtime.CompositionLocalProvider(LocalFxTrackName provides padNames(lane)) { EffectsBox(ch, channels.getOrElse(ch) { Channel() }, actions) }
+            }
         }
     }
 }
 
 /** A strip's pan in words (« Gauche 30 », « Centre »): shown and said by TalkBack. */
 internal fun consolePanLabel(v: Float): String {
+    // L02 (DIALOG-88): « Gauche 30 % »: the scale said, as the macros' values.
     val pan = (v * 100).roundToInt()
     return when {
-        pan < -2 -> tr("Gauche %d", -pan)
-        pan > 2 -> tr("Droite %d", pan)
+        pan < -2 -> tr("Gauche %s", com.pocketstudio.model.i18n.percent(-pan))
+        pan > 2 -> tr("Droite %s", com.pocketstudio.model.i18n.percent(pan))
         else -> tr("Centre")
     }
 }

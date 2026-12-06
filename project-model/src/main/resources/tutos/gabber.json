@@ -29,8 +29,8 @@
         },
         {
           "id": "tempo",
-          "text": "À toi : règle le tempo (la vitesse du morceau) sur 175 BPM, 175 battements par minute. « Je le fais » ouvre la fiche Tempo.",
-          "textPro": "À toi : règle le tempo sur 175 BPM. « Je le fais » ouvre la fiche Tempo.",
+          "text": "À toi : règle le tempo (la vitesse du morceau) sur 175 BPM, 175 battements par minute. « Y aller » ouvre la fiche Tempo.",
+          "textPro": "À toi : règle le tempo sur 175 BPM. « Y aller » ouvre la fiche Tempo.",
           "check": "tempo",
           "spot": "tempo",
           "listen": "drums:kick",
@@ -38,8 +38,8 @@
         },
         {
           "id": "key",
-          "text": "À toi : choisis la couleur du morceau, sombre et agressive : Fa♯ mineur. « Je le fais » ouvre la fiche Tonalité, les bons boutons y sont entourés.",
-          "textPro": "À toi : règle la tonalité sur Fa♯ mineur. Ton kick est accordé sur Fa♯ : sa queue grave joue la basse. « Je le fais » ouvre la fiche Tonalité.",
+          "text": "À toi : choisis la couleur du morceau, sombre et agressive : Fa♯ mineur. « Y aller » ouvre la fiche Tonalité, les bons boutons y sont entourés.",
+          "textPro": "À toi : règle la tonalité sur Fa♯ mineur. Ton kick est accordé sur Fa♯ : sa queue grave joue la basse. « Y aller » ouvre la fiche Tonalité.",
           "why": "Mineur : une gamme triste. Le kick est accordé sur la note du morceau : il fait la batterie et la basse à la fois.",
           "check": "key",
           "spot": "tuto.key",
@@ -56,7 +56,7 @@
         {
           "id": "ready",
           "text": "Avant de commencer : ton kit est déjà celui du gabber : un kick dur, très saturé, accordé sur la note du morceau. Tu n'as rien à régler.",
-          "textPro": "Déjà prêt : le kick dur de « Fais-moi un morceau » (909 saturé à l'extrême, accordé sur Fa♯, préset « distortion »), charleys et caisse 909."
+          "textPro": "Déjà prêt : le kick dur (909 saturé à l'extrême, accordé sur Fa♯, préset « distortion »), charleys et caisse 909."
         },
         {
           "id": "kick_hear",
@@ -276,7 +276,7 @@
         {
           "id": "make_montee",
           "text": "À toi : crée la Montée : sans kick. La caisse claire va de plus en plus vite, mesure après mesure, et le hoover reste ; le dernier temps se tait.",
-          "textPro": "À toi : crée la Montée, 8 mesures sans kick : la caisse 909 accélère (noires, croches, doubles) et monte en force, le hoover reste ; le dernier temps se tait.",
+          "textPro": "À toi : crée la Montée, sans kick : la caisse 909 accélère (noires, croches, doubles) et monte en force, le hoover reste ; le dernier temps se tait.",
           "check": "part:Montée:nokick",
           "spot": "song.parts",
           "keep": "snare,pad",
@@ -347,7 +347,7 @@
     {
       "id": "transitions",
       "title": "Les transitions",
-      "why": "Une dernière rafale, un silence, une cymbale : le gabber prévient avant de frapper.",
+      "why": "Une rafale, un silence, une cymbale : le gabber prévient avant de frapper.",
       "steps": [
         {
           "id": "fill",
@@ -460,7 +460,7 @@
       "steps": [
         {
           "id": "formats",
-          "text": "WAV pour un DJ (la qualité studio), M4A pour tes amis (un fichier léger), pistes séparées pour un remix.",
+          "text": "WAV pour un DJ (la qualité studio), M4A pour tes amis (un fichier léger).",
           "levels": "p"
         },
         {

@@ -105,24 +105,29 @@ fun generateExamples(bpm: Int): List<Pair<String, String>> = listOf(
 @Composable
 fun GenerateScreen(ui: GenerateUi, actions: GenerateActions) {
     val main: @Composable () -> Unit = { if (!ui.installed) ModelCard(ui, actions) else PromptCard(ui, actions) }
-    if (ui.result != null) {
-        // On a tablet: the phrase on the left, the sound made on the right.
-        com.pocketstudio.ui.AdaptivePanes(
-            spacing = 12.dp,
-            first = { main() },
-            second = {
-                ResultCard(ui, actions)
-                GenerateFooter(ui, actions)
-            },
-        )
-    } else {
-        com.pocketstudio.ui.ReadingWidth {
-            Column(
-                Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(12.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                main()
-                GenerateFooter(ui, actions)
+    // REV-89 (L23): one scroll for the phone's column, kept when the sound arrives (it was a new column, back at its top).
+    val scroll = rememberScrollState()
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
+        if (ui.result != null && com.pocketstudio.ui.twoPanes(maxWidth, maxHeight)) {
+            // On a tablet: the phrase on the left, the sound made on the right.
+            com.pocketstudio.ui.AdaptivePanes(
+                spacing = 12.dp,
+                first = { main() },
+                second = {
+                    ResultCard(ui, actions)
+                    GenerateFooter(ui, actions)
+                },
+            )
+        } else {
+            com.pocketstudio.ui.ReadingWidth {
+                Column(
+                    Modifier.fillMaxSize().verticalScroll(scroll).padding(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    main()
+                    if (ui.result != null) ResultCard(ui, actions)
+                    GenerateFooter(ui, actions)
+                }
             }
         }
     }

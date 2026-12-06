@@ -144,6 +144,8 @@ void Engine::applyCommand(const Command& command) {
             break;
         case CommandType::SetTempo:
             sequencer_.setTempo(command.value);
+            // A loop refitted to this tempo may arrive in the same block: it is fitted to the new beat.
+            clips_.setBeatFrames(sequencer_.samplesPerStep() * Sequencer::kStepsPerBeat);
             break;
         case CommandType::SetKitVersion:
             if (std::isfinite(command.value)) drums_.setVersion(static_cast<int>(std::lround(command.value)));
@@ -1633,6 +1635,7 @@ void Engine::renderBlock(float* output, int numFrames, int outputChannels) {
     }
 
     mixer_.setStepFrames(sequencer_.samplesPerStep());
+    mixer_.setSwing(sequencer_.swing());
     // Steps arrive (the count-in's do not count): the live effects wait for the grid's lines.
     mixer_.setClockRunning(sequencer_.running() && lastTransport_ >= 0);
     {
@@ -1677,6 +1680,11 @@ void Engine::renderBlock(float* output, int numFrames, int outputChannels) {
     }
 }
 
+namespace {
+// The share of a block's time a live callback gives to commands (MOTEUR-V21 E3).
+constexpr double kCommandTimeShare = 0.2;
+}  // namespace
+
 void Engine::process(const float* input, int numInputFrames, int inputChannels,
                      float* output, int numFrames, int outputChannels) {
     DenormalGuard denormals;
@@ -1684,10 +1692,25 @@ void Engine::process(const float* input, int numInputFrames, int inputChannels,
     const auto started = std::chrono::steady_clock::now();
     Command command;
     int budget = commandBudget_ > 0 ? commandBudget_ : std::numeric_limits<int>::max();
+    // MOTEUR-V21 E3: a live stream also stops once the commands have used their share of the
+    // block's time (a song load on a slow phone took most of a block in a few callbacks); the rest
+    // waits for the next callback. A staged scene is still taken whole.
+    const auto commandsUntil =
+        started + std::chrono::nanoseconds(static_cast<int64_t>(kCommandTimeShare * 1e9 * numFrames / sampleRate_));
+    int applied = 0;
     while ((budget > 0 || staging_) && commands_.pop(command)) {
         const bool heavy = command.type == CommandType::SetInsertType || command.type == CommandType::ClearInserts;
         budget -= heavy ? kHeavyCommand : 1;
         applyCommand(command);
+        // The clock (about 25 ns, no lock) is read after the commands a song load is made of, as
+        // measured: the transport and track switches (tens of us each on the phone) after each one,
+        // steps and synth settings every 16. Effect switches are held back by their weight in the
+        // budget; mixer settings keep the plain budget (engine_tests command_budget_per_callback).
+        const bool slow = command.type == CommandType::SetTransport || command.type == CommandType::SetTrackOn;
+        const bool many = command.type == CommandType::SetDrumHit || command.type == CommandType::SynthParam;
+        if (commandBudget_ > 0 && !staging_ && (slow || (many && (++applied & 15) == 0)) &&
+            std::chrono::steady_clock::now() >= commandsUntil)
+            break;
     }
 
     // How the microphone lines up with the output (see align_): measured before this callback's input.
@@ -1776,6 +1799,7 @@ void Engine::process(const float* input, int numInputFrames, int inputChannels,
     while (blockPeak > previous &&
            !peak_.compare_exchange_weak(previous, blockPeak, std::memory_order_acq_rel)) {
     }
+    for (size_t k = 0; k < voicesSeen_.size(); ++k) voicesSeen_[k].store(tracks_[k].synth.activeVoices(), std::memory_order_relaxed);
     callbacks_.fetch_add(1, std::memory_order_relaxed);
     frames_.fetch_add(static_cast<uint64_t>(numFrames), std::memory_order_relaxed);
     if (numFrames > 0 && sampleRate_ > 0) {

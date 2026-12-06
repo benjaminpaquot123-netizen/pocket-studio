@@ -18,6 +18,7 @@
   "Dans le Live, REC enregistre tout ce que tu joues (cases, pads, effets, notes). À l'arrêt, ta prise devient ton morceau : une nouvelle version, ou ajoutée à la suite. « Annuler » la retire d'un coup ; l'ancien morceau reste dans « Versions ».": "在 Live 里，REC 会录下你弹的一切（格子、打击垫、效果、音符）。停止后，录音就成为你的曲子：作为新版本，或接在后面。“取消”一次撤掉它；旧曲子留在“版本”里。",
   "dès %s": "从 %s 起",
   "Frappe forte : un autre son. Le son du pad garde les coups doux.": "重击：换一个声音。轻击仍是打击垫自己的声音。",
+  "Pad calé au tempo : ses couches ne jouent pas. Remets-le à sa vitesse pour les entendre.": "打击垫已对齐速度：它的层不会播放。恢复到原速度即可听到。",
   "format audio illisible": "无法读取的音频格式",
   "Pages et packs": "页面和音色包",
   "Garde le doigt sur un effet : il joue tant que tu appuies, puis tout revient. Filtre et Roulement : monte le doigt pour régler le son ou la vitesse des coups. Avec « Plus » : Montée (un souffle qui monte), Chute (la musique freine), Bégaie (le son se hache).": "手指按住一个效果：按着时生效，松开后一切恢复。滤波器和滚奏：手指往上滑可调声音或连击速度。在“更多”里：渐强段（上升的呼啸声）、下坠（音乐刹车）、结巴（声音被切碎）。",
@@ -52,7 +53,16 @@
   "Avec les envois, chaque piste garde sa réverbe et son écho. Sans, ils sont dans des fichiers à part : tu les règles toi-même dans l'autre logiciel.": "带发送时，每条音轨保留自己的混响和回声。不带时，它们放在单独的文件里：你在别的软件里自己调整。",
   "D'autres sons pour le même pad, selon la force du coup : les coups doux gardent le son du pad, les coups forts en jouent un autre. La batterie sonne plus vivante.": "按击打力度为同一个打击垫换不同的声音：轻击保留打击垫原声，重击播放另一个声音。鼓听起来更有生气。",
   "%1$s LUFS au lieu de %2$s : plus fort, le son s'écraserait.": "%1$s LUFS，而不是 %2$s：再响，声音就会被压扁。",
+  "Drop : %1$s LUFS au lieu de %2$s : plus fort, le son s'écraserait.": "高潮：%1$s LUFS，而不是 %2$s：再响，声音就会被压扁。",
   "Le master s'arrête avant d'écraser les coups : le morceau garde son punch, un peu moins fort que la cible.": "母带在压扁打击声之前就停下：曲子保留冲击力，只比目标稍微小一点。",
   "Gros pads": "大打击垫",
-  "Projets retrouvés dans la sauvegarde du téléphone : %d. Leurs sons n'y étaient pas : choisis-les à nouveau sur les pads et les pistes.": "从手机备份中找回的项目：%d 个。其中没有声音：请在打击垫和音轨上重新选择。"
+  "Projets retrouvés dans la sauvegarde du téléphone : %d. Leurs sons n'y étaient pas : choisis-les à nouveau sur les pads et les pistes.": "从手机备份中找回的项目：%d 个。其中没有声音：请在打击垫和音轨上重新选择。",
+  "Sans style": "无风格",
+  "Style du morceau vide : %s ▾": "空歌曲风格：%s ▾",
+  "Toutes les parties, sans les longues reprises : un titre d'environ 3 minutes.": "所有段落，没有长重复：一首约 3 分钟的曲子。",
+  "1 passage": "1 个段落",
+  "%d passages": "%d 个段落",
+  "1 partie différente": "1 个不同部分",
+  "%d parties différentes": "%d 个不同部分",
+  "« Partager » renomme « %s » en « %s ».": "“分享”会将“%s”重命名为“%s”。"
 }

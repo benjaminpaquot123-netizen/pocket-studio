@@ -69,5 +69,13 @@
   "dans le triolet": "in de triool",
   "triolet, %1$d coups sur %2$d cases": "triool, %1$d slagen over %2$d vakjes",
   "Fin (partie)": "Einde",
-  "Les pads sonnent, les cases gardent les coups. Appui long : changer le son.": "Pads klinken, vakjes bewaren de slagen. Lang drukken: klank wijzigen."
+  "Les pads sonnent, les cases gardent les coups. Appui long : changer le son.": "Pads klinken, vakjes bewaren de slagen. Lang drukken: klank wijzigen.",
+  "Un son reste pour qu'elle ne soit pas muette.": "Er blijft één klank over zodat het niet stil wordt.",
+  "Fait : un Couplet ajouté à la fin du morceau": "Klaar: een couplet toegevoegd aan het einde van het nummer",
+  "Une mesure de moins": "Eén maat minder",
+  "Une mesure de plus": "Eén maat meer",
+  "%d bouts": "%d stukjes",
+  "Voir les bouts": "Stukjes tonen",
+  "Cacher les bouts": "Stukjes verbergen",
+  "Ajouter un Couplet": "Een couplet toevoegen"
 }

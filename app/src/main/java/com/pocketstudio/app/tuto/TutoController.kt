@@ -73,6 +73,15 @@ object TutoTestHooks {
 }
 
 /**
+ * Tour 9, F039: a drum pad played by hand (Rythme's pads call [heard] with its lane). The tutorial shown
+ * listens while it is on screen: « Écoute le kick seul » is heard by playing the kick pad.
+ */
+object TutoPadEar {
+    @Volatile
+    var heard: ((Int) -> Unit)? = null
+}
+
+/**
  * Where the tutorial sends the screen: the Guide's screen ([open], with its control lit by a short
  * pulsing ring when [spot], brought into view either way), the drum pad to show ([pad]), the notes
  * of track [notes] (its next dotted note brought into view), the tutorial's own key sheet
@@ -108,6 +117,13 @@ data class TutoUi(
     val bravo: Boolean = false,
     /** What the step needs first (its main button), null: nothing. */
     val need: TutoNeed? = null,
+    /**
+     * Tour 11 (seat Cc, « Passo 1/3 » kept): the step began with its button ([need]) before its work, two sets of words
+     * under one step: the counter says which of the two (« · 1/2 », « · 2/2 »).
+     */
+    val firstPart: Boolean = false,
+    /** [need] asks for a part that is there, empty (tour 8, seat d, V2): the panel does not say it is missing. */
+    val partEmpty: Boolean = false,
     /** « Montre-moi » under way (null: none). */
     val demo: TutoDemoPhase? = null,
     /** While it fades: the cells it had lit on a pad (pad, steps) and how much they still show (1 → 0). */
@@ -128,6 +144,11 @@ data class TutoUi(
     val atEnd: Boolean = false,
     /** What the step's main button just made, in words (« Créer la partie Intro »: what it took out). */
     val made: String? = null,
+    /** T14-TUTO-4, T14 N3: the loop cells (from 0) [made]'s [TutoController.SOFT_CELLS_LEFT] names, and the cells of a bar. */
+    val softCells: List<Int> = emptyList(),
+    val softPerBar: Int = 16,
+    /** L29-TUTO-2, TUTOA-65: the loop cells (from 0) whose triplet [TutoController.ROLLS_LEFT] names (its rolls: [softCells]). */
+    val tripletCells: List<Int> = emptyList(),
     /**
      * Tour 6 (N20): the step shown was ticked with no gesture since it was reached (the project already held what it
      * asks): the panel says « Déjà fait » rather than « Bravo » for a touch never made.
@@ -138,6 +159,11 @@ data class TutoUi(
      * step: a new project's own tempo, « 100 » under « House 122 BPM »); shown under them, null: nothing.
      */
     val note: String? = null,
+    /**
+     * Lot L28-TUTO-1, CMA-70 (seat, Mix: « 好了 现在轮到你 » and then nothing to touch): the step whose « Montre-moi » just
+     * handed over; while it is still to do, its folded line keeps « Je le fais ».
+     */
+    val shown: String? = null,
 ) {
     val current: TutoStep get() = chapters[chapter].steps[step]
     val total: Int get() = chapters.sumOf { it.steps.size }
@@ -167,6 +193,8 @@ data class TutoUi(
             c.startsWith("lane:") -> TutoChecks.laneOf(TutoChecks.argOf(c))
             c == "velocity:hat" -> TutoChecks.laneOf("hat")
             c.startsWith("triplet:") -> TutoChecks.laneOf(TutoChecks.argOf(c))
+            // T14 N11: « la caisse claire en retard » (offset:snare:late) is on the snare's pad, not the one shown.
+            c.startsWith("offset:") -> TutoChecks.laneOf(c.removePrefix("offset:").substringBefore(':'))
             c == "fill" || c == "gap" -> TutoChecks.laneOf("snare")
             c == "crash" -> TutoChecks.CRASH_LANE
             // Tour 6 (N6): a drum variation in a part (« ajoute quelques coups … dans le Drop 2 »): the pad its target names
@@ -220,7 +248,11 @@ class TutoController(
 
     /** The "changed:…" step's signature when it began (kept in memory: a restart takes it afresh). */
     private var baseline: Pair<String, Any?>? = null
+    /** Tour 10, V1: the "changed:…" step ticked by a change made while it was shown (not reached ticked). */
+    private var changedTicked: String? = null
     private var listenJob: Job? = null
+    /** Tour 9, T1: the step whose example began to play (some of it heard), so « Suivant » does not say it was skipped. */
+    private var listenedStep: String? = null
     private var demoJob: Job? = null
 
     /** The step whose « Suivant » already said what leaving it undone costs (the next touch lets it go). */
@@ -228,8 +260,16 @@ class TutoController(
 
     /** N20: the project as it was when the step shown was reached (a tick with nothing changed since: « Déjà fait »). */
     private var arrived: Project? = null
+    /** The instrument tracks the last look saw, with their roles (a track made since, for the step shown, is shown:
+     *  tour 9, F043; track 0 always exists, so « made » is a track whose role is new). */
+    private var tracksSeen: Map<Int, String?>? = null
     /** The step whose folded panel was opened because only its cells' softness was missing (once a step). */
     private var softSaid: String? = null
+    /** Lot L01, SONS-05: what the 303 step said to fix in the line written ([acidFixText]), to follow it and take it back. */
+    private var acidSaid: String? = null
+
+    /** The user folded the panel ([toggleOpen]): a new step keeps it folded (an automatic fold does not count). */
+    private var userFolded = false
 
     /**
      * The looks at the project asked for and not begun ([look]): one waits at most (a second request meanwhile is the
@@ -244,14 +284,18 @@ class TutoController(
         // changes, and a part of the same length left the cells of the one before on its grid).
         scope.launch {
             project.map { it.scene }.distinctUntilChanged().drop(1).collect {
-                if (_ui.value != null) TutoHints.cells = hint(project.value.drums.steps)
+                if (_ui.value != null) showHint(project.value.drums.steps)
             }
         }
         scope.launch { looks() }
     }
 
-    /** The tutorial was saved for this project but quit: « Reprendre le tuto » can bring it back. */
-    val resumable: Boolean get() = _ui.value == null && store.load(projectId)?.let { TutoCourse.of(it.style) != null } == true
+    /**
+     * The tutorial was saved for this project but quit before its end: « Reprendre le tuto » can bring it back.
+     * L29-TUTO-3, TUTOA-67: a course finished then closed leaves no line over the page (a new course starts from « Tuto » in the tools).
+     */
+    val resumable: Boolean get() = _ui.value == null &&
+        store.load(projectId)?.let { TutoCourse.of(it.style) != null && !tutoCourseFinished(it) } == true
 
     /** The style and level saved for this project (« Recommencer le tuto » starts them again in a new project). */
     val saved: TutoProgress? get() = store.load(projectId)
@@ -259,6 +303,7 @@ class TutoController(
     /** Starts (or restarts) [style]'s course at [level] in this project. */
     fun start(style: String, level: TutoLevel) {
         val p = TutoProgress(style, level)
+        userFolded = false
         store.save(projectId, p)
         show(p)
     }
@@ -286,6 +331,25 @@ class TutoController(
         stopDemo()
         _ui.value?.let { store.save(projectId, it.progress.copy(active = false)) }
         _ui.value = null
+        TutoHints.partLength = false
+        if (TutoPadEar.heard === padEar) TutoPadEar.heard = null
+    }
+
+    /** This tutorial's ear on the pads ([TutoPadEar]), set while it is shown. */
+    private val padEar: (Int) -> Unit = { lane -> padPlayed(lane) }
+
+    /**
+     * Tour 9, F039: drum pad [lane] played by hand. A step listening to one drum sound alone
+     * (« Écoute le kick seul », listen "drums:kick") is heard once that sound's pad is played.
+     */
+    fun padPlayed(lane: Int) {
+        val u = _ui.value ?: return
+        val step = u.current
+        if (!step.listening || step.id in u.progress.done) return
+        val parts = step.listen.split(":")
+        if (parts.size != 2 || parts[0] != "drums") return
+        val role = parts[1].split(",").singleOrNull()?.trim()?.takeIf { it.isNotEmpty() } ?: return
+        if (lane in TutoChecks.lanesOf(role, target)) tick(setOf(step.id), advance = false, bravo = false)
     }
 
     /** « Passer en Pro » (or back to Facile): the steps done stay done. */
@@ -294,8 +358,15 @@ class TutoController(
         show(u.progress.copy(level = level, current = u.current.id))
     }
 
-    /** Folds or unfolds the panel (kept while the step stays: the next one opens it again). */
-    fun toggleOpen() { _ui.value = _ui.value?.let { it.copy(open = !it.open) } }
+    /**
+     * Folds or unfolds the panel. Tour 9, F001 (seats t9-04, t9-28: « il se rouvre à chaque étape »): the user's own
+     * fold is kept on the steps after, until the user unfolds it.
+     */
+    fun toggleOpen() {
+        val u = _ui.value ?: return
+        userFolded = u.open
+        _ui.value = u.copy(open = !u.open)
+    }
 
     fun goTo(chapter: Int, step: Int = 0) {
         val u = _ui.value ?: return
@@ -303,6 +374,10 @@ class TutoController(
         val s = c.steps.getOrNull(step) ?: return
         save(u.progress.copy(current = s.id))
         _ui.value = _ui.value?.copy(atEnd = false)
+        TutoHints.arrivals++
+        // Tour 11, B2 (seat Bd, « ir até lá »): the step chosen became current and the screen stayed where it was (on
+        // Partager, then the Mélodie's notes): its place is shown, its track's next dotted note brought into view.
+        goFor(s, project.value, spot = false)?.let { _goes.tryEmit(it) }
     }
 
     fun next() = move(+1)
@@ -314,10 +389,15 @@ class TutoController(
         val at = flat.indexOf(u.current)
         // Tour 6 (N19, grave): an example left by « Suivant » was never counted, and the end held five of them without a
         // word. « Suivant » on an example counts it: the user chose to go on (nothing to make, nothing to check).
-        if (by > 0 && u.current.listening && u.current.id !in u.progress.done) {
+        // Tour 9 (T19, blocker): a step only the user can tick (« Regarde la carte ») left by « Suivant » stayed undone
+        // without a word: chapter 9 counted missing, no « Bravo » at the end. « Suivant » there is the user's « C'est fait ».
+        if (by > 0 && (u.current.listening || u.current.manual) && u.current.id !in u.progress.done) {
             markDone()
             // Tour 7 (D7): counted, and said so (« Weiter » on an example never heard ticked it without a word).
-            _ui.value = _ui.value?.copy(made = com.pocketstudio.model.i18n.tr("Exemple passé sans l'écouter."))
+            // Tour 9, T1: not when it plays, is being made, or began to play (« Suivant » while listening said it was skipped).
+            // L29-TUTO-1, TUTOA-34 (t9-23, t9-33): the user's own music heard on a « ta boucle, puis l'exemple » step counts too.
+            val heardSome = u.playing || u.preparing || listenedStep == u.current.id || player.heard() > 0 || heard?.first == u.current.id
+            if (u.current.listening && !heardSome) _ui.value = _ui.value?.copy(made = skippedLine())
             return
         }
         // N23: the chapter's « Bravo » on a step before its last one (done before): « Chapitre suivant » is the next chapter.
@@ -338,7 +418,13 @@ class TutoController(
             return
         }
         val i = (at + by).coerceIn(0, flat.lastIndex)
+        // Tour 9, series 3 (N2): the second « Suivant » on a step to make, not made, went on without a word; the next
+        // step says the one left stays to do (the end lists it).
+        val leftUndone = by > 0 && skipSaid == u.current.id && u.current.id !in u.progress.done
         save(u.progress.copy(current = flat[i].id))
+        if (leftUndone && _ui.value?.current?.id == flat[i].id && _ui.value?.made == null) {
+            _ui.value = _ui.value?.copy(made = com.pocketstudio.model.i18n.tr("Étape passée sans la faire : elle reste à faire, la fin du tuto te la rappellera."))
+        }
     }
 
     /** « Il te reste… » closed: back to the step shown. */
@@ -353,6 +439,13 @@ class TutoController(
         // chapter goes to the end as before.
         val ends = u.chapter < u.chapters.lastIndex && u.current.id !in u.progress.done &&
             (u.step == c.steps.lastIndex || c.steps.all { it.id == u.current.id || u.settled(it) })
+        // L29-TUTO-2, TUTOA-60 (« Bravo » on the step before the last, the last never seen ticked): the steps after this one
+        // already done, the chapter's « Bravo » is shown on its last step, reached ticked (« Déjà fait »).
+        val tail = c.steps.drop(u.step + 1)
+        if (ends && tail.isNotEmpty() && tail.all { it.id in u.progress.done }) {
+            save(u.progress.copy(done = u.progress.done + u.current.id, current = c.steps.last().id), bravo = true)
+            return
+        }
         tick(setOf(u.current.id), advance = !ends, bravo = ends)
     }
 
@@ -373,7 +466,7 @@ class TutoController(
             // Testers (lot « tuto 3 »): the filter's « Coupure » is in the sound's settings, not in its ready-made sounds.
             // Testers (lot « tuto 4 »): the very knob it names, the advanced ones unfolded (« Glissé » was 5 scrolls down).
             // Testers (lot « tuto 5 »): only the knobs still to turn (a second « Je le fais » showed « Épaisseur », done, not « Glissé »).
-            c.startsWith("changed:synth:") -> TutoChecks.trackFor(p, c.removePrefix("changed:synth:").substringBefore(':'))?.let { TutoGo(settings = it, spot = spot, knobs = knobsLeft(c, p, it)) } ?: plain
+            c.startsWith("changed:synth:") -> TutoChecks.trackFor(p, c.removePrefix("changed:synth:").substringBefore(':'))?.let { TutoGo(settings = it, spot = spot, knobs = knobsLeft(s, p)) } ?: plain
             // Testers (lot « tuto 5 »): the roll goes on the snare, in the Montée's last bar: that pad and that page.
             c == "fill" -> TutoGo(GuideOpen(s.spot, s.target), TutoChecks.laneOf(TutoChecks.fillRole(s)), spot = spot, bar = (p.drums.steps / p.stepsPerBar.coerceAtLeast(1) - 1).coerceAtLeast(0))
             // A send or an effect: the effects box of the first strip the step still has to do (lot « tuto 4 »: the
@@ -389,28 +482,41 @@ class TutoController(
             c == "gap" -> TutoGo(GuideOpen(s.spot, s.target), TutoChecks.toErase(s, p)?.keys?.minOrNull() ?: pad, spot = spot)
             // A part whose notes the user writes (the Drop 2's bass): its dotted notes, once the part is shown.
             c.startsWith("part:") -> target?.let { TutoChecks.ghostNotes(s, p, it) }?.let { TutoGo(notes = it.first, spot = spot) } ?: plain
-            else -> plain
+            // T14 N7: the dotted cells' pad and the bar of the first one still empty (bar 1 done, bar 2 shown).
+            else -> hint(p.drums.steps)?.let { (lane, cells) ->
+                val hits = p.drums.lanes.getOrNull(lane)?.hits?.keys.orEmpty()
+                cells.filter { it < p.drums.steps && it !in hits }.minOrNull()?.let { plain.copy(pad = lane, bar = it / p.stepsPerBar.coerceAtLeast(1)) }
+            } ?: if (c.startsWith("changed:drums:")) plain.copy(bar = namedBar(s, p)) else plain
         }
     }
 
-    /** The knobs of a "changed:synth:…" step not turned up yet since it began (all of them when none is, or no baseline). */
-    private fun knobsLeft(c: String, p: Project, track: Int): List<Int> {
-        val all = knobsOf(c)
-        val b = base() as? List<*>
-        val now = p.track(track)
-        val synth = b?.getOrNull(0) as? com.pocketstudio.model.SynthPatch ?: return all
-        val before = now.copy(synth = synth, plaits = b.getOrNull(1) as? com.pocketstudio.model.PlaitsPatch ?: now.plaits)
-        // The knob as the track's sound has it (a Plaits « Analogique + filtre »: its own cutoff and resonance).
-        return all.filter { k ->
-            val v = TutoChecks.knobValue(now, k) ?: return@filter true
-            v < (TutoChecks.knobValue(before, k) ?: v) + KNOB_TURNED && v < 0.95f
-        }.ifEmpty { all }
+    /**
+     * Lot L01, TUTOA-26: the bar a drum variation's card names (« touche 4 cases … de la mesure 1 »), from 0, else the
+     * part's first: « Je le fais » opens the grid where the card says, not on the page left open before.
+     */
+    private fun namedBar(s: TutoStep, p: Project): Int {
+        val level = _ui.value?.progress?.level ?: TutoLevel.Facile
+        val bars = (p.drums.steps / p.stepsPerBar.coerceAtLeast(1)).coerceAtLeast(1)
+        return (BAR_NAMED.find(s.textFor(level))?.groupValues?.get(1)?.toIntOrNull()?.minus(1) ?: 0).coerceIn(0, bars - 1)
     }
 
-    /** The strips a "send:<bus>" step sends (as [TutoChecks.done] reads them): the reverb's « Accords » and the snare's pad, the echo's lead. */
-    private fun sendChannels(p: Project, bus: Int): List<Int> =
-        if (bus == 0) listOfNotNull(TutoChecks.trackFor(p, "pad")?.let(com.pocketstudio.model.InstrumentTrack::mixerChannel), com.pocketstudio.model.Mixer.padChannel(TutoChecks.laneOf("snare")))
-        else listOfNotNull(TutoChecks.trackFor(p, "lead")?.let(com.pocketstudio.model.InstrumentTrack::mixerChannel))
+    /** Each instrument track of [p] with its role (what the tutorial calls it: "bass", "pad"…). */
+    private fun rolesOf(p: Project): Map<Int, String?> = p.instrumentTracks.associate { it.id to TutoChecks.roleOf(p, it.id) }
+
+    /** The role of the track whose notes [s] asks for ("notes:bass", "track:sub"); null for a step of another kind. */
+    private fun trackRole(s: TutoStep): String? = when {
+        s.check.startsWith("notes:") -> s.check.substringAfter(':')
+        s.check == "track:sub" -> "sub"
+        else -> null
+    }
+
+    /**
+     * The knobs of a "changed:synth:…" step not turned up yet since it began (all of them when none is, or no baseline).
+     * Tour 10, D07: the same « au moins +15 » the tick asks ([TutoChecks.knobsShort]), not +5: the glide turned up 8 left
+     * the screen without its ring while the step stayed open.
+     */
+    private fun knobsLeft(s: TutoStep, p: Project): List<Int> =
+        TutoChecks.knobsShort(s, p, base()).map { it.first }.ifEmpty { knobsOf(s.check) }
 
     private fun sends(p: Project, ch: Int, bus: Int) = (p.mixer.channels.getOrNull(ch)?.sends?.getOrNull(bus) ?: 0f) > SENT
 
@@ -419,12 +525,15 @@ class TutoController(
      * was done): « Accords ✓ · Caisse : à régler ici », null when the step names one strip only.
      */
     fun sendNote(p: Project = project.value): String? {
+        TutoHints.sendParts = sendParts(p)
         val u = _ui.value ?: return null
         val c = u.current.check
         if (!c.startsWith("send:")) return null
         val bus = c.substringAfter(':').toIntOrNull() ?: return null
-        val chans = sendChannels(p, bus).takeIf { it.size > 1 } ?: return null
-        val here = goFor(u.current, p, spot = false)?.effects
+        // The strips the step names, as its check reads them (tour 9, F042: house's clap and chords, not the jump up's snare).
+        val chans = TutoChecks.sendChannels(p, bus, u.current).takeIf { it.size > 1 } ?: return null
+        // Tour 9 (U23): « here » is the box the note is drawn in (the one the step opened), not the next strip to do.
+        val here = TutoHints.send?.takeIf { it.second == bus }?.first ?: goFor(u.current, p, spot = false)?.effects
         return chans.joinToString(" · ") { ch ->
             val name = stripName(p, ch)
             when {
@@ -434,6 +543,21 @@ class TutoController(
             }
         }
     }
+
+    /** A send step's bus and every strip it names (channel, name, sent), null for any other step (DIALOG-04). */
+    private fun sendParts(p: Project): Pair<Int, List<Triple<Int, String, Boolean>>>? {
+        val step = _ui.value?.current ?: return null
+        if (!step.check.startsWith("send:")) return null
+        val bus = step.check.substringAfter(':').toIntOrNull() ?: return null
+        return bus to TutoChecks.sendChannels(p, bus, step).map { ch -> Triple(ch, stripName(p, ch), sends(p, ch, bus)) }
+    }
+
+    /**
+     * Tour 9, F057 (seats t9-23, t9-25, t9-41): a swing step's aim as the Rythme slider shows it (whole %), for the
+     * slider to show the value to reach; null for any other step.
+     */
+    fun swingAim(): Int? = _ui.value?.current?.takeIf { it.check == "swing" }?.let { target?.style?.swing }
+        ?.takeIf { it > 0.0 }?.let(TutoChecks::swingShown)
 
     private fun stripName(p: Project, ch: Int): String =
         if (com.pocketstudio.model.Mixer.isPad(ch)) com.pocketstudio.app.rhythm.padName(p, ch - com.pocketstudio.model.Mixer.FIRST_PAD)
@@ -446,13 +570,7 @@ class TutoController(
     /** Where the user's parts stand against the order [s] asks for: what is still to add, or the first one out of place. */
     private fun orderText(s: TutoStep, p: Project): String {
         val (wanted, have) = TutoChecks.orderOf(s, p)
-        val shown = { l: String -> com.pocketstudio.model.Scene.shownLabel(l) }
-        val k = have.indices.firstOrNull { have[it] != wanted.getOrNull(it) }
-        return when {
-            k == null -> com.pocketstudio.model.i18n.tr("Encore : %s.", wanted.drop(have.size).joinToString(", ", transform = shown))
-            k == 0 -> com.pocketstudio.model.i18n.tr("Pas dans l'ordre : le morceau commence par « %s ».", shown(wanted[0]))
-            else -> com.pocketstudio.model.i18n.tr("Pas dans l'ordre : après « %1\$s » vient « %2\$s ». Le menu ⋮ d'une partie la retire, ou en insère une autre après.", shown(wanted[k - 1]), shown(wanted[k]))
-        }
+        return orderLine(wanted, have)
     }
 
     /**
@@ -474,7 +592,9 @@ class TutoController(
 
     /** What « Suivant » says on a step left undone: what the song will miss ([TutoStep.skip]), and that a second touch goes on. */
     private fun skipText(s: TutoStep): String =
-        (if (s.skip.isNotEmpty()) tutoText(s.skip) else com.pocketstudio.model.i18n.tr("Cette étape n'est pas encore faite.")) + " " +
+        // Lot L01, SONS-05: a 303 line written, not the one asked: what to fix, never « Sans 303 ».
+        ((if (s.check == "notes:acid") target?.let { t -> TutoChecks.acidToFix(project.value, t) }?.let(::acidFixText) else null)
+            ?: if (s.skip.isNotEmpty()) tutoText(s.skip) else com.pocketstudio.model.i18n.tr("Cette étape n'est pas encore faite.")) + " " +
             com.pocketstudio.model.i18n.tr("Touche encore « Suivant » pour la passer quand même.")
 
     /**
@@ -503,30 +623,37 @@ class TutoController(
         val made = if (from != null) {
             // A part that keeps everything says what plays in it, whatever its source is named (tour 7, L10 and seat d).
             if (out.isEmpty() && "*" in step.keep.split(',').map { it.trim() } && now.isNotEmpty()) com.pocketstudio.model.i18n.tr("Partie « %1\$s » créée (copie de « %2\$s »).", name, from) + " " +
-                com.pocketstudio.model.i18n.tr("Dedans : %s.", now.map { brickName(after, it) }.distinct().joinToString(", "))
+                com.pocketstudio.model.i18n.tr("Dedans : %s.", listed(now.map { brickName(after, it) }.distinct()))
             else if (out.isEmpty()) com.pocketstudio.model.i18n.tr("Partie « %1\$s » créée (copie de « %2\$s »).", name, from)
-            else com.pocketstudio.model.i18n.tr("Partie « %1\$s » créée (copie de « %2\$s ») : sans %3\$s.", name, from, out.joinToString(", "))
+            else com.pocketstudio.model.i18n.tr("Partie « %1\$s » créée (copie de « %2\$s ») : sans %3\$s.", name, from, listed(out))
         } else if (out.isEmpty() && ("*" !in step.keep.split(',').map { it.trim() } || now.isEmpty())) com.pocketstudio.model.i18n.tr("Partie « %s » créée (copie du Groove).", name)
         // Tour 7 (L10, seat 1d #45): what « tout le Groove » is, said by name (a Groove of a kick alone read as a full one).
         else if (out.isEmpty()) com.pocketstudio.model.i18n.tr("Partie « %s » créée : tout le Groove y joue.", name) + " " +
-            com.pocketstudio.model.i18n.tr("Dedans : %s.", now.map { brickName(after, it) }.distinct().joinToString(", "))
-        else com.pocketstudio.model.i18n.tr("Partie « %1\$s » créée (copie du Groove) : sans %2\$s.", name, out.joinToString(", "))
+            com.pocketstudio.model.i18n.tr("Dedans : %s.", listed(now.map { brickName(after, it) }.distinct()))
+        else com.pocketstudio.model.i18n.tr("Partie « %1\$s » créée (copie du Groove) : sans %2\$s.", name, listed(out))
         val more = when {
             writes -> com.pocketstudio.model.i18n.tr("Sa basse est à toi d'écrire : les notes en pointillé.")
             // The pad the part builds up (the Montée's snare, a clap, a hat…), named as the grid names it.
-            step.build.isNotEmpty() -> if (step.build == "snare") com.pocketstudio.model.i18n.tr("Sa caisse claire accélère mesure après mesure, et son dernier temps se tait.")
-                else com.pocketstudio.model.i18n.tr("Son pad « %s » accélère mesure après mesure, et son dernier temps se tait.", com.pocketstudio.app.rhythm.padName(after, TutoChecks.laneOf(step.build)))
+            step.build.isNotEmpty() -> if (step.build == "snare") com.pocketstudio.model.i18n.tr("Sa caisse claire accélère mesure après mesure.")
+                else com.pocketstudio.model.i18n.tr("Son pad « %s » accélère mesure après mesure.", com.pocketstudio.app.rhythm.padName(after, TutoChecks.laneOf(step.build)))
             else -> null
         }
         return listOfNotNull(made, more).joinToString(" ")
     }
+
+    /**
+     * Tour 9, F045: a list written as the language writes one (« 、 » in Chinese and Japanese, « ، » in Arabic):
+     * « sans 贝斯, 和弦 » read half in French.
+     */
+    internal fun listed(items: List<String>, lang: com.pocketstudio.model.i18n.Lang = com.pocketstudio.model.i18n.I18n.lang): String =
+        listedIn(items, lang)
 
     /** « Posé : Clap, Basse. »: the lines and tracks « Poser ce qui manque » really changed from [before] to [after], null when none. */
     private fun laid(before: Project, after: Project): String? {
         val was = before.allScenes
         val names = LinkedHashSet<String>()
         after.allScenes.forEachIndexed { i, now -> names += changedBricks(was.getOrNull(i), now).map { brickName(after, it) } }
-        return if (names.isEmpty()) null else com.pocketstudio.model.i18n.tr("Posé : %s.", names.joinToString(", "))
+        return if (names.isEmpty()) null else com.pocketstudio.model.i18n.tr("Posé : %s.", listed(names.toList()))
     }
 
     /** The pads, tracks and 303 whose hits or notes are not in [now] as they were in [was] (null: a scene just made), as [TutoChecks.bricks] names them. */
@@ -570,12 +697,23 @@ class TutoController(
      */
     fun doIt() {
         val u = _ui.value ?: return
-        goFor(u.current, project.value, spot = true)?.let { _goes.tryEmit(it) }
-        _ui.value = u.copy(bravo = false, open = false)
+        val go = goFor(u.current, project.value, spot = true)
+        // Lot TUTO-RESTES, S-g18: the panel folds below and the page moves; the roll is asked again once it settles.
+        if (go?.notes != null && u.open && TutoHints.panelTop != Float.MAX_VALUE) TutoHints.armRefocus()
+        go?.let { _goes.tryEmit(it) }
+        // Tour 9, F033: it takes the user there and leaves the gesture to them (it made the send, the insert or the
+        // curve itself and the step ticked with nothing done); « Montre-moi » shows it, the user does it.
+        // Lot L01, TUTOA-29 (t9-14): the console moved a little and nothing said what to do; the folded line names the
+        // ringed fader and the gesture (the user still makes it).
+        val said = go?.strip?.let { ch -> stripName(project.value, ch) }?.takeIf { it != "?" }?.let { com.pocketstudio.model.i18n.tr(LOWER_STRIP, it) }
+        _ui.value = u.copy(bravo = false, open = false, made = said ?: u.made)
     }
 
     /** The step's main button ([TutoUi.need]): what it needs, made in one undo step, then its screen. */
     fun fulfilNeed() {
+        // Tour 9, F036: touched while « Montre-moi » ends (its result still shown), it first puts the project back as it
+        // was, so the part it makes is on the real song and stays (it was read on the demonstration's and did nothing).
+        endDemoNow()
         val u = _ui.value ?: return
         val t = target ?: return
         val step = u.current
@@ -588,10 +726,16 @@ class TutoController(
             r?.first ?: this
         }
         val p = project.value
+        // The track it made is shown below: the next look does not show it again (tour 9, F043).
+        tracksSeen = rolesOf(p)
         // Testers (lot « tuto 4 »): « Créer la partie » six times and nothing seen changing: what it made, in words.
         if (need is TutoNeed.Part && p !== before) _ui.value = _ui.value?.copy(made = partMade(before, p, need.label, step))
         // Fresh review of « fable-repar » (M2): « Poser ce qui manque » says what it laid too, by name.
         else if (need is TutoNeed.Course && p !== before) _ui.value = _ui.value?.copy(made = laid(before, p))
+        // L29, SONS-78: in a 303 style, the « Basse » track made sits next to « Acid 303 »; which bass the steps mean, in words.
+        else if (need is TutoNeed.Track && need.role == "bass" && p !== before && t.acid != null) _ui.value = _ui.value?.copy(
+            made = com.pocketstudio.model.i18n.tr("Piste Basse créée. « Acid 303 » est une autre machine, à part : les étapes du tuto parlent de cette piste Basse."),
+        )
         val go = made?.let { TutoGo(notes = it, spot = false) } ?: goFor(step, p, spot = false)
         go?.let { _goes.tryEmit(it) }
         // Lot « tuto-flèches » (seat H a): « Copier » done and notes still to write (the last bar): the roll goes to
@@ -626,7 +770,11 @@ class TutoController(
         demoJob = scope.launch {
             var restored = false
             try {
-                goFor(step, before, spot = false)?.takeIf { it.notes == null }?.let { _goes.tryEmit(it) }
+                // F034: a part still to make comes as a button of « Ajouter : »: the finger there, not on the view switch.
+                // Not the part whose notes the demonstration writes (the Drop 2's bass): its first frame opens the notes.
+                val place = if (step.check.startsWith("part:") && step.transpose == 0 && u.need is TutoNeed.Part) TutoGo(GuideOpen(SONG_MAKE_SPOT, ""), spot = false)
+                else goFor(step, before, spot = false)?.takeIf { it.notes == null }
+                place?.let { _goes.tryEmit(it) }
                 // n° 20: the screen scrolls to the place (its card opened) before the first gesture.
                 delay(each.coerceAtMost(LEAD_MS * frameMs / FRAME_MS))
                 demo.frames.forEachIndexed { i, frame ->
@@ -665,11 +813,22 @@ class TutoController(
                 // all it showed): « Créer la piste … » in sight rather than another track's notes without a word.
                 val back = step.manual || step.spot.isEmpty() || _ui.value?.need != null
                 if (_ui.value?.demo != null) _ui.value = _ui.value?.let { it.copy(demo = null, demoCells = null, fade = 0f, gesture = 0, gestureCell = null, gestureDrag = null, open = it.open || (back && it.current.id == step.id)) }
-                demoJob = null
+                // CMA-70: handed over (the whole demonstration seen): its folded line keeps « Je le fais ».
+                if (restored && _ui.value?.current?.id == step.id) _ui.value = _ui.value?.copy(shown = step.id)
+                if (demoJob === coroutineContext[Job]) demoJob = null
                 look()
             }
         }
         return true
+    }
+
+    /** Stops « Montre-moi » at once, the project put back as it was before this returns. */
+    private fun endDemoNow() {
+        val job = demoJob ?: return
+        demoJob = null
+        job.cancel()
+        demoShow(null)
+        _ui.value = _ui.value?.copy(demo = null, demoCells = null, fade = 0f, gesture = 0, gestureCell = null, gestureDrag = null)
     }
 
     /** Stops « Montre-moi » where it is (the project as it was). */
@@ -682,6 +841,17 @@ class TutoController(
         val u = _ui.value ?: return false
         val t = target ?: return false
         return u.demo != null || TutoPlay.canShow(u.current, project.value, t, u.progress.level)
+    }
+
+    /**
+     * Tour 9, F093: the dotted cells of the step shown ([hint]) on the screens, with those a tap does not make at
+     * the level played ([TutoPlay.longPressCells]): TalkBack says « appui long » there.
+     */
+    fun showHint(steps: Int) {
+        TutoHints.cells = hint(steps)
+        val u = _ui.value
+        val t = target
+        TutoHints.longPress = if (u == null || t == null) emptySet() else TutoPlay.longPressCells(u.current, t, steps, u.progress.level)
     }
 
     /** The dotted cells of the step shown on a pad ([TutoChecks.hint]), null when none. */
@@ -699,6 +869,12 @@ class TutoController(
     fun toErase(p: Project): Map<Int, Set<Int>>? = _ui.value?.let { TutoPlay.toErase(it.current, p, target, it.need) }
 
     /** The 303 steps the current step shows dotted ([TutoChecks.acidWanted]), by index; null when none. */
+    /** Tour 11, B1: the notes written beside the step's dotted ones that keep it undone, by track; null: none. */
+    fun strays(p: Project): Pair<Int, List<com.pocketstudio.model.Note>>? {
+        val u = _ui.value ?: return null
+        return target?.let { com.pocketstudio.model.tuto.TutoChecks.strays(u.current, p, it) }
+    }
+
     fun acidHints(p: Project): Map<Int, com.pocketstudio.model.AcidStep>? {
         val u = _ui.value ?: return null
         return target?.let { TutoPlay.acid(u.current, p, it) }
@@ -724,7 +900,9 @@ class TutoController(
         val step = u.current
         stopDemo()
         pauseMusic()
-        _ui.value = u.copy(preparing = true, failed = false)
+        // L29-TUTO-1, TUTOA-34 (t9-12): « Exemple passé sans l'écouter. » said of the step before is not said of this one,
+        // whose example the user now listens to.
+        _ui.value = u.copy(preparing = true, failed = false, made = u.made.takeUnless { it == skippedLine() })
         listenJob = scope.launch {
             val example = withContext(worker) { TutoChecks.example(step, t) }
             val pcm = example?.let { render(it) }
@@ -739,6 +917,7 @@ class TutoController(
             }
             _ui.value = _ui.value?.copy(preparing = false, playing = played, failed = !played)
             if (!played) return@launch
+            listenedStep = step.id
             // Ticked once half of it (or 2 s) went out to the speakers; nothing out after 3 s: said.
             val enough = minOf(frames / 2, 2L * OfflineExport.SAMPLE_RATE)
             var waited = 0L
@@ -759,6 +938,8 @@ class TutoController(
             }
         }
     }
+
+    private fun skippedLine() = com.pocketstudio.model.i18n.tr("Exemple passé sans l'écouter.")
 
     fun stopListening() {
         listenJob?.cancel()
@@ -807,11 +988,12 @@ class TutoController(
         val course = TutoCourse.of(p.style) ?: return
         target = TutoTarget.of(p.style) ?: return
         if (!p.active) return
+        TutoPadEar.heard = padEar
         save(p, chapters = course.chaptersFor(p.level))
         look()
     }
 
-    /** [p] saved and shown on its current step (the first not done when none is named); a new step opens the panel, its « Bravo » kept while it stays. */
+    /** [p] saved and shown on its current step (the first not done when none is named); a new step opens the panel unless the user folded it, its « Bravo » kept while it stays. */
     private fun save(p: TutoProgress, chapters: List<TutoChapter> = _ui.value?.chapters.orEmpty(), bravo: Boolean = false, atEnd: Boolean = false) {
         val course = TutoCourse.of(p.style) ?: return
         val list = if (_ui.value?.progress?.level == p.level && chapters.isNotEmpty()) chapters else course.chaptersFor(p.level)
@@ -828,22 +1010,28 @@ class TutoController(
         if (moved) {
             skipSaid = null
             arrived = project.value
+            tracksSeen = rolesOf(project.value)
             stopListening()
             stopDemo()
             baseline = step.check.takeIf { it.startsWith("changed:") }?.let { step.id to TutoPlay.arrive(step, project.value) }
+            changedTicked = null
         }
         val kept = _ui.value
         val same = kept != null && !moved
+        val need = target?.let { TutoPlay.button(step, project.value, it, base(), saved.level) }
         _ui.value = TutoUi(
-            saved, list, chapter, list[chapter].steps.indexOf(step), open = if (same && !atEnd) kept!!.open else true, bravo = bravo || (same && kept!!.bravo),
+            saved, list, chapter, list[chapter].steps.indexOf(step), open = if (same && !atEnd) kept!!.open else !userFolded || atEnd, bravo = bravo || (same && kept!!.bravo),
             preparing = same && kept!!.preparing, playing = same && kept!!.playing, failed = same && kept!!.failed,
-            need = target?.let { TutoPlay.button(step, project.value, it, base(), saved.level) },
+            need = need, partEmpty = TutoPlay.emptyPart(project.value, need), firstPart = need != null || (same && kept!!.firstPart),
             demo = if (same) kept!!.demo else null, demoCells = if (same) kept!!.demoCells else null, fade = if (same) kept!!.fade else 0f,
             atEnd = atEnd || (same && kept!!.atEnd), made = if (same) kept!!.made else null,
             // N20: a step reached done (ticked earlier, by the project or by the user) is said « Déjà fait ».
             already = if (same) kept!!.already else step.id in saved.done,
             note = noteFor(step, project.value),
+            shown = if (same) kept!!.shown else null,
         )
+        // L28 (SEA-09): « Touche une partie, puis sous « Longueur » »: the song's frame goes on the part, not on its ▶.
+        TutoHints.partLength = step.check == "song:phrases"
         // A step already done when it is reached (the key already right) is ticked at once.
         if (moved && before != null) look()
     }
@@ -863,7 +1051,12 @@ class TutoController(
         // back to the first step not done without a word.
         val after = flat.drop(flat.indexOf(u.current) + 1).firstOrNull { it.id !in done }
         val next = if (moveOn) after ?: u.current else u.current
-        save(u.progress.copy(done = done, current = next.id), bravo = bravo && !moveOn && u.current.id in ids, atEnd = moveOn && after == null)
+        // Tour 9, T31 (seat lotT/b): the share ticking the last step under a panel folded by « Je le fais » ended the course
+        // folded, one line « Tuto fini : bravo ! » and no way on. The tick that finishes the course opens the end's card.
+        val finishes = !u.finished && u.copy(progress = u.progress.copy(done = done)).finished
+        save(u.progress.copy(done = done, current = next.id), bravo = bravo && !moveOn && u.current.id in ids, atEnd = (moveOn && after == null) || finishes)
+        // L29-TUTO-1, TUTOA-34: the step shown, now done, is not said skipped (the line was the step before's).
+        if (!moveOn && u.current.id in ids && u.made == skippedLine()) _ui.value = _ui.value?.copy(made = null)
     }
 
     /**
@@ -912,6 +1105,13 @@ class TutoController(
         val now = _ui.value?.takeIf { it.demo == null } ?: return true
         // The answer is about the step, the progress and the project it began on: one of them moved, it counts no more.
         if (now.progress != u.progress || target !== t || project.value.let { it !== p && it != p }) return false
+        // Tour 9, F043 (t9-43): the track the step asks for, made from « + Piste » (not its button): shown, its notes
+        // on screen, as the step's own button does (the screen stayed on the drums).
+        val tracks = rolesOf(p)
+        val madeNow = tracksSeen?.let { seenBefore -> tracks.filter { (id, role) -> seenBefore[id] != role }.keys }.orEmpty()
+        tracksSeen = tracks
+        if (madeNow.isNotEmpty()) trackRole(u.current)?.let { TutoChecks.trackFor(p, it) }?.takeIf { it in madeNow }
+            ?.let { _goes.tryEmit(TutoGo(notes = it, spot = false)) }
         // Only what is not ticked yet NOW (lot « tutoordre2 », CI 43448175188; since the looks are made one at a time and
         // an answer about a progress that moved is thrown away, that is all of what this look saw).
         val found = seen - now.progress.done
@@ -923,15 +1123,49 @@ class TutoController(
             // the step was reached, ticked it and said nothing; the arrival's own look then found it ticked already).
             if (_ui.value?.current?.id in found && arrived.let { it != null && (it === p || it == p) }) _ui.value = _ui.value?.copy(already = true)
             // The Drop 2's bass written: what its button said (« à toi d'écrire ») is said no more under « Bravo ».
+            if (u.current.id in found && u.current.check.startsWith("changed:") && _ui.value?.already != true) changedTicked = u.current.id
             if (u.current.id in found && (u.current.transpose != 0 || skipSaid == u.current.id || u.current.check.startsWith("song:"))) _ui.value = _ui.value?.copy(made = null)
         }
-        else if (_ui.value?.current?.id == u.current.id && _ui.value?.need != need) _ui.value = _ui.value?.copy(need = need)
+        // Tour 9, F037 (t9-42, t9-55): the step's work taken away while it is shown (Annuler took back the part it
+        // made): to do again, its « Bravo » and what was made said no more, its button back.
+        else if (_ui.value?.current?.id == u.current.id && u.current.id in now.progress.done &&
+            TutoPlay.takenBack(u.current, p, t, base().takeIf { changedTicked == u.current.id })) {
+            changedTicked = null
+            save(now.progress.copy(done = now.progress.done - u.current.id))
+            _ui.value = _ui.value?.copy(bravo = false, already = false, made = null)
+        }
+        else if (_ui.value?.current?.id == u.current.id && (_ui.value?.need != need || _ui.value?.partEmpty != TutoPlay.emptyPart(p, need))) {
+            _ui.value = _ui.value?.let { it.copy(need = need, partEmpty = TutoPlay.emptyPart(p, need), firstPart = it.firstPart || need != null) }
+        }
         // Tour 6, seat Da-3: the cells all hit, only their softness missing, the panel folded: it opens once on its words
         // (« appui long dessus, puis « Doux » »), which say what is left to do.
         if (found.isEmpty() && _ui.value?.current?.id == u.current.id && softSaid != u.current.id && TutoChecks.onlySoftnessMissing(u.current, p, t)) {
             softSaid = u.current.id
-            if (_ui.value?.open == false) _ui.value = _ui.value?.copy(open = true)
+            // Lot 5 (T14 everywhere): words that only say « un coup doux » do not say how: said here.
+            // Tuto restes 2: a note step's softness is set in the piano roll's « Force » lane, not by a long press.
+            val (left, cells) = softLeft(u.current, p, t)
+            // Tour 10, MIN-5: kept in French, shown in the app's language of the moment (TutoPanel's shownMade): the
+            // language changed while the step is shown, the hint follows it.
+            _ui.value = _ui.value?.let { if (it.made != null) it.copy(open = true) else it.copy(open = true, made = left, softCells = cells, softPerBar = p.stepsPerBar) }
         }
+        // T14-TUTO-4, T14 N3: one of the cells named softened, the hint names those left (never an empty list).
+        else if (found.isEmpty() && _ui.value?.current?.id == u.current.id && softSaid == u.current.id && _ui.value?.made in SOFT_HINTS &&
+            TutoChecks.onlySoftnessMissing(u.current, p, t)) {
+            val (left, cells) = softLeft(u.current, p, t)
+            if (_ui.value?.made != left || _ui.value?.softCells != cells) _ui.value = _ui.value?.copy(made = left, softCells = cells, softPerBar = p.stepsPerBar)
+        }
+        // The softness made since: the step ticks, its « Bravo » not taken by the hint.
+        if (u.current.id in found && _ui.value?.made in SOFT_HINTS) _ui.value = _ui.value?.copy(made = null)
+        // L29-TUTO-2, TUTOA-65 (tour 9: every dotted cell hit, not a word of the rolls ×3 and the triplets left): the
+        // cells whose roll or triplet is still to make are named, the folded panel opened once; gone once all made.
+        if (_ui.value?.current?.id == u.current.id && u.current.id !in found && (_ui.value?.made == null || _ui.value?.made == ROLLS_LEFT)) {
+            val left = rollsHintOf(u.current, p, t)
+            val ui = _ui.value
+            if (left == null) { if (ui?.made == ROLLS_LEFT) _ui.value = ui.copy(made = null) }
+            else if (ui != null && (ui.made != ROLLS_LEFT || ui.softCells != left.second || ui.tripletCells != left.third))
+                _ui.value = ui.copy(made = ROLLS_LEFT, softCells = left.second, tripletCells = left.third, softPerBar = p.stepsPerBar, open = ui.open || ui.made != ROLLS_LEFT)
+        }
+        if (u.current.id in found && _ui.value?.made == ROLLS_LEFT) _ui.value = _ui.value?.copy(made = null)
         // The step's note follows the project (the tempo once set: nothing more to say).
         if (_ui.value?.current?.id == u.current.id) noteFor(u.current, p).let { n -> if (_ui.value?.note != n) _ui.value = _ui.value?.copy(note = n) }
         // Testers (lot « tuto 5 »: seven parts in a wrong order, not a word): what is missing, or where the order goes wrong.
@@ -941,8 +1175,21 @@ class TutoController(
             val said = if (wanted != have) orderText(u.current, p) else null
             if (said != null && _ui.value?.made != said) _ui.value = _ui.value?.copy(made = said)
         }
+        // Lot L01, SONS-05: a 303 line written, not the one asked: what to fix is said, and follows the line (never over
+        // another word); the line right, the step ticks and it is said no more.
+        if (u.current.check == "notes:acid" && _ui.value?.current?.id == u.current.id) {
+            val said = if (u.current.id in found) null else TutoChecks.acidToFix(p, t)?.let(::acidFixText)
+            val made = _ui.value?.made
+            if (said != made && (made == null || made == acidSaid)) {
+                acidSaid = said
+                _ui.value = _ui.value?.copy(made = said)
+            }
+        }
         return found.isEmpty() || _ui.value?.progress == u.progress
     }
+
+    /** The hint of a step whose softness alone is missing ([SOFT_HINTS]) and the cells it names (T14 N3, REV-275). */
+    private fun softLeft(step: TutoStep, p: Project, t: TutoTarget): Pair<String, List<Int>> = softLeftOf(step, p, t)
 
     private fun audible(pcm: FloatArray): Boolean {
         var peak = 0f
@@ -951,6 +1198,126 @@ class TutoController(
     }
 
     companion object {
+        /** Lot L01, TUTOA-26: « mesure 1 » in a card (its French source, what [TutoStep.textFor] gives). */
+        private val BAR_NAMED = Regex("""\bmesure (\d+)\b""")
+
+        /** Lot L01, SONS-05: « Ta ligne 303 n'est pas encore celle demandée. À revoir : notes 2, accents 5. » */
+        internal fun acidFixText(f: TutoChecks.AcidFix): String {
+            val items = listOfNotNull(
+                f.notes.takeIf { it > 0 }?.let { com.pocketstudio.model.i18n.tr("notes : %d", it) },
+                f.accents.takeIf { it > 0 }?.let { com.pocketstudio.model.i18n.tr("accents : %d", it) },
+                f.slides.takeIf { it > 0 }?.let { com.pocketstudio.model.i18n.tr("slides : %d", it) },
+            )
+            return com.pocketstudio.model.i18n.tr("Ta ligne 303 n'est pas encore celle demandée. À revoir : %s.", listedIn(items))
+        }
+
+        /** [listed]'s words, for the companion's own lines too (lot L32, REV-252: « イントロ, Aメロ » in Japanese). */
+        internal fun listedIn(items: List<String>, lang: com.pocketstudio.model.i18n.Lang = com.pocketstudio.model.i18n.I18n.lang): String =
+            items.joinToString(
+                when (lang) {
+                    com.pocketstudio.model.i18n.Lang.ZH_CN, com.pocketstudio.model.i18n.Lang.JA -> "、"
+                    com.pocketstudio.model.i18n.Lang.AR -> "، "
+                    else -> ", "
+                },
+            )
+
+        /** Where [have] (the user's parts) stands against [wanted] (the order a step asks for), as [orderText] says it. */
+        internal fun orderLine(wanted: List<String>, have: List<String>): String {
+            // Tour 9, F078: a course's « Outro » is no part the user can add: it is made with the Intro button
+            // (« puis Intro pour l'Outro », as TutoChecks counts it); a « Fin » keeps its name (« Ajouter une fin »).
+            val button = { l: String ->
+                if (l in com.pocketstudio.model.tuto.TutoTarget.ENDINGS && l !in com.pocketstudio.model.Scene.SECTIONS) "Intro" else l
+            }
+            val shown = { l: String -> com.pocketstudio.model.Scene.shownLabel(button(l)) }
+            val k = have.indices.firstOrNull { have[it] != wanted.getOrNull(it) }
+            return when {
+                k == null -> com.pocketstudio.model.i18n.tr("Encore : %s.", listedIn(wanted.drop(have.size).map(shown)))
+                k == 0 -> com.pocketstudio.model.i18n.tr("Pas dans l'ordre : le morceau commence par « %s ».", shown(wanted[0]))
+                else -> com.pocketstudio.model.i18n.tr("Pas dans l'ordre : après « %1\$s » vient « %2\$s ». Le menu ⋮ d'une partie la retire, ou en insère une autre après.", shown(wanted[k - 1]), shown(wanted[k]))
+            }
+        }
+
+        /** What is left once a drum step's cells are all hit but its soft ones too loud (lot 5, T14 everywhere). */
+        internal const val SOFT_LEFT = "Il reste à adoucir des coups : appui long sur le coup, puis « Doux »."
+
+        /** The same for a note step ([TutoChecks.notesNuanced]): its strength is the « Force » lane under the grid. */
+        internal const val SOFT_NOTES_LEFT = "Il reste à adoucir des notes : dans le couloir « Force » sous la grille, glisse vers le bas sous chaque note douce."
+
+        /** T14-TUTO-4, T14 N3: the same, naming the cells to soften (« ne dit pas lesquelles »); %s: [cellsText]. */
+        internal const val SOFT_CELLS_LEFT = "Il reste à adoucir les coups des cases %s : appui long sur chacun, puis « Doux »."
+
+        /**
+         * REV-275: a soft note stacked with a loud one on the same start (a mixed chord): the « Force » lane sets every
+         * note of that start, unless one is selected first.
+         */
+        internal const val SOFT_CHORD_LEFT =
+            "Il reste à adoucir une note d'un accord : touche « ⬚ Sélectionner », puis la note douce, puis glisse vers le bas sous elle dans le couloir « Force »."
+
+        /** A bar of [cellsText] when the loop has more than one (« mesure 2 : 5, 13 »). */
+        internal const val SOFT_BAR = "mesure %1\$d : %2\$s"
+
+        /**
+         * L29-TUTO-2, TUTOA-65: a rolls step's dotted cells all hit, some roll or triplet still to make: the cells
+         * named ([TutoUi.softCells] the rolls, [TutoUi.tripletCells] the triplets), each a line of [ROLLS_CELLS] / [TRIPLET_CELLS].
+         */
+        internal const val ROLLS_LEFT = "Il reste des roulements ou des triolets à poser."
+        internal const val ROLLS_CELLS = "Roulement à poser, %s : appui long sur la case, puis « Roulement »."
+        internal const val TRIPLET_CELLS = "Triolet à poser, %s : appui long sur la case, puis « Triolet » › « 3 sur 2 cases »."
+
+        /** [ROLLS_CELLS]' and [TRIPLET_CELLS]' cells: of a one-bar loop, else bar by bar (the hint names bar 2's « 10 », not « 26 »). */
+        internal const val PLACES = "cases %s"
+        internal const val BAR_PLACES = "mesure %1\$d, cases %2\$s"
+
+        /** The hints [TutoPanel] translates when shown (MIN-5): kept in French in [TutoUi.made]. */
+        internal val SOFT_HINTS = setOf(SOFT_LEFT, SOFT_NOTES_LEFT, SOFT_CELLS_LEFT, SOFT_CHORD_LEFT)
+
+        /** « Je le fais » on a volumes step: the ringed fader, named, and the gesture to make. */
+        internal const val LOWER_STRIP = "Glisse vers le bas le curseur entouré : « %s »."
+
+        /** [made] as shown: a soft hint in the app's language of the moment, any other text as made. */
+        fun shownMade(made: String?): String? = made?.let { if (it in SOFT_HINTS) com.pocketstudio.model.i18n.tr(it) else it }
+
+        /** [TutoUi.made] as shown, with the cells [SOFT_CELLS_LEFT] names. */
+        fun shownMade(ui: TutoUi): String? =
+            if (ui.made == ROLLS_LEFT) rollsText(ui)
+            else if (ui.made == SOFT_CELLS_LEFT) com.pocketstudio.model.i18n.tr(SOFT_CELLS_LEFT, cellsText(ui.softCells, ui.softPerBar)) else shownMade(ui.made)
+
+        /** [cells] (loop cells from 0) as the grid numbers them: from 1 in each bar, the bar said when past the first. */
+        internal fun cellsText(cells: List<Int>, perBar: Int, lang: com.pocketstudio.model.i18n.Lang = com.pocketstudio.model.i18n.I18n.lang): String {
+            val per = perBar.coerceAtLeast(1)
+            val bars = cells.sorted().groupBy { it / per }
+            if (bars.keys.all { it == 0 }) return listedIn(cells.sorted().map { (it + 1).toString() }, lang)
+            return bars.entries.joinToString(if (lang == com.pocketstudio.model.i18n.Lang.AR) "؛ " else "; ") { (b, cs) ->
+                com.pocketstudio.model.i18n.tr(SOFT_BAR, b + 1, listedIn(cs.map { (it % per + 1).toString() }, lang))
+            }
+        }
+
+        /** TUTOA-65: [ROLLS_LEFT] as shown, a line for the rolls and one for the triplets left. */
+        private fun rollsText(ui: TutoUi): String = listOfNotNull(
+            ui.softCells.takeIf { it.isNotEmpty() }?.let { com.pocketstudio.model.i18n.tr(ROLLS_CELLS, placesText(it, ui)) },
+            ui.tripletCells.takeIf { it.isNotEmpty() }?.let { com.pocketstudio.model.i18n.tr(TRIPLET_CELLS, placesText(it, ui)) },
+        ).ifEmpty { listOf(com.pocketstudio.model.i18n.tr(ROLLS_LEFT)) }.joinToString("\n")
+
+        /** [cells] as [PLACES] or [BAR_PLACES]: bar by bar when the hint names a cell past the first bar. */
+        private fun placesText(cells: List<Int>, ui: TutoUi): String {
+            val per = ui.softPerBar.coerceAtLeast(1)
+            val lang = com.pocketstudio.model.i18n.I18n.lang
+            if ((ui.softCells + ui.tripletCells).all { it < per }) return com.pocketstudio.model.i18n.tr(PLACES, listedIn(cells.sorted().map { (it + 1).toString() }, lang))
+            return cells.sorted().groupBy { it / per }.entries.joinToString(if (lang == com.pocketstudio.model.i18n.Lang.AR) "؛ " else "; ") { (b, cs) ->
+                com.pocketstudio.model.i18n.tr(BAR_PLACES, b + 1, listedIn(cs.map { (it % per + 1).toString() }, lang))
+            }
+        }
+
+        /** TUTOA-65: the hint of a rolls step whose cells are hit but some roll or triplet missing, its roll cells and triplet cells (from 0). */
+        internal fun rollsHintOf(step: TutoStep, p: Project, t: TutoTarget): Triple<String, List<Int>, List<Int>>? =
+            TutoChecks.rollsLeft(step, p, t)?.let { (rolls, triplets) -> Triple(ROLLS_LEFT, rolls.map { it - 1 }, triplets.map { it - 1 }) }
+
+        /** [softLeft], for tests: the hint of [step] and the cells it names. */
+        internal fun softLeftOf(step: TutoStep, p: Project, t: TutoTarget): Pair<String, List<Int>> = when {
+            step.check.startsWith("notes:") -> (if (TutoChecks.softInMixedChord(step, p, t)) SOFT_CHORD_LEFT else SOFT_NOTES_LEFT) to emptyList()
+            else -> TutoChecks.softCellsLeft(step, p, t).map { it - 1 }.let { if (it.isEmpty()) SOFT_LEFT to it else SOFT_CELLS_LEFT to it }
+        }
+
         /** A send counts from here (as [TutoChecks.done]). */
         private const val SENT = 0.05f
 
@@ -984,13 +1351,12 @@ class TutoController(
         /** The bars of a tutorial example (each half of a before / after). */
         const val EXAMPLE_BARS = 8
 
-        /** How much a knob goes up to count as turned (as [TutoChecks.done] counts it). */
-        private const val KNOB_TURNED = 0.05f
-
         /** The key step's own sheet (« Gamme » and « Tonique »). */
         const val KEY_SPOT = "tuto.key"
         /** The song's « Ajouter : » buttons ([com.pocketstudio.app.guide.GuideNav]). */
         const val SONG_ADD_SPOT = "song.add"
+        /** « Ajouter : » when it is on the screen, else the parts' list or the view switch (F034). */
+        const val SONG_MAKE_SPOT = "song.make"
         private val DRUM_ROLES = TutoChecks.DRUM_ROLES.toSet()
 
         /**

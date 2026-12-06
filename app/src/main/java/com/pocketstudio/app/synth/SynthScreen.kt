@@ -86,6 +86,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.pocketstudio.model.SynthPatch
 import com.pocketstudio.app.rhythm.PlayUi
 import com.pocketstudio.app.sounds.SoundBrowser
@@ -181,6 +182,8 @@ fun SynthScreen(
     modifier: Modifier = Modifier,
     notes: NotesUi? = null,
     startWithNotes: Boolean = false,
+    // Tour 10, F131: false while a full-screen layer covers this tab (its own Back goes first).
+    backOn: Boolean = true,
     instrument: InstrumentUi? = null,
     browser: SoundBrowserUi? = null,
     transcribe: TranscribeUi? = null,
@@ -209,6 +212,8 @@ fun SynthScreen(
     // request is the touch's, not the grid's (fresh review: it came back framed again from another tab, the zoom lost).
     var notesAsked by remember { mutableStateOf(false) }
     val pickMode: (Boolean) -> Unit = { notes -> showNotes = notes; if (notes) notesAsked = true }
+    // Tour 10, F131: Back closes the Notes view first (the keys come back), the screen is left on the next one.
+    androidx.activity.compose.BackHandler(enabled = backOn && notes != null && showNotes) { pickMode(false) }
     // Each request once (coming back to the tab later keeps the view chosen since).
     var notesSeen by rememberSaveable { mutableStateOf(0) }
     var rollShownFor by rememberSaveable { mutableStateOf(0) }
@@ -251,9 +256,24 @@ fun SynthScreen(
     // « Gamme et accords » can send the user down to the track's sound (it is not set note by note).
     val soundRequester = remember { BringIntoViewRequester() }
     val scope = rememberCoroutineScope()
+    // Tour 9, T27: with a tutorial's step naming knobs (« Coupure »), down to those knobs, not to the sound card's top
+    // (« Coupure » stayed under the tutorial's panel); else to the track's sound.
+    val spots = com.pocketstudio.app.learn.LocalSpots.current
+    val toSound: () -> Unit = {
+        scope.launch {
+            soundRequester.bringIntoView()
+            val asked = com.pocketstudio.app.tuto.TutoHints.knobs
+            if (spots != null && asked.isNotEmpty()) com.pocketstudio.app.learn.revealTargets(spots, asked.sorted().map { "synth_knob_$it" })
+        }
+    }
     val deviceLandscape = androidx.compose.ui.platform.LocalConfiguration.current.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
     BoxWithConstraints(modifier.fillMaxSize().testTag("synth").onGloballyPositioned { c -> box[0] = c.positionInWindow().y; box[1] = box[0] + c.size.height }) {
-        val keyboardHeight = (maxHeight * 0.45f).coerceIn(110.dp, 220.dp)
+        // Tour 11, T17: a phone's 220 dp cap left the keys in a tablet's bottom third lying down (180 dp of nothing above
+        // them); only a box taller than a phone lying down reaches past 220 dp.
+        val keyboardHeight = (maxHeight * 0.45f).coerceIn(110.dp, 300.dp)
+        // Lying down: the take's card beside the keys may grow up to this (REV-164, L25).
+        // (never more than leaves the bars, the chips and the paddings their room above it).
+        val sideMax = minOf(maxHeight * 0.65f, maxHeight - 140.dp).coerceAtLeast(keyboardHeight)
         // Audit final (09): the device lying down, not only the box wider than high. An A11 upright
         // at 130 %, or any phone upright with the Guide's panel open, gave a box wider than high and
         // the lying-down branch squeezed two octaves into ~18 dp keys.
@@ -304,7 +324,7 @@ fun SynthScreen(
                     onDispose { com.pocketstudio.app.tuto.TutoHints.soundButtonInSight = false }
                 }
                 androidx.compose.material3.TextButton(
-                    onClick = { scope.launch { soundRequester.bringIntoView() } },
+                    onClick = toSound,
                     modifier = Modifier.heightIn(min = 40.dp).spot(SOUND_BUTTON_SPOT).testTag("synth_to_sound"),
                 ) { Text(tr("Régler le son de la piste") + " ↓") }
                 record?.invoke(false)
@@ -328,6 +348,15 @@ fun SynthScreen(
                         frameAllAsked = notesAsked, framed = { notesAsked = false },
                         harmony = notes.harmony,
                         keyOn = keyOn, keyOff = keyOff,
+                        // Tour 11, N22: the tutorial's dotted chord, written in one edit, sounded like a chord written by
+                        // hand: only stopped (nothing recorded then), the sound's own notes, not the keys' chords.
+                        hear = { pitches ->
+                            if (notes.playStep < 0) scope.launch {
+                                pitches.forEach { actions.noteOn(it, 0.8f) }
+                                // Leaving the screen mid-chord cancels the delay: the notes are still let go.
+                                try { kotlinx.coroutines.delay(400) } finally { pitches.forEach(actions.noteOff) }
+                            }
+                        },
                         clipboard = notes.clipboard, frozen = notes.frozen,
                         stepsPerBar = notes.stepsPerBar,
                         playStepOf = notes.playStepOf,
@@ -358,7 +387,7 @@ fun SynthScreen(
                             Text(tr("Accords du morceau (toutes les parties)"))
                         }
                     }
-                    HarmonyPanel(notes.harmony, notes.clip, notes.actions, toSound = { scope.launch { soundRequester.bringIntoView() } })
+                    HarmonyPanel(notes.harmony, notes.clip, notes.actions, toSound = toSound)
                 }
                 // The same sound sections, in the same order, as in Clavier mode.
                 SoundArea(trackSounds.bringIntoViewRequester(soundRequester)) {
@@ -403,11 +432,13 @@ fun SynthScreen(
                     }
                 }
                 if (record != null) {
-                    // The keys' height for the row: the take's card scrolls beside them rather than push them off a phone lying down.
-                    Row(Modifier.fillMaxWidth().height(keyboardHeight).testTag("synth_keys_row"), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    // The take's card beside the keys: at least the keys' height, up to most of the screen (REV-164, L25:
+                    // held to the keys' height, « Garder » sat under the fold of its own scroll after a take); the
+                    // settings above give way, the card scrolls only past that.
+                    Row(Modifier.fillMaxWidth().heightIn(min = keyboardHeight).testTag("synth_keys_row"), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                         Box(Modifier.weight(1f)) { keys() }
                         Column(
-                            Modifier.width(recordWidth).heightIn(max = keyboardHeight).verticalScroll(rememberScrollState()).testTag("synth_record_side"),
+                            Modifier.width(recordWidth).heightIn(max = sideMax).verticalScroll(rememberScrollState()).testTag("synth_record_side"),
                             verticalArrangement = Arrangement.Center,
                         ) { record(true) }
                     }
@@ -416,17 +447,50 @@ fun SynthScreen(
                 }
             }
         } else {
+            // Tour 8 (t4-26, a phone at 130 and 200 %): in the Mode simple the big letters made the head (the mode switch,
+            // the take's card, the keyboard's title) taller than the room above the Guide's bar, and the keys stood under
+            // it. With big letters on a phone the take's card comes first, the keys right under it (as high as the room
+            // left allows, never under 110 dp), and the keyboard's title, its chips and the mode switch after them.
+            val bigLetters = simple && !tabletUpright && LocalDensity.current.fontScale >= BIG_LETTERS
+            var recordTall by remember { mutableStateOf(0) }
+            var barTall by remember { mutableStateOf(0) }
+            val page = rememberScrollState()
             Column(
-                Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(12.dp),
+                Modifier.fillMaxSize().verticalScroll(page).padding(12.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                tracks?.takeIf { it.showBar }?.let { TrackBar(it) }
+                val bar = tracks?.takeIf { it.showBar }
+                if (bar != null) Box(Modifier.onSizeChanged { barTall = it.height }) { TrackBar(bar) }
+                if (bigLetters) {
+                    record?.let { r -> Box(Modifier.onSizeChanged { recordTall = it.height }) { r(false) } }
+                    // Tour 9 (F142): the take's card gone, its height goes too (it kept the keys short after a take).
+                    val density = LocalDensity.current
+                    val above = if (record != null) with(density) { recordTall.toDp() } + 10.dp else 0.dp
+                    // Tour 9 (F117, t9-05 at 200 % over the tutorial's panel): the track's bar is above the keys too.
+                    // When the room left is under the keys' least height, the page slides by what is missing (the
+                    // bar goes up first, the take's card stays), so the whole keys stand in sight.
+                    val barRoom = if (bar != null) with(density) { barTall.toDp() } + 10.dp else 0.dp
+                    val room = screenHigh - 12.dp - barRoom - above - 6.dp
+                    val keysHigh = room.coerceIn(110.dp, 150.dp)
+                    val missing = with(density) { (110.dp - room).coerceIn(0.dp, barRoom).roundToPx() }
+                    LaunchedEffect(missing) { if (missing > 0 && page.value < missing) page.scrollTo(missing) }
+                    Box(trackKeyboard.testTag("synth_keys_first")) {
+                        if (chordPads) ChordPads(harmony, 12 * (octave + 1), actions.noteOn, actions.noteOff, height = keysHigh)
+                        else PlayKeys(keyLayout, octave, uprightOctaves, harmony, english, keyOn, keyOff, keysHigh)
+                    }
+                    KeyboardCard(octave, octaves = uprightOctaves, height = keysHigh, actions = actions, harmony = harmony, chordKeys = chordKeys,
+                        onChordKeys = { chordKeys = it }, keyOn = keyOn, keyOff = keyOff, play = play, playActions = playActions,
+                        chordPads = chordPads, onChordPads = { chordPads = it },
+                        keyLayout = keyLayout, onKeyLayout = setKeyLayout, english = english, simple = true, keysAbove = true)
+                    if (notes != null) ModeSwitch(showNotes, tracks, onChange = pickMode)
+                } else {
                 if (notes != null) ModeSwitch(showNotes, tracks, onChange = pickMode)
                 record?.invoke(false)
                 KeyboardCard(octave, octaves = uprightOctaves, height = if (tabletUpright) 190.dp else 150.dp, actions = actions, harmony = harmony, chordKeys = chordKeys,
                     onChordKeys = { chordKeys = it }, keyOn = keyOn, keyOff = keyOff, play = play, playActions = playActions,
-                    chordPads = chordPads, onChordPads = { chordPads = it }, modifier = trackKeyboard,
+                    chordPads = chordPads, onChordPads = { chordPads = it }, keysModifier = trackKeyboard,
                     keyLayout = keyLayout, onKeyLayout = setKeyLayout, english = english, simple = simple)
+                }
                 // The same sound sections, in the same order, as in Notes mode.
                 SoundArea(trackSounds) {
                     SoundSections(patch, actions, instrument, browser, advanced, effects, simpleSound = tracks?.takeIf { simple }) { advanced = it }
@@ -520,14 +584,18 @@ private fun KeyboardCard(
     english: Boolean = false,
     /** The Mode simple: the keys first (on a phone at 130 % they sat under the Guide's bar), the ways to play after them, no bend. */
     simple: Boolean = false,
+    /** The Mode simple with big letters: the keys stand above the card (the card keeps its title, octave and chips). */
+    keysAbove: Boolean = false,
+    /** REV-38 (L25): what follows the keys themselves (the keyboard that follows reads them, not the whole card). */
+    keysModifier: Modifier = Modifier,
 ) {
     NeonCard(modifier = modifier) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            SectionLabel(if (chordPads) tr("Pads d'accords") else tr("Clavier"), help = if (chordPads) Glossary.CHORD else null, foldKey = "Clavier")
+            SectionLabel(if (chordPads) tr("Pads d'accords") else tr("Clavier"), help = keyboardHelp(harmony, chordPads), foldKey = "Clavier")
             Box(Modifier.weight(1f))
             OctaveControl(octave, actions)
         }
-        if (simple) {
+        if (simple && !keysAbove) Box(keysModifier) {
             if (chordPads) ChordPads(harmony, 12 * (octave + 1), actions.noteOn, actions.noteOff, height = height)
             else PlayKeys(keyLayout, octave, octaves, harmony, english, keyOn, keyOff, height)
         }
@@ -542,8 +610,10 @@ private fun KeyboardCard(
             }
         }
         if (simple) return@NeonCard
-        if (chordPads) ChordPads(harmony, 12 * (octave + 1), actions.noteOn, actions.noteOff, height = height)
-        else PlayKeys(keyLayout, octave, octaves, harmony, english, keyOn, keyOff, height)
+        Box(keysModifier) {
+            if (chordPads) ChordPads(harmony, 12 * (octave + 1), actions.noteOn, actions.noteOff, height = height)
+            else PlayKeys(keyLayout, octave, octaves, harmony, english, keyOn, keyOff, height)
+        }
         play?.let { PlayPanel(it, playActions) }
     }
 }
@@ -555,7 +625,7 @@ private fun SimpleSoundCard(tracks: TracksUi) {
     NeonCard(modifier = Modifier.testTag("simple_sound")) {
         SectionLabel(tr("Le son"), foldKey = "Le son (mode simple)")
         // Audit ultra round 1, n° 36 (seat F a): the sound's own name (« Orgue »), not its kind (« Synthé ») once it is changed.
-        Text(com.pocketstudio.model.guide.GuideSheets.soundName(t), style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+        Text(trackSoundName(t), style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
             modifier = Modifier.testTag("simple_sound_name"))
         tracks.changeSound?.let { change ->
             androidx.compose.material3.Button(onClick = { change(t.id) }, modifier = Modifier.pressScale().fillMaxWidth().heightIn(min = 48.dp).testTag("simple_change_sound")) {
@@ -570,6 +640,20 @@ private fun SimpleSoundCard(tracks: TracksUi) {
  * tablet lying down (an 8.7" Galaxy Tab A11 leaves about 470 dp under the bars), not a phone (about 330).
  */
 internal val TALL_LANDSCAPE = 440.dp
+
+/** From this font scale a phone's Mode simple Clavier puts the take's card and the keys first (tour 8, t4-26). */
+internal const val BIG_LETTERS = 1.15f
+
+/**
+ * Tour 9 (F117, t9-05): the keyboard's « ? » says what the keys do (the one beside them was the take's, about
+ * recording only): in the song's scale they cannot play a wrong note; else they try notes over the beat.
+ */
+internal fun keyboardHelp(harmony: Harmony, chordPads: Boolean): com.pocketstudio.ui.Help? = when {
+    chordPads -> Glossary.CHORD
+    harmony.lock && harmony.scale != com.pocketstudio.model.Scale.Off ->
+        com.pocketstudio.ui.Help(tr("Clavier"), tr("Le clavier : joue, il reste dans la gamme du morceau : aucune fausse note possible."))
+    else -> com.pocketstudio.ui.Help(tr("Clavier"), tr("Le clavier : joue pour essayer des notes par-dessus le rythme."))
+}
 
 /** From this width a screen held upright is a tablet's (an 8.7" one is 600 dp wide). */
 internal val TABLET_WIDTH = 600.dp
@@ -588,7 +672,7 @@ private fun KeyLayoutChips(keyLayout: KeyLayout, onKeyLayout: (KeyLayout) -> Uni
 
 @Composable
 private fun ChordPadsChip(on: Boolean, onChange: (Boolean) -> Unit) {
-    FilterChip(selected = on, onClick = { onChange(!on) }, label = { Text(tr("Pads")) }, colors = chipColors(),
+    FilterChip(selected = on, onClick = { onChange(!on) }, label = { Text(tr("Pads d'accords")) }, colors = chipColors(),
         modifier = Modifier.testTag("chord_pads_switch"))
 }
 
@@ -759,7 +843,9 @@ private fun ParamSlider(
 ) {
     // Testers (lot « tuto 4 »): the knob the tutorial's step names, dashed and ringed by « Je le fais ».
     if (index >= 0 && index in com.pocketstudio.app.tuto.TutoHints.knobs) {
-        Column(Modifier.fillMaxWidth().spot("synth_knob_$index").then(com.pocketstudio.app.tuto.tutoDashed()).padding(6.dp).testTag("tuto_knob_$index")) {
+        // Tour 9, T22: the step's other knobs kept in sight with this one by a reveal.
+        val others = com.pocketstudio.app.tuto.TutoHints.knobs.filter { it != index }.map { "synth_knob_$it" }
+        Column(Modifier.fillMaxWidth().spot("synth_knob_$index", revealFrom = others).then(com.pocketstudio.app.tuto.tutoDashed()).padding(6.dp).testTag("tuto_knob_$index")) {
             ParamSliderBody(label, value, help, shown, automate, onChange)
         }
     } else ParamSliderBody(label, value, help, shown, automate, onChange)
@@ -906,10 +992,25 @@ private fun Key(
         contentAlignment = Alignment.BottomCenter,
     ) {
         if (label != null) {
-            Text(
-                label, style = MaterialTheme.typography.labelMedium, maxLines = 1, softWrap = false,
-                color = if (down) Neon.OnAccent else Color(0xFF5B6068), modifier = Modifier.padding(bottom = 6.dp),
-            )
+            // Big letters (200 %) on a narrow key: the name shrinks to the key's width rather than be cut.
+            BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.BottomCenter) {
+                val base = MaterialTheme.typography.labelMedium
+                val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+                val room = constraints.maxWidth
+                val style = remember(label, room, base) {
+                    var size = base.fontSize
+                    var st = base
+                    while (size.value > 6f && measurer.measure(label, st, maxLines = 1, softWrap = false).size.width > room) {
+                        size = (size.value * 0.9f).sp
+                        st = base.copy(fontSize = size, lineHeight = size * 1.2f)
+                    }
+                    st
+                }
+                Text(
+                    label, style = style, maxLines = 1, softWrap = false,
+                    color = if (down) Neon.OnAccent else Color(0xFF5B6068), modifier = Modifier.padding(bottom = 6.dp),
+                )
+            }
         }
     }
 }

@@ -18,6 +18,19 @@ class Journey(private val driver: JourneyDriver, private val log: (String) -> Un
         awaitAny(tag, timeoutMs = timeoutMs)
     }
 
+    /** Something tagged [tag] is on screen and takes a touch (not greyed). */
+    fun enabledHere(tag: String): Boolean = exists(tag) && runCatching { driver.enabled(tag) }.getOrDefault(false)
+
+    /** Waits for one of [tags] on screen and not greyed; the first one. */
+    fun awaitEnabled(vararg tags: String, timeoutMs: Long = 15_000): String {
+        val end = System.currentTimeMillis() + timeoutMs
+        while (true) {
+            tags.firstOrNull { enabledHere(it) }?.let { return it }
+            check(System.currentTimeMillis() < end) { "nothing enabled tagged ${tags.joinToString(" or ")} after $timeoutMs ms" }
+            idle(50)
+        }
+    }
+
     /** Waits for one of [tags]; the first one there. */
     fun awaitAny(vararg tags: String, timeoutMs: Long = 15_000): String {
         val end = System.currentTimeMillis() + timeoutMs
@@ -158,18 +171,23 @@ class Journey(private val driver: JourneyDriver, private val log: (String) -> Un
     fun chooseStyle(style: String, family: String) {
         await("wizard")
         if (!exists("wizard_style_$style")) tap(familyTag(family))
-        // « Choisir ce style » only shows once the card was touched (its description opened): seen first, the
-        // card touched once more if the first touch did not open it (a list still moving swallows a touch).
-        tap("wizard_style_$style")
-        if (runCatching { await("wizard_style_choose_$style", 5_000) }.isFailure) tap("wizard_style_$style")
-        tap("wizard_style_choose_$style")
+        // « Choisir ce style » only shows once the card was touched (its description opened). The card is a toggle:
+        // touched only while « Choisir » is not there, so a card slow to open is never folded by a second touch
+        // (report 0.22.1-3, Lo-fi: the card left folded), and touched again when a touch was lost, up to three times.
+        val choose = "wizard_style_choose_$style"
+        for (attempt in 0 until 3) {
+            if (exists(choose)) break
+            tap("wizard_style_$style")
+            if (runCatching { await(choose, 8_000) }.isSuccess) break
+        }
+        tap(choose)
         // The touch can be swallowed (v5, phone, Liquid DnB: « nothing tagged wizard_create_now after 15000 ms », the
         // style step still on screen): « Créer maintenant » is waited for a few seconds, and when it is not there the
         // card is opened again if it closed and « Choisir ce style » touched once more, up to three times.
         repeat(3) {
             if (runCatching { await("wizard_create_now", 4_000) }.isSuccess) return
-            if (!exists("wizard_style_choose_$style")) tap("wizard_style_$style")
-            if (runCatching { await("wizard_style_choose_$style", 5_000) }.isSuccess) tap("wizard_style_choose_$style")
+            if (!exists(choose)) tap("wizard_style_$style")
+            if (runCatching { await(choose, 8_000) }.isSuccess) tap(choose)
         }
         await("wizard_create_now")
     }
@@ -184,6 +202,14 @@ class Journey(private val driver: JourneyDriver, private val log: (String) -> Un
             // The switch's crossfade: a touch during it can land on the view that leaves.
             awaitGone("timeline_screen")
         }
+        // The list drawn first (rows or folded parts), so a row not yet there is never taken for a folded piece.
+        val end = System.currentTimeMillis() + 15_000
+        while (tagsMatching(Regex("part_menu_\\d+|song_section_open_\\d+")).isEmpty()) {
+            check(System.currentTimeMillis() < end) { "no part row on Parties after 15000 ms" }
+            idle(50)
+        }
+        // C4: a piece of a folded part (« Drop 2 » after « Drop ») has its ⋮ once its part's row is opened.
+        if (!exists("part_menu_$part")) (part downTo 0).firstOrNull { exists("song_section_open_$it") }?.let { tap("song_section_open_$it") }
         tap("part_menu_$part")
         if (runCatching { await("part_sheet", 4_000) }.isFailure) {
             tap("part_menu_$part")
@@ -191,10 +217,20 @@ class Journey(private val driver: JourneyDriver, private val log: (String) -> Un
         }
     }
 
-    /** One of the part sheet's intentions ([intentTag]: part_fill, part_buildup_4…) on part [part]: done, the sheet closes. */
-    fun partIntent(part: Int, intentTag: String) {
+    /**
+     * One of the part sheet's intentions ([intentTag]: part_fill, part_buildup_4…) on part [part].
+     * The sheet stays open on « Fait » and is closed by hand, unless the intention changed the
+     * song's number of parts (a break, a build-up that made room, an ending): then it closes itself.
+     */
+    fun partIntent(part: Int, intentTag: String, timeoutMs: Long = 15_000) {
         openPartSheet(part)
         tap(intentTag)
+        val end = System.currentTimeMillis() + timeoutMs
+        while (runCatching { exists("part_sheet") && !exists("part_sheet_done") }.getOrDefault(true)) {
+            check(System.currentTimeMillis() < end) { "part sheet neither said « Fait » nor closed after $timeoutMs ms" }
+            idle(50)
+        }
+        if (exists("part_sheet_close")) tap("part_sheet_close")
         awaitGone("part_sheet")
     }
 

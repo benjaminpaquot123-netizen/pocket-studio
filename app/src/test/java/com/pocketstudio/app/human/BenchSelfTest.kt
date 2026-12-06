@@ -66,9 +66,10 @@ class BenchSelfTest : HumanTester("selftest") {
         val later = lineAt("welcome_later")
         check("Plus tard" in later && !later.startsWith("bouton"), later, "a sentence with no frame is no « bouton »")
         amenee(AMENEE_SONG, java.io.File.createTempFile("screentext", ".txt").apply { deleteOnExit() })
-        // ⋮ alone at the top: its glyph, not « Plus de choix » (nowhere on the screen: no word of it is drawn).
-        val more = lineAt("top_more")
-        check(Regex("^icône ⋮ @ \\d+,\\d+$").matches(more), more, "⋮ written as drawn")
+        // ⋮ at the thumb (MISC-07: its only place upright): its glyph and the word drawn under it, « Plus »,
+        // not TalkBack's « Plus de choix » (nowhere on the screen: no word of it is drawn).
+        val more = lineAt("thumb_more")
+        check(Regex("^icône ⋮ « Plus » @ \\d+,\\d+$").matches(more), more, "⋮ written as drawn")
         val lines = screenLines()
         lines.filter { "Plus de choix" in it }.forEach { check(false, it, "TalkBack's name of ⋮ on the screen") }
         // A link row (« Mes fichiers », recette tel-03): drawn filled, a folder before its words, the chevron › after.
@@ -109,7 +110,9 @@ class BenchSelfTest : HumanTester("selftest") {
      */
     @Test
     fun theScreenInTextSaysWhatIsCutNotAnArrowTheAppDoesNotDraw() {
-        begin()
+        // The seats' taller phone: on the bench's own one, the welcome (drawn in the screen, above the feedback strip,
+        // tour 9 « flash ») ends just above the « Extraire la voix » card, so no card is cut there.
+        begin(SeatOptions(device = "phone411"))
         val lines = screenLines()
         assertTrue("an arrow the app does not draw:\n" + lines.joinToString("\n"), lines.none { "la suite plus bas" in it || "la suite sur le côté" in it })
         assertTrue("the card cut by the screen's bottom edge:\n" + lines.joinToString("\n"), lines.any { "Extraire la voix" in it && "coupé" in it })

@@ -80,6 +80,69 @@ object TutoKit {
         return if (asked || fresh(progress, project)) Offer.Apply else Offer.Ask
     }
 
+    /**
+     * Tour 9, F061 (t9-20, t9-48, t9-58): what the ready step says while the style's kit is not on the pads yet
+     * (its card offers it). Its own words said « le kit du disco est chargé » over the studio's sounds.
+     */
+    const val READY_PENDING = "Avant de commencer : tes pads ont les sons de batterie de l'appli, réglés pour ce style. Le kit du style n'est pas encore sur tes pads : sa carte te le propose plus loin, et « Plus tard » suffit, le tuto marche avec ces sons. Tu n'as rien à régler."
+
+    /**
+     * L29-TUTO-2, TUTOA-50: in Facile, under a step's words, a short plain note for each trade word they hold (a
+     * volume figure such as −14 or « LUFS », a drum machine's number, the dorian mode, a ghost note); French keys,
+     * translated where shown. Pro: none.
+     */
+    fun plainNotes(text: String, level: TutoLevel): List<String> = if (level == TutoLevel.Pro) emptyList() else listOfNotNull(
+        PLAIN_LOUD.takeIf { "LUFS" in text || "−14" in text || DECIBELS.containsMatchIn(text) },
+        PLAIN_MACHINES.takeIf { MACHINES.containsMatchIn(text) },
+        PLAIN_DORIAN.takeIf { "dorien" in text.lowercase() },
+        PLAIN_GHOST.takeIf { "fantôme" in text },
+        PLAIN_PHRYGIAN.takeIf { "phrygien" in text.lowercase() },
+        PLAIN_OFFBEAT.takeIf { "contretemps" in text },
+        PLAIN_EIGHTH.takeIf { EIGHTH.containsMatchIn(text) },
+        PLAIN_HOOVER.takeIf { HOOVER.containsMatchIn(text) },
+        PLAIN_STAB.takeIf { STAB.containsMatchIn(text) },
+        PLAIN_RIFF.takeIf { RIFF.containsMatchIn(text) },
+        PLAIN_LFO.takeIf { LFO.containsMatchIn(text) },
+    )
+
+    private val DECIBELS = Regex("""−\d+(,\d+)? dB""")
+    private val MACHINES = Regex("""\b(909|808|707|303)\b""")
+    const val PLAIN_LOUD = "−14, −8 : plus le chiffre est près de 0, plus c'est fort."
+    const val PLAIN_MACHINES = "909, 808, 707, 303 : des machines à rythmes et à basse des années 80, célèbres ; l'appli a leurs sons."
+    const val PLAIN_DORIAN = "Dorien (ou « Dorienne ») : une gamme mineure, douce et un peu jazz."
+    const val PLAIN_GHOST = "Note fantôme : un coup très doux, qu'on entend à peine."
+
+    // L29-TUTO-3, TUTOB-27: the other trade words a beginner met with nothing to tell what they are.
+    private val EIGHTH = Regex("""(?<!\p{L})croches?(?!\p{L})""")
+    private val HOOVER = Regex("""(?<!\p{L})hoover(?!\p{L})""")
+    private val STAB = Regex("""(?<!\p{L})stabs?(?!\p{L})""")
+    private val RIFF = Regex("""(?<!\p{L})riffs?(?!\p{L})""")
+    private val LFO = Regex("""(?<!\p{L})LFO(?!\p{L})""")
+    const val PLAIN_PHRYGIAN = "Phrygien : une gamme mineure très sombre, un peu orientale."
+    const val PLAIN_OFFBEAT = "Contretemps : entre deux temps, là où le pied ne tape pas."
+    const val PLAIN_EIGHTH = "Croche : un demi-temps ; double croche : un quart de temps."
+    const val PLAIN_HOOVER = "Hoover : un gros synthé qui hurle, typique de la rave des années 90."
+    const val PLAIN_STAB = "Stab : un accord court et sec, joué comme un coup."
+    const val PLAIN_RIFF = "Riff : une petite phrase qui revient en boucle."
+    const val PLAIN_LFO = "LFO : ce qui fait bouger le son en boucle, tout seul (un vibrato, un « wouah »)."
+
+    /**
+     * The ready step's [text] as shown: while the style's kit is [pending] (its card offered), a text that speaks
+     * of the kit as there (« kit », or the Pro « Déjà prêt » listing its sounds) is replaced by [READY_PENDING]; one
+     * that already says what the card does (« Plus tard », the techno) or names no kit (the drum & bass family's pads
+     * and badges) stays.
+     */
+    fun readyText(text: String, pending: Boolean): String =
+        if (pending && "Plus tard" !in text && ("kit" in text || text.startsWith("Déjà prêt"))) READY_PENDING else text
+
+    /**
+     * Tour 11, P055 (seats Bc, Bd, Cb): the style's kit left off the pads for good (« Plus tard », its load failed, or
+     * the course gone on without an answer) while the catalogue has it: the ready step speaks of it as not there
+     * ([readyText]), as while its card offered it (« le kit est celui de la house » was said over « Kit : Perso »).
+     */
+    fun away(target: TutoTarget, progress: TutoProgress, index: List<PackEntry>?): Boolean =
+        index != null && progress.kit != TutoProgress.KIT_PACK && packs(target, index).isNotEmpty()
+
     /** A course not begun: no step done, and no sound of the user's on a pad. */
     fun fresh(progress: TutoProgress, project: Project): Boolean =
         progress.done.isEmpty() && project.drums.lanes.none { it.sample != null }

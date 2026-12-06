@@ -142,7 +142,8 @@ fun PartyScreen(
             readNow?.let { levels.update(it) }
         }
         androidx.compose.runtime.withFrameNanos(tick)
-        while (true) androidx.compose.animation.core.withInfiniteAnimationFrameNanos(tick)
+        // Tour 10, ANIM-3: then on the shared grid of what moves, never at every vsync.
+        com.pocketstudio.app.session.padClockLoop(tick)
     }
     val page = ui.page
     val first = PadLive.pad(page, 0)

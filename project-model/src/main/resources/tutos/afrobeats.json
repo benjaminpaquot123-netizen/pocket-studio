@@ -42,7 +42,7 @@
         },
         {
           "id": "tempo",
-          "text": "À toi : règle le tempo (la vitesse du morceau) sur 105 BPM, 105 battements par minute. « Je le fais » ouvre la fiche Tempo.",
+          "text": "À toi : règle le tempo (la vitesse du morceau) sur 105 BPM, 105 battements par minute. « Y aller » ouvre la fiche Tempo.",
           "textPro": "À toi : règle le tempo sur 105 BPM, celui d'Essence (Wizkid) et de Calm Down (Rema), à 2 près.",
           "check": "tempo",
           "spot": "tempo",
@@ -51,8 +51,8 @@
         },
         {
           "id": "key",
-          "text": "À toi : « Je le fais » ouvre la fiche Tonalité : touche les deux boutons entourés.",
-          "textPro": "À toi : règle la tonalité sur La majeur : l'afrobeats est surtout majeur et lumineux. « Je le fais » ouvre la fiche Tonalité.",
+          "text": "À toi : « Y aller » ouvre la fiche Tonalité : touche les deux boutons entourés.",
+          "textPro": "À toi : règle la tonalité sur La majeur : l'afrobeats est surtout majeur et lumineux. « Y aller » ouvre la fiche Tonalité.",
           "why": "Toutes les notes que tu poseras ensuite suivront cette gamme : rien ne sonnera faux.",
           "check": "key",
           "spot": "tuto.key",
@@ -69,7 +69,7 @@
         {
           "id": "ready",
           "text": "Avant de commencer : le kit de l'afrobeats est déjà chargé, avec ses réglages. Tu n'as rien à régler, seulement à jouer.",
-          "textPro": "Déjà prêt : le kit et les réglages de « Fais-moi un morceau » pour l'afrobeats (un rim à la place de la caisse claire, un shaker à la place du charley, des congas ; volumes et place gauche-droite).",
+          "textPro": "Déjà prêt : le kit et les réglages pour l'afrobeats (un rim à la place de la caisse claire, un shaker à la place du charley, des congas ; volumes et place gauche-droite).",
           "check": "manual"
         },
         {
@@ -99,7 +99,7 @@
         },
         {
           "id": "rim_do",
-          "text": "À toi : sur le pad « Rim », touche les 5 cases en pointillé : le 2e et le 4e temps.",
+          "text": "À toi : sur le pad « Caisse », touche les 5 cases en pointillé : le 2e et le 4e temps.",
           "textPro": "À toi : le rim sur 2 et 4, doux : jamais une caisse claire qui claque.",
           "check": "lane:snare",
           "spot": "rhythm.pattern",
@@ -116,7 +116,7 @@
       "steps": [
         {
           "id": "conga_do",
-          "text": "À toi : sur le pad « Conga », touche les cases en pointillé des 2 mesures.",
+          "text": "À toi : sur le pad « Rim », touche les cases en pointillé des 2 mesures.",
           "textPro": "À toi : les congas sur 2 mesures (« Passer à 2 mesures »), dans les trous du kick.",
           "check": "lane:perc",
           "spot": "rhythm.pattern",
@@ -126,7 +126,8 @@
         {
           "id": "swing",
           "levels": "p",
-          "text": "À toi : du swing, environ 20 % : les doubles croches paires arrivent un peu en retard. Tout sur la grille, c'est l'erreur n° 1 qui rend un afrobeats raide.",
+          "text": "À toi : du swing, 20 % pile : les doubles croches paires arrivent un peu en retard. Tout sur la grille, c'est l'erreur n° 1 qui rend un afrobeats raide. Glisse le curseur « Swing ».",
+          "textPro": "À toi : du swing, 20 % pile : les doubles croches paires arrivent un peu en retard. Tout sur la grille, c'est l'erreur n° 1 qui rend un afrobeats raide.",
           "check": "swing",
           "spot": "rhythm.swing",
           "listen": "drums:hat,kick,snare,perc"
@@ -135,6 +136,7 @@
           "id": "conga_late",
           "levels": "p",
           "text": "À toi : avec l'outil « Force », règle le « Décalage du coup » de la moitié des congas à +5 ms ou plus : elles traînent un tout petit peu, comme un percussionniste.",
+          "why": "Des congas un peu en retard, c'est la main du percussionniste : le groove respire au lieu de taper comme une machine.",
           "check": "offset:perc:late",
           "spot": "rhythm.pattern",
           "target": "perc",
@@ -408,8 +410,8 @@
       "steps": [
         {
           "id": "fill",
-          "text": "À toi : dernière mesure, pad « Conga » : touche 3 cases à la suite juste avant le dernier temps.",
-          "textPro": "À toi : dans la partie « Pré-refrain », dernière mesure, pad « Conga » : touche 3 cases à la suite juste avant le dernier temps, un petit roulement.",
+          "text": "À toi : dernière mesure, pad « Rim » : touche 3 cases à la suite juste avant le dernier temps.",
+          "textPro": "À toi : dans la partie « Pré-refrain », dernière mesure, pad « Rim » : touche 3 cases à la suite juste avant le dernier temps, un petit roulement.",
           "check": "fill",
           "spot": "rhythm.pattern",
           "target": "perc",
@@ -428,7 +430,8 @@
         },
         {
           "id": "crash",
-          "text": "À toi : dans la partie « Refrain », une cymbale sur la toute première case.",
+          "text": "À toi : dans la partie « Refrain », une cymbale sur la toute première case. Touche cette case.",
+          "textPro": "À toi : dans la partie « Refrain », une cymbale sur la toute première case.",
           "check": "crash",
           "spot": "rhythm.pattern",
           "part": "Refrain",
@@ -485,7 +488,7 @@
       "steps": [
         {
           "id": "levels",
-          "text": "À toi : dans l'onglet « Mix », baisse un peu les curseurs « Accords » et « Mélodie ». Sous le curseur, « Normal » devient « −2 ».",
+          "text": "À toi : dans l'onglet « Mix », baisse un peu les curseurs « Accords » et « Mélodie ». Sous le curseur, « Normal » devient « −1 ».",
           "textPro": "À toi : baisse un peu les faders « Accords » et « Mélodie ».",
           "check": "changed:volumes:pad,lead",
           "spot": "mixer.strip",

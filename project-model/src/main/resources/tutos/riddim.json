@@ -26,8 +26,8 @@
         },
         {
           "id": "tempo",
-          "text": "À toi : règle le tempo (la vitesse du morceau) sur 140 BPM, 140 battements par minute. « Je le fais » ouvre la fiche Tempo.",
-          "textPro": "À toi : règle le tempo sur 140 BPM. « Je le fais » ouvre la fiche Tempo.",
+          "text": "À toi : règle le tempo (la vitesse du morceau) sur 140 BPM, 140 battements par minute. « Y aller » ouvre la fiche Tempo.",
+          "textPro": "À toi : règle le tempo sur 140 BPM. « Y aller » ouvre la fiche Tempo.",
           "why": "140, comme le dubstep : la batterie à mi-vitesse fait hocher la tête.",
           "check": "tempo",
           "spot": "tempo",
@@ -36,8 +36,8 @@
         },
         {
           "id": "key",
-          "text": "À toi : une couleur un peu triste. « Je le fais » ouvre la fiche Tonalité : touche « Mineure », puis « Mi♭ ».",
-          "textPro": "À toi : règle la tonalité sur Mi♭ mineur (Ré# mineur), gamme « Mineure », tonique « Mi♭ » : la Sub joue un seul Mi♭ très grave, 39 Hz, qui se sent plus qu'il ne s'entend. Ici, « Je le fais » ouvre la fiche Tonalité.",
+          "text": "À toi : une couleur un peu triste. « Y aller » ouvre la fiche Tonalité : touche « Mineure », puis « Mi♭ ».",
+          "textPro": "À toi : règle la tonalité sur Mi♭ mineur (Ré# mineur), gamme « Mineure », tonique « Mi♭ » : la Sub joue un seul Mi♭ très grave, 39 Hz, qui se sent plus qu'il ne s'entend. Ici, « Y aller » ouvre la fiche Tonalité.",
           "why": "Toutes les notes que tu poseras ensuite suivront cette gamme : rien ne sonnera faux. Pas besoin de retenir ces mots.",
           "check": "key",
           "spot": "tuto.key",
@@ -54,7 +54,7 @@
         {
           "id": "ready",
           "text": "Avant de commencer : sur un pad, « FX » veut dire qu'un effet y est déjà posé (il rend le son plus percutant), « G 30 » ou « D 45 » que le son est placé un peu à gauche ou à droite. Tout est prêt : tu n'as rien à régler.",
-          "textPro": "Déjà prêt pour toi, pour que ça sonne riddim tout de suite : les sons de batterie du style, réglés comme « Fais-moi un morceau » les règle (volumes, effets, place à gauche ou à droite : « G 30 », « D 45 ») ; compresseur, saturation et clipper sur la tranche « Batterie ». Chaque piste que tu créeras arrivera avec son son conseillé. « Acid 303 », « Voix » et « Remix » sont dans tout projet : le tuto ne s'en sert pas.",
+          "textPro": "Déjà prêt pour sonner riddim : les sons de batterie du style, réglés (volumes, effets, place : « G 30 », « D 45 ») ; compresseur, saturation et clipper sur « Batterie ». Tes pistes auront leur son conseillé. « Acid 303 », « Voix » et « Remix » ne servent pas ici.",
           "check": "manual"
         },
         {
@@ -115,7 +115,7 @@
         },
         {
           "id": "perc_do",
-          "text": "À toi : sur le pad de percussion, touche les cases en pointillé : un coup tous les trois pas.",
+          "text": "À toi : sur le pad « Rim », touche les cases en pointillé : un coup tous les trois pas.",
           "why": "Tous les trois pas, elle tourne « à côté » du rythme : l'esprit des triolets du riddim. On la garde pour le Drop 2.",
           "check": "lane:perc",
           "spot": "rhythm.pattern",
@@ -424,7 +424,7 @@
           "id": "fill",
           "text": "À toi : dans la dernière mesure de la Montée, appui long sur le dernier coup de « Clap », et « ×4 » sous « Roulement ».",
           "textPro": "À toi : dans la partie « Montée », dernière mesure, pad « Clap » : appui long sur le dernier coup avant le dernier temps, puis « Roulement » ×3 ou ×4.",
-          "why": "Entre deux parties, un petit événement prévient l'oreille : un roulement, un silence. Ici, une dernière rafale avant le silence.",
+          "why": "Entre deux parties, un petit événement prévient l'oreille : un roulement, un silence. Ici, une rafale avant le silence.",
           "check": "fill",
           "spot": "rhythm.pattern",
           "target": "clap",
@@ -461,7 +461,7 @@
           "levels": "p",
           "check": "send:0",
           "spot": "mixer.strip",
-          "target": "pad",
+          "target": "pad,snare",
           "listen": "fx:reverb"
         },
         {
@@ -544,7 +544,7 @@
       "steps": [
         {
           "id": "formats",
-          "text": "WAV pour un DJ (la qualité studio), M4A pour tes amis (un fichier léger), pistes séparées pour un remix.",
+          "text": "WAV pour un DJ (la qualité studio), M4A pour tes amis (un fichier léger).",
           "levels": "p",
           "check": "manual"
         },

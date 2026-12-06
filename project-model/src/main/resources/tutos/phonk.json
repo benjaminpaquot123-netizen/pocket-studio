@@ -23,19 +23,19 @@
       "id": "bases",
       "title": "La vitesse et la couleur du morceau",
       "titlePro": "Le tempo et la tonalité",
-      "why": "Le phonk, c'est le son des vidéos de voitures qui dérapent : une petite cloche qui tourne en boucle, une 808 qui gronde, tout est sale exprès.",
+      "why": "Le phonk, c'est le son des vidéos de voitures qui dérapent : une voix de robot qui tourne en boucle, une 808 qui gronde, tout est sale exprès.",
       "steps": [
         {
           "id": "ref",
-          "text": "Écoute un extrait de phonk fini : la cloche seule dans l'Intro, puis le Refrain où tout cogne.",
-          "textPro": "Écoute un extrait de phonk fini : la cloche seule dans l'Intro, puis le Refrain où tout cogne. C'est un instrumental : un rappeur, ou des voix samplées, viendront dessus.",
+          "text": "Écoute un extrait de phonk fini : la mélodie seule dans l'Intro, puis le Refrain où tout cogne.",
+          "textPro": "Écoute un extrait de phonk fini : la mélodie seule dans l'Intro, puis le Refrain où tout cogne. C'est un instrumental : un rappeur, ou des voix samplées, viendront dessus.",
           "check": "listen",
           "listen": "song"
         },
         {
           "id": "tempo",
-          "text": "À toi : règle le tempo (la vitesse du morceau) sur 130 BPM, 130 battements par minute. « Je le fais » ouvre la fiche Tempo.",
-          "textPro": "À toi : règle le tempo sur 130 BPM. « Je le fais » ouvre la fiche Tempo.",
+          "text": "À toi : règle le tempo (la vitesse du morceau) sur 130 BPM, 130 battements par minute. « Y aller » ouvre la fiche Tempo.",
+          "textPro": "À toi : règle le tempo sur 130 BPM. « Y aller » ouvre la fiche Tempo.",
           "check": "tempo",
           "spot": "tempo",
           "listen": "drums:kick,hat",
@@ -43,13 +43,13 @@
         },
         {
           "id": "key",
-          "text": "À toi : « Je le fais » ouvre la fiche Tonalité : touche les deux boutons entourés.",
-          "textPro": "À toi : règle la tonalité sur Fa phrygien : gamme « Phrygienne », tonique « Fa ». Sa 2de bémol (Sol♭, un demi-ton au-dessus de Fa) est la note « menace » du phonk. « Je le fais » ouvre la fiche Tonalité.",
+          "text": "À toi : « Y aller » ouvre la fiche Tonalité : touche les deux boutons entourés.",
+          "textPro": "À toi : règle la tonalité sur Fa phrygien : gamme « Phrygienne », tonique « Fa ». Sa 2de bémol (Sol♭, un demi-ton au-dessus de Fa) est la note « menace » du phonk. « Y aller » ouvre la fiche Tonalité.",
           "why": "Toutes les notes que tu poseras ensuite suivront cette gamme : rien ne sonnera faux.",
           "check": "key",
           "spot": "tuto.key",
           "listen": "parts:lead",
-          "skip": "Sans cette gamme, ta cloche perdra son côté menaçant."
+          "skip": "Sans cette gamme, ta mélodie perdra son côté menaçant."
         }
       ]
     },
@@ -60,6 +60,12 @@
       "why": "Une batterie qui cogne : un kick lourd, un clap sur le 2e et le 4e temps (on compte 1, 2, 3, 4), une caisse claire empilée sur un clap sur deux, des charleys rapides.",
       "steps": [
         {
+          "id": "ready",
+          "text": "Avant de commencer : les sons de batterie sont déjà réglés pour ce style. Tout est prêt : tu n'as rien à régler.",
+          "textPro": "Déjà prêt pour toi : des sons de batterie réglés pour ce style. Chaque piste que tu créeras arrivera avec son son conseillé.",
+          "check": "manual"
+        },
+        {
           "id": "kick_do",
           "text": "À toi : sur le pad « Kick studio » (le bouton qui joue le kick), touche les 3 cases en pointillé.",
           "check": "lane:kick",
@@ -69,7 +75,8 @@
         },
         {
           "id": "clap_do",
-          "text": "À toi : sur le pad « Clap », les 2 cases en pointillé : le 2e et le 4e temps.",
+          "text": "À toi : sur le pad « Clap », les 2 cases en pointillé : le 2e et le 4e temps. Touche ces cases.",
+          "textPro": "À toi : sur le pad « Clap », les 2 cases en pointillé : le 2e et le 4e temps.",
           "check": "lane:clap",
           "spot": "rhythm.pattern",
           "target": "clap",
@@ -77,7 +84,8 @@
         },
         {
           "id": "snare_do",
-          "text": "À toi : sur le pad « Caisse », la case en pointillé : pile sous le 2e clap.",
+          "text": "À toi : sur le pad « Caisse », la case en pointillé : pile sous le 2e clap. Touche cette case.",
+          "textPro": "À toi : sur le pad « Caisse », la case en pointillé : pile sous le 2e clap.",
           "why": "Deux sons empilés frappent plus fort qu'un seul : en phonk, tout doit cogner.",
           "check": "lane:snare",
           "spot": "rhythm.pattern",
@@ -104,7 +112,8 @@
         },
         {
           "id": "ohat_do",
-          "text": "À toi : sur le pad « Charley ouvert », la case en pointillé à la fin de chaque mesure.",
+          "text": "À toi : sur le pad « Charley ouvert », la case en pointillé à la fin de chaque mesure. Touche cette case.",
+          "textPro": "À toi : sur le pad « Charley ouvert », la case en pointillé à la fin de chaque mesure.",
           "check": "lane:open_hat",
           "spot": "rhythm.pattern",
           "target": "open_hat",
@@ -133,7 +142,7 @@
         {
           "id": "bass_do",
           "text": "À toi : touche les 5 notes en pointillé de la mesure 1.",
-          "textPro": "À toi : crée la piste Basse (« Basse 808 »). Mesure 1 : Fa1 sur les 3 kicks, puis Do2 qui dure sous Fa2 : le glissé vers l'octave. « Copier » : elle suit l'accord (Sol♭ à la mesure 3, le ♭II).",
+          "textPro": "À toi : crée la piste Basse (« Basse 808 »). Mesure 1 : Fa1 sur les 3 kicks, puis Do2 qui dure sous Fa2 : le glissé vers l'octave. « Copier » : elle suit l'accord (Sol♭ au 3e accord, le ♭II).",
           "check": "notes:bass",
           "length": 16,
           "spot": "notes.track",
@@ -163,26 +172,26 @@
     },
     {
       "id": "lead",
-      "title": "La cowbell",
-      "why": "La cowbell (la petite cloche des boîtes à rythmes 808) joue la mélodie en boucle : c'est elle qui fait le phonk.",
+      "title": "La voix robot",
+      "why": "La « Voix robot » (un synthé qui sonne comme une voix de machine) joue la mélodie en boucle : c'est elle qui fait le phonk.",
       "steps": [
         {
           "id": "lead_hear",
-          "text": "Écoute la cowbell seule : des coups courts, en 3-3-2.",
+          "text": "Écoute la « Voix robot » seule : des notes courtes, en 3-3-2.",
           "check": "listen",
           "listen": "parts:lead"
         },
         {
           "id": "lead_do",
           "text": "À toi : touche les 6 notes en pointillé de la mesure 1.",
-          "textPro": "À toi : crée la piste Mélodie (une cloche). Mesure 1 : Fa, Fa, Fa, La♭, La♭, Sol♭, en 3-3-2, notes courtes. « Copier » : elle reste la même sur tous les accords.",
+          "textPro": "À toi : crée la piste Mélodie (« Voix robot »). Mesure 1 : Fa, Fa, Fa, La♭, La♭, Sol♭, en 3-3-2, notes courtes. « Copier » : elle reste la même sur tous les accords.",
           "why": "La même petite phrase du début à la fin : c'est ce qui rend le phonk hypnotique.",
           "check": "notes:lead",
           "length": 16,
           "spot": "notes.track",
           "target": "lead",
           "listen": "parts:lead",
-          "skip": "Sans cowbell, ce n'est plus du phonk."
+          "skip": "Sans la voix robot, ce n'est plus du phonk."
         },
         {
           "id": "lead_2",
@@ -198,12 +207,12 @@
     {
       "id": "chords",
       "title": "La nappe",
-      "why": "Une nappe sombre, discrète, sous la cowbell : elle élargit le son au Refrain et dans les Couplets.",
+      "why": "Une nappe sombre, discrète, sous la voix robot : elle élargit le son au Refrain et dans les Couplets.",
       "steps": [
         {
           "id": "pad_do",
           "text": "À toi : touche la note du bas de chaque accord en pointillé de la mesure 1 : tout l'accord se pose.",
-          "textPro": "À toi : crée la piste Accords (une nappe) : Fa mineur tenu une mesure, puis « Copier » : Sol♭ majeur à la mesure 3, le ♭II du phrygien.",
+          "textPro": "À toi : crée la piste Accords (une nappe) : Fa mineur tenu une mesure, puis « Copier » : Sol♭ majeur au 3e accord, le ♭II du phrygien.",
           "check": "notes:pad",
           "length": 16,
           "spot": "notes.track",
@@ -246,7 +255,7 @@
     {
       "id": "structure",
       "title": "Comprendre les parties",
-      "why": "Le phonk avance par blocs de 8 mesures. Le Couplet garde le beat et la 808 mais retire la cowbell : la place des voix.",
+      "why": "Le phonk avance par blocs de 8 mesures. Le Couplet garde le beat et la 808 mais retire la voix robot : la place des voix.",
       "map": true,
       "steps": [
         {
@@ -257,7 +266,7 @@
         },
         {
           "id": "map_intro",
-          "text": "Écoute l'Intro : la cowbell seule.",
+          "text": "Écoute l'Intro : la voix robot seule.",
           "check": "listen",
           "listen": "part:Intro"
         },
@@ -269,7 +278,7 @@
         },
         {
           "id": "map_couplet",
-          "text": "Écoute le Couplet : le beat et la 808 continuent, la cowbell se tait.",
+          "text": "Écoute le Couplet : le beat et la 808 continuent, la voix robot se tait.",
           "check": "listen",
           "listen": "part:Couplet"
         }
@@ -282,8 +291,8 @@
       "steps": [
         {
           "id": "make_intro",
-          "text": "À toi : crée l'Intro à partir du Refrain : la cowbell seule.",
-          "why": "La cowbell seule fait monter l'attente : quand tout tombe, ça frappe.",
+          "text": "À toi : crée l'Intro à partir du Refrain : la voix robot seule.",
+          "why": "La voix robot seule fait monter l'attente : quand tout tombe, ça frappe.",
           "check": "part:Intro:nokick+nobass",
           "spot": "song.parts",
           "listen": "vs:Intro:Refrain",
@@ -291,7 +300,7 @@
         },
         {
           "id": "make_couplet",
-          "text": "À toi : crée le Couplet à partir du Refrain : sans la cowbell ni le charley ouvert.",
+          "text": "À toi : crée le Couplet à partir du Refrain : sans la voix robot ni le charley ouvert.",
           "check": "part:Couplet:nolead+less",
           "spot": "song.parts",
           "listen": "vs:Refrain:Couplet",
@@ -368,7 +377,7 @@
         {
           "id": "dirt_hear",
           "levels": "f",
-          "text": "Écoute le Refrain : la cowbell, la 808 et la batterie sont toutes saturées, comme une vieille cassette poussée trop fort.",
+          "text": "Écoute le Refrain : la voix robot, la 808 et la batterie sont toutes saturées, comme une vieille cassette poussée trop fort.",
           "check": "listen",
           "listen": "part:Refrain"
         },
@@ -384,7 +393,7 @@
         {
           "id": "clipper",
           "levels": "p",
-          "text": "À toi : dans « Sortie générale », ajoute l'effet « Écrêteur » : il coupe les pointes pour que tout sonne plus fort et plus sale.",
+          "text": "À toi : dans « Sortie générale », ajoute l'effet « Écrêteur doux » : il coupe les pointes pour que tout sonne plus fort et plus sale.",
           "why": "Les producteurs de phonk poussent leur master plus fort que raisonnable : c'est le son du style.",
           "check": "master",
           "spot": "mixer.master",
@@ -400,8 +409,8 @@
       "steps": [
         {
           "id": "levels",
-          "text": "À toi : dans l'onglet « Mix », baisse un peu les curseurs « Accords » et « Mélodie ». Sous le curseur, « Normal » devient « −2 ».",
-          "textPro": "À toi : dans Mix, baisse un peu « Accords » et « Mélodie » : la 808 et le kick devant, la cowbell juste derrière.",
+          "text": "À toi : dans l'onglet « Mix », baisse un peu les curseurs « Accords » et « Mélodie ». Sous le curseur, « Normal » devient « −1 ».",
+          "textPro": "À toi : dans Mix, baisse un peu « Accords » et « Mélodie » : la 808 et le kick devant, la voix robot juste derrière.",
           "check": "changed:volumes:pad,lead",
           "spot": "mixer.strip",
           "target": "pad",
@@ -438,7 +447,7 @@
         {
           "id": "formats",
           "levels": "p",
-          "text": "WAV pour un rappeur qui enregistre dessus (la qualité studio), M4A pour tes amis (un fichier léger), pistes séparées pour un ingénieur du son.",
+          "text": "WAV pour un rappeur qui enregistre dessus (la qualité studio), M4A pour tes amis (un fichier léger).",
           "check": "manual"
         },
         {

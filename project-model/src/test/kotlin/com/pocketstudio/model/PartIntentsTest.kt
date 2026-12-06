@@ -102,8 +102,10 @@ class PartIntentsTest {
         assertEquals(PartIntents.Fill.Toms, PartIntents.fillOf(null))
         val bar = DrumPattern().toggle(kick, 0)
         val toms = PartIntents.withFill(bar, 16, PartIntents.Fill.Toms)
-        assertTrue(toms.lanes[9].hits.isNotEmpty() && toms.lanes[7].hits.isNotEmpty())
-        assertTrue((toms.lanes[9].hits.keys.max()) < (toms.lanes[7].hits.keys.min()))
+        // The high tom (pad 8) then the low one (pad 7); pad 9 is the Snap's, never a tom (lot gr-l1b).
+        assertTrue(toms.lanes[8].hits.isNotEmpty() && toms.lanes[7].hits.isNotEmpty())
+        assertTrue((toms.lanes[8].hits.keys.max()) < (toms.lanes[7].hits.keys.min()))
+        assertTrue("no tom on the Snap's pad", toms.lanes[9].hits.isEmpty())
         val hats = PartIntents.withFill(bar, 16, PartIntents.Fill.Hats)
         assertEquals((8..15).toSet(), hats.lanes[hat].hits.keys)
         assertEquals(2, hats.lanes[hat].hits.getValue(15).repeats)
@@ -204,6 +206,22 @@ class PartIntentsTest {
         assertEquals(PartIntents.FADE_FLOOR, curve[13], 1e-6f)
     }
 
+    /**
+     * Acidcore grave 1: a last part of kick and bass only (no pad, no melody) must not end in silence:
+     * the « Fin » keeps the basses playing under its fade, only the kicks go.
+     */
+    @Test
+    fun anEndingWithoutAPadKeepsTheBassesSoTheSongEndsInMusic() {
+        val base = song()
+        val noPad = base.withTrack(base.track(2).copy(notes = NoteClip())).sanitized()
+        val p = noPad.withEnding()
+        val end = p.song.last()
+        assertEquals(PartIntents.ENDING_LABEL, p.sceneLabel(end.scene))
+        assertTrue(p.allScenes[end.scene].drums.lanes[kick].hits.isEmpty())
+        assertTrue("the bass plays on in the Fin", end.plays(SongPart.inst(1)))
+        assertTrue(p.partView(end).instrumentTracks.any { it.id == 1 && it.notes.notes.isNotEmpty() })
+    }
+
     @Test
     fun energyTakesLayersOutAndPutsThemBack() {
         val p = song()
@@ -235,6 +253,70 @@ class PartIntentsTest {
         assertEquals(3, four.withPartEnergy(1, 3).partEnergy(1))
         // Énergie 3 on a song with no filter curve writes none.
         assertTrue(p.withPartEnergy(1, 3).automation.isEmpty())
+    }
+
+    /** The assistant's Rétro techno song, with its default parts ([all]: every part). */
+    private fun retroTechno(all: Boolean = false): Project {
+        val style = StarterWizard.style("retro_techno")!!
+        val lines = style.lines.associate { it.role to null as PadSample? }
+        val parts = (if (all) StarterWizard.Part.entries.toSet() else StarterWizard.defaultParts(style)).associateWith { StarterWizard.soundsFor(it, style).first() }
+        return StarterWizard.build(style, lines, StarterWizard.Mood.Dark, parts)
+    }
+
+    /** Something sounds in song part [index]: a drum hit, a 303 note or a track's note left open. */
+    private fun Project.heard(index: Int): Boolean {
+        val v = partView(song[index])
+        return v.drums.lanes.any { it.hits.isNotEmpty() } || v.acid.steps.any { it.gate } || v.instrumentTracks.any { it.notes.notes.isNotEmpty() }
+    }
+
+    /** C1 « À énergie 2, chaque partie garde au moins un son qui joue. » (and at 1 too). */
+    @Test
+    fun aLowEnergyNeverLeavesAPartSilent() {
+        for (all in listOf(false, true)) {
+            val p = retroTechno(all)
+            for (i in p.song.indices) {
+                assertTrue("piece $i plays nothing to begin with", p.heard(i))
+                for (level in listOf(2, 1)) assertTrue("parts=$all, énergie $level leaves piece $i (${p.sceneLabel(p.song[i].scene)}) silent", p.withPartEnergy(i, level).heard(i))
+            }
+        }
+    }
+
+    /** C3 « Je règle l'énergie d'un drop une fois : toutes ses pièces suivent. » */
+    @Test
+    fun theEnergyOfAPartGoesToAllItsPieces() {
+        val p = retroTechno(all = true)
+        val drop = p.song.indexOfFirst { p.sceneLabel(it.scene) == "Drop" }
+        val section = p.songSections().first { drop in it }
+        assertTrue("the drop is in pieces: $section", section.count() > 1)
+        for (level in 1..4) {
+            val q = p.withPartEnergy(drop, level)
+            for (j in section) assertEquals("énergie $level, piece $j", level, q.partEnergy(j))
+            // The parts around keep theirs.
+            assertEquals(3, q.partEnergy(section.first - 1))
+            assertEquals(3, q.partEnergy(section.last + 1))
+        }
+    }
+
+    /** C4: the pieces of a part (its variations « Drop 2 », its mixed pieces) make one section of the song. */
+    @Test
+    fun thePiecesOfAPartMakeOneSection() {
+        val p = retroTechno(all = true)
+        val names = p.songSections().map { r -> p.sceneLabel(p.song[r.first].scene).replace(Regex(" \\d+$"), "") }
+        assertEquals(listOf("Intro", "Groove", "Montée", "Drop", "Break", "Montée", "Drop", "Intro"), names)
+        assertEquals(p.song.indices.toList(), p.songSections().flatMap { it.toList() })
+        // Two parts of their own stay apart, even on the same scene.
+        assertEquals(listOf(0..0, 1..1, 2..2), song().songSections())
+    }
+
+    /** C5 « Le + ajoute une mesure ; doubler se fait par un bouton nommé ×2. » */
+    @Test
+    fun plusAddsABarAndDoubleDoubles() {
+        val p = song()
+        assertEquals(4, p.partBarCount(1))
+        assertEquals(5, p.addPartBars(1, 1).partBarCount(1))
+        assertEquals(3, p.addPartBars(1, -1).partBarCount(1))
+        assertEquals(8, p.doublePart(1).partBarCount(1))
+        assertEquals(1, p.addPartBars(1, -10).partBarCount(1))
     }
 
     @Test

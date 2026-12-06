@@ -125,9 +125,11 @@ class SpacesTest {
         // Mon morceau: the parts and « Mes pistes », the « Lead » named « Mélodie ».
         compose.onNodeWithTag("simple_tracks").assertExists()
         compose.onNodeWithTag("simple_track_${h.inst("Lead")}").assertTextContains("Mélodie", substring = true)
-        // No ⤴ twice: « Envoyer » is a tab, the rest is in « ⋯ ».
+        // No ⤴ twice: « Envoyer » is a tab, the rest is in « ⋯ », once, at the thumb (MISC-07, principle 14).
         compose.onNodeWithTag("top_share").assertDoesNotExist()
-        compose.onNodeWithTag("top_more").assertIsDisplayed()
+        compose.onNodeWithTag("thumb_share").assertDoesNotExist()
+        compose.onNodeWithTag("top_more").assertDoesNotExist()
+        compose.onNodeWithTag("thumb_more").assertIsDisplayed()
         for (t in listOf("Morceau", "Rythme", "Clavier", "Mix", "Envoyer")) {
             tap("tab_simple_$t")
             for (jargon in listOf("Lead", "303", "Quantifier")) {
@@ -185,7 +187,7 @@ class SpacesTest {
         compose.onNodeWithTag("tab_simple_Morceau").assertIsDisplayed()
         assertEquals(before, h.vm.project.value)
         // Back with « ⋯ › Mode complet »: the same project, nothing to undo.
-        tap("top_more")
+        tap("thumb_more")
         tap("plus_mode")
         tap("mode_card_pro")
         assertFalse(SettingsStore.state.value.simpleMode)
@@ -203,7 +205,7 @@ class SpacesTest {
         // And from the top bar's chip: its window says what changes, the other card switches.
         compose.onNodeWithTag("top_mode_text", useUnmergedTree = true).assertTextEquals("Simple")
         tap("top_mode")
-        compose.onNodeWithText("Ton morceau ne change pas : seuls les écrans et les mots changent. Ce projet garde le mode choisi.").assertExists()
+        compose.onNodeWithText("Ton morceau ne change pas : seuls les écrans et les mots changent. Il garde le mode choisi.").assertExists()
         tap("mode_card_pro")
         assertFalse(SettingsStore.state.value.simpleMode)
         compose.onNodeWithTag("mode_switch").assertDoesNotExist()
@@ -231,7 +233,7 @@ class SpacesTest {
         compose.onNodeWithTag("welcome").assertExists()
         assertFalse(SettingsStore.state.value.guideSeen)
         tap("welcome_learn")
-        compose.onNodeWithText("Avec le tuto Facile").assertExists()
+        compose.onNodeWithText("Avec le tuto Simple").assertExists()
         tap("mode_card_pro")
         assertFalse(SettingsStore.state.value.simpleMode)
         compose.onNodeWithTag("tuto_chooser").assertExists()

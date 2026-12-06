@@ -333,31 +333,53 @@ private fun RemixPanes(
     ui: RemixUi, actions: RemixActions, openBoard: () -> Unit, openCut: () -> Unit, cutSong: (StemSet) -> Unit, cutFor: String?,
     pick: () -> Unit, download: () -> Unit,
 ) {
-    // On a tablet: the remix in the project and a new separation on the left, the separated songs on the right.
+    // On a tablet: the remix in the song and a new separation on the left, the separated songs on the right.
     // Nothing separated yet: one column at a reading width.
-    if (ui.sets.isEmpty()) {
-        com.pocketstudio.ui.ReadingWidth {
-            Column(
-                Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(12.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) { RemixStart(ui, actions, openBoard, openCut, pick, download) }
+    // Tour 10, T10 (Remix): on a lying tablet the columns are short; they sit centred in the screen's height instead
+    // of leaving a band of empty background under them.
+    val cards: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit = {
+        ui.sets.forEach { set ->
+            StemCard(
+                set, ui.preview?.takeIf { it.setId == set.id }, !ui.home && ui.remix.setId == set.id, actions, projectLine(ui).takeIf { !ui.home }, ui.home,
+                // Control Ba-2 (A8): the song in the project with its stems in gets « Découper la chanson » from the
+                // thumb row below; its card does not repeat it as « Découper ce que je veux » (one button per action).
+                cut = { cutSong(set) }.takeIf { !ui.home && !(ui.remix.setId == set.id && ui.board?.setId == set.id) },
+                cutWaiting = cutFor == set.id && ui.remix.setId == set.id,
+            )
         }
-    } else {
-        com.pocketstudio.ui.AdaptivePanes(
-            spacing = 12.dp,
-            first = { RemixStart(ui, actions, openBoard, openCut, pick, download) },
-            second = {
-                ui.sets.forEach { set ->
-                    StemCard(
-                        set, ui.preview?.takeIf { it.setId == set.id }, !ui.home && ui.remix.setId == set.id, actions, projectLine(ui).takeIf { !ui.home }, ui.home,
-                        // Control Ba-2 (A8): the song in the project with its stems in gets « Découper la chanson » from the
-                        // thumb row below; its card does not repeat it as « Découper ce que je veux » (one button per action).
-                        cut = { cutSong(set) }.takeIf { !ui.home && !(ui.remix.setId == set.id && ui.board?.setId == set.id) },
-                        cutWaiting = cutFor == set.id && ui.remix.setId == set.id,
-                    )
+    }
+    val start: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit = { RemixStart(ui, actions, openBoard, openCut, pick, download) }
+    val phoneScroll = rememberScrollState()
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
+        val lying = com.pocketstudio.ui.twoPanes(maxWidth, maxHeight)
+        val height = maxHeight
+        @Composable
+        fun centred(m: Modifier, content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) {
+            Column(m.verticalScroll(rememberScrollState())) {
+                Column(
+                    Modifier.fillMaxWidth().heightIn(min = height).padding(horizontal = 6.dp, vertical = 12.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically), content = content,
+                )
+            }
+        }
+        when {
+            ui.sets.isEmpty() && lying -> com.pocketstudio.ui.ReadingWidth { centred(Modifier.fillMaxSize().padding(horizontal = 6.dp), start) }
+            lying -> Row(Modifier.fillMaxSize().padding(horizontal = 6.dp)) {
+                centred(Modifier.weight(1f).fillMaxHeight(), start)
+                centred(Modifier.weight(1f).fillMaxHeight(), cards)
+            }
+            // REV-89 (L23): one column and one scroll, with or without songs: the first song no longer swaps the
+            // column for a new one back at its top.
+            else -> com.pocketstudio.ui.ReadingWidth {
+                Column(
+                    Modifier.fillMaxSize().verticalScroll(phoneScroll).padding(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    start()
+                    cards()
                 }
-            },
-        )
+            }
+        }
     }
 }
 
@@ -427,7 +449,7 @@ private fun RemixStart(ui: RemixUi, actions: RemixActions, openBoard: () -> Unit
                     }
                 }
                 Text(
-                    tr("%d minutes au maximum. Les %d derniers morceaux séparés sont gardés, et ceux qu'un projet utilise.", SeparationService.MAX_SECONDS / 60, StemStore.KEEP),
+                    tr("%d minutes au maximum. Les %d dernières chansons séparées sont gardées, et celles qu'un de tes morceaux utilise.", SeparationService.MAX_SECONDS / 60, StemStore.KEEP),
                     style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
                 )
             }
@@ -504,7 +526,7 @@ private fun InProject(ui: RemixUi, actions: RemixActions, openBoard: () -> Unit,
         // Remix testers (Mehdi): the project's key was hidden in Structure › Parties; both keys where the voice is worked.
         val songKey = ui.sets.firstOrNull { it.id == r.setId }?.info?.keyLabel
         if (ui.projectKey != null && songKey != null) {
-            Text(tr("Tonalité : projet en %1\$s, chanson en %2\$s", ui.projectKey, songKey), style = MaterialTheme.typography.bodySmall,
+            Text(tr("Tonalité : ton morceau en %1\$s, la chanson en %2\$s", ui.projectKey, songKey), style = MaterialTheme.typography.bodySmall,
                 color = Neon.TextSecondary, modifier = Modifier.testTag("remix_keys"))
         }
         if (ui.board != null) {
@@ -524,8 +546,7 @@ private fun InProject(ui: RemixUi, actions: RemixActions, openBoard: () -> Unit,
         if (r.songBpm > 0 && kotlin.math.abs(ui.projectBpm - r.songBpm) > 0.05) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    if (r.followTempo) tr("Le morceau (%.1f BPM) suit le tempo du projet (%.1f BPM), sans changer de hauteur.", r.songBpm, ui.projectBpm)
-                    else tr("Le projet est à %.1f BPM, le morceau à %.1f : les pistes gardent leur vitesse et se décalent.", ui.projectBpm, r.songBpm),
+                    tempoLine(r.followTempo, r.songBpm, ui.projectBpm),
                     style = MaterialTheme.typography.bodySmall, color = if (r.followTempo) Neon.TextSecondary else Neon.Amber,
                     modifier = Modifier.weight(1f),
                 )
@@ -621,7 +642,7 @@ private fun InProject(ui: RemixUi, actions: RemixActions, openBoard: () -> Unit,
                 tr("« → Pad » copie les mesures choisies sur un pad libre (jamais sur un son que ton rythme joue), « → Live » sur un pad live libre (Live › Pads) pour lancer et couper chaque partie en rythme."),
             style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
         )
-        TextButton(onClick = actions.clearRemix, modifier = Modifier.testTag("remix_clear")) { Text(tr("Retirer du projet")) }
+        TextButton(onClick = actions.clearRemix, modifier = Modifier.testTag("remix_clear")) { Text(tr("Retirer du morceau")) }
     }
     // Audit ultra round 1, n° 2: no pad free: the user picks it (never « replace the selected pad? »).
     ui.padAsk?.let { ask ->
@@ -768,15 +789,15 @@ private val CUT_FADES = listOf(
 /** Asks before deleting a separated song; refuses while a project plays it along. */
 @Composable
 private fun DeleteStemsDialog(set: StemSet, inProject: Boolean, onDelete: () -> Unit, onDismiss: () -> Unit) {
-    val users = (listOfNotNull(tr("le projet ouvert").takeIf { inProject }) + set.usedBy.map { tr("« %s »", com.pocketstudio.model.DefaultNames.shown(it)) }).distinct()
+    val users = (listOfNotNull(tr("le morceau ouvert").takeIf { inProject }) + set.usedBy.map { tr("« %s »", com.pocketstudio.model.DefaultNames.shown(it)) }).distinct()
     if (users.isNotEmpty()) {
         ScaledAlertDialog(
             onDismissRequest = onDismiss,
             title = { Text(tr("Morceau utilisé")) },
             text = {
-                Text(tr("« %s » joue dans %s. Retire-le d'abord de ce projet (« Retirer du projet ») pour pouvoir le supprimer.", set.name, users.joinToString(", ")))
+                Text(tr("« %s » joue dans %s. Retire-le d'abord de ce morceau (« Retirer du morceau ») pour pouvoir le supprimer.", set.name, users.joinToString(", ")))
             },
-            confirmButton = { TextButton(onClick = onDismiss, modifier = Modifier.testTag("delete_stems_ok")) { Text("OK") } },
+            confirmButton = { TextButton(onClick = onDismiss, modifier = Modifier.testTag("delete_stems_ok")) { Text(tr("OK")) } },
             modifier = Modifier.testTag("delete_stems_dialog"),
         )
     } else {
@@ -804,7 +825,7 @@ fun keyLabel(h: com.pocketstudio.model.Harmony, english: Boolean): String? = whe
 
 /** « Ton projet : 174 BPM · Fa mineur », to compare with the song before playing it along. */
 private fun projectLine(ui: RemixUi): String =
-    tr("Ton projet : %s", listOfNotNull("%.0f BPM".format(ui.projectBpm), ui.projectKey).joinToString(" · "))
+    tr("Ton morceau : %s", listOfNotNull("%.0f BPM".format(ui.projectBpm), ui.projectKey).joinToString(" · "))
 
 @Composable
 private fun StemCard(
@@ -857,7 +878,7 @@ private fun StemCard(
                 Text(tr("Autres choix…"))
             }
         } else if (!inProject) {
-            val use: @Composable () -> Unit = { Text(tr("Jouer avec le projet")) }
+            val use: @Composable () -> Unit = { Text(tr("Jouer avec mon morceau")) }
             if (cut != null) OutlinedButton(onClick = { actions.useSong(set) }, modifier = Modifier.fillMaxWidth().testTag("use_${set.id}")) { use() }
             else Button(onClick = { actions.useSong(set) }, modifier = Modifier.fillMaxWidth().testTag("use_${set.id}")) { use() }
         }
@@ -944,16 +965,24 @@ private fun Waveform(peaks: FloatArray, playhead: Float, start: Float, dimmed: B
 
 
 
+/** The line under a song in the project: its tempo against the song's (G-7). */
+internal fun tempoLine(followTempo: Boolean, songBpm: Double, projectBpm: Double): String =
+    if (followTempo) tr("La chanson (%s BPM) se cale sur le tempo de ton morceau (%s BPM), sans changer de hauteur.", bpm(songBpm), bpm(projectBpm))
+    else tr("Ton morceau est à %s BPM, la chanson à %s BPM : les pistes gardent leur vitesse et se décalent.", bpm(projectBpm), bpm(songBpm))
+
+/** A tempo as people say it: « 120 », or « 120,5 » with the language's decimal mark. */
+private fun bpm(v: Double): String =
+    if (v == Math.rint(v)) v.toLong().toString() else String.format(com.pocketstudio.model.i18n.I18n.lang.locale, "%.1f", v)
+
 /** Step 5a: the song's colour, the same on every screen (its chip in Sons, its folder in Structure, its strip, its Live column). */
 val SONG_COLOR = androidx.compose.ui.graphics.Color(0xFFBA68C8)
 
 /** The colour of stem [stem] (engine order: drums, bass, other, vocals) on every screen. */
-fun stemColor(stem: Int): androidx.compose.ui.graphics.Color = when (stem) {
-    0 -> androidx.compose.ui.graphics.Color(0xFF9575CD)
-    1 -> androidx.compose.ui.graphics.Color(0xFFFF8A65)
-    2 -> androidx.compose.ui.graphics.Color(0xFF4FC3F7)
-    else -> androidx.compose.ui.graphics.Color(0xFF81C784)
-}
+fun stemColor(stem: Int): androidx.compose.ui.graphics.Color =
+    // Tour 10, mo29: a stem keeps its sound family's colour, the same as on the Stems board (drums, bass, other, vocals).
+    com.pocketstudio.app.sounds.SoundLooks.of(
+        when (stem) { 0 -> "batterie"; 1 -> "basse"; 2 -> "claviers"; else -> "voix" },
+    ).color
 
 /**
  * Step 5a, Mix: « Les 4 pistes de Boys » under the console: each stem's volume, Solo and Muet,

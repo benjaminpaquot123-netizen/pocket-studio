@@ -1,5 +1,6 @@
 package com.pocketstudio.app.report
 
+import com.pocketstudio.app.oneMore
 import android.content.Intent
 import android.net.Uri
 import androidx.activity.ComponentActivity
@@ -158,7 +159,7 @@ class BugReportFlowTest {
     @Test
     fun theSimpleModesMenuHasIt() {
         start(simple = true)
-        tap("top_more")
+        tap(compose.oneMore())
         tap("plus_bug")
         waitFor("the sheet") { exists("bug_sheet") }
     }

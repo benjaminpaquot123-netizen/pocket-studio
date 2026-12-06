@@ -1,6 +1,7 @@
 package com.pocketstudio.app.guide
 
 import androidx.compose.ui.test.hasTestTag
+import com.github.takahirom.roborazzi.captureScreenRoboImage
 import com.pocketstudio.app.human.HumanTester
 import com.pocketstudio.app.human.SeatOptions
 import com.pocketstudio.model.i18n.Lang
@@ -61,7 +62,19 @@ class Tour7Guide2LookTest : HumanTester("t7-guide2-look") {
         assertTrue("$tag off the screen at $at\n" + screenLines().joinToString("\n"), at!!.first >= 0f && at.second in 0f..screenHeight.toFloat())
     }
 
-    private fun shot(name: String) = shot(File("screenshots/tour7/guide2_$name.png"))
+    /**
+     * Lot CAPTURES-SUITE, I2: the shot follows Roborazzi's own circuit (recorded on record, compared on compare: no
+     * rewrite of app/screenshots at each pass, as [HumanTester.shot] does), with the song stopped first, so the
+     * playhead stands still and a pass looks like the one before.
+     */
+    private fun shot(name: String) {
+        if (rhythm()?.transport?.value?.playing == true) {
+            compose.runOnUiThread { rhythm()?.stop() }
+            act("attends 1")
+        }
+        act("attends 0.5")
+        captureScreenRoboImage(File("screenshots/tour7/guide2_$name.png").path)
+    }
 
     private fun look(simple: Boolean, font: Int) {
         val mode = if (simple) "simple" else "pro"

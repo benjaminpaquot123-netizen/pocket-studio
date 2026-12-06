@@ -18,6 +18,7 @@
   "Dans le Live, REC enregistre tout ce que tu joues (cases, pads, effets, notes). À l'arrêt, ta prise devient ton morceau : une nouvelle version, ou ajoutée à la suite. « Annuler » la retire d'un coup ; l'ancien morceau reste dans « Versions ».": "Live में REC वो सब रिकॉर्ड करता है जो तुम बजाते हो (खाने, पैड, इफ़ेक्ट, नोट्स)। रुकने पर तुम्हारा टेक तुम्हारा गाना बन जाता है: नया वर्ज़न, या उसके बाद जुड़ा हुआ। “कैंसल” उसे एक बार में हटा देता है; पुराना गाना “वर्ज़न” में रहता है।",
   "dès %s": "%s से",
   "Frappe forte : un autre son. Le son du pad garde les coups doux.": "ज़ोर की थाप: दूसरी आवाज़। पैड की अपनी आवाज़ हल्की थापों के लिए रहती है।",
+  "Pad calé au tempo : ses couches ne jouent pas. Remets-le à sa vitesse pour les entendre.": "पैड टेम्पो पर सेट है: इसकी परतें नहीं बजतीं। उन्हें सुनने के लिए इसे इसकी अपनी गति पर वापस लाएँ।",
   "format audio illisible": "ऑडियो फ़ॉर्मैट पढ़ा नहीं जा सकता",
   "Pages et packs": "पेज और पैक",
   "Garde le doigt sur un effet : il joue tant que tu appuies, puis tout revient. Filtre et Roulement : monte le doigt pour régler le son ou la vitesse des coups. Avec « Plus » : Montée (un souffle qui monte), Chute (la musique freine), Bégaie (le son se hache).": "किसी इफ़ेक्ट पर उंगली रखे रहो: जब तक दबाओगे, वह बजेगा, फिर सब पहले जैसा। फ़िल्टर और रोल: आवाज़ या हिट की रफ़्तार बदलने के लिए उंगली ऊपर ले जाओ। “और” में: बिल्ड-अप (ऊपर चढ़ती सरसराहट), ड्रॉप (म्यूज़िक धीमा होता है), हकलाहट (आवाज़ टुकड़ों में कटती है)।",
@@ -52,7 +53,16 @@
   "Avec les envois, chaque piste garde sa réverbe et son écho. Sans, ils sont dans des fichiers à part : tu les règles toi-même dans l'autre logiciel.": "सेंड्स के साथ हर ट्रैक अपना रिवर्ब और इको रखता है। बिना सेंड्स के वे अलग फ़ाइलों में होते हैं: उन्हें दूसरे सॉफ़्टवेयर में खुद सेट करो।",
   "D'autres sons pour le même pad, selon la force du coup : les coups doux gardent le son du pad, les coups forts en jouent un autre. La batterie sonne plus vivante.": "एक ही पैड के लिए दूसरी आवाज़ें, हिट की ताक़त के हिसाब से: हल्के हिट पैड की आवाज़ रखते हैं, ज़ोरदार हिट दूसरी आवाज़ बजाते हैं। ड्रम ज़्यादा जीवंत लगते हैं।",
   "%1$s LUFS au lieu de %2$s : plus fort, le son s'écraserait.": "%2$s की जगह %1$s LUFS: इससे तेज़ करने पर आवाज़ पिचक जाती।",
+  "Drop : %1$s LUFS au lieu de %2$s : plus fort, le son s'écraserait.": "ड्रॉप: %2$s की जगह %1$s LUFS: इससे तेज़ करने पर आवाज़ पिचक जाती।",
   "Le master s'arrête avant d'écraser les coups : le morceau garde son punch, un peu moins fort que la cible.": "मास्टर हिट्स को पिचकाने से पहले रुक जाता है: गाना अपना पंच रखता है, टारगेट से थोड़ा धीमा।",
   "Gros pads": "बड़े पैड्स",
-  "Projets retrouvés dans la sauvegarde du téléphone : %d. Leurs sons n'y étaient pas : choisis-les à nouveau sur les pads et les pistes.": "फ़ोन के बैकअप में मिले प्रोजेक्ट: %d. उनकी आवाज़ें उसमें नहीं थीं: पैड और ट्रैक पर उन्हें फिर से चुनो."
+  "Projets retrouvés dans la sauvegarde du téléphone : %d. Leurs sons n'y étaient pas : choisis-les à nouveau sur les pads et les pistes.": "फ़ोन के बैकअप में मिले प्रोजेक्ट: %d. उनकी आवाज़ें उसमें नहीं थीं: पैड और ट्रैक पर उन्हें फिर से चुनो.",
+  "Sans style": "कोई शैली नहीं",
+  "Style du morceau vide : %s ▾": "खाली गाने की शैली: %s ▾",
+  "Toutes les parties, sans les longues reprises : un titre d'environ 3 minutes.": "सारे हिस्से, लंबे दोहराव के बिना: लगभग 3 मिनट का गाना।",
+  "1 passage": "1 हिस्सा",
+  "%d passages": "%d हिस्से",
+  "1 partie différente": "1 अलग पार्ट",
+  "%d parties différentes": "%d अलग पार्ट",
+  "« Partager » renomme « %s » en « %s ».": "“शेयर करें” “%s” का नाम बदलकर “%s” कर देता है।"
 }

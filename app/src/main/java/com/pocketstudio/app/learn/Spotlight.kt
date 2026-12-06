@@ -118,10 +118,24 @@ class SpotRegistry {
         val match = if (id.endsWith("*")) spots.entries.firstOrNull { it.key.startsWith(id.dropLast(1)) }?.value else spots[id]
         val node = match?.owner as? SpotNode ?: return false
         // What it names to keep in sight with it, above it (the drum grid's bar pages and tuto line over its cells).
-        val above = if (!withHead) 0f else node.revealFrom.mapNotNull { (spots[it]?.owner as? SpotNode)?.windowTop }.minOrNull()
-            ?.let { node.windowTop - it }?.takeIf { it > 0f } ?: 0f
-        node.reveal(roomBelow(REVEAL_MARGIN_PX), above)
+        val tops = if (!withHead) emptyList() else node.revealFrom.mapNotNull { (spots[it]?.owner as? SpotNode)?.windowTop }.filter { it < node.windowTop }
+        val above = maxOf(tops.minOrNull()?.let { node.windowTop - it } ?: 0f, node.roomAbovePx)
+        // Lot rouges3: the nearest of them (the tuto's line right over the cells), what a very big font keeps with the first row.
+        val near = tops.maxOrNull()?.let { node.windowTop - it } ?: 0f
+        node.reveal(roomBelow(REVEAL_MARGIN_PX), above, near)
         return true
+    }
+
+    /**
+     * Tour 9, T22: [targets] in the order a reveal tries them. Those that keep others of [targets] in sight with them
+     * ([Modifier.spot]'s revealFrom: a step's two knobs) come first, the lowest on the screen first, so the others,
+     * above it, come along (Plaits draws « Résonance » over « Coupure »); any other order is kept as it is.
+     */
+    fun revealOrder(targets: List<String>): List<String> {
+        val linked = targets.mapNotNull { id -> (spots[id]?.owner as? SpotNode)?.takeIf { n -> n.revealFrom.any { it in targets } }?.let { id to it.windowTop } }
+        if (linked.isEmpty()) return targets
+        val first = linked.sortedByDescending { it.second }.map { it.first }
+        return first + targets.filter { it !in first }
     }
 
     /** Where control [id] is in the window (null: not on the screen). A [id] ending with « * » matches a prefix. */
@@ -144,16 +158,19 @@ val LocalSpots = staticCompositionLocalOf<SpotRegistry?> { null }
  * This control is [id] for the missions, and [label] (a few words, already translated) in the
  * « ? » labels of the screen. Does nothing outside the app's registry (tests, previews).
  */
-fun Modifier.spot(id: String, label: String? = null, revealFrom: List<String> = emptyList()): Modifier = this then SpotElement(id, label, revealFrom)
+fun Modifier.spot(id: String, label: String? = null, revealFrom: List<String> = emptyList(), roomAbove: androidx.compose.ui.unit.Dp = 0.dp): Modifier =
+    this then SpotElement(id, label, revealFrom, roomAbove)
 
 /** [spot] as a modifier node: it reads the registry where it is attached and leaves it when detached. */
-private data class SpotElement(val id: String, val label: String?, val revealFrom: List<String>) : androidx.compose.ui.node.ModifierNodeElement<SpotNode>() {
-    override fun create() = SpotNode(id, label, revealFrom)
+private data class SpotElement(val id: String, val label: String?, val revealFrom: List<String>, val roomAbove: androidx.compose.ui.unit.Dp) :
+    androidx.compose.ui.node.ModifierNodeElement<SpotNode>() {
+    override fun create() = SpotNode(id, label, revealFrom, roomAbove)
     override fun update(node: SpotNode) {
         if (node.id != id) node.leave()
         node.id = id
         node.label = label
         node.revealFrom = revealFrom
+        node.roomAbove = roomAbove
     }
 }
 
@@ -161,7 +178,11 @@ private data class SpotElement(val id: String, val label: String?, val revealFro
  * [revealFrom]: the spots above this one that a reveal keeps in sight with it (from the highest of
  * those there), when the screen has room for both; else from them down, as far as it goes.
  */
-internal class SpotNode(var id: String, var label: String?, var revealFrom: List<String> = emptyList()) : Modifier.Node(),
+internal class SpotNode(
+    var id: String, var label: String?, var revealFrom: List<String> = emptyList(),
+    /** Room a reveal keeps free over it (the song's add buttons: the part an add puts right above them). */
+    var roomAbove: androidx.compose.ui.unit.Dp = 0.dp,
+) : Modifier.Node(),
     androidx.compose.ui.node.GlobalPositionAwareModifierNode,
     androidx.compose.ui.node.CompositionLocalConsumerModifierNode {
     private var registry: SpotRegistry? = null
@@ -176,6 +197,9 @@ internal class SpotNode(var id: String, var label: String?, var revealFrom: List
 
     /** [REVEAL_TOP] in pixels: what a reveal keeps free over it. */
     internal val fadePx: Float get() = if (isAttached) with(currentValueOf(androidx.compose.ui.platform.LocalDensity)) { REVEAL_TOP.toPx() } else 0f
+
+    /** [roomAbove] in pixels. */
+    internal val roomAbovePx: Float get() = if (isAttached) with(currentValueOf(androidx.compose.ui.platform.LocalDensity)) { roomAbove.toPx() } else 0f
 
     override fun onGloballyPositioned(coordinates: androidx.compose.ui.layout.LayoutCoordinates) {
         width = coordinates.size.width.toFloat()
@@ -194,7 +218,7 @@ internal class SpotNode(var id: String, var label: String?, var revealFrom: List
      * tuto's panel) and [above] pixels over it in sight too. Too tall for the screen, its top goes
      * first (what is above it, then itself): A1, the tuto's « Mesure 2 · 3 cases → » went off the top.
      */
-    fun reveal(below: Float = 0f, above: Float = 0f) {
+    fun reveal(below: Float = 0f, above: Float = 0f, near: Float = above) {
         if (isAttached) coroutineScope.launch {
             runCatching {
                 if (width > 0f && height > 0f) {
@@ -207,14 +231,31 @@ internal class SpotNode(var id: String, var label: String?, var revealFrom: List
                     // Tour 5, chantier 4 (TutoBigFontTest): with the phone's font very big there is no room for both; what is
                     // named above it (the tuto's line, « Rumble · Encore 4 cases ») comes back in sight with the control's
                     // first row: the line says what to do there. A no-op whenever both fit.
-                    if (above > 0f && currentValueOf(androidx.compose.ui.platform.LocalDensity).fontScale >= BIG_FONT) {
-                        bringIntoView { Rect(0f, -above, width, minOf(height, 1f)) }
+                    // Lot rouges3 (T9PanelTargetTest, ch. 12 fill, Japanese at 200 % on 360 dp): from the highest of them (the bar
+                    // pages on two rows, then the line) the room asked was taller than the page's room left over the panel; the
+                    // view kept its top and the cells went back under the panel. Only the nearest one ([near], the line).
+                    if (near > 0f && currentValueOf(androidx.compose.ui.platform.LocalDensity).fontScale >= BIG_FONT) {
+                        bringIntoView { Rect(0f, -near, width, minOf(height, 1f)) }
                     }
                     // Round 5 (lot « bloquants »): coming back up from a control far below (the tutorials' Swing, under the
                     // drum grid), the grid stayed with its top under « Partie : A »: its top line brought in last.
                     androidx.compose.runtime.withFrameNanos { }
                     val shown = registry?.find(id)
                     if (shown != null && shown.top > windowTop + 2f) bringIntoView { Rect(0f, -fade, width, minOf(height, 1f)) }
+                    // Tour 9, T27 (a knob in the low room over the tuto's panel, phone at 130 %): with the fade and the margin
+                    // kept, its foot (the slider) stayed under the panel though it fits whole over it; then whole, its foot
+                    // right on the panel's top (part of it in the page's fade). A no-op when it is not cut by the panel or
+                    // taller than the room over it.
+                    val r = registry
+                    val now = r?.find(id)
+                    if (r != null && now != null && r.windowHeight > 0f && r.coverTop < r.windowHeight && now.bottom < windowTop + height - 1f &&
+                        now.bottom >= r.coverTop - 1f && height <= r.coverTop - (now.top - fade)
+                    ) bringIntoView { Rect(0f, 0f, width, height + (r.windowHeight - r.coverTop)) }
+                    // Tour 9, series 4, T3 (ch. 12, phone360 over the tuto's panel): the song's add buttons, taller than the room,
+                    // came with their top on the page's edge; the part an add puts right above them could not show while they
+                    // stayed under the finger. The room asked over it ([roomAbove]) comes first then. A no-op without it.
+                    val room = roomAbovePx
+                    if (room > 0f) bringIntoView { Rect(0f, -room - fade, width, minOf(height, 1f)) }
                 } else bringIntoView()
             }
         }
@@ -339,6 +380,9 @@ fun HelpLabelsOverlay(registry: SpotRegistry, hide: () -> Unit, reportBug: (() -
                     val left = x.coerceIn(0f, max(0f, width - w))
                     return Rect(left, y, left + w, y + h)
                 }
+                // Tour 10 G-5 (130 %: « Tempo » on the BPM, « Opnemen » on its icon): never on its own control any more;
+                // where the six places next to it are taken, a step further out (a label's height more) before giving up.
+                val step = h + gap
                 val around = listOf(
                     at(r.center.x - w / 2f, r.bottom + gap),
                     at(r.center.x - w / 2f, r.top - gap - h),
@@ -346,16 +390,29 @@ fun HelpLabelsOverlay(registry: SpotRegistry, hide: () -> Unit, reportBug: (() -
                     at(r.right - w, r.bottom + gap),
                     at(r.right + gap, r.center.y - h / 2f),
                     at(r.left - gap - w, r.center.y - h / 2f),
-                )
-                // On its own control (its lower edge, inside it).
-                val inside = at(r.center.x - w / 2f, (r.bottom - h - 2.dp.toPx()).coerceAtLeast(r.top))
-                fun clearOfLabels(c: Rect) = onScreen(c) && placed.none { it.overlaps(c) }
+                    at(r.left, r.top - gap - h),
+                    at(r.right - w, r.top - gap - h),
+                    at(r.right + gap, r.bottom + gap),
+                    at(r.left - gap - w, r.bottom + gap),
+                    at(r.right + gap, r.top - gap - h),
+                    at(r.left - gap - w, r.top - gap - h),
+                ) + (1..2).flatMap { k ->
+                    listOf(
+                        at(r.center.x - w / 2f, r.bottom + gap + k * step),
+                        at(r.center.x - w / 2f, r.top - gap - h - k * step),
+                        at(r.left, r.bottom + gap + k * step),
+                        at(r.right - w, r.bottom + gap + k * step),
+                    )
+                }
+                // Never on what it names (sliding sideways to stay on the screen may bring it back over it).
+                fun offOwn(c: Rect) = !c.deflate(1f).overlaps(r)
+                fun clearOfLabels(c: Rect) = onScreen(c) && offOwn(c) && placed.none { it.overlaps(c) }
                 // Free: over no other control at all.
                 fun free(c: Rect) = clearOfLabels(c) && controls.indices.none { j -> j != i && controls[j].overlaps(c) } && others.none { it.overlaps(c) }
                 // Else over a corner of another control at most: never on its middle, where its icon or word is.
                 fun middle(o: Rect) = o.deflate(min(o.width, o.height) * 0.3f)
                 fun light(c: Rect) = clearOfLabels(c) && controls.indices.none { j -> j != i && middle(controls[j]).overlaps(c) } && others.none { middle(it).overlaps(c) }
-                val spot = (around + inside).firstOrNull(::free) ?: (around + inside).firstOrNull(::light)
+                val spot = around.firstOrNull(::free) ?: around.firstOrNull(::light)
                 if (spot != null) placed += spot
                 spot?.let { it.left.roundToInt() to it.top.roundToInt() }
             }
@@ -469,15 +526,25 @@ private fun androidx.compose.foundation.layout.BoxScope.BoxLayoutHalf(target: Re
  * frames to put it), then, once the scroll settled, recorded for the tests ([SpotChecks]).
  */
 suspend fun revealAndCheck(registry: SpotRegistry, targets: List<String>) {
+    val found = revealTargets(registry, targets)
+    SpotChecks.record(registry, targets, found)
+}
+
+/**
+ * [revealAndCheck] without the record: the first of [targets] there (in [SpotRegistry.revealOrder]) scrolled into view
+ * above the tuto's panel; false when none came on the screen in time. Tour 9, T27: « Régler le son de la piste ↓ »
+ * lands on the knobs a step names this way.
+ */
+suspend fun revealTargets(registry: SpotRegistry, targets: List<String>): Boolean {
     var found = false
     for (i in 0 until REVEAL_TRIES) {
-        if (targets.any { registry.reveal(it) }) { found = true; break }
+        if (registry.revealOrder(targets).any { registry.reveal(it) }) { found = true; break }
         kotlinx.coroutines.delay(REVEAL_WAIT_MS)
     }
     kotlinx.coroutines.delay(REVEAL_SETTLE_MS)
     // A screen too short for what is over the target too (the cells' line, the tuto's panel unfolded): the target alone, it comes first.
-    if (found && registry.hidden(targets) != null && targets.any { registry.reveal(it, withHead = false) }) kotlinx.coroutines.delay(REVEAL_SETTLE_MS)
-    SpotChecks.record(registry, targets, found)
+    if (found && registry.hidden(targets) != null && registry.revealOrder(targets).any { registry.reveal(it, withHead = false) }) kotlinx.coroutines.delay(REVEAL_SETTLE_MS)
+    return found
 }
 
 /** A scroll into view takes this long at most. */

@@ -8,6 +8,8 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -23,6 +25,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.pocketstudio.model.Buses
@@ -79,7 +85,10 @@ fun effectsSummary(inserts: List<Insert>, sends: List<Float> = emptyList()): Str
 @Composable
 fun SendSliders(ch: Int, sends: List<Float>, actions: MixerActions) {
     // « Tuto de A à Z »: the send its step asks for, dotted and brought into view (« Je le fais » opened this box).
-    val asked = com.pocketstudio.app.tuto.TutoHints.send?.takeIf { it.first == ch }?.second
+    // DIALOG-04: also when the user opened, by hand, the box of another strip the step names.
+    val asked = com.pocketstudio.app.tuto.TutoHints.send?.takeIf { it.first == ch }?.second ?: com.pocketstudio.app.tuto.TutoHints.sendBusFor(ch)
+    // The note is this box's: « à régler ici » names [ch]'s strip, whichever box the step itself pointed at.
+    val note = com.pocketstudio.app.tuto.TutoHints.sendNoteFor(ch) ?: com.pocketstudio.app.tuto.TutoHints.sendNote
     sends.forEachIndexed { bus, level ->
         val wanted = bus == asked
         val bring = androidx.compose.runtime.remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
@@ -96,7 +105,7 @@ fun SendSliders(ch: Int, sends: List<Float>, actions: MixerActions) {
             Modifier.fillMaxWidth().bringIntoViewRequester(bring).then(com.pocketstudio.app.tuto.tutoDashed()).padding(6.dp).testTag("tuto_send_$bus"),
         ) {
             // Testers (lot « tuto 4 »): which of the step's strips is done, which is this one.
-            com.pocketstudio.app.tuto.TutoHints.sendNote?.let { Text(it, style = MaterialTheme.typography.labelMedium, color = Neon.Amber, modifier = Modifier.testTag("tuto_send_note")) }
+            note?.let { Text(it, style = MaterialTheme.typography.labelMedium, color = Neon.Amber, modifier = Modifier.testTag("tuto_send_note")) }
             slider()
         } else slider()
     }
@@ -105,21 +114,44 @@ fun SendSliders(ch: Int, sends: List<Float>, actions: MixerActions) {
 /** The reverb and the delay shared by every channel (their sends set how much each gets). */
 @Composable
 fun BusesCard(buses: List<List<Float>>, actions: MixerActions) {
-    NeonCard(accent = Neon.Magenta) {
-        SectionLabel(tr("Réverbe et écho"), color = Neon.Magenta, help = Glossary.REVERB_DELAY)
+    // Tour 10, mo2 / T6: a card of settings, not something playing: the plain outline and the section titles' colour.
+    NeonCard {
+        SectionLabel(tr("Réverbe et écho"), help = Glossary.REVERB_DELAY)
         Text(
             tr("Communs à toutes les voies : règle combien chaque voie y envoie dans ses effets. L'écho suit le tempo."),
             style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
         )
         buses.forEachIndexed { bus, params ->
-            Text(tr(Buses.NAMES[bus]), style = MaterialTheme.typography.titleSmall, color = Neon.Magenta)
-            Buses.PARAMS[bus].forEachIndexed { k, p ->
-                LabeledSlider(tr(p.label), tr(p.format(params[k])), params[k], "bus_${bus}_$k") { actions.setBusParam(bus, k, it) }
-
+            Text(tr(Buses.NAMES[bus]), style = MaterialTheme.typography.titleSmall, color = Neon.Cyan)
+            // Tour 10, G-6 (the echo's sliders piled up at the bottom of a long page): on a wide card the settings go
+            // two by two, so the card is half as tall and every slider keeps its place.
+            androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
+                val slider = @Composable { k: Int ->
+                    val p = Buses.PARAMS[bus][k]
+                    Column(Modifier.fillMaxWidth()) {
+                        LabeledSlider(tr(p.label), tr(p.format(params[k])), params[k], "bus_${bus}_$k") { actions.setBusParam(bus, k, it) }
+                    }
+                }
+                val count = Buses.PARAMS[bus].size
+                if (maxWidth >= BUS_TWO_COLUMNS) {
+                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        (0 until count step 2).forEach { k ->
+                            Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
+                                Box(Modifier.weight(1f)) { slider(k) }
+                                Box(Modifier.weight(1f)) { if (k + 1 < count) slider(k + 1) }
+                            }
+                        }
+                    }
+                } else {
+                    Column { (0 until count).forEach { slider(it) } }
+                }
             }
         }
     }
 }
+
+/** From this width the shared reverb and echo show their settings two by two. */
+private val BUS_TWO_COLUMNS = 320.dp
 
 @Composable
 internal fun LabeledSlider(label: String, value: String, v: Float, tag: String, onChange: (Float) -> Unit) {
@@ -127,5 +159,24 @@ internal fun LabeledSlider(label: String, value: String, v: Float, tag: String, 
         Text(label, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
         Text(value, style = MonoStyle, color = Neon.Cyan)
     }
-    ProSlider(value = v, onValueChange = onChange, modifier = Modifier.testTag(tag), label = label, valueText = value)
+    // Tour 9, F028: the slider's own rail barely shows on a card, so an empty setting (a send at 0 %) gave nothing to
+    // aim at. A ring drawn behind it, 2 dp around the rail (inset by half the 28 dp thumb, as Material lays it out).
+    val ring = Neon.Outline
+    ProSlider(
+        value = v, onValueChange = onChange, label = label, valueText = value,
+        modifier = Modifier.testTag(tag).drawBehind {
+            val inset = 12.dp.toPx()
+            val half = 5.dp.toPx()
+            drawRoundRect(
+                ring, topLeft = Offset(inset, size.height / 2 - half), size = Size(size.width - 2 * inset, 2 * half),
+                cornerRadius = CornerRadius(half),
+            )
+        },
+    )
+}
+
+/** « Envoi Réverbe » for a bus, shared by the send slider and the tuto's send card (L28 CMA-51). */
+internal fun sendLabel(slot: Int): String {
+    val bus = slot.coerceIn(Buses.NAMES.indices)
+    return tr("Envoi %s", tr(Buses.NAMES[bus]).inSentence())
 }

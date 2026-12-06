@@ -18,6 +18,7 @@
   "Dans le Live, REC enregistre tout ce que tu joues (cases, pads, effets, notes). À l'arrêt, ta prise devient ton morceau : une nouvelle version, ou ajoutée à la suite. « Annuler » la retire d'un coup ; l'ancien morceau reste dans « Versions ».": "Live'da REC çaldığın her şeyi kaydeder (kutular, pad'ler, efektler, notalar). Durunca kaydın şarkın olur: yeni bir sürüm ya da arkasına eklenmiş. “İptal” onu bir seferde geri alır; eski şarkı “Sürümler”de kalır.",
   "dès %s": "%s üstü",
   "Frappe forte : un autre son. Le son du pad garde les coups doux.": "Sert vuruş: başka bir ses. Pedin kendi sesi yumuşak vuruşlarda kalır.",
+  "Pad calé au tempo : ses couches ne jouent pas. Remets-le à sa vitesse pour les entendre.": "Pad tempoya uyduruldu: katmanları çalmaz. Onları duymak için padi kendi hızına geri al.",
   "format audio illisible": "okunamayan ses biçimi",
   "Pages et packs": "Sayfalar ve paketler",
   "Garde le doigt sur un effet : il joue tant que tu appuies, puis tout revient. Filtre et Roulement : monte le doigt pour régler le son ou la vitesse des coups. Avec « Plus » : Montée (un souffle qui monte), Chute (la musique freine), Bégaie (le son se hache).": "Parmağını bir efektin üstünde tut: bastığın sürece çalar, sonra her şey geri gelir. Filtre ve Roll: sesi ya da vuruşların hızını ayarlamak için parmağını yukarı kaydır. “Diğer” ile: Yükseliş (yükselen bir hışırtı), Düşüş (müzik yavaşlar), Kekeleme (ses kesik kesik olur).",
@@ -52,7 +53,16 @@
   "Avec les envois, chaque piste garde sa réverbe et son écho. Sans, ils sont dans des fichiers à part : tu les règles toi-même dans l'autre logiciel.": "Gönderimlerle her kanal kendi reverb'ünü ve ekosunu korur. Gönderimsiz, bunlar ayrı dosyalarda olur: diğer yazılımda kendin ayarlarsın.",
   "D'autres sons pour le même pad, selon la force du coup : les coups doux gardent le son du pad, les coups forts en jouent un autre. La batterie sonne plus vivante.": "Vuruşun gücüne göre aynı pad için başka sesler: hafif vuruşlar pad'in sesini korur, sert vuruşlar başka bir ses çalar. Davul daha canlı duyulur.",
   "%1$s LUFS au lieu de %2$s : plus fort, le son s'écraserait.": "%2$s yerine %1$s LUFS: daha yüksek olsa ses ezilirdi.",
+  "Drop : %1$s LUFS au lieu de %2$s : plus fort, le son s'écraserait.": "Drop: %2$s yerine %1$s LUFS: daha yüksek olsa ses ezilirdi.",
   "Le master s'arrête avant d'écraser les coups : le morceau garde son punch, un peu moins fort que la cible.": "Master vuruşları ezmeden önce durur: şarkı gücünü korur, hedefin biraz altında kalır.",
   "Gros pads": "Büyük pad'ler",
-  "Projets retrouvés dans la sauvegarde du téléphone : %d. Leurs sons n'y étaient pas : choisis-les à nouveau sur les pads et les pistes.": "Telefonun yedeğinden bulunan projeler: %d. Sesleri yedekte yoktu: pad'lerde ve kanallarda yeniden seç."
+  "Projets retrouvés dans la sauvegarde du téléphone : %d. Leurs sons n'y étaient pas : choisis-les à nouveau sur les pads et les pistes.": "Telefonun yedeğinden bulunan projeler: %d. Sesleri yedekte yoktu: pad'lerde ve kanallarda yeniden seç.",
+  "Sans style": "Stilsiz",
+  "Style du morceau vide : %s ▾": "Boş parçanın stili: %s ▾",
+  "Toutes les parties, sans les longues reprises : un titre d'environ 3 minutes.": "Tüm bölümler, uzun tekrarlar olmadan: yaklaşık 3 dakikalık bir parça.",
+  "1 passage": "1 geçiş",
+  "%d passages": "%d geçiş",
+  "1 partie différente": "1 farklı bölüm",
+  "%d parties différentes": "%d farklı bölüm",
+  "« Partager » renomme « %s » en « %s ».": "“Paylaş”, “%s” adını “%s” yapar."
 }

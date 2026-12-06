@@ -47,8 +47,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -59,6 +61,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.pocketstudio.model.Project
+import com.pocketstudio.model.Scene
 import com.pocketstudio.model.SongPart
 import com.pocketstudio.model.buildUpBefore
 import com.pocketstudio.model.breakAfter
@@ -66,8 +69,8 @@ import com.pocketstudio.model.fadeIn
 import com.pocketstudio.model.fadeOut
 import com.pocketstudio.model.fillAtEnd
 import com.pocketstudio.model.i18n.tr
+import com.pocketstudio.model.insertSongPart
 import com.pocketstudio.model.isFillPart
-import com.pocketstudio.model.lengthenPart
 import com.pocketstudio.model.partEnergy
 import com.pocketstudio.model.partPlayedTimes
 import com.pocketstudio.model.partSteps
@@ -75,8 +78,15 @@ import com.pocketstudio.model.sceneTitle
 import com.pocketstudio.model.variationOfPart
 import com.pocketstudio.model.withEnding
 import com.pocketstudio.model.withPartBars
+import com.pocketstudio.model.addPartBars
+import com.pocketstudio.model.doublePart
+import com.pocketstudio.model.energyKeepsASound
+import com.pocketstudio.model.withCouplet
+import com.pocketstudio.model.PartIntents
+import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.withPartEnergy
 import com.pocketstudio.ui.MonoStyle
+import com.pocketstudio.ui.LinkRow
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.pillColors
 
@@ -93,9 +103,13 @@ sealed interface PartIntent {
     data object FadeOut : PartIntent
     data object Ending : PartIntent
     data class Energy(val level: Int) : PartIntent
-    /** One pass of its scene more (1) or less (-1). */
+    /** C5: one bar more (1) or less (-1). */
     data class Length(val by: Int) : PartIntent
     data class Bars(val bars: Int) : PartIntent
+    /** C5: twice as long (« ×2 »). */
+    data object Double : PartIntent
+    /** C6: a « Couplet » part added at the song's end. */
+    data object Couplet : PartIntent
 }
 
 /** [intent] done on song part [index] of [p] (the project as it is when nothing could be done). */
@@ -104,14 +118,33 @@ fun PartIntent.applyTo(p: Project, index: Int): Project = when (this) {
     PartIntent.EditAll -> p
     PartIntent.Fill -> p.fillAtEnd(index)
     is PartIntent.Break -> p.breakAfter(index, bars)
-    is PartIntent.BuildUp -> p.buildUpBefore(index, bars)
+    is PartIntent.BuildUp -> p.buildUpWithRoom(index, bars)
     PartIntent.FadeIn -> p.fadeIn(index)
     PartIntent.FadeOut -> p.fadeOut(index)
     PartIntent.Ending -> p.withEnding()
     is PartIntent.Energy -> p.withPartEnergy(index, level)
-    is PartIntent.Length -> p.lengthenPart(index, by)
+    is PartIntent.Length -> p.addPartBars(index, by)
     is PartIntent.Bars -> p.withPartBars(index, bars)
+    PartIntent.Double -> p.doublePart(index)
+    PartIntent.Couplet -> p.withCouplet()
 }
+
+/**
+ * « Montée avant · N mes. »: N bars of build-up are added just before the part, a part of their own playing the
+ * scene before again (lot L28, acidcore grave 2: only a curve over the bars already there said « Fait » with
+ * nothing new in the list), and the rise runs over them. Tour 12, pro seat: always the full N bars.
+ */
+private fun Project.buildUpWithRoom(index: Int, bars: Int): Project {
+    if (index <= 0 || index !in song.indices || song.size >= SongPart.MAX_PARTS) return buildUpBefore(index, bars)
+    val roomed = insertSongPart(index, song[index - 1].scene).withPartBars(index, bars)
+    if (roomed.song.size == song.size) return buildUpBefore(index, bars)
+    val done = roomed.buildUpBefore(index + 1, bars)
+    return if (done == roomed) this else done
+}
+
+/** Where the sheet of part [index] goes once this is done on [p]: a build-up put before it pushes it one place on. */
+fun PartIntent.sheetIndexAfter(p: Project?, index: Int): Int =
+    if (this is PartIntent.BuildUp && p != null && applyTo(p, index).song.size > p.song.size) index + 1 else index
 
 /** What the « Fait : … » line says once [intent] was done on the part titled [title]. */
 fun PartIntent.doneText(title: String): String = when (this) {
@@ -124,7 +157,8 @@ fun PartIntent.doneText(title: String): String = when (this) {
     PartIntent.FadeOut -> tr("Fait : fondu de sortie sur %s", title)
     PartIntent.Ending -> tr("Fait : une fin de 4 mesures, le morceau s'arrête là")
     is PartIntent.Energy -> tr("Fait : énergie %1\$d sur %2\$s", level, title)
-    is PartIntent.Length, is PartIntent.Bars -> tr("Fait : nouvelle longueur pour %s", title)
+    is PartIntent.Length, is PartIntent.Bars, PartIntent.Double -> tr("Fait : nouvelle longueur pour %s", title)
+    PartIntent.Couplet -> tr("Fait : un Couplet ajouté à la fin du morceau")
 }
 
 /** Why [intent] changed nothing (no room for a scene, a part or a curve). */
@@ -149,6 +183,8 @@ data class PartSheetUi(
     /** Whole passes of its scene (null: a length of its own, in bars). */
     val repeats: Int? = null,
     val songSize: Int = 1,
+    /** C6: the song has no Couplet yet and room for one (see [com.pocketstudio.model.withCouplet]). */
+    val canAddCouplet: Boolean = false,
 )
 
 /** The sheet of song part [index] of [p] (null: no such part). */
@@ -158,6 +194,7 @@ fun partSheetUi(p: Project, index: Int): PartSheetUi? {
         index = index, title = p.sceneTitle(part.scene), bars = (p.partSteps(part) / p.stepsPerBar).coerceAtLeast(1),
         played = p.partPlayedTimes(index), first = index == 0, energy = p.partEnergy(index),
         endsOnFill = p.isFillPart(part), repeats = if (part.bars == null) part.repeats else null, songSize = p.song.size,
+        canAddCouplet = p.allScenes.none { it.label == PartIntents.COUPLET_LABEL } && p.withCouplet() != p,
     )
 }
 
@@ -166,11 +203,13 @@ class PartChoice(val intent: PartIntent, val label: String, val tag: String, val
 
 /** The intentions offered for a part, in the sheet's order: one list for the Morceau list and the timeline. */
 fun partChoices(ui: PartSheetUi): List<PartChoice> = buildList {
+    // Lot SESSION-SYNTH, CS-5: the same two buttons in the same place, the part played once or more.
     if (ui.played > 1) {
         add(PartChoice(PartIntent.Variation, tr("Celle-ci seulement"), "part_variation", Icons.Filled.AutoAwesome))
         add(PartChoice(PartIntent.EditAll, tr("Toutes les %d", ui.played), "part_edit_all", Icons.Filled.Edit, inMenu = false))
     } else {
         add(PartChoice(PartIntent.Variation, tr("Variation"), "part_variation", Icons.Filled.AutoAwesome))
+        add(PartChoice(PartIntent.EditAll, tr("Toutes les parties"), "part_edit_all", Icons.Filled.Edit, enabled = false, inMenu = false))
     }
     add(PartChoice(PartIntent.Fill, tr("Fill à la fin"), "part_fill", Icons.Filled.GraphicEq, enabled = !ui.endsOnFill))
     add(PartChoice(PartIntent.Break(4), tr("Break après · 4 mes."), "part_break_4", Icons.Filled.Pause))
@@ -180,6 +219,8 @@ fun partChoices(ui: PartSheetUi): List<PartChoice> = buildList {
     add(PartChoice(PartIntent.FadeIn, tr("Fondu d'entrée"), "part_fade_in", Icons.AutoMirrored.Filled.VolumeUp))
     add(PartChoice(PartIntent.FadeOut, tr("Fondu de sortie"), "part_fade_out", Icons.AutoMirrored.Filled.VolumeDown))
     add(PartChoice(PartIntent.Ending, tr("Ajouter une fin"), "part_ending", Icons.Filled.Flag, enabled = ui.songSize < SongPart.MAX_PARTS))
+    // C6: a Couplet in one touch, at the end of the song (made from its main part), when it has none.
+    if (ui.canAddCouplet) add(PartChoice(PartIntent.Couplet, tr("Ajouter un Couplet"), "part_couplet", Icons.Filled.Add, inMenu = false))
 }
 
 /** The part's other actions (the Morceau list's: what plays, move, copy, insert, remove); null: none (the timeline has its own). */
@@ -195,31 +236,68 @@ class PartMoreActions(
 )
 
 /**
+ * What the sheet says after [intent] on part [index] of [before] (null project: what it does; null: nothing to say,
+ * a level or a length already there). Lot SESSION-SYNTH: only texts already translated.
+ */
+fun PartIntent.saidIn(before: Project?, index: Int, ui: PartSheetUi): String? = when {
+    this == PartIntent.EditAll -> tr("Fait : %s.", ui.title + " · " + com.pocketstudio.model.i18n.trCount(ui.played, "1 partie", "%d parties")) + " " +
+        tr("Les écrans restent sur la partie choisie : tu la modifies pendant que le morceau continue.")
+    // C1: at energy 2 a part that would go silent keeps a sound, and the sheet says so.
+    this is PartIntent.Energy && before != null && applyTo(before, index) != before && before.energyKeepsASound(index, level) ->
+        doneText(ui.title) + " " + tr("Un son reste pour qu'elle ne soit pas muette.")
+    // L28 (acidcore gêne 8): energy 4 that makes a « + » variant names it (a part of its own in the list).
+    this is PartIntent.Energy && before != null && before.energyVariantMade(applyTo(before, index)) != null ->
+        doneText(ui.title) + ". " + before.energyVariantMade(applyTo(before, index))!!
+    before == null || applyTo(before, index) != before -> doneText(ui.title)
+    this is PartIntent.Energy || this is PartIntent.Length || this is PartIntent.Bars || this == PartIntent.Double -> null
+    else -> refusal()
+}
+
+/** « Partie « B · Drop 1 + » créée (copie de « A · Drop 1 »). » when [after] holds an energy variant [this] had not. */
+private fun Project.energyVariantMade(after: Project): String? {
+    val made = after.allScenes.indices.firstOrNull { i ->
+        after.allScenes[i].label.endsWith(Scene.ENERGY_SUFFIX) && allScenes.getOrNull(i)?.label != after.allScenes[i].label
+    } ?: return null
+    val base = after.song.firstOrNull { it.play[SongPart.DRUMS] == made }?.scene ?: return null
+    return tr("Partie « %1\$s » créée (copie de « %2\$s »).", after.sceneTitle(made), after.sceneTitle(base))
+}
+
+/**
  * The part sheet (appui long ou ⋮ on a part): the intentions in big buttons, the energy and the
- * length; each touch does it and closes the sheet (one undo step, « Fait : … Annuler »).
+ * length; each touch does it (one undo step) and the sheet stays open, saying what was done
+ * (lot SESSION-SYNTH, P-g7: several things set without opening it again). The part's other actions close it.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PartSheet(ui: PartSheetUi, onIntent: (PartIntent) -> Unit, close: () -> Unit, more: PartMoreActions? = null) {
+fun PartSheet(ui: PartSheetUi, onIntent: (PartIntent) -> Unit, close: () -> Unit, more: PartMoreActions? = null, project: Project? = null) {
     val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    var said by remember(ui.index) { mutableStateOf<String?>(null) }
+    // Review: a choice that adds parts (« Montée avant » making room before) moves this one: its index would name
+    // another part, so the sheet closes, as it did before it stayed open.
+    val openSize = remember(ui.index) { ui.songSize }
+    if (ui.songSize != openSize) {
+        LaunchedEffect(Unit) { close() }
+        return
+    }
     ScaledBottomSheet(onDismissRequest = close, sheetState = state, containerColor = Neon.Surface, modifier = Modifier.testTag("part_sheet")) {
-        PartSheetContent(ui, { close(); onIntent(it) }, close, more?.let { m ->
+        PartSheetContent(ui, { said = it.saidIn(project, ui.index, ui); onIntent(it) }, close, more?.let { m ->
             PartMoreActions(
                 whatPlays = { close(); m.whatPlays() },
-                moveUp = m.moveUp?.let { f -> { close(); f() } },
-                moveDown = m.moveDown?.let { f -> { close(); f() } },
+                // L28 (acidcore, gêne 5): a move keeps the sheet open on its part (three places up: three touches).
+                moveUp = m.moveUp,
+                moveDown = m.moveDown,
                 duplicate = m.duplicate?.let { f -> { close(); f() } },
                 insertAfter = m.insertAfter?.let { f -> { close(); f() } },
                 remove = { close(); m.remove() },
                 rename = m.rename?.let { f -> { close(); f() } },
             )
-        })
+        }, said)
     }
 }
 
 /** The sheet's body (drawn alone in the screenshots). */
 @Composable
-fun PartSheetContent(ui: PartSheetUi, onIntent: (PartIntent) -> Unit, close: () -> Unit, more: PartMoreActions? = null) {
+fun PartSheetContent(ui: PartSheetUi, onIntent: (PartIntent) -> Unit, close: () -> Unit, more: PartMoreActions? = null, said: String? = null) {
     val choices = partChoices(ui)
     fun choice(intent: PartIntent) = choices.first { it.intent == intent }
     Column(
@@ -236,14 +314,15 @@ fun PartSheetContent(ui: PartSheetUi, onIntent: (PartIntent) -> Unit, close: () 
             }
             TextButton(onClick = close, modifier = Modifier.testTag("part_sheet_close")) { Text(tr("Fermer")) }
         }
+        // What the last touch did, in the sheet (it stays open; ↶ undoes it).
+        said?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = Neon.Cyan, modifier = Modifier.testTag("part_sheet_done")) }
         // The variation: when the scene is shared, the choice is said (« jouée 3 fois : celle-ci / toutes »).
-        if (ui.played > 1) {
-            Text(tr("Jouée %d fois dans le morceau. Modifier :", ui.played), style = MaterialTheme.typography.bodyMedium)
-            PairRow(choice(PartIntent.Variation), choice(PartIntent.EditAll), onIntent)
-        }
+        // CS-5: this row is always there, so every button keeps its place.
+        // L28 (SYNTH-5): a part played once has no « others » to edit: no « Jouée 1 fois… Modifier : » over a greyed button.
+        if (ui.played > 1) Text(tr("Jouée %d fois dans le morceau. Modifier :", ui.played), style = MaterialTheme.typography.bodyMedium)
+        PairRow(choice(PartIntent.Variation), choice(PartIntent.EditAll), onIntent)
         val rest = choices.filter { it.intent != PartIntent.Variation && it.intent != PartIntent.EditAll }
-        val buttons = (if (ui.played > 1) emptyList() else listOf(choice(PartIntent.Variation))) + rest
-        buttons.chunked(2).forEach { row -> PairRow(row[0], row.getOrNull(1), onIntent) }
+        rest.chunked(2).forEach { row -> PairRow(row[0], row.getOrNull(1), onIntent) }
         // Energy: what plays (1 the pads, 2 + bass, 3 + drums, 4 everything and more).
         Text(tr("Énergie : %d", ui.energy), style = MaterialTheme.typography.titleSmall, modifier = Modifier.testTag("part_energy_now"))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -254,15 +333,16 @@ fun PartSheetContent(ui: PartSheetUi, onIntent: (PartIntent) -> Unit, close: () 
                 )
             }
         }
-        // Length: a pass of its scene more or less, or the bars typed.
+        // Length (C5): a bar more or less, twice as long, or the bars typed.
         Text(tr("Longueur"), style = MaterialTheme.typography.titleSmall)
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            IconButton(onClick = { onIntent(PartIntent.Length(-1)) }, enabled = ui.bars > 1 && (ui.repeats == null || ui.repeats > 1), modifier = Modifier.testTag("part_shorter")) {
-                Icon(Icons.Filled.Remove, contentDescription = tr("Raccourcir"))
+            IconButton(onClick = { onIntent(PartIntent.Length(-1)) }, enabled = ui.bars > 1, modifier = Modifier.testTag("part_shorter")) {
+                Icon(Icons.Filled.Remove, contentDescription = tr("Une mesure de moins"))
             }
-            IconButton(onClick = { onIntent(PartIntent.Length(1)) }, enabled = ui.repeats == null || ui.repeats < SongPart.MAX_REPEATS, modifier = Modifier.testTag("part_longer")) {
-                Icon(Icons.Filled.Add, contentDescription = tr("Allonger"))
+            IconButton(onClick = { onIntent(PartIntent.Length(1)) }, enabled = ui.bars < SongPart.MAX_BARS, modifier = Modifier.testTag("part_longer")) {
+                Icon(Icons.Filled.Add, contentDescription = tr("Une mesure de plus"))
             }
+            TextButton(onClick = { onIntent(PartIntent.Double) }, enabled = ui.bars < SongPart.MAX_BARS, modifier = Modifier.testTag("part_double")) { Text("×2") }
             var typed by rememberSaveable(ui.index, ui.bars) { mutableStateOf(ui.bars.toString()) }
             val n = typed.toIntOrNull()?.takeIf { it in 1..SongPart.MAX_BARS }
             // Round 2, n° 26: « 4 » selected at the touch, « 8 » typed gives 8 (not 48).
@@ -276,16 +356,26 @@ fun PartSheetContent(ui: PartSheetUi, onIntent: (PartIntent) -> Unit, close: () 
             TextButton(onClick = { n?.let { onIntent(PartIntent.Bars(it)) } }, enabled = n != null && n != ui.bars, modifier = Modifier.testTag("part_bars_ok")) { Text(tr("OK")) }
         }
         if (more != null) {
+            var removing by remember(ui.index) { mutableStateOf(false) }
             Text(tr("Partie"), style = MaterialTheme.typography.titleSmall)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 more.rename?.let { SmallAction(Icons.Filled.Edit, tr("Renommer"), "part_rename_${ui.index}", true, it) }
-                SmallAction(Icons.Filled.Tune, tr("Ce qui joue"), "part_what_plays_${ui.index}", true, more.whatPlays)
                 SmallAction(Icons.Filled.ArrowUpward, tr("Monter"), "part_up_${ui.index}", more.moveUp != null) { more.moveUp?.invoke() }
                 SmallAction(Icons.Filled.ArrowDownward, tr("Descendre"), "part_down_${ui.index}", more.moveDown != null) { more.moveDown?.invoke() }
                 SmallAction(Icons.Filled.ContentCopy, tr("Dupliquer"), "part_duplicate_${ui.index}", more.duplicate != null) { more.duplicate?.invoke() }
                 SmallAction(Icons.Filled.Add, tr("Insérer après"), "part_insert_${ui.index}", more.insertAfter != null) { more.insertAfter?.invoke() }
-                SmallAction(Icons.Filled.Delete, tr("Retirer"), "part_remove_${ui.index}", true, more.remove)
+                SmallAction(Icons.Filled.Delete, tr("Retirer"), "part_remove_${ui.index}", true) { removing = !removing }
             }
+            // CS-7: removing asks first (one more touch, said where the finger is).
+            if (removing) {
+                OutlinedButton(onClick = { removing = false; more.remove() }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("part_remove_confirm_${ui.index}")) {
+                    Icon(Icons.Filled.Delete, contentDescription = null, modifier = Modifier.size(18.dp), tint = Neon.Red)
+                    Spacer(Modifier.width(8.dp))
+                    Text(tr("Retirer la partie du morceau"))
+                }
+            }
+            // Tour 10, mo27: what opens another sheet is a link row (rule 12 of docs/DESIGN.md), not a small orange word.
+            LinkRow(tr("Ce qui joue"), onClick = more.whatPlays, modifier = Modifier.testTag("part_what_plays_${ui.index}"), icon = Icons.Filled.Tune)
         }
         Spacer(Modifier.size(4.dp))
     }

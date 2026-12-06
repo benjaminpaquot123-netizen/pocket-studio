@@ -3,6 +3,8 @@ package com.pocketstudio.model
 import kotlinx.serialization.EncodeDefault
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.builtins.nullable
+import kotlinx.serialization.builtins.serializer
 
 /**
  * What an automation lane moves: [kind] in [AutoTarget] order (same numbers as the engine),
@@ -178,7 +180,7 @@ data class AutomationLane(
     val values: List<Float?> = List(STEPS) { null },
     val mode: Int = LOOP,
     val sceneValues: Map<Int, List<Float?>> = emptyMap(),
-    val songValues: List<Float?> = emptyList(),
+    @Serializable(with = SongValuesSerializer::class) val songValues: List<Float?> = emptyList(),
     @EncodeDefault(EncodeDefault.Mode.NEVER) val songPerBeat: Boolean = false,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val hold: Boolean = false,
     /**
@@ -528,4 +530,62 @@ fun AutomationLane.withSongZone(from: Int, to: Int, value: Float, rest: Float, p
     if (after != null && list[b + 1] == null) list[b + 1] = after
     val jumps = songJumps.filter { it !in a..b } + listOfNotNull(a.takeIf { before != null }, (b + 1).takeIf { after != null })
     return copy(songValues = list.dropLastWhile { it == null }, songJumps = jumps.distinct().sorted())
+}
+
+/**
+ * REV-120: a song curve written compact. A run of four points or more that rest (null), stay, or
+ * move by the same step is one object {"a": first, "d": step, "n": count} inside the list; each
+ * value reads back exactly (a + d × k, as it was checked when written). Older files (a plain list)
+ * load as before.
+ */
+internal object SongValuesSerializer : kotlinx.serialization.json.JsonTransformingSerializer<List<Float?>>(
+    kotlinx.serialization.builtins.ListSerializer(Float.serializer().nullable),
+) {
+    private const val MIN_RUN = 4
+
+    override fun transformSerialize(element: kotlinx.serialization.json.JsonElement): kotlinx.serialization.json.JsonElement {
+        val items = (element as? kotlinx.serialization.json.JsonArray) ?: return element
+        val v = items.map { (it as? kotlinx.serialization.json.JsonPrimitive)?.content?.toFloatOrNull() }
+        val out = ArrayList<kotlinx.serialization.json.JsonElement>()
+        var i = 0
+        while (i < v.size) {
+            var j = i + 1
+            var d = 0f
+            val a = v[i]
+            if (a == null) {
+                while (j < v.size && v[j] == null) j++
+            } else if (j < v.size && v[j] != null) {
+                d = v[j]!! - a
+                while (j < v.size && v[j] != null && v[j] == a + d * (j - i).toFloat()) j++
+            }
+            if (j - i >= MIN_RUN) {
+                out += kotlinx.serialization.json.buildJsonObject {
+                    put("a", items[i])
+                    if (d != 0f) put("d", kotlinx.serialization.json.JsonPrimitive(d))
+                    put("n", kotlinx.serialization.json.JsonPrimitive(j - i))
+                }
+            } else {
+                for (k in i until j) out += items[k]
+            }
+            i = j
+        }
+        return kotlinx.serialization.json.JsonArray(out)
+    }
+
+    override fun transformDeserialize(element: kotlinx.serialization.json.JsonElement): kotlinx.serialization.json.JsonElement {
+        val items = (element as? kotlinx.serialization.json.JsonArray) ?: return element
+        if (items.none { it is kotlinx.serialization.json.JsonObject }) return element
+        val out = ArrayList<kotlinx.serialization.json.JsonElement>()
+        for (item in items) {
+            if (out.size >= AutomationLane.MAX_SONG_BEATS) break
+            val run = item as? kotlinx.serialization.json.JsonObject
+            if (run == null) { out += item; continue }
+            val first = run["a"] ?: kotlinx.serialization.json.JsonNull
+            val a = (first as? kotlinx.serialization.json.JsonPrimitive)?.content?.toFloatOrNull()
+            val d = (run["d"] as? kotlinx.serialization.json.JsonPrimitive)?.content?.toFloatOrNull() ?: 0f
+            val n = ((run["n"] as? kotlinx.serialization.json.JsonPrimitive)?.content?.toIntOrNull() ?: 0).coerceIn(0, AutomationLane.MAX_SONG_BEATS - out.size)
+            for (k in 0 until n) out += if (a == null || d == 0f || k == 0) first else kotlinx.serialization.json.JsonPrimitive(a + d * k.toFloat())
+        }
+        return kotlinx.serialization.json.JsonArray(out)
+    }
 }

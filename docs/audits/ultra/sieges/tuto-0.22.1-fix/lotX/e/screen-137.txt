@@ -1,0 +1,60 @@
+Écran 137 (616x1371)
+icône (dossier ouvert) ✓ « Il mio progetto 1 » @ 112,42
+bouton « Pro » @ 254,42
+bouton « A » ▾ @ 332,42
+bouton ● @ 408,42
+bouton ▶ « questa parte » @ 489,42
+icône (trois points reliés) @ 571,42
+bouton « 122  BPM » @ 83,123
+bouton « ? » @ 571,123
+onglet « Remix Separa » [coupé] @ 74,204
+bouton « Basso rotondo » @ 207,204
+bouton « Sub puro » @ 339,204
+bouton « Accordi Piano FM » ⋮ @ 497,204
+image ← @ 10,205
+image → @ 605,205
+texte « Parte: A » @ 74,273
+bouton « Accordi · battuta 3/8 Tocca qui Accordi tratteggiati da toccare: 5 → » @ 308,344
+texte « batt. » @ 69,414
+bouton « 3 » @ 335,422
+dessin [coupé] @ 69,460
+dessin @ 69,476
+dessin @ 69,497
+dessin @ 69,518
+dessin @ 69,539
+dessin @ 69,560
+dessin @ 69,581
+dessin @ 69,602
+texte « Do3 » @ 69,623
+dessin @ 69,644
+dessin @ 69,665
+dessin @ 69,686
+dessin @ 69,707
+dessin @ 69,728
+dessin @ 69,749
+dessin @ 69,770
+dessin @ 69,791
+dessin @ 69,812
+dessin @ 69,833
+dessin @ 69,854
+texte « Do2 » @ 69,875
+dessin [coupé] @ 69,890
+dessin [coupé] @ 335,675
+texte « Gli stab di piano Capitolo 7/17 · Passo 3/3 · Pro » @ 220,945
+icône (liste) « Capitoli » @ 471,946
+icône ⌃ @ 559,946
+icône « Tocca a te: tocca “Copia sulle battute successive”, poi fai le battute 3 e 4: un altro accordo, quello di Re. Leggi » ⌃ @ 308,1058
+icône ↶ « Annulla » @ 69,1154
+icône ↷ « Ripristina » [désactivé] @ 184,1154
+bouton ▶ « il brano » @ 302,1154
+texte « 122 Tempo » @ 415,1154
+icône (trois points reliés) « Condividi » @ 536,1154
+onglet (ligne brisée et points) « Struttura » @ 56,1251
+onglet (touches de piano) « Suoni » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Altro » @ 559,1251
+texte « ●  REC » @ 380,1341
+texte « ✎  Annota » @ 480,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 172,1341

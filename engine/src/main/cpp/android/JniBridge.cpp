@@ -34,11 +34,11 @@ ps::AudioHost& host() {
 
 extern "C" {
 
-JNIEXPORT jboolean JNICALL Java_com_pocketstudio_engine_NativeEngine_start(JNIEnv*, jobject) {
+JNIEXPORT jboolean JNICALL Java_com_pocketstudio_engine_NativeEngine_nativeStart(JNIEnv*, jobject) {
     return host().start() ? JNI_TRUE : JNI_FALSE;
 }
 
-JNIEXPORT void JNICALL Java_com_pocketstudio_engine_NativeEngine_stop(JNIEnv*, jobject) {
+JNIEXPORT void JNICALL Java_com_pocketstudio_engine_NativeEngine_nativeStop(JNIEnv*, jobject) {
     host().stop();
 }
 
@@ -852,6 +852,12 @@ static ps::OfflineRenderer* renderer(jlong handle) { return reinterpret_cast<ps:
 
 JNIEXPORT jlong JNICALL Java_com_pocketstudio_engine_NativeEngine_exportCreate(JNIEnv*, jobject) {
     return reinterpret_cast<jlong>(new ps::OfflineRenderer(48000));
+}
+
+// REV-128: a preview's private engine (a sound, a pack, a short render heard before use) holds a
+// small pool of long effects (OfflineRenderer::Kind::Preview), chosen here, at its creation.
+JNIEXPORT jlong JNICALL Java_com_pocketstudio_engine_NativeEngine_exportCreatePreview(JNIEnv*, jobject) {
+    return reinterpret_cast<jlong>(new ps::OfflineRenderer(48000, ps::OfflineRenderer::Kind::Preview));
 }
 
 JNIEXPORT void JNICALL Java_com_pocketstudio_engine_NativeEngine_exportPost(JNIEnv*, jobject, jlong handle, jint type,

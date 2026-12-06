@@ -11,8 +11,9 @@ include(${CMAKE_CURRENT_SOURCE_DIR}/../third_party/open303.cmake)
 include(${CMAKE_CURRENT_SOURCE_DIR}/../third_party/libsamplerate.cmake)
 include(${CMAKE_CURRENT_SOURCE_DIR}/../third_party/signalsmith.cmake)
 include(${CMAKE_CURRENT_SOURCE_DIR}/../third_party/plaits.cmake)
+include(${CMAKE_CURRENT_SOURCE_DIR}/../third_party/freekicks.cmake)
 
-add_library(ps_core STATIC ${CORE_SOURCES} ${DAISYSP_SOURCES} ${OPEN303_SOURCES} ${LIBSAMPLERATE_SOURCES} ${PLAITS_SOURCES})
+add_library(ps_core STATIC ${CORE_SOURCES} ${DAISYSP_SOURCES} ${OPEN303_SOURCES} ${LIBSAMPLERATE_SOURCES} ${PLAITS_SOURCES} ${FREEKICKS_SOURCES})
 target_include_directories(ps_core PUBLIC ${CORE_DIR})
 target_include_directories(ps_core SYSTEM PUBLIC ${DAISYSP_INCLUDES} ${LIBSAMPLERATE_INCLUDES})
 set_source_files_properties(${CMAKE_CURRENT_LIST_DIR}/../src/main/cpp/core/AcidTrack.cpp ${CMAKE_CURRENT_LIST_DIR}/core/AcidTrack.cpp ${OPEN303_SOURCES} PROPERTIES INCLUDE_DIRECTORIES "${OPEN303_INCLUDES}")
@@ -58,3 +59,14 @@ target_compile_definitions(analysis_reference PRIVATE
 add_executable(thread_tests thread_tests.cpp)
 target_link_libraries(thread_tests PRIVATE ps_core)
 target_compile_options(thread_tests PRIVATE -Wall -Wextra -Werror)
+
+# MOTEUR-V21 (docs/lots/MOTEUR-V21.md): one small test program per defect, run right after it is
+# built, so that scripts/host-tests.sh (which builds everything) fails when one of them fails.
+foreach(v21 moteur_v21_freqshift moteur_v21_output moteur_v21_loadburst)
+    add_executable(${v21} ${v21}.cpp)
+    target_link_libraries(${v21} PRIVATE ps_core)
+    target_include_directories(${v21} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../src/main/cpp/android)
+    target_compile_options(${v21} PRIVATE -Wall -Wextra -Werror -O2)
+    add_test(NAME ${v21} COMMAND ${v21})
+    add_custom_command(TARGET ${v21} POST_BUILD COMMAND ${v21} VERBATIM)
+endforeach()

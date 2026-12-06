@@ -7,6 +7,9 @@ import com.pocketstudio.model.i18n.tr
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -85,7 +88,7 @@ class WelcomeActions(
  * opened (the activity rebuilds), a short dialog offers to play it ([playDemo]).
  */
 @Composable
-fun FirstLaunch(show: Boolean, actions: WelcomeActions, playDemo: () -> Unit, simple: Boolean = false) {
+fun FirstLaunch(show: Boolean, actions: WelcomeActions, playDemo: () -> Unit, simple: Boolean = false, inline: Boolean = false) {
     // Kept through the rebuild that opening the demo does.
     var demoReady by rememberSaveable(key = "demo_ready") { mutableStateOf(false) }
     // A project is being opened (the activity rebuilds then): the choices stay until it is.
@@ -94,10 +97,22 @@ fun FirstLaunch(show: Boolean, actions: WelcomeActions, playDemo: () -> Unit, si
     // Retour comes back to the choices. The way touched waits here (kept through a rotation).
     var asking by rememberSaveable(key = "welcome_asking") { mutableStateOf<String?>(null) }
     if (show || leaving) {
-        ScaledDialog(
-            onDismissRequest = { if (asking != null) asking = null else { leaving = false; demoReady = false; actions.later() } },
-            properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnClickOutside = false),
-        ) {
+        val dismiss = { if (asking != null) asking = null else { leaving = false; demoReady = false; actions.later() } }
+        // [inline]: drawn in the app's own window, over the studio, as « Que veux-tu faire ? » is (Benjamin's video,
+        // 2026-11-21: as a window of its own it waited for the opening's logo to end, the studio flashing in between).
+        val frame: @Composable (@Composable () -> Unit) -> Unit = if (inline) { body ->
+            androidx.activity.compose.BackHandler(onBack = dismiss)
+            // Takes every touch (the studio under it never gets one); clear of the status and navigation bars.
+            Surface(color = Neon.Background, modifier = Modifier.fillMaxSize().testTag("welcome_page")) {
+                Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) { body() }
+            }
+        } else { body ->
+            ScaledDialog(
+                onDismissRequest = dismiss,
+                properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnClickOutside = false),
+            ) { body() }
+        }
+        frame {
             Surface(color = Neon.Background, modifier = Modifier.fillMaxSize()) {
                 val start: (String) -> Unit = { way ->
                     when (way) {
@@ -181,7 +196,11 @@ fun WelcomeScreen(actions: WelcomeActions, simple: Boolean = true) {
                     Text(tr("Ton studio de musique, dans ta poche."), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
                 }
             }
-            Text(tr("Bienvenue ! Fais ta musique sur ton appareil. Par quoi on commence ?"), style = MaterialTheme.typography.bodyLarge)
+            // Tour 11, A4-L9: two lines at most up to 130 % (three in Dutch): the words shrink a little, never cut; past
+            // that, room for four lines (whole words before small ones).
+            val bigText = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.3f
+            com.pocketstudio.ui.WholeWordsText(tr("Bienvenue ! Fais ta musique sur ton appareil. Par quoi on commence ?"), style = MaterialTheme.typography.bodyLarge,
+                maxLines = if (bigText) 4 else 2, modifier = Modifier.fillMaxWidth().testTag("welcome_title"))
             val choices = listOf<@Composable () -> Unit>(
             { Choice(
                 Icons.Filled.AutoAwesome, tr("Fais-moi un morceau"),
@@ -196,18 +215,18 @@ fun WelcomeScreen(actions: WelcomeActions, simple: Boolean = true) {
             { Choice(
                 Icons.Filled.Headphones, tr("Écouter une démo"),
                 tr("Un morceau déjà prêt, pour découvrir ce qu'on peut faire."),
-                Color(0xFF5BB8F5), onClick = actions.demo, tag = "welcome_demo",  // sky blue: green means "playing"
+                Neon.Cyan, onClick = actions.demo, tag = "welcome_demo",  // Tour 11, mo3: orange, no blue (DESIGN rule 15)
             ) },
             { Choice(
                 Icons.Filled.Add, tr("Partir de zéro"),
-                tr("Aucune note : une batterie, une Acid\u00A0303 et un synthé attendent les tiennes."),
+                tr("Aucune note : une batterie et un synthé attendent les tiennes."),
                 Neon.TextSecondary, onClick = actions.empty, tag = "welcome_empty",
             ) },
             // Remix testers (Sarah installed the app for this and found it nowhere): one way in, under the others.
             { Choice(
                 Icons.Filled.RecordVoiceOver, tr("Extraire la voix d'une chanson"),
                 tr("Choisis une chanson du téléphone : l'appli sépare la voix, la batterie, la basse et le reste."),
-                com.pocketstudio.app.ui.REMIX_COLOR, onClick = actions.remix, tag = "welcome_remix",
+                Neon.Cyan, onClick = actions.remix, tag = "welcome_remix",
             ) },
             // Lot B3 (persona Léo, 8): Pad Live was only on « Que veux-tu faire ? », never on the first launch.
             { PadLiveCard(actions.padLive) },
@@ -215,7 +234,7 @@ fun WelcomeScreen(actions: WelcomeActions, simple: Boolean = true) {
             { Choice(
                 Icons.Filled.Mic, tr("Enregistrer ma voix ou ma guitare"),
                 tr("Le micro enregistre par-dessus ta musique, pile en rythme."),
-                Neon.Red, onClick = actions.voice, tag = "welcome_voice",
+                Neon.Cyan, onClick = actions.voice, tag = "welcome_voice",
             ) },
             // Audit ultra round 2, zone 1, n° 3: the challenges as a picture (a child who cannot read looks for a star).
             { ChallengeCard(actions.challenges) },

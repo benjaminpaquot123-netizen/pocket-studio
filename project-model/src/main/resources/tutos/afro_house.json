@@ -5,7 +5,7 @@
   "chords": "i i iv III",
   "lines": {
     "bass": "2:E2:2:105 5:E2:1:80 10:E2:2:100 13:E2:2:85 18:E2:2:105 21:E2:1:80 26:E2:2:100 29:B2:2:85 34:A2:2:105 37:A2:1:80 42:A2:2:100 45:A2:2:85 50:G2:2:105 53:G2:1:80 58:G2:2:100 61:D3:2:85",
-    "pad": "0:E3+G3+B3+D4+F#4:16:80 16:E3+G3+B3+D4+F#4:16:75 32:C3+E3+G3+B3:16:80 48:B2+D3+F#3+G3:16:75",
+    "pad": "0:E3+G3+B3+D4+F#4:16:80 16:E3+G3+B3+D4+F#4:16:75 32:A2+C3+E3+G3:16:80 48:B2+D3+F#3+G3:16:75",
     "lead": "2:E5:8:90 34:B4:4:80 40:G4:8:85"
   },
   "lineBars": {
@@ -31,7 +31,7 @@
         },
         {
           "id": "tempo",
-          "text": "À toi : règle le tempo sur 122 BPM. « Je le fais » ouvre la fiche Tempo.",
+          "text": "À toi : règle le tempo sur 122 BPM. « Y aller » ouvre la fiche Tempo.",
           "textPro": "À toi : règle le tempo sur 122 BPM (l'afro house vit entre 118 et 124).",
           "check": "tempo",
           "spot": "tempo",
@@ -40,8 +40,8 @@
         },
         {
           "id": "key",
-          "text": "À toi : mets le morceau en Mi, gamme « Mineure ». « Je le fais » ouvre la fiche Tonalité.",
-          "textPro": "À toi : règle la tonalité sur Mi mineur : Mi m, puis La m et Sol, comme chez Black Coffee. « Je le fais » ouvre la fiche Tonalité.",
+          "text": "À toi : mets le morceau en Mi, gamme « Mineure ». « Y aller » ouvre la fiche Tonalité.",
+          "textPro": "À toi : règle la tonalité sur Mi mineur : Mi m, puis La m et Sol, comme chez Black Coffee. « Y aller » ouvre la fiche Tonalité.",
           "check": "key",
           "spot": "tuto.key",
           "listen": "parts:pad",
@@ -190,7 +190,7 @@
         {
           "id": "pad_do",
           "text": "À toi : touche la note du bas de l'accord en pointillé de chaque mesure : tout l'accord se pose. Un seul accord long par mesure.",
-          "textPro": "À toi : crée la piste Accords (une nappe) : Em9 deux mesures, puis Am7 et Gmaj7, tenus une mesure chacun.",
+          "textPro": "À toi : crée la piste Accords (une nappe) sur les pointillés : Em9 (Mi Sol Si Ré Fa♯) deux mesures, puis Am7 (La Do Mi Sol) et Gmaj7 (Si Ré Fa♯ Sol), tenus une mesure chacun.",
           "check": "notes:pad",
           "spot": "notes.track",
           "target": "pad",
@@ -367,8 +367,8 @@
       "steps": [
         {
           "id": "toms",
-          "text": "À toi : dans le Break, pad « Tom médium », touche les 4 cases du dernier temps.",
-          "textPro": "À toi : dans la partie « Break », pad « Tom médium », touche les 4 cases du dernier temps : un roulement de toms qui ramène le kick.",
+          "text": "À toi : dans le Break, pad « Tom médium », touche les 3 cases encore vides du dernier temps.",
+          "textPro": "À toi : dans la partie « Break », pad « Tom médium », touche les 3 cases encore vides du dernier temps : un roulement de toms qui ramène le kick.",
           "check": "fill",
           "spot": "rhythm.pattern",
           "target": "tom",

@@ -49,7 +49,7 @@
         },
         {
           "id": "tempo",
-          "text": "À toi : règle le tempo (la vitesse du morceau) sur 116 BPM, 116 battements par minute. « Je le fais » ouvre la fiche Tempo.",
+          "text": "À toi : règle le tempo (la vitesse du morceau) sur 116 BPM, 116 battements par minute. « Y aller » ouvre la fiche Tempo.",
           "textPro": "À toi : règle le tempo sur 116 BPM.",
           "why": "Assez vif pour danser, assez posé pour qu'on comprenne les paroles.",
           "check": "tempo",
@@ -59,8 +59,8 @@
         },
         {
           "id": "key",
-          "text": "À toi : « Je le fais » ouvre la fiche Tonalité : touche les deux boutons entourés.",
-          "textPro": "À toi : règle la tonalité sur Mi majeur, celle d'Anti-Hero (Taylor Swift) : une tonalité confortable pour chanter. « Je le fais » ouvre la fiche Tonalité.",
+          "text": "À toi : « Y aller » ouvre la fiche Tonalité : touche les deux boutons entourés.",
+          "textPro": "À toi : règle la tonalité sur Mi majeur, celle d'Anti-Hero (Taylor Swift) : une tonalité confortable pour chanter. « Y aller » ouvre la fiche Tonalité.",
           "why": "Toutes les notes que tu poseras ensuite suivront cette gamme : rien ne sonnera faux.",
           "check": "key",
           "spot": "tuto.key",
@@ -77,7 +77,7 @@
         {
           "id": "ready",
           "text": "Avant de commencer : le kit de la pop est déjà chargé, avec ses réglages. Tu n'as rien à régler, seulement à jouer.",
-          "textPro": "Déjà prêt : le kit et les réglages de « Fais-moi un morceau » pour la pop (volumes, place gauche-droite, effets des pads). Chaque piste que tu créeras arrivera avec son son conseillé.",
+          "textPro": "Déjà prêt : le kit et les réglages pour la pop (volumes, place gauche-droite, effets des pads). Chaque piste que tu créeras arrivera avec son son conseillé.",
           "check": "manual"
         },
         {
@@ -144,7 +144,8 @@
         {
           "id": "shaker_do",
           "levels": "p",
-          "text": "À toi : le shaker, doux, entre les temps (4 cases).",
+          "text": "À toi : le shaker, doux, entre les temps (4 cases). Touche ces cases.",
+          "textPro": "À toi : le shaker, doux, entre les temps (4 cases).",
           "check": "lane:perc",
           "spot": "rhythm.pattern",
           "target": "perc",
@@ -153,7 +154,8 @@
         {
           "id": "perc2_do",
           "levels": "p",
-          "text": "À toi : la 2e percussion sur 2 et 4, avec le clap : un shaker plus appuyé, là où les disques mettent un tambourin.",
+          "text": "À toi : la 2e percussion sur 2 et 4, avec le clap : un shaker plus appuyé, là où les disques mettent un tambourin. Touche ces cases.",
+          "textPro": "À toi : la 2e percussion sur 2 et 4, avec le clap : un shaker plus appuyé, là où les disques mettent un tambourin.",
           "check": "lane:perc2",
           "spot": "rhythm.pattern",
           "target": "perc2",
@@ -465,7 +467,8 @@
         },
         {
           "id": "crash",
-          "text": "À toi : dans la partie « Refrain », une cymbale sur la toute première case.",
+          "text": "À toi : dans la partie « Refrain », une cymbale sur la toute première case. Touche cette case.",
+          "textPro": "À toi : dans la partie « Refrain », une cymbale sur la toute première case.",
           "check": "crash",
           "spot": "rhythm.pattern",
           "part": "Refrain",
@@ -523,7 +526,7 @@
       "steps": [
         {
           "id": "levels",
-          "text": "À toi : dans l'onglet « Mix », baisse un peu les curseurs « Accords » et « Mélodie ». Sous le curseur, « Normal » devient « −2 ».",
+          "text": "À toi : dans l'onglet « Mix », baisse un peu les curseurs « Accords » et « Mélodie ». Sous le curseur, « Normal » devient « −1 ».",
           "textPro": "À toi : baisse un peu les faders « Accords » et « Mélodie » ; si tu as chanté, la Voix passe devant tout le reste.",
           "check": "changed:volumes:pad,lead",
           "spot": "mixer.strip",

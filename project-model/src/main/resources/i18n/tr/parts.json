@@ -69,5 +69,13 @@
   "dans le triolet": "triolenin içinde",
   "triolet, %1$d coups sur %2$d cases": "triole, %2$d hücreye %1$d vuruş",
   "Fin (partie)": "Bitiş",
-  "Les pads sonnent, les cases gardent les coups. Appui long : changer le son.": "Pad'ler ses çıkarır, kutular vuruşları saklar. Uzun bas: sesi değiştir."
+  "Les pads sonnent, les cases gardent les coups. Appui long : changer le son.": "Pad'ler ses çıkarır, kutular vuruşları saklar. Uzun bas: sesi değiştir.",
+  "Un son reste pour qu'elle ne soit pas muette.": "Sessiz kalmaması için bir ses kalır.",
+  "Fait : un Couplet ajouté à la fin du morceau": "Tamam: şarkının sonuna bir Kıta eklendi",
+  "Une mesure de moins": "Bir ölçü eksik",
+  "Une mesure de plus": "Bir ölçü fazla",
+  "%d bouts": "%d parça",
+  "Voir les bouts": "Parçaları göster",
+  "Cacher les bouts": "Parçaları gizle",
+  "Ajouter un Couplet": "Kıta ekle"
 }

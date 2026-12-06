@@ -12,8 +12,8 @@ import org.junit.Test
  * L29-TUTO-3, TUTOB-26 (tour 9/10 seats: « je ne sais plus sur quel pad poser les notes », the step's name not the one on
  * the screen): « Quand la consigne nomme un pad ou une piste, je vois ce même nom à l'écran ». In every language, a name
  * the course quotes (« Caisse », « Chorus », « Fin »…) that the app shows as a pad, a sound, an effect or a part is
- * quoted as the app shows it (zh « Chorus » said “Chorus” over an effect shown 合唱效果, ja « Fin » said エンディング over
- * a part shown 終了).
+ * quoted as the app shows it (zh « Chorus » said “Chorus” over an effect shown 合唱效果, tr « Volume » said “Ses” over a meter
+ * shown “Seviye”).
  */
 class L29TutoNamesShownTest {
     @After
@@ -42,7 +42,8 @@ class L29TutoNamesShownTest {
                 for (name in quoted.findAll(k).map { it.groupValues[1] }.filter { it in shownNames && it !in notNames }) {
                     seen++
                     val shown = tr(name)
-                    if (!tr(k).contains(shown)) bad += "${lang.code} « $name » shown « $shown »: ${tr(k).take(90)}"
+                    // A part is shown by its part label (ja « Fin » is エンディング on the part, 終了 is a sound's end).
+                    if (!tr(k).contains(shown) && !tr(k).contains(com.pocketstudio.model.Scene.shownLabel(name))) bad += "${lang.code} « $name » shown « $shown »: ${tr(k).take(90)}"
                 }
             }
         }

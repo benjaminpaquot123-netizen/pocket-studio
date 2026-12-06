@@ -1021,8 +1021,14 @@ fun TutoPanel(
                 progress(Modifier.fillMaxWidth())
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.testTag("tuto_compact")) {
                     Box(Modifier.weight(1f)) { FoldedLine(ui, done, if (squeezed) actions.withToggle { cellLetOpen = true } else actions, names) }
-                    if (squeezed) IconButton(onClick = { cellLetOpen = true }, modifier = Modifier.testTag("tuto_fold")) {
-                        Icon(Icons.Filled.ExpandLess, contentDescription = tr("Déplier"))
+                    if (squeezed) {
+                        IconButton(onClick = { cellLetOpen = true }, modifier = Modifier.testTag("tuto_fold")) {
+                            Icon(Icons.Filled.ExpandLess, contentDescription = tr("Déplier"))
+                        }
+                        // L29, TUTOA-35: the arrow to fold the card away and free the work under it stays here too.
+                        IconButton(onClick = actions.toggle, modifier = Modifier.testTag("tuto_fold_down")) {
+                            Icon(Icons.Filled.ExpandMore, contentDescription = tr("Replier"))
+                        }
                     } else fold()
                 }
                 // Squeezed, the step's buttons stay (« Je le fais » first): the user still acts from here.
@@ -1646,11 +1652,11 @@ internal fun mapFocus(listen: String): String? = when {
 /** What the big button of a step does, and its words. */
 private enum class Primary { NEXT, NEED, DO, MARK, MINE, LISTEN, NONE }
 
-private fun primaryOf(ui: TutoUi, mineFirst: Boolean): Primary {
+private fun primaryOf(ui: TutoUi, mineFirst: Boolean, asUndone: Boolean = false): Primary {
     val s = ui.current
     return when {
         // A step done that stays shown (an example heard to its end): on to the next one.
-        s.id in ui.progress.done && !ui.finished -> Primary.NEXT
+        !asUndone && s.id in ui.progress.done && !ui.finished -> Primary.NEXT
         ui.need != null -> Primary.NEED
         s.spot.isNotEmpty() -> Primary.DO
         s.manual -> Primary.MARK
@@ -1670,7 +1676,15 @@ private fun primaryOf(ui: TutoUi, mineFirst: Boolean): Primary {
 @Composable
 internal fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine: Boolean, minePlaying: Boolean, mineFirst: Boolean, few: Boolean = false, copyOnScreen: Boolean = false, goInSight: Boolean = false, headGone: Boolean = false) {
     val step = ui.current
-    val primary = if (copyOnScreen) Primary.NONE else primaryOf(ui, mineFirst).let { if (goInSight && it == Primary.DO && step.spot != TutoController.KEY_SPOT) Primary.NONE else it }
+    // L29, TUTOA-32 (seats t9-06, t9-12): a listening step got done while shown (the example ended, the user's song
+    // played): its big button stays in its place with its role (« Arrêter » stops, « Écouter l'exemple » replays), and
+    // « Suivant → » keeps its own place (no taller « Étape suivante » pushing the rows up). A step already done on
+    // arrival shows its way on alone; so does one with « Bravo » (a listening step never ticks with it).
+    val arrivedDone = remember(step.id) { step.id in ui.progress.done }
+    val kept = if (!copyOnScreen && !arrivedDone && !ui.finished && !ui.bravo && step.id in ui.progress.done)
+        primaryOf(ui, mineFirst, asUndone = true).takeIf { it == Primary.LISTEN || it == Primary.MINE } else null
+    val primary = kept ?: if (copyOnScreen) Primary.NONE else primaryOf(ui, mineFirst).let { if (goInSight && it == Primary.DO && step.spot != TutoController.KEY_SPOT) Primary.NONE else it }
+    val wayOnBig = primary == Primary.NEXT
     val busy = ui.preparing || ui.playing
     val big = Modifier.fillMaxWidth().heightIn(min = 52.dp)
     val filled = ButtonDefaults.buttonColors(containerColor = Neon.Cyan, contentColor = Neon.OnAccent)
@@ -1838,14 +1852,14 @@ internal fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine:
         // in « Suivant → »'s place (n° 23, F004).
         // FIX-T144 (CI 1013, fr pro): a step done with the head shed held only « Étape suivante → »: the chapters
         // stood nowhere. « Chapitres » stays between the steps, as while the step is on.
-        if (primary == Primary.NEXT) Row(Modifier.weight(1f).padding(start = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.End), verticalAlignment = Alignment.CenterVertically) {
+        if (wayOnBig) Row(Modifier.weight(1f).padding(start = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.End), verticalAlignment = Alignment.CenterVertically) {
             if (headGone) ArrowWithWord(Icons.AutoMirrored.Filled.List, tr("Chapitres"), "tuto_chapters", still, actions.chapters, Neon.TextPrimary)
             nextBig(Modifier.weight(1f, fill = false))
         }
         else Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
             if (headGone) ArrowWithWord(Icons.AutoMirrored.Filled.List, tr("Chapitres"), "tuto_chapters", still, actions.chapters, Neon.TextPrimary)
         }
-        if (primary != Primary.NEXT) TextButton(onClick = actions.next, enabled = still, modifier = Modifier.heightIn(min = 44.dp).testTag("tuto_next")) {
+        if (!wayOnBig) TextButton(onClick = actions.next, enabled = still, modifier = Modifier.heightIn(min = 44.dp).testTag("tuto_next")) {
             Text(tr("Suivant") + " ", maxLines = 1)
             Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, modifier = Modifier.size(18.dp))
         }
@@ -1879,7 +1893,9 @@ private fun EndCard(ui: TutoUi, actions: TutoActions, names: (String) -> String 
         if (mine) PlayMineButton(actions, minePlaying)
         Text(trCount(left.size, "Il te reste %d étape. Touche-la pour y aller :", "Il te reste %d étapes. Touche-en une pour y aller :"), style = MaterialTheme.typography.bodyMedium,
             modifier = Modifier.testTag("tuto_left_count"))
-        left.take(if (all) left.size else END_LIST).forEach { s ->
+        // L29-TUTO-1, TUTOA-37 (t9-28): « … et 1 autre » took a touch for one row: one more than [END_LIST] is listed whole.
+        val listAll = all || left.size <= END_LIST + 1
+        left.take(if (listAll) left.size else END_LIST).forEach { s ->
             val (c, i) = ui.placeOf(s)
             Row(
                 Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(10.dp)).background(Neon.SurfaceHigh)
@@ -1893,7 +1909,7 @@ private fun EndCard(ui: TutoUi, actions: TutoActions, names: (String) -> String 
                 Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, tint = Neon.Cyan, modifier = Modifier.size(18.dp))
             }
         }
-        if (left.size > END_LIST && !all) TextButton(onClick = { all = true }, modifier = Modifier.heightIn(min = 48.dp).testTag("tuto_end_more")) {
+        if (!listAll) TextButton(onClick = { all = true }, modifier = Modifier.heightIn(min = 48.dp).testTag("tuto_end_more")) {
             Text(trCount(left.size - END_LIST, "… et %d autre (liste ≡)", "… et %d autres (liste ≡)"), style = MaterialTheme.typography.bodyMedium, color = Neon.Cyan)
         }
     }

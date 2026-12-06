@@ -250,8 +250,9 @@ class TutoJourneyTest(private val style: String, private val level: TutoLevel, p
                 assertEquals("${s.id}: the example touched the project", content(start), content(p()))
                 if (s.listening) {
                     await("${s.id}: ticked once heard") { s.id in progress().done }
-                    await("« Étape suivante »") { has("tuto_next_big") }
-                    click("tuto_next_big")
+                    // L29, TUTOA-32: heard while shown, the listening button keeps its place; « Suivant → » goes on.
+                    await("« Suivant → »") { has("tuto_next_big") || has("tuto_next") }
+                    click(if (has("tuto_next_big")) "tuto_next_big" else "tuto_next")
                     continue
                 }
                 click("tuto_listen")  // stops it

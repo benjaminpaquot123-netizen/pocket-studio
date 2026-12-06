@@ -389,8 +389,9 @@ class TutoController(
             markDone()
             // Tour 7 (D7): counted, and said so (« Weiter » on an example never heard ticked it without a word).
             // Tour 9, T1: not when it plays, is being made, or began to play (« Suivant » while listening said it was skipped).
-            val heardSome = u.playing || u.preparing || listenedStep == u.current.id || player.heard() > 0
-            if (u.current.listening && !heardSome) _ui.value = _ui.value?.copy(made = com.pocketstudio.model.i18n.tr("Exemple passé sans l'écouter."))
+            // L29-TUTO-1, TUTOA-34 (t9-23, t9-33): the user's own music heard on a « ta boucle, puis l'exemple » step counts too.
+            val heardSome = u.playing || u.preparing || listenedStep == u.current.id || player.heard() > 0 || heard?.first == u.current.id
+            if (u.current.listening && !heardSome) _ui.value = _ui.value?.copy(made = skippedLine())
             return
         }
         // N23: the chapter's « Bravo » on a step before its last one (done before): « Chapitre suivant » is the next chapter.
@@ -718,6 +719,10 @@ class TutoController(
         if (need is TutoNeed.Part && p !== before) _ui.value = _ui.value?.copy(made = partMade(before, p, need.label, step))
         // Fresh review of « fable-repar » (M2): « Poser ce qui manque » says what it laid too, by name.
         else if (need is TutoNeed.Course && p !== before) _ui.value = _ui.value?.copy(made = laid(before, p))
+        // L29, SONS-78: in a 303 style, the « Basse » track made sits next to « Acid 303 »; which bass the steps mean, in words.
+        else if (need is TutoNeed.Track && need.role == "bass" && p !== before && t.acid != null) _ui.value = _ui.value?.copy(
+            made = com.pocketstudio.model.i18n.tr("Piste Basse créée. « Acid 303 » est une autre machine, à part : les étapes du tuto parlent de cette piste Basse."),
+        )
         val go = made?.let { TutoGo(notes = it, spot = false) } ?: goFor(step, p, spot = false)
         go?.let { _goes.tryEmit(it) }
         // Lot « tuto-flèches » (seat H a): « Copier » done and notes still to write (the last bar): the roll goes to
@@ -882,7 +887,9 @@ class TutoController(
         val step = u.current
         stopDemo()
         pauseMusic()
-        _ui.value = u.copy(preparing = true, failed = false)
+        // L29-TUTO-1, TUTOA-34 (t9-12): « Exemple passé sans l'écouter. » said of the step before is not said of this one,
+        // whose example the user now listens to.
+        _ui.value = u.copy(preparing = true, failed = false, made = u.made.takeUnless { it == skippedLine() })
         listenJob = scope.launch {
             val example = withContext(worker) { TutoChecks.example(step, t) }
             val pcm = example?.let { render(it) }
@@ -918,6 +925,8 @@ class TutoController(
             }
         }
     }
+
+    private fun skippedLine() = com.pocketstudio.model.i18n.tr("Exemple passé sans l'écouter.")
 
     fun stopListening() {
         listenJob?.cancel()
@@ -1033,6 +1042,8 @@ class TutoController(
         // folded, one line « Tuto fini : bravo ! » and no way on. The tick that finishes the course opens the end's card.
         val finishes = !u.finished && u.copy(progress = u.progress.copy(done = done)).finished
         save(u.progress.copy(done = done, current = next.id), bravo = bravo && !moveOn && u.current.id in ids, atEnd = (moveOn && after == null) || finishes)
+        // L29-TUTO-1, TUTOA-34: the step shown, now done, is not said skipped (the line was the step before's).
+        if (!moveOn && u.current.id in ids && u.made == skippedLine()) _ui.value = _ui.value?.copy(made = null)
     }
 
     /**

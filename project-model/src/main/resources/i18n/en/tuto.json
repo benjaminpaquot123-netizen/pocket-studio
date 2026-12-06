@@ -180,5 +180,6 @@
   "✓ Étape réussie : ferme cette fenêtre pour la suite.": "✓ Step done: close this window to go on.",
   "Monte « %1$s » : %2$s": "Raise “%1$s”: %2$s",
   "Je le fais": "I'll do it",
-  "En cours · il reste l'étape %d": "In progress · step %d left"
+  "En cours · il reste l'étape %d": "In progress · step %d left",
+  "Piste Basse créée. « Acid 303 » est une autre machine, à part : les étapes du tuto parlent de cette piste Basse.": "Bass track made. “Acid 303” is another machine, apart: the tutorial's steps are about this Bass track."
 }

@@ -70,6 +70,7 @@ class L31GuideSpotTest {
         val bar = shell.bounds("guide_bar")
         assertNotNull("the bubble names the Guide's bar: it is there", bar)
         assertTrue("the bubble $bubble sits on the Guide's bar $bar", !bubble.overlaps(bar!!))
+        coversNothing(bar)
     }
 
     /** CMA-104: lying down, the bubble sends to a bar that is there, whole. */
@@ -82,5 +83,16 @@ class L31GuideSpotTest {
         val node = shell.nodes().first { Tour6Shell.tagOf(it) == "guide_bar" }
         assertTrue("the Guide's bar is cut: ${node.boundsInRoot} of ${Tour6Shell.whole(node)}", node.boundsInRoot.height >= Tour6Shell.whole(node).height - 1f)
         assertTrue("the bubble ${shell.bounds("guide_spot")} sits on the Guide's bar $bar", !shell.bounds("guide_spot")!!.overlaps(bar!!))
+        coversNothing(bar)
+    }
+
+    /** SEA-43: the Guide's bar hides no tab and no key of the keyboard (its bottom row). */
+    private fun coversNothing(bar: androidx.compose.ui.geometry.Rect) {
+        val hidden = shell.nodes().filter { n ->
+            val t = Tour6Shell.tagOf(n) ?: return@filter false
+            (t.startsWith("tab_") || t == "notes_keyboard") && n.boundsInRoot.height > 0f && n.boundsInRoot.overlaps(bar) &&
+                n.boundsInRoot.intersect(bar).let { it.width > 1f && it.height > 1f }
+        }.map { "${Tour6Shell.tagOf(it)} ${it.boundsInRoot}" }
+        assertTrue("the Guide's bar $bar covers: $hidden", hidden.isEmpty())
     }
 }

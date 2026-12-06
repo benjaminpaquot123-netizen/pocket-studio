@@ -80,14 +80,14 @@ class L29TutoPanelWholeTest {
     }
 
     @Test
-    @Config(qualifiers = "w360dp-h780dp")
+    @Config(qualifiers = "w320dp-h640dp")
     fun everyStepsWordsAndButtonsAreWhole() {
         val wrong = ArrayList<String>()
         var seen = 0
         ui = TutoUi(TutoProgress("techno", TutoLevel.Facile), TutoCourse.of("techno")!!.chaptersFor(TutoLevel.Facile), 0, 0)
         show()
         val density = compose.onAllNodes(hasTestTag("work")).fetchSemanticsNodes().first().layoutInfo.density.density
-        for (style in listOf("techno", "acid", "house")) for (level in listOf(TutoLevel.Facile, TutoLevel.Pro)) {
+        for (style in listOf("techno", "acid_techno", "house")) for (level in listOf(TutoLevel.Facile, TutoLevel.Pro)) {
             val target = TutoTarget.of(style)!!
             val chapters = TutoCourse.of(style)!!.chaptersFor(level)
             var p = target.blank()

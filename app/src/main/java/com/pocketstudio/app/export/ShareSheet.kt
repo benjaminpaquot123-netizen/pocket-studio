@@ -274,6 +274,12 @@ fun shareRenamesProject(projectName: String, typed: String): Boolean {
     return clean.isNotEmpty() && ShareSong.isDefaultName(projectName) && clean != DefaultNames.shown(projectName).trim() && clean != projectName.trim()
 }
 
+/**
+ * F09, DIALOG-65 (seats t9-02, t9-26, t9-40): whether « Partager » renames the project. [choice]: the switch « Renommer
+ * aussi le projet » once touched (null while untouched); [typed]: a name was typed in the field.
+ */
+fun shareRenameOn(choice: Boolean?, typed: Boolean): Boolean = choice ?: true
+
 /** "2:38" from seconds. */
 fun shareClock(seconds: Int): String = "%d:%02d".format(seconds / 60, seconds % 60)
 

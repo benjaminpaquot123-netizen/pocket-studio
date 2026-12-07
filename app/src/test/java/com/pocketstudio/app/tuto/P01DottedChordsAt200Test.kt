@@ -2,7 +2,6 @@ package com.pocketstudio.app.tuto
 
 import android.os.Looper
 import androidx.activity.ComponentActivity
-import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -48,8 +47,6 @@ class P01DottedChordsAt200Test {
     private fun has(tag: String) = compose.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
     private fun node(tag: String) = compose.onNodeWithTag(tag, useUnmergedTree = true).fetchSemanticsNode()
     private fun settle() = repeat(20) { idle(100); compose.mainClock.advanceTimeBy(100); compose.waitForIdle() }
-    private fun foldSays() = node("tuto_fold").let { n -> (listOf(n) + n.children) }
-        .firstNotNullOfOrNull { it.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.ContentDescription)?.firstOrNull() }
     private fun tap(tag: String) { compose.onNodeWithTag(tag, useUnmergedTree = true).performClick(); settle() }
 
     private fun await(what: String, ok: () -> Boolean) {
@@ -82,9 +79,11 @@ class P01DottedChordsAt200Test {
         assertTrue("not on pad_do: $current", current == "pad_do")
         val roll = compose.onAllNodesWithTag("roll_view", useUnmergedTree = true).fetchSemanticsNodes().map { it.boundsInRoot }.maxByOrNull { it.height }
             ?: androidx.compose.ui.geometry.Rect.Zero
-        val panel = listOf("tuto_panel", "tuto_compact").firstOrNull { has(it) }?.let { node(it).boundsInRoot.top } ?: Float.MAX_VALUE
-        val dp = compose.activity.resources.displayMetrics.density
-        return (minOf(roll.bottom, panel) - maxOf(roll.top, 0f)) / dp
+        val panelTag = listOf("tuto_panel", "tuto_compact").firstOrNull { has(it) }
+        assertTrue("no tuto panel on screen at pad_do", panelTag != null)
+        val panel = node(panelTag!!).boundsInRoot.top
+        val metrics = compose.activity.resources.displayMetrics
+        return (minOf(roll.bottom, panel, metrics.heightPixels.toFloat()) - maxOf(roll.top, 0f)) / metrics.density
     }
 
     @Test

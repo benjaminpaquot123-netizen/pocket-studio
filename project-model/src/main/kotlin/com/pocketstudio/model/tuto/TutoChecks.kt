@@ -2856,6 +2856,24 @@ object TutoRollHint {
         return kotlin.math.floor(sight / (rows + 1)).takeIf { it >= minRow && it < v.rowPx }
     }
 
+    /**
+     * Lot P01, SONS-58 (seat: Hindi, 200 %, the dotted chords out of sight once the panel grew): the row size (pixels)
+     * that fits every dotted note of the time in sight in [v]'s rows, wherever the rows are scrolled; null: they fit,
+     * or no smaller row fits them.
+     */
+    fun refold(left: List<Note>, v: TutoRollView, barSteps: Int, minRow: Float): Float? {
+        val all = pool(left, barSteps).filter { inTime(it, v) }
+        if (all.isEmpty() || v.rowPx <= 0f) return null
+        val rows = all.maxOf { it.pitch } - all.minOf { it.pitch } + 1
+        val sight = v.bottom - v.top
+        if (rows * v.rowPx <= sight + 1f) return null
+        return kotlin.math.floor(sight / (rows + 1)).takeIf { it >= minRow && it < v.rowPx }
+    }
+
+    /** Lot P01, SONS-58: every dotted note of the time in sight is whole in [v]'s rows. */
+    fun framedNow(left: List<Note>, v: TutoRollView, barSteps: Int): Boolean =
+        pool(left, barSteps).filter { inTime(it, v) }.all { inRows(it, v) }
+
     /** How far to move the rows (pixels) so that the dotted notes of the time in sight are in the middle of the rows in sight, none cut. */
     fun framed(left: List<Note>, v: TutoRollView, barSteps: Int): Float {
         val all = pool(left, barSteps).filter { inTime(it, v) }

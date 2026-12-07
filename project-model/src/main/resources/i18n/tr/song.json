@@ -401,5 +401,7 @@
   "Le micro ne répond pas : réessaie.": "Mikrofon yanıt vermiyor: yeniden dene.",
   "Vider la case": "Kutuyu temizle",
   "Annuler possible": "Geri alınabilir",
-  "− / + : répétitions. Gris : durée fixée (conseillée ou Live) ou 1 seule fois.": "− / + : tekrar. Gri: sabit süre (önerilen ya da Live) ya da 1 kez."
+  "− / + : répétitions. Gris : durée fixée (conseillée ou Live) ou 1 seule fois.": "− / + : tekrar. Gri: sabit süre (önerilen ya da Live) ya da 1 kez.",
+  "Le morceau écrit par la prise et sa piste « Pads live » seront effacés.": "Kaydın yazdığı şarkı ve “Canlı pad'ler” parçası silinecek.",
+  "Touche ● pour enregistrer ta prise.": "Kaydını almak için ●'ya dokun."
 }

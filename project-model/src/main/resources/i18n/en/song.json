@@ -401,5 +401,7 @@
   "Le micro ne répond pas : réessaie.": "The mic is not answering: try again.",
   "Vider la case": "Clear the cell",
   "Annuler possible": "Can be undone",
-  "− / + : répétitions. Gris : durée fixée (conseillée ou Live) ou 1 seule fois.": "− / + : repeats. Grey: fixed length (suggested or Live) or just once."
+  "− / + : répétitions. Gris : durée fixée (conseillée ou Live) ou 1 seule fois.": "− / + : repeats. Grey: fixed length (suggested or Live) or just once.",
+  "Le morceau écrit par la prise et sa piste « Pads live » seront effacés.": "The song the take wrote and its “Live pads” track will be erased.",
+  "Touche ● pour enregistrer ta prise.": "Tap ● to record your take."
 }

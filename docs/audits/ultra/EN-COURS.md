@@ -261,3 +261,4 @@
 - 2026-12-07 07:53 UTC : ouvert TRI-COULOIRS (session_014RxrDN8GFkvxhNMJZFJGTy, eq/l32-tri, lecture seule → FILE-COULOIRS.md). Trois équipes au travail. En attente de Benjamin : pardon de af065c25c dans garde-integration (question 1A/1B).
 - 2026-12-07 07:54 UTC : P01 bloqué b1b30966 (7,00 $) : DIALOG-36, TUTOA-30, LP-57 faits ; SONS-58 (PianoRoll.kt), LP-24 et LP-26 (tests de l'ancien comportement) hors liste. Fiche réécrite : P01-B (session_014RxrDKwckTZn9j6L4iq24z, eq/l32-p01, 3 défauts, + PianoRoll.kt et 3 tests).
 - 2026-12-07 08:09 UTC : TRI-COULOIRS fini cfa2defb → docs/audits/ultra/FILE-COULOIRS.md (56 lots F01-F56) repris dans l'intégration (fichier recopié, pas de fusion). Ouvert F01 COQUILLE 1 (eq/l33-f01).
+- F01 : session_014RxrDLVbLyQ3jopcfiKWuH (eq/l33-f01). Équipes : L31-CI, P01-B, F01.

@@ -18,6 +18,7 @@ import re
 import sys
 
 # Kept although no code writes them: names an older version may have saved (I18nCatalogTest.KEPT_UNUSED).
+# Keep in step with I18nCatalogTest.noTranslationIsLeftUnused (project-model tests).
 KEPT_UNUSED = {"Charleston", "Cloche (Plaits)"}
 SOURCE_DIRS = [
     "project-model/src/main",

@@ -66,8 +66,17 @@ Rouge : `f3a4e2cd` (4 erreurs sans script) ; le cas « fichier hors zone » roug
 - `CountWordsTest` vert ; `python3 scripts/i18n/test_purge_orphans.py` : 4 OK.
 - `./gradlew :project-model:test` : vert.
 - `scripts/bench/selftest.sh --cas` : verts.
+- Sous charge (8 boucles sur 4 cœurs) : `./scripts/host-tests.sh` entier une fois, vert (874 s, 53 %) ; la
+  machine a redémarré pendant les suivants, alors `moteur_v21_freqshift` seul 5 fois de suite : 5 verts, 53-54 %.
 - Pré-vol `--ci --rapide` : RECALÉ par `test_pre_vol.sh` (G11 « engine/ sans mesure avant »), test du banc que ce
   lot ne touche pas.
+
+## Relecture neuve
+
+relu : f0d622e7. Sous-agent neuf : rien de grave. Corrigés : `#include <cstddef>`, note « Keep in step with
+I18nCatalogTest ». Rejoué : le rouge de `f3a4e2cd` (4 erreurs). Laissés : la purge réécrit les JSON avec
+`json.dumps` (format possiblement changé) ; un dossier `fr` serait aussi balayé ; un temps nouveau nul tirerait le
+rapport vers le vert.
 
 ## Restes
 - D2 : à corriger dans un lot qui a TutoJourneyTest.kt ou TutoController.kt.

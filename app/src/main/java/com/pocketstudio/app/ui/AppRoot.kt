@@ -35,6 +35,9 @@ import com.pocketstudio.model.sceneTitle
 import com.pocketstudio.model.audioSpans
 import com.pocketstudio.model.songStepOf
 import androidx.compose.runtime.remember
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.focusTarget
 import com.pocketstudio.app.synth.TracksUi
 import com.pocketstudio.app.synth.NotesUi
 import com.pocketstudio.app.synth.PianoRollActions
@@ -248,7 +251,15 @@ internal fun NoticeDialog(
  */
 /** F01, SEA-83: the studio's fields; Retour while one has the focus (the keyboard up) only lets it go. */
 @Composable
-internal fun typingBack(): Modifier = Modifier
+internal fun typingBack(): Modifier {
+    var typing by remember { mutableStateOf(false) }
+    val parking = remember { androidx.compose.ui.focus.FocusRequester() }
+    val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
+    // Registered after the studio's own Retour (home, the tutorial's panel, the Guide): it goes first. The focus is parked
+    // on the studio itself (cleared, the window would hand it back to the first field out of touch mode).
+    androidx.activity.compose.BackHandler(enabled = typing) { keyboard?.hide(); runCatching { parking.requestFocus() } }
+    return Modifier.onFocusChanged { typing = it.hasFocus && !it.isFocused }.focusRequester(parking).focusTarget()
+}
 
 internal fun tutoGridPad(place: com.pocketstudio.app.tuto.TutoGo?, stepPad: Int?): Int? =
     // The place's pad is the dotted cells' (or the roll's own role: a clap roll on the clap, not the snare).
@@ -2461,6 +2472,8 @@ fun AppRoot() {
     androidx.activity.compose.BackHandler(enabled = guideOpen && guideShown && !sheetOver) { guideOpen = false }
     androidx.activity.compose.BackHandler(enabled = guideSpot != null && !sheetOver) { guideSpot = null }
     androidx.activity.compose.BackHandler(enabled = helpLabels && !sheetOver) { helpLabels = false }
+    // F01, SEA-83 (« perdu », the song's name on « Envoyer » being typed): Retour drops the keyboard, never the project.
+    val studioTyping = typingBack()
     val guideActions = com.pocketstudio.app.guide.GuidePanelActions(
         toggle = {
             guideOpen = !guideOpen
@@ -2522,7 +2535,7 @@ fun AppRoot() {
     androidx.compose.runtime.CompositionLocalProvider(com.pocketstudio.app.learn.LocalSpots provides spots, com.pocketstudio.ui.LocalBreath provides breath) {
     // A new mode draws every screen again (their names and words change; the project does not).
     androidx.compose.runtime.key(simple) {
-    Box(Modifier.fillMaxSize()) {
+    Box(Modifier.fillMaxSize().then(studioTyping)) {
     // Tour 9 (D02, D13, D14): the screen's top bar ends here and the tuto panel's bottom is there (window px, neither depends
     // on the panel's height): the panel never takes more than what leaves the screen its least room ([TutoPanel]'s ceiling).
     var tutoTopEnd by remember { androidx.compose.runtime.mutableFloatStateOf(0f) }

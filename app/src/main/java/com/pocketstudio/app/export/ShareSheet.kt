@@ -286,7 +286,7 @@ fun shareRenameOn(choice: Boolean?, typed: Boolean): Boolean = choice ?: typed
  * [mixChosen]/[mixFormat]: the format picked in Mix; [saved]: the sheet's own last choice (M4A or WAV).
  */
 fun shareFormat(picked: ExportFormat?, mixChosen: Boolean, mixFormat: ExportFormat, saved: ExportFormat): ExportFormat =
-    picked ?: saved
+    picked ?: if (mixChosen) mixFormat else saved
 
 /** "2:38" from seconds. */
 fun shareClock(seconds: Int): String = "%d:%02d".format(seconds / 60, seconds % 60)
@@ -732,7 +732,9 @@ private fun FormatChips(ui: ShareSheetUi, actions: ShareSheetActions, modifier: 
         modifier, itemVerticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        listOf(ExportFormat.M4a to tr("M4A · pour partager"), ExportFormat.Wav to tr("WAV · qualité max")).forEach { (format, label) ->
+        val chips = listOf(ExportFormat.M4a to tr("M4A · pour partager"), ExportFormat.Wav to tr("WAV · qualité max"))
+        // F09, SEA-61: FLAC is shown only when Mix picked it (the file goes out as FLAC).
+        (if (ui.format == ExportFormat.Flac) chips + (ExportFormat.Flac to tr("FLAC (sans perte, léger)")) else chips).forEach { (format, label) ->
             FilterChip(
                 selected = ui.format == format, onClick = { actions.setFormat(format) }, label = { Text(label) },
                 colors = pillColors(), modifier = Modifier.heightIn(min = 48.dp).testTag("share_format_${format.name}"),
@@ -1040,6 +1042,9 @@ fun ShareSheetRoute(
     val name = edited ?: initialShareName(project.name)
     // T5-8MES: the length Mix shows and sends (the default loop until one is picked), not a second count of its own.
     val loopBars = export.bars
+    // F09, SEA-61: a FLAC picked in Mix is sent as is (M4A and WAV already reach [prefs] above), until a chip is touched.
+    var picked by remember { mutableStateOf<ExportFormat?>(null) }
+    val format = shareFormat(picked, export.formatChosen, export.format, prefs.format)
     val levels = shareLevels(project, loudness, hard)
     // Lot CAPTURES-SUITE, R2: in a course (the tuto drill), the target said is the course style's, the one exported.
     val courseStyle = rhythmVm.courseStyleForTest
@@ -1048,7 +1053,7 @@ fun ShareSheetRoute(
         ShareSheetUi(
             name = name, seconds = shareSeconds(project, loopBars), parts = project.song.map { it.scene }.distinct().size, rows = project.song.size,
             renameProject = renameOn, checks = checks, projectName = project.name, rightsProject = project,
-            format = prefs.format, playing = transport.playing, running = export.running, canLower = levels.canLower, lufs = levels.lufs,
+            format = format, playing = transport.playing, running = export.running, canLower = levels.canLower, lufs = levels.lufs,
             truePeakDb = levels.truePeakDb, lossDb = levels.lossDb, exportLufs = shareExportLufs(project, courseStyle),
             short = shareShortLine(levels.lufs, shareExportLufs(project, courseStyle), levels.lossDb, LoudnessTargets.wholeSong(project.mixer)),
             // Tour 6, seat A c (E1): the target is offered in the Mode simple too (plain words, SimpleTargetPicker), so
@@ -1062,7 +1067,7 @@ fun ShareSheetRoute(
         ShareSheetActions(
             setName = { edited = it.take(ProjectCatalog.MAX_NAME) },
             renameProject = { renameChoice = it },
-            setFormat = prefs::choose,
+            setFormat = { picked = it; prefs.choose(it) },
             share = {
                 if (export.running) {
                     Toast.makeText(context, tr("Un partage est déjà en cours : attends qu'il finisse."), Toast.LENGTH_SHORT).show()
@@ -1071,7 +1076,7 @@ fun ShareSheetRoute(
                     if (renameOn && shareRenamesProject(project.name, clean)) rhythmVm.renameProject(clean)
                     edited = null
                     if (!page) close()
-                    rhythmVm.shareSong(prefs.format, title = clean)
+                    rhythmVm.shareSong(format, title = clean)
                 }
             },
             listen = { if (project.song.isNotEmpty()) rhythmVm.toggleSong() else rhythmVm.togglePlay() },

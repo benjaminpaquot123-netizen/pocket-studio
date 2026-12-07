@@ -2258,6 +2258,9 @@ fun AppRoot() {
     // Testers (lot « tuto 3 »): a new step's control brought into view when it is on the screen shown (the
     // grid was all under the panel), without a ring nor another screen.
     LaunchedEffect(tutoUi?.current?.id) {
+        // F02 (TUTOB-57): a new step forgets the former one's place, so « Montre-moi »'s finger never goes there.
+        tutoPlace = emptyList()
+        tutoReveal = null
         val open = tuto.place()?.open ?: return@LaunchedEffect
         val g = com.pocketstudio.app.guide.GuideNav.go(open, rhythmVm.project.value, SettingsStore.state.value.simpleMode)
         if (g is com.pocketstudio.app.guide.GuideGo.Tab && g.tab == tab && g.spots.isNotEmpty()) tutoReveal = tutoPlaceFor(g.spots, tutoUi?.current?.check)
@@ -2425,8 +2428,10 @@ fun AppRoot() {
             g.bar?.let { b -> com.pocketstudio.app.tuto.TutoHints.page = Triple(g.pad ?: rhythmVm.transport.value.selectedPad, b, System.nanoTime()) }
             val simpleNow = SettingsStore.state.value.simpleMode
             when {
-                g.keySheet -> tutoKeySheet = true
+                // F02 (TUTOB-57): a go with no control to point at leaves no former place for the finger.
+                g.keySheet -> { tutoPlace = emptyList(); tutoKeySheet = true }
                 g.notes != null -> {
+                    tutoPlace = emptyList()
                     melodyShownFor = rhythmVm.projectId
                     rhythmVm.selectTrack(g.notes)
                     notesRequest++
@@ -2437,6 +2442,7 @@ fun AppRoot() {
                 // An effect or a send: that track's effects box, the send it asks for dotted in it.
                 // On the Mix space (tour 11, #116: from Sons, the box opened over the drums' grid).
                 g.effects != null -> {
+                    tutoPlace = emptyList()
                     com.pocketstudio.app.tuto.TutoHints.send = g.send?.let { g.effects to it }
                     go(AppTab.Mixeur)
                     fxChannel = g.effects

@@ -147,13 +147,16 @@ void testSameSound() {
     }
 }
 
-// Cost: the new shifter against the reference on the same 192-frame blocks, interleaved so that
-// a busy machine slows both alike. The oscillator was most of the shifter's cost.
+// Cost: the new shifter against the reference on the same 192-frame blocks. Each block is timed for
+// both, back to back (order swapped every block), and the test reads the median of the per-block
+// ratios: a preemption or a busy neighbour slows a few blocks, not the median, so the measure no longer
+// follows the machine's load; a new shifter as slow as the reference still puts the median near 100 %.
+// The oscillator was most of the shifter's cost.
 void testCost() {
 #if defined(__SANITIZE_ADDRESS__) || defined(__SANITIZE_THREAD__)
     std::printf("  cost skipped under a sanitizer\n");
 #else
-    constexpr int kBlock = 192, kBlocks = 4000;
+    constexpr int kBlock = 192, kBlocks = 20000;
     std::vector<float> inL(kBlock), inR(kBlock), l(kBlock), r(kBlock);
     makeInput(inL, inR);
     ps::FreqShifter fx;
@@ -163,29 +166,49 @@ void testCost() {
     RefShifter ref;
     ref.p = {0.7f, 0.0f, 0.5f, 0.0f};
     using Clock = std::chrono::steady_clock;
-    double bestNew = 1e9, bestRef = 1e9;
-    for (int round = 0; round < 5; ++round) {
-        double tNew = 0.0, tRef = 0.0;
-        for (int b = 0; b < kBlocks; ++b) {
-            std::copy(inL.begin(), inL.end(), l.begin());
-            std::copy(inR.begin(), inR.end(), r.begin());
-            auto t0 = Clock::now();
-            fx.process(l.data(), r.data(), kBlock);
-            auto t1 = Clock::now();
-            std::copy(inL.begin(), inL.end(), l.begin());
-            std::copy(inR.begin(), inR.end(), r.begin());
-            auto t2 = Clock::now();
-            ref.process(l.data(), r.data(), kBlock);
-            auto t3 = Clock::now();
-            tNew += std::chrono::duration<double, std::micro>(t1 - t0).count();
-            tRef += std::chrono::duration<double, std::micro>(t3 - t2).count();
+    auto timeNew = [&] {
+        std::copy(inL.begin(), inL.end(), l.begin());
+        std::copy(inR.begin(), inR.end(), r.begin());
+        auto t0 = Clock::now();
+        fx.process(l.data(), r.data(), kBlock);
+        return std::chrono::duration<double, std::micro>(Clock::now() - t0).count();
+    };
+    auto timeRef = [&] {
+        std::copy(inL.begin(), inL.end(), l.begin());
+        std::copy(inR.begin(), inR.end(), r.begin());
+        auto t0 = Clock::now();
+        ref.process(l.data(), r.data(), kBlock);
+        return std::chrono::duration<double, std::micro>(Clock::now() - t0).count();
+    };
+    for (int b = 0; b < 500; ++b) { timeNew(); timeRef(); }  // warm caches and clocks
+    std::vector<double> ratios, news, refs;
+    ratios.reserve(kBlocks);
+    news.reserve(kBlocks);
+    refs.reserve(kBlocks);
+    for (int b = 0; b < kBlocks; ++b) {
+        double tNew, tRef;
+        if (b & 1) {
+            tRef = timeRef();
+            tNew = timeNew();
+        } else {
+            tNew = timeNew();
+            tRef = timeRef();
         }
-        bestNew = std::min(bestNew, tNew / kBlocks);
-        bestRef = std::min(bestRef, tRef / kBlocks);
+        if (tRef <= 0.0) continue;
+        ratios.push_back(tNew / tRef);
+        news.push_back(tNew);
+        refs.push_back(tRef);
     }
-    std::printf("  192-frame block: %.2f us now, %.2f us with cos and sin per sample (%.0f %%)\n", bestNew, bestRef,
-                100.0 * bestNew / bestRef);
-    CHECK(bestNew < 0.6 * bestRef);
+    auto median = [](std::vector<double>& v) {
+        std::nth_element(v.begin(), v.begin() + static_cast<std::ptrdiff_t>(v.size() / 2), v.end());
+        return v[v.size() / 2];
+    };
+    CHECK(ratios.size() > kBlocks / 2);
+    if (ratios.empty()) return;
+    const double ratio = median(ratios);
+    std::printf("  192-frame block (median): %.2f us now, %.2f us with cos and sin per sample (median ratio %.0f %%)\n",
+                median(news), median(refs), 100.0 * ratio);
+    CHECK(ratio < 0.6);
 #endif
 }
 

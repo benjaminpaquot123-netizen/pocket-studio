@@ -145,6 +145,10 @@ internal fun pasteBarFor(playBar: Int, targetBar: Int, left: Float, right: Float
     return (if (inSight) targetBar else ((left + right) / 2f / barPx).toInt()).coerceIn(0, lastBar)
 }
 
+/** Lot F17 (SONS-44): the bar a paste of [board] goes on, from [bar]. */
+@Suppress("UNUSED_PARAMETER")
+internal fun freePasteBar(clip: NoteClip, board: com.pocketstudio.model.NoteClipboard, bar: Int, barTicks: Int, lastBar: Int): Int = bar
+
 /**
  * Tour 9 (F113, seats 11, 15, 66): the dotted notes a touch is asked for. In the chords' mode a touch on a chord's
  * bottom note writes the whole chord, and the step says « the bottom dotted note of each chord »: only those are

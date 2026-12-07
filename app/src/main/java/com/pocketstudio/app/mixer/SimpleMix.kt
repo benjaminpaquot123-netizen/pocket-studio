@@ -85,6 +85,7 @@ import com.pocketstudio.ui.MonoStyle
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.fadingEdges
 import kotlin.math.log10
+import kotlin.math.roundToInt
 
 /** What the Mode simple's « Mix » tab shows: the project's name, its tracks (the drums with their sounds), the master, the tip. */
 class SimpleMixUi(
@@ -521,6 +522,7 @@ private fun MixFader(
     val change by rememberUpdatedState(onChange)
     val reset by rememberUpdatedState(onReset)
     val travel = remember { floatArrayOf(1f) }
+    val dragged = remember { booleanArrayOf(false) }
     val padPx = with(LocalDensity.current) { 6.dp.toPx() }
     val measurer = rememberTextMeasurer()
     val labelStyle = MonoStyle.copy(fontSize = 9.sp, color = Neon.TextSecondary)
@@ -562,7 +564,27 @@ private fun MixFader(
                 }
             }
             .onSizeChanged { travel[0] = (it.height - 2 * padPx).coerceAtLeast(1f) }
-            .capDrag({ padPx + (1f - latest) * travel[0] }, { latest }, { from, dy -> change((from - dy / travel[0]).coerceIn(0f, 1f)) })
+            // CMA-75: a short slide on the cap, under the touch slop, still sets it one step (no dead zone).
+            .pointerInput(Unit) {
+                awaitEachGesture {
+                    val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+                    if (kotlin.math.abs(down.position.y - (padPx + (1f - latest) * travel[0])) > CAP_GRAB_Y.toPx()) return@awaitEachGesture
+                    dragged[0] = false
+                    val from = latest
+                    var last = down.position
+                    while (true) {
+                        val c = awaitPointerEvent(PointerEventPass.Initial).changes.firstOrNull { it.id == down.id } ?: return@awaitEachGesture
+                        last = c.position
+                        if (!c.pressed) break
+                    }
+                    val dy = last.y - down.position.y
+                    if (!dragged[0] && kotlin.math.abs(dy) >= SHORT_SLIDE.toPx()) change(faderStep(from, from - dy / travel[0]))
+                }
+            }
+            .capDrag({ padPx + (1f - latest) * travel[0] }, { latest }, { from, dy ->
+                dragged[0] = true
+                change(faderStep(from, from - dy / travel[0]))
+            })
             .semantics {
                 contentDescription = description
                 stateDescription = said
@@ -601,6 +623,25 @@ private fun MixFader(
         val capH = 14.dp.toPx()
         drawFaderCap(x(trackX), cy, capW, capH, cap, accent, 2.dp.toPx())
     }
+}
+
+/** Under this, a touch on the cap is a tap, not a slide. */
+private val SHORT_SLIDE = 3.dp
+
+/**
+ * CMA-75: where a slide from [from] to the finger's [raw] puts a fader of the simple Mix: whole dB steps from the
+ * whole dB it stood at, at least one step the finger's way (no dead zone), as many whole steps as the finger went past (no jump);
+ * all the way down, silence.
+ */
+internal fun faderStep(from: Float, raw: Float): Float {
+    if (raw <= 0.001f) return 0f
+    if (raw == from) return from
+    val start = if (from <= 0.001f) com.pocketstudio.model.guide.GuideLevels.faderDb(raw).roundToInt() - 1
+    else com.pocketstudio.model.guide.GuideLevels.faderDb(from).roundToInt()
+    // Whole steps the finger went past (truncated: the cap never runs ahead of it).
+    var steps = (com.pocketstudio.model.guide.GuideLevels.faderDb(raw) - start).toInt()
+    if (steps == 0) steps = if (raw > from) 1 else -1
+    return com.pocketstudio.model.guide.GuideLevels.faderOf((start + steps).toFloat()).coerceIn(0f, 1f)
 }
 
 private val MARK = Color(0x99A0A8B4)

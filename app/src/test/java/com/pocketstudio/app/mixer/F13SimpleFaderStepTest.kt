@@ -77,16 +77,17 @@ class F13SimpleFaderStepTest {
         val t = tracks.value[1]
         val tag = "mix_fader_${t.ch}"
         val seen = mutableListOf<Int>()
-        repeat(6) {
+        // Three short slides (about 1,5 dB of travel each) then three very short ones, under the touch slop.
+        listOf(12f, 12f, 12f, 4f, 4f, 4f).forEach { dy ->
             val before = wholeDb(volume(t.ch))
-            slide(tag, t.ch, 12f)
+            slide(tag, t.ch, dy)
             seen += wholeDb(volume(t.ch)) - before
         }
         assertEquals("six small slides down, one step each: $seen ${calls.take(10)} from ${t.volume}", List(6) { -1 }, seen)
         val up = mutableListOf<Int>()
         repeat(3) {
             val before = wholeDb(volume(t.ch))
-            slide(tag, t.ch, -12f)
+            slide(tag, t.ch, -4f)
             up += wholeDb(volume(t.ch)) - before
         }
         assertEquals("three small slides up, one step each: $up", List(3) { 1 }, up)

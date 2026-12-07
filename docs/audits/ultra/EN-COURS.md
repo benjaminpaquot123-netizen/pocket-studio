@@ -116,10 +116,13 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-07 · paquet 9 : CI 1056 verte ; juge 166 (avant 166) ; captures 22 périmées
-  - tête : b7d3fdca · paquet suivant : fermé tant que ce n'est pas vert
+- 2026-12-07 · paquet 9 : CI 1058 rouge (Unit tests (shard 2/6), Build, unit tests, screenshots) ; juge 166 (avant 166) ; captures 21 périmées
+  - tête : cd89659b · paquet suivant : fermé tant que ce n'est pas vert
+  - CI 1058 : Unit tests (shard 2/6) : rouge
+  - CI 1058 : Build, unit tests, screenshots : rouge
+  - CI 1058 : Publish APK : sauté
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
-  - captures 22 périmées (travail « Build, unit tests, screenshots »)
+  - captures 21 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
 - 17 h 3z : L27 SESSION FINI 55285fcc (6,57 $, archivée) ; tenté CAPTURES-3/4, MODELE-3/4, SESSION-SYNTH-3 partiel ; bloqués MODELE-1/2 et Couplet PartIntents (→ L30), SORTIE-6, AUDIT-1-4, RET-206c, SYNTH-3 AppRoot:3009 (→ L17). Ajouté au paquet lv (8ed3c4e83 = ccr + L21 + L05 + L27, CI en attente d'une place). Ouvert L30 MODELE session_014RxrDNwzephCfK2N8GLnaA (eq/l30-modele, depuis eq/l27-session).
 - 17 h 4x : paquet er CI 946 ROUGE : ScenariosVraisEcransTabletteTest#theSongIsLeftWhilePlayingForAnotherProjectThenComesBackIntact (autre projet absent de « Mes projets ») + 53 captures du guide changées → extrait envoyé à L17 (bâti sur er). Une place de CI libérée → paquet lv lancé.
@@ -293,3 +296,5 @@
 - 2026-12-07 · F06 fini (491d8aa6e, 8,84 $) : SONS-49, CMA-47, DIALOG-65 tuto tentés ; TUTOA-16 déjà bon ; tuto-sweep 37 cours : 0 chapitre bloqué, 0 grave neuf (3 graves velocite-non-verifiee déjà connus). Contient p01c ; ira avec l33e.
 - 2026-12-07 11:04 UTC · Ouvert F16 (session_014RxrDP2RoJ5tjZ55ksSehH, eq/l33-f16, base ccr) : Acid et MIDI, 4 défauts (SONS-21, LP-62, CMA-27, LP-63 ; restent SONS-01, LP-64).
 - Correction du plan : l33e = eq/l33-f08 + eq/l33-f06 (contient p01c, F17, P01).
+- 2026-12-07 · Paquet l33c ROUGE (CI 1058, run 47800903451) : F02ShowMeFingerPlaceTest#theFingerNeverGoesOnTheFormerStepsPlace « the key's step … not in time » (shard 2, seul rouge). Lot de réparation F02-C (base eq/paquet-l33c) : prochaine place libre, avant tout autre lot.
+- 2026-12-07 11:10 UTC · Paquet l33d lancé (16bae6514) : eq/l33-f09 + eq/l33-f10 + eq/l33-f12, sur ccr.

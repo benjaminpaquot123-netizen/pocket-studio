@@ -271,3 +271,6 @@
 - F02 COQUILLE 2 ouvert, empilé sur eq/l33-f01 : session_014RxrDLY4Bj4t8YatM862vP (eq/l33-f02). Équipes : L31-CI-B, F13, F02.
 - 2026-12-07 09:13 UTC : L31-CI-B fini dad11df6 (2,50 $ ; L31-CI entier 8,78 $). Paquet l33a monté : eq/paquet-l33a 9de3a51b = ccr + eq/l31-ci + eq/l32-p01 + eq/l33-f14 (0 lien, shards selftest/policy OK, 0 orphelin, project-model vert). CI lancée.
 - F17 SYNTH 1 ouvert, posé sur eq/paquet-l33a : session_014RxrDKWjY1wqbRC7RyVHqk (eq/l33-f17). Équipes : F13, F02, F17.
+- 2026-12-07 09:28 UTC : F13 fini 726b0261 (7,64 $) : CMA-75, CMA-49 rouge→vert ; DIALOG-02 preuve seule. Restent hors fichiers : SEA-60 (RhythmViewModel.kt:11206/457/388, AppRoot.kt:3492), CMA-62 (project-model Automation.kt:312/210 STEPS=64, engine Engine.h:348 kSteps=64), CMA-54 (AppRoot.kt:3538). eq/l33-f13 attend le prochain paquet.
+- Restes à verser (lot « coeur » AppRoot + RhythmViewModel + project-model, après F02) : DIALOG-71, LP-60 (F14), SEA-60, CMA-54, CMA-62 (moteur) (F13).
+- F09 EXPORT 1 ouvert : session_014RxrDM6pAruaSFNaPQgqko (eq/l33-f09, + TopBar.kt, MixerScreen.kt). Équipes : F02, F17, F09.

@@ -245,7 +245,8 @@ fun shareChecks(p: Project, strips: List<StripInfo>, levels: ShareLevels, loopBa
     val stems = if (remixHeard) Remix.SHOWN_ORDER.filter { it < p.remix.stems.size } else emptyList()
     val soloStems = stems.filter { p.remix.stems[it].solo }
     if (soloed.isNotEmpty() || soloStems.isNotEmpty()) add(ShareCheck.Solo(soloed.map(::name) + soloStems.map(::stemName), soloStems))
-    val muted = strips.filter { it.ch in sounding && channels.getOrNull(it.ch)?.mute == true }
+    // F09, CMA-91 (tour 3, seat E c #46): every track muted is said, one with nothing to play too (« Synth » was left out).
+    val muted = strips.filter { channels.getOrNull(it.ch)?.mute == true }
     val mutedStems = stems.filter { p.remix.stems[it].mute }
     if (muted.isNotEmpty() || mutedStems.isNotEmpty()) add(ShareCheck.Muted(muted.map(::name) + mutedStems.map(::stemName), muted.map { it.ch }, mutedStems))
     when {

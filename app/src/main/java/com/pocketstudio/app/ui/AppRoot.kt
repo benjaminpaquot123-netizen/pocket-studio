@@ -2325,9 +2325,13 @@ fun AppRoot() {
             is com.pocketstudio.app.guide.GuideGo.Pad -> { if (tab != AppTab.Rythme) aloneTabByGuide = AppTab.Rythme; go(AppTab.Rythme); guidePad = g.lane }
             com.pocketstudio.app.guide.GuideGo.AcidSound -> acidSheetOpen = true
             // Audit final: « Générer une ligne Acid 303 » makes the line (a song without one), then offers its sounds.
+            // F01 (SEA-72): the line is written whenever the 303 has none (a bass track beside it no longer
+            // stops it), then its own screen shows it, the generate button lit (the sounds' sheet showed nothing new).
             com.pocketstudio.app.guide.GuideGo.AcidGenerate -> {
-                if (!com.pocketstudio.model.guide.GuideStart.bassline(rhythmVm.project.value)) rhythmVm.generateAcid()
-                acidSheetOpen = true
+                if (com.pocketstudio.app.guide.GuideNav.needsAcidLine(rhythmVm.project.value)) rhythmVm.generateAcid()
+                go(AppTab.Acide)
+                guideOpen = false
+                guideSpot = listOf("acid_generate")
             }
             is com.pocketstudio.app.guide.GuideGo.Notes -> { melodyShownFor = rhythmVm.projectId; rhythmVm.selectTrack(g.track); notesRequest++; go(AppTab.Synthe); guideOpen = false }
             com.pocketstudio.app.guide.GuideGo.WhatPlays -> { overviewCh = -1; overviewScene = -1 }
@@ -2403,7 +2407,8 @@ fun AppRoot() {
                     if (g.spot) tutoSpot = ids else tutoReveal = ids
                 }
                 g.open != null -> {
-                    guideGo(com.pocketstudio.app.guide.GuideNav.go(g.open, rhythmVm.project.value, simpleNow))
+                    // F01 (TUTOB-22): the 303's step opens its screen (the line written there), not only its sounds.
+                    guideGo(com.pocketstudio.app.guide.GuideNav.tutoGo(g.open, rhythmVm.project.value, simpleNow))
                     // No card to close (owner: « Le Guide t'attend… » + « Compris » each time): a ring that goes by itself.
                     val lit = tutoPlaceFor(guideSpot, tuto.ui.value?.current?.check)
                     guideSpot = null

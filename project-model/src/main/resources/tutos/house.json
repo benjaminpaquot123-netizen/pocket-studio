@@ -501,7 +501,7 @@
         {
           "id": "riser",
           "levels": "p",
-          "text": "À toi : automatise la « Coupure » du filtre de la piste « Accords » sur la Montée : « Automatiser un réglage », « Accords », « Filtre (balayage) », « Par partie », et une courbe qui monte.",
+          "text": "À toi : automatise la « Coupure » du filtre de la piste « Accords » sur la Montée : « Automatiser un réglage », « Accords », « Filtre (balayage) », « Morceau », et une courbe qui monte.",
           "check": "automation",
           "spot": "song.automation",
           "target": "pad",

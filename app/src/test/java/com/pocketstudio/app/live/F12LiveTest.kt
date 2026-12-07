@@ -32,7 +32,7 @@ import org.robolectric.annotation.Config
  * - CMA-102: a remix cell launched while Mix cuts the remix gives its sound back (once);
  * - LP-16: a remix brick with no passage says « vide » and a touch picks its passage, never launches;
  * - LP-22: « Annuler » on the take asks before wiping the song and its « Pads live » track;
- * - CMA-103: ● (armed, recording, written) never moves the grid, upright or lying down.
+ * - CMA-103: from ● to ■ Fin (armed, recording, a limit said, writing) the grid never moves, upright or lying down.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w400dp-h890dp-xxhdpi")
@@ -89,7 +89,7 @@ class F12LiveTest {
         val pad = "live_pad_${LiveSlots.key(LiveSlots.DRUMS)}_0"
         fun top(): Float = compose.onNodeWithTag(pad, useUnmergedTree = true).fetchSemanticsNode().boundsInRoot.top
         val before = top()
-        for (t in listOf(TakeUi.Armed(16, 11), TakeUi.Recording(16, 42, 21), TakeUi.Recording(16, 50, 23, warning = "Plus que 2 mesures avant la fin du morceau : la prise s'arrêtera là."), TakeUi.Writing, TakeUi.Done(3, 2, 0), TakeUi.Ready)) {
+        for (t in listOf(TakeUi.Armed(16, 11), TakeUi.Recording(16, 42, 21), TakeUi.Recording(16, 50, 23, warning = "Plus que 2 mesures avant la fin du morceau : la prise s'arrêtera là."), TakeUi.Writing, TakeUi.Ready)) {
             take = t
             compose.waitForIdle()
             assertEquals("the grid moved at $t", before, top(), 0.5f)

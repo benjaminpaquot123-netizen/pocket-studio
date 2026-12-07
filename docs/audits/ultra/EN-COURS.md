@@ -265,3 +265,5 @@
 - 2026-12-07 08:25 UTC : L31-CI bloqué 1f3ab769 (6,28 $) : D1, D4, D5 verts ; D2 (TutoJourneyTest coincé, grâce DEMO_END_GRACE_MS) et D3 (KNOWN_SKIPS de 2 tests L31 sautés sur le banc) restent. Fiche réécrite : L31-CI-B (session_014RxrDKx81Pp5o4m7Wm16g3, eq/l31-ci, + TutoController.kt sous condition, shards.py).
 - 2026-12-07 08:27 UTC : P01-B fini d60decba (6,49 $ ; P01 entier 13,49 $). eq/l32-p01 attend L31-CI-B pour former le paquet (ccr + eq/l31-ci + eq/l32-p01). Ouvert F14 MORCEAU 1 (eq/l33-f14).
 - F14 : session_014RxrDMgd9xys1Nz2prmmT9. Équipes : L31-CI-B, F01, F14.
+- 2026-12-07 08:57 UTC : F14 fini 45537977 (7,10 $) : SEA-01 corrigé, DIALOG-34, DIALOG-37, SEA-05 rejeux verts. Restent hors fichiers : DIALOG-71 (project-model ChordTrack.kt:156-158, RhythmViewModel.applyChords) et LP-60 (AppRoot.kt:4331, RhythmViewModel ~5753, padlive/*) → à verser dans un lot qui tient ces fichiers. eq/l33-f14 attend le prochain paquet.
+- F13 MIXEUR 1 ouvert : session_014RxrDP33G9NCTHs74gXkaD (eq/l33-f13). Équipes : L31-CI-B, F01, F13.

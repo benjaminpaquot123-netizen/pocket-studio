@@ -1043,7 +1043,7 @@ fun ShareSheetRoute(
     // T5-8MES: the length Mix shows and sends (the default loop until one is picked), not a second count of its own.
     val loopBars = export.bars
     // F09, SEA-61: a FLAC picked in Mix is sent as is (M4A and WAV already reach [prefs] above), until a chip is touched.
-    var picked by remember { mutableStateOf<ExportFormat?>(null) }
+    var picked by rememberSaveable(rhythmVm.projectId) { mutableStateOf<ExportFormat?>(null) }
     val format = shareFormat(picked, export.formatChosen, export.format, prefs.format)
     val levels = shareLevels(project, loudness, hard)
     // Lot CAPTURES-SUITE, R2: in a course (the tuto drill), the target said is the course style's, the one exported.

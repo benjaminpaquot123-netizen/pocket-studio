@@ -143,13 +143,13 @@ fun MyExportsButton(tag: String, modifier: Modifier = Modifier, /** Its name alo
     if (open) MyExportsDialog { open = false }
 }
 
+/** How often an open « Mes fichiers » reads the list again (F09, SEA-65). */
+internal const val MY_FILES_REREAD_MS = 2_000L
+
 /**
  * The list of [MyExports], each with « Renvoyer ». [shown]: the files to show (previews and captures); null: [read] from
  * the device (off the main thread), a sign of waiting meanwhile.
  */
-/** How often an open « Mes fichiers » reads the list again (F09, SEA-65). */
-internal const val MY_FILES_REREAD_MS = 2_000L
-
 @Composable
 fun MyExportsDialog(
     shown: List<MyExport>? = null,

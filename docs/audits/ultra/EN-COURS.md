@@ -267,3 +267,5 @@
 - F14 : session_014RxrDMgd9xys1Nz2prmmT9. Équipes : L31-CI-B, F01, F14.
 - 2026-12-07 08:57 UTC : F14 fini 45537977 (7,10 $) : SEA-01 corrigé, DIALOG-34, DIALOG-37, SEA-05 rejeux verts. Restent hors fichiers : DIALOG-71 (project-model ChordTrack.kt:156-158, RhythmViewModel.applyChords) et LP-60 (AppRoot.kt:4331, RhythmViewModel ~5753, padlive/*) → à verser dans un lot qui tient ces fichiers. eq/l33-f14 attend le prochain paquet.
 - F13 MIXEUR 1 ouvert : session_014RxrDP33G9NCTHs74gXkaD (eq/l33-f13). Équipes : L31-CI-B, F01, F13.
+- 2026-12-07 09:06 UTC : F01 fini ef7c4249 (12,70 $) : TUTOB-22, SEA-72, TUTOB-31, GRILLE-PAD, SEA-83 rouge→vert ; LP-28 preuve seule. eq/l33-f01 attend le prochain paquet.
+- F02 COQUILLE 2 ouvert, empilé sur eq/l33-f01 : session_014RxrDLY4Bj4t8YatM862vP (eq/l33-f02). Équipes : L31-CI-B, F13, F02.

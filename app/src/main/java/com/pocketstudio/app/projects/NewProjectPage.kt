@@ -100,7 +100,8 @@ internal fun NewProjectPage(
     var pending by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
     var learning by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     // Before the steps below: « Autres façons de commencer » stays open on the way back from them.
-    var others by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    // Lot F07, SEA-28: the home's « Écouter une démo » opens the page on its demos.
+    var others by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(DemoShortcut.take()) }
     // CS-G2: the style of the empty project (null: none, as before).
     var emptyStyle by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
     // Lot TUTO-ECRANS, P-g12: the new song's name, the next free one written in already (see [NameField]).
@@ -197,7 +198,15 @@ internal fun NewProjectPage(
     }
 }
 
-internal object DemoShortcut { fun ask() {}; fun take(): Boolean = false }
+/**
+ * Lot F07, SEA-28: the home's « Écouter une démo » asks the next « Nouveau morceau » page to open on its demos
+ * (« Autres façons de commencer » unfolded): once, taken by the page.
+ */
+internal object DemoShortcut {
+    private val asked = java.util.concurrent.atomic.AtomicBoolean(false)
+    fun ask() = asked.set(true)
+    fun take(): Boolean = asked.getAndSet(false)
+}
 
 private const val START_LEARN = "learn"
 private const val START_WIZARD = "wizard"

@@ -18,9 +18,11 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 
 /** Lot F07: the home once a project exists (SEA-28, SEA-75). */
 @RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h780dp-port-hdpi", fontScale = 1.3f)
 class F07HomeTest {
     @get:Rule
@@ -56,7 +58,10 @@ class F07HomeTest {
             val layouts = mutableListOf<TextLayoutResult>()
             node.config[SemanticsActions.GetTextLayoutResult].action?.invoke(layouts)
             val layout = layouts.single()
-            assertFalse("$tag is cut: ${layout.layoutInput.text}", (0 until layout.lineCount).any { layout.isLineEllipsized(it) } || layout.hasVisualOverflow)
+            // didOverflowWidth is no cut here: the paragraph is laid out at the full width, the text narrower.
+            val cut = layout.didOverflowHeight || (0 until layout.lineCount).any { layout.isLineEllipsized(it) } ||
+                (layout.lineCount == 1 && layout.multiParagraph.intrinsics.maxIntrinsicWidth > layout.size.width + 1f)
+            assertFalse("$tag is cut: ${layout.layoutInput.text}", cut)
         }
     }
 }

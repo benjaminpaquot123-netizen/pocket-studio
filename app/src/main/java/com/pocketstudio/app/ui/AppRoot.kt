@@ -906,6 +906,10 @@ fun AppRoot() {
             if (id == rhythmVm.projectId) tutoResumeHere = true else { rhythmVm.stop(); openProject(id) }
             return@start
         }
+        // TUTOA-61: another course under way stays where it is; the song that holds it is said as this one starts.
+        com.pocketstudio.app.tuto.TutoResume.underWay(projectsVm.state.value.projects, tutoStore::load).firstOrNull()?.let {
+            Toast.makeText(context, com.pocketstudio.app.tuto.TutoResume.line(it), Toast.LENGTH_LONG).show()
+        }
         // Only the tutorial's project is seen: from now on, a plain background until it opens.
         switching = true
         rhythmVm.stop()

@@ -172,5 +172,8 @@
   "%d passages|many": "%d مقطعًا",
   "%d parties différentes|two": "جزءان مختلفان",
   "%d parties différentes|few": "%d أجزاء مختلفة",
-  "%d parties différentes|many": "%d جزءًا مختلفًا"
+  "%d parties différentes|many": "%d جزءًا مختلفًا",
+  "Efface %d coups ici (croix rouges)|two": "امسح الضربتين هنا (علامتا × حمراوان)",
+  "Efface %d coups ici (croix rouges)|few": "امسح %d ضربات هنا (علامات × حمراء)",
+  "Efface %d coups ici (croix rouges)|many": "امسح %d ضربة هنا (علامات × حمراء)"
 }

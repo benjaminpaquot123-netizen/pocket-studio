@@ -123,12 +123,15 @@ class Tour9L5bTutoWordsTest {
         ))
     }
 
-    /** F090: the cells to erase are shown struck through (« barré »), never « red crosses » (ja, nl). */
+    /**
+     * F090, then L30 TUTOB-34: the cells to erase show a red cross ([TutoEraseCell]); ja and nl said « struck-through
+     * cells » while the grid's count said red crosses (t9-34). Every language names the red cross, as the French does.
+     */
     @Test
-    fun f090CellsToEraseAreStruckThrough() {
-        assertNoneLeft("red crosses", mapOf(
-            Lang.JA to offenders(Lang.JA, Regex("赤い×")),
-            Lang.NL to offenders(Lang.NL, Regex("(?i)rood kruisje|rode kruisjes")),
+    fun f090CellsToEraseAreRedCrosses() {
+        assertNoneLeft("struck-through cells", mapOf(
+            Lang.JA to offenders(Lang.JA, Regex("取り消し線")),
+            Lang.NL to offenders(Lang.NL, Regex("(?i)doorgestreept")),
         ))
     }
 

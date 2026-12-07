@@ -87,6 +87,9 @@ class TutoJourneyTest(private val style: String, private val level: TutoLevel, p
     private val loaded = load == LOADED
     private var hog: Job? = null
 
+    /** L31-CI-B: when the last « Montre-moi » handed over (SystemClock, advanced by [idle]); null when none. */
+    private var demoOverAt: Long? = null
+
     /** Dispatchers.Default kept busy (twice as many spinners as its threads, each giving way every [HOG_MS]) until [end]. */
     private fun loadTheWorkers() {
         val scope = CoroutineScope(Dispatchers.Default + Job().also { hog = it })
@@ -142,6 +145,13 @@ class TutoJourneyTest(private val style: String, private val level: TutoLevel, p
 
     private fun has(tag: String) = compose.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
     private fun click(tag: String) {
+        // L31-CI-B: a « Suivant » inside TutoController.DEMO_END_GRACE_MS of the demo's end is taken as the finger going
+        // for « Arrêter » (TUTOB-53, kept on purpose): the step would never come. Fail at once instead of hanging.
+        if (tag == "tuto_next" || tag == "tuto_next_big") demoOverAt?.let { at ->
+            val gap = android.os.SystemClock.uptimeMillis() - at
+            check(gap >= TutoController.DEMO_END_GRACE_MS) { "« Suivant » touched $gap ms after the demo: swallowed by the grace" }
+            demoOverAt = null
+        }
         val node = compose.onNodeWithTag(tag)
         runCatching { node.performScrollTo() }
         node.performClick()
@@ -225,7 +235,9 @@ class TutoJourneyTest(private val style: String, private val level: TutoLevel, p
                 // Testers (lot « tuto 3 »): the demonstration is seen where it happens, the panel folded.
                 assertFalse("${s.id}: panel open during the demo", has("tuto_text"))
                 await("${s.id}: demo over", 60_000) { !has("tuto_demo_caption") }
-                idle(400)
+                demoOverAt = android.os.SystemClock.uptimeMillis()
+                // L31-CI-B: a real finger waits past the grace (TUTOB-53) before « Suivant »; 400 ms was inside it.
+                idle(TutoController.DEMO_END_GRACE_MS + 200)
                 unfold()
                 assertEquals("${s.id}: Montre-moi left something", content(start), content(p()))
                 assertEquals("${s.id}: Montre-moi in Annuler", depth, h.vm.session.undoDepth)

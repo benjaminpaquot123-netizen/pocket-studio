@@ -151,6 +151,8 @@
   "Accords en pointillé à toucher : %d": "Acordes pontilhados para tocar: %d",
   "Break : un moment plus calme, le kick et la basse se taisent.": "Break: um momento mais calmo, o kick e o baixo param.",
   "Exemple passé sans l'écouter.": "Exemplo pulado sem ouvir.",
+  "Ton résultat est entendu. Écoute maintenant l'exemple pour finir l'étape.": "Seu resultado foi ouvido. Agora ouça o exemplo para terminar a etapa.",
+  "L'exemple est entendu. Écoute maintenant ton résultat pour finir l'étape.": "O exemplo foi ouvido. Agora ouça seu resultado para terminar a etapa.",
   "Partie « %1$s » créée (copie de « %2$s »).": "Parte “%1$s” criada (cópia de “%2$s”).",
   "Partie « %1$s » créée (copie de « %2$s ») : sans %3$s.": "Parte “%1$s” criada (cópia de “%2$s”): sem %3$s.",
   "Poser ce qui manque": "Colocar o que falta",
@@ -200,5 +202,7 @@
   "Hoover : un gros synthé qui hurle, typique de la rave des années 90.": "Hoover: um synth enorme que uiva, típico do rave dos anos 90.",
   "Stab : un accord court et sec, joué comme un coup.": "Stab: um acorde curto e seco, tocado como uma pancada.",
   "Riff : une petite phrase qui revient en boucle.": "Riff: uma frase curta que volta sempre.",
-  "LFO : ce qui fait bouger le son en boucle, tout seul (un vibrato, un « wouah »).": "LFO: o que faz o som se mexer em loop sozinho (um vibrato, um “uá”)."
+  "LFO : ce qui fait bouger le son en boucle, tout seul (un vibrato, un « wouah »).": "LFO: o que faz o som se mexer em loop sozinho (um vibrato, um “uá”).",
+  "Efface %d coup ici (croix rouge)": "Apague %d batida aqui (X vermelho)",
+  "Efface %d coups ici (croix rouges)": "Apague %d batidas aqui (X vermelhos)"
 }

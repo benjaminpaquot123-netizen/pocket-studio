@@ -145,9 +145,43 @@ internal fun pasteBarFor(playBar: Int, targetBar: Int, left: Float, right: Float
     return (if (inSight) targetBar else ((left + right) / 2f / barPx).toInt()).coerceIn(0, lastBar)
 }
 
-/** Lot F17 (SONS-44): the bar a paste of [board] goes on, from [bar]. */
-@Suppress("UNUSED_PARAMETER")
-internal fun freePasteBar(clip: NoteClip, board: com.pocketstudio.model.NoteClipboard, bar: Int, barTicks: Int, lastBar: Int): Int = bar
+/**
+ * Lot F17 (SONS-44): the bar a paste of [board] goes on, from [bar] ([pasteBarFor]'s): the first one from there where
+ * no pasted note lands on a note already written (same start, same pitch: the clean-up merged them, 5 notes pasted on
+ * the bar playing gave none more). No such bar up to [lastBar]: [bar] itself.
+ */
+internal fun freePasteBar(clip: NoteClip, board: com.pocketstudio.model.NoteClipboard, bar: Int, barTicks: Int, lastBar: Int): Int {
+    if (barTicks <= 0 || board.notes.isEmpty()) return bar
+    val taken = (clip.notes + clip.hidden).mapTo(HashSet()) { it.start to it.pitch }
+    fun free(b: Int) = board.notes.none { (b * barTicks + it.start to it.pitch) in taken }
+    return (bar..maxOf(bar, lastBar - board.bars + 1)).firstOrNull(::free) ?: bar
+}
+
+/**
+ * Lot F17 (SONS-15): a finger at [x] is on the right edge of a note drawn from [startPx] to [endPx]: within [edgePx] of
+ * its end, inside it (at most its half: a short note's start still moves it) or just past it, where the end is a line.
+ */
+internal fun onRightEdge(x: Float, startPx: Float, endPx: Float, edgePx: Float): Boolean {
+    val inner = minOf(edgePx, (endPx - startPx) / 2f)
+    return x >= endPx - inner && x <= endPx + edgePx
+}
+
+/** Lot F17 (SONS-15): the note of [pitch] whose end is just left of [x] (within [edgePx]), the finger past its edge. */
+internal fun edgeNoteAt(notes: List<Note>, x: Float, pitch: Int, stepPx: Float, edgePx: Float): Note? =
+    notes.filter { it.pitch == pitch }.firstOrNull { n ->
+        val end = n.end / TICK.toFloat() * stepPx
+        x >= end && x <= end + edgePx
+    }
+
+/**
+ * Lot F17 (SONS-33): a note drawn in Draw mode from [startTick] (on the grid) to the finger's [fingerTick]: whole
+ * [grid] steps, the one under the finger included, a step at the shortest, never past [maxTicks].
+ */
+internal fun drawnLength(startTick: Int, fingerTick: Int, grid: Int, maxTicks: Int): Int {
+    val g = grid.coerceAtLeast(1)
+    val steps = maxOf(0, Math.floorDiv(fingerTick - startTick, g)) + 1
+    return (steps * g).coerceAtMost(maxTicks - startTick).coerceAtLeast(minOf(g, maxOf(1, maxTicks - startTick)))
+}
 
 /**
  * Tour 9 (F113, seats 11, 15, 66): the dotted notes a touch is asked for. In the chords' mode a touch on a chord's
@@ -438,10 +472,13 @@ fun PianoRoll(
             }
             val stepPxNow = with(LocalDensity.current) { stepWidth.toPx() }
             // Read through a derived state: a scroll recomposes the roll only when the bar it names changes.
-            val pasteBar by remember(stepPxNow, barSteps) {
+            val pasteBar by remember(stepPxNow, barSteps, clip, board) {
                 androidx.compose.runtime.derivedStateOf {
-                    pasteBarFor(playBar, targetBar, hScroll.value.toFloat(), hScroll.value.toFloat() + hScroll.viewportSize,
-                        stepPxNow * barSteps, NoteClip.MAX_STEPS / barSteps - 1)
+                    val lastBar = NoteClip.MAX_STEPS / barSteps - 1
+                    val bar = pasteBarFor(playBar, targetBar, hScroll.value.toFloat(), hScroll.value.toFloat() + hScroll.viewportSize,
+                        stepPxNow * barSteps, lastBar)
+                    // F17 (SONS-44): never on the notes already there (merged, they were lost): the next free bar.
+                    board?.let { freePasteBar(clip, it, bar, barTicks, lastBar) } ?: bar
                 }
             }
             val paste: () -> NoteEdits.Result? = {
@@ -1095,6 +1132,8 @@ private fun Grid(
                     .pointerInput(clip, newLength, harmony, chordMode, selectMode, selection, grid, stepPx, locked, hints) {
                         fun pitchAt(y: Float) = (high - (y / rowPx).toInt()).coerceIn(low, high)
                         fun tickAt(x: Float) = (x / stepPx * TICK).toInt().coerceIn(0, clip.ticks - 1)
+                        // F17 (SONS-15): a note's right edge is a finger's width wide, inside it and just past its end.
+                        val edgePx = maxOf(stepPx * 0.35f, 14.dp.toPx())
                         awaitEachGesture {
                             val down = awaitFirstDown(requireUnconsumed = false)
                             if (locked) return@awaitEachGesture  // a frozen track: scrolls only
@@ -1187,6 +1226,54 @@ private fun Grid(
                                 writeDotted(chord, clip, actions, hearNow)
                                 return@awaitEachGesture
                             }
+                            // F17 (SONS-15, SONS-33): in Draw mode, out of the tutorial, a finger drawn sideways from an empty
+                            // cell writes a note as long as the drag (heard, as a touch's), or, started just past a note's
+                            // end (its edge), lengthens that note. Drawn up or down, the roll scrolls; the ruler above, the
+                            // strengths' lane below and « Sélectionner » still scroll it sideways.
+                            if (found == null && selection.isEmpty() && hints.isEmpty() && !com.pocketstudio.app.tuto.TutoHints.active) {
+                                val edge = edgeNoteAt(clip.notes, down.position.x, pitchAt(down.position.y), stepPx, edgePx)
+                                val startTick = tickAt(down.position.x) / grid * grid
+                                val pitch = harmony.snap(pitchAt(down.position.y))
+                                var how = 0  // 0: not moved yet, 1: an edge drawn, 2: a note drawn
+                                var result: Note? = null
+                                while (true) {
+                                    val event = awaitPointerEvent()
+                                    // A second finger: a pinch (É8), nothing written.
+                                    if (event.changes.count { it.pressed } > 1) { drag = null; return@awaitEachGesture }
+                                    val change = event.changes.firstOrNull { it.id == down.id }
+                                    if (change == null || change.isConsumed) { drag = null; return@awaitEachGesture }
+                                    if (!change.pressed) break
+                                    val dx = change.position.x - down.position.x
+                                    val dy = change.position.y - down.position.y
+                                    if (how == 0 && (abs(dx) > slop || abs(dy) > slop)) {
+                                        if (abs(dy) > abs(dx)) return@awaitEachGesture  // up or down: the roll scrolls
+                                        how = if (edge != null) 1 else 2
+                                    }
+                                    if (how == 0) continue
+                                    val next = if (edge != null && how == 1) {
+                                        val len = snap((edge.end + dx / stepPx * TICK).roundToInt()) - edge.start
+                                        edge.copy(length = len.coerceIn(minOf(grid, edge.length), NoteClip.MAX_TICKS))
+                                    } else Note(startTick, drawnLength(startTick, tickAt(change.position.x), grid, clip.ticks), pitch)
+                                    result = next
+                                    drag = (if (how == 1) edge!! else next) to next
+                                    change.consume()
+                                }
+                                drag = null
+                                val done = result
+                                if (how != 0) {
+                                    if (how == 1 && edge != null) { if (done != null && done != edge) actions.change(edge, done) }
+                                    else if (done != null) {
+                                        if (chordMode) actions.addChord(done.start, done.length, done.pitch) else actions.add(done)
+                                    }
+                                    return@awaitEachGesture
+                                }
+                                // Not moved: a touch, as below.
+                                val up = currentEvent.changes.firstOrNull { it.id == down.id } ?: return@awaitEachGesture
+                                if ((up.position - down.position).getDistance() < slop) {
+                                    if (chordMode) actions.addChord(startTick, newLength, pitch) else actions.add(Note(startTick, newLength, pitch))
+                                }
+                                return@awaitEachGesture
+                            }
                             if (found == null) {
                                 val up = waitForUpOrCancellation() ?: return@awaitEachGesture  // a scroll took it
                                 if ((up.position - down.position).getDistance() < slop && selection.isNotEmpty()) {
@@ -1219,7 +1306,7 @@ private fun Grid(
                                 hints.filter { h -> clip.notes.none { it.pitch == h.pitch && it.start == h.start } } else emptyList()
                             val keepStill = tutoLeft.isNotEmpty()
                             down.consume()
-                            val nearEnd = down.position.x > note.end / TICK.toFloat() * stepPx - stepPx * 0.35f
+                            val nearEnd = onRightEdge(down.position.x, note.start / TICK.toFloat() * stepPx, note.end / TICK.toFloat() * stepPx, edgePx)
                             var moved = false
                             var result = note
                             while (true) {
@@ -1320,6 +1407,12 @@ private fun Grid(
                     val c = if (selected) selColor else colors.note
                     drawRoundRect(c.copy(alpha = 0.35f + 0.65f * shown.velocity), o, sz, CornerRadius(4f))
                     drawRoundRect(c, o, sz, CornerRadius(4f), style = Stroke(if (selected) 3f else 1.5f))
+                }
+                // F17 (SONS-33): the note a finger is drawing, before it lifts.
+                if (dragging != null && dragging.first !in clip.notes) {
+                    val (o, sz) = noteRect(dragging.second)
+                    drawRoundRect(colors.note.copy(alpha = 0.35f + 0.65f * dragging.second.velocity), o, sz, CornerRadius(4f))
+                    drawRoundRect(colors.note, o, sz, CornerRadius(4f), style = Stroke(1.5f))
                 }
                 // Tour 11, B1: a note written beside the tutorial's dotted ones keeps its step undone: crossed out, as the
                 // drum grid crosses out its hits to take away (the line over the grid counts them).

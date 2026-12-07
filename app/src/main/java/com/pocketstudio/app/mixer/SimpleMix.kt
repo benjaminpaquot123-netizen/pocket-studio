@@ -548,7 +548,8 @@ private fun MixFader(
                     var upAt = -1L
                     while (true) {
                         val c = awaitPointerEvent(PointerEventPass.Initial).changes.firstOrNull { it.id == down.id } ?: break
-                        if ((c.position - down.position).getDistance() > viewConfiguration.touchSlop) break
+                        // A touch that moved as far as a short slide is a slide (the step below), never a tap.
+                        if ((c.position - down.position).getDistance() >= SHORT_SLIDE.toPx()) break
                         if (!c.pressed) {
                             upAt = c.uptimeMillis
                             break
@@ -572,13 +573,19 @@ private fun MixFader(
                     dragged[0] = false
                     val from = latest
                     var last = down.position
+                    var sideways = false
                     while (true) {
                         val c = awaitPointerEvent(PointerEventPass.Initial).changes.firstOrNull { it.id == down.id } ?: return@awaitEachGesture
                         last = c.position
+                        // Sideways past the slop: the strips' row scrolls, the volume stays.
+                        if (kotlin.math.abs(c.position.x - down.position.x) > viewConfiguration.touchSlop) sideways = true
                         if (!c.pressed) break
                     }
+                    val dx = last.x - down.position.x
                     val dy = last.y - down.position.y
-                    if (!dragged[0] && kotlin.math.abs(dy) >= SHORT_SLIDE.toPx()) change(faderStep(from, from - dy / travel[0]))
+                    if (!dragged[0] && !sideways && kotlin.math.abs(dy) > kotlin.math.abs(dx) && kotlin.math.abs(dy) >= SHORT_SLIDE.toPx()) {
+                        change(faderStep(from, from - dy / travel[0]))
+                    }
                 }
             }
             .capDrag({ padPx + (1f - latest) * travel[0] }, { latest }, { from, dy ->
@@ -625,7 +632,7 @@ private fun MixFader(
     }
 }
 
-/** Under this, a touch on the cap is a tap, not a slide. */
+/** Under this, a touch on the cap is a tap (double tap: 0 dB); from it on, a slide (one step at least). */
 private val SHORT_SLIDE = 3.dp
 
 /**
@@ -635,6 +642,7 @@ private val SHORT_SLIDE = 3.dp
  */
 internal fun faderStep(from: Float, raw: Float): Float {
     if (raw <= 0.001f) return 0f
+    if (raw >= 0.999f) return 1f
     if (raw == from) return from
     val start = if (from <= 0.001f) com.pocketstudio.model.guide.GuideLevels.faderDb(raw).roundToInt() - 1
     else com.pocketstudio.model.guide.GuideLevels.faderDb(from).roundToInt()

@@ -32,6 +32,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
@@ -69,8 +70,10 @@ import kotlinx.coroutines.withContext
 sealed interface ChallengeUi {
     /** Closed: the effects are there instead. */
     data object Off : ChallengeUi
-    /** The page has no « coup » pad to play a rhythm on. */
+    /** No « coup » pad on any page to play a rhythm on. */
     data object NoShots : ChallengeUi
+    /** LP-26: the pads are being made (the « Live » set, a pack): the challenge comes once they are there. */
+    data object Preparing : ChallengeUi
     /** Ready: « Écouter » plays the rhythm. */
     data class Ready(val c: PadChallenge.Challenge) : ChallengeUi
     /** The rhythm plays: hit [at] sounds now (-1: between two). */
@@ -143,15 +146,29 @@ class ChallengeController(private val vm: RhythmViewModel) {
         if (level != null && justScored()) return
         stopExample()
         taps.clear()
+        // LP-26: the challenge opens on the page whose « coup » pads it uses (the page shown first), never on an empty one.
+        val shown = vm.project.value.padLive.shownPage
+        val page = (listOf(shown) + (0 until PadLive.PAGES).filter { it != shown })
+            .firstOrNull { PadChallenge.shotsOf(vm.project.value.live, it).isNotEmpty() }
+        if (page != null && page != shown) vm.padLive.setPage(page)
         val p = vm.project.value
-        val c = PadChallenge.make(level ?: p.padLive.nextChallenge, PadChallenge.shotsOf(p.live, p.padLive.shownPage), p.tempoBpm)
-        _ui.value = if (c == null) ChallengeUi.NoShots else ChallengeUi.Ready(c)
-        AppLog.add(if (c == null) "Défi : aucun pad « coup » sur la page" else "Défi ${c.level} prêt")
+        val c = page?.let { PadChallenge.make(level ?: p.padLive.nextChallenge, PadChallenge.shotsOf(p.live, it), p.tempoBpm) }
+        waitingLevel = level
+        _ui.value = when {
+            c != null -> ChallengeUi.Ready(c)
+            vm.liveStarting.value || vm.padLive.busy.value != null -> ChallengeUi.Preparing
+            else -> ChallengeUi.NoShots
+        }
+        if (c != null) waitingLevel = null
+        AppLog.add(if (c == null) "Défi : aucun pad « coup » (${_ui.value})" else "Défi ${c.level} prêt")
     }
+
+    /** The level asked while the pads were being made ([ChallengeUi.Preparing]). */
+    private var waitingLevel: Int? = null
 
     /** Audit ultra round 1, n° 9: « il faut des pads coup » stayed after a pack brought them: asked again as the pads change. */
     fun refresh() {
-        if (_ui.value == ChallengeUi.NoShots) open()
+        if (_ui.value == ChallengeUi.NoShots || _ui.value == ChallengeUi.Preparing) open(waitingLevel)
     }
 
     fun close() {
@@ -242,9 +259,10 @@ class ChallengeController(private val vm: RhythmViewModel) {
         if (taps.size >= u.c.hits.size) finish() else _ui.value = u.copy(taps = taps.size)
     }
 
-    /** « J'ai fini » (or every hit played): scored, the best stars kept. */
+    /** « J'ai fini » (or every hit played): scored, the best stars kept. LP-24: before any touch, the try goes on. */
     fun finish() {
         val c = (_ui.value as? ChallengeUi.YourTurn)?.c ?: return
+        if (taps.isEmpty()) return
         val result = PadChallenge.score(c, taps)
         taps.clear()
         _ui.value = ChallengeUi.Done(c, result)
@@ -400,6 +418,7 @@ internal fun ChallengePanel(
         }
         val line = when (ui) {
             ChallengeUi.NoShots -> tr("Il faut des pads « coup » sur cette page : choisis un pack ou une autre page.")
+            ChallengeUi.Preparing -> tr("Les pads du défi arrivent…")
             is ChallengeUi.Ready -> tr("Écoute le rythme, puis refais-le sur les pads.")
             is ChallengeUi.Listening -> tr("Écoute bien… regarde les pads qui s'allument.")
             is ChallengeUi.YourTurn -> if (ui.taps == 0) tr("À toi ! Joue-le sur les pads.") else tr("À toi ! %1\$d sur %2\$d", ui.taps, ui.c.hits.size)
@@ -457,7 +476,8 @@ internal fun ChallengePanel(
                 is ChallengeUi.Listening -> ChallengeButton(androidx.compose.material.icons.Icons.Filled.TouchApp, tr("À moi !"), "padlive_challenge_go", Modifier.weight(1f), onClick = actions.yourTurn)
                 is ChallengeUi.YourTurn -> {
                     ChallengeButton(Icons.AutoMirrored.Filled.VolumeUp, tr("Réécouter"), "padlive_challenge_listen", Modifier.weight(1f), onClick = actions.listen)
-                    ChallengeButton(androidx.compose.material.icons.Icons.Filled.Check, tr("J'ai fini"), "padlive_challenge_finish", Modifier.weight(1f), main = true, onClick = actions.finish)
+                    // LP-24: yellow (and answering) only once a pad is hit; before, the try is still to play.
+                    ChallengeButton(androidx.compose.material.icons.Icons.Filled.Check, tr("J'ai fini"), "padlive_challenge_finish", Modifier.weight(1f), main = ui.taps > 0, enabled = ui.taps > 0, onClick = actions.finish)
                 }
                 is ChallengeUi.Done -> {
                     ChallengeButton(Icons.Filled.Refresh, tr("Rejouer"), "padlive_challenge_again", Modifier.weight(1f), main = !ui.result.won, onClick = actions.again)
@@ -615,11 +635,12 @@ private fun RhythmStrip(c: PadChallenge.Challenge, ui: ChallengeUi, pads: com.po
 }
 
 @Composable
-private fun ChallengeButton(icon: ImageVector?, label: String, tag: String, modifier: Modifier, main: Boolean = false, onClick: () -> Unit) {
+private fun ChallengeButton(icon: ImageVector?, label: String, tag: String, modifier: Modifier, main: Boolean = false, enabled: Boolean = true, onClick: () -> Unit) {
     Row(
         modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(12.dp))
             .background(if (main) Neon.Amber else Neon.SurfaceHigh)
-            .clickable(role = Role.Button, onClick = onClick).padding(horizontal = 10.dp).testTag(tag),
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick).padding(horizontal = 10.dp).testTag(tag)
+            .then(if (enabled) Modifier else Modifier.alpha(0.5f)),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Center,
     ) {

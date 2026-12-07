@@ -141,8 +141,14 @@ class PadLiveChallengeTest {
 
     @Test
     fun aPageWithoutCoupPadsSaysSo() {
+        // LP-26: from page B (empty), the challenge opens on page A, whose « coup » pads it uses.
         val vm = vm()
         vm.padLive.setPage(1)
+        vm.padLive.challenge.open()
+        assertTrue(vm.padLive.challenge.ui.value is ChallengeUi.Ready)
+        assertEquals(0, vm.project.value.padLive.shownPage)
+        // No « coup » pad on any page (and none being made): said so.
+        vm.session.edit { p -> p.copy(live = PadLive.newProject().live.withAt(0, LiveClip("k.wav", "Kick", 4))) }
         vm.padLive.challenge.open()
         assertEquals(ChallengeUi.NoShots, vm.padLive.challenge.ui.value)
     }

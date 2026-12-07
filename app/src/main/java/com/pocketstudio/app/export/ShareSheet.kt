@@ -281,6 +281,13 @@ fun shareRenamesProject(projectName: String, typed: String): Boolean {
  */
 fun shareRenameOn(choice: Boolean?, typed: Boolean): Boolean = choice ?: typed
 
+/**
+ * F09, SEA-61 (tour 4, seat E b): the format « Partager » (top bar) sends. [picked]: a chip touched in this sheet;
+ * [mixChosen]/[mixFormat]: the format picked in Mix; [saved]: the sheet's own last choice (M4A or WAV).
+ */
+fun shareFormat(picked: ExportFormat?, mixChosen: Boolean, mixFormat: ExportFormat, saved: ExportFormat): ExportFormat =
+    picked ?: saved
+
 /** "2:38" from seconds. */
 fun shareClock(seconds: Int): String = "%d:%02d".format(seconds / 60, seconds % 60)
 

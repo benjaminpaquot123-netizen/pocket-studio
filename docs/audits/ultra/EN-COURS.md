@@ -282,3 +282,4 @@
 - 2026-12-07 · P01-C fini (de9ba2930, 3,75 $) : Tour9TutoChordLineArrowTest réparé (contient F17).
 - 2026-12-07 10:29 UTC · Ouvert F06 (session_014RxrDNNKbVmJWkPAmQCDRU, eq/l33-f06, base eq/l33-p01c) : tuto, 4 défauts (CMA-47, SONS-49, DIALOG-65 tuto, TUTOA-16).
 - 2026-12-07 · Paquet l33b ENTRÉ (CI 1056 verte, merge 3d28246b3) : L31-CI + F14. Paquet l33c lancé : eq/l33-f02 (contient F01) + eq/l33-f13.
+- 2026-12-07 · Paquet l33c : CI relancée sur cd89659b1 (F01PadLiveBackTest inscrit dans KNOWN_SKIPS par le chef).

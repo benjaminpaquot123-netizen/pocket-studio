@@ -197,6 +197,8 @@ internal fun NewProjectPage(
     }
 }
 
+internal object DemoShortcut { fun ask() {}; fun take(): Boolean = false }
+
 private const val START_LEARN = "learn"
 private const val START_WIZARD = "wizard"
 private const val START_STARTER = "starter:"

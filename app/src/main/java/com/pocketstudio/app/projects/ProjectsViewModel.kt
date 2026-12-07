@@ -166,6 +166,8 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
 
     fun refresh() = io(tr("Liste des projets"), counts = false) { refreshNow() }
 
+    @Suppress("UNUSED_PARAMETER") fun keepStarter(id: String) {}
+
     /** Live take journals and Simple/Pro records of projects gone for good (deleted, purged from the trash): never written anywhere. */
     private fun forgetGoneJournals() {
         val app = getApplication<Application>()

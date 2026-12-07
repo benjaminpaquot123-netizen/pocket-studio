@@ -102,6 +102,8 @@ KNOWN_SKIPS = {
     "com.pocketstudio.app.guide.Tour7Guide2LookTest": 1,
     "com.pocketstudio.app.guide.Tour7GuideTargetInPanelTest": 1,
     "com.pocketstudio.app.guide.Tour7PlusTilesAboveGuideTest": 1,
+    "com.pocketstudio.app.guide.L31GuideMelodyInReachTest": 1,  # 2026-12-07, L31-CI-B: seat, skips while the bench runs
+    "com.pocketstudio.app.guide.L31PlusTilesSeenTest": 2,  # 2026-12-07, L31-CI-B: seat, skips while the bench runs
     "com.pocketstudio.app.human.BenchAmeneeLateKitCardTest": 1,
     "com.pocketstudio.app.human.BenchAmeneesProfilesTest": 34,
     "com.pocketstudio.app.human.BenchAmeneesTest": 1,

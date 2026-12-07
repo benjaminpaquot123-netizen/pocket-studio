@@ -309,8 +309,8 @@
         },
         {
           "id": "variation",
-          "text": "À toi : dans le Drop 2, ajoute quelques coups de congas ou de bois.",
-          "textPro": "À toi : dans la partie « Drop 2 », ajoute quelques coups sur un pad de percussion (congas, bois) ou de charley ouvert : le 2e Drop ne sonne plus tout à fait comme le 1er.",
+          "text": "À toi : dans le Drop 2, sur le pad des congas, touche 4 cases, une par temps de la mesure 1.",
+          "textPro": "À toi : dans la partie « Drop 2 », ajoute 4 coups sur le pad des congas : le 2e Drop ne sonne plus tout à fait comme le 1er.",
           "check": "changed:drums:Drop 2",
           "target": "perc",
           "spot": "rhythm.pattern",

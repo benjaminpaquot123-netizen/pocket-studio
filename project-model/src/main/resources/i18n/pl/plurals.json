@@ -114,5 +114,7 @@
   "%d passages|few": "%d fragmenty",
   "%d passages|many": "%d fragmentów",
   "%d parties différentes|few": "%d różne części",
-  "%d parties différentes|many": "%d różnych części"
+  "%d parties différentes|many": "%d różnych części",
+  "Efface %d coups ici (croix rouges)|few": "Usuń tutaj %d uderzenia (czerwone krzyżyki)",
+  "Efface %d coups ici (croix rouges)|many": "Usuń tutaj %d uderzeń (czerwone krzyżyki)"
 }

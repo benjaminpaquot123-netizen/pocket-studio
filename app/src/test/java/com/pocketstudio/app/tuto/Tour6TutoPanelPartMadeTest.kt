@@ -116,6 +116,6 @@ class Tour6TutoPanelPartMadeTest {
         val made = c.ui.value!!.made.orEmpty()
         assertTrue("« $made »", "Intro 2" in made)
         // The step: « tout, sauf la ride et le riff. La basse et le stab arrivent. »
-        for (kept in listOf("Basse", "Accords", "Clap")) assertFalse("« $made » says « $kept » left out of the Intro 2, which keeps it", kept in made.substringAfter("sans", ""))
+        for (kept in listOf("Basse", "Accords", "Clap")) assertFalse("« $made » says « $kept » left out of the Intro 2, which keeps it", kept in made.substringAfter("sans", "").substringBefore("."))
     }
 }

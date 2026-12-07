@@ -151,6 +151,8 @@
   "Accords en pointillé à toucher : %d": "Gestippelde akkoorden om aan te tikken: %d",
   "Break : un moment plus calme, le kick et la basse se taisent.": "Break: een rustiger moment, de kick en de bas zwijgen.",
   "Exemple passé sans l'écouter.": "Voorbeeld overgeslagen zonder te luisteren.",
+  "Ton résultat est entendu. Écoute maintenant l'exemple pour finir l'étape.": "Je resultaat is beluisterd. Luister nu naar het voorbeeld om de stap af te ronden.",
+  "L'exemple est entendu. Écoute maintenant ton résultat pour finir l'étape.": "Het voorbeeld is beluisterd. Luister nu naar je resultaat om de stap af te ronden.",
   "Partie « %1$s » créée (copie de « %2$s »).": "Deel ‘%1$s’ gemaakt (kopie van ‘%2$s’).",
   "Partie « %1$s » créée (copie de « %2$s ») : sans %3$s.": "Deel ‘%1$s’ gemaakt (kopie van ‘%2$s’): zonder %3$s.",
   "Poser ce qui manque": "Zet erbij wat ontbreekt",
@@ -200,5 +202,7 @@
   "Hoover : un gros synthé qui hurle, typique de la rave des années 90.": "Hoover: een dikke, gillende synth, typisch voor rave uit de jaren 90.",
   "Stab : un accord court et sec, joué comme un coup.": "Stab: een kort, droog akkoord, gespeeld als een klap.",
   "Riff : une petite phrase qui revient en boucle.": "Riff: een kort zinnetje dat steeds terugkomt.",
-  "LFO : ce qui fait bouger le son en boucle, tout seul (un vibrato, un « wouah »).": "LFO: wat het geluid vanzelf in een lus laat bewegen (een vibrato, een ‘wah’)."
+  "LFO : ce qui fait bouger le son en boucle, tout seul (un vibrato, un « wouah »).": "LFO: wat het geluid vanzelf in een lus laat bewegen (een vibrato, een ‘wah’).",
+  "Efface %d coup ici (croix rouge)": "Wis hier %d slag (rood kruis)",
+  "Efface %d coups ici (croix rouges)": "Wis hier %d slagen (rode kruisen)"
 }

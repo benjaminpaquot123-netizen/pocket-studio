@@ -91,6 +91,9 @@ import android.content.res.Configuration
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.foundation.layout.Row
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.runtime.SideEffect
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
@@ -1961,6 +1964,10 @@ fun AppRoot() {
     var guideNotice by remember { mutableStateOf<String?>(null) }
     // The controls « Voir le réglage » lights, the first one on the screen (null: none).
     var guideSpot by remember { mutableStateOf<List<String>?>(null) }
+    // The Scaffold's bottom bars' height (the Guide's bar, the thumb's): « Voir le réglage »'s bubble stays above them.
+    var bottomBarPx by remember { mutableIntStateOf(0) }
+    // CMA-104: the Guide led to the keys (« Ouvrir le clavier »): lying down there, its bar stays, the bubble names it.
+    var guideLedToKeys by remember { mutableStateOf(false) }
     // Audit final: a pad's sheet the Guide asks for (the Rythme tab opens it, then forgets the request).
     var guidePad by remember { mutableStateOf<Int?>(null) }
     // The tab the Guide's « Autre idée de son » just went to (« Écouter seul » goes on there).
@@ -2277,8 +2284,8 @@ fun AppRoot() {
     // « Voir le réglage » card pointed at it, first try) gave the page a height that moved the keys under the finger.
     val keysTakeGuideLine = tab == AppTab.Synthe && !com.pocketstudio.app.synth.NotesView.shown && !guideOpen &&
         LocalConfiguration.current.screenHeightDp < KEYS_PAGE_THUMB_BAR_DP
-    val guideShown = !showLive && !liveImmersive && !showTimeline && !showLivePads && !guideQuietRec && !guideQuietTaking && !(landscape && tab == AppTab.Synthe) &&
-        !keysTakeGuideLine && guideFree
+    val guideShown = !showLive && !liveImmersive && !showTimeline && !showLivePads && !guideQuietRec && !guideQuietTaking && !(landscape && tab == AppTab.Synthe && !guideLedToKeys) &&
+        !(keysTakeGuideLine && !guideLedToKeys) && guideFree
     val guideSide = guideShown && guideOpen && landscape
     // The thumb's bar shown (see its place in the bottom bar); relecture tour 1: when it is not, the top bar keeps « Rétablir ».
     // Audit ultra round 2 (n° 11, seat B a: « Jouer » out of the thumb's reach, the bar hidden under the Guide): the Guide's
@@ -2304,7 +2311,11 @@ fun AppRoot() {
             guideVm.markDone(com.pocketstudio.model.guide.GuideStart.READY, "drop")
         }
     }
+    LaunchedEffect(tab) { if (tab != AppTab.Synthe) guideLedToKeys = false }
     val guideGo: (com.pocketstudio.app.guide.GuideGo) -> Unit = { g ->
+        // CMA-104: the keys' page keeps the Guide's bar when the Guide itself led there (its bubble names the bar).
+        guideLedToKeys = g is com.pocketstudio.app.guide.GuideGo.Record || g is com.pocketstudio.app.guide.GuideGo.Notes ||
+            (g is com.pocketstudio.app.guide.GuideGo.Tab && g.tab == AppTab.Synthe && g.spots.isNotEmpty())
         when (g) {
             is com.pocketstudio.app.guide.GuideGo.Tab -> {
                 g.audioPage?.let { audioPage = it }
@@ -2690,7 +2701,7 @@ fun AppRoot() {
                 modifier = Modifier.padding(end = 56.dp))
         },
         bottomBar = {
-            Column {
+            Column(Modifier.onSizeChanged { bottomBarPx = it.height }) {
                 // Le Guide: its bar, or its panel (a third of a phone's height, half a tablet's). It
                 // keeps quiet during a take, on the Live page and on the keyboard lying down, where
                 // every dp of height is a key's (§3.1: it is quiet while the keys are played).
@@ -4137,8 +4148,16 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
         com.pocketstudio.app.learn.SpotRingOverlay(spots, tutoSpot.orEmpty())
     } else if (guideSpot != null && !showProjects) {
         // « Voir le réglage »: the control lit, a word of what it is for, gone at a touch.
-        com.pocketstudio.app.learn.SpotlightOverlay(spots, guideSpot.orEmpty()) { modifier, _ ->
-            com.pocketstudio.app.guide.GuideSpotCard(close = { guideSpot = null }, modifier = modifier)
+        // L31-GUIDE-1, TUTOA-46 (TalkBack): the dimming is decoration, out of the reading; it was a page over the screen,
+        // and only the bubble was read, never the lit button nor « Annuler ». The bubble is drawn beside it, on the half the
+        // control is not in, and at the bottom above the bars it names (it sat on the Guide's folded bar).
+        var spotTop by remember { mutableStateOf(false) }
+        Box(Modifier.fillMaxSize().clearAndSetSemantics {}) {
+            com.pocketstudio.app.learn.SpotlightOverlay(spots, guideSpot.orEmpty()) { _, top -> SideEffect { spotTop = top } }
+        }
+        Box(Modifier.fillMaxSize().padding(bottom = if (spotTop) 0.dp else with(LocalDensity.current) { bottomBarPx.toDp() })) {
+            com.pocketstudio.app.guide.GuideSpotCard(close = { guideSpot = null },
+                modifier = Modifier.align(if (spotTop) Alignment.TopCenter else Alignment.BottomCenter))
         }
     }
     // Pad Live (n° 25) over the studio, as an app of its own; « Que veux-tu faire ? » stays above it.

@@ -151,6 +151,8 @@
   "Accords en pointillé à toucher : %d": "Accordi tratteggiati da toccare: %d",
   "Break : un moment plus calme, le kick et la basse se taisent.": "Break: un momento più calmo, la cassa e il basso tacciono.",
   "Exemple passé sans l'écouter.": "Esempio saltato senza ascoltarlo.",
+  "Ton résultat est entendu. Écoute maintenant l'exemple pour finir l'étape.": "Il tuo risultato è stato ascoltato. Ora ascolta l'esempio per finire il passaggio.",
+  "L'exemple est entendu. Écoute maintenant ton résultat pour finir l'étape.": "L'esempio è stato ascoltato. Ora ascolta il tuo risultato per finire il passaggio.",
   "Partie « %1$s » créée (copie de « %2$s »).": "Parte “%1$s” creata (copia di “%2$s”).",
   "Partie « %1$s » créée (copie de « %2$s ») : sans %3$s.": "Parte “%1$s” creata (copia di “%2$s”): senza %3$s.",
   "Poser ce qui manque": "Metti ciò che manca",
@@ -200,5 +202,7 @@
   "Hoover : un gros synthé qui hurle, typique de la rave des années 90.": "Hoover: un grosso synth che urla, tipico del rave anni '90.",
   "Stab : un accord court et sec, joué comme un coup.": "Stab: un accordo corto e secco, suonato come un colpo.",
   "Riff : une petite phrase qui revient en boucle.": "Riff: una piccola frase che ritorna sempre.",
-  "LFO : ce qui fait bouger le son en boucle, tout seul (un vibrato, un « wouah »).": "LFO: ciò che fa muovere il suono in loop da solo (un vibrato, un “uà”)."
+  "LFO : ce qui fait bouger le son en boucle, tout seul (un vibrato, un « wouah »).": "LFO: ciò che fa muovere il suono in loop da solo (un vibrato, un “uà”).",
+  "Efface %d coup ici (croix rouge)": "Cancella %d colpo qui (croce rossa)",
+  "Efface %d coups ici (croix rouges)": "Cancella %d colpi qui (croci rosse)"
 }

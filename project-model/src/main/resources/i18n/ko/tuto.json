@@ -151,6 +151,8 @@
   "Accords en pointillé à toucher : %d": "탭할 점선 코드: %d",
   "Break : un moment plus calme, le kick et la basse se taisent.": "브레이크: 조용해지는 부분, 킥과 베이스가 쉬어요.",
   "Exemple passé sans l'écouter.": "예시를 듣지 않고 건너뛰었어요.",
+  "Ton résultat est entendu. Écoute maintenant l'exemple pour finir l'étape.": "내 결과를 들었어요. 이 단계를 끝내려면 이제 예시를 들어 보세요.",
+  "L'exemple est entendu. Écoute maintenant ton résultat pour finir l'étape.": "예시를 들었어요. 이 단계를 끝내려면 이제 내 결과를 들어 보세요.",
   "Partie « %1$s » créée (copie de « %2$s »).": "“%1$s” 파트를 만들었어요(“%2$s” 복사본).",
   "Partie « %1$s » créée (copie de « %2$s ») : sans %3$s.": "“%1$s” 파트를 만들었어요(“%2$s” 복사본): %3$s 없이.",
   "Poser ce qui manque": "빠진 것 넣기",
@@ -200,5 +202,7 @@
   "Hoover : un gros synthé qui hurle, typique de la rave des années 90.": "후버: 90년대 레이브의 대표적인, 울부짖는 듯한 큰 신스예요.",
   "Stab : un accord court et sec, joué comme un coup.": "스탭: 한 방처럼 치는 짧고 건조한 코드예요.",
   "Riff : une petite phrase qui revient en boucle.": "리프: 계속 되돌아오는 짧은 프레이즈예요.",
-  "LFO : ce qui fait bouger le son en boucle, tout seul (un vibrato, un « wouah »).": "LFO: 소리를 스스로 반복해서 움직이게 하는 것(비브라토, “와우”)이에요."
+  "LFO : ce qui fait bouger le son en boucle, tout seul (un vibrato, un « wouah »).": "LFO: 소리를 스스로 반복해서 움직이게 하는 것(비브라토, “와우”)이에요.",
+  "Efface %d coup ici (croix rouge)": "여기서 히트 %d개를 지우세요(빨간 X)",
+  "Efface %d coups ici (croix rouges)": "여기서 히트 %d개를 지우세요(빨간 X)"
 }

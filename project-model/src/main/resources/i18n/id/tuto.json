@@ -151,6 +151,8 @@
   "Accords en pointillé à toucher : %d": "Akor bertitik yang perlu diketuk: %d",
   "Break : un moment plus calme, le kick et la basse se taisent.": "Break: saat yang lebih tenang, kick dan bass diam.",
   "Exemple passé sans l'écouter.": "Contoh dilewati tanpa didengarkan.",
+  "Ton résultat est entendu. Écoute maintenant l'exemple pour finir l'étape.": "Hasilmu sudah didengar. Sekarang dengarkan contohnya untuk menyelesaikan langkah ini.",
+  "L'exemple est entendu. Écoute maintenant ton résultat pour finir l'étape.": "Contohnya sudah didengar. Sekarang dengarkan hasilmu untuk menyelesaikan langkah ini.",
   "Partie « %1$s » créée (copie de « %2$s »).": "Bagian “%1$s” dibuat (salinan “%2$s”).",
   "Partie « %1$s » créée (copie de « %2$s ») : sans %3$s.": "Bagian “%1$s” dibuat (salinan “%2$s”): tanpa %3$s.",
   "Poser ce qui manque": "Pasang yang belum ada",
@@ -200,5 +202,7 @@
   "Hoover : un gros synthé qui hurle, typique de la rave des années 90.": "Hoover: synth besar yang melolong, khas rave tahun 90-an.",
   "Stab : un accord court et sec, joué comme un coup.": "Stab: akor pendek dan kering, dimainkan seperti pukulan.",
   "Riff : une petite phrase qui revient en boucle.": "Riff: frasa pendek yang terus kembali.",
-  "LFO : ce qui fait bouger le son en boucle, tout seul (un vibrato, un « wouah »).": "LFO: yang membuat suara bergerak berulang dengan sendirinya (vibrato, “wah”)."
+  "LFO : ce qui fait bouger le son en boucle, tout seul (un vibrato, un « wouah »).": "LFO: yang membuat suara bergerak berulang dengan sendirinya (vibrato, “wah”).",
+  "Efface %d coup ici (croix rouge)": "Hapus %d ketukan di sini (silang merah)",
+  "Efface %d coups ici (croix rouges)": "Hapus %d ketukan di sini (silang merah)"
 }

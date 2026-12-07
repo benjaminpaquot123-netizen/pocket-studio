@@ -73,10 +73,11 @@ class ShareSheetTest {
     }
 
     @Test
-    fun aMutedTrackIsSaidOnlyWhenItHasSomethingToPlay() {
-        // The drums play in the song but are muted: said. The acid line is empty: muting it changes nothing.
+    fun everyMutedTrackIsSaid() {
+        // F09, CMA-91 (tour 3, seat E c #46): « La liste des pistes muettes cite toutes celles que j'ai coupées »: the
+        // drums play in the song and are muted; the acid line, empty, is muted too: both are said (it read the drums only).
         val p = project(SongPart(0, bars = 90)).withChannel(0) { it.copy(mute = true) }.withChannel(1) { it.copy(mute = true) }
-        assertEquals(listOf(ShareCheck.Muted(listOf("Batterie"), listOf(0))), checks(p))
+        assertEquals(listOf(ShareCheck.Muted(listOf("Batterie", "Acid 303"), listOf(0, 1))), checks(p))
         assertFalse(ShareCheck.Muted(listOf("x")).warning)
     }
 

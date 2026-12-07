@@ -649,6 +649,10 @@ com.pocketstudio.app.synth.TrackAddWholeTest	1.3
 com.pocketstudio.app.synth.TrackBarRevealTest	0.3
 com.pocketstudio.app.synth.TrackSoundFamilyTest	0.0
 com.pocketstudio.app.synth.TrackSoundNameTest	0.0
+com.pocketstudio.app.tuto.L30Tuto2DemoFingerTest	13.0
+com.pocketstudio.app.tuto.L30Tuto2GoToPartPlayingTest	9.0
+com.pocketstudio.app.tuto.L30Tuto3BravoItalianTest	16.0
+com.pocketstudio.app.tuto.L30TutoEndBackOnShareTest	17.0
 com.pocketstudio.app.tuto.T9D09CopyOneTouchTest	4.6
 com.pocketstudio.app.tuto.T9D17KitDisappearsTest	0.4
 com.pocketstudio.app.tuto.T9F034DemoShowsThePartMadeTest	3.4
@@ -739,7 +743,7 @@ com.pocketstudio.app.tuto.Tour9L14TutoPanelTest	7.5
 com.pocketstudio.app.tuto.Tour9L15GridLineTest	2.4
 com.pocketstudio.app.tuto.Tour9L16LongPressStateTest	0.0
 com.pocketstudio.app.tuto.Tour9L16TutoOrderNamesTest	0.0
-com.pocketstudio.app.tuto.Tour9L5bTutoCapturesTest	16.4
+com.pocketstudio.app.tuto.Tour9L5bTutoCapturesTest	12.4
 com.pocketstudio.app.tuto.Tour9L5bTutoWordsTest	0.1
 com.pocketstudio.app.tuto.Tour9TutoAfterTheDemoTest	0.3
 com.pocketstudio.app.tuto.Tour9TutoDoItLeavesTheGestureTest	0.2

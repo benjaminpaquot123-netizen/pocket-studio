@@ -58,6 +58,13 @@ class PurgeOrphansTest(unittest.TestCase):
             "%d vieux|few": "%d stare",
         }, ensure_ascii=False, indent=2) + "\n")
 
+        # Only the areas the app loads count (I18n.AREAS): a stray file such as mots_simples.json is not a catalog.
+        write(
+            os.path.join(self.root, "project-model/src/main/kotlin/com/pocketstudio/model/i18n/I18n.kt"),
+            'object I18n {\n    val AREAS = listOf(\n        "common", // the shared words\n        "plurals",\n    )\n}\n',
+        )
+        write(os.path.join(i18n, "en/mots_simples.json"), json.dumps({"Inconnu": "Unknown"}, indent=2) + "\n")
+
     def tearDown(self):
         self.tmp.cleanup()
 

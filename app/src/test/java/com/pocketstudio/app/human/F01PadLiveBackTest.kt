@@ -28,14 +28,14 @@ class F01PadLiveBackTest : HumanTester("f01-padlive-back") {
     }
 
     private fun waitFor(what: String, done: () -> Boolean) {
-        val until = System.currentTimeMillis() + 40_000
+        val until = System.currentTimeMillis() + 20_000
         while (!done()) {
             check(System.currentTimeMillis() < until) { "$what never came" }
             act("attends 0.5")
         }
     }
 
-    @Test
+    @Test(timeout = 60_000)
     fun backArrowLeadsHomeThenTheSystemBackStillWorks() {
         begin()
         val card = reachTag("launch_padlive")

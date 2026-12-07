@@ -241,14 +241,6 @@ internal fun NoticeDialog(
     )
 }
 
-/**
- * Tour 11, F131-cov: whether the Sons tab's « Notes » view takes Back. Whatever lies over it (the timeline, the Guide,
- * a lit spot, the « ? » labels) closes first; only then does Back leave the notes.
- */
-/**
- * F01 (GRILLE-PAD): the pad the drum grid turns to at a tutorial step's start, from the step's place ([place], where
- * « Je le fais » goes) and the pad its check names ([stepPad]).
- */
 /** F01, SEA-83: the studio's fields; Retour while one has the focus (the keyboard up) only lets it go. */
 @Composable
 internal fun typingBack(): Modifier {
@@ -261,22 +253,29 @@ internal fun typingBack(): Modifier {
     return Modifier.onFocusChanged { typing = it.hasFocus && !it.isFocused }.focusRequester(parking).focusTarget()
 }
 
+/**
+ * F01 (GRILLE-PAD): the pad the drum grid turns to at a tutorial step's start, from the step's place ([place], where
+ * « Je le fais » goes) and the pad its check names ([stepPad]).
+ */
 internal fun tutoGridPad(place: com.pocketstudio.app.tuto.TutoGo?, stepPad: Int?): Int? =
     // The place's pad is the dotted cells' (or the roll's own role: a clap roll on the clap, not the snare).
     place?.pad ?: stepPad
 
 /**
- * F01 (TUTOB-31): the names the tutorial's kit puts on its pads, from [sounds] (pad -> pack id, sound) and the
- * installed packs' [packNames]: (pack id, name, sound) per pad.
+ * F01 (TUTOB-31): the names the tutorial's kit puts on its pads, from [sounds] (pad -> pack id, sound): (pack id,
+ * name, sound) per pad.
  */
 internal fun tutoKitNamed(
     target: com.pocketstudio.model.tuto.TutoTarget,
     sounds: Map<Int, Pair<String, com.pocketstudio.model.PackSound>>,
-    packNames: Map<String, String>,
 ): Map<Int, Triple<String, String, com.pocketstudio.model.PackSound>> =
     // The pads carry the style's name, the one the card offers (« Mettre les sons du kit Techno »), not each pack's.
     sounds.mapValues { (_, v) -> Triple(v.first, target.style.name, v.second) }
 
+/**
+ * Tour 11, F131-cov: whether the Sons tab's « Notes » view takes Back. Whatever lies over it (the timeline, the Guide,
+ * a lit spot, the « ? » labels) closes first; only then does Back leave the notes.
+ */
 internal fun synthBackOn(showTimeline: Boolean, guideOpen: Boolean, guideSpot: List<String>?, helpLabels: Boolean): Boolean =
     !showTimeline && !guideOpen && guideSpot == null && !helpLabels
 
@@ -2079,8 +2078,7 @@ fun AppRoot() {
     // its button trying again (« Mettre les sons du kit … sur les pads ») and « Plus tard » putting it away.
     var tutoKitFailed by remember(tutoKitStyle) { mutableStateOf(false) }
     val tutoKitLoad: (com.pocketstudio.model.tuto.TutoTarget) -> Unit = { target ->
-        val names = tutoPacks.installed.associate { it.id to it.name }
-        val sounds = tutoKitNamed(target, com.pocketstudio.model.tuto.TutoKit.sounds(target, tutoPacks.installed), names)
+        val sounds = tutoKitNamed(target, com.pocketstudio.model.tuto.TutoKit.sounds(target, tutoPacks.installed))
         rhythmVm.loadTutoKit(sounds) { ok ->
             tuto.setKit(if (ok) com.pocketstudio.model.tuto.TutoProgress.KIT_PACK else com.pocketstudio.model.tuto.TutoProgress.KIT_BUILT_IN)
             tutoKitFailed = !ok

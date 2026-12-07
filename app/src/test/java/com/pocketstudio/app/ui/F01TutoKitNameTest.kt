@@ -20,7 +20,7 @@ class F01TutoKitNameTest {
         assertTrue(targets.isNotEmpty())
         for (target in targets) {
             val sounds = mapOf(0 to ("pack-a" to PackSound("k.wav", "kick", "Kick")), 2 to ("pack-b" to PackSound("h.wav", "hat", "Hat")))
-            val named = tutoKitNamed(target, sounds, mapOf("pack-a" to "Pack A", "pack-b" to "Pack B"))
+            val named = tutoKitNamed(target, sounds)
             val base = DrumPattern()
             val lanes = base.lanes.mapIndexed { i, l -> named[i]?.let { l.copy(sample = PadSample("$i.wav", com.pocketstudio.app.rhythm.tutoPadName(it.second, i))) } ?: l }
             val p = Project(drums = base.copy(lanes = lanes), style = target.style.id)

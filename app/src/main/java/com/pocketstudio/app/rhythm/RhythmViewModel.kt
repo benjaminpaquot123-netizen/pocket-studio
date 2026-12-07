@@ -12380,17 +12380,17 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     }
 }
 
-/** A pan as the journal says it, in French whatever the app's language (the report is read in French). */
-/**
- * LOT-COMPO-SORTIE-2: the loudness an M4A says, [lufs] of the mix measured before encoding, moved by the
- * [gain] the M4A guard encoded it at (1: unchanged; lower: the file is that much quieter).
- */
 /**
  * F01 (TUTOB-31): the name of the tutorial kit's pad [lane], after its kit [kit] (the style's name) whole: the Kit
  * button shows that name, the same as the tutorial's card (« Techno industrielle » was cut to 18 letters).
  */
 internal fun tutoPadName(kit: String, lane: Int): String = kit + " · " + com.pocketstudio.model.DefaultNames.KIT_PADS[lane]
 
+/** A pan as the journal says it, in French whatever the app's language (the report is read in French). */
+/**
+ * LOT-COMPO-SORTIE-2: the loudness an M4A says, [lufs] of the mix measured before encoding, moved by the
+ * [gain] the M4A guard encoded it at (1: unchanged; lower: the file is that much quieter).
+ */
 internal fun m4aShownLufs(lufs: Double?, gain: Float): Double? =
     if (lufs == null || gain >= 1f || gain <= 0f) lufs else lufs + 20.0 * kotlin.math.log10(gain.toDouble())
 

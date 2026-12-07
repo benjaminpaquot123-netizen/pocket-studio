@@ -116,13 +116,13 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-06 · paquet 9 : CI 1053 rouge (Unit tests (shard 1/6), Build, unit tests, screenshots) ; juge 166 (avant 166) ; captures 7 périmées
-  - tête : dac1d3db · paquet suivant : fermé tant que ce n'est pas vert
-  - CI 1053 : Unit tests (shard 1/6) : rouge
-  - CI 1053 : Build, unit tests, screenshots : rouge
-  - CI 1053 : Publish APK : sauté
+- 2026-12-07 · paquet 9 : CI 1055 rouge (Unit tests (shard 4/6), Build, unit tests, screenshots) ; juge 166 (avant 166) ; captures 21 périmées
+  - tête : 9de3a51b · paquet suivant : fermé tant que ce n'est pas vert
+  - CI 1055 : Unit tests (shard 4/6) : rouge
+  - CI 1055 : Build, unit tests, screenshots : rouge
+  - CI 1055 : Publish APK : sauté
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
-  - captures 7 périmées (travail « Build, unit tests, screenshots »)
+  - captures 21 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
 - 17 h 3z : L27 SESSION FINI 55285fcc (6,57 $, archivée) ; tenté CAPTURES-3/4, MODELE-3/4, SESSION-SYNTH-3 partiel ; bloqués MODELE-1/2 et Couplet PartIntents (→ L30), SORTIE-6, AUDIT-1-4, RET-206c, SYNTH-3 AppRoot:3009 (→ L17). Ajouté au paquet lv (8ed3c4e83 = ccr + L21 + L05 + L27, CI en attente d'une place). Ouvert L30 MODELE session_014RxrDNwzephCfK2N8GLnaA (eq/l30-modele, depuis eq/l27-session).
 - 17 h 4x : paquet er CI 946 ROUGE : ScenariosVraisEcransTabletteTest#theSongIsLeftWhilePlayingForAnotherProjectThenComesBackIntact (autre projet absent de « Mes projets ») + 53 captures du guide changées → extrait envoyé à L17 (bâti sur er). Une place de CI libérée → paquet lv lancé.
@@ -274,3 +274,6 @@
 - 2026-12-07 09:28 UTC : F13 fini 726b0261 (7,64 $) : CMA-75, CMA-49 rouge→vert ; DIALOG-02 preuve seule. Restent hors fichiers : SEA-60 (RhythmViewModel.kt:11206/457/388, AppRoot.kt:3492), CMA-62 (project-model Automation.kt:312/210 STEPS=64, engine Engine.h:348 kSteps=64), CMA-54 (AppRoot.kt:3538). eq/l33-f13 attend le prochain paquet.
 - Restes à verser (lot « coeur » AppRoot + RhythmViewModel + project-model, après F02) : DIALOG-71, LP-60 (F14), SEA-60, CMA-54, CMA-62 (moteur) (F13).
 - F09 EXPORT 1 ouvert : session_014RxrDM6pAruaSFNaPQgqko (eq/l33-f09, + TopBar.kt, MixerScreen.kt). Équipes : F02, F17, F09.
+- 2026-12-07 09:55 UTC · Paquet l33a (CI 1055) rouge : Tour9TutoChordLineArrowTest ×3, cassé par P01 (a664b25e5, SONS-58). Paquet l33b = L31-CI + F14 sans P01 (b7d3fdcac), CI lancée. P01 entrera avec F17 + P01-C.
+- 2026-12-07 · F17 fini (b86cececa, 8,07 $, sans message : archivé « Run failed » rapport fait) : SONS-15, 33, 44, 38 tentés ; restes : SONS-64 tuto (→ P01-C), SONS-38 tuto, CMA-39 (RhythmViewModel → lot « coeur »).
+- 2026-12-07 09:54 UTC · Ouvert P01-C (session_014RxrDP11icMv7xUJFkj3pr, eq/l33-p01c, base eq/l33-f17) : régression SONS-58 + SONS-64 tuto. Fichiers : PianoRoll.kt, TutoChecks.kt, TutoRollHint.kt.

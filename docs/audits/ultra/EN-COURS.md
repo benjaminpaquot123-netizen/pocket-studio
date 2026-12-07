@@ -277,3 +277,5 @@
 - 2026-12-07 09:55 UTC · Paquet l33a (CI 1055) rouge : Tour9TutoChordLineArrowTest ×3, cassé par P01 (a664b25e5, SONS-58). Paquet l33b = L31-CI + F14 sans P01 (b7d3fdcac), CI lancée. P01 entrera avec F17 + P01-C.
 - 2026-12-07 · F17 fini (b86cececa, 8,07 $, sans message : archivé « Run failed » rapport fait) : SONS-15, 33, 44, 38 tentés ; restes : SONS-64 tuto (→ P01-C), SONS-38 tuto, CMA-39 (RhythmViewModel → lot « coeur »).
 - 2026-12-07 09:54 UTC · Ouvert P01-C (session_014RxrDP11icMv7xUJFkj3pr, eq/l33-p01c, base eq/l33-f17) : régression SONS-58 + SONS-64 tuto. Fichiers : PianoRoll.kt, TutoChecks.kt, TutoRollHint.kt.
+- 2026-12-07 · F09 fini (3d3d28dd, 7,56 $) : SEA-61, SEA-65, CMA-91, CMA-65 + DIALOG-65 (nom) tentés ; restes : DIALOG-65 tuto (TutoPanel.kt:1450 → F06), SEA-54 (RhythmViewModel startExport + moteur → lot « coeur »).
+- 2026-12-07 09:57 UTC · Ouvert F10 (session_014RxrDNxG2hMthSKLYoBgMJ, eq/l33-f10, base ccr) : bibliothèque, 6 défauts.

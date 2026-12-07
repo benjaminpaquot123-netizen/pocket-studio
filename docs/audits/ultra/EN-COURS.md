@@ -262,3 +262,4 @@
 - 2026-12-07 07:54 UTC : P01 bloqué b1b30966 (7,00 $) : DIALOG-36, TUTOA-30, LP-57 faits ; SONS-58 (PianoRoll.kt), LP-24 et LP-26 (tests de l'ancien comportement) hors liste. Fiche réécrite : P01-B (session_014RxrDKwckTZn9j6L4iq24z, eq/l32-p01, 3 défauts, + PianoRoll.kt et 3 tests).
 - 2026-12-07 08:09 UTC : TRI-COULOIRS fini cfa2defb → docs/audits/ultra/FILE-COULOIRS.md (56 lots F01-F56) repris dans l'intégration (fichier recopié, pas de fusion). Ouvert F01 COQUILLE 1 (eq/l33-f01).
 - F01 : session_014RxrDLVbLyQ3jopcfiKWuH (eq/l33-f01). Équipes : L31-CI, P01-B, F01.
+- 2026-12-07 08:25 UTC : L31-CI bloqué 1f3ab769 (6,28 $) : D1, D4, D5 verts ; D2 (TutoJourneyTest coincé, grâce DEMO_END_GRACE_MS) et D3 (KNOWN_SKIPS de 2 tests L31 sautés sur le banc) restent. Fiche réécrite : L31-CI-B (session_014RxrDKx81Pp5o4m7Wm16g3, eq/l31-ci, + TutoController.kt sous condition, shards.py).

@@ -7,8 +7,8 @@ Branche `eq/l31-ci` (L30-TUTO-1/2/3 + L31-GUIDE-1). But : une CI verte et fiable
 | Défaut | État | Commits |
 |---|---|---|
 | D1 CI-PLURAL | tenté, test vert | rouge constaté sur 512d4604 (`CountWordsTest` : pl few/many, ar two/few/many manquants) ; `2d9894a6` vert |
-| D2 CI-SHARD1 | **bloqué** (cause hors fichiers) | aucun |
-| D3 CI-SHARDS | tenté, policy verte, selftest **rouge hors fichiers** | `12d63b0b` |
+| D2 CI-SHARD1 | tenté (L31-CI-B), classe verte | `04b6de98` rouge, `8e592646` vert |
+| D3 CI-SHARDS | tenté, policy et selftest verts (L31-CI-B) | `12d63b0b`, `9d024f38` |
 | D4 CI-FREQSHIFT | tenté | voir plus bas |
 | D5 CI-ORPHANS | tenté, test vert | `f3a4e2cd` rouge, `cddc0d79` vert |
 
@@ -81,3 +81,28 @@ rapport vers le vert.
 ## Restes
 - D2 : à corriger dans un lot qui a TutoJourneyTest.kt ou TutoController.kt.
 - D3 : deux lignes à ajouter à `KNOWN_SKIPS` (scripts/ci/shards.py).
+
+## L31-CI-B (suite, 2026-12-07)
+
+### D2 : TutoJourneyTest
+- Pourquoi la grâce : TUTOB-53 (L30-TUTO-2, `0f7f39f7`), le doigt qui visait « Arrêter » tombe sur « Suivant » quand la
+  carte se déplie ; `docs/lots/L30-TUTO-2.md` la garde exprès. Elle protège l'utilisateur : le **test** est corrigé,
+  `TutoController.kt` non touché.
+- Rouge `04b6de98` : un garde-fou dans `click()` échoue tout de suite si « Suivant » arrive dans la grâce. Ciblé
+  (techno Facile, 5 cours) : 5 rouges en 55 s, « « Suivant » touched 1115 ms after the demo: swallowed by the grace »
+  (avant : chaque cours pendait 120 s).
+- Vert `8e592646` : attente de `DEMO_END_GRACE_MS + 200` après la démo (un vrai doigt). Ciblé : 5 verts.
+- Classe entière seule (4 cœurs) : 75 cours verts, 605 s. Chaque cours sous 30 s, sauf « jump_up Facile sous charge »
+  (139 s, voulu : machine chargée exprès). Toutes les attentes sont bornées (120 s au plus, message clair).
+- `test-durations.tsv` : 604,8 s (passage local après correctif) ; plan à 6 shards : 15,7 à 15,8 min chacun.
+
+### D3
+- Rouge constaté sur `8e592646` : `shards.py selftest` « missing: L31GuideMelodyInReachTest, L31PlusTilesSeenTest ».
+- Vert `9d024f38` : les deux dans `KNOWN_SKIPS` (1 et 2), commentaire daté. selftest et policy : OK.
+
+### Preuves
+`./gradlew :project-model:test` vert ; `scripts/bench/selftest.sh --cas` vert.
+
+### Relecture neuve
+Sous-agent neuf : rien de grave (même horloge Robolectric pour test et contrôleur ; garde-fou sans faux rouge ;
+comptes des sauts justes). Note : le garde-fou est un filet contre une future baisse de l'attente.

@@ -2146,10 +2146,12 @@ fun AppRoot() {
     // Testers (lot « tuto 3 »): the step's control brought into view, ringed or not (its screen may take a few frames).
     var tutoReveal by remember { mutableStateOf<List<String>?>(null) }
     // n° 20: the place of the step last brought into view, where « Montre-moi »'s finger goes.
-    var tutoPlace by remember { mutableStateOf<List<String>>(emptyList()) }
+    // F02 (TUTOB-57): stamped with its step; another step's place is never the finger's (notes, effects, key steps
+    // bring nothing into view and kept the former step's place).
+    var tutoPlace by remember { mutableStateOf<Pair<String?, List<String>>>(null to emptyList()) }
     LaunchedEffect(tutoReveal) {
         val ids = tutoReveal ?: return@LaunchedEffect
-        tutoPlace = ids
+        tutoPlace = tuto.ui.value?.current?.id to ids
         // Tour 9, series 4 (T3, jump_up « Drop 2 »): a reveal asked for the screen shown that only started once the
         // user had gone to another one (« Créer la piste » opening the keyboard) looked there for the song's buttons.
         // Leaving the screen ends it: there is nothing of it to bring into view any more.
@@ -2258,9 +2260,6 @@ fun AppRoot() {
     // Testers (lot « tuto 3 »): a new step's control brought into view when it is on the screen shown (the
     // grid was all under the panel), without a ring nor another screen.
     LaunchedEffect(tutoUi?.current?.id) {
-        // F02 (TUTOB-57): a new step forgets the former one's place, so « Montre-moi »'s finger never goes there.
-        tutoPlace = emptyList()
-        tutoReveal = null
         val open = tuto.place()?.open ?: return@LaunchedEffect
         val g = com.pocketstudio.app.guide.GuideNav.go(open, rhythmVm.project.value, SettingsStore.state.value.simpleMode)
         if (g is com.pocketstudio.app.guide.GuideGo.Tab && g.tab == tab && g.spots.isNotEmpty()) tutoReveal = tutoPlaceFor(g.spots, tutoUi?.current?.check)
@@ -2428,10 +2427,8 @@ fun AppRoot() {
             g.bar?.let { b -> com.pocketstudio.app.tuto.TutoHints.page = Triple(g.pad ?: rhythmVm.transport.value.selectedPad, b, System.nanoTime()) }
             val simpleNow = SettingsStore.state.value.simpleMode
             when {
-                // F02 (TUTOB-57): a go with no control to point at leaves no former place for the finger.
-                g.keySheet -> { tutoPlace = emptyList(); tutoKeySheet = true }
+                g.keySheet -> tutoKeySheet = true
                 g.notes != null -> {
-                    tutoPlace = emptyList()
                     melodyShownFor = rhythmVm.projectId
                     rhythmVm.selectTrack(g.notes)
                     notesRequest++
@@ -2442,7 +2439,6 @@ fun AppRoot() {
                 // An effect or a send: that track's effects box, the send it asks for dotted in it.
                 // On the Mix space (tour 11, #116: from Sons, the box opened over the drums' grid).
                 g.effects != null -> {
-                    tutoPlace = emptyList()
                     com.pocketstudio.app.tuto.TutoHints.send = g.send?.let { g.effects to it }
                     go(AppTab.Mixeur)
                     fxChannel = g.effects
@@ -4199,7 +4195,7 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
         com.pocketstudio.app.learn.HelpLabelsOverlay(spots, hide = { helpLabels = false }, reportBug = { reportBug("étiquettes « ? »") })
     } else if (tutoUi?.demo == com.pocketstudio.app.tuto.TutoDemoPhase.SHOWING && !showProjects) {
         // n° 20: a finger on each gesture of « Montre-moi », the grid's very cell when it is one.
-        val fingerOn = if (tutoUi?.gestureCell != null) listOf("step_cells") else tutoPlace
+        val fingerOn = if (tutoUi?.gestureCell != null) listOf("step_cells") else tutoPlace.takeIf { it.first == tutoUi?.current?.id }?.second.orEmpty()
         com.pocketstudio.app.learn.SpotFingerOverlay(spots, fingerOn, tutoUi?.gesture ?: 0, tutoUi?.gestureCell, rhythmVm.project.value.stepsPerBar, tutoUi?.gestureDrag)
     } else if (tutoSpot != null && !showProjects) {
         com.pocketstudio.app.learn.SpotRingOverlay(spots, tutoSpot.orEmpty())

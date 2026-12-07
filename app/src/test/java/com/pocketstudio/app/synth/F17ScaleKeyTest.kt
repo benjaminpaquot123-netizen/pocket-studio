@@ -5,6 +5,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onRoot
+import com.github.takahirom.roborazzi.captureRoboImage
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import com.pocketstudio.model.Harmony
@@ -18,6 +20,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 
 /**
  * Lot F17, SONS-38: on the keyboard, the « Gamme » layout says which key it plays and lets the
@@ -25,6 +28,7 @@ import org.robolectric.annotation.Config
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w400dp-h890dp")
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
 class F17ScaleKeyTest {
     @get:Rule val compose = createComposeRule()
 
@@ -50,5 +54,7 @@ class F17ScaleKeyTest {
         // La dorien from La 4: Fa♯ (78) is a key, Fa (77) is not.
         compose.onNodeWithTag("key_78", useUnmergedTree = true).assertExists()
         compose.onNodeWithTag("key_77", useUnmergedTree = true).assertDoesNotExist()
+        compose.onNodeWithTag("key_scale_Dorian").performScrollTo()
+        compose.onRoot().captureRoboImage("screenshots/f17_clavier_gamme.png")
     }
 }

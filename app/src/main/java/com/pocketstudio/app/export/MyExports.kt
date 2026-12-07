@@ -147,6 +147,9 @@ fun MyExportsButton(tag: String, modifier: Modifier = Modifier, /** Its name alo
  * The list of [MyExports], each with « Renvoyer ». [shown]: the files to show (previews and captures); null: [read] from
  * the device (off the main thread), a sign of waiting meanwhile.
  */
+/** How often an open « Mes fichiers » reads the list again (F09, SEA-65). */
+internal const val MY_FILES_REREAD_MS = 2_000L
+
 @Composable
 fun MyExportsDialog(
     shown: List<MyExport>? = null,
@@ -158,7 +161,15 @@ fun MyExportsDialog(
     // Lot coquille3 (control seat Cq3, portal of batch 8): the list read off the main thread is written on the main thread.
     // Where the effect resumes on the reading thread (seen in the tests' clock), a write from there never reached the
     // screen: « Chargement de la liste… » for good.
-    LaunchedEffect(Unit) { if (shown == null) { val read = read(context); withContext(Dispatchers.Main) { items = read } } }
+    // F09, SEA-65 (seat tour-5 C d #83): a file exported just before may not be indexed yet when the window opens: the
+    // list is read again every [MY_FILES_REREAD_MS] while it stays open (« Rien ici » never stays once the file is there).
+    LaunchedEffect(Unit) {
+        if (shown == null) while (true) {
+            val read = read(context)
+            withContext(Dispatchers.Main) { if (read != items) items = read }
+            kotlinx.coroutines.delay(MY_FILES_REREAD_MS)
+        }
+    }
     ScaledAlertDialog(
         onDismissRequest = close,
         title = { Text(tr("Mes fichiers")) },

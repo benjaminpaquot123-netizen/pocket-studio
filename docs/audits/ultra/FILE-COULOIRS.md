@@ -1,0 +1,1088 @@
+# FILE-COULOIRS : la file de correction par fichier réel
+
+Fait le 2026-12-07 par le lot L32-TRI (lecteur-trieur), depuis `FILE-PRIORITE.md` (vagues 1 et 2, plus P69 à P73) et `TRI-BASE.md` (groupes ouverts) pour les fichiers. P01 (en cours) n'y est pas. Les restes connus (ligne « Restes » de `FILE-PRIORITE.md`, rapports `docs/lots/*`) y sont remis.
+
+But : un même gros fichier n'est plus rouvert par plusieurs lots en même temps. Un couloir possède ses fichiers ; ses lots passent l'un après l'autre ; deux couloirs différents tournent en parallèle sans se toucher.
+
+Compteur : 63 lots, 323 lignes (311 défauts de FILE-PRIORITE hors P01, plus 11 restes ; TUTOB-34 compte deux lignes, une en RYTHME, une en C0).
+
+## Règles
+
+1. Ordre : on prend le premier lot de la liste dont le couloir est libre (aucun autre lot du même couloir ouvert). F01 et F02 (AppRoot) d'abord, juste après P01 ; puis F06 à F22, le premier lot de chaque couloir, qui porte ses graves (les graves de P02 à P09 y sont regroupés par fichier) ; puis les gênes ; les détails à la fin (seulement les traductions P69 à P73, et quatre détails de Pads live).
+2. Un lot ne touche que les fichiers de son couloir (liste « Fichiers » du lot, plus les autres fichiers de son couloir s'il le faut). Hors couloir : il s'arrête et écrit « bloqué » au chef.
+3. Un défaut va au couloir de son fichier principal. S'il touche aussi un fichier d'un autre couloir, cette partie est sortie de sa liste et notée dans « Parties hors couloir » (en bas) : elle se fait dans un lot de cet autre couloir, ou le chef la rajoute à un lot de ce couloir.
+4. Textes : un lot qui ajoute un texte le met dans un nouveau fichier `project-model/src/main/resources/i18n/<langue>/<lot>.json` (toutes les langues) et ne touche aucun json existant hors de son couloir. Un lot de traduction (couloir TEXTES) qui trouve sa clé dans un fichier d'un autre couloir (tuto*, padlive*, model.json, plurals.json) est « bloqué » et le défaut passe à ce couloir.
+5. P01 est encore ouvert sur `KitAndPadSheets.kt`, `PadLiveScreen.kt`, `PadLivePages.kt`, `Challenge.kt`, `ChordPads.kt`, `PartHeader.kt`, `TutoPanel.kt`, `TutoChecks.kt` et les tutos : les couloirs COQUILLE, PADLIVE, SYNTH, MORCEAU et TUTO n'ouvrent leur premier lot qu'après l'entrée de P01.
+6. Lots de 6 défauts au plus ; un lot plus petit seulement en fin de couloir.
+
+## Carte des couloirs
+
+Préfixe `A/` = `app/src/main/java/com/pocketstudio/app/` (dans les lots, les chemins sont complets). `i18n/` = `project-model/src/main/resources/i18n/`.
+
+| couloir | fichiers possédés |
+|---|---|
+| C0 | `i18n/*/plurals.json`, `scripts/ci/*`, les cliquets (`*Ratchet*`, listes figées des tests) |
+| TUTO (un seul) | `A/tuto/*`, `project-model/.../model/tuto/*`, `project-model/src/main/resources/tutos/*.json`, `i18n/*/tuto*.json` |
+| COQUILLE | `A/ui/AppRoot.kt`, `A/ui/RenameProjectBar.kt`, `A/rhythm/RhythmViewModel.kt`, `A/rhythm/KitAndPadSheets.kt`, `A/padlive/PadLiveRoute.kt`, `A/guide/GuideNav.kt`, `A/guide/TrackSheet.kt` |
+| BARRE | `A/ui/TopBar.kt`, `PlayStrip.kt`, `ThumbBar.kt`, `AppSpaces.kt`, `ModeChoice.kt`, `TempoSheet.kt` (tous dans `A/ui/`) |
+| ACCUEIL | `A/onboarding/*`, `A/projects/*`, `A/ui/NameField.kt` |
+| EXPORT | `A/export/**` (dont `video/VideoSheet.kt`) |
+| MORCEAU | `A/session/*`, `project-model/.../model/Scenes.kt`, `A/ui/PartHeader.kt`, `ui-components/src/main/java/com/pocketstudio/ui/Adaptive.kt` |
+| PADLIVE | `A/padlive/*` sauf `PadLiveRoute.kt`, `i18n/*/padlive*.json`, `engine/src/main/cpp/core/ClipLauncher.cpp` |
+| LIVE | `A/live/*`, `project-model/.../model/Live.kt` |
+| MIXEUR | `A/mixer/*` |
+| SYNTH | `A/synth/*`, `A/record/*` |
+| PISTES | `A/audiotracks/*` |
+| ACID-MIDI | `A/acid/*`, `A/midi/*`, `project-model/.../model/NoteNames.kt` |
+| BIBLIO | `A/library/*` sauf `WizardScreen.kt`, `A/sounds/*`, `project-model/.../model/PackCatalog.kt`, `SoundLibrary.kt`, `i18n/*/model.json` |
+| ASSISTANT | `A/library/WizardScreen.kt`, `project-model/.../model/StarterWizard.kt`, `project-model/.../model/i18n/Reading.kt` |
+| DECOUPE | `A/remix/CutScreen.kt`, `CutModel.kt`, `CutWave.kt`, `PadPick.kt`, `project-model/.../model/History.kt` |
+| REMIX | le reste de `A/remix/*` |
+| RYTHME | `A/rhythm/RhythmScreen.kt` (et les autres `A/rhythm/*` sauf ceux de COQUILLE) |
+| GUIDE | `A/guide/*` sauf `GuideNav.kt` et `TrackSheet.kt`, `A/help/*`, `A/learn/*`, `A/analysis/*`, `A/settings/*`, `A/recette/*`, `app/src/main/assets/recette.json`, `project-model/src/main/resources/guides/*` |
+| TEXTES | tous les autres `i18n/<langue>/*.json` (une ligne « `i18n/<langue>/` » dans un lot = ces fichiers-là de la langue, jamais tuto*, padlive*, model.json ni plurals.json) |
+
+Vérification (script de tri, 2026-12-07) : chaque fichier cité dans un lot appartient à un seul couloir ; aucun fichier n'est partagé entre deux couloirs (intersection vide pour les 20 couloirs pris deux à deux). Les lots d'un même couloir partagent des fichiers, c'est voulu : ils passent l'un après l'autre.
+
+## Lots
+
+### F01 · COQUILLE 1 · Coquille (AppRoot) : AppRoot.kt (1 bloquant, 3 graves, 2 gênes)
+Couloir : COQUILLE
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt`
+- `app/src/main/java/com/pocketstudio/app/guide/GuideNav.kt`
+- `app/src/main/java/com/pocketstudio/app/ui/RenameProjectBar.kt`
+- `app/src/main/java/com/pocketstudio/app/padlive/PadLiveRoute.kt`
+- `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`
+- [ ] TUTOB-22 (bloquant) : Quand je touche Montre-moi sur l'étape acide, je vois l'écran de la 303 s'ouvrir et la ligne s'écrire, puis l'étape se valide. _(reste de L01-TUTO)_
+- [ ] SEA-72 (grave) : Quand le tuto me dit de générer la ligne Acid, le bouton nommé existe et l'étape ne se coche qu'une fois la ligne générée. _(reste de L01-TUTO)_
+- [ ] SEA-83 (grave) : Quand je fais Retour avec le clavier ouvert sur le nom, seul le clavier se ferme : je reste dans le projet, la musique et le nom tapé restent.
+- [ ] LP-28 (grave) : Quand je touche la flèche retour de Pad Live, je reviens à l'accueil d'où je venais, et le retour du téléphone marche ensuite.
+- [ ] TUTOB-31 (gêne) : Quand le tuto me propose un kit, je vois le même nom de kit sur le bouton Kit.
+- [ ] GRILLE-PAD (gêne) : Quand la consigne du tuto nomme un pad, la grille s'ouvre sur ce pad. _(sans identifiant, phrase reformulée depuis docs/lots/L29-TUTO-3.md)_
+
+### F02 · COQUILLE 2 · Coquille (AppRoot) : AppRoot.kt (2 graves, 4 gênes)
+Couloir : COQUILLE
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt`
+- `app/src/main/java/com/pocketstudio/app/guide/TrackSheet.kt`
+- `app/src/main/java/com/pocketstudio/app/guide/GuideNav.kt`
+- `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`
+- [ ] TUTOA-21 (grave) : Quand je télécharge le kit du tuto, je vois la progression jusqu'au bout puis le nouveau kit, ou un message si ça échoue.
+- [ ] TUTOA-47 (grave) : Quand le guide me fait changer le son de la mélodie, il ouvre la feuille de la piste Mélodie et mon choix va sur elle.
+- [ ] TUTOA-61 (gêne) : Quand je lance un tuto alors qu'un autre est en cours, l'appli me prévient et me dit quel projet a un tuto. _(reste : le Toast au lancement)_
+- [ ] TUTOB-57 (gêne) : Quand je touche Montre-moi, je vois le doigt aller sur le bon réglage ou bouton. _(reste : tutoPlace)_
+- [ ] DIALOG-07 (gêne) : Quand j'ouvre la boîte d'effets d'une piste, elle est vide tant que je n'ai rien posé (aucune « Pompe » ajoutée d'office). _(reste)_
+- [ ] TUTOA-24 (gêne) : Quand le chapitre 2 annonce un kit, j'ai le kit entier annoncé, pas quatre pads seulement. _(reste : RhythmViewModel.loadTutoKit)_
+
+### F03 · COQUILLE 3 · Coquille (AppRoot) : AppRoot.kt (6 gênes)
+Couloir : COQUILLE
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/padlive/PadLiveRoute.kt`
+- `app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt`
+- [ ] LP-33 (gêne) : Quand je reviens vers Pad Live, je retrouve Pad Live, pas le studio.
+- [ ] CMA-58 (gêne) : Quand je touche « Aller au Build-up », l'en-tête montre le Build-up.
+- [ ] CMA-80 (gêne) : Quand je fais Retour depuis Réglages, je reviens sur l'écran d'où je venais.
+- [ ] DIALOG-46 (gêne) : Quand j'ouvre Mes projets depuis le studio puis touche ←, je reviens dans mon morceau et la musique ne s'arrête pas sans le dire.
+- [ ] DIALOG-80 (gêne) : Quand j'ai choisi une ambiance joyeuse, la gamme annoncée et le clavier vont avec.
+- [ ] SEA-03 (gêne) : Quand je crée une partie en copiant B, le message dit « copie de la partie B ».
+
+### F04 · COQUILLE 4 · Coquille (AppRoot) : AppRoot.kt (6 gênes)
+Couloir : COQUILLE
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt`
+- [ ] SEA-04 (gêne) : Quand un bandeau de confirmation apparaît, il ne cache pas les blocs ni le bas du contenu et disparaît seul ou au changement d'onglet.
+- [ ] SEA-19 (gêne) : Quand je regarde mes pistes, leurs noms sont ceux de ma chanson, l'octave affichée correspond aux touches et le pourcentage du Guide ne bouge pas tout seul.
+- [ ] SEA-38 (gêne) : Quand je choisis un nouveau son pour la mélodie, je l'entends tout de suite.
+- [ ] SEA-40 (gêne) : Quand je veux écouter la batterie seule en boucle, le bouton est à portée du pouce et répond.
+- [ ] SEA-52 (gêne) : Quand le téléphone est déplié, la Timeline prend la place gagnée : plus de morceau ou des pistes plus hautes, sans transport en double ni bande vide.
+- [ ] SEA-87 (gêne) : Quand je vois « G 30 », « D 45 », « FX » sur les pads, une aide me dit ce que ça veut dire.
+
+### F05 · COQUILLE 5 · Coquille (AppRoot) : AppRoot.kt (1 gêne)
+Couloir : COQUILLE
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt`
+- [ ] SONS-87 (gêne) : Quand je touche Retour sur la feuille des pas, elle se ferme et je reste dans le Rythme.
+
+### F06 · TUTO 1 · Tuto : TutoPanel.kt (2 graves, 4 gênes)
+Couloir : TUTO
+Fichiers :
+- `project-model/src/main/resources/i18n/*/tuto*.json`
+- `project-model/src/main/kotlin/com/pocketstudio/model/tuto/TutoChecks.kt`
+- `app/src/main/java/com/pocketstudio/app/tuto/TutoController.kt`
+- `app/src/main/java/com/pocketstudio/app/tuto/TutoPanel.kt`
+- `project-model/src/main/kotlin/com/pocketstudio/model/tuto/TutoCourse.kt`
+- `app/src/main/java/com/pocketstudio/app/tuto/TutoReadability.kt`
+- [ ] CMA-47 (grave) : Dans l'étape des courbes, le tuto parle de parties qui existent et valide quand j'ai dessiné la courbe.
+- [ ] SONS-49 (grave) : Quand le tuto demande un Am7 en mesure 3, les pointillés forment un Am7 et mon Am7 compte. _(tenté par L01-TUTO ; reste TutoKind.kt)_
+- [ ] TUTOA-11 (gêne) : Quand un chapitre me dit « Bravo », je le vois coché dans la liste des chapitres, ou on me dit quelle écoute manque. _(tenté par L28-TUTO-2, à constater)_
+- [ ] TUTOB-32 (gêne) : Quand je choisis un style à 132 BPM, je vois mon projet à 132. _(voulu (FAR_TEMPO) : à confirmer puis fermer)_
+- [ ] SONS-83 (gêne) : Quand le tuto me dit combien de cases il reste, je lis ce texte sans qu'un bandeau le cache. _(tenté par L28-TUTO-2, à constater)_
+- [ ] TUTOA-16 (gêne) : Quand la carte du kit ou une bannière s'affiche, je vois le bouton de téléchargement, « Plus tard » et la carte du dessous en entier.
+
+### F07 · ACCUEIL 1 · Accueil et projets : LaunchChoice.kt (1 grave, 5 gênes)
+Couloir : ACCUEIL
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/projects/ProjectsScreen.kt`
+- `app/src/main/java/com/pocketstudio/app/projects/ProjectsViewModel.kt`
+- `app/src/main/java/com/pocketstudio/app/onboarding/LaunchChoice.kt`
+- `app/src/main/java/com/pocketstudio/app/onboarding/Welcome.kt`
+- `app/src/main/java/com/pocketstudio/app/projects/NewProjectPage.kt`
+- [ ] DIALOG-47 (grave) : Quand j'ouvre Mes projets, tous mes projets y sont, y compris celui que l'accueil dit sauvegardé.
+- [ ] SEA-18 (gêne) : Quand une séparation Remix tourne, je vois sa progression sur l'accueil et sur Mon morceau, et je la retrouve en un toucher.
+- [ ] SEA-28 (gêne) : Quand j'ai déjà un projet, « Écouter une démo » reste visible sur l'accueil.
+- [ ] SEA-75 (gêne) : Quand j'ouvre l'accueil, la carte « Continuer » montre le nom de mon projet, sa phrase d'aide entière, et rien n'est caché sous la barre du bas.
+- [ ] SEA-76 (gêne) : Quand j'ai un tuto en cours, l'accueil me propose « Reprendre le tuto : chapitre N ».
+- [ ] SEA-77 (gêne) : Quand je touche « un style en une touche », le morceau se crée et joue sans quatre écrans de choix.
+
+### F08 · BARRE 1 · Barre du haut et lecture : AppSpaces.kt (3 graves, 3 gênes)
+Couloir : BARRE
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/ui/AppSpaces.kt`
+- `app/src/main/java/com/pocketstudio/app/ui/ModeChoice.kt`
+- `app/src/main/java/com/pocketstudio/app/ui/PlayStrip.kt`
+- `app/src/main/java/com/pocketstudio/app/ui/TopBar.kt`
+- [ ] LP-68 (grave) : Quand j'ouvre Plus, la liste commence en haut et changer de mode demande une confirmation.
+- [ ] DIALOG-18 (grave) : Quand l'appli me demande « Simple ou Pro ? », je touche l'une ou l'autre carte du pouce, téléphone tenu d'une main.
+- [ ] SEA-26 (grave) : Quand j'enlève la boucle ou que je touche Lecture pour écouter mon morceau, j'entends tout le morceau, pas l'intro en boucle.
+- [ ] DIALOG-69 (gêne) : Quand j'ouvre les réglages d'une piste en Simple, j'y trouve « Renommer ».
+- [ ] LP-61 (gêne) : Quand j'ouvre Plus ou Mes projets, je trouve « Mes exports » tout de suite.
+- [ ] LP-77 (gêne) : Quand j'ouvre le guide de ma chanson depuis Plus, je vois le texte du guide.
+
+### F09 · EXPORT 1 · Export et partage : ShareSheet.kt (3 graves, 3 gênes)
+Couloir : EXPORT
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/export/ShareSheet.kt`
+- `app/src/main/java/com/pocketstudio/app/export/MyExports.kt`
+- `app/src/main/java/com/pocketstudio/app/export/ShareSongUi.kt`
+- `app/src/main/java/com/pocketstudio/app/export/ExportCheck.kt`
+- `app/src/main/java/com/pocketstudio/app/export/ExportOptions.kt`
+- `app/src/main/java/com/pocketstudio/app/export/ExportService.kt`
+- [ ] SEA-61 (grave) : Quand je partage depuis le haut, le fichier a la longueur et le format réglés dans Mix.
+- [ ] SEA-65 (grave) : Quand j'ouvre Mes exports après avoir exporté, mes fichiers sont là (ou « aucun fichier » s'il n'y en a pas).
+- [ ] DIALOG-65 (grave) : Quand je partage mon morceau, mon projet garde son nom et le chapitre du tuto ne se dit pas fini à tort.
+- [ ] CMA-91 (gêne) : La liste des pistes muettes cite toutes celles que j'ai coupées.
+- [ ] CMA-65 (gêne) : Quand j'exporte tout le morceau, mon fondu « Aucun » est gardé.
+- [ ] SEA-54 (gêne) : Quand j'exporte une boucle d'une mesure, elle est prête en quelques secondes.
+
+### F10 · BIBLIO 1 · Bibliothèque de sons : LibraryScreen.kt (2 graves, 4 gênes)
+Couloir : BIBLIO
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/library/LibraryScreen.kt`
+- `app/src/main/java/com/pocketstudio/app/library/SoundShelfBrowser.kt`
+- `app/src/main/java/com/pocketstudio/app/library/SoundLibraryViewModel.kt`
+- `app/src/main/java/com/pocketstudio/app/sounds/SoundBrowser.kt`
+- [ ] DIALOG-16 (grave) : Quand je touche un son de la bibliothèque, je l'entends tout de suite et la liste ne saute pas.
+- [ ] DIALOG-17 (grave) : Quand je pose un son de la liste Fête sur un pad, le pad le joue (pas de « Ce son n'a pas pu être lu »).
+- [ ] DIALOG-15 (gêne) : Quand je glisse sur les onglets de familles de sons, la liste défile sans changer d'onglet.
+- [ ] DIALOG-14 (gêne) : Quand j'ouvre un dossier de sons en grande police ou sur tablette, chaque nom de son se lit sans être coupé au milieu d'un mot.
+- [ ] DIALOG-78 (gêne) : Quand je cherche « keman » dans les sons du synthé, je trouve les cordes.
+- [ ] DIALOG-81 (gêne) : Quand je choisis un son en mode Simple, les noms sont en mots de tous les jours, sans jargon.
+
+### F11 · ASSISTANT 1 · Assistant de départ : WizardScreen.kt (2 graves, 4 gênes)
+Couloir : ASSISTANT
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/library/WizardScreen.kt`
+- `project-model/src/main/kotlin/com/pocketstudio/model/StarterWizard.kt`
+- [ ] DIALOG-123 (grave) : Quand je cherche Techno dans l'assistant d'une main, la liste descend et je peux l'ouvrir.
+- [ ] DIALOG-125 (grave) : Quand je crée un morceau après le téléchargement des sons du style, il utilise ces sons (pas de « n'ont pas pu être lus »).
+- [ ] DIALOG-113 (gêne) : Quand je vois les 16 cases de rythme dans l'assistant, je peux les toucher, ou un texte dit que c'est un aperçu.
+- [ ] DIALOG-114 (gêne) : Quand je touche Retour à l'étape 5 de l'assistant, je reviens à l'étape 4.
+- [ ] DIALOG-118 (gêne) : Quand je choisis la forme « Court », le morceau créé a exactement les parties annoncées, nommées dans ma langue.
+- [ ] DIALOG-120 (gêne) : Quand les sons du style se téléchargent, je vois l'avancement ou une erreur, avec un bouton Annuler.
+
+### F12 · LIVE 1 · Live : LiveScreen.kt (3 graves, 1 gêne)
+Couloir : LIVE
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/live/LiveScreen.kt`
+- `project-model/src/main/kotlin/com/pocketstudio/model/Live.kt`
+- `app/src/main/java/com/pocketstudio/app/live/LiveCellMenu.kt`
+- [ ] CMA-102 (grave) : Quand je lance un bout de voix depuis le Live, je l'entends.
+- [ ] LP-16 (grave) : Quand je lance une case Remix, seule ma case passe à « joue » ; les cases vides restent « vide » et la colonne n'est pas coupée d'office.
+- [ ] LP-22 (grave) : Quand je touche « Annuler » sur ma prise du Live, l'appli me demande confirmation avant d'effacer la piste Pads live.
+- [ ] CMA-103 (gêne) : Quand je lance REC, la grille ne bouge pas et le pad sous mon doigt se lance.
+
+### F13 · MIXEUR 1 · Mix : AutomationCard.kt (2 graves, 4 gênes)
+Couloir : MIXEUR
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/mixer/MixerScreen.kt`
+- `app/src/main/java/com/pocketstudio/app/mixer/SimpleMix.kt`
+- `app/src/main/java/com/pocketstudio/app/mixer/AutomationCard.kt`
+- [ ] SEA-60 (grave) : Quand je viens d'exporter sans rien changer, je vois « Prêt à partager » et Annuler ne défait pas le choix de cible fait avant l'export.
+- [ ] CMA-75 (grave) : Un petit glissé sur un curseur du Mix simple le règle d'un pas, sans zone morte ni saut.
+- [ ] CMA-49 (gêne) : Quand je glisse vers le haut sur la courbe, la page défile sans changer la courbe.
+- [ ] CMA-54 (gêne) : Pendant la lecture, « Montrer le réglage » montre le Cutoff qui suit la courbe.
+- [ ] CMA-62 (gêne) : La courbe de la partie Break montre ses 8 mesures.
+- [ ] DIALOG-02 (gêne) : Quand je choisis une courbe à automatiser, la piste et le réglage portent les mêmes noms que dans le tuto (ex. « Acid 303 » › « Cutoff »).
+
+### F14 · MORCEAU 1 · Morceau, parties, timeline : SessionScreen.kt (5 graves, 1 gêne)
+Couloir : MORCEAU
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/session/SessionScreen.kt`
+- `app/src/main/java/com/pocketstudio/app/session/SongChords.kt`
+- `app/src/main/java/com/pocketstudio/app/session/TimelineScreen.kt`
+- `app/src/main/java/com/pocketstudio/app/ui/PartHeader.kt`
+- `app/src/main/java/com/pocketstudio/app/session/PartSheet.kt`
+- [ ] SEA-01 (grave) : Quand j'ajoute une partie avec un bouton « + », la liste ne saute pas : le bouton suivant reste sous mon doigt et j'ajoute toutes les parties dans l'ordre sans glisser.
+- [ ] SEA-05 (grave) : Quand la lecture tourne sur un bloc, « Stop » l'arrête et « Lecture » repart, même après un déplacement de bloc.
+- [ ] DIALOG-71 (grave) : Quand j'applique une suite d'accords au morceau, la carte des accords montre la nouvelle suite.
+- [ ] LP-60 (grave) : Quand j'ai enregistré une prise de pads, son clip dans Structure montre la forme d'onde et sa case du Live n'est pas vide.
+- [ ] DIALOG-34 (grave) : Quand j'ajoute une partie, le morceau garde toutes ses parties d'avant dans le même ordre.
+- [ ] DIALOG-37 (gêne) : Quand je change la longueur d'une partie, le champ fait la même chose pour chaque partie et rien n'apparaît sans explication.
+
+### F15 · PADLIVE 1 · Pads live : Challenge.kt (3 graves, 3 gênes)
+Couloir : PADLIVE
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/padlive/PadLivePages.kt`
+- `app/src/main/java/com/pocketstudio/app/padlive/PadLiveScreen.kt`
+- `app/src/main/java/com/pocketstudio/app/padlive/PlayedTake.kt`
+- `app/src/main/java/com/pocketstudio/app/padlive/PadLiveController.kt`
+- `app/src/main/java/com/pocketstudio/app/padlive/Challenge.kt`
+- [ ] LP-46 (grave) : Quand je change de pack, un bouton Annuler visible me rend mes pads d'avant.
+- [ ] LP-39 (grave) : Quand je touche Annuler dans Pad Live juste après une prise, l'appli me dit ce qui sera effacé et me demande confirmation.
+- [ ] LP-36 (grave) : Quand j'arme l'enregistrement et tape un pad, la prise démarre (ou un mot me dit d'appuyer sur Jouer).
+- [ ] LP-03 (gêne) : Quand le pack ajoute les pads qui manquaient au défi, le défi démarre sans que je doive le fermer et le rouvrir.
+- [ ] LP-35 (gêne) : Quand je rate un défi, je vois quel pad ou quel moment était faux.
+- [ ] LP-41 (gêne) : Quand c'est mon tour dans un défi, le pad à taper s'allume ou un repère avance au rythme.
+
+### F16 · ACID-MIDI 1 · Acid et MIDI : AcidScreen.kt (2 graves, 4 gênes)
+Couloir : ACID-MIDI
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/acid/AcidScreen.kt`
+- `app/src/main/java/com/pocketstudio/app/midi/MidiScreen.kt`
+- `project-model/src/main/kotlin/com/pocketstudio/model/NoteNames.kt`
+- `app/src/main/java/com/pocketstudio/app/midi/ControllerLegend.kt`
+- `app/src/main/java/com/pocketstudio/app/midi/KnobPages.kt`
+- `app/src/main/java/com/pocketstudio/app/midi/MidiViewModel.kt`
+- [ ] SONS-21 (grave) : Quand la tonalité du morceau est F ou A, la 303 part de cette note et « Génère » donne des notes de cette tonalité.
+- [ ] LP-62 (grave) : Quand je veux importer un fichier MIDI, je trouve un bouton « Importer un MIDI ».
+- [ ] CMA-27 (gêne) : Quand je touche une case de la 303, sa note change.
+- [ ] SONS-01 (gêne) : Quand le tuto me demande un B♭ (ou Si♭), je vois exactement ce nom sur la touche du clavier de la 303.
+- [ ] LP-63 (gêne) : Quand je change le réglage du bouton 1, le tableau de la page MIDI montre le nouveau réglage.
+- [ ] LP-64 (gêne) : Quand mon appareil ne gère pas le MIDI, la page le dit clairement une seule fois et les réglages MIDI sont grisés.
+
+### F17 · SYNTH 1 · Piano roll, synthé, enregistrement : PianoRoll.kt (6 graves)
+Couloir : SYNTH
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/record/RecordBar.kt`
+- `app/src/main/java/com/pocketstudio/app/synth/SynthScreen.kt`
+- `app/src/main/java/com/pocketstudio/app/synth/PianoRoll.kt`
+- `app/src/main/java/com/pocketstudio/app/synth/ScaleKeys.kt`
+- [ ] CMA-39 (grave) : Ma mélodie enregistrée joue le son que j'ai choisi pour la mélodie (Marimba), pas un piano.
+- [ ] SONS-15 (grave) : Quand je tire le bord droit d'une note, elle s'allonge au lieu de se déplacer.
+- [ ] SONS-33 (grave) : Quand je glisse en mode Draw, une note de la longueur du glissé se pose et sonne.
+- [ ] SONS-44 (grave) : Quand je colle 5 notes, j'en ai 5 de plus et aucune note n'est effacée sans prévenir.
+- [ ] SONS-64 (grave) : Quand je tire une note longue sur la cible pointillée, la note s'allonge au lieu de faire défiler, et une note courte ne suffit pas.
+- [ ] SONS-38 (grave) : Quand je veux une tonalité (ex. la mineur, A dorien), je trouve où la régler, la gamme est surlignée et les accords la suivent ; le tuto me dit où c'est.
+
+### F18 · SYNTH 2 · Piano roll, synthé, enregistrement : RecordBar.kt (2 graves, 4 gênes)
+Couloir : SYNTH
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/synth/TakeLoop.kt`
+- `app/src/main/java/com/pocketstudio/app/record/RecordBar.kt`
+- `app/src/main/java/com/pocketstudio/app/synth/SynthScreen.kt`
+- `app/src/main/java/com/pocketstudio/app/synth/TrackAdd.kt`
+- `app/src/main/java/com/pocketstudio/app/synth/ChordPads.kt`
+- `app/src/main/java/com/pocketstudio/app/synth/PianoRoll.kt`
+- `app/src/main/java/com/pocketstudio/app/synth/FloatingKeyboard.kt`
+- [ ] SONS-48 (grave) : Quand j'enregistre ma mélodie et que je joue des touches, mes notes sont gardées ; le bouton ne bouge pas sous mon doigt et le clavier reste visible avec le bouton d'enregistrement.
+- [ ] DIALOG-101 (grave) : Quand j'ajoute une piste mélodie « dans la tonalité du morceau », ma gamme ne change pas.
+- [ ] SONS-56 (gêne) : Pendant une prise, je peux annuler ce que je viens de jouer.
+- [ ] SONS-77 (gêne) : Quand j'annule une prise micro, aucune piste vide ne reste.
+- [ ] SONS-29 (gêne) : Quand le tuto montre l'accord pointillé de la mesure 2, il est au même temps qu'en mesure 1 et mon toucher ne pose pas d'accord parasite.
+- [ ] SONS-28 (gêne) : Quand je lis l'étiquette d'octave, elle correspond aux touches affichées.
+
+### F19 · PISTES 1 · Pistes audio : AudioTracksScreen.kt (1 grave, 5 gênes)
+Couloir : PISTES
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/audiotracks/AudioTracksScreen.kt`
+- [ ] DIALOG-131 (grave) : Quand j'enregistre ma mélodie, aucune demande de notifications ne coupe la prise et la piste garde le son choisi.
+- [ ] CMA-85 (gêne) : Quand je choisis une prise, elle ne se lance pas toute seule et les boutons ne changent pas de place.
+- [ ] CMA-86 (gêne) : Quand je touche la piste « Voix », c'est son écran qui s'ouvre.
+- [ ] CMA-87 (gêne) : Mes deux pistes de voix ont des noms différents et « Changer le son » n'est pas proposé pour un enregistrement micro.
+- [ ] CMA-89 (gêne) : Quand je touche le bouton d'enregistrement, l'enregistrement démarre (la page ne bouge pas sous mon doigt).
+- [ ] CMA-92 (gêne) : Quand je choisis une prise pendant la lecture du morceau entier, la lecture continue sur tout le morceau.
+
+### F20 · DECOUPE 1 · Découpe : CutScreen.kt (2 graves, 4 gênes)
+Couloir : DECOUPE
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/remix/CutScreen.kt`
+- `project-model/src/main/kotlin/com/pocketstudio/model/History.kt`
+- [ ] CMA-04 (grave) : Quand je tire la fin du bout, seule la fin bouge et « Écouter le bout » annonce la nouvelle durée.
+- [ ] CMA-13 (grave) : Quand j'annule sur Découper, seul mon dernier réglage du bout est annulé, pas l'import de la chanson.
+- [ ] CMA-03 (gêne) : Quand je découpe d'une main (pouce gauche), j'atteins les outils, les poignées, les morceaux, la minicarte et « + » sans faire défiler.
+- [ ] CMA-05 (gêne) : Quand j'envoie un bout sur les pads, le message « … est sur le pad live 1 » part seul sans pousser ni couvrir les boutons.
+- [ ] CMA-06 (gêne) : Quand j'envoie un bout sur une piste, les puces Voix/Batterie restent et les 4 boutons d'envoi gardent leur nom.
+- [ ] CMA-10 (gêne) : Quand j'ai choisi des morceaux, je vois comment en retirer un (bouton « Retirer » ou retoucher le morceau).
+
+### F21 · REMIX 1 · Remix : RemixFromHome.kt (2 graves, 4 gênes)
+Couloir : REMIX
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/remix/RemixScreen.kt`
+- `app/src/main/java/com/pocketstudio/app/remix/StemBoardRouter.kt`
+- `app/src/main/java/com/pocketstudio/app/remix/SongImportSheet.kt`
+- `app/src/main/java/com/pocketstudio/app/remix/RemixFromHome.kt`
+- `app/src/main/java/com/pocketstudio/app/remix/SeparationJob.kt`
+- [ ] CMA-08 (grave) : Quand je reviens du Remix après avoir posé 2 bouts dans la chanson, je ne lis pas « Ta chanson est vide ».
+- [ ] DIALOG-73 (grave) : Quand je touche « Annuler » dans l'import d'une chanson, rien n'est ajouté et je reste là où j'étais.
+- [ ] CMA-09 (gêne) : Depuis Ma chanson, je vois un bouton qui me ramène au Remix en cours.
+- [ ] DIALOG-52 (gêne) : Quand je choisis où mettre ma chanson, le choix recommandé est à portée du pouce.
+- [ ] DIALOG-53 (gêne) : Quand j'annule la séparation, elle s'arrête tout de suite et l'écran dit « annulé ».
+- [ ] DIALOG-55 (gêne) : Quand je veux réutiliser une chanson déjà séparée, le bouton « Utiliser cette chanson » est à portée du pouce.
+
+### F22 · RYTHME 1 · Rythme : RhythmScreen.kt (2 graves, 4 gênes)
+Couloir : RYTHME
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/rhythm/RhythmScreen.kt`
+- [ ] DIALOG-58 (grave) : Quand je pose un Roll ×4 sur un coup de charley existant, il est accepté.
+- [ ] TUTOA-53 (grave) : Quand je touche une case de la 2e rangée, la grille ne saute pas et j'allume bien cette case.
+- [ ] SONS-18 (gêne) : Quand je glisse le doigt sur la grille des pas, les cases se remplissent, et le lecteur d'écran dit le nom et l'état de chaque case.
+- [ ] SONS-19 (gêne) : Quand je joue un pad pendant la lecture, la grille ne bouge pas sous mon doigt.
+- [ ] SONS-22 (gêne) : Quand je choisis la caisse, la grille des pas reste en place et visible au-dessus du Guide.
+- [ ] SONS-79 (gêne) : Quand le bandeau « C'est fait : garder ce son / annuler » a servi, il part seul et ne cache pas les cases.
+
+### F23 · TUTO 2 · Tuto : TutoKind.kt (2 gênes)
+Couloir : TUTO
+Fichiers :
+- `project-model/src/main/kotlin/com/pocketstudio/model/tuto/TutoKind.kt`
+- `project-model/src/main/kotlin/com/pocketstudio/model/tuto/TutoCourse.kt`
+- `project-model/src/main/kotlin/com/pocketstudio/model/tuto/TutoChecks.kt`
+- `project-model/src/main/resources/tutos/detroit.json`
+- [ ] TUTOB-66 (gêne) : Quand l'étape me demande des coups, je vois combien et où, et elle ne se valide pas dès le premier. _(reste : pointillés de variation (TutoKind))_
+- [ ] TUTOB-33 (gêne) : Quand je finis une partie, le message dit les instruments qui jouent vraiment. _(reste A (tutos/detroit.json))_
+
+### F24 · ACCUEIL 2 · Accueil et projets : LaunchChoice.kt (6 gênes)
+Couloir : ACCUEIL
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/onboarding/LaunchChoice.kt`
+- `app/src/main/java/com/pocketstudio/app/projects/CurrentProject.kt`
+- `app/src/main/java/com/pocketstudio/app/onboarding/Welcome.kt`
+- `app/src/main/java/com/pocketstudio/app/projects/NewProjectPage.kt`
+- [ ] SEA-78 (gêne) : Quand je cherche un jeu sur l'accueil, je vois une carte Défis avec son icône.
+- [ ] SEA-80 (gêne) : Quand je touche Continuer, je reviens sur la piste et la vue où j'étais.
+- [ ] DIALOG-109 (gêne) : Quand je choisis « enregistrer ma voix » à l'accueil, je peux enregistrer un couplet entier sans construire la structure avant.
+- [ ] DIALOG-30 (gêne) : Quand je choisis Pro pour un nouveau morceau abandonné, la carte « Continuer » de mon ancien projet garde son mode.
+- [ ] DIALOG-31 (gêne) : Quand j'écoute une démo puis quitte la liste, la démo s'arrête.
+- [ ] DIALOG-32 (gêne) : Quand je crée un deuxième morceau, l'appli ne me redemande pas « Simple ou Pro ? ».
+
+### F25 · ACCUEIL 3 · Accueil et projets : ProjectsScreen.kt (3 gênes)
+Couloir : ACCUEIL
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/projects/NewProjectPage.kt`
+- `app/src/main/java/com/pocketstudio/app/projects/ProjectsScreen.kt`
+- `app/src/main/java/com/pocketstudio/app/ui/NameField.kt`
+- [ ] DIALOG-33 (gêne) : Quand je touche une démo dans « Nouveau morceau », elle s'ouvre (pas seulement l'écoute).
+- [ ] DIALOG-42 (gêne) : Quand je supprime un projet depuis mon projet, je reviens à un écran logique (Mes projets), pas à l'accueil.
+- [ ] DIALOG-43 (gêne) : Quand j'ouvre « Renommer » depuis Mes projets, je peux taper le nom tout de suite.
+
+### F26 · BARRE 2 · Barre du haut et lecture : ModeChoice.kt (6 gênes)
+Couloir : BARRE
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/ui/ModeChoice.kt`
+- `app/src/main/java/com/pocketstudio/app/ui/AppSpaces.kt`
+- `app/src/main/java/com/pocketstudio/app/ui/PlayStrip.kt`
+- `app/src/main/java/com/pocketstudio/app/ui/ThumbBar.kt`
+- [ ] DIALOG-19 (gêne) : Quand j'utilise TalkBack au début, j'entends « Retour », « Fermer », « Écouter ce style » et le nom de la poignée du panneau.
+- [ ] DIALOG-24 (gêne) : Quand je passe de Simple à Pro, chaque piste garde le même nom.
+- [ ] DIALOG-25 (gêne) : Quand je passe d'un mode à l'autre, la progression du même projet affiche le même pourcentage.
+- [ ] DIALOG-41 (gêne) : Quand je touche « Jouer à partir d'ici » pendant la lecture, la lecture saute à cette partie (ou l'écran dit qu'elle attend la fin de la partie).
+- [ ] SEA-24 (gêne) : Quand le morceau arrive à la fin, la lecture s'arrête ou reprend au début, le compteur ne dépasse jamais la dernière mesure.
+- [ ] SEA-31 (gêne) : Quand j'ouvre le choix de partie ou de position, chaque partie a un repère visuel (lettre, couleur) et la liste se comprend sans tout lire.
+
+### F27 · BARRE 3 · Barre du haut et lecture : TempoSheet.kt (6 gênes)
+Couloir : BARRE
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/ui/PlayStrip.kt`
+- `app/src/main/java/com/pocketstudio/app/ui/TempoSheet.kt`
+- `app/src/main/java/com/pocketstudio/app/ui/ThumbBar.kt`
+- `app/src/main/java/com/pocketstudio/app/ui/TopBar.kt`
+- [ ] SEA-32 (gêne) : Quand je touche « écouter juste avant le premier grand moment », la lecture part juste avant ce moment, pas de l'intro.
+- [ ] DIALOG-92 (gêne) : Quand je tape 112 sur le pavé du tempo, la feuille ne bouge pas entre deux chiffres.
+- [ ] DIALOG-93 (gêne) : Quand je glisse sur la feuille Tempo, elle défile sans taper de chiffre.
+- [ ] DIALOG-94 (gêne) : Quand le tuto est ouvert, je peux lire les textes de la feuille Tempo.
+- [ ] DIALOG-98 (gêne) : Quand j'ouvre le menu « Plus » d'une main, j'atteins « Remix » du pouce.
+- [ ] CMA-43 (gêne) : Quand j'annule, l'écran ne bouge pas et la grille reste où elle était.
+
+### F28 · BARRE 4 · Barre du haut et lecture : TopBar.kt (6 gênes)
+Couloir : BARRE
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/ui/TopBar.kt`
+- `app/src/main/java/com/pocketstudio/app/ui/PlayStrip.kt`
+- [ ] CMA-45 (gêne) : Quand j'annule en Mode simple, un petit message me dit ce qui a été annulé.
+- [ ] DIALOG-100 (gêne) : Quand je touche « Aide » dans le menu ⋮ pendant le tuto, une aide s'ouvre.
+- [ ] DIALOG-59 (gêne) : Quand j'ouvre le menu d'une partie (« A ▾ »), je peux la renommer de là, ou « Montre-moi » me mène à l'endroit.
+- [ ] DIALOG-61 (gêne) : Quand une étape du tuto demande le Drop, l'écran est sur le Drop.
+- [ ] SEA-25 (gêne) : Quand le morceau joue, le compteur du haut avance avec la lecture.
+- [ ] SEA-42 (gêne) : Quand je veux ouvrir Mes projets depuis un morceau, un bouton à portée du pouce m'y emmène.
+
+### F29 · BARRE 5 · Barre du haut et lecture : TopBar.kt (2 gênes)
+Couloir : BARRE
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/ui/TopBar.kt`
+- [ ] SEA-47 (gêne) : Quand j'annule deux fois de suite, mon deuxième appui annule encore : « Rétablir » ne prend pas la place d'« Annuler ».
+- [ ] SONS-73 (gêne) : Quand je touche REC, les choix (micro, clavier, pads) sont toujours dans le même ordre.
+
+### F30 · EXPORT 2 · Export et partage : ShareSheet.kt (6 gênes)
+Couloir : EXPORT
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/export/MyExports.kt`
+- `app/src/main/java/com/pocketstudio/app/export/ShareSheet.kt`
+- `app/src/main/java/com/pocketstudio/app/export/ExportService.kt`
+- [ ] DIALOG-26 (gêne) : Quand je renvoie un fichier depuis « Mes exports », la feuille de partage et l'envoi portent le nom du fichier, pas « · 1 » ou « · 2 ».
+- [ ] SEA-57 (gêne) : Quand j'ouvre Mes exports, je vois quelle version est à jour et laquelle date d'avant un changement.
+- [ ] SEA-58 (gêne) : Quand je regarde Mes exports, chaque fichier affiche sa vraie taille.
+- [ ] DIALOG-66 (gêne) : Quand j'ouvre Partager pendant qu'un export tourne, l'appli me dit qu'il est en cours et ne lance pas un second export.
+- [ ] SEA-14 (gêne) : Quand j'ouvre l'onglet Envoyer, il s'ouvre en haut avec son titre visible.
+- [ ] SEA-16 (gêne) : Quand j'ouvre Envoyer (Simple ou Pro, grande police), « Autres fichiers », son « ? » et « Envoyer le projet » se lisent en entier, sans être recouverts par les pastilles M4A/WAV.
+
+### F31 · EXPORT 3 · Export et partage : ShareSheet.kt (6 gênes)
+Couloir : EXPORT
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/export/ShareSheet.kt`
+- `app/src/main/java/com/pocketstudio/app/export/ExportOptions.kt`
+- `app/src/main/java/com/pocketstudio/app/export/ExportReport.kt`
+- `app/src/main/java/com/pocketstudio/app/export/video/VideoSheet.kt`
+- [ ] SEA-63 (gêne) : Quand je renomme mon morceau depuis Envoyer, le champ et OK sont à portée du pouce et Retour ne perd pas le nom tapé sans prévenir.
+- [ ] SEA-64 (gêne) : Quand je touche n'importe où sur le bouton Écouter de l'onglet Envoyer, le morceau joue.
+- [ ] SEA-66 (gêne) : Quand je passe de Simple à Pro, le format choisi (M4A) reste le même.
+- [ ] SEA-67 (gêne) : Quand je choisis une cible de volume (Club, Streaming…), le texte et le niveau affichés correspondent à cette cible, en Simple comme en Pro.
+- [ ] SEA-70 (gêne) : Quand je suis en Simple sur Envoyer, je peux faire défiler jusqu'à « Mes exports ».
+- [ ] DIALOG-104 (gêne) : Quand je crée la vidéo, je vois un pourcentage et une phrase complète jusqu'à la fin.
+
+### F32 · BIBLIO 2 · Bibliothèque de sons : SoundBrowser.kt (6 gênes)
+Couloir : BIBLIO
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/sounds/SoundBrowser.kt`
+- `app/src/main/java/com/pocketstudio/app/library/SoundShelfBrowser.kt`
+- `project-model/src/main/kotlin/com/pocketstudio/model/PackCatalog.kt`
+- `app/src/main/java/com/pocketstudio/app/library/LibraryScreen.kt`
+- [ ] DIALOG-82 (gêne) : Quand je garde un son sous un nouveau nom, la puce de la piste montre ce nom-là.
+- [ ] DIALOG-83 (gêne) : Quand je touche un son gardé, mes réglages non sauvés ne sont pas écrasés sans me demander.
+- [ ] DIALOG-84 (gêne) : Quand l'appli dit « touche ☆ sur un son », je vois une ☆ sur chaque tuile.
+- [ ] DIALOG-90 (gêne) : Quand le nom de son que je tape est déjà pris, l'appli propose de remplacer et garde mon nom tapé.
+- [ ] DIALOG-12 (gêne) : Quand je cherche un son avec le mot courant de ma langue (ex. « alkış » en turc), je trouve le son (ici le clap).
+- [ ] DIALOG-13 (gêne) : Quand je tape un mot sans ses lettres spéciales (ex. « cirpma » pour « çırpma »), la recherche trouve quand même le son.
+
+### F33 · BIBLIO 3 · Bibliothèque de sons : SoundLibrary.kt (1 gêne)
+Couloir : BIBLIO
+Fichiers :
+- `project-model/src/main/kotlin/com/pocketstudio/model/SoundLibrary.kt`
+- `project-model/src/main/resources/i18n/*/model.json`
+- [ ] CMA-99 (gêne) : Les pads gardent le même nom en Mode simple et en Pro.
+
+### F34 · ASSISTANT 2 · Assistant de départ : WizardScreen.kt (2 gênes, 1 détail)
+Couloir : ASSISTANT
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/library/WizardScreen.kt`
+- `project-model/src/main/kotlin/com/pocketstudio/model/StarterWizard.kt`
+- `project-model/src/main/kotlin/com/pocketstudio/model/i18n/Reading.kt`
+- [ ] DIALOG-126 (gêne) : Quand l'assistant crée le morceau, les pistes et parties portent les noms qu'il annonçait (« Nappe / Accords », une seule ligne « Refrain »).
+- [ ] LP-78 (gêne) : Quand l'assistant annonce un kit 909 et des effets, je les retrouve dans mon morceau.
+- [ ] DIALOG-124 (détail) : Quand l'appli est en arabe, les flèches suivent la lecture de droite à gauche et les virgules sont arabes.
+
+### F35 · MIXEUR 2 · Mix : MixerScreen.kt (6 gênes)
+Couloir : MIXEUR
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/mixer/Console.kt`
+- `app/src/main/java/com/pocketstudio/app/mixer/MixerScreen.kt`
+- `app/src/main/java/com/pocketstudio/app/mixer/EffectsPanel.kt`
+- `app/src/main/java/com/pocketstudio/app/mixer/MasterLoudness.kt`
+- [ ] CMA-50 (gêne) : Dans le Mix, quand je touche le nom d'une piste, ses effets et courbes s'ouvrent. _(reste : le nom « 808 808 » doublé)_
+- [ ] CMA-60 (gêne) : Avec un compresseur fort et la musique en lecture, la réduction de gain bouge.
+- [ ] CMA-71 (gêne) : Le tuto me fait régler le volume cible là où il se trouve, et le chapitre se coche quand je l'ai réglé.
+- [ ] CMA-52 (gêne) : Pendant le tuto, « Automatiser » et les puces de volume cible (Club) restent au-dessus du panneau et répondent.
+- [ ] SEA-53 (gêne) : Quand j'ouvre l'onglet Mix en Pro, la page s'ouvre en haut sur les tranches de volume.
+- [ ] SEA-56 (gêne) : Quand j'exporte en MIDI, la confirmation apparaît tout de suite là où je regarde.
+
+### F36 · MIXEUR 3 · Mix : SimpleMix.kt (6 gênes)
+Couloir : MIXEUR
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/mixer/MixerScreen.kt`
+- `app/src/main/java/com/pocketstudio/app/mixer/QuickFx.kt`
+- `app/src/main/java/com/pocketstudio/app/mixer/EffectsBox.kt`
+- `app/src/main/java/com/pocketstudio/app/mixer/SimpleMix.kt`
+- `app/src/main/java/com/pocketstudio/app/mixer/Console.kt`
+- [ ] SEA-86 (gêne) : Quand je cherche l'export MIDI dans Mix › Exporter, je le vois sans deviner « Avancé » ni faire défiler.
+- [ ] DIALOG-05 (gêne) : Quand je garde le doigt sur une ambiance, morceau arrêté, j'entends l'ambiance pendant l'appui.
+- [ ] DIALOG-06 (gêne) : Quand j'ouvre les effets depuis Pad Live, le titre nomme Pad Live (ou sa piste), pas « Remix ».
+- [ ] CMA-38 (gêne) : Dans le Mix du Mode simple, je vois toutes mes pistes, Acid 303 comprise.
+- [ ] SONS-17 (gêne) : Quand la police est grande (130 à 200 %), je lis les noms des pistes du Mix sans coupure au milieu d'un mot.
+- [ ] SONS-54 (gêne) : Quand le morceau a une piste Acid 303 et une piste Voix, je les retrouve sous ces noms dans Mon morceau et dans le Mix.
+
+### F37 · MIXEUR 4 · Mix : WhatPlays.kt (1 gêne)
+Couloir : MIXEUR
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/mixer/WhatPlays.kt`
+- [ ] DIALOG-111 (gêne) : Quand j'ouvre « Ce qui joue », une piste muette ou une courbe d'une autre partie est signalée comme ne jouant pas ici.
+
+### F38 · MORCEAU 2 · Morceau, parties, timeline : PartSheet.kt (6 gênes)
+Couloir : MORCEAU
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/session/PartSheet.kt`
+- `app/src/main/java/com/pocketstudio/app/session/SessionScreen.kt`
+- `ui-components/src/main/java/com/pocketstudio/ui/Adaptive.kt`
+- [ ] DIALOG-38 (gêne) : Quand je duplique une partie, un message parle de cette copie (et dit si elle est liée), sans toast périmé qui cache le bouton.
+- [ ] DIALOG-39 (gêne) : Quand je touche « Éditer toutes les parties », un éditeur s'ouvre sur les parties ensemble.
+- [ ] DIALOG-40 (gêne) : Quand je renomme une partie en italien, le champ montre son nom actuel dans ma langue (« Ritornello »), pas « Refrain ».
+- [ ] SEA-08 (gêne) : Quand je choisis une portée dans la feuille d'une partie, la feuille reste ouverte pour que je choisisse l'action ou la longueur.
+- [ ] CMA-84 (gêne) : En paysage, l'écran du projet utilise toute la place et « Enregistrer » est visible.
+- [ ] DIALOG-140 (gêne) : Quand je lis l'aide « Morceau » en Simple, elle décrit ce que je vois (et « Ce qui joue » montre qui joue où).
+
+### F39 · MORCEAU 3 · Morceau, parties, timeline : SessionScreen.kt (6 gênes)
+Couloir : MORCEAU
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/session/SessionScreen.kt`
+- [ ] DIALOG-62 (gêne) : Quand je renomme une partie qui revient plusieurs fois, l'appli me prévient que toutes ses occurrences changent (ou ne renomme que celle-ci).
+- [ ] SEA-02 (gêne) : Quand j'ajoute ma première partie dans « Parties », je reste sur « Parties » pour enchaîner la suivante.
+- [ ] SEA-07 (gêne) : Quand je regarde la liste des parties (grande police ou tablette), chaque nom de partie tient sur une ligne lisible.
+- [ ] SEA-10 (gêne) : Quand j'ouvre la structure, je vois intro, couplet et refrain d'un coup d'œil sans six écrans de défilement.
+- [ ] SEA-11 (gêne) : Quand « une fois de plus » est grisé, une phrase me dit pourquoi.
+- [ ] SEA-12 (gêne) : Quand je compte les parties, le même nombre s'affiche sur tous les écrans.
+
+### F40 · MORCEAU 4 · Morceau, parties, timeline : SessionScreen.kt (6 gênes)
+Couloir : MORCEAU
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/session/SessionScreen.kt`
+- `app/src/main/java/com/pocketstudio/app/session/PartSheet.kt`
+- [ ] SEA-15 (gêne) : Quand je touche le « + » à côté d'une partie, je comprends qu'il ajoute une répétition (ou il ajoute une partie).
+- [ ] SEA-17 (gêne) : Quand je touche la flèche d'une carte, elle s'ouvre et sa flèche montre l'état ouvert.
+- [ ] SEA-20 (gêne) : Quand une partie est jouée une fois, la liste et sa fiche disent le même nombre de lectures.
+- [ ] SEA-23 (gêne) : Quand le morceau joue, l'étiquette « en lecture » suit la partie qui joue vraiment.
+- [ ] SEA-33 (gêne) : Quand je fais un appui long sur une partie à ajouter, les options s'ouvrent au lieu d'ajouter la partie.
+- [ ] SEA-34 (gêne) : Quand je veux allonger la dernière partie (Fin), son bouton est visible et répond sans faire défiler.
+
+### F41 · MORCEAU 5 · Morceau, parties, timeline : SessionScreen.kt (6 gênes)
+Couloir : MORCEAU
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/session/SessionScreen.kt`
+- `app/src/main/java/com/pocketstudio/app/session/TimelineScreen.kt`
+- `app/src/main/java/com/pocketstudio/app/session/PartSheet.kt`
+- `app/src/main/java/com/pocketstudio/app/ui/PartHeader.kt`
+- [ ] SEA-68 (gêne) : Quand j'ai des pistes et que la musique joue, l'appli ne me dit pas « Ton morceau est vide » sans expliquer qu'il faut ajouter des parties.
+- [ ] SEA-85 (gêne) : Quand je regarde la liste des parties, elles sont dans l'ordre avec des lettres claires, sans doublons de nom ni « mélange » incompris.
+- [ ] TUTOB-54 (gêne) : Quand je fais une copie de Drop, la nouvelle partie est bien une copie de Drop.
+- [ ] SEA-50 (gêne) : Quand je fais un appui long sur une partie de la Timeline, j'ai la même fiche que dans Parties, avec Renommer, et « Insérer après » grisé dit pourquoi.
+- [ ] SEA-51 (gêne) : Quand je touche « Voir tout le morceau », tout le morceau tient à l'écran jusqu'à la dernière mesure et les noms de parties se lisent.
+- [ ] DIALOG-35 (gêne) : Quand j'ajoute une nouvelle partie vide, elle a un nom lisible, elle est vraiment vide, la boucle ne s'allume pas et l'éditeur passe dessus.
+
+### F42 · MORCEAU 6 · Morceau, parties, timeline : Scenes.kt (1 gêne)
+Couloir : MORCEAU
+Fichiers :
+- `project-model/src/main/kotlin/com/pocketstudio/model/Scenes.kt`
+- `app/src/main/java/com/pocketstudio/app/session/SessionScreen.kt`
+- [ ] SEA-13 (gêne) : Quand j'ajoute la partie Montée (Build-up), elle entre avec la longueur que dit la consigne, pas 1 mesure.
+
+### F43 · PADLIVE 2 · Pads live : PadLiveScreen.kt (6 gênes)
+Couloir : PADLIVE
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/padlive/Challenge.kt`
+- `app/src/main/java/com/pocketstudio/app/padlive/PadLiveScreen.kt`
+- `app/src/main/java/com/pocketstudio/app/padlive/HeldFx.kt`
+- `app/src/main/java/com/pocketstudio/app/padlive/PadLivePages.kt`
+- `project-model/src/main/resources/i18n/*/padlive.json`
+- `app/src/main/java/com/pocketstudio/app/padlive/PadLiveA11y.kt`
+- `app/src/main/java/com/pocketstudio/app/padlive/PlayedTakeSheet.kt`
+- [ ] LP-59 (gêne) : Quand le défi est ouvert, je vois encore les effets et « Enregistrer ce que je joue », et le titre du défi est entier.
+- [ ] LP-32 (gêne) : Quand je touche le filtre grave ↔ aigu, je vois à l'écran que l'effet agit, et son nom est entier.
+- [ ] LP-04 (gêne) : Quand je choisis le pack Trap, tous ses pads sont remplis et nommés dans ma langue.
+- [ ] LP-47 (gêne) : Quand je regarde à côté de A B C D, le bouton des packs porte un nom ou une icône.
+- [ ] LP-02 (gêne) : Quand je change un son de pad dans sa fiche, le pad porte le nouveau son et l'historique note le changement.
+- [ ] LP-05 (gêne) : Quand le bandeau de ma prise apparaît ou disparaît, la grille de pads ne bouge pas et garde sa taille.
+
+### F44 · PADLIVE 3 · Pads live : PadLiveScreen.kt (6 gênes)
+Couloir : PADLIVE
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/padlive/PadLiveScreen.kt`
+- `app/src/main/java/com/pocketstudio/app/padlive/PadLiveController.kt`
+- `app/src/main/java/com/pocketstudio/app/padlive/Challenge.kt`
+- [ ] LP-09 (gêne) : Quand je touche « Fin » de l'enregistrement du set, la lecture s'arrête aussi.
+- [ ] LP-12 (gêne) : Quand j'ouvre Pad Live, aucun pad ne joue tout seul.
+- [ ] LP-14 (gêne) : Quand je tiens le téléphone d'une main, j'atteins les pads et le tempo sans zone vide au milieu.
+- [ ] LP-29 (gêne) : Quand je touche un pad vide « + », on me propose des sons à écouter, pas une longue liste de texte.
+- [ ] LP-38 (gêne) : Quand je veux ralentir pour un défi, je vois le tempo dans le cadre du défi et je peux le baisser vite.
+- [ ] LP-48 (gêne) : Quand je touche Jouer en haut de Pad Live, je comprends ce qui va jouer (pads seuls ou musique du projet).
+
+### F45 · PADLIVE 4 · Pads live : PadLiveScreen.kt (6 gênes)
+Couloir : PADLIVE
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/padlive/PadLiveScreen.kt`
+- `app/src/main/java/com/pocketstudio/app/padlive/PadModes.kt`
+- `app/src/main/java/com/pocketstudio/app/padlive/PartyMode.kt`
+- `app/src/main/java/com/pocketstudio/app/padlive/PerfShare.kt`
+- [ ] LP-52 (gêne) : Quand je joue en paysage, « Tout couper » est visible, entier et à portée de pouce sans ouvrir « Plus ».
+- [ ] LP-58 (gêne) : Quand je regarde les pads (texte agrandi ou défi ouvert), je lis le nom de chaque pad en entier.
+- [ ] LP-51 (gêne) : Quand je touche le haut d'un pad, il joue son son comme le reste du pad.
+- [ ] LP-42 (gêne) : Quand je suis en mode grands pads, je peux tout couper et garder les effets.
+- [ ] LP-43 (gêne) : Quand des boucles jouent en mode Fête, le bouton montre Stop et ne rajoute pas la musique du projet.
+- [ ] LP-54 (gêne) : Quand j'écoute ma prise gardée, son bandeau reste visible ou l'écran dit où la retrouver.
+
+### F46 · PADLIVE 5 · Pads live : PadLiveScreen.kt (1 gêne, 4 détails)
+Couloir : PADLIVE
+Fichiers :
+- `engine/src/main/cpp/core/ClipLauncher.cpp`
+- `app/src/main/java/com/pocketstudio/app/padlive/PadLiveScreen.kt`
+- `project-model/src/main/resources/i18n/id/padlive.json`
+- `project-model/src/main/resources/i18n/ja/padlive.json`
+- `project-model/src/main/resources/i18n/pt-BR/padlive.json`
+- `app/src/main/java/com/pocketstudio/app/padlive/PadLiveA11y.kt`
+- [ ] LP-53 (gêne) : Quand une boucle joue déjà et que je touche un autre pad boucle, il attend la mesure suivante avec un anneau pâle.
+- [ ] LP-49 (détail) : Quand l'appli est en indonésien, le message de prise dit « rekamanmu », sans anglais mélangé.
+- [ ] LP-56 (détail) : Quand l'appli est en indonésien, les mesures s'appellent « birama » partout.
+- [ ] LP-10 (détail) : Quand l'appli est en japonais, la piste « Pads live » et les messages de prise sont traduits et naturels.
+- [ ] LP-50 (détail) : Quand l'appli est en portugais, TalkBack dit « Fechar painel » et les effets ont un seul nom naturel.
+
+### F47 · SYNTH 3 · Piano roll, synthé, enregistrement : PianoRoll.kt (6 gênes)
+Couloir : SYNTH
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/synth/PianoRoll.kt`
+- `app/src/main/java/com/pocketstudio/app/synth/SynthScreen.kt`
+- [ ] CMA-31 (gêne) : Quand je touche une note en pointillé au bord de la grille, c'est elle qui se pose, pas une fausse note à côté.
+- [ ] SONS-14 (gêne) : Quand je fais glisser sur la grille du piano roll vers le haut de l'écran, je peux remonter jusqu'aux outils sans viser la marge.
+- [ ] SONS-37 (gêne) : Quand je vois In time, Legato, Humanize ou Coller, une aide ou une étiquette me dit ce qu'ils font.
+- [ ] SONS-40 (gêne) : Quand j'ouvre la grille des notes (tablette, téléphone, basse), je vois assez de rangées pour voir ma mélodie, même en « Tout voir ».
+- [ ] SONS-42 (gêne) : Quand je suis à la mesure 2, la barre d'édition parle de la mesure 2.
+- [ ] SONS-43 (gêne) : Quand je colle, les notes vont là où la règle le montre, sans se poser par-dessus les notes existantes.
+
+### F48 · SYNTH 4 · Piano roll, synthé, enregistrement : SynthScreen.kt (6 gênes)
+Couloir : SYNTH
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/synth/PianoRoll.kt`
+- `app/src/main/java/com/pocketstudio/app/synth/SynthScreen.kt`
+- [ ] SONS-53 (gêne) : Quand j'ouvre « Notes » après une prise, je vois ma mélodie enregistrée.
+- [ ] TUTOB-47 (gêne) : Quand le tuto me dit de toucher une note, je vois le cadre jaune sur cette note.
+- [ ] CMA-29 (gêne) : Le bandeau « Nouveau son : … » part seul et ne cache ni le clavier ni « Mes fichiers ».
+- [ ] CMA-37 (gêne) : Après un glissé vertical, l'en-tête « Mélodie · Mesure » et ses puces restent visibles.
+- [ ] SONS-32 (gêne) : Quand je touche Retour dans le synthé (éditeur de son ou Notes), je reviens d'un cran à la vue de la piste, puis à l'écran d'avant, sans quitter le projet d'un coup.
+- [ ] SONS-35 (gêne) : Quand je bouge un curseur du son, la liste reste à sa place et le curseur reste sous mon doigt.
+
+### F49 · SYNTH 5 · Piano roll, synthé, enregistrement : SynthScreen.kt (4 gênes)
+Couloir : SYNTH
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/synth/SynthScreen.kt`
+- `app/src/main/java/com/pocketstudio/app/synth/FloatingKeyboard.kt`
+- `app/src/main/java/com/pocketstudio/app/synth/TakeLoop.kt`
+- `app/src/main/java/com/pocketstudio/app/synth/TrackBar.kt`
+- [ ] SONS-36 (gêne) : Quand j'ouvre les réglages du son (petit téléphone ou pliable), je vois les curseurs sur une bonne hauteur sans que le clavier se rouvre seul.
+- [ ] SONS-51 (gêne) : Quand ma prise est finie, le bandeau « 4 mesures » disparaît et dit la même chose en Simple et en Pro.
+- [ ] DIALOG-103 (gêne) : Quand j'ouvre les réglages d'une piste sur un pliable, je vois un seul transport et l'éditeur en entier.
+- [ ] SONS-47 (gêne) : Quand je change le son d'une piste mélodique, le choix s'ouvre sur les sons de cette famille, pas sur les basses.
+
+### F50 · DECOUPE 2 · Découpe : CutScreen.kt (6 gênes)
+Couloir : DECOUPE
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/remix/CutScreen.kt`
+- `app/src/main/java/com/pocketstudio/app/remix/CutModel.kt`
+- `app/src/main/java/com/pocketstudio/app/remix/PadPick.kt`
+- [ ] CMA-11 (gêne) : En arrivant sur Découper, je vois la liste des phrases, le choix du mode et les destinations sans les chercher sous la forme d'onde ou le Guide.
+- [ ] CMA-14 (gêne) : Quand je touche le bloc d'une phrase dans la forme d'onde, elle est choisie et « Sur les pads » s'active.
+- [ ] CMA-23 (gêne) : Quand j'envoie une voix sur un pad, le bouton est visible au-dessus du Guide et je lis « Voix 2 est sur le pad 3 ».
+- [ ] DIALOG-141 (gêne) : Quand je lis l'aide des outils de coupe, elle cite les boutons affichés.
+- [ ] LP-01 (gêne) : Quand j'envoie un 2e bout au Live depuis Découper, il arrive dans la case B annoncée de sa colonne, avec son propre nom.
+- [ ] SONS-08 (gêne) : Quand j'envoie sur les pads un bout déjà envoyé, l'appli me prévient ou réutilise son pad au lieu de créer une copie.
+
+### F51 · DECOUPE 3 · Découpe : CutScreen.kt (2 gênes)
+Couloir : DECOUPE
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/remix/CutScreen.kt`
+- `app/src/main/java/com/pocketstudio/app/remix/CutModel.kt`
+- `app/src/main/java/com/pocketstudio/app/remix/CutWave.kt`
+- [ ] SONS-09 (gêne) : Quand je reviens sur la Découpe, je retrouve mon mode et mes bouts choisis, sans ancien message.
+- [ ] SONS-10 (gêne) : Quand j'utilise le lecteur d'écran sur la Découpe, chaque bout numéroté est un bouton nommé avec son état.
+
+### F52 · REMIX 2 · Remix : RemixScreen.kt (6 gênes)
+Couloir : REMIX
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/remix/RemixScreen.kt`
+- `app/src/main/java/com/pocketstudio/app/remix/SeparationService.kt`
+- `app/src/main/java/com/pocketstudio/app/remix/SeparationJob.kt`
+- `app/src/main/java/com/pocketstudio/app/remix/SongImportSheet.kt`
+- [ ] CMA-16 (gêne) : Sur Remix, je ne vois qu'un seul bouton pour chaque action (un ✂, un « Choisir une chanson », un « Télécharger le modèle »).
+- [ ] CMA-17 (gêne) : Sur Remix, la page utilise tout l'écran, sans fenêtre de 4 lignes à faire défiler.
+- [ ] DIALOG-54 (gêne) : Quand je coupe Batterie/Basse/Reste/Voix avec TalkBack, j'entends si chaque partie est active ou coupée.
+- [ ] DIALOG-57 (gêne) : Quand je télécharge le modèle de séparation, le choix de chanson s'ouvre une fois prêt, l'écran rappelle ma chanson et le guide parle du remix.
+- [ ] CMA-19 (gêne) : Quand je sépare une chanson de 40 s, j'attends quelques minutes avec une seule barre et le temps restant.
+- [ ] DIALOG-134 (gêne) : Quand l'avertissement « la fin sera coupée » s'affiche, je le ferme du pouce.
+
+### F53 · REMIX 3 · Remix : StemBoardScreen.kt (6 gênes)
+Couloir : REMIX
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/remix/SongImportSheet.kt`
+- `app/src/main/java/com/pocketstudio/app/remix/StemBoardScreen.kt`
+- `app/src/main/java/com/pocketstudio/app/remix/StemBoard.kt`
+- `app/src/main/java/com/pocketstudio/app/remix/StemBoardRouter.kt`
+- [ ] DIALOG-76 (gêne) : Quand l'import allonge mon projet, un message me le dit.
+- [ ] DIALOG-77 (gêne) : Quand je choisis que la chanson suive mon tempo, le message confirme ce choix-là.
+- [ ] SONS-06 (gêne) : Quand je choisis un étirement sur le tableau des pistes séparées, je vois toujours les 4 courbes à une hauteur lisible.
+- [ ] SONS-57 (gêne) : Quand je découpe sur les pads 9 à 14, le message me dit où les trouver.
+- [ ] SONS-60 (gêne) : Après la séparation, je vois et touche « Couper ce que je veux » au pouce, sans bouton flottant par-dessus.
+- [ ] SONS-72 (gêne) : Quand la chanson choisie est plus longue que le projet, l'appli me dit que la fin sera coupée.
+
+### F54 · RYTHME 2 · Rythme : RhythmScreen.kt (5 gênes)
+Couloir : RYTHME
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/rhythm/RhythmScreen.kt`
+- [ ] SONS-84 (gêne) : Téléphone couché, je vois les 3 rangées de pads et les pas sans faire défiler.
+- [ ] TUTOA-13 (gêne) : Quand le tuto me parle d'une mesure, je vois le choix des mesures en entier, pas caché sous l'en-tête « Partie ».
+- [ ] TUTOA-17 (gêne) : Quand je regarde les pads, je lis chaque nom en entier, les pastilles FX et R ne le couvrent pas.
+- [ ] TUTOA-57 (gêne) : Quand je fais un appui long sur une case pointillée, le menu de force s'ouvre du premier coup.
+- [ ] TUTOB-34 (gêne) : Quand je lis l'étape des coups à effacer, je vois une seule consigne qui dit ce qu'il y a à faire. _(reste : RhythmScreen)_
+
+### F55 · GUIDE 1 · Guide, aide, réglages : GuidePanel.kt (6 gênes)
+Couloir : GUIDE
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/analysis/AnalysisViews.kt`
+- `app/src/main/java/com/pocketstudio/app/guide/GuidePanel.kt`
+- `app/src/main/java/com/pocketstudio/app/guide/GuideChecks.kt`
+- [ ] CMA-53 (gêne) : Pendant la lecture, l'analyseur montre la courbe Graves · Médiums · Aigus.
+- [ ] SEA-22 (gêne) : Quand le Guide est ouvert sur Mon morceau ou Structure, la liste des parties et ses boutons restent visibles et touchables.
+- [ ] SEA-39 (gêne) : Quand le Guide ou la carte du tuto est ouvert sur Mix, les curseurs et le bouton « Annuler » de la fabrication restent visibles.
+- [ ] TUTOA-44 (gêne) : Quand le guide me demande d'arranger les parties, il me montre comment au lieu de me dire de passer.
+- [ ] TUTOA-45 (gêne) : Quand le guide me donne une gamme, elle va avec les accords et les touches affichés.
+- [ ] TUTOB-37 (gêne) : Quand je quitte le tuto, je ne vois pas un deuxième guide s'ouvrir. _(non reproduit par L30-TUTO-3 : rejouer d'abord)_
+
+### F56 · GUIDE 2 · Guide, aide, réglages : LanguagePicker.kt (6 gênes)
+Couloir : GUIDE
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/guide/GuideViewModel.kt`
+- `app/src/main/java/com/pocketstudio/app/help/ScreenHelp.kt`
+- `app/src/main/java/com/pocketstudio/app/learn/GlossaryPage.kt`
+- `app/src/main/java/com/pocketstudio/app/recette/RecetteScreen.kt`
+- `app/src/main/assets/recette.json`
+- `app/src/main/java/com/pocketstudio/app/settings/LanguagePicker.kt`
+- `app/src/main/java/com/pocketstudio/app/guide/GuidePanel.kt`
+- [ ] CMA-63 (gêne) : Un solo voulu n'est pas marqué « À corriger » et ne fait pas reculer le Guide.
+- [ ] DIALOG-137 (gêne) : Quand j'ouvre l'aide « Pages et packs », elle parle des boutons que je vois.
+- [ ] DIALOG-09 (gêne) : Quand je touche « ▶ Écouter un exemple » dans une aide, l'exemple joue tout de suite et le bouton montre qu'il joue.
+- [ ] LP-71 (gêne) : Quand l'appli est en hindi, la Recette et « Quoi de neuf » sont en hindi.
+- [ ] DIALOG-10 (gêne) : Quand je change de langue, toute l'interface passe dans la nouvelle langue, barre du guide comprise.
+- [ ] LP-72 (gêne) : Quand j'ouvre le choix de la langue, la langue de mon téléphone est en haut.
+
+### F57 · GUIDE 3 · Guide, aide, réglages : Notation.kt (2 gênes)
+Couloir : GUIDE
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/settings/Notation.kt`
+- `app/src/main/java/com/pocketstudio/app/settings/LanguagePicker.kt`
+- `app/src/main/java/com/pocketstudio/app/settings/SettingsScreen.kt`
+- [ ] LP-76 (gêne) : Quand je change de langue puis reviens, mon choix 도레미 est gardé.
+- [ ] LP-75 (gêne) : Quand je remets les réglages à zéro, l'appli demande confirmation puis dit ce qui a été remis.
+
+### F58 · TEXTES 1 · Traductions : ar (4 gênes, 2 détails)
+Couloir : TEXTES
+Fichiers :
+- `project-model/src/main/resources/i18n/ar/`
+- `project-model/src/main/resources/i18n/hi/`
+- `project-model/src/main/resources/i18n/pl/`
+- `project-model/src/main/resources/i18n/pl/nav.json`
+- `project-model/src/main/resources/i18n/ar/mots_simples.json`
+- [ ] LP-07 (gêne) : Quand j'utilise l'assistant en arabe, tout est en arabe et un même son porte un seul nom.
+- [ ] SEA-29 (gêne) : Quand l'appli est en hindi en mode Simple, les mots sont de l'hindi courant, sans anglais translittéré ni jargon.
+- [ ] CMA-97 (gêne) : L'aide sur les pads décrit le bouton tel qu'il est à l'écran.
+- [ ] CMA-96 (gêne) : En Mode simple, l'aide ne cite que des boutons du Mode simple.
+- [ ] DIALOG-116 (détail) : Quand l'assistant est en arabe, un bouton de son dit un nom puis une courte description, sans mot répété.
+- [ ] SONS-23 (détail) : En arabe, le bouton de boucle est écrit en arabe (« تكرار »), pas « Loop ».
+
+### F59 · C0 1 · Couloir 0 : plurals.json (1 gêne)
+Couloir : C0
+Fichiers :
+- `project-model/src/main/resources/i18n/ar/plurals.json`
+- `project-model/src/main/resources/i18n/pl/plurals.json`
+- [ ] TUTOB-34 (gêne) : Quand je lis l'étape des coups à effacer, je vois une seule consigne qui dit ce qu'il y a à faire. _(reste : pluriels ar et pl de TUTOB-34)_
+
+### F60 · TEXTES 2 · Traductions : hi (6 détails)
+Couloir : TEXTES
+Fichiers :
+- `project-model/src/main/resources/i18n/en/`
+- `project-model/src/main/resources/i18n/hi/`
+- `project-model/src/main/resources/i18n/id/`
+- `project-model/src/main/resources/i18n/it/`
+- [ ] CMA-20 (détail) : En anglais, la phrase sur les pads du Remix se lit naturellement.
+- [ ] DIALOG-122 (détail) : Quand l'assistant est en hindi, titres et mots (couplet, refrain, mesure, caisse claire) sont en hindi.
+- [ ] DIALOG-130 (détail) : Quand l'assistant est en hindi, il explique snare, mesure et groove avec des mots de tous les jours.
+- [ ] CMA-94 (détail) : Le glossaire de l'aide se lit en indonésien naturel.
+- [ ] SONS-41 (détail) : Quand le motif est posé, la phrase dit ce qui a été copié, rien ne finit par « : ».
+- [ ] SEA-35 (détail) : Quand l'appli est en italien, les notes s'écrivent à l'italienne (Re♭), pas « Ré♭ ».
+
+### F61 · TEXTES 3 · Traductions : it (6 détails)
+Couloir : TEXTES
+Fichiers :
+- `project-model/src/main/resources/i18n/it/`
+- `project-model/src/main/resources/i18n/ja/`
+- `project-model/src/main/resources/i18n/ko/`
+- `project-model/src/main/resources/i18n/nl/`
+- [ ] SONS-26 (détail) : En italien, je lis « sul pad 3 », jamais « su il pad ».
+- [ ] SONS-65 (détail) : En italien, le titre du tuto se comprend et tutoie comme ailleurs.
+- [ ] SEA-55 (détail) : Quand l'appli est en japonais, les termes de l'export et de TalkBack sont justes et cohérents.
+- [ ] LP-65 (détail) : Quand l'appli est en coréen, l'apprentissage des boutons porte le même nom partout.
+- [ ] SEA-27 (détail) : Quand l'appli est en néerlandais, les phrases sont naturelles et « mineur » est dit comme l'écran qui l'explique.
+- [ ] SONS-85 (détail) : En néerlandais, les étiquettes sont claires et entières (pas « Delen » pour deux choses).
+
+### F62 · TEXTES 4 · Traductions : pl (6 détails)
+Couloir : TEXTES
+Fichiers :
+- `project-model/src/main/resources/i18n/pl/`
+- [ ] CMA-95 (détail) : L'aide « Odpal » se lit en polonais correct et emploie le mot du bouton.
+- [ ] DIALOG-108 (détail) : Quand l'appli est en polonais, les noms de sons sont traduits partout de la même façon (pas de « Clap », « Build-up » laissés).
+- [ ] LP-19 (détail) : Quand j'enregistre dans le Live en polonais, la consigne est en mots entiers, sans abréviation.
+- [ ] LP-69 (détail) : Quand l'appli est en polonais, je lis « 5 zakładek ».
+- [ ] SONS-25 (détail) : En polonais, la phrase du pad est juste et d'un seul tenant (« Dla pada 1 … co 16 kroków »).
+- [ ] SONS-68 (détail) : Quand je lis l'aide des roulements, elle annonce les mêmes choix que l'outil (×2, ×3, ×4).
+
+### F63 · TEXTES 5 · Traductions : tr (4 détails)
+Couloir : TEXTES
+Fichiers :
+- `project-model/src/main/resources/i18n/tr/`
+- `project-model/src/main/resources/i18n/zh-CN/`
+- [ ] DIALOG-23 (détail) : Quand l'appli est en turc, la carte Pro dit « Canlı » comme sa description, pas « Live ».
+- [ ] LP-17 (détail) : Quand les pads se préparent, le texte dit « en préparation » et non « pads prêts » au-dessus de pads vides.
+- [ ] SEA-46 (détail) : Quand l'appli est en turc, les titres sont naturels (« Oraya git », « Burası »), sans « ayar » mal placé.
+- [ ] SONS-34 (détail) : En chinois, le réglage d'unisson dit « 声部 », pas « 复音 ».
+
+
+## Tableau fichier → lots
+
+| fichier | couloir | lots |
+|---|---|---|
+| `app/src/main/java/com/pocketstudio/app/onboarding/LaunchChoice.kt` | ACCUEIL | F07, F24 |
+| `app/src/main/java/com/pocketstudio/app/onboarding/Welcome.kt` | ACCUEIL | F07, F24 |
+| `app/src/main/java/com/pocketstudio/app/projects/CurrentProject.kt` | ACCUEIL | F24 |
+| `app/src/main/java/com/pocketstudio/app/projects/NewProjectPage.kt` | ACCUEIL | F07, F24, F25 |
+| `app/src/main/java/com/pocketstudio/app/projects/ProjectsScreen.kt` | ACCUEIL | F07, F25 |
+| `app/src/main/java/com/pocketstudio/app/projects/ProjectsViewModel.kt` | ACCUEIL | F07 |
+| `app/src/main/java/com/pocketstudio/app/ui/NameField.kt` | ACCUEIL | F25 |
+| `app/src/main/java/com/pocketstudio/app/acid/AcidScreen.kt` | ACID-MIDI | F16 |
+| `app/src/main/java/com/pocketstudio/app/midi/ControllerLegend.kt` | ACID-MIDI | F16 |
+| `app/src/main/java/com/pocketstudio/app/midi/KnobPages.kt` | ACID-MIDI | F16 |
+| `app/src/main/java/com/pocketstudio/app/midi/MidiScreen.kt` | ACID-MIDI | F16 |
+| `app/src/main/java/com/pocketstudio/app/midi/MidiViewModel.kt` | ACID-MIDI | F16 |
+| `project-model/src/main/kotlin/com/pocketstudio/model/NoteNames.kt` | ACID-MIDI | F16 |
+| `app/src/main/java/com/pocketstudio/app/library/WizardScreen.kt` | ASSISTANT | F11, F34 |
+| `project-model/src/main/kotlin/com/pocketstudio/model/StarterWizard.kt` | ASSISTANT | F11, F34 |
+| `project-model/src/main/kotlin/com/pocketstudio/model/i18n/Reading.kt` | ASSISTANT | F34 |
+| `app/src/main/java/com/pocketstudio/app/ui/AppSpaces.kt` | BARRE | F08, F26 |
+| `app/src/main/java/com/pocketstudio/app/ui/ModeChoice.kt` | BARRE | F08, F26 |
+| `app/src/main/java/com/pocketstudio/app/ui/PlayStrip.kt` | BARRE | F08, F26, F27, F28 |
+| `app/src/main/java/com/pocketstudio/app/ui/TempoSheet.kt` | BARRE | F27 |
+| `app/src/main/java/com/pocketstudio/app/ui/ThumbBar.kt` | BARRE | F26, F27 |
+| `app/src/main/java/com/pocketstudio/app/ui/TopBar.kt` | BARRE | F08, F27, F28, F29 |
+| `app/src/main/java/com/pocketstudio/app/library/LibraryScreen.kt` | BIBLIO | F10, F32 |
+| `app/src/main/java/com/pocketstudio/app/library/SoundLibraryViewModel.kt` | BIBLIO | F10 |
+| `app/src/main/java/com/pocketstudio/app/library/SoundShelfBrowser.kt` | BIBLIO | F10, F32 |
+| `app/src/main/java/com/pocketstudio/app/sounds/SoundBrowser.kt` | BIBLIO | F10, F32 |
+| `project-model/src/main/kotlin/com/pocketstudio/model/PackCatalog.kt` | BIBLIO | F32 |
+| `project-model/src/main/kotlin/com/pocketstudio/model/SoundLibrary.kt` | BIBLIO | F33 |
+| `project-model/src/main/resources/i18n/*/model.json` | BIBLIO | F33 |
+| `project-model/src/main/resources/i18n/ar/plurals.json` | C0 | F59 |
+| `project-model/src/main/resources/i18n/pl/plurals.json` | C0 | F59 |
+| `app/src/main/java/com/pocketstudio/app/guide/GuideNav.kt` | COQUILLE | F01, F02 |
+| `app/src/main/java/com/pocketstudio/app/guide/TrackSheet.kt` | COQUILLE | F02 |
+| `app/src/main/java/com/pocketstudio/app/padlive/PadLiveRoute.kt` | COQUILLE | F01, F03 |
+| `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt` | COQUILLE | F01, F02 |
+| `app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt` | COQUILLE | F01, F02, F03, F04, F05 |
+| `app/src/main/java/com/pocketstudio/app/ui/RenameProjectBar.kt` | COQUILLE | F01 |
+| `app/src/main/java/com/pocketstudio/app/remix/CutModel.kt` | DECOUPE | F50, F51 |
+| `app/src/main/java/com/pocketstudio/app/remix/CutScreen.kt` | DECOUPE | F20, F50, F51 |
+| `app/src/main/java/com/pocketstudio/app/remix/CutWave.kt` | DECOUPE | F51 |
+| `app/src/main/java/com/pocketstudio/app/remix/PadPick.kt` | DECOUPE | F50 |
+| `project-model/src/main/kotlin/com/pocketstudio/model/History.kt` | DECOUPE | F20 |
+| `app/src/main/java/com/pocketstudio/app/export/ExportCheck.kt` | EXPORT | F09 |
+| `app/src/main/java/com/pocketstudio/app/export/ExportOptions.kt` | EXPORT | F09, F31 |
+| `app/src/main/java/com/pocketstudio/app/export/ExportReport.kt` | EXPORT | F31 |
+| `app/src/main/java/com/pocketstudio/app/export/ExportService.kt` | EXPORT | F09, F30 |
+| `app/src/main/java/com/pocketstudio/app/export/MyExports.kt` | EXPORT | F09, F30 |
+| `app/src/main/java/com/pocketstudio/app/export/ShareSheet.kt` | EXPORT | F09, F30, F31 |
+| `app/src/main/java/com/pocketstudio/app/export/ShareSongUi.kt` | EXPORT | F09 |
+| `app/src/main/java/com/pocketstudio/app/export/video/VideoSheet.kt` | EXPORT | F31 |
+| `app/src/main/assets/recette.json` | GUIDE | F56 |
+| `app/src/main/java/com/pocketstudio/app/analysis/AnalysisViews.kt` | GUIDE | F55 |
+| `app/src/main/java/com/pocketstudio/app/guide/GuideChecks.kt` | GUIDE | F55 |
+| `app/src/main/java/com/pocketstudio/app/guide/GuidePanel.kt` | GUIDE | F55, F56 |
+| `app/src/main/java/com/pocketstudio/app/guide/GuideViewModel.kt` | GUIDE | F56 |
+| `app/src/main/java/com/pocketstudio/app/help/ScreenHelp.kt` | GUIDE | F56 |
+| `app/src/main/java/com/pocketstudio/app/learn/GlossaryPage.kt` | GUIDE | F56 |
+| `app/src/main/java/com/pocketstudio/app/recette/RecetteScreen.kt` | GUIDE | F56 |
+| `app/src/main/java/com/pocketstudio/app/settings/LanguagePicker.kt` | GUIDE | F56, F57 |
+| `app/src/main/java/com/pocketstudio/app/settings/Notation.kt` | GUIDE | F57 |
+| `app/src/main/java/com/pocketstudio/app/settings/SettingsScreen.kt` | GUIDE | F57 |
+| `app/src/main/java/com/pocketstudio/app/live/LiveCellMenu.kt` | LIVE | F12 |
+| `app/src/main/java/com/pocketstudio/app/live/LiveScreen.kt` | LIVE | F12 |
+| `project-model/src/main/kotlin/com/pocketstudio/model/Live.kt` | LIVE | F12 |
+| `app/src/main/java/com/pocketstudio/app/mixer/AutomationCard.kt` | MIXEUR | F13 |
+| `app/src/main/java/com/pocketstudio/app/mixer/Console.kt` | MIXEUR | F35, F36 |
+| `app/src/main/java/com/pocketstudio/app/mixer/EffectsBox.kt` | MIXEUR | F36 |
+| `app/src/main/java/com/pocketstudio/app/mixer/EffectsPanel.kt` | MIXEUR | F35 |
+| `app/src/main/java/com/pocketstudio/app/mixer/MasterLoudness.kt` | MIXEUR | F35 |
+| `app/src/main/java/com/pocketstudio/app/mixer/MixerScreen.kt` | MIXEUR | F13, F35, F36 |
+| `app/src/main/java/com/pocketstudio/app/mixer/QuickFx.kt` | MIXEUR | F36 |
+| `app/src/main/java/com/pocketstudio/app/mixer/SimpleMix.kt` | MIXEUR | F13, F36 |
+| `app/src/main/java/com/pocketstudio/app/mixer/WhatPlays.kt` | MIXEUR | F37 |
+| `app/src/main/java/com/pocketstudio/app/session/PartSheet.kt` | MORCEAU | F14, F38, F40, F41 |
+| `app/src/main/java/com/pocketstudio/app/session/SessionScreen.kt` | MORCEAU | F14, F38, F39, F40, F41, F42 |
+| `app/src/main/java/com/pocketstudio/app/session/SongChords.kt` | MORCEAU | F14 |
+| `app/src/main/java/com/pocketstudio/app/session/TimelineScreen.kt` | MORCEAU | F14, F41 |
+| `app/src/main/java/com/pocketstudio/app/ui/PartHeader.kt` | MORCEAU | F14, F41 |
+| `project-model/src/main/kotlin/com/pocketstudio/model/Scenes.kt` | MORCEAU | F42 |
+| `ui-components/src/main/java/com/pocketstudio/ui/Adaptive.kt` | MORCEAU | F38 |
+| `app/src/main/java/com/pocketstudio/app/padlive/Challenge.kt` | PADLIVE | F15, F43, F44 |
+| `app/src/main/java/com/pocketstudio/app/padlive/HeldFx.kt` | PADLIVE | F43 |
+| `app/src/main/java/com/pocketstudio/app/padlive/PadLiveA11y.kt` | PADLIVE | F43, F46 |
+| `app/src/main/java/com/pocketstudio/app/padlive/PadLiveController.kt` | PADLIVE | F15, F44 |
+| `app/src/main/java/com/pocketstudio/app/padlive/PadLivePages.kt` | PADLIVE | F15, F43 |
+| `app/src/main/java/com/pocketstudio/app/padlive/PadLiveScreen.kt` | PADLIVE | F15, F43, F44, F45, F46 |
+| `app/src/main/java/com/pocketstudio/app/padlive/PadModes.kt` | PADLIVE | F45 |
+| `app/src/main/java/com/pocketstudio/app/padlive/PartyMode.kt` | PADLIVE | F45 |
+| `app/src/main/java/com/pocketstudio/app/padlive/PerfShare.kt` | PADLIVE | F45 |
+| `app/src/main/java/com/pocketstudio/app/padlive/PlayedTake.kt` | PADLIVE | F15 |
+| `app/src/main/java/com/pocketstudio/app/padlive/PlayedTakeSheet.kt` | PADLIVE | F43 |
+| `engine/src/main/cpp/core/ClipLauncher.cpp` | PADLIVE | F46 |
+| `project-model/src/main/resources/i18n/*/padlive.json` | PADLIVE | F43 |
+| `project-model/src/main/resources/i18n/id/padlive.json` | PADLIVE | F46 |
+| `project-model/src/main/resources/i18n/ja/padlive.json` | PADLIVE | F46 |
+| `project-model/src/main/resources/i18n/pt-BR/padlive.json` | PADLIVE | F46 |
+| `app/src/main/java/com/pocketstudio/app/audiotracks/AudioTracksScreen.kt` | PISTES | F19 |
+| `app/src/main/java/com/pocketstudio/app/remix/RemixFromHome.kt` | REMIX | F21 |
+| `app/src/main/java/com/pocketstudio/app/remix/RemixScreen.kt` | REMIX | F21, F52 |
+| `app/src/main/java/com/pocketstudio/app/remix/SeparationJob.kt` | REMIX | F21, F52 |
+| `app/src/main/java/com/pocketstudio/app/remix/SeparationService.kt` | REMIX | F52 |
+| `app/src/main/java/com/pocketstudio/app/remix/SongImportSheet.kt` | REMIX | F21, F52, F53 |
+| `app/src/main/java/com/pocketstudio/app/remix/StemBoard.kt` | REMIX | F53 |
+| `app/src/main/java/com/pocketstudio/app/remix/StemBoardRouter.kt` | REMIX | F21, F53 |
+| `app/src/main/java/com/pocketstudio/app/remix/StemBoardScreen.kt` | REMIX | F53 |
+| `app/src/main/java/com/pocketstudio/app/rhythm/RhythmScreen.kt` | RYTHME | F22, F54 |
+| `app/src/main/java/com/pocketstudio/app/record/RecordBar.kt` | SYNTH | F17, F18 |
+| `app/src/main/java/com/pocketstudio/app/synth/ChordPads.kt` | SYNTH | F18 |
+| `app/src/main/java/com/pocketstudio/app/synth/FloatingKeyboard.kt` | SYNTH | F18, F49 |
+| `app/src/main/java/com/pocketstudio/app/synth/PianoRoll.kt` | SYNTH | F17, F18, F47, F48 |
+| `app/src/main/java/com/pocketstudio/app/synth/ScaleKeys.kt` | SYNTH | F17 |
+| `app/src/main/java/com/pocketstudio/app/synth/SynthScreen.kt` | SYNTH | F17, F18, F47, F48, F49 |
+| `app/src/main/java/com/pocketstudio/app/synth/TakeLoop.kt` | SYNTH | F18, F49 |
+| `app/src/main/java/com/pocketstudio/app/synth/TrackAdd.kt` | SYNTH | F18 |
+| `app/src/main/java/com/pocketstudio/app/synth/TrackBar.kt` | SYNTH | F49 |
+| `project-model/src/main/resources/i18n/ar/` | TEXTES | F58 |
+| `project-model/src/main/resources/i18n/ar/mots_simples.json` | TEXTES | F58 |
+| `project-model/src/main/resources/i18n/en/` | TEXTES | F60 |
+| `project-model/src/main/resources/i18n/hi/` | TEXTES | F58, F60 |
+| `project-model/src/main/resources/i18n/id/` | TEXTES | F60 |
+| `project-model/src/main/resources/i18n/it/` | TEXTES | F60, F61 |
+| `project-model/src/main/resources/i18n/ja/` | TEXTES | F61 |
+| `project-model/src/main/resources/i18n/ko/` | TEXTES | F61 |
+| `project-model/src/main/resources/i18n/nl/` | TEXTES | F61 |
+| `project-model/src/main/resources/i18n/pl/` | TEXTES | F58, F62 |
+| `project-model/src/main/resources/i18n/pl/nav.json` | TEXTES | F58 |
+| `project-model/src/main/resources/i18n/tr/` | TEXTES | F63 |
+| `project-model/src/main/resources/i18n/zh-CN/` | TEXTES | F63 |
+| `app/src/main/java/com/pocketstudio/app/tuto/TutoController.kt` | TUTO | F06 |
+| `app/src/main/java/com/pocketstudio/app/tuto/TutoPanel.kt` | TUTO | F06 |
+| `app/src/main/java/com/pocketstudio/app/tuto/TutoReadability.kt` | TUTO | F06 |
+| `project-model/src/main/kotlin/com/pocketstudio/model/tuto/TutoChecks.kt` | TUTO | F06, F23 |
+| `project-model/src/main/kotlin/com/pocketstudio/model/tuto/TutoCourse.kt` | TUTO | F06, F23 |
+| `project-model/src/main/kotlin/com/pocketstudio/model/tuto/TutoKind.kt` | TUTO | F23 |
+| `project-model/src/main/resources/i18n/*/tuto*.json` | TUTO | F06 |
+| `project-model/src/main/resources/tutos/detroit.json` | TUTO | F23 |
+
+## Parties hors couloir
+
+Ces parties d'un défaut touchent un fichier d'un autre couloir : elles ne sont pas dans la liste « Fichiers » du lot. Le lot fait sa part ; si la partie hors couloir reste à faire, il l'écrit dans son « fini » et le chef l'ajoute au prochain lot du couloir indiqué.
+
+| défaut | lot | fichier hors couloir | couloir qui le fera |
+|---|---|---|---|
+| SEA-72 | F01 | `project-model/src/main/resources/guides/common.json` | GUIDE |
+| TUTOB-31 | F01 | `project-model/src/main/kotlin/com/pocketstudio/model/tuto/TutoKit.kt` | TUTO |
+| TUTOB-31 | F01 | `app/src/main/java/com/pocketstudio/app/tuto/TutoPanel.kt` | TUTO |
+| TUTOA-21 | F02 | `app/src/main/java/com/pocketstudio/app/tuto/TutoPanel.kt` | TUTO |
+| TUTOA-21 | F02 | `app/src/main/java/com/pocketstudio/app/library/SoundLibraryViewModel.kt` | BIBLIO |
+| DIALOG-07 | F02 | `app/src/main/java/com/pocketstudio/app/mixer/EffectsBox.kt` | MIXEUR |
+| CMA-58 | F03 | `app/src/main/java/com/pocketstudio/app/guide/GuidePanel.kt` | GUIDE |
+| DIALOG-46 | F03 | `app/src/main/java/com/pocketstudio/app/projects/ProjectsScreen.kt` | ACCUEIL |
+| DIALOG-80 | F03 | `project-model/src/main/kotlin/com/pocketstudio/model/StarterWizard.kt` | ASSISTANT |
+| SEA-03 | F03 | `app/src/main/java/com/pocketstudio/app/session/SessionScreen.kt` | MORCEAU |
+| SEA-04 | F04 | `app/src/main/java/com/pocketstudio/app/session/SessionScreen.kt` | MORCEAU |
+| SEA-19 | F04 | `app/src/main/java/com/pocketstudio/app/guide/GuidePanel.kt` | GUIDE |
+| SEA-52 | F04 | `app/src/main/java/com/pocketstudio/app/session/TimelineScreen.kt` | MORCEAU |
+| SONS-87 | F05 | `app/src/main/java/com/pocketstudio/app/rhythm/RhythmScreen.kt` | RYTHME |
+| CMA-47 | F06 | `app/src/main/java/com/pocketstudio/app/mixer/AutomationCard.kt` | MIXEUR |
+| SONS-83 | F06 | `app/src/main/java/com/pocketstudio/app/rhythm/RhythmScreen.kt` | RYTHME |
+| SEA-18 | F07 | `app/src/main/java/com/pocketstudio/app/remix/RemixFromHome.kt` | REMIX |
+| SEA-76 | F07 | `app/src/main/java/com/pocketstudio/app/tuto/TutoResume.kt` | TUTO |
+| LP-77 | F08 | `app/src/main/java/com/pocketstudio/app/settings/SettingsScreen.kt` | GUIDE |
+| SEA-61 | F09 | `app/src/main/java/com/pocketstudio/app/ui/TopBar.kt` | BARRE |
+| SEA-54 | F09 | `app/src/main/java/com/pocketstudio/app/mixer/MixerScreen.kt` | MIXEUR |
+| DIALOG-81 | F10 | `project-model/src/main/resources/i18n/*/` | TEXTES |
+| CMA-103 | F12 | `app/src/main/java/com/pocketstudio/app/record/RecordBar.kt` | SYNTH |
+| SEA-60 | F13 | `app/src/main/java/com/pocketstudio/app/export/ExportCheck.kt` | EXPORT |
+| SEA-05 | F14 | `app/src/main/java/com/pocketstudio/app/ui/PlayStrip.kt` | BARRE |
+| LP-60 | F14 | `app/src/main/java/com/pocketstudio/app/padlive/PlayedTake.kt` | PADLIVE |
+| SONS-21 | F16 | `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt` | COQUILLE |
+| SONS-01 | F16 | `project-model/src/main/resources/i18n/*/tuto*.json` | TUTO |
+| SONS-64 | F17 | `project-model/src/main/kotlin/com/pocketstudio/model/tuto/TutoChecks.kt` | TUTO |
+| SONS-38 | F17 | `project-model/src/main/resources/i18n/*/tuto*.json` | TUTO |
+| SONS-77 | F18 | `app/src/main/java/com/pocketstudio/app/audiotracks/AudioTracksScreen.kt` | PISTES |
+| SONS-29 | F18 | `project-model/src/main/resources/i18n/*/tuto*.json` | TUTO |
+| CMA-04 | F20 | `app/src/main/java/com/pocketstudio/app/remix/StemBoardModel.kt` | REMIX |
+| CMA-09 | F21 | `app/src/main/java/com/pocketstudio/app/session/SessionScreen.kt` | MORCEAU |
+| DIALOG-32 | F24 | `app/src/main/java/com/pocketstudio/app/ui/ModeChoice.kt` | BARRE |
+| DIALOG-19 | F26 | `app/src/main/java/com/pocketstudio/app/library/WizardScreen.kt` | ASSISTANT |
+| DIALOG-25 | F26 | `app/src/main/java/com/pocketstudio/app/guide/GuideViewModel.kt` | GUIDE |
+| SEA-31 | F26 | `app/src/main/java/com/pocketstudio/app/ui/PartHeader.kt` | MORCEAU |
+| DIALOG-94 | F27 | `app/src/main/java/com/pocketstudio/app/tuto/TutoPanel.kt` | TUTO |
+| CMA-43 | F27 | `app/src/main/java/com/pocketstudio/app/synth/SynthScreen.kt` | SYNTH |
+| DIALOG-59 | F28 | `app/src/main/java/com/pocketstudio/app/session/PartSheet.kt` | MORCEAU |
+| DIALOG-61 | F28 | `app/src/main/java/com/pocketstudio/app/tuto/TutoController.kt` | TUTO |
+| SONS-73 | F29 | `app/src/main/java/com/pocketstudio/app/record/RecordChoice.kt` | SYNTH |
+| SEA-63 | F31 | `app/src/main/java/com/pocketstudio/app/ui/RenameProjectBar.kt` | COQUILLE |
+| SEA-67 | F31 | `app/src/main/java/com/pocketstudio/app/mixer/MasterLoudness.kt` | MIXEUR |
+| DIALOG-82 | F32 | `app/src/main/java/com/pocketstudio/app/synth/TrackBar.kt` | SYNTH |
+| DIALOG-124 | F34 | `app/src/main/java/com/pocketstudio/app/library/SongGuide.kt` | BIBLIO |
+| DIALOG-124 | F34 | `project-model/src/main/resources/i18n/ar/` | TEXTES |
+| CMA-71 | F35 | `project-model/src/main/resources/i18n/*/tuto*.json` | TUTO |
+| CMA-52 | F35 | `app/src/main/java/com/pocketstudio/app/tuto/TutoPanel.kt` | TUTO |
+| SONS-54 | F36 | `app/src/main/java/com/pocketstudio/app/session/SessionScreen.kt` | MORCEAU |
+| DIALOG-140 | F38 | `app/src/main/java/com/pocketstudio/app/mixer/WhatPlays.kt` | MIXEUR |
+| SEA-12 | F39 | `app/src/main/java/com/pocketstudio/app/export/ShareSheet.kt` | EXPORT |
+| SEA-68 | F41 | `app/src/main/java/com/pocketstudio/app/export/ShareSheet.kt` | EXPORT |
+| TUTOB-54 | F41 | `project-model/src/main/kotlin/com/pocketstudio/model/tuto/TutoCourse.kt` | TUTO |
+| SEA-13 | F42 | `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt` | COQUILLE |
+| LP-12 | F44 | `app/src/main/java/com/pocketstudio/app/padlive/PadLiveRoute.kt` | COQUILLE |
+| LP-29 | F44 | `app/src/main/java/com/pocketstudio/app/library/SoundShelfBrowser.kt` | BIBLIO |
+| CMA-31 | F47 | `app/src/main/java/com/pocketstudio/app/tuto/TutoPanel.kt` | TUTO |
+| TUTOB-47 | F48 | `project-model/src/main/kotlin/com/pocketstudio/model/tuto/TutoChecks.kt` | TUTO |
+| CMA-29 | F48 | `app/src/main/java/com/pocketstudio/app/export/ShareSheet.kt` | EXPORT |
+| SONS-47 | F49 | `app/src/main/java/com/pocketstudio/app/library/SoundShelfBrowser.kt` | BIBLIO |
+| CMA-23 | F50 | `app/src/main/java/com/pocketstudio/app/guide/GuidePanel.kt` | GUIDE |
+| LP-01 | F50 | `app/src/main/java/com/pocketstudio/app/live/LiveScreen.kt` | LIVE |
+| TUTOA-13 | F54 | `app/src/main/java/com/pocketstudio/app/tuto/TutoPanel.kt` | TUTO |
+| TUTOB-34 | F54 | `project-model/src/main/resources/i18n/ar/plurals.json` | C0 |
+| TUTOB-34 | F54 | `project-model/src/main/resources/i18n/pl/plurals.json` | C0 |
+| SEA-22 | F55 | `app/src/main/java/com/pocketstudio/app/session/SessionScreen.kt` | MORCEAU |
+| SEA-39 | F55 | `app/src/main/java/com/pocketstudio/app/mixer/MixerScreen.kt` | MIXEUR |
+| TUTOB-37 | F55 | `app/src/main/java/com/pocketstudio/app/tuto/TutoController.kt` | TUTO |
+| LP-07 | F58 | `app/src/main/java/com/pocketstudio/app/library/WizardScreen.kt` | ASSISTANT |
+| CMA-97 | F58 | `app/src/main/java/com/pocketstudio/app/help/ScreenHelp.kt` | GUIDE |
+| CMA-96 | F58 | `app/src/main/java/com/pocketstudio/app/help/ScreenHelp.kt` | GUIDE |
+| LP-19 | F62 | `app/src/main/java/com/pocketstudio/app/record/RecordBar.kt` | SYNTH |
+| SONS-68 | F62 | `app/src/main/java/com/pocketstudio/app/rhythm/RhythmScreen.kt` | RYTHME |
+| LP-17 | F63 | `app/src/main/java/com/pocketstudio/app/session/LivePadsCard.kt` | MORCEAU |
+
+## Défauts sans fichier trouvé
+
+Aucun : chaque défaut ouvert a au moins un fichier réel. Fichiers retrouvés à la main (TRI-BASE donnait un chemin vague ou faux) :
+
+- `M/model/PackCatalog.kt` et `M/model/StarterWizard.kt` (TRI-BASE) n'existent pas : les fichiers sont `project-model/src/main/kotlin/com/pocketstudio/model/PackCatalog.kt` et `StarterWizard.kt`.
+- Les dossiers de langue `pt` et `zh` s'appellent `pt-BR` et `zh-CN`.
+- DIALOG-137 : le texte « Pages et packs » est dans `A/help/ScreenHelp.kt`.
+- CMA-96 et CMA-97 : `i18n/pl/` plus l'aide d'écran `A/help/ScreenHelp.kt` (partie hors couloir).
+- LP-77 : `A/ui/AppSpaces.kt` ; la liste help_steps est dans `A/settings/SettingsScreen.kt` (hors couloir).
+- DIALOG-25 : `A/ui/ModeChoice.kt` et `A/guide/GuideViewModel.kt`. DIALOG-61 : `A/ui/TopBar.kt` et `A/tuto/TutoController.kt`. DIALOG-10 : `A/settings/LanguagePicker.kt` et `A/guide/GuidePanel.kt`.
+- LP-62 : seulement `A/midi/MidiScreen.kt` (aucun texte MIDI dans `A/projects/`).
+- GRILLE-PAD (sans identifiant dans les rapports, `docs/lots/L29-TUTO-3.md`) : phrase d'acceptation reformulée par le tri, à faire valider par le chef.
+
+Défauts à vérifier avant de corriger : TUTOB-37 (non reproduit par L30-TUTO-3 : rejouer d'abord), TUTOB-32 (voulu, FAR_TEMPO : confirmer puis fermer), TUTOA-11 et SONS-83 (tentés par L28-TUTO-2 : à constater, pas à refaire).
+
+## Relecture neuve (2026-12-07)
+
+Un sous-agent neuf a vérifié 10 défauts tirés au hasard dans le code (SEA-67, LP-39, SEA-13, TUTOA-21, DIALOG-18, SONS-84, DIALOG-16, SONS-17, DIALOG-124, SONS-83) : 6 justes, 4 faux, corrigés ici :
+- SEA-67 : la ligne du Mix vient de `A/mixer/MasterLoudness.kt` (pas MixerScreen.kt).
+- SEA-13 : la longueur de la nouvelle partie se décide dans `project-model/.../model/Scenes.kt` (insertSongPart, via RhythmViewModel hors couloir).
+- TUTOA-21 : la progression et le chargement du kit sont calculés dans `A/ui/AppRoot.kt` : passé de TUTO à COQUILLE.
+- DIALOG-124 : flèches et virgules fabriquées par `project-model/.../model/i18n/Reading.kt` et `A/library/WizardScreen.kt` : passé de TEXTES à ASSISTANT.
+- DIALOG-16 : ajout de `A/library/SoundLibraryViewModel.kt` (écoute immédiate).
+Taux d'erreur mesuré : 4 sur 10. Chaque lot relit donc d'abord ses phrases contre le code et écrit « bloqué » au chef si le fichier n'est pas le bon, au lieu de sortir de son couloir.

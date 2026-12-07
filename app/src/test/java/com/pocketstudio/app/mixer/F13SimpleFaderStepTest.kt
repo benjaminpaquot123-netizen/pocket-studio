@@ -92,4 +92,26 @@ class F13SimpleFaderStepTest {
         }
         assertEquals("three small slides up, one step each: $up", List(3) { 1 }, up)
     }
+
+    /** Review: a sideways swipe from a cap scrolls the strips; it must not nudge the volume on its way. */
+    @Test
+    fun aSidewaysSwipeFromTheCapLeavesTheVolume() {
+        show()
+        val t = tracks.value[1]
+        val before = volume(t.ch)
+        compose.onNodeWithTag("mix_fader_${t.ch}").performScrollTo().performTouchInput {
+            val pad = 6f * density
+            val cap = Offset(centerX, pad + (1f - before) * (height - 2 * pad))
+            swipe(cap, cap + Offset(-80f * density, 6f * density), durationMillis = 300)
+        }
+        compose.waitForIdle()
+        assertEquals("the sideways swipe moved the volume: $calls", before, volume(t.ch), 0f)
+    }
+
+    /** Review: a slide all the way up reaches the top. */
+    @Test
+    fun aSlideToTheTopReachesIt() {
+        assertEquals(1f, faderStep(0.8f, 1f), 0f)
+        assertEquals(1f, faderStep(0.8f, 1.2f), 0f)
+    }
 }

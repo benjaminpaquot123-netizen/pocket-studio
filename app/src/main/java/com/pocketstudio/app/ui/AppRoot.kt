@@ -2077,12 +2077,27 @@ fun AppRoot() {
     // card went away without a word. The lesson still goes on with the built-in sounds, and the card stays to say so,
     // its button trying again (« Mettre les sons du kit … sur les pads ») and « Plus tard » putting it away.
     var tutoKitFailed by remember(tutoKitStyle) { mutableStateOf(false) }
+    // Lot F02, TUTOA-21 (tour 3, seat lotB/d: « chargement 0 % puis la carte disparaît, le kit reste Studio »): the bar
+    // was the mean of the packs still missing, so it went back each time one landed, and the card went away once the last
+    // one was on the phone, while its sounds still went on the pads. The packs asked for are kept: the bar runs over all of
+    // them (one on the phone counts whole), and stays at 100 % until the kit is on the pads (or its failure said).
+    var tutoKitPacks by remember(tutoKitStyle) { mutableStateOf<List<String>>(emptyList()) }
+    var tutoKitBusy by remember(tutoKitStyle) { mutableStateOf(false) }
     val tutoKitLoad: (com.pocketstudio.model.tuto.TutoTarget) -> Unit = { target ->
         val sounds = tutoKitNamed(target, com.pocketstudio.model.tuto.TutoKit.sounds(target, tutoPacks.installed))
+        tutoKitBusy = true
         rhythmVm.loadTutoKit(sounds) { ok ->
             tuto.setKit(if (ok) com.pocketstudio.model.tuto.TutoProgress.KIT_PACK else com.pocketstudio.model.tuto.TutoProgress.KIT_BUILT_IN)
             tutoKitFailed = !ok
+            tutoKitBusy = false
+            tutoKitPacks = emptyList()
         }
+    }
+    val tutoKitHeld = tutoKitPacks.isNotEmpty() && !tutoKitFailed && (tutoKitBusy ||
+        tutoKitOffer == com.pocketstudio.model.tuto.TutoKit.Offer.Apply || tutoKitPacks.any { it in tutoPacks.downloading })
+    val tutoKitBar: Float? = if (!tutoKitHeld) null else {
+        val onPhone = tutoPacks.installed.map { it.id }.toSet()
+        tutoKitPacks.sumOf { id -> (if (id in onPhone) 1f else tutoPacks.downloading[id] ?: 0f).toDouble() }.toFloat() / tutoKitPacks.size
     }
     LaunchedEffect(tutoKitOffer) {
         val style = tutoKitStyle ?: return@LaunchedEffect
@@ -2095,7 +2110,7 @@ fun AppRoot() {
     }
     // Tour 9 (T15): the kit's card came back on every step, over the words' definitions. It shows on the step it first
     // came on; going on to another step without an answer is « Plus tard » (the built-in sounds, the card gone for good).
-    val tutoKitCardUp = tutoKitFailed || tutoKitOffer == com.pocketstudio.model.tuto.TutoKit.Offer.Ask ||
+    val tutoKitCardUp = tutoKitFailed || tutoKitHeld || tutoKitOffer == com.pocketstudio.model.tuto.TutoKit.Offer.Ask ||
         (tutoKitOffer as? com.pocketstudio.model.tuto.TutoKit.Offer.Download)?.missing?.isNotEmpty() == true
     var tutoKitFirstStep by rememberSaveable(tutoKitStyle) { mutableStateOf<String?>(null) }
     val tutoKitStepNow = tutoKitUi?.current?.id
@@ -2755,24 +2770,26 @@ fun AppRoot() {
                     // catalogue while the user read and took the panel's place; the touch meant for « Lire la suite » or
                     // « Écouter l'exemple » seconds later landed on it. It is now a block at the end of the step's words,
                     // inside the panel: the panel, its words and its buttons never move or go away for it.
-                    val kitCard = kitTarget != null && (kitMissing.isNotEmpty() || tutoKitOffer == com.pocketstudio.model.tuto.TutoKit.Offer.Ask || tutoKitFailed)
+                    val kitCard = kitTarget != null && (kitMissing.isNotEmpty() || tutoKitOffer == com.pocketstudio.model.tuto.TutoKit.Offer.Ask || tutoKitFailed || tutoKitHeld)
                     val kitBlock: (@Composable () -> Unit)? = if (!kitCard) null else { {
                         val loading = kitLoading
+                        val bar = tutoKitBar ?: if (loading.isEmpty()) null else loading.sum() / kitMissing.size
                         com.pocketstudio.app.tuto.TutoKitCard(
                             style = com.pocketstudio.app.tuto.tutoText(kitTarget.style.name),
                             size = tr("%d Mo", ((kitMissing.sumOf { it.sizeBytes } + 500_000) / 1_000_000).coerceAtLeast(1)),
-                            progress = if (loading.isEmpty()) null else loading.sum() / kitMissing.size,
-                            error = if (tutoKitFailed) tr("Le kit n'a pas pu se charger : le tuto garde les sons intégrés.") else tutoPacks.message?.takeIf { loading.isEmpty() },
+                            progress = bar,
+                            error = if (tutoKitFailed) tr("Le kit n'a pas pu se charger : le tuto garde les sons intégrés.") else tutoPacks.message?.takeIf { bar == null },
                             download = {
                                 if (tutoKitFailed) {
                                     tutoKitLoad(kitTarget)
                                 } else {
                                     tutoKitAsked = true
+                                    tutoKitPacks = kitMissing.map { it.id }
                                     kitMissing.forEach { libraryVm.downloadPack(it.id) }
                                 }
                             },
-                            later = { if (tutoKitFailed) tutoKitFailed = false else tuto.setKit(com.pocketstudio.model.tuto.TutoProgress.KIT_BUILT_IN) },
-                            onPhone = kitMissing.isEmpty(),
+                            later = { tutoKitPacks = emptyList(); if (tutoKitFailed) tutoKitFailed = false else tuto.setKit(com.pocketstudio.model.tuto.TutoProgress.KIT_BUILT_IN) },
+                            onPhone = kitMissing.isEmpty() && !tutoKitHeld,
                         )
                     } }
                     com.pocketstudio.app.tuto.TutoPanel(

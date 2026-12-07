@@ -986,13 +986,16 @@ private fun Grid(
             left = hScroll.value.toFloat(), right = hScroll.value.toFloat() + view.width, top = seen.start, bottom = seen.endInclusive,
             stepPx = stepPx, rowPx = rowPx, high = high,
         )
+        // Lot P01-C: framed on the notes a touch aims at (a chord's bottom notes, « Accords » on), not every dotted note:
+        // the chords' top notes may stay above the rows (tour 9, T16: no arrow on the line for them).
+        val aimed = aimedNotes(left, chordMode)
         // Lot P01, SONS-58: the rows in sight shrank meanwhile (the panel grew, 200 %): the rows fold again so that the notes fit.
-        val again = com.pocketstudio.model.tuto.TutoRollHint.refold(left, shown, barSteps, with(density) { MIN_ROW.dp.toPx() })
+        val again = com.pocketstudio.model.tuto.TutoRollHint.refold(aimed, shown, barSteps, with(density) { MIN_ROW.dp.toPx() })
         if (again != null) {
             zoomBy(1f, (again - 0.45f) / rowPx)
             return@LaunchedEffect
         }
-        val to = com.pocketstudio.model.tuto.TutoRollHint.framed(left, shown, barSteps).roundToInt().coerceAtLeast(0)
+        val to = com.pocketstudio.model.tuto.TutoRollHint.framed(aimed, shown, barSteps).roundToInt().coerceAtLeast(0)
         // The roll's new height is laid out a frame or two after its rows: the scroll can reach the frame then.
         repeat(3) { if (vScroll.maxValue < to) androidx.compose.runtime.withFrameNanos { } }
         lit = gone.lit
@@ -1015,7 +1018,7 @@ private fun Grid(
             left = hScroll.value.toFloat(), right = hScroll.value.toFloat() + view.width, top = vScroll.value + seen.start, bottom = vScroll.value + seen.endInclusive,
             stepPx = stepPx, rowPx = rowPx, high = high,
         )
-        if (!com.pocketstudio.model.tuto.TutoRollHint.framedNow(left, now, barSteps)) folding = Fold(null)
+        if (!com.pocketstudio.model.tuto.TutoRollHint.framedNow(aimedNotes(left, chordMode), now, barSteps)) folding = Fold(null)
     }
     // The gesture lives across zooms: it reads the latest sizes and zoom (each step multiplies the size it has now).
     val latestZoom = rememberUpdatedState(zoomBy)

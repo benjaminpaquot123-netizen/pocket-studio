@@ -687,7 +687,7 @@ private fun KeyChooser(harmony: Harmony, english: Boolean, onHarmony: (Harmony) 
     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Scale.entries.filter { it != Scale.Off }.forEach { sc ->
             FilterChip(selected = harmony.scale == sc, onClick = { onHarmony(harmony.copy(scale = sc)) },
-                label = { Text(tr(sc.label)) }, colors = colors, modifier = Modifier.testTag("key_scale_${sc.name}"))
+                label = { Text(scaleName(sc)) }, colors = colors, modifier = Modifier.testTag("key_scale_${sc.name}"))
         }
     }
 }

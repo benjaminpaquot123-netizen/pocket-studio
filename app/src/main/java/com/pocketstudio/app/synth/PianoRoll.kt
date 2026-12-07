@@ -1644,7 +1644,7 @@ fun HarmonyPanel(harmony: Harmony, clip: NoteClip, actions: PianoRollActions, to
     ChipRow(tr("Gamme")) {
         Scale.entries.forEach { sc ->
             FilterChip(selected = harmony.scale == sc, onClick = { actions.setHarmony(harmony.copy(scale = sc)) },
-                label = { Text(tr(sc.label)) }, colors = chipColors, modifier = Modifier.testTag("scale_${sc.name}"))
+                label = { Text(scaleName(sc)) }, colors = chipColors, modifier = Modifier.testTag("scale_${sc.name}"))
         }
     }
     if (harmony.scale != Scale.Off) {
@@ -1901,3 +1901,6 @@ internal fun bassSingleNotes(bassTrack: Boolean, trackName: String?, singleFor: 
 
 /** Lot P01, SONS-58: a fold of the rows under way, framed once laid out; [lit] the note the touch went to, if any. */
 private class Fold(val lit: Note?)
+
+/** A scale's name in the user's language (Scale's labels are checked by ModelTextsTest). */
+internal fun scaleName(sc: Scale): String = tr(sc.label)

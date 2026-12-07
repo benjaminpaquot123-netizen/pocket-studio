@@ -290,3 +290,6 @@
 - 2026-12-07 · F12 fini (96d3cde8e, coût à relever) : CMA-102, LP-16, LP-22, CMA-103 tentés. Attend un paquet.
 - 2026-12-07 10:53 UTC · Ouvert F11 (session_014RxrDNnLDkMhXQNf9cPdXK, eq/l33-f11, base ccr) : assistant, 4 défauts (DIALOG-123, DIALOG-125, DIALOG-114, DIALOG-120 ; restent DIALOG-113, DIALOG-118).
 - Paquets suivants (après l33c vert) : l33d = eq/l33-f09 + eq/l33-f10 + eq/l33-f12 ; l33e = eq/l33-f08 + eq/l33-p01c (contient P01, F17) ; puis F06 (sur p01c), F07, F11.
+- 2026-12-07 · F06 fini (491d8aa6e, 8,84 $) : SONS-49, CMA-47, DIALOG-65 tuto tentés ; TUTOA-16 déjà bon ; tuto-sweep 37 cours : 0 chapitre bloqué, 0 grave neuf (3 graves velocite-non-verifiee déjà connus). Contient p01c ; ira avec l33e.
+- 2026-12-07 11:04 UTC · Ouvert F16 (session_014RxrDP2RoJ5tjZ55ksSehH, eq/l33-f16, base ccr) : Acid et MIDI, 4 défauts (SONS-21, LP-62, CMA-27, LP-63 ; restent SONS-01, LP-64).
+- Correction du plan : l33e = eq/l33-f08 + eq/l33-f06 (contient p01c, F17, P01).

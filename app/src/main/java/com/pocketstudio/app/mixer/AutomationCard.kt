@@ -9,7 +9,10 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.awaitTouchSlopOrCancellation
+import androidx.compose.foundation.gestures.drag
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -82,6 +85,8 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.input.pointer.PointerInputChange
+import androidx.compose.ui.input.pointer.PointerInputScope
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
@@ -853,6 +858,26 @@ private fun LaneTools(
 }
 
 /**
+ * detectDragGestures, except that a slide which [yieldsAt] (its landing point, its move at the touch slop) is left
+ * unconsumed: the scrolling page around takes it, and this gesture ends without a drag.
+ */
+private suspend fun PointerInputScope.scaleAwareDrag(
+    yieldsAt: (Offset, Offset) -> Boolean,
+    onDragStart: (Offset) -> Unit, onDragEnd: () -> Unit, onDragCancel: () -> Unit,
+    onDrag: (PointerInputChange) -> Unit,
+) = awaitEachGesture {
+    val down = awaitFirstDown(requireUnconsumed = false)
+    var yielded = false
+    val first = awaitTouchSlopOrCancellation(down.id) { change, over ->
+        if (yielded || yieldsAt(down.position, over)) yielded = true else change.consume()
+    } ?: return@awaitEachGesture
+    onDragStart(down.position)
+    onDrag(first)
+    val done = drag(first.id) { onDrag(it); it.consume() }
+    if (done) onDragEnd() else onDragCancel()
+}
+
+/**
  * A curve to draw on: [count] points ([visible] of them shown from [first]), a bar each for a
  * loop's steps or a line through a song's points, big handles, the playhead read only when drawn.
  * [tool]: drawing; a line (two touches or a slide draw a straight ramp); a zone (two touches or a
@@ -911,7 +936,10 @@ private fun CurveEditor(
             }
             .pointerInput(tool) {
                 var last: Pair<Int, Float>? = null
-                detectDragGestures(
+                // F13 CMA-49 (« 18,0 kHz », a slide up redrew the curve): a slide that starts on the value scale and
+                // goes up or down more than across is the page's (it scrolls); one that goes into the curve draws.
+                scaleAwareDrag(
+                    yieldsAt = { down, over -> down.x < leadPx && kotlin.math.abs(over.y) > kotlin.math.abs(over.x) },
                     onDragStart = { o ->
                         val u = unitAt(o.x, size.width.toFloat()) to valueAt(o.y, CURVE_HEIGHT.toPx())
                         if (twoTouch) { anchor = u; dragTo = u } else { point(u.first, u.second); last = u }
@@ -924,9 +952,9 @@ private fun CurveEditor(
                         last = null
                     },
                     onDragCancel = { anchor = null; dragTo = null; last = null },
-                ) { change, _ ->
+                ) { change ->
                     val u = unitAt(change.position.x, size.width.toFloat()) to valueAt(change.position.y, CURVE_HEIGHT.toPx())
-                    if (twoTouch) { dragTo = u; return@detectDragGestures }
+                    if (twoTouch) { dragTo = u; return@scaleAwareDrag }
                     // A fast finger skips points: the ones in between follow the line it drew.
                     val l = last
                     if (l != null && kotlin.math.abs(u.first - l.first) > 1) {

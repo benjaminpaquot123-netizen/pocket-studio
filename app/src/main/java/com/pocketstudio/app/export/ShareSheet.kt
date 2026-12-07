@@ -278,7 +278,7 @@ fun shareRenamesProject(projectName: String, typed: String): Boolean {
  * F09, DIALOG-65 (seats t9-02, t9-26, t9-40): whether « Partager » renames the project. [choice]: the switch « Renommer
  * aussi le projet » once touched (null while untouched); [typed]: a name was typed in the field.
  */
-fun shareRenameOn(choice: Boolean?, typed: Boolean): Boolean = choice ?: true
+fun shareRenameOn(choice: Boolean?, typed: Boolean): Boolean = choice ?: typed
 
 /** "2:38" from seconds. */
 fun shareClock(seconds: Int): String = "%d:%02d".format(seconds / 60, seconds % 60)
@@ -1025,8 +1025,10 @@ fun ShareSheetRoute(
     // Audit final: only a name typed here is kept (per project); otherwise the field follows the
     // project's own name (another project opened, a rename elsewhere), never a stale one.
     var edited by rememberSaveable(rhythmVm.projectId) { mutableStateOf<String?>(null) }
-    // Tour 9, F122: « Renommer aussi le projet », on by default (as before), per project.
-    var renameOn by rememberSaveable(rhythmVm.projectId) { mutableStateOf(true) }
+    // Tour 9, F122: « Renommer aussi le projet », per project. F09, DIALOG-65: untouched, it follows the field: on
+    // once a name is typed, off while the field shows the suggestion (the project keeps « Mon projet 1 »).
+    var renameChoice by rememberSaveable(rhythmVm.projectId) { mutableStateOf<Boolean?>(null) }
+    val renameOn = shareRenameOn(renameChoice, typed = edited != null)
     val name = edited ?: initialShareName(project.name)
     // T5-8MES: the length Mix shows and sends (the default loop until one is picked), not a second count of its own.
     val loopBars = export.bars
@@ -1051,7 +1053,7 @@ fun ShareSheetRoute(
     val actions = (
         ShareSheetActions(
             setName = { edited = it.take(ProjectCatalog.MAX_NAME) },
-            renameProject = { renameOn = it },
+            renameProject = { renameChoice = it },
             setFormat = prefs::choose,
             share = {
                 if (export.running) {

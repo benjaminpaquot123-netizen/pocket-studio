@@ -269,3 +269,5 @@
 - F13 MIXEUR 1 ouvert : session_014RxrDP33G9NCTHs74gXkaD (eq/l33-f13). Équipes : L31-CI-B, F01, F13.
 - 2026-12-07 09:06 UTC : F01 fini ef7c4249 (12,70 $) : TUTOB-22, SEA-72, TUTOB-31, GRILLE-PAD, SEA-83 rouge→vert ; LP-28 preuve seule. eq/l33-f01 attend le prochain paquet.
 - F02 COQUILLE 2 ouvert, empilé sur eq/l33-f01 : session_014RxrDLY4Bj4t8YatM862vP (eq/l33-f02). Équipes : L31-CI-B, F13, F02.
+- 2026-12-07 09:13 UTC : L31-CI-B fini dad11df6 (2,50 $ ; L31-CI entier 8,78 $). Paquet l33a monté : eq/paquet-l33a 9de3a51b = ccr + eq/l31-ci + eq/l32-p01 + eq/l33-f14 (0 lien, shards selftest/policy OK, 0 orphelin, project-model vert). CI lancée.
+- F17 SYNTH 1 ouvert, posé sur eq/paquet-l33a : session_014RxrDKWjY1wqbRC7RyVHqk (eq/l33-f17). Équipes : F13, F02, F17.

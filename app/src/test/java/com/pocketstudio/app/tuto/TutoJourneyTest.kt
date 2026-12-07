@@ -236,7 +236,8 @@ class TutoJourneyTest(private val style: String, private val level: TutoLevel, p
                 assertFalse("${s.id}: panel open during the demo", has("tuto_text"))
                 await("${s.id}: demo over", 60_000) { !has("tuto_demo_caption") }
                 demoOverAt = android.os.SystemClock.uptimeMillis()
-                idle(400)
+                // L31-CI-B: a real finger waits past the grace (TUTOB-53) before « Suivant »; 400 ms was inside it.
+                idle(TutoController.DEMO_END_GRACE_MS + 200)
                 unfold()
                 assertEquals("${s.id}: Montre-moi left something", content(start), content(p()))
                 assertEquals("${s.id}: Montre-moi in Annuler", depth, h.vm.session.undoDepth)

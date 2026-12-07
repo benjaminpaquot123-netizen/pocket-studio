@@ -7,6 +7,7 @@ import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.ui.fadingHorizontalScroll
 import com.pocketstudio.app.help.Glossary
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -138,9 +139,14 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
             val scope = androidx.compose.runtime.rememberCoroutineScope()
             // Audit ultra round 1, n° 12: a pack's « Voir ses sons » puts its name in the search.
             var searchAsked by rememberSaveable { mutableStateOf<String?>(null) }
-            Column(Modifier.weight(1f).verticalScroll(scroll).padding(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                // Errors and notices at the top, where they are seen (the pack list can be far below).
-                ui.packs.message?.let { Text(it, color = Neon.Amber, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("library_message")) }
+            // DIALOG-16 (lot F10): a notice (a sound not ready, a pack's error) floats over the bottom of the list, always
+            // seen, and never pushes the families and the sounds down while a finger is on them.
+            val notice = ui.packs.message
+            androidx.compose.foundation.layout.Box(Modifier.weight(1f)) {
+            Column(
+                Modifier.fillMaxSize().verticalScroll(scroll).padding(start = 12.dp, end = 12.dp, top = 12.dp, bottom = if (notice != null) 72.dp else 12.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
                 ui.packs.readyNote?.let { ReadyLine(it, Modifier.testTag("library_ready")) }
                 // New packs or richer versions published: one touch brings them all.
                 AllPacksNews(ui, actions)
@@ -212,6 +218,16 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
                     searchAsked = name
                     scope.launch { scroll.animateScrollTo(0) }
                 })
+            }
+            notice?.let {
+                Text(
+                    it, color = Neon.Amber, style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(12.dp)
+                        .background(Neon.Background.copy(alpha = 0.96f), androidx.compose.foundation.shape.RoundedCornerShape(12.dp))
+                        .border(1.dp, Neon.Amber.copy(alpha = 0.6f), androidx.compose.foundation.shape.RoundedCornerShape(12.dp))
+                        .padding(horizontal = 12.dp, vertical = 10.dp).testTag("library_message"),
+                )
+            }
             }
         }
     }

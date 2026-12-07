@@ -251,7 +251,8 @@ internal fun tutoKitNamed(
     sounds: Map<Int, Pair<String, com.pocketstudio.model.PackSound>>,
     packNames: Map<String, String>,
 ): Map<Int, Triple<String, String, com.pocketstudio.model.PackSound>> =
-    sounds.mapValues { (_, v) -> Triple(v.first, packNames[v.first] ?: v.first, v.second) }
+    // The pads carry the style's name, the one the card offers (« Mettre les sons du kit Techno »), not each pack's.
+    sounds.mapValues { (_, v) -> Triple(v.first, target.style.name, v.second) }
 
 internal fun synthBackOn(showTimeline: Boolean, guideOpen: Boolean, guideSpot: List<String>?, helpLabels: Boolean): Boolean =
     !showTimeline && !guideOpen && guideSpot == null && !helpLabels
@@ -2056,7 +2057,7 @@ fun AppRoot() {
     var tutoKitFailed by remember(tutoKitStyle) { mutableStateOf(false) }
     val tutoKitLoad: (com.pocketstudio.model.tuto.TutoTarget) -> Unit = { target ->
         val names = tutoPacks.installed.associate { it.id to it.name }
-        val sounds = com.pocketstudio.model.tuto.TutoKit.sounds(target, tutoPacks.installed).mapValues { (_, v) -> Triple(v.first, names[v.first] ?: v.first, v.second) }
+        val sounds = tutoKitNamed(target, com.pocketstudio.model.tuto.TutoKit.sounds(target, tutoPacks.installed), names)
         rhythmVm.loadTutoKit(sounds) { ok ->
             tuto.setKit(if (ok) com.pocketstudio.model.tuto.TutoProgress.KIT_PACK else com.pocketstudio.model.tuto.TutoProgress.KIT_BUILT_IN)
             tutoKitFailed = !ok

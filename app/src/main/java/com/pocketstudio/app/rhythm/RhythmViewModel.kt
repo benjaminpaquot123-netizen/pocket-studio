@@ -7611,7 +7611,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                         runCatching { tutoKitDecodeForTest?.invoke(file) ?: com.pocketstudio.app.audio.AudioDecoder.decode(app, Uri.fromFile(file)) }
                             .onFailure { AppLog.add("Tuto : son du kit illisible, ${sound.file} (${it.message})") }.getOrNull()
                     } ?: continue
-                    val prepared = runCatching { withContext(Dispatchers.IO) { padSamples.add(pcm.withoutTail(), kept ?: com.pocketstudio.model.DefaultNames.kitPad(name, lane)) } }
+                    val prepared = runCatching { withContext(Dispatchers.IO) { padSamples.add(pcm.withoutTail(), kept ?: tutoPadName(name, lane)) } }
                         .onFailure { AppLog.add("Tuto : son du kit non préparé, ${sound.file} (${it.message})") }.getOrNull() ?: continue
                     padSamples.register(prepared.second)
                     pads += lane to prepared.first.copy(choke = if (lane == 5 || lane == 6) 1 else 0)
@@ -12385,6 +12385,12 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
  * LOT-COMPO-SORTIE-2: the loudness an M4A says, [lufs] of the mix measured before encoding, moved by the
  * [gain] the M4A guard encoded it at (1: unchanged; lower: the file is that much quieter).
  */
+/**
+ * F01 (TUTOB-31): the name of the tutorial kit's pad [lane], after its kit [kit] (the style's name) whole: the Kit
+ * button shows that name, the same as the tutorial's card (« Techno industrielle » was cut to 18 letters).
+ */
+internal fun tutoPadName(kit: String, lane: Int): String = kit + " · " + com.pocketstudio.model.DefaultNames.KIT_PADS[lane]
+
 internal fun m4aShownLufs(lufs: Double?, gain: Float): Double? =
     if (lufs == null || gain >= 1f || gain <= 0f) lufs else lufs + 20.0 * kotlin.math.log10(gain.toDouble())
 

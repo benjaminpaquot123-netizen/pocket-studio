@@ -93,3 +93,8 @@ La fiche « du relecteur » de `docs/AIDE-FUSIONS-TESTS.md`, avec ces lignes en 
 ## 8. Avant d'annoncer « prêt pour le portail » (tout correcteur, 13 novembre)
 
 > Lance toi-même `bash scripts/bench/pre-vol.sh <tour> <zone>` depuis une copie à jour de la tête poussée et n'annonce que s'il dit PRÊT. Vérifie : une paire « rouge: Classe#méthode … » / « vert: Classe#méthode … » PAR TEST ; juge (`scripts/bench/verifie-chantier.py`) au plus égal à la tête ; pour chaque bloquant ou grave nommé dans ton rapport, sa ligne `corrige: <id> | gravité: … | rejeu: <id>` ou `ne corrige pas: <id> : <raison>` ; toute preuve `rouges-constates/<sha>/` contresignée dans la relecture par « rouge constaté : <sha> : rejoué sur <parent> : <ce qui a été vu> » ; la relecture est ton DERNIER commit ; aucun fichier hors de ta liste (`docs/REVIEW.md` est au chef : tes moyens vont dans ton rapport de zone). Tu ne dis jamais « corrigé » : « tenté » ou « preuve rejouée » ; c'est le siège de contrôle qui constate, avant le portail.
+
+## Pré-vol « textes » (obligatoire, 2026-12-07, AUDIT-REPRISE § 5.2)
+Avant le « fini », tout lot qui touche un texte ou une traduction lance, en une commande :
+`./gradlew :project-model:test --tests '*I18nCatalogTest' :app:testDebugUnitTest --tests 'com.pocketstudio.app.CountWordsTest' --tests '*TutoReadabilityBudgetTest' --tests '*TutoLot4Test' --tests '*Coquille2SeatTest'`.
+Phrase reformulée : chercher l'ancienne dans toutes les zones (`grep -rn` sous `project-model/src/main/resources/i18n/`) et recopier les traductions déjà là ; `plurals.json` et les cliquets : couloir 0 seulement, sinon « bloqué : ».

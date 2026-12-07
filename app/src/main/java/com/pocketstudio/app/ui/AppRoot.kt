@@ -243,6 +243,12 @@ internal fun NoticeDialog(
  * a lit spot, the « ? » labels) closes first; only then does Back leave the notes.
  */
 /**
+ * F01 (GRILLE-PAD): the pad the drum grid turns to at a tutorial step's start, from the step's place ([place], where
+ * « Je le fais » goes) and the pad its check names ([stepPad]).
+ */
+internal fun tutoGridPad(place: com.pocketstudio.app.tuto.TutoGo?, stepPad: Int?): Int? = stepPad
+
+/**
  * F01 (TUTOB-31): the names the tutorial's kit puts on its pads, from [sounds] (pad -> pack id, sound) and the
  * installed packs' [packNames]: (pack id, name, sound) per pad.
  */

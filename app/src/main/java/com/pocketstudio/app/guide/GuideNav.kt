@@ -132,6 +132,15 @@ object GuideNav {
         }
     }
 
+    /**
+     * F01 (TUTOB-22): where a tutorial step's « Montre-moi » / « Où ? » goes. Same as [go], but the
+     * 303 always opens its own screen (the line is written there), never only its sounds' sheet.
+     */
+    fun tutoGo(open: GuideOpen, p: Project, simple: Boolean): GuideGo = go(open, p, simple)
+
+    /** F01 (SEA-72): the song has no 303 line yet (« Générer une ligne Acid 303 » writes one). */
+    fun needsAcidLine(p: Project): Boolean = !com.pocketstudio.model.guide.GuideStart.bassline(p)
+
     /** Notes below this pitch (C3) make a track a bass line. */
     private const val BASS_BELOW = 48
 

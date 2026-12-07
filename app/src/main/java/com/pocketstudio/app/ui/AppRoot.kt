@@ -242,6 +242,17 @@ internal fun NoticeDialog(
  * Tour 11, F131-cov: whether the Sons tab's « Notes » view takes Back. Whatever lies over it (the timeline, the Guide,
  * a lit spot, the « ? » labels) closes first; only then does Back leave the notes.
  */
+/**
+ * F01 (TUTOB-31): the names the tutorial's kit puts on its pads, from [sounds] (pad -> pack id, sound) and the
+ * installed packs' [packNames]: (pack id, name, sound) per pad.
+ */
+internal fun tutoKitNamed(
+    target: com.pocketstudio.model.tuto.TutoTarget,
+    sounds: Map<Int, Pair<String, com.pocketstudio.model.PackSound>>,
+    packNames: Map<String, String>,
+): Map<Int, Triple<String, String, com.pocketstudio.model.PackSound>> =
+    sounds.mapValues { (_, v) -> Triple(v.first, packNames[v.first] ?: v.first, v.second) }
+
 internal fun synthBackOn(showTimeline: Boolean, guideOpen: Boolean, guideSpot: List<String>?, helpLabels: Boolean): Boolean =
     !showTimeline && !guideOpen && guideSpot == null && !helpLabels
 

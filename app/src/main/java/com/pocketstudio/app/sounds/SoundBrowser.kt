@@ -233,9 +233,9 @@ private const val SAVED = MINE
 private fun presetOption(ref: SoundRef, s: NamedSound<*>, ui: SoundBrowserUi): SoundOption {
     // DIALOG-81 (lot F10): the Mode simple says what a sound is like, never how it is made (« FM 6 op. · banque 2 »).
     val simple = com.pocketstudio.model.i18n.I18n.everyday
-    val name = if (simple) plainName(s.name) else s.name
+    val name = if (simple) plainName(s) else s.name
     val words = (if (simple) plainWords(s) else null) ?: ui.describe(s)
-    return SoundOption(ref, words?.takeIf { it.isNotBlank() && !com.pocketstudio.ui.repeatsName(tr(name), it) }?.let { "$name · $it" } ?: name, SoundLooks.waveOf(s.sound))
+    return SoundOption(ref, words?.takeIf { it.isNotBlank() && !com.pocketstudio.ui.repeatsName(tr(s.name), it) }?.let { "$name · $it" } ?: name, SoundLooks.waveOf(s.sound))
 }
 
 /** The Mode simple's words under a Plaits sound: its everyday hint, the FM engines' as « Sons numériques des années 80 ». */
@@ -251,8 +251,9 @@ private const val DIGITAL_80S_HINT = 13
 private val FM_WORD = Regex("(?i)(^|[\\s\\-])FM(?=$|[\\s\\-])-?")
 
 /** A sound's name as the Mode simple shows it, in the language: « Piano FM » is « Piano » (its words say the rest). */
-internal fun plainName(name: String): String {
-    val shown = tr(name)
+internal fun plainName(s: NamedSound<*>): String {
+    val name = s.name
+    val shown = tr(s.name)
     if (!FM_WORD.containsMatchIn(shown)) return name
     val plain = shown.replace(FM_WORD, " ").replace(Regex("\\s+"), " ").trim()
     return if (plain.isEmpty()) name else plain.replaceFirstChar { it.uppercase() }

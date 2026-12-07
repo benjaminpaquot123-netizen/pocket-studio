@@ -293,7 +293,9 @@ internal fun shelfSearch(shelves: List<SoundShelf>, query: String): List<SoundOp
 private fun describedAs(query: String, name: String): Boolean {
     val entry = com.pocketstudio.model.MultiInstruments.KNOWN.firstOrNull { it.name == name } ?: return false
     val words = com.pocketstudio.model.PackSearch.fold(query).split(' ').filter { it.isNotBlank() }
-    val text = listOf(entry.description, tr(entry.description)).joinToString(" ") { com.pocketstudio.model.PackSearch.fold(it) }
+    // The entry's description (MultiInstruments.KNOWN, checked by ModelTextsTest), searched as it reads in every language.
+    val title = entry.description
+    val text = listOf(title, tr(title)).joinToString(" ") { com.pocketstudio.model.PackSearch.fold(it) }
     return words.isNotEmpty() && words.all { it in text }
 }
 

@@ -246,6 +246,10 @@ internal fun NoticeDialog(
  * F01 (GRILLE-PAD): the pad the drum grid turns to at a tutorial step's start, from the step's place ([place], where
  * « Je le fais » goes) and the pad its check names ([stepPad]).
  */
+/** F01, SEA-83: the studio's fields; Retour while one has the focus (the keyboard up) only lets it go. */
+@Composable
+internal fun typingBack(): Modifier = Modifier
+
 internal fun tutoGridPad(place: com.pocketstudio.app.tuto.TutoGo?, stepPad: Int?): Int? =
     // The place's pad is the dotted cells' (or the roll's own role: a clap roll on the clap, not the snare).
     place?.pad ?: stepPad

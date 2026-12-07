@@ -279,3 +279,6 @@
 - 2026-12-07 09:54 UTC · Ouvert P01-C (session_014RxrDP11icMv7xUJFkj3pr, eq/l33-p01c, base eq/l33-f17) : régression SONS-58 + SONS-64 tuto. Fichiers : PianoRoll.kt, TutoChecks.kt, TutoRollHint.kt.
 - 2026-12-07 · F09 fini (3d3d28dd, 7,56 $) : SEA-61, SEA-65, CMA-91, CMA-65 + DIALOG-65 (nom) tentés ; restes : DIALOG-65 tuto (TutoPanel.kt:1450 → F06), SEA-54 (RhythmViewModel startExport + moteur → lot « coeur »).
 - 2026-12-07 09:57 UTC · Ouvert F10 (session_014RxrDNxG2hMthSKLYoBgMJ, eq/l33-f10, base ccr) : bibliothèque, 6 défauts.
+- 2026-12-07 · F02 fini (4b701b53c, 15,37 $) : TUTOA-21, TUTOA-47, TUTOA-61, TUTOB-57 tentés ; DIALOG-07, TUTOA-24 déjà bons (tests de preuve).
+- 2026-12-07 10:00 UTC · Ouvert F12 (session_014RxrDJMhnYTKoydL6q5a58, eq/l33-f12, base ccr) : Live, 4 défauts.
+- Paquet suivant (après l33b vert) : l33c = eq/l33-f02 (contient F01) + eq/l33-f13 ; puis F09, F17+P01-C (contient P01).

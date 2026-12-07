@@ -880,10 +880,13 @@ private fun Grid(
     var view by remember { mutableStateOf(androidx.compose.ui.unit.IntSize.Zero) }
     var lit by remember { mutableStateOf<Note?>(null) }
     val focus = com.pocketstudio.app.tuto.TutoHints.focus
-    // Tour 8, T0a: the note the touch went to while the rows fold (null: no fold under way).
-    var folding by remember { mutableStateOf<Note?>(null) }
+    // Tour 8, T0a: the rows folding (null: no fold under way), with the note the touch went to (lit once framed).
+    // Lot P01, SONS-58: a fold with no note aside (the dotted chord out of the rows in sight) is still framed after.
+    var folding by remember { mutableStateOf<Fold?>(null) }
     // Tour 9, T4: the step the rows' fold was checked for (once when a step begins, as a touch on the line checks it).
     var foldedFor by rememberSaveable { mutableStateOf<String?>(null) }
+    // Lot P01, SONS-58: the step the folded rows were framed for (framed again when the rows in sight shrink).
+    var framedFor by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(focus, view, steady != null, left.isEmpty(), step, placed) {
         if (view.width <= 0 || view.height <= 0) return@LaunchedEffect
         // Tour 6 repairs: « Je le fais » asks for the note while the roll is still under the tutorial's panel (no row in
@@ -917,7 +920,7 @@ private fun Grid(
             // rows fold so that they all fit, then the notes are framed (below), instead of going from one to the other.
             val fold = com.pocketstudio.model.tuto.TutoRollHint.folded(left, shown, barSteps, with(density) { MIN_ROW.dp.toPx() })
             if (fold != null) {
-                folding = com.pocketstudio.model.tuto.TutoRollHint.aside(aimed, shown, barSteps)
+                folding = Fold(com.pocketstudio.model.tuto.TutoRollHint.aside(aimed, shown, barSteps))
                 // A whole number of pixels a row ([rowHeight] rounds): a little under, never over the row that fits.
                 zoomBy(1f, (fold - 0.45f) / rowPx)
                 return@LaunchedEffect
@@ -942,17 +945,36 @@ private fun Grid(
             left = hScroll.value.toFloat(), right = hScroll.value.toFloat() + view.width, top = seen.start, bottom = seen.endInclusive,
             stepPx = stepPx, rowPx = rowPx, high = high,
         )
+        // Lot P01, SONS-58: the rows in sight shrank meanwhile (the panel grew, 200 %): the rows fold again so that the notes fit.
+        val again = com.pocketstudio.model.tuto.TutoRollHint.refold(left, shown, barSteps, with(density) { MIN_ROW.dp.toPx() })
+        if (again != null) {
+            zoomBy(1f, (again - 0.45f) / rowPx)
+            return@LaunchedEffect
+        }
         val to = com.pocketstudio.model.tuto.TutoRollHint.framed(left, shown, barSteps).roundToInt().coerceAtLeast(0)
         // The roll's new height is laid out a frame or two after its rows: the scroll can reach the frame then.
         repeat(3) { if (vScroll.maxValue < to) androidx.compose.runtime.withFrameNanos { } }
-        lit = gone
+        lit = gone.lit
         // Cleared last: it is a key of this effect, cleared first it cancelled the scroll above. Cleared also when a drag
         // cuts the scroll short, or the fold would stay pending and frame the notes again at the next zoom.
         try {
             vScroll.animateScrollTo(to.coerceIn(0, vScroll.maxValue))
+            framedFor = step
         } finally {
             if (folding === gone) folding = null
         }
+    }
+    // Lot P01, SONS-58: the rows folded for this step, then the rows in sight shrank (the panel grew): the notes of the
+    // time in sight cut or out of the rows are folded and framed again, as at the fold.
+    val sightRows = sight?.value?.let { ((it.endInclusive - it.start) / 8f).roundToInt() }
+    LaunchedEffect(sightRows) {
+        if (framedFor == null || framedFor != step || folding != null || left.isEmpty()) return@LaunchedEffect
+        val seen = sight?.value ?: return@LaunchedEffect
+        val now = com.pocketstudio.model.tuto.TutoRollView(
+            left = hScroll.value.toFloat(), right = hScroll.value.toFloat() + view.width, top = vScroll.value + seen.start, bottom = vScroll.value + seen.endInclusive,
+            stepPx = stepPx, rowPx = rowPx, high = high,
+        )
+        if (!com.pocketstudio.model.tuto.TutoRollHint.framedNow(left, now, barSteps)) folding = Fold(null)
     }
     // The gesture lives across zooms: it reads the latest sizes and zoom (each step multiplies the size it has now).
     val latestZoom = rememberUpdatedState(zoomBy)
@@ -1779,3 +1801,6 @@ internal fun chordsLeft(left: List<Note>): Int = left.map { it.start }.distinct(
 internal fun bassSingleNotes(bassTrack: Boolean, trackName: String?, singleFor: String?, tutoOn: Boolean): Pair<String?, Boolean>? =
     // During the tutorial the chords stay and the track is not marked: once it is over, the bass goes to single notes.
     if (bassTrack && !tutoOn && singleFor != trackName) trackName to true else null
+
+/** Lot P01, SONS-58: a fold of the rows under way, framed once laid out; [lit] the note the touch went to, if any. */
+private class Fold(val lit: Note?)

@@ -111,7 +111,7 @@ class P01DottedChordsAt200Test {
         val at = androidx.compose.ui.geometry.Offset(grid.left + stepPx * (bottom.start / com.pocketstudio.model.NoteClip.TICKS_PER_STEP + 0.5f), row.center.y)
         val view = compose.onAllNodesWithTag("roll_view", useUnmergedTree = true).fetchSemanticsNodes().map { it.boundsInRoot }.maxBy { it.height }
         val panel = node(listOf("tuto_panel", "tuto_compact").first { has(it) }).boundsInRoot.top
-        val rows = (24..108).filter { has("roll_key_$it") }.map { it to node("roll_key_$it").boundsInRoot }.filter { it.second.height > 0f }.map { "${it.first}:${it.second.top.toInt()}" }
+        val rows = (24..108).filter { has("roll_key_$it") }.map { it to node("roll_key_$it").boundsInRoot }.filter { it.second.height > 0f }.map { "${it.first}:${it.second.top.toInt()}/${it.second.height.toInt()}" }
         assertTrue("the bottom dotted note ${bottom.pitch}@${bottom.start} is in sight above the panel: $at in $view, panel at $panel; chord ${chord.map { it.pitch }}; rows $rows",
             view.contains(at) && at.y < panel)
         compose.onRoot().performTouchInput { click(at) }

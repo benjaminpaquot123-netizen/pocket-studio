@@ -5,9 +5,13 @@ import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.click
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
 import com.pocketstudio.app.nav.AppHarness
 import com.pocketstudio.model.i18n.Lang
+import com.pocketstudio.model.track
 import com.pocketstudio.model.tuto.TutoChecks
 import com.pocketstudio.model.tuto.TutoCourse
 import com.pocketstudio.model.tuto.TutoLevel
@@ -85,6 +89,43 @@ class P01DottedChordsAt200Test {
         val metrics = compose.activity.resources.displayMetrics
         return (minOf(roll.bottom, panel, metrics.heightPixels.toFloat()) - maxOf(roll.top, 0f)) / metrics.density
     }
+
+    /**
+     * The seat's own gesture: a touch on the bottom dotted note of the first chord still to write, where the roll draws
+     * it, writes that whole chord (« appuie sur la note pointillée du bas de chaque accord : l'accord entier se pose »).
+     */
+    private fun touchTheFirstDottedChord(style: String, level: TutoLevel, simple: Boolean, lang: Lang) {
+        rollShownAbovePanel(style, level, simple, lang)
+        val target = TutoTarget.of(style)!!
+        val step = TutoCourse.of(style)!!.chaptersFor(level).flatMap { it.steps }.first { it.id == "pad_do" }
+        val (track, all) = TutoChecks.ghostNotes(step, h.vm.project.value, target)!!
+        fun written() = h.vm.project.value.track(track).notes.notes.map { it.pitch to it.start }.toSet()
+        val start = all.map { it.start }.filter { s -> all.any { it.start == s && (it.pitch to it.start) !in written() } }.min()
+        val chord = all.filter { it.start == start }
+        assertTrue("pad_do's first dotted chord has several notes: $chord", chord.size >= 2)
+        val bottom = chord.minBy { it.pitch }
+        val grid = node("piano_roll").boundsInRoot
+        val steps = h.vm.project.value.track(track).notes.steps
+        val stepPx = grid.width / steps
+        val row = node("roll_key_${bottom.pitch}").boundsInRoot
+        val at = androidx.compose.ui.geometry.Offset(grid.left + stepPx * (bottom.start / com.pocketstudio.model.NoteClip.TICKS_PER_STEP + 0.5f), row.center.y)
+        val view = compose.onAllNodesWithTag("roll_view", useUnmergedTree = true).fetchSemanticsNodes().map { it.boundsInRoot }.maxBy { it.height }
+        val panel = node(listOf("tuto_panel", "tuto_compact").first { has(it) }).boundsInRoot.top
+        val rows = (24..108).filter { has("roll_key_$it") }.map { it to node("roll_key_$it").boundsInRoot }.filter { it.second.height > 0f }.map { "${it.first}:${it.second.top.toInt()}" }
+        assertTrue("the bottom dotted note ${bottom.pitch}@${bottom.start} is in sight above the panel: $at in $view, panel at $panel; chord ${chord.map { it.pitch }}; rows $rows",
+            view.contains(at) && at.y < panel)
+        compose.onRoot().performTouchInput { click(at) }
+        settle()
+        val now = written()
+        assertTrue("a touch on the bottom dotted note writes its whole chord: wanted ${chord.map { it.pitch }} at $start, written ${now.filter { it.second == start }}",
+            chord.all { (it.pitch to it.start) in now })
+    }
+
+    @Test
+    fun grimeSimpleHindiTouchWritesTheChord() = touchTheFirstDottedChord("grime", TutoLevel.Facile, simple = true, lang = Lang.HI)
+
+    @Test
+    fun detroitProPortugueseTouchWritesTheChord() = touchTheFirstDottedChord("detroit", TutoLevel.Pro, simple = false, lang = Lang.PT_BR)
 
     @Test
     fun grimeSimpleHindiKeepsTheChordsInSight() {

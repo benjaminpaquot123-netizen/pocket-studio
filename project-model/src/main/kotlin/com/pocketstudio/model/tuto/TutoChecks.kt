@@ -986,11 +986,23 @@ object TutoChecks {
     }
 
     /**
+     * Lot P01-C, SONS-64 (« une note trop courte ne valide pas l'étape »): each dotted note longer than a sixteenth is
+     * written at least as long, give or take half a sixteenth (a note drawn to the target's end). Taps on short dotted
+     * notes are not judged on their length.
+     */
+    internal fun notesLongEnough(mine: List<Note>, wanted: List<Note>): Boolean {
+        val longest = mine.groupBy { it.pitch to it.start }.mapValues { (_, same) -> same.maxOf { it.length } }
+        return wanted.filter { it.length > NoteClip.TICKS_PER_STEP }
+            .all { w -> (longest[w.pitch to w.start] ?: 0) >= w.length - NoteClip.TICKS_PER_STEP / 2 }
+    }
+
+    /**
      * [notesMatch], and no wrong note beside them (tour 9, series 2, U6: « mes notes tombent à côté et le tuto les
      * accepte »): every note of [mine] that starts before [until] (ticks; all of them when null) is a note of [line].
      */
     internal fun notesExact(mine: List<Note>, wanted: List<Note>, line: List<Note>, until: Int?): Boolean {
         if (!notesMatch(mine, wanted)) return false
+        if (!notesLongEnough(mine, wanted)) return false
         val allowed = (line + wanted).map { it.pitch to it.start }.toSet()
         return mine.all { (until != null && it.start >= until) || (it.pitch to it.start) in allowed }
     }

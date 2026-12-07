@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
@@ -516,11 +517,20 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
         // Tour 9, T3 (ch11, a short view over the tuto's panel): set when the add's own scroll kept the buttons in place
         // (the screen took all of it); the buttons' bring-into-view below then moved them again, away from the finger.
         var compensated by remember { mutableStateOf(false) }
-        fun touched() { added = true; compensated = false; anchor = addRowY to (ui.song.size + 1) }
+        // F14, SEA-01 (tour 9, simple mode and Structure on a phone): from an empty song near the top, the first add
+        // makes the clock and the chords' strip appear above; the screen could not scroll that far (the page was too
+        // short) and the buttons fell 150 px under the finger. What the screen could not take is room added under the
+        // card ([slack]), then scrolled away a frame later ([owed]): the buttons go back under the finger.
+        var slack by remember { mutableStateOf(0f) }
+        var owed by remember { mutableStateOf(0f) }
+        LaunchedEffect(ui.song.isEmpty()) { if (ui.song.isEmpty()) { slack = 0f; owed = 0f } }
+        fun touched() { added = true; compensated = false; owed = 0f; anchor = addRowY to (ui.song.size + 1) }
         LaunchedEffect(ui.song.size) {
             if (added) {
                 added = false
                 androidx.compose.runtime.withFrameNanos { }
+                // The room under the card is laid out, then scrolled away (a few frames at most).
+                repeat(4) { if (owed > 0f) androidx.compose.runtime.withFrameNanos { } }
                 anchor = null
                 // The buttons kept their place: bringing them into view again moved them off the finger (T3).
                 if (!compensated) runCatching { addRow.bringIntoView() }
@@ -546,6 +556,9 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
                         val push = androidx.compose.ui.geometry.Offset(0f, wait.first - y)
                         val took = scroller.dispatchPostScroll(androidx.compose.ui.geometry.Offset.Zero, push, androidx.compose.ui.input.nestedscroll.NestedScrollSource.UserInput)
                         compensated = kotlin.math.abs(took.y - push.y) < 1f
+                        // SEA-01: the rest, once the room under the card lets the screen scroll that far.
+                        val rest = took.y - push.y
+                        if (!compensated && push.y < 0f && rest > 0f) { slack += rest; owed = rest }
                     } else addRowY = y
                 }
                 .spot("song_add", roomAbove = addRoom(helpTop, addRowY, ui.song.isEmpty())).testTag("song_add"),
@@ -600,6 +613,18 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
                 tr("4/4 pour la plupart des morceaux, 3/4 pour une valse, 6/4 ou 7/4 pour des rythmes plus rares."),
                 style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
             )
+        }
+        // SEA-01: the room the first add needs under the card, and the scroll owed once it is laid out.
+        if (slack > 0f) {
+            val density = androidx.compose.ui.platform.LocalDensity.current
+            Spacer(Modifier.height(with(density) { slack.toDp() }).testTag("song_add_room").onGloballyPositioned {
+                val due = owed
+                if (due > 0f) {
+                    owed = 0f
+                    val took = scroller.dispatchPostScroll(androidx.compose.ui.geometry.Offset.Zero, androidx.compose.ui.geometry.Offset(0f, -due), androidx.compose.ui.input.nestedscroll.NestedScrollSource.UserInput)
+                    compensated = kotlin.math.abs(took.y + due) < 1f
+                }
+            })
         }
     }
     inserting?.let { after ->

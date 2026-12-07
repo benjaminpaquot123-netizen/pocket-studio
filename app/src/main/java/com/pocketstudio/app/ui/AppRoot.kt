@@ -2362,12 +2362,12 @@ fun AppRoot() {
             com.pocketstudio.app.guide.GuideGo.AcidSound -> acidSheetOpen = true
             // Audit final: « Générer une ligne Acid 303 » makes the line (a song without one), then offers its sounds.
             // F01 (SEA-72): the line is written whenever the 303 has none (a bass track beside it no longer
-            // stops it), then its own screen shows it, the generate button lit (the sounds' sheet showed nothing new).
+            // stops it), then its own screen shows it under its sounds' sheet (closed, the new line in sight).
             com.pocketstudio.app.guide.GuideGo.AcidGenerate -> {
                 if (com.pocketstudio.app.guide.GuideNav.needsAcidLine(rhythmVm.project.value)) rhythmVm.generateAcid()
                 go(AppTab.Acide)
                 guideOpen = false
-                guideSpot = listOf("acid_generate")
+                acidSheetOpen = true
             }
             is com.pocketstudio.app.guide.GuideGo.Notes -> { melodyShownFor = rhythmVm.projectId; rhythmVm.selectTrack(g.track); notesRequest++; go(AppTab.Synthe); guideOpen = false }
             com.pocketstudio.app.guide.GuideGo.WhatPlays -> { overviewCh = -1; overviewScene = -1 }

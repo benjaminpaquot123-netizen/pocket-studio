@@ -285,3 +285,5 @@
 - 2026-12-07 · Paquet l33c : CI relancée sur cd89659b1 (F01PadLiveBackTest inscrit dans KNOWN_SKIPS par le chef).
 - 2026-12-07 · F10 fini (9894150d6, 9,25 $) : DIALOG-16, DIALOG-78, DIALOG-81 tentés ; DIALOG-17, DIALOG-15, DIALOG-14 déjà bons. Attend un paquet.
 - 2026-12-07 10:33 UTC · Ouvert F08 (session_014RxrDLr5eh6Q71i4V1euNU, eq/l33-f08, base ccr) : barre du haut, 4 défauts (LP-68, DIALOG-18, SEA-26, LP-61 ; restent DIALOG-69, LP-77 pour un lot BARRE suivant).
+- 2026-12-07 · F08 fini (1fa5a0b47, 5,75 $) : DIALOG-18 et LP-68 (liste) tentés ; LP-68 (confirmation) et LP-61 (Plus) déjà bons ; LP-61 Mes projets → F07 ; SEA-26 bloqué (RhythmViewModel.kt:3504, 3307, 3419 → lot « coeur »). Attend un paquet.
+- 2026-12-07 10:50 UTC · Ouvert F07 (session_014RxrDJfzcHeScoJLkJ5qN2, eq/l33-f07, base ccr) : accueil, 4 défauts (DIALOG-47, LP-61 projets, SEA-28, SEA-75 ; restent SEA-18, SEA-76, SEA-77).

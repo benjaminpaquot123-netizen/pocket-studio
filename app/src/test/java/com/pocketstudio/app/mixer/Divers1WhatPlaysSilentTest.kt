@@ -79,4 +79,18 @@ class Divers1WhatPlaysSilentTest {
         val row2 = whatPlaysGroups(p, other, mixerStrips(p)).flatMap { it.rows }.firstOrNull { it.where == Where.Lane(lane) }
         if (row2 != null) assertFalse(row2.detail, row2.detail.contains("Ne joue pas dans cette partie"))
     }
+
+    @Test
+    fun aPadUnderMutedDrumsIsToldSilent() {
+        val p0 = WhatPlaysTest.wizard("jump_up")
+        // A pad with something acting on it (an effect or a curve); without one, give pad 0 a muted drums check on its own.
+        val pad = whatPlaysGroups(p0, null, mixerStrips(p0)).map { it.ch }.firstOrNull { it in Mixer.FIRST_PAD until Mixer.FIRST_PAD + 16 }
+        val p = withChannel(p0, 0) { it.copy(mute = true) }
+        if (pad != null) {
+            show(p, null)
+            compose.onNodeWithTag("what_plays_silent_$pad").assertExists()
+        }
+        val why = silentWhy(p.mixer.channels, pad ?: Mixer.FIRST_PAD)
+        assertTrue(why.orEmpty(), why.orEmpty().contains("batterie est coupée"))
+    }
 }

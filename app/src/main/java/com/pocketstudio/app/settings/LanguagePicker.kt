@@ -62,7 +62,7 @@ import java.util.Locale
  * opens the list of every language, each named in itself (« Deutsch », « 日本語 », « العربية »)
  * with its name in the interface's language underneath, so that anyone finds theirs whatever the
  * screen shows. The list grows with [Lang] alone. Picking one also names the notes the way that
- * language does (Do Ré Mi in French, C D E otherwise).
+ * language does (Do Ré Mi in French, C D E otherwise), unless the user had chosen other names ([notesAfterLanguage]).
  */
 @Composable
 fun LanguagePicker(modifier: Modifier = Modifier) {
@@ -85,7 +85,7 @@ fun LanguagePicker(modifier: Modifier = Modifier) {
             current = settings.language,
             pick = { lang ->
                 open = false
-                if (settings.language != lang) SettingsStore.update(context) { it.copy(language = lang, englishNotes = !lang.solfege) }
+                if (settings.language != lang) SettingsStore.update(context) { it.copy(language = lang, englishNotes = notesAfterLanguage(it.language, lang, it.englishNotes)) }
             },
             close = { open = false },
         )

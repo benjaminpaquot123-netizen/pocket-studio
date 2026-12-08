@@ -1,0 +1,6 @@
+{
+  "Coupée : on ne l'entend pas, ses effets et ses courbes non plus.": "ミュート中：この音も、エフェクトやカーブも聞こえません。",
+  "La batterie est coupée : ce pad ne s'entend pas.": "ドラムがミュート中：このパッドは聞こえません。",
+  "Une autre piste est en solo : celle-ci ne s'entend pas.": "別のトラックがソロ中：このトラックは聞こえません。",
+  "Ne joue pas dans cette partie : l'effet joue seulement dans %s.": "このパートでは鳴りません：エフェクトは %s でのみ鳴ります。"
+}

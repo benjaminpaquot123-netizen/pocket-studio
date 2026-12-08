@@ -76,7 +76,31 @@ sealed class Where {
 data class ActRow(val title: String, val detail: String, val where: Where, val moves: Boolean, val tag: String, val short: String = title)
 
 /** A track (or the master, or the shared buses) and what acts on it. */
-data class ActGroup(val ch: Int, val name: String, val color: Color?, val rows: List<ActRow>)
+/** [silent]: why this track is not heard (muted, another one soloed), null when it is. */
+data class ActGroup(val ch: Int, val name: String, val color: Color?, val rows: List<ActRow>, val silent: String? = null)
+
+/**
+ * DIALOG-111: why strip [ch] is not heard (its mute, another strip's solo), as the engine's mixer
+ * decides it (a pad goes through the drums' strip); null when it is heard, or for the master and buses.
+ */
+internal fun silentWhy(channels: List<com.pocketstudio.model.Channel>, ch: Int): String? {
+    if (ch == Mixer.MASTER || ch !in channels.indices) return null
+    val s = channels[ch]
+    if (s.mute) return tr("Coupée : on ne l'entend pas, ses effets et ses courbes non plus.")
+    val anyPadSolo = channels.indices.any { Mixer.isPad(it) && channels[it].solo }
+    val anySolo = anyPadSolo || channels.indices.any { !Mixer.isPad(it) && it != Mixer.MASTER && channels[it].solo }
+    val drums = channels[0]
+    val heard = when {
+        Mixer.isPad(ch) -> !drums.mute && (if (anyPadSolo) s.solo || drums.solo else !anySolo || drums.solo)
+        ch == 0 -> !anySolo || s.solo || anyPadSolo
+        else -> !anySolo || s.solo
+    }
+    return when {
+        heard -> null
+        Mixer.isPad(ch) && drums.mute -> tr("La batterie est coupée : ce pad ne s'entend pas.")
+        else -> tr("Une autre piste est en solo : celle-ci ne s'entend pas.")
+    }
+}
 
 /** A percentage of 0..1. */
 private fun pct(v: Float) = (v * 100).roundToInt()
@@ -142,7 +166,7 @@ fun whatPlaysGroups(p: Project, scene: Int?, strips: List<StripInfo>, onlyCh: In
     val order = strips.map { it.ch } + (Mixer.FIRST_PAD until Mixer.FIRST_PAD + Mixer.PADS) + Mixer.MASTER + Acting.BUSES
     return acts.groupBy { it.ch }.mapNotNull { (ch, list) ->
         val name = nameOf(ch) ?: return@mapNotNull null
-        val rows = list.map { describe(it, channels, master, strips) }
+        val rows = list.map { describe(it, channels, master, strips, scene) }
         // What moves first, one row each; the effects and sends (edited in one place) in one row.
         val still = rows.filter { !it.moves }
         val merged = if (still.size > 1) listOf(
@@ -152,11 +176,11 @@ fun whatPlaysGroups(p: Project, scene: Int?, strips: List<StripInfo>, onlyCh: In
                 still.first().where, false, "act_fx_${ch}", 
             ),
         ) else still
-        ActGroup(ch, name, strips.firstOrNull { it.ch == ch }?.color, rows.filter { it.moves } + merged)
+        ActGroup(ch, name, strips.firstOrNull { it.ch == ch }?.color, rows.filter { it.moves } + merged, silentWhy(channels, ch))
     }.sortedBy { order.indexOf(it.ch).let { i -> if (i < 0) order.size else i } }
 }
 
-private fun describe(a: Acting, channels: List<com.pocketstudio.model.Channel>, master: List<com.pocketstudio.model.Insert>, strips: List<StripInfo>): ActRow = when (a) {
+private fun describe(a: Acting, channels: List<com.pocketstudio.model.Channel>, master: List<com.pocketstudio.model.Insert>, strips: List<StripInfo>, scene: Int? = null): ActRow = when (a) {
     is Acting.Effect -> {
         val e = a.insert.effect
         val notes = listOfNotNull(
@@ -199,9 +223,22 @@ private fun describe(a: Acting, channels: List<com.pocketstudio.model.Channel>, 
     )
     is Acting.Moves -> ActRow(
         tr("Bouge : %s", targetShortName(a.automation.target, channels, master, strips)),
-        listOf(targetHint(a.automation.target, channels, master), laneModeText(a.automation), shapeText(a.shape)).filter { it.isNotBlank() }.joinToString(" "),
+        listOf(targetHint(a.automation.target, channels, master), laneModeText(a.automation), shapeText(a.shape), elsewhere(a.automation.target, channels, master, scene))
+            .filter { it.isNotBlank() }.joinToString(" "),
         Where.Lane(a.lane), true, "act_lane_${a.lane}",
     )
+}
+
+/**
+ * DIALOG-111: a curve on an effect that plays only in other parts than [scene] is not heard there:
+ * said, with where it plays (empty for the whole song, or an effect that plays here).
+ */
+private fun elsewhere(t: AutoTarget, channels: List<com.pocketstudio.model.Channel>, master: List<com.pocketstudio.model.Insert>, scene: Int?): String {
+    if (scene == null || t.kind != AutoTarget.INSERT_PARAM) return ""
+    val ins = (if (t.ch == Mixer.MASTER) master else channels.getOrNull(t.ch)?.inserts)?.getOrNull(t.slot) ?: return ""
+    val only = ins.scenes ?: return ""
+    if (ins.playsIn(scene)) return ""
+    return tr("Ne joue pas dans cette partie : l'effet joue seulement dans %s.", only.sorted().joinToString(", ") { Scene.NAMES.getOrElse(it) { "?" } }.ifEmpty { "—" })
 }
 
 /** A track has automation: how many lanes move it (the strip's badge). */
@@ -243,6 +280,7 @@ private fun GroupBlock(g: ActGroup, go: (Where) -> Unit, canGo: (Where) -> Boole
             val moving = g.rows.count { it.moves }
             if (moving > 0) Text(trCount(moving, "1 courbe", "%d courbes"), style = MaterialTheme.typography.labelMedium, color = Neon.Amber)
         }
+        g.silent?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = Neon.Amber, modifier = Modifier.testTag("what_plays_silent_${g.ch}")) }
         g.rows.forEach { r ->
             Row(
                 Modifier.fillMaxWidth().background(Neon.SurfaceHigh.copy(alpha = 0.6f), RoundedCornerShape(10.dp)).padding(start = 10.dp, top = 6.dp, bottom = 6.dp, end = 4.dp).testTag(r.tag),

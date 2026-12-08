@@ -202,6 +202,8 @@ object I18n {
         // Lot F24: the welcome's microphone card (a whole verse, nothing built first).
         "f24",
         "f51",
+        // Lot DIVERS-1: « Ce qui joue » says a muted track and an effect of another part.
+        "divers1",
     )
 
     @Volatile

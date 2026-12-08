@@ -101,6 +101,14 @@ class PlayedTake(private val vm: RhythmViewModel) {
         }
     }
 
+    /**
+     * Lot F15, LP-36: a « coup » pad tapped while nothing plays: an armed take waits for a bar line
+     * that sounds and none comes, so a word says how to start it.
+     */
+    fun hitWithoutBars() {
+        if (_ui.value == PlayedTakeUi.Armed) _message.value = tr("La prise part avec la musique : appuie sur ▶ Jouer ou lance une boucle.")
+    }
+
     /** « Tout couper »: the same as the button when a take is armed or recording; nothing otherwise (never arms one). */
     fun endForCut() {
         if (_ui.value == PlayedTakeUi.Armed || _ui.value is PlayedTakeUi.Recording) press()

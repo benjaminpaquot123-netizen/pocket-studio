@@ -381,7 +381,9 @@ class StemBoardRouterTest {
         val host = Host(beat(), Source(firstBeatFrame = 4_000))
         val r = router(host, edits)
         r.chop("song", 3, max = 8)
-        assertTrue("where the phrases are: ${r.state.value.message}", r.state.value.message!!.endsWith("(Batterie · 16 pads)"))
+        // Lot F53, SONS-57 (« Quand je découpe sur les pads 9 à 14, le message me dit où les trouver. »): the tab and its
+        // chip named as one goes there, « Sons › Batterie »; replaces this test's « (Batterie · 16 pads) » ending.
+        assertTrue("where the phrases are: ${r.state.value.message}", r.state.value.message!!.endsWith("À jouer dans Sons › Batterie."))
     }
 
     @Test

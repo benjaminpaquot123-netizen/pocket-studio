@@ -124,7 +124,23 @@ class F45PadLiveReachTest {
         show(1f, challenge())
         val cuts = namesCut()
         assertTrue("every pad's name whole, challenge open: $cuts", cuts.isEmpty())
-        assertTrue("the challenge still there", node("padlive_challenge_listen") != null)
+        challengeInSight()
+    }
+
+    /** The challenge keeps a visible part with its close button (the pads' floor must not squeeze it to nothing). */
+    private fun challengeInSight() {
+        val frame = dp("padlive_challenge")
+        val close = dp("padlive_challenge_close")
+        val screen = root()
+        assertTrue("the challenge in sight (${frame.height} dp)", frame.height >= 40f)
+        assertTrue("its close button on screen ($close in $screen)", close.top >= screen.top && close.bottom <= screen.bottom + 0.5f)
+    }
+
+    // Fresh review: with very big text the pads' floor took all the room and the challenge (its close button too) vanished.
+    @Config(qualifiers = "w360dp-h640dp-xxhdpi")
+    @Test fun lp58TheChallengeStaysInSightWithHugeText() {
+        show(2f, challenge())
+        challengeInSight()
     }
 
     @Config(qualifiers = "w360dp-h780dp-xxhdpi")
@@ -132,5 +148,6 @@ class F45PadLiveReachTest {
         show(1.3f, challenge())
         val cuts = namesCut()
         assertTrue("every pad's name whole, challenge open, text at 130 %: $cuts", cuts.isEmpty())
+        challengeInSight()
     }
 }

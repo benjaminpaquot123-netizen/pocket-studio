@@ -537,7 +537,7 @@ private fun PadLiveReachTempo(ui: PadLiveUi, actions: PadLiveActions) {
         IconButton(onClick = { actions.nudgeTempo(-1) }, modifier = Modifier.size(48.dp).testTag("padlive_tempo_reach_less")) {
             Icon(Icons.Filled.Remove, contentDescription = tr("Moins vite"))
         }
-        Text("${ui.tempoBpm.toInt()} " + tr("BPM"), style = MonoStyle.copy(fontSize = 18.sp, fontWeight = FontWeight.Bold), color = Neon.Amber, maxLines = 1)
+        Text("${Math.round(ui.tempoBpm)} " + tr("BPM"), style = MonoStyle.copy(fontSize = 18.sp, fontWeight = FontWeight.Bold), color = Neon.Amber, maxLines = 1)
         IconButton(onClick = { actions.nudgeTempo(1) }, modifier = Modifier.size(48.dp).testTag("padlive_tempo_reach_more")) {
             Icon(Icons.Filled.Add, contentDescription = tr("Plus vite"))
         }

@@ -157,6 +157,14 @@ internal fun freePasteBar(clip: NoteClip, board: com.pocketstudio.model.NoteClip
     return (bar..maxOf(bar, lastBar - board.bars + 1)).firstOrNull(::free) ?: bar
 }
 
+/** Lot F47 (SONS-42, SONS-43): the bar a paste goes on while the roll stands still. */
+internal fun pasteBarInSight(clip: NoteClip, board: com.pocketstudio.model.NoteClipboard, bar: Int, left: Float, right: Float,
+    barPx: Float, barTicks: Int, lastBar: Int): Int = freePasteBar(clip, board, bar, barTicks, lastBar)
+
+/** Lot F47 (SONS-43): [board] pasted on [bar]. */
+internal fun pasteReplacing(clip: NoteClip, board: com.pocketstudio.model.NoteClipboard, bar: Int, barTicks: Int): NoteEdits.Result =
+    NoteEdits.pasteOnBar(clip, board, bar, barTicks)
+
 /**
  * Lot F17 (SONS-15): a finger at [x] is on the right edge of a note drawn from [startPx] to [endPx]: within [edgePx] of
  * its end, inside it (at most its half: a short note's start still moves it) or just past it, where the end is a line.

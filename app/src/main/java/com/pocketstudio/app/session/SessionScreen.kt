@@ -539,7 +539,8 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
                     insertAfter = { inserting = it }, copied = copied,
                     modifier = if (!open && section.last == ui.song.lastIndex) lastModifier else Modifier) }
                 if (open) section.forEach { i -> key(i) {
-                    PartRow(i, ui.song[i], ui, actions, openSheet = { openPart = i },
+                    // F41-B (SEA-85): the pieces of a part say which one they are (« Bout 2 · A · Intro »), in order.
+                    PartRow(i, ui.song[i], ui, actions, openSheet = { openPart = i }, piece = i - section.first + 1,
                         modifier = Modifier.padding(start = 16.dp).then(if (i == ui.song.lastIndex) lastModifier else Modifier))
                 } }
             }
@@ -859,7 +860,7 @@ private fun songNow(ui: SessionScreenUi): SongNow {
 
 /** One line of the song: a touch plays from it; repeats; a long press or ⋮ opens its sheet (intentions, move, copy, remove). */
 @Composable
-private fun PartRow(i: Int, part: SongPart, ui: SessionScreenUi, actions: SessionActions, openSheet: () -> Unit, modifier: Modifier = Modifier) {
+private fun PartRow(i: Int, part: SongPart, ui: SessionScreenUi, actions: SessionActions, openSheet: () -> Unit, modifier: Modifier = Modifier, piece: Int = 0) {
     val now = songNow(ui)
     val active = i == now.shown
     val next = i == now.upcoming
@@ -872,7 +873,7 @@ private fun PartRow(i: Int, part: SongPart, ui: SessionScreenUi, actions: Sessio
     androidx.compose.foundation.layout.BoxWithConstraints(modifier.fillMaxWidth()) {
     val measurer = androidx.compose.ui.text.rememberTextMeasurer()
     val density = androidx.compose.ui.platform.LocalDensity.current
-    val name = ui.title(part.scene)
+    val name = (if (piece > 0) tr("Bout %d", piece) + " · " else "") + ui.title(part.scene)
     val nameWidth = androidx.compose.runtime.remember(name, density, measurer) { with(density) {
         measurer.measure(name, androidx.compose.ui.text.TextStyle(fontSize = 18.sp, fontWeight = FontWeight.Bold), maxLines = 1, softWrap = false).size.width.toDp()
     } }
@@ -927,15 +928,15 @@ private fun PartRow(i: Int, part: SongPart, ui: SessionScreenUi, actions: Sessio
             ) {
                 // A narrow row (a big text size): the name goes on a second line, never « B · Co… ».
                 Text(
-                    ui.title(part.scene), fontSize = 18.sp, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                    name, fontSize = 18.sp, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis,
                     color = if (active) Neon.Magenta else Neon.TextPrimary,
                 )
                 // Audit stage 1: smaller before its end is lost (« · joue » dropped in 12 languages on a phone).
                 com.pocketstudio.ui.FitText(
                     // (Non-breaking spaces inside « × 2 » and « 2 mes. »: two lines break between them, never inside.)
                     partLengthWords(part, ui.barsOf(part)) +
-                        // L27 (MODELE-4): a piece made of other parts' tracks says so.
-                        (if (part.mixed) "  ·  " + tr("mélange") else "") +
+                        // L27 (MODELE-4): a piece made of other parts' tracks says so; F41-B (SEA-85): in words a beginner reads.
+                        (if (part.mixed) "  ·  " + tr("mélange de pistes d'autres parties") else "") +
                         when {
                         active -> "  ·  " + tr("joue")
                         next -> "  ·  " + tr("ensuite")
@@ -976,6 +977,8 @@ private fun PartSheetHost(i: Int, part: SongPart, ui: SessionScreenUi, actions: 
             moveDown = if (i < ui.song.lastIndex) ({ actions.movePart(i, i + 1); moved(i + 1) }) else null,
             duplicate = if (!full) ({ copied(i); actions.duplicatePart(i) }) else null,
             insertAfter = if (!full) ({ insertAfter(i) }) else null,
+            // F41-B (SEA-50): a greyed « Insérer après » / « Dupliquer » says why.
+            greyedWhy = if (full) tr("Le morceau a déjà %d parties : retires-en une pour en ajouter une autre.", SongPart.MAX_PARTS) else null,
             remove = { actions.removePart(i) },
             rename = rename,
         ),

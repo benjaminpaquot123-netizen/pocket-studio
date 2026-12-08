@@ -233,6 +233,8 @@ class PartMoreActions(
     val remove: () -> Unit = {},
     /** Audit ultra round 3, n° 35 (seat E a): the part's own name (« Drop », « Outro »), where the part is. */
     val rename: (() -> Unit)? = null,
+    /** F41-B (SEA-50): why a greyed action can't be used (the song is full), said under the actions. */
+    val greyedWhy: String? = null,
 )
 
 /**
@@ -287,9 +289,12 @@ fun PartSheet(ui: PartSheetUi, onIntent: (PartIntent) -> Unit, close: () -> Unit
                 moveUp = m.moveUp,
                 moveDown = m.moveDown,
                 duplicate = m.duplicate?.let { f -> { close(); f() } },
-                insertAfter = m.insertAfter?.let { f -> { close(); f() } },
+                // F41-B (SEA-50): what opens next (the picker, the naming) is asked before the sheet closes, so a
+                // host that closes with its sheet (the timeline's menu) keeps it.
+                insertAfter = m.insertAfter?.let { f -> { f(); close() } },
                 remove = { close(); m.remove() },
-                rename = m.rename?.let { f -> { close(); f() } },
+                rename = m.rename?.let { f -> { f(); close() } },
+                greyedWhy = m.greyedWhy,
             )
         }, said)
     }
@@ -364,6 +369,9 @@ fun PartSheetContent(ui: PartSheetUi, onIntent: (PartIntent) -> Unit, close: () 
                 SmallAction(Icons.Filled.ContentCopy, tr("Dupliquer"), "part_duplicate_${ui.index}", more.duplicate != null) { more.duplicate?.invoke() }
                 SmallAction(Icons.Filled.Add, tr("Insérer après"), "part_insert_${ui.index}", more.insertAfter != null) { more.insertAfter?.invoke() }
                 SmallAction(Icons.Filled.Delete, tr("Retirer"), "part_remove_${ui.index}", true) { removing = !removing }
+            }
+            more.greyedWhy?.let {
+                Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.testTag("part_greyed_why_${ui.index}"))
             }
             // CS-7: removing asks first (one more touch, said where the finger is).
             if (removing) {

@@ -70,7 +70,7 @@ class F41BTimelineTest {
         val p = start(listOf(SongPart(0, 2), SongPart(0, 2)))
         compose.onNodeWithTag("timeline_grid").performTouchInput { longClick(Offset(20f, 20f)) }
         compose.waitForIdle()
-        compose.onNodeWithTag("tl_part_sheet").performClick()
+        compose.onNodeWithTag("tl_part_sheet").performScrollTo().performClick()
         compose.waitForIdle()
         compose.onNodeWithTag("part_rename_0").performScrollTo().assertIsEnabled()
         compose.onNodeWithTag("part_insert_0").performScrollTo().assertIsEnabled().performClick()
@@ -98,5 +98,13 @@ class F41BTimelineTest {
         compose.onNodeWithTag("timeline_fit").performClick()
         compose.mainClock.advanceTimeBy(1000)
         compose.onNodeWithTag("timeline_fit").assertIsSelected()
+    }
+
+    /** SEA-51: zoomed out, a flag falls back to its shorter names (pure: the choices, longest first). */
+    @Test
+    fun aFlagFallsBackToShorterNames() {
+        assertEquals(listOf("A · Refrain ×4", "A · Refrain", "Refrain", "A"), flagTitleChoices("A · Refrain ×4"))
+        assertEquals(listOf("B"), flagTitleChoices("B"))
+        assertEquals(listOf("C · Drop ≈", "C · Drop", "Drop", "C"), flagTitleChoices("C · Drop ≈"))
     }
 }

@@ -334,10 +334,11 @@ fun PadLiveScreen(
             Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 PadLiveBar(ui, actions, record)
                 Row(Modifier.fillMaxWidth().weight(1f), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        PadsGrid(ui, actions, clock, held, readLevels, levels, settings = { settingsOf = it }, Modifier.fillMaxWidth().weight(1f).testTag("padlive_pads_side"))
-                        notes()
-                        Spacer(Modifier.height(0.dp))
+                    // Lot F43, LP-05: lying down too, the notes are laid over the room kept under the pads (in a column
+                    // under them, a take's line shrank and moved every pad).
+                    Box(Modifier.weight(1f).fillMaxHeight()) {
+                        PadsGrid(ui, actions, clock, held, readLevels, levels, settings = { settingsOf = it }, Modifier.fillMaxSize().testTag("padlive_pads_side"), room = NOTES_ROOM, notesShown = true)
+                        Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) { notes() }
                     }
                     Column(
                         Modifier.width(side).fillMaxHeight().verticalScroll(rememberScrollState()).testTag("padlive_side"),
@@ -387,7 +388,8 @@ private fun PadsGrid(
         // Square or taller when the screen has room (a phone upright), never past its row. Tour 11, mo12: at most 1.15
         // times its width, a tall phone (480 × 1040 dp) kept a third of the room under the pads empty: where the screen
         // has more, the pads grow (up to 1.75 times their width) into it, [room] still kept under them for the notes.
-        // A short screen keeps the earlier size; there, a note shown still takes its room from the pads.
+        // A short screen keeps the earlier size; there, a note shown still takes its room from the pads (lying down,
+        // [notesShown] is always true: lot F43, LP-05, the take's line no longer shrinks the pads there).
         val before = minOf(byWidth * 1.15f, full)
         val side = when {
             withRoom >= before -> minOf(byWidth * 1.75f, withRoom)

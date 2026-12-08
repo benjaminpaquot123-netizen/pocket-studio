@@ -6,6 +6,7 @@ import com.pocketstudio.app.guide.GuideListenPlayer
 import com.pocketstudio.engine.OfflineExport
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.allScenes
+import com.pocketstudio.model.switchScene
 import com.pocketstudio.model.tuto.TutoChecks
 import com.pocketstudio.model.tuto.TutoCourse
 import com.pocketstudio.model.tuto.TutoLevel
@@ -112,5 +113,40 @@ class L33Tuto2DemoEndPartTest {
         c.fulfilNeed()
         idle(50)
         assertTrue("then the button makes the Break", hasBreak(flow.value))
+    }
+
+    /**
+     * The same defect, said: the card's « Créer la partie » copies the Groove; with a Drop richer than the Groove, its
+     * line said « copie de « Drop » » (the part with the most in it), a copy it did not make.
+     */
+    @Test
+    fun theCardsPartSaysItCopiedTheGrooveEvenWhenTheDropHoldsMore() {
+        val start = upTo("gabber", TutoLevel.Pro, "make_break")
+        val groove = start.allScenes.indexOfFirst { it.label.trim() == "Groove" }
+        assertTrue("a Groove", groove >= 0)
+        val back = start.scene
+        // The Groove without its clap: the Drop now holds more than it.
+        val g = start.switchScene(groove)
+        val clap = TutoChecks.laneOf("clap")
+        assertTrue("a clap in the Groove", g.drums.lanes[clap].hits.isNotEmpty())
+        val trimmed = g.copy(drums = g.drums.copy(lanes = g.drums.lanes.mapIndexed { i, l -> if (i == clap) l.copy(hits = emptyMap()) else l })).switchScene(back)
+        val drop = trimmed.allScenes.first { it.label.trim() == "Drop" }
+        assertTrue("the Drop holds more than the Groove", TutoChecks.bricks(drop).size > TutoChecks.bricks(trimmed.allScenes[groove]).size)
+        val flow = MutableStateFlow(trimmed)
+        val c = TutoController(
+            scope, "p2", flow, edit = { f -> flow.value = flow.value.f() }, store = MemoryStore(),
+            render = { FloatArray(OfflineExport.SAMPLE_RATE) { 0.1f } }, player = Quiet, debounceMs = 10,
+        )
+        idle()
+        c.start("gabber", TutoLevel.Pro)
+        val ch = c.ui.value!!.chapters.indexOfFirst { it.steps.any { s -> s.id == "make_break" } }
+        c.goTo(ch, c.ui.value!!.chapters[ch].steps.indexOfFirst { it.id == "make_break" })
+        idle(100)
+        c.fulfilNeed()
+        idle(50)
+        assertTrue("the Break made", hasBreak(flow.value))
+        val said = c.ui.value!!.made.orEmpty()
+        assertFalse("not said a copy of the Drop: $said", said.contains("Drop"))
+        assertTrue("said a copy of the Groove: $said", said.contains("copie du Groove"))
     }
 }

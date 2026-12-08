@@ -25,7 +25,7 @@ class F58ArabicWizardTest {
         "Frankie Knuckles", "Your Love", "Voodoo Ray", "Stranger Things", "Blinding Lights", "Lofi Girl", "Nile Rodgers",
         "Bee Gees", "Jeff Mills", "The Bells", "MJ Cole", "Skrillex", "Pendulum", "Mentasm", "Despacito", "TikTok",
         "Roland", "Chic", "Plaits", "Hard trance", "Hip-hop", "Jump-up", "2-step", "Hardcore", "hardcore", "Garage",
-        "garage", "Liquid", "Dembow", "Drift", "Funk", "Soul", "Rave", "Dub", "DnB",
+        "garage", "Neurofunk", "Liquid", "Dembow", "Drift", "Funk", "Soul", "Rave", "Dub", "DnB",
     )
     private val kept = Regex(
         (properNames.map { Regex.escape(it) } + listOf("Pad Live", "Acid 303", "Pocket Studio", "\\b[A-Z0-9]{1,4}\\b",

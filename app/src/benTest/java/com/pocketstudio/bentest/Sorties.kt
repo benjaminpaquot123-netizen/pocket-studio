@@ -26,7 +26,11 @@ class Sorties(
         envoi = true
     }
 
-    private class Sortie(val etape: String, val depuis: Long)
+    private class Sortie(val etape: String, val depuis: Long) {
+        /** BenStudio Test's own screen already brought the studio back once for this exit (D3: never a loop). */
+        @Volatile
+        var rappele = false
+    }
 
     @Volatile
     private var sortie: Sortie? = null
@@ -39,6 +43,17 @@ class Sorties(
         val step = etape ?: return
         if (rotation || !ecranAllume || voulue || envoi || remplace || step == "ecran_eteint" || sortie != null) return
         sortie = Sortie(step, clock())
+        runCatching { ramener() }
+    }
+
+    /**
+     * Lot C2, D3 (v23): BenStudio Test's own screen is in front (its launcher task) while the app is away: the studio is
+     * brought back once, so the step goes on where it was instead of failing on a screen the robot does not know.
+     */
+    fun devantBanc() {
+        val s = sortie ?: return
+        if (voulue || envoi || s.rappele) return
+        s.rappele = true
         runCatching { ramener() }
     }
 

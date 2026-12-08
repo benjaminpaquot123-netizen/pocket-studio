@@ -498,6 +498,9 @@ internal class Tracker : Application.ActivityLifecycleCallbacks {
             Banniere.attacher(activity)
             sorties?.retour()
             keep(activity)
+        } else if (activity is BenTestActivity) {
+            // D3 (v23): the user came back through the test's icon while the studio is away: bring the studio back.
+            sorties?.devantBanc()
         }
     }
 

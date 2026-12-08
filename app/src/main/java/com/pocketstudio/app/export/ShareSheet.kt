@@ -43,6 +43,8 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.layoutId
 import androidx.compose.ui.layout.onPlaced
@@ -604,9 +606,15 @@ fun ShareSheetContent(
                     }
                 }
             }
-            OutlinedButton(onClick = actions.listen, modifier = Modifier.heightIn(min = 48.dp).testTag("share_listen")) {
-                Icon(if (ui.playing) Icons.Filled.Stop else Icons.Filled.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
-                Text(" " + if (ui.playing) tr("Arrêter") else tr("Écouter"), maxLines = 1)
+            // Lot F31, SEA-64: the pill's rounded ends are clipped out of its touch area; the box around it takes a touch
+            // there (the button, hit first, keeps its own), so anywhere on « Écouter » plays.
+            androidx.compose.foundation.layout.Box(
+                Modifier.pointerInput(actions.listen) { detectTapGestures(onTap = { actions.listen() }) },
+            ) {
+                OutlinedButton(onClick = actions.listen, modifier = Modifier.heightIn(min = 48.dp).testTag("share_listen")) {
+                    Icon(if (ui.playing) Icons.Filled.Stop else Icons.Filled.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Text(" " + if (ui.playing) tr("Arrêter") else tr("Écouter"), maxLines = 1)
+                }
             }
         }
         // G1: how long the loop sent lasts, set where the song leaves (it was five levels away, under Mix › « Avancé », and

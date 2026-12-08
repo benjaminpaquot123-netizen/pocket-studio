@@ -26,6 +26,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material.icons.filled.ArrowDropUp
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.material.icons.filled.CheckBox
 import androidx.compose.material.icons.filled.CheckBoxOutlineBlank
 import androidx.compose.material.icons.filled.ContentCut
@@ -50,12 +52,18 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.positionInParent
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -108,6 +116,43 @@ private val CHIP_ORDER = listOf(3, 0, 1, 2)
 /** Where « Un bout » is shown across the curve (0.5: the middle): a little left, its « Fin » bar nearer a left thumb. */
 private const val SPAN_CENTRE = 0.4
 
+/** The overview's height (the whole song, small). */
+private val OVERVIEW_HEIGHT = 40.dp
+
+/** F20-B, CMA-03: under this height the cut screen (« Un bout », portrait) folds its overview. */
+private val OVERVIEW_ROOM = 640.dp
+
+/**
+ * F20-B, CMA-03: the overview folded into a thin « Vue d'ensemble ▾ » line (a 48 dp touch), closed at first; a touch
+ * opens it right under the line, brought into view.
+ */
+@Composable
+private fun OverviewFold(overview: @Composable (Modifier) -> Unit) {
+    var open by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    val shown = androidx.compose.runtime.remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+    Column(Modifier.fillMaxWidth().bringIntoViewRequester(shown)) {
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                .toggleable(value = open, role = androidx.compose.ui.semantics.Role.Switch) { open = it }
+                .testTag("cut_overview_fold"),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(tr("Vue d'ensemble"), style = MaterialTheme.typography.labelLarge, color = Neon.TextSecondary)
+            Icon(if (open) Icons.Filled.ArrowDropUp else Icons.Filled.ArrowDropDown, contentDescription = null, tint = Neon.TextSecondary)
+        }
+        if (open) {
+            overview(Modifier.fillMaxWidth().height(OVERVIEW_HEIGHT))
+            LaunchedEffect(Unit) {
+                androidx.compose.runtime.withFrameNanos { }
+                shown.bringIntoView()
+            }
+        }
+    }
+}
+
+/** F20-B, CMA-05: how long a message after a send stays on its own (about four seconds, read twice over). */
+internal const val MESSAGE_SHOWN_MS = 4_000L
+
 @Composable
 fun CutScreen(
     ui: StemBoardUi,
@@ -129,6 +174,14 @@ fun CutScreen(
     val scope = rememberCoroutineScope()
     var finding by remember { mutableStateOf(false) }
     var note by remember { mutableStateOf<String?>(null) }
+    // F20-B, CMA-05 (its acceptance sentence wins over tour 8 R): a message after a send leaves alone after a few
+    // seconds, or at the end of the next touch; « OK » still closes it sooner. A work under way (busy) stays.
+    LaunchedEffect(message, busy) {
+        if (message != null && busy == null) {
+            kotlinx.coroutines.delay(MESSAGE_SHOWN_MS)
+            actions.dismissMessage()
+        }
+    }
 
     /** Auto cuts [mode] on the part shown (the whole song when nothing is zoomed). */
     fun autoCut(mode: AutoCut, whole: Boolean = false) {
@@ -204,7 +257,18 @@ fun CutScreen(
     }
 
     CompositionLocalProvider(LocalFolding provides false) {
-        androidx.compose.foundation.layout.BoxWithConstraints(modifier.fillMaxSize().background(Neon.Background).testTag("cut_screen")) {
+        androidx.compose.foundation.layout.BoxWithConstraints(modifier.fillMaxSize().background(Neon.Background).testTag("cut_screen")
+            .pointerInput(actions) {
+                // The next touch, once lifted, takes the message away (never consumed: the touch does its own work too).
+                awaitEachGesture {
+                    awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+                    do {
+                        val e = awaitPointerEvent(PointerEventPass.Initial)
+                    } while (e.changes.any { it.pressed })
+                    val w = work.value
+                    if (w.message != null && w.busy == null) actions.dismissMessage()
+                }
+            }) {
             // The phone turned (little height): the curve on the left, the buttons on the right.
             val wide = maxWidth > maxHeight && maxHeight < 560.dp
             // Audit ultra round 3, zone 1, n° 9 (seat B c, Mode simple, phone): under the app's bars the curve had ~250 dp;
@@ -222,11 +286,25 @@ fun CutScreen(
             // seat's 492 dp), so its bottom, where the « Fin » bar is grabbed, comes down into a left thumb's reach.
             // Tour 7, lot 2 D3 (2c #9): the instruction (two lines) takes the place of « Pince pour zoomer » above the curve,
             // 20 dp more, taken from the curve so the chips stay where the left thumb found them.
+            // F20-B, CMA-03 (left thumb, phone): where the room is short, the overview folds into a thin « Vue d'ensemble »
+            // line at the end of the tools, in the thumb's reach. Its place on top stays: the curve and the « Fin » bar's
+            // bottom (a few dp inside the left thumb's reach on the seat's 492 dp) do not move.
+            val foldOverview = scrollsAll && maxHeight < OVERVIEW_ROOM
             val curveHeight = (maxHeight - if (bigText) 380.dp else 368.dp).coerceIn(120.dp, 180.dp)
             // Tour 7, lot 2 D3: in « Un bout » at a normal font the instruction is read on top, out of the send bar below.
             val hintOnTop = scrollsAll && !bigText
+            // F20-B, CMA-06 (tour 6, seat E c #24, pt-BR at 200 %): the message after a send, followed down to the send bar,
+            // took the chips (on top of the column) out of view. Once a send's message has come, the chips stay pinned above
+            // the column for the rest of the visit, and the column shows the message from its top with the four buttons under
+            // it. On arrival they stay in the column, so the curve and Início / Fim / Ouvir are seen together.
+            var pinChips by remember { mutableStateOf(false) }
+            val sendTop = remember { floatArrayOf(-1f) }
+            val sendPad = with(androidx.compose.ui.platform.LocalDensity.current) { 12.dp.toPx() }
             Column(Modifier.fillMaxSize()) {
                 CutHeader(ui, model, actions, work) { actions.stop(); onClose() }
+                if (pinChips && !wide) androidx.compose.foundation.layout.Box(Modifier.padding(start = 12.dp, end = 12.dp, bottom = 8.dp)) {
+                    StemChips(model, top = 0.dp) { actions.stop() }
+                }
                 @Composable
                 fun curve(m: Modifier, tail: @Composable () -> Unit = {}) = androidx.compose.foundation.layout.Box(m) {
                   androidx.compose.runtime.SideEffect { cutCurveCompositions++ }
@@ -246,8 +324,11 @@ fun CutScreen(
                       val first = !arrived[0]
                       arrived[0] = true
                       if (said != null && !first && said != old[0]) {
+                          if (bigText && message != null && said == message) pinChips = true
                           androidx.compose.runtime.withFrameNanos { }
-                          scroll.animateScrollTo(scroll.maxValue)
+                          androidx.compose.runtime.withFrameNanos { }
+                          val top = sendTop[0]
+                          scroll.animateScrollTo(if (bigText && top >= 0f) top.toInt().coerceAtMost(scroll.maxValue) else scroll.maxValue)
                       }
                   }
                   Column(if (scrolls) Modifier.fillMaxSize().verticalScroll(scroll) else Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -255,8 +336,11 @@ fun CutScreen(
                     // when the screen scrolls (a large font): the whole column is reached by scrolling, so they read first.
                     // Landscape (wide) keeps them with the tools in the side column.
                     // Tour 7, lot 2 D2 (2c #20): in « Phrases » at a normal font they went down to the fixed menus (below).
-                    if (!wide && bigText) StemChips(model) { actions.stop() }
-                    CutOverview(model, view, levels, Modifier.fillMaxWidth().height(40.dp))
+                    // F20-B, CMA-06 (tour 6, seat E c #24, pt-BR at 200 %): in « Un bout » they are pinned above the column
+                    // instead (below), so a message after a send, followed down to the send bar, never takes them away.
+                    if (!wide && bigText && !pinChips) StemChips(model) { actions.stop() }
+                    if (!foldOverview) CutOverview(model, view, levels, Modifier.fillMaxWidth().height(OVERVIEW_HEIGHT))
+                    else if (!bigText) Spacer(Modifier.height(OVERVIEW_HEIGHT))
                     if (hintOnTop) SpanHint()
                     else Row(verticalAlignment = Alignment.CenterVertically) {
                         // « Un bout » numbers its bars on the curve's ruler: no « Mes. 3 à 8 » above it.
@@ -286,6 +370,7 @@ fun CutScreen(
                         // left thumb reaches — the big curve above keeps them off the top, out of reach.
                         if (model.single && bigText) AutoRow(model, finding, onAuto = { pick(it) })
                         if (model.single && !bigText) StemChips(model, top = 0.dp) { actions.stop() }
+                        if (foldOverview) OverviewFold { CutOverview(model, view, levels, it) }
                     }
                     tail()
                   }
@@ -309,7 +394,7 @@ fun CutScreen(
                     }
                 } else if (scrollsAll) {
                     curve(Modifier.weight(1f).padding(horizontal = 12.dp)) {
-                        SendBar(model, actions, work, note, Modifier.padding(vertical = 12.dp), hint = !hintOnTop) { note = null }
+                        SendBar(model, actions, work, note, Modifier.onPlaced { sendTop[0] = it.positionInParent().y + sendPad }.padding(vertical = 12.dp), hint = !hintOnTop) { note = null }
                     }
                 } else {
                     curve(Modifier.weight(1f).padding(horizontal = 12.dp))
@@ -703,7 +788,9 @@ private fun SendBar(model: CutModel, actions: StemBoardActions, work: State<Stem
                 if (busy == null) TextButton(onClick = { dismissNote(); actions.dismissMessage() }, modifier = Modifier.testTag("cut_message_ok")) { Text(tr("OK")) }
             }
         }
-        if (model.single && hint) SpanHint()
+        // F20-B, CMA-06: at a large font the instruction gives its place to a message while it is shown (back with it
+        // gone), so the message and the four buttons under it are seen together.
+        if (model.single && hint && said == null) SpanHint()
         else if (!model.single) Text(
             if (sels.isEmpty()) tr("Coche des bouts pour les mettre sur un pad ou une piste.")
             else trCount(sels.size, "1 bout choisi · %2\$s au total", "%1\$d bouts choisis · %2\$s au total", sels.size, boardClock(model.chosenFrames).substringBefore('.')),

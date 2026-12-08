@@ -186,6 +186,8 @@ object I18n {
         // Lot C04 (CMA-45): « Annulé : … » after ↶ in the Mode simple.
         "c04",
         "f15", "f30", "f31", "f35",
+        "f21",
+        "f20b",
     )
 
     @Volatile

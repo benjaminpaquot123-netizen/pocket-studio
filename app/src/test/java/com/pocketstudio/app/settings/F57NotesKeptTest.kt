@@ -32,6 +32,7 @@ class F57NotesKeptTest {
     fun back() {
         val app = RuntimeEnvironment.getApplication()
         SettingsStore.update(app) { it.copy(language = Lang.FR, englishNotes = false) }
+        app.getSharedPreferences("notation", 0).edit().clear().commit()
         I18n.lang = Lang.FR
     }
 
@@ -42,13 +43,13 @@ class F57NotesKeptTest {
         compose.waitForIdle()
     }
 
-    private fun roundTrip(english: Boolean): Boolean {
+    private fun roundTrip(english: Boolean, start: Lang = Lang.KO, via: String = "en"): Boolean {
         val app = RuntimeEnvironment.getApplication()
         SettingsStore.load(app)
-        SettingsStore.update(app) { it.copy(language = Lang.KO, englishNotes = english) }
+        SettingsStore.update(app) { it.copy(language = start, englishNotes = english) }
         compose.setContent { PocketStudioTheme { LanguagePicker() } }
-        pick("en")
-        pick("ko")
+        pick(via)
+        pick(start.code)
         return SettingsStore.state.value.englishNotes
     }
 
@@ -57,4 +58,14 @@ class F57NotesKeptTest {
 
     @Test
     fun theLanguagesOwnNamesFollowWhenNothingWasChosen() = assertEquals("C D E (Korean's own) after English and back", true, roundTrip(english = true))
+
+    /** Fresh review: a round trip through a language whose own names are the chosen ones must not lose the choice. */
+    @Test
+    fun theChosenSolfegeStaysAfterASolfegeLanguage() = assertEquals("도레미 chosen in Korean, after French and back", false, roundTrip(english = false, via = "fr"))
+
+    @Test
+    fun theChosenLettersStayAfterAnEnglishLanguage() = assertEquals("C D E chosen in French, after English and back", true, roundTrip(english = true, start = Lang.FR, via = "en"))
+
+    @Test
+    fun frenchFollowsWhenNothingWasChosen() = assertEquals("Do Ré Mi (French's own) after English and back", false, roundTrip(english = false, start = Lang.FR, via = "en"))
 }

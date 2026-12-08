@@ -82,3 +82,4 @@
 - [ ] 2026-12-08 09 h 40 · BenStudio Test une fois toutes les réparations de la reprise totale entrées : un seul menu à l'entrée (plus de menus en double), et chaque correction contrôlée avant (tests ciblés, robot du tuto, écoute en direct, sièges IA) ; recette en paquets de 50 contrôles, un seul bouton en bas « Générer le rapport » qui rassemble toutes les parties faites. État : promis.
 - [x] 2026-12-08 Audit Fable (effort élevé) pour finir les réparations et BenStudio Test beaucoup plus vite : FABLE-VITESSE ouvert (session_014RxrDMVKWEiASxiNv7rJNJ), puis appliquer ses mesures.
 - [x] 2026-12-08 Re-audit du rapport ACCELERER.md : annulé par Benjamin (« pas de deuxième audit sauf si tu as un doute quand tu le liras ») ; le chef lit le rapport et n'ouvre un re-audit (Fable, effort élevé) qu'en cas de doute.
+- [ ] 2026-12-08 BenStudio Test v24 avec le reste (lots A, B et le menu unique du lot C), après la v23 envoyée tout de suite

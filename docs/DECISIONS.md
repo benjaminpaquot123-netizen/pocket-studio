@@ -1924,3 +1924,4 @@
 - 2026-12-08 : règles de l'audit Fable (ACCELERER.md) fondues dans les sections de base de CLAUDE.md (Benjamin : « applique l'audit dans les règles de base ») ; bloc « Accélération » supprimé, aucun contenu perdu. Retour arrière : revert de ce commit.
 - 2026-12-08 : coût FABLE-VITESSE 26,02 $ (au-dessus de 2 $) : audit unique demandé par Benjamin (« open bar »), pas un lot de réparation ; taille des lots déjà changée (6 défauts) par ses conclusions. Retour arrière : aucun.
 - 2026-12-08 : fusion 631d1934 mal nommée pardonnée dans garde-integration.sh (réponse « A » de Benjamin) ; retour arrière : retirer la ligne du pardon.
+- 2026-12-08 · BenStudio Test v23 compilée en local depuis ccr 2fda455e (code identique à 1f4d025e, CI 1091 verte), sur demande de Benjamin (« Compile déjà tout ce qui est prêt. Et tu fera un autre avec le reste ») ; la version finale (lots A, B, C) suivra en v24 ; retour arrière : renvoyer la v22.

@@ -192,11 +192,11 @@ object SettingsStore {
 
     /**
      * Back to the defaults (the guide is not shown again). The notes keep the language's naming,
-     * as the language picker sets it (C D E in English and Dutch).
+     * as the language picker sets it (Do Ré Mi in French, Italian, Spanish…; C D E in English and Dutch).
      */
     fun reset(context: Context) = update(context) {
         AppSettings(
-            guideSeen = true, language = it.language, favouriteFx = it.favouriteFx, englishNotes = it.language != com.pocketstudio.model.i18n.Lang.FR,
+            guideSeen = true, language = it.language, favouriteFx = it.favouriteFx, englishNotes = !it.language.solfege,
             // How the app is laid out is not a « setting » to lose by resetting the others.
             simpleMode = it.simpleMode,
         )

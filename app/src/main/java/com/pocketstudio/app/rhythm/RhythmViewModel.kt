@@ -1121,9 +1121,18 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      */
     fun simpleMelodyTrack(): Int? {
         val p = project.value
-        com.pocketstudio.model.SimpleMelody.trackOf(p)?.let { selectTrack(it); return it }
+        // DIALOG-131: the melody track the user is on (a sound just chosen on it) gives « Ma mélodie » its sound.
+        val chosen = track.takeIf { id -> id != 0 && p.instrumentTracks.any { it.id == id && it.name != com.pocketstudio.model.SimpleMelody.NAME && isMelodyName(it.name) } }
+        com.pocketstudio.model.SimpleMelody.trackOf(p)?.let { mine ->
+            if (chosen != null) {
+                val next = com.pocketstudio.model.SimpleMelody.withSoundOf(p, chosen, mine)
+                if (next !== p) { session.edit { next }; pushTracks(); pushMixer() }
+            }
+            selectTrack(mine)
+            return mine
+        }
         // Round 3 (n° 26): the first track (« Synthé », the style's melody at times) counts too.
-        val like = p.instrumentTracks.lastOrNull { isMelodyName(it.name) }?.id
+        val like = chosen ?: p.instrumentTracks.lastOrNull { isMelodyName(it.name) }?.id
         val style = com.pocketstudio.app.library.styleOfProject(p.name)?.let(com.pocketstudio.model.StarterWizard::style)
         val next = com.pocketstudio.model.SimpleMelody.add(p, like, style) ?: run {
             _notice.value = tr("Huit pistes d'instruments au maximum : supprime-en une pour en ajouter une autre.")
@@ -12503,5 +12512,8 @@ internal fun journalPan(pan: Float): String = when {
 internal fun isMelodyName(name: String): Boolean {
     val french = com.pocketstudio.model.i18n.I18n.frenchOf(name.trim())
     val words = listOf("Lead", "Mélodie", com.pocketstudio.model.TrackKind.Melody.trackName)
-    return words.any { w -> french == w || french.startsWith("$w ") }
+    // DIALOG-131 (hi): a translated name can stand for two French words (« मेलोडी »), so the shown word counts too.
+    val shown = name.trim()
+    val melody = tr("Mélodie")
+    return shown == melody || shown.startsWith("$melody ") || words.any { w -> french == w || french.startsWith("$w ") }
 }

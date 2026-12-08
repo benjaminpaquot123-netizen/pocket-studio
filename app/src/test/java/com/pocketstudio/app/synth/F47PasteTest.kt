@@ -34,8 +34,12 @@ class F47PasteTest {
         val board = NoteClipboard(fiveBars.filter { it.start < bar }, bars = 1, fromBar = 0)
         // Bars 2 to 4 in sight (index 1 to 3), bar 2 taken: bar 3, the next free one in sight.
         assertEquals(2, pasteBarInSight(clip, board, 1, 100f, 400f, 100f, bar, 15))
-        // Bars 1 and 2 in sight, both taken, bar 3 just out of sight: stays on the bar asked.
-        assertEquals(0, pasteBarInSight(clip, board, 0, 0f, 200f, 100f, bar, 15))
+        // Bars 1 and 2 in sight, both taken, bar 3 just out of sight. L03 (SONS-44): the copied bar pasted on itself
+        // took the place of the same notes (none more): bar 3, the first free one past the sight.
+        assertEquals(2, pasteBarInSight(clip, board, 0, 0f, 200f, 100f, bar, 15))
+        // A paste that is not the notes already there stays on the bar asked (its replacing said before the touch).
+        val other = NoteClipboard(listOf(Note(t, 2 * t, 60)), bars = 1, fromBar = 4)
+        assertEquals(0, pasteBarInSight(clip, other, 0, 0f, 200f, 100f, bar, 15))
     }
 
     @Test

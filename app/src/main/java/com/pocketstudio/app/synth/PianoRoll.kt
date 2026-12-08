@@ -175,8 +175,17 @@ internal fun pasteBarInSight(clip: NoteClip, board: com.pocketstudio.model.NoteC
     if (barTicks <= 0 || board.notes.isEmpty() || right <= left || barPx <= 0f) return bar
     val first = (left / barPx).toInt().coerceIn(0, lastBar)
     val last = (kotlin.math.ceil(right / barPx).toInt() - 1).coerceIn(first, lastBar)
-    return (sequenceOf(bar) + (bar + 1..last).asSequence() + (first until bar).asSequence())
-        .firstOrNull { !landsOnNotes(clip, board, it, barTicks) } ?: bar
+    val found = (sequenceOf(bar) + (bar + 1..last).asSequence() + (first until bar).asSequence())
+        .firstOrNull { !landsOnNotes(clip, board, it, barTicks) }
+    if (found != null) return found
+    // L03 (SONS-44): every bar in sight taken and the paste on [bar] only the notes already there (the copied bar
+    // pasted on itself took their place: no note more): the next bar where it lands on none, just past the sight.
+    val at = bar * barTicks
+    val taken = (clip.notes + clip.hidden).mapTo(HashSet()) { it.start to it.pitch }
+    if (board.notes.all { (at + it.start to it.pitch) in taken }) {
+        return (bar + 1..maxOf(bar, lastBar - board.bars + 1)).firstOrNull { !landsOnNotes(clip, board, it, barTicks) } ?: bar
+    }
+    return bar
 }
 
 /**
@@ -184,10 +193,16 @@ internal fun pasteBarInSight(clip: NoteClip, board: com.pocketstudio.model.NoteC
  * on top of the other (the tester got overlapping notes). Undone in one touch like any paste.
  */
 internal fun pasteReplacing(clip: NoteClip, board: com.pocketstudio.model.NoteClipboard, bar: Int, barTicks: Int): NoteEdits.Result {
-    val at = bar.coerceAtLeast(0) * barTicks
-    val kept = clip.notes.filterNot { n -> board.notes.any { p ->
-        n.pitch == p.pitch && n.start < at + p.start + p.length && at + p.start < n.end } }
+    val gone = replacedBy(clip, board, bar, barTicks).toSet()
+    val kept = if (gone.isEmpty()) clip.notes else clip.notes.filterNot { it in gone }
     return NoteEdits.pasteOnBar(if (kept.size == clip.notes.size) clip else clip.copy(notes = kept), board, bar, barTicks)
+}
+
+/** L03 (SONS-44): the notes of [clip] a paste of [board] on [bar] takes the place of ([pasteReplacing]), said before the touch. */
+internal fun replacedBy(clip: NoteClip, board: com.pocketstudio.model.NoteClipboard, bar: Int, barTicks: Int): List<Note> {
+    val at = bar.coerceAtLeast(0) * barTicks
+    return clip.notes.filter { n -> board.notes.any { p ->
+        n.pitch == p.pitch && n.start < at + p.start + p.length && at + p.start < n.end } }
 }
 
 /**
@@ -519,6 +534,8 @@ fun PianoRoll(
                     } ?: bar
                 }
             }
+            // L03 (SONS-44): the notes a paste standing still takes the place of, said under « Coller » before the touch.
+            val replaces = if (board == null || playBar >= 0) 0 else replacedBy(clip, board, pasteBar, barTicks).size
             val paste: () -> NoteEdits.Result? = {
                 board?.let { b ->
                     (if (playBar >= 0) NoteEdits.pasteOnBar(clip, b, pasteBar, barTicks) else pasteReplacing(clip, b, pasteBar, barTicks)).also { r ->
@@ -528,10 +545,10 @@ fun PianoRoll(
                 }
             }
             if (selectMode || selection.isNotEmpty()) {
-                SelectionBar(clip, selection, board, pasteBar, grid, chipColors, tablet,
+                SelectionBar(clip, selection, board, pasteBar, replaces, grid, chipColors, tablet,
                     select = { selection = it }, copy = { NoteEdits.toClipboard(selection, barTicks)?.let(copyNotes) }, paste = paste, apply = apply)
             } else {
-                if (board != null) PasteRow(board, pasteBar, paste)
+                if (board != null) PasteRow(board, pasteBar, replaces, paste)
                 // Tour 6 lot 1 (T16), v2: « Basse en fantôme » second, in sight whole (it was the end of a row scrolled sideways,
                 // « Bas… » under the fading edge). The row still scrolls: wrapped, its extra line pushed the grid out of a
                 // phone's screen (the portal's self-test, BenchTour1Test).
@@ -638,6 +655,7 @@ private fun SelectionBar(
     selection: Set<Note>,
     clipboard: com.pocketstudio.model.NoteClipboard?,
     pasteBar: Int,
+    replaces: Int,
     grid: Int,
     chipColors: androidx.compose.material3.SelectableChipColors,
     wrap: Boolean,
@@ -695,6 +713,7 @@ private fun SelectionBar(
             Text(tr("Plus de place : allonge la boucle pour que tout y tienne."), style = MaterialTheme.typography.bodySmall, color = Neon.Amber,
                 modifier = Modifier.testTag("paste_no_room"))
         }
+        if (clipboard != null) PasteReplaces(replaces, pasteBar)
     }
 }
 
@@ -703,7 +722,7 @@ private fun SelectionBar(
  * mes. N » when nothing is chosen.
  */
 @Composable
-private fun PasteRow(board: com.pocketstudio.model.NoteClipboard, pasteBar: Int, paste: () -> NoteEdits.Result?) {
+private fun PasteRow(board: com.pocketstudio.model.NoteClipboard, pasteBar: Int, replaces: Int, paste: () -> NoteEdits.Result?) {
     var noRoom by rememberSaveable { mutableStateOf(false) }
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.testTag("paste_row")) {
         val what = trCount(board.notes.size, "%d note", "%d notes")
@@ -716,6 +735,17 @@ private fun PasteRow(board: com.pocketstudio.model.NoteClipboard, pasteBar: Int,
     if (noRoom) {
         Text(tr("Plus de place : allonge la boucle pour que tout y tienne."), style = MaterialTheme.typography.bodySmall, color = Neon.Amber)
     }
+    PasteReplaces(replaces, pasteBar)
+}
+
+/** L03 (SONS-44): a paste that takes the place of notes says how many, before the touch (« Annuler » gives them back). */
+@Composable
+private fun PasteReplaces(replaces: Int, pasteBar: Int) {
+    if (replaces <= 0) return
+    Text(
+        trCount(replaces, "Coller mes. %2\$d remplace 1 note (↶ la rend).", "Coller mes. %2\$d remplace %1\$d notes (↶ les rend).", replaces, pasteBar + 1),
+        style = MaterialTheme.typography.bodySmall, color = Neon.Amber, modifier = Modifier.testTag("paste_replaces"),
+    )
 }
 
 /** Phase 37: the bars' numbers over the grid; a touch picks a bar's notes and where a paste goes. */

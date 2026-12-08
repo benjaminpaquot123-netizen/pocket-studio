@@ -21,7 +21,7 @@
   "Accords du morceau": "गाने के कॉर्ड्स",
   "Tonalité : %s. Les pistes qui suivent changent avec les accords, dans toutes les parties.": "Key: %s। फ़ॉलो करने वाले ट्रैक्स कॉर्ड्स के साथ बदलते हैं, हर पार्ट में।",
   "Appliquer à tout le morceau": "पूरे गाने पर लगाओ",
-  "Tu écoutes les nouveaux accords. « Appliquer » les garde (une étape à annuler), « Annuler » remet ceux d'avant.": "तुम नए कॉर्ड्स सुन रहे हो। “लगाओ” इन्हें रखता है (एक अनडू स्टेप), “कैंसल” पुराने वापस लाता है।",
+  "Tu écoutes les nouveaux accords. « Appliquer » les garde (une étape à annuler), « Annuler » remet ceux d'avant.": "तुम नए कॉर्ड्स सुन रहे हो। “लगाओ” इन्हें रखता है (एक ↶ बटन स्टेप), “रद्द करो” पुराने वापस लाता है।",
   "Touche une progression : tu l'entends tout de suite, sur tout le morceau, avant de l'appliquer.": "एक प्रोग्रेशन पर टैप करो: लगाने से पहले ही तुम इसे पूरे गाने पर तुरंत सुनते हो।",
   "Progression pour tout le morceau": "पूरे गाने के लिए प्रोग्रेशन",
   "Partie par partie (une case = une mesure)": "पार्ट-दर-पार्ट (एक खाना = एक बार)",

@@ -262,14 +262,16 @@ fun RemixScreen(
     val context = androidx.compose.ui.platform.LocalContext.current
     val pick: () -> Unit = { if (ui.modelInstalled) actions.pickSong() else modelAsk = MODEL_ASK_PICK }
     // Lot F52, DIALOG-57: the download alone opens the song's choice once the model is in (not after a cancel or a failure).
-    var pickWhenReady by rememberSaveable { mutableStateOf(false) }
-    val downloadThenPick: () -> Unit = { pickWhenReady = true; actions.downloadModel() }
+    // 0: nothing asked; 1: download asked; 2: the download was seen under way (only a real download ends in the choice).
+    var pickWhenReady by rememberSaveable { mutableStateOf(0) }
+    val downloadThenPick: () -> Unit = { pickWhenReady = 1; actions.downloadModel() }
     val download: () -> Unit = { if (onMobileData(context)) modelAsk = MODEL_ASK_DOWNLOAD else downloadThenPick() }
     androidx.compose.runtime.LaunchedEffect(pickWhenReady, ui.modelInstalled, ui.state) {
-        if (!pickWhenReady) return@LaunchedEffect
+        if (pickWhenReady == 0) return@LaunchedEffect
         when {
-            ui.state is SeparationState.Failed || ui.state is SeparationState.Cancelled -> pickWhenReady = false
-            ui.modelInstalled && ui.state == SeparationState.Idle -> { pickWhenReady = false; actions.pickSong() }
+            ui.state is SeparationState.Failed || ui.state is SeparationState.Cancelled -> pickWhenReady = 0
+            ui.state is SeparationState.DownloadingModel -> pickWhenReady = 2
+            pickWhenReady == 2 && ui.modelInstalled && ui.state == SeparationState.Idle -> { pickWhenReady = 0; actions.pickSong() }
         }
     }
     modelAsk?.let { asked ->

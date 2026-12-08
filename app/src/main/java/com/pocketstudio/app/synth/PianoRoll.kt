@@ -157,13 +157,38 @@ internal fun freePasteBar(clip: NoteClip, board: com.pocketstudio.model.NoteClip
     return (bar..maxOf(bar, lastBar - board.bars + 1)).firstOrNull(::free) ?: bar
 }
 
-/** Lot F47 (SONS-42, SONS-43): the bar a paste goes on while the roll stands still. */
-internal fun pasteBarInSight(clip: NoteClip, board: com.pocketstudio.model.NoteClipboard, bar: Int, left: Float, right: Float,
-    barPx: Float, barTicks: Int, lastBar: Int): Int = freePasteBar(clip, board, bar, barTicks, lastBar)
+/** Lot F47: a note of [board] pasted on [bar] would overlap a note of the same pitch already in [clip]. */
+private fun landsOnNotes(clip: NoteClip, board: com.pocketstudio.model.NoteClipboard, bar: Int, barTicks: Int): Boolean {
+    val at = bar * barTicks
+    return board.notes.any { p -> (clip.notes + clip.hidden).any { n ->
+        n.pitch == p.pitch && n.start < at + p.start + p.length && at + p.start < n.end } }
+}
 
-/** Lot F47 (SONS-43): [board] pasted on [bar]. */
-internal fun pasteReplacing(clip: NoteClip, board: com.pocketstudio.model.NoteClipboard, bar: Int, barTicks: Int): NoteEdits.Result =
-    NoteEdits.pasteOnBar(clip, board, bar, barTicks)
+/**
+ * Lot F47 (SONS-42, SONS-43): the bar a paste goes on while the roll stands still, from [bar] ([pasteBarFor]'s, in
+ * sight): itself when the pasted notes land on none there, else the first such bar in sight ([left] to [right] pixels,
+ * [barPx] a bar), else [bar] all the same ([pasteReplacing] then takes the place of the notes there). Never a free bar
+ * far out of sight: at bar 2, the edit bar offered « Coller mes. 6 » (seat t9-27), and the ruler lit another bar.
+ */
+internal fun pasteBarInSight(clip: NoteClip, board: com.pocketstudio.model.NoteClipboard, bar: Int, left: Float, right: Float,
+    barPx: Float, barTicks: Int, lastBar: Int): Int {
+    if (barTicks <= 0 || board.notes.isEmpty() || right <= left || barPx <= 0f) return bar
+    val first = (left / barPx).toInt().coerceIn(0, lastBar)
+    val last = (kotlin.math.ceil(right / barPx).toInt() - 1).coerceIn(first, lastBar)
+    return (sequenceOf(bar) + (bar + 1..last).asSequence() + (first until bar).asSequence())
+        .firstOrNull { !landsOnNotes(clip, board, it, barTicks) } ?: bar
+}
+
+/**
+ * Lot F47 (SONS-43): [board] pasted on [bar], in the place of the notes there it would overlap (same pitch): never one
+ * on top of the other (the tester got overlapping notes). Undone in one touch like any paste.
+ */
+internal fun pasteReplacing(clip: NoteClip, board: com.pocketstudio.model.NoteClipboard, bar: Int, barTicks: Int): NoteEdits.Result {
+    val at = bar.coerceAtLeast(0) * barTicks
+    val kept = clip.notes.filterNot { n -> board.notes.any { p ->
+        n.pitch == p.pitch && n.start < at + p.start + p.length && at + p.start < n.end } }
+    return NoteEdits.pasteOnBar(if (kept.size == clip.notes.size) clip else clip.copy(notes = kept), board, bar, barTicks)
+}
 
 /**
  * Lot F17 (SONS-15): a finger at [x] is on the right edge of a note drawn from [startPx] to [endPx]: within [edgePx] of
@@ -485,13 +510,18 @@ fun PianoRoll(
                     val lastBar = NoteClip.MAX_STEPS / barSteps - 1
                     val bar = pasteBarFor(playBar, targetBar, hScroll.value.toFloat(), hScroll.value.toFloat() + hScroll.viewportSize,
                         stepPxNow * barSteps, lastBar)
-                    // F17 (SONS-44): never on the notes already there (merged, they were lost): the next free bar.
-                    board?.let { freePasteBar(clip, it, bar, barTicks, lastBar) } ?: bar
+                    // F17 (SONS-44): while playing, never on the notes already there (merged, they were lost): the
+                    // next free bar. F47 (SONS-42, SONS-43): the roll standing still, a bar in sight, the ruler lights it.
+                    board?.let {
+                        if (playBar >= 0) freePasteBar(clip, it, bar, barTicks, lastBar)
+                        else pasteBarInSight(clip, it, bar, hScroll.value.toFloat(), hScroll.value.toFloat() + hScroll.viewportSize,
+                            stepPxNow * barSteps, barTicks, lastBar)
+                    } ?: bar
                 }
             }
             val paste: () -> NoteEdits.Result? = {
                 board?.let { b ->
-                    NoteEdits.pasteOnBar(clip, b, pasteBar, barTicks).also { r ->
+                    (if (playBar >= 0) NoteEdits.pasteOnBar(clip, b, pasteBar, barTicks) else pasteReplacing(clip, b, pasteBar, barTicks)).also { r ->
                         if (r.selection.isNotEmpty()) apply(r, null)
                         targetBar = pasteBar + b.bars
                     }
@@ -571,7 +601,9 @@ fun PianoRoll(
                         sight = rollSight.value, chords = chordMode,
                     )
                 }
-                BarRuler(clip, hScroll, stepWidth, keysWidth, if (selection.isNotEmpty() || selectMode) targetBar else -1, barSteps) { bar ->
+                // F47 (SONS-43): with notes to paste, the bar lit is the one « Coller » names.
+                BarRuler(clip, hScroll, stepWidth, keysWidth,
+                    if (selection.isNotEmpty() || selectMode) (if (board != null) pasteBar else targetBar) else -1, barSteps) { bar ->
                     // Tour 9, T8: while the tutorial waits for dotted notes, a bar touched does not choose its notes (the
                     // selection's tools would push the line and the grid down under the finger).
                     if (tutoOn && !selectMode && selection.isEmpty() && hints.any { h -> clip.notes.none { n -> n.pitch == h.pitch && n.start == h.start } }) return@BarRuler

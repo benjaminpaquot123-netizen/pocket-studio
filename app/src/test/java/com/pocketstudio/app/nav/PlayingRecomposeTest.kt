@@ -221,6 +221,9 @@ class PlayingRecomposeTest {
         h.start()
         tap("tab_Structure")
         tap("structure_parts")
+        // The song plays from its first part, as after ▶ (the engine says which part; here the test does).
+        val session = flow<com.pocketstudio.app.rhythm.SessionUi>("_sessionUi")
+        session.value = session.value.copy(songIndex = 0)
         check("Structure", playing(), max = STRUCTURE_MAX)
         assertOwnLayers("song_progress")
         assertOwnLayers(prefix = "part_fill_")
@@ -259,6 +262,7 @@ class PlayingRecomposeTest {
          */
         const val SIMPLE_MIX_MAX = 160
         const val PROJECTS_MAX = 0
-        const val STRUCTURE_MAX = 400
+        /** C2-D5: 134 measured (the rows change when the part playing changes, not at each step). */
+        const val STRUCTURE_MAX = 160
     }
 }

@@ -302,7 +302,7 @@ fun CutScreen(
             val sendPad = with(androidx.compose.ui.platform.LocalDensity.current) { 12.dp.toPx() }
             Column(Modifier.fillMaxSize()) {
                 CutHeader(ui, model, actions, work) { actions.stop(); onClose() }
-                if (pinChips) androidx.compose.foundation.layout.Box(Modifier.padding(start = 12.dp, end = 12.dp, bottom = 8.dp)) {
+                if (pinChips && !wide) androidx.compose.foundation.layout.Box(Modifier.padding(start = 12.dp, end = 12.dp, bottom = 8.dp)) {
                     StemChips(model, top = 0.dp) { actions.stop() }
                 }
                 @Composable

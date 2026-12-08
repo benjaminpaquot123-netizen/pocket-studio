@@ -35,6 +35,9 @@ import com.pocketstudio.model.sceneTitle
 import com.pocketstudio.model.audioSpans
 import com.pocketstudio.model.songStepOf
 import androidx.compose.runtime.remember
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.focusTarget
 import com.pocketstudio.app.synth.TracksUi
 import com.pocketstudio.app.synth.NotesUi
 import com.pocketstudio.app.synth.PianoRollActions
@@ -240,6 +243,37 @@ internal fun NoticeDialog(
         },
     )
 }
+
+/** F01, SEA-83: the studio's fields; Retour while one has the focus (the keyboard up) only lets it go. */
+@Composable
+internal fun typingBack(): Modifier {
+    var typing by remember { mutableStateOf(false) }
+    val parking = remember { androidx.compose.ui.focus.FocusRequester() }
+    val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
+    // Registered after the studio's own Retour (home, the tutorial's panel, the Guide): it goes first. The focus is parked
+    // on the studio itself (cleared, the window would hand it back to the first field out of touch mode).
+    androidx.activity.compose.BackHandler(enabled = typing) { keyboard?.hide(); runCatching { parking.requestFocus() } }
+    return Modifier.onFocusChanged { typing = it.hasFocus && !it.isFocused }.focusRequester(parking).focusTarget()
+}
+
+/**
+ * F01 (GRILLE-PAD): the pad the drum grid turns to at a tutorial step's start, from the step's place ([place], where
+ * « Je le fais » goes) and the pad its check names ([stepPad]).
+ */
+internal fun tutoGridPad(place: com.pocketstudio.app.tuto.TutoGo?, stepPad: Int?): Int? =
+    // The place's pad is the dotted cells' (or the roll's own role: a clap roll on the clap, not the snare).
+    place?.pad ?: stepPad
+
+/**
+ * F01 (TUTOB-31): the names the tutorial's kit puts on its pads, from [sounds] (pad -> pack id, sound): (pack id,
+ * name, sound) per pad.
+ */
+internal fun tutoKitNamed(
+    target: com.pocketstudio.model.tuto.TutoTarget,
+    sounds: Map<Int, Pair<String, com.pocketstudio.model.PackSound>>,
+): Map<Int, Triple<String, String, com.pocketstudio.model.PackSound>> =
+    // The pads carry the style's name, the one the card offers (« Mettre les sons du kit Techno »), not each pack's.
+    sounds.mapValues { (_, v) -> Triple(v.first, target.style.name, v.second) }
 
 /**
  * Tour 11, F131-cov: whether the Sons tab's « Notes » view takes Back. Whatever lies over it (the timeline, the Guide,
@@ -874,6 +908,10 @@ fun AppRoot() {
             tabAsked = true
             if (id == rhythmVm.projectId) tutoResumeHere = true else { rhythmVm.stop(); openProject(id) }
             return@start
+        }
+        // TUTOA-61: another course under way stays where it is; the song that holds it is said as this one starts.
+        com.pocketstudio.app.tuto.TutoResume.underWay(projectsVm.state.value.projects, tutoStore::load).firstOrNull()?.let {
+            Toast.makeText(context, com.pocketstudio.app.tuto.TutoResume.line(it), Toast.LENGTH_LONG).show()
         }
         // Only the tutorial's project is seen: from now on, a plain background until it opens.
         switching = true
@@ -2050,13 +2088,27 @@ fun AppRoot() {
     // card went away without a word. The lesson still goes on with the built-in sounds, and the card stays to say so,
     // its button trying again (« Mettre les sons du kit … sur les pads ») and « Plus tard » putting it away.
     var tutoKitFailed by remember(tutoKitStyle) { mutableStateOf(false) }
+    // Lot F02, TUTOA-21 (tour 3, seat lotB/d: « chargement 0 % puis la carte disparaît, le kit reste Studio »): the bar
+    // was the mean of the packs still missing, so it went back each time one landed, and the card went away once the last
+    // one was on the phone, while its sounds still went on the pads. The packs asked for are kept: the bar runs over all of
+    // them (one on the phone counts whole), and stays at 100 % until the kit is on the pads (or its failure said).
+    var tutoKitPacks by remember(tutoKitStyle) { mutableStateOf<List<String>>(emptyList()) }
+    var tutoKitBusy by remember(tutoKitStyle) { mutableStateOf(false) }
     val tutoKitLoad: (com.pocketstudio.model.tuto.TutoTarget) -> Unit = { target ->
-        val names = tutoPacks.installed.associate { it.id to it.name }
-        val sounds = com.pocketstudio.model.tuto.TutoKit.sounds(target, tutoPacks.installed).mapValues { (_, v) -> Triple(v.first, names[v.first] ?: v.first, v.second) }
+        val sounds = tutoKitNamed(target, com.pocketstudio.model.tuto.TutoKit.sounds(target, tutoPacks.installed))
+        tutoKitBusy = true
         rhythmVm.loadTutoKit(sounds) { ok ->
             tuto.setKit(if (ok) com.pocketstudio.model.tuto.TutoProgress.KIT_PACK else com.pocketstudio.model.tuto.TutoProgress.KIT_BUILT_IN)
             tutoKitFailed = !ok
+            tutoKitBusy = false
+            tutoKitPacks = emptyList()
         }
+    }
+    val tutoKitHeld = tutoKitPacks.isNotEmpty() && !tutoKitFailed && (tutoKitBusy ||
+        tutoKitOffer == com.pocketstudio.model.tuto.TutoKit.Offer.Apply || tutoKitPacks.any { it in tutoPacks.downloading })
+    val tutoKitBar: Float? = if (!tutoKitHeld) null else {
+        val onPhone = tutoPacks.installed.map { it.id }.toSet()
+        tutoKitPacks.sumOf { id -> (if (id in onPhone) 1f else tutoPacks.downloading[id] ?: 0f).toDouble() }.toFloat() / tutoKitPacks.size
     }
     LaunchedEffect(tutoKitOffer) {
         val style = tutoKitStyle ?: return@LaunchedEffect
@@ -2069,7 +2121,7 @@ fun AppRoot() {
     }
     // Tour 9 (T15): the kit's card came back on every step, over the words' definitions. It shows on the step it first
     // came on; going on to another step without an answer is « Plus tard » (the built-in sounds, the card gone for good).
-    val tutoKitCardUp = tutoKitFailed || tutoKitOffer == com.pocketstudio.model.tuto.TutoKit.Offer.Ask ||
+    val tutoKitCardUp = tutoKitFailed || tutoKitHeld || tutoKitOffer == com.pocketstudio.model.tuto.TutoKit.Offer.Ask ||
         (tutoKitOffer as? com.pocketstudio.model.tuto.TutoKit.Offer.Download)?.missing?.isNotEmpty() == true
     var tutoKitFirstStep by rememberSaveable(tutoKitStyle) { mutableStateOf<String?>(null) }
     val tutoKitStepNow = tutoKitUi?.current?.id
@@ -2101,10 +2153,12 @@ fun AppRoot() {
     // Testers (lot « tuto 3 »): the step's control brought into view, ringed or not (its screen may take a few frames).
     var tutoReveal by remember { mutableStateOf<List<String>?>(null) }
     // n° 20: the place of the step last brought into view, where « Montre-moi »'s finger goes.
-    var tutoPlace by remember { mutableStateOf<List<String>>(emptyList()) }
+    // F02 (TUTOB-57): stamped with its step; another step's place is never the finger's (notes, effects, key steps
+    // bring nothing into view and kept the former step's place).
+    var tutoPlace by remember { mutableStateOf<Pair<String?, List<String>>>(null to emptyList()) }
     LaunchedEffect(tutoReveal) {
         val ids = tutoReveal ?: return@LaunchedEffect
-        tutoPlace = ids
+        tutoPlace = tuto.ui.value?.current?.id to ids
         // Tour 9, series 4 (T3, jump_up « Drop 2 »): a reveal asked for the screen shown that only started once the
         // user had gone to another one (« Créer la piste » opening the keyboard) looked there for the song's buttons.
         // Leaving the screen ends it: there is nothing of it to bring into view any more.
@@ -2208,7 +2262,8 @@ fun AppRoot() {
         com.pocketstudio.app.tuto.TutoHints.fading = tutoUi?.demoCells?.let { (lane, cells) -> Triple(lane, cells, tutoUi?.fade ?: 0f) }
     }
     // A drum step shows its pad on the grid (its dotted cells in sight), without leaving the screen shown.
-    LaunchedEffect(tutoUi?.current?.id) { tutoUi?.pad?.let(rhythmVm::selectPad) }
+    // F01 (GRILLE-PAD): the pad the card names (a roll's own role, the dotted cells' pad), not always the step's first.
+    LaunchedEffect(tutoUi?.current?.id) { tutoGridPad(tuto.place(), tutoUi?.pad)?.let(rhythmVm::selectPad) }
     // Testers (lot « tuto 3 »): a new step's control brought into view when it is on the screen shown (the
     // grid was all under the panel), without a ring nor another screen.
     LaunchedEffect(tutoUi?.current?.id) {
@@ -2336,8 +2391,12 @@ fun AppRoot() {
             is com.pocketstudio.app.guide.GuideGo.Pad -> { if (tab != AppTab.Rythme) aloneTabByGuide = AppTab.Rythme; go(AppTab.Rythme); guidePad = g.lane }
             com.pocketstudio.app.guide.GuideGo.AcidSound -> acidSheetOpen = true
             // Audit final: « Générer une ligne Acid 303 » makes the line (a song without one), then offers its sounds.
+            // F01 (SEA-72): the line is written whenever the 303 has none (a bass track beside it no longer
+            // stops it), then its own screen shows it under its sounds' sheet (closed, the new line in sight).
             com.pocketstudio.app.guide.GuideGo.AcidGenerate -> {
-                if (!com.pocketstudio.model.guide.GuideStart.bassline(rhythmVm.project.value)) rhythmVm.generateAcid()
+                if (com.pocketstudio.app.guide.GuideNav.needsAcidLine(rhythmVm.project.value)) rhythmVm.generateAcid()
+                go(AppTab.Acide)
+                guideOpen = false
                 acidSheetOpen = true
             }
             is com.pocketstudio.app.guide.GuideGo.Notes -> { melodyShownFor = rhythmVm.projectId; rhythmVm.selectTrack(g.track); notesRequest++; go(AppTab.Synthe); guideOpen = false }
@@ -2414,7 +2473,8 @@ fun AppRoot() {
                     if (g.spot) tutoSpot = ids else tutoReveal = ids
                 }
                 g.open != null -> {
-                    guideGo(com.pocketstudio.app.guide.GuideNav.go(g.open, rhythmVm.project.value, simpleNow))
+                    // F01 (TUTOB-22): the 303's step opens its screen (the line written there), not only its sounds.
+                    guideGo(com.pocketstudio.app.guide.GuideNav.tutoGo(g.open, rhythmVm.project.value, simpleNow))
                     // No card to close (owner: « Le Guide t'attend… » + « Compris » each time): a ring that goes by itself.
                     val lit = tutoPlaceFor(guideSpot, tuto.ui.value?.current?.check)
                     guideSpot = null
@@ -2442,6 +2502,8 @@ fun AppRoot() {
     androidx.activity.compose.BackHandler(enabled = guideOpen && guideShown && !sheetOver) { guideOpen = false }
     androidx.activity.compose.BackHandler(enabled = guideSpot != null && !sheetOver) { guideSpot = null }
     androidx.activity.compose.BackHandler(enabled = helpLabels && !sheetOver) { helpLabels = false }
+    // F01, SEA-83 (« perdu », the song's name on « Envoyer » being typed): Retour drops the keyboard, never the project.
+    val studioTyping = typingBack()
     val guideActions = com.pocketstudio.app.guide.GuidePanelActions(
         toggle = {
             guideOpen = !guideOpen
@@ -2503,7 +2565,7 @@ fun AppRoot() {
     androidx.compose.runtime.CompositionLocalProvider(com.pocketstudio.app.learn.LocalSpots provides spots, com.pocketstudio.ui.LocalBreath provides breath) {
     // A new mode draws every screen again (their names and words change; the project does not).
     androidx.compose.runtime.key(simple) {
-    Box(Modifier.fillMaxSize()) {
+    Box(Modifier.fillMaxSize().then(studioTyping)) {
     // Tour 9 (D02, D13, D14): the screen's top bar ends here and the tuto panel's bottom is there (window px, neither depends
     // on the panel's height): the panel never takes more than what leaves the screen its least room ([TutoPanel]'s ceiling).
     var tutoTopEnd by remember { androidx.compose.runtime.mutableFloatStateOf(0f) }
@@ -2725,24 +2787,26 @@ fun AppRoot() {
                     // catalogue while the user read and took the panel's place; the touch meant for « Lire la suite » or
                     // « Écouter l'exemple » seconds later landed on it. It is now a block at the end of the step's words,
                     // inside the panel: the panel, its words and its buttons never move or go away for it.
-                    val kitCard = kitTarget != null && (kitMissing.isNotEmpty() || tutoKitOffer == com.pocketstudio.model.tuto.TutoKit.Offer.Ask || tutoKitFailed)
+                    val kitCard = kitTarget != null && (kitMissing.isNotEmpty() || tutoKitOffer == com.pocketstudio.model.tuto.TutoKit.Offer.Ask || tutoKitFailed || tutoKitHeld)
                     val kitBlock: (@Composable () -> Unit)? = if (!kitCard) null else { {
                         val loading = kitLoading
+                        val bar = tutoKitBar ?: if (loading.isEmpty()) null else loading.sum() / kitMissing.size
                         com.pocketstudio.app.tuto.TutoKitCard(
                             style = com.pocketstudio.app.tuto.tutoText(kitTarget.style.name),
                             size = tr("%d Mo", ((kitMissing.sumOf { it.sizeBytes } + 500_000) / 1_000_000).coerceAtLeast(1)),
-                            progress = if (loading.isEmpty()) null else loading.sum() / kitMissing.size,
-                            error = if (tutoKitFailed) tr("Le kit n'a pas pu se charger : le tuto garde les sons intégrés.") else tutoPacks.message?.takeIf { loading.isEmpty() },
+                            progress = bar,
+                            error = if (tutoKitFailed) tr("Le kit n'a pas pu se charger : le tuto garde les sons intégrés.") else tutoPacks.message?.takeIf { bar == null },
                             download = {
                                 if (tutoKitFailed) {
                                     tutoKitLoad(kitTarget)
                                 } else {
                                     tutoKitAsked = true
+                                    tutoKitPacks = kitMissing.map { it.id }
                                     kitMissing.forEach { libraryVm.downloadPack(it.id) }
                                 }
                             },
-                            later = { if (tutoKitFailed) tutoKitFailed = false else tuto.setKit(com.pocketstudio.model.tuto.TutoProgress.KIT_BUILT_IN) },
-                            onPhone = kitMissing.isEmpty(),
+                            later = { tutoKitPacks = emptyList(); if (tutoKitFailed) tutoKitFailed = false else tuto.setKit(com.pocketstudio.model.tuto.TutoProgress.KIT_BUILT_IN) },
+                            onPhone = kitMissing.isEmpty() && !tutoKitHeld,
                         )
                     } }
                     com.pocketstudio.app.tuto.TutoPanel(
@@ -4142,7 +4206,7 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
         com.pocketstudio.app.learn.HelpLabelsOverlay(spots, hide = { helpLabels = false }, reportBug = { reportBug("étiquettes « ? »") })
     } else if (tutoUi?.demo == com.pocketstudio.app.tuto.TutoDemoPhase.SHOWING && !showProjects) {
         // n° 20: a finger on each gesture of « Montre-moi », the grid's very cell when it is one.
-        val fingerOn = if (tutoUi?.gestureCell != null) listOf("step_cells") else tutoPlace
+        val fingerOn = if (tutoUi?.gestureCell != null) listOf("step_cells") else tutoPlace.takeIf { it.first == tutoUi?.current?.id }?.second.orEmpty()
         com.pocketstudio.app.learn.SpotFingerOverlay(spots, fingerOn, tutoUi?.gesture ?: 0, tutoUi?.gestureCell, rhythmVm.project.value.stepsPerBar, tutoUi?.gestureDrag)
     } else if (tutoSpot != null && !showProjects) {
         com.pocketstudio.app.learn.SpotRingOverlay(spots, tutoSpot.orEmpty())

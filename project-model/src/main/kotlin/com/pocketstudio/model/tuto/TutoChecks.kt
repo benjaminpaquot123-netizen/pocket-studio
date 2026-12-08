@@ -986,11 +986,23 @@ object TutoChecks {
     }
 
     /**
+     * Lot P01-C, SONS-64 (« une note trop courte ne valide pas l'étape »): each dotted note longer than a sixteenth is
+     * written at least as long, give or take half a sixteenth (a note drawn to the target's end). Taps on short dotted
+     * notes are not judged on their length.
+     */
+    internal fun notesLongEnough(mine: List<Note>, wanted: List<Note>): Boolean {
+        val longest = mine.groupBy { it.pitch to it.start }.mapValues { (_, same) -> same.maxOf { it.length } }
+        return wanted.filter { it.length > NoteClip.TICKS_PER_STEP }
+            .all { w -> (longest[w.pitch to w.start] ?: 0) >= w.length - NoteClip.TICKS_PER_STEP / 2 }
+    }
+
+    /**
      * [notesMatch], and no wrong note beside them (tour 9, series 2, U6: « mes notes tombent à côté et le tuto les
      * accepte »): every note of [mine] that starts before [until] (ticks; all of them when null) is a note of [line].
      */
     internal fun notesExact(mine: List<Note>, wanted: List<Note>, line: List<Note>, until: Int?): Boolean {
         if (!notesMatch(mine, wanted)) return false
+        if (!notesLongEnough(mine, wanted)) return false
         val allowed = (line + wanted).map { it.pitch to it.start }.toSet()
         return mine.all { (until != null && it.start >= until) || (it.pitch to it.start) in allowed }
     }
@@ -2855,6 +2867,24 @@ object TutoRollHint {
         if (rows * v.rowPx <= sight + 1f) return null
         return kotlin.math.floor(sight / (rows + 1)).takeIf { it >= minRow && it < v.rowPx }
     }
+
+    /**
+     * Lot P01, SONS-58 (seat: Hindi, 200 %, the dotted chords out of sight once the panel grew): the row size (pixels)
+     * that fits every dotted note of the time in sight in [v]'s rows, wherever the rows are scrolled; null: they fit,
+     * or no smaller row fits them.
+     */
+    fun refold(left: List<Note>, v: TutoRollView, barSteps: Int, minRow: Float): Float? {
+        val all = pool(left, barSteps).filter { inTime(it, v) }
+        if (all.isEmpty() || v.rowPx <= 0f) return null
+        val rows = all.maxOf { it.pitch } - all.minOf { it.pitch } + 1
+        val sight = v.bottom - v.top
+        if (rows * v.rowPx <= sight + 1f) return null
+        return kotlin.math.floor(sight / (rows + 1)).takeIf { it >= minRow && it < v.rowPx }
+    }
+
+    /** Lot P01, SONS-58: every dotted note of the time in sight is whole in [v]'s rows. */
+    fun framedNow(left: List<Note>, v: TutoRollView, barSteps: Int): Boolean =
+        pool(left, barSteps).filter { inTime(it, v) }.all { inRows(it, v) }
 
     /** How far to move the rows (pixels) so that the dotted notes of the time in sight are in the middle of the rows in sight, none cut. */
     fun framed(left: List<Note>, v: TutoRollView, barSteps: Int): Float {

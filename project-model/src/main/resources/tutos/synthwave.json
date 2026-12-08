@@ -525,7 +525,7 @@
         {
           "id": "riser",
           "levels": "p",
-          "text": "À toi : automatise le filtre de la piste « Accords » sur le Pré-refrain : « Automatiser un réglage », « Accords », « Filtre (balayage) », « Par partie », une courbe qui monte jusqu'au Refrain.",
+          "text": "À toi : automatise le filtre de la piste « Accords » sur le Pré-refrain : « Automatiser un réglage », « Accords », « Filtre (balayage) », « Morceau », une courbe qui monte jusqu'au Refrain.",
           "check": "automation",
           "spot": "song.automation",
           "target": "pad",

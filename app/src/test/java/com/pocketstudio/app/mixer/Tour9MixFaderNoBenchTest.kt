@@ -115,7 +115,10 @@ class Tour9MixFaderNoBenchTest {
         val node = compose.onNodeWithTag("mix_fader_${t.ch}").fetchSemanticsNode()
         val travel = node.size.height - 2 * 6 * node.layoutInfo.density.density
         val moved = dragDown("mix_fader_${t.ch}", 30f, t.volume, inset = 6f)
-        assertEquals("a 30 px slide on a ${travel}px travel: $volumes", 30f / travel, moved, 0.1f * 30f / travel)
+        // F13, CMA-75: the simple Mix's fader moves by whole dB steps, at most one step behind the finger (never ahead).
+        val finger = com.pocketstudio.model.guide.GuideLevels.faderDb(t.volume - 30f / travel)
+        val cap = com.pocketstudio.model.guide.GuideLevels.faderDb(t.volume - moved)
+        assertTrue("a 30 px slide on a ${travel}px travel: finger at $finger dB, cap at $cap dB, $volumes", cap > finger - 0.01f && cap <= finger + 1.01f)
     }
 
     @Test

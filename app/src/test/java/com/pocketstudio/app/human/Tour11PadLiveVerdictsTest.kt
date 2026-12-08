@@ -111,7 +111,7 @@ class Tour11PadLiveVerdictsTest {
         }
     }
 
-    /** T5-Ca-1: « Défis » from the welcome on a new « Live » project: empty pads, no challenge, until the set is made. */
+    /** T5-Ca-1, LP-26: « Défis » from the welcome on a new « Live » project: the pads are coming, then the challenge, no touch. */
     @Test
     fun theChallengeOpensOnEmptyPadsWhileTheSetIsMade() {
         File(app.filesDir, "projects").deleteRecursively()
@@ -126,7 +126,8 @@ class Tour11PadLiveVerdictsTest {
         waitFor("the set being made") { vm.liveStarting.value }
         val page = (0 until PadLive.PAGE_SIZE).map { vm.project.value.live.clips.getOrNull(PadLive.pad(0, it)) }
         assertTrue("the pads are empty while the set is made: $page", page.all { it == null })
-        assertEquals("the frame shows no challenge yet", ChallengeUi.NoShots, vm.padLive.challenge.ui.value)
+        // LP-26: never « il faut des pads coup » on the empty page: the challenge says its pads are coming.
+        assertEquals("the frame says the pads are coming", ChallengeUi.Preparing, vm.padLive.challenge.ui.value)
         // The set made: the pads fill and the challenge comes, with no touch.
         made.complete(LiveStarter.PADS.indices.associateWith { Pcm(FloatArray(9_600 * 2), 2, 48_000) to 0 })
         waitFor("the set made") { !vm.liveStarting.value }

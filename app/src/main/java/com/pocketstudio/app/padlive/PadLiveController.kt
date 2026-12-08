@@ -113,6 +113,8 @@ class PadLiveController(private val vm: RhythmViewModel) {
         val clip = pads.at(pad) ?: return
         if (down) challenge.tapped(pad)
         val sounding = vm.padsSoundingNow()
+        // Lot F15, LP-36: an armed take starts on a bar line that sounds; a « coup » alone, nothing playing, never makes one.
+        if (down && sounding.isEmpty() && PadLive.modeOf(clip) == PadMode.SHOT && !vm.transport.value.playing) played.hitWithoutBars()
         if (PadLive.touch(clip, down, pad in sounding) != PadTouch.TOGGLE) return
         PadLive.choked(pads, pad, sounding).forEach { toggle(it) }
         toggle(pad, velocity)
@@ -228,6 +230,8 @@ class PadLiveController(private val vm: RhythmViewModel) {
                 AppLog.add("Pack ${pack.id} : mémoire insuffisante")
             } finally {
                 _busy.value = null
+                // Lot F15, LP-03: a challenge waiting for its « coup » pads starts once the pack brought them.
+                challenge.refresh()
             }
         }
     }

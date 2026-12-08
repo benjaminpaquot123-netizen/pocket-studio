@@ -29,6 +29,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.focus.focusTarget
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
@@ -40,19 +43,25 @@ import com.pocketstudio.ui.Neon
 /**
  * Renames the open project where its name is (a long press on it in the top bar): a bar right
  * under it, the name selected and the keyboard up, ready to be typed over. OK or the keyboard's ✓
- * keeps it (one undo step); ✕ or Retour leaves it as it was.
+ * keeps it (one undo step); ✕ or Retour leaves it as it was. F01, SEA-83: Retour while typing only drops the
+ * keyboard (the name typed stays); the next one closes the bar.
  */
 @Composable
 fun RenameProjectBar(current: String, onDone: (String) -> Unit, onDismiss: () -> Unit) {
     var name by remember { mutableStateOf(TextFieldValue(current, selection = TextRange(0, current.length))) }
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
-    BackHandler(onBack = onDismiss)
+    var typing by remember { mutableStateOf(false) }
+    val parking = remember { FocusRequester() }
+    val keyboard = LocalSoftwareKeyboardController.current
+    // The focus is parked on the bar itself (cleared, the window would hand it back to the field out of touch mode).
+    BackHandler { if (typing) { keyboard?.hide(); runCatching { parking.requestFocus() } } else onDismiss() }
     val ok = name.text.isNotBlank()
     Row(
         Modifier.fillMaxWidth().background(Neon.Surface)
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
             .padding(start = 12.dp, end = 4.dp, top = 4.dp, bottom = 8.dp)
+            .focusRequester(parking).focusTarget()
             .testTag("rename_project_bar"),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -60,7 +69,7 @@ fun RenameProjectBar(current: String, onDone: (String) -> Unit, onDismiss: () ->
         // n° 26 (seat F d): the limit said under the name (« 12/40 », then « 40 caractères au plus »), never a silent cut.
         NameField(
             name.text, { name = TextFieldValue(it, TextRange(it.length)) }, ProjectCatalog.MAX_NAME, tr("Nom du morceau"),
-            modifier = Modifier.weight(1f).focusRequester(focus).testTag("rename_project_field"),
+            modifier = Modifier.weight(1f).focusRequester(focus).onFocusChanged { typing = it.hasFocus }.testTag("rename_project_field"),
             onDone = { if (ok) onDone(name.text) },
         )
         IconButton(onClick = onDismiss, modifier = Modifier.testTag("rename_project_cancel")) {

@@ -1089,6 +1089,11 @@ object TutoChecks {
      */
     fun heldElsewhere(step: TutoStep, p: Project, target: TutoTarget): Boolean {
         val c = step.check
+        // Lot F23, TUTOB-66: a variation's counted cells are dotted in its own part only (« Montre-moi » lays them there).
+        if (step.part.isBlank() && c.startsWith("changed:drums:")) {
+            val shown = p.allScenes.getOrNull(p.scene)?.label
+            return shown == null || !labelIs(shown, c.removePrefix("changed:drums:"))
+        }
         if (step.part.isNotBlank() || !TutoKind.of(c).wholeLoop || p.scenes.size < 2) return false
         // The part shown alone: the same check, read on a project that has no other part.
         return done(step, p, target) && !done(step, p.copy(scenes = emptyList(), scene = 0), target)

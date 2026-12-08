@@ -766,7 +766,9 @@ internal class DrumsChanged(val label: String) : Changed() {
         inScene(p, label) { q ->
             val lane = laneOf(step.target)
             val have = q.drums.lanes[lane].hits.keys
-            val cells = ((0 until q.drums.steps step 4) + (0 until q.drums.steps)).distinct().filter { it !in have }.take(n)
+            // The dotted cells first (TUTOB-66: « Montre-moi » lays what is dotted), then the next free ones.
+            val dots = dotted(step, target, q.drums.steps)?.second.orEmpty().sorted()
+            val cells = (dots + (0 until q.drums.steps step 4) + (0 until q.drums.steps)).distinct().filter { it !in have }.take(n)
             q.copy(drums = q.drums.copy(lanes = q.drums.lanes.mapIndexed { i, l -> if (i == lane) l.copy(hits = l.hits + cells.associateWith { Hit(0.8f) }) else l }))
         }
     } ?: inScene(p, label) { q ->
@@ -779,6 +781,15 @@ internal class DrumsChanged(val label: String) : Changed() {
         if (free == null) q
         else q.copy(drums = q.drums.copy(lanes = q.drums.lanes.mapIndexed { i, l -> if (i == free.first) l.copy(hits = l.hits + (free.second to Hit(0.8f))) else l }))
     }
+    // Lot F23, TUTOB-66: the cells counted, in dotted lines where the demo lays them (the part's own hits, as the
+    // target makes them, left out).
+    override fun dotted(step: TutoStep, target: TutoTarget, steps: Int): Pair<Int, Set<Int>>? = asked(step).takeIf { it >= 2 }?.let { n ->
+        // A part copies the example's hits only on a pad the user's Groove plays (TutoChecks.rawPart): one a step writes.
+        val plays = TutoCourse.of(target.style.id)?.chapters.orEmpty().any { c -> c.steps.any { it.check == "lane:${step.target}" } }
+        val have = target.line(step.target, label)?.takeIf { plays }?.let { StarterWizard.hits(it, steps).keys }.orEmpty()
+        laneOf(step.target) to ((0 until steps step 4) + (0 until steps)).distinct().filter { it !in have }.take(n).toSet()
+    }
+
     override fun workPart(step: TutoStep, p: Project) = label
     override fun cited(step: TutoStep) = listOf(label)
 
@@ -889,10 +900,17 @@ internal object DrumFill : TutoKind {
         val beat = (p.stepsPerBar / 4).coerceAtLeast(1)
         val end = d.steps - fillEnd(step, target)
         val window = (end - beat) until end
-        val hits = lanesOf(fillRole(step), target).flatMap { l -> d.lanes.getOrNull(l)?.hits?.filterKeys { it in window }?.values.orEmpty() }
-        // A roll ×3 or more; a tom fill (a pad the part does not build up, a step that asks no « Roulement »): 3 hits or more in that beat.
+        val lanes = lanesOf(fillRole(step), target).mapNotNull { d.lanes.getOrNull(it) }
+        val hits = lanes.flatMap { l -> l.hits.filterKeys { it in window }.values }
+        // Lot F23, DIALOG-58 (drill: « appui long sur le dernier coup »): the roll counts on the bar's last hit too,
+        // even when it sits before the last beat; an earlier hit is not the one the words ask.
+        val last = lastHit(lanes.map { it.hits }, end, p.stepsPerBar)
+        val rolled = lanes.flatMap { l -> l.hits.filterKeys { it in window || it == last }.values }
+        // A roll as long as the words ask (×3 by default; a part that already rolls ×3 does not tick a « ×4 »); a tom
+        // fill (a pad the part does not build up, a step that asks no « Roulement »): 3 hits or more in that beat.
         val ramp = rampOf(step)
-        hits.any { it.repeats >= FILL_REPEATS && (ramp == 0 || it.ramp == ramp) } || (!rolls(step, target) && hits.size >= FILL_REPEATS)
+        val times = rollTimes(step)
+        rolled.any { it.repeats >= times && (ramp == 0 || it.ramp == ramp) } || (!rolls(step, target) && hits.size >= FILL_REPEATS)
     } ?: false
 
     // Tour 14, N32 (phonk Pro, seat lotB/a #115): the card asking « ↗ Montant » (or « ↘ Descendant ») waits for that way.
@@ -904,6 +922,16 @@ internal object DrumFill : TutoKind {
         }
     }
 
+    // The last hit of the bar before [end], on any of the role's lanes (null: the bar has none).
+    private fun lastHit(lanes: List<Map<Int, Hit>>, end: Int, bar: Int) =
+        lanes.flatMap { it.keys }.filter { it in (end - bar) until end }.maxOrNull()
+
+    // « Roulement » ×4 (« ×4 » sous « Roulement »): 4; « ×3 ou ×4 »: 3; no count: FILL_REPEATS.
+    private val TIMES = Regex("""×(\d)""")
+    private fun rollTimes(step: TutoStep) = listOfNotNull(step.text, step.textPro)
+        .flatMap { t -> TIMES.findAll(t).mapNotNull { it.groupValues[1].toIntOrNull() }.toList() }
+        .minOrNull()?.coerceAtLeast(FILL_REPEATS) ?: FILL_REPEATS
+
     // The step's words ask for the roll (« Roulement » ×4, tour 9 F034: the demo laid a tom fill instead).
     private fun rolls(step: TutoStep, target: TutoTarget) =
         buildsIn(step, target) || listOfNotNull(step.text, step.textPro).any { "« Roulement »" in it }
@@ -912,7 +940,8 @@ internal object DrumFill : TutoKind {
     override fun shown(step: TutoStep, p: Project, target: TutoTarget, level: TutoLevel?) = inScene(p, partsOf(step).first()) { q ->
         val lane = laneOf(fillRole(step))
         val end = q.drums.steps - fillEnd(step, target)
-        val at = end - 1
+        // The bar's last hit, as the words say (« le dernier coup »); a bar without one gets it on the last cell.
+        val at = lastHit(listOfNotNull(q.drums.lanes.getOrNull(lane)?.hits), end, q.stepsPerBar) ?: (end - 1)
         val beat = (q.stepsPerBar / 4).coerceAtLeast(1)
         q.copy(drums = q.drums.copy(lanes = q.drums.lanes.mapIndexed { i, l ->
             when {

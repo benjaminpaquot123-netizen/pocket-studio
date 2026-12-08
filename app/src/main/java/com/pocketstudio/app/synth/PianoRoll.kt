@@ -887,18 +887,19 @@ private fun Grid(
     // Testers (lot « tuto 5 »): placed once when the roll opens and once when a step begins (the user's own
     // « Étape suivante »), never again by itself: the notes written by hand turning into the whole line (the
     // copy) moved the view and its « Do3 » became « Do2 » under the finger.
-    // F48 (SONS-53): a take played low or high opens on its own notes (their middle row a few rows under the top),
-    // not on Do4-Do5 with the melody out of sight; a take already around the usual rows keeps them.
+    // P-g5: another track shown in the same roll is placed again (a bass low, the others around Do4-Do5).
+    val bassTrack = trackName?.let { com.pocketstudio.model.TrackRoles.isBassName(it) } == true
+    // F48 (SONS-53): a take played low or high opens on its own notes, not on Do4-Do5 with the melody out of sight.
+    // A take with half its notes or more in the usual rows keeps them; a narrow one opens with its highest note near
+    // the top, a wide one around its middle.
     val takeTop = clip.notes.map { it.pitch }.sorted().takeIf { it.isNotEmpty() }?.let { p ->
-        val middle = p[p.size / 2]
-        val usual = if (trackName?.let { com.pocketstudio.model.TrackRoles.isBassName(it) } == true) BASS_TOP else 76
-        if (middle in usual - 14..usual) null else (middle + 7).coerceIn(low, high)
+        val usual = if (bassTrack) BASS_TOP else 76
+        if (p.count { it in usual - 14..usual } * 2 >= p.size) null
+        else (if (p.last() - p.first() <= 12) p.last() + 2 else p[p.size / 2] + 7).coerceIn(low, high)
     }
     val step = com.pocketstudio.app.tuto.TutoHints.step
     var placedFor by rememberSaveable { mutableStateOf<String?>(null) }
     var placed by remember { mutableStateOf(false) }
-    // P-g5: another track shown in the same roll is placed again (a bass low, the others around Do4-Do5).
-    val bassTrack = trackName?.let { com.pocketstudio.model.TrackRoles.isBassName(it) } == true
     var placedTrack by remember { mutableStateOf(trackName) }
     if (placedTrack != trackName) { placedTrack = trackName; placed = false }
     val tutoHint = Neon.Amber

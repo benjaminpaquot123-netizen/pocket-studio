@@ -50,4 +50,10 @@ class F48NotesAfterTakeTest {
 
     @Test
     fun aHighTakeIsInSightWhenNotesOpens() = assertInSight(take(91, 93, 95, 96))
+
+    @Test
+    fun aMelodyAroundDo4KeepsItsUsualRowsAllInSight() = assertInSight(take(60, 64, 67, 72))
+
+    @Test
+    fun aLowTakeOverAnOctaveIsAllInSight() = assertInSight(take(36, 40, 43, 48))
 }

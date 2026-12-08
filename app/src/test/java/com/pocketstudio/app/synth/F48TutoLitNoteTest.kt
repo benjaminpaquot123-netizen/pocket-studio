@@ -27,6 +27,9 @@ class F48TutoLitNoteTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 
+    @org.junit.Before
+    fun clean() = com.pocketstudio.app.tuto.TutoHints.reset()
+
     @After
     fun end() = TutoHints.reset()
 

@@ -108,6 +108,8 @@ class F02ShowMeFingerPlaceTest {
         if (!has("tuto_show")) { click("tuto_toggle"); run(600) }
         check(has("tuto_show")) { "F02 tags: ${tags()}" }
         click("tuto_show")
+        // F02-C review: the key's demonstration did run (else an empty log would prove nothing).
+        check(has("tuto_demo_caption")) { "no demonstration on the key's step, tags ${tags()}" }
         run(3_000)
         val seen = SpotChecks.log.orEmpty().map { it.first }
         assertTrue("the finger went on the former step's place: $seen", seen.none { "top_tempo" in it })

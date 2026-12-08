@@ -1896,3 +1896,4 @@
 - 2026-12-08 · Coûts des lots de 4 défauts de 2,7 à 9,5 $ (au-dessus de 2 $) : la taille reste à 4 (consigne « Reprise total ») ; les fiches nomment maintenant les tests contraires et les fichiers cœur pour éviter les lots bloqués qui coûtent sans rien livrer. Retour arrière : lots de 3.
 - 2026-12-08 · C03 coûte 13,45 $ (> 2 $, lot cœur) : taille 4 gardée (consigne « Reprise total ») ; à revoir si C04 dépasse aussi 10 $. Retour arrière : lots cœur de 3.
 2026-12-08 · F31 (7,07 $) et F34 (8,01 $) > 2 $ : taille 4 gardée (consigne « lots de 4 » de Benjamin) ; le coût vient des tests d'écran Robolectric. Retour arrière : lots de 3.
+2026-12-08 · Rouge d'une seule ligne de banc (IconShapes, ArrowDropUp) corrigé par le chef dans le paquet l33h plutôt qu'une discussion neuve : coût d'ouverture > correction. Retour arrière : la ligne se retire, F20-B rouvert.

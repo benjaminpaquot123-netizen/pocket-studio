@@ -116,19 +116,13 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-08 · paquet 9 : CI 1067 rouge (Sound benches (song, techno,house), Unit tests (shard 4/6), Unit tests (shard 5/6), Unit tests (shard 3/6), Unit tests (shard 2/6), Unit tests (shard 6/6), Unit tests (shard 1/6), Build, unit tests, screenshots) ; juge 166 (avant 166) ; captures 100 périmées
-  - tête : 91feb2eb · paquet suivant : fermé tant que ce n'est pas vert
-  - CI 1067 : Sound benches (song, techno,house) : rouge
-  - CI 1067 : Unit tests (shard 4/6) : rouge
-  - CI 1067 : Unit tests (shard 5/6) : rouge
-  - CI 1067 : Unit tests (shard 3/6) : rouge
-  - CI 1067 : Unit tests (shard 2/6) : rouge
-  - CI 1067 : Unit tests (shard 6/6) : rouge
-  - CI 1067 : Unit tests (shard 1/6) : rouge
-  - CI 1067 : Build, unit tests, screenshots : rouge
-  - CI 1067 : Publish APK : sauté
+- 2026-12-08 · paquet 9 : CI 1068 rouge (Unit tests (shard 4/6), Build, unit tests, screenshots) ; juge 166 (avant 166) ; captures 48 périmées
+  - tête : e14bdca6 · paquet suivant : fermé tant que ce n'est pas vert
+  - CI 1068 : Unit tests (shard 4/6) : rouge
+  - CI 1068 : Build, unit tests, screenshots : rouge
+  - CI 1068 : Publish APK : sauté
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
-  - captures 100 périmées (travail « Build, unit tests, screenshots »)
+  - captures 48 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
 - 17 h 3z : L27 SESSION FINI 55285fcc (6,57 $, archivée) ; tenté CAPTURES-3/4, MODELE-3/4, SESSION-SYNTH-3 partiel ; bloqués MODELE-1/2 et Couplet PartIntents (→ L30), SORTIE-6, AUDIT-1-4, RET-206c, SYNTH-3 AppRoot:3009 (→ L17). Ajouté au paquet lv (8ed3c4e83 = ccr + L21 + L05 + L27, CI en attente d'une place). Ouvert L30 MODELE session_014RxrDNwzephCfK2N8GLnaA (eq/l30-modele, depuis eq/l27-session).
 - 17 h 4x : paquet er CI 946 ROUGE : ScenariosVraisEcransTabletteTest#theSongIsLeftWhilePlayingForAnotherProjectThenComesBackIntact (autre projet absent de « Mes projets ») + 53 captures du guide changées → extrait envoyé à L17 (bâti sur er). Une place de CI libérée → paquet lv lancé.
@@ -342,3 +336,4 @@
 - 2026-12-08 06:00 · F32 fini f256c3b1 (5,73 $) : DIALOG-83, 84, 90 faits ; DIALOG-82 bloqué hors liste (TrackBar.kt:74, RhythmViewModel.kt:1509) → lot SYNTH. F34 ouvert (session_014RxrDK3mJpHN4ydqJFk1pb, eq/l33-f34) : DIALOG-126, LP-78, DIALOG-124, CMA-99. Équipes : C02-R, F31, F34.
 - 2026-12-08 06:15 · F31 fini 3e473ed3 (7,07 $) : SEA-63, 64, 66, 67 faits ; bloqués hors liste : UnderTopBar.kt:67 (barre de renommage), MixerScreen.kt:281 (pastille sans cible) ; signale I18nCatalogTest tour11e + KoreanRegisterTest rouges sur la base F30. F31-B ouvert (session_014RxrDLePBgeaetzFYPBxJy, eq/l33-f31b sur F31) : SEA-14, SEA-16, SEA-70, DIALOG-104 + préalable i18n. Équipes : C02-R, F34, F31-B.
 - 2026-12-08 06:22 · F34 fini 9e043a61 (8,01 $) : DIALOG-124, DIALOG-126 faits ; LP-78 garde ; bloqués hors liste : DrumArrangement.kt:170 (Refrain en plusieurs lignes), StyleRecipes.kt:769 (kick 909 absent d'acid_techno), I18n.kt:217-219 (CMA-99, EVERYDAY renomme les pads). F35 ouvert (session_014RxrDJPj581XjDW3s9MDkS, eq/l33-f35 sur F31) : CMA-50, CMA-60, SEA-53, MixerScreen.kt:281. Reste F35 : CMA-71, CMA-52 (tuto), SEA-56. Équipes : C02-R, F31-B, F35.
+- 2026-12-08 06:30 · l33h CI 1068 rouge : un seul test, BenchSelfTest#everyIconOfTheAppHasItsShape (ArrowDropUp de CutScreen, F20-B, sans forme dans IconShapes). Une ligne de banc ajoutée par le chef (caa0c866), CI relancée.

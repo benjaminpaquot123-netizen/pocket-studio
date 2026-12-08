@@ -16,6 +16,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.FiberManualRecord
 import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material3.IconButton
@@ -121,6 +122,11 @@ private fun IdleBar(ui: RecordBarUi, actions: RecordBarActions, modifier: Modifi
             listOf(" " + ui.label to labels.copy(fontWeight = FontWeight.SemiBold), keepWords to labels), button, IDLE_READS,
         ) != null
     }
+    // Lot C02-R (a full line always kept under the bar took the keys' and the notes' room on a phone): where the two
+    // do not fit side by side, the second place is a 48 dp square in the row; « Garder ce que je viens de jouer »
+    // takes its own line, in words (G-3), only once there is something to keep, the square's room kept in the row
+    // so « ● Enregistrer » does not move.
+    val ownLine = !sideBySide && ui.canKeepPlayed
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
     Row(Modifier.fillMaxWidth().testTag("record_bar"), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         Button(
@@ -135,9 +141,11 @@ private fun IdleBar(ui: RecordBarUi, actions: RecordBarActions, modifier: Modifi
         // Audit ultra round 1 (n° 31): the count-in beside « Enregistrer » (it was at the bottom of Réglages), on the same line.
         CountInChoice(compact = true, modifier = Modifier.heightIn(min = height))
         if (sideBySide) SecondPlace(ui, actions, keepWords, Modifier.weight(1f).heightIn(min = height))
+        else if (ownLine) androidx.compose.foundation.layout.Spacer(Modifier.size(48.dp))
+        else SecondSquare(ui, actions, keepWords.trim())
         ui.help?.let { com.pocketstudio.ui.HelpDot(it, about = listOf("record_start", "record_count_in", "keep_played")) }
     }
-    if (!sideBySide) SecondPlace(ui, actions, keepWords, Modifier.fillMaxWidth().heightIn(min = height))
+    if (ownLine) SecondPlace(ui, actions, keepWords, Modifier.fillMaxWidth().heightIn(min = height))
     }
     }
     }
@@ -155,6 +163,21 @@ private fun SecondPlace(ui: RecordBarUi, actions: RecordBarActions, words: Strin
         }
     } else {
         KeepPlayed(ui, actions, words, modifier)
+    }
+}
+
+/** The second place on a short page: a 48 dp square in the row, its words said to TalkBack. */
+@Composable
+private fun SecondSquare(ui: RecordBarUi, actions: RecordBarActions, words: String) {
+    if (ui.empty && !ui.canKeepPlayed) {
+        val said = tr("Rien n'a été joué pendant la prise.")
+        Box(Modifier.size(48.dp).semantics { contentDescription = said }.testTag("take_empty"), contentAlignment = Alignment.Center) {
+            Icon(Icons.Filled.Info, contentDescription = null, Modifier.size(24.dp), tint = Neon.Amber)
+        }
+    } else {
+        IconButton(onClick = actions.keepPlayed, enabled = ui.enabled && ui.canKeepPlayed, modifier = Modifier.testTag("keep_played")) {
+            Icon(Icons.Filled.History, contentDescription = words)
+        }
     }
 }
 

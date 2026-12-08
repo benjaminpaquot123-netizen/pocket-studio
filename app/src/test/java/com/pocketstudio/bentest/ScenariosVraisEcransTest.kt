@@ -179,6 +179,20 @@ open class ScenariosVraisEcransTest {
         assertEquals(0, v.count("strip_sheet", false))
     }
 
+    /** Lot C2, D3 (v23): the two effects that failed on the phone play to the end on the real screens, « Annuler » included. */
+    @Test
+    fun theRadioAndWidenerEffectsPlayToTheEndOnTheRealScreens() {
+        h.start()
+        val v = Vrai()
+        val before = v.projet().effets
+        val sc = scenarios(v)
+        for (id in listOf("effet_radio", "effet_widener")) {
+            val text = sc.etapes().single { it.name == id }.work(System.currentTimeMillis() + 120_000)
+            assertTrue("$id: $text", text.contains("retiré par « Annuler »"))
+            assertEquals(id, before, v.projet().effets)
+        }
+    }
+
     @Test
     fun theLiveHasItsPlayAndTheRobotComesBackToTheSong() {
         h.start()

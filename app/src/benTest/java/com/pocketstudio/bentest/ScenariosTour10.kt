@@ -78,6 +78,10 @@ class ScenariosTour10(
                     }
                     "tap" -> toucher(arg)
                     "tapsi" -> if (j.exists(arg)) toucher(arg)
+                    "long" -> {
+                        runCatching { j.longPress(arg, attenteMs) }.onFailure { throw Gris("« $arg » introuvable (${it.message?.take(80)})") }
+                        j.idle(PAUSE_MS)
+                    }
                     "unde" -> {
                         val tags = arg.split(',')
                         val t = tags.firstOrNull { j.exists(it) } ?: runCatching { j.awaitAny(*tags.toTypedArray(), timeoutMs = attenteMs) }.getOrNull()
@@ -289,7 +293,7 @@ class ScenariosTour10(
 
         /** The recipe's steps (a test checks every recipe uses only these). */
         val OPS = setOf(
-            "grand", "tablette", "fr", "studio", "choix", "simple", "tap", "tapsi", "unde", "pause", "paysage", "debout", "retour",
+            "grand", "tablette", "fr", "studio", "choix", "simple", "tap", "tapsi", "long", "unde", "pause", "paysage", "debout", "retour",
             "jouer", "arreter", "jouerarreter", "charge", "propre", "sonne", "arret", "tampon0", "tampon", "scen", "cretes",
             "vu", "pasvu", "vuexp", "pasvuexp", "seules", "memo", "change", "egal", "sansmots",
         )

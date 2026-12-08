@@ -1089,7 +1089,9 @@ class ScenariosTest {
     @Test
     fun theRedoPackHoldsTheFailedScenariosOnlyAndAllExist() {
         val ids = Scenarios.LISTE.map { it.id }.toSet()
-        assertEquals(78, Scenarios.RATES_IDS.size)
+        // Lot C2 (v23): 4 failures left; ProgrammeV23Test.theRedoPackHoldsTheFourV23FailuresOnly pins them.
+        assertEquals(4, Scenarios.RATES_IDS.size)
+        assertTrue(Scenarios.RATES_IDS.none { it in Scenarios.PASSES_V23 })
         assertTrue(Scenarios.RATES_IDS.all { it in ids })
         assertEquals(Scenarios.RATES_IDS, Scenarios.liste(Scenarios.RATES).map { it.id }.toSet())
         assertTrue("debutant" !in Scenarios.RATES_IDS)

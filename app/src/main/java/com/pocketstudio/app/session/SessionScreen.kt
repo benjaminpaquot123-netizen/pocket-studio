@@ -910,19 +910,22 @@ private fun PartRow(i: Int, part: SongPart, ui: SessionScreenUi, actions: Sessio
     // F40 (SEA-15): a repeated part's count (« × 2 ») sits between − and +.
     val stacked = nameWidth > maxWidth - 48.dp - 14.dp - 144.dp - (if (part.bars == null) REPEATS_WIDTH else 0.dp) - 4.dp
     val lengthStep = com.pocketstudio.app.tuto.TutoHints.active && com.pocketstudio.app.tuto.TutoHints.partLength
-    Column(
-        modifier = Modifier.fillMaxWidth().clip(shape)
+    // C2-D5 (v23): the playing part's fill reads the step when drawn, in a layer of its own: each step redraws the
+    // fill alone, not the row's texts and buttons (nor the song card around them).
+    Box(
+        Modifier.fillMaxWidth().clip(shape)
             .background(if (active) Neon.Magenta.copy(alpha = 0.16f) else Color.Transparent)
-            // How far the part playing has got: filled from the left, read only when drawn.
-            .then(
-                if (active) Modifier.drawBehind {
-                    val s = ui.songStep()
-                    if (s >= start) drawRect(fill, size = androidx.compose.ui.geometry.Size(size.width * ((s - start + 1).toFloat() / length).coerceIn(0f, 1f), size.height))
-                } else Modifier,
-            )
             .border(1.dp, if (next) Neon.Amber else if (active) Neon.Magenta.copy(alpha = 0.6f) else Color.Transparent, shape)
             .testTag("part_$i"),
     ) {
+    // How far the part playing has got: filled from the left, read only when drawn.
+    if (active) Box(
+        Modifier.matchParentSize().graphicsLayer().drawBehind {
+            val s = ui.songStep()
+            if (s >= start) drawRect(fill, size = androidx.compose.ui.geometry.Size(size.width * ((s - start + 1).toFloat() / length).coerceIn(0f, 1f), size.height))
+        }.testTag("part_fill_$i"),
+    )
+    Column(Modifier.fillMaxWidth()) {
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -984,6 +987,7 @@ private fun PartRow(i: Int, part: SongPart, ui: SessionScreenUi, actions: Sessio
         if (!stacked) PartButtons(i, part, ui.barsOf(part), actions, open = openSheet)
     }
         if (stacked) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) { PartButtons(i, part, ui.barsOf(part), actions, open = openSheet) }
+    }
     }
     }
 }

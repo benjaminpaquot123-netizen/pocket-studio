@@ -102,6 +102,8 @@ object Robot {
 
     fun dir(context: Context) = File(context.filesDir, "bentest")
     fun carnet(context: Context) = Carnet(File(dir(context), "carnet.tsv"))
+    /** The reprise totale's checklist answers (lot C): « Tout recommencer » never empties it. */
+    fun recette(context: Context) = Recette.Carnet(File(dir(context), "recette.tsv"))
     private fun captures(context: Context) = File(dir(context), "captures")
 
     /** « Écoute au micro »: the 2 s extracts around an anomaly (nothing else of the microphone is kept). */
@@ -142,7 +144,7 @@ object Robot {
         File(context.cacheDir, "exports").listFiles { f -> f.name.startsWith("rapport-benstudio-test-") && f.name.endsWith(".zip") }?.toList().orEmpty()
 
     /** The steps' names and labels (the work is only done by a run). */
-    private fun etapes(context: Context, passage: String = passage(context), retest: Boolean = true): List<Etape> {
+    internal fun etapes(context: Context, passage: String = passage(context), retest: Boolean = true): List<Etape> {
         val j = Journey(InAppDriver(LooperMainThread()))
         val all = when (passage) {
             // The checklist and a retest offer every scenario too.
@@ -160,9 +162,11 @@ object Robot {
         return subset(all, passage, if (retest) retest(context) else null)
     }
 
-    /** [all] reduced to the retest's [chosen] steps (only for « Tout tester »). */
-    internal fun subset(all: List<Etape>, passage: String, chosen: Set<String>?): List<Etape> =
-        if (passage == TOUT && chosen != null) Retest.choisir(all, chosen) else all
+    /** [all] without the scenarios and robot steps v23 passed, reduced to the retest's [chosen] steps (only for « Tout tester »). */
+    internal fun subset(all: List<Etape>, passage: String, chosen: Set<String>?): List<Etape> {
+        val offered = all.filter { it.name !in Scenarios.PASSES_V23 && it.name !in Scenarios.VERTS_ROBOT_V23 }
+        return if (passage == TOUT && chosen != null) Retest.choisir(offered, chosen) else offered
+    }
 
     private fun verdict(lines: List<Carnet.Ligne>, steps: List<Etape>, passage: String): String =
         when (passage) {
@@ -244,6 +248,12 @@ object Robot {
             val driver = InAppDriver(main)
             val c = carnet(app)
             driver.note = { c.add(Carnet.NOTE, "robot", it) }
+            // Lot C2, D2: the app in the background pauses the robot (the relaunch alarm too), then the step goes on.
+            driver.attente = {
+                sorties.attendre(debut = { Garde.etape(null) }).also { w ->
+                    if (w > 0) sorties.etape?.let { Garde.etape(it, (driver.deadlineMs + w - System.currentTimeMillis()).coerceAtLeast(1_000)) }
+                }
+            }
             val appli = AppliReelle(app, main, tracker)
             val shots = captures(app).apply { mkdirs() }
             val all = when (which) {
@@ -346,6 +356,11 @@ object Robot {
     @Volatile
     private var sorties: Sorties? = null
 
+    /** Tests only: the robot's state as a run would leave it (C2-D6). */
+    internal fun etatEssai(e: Etat) {
+        _etat.value = e
+    }
+
     /** The robot itself takes the studio out of the front (a scenario's background, its closing): not an exit to note. */
     internal fun sortieVoulue(on: Boolean) {
         sorties?.voulue = on
@@ -410,6 +425,8 @@ object Robot {
             part("carnet.tsv") { if (c.file.isFile) c.file.readText() else "" }
             part("journal.json") { runCatching { JournalJson.current(about) }.getOrDefault("{}") }
             part("plantage.txt") { CrashReporter.pendingCrash() }
+            // Lot C: every recette part begun, even unfinished, goes with the one « Générer le rapport ».
+            part("recette.md") { Recette.rapport(recette(context).lire()) }
         }
         val pictures = captures(context).listFiles()?.sortedBy { it.name }?.map { "captures/${it.name}" to it }.orEmpty() +
             sons(context).listFiles()?.sortedBy { it.name }?.map { "sons/${it.name}" to it }.orEmpty()
@@ -484,8 +501,12 @@ internal class Tracker : Application.ActivityLifecycleCallbacks {
             studio = activity
             devant = true
             Banniere.attacher(activity)
+            Pastille.attacher(activity)
             sorties?.retour()
             keep(activity)
+        } else if (activity is BenTestActivity) {
+            // D3 (v23): the user came back through the test's icon while the studio is away: bring the studio back.
+            sorties?.devantBanc()
         }
     }
 

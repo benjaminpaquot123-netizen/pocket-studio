@@ -190,7 +190,8 @@ class InAppDriverTest {
         assertEquals(1, tout)
         etat = Robot.Etat(verdict = "34 verts, 2 oranges, 1 rouge", passage = Robot.TOUT)
         j.await("bentest_verdict")
-        assertTrue(j.exists("bentest_envoyer"))
+        // Lot C: « Générer le rapport » replaces « Envoyer le rapport » (was assertTrue(j.exists("bentest_envoyer"))).
+        assertTrue(j.exists("bentest_generer_rapport"))
     }
 
     /** On the phone the robot has a thread of its own: each look is posted to the main thread and its answer (or its failure) comes back. */

@@ -36,13 +36,14 @@ class RetestTest {
     @Test
     fun theRunnerRunsTheOpeningThenOnlyTheChosenSteps() {
         val carnet = Carnet(File(tmp.root, "c.tsv"))
-        val steps = Robot.subset(all, Robot.TOUT, setOf("style_liquid_dnb", "ecran_eteint"))
+        // Lot C2 (v23): style_liquid_dnb passed v23 and left every program, so style_dnb stands in for it.
+        val steps = Robot.subset(all, Robot.TOUT, setOf("style_dnb", "style_liquid_dnb", "ecran_eteint"))
         Passage(carnet, steps).run()
-        assertEquals(listOf("ouverture", "style_liquid_dnb", "ecran_eteint"), ran)
-        assertEquals(listOf("ouverture", "style_liquid_dnb", "ecran_eteint"), carnet.lines().filter { it.kind == Carnet.DEBUT }.map { it.step })
-        // No retest chosen, or the essai éclair: nothing is cut.
-        assertEquals(all.size, Robot.subset(all, Robot.TOUT, null).size)
-        assertEquals(all.size, Robot.subset(all, Robot.ECLAIR, setOf("latence")).size)
+        assertEquals(listOf("ouverture", "style_dnb", "ecran_eteint"), ran)
+        assertEquals(listOf("ouverture", "style_dnb", "ecran_eteint"), carnet.lines().filter { it.kind == Carnet.DEBUT }.map { it.step })
+        // No retest chosen, or the essai éclair: nothing is cut but the scenarios v23 passed.
+        assertEquals(all.size - 1, Robot.subset(all, Robot.TOUT, null).size)
+        assertEquals(all.size - 1, Robot.subset(all, Robot.ECLAIR, setOf("latence")).size)
     }
 
     @Test

@@ -1898,3 +1898,4 @@
 2026-12-08 · F31 (7,07 $) et F34 (8,01 $) > 2 $ : taille 4 gardée (consigne « lots de 4 » de Benjamin) ; le coût vient des tests d'écran Robolectric. Retour arrière : lots de 3.
 2026-12-08 · Rouge d'une seule ligne de banc (IconShapes, ArrowDropUp) corrigé par le chef dans le paquet l33h plutôt qu'une discussion neuve : coût d'ouverture > correction. Retour arrière : la ligne se retire, F20-B rouvert.
 - 2026-12-08 · C02-R a coûté 14,95 $ (> 2 $) : rouges de CI d'un paquet de 3 lots, taille 4 gardée (ordre de Benjamin). Retour arrière : lots de 3.
+- 2026-12-08 · Équipes : 3 → 4 (AUDIT-REPRISE § 9.2, cinq paquets verts de suite, rappel de Benjamin). Cinq si les paquets l33h et cœur entrent verts. Retour arrière : trois si deux paquets de suite sont rouges.

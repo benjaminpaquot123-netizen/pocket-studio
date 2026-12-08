@@ -1,5 +1,5 @@
-BenStudio Test v23 : la recette finale. Karadoc : « Du passé faisons table en marbre. »
-- Un seul menu à l'entrée, plus de vieux menus.
-- La recette de la reprise : un contrôle par correction, par parties de 50.
-- Tu t'arrêtes quand tu veux, la suite reprend où tu en étais.
-- Un seul bouton en bas : « Générer le rapport ».
+BenStudio Test v24 : la reprise de la reprise. Yvain : « Vous pouvez pas savoir comment on est trop jouasse d'être là ! »
+- Les tests déjà réussis ne reviennent plus : il ne reste que ce qui compte.
+- Un compteur sur toute la partie, scénarios compris.
+- Le robot se met en pause quand tu quittes l'appli, et repart quand tu reviens.
+- Des sons et des pads plus légers pendant la lecture.

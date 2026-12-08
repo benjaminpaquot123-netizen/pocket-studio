@@ -12653,7 +12653,7 @@ internal fun undoneWhat(before: Project, after: Project): String {
     fun notes(p: Project) = listOf(p.acid, p.synthNotes, p.tracks, p.scenes.map { listOf(it.acid, it.synthNotes, it.trackNotes) })
     fun drums(p: Project) = listOf(p.drums, p.scenes.map { it.drums })
     return when {
-        before.name != after.name -> tr("le nom du projet")
+        before.name != after.name -> tr("le nom du morceau")
         before.tempoBpm != after.tempoBpm -> tr("le tempo")
         before.scenes.map { it.chords } != after.scenes.map { it.chords } || before.harmony != after.harmony -> tr("les accords")
         before.song != after.song || before.scenes.size != after.scenes.size -> tr("la structure du morceau")

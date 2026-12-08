@@ -126,7 +126,24 @@ private fun IdleBar(ui: RecordBarUi, actions: RecordBarActions, modifier: Modifi
     // do not fit side by side, the second place is a 48 dp square in the row; « Garder ce que je viens de jouer »
     // takes its own line, in words (G-3), only once there is something to keep, the square's room kept in the row
     // so « ● Enregistrer » does not move.
-    val ownLine = !sideBySide && ui.canKeepPlayed
+    // Lot CŒUR-R, RECBAR-48 (de and ar at 200 % on a narrow phone: « Akkord-Pads » cut, the square's 48 dp taken from
+    // « ● Enregistrer »): the square (or its room) stays in the row only while « ● Enregistrer » still reads in full
+    // beside it on one line at its own size, and never with large text (ar at 200 %: the steps' head was cut);
+    // else the second place goes back to its own line, always there, as before C02-R.
+    val squareFits = sideBySide || run {
+        val labels = MaterialTheme.typography.labelLarge
+        val measurer = androidx.compose.ui.text.rememberTextMeasurer(cacheSize = 0)
+        val density = androidx.compose.ui.platform.LocalDensity.current
+        val countIn = measurer.measure(" 1", labels).size.width.let { with(density) { it.toDp() } } + 16.dp + 18.dp
+        val help = if (ui.help != null) 48.dp + 8.dp else 0.dp
+        val button = maxWidth - countIn - help - 48.dp - 16.dp - BUTTON_ICON_ROOM
+        val px = with(density) { button.roundToPx() }
+        density.fontScale < LARGE_TEXT && px > 0 && !measurer.measure(
+            " " + ui.label, labels.copy(fontWeight = FontWeight.SemiBold), maxLines = 1, softWrap = false,
+            constraints = androidx.compose.ui.unit.Constraints(maxWidth = px),
+        ).hasVisualOverflow
+    }
+    val ownLine = !sideBySide && (ui.canKeepPlayed || !squareFits)
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
     Row(Modifier.fillMaxWidth().testTag("record_bar"), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         Button(
@@ -141,7 +158,7 @@ private fun IdleBar(ui: RecordBarUi, actions: RecordBarActions, modifier: Modifi
         // Audit ultra round 1 (n° 31): the count-in beside « Enregistrer » (it was at the bottom of Réglages), on the same line.
         CountInChoice(compact = true, modifier = Modifier.heightIn(min = height))
         if (sideBySide) SecondPlace(ui, actions, keepWords, Modifier.weight(1f).heightIn(min = height))
-        else if (ownLine) androidx.compose.foundation.layout.Spacer(Modifier.size(48.dp))
+        else if (ownLine) { if (squareFits) androidx.compose.foundation.layout.Spacer(Modifier.size(48.dp)) }
         else SecondSquare(ui, actions, keepWords.trim())
         ui.help?.let { com.pocketstudio.ui.HelpDot(it, about = listOf("record_start", "record_count_in", "keep_played")) }
     }
@@ -198,6 +215,9 @@ private val BUTTON_ICON_ROOM = 16.dp + 24.dp + 18.dp
 
 /** The record bar's words read at this size or larger (12 sp of 14), or take a line of their own. */
 private const val IDLE_READS = 12f
+
+/** Lot CŒUR-R, RECBAR-48: from this text size up, the second place keeps its own line (no square in the row). */
+private const val LARGE_TEXT = 1.5f
 
 /** A text button's padding (12 dp each side), beside the words. */
 private val BUTTON_TEXT_ROOM = 24.dp

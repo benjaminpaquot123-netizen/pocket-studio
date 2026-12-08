@@ -66,6 +66,8 @@ class PastilleTest {
         assertEquals("Partie 2/3 · Test 62 / 120", Pastille.recette(1, listOf(50, 50, 20), 12))
         assertNull(Pastille.duRobot(Robot.Etat(running = false, numero = 3, total = 9)))
         assertEquals("Partie 1/1 · Test 3 / 9", Pastille.duRobot(Robot.Etat(running = true, numero = 3, total = 9)))
+        assertEquals("Partie 2/3 · Test 35 / 70", Pastille.duRobot(Robot.Etat(running = true, numero = 35, total = 70, passage = Robot.TOUT)))
+        assertEquals("Partie 1/1 · Test 35 / 70", Pastille.duRobot(Robot.Etat(running = true, numero = 35, total = 70)))
     }
 
     /** Every visible node a robot looks for (a test tag), in window coordinates, the pill's own left out. */

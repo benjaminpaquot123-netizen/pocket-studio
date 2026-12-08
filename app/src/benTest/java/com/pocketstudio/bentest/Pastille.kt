@@ -46,8 +46,9 @@ object Pastille {
     fun recette(index: Int, tailles: List<Int>, n: Int): String =
         "Partie ${index + 1}/${tailles.size} · Test ${tailles.take(index).sum() + n} / ${tailles.sum()}"
 
-    /** What the robot's run shows: only while it works and counts. */
-    fun duRobot(e: Robot.Etat): String? = if (e.running) texte(e.numero, e.total) else null
+    /** What the robot's run shows: only while it works and counts; only « Tout tester » is cut in parts. */
+    fun duRobot(e: Robot.Etat): String? =
+        if (e.running) texte(e.numero, e.total, if (e.passage == Robot.TOUT) Robot.PARTIE else 0) else null
 
     /** [activity]'s window gets the pill (once), at the top, in the status bar's band. */
     fun attacher(activity: Activity) {

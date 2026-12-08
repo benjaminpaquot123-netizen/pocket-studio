@@ -2841,7 +2841,12 @@ fun AppRoot() {
                             songPlaying = namedPlays(thumbTransport.playing, thumbLoopPart, thumbProject.song.isNotEmpty()).song,
                         ),
                         ThumbBarActions(
-                            undo = { com.pocketstudio.app.report.Journal.action("↶ Annuler"); rhythmVm.undo() },
+                            undo = {
+                                com.pocketstudio.app.report.Journal.action("↶ Annuler")
+                                rhythmVm.undo()
+                                // CMA-45: in the Mode simple, a short message says what was undone.
+                                if (simple) rhythmVm.undoneSaid?.let { Toast.makeText(context, it, Toast.LENGTH_SHORT).show() }
+                            },
                             redo = { com.pocketstudio.app.report.Journal.action("↷ Rétablir"); rhythmVm.redo() },
                             togglePlay = rhythmVm::toggleWholeSong,
                             tempo = { tempoSheetOpen = true },

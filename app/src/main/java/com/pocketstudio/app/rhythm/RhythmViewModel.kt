@@ -10787,7 +10787,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         // Audit ultra round 3, zone 1, n° 4 (seat E d 22): « “Voix 2” remplace “Tom aigu”… » stayed on screen once undone.
         stemBoardMade?.dismissMessage()
         _remixCut.value = null
-        undoneSaid = null  // C04 rouge stub
+        if (could) undoneSaid = tr("Annulé : %s", undoneWhat(before, project.value))
     }
 
     fun redo() {
@@ -12603,4 +12603,19 @@ internal fun userCutSetting(was: com.pocketstudio.model.SongCuts, now: com.pocke
  * CMA-45: what an undo took back, from the project [before] it to the one [after]: a few words for « Annulé : … »
  * (the most telling difference first; « la dernière action » when none is named).
  */
-internal fun undoneWhat(before: Project, after: Project): String = tr("la dernière action")
+internal fun undoneWhat(before: Project, after: Project): String {
+    fun notes(p: Project) = listOf(p.acid, p.synthNotes, p.tracks, p.scenes.map { listOf(it.acid, it.synthNotes, it.trackNotes) })
+    fun drums(p: Project) = listOf(p.drums, p.scenes.map { it.drums })
+    return when {
+        before.name != after.name -> tr("le nom du projet")
+        before.tempoBpm != after.tempoBpm -> tr("le tempo")
+        before.scenes.map { it.chords } != after.scenes.map { it.chords } || before.harmony != after.harmony -> tr("les accords")
+        before.song != after.song || before.scenes.size != after.scenes.size -> tr("la structure du morceau")
+        drums(before) != drums(after) -> tr("la batterie")
+        before.audioTracks != after.audioTracks -> tr("les pistes audio")
+        notes(before) != notes(after) -> tr("les notes")
+        before.mixer != after.mixer -> tr("le mixage")
+        before.synth != after.synth || before.plaits != after.plaits || before.sampled != after.sampled -> tr("le son")
+        else -> tr("la dernière action")
+    }
+}

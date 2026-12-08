@@ -62,6 +62,8 @@ class F28BarreTest {
         }
     }
 
+    private fun tutoShown() = has("tuto_panel") || has("tuto_fold") || has("tuto_folded_text")
+
     /** DIALOG-100: the tutorial open, ⋮ then « Aide » opens the help page. */
     @Test
     fun helpFromTheMoreMenuOpensDuringTheTutorial() {
@@ -71,9 +73,11 @@ class F28BarreTest {
             session.edit { target.blank() }
             PrefsTutoStore(h.app).save(projectId, TutoProgress("house", TutoLevel.Facile, current = first.id))
         })
-        await("the tutorial") { has("tuto_panel") || has("tuto_fold") || has("tuto_folded_text") }
+        await("the tutorial") { tutoShown() }
         tap(compose.oneMore())
         await("the Plus page") { has("tool_Aide") }
+        check(!has("help_page")) { "the help page shows before « Aide » is touched" }
+        check(tutoShown()) { "⋮ closed the tutorial" }
         tap("tool_Aide")
         await("the help page") { has("help_page") }
     }

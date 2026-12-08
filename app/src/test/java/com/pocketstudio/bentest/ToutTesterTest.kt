@@ -285,6 +285,37 @@ class ToutTesterTest {
     }
 
     @Test
+    fun `rouge - a shared speaker output says the phone refuses the fast mode and keeps the 70 ms limit`() {
+        // Report v23 (Xiaomi): 83.67 ms against 70, output shared 192 x 2 although the engine asks exclusive.
+        val c = Carnet(File(tmp.root, "m.tsv"))
+        val t = ToutTester(Journey(Screen(setOf("space_bar", "tab_Mix"))), Still, object : Appli {
+            override fun ouvrirStudio() = Unit
+            override fun export() = Appli.ExportVu(false, emptyList(), null)
+            override fun capture(file: File) = false
+            override fun demander(question: String, maxMs: Long): Boolean? = null
+            override fun latence(): Double? = 83.67
+            override fun latenceMode() = "micro brut, exclusif ; sortie 192 x 2 échantillons, partagée, estimée 30.10 ms"
+        }, c, tmp.root)
+        val said = t.latence()
+        assertTrue(said, "ton téléphone refuse le mode rapide" in said)
+        assertTrue(c.lines().any { it.kind == Carnet.NOTE && "ton téléphone refuse le mode rapide" in it.text })
+        assertEquals("rouge;83.67 ms", c.lines().single { it.kind == Carnet.FEU }.text)
+        assertEquals(Feu.ORANGE, Feux.latence(70.0))
+        assertEquals(Feu.ROUGE, Feux.latence(70.01))
+        // An exclusive MMAP output says nothing of the kind.
+        val c2 = Carnet(File(tmp.root, "m2.tsv"))
+        val t2 = ToutTester(Journey(Screen(setOf("space_bar", "tab_Mix"))), Still, object : Appli {
+            override fun ouvrirStudio() = Unit
+            override fun export() = Appli.ExportVu(false, emptyList(), null)
+            override fun capture(file: File) = false
+            override fun demander(question: String, maxMs: Long): Boolean? = null
+            override fun latence(): Double? = 83.67
+            override fun latenceMode() = "micro brut, exclusif ; sortie 192 x 2 échantillons, exclusive, MMAP, estimée 21.30 ms"
+        }, c2, tmp.root)
+        assertTrue("refuse le mode rapide" !in t2.latence())
+    }
+
+    @Test
     fun `vert - the true worst block and the longest gap light a played song`() {
         fun light(w: Float, g: Float) = Feux.style(Ecoute.bilan(reads(5) { i -> steady(i).copy(cpuWorst = if (i == 3) w else 0.2f, gapWorst = if (i == 4) g else 1f) }, 3))
         assertEquals(Feu.VERT, light(0.69f, 1f).first)

@@ -1926,3 +1926,4 @@
 - 2026-12-08 : fusion 631d1934 mal nommée pardonnée dans garde-integration.sh (réponse « A » de Benjamin) ; retour arrière : retirer la ligne du pardon.
 - 2026-12-08 · BenStudio Test v23 compilée en local depuis ccr 2fda455e (code identique à 1f4d025e, CI 1091 verte), sur demande de Benjamin (« Compile déjà tout ce qui est prêt. Et tu fera un autre avec le reste ») ; la version finale (lots A, B, C) suivra en v24 ; retour arrière : renvoyer la v22.
 - 2026-12-08 : Benjamin : BenStudio Test ne se compile plus qu'à son « go » ; les rapports qu'il envoie d'ici là se corrigent dans la nouvelle version (CLAUDE.md, Rôles) ; retour arrière : revenir à la compilation dès la CI verte.
+- 2026-12-08 : lot C a coûté 9,12 $ (> 2 $) ; son suivi C2 part dans une discussion neuve (C à 130 k) ; retour arrière : renvoyer C2 à C.

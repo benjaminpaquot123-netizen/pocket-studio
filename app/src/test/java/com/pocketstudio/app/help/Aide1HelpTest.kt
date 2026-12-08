@@ -69,4 +69,22 @@ class Aide1HelpTest {
         SettingsStore.update(context) { it.copy(simpleMode = false) }
         assertTrue("Mode Pro: the brick help keeps its path", "Structure › Parties" in Glossary.BRICK.text)
     }
+
+    /**
+     * DIALOG-09. Acceptance: « Quand je touche « joue » dans le glossaire et que le son ne peut pas jouer, un message
+     * me le dit au lieu de rien. » Here the engine is absent (tests): the example cannot be rendered.
+     */
+    @Test
+    fun aGlossaryExampleThatCannotPlaySaysSo() {
+        compose.setContent {
+            PocketStudioTheme {
+                LearnLayer { HelpDot(Help("Kick", "La grosse caisse.")) }
+            }
+        }
+        compose.onNodeWithTag("help_Kick").performClick()
+        compose.onNodeWithTag("help_listen").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("learn_play_failed").assertIsDisplayed()
+    }
+
 }

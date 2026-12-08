@@ -1966,7 +1966,7 @@ object StarterWizard {
         /** "Intro", "Couplet et Refrain", "Intro, Couplet et Refrain": the sections of [scenes], translated. */
         fun sections(scenes: Set<Int>): String {
             val names = scenes.sorted().map { title(it) }
-            return if (names.size <= 1) names.joinToString() else tr("%s et %s", names.dropLast(1).joinToString(", "), names.last())
+            return if (names.size <= 1) names.joinToString() else tr("%s et %s", names.dropLast(1).joinToString(com.pocketstudio.model.i18n.listComma()), names.last())
         }
 
         companion object {

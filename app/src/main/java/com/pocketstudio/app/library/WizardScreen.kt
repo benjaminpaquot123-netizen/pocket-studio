@@ -502,7 +502,7 @@ private fun StylePacks(style: StarterWizard.Style, packs: PacksUi, actions: Wiza
     NeonCard(accent = Neon.Cyan, modifier = Modifier.testTag("wizard_style_packs")) {
         SectionLabel(tr("Les vrais sons du style"))
         Text(
-            tr("Pour que ça sonne vraiment %s : %s (%s). « Fais-moi un morceau » prendra ses sons dedans.", tr(style.name), missing.joinToString(", ") { it.name }, mb(missing.sumOf { it.sizeBytes })),
+            tr("Pour que ça sonne vraiment %s : %s (%s). « Fais-moi un morceau » prendra ses sons dedans.", tr(style.name), missing.joinToString(com.pocketstudio.model.i18n.listComma()) { it.name }, mb(missing.sumOf { it.sizeBytes })),
             style = MaterialTheme.typography.bodyMedium,
         )
         if (downloading.isNotEmpty()) {
@@ -1100,7 +1100,7 @@ private fun BassGridCard(style: StarterWizard.Style, ui: WizardUi, actions: Wiza
         val first = grids.filter { it.id in advised }
         if (first.isNotEmpty()) {
             Text(
-                tr("Conseillés pour ce style : %s.", first.joinToString(", ") { tr(it.name) }),
+                tr("Conseillés pour ce style : %s.", first.joinToString(com.pocketstudio.model.i18n.listComma()) { tr(it.name) }),
                 style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
             )
         }

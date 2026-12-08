@@ -50,7 +50,7 @@ class F62PolishWordsTest {
         assertTrue("« $v » says what is not recorded", v.contains("wycisz"))
     }
 
-    /** SONS-25: « Dla pada 1 (…) » and « Ten pad zapętla się co 16 kroków », one sentence. */
+    /** SONS-25: « Dla pada 1 (…) », and the pad loop said in one sentence whatever the count. */
     @Test
     fun padSentencesReadRight() {
         I18n.lang = Lang.PL
@@ -62,8 +62,9 @@ class F62PolishWordsTest {
         val put = tr("Touche un son pour l'écouter, « Poser » pour le mettre sur %s.", tr("le pad %1\$d (%2\$s)", 1, "Stopa"))
         assertTrue("« $put »", put.endsWith("dźwiękiem pada 1 (Stopa)."))
         val loop = { n: Int -> tr("Ce pad boucle sur") + " " + trCount(n, "1 pas", "%d pas") }
-        assertEquals("Ten pad zapętla się co 16 kroków", loop(16))
-        assertEquals("Ten pad zapętla się co 3 kroki", loop(3))
-        assertEquals("Ten pad zapętla się co 1 krok", loop(1))
+        // The label-then-count form Round3LanguagesTest.aCountSaysOneInEveryLanguage pins: one sentence, any count.
+        assertEquals("Długość pętli tego pada: 16 kroków", loop(16))
+        assertEquals("Długość pętli tego pada: 3 kroki", loop(3))
+        assertEquals("Długość pętli tego pada: 1 krok", loop(1))
     }
 }

@@ -128,13 +128,8 @@ fun RemixDestinationDialog(
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (!picking) {
                     val what = listOfNotNull(set.info.bpm.takeIf { it > 0 }?.let { "%.0f BPM".format(it) }, set.info.keyLabel).joinToString(", ")
-                    // Chantier 10 (G16): one card in the accent, the recommended one, first; the others neutral (DESIGN §11).
-                    Way(
-                        Icons.Filled.AutoAwesome, tr("Faire un morceau à partir de cette chanson"),
-                        if (what.isEmpty()) tr("Un nouveau morceau avec la chanson et ses pistes prêtes.")
-                        else tr("Un nouveau morceau à son tempo et dans sa tonalité (%s), avec ses pistes prêtes.", what),
-                        "remix_dest_build", recommended = true,
-                    ) { onWay(RemixWay.Build) }
+                    // Chantier 10 (G16): one card in the accent, the recommended one; the others neutral (DESIGN §11).
+                    // Lot F21, DIALOG-52: the recommended one last, right above « Annuler », in the thumb's reach.
                     Way(
                         Icons.Filled.AddCircle, tr("Dans un nouveau morceau"),
                         tr("Un morceau vide ; la chanson t'attend dans le Remix pour en prendre des passages."),
@@ -145,6 +140,12 @@ fun RemixDestinationDialog(
                         if (readable.isEmpty()) tr("Aucun morceau pour l'instant.") else tr("Choisis lequel : la chanson arrive dans son Remix."),
                         "remix_dest_existing", enabled = readable.isNotEmpty(),
                     ) { picking = true }
+                    Way(
+                        Icons.Filled.AutoAwesome, tr("Faire un morceau à partir de cette chanson"),
+                        if (what.isEmpty()) tr("Un nouveau morceau avec la chanson et ses pistes prêtes.")
+                        else tr("Un nouveau morceau à son tempo et dans sa tonalité (%s), avec ses pistes prêtes.", what),
+                        "remix_dest_build", recommended = true,
+                    ) { onWay(RemixWay.Build) }
                 } else {
                     readable.forEach { p ->
                         Way(

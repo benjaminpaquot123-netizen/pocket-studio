@@ -409,6 +409,9 @@ private fun RemixStart(ui: RemixUi, actions: RemixActions, openBoard: () -> Unit
                     Text(s.message, color = Neon.Amber, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("remix_error"))
                 }
                 // Android stopped the app mid-separation: said, with the same song one touch away.
+                if (s is SeparationState.Cancelled) {
+                    Text(s.message, color = Neon.TextSecondary, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("remix_cancelled"))
+                }
                 if (s is SeparationState.Interrupted) {
                     Text(s.message, color = Neon.Amber, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("remix_interrupted"))
                     if (s.uri != null && ui.memoryProblem == null) {
@@ -499,7 +502,9 @@ private fun Progress(text: String, fraction: Float?, cancel: () -> Unit) {
     } else {
         LinearProgressIndicator(progress = { fraction }, modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp), color = Neon.Cyan, trackColor = Neon.SurfaceHigh)
     }
-    OutlinedButton(onClick = cancel, modifier = Modifier.fillMaxWidth().testTag("remix_cancel")) { Text(tr("Annuler")) }
+    // Lot F21, DIALOG-53: the service is asked to stop first (it checks the job is still running), then the screen
+    // says « annulé » at once instead of keeping the bar until the model's next checkpoint.
+    OutlinedButton(onClick = { cancel(); SeparationJob.cancelled() }, modifier = Modifier.fillMaxWidth().testTag("remix_cancel")) { Text(tr("Annuler")) }
 }
 
 @Composable

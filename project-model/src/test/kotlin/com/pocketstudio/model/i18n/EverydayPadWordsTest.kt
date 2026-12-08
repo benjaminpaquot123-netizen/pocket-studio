@@ -2,15 +2,14 @@ package com.pocketstudio.model.i18n
 
 import org.junit.After
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * Audit ultra round 2, n° 28 (seat A a, a senior in the Mode simple: « Kick, Rumble, Clap, Cowbell,
- * Shaker, Zap, Rim FX, BPM »; seat B b in Korean: « 노멀라이즈 », « 리버스 »): the Mode simple shows
- * the pads, the tempo and the takes' tools in the person's own words, in every language; the texts
- * that name a pad between quotes name it the same way. The Mode pro keeps the trade's words.
+ * Audit ultra round 2, n° 28 (seat A a, a senior in the Mode simple: « BPM »; seat B b in Korean: « 노멀라이즈 »,
+ * « 리버스 »): the Mode simple shows the tempo and the takes' tools in the person's own words, in every language.
+ * CMA-99: the pads keep their names in the Mode simple (« Kick » stays « Kick », « Rumble » stays « Rumble »): the
+ * pad, the sound list and the tutorial's « sur le pad « Rumble » » say the same word as in the Mode pro.
  */
 class EverydayPadWordsTest {
     @After
@@ -20,54 +19,50 @@ class EverydayPadWordsTest {
     }
 
     /** The kit's pads and the studio voices as the code names them (DrumKitInfo, padVoiceName). */
-    private val trade = listOf("Kick", "Kick 2", "Clap", "Rim", "Cowbell", "Shaker", "Zap", "Kick studio", "Kick dur", "Rumble")
-    private val english = Regex("""\b(Kick|Rumble|Clap|Cowbell|Shaker|Zap|Rim|BPM)\b""")
+    private val trade = listOf("Kick", "Kick 2", "Clap", "Rim", "Cowbell", "Shaker", "Zap", "Kick studio", "Kick dur", "Rumble", "Kicks", "Claps")
 
     @Test
-    fun theSimpleModeNamesThePadsInFrench() {
+    fun theSimpleModeKeepsThePadNames() {
         I18n.everyday = true
-        trade.forEach { assertFalse("« $it » shows as « ${tr(it)} »", english.containsMatchIn(tr(it))) }
-        assertEquals("Grosse caisse 1", tr("Kick"))
-        assertEquals("Grondement grave", tr("Rumble"))
+        trade.forEach { assertEquals("« $it » renamed in the Mode simple", it, tr(it)) }
         assertEquals("Tempo", tr("BPM"))
         assertEquals("Tempo : 132 battements par minute", tr("Tempo : %d BPM", 132))
         assertEquals("Volume au max", tr("Normaliser"))
         I18n.everyday = false
-        assertEquals("the Mode pro keeps its words", "Kick", tr("Kick"))
+        assertEquals("Kick", tr("Kick"))
         assertEquals("BPM", tr("BPM"))
     }
 
     @Test
-    fun everyLanguageHasItsOwnWords() {
-        I18n.everyday = true
+    fun everyLanguageShowsThePadAsTheModePro() {
         for (lang in Lang.entries - Lang.FR) {
             I18n.lang = lang
             trade.forEach { k ->
                 I18n.everyday = false
                 val pro = tr(k)
                 I18n.everyday = true
-                // A language whose word is already an everyday one (Chinese « 拍手 » for the clap) may keep it.
-                assertTrue("$lang: « $k » still « ${tr(k)} » in the Mode simple", tr(k) != pro || !Regex("[A-Za-z]").containsMatchIn(pro) && lang != Lang.KO && lang != Lang.JA)
+                assertEquals("$lang: « $k » in the Mode simple", pro, tr(k))
             }
         }
         I18n.lang = Lang.KO
+        I18n.everyday = true
         assertEquals("최대 음량", tr("Normaliser"))
         assertEquals("거꾸로", tr("Inverser"))
-        assertEquals("큰북 1", tr("Kick"))
     }
 
-    /** The tutorial's « sur le pad « Rumble » » names the pad as it reads in the Mode simple. */
+    /** The tutorial's « sur le pad « Rumble » » names the pad as it reads, the same in both modes. */
     @Test
-    fun aQuotedPadNameFollows() {
+    fun aQuotedPadNameStays() {
         val key = "À toi : sur le pad « Rumble » (le grondement), touche les mêmes cases que le kick."
-        I18n.everyday = true
-        assertTrue(tr(key), "« Grondement grave »" in tr(key))
-        I18n.lang = Lang.KO
-        assertTrue(tr(key), "“낮은 울림”" in tr(key) && "럼블" !in tr(key))
-        I18n.lang = Lang.EN
-        assertTrue(tr(key), "“Low rumble”" in tr(key))
-        I18n.everyday = false
-        assertTrue(tr(key), "“Rumble”" in tr(key))
+        for (lang in listOf(Lang.FR, Lang.EN, Lang.KO)) {
+            I18n.lang = lang
+            I18n.everyday = false
+            val pro = tr(key)
+            I18n.everyday = true
+            assertEquals("$lang", pro, tr(key))
+        }
+        I18n.lang = Lang.FR
+        assertTrue(tr(key), "« Rumble »" in tr(key))
     }
 
     @Test

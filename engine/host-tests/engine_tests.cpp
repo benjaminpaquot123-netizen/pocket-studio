@@ -8276,6 +8276,7 @@ void testCommandBudgetPerCallback() {
 #include "padlive_tests.inc"
 #include "masterpro_tests.inc"
 #include "liveremix_tests.inc"
+#include "f12_tests.inc"
 #include "contract_tests.inc"
 #include "audit4_tests.inc"
 #include "hardtechno_tests.inc"
@@ -8530,6 +8531,7 @@ int main(int argc, char** argv) {
         PS_REMIX5B_TESTS
         PS_PADLIVE_TESTS
         PS_LIVEREMIX_TESTS
+        PS_F12_TESTS
     };
     for (const auto& t : tests) {
         if (only && std::strcmp(only, t.name) != 0) continue;

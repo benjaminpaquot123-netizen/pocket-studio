@@ -1057,6 +1057,8 @@ fun ShareSheetRoute(
     // F09, SEA-61: a FLAC picked in Mix is sent as is (M4A and WAV already reach [prefs] above), until a chip is touched.
     var picked by rememberSaveable(rhythmVm.projectId) { mutableStateOf<ExportFormat?>(null) }
     val format = shareFormat(picked, export.formatChosen, export.format, prefs.format)
+    // Lot F31, SEA-66: the format shown here is the Mix's too, so going from Simple to Pro keeps it (FLAC stays a Mix pick).
+    LaunchedEffect(format) { if (format != ExportFormat.Flac && rhythmVm.export.value.format != format) rhythmVm.setExportFormat(format) }
     val levels = shareLevels(project, loudness, hard)
     // Lot CAPTURES-SUITE, R2: in a course (the tuto drill), the target said is the course style's, the one exported.
     val courseStyle = rhythmVm.courseStyleForTest

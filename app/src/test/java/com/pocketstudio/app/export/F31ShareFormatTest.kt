@@ -38,7 +38,7 @@ import java.io.File
 
 /** Lot F31 (EXPORT 3): SEA-66. */
 @RunWith(RobolectricTestRunner::class)
-@Config(qualifiers = "w360dp-h780dp")
+@Config(qualifiers = "w400dp-h1600dp")
 class F31ShareFormatTest {
     @get:Rule
     val compose = createComposeRule()
@@ -70,10 +70,10 @@ class F31ShareFormatTest {
         compose.waitForIdle()
         assertEquals("the page shows M4A", ExportFormat.M4a, prefs.format)
         assertEquals("Pro's files start from the M4A shown", ExportFormat.M4a, vm.export.value.format)
-        compose.onNodeWithTag("share_format_Wav").performScrollTo().performClick()
+        compose.onNodeWithTag("share_format_Wav").performClick()
         compose.waitForIdle()
         assertEquals("WAV picked on the page is Pro's too", ExportFormat.Wav, vm.export.value.format)
-        compose.onNodeWithTag("share_format_M4a").performScrollTo().performClick()
+        compose.onNodeWithTag("share_format_M4a").performClick()
         compose.waitForIdle()
         assertEquals(ExportFormat.M4a, vm.export.value.format)
     }

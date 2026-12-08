@@ -122,8 +122,10 @@ class ChordTrackTest {
         val q = ChordTrack.withProgression(p, Progression.Sad)
         val sad = ChordTrack.degreesOf(q, Progression.Sad)
         assertEquals(listOf(5, 3, 0, 4), sad)
-        for (s in 0..1) assertEquals(sad.take(1), q.allScenes[s].chords)  // a 1-bar scene: its first chord
-        assertEquals(listOf(57, 60, 64), q.allScenes[1].synthNotes.notes.map { it.pitch }.sorted())
+        // 1-bar scenes go on through it in the song's order (DIALOG-71): La m, then Fa.
+        assertEquals(sad.take(1), q.allScenes[0].chords)
+        assertEquals(sad.drop(1).take(1), q.allScenes[1].chords)
+        assertEquals(listOf(57, 60, 64), q.allScenes[0].synthNotes.notes.map { it.pitch }.sorted())
         assertEquals(listOf(0, 1), ChordTrack.songScenes(q))
     }
 

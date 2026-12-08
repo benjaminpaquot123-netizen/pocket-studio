@@ -179,12 +179,31 @@ object I18n {
         "tour11c",
         // Tour 11, lot E: home, mode choice, sharing and guide words without « projet » or « export ».
         "tour11e",
-        "f15",
+        // Lot C01 (SONS-56): « Annuler la dernière note jouée » during a take.
+        "c01",
+        // Lot C02 (CMA-87): « Ouvrir la piste » on a microphone recording's row.
+        "c02",
+        // Lot C04 (CMA-45): « Annulé : … » after ↶ in the Mode simple.
+        "c04",
+        "f15", "f30", "f31", "f31b", "f35",
         "f21",
         "f20b",
-        "f30", "f31", "f31b",
         // Lot F60-B: the assistant's snare step title, the export's and the Studio's sample rate, each with its own key.
         "f60b",
+        "f57",
+        // Lot F53 (Remix 3): the import screen says what it will do, chopped phrases say where they are.
+        "f53",
+        // Lot F38: a part's copy said, and linked.
+        "f38",
+        // Lot F38-B: the song's plan, « Qui joue où », a part played at several places renamed.
+        "f38b",
+        // Lot F41-B: a mixed piece of a part said in words.
+        "f41b",
+        // Lot F40: a part's sheet says how many places of the song play it.
+        "f40",
+        // Lot F24: the welcome's microphone card (a whole verse, nothing built first).
+        "f24",
+        "f51",
     )
 
     @Volatile

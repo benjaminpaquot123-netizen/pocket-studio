@@ -287,8 +287,13 @@ fun RhythmScreen(
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             KitChip(kit, onClick = { actions.openKits(); kitSheet = true })
             // A pad only sounds: what stays in the beat is in the cells (beginners tap pads and wait).
+            // SEA-87: the pads' badges (« G 30 », « D 45 », « FX ») are said in words once one shows.
+            val panned = project.drums.lanes.take(16).any { kotlin.math.abs(it.pan) > 0.05f }
+            val fx = (0 until minOf(16, project.drums.lanes.size)).any { project.mixer.channels.getOrNull(com.pocketstudio.model.Mixer.padChannel(it))?.hasOwnFx() == true }
+            val badges = (if (panned) " " + tr("G\u00A030, D\u00A045 : le son du pad est placé à gauche ou à droite.") else "") +
+                (if (fx) " " + tr("FX : le pad a ses propres effets.") else "")
             com.pocketstudio.ui.WholeWordsText(
-                tr("Les pads sonnent, les cases gardent les coups. Appui long : changer le son."),
+                tr("Les pads sonnent, les cases gardent les coups. Appui long : changer le son.") + badges,
                 // Tour 9, F050: read in full (three lines at most cut its end at 100 % on a 360 dp phone), and
                 // no word split over two lines at 200 % beside the kit's chip.
                 style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = 6,
@@ -341,6 +346,18 @@ fun RhythmScreen(
     val upright = tablet && !landscape && !com.pocketstudio.ui.twoPanes(maxWidth, maxHeight)
     val cellMax = if (upright) UPRIGHT_CELL else 110.dp
     val uprightPad = if (upright) ((maxHeight - UPRIGHT_ROOM) / 4).coerceIn(minPad, TABLET_COLUMN_PAD_HEIGHT) else null
+    // Lot C02-R: since lot C01 the pads' record bar is always there; upright on a tablet its own line
+    // pushed the second row of steps under the fold (the pads were already at 48 dp on the glass).
+    // There it takes the place of the line that explains pads and cells, beside « Kit ▾ ».
+    val recordBesideKit = upright && record != null
+    val phoneKitBar: @Composable () -> Unit = if (recordBesideKit) {
+        {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                KitChip(kit, onClick = { actions.openKits(); kitSheet = true })
+                androidx.compose.foundation.layout.Box(Modifier.weight(1f)) { record?.invoke() }
+            }
+        }
+    } else kitBar
     com.pocketstudio.ui.AdaptivePanes(
         Modifier,
         spacing = 8.dp,
@@ -359,8 +376,8 @@ fun RhythmScreen(
         // The phone keeps its order: the steps right under lower pads, the first row of cells on screen.
         phone = {
             header(showGrid)
-            PadGrid(project, transport.selectedPad, live, playPad, compact = true, onHold = hold, kitBar = kitBar, fitHeight = fitPad ?: uprightPad)
-            record?.invoke()
+            PadGrid(project, transport.selectedPad, live, playPad, compact = true, onHold = hold, kitBar = phoneKitBar, fitHeight = fitPad ?: uprightPad)
+            if (!recordBesideKit) record?.invoke()
             steps(cellMax)
             PadSoundCard(project, transport.selectedPad, padSound, actions, simple, settings = { sheetOf(transport.selectedPad) })
             GrooveCard(project, transport, actions, simple)
@@ -419,6 +436,7 @@ private val LYING_ROOM = 24.dp + 24.dp + 48.dp + 8.dp
 
 /** Upright on a tablet, under the pads: the kit's line, the steps' card with its title and two rows of cells. */
 private val UPRIGHT_ROOM = 316.dp
+
 
 /** A step cell's height at most on an upright tablet. */
 private val UPRIGHT_CELL = 50.dp

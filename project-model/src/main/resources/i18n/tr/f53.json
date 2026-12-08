@@ -1,0 +1,10 @@
+{
+  "Ton projet passera à %s.": "Projen %s temposuna geçecek.",
+  "%1$s suivra ton tempo (%2$s), sans changer de hauteur.": "%1$s senin temponu izleyecek (%2$s), perde değişmeden.",
+  "Ton morceau va s'allonger pour durer autant que la chanson (%s).": "Parçan şarkı kadar sürmek için uzayacak (%s).",
+  "La fin de %1$s sera coupée : elle dure %2$s de plus que ton morceau.": "Şarkının sonu (%1$s) kesilecek: parçandan %2$s daha uzun.",
+  "À jouer dans Sons › Batterie.": "Sesler › Davul'da çal.",
+  "encore quelques minutes": "birkaç dakika kaldı",
+  "encore moins d'une minute": "bir dakikadan az kaldı",
+  "encore environ %d min": "yaklaşık %d dk kaldı"
+}

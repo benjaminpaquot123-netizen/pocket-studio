@@ -8,6 +8,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
+import com.pocketstudio.app.session.PartIntent
 import com.pocketstudio.model.SongPart
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -111,5 +112,44 @@ class C09ShellTest {
         node.performTouchInput { click() }
         shell.idle(300)
         assertNull(h.vm.alone.value)
+    }
+}
+
+/**
+ * Lot CŒUR-R3: on a tablet the top bar holds ↶ ↷ (no thumb bar): « Fait : … » over the bar leaves them in reach,
+ * so a real touch on ↶ undoes (CI 1082: the card took the robot's ↶ and only let itself go).
+ */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(qualifiers = "w800dp-h1280dp-hdpi")
+class C09ShellTabletTest {
+    @get:Rule
+    val compose = createAndroidComposeRule<ComponentActivity>()
+    private val h = AppHarness(compose)
+    private val shell = Tour6Shell(compose)
+
+    @After
+    fun done() = h.finish()
+
+    @Test
+    fun theTopBarUndoStaysInReachUnderTheDoneLine() {
+        h.start()
+        val parts = h.vm.project.value.song.size
+        assertTrue("the song has no part to change", parts >= 1)
+        compose.runOnIdle { h.vm.partIntent(0, PartIntent.Fill) }
+        assertTrue("« Fait : … » shows", shell.reached(5_000) { shell.has("done_bar") })
+        shell.idle(300)
+        val line = shell.bounds("done_bar")!!
+        println("CR3 line=$line bar=${shell.bounds("top_bar")} " + listOf("top_projects", "top_undo", "top_redo", "top_record", "top_song", "top_more", "top_share").joinToString { "$it=${shell.bounds(it)}" })
+        listOf("top_undo", "top_redo").forEach { tag ->
+            val b = shell.bounds(tag)
+            assertNotNull("no $tag on the tablet's top bar", b)
+            assertTrue("« Fait : … » at $line over $tag at $b", !b!!.overlaps(line))
+        }
+        // A real touch on ↶ undoes the change said by the line.
+        val before = h.vm.project.value
+        compose.onNodeWithTag("top_undo").performTouchInput { click() }
+        shell.idle(300)
+        assertTrue("a touch on ↶ under « Fait : … » undid nothing", h.vm.project.value != before)
     }
 }

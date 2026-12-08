@@ -10,6 +10,7 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -30,8 +31,13 @@ class F27bUndoKeepsPlaceTest {
     val compose = createAndroidComposeRule<ComponentActivity>()
     private val h = AppHarness(compose)
 
+    @After
+    fun tearDown() {
+        h.finish()
+    }
+
     private fun places(): Map<String, Float> =
-        compose.onAllNodesWithTag("", useUnmergedTree = true).let { _ ->
+        run {
             val out = HashMap<String, Float>()
             fun walk(n: androidx.compose.ui.semantics.SemanticsNode) {
                 val t = n.config.getOrNull(SemanticsProperties.TestTag)
@@ -48,7 +54,8 @@ class F27bUndoKeepsPlaceTest {
         compose.waitForIdle()
         if (notes) {
             val n = compose.onAllNodesWithTag("mode_notes", useUnmergedTree = true).fetchSemanticsNodes()
-            if (n.isNotEmpty()) compose.onNodeWithTag("mode_notes", useUnmergedTree = true).performClick()
+            assertTrue("notes grid offered", n.isNotEmpty())
+            compose.onNodeWithTag("mode_notes", useUnmergedTree = true).performClick()
             compose.waitForIdle()
         }
         val top = places()

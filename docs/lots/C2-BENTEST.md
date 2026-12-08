@@ -15,5 +15,6 @@ Branche `eq/bentest-v23`, base `c4284483`. Chaque défaut : un test rouge d'abor
 | D7 P-G2 | Le robot cherchait le bouton de la chronologie dans l'onglet Structure, où il n'existe pas : on y passe par l'interrupteur « Chronologie ». | corrigé (test) | `RecettesV23Test.pG2…`, commits 5ed33e3d → b294a99e |
 | D7 P-g10 | Le menu d'une partie ne s'ouvre que par un appui long sur la partie, et le robot ne savait pas faire d'appui long. | corrigé (test) | `RecettesV23Test.pG10…`, commits 5ed33e3d → b294a99e |
 | D7 REV-73 | Le robot lisait le nom de la scène seulement dans l'arbre fusionné, où le texte du bouton est caché par son conteneur. | corrigé (test) | `RecettesV23Test.rev73…`, commits 5ed33e3d → b294a99e |
+| CS-5 | La recette attendait l'ancienne fiche de partie, qui se fermait après « Fill à la fin ». Avec le lot D, la fiche reste ouverte, dit « Fait », et « Fermer » la ferme. | mis à jour (à constater une fois le lot D entré) | `ScenariosV15.kt` CS-5, V15BenTestTest + ScenariosTest verts |
 
 Pas d'APK construite (consigne du lot).

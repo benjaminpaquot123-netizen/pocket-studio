@@ -1598,7 +1598,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val k = _favorites.value.synth.getOrNull(i) ?: return
         if (keptFxRefused(track, k.fx)) return
         val key = "kept:" + System.nanoTime()
-        applySynthPreset(k.sound, key, k.name, say = false)
+        applySynthPreset(k.sound, key, k.name, say = false, hear = true)
         putKeptFx(track, k.fx, key)
         saidDone(tr("Nouveau son : %s", k.name))
     }
@@ -7914,7 +7914,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         NativeEngine.synthNoteOn(pitch, 0.8f, id)
         viewModelScope.launch {
             kotlinx.coroutines.delay(250)
-            NativeEngine.synthNoteOff(pitch, id)
+            if (NativeEngine.isAvailable) NativeEngine.synthNoteOff(pitch, id)
         }
     }
 
@@ -9363,7 +9363,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      * the same undo step), or the sound chosen would never be heard.
      */
     /** [name]: the sound's (a library preset's in French, or a kept sound's), which a track named by the app takes. */
-    fun applySynthPreset(patch: SynthPatch, key: String? = null, name: String? = null, say: Boolean = name != null) {
+    fun applySynthPreset(patch: SynthPatch, key: String? = null, name: String? = null, say: Boolean = name != null, hear: Boolean = false) {
         val other = currentTrack.engine != InstrumentTrack.ENGINE_SYNTH || currentTrack.instrument != null
         editTrack(key) { it.copy(synth = patch, engine = InstrumentTrack.ENGINE_SYNTH, instrument = null, name = name?.let { n -> followingName(it.name, n) } ?: it.name) }
         pushSynth(currentTrack.synth)
@@ -9374,6 +9374,13 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             pushPlaits()
             releaseUnusedFonts()
             releaseUnusedMulti()
+        }
+        // SEA-38: a sound picked by the user (named, or « au hasard ») is heard at once, as a Plaits one is.
+        if ((say || hear) && NativeEngine.isAvailable && !_transport.value.playing) {
+            viewModelScope.launch {
+                kotlinx.coroutines.delay(30)
+                if (NativeEngine.isAvailable) previewNote(60)
+            }
         }
         if (say && name != null) saidDone(tr("Nouveau son : %s", com.pocketstudio.model.DefaultNames.shown(name)))
     }
@@ -9825,7 +9832,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     }
     val canUndoFavoriteDelete get() = favoritesBeforeDelete != null
 
-    fun randomSynth() = applySynthPreset(SoundLibrary.randomSynth())
+    fun randomSynth() = applySynthPreset(SoundLibrary.randomSynth(), hear = true)
 
     fun applyPlaits(patch: PlaitsPatch, name: String? = null) {
         editTrack { it.copy(plaits = patch.sanitized(), name = name?.let { n -> followingName(it.name, n) } ?: it.name) }

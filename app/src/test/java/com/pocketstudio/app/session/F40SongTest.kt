@@ -98,4 +98,16 @@ class F40SongTest {
         assert(rowSays(1).contains(playing)) { rowSays(1) }
         assert(rowSays(2).contains(com.pocketstudio.model.i18n.tr("ensuite"))) { rowSays(2) }
     }
+
+    /**
+     * SEA-15: « Quand je touche le « + » à côté d'une partie, je comprends qu'il ajoute une répétition. »
+     * − and + stood alone beside the part: nothing said what they count. The count sits between them, and changes with +.
+     */
+    @Test
+    fun theRepeatsCountSitsBetweenMinusAndPlus() {
+        val p = song(SongPart(0, 1), SongPart(1, 2))
+        showList(p, songIndex = -1, step = -1)
+        assertEquals("×\u00A01", text("part_repeats_0"))
+        assertEquals("×\u00A02", text("part_repeats_1"))
+    }
 }

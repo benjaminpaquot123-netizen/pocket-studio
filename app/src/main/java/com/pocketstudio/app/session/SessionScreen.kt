@@ -822,7 +822,7 @@ private fun ChoiceRow(label: String, first: String, second: String, secondOn: Bo
 }
 
 /** The part lit up as playing and the one said next. */
-private class SongNow(val shown: Int, val upcoming: Int)
+private data class SongNow(val shown: Int, val upcoming: Int)
 
 /**
  * F40 (SEA-23): the part said playing follows the song step, read when drawn (the tester saw « joue » stay on the
@@ -1044,7 +1044,7 @@ private fun SectionRow(section: IntRange, scene: Int, ui: SessionScreenUi, actio
 
 /** A part's −, + (its repeats, or a bar of its own length) and ⋮ (its sheet). */
 /** F40 (SEA-15): the room the repeats count takes between − and +. */
-private val REPEATS_WIDTH = 28.dp
+private val REPEATS_WIDTH = 40.dp
 
 @Composable
 private fun PartButtons(i: Int, part: SongPart, bars: Int, actions: SessionActions, open: () -> Unit) {
@@ -1060,7 +1060,7 @@ private fun PartButtons(i: Int, part: SongPart, bars: Int, actions: SessionActio
         Text(
             "×\u00A0${part.repeats}", style = MonoStyle, color = Neon.TextPrimary, maxLines = 1, softWrap = false,
             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-            modifier = Modifier.widthIn(min = REPEATS_WIDTH).testTag("part_repeats_$i"),
+            modifier = Modifier.width(REPEATS_WIDTH).testTag("part_repeats_$i"),
         )
         IconButton(onClick = { actions.setRepeats(i, part.repeats + 1) }, enabled = part.repeats < SongPart.MAX_REPEATS) { Icon(Icons.Filled.Add, contentDescription = tr("Une fois de plus")) }
     }

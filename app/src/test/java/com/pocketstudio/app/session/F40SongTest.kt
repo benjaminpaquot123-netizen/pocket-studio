@@ -17,6 +17,7 @@ import com.pocketstudio.model.SongPart
 import com.pocketstudio.model.allScenes
 import com.pocketstudio.ui.PocketStudioTheme
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -89,9 +90,9 @@ class F40SongTest {
         // Starts: 0, 16, 48, 80 (one bar of 16 steps a time); step 85 is in the 4th part.
         showList(p, songIndex = 1, step = 85, upcoming = 2)
         val playing = com.pocketstudio.model.i18n.tr("joue")
-        assert(rowSays(3).contains(playing)) { "the 4th part plays: ${rowSays(3)}" }
-        assert(!rowSays(1).contains(playing)) { "the 2nd part no longer plays: ${rowSays(1)}" }
-        assert(!rowSays(2).contains(com.pocketstudio.model.i18n.tr("ensuite"))) { "the 3rd part is over, not next: ${rowSays(2)}" }
+        assertTrue("the 4th part plays: ${rowSays(3)}", rowSays(3).contains(playing))
+        assertTrue("the 2nd part no longer plays: ${rowSays(1)}", !rowSays(1).contains(playing))
+        assertTrue("the 3rd part is over, not next: ${rowSays(2)}", !rowSays(2).contains(com.pocketstudio.model.i18n.tr("ensuite")))
     }
 
     /** SEA-23: the song position and the part said playing agree: nothing changes. */
@@ -100,8 +101,8 @@ class F40SongTest {
         val p = song(SongPart(0, 1), SongPart(1, 2), SongPart(2, 2), SongPart(1, 2))
         showList(p, songIndex = 1, step = 20, upcoming = 2)
         val playing = com.pocketstudio.model.i18n.tr("joue")
-        assert(rowSays(1).contains(playing)) { rowSays(1) }
-        assert(rowSays(2).contains(com.pocketstudio.model.i18n.tr("ensuite"))) { rowSays(2) }
+        assertTrue(rowSays(1), rowSays(1).contains(playing))
+        assertTrue(rowSays(2), rowSays(2).contains(com.pocketstudio.model.i18n.tr("ensuite")))
     }
 
     /**

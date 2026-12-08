@@ -1913,3 +1913,4 @@
 - 2026-12-08 : SEA-R 8,76 $ (> 2 $, contexte 118 k) : lots gardés à 4 défauts ; les lots suivants s'ouvrent sur la tête de la chaîne qui tient leurs fichiers plutôt qu'en parallèle.
 - 2026-12-08 : REMIX-R a coûté 8,63 $ (au-dessus de 2 $) : lots de 4 gardés, base = tête de la chaîne qui tient les fichiers ; retour arrière : lots de 3.
 - 2026-12-08 : L02 a coûté 2,66 $ pour 4 gardes seulement : trier contre l'intégration avant d'ouvrir un lot (défauts déjà faits à retirer) ; retour arrière : aucun.
+- 2026-12-08 : TUTO-2 a coûté 6,91 $ (au-dessus de 2 $) : lots de 4 gardés, défauts tuto triés par nombre de signalements ; retour arrière : lots de 3.

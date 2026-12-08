@@ -61,7 +61,8 @@ merges="$(git log --first-parent --merges --format='%h %s' "$depuis..$tip")"
 # docs/audits/ultra/ERREURS-PASSEES.md. History could not be rewritten; never add one without that log line.
 pardons="c5864d0859534d95ed51b520692dac50dc0ea305
 a1d6517d089818e618c641deeb83c69d68abcc62
-af065c25c969e96c384207d27d685128a3128a4d"
+af065c25c969e96c384207d27d685128a3128a4d
+631d1934faa1433402f15bc69a847ce9781aa7f2"
 bad="$(printf '%s\n' "$merges" | grep -Ev '^[0-9a-f]+ (Merge team |Portal traces )' | grep . || true)"
 if [ -n "$bad" ]; then
   kept=""

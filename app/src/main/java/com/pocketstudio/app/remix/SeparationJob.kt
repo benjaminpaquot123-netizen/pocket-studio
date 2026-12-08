@@ -11,7 +11,8 @@ import java.io.File
 /** What the separation service is doing, for the Remix screen and the notification. */
 sealed interface SeparationState {
     data object Idle : SeparationState
-    data class DownloadingModel(val progress: Float) : SeparationState
+    /** [name]: the song waiting for the model (lot F52, DIALOG-57), null for the download alone. */
+    data class DownloadingModel(val progress: Float, val name: String? = null) : SeparationState
     data class Decoding(val name: String) : SeparationState
     data class Separating(val name: String, val progress: Float) : SeparationState
     data class Analysing(val name: String) : SeparationState

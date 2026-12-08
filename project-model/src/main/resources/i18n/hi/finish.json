@@ -3,16 +3,16 @@
   "une partie en boucle": "लूप वाला एक पार्ट",
   "1 partie": "1 पार्ट",
   "%d parties": "%d पार्ट",
-  "Tout est prêt : aucun solo oublié, aucune piste coupée.": "सब तैयार: कोई Solo ऑन नहीं छूटा, कोई ट्रैक म्यूट नहीं।",
+  "Tout est prêt : aucun solo oublié, aucune piste coupée.": "सब तैयार: कोई Solo ऑन नहीं छूटा, कोई ट्रैक चुप नहीं।",
   "Solo actif sur %s : les autres pistes ne s'entendront pas.": "%s पर Solo ऑन: बाकी ट्रैक्स सुनाई नहीं देंगे।",
   "Tout réactiver": "सब फिर से सुनो",
-  "Coupé (muet), donc absent du fichier : %s.": "म्यूट है, इसलिए फ़ाइल में नहीं होगा: %s।",
+  "Coupé (muet), donc absent du fichier : %s.": "चुप है, इसलिए फ़ाइल में नहीं होगा: %s।",
   "Rien à entendre pour l'instant : pose un rythme ou quelques notes d'abord.": "अभी सुनने को कुछ नहीं: पहले एक बीट या कुछ नोट्स डालो।",
   "Pas encore de morceau : ta partie part en boucle (%d mesures).": "अभी कोई गाना नहीं: तुम्हारा पार्ट लूप के रूप में जाएगा (%d बार)।",
   "Modifier le morceau": "गाना एडिट करो",
   "Une seule partie de %s : ajoute un couplet, un refrain, une fin…": "%s का सिर्फ़ एक पार्ट: एक अंतरा, एक मुखड़ा, एक अंत जोड़ो…",
   "Le son risque de saturer : il est trop fort pour le fichier.": "साउंड डिस्टॉर्ट हो सकता है: फ़ाइल के लिए ये बहुत तेज़ है।",
-  "Baisser le volume général": "मास्टर वॉल्यूम कम करो",
+  "Baisser le volume général": "मास्टर आवाज़ कम करो",
   "Fabrication du son en WAV, qualité studio.": "साउंड WAV में बन रहा है, स्टूडियो क्वालिटी।",
   "Pose un rythme": "एक बीट डालो",
   "Ajoute une basse": "एक बेस जोड़ो",
@@ -31,5 +31,5 @@
   "masquer": "छिपाओ",
   "%s LUFS · crête %s dBTP": "%s LUFS · पीक %s dBTP",
   "Tout réentendre": "सबको फिर से सुनो",
-  "Coupé dans Mes pistes, donc absent du fichier : %s.": "मेरे ट्रैक्स में म्यूट है, इसलिए फ़ाइल में नहीं होगा: %s।"
+  "Coupé dans Mes pistes, donc absent du fichier : %s.": "मेरे ट्रैक्स में चुप है, इसलिए फ़ाइल में नहीं होगा: %s।"
 }

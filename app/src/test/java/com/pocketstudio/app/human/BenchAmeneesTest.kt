@@ -346,7 +346,12 @@ class BenchAmeneesTest : HumanTester("amenees") {
         tap("live_record")
         waitFor("the take written") { vm.take.value is com.pocketstudio.app.live.TakeUi.Done }
         assertTrue("the song got the take: ${project()!!.song.size}", project()!!.song.isNotEmpty())
-        if (vm.transport.value.playing) tap("padlive_play")
+        // P12-R (replaces the « ■ if still playing » step): since LP-09 « Fin » stops the playback itself; the pads
+        // kept then land on « Pads live » and say so in a « Compris » notice, closed as on a phone.
+        assertFalse("« Fin » stopped the playback", vm.transport.value.playing)
+        waitFor("the pads kept") { vm.sampleTask.value !is com.pocketstudio.app.rhythm.SampleTask.Busy }
+        assertTrue("the pads kept: ${vm.sampleTask.value}", vm.sampleTask.value is com.pocketstudio.app.rhythm.SampleTask.Idle)
+        if (centerOf("notice_close") != null) tap("notice_close")
 
         // « Enregistrer ce que je joue »: a pad on, recorded, ended on a bar line.
         tap("padlive_pad_$loop")

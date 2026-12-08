@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
@@ -78,5 +79,34 @@ class F35MixTest {
         compose.mainClock.advanceTimeBy(600)
         compose.waitForIdle()
         assertTrue(textOf("loudness_chip"), "Club" !in textOf("loudness_chip") && "Streaming" !in textOf("loudness_chip"))
+    }
+
+    /** SEA-53: back on the Mix (its state kept as the tabs keep it), the page opens at its top, on the volume strips. */
+    @Test
+    fun sea53_mixOpensAtItsTop() {
+        val shown = androidx.compose.runtime.mutableStateOf(true)
+        compose.setContent {
+            PocketStudioTheme {
+                val tabs = androidx.compose.runtime.saveable.rememberSaveableStateHolder()
+                Box(Modifier.fillMaxSize()) {
+                    if (shown.value) tabs.SaveableStateProvider("MIX") {
+                        MixerScreen(Project().mixer.channels, { FloatArray(NativeEngine.METERS) }, MixerActions(), loudness = { FloatArray(7) { NativeEngine.LOUDNESS_NONE } })
+                    }
+                }
+            }
+        }
+        compose.waitForIdle()
+        compose.onNodeWithTag("strip_more_0").assertIsDisplayed()
+        // The user goes down to the master's « Détails », opens them, then goes to another tab.
+        compose.onNodeWithTag("loudness_details").performScrollTo().performClick()
+        compose.mainClock.advanceTimeBy(600)
+        compose.waitForIdle()
+        shown.value = false
+        compose.waitForIdle()
+        // Back on the Mix: its top, the strips, is in sight.
+        shown.value = true
+        compose.mainClock.advanceTimeBy(600)
+        compose.waitForIdle()
+        compose.onNodeWithTag("strip_more_0").assertIsDisplayed()
     }
 }

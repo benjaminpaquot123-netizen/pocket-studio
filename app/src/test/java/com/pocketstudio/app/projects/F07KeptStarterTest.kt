@@ -43,6 +43,8 @@ class F07KeptStarterTest {
             val live = "live-" + System.nanoTime()
             store.save(live, Project(name = "Live"))
             CurrentProject.set(app, live)
+            // Review of the lot: the home shows the new song before the starter's check: the starter stays kept.
+            ProjectsViewModel(app).keepStarter(live)
             val vm = ProjectsViewModel(app)
             assertTrue("the first project's clean-up ran", within(15_000) { CurrentProject.pendingStarter(app) == null && !vm.state.value.loading })
             vm.refresh()

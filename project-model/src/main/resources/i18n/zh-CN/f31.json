@@ -1,0 +1,5 @@
+{
+  "Visé : %1$s · ton morceau y est (%2$s LUFS).": "目标：%1$s · 你的歌已经到了 (%2$s LUFS)。",
+  "Visé : %1$s · ton morceau est à %2$s LUFS.": "目标：%1$s · 你的歌在 %2$s LUFS。",
+  "« %s » n'est pas encore gardé : OK pour le garder, Retour encore pour l'oublier.": "“%s”还没保存：点 OK 保留，再按一次返回放弃。"
+}

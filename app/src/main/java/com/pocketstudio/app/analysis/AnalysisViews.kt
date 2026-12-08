@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
+
 package com.pocketstudio.app.analysis
 
 import com.pocketstudio.app.help.Glossary
@@ -7,6 +9,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.draw.clip
@@ -40,25 +43,34 @@ import kotlin.math.abs
 import kotlin.math.roundToInt
 import com.pocketstudio.model.i18n.tr
 
-/** Spectrum bars (from [Spectrum.bands]): lows on the left, highs on the right. */
+/**
+ * Spectrum bars (from [Spectrum.bands]): lows on the left, highs on the right.
+ * Lot F55, CMA-53: it opens at the foot of the master card, below the fold on a phone; once shown it
+ * brings itself (bars and legend) into view, so tapping « Analyseur de spectre » visibly shows the curve.
+ */
 @Composable
 fun SpectrumView(bands: FloatArray?, modifier: Modifier = Modifier) {
     val bar = Neon.Cyan
     val hot = Neon.Amber
     val empty = Neon.Outline
-    Canvas(modifier.fillMaxWidth().height(110.dp).testTag("spectrum")) {
-        val n = bands?.size ?: 40
-        val gap = 2.dp.toPx()
-        val w = (size.width - gap * (n - 1)) / n
-        for (i in 0 until n) {
-            val db = bands?.getOrNull(i) ?: Spectrum.MIN_DB
-            val h = ((db - Spectrum.MIN_DB) / -Spectrum.MIN_DB).coerceIn(0f, 1f) * size.height
-            val x = i * (w + gap)
-            drawRoundRect(empty, Offset(x, size.height - 2f), Size(w, 2f))
-            if (h > 0f) drawRoundRect(if (db > -6f) hot else bar, Offset(x, size.height - h), Size(w, h), CornerRadius(2f))
+    val seen = androidx.compose.runtime.remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+    androidx.compose.runtime.LaunchedEffect(Unit) { seen.bringIntoView() }
+    Column(modifier.fillMaxWidth().bringIntoViewRequester(seen), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Canvas(Modifier.fillMaxWidth().height(110.dp).testTag("spectrum")) {
+            val n = bands?.size ?: 40
+            val gap = 2.dp.toPx()
+            val w = (size.width - gap * (n - 1)) / n
+            for (i in 0 until n) {
+                val db = bands?.getOrNull(i) ?: Spectrum.MIN_DB
+                val h = ((db - Spectrum.MIN_DB) / -Spectrum.MIN_DB).coerceIn(0f, 1f) * size.height
+                val x = i * (w + gap)
+                drawRoundRect(empty, Offset(x, size.height - 2f), Size(w, 2f))
+                if (h > 0f) drawRoundRect(if (db > -6f) hot else bar, Offset(x, size.height - h), Size(w, h), CornerRadius(2f))
+            }
         }
+        Text(tr("Graves  ·  Médiums  ·  Aigus"), style = MaterialTheme.typography.labelSmall, color = Neon.TextSecondary,
+            modifier = Modifier.testTag("spectrum_legend"))
     }
-    Text(tr("Graves  ·  Médiums  ·  Aigus"), style = MaterialTheme.typography.labelSmall, color = Neon.TextSecondary)
 }
 
 /** A guitar's six strings in standard tuning, low to high: E2 A2 D3 G3 B3 E4 (MIDI notes). */

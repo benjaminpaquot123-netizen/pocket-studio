@@ -350,6 +350,7 @@ class BenchAmeneesTest : HumanTester("amenees") {
         // kept then land on « Pads live » and say so in a « Compris » notice, closed as on a phone.
         assertFalse("« Fin » stopped the playback", vm.transport.value.playing)
         waitFor("the pads kept") { vm.sampleTask.value !is com.pocketstudio.app.rhythm.SampleTask.Busy }
+        assertTrue("the pads kept: ${vm.sampleTask.value}", vm.sampleTask.value is com.pocketstudio.app.rhythm.SampleTask.Idle)
         if (centerOf("notice_close") != null) tap("notice_close")
 
         // « Enregistrer ce que je joue »: a pad on, recorded, ended on a bar line.

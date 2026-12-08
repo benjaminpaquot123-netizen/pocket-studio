@@ -301,6 +301,7 @@ class BenchTour1Test : HumanTester("tour-1") {
         // kept then land on « Pads live » and say so in a « Compris » notice, closed as on a phone.
         assertTrue("« Fin » stopped the playback", !vm.transport.value.playing)
         waitFor("the pads kept") { vm.sampleTask.value !is com.pocketstudio.app.rhythm.SampleTask.Busy }
+        assertTrue("the pads kept: ${vm.sampleTask.value}", vm.sampleTask.value is com.pocketstudio.app.rhythm.SampleTask.Idle)
         if (centerOf("notice_close") != null) tap("notice_close")
         val listen = listOf("padlive_perf_listen", "live_take_listen").firstOrNull { centerOf(it) != null }
         assertNotNull("« Écouter » of the take:\n" + screenLines().joinToString("\n"), listen)

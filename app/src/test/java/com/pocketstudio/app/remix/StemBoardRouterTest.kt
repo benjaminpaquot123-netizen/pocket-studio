@@ -163,6 +163,27 @@ class StemBoardRouterTest {
         assertTrue(host.pads.isEmpty())
     }
 
+    /**
+     * Lot REMIX-3, SONS-08: « Quand j'envoie sur les pads un bout déjà envoyé, l'appli me prévient ou réutilise son pad
+     * au lieu de créer une copie. » The same piece twice: one live pad, and the second time it is said where it is.
+     */
+    @Test
+    fun aPieceSentTwiceToThePadsIsNotCopied() {
+        val host = Host(beat())
+        val r = router(host)
+        r.send(sel(), StemDestination.Pad())
+        r.send(sel(), StemDestination.Pad())
+        assertEquals("one live pad, not a copy", 1, host.live.size)
+        assertEquals("« Voix 1 » est déjà sur le pad live 1 : pas de copie.", r.state.value.message)
+        // Several pieces, one already there: only the new one is placed.
+        r.sendPieces(listOf(sel(), sel(start = 200_000, end = 210_000)), StemDestination.Pad())
+        assertEquals(listOf(0, 1), host.live.map { it.third })
+        // The pad emptied (or given another sound): the piece goes on a pad again.
+        host.p = host.p.copy(live = host.p.live.withAt(0, null))
+        r.send(sel(), StemDestination.Pad())
+        assertEquals(3, host.live.size)
+    }
+
     /** REV-196 (L23): « → Choisir le pad » asks which pad even with free ones, and puts it on the pad picked. */
     @Test
     fun choosingThePadAsksEvenWithFreePads() {

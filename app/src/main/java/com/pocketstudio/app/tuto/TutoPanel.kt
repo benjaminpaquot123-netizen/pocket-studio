@@ -271,6 +271,11 @@ object TutoHints {
     /** The top of the tutorial's panel in the window (no panel, or beside the screen in landscape: none). */
     var panelTop by androidx.compose.runtime.mutableFloatStateOf(Float.MAX_VALUE)
     /**
+     * Lot TUTO-3, TUTOB-29 (Arabic at 200 % on a 360 dp phone): the bottom of the step grid's first row in the window
+     * (none: NaN). The panel shed to the screen's least room still covered it; one stage more gives it back.
+     */
+    var cellsRowBottom by androidx.compose.runtime.mutableFloatStateOf(Float.NaN)
+    /**
      * Lot TUTO-RESTES, S-g18: « Y aller » took the user to the piano roll and folds the panel; once the panel (and the
      * page under it) has settled, [TutoRefocusAfterFold] asks the roll for the dotted notes again ([focus]).
      */
@@ -312,7 +317,7 @@ object TutoHints {
         partLength = false
         swing = null; cells = null; longPress = emptySet(); notes = null; acid = null; fading = null; send = null; focus = 0; focusSeen = 0; focusTouched = -1; demo = false
         erase = null; knobs = emptySet(); strip = null; sendNote = null; sendParts = null; active = false; ticked = 0; banner = null; gridInSight = false; soundButtonInSight = false; rollInSight = false
-        step = null; copy = null; page = null; copyOnGrid = false; copyInSight = 0; panelTop = Float.MAX_VALUE; refocusAfterFold = false; refocusFrom = Float.NaN; masterEffects = false; masterAsks.clear()
+        step = null; copy = null; page = null; copyOnGrid = false; copyInSight = 0; panelTop = Float.MAX_VALUE; cellsRowBottom = Float.NaN; refocusAfterFold = false; refocusFrom = Float.NaN; masterEffects = false; masterAsks.clear()
     }
 }
 
@@ -485,7 +490,7 @@ fun TutoGridLine(
 }
 
 /** The font scale from which the tutorial's grid line wraps its words a size smaller (as the spotlight's big font). */
-private const val TUTO_LINE_BIG_FONT = 1.5f
+internal const val TUTO_LINE_BIG_FONT = 1.5f
 
 /** The main buttons beside which the step's two arrows stand at a very big font ([ActionBar]). */
 private val ARROWS_BESIDE = setOf(Primary.DO, Primary.MARK, Primary.MINE, Primary.LISTEN)
@@ -981,6 +986,11 @@ fun TutoPanel(
     val cellGuard = lowRoom && ui.open && !end && !cellLetOpen && ceiling != androidx.compose.ui.unit.Dp.Infinity &&
         room != androidx.compose.ui.unit.Dp.Infinity && leastRoom > 0.dp && ui.demo == null && !ui.bravo && !(whyOpen && why != null)
     val cellPx = if (cellGuard) with(density) { leastRoom.roundToPx() } else Int.MAX_VALUE
+    // Lot TUTO-3, TUTOB-29: shed to the least room, the panel still lay over the grid's first row (a taller head, Arabic
+    // at 200 %): one stage more (4: the squeezed row drops its bar and tightens), until a row of cells is whole above it.
+    val rowBottom = TutoHints.cellsRowBottom
+    if (cellGuard && !readAll && cellShed < 4 && TutoHints.gridInSight && !rowBottom.isNaN() && rowBottom > TutoHints.panelTop + 1f) SideEffect { cellShed++ }
+    val tight = cellShed >= 4
     val squeezed = cellGuard && !readAll && cellShed >= 3
     Surface(
         color = panelColor(), shape = shape,
@@ -1003,8 +1013,8 @@ fun TutoPanel(
                     if (ui.open && held == 0 && it.height > 0 && ui.demo == null && !end && !reading) held = it.height
                     if (cellGuard && !readAll && it.height > cellPx + 1 && cellShed < 3) cellShed++
                 }
-                .padding(horizontal = 14.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
+                .padding(horizontal = 14.dp, vertical = if (tight) 2.dp else 8.dp),
+            verticalArrangement = Arrangement.spacedBy(if (tight) 0.dp else 6.dp),
         ) {
             val fold: @Composable () -> Unit = {
                 IconButton(onClick = actions.toggle, modifier = Modifier.testTag("tuto_fold")) {
@@ -1020,7 +1030,7 @@ fun TutoPanel(
             if ((compact && !ui.open) || squeezed) {
                 // Compact and folded: the progress, then the folded line and « Déplier » in one row.
                 // Squeezed over the cells (open): the same row; its « Déplier » gives the whole panel for the step.
-                progress(Modifier.fillMaxWidth())
+                if (!(squeezed && tight)) progress(Modifier.fillMaxWidth())
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.testTag("tuto_compact")) {
                     Box(Modifier.weight(1f)) { FoldedLine(ui, done, if (squeezed) actions.withToggle { cellLetOpen = true } else actions, names) }
                     if (squeezed) {

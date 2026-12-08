@@ -15,6 +15,7 @@ import com.pocketstudio.model.Project
 import com.pocketstudio.model.Scene
 import com.pocketstudio.model.SongPart
 import com.pocketstudio.model.allScenes
+import com.pocketstudio.model.copySceneTo
 import com.pocketstudio.model.renameScene
 import com.pocketstudio.ui.PocketStudioTheme
 import org.junit.Assert.assertNotEquals
@@ -36,8 +37,10 @@ class LotDPartSheetSaysDoneTest {
     private var p by mutableStateOf(Project())
 
     private fun show() {
-        p = Project(drums = DrumPattern(steps = 16).toggle(0, 0).toggle(0, 8)).sanitized().renameScene(0, "Intro")
-            .let { it.copy(song = listOf(SongPart(0, 2), SongPart(0, 2))).sanitized() }
+        // Two parts of their own (each its own row, the sheet held by the screen): a fill or a break adds a part.
+        p = Project(drums = DrumPattern(steps = 16).toggle(0, 0).toggle(0, 8)).sanitized().copySceneTo(1)
+            .renameScene(0, "Intro").renameScene(1, "Refrain")
+            .let { it.copy(song = listOf(SongPart(0, 2), SongPart(1, 2))).sanitized() }
         compose.setContent {
             PocketStudioTheme {
                 SessionScreen(

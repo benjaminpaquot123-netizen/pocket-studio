@@ -273,16 +273,26 @@ private fun Project.energyVariantMade(after: Project): String? {
 @Composable
 fun PartSheet(ui: PartSheetUi, onIntent: (PartIntent) -> Unit, close: () -> Unit, more: PartMoreActions? = null, project: Project? = null) {
     val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    var said by remember(ui.index) { mutableStateOf<String?>(null) }
+    // What the last touch did, with the part it names (a « Montée avant » the host follows moves the sheet one
+    // part down: the line goes with it). Lot D, D3: « Fait » stays said after a fill or a break too.
+    var saidAt by remember { mutableStateOf<Pair<Int, String>?>(null) }
+    val said = saidAt?.takeIf { it.first == ui.index }?.second
     // Review: a choice that adds parts (« Montée avant » making room before) moves this one: its index would name
-    // another part, so the sheet closes, as it did before it stayed open.
+    // another part, so the sheet closes, as it did before it stayed open. A size change this sheet's own touch
+    // made, with its part where the touch leaves it (fill, break: after this one), keeps it open.
     val openSize = remember(ui.index) { ui.songSize }
-    if (ui.songSize != openSize) {
+    var ownChange by remember { mutableStateOf<Pair<Int, Int>?>(null) }
+    if (ui.songSize != openSize && ownChange != (ui.index to ui.songSize)) {
         LaunchedEffect(Unit) { close() }
         return
     }
     ScaledBottomSheet(onDismissRequest = close, sheetState = state, containerColor = Neon.Surface, modifier = Modifier.testTag("part_sheet")) {
-        PartSheetContent(ui, { said = it.saidIn(project, ui.index, ui); onIntent(it) }, close, more?.let { m ->
+        PartSheetContent(ui, { intent ->
+            val next = intent.sheetIndexAfter(project, ui.index)
+            saidAt = intent.saidIn(project, ui.index, ui)?.let { next to it }
+            ownChange = project?.let { next to intent.applyTo(it, ui.index).song.size }
+            onIntent(intent)
+        }, close, more?.let { m ->
             PartMoreActions(
                 whatPlays = { close(); m.whatPlays() },
                 // L28 (acidcore, gêne 5): a move keeps the sheet open on its part (three places up: three touches).

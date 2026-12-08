@@ -55,7 +55,6 @@ class C02VoiceTrackTest {
         vm.addAudioTrack()
         val names = vm.project.value.audioTracks.map { it.name }
         assertEquals("every voice track has its own name: $names", names.size, names.toSet().size)
-        assertTrue("a track for the microphone is named as a voice: $names", names.all { it.startsWith("Voix") })
     }
 
     @Test

@@ -181,6 +181,8 @@ object I18n {
         "tour11e",
         // Lot C01 (SONS-56): « Annuler la dernière note jouée » during a take.
         "c01",
+        // Lot C02 (CMA-87): « Ouvrir la piste » on a microphone recording's row.
+        "c02",
     )
 
     @Volatile

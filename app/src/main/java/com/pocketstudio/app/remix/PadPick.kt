@@ -83,3 +83,59 @@ fun PadPickDialog(names: List<String>, onPick: (Int) -> Unit, onDismiss: () -> U
 fun PadPickHost(state: StemBoardState, actions: StemBoardActions) {
     state.pick?.let { pick -> PadPickDialog(pick.names, actions::pickPad, actions::dismissPick) }
 }
+
+/**
+ * Lot F51: what the cut screen keeps between two visits, per board (the board lives as long as the remix, not the
+ * screen): SONS-09, the mode and the stem shown last on each song; SONS-08, the pieces already sent to the pads.
+ * Main thread only. The empty board ([NoStemBoardActions], previews) keeps nothing.
+ */
+internal object CutVisits {
+    private class Seen {
+        val places = HashMap<String, Pair<com.pocketstudio.model.AutoCut, Int>>()
+        val onPads = HashSet<StemSelection>()
+    }
+
+    private val seen = java.util.WeakHashMap<StemBoardActions, Seen>()
+
+    private fun of(actions: StemBoardActions): Seen? = if (actions === NoStemBoardActions) null else seen.getOrPut(actions) { Seen() }
+
+    /** The mode and the stem shown last on song [setId], null the first time. */
+    fun last(actions: StemBoardActions, setId: String): Pair<com.pocketstudio.model.AutoCut, Int>? = of(actions)?.places?.get(setId)
+
+    fun keep(actions: StemBoardActions, setId: String, mode: com.pocketstudio.model.AutoCut, stem: Int) {
+        of(actions)?.places?.put(setId, mode to stem)
+    }
+
+    /** The same piece (song, stem, start and end) whatever its fades. */
+    private fun same(s: StemSelection) = StemSelection(s.setId, s.stem, s.startFrame, s.endFrame)
+
+    /** Whether one of [sels] was sent to the pads already. */
+    fun onPads(actions: StemBoardActions, sels: List<StemSelection>): Boolean = of(actions)?.onPads?.let { pads -> sels.any { same(it) in pads } } == true
+
+    fun sentToPads(actions: StemBoardActions, sels: List<StemSelection>) {
+        of(actions)?.onPads?.addAll(sels.map(::same))
+    }
+
+    /** The pad asked for and none touched: [sels] went nowhere. */
+    fun notSent(actions: StemBoardActions, sels: List<StemSelection>) {
+        of(actions)?.onPads?.removeAll(sels.map(::same).toSet())
+    }
+}
+
+/** Lot F51, SONS-08: « Sur les pads » again for a piece already on a pad: asked before making a copy. */
+@Composable
+fun PadsAgainDialog(several: Boolean, onSend: () -> Unit, onDismiss: () -> Unit) {
+    ScaledAlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(tr("Déjà sur un pad")) },
+        text = {
+            Text(
+                if (several) tr("Certains de ces bouts sont déjà sur un pad : les envoyer encore en fait des copies sur d'autres pads.")
+                else tr("Ce bout est déjà sur un pad : l'envoyer encore en fait une copie sur un autre pad."),
+            )
+        },
+        confirmButton = { TextButton(onClick = onSend, modifier = Modifier.testTag("cut_pads_again_yes")) { Text(tr("Envoyer encore")) } },
+        dismissButton = { TextButton(onClick = onDismiss, modifier = Modifier.testTag("cut_pads_again_no")) { Text(tr("Annuler")) } },
+        modifier = Modifier.testTag("cut_pads_again"),
+    )
+}

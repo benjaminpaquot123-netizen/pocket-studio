@@ -73,9 +73,10 @@ object ScreenHelp {
         // « Un bout » first (Benjamin, 2026-11-04), then the auto cuts into many pieces.
         tr("Coupes : « Un bout » (au départ) donne deux barres, Début et Fin, à glisser ; ce qui est entre elles part tel quel. Phrases, Attaques ou Mesures coupent la piste en plein de bouts. Aimant : les barres et les coupes se posent sur le temps ou la mesure ; « Libre » les laisse où tu touches."),
     )
+    // Lot F51, DIALOG-141: the buttons named as they are written on them.
     val CUT_TOOLS: Help get() = Help(
         tr("Outils de coupe"),
-        tr("Place la tête orange ou écoute, puis : Couper ici coupe à cet endroit, Début et Fin raccourcissent le bout, Enlever le retire, Boucle le fait tourner. Pince la vue pour zoomer.") +
+        tr("Place la tête orange ou écoute, puis : « Couper ici » coupe à cet endroit, « Début » et « Fin » raccourcissent le bout, « Enlever » le retire, « Boucle » le fait tourner. Pince la vue pour zoomer.") +
             // Audit ultra round 3, zone 1, n° 9: how a piece is chosen, said where the tools are.
             " " + tr("Touche le numéro d'un bout, en haut de la courbe, pour le choisir, puis mets-le sur un pad ou une piste."),
     )

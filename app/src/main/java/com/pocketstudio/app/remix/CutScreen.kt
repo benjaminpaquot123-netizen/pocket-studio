@@ -107,8 +107,18 @@ import kotlinx.coroutines.launch
 
 /** The cut screen's state for [ui], from the cuts the project kept, keeping each change in it. */
 @Composable
-fun rememberCutModel(ui: StemBoardUi, actions: StemBoardActions): CutModel =
-    remember(ui.setId, ui.frames) { CutModel(ui.setId, ui.frames, ui.bpm, ui.firstBeat, actions.savedCuts(ui.setId, ui.frames), actions::saveCuts) }
+fun rememberCutModel(ui: StemBoardUi, actions: StemBoardActions): CutModel {
+    // Lot F51, SONS-09: back on the screen, the mode and the stem of last time (the pieces chosen are in the cuts kept).
+    val model = remember(ui.setId, ui.frames) {
+        val last = CutVisits.last(actions, ui.setId)
+        CutModel(ui.setId, ui.frames, ui.bpm, ui.firstBeat, actions.savedCuts(ui.setId, ui.frames), actions::saveCuts, mode = last?.first ?: AutoCut.Selection)
+            .also { m -> last?.second?.let { m.stem = it } }
+    }
+    LaunchedEffect(model, actions) {
+        androidx.compose.runtime.snapshotFlow { model.mode to model.stem }.collect { (mode, stem) -> CutVisits.keep(actions, ui.setId, mode, stem) }
+    }
+    return model
+}
 
 /** The order of the stem chips: the voice first, as on the mockup. */
 private val CHIP_ORDER = listOf(3, 0, 1, 2)
@@ -168,7 +178,7 @@ fun CutScreen(
     val work = actions.state.collectAsState()
     // Review of tour 7 (m2): the router publishes the play head every 33 ms; the screen reads only what it shows.
     val pick by remember(work) { derivedStateOf { work.value.pick } }
-    pick?.let { PadPickDialog(it.names, actions::pickPad, actions::dismissPick) }
+    pick?.let { p -> PadPickDialog(p.names, actions::pickPad) { CutVisits.notSent(actions, p.sels); actions.dismissPick() } }
     val busy by remember(work) { derivedStateOf { work.value.busy } }
     val message by remember(work) { derivedStateOf { work.value.message } }
     val scope = rememberCoroutineScope()
@@ -176,6 +186,9 @@ fun CutScreen(
     var note by remember { mutableStateOf<String?>(null) }
     // F20-B, CMA-05 (its acceptance sentence wins over tour 8 R): a message after a send leaves alone after a few
     // seconds, or at the end of the next touch; « OK » still closes it sooner. A work under way (busy) stays.
+    // Lot F51, SONS-09 (its acceptance sentence wins over tour 8 R, which kept a message from before on arrival without
+    // moving the column, CutStaleMessageTest): a message left from before is not shown again on arrival.
+    LaunchedEffect(Unit) { work.value.let { if (it.message != null && it.busy == null) actions.dismissMessage() } }
     LaunchedEffect(message, busy) {
         if (message != null && busy == null) {
             kotlinx.coroutines.delay(MESSAGE_SHOWN_MS)
@@ -776,6 +789,14 @@ private fun SendBar(model: CutModel, actions: StemBoardActions, work: State<Stem
     val sels = model.toSend()
     val busy = work.value.busy
     val message = work.value.message
+    var again by remember { mutableStateOf<List<StemSelection>?>(null) }
+    again?.let { those ->
+        PadsAgainDialog(
+            several = those.size > 1,
+            onSend = { again = null; CutVisits.sentToPads(actions, those); actions.sendPieces(those, StemDestination.Pad()) },
+            onDismiss = { again = null },
+        )
+    }
     Column(
         Modifier.fillMaxWidth().then(outer).clip(RoundedCornerShape(18.dp)).background(Neon.Surface)
             .padding(horizontal = 12.dp, vertical = 10.dp).testTag("cut_send"),
@@ -799,7 +820,11 @@ private fun SendBar(model: CutModel, actions: StemBoardActions, work: State<Stem
         )
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             val enabled = sels.isNotEmpty() && busy == null
-            Send(Icons.Filled.GridView, tr("Sur les pads"), "cut_to_pads", enabled, main = true) { actions.sendPieces(sels, StemDestination.Pad()) }
+            // Lot F51, SONS-08: a piece already on a pad is asked about before a copy is made.
+            Send(Icons.Filled.GridView, tr("Sur les pads"), "cut_to_pads", enabled, main = true) {
+                if (CutVisits.onPads(actions, sels)) again = sels
+                else { CutVisits.sentToPads(actions, sels); actions.sendPieces(sels, StemDestination.Pad()) }
+            }
             Send(Icons.Filled.ViewStream, tr("Dans le Live"), "cut_to_live", enabled) { actions.sendPieces(sels, StemDestination.Live) }
             // The bookmark of « Garder dans ma bibliothèque » (Tableau des pistes), not a favourite's star.
             Send(Icons.Filled.BookmarkAdd, tr("Garder"), "cut_to_library", enabled) { actions.sendPieces(sels, StemDestination.Mine) }

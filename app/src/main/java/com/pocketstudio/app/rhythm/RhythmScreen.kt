@@ -315,9 +315,12 @@ fun RhythmScreen(
     val gridRequester = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     val showGrid: () -> Unit = { scope.launch { gridRequester.bringIntoView() } }
+    // Lot F22 (SONS-19): a pad played holds the grid's page (it turned with the playhead under the finger).
+    var padPlayed by remember { mutableIntStateOf(0) }
+    val playPad: (Int) -> Unit = { lane -> actions.hitPad(lane); padPlayed++ }
     val steps: @Composable (cellMax: androidx.compose.ui.unit.Dp) -> Unit = { cellMax ->
         Box(Modifier.bringIntoViewRequester(gridRequester)) {
-            StepGrid(project, transport.selectedPad, live, transport.playing, actions, simple, cellMax = cellMax)
+            StepGrid(project, transport.selectedPad, live, transport.playing, actions, simple, cellMax = cellMax, padPlayed = padPlayed)
         }
     }
     // On a tablet the pads stay on the left and the steps of the chosen pad on the right.
@@ -345,7 +348,7 @@ fun RhythmScreen(
         fadeTop = true,
         first = {
             header(showGrid)
-            PadGrid(project, transport.selectedPad, live, actions.hitPad, onHold = hold, kitBar = kitBar, fitHeight = fitPad)
+            PadGrid(project, transport.selectedPad, live, playPad, onHold = hold, kitBar = kitBar, fitHeight = fitPad)
             record?.invoke()
             GrooveCard(project, transport, actions, simple)
         },
@@ -356,7 +359,7 @@ fun RhythmScreen(
         // The phone keeps its order: the steps right under lower pads, the first row of cells on screen.
         phone = {
             header(showGrid)
-            PadGrid(project, transport.selectedPad, live, actions.hitPad, compact = true, onHold = hold, kitBar = kitBar, fitHeight = fitPad ?: uprightPad)
+            PadGrid(project, transport.selectedPad, live, playPad, compact = true, onHold = hold, kitBar = kitBar, fitHeight = fitPad ?: uprightPad)
             record?.invoke()
             steps(cellMax)
             PadSoundCard(project, transport.selectedPad, padSound, actions, simple, settings = { sheetOf(transport.selectedPad) })
@@ -690,6 +693,8 @@ private fun StepGrid(
     project: Project, lane: Int, live: () -> LiveUi, playing: Boolean, actions: RhythmActions, simple: Boolean = false,
     /** A cell's height at most. */
     cellMax: androidx.compose.ui.unit.Dp = 110.dp,
+    /** How many times a pad was played: each one holds the page shown (« Suivre » off). */
+    padPlayed: Int = 0,
     /** The interface reads right to left (Arabic): the grid, kept left to right, says where it starts (tour 9, F051). */
     rtl: Boolean = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl,
 ) = com.pocketstudio.ui.LeftToRight {
@@ -782,6 +787,13 @@ private fun StepGrid(
         if (playingNow && follow && currentStep >= 0 && tutoFreeNow) currentStep / perNow else -1
     }
     val bar = (if (followedBar >= 0) followedBar else chosenBar).coerceIn(0, bars - 1)
+    // Lot F22 (SONS-19): a pad played while the page follows the playhead keeps the bar it shows, as a cell touched does.
+    LaunchedEffect(padPlayed) {
+        if (padPlayed > 0 && followedBar >= 0) {
+            chosenBar = bar
+            follow = false
+        }
+    }
     val chipColors = pillColors()
     NeonCard {
         // The sound on the pad now (« Kick de ma voix ») and the section being edited (the top bar

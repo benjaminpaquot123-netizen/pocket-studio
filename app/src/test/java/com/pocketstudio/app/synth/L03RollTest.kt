@@ -12,6 +12,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipe
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
 import com.pocketstudio.model.Note
 import com.pocketstudio.model.NoteClip
 import com.pocketstudio.model.NoteClipboard
@@ -30,6 +31,7 @@ import java.time.Duration
  * Lot L03 (note grid):
  * - SONS-44: 5 notes pasted with the roll standing still are 5 more notes; a paste that would take the place of
  *   notes says so before the touch.
+ * - SONS-37: In time, Legato, Humanize and Paste have a help that says what they do, beside them.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w392dp-h852dp")
@@ -81,5 +83,30 @@ class L03RollTest {
         show(board = NoteClipboard(one, bars = 1, fromBar = 3), selection = setOf(there.first()))
         val said = compose.onAllNodesWithTag("paste_replaces", useUnmergedTree = true).fetchSemanticsNodes()
         assertTrue("the paste on bar 1 takes the place of 2 notes, unsaid", said.isNotEmpty())
+    }
+
+    private fun helpSays(vararg words: String) {
+        compose.onNodeWithTag("help_Outils des notes", useUnmergedTree = true).performClick()
+        idle()
+        for (w in words) {
+            val found = compose.onAllNodesWithText(w, substring = true, useUnmergedTree = true).fetchSemanticsNodes()
+            // The button's own label counts too: the help must say it a second time.
+            assertTrue("the tools help does not explain « $w »", found.size >= 2)
+        }
+    }
+
+    @Test
+    fun theToolRowHasAHelpThatSaysWhatInTimeDoes() {
+        clip = NoteClip(steps = 16, notes = listOf(Note(0, t, 60)))
+        show()
+        helpSays("En rythme 50 %")
+    }
+
+    @Test
+    fun theSelectionToolsHaveAHelpThatSaysWhatLegatoHumanizeAndPasteDo() {
+        val n = Note(0, t, 60)
+        clip = NoteClip(steps = 16, notes = listOf(n))
+        show(board = NoteClipboard(listOf(n), bars = 1, fromBar = 0), selection = setOf(n))
+        helpSays("Legato", "Humaniser", "Coller mes.")
     }
 }

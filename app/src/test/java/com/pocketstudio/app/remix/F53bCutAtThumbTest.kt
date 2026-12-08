@@ -21,9 +21,10 @@ import org.robolectric.annotation.Config
 /**
  * F53-B, SONS-60 (tour 6, a Spanish seat): « Après la séparation, je vois et touche « Couper ce que je veux »
  * au pouce, sans bouton flottant par-dessus. » Right after a song is separated, its « Découper ce que je veux »
- * shows whole without scrolling and the thumb row's « Choisir une chanson » sits under it, never on top of it
- * (kept: no floating button any more). Not here: the button is still in the screen's top half (212 dp of 780);
- * moving it to the thumb row is RemixScreen.kt's (RemixThumbRow), outside lot F53-B (docs/lots/F53-B.md).
+ * shows whole without scrolling, nothing over it (no floating button any more).
+ * F53-C, SONS-60: the button is the thumb row's, at the bottom of the screen (it was in the top half, 212 dp of
+ * 780). Replaces F53-B's « thumb.top >= cut.bottom » (« Choisir une chanson » under it): the button is now in
+ * the thumb row, at its very bottom, with « Choisir une chanson » above it.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h780dp-xhdpi")
@@ -48,7 +49,11 @@ class F53bCutAtThumbTest {
         val cut = compose.onNodeWithTag("cut_song_${song.id}").assertIsDisplayed().getBoundsInRoot()
         assertTrue("$lang: the button whole on screen (${cut.top}..${cut.bottom} of ${root.bottom})", cut.top >= root.top && cut.bottom <= root.bottom)
         val thumb = compose.onNodeWithTag("remix_thumb").getBoundsInRoot()
-        assertTrue("$lang: « Choisir une chanson » under the button, not on it (${thumb.top} vs ${cut.bottom})", thumb.top >= cut.bottom)
+        assertTrue("$lang: the button in the thumb row (${cut.top}..${cut.bottom} in ${thumb.top}..${thumb.bottom})", cut.top >= thumb.top && cut.bottom <= thumb.bottom)
+        val third = root.top + (root.bottom - root.top) * 2 / 3
+        assertTrue("$lang: the button in the screen's lower third (${cut.top} vs $third)", cut.top >= third)
+        val pick = compose.onNodeWithTag("remix_pick_thumb").assertIsDisplayed().getBoundsInRoot()
+        assertTrue("$lang: « Choisir une chanson » above the button, not on it (${pick.bottom} vs ${cut.top})", pick.bottom <= cut.top)
         compose.onNodeWithTag("cut_song_${song.id}").performClick()
         assertEquals(1, cuts)
     }

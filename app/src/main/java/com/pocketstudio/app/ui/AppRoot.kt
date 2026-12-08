@@ -4125,8 +4125,9 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
     val loopSong by rhythmVm.takeLoopSong.collectAsStateWithLifecycle()
     if (loopGrown && !showLive && !showTimeline && !showLivePads) {
         // Said where the eyes are during the count-in, without a window in front of the keys.
+        // At least the tracks row it lies over, so no edge of it shows under the line.
         Row(
-            Modifier.offset { androidx.compose.ui.unit.IntOffset(0, topBarEnd) }.fillMaxWidth().background(Neon.Surface).windowInsetsPadding(SIDE_INSETS).padding(start = 12.dp, end = 4.dp).testTag("take_loop_grown"),
+            Modifier.offset { androidx.compose.ui.unit.IntOffset(0, topBarEnd) }.fillMaxWidth().heightIn(min = 56.dp).background(Neon.Surface).windowInsetsPadding(SIDE_INSETS).padding(start = 12.dp, end = 4.dp).testTag("take_loop_grown"),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             // Lot 2: plain words (« boucle », « ↶ » meant nothing to a beginner); the Mode simple says only what it does.

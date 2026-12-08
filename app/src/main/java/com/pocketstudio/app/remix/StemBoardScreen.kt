@@ -129,6 +129,9 @@ object NoStemBoardActions : StemBoardActions {
 /** Index of the voice among the stems, which « Découper la voix en phrases » cuts. */
 val VOCALS_STEM: Int = Demucs.STEMS.indexOf("vocals")
 
+/** The board's least height standing up: the ruler and four curves of 56 dp, with the card around them (SONS-06). */
+private val BOARD_MIN_HEIGHT = 300.dp
+
 /** How many pads « Découper la voix en phrases » fills at most. */
 const val CHOP_MAX = 8
 
@@ -194,10 +197,15 @@ fun StemBoard(
                     }
                 }
             } else {
+                // F53-B, SONS-06: a chosen stretch fills the bar with actions; they scroll under the board
+                // instead of squeezing the four curves under a readable height.
+                val actionsMax = (maxHeight - BOARD_MIN_HEIGHT - 64.dp).coerceAtLeast(96.dp)
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     BoardHeader(ui, state, grid, onClose)
                     board(Modifier.weight(1f))
-                    BoardActionsBar(ui, state, actions, work)
+                    Column(Modifier.heightIn(max = actionsMax).verticalScroll(rememberScrollState())) {
+                        BoardActionsBar(ui, state, actions, work)
+                    }
                 }
             }
         }

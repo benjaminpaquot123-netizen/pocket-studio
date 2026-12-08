@@ -13,3 +13,10 @@ Correcteur, 2026-12-08. Pour chaque défaut : un commit « rouge » (test ciblé
 Limite SEA-32 : la lecture part au début d'une partie. Une chanson dont l'intro est une seule longue partie avant le Drop part donc toujours du début de cette partie ; partir au milieu d'une partie demande le moteur (interdit à ce lot).
 
 `scripts/bench/garde-transverse.sh` n'existe pas sur cette branche.
+
+## Relecture neuve (sous-agent, 2026-12-08)
+Rien de grave. Points mineurs laissés :
+- SEA-38 : l'état « lecture » est lu avant les 30 ms d'attente de la note d'essai (rare : un ▶ dans ces 30 ms fait sonner le Do par-dessus).
+- `SeaRNewSoundHeardTest` : view model hors ViewModelStore (sans effet grâce au garde `isAvailable`).
+- `SeaRPadBadgesHelpTest.noBadgeNoExtraHelp` ne vérifie que l'absence de la phrase « FX ».
+- « FX : le pad a ses propres effets » suit `hasOwnFx`, qui compte aussi un volume changé (comme le badge lui-même).

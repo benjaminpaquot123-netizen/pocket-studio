@@ -182,6 +182,8 @@ object I18n {
         "f15",
         // Lot F38: a part's copy said, and linked.
         "f38",
+        // Lot F40: a part's sheet says how many places of the song play it.
+        "f40",
     )
 
     @Volatile

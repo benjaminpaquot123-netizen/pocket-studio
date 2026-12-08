@@ -10738,9 +10738,18 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      */
     val cutsBack: StateFlow<Int> = _cutsBack.asStateFlow()
 
+    /**
+     * CMA-45 (« Quand j'annule en Mode simple, un petit message me dit ce qui a été annulé »): « Annulé : … » after the
+     * last [undo] that took a step back (null: it undid nothing); the Mode simple's ↶ shows it as a short message.
+     */
+    var undoneSaid: String? = null
+        private set
+
     fun undo() {
+        undoneSaid = null
         // A take ends first: a live one then undoes in one step; a mic take keeps its track.
         if (_recording.value || _audioRecording.value != null || _takeSaving.value || performanceTaking) return
+        val could = session.canUndo.value
         padPanFrom = null  // a pan gesture's start belongs to the project before the undo
         keepNoteTake()  // the card's notes may be gone
         val heard = sceneHeard()
@@ -10778,6 +10787,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         // Audit ultra round 3, zone 1, n° 4 (seat E d 22): « “Voix 2” remplace “Tom aigu”… » stayed on screen once undone.
         stemBoardMade?.dismissMessage()
         _remixCut.value = null
+        undoneSaid = null  // C04 rouge stub
     }
 
     fun redo() {
@@ -12588,3 +12598,9 @@ internal fun userCutSetting(was: com.pocketstudio.model.SongCuts, now: com.pocke
         (o.span != null && n.span != o.span) || (n.auto == o.auto && n.pieces != o.pieces)
     } || was.stems.any { o -> now.of(o.stem) == null }
 }
+
+/**
+ * CMA-45: what an undo took back, from the project [before] it to the one [after]: a few words for « Annulé : … »
+ * (the most telling difference first; « la dernière action » when none is named).
+ */
+internal fun undoneWhat(before: Project, after: Project): String = tr("la dernière action")

@@ -110,5 +110,10 @@
   "C'est prêt (fichiers : %d). Une copie est aussi dans Musique › BenStudio.": "Ready (files: %d). A copy is also in Music › BenStudio.",
   "C'est prêt (fichiers : %d). Choisis l'appli pour les envoyer.": "Ready (files: %d). Choose the app to send them with.",
   "Partager les pistes": "Share the tracks",
-  "À taper : %s": "Tap: %s"
+  "À taper : %s": "Tap: %s",
+  "À revoir : %s": "Go over: %s",
+  "coup %1$d (%2$s)": "hit %1$d (%2$s)",
+  "à taper maintenant": "tap it now",
+  "▶ joue la musique du projet et les pads allumés. Touche un pad pour le lancer.": "▶ plays the project's music and the lit pads. Touch a pad to start it.",
+  "▶ : lance la musique du projet et les pads allumés, en rythme. ■ arrête tout.": "▶: starts the project's music and the lit pads, in time. ■ stops everything."
 }

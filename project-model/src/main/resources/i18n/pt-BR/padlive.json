@@ -110,5 +110,10 @@
   "C'est prêt (fichiers : %d). Une copie est aussi dans Musique › BenStudio.": "Pronto (arquivos: %d). Uma cópia também está em Música › BenStudio.",
   "C'est prêt (fichiers : %d). Choisis l'appli pour les envoyer.": "Pronto (arquivos: %d). Escolha o app para enviá-los.",
   "Partager les pistes": "Compartilhar as faixas",
-  "À taper : %s": "Toque: %s"
+  "À taper : %s": "Toque: %s",
+  "À revoir : %s": "Para rever: %s",
+  "coup %1$d (%2$s)": "batida %1$d (%2$s)",
+  "à taper maintenant": "toque agora",
+  "▶ joue la musique du projet et les pads allumés. Touche un pad pour le lancer.": "▶ toca a música do projeto e os pads acesos. Toque em um pad para iniciá-lo.",
+  "▶ : lance la musique du projet et les pads allumés, en rythme. ■ arrête tout.": "▶: inicia a música do projeto e os pads acesos, no ritmo. ■ para tudo."
 }

@@ -110,5 +110,10 @@
   "C'est prêt (fichiers : %d). Une copie est aussi dans Musique › BenStudio.": "तैयार (फ़ाइलें: %d)। एक कॉपी Music › BenStudio में भी है।",
   "C'est prêt (fichiers : %d). Choisis l'appli pour les envoyer.": "तैयार (फ़ाइलें: %d)। भेजने के लिए ऐप चुनो।",
   "Partager les pistes": "ट्रैक शेयर करो",
-  "À taper : %s": "टैप करो: %s"
+  "À taper : %s": "टैप करो: %s",
+  "À revoir : %s": "दोबारा देखो: %s",
+  "coup %1$d (%2$s)": "चोट %1$d (%2$s)",
+  "à taper maintenant": "अभी टैप करो",
+  "▶ joue la musique du projet et les pads allumés. Touche un pad pour le lancer.": "▶ प्रोजेक्ट का संगीत और जले हुए पैड बजाता है। किसी पैड को शुरू करने के लिए उसे छुएँ।",
+  "▶ : lance la musique du projet et les pads allumés, en rythme. ■ arrête tout.": "▶: प्रोजेक्ट का संगीत और जले हुए पैड ताल में शुरू करता है। ■ सब कुछ रोक देता है।"
 }

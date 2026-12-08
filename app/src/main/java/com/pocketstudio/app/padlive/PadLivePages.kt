@@ -18,6 +18,7 @@ import androidx.compose.material.icons.automirrored.filled.Undo
 import com.pocketstudio.model.LivePads
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material.icons.filled.LibraryMusic
 import androidx.compose.material.icons.filled.TrackChanges
 import com.pocketstudio.ui.ScaledDropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -70,7 +71,11 @@ internal fun PageRow(ui: PadLiveUi, actions: PadLiveActions, onPack: (String) ->
         val tiny = maxWidth < 420.dp
         // The lying phone's side column (about 280 dp; a 320 dp portrait phone leaves 296 dp and keeps one line): pages, « ? » and the challenge with its word did not fit on one line
         // (« Uitdaging » lost its line in Dutch): pages and « ? » on top, the pack and « Défi » under them.
+        // Lot F43, LP-47: a row too full even for the pack's icon alone (Turkish « Défi » at 360 dp squeezed the button
+        // to nothing, an empty box between « D » and « ? ») shows the challenge as its star alone (it still says its word).
+        var squeezed by androidx.compose.runtime.remember(maxWidth, com.pocketstudio.model.i18n.I18n.lang) { mutableStateOf(false) }
         val narrow = maxWidth < 290.dp
+        val packMin = with(androidx.compose.ui.platform.LocalDensity.current) { PACK_ICON_MIN.roundToPx() }
         val pages: @Composable () -> Unit = {
             Row(Modifier.clip(RoundedCornerShape(14.dp)).background(Neon.Surface).padding(4.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                 PadLive.PAGE_NAMES.forEachIndexed { page, letter ->
@@ -114,9 +119,9 @@ internal fun PageRow(ui: PadLiveUi, actions: PadLiveActions, onPack: (String) ->
         } else {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 pages()
-                Box(Modifier.weight(1f)) { PackPicker(ui, actions, compact, onPack) }
+                Box(Modifier.weight(1f).onGloballyPositioned { if (it.size.width < packMin) squeezed = true }) { PackPicker(ui, actions, compact, onPack) }
                 help()
-                ChallengeButton(ui, actions, tiny)
+                ChallengeButton(ui, actions, tiny, starOnly = squeezed)
             }
         }
     }
@@ -128,7 +133,7 @@ internal fun PageRow(ui: PadLiveUi, actions: PadLiveActions, onPack: (String) ->
  * card, the stars won).
  */
 @Composable
-private fun ChallengeButton(ui: PadLiveUi, actions: PadLiveActions, compact: Boolean) {
+private fun ChallengeButton(ui: PadLiveUi, actions: PadLiveActions, compact: Boolean, starOnly: Boolean = false) {
     val on = ui.challenge != ChallengeUi.Off
     val gold = com.pocketstudio.app.onboarding.STAR_GOLD
     Row(
@@ -139,7 +144,9 @@ private fun ChallengeButton(ui: PadLiveUi, actions: PadLiveActions, compact: Boo
             .padding(horizontal = if (compact) 10.dp else 14.dp).testTag("padlive_challenge_open"),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (compact) {
+        if (starOnly) {
+            Icon(androidx.compose.material.icons.Icons.Filled.Star, contentDescription = null, tint = gold, modifier = Modifier.size(28.dp))
+        } else if (compact) {
             // Tour 11, mo11: on a small phone the word stays, stacked under a smaller star (same width as the star alone).
             androidx.compose.foundation.layout.Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Icon(androidx.compose.material.icons.Icons.Filled.Star, contentDescription = null, tint = gold, modifier = Modifier.size(22.dp))
@@ -152,23 +159,40 @@ private fun ChallengeButton(ui: PadLiveUi, actions: PadLiveActions, compact: Boo
     }
 }
 
+/** Lot F43, LP-47: under this width, the pack button shows its icon alone (its name and arrow no longer fit beside it). */
+private val PACK_WORDS_MIN = 76.dp
+
+/** Lot F43, LP-47: the pack button's narrowest, its icon alone (under it, the challenge shows its star alone). */
+private val PACK_ICON_MIN = 28.dp
+
 @Composable
 private fun PackPicker(ui: PadLiveUi, actions: PadLiveActions, compact: Boolean = false, onPack: (String) -> Unit = {}) {
     var open by rememberSaveable { mutableStateOf(false) }
     val current = PadLive.pack(ui.pack)
-    Box {
+    androidx.compose.foundation.layout.BoxWithConstraints {
+        // Lot F43, LP-47: too narrow for its name (an empty box between « D » and « ? »), the button keeps its icon.
+        val iconOnly = maxWidth < PACK_WORDS_MIN
         Row(
             Modifier.heightIn(min = 52.dp).widthIn(min = if (compact) 80.dp else 120.dp).clip(RoundedCornerShape(14.dp)).background(Neon.Surface)
                 .clickable(enabled = ui.busy == null, role = Role.Button) { open = true }
-                .padding(horizontal = 14.dp).testTag("padlive_pack"),
+                // Lot F43, LP-47: the button says its pack (TalkBack, the bench) and wears the packs' icon, even squeezed.
+                .semantics { contentDescription = current?.let { tr("Pack : %s", packName(it)) } ?: tr("Pack…") }
+                .padding(start = if (iconOnly) 2.dp else 10.dp, end = if (iconOnly) 2.dp else 14.dp).testTag("padlive_pack"),
             verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = if (iconOnly) Arrangement.Center else Arrangement.spacedBy(6.dp),
         ) {
-            Text(
-                current?.let { if (compact) packName(it) else tr("Pack : %s", packName(it)) } ?: tr("Pack…"),
-                style = MaterialTheme.typography.titleMedium, color = Neon.TextPrimary, maxLines = 1,
-                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false),
+            Icon(
+                Icons.Filled.LibraryMusic, contentDescription = null, tint = Neon.TextSecondary,
+                modifier = Modifier.size(22.dp).testTag("padlive_pack_icon"),
             )
-            Icon(Icons.Filled.ArrowDropDown, contentDescription = null, tint = Neon.TextSecondary)
+            if (!iconOnly) {
+                Text(
+                    current?.let { if (compact) packName(it) else tr("Pack : %s", packName(it)) } ?: tr("Pack…"),
+                    style = MaterialTheme.typography.titleMedium, color = Neon.TextPrimary, maxLines = 1,
+                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false),
+                )
+                Icon(Icons.Filled.ArrowDropDown, contentDescription = null, tint = Neon.TextSecondary)
+            }
         }
         ScaledDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             PadLive.PACKS.forEach { pack ->

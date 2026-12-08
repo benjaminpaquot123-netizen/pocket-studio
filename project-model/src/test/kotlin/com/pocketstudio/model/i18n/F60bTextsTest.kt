@@ -48,4 +48,19 @@ class F60bTextsTest {
         val hindi = inLang(Lang.HI, title)
         assertTrue(hindi, hindi.none { it in 'A'..'Z' || it in 'a'..'z' })
     }
+
+    /** Japanese « Fréquence »: the export's and the Studio's sample rate each have their own key, well translated. */
+    @Test
+    fun theExportAndStudioRatesHaveTheirOwnJapaneseKeys() {
+        val app = java.io.File("../app/src/main/java/com/pocketstudio/app")
+        for (file in listOf("export/ExportOptions.kt", "studio/StudioScreen.kt")) {
+            assertFalse(file, java.io.File(app, file).readText().contains("tr(\"Fréquence\")"))
+        }
+        val export = inLang(Lang.JA, "Fréquence du fichier")
+        val studio = inLang(Lang.JA, "Fréquence du flux")
+        for (said in listOf(export, studio)) {
+            assertTrue(said, "サンプリングレート" in said)
+        }
+        assertNotEquals(export, studio)
+    }
 }

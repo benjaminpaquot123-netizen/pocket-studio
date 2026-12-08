@@ -26,19 +26,31 @@ object TutoResume {
     }
 
     /** A course not finished ([finished]), in the project [projectId] named [projectName] (as « Mes projets » shows it). */
-    data class UnderWay(val projectId: String, val projectName: String, val progress: TutoProgress)
+    data class UnderWay(
+        val projectId: String,
+        val projectName: String,
+        val progress: TutoProgress,
+        /** The other courses under way, carried by the first one so a toast built from it alone names them all. */
+        val more: List<UnderWay> = emptyList(),
+    )
 
     /**
      * TUTOA-61 (« techno 132 bpm » held a House course, lost from sight): every course under way in [projects]
      * (most recent first), so « J'apprends » and « Mes projets » can say which project holds one.
      */
-    fun underWay(projects: List<ProjectInfo>, load: (String) -> TutoProgress?): List<UnderWay> =
-        projects.filter { !it.unreadable }.mapNotNull { p ->
+    fun underWay(projects: List<ProjectInfo>, load: (String) -> TutoProgress?): List<UnderWay> {
+        val all = projects.filter { !it.unreadable }.mapNotNull { p ->
             load(p.id)?.takeIf { !finished(it) }?.let { UnderWay(p.id, com.pocketstudio.model.DefaultNames.shown(p.name), it) }
         }
+        val rest = all.drop(1)
+        return all.take(1).map { it.copy(more = rest) } + rest
+    }
 
-    /** [u] in one line: its style, its level, its song. */
-    fun line(u: UnderWay): String = tr(
+    /** [u] and the courses it carries ([UnderWay.more]), one line each: what the toast at a tuto start says. */
+    fun line(u: UnderWay): String = (listOf(u) + u.more).joinToString("\n") { one(it) }
+
+    /** [u] alone in one line: its style, its level, its song. */
+    fun one(u: UnderWay): String = tr(
         "Tuto %1\$s (%2\$s) en cours dans le morceau « %3\$s ».",
         com.pocketstudio.model.StarterWizard.style(u.progress.style)?.name?.let { tr(it) } ?: u.progress.style,
         if (u.progress.level == TutoLevel.Facile) tr("Facile") else tr("Pro"),

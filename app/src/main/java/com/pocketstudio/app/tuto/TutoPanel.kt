@@ -2322,7 +2322,7 @@ fun TutoChooser(
                 .padding(12.dp).testTag("tuto_under_way"),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            under.take(3).forEach { Text(TutoResume.line(it), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold) }
+            under.take(3).forEach { Text(TutoResume.one(it), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold) }
             if (under.size > 3) Text("+ ${under.size - 3}", style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
             Text(tr("Un autre style ou un autre niveau part dans un nouveau morceau : celui-là t'attend dans ta liste de morceaux."), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
         }

@@ -276,16 +276,20 @@ internal class TakeUndo {
         val done = ui.played is PlayedTakeUi.Done
         when {
             ui.takeDone && !wasTakeDone -> note(tr("Annuler efface ta perf (%s) du morceau.", "%d:%02d".format(ui.perfSeconds / 60, ui.perfSeconds % 60)), ui)
-            wasDone && !done -> {
-                placing = true
-                placingFrom = ui.pads
-            }
-            placing && ui.message == tr("Ta prise est dans une brique du Live (Plus › Briques).") -> {
+            // The brick comes in the same frame as the end of the sheet (placeInBrick): checked first.
+            (wasDone || placing) && ui.message == tr("Ta prise est dans une brique du Live (Plus › Briques).") -> {
                 stopPlacing()
                 note(tr("Annuler retire ta prise de sa brique du Live."), ui)
             }
+            // Only a sheet closed on Ready awaits a place: re-armed (Armed), nothing is placed.
+            wasDone && !done -> {
+                placing = ui.played == PlayedTakeUi.Ready
+                placingFrom = ui.pads.takeIf { placing }
+            }
             placing && ui.pads != placingFrom && ui.canUndo -> {
-                val pad = (0 until LivePads.ALL).firstOrNull { ui.pads.at(it) != placingFrom?.at(it) && ui.pads.at(it) != null }
+                // A take fills one pad; more changed pads (a pack) are not the take.
+                val changed = (0 until LivePads.ALL).filter { ui.pads.at(it) != placingFrom?.at(it) }
+                val pad = changed.singleOrNull()?.takeIf { ui.pads.at(it) != null }
                 stopPlacing()
                 if (pad != null) note(tr("Annuler retire ta prise du pad %s.", PadLive.PAGE_NAMES[PadLive.pageOf(pad)] + (pad % PadLive.PAGE_SIZE + 1)), ui)
                 else clear()

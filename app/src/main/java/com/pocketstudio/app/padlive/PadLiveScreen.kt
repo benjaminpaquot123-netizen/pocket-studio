@@ -285,6 +285,8 @@ fun PadLiveScreen(
             }
         }
         var asking by remember { mutableStateOf<String?>(null) }
+        // Review: the take's note ended (another change, nothing left to undo): its question goes too.
+        LaunchedEffect(takeUndo.what) { if (takeUndo.what == null) asking = null }
         val askUndo: () -> Unit = {
             val what = takeUndo.what
             if (what == null) actions.undo() else asking = what

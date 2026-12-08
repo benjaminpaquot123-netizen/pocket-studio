@@ -93,4 +93,18 @@ class CutF20bThumbTest : HumanTester("f20b") {
         val out = tags.filter { reachPoint(it) == null }
         assertTrue("out of the left thumb on arrival: $out (${where(*all, *tags.toTypedArray())})", out.isEmpty())
     }
+
+    /** CMA-03: a touch on « Vue d'ensemble » opens the overview right there; another folds it again. */
+    @Test
+    fun cma03_overviewOpensFromItsLine() {
+        assumeTrue(System.getProperty("ps.human.dir").isNullOrBlank())
+        openCut()
+        assertTrue("the overview shows while folded", node("cut_overview") == null)
+        tap("cut_overview_fold")
+        repeat(2) { act("attends 0.5") }
+        assertTrue("the overview did not open (${where(*all)})", node("cut_overview") != null && drawnEntire("cut_overview"))
+        tap("cut_overview_fold")
+        repeat(2) { act("attends 0.5") }
+        assertTrue("the overview did not fold again", node("cut_overview") == null)
+    }
 }

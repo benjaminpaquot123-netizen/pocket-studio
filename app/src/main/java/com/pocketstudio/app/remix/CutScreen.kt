@@ -26,6 +26,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material.icons.filled.ArrowDropUp
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.material.icons.filled.CheckBox
 import androidx.compose.material.icons.filled.CheckBoxOutlineBlank
 import androidx.compose.material.icons.filled.ContentCut
@@ -111,6 +113,40 @@ private val CHIP_ORDER = listOf(3, 0, 1, 2)
 
 /** Where « Un bout » is shown across the curve (0.5: the middle): a little left, its « Fin » bar nearer a left thumb. */
 private const val SPAN_CENTRE = 0.4
+
+/** The overview's height (the whole song, small). */
+private val OVERVIEW_HEIGHT = 40.dp
+
+/** F20-B, CMA-03: under this height the cut screen (« Un bout », portrait) folds its overview. */
+private val OVERVIEW_ROOM = 640.dp
+
+/**
+ * F20-B, CMA-03: the overview folded into a thin « Vue d'ensemble ▾ » line (a 48 dp touch), closed at first; a touch
+ * opens it right under the line, brought into view.
+ */
+@Composable
+private fun OverviewFold(overview: @Composable (Modifier) -> Unit) {
+    var open by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    val shown = androidx.compose.runtime.remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+    Column(Modifier.fillMaxWidth().bringIntoViewRequester(shown)) {
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                .toggleable(value = open, role = androidx.compose.ui.semantics.Role.Switch) { open = it }
+                .testTag("cut_overview_fold"),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(tr("Vue d'ensemble"), style = MaterialTheme.typography.labelLarge, color = Neon.TextSecondary)
+            Icon(if (open) Icons.Filled.ArrowDropUp else Icons.Filled.ArrowDropDown, contentDescription = null, tint = Neon.TextSecondary)
+        }
+        if (open) {
+            overview(Modifier.fillMaxWidth().height(OVERVIEW_HEIGHT))
+            LaunchedEffect(Unit) {
+                androidx.compose.runtime.withFrameNanos { }
+                shown.bringIntoView()
+            }
+        }
+    }
+}
 
 /** F20-B, CMA-05: how long a message after a send stays on its own (about four seconds, read twice over). */
 internal const val MESSAGE_SHOWN_MS = 4_000L
@@ -248,6 +284,10 @@ fun CutScreen(
             // seat's 492 dp), so its bottom, where the « Fin » bar is grabbed, comes down into a left thumb's reach.
             // Tour 7, lot 2 D3 (2c #9): the instruction (two lines) takes the place of « Pince pour zoomer » above the curve,
             // 20 dp more, taken from the curve so the chips stay where the left thumb found them.
+            // F20-B, CMA-03 (left thumb, phone): where the room is short, the overview folds into a thin « Vue d'ensemble »
+            // line at the end of the tools, in the thumb's reach. Its place on top stays: the curve and the « Fin » bar's
+            // bottom (a few dp inside the left thumb's reach on the seat's 492 dp) do not move.
+            val foldOverview = scrollsAll && maxHeight < OVERVIEW_ROOM
             val curveHeight = (maxHeight - if (bigText) 380.dp else 368.dp).coerceIn(120.dp, 180.dp)
             // Tour 7, lot 2 D3: in « Un bout » at a normal font the instruction is read on top, out of the send bar below.
             val hintOnTop = scrollsAll && !bigText
@@ -282,7 +322,8 @@ fun CutScreen(
                     // Landscape (wide) keeps them with the tools in the side column.
                     // Tour 7, lot 2 D2 (2c #20): in « Phrases » at a normal font they went down to the fixed menus (below).
                     if (!wide && bigText) StemChips(model) { actions.stop() }
-                    CutOverview(model, view, levels, Modifier.fillMaxWidth().height(40.dp))
+                    if (!foldOverview) CutOverview(model, view, levels, Modifier.fillMaxWidth().height(OVERVIEW_HEIGHT))
+                    else if (!bigText) Spacer(Modifier.height(OVERVIEW_HEIGHT))
                     if (hintOnTop) SpanHint()
                     else Row(verticalAlignment = Alignment.CenterVertically) {
                         // « Un bout » numbers its bars on the curve's ruler: no « Mes. 3 à 8 » above it.
@@ -312,6 +353,7 @@ fun CutScreen(
                         // left thumb reaches — the big curve above keeps them off the top, out of reach.
                         if (model.single && bigText) AutoRow(model, finding, onAuto = { pick(it) })
                         if (model.single && !bigText) StemChips(model, top = 0.dp) { actions.stop() }
+                        if (foldOverview) OverviewFold { CutOverview(model, view, levels, it) }
                     }
                     tail()
                   }

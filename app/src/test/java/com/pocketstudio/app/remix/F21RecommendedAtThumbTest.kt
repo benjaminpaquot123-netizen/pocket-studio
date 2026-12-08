@@ -19,6 +19,7 @@ import java.io.File
  * window, out of the thumb's reach. It is now the last one, right above « Annuler », the closest to the thumb.
  */
 @RunWith(RobolectricTestRunner::class)
+@org.robolectric.annotation.GraphicsMode(org.robolectric.annotation.GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h780dp-xhdpi")
 class F21RecommendedAtThumbTest {
     @get:Rule
@@ -43,5 +44,6 @@ class F21RecommendedAtThumbTest {
             assertTrue("« Conseillé » (${build.top}) under « $other » (${o.bottom})", build.top >= o.bottom)
         }
         assertTrue("« Conseillé » right above « Annuler »", build.bottom <= back.top)
+        com.github.takahirom.roborazzi.captureScreenRoboImage("build/f21/remix_dest.png", roborazziOptions = com.github.takahirom.roborazzi.RoborazziOptions(taskType = com.github.takahirom.roborazzi.RoborazziTaskType.Record))
     }
 }

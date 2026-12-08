@@ -7,6 +7,8 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.onRoot
+import com.github.takahirom.roborazzi.captureRoboImage
 import com.pocketstudio.ui.PocketStudioTheme
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -23,6 +25,7 @@ import org.robolectric.annotation.Config
  * card says « annulé », even while the service still winds down (its late progress does not bring the bar back).
  */
 @RunWith(RobolectricTestRunner::class)
+@org.robolectric.annotation.GraphicsMode(org.robolectric.annotation.GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w411dp-h891dp")
 class F21CancelSaysCancelledTest {
     @get:Rule
@@ -58,5 +61,6 @@ class F21CancelSaysCancelledTest {
         compose.waitForIdle()
         compose.onNodeWithText("Séparation annulée.").assertExists()
         assertTrue("not busy any more", !SeparationJob.state.value.busy)
+        compose.onRoot().captureRoboImage("build/f21/remix_cancelled.png", roborazziOptions = com.github.takahirom.roborazzi.RoborazziOptions(taskType = com.github.takahirom.roborazzi.RoborazziTaskType.Record))
     }
 }

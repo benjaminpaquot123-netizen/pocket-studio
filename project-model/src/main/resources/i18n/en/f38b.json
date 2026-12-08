@@ -1,5 +1,8 @@
 {
   "Les parties de ton morceau, dans l'ordre où elles jouent, chacune répétée autant de fois que tu veux. Touche une partie pour régler sa longueur ; « Ce qui joue » montre qui joue dans chaque partie.": "The parts of your song, in the order they play, each repeated as many times as you like. Touch a part to set its length; “What's playing” shows who plays in each part.",
   "Qui joue où": "Who plays where",
-  "rien n'est allumé": "nothing is on"
+  "rien n'est allumé": "nothing is on",
+  "Cette partie joue %d fois dans le morceau : le nouveau nom change partout.": "This part plays %d times in the song: the new name changes everywhere.",
+  "Plan : %s": "Plan: %s",
+  "+ gris : une partie se répète %d fois au plus. Pour plus, ajoute-la encore une fois.": "Greyed +: a part repeats %d times at most. For more, add it once again."
 }

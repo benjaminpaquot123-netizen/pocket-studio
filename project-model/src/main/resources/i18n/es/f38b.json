@@ -1,5 +1,8 @@
 {
-  "Les parties de ton morceau, dans l'ordre où elles jouent, chacune répétée autant de fois que tu veux. Touche une partie pour régler sa longueur ; « Ce qui joue » montre qui joue dans chaque partie.": "Las partes de tu canción, en el orden en que suenan, cada una repetida tantas veces como quieras. Toca una parte para ajustar su duración; «Lo que suena» muestra quién toca en cada parte.",
+  "Les parties de ton morceau, dans l'ordre où elles jouent, chacune répétée autant de fois que tu veux. Touche une partie pour régler sa longueur ; « Ce qui joue » montre qui joue dans chaque partie.": "Las partes de tu canción, en el orden en que suenan, cada una repetida tantas veces como quieras. Toca una parte para ajustar su duración; \"Lo que suena\" muestra quién toca en cada parte.",
   "Qui joue où": "Quién toca dónde",
-  "rien n'est allumé": "no hay nada encendido"
+  "rien n'est allumé": "no hay nada encendido",
+  "Cette partie joue %d fois dans le morceau : le nouveau nom change partout.": "Esta parte suena %d veces en la canción: el nuevo nombre cambia en todas partes.",
+  "Plan : %s": "Plan: %s",
+  "+ gris : une partie se répète %d fois au plus. Pour plus, ajoute-la encore une fois.": "+ en gris: una parte se repite %d veces como máximo. Para más, añádela otra vez."
 }

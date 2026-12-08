@@ -1,5 +1,8 @@
 {
   "Les parties de ton morceau, dans l'ordre où elles jouent, chacune répétée autant de fois que tu veux. Touche une partie pour régler sa longueur ; « Ce qui joue » montre qui joue dans chaque partie.": "De delen van je nummer, in de volgorde waarin ze spelen, elk zo vaak herhaald als je wilt. Tik op een deel om de lengte in te stellen; ‘Wat speelt’ toont wie in elk deel speelt.",
   "Qui joue où": "Wie speelt waar",
-  "rien n'est allumé": "er staat niets aan"
+  "rien n'est allumé": "er staat niets aan",
+  "Cette partie joue %d fois dans le morceau : le nouveau nom change partout.": "Dit deel speelt %d keer in het nummer: de nieuwe naam verandert overal.",
+  "Plan : %s": "Plan: %s",
+  "+ gris : une partie se répète %d fois au plus. Pour plus, ajoute-la encore une fois.": "+ grijs: een deel herhaalt zich hoogstens %d keer. Voor meer: voeg het nog een keer toe."
 }

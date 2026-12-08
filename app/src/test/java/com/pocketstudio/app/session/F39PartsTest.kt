@@ -13,7 +13,6 @@ import com.pocketstudio.model.Project
 import com.pocketstudio.model.Scene
 import com.pocketstudio.model.SongPart
 import com.pocketstudio.model.allScenes
-import com.pocketstudio.model.renameScene
 import com.pocketstudio.ui.PocketStudioTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -29,10 +28,11 @@ import org.robolectric.annotation.Config
 class F39PartsTest {
     @get:Rule val compose = createComposeRule()
 
-    private fun song(vararg parts: SongPart): Project =
-        Project(drums = DrumPattern(steps = 16).toggle(0, 0)).sanitized()
-            .renameScene(0, "Intro").renameScene(1, "Couplet").renameScene(2, "Refrain")
-            .let { it.copy(song = parts.toList()).sanitized() }
+    private fun song(vararg parts: SongPart): Project {
+        val drums = DrumPattern(steps = 16).toggle(0, 0)
+        val scenes = listOf(Scene("A", drums, label = "Intro"), Scene("B", drums, label = "Couplet"), Scene("C", drums, label = "Refrain"))
+        return Project(drums = drums, scenes = scenes, song = parts.toList()).sanitized()
+    }
 
     private fun show(p: Project) = compose.setContent {
         PocketStudioTheme {

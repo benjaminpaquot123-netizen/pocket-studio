@@ -1,5 +1,8 @@
 {
   "Les parties de ton morceau, dans l'ordre où elles jouent, chacune répétée autant de fois que tu veux. Touche une partie pour régler sa longueur ; « Ce qui joue » montre qui joue dans chaque partie.": "Şarkının bölümleri, çaldıkları sırayla, her biri istediğin kadar tekrarlanır. Uzunluğunu ayarlamak için bir bölüme dokun; “Çalanlar” her bölümde kimin çaldığını gösterir.",
   "Qui joue où": "Kim nerede çalıyor",
-  "rien n'est allumé": "hiçbir şey açık değil"
+  "rien n'est allumé": "hiçbir şey açık değil",
+  "Cette partie joue %d fois dans le morceau : le nouveau nom change partout.": "Bu bölüm şarkıda %d kez çalıyor: yeni ad her yerde değişir.",
+  "Plan : %s": "Plan: %s",
+  "+ gris : une partie se répète %d fois au plus. Pour plus, ajoute-la encore une fois.": "Gri +: bir bölüm en fazla %d kez tekrarlanır. Daha fazlası için onu bir kez daha ekle."
 }

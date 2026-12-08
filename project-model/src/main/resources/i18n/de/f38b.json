@@ -1,5 +1,8 @@
 {
   "Les parties de ton morceau, dans l'ordre où elles jouent, chacune répétée autant de fois que tu veux. Touche une partie pour régler sa longueur ; « Ce qui joue » montre qui joue dans chaque partie.": "Die Teile deines Songs in der Reihenfolge, in der sie spielen, jeder so oft wiederholt, wie du willst. Tippe auf einen Teil, um seine Länge einzustellen; „Was spielt“ zeigt, wer in welchem Teil spielt.",
   "Qui joue où": "Wer spielt wo",
-  "rien n'est allumé": "nichts ist an"
+  "rien n'est allumé": "nichts ist an",
+  "Cette partie joue %d fois dans le morceau : le nouveau nom change partout.": "Dieser Teil spielt %d-mal im Song: Der neue Name ändert sich überall.",
+  "Plan : %s": "Plan: %s",
+  "+ gris : une partie se répète %d fois au plus. Pour plus, ajoute-la encore une fois.": "+ ausgegraut: Ein Teil wiederholt sich höchstens %d-mal. Für mehr füge ihn noch einmal hinzu."
 }

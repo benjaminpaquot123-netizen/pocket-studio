@@ -174,6 +174,12 @@ class SessionScreenUi(
 
     /** "A · Refrain", or "A" alone. */
     fun title(i: Int): String = Scene.NAMES.getOrElse(i) { "?" } + label(i).takeIf { it.isNotBlank() }?.let { " · ${Scene.shownLabel(it)}" }.orEmpty()
+
+    /** F39, DIALOG-62: how many places of the song play part [i] (a rename changes them all). */
+    fun playedCount(i: Int): Int = song.count { it.scene == i }
+
+    /** F39, SEA-10: the name the song's plan gives part [i] (« Refrain », or its letter when unnamed). */
+    fun planName(i: Int): String = label(i).takeIf { it.isNotBlank() }?.let { Scene.shownLabel(it) } ?: Scene.NAMES.getOrElse(i) { "?" }
 }
 
 /**
@@ -300,7 +306,7 @@ fun SessionScreen(
             }
         },
     )
-    renaming?.let { i -> RenameSceneDialog(i, ui.label(i), onDone = { label -> actions.rename(i, label); renaming = null }, onDismiss = { renaming = null }) }
+    renaming?.let { i -> RenameSceneDialog(i, ui.label(i), played = ui.playedCount(i), onDone = { label -> actions.rename(i, label); renaming = null }, onDismiss = { renaming = null }) }
 }
 
 /** The way to the Live page: one wide button, on top. */
@@ -441,6 +447,13 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
                 .then(if (ui.song.isNotEmpty()) Modifier.semantics { set(HelpAbout, listOf("part_open_#", "part_play_#", "song_section_open_#", "song_section_play_#")) } else Modifier)
                 .testTag("song_help"),
         )
+        // F39, SEA-10 (tour 9, a long song: six screens of rows to find where the chorus comes): the song's plan in one
+        // or two lines above its rows, consecutive repeats of a part folded (« Couplet ×2 »).
+        if (ui.song.size >= 3) Text(
+            tr("Plan : %s", songOutlineWords(ui.song.map { ui.planName(it.scene) })),
+            style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold, maxLines = 3, overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.testTag("song_outline"),
+        )
         // What Live takes put aside: one touch to see and bring back an earlier song.
         if (ui.versions > 0) {
             TextButton(onClick = actions.openVersions, modifier = Modifier.heightIn(min = 48.dp).testTag("song_versions")) {
@@ -515,7 +528,7 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
         if (openPart in ui.song.indices) PartSheetHost(openPart, ui.song[openPart], ui, actions, insertAfter = { inserting = it },
             close = { openPart = -1 }, rename = { renameScene = ui.song[openPart].scene }, moved = { openPart = it }, copied = copied)
         // Round 3, n° 35: the part's name, from its own sheet (its brick's name: every part of that brick is renamed).
-        if (renameScene >= 0) RenameSceneDialog(renameScene, ui.label(renameScene), onDone = { label -> actions.rename(renameScene, label); renameScene = -1 }, onDismiss = { renameScene = -1 })
+        if (renameScene >= 0) RenameSceneDialog(renameScene, ui.label(renameScene), played = ui.playedCount(renameScene), onDone = { label -> actions.rename(renameScene, label); renameScene = -1 }, onDismiss = { renameScene = -1 })
         // Testers (lot « tuto 3 »): each part added pushes these buttons down (a row more above, the chords' strip).
         // Tour 9, D08 (~19 seats): bringing them back into view after a frame made the list jump. Now the screen scrolls
         // by what the add pushed them, in the same layout pass: the button touched stays under the finger.
@@ -591,6 +604,11 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
             Text(
                 tr("− / + : répétitions. Gris : durée fixée (conseillée ou Live) ou 1 seule fois."),
                 style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.testTag("song_repeats_help"),
+            )
+            // F39, SEA-11: a greyed « Une fois de plus » (the part already plays its most) says why.
+            if (ui.song.any { it.bars == null && it.repeats >= SongPart.MAX_REPEATS }) Text(
+                tr("+ gris : une partie se répète %d fois au plus. Pour plus, ajoute-la encore une fois.", SongPart.MAX_REPEATS),
+                style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.testTag("song_repeats_max"),
             )
         }
         // ▶ in the top bar plays the song (a part touched above plays from it): no second button here.
@@ -976,7 +994,7 @@ private fun SectionRow(section: IntRange, scene: Int, ui: SessionScreenUi, actio
     }
     // A folded row's sheet names its first piece: a move takes that piece out of the row, so the sheet closes.
     if (sheetOpen && !open) PartSheetHost(section.first, first, ui, actions, insertAfter, close = { sheetOpen = false }, rename = { renamePart = true }, moved = { sheetOpen = false }, copied = copied)
-    if (renamePart) RenameSceneDialog(first.scene, ui.label(first.scene), onDone = { label -> actions.rename(first.scene, label); renamePart = false }, onDismiss = { renamePart = false })
+    if (renamePart) RenameSceneDialog(first.scene, ui.label(first.scene), played = ui.playedCount(first.scene), onDone = { label -> actions.rename(first.scene, label); renamePart = false }, onDismiss = { renamePart = false })
 }
 
 /** A part's −, + (its repeats, or a bar of its own length) and ⋮ (its sheet). */
@@ -1280,13 +1298,13 @@ private fun Modifier.fitWhole(): Modifier = this.then(
 
 /** Names scene [index]: a song section in one touch, or any name typed. */
 @Composable
-internal fun RenameSceneDialog(index: Int, current: String, onDone: (String) -> Unit, onDismiss: () -> Unit) {
+internal fun RenameSceneDialog(index: Int, current: String, onDone: (String) -> Unit, onDismiss: () -> Unit, played: Int = 1) {
     // Tour 5, lot « langues » (D c #38): the field says the section in the app's language; the part keeps its section.
     var name by remember(index) { mutableStateOf(shownSection(current)) }
     ScaledAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(tr("Nommer la partie %s", Scene.NAMES.getOrElse(index) { "?" })) },
-        text = { RenameSceneFields(name) { name = it } },
+        text = { RenameSceneFields(name, played) { name = it } },
         confirmButton = { TextButton(onClick = { onDone(sectionKeyOf(name)) }, modifier = Modifier.testTag("scene_name_ok")) { Text(tr("Valider")) } },
         dismissButton = {
             Row {
@@ -1298,6 +1316,13 @@ internal fun RenameSceneDialog(index: Int, current: String, onDone: (String) -> 
 }
 
 /** A part's stored name as the naming field shows it: a section in the app's language (« Ritornello »), any other name as typed. */
+/** F39, SEA-10: the song's plan, consecutive repeats folded: « Intro → Couplet ×2 → Refrain ». */
+internal fun songOutlineWords(names: List<String>): String {
+    val runs = mutableListOf<Pair<String, Int>>()
+    names.forEach { n -> if (runs.lastOrNull()?.first == n) runs[runs.lastIndex] = n to runs.last().second + 1 else runs += n to 1 }
+    return runs.joinToString(" → ") { (n, k) -> if (k > 1) "$n ×$k" else n }
+}
+
 /** F38, DIALOG-38: a copy plays the same part (same notes): said, with how to make it its own. */
 internal fun copySaidText(title: String): String =
     tr("Copie de « %s » ajoutée juste après. Elle est liée : changer l'une change l'autre (« Celle-ci seulement » la rend à part).", title)
@@ -1323,8 +1348,13 @@ internal fun sectionKeyOf(shown: String): String {
  * dialog holding a text field never goes idle, so its test draws these alone).
  */
 @Composable
-internal fun RenameSceneFields(name: String, setName: (String) -> Unit) {
+internal fun RenameSceneFields(name: String, played: Int = 1, setName: (String) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        // F39, DIALOG-62: a part played at several places of the song keeps one name: said before it changes everywhere.
+        if (played > 1) Text(
+            tr("Cette partie joue %d fois dans le morceau : le nouveau nom change partout.", played),
+            style = MaterialTheme.typography.bodyMedium, color = Neon.Amber, modifier = Modifier.testTag("scene_name_everywhere"),
+        )
         Text(tr("Quel moment du morceau est-ce ?"), style = MaterialTheme.typography.bodyMedium)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             Scene.SECTIONS.forEach { s ->

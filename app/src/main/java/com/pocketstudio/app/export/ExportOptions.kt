@@ -142,7 +142,7 @@ internal fun ExportOptionsPanel(export: com.pocketstudio.app.rhythm.ExportUi, ha
     if (!open) return
     val rate = o.rateFor(export.format, export.cdRate)
     val bits = o.bitsFor(export.format, export.limited, export.bits16)
-    androidx.compose.material3.Text(tr("Fréquence"), style = title)
+    androidx.compose.material3.Text(tr("Fréquence du fichier"), style = title)
     row {
         ExportOptions.RATES.forEach { r ->
             if (export.format == ExportFormat.M4a && r > OfflineExport.SAMPLE_RATE) return@forEach

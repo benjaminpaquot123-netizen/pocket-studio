@@ -30,6 +30,20 @@ object SimpleMelody {
     }
 
     /**
+     * [p] with track [to] sounding as track [from] (its engine, patches, instrument and layers);
+     * its name, notes and effects stay. DIALOG-131: the sound chosen on the melody track after
+     * « Ma mélodie » was made is the one the next take plays.
+     */
+    fun withSoundOf(p: Project, from: Int, to: Int): Project {
+        if (from == to) return p
+        val src = p.instrumentTracks.firstOrNull { it.id == from } ?: return p
+        val dst = p.instrumentTracks.firstOrNull { it.id == to } ?: return p
+        val next = dst.copy(engine = src.engine, synth = src.synth, plaits = src.plaits, instrument = src.instrument,
+            sampled = src.sampled, multi = src.multi, voice808 = src.voice808, layers = src.layers)
+        return if (next == dst) p else p.withTrack(next)
+    }
+
+    /**
      * After a take on track [id] in scene [scene]: each song part where the track has no notes to
      * play takes them from [scene] (« ma mélodie » heard through the song, not only where its part
      * comes back). Parts where the track has notes of its own, or mutes it, stay as they are.

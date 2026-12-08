@@ -281,9 +281,10 @@ class Coquille2SeatTest : HumanTester("coquille2") {
         runCatching { tap("padlive_more") }
         tap("padlive_live")
         repeat(2) { act("attends 1") }
-        // Back to the project (the seat's « lecture « A mesure 1/1 » »), its part played in a loop: « ▶ cette partie ».
-        repeat(3) { if (centerOf("top_play") == null) act("retour") }
-        if (!v.transport.value.playing) tap("top_play")
+        // The counter read where the seat is, on the Live page (« A en boucle mesure x/<bars> »): since LP-33, Retour
+        // from Briques goes back to Pad Live, and a Pad Live project has no studio to go back to.
+        assertTrue("the Live page open:\n" + screen(), centerOf("live_screen") != null)
+        if (!v.transport.value.playing) tap("live_play")
         repeat(3) { act("attends 1") }
         val counted = screenLines().firstNotNullOfOrNull { Regex("mes(?:\\.|ure) \\d+/(\\d+)").find(it)?.groupValues?.get(1)?.toInt() }
         assertTrue("the brick loops on $bars bars, the transport says ${counted ?: "nothing"}:\n" + screen(), counted == bars)

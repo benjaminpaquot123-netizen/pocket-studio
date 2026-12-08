@@ -55,8 +55,10 @@ class L02MixTest {
 
     private val applied = mutableListOf<Pair<Int, String>>()
     private val pairs = mutableListOf<Float>()
+    private val sends = mutableListOf<Triple<Int, Int, Float>>()
 
     private val actions = MixerActions(
+        setSend = { ch, bus, v -> sends += Triple(ch, bus, v) },
         quick = QuickFxActions(
             applyFx = { ch, id -> applied += ch to id },
             setMacroPair = { _, _, x, _, _ -> pairs += x },
@@ -96,6 +98,23 @@ class L02MixTest {
         compose.onNodeWithTag("send_${ch}_0").performScrollTo().assertIsDisplayed()
     }
 
+    /** L33-L02 (CMA-72, guard): from the Mix's « Effets du pad », the « Caisse » pad's reverb send is set by a slide. */
+    @Test
+    fun cma72_theSnaresReverbSendIsSetFromTheMix() {
+        console()
+        compose.onNodeWithTag("console_pads").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("Pad 3 · Caisse").assertIsDisplayed()
+        compose.onNodeWithTag("pad_fx_2").performClick()
+        compose.waitForIdle()
+        val ch = Mixer.padChannel(2)
+        compose.onNodeWithTag("send_${ch}_0").performScrollTo().performTouchInput {
+            swipe(Offset(width * 0.1f, centerY), Offset(width * 0.8f, centerY), durationMillis = 300)
+        }
+        compose.waitForIdle()
+        assertTrue("no reverb send set on the Caisse pad: $sends", sends.any { it.first == ch && it.second == 0 && it.third > 0.3f })
+    }
+
     /** CMA-73: « je vois qu'il y a d'autres tranches à droite et je peux y aller en glissant » (from a fader too). */
     @Test
     fun cma73_moreStripsAreToldAndASideSlideOnAFaderBringsThem() {
@@ -114,15 +133,20 @@ class L02MixTest {
     @Test
     fun cma69_aMutedStripsMeterStaysAtZero() {
         val channels = Project().mixer.channels.mapIndexed { i, c -> if (i == 0 || i == 2) c.copy(mute = true) else c }
-        val meters = FloatArray(NativeEngine.METERS).also { it[0] = 0.8f }
+        val meters = FloatArray(NativeEngine.METERS).also { it[0] = 0.8f; it[1] = 0.8f }
         console(channels = channels, meters = meters)
         compose.mainClock.advanceTimeBy(500)
-        val lit = compose.onNodeWithTag("volume_0").captureToImage().asAndroidBitmap()
-        val still = compose.onNodeWithTag("volume_2").captureToImage().asAndroidBitmap()
-        assertEquals(still.width, lit.width)
-        var diff = 0
-        for (x in 0 until lit.width) for (y in 0 until lit.height) if (lit.getPixel(x, y) != still.getPixel(x, y)) diff++
-        assertEquals("a muted strip draws no level", 0, diff)
+        fun shot(tag: String) = compose.onNodeWithTag(tag).captureToImage().asAndroidBitmap()
+        val still = shot("volume_2")
+        fun diff(b: android.graphics.Bitmap): Int {
+            assertEquals(still.width, b.width)
+            var n = 0
+            for (x in 0 until b.width) for (y in 0 until b.height) if (b.getPixel(x, y) != still.getPixel(x, y)) n++
+            return n
+        }
+        // Control (L33-L02): an unmuted strip at the same level is drawn lit, so the capture does see the meter.
+        assertTrue("an unmuted strip at 0.8 draws its level", diff(shot("volume_1")) > 0)
+        assertEquals("a muted strip draws no level", 0, diff(shot("volume_0")))
     }
 
     /** DIALOG-87: « Quand je pose une ambiance, le compteur « effets actifs » montre les effets ajoutés. » */
@@ -132,6 +156,11 @@ class L02MixTest {
         val channels = Project().mixer.channels.mapIndexed { i, c -> if (i == 0) c.withFx(underwater) else c }
         console(channels = channels)
         compose.onNodeWithTag("strip_fx_0").assertIsDisplayed()
+        // L33-L02: the count is the controls the ambience moved, not just a badge.
+        val moved = com.pocketstudio.model.Macros.sanitized(channels[0].macros).withIndex()
+            .count { (i, v) -> kotlin.math.abs(v - com.pocketstudio.model.Macros.DEFAULTS[i]) > 0.01f }
+        assertTrue("« Sous l'eau » moves quick controls", moved > 0)
+        compose.onNode(androidx.compose.ui.test.hasTestTag("strip_fx_0") and androidx.compose.ui.test.hasAnyDescendant(androidx.compose.ui.test.hasText("$moved")), useUnmergedTree = true).assertExists()
     }
 
     /** CMA-64: « À 200 %, je lis en entier « Ce qui bouge… » sous la tranche. » */

@@ -114,6 +114,8 @@ class AudioTracksUi(
     val monitor: Boolean = false,
     /** The audio track heard alone in a loop (its take picker's « Écouter seule »), or null. */
     val aloneTrack: Int? = null,
+    /** Lot C02, CMA-86: the track to bring into sight as the page opens (touched in « Mon morceau »), or null. */
+    val shownTrack: Int? = null,
 )
 
 class AudioTracksActions(
@@ -161,13 +163,10 @@ class AudioTracksActions(
     val punch: (Int, Int, Int) -> Unit = { _, _, _ -> },
     /** « M'entendre dans le casque » on or off. */
     val setMonitor: (Boolean) -> Unit = {},
-    /**
-     * Audit ultra round 3 (n° 25, seat C a: « Take 1 » touched, nothing heard): a take touched (track, its index in
-     * [AudioTrack.otherTakes], null for the one playing) plays on its track, and the track is heard alone to compare.
-     */
-    val hearTake: (Int, Int?) -> Unit = { _, _ -> },
     /** « ▶ Écouter seule » of a track's takes: the track alone in a loop, or everything again. */
     val listenAlone: (Int) -> Unit = {},
+    /** Lot C02, CMA-86: [AudioTracksUi.shownTrack] is in sight (it is forgotten, the page scrolls freely). */
+    val trackShown: () -> Unit = {},
     /** Keeps the track heard alone going while this screen shows (see [com.pocketstudio.app.rhythm.HoldAlone]). */
     val holdAlone: () -> (() -> Unit) = { {} },
 )
@@ -196,8 +195,6 @@ fun AudioTracksScreen(ui: AudioTracksUi, actions: AudioTracksActions, modifier: 
                 )
                 ListeningAdvice(ui.listening)
             }
-        } else if (ui.recording == null) {
-            TargetCard(ui, actions)
         }
         // The tracks, then the button for one more: in two columns on a tablet.
         val cards = ui.tracks.map { t -> @Composable { TrackCard(t, ui, actions) } } +
@@ -211,7 +208,22 @@ fun AudioTracksScreen(ui: AudioTracksUi, actions: AudioTracksActions, modifier: 
                     }
                 } else null,
             )
-        com.pocketstudio.ui.AdaptiveColumns(cards, minCellWidth = 360.dp, spacing = 10.dp, columnSpacing = 10.dp, masonry = true)
+        val target = ui.tracks.isNotEmpty() && ui.recording == null
+        // Lot C06, CMA-84 (lying down, « Enregistrer » under the fold): where two cards fit side by side, « Enregistrer
+        // sur » sits beside the tracks, not above them, so the first track's « Enregistrer » is in sight on a short screen.
+        BoxWithConstraints {
+            if (target && maxWidth >= 360.dp * 2 + 10.dp) {
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Column(Modifier.weight(1f)) { TargetCard(ui, actions) }
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(10.dp)) { cards.forEach { it() } }
+                }
+            } else {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    if (target) TargetCard(ui, actions)
+                    com.pocketstudio.ui.AdaptiveColumns(cards, minCellWidth = 360.dp, spacing = 10.dp, columnSpacing = 10.dp, masonry = true)
+                }
+            }
+        }
         if (!ui.latencyMeasured && ui.tracks.isNotEmpty()) {
             Text(
                 tr("Astuce : mesure la latence une fois (Plus › Latence) pour que tes prises tombent pile sur le temps."),
@@ -362,7 +374,16 @@ private fun TrackCard(t: AudioTrack, ui: AudioTracksUi, actions: AudioTracksActi
     var menu by rememberSaveable(t.id) { mutableStateOf(false) }
     var renaming by rememberSaveable(t.id) { mutableStateOf(false) }
     var colouring by rememberSaveable(t.id) { mutableStateOf(false) }
-    NeonCard(modifier = Modifier.testTag("audio_track_${t.id}")) {
+    // Lot C02, CMA-86: the track touched in « Mon morceau » is brought into sight as the page opens.
+    val inSight = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+    if (ui.shownTrack == t.id) {
+        androidx.compose.runtime.LaunchedEffect(t.id) {
+            androidx.compose.runtime.withFrameNanos { }  // placed first (the cards are laid out by a subcomposition)
+            inSight.bringIntoView()
+            actions.trackShown()
+        }
+    }
+    NeonCard(modifier = Modifier.bringIntoViewRequester(inSight).testTag("audio_track_${t.id}")) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Box(Modifier.size(12.dp).background(color, CircleShape))
             Text(shownName, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -474,7 +495,10 @@ private fun TakePicker(t: AudioTrack, busy: Boolean, alone: Boolean, actions: Au
             // A take and its ✕ together: a line break never parts them.
             Row(verticalAlignment = Alignment.CenterVertically) {
                 FilterChip(
-                    selected = playing, enabled = playing || !busy, onClick = { if (!busy) actions.hearTake(t.id, other.takeIf { !playing && it >= 0 }) },
+                    selected = playing, enabled = playing || !busy, onClick = {
+                        // Lot C02, CMA-85: a take touched is chosen, it does not start playing (« Écouter seule » does).
+                        if (!busy && !playing && other >= 0) actions.chooseTake(t.id, other)
+                    },
                     label = { Text(label) }, colors = chip, modifier = Modifier.testTag("audio_take_${t.id}_$number"),
                 )
                 if (!playing && other >= 0) {
@@ -482,6 +506,10 @@ private fun TakePicker(t: AudioTrack, busy: Boolean, alone: Boolean, actions: Au
                     IconButton(onClick = { actions.forgetTake(t.id, other) }, enabled = !busy, modifier = Modifier.testTag("audio_take_forget_${t.id}_$number")) {
                         Icon(Icons.Filled.Close, contentDescription = tr("Supprimer %s", label), tint = Neon.TextSecondary)
                     }
+                } else {
+                    // Lot F19, CMA-85: the ✕'s place is kept empty on the take playing, so choosing
+                    // another take moves no chip under the finger.
+                    androidx.compose.foundation.layout.Spacer(Modifier.size(48.dp))
                 }
             }
         }

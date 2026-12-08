@@ -803,11 +803,11 @@ class GestureBudgetTest {
             tap("song_chords_apply")
         }
         val p = vm.project.value
-        // Every scene of the song: its chord written (one bar: the progression's first, vi = La m), its notes on it.
-        for (s in 0..2) {
-            assertEquals(listOf(5), p.allScenes[s].chords)
-            assertEquals(listOf(57, 60, 64), p.allScenes[s].synthNotes.notes.map { it.pitch }.sorted())
-        }
+        // Every scene of the song: its chord written (one bar each: the progression in turn, La m Fa Do, DIALOG-71),
+        // the first one's notes on La m.
+        val order = com.pocketstudio.model.ChordTrack.songScenes(p)
+        assertEquals(listOf(listOf(5), listOf(3), listOf(0)), order.map { p.allScenes[it].chords })
+        assertEquals(listOf(57, 60, 64), p.allScenes[order[0]].synthNotes.notes.map { it.pitch }.sorted())
         assertTrue(vm.done.value!!.startsWith("Fait"))
         // One step back: the chords and every note as before.
         vm.undoDone()

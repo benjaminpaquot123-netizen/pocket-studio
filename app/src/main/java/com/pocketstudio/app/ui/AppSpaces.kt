@@ -634,13 +634,15 @@ fun SimpleTracksCard(tracks: List<SimpleTrack>, actions: SimpleTracksActions, li
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         tracks.forEachIndexed { i, t ->
             if (i > 0) HorizontalDivider(color = Neon.Outline.copy(alpha = 0.5f))
+            // Lot C02, CMA-87: a microphone recording has no sound to change: its row opens its track.
+            val mic = t.key.startsWith("audio:")
             val link: @Composable (Modifier) -> Unit = { m ->
                 // Chantier 2 (G3): the track opens its sounds: the shared link row (its colour, its name, « Changer le son », ›).
                 com.pocketstudio.ui.LinkRow(
                     t.name, onClick = { actions.changeSound(t.key) },
                     modifier = m.spot("simple_track_${t.key}", if (i == 0) tr("Changer le son") else null).testTag("simple_track_${t.key}"),
-                    subtitle = if (t.mute) tr("coupée") else tr("Changer le son"), subtitleColor = if (t.mute) Neon.Amber else Neon.TextSecondary,
-                    clickLabel = tr("Changer le son de %s", t.name),
+                    subtitle = if (t.mute) tr("coupée") else if (mic) tr("Ouvrir la piste") else tr("Changer le son"), subtitleColor = if (t.mute) Neon.Amber else Neon.TextSecondary,
+                    clickLabel = if (mic) tr("Ouvrir %s", t.name) else tr("Changer le son de %s", t.name),
                     leading = { Box(Modifier.size(12.dp).background(t.color, CircleShape)) },
                 )
             }
@@ -710,7 +712,8 @@ private fun SimpleTrackSheet(t: SimpleTrack, alone: Boolean, actions: SimpleTrac
             }
             TextButton(onClick = { close(); actions.changeSound(t.key) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                 Icon(Icons.Filled.GraphicEq, contentDescription = null)
-                Text("  " + tr("Changer le son"))
+                // Lot C02, CMA-87: a microphone recording opens its track (its takes), it has no sound to change.
+                Text("  " + if (t.key.startsWith("audio:")) tr("Ouvrir la piste") else tr("Changer le son"))
             }
             // Owner (2026-11-04, « J'aimerais supprimer le synthé »): last, in red, away from the rest; Annuler brings it back.
             if (t.deletable) {

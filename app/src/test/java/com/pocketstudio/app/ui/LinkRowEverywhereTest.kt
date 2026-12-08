@@ -53,7 +53,7 @@ class LinkRowEverywhereTest {
                         ShareSheetUi("Mon morceau", seconds = 16, parts = 0, checks = listOf(ShareCheck.NoSong(8)), loop = LoopPick(8, LoopPick.BARS)),
                         ShareSheetActions(sendProject = {}),
                     )
-                    // « Piste par piste » chosen: « Avancé » opens by itself, the MIDI line in it.
+                    // « Piste par piste » chosen: « Avancé » opens by itself; the MIDI line sits above it (F36).
                     ExportCard(ExportUi(what = ExportWhat.Stems, bars = 8, sceneBars = 4), MixerActions(), hasSong = false)
                 }
             }

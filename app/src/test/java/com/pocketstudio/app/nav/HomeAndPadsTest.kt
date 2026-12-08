@@ -97,6 +97,11 @@ class HomeAndPadsTest {
         com.github.takahirom.roborazzi.captureScreenRoboImage("screenshots/nav/rythme_empty_project.png")
         // A kit chosen, « Mes projets », the open project touched: still there.
         h.vm.chooseKit("kitdnb:jump_up")
+        // Lot CŒUR-R3: since C09 « Fait : kit … » lies over the top bar and a touch on it only lets it go; the finger
+        // lets it go first, then touches « Mes projets » (was: « Mes projets » touched straight away, under the line).
+        compose.waitForIdle()
+        if (exists("done_text")) tap("done_text")
+        assertFalse("« Fait : … » still over the top bar", exists("done_bar"))
         tap("top_projects")
         h.awaitTag("project_${h.vm.projectId}")
         compose.onNodeWithTag("project_${h.vm.projectId}").performClick()

@@ -69,6 +69,9 @@ class CutStaleMessageTest : HumanTester("t8-r-decoupe") {
         act("glisse ${196 * d} ${600 * d} ${196 * d} ${300 * d}")
         act("attends 0.5")
         tap("cut_to_pads")
+        // Lot F51, SONS-08 (its acceptance sentence wins here): the same piece sent again is asked about first.
+        act("attends 0.5")
+        if (node("cut_pads_again_yes") != null) tap("cut_pads_again_yes")
         repeat(40) { if (node("cut_message_ok") == null) act("attends 0.5") }
         assertTrue("no message after « En los pads »:\n" + screenLines().joinToString("\n"), node("cut_message_ok") != null)
     }

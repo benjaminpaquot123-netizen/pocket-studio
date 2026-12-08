@@ -141,6 +141,8 @@ class TracksUi(
     val addVoice: (() -> Unit)? = null,
     /** « + Piste » › « Acid 303 »: opens the 303's editor (Benjamin, 2026-10-29; null: not offered). */
     val addAcid: (() -> Unit)? = null,
+    /** DIALOG-82: the name a track's sound was kept under (« Garder ce son »), shown on its chip instead of the library's. */
+    val keptNames: Map<Int, String> = emptyMap(),
 ) {
     /** Whether track [id] plays notes in the scene shown. */
     fun hasNotes(id: Int) = tracks.firstOrNull { it.id == id }?.notes?.notes?.isNotEmpty() == true
@@ -205,9 +207,9 @@ fun TrackBar(
                     when {
                         ui.freezing == t.id -> tr("Gel en cours…")
                         t.id in ui.frozen -> "❄ " + tr("Gelée")
-                        else -> com.pocketstudio.model.DefaultNames.soundBeside(
-                            com.pocketstudio.model.DefaultNames.shown(t.name), trackSoundName(t),
-                        )
+                        // A name typed for a kept sound shows whole (« Ma grosse basse » under « Basse »), unless it is the track's.
+                        else -> ui.keptNames[t.id]?.let { kept -> if (kept.equals(com.pocketstudio.model.DefaultNames.shown(t.name), ignoreCase = true)) "" else kept }
+                            ?: com.pocketstudio.model.DefaultNames.soundBeside(com.pocketstudio.model.DefaultNames.shown(t.name), trackSoundName(t))
                     },
                     color, selected,
                     touch = Modifier.combinedClickable(onClick = { if (selected) menuFor = t else ui.select(t.id) }, onLongClick = { ui.select(t.id); menuFor = t }),

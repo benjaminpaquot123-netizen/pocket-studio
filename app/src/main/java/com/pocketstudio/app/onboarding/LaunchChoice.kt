@@ -44,6 +44,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -227,7 +228,11 @@ internal fun LaunchChooser(
         // A card that does not apply to this song (no style: no « Change un son ») counts as settled.
         if (guideUi.loading) project.guide.statusOf(id).settled else guideUi.cards[id]?.status?.settled ?: true
     }
-    LaunchChoice(true, launchUi(project, list.projects.firstOrNull { it.id == vm.projectId }, now, simple, firstSong).copy(hasProject = hasProject), actions, inline = true)
+    // Lot F24, DIALOG-30: « Continuer » says this project's own mode; a mode chosen for a new song then given up
+    // (the global one) is the next song's, not this one's.
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val projectSimple = com.pocketstudio.app.settings.ProjectModes.of(context, vm.projectId) ?: simple
+    LaunchChoice(true, launchUi(project, list.projects.firstOrNull { it.id == vm.projectId }, now, projectSimple, firstSong).copy(hasProject = hasProject), actions, inline = true)
 }
 
 /** The choices; nothing in the project changes nor plays until one is made. */
@@ -425,6 +430,10 @@ private fun OtherChoices(actions: LaunchActions, hint: com.pocketstudio.ui.Scrol
     }
     // Benjamin (2026-10-24, then 2026-10-29): the Remix « mis en avant », one touch from here, a
     // showcase card of its own for those who come for it.
+    // SEA-18: a separation running shows how far it is, right over the Remix's card; a touch opens its page.
+    com.pocketstudio.app.remix.SeparationJob.state.collectAsState().value.let { job ->
+        if (com.pocketstudio.app.remix.SeparationProgressLink.line(job) != null) Counted { com.pocketstudio.app.remix.SeparationProgressLink.Show() }
+    }
     Counted { RemixCard(actions.remix) }
     // Benjamin (n° 25, 2026-11-01): « Pad Live » right under the Remix, like an app of its own.
     Counted { PadLiveCard(actions.padLive) }

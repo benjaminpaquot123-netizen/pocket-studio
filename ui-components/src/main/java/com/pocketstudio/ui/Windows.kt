@@ -191,6 +191,8 @@ fun ScaledDialog(onDismissRequest: () -> Unit, properties: DialogProperties = Di
 /** Material's DropdownMenu at the interface size. */
 @Composable
 fun ScaledDropdownMenu(expanded: Boolean, onDismissRequest: () -> Unit, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+    // Lot C10 (SONS-87): Back closes the open menu first, never the screen under it (the step sheet's « Coup %d »).
+    androidx.activity.compose.BackHandler(enabled = expanded) { onDismissRequest() }
     DropdownMenu(expanded = expanded, onDismissRequest = onDismissRequest, modifier = modifier) {
         RescaledWindow { Column(Modifier.width(IntrinsicSize.Max), content = content) }
     }

@@ -280,7 +280,7 @@ class I18nCatalogTest {
             "EffectsBox.kt: Macros.NAMES[m]",
             "EffectsBox.kt: ins.effect.blurb",
             "EffectsBox.kt: it.name",
-            "EffectsBox.kt: param.format(ins.params[k])",
+            "EffectsBox.kt: param.format(v)",  // v = the knob as played (lot C06, CMA-54): the same EffectParam.format, checked by ModelTextsTest
             "EffectsBox.kt: param.label",
             "EffectsBox.kt: type.label",
             "EffectsPanel.kt: Buses.NAMES[b]",
@@ -349,6 +349,7 @@ class I18nCatalogTest {
             "LibraryScreen.kt: queue.current",
             "LibraryScreen.kt: hit.pack.name",
             "SoundLibraryViewModel.kt: SoundPacks.KIND_LABELS[kind] ?: kind",
+            "AppRoot.kt: com.pocketstudio.model.SoundPacks.KIND_LABELS.getValue(k)",  // a pack kind (SoundPacks.KIND_LABELS, checked by ModelTextsTest)
             "SoundLibraryViewModel.kt: SoundPacks.KIND_LABELS[role.packKind] ?: role.title",
             "SoundLibraryViewModel.kt: sound.name",
             "SoundLooks.kt: it",

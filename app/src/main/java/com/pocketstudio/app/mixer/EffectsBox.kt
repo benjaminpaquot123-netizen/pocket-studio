@@ -107,6 +107,15 @@ internal fun playedSends(ch: Int, base: List<Float>): List<Float> {
     return base.mapIndexed { bus, level -> lanes.firstOrNull { it.target.slot == bus }?.let { playedValue(it, ui) } ?: level }
 }
 
+/** An effect's knob [k] in [slot] of strip [ch] where its curve has it now; stopped, or no curve: [base]. Reads the playhead. */
+@Composable
+internal fun playedInsertParam(ch: Int, slot: Int, k: Int, base: Float): Float {
+    val ui = PlayedCurves.ui ?: return base
+    val lane = ui.lanes.firstOrNull { val t = it.target; t.kind == com.pocketstudio.model.AutoTarget.INSERT_PARAM && t.ch == ch && t.slot == slot && t.param == k }
+        ?: return base
+    return playedValue(lane, ui) ?: base
+}
+
 /** Where [lane] has its setting now (as the curve's dial counts the playhead), null when nothing plays or no point. */
 internal fun playedValue(lane: com.pocketstudio.model.AutomationLane, ui: AutomationUi): Float? {
     val song = lane.mode == com.pocketstudio.model.AutomationLane.SONG
@@ -459,7 +468,9 @@ private fun InsertEditor(ch: Int, slot: Int, ins: Insert, actions: MixerActions)
         val simple = com.pocketstudio.app.settings.observedSettings().simpleMode
         ins.effect.params.forEachIndexed { k, param ->
             val slider = @Composable {
-                LabeledSlider(tr(param.label), tr(param.format(ins.params[k])).let { if (simple) com.pocketstudio.model.withoutDecibels(it) else it }, ins.params[k], "fxp_${ch}_${slot}_$k") {
+                // Lot C06, CMA-54: playing, a knob a curve moves sits where the curve has it now (as the sends do).
+                val v = playedInsertParam(ch, slot, k, ins.params[k])
+                LabeledSlider(tr(param.label), tr(param.format(v)).let { if (simple) com.pocketstudio.model.withoutDecibels(it) else it }, v, "fxp_${ch}_${slot}_$k") {
                     actions.setInsertParam(ch, slot, k, it)
                 }
             }

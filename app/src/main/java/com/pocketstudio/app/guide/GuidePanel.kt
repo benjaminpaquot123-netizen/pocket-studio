@@ -128,7 +128,8 @@ fun guideMark(status: GuideStatus): String = when (status) {
 fun guideStepLine(ui: GuideUi): String {
     val next = ui.next
     return when {
-        ui.loading -> ""
+        // F56, DIALOG-10: written in another language (the new one is on its way): no step meanwhile.
+        ui.loading || ui.lang != com.pocketstudio.model.i18n.I18n.lang -> ""
         next == null -> tr("Tout est fait")
         next.alert || ui.step == 0 -> tr("À corriger : %s", next.title)
         else -> next.title
@@ -648,6 +649,9 @@ internal fun nextStep(card: GuideCardUi, choices: List<GuideOptionUi>, opens: Li
         canAlone && !alone -> tr("À toi : écoute ce son tout seul, puis décide.")
         canAlone && first != null -> tr("À toi : il te plaît ? Touche « %s ».", first.label)
         first != null -> tr("À toi : touche « %s ».", first.label)
+        // F57, TUTOA-44: arranging the parts says the gesture after the screen (its card's « why » alone was missed).
+        card.id == "start.arrange" && opens.isNotEmpty() ->
+            tr("À toi : touche « %s », puis garde le doigt sur une partie pour lui ajouter un Fill, un Break ou une Montée.", opens.first().label)
         opens.isNotEmpty() -> tr("À toi : touche « %s ».", opens.first().label)
         else -> null
     }

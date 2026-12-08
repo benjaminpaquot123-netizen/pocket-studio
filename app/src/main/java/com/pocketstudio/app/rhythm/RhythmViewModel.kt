@@ -461,9 +461,25 @@ data class ExportUi(
                     guide = com.pocketstudio.model.guide.GuideState.EMPTY,
                     // Tour 6, seat A c (E2): the volume the NEXT file aims at (« Streaming », « Club », « Auto ») is no change of the
                     // song: choosing it called the song « changé depuis cet export ».
-                    mixer = q.mixer.copy(target = com.pocketstudio.model.LoudnessTarget.OFF, pro = q.mixer.pro?.copy(targetLufs = null, free = false)),
+                    mixer = withoutTarget(q.mixer),
                 )
             }.hashCode()
+
+        /**
+         * [m] without its loudness target. Lot C03, SEA-60: a pro part left with nothing but the target counts as none
+         * (« Apple Music » then « Streaming » turned it from default to absent: « changé depuis cet export »).
+         */
+        private fun withoutTarget(m: com.pocketstudio.model.Mixer): com.pocketstudio.model.Mixer =
+            m.copy(target = com.pocketstudio.model.LoudnessTarget.OFF, pro = m.pro?.copy(targetLufs = null, free = false)?.takeUnless { it.isDefault })
+
+        /** [p] aiming at [m]'s loudness target (its « Cible » and its pro value), the rest of its mixer as it is. */
+        internal fun withTargetOf(p: Project, m: com.pocketstudio.model.Mixer): Project = p.copy(
+            mixer = p.mixer.copy(
+                target = m.target,
+                pro = (p.mixer.pro ?: com.pocketstudio.model.MasterPro()).copy(targetLufs = m.pro?.targetLufs, free = m.pro?.free ?: false)
+                    .takeUnless { it.isDefault },
+            ),
+        )
     }
 }
 
@@ -1121,9 +1137,18 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      */
     fun simpleMelodyTrack(): Int? {
         val p = project.value
-        com.pocketstudio.model.SimpleMelody.trackOf(p)?.let { selectTrack(it); return it }
+        // DIALOG-131: the melody track the user is on (a sound just chosen on it) gives « Ma mélodie » its sound.
+        val chosen = track.takeIf { id -> id != 0 && p.instrumentTracks.any { it.id == id && it.name != com.pocketstudio.model.SimpleMelody.NAME && isMelodyName(it.name) } }
+        com.pocketstudio.model.SimpleMelody.trackOf(p)?.let { mine ->
+            if (chosen != null) {
+                val next = com.pocketstudio.model.SimpleMelody.withSoundOf(p, chosen, mine)
+                if (next !== p) { session.edit { next }; pushTracks(); pushMixer() }
+            }
+            selectTrack(mine)
+            return mine
+        }
         // Round 3 (n° 26): the first track (« Synthé », the style's melody at times) counts too.
-        val like = p.instrumentTracks.lastOrNull { isMelodyName(it.name) }?.id
+        val like = chosen ?: p.instrumentTracks.lastOrNull { isMelodyName(it.name) }?.id
         val style = com.pocketstudio.app.library.styleOfProject(p.name)?.let(com.pocketstudio.model.StarterWizard::style)
         val next = com.pocketstudio.model.SimpleMelody.add(p, like, style) ?: run {
             _notice.value = tr("Huit pistes d'instruments au maximum : supprime-en une pour en ajouter une autre.")
@@ -1492,6 +1517,18 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         return _favorites.value.plaits.firstOrNull { k -> k.fx == fx && k.sound.sanitized() == t.plaits.sanitized() }?.name
     }
 
+    /** DIALOG-82: the name track [id]'s sound was kept under, synth or Plaits (null: not a kept sound). */
+    fun keptSoundName(id: Int): String? {
+        if (!hasTrack(id)) return null
+        val t = project.value.track(id)
+        if (t.instrument != null) return null
+        return when (t.engine) {
+            InstrumentTrack.ENGINE_SYNTH -> keptSynthName(id)
+            InstrumentTrack.ENGINE_PLAITS -> keptPlaitsName(id)
+            else -> null
+        }
+    }
+
     /** The name of the kept 303 sound that is the acid's now (null: none is). */
     fun keptAcidName(): String? = _favorites.value.acid.firstOrNull { it.sound.sanitized() == project.value.acid.sound.sanitized() }?.name
 
@@ -1598,7 +1635,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val k = _favorites.value.synth.getOrNull(i) ?: return
         if (keptFxRefused(track, k.fx)) return
         val key = "kept:" + System.nanoTime()
-        applySynthPreset(k.sound, key, k.name, say = false)
+        applySynthPreset(k.sound, key, k.name, say = false, hear = true)
         putKeptFx(track, k.fx, key)
         saidDone(tr("Nouveau son : %s", k.name))
     }
@@ -1961,6 +1998,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      * tracks holding takes, it says so and records nothing (null).
      */
     fun micTakeTrack(): Int? {
+        // A track made for an earlier take is no longer this take's own (C01 review).
+        trackMadeForTake = null
         val p = project.value
         p.micTrackFor(lastRecordTrack, takeAnchor(p, currentRecordTarget()), p.scene)?.let { return it }
         val next = p.addAudioTrack(com.pocketstudio.model.voiceName(p)) ?: run {
@@ -1969,7 +2008,30 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         }
         session.edit { next }
         pushMixer()
-        return next.audioTracks.first { t -> p.audioTracks.none { it.id == t.id } }.id
+        val id = next.audioTracks.first { t -> p.audioTracks.none { it.id == t.id } }.id
+        trackMadeForTake = MadeForTake(id, session.undoDepth, project.value)
+        return id
+    }
+
+    /** The audio track [micTakeTrack] made for the take to come: the step and the project it left. */
+    private data class MadeForTake(val id: Int, val depth: Int, val after: com.pocketstudio.model.Project)
+    private var trackMadeForTake: MadeForTake? = null
+
+    /**
+     * SONS-77: a take cancelled takes away the track made for it, while still empty. Its undo
+     * step goes with it when it is still the last one, else it comes off as a step of its own.
+     */
+    private fun dropTrackMadeForTake() {
+        val made = trackMadeForTake ?: return
+        trackMadeForTake = null
+        val track = project.value.audioTracks.firstOrNull { it.id == made.id } ?: return
+        if (track.clip != null) return
+        if (session.undoDepth == made.depth && project.value == made.after) session.undo()
+        else session.edit { it.removeAudioTrack(made.id) }
+        if (lastRecordTrack == made.id) lastRecordTrack = -1
+        pushAudio()
+        pushMixer()
+        pushAutomation()
     }
 
     private fun editAudio(id: Int, key: String? = null, transform: (AudioTrack) -> AudioTrack) {
@@ -2534,6 +2596,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     /** Ends the take: the song stops and the recording becomes the track's clip (Annuler possible). */
     fun stopAudioRecording() {
         val ui = _audioRecording.value ?: return
+        // Kept: the track made for the take is the user's now, never dropped by a later cancel (C01 review).
+        trackMadeForTake = null
         val handle = recordHandle
         recordHandle = 0L
         recordPoll?.cancel()
@@ -2663,6 +2727,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         TakeVault.app.discard(handle)
         // Revue neuve (MOYEN 3): the clip the punch silenced sounds again (after the take's end).
         if (punched) pushAudio()
+        dropTrackMadeForTake()
     }
 
     /** Clip edits: a new sound file each time, so Annuler brings the previous one back. */
@@ -4000,14 +4065,12 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     /**
      * « Écouter » on « Ton morceau est prêt ! » (decision 2A, S6): stopped, the song plays from about
      * 8 bars before its first Drop (or Refrain, [com.pocketstudio.model.FirstListen.startPart]), on a
-     * part's start: the Drop after about 15 s, even in a techno whose Drop is two minutes in. Playing,
-     * it stops. A song without a Drop or Refrain plays from its start.
+     * part's start: the Drop after about 15 s, even in a techno whose Drop is two minutes in. Playing
+     * (the Guide's button, SEA-32), it starts again from there rather than only stopping. A song
+     * without a Drop or Refrain plays from its start.
      */
     fun listenFromDrop() {
-        if (_transport.value.playing) {
-            toggleTransport()
-            return
-        }
+        if (_transport.value.playing) toggleTransport()
         val start = com.pocketstudio.model.FirstListen.startPart(project.value)
         playStartsForTest?.add("listen $start")
         if (start <= 0) toggleSong() else playSongPart(start)
@@ -7234,8 +7297,12 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         }
 
         // Lot C: « Découper la chanson » keeps its pieces in the project (its own « Annuler » undoes them).
+        // CMA-13: a setting of the user's (« Un bout » moved, a piece cut, removed or made a loop) is an undo step of
+        // its own; what the screen does alone (the first cuts, « Un bout » first placed, the ticks) stays quiet, but
+        // never in the song import's step any more for the user's settings: « Annuler » undoes the last one only.
         override fun saveCuts(cuts: com.pocketstudio.model.SongCuts) {
-            session.editQuietly { it.copy(songCuts = cuts) }
+            if (userCutSetting(project.value.songCuts, cuts)) session.edit(tag = "song-cuts") { it.copy(songCuts = cuts) }
+            else session.editQuietly { it.copy(songCuts = cuts) }
         }
     }
 
@@ -7914,7 +7981,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         NativeEngine.synthNoteOn(pitch, 0.8f, id)
         viewModelScope.launch {
             kotlinx.coroutines.delay(250)
-            NativeEngine.synthNoteOff(pitch, id)
+            if (NativeEngine.isAvailable) NativeEngine.synthNoteOff(pitch, id)
         }
     }
 
@@ -8912,6 +8979,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      * (said) when it would need more long effects than the engine holds.
      */
     fun auditionFx(ch: Int, presetId: String?) {
+        // Let go after the strip shown changed under the finger: the strip actually heard comes back (and its ▶ stops).
+        if (presetId == null) _auditioning.value?.first?.let { held -> if (held != ch) return auditionFx(held, null) }
         if (ch !in 0 until Mixer.CHANNELS || ch == MASTER) return
         val saved = project.value.mixer.channels.getOrNull(ch) ?: return
         val preset = presetId?.let { FxPresets.byId(it) ?: return }
@@ -8926,6 +8995,23 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             return
         }
         _auditioning.value = preset?.let { ch to it.id }
+        pushHeard(ch, heard)
+        // DIALOG-05: the song stopped, holding plays it so the ambience is heard; letting go stops it again.
+        if (preset != null) {
+            if (!_transport.value.playing) {
+                togglePlay()
+                auditionStartedPlay = true
+            }
+        } else if (auditionStartedPlay) {
+            auditionStartedPlay = false
+            if (_transport.value.playing) togglePlay()
+        }
+    }
+
+    /** The song started by holding an ambience ([auditionFx]): letting go stops it, unless ▶ or ■ was touched since. */
+    private var auditionStartedPlay = false
+
+    private fun pushHeard(ch: Int, heard: com.pocketstudio.model.Channel) {
         if (!NativeEngine.isAvailable) return
         if (Mixer.isPad(ch) && !heard.routesPad()) {
             NativeEngine.setPadStrip(ch - Mixer.FIRST_PAD, false)
@@ -9276,6 +9362,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             val mine = takeNotes[key].orEmpty()
             val replaced = project.value.sceneView(scene).track(id).notes.notes.filter { near(it) && it !in mine }
             if (replaced.isNotEmpty()) takeReplaced[key] = takeReplaced[key].orEmpty() + replaced
+            val gone = project.value.sceneView(scene).track(id).notes.notes.filter(near)
+            takeGestures += TakeGesture.Key(scene, id, note, gone, replaced)
         }
         session.editQuietly { p ->
             inScene(p, scene) { q ->
@@ -9297,7 +9385,9 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val fresh = old == null
         // A hit there before the take: its strength kept aside for « Refaire » (not one the take added).
         val where = Triple(scene, lane, step)
-        if (old != null && _noteTake.value != null && where !in takeHits && where !in takeReplacedHits) takeReplacedHits[where] = old
+        val firstReplace = old != null && _noteTake.value != null && where !in takeHits && where !in takeReplacedHits
+        if (firstReplace) takeReplacedHits[where] = old!!
+        if (_noteTake.value != null) takeGestures += TakeGesture.Pad(where, old, firstReplace)
         session.editQuietly { p ->
             inScene(p, scene) { q ->
                 val l = q.drums.lanes[lane]
@@ -9306,7 +9396,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                 q.copy(drums = q.drums.copy(lanes = q.drums.lanes.toMutableList().also { it[lane] = l.copy(hits = l.hits + (step to hit)) }))
             }
         }
-        if (fresh) hitTaken(scene, lane, step)
+        if (fresh) hitTaken(scene, lane, step) else takeCounted()
         if (playsNow(LiveSlots.DRUMS, scene) && NativeEngine.isAvailable) {
             val drums = project.value.sceneView(scene).drums
             val hits = drums.lanes[lane].hits
@@ -9363,7 +9453,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      * the same undo step), or the sound chosen would never be heard.
      */
     /** [name]: the sound's (a library preset's in French, or a kept sound's), which a track named by the app takes. */
-    fun applySynthPreset(patch: SynthPatch, key: String? = null, name: String? = null, say: Boolean = name != null) {
+    fun applySynthPreset(patch: SynthPatch, key: String? = null, name: String? = null, say: Boolean = name != null, hear: Boolean = false) {
         val other = currentTrack.engine != InstrumentTrack.ENGINE_SYNTH || currentTrack.instrument != null
         editTrack(key) { it.copy(synth = patch, engine = InstrumentTrack.ENGINE_SYNTH, instrument = null, name = name?.let { n -> followingName(it.name, n) } ?: it.name) }
         pushSynth(currentTrack.synth)
@@ -9374,6 +9464,13 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             pushPlaits()
             releaseUnusedFonts()
             releaseUnusedMulti()
+        }
+        // SEA-38: a sound picked by the user (named, or « au hasard ») is heard at once, as a Plaits one is.
+        if ((say || hear) && NativeEngine.isAvailable && !_transport.value.playing) {
+            viewModelScope.launch {
+                kotlinx.coroutines.delay(30)
+                if (NativeEngine.isAvailable) previewNote(60)
+            }
         }
         if (say && name != null) saidDone(tr("Nouveau son : %s", com.pocketstudio.model.DefaultNames.shown(name)))
     }
@@ -9436,6 +9533,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         takeHits = ArrayList()
         takeReplaced = HashMap()
         takeReplacedHits = HashMap()
+        takeGestures.clear()
+        _takeCanUndo.value = false
         takeKeys = 0
         takeDrops.clear()
         takeStartProject = project.value
@@ -9486,6 +9585,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     private fun takeEnded(before: Project?) {
         val ui = _noteTake.value ?: return
         endTakeExtras()
+        takeGestures.clear()
+        _takeCanUndo.value = false
         val notes = takeNotes.values.sumOf { it.size }
         val moves = ui.source == com.pocketstudio.app.record.TakeSource.ACID && before != null && before.automation != project.value.automation
         val report = "Prise ${ui.source.name.lowercase()} : $takeKeys touches, $notes notes, ${takeHits.size} coups" +
@@ -9651,9 +9752,68 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Round 3, n° 37: the take says what it has written so far (« Ta prise : 3 notes »), seen and heard while it records. */
     private fun takeCounted() {
-        val ui = _noteTake.value?.takeIf { it.running } ?: return
+        val ui = _noteTake.value?.takeIf { it.running }
+        _takeCanUndo.value = ui != null && takeGestures.isNotEmpty()
+        ui ?: return
         _noteTake.value = ui.copy(notes = takeNotes.values.sumOf { it.size }, hits = takeHits.size)
     }
+
+    /** SONS-56: takes back the last note or hit the take recording now wrote (not written yet). */
+    fun undoLastTakeGesture() {
+        if (_noteTake.value?.running != true) return
+        when (val g = takeGestures.removeLastOrNull() ?: return) {
+            is TakeGesture.Key -> {
+                val key = g.scene to g.id
+                if (project.value.instrumentTracks.any { it.id == g.id } && g.scene in project.value.allScenes.indices) {
+                    session.editQuietly { p ->
+                        inScene(p, g.scene) { q ->
+                            val t = q.track(g.id)
+                            val rest = t.notes.notes.toMutableList().also { it.remove(g.note) }
+                            q.withTrack(t.copy(notes = t.notes.copy(notes = rest + g.gone.filter { it !in rest }).sanitized()))
+                        }
+                    }
+                }
+                takeNotes[key] = takeNotes[key].orEmpty().toMutableList().also { it.remove(g.note) }
+                if (g.replaced.isNotEmpty()) takeReplaced[key] = takeReplaced[key].orEmpty().toMutableList().also { l -> g.replaced.forEach { l.remove(it) } }
+                pushTakeNotes(listOf(key))
+            }
+            is TakeGesture.Pad -> {
+                val (scene, lane, step) = g.where
+                if (scene in project.value.allScenes.indices) {
+                    session.editQuietly { p ->
+                        inScene(p, scene) { q ->
+                            val l = q.drums.lanes.getOrNull(lane) ?: return@inScene q
+                            val hits = if (g.old == null) l.hits - step else l.hits + (step to g.old)
+                            q.copy(drums = q.drums.copy(lanes = q.drums.lanes.toMutableList().also { it[lane] = l.copy(hits = hits) }))
+                        }
+                    }
+                }
+                if (g.old == null) takeHits.remove(g.where)
+                if (g.firstReplace) takeReplacedHits.remove(g.where)
+                if (playsNow(LiveSlots.DRUMS, scene) && NativeEngine.isAvailable) {
+                    val drums = project.value.sceneView(scene).drums
+                    val hits = drums.lanes[lane].hits
+                    for (s in 0 until drums.engineReach) pushHitNow(lane, s, hits[s], loopOf(drums, lane))
+                }
+            }
+        }
+        _takeCanUndo.value = takeGestures.isNotEmpty()
+        takeCounted()
+    }
+
+    /** One gesture a take wrote, in the order played: what [undoLastTakeGesture] takes back. */
+    private sealed interface TakeGesture {
+        /** A note written; [gone]: the notes it took the place of; [replaced]: those of them there before the take. */
+        data class Key(val scene: Int, val id: Int, val note: Note, val gone: List<Note>, val replaced: List<Note>) : TakeGesture
+        /** A pad hit at [where]; [old]: the hit there before (null: none); [firstReplace]: it put [old] aside for « Refaire ». */
+        data class Pad(val where: Triple<Int, Int, Int>, val old: com.pocketstudio.model.Hit?, val firstReplace: Boolean) : TakeGesture
+    }
+
+    private val takeGestures = ArrayList<TakeGesture>()
+    private val _takeCanUndo = MutableStateFlow(false)
+    /** The take recording now has a gesture [undoLastTakeGesture] can take back. */
+    val takeCanUndo: StateFlow<Boolean> = _takeCanUndo.asStateFlow()
+
 
     /** A hit added by the take recording now (see [recordPad]). */
     private fun hitTaken(scene: Int, lane: Int, step: Int) {
@@ -9825,7 +9985,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     }
     val canUndoFavoriteDelete get() = favoritesBeforeDelete != null
 
-    fun randomSynth() = applySynthPreset(SoundLibrary.randomSynth())
+    fun randomSynth() = applySynthPreset(SoundLibrary.randomSynth(), hear = true)
 
     fun applyPlaits(patch: PlaitsPatch, name: String? = null) {
         editTrack { it.copy(plaits = patch.sanitized(), name = name?.let { n -> followingName(it.name, n) } ?: it.name) }
@@ -9955,6 +10115,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      * « ⟳ Partie » loops the scene shown ([listensToSong]); without a song, the scene shown.
      */
     fun togglePlay() {
+        auditionStartedPlay = false
         // A few lines a minute at most: what ▶ found, for a bug report saying « ▶ does nothing ».
         AppLog.add(if (_transport.value.playing) "■ (arrêt)" else "▶ (moteur ${if (NativeEngine.isNative) "natif, pas ${NativeEngine.currentStep()}" else if (NativeEngine.isAvailable) "de test" else "absent"})")
         if (_transport.value.playing) toggleTransport(songStep = aloneSongStep()) else startPlaying(null)
@@ -10068,6 +10229,9 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val playing = !t.playing
         stopAllArmed = false
         if (!playing) {
+            // « ⟳ Partie » the app turned on by itself (a part picked or written in while the song played) ends with the
+            // music: ▶ then plays the song again, never that part in a loop (SEA-26). One chosen by hand stays.
+            if (_loopArmedBySelf.value) loopPartOff()
             _loopArmedBySelf.value = false
             // ■ ends « Écouter seul » too: the sync below gives the engine the project's mixer back.
             _alone.value?.let { a ->
@@ -10598,15 +10762,57 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         if (NativeEngine.isAvailable) NativeEngine.setSwing(project.value.swing)
     }
 
+    private val _cutsBack = MutableStateFlow(0)
+
+    /** The undo or redo just made changed the song's cuts ([before]: the project before it): [cutsBack] moves on. */
+    private fun followCutsBack(before: Project) {
+        if (project.value.songCuts != before.songCuts) _cutsBack.value++
+    }
+
+    /**
+     * Counts the undos and redos that changed the song's cuts (CMA-13): the cut screen, which reads them only when it
+     * opens, opens again on them.
+     */
+    val cutsBack: StateFlow<Int> = _cutsBack.asStateFlow()
+
+    /**
+     * CMA-45 (« Quand j'annule en Mode simple, un petit message me dit ce qui a été annulé »): « Annulé : … » after the
+     * last [undo] that took a step back (null: it undid nothing); the Mode simple's ↶ shows it as a short message.
+     */
+    var undoneSaid: String? = null
+        private set
+
     fun undo() {
+        undoneSaid = null
         // A take ends first: a live one then undoes in one step; a mic take keeps its track.
         if (_recording.value || _audioRecording.value != null || _takeSaving.value || performanceTaking) return
+        val could = session.canUndo.value
         padPanFrom = null  // a pan gesture's start belongs to the project before the undo
         keepNoteTake()  // the card's notes may be gone
         val heard = sceneHeard()
         val before = project.value
+        // Lot C03, SEA-60: the file just exported aims at the target chosen before it; Annuler keeps that target, and a
+        // step that only chose it is gone through to the song's own last edit.
+        // A target chosen after the export (the file aims at another) is a plain step: Annuler takes it back to the
+        // export's own target, never further than that step.
+        val e = _export.value
+        val fresh = e.files.isNotEmpty() && !e.staleFor(before)
+        val choice = com.pocketstudio.model.LoudnessTargets.choiceOf(before.mixer)
+        val sameTarget = choice == e.targetChoice &&
+            (choice != com.pocketstudio.model.TargetChoice.FREE || before.mixer.pro?.targetLufs?.toDouble() == e.targetLufs)
+        val exported = before.mixer.takeIf { fresh && sameTarget }
         // A scene move undone: the scene playing goes on from its old place (not the one now there).
-        val move = session.undo() as? SceneMove
+        var tag = session.undo()
+        if (exported != null) {
+            while (session.canUndo.value && ExportUi.withTargetOf(project.value, exported) == ExportUi.withTargetOf(before, exported)) tag = session.undo()
+            if (ExportUi.withTargetOf(project.value, exported) != project.value) session.editQuietly { ExportUi.withTargetOf(it, exported) }
+        } else if (fresh && e.targetChoice != com.pocketstudio.model.TargetChoice.OFF) {
+            val back = com.pocketstudio.model.LoudnessTargets.choose(project.value.mixer, e.targetChoice, e.targetLufs?.toFloat())
+            // Only when the step undone changed nothing but the target (it was fused with the choices before the export).
+            if (ExportUi.withTargetOf(project.value, back) == ExportUi.withTargetOf(before, back) && project.value.mixer != back)
+                session.editQuietly { ExportUi.withTargetOf(it, back) }
+        }
+        val move = tag as? SceneMove
         move?.let { followSceneMove(it::back) }
         keepListenChoice()
         keepLiveSettings(before)
@@ -10614,9 +10820,11 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         warnLongFxOverLimit(before)
         loadTrackFonts()
         reloadMissingSamples()
+        followCutsBack(before)
         // Audit ultra round 3, zone 1, n° 4 (seat E d 22): « “Voix 2” remplace “Tom aigu”… » stayed on screen once undone.
         stemBoardMade?.dismissMessage()
         _remixCut.value = null
+        if (could) undoneSaid = tr("Annulé : %s", undoneWhat(before, project.value))
     }
 
     fun redo() {
@@ -10633,6 +10841,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         warnLongFxOverLimit(before)
         loadTrackFonts()
         reloadMissingSamples()
+        followCutsBack(before)
     }
 
     /** Tests (no engine there): behave as while playing, for what follows the scene heard. */
@@ -10930,7 +11139,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     fun tryProgression(progression: Progression) {
         val p = chordBase
         val degrees = com.pocketstudio.model.ChordTrack.degreesOf(p, progression)
-        tryChords(ChordTry(com.pocketstudio.model.ChordTrack.songScenes(p).associateWith { degrees }, _chordTry.value?.follows.orEmpty(), progression))
+        tryChords(ChordTry(com.pocketstudio.model.ChordTrack.progressionChords(p, degrees), _chordTry.value?.follows.orEmpty(), progression))
     }
 
     /** One bar's chord of scene [scene] changed to [degree] (the other chords tried stay). */
@@ -10967,7 +11176,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val p = project.value
         val english = com.pocketstudio.app.settings.SettingsStore.state.value.englishNotes
         // Lot 6, U14 (seat F a, screen 30): the chords the song got, not the whole progression: parts shorter than it
-        // only take its first chords (two 1-bar parts on Do Sol La m Fa: Do).
+        // go on through it in turn (DIALOG-71: two 1-bar parts on Do Sol La m Fa: Do Sol).
         val placed = com.pocketstudio.model.ChordTrack.songScenes(p).flatMap { com.pocketstudio.model.ChordTrack.chordsOf(p, it) }.toSet()
         val names = tried?.progression?.let { pr ->
             val degrees = com.pocketstudio.model.ChordTrack.degreesOf(p, pr)
@@ -11735,7 +11944,15 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     private fun cardExportSettings(p: Project) = withExportPart(_export.value, p).forProject(sceneBars(p), p.song.isNotEmpty(), exportEnd(p))
 
     /** The length the card's next export renders (tests: three exports in a row, parts removed). */
-    internal fun nextExportSpan(): ExportSpan = project.value.let { ExportSpan.of(cardExportSettings(it), it) }
+    internal fun nextExportSpan(): ExportSpan = project.value.let { exportSpan(cardExportSettings(it), it) }
+
+    /**
+     * [ExportSpan.of], a loop's tail held to one loop length (lot C04, SEA-54): a 1-bar loop rendered
+     * 2 s of music then up to 10 s of tail, the bar sitting near the middle for long seconds.
+     */
+    private fun exportSpan(settings: ExportUi, p: Project): ExportSpan = ExportSpan.of(settings, p).let { span ->
+        if (settings.what == ExportWhat.Loop) span.copy(tailFrames = minOf(span.tailFrames, span.keptFrames)) else span
+    }
 
     /** Renders with [settings] (the card's, or « Partager mon morceau »'s with [share]). */
     private fun startExport(settings: ExportUi, share: Boolean) {
@@ -11757,7 +11974,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             return
         }
         // One length for every export path (song, part or selection, loop; fade or tail): ExportSpan.
-        val (frames, rangeStart, fadeFrames, tailFrames) = ExportSpan.of(settings, p)
+        val (frames, rangeStart, fadeFrames, tailFrames) = exportSpan(settings, p)
         // Each render: (label for the file and the screen, solo channel or null for the mix).
         val renders: List<Pair<String, Int?>> = when (settings.what) {
             ExportWhat.Stems -> stemExports(p, song).let { s -> if (settings.pro.stemsDry && s.isNotEmpty()) s + returnStems(p) else s }
@@ -12414,5 +12631,42 @@ internal fun journalPan(pan: Float): String = when {
 internal fun isMelodyName(name: String): Boolean {
     val french = com.pocketstudio.model.i18n.I18n.frenchOf(name.trim())
     val words = listOf("Lead", "Mélodie", com.pocketstudio.model.TrackKind.Melody.trackName)
-    return words.any { w -> french == w || french.startsWith("$w ") }
+    // DIALOG-131 (hi): a translated name can stand for two French words (« मेलोडी »), so the shown word counts too.
+    val shown = name.trim()
+    val melody = tr("Mélodie")
+    return shown == melody || shown.startsWith("$melody ") || words.any { w -> french == w || french.startsWith("$w ") }
+}
+
+/**
+ * CMA-13: whether [now] after [was] is a setting the user made on « Découper » (an undo step), not one the cut screen made
+ * alone: a stem first cut or its « Un bout » first placed, other first cuts asked ([com.pocketstudio.model.StemCuts.auto]
+ * changed), the pieces ticked.
+ */
+internal fun userCutSetting(was: com.pocketstudio.model.SongCuts, now: com.pocketstudio.model.SongCuts): Boolean {
+    if (was.setId != now.setId) return false
+    return now.stems.any { n ->
+        val o = was.of(n.stem) ?: return@any false
+        (o.span != null && n.span != o.span) || (n.auto == o.auto && n.pieces != o.pieces)
+    } || was.stems.any { o -> now.of(o.stem) == null }
+}
+
+/**
+ * CMA-45: what an undo took back, from the project [before] it to the one [after]: a few words for « Annulé : … »
+ * (the most telling difference first; « la dernière action » when none is named).
+ */
+internal fun undoneWhat(before: Project, after: Project): String {
+    fun notes(p: Project) = listOf(p.acid, p.synthNotes, p.tracks, p.scenes.map { listOf(it.acid, it.synthNotes, it.trackNotes) })
+    fun drums(p: Project) = listOf(p.drums, p.scenes.map { it.drums })
+    return when {
+        before.name != after.name -> tr("le nom du morceau")
+        before.tempoBpm != after.tempoBpm -> tr("le tempo")
+        before.scenes.map { it.chords } != after.scenes.map { it.chords } || before.harmony != after.harmony -> tr("les accords")
+        before.song != after.song || before.scenes.size != after.scenes.size -> tr("la structure du morceau")
+        drums(before) != drums(after) -> tr("la batterie")
+        before.audioTracks != after.audioTracks -> tr("les pistes audio")
+        notes(before) != notes(after) -> tr("les notes")
+        before.mixer != after.mixer -> tr("le mixage")
+        before.synth != after.synth || before.plaits != after.plaits || before.sampled != after.sampled -> tr("le son")
+        else -> tr("la dernière action")
+    }
 }

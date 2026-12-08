@@ -134,8 +134,6 @@
   "Réglage du volume final %1$d/%2$d : fabrication": "最終音量の調整 %1$d/%2$d：レンダリング",
   "Réglage du volume final %1$d/%2$d : vérification": "最終音量の調整 %1$d/%2$d：チェック",
   "Studio + 808": "スタジオ ＋ 808",
-  "Ta prise peut durer 4 mesures : cette partie s'allonge à 4 mesures dans le morceau aussi. ↶ Annuler la remet à 1 mesure.": "テイクは4小節まで録れます。このパートは曲の中でも4小節に伸びます。↶ キャンセルで1小節に戻ります。",
-  "Ta prise peut durer 4 mesures, elle ne sera pas coupée après la première. ↶ Annuler la remet à 1 mesure.": "テイクは4小節まで録れます。1小節目のあとで切られることはありません。↶ キャンセルで1小節に戻ります。",
   "Touche une brique : elle prend le relais à la mesure suivante.": "ブロックをタップ：次の小節から切り替わります。",
   "Touche une brique pour la modifier : le morceau continue de jouer.": "ブロックをタップして編集：曲は再生を続けます。",
   "Tout arrêter": "全部止める",

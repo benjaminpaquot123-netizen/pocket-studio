@@ -265,22 +265,8 @@ internal fun MasterLoudnessPanel(
         modifier = Modifier.testTag("loudness_target_hint"))
     // Lot F31, SEA-67: « Volume −14,0 · comme la musique en streaming » was read under « Club » with nothing said of Club:
     // the target aimed at and where the song is, side by side, so the two numbers are read together.
-    val heard by remember(values) {
-        derivedStateOf {
-            val v = values().getOrElse(NativeEngine.LOUDNESS_SHORT_TERM) { NativeEngine.LOUDNESS_NONE }
-            if (v <= NativeEngine.LOUDNESS_NONE + 1f || !v.isFinite()) null else (v * 10f).roundToInt() / 10f
-        }
-    }
     val aim = LoudnessTargets.shown(choice, styleLufs, freeLufs)
-    val now = heard
-    if (target != LoudnessTarget.OFF && aim != null && now != null) {
-        val label = targetChipLabel(choice, aim, styleName)
-        Text(
-            if (kotlin.math.abs(now - aim) <= 1f) tr("Visé : %1\$s · ton morceau y est (%2\$s LUFS).", label, LoudnessTargets.format(now.toDouble()))
-            else tr("Visé : %1\$s · ton morceau est à %2\$s LUFS.", label, LoudnessTargets.format(now.toDouble())),
-            style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.testTag("loudness_vs_target"),
-        )
-    }
+    if (target != LoudnessTarget.OFF && aim != null) TargetVsHeardLine(values, targetChipLabel(choice, aim, styleName), aim)
     // No reading yet (the engine not playing, a test without one) reads −100: never « −100 dB », as if the song were silenced.
     if (target != LoudnessTarget.OFF && drive != 0f && drive.isFinite() && kotlin.math.abs(drive) < 40f) {
         Text(
@@ -289,6 +275,24 @@ internal fun MasterLoudnessPanel(
         )
     }
     if (target != LoudnessTarget.OFF && loss >= 0.1f) LossLine(loss.toDouble(), Modifier.testTag("loudness_loss"))
+}
+
+/**
+ * Lot F31, SEA-67: « Visé : Club · ton morceau est à −9,2 LUFS. ». Its own scope, its number changed 4 times a second
+ * at most (like [LoudnessChip]): read at the panel's level, each reading composed the whole panel again (its chips).
+ */
+@Composable
+private fun TargetVsHeardLine(values: () -> FloatArray, label: String, aim: Float) {
+    val heard by com.pocketstudio.ui.rememberChangesEvery(NUMBER_EVERY_MS, values) {
+        val v = values().getOrElse(NativeEngine.LOUDNESS_SHORT_TERM) { NativeEngine.LOUDNESS_NONE }
+        if (v <= NativeEngine.LOUDNESS_NONE + 1f || !v.isFinite()) null else (v * 10f).roundToInt() / 10f
+    }
+    val now = heard ?: return
+    Text(
+        if (kotlin.math.abs(now - aim) <= 1f) tr("Visé : %1\$s · ton morceau y est (%2\$s LUFS).", label, LoudnessTargets.format(now.toDouble()))
+        else tr("Visé : %1\$s · ton morceau est à %2\$s LUFS.", label, LoudnessTargets.format(now.toDouble())),
+        style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.testTag("loudness_vs_target"),
+    )
 }
 
 /**

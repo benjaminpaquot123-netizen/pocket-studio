@@ -1340,9 +1340,10 @@ private fun Grid(
                                     val dotted = if (com.pocketstudio.app.tuto.TutoHints.active && hints.isNotEmpty())
                                         tutoTapTarget(tick, pitchAt(down.position.y), waiting)
                                     else hints.firstOrNull { it.pitch == pitchAt(down.position.y) && tick in it.start until it.end }
-                                    // SONS-29 (seat t9-27): while the tutorial still waits for dotted notes, a touch far from
-                                    // all of them writes nothing (with « Accords » on, it wrote a stray chord to undo).
-                                    if (dotted == null && waiting.isNotEmpty()) return@awaitEachGesture
+                                    // SONS-29 (seat t9-27): while the tutorial still waits for dotted notes and « Accords » is on,
+                                    // a touch far from all of them writes no stray chord. Without « Accords », the touch is the
+                                    // user's own single note and still reaches the grid (HumanLucasBugsTest, double tap).
+                                    if (dotted == null && waiting.isNotEmpty() && chordMode) return@awaitEachGesture
                                     val start = tick / grid * grid
                                     val pitch = harmony.snap(pitchAt(down.position.y))
                                     // A dotted note of the tutorial touched: written as it is (its length, its place); with

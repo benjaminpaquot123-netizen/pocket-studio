@@ -19,3 +19,7 @@ Tests ciblés verts ; garde-transverse VERT (14 classes, 548 tests) ; `:project-
 
 ## Suite SONS-29 (gabber.json)
 Tests ciblés tuto + lotb verts ; `:project-model:test` vert ; garde-transverse VERT (14 classes, 548 tests). Relecture neuve : test complété (la mesure 2 reste écrite à la main). Mineur noté : les « why » du pad gabber disent « une frappe toutes les deux mesures » (inexact depuis toujours) ; les changer touche les traductions, hors liste.
+
+## Rouge de paquet HumanLucasBugsTest (2026-12-08)
+- `aDoubleTapOnCreerLaPisteBasseWritesNoNote` : la garde SONS-29 (0f99d9ee1) avalait aussi un toucher simple loin des pointillés. Garde limitée au mode « Accords » (le défaut SONS-29 est l'accord parasite). Test non modifié.
+- Verts : HumanLucasBugsTest (8 + 1 assume préexistant), tests lotb, garde-transverse (14 classes, 548 tests).

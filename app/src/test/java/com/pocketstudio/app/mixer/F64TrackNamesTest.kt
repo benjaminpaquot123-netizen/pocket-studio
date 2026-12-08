@@ -37,8 +37,9 @@ import org.robolectric.annotation.GraphicsMode
 /**
  * F64, guards (no code changed):
  * - SONS-54 « quand le morceau a une piste Acid 303 et une piste Voix, je les retrouve sous ces noms dans Mon morceau
- *   et dans le Mix »: « Mes pistes » (Mon morceau) and the Mode simple's Mix take their names from simpleTracks;
- *   both say « Acid 303 » and « Voix » (in each language).
+ *   et dans le Mix »: « Mes pistes » (Mon morceau, drawn by AppRoot, another lot) and the Mode simple's Mix take
+ *   their names from simpleTracks: its list is checked, and the Mix on screen, for « Acid 303 » and « Voix »
+ *   (in each language).
  * - SONS-17, the SimpleMix side « police grande (130 à 200 %), les noms des pistes du Mix sans coupure au milieu
  *   d'un mot »: the same project (drums, Acid 303, the instruments, Voix) on a 360 dp phone, every language.
  *   The pro Console's names are another lot (Console.kt).

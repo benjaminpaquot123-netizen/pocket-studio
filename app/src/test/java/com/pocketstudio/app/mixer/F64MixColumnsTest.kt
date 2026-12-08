@@ -6,6 +6,7 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.toSize
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -81,14 +82,13 @@ class F64MixColumnsTest {
                     compose.waitForIdle()
                 }
                 val columns = tracks.map { "mix_strip_${it.ch}" } + "mix_out"
-                // A column scrolled out of sight (the drums open on their sounds) has no bounds: only those seen are compared.
-                val boxes = columns.associateWith { compose.onAllNodesWithTag(it, useUnmergedTree = true).fetchSemanticsNodes().first().boundsInRoot }
-                    .filterValues { it.width > 0f }
-                val faders = (tracks.map { "mix_fader_${it.ch}" } + "mix_out_fader")
-                    .associateWith { compose.onNodeWithTag(it, useUnmergedTree = true).fetchSemanticsNode().boundsInRoot }
-                    .filterValues { it.width > 0f }
+                // Unclipped place and size: a column scrolled out of sight, or ending below the screen, is compared too.
+                fun box(tag: String) = compose.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().first()
+                    .let { n -> androidx.compose.ui.geometry.Rect(n.positionInRoot, n.size.toSize()) }
+                val boxes = columns.associateWith { box(it) }
+                val faders = (tracks.map { "mix_fader_${it.ch}" } + "mix_out_fader").associateWith { box(it) }
                 val state = "$label ${l.code} ${if (open) "open" else "folded"}"
-                if (boxes.size < 2 && !open) problems += "$state: only ${boxes.keys} seen"
+                if (boxes.values.any { it.height <= 0f }) problems += "$state: a column without height: $boxes"
                 val top = boxes.getValue("mix_strip_0").top
                 val bottom = boxes.getValue("mix_strip_0").bottom
                 boxes.forEach { (tag, b) ->

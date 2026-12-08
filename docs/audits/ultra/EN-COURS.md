@@ -298,3 +298,7 @@
 - Correction du plan : l33e = eq/l33-f08 + eq/l33-f06 (contient p01c, F17, P01).
 - 2026-12-07 · Paquet l33c ROUGE (CI 1058, run 47800903451) : F02ShowMeFingerPlaceTest#theFingerNeverGoesOnTheFormerStepsPlace « the key's step … not in time » (shard 2, seul rouge). Lot de réparation F02-C (base eq/paquet-l33c) : prochaine place libre, avant tout autre lot.
 - 2026-12-07 11:10 UTC · Paquet l33d lancé (16bae6514) : eq/l33-f09 + eq/l33-f10 + eq/l33-f12, sur ccr.
+- 2026-12-07 11:11 UTC · Limite hebdo de quota atteinte : F07, F11, F16 coupées en plein travail (F07 avait son commit vert local, non poussé ; coût F07 4,85 $ à ce stade).
+- 2026-12-08 01:45 UTC · Quota revenu ; F07, F11, F16 relancées par message (reprise sur place).
+- Paquet l33d ROUGE (CI 1059, run 47806605017) : ScreenScanTest census liveCellMenu (CONTRAST 11 > 8) et LiveRemixCellScreenshotTest.remixMenu (11 > 7), cassé par F12 (menu de la cellule Live) ; 44 captures périmées. Lot F12-C (base eq/paquet-l33d) en file, après F02-C.
+- File de réparation, avant tout lot neuf : F02-C (l33c), puis F12-C (l33d).

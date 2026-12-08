@@ -820,8 +820,11 @@ private fun StepGrid(
     // into view, then its « 2 mesures » makes the bar pages appear over them, under « Partie : A »; a page turned by the tuto
     // left them there too. The cells come into view again with the bar choice over them, once it is there.
     val spots = com.pocketstudio.app.learn.LocalSpots.current
-    LaunchedEffect(tutoActive && bars > 1, bar) {
-        if (tutoActive && bars > 1 && spots != null && com.pocketstudio.app.tuto.TutoHints.cells != null) {
+    // Only while this pad has cells left, keyed on the page chosen (not the one followed in play): a song played or a pad
+    // other than the tuto's never pulls the page back to the grid.
+    val reveal = tutoActive && bars > 1 && tutoLeft.isNotEmpty()
+    LaunchedEffect(reveal, chosenBar) {
+        if (reveal && spots != null) {
             androidx.compose.runtime.withFrameNanos { }
             com.pocketstudio.app.learn.revealTargets(spots, listOf("step_cells"))
         }

@@ -110,7 +110,9 @@ class T4PanelButtonsWholeTest {
         val bad = ArrayList<String>()
         if (buttons.isEmpty()) bad += "no panel button"
         buttons.forEach { b -> cut(b, covers)?.let { bad += "${tag(b)}: $it" } }
-        tagged(Regex("tab_simple_Morceau|tab_Structure")).forEach { t -> cut(t, emptyList())?.let { bad += "${tag(t)}: $it" } }
+        val songTabs = tagged(Regex("tab_simple_Morceau|tab_Structure"))
+        if (songTabs.isEmpty()) bad += "no song tab"
+        songTabs.forEach { t -> cut(t, emptyList())?.let { bad += "${tag(t)}: $it" } }
         if (bad.isNotEmpty()) throw AssertionError("$what on $tab: " + bad.joinToString(" ; "))
     }
 

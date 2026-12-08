@@ -13,8 +13,15 @@ object Glossary {
         tr("Partie"),
         tr("Un moment du morceau (Intro, Couplet, Drop…) : il joue une brique pendant quelques mesures. Le morceau enchaîne les parties, du début à la fin."),
     )
-    /** Lot 2: the grid of A to H, apart from the song's parts. */
-    val BRICK: Help get() = Help(
+    /**
+     * Lot 2: the grid of A to H, apart from the song's parts. AIDE-1, CMA-96: in the Mode simple, the path the user sees
+     * there (the Pro one has no Structure space in it); read when the « ? » is drawn, which a mode switch redraws.
+     */
+    val BRICK: Help get() = brickFor(com.pocketstudio.app.settings.SettingsStore.state.value.simpleMode)
+    fun brickFor(simple: Boolean): Help = if (simple) Help(
+        tr("Brique"),
+        tr("Une boucle de batterie, de basse et de notes. Dans Mon morceau, chaque partie joue une brique (le refrain peut rejouer celle du couplet) ; changer une brique change toutes les parties qui la jouent."),
+    ) else Help(
         tr("Brique"),
         tr("Une des cases A, B, C… de Structure › Parties : une boucle de batterie, de basse et de notes. Chaque partie du morceau joue une brique (le refrain peut rejouer la brique du couplet) ; changer une brique change toutes les parties qui la jouent. Touche son carré : elle prend le relais à la fin de la mesure."),
     )

@@ -8,3 +8,8 @@
 | CMA-10 | l'écran Découpe ne montrait aucun moyen de retirer un morceau choisi | 8fbd3b0a4 | a7cc049f2 | fait (bouton « Retirer ») |
 | DIALOG-94 | la ligne des pads (« Les pads sonnent… », « Kit ▾ ») restait coupée à moitié sous le panneau du tuto | 750732459 | 1859ae6bd | fait (ligne entière ou pas du tout) |
 | SONS-84 | téléphone couché (720 dp à côté du rail) : deux panneaux, mais les pads gardaient leur hauteur debout ; sous le tuto, la tête « Pas : … » poussait la 2e rangée de pas | 63a32b526 | 593d3682a | fait |
+
+## Relecture neuve (sous-agent, diff 631d1934f..HEAD) : rien de grave
+- Mineur : couché + tuto, la tête de la grille (avec « Tous les pads ») s'efface ; aucun chapitre du tuto ne vise `all_pads` (vérifié par grep).
+- Mineur : « Retirer » décoche tous les bouts choisis, une sauvegarde par bout ; une case seule se décoche toujours sur sa tuile.
+- CMA-89 et CMA-92 : tests-preuves « déjà fait », sans code changé.

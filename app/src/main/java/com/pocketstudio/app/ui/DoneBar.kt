@@ -3,8 +3,10 @@ package com.pocketstudio.app.ui
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -40,9 +42,11 @@ private const val DONE_MS = 6000L
  * take runs and lets its message go.
  * Its card takes no finger, only its « Annuler » does: a touch on the card reaches the page under it (tour 7, replay
  * t4-26: at 200 % it came over « Enregistrer ma mélodie », a Surface ate the touch and no take started).
+ * Lot C09 (CMA-29, SEA-04: over the keys, « Mes fichiers », the blocks): [overTopBar] lays it over the top bar instead,
+ * the page left whole; there a touch on the card lets it go and reaches nothing of the hidden bar.
  */
 @Composable
-fun DoneBar(text: String?, undo: () -> Unit, dismiss: () -> Unit, modifier: Modifier = Modifier) {
+fun DoneBar(text: String?, undo: () -> Unit, dismiss: () -> Unit, modifier: Modifier = Modifier, overTopBar: Boolean = false) {
     if (text == null) return
     LaunchedEffect(text) {
         delay(DONE_MS)
@@ -51,8 +55,10 @@ fun DoneBar(text: String?, undo: () -> Unit, dismiss: () -> Unit, modifier: Modi
     val shape = RoundedCornerShape(12.dp)
     // Not a Surface: a Surface consumes every touch on its bounds, and the line floats over the page's buttons.
     Row(
-        modifier.padding(horizontal = 12.dp, vertical = 8.dp).fillMaxWidth().testTag("done_bar")
+        modifier.padding(horizontal = 12.dp, vertical = if (overTopBar) 0.dp else 8.dp).fillMaxWidth().testTag("done_bar")
             .shadow(6.dp, shape).clip(shape).background(Neon.SurfaceHigh)
+            // Over the top bar: the card hides its buttons, so a touch on it only lets it go (« Annuler » has its own).
+            .then(if (overTopBar) Modifier.pointerInput(dismiss) { detectTapGestures { dismiss() } }.heightIn(min = 56.dp) else Modifier)
             .padding(start = 14.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

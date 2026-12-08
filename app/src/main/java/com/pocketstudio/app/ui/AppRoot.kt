@@ -124,6 +124,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.boundsInParent
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.zIndex
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.geometry.Offset
@@ -2616,6 +2617,9 @@ fun AppRoot() {
     var tutoTopEnd by remember { androidx.compose.runtime.mutableFloatStateOf(0f) }
     // Lot C01 (SONS-48): where the top bar ends in the box, for the line laid over the page's top.
     var topBarEnd by remember { androidx.compose.runtime.mutableIntStateOf(0) }
+    // Lot C09 (CMA-29, SEA-04): where the top bar's own row ends (the lines under it not counted), for « Fait : … ».
+    var topRowTop by remember { androidx.compose.runtime.mutableIntStateOf(0) }
+    var topRowHeight by remember { androidx.compose.runtime.mutableIntStateOf(-1) }
     var tutoPanelEnd by remember { androidx.compose.runtime.mutableFloatStateOf(0f) }
     Scaffold(
         // « Mes projets » is a dialog above: behind it, a plain background, so the studio never flashes
@@ -2627,7 +2631,7 @@ fun AppRoot() {
             .letDoneGoAtNextTouch(rhythmVm.done, rhythmVm::dismissDone),
         containerColor = Neon.Background,
         // One under the other (the slot alone would draw them on top of each other).
-        topBar = { Column(Modifier.onGloballyPositioned { tutoTopEnd = it.boundsInWindow().bottom; topBarEnd = it.boundsInParent().bottom.toInt() }) {
+        topBar = { Column(Modifier.onGloballyPositioned { tutoTopEnd = it.boundsInWindow().bottom; topBarEnd = it.boundsInParent().bottom.toInt(); topRowTop = it.boundsInParent().top.toInt() }) {
             if (!showLive && !showTimeline && !showLivePads) {
             val topProject by rhythmVm.project.collectAsStateWithLifecycle()
             val topTransport by rhythmVm.transport.collectAsStateWithLifecycle()
@@ -2648,6 +2652,7 @@ fun AppRoot() {
             // Tour 5, chantier 4 (2B): which of the two ▶ shows ■, « ▶ cette partie » (the part looped) or « ▶ le morceau ».
             val topLoopPart by rhythmVm.loopPart.collectAsStateWithLifecycle()
             val plays = namedPlays(topTransport.playing, topLoopPart, topProject.song.isNotEmpty())
+            Box(Modifier.onSizeChanged { topRowHeight = it.height }) {
             TopBar(
                 TopBarUi(
                     com.pocketstudio.model.DefaultNames.shown(topProject.name), topTransport.playing, topUndo && undoable, topRedo && undoable, topRecording || topTake != null,
@@ -2706,6 +2711,7 @@ fun AppRoot() {
                     more = simpleMore,
                 ),
             )
+            }
             if (recordChoice) {
                 com.pocketstudio.app.record.RecordChoiceDialog(
                     keys = { go(AppTab.Synthe); if (simple) rhythmVm.recordMelodyTake() else rhythmVm.recordTake(com.pocketstudio.app.record.TakeSource.KEYS) },
@@ -2773,20 +2779,9 @@ fun AppRoot() {
             }
             }
         } },
-        // « Fait : … Annuler » after an intention (the part sheet, a kit). It floats over the page's lower edge: a line
-        // of its own in the bottom bar (tour 6, N15, tried) took room from the page and gave it back six seconds later,
-        // and the page moved under the finger (replay t4-26: « ■ Arrêter » of a take on the keys left the screen).
-        // While a take runs it keeps away: nothing comes over the page where « ■ Arrêter » is the way out. Its message is
-        // let go then, not kept for later: after the take, its « Annuler » would undo the take, not what it names.
-        snackbarHost = {
-            val done by rhythmVm.done.collectAsStateWithLifecycle()
-            val taking = guideQuietRec || guideQuietTaking
-            LaunchedEffect(done, taking) { if (done != null && taking) rhythmVm.dismissDone() }
-            // Tour 13, T13-toast: the line keeps clear of the pages' trailing « ⋮ » column (parts, tracks), so a finger
-            // meant for the next « ⋮ » right after a change opens its sheet instead of landing on « Annuler ».
-            DoneBar(done.takeIf { !taking }, undo = rhythmVm::undoDone, dismiss = rhythmVm::dismissDone,
-                modifier = Modifier.padding(end = 56.dp))
-        },
+        // « Fait : … Annuler »: laid over the top bar after the Scaffold (lot C09). A line of its own in the bottom bar
+        // (tour 6, N15, tried) took room from the page and gave it back six seconds later, and the page moved under the
+        // finger (replay t4-26); floating over the page's foot it hid the keys and « Mes fichiers » (CMA-29, SEA-04).
         bottomBar = {
             Column(Modifier.onSizeChanged { bottomBarPx = it.height }) {
                 // SEA-63: renaming the song (a long press on its name, from any page, Envoyer too): the field and « OK » at thumb reach.
@@ -4282,6 +4277,21 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
             )
             TextButton(onClick = rhythmVm::dismissTakeLoop) { Text(tr("Compris")) }
         }
+    }
+    // Lot C09 (CMA-29, SEA-04): « Fait : … · Annuler » lies over the top bar, its bottom on the bar's, never over the
+    // page (at the page's foot it hid the keys, « Mes fichiers », the blocks). While a take runs it keeps away and its
+    // message is let go, not kept: after the take, its « Annuler » would undo the take, not what it names.
+    run {
+        val done by rhythmVm.done.collectAsStateWithLifecycle()
+        val taking = guideQuietRec || guideQuietTaking
+        LaunchedEffect(done, taking) { if (done != null && taking) rhythmVm.dismissDone() }
+        DoneBar(
+            done.takeIf { !taking }, undo = rhythmVm::undoDone, dismiss = rhythmVm::dismissDone, overTopBar = true,
+            modifier = Modifier.layout { measurable, constraints ->
+                val placeable = measurable.measure(constraints)
+                layout(placeable.width, placeable.height) { placeable.place(0, ((if (topRowHeight >= 0 && !showLive && !showTimeline && !showLivePads) topRowTop + topRowHeight else topBarEnd) - placeable.height).coerceAtLeast(0)) }
+            }.windowInsetsPadding(SIDE_INSETS),
+        )
     }
     // Phase 36: « ? qui étiquette l'écran » over the screen, and « Voir le réglage » pointing at a control.
     if (helpLabels && !showProjects) {

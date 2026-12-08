@@ -2737,7 +2737,9 @@ object TutoRollHint {
             val dy = if (!rows || inRows(n, v)) 0f else if (y(n, v) < v.top) v.top - y(n, v) else y(n, v) + v.rowPx - v.bottom
             return dx + dy
         }
-        return pool.sortedWith(compareBy({ it.start }, { -it.pitch })).minByOrNull { gap(it) }
+        // Lot TUTO-1, TUTOB-47 (tour 9, t9-15 a#73): among equals, the bottom note of a chord (« touche la note du bas
+        // de chaque accord »), not its top one; a nearer note still wins (the arrows of tour 6 keep pointing to it).
+        return pool.sortedWith(compareBy({ it.start }, { it.pitch })).minByOrNull { gap(it) }
     }
 
     /** Tour 7 (D6): with the bar's length known, the notes of the first bar that still has a dotted note left, bar after bar. */

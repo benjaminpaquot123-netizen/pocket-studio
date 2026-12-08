@@ -247,6 +247,14 @@ internal fun NoticeDialog(
  * Tour 11, F131-cov: whether the Sons tab's « Notes » view takes Back. Whatever lies over it (the timeline, the Guide,
  * a lit spot, the « ? » labels) closes first; only then does Back leave the notes.
  */
+/**
+ * SEA-80 (« Quand je touche Continuer, je reviens sur la piste et la vue où j'étais »): back from the
+ * home screen to the project left for it ([leftFor] is its id), the tab the user was on ([current]);
+ * else (the app just started, another project) the project opens as a start does (OpeningTab).
+ */
+internal fun continueTab(current: AppTab, leftFor: String?, projectId: String?, p: Project): AppTab =
+    OpeningTab.of(p)
+
 internal fun synthBackOn(showTimeline: Boolean, guideOpen: Boolean, guideSpot: List<String>?, helpLabels: Boolean): Boolean =
     !showTimeline && !guideOpen && guideSpot == null && !helpLabels
 
@@ -383,6 +391,8 @@ fun AppRoot() {
     var mixRetaps by remember { mutableIntStateOf(0) }
     var tabFor by rememberSaveable(key = "tab_for") { mutableStateOf<String?>(rhythmVm.projectId) }
     var tabAsked by rememberSaveable(key = "tab_asked") { mutableStateOf(false) }
+    // SEA-80: the project the user left for the home screen (« Accueil », Retour); « Continuer » keeps its tab.
+    var shownFor by rememberSaveable(key = "shown_for") { mutableStateOf<String?>(null) }
     remember(rhythmVm.projectId) {
         if (tabFor != rhythmVm.projectId) {
             tab = OpeningTab.afterRebuild(tab, tabFor, rhythmVm.projectId, tabAsked, rhythmVm.project.value)
@@ -510,6 +520,7 @@ fun AppRoot() {
         // Tour 6, N16 (seat C b #40: « l'Accueil, et la musique s'arrête sans le dire »): the music that was playing
         // stops here; a short message says so, and that the song is saved, once it is.
         val wasPlaying = rhythmVm.transport.value.playing
+        shownFor = rhythmVm.projectId  // SEA-80: « Continuer » comes back to this tab
         launch.ask()
         openScope.launch {
             rhythmVm.keepTake()  // a microphone take in progress lands on its track first
@@ -1681,10 +1692,11 @@ fun AppRoot() {
         hasProject = !noProject,
         actions = com.pocketstudio.app.onboarding.LaunchActions(
             // No project to continue: Retour leaves the app (« Mes projets » would only lead back here).
-            // « Continuer » opens the project as a start does: its song, else its pads (OpeningTab).
+            // « Continuer » opens the project as a start does: its song, else its pads (OpeningTab); back from
+            // the home screen to the project just left, the tab the user was on (SEA-80, continueTab).
             resume = {
                 if (noProject) leaveApp() else {
-                    tab = OpeningTab.of(rhythmVm.project.value)
+                    tab = continueTab(tab, shownFor, rhythmVm.projectId, rhythmVm.project.value)
                     // The « Live » project goes on in Pad Live, where it was played (n° 25).
                     if (rhythmVm.project.value.padLive.home) showPadLive = true
                     launch.choose()

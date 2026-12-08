@@ -8,7 +8,6 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.dp
 import com.pocketstudio.model.AutoCut
 import com.pocketstudio.model.CutPiece
@@ -62,7 +61,7 @@ class Cma10UnchooseTest {
         }
         compose.waitForIdle()
         assertEquals(listOf(1, 2), model.chosen)
-        compose.onNodeWithTag("cut_unchoose").performScrollTo().assertIsDisplayed().performClick()
+        compose.onNodeWithTag("cut_unchoose").assertIsDisplayed().performClick()
         compose.waitForIdle()
         assertEquals("« Tout retirer » unticks the chosen pieces", emptyList<Int>(), model.chosen)
     }

@@ -179,7 +179,7 @@ object I18n {
         "tour11c",
         // Tour 11, lot E: home, mode choice, sharing and guide words without « projet » or « export ».
         "tour11e",
-        "f15", "f30", "f31",
+        "f15", "f30", "f31", "f31b",
     )
 
     @Volatile

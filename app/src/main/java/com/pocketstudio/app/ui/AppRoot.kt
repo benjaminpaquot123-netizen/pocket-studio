@@ -76,6 +76,7 @@ import androidx.compose.foundation.background
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Checklist
 import androidx.compose.material.icons.filled.GraphicEq
@@ -118,6 +119,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.boundsInParent
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.zIndex
 import androidx.compose.ui.graphics.lerp
@@ -2507,6 +2509,8 @@ fun AppRoot() {
     // Tour 9 (D02, D13, D14): the screen's top bar ends here and the tuto panel's bottom is there (window px, neither depends
     // on the panel's height): the panel never takes more than what leaves the screen its least room ([TutoPanel]'s ceiling).
     var tutoTopEnd by remember { androidx.compose.runtime.mutableFloatStateOf(0f) }
+    // Lot C01 (SONS-48): where the top bar ends in the box, for the line laid over the page's top.
+    var topBarEnd by remember { androidx.compose.runtime.mutableIntStateOf(0) }
     var tutoPanelEnd by remember { androidx.compose.runtime.mutableFloatStateOf(0f) }
     Scaffold(
         // « Mes projets » is a dialog above: behind it, a plain background, so the studio never flashes
@@ -2518,7 +2522,7 @@ fun AppRoot() {
             .letDoneGoAtNextTouch(rhythmVm.done, rhythmVm::dismissDone),
         containerColor = Neon.Background,
         // One under the other (the slot alone would draw them on top of each other).
-        topBar = { Column(Modifier.onGloballyPositioned { tutoTopEnd = it.boundsInWindow().bottom }) {
+        topBar = { Column(Modifier.onGloballyPositioned { tutoTopEnd = it.boundsInWindow().bottom; topBarEnd = it.boundsInParent().bottom.toInt() }) {
             if (!showLive && !showTimeline && !showLivePads) {
             val topProject by rhythmVm.project.collectAsStateWithLifecycle()
             val topTransport by rhythmVm.transport.collectAsStateWithLifecycle()
@@ -2642,27 +2646,6 @@ fun AppRoot() {
                     modifier = Modifier.fillMaxWidth().background(Neon.Amber).windowInsetsPadding(SIDE_INSETS).padding(8.dp)
                         .testTag("save_error"),
                 )
-            }
-            val loopGrown by rhythmVm.takeLoopGrown.collectAsStateWithLifecycle()
-            val loopSong by rhythmVm.takeLoopSong.collectAsStateWithLifecycle()
-            if (loopGrown) {
-                // Said where the eyes are during the count-in, without a window in front of the keys.
-                Row(
-                    Modifier.fillMaxWidth().background(Neon.Surface).windowInsetsPadding(SIDE_INSETS).padding(start = 12.dp, end = 4.dp).testTag("take_loop_grown"),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    // Lot 2: plain words (« boucle », « ↶ » meant nothing to a beginner); the Mode simple says only what it does.
-                    Text(
-                        when {
-                            simple -> tr("Tu as 4 mesures pour jouer ta mélodie, puis elle recommence.")
-                            loopSong -> tr("Ta prise peut durer 4 mesures : cette partie s'allonge à 4 mesures dans le morceau aussi. ↶ Annuler la remet à 1 mesure.")
-                            else -> tr("Ta prise peut durer 4 mesures, elle ne sera pas coupée après la première. ↶ Annuler la remet à 1 mesure.")
-                        },
-                        style = MaterialTheme.typography.bodySmall, maxLines = if (landscape) 2 else 4, overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f),
-                    )
-                    TextButton(onClick = rhythmVm::dismissTakeLoop) { Text(tr("Compris")) }
-                }
             }
             // A take started from the top bar on a tab without its own record bar: its count-in, its
             // counter and the choice after it (Garder, Remettre en rythme, Refaire), under the bar.
@@ -3125,10 +3108,9 @@ fun AppRoot() {
                                 simple = simple,
                                 record = {
                                     val bar = com.pocketstudio.app.record.recordBarUi(rhythmVm, tr("Enregistrer mes pads"), com.pocketstudio.app.record.TakeSource.PADS)
-                                    // The pads' take and « Garder ce que je viens de jouer » only when they have something to say.
-                                    if (bar.take != null || bar.canKeepPlayed || bar.empty) {
-                                        com.pocketstudio.app.record.RecordBar(bar, com.pocketstudio.app.record.recordBarActions(rhythmVm, com.pocketstudio.app.record.TakeSource.PADS), compact = true)
-                                    }
+                                    // Lot C01 (SONS-48): always in its place, « Garder » greyed until pads are played: shown only
+                                    // then, it came at the first pad and pushed what was under the pads.
+                                    com.pocketstudio.app.record.RecordBar(bar, com.pocketstudio.app.record.recordBarActions(rhythmVm, com.pocketstudio.app.record.TakeSource.PADS), compact = true)
                                 },
                                 openPad = guidePad,
                                 padOpened = { guidePad = null },
@@ -4135,6 +4117,29 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
                     aloneCard = aloneCard,
                 )
             }
+        }
+    }
+    // Lot C01 (SONS-48): the four bars' line floats over the page's top, under the top bar: in the top bar it made the
+    // page shorter at the take's start, and the keys moved under the finger.
+    val loopGrown by rhythmVm.takeLoopGrown.collectAsStateWithLifecycle()
+    val loopSong by rhythmVm.takeLoopSong.collectAsStateWithLifecycle()
+    if (loopGrown && !showLive && !showTimeline && !showLivePads) {
+        // Said where the eyes are during the count-in, without a window in front of the keys.
+        Row(
+            Modifier.offset { androidx.compose.ui.unit.IntOffset(0, topBarEnd) }.fillMaxWidth().background(Neon.Surface).windowInsetsPadding(SIDE_INSETS).padding(start = 12.dp, end = 4.dp).testTag("take_loop_grown"),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            // Lot 2: plain words (« boucle », « ↶ » meant nothing to a beginner); the Mode simple says only what it does.
+            Text(
+                when {
+                    simple -> tr("Tu as 4 mesures pour jouer ta mélodie, puis elle recommence.")
+                    loopSong -> tr("Ta prise peut durer 4 mesures : cette partie s'allonge à 4 mesures dans le morceau aussi. ↶ Annuler la remet à 1 mesure.")
+                    else -> tr("Ta prise peut durer 4 mesures, elle ne sera pas coupée après la première. ↶ Annuler la remet à 1 mesure.")
+                },
+                style = MaterialTheme.typography.bodySmall, maxLines = if (landscape) 2 else 4, overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
+            )
+            TextButton(onClick = rhythmVm::dismissTakeLoop) { Text(tr("Compris")) }
         }
     }
     // Phase 36: « ? qui étiquette l'écran » over the screen, and « Voir le réglage » pointing at a control.

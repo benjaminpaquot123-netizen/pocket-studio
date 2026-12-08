@@ -128,3 +128,4 @@ Voir `docs/audits/ultra/EN-COURS.md`, même rubrique.
 - 2026-12-05 20 h 3x : ROBOT-V22 entré (CI 1037 verte au rejeu). Attente : dnb (paquet son), FABLE-INSTABLES. Puis BenStudio Test v22.
 - 2026-12-06 00 h : paquet son ENTRÉ (CI 1040 verte) : boom bap, mélodie dnb, jungle, drop dnb « tentés ».
 - 2026-12-05 22 h : paquet-instables ENTRÉ (CI 1038 verte) : FABLE-INSTABLES, deux tests qui ratent au hasard « tentés ».
+- 2026-12-08 13 h 3x : paquet 10 ENTRÉ (CI 1080 verte au rejeu) : F52, F58, F50 et P10-R « tentés ».

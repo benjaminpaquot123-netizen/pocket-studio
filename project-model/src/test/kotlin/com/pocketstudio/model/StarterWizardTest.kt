@@ -361,7 +361,7 @@ class StarterWizardTest {
         assertEquals(mapOf(P.Bass to setOf(1, 2), P.Pad to setOf(2)), plan.parts)
         assertEquals(setOf(1, 2), plan.acid)
         assertEquals(listOf("Kick (grosse caisse)", "Charley fermé (hi-hat)"), plan.contents(0))
-        assertEquals(listOf("Kick (grosse caisse)", "Caisse claire", "Charley fermé (hi-hat)", "Basse", "Ligne acide"), plan.contents(1))
+        assertEquals(listOf("Kick (grosse caisse)", "Caisse claire (snare)", "Charley fermé (hi-hat)", "Basse", "Ligne acide"), plan.contents(1))
         assertEquals("Couplet et Refrain", plan.sections(plan.parts.getValue(P.Bass)))
         assertEquals("Intro, Couplet et Refrain", plan.sections(setOf(2, 0, 1)))
         assertEquals("Refrain", plan.sections(setOf(2)))

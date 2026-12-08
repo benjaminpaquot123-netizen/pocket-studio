@@ -183,6 +183,8 @@ object I18n {
         "f21",
         "f20b",
         "f30", "f31", "f31b",
+        // Lot F60-B: the assistant's snare step title, the export's and the Studio's sample rate, each with its own key.
+        "f60b",
     )
 
     @Volatile

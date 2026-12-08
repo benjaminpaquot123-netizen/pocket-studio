@@ -21,7 +21,8 @@ object StarterWizard {
             listOf(0, 1),
         ),
         Snare(
-            "snare", 2, "Caisse claire",
+            // DIALOG-122: the step's title has its own key (the pad's « Caisse claire » stays « Snare » in the Hindi Mode pro).
+            "snare", 2, "Caisse claire (snare)",
             "Elle répond au kick, souvent sur les temps 2 et 4 : c'est elle qui donne l'élan.",
             listOf(2, 3, 10),
         ),

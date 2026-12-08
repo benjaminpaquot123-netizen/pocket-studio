@@ -48,7 +48,10 @@ class LotDPartSheetSaysDoneTest {
                         scenes = List(Scene.MAX) { p.allScenes.getOrNull(it) }, current = p.scene, pending = null, song = p.song,
                         songIndex = -1, playing = false, tempoBpm = 120.0, sheetOf = { partSheetUi(p, it) }, project = { p },
                     ),
-                    SessionActions(partIntent = { i, intent -> p = intent.applyTo(p, i) }),
+                    SessionActions(
+                        partIntent = { i, intent -> p = intent.applyTo(p, i) },
+                        movePart = { from, to -> p = p.copy(song = p.song.toMutableList().apply { add(to, removeAt(from)) }) },
+                    ),
                     arrangeOnly = true,
                 )
             }
@@ -77,4 +80,16 @@ class LotDPartSheetSaysDoneTest {
     @Test fun fillSaysDone() = touchSaysDone("part_fill")
 
     @Test fun breakSaysDone() = touchSaysDone("part_break_4")
+
+    /** Review: a « Fait » belongs to its touch; moving the part away and back does not say it again. */
+    @Test
+    fun doneIsNotSaidAgainAfterAMoveAwayAndBack() {
+        touchSaysDone("part_fill")
+        compose.onNodeWithTag("part_down_0").performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("part_up_1").performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onAllNodesWithTag("part_sheet").assertCountEquals(1)
+        compose.onAllNodesWithTag("part_sheet_done").assertCountEquals(0)
+    }
 }

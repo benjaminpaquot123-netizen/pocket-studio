@@ -180,6 +180,23 @@ val LIVE_QUANTUM_CHOICES: List<Pair<Int, Int>> = LiveSlots.FINE_QUANTA.map { it 
 /** The project's « Lancer à » as one of [LIVE_QUANTUM_CHOICES]. */
 val Project.liveQuantumChoice: Pair<Int, Int> get() = if (liveQuantumFine != 0) liveQuantumFine to 1 else 0 to liveQuantum
 
+/**
+ * Lot A (LP-60): a song clip (a pads take) shows in the Live cells of the song parts it sounds in:
+ * its span overlaps a part playing [scene]. With no song, the current scene's cell shows it.
+ */
+private fun Project.songClipPlaysIn(clip: AudioClip, scene: Int): Boolean {
+    if (song.isEmpty()) return scene == this.scene
+    val length = kotlin.math.ceil(clip.seconds * tempoBpm / 15.0 - 1e-6).toInt().coerceAtLeast(1)
+    val end = clip.start + length
+    var at = 0
+    for (part in song) {
+        val steps = partSteps(part)
+        if (part.scene == scene && clip.start < at + steps && end > at) return true
+        at += steps
+    }
+    return false
+}
+
 /** Track [key] has something to play in scene [scene] (the pad shows it). */
 fun Project.cellHasContent(key: String, scene: Int): Boolean {
     val s = allScenes.getOrNull(scene) ?: return false
@@ -190,7 +207,11 @@ fun Project.cellHasContent(key: String, scene: Int): Boolean {
         key.startsWith("inst:") -> notesOf(s, key.removePrefix("inst:").toIntOrNull() ?: -1)?.notes?.isNotEmpty() == true
         key.startsWith("audio:") -> {
             val clip = audioTracks.firstOrNull { "audio:${it.id}" == key }?.clip
-            clip != null && !clip.song && clip.belongsTo(scene)
+            when {
+                clip == null -> false
+                clip.song -> songClipPlaysIn(clip, scene)
+                else -> clip.belongsTo(scene)
+            }
         }
         else -> false
     }

@@ -13,7 +13,8 @@ sealed interface SeparationState {
     data object Idle : SeparationState
     data class DownloadingModel(val progress: Float) : SeparationState
     data class Decoding(val name: String) : SeparationState
-    data class Separating(val name: String, val progress: Float) : SeparationState
+    /** [startedAt]: when the model started ([android.os.SystemClock.elapsedRealtime]); null: not known. */
+    data class Separating(val name: String, val progress: Float, val startedAt: Long? = null) : SeparationState
     data class Analysing(val name: String) : SeparationState
     data class Done(val set: StemSet) : SeparationState
     data class Failed(val message: String) : SeparationState

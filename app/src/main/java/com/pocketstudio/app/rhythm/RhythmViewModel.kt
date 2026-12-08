@@ -11907,7 +11907,15 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     private fun cardExportSettings(p: Project) = withExportPart(_export.value, p).forProject(sceneBars(p), p.song.isNotEmpty(), exportEnd(p))
 
     /** The length the card's next export renders (tests: three exports in a row, parts removed). */
-    internal fun nextExportSpan(): ExportSpan = project.value.let { ExportSpan.of(cardExportSettings(it), it) }
+    internal fun nextExportSpan(): ExportSpan = project.value.let { exportSpan(cardExportSettings(it), it) }
+
+    /**
+     * [ExportSpan.of], a loop's tail held to one loop length (lot C04, SEA-54): a 1-bar loop rendered
+     * 2 s of music then up to 10 s of tail, the bar sitting near the middle for long seconds.
+     */
+    private fun exportSpan(settings: ExportUi, p: Project): ExportSpan = ExportSpan.of(settings, p).let { span ->
+        if (settings.what == ExportWhat.Loop) span.copy(tailFrames = minOf(span.tailFrames, span.keptFrames)) else span
+    }
 
     /** Renders with [settings] (the card's, or « Partager mon morceau »'s with [share]). */
     private fun startExport(settings: ExportUi, share: Boolean) {
@@ -11929,7 +11937,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             return
         }
         // One length for every export path (song, part or selection, loop; fade or tail): ExportSpan.
-        val (frames, rangeStart, fadeFrames, tailFrames) = ExportSpan.of(settings, p)
+        val (frames, rangeStart, fadeFrames, tailFrames) = exportSpan(settings, p)
         // Each render: (label for the file and the screen, solo channel or null for the mix).
         val renders: List<Pair<String, Int?>> = when (settings.what) {
             ExportWhat.Stems -> stemExports(p, song).let { s -> if (settings.pro.stemsDry && s.isNotEmpty()) s + returnStems(p) else s }

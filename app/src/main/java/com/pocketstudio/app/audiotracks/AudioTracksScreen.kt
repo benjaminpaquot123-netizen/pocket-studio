@@ -114,6 +114,8 @@ class AudioTracksUi(
     val monitor: Boolean = false,
     /** The audio track heard alone in a loop (its take picker's « Écouter seule »), or null. */
     val aloneTrack: Int? = null,
+    /** Lot C02, CMA-86: the track to bring into sight as the page opens (touched in « Mon morceau »), or null. */
+    val shownTrack: Int? = null,
 )
 
 class AudioTracksActions(
@@ -163,6 +165,8 @@ class AudioTracksActions(
     val setMonitor: (Boolean) -> Unit = {},
     /** « ▶ Écouter seule » of a track's takes: the track alone in a loop, or everything again. */
     val listenAlone: (Int) -> Unit = {},
+    /** Lot C02, CMA-86: [AudioTracksUi.shownTrack] is in sight (it is forgotten, the page scrolls freely). */
+    val trackShown: () -> Unit = {},
     /** Keeps the track heard alone going while this screen shows (see [com.pocketstudio.app.rhythm.HoldAlone]). */
     val holdAlone: () -> (() -> Unit) = { {} },
 )

@@ -78,4 +78,21 @@ class C08CoquilleTest {
         assertTrue("a new part E shown", h.vm.project.value.scene == 4)
         compose.onNodeWithTag("scene_info", useUnmergedTree = true).assertTextContains("copie de la partie D", substring = true)
     }
+
+    /**
+     * SEA-02: an empty song (the timeline last chosen), « + A » adds the first part: the parts' view stays on screen
+     * (it showed because the song was empty, then the timeline took its place under the finger).
+     */
+    @Test
+    fun sea02_theFirstPartAddedShowsTheParts() {
+        h.start(simple = false, build = { toggleHit(0, 0) })
+        assertTrue("an empty song", h.vm.project.value.song.isEmpty())
+        shell.tap("tab_Structure")
+        h.awaitTag("add_part_0")
+        compose.onNodeWithTag("add_part_0").performScrollTo().performClick()
+        shell.idle(500)
+        assertTrue("the first part added", h.vm.project.value.song.size == 1)
+        assertTrue("the parts' view shown", shell.has("part_play_0"))
+        assertFalse("the timeline took its place", shell.has("timeline_screen"))
+    }
 }

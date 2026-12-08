@@ -368,6 +368,8 @@ internal fun RecetteEcran(
         }
     } else {
         val n = p.indexOf(c) + 1
+        // C2-D6 (v23): the whole checklist's place, as over the studio.
+        Pastille.Vue(Pastille.recette(index, parties.map { it.size }, n))
         Text("Contrôle $n sur ${p.size} · ${c.id} · ${c.zone}", color = Neon.TextSecondary, modifier = Modifier.testTag("bentest_recette_compteur"))
         LinearProgressIndicator(progress = { Recette.faits(p, notes).toFloat() / p.size }, modifier = Modifier.fillMaxWidth(), color = Neon.Cyan)
         if (c.enAttente) Text(

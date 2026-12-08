@@ -84,10 +84,12 @@ class PastilleTest {
         Pastille.attacher(compose.activity)
         // A phone's status bar (32 dp at this density): the studio starts below it, the pill sits in it.
         val bar = (32 * compose.activity.resources.displayMetrics.density).toInt()
+        Robot.etatEssai(Robot.Etat(running = true, passage = Robot.SCENARIOS, step = "Scénario", numero = 35, total = 70))
+        compose.waitForIdle()
+        // Given once the pill listens (as Android gives them again to a view that asks).
         compose.runOnUiThread {
             ViewCompat.dispatchApplyWindowInsets(root, WindowInsetsCompat.Builder().setInsets(WindowInsetsCompat.Type.statusBars(), Insets.of(0, bar, 0, 0)).build())
         }
-        Robot.etatEssai(Robot.Etat(running = true, passage = Robot.SCENARIOS, step = "Scénario", numero = 35, total = 70))
         compose.waitForIdle()
         assertEquals("one pill", 1, (0 until root.childCount).count { root.getChildAt(it).tag == Pastille.VUE_TAG })
         val driver = InAppDriver(here)
@@ -98,6 +100,7 @@ class PastilleTest {
             val pills = compose.onAllNodesWithTag(Pastille.TAG, useUnmergedTree = true).fetchSemanticsNodes(atLeastOneRootRequired = false)
             assertEquals("the pill shows on $tab", 1, pills.size)
             val pill = pills.single().boundsInWindow
+            assertTrue("the pill $pill is seen, in the status bar's band (0..$bar)", pill.width > 0f && pill.height > 0f && pill.top >= 0f && pill.bottom <= bar + 1f)
             val hidden = targets().filter { (_, r) -> r.overlaps(pill) }
             assertTrue("the pill $pill hides ${hidden.map { it.first }}", hidden.isEmpty())
             assertTrue("the robot never reads the pill", driver.ecran().none { "Partie 2/3" in it })

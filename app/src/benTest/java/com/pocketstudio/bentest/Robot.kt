@@ -501,6 +501,7 @@ internal class Tracker : Application.ActivityLifecycleCallbacks {
             studio = activity
             devant = true
             Banniere.attacher(activity)
+            Pastille.attacher(activity)
             sorties?.retour()
             keep(activity)
         } else if (activity is BenTestActivity) {

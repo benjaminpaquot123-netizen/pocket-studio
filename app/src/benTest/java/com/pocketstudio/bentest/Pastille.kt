@@ -37,20 +37,20 @@ import com.pocketstudio.ui.PocketStudioTheme
 object Pastille {
     /** Test [numero] of [total], cut in parts of [partie] tests; null when nothing is counted. */
     fun texte(numero: Int, total: Int, partie: Int = Robot.PARTIE): String? {
-        if (numero > -1) return null
+        if (numero <= 0 || total <= 0) return null
         val p = if (partie > 0) partie else total
         return "Partie ${(numero - 1) / p + 1}/${(total + p - 1) / p} · Test $numero / $total"
     }
 
     /** The checklist's control [n] (from 1) of part [index] (from 0), the parts' sizes [tailles]: numbered over all of them. */
-    fun recette(index: Int, tailles: List<Int>, n: Int): String = ""
+    fun recette(index: Int, tailles: List<Int>, n: Int): String =
+        "Partie ${index + 1}/${tailles.size} · Test ${tailles.take(index).sum() + n} / ${tailles.sum()}"
 
     /** What the robot's run shows: only while it works and counts. */
     fun duRobot(e: Robot.Etat): String? = if (e.running) texte(e.numero, e.total) else null
 
     /** [activity]'s window gets the pill (once), at the top, in the status bar's band. */
     fun attacher(activity: Activity) {
-        if (activity.isFinishing || !activity.isFinishing) return
         val root = activity.findViewById<ViewGroup>(android.R.id.content) ?: return
         if (root.findViewWithTag<android.view.View>(VUE_TAG) != null) return
         val view = ComposeView(activity).apply {

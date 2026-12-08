@@ -2,7 +2,12 @@ package com.pocketstudio.app.session
 
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.assertContentDescriptionEquals
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import com.pocketstudio.model.DrumPattern
@@ -109,5 +114,20 @@ class F40SongTest {
         showList(p, songIndex = -1, step = -1)
         assertEquals("×\u00A01", text("part_repeats_0"))
         assertEquals("×\u00A02", text("part_repeats_1"))
+    }
+
+    /**
+     * SEA-17: « Quand je touche la flèche d'une carte, elle s'ouvre et sa flèche montre l'état ouvert. »
+     * The arrow of a part made of pieces was a picture: a touch on it did nothing.
+     */
+    @Test
+    fun theArrowOfAPartMadeOfPiecesOpensItAndSaysItIsOpen() {
+        val p = song(SongPart(0), SongPart(1), SongPart(1), SongPart(1), SongPart(2))
+        showList(p, songIndex = -1, step = -1)
+        compose.onAllNodesWithTag("part_open_2").assertCountEquals(0)
+        compose.onNodeWithTag("song_section_arrow_1").performScrollTo().assertContentDescriptionEquals(com.pocketstudio.model.i18n.tr("Voir les bouts")).performClick()
+        compose.waitForIdle()
+        compose.onAllNodesWithTag("part_open_2").assertCountEquals(1)
+        compose.onNodeWithTag("song_section_arrow_1").assertContentDescriptionEquals(com.pocketstudio.model.i18n.tr("Cacher les bouts"))
     }
 }

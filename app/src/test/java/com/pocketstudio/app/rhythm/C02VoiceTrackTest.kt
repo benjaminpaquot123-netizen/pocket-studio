@@ -8,7 +8,9 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import com.github.takahirom.roborazzi.captureRoboImage
 import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.app.ui.SimpleTrack
 import com.pocketstudio.app.ui.SimpleTracksActions
@@ -64,6 +66,8 @@ class C02VoiceTrackTest {
         val voice = SimpleTrack(key, 12, "Voix", Color.Red, 0.8f, mute = false, solo = false, deletable = true)
         compose.setContent { PocketStudioTheme { SimpleTracksCard(listOf(voice), SimpleTracksActions(changeSound = { changed += it })) } }
         compose.waitForIdle()
+        // Looked at by the lot (whole card): build/outputs/roborazzi/c02_voice_row.png.
+        compose.onRoot().captureRoboImage("build/outputs/roborazzi/c02_voice_row.png")
         val row = compose.onNodeWithTag("simple_track_$key").fetchSemanticsNode()
         val texts = mutableListOf<String>()
         fun walk(n: androidx.compose.ui.semantics.SemanticsNode) {

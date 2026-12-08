@@ -737,7 +737,13 @@ internal fun ExportCard(
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             listOf(ExportWhat.Song to tr("Le morceau entier"), ExportWhat.Loop to tr("La partie en boucle")).forEach { (what, label) ->
                 FilterChip(
-                    selected = export.what == what, onClick = { actions.setExportWhat(what) }, enabled = !export.running,
+                    // F09, CMA-65 (tour 3, seat A d #21): « Le morceau entier » used to swap a fade « Aucun » never touched
+                    // for its own default (« Court »), unsaid: the fade in sight is kept.
+                    selected = export.what == what, enabled = !export.running,
+                    onClick = {
+                        if (export.what == ExportWhat.Loop && what == ExportWhat.Song && export.fade == ExportFade.None) actions.setExportFade(ExportFade.None)
+                        actions.setExportWhat(what)
+                    },
                     label = { Text(label) }, colors = chipColors, modifier = Modifier.testTag("export_what_${what.name}"),
                 )
             }

@@ -49,6 +49,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.pocketstudio.model.NamedSound
+import com.pocketstudio.model.PlaitsPatch
 import com.pocketstudio.model.SoundCategories
 import com.pocketstudio.ui.FamilyChip
 import com.pocketstudio.ui.Neon
@@ -110,7 +111,7 @@ fun familyOfTrack(name: String): String? {
  */
 @Composable
 fun SoundBrowser(ui: SoundBrowserUi) {
-    val shelves = remember(ui.categories, ui.sounds) { presetShelves(ui) }
+    val shelves = remember(ui.categories, ui.sounds, com.pocketstudio.model.i18n.I18n.everyday) { presetShelves(ui) }
     val mine = remember(ui.favorites) { ui.favorites.mapIndexed { i, s -> presetOption(SoundRef.Preset(i, saved = true), s, ui) } }
     val current = ui.sounds.indexOfFirst { it.name == ui.current }.takeIf { it >= 0 }?.let { SoundRef.Preset(it) }
         ?: ui.favorites.indexOfFirst { it.name == ui.current }.takeIf { it >= 0 }?.let { SoundRef.Preset(it, saved = true) }
@@ -229,8 +230,34 @@ internal fun KeptNameField(text: String, onText: (String) -> Unit, tag: String) 
 private const val SAVED = MINE
 
 /** A ready-made sound as a browser option: its name, and its few words in small. */
-private fun presetOption(ref: SoundRef, s: NamedSound<*>, ui: SoundBrowserUi): SoundOption =
-    SoundOption(ref, ui.describe(s)?.takeIf { it.isNotBlank() && !com.pocketstudio.ui.repeatsName(tr(s.name), it) }?.let { "${s.name} · $it" } ?: s.name, SoundLooks.waveOf(s.sound))
+private fun presetOption(ref: SoundRef, s: NamedSound<*>, ui: SoundBrowserUi): SoundOption {
+    // DIALOG-81 (lot F10): the Mode simple says what a sound is like, never how it is made (« FM 6 op. · banque 2 »).
+    val simple = com.pocketstudio.model.i18n.I18n.everyday
+    val name = if (simple) plainName(s) else s.name
+    val words = (if (simple) plainWords(s) else null) ?: ui.describe(s)
+    return SoundOption(ref, words?.takeIf { it.isNotBlank() && !com.pocketstudio.ui.repeatsName(tr(s.name), it) }?.let { "$name · $it" } ?: name, SoundLooks.waveOf(s.sound))
+}
+
+/** The Mode simple's words under a Plaits sound: its everyday hint, the FM engines' as « Sons numériques des années 80 ». */
+internal fun plainWords(s: NamedSound<*>): String? = when (val p = s.sound) {
+    is PlaitsPatch -> SoundLooks.PLAITS_HINTS.getOrNull(if (p.model in FM_MODELS) DIGITAL_80S_HINT else p.model)
+    is com.pocketstudio.model.SynthPatch -> SoundLooks.describePlain(p)
+    else -> null
+}
+
+/** Plaits' FM engines (2 to 4: six operators, 10: two), named after the DX7 in their hints. */
+private val FM_MODELS = setOf(2, 3, 4, 10)
+private const val DIGITAL_80S_HINT = 13
+private val FM_WORD = Regex("(?i)(^|[\\s\\-])FM(?=$|[\\s\\-])-?")
+
+/** A sound's name as the Mode simple shows it, in the language: « Piano FM » is « Piano » (its words say the rest). */
+internal fun plainName(s: NamedSound<*>): String {
+    val name = s.name
+    val shown = tr(s.name)
+    if (!FM_WORD.containsMatchIn(shown)) return name
+    val plain = shown.replace(FM_WORD, " ").replace(Regex("\\s+"), " ").trim()
+    return if (plain.isEmpty()) name else plain.replaceFirstChar { it.uppercase() }
+}
 
 /** One folder per family, in the browser's order, its sounds in the library's order. */
 internal fun presetShelves(ui: SoundBrowserUi): List<SoundShelf> = ui.categories.mapNotNull { c ->

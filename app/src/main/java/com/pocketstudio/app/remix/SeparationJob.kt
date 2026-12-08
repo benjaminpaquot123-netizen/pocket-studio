@@ -26,6 +26,14 @@ sealed interface SeparationState {
         val message: String get() = tr("La séparation de « %s » a été interrompue : Android a fermé l'appli (souvent par manque de mémoire).", name)
     }
 
+    /**
+     * « Annuler » touched (lot F21, DIALOG-53): said at once, while the service still winds down to its next
+     * checkpoint. [download]: the model's download was stopped, not a song's separation.
+     */
+    data class Cancelled(val download: Boolean) : SeparationState {
+        val message: String get() = if (download) tr("Téléchargement annulé.") else tr("Séparation annulée.")
+    }
+
     val busy get() = this is DownloadingModel || this is Decoding || this is Separating || this is Analysing
 }
 
@@ -34,8 +42,32 @@ object SeparationJob {
     private val _state = MutableStateFlow<SeparationState>(SeparationState.Idle)
     val state: StateFlow<SeparationState> = _state.asStateFlow()
 
-    internal fun set(state: SeparationState) {
+    /** True from « Annuler » until the stopped job writes its end: its late progress is not shown again. */
+    @Volatile private var stopping = false
+
+    // The service writes on its own thread and « Annuler » on the main one: [set] and [cancelled] read then write
+    // [stopping] and the state, so they take the same lock (never the audio thread).
+    private val lock = Any()
+
+    internal fun set(state: SeparationState) = synchronized(lock) {
+        if (stopping) {
+            if (state.busy) return@synchronized
+            stopping = false
+            // The stopped job's own end (Idle) keeps « annulé » on screen; a real end (done, failed) replaces it.
+            if (state is SeparationState.Idle) return@synchronized
+        }
         _state.value = state
+    }
+
+    /**
+     * « Annuler » (lot F21, DIALOG-53): the screen says « annulé » at once, without waiting for the model's next
+     * checkpoint. Called after the service was asked to stop.
+     */
+    fun cancelled() = synchronized(lock) {
+        val now = _state.value
+        if (!now.busy) return@synchronized
+        stopping = true
+        _state.value = SeparationState.Cancelled(download = now is SeparationState.DownloadingModel)
     }
 
     /** Clears a finished or failed result once the screen has shown it. */

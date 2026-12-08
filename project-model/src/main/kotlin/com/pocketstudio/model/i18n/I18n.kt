@@ -183,6 +183,8 @@ object I18n {
         "c01",
         // Lot C02 (CMA-87): « Ouvrir la piste » on a microphone recording's row.
         "c02",
+        "f15",
+        "f21",
     )
 
     @Volatile

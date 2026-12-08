@@ -9,6 +9,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Repeat
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -93,7 +96,26 @@ fun PartHeader(ui: PartHeaderUi, modifier: Modifier = Modifier, parts: List<Stri
                     Text(tr("Partie à modifier"), style = MaterialTheme.typography.labelSmall, color = Neon.TextSecondary, modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp))
                     parts.forEachIndexed { i, t ->
                         androidx.compose.material3.DropdownMenuItem(
-                            text = { Text(t, fontWeight = if (i == current) FontWeight.Bold else FontWeight.Normal, color = if (i == current) Neon.Cyan else Neon.TextPrimary) },
+                            // F38-B, SEA-31: each part's letter in its timeline colour, its name beside it, read at a glance.
+                            text = {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    androidx.compose.foundation.layout.Box(
+                                        Modifier.size(26.dp).background(com.pocketstudio.app.session.sceneColor(i), CircleShape)
+                                            .then(if (i == current) Modifier.border(2.dp, Neon.Cyan, CircleShape) else Modifier),
+                                        contentAlignment = Alignment.Center,
+                                    ) {
+                                        Text(
+                                            com.pocketstudio.model.Scene.NAMES.getOrElse(i) { "?" }, style = MaterialTheme.typography.labelLarge,
+                                            fontWeight = FontWeight.Bold, color = androidx.compose.ui.graphics.Color.Black, modifier = Modifier.testTag("part_pick_mark_$i"),
+                                        )
+                                    }
+                                    val name = t.substringAfter(" · ", "")
+                                    if (name.isNotEmpty()) Text(
+                                        name, fontWeight = if (i == current) FontWeight.Bold else FontWeight.Normal, color = if (i == current) Neon.Cyan else Neon.TextPrimary,
+                                        maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 10.dp).testTag("part_pick_name_$i"),
+                                    )
+                                }
+                            },
                             onClick = { open = false; if (i != current) pick(i) },
                             modifier = Modifier.testTag("part_pick_$i"),
                         )

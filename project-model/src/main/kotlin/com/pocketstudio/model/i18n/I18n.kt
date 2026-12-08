@@ -183,6 +183,14 @@ object I18n {
         "f21",
         "f20b",
         "f30", "f31", "f31b",
+        // Lot F38: a part's copy said, and linked.
+        "f38",
+        // Lot F38-B: the song's plan, « Qui joue où », a part played at several places renamed.
+        "f38b",
+        // Lot F41-B: a mixed piece of a part said in words.
+        "f41b",
+        // Lot F40: a part's sheet says how many places of the song play it.
+        "f40",
     )
 
     @Volatile

@@ -281,15 +281,7 @@ fun SynthScreen(
         // A tablet held upright (an 8.7" one is 600 dp wide): taller keys, and in Notes mode a
         // keyboard under the piano roll to hear and record notes while they are seen.
         val tabletUpright = !landscape && (tablet || maxWidth >= TABLET_WIDTH)
-        val rollHeight = when {
-            // Audit final (09): lying down, the grid takes the height (the tools above scroll away).
-            landscape -> (maxHeight - 64.dp).coerceAtLeast(160.dp)
-            // Room left for the keyboard under it (once the tools above are scrolled away)…
-            // Audit ultra round 2, n° 27 (seat B c, a foldable opened: 300 dp of grid, about 450 px of 1243): … when both
-            // fit; else the grid takes the screen as lying down (the keyboard under it, a scroll away).
-            tabletUpright -> if (maxHeight - 480.dp >= 300.dp) (maxHeight - 480.dp).coerceAtMost(640.dp) else (maxHeight - 64.dp).coerceAtLeast(300.dp)
-            else -> 380.dp
-        }
+        val rollHeight = notesRollHeight(maxHeight, landscape, tabletUpright)
         // A wide tablet held upright: a wider keyboard (three octaves, like lying down).
         val wide = maxWidth >= com.pocketstudio.ui.TWO_PANES_FROM
         val uprightOctaves = if (wide) 3 else 2
@@ -664,6 +656,18 @@ internal fun keyboardHelp(harmony: Harmony, chordPads: Boolean): com.pocketstudi
         com.pocketstudio.ui.Help(tr("Clavier"), tr("Le clavier : joue, il reste dans la gamme du morceau : aucune fausse note possible."))
     else -> com.pocketstudio.ui.Help(tr("Clavier"), tr("Le clavier : joue pour essayer des notes par-dessus le rythme."))
 }
+
+/** The note grid's height in Notes mode, for the room the screen gives ([maxHeight]). */
+internal fun notesRollHeight(maxHeight: androidx.compose.ui.unit.Dp, landscape: Boolean, tabletUpright: Boolean): androidx.compose.ui.unit.Dp =
+    when {
+        // Audit final (09): lying down, the grid takes the height (the tools above scroll away).
+        landscape -> (maxHeight - 64.dp).coerceAtLeast(160.dp)
+        // Room left for the keyboard under it (once the tools above are scrolled away)…
+        // Audit ultra round 2, n° 27 (seat B c, a foldable opened: 300 dp of grid, about 450 px of 1243): … when both
+        // fit; else the grid takes the screen as lying down (the keyboard under it, a scroll away).
+        tabletUpright -> if (maxHeight - 480.dp >= 300.dp) (maxHeight - 480.dp).coerceAtMost(640.dp) else (maxHeight - 64.dp).coerceAtLeast(300.dp)
+        else -> 380.dp
+    }
 
 /** From this width a screen held upright is a tablet's (an 8.7" one is 600 dp wide). */
 internal val TABLET_WIDTH = 600.dp

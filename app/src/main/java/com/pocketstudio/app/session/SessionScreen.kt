@@ -1285,10 +1285,21 @@ internal fun RenameSceneDialog(index: Int, current: String, onDone: (String) -> 
 }
 
 /** A part's stored name as the naming field shows it: a section in the app's language (« Ritornello »), any other name as typed. */
-internal fun shownSection(stored: String): String = if (stored in Scene.SECTIONS) Scene.sectionName(stored) else stored
+internal fun shownSection(stored: String): String = Scene.shownLabel(stored)
 
 /** What the naming field holds, as the part keeps it: a section said in the app's language back to its section (« Refrain »). */
-internal fun sectionKeyOf(shown: String): String = Scene.SECTIONS.firstOrNull { Scene.sectionName(it) == shown } ?: shown
+internal fun sectionKeyOf(shown: String): String {
+    fun exact(name: String): String? = (Scene.SECTIONS + Scene.DRUM_LABELS).firstOrNull { Scene.sectionName(it) == name }
+    exact(shown)?.let { return it }
+    // F38, DIALOG-40: « Ritornello + » and « Ritornello 2 » are saved as « Refrain + » and « Refrain 2 ».
+    if (shown.endsWith(Scene.ENERGY_SUFFIX)) {
+        val base = sectionKeyOf(shown.removeSuffix(Scene.ENERGY_SUFFIX))
+        if (base != shown.removeSuffix(Scene.ENERGY_SUFFIX) || base in Scene.SECTIONS) return base + Scene.ENERGY_SUFFIX
+    }
+    val numbered = Regex("""^(.+) (\d+|[A-Z])$""").matchEntire(shown) ?: return shown
+    val (section, n) = numbered.destructured
+    return Scene.SECTIONS.firstOrNull { Scene.sectionName(it) == section }?.let { "$it $n" } ?: shown
+}
 
 /**
  * The naming dialog's question, its sections in one touch and its field (apart from the dialog: under Robolectric a

@@ -85,6 +85,7 @@ class C02VoiceTrackTest {
             fun w(n: androidx.compose.ui.semantics.SemanticsNode) { n.config.getOrNull(SemanticsProperties.Text)?.forEach { sheet += it.text }; n.children.forEach(::w) }
             w(r)
         }
+        assertTrue("the microphone track's sheet opened and offers to open the track: $sheet", sheet.count { it.trim() == "Ouvrir la piste" } >= 2)
         assertTrue("no « Changer le son » in the microphone track's sheet: $sheet", sheet.none { it.contains("Changer le son") })
     }
 }

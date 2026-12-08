@@ -26,6 +26,10 @@ import androidx.compose.material.icons.filled.ContentCut
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.runtime.remember
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.drawText
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Delete
@@ -924,10 +928,13 @@ private fun StemCard(
                     border = androidx.compose.foundation.BorderStroke(1.dp, if (on) Neon.Acid else Neon.Outline),
                     shape = RoundedCornerShape(10.dp),
                     contentPadding = androidx.compose.foundation.layout.PaddingValues(2.dp),
-                    modifier = Modifier.weight(1f).height(56.dp).testTag("stem_${set.id}_$stem"),
+                    // Lot F52, DIALOG-54: TalkBack says whether the part plays (« Active ») or is muted (« Coupée »).
+                    modifier = Modifier.weight(1f).height(56.dp).testTag("stem_${set.id}_$stem").semantics {
+                        role = Role.Switch
+                        stateDescription = if (on) tr("Active") else tr("Coupée")
+                    },
                 ) {
-                    Text(StemStore.label(stem), fontSize
- = 13.sp, maxLines = 1, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                    Text(StemStore.label(stem), fontSize = 13.sp, maxLines = 1, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
                 }
             }
         }

@@ -183,6 +183,8 @@ object I18n {
         "f21",
         "f20b",
         "f30", "f31", "f31b",
+        // Lot F52: the Remix parts' state for TalkBack, the model's download that names the song.
+        "f52",
     )
 
     @Volatile

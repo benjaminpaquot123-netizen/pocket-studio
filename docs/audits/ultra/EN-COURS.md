@@ -116,10 +116,13 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-07 · paquet 9 : CI 1056 verte ; juge 166 (avant 166) ; captures 22 périmées
-  - tête : b7d3fdca · paquet suivant : fermé tant que ce n'est pas vert
+- 2026-12-07 · paquet 9 : CI 1058 rouge (Unit tests (shard 2/6), Build, unit tests, screenshots) ; juge 166 (avant 166) ; captures 21 périmées
+  - tête : cd89659b · paquet suivant : fermé tant que ce n'est pas vert
+  - CI 1058 : Unit tests (shard 2/6) : rouge
+  - CI 1058 : Build, unit tests, screenshots : rouge
+  - CI 1058 : Publish APK : sauté
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
-  - captures 22 périmées (travail « Build, unit tests, screenshots »)
+  - captures 21 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
 - 17 h 3z : L27 SESSION FINI 55285fcc (6,57 $, archivée) ; tenté CAPTURES-3/4, MODELE-3/4, SESSION-SYNTH-3 partiel ; bloqués MODELE-1/2 et Couplet PartIntents (→ L30), SORTIE-6, AUDIT-1-4, RET-206c, SYNTH-3 AppRoot:3009 (→ L17). Ajouté au paquet lv (8ed3c4e83 = ccr + L21 + L05 + L27, CI en attente d'une place). Ouvert L30 MODELE session_014RxrDNwzephCfK2N8GLnaA (eq/l30-modele, depuis eq/l27-session).
 - 17 h 4x : paquet er CI 946 ROUGE : ScenariosVraisEcransTabletteTest#theSongIsLeftWhilePlayingForAnotherProjectThenComesBackIntact (autre projet absent de « Mes projets ») + 53 captures du guide changées → extrait envoyé à L17 (bâti sur er). Une place de CI libérée → paquet lv lancé.
@@ -290,3 +293,25 @@
 - 2026-12-07 · F12 fini (96d3cde8e, coût à relever) : CMA-102, LP-16, LP-22, CMA-103 tentés. Attend un paquet.
 - 2026-12-07 10:53 UTC · Ouvert F11 (session_014RxrDNnLDkMhXQNf9cPdXK, eq/l33-f11, base ccr) : assistant, 4 défauts (DIALOG-123, DIALOG-125, DIALOG-114, DIALOG-120 ; restent DIALOG-113, DIALOG-118).
 - Paquets suivants (après l33c vert) : l33d = eq/l33-f09 + eq/l33-f10 + eq/l33-f12 ; l33e = eq/l33-f08 + eq/l33-p01c (contient P01, F17) ; puis F06 (sur p01c), F07, F11.
+- 2026-12-07 · F06 fini (491d8aa6e, 8,84 $) : SONS-49, CMA-47, DIALOG-65 tuto tentés ; TUTOA-16 déjà bon ; tuto-sweep 37 cours : 0 chapitre bloqué, 0 grave neuf (3 graves velocite-non-verifiee déjà connus). Contient p01c ; ira avec l33e.
+- 2026-12-07 11:04 UTC · Ouvert F16 (session_014RxrDP2RoJ5tjZ55ksSehH, eq/l33-f16, base ccr) : Acid et MIDI, 4 défauts (SONS-21, LP-62, CMA-27, LP-63 ; restent SONS-01, LP-64).
+- Correction du plan : l33e = eq/l33-f08 + eq/l33-f06 (contient p01c, F17, P01).
+- 2026-12-07 · Paquet l33c ROUGE (CI 1058, run 47800903451) : F02ShowMeFingerPlaceTest#theFingerNeverGoesOnTheFormerStepsPlace « the key's step … not in time » (shard 2, seul rouge). Lot de réparation F02-C (base eq/paquet-l33c) : prochaine place libre, avant tout autre lot.
+- 2026-12-07 11:10 UTC · Paquet l33d lancé (16bae6514) : eq/l33-f09 + eq/l33-f10 + eq/l33-f12, sur ccr.
+- 2026-12-07 11:11 UTC · Limite hebdo de quota atteinte : F07, F11, F16 coupées en plein travail (F07 avait son commit vert local, non poussé ; coût F07 4,85 $ à ce stade).
+- 2026-12-08 01:45 UTC · Quota revenu ; F07, F11, F16 relancées par message (reprise sur place).
+- Paquet l33d ROUGE (CI 1059, run 47806605017) : ScreenScanTest census liveCellMenu (CONTRAST 11 > 8) et LiveRemixCellScreenshotTest.remixMenu (11 > 7), cassé par F12 (menu de la cellule Live) ; 44 captures périmées. Lot F12-C (base eq/paquet-l33d) en file, après F02-C.
+- File de réparation, avant tout lot neuf : F02-C (l33c), puis F12-C (l33d).
+- 2026-12-08 · F11 fini (5769dea92, 6,97 $) : DIALOG-123, DIALOG-114, DIALOG-120 tentés ; DIALOG-125 bloqué (SoundLibraryViewModel.kt:1359 songFrom, 1200 defaultRow, 1298 withStyle → lot à rejouer d'abord). Attend un paquet.
+- 2026-12-08 01:48 UTC · Ouvert F02-C (session_014RxrDJe8FUUZAbC2bSPXkg, eq/l33-f02c, base eq/paquet-l33c). Équipes : F07, F16, F02-C. Suivant : F12-C.
+- 2026-12-08 · F07 fini (737b29c3d, 7,01 $) : DIALOG-47, LP-61 projets, SEA-28, SEA-75 tentés. Attend un paquet.
+- 2026-12-08 01:52 UTC · Ouvert F12-C (session_014RxrDKzMhUce4KU2ZMYxaj, eq/l33-f12c, base eq/paquet-l33d) : contraste menus Live + 44 captures. Équipes : F16, F02-C, F12-C.
+- Finis en attente de paquet : eq/l33-f08, eq/l33-f06 (l33e), eq/l33-f07, eq/l33-f11 (l33f). Lot neuf suivant : F15.
+- 2026-12-08 · F16 fini (4151fcbcf, 4,72 $) : LP-62 tenté (carte « Fichier MIDI », bouton « Importer des notes ») ; bloqués : SONS-21 (RhythmViewModel.kt:9884, WizardAcid.kt:107 → « coeur »), CMA-27 (contredit F040, voir DECISIONS), LP-63 (AutoKnobsVm.kt:258 vs AppRoot.kt:1548/4057 → « coeur »). Attend un paquet.
+- 2026-12-08 01:57 UTC · Ouvert F15 (session_014RxrDP84P91416mTejVKaC, eq/l33-f15, base eq/l33-f06) : pads live, LP-46, LP-39, LP-36, LP-03 (restent LP-35, LP-41). Équipes : F02-C, F12-C, F15.
+- 2026-12-08 02:08 UTC · F02-C fini 6763e80a2 (test qui touchait « Suivant » avant la fin de la grâce de démo ; coût 2,67 $) ; eq/paquet-l33c = 6763e80a2, CI relancée. F18 SYNTH 2 ouvert (session_014RxrDK9XLDqukgTNmVaC9d, eq/l33-f18, base eq/l33-f06 ; SONS-48, DIALOG-101, SONS-56, SONS-77). Ouvertes : F12-C, F15, F18.
+- 2026-12-08 02:15 UTC · F12-C fini a8f779645 (contraste menus de case vert ; coût 6,71 $) ; restent rouges dans l33d : 2 régressions F12 (nav/land_live, sizes/compact_live) et 21 captures guide/tuto/tour9 dites « plus anciennes » alors que l33b (CI 1056 verte) contenait L31-GUIDE-1 → à prouver. F12-D ouvert (session_014RxrDK1baydoMjNGwMYgut, eq/l33-f12d, base a8f779645). Ouvertes : F12-D, F15, F18. l33d se reconstruit depuis F12-D.
+- 2026-12-08 02:27 UTC · F15 fini d1785209 (coût 9,54 $). Paquet l33e = f15 (avec f06) + f08 + intégration, tête 76ad95686, CI lancée. F19 PISTES 1 ouvert (session_014RxrDKHLPA15VT7GY7LMmb, eq/l33-f19, base e3e334750 ; DIALOG-131, CMA-85, CMA-86, CMA-87). Ouvertes : F12-D, F18, F19. CI en cours : l33c (6763e80a2), l33e (76ad95686).
+- 2026-12-08 02:29 UTC · F18 fini 2948aec8 (coût 6,24 $) : SONS-48 tenté en partie (RecordBar.kt) ; DIALOG-101, SONS-56, SONS-77 et le reste de SONS-48 bloqués hors liste (NewTracks.kt:104, RhythmViewModel.kt:9426/1963/2652, AppRoot.kt:2648/3129). C01 cœur ouvert pour eux (session_014RxrDKj5vyJKyyvAhCfyTW, eq/l33-c01, base 2948aec8). Ouvertes : F12-D, F19, C01. Prochain paquet : f18 → avec C01.
+- 2026-12-08 02:40 UTC · Paquet l33c CI 1060 VERTE (juge 166/166 ; 21 captures périmées signalées, non bloquantes : les mêmes guide/tuto que F12-C, donc déjà sur la base) → entré par le portail (de7ff996a).
+- 2026-12-08 02:42 UTC · F19 fini 0cdd7438 partiel (coût 4,22 $) : CMA-85 (boutons) tenté ; CMA-85 (lancement seul, AppRoot.kt:3795 + Zone4Round3Test décision 25), CMA-86 (AppRoot.kt:1616/1910), CMA-87 (RhythmViewModel.kt:1929, AppRoot.kt:1611), DIALOG-131 (RhythmViewModel.kt:1125, SimpleMelody.kt:23) hors liste → lot C02 cœur après C01 (même fichiers). F20 DECOUPE 1 ouvert (session_014RxrDMjjfmtiRwkVHJwZxV, eq/l33-f20, base 29f4073bb ; CMA-04, CMA-13, CMA-03, CMA-05). Ouvertes : F12-D, C01, F20.

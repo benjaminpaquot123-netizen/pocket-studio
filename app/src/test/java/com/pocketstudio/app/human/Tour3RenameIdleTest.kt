@@ -80,6 +80,15 @@ abstract class Tour3RenameIdleBase(private val theme: String) {
 
     private fun shown(tag: String) = compose.onAllNodesWithTag(tag).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()
 
+    /** Waits for [ok]; on a timeout, fails naming every tag on screen (a red says where it stood). */
+    private fun waitOrSay(ms: Long, ok: () -> Boolean) {
+        runCatching { compose.waitUntil(ms) { ok() } }.onFailure {
+            val tags = compose.onAllNodes(androidx.compose.ui.test.SemanticsMatcher("tagged") { n -> SemanticsProperties.TestTag in n.config })
+                .fetchSemanticsNodes(atLeastOneRootRequired = false).map { n -> n.config[SemanticsProperties.TestTag] }
+            throw AssertionError("Tour3RenameIdleTest: waited $ms ms; tags shown: $tags", it)
+        }
+    }
+
     @Test
     fun aProjectRenamedInSimpleModeKeepsItsNewName() = renameAProject(simple = true, theme = theme)
 
@@ -108,8 +117,12 @@ abstract class Tour3RenameIdleBase(private val theme: String) {
             // Tour 9 (lot flash): « Plus tard » sits below the fold, as a finger does the welcome is scrolled to it first
             // (touched unscrolled, the touch was lost and the test went on touching « Mes projets » through the welcome,
             // which a window of its own let it do; drawn over the studio now, the studio under it is out of reach).
+            // Lot CŒUR-R, RENAME-IDLE (CI 1069: the welcome came after the one look and stayed over the studio for 20 s):
+            // wait for the welcome OR the studio, touch « Plus tard » if it is there, then wait for the studio; a wait
+            // that fails says the tags shown.
+            waitOrSay(20_000) { shown("welcome_later") || shown("top_projects") }
             if (shown("welcome_later")) compose.onNodeWithTag("welcome_later").performScrollTo().performClick()
-            compose.waitUntil(20_000) { shown("top_projects") }
+            waitOrSay(20_000) { shown("top_projects") }
             compose.onNodeWithTag("top_projects").performClick()
             val opened = runCatching { compose.waitUntil(7_000) { compose.onAllNodes(projectMenu).fetchSemanticsNodes().isNotEmpty() } }.isSuccess
             if (opened) break

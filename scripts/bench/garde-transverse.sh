@@ -4,7 +4,7 @@
 # old acceptance journeys). Every lot touching an interface file or a text runs it whole before its « fini »; a repair
 # lot runs it whole too, never only the reds it fixes.
 #   scripts/bench/garde-transverse.sh            # runs the list through gradle-file.sh, prints the red classes only
-# Exit 0 = green, 1 = at least one red class (or Gradle failed without a result), Gradle's own code otherwise.
+# Exit 0 = green, 1 = at least one red or missing class (a Gradle failure without a red class also gives 1).
 # The list grows by one class each time a package goes red on a transverse test that was not in it.
 set -uo pipefail
 cd "$(dirname "$0")/../.."

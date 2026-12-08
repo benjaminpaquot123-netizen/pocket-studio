@@ -15,4 +15,4 @@ Branche `eq/l33-coeurr`, base C07 `5661273e`. Rouge prouvé sur la base par test
 - PlayingRecomposeTest#mixComposesLittleWhilePlaying : 1637 recompositions, surtout `MasterLoudness.kt:256/258/230/252` (fichier interdit ; commits SEA-67, SEA-67-bis, SEA-53).
 
 ## Fin
-shards selftest et policy OK ; `selftest.sh --cas` vert ; relecture neuve faite.
+shards selftest et policy OK ; `selftest.sh --cas` vert ; relecture neuve faite : un grave hors liste, `app/src/test/java/com/pocketstudio/app/rhythm/C04UndoSaysWhatTest.kt:42` attend encore `tr("le nom du projet")` (à passer en « le nom du morceau ») ; commentaire de sortie de la garde corrigé.

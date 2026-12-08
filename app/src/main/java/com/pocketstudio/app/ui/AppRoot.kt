@@ -3678,7 +3678,16 @@ WithPartHeader(rhythmVm, simple, shown = !rollFirst) { partModifier ->
                             } else {
                                 // Phase 36: the one view of the arrangement, its two halves a switch apart.
                                 val hasSong = project.song.isNotEmpty()
-                                val showParts = partsView || !hasSong
+                                // SEA-02: the first part added keeps the parts on screen (shown since the song was empty),
+                                // rather than the timeline taking their place under the finger.
+                                var hadSong by remember { mutableStateOf(hasSong) }
+                                if (hasSong != hadSong) {
+                                    SideEffect {
+                                        if (hasSong && !hadSong) { partsView = true; navPrefs.partsView = true }
+                                        hadSong = hasSong
+                                    }
+                                }
+                                val showParts = partsView || !hasSong || !hadSong
                                 val switch: @Composable () -> Unit = {
                                     StructureSwitch(showParts, timelineEnabled = hasSong) { partsView = it; navPrefs.partsView = it }
                                 }

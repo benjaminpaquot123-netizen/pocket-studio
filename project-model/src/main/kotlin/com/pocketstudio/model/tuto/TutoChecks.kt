@@ -863,6 +863,9 @@ object TutoChecks {
     fun softChecked(step: TutoStep, target: TutoTarget): Boolean =
         SOFT_HITS_CHECKED && wantsSoft(step) && LATER_SOFT !in leftToLater(step, target, step.shownAt)
 
+    /** Only the words asking for softer hits: « plus forts », « accent » never soften a whole line ([laneLine]). */
+    private val SOFTER_WORDS = Regex("""\bdoux\b|\bdouces?\b|fantômes?""", RegexOption.IGNORE_CASE)
+
     /**
      * Lot T01, VELO-3 (afro_house Pro, « le kick sur les 4 temps, doux et sans clic »): the line a "lane:" step lays and
      * checks. A step whose soft cells are checked ([softChecked]) on a line with no soft cell of its own asks the whole
@@ -871,7 +874,8 @@ object TutoChecks {
      */
     internal fun laneLine(step: TutoStep, role: String, target: TutoTarget): StarterWizard.Line? {
         val line = target.line(role, partOf(step)) ?: return null
-        if (StarterWizard.hits(line.pattern).values.any { it.velocity < SOFT_LINE } || !softChecked(step, target)) return line
+        if (StarterWizard.hits(line.pattern).values.any { it.velocity < SOFT_LINE } || !softChecked(step, target) ||
+            wordsOf(step).none { SOFTER_WORDS.containsMatchIn(it) }) return line
         return line.copy(pattern = line.pattern.replace('X', 'x').replace('T', 't'))
     }
 

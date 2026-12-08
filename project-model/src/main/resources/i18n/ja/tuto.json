@@ -204,5 +204,7 @@
   "Riff : une petite phrase qui revient en boucle.": "リフ：何度も戻ってくる短いフレーズ。",
   "LFO : ce qui fait bouger le son en boucle, tout seul (un vibrato, un « wouah »).": "LFO：音をひとりでにループで揺らすもの（ビブラートや「ワウ」）。",
   "Efface %d coup ici (croix rouge)": "ここの%d打を消そう（赤い×）",
-  "Efface %d coups ici (croix rouges)": "ここの%d打を消そう（赤い×）"
+  "Efface %d coups ici (croix rouges)": "ここの%d打を消そう（赤い×）",
+  "Tutos en cours : %s.": "進行中のチュートリアル：%s。",
+  "%1$s (%2$s) dans « %3$s »": "曲「%3$s」の%1$s（%2$s）"
 }

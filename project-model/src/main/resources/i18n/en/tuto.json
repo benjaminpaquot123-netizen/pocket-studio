@@ -204,5 +204,7 @@
   "Riff : une petite phrase qui revient en boucle.": "Riff: a little phrase that keeps coming back.",
   "LFO : ce qui fait bouger le son en boucle, tout seul (un vibrato, un « wouah »).": "LFO: what makes the sound move in a loop by itself (a vibrato, a “wah”).",
   "Efface %d coup ici (croix rouge)": "Erase %d hit here (red cross)",
-  "Efface %d coups ici (croix rouges)": "Erase %d hits here (red crosses)"
+  "Efface %d coups ici (croix rouges)": "Erase %d hits here (red crosses)",
+  "Tutos en cours : %s.": "Tutorials under way: %s.",
+  "%1$s (%2$s) dans « %3$s »": "%1$s (%2$s) in “%3$s”"
 }

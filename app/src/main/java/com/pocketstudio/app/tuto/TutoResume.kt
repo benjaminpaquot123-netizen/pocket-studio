@@ -46,14 +46,27 @@ object TutoResume {
         return all.take(1).map { it.copy(more = rest) } + rest
     }
 
-    /** [u] and the courses it carries ([UnderWay.more]), one line each: what the toast at a tuto start says. */
-    fun line(u: UnderWay): String = (listOf(u) + u.more).joinToString("\n") { one(it) }
+    /**
+     * [u] and the courses it carries ([UnderWay.more]) in one short sentence: what the toast at a tuto start says
+     * (a toast shows two lines at most, so several courses go one after the other, not one line each).
+     */
+    fun line(u: UnderWay): String = if (u.more.isEmpty()) one(u) else tr(
+        "Tutos en cours : %s.",
+        (listOf(u) + u.more).joinToString(", ") {
+            tr("%1\$s (%2\$s) dans « %3\$s »", styleOf(it), levelOf(it), it.projectName)
+        },
+    )
+
+    private fun styleOf(u: UnderWay): String =
+        com.pocketstudio.model.StarterWizard.style(u.progress.style)?.name?.let { tr(it) } ?: u.progress.style
+
+    private fun levelOf(u: UnderWay): String = if (u.progress.level == TutoLevel.Facile) tr("Facile") else tr("Pro")
 
     /** [u] alone in one line: its style, its level, its song. */
     fun one(u: UnderWay): String = tr(
         "Tuto %1\$s (%2\$s) en cours dans le morceau « %3\$s ».",
-        com.pocketstudio.model.StarterWizard.style(u.progress.style)?.name?.let { tr(it) } ?: u.progress.style,
-        if (u.progress.level == TutoLevel.Facile) tr("Facile") else tr("Pro"),
+        styleOf(u),
+        levelOf(u),
         u.projectName,
     )
 }

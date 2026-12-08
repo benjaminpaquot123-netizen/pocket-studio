@@ -204,5 +204,7 @@
   "Riff : une petite phrase qui revient en boucle.": "ريف: جملة قصيرة تعود باستمرار.",
   "LFO : ce qui fait bouger le son en boucle, tout seul (un vibrato, un « wouah »).": "LFO: ما يجعل الصوت يتحرك في حلقة من تلقاء نفسه (اهتزاز، «واو»).",
   "Efface %d coup ici (croix rouge)": "امسح %d ضربة هنا (علامة × حمراء)",
-  "Efface %d coups ici (croix rouges)": "امسح الضربات هنا (علامات × حمراء): %d"
+  "Efface %d coups ici (croix rouges)": "امسح الضربات هنا (علامات × حمراء): %d",
+  "Tutos en cours : %s.": "دروس قيد التقدم: %s.",
+  "%1$s (%2$s) dans « %3$s »": "%1$s (%2$s) في «%3$s»"
 }

@@ -204,5 +204,7 @@
   "Riff : une petite phrase qui revient en boucle.": "리프: 계속 되돌아오는 짧은 프레이즈예요.",
   "LFO : ce qui fait bouger le son en boucle, tout seul (un vibrato, un « wouah »).": "LFO: 소리를 스스로 반복해서 움직이게 하는 것(비브라토, “와우”)이에요.",
   "Efface %d coup ici (croix rouge)": "여기서 히트 %d개를 지우세요(빨간 X)",
-  "Efface %d coups ici (croix rouges)": "여기서 히트 %d개를 지우세요(빨간 X)"
+  "Efface %d coups ici (croix rouges)": "여기서 히트 %d개를 지우세요(빨간 X)",
+  "Tutos en cours : %s.": "진행 중인 튜토리얼: %s.",
+  "%1$s (%2$s) dans « %3$s »": "곡 “%3$s”의 %1$s(%2$s)"
 }

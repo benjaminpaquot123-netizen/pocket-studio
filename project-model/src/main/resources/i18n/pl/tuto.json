@@ -204,5 +204,7 @@
   "Riff : une petite phrase qui revient en boucle.": "Riff: krótka fraza, która ciągle wraca.",
   "LFO : ce qui fait bouger le son en boucle, tout seul (un vibrato, un « wouah »).": "LFO: coś, co samo porusza dźwiękiem w pętli (wibrato, „łaa”).",
   "Efface %d coup ici (croix rouge)": "Usuń tutaj %d uderzenie (czerwony krzyżyk)",
-  "Efface %d coups ici (croix rouges)": "Usuń tutaj uderzenia: %d (czerwone krzyżyki)"
+  "Efface %d coups ici (croix rouges)": "Usuń tutaj uderzenia: %d (czerwone krzyżyki)",
+  "Tutos en cours : %s.": "Trwające samouczki: %s.",
+  "%1$s (%2$s) dans « %3$s »": "%1$s (%2$s) w „%3$s”"
 }

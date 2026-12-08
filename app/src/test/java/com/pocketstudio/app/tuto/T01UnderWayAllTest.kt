@@ -39,6 +39,8 @@ class T01UnderWayAllTest {
         assertTrue(toast, "techno 132 bpm" in toast && "House" in toast)
         assertTrue(toast, "mon disco" in toast && "Disco" in toast)
         assertTrue(toast, "sans tuto" !in toast)
+        // A toast shows two lines at most: several courses go in one sentence, never one line each.
+        assertTrue(toast, '\n' !in toast && toast.length < 120)
     }
 
     @Test

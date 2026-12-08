@@ -13,7 +13,7 @@ import org.junit.Test
 class T01SwingPileTest {
     private val exact = mapOf(
         Lang.EN to "exactly", Lang.NL to "precies", Lang.ES to "justo", Lang.PT_BR to "exato", Lang.DE to "genau",
-        Lang.IT to "esatt", Lang.PL to "dokładnie", Lang.TR to "tam", Lang.ID to "tepat", Lang.HI to "ठीक",
+        Lang.IT to "esatt", Lang.PL to "dokładnie", Lang.TR to "tam %", Lang.ID to "tepat", Lang.HI to "ठीक",
         Lang.AR to "بالضبط", Lang.JA to "ちょうど", Lang.KO to "정확히", Lang.ZH_CN to "正好",
     )
     private val about = mapOf(

@@ -327,9 +327,9 @@ fun RhythmScreen(
     // Lot F22 (SONS-19): a pad played holds the grid's page (it turned with the playhead under the finger).
     var padPlayed by remember { mutableIntStateOf(0) }
     val playPad: (Int) -> Unit = { lane -> actions.hitPad(lane); padPlayed++ }
-    val steps: @Composable (cellMax: androidx.compose.ui.unit.Dp) -> Unit = { cellMax ->
+    val steps: @Composable (cellMax: androidx.compose.ui.unit.Dp, lying: Boolean) -> Unit = { cellMax, lying ->
         Box(Modifier.bringIntoViewRequester(gridRequester)) {
-            StepGrid(project, transport.selectedPad, live, transport.playing, actions, simple, cellMax = cellMax, padPlayed = padPlayed)
+            StepGrid(project, transport.selectedPad, live, transport.playing, actions, simple, cellMax = cellMax, padPlayed = padPlayed, lying = lying)
         }
     }
     // On a tablet the pads stay on the left and the steps of the chosen pad on the right.
@@ -340,7 +340,9 @@ fun RhythmScreen(
     val tablet = androidx.compose.ui.platform.LocalContext.current.resources.configuration.smallestScreenWidthDp >= 600
     val landscape = androidx.compose.ui.platform.LocalConfiguration.current.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
     // Lying down: a tablet whatever its columns (one at 130 %), or a screen wide enough for two.
-    val lying = landscape && maxWidth > maxHeight && (tablet || maxWidth >= com.pocketstudio.ui.TWO_PANES_FROM)
+    // SONS-84 (tour 4, phone lying down): beside the rail the page is 720 dp wide, two panes already (TWO_PANES_LYING_FROM)
+    // but under TWO_PANES_FROM, so the pads kept their upright height and the third row went under the fold.
+    val lying = landscape && maxWidth > maxHeight && (tablet || com.pocketstudio.ui.twoPanes(maxWidth, maxHeight))
     // At least 48 dp on the glass: at 130 % that is 37 dp of the interface.
     val minPad = 48.dp / com.pocketstudio.ui.LocalUiScale.current
     val fitPad = if (lying) ((maxHeight - LYING_ROOM) / 4).coerceIn(minPad, 150.dp) else null
@@ -374,7 +376,7 @@ fun RhythmScreen(
             GrooveCard(project, transport, actions, simple)
         },
         second = {
-            steps(cellMax)
+            steps(cellMax, lying)
             PadSoundCard(project, transport.selectedPad, padSound, actions, simple, settings = { sheetOf(transport.selectedPad) })
         },
         // The phone keeps its order: the steps right under lower pads, the first row of cells on screen.
@@ -382,7 +384,7 @@ fun RhythmScreen(
             header(showGrid)
             PadGrid(project, transport.selectedPad, live, playPad, compact = true, onHold = hold, kitBar = phoneKitBar, fitHeight = fitPad ?: uprightPad)
             if (!recordBesideKit) record?.invoke()
-            steps(cellMax)
+            steps(cellMax, false)
             PadSoundCard(project, transport.selectedPad, padSound, actions, simple, settings = { sheetOf(transport.selectedPad) })
             GrooveCard(project, transport, actions, simple)
         },
@@ -717,6 +719,8 @@ private fun StepGrid(
     cellMax: androidx.compose.ui.unit.Dp = 110.dp,
     /** How many times a pad was played: each one holds the page shown (« Suivre » off). */
     padPlayed: Int = 0,
+    /** A phone lying down: the grid's pane is short (SONS-84). */
+    lying: Boolean = false,
     /** The interface reads right to left (Arabic): the grid, kept left to right, says where it starts (tour 9, F051). */
     rtl: Boolean = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl,
 ) = com.pocketstudio.ui.LeftToRight {
@@ -837,7 +841,10 @@ private fun StepGrid(
         // The sound on the pad now (« Kick de ma voix ») and the section being edited (the top bar
         // only has room for its letter on a narrow phone); a long name wraps.
         val section = if (project.allScenes.size > 1) " · " + com.pocketstudio.model.Scene.shownLabel(project.sceneLabel(project.scene)).ifBlank { com.pocketstudio.model.Scene.NAMES.getOrElse(project.scene) { "?" } } else ""
-        HeadBesideChip(
+        // SONS-84 (tour 4, phone lying down): under the tutorial's panel the pane kept « Pas : Kick » and the tutorial's line
+        // over the cells, and their second row needed a scroll. There the tutorial's line, right over the cells, already
+        // names the pad (F048): the head steps aside while it shows.
+        if (!(lying && tutoActive && !allPads)) HeadBesideChip(
             head = { Box(Modifier.wholeInTuto(tutoActive)) {
                 SectionLabel(
                     (if (allPads) tr("Pas : tous les pads") else tr("Pas : %s", padName(project, lane))) + section,

@@ -60,7 +60,9 @@ class F12DLiveTest {
     @Config(qualifiers = "w360dp-h780dp-xxhdpi")
     fun uprightTheTakeLineHasNoEmptyBandAndScenesKeepTheirNames() {
         compose.setContent { PocketStudioTheme { LiveScreen(LiveScreenUi(song(parts = 0), LiveState.on(1), clock = 45, playing = true), LiveActions()) } }
-        assertEquals("an empty band under the take's line", bounds("live_take_slot").height, bounds("live_take").height, 0.5f)
+        // The tag sits inside the line's 4 dp padding (its ground is drawn under it): 8 dp are the line's own.
+        val band = bounds("live_take_slot").height - bounds("live_take").height
+        assertTrue("an empty band under the take's line: $band px", band <= 8f * 3 + 0.5f)
         for (name in listOf("Intro", "Couplet", "Refrain", "Drop")) compose.onNodeWithText(name, useUnmergedTree = true).assertExists()
     }
 }

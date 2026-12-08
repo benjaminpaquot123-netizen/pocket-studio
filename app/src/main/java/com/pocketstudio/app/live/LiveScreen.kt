@@ -8,6 +8,7 @@ import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -441,6 +442,7 @@ fun LiveScreen(
         // Lying down (or full screen) every row of height counts: a slimmer bar, and the take's
         // line only once ● is touched (it then offers where the take goes).
         val short = immersive || maxWidth > maxHeight
+        val screenW = maxWidth
         // Lot F12-C: a cell menu open covers the screen behind its scrim: TalkBack stays on the menu,
         // and what lies dimmed under it is neither read nor counted (its tags stay for the tests).
         val covered = menu != null || full != null || remixMenu != null
@@ -449,7 +451,14 @@ fun LiveScreen(
             // Full screen is for the grid: the strip gives way there.
             if (under != null && !immersive) under()
             // The tools open, their panel shares the height: the line keeps its own there.
-            TakeBanner(ui, actions, showReady = !short, openVersions = { versionsOpen = true }, steady = !panelOpen)
+            // Lot F12-D: lying down (tools folded), the line goes between « Lancer à » and « Cases », in a row
+            // the grid has anyway: held from ● to ■ Fin, it no longer costs the grid its rows nor « Tout ».
+            val inlineTake = short && !panelOpen && screenW - RAIL_WIDTH >= INLINE_TAKE_MIN_W &&
+                androidx.compose.ui.platform.LocalDensity.current.fontScale <= 1.3f
+            val gridTake: (@Composable () -> Unit)? = if (inlineTake) {
+                { TakeBanner(ui, actions, showReady = false, openVersions = { versionsOpen = true }, steady = true, inline = true) }
+            } else null
+            if (!inlineTake) TakeBanner(ui, actions, showReady = !short, openVersions = { versionsOpen = true }, steady = !panelOpen)
             ui.cellRecording?.let { CellRecordingBar(trackName(it.key), it, actions.stopCellRecording) }
             copyTarget?.let { CopyCellBar(trackName(it.key), it, cancel = { copyInto = null }) }
             BoxWithConstraints(Modifier.fillMaxWidth().weight(1f)) {
@@ -460,7 +469,7 @@ fun LiveScreen(
                 if (liveExpanded(maxWidth, maxHeight + LIVE_BARS)) {
                     // Lot D: the bricks on the left, the pads (or the panel's other pages) on the right.
                     Row(Modifier.fillMaxSize().testTag("live_side_by_side")) {
-                        LiveGrid(ui, columns, actions, gridMarks, Modifier.weight(1f).fillMaxHeight())
+                        LiveGrid(ui, columns, actions, gridMarks, Modifier.weight(1f).fillMaxHeight(), take = gridTake)
                         if (panelOpen) {
                             LivePanel(
                                 ui, columns, actions, fx, pads, padsActions, sideBySide = false, fold = { panelOpen = false },
@@ -473,7 +482,7 @@ fun LiveScreen(
                     }
                 } else if (landscape) {
                     Row(Modifier.fillMaxSize()) {
-                        LiveGrid(ui, columns, actions, gridMarks, Modifier.weight(1f).fillMaxHeight())
+                        LiveGrid(ui, columns, actions, gridMarks, Modifier.weight(1f).fillMaxHeight(), take = gridTake)
                         if (panelOpen) {
                             LivePanel(
                                 ui, columns, actions, fx, pads, padsActions, sideBySide = false, fold = { panelOpen = false },
@@ -506,7 +515,7 @@ fun LiveScreen(
                         }
                     } else {
                         Column(Modifier.fillMaxSize()) {
-                            LiveGrid(ui, columns, actions, gridMarks, Modifier.fillMaxWidth().weight(1f))
+                            LiveGrid(ui, columns, actions, gridMarks, Modifier.fillMaxWidth().weight(1f), take = gridTake)
                             LiveDock(ui, wide, choose, unfold = { panelOpen = true }, immersive = immersive, toggleFull = toggleFull)
                         }
                     }
@@ -792,7 +801,10 @@ internal fun RecordButton(take: TakeUi, record: () -> Unit) {
  * Annuler asks first: it wipes the song the take wrote and its « Pads live » track (Lot F12, LP-22).
  */
 @Composable
-internal fun TakeBanner(ui: LiveScreenUi, actions: LiveActions, showReady: Boolean = true, openVersions: () -> Unit = {}, steady: Boolean = false) {
+internal fun TakeBanner(
+    ui: LiveScreenUi, actions: LiveActions, showReady: Boolean = true, openVersions: () -> Unit = {}, steady: Boolean = false,
+    inline: Boolean = false,
+) {
     val take = ui.take
     val parts = ui.project.song.size
     var confirmUndo by remember { mutableStateOf(false) }
@@ -808,12 +820,15 @@ internal fun TakeBanner(ui: LiveScreenUi, actions: LiveActions, showReady: Boole
     // The slot is as tall as the tallest state from ● to ■ Fin (each measured unseen, never placed).
     Layout(
         content = {
-            Box { TakeRow(ui, take, actions, openVersions, askUndo) }
+            // Lot F12-D: the line shown fills the slot (its ground too): no empty band under a shorter state.
+            Box(propagateMinConstraints = true) { TakeRow(ui, take, actions, openVersions, askUndo, inline = inline) }
             Box(Modifier.clearAndSetSemantics {}) {
-                if (parts > 0) TakeRow(ui, TakeUi.Ready, actions, openVersions, askUndo, ghost = true)
+                if (parts > 0) TakeRow(ui, TakeUi.Ready, actions, openVersions, askUndo, ghost = true, inline = inline)
             }
-            Box(Modifier.clearAndSetSemantics {}) { TakeRow(ui, TakeUi.Armed(0), actions, openVersions, askUndo, ghost = true) }
-            Box(Modifier.clearAndSetSemantics {}) { TakeRow(ui, TakeUi.Recording(0, warning = "\n"), actions, openVersions, askUndo, ghost = true) }
+            Box(Modifier.clearAndSetSemantics {}) { TakeRow(ui, TakeUi.Armed(0), actions, openVersions, askUndo, ghost = true, inline = inline) }
+            Box(Modifier.clearAndSetSemantics {}) {
+                TakeRow(ui, TakeUi.Recording(0, warning = if (inline) "" else "\n"), actions, openVersions, askUndo, ghost = true, inline = inline)
+            }
         },
         modifier = Modifier.fillMaxWidth().testTag("live_take_slot"),
     ) { measurables, c ->
@@ -845,12 +860,18 @@ private fun UndoTakeDialog(undo: () -> Unit, keep: () -> Unit) {
  * composed as texts or buttons (no tag, no tutorial spot, nothing TalkBack or a test could find).
  */
 @Composable
-private fun TakeRow(ui: LiveScreenUi, take: TakeUi, actions: LiveActions, openVersions: () -> Unit, askUndo: () -> Unit, ghost: Boolean = false) {
+private fun TakeRow(
+    ui: LiveScreenUi, take: TakeUi, actions: LiveActions, openVersions: () -> Unit, askUndo: () -> Unit, ghost: Boolean = false,
+    inline: Boolean = false,
+) {
     val parts = ui.project.song.size
+    // [inline] (lying down, in the grid's top row): one 48 dp line; a longer word rolls rather than wraps.
+    val lines = if (inline) 1 else 2
     Row(
         Modifier.fillMaxWidth().heightIn(min = 48.dp)
+            .then(if (inline) Modifier.clip(RoundedCornerShape(12.dp)) else Modifier)
             .background(if (take is TakeUi.Recording) Neon.Red.copy(alpha = 0.16f) else Neon.SurfaceHigh.copy(alpha = 0.6f))
-            .padding(horizontal = 10.dp, vertical = 4.dp)
+            .padding(horizontal = 10.dp, vertical = if (inline) 0.dp else 4.dp)
             .then(if (ghost) Modifier else Modifier.testTag("live_take").spot("live_take", tr("Où va ta prise"))),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -868,7 +889,7 @@ private fun TakeRow(ui: LiveScreenUi, take: TakeUi, actions: LiveActions, openVe
                     TakeText(
                         take.warning ?: tr("Pads enregistrés, pas M : pour un break, utilise ■."),
                         ghost, Modifier.testTag("live_take_note"), style = MaterialTheme.typography.labelSmall,
-                        color = if (take.warning != null) Neon.Amber else Neon.TextSecondary, maxLines = 2,
+                        color = if (take.warning != null) Neon.Amber else Neon.TextSecondary, maxLines = lines, rolling = inline,
                     )
                 }
                 TakeButton(tr("■ Fin"), "live_take_end", ghost, onClick = actions.record)
@@ -877,7 +898,7 @@ private fun TakeRow(ui: LiveScreenUi, take: TakeUi, actions: LiveActions, openVe
             is TakeUi.Done -> {
                 TakeText(
                     tr("Morceau écrit : %1\$s, %2\$s", com.pocketstudio.model.i18n.trCount(take.parts, "1 partie", "%d parties"), com.pocketstudio.model.i18n.trCount(take.settings, "1 réglage", "%d réglages")),
-                    ghost, Modifier.weight(1f).testTag("live_take_done"), style = style, maxLines = 2,
+                    ghost, Modifier.weight(1f).testTag("live_take_done"), style = style, maxLines = lines, rolling = inline,
                 )
                 // Annuler undoes the take only: once something else changed, it is gone (↶ in the top bar then).
                 if (ui.takeUndoable) TakeButton(tr("Annuler"), "live_take_undo", ghost, onClick = askUndo)
@@ -889,9 +910,9 @@ private fun TakeRow(ui: LiveScreenUi, take: TakeUi, actions: LiveActions, openVe
             }
             TakeUi.Ready -> if (parts == 0) {
                 TakeText(tr("Touche ● pour enregistrer ta prise."), ghost, Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = 2)
-            } else TakeChoices(ui, actions, armed = false, openVersions, ghost)
+            } else TakeChoices(ui, actions, armed = false, openVersions, ghost, inline)
             // Ready or armed: where the take goes, while it can still change.
-            else -> TakeChoices(ui, actions, armed = true, openVersions, ghost)
+            else -> TakeChoices(ui, actions, armed = true, openVersions, ghost, inline)
         }
     }
 }
@@ -900,8 +921,16 @@ private fun TakeRow(ui: LiveScreenUi, take: TakeUi, actions: LiveActions, openVe
 @Composable
 private fun TakeText(
     text: String, ghost: Boolean, modifier: Modifier = Modifier, style: TextStyle,
-    color: Color = Color.Unspecified, maxLines: Int = Int.MAX_VALUE, textAlign: TextAlign? = null,
+    color: Color = Color.Unspecified, maxLines: Int = Int.MAX_VALUE, textAlign: TextAlign? = null, rolling: Boolean = false,
 ) {
+    if (!ghost && rolling) {
+        // Lot F12-D: one line that rolls (a limit said in full, never cut), as a long sound name does.
+        Text(
+            text, modifier.basicMarquee(iterations = Int.MAX_VALUE, initialDelayMillis = 1_500, repeatDelayMillis = 2_000, velocity = 30.dp),
+            style = style, color = color, maxLines = 1, softWrap = false, overflow = TextOverflow.Clip, textAlign = textAlign,
+        )
+        return
+    }
     if (!ghost) {
         Text(text, modifier, style = style, color = color, maxLines = maxLines, textAlign = textAlign)
         return
@@ -929,14 +958,27 @@ private fun TakeButton(label: String, tag: String, ghost: Boolean, onClick: () -
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun RowScope.TakeChoices(ui: LiveScreenUi, actions: LiveActions, armed: Boolean, openVersions: () -> Unit, ghost: Boolean) {
+private fun RowScope.TakeChoices(ui: LiveScreenUi, actions: LiveActions, armed: Boolean, openVersions: () -> Unit, ghost: Boolean, inline: Boolean = false) {
     // Audit stage 5: the short « La prise : » takes only its width and the choices wrap to a
     // second line rather than hide « Ajouter à la suite » behind a fade (cut at 400 dp in French).
     TakeText(
         if (armed) tr("Prêt : l'enregistrement part au prochain lancement.") else tr("La prise :"), ghost,
-        if (armed) Modifier.weight(1f, fill = false) else Modifier, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = 2,
+        if (armed) Modifier.weight(1f, fill = false) else Modifier, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
+        maxLines = if (inline) 1 else 2, rolling = inline,
     )
-    if (ui.project.song.isNotEmpty()) {
+    if (ui.project.song.isNotEmpty() && inline) {
+        // Lying down, in the grid's top row: the choices on one line, sliding sideways when the row is short.
+        Row(
+            Modifier.weight(1f, fill = false).horizontalScroll(rememberScrollState())
+                .then(if (ghost) Modifier else Modifier.testTag("live_take_choices")),
+            horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically,
+        ) {
+            TakeChoice(tr("Nouvelle version"), !ui.takeAppend, "live_take_replace", ghost, lines = 1) { actions.setTakeAppend(false) }
+            TakeChoice(tr("Ajouter à la suite"), ui.takeAppend, "live_take_append", ghost, lines = 1) { actions.setTakeAppend(true) }
+            val versions = ui.project.songVersions.size
+            if (versions > 0 && !armed) TakeButton(tr("Versions (%d)", versions), "live_versions", ghost, onClick = openVersions)
+        }
+    } else if (ui.project.song.isNotEmpty()) {
         FlowRow(
             Modifier.weight(1f, fill = false).then(if (ghost) Modifier else Modifier.testTag("live_take_choices")),
             horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -951,10 +993,10 @@ private fun RowScope.TakeChoices(ui: LiveScreenUi, actions: LiveActions, armed: 
 }
 
 @Composable
-private fun TakeChoice(label: String, selected: Boolean, tag: String, ghost: Boolean, choose: () -> Unit) {
+private fun TakeChoice(label: String, selected: Boolean, tag: String, ghost: Boolean, lines: Int = 2, choose: () -> Unit) {
     if (ghost) {
         Box(Modifier.heightIn(min = 48.dp).padding(horizontal = 12.dp, vertical = 4.dp), contentAlignment = Alignment.Center) {
-            TakeText(label, true, style = MaterialTheme.typography.labelMedium, maxLines = 2)
+            TakeText(label, true, style = MaterialTheme.typography.labelMedium, maxLines = lines)
         }
         return
     }
@@ -966,7 +1008,7 @@ private fun TakeChoice(label: String, selected: Boolean, tag: String, ghost: Boo
     ) {
         // R1 (« Ajouter à la suite » cut at the phone's font 200 %): on two lines, words whole, rather than cut.
         com.pocketstudio.ui.FitText(
-            label, style = MaterialTheme.typography.labelMedium, color = if (selected) Color.White else Neon.TextPrimary, maxLines = 2, textAlign = TextAlign.Center,
+            label, style = MaterialTheme.typography.labelMedium, color = if (selected) Color.White else Neon.TextPrimary, maxLines = lines, textAlign = TextAlign.Center,
         )
     }
 }
@@ -1057,7 +1099,10 @@ private fun counterFrame(x: Float, y: Float, w: Float, h: Float, r: Float) = and
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun LiveGrid(ui: LiveScreenUi, columns: List<LiveColumn>, actions: LiveActions, marks: GridMarks, modifier: Modifier, dense: Boolean = false) = BoxWithConstraints(modifier.background(GridLook.Ground)) {
+private fun LiveGrid(
+    ui: LiveScreenUi, columns: List<LiveColumn>, actions: LiveActions, marks: GridMarks, modifier: Modifier, dense: Boolean = false,
+    take: (@Composable () -> Unit)? = null,
+) = BoxWithConstraints(modifier.background(GridLook.Ground)) {
     val p = ui.project
     val shown = p.liveRowsShown
     val rows = maxOf(shown, p.allScenes.size).coerceAtMost(Scene.MAX)
@@ -1108,17 +1153,28 @@ private fun LiveGrid(ui: LiveScreenUi, columns: List<LiveColumn>, actions: LiveA
         Column(Modifier.padding(horizontal = GRID_PAD_H, vertical = GRID_PAD_V).testTag("live_grid"), verticalArrangement = Arrangement.spacedBy(gap)) {
             // Tour 9 L11 (N3, Arabic at 200 %: « Lancer à » and « Cases » cut in a fixed 42 dp row): « Cases » goes under
             // « Lancer à » when both do not fit side by side, and the row is as tall as its words.
-            FlowRow(
-                Modifier.fillMaxWidth().heightIn(min = top - gap).onSizeChanged { topRow = with(density) { it.height.toDp() } },
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalArrangement = Arrangement.spacedBy(gap, Alignment.CenterVertically),
-            ) {
+            val launchAt = @Composable { m: Modifier ->
                 // Lot 4d: « Lancer à » here (the bar keeps the tempo), beside « Cases ».
-                Row(Modifier.align(Alignment.CenterVertically), verticalAlignment = Alignment.CenterVertically) {
+                Row(m, verticalAlignment = Alignment.CenterVertically) {
                     QuantumButton(p, actions.setQuantum, Modifier.weight(1f, fill = false))
                     com.pocketstudio.ui.HelpDot(com.pocketstudio.app.help.ScreenHelp.LIVE_LAUNCH, about = listOf("live_quantum", "live_cases_less", "live_cases_more"))
                     Spacer(Modifier.width(8.dp))
                 }
+            }
+            val topModifier = Modifier.fillMaxWidth().heightIn(min = top - gap).onSizeChanged { topRow = with(density) { it.height.toDp() } }
+            if (take != null) {
+                // Lot F12-D: lying down, the take's line between them (one height from ● to ■ Fin).
+                Row(topModifier, verticalAlignment = Alignment.CenterVertically) {
+                    launchAt(Modifier)
+                    Box(Modifier.weight(1f).padding(end = 8.dp)) { take() }
+                    CasesStepper(shown, actions.setRows)
+                }
+            } else FlowRow(
+                topModifier,
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalArrangement = Arrangement.spacedBy(gap, Alignment.CenterVertically),
+            ) {
+                launchAt(Modifier.align(Alignment.CenterVertically))
                 CasesStepper(shown, actions.setRows, Modifier.align(Alignment.CenterVertically))
             }
             Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
@@ -1359,6 +1415,12 @@ private fun sharedNameSize(columns: List<LiveColumn>, width: Dp, height: Dp): an
     }
 }
 
+/** The shortest brick row that still shows its scene's name under its letter (Lot F12-D). */
+private val SCENE_LABEL_MIN_H = 40.dp
+
+/** The grid's width from which, lying down, the take's line sits in its top row (Lot F12-D). */
+private val INLINE_TAKE_MIN_W = 560.dp
+
 /** A brick's button: its letter and name; the brick playing outlined in orange, one waiting blinks. */
 @Composable
 private fun SceneButton(
@@ -1387,7 +1449,10 @@ private fun SceneButton(
     ) {
         // R1 (the letter cut at the phone's font 200 % in a short row): smaller before it is cut.
         com.pocketstudio.ui.FitText(Scene.NAMES.getOrElse(scene) { "?" }, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, min = 9.sp)
-        if (label != null && height >= 52.dp) {
+        // Lot F12-D: down to 40 dp (the letter 24 and the name 16 fit), so a held take line does not take the names away.
+        // A bigger font takes the old 52 dp: the letter and the name grow with it.
+        val labelMin = if (androidx.compose.ui.platform.LocalDensity.current.fontScale <= 1f) SCENE_LABEL_MIN_H else 52.dp
+        if (label != null && height >= labelMin) {
             // Tour 6, lot 5 (R1: « Cou… », « Refr… », « Przejś… » in a 52 dp column): smaller, on two lines when the row has
             // room, without the small labels' wide spacing, before a word is cut.
             com.pocketstudio.ui.FitText(

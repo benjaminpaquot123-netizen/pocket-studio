@@ -50,6 +50,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.first
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxHeight
 import android.Manifest
@@ -631,6 +632,17 @@ fun AppRoot() {
     var libraryCutAsk by rememberSaveable { mutableStateOf<String?>(null) }
     // Audit ultra round 2, zone 1, n° 6: opened from ⋮ › « Bibliothèque de sons » (its own name), not as a pad's « Changer le son ».
     var libraryFromMenu by rememberSaveable { mutableStateOf(false) }
+    // Lot C10 (LP-29): an empty live pad's « + » (and a pad's « Changer le son ») in Pad Live: a small chooser of
+    // sounds to hear over Pad Live, the whole library one touch further (-1: closed).
+    var livePick by rememberSaveable { mutableIntStateOf(-1) }
+    if (livePick >= 0) {
+        val pickPad = livePick
+        LivePadSoundPick(
+            pickPad, rhythmVm, libraryVm,
+            close = { libraryVm.closed(); livePick = -1 },
+            more = { libraryVm.closed(); livePick = -1; libraryLive = pickPad; libraryMine = false; showLibrary = true },
+        )
+    }
     if (showLibrary) {
         val packsUi by libraryVm.packs.collectAsStateWithLifecycle()
         val previewing by libraryVm.playing.collectAsStateWithLifecycle()
@@ -4334,7 +4346,7 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
                     // asked for; Pad Live is an app of its own: ← goes back to « Que veux-tu faire ? ».
                     goHome()
                 },
-                browse = { pad -> rhythmVm.dismissSampleError(); libraryLive = pad; libraryMine = false; showLibrary = true },
+                browse = { pad -> rhythmVm.dismissSampleError(); livePick = pad },
                 // « Plus » › Briques: the Live page of the same project, Pad Live closed under it.
                 openLive = { showPadLive = false; openLive(); liveFromPadLive = true },
                 openEffects = { fxFromPadLive = true; fxChannel = it },
@@ -5441,4 +5453,107 @@ internal fun rememberMixerVisit(tab: AppTab): Int {
         seenTab = tab
     }
     return mixerVisit
+}
+
+/**
+ * Lot C10 (LP-29): the sounds for live pad [pad], chosen without leaving Pad Live: the families, then the shared
+ * browser opened on the first folder's sounds (a touch plays one, « Poser » puts it on the pad); « Bibliothèque de
+ * sons » opens the whole library ([more]).
+ */
+@Composable
+private fun LivePadSoundPick(
+    pad: Int,
+    rhythmVm: RhythmViewModel,
+    libraryVm: com.pocketstudio.app.library.SoundLibraryViewModel,
+    close: () -> Unit,
+    more: () -> Unit,
+) {
+    val packsUi by libraryVm.packs.collectAsStateWithLifecycle()
+    val previewing by libraryVm.playing.collectAsStateWithLifecycle()
+    val mySounds by libraryVm.mySounds.collectAsStateWithLifecycle()
+    val recents by libraryVm.recents.collectAsStateWithLifecycle()
+    val favorites by libraryVm.favorites.collectAsStateWithLifecycle()
+    val project by rhythmVm.project.collectAsStateWithLifecycle()
+    LaunchedEffect(Unit) {
+        libraryVm.dismissMessage()
+        libraryVm.refreshPacks()
+        libraryVm.refreshMine()
+    }
+    var kind by rememberSaveable { mutableStateOf("stab") }
+    var busy by remember { mutableStateOf(false) }
+    val styleId = com.pocketstudio.app.library.styleOfProject(project.name)
+    val shelves = remember(kind, packsUi.installed, styleId) {
+        com.pocketstudio.app.library.shelvesOf(com.pocketstudio.app.library.libraryChoices(kind, packsUi.installed, styleId), packsUi.installed, styleId, party = true)
+    }
+    val mine = mySounds.filter { it.kind == kind }
+    val now = project.live.at(pad)?.name
+    val current = remember(kind, packsUi.installed, styleId, mine, now) {
+        now?.let { n ->
+            (com.pocketstudio.app.library.libraryChoices(kind, packsUi.installed, styleId).flatMap { it.options } +
+                mine.map { com.pocketstudio.app.library.SoundOption(com.pocketstudio.app.library.SoundRef.Mine(it.id), it.name) })
+                .firstOrNull { o -> o.name.substringBefore(" · ") == n || o.name == n }?.ref
+        }
+    }
+    ScaledDialog(onDismissRequest = close, properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)) {
+        androidx.compose.material3.Surface(
+            color = Neon.Background, shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp),
+            modifier = Modifier.fillMaxWidth().padding(12.dp).testTag("padlive_pick"),
+        ) {
+            Column(
+                Modifier.padding(12.dp).heightIn(max = (LocalConfiguration.current.screenHeightDp * 0.8f).dp).verticalScroll(androidx.compose.foundation.rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(tr("Changer le son"), style = MaterialTheme.typography.titleMedium)
+                        Text(com.pocketstudio.app.padlive.libraryTarget(pad), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+                    }
+                    TextButton(onClick = close, modifier = Modifier.testTag("padlive_pick_close")) { Text(tr("Fermer")) }
+                }
+                Row(Modifier.horizontalScroll(androidx.compose.foundation.rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    // The pad's own family first (it is the one open), the others after it.
+                    com.pocketstudio.app.library.libraryKinds(mySounds).sortedBy { it != "stab" }.forEach { k ->
+                        val look = com.pocketstudio.app.sounds.SoundLooks.of(k)
+                        com.pocketstudio.ui.FamilyChip(
+                            tr(com.pocketstudio.model.SoundPacks.KIND_LABELS.getValue(k)), look.icon, look.color, selected = kind == k,
+                            onClick = { kind = k }, modifier = Modifier.testTag("padlive_pick_kind_$k"),
+                        )
+                    }
+                }
+                com.pocketstudio.app.library.ShelfBrowser(
+                    com.pocketstudio.app.library.ShelfBrowserUi(
+                        shelves, kind, recents = recents, favorites = favorites, playing = previewing, tag = "padlive_pick",
+                        chosen = current, chosenNote = tr("✓ Sur le pad maintenant"),
+                        // Sounds to hear at once, not a list of folders' names.
+                        start = (shelves.firstOrNull { it.id != com.pocketstudio.model.PartySounds.FAMILY && it.count > 0 } ?: shelves.firstOrNull())?.id, stateKey = "padlive_pick_$kind",
+                        use = tr("Poser"),
+                        mine = mine.map { com.pocketstudio.app.library.SoundOption(com.pocketstudio.app.library.SoundRef.Mine(it.id), it.name) },
+                    ),
+                    com.pocketstudio.app.library.ShelfBrowserActions(
+                        preview = { libraryVm.preview(it.ref) },
+                        choose = { option ->
+                            if (!busy) {
+                                busy = true
+                                libraryVm.markUsed(option.ref)
+                                libraryVm.use(option.ref) { pcm ->
+                                    val own = (option.ref as? com.pocketstudio.app.library.SoundRef.Mine)?.let { r -> mySounds.firstOrNull { it.id == r.id } }
+                                    val name = own?.name ?: option.name.substringBefore(" · ")
+                                    val hit = com.pocketstudio.model.AutoTempo.isHit(
+                                        option.ref is com.pocketstudio.app.library.SoundRef.Kit || option.ref is com.pocketstudio.app.library.SoundRef.Party,
+                                        own?.kind ?: (option.ref as? com.pocketstudio.app.library.SoundRef.Pack)?.sound?.kind,
+                                    )
+                                    busy = false
+                                    if (rhythmVm.placeOnLivePad(pad, pcm, name, own?.bpm ?: 0.0, hit)) close()
+                                }
+                            }
+                        },
+                        toggleFavorite = { libraryVm.toggleFavorite(it.ref) },
+                    ),
+                )
+                Text(tr("Touche un son pour l'écouter, « Poser » pour le mettre sur %s.", com.pocketstudio.app.padlive.libraryTarget(pad)),
+                    style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+                androidx.compose.material3.OutlinedButton(onClick = more, modifier = Modifier.fillMaxWidth().testTag("padlive_pick_more")) { Text(tr("Bibliothèque de sons")) }
+            }
+        }
+    }
 }

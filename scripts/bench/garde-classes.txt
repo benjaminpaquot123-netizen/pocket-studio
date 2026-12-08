@@ -6,3 +6,8 @@
 *.Tour8KeyboardBigFontTest
 *.Tour6TutoPadNamesTest
 *.BenchRecetteTest
+*.StillPadsEverywhereTest
+*.HumanLucasBugsTest
+*.KeyActionsGestureTest
+*.KeyActionsGuideOpenTest
+*.RecetteRepriseTest

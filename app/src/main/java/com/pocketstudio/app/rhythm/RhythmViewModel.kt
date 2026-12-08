@@ -10172,6 +10172,9 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val playing = !t.playing
         stopAllArmed = false
         if (!playing) {
+            // « ⟳ Partie » the app turned on by itself (a part picked or written in while the song played) ends with the
+            // music: ▶ then plays the song again, never that part in a loop (SEA-26). One chosen by hand stays.
+            if (_loopArmedBySelf.value) loopPartOff()
             _loopArmedBySelf.value = false
             // ■ ends « Écouter seul » too: the sync below gives the engine the project's mixer back.
             _alone.value?.let { a ->

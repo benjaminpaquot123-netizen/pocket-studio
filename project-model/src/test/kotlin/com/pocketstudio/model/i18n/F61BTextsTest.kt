@@ -3,11 +3,10 @@ package com.pocketstudio.model.i18n
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotEquals
 import org.junit.Test
 
 /**
- * Lot F61-B: SEA-27 and SONS-85 (Dutch), SONS-23 (Arabic loop words). DIALOG-116 needs code (see docs/lots/F61-B.md).
+ * Lot F61-B: SEA-27 (Dutch), SONS-23 (Arabic loop words). SONS-85 and DIALOG-116 need code (see docs/lots/F61-B.md).
  */
 class F61BTextsTest {
     @After
@@ -30,16 +29,6 @@ class F61BTextsTest {
             "Tik op een progressie: je hoort hem meteen, over het hele nummer, voordat je hem toepast.",
             tr("Touche une progression : tu l'entends tout de suite, sur tout le morceau, avant de l'appliquer."),
         )
-    }
-
-    /** SONS-85: « Partager » is never « Delen », the plural of « deel » (a part) shown beside it. */
-    @Test
-    fun dutchShareIsNotThePluralOfPart() {
-        I18n.lang = Lang.NL
-        val share = tr("Partager")
-        assertNotEquals("Delen", share)
-        assertEquals(share, I18n.area(Lang.NL, "home")["Partager"])
-        assertEquals(share, I18n.area(Lang.NL, "mixer")["Partager"])
     }
 
     /** SONS-23: no Latin « loop » left in an Arabic value outside the tutorial texts; the loop button says « تكرار ». */

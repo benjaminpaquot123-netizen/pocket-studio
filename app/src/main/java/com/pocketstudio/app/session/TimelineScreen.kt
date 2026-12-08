@@ -395,7 +395,8 @@ private val SCENE_COLORS = listOf(
     Color(0xFFC59BFF), Color(0xFFFFE07A), Color(0xFF6FD3E8), Color(0xFFFF9FD6),
 )
 
-private fun sceneColor(scene: Int): Color = SCENE_COLORS[Math.floorMod(scene, SCENE_COLORS.size)]
+/** F38-B, SEA-31: also the parts' mark in the editors' part choice ([com.pocketstudio.app.ui.PartHeader]). */
+internal fun sceneColor(scene: Int): Color = SCENE_COLORS[Math.floorMod(scene, SCENE_COLORS.size)]
 
 /** Zoom (pixels per bar) and horizontal scroll of the timeline, shared by its ruler and its grid. */
 @Stable

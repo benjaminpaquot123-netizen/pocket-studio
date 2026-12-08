@@ -337,7 +337,19 @@ fun RhythmScreen(
     // the cells keep a phone's height.
     val upright = tablet && !landscape && !com.pocketstudio.ui.twoPanes(maxWidth, maxHeight)
     val cellMax = if (upright) UPRIGHT_CELL else 110.dp
-    val uprightPad = if (upright) ((maxHeight - UPRIGHT_ROOM - (if (record != null) RECORD_BAR_ROOM else 0.dp)) / 4).coerceIn(minPad, TABLET_COLUMN_PAD_HEIGHT) else null
+    val uprightPad = if (upright) ((maxHeight - UPRIGHT_ROOM) / 4).coerceIn(minPad, TABLET_COLUMN_PAD_HEIGHT) else null
+    // Lot C02-R: since lot C01 the pads' record bar is always there; upright on a tablet its own line
+    // pushed the second row of steps under the fold (the pads were already at 48 dp on the glass).
+    // There it takes the place of the line that explains pads and cells, beside « Kit ▾ ».
+    val recordBesideKit = upright && record != null
+    val phoneKitBar: @Composable () -> Unit = if (recordBesideKit) {
+        {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                KitChip(kit, onClick = { actions.openKits(); kitSheet = true })
+                androidx.compose.foundation.layout.Box(Modifier.weight(1f)) { record?.invoke() }
+            }
+        }
+    } else kitBar
     com.pocketstudio.ui.AdaptivePanes(
         Modifier,
         spacing = 8.dp,
@@ -356,8 +368,8 @@ fun RhythmScreen(
         // The phone keeps its order: the steps right under lower pads, the first row of cells on screen.
         phone = {
             header(showGrid)
-            PadGrid(project, transport.selectedPad, live, actions.hitPad, compact = true, onHold = hold, kitBar = kitBar, fitHeight = fitPad ?: uprightPad)
-            record?.invoke()
+            PadGrid(project, transport.selectedPad, live, actions.hitPad, compact = true, onHold = hold, kitBar = phoneKitBar, fitHeight = fitPad ?: uprightPad)
+            if (!recordBesideKit) record?.invoke()
             steps(cellMax)
             PadSoundCard(project, transport.selectedPad, padSound, actions, simple, settings = { sheetOf(transport.selectedPad) })
             GrooveCard(project, transport, actions, simple)
@@ -417,8 +429,6 @@ private val LYING_ROOM = 24.dp + 24.dp + 48.dp + 8.dp
 /** Upright on a tablet, under the pads: the kit's line, the steps' card with its title and two rows of cells. */
 private val UPRIGHT_ROOM = 316.dp
 
-/** Lot C02-R: the pads' record bar, always under them since lot C01 (compact, 48 dp, and the gap above it). */
-private val RECORD_BAR_ROOM = 48.dp + 8.dp
 
 /** A step cell's height at most on an upright tablet. */
 private val UPRIGHT_CELL = 50.dp

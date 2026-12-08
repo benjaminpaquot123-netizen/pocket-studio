@@ -317,10 +317,22 @@ internal fun timelineLines(rows: List<TimelineRow>, lanes: List<TimelineLane>, s
  * short song fills the screen, never thinner than [ROW_MIN] (they scroll then) nor taller than
  * [ROW_MAX]. [tall]: « Pistes hautes », for a closer look at the clips.
  */
-internal fun timelineRowHeight(available: Dp, rows: Int, lanes: Int, tall: Boolean): Dp {
+/**
+ * The opening zoom (dp a bar): the whole song on the screen when it fits at a readable size (14 dp), else 20 dp a bar.
+ * F04 (SEA-52): on an unfolded phone ([roomy]) the readable size drops to [MIN_BAR], so the room gained shows more
+ * of the song instead of the same 20 dp bars.
+ */
+internal fun timelineStartBar(gridWidth: Dp, bars: Int, roomy: Boolean): Dp {
+    val fit = (gridWidth - 16.dp) / bars.coerceAtLeast(1)
+    val readable = if (roomy) MIN_BAR else 14.dp
+    return if (fit >= readable) fit.coerceAtMost(48.dp) else 20.dp
+}
+
+internal fun timelineRowHeight(available: Dp, rows: Int, lanes: Int, tall: Boolean, roomy: Boolean = false): Dp {
     if (rows <= 0) return ROW_MIN
     val fit = (available - LANE_H * lanes) / rows
-    val normal = fit.coerceIn(ROW_MIN, ROW_MAX)
+    // F04 (SEA-52): an unfolded phone ([roomy]) lets the rows grow up to the tall bound, no empty band under them.
+    val normal = fit.coerceIn(ROW_MIN, if (roomy) ROW_TALL_MAX else ROW_MAX)
     return if (tall) (normal * 1.6f).coerceIn(ROW_TALL_MIN, ROW_TALL_MAX) else normal
 }
 
@@ -596,8 +608,7 @@ fun TimelineScreen(
         val maxPx = with(density) { MAX_BAR.toPx() }
         val view = rememberSaveable(saver = TimelineView.Saver) {
             // The whole song on the screen when it fits at a readable size, else 20 dp a bar.
-            val fit = (gridWidth - 16.dp) / bars
-            val start = barDp ?: if (fit >= 14.dp) fit.coerceAtMost(48.dp) else 20.dp
+            val start = barDp ?: timelineStartBar(gridWidth, bars, roomy = maxWidth >= 600.dp)
             TimelineView(with(density) { start.toPx() })
         }
         view.bars = bars
@@ -967,7 +978,7 @@ private fun TimelineBody(
     val colors = timelinePalette()
     val density = LocalDensity.current
     BoxWithConstraints(modifier) {
-        val rowH = timelineRowHeight(maxHeight - RULER_H - 2.dp, lines.count { it.row != null }, lines.count { it.lane != null }, tall)
+        val rowH = timelineRowHeight(maxHeight - RULER_H - 2.dp, lines.count { it.row != null }, lines.count { it.lane != null }, tall, roomy = maxWidth >= 600.dp)
         val lineHeights = remember(lines, rowH, density) { FloatArray(lines.size) { with(density) { lines[it].height(rowH).toPx() } } }
         val lineTops = remember(lineHeights) { FloatArray(lineHeights.size).also { t -> for (i in 1 until t.size) t[i] = t[i - 1] + lineHeights[i - 1] } }
         val totalHeight = lines.fold(0.dp) { a, l -> a + l.height(rowH) }

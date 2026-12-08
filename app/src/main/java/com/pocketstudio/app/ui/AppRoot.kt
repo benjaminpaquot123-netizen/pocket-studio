@@ -1429,13 +1429,15 @@ fun AppRoot() {
     val closeLive = { rhythmVm.leaveLive(); rhythmVm.dismissPerformance(); tab = liveFrom.takeIf { it != AppTab.Live } ?: AppTab.Morceau }
     // A space chosen in the bottom bar. Leaving the Live page that way ends its take first (a take
     // never goes on unseen behind another page; it is kept as a new version of the song).
+    // Tour 5, chantier 5: the screen the Plus page was opened from, its « ← Retour » goes back there
+    // (lot C07, CMA-80: in Pro too, from Réglages or the Plus list).
+    var plusFrom by rememberSaveable { mutableStateOf(AppTab.Morceau) }
     val go: (AppTab) -> Unit = { t ->
         if (tab == AppTab.Live && t != AppTab.Live) rhythmVm.leaveLiveEndingTake()
+        if (t == AppTab.Outils && tab != AppTab.Outils && tab != AppTab.Live) plusFrom = tab
         tab = t
     }
     var toolPage by rememberSaveable { mutableStateOf<ToolPage?>(null) }
-    // Tour 5, chantier 5: the screen the Mode simple's Plus page was opened from, its « ← Retour » goes back there.
-    var plusFrom by rememberSaveable { mutableStateOf(AppTab.Morceau) }
     // Lot 2: the Remix (Sons › Voix, its second page), « mis en avant »: one touch from « Que veux-tu
     // faire ? », a chip in Sons, a line of the Mode simple's « ⋯ ».
     // Owner (2026-10-29): the space the Remix was opened from (a menu, the Guide, a card), for its « ← » in Pro.
@@ -1551,6 +1553,13 @@ fun AppRoot() {
         Space.entries.map { sp -> NavEntry(sp.name, sp.label, sp.hint, sp.icon, selected = tab.space == sp && tab != AppTab.Envoyer) { guideOpen = false; tutoTabTouched++; goSpace(sp) } }
     }
     androidx.activity.compose.BackHandler(enabled = showLive) { closeLive() }
+    // Lot C07, CMA-80: in Pro, Retour on the Plus space (its list, or Réglages beside it on a tablet)
+    // goes back to the screen it was opened from, not to the home screen. Composed before PlusSpace,
+    // so a page's own Retour (phone) still wins and goes back to the list first.
+    androidx.activity.compose.BackHandler(enabled = !simple && tab == AppTab.Outils) {
+        toolPage = null
+        go(plusFrom.takeIf { it != AppTab.Outils && it != AppTab.Live } ?: AppTab.Morceau)
+    }
     // The live pads on the whole screen (from Morceau or the Live page), above everything. Leaving
     // them from Morceau, nothing set in their effects stays on unseen, and a take started there
     // ends with them (written, as leaving the Live page does); above the Live page, its effects

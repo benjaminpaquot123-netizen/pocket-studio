@@ -320,12 +320,12 @@ internal class Lane(val role: String, val rolls: Boolean) : TutoKind {
     override fun done(step: TutoStep, p: Project, target: TutoTarget, armed: Any?) = matches(step, p, target, softChecked(step, target))
 
     /** The line laid in a part the step looks at; [soft]: its soft cells played soft too. */
-    fun matches(step: TutoStep, p: Project, target: TutoTarget, soft: Boolean): Boolean = target.line(role, partOf(step))?.let { line ->
+    fun matches(step: TutoStep, p: Project, target: TutoTarget, soft: Boolean): Boolean = TutoChecks.laneLine(step, role, target)?.let { line ->
         scenesOf(p, partOf(step)).any { laneMatches(it.drums, lanesOf(role, target), line, p.stepsPerBar, rolls = rolls, soft = soft) }
     } ?: false
 
     override fun shown(step: TutoStep, p: Project, target: TutoTarget, level: TutoLevel?): Project? {
-        val line = target.line(role, partOf(step)) ?: return null
+        val line = TutoChecks.laneLine(step, role, target) ?: return null
         val wide = withSteps(p, line.pattern.length)
         val lane = laneOf(role)
         // Relecture tour 1, M4: the check asks for no hit more on any pad of the role (Kick 2,

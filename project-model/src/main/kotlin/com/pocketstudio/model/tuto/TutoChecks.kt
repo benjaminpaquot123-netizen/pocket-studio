@@ -864,6 +864,18 @@ object TutoChecks {
         SOFT_HITS_CHECKED && wantsSoft(step) && LATER_SOFT !in leftToLater(step, target, step.shownAt)
 
     /**
+     * Lot T01, VELO-3 (afro_house Pro, « le kick sur les 4 temps, doux et sans clic »): the line a "lane:" step lays and
+     * checks. A step whose soft cells are checked ([softChecked]) on a line with no soft cell of its own asks the whole
+     * line soft: its hits come as the line's soft ones ('X' as 'x', 'T' as 't'), so « Montre-moi » lays them soft and
+     * the step ticks only once they are played soft. Any other step: the style's line as it is.
+     */
+    internal fun laneLine(step: TutoStep, role: String, target: TutoTarget): StarterWizard.Line? {
+        val line = target.line(role, partOf(step)) ?: return null
+        if (StarterWizard.hits(line.pattern).values.any { it.velocity < SOFT_LINE } || !softChecked(step, target)) return line
+        return line.copy(pattern = line.pattern.replace('X', 'x').replace('T', 't'))
+    }
+
+    /**
      * A drum step that asks for « Doux » ([asksSoft]) whose dotted cells are all hit, nothing more, in a part it looks
      * at, but some soft one too loud: only the softness is missing (tour 6, seat Da-3: the panel folded, nothing said
      * it). False for any other step or state.
@@ -874,7 +886,7 @@ object TutoChecks {
         if (kind is Notes) return softChecked(step, target) && !done(step, p, target) && kind.matches(step, p, target, soft = false)
         if (!c.startsWith("lane:") || !softChecked(step, target) || done(step, p, target)) return false
         val arg = argOf(c)
-        val line = target.line(arg, partOf(step)) ?: return false
+        val line = laneLine(step, arg, target) ?: return false
         return scenesOf(p, partOf(step)).any { laneMatches(it.drums, lanesOf(arg, target), line, p.stepsPerBar, rolls = c.endsWith(":rolls"), soft = false) }
     }
 
@@ -886,7 +898,7 @@ object TutoChecks {
         val c = step.check
         if (!c.startsWith("lane:")) return emptyList()
         val arg = argOf(c)
-        val line = target.line(arg, partOf(step)) ?: return emptyList()
+        val line = laneLine(step, arg, target) ?: return emptyList()
         val lanes = lanesOf(arg, target)
         val d = scenesOf(p, partOf(step)).firstOrNull { laneMatches(it.drums, lanes, line, p.stepsPerBar, rolls = c.endsWith(":rolls"), soft = false) }?.drums
             ?: return emptyList()
@@ -1035,7 +1047,7 @@ object TutoChecks {
         // that loop, so a one-bar loop holding the first bar right does not tick a step whose words count two.
         val bars = loopBefore(step, p, target)
         if (bars <= 1) return kind.done(step, p, target, baseline)
-        val line = target.line(kind.role, partOf(step)) ?: return false
+        val line = laneLine(step, kind.role, target) ?: return false
         val cells = bars * p.stepsPerBar
         return scenesOf(p, partOf(step)).any {
             it.drums.steps >= cells &&

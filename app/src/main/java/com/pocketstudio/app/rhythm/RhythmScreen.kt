@@ -287,8 +287,13 @@ fun RhythmScreen(
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             KitChip(kit, onClick = { actions.openKits(); kitSheet = true })
             // A pad only sounds: what stays in the beat is in the cells (beginners tap pads and wait).
+            // SEA-87: the pads' badges (« G 30 », « D 45 », « FX ») are said in words once one shows.
+            val panned = project.drums.lanes.take(16).any { kotlin.math.abs(it.pan) > 0.05f }
+            val fx = (0 until minOf(16, project.drums.lanes.size)).any { project.mixer.channels.getOrNull(com.pocketstudio.model.Mixer.padChannel(it))?.hasOwnFx() == true }
+            val badges = (if (panned) " " + tr("G\u00A030, D\u00A045 : le son du pad est placé à gauche ou à droite.") else "") +
+                (if (fx) " " + tr("FX : le pad a ses propres effets.") else "")
             com.pocketstudio.ui.WholeWordsText(
-                tr("Les pads sonnent, les cases gardent les coups. Appui long : changer le son."),
+                tr("Les pads sonnent, les cases gardent les coups. Appui long : changer le son.") + badges,
                 // Tour 9, F050: read in full (three lines at most cut its end at 100 % on a 360 dp phone), and
                 // no word split over two lines at 200 % beside the kit's chip.
                 style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = 6,

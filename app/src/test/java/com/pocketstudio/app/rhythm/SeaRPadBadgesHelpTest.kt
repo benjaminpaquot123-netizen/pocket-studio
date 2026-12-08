@@ -3,6 +3,8 @@ package com.pocketstudio.app.rhythm
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onRoot
+import com.github.takahirom.roborazzi.captureRoboImage
 import com.pocketstudio.model.Mixer
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.SongPart
@@ -52,5 +54,18 @@ class SeaRPadBadgesHelpTest {
         val text = compose.onNodeWithTag("pads_hint").fetchSemanticsNode().config
             .getOrElse(androidx.compose.ui.semantics.SemanticsProperties.Text) { emptyList() }.joinToString()
         assertFalse(text, text.contains("FX"))
+    }
+
+    /** The whole Rythme screen on a small phone with both badges and their help: the cells still start on screen. */
+    @Test
+    @Config(qualifiers = "w360dp-h800dp-xxhdpi")
+    fun captureWithBadges() {
+        val p = base()
+        val ch = Mixer.padChannel(2)
+        screen(p.copy(
+            drums = p.drums.copy(lanes = p.drums.lanes.mapIndexed { i, l -> if (i == 1) l.copy(pan = -0.3f) else l }),
+            mixer = p.mixer.copy(channels = p.mixer.channels.mapIndexed { i, c -> if (i == ch) c.copy(volume = 0.5f) else c }),
+        ))
+        compose.onRoot().captureRoboImage("screenshots/sea-r/rhythm_pad_badges_help.png")
     }
 }

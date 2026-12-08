@@ -195,8 +195,6 @@ fun AudioTracksScreen(ui: AudioTracksUi, actions: AudioTracksActions, modifier: 
                 )
                 ListeningAdvice(ui.listening)
             }
-        } else if (ui.recording == null) {
-            TargetCard(ui, actions)
         }
         // The tracks, then the button for one more: in two columns on a tablet.
         val cards = ui.tracks.map { t -> @Composable { TrackCard(t, ui, actions) } } +
@@ -210,7 +208,22 @@ fun AudioTracksScreen(ui: AudioTracksUi, actions: AudioTracksActions, modifier: 
                     }
                 } else null,
             )
-        com.pocketstudio.ui.AdaptiveColumns(cards, minCellWidth = 360.dp, spacing = 10.dp, columnSpacing = 10.dp, masonry = true)
+        val target = ui.tracks.isNotEmpty() && ui.recording == null
+        // Lot C06, CMA-84 (lying down, « Enregistrer » under the fold): where two cards fit side by side, « Enregistrer
+        // sur » sits beside the tracks, not above them, so the first track's « Enregistrer » is in sight on a short screen.
+        BoxWithConstraints {
+            if (target && maxWidth >= 360.dp * 2 + 10.dp) {
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Column(Modifier.weight(1f)) { TargetCard(ui, actions) }
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(10.dp)) { cards.forEach { it() } }
+                }
+            } else {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    if (target) TargetCard(ui, actions)
+                    com.pocketstudio.ui.AdaptiveColumns(cards, minCellWidth = 360.dp, spacing = 10.dp, columnSpacing = 10.dp, masonry = true)
+                }
+            }
+        }
         if (!ui.latencyMeasured && ui.tracks.isNotEmpty()) {
             Text(
                 tr("Astuce : mesure la latence une fois (Plus › Latence) pour que tes prises tombent pile sur le temps."),

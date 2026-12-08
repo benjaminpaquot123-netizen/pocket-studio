@@ -188,6 +188,8 @@ object I18n {
         "f15", "f30", "f31", "f31b", "f35",
         "f21",
         "f20b",
+        // Lot F60-B: the assistant's snare step title, the export's and the Studio's sample rate, each with its own key.
+        "f60b",
         "f57",
         // Lot F53 (Remix 3): the import screen says what it will do, chopped phrases say where they are.
         "f53",

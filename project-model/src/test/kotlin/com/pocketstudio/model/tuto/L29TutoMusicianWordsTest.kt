@@ -21,6 +21,12 @@ class L29TutoMusicianWordsTest {
         Regex("""\bstabs?\b""") to "tab",
         Regex("""\briff\b""") to "iff",
         Regex("""\bLFO\b""") to "LFO",
+        // Lot TUTO-3, TUTOB-27: the trade words still met bare (drill, trap, reggaeton, drum & bass, dubstep, amapiano).
+        Regex("""(?i)\btriolets?\b""") to "riolet",
+        Regex("""\bdembow\b""") to "embow",
+        Regex("""\breese\b""") to "eese",
+        Regex("""\bwobble\b""") to "obble",
+        Regex("""\blog drum\b""") to "og drum",
     )
 
     @Test
@@ -42,6 +48,6 @@ class L29TutoMusicianWordsTest {
 
     @Test
     fun proSaysNothingMore() {
-        assertTrue(TutoKit.plainNotes("Fa♯ phrygien, contretemps, croches, hoover, stab, riff, LFO", TutoLevel.Pro).isEmpty())
+        assertTrue(TutoKit.plainNotes("Fa♯ phrygien, contretemps, croches, hoover, stab, riff, LFO, triolet, dembow, reese, wobble, log drum", TutoLevel.Pro).isEmpty())
     }
 }

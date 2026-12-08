@@ -18,6 +18,7 @@ import androidx.compose.foundation.gestures.horizontalDrag
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.runtime.rememberUpdatedState
@@ -905,7 +906,10 @@ private fun StepGrid(
         val loopSteps = project.drums.steps
         // T14-TUTO-4, N26: one text « 1 → » in a right-to-left line is drawn « → 1 » (the bidi order): the grid reads
         // left to right, so its mark is laid out left to right too, cell 1 first and the arrow after it.
-        if (rtl) androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Ltr) {
+        // Lot TUTO-3, TUTOB-29 (RhythmHeadTutoTest, ar at 200 %): with the tutorial's panel folded over the screen, this
+        // row was the one that pushed every cell under it; the tutorial's own line already points at the cell to touch.
+        val roomForTheMark = !tutoActive || androidx.compose.ui.platform.LocalDensity.current.fontScale < com.pocketstudio.app.tuto.TUTO_LINE_BIG_FONT
+        if (rtl && roomForTheMark) androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Ltr) {
             Row(Modifier.fillMaxWidth().spot("grid_reading_dir").testTag("grid_reading_dir").wholeInTuto(tutoActive), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text("1", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = Neon.Cyan, modifier = Modifier.testTag("grid_reading_one"))
                 Text("→", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = Neon.Cyan, modifier = Modifier.testTag("grid_reading_arrow"))
@@ -968,7 +972,10 @@ private fun StepGrid(
             )
         }
         for (row in 0 until 2) {
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            // Lot TUTO-3, TUTOB-29 (RhythmHeadTutoTest, ar at 200 %): the tutorial's panel knows where the first row ends.
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp), modifier = if (row == 0 && tutoActive) Modifier.onGloballyPositioned { c ->
+                com.pocketstudio.app.tuto.TutoHints.cellsRowBottom = c.positionInWindow().y + c.size.height
+            } else Modifier) {
                 for (col in 0 until per / 2) {
                     val step = bar * per + row * (per / 2) + col
                     StepCellPlaying(step, padPlayStep) { playing ->

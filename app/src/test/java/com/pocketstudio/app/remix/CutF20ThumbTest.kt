@@ -1,0 +1,95 @@
+package com.pocketstudio.app.remix
+
+import android.app.Application
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.test.core.app.ApplicationProvider
+import com.pocketstudio.app.human.BenchWindows
+import com.pocketstudio.app.human.HumanTester
+import com.pocketstudio.app.human.SeatOptions
+import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import java.io.File
+
+/**
+ * Lot F20, CMA-03 (tour 6 seats Ba-2 #12, B/a #21): cutting one-handed (left thumb), the cut tools, the handles, the
+ * stems and the overview are reached without a scroll. Same walk as [CutLeftThumbD2Test].
+ */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(qualifiers = HumanTester.PHONE)
+class CutF20ThumbTest : HumanTester("f20") {
+    override val remixTimeScale = 0.25
+    private val app: Application get() = ApplicationProvider.getApplicationContext()
+    private val out = File("build/f20").apply { mkdirs() }
+    private val LEFT = SeatOptions.Hand.LEFT
+
+    private fun node(tag: String) = compose.onAllNodesWithTag(tag).fetchSemanticsNodes().firstOrNull()
+
+    /** Where the left thumb touches the node tagged [tag] as it is now (no scroll, no grip change), or null. */
+    private fun reachPoint(tag: String): Pair<Float, Float>? {
+        val n = node(tag) ?: return null
+        val m = app.resources.displayMetrics
+        val p = BenchWindows.drawnPosition(n, m)
+        val b = BenchWindows.drawnBounds(n, m)
+        val mid = p.x + n.size.width / 2f to p.y + n.size.height / 2f
+        return SeatOptions.nearestReachable(
+            LEFT, SeatOptions.Box(p.x, p.y, p.x + n.size.width, p.y + n.size.height),
+            SeatOptions.Box(b.left, b.top, b.right, b.bottom), mid, m.widthPixels, m.heightPixels, m.density,
+        )
+    }
+
+    /** Where each tag is drawn, in dp, for the failure messages. */
+    private fun where(vararg tags: String): String {
+        val m = app.resources.displayMetrics
+        return tags.joinToString("; ") { t ->
+            val n = node(t) ?: return@joinToString "$t: none"
+            val b = BenchWindows.drawnBounds(n, m)
+            "$t: ${(b.left / m.density).toInt()},${(b.top / m.density).toInt()}-${(b.right / m.density).toInt()},${(b.bottom / m.density).toInt()}"
+        }
+    }
+
+    /** The node tagged [tag] is drawn with nothing of it cut (the bench's [shownWhole] lets 10 % go: a line of text is less). */
+    private fun drawnEntire(tag: String): Boolean {
+        val n = node(tag) ?: return false
+        val m = app.resources.displayMetrics
+        val b = BenchWindows.drawnBounds(n, m)
+        return shownWhole(n) && b.height >= n.size.height - 1f && b.width >= n.size.width - 1f
+    }
+
+    private val all = arrayOf("cut_stem_3", "cut_stem_0", "cut_stem_1", "cut_stem_2", "cut_wave", "cut_span_end", "cut_auto", "cut_span_play", "cut_to_pads", "cut_screen", "cut_overview", "cut_close", "cut_send", "cut_more", "cut_start")
+
+    private fun tap(tag: String): String {
+        val at = reachTag(tag) ?: error("no $tag on:\n" + screenLines().joinToString("\n"))
+        return act("touche ${at.first} ${at.second}")
+    }
+
+    private fun seat(): SeatOptions =
+        SeatOptions.parse(mapOf("lang" to "es", "device" to "phone", "font" to "100", "mode" to "simple", "main" to "gauche")).first
+
+    private fun openCut() {
+        begin(seat())
+        amenee("remix", File(out, "journal.txt"))
+        tap("remix_download_thumb")
+        runCatching { tap("remix_model_ask_ok") }
+        repeat(80) { if (SeparationJob.state.value is SeparationState.Done) return@repeat; act("attends 1") }
+        runCatching { tap("remix_pick_thumb") }
+        repeat(80) { if (SeparationJob.state.value is SeparationState.Done) return@repeat; act("attends 1") }
+        tap("cut_song_${StemStore.list(app).first().id}")
+        repeat(20) { act("attends 1") }
+    }
+
+    /** CMA-03: on arrival, with the left thumb, the tools, both handles, the stems, the overview are each reachable without a scroll. */
+    @Test
+    fun cma03_cutToolsWithinLeftThumbOnArrival() {
+        assumeTrue(System.getProperty("ps.human.dir").isNullOrBlank())
+        openCut()
+        val tags = listOf("cut_auto", "cut_span_start", "cut_span_end", "cut_overview", "cut_stem_0", "cut_stem_1", "cut_stem_2", "cut_stem_3")
+        val out = tags.filter { reachPoint(it) == null }
+        assertTrue("out of the left thumb on arrival: $out (${where(*all, *tags.toTypedArray())})", out.isEmpty())
+    }
+}

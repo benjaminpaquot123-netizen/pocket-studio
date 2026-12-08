@@ -18,3 +18,7 @@
 - `StemBoardRouter.onLivePads` vit en mémoire seulement (perdue au redémarrage) et compare par nom.
 - `withBrickFor` donne le nom du bout à la brique ; il reste si la brique n'est plus vide quand on vide la case.
 - `LaunchChoice` lit l'état de séparation deux fois (redondant, sans effet).
+
+## Vérifications de fin
+- `shards.py selftest` et `policy` : OK ; `selftest.sh --cas` : verts ; tests ciblés (LiveRemixCellTest, remix.*, NoticeThumbTest, Tour11RemixNoticeTest, Tour11LaunchCardsTest, F53cBackToRemixTest) : verts.
+- `garde-transverse.sh` : 482 tests, 2 rouges déjà présents sur la base b6de6c41 (rejoués sur la base, mêmes messages) : `RhythmHeadTutoTest.cellsInSightAt200[ar]` et `T14Tuto4GridTextsWholeTest.noTextOfTheGridIsCut[ar phone360 pro 200]` (tuto, hors liste).

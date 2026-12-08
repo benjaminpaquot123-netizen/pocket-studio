@@ -244,6 +244,16 @@ class TimelineActions(
     val renameScene: ((Int, String) -> Unit)? = null,
 )
 
+/**
+ * F38-B, DIALOG-39: « Toutes les N » of part [i] opens an editor of its part (every part playing it changes with it):
+ * the track [key] touched, else the first track it plays, else the drums.
+ */
+internal fun editAllOf(ui: TimelineUi, i: Int, actions: TimelineActions, key: String? = null) {
+    val part = ui.project.song.getOrNull(i) ?: return
+    val track = key?.takeIf { it != SongPart.REMIX } ?: ui.rows.firstOrNull { it.key != SongPart.REMIX && part.plays(it.key) }?.key ?: SongPart.DRUMS
+    actions.openEditor(i, track)
+}
+
 /** The timeline part sheet's other actions on part [i] of [p]; [rename] opens the naming of its brick (null: none). */
 internal fun timelinePartMore(p: Project, i: Int, actions: TimelineActions, rename: (() -> Unit)?): PartMoreActions {
     val full = p.song.size >= SongPart.MAX_PARTS
@@ -1323,7 +1333,7 @@ private fun TimelineRuler(
             LaunchedEffect(Unit) { sheetFor = null }
         } else {
             PartSheet(
-                sheet, onIntent = { val next = it.sheetIndexAfter(p, i); actions.partIntent(i, it); sheetFor = if (it == PartIntent.EditAll) null else next }, close = { sheetFor = null },
+                sheet, onIntent = { val next = it.sheetIndexAfter(p, i); actions.partIntent(i, it); sheetFor = if (it == PartIntent.EditAll) null else next; if (it == PartIntent.EditAll) editAllOf(ui, i, actions) }, close = { sheetFor = null },
                 more = timelinePartMore(p, i, actions) { renaming = p.song.getOrNull(i)?.scene },
                 project = p,
             )
@@ -1829,7 +1839,7 @@ private fun ClipMenuAt(m: ClipMenu, ui: TimelineUi, actions: TimelineActions, cl
         )
     }
     if (sheet && sheetUi != null) {
-        PartSheet(sheetUi, onIntent = { actions.partIntent(m.part, it); if (it == PartIntent.EditAll) close() }, close = close, project = p)
+        PartSheet(sheetUi, onIntent = { actions.partIntent(m.part, it); if (it == PartIntent.EditAll) { close(); editAllOf(ui, m.part, actions, key) } }, close = close, project = p)
     }
     if (inserting) {
         TimelineScenePicker(

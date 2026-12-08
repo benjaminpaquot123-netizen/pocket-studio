@@ -280,7 +280,7 @@ class I18nCatalogTest {
             "EffectsBox.kt: Macros.NAMES[m]",
             "EffectsBox.kt: ins.effect.blurb",
             "EffectsBox.kt: it.name",
-            "EffectsBox.kt: param.format(ins.params[k])",
+            "EffectsBox.kt: param.format(v)",  // v = the knob as played (lot C06, CMA-54): the same EffectParam.format, checked by ModelTextsTest
             "EffectsBox.kt: param.label",
             "EffectsBox.kt: type.label",
             "EffectsPanel.kt: Buses.NAMES[b]",

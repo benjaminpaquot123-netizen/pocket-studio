@@ -60,4 +60,16 @@ class PartNameFieldLanguageTest {
         assertEquals("Il mio pezzo", sectionKeyOf("Il mio pezzo"))
         assertEquals("Il mio pezzo", shownSection("Il mio pezzo"))
     }
+
+    /** F38, DIALOG-40: a copy (« Refrain 2 ») or an Énergie 4 part (« Refrain + ») is shown in Italian, and saved back in French. */
+    @Test
+    fun aNumberedPartIsShownInItalian() {
+        I18n.lang = Lang.IT
+        assertEquals("Ritornello 2", shownSection("Refrain 2"))
+        assertEquals("Ritornello +", shownSection("Refrain +"))
+        assertEquals("Refrain 2", sectionKeyOf("Ritornello 2"))
+        assertEquals("Refrain +", sectionKeyOf("Ritornello +"))
+        assertEquals("Drop B", sectionKeyOf(shownSection("Drop B")))
+        assertEquals("Il mio pezzo 2", sectionKeyOf("Il mio pezzo 2"))
+    }
 }

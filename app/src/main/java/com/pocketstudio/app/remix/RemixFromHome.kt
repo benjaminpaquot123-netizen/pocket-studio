@@ -271,3 +271,16 @@ fun RemixHomePage(
         )
     }
 }
+
+/**
+ * SEA-18: a separation running, seen from the home and « Mon morceau »: its song and how far it is; a touch opens
+ * the Remix page (as the notification does). Nothing when no separation runs.
+ */
+object SeparationProgressLink {
+    /** What the link says and its bar's fraction for [state]; null: nothing to show. */
+    fun line(state: SeparationState): Pair<String, Float>? = null
+
+    @Composable
+    fun Show(modifier: Modifier = Modifier) {
+    }
+}

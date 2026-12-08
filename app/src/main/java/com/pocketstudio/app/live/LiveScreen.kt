@@ -69,6 +69,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -440,7 +441,10 @@ fun LiveScreen(
         // Lying down (or full screen) every row of height counts: a slimmer bar, and the take's
         // line only once ● is touched (it then offers where the take goes).
         val short = immersive || maxWidth > maxHeight
-        Column(Modifier.fillMaxSize()) {
+        // Lot F12-C: a cell menu open covers the screen behind its scrim: TalkBack stays on the menu,
+        // and what lies dimmed under it is neither read nor counted (its tags stay for the tests).
+        val covered = menu != null || full != null || remixMenu != null
+        Column(Modifier.fillMaxSize().then(if (covered) Modifier.semantics { hideFromAccessibility() } else Modifier)) {
             LiveTopBar(ui, actions, leave, slim = short, padsOn = pads.loopsOn(), cutPads = padsActions.stopAll)
             // Full screen is for the grid: the strip gives way there.
             if (under != null && !immersive) under()

@@ -894,7 +894,7 @@ private fun TakeRow(
                 }
                 TakeButton(tr("■ Fin"), "live_take_end", ghost, onClick = actions.record)
             }
-            is TakeUi.Writing -> TakeText(tr("Écriture du morceau…"), ghost, Modifier.weight(1f), style = style)
+            is TakeUi.Writing -> TakeText(tr("Écriture du morceau…"), ghost, Modifier.weight(1f), style = style, maxLines = lines, rolling = inline)
             is TakeUi.Done -> {
                 TakeText(
                     tr("Morceau écrit : %1\$s, %2\$s", com.pocketstudio.model.i18n.trCount(take.parts, "1 partie", "%d parties"), com.pocketstudio.model.i18n.trCount(take.settings, "1 réglage", "%d réglages")),
@@ -909,7 +909,7 @@ private fun TakeRow(
                 }
             }
             TakeUi.Ready -> if (parts == 0) {
-                TakeText(tr("Touche ● pour enregistrer ta prise."), ghost, Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = 2)
+                TakeText(tr("Touche ● pour enregistrer ta prise."), ghost, Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = lines, rolling = inline)
             } else TakeChoices(ui, actions, armed = false, openVersions, ghost, inline)
             // Ready or armed: where the take goes, while it can still change.
             else -> TakeChoices(ui, actions, armed = true, openVersions, ghost, inline)

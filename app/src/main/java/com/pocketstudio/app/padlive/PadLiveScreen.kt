@@ -226,6 +226,13 @@ fun PadLiveScreen(
         return
     }
     var more by rememberSaveable { mutableStateOf(false) }
+    // Lot F44, LP-48: ▶ says what it starts (the project's music and the lit pads), under the pads, for a moment.
+    var playSaid by remember { mutableStateOf<String?>(null) }
+    val onPlay = {
+        val act = actions.playOrStop(ui)
+        if (!ui.playing && !ui.soundsNow) playSaid = tr("▶ joue la musique du projet et les pads allumés. Touche un pad pour le lancer.")
+        act()
+    }
     var settingsOf by rememberSaveable { mutableStateOf<Int?>(null) }
     val held = remember { HeldFx() }
     val clock = remember { PadClock() }
@@ -314,25 +321,26 @@ fun PadLiveScreen(
             // One note at a time under the pads (NOTES_ROOM): the pack's « Annuler » first, while it lasts.
             if (!bannerOnly && offerShown) PackUndoLine(packOffer!!.first) { packUndo.drop(); actions.undo() }
             if (!bannerOnly && !offerShown && ui.busy == null) ui.message?.let { PadLiveMessage(it, actions.messageShown) }
+            if (!bannerOnly && !offerShown && ui.busy == null && ui.message == null) playSaid?.let { PadLiveMessage(it) { playSaid = null } }
             if (!bannerOnly && !offerShown && ui.takeDone) PerfLine(ui, actions)
         }
         if (!lying) {
             Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                PadLiveBar(ui, actions, record)
+                PadLiveBar(ui, actions, record, onPlay)
                 PageRow(ui, actions, onPack)
                 // Audit lot 6, U21: the notes (« Perf gardée », a message) under the pads, in the room the grid leaves
                 // below them: above, they pushed the pads down and made them smaller under the playing finger.
                 // Tour 11, mo12: the pads now fill the height too, so the notes get a fixed room under them (laid over
                 // it, the grid never measured against it): showing or hiding a note never moves nor shrinks a pad.
                 Box(Modifier.fillMaxWidth().weight(1f)) {
-                    PadsGrid(ui, actions, clock, held, readLevels, levels, settings = { settingsOf = it }, Modifier.fillMaxSize(), room = NOTES_ROOM, notesShown = banner != null || ui.busy != null || ui.message != null || ui.takeDone || offerShown)
+                    PadsGrid(ui, actions, clock, held, readLevels, levels, settings = { settingsOf = it }, Modifier.fillMaxSize(), room = NOTES_ROOM, notesShown = banner != null || ui.busy != null || ui.message != null || playSaid != null || ui.takeDone || offerShown)
                     Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) { notes() }
                 }
                 PadLiveControls(ui, actions, more, toggleMore = { more = !more }, held, party = { party = true }, undo = askUndo)
             }
         } else {
             Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                PadLiveBar(ui, actions, record)
+                PadLiveBar(ui, actions, record, onPlay)
                 Row(Modifier.fillMaxWidth().weight(1f), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     // Lot F43, LP-05: lying down too, the notes are laid over the room kept under the pads (in a column
                     // under them, a take's line shrank and moved every pad).
@@ -460,7 +468,7 @@ private fun PadLiveControls(ui: PadLiveUi, actions: PadLiveActions, more: Boolea
  * tempo go on a second line under it.
  */
 @Composable
-private fun PadLiveBar(ui: PadLiveUi, actions: PadLiveActions, record: @Composable () -> Unit) {
+private fun PadLiveBar(ui: PadLiveUi, actions: PadLiveActions, record: @Composable () -> Unit, onPlay: () -> Unit) {
     BoxWithConstraints(Modifier.fillMaxWidth().padding(top = 6.dp)) {
         val font = androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceAtLeast(1f)
         // 330 dp: a 360 dp phone (336 dp inside its margins) keeps one line at its font's normal size.
@@ -478,7 +486,7 @@ private fun PadLiveBar(ui: PadLiveUi, actions: PadLiveActions, record: @Composab
                     horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    PadLivePlay(ui, actions)
+                    PadLivePlay(ui, onPlay)
                     PadLiveTempo(ui, actions)
                 }
             }
@@ -487,7 +495,7 @@ private fun PadLiveBar(ui: PadLiveUi, actions: PadLiveActions, record: @Composab
                 PadLiveBack(actions)
                 PadLiveTitle(Modifier.weight(1f))
                 PadLiveBarHelp()
-                PadLivePlay(ui, actions)
+                PadLivePlay(ui, onPlay)
                 Spacer(Modifier.width(6.dp))
                 PadLiveTempo(ui, actions)
                 Spacer(Modifier.width(4.dp))
@@ -516,17 +524,22 @@ private fun PadLiveBarHelp() {
     val tempo = com.pocketstudio.app.help.ScreenHelp.TEMPO_SET
     val take = com.pocketstudio.app.help.Glossary.LIVE_TAKE
     com.pocketstudio.ui.HelpDot(
-        com.pocketstudio.ui.Help(tr("Pad Live"), tempo.term + " : " + tempo.text + "\n\n" + take.term + " : " + take.text),
-        about = listOf("padlive_tempo", "padlive_tempo_less", "padlive_tempo_more", "padlive_rec", "live_record"),
+        com.pocketstudio.ui.Help(
+            tr("Pad Live"),
+            // Lot F44, LP-48: what ▶ starts, first.
+            tr("▶ : lance la musique du projet et les pads allumés, en rythme. ■ arrête tout.") + "\n\n" +
+                tempo.term + " : " + tempo.text + "\n\n" + take.term + " : " + take.text,
+        ),
+        about = listOf("padlive_play", "padlive_tempo", "padlive_tempo_less", "padlive_tempo_more", "padlive_rec", "live_record"),
     )
 }
 
 @Composable
-private fun PadLivePlay(ui: PadLiveUi, actions: PadLiveActions) {
+private fun PadLivePlay(ui: PadLiveUi, onPlay: () -> Unit) {
     val sounding = ui.soundsNow
     Box(
         Modifier.size(48.dp).clip(CircleShape).background(if (sounding) Neon.Acid else Neon.SurfaceHigh)
-            .clickable(role = Role.Button, onClick = actions.playOrStop(ui)).testTag("padlive_play")
+            .clickable(role = Role.Button, onClick = onPlay).testTag("padlive_play")
             .semantics { contentDescription = if (sounding) tr("Arrêter") else tr("Jouer") },
         contentAlignment = Alignment.Center,
     ) {

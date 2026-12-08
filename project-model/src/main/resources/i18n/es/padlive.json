@@ -113,5 +113,7 @@
   "À taper : %s": "Toca: %s",
   "À revoir : %s": "A repasar: %s",
   "coup %1$d (%2$s)": "golpe %1$d (%2$s)",
-  "à taper maintenant": "tócalo ahora"
+  "à taper maintenant": "tócalo ahora",
+  "▶ joue la musique du projet et les pads allumés. Touche un pad pour le lancer.": "▶ reproduce la música del proyecto y los pads encendidos. Toca un pad para lanzarlo.",
+  "▶ : lance la musique du projet et les pads allumés, en rythme. ■ arrête tout.": "▶: inicia la música del proyecto y los pads encendidos, a tiempo. ■ lo detiene todo."
 }

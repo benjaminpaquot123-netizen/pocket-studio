@@ -113,5 +113,7 @@
   "À taper : %s": "Ketuk: %s",
   "À revoir : %s": "Ulangi: %s",
   "coup %1$d (%2$s)": "ketukan %1$d (%2$s)",
-  "à taper maintenant": "ketuk sekarang"
+  "à taper maintenant": "ketuk sekarang",
+  "▶ joue la musique du projet et les pads allumés. Touche un pad pour le lancer.": "▶ memutar musik proyek dan pad yang menyala. Sentuh pad untuk memulainya.",
+  "▶ : lance la musique du projet et les pads allumés, en rythme. ■ arrête tout.": "▶: memulai musik proyek dan pad yang menyala, sesuai tempo. ■ menghentikan semuanya."
 }

@@ -113,5 +113,7 @@
   "À taper : %s": "Dokun: %s",
   "À revoir : %s": "Tekrar bak: %s",
   "coup %1$d (%2$s)": "vuruş %1$d (%2$s)",
-  "à taper maintenant": "şimdi dokun"
+  "à taper maintenant": "şimdi dokun",
+  "▶ joue la musique du projet et les pads allumés. Touche un pad pour le lancer.": "▶ projenin müziğini ve yanan padleri çalar. Başlatmak için bir pade dokun.",
+  "▶ : lance la musique du projet et les pads allumés, en rythme. ■ arrête tout.": "▶: projenin müziğini ve yanan padleri ritimle başlatır. ■ her şeyi durdurur."
 }

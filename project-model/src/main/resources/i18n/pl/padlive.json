@@ -113,5 +113,7 @@
   "À taper : %s": "Dotknij: %s",
   "À revoir : %s": "Do poprawy: %s",
   "coup %1$d (%2$s)": "uderzenie %1$d (%2$s)",
-  "à taper maintenant": "dotknij teraz"
+  "à taper maintenant": "dotknij teraz",
+  "▶ joue la musique du projet et les pads allumés. Touche un pad pour le lancer.": "▶ odtwarza muzykę projektu i podświetlone pady. Dotknij pada, aby go uruchomić.",
+  "▶ : lance la musique du projet et les pads allumés, en rythme. ■ arrête tout.": "▶: uruchamia muzykę projektu i podświetlone pady, w rytmie. ■ zatrzymuje wszystko."
 }

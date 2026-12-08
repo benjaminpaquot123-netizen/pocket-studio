@@ -113,5 +113,7 @@
   "À taper : %s": "انقر على: %s",
   "À revoir : %s": "راجع: %s",
   "coup %1$d (%2$s)": "الضربة %1$d (%2$s)",
-  "à taper maintenant": "انقر عليه الآن"
+  "à taper maintenant": "انقر عليه الآن",
+  "▶ joue la musique du projet et les pads allumés. Touche un pad pour le lancer.": "▶ يشغّل موسيقى المشروع والوسادات المضاءة. المس وسادة لتشغيلها.",
+  "▶ : lance la musique du projet et les pads allumés, en rythme. ■ arrête tout.": "▶: يبدأ موسيقى المشروع والوسادات المضاءة، على الإيقاع. ■ يوقف كل شيء."
 }

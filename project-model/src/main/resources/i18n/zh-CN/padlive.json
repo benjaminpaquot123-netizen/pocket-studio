@@ -113,5 +113,7 @@
   "À taper : %s": "要敲的打击垫：%s",
   "À revoir : %s": "再练：%s",
   "coup %1$d (%2$s)": "第%1$d下（%2$s）",
-  "à taper maintenant": "现在敲"
+  "à taper maintenant": "现在敲",
+  "▶ joue la musique du projet et les pads allumés. Touche un pad pour le lancer.": "▶ 播放项目的音乐和亮起的打击垫。触摸一个打击垫即可启动它。",
+  "▶ : lance la musique du projet et les pads allumés, en rythme. ■ arrête tout.": "▶：按节拍开始播放项目的音乐和亮起的打击垫。■ 停止全部。"
 }

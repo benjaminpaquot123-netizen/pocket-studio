@@ -561,12 +561,11 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
                 PartRow(i, ui.song[i], ui, actions, openSheet = { openPart = i }, modifier = if (i == ui.song.lastIndex) lastModifier else Modifier)
             } } else {
                 val open = sectionKey in opened || sectionKey == growth.key
-                key("section", section.first) { SectionRow(section, base, ui, actions, open,
+                key("section", section.first) { SectionRow(section, base, ui, actions, open, openSheet = { openPart = section.first },
                     toggle = {
                         if (open && sectionKey == growth.key) { growth.key = null; refold++ }
                         opened = if (open) opened - sectionKey else opened + sectionKey
                     },
-                    insertAfter = { inserting = it }, copied = copied,
                     modifier = if (!open && section.last == ui.song.lastIndex) lastModifier else Modifier) }
                 if (open) section.forEach { i -> key(i) {
                     // F41-B (SEA-85): the pieces of a part say which one they are (« Bout 2 · A · Intro »), in order.
@@ -1021,9 +1020,7 @@ private fun PartSheetHost(i: Int, part: SongPart, ui: SessionScreenUi, actions: 
  * [scene]: ▶ plays from its first piece, a touch shows or hides the pieces (each with its own row and sheet).
  */
 @Composable
-private fun SectionRow(section: IntRange, scene: Int, ui: SessionScreenUi, actions: SessionActions, open: Boolean, toggle: () -> Unit, insertAfter: (Int) -> Unit, copied: (Int) -> Unit = {}, modifier: Modifier = Modifier) {
-    var sheetOpen by rememberSaveable { mutableStateOf(false) }
-    var renamePart by rememberSaveable { mutableStateOf(false) }
+private fun SectionRow(section: IntRange, scene: Int, ui: SessionScreenUi, actions: SessionActions, open: Boolean, openSheet: () -> Unit, toggle: () -> Unit, modifier: Modifier = Modifier) {
     val first = ui.song[section.first]
     val now = songNow(ui)
     val active = now.shown in section
@@ -1079,13 +1076,12 @@ private fun SectionRow(section: IntRange, scene: Int, ui: SessionScreenUi, actio
             )
         }
         // Folded, the part keeps its ⋮: the sheet of its first piece (an ending, a build-up, a bar more start there).
-        if (!open) IconButton(onClick = { sheetOpen = true }, modifier = Modifier.testTag("part_menu_${section.first}")) {
+        if (!open) IconButton(onClick = openSheet, modifier = Modifier.testTag("part_menu_${section.first}")) {
             Icon(Icons.Filled.MoreVert, contentDescription = tr("Plus d'actions"))
         }
     }
-    // A folded row's sheet names its first piece: a move takes that piece out of the row, so the sheet closes.
-    if (sheetOpen && !open) PartSheetHost(section.first, first, ui, actions, insertAfter, close = { sheetOpen = false }, rename = { renamePart = true }, moved = { sheetOpen = false }, copied = copied)
-    if (renamePart) RenameSceneDialog(first.scene, ui.label(first.scene), played = ui.playedCount(first.scene), onDone = { label -> actions.rename(first.scene, label); renamePart = false }, onDismiss = { renamePart = false })
+    // Lot D (D3, folded row): the sheet of its first piece is the screen's (as a part's own row): a break that splits
+    // the row (or any regrouping) does not take the sheet and its « Fait » away with it.
 }
 
 /** A part's −, + (its repeats, or a bar of its own length) and ⋮ (its sheet). */

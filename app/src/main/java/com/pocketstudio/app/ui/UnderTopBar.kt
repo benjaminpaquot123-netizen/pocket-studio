@@ -1,6 +1,7 @@
 package com.pocketstudio.app.ui
 
 import android.content.res.Configuration
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -15,8 +16,8 @@ import com.pocketstudio.app.rhythm.RhythmViewModel
 import com.pocketstudio.model.DefaultNames
 
 /**
- * Right under the top bar, on every tab, from the open project: the rename bar a long press on the
- * project's name asks for ([renaming]), the play strip (tempo, position, « ⟳ Partie ») and, while
+ * Right under the top bar, on every tab, from the open project: the rename bar when shown alone ([renaming];
+ * in the app, AppRoot puts it at the bottom, SEA-63), the play strip (tempo, position, « ⟳ Partie ») and, while
  * a track is soloed, the solo banner (landscape, where every strip costs a share of a short
  * screen: a « Solo » chip in the play strip instead); and the tempo sheet the tempo opens
  * ([tempoOpen]). [rename]: what renaming does (the app also saves at once and refreshes « Mes projets »).
@@ -63,16 +64,8 @@ fun UnderTopBar(
     val soloed = soloedTracks(project)
     val landscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
     Column {
-        if (renaming) {
-            RenameProjectBar(
-                DefaultNames.shown(project.name),
-                onDone = { name ->
-                    closeRename()
-                    if (name.isNotBlank() && name.trim() != DefaultNames.shown(project.name)) rename(name)
-                },
-                onDismiss = closeRename,
-            )
-        }
+        // SEA-63: in the app the rename bar is at the bottom (AppRoot's RenameAtThumb, renaming = false here); shown alone, here.
+        if (renaming) RenameAtThumb(project.name, closeRename, rename)
         PlayStrip(
             PlayStripUi(
                 project.tempoBpm, hasSong = controls && project.song.isNotEmpty(), loopPart = loopPart, playing = playing, position = position, parts = parts,
@@ -112,3 +105,18 @@ fun PositionStrip(
 /** The play strip's position: what [playPosition] says of [p] now. */
 internal fun stripPosition(p: com.pocketstudio.model.Project, playing: Boolean, session: com.pocketstudio.app.rhythm.SessionUi, bar: Int, playFrom: Int, loopPart: Boolean): PlayPosition? =
     playPosition(p, playing, session.shownSongIndex, bar, playFrom, loopPart, session.queued)
+
+/** SEA-63: the rename bar at the bottom, over the keyboard when it is up: the field and « OK » at thumb reach. */
+@androidx.compose.runtime.Composable
+internal fun RenameAtThumb(projectName: String, closeRename: () -> Unit, rename: (String) -> Unit) {
+    androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.imePadding()) {
+        RenameProjectBar(
+            DefaultNames.shown(projectName),
+            onDone = { name ->
+                closeRename()
+                if (name.isNotBlank() && name.trim() != DefaultNames.shown(projectName)) rename(name)
+            },
+            onDismiss = closeRename,
+        )
+    }
+}

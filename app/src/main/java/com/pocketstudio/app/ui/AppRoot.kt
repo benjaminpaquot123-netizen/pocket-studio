@@ -2693,11 +2693,10 @@ fun AppRoot() {
                     acid = if (tab == AppTab.Acide) ({ rhythmVm.recordTake(com.pocketstudio.app.record.TakeSource.ACID) }) else null,
                 )
             }
-            // The rename bar (a long press on the name), the tempo, where the song is and « ⟳ Partie », the solo banner; the tempo sheet.
+            // The tempo, where the song is and « ⟳ Partie », the solo banner; the tempo sheet.
             UnderTopBar(
                 rhythmVm, tempoOpen = tempoSheetOpen, setTempoOpen = { tempoSheetOpen = it },
-                renaming = renamingProject, closeRename = { renamingProject = false },
-                rename = { name -> openScope.launch { rhythmVm.renameProject(name); rhythmVm.flushNow(); projectsVm.refresh() } },
+                renaming = false, closeRename = {},
                 helpOn = helpLabels, toggleHelp = { helpLabels = !helpLabels },
                 reportBug = { reportBug("appui long sur « ? »") },
                 loopChip = !simple,
@@ -2767,6 +2766,12 @@ fun AppRoot() {
         },
         bottomBar = {
             Column(Modifier.onSizeChanged { bottomBarPx = it.height }) {
+                // SEA-63: renaming the song (a long press on its name, from any page, Envoyer too): the field and « OK » at thumb reach.
+                if (renamingProject) {
+                    val renameProject by rhythmVm.project.collectAsStateWithLifecycle()
+                    RenameAtThumb(renameProject.name, closeRename = { renamingProject = false },
+                        rename = { name -> openScope.launch { rhythmVm.renameProject(name); rhythmVm.flushNow(); projectsVm.refresh() } })
+                }
                 // Le Guide: its bar, or its panel (a third of a phone's height, half a tablet's). It
                 // keeps quiet during a take, on the Live page and on the keyboard lying down, where
                 // every dp of height is a key's (§3.1: it is quiet while the keys are played).

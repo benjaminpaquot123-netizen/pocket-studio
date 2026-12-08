@@ -199,6 +199,8 @@ object I18n {
         "f41b",
         // Lot F40: a part's sheet says how many places of the song play it.
         "f40",
+        // Lot F24: the welcome's microphone card (a whole verse, nothing built first).
+        "f24",
     )
 
     @Volatile

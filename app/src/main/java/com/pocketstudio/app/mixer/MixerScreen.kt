@@ -707,7 +707,7 @@ internal class WholeTitle {
 
 /**
  * What « Avancé » of the export card holds, said on it closed (chantier 2, G4): « Piste par piste · FLAC · sans limiteur ·
- * MIDI · 48 kHz · 24 bits », a choice made (not the default one) marked to be drawn in orange.
+ * 48 kHz · 24 bits » (the MIDI file is in sight above it, F36), a choice made (not the default one) marked to be drawn in orange.
  */
 internal fun advancedSummary(export: ExportUi): List<com.pocketstudio.ui.Hidden> {
     val stems = export.what == ExportWhat.Stems
@@ -717,7 +717,6 @@ internal fun advancedSummary(export: ExportUi): List<com.pocketstudio.ui.Hidden>
         if (stems) com.pocketstudio.ui.Hidden(tr("avec la sortie générale"), true).takeIf { export.stemsWithMaster }
         // Tour 11, G5: said only when the export really goes without it (M4A and FLAC keep it).
         else com.pocketstudio.ui.Hidden(tr("sans limiteur"), true).takeIf { !export.limited },
-        com.pocketstudio.ui.Hidden(tr("MIDI")),
         com.pocketstudio.ui.Hidden(com.pocketstudio.app.export.finalFileSummary(export), com.pocketstudio.app.export.finalFileChanged(export)),
     )
 }
@@ -737,6 +736,14 @@ internal fun ExportCard(
     val chipColors = pillColors(Neon.Acid)
     NeonCard(modifier, accent = Neon.Acid) {
         SectionLabel(tr("Autres fichiers"), color = Neon.Acid)
+        // Lot F36, SEA-86: the notes as MIDI in plain sight at the top, never at the bottom of « Avancé », folded.
+        // Chantier 2 (G3): a line that makes the file and opens Android's share menu: the shared link row.
+        if (!export.running) {
+            com.pocketstudio.ui.LinkRow(
+                if (hasSong) tr("Créer le fichier MIDI des notes (tout le morceau)") else tr("Créer le fichier MIDI des notes"),
+                onClick = actions.exportMidi, modifier = Modifier.testTag("export_midi"), icon = Icons.Filled.Piano,
+            )
+        }
         // The plain choices first: what, in which format, how it ends. The rest under « Avancé ».
         Text(tr("Quoi"), style = MaterialTheme.typography.bodyMedium)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -818,7 +825,7 @@ internal fun ExportCard(
                 }
             }
         }
-        // Advanced: separate tracks, FLAC, the notes as MIDI. Open by itself when one is in use.
+        // Advanced: separate tracks, FLAC, the file's final form. Open by itself when one is in use.
         var advanced by rememberSaveable { mutableStateOf(export.what == ExportWhat.Stems || export.format == ExportFormat.Flac) }
         // Chantier 2 (G4, recette tel-06): the shared fold, closed it says what it holds (a changed value in orange).
         com.pocketstudio.ui.Disclosure(tr("Avancé"), advancedSummary(export), advanced, { advanced = !advanced },
@@ -868,13 +875,6 @@ internal fun ExportCard(
             pro?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary) }
             // Lot E: the file's final form (rate, bits, dither, range, start and end, stems, tags, report).
             com.pocketstudio.app.export.ExportOptionsPanel(export, hasSong, actions.pro)
-            if (!export.running) {
-                // Chantier 2 (G3): a line that makes the file and opens Android's share menu: the shared link row.
-                com.pocketstudio.ui.LinkRow(
-                    if (hasSong) tr("Créer le fichier MIDI des notes (tout le morceau)") else tr("Créer le fichier MIDI des notes"),
-                    onClick = actions.exportMidi, modifier = Modifier.testTag("export_midi"), icon = Icons.Filled.Piano,
-                )
-            }
         }
         when {
             export.running -> {

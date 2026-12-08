@@ -887,6 +887,13 @@ private fun Grid(
     // Testers (lot « tuto 5 »): placed once when the roll opens and once when a step begins (the user's own
     // « Étape suivante »), never again by itself: the notes written by hand turning into the whole line (the
     // copy) moved the view and its « Do3 » became « Do2 » under the finger.
+    // F48 (SONS-53): a take played low or high opens on its own notes (their middle row a few rows under the top),
+    // not on Do4-Do5 with the melody out of sight; a take already around the usual rows keeps them.
+    val takeTop = clip.notes.map { it.pitch }.sorted().takeIf { it.isNotEmpty() }?.let { p ->
+        val middle = p[p.size / 2]
+        val usual = if (trackName?.let { com.pocketstudio.model.TrackRoles.isBassName(it) } == true) BASS_TOP else 76
+        if (middle in usual - 14..usual) null else (middle + 7).coerceIn(low, high)
+    }
     val step = com.pocketstudio.app.tuto.TutoHints.step
     var placedFor by rememberSaveable { mutableStateOf<String?>(null) }
     var placed by remember { mutableStateOf(false) }
@@ -955,7 +962,7 @@ private fun Grid(
                     hScroll.scrollTo(((first.start / TICK) / barSteps * barPx).roundToInt().coerceAtLeast(0))
                 }
                 placedEarly = if (steady == null) vScroll.value else null
-            } else vScroll.scrollTo(((high - (hintTop ?: if (bassTrack) BASS_TOP else 76)) * rowPx).roundToInt())
+            } else vScroll.scrollTo(((high - (hintTop ?: takeTop ?: if (bassTrack) BASS_TOP else 76)) * rowPx).roundToInt())
         }
         if (key != null) placedFor = key
         placed = true

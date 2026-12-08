@@ -302,3 +302,5 @@
 - 2026-12-08 01:45 UTC · Quota revenu ; F07, F11, F16 relancées par message (reprise sur place).
 - Paquet l33d ROUGE (CI 1059, run 47806605017) : ScreenScanTest census liveCellMenu (CONTRAST 11 > 8) et LiveRemixCellScreenshotTest.remixMenu (11 > 7), cassé par F12 (menu de la cellule Live) ; 44 captures périmées. Lot F12-C (base eq/paquet-l33d) en file, après F02-C.
 - File de réparation, avant tout lot neuf : F02-C (l33c), puis F12-C (l33d).
+- 2026-12-08 · F11 fini (5769dea92, 6,97 $) : DIALOG-123, DIALOG-114, DIALOG-120 tentés ; DIALOG-125 bloqué (SoundLibraryViewModel.kt:1359 songFrom, 1200 defaultRow, 1298 withStyle → lot à rejouer d'abord). Attend un paquet.
+- 2026-12-08 01:48 UTC · Ouvert F02-C (session_014RxrDJe8FUUZAbC2bSPXkg, eq/l33-f02c, base eq/paquet-l33c). Équipes : F07, F16, F02-C. Suivant : F12-C.

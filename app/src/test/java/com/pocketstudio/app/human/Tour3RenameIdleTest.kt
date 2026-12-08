@@ -111,10 +111,7 @@ abstract class Tour3RenameIdleBase(private val theme: String, private val slowOp
             // Tour 9 (lot flash): « Plus tard » sits below the fold, as a finger does the welcome is scrolled to it first
             // (touched unscrolled, the touch was lost and the test went on touching « Mes projets » through the welcome,
             // which a window of its own let it do; drawn over the studio now, the studio under it is out of reach).
-            if (shown("welcome_later")) compose.onNodeWithTag("welcome_later").performScrollTo().performClick()
-            runCatching { compose.waitUntil(20_000) { shown("top_projects") } }.onFailure { e ->
-                throw AssertionError("no « Mes projets » on top: ${startState()}", e)
-            }
+            pastTheStart()
             compose.onNodeWithTag("top_projects").performClick()
             val opened = runCatching { compose.waitUntil(7_000) { compose.onAllNodes(projectMenu).fetchSemanticsNodes().isNotEmpty() } }.isSuccess
             if (opened) break
@@ -178,6 +175,24 @@ abstract class Tour3RenameIdleBase(private val theme: String, private val slowOp
         compose.waitForIdle()
         compose.waitUntil(20_000) { compose.onAllNodes(hasText("Révisions lofi")).fetchSemanticsNodes().isNotEmpty() }
         println("Tour3RenameIdleTest($theme): renamed in ${System.currentTimeMillis() - t0} ms")
+    }
+
+    /**
+     * Lot RENAME-R (CI 1080, 1084): the welcome can come after a first look. The project is read off the main thread
+     * (« Ouverture du projet… », [com.pocketstudio.app.projects.ProjectGate]), which Compose's rest does not wait for.
+     * So, as a person does, look again until « Mes projets » is on top, and touch « Plus tard » whenever the welcome
+     * shows (once the opening's logo is gone, which would only take the touch to skip itself). At most 20 s, else red,
+     * saying what covers the start.
+     */
+    private fun pastTheStart() {
+        val deadline = System.currentTimeMillis() + 20_000
+        while (true) {
+            compose.waitForIdle()
+            if (shown("top_projects")) return
+            if (System.currentTimeMillis() > deadline) throw AssertionError("no « Mes projets » on top after 20 s: ${startState()}")
+            if (shown("welcome_later") && !com.pocketstudio.app.onboarding.Intro.playing) compose.onNodeWithTag("welcome_later").performScrollTo().performClick()
+            else Thread.sleep(20)
+        }
     }
 
     /** What covers the start (the opening's logo, the welcome, « Que veux-tu faire ? »): said when « Mes projets » never shows. */

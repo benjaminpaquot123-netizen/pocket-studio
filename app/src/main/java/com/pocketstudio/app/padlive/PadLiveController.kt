@@ -228,6 +228,8 @@ class PadLiveController(private val vm: RhythmViewModel) {
                 AppLog.add("Pack ${pack.id} : mémoire insuffisante")
             } finally {
                 _busy.value = null
+                // Lot F15, LP-03: a challenge waiting for its « coup » pads starts once the pack brought them.
+                challenge.refresh()
             }
         }
     }

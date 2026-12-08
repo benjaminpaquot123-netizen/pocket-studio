@@ -116,16 +116,10 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-08 · paquet 9 : CI 1073 rouge (Unit tests (shard 1/6), Unit tests (shard 6/6), Unit tests (shard 5/6), Unit tests (shard 4/6), Build, unit tests, screenshots) ; juge 166 (avant 166) ; captures 133 périmées
-  - tête : 4bd8b8bb · paquet suivant : fermé tant que ce n'est pas vert
-  - CI 1073 : Unit tests (shard 1/6) : rouge
-  - CI 1073 : Unit tests (shard 6/6) : rouge
-  - CI 1073 : Unit tests (shard 5/6) : rouge
-  - CI 1073 : Unit tests (shard 4/6) : rouge
-  - CI 1073 : Build, unit tests, screenshots : rouge
-  - CI 1073 : Publish APK : sauté
+- 2026-12-08 · paquet 9 : CI 1074 verte ; juge 166 (avant 166) ; captures 154 périmées
+  - tête : e340ecdc · paquet suivant : fermé tant que ce n'est pas vert
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
-  - captures 133 périmées (travail « Build, unit tests, screenshots »)
+  - captures 154 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
 - 17 h 3z : L27 SESSION FINI 55285fcc (6,57 $, archivée) ; tenté CAPTURES-3/4, MODELE-3/4, SESSION-SYNTH-3 partiel ; bloqués MODELE-1/2 et Couplet PartIntents (→ L30), SORTIE-6, AUDIT-1-4, RET-206c, SYNTH-3 AppRoot:3009 (→ L17). Ajouté au paquet lv (8ed3c4e83 = ccr + L21 + L05 + L27, CI en attente d'une place). Ouvert L30 MODELE session_014RxrDNwzephCfK2N8GLnaA (eq/l30-modele, depuis eq/l27-session).
 - 17 h 4x : paquet er CI 946 ROUGE : ScenariosVraisEcransTabletteTest#theSongIsLeftWhilePlayingForAnotherProjectThenComesBackIntact (autre projet absent de « Mes projets ») + 53 captures du guide changées → extrait envoyé à L17 (bâti sur er). Une place de CI libérée → paquet lv lancé.
@@ -385,3 +379,4 @@
 - 09:55 : F56 fini 0c709631 (6,96 $) : CMA-63, DIALOG-10 faits ; DIALOG-137 bloqué (ScreenHelp.kt:17 + i18n/*/ultra3z5.json, 14 langues ; test rouge 94af5b8f retiré de la tête, texte proposé dans docs/lots/F56.md) ; DIALOG-09 bloqué (ui-components Help.kt:94 + learn/LearnLayer.kt:67, LearnViewModel.kt:76-87). F57 ouvert (session_014RxrDNL3gTxzpb5Uekmemh, eq/l33-f57, base F56 0c709631 : LP-76, LP-75, TUTOA-44, TUTOB-37).
 - 09:58 : F58 fini ac105f20 (6,25 $) : LP-07, SEA-29 faits ; CMA-97 et CMA-96 bloqués (Glossary.kt, LivePadsCard.kt) → AIDE-1. AIDE-1 ouvert (session_014RxrDKXPURE7YVMfaMwraT, eq/l33-aide, base paquet Morceau e340ecdc car Glossary.kt y est modifié : CMA-97, CMA-96, DIALOG-09 ; 3 défauts seulement, DIALOG-137 attend que F58 (hi/ultra3z5.json) entre). Restent de F58 : DIALOG-116, SONS-23.
 - 10:05 : paquet Morceau entré (CI 1074 verte sur e340ecdc, juge 166 = avant, 154 captures périmées) : F38, F38-B, F39, F40, F41, F41-B. Prochain paquet : chaînes finies F52 + F58 + F50.
+- 10:12 : paquet 10 (F52 + F58 + F50) poussé d42eb9b6, CI lancée (conflits : I18n.kt union ; hi/parts.json : libellé de F58 gardé, clé orpheline « jouée %d fois » laissée retirée). Paquet 11 (chaîne F47→F49) poussé df97b00c, CI lancée.

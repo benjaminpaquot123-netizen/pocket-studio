@@ -1,4 +1,12 @@
 {
   "Coller mes. %2$d remplace 1 note (↶ la rend).": "لصق المازورة %2$d يستبدل نوتة واحدة (↶ يعيدها).",
-  "Coller mes. %2$d remplace %1$d notes (↶ les rend).": "لصق المازورة %2$d يستبدل %1$d نوتات (↶ يعيدها)."
+  "Coller mes. %2$d remplace %1$d notes (↶ les rend).": "لصق المازورة %2$d يستبدل %1$d نوتات (↶ يعيدها).",
+  "Outils des notes": "أدوات النوتات",
+  "En rythme 50 % : rapproche les notes de la grille, à moitié : le jeu garde un peu de vie.": "ضبط 50%: يقرّب النوتات من الشبكة إلى النصف، فيبقى في العزف شيء من الحياة.",
+  "100 % : pose chaque note pile sur la grille.": "100%: يضع كل نوتة على الشبكة تمامًا.",
+  "Coller mes. N : pose les notes copiées sur la mesure N, celle allumée sur la règle.": "لصق المازورة N: يضع النوتات المنسوخة في المازورة N، المضيئة على المسطرة.",
+  "Legato : chaque note choisie dure jusqu'à la suivante, sans trou.": "Legato: كل نوتة مختارة تستمر حتى التالية، بلا فراغ.",
+  "Humaniser : décale un peu le moment et la force des notes choisies, pour un jeu moins robot.": "Humanize: يزيح توقيت النوتات المختارة وقوتها قليلًا، ليبدو العزف أقل آلية.",
+  "Remettre en rythme : pose les notes choisies pile sur la grille.": "إعادة إلى الإيقاع: يضع النوتات المختارة على الشبكة تمامًا.",
+  "Comme joué : remet les notes là où tu les as jouées.": "كما عُزفت: يعيد النوتات إلى حيث عزفتها."
 }

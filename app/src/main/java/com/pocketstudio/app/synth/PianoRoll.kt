@@ -553,6 +553,7 @@ fun PianoRoll(
                 // « Bas… » under the fading edge). The row still scrolls: wrapped, its extra line pushed the grid out of a
                 // phone's screen (the portal's self-test, BenchTour1Test).
                 ToolRow(tablet, spacing = 2.dp) {
+                    RollToolsHelp()
                     // Testers (lot « tuto 5 »): « Accords » first, in sight (it was the last of a row cut at the edge).
                     FilterChip(selected = chordMode, onClick = { chordMode = !chordMode; chordByTuto = false }, label = { Text(tr("Accords")) }, colors = chipColors,
                         modifier = Modifier.testTag("chord_mode"))
@@ -681,6 +682,7 @@ private fun SelectionBar(
             TextButton(onClick = { apply(NoteEdits.shift(clip, selection, grid), "sel-move") }, enabled = any) { Text("▶") }
         }
         ToolRow(wrap, spacing = 2.dp) {
+            RollToolsHelp()
             TextButton(
                 onClick = {
                     // Like a paste: copies that do not fit in the loop are said, not silently lost.
@@ -1606,6 +1608,26 @@ internal fun isTablet(): Boolean = androidx.compose.ui.platform.LocalConfigurati
 
 /** A row of tools: one line that scrolls on a phone, wrapped lines on a tablet ([wrap]). */
 @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+/**
+ * L03 (SONS-37): a « ? » first in the tool rows says what In time, 100 %, Paste, Legato, Humanize, Back in time and
+ * As played do (their names alone did not say it).
+ */
+@Composable
+private fun RollToolsHelp() {
+    val lines = listOf(
+        tr("En rythme 50 % : rapproche les notes de la grille, à moitié : le jeu garde un peu de vie."),
+        tr("100 % : pose chaque note pile sur la grille."),
+        tr("Coller mes. N : pose les notes copiées sur la mesure N, celle allumée sur la règle."),
+        tr("Legato : chaque note choisie dure jusqu'à la suivante, sans trou."),
+        tr("Humaniser : décale un peu le moment et la force des notes choisies, pour un jeu moins robot."),
+        tr("Remettre en rythme : pose les notes choisies pile sur la grille."),
+        tr("Comme joué : remet les notes là où tu les as jouées."),
+    )
+    Box(Modifier.height(40.dp), contentAlignment = Alignment.Center) {
+        HelpDot(Help(tr("Outils des notes"), lines.joinToString("\n") { "• $it" }), about = listOf("quantize_50", "quantize_100", "sel_paste"))
+    }
+}
+
 @Composable
 private fun ToolRow(wrap: Boolean, spacing: androidx.compose.ui.unit.Dp = 6.dp, content: @Composable () -> Unit) {
     if (wrap) {

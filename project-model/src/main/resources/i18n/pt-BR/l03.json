@@ -1,4 +1,12 @@
 {
   "Coller mes. %2$d remplace 1 note (↶ la rend).": "Colar comp. %2$d substitui 1 nota (↶ traz de volta).",
-  "Coller mes. %2$d remplace %1$d notes (↶ les rend).": "Colar comp. %2$d substitui %1$d notas (↶ traz de volta)."
+  "Coller mes. %2$d remplace %1$d notes (↶ les rend).": "Colar comp. %2$d substitui %1$d notas (↶ traz de volta).",
+  "Outils des notes": "Ferramentas de notas",
+  "En rythme 50 % : rapproche les notes de la grille, à moitié : le jeu garde un peu de vie.": "No ritmo 50%: aproxima as notas da grade pela metade, o jeito de tocar continua vivo.",
+  "100 % : pose chaque note pile sur la grille.": "100%: põe cada nota bem na grade.",
+  "Coller mes. N : pose les notes copiées sur la mesure N, celle allumée sur la règle.": "Colar comp. N: põe as notas copiadas no compasso N, o aceso na régua.",
+  "Legato : chaque note choisie dure jusqu'à la suivante, sans trou.": "Legato: cada nota escolhida dura até a próxima, sem buraco.",
+  "Humaniser : décale un peu le moment et la force des notes choisies, pour un jeu moins robot.": "Humanizar: muda um pouco o momento e a força das notas escolhidas, para soar menos robô.",
+  "Remettre en rythme : pose les notes choisies pile sur la grille.": "Voltar ao ritmo: põe as notas escolhidas bem na grade.",
+  "Comme joué : remet les notes là où tu les as jouées.": "Como tocado: devolve as notas para onde você as tocou."
 }

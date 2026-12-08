@@ -1,4 +1,12 @@
 {
   "Coller mes. %2$d remplace 1 note (↶ la rend).": "%2$d마디에 붙여넣으면 노트 1개가 바뀌어요(↶로 되돌려요).",
-  "Coller mes. %2$d remplace %1$d notes (↶ les rend).": "%2$d마디에 붙여넣으면 노트 %1$d개가 바뀌어요(↶로 되돌려요)."
+  "Coller mes. %2$d remplace %1$d notes (↶ les rend).": "%2$d마디에 붙여넣으면 노트 %1$d개가 바뀌어요(↶로 되돌려요).",
+  "Outils des notes": "노트 도구",
+  "En rythme 50 % : rapproche les notes de la grille, à moitié : le jeu garde un peu de vie.": "박자 맞춤 50%: 노트를 그리드 쪽으로 절반만 옮겨요. 연주의 느낌이 조금 남아요.",
+  "100 % : pose chaque note pile sur la grille.": "100%: 모든 노트를 그리드에 딱 맞춰요.",
+  "Coller mes. N : pose les notes copiées sur la mesure N, celle allumée sur la règle.": "N마디에 붙여넣기: 복사한 노트를 눈금자에 불이 켜진 N마디에 놓아요.",
+  "Legato : chaque note choisie dure jusqu'à la suivante, sans trou.": "레가토: 고른 노트가 다음 노트까지 이어져요. 빈틈이 없어요.",
+  "Humaniser : décale un peu le moment et la force des notes choisies, pour un jeu moins robot.": "휴머나이즈: 고른 노트의 타이밍과 세기를 조금 흔들어서 덜 기계처럼 들려요.",
+  "Remettre en rythme : pose les notes choisies pile sur la grille.": "다시 박자에: 고른 노트를 그리드에 딱 맞춰요.",
+  "Comme joué : remet les notes là où tu les as jouées.": "연주한 대로: 노트를 연주한 자리로 되돌려요."
 }

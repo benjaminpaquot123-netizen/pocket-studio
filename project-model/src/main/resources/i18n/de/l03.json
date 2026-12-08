@@ -1,4 +1,12 @@
 {
   "Coller mes. %2$d remplace 1 note (↶ la rend).": "Takt %2$d einfügen ersetzt 1 Note (↶ holt sie zurück).",
-  "Coller mes. %2$d remplace %1$d notes (↶ les rend).": "Takt %2$d einfügen ersetzt %1$d Noten (↶ holt sie zurück)."
+  "Coller mes. %2$d remplace %1$d notes (↶ les rend).": "Takt %2$d einfügen ersetzt %1$d Noten (↶ holt sie zurück).",
+  "Outils des notes": "Noten-Werkzeuge",
+  "En rythme 50 % : rapproche les notes de la grille, à moitié : le jeu garde un peu de vie.": "Im Takt 50 %: rückt die Noten halb ans Raster, das Spiel bleibt lebendig.",
+  "100 % : pose chaque note pile sur la grille.": "100 %: setzt jede Note genau aufs Raster.",
+  "Coller mes. N : pose les notes copiées sur la mesure N, celle allumée sur la règle.": "Takt N einfügen: setzt die kopierten Noten in Takt N, den auf dem Lineal leuchtenden.",
+  "Legato : chaque note choisie dure jusqu'à la suivante, sans trou.": "Legato: jede gewählte Note klingt bis zur nächsten, ohne Lücke.",
+  "Humaniser : décale un peu le moment et la force des notes choisies, pour un jeu moins robot.": "Humanisieren: verschiebt Zeitpunkt und Stärke der gewählten Noten ein wenig, damit es weniger nach Roboter klingt.",
+  "Remettre en rythme : pose les notes choisies pile sur la grille.": "Wieder im Takt: setzt die gewählten Noten genau aufs Raster.",
+  "Comme joué : remet les notes là où tu les as jouées.": "Wie gespielt: setzt die Noten dahin zurück, wo du sie gespielt hast."
 }

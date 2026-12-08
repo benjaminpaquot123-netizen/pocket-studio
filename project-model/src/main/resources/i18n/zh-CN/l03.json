@@ -1,4 +1,12 @@
 {
   "Coller mes. %2$d remplace 1 note (↶ la rend).": "粘贴到第 %2$d 小节会替换 1 个音符（↶ 可找回）。",
-  "Coller mes. %2$d remplace %1$d notes (↶ les rend).": "粘贴到第 %2$d 小节会替换 %1$d 个音符（↶ 可找回）。"
+  "Coller mes. %2$d remplace %1$d notes (↶ les rend).": "粘贴到第 %2$d 小节会替换 %1$d 个音符（↶ 可找回）。",
+  "Outils des notes": "音符工具",
+  "En rythme 50 % : rapproche les notes de la grille, à moitié : le jeu garde un peu de vie.": "对齐 50%：把音符向网格靠近一半，演奏仍保留一点生气。",
+  "100 % : pose chaque note pile sur la grille.": "100%：把每个音符正好放到网格上。",
+  "Coller mes. N : pose les notes copiées sur la mesure N, celle allumée sur la règle.": "粘贴到第 N 小节：把复制的音符放到第 N 小节，也就是标尺上亮起的那一节。",
+  "Legato : chaque note choisie dure jusqu'à la suivante, sans trou.": "连奏：每个选中的音符一直延续到下一个，没有空隙。",
+  "Humaniser : décale un peu le moment et la force des notes choisies, pour un jeu moins robot.": "人性化：稍微错开选中音符的时间和力度，听起来不那么像机器。",
+  "Remettre en rythme : pose les notes choisies pile sur la grille.": "重新对齐：把选中的音符正好放到网格上。",
+  "Comme joué : remet les notes là où tu les as jouées.": "按演奏：把音符放回你弹的位置。"
 }

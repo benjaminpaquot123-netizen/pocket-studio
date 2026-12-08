@@ -1,4 +1,12 @@
 {
   "Coller mes. %2$d remplace 1 note (↶ la rend).": "Tempel birama %2$d mengganti 1 not (↶ mengembalikannya).",
-  "Coller mes. %2$d remplace %1$d notes (↶ les rend).": "Tempel birama %2$d mengganti %1$d not (↶ mengembalikannya)."
+  "Coller mes. %2$d remplace %1$d notes (↶ les rend).": "Tempel birama %2$d mengganti %1$d not (↶ mengembalikannya).",
+  "Outils des notes": "Alat not",
+  "En rythme 50 % : rapproche les notes de la grille, à moitié : le jeu garde un peu de vie.": "Sesuai irama 50%: mendekatkan not ke grid setengah jalan, permainan tetap hidup.",
+  "100 % : pose chaque note pile sur la grille.": "100%: menaruh setiap not pas di grid.",
+  "Coller mes. N : pose les notes copiées sur la mesure N, celle allumée sur la règle.": "Tempel birama N: menaruh not yang disalin di birama N, yang menyala di penggaris.",
+  "Legato : chaque note choisie dure jusqu'à la suivante, sans trou.": "Legato: setiap not yang dipilih berbunyi sampai not berikutnya, tanpa jeda.",
+  "Humaniser : décale un peu le moment et la force des notes choisies, pour un jeu moins robot.": "Humanize: sedikit menggeser waktu dan kekuatan not yang dipilih, supaya tidak terdengar seperti robot.",
+  "Remettre en rythme : pose les notes choisies pile sur la grille.": "Kembali ke irama: menaruh not yang dipilih pas di grid.",
+  "Comme joué : remet les notes là où tu les as jouées.": "Seperti dimainkan: mengembalikan not ke tempat kamu memainkannya."
 }

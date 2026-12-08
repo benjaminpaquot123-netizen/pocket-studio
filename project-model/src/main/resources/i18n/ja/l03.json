@@ -1,4 +1,12 @@
 {
   "Coller mes. %2$d remplace 1 note (↶ la rend).": "%2$d 小節目に貼り付けると 1 個のノートが置き換わります（↶で戻せます）。",
-  "Coller mes. %2$d remplace %1$d notes (↶ les rend).": "%2$d 小節目に貼り付けると %1$d 個のノートが置き換わります（↶で戻せます）。"
+  "Coller mes. %2$d remplace %1$d notes (↶ les rend).": "%2$d 小節目に貼り付けると %1$d 個のノートが置き換わります（↶で戻せます）。",
+  "Outils des notes": "ノートのツール",
+  "En rythme 50 % : rapproche les notes de la grille, à moitié : le jeu garde un peu de vie.": "リズム補正 50%：ノートをグリッドへ半分だけ寄せます。演奏の味が少し残ります。",
+  "100 % : pose chaque note pile sur la grille.": "100%：すべてのノートをグリッドにぴったり置きます。",
+  "Coller mes. N : pose les notes copiées sur la mesure N, celle allumée sur la règle.": "N 小節目に貼り付け：コピーしたノートを、ルーラーで光っている N 小節目に置きます。",
+  "Legato : chaque note choisie dure jusqu'à la suivante, sans trou.": "レガート：選んだノートを次のノートまで伸ばし、すき間をなくします。",
+  "Humaniser : décale un peu le moment et la force des notes choisies, pour un jeu moins robot.": "ヒューマナイズ：選んだノートのタイミングと強さを少しずらし、機械っぽさを減らします。",
+  "Remettre en rythme : pose les notes choisies pile sur la grille.": "リズムに戻す：選んだノートをグリッドにぴったり置きます。",
+  "Comme joué : remet les notes là où tu les as jouées.": "弾いたとおり：ノートを弾いた位置に戻します。"
 }

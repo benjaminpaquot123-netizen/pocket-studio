@@ -1,4 +1,12 @@
 {
   "Coller mes. %2$d remplace 1 note (↶ la rend).": "Plak maat %2$d vervangt 1 noot (↶ brengt hem terug).",
-  "Coller mes. %2$d remplace %1$d notes (↶ les rend).": "Plak maat %2$d vervangt %1$d noten (↶ brengt ze terug)."
+  "Coller mes. %2$d remplace %1$d notes (↶ les rend).": "Plak maat %2$d vervangt %1$d noten (↶ brengt ze terug).",
+  "Outils des notes": "Notengereedschap",
+  "En rythme 50 % : rapproche les notes de la grille, à moitié : le jeu garde un peu de vie.": "In de maat 50%: schuift de noten half naar het raster, het spel blijft levendig.",
+  "100 % : pose chaque note pile sur la grille.": "100%: zet elke noot precies op het raster.",
+  "Coller mes. N : pose les notes copiées sur la mesure N, celle allumée sur la règle.": "Plak maat N: zet de gekopieerde noten op maat N, de verlichte op de liniaal.",
+  "Legato : chaque note choisie dure jusqu'à la suivante, sans trou.": "Legato: elke gekozen noot klinkt tot de volgende, zonder gat.",
+  "Humaniser : décale un peu le moment et la force des notes choisies, pour un jeu moins robot.": "Humaniseren: verschuift het moment en de kracht van de gekozen noten een beetje, zodat het minder robotachtig klinkt.",
+  "Remettre en rythme : pose les notes choisies pile sur la grille.": "Weer in de maat: zet de gekozen noten precies op het raster.",
+  "Comme joué : remet les notes là où tu les as jouées.": "Zoals gespeeld: zet de noten terug waar je ze speelde."
 }

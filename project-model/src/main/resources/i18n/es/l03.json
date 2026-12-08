@@ -1,4 +1,12 @@
 {
   "Coller mes. %2$d remplace 1 note (↶ la rend).": "Pegar compás %2$d reemplaza 1 nota (↶ la devuelve).",
-  "Coller mes. %2$d remplace %1$d notes (↶ les rend).": "Pegar compás %2$d reemplaza %1$d notas (↶ las devuelve)."
+  "Coller mes. %2$d remplace %1$d notes (↶ les rend).": "Pegar compás %2$d reemplaza %1$d notas (↶ las devuelve).",
+  "Outils des notes": "Herramientas de notas",
+  "En rythme 50 % : rapproche les notes de la grille, à moitié : le jeu garde un peu de vie.": "A tiempo 50 %: acerca las notas a la cuadrícula a medias, la interpretación guarda algo de vida.",
+  "100 % : pose chaque note pile sur la grille.": "100 %: pone cada nota justo en la cuadrícula.",
+  "Coller mes. N : pose les notes copiées sur la mesure N, celle allumée sur la règle.": "Pegar compás N: pone las notas copiadas en el compás N, el iluminado en la regla.",
+  "Legato : chaque note choisie dure jusqu'à la suivante, sans trou.": "Legato: cada nota elegida dura hasta la siguiente, sin hueco.",
+  "Humaniser : décale un peu le moment et la force des notes choisies, pour un jeu moins robot.": "Humanizar: mueve un poco el momento y la fuerza de las notas elegidas, para sonar menos robot.",
+  "Remettre en rythme : pose les notes choisies pile sur la grille.": "Volver a tiempo: pone las notas elegidas justo en la cuadrícula.",
+  "Comme joué : remet les notes là où tu les as jouées.": "Como se tocó: devuelve las notas a donde las tocaste."
 }

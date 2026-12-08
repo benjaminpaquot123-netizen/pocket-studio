@@ -1,4 +1,12 @@
 {
   "Coller mes. %2$d remplace 1 note (↶ la rend).": "Incolla batt. %2$d sostituisce 1 nota (↶ la riporta).",
-  "Coller mes. %2$d remplace %1$d notes (↶ les rend).": "Incolla batt. %2$d sostituisce %1$d note (↶ le riporta)."
+  "Coller mes. %2$d remplace %1$d notes (↶ les rend).": "Incolla batt. %2$d sostituisce %1$d note (↶ le riporta).",
+  "Outils des notes": "Strumenti delle note",
+  "En rythme 50 % : rapproche les notes de la grille, à moitié : le jeu garde un peu de vie.": "A tempo 50%: avvicina le note alla griglia a metà, il suonato resta vivo.",
+  "100 % : pose chaque note pile sur la grille.": "100%: mette ogni nota esattamente sulla griglia.",
+  "Coller mes. N : pose les notes copiées sur la mesure N, celle allumée sur la règle.": "Incolla batt. N: mette le note copiate sulla battuta N, quella accesa sul righello.",
+  "Legato : chaque note choisie dure jusqu'à la suivante, sans trou.": "Legato: ogni nota scelta dura fino alla successiva, senza buchi.",
+  "Humaniser : décale un peu le moment et la force des notes choisies, pour un jeu moins robot.": "Umanizza: sposta un po' il momento e la forza delle note scelte, per un suono meno da robot.",
+  "Remettre en rythme : pose les notes choisies pile sur la grille.": "Rimetti a tempo: mette le note scelte esattamente sulla griglia.",
+  "Comme joué : remet les notes là où tu les as jouées.": "Come suonato: rimette le note dove le hai suonate."
 }

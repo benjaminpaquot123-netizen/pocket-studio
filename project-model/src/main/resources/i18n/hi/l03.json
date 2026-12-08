@@ -1,4 +1,12 @@
 {
   "Coller mes. %2$d remplace 1 note (↶ la rend).": "बार %2$d पेस्ट करने से 1 नोट बदल जाएगा (↶ उसे वापस लाता है)।",
-  "Coller mes. %2$d remplace %1$d notes (↶ les rend).": "बार %2$d पेस्ट करने से %1$d नोट बदल जाएँगे (↶ उन्हें वापस लाता है)।"
+  "Coller mes. %2$d remplace %1$d notes (↶ les rend).": "बार %2$d पेस्ट करने से %1$d नोट बदल जाएँगे (↶ उन्हें वापस लाता है)।",
+  "Outils des notes": "नोट के टूल",
+  "En rythme 50 % : rapproche les notes de la grille, à moitié : le jeu garde un peu de vie.": "रिदम में 50%: नोट्स को ग्रिड की ओर आधा खिसकाता है, बजाने में थोड़ी जान बची रहती है।",
+  "100 % : pose chaque note pile sur la grille.": "100%: हर नोट को ठीक ग्रिड पर रखता है।",
+  "Coller mes. N : pose les notes copiées sur la mesure N, celle allumée sur la règle.": "बार N पेस्ट करो: कॉपी किए नोट्स को बार N पर रखता है, जो रूलर पर जलता है।",
+  "Legato : chaque note choisie dure jusqu'à la suivante, sans trou.": "Legato: चुना हर नोट अगले नोट तक बजता है, बीच में खाली जगह नहीं।",
+  "Humaniser : décale un peu le moment et la force des notes choisies, pour un jeu moins robot.": "ह्यूमनाइज़: चुने नोट्स का समय और ज़ोर थोड़ा बदलता है, ताकि रोबोट जैसा न लगे।",
+  "Remettre en rythme : pose les notes choisies pile sur la grille.": "फिर से रिदम में: चुने नोट्स को ठीक ग्रिड पर रखता है।",
+  "Comme joué : remet les notes là où tu les as jouées.": "जैसे बजाया: नोट्स को वहीं लौटाता है जहाँ तुमने बजाए थे।"
 }

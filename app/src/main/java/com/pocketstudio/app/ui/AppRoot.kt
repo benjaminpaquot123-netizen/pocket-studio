@@ -203,6 +203,7 @@ import com.pocketstudio.app.session.SessionScreenUi
 import com.pocketstudio.model.Scene
 import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.copyOf
+import com.pocketstudio.model.firstEmptyScene
 import com.pocketstudio.app.mixer.AutomationActions
 import com.pocketstudio.app.mixer.AutomationUi
 import com.pocketstudio.app.remix.RemixScreen
@@ -439,6 +440,10 @@ fun AppRoot() {
     val navPrefs = remember { NavPrefs(context) }
     var lastSons by rememberSaveable { mutableStateOf(navPrefs.lastSons) }
     var partsView by rememberSaveable { mutableStateOf(navPrefs.partsView) }
+    // SEA-03: the part a « copy » made and the part it was copied from, so the message names that one
+    // (Project.copyOf finds the first identical part, which may be another one with the same music).
+    var copyTarget by rememberSaveable { mutableStateOf(-1) }
+    var copySource by rememberSaveable { mutableStateOf(-1) }
     LaunchedEffect(tab) {
         // A touch that just changed the screen: its double tap's second touch is not for the new one.
         DoubleTouchGuard.screenChanged(android.os.SystemClock.uptimeMillis())
@@ -3108,7 +3113,7 @@ fun AppRoot() {
                                     playing = transport.playing,
                                     tempoBpm = project.tempoBpm,
                                     beatsPerBar = project.beatsPerBar,
-                                    sceneInfo = sceneInfo(project),
+                                    sceneInfo = sceneInfo(project, copyTarget to copySource),
                                     rows = timelineRows(project),
                                     upcoming = if (transport.playing) sessionUi.upcoming(project.song.size, project.songLoops, songLoop) else -1,
                                     songLoops = project.songLoops,
@@ -3133,7 +3138,14 @@ fun AppRoot() {
                                     moveScene = rhythmVm::moveScene,
                                     addPart = rhythmVm::addSongPart,
                                     insertPart = rhythmVm::insertSongPart,
-                                    newPart = rhythmVm::newSongPart,
+                                    newPart = { copy, at ->
+                                        val before = rhythmVm.project.value
+                                        val target = before.firstEmptyScene()
+                                        rhythmVm.newSongPart(copy, at)
+                                        if (copy && target != null && rhythmVm.project.value.scene == target) {
+                                            copyTarget = target; copySource = before.scene
+                                        }
+                                    },
                                     duplicatePart = rhythmVm::duplicateSongPart,
                                     movePart = rhythmVm::moveSongPart,
                                     removePart = rhythmVm::removeSongPart,
@@ -4374,13 +4386,19 @@ internal fun sceneChip(p: Project): SceneChipUi {
 }
 
 /** What the scene shown is, in a sentence: new and empty, a fresh copy of another, or nothing to say. */
-internal fun sceneInfo(p: Project): String {
+internal fun sceneInfo(p: Project, copied: Pair<Int, Int>? = null): String {
     val name = Scene.NAMES[p.scene]
     val all = p.allScenes
+    // The part this one was just copied from, while both still hold the same music (SEA-03).
+    val source = copied?.takeIf { it.first == p.scene }?.second?.takeIf { src ->
+        val a = all.getOrNull(src)
+        val b = all.getOrNull(p.scene)
+        a != null && b != null && !b.isEmpty && a.copy(name = "", label = "") == b.copy(name = "", label = "")
+    }
     val global = if (p.audioTracks.any { it.clip != null } || p.remix.setId != null) " " + tr("Les pistes audio et le remix jouent dans toutes les parties.") else ""
     return when {
         all.getOrNull(p.scene)?.isEmpty != false -> tr("Partie %s : nouvelle et vide. Remplis-la dans Rythme, Acide ou Synthé.", name) + global
-        else -> p.copyOf(p.scene)?.let { tr("Partie %1\$s : copie de la partie %2\$s. Change-la pour en faire une variante, ou « Vider ».", name, Scene.NAMES[it]) } ?: ""
+        else -> (source ?: p.copyOf(p.scene))?.let { tr("Partie %1\$s : copie de la partie %2\$s. Change-la pour en faire une variante, ou « Vider ».", name, Scene.NAMES[it]) } ?: ""
     }
 }
 

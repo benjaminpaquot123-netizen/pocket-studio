@@ -467,6 +467,9 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
         // keep the sheet open and it follows its part to its new place.
         var openPart by rememberSaveable { mutableStateOf(-1) }
         var renameScene by rememberSaveable { mutableStateOf(-1) }
+        // F38, DIALOG-38: what a « Dupliquer » made, said here (the sheet is gone), until the song changes again.
+        var copySaid by remember { mutableStateOf<Pair<Int, String>?>(null) }
+        val copied: (Int) -> Unit = { i -> copySaid = (ui.song.size + 1) to copySaidText(ui.title(ui.song[i].scene)) }
         val seen = HashMap<Int, Int>()
         // A part just added to a row of its own part shows open: the new part is in view, not folded away (T9 add).
         val growth = remember { SectionGrowth(ui.song.size) }
@@ -491,7 +494,7 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
                         if (open && sectionKey == growth.key) { growth.key = null; refold++ }
                         opened = if (open) opened - sectionKey else opened + sectionKey
                     },
-                    insertAfter = { inserting = it },
+                    insertAfter = { inserting = it }, copied = copied,
                     modifier = if (!open && section.last == ui.song.lastIndex) lastModifier else Modifier) }
                 if (open) section.forEach { i -> key(i) {
                     PartRow(i, ui.song[i], ui, actions, openSheet = { openPart = i },
@@ -499,8 +502,11 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
                 } }
             }
         }
+        copySaid?.takeIf { it.first == ui.song.size }?.let { (_, text) ->
+            Text(text, style = MaterialTheme.typography.bodyMedium, color = Neon.Cyan, modifier = Modifier.padding(vertical = 4.dp).testTag("part_copy_said"))
+        }
         if (openPart in ui.song.indices) PartSheetHost(openPart, ui.song[openPart], ui, actions, insertAfter = { inserting = it },
-            close = { openPart = -1 }, rename = { renameScene = ui.song[openPart].scene }, moved = { openPart = it })
+            close = { openPart = -1 }, rename = { renameScene = ui.song[openPart].scene }, moved = { openPart = it }, copied = copied)
         // Round 3, n° 35: the part's name, from its own sheet (its brick's name: every part of that brick is renamed).
         if (renameScene >= 0) RenameSceneDialog(renameScene, ui.label(renameScene), onDone = { label -> actions.rename(renameScene, label); renameScene = -1 }, onDismiss = { renameScene = -1 })
         // Testers (lot « tuto 3 »): each part added pushes these buttons down (a row more above, the chords' strip).
@@ -876,7 +882,7 @@ private fun PartRow(i: Int, part: SongPart, ui: SessionScreenUi, actions: Sessio
 
 /** The sheet of part [i] (intentions, move, copy, remove); [close] when it is done or the part is gone. */
 @Composable
-private fun PartSheetHost(i: Int, part: SongPart, ui: SessionScreenUi, actions: SessionActions, insertAfter: (Int) -> Unit, close: () -> Unit, rename: () -> Unit, moved: (Int) -> Unit) {
+private fun PartSheetHost(i: Int, part: SongPart, ui: SessionScreenUi, actions: SessionActions, insertAfter: (Int) -> Unit, close: () -> Unit, rename: () -> Unit, moved: (Int) -> Unit, copied: (Int) -> Unit = {}) {
     val sheet = ui.sheet(i)
     if (sheet == null) {
         LaunchedEffect(Unit) { close() }
@@ -890,7 +896,7 @@ private fun PartSheetHost(i: Int, part: SongPart, ui: SessionScreenUi, actions: 
             whatPlays = { actions.whatPlays(part.scene) },
             moveUp = if (i > 0) ({ actions.movePart(i, i - 1); moved(i - 1) }) else null,
             moveDown = if (i < ui.song.lastIndex) ({ actions.movePart(i, i + 1); moved(i + 1) }) else null,
-            duplicate = if (!full) ({ actions.duplicatePart(i) }) else null,
+            duplicate = if (!full) ({ copied(i); actions.duplicatePart(i) }) else null,
             insertAfter = if (!full) ({ insertAfter(i) }) else null,
             remove = { actions.removePart(i) },
             rename = rename,
@@ -904,7 +910,7 @@ private fun PartSheetHost(i: Int, part: SongPart, ui: SessionScreenUi, actions: 
  * [scene]: ▶ plays from its first piece, a touch shows or hides the pieces (each with its own row and sheet).
  */
 @Composable
-private fun SectionRow(section: IntRange, scene: Int, ui: SessionScreenUi, actions: SessionActions, open: Boolean, toggle: () -> Unit, insertAfter: (Int) -> Unit, modifier: Modifier = Modifier) {
+private fun SectionRow(section: IntRange, scene: Int, ui: SessionScreenUi, actions: SessionActions, open: Boolean, toggle: () -> Unit, insertAfter: (Int) -> Unit, copied: (Int) -> Unit = {}, modifier: Modifier = Modifier) {
     var sheetOpen by rememberSaveable { mutableStateOf(false) }
     var renamePart by rememberSaveable { mutableStateOf(false) }
     val first = ui.song[section.first]
@@ -962,7 +968,7 @@ private fun SectionRow(section: IntRange, scene: Int, ui: SessionScreenUi, actio
         }
     }
     // A folded row's sheet names its first piece: a move takes that piece out of the row, so the sheet closes.
-    if (sheetOpen && !open) PartSheetHost(section.first, first, ui, actions, insertAfter, close = { sheetOpen = false }, rename = { renamePart = true }, moved = { sheetOpen = false })
+    if (sheetOpen && !open) PartSheetHost(section.first, first, ui, actions, insertAfter, close = { sheetOpen = false }, rename = { renamePart = true }, moved = { sheetOpen = false }, copied = copied)
     if (renamePart) RenameSceneDialog(first.scene, ui.label(first.scene), onDone = { label -> actions.rename(first.scene, label); renamePart = false }, onDismiss = { renamePart = false })
 }
 
@@ -1285,6 +1291,10 @@ internal fun RenameSceneDialog(index: Int, current: String, onDone: (String) -> 
 }
 
 /** A part's stored name as the naming field shows it: a section in the app's language (« Ritornello »), any other name as typed. */
+/** F38, DIALOG-38: a copy plays the same part (same notes): said, with how to make it its own. */
+internal fun copySaidText(title: String): String =
+    tr("Copie de « %s » ajoutée juste après. Elle est liée : changer l'une change l'autre (« Celle-ci seulement » la rend à part).", title)
+
 internal fun shownSection(stored: String): String = Scene.shownLabel(stored)
 
 /** What the naming field holds, as the part keeps it: a section said in the app's language back to its section (« Refrain »). */

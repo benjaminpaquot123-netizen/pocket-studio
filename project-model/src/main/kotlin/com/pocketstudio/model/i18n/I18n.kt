@@ -214,10 +214,8 @@ object I18n {
         "Sub" to "Basse profonde", "Sub drop" to "Chute grave", "Quantifier" to "Remettre en rythme",
         "Lead qui crie" to "Mélodie qui crie", "Lead chiptune" to "Mélodie chiptune", "Lead filtré" to "Mélodie filtrée",
         "Lead hyperpop" to "Mélodie hyperpop", "Lead / mélodie" to "Mélodie", "Lead 2 (sawtooth)" to "Mélodie 2 (dents de scie)",
-        // Audit ultra round 2, n° 28 (seats A a, B b): the pads, the tempo and the takes' tools said in the person's words.
-        "Kick" to "Grosse caisse 1", "Kick 2" to "Grosse caisse 2", "Kick studio" to "Grosse caisse studio", "Kick dur" to "Grosse caisse sèche",
-        "Rumble" to "Grondement grave", "Clap" to "Claquement de mains", "Rim" to "Bord de caisse", "Cowbell" to "Cloche",
-        "Shaker" to "Maracas", "Zap" to "Laser", "Kicks" to "Grosses caisses", "Claps" to "Claquements de mains",
+        // Audit ultra round 2, n° 28 (seats A a, B b): the tempo and the takes' tools said in the person's words.
+        // CMA-99: the pads keep their names (« Kick » stays « Kick »): the pad, the tutorial and the sound list say one word.
         "BPM" to "Tempo", "Tempo : %d BPM" to "Tempo : %d battements par minute",
         "Normaliser" to "Volume au max", "Inverser" to "À l'envers",
     )
@@ -283,12 +281,21 @@ object I18n {
     /** The app's own word of each everyday one (the first when several give it). */
     private val everydayReverse: Map<String, String> by lazy { EVERYDAY.entries.reversed().associate { it.value to it.key } }
 
+    /** Every word of the Mode simple's list, the app's and the everyday ones. */
+    private val everydayWords: Set<String> by lazy { EVERYDAY.keys + EVERYDAY.values }
+
     /**
      * The French text a shown text was translated from (itself when unknown): a key that stays the
      * same in every language, and with the Mode simple's words on (« Mélodie » is shown for « Lead »).
      */
     fun frenchOf(shown: String): String {
-        val fr = if (lang == Lang.FR) shown else reverse.getOrPut(lang) { table(lang).entries.associate { it.value to it.key } }[shown] ?: shown
+        // CMA-99: several keys with one translation (ja « Kick », « Kicks » and « Le kick » = « キック »): a word of the
+        // Mode simple's list wins (« Remettre en rythme » over « Remise en rythme »), else the shortest, the name itself.
+        val fr = if (lang == Lang.FR) shown else reverse.getOrPut(lang) {
+            table(lang).entries.groupBy({ it.value }, { it.key }).mapValues { (_, keys) ->
+                keys.firstOrNull { it in everydayWords } ?: keys.minBy { it.length }
+            }
+        }[shown] ?: shown
         return if (everyday) everydayReverse[fr] ?: fr else fr
     }
 }

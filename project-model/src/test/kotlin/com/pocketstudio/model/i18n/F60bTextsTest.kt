@@ -27,4 +27,13 @@ class F60bTextsTest {
             inLang(Lang.EN, "Les pads sonnent, les cases gardent les coups."),
         )
     }
+
+    /** SONS-41: once the pattern is placed, the line says what « Copier » does next and never ends on « : ». */
+    @Test
+    fun thePatternPlacedLineNeverEndsOnAColon() {
+        for (lang in listOf(Lang.EN, Lang.HI, Lang.JA)) {
+            val said = inLang(lang, "Motif posé ! La suite se copie :").trim()
+            assertFalse("$lang: $said", said.endsWith(":") || said.endsWith("："))
+        }
+    }
 }

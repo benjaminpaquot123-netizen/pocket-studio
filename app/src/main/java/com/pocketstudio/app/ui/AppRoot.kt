@@ -1973,8 +1973,12 @@ fun AppRoot() {
     var tutoHidesFirst by remember { mutableStateOf(false) }
     // Round 2, n° 25: « Réglages du son » of a track's menu, asked (each touch rings the settings once more).
     var soundSettingsAsked by remember { mutableIntStateOf(0) }
+    // DIALOG-82: read while the chips are built, so a sound kept under a new name shows it at once.
+    val keptFavorites by rhythmVm.favorites.collectAsStateWithLifecycle()
     fun tracksUiOf(fp: Project, selected: Int, freezing: Int?, bar: Boolean): TracksUi {
         val frozen = com.pocketstudio.model.Freeze.frozenIds(fp)
+        val kept = if (keptFavorites.synth.isEmpty() && keptFavorites.plaits.isEmpty()) emptyMap()
+            else fp.instrumentTracks.mapNotNull { t -> rhythmVm.keptSoundName(t.id)?.let { t.id to it } }.toMap()
         return TracksUi(
             tracks = fp.instrumentTracks.filter { !((tutoHidesFirst || fp.firstTrackDeleted) && it.id == 0) },
             selected = selected,
@@ -2002,6 +2006,7 @@ fun AppRoot() {
             simple = simple,
             addVoice = if (simple) null else ({ rhythmVm.addAudioTrack(); audioPage = 0; go(AppTab.Audio) }),
             addAcid = { go(AppTab.Acide) },
+            keptNames = kept,
         )
     }
     val openLaneFromTimeline: (Int) -> Unit = { lane ->

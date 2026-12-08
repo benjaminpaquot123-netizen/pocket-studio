@@ -1517,6 +1517,18 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         return _favorites.value.plaits.firstOrNull { k -> k.fx == fx && k.sound.sanitized() == t.plaits.sanitized() }?.name
     }
 
+    /** DIALOG-82: the name track [id]'s sound was kept under, synth or Plaits (null: not a kept sound). */
+    fun keptSoundName(id: Int): String? {
+        if (!hasTrack(id)) return null
+        val t = project.value.track(id)
+        if (t.instrument != null) return null
+        return when (t.engine) {
+            InstrumentTrack.ENGINE_SYNTH -> keptSynthName(id)
+            InstrumentTrack.ENGINE_PLAITS -> keptPlaitsName(id)
+            else -> null
+        }
+    }
+
     /** The name of the kept 303 sound that is the acid's now (null: none is). */
     fun keptAcidName(): String? = _favorites.value.acid.firstOrNull { it.sound.sanitized() == project.value.acid.sound.sanitized() }?.name
 

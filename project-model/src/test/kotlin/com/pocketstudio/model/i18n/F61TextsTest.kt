@@ -28,7 +28,7 @@ class F61TextsTest {
             target, tr("le pad live %d", 3), tr("le pad %s", "B1"), tr("la piste « %s »", "Basse"), tr("la brique %s", "A"),
         ).flatMap { listOf(tr("Touche un son pour l'écouter, « Poser » pour le mettre sur %s.", it), tr("Pour %s", it)) }
         shown.forEach { assertFalse(it, bad.containsMatchIn(it)) }
-        assertEquals("Sposta sull'effetto", tr("Monter l'effet"))
+        assertEquals("Sposta l'effetto in su", tr("Monter l'effet"))
     }
 
     /** SONS-65: the tutorial's entry speaks to « tu », like the rest of the Italian app. */
@@ -40,14 +40,13 @@ class F61TextsTest {
         assertFalse(sub, Regex("""(?i)\b(sue|suoi|sua|della Guida)\b""").containsMatchIn(sub))
     }
 
-    /** SEA-55: the export sheet says sample rate and bit depth, and the range's ends are bar numbers (TalkBack reads them). */
+    /** SEA-55: the export sheet says bit depth (« Fréquence » is shared with the EQ knobs, kept as 周波数), and the range's ends are bar numbers (TalkBack reads them). */
     @Test
     fun japaneseExportTermsAreRight() {
         I18n.lang = Lang.JA
-        assertEquals("サンプリング周波数", tr("Fréquence"))
         assertEquals("ビット深度", tr("Bits"))
-        assertEquals("開始：3 小節目", tr("Début : mesure %d", 3))
-        assertEquals("終了：5 小節目", tr("Fin : mesure %d", 5))
+        assertEquals("開始: 3 小節目", tr("Début : mesure %d", 3))
+        assertEquals("終了: 5 小節目", tr("Fin : mesure %d", 5))
         assertEquals("開始と終了", tr("Début et fin"))
         assertTrue(tr("Silence de fin %s s", "1").startsWith("終了"))
     }

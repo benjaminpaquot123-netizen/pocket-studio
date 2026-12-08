@@ -1,3 +1,6 @@
 {
-  "Active": "Aktif"
+  "Active": "Aktif",
+  "Téléchargement du modèle pour « %s »… %d %%": "Mengunduh model untuk “%s”… %d %%",
+  "Ensuite, l'appli sépare ta chanson en batterie, basse, voix et le reste : de quoi faire ton remix.": "Lalu aplikasi memisahkan lagumu menjadi drum, bas, vokal, dan sisanya: semua untuk remix-mu.",
+  "Choisir la chanson, puis télécharger le modèle": "Pilih lagu, lalu unduh model"
 }

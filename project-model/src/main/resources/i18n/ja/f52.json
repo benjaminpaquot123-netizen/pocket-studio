@@ -1,3 +1,6 @@
 {
-  "Active": "オン"
+  "Active": "オン",
+  "Téléchargement du modèle pour « %s »… %d %%": "「%s」用のモデルをダウンロード中… %d %%",
+  "Ensuite, l'appli sépare ta chanson en batterie, basse, voix et le reste : de quoi faire ton remix.": "そのあと、曲をドラム・ベース・ボーカル・その他に分けます。リミックスの準備完了です。",
+  "Choisir la chanson, puis télécharger le modèle": "曲を選んでからモデルをダウンロード"
 }

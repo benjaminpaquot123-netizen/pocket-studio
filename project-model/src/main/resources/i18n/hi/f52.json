@@ -1,3 +1,6 @@
 {
-  "Active": "चालू"
+  "Active": "चालू",
+  "Téléchargement du modèle pour « %s »… %d %%": "“%s” के लिए मॉडल डाउनलोड हो रहा है… %d %%",
+  "Ensuite, l'appli sépare ta chanson en batterie, basse, voix et le reste : de quoi faire ton remix.": "फिर ऐप आपके गाने को ड्रम, बेस, वोकल और बाकी में अलग करता है: आपके रीमिक्स के लिए सब कुछ।",
+  "Choisir la chanson, puis télécharger le modèle": "गाना चुनें, फिर मॉडल डाउनलोड करें"
 }

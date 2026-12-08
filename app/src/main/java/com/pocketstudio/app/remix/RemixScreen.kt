@@ -261,11 +261,21 @@ fun RemixScreen(
     var modelAsk by rememberSaveable { mutableStateOf<String?>(null) }
     val context = androidx.compose.ui.platform.LocalContext.current
     val pick: () -> Unit = { if (ui.modelInstalled) actions.pickSong() else modelAsk = MODEL_ASK_PICK }
-    val download: () -> Unit = { if (onMobileData(context)) modelAsk = MODEL_ASK_DOWNLOAD else actions.downloadModel() }
+    // Lot F52, DIALOG-57: the download alone opens the song's choice once the model is in (not after a cancel or a failure).
+    var pickWhenReady by rememberSaveable { mutableStateOf(false) }
+    val downloadThenPick: () -> Unit = { pickWhenReady = true; actions.downloadModel() }
+    val download: () -> Unit = { if (onMobileData(context)) modelAsk = MODEL_ASK_DOWNLOAD else downloadThenPick() }
+    androidx.compose.runtime.LaunchedEffect(pickWhenReady, ui.modelInstalled, ui.state) {
+        if (!pickWhenReady) return@LaunchedEffect
+        when {
+            ui.state is SeparationState.Failed || ui.state is SeparationState.Cancelled -> pickWhenReady = false
+            ui.modelInstalled && ui.state == SeparationState.Idle -> { pickWhenReady = false; actions.pickSong() }
+        }
+    }
     modelAsk?.let { asked ->
         ModelAskDialog(
             pick = asked == MODEL_ASK_PICK, mobileData = onMobileData(context),
-            confirm = { modelAsk = null; if (asked == MODEL_ASK_PICK) actions.pickSong() else actions.downloadModel() },
+            confirm = { modelAsk = null; if (asked == MODEL_ASK_PICK) actions.pickSong() else downloadThenPick() },
             dismiss = { modelAsk = null },
         )
     }
@@ -404,7 +414,11 @@ private fun RemixStart(ui: RemixUi, actions: RemixActions, openBoard: () -> Unit
         var modelDownloaded by rememberSaveable { mutableStateOf(false) }
         if (ui.state is SeparationState.DownloadingModel) modelDownloaded = true
         when (val s = ui.state) {
-            is SeparationState.DownloadingModel -> Progress(tr("Téléchargement du modèle… %d %%", (s.progress * 100).roundToInt()), s.progress, actions.cancel)
+            is SeparationState.DownloadingModel -> Progress(
+                s.name?.let { tr("Téléchargement du modèle pour « %s »… %d %%", it, (s.progress * 100).roundToInt()) }
+                    ?: tr("Téléchargement du modèle… %d %%", (s.progress * 100).roundToInt()),
+                s.progress, actions.cancel,
+            )
             is SeparationState.Decoding -> Progress(tr("Lecture de « %s »…", s.name), null, actions.cancel)
             is SeparationState.Separating -> Progress(tr("Séparation de « %s »… %d %%", s.name, (s.progress * 100).roundToInt()), s.progress, actions.cancel)
             is SeparationState.Analysing -> Progress(tr("Tempo et tonalité de « %s »…", s.name), null, actions.cancel)
@@ -484,13 +498,14 @@ private fun ModelAskDialog(pick: Boolean, mobileData: Boolean, confirm: () -> Un
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(tr("Pour séparer une chanson, l'appli télécharge d'abord son modèle : %s, une seule fois.", size))
+                Text(tr("Ensuite, l'appli sépare ta chanson en batterie, basse, voix et le reste : de quoi faire ton remix."))
                 if (mobileData) Text(tr("Tu n'es pas en Wi-Fi : ces %s seront pris sur ton forfait mobile.", size), color = Neon.Amber)
                 else Text(tr("Tu es en Wi-Fi."), color = Neon.TextSecondary)
             }
         },
         confirmButton = {
             Button(onClick = confirm, modifier = Modifier.testTag("remix_model_ask_ok")) {
-                Text(if (pick) tr("Télécharger, puis choisir la chanson") else tr("Télécharger"))
+                Text(if (pick) tr("Choisir la chanson, puis télécharger le modèle") else tr("Télécharger"))
             }
         },
         dismissButton = { TextButton(onClick = dismiss, modifier = Modifier.testTag("remix_model_ask_later")) { Text(tr("Plus tard")) } },

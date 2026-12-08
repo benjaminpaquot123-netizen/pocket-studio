@@ -1,3 +1,6 @@
 {
-  "Active": "Açık"
+  "Active": "Açık",
+  "Téléchargement du modèle pour « %s »… %d %%": "“%s” için model indiriliyor… %%%d",
+  "Ensuite, l'appli sépare ta chanson en batterie, basse, voix et le reste : de quoi faire ton remix.": "Ardından uygulama şarkını davul, bas, vokal ve geri kalan olarak ayırır: remix'in için her şey hazır.",
+  "Choisir la chanson, puis télécharger le modèle": "Şarkıyı seç, sonra modeli indir"
 }

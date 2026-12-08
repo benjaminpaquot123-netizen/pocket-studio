@@ -5,7 +5,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -62,5 +64,11 @@ class F38CopySaidTest {
             ?.joinToString { it.text }.orEmpty()
         assertTrue(said, "Refrain" in said)
         assertTrue(said, "liée" in said)
+        // The song changes on: a part removed, then another one added (not a copy): the old message stays gone.
+        p = p.copy(song = p.song.dropLast(1)).sanitized()
+        compose.waitForIdle()
+        p = p.copy(song = p.song + SongPart(0, 4)).sanitized()
+        compose.waitForIdle()
+        compose.onAllNodesWithTag("part_copy_said").assertCountEquals(0)
     }
 }

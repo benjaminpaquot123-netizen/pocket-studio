@@ -9679,6 +9679,9 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         _noteTake.value = ui.copy(notes = takeNotes.values.sumOf { it.size }, hits = takeHits.size)
     }
 
+    /** SONS-56: takes back the last note or hit the take recording now wrote (not written yet). */
+    fun undoLastTakeGesture() {}
+
     /** A hit added by the take recording now (see [recordPad]). */
     private fun hitTaken(scene: Int, lane: Int, step: Int) {
         if (_noteTake.value == null) return

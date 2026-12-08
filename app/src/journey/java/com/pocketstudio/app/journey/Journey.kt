@@ -11,6 +11,9 @@ package com.pocketstudio.app.journey
  * a fixed pause.
  */
 class Journey(private val driver: JourneyDriver, private val log: (String) -> Unit = {}) {
+    /** The waits' clock: the wall clock less the time the app spent in the background ([JourneyDriver.pauseMs]). */
+    private fun now() = System.currentTimeMillis() - driver.pauseMs
+
     fun exists(tag: String): Boolean = driver.count(tag, merged = false) > 0
 
     /** Waits for something tagged [tag] (work off the main thread, a screen rebuilt). */
@@ -23,30 +26,30 @@ class Journey(private val driver: JourneyDriver, private val log: (String) -> Un
 
     /** Waits for one of [tags] on screen and not greyed; the first one. */
     fun awaitEnabled(vararg tags: String, timeoutMs: Long = 15_000): String {
-        val end = System.currentTimeMillis() + timeoutMs
+        val end = now() + timeoutMs
         while (true) {
             tags.firstOrNull { enabledHere(it) }?.let { return it }
-            check(System.currentTimeMillis() < end) { "nothing enabled tagged ${tags.joinToString(" or ")} after $timeoutMs ms" }
+            check(now() < end) { "nothing enabled tagged ${tags.joinToString(" or ")} after $timeoutMs ms" }
             idle(50)
         }
     }
 
     /** Waits for one of [tags]; the first one there. */
     fun awaitAny(vararg tags: String, timeoutMs: Long = 15_000): String {
-        val end = System.currentTimeMillis() + timeoutMs
+        val end = now() + timeoutMs
         while (true) {
             var problem: Throwable? = null
             tags.firstOrNull { t -> runCatching { exists(t) }.onFailure { problem = it }.getOrDefault(false) }?.let { return it }
-            check(System.currentTimeMillis() < end) { "nothing tagged ${tags.joinToString(" or ")} after $timeoutMs ms" + (problem?.let { " ($it)" } ?: "") }
+            check(now() < end) { "nothing tagged ${tags.joinToString(" or ")} after $timeoutMs ms" + (problem?.let { " ($it)" } ?: "") }
             idle(50)
         }
     }
 
     /** Waits while [tag] is on screen. */
     fun awaitGone(tag: String, timeoutMs: Long = 15_000) {
-        val end = System.currentTimeMillis() + timeoutMs
+        val end = now() + timeoutMs
         while (runCatching { exists(tag) }.getOrDefault(true)) {
-            check(System.currentTimeMillis() < end) { "$tag still there after $timeoutMs ms" }
+            check(now() < end) { "$tag still there after $timeoutMs ms" }
             idle(50)
         }
     }
@@ -62,9 +65,9 @@ class Journey(private val driver: JourneyDriver, private val log: (String) -> Un
         // The opening (BrandIntro, under 5 s) covers the app at each start: a touch would only skip it.
         awaitGone("intro", timeoutMs)
         await(tag, timeoutMs)
-        val end = System.currentTimeMillis() + timeoutMs
+        val end = now() + timeoutMs
         while (runCatching { driver.count(tag, merged = true) }.getOrDefault(0) != 1) {
-            check(System.currentTimeMillis() < end) { "$tag is not there once after $timeoutMs ms" }
+            check(now() < end) { "$tag is not there once after $timeoutMs ms" }
             idle(50)
         }
         settled(tag, end)
@@ -83,7 +86,7 @@ class Journey(private val driver: JourneyDriver, private val log: (String) -> Un
     private fun settled(tag: String, end: Long) {
         var last: androidx.compose.ui.geometry.Rect? = null
         val seen = ArrayList<String>()
-        while (System.currentTimeMillis() < end) {
+        while (now() < end) {
             val read = runCatching { driver.bounds(tag) }
             val now = read.getOrNull()
             if (now != null && now == last && now.width > 0f && now.height > 0f) return
@@ -203,9 +206,9 @@ class Journey(private val driver: JourneyDriver, private val log: (String) -> Un
             awaitGone("timeline_screen")
         }
         // The list drawn first (rows or folded parts), so a row not yet there is never taken for a folded piece.
-        val end = System.currentTimeMillis() + 15_000
+        val end = now() + 15_000
         while (tagsMatching(Regex("part_menu_\\d+|song_section_open_\\d+")).isEmpty()) {
-            check(System.currentTimeMillis() < end) { "no part row on Parties after 15000 ms" }
+            check(now() < end) { "no part row on Parties after 15000 ms" }
             idle(50)
         }
         // C4: a piece of a folded part (« Drop 2 » after « Drop ») has its ⋮ once its part's row is opened.
@@ -225,9 +228,9 @@ class Journey(private val driver: JourneyDriver, private val log: (String) -> Un
     fun partIntent(part: Int, intentTag: String, timeoutMs: Long = 15_000) {
         openPartSheet(part)
         tap(intentTag)
-        val end = System.currentTimeMillis() + timeoutMs
+        val end = now() + timeoutMs
         while (runCatching { exists("part_sheet") && !exists("part_sheet_done") }.getOrDefault(true)) {
-            check(System.currentTimeMillis() < end) { "part sheet neither said « Fait » nor closed after $timeoutMs ms" }
+            check(now() < end) { "part sheet neither said « Fait » nor closed after $timeoutMs ms" }
             idle(50)
         }
         if (exists("part_sheet_close")) tap("part_sheet_close")

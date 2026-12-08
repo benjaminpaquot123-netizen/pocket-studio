@@ -29,4 +29,7 @@ interface JourneyDriver {
 
     /** Whether the one node tagged [tag] takes a touch (report 0.22.1: in Pro ↷ shows greyed until there is something to redo). */
     fun enabled(tag: String): Boolean = true
+
+    /** How long the app was away (in the background) since the start, in ms: the waits do not count it (lot C2, D2). */
+    val pauseMs: Long get() = 0L
 }

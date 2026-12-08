@@ -60,6 +60,14 @@ class InAppDriver(
     @Volatile
     var deadlineMs: Long = Long.MAX_VALUE
 
+    /** Waits while the app is in the background and returns how long ([Sorties.attendre]); 0 when it is in front. */
+    @Volatile
+    var attente: () -> Long = { 0L }
+
+    @Volatile
+    override var pauseMs: Long = 0L
+        private set
+
     private class Found(val node: SemanticsNode, val root: ViewRootForTest)
 
     private fun roots(): List<ViewRootForTest> {
@@ -217,6 +225,12 @@ class InAppDriver(
     }
 
     override fun idle(ms: Long) {
+        // The app went to the background (lot C2, D2): the robot pauses until it is back, and that time is not the step's.
+        val waited = attente()
+        if (waited > 0) {
+            pauseMs += waited
+            deadlineMs += waited
+        }
         if (System.currentTimeMillis() > deadlineMs) throw EtapeTropLongue("l'étape a dépassé son temps")
         main.pause(ms)
     }

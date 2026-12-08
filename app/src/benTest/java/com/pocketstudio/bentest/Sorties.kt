@@ -48,7 +48,26 @@ class Sorties(
         val s = sortie ?: return
         sortie = null
         val secondes = (clock() - s.depuis) / 1000
-        carnet.add(Carnet.NOTE, s.etape, "sortie de l'appli à l'étape ${s.etape}, revenue après $secondes s")
+        // v23 (lot C2, D2): the robot waited for the app and goes on with the same step.
+        carnet.add(Carnet.NOTE, s.etape, "interrompu par l'utilisateur, repris (étape ${s.etape}, après $secondes s)")
         carnet.add(Carnet.FAUSSE, s.etape, "sortie de l'appli ($secondes s)")
+    }
+
+    /**
+     * Lot C2, D2 (v23): while the app is away the robot pauses here, on its own thread, until the studio is in front
+     * again (or [maxMs]); the ms waited (0: the app is in front). [debut] runs once when a wait starts.
+     */
+    fun attendre(maxMs: Long = PAUSE_MAX_MS, debut: () -> Unit = {}): Long {
+        if (sortie == null) return 0L
+        val start = System.currentTimeMillis()
+        runCatching(debut)
+        while (sortie != null && System.currentTimeMillis() - start < maxMs) Thread.sleep(POLL_MS)
+        return System.currentTimeMillis() - start
+    }
+
+    companion object {
+        /** Past ten minutes away, the robot goes on (the step then fails on its own time). */
+        const val PAUSE_MAX_MS = 10 * 60_000L
+        private const val POLL_MS = 200L
     }
 }

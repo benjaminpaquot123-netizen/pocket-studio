@@ -248,6 +248,12 @@ object Robot {
             val driver = InAppDriver(main)
             val c = carnet(app)
             driver.note = { c.add(Carnet.NOTE, "robot", it) }
+            // Lot C2, D2: the app in the background pauses the robot (the relaunch alarm too), then the step goes on.
+            driver.attente = {
+                sorties.attendre(debut = { Garde.etape(null) }).also { w ->
+                    if (w > 0) sorties.etape?.let { Garde.etape(it, (driver.deadlineMs + w - System.currentTimeMillis()).coerceAtLeast(1_000)) }
+                }
+            }
             val appli = AppliReelle(app, main, tracker)
             val shots = captures(app).apply { mkdirs() }
             val all = when (which) {

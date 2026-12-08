@@ -45,26 +45,28 @@ class V16BenTestTest {
     fun withoutAKeptRunTheChecksComeFirstThenEverythingElseTheScreenOffLast() {
         val choix = Retest.controlerPuisDecouvrir(ids, emptyMap())
         val joue = Robot.subset(all, Robot.TOUT, choix).map { it.name }
-        val reste = ids.filter { it !in controles && it != Retest.DERNIERE }
-        assertEquals(listOf("ouverture") + controles + reste + Retest.DERNIERE, joue)
+        // Lot C2 (v23): the scenarios v23 passed are never played again, nor the 12 robot steps it saw green
+        // (replaces this test's earlier list, which still offered them).
+        val reste = ids.filter { it !in controles && it != Retest.DERNIERE && it !in Scenarios.PASSES_V23 }
+        assertEquals((listOf("ouverture") + controles + reste + Retest.DERNIERE).filter { it !in Scenarios.VERTS_ROBOT_V23 }, joue)
     }
 
     @Test
     fun withAKeptRunTheChecksNotGreenComeFirstThenOnlyTheNeverPlayed() {
-        val neufs = ids.filter { it !in controles && it != Retest.DERNIERE }.let { listOf(it[3], it[it.size - 2]) }
+        val neufs = ids.filter { it !in controles && it != Retest.DERNIERE && it !in Scenarios.PASSES_V23 }.let { listOf(it[3], it[it.size - 2]) }
         val rouge = ids.first { it !in controles && it !in neufs && it != Retest.DERNIERE }
         val feux = ids.filter { it !in neufs && !it.startsWith("v16_") }.associateWith { Feu.VERT } +
             mapOf(rouge to Feu.ROUGE, ScenariosV15.CORRECTIFS[1] to Feu.GRIS, ScenariosV15.CORRECTIFS[2] to Feu.ROUGE, ScenariosV16.CORRECTIFS[0] to Feu.ROUGE)
         val joue = Robot.subset(all, Robot.TOUT, Retest.controlerPuisDecouvrir(ids, feux)).map { it.name }
         val aControler = listOf(ScenariosV15.CORRECTIFS[1], ScenariosV15.CORRECTIFS[2]) + ScenariosV16.CORRECTIFS
-        assertEquals(listOf("ouverture") + aControler + neufs + Retest.DERNIERE, joue)
+        assertEquals((listOf("ouverture") + aControler + neufs + Retest.DERNIERE).filter { it !in Scenarios.VERTS_ROBOT_V23 }, joue)
         // The home says it before the touch.
         assertEquals(
             "À contrôler : ${controles.size - aControler.size} vérifiés, ${aControler.size} à revoir · Jamais joués : 2",
             Retest.texteControler(ids, feux),
         )
-        // « Tout tester » keeps every step.
-        assertEquals(all, Robot.subset(all, Robot.TOUT, null))
+        // « Tout tester » keeps every step but the scenarios v23 passed and the robot steps it saw green (lot C2).
+        assertEquals(all.filter { it.name !in Scenarios.PASSES_V23 && it.name !in Scenarios.VERTS_ROBOT_V23 }, Robot.subset(all, Robot.TOUT, null))
     }
 
     @Test

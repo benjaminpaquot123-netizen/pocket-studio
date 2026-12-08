@@ -1,0 +1,13 @@
+# One test class per line: app classes that went red in CI and are not covered by garde-transverse.sh.
+# Run on the merged head of every paquet before its CI (docs/audits/ultra/ACCELERER.md).
+*.Tour5BloquantsTest
+*.ThumbBarBigTextTest
+*.Coquille3SeatTest
+*.Tour8KeyboardBigFontTest
+*.Tour6TutoPadNamesTest
+*.BenchRecetteTest
+*.StillPadsEverywhereTest
+*.HumanLucasBugsTest
+*.KeyActionsGestureTest
+*.KeyActionsGuideOpenTest
+*.RecetteRepriseTest

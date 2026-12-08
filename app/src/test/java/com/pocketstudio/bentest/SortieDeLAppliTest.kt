@@ -96,7 +96,8 @@ class SortieDeLAppliTest {
         s.retour()
         val lines = c.lines()
         val note = lines.single { it.kind == Carnet.NOTE }
-        assertEquals("sortie de l'appli à l'étape guide_house, revenue après 7 s", note.text)
+        // Lot C2, D2 replaces « sortie de l'appli à l'étape guide_house, revenue après 7 s » (PauseSortieTest: the robot waits and resumes).
+        assertEquals("interrompu par l'utilisateur, repris (étape guide_house, après 7 s)", note.text)
         assertEquals("guide_house", lines.single { it.kind == Carnet.FAUSSE }.step)
     }
 

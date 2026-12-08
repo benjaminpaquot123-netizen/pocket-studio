@@ -1411,7 +1411,7 @@ fun AppRoot() {
         val punch = audioPunch?.split(',')?.mapNotNull { it.toIntOrNull() }?.takeIf { it.size == 3 }
         audioPunch = null
         when {
-            !granted -> permissionHelp = MIC_REFUSED
+            !granted -> { permissionHelp = MIC_REFUSED; rhythmVm.micTakeRefused() }
             punch != null -> rhythmVm.recordPunch(punch[0], punch[1], punch[2])
             else -> rhythmVm.recordAudio(audioRecordTrack)
         }

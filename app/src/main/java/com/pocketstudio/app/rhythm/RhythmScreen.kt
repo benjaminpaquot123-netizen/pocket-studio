@@ -284,8 +284,11 @@ fun RhythmScreen(
         if (openPad != null) padOpened()
     }
     val kit = kitName(project)
+    // DIALOG-94 (seat t9-25): the Tempo sheet closed, this line stood half under the tutorial's panel, cut mid-word;
+    // while the tutorial is on it shows whole or not at all, as the grid's rows do (T14-TUTO-4).
+    val tutoOn = com.pocketstudio.app.tuto.TutoHints.active
     val kitBar: @Composable () -> Unit = {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(Modifier.wholeInTuto(tutoOn), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             KitChip(kit, onClick = { actions.openKits(); kitSheet = true })
             // A pad only sounds: what stays in the beat is in the cells (beginners tap pads and wait).
             // SEA-87: the pads' badges (« G 30 », « D 45 », « FX ») are said in words once one shows.
@@ -324,9 +327,9 @@ fun RhythmScreen(
     // Lot F22 (SONS-19): a pad played holds the grid's page (it turned with the playhead under the finger).
     var padPlayed by remember { mutableIntStateOf(0) }
     val playPad: (Int) -> Unit = { lane -> actions.hitPad(lane); padPlayed++ }
-    val steps: @Composable (cellMax: androidx.compose.ui.unit.Dp) -> Unit = { cellMax ->
+    val steps: @Composable (cellMax: androidx.compose.ui.unit.Dp, lying: Boolean) -> Unit = { cellMax, lying ->
         Box(Modifier.bringIntoViewRequester(gridRequester)) {
-            StepGrid(project, transport.selectedPad, live, transport.playing, actions, simple, cellMax = cellMax, padPlayed = padPlayed)
+            StepGrid(project, transport.selectedPad, live, transport.playing, actions, simple, cellMax = cellMax, padPlayed = padPlayed, lying = lying)
         }
     }
     // On a tablet the pads stay on the left and the steps of the chosen pad on the right.
@@ -337,7 +340,9 @@ fun RhythmScreen(
     val tablet = androidx.compose.ui.platform.LocalContext.current.resources.configuration.smallestScreenWidthDp >= 600
     val landscape = androidx.compose.ui.platform.LocalConfiguration.current.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
     // Lying down: a tablet whatever its columns (one at 130 %), or a screen wide enough for two.
-    val lying = landscape && maxWidth > maxHeight && (tablet || maxWidth >= com.pocketstudio.ui.TWO_PANES_FROM)
+    // SONS-84 (tour 4, phone lying down): beside the rail the page is 720 dp wide, two panes already (TWO_PANES_LYING_FROM)
+    // but under TWO_PANES_FROM, so the pads kept their upright height and the third row went under the fold.
+    val lying = landscape && maxWidth > maxHeight && (tablet || com.pocketstudio.ui.twoPanes(maxWidth, maxHeight))
     // At least 48 dp on the glass: at 130 % that is 37 dp of the interface.
     val minPad = 48.dp / com.pocketstudio.ui.LocalUiScale.current
     val fitPad = if (lying) ((maxHeight - LYING_ROOM) / 4).coerceIn(minPad, 150.dp) else null
@@ -353,7 +358,7 @@ fun RhythmScreen(
     val recordBesideKit = upright && record != null
     val phoneKitBar: @Composable () -> Unit = if (recordBesideKit) {
         {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(Modifier.wholeInTuto(tutoOn), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 KitChip(kit, onClick = { actions.openKits(); kitSheet = true })
                 androidx.compose.foundation.layout.Box(Modifier.weight(1f)) { record?.invoke() }
             }
@@ -371,7 +376,7 @@ fun RhythmScreen(
             GrooveCard(project, transport, actions, simple)
         },
         second = {
-            steps(cellMax)
+            steps(cellMax, lying)
             PadSoundCard(project, transport.selectedPad, padSound, actions, simple, settings = { sheetOf(transport.selectedPad) })
         },
         // The phone keeps its order: the steps right under lower pads, the first row of cells on screen.
@@ -379,7 +384,7 @@ fun RhythmScreen(
             header(showGrid)
             PadGrid(project, transport.selectedPad, live, playPad, compact = true, onHold = hold, kitBar = phoneKitBar, fitHeight = fitPad ?: uprightPad)
             if (!recordBesideKit) record?.invoke()
-            steps(cellMax)
+            steps(cellMax, false)
             PadSoundCard(project, transport.selectedPad, padSound, actions, simple, settings = { sheetOf(transport.selectedPad) })
             GrooveCard(project, transport, actions, simple)
         },
@@ -607,13 +612,10 @@ internal fun padVoiceName(kind: Int): String = when (kind) {
 private fun DrumPad(name: String, color: Color, said: String = name, nameSize: androidx.compose.ui.unit.TextUnit = androidx.compose.ui.unit.TextUnit.Unspecified, selected: Boolean, lit: () -> Boolean, hasHits: Boolean, hasFx: Boolean, onHit: () -> Unit, modifier: Modifier, ratio: Boolean = true, muted: Boolean = false, onHold: () -> Unit = {}, pan: Float = 0f) {
     val shape = RoundedCornerShape(14.dp)
     val interaction = remember { MutableInteractionSource() }
-    val pressed by interaction.collectIsPressedAsState()
-    // Composed again only when this pad lights or goes out, not at each reading of the engine.
-    val lit by com.pocketstudio.ui.rememberChangesOf(read = lit)
-    // Lights at once, fades in a quarter second: read only where drawn (the pad's colours, its name, its strip), so the
-    // fade draws the pad again at each frame without composing it (tour 5 « jank »).
-    val glowState = com.pocketstudio.ui.rememberMovingFade(if (lit || pressed) 1f else 0f, 0, 260) // report 0.22.1: ~30 steps a second
-    val light = com.pocketstudio.ui.rememberPadLight()
+    // C2-D5 Sons: the pad's light lives in its own scope ([OwnScope]); the fade it makes is shared here, read only where
+    // drawn (its name, its strip), so a pad lighting composes that small scope, not the pad with its name.
+    val glow = remember { arrayOfNulls<androidx.compose.runtime.State<Float>>(1) }
+    val glowValue = { glow[0]?.value ?: 0f }
     val surface = Neon.Surface
     val rest = if (selected) 0.42f else 0.24f
     val topRest = lerp(surface, color, rest + 0.1f)
@@ -625,22 +627,36 @@ private fun DrumPad(name: String, color: Color, said: String = name, nameSize: a
             .then(if (ratio) Modifier.aspectRatioAtMost(1.2f, 150.dp) else Modifier)
             .shadow(if (selected) 8.dp else 3.dp, shape, ambientColor = color, spotColor = color)
             .clip(shape)
-            .drawBehind {
-                val glow = glowState.value
-                drawRect(Brush.verticalGradient(listOf(lerp(topRest, color, glow), lerp(bottomRest, bottomLit, glow))))
-            }
-            .padLight(light, color, playing = lit, corner = 14.dp)
             .border(
                 if (selected) 2.dp else 1.dp,
                 if (selected) Brush.verticalGradient(listOf(lerp(color, Color.White, 0.3f), color))
                 else Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.14f), color.copy(alpha = 0.25f))),
                 shape,
             )
-            .combinedClickable(interactionSource = interaction, indication = null, onLongClickLabel = tr("Changer le son"), onLongClick = onHold, onClick = onHit)
-            // A pad cut (its sheet): dimmed, its hits stay.
-            .then(if (muted) Modifier.alpha(0.4f) else Modifier),
+            .combinedClickable(interactionSource = interaction, indication = null, onLongClickLabel = tr("Changer le son"), onLongClick = onHold, onClick = onHit),
         contentAlignment = Alignment.Center,
     ) {
+        // The pad's fill and light, in a scope of their own: composed again only when the pad lights, goes out or is
+        // pressed. Lights at once, fades in a quarter second; the fade is read only where drawn and handed to the pad
+        // through [glow] (its name, its strip), so it draws again at each frame without composing (tour 5 « jank »).
+        OwnScope {
+            val pressed by interaction.collectIsPressedAsState()
+            // Composed again only when this pad lights or goes out, not at each reading of the engine.
+            val on by com.pocketstudio.ui.rememberChangesOf(read = lit)
+            val glowState = com.pocketstudio.ui.rememberMovingFade(if (on || pressed) 1f else 0f, 0, 260) // report 0.22.1: ~30 steps a second
+            glow[0] = glowState
+            val light = com.pocketstudio.ui.rememberPadLight()
+            Box(
+                Modifier.matchParentSize()
+                    .drawBehind {
+                        val g = glowState.value
+                        drawRect(Brush.verticalGradient(listOf(lerp(topRest, color, g), lerp(bottomRest, bottomLit, g))))
+                    }
+                    .padLight(light, color, playing = on, corner = 14.dp),
+            )
+        }
+        // A pad cut (its sheet): its name, marks and strip dimmed (not its fill nor its light), its hits stay.
+        Box(Modifier.matchParentSize().then(if (muted) Modifier.alpha(0.4f) else Modifier), contentAlignment = Alignment.Center) {
         val panned = kotlin.math.abs(pan) > 0.05f
         // Testers (lot « tuto 4 »): « FX », « D 30 » covered the names (« Charley ouvert », « Tom médium »):
         // with badges, the name starts under them.
@@ -662,7 +678,7 @@ private fun DrumPad(name: String, color: Color, said: String = name, nameSize: a
                     else if (name != said) padNameThreeLines(st, nameSize)
                     else st.copy(fontSize = nameSize, lineHeight = if (st.lineHeight.isSp) (st.lineHeight.value * nameSize.value / st.fontSize.value).sp else st.lineHeight)
                 },
-                color = { lerp(nameRest, Color(0xFF1E2023), glowState.value) },
+                color = { lerp(nameRest, Color(0xFF1E2023), glowValue()) },
                 // A long word broken with a hyphen (« Claque-ment de mains ») may take a third line.
                 maxLines = if (name != said) 3 else 2,
                 // Round 2 integration: the Mode simple's everyday names (« Claquement de mains », « Grondement grave ») have
@@ -702,9 +718,17 @@ private fun DrumPad(name: String, color: Color, said: String = name, nameSize: a
         }
         // The pad's colour as a strip along its bottom edge.
         Box(Modifier.align(Alignment.BottomCenter).padding(bottom = if (ratio) 6.dp else 4.dp).fillMaxWidth(0.4f).height(3.dp).clip(RoundedCornerShape(2.dp))
-            .drawBehind { drawRect(color.copy(alpha = 0.6f + 0.4f * glowState.value)) })
+            .drawBehind { drawRect(color.copy(alpha = 0.6f + 0.4f * glowValue())) })
+        }
     }
 }
+
+/**
+ * [content] in a scope of its own: a state it reads composes it again, not the composable around it (C2-D5 Sons:
+ * a pad lighting composes its fill and light, not its name).
+ */
+@Composable
+private fun OwnScope(content: @Composable () -> Unit) = content()
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -714,6 +738,8 @@ private fun StepGrid(
     cellMax: androidx.compose.ui.unit.Dp = 110.dp,
     /** How many times a pad was played: each one holds the page shown (« Suivre » off). */
     padPlayed: Int = 0,
+    /** A phone lying down: the grid's pane is short (SONS-84). */
+    lying: Boolean = false,
     /** The interface reads right to left (Arabic): the grid, kept left to right, says where it starts (tour 9, F051). */
     rtl: Boolean = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl,
 ) = com.pocketstudio.ui.LeftToRight {
@@ -834,7 +860,10 @@ private fun StepGrid(
         // The sound on the pad now (« Kick de ma voix ») and the section being edited (the top bar
         // only has room for its letter on a narrow phone); a long name wraps.
         val section = if (project.allScenes.size > 1) " · " + com.pocketstudio.model.Scene.shownLabel(project.sceneLabel(project.scene)).ifBlank { com.pocketstudio.model.Scene.NAMES.getOrElse(project.scene) { "?" } } else ""
-        HeadBesideChip(
+        // SONS-84 (tour 4, phone lying down): under the tutorial's panel the pane kept « Pas : Kick » and the tutorial's line
+        // over the cells, and their second row needed a scroll. There the tutorial's line, right over the cells, already
+        // names the pad (F048): the head steps aside while it shows.
+        if (!(lying && tutoActive && !allPads)) HeadBesideChip(
             head = { Box(Modifier.wholeInTuto(tutoActive)) {
                 SectionLabel(
                     (if (allPads) tr("Pas : tous les pads") else tr("Pas : %s", padName(project, lane))) + section,
@@ -991,7 +1020,10 @@ private fun StepGrid(
             } else Modifier) {
                 for (col in 0 until per / 2) {
                     val step = bar * per + row * (per / 2) + col
-                    StepCellPlaying(step, padPlayStep) { playing ->
+                    // C2-D5 Sons: only a cell with a hit (its own or a triplet's) shows the playhead; an empty one is
+                    // not composed again when the playhead passes it.
+                    val sounding = hits[step] != null || project.drums.lanes[lane].covering(step) != null
+                    StepCellPlaying(step, sounding, padPlayStep) { playing ->
                     val velocity = hits[step]?.velocity
                     val isBeat = step % 4 == 0
                     val hit = hits[step]
@@ -1259,12 +1291,13 @@ private fun StepGrid(
 }
 
 /**
- * A step cell's own scope: [content] gets whether the playhead is on [step] ([playStep] read here), and is composed
- * again only when that changes: the playhead moving composes two cells, not the grid (tour 5 « jank »).
+ * A step cell's own scope: [content] gets whether the playhead is on [step] ([playStep] read here) while the cell is
+ * [sounding] (it has a hit), and is composed again only when that changes: the playhead moving composes the cells with
+ * a hit it comes onto or leaves, not the grid (tour 5 « jank »), nor an empty cell (C2-D5).
  */
 @Composable
-private fun StepCellPlaying(step: Int, playStep: () -> Int, content: @Composable (Boolean) -> Unit) {
-    val playing by com.pocketstudio.ui.rememberChangesOf(step, playStep) { step == playStep() }
+private fun StepCellPlaying(step: Int, sounding: Boolean, playStep: () -> Int, content: @Composable (Boolean) -> Unit) {
+    val playing by com.pocketstudio.ui.rememberChangesOf(step, sounding, playStep) { sounding && step == playStep() }
     content(playing)
 }
 

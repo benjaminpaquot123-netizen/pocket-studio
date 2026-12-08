@@ -1,5 +1,5 @@
-BenStudio Test v22 : le son et le robot remis d'aplomb. Léodagan : « Moi, j'étais sûr qu'ils reviendraient crevés ; ils sont vivants, un succès. Mieux, une surprise. »
-- Plus que les tests encore à faire ou pas encore verts, avec des titres clairs partout.
-- Boom bap, mélodie drum'n'bass, jungle et drop drum'n'bass retravaillés.
-- Le robot ouvre les effets par le bouton FX et écoute 2 minutes sans tourner en rond.
-- Moteur : décalage de fréquence réparé, moins de pics de charge.
+BenStudio Test v24 : la reprise de la reprise. Yvain : « Vous pouvez pas savoir comment on est trop jouasse d'être là ! »
+- Les tests déjà réussis ne reviennent plus : il ne reste que ce qui compte.
+- Un compteur sur toute la partie, scénarios compris.
+- Le robot se met en pause quand tu quittes l'appli, et repart quand tu reviens.
+- Des sons et des pads plus légers pendant la lecture.

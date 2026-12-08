@@ -56,8 +56,8 @@ import kotlinx.coroutines.withContext
 
 /**
  * BenStudio Test's own screen (docs/PLAN-TEST-APK.md): the preparation (the microphone and the
- * notifications, two touches), « Lancer l'essai éclair », the run's progress, its question, and
- * « Envoyer le rapport ». The real studio opens over it while the robot works.
+ * notifications, two touches), the reprise's checklist by parts, the robot's tests, the run's progress, its question,
+ * and one « Générer le rapport » at the bottom (lot C). The real studio opens over it while the robot works.
  */
 class BenTestActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -78,6 +78,8 @@ class BenTestActivity : ComponentActivity() {
                 val granted = remember(refresh) { PERMISSIONS.associate { (p, _) -> p to (ContextCompat.checkSelfPermission(this, p) == PackageManager.PERMISSION_GRANTED) } }
                 LaunchedEffect(Unit) { Robot.look(this@BenTestActivity) }
                 val candidats = remember(etat.running, etat.verdict) { Robot.candidats(this@BenTestActivity) }
+                // The checklist's answers, on the phone's disk after each touch: Benjamin can stop at any time.
+                var notes by remember { mutableStateOf(runCatching { Robot.recette(this@BenTestActivity).lire() }.getOrDefault(emptyMap())) }
                 BenTestScreen(
                     etat = etat,
                     candidats = candidats,
@@ -105,7 +107,14 @@ class BenTestActivity : ComponentActivity() {
                         answer = Robot::answer,
                         reset = { Robot.reset(this) },
                         send = ::send,
+                        noter = { id, r ->
+                            val carnet = Robot.recette(this@BenTestActivity)
+                            runCatching { carnet.noter(id, r) }
+                            // Last answer wins, on disk and here: a failed write or read never loses the answer on screen.
+                            notes = runCatching { carnet.lire() }.getOrDefault(notes) + (id to Recette.Note(r))
+                        },
                     ),
+                    notes = notes,
                 )
             }
         }
@@ -163,7 +172,10 @@ class BenTestActions(
     val resume: () -> Unit = {},
     val answer: (Boolean) -> Unit = {},
     val reset: () -> Unit = {},
+    /** « Générer le rapport »: the one report button, every state (lot C). */
     val send: () -> Unit = {},
+    /** A checklist answer (lot C). */
+    val noter: (String, Recette.Reponse) -> Unit = { _, _ -> },
 )
 
 /** The screen, from [etat] alone ([granted]: each permission, its button's words, given or not). */
@@ -172,18 +184,23 @@ fun BenTestScreen(
     etat: Robot.Etat, granted: List<Triple<String, String, Boolean>>, actions: BenTestActions, candidats: List<Robot.Candidat> = emptyList(),
     /** « Ratés de la dernière fois » (the same list « Refaire les ratés » plays). */
     rates: Int = Scenarios.liste(Scenarios.RATES).size,
+    /** The reprise checklist's answers so far, and its parts (lot C). */
+    notes: Map<String, Recette.Note> = emptyMap(),
+    recette: List<List<Recette.Controle>> = Recette.parties(),
 ) {
     var liste by remember { mutableStateOf(false) }
     var micro by remember { mutableStateOf(false) }
     // « Autres tests », folded by default; kept while « Écoute au micro » or the checklist is open.
     var autres by remember { mutableStateOf(false) }
+    // The checklist part open (its index), null on the home.
+    var partieOuverte by remember { mutableStateOf<Int?>(null) }
     val coches = remember(candidats) { mutableStateMapOf<String, Boolean>().apply { candidats.forEach { put(it.id, it.coche) } } }
     Column(
         Modifier.fillMaxSize().background(Neon.Background).safeDrawingPadding().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("BenStudio Test v20", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, color = Neon.TextPrimary, modifier = Modifier.testTag("bentest_titre"))
-        val surAccueil = etat.question == null && !etat.running && etat.interrompu == null && etat.verdict == null && etat.partieFinie == null && !micro && !liste
+        Text(BenTestVersion.TITRE, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, color = Neon.TextPrimary, modifier = Modifier.testTag("bentest_titre"))
+        val surAccueil = etat.question == null && !etat.running && etat.interrompu == null && etat.verdict == null && etat.partieFinie == null && !micro && !liste && partieOuverte == null
         if (surAccueil) Text(
             "Pourquoi tester : le robot joue l'appli sur ton téléphone, et le rapport dit au chef ce qui marche vraiment. Tes projets ne risquent rien.",
             color = Neon.TextPrimary, modifier = Modifier.testTag("bentest_pourquoi"),
@@ -208,7 +225,6 @@ fun BenTestScreen(
                     )
                 }
                 etat.step?.let { Text("Étape : $it", color = Neon.Cyan, modifier = Modifier.testTag("bentest_step")) }
-                EnvoyerMaintenant(actions)
             }
             else -> {
                 Text("Préparation", style = MaterialTheme.typography.titleMedium, color = Neon.TextPrimary)
@@ -219,7 +235,6 @@ fun BenTestScreen(
                 if (etat.joues > 0 || etat.aRejouer > 0) Text(etat.accueil, color = Neon.TextPrimary, modifier = Modifier.testTag("bentest_joues"))
                 etat.partieFinie?.let {
                     Text(it, style = MaterialTheme.typography.titleMedium, color = Neon.TextPrimary, modifier = Modifier.testTag("bentest_partie_finie"))
-                    Button(onClick = actions.send, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("bentest_envoyer_partie")) { Text("Envoyer le rapport de cette partie") }
                     Button(onClick = actions.resume, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("bentest_partie_suivante")) { Text("Partie suivante") }
                 }
                 etat.interrompu?.let {
@@ -232,13 +247,14 @@ fun BenTestScreen(
                         "Le rapport contient ${etat.extraits} extrait" + (if (etat.extraits > 1) "s" else "") + " de 2 s enregistré" + (if (etat.extraits > 1) "s" else "") + " par le micro, autour d'un problème entendu. Rien d'autre du micro.",
                         color = Neon.Amber, modifier = Modifier.testTag("bentest_extraits"),
                     )
-                    Button(onClick = actions.send, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("bentest_envoyer")) { Text("Envoyer le rapport") }
                 }
-                // The report can always go, even mid-run (V2); a part or a run over has its own button.
+                // The report can always go, even mid-run (V2): « Générer le rapport », at the bottom, in every state.
                 val libre = etat.interrompu == null && etat.verdict == null && etat.partieFinie == null
-                val accueil = libre && !micro && !liste
-                if (etat.verdict == null && etat.partieFinie == null && !accueil) EnvoyerMaintenant(actions)
-                if (libre && micro) {
+                val ouverte = partieOuverte?.takeIf { libre && it in recette.indices }
+                val accueil = libre && !micro && !liste && ouverte == null
+                if (ouverte != null) {
+                    RecetteEcran(ouverte, recette, notes, actions.noter, ouvrir = { partieOuverte = it }, retour = { partieOuverte = null })
+                } else if (libre && micro) {
                     Text("Écoute au micro", style = MaterialTheme.typography.titleMedium, color = Neon.TextPrimary)
                     Text(EcouteMicro.PHRASE, color = Neon.TextPrimary, modifier = Modifier.testTag("bentest_micro_phrase"))
                     Button(onClick = { micro = false; actions.startMicro() }, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("bentest_micro_go")) { Text("Commencer") }
@@ -285,15 +301,13 @@ fun BenTestScreen(
                     ) { Text(if (n > 0) "Retester $n étape" + (if (n > 1) "s" else "") else "Coche au moins une étape") }
                     OutlinedButton(onClick = { liste = false }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("bentest_retest_retour")) { Text("Retour") }
                 } else if (libre) {
+                    RecetteCarte(recette, notes, ouvrir = { partieOuverte = it })
                     Accueil(etat, actions, candidats, rates, ouvert = autres, ouvrir = { autres = !autres }, micro = { micro = true }, liste = { liste = true })
                 }
                 if (!libre || accueil) {
                     var effacer by remember { mutableStateOf(false) }
                     if (accueil) {
                         // MENUS-V19: at the home's bottom, smaller text; « Tout recommencer » once something was played.
-                        OutlinedButton(onClick = actions.send, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("bentest_envoyer_maintenant")) {
-                            Text("Envoyer le rapport maintenant", style = MaterialTheme.typography.bodyMedium)
-                        }
                         if (etat.joues > 0 || etat.aRejouer > 0) OutlinedButton(onClick = { effacer = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("bentest_recommencer")) {
                             Text("Tout recommencer", style = MaterialTheme.typography.bodyMedium)
                         }
@@ -310,13 +324,71 @@ fun BenTestScreen(
                 etat.message?.let { Text(it, color = Neon.TextSecondary) }
             }
         }
+        // Lot C: the one report button, at the very bottom, whatever the state: every test and every recette part
+        // begun (even unfinished) go in it.
+        Button(onClick = actions.send, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(top = 8.dp).testTag("bentest_generer_rapport")) {
+            Text("Générer le rapport")
+        }
     }
 }
 
-/** « Envoyer le rapport maintenant »: the report so far, the run going on (V2). */
+/** The home's checklist card (lot C): one row per part of 50 at most, how far each went. */
 @Composable
-private fun EnvoyerMaintenant(actions: BenTestActions) {
-    OutlinedButton(onClick = actions.send, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("bentest_envoyer_maintenant")) { Text("Envoyer le rapport maintenant") }
+private fun RecetteCarte(parties: List<List<Recette.Controle>>, notes: Map<String, Recette.Note>, ouvrir: (Int) -> Unit) {
+    CompositionLocalProvider(LocalFolding provides false) {
+        NeonCard(Modifier.testTag("bentest_recette")) {
+            SectionLabel("Recette de la reprise")
+            Text(
+                "Un contrôle à la fois : le geste, puis ce que tu dois voir. Arrête-toi quand tu veux, tu reprends où tu en étais.",
+                color = Neon.TextSecondary, style = MaterialTheme.typography.bodySmall,
+            )
+            parties.indices.forEach { i ->
+                val fini = Recette.faits(parties[i], notes) == parties[i].size
+                OutlinedButton(onClick = { ouvrir(i) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("bentest_recette_partie_${i + 1}")) {
+                    Text(Recette.ligne(i, parties, notes), color = if (fini) Neon.Acid else Neon.TextPrimary)
+                }
+            }
+        }
+    }
+}
+
+/** One checklist control at a time (lot C): the gesture, what should happen, ✅ ❌ or « Passer », kept after each touch. */
+@Composable
+internal fun RecetteEcran(
+    index: Int, parties: List<List<Recette.Controle>>, notes: Map<String, Recette.Note>,
+    noter: (String, Recette.Reponse) -> Unit, ouvrir: (Int) -> Unit, retour: () -> Unit,
+) {
+    val p = parties[index]
+    val c = Recette.prochain(p, notes)
+    Text("Recette · partie ${index + 1} sur ${parties.size}", style = MaterialTheme.typography.titleMedium, color = Neon.TextPrimary, modifier = Modifier.testTag("bentest_recette_titre"))
+    if (c == null) {
+        Text("Partie finie : ${p.size} sur ${p.size}. Ses réponses iront dans le rapport.", color = Neon.Acid, modifier = Modifier.testTag("bentest_recette_partie_finie"))
+        if (index + 1 < parties.size) Button(onClick = { ouvrir(index + 1) }, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("bentest_recette_suivante")) {
+            Text("Commencer la partie ${index + 2}")
+        }
+    } else {
+        val n = p.indexOf(c) + 1
+        // C2-D6 (v23): the whole checklist's place, as over the studio.
+        Pastille.Vue(Pastille.recette(index, parties.map { it.size }, n))
+        Text("Contrôle $n sur ${p.size} · ${c.id} · ${c.zone}", color = Neon.TextSecondary, modifier = Modifier.testTag("bentest_recette_compteur"))
+        LinearProgressIndicator(progress = { Recette.faits(p, notes).toFloat() / p.size }, modifier = Modifier.fillMaxWidth(), color = Neon.Cyan)
+        if (c.enAttente) Text(
+            "Contrôle en attente : ses valeurs ne sont pas encore lues. Essaie quand même, sinon « Passer ».",
+            color = Neon.Amber, modifier = Modifier.testTag("bentest_recette_en_attente"),
+        )
+        NeonCard {
+            SectionLabel("Le geste")
+            Text(c.geste, color = Neon.TextPrimary, modifier = Modifier.testTag("bentest_recette_geste"))
+            SectionLabel("Ce que tu dois voir")
+            Text(c.attendu, color = Neon.TextPrimary, modifier = Modifier.testTag("bentest_recette_attendu"))
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Button(onClick = { noter(c.id, Recette.Reponse.OUI) }, modifier = Modifier.heightIn(min = 56.dp).weight(1f).testTag("bentest_recette_oui")) { Text("✅ Ça marche") }
+            Button(onClick = { noter(c.id, Recette.Reponse.NON) }, modifier = Modifier.heightIn(min = 56.dp).weight(1f).testTag("bentest_recette_non")) { Text("❌ Ça ne marche pas") }
+        }
+        OutlinedButton(onClick = { noter(c.id, Recette.Reponse.PASSE) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("bentest_recette_passer")) { Text("Passer") }
+    }
+    OutlinedButton(onClick = retour, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("bentest_recette_retour")) { Text("Retour au menu") }
 }
 
 /**

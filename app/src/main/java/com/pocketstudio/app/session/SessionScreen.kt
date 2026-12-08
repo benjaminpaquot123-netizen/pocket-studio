@@ -561,12 +561,11 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
                 PartRow(i, ui.song[i], ui, actions, openSheet = { openPart = i }, modifier = if (i == ui.song.lastIndex) lastModifier else Modifier)
             } } else {
                 val open = sectionKey in opened || sectionKey == growth.key
-                key("section", section.first) { SectionRow(section, base, ui, actions, open,
+                key("section", section.first) { SectionRow(section, base, ui, actions, open, openSheet = { openPart = section.first },
                     toggle = {
                         if (open && sectionKey == growth.key) { growth.key = null; refold++ }
                         opened = if (open) opened - sectionKey else opened + sectionKey
                     },
-                    insertAfter = { inserting = it }, copied = copied,
                     modifier = if (!open && section.last == ui.song.lastIndex) lastModifier else Modifier) }
                 if (open) section.forEach { i -> key(i) {
                     // F41-B (SEA-85): the pieces of a part say which one they are (« Bout 2 · A · Intro »), in order.
@@ -911,19 +910,22 @@ private fun PartRow(i: Int, part: SongPart, ui: SessionScreenUi, actions: Sessio
     // F40 (SEA-15): a repeated part's count (« × 2 ») sits between − and +.
     val stacked = nameWidth > maxWidth - 48.dp - 14.dp - 144.dp - (if (part.bars == null) REPEATS_WIDTH else 0.dp) - 4.dp
     val lengthStep = com.pocketstudio.app.tuto.TutoHints.active && com.pocketstudio.app.tuto.TutoHints.partLength
-    Column(
-        modifier = Modifier.fillMaxWidth().clip(shape)
+    // C2-D5 (v23): the playing part's fill reads the step when drawn, in a layer of its own: each step redraws the
+    // fill alone, not the row's texts and buttons (nor the song card around them).
+    Box(
+        Modifier.fillMaxWidth().clip(shape)
             .background(if (active) Neon.Magenta.copy(alpha = 0.16f) else Color.Transparent)
-            // How far the part playing has got: filled from the left, read only when drawn.
-            .then(
-                if (active) Modifier.drawBehind {
-                    val s = ui.songStep()
-                    if (s >= start) drawRect(fill, size = androidx.compose.ui.geometry.Size(size.width * ((s - start + 1).toFloat() / length).coerceIn(0f, 1f), size.height))
-                } else Modifier,
-            )
             .border(1.dp, if (next) Neon.Amber else if (active) Neon.Magenta.copy(alpha = 0.6f) else Color.Transparent, shape)
             .testTag("part_$i"),
     ) {
+    // How far the part playing has got: filled from the left, read only when drawn.
+    if (active) Box(
+        Modifier.matchParentSize().graphicsLayer().drawBehind {
+            val s = ui.songStep()
+            if (s >= start) drawRect(fill, size = androidx.compose.ui.geometry.Size(size.width * ((s - start + 1).toFloat() / length).coerceIn(0f, 1f), size.height))
+        }.testTag("part_fill_$i"),
+    )
+    Column(Modifier.fillMaxWidth()) {
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -987,6 +989,7 @@ private fun PartRow(i: Int, part: SongPart, ui: SessionScreenUi, actions: Sessio
         if (stacked) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) { PartButtons(i, part, ui.barsOf(part), actions, open = openSheet) }
     }
     }
+    }
 }
 
 /** The sheet of part [i] (intentions, move, copy, remove); [close] when it is done or the part is gone. */
@@ -1021,9 +1024,7 @@ private fun PartSheetHost(i: Int, part: SongPart, ui: SessionScreenUi, actions: 
  * [scene]: ▶ plays from its first piece, a touch shows or hides the pieces (each with its own row and sheet).
  */
 @Composable
-private fun SectionRow(section: IntRange, scene: Int, ui: SessionScreenUi, actions: SessionActions, open: Boolean, toggle: () -> Unit, insertAfter: (Int) -> Unit, copied: (Int) -> Unit = {}, modifier: Modifier = Modifier) {
-    var sheetOpen by rememberSaveable { mutableStateOf(false) }
-    var renamePart by rememberSaveable { mutableStateOf(false) }
+private fun SectionRow(section: IntRange, scene: Int, ui: SessionScreenUi, actions: SessionActions, open: Boolean, openSheet: () -> Unit, toggle: () -> Unit, modifier: Modifier = Modifier) {
     val first = ui.song[section.first]
     val now = songNow(ui)
     val active = now.shown in section
@@ -1079,13 +1080,12 @@ private fun SectionRow(section: IntRange, scene: Int, ui: SessionScreenUi, actio
             )
         }
         // Folded, the part keeps its ⋮: the sheet of its first piece (an ending, a build-up, a bar more start there).
-        if (!open) IconButton(onClick = { sheetOpen = true }, modifier = Modifier.testTag("part_menu_${section.first}")) {
+        if (!open) IconButton(onClick = openSheet, modifier = Modifier.testTag("part_menu_${section.first}")) {
             Icon(Icons.Filled.MoreVert, contentDescription = tr("Plus d'actions"))
         }
     }
-    // A folded row's sheet names its first piece: a move takes that piece out of the row, so the sheet closes.
-    if (sheetOpen && !open) PartSheetHost(section.first, first, ui, actions, insertAfter, close = { sheetOpen = false }, rename = { renamePart = true }, moved = { sheetOpen = false }, copied = copied)
-    if (renamePart) RenameSceneDialog(first.scene, ui.label(first.scene), played = ui.playedCount(first.scene), onDone = { label -> actions.rename(first.scene, label); renamePart = false }, onDismiss = { renamePart = false })
+    // Lot D (D3, folded row): the sheet of its first piece is the screen's (as a part's own row): a break that splits
+    // the row (or any regrouping) does not take the sheet and its « Fait » away with it.
 }
 
 /** A part's −, + (its repeats, or a bar of its own length) and ⋮ (its sheet). */

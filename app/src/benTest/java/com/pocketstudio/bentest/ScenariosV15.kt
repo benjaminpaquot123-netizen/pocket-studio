@@ -22,7 +22,8 @@ object ScenariosV15 {
 
     private const val NOUVEAU = "studio;tap=top_projects;vu=projects;tap=project_new"
     private const val STRUCTURE = "studio;tap=tab_Structure"
-    private const val CHRONO = "$STRUCTURE;tap=open_timeline;vu=timeline_screen"
+    // Structure shows the timeline a switch away (StructureSwitch); open_timeline lives only in the full session view.
+    private const val CHRONO = "$STRUCTURE;tap=structure_timeline;vu=timeline_screen"
     private const val FICHE = "$STRUCTURE;tap=part_open_0;vu=part_sheet"
 
     /** The styles whose sound changed since v14 (kick, levels, mix): each plays live without a hole or a silence. */
@@ -38,10 +39,11 @@ object ScenariosV15 {
         ctrl("P-g15", "", "limiteur coupable dans Partager", "Dans Partager, je peux toujours choisir « Désactivée » pour le limiteur.", 15, "studio;unde=top_share,thumb_share;vu=share_sheet;vu=share_target_OFF;tap=share_close;pasvu=share_sheet"),
         ctrl("CS-9", "", "▶ d'une partie la fait jouer", "Le bouton ▶ d'une partie la fait jouer, et le son sort.", 20, "$STRUCTURE;tap=part_play_0;sonne;arreter"),
         ctrl("P-g7", "", "la fiche de partie reste ouverte", "Quand je rallonge une partie, sa fiche reste ouverte.", 20, "$FICHE;tap=part_longer;pause=600;vu=part_sheet"),
-        ctrl("CS-5", "", "la fiche de partie dit « Fait »", "La fiche d'une partie se ferme par son bouton « Fait ».", 15, "$FICHE;vu=part_sheet_done;tap=part_sheet_done;pasvu=part_sheet"),
+        // Lot D: after a fill the sheet stays open and says « Fait : … » (a line, not a button); « Fermer » closes it.
+        ctrl("CS-5", "", "la fiche de partie dit « Fait »", "Après « Fill à la fin », la fiche de la partie reste ouverte et dit « Fait » ; « Fermer » la ferme.", 20, "$FICHE;tap=part_fill;pause=600;vu=part_sheet;vu=part_sheet_done;tap=part_sheet_close;pasvu=part_sheet"),
         ctrl("CS-7", "", "retirer une partie demande confirmation", "Retirer une partie me demande de confirmer avant.", 15, "$FICHE;tap=part_remove_0;vu=part_remove_confirm_0;retour"),
         ctrl("P-G2", "", "le bouton ajuster de la chronologie répond", "Dans la chronologie, le bouton « ajuster » répond et la grille reste là.", 20, "$CHRONO;tap=timeline_fit;vu=timeline_grid;vu=timeline_ruler"),
-        ctrl("P-g10", "", "renommer une partie depuis la chronologie", "Depuis la chronologie, j'ouvre la fiche d'une partie pour la renommer.", 20, "$CHRONO;tap=tl_part_sheet;vu=part_sheet"),
+        ctrl("P-g10", "", "renommer une partie depuis la chronologie", "Depuis la chronologie, j'ouvre la fiche d'une partie pour la renommer.", 20, "$CHRONO;long=timeline_grid;tap=tl_part_sheet;vu=part_sheet"),
     ) + STYLES.map { st ->
         ctrl("SON-v15", st, "${st.replace('_', ' ')} joue sans trou", "Le style ${st.replace('_', ' ')} joue en direct sans trou, sans silence et sans décrochage.", 60, "scen=style:$st;propre")
     }

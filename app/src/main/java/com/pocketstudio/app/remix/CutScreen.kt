@@ -812,12 +812,20 @@ private fun SendBar(model: CutModel, actions: StemBoardActions, work: State<Stem
         // F20-B, CMA-06: at a large font the instruction gives its place to a message while it is shown (back with it
         // gone), so the message and the four buttons under it are seen together.
         if (model.single && hint && said == null) SpanHint()
-        else if (!model.single) Text(
-            if (sels.isEmpty()) tr("Coche des bouts pour les mettre sur un pad ou une piste.")
-            else trCount(sels.size, "1 bout choisi · %2\$s au total", "%1\$d bouts choisis · %2\$s au total", sels.size, boardClock(model.chosenFrames).substringBefore('.')),
-            style = MaterialTheme.typography.titleSmall, color = if (sels.isEmpty()) Neon.TextSecondary else Neon.Cyan,
-            modifier = Modifier.testTag("cut_chosen"),
-        )
+        else if (!model.single) Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                if (sels.isEmpty()) tr("Coche des bouts pour les mettre sur un pad ou une piste.")
+                else trCount(sels.size, "1 bout choisi · %2\$s au total", "%1\$d bouts choisis · %2\$s au total", sels.size, boardClock(model.chosenFrames).substringBefore('.')),
+                style = MaterialTheme.typography.titleSmall, color = if (sels.isEmpty()) Neon.TextSecondary else Neon.Cyan,
+                modifier = Modifier.weight(1f).testTag("cut_chosen"),
+            )
+            // CMA-10 (tour 6, Ba-3): with pieces chosen, nothing told how to take one back; « Retirer » unticks them
+            // (a tile's own tick still takes one back alone).
+            if (sels.isNotEmpty()) TextButton(
+                onClick = { model.chosen.toList().forEach(model::toggleChosen) },
+                modifier = Modifier.testTag("cut_unchoose"),
+            ) { Text(tr("Retirer"), color = Neon.Cyan) }
+        }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             val enabled = sels.isNotEmpty() && busy == null
             // Lot F51, SONS-08: a piece already on a pad is asked about before a copy is made.

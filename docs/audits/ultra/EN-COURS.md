@@ -1,5 +1,7 @@
 # En cours
 
+> **2026-12-08 23 h 3x** : paquet v24 ENTRÉ (CI 1095 verte sur 2c3153135 ; 57 captures périmées, avertissement) : lots A (7d43d775, 10,57 $), B (d58744d0, 19,62 $), C2 (41b5162ce, 30,52 $), D (d013ce64, 9,88 $), archivés. CI 1094 rouge avant : version v23 du test (chef), padLight (C2), voix moteur absent (A), double appui « Créer la piste basse » (B, PianoRoll). Reste avant la v24 : DIALOG-80 (bloqué par A, SoundGlossary.kt de project-model) → lot E. Ensuite : compiler la BenStudio Test v24 (« go » de Benjamin).
+
 > **2026-12-08, lot D fini** : edb37da3 (eq/lot-d-moteur), D3 fait, D1/D2 annulés (ad0078e0). Relancé pour le SectionRow replié de SessionScreen.kt (même défaut). C2 prévenu : recette CS-5 de ScenariosV15 périmée. Instable noté : RhythmHeadTutoTest.cellsInSightAt200[de].
 
 > **2026-12-08, lot B fini** : 84b6a5eb (eq/lot-b-synthe) ; CMA-89, CMA-92 déjà faits ; CMA-10, DIALOG-94, SONS-84, SONS-29 faits (tutos/gabber.json ajouté à la fiche). Gardé jusqu'à la CI du paquet. Attente : C2, D (D3 seul).

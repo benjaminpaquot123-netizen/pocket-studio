@@ -704,7 +704,7 @@ fun ShareSheetContent(
         if (busy) {
             val percent = elsewhere?.let { " · ${(it.fraction * 100).roundToInt()} %" }.orEmpty()
             Text(
-                tr("Un export est déjà en cours : attends qu'il finisse pour partager.") + percent,
+                tr("Un partage est déjà en cours : attends qu'il finisse.") + percent,
                 style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary,
                 modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp).testTag("share_running"),
             )
@@ -1134,7 +1134,7 @@ fun ShareSheetRoute(
             setFormat = { picked = it; prefs.choose(it) },
             share = {
                 if (export.running || ExportRun.state.value != null) {
-                    Toast.makeText(context, tr("Un export est déjà en cours : attends qu'il finisse pour partager."), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, tr("Un partage est déjà en cours : attends qu'il finisse."), Toast.LENGTH_SHORT).show()
                 } else {
                     val clean = name.trim()
                     if (renameOn && shareRenamesProject(project.name, clean)) rhythmVm.renameProject(clean)

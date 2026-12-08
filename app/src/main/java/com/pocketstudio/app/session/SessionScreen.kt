@@ -619,7 +619,10 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
             )
             // F39, SEA-11: a greyed « Une fois de plus » (the part already plays its most) says why.
             if (ui.song.any { it.bars == null && it.repeats >= SongPart.MAX_REPEATS }) Text(
-                tr("+ gris : une partie se répète %d fois au plus. Pour plus, ajoute-la encore une fois.", SongPart.MAX_REPEATS),
+                trCount(
+                    SongPart.MAX_REPEATS, "+ gris : une partie se répète 1 fois au plus. Pour plus, ajoute-la encore une fois.",
+                    "+ gris : une partie se répète %d fois au plus. Pour plus, ajoute-la encore une fois.",
+                ),
                 style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.testTag("song_repeats_max"),
             )
         }
@@ -1406,7 +1409,10 @@ internal fun RenameSceneFields(name: String, played: Int = 1, setName: (String) 
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         // F39, DIALOG-62: a part played at several places of the song keeps one name: said before it changes everywhere.
         if (played > 1) Text(
-            tr("Cette partie joue %d fois dans le morceau : le nouveau nom change partout.", played),
+            trCount(
+                played, "Cette partie joue 1 fois dans le morceau : le nouveau nom change partout.",
+                "Cette partie joue %d fois dans le morceau : le nouveau nom change partout.",
+            ),
             style = MaterialTheme.typography.bodyMedium, color = Neon.Amber, modifier = Modifier.testTag("scene_name_everywhere"),
         )
         Text(tr("Quel moment du morceau est-ce ?"), style = MaterialTheme.typography.bodyMedium)

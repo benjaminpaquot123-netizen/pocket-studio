@@ -4,5 +4,7 @@
   "rien n'est allumé": "tidak ada yang menyala",
   "Cette partie joue %d fois dans le morceau : le nouveau nom change partout.": "Bagian ini diputar %d kali dalam lagu: nama baru berubah di semua tempat.",
   "Plan : %s": "Rencana: %s",
-  "+ gris : une partie se répète %d fois au plus. Pour plus, ajoute-la encore une fois.": "+ abu-abu: satu bagian diulang paling banyak %d kali. Untuk lebih, tambahkan sekali lagi."
+  "+ gris : une partie se répète %d fois au plus. Pour plus, ajoute-la encore une fois.": "+ abu-abu: satu bagian diulang paling banyak %d kali. Untuk lebih, tambahkan sekali lagi.",
+  "Cette partie joue 1 fois dans le morceau : le nouveau nom change partout.": "Bagian ini diputar 1 kali dalam lagu: nama baru berubah di semua tempat.",
+  "+ gris : une partie se répète 1 fois au plus. Pour plus, ajoute-la encore une fois.": "+ abu-abu: satu bagian diulang paling banyak 1 kali. Untuk lebih, tambahkan sekali lagi."
 }

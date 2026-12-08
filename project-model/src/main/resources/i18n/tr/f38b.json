@@ -4,5 +4,7 @@
   "rien n'est allumé": "hiçbir şey açık değil",
   "Cette partie joue %d fois dans le morceau : le nouveau nom change partout.": "Bu bölüm şarkıda %d kez çalıyor: yeni ad her yerde değişir.",
   "Plan : %s": "Plan: %s",
-  "+ gris : une partie se répète %d fois au plus. Pour plus, ajoute-la encore une fois.": "Gri +: bir bölüm en fazla %d kez tekrarlanır. Daha fazlası için onu bir kez daha ekle."
+  "+ gris : une partie se répète %d fois au plus. Pour plus, ajoute-la encore une fois.": "Gri +: bir bölüm en fazla %d kez tekrarlanır. Daha fazlası için onu bir kez daha ekle.",
+  "Cette partie joue 1 fois dans le morceau : le nouveau nom change partout.": "Bu bölüm şarkıda 1 kez çalıyor: yeni ad her yerde değişir.",
+  "+ gris : une partie se répète 1 fois au plus. Pour plus, ajoute-la encore une fois.": "Gri +: bir bölüm en fazla 1 kez tekrarlanır. Daha fazlası için onu bir kez daha ekle."
 }

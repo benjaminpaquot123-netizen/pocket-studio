@@ -4,5 +4,7 @@
   "rien n'est allumé": "nic nie jest włączone",
   "Cette partie joue %d fois dans le morceau : le nouveau nom change partout.": "Ta część gra w utworze tyle razy: %d. Nowa nazwa zmieni się wszędzie.",
   "Plan : %s": "Plan: %s",
-  "+ gris : une partie se répète %d fois au plus. Pour plus, ajoute-la encore une fois.": "Szary +: część powtarza się najwyżej tyle razy: %d. Aby było więcej, dodaj ją jeszcze raz."
+  "+ gris : une partie se répète %d fois au plus. Pour plus, ajoute-la encore une fois.": "Szary +: część powtarza się najwyżej tyle razy: %d. Aby było więcej, dodaj ją jeszcze raz.",
+  "Cette partie joue 1 fois dans le morceau : le nouveau nom change partout.": "Ta część gra w utworze 1 raz. Nowa nazwa zmieni się wszędzie.",
+  "+ gris : une partie se répète 1 fois au plus. Pour plus, ajoute-la encore une fois.": "Szary +: część powtarza się najwyżej 1 raz. Aby było więcej, dodaj ją jeszcze raz."
 }

@@ -182,6 +182,8 @@ object I18n {
         "f15",
         // Lot F38: a part's copy said, and linked.
         "f38",
+        // Lot F38-B: the song's plan, « Qui joue où », a part played at several places renamed.
+        "f38b",
         // Lot F40: a part's sheet says how many places of the song play it.
         "f40",
     )

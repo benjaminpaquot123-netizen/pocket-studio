@@ -4,5 +4,7 @@
   "rien n'est allumé": "er staat niets aan",
   "Cette partie joue %d fois dans le morceau : le nouveau nom change partout.": "Dit deel speelt %d keer in het nummer: de nieuwe naam verandert overal.",
   "Plan : %s": "Plan: %s",
-  "+ gris : une partie se répète %d fois au plus. Pour plus, ajoute-la encore une fois.": "+ grijs: een deel herhaalt zich hoogstens %d keer. Voor meer: voeg het nog een keer toe."
+  "+ gris : une partie se répète %d fois au plus. Pour plus, ajoute-la encore une fois.": "+ grijs: een deel herhaalt zich hoogstens %d keer. Voor meer: voeg het nog een keer toe.",
+  "Cette partie joue 1 fois dans le morceau : le nouveau nom change partout.": "Dit deel speelt 1 keer in het nummer: de nieuwe naam verandert overal.",
+  "+ gris : une partie se répète 1 fois au plus. Pour plus, ajoute-la encore une fois.": "+ grijs: een deel herhaalt zich hoogstens 1 keer. Voor meer: voeg het nog een keer toe."
 }

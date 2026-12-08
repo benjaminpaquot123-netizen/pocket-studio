@@ -4,5 +4,7 @@
   "rien n'est allumé": "لا شيء مُشغَّل",
   "Cette partie joue %d fois dans le morceau : le nouveau nom change partout.": "هذا الجزء يُعزف %d مرة في الأغنية: الاسم الجديد يتغيّر في كل مكان.",
   "Plan : %s": "المخطط: %s",
-  "+ gris : une partie se répète %d fois au plus. Pour plus, ajoute-la encore une fois.": "+ رمادي: يتكرر الجزء %d مرة على الأكثر. للمزيد، أضِفه مرة أخرى."
+  "+ gris : une partie se répète %d fois au plus. Pour plus, ajoute-la encore une fois.": "+ رمادي: يتكرر الجزء %d مرة على الأكثر. للمزيد، أضِفه مرة أخرى.",
+  "Cette partie joue 1 fois dans le morceau : le nouveau nom change partout.": "هذا الجزء يُعزف مرة واحدة في الأغنية: الاسم الجديد يتغيّر في كل مكان.",
+  "+ gris : une partie se répète 1 fois au plus. Pour plus, ajoute-la encore une fois.": "+ رمادي: يتكرر الجزء مرة واحدة على الأكثر. للمزيد، أضِفه مرة أخرى."
 }

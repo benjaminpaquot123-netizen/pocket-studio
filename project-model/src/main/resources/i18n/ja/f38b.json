@@ -4,5 +4,7 @@
   "rien n'est allumé": "何もオンになっていません",
   "Cette partie joue %d fois dans le morceau : le nouveau nom change partout.": "このパートは曲の中で%d回再生されます。新しい名前はすべての場所で変わります。",
   "Plan : %s": "構成: %s",
-  "+ gris : une partie se répète %d fois au plus. Pour plus, ajoute-la encore une fois.": "+ボタンがグレー: パートの繰り返しは最大%d回です。もっと欲しいときは、もう一度追加してください。"
+  "+ gris : une partie se répète %d fois au plus. Pour plus, ajoute-la encore une fois.": "+ボタンがグレー: パートの繰り返しは最大%d回です。もっと欲しいときは、もう一度追加してください。",
+  "Cette partie joue 1 fois dans le morceau : le nouveau nom change partout.": "このパートは曲の中で1回再生されます。新しい名前はすべての場所で変わります。",
+  "+ gris : une partie se répète 1 fois au plus. Pour plus, ajoute-la encore une fois.": "+ボタンがグレー: パートの繰り返しは最大1回です。もっと欲しいときは、もう一度追加してください。"
 }

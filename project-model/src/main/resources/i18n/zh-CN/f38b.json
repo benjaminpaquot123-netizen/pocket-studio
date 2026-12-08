@@ -4,5 +4,7 @@
   "rien n'est allumé": "没有开启任何内容",
   "Cette partie joue %d fois dans le morceau : le nouveau nom change partout.": "这个段落在歌曲中播放 %d 次：新名称会在所有地方更改。",
   "Plan : %s": "结构：%s",
-  "+ gris : une partie se répète %d fois au plus. Pour plus, ajoute-la encore une fois.": "+ 变灰：一个段落最多重复 %d 次。想要更多，就再添加一次。"
+  "+ gris : une partie se répète %d fois au plus. Pour plus, ajoute-la encore une fois.": "+ 变灰：一个段落最多重复 %d 次。想要更多，就再添加一次。",
+  "Cette partie joue 1 fois dans le morceau : le nouveau nom change partout.": "这个段落在歌曲中播放 1 次：新名称会在所有地方更改。",
+  "+ gris : une partie se répète 1 fois au plus. Pour plus, ajoute-la encore une fois.": "+ 变灰：一个段落最多重复 1 次。想要更多，就再添加一次。"
 }

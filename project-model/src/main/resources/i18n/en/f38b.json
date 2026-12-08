@@ -4,5 +4,7 @@
   "rien n'est allumé": "nothing is on",
   "Cette partie joue %d fois dans le morceau : le nouveau nom change partout.": "This part plays %d times in the song: the new name changes everywhere.",
   "Plan : %s": "Plan: %s",
-  "+ gris : une partie se répète %d fois au plus. Pour plus, ajoute-la encore une fois.": "Greyed +: a part repeats %d times at most. For more, add it once again."
+  "+ gris : une partie se répète %d fois au plus. Pour plus, ajoute-la encore une fois.": "Greyed +: a part repeats %d times at most. For more, add it once again.",
+  "Cette partie joue 1 fois dans le morceau : le nouveau nom change partout.": "This part plays once in the song: the new name changes everywhere.",
+  "+ gris : une partie se répète 1 fois au plus. Pour plus, ajoute-la encore une fois.": "Greyed +: a part repeats once at most. For more, add it once again."
 }

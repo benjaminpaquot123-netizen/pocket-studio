@@ -4,5 +4,7 @@
   "rien n'est allumé": "कुछ भी चालू नहीं",
   "Cette partie joue %d fois dans le morceau : le nouveau nom change partout.": "यह हिस्सा गाने में %d बार बजता है: नया नाम हर जगह बदल जाएगा।",
   "Plan : %s": "योजना: %s",
-  "+ gris : une partie se répète %d fois au plus. Pour plus, ajoute-la encore une fois.": "धूसर +: एक हिस्सा ज़्यादा से ज़्यादा %d बार दोहराया जाता है। और के लिए, उसे एक बार और जोड़ें।"
+  "+ gris : une partie se répète %d fois au plus. Pour plus, ajoute-la encore une fois.": "धूसर +: एक हिस्सा ज़्यादा से ज़्यादा %d बार दोहराया जाता है। और के लिए, उसे एक बार और जोड़ें।",
+  "Cette partie joue 1 fois dans le morceau : le nouveau nom change partout.": "यह हिस्सा गाने में 1 बार बजता है: नया नाम हर जगह बदल जाएगा।",
+  "+ gris : une partie se répète 1 fois au plus. Pour plus, ajoute-la encore une fois.": "धूसर +: एक हिस्सा ज़्यादा से ज़्यादा 1 बार दोहराया जाता है। और के लिए, उसे एक बार और जोड़ें।"
 }

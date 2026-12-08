@@ -4,5 +4,7 @@
   "rien n'est allumé": "켜진 것이 없음",
   "Cette partie joue %d fois dans le morceau : le nouveau nom change partout.": "이 파트는 곡에서 %d번 재생돼요. 새 이름은 모든 곳에서 바뀌어요.",
   "Plan : %s": "구성: %s",
-  "+ gris : une partie se répète %d fois au plus. Pour plus, ajoute-la encore une fois.": "+ 회색: 파트는 최대 %d번까지 반복돼요. 더 원하면 한 번 더 추가하세요."
+  "+ gris : une partie se répète %d fois au plus. Pour plus, ajoute-la encore une fois.": "+ 회색: 파트는 최대 %d번까지 반복돼요. 더 원하면 한 번 더 추가하세요.",
+  "Cette partie joue 1 fois dans le morceau : le nouveau nom change partout.": "이 파트는 곡에서 1번 재생돼요. 새 이름은 모든 곳에서 바뀌어요.",
+  "+ gris : une partie se répète 1 fois au plus. Pour plus, ajoute-la encore une fois.": "+ 회색: 파트는 최대 1번까지 반복돼요. 더 원하면 한 번 더 추가하세요."
 }

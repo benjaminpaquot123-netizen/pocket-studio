@@ -4,5 +4,7 @@
   "rien n'est allumé": "no hay nada encendido",
   "Cette partie joue %d fois dans le morceau : le nouveau nom change partout.": "Esta parte suena %d veces en la canción: el nuevo nombre cambia en todas partes.",
   "Plan : %s": "Plan: %s",
-  "+ gris : une partie se répète %d fois au plus. Pour plus, ajoute-la encore une fois.": "+ en gris: una parte se repite %d veces como máximo. Para más, añádela otra vez."
+  "+ gris : une partie se répète %d fois au plus. Pour plus, ajoute-la encore une fois.": "+ en gris: una parte se repite %d veces como máximo. Para más, añádela otra vez.",
+  "Cette partie joue 1 fois dans le morceau : le nouveau nom change partout.": "Esta parte suena 1 vez en la canción: el nuevo nombre cambia en todas partes.",
+  "+ gris : une partie se répète 1 fois au plus. Pour plus, ajoute-la encore une fois.": "+ en gris: una parte se repite 1 vez como máximo. Para más, añádela otra vez."
 }

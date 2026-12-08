@@ -14,6 +14,8 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Undo
+import com.pocketstudio.model.LivePads
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.TrackChanges
@@ -53,7 +55,7 @@ internal fun packName(pack: PadLive.Pack): String = if (pack.style == null) tr("
  * which puts another style's pads on the page shown (« Annuler » brings the page back).
  */
 @Composable
-internal fun PageRow(ui: PadLiveUi, actions: PadLiveActions) {
+internal fun PageRow(ui: PadLiveUi, actions: PadLiveActions, onPack: (String) -> Unit = {}) {
     // A small phone (360 dp): the page letters a little narrower, « Fête ▾ » without « Pack : »,
     // the challenge's star with a small « Défi » under it (tour 11, mo11: the word was gone at 360 dp).
     // Lot B3 (persona Léo): the « Mode retours » bubble sat on « Défi » and « Pack » and took their touches: it keeps clear of this row.
@@ -105,14 +107,14 @@ internal fun PageRow(ui: PadLiveUi, actions: PadLiveActions) {
                     help()
                 }
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Box(Modifier.weight(1f)) { PackPicker(ui, actions, compact) }
+                    Box(Modifier.weight(1f)) { PackPicker(ui, actions, compact, onPack) }
                     ChallengeButton(ui, actions, tiny)
                 }
             }
         } else {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 pages()
-                Box(Modifier.weight(1f)) { PackPicker(ui, actions, compact) }
+                Box(Modifier.weight(1f)) { PackPicker(ui, actions, compact, onPack) }
                 help()
                 ChallengeButton(ui, actions, tiny)
             }
@@ -151,7 +153,7 @@ private fun ChallengeButton(ui: PadLiveUi, actions: PadLiveActions, compact: Boo
 }
 
 @Composable
-private fun PackPicker(ui: PadLiveUi, actions: PadLiveActions, compact: Boolean = false) {
+private fun PackPicker(ui: PadLiveUi, actions: PadLiveActions, compact: Boolean = false, onPack: (String) -> Unit = {}) {
     var open by rememberSaveable { mutableStateOf(false) }
     val current = PadLive.pack(ui.pack)
     Box {
@@ -174,11 +176,79 @@ private fun PackPicker(ui: PadLiveUi, actions: PadLiveActions, compact: Boolean 
                     text = { Text(packName(pack)) },
                     onClick = {
                         open = false
+                        onPack(pack.id)
                         actions.choosePack(pack.id)
                     },
                     modifier = Modifier.testTag("padlive_pack_${pack.id}"),
                 )
             }
+        }
+    }
+}
+
+/**
+ * Lot F15, LP-46: a pack chosen, then the pads it brought. « Annuler » (one undo step) gives the pads of before back while
+ * nothing else changed since: a failed pack (same pads after the wait), another edit, a tempo change or an undo end the offer.
+ */
+@androidx.compose.runtime.Stable
+internal class PackUndo {
+    private var asked: Pair<String, LivePads>? = null
+    private var sawBusy = false
+    private var tempo = 0.0
+
+    /** The pack id and the pads it brought, while « Annuler » gives the old ones back. */
+    var offered by mutableStateOf<Pair<String, LivePads>?>(null)
+        private set
+
+    fun chose(pack: String, pads: LivePads) {
+        asked = pack to pads
+        sawBusy = false
+        offered = null
+    }
+
+    fun follow(busy: Boolean, pads: LivePads, canUndo: Boolean, tempoBpm: Double) {
+        val a = asked
+        if (a != null) {
+            if (busy) {
+                sawBusy = true
+                return
+            }
+            if (pads != a.second && canUndo) {
+                offered = a.first to pads
+                tempo = tempoBpm
+                asked = null
+            } else if (sawBusy) asked = null
+            return
+        }
+        val o = offered ?: return
+        if (busy || !canUndo || pads != o.second || tempoBpm != tempo) offered = null
+    }
+
+    fun drop() {
+        asked = null
+        offered = null
+    }
+}
+
+/** Lot F15, LP-46: how long « Pads du pack … · Annuler » stays under the pads. */
+internal const val PACK_UNDO_MS = 12_000L
+
+/** Lot F15, LP-46: « Pads du pack Techno · ↶ Annuler », under the pads. */
+@Composable
+internal fun PackUndoLine(pack: String, undo: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Neon.SurfaceHigh).padding(start = 12.dp)
+            .testTag("padlive_pack_offer"),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        com.pocketstudio.ui.FitText(
+            tr("Pads du pack %s", PadLive.pack(pack)?.let { packName(it) } ?: pack), Modifier.weight(1f),
+            MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary, maxLines = 2,
+        )
+        androidx.compose.material3.TextButton(onClick = undo, modifier = Modifier.heightIn(min = 48.dp).testTag("padlive_pack_undo")) {
+            Icon(Icons.AutoMirrored.Filled.Undo, contentDescription = null, tint = Neon.Amber, modifier = Modifier.size(18.dp))
+            Text(" " + tr("Annuler"), maxLines = 1, fontWeight = FontWeight.Bold, color = Neon.Amber)
         }
     }
 }

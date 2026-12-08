@@ -263,6 +263,18 @@ fun PadLiveScreen(
             .testTag("padlive"),
     ) {
         val lying = padLiveLying(maxWidth, maxHeight)
+        // Lot F15, LP-46: after a pack, a visible « Annuler » under the pads (it was only under « Plus »).
+        val packUndo = remember { PackUndo() }
+        LaunchedEffect(ui.busy, ui.pads, ui.canUndo, ui.tempoBpm) { packUndo.follow(ui.busy != null, ui.pads, ui.canUndo, ui.tempoBpm) }
+        val packOffer = packUndo.offered
+        LaunchedEffect(packOffer) {
+            if (packOffer != null) {
+                kotlinx.coroutines.delay(PACK_UNDO_MS)
+                packUndo.drop()
+            }
+        }
+        val onPack: (String) -> Unit = { packUndo.chose(it, ui.pads) }
+        val offerShown = packOffer != null && ui.busy == null
         val side = padLiveSidePanel(maxWidth)
         val notes: @Composable () -> Unit = {
             // L22 review: the tempo banner (12 s at most) is the only note while it shows, a loading line apart:
@@ -272,19 +284,21 @@ fun PadLiveScreen(
             ui.busy?.let {
                 Text(it, style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary, modifier = Modifier.testTag("padlive_busy"))
             }
-            if (!bannerOnly && ui.busy == null) ui.message?.let { PadLiveMessage(it, actions.messageShown) }
-            if (!bannerOnly && ui.takeDone) PerfLine(ui, actions)
+            // One note at a time under the pads (NOTES_ROOM): the pack's « Annuler » first, while it lasts.
+            if (!bannerOnly && offerShown) PackUndoLine(packOffer!!.first) { packUndo.drop(); actions.undo() }
+            if (!bannerOnly && !offerShown && ui.busy == null) ui.message?.let { PadLiveMessage(it, actions.messageShown) }
+            if (!bannerOnly && !offerShown && ui.takeDone) PerfLine(ui, actions)
         }
         if (!lying) {
             Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 PadLiveBar(ui, actions, record)
-                PageRow(ui, actions)
+                PageRow(ui, actions, onPack)
                 // Audit lot 6, U21: the notes (« Perf gardée », a message) under the pads, in the room the grid leaves
                 // below them: above, they pushed the pads down and made them smaller under the playing finger.
                 // Tour 11, mo12: the pads now fill the height too, so the notes get a fixed room under them (laid over
                 // it, the grid never measured against it): showing or hiding a note never moves nor shrinks a pad.
                 Box(Modifier.fillMaxWidth().weight(1f)) {
-                    PadsGrid(ui, actions, clock, held, readLevels, levels, settings = { settingsOf = it }, Modifier.fillMaxSize(), room = NOTES_ROOM, notesShown = banner != null || ui.busy != null || ui.message != null || ui.takeDone)
+                    PadsGrid(ui, actions, clock, held, readLevels, levels, settings = { settingsOf = it }, Modifier.fillMaxSize(), room = NOTES_ROOM, notesShown = banner != null || ui.busy != null || ui.message != null || ui.takeDone || offerShown)
                     Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) { notes() }
                 }
                 PadLiveControls(ui, actions, more, toggleMore = { more = !more }, held, party = { party = true })
@@ -302,7 +316,7 @@ fun PadLiveScreen(
                         Modifier.width(side).fillMaxHeight().verticalScroll(rememberScrollState()).testTag("padlive_side"),
                         verticalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
-                        PageRow(ui, actions)
+                        PageRow(ui, actions, onPack)
                         PadLiveControls(ui, actions, more, toggleMore = { more = !more }, held, party = { party = true })
                     }
                 }

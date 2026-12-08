@@ -476,7 +476,7 @@ private fun RemixStart(ui: RemixUi, actions: RemixActions, openBoard: () -> Unit
                 }
                 Text(
                     tr("%d minutes au maximum. Les %d dernières chansons séparées sont gardées, et celles qu'un de tes morceaux utilise.", SeparationService.MAX_SECONDS / 60, StemStore.KEEP),
-                    style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
+                    style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.testTag("remix_keep"),
                 )
             }
         }

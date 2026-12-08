@@ -39,4 +39,16 @@ class C01MicCancelTest {
         vm.cancelAudioRecording()
         assertEquals(before, vm.project.value.audioTracks.map { it.id })
     }
+
+    /** C01 review: a track made for an earlier take, taken again for a new one, is not dropped by its cancel. */
+    @Test
+    fun aTrackMadeForAnEarlierTakeStaysAfterALaterCancel() {
+        val vm = freshVm()
+        val made = vm.micTakeTrack()
+        assertNotNull(made)
+        val before = vm.project.value.audioTracks.map { it.id }
+        assertEquals("the same empty track is taken again", made, vm.micTakeTrack())
+        vm.cancelAudioRecording()
+        assertEquals(before, vm.project.value.audioTracks.map { it.id })
+    }
 }

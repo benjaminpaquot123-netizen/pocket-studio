@@ -38,7 +38,7 @@ class F26PlayPositionGuardTest {
     @Test
     fun theSongCounterNeverPassesTheLastBar() {
         val bars = playPosition(song, playing = true, songIndex = 0, bar = 0, playFrom = 0, loopPart = false)!!.bars
-        for (bar in listOf(bars - 1, bars, bars + 3, 10_000)) {
+        for (bar in listOf(-1, bars - 1, bars, bars + 3, 10_000)) {
             val pos = playPosition(song, playing = true, songIndex = song.song.size - 1, bar = bar, playFrom = 0, loopPart = false)
             assertTrue("bar $bar reported: ${pos?.bar} / ${pos?.bars}", pos != null && pos.bar in 1..pos.bars)
             assertEquals(bars, pos!!.bars)
@@ -47,7 +47,8 @@ class F26PlayPositionGuardTest {
 
     @Test
     fun aLoopedPartCounterNeverPassesItsLastBar() {
-        val pos = playPosition(song, playing = true, songIndex = -1, bar = 999, playFrom = 0, loopPart = true)
+        // Playing with no song part (songIndex -1): the scene loops, whatever loopPart says.
+        val pos = playPosition(song, playing = true, songIndex = -1, bar = 999, playFrom = 0, loopPart = false)
         assertTrue("looped part: ${pos?.bar} / ${pos?.bars}", pos != null && pos.loop && pos.bar in 1..pos.bars)
     }
 }

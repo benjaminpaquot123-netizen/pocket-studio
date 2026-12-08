@@ -134,13 +134,13 @@
       "id": "chords",
       "title": "Le hoover",
       "titlePro": "Le hoover (accords)",
-      "why": "Le synthé « aspirateur » (le hoover), frappé une fois toutes les deux mesures : la sirène qui fait crier la foule.",
+      "why": "Le synthé « aspirateur » (le hoover), frappé une fois par mesure : la sirène qui fait crier la foule.",
       "steps": [
         {
           "id": "pad_do",
           "text": "À toi : touche la note du bas de chaque accord en pointillé des mesures 1 et 2 : tout l'accord se pose. Chaque coup, c'est la même note jouée grave et aiguë.",
           "textPro": "À toi : crée la piste Accords (son « Hoover ») : Fa♯ en octaves, frappé deux fois sur 2 mesures ; « Copier » suit la grille i–i–VI–VII (Ré, Mi).",
-          "why": "Une seule frappe toutes les deux mesures : le hoover a la place de hurler.",
+          "why": "Une seule frappe par mesure, longue : le hoover a la place de hurler.",
           "check": "notes:pad",
           "length": 32,
           "spot": "notes.track",

@@ -1,7 +1,10 @@
 package com.pocketstudio.model.lotb
 
 import com.pocketstudio.model.tuto.TutoCourse
+import com.pocketstudio.model.tuto.TutoChecks
+import com.pocketstudio.model.tuto.TutoTarget
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Test
 
 /**
@@ -18,5 +21,15 @@ class Sons29GabberChordSameBeatTest {
         val byBar = starts.groupBy { it / 16 }.mapValues { (_, s) -> s.map { it % 16 } }
         assertEquals("one chord per bar over the phrase's bars: $pad", course.lineBars.getValue("pad"), byBar.size)
         assertEquals("each bar's chord starts on the same step of its bar: $pad", 1, byBar.values.flatten().toSet().size)
+    }
+
+    /** Bar 2 stays written by hand: were it bar 1's exact copy, one « Copier » would tick the Facile step pad_2 on arrival. */
+    @Test
+    fun theGabberPadSecondBarIsNotACopyOfTheFirst() {
+        val pad = TutoCourse.of("gabber")!!.lines.getValue("pad")
+        val bars = TutoChecks.lineBars(TutoTarget.parseLine(pad, 0.85f))
+        assertEquals("two bars: $pad", 2, bars.size)
+        assertNull("bar 2 is not a copy of bar 1: $pad", bars[1].from)
+        assertNull("bar 2 shares no note with bar 1: $pad", bars[1].partial)
     }
 }

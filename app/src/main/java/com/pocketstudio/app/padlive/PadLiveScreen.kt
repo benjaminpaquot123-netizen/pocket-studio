@@ -396,6 +396,8 @@ private fun PadsGrid(
         }
         val challenge = ui.challenge.shown
         val colors = remember(ui.pads, ui.page, challenge) { padColors(ui.pads, ui.page, challenge) }
+        // F15-B, LP-41: on the player's turn, the pad of the next hit to play is lit (its ring) and said.
+        val next = (ui.challenge as? ChallengeUi.YourTurn)?.let { it.c.hits.getOrNull(it.taps)?.pad }
         Column(Modifier.align(Alignment.TopCenter), verticalArrangement = Arrangement.spacedBy(gap)) {
             for (row in 0 until 4) {
                 Row(horizontalArrangement = Arrangement.spacedBy(gap), verticalAlignment = Alignment.CenterVertically) {
@@ -412,6 +414,7 @@ private fun PadsGrid(
                             empty = { actions.browse(pad) },
                             settings = { settings(pad) },
                             level = if (readLevels != null && ui.challengeLit != pad) ({ levels.of(pad) }) else null,
+                            cue = next == pad && clip != null,
                         )
                     }
                     RowButton(ui, row, Modifier.size(width = ROW_BUTTON, height = side), actions.launchRow)
@@ -566,6 +569,8 @@ private fun PadLivePad(
     empty: () -> Unit,
     settings: () -> Unit,
     level: (() -> Float)? = null,
+    /** F15-B, LP-41: the next pad to tap in a challenge (a lit ring, said). */
+    cue: Boolean = false,
 ) {
     val haptics = LocalHapticFeedback.current
     val light = rememberPadLight()
@@ -585,7 +590,10 @@ private fun PadLivePad(
                 if (clip == null) Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.03f), Color.Black.copy(alpha = 0.18f)))
                 else Brush.verticalGradient(listOf(lerp(Neon.SurfaceHigh, color, 0.5f), lerp(Neon.Surface, color, 0.22f))),
             )
-            .border(1.dp, if (clip == null) Color.White.copy(alpha = 0.07f) else Color.White.copy(alpha = 0.10f), shape)
+            .border(
+                if (cue) 3.dp else 1.dp,
+                if (cue) Neon.Amber else if (clip == null) Color.White.copy(alpha = 0.07f) else Color.White.copy(alpha = 0.10f), shape,
+            )
             .padLight(
                 light, color, playing = clip != null && state == 2, waiting = clip != null && state == 1,
                 progress = if (loops) ({ clock.position(pad, beats) }) else null,
@@ -619,7 +627,7 @@ private fun PadLivePad(
             }
             .semantics {
                 // Lot B3: the same words on Pad Live and in « Fête » (sound, mode, state, place).
-                contentDescription = padDescription(pad, clip, state)
+                contentDescription = padDescription(pad, clip, state) + if (cue) ", " + tr("à taper maintenant") else ""
                 role = Role.Button
                 onClick {
                     if (clip == null) emptyNow() else { touchNow(pad, true); touchNow(pad, false) }

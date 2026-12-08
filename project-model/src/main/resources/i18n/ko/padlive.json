@@ -112,5 +112,6 @@
   "Partager les pistes": "트랙 공유",
   "À taper : %s": "두드릴 패드: %s",
   "À revoir : %s": "다시 보기: %s",
-  "coup %1$d (%2$s)": "%1$d번째 타격 (%2$s)"
+  "coup %1$d (%2$s)": "%1$d번째 타격 (%2$s)",
+  "à taper maintenant": "지금 두드리기"
 }

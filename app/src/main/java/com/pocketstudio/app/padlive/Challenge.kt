@@ -645,8 +645,12 @@ private fun RhythmStrip(c: PadChallenge.Challenge, ui: ChallengeUi, pads: com.po
             }
             val x = 4.dp + room * ((h.beat - first) / beats).toFloat()
             val lit = ui is ChallengeUi.Listening && i == ui.at
+            // F15-B, LP-41: on the player's turn, the next hit to play is marked (bigger, a white ring) and moves on with each tap.
+            val next = ui is ChallengeUi.YourTurn && i == ui.taps
             Box(
-                Modifier.padding(start = x).size(if (lit) dot + 4.dp else dot).clip(CircleShape).background(fill).border(2.dp, color, CircleShape),
+                Modifier.padding(start = x).size(if (lit || next) dot + 4.dp else dot).clip(CircleShape).background(fill)
+                    .border(if (next) 3.dp else 2.dp, if (next) Color.White else color, CircleShape)
+                    .then(if (next) Modifier.testTag("padlive_challenge_cue") else Modifier),
             )
         }
     }

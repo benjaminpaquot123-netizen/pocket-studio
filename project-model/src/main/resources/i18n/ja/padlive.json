@@ -112,5 +112,6 @@
   "Partager les pistes": "トラックを共有",
   "À taper : %s": "たたくパッド：%s",
   "À revoir : %s": "見直し：%s",
-  "coup %1$d (%2$s)": "%1$d打目（%2$s）"
+  "coup %1$d (%2$s)": "%1$d打目（%2$s）",
+  "à taper maintenant": "今たたく"
 }

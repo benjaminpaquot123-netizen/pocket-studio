@@ -30,4 +30,21 @@ class F34WizardTest {
         val fr = inLang(Lang.FR) { plan.sections(setOf(0, 1, 2)) }
         assertTrue(fr, fr.contains(", "))
     }
+
+    /** DIALOG-126: the summary announces each part under the name its track gets in the song (never « Nappe / accords »). */
+    @Test
+    fun theSummaryAnnouncesTheNamesOfTheSongsTracks() {
+        val bad = ArrayList<String>()
+        for (style in StarterWizard.STYLES) {
+            val parts = StarterWizard.defaultParts(style)
+            if (parts.isEmpty()) continue
+            val song = DropVariationTest.song(style)
+            val tracks = song.instrumentTracks.map { it.name }
+            for (part in parts) {
+                val name = StarterWizard.partName(part, StarterWizard.soundsFor(part, style).first(), style)
+                if (name !in tracks) bad += "${style.id}: $name not in $tracks"
+            }
+        }
+        assertTrue(bad.joinToString("\n"), bad.isEmpty())
+    }
 }

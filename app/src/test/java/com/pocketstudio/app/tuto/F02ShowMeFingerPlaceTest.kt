@@ -93,8 +93,11 @@ class F02ShowMeFingerPlaceTest {
         if (!has("tuto_next")) { click("tuto_toggle"); run(600) }
         check(has("tuto_next")) { "F02 tags: ${tags()}" }
         // The first « Suivant » says the tempo is left to do, the second goes on.
+        check(!has("tuto_made")) { "F02 tags: ${tags()}" }
         click("tuto_next")
         run(300)
+        // Lot F02-C (CI 1058): the first « Suivant » said nothing and the key's step was never reached.
+        check(has("tuto_made")) { "the first « Suivant » said nothing, the step stays ${progress().current}, tags ${tags()}" }
         click("tuto_next")
         run(800)
         await("the key's step, tags ${tags()}", 5_000) { progress().current == "key" }

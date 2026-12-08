@@ -116,10 +116,16 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-08 · paquet 9 : CI 1072 verte ; juge 166 (avant 166) ; captures 78 périmées
-  - tête : 5c1a1391 · paquet suivant : fermé tant que ce n'est pas vert
+- 2026-12-08 · paquet 9 : CI 1073 rouge (Unit tests (shard 1/6), Unit tests (shard 6/6), Unit tests (shard 5/6), Unit tests (shard 4/6), Build, unit tests, screenshots) ; juge 166 (avant 166) ; captures 133 périmées
+  - tête : 4bd8b8bb · paquet suivant : fermé tant que ce n'est pas vert
+  - CI 1073 : Unit tests (shard 1/6) : rouge
+  - CI 1073 : Unit tests (shard 6/6) : rouge
+  - CI 1073 : Unit tests (shard 5/6) : rouge
+  - CI 1073 : Unit tests (shard 4/6) : rouge
+  - CI 1073 : Build, unit tests, screenshots : rouge
+  - CI 1073 : Publish APK : sauté
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
-  - captures 78 périmées (travail « Build, unit tests, screenshots »)
+  - captures 133 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
 - 17 h 3z : L27 SESSION FINI 55285fcc (6,57 $, archivée) ; tenté CAPTURES-3/4, MODELE-3/4, SESSION-SYNTH-3 partiel ; bloqués MODELE-1/2 et Couplet PartIntents (→ L30), SORTIE-6, AUDIT-1-4, RET-206c, SYNTH-3 AppRoot:3009 (→ L17). Ajouté au paquet lv (8ed3c4e83 = ccr + L21 + L05 + L27, CI en attente d'une place). Ouvert L30 MODELE session_014RxrDNwzephCfK2N8GLnaA (eq/l30-modele, depuis eq/l27-session).
 - 17 h 4x : paquet er CI 946 ROUGE : ScenariosVraisEcransTabletteTest#theSongIsLeftWhilePlayingForAnotherProjectThenComesBackIntact (autre projet absent de « Mes projets ») + 53 captures du guide changées → extrait envoyé à L17 (bâti sur er). Une place de CI libérée → paquet lv lancé.
@@ -372,3 +378,4 @@
 - 09:22 · C09 fini 2be4c250 (5,80 $) : CMA-29, SEA-04 faits (bandeau « Fait » sur la barre du haut) ; SEA-40 garde ; SONS-87 bloqué (Windows.kt:194) ; garde transverse : 6 rouges déjà rouges sur la base C08 (C09.md). C10 ouvert (session_014RxrDNLcQSd87CbMAh9fyw, eq/l33-c10, base C09 ; LP-29, SONS-51, SONS-47, SONS-87 ; reste coquille : DIALOG-103 un seul transport AppRoot.kt:2352). Équipes : F45, F41-B, F52, F55, C10.
 - 09:30 · F55 fini 8fae4153 (3,99 $) : CMA-53 fait ; SEA-22, SEA-39 bloqués (AppRoot.kt:5194 guidePanelHeightDp + SessionScreen / MixerScreen → coquille) ; TUTOA-45 bloqué (library/SongGuide.kt:85 → BIBLIO). F56 ouvert (session_014RxrDLe8YqdWVmRLaywRyU, eq/l33-f56, base F55 ; CMA-63, DIALOG-137, DIALOG-09, DIALOG-10 ; reste F56 : LP-71, LP-72). Équipes : F45, F41-B, F52, C10, F56. CI cœur 2 (1073) en cours.
 - 09:31 · F41-B fini 8d8f2dd3 (9,69 $) : SEA-85, SEA-50, SEA-51 faits ; TUTOB-54 garde, message du tuto bloqué (TutoController.kt:626 / TutoChecks.kt:1932 → lot tuto) ; captures part_sheet, session, projects*, structure_remove_scene, tablet/* signalées périmées sur la base (à surveiller à la CI du paquet Morceau). Chaîne Morceau F38→F41-B prête. F58 ouvert (session_014RxrDKKAGYwpPgoD2a32DC, eq/l33-f58, base intégration 717b84ec ; LP-07, SEA-29, CMA-97, CMA-96 ; reste F58 : DIALOG-116, SONS-23). Équipes : F45, F52, C10, F56, F58.
+- 09:34 · Paquet cœur 2 rouge (CI 1073, tête 4bd8b8bb) : 10 tests (I18nCatalogTest variable non vérifiée ; BenchTour1 notes ; Tour5Bloquants mélodie « no grid » ×2 ; ThumbBarBigText ×2 ; Coquille3Seat « Notes » ×2 ; Tour8KeyboardBigFont phone360 ×2) + 133 captures périmées. CŒUR-R2 ouvert (session_014RxrDLDnaiGajLRURQwyHn, eq/l33-coeurr2 = paquet-coeur2 ; trouver le commit fautif, réparer). Dérogation : CŒUR-R2 peut toucher AppRoot.kt / RhythmViewModel.kt pendant que C10 (chaîne coquille, même paquet) les tient ; fusion des deux au paquet suivant. Paquet Morceau (F38→F41-B + intégration) : eq/paquet-morceau e340ecdc, CI lancée. Équipes : F45, F52, C10, F56, F58, CŒUR-R2.

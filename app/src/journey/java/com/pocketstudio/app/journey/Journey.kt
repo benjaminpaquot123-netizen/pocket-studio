@@ -61,7 +61,12 @@ class Journey(private val driver: JourneyDriver, private val log: (String) -> Un
      * A touch on [tag], scrolled to first when it is out of sight. While a screen changes (a
      * crossfade), the leaving one still holds a copy of the button: the touch waits for one only.
      */
-    fun tap(tag: String, timeoutMs: Long = 15_000) {
+    fun tap(tag: String, timeoutMs: Long = 15_000) = press(tag, timeoutMs, long = false)
+
+    /** A long press on [tag], reached as [tap] reaches its target (lot C2, D7: a part's menu on the timeline). */
+    fun longPress(tag: String, timeoutMs: Long = 15_000) = press(tag, timeoutMs, long = true)
+
+    private fun press(tag: String, timeoutMs: Long, long: Boolean) {
         // The opening (BrandIntro, under 5 s) covers the app at each start: a touch would only skip it.
         awaitGone("intro", timeoutMs)
         await(tag, timeoutMs)
@@ -71,11 +76,11 @@ class Journey(private val driver: JourneyDriver, private val log: (String) -> Un
             idle(50)
         }
         settled(tag, end)
-        log("tap $tag")
+        log((if (long) "long press " else "tap ") + tag)
         // Always into view: a node half past a scrolling row's edge counts as displayed, and a
         // touch at its centre lands off the screen (Sons' chips on a narrow phone).
         runCatching { driver.scrollTo(tag) }
-        driver.click(tag)
+        if (long) driver.longClick(tag) else driver.click(tag)
     }
 
     /**

@@ -27,7 +27,12 @@ class RecettesV23Test {
 
     private val here = object : MainThread {
         override fun <T> run(block: () -> T): T = block()
-        override fun pause(ms: Long) = ComposeRuleDriver(compose).idle(ms)
+        // The test clock moves only one frame per idle step: a held press must move it by its whole length,
+        // as a phone's clock would, or the long-press timeout is never reached.
+        override fun pause(ms: Long) {
+            runCatching { compose.mainClock.advanceTimeBy(ms) }
+            ComposeRuleDriver(compose).idle(minOf(ms, 200L))
+        }
     }
     private val driver = InAppDriver(here)
     private var harness: AppHarness? = null
@@ -51,6 +56,7 @@ class RecettesV23Test {
                 "studio" -> Unit
                 "tap" -> runCatching { j.tap(arg) }.onFailure { throw AssertionError("$step: introuvable after $done", it) }
                 "vu" -> runCatching { j.await(arg) }.onFailure { throw AssertionError("$step: not seen after $done", it) }
+                "long" -> runCatching { j.longPress(arg) }.onFailure { throw AssertionError("$step: introuvable after $done", it) }
                 "pause" -> here.pause(arg.toLong())
                 "memo" -> memo = driver.texte(arg) ?: throw AssertionError("$step: sans texte")
                 "change" -> assertNotEquals("$step: unchanged", memo, driver.texte(arg) ?: throw AssertionError("$step: sans texte"))

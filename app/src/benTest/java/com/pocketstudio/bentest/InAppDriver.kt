@@ -120,9 +120,12 @@ class InAppDriver(
     /** Every vertical list of the top window back at its top (its own accessibility action, as TalkBack's scroll). */
     /** The text of the node tagged [tag] (its words, else its description); null: no such node. */
     fun texte(tag: String): String? = main.run {
-        tagged(tag, true).lastOrNull()?.node?.config?.let { c ->
+        fun read(merged: Boolean) = tagged(tag, merged).lastOrNull()?.node?.config?.let { c ->
             c.getOrNull(SemanticsProperties.Text)?.joinToString(" ") { it.text } ?: c.getOrNull(SemanticsProperties.ContentDescription)?.joinToString(" ")
         }
+        // A tagged Text inside a clickable row (the scene chip's top_scene_text) is merged into the row: its tag
+        // only shows in the unmerged tree.
+        read(true) ?: read(false)
     }
 
     /** The font size (sp) the node tagged [tag] draws its text with; null: no such node or no text laid out. */
@@ -285,7 +288,15 @@ class InAppDriver(
         }
     }
 
-    override fun click(tag: String) {
+    override fun click(tag: String) = press(tag, PRESS_MS)
+
+    /**
+     * Held near the node's start corner (16 dp in, or its middle when smaller), not its centre: on a drawn grid
+     * (the timeline) that is the first item, where the centre can be empty space past the song's end (lot C2, D7).
+     */
+    override fun longClick(tag: String) = press(tag, LONG_PRESS_MS, corner = true)
+
+    private fun press(tag: String, holdMs: Long, corner: Boolean = false) {
         // Never a control that opens another app: outside, the robot can neither see nor come back.
         if (Externe.lance(tag, ::ecran)) {
             if (noted.add("externe:$tag")) runCatching { note("${Externe.RAISON} : $tag") }
@@ -293,7 +304,11 @@ class InAppDriver(
         }
         val (view, x, y) = main.run {
             val f = one(tag)
-            val c = f.node.boundsInWindow.center
+            val b = f.node.boundsInWindow
+            val c = if (!corner) b.center else {
+                val inset = 16f * f.root.view.resources.displayMetrics.density
+                androidx.compose.ui.geometry.Offset(b.left + minOf(inset, b.width / 2), b.top + minOf(inset, b.height / 2))
+            }
             val root = f.root.view.rootView
             // A finger cannot reach what another window covers: no touch, the step fails (2026-11-12: five such
             // touches were taken as done while the assistant covered the studio).
@@ -306,7 +321,7 @@ class InAppDriver(
         }
         val down = SystemClock.uptimeMillis()
         main.run { touch(view, down, down, MotionEvent.ACTION_DOWN, x, y) }
-        main.pause(PRESS_MS)
+        main.pause(holdMs)
         main.run { touch(view, down, SystemClock.uptimeMillis(), MotionEvent.ACTION_UP, x, y) }
         main.pause(FRAME_MS)
     }
@@ -330,6 +345,9 @@ class InAppDriver(
 
         /** A finger's press, well under a long press (400 ms and more). */
         const val PRESS_MS = 60L
+
+        /** A finger held well past the long-press timeout (400 to 500 ms): a part's menu on the timeline. */
+        const val LONG_PRESS_MS = 900L
         const val FRAME_MS = 17L
 
         /** Frames in a row at the same place before a node counts as still. */

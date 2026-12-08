@@ -21,6 +21,9 @@ interface JourneyDriver {
     /** A touch at the centre of the one node tagged [tag]; returns once the app has taken it. */
     fun click(tag: String)
 
+    /** A long press (a finger held) at the centre of the one node tagged [tag]: a part's menu on the timeline (lot C2, D7). */
+    fun longClick(tag: String): Unit = throw UnsupportedOperationException("no long press in this driver: $tag")
+
     /** Lets the app work for [ms] (frames, the main thread's queue). */
     fun idle(ms: Long)
 

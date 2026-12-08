@@ -78,6 +78,10 @@ class ScenariosTour10(
                     }
                     "tap" -> toucher(arg)
                     "tapsi" -> if (j.exists(arg)) toucher(arg)
+                    "long" -> {
+                        runCatching { j.longPress(arg, attenteMs) }.onFailure { throw Gris("« $arg » introuvable (${it.message?.take(80)})") }
+                        j.idle(PAUSE_MS)
+                    }
                     "unde" -> {
                         val tags = arg.split(',')
                         val t = tags.firstOrNull { j.exists(it) } ?: runCatching { j.awaitAny(*tags.toTypedArray(), timeoutMs = attenteMs) }.getOrNull()

@@ -22,7 +22,8 @@ object ScenariosV15 {
 
     private const val NOUVEAU = "studio;tap=top_projects;vu=projects;tap=project_new"
     private const val STRUCTURE = "studio;tap=tab_Structure"
-    private const val CHRONO = "$STRUCTURE;tap=open_timeline;vu=timeline_screen"
+    // Structure shows the timeline a switch away (StructureSwitch); open_timeline lives only in the full session view.
+    private const val CHRONO = "$STRUCTURE;tap=structure_timeline;vu=timeline_screen"
     private const val FICHE = "$STRUCTURE;tap=part_open_0;vu=part_sheet"
 
     /** The styles whose sound changed since v14 (kick, levels, mix): each plays live without a hole or a silence. */
@@ -41,7 +42,7 @@ object ScenariosV15 {
         ctrl("CS-5", "", "la fiche de partie dit « Fait »", "La fiche d'une partie se ferme par son bouton « Fait ».", 15, "$FICHE;vu=part_sheet_done;tap=part_sheet_done;pasvu=part_sheet"),
         ctrl("CS-7", "", "retirer une partie demande confirmation", "Retirer une partie me demande de confirmer avant.", 15, "$FICHE;tap=part_remove_0;vu=part_remove_confirm_0;retour"),
         ctrl("P-G2", "", "le bouton ajuster de la chronologie répond", "Dans la chronologie, le bouton « ajuster » répond et la grille reste là.", 20, "$CHRONO;tap=timeline_fit;vu=timeline_grid;vu=timeline_ruler"),
-        ctrl("P-g10", "", "renommer une partie depuis la chronologie", "Depuis la chronologie, j'ouvre la fiche d'une partie pour la renommer.", 20, "$CHRONO;tap=tl_part_sheet;vu=part_sheet"),
+        ctrl("P-g10", "", "renommer une partie depuis la chronologie", "Depuis la chronologie, j'ouvre la fiche d'une partie pour la renommer.", 20, "$CHRONO;long=timeline_grid;tap=tl_part_sheet;vu=part_sheet"),
     ) + STYLES.map { st ->
         ctrl("SON-v15", st, "${st.replace('_', ' ')} joue sans trou", "Le style ${st.replace('_', ' ')} joue en direct sans trou, sans silence et sans décrochage.", 60, "scen=style:$st;propre")
     }

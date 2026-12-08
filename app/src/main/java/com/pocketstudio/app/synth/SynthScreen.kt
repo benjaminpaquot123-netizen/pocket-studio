@@ -510,7 +510,8 @@ fun SynthScreen(
             // Lot F49, SONS-36 (a small phone, a foldable between the app's bars): a page too short for the keyboard and
             // the settings both keeps the settings' room; the keyboard comes folded (its « Clavier » button), on a touch.
             val roomy = landscape || screenHigh - floatKeys - FLOAT_HEAD >= SETTINGS_ROOM
-            // Folding holds until the real keyboard is back: the next time it is out of reach, the floating one returns.
+            // Folding holds until the real keyboard is back: the next time it is out of reach, the floating one returns
+            // (open on a roomy page, folded again on a short one).
             LaunchedEffect(wanted, roomy) { if (!wanted) floatFolded = !roomy }
             FloatingKeyboard(
                 visible = wanted, folded = floatFolded, onFold = { floatFolded = it },

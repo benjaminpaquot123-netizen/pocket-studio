@@ -258,8 +258,9 @@ private fun WizardBody(ui: WizardUi, packs: PacksUi, playing: SoundRef?, actions
                 }
                 // F11 (DIALOG-114): the phone's « Retour » goes to the step before, also when a line's sound
                 // folder is open (its own back handler, composed inside the step, used to take it). Composed
-                // after the step's content and keyed on the step, so it is registered last and wins.
-                androidx.compose.runtime.key(ui.step) {
+                // after the step's content and keyed on the step and its lines (a line switched on brings its folder back),
+                // so it is registered last and wins.
+                androidx.compose.runtime.key(ui.step, ui.rows) {
                     androidx.activity.compose.BackHandler(enabled = style != null && ui.step > 0) { actions.back() }
                 }
             }

@@ -63,4 +63,16 @@ class F21CancelSaysCancelledTest {
         assertTrue("not busy any more", !SeparationJob.state.value.busy)
         compose.onRoot().captureRoboImage("build/f21/remix_cancelled.png", roborazziOptions = com.github.takahirom.roborazzi.RoborazziOptions(taskType = com.github.takahirom.roborazzi.RoborazziTaskType.Record))
     }
+
+    /** Fresh review: after a cancel and its end, the next separation shows its progress again. */
+    @Test
+    fun theNextSeparationAfterACancelShowsItsProgress() {
+        SeparationJob.set(SeparationState.Separating("Ma chanson", 0.4f))
+        show()
+        compose.onNodeWithTag("remix_cancel").performScrollTo().performClick()
+        SeparationJob.set(SeparationState.Idle)
+        SeparationJob.set(SeparationState.Separating("Autre chanson", 0.1f))
+        compose.waitForIdle()
+        compose.onNodeWithTag("remix_progress").assertExists()
+    }
 }

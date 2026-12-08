@@ -4000,14 +4000,12 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     /**
      * « Écouter » on « Ton morceau est prêt ! » (decision 2A, S6): stopped, the song plays from about
      * 8 bars before its first Drop (or Refrain, [com.pocketstudio.model.FirstListen.startPart]), on a
-     * part's start: the Drop after about 15 s, even in a techno whose Drop is two minutes in. Playing,
-     * it stops. A song without a Drop or Refrain plays from its start.
+     * part's start: the Drop after about 15 s, even in a techno whose Drop is two minutes in. Playing
+     * (the Guide's button, SEA-32), it starts again from there rather than only stopping. A song
+     * without a Drop or Refrain plays from its start.
      */
     fun listenFromDrop() {
-        if (_transport.value.playing) {
-            toggleTransport()
-            return
-        }
+        if (_transport.value.playing) toggleTransport()
         val start = com.pocketstudio.model.FirstListen.startPart(project.value)
         playStartsForTest?.add("listen $start")
         if (start <= 0) toggleSong() else playSongPart(start)

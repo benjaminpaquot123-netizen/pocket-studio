@@ -21,8 +21,13 @@ import java.io.File
 class SeaRListenBeforeDropTest {
     private val app: Application = ApplicationProvider.getApplicationContext()
 
+    private val store = androidx.lifecycle.ViewModelStore()
+
     @After
     fun tearDown() {
+        // The view model's coroutines end before the stand-in engine goes (none reaches the real one).
+        store.clear()
+        ClosingSaves.awaitIdleBlocking(15_000)
         NativeEngine.sink = null
         com.pocketstudio.app.projects.CurrentProject.set(app, RhythmViewModel.PROJECT_ID)
     }
@@ -30,7 +35,11 @@ class SeaRListenBeforeDropTest {
     /** Twelve one-bar parts of A, then « Montée », then « Drop »: the lead-in starts at part 5. */
     private fun vmWithLateDrop(): RhythmViewModel {
         File(app.filesDir, "projects").deleteRecursively()
-        val vm = RhythmViewModel(app)
+        val factory = object : androidx.lifecycle.ViewModelProvider.Factory {
+            @Suppress("UNCHECKED_CAST")
+            override fun <T : androidx.lifecycle.ViewModel> create(modelClass: Class<T>): T = RhythmViewModel(app) as T
+        }
+        val vm = androidx.lifecycle.ViewModelProvider(store, factory)[RhythmViewModel::class.java]
         vm.toggleHit(0, 0)
         vm.duplicateScene()
         vm.toggleHit(0, 4)
@@ -56,5 +65,6 @@ class SeaRListenBeforeDropTest {
         assertTrue("still playing after « écouter juste avant »", vm.transport.value.playing)
         assertEquals(listOf("listen 5"), vm.playStartsForTest)
         assertEquals(5, vm.playFrom.value)
+        vm.togglePlay()
     }
 }

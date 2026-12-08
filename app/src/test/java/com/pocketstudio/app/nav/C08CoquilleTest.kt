@@ -95,4 +95,17 @@ class C08CoquilleTest {
         assertTrue("the parts' view shown", shell.has("part_play_0"))
         assertFalse("the timeline took its place", shell.has("timeline_screen"))
     }
+
+    /** DIALOG-39 (garde, not reproduced): Morceau, the 4th part (B, played twice) › « Éditer toutes les parties »: B is the part shown. */
+    @Test
+    fun dialog39_editAllShowsThePartChosen() {
+        h.start(simple = false, build = { songWithTracks(); addSongPart(1); selectScene(0) })
+        parts()
+        compose.onNodeWithTag("part_open_3").performScrollTo().performClick()
+        shell.idle(300)
+        compose.onNodeWithTag("part_edit_all").performScrollTo().performClick()
+        shell.idle(500)
+        assertTrue("B shown, not A: " + h.vm.project.value.scene, h.vm.project.value.scene == 1)
+        assertTrue("the parts' view still shown", shell.has("part_play_0"))
+    }
 }

@@ -1,6 +1,6 @@
 # Avancement
 
-REPRISE 2026-12-07 (Benjamin : « Reprise total »). Trois équipes au plus (AUDIT-REPRISE § 9.2, choix 1A). Entrés : paquet l33b (L31-CI + F14, CI 1056), l33c (F01, F02, F13, F02-C ; CI 1060), l33e (F06, F08, F15 ; CI 1061). En CI : l33f (F07, F11, F16). En réparation : l33d (F09, F10, F12 ; F12-D). Équipes : F12-D, F20 (découpe), C02 (cœur, suite de F18/F19 ; contient C01). Ensuite docs/audits/ultra/FILE-COULOIRS.md dans l'ordre (F21 REMIX), lots de 4 défauts.
+REPRISE 2026-12-07 (Benjamin : « Reprise total »). Trois équipes au plus (AUDIT-REPRISE § 9.2, choix 1A). Entrés : paquets l33b (CI 1056), l33c (F01, F02, F13 ; CI 1060), l33e (F06, F08, F15 ; CI 1061), l33f (F07, F11, F16 ; CI 1063). En CI : l33d (F09, F10, F12 + F12-C/D). Équipes : C02 (cœur ; contient F18, C01, F19), F20-B (Découper), F22 (Rythme). En attente de paquet : F21. Ensuite C03 (cœur : CMA-13 + bloqués « coeur ») et docs/audits/ultra/FILE-COULOIRS.md dans l'ordre (F23), lots de 4 défauts ; lot CAPTURES (48 périmées).
 
 Audit de reprise (2026-12-06 soir) : `docs/audits/ultra/AUDIT-REPRISE-2026-12-06.md`. À lire avant d'ouvrir L31-CI : L31-CI élargi (test de vitesse moteur, shards), pré-vol « textes » dans chaque fiche, lot AppRoot tôt, fichiers chauds regroupés en vague 2, pas de vague 3 hors textes.
 Benjamin (2026-12-06 soir) : « À la reprise ça sera dix équipes en parallèle ». Avant d'ouvrir : L31-CI élargi seul, puis un lot de tri qui redécoupe FILE-PRIORITE.md en dix couloirs de fichiers (section 8 de l'audit) ; mettre « dix » dans CLAUDE.md à la place de « trois ».

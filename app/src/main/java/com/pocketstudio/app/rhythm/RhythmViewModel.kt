@@ -8983,6 +8983,23 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             return
         }
         _auditioning.value = preset?.let { ch to it.id }
+        pushHeard(ch, heard)
+        // DIALOG-05: the song stopped, holding plays it so the ambience is heard; letting go stops it again.
+        if (preset != null) {
+            if (!_transport.value.playing) {
+                auditionStartedPlay = true
+                togglePlay()
+            }
+        } else if (auditionStartedPlay) {
+            auditionStartedPlay = false
+            if (_transport.value.playing) togglePlay()
+        }
+    }
+
+    /** The song started by holding an ambience ([auditionFx]): letting go stops it. */
+    private var auditionStartedPlay = false
+
+    private fun pushHeard(ch: Int, heard: com.pocketstudio.model.Channel) {
         if (!NativeEngine.isAvailable) return
         if (Mixer.isPad(ch) && !heard.routesPad()) {
             NativeEngine.setPadStrip(ch - Mixer.FIRST_PAD, false)

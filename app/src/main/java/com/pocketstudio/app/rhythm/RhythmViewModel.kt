@@ -2426,9 +2426,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         if (_audioRecording.value != null) return
         // Audit ultra round 1 (n° 29): never a silent « Enregistrer »: why, and what to do.
         if (!NativeEngine.isAvailable) {
+            // The voice's track stays (made, the microphone asked for on it): the take starts once the engine is back.
             _notice.value = tr("Le moteur audio n'a pas démarré : ferme l'appli puis rouvre-la.")
-            // Lot A, SONS-77: the take never starts: no empty track made for it stays.
-            dropTrackMadeForTake()
             return
         }
         if (_recording.value) stopRecordingTake()

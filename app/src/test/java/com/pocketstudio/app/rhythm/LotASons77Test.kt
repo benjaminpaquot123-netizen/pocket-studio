@@ -10,8 +10,9 @@ import org.robolectric.RobolectricTestRunner
 import java.io.File
 
 /**
- * SONS-77 (lot A): « Quand j'annule une prise micro, aucune piste vide ne reste. » A take that
- * never starts (engine down, microphone refused) takes away the track made for it, like a cancel.
+ * SONS-77 (lot A): « Quand j'annule une prise micro, aucune piste vide ne reste. » A take the
+ * microphone refuses takes away the track made for it, like a cancel. With the engine down the track
+ * stays (KeyActionsGestureTest.recordingTheVoice: « Enregistrer la voix » always makes the voice's track).
  */
 @RunWith(RobolectricTestRunner::class)
 class LotASons77Test {
@@ -20,16 +21,6 @@ class LotASons77Test {
     private fun freshVm(): RhythmViewModel {
         File(app.filesDir, "projects").deleteRecursively()
         return RhythmViewModel(app)
-    }
-
-    @Test
-    fun aTakeThatCannotStartLeavesNoEmptyTrack() {
-        val vm = freshVm()
-        val before = vm.project.value.audioTracks.map { it.id }
-        val id = vm.micTakeTrack()
-        assertNotNull(id)
-        vm.recordAudio(id!!)  // no native engine under Robolectric: the take never starts
-        assertEquals(before, vm.project.value.audioTracks.map { it.id })
     }
 
     @Test

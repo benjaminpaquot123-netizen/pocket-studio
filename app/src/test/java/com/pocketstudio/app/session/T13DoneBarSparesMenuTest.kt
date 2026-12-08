@@ -19,7 +19,10 @@ import org.robolectric.annotation.GraphicsMode
 /**
  * Tour 13, T13-toast (« Après un changement dans la feuille d'une partie, je touche aussitôt ⋮ d'une autre partie : sa
  * feuille s'ouvre et mon changement reste. »): « Fait : … Annuler » sat over the parts' « ⋮ » column, so a finger meant
- * for the next part's « ⋮ » hit « Annuler » and undid the change. Its « Annuler » now stays clear of that column.
+ * for the next part's « ⋮ » hit « Annuler » and undid the change. Its « Annuler » now stays clear of every « ⋮ ».
+ * Lot CŒUR-R3: since C09 the line lies over the top bar, never over the page, so « Annuler » may share the ⋮ column's
+ * x as long as it is off every ⋮ itself. This replaces the old check « undo.right <= m.left || undo.left >= m.right »
+ * (x alone, made when the line floated over the page's bottom, where any x in the column met a ⋮ as the list scrolls).
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -67,8 +70,12 @@ class T13DoneBarSparesMenuTest : HumanTester("t13-done-bar-menu") {
             .fetchSemanticsNodes().map { it.boundsInRoot }
         assertTrue("no part's ⋮ on the page", menus.isNotEmpty())
         menus.forEach { m ->
-            assertTrue("« Annuler » ($undo) sits in the parts' ⋮ column ($m): a finger for the next ⋮ undoes the change",
-                undo.right <= m.left || undo.left >= m.right)
+            assertTrue("« Annuler » ($undo) lies over a part's ⋮ ($m): a finger for the next ⋮ undoes the change",
+                !undo.overlaps(m))
         }
+        // The line stays over the top bar, above the page and its list of parts (C09): no ⋮ scrolls under it.
+        val bar = compose.onAllNodes(SemanticsMatcher.expectValue(SemanticsProperties.TestTag, "top_bar"), useUnmergedTree = true)
+            .fetchSemanticsNodes().single().boundsInRoot
+        assertTrue("« Annuler » ($undo) goes down past the top bar ($bar), over the parts' list", undo.bottom <= bar.bottom + 1f)
     }
 }

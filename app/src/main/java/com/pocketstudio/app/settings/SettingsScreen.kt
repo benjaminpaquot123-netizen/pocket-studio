@@ -149,6 +149,7 @@ fun SettingsScreen(s: AppSettings, version: String, actions: SettingsActions) {
             // F57, LP-75: the reset asks first, then says what went back to its default and what stayed.
             var asking by rememberSaveable { mutableStateOf(false) }
             var done by rememberSaveable { mutableStateOf(false) }
+            val resetContext = androidx.compose.ui.platform.LocalContext.current
             TextButton(onClick = { asking = true }, modifier = Modifier.fillMaxWidth().testTag("settings_reset")) { Text(tr("Remettre les réglages par défaut")) }
             if (asking) {
                 com.pocketstudio.ui.ScaledAlertDialog(
@@ -157,7 +158,7 @@ fun SettingsScreen(s: AppSettings, version: String, actions: SettingsActions) {
                     title = { Text(tr("Remettre les réglages par défaut ?")) },
                     text = { Text(tr("L'affichage, les noms des notes, le toucher et le son reprennent leurs réglages de départ. Ta langue, ton mode et tes effets favoris restent.")) },
                     confirmButton = {
-                        TextButton(onClick = { asking = false; actions.reset(); done = true }, modifier = Modifier.testTag("settings_reset_confirm")) { Text(tr("Remettre")) }
+                        TextButton(onClick = { asking = false; actions.reset(); NotesChoice.set(resetContext, false); done = true }, modifier = Modifier.testTag("settings_reset_confirm")) { Text(tr("Remettre")) }
                     },
                     dismissButton = { TextButton(onClick = { asking = false }, modifier = Modifier.testTag("settings_reset_cancel")) { Text(tr("Annuler")) } },
                 )

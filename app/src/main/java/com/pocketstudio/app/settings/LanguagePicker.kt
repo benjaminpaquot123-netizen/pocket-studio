@@ -85,7 +85,7 @@ fun LanguagePicker(modifier: Modifier = Modifier) {
             current = settings.language,
             pick = { lang ->
                 open = false
-                if (settings.language != lang) SettingsStore.update(context) { it.copy(language = lang, englishNotes = notesAfterLanguage(it.language, lang, it.englishNotes)) }
+                if (settings.language != lang) SettingsStore.update(context) { it.copy(language = lang, englishNotes = NotesChoice.afterLanguage(context, it.language, lang, it.englishNotes)) }
             },
             close = { open = false },
         )

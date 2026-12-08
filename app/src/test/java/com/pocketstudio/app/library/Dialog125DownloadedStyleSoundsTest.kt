@@ -32,8 +32,8 @@ import java.util.zip.ZipOutputStream
  * DIALOG-125 (audit ultra tour 0, seat a: « Télécharger les sons du style », then « Créer tout de suite avec les choix
  * conseillés » said « Des sons du pack … n'ont pas pu être lus : ton morceau prend les sons intégrés à la place »).
  * Acceptance: « Quand je crée un morceau après le téléchargement des sons du style, il utilise ces sons (pas de « n'ont
- * pas pu être lus »). » The pack is downloaded by the assistant's own path (a local server, real FLAC files decoded as
- * a phone does, [BenchFlac]), the lines move to it, and the song is made from it without a word of fallback.
+ * pas pu être lus »). » The pack is downloaded by the assistant's own path (a local server, real FLAC files, the bench's
+ * decoder [BenchFlac] standing for the phone's), the lines move to it, and the song is made from it without a word of fallback.
  */
 @RunWith(RobolectricTestRunner::class)
 class Dialog125DownloadedStyleSoundsTest {
@@ -125,6 +125,9 @@ class Dialog125DownloadedStyleSoundsTest {
         assertNotNull("no song made", made)
         val files = made!!.second
         assertNull("fallback said", vm.takeCreatedNotice())
-        assertTrue("the song carries the downloaded sounds", files.isNotEmpty())
+        // Each line on the pack carries its own sound into the song (the built-in kit adds none: it is played, not read).
+        val packLines = onPack.values.count { it.enabled }
+        assertTrue("the song carries the downloaded sounds: ${files.keys} for $packLines lines on the pack", packLines > 0 && files.size >= packLines)
+        assertTrue("silent pack sounds: ${files.keys}", files.values.all { pcm -> pcm.data.any { it != 0f } })
     }
 }

@@ -13,7 +13,6 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipe
 import com.pocketstudio.ui.PocketStudioTheme
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -66,7 +65,7 @@ class TempoSheetSwipeScrollsTest {
         open()
         val before = keyTop()
         swipeUpFromFive()
-        assertFalse("the swipe typed a figure: « ${shown()} »", shown().startsWith("5"))
+        assertEquals("the swipe changed the tempo shown", "124", shown())
         assertEquals("the swipe set a tempo", 0, set)
         assertTrue("the sheet did not scroll (key top $before → ${keyTop()})", keyTop() < before)
     }

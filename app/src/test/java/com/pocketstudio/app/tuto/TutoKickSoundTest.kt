@@ -186,6 +186,9 @@ class TutoKickSoundTest {
         // The tutorial starts on the drum & bass kit: its short dry kick, said on « Kit ▾ ».
         assertTrue(StudioDrums.isDnbKick(p().padVoices[0]))
         assertEquals("Drum & bass", kitName(p()))
+        // DIALOG-94: while the tutorial is on, « Kit ▾ » cut by the panel is not drawn; scrolled whole, it is read.
+        compose.onNodeWithTag("kit_chip", useUnmergedTree = true).performScrollTo()
+        compose.waitForIdle()
         compose.onNodeWithTag("kit_chip").assertTextContains("Drum & bass", substring = true)
         await("kick_sound shown") { progress().current == "kick_sound" }
         assertFalse("not ticked by itself", "kick_sound" in progress().done)

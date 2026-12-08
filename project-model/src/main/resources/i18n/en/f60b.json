@@ -1,3 +1,5 @@
 {
-  "Caisse claire (snare)": "Snare (snare drum)"
+  "Caisse claire (snare)": "Snare (snare drum)",
+  "Fréquence du fichier": "File sample rate",
+  "Fréquence du flux": "Stream sample rate"
 }

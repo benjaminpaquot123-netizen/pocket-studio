@@ -461,9 +461,25 @@ data class ExportUi(
                     guide = com.pocketstudio.model.guide.GuideState.EMPTY,
                     // Tour 6, seat A c (E2): the volume the NEXT file aims at (« Streaming », « Club », « Auto ») is no change of the
                     // song: choosing it called the song « changé depuis cet export ».
-                    mixer = q.mixer.copy(target = com.pocketstudio.model.LoudnessTarget.OFF, pro = q.mixer.pro?.copy(targetLufs = null, free = false)),
+                    mixer = withoutTarget(q.mixer),
                 )
             }.hashCode()
+
+        /**
+         * [m] without its loudness target. Lot C03, SEA-60: a pro part left with nothing but the target counts as none
+         * (« Apple Music » then « Streaming » turned it from default to absent: « changé depuis cet export »).
+         */
+        private fun withoutTarget(m: com.pocketstudio.model.Mixer): com.pocketstudio.model.Mixer =
+            m.copy(target = com.pocketstudio.model.LoudnessTarget.OFF, pro = m.pro?.copy(targetLufs = null, free = false)?.takeUnless { it.isDefault })
+
+        /** [p] aiming at [m]'s loudness target (its « Cible » and its pro value), the rest of its mixer as it is. */
+        internal fun withTargetOf(p: Project, m: com.pocketstudio.model.Mixer): Project = p.copy(
+            mixer = p.mixer.copy(
+                target = m.target,
+                pro = (p.mixer.pro ?: com.pocketstudio.model.MasterPro()).copy(targetLufs = m.pro?.targetLufs, free = m.pro?.free ?: false)
+                    .takeUnless { it.isDefault },
+            ),
+        )
     }
 }
 
@@ -10729,8 +10745,16 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         keepNoteTake()  // the card's notes may be gone
         val heard = sceneHeard()
         val before = project.value
+        // Lot C03, SEA-60: the file just exported aims at the target chosen before it; Annuler keeps that target, and a
+        // step that only chose it is gone through to the song's own last edit.
+        val exported = before.mixer.takeIf { _export.value.files.isNotEmpty() && !_export.value.staleFor(before) }
         // A scene move undone: the scene playing goes on from its old place (not the one now there).
-        val move = session.undo() as? SceneMove
+        var tag = session.undo()
+        if (exported != null) {
+            while (session.canUndo.value && ExportUi.withTargetOf(project.value, exported) == ExportUi.withTargetOf(before, exported)) tag = session.undo()
+            if (ExportUi.withTargetOf(project.value, exported) != project.value) session.editQuietly { ExportUi.withTargetOf(it, exported) }
+        }
+        val move = tag as? SceneMove
         move?.let { followSceneMove(it::back) }
         keepListenChoice()
         keepLiveSettings(before)

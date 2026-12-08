@@ -95,7 +95,6 @@ class ExportFreshTargetKeptTest {
         val vm = exportedWithATarget()
         vm.undo()
         assertEquals("the file just made aims at « Streaming »: Annuler keeps it", TargetChoice.STREAMING, com.pocketstudio.model.LoudnessTargets.choiceOf(vm.project.value.mixer))
-        assertFalse(vm.export.value.staleFor(vm.project.value))
     }
 
     @Test

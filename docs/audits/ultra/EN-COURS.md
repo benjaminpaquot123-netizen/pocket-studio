@@ -116,10 +116,19 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-08 · paquet 9 : CI 1065 verte ; juge 166 (avant 166) ; captures 48 périmées
-  - tête : 6f03168f · paquet suivant : fermé tant que ce n'est pas vert
+- 2026-12-08 · paquet 9 : CI 1067 rouge (Sound benches (song, techno,house), Unit tests (shard 4/6), Unit tests (shard 5/6), Unit tests (shard 3/6), Unit tests (shard 2/6), Unit tests (shard 6/6), Unit tests (shard 1/6), Build, unit tests, screenshots) ; juge 166 (avant 166) ; captures 100 périmées
+  - tête : 91feb2eb · paquet suivant : fermé tant que ce n'est pas vert
+  - CI 1067 : Sound benches (song, techno,house) : rouge
+  - CI 1067 : Unit tests (shard 4/6) : rouge
+  - CI 1067 : Unit tests (shard 5/6) : rouge
+  - CI 1067 : Unit tests (shard 3/6) : rouge
+  - CI 1067 : Unit tests (shard 2/6) : rouge
+  - CI 1067 : Unit tests (shard 6/6) : rouge
+  - CI 1067 : Unit tests (shard 1/6) : rouge
+  - CI 1067 : Build, unit tests, screenshots : rouge
+  - CI 1067 : Publish APK : sauté
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
-  - captures 48 périmées (travail « Build, unit tests, screenshots »)
+  - captures 100 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
 - 17 h 3z : L27 SESSION FINI 55285fcc (6,57 $, archivée) ; tenté CAPTURES-3/4, MODELE-3/4, SESSION-SYNTH-3 partiel ; bloqués MODELE-1/2 et Couplet PartIntents (→ L30), SORTIE-6, AUDIT-1-4, RET-206c, SYNTH-3 AppRoot:3009 (→ L17). Ajouté au paquet lv (8ed3c4e83 = ccr + L21 + L05 + L27, CI en attente d'une place). Ouvert L30 MODELE session_014RxrDNwzephCfK2N8GLnaA (eq/l30-modele, depuis eq/l27-session).
 - 17 h 4x : paquet er CI 946 ROUGE : ScenariosVraisEcransTabletteTest#theSongIsLeftWhilePlayingForAnotherProjectThenComesBackIntact (autre projet absent de « Mes projets ») + 53 captures du guide changées → extrait envoyé à L17 (bâti sur er). Une place de CI libérée → paquet lv lancé.
@@ -327,3 +336,4 @@
 - 2026-12-08 04:22 UTC : C03 fini 3d1466b9 (13,45 $ ; SEA-26, CMA-13, SEA-60 tentés ; LP-60 forme d'onde non reproduite, garde ; case du Live bloquée hors liste Live.kt cellHasContent → lot LIVE). Attente de paquet : F20-B, F23, F28, C03. C04 ouvert (cœur 4 : DIALOG-71, SEA-80, CMA-45, SEA-54 ; base C03), session_014RxrDNxjnypsFuL25jtUAa, eq/l33-c04. F26/F27 attendent F29 (PlayStrip.kt) et C04 (ThumbBar.kt).
 - 2026-12-08 04:33 UTC : F25 fini f8d86f28 (4,82 $ ; DIALOG-31, DIALOG-33 tentés ; DIALOG-32, DIALOG-42 non reproduits, gardes ; OnboardingUiTest.newProjectChoicesAreGroupedUnderHeadings réécrit). Attente de paquet : F20-B, F23, F28, C03, F24+F25. F30 ouvert (EXPORT 2 : DIALOG-26, SEA-57, SEA-58, DIALOG-66), session_014RxrDMyjJbam2UvJXEnfMx, eq/l33-f30. Reste F30-B : SEA-14, SEA-16.
 - 2026-12-08 04:40 UTC : F29 fini 53e4106c (5,94 $ ; SEA-47 tenté ; SEA-25 non reproduit, garde F29PlayStripFollowsTest ; SEA-42 bloqué hors liste ThumbBar.kt:76/AppRoot.kt → lot cœur suivant ; SONS-73 bloqué hors liste RecordChoice.kt:44-73 → lot REC). Attente de paquet : F20-B, F23, F28, C03, F24+F25, F29. F32 ouvert (BIBLIO 2 : DIALOG-82, DIALOG-83, DIALOG-84, DIALOG-90), session_014RxrDLv3GaXH9nRodarjmY, eq/l33-f32. Reste F32-B : DIALOG-12, DIALOG-13.
+- 2026-12-08 04:5x UTC : l33g CI 1067 rouge (13 tests : piano roll/Notes, clavier du synthé, ThumbBar grand texte, Rec, recensement, rangée de pas tablette ; tous dans les zones de C02, déjà signalés rouges sur sa base). C02 sort du paquet : lot C02-R (correction, branche eq/l33-c02) ouvert à la prochaine place libre, en priorité ; C03 et C04 (bâtis sur C02) attendent C02-R. Paquet l33h (F21 + F22 + F20-B, ligne KNOWN_SKIPS ajoutée) construit à e14bdca6e, CI lancée.

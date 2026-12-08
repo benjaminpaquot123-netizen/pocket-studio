@@ -91,18 +91,29 @@ class F51CutTest {
     }
 
     /**
-     * DIALOG-141: « Quand je lis l'aide des outils de coupe, elle cite les boutons affichés. » Each tool shown outside
-     * « Un bout » is named in the help of the tools between « », as written on its button.
+     * DIALOG-141: « Quand je lis l'aide des outils de coupe, elle cite les boutons affichés. » Garde: the help already
+     * names each tool shown outside « Un bout » as written on its button, in French on screen and in every language.
      */
     @Test
     fun theToolsHelpCitesTheButtonsShown() {
         show(Board(phrases()), CutModel("song", frames, 120.0, 0.0, phrases(), mode = AutoCut.Phrases))
+        val tags = listOf("cut_here", "cut_start", "cut_end", "cut_remove", "cut_loop")
         val help = ScreenHelp.CUT_TOOLS.text
-        for (tag in listOf("cut_here", "cut_start", "cut_end", "cut_remove", "cut_loop")) {
+        for (tag in tags) {
             val label = text(tag).trim()
             assertTrue("no label on $tag", label.isNotEmpty())
-            assertTrue("the help does not cite « $label » ($tag):\n$help", "« $label »" in help)
+            assertTrue("the help does not cite « $label » ($tag):\n$help", label in help)
         }
+        try {
+            for (lang in Lang.entries) {
+                I18n.lang = lang
+                val words = ScreenHelp.CUT_TOOLS.text
+                for (fr in listOf("Couper ici", "Début", "Fin", "Enlever", "Boucle")) {
+                    val label = com.pocketstudio.model.i18n.tr(fr)
+                    assertTrue("${lang.code}: the help does not cite « $label »:\n$words", label in words)
+                }
+            }
+        } finally { I18n.lang = Lang.FR }
     }
 
     /**

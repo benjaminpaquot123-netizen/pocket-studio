@@ -154,9 +154,12 @@ class L33Tuto2DemoEndPartTest {
         val (flow, c) = breakStep()
         assertTrue(c.showMe())
         await("the demonstration over") { c.ui.value!!.demo == null }
+        // Right away, inside the last one's grace: the touch during the new one is meant.
         assertTrue(c.showMe())
-        await("the new demonstration holding") { c.ui.value!!.demo == TutoDemoPhase.HOLDING }
+        assertTrue("the new demonstration on", c.ui.value!!.demo != null)
         c.fulfilNeed()
+        // The demonstration's own frames show a Break: read the song once it is over.
+        await("the demonstration over") { c.ui.value!!.demo == null }
         idle(50)
         assertTrue("the Break made by a touch during the new demonstration", hasBreak(flow.value))
     }

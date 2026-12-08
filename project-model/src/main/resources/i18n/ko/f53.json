@@ -1,0 +1,7 @@
+{
+  "Ton projet passera à %s.": "프로젝트가 %s(으)로 바뀌어요.",
+  "%1$s suivra ton tempo (%2$s), sans changer de hauteur.": "%1$s이(가) 내 템포(%2$s)를 따라가요. 음높이는 그대로예요.",
+  "Ton morceau va s'allonger pour durer autant que la chanson (%s).": "곡 길이만큼 내 곡이 길어져요(%s).",
+  "La fin de %1$s sera coupée : elle dure %2$s de plus que ton morceau.": "%1$s의 끝부분이 잘려요: 내 곡보다 %2$s 더 길어요.",
+  "À jouer dans Sons › Batterie.": "사운드 › 드럼에서 연주하세요."
+}

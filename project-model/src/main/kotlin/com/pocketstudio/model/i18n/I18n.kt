@@ -183,6 +183,8 @@ object I18n {
         "f21",
         "f20b",
         "f30", "f31", "f31b",
+        // Lot F53 (Remix 3): the import screen says what it will do, chopped phrases say where they are.
+        "f53",
     )
 
     @Volatile

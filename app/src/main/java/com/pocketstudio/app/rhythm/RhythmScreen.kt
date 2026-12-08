@@ -788,11 +788,14 @@ private fun StepGrid(
     }
     val bar = (if (followedBar >= 0) followedBar else chosenBar).coerceIn(0, bars - 1)
     // Lot F22 (SONS-19): a pad played while the page follows the playhead keeps the bar it shows, as a cell touched does.
+    // Only a new hit counts: a StepGrid rebuilt (rotation, panes) starts from the count it is given.
+    var padHandled by remember { mutableIntStateOf(padPlayed) }
     LaunchedEffect(padPlayed) {
-        if (padPlayed > 0 && followedBar >= 0) {
+        if (padPlayed > padHandled && followedBar >= 0) {
             chosenBar = bar
             follow = false
         }
+        padHandled = padPlayed
     }
     val chipColors = pillColors()
     NeonCard {

@@ -55,8 +55,10 @@ class L02MixTest {
 
     private val applied = mutableListOf<Pair<Int, String>>()
     private val pairs = mutableListOf<Float>()
+    private val sends = mutableListOf<Triple<Int, Int, Float>>()
 
     private val actions = MixerActions(
+        setSend = { ch, bus, v -> sends += Triple(ch, bus, v) },
         quick = QuickFxActions(
             applyFx = { ch, id -> applied += ch to id },
             setMacroPair = { _, _, x, _, _ -> pairs += x },
@@ -94,6 +96,23 @@ class L02MixTest {
         compose.waitForIdle()
         val ch = Mixer.padChannel(1)
         compose.onNodeWithTag("send_${ch}_0").performScrollTo().assertIsDisplayed()
+    }
+
+    /** L33-L02 (CMA-72, guard): from the Mix's « Effets du pad », the « Caisse » pad's reverb send is set by a slide. */
+    @Test
+    fun cma72_theSnaresReverbSendIsSetFromTheMix() {
+        console()
+        compose.onNodeWithTag("console_pads").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("Pad 3 · Caisse").assertIsDisplayed()
+        compose.onNodeWithTag("pad_fx_2").performClick()
+        compose.waitForIdle()
+        val ch = Mixer.padChannel(2)
+        compose.onNodeWithTag("send_${ch}_0").performScrollTo().performTouchInput {
+            swipe(Offset(width * 0.1f, centerY), Offset(width * 0.8f, centerY), durationMillis = 300)
+        }
+        compose.waitForIdle()
+        assertTrue("no reverb send set on the Caisse pad: $sends", sends.any { it.first == ch && it.second == 0 && it.third > 0.3f })
     }
 
     /** CMA-73: « je vois qu'il y a d'autres tranches à droite et je peux y aller en glissant » (from a fader too). */

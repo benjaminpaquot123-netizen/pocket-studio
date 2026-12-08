@@ -50,4 +50,21 @@ class F34WizardTest {
         }
         assertTrue(bad.joinToString("\n"), bad.isEmpty())
     }
+
+    /**
+     * LP-78 (guard, not reproduced in the song): the effects acid techno's recipe announces are in its song,
+     * the 303's and the kick's crunch (dirt), the 303's echo, and the pump (on the Musique bus, which ducks the 303 under the kick).
+     */
+    @Test
+    fun acidTechnosAnnouncedEffectsAreInItsSong() {
+        val style = StarterWizard.STYLES.first { it.id == "acid_techno" }
+        val mixer = DropVariationTest.song(style).mixer
+        val acid = mixer.channels[1]
+        val kick = mixer.channels[Mixer.padChannel(StarterWizard.Role.Kick.lane)]
+        assertTrue("303 dirt ${acid.macros}", acid.macros[1] >= 0.4f)
+        assertTrue("kick dirt ${kick.macros}", kick.macros[1] >= 0.4f)
+        assertTrue("303 echo", acid.sends[1] > 0f || acid.inserts.any { !it.bypass && it.type == EffectType.PING_PONG.ordinal })
+        val bus = mixer.musicBus
+        assertTrue("pump $bus", bus != null && 1 in bus.members && bus.depth > 0f)
+    }
 }

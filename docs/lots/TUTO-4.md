@@ -17,3 +17,9 @@ Hors liste :
 Relecture neuve : 2 points moyens corrigés (28286532 : la grille ne revient plus à chaque mesure pendant la lecture ni pour un autre pad ; le test TUTOA-19 échoue si aucun onglet n'est trouvé). 2 mineurs notés : T4PadNamesClearOfFxTest ne mesure que la pastille FX (R sur la même rangée) ; T4BarPagesInSightTest mesure par le haut de la page qui défile.
 
 Vérifications : tests ciblés verts (T4*, RestesAForceSheetStaysTest, T9ReadMoreTest, F58HindiSimpleTest) ; shards selftest + policy OK ; selftest.sh --cas vert.
+
+Garde transverse (14 classes, 548 tests) : 3 rouges, tous déjà rouges sur la base fe3e9c05 (rejoués là, mêmes messages) : langues (KoreanRegisterTest, I18nCatalogTest), T13DoneBarSparesMenuTest.annulerStaysOffThePartsMenus (« Annuler » dans la colonne ⋮, DoneBar.kt interdit ici), HomeAndPadsTest.anEmptyProjectReopenedShowsItsPads (project_nav absent après 10 s). Rien de neuf par ce lot.
+
+Balayage du tuto (tuto-sweep.sh) : 0 chapitre bloqué ; 3 graves « velocite-non-verifiee » (afro_house, disco, liquid_dnb), hors de mes fichiers (validation des tutos, pas l'écran).
+
+Captures : pas de capture neuve (Roborazzi n'écrit qu'en mode record et le passage en rendu natif fausse la mise en page de T4BarPagesInSightTest) ; les positions sont mesurées par les tests.

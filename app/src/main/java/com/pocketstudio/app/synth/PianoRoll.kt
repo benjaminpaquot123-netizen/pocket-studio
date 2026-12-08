@@ -866,6 +866,8 @@ private fun Grid(
     hear: ((List<Int>) -> Unit)? = null,
 ) {
     val hearNow by androidx.compose.runtime.rememberUpdatedState(hear)
+    val pageScroll = remember { androidx.compose.ui.input.nestedscroll.NestedScrollDispatcher() }
+    val headerFirst = remember(pageScroll) { KeepHeaderInSight(pageScroll) }
     val haptics = androidx.compose.ui.platform.LocalHapticFeedback.current
     // Audit ultra round 2, n° 27 (seat B c): a long press on a note deleted it without a word (a reflex from other
     // apps is a menu there): it chooses the note and opens its menu, « Supprimer » in it said in words.
@@ -1152,7 +1154,7 @@ private fun Grid(
             }
             // F112 (t9-20: a drag up past the lowest row scrolled the page, the roll's header with it): what the roll leaves of
             // an upward drag stays with it; a drag down still gives the page back.
-            .nestedScroll(KeepHeaderInSight)
+            .nestedScroll(headerFirst, pageScroll)
             .verticalScroll(vScroll)
             // Lot « tuto-flèches »: as much room under the lowest row as the tutorial's panel covers of the roll, so that
             // the lowest notes can come above it (trap's 808 at 130 %: « plus bas ↓ » and no way to scroll that far).
@@ -1904,8 +1906,18 @@ private fun TutoNotesLeft(
     }
 }
 
-/** F112: the part of an upward drag or fling the roll cannot take is not handed to the page under it (whose top is the roll's header). */
-private object KeepHeaderInSight : NestedScrollConnection {
+/**
+ * F112: the part of an upward drag or fling the roll cannot take is not handed to the page under it (whose top is the
+ * roll's header). F47 (SONS-14): a drag down goes to the page first, through [page] (the page scrolled past the tools
+ * comes back to them, as from the left margin), the grid taking what is left.
+ */
+private class KeepHeaderInSight(private val page: androidx.compose.ui.input.nestedscroll.NestedScrollDispatcher) : NestedScrollConnection {
+    override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset =
+        if (available.y > 0f && source == NestedScrollSource.UserInput) {
+            val took = page.dispatchPostScroll(Offset.Zero, Offset(0f, available.y), source)
+            Offset(0f, took.y.coerceIn(0f, available.y))
+        } else Offset.Zero
+
     override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset =
         if (available.y < 0f) Offset(0f, available.y) else Offset.Zero
 

@@ -1,6 +1,6 @@
 # Avancement
 
-REPRISE 2026-12-07 (Benjamin : « Reprise total »). Trois équipes au plus (AUDIT-REPRISE § 9.2, choix 1A). En cours : L31-CI (eq/l31-ci : réparer la CI, 5 défauts) puis entrée de eq/l31-ci (L30-TUTO-1/2/3 + L31-GUIDE-1) ; P01 (eq/l32-p01, 6 bloquants, sur eq/l31-ci) ; tri par fichier de correction. Ensuite docs/audits/ultra/FILE-PRIORITE.md dans l'ordre (graves P02 à P09, puis gênes), lot AppRoot juste après P01. Vague 3 (détails) : non, sauf traductions P69-P73. MOTEUR-V21 à garder.
+REPRISE 2026-12-07 (Benjamin : « Reprise total »). Trois équipes au plus (AUDIT-REPRISE § 9.2, choix 1A). Entré : paquet l33b (L31-CI + F14, CI 1056 verte). En cours : paquet l33c (F01, F02, F13) ; équipes F10 (bibliothèque), F12 (Live), F06 (tuto, sur eq/l33-p01c) ; en attente de paquet : F09, F17+P01+P01-C. Ensuite docs/audits/ultra/FILE-COULOIRS.md dans l'ordre, lots de 4 défauts.
 
 Audit de reprise (2026-12-06 soir) : `docs/audits/ultra/AUDIT-REPRISE-2026-12-06.md`. À lire avant d'ouvrir L31-CI : L31-CI élargi (test de vitesse moteur, shards), pré-vol « textes » dans chaque fiche, lot AppRoot tôt, fichiers chauds regroupés en vague 2, pas de vague 3 hors textes.
 Benjamin (2026-12-06 soir) : « À la reprise ça sera dix équipes en parallèle ». Avant d'ouvrir : L31-CI élargi seul, puis un lot de tri qui redécoupe FILE-PRIORITE.md en dix couloirs de fichiers (section 8 de l'audit) ; mettre « dix » dans CLAUDE.md à la place de « trois ».

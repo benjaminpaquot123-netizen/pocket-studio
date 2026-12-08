@@ -482,6 +482,10 @@ private fun TakePicker(t: AudioTrack, busy: Boolean, alone: Boolean, actions: Au
                     IconButton(onClick = { actions.forgetTake(t.id, other) }, enabled = !busy, modifier = Modifier.testTag("audio_take_forget_${t.id}_$number")) {
                         Icon(Icons.Filled.Close, contentDescription = tr("Supprimer %s", label), tint = Neon.TextSecondary)
                     }
+                } else {
+                    // Lot F19, CMA-85: the ✕'s place is kept empty on the take playing, so choosing
+                    // another take moves no chip under the finger.
+                    androidx.compose.foundation.layout.Spacer(Modifier.size(48.dp))
                 }
             }
         }

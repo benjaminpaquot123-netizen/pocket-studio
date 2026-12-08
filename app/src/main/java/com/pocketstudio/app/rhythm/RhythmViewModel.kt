@@ -2027,6 +2027,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     private fun dropTrackMadeForTake(made: MadeForTake? = trackMadeForTake) {
         if (made == null) return
         if (trackMadeForTake == made) trackMadeForTake = null
+        // Never under a take recording on it now (a second ● while the first is still being written).
+        if (_audioRecording.value?.track == made.id) return
         val track = project.value.audioTracks.firstOrNull { it.id == made.id } ?: return
         if (track.clip != null) return
         if (session.undoDepth == made.depth && project.value == made.after) session.undo()
@@ -2475,6 +2477,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             if (handle == 0L) {
                 _audioRecording.value = null
                 takePlan = null
+                // Lot A, SONS-77: the take never started: the empty track made for it goes.
+                dropTrackMadeForTake()
                 AppLog.add("Micro : la prise n'a pas pu commencer")
                 _notice.value = tr("Le micro n'a pas pu être ouvert. Vérifie l'autorisation du micro et qu'aucune autre appli ne l'utilise.")
                 return@launch

@@ -131,7 +131,9 @@ object WizardAcid {
 
     /** [pattern] with its root on the nearest [keyRoot] pitch class in the 303's range, its locked steps keeping their pitch. */
     private fun onKeyRoot(pattern: AcidPattern, keyRoot: Int): AcidPattern {
-        val candidates = (24..60).filter { Math.floorMod(it - keyRoot, 12) == 0 }
+        val pitches = pattern.locked.mapNotNull { i -> pattern.steps.getOrNull(i)?.takeIf { it.gate }?.let { pattern.root + it.note + 12 * it.octave } }
+        // A root every locked step can still be written from (octave -1..2), so none changes pitch.
+        val candidates = (24..60).filter { r -> Math.floorMod(r - keyRoot, 12) == 0 && pitches.all { Math.floorDiv(it - r, 12) in -1..2 } }
         val root = candidates.minByOrNull { kotlin.math.abs(it - pattern.root) } ?: return pattern
         if (root == pattern.root) return pattern
         return pattern.copy(
@@ -139,7 +141,7 @@ object WizardAcid {
             steps = pattern.steps.mapIndexed { i, st ->
                 if (i !in pattern.locked || !st.gate) st else {
                     val offset = pattern.root + st.note + 12 * st.octave - root
-                    st.copy(note = Math.floorMod(offset, 12), octave = Math.floorDiv(offset, 12).coerceIn(-1, 2))
+                    st.copy(note = Math.floorMod(offset, 12), octave = Math.floorDiv(offset, 12))
                 }
             },
         )

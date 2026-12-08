@@ -186,12 +186,13 @@ val Project.liveQuantumChoice: Pair<Int, Int> get() = if (liveQuantumFine != 0) 
  */
 private fun Project.songClipPlaysIn(clip: AudioClip, scene: Int): Boolean {
     if (song.isEmpty()) return scene == this.scene
-    val length = kotlin.math.ceil(clip.seconds * tempoBpm / 15.0 - 1e-6).toInt().coerceAtLeast(1)
-    val end = clip.start + length
+    val shift = Math.round(clip.offsetMs / 1000.0 * tempoBpm / 15.0).toInt()
+    val first = clip.start + kotlin.math.max(0, shift)
+    val end = clip.start + clip.steps(tempoBpm).coerceAtLeast(1) + kotlin.math.max(0, shift)
     var at = 0
     for (part in song) {
         val steps = partSteps(part)
-        if (part.scene == scene && clip.start < at + steps && end > at) return true
+        if (part.scene == scene && first < at + steps && end > at) return true
         at += steps
     }
     return false

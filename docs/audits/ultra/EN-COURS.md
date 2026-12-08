@@ -309,3 +309,4 @@
 - Finis en attente de paquet : eq/l33-f08, eq/l33-f06 (l33e), eq/l33-f07, eq/l33-f11 (l33f). Lot neuf suivant : F15.
 - 2026-12-08 · F16 fini (4151fcbcf, 4,72 $) : LP-62 tenté (carte « Fichier MIDI », bouton « Importer des notes ») ; bloqués : SONS-21 (RhythmViewModel.kt:9884, WizardAcid.kt:107 → « coeur »), CMA-27 (contredit F040, voir DECISIONS), LP-63 (AutoKnobsVm.kt:258 vs AppRoot.kt:1548/4057 → « coeur »). Attend un paquet.
 - 2026-12-08 01:57 UTC · Ouvert F15 (session_014RxrDP84P91416mTejVKaC, eq/l33-f15, base eq/l33-f06) : pads live, LP-46, LP-39, LP-36, LP-03 (restent LP-35, LP-41). Équipes : F02-C, F12-C, F15.
+- 2026-12-08 02:08 UTC · F02-C fini 6763e80a2 (test qui touchait « Suivant » avant la fin de la grâce de démo ; coût 2,67 $) ; eq/paquet-l33c = 6763e80a2, CI relancée. F18 SYNTH 2 ouvert (session_014RxrDK9XLDqukgTNmVaC9d, eq/l33-f18, base eq/l33-f06 ; SONS-48, DIALOG-101, SONS-56, SONS-77). Ouvertes : F12-C, F15, F18.

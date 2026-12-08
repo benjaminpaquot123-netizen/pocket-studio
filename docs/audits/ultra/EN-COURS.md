@@ -304,3 +304,6 @@
 - File de réparation, avant tout lot neuf : F02-C (l33c), puis F12-C (l33d).
 - 2026-12-08 · F11 fini (5769dea92, 6,97 $) : DIALOG-123, DIALOG-114, DIALOG-120 tentés ; DIALOG-125 bloqué (SoundLibraryViewModel.kt:1359 songFrom, 1200 defaultRow, 1298 withStyle → lot à rejouer d'abord). Attend un paquet.
 - 2026-12-08 01:48 UTC · Ouvert F02-C (session_014RxrDJe8FUUZAbC2bSPXkg, eq/l33-f02c, base eq/paquet-l33c). Équipes : F07, F16, F02-C. Suivant : F12-C.
+- 2026-12-08 · F07 fini (737b29c3d, 7,01 $) : DIALOG-47, LP-61 projets, SEA-28, SEA-75 tentés. Attend un paquet.
+- 2026-12-08 01:52 UTC · Ouvert F12-C (session_014RxrDKzMhUce4KU2ZMYxaj, eq/l33-f12c, base eq/paquet-l33d) : contraste menus Live + 44 captures. Équipes : F16, F02-C, F12-C.
+- Finis en attente de paquet : eq/l33-f08, eq/l33-f06 (l33e), eq/l33-f07, eq/l33-f11 (l33f). Lot neuf suivant : F15.

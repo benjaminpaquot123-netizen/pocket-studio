@@ -507,8 +507,12 @@ fun SynthScreen(
         if (follows && !com.pocketstudio.app.tuto.TutoHints.active) {
             // In Notes mode on an upright tablet the keyboard under the roll is there already.
             val wanted = soundsInView && (showNotes && notes != null && !tabletUpright || !keyboardInView)
-            // Folding holds until the real keyboard is back: the next time it is out of reach, the floating one returns.
-            LaunchedEffect(wanted) { if (!wanted) floatFolded = false }
+            // Lot F49, SONS-36 (a small phone, a foldable between the app's bars): a page too short for the keyboard and
+            // the settings both keeps the settings' room; the keyboard comes folded (its « Clavier » button), on a touch.
+            val roomy = landscape || screenHigh - floatKeys - FLOAT_HEAD >= SETTINGS_ROOM
+            // Folding holds until the real keyboard is back: the next time it is out of reach, the floating one returns
+            // (open on a roomy page, folded again on a short one).
+            LaunchedEffect(wanted, roomy) { if (!wanted) floatFolded = !roomy }
             FloatingKeyboard(
                 visible = wanted, folded = floatFolded, onFold = { floatFolded = it },
                 octave = octave, octaves = if (landscape || wide) 3 else 2, keysHeight = floatKeys, actions = actions, harmony = harmony,
@@ -725,6 +729,12 @@ private fun PresetsCard(patch: SynthPatch, actions: SynthActions, browser: Sound
 
 /** The track's sound on the synth screen ([SoundArea]), as a spot. */
 const val SOUND_AREA_SPOT = "sound_area"
+
+/** The keyboard that follows besides its keys: its handle, its title row and its paddings. */
+private val FLOAT_HEAD = 80.dp
+
+/** Lot F49, SONS-36: the page's least room left to the sound's settings when the keyboard that follows opens by itself. */
+private val SETTINGS_ROOM = 300.dp
 
 /** « Régler le son de la piste ↓ » at the top of the notes page, as a spot (a tutorial step on the track's sound reveals it). */
 const val SOUND_BUTTON_SPOT = "synth_to_sound"

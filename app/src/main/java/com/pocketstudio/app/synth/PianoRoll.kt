@@ -157,6 +157,39 @@ internal fun freePasteBar(clip: NoteClip, board: com.pocketstudio.model.NoteClip
     return (bar..maxOf(bar, lastBar - board.bars + 1)).firstOrNull(::free) ?: bar
 }
 
+/** Lot F47: a note of [board] pasted on [bar] would overlap a note of the same pitch already in [clip]. */
+private fun landsOnNotes(clip: NoteClip, board: com.pocketstudio.model.NoteClipboard, bar: Int, barTicks: Int): Boolean {
+    val at = bar * barTicks
+    return board.notes.any { p -> (clip.notes + clip.hidden).any { n ->
+        n.pitch == p.pitch && n.start < at + p.start + p.length && at + p.start < n.end } }
+}
+
+/**
+ * Lot F47 (SONS-42, SONS-43): the bar a paste goes on while the roll stands still, from [bar] ([pasteBarFor]'s, in
+ * sight): itself when the pasted notes land on none there, else the first such bar in sight ([left] to [right] pixels,
+ * [barPx] a bar), else [bar] all the same ([pasteReplacing] then takes the place of the notes there). Never a free bar
+ * far out of sight: at bar 2, the edit bar offered « Coller mes. 6 » (seat t9-27), and the ruler lit another bar.
+ */
+internal fun pasteBarInSight(clip: NoteClip, board: com.pocketstudio.model.NoteClipboard, bar: Int, left: Float, right: Float,
+    barPx: Float, barTicks: Int, lastBar: Int): Int {
+    if (barTicks <= 0 || board.notes.isEmpty() || right <= left || barPx <= 0f) return bar
+    val first = (left / barPx).toInt().coerceIn(0, lastBar)
+    val last = (kotlin.math.ceil(right / barPx).toInt() - 1).coerceIn(first, lastBar)
+    return (sequenceOf(bar) + (bar + 1..last).asSequence() + (first until bar).asSequence())
+        .firstOrNull { !landsOnNotes(clip, board, it, barTicks) } ?: bar
+}
+
+/**
+ * Lot F47 (SONS-43): [board] pasted on [bar], in the place of the notes there it would overlap (same pitch): never one
+ * on top of the other (the tester got overlapping notes). Undone in one touch like any paste.
+ */
+internal fun pasteReplacing(clip: NoteClip, board: com.pocketstudio.model.NoteClipboard, bar: Int, barTicks: Int): NoteEdits.Result {
+    val at = bar.coerceAtLeast(0) * barTicks
+    val kept = clip.notes.filterNot { n -> board.notes.any { p ->
+        n.pitch == p.pitch && n.start < at + p.start + p.length && at + p.start < n.end } }
+    return NoteEdits.pasteOnBar(if (kept.size == clip.notes.size) clip else clip.copy(notes = kept), board, bar, barTicks)
+}
+
 /**
  * Lot F17 (SONS-15): a finger at [x] is on the right edge of a note drawn from [startPx] to [endPx]: within [edgePx] of
  * its end, inside it (at most its half: a short note's start still moves it) or just past it, where the end is a line.
@@ -477,13 +510,18 @@ fun PianoRoll(
                     val lastBar = NoteClip.MAX_STEPS / barSteps - 1
                     val bar = pasteBarFor(playBar, targetBar, hScroll.value.toFloat(), hScroll.value.toFloat() + hScroll.viewportSize,
                         stepPxNow * barSteps, lastBar)
-                    // F17 (SONS-44): never on the notes already there (merged, they were lost): the next free bar.
-                    board?.let { freePasteBar(clip, it, bar, barTicks, lastBar) } ?: bar
+                    // F17 (SONS-44): while playing, never on the notes already there (merged, they were lost): the
+                    // next free bar. F47 (SONS-42, SONS-43): the roll standing still, a bar in sight, the ruler lights it.
+                    board?.let {
+                        if (playBar >= 0) freePasteBar(clip, it, bar, barTicks, lastBar)
+                        else pasteBarInSight(clip, it, bar, hScroll.value.toFloat(), hScroll.value.toFloat() + hScroll.viewportSize,
+                            stepPxNow * barSteps, barTicks, lastBar)
+                    } ?: bar
                 }
             }
             val paste: () -> NoteEdits.Result? = {
                 board?.let { b ->
-                    NoteEdits.pasteOnBar(clip, b, pasteBar, barTicks).also { r ->
+                    (if (playBar >= 0) NoteEdits.pasteOnBar(clip, b, pasteBar, barTicks) else pasteReplacing(clip, b, pasteBar, barTicks)).also { r ->
                         if (r.selection.isNotEmpty()) apply(r, null)
                         targetBar = pasteBar + b.bars
                     }
@@ -563,7 +601,9 @@ fun PianoRoll(
                         sight = rollSight.value, chords = chordMode,
                     )
                 }
-                BarRuler(clip, hScroll, stepWidth, keysWidth, if (selection.isNotEmpty() || selectMode) targetBar else -1, barSteps) { bar ->
+                // F47 (SONS-43): with notes to paste, the bar lit is the one « Coller » names.
+                BarRuler(clip, hScroll, stepWidth, keysWidth,
+                    if (selection.isNotEmpty() || selectMode) (if (board != null) pasteBar else targetBar) else -1, barSteps) { bar ->
                     // Tour 9, T8: while the tutorial waits for dotted notes, a bar touched does not choose its notes (the
                     // selection's tools would push the line and the grid down under the finger).
                     if (tutoOn && !selectMode && selection.isEmpty() && hints.any { h -> clip.notes.none { n -> n.pitch == h.pitch && n.start == h.start } }) return@BarRuler
@@ -826,6 +866,8 @@ private fun Grid(
     hear: ((List<Int>) -> Unit)? = null,
 ) {
     val hearNow by androidx.compose.runtime.rememberUpdatedState(hear)
+    val pageScroll = remember { androidx.compose.ui.input.nestedscroll.NestedScrollDispatcher() }
+    val headerFirst = remember(pageScroll) { KeepHeaderInSight(pageScroll) }
     val haptics = androidx.compose.ui.platform.LocalHapticFeedback.current
     // Audit ultra round 2, n° 27 (seat B c): a long press on a note deleted it without a word (a reflex from other
     // apps is a menu there): it chooses the note and opens its menu, « Supprimer » in it said in words.
@@ -845,11 +887,19 @@ private fun Grid(
     // Testers (lot « tuto 5 »): placed once when the roll opens and once when a step begins (the user's own
     // « Étape suivante »), never again by itself: the notes written by hand turning into the whole line (the
     // copy) moved the view and its « Do3 » became « Do2 » under the finger.
+    // P-g5: another track shown in the same roll is placed again (a bass low, the others around Do4-Do5).
+    val bassTrack = trackName?.let { com.pocketstudio.model.TrackRoles.isBassName(it) } == true
+    // F48 (SONS-53): a take played low or high opens on its own notes, not on Do4-Do5 with the melody out of sight.
+    // A take with half its notes or more in the usual rows keeps them; a narrow one opens with its highest note near
+    // the top, a wide one around its middle.
+    val takeTop = clip.notes.map { it.pitch }.sorted().takeIf { it.isNotEmpty() }?.let { p ->
+        val usual = if (bassTrack) BASS_TOP else 76
+        if (p.count { it in usual - 14..usual } * 2 >= p.size) null
+        else (if (p.last() - p.first() <= 12) p.last() + 2 else p[p.size / 2] + 7).coerceIn(low, high)
+    }
     val step = com.pocketstudio.app.tuto.TutoHints.step
     var placedFor by rememberSaveable { mutableStateOf<String?>(null) }
     var placed by remember { mutableStateOf(false) }
-    // P-g5: another track shown in the same roll is placed again (a bass low, the others around Do4-Do5).
-    val bassTrack = trackName?.let { com.pocketstudio.model.TrackRoles.isBassName(it) } == true
     var placedTrack by remember { mutableStateOf(trackName) }
     if (placedTrack != trackName) { placedTrack = trackName; placed = false }
     val tutoHint = Neon.Amber
@@ -913,7 +963,7 @@ private fun Grid(
                     hScroll.scrollTo(((first.start / TICK) / barSteps * barPx).roundToInt().coerceAtLeast(0))
                 }
                 placedEarly = if (steady == null) vScroll.value else null
-            } else vScroll.scrollTo(((high - (hintTop ?: if (bassTrack) BASS_TOP else 76)) * rowPx).roundToInt())
+            } else vScroll.scrollTo(((high - (hintTop ?: takeTop ?: if (bassTrack) BASS_TOP else 76)) * rowPx).roundToInt())
         }
         if (key != null) placedFor = key
         placed = true
@@ -1112,7 +1162,7 @@ private fun Grid(
             }
             // F112 (t9-20: a drag up past the lowest row scrolled the page, the roll's header with it): what the roll leaves of
             // an upward drag stays with it; a drag down still gives the page back.
-            .nestedScroll(KeepHeaderInSight)
+            .nestedScroll(headerFirst, pageScroll)
             .verticalScroll(vScroll)
             // Lot « tuto-flèches »: as much room under the lowest row as the tutorial's panel covers of the roll, so that
             // the lowest notes can come above it (trap's 808 at 130 %: « plus bas ↓ » and no way to scroll that far).
@@ -1436,7 +1486,7 @@ private fun Grid(
             // as it is drawn: the grid under it is not drawn again at each step of the beat.
             lit?.let { h ->
                 androidx.compose.foundation.layout.Spacer(
-                    Modifier.matchParentSize().graphicsLayer().drawBehind {
+                    Modifier.matchParentSize().testTag("roll_lit").graphicsLayer().drawBehind {
                         val k = litPulse.floatValue
                         val o = Offset(h.start / TICK.toFloat() * stepPx, (high - h.pitch) * rowPx + 1f)
                         val sz = Size((h.length / TICK.toFloat() * stepPx).coerceAtLeast(4f), rowPx - 2f)
@@ -1864,8 +1914,18 @@ private fun TutoNotesLeft(
     }
 }
 
-/** F112: the part of an upward drag or fling the roll cannot take is not handed to the page under it (whose top is the roll's header). */
-private object KeepHeaderInSight : NestedScrollConnection {
+/**
+ * F112: the part of an upward drag or fling the roll cannot take is not handed to the page under it (whose top is the
+ * roll's header). F47 (SONS-14): a drag down goes to the page first, through [page] (the page scrolled past the tools
+ * comes back to them, as from the left margin), the grid taking what is left.
+ */
+private class KeepHeaderInSight(private val page: androidx.compose.ui.input.nestedscroll.NestedScrollDispatcher) : NestedScrollConnection {
+    override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset =
+        if (available.y > 0f && source == NestedScrollSource.UserInput) {
+            val took = page.dispatchPostScroll(Offset.Zero, Offset(0f, available.y), source)
+            Offset(0f, took.y.coerceIn(0f, available.y))
+        } else Offset.Zero
+
     override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset =
         if (available.y < 0f) Offset(0f, available.y) else Offset.Zero
 

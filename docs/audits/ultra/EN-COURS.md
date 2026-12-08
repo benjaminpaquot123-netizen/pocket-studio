@@ -307,3 +307,5 @@
 - 2026-12-08 · F07 fini (737b29c3d, 7,01 $) : DIALOG-47, LP-61 projets, SEA-28, SEA-75 tentés. Attend un paquet.
 - 2026-12-08 01:52 UTC · Ouvert F12-C (session_014RxrDKzMhUce4KU2ZMYxaj, eq/l33-f12c, base eq/paquet-l33d) : contraste menus Live + 44 captures. Équipes : F16, F02-C, F12-C.
 - Finis en attente de paquet : eq/l33-f08, eq/l33-f06 (l33e), eq/l33-f07, eq/l33-f11 (l33f). Lot neuf suivant : F15.
+- 2026-12-08 · F16 fini (4151fcbcf, 4,72 $) : LP-62 tenté (carte « Fichier MIDI », bouton « Importer des notes ») ; bloqués : SONS-21 (RhythmViewModel.kt:9884, WizardAcid.kt:107 → « coeur »), CMA-27 (contredit F040, voir DECISIONS), LP-63 (AutoKnobsVm.kt:258 vs AppRoot.kt:1548/4057 → « coeur »). Attend un paquet.
+- 2026-12-08 01:57 UTC · Ouvert F15 (session_014RxrDP84P91416mTejVKaC, eq/l33-f15, base eq/l33-f06) : pads live, LP-46, LP-39, LP-36, LP-03 (restent LP-35, LP-41). Équipes : F02-C, F12-C, F15.

@@ -35,4 +35,14 @@ class F36ExportMidiTest {
         val format = compose.onNodeWithTag("export_format_Wav").getBoundsInRoot()
         assertTrue("the MIDI file comes before the formats, not at the bottom", midi.bottom <= format.top)
     }
+
+    @Test
+    fun theMidiLineStepsAsideWhileAnExportRuns() {
+        compose.setContent {
+            PocketStudioTheme {
+                ExportCard(ExportUi().forProject(sceneBars = 4, hasSong = true).copy(running = true), MixerActions(), hasSong = true)
+            }
+        }
+        compose.onNodeWithTag("export_midi").assertDoesNotExist()
+    }
 }

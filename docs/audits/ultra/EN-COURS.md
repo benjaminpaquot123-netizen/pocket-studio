@@ -116,11 +116,11 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-08 · paquet 9 : CI 1068 rouge (Unit tests (shard 4/6), Build, unit tests, screenshots) ; juge 166 (avant 166) ; captures 48 périmées
-  - tête : e14bdca6 · paquet suivant : fermé tant que ce n'est pas vert
-  - CI 1068 : Unit tests (shard 4/6) : rouge
-  - CI 1068 : Build, unit tests, screenshots : rouge
-  - CI 1068 : Publish APK : sauté
+- 2026-12-08 · paquet 9 : CI 1069 rouge (Unit tests (shard 6/6), Build, unit tests, screenshots) ; juge 166 (avant 166) ; captures 48 périmées
+  - tête : caa0c866 · paquet suivant : fermé tant que ce n'est pas vert
+  - CI 1069 : Unit tests (shard 6/6) : rouge
+  - CI 1069 : Build, unit tests, screenshots : rouge
+  - CI 1069 : Publish APK : sauté
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
   - captures 48 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
@@ -342,3 +342,4 @@
 - 2026-12-08 06:55 · C02-R fini 1294e51f (14,95 $) : 13 rouges l33g verts en ciblé (écart : RhythmScreen.kt touché). Paquet cœur (C02+C03+C04+C02-R) eq/paquet-coeur cec7adb1, CI lancée. F26 ouvert (session_014RxrDMHGDMHW6oGnEvdbi6, eq/l33-f26 sur F29 + F28) : DIALOG-24, DIALOG-25, DIALOG-41, SEA-24. Reste F26 : DIALOG-19, SEA-31. Équipes : F36, I18R, F26.
 - 2026-12-08 07:00 · F36 fini baa622ba (4,90 $) : SEA-86 fait ; DIALOG-06 garde ; bloqués : DIALOG-05 (RhythmViewModel.kt:8914, AppRoot.kt:4388), CMA-38 (AppRoot.kt:5075). C05 ouvert (session_014RxrDNXsLBXN43MU4qnkjZ, eq/l33-c05 sur paquet cœur + F36) : DIALOG-05, CMA-38, DIALOG-82, SEA-63 reste. Reste F36 : SONS-17, SONS-54. Équipes : I18R, F26, C05.
 - 2026-12-08 07:02 · F26 fini a92be9b9 (3,55 $) : DIALOG-41, SEA-24 non reproduits = garde F26PlayPositionGuardTest (SEA-24 venait du banc, réparé 0b1cbbc) ; bloqués : DIALOG-24 (DefaultNames.kt:128, I18n.kt:240), DIALOG-25 (GuideAnalyzer.kt:75, GuideViewModel.kt:462) → futur lot project-model après I18R. F27 ouvert (session_014RxrDNMisjMnQ72NEfUSJX, eq/l33-f27 sur F26) : DIALOG-92, 93, 94, 98. Reste F27 : SEA-32, CMA-43. Équipes : I18R, C05, F27.
+- 2026-12-08 07:08 · CI l33h 1069 rouge sur un seul test, Tour3StudioRenameIdleTest (attente de 20 s, rang 48/198), vert en CI 1068 sur le même code de l'appli : relance unique des jobs rouges.

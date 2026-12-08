@@ -10705,6 +10705,14 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         if (NativeEngine.isAvailable) NativeEngine.setSwing(project.value.swing)
     }
 
+    private val _cutsBack = MutableStateFlow(0)
+
+    /**
+     * Counts the undos and redos that changed the song's cuts (CMA-13): the cut screen, which reads them only when it
+     * opens, opens again on them.
+     */
+    val cutsBack: StateFlow<Int> = _cutsBack.asStateFlow()
+
     fun undo() {
         // A take ends first: a live one then undoes in one step; a mic take keeps its track.
         if (_recording.value || _audioRecording.value != null || _takeSaving.value || performanceTaking) return

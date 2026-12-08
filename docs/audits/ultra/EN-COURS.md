@@ -116,10 +116,14 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-08 · paquet 9 : CI 1069 verte ; juge 166 (avant 166) ; captures 49 périmées
-  - tête : caa0c866 · paquet suivant : fermé tant que ce n'est pas vert
+- 2026-12-08 · paquet 9 : CI 1071 rouge (Unit tests (shard 3/6), Unit tests (shard 1/6), Build, unit tests, screenshots) ; juge 166 (avant 166) ; captures 78 périmées
+  - tête : bd2d8101 · paquet suivant : fermé tant que ce n'est pas vert
+  - CI 1071 : Unit tests (shard 3/6) : rouge
+  - CI 1071 : Unit tests (shard 1/6) : rouge
+  - CI 1071 : Build, unit tests, screenshots : rouge
+  - CI 1071 : Publish APK : sauté
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
-  - captures 49 périmées (travail « Build, unit tests, screenshots »)
+  - captures 78 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
 - 17 h 3z : L27 SESSION FINI 55285fcc (6,57 $, archivée) ; tenté CAPTURES-3/4, MODELE-3/4, SESSION-SYNTH-3 partiel ; bloqués MODELE-1/2 et Couplet PartIntents (→ L30), SORTIE-6, AUDIT-1-4, RET-206c, SYNTH-3 AppRoot:3009 (→ L17). Ajouté au paquet lv (8ed3c4e83 = ccr + L21 + L05 + L27, CI en attente d'une place). Ouvert L30 MODELE session_014RxrDNwzephCfK2N8GLnaA (eq/l30-modele, depuis eq/l27-session).
 - 17 h 4x : paquet er CI 946 ROUGE : ScenariosVraisEcransTabletteTest#theSongIsLeftWhilePlayingForAnotherProjectThenComesBackIntact (autre projet absent de « Mes projets ») + 53 captures du guide changées → extrait envoyé à L17 (bâti sur er). Une place de CI libérée → paquet lv lancé.
@@ -352,3 +356,4 @@
 - 2026-12-08 07:41 · C06 fini 2acb757d (5,06 $) : CMA-84, CMA-54 faits ; DIALOG-07, TUTOA-24 gardes. C07 coquille ouvert (session_014RxrDJNvCW4JDgKMVRwokm, eq/l33-c07, base C06 ; LP-33, CMA-58, CMA-80, DIALOG-46 ; AppRoot.kt, PadLiveRoute.kt). Équipes : T01, F38-B, F15-B, F27-B, C07 ; Fable cause en cours.
 - 2026-12-08 07:47 · F27-B fini 4734574d (6,36 $) : DIALOG-98 fait, DIALOG-19 fait en partie (poignée bloquée FloatingKeyboard.kt:103) ; SEA-32, CMA-43 gardes (piste SEA-32 : RhythmViewModel.kt:4007). F38-B fini adc1d15c (7,51 $) : DIALOG-39 (frise), DIALOG-140, SEA-31 (choix de partie), TL-DUP faits ; bloqués : DIALOG-39 onglet Morceau AppRoot.kt:3093 (→ lot cœur), "f38b" à ajouter dans I18n.AREAS (au paquet), SEA-31 position PlayStrip.kt. Erreur du chef : eq/l33-c07 créé sur C05 (réf. locale périmée), avancé sur C06 2acb757d et C07 prévenu. Ouverts : F39 (session_014RxrDNR9WuqLP5MSRFefvM, eq/l33-f39, base F38-B ; DIALOG-62, SEA-02, SEA-10, SEA-11), F47 (session_014RxrDKvW1x1MrNJRJftoUn, eq/l33-f47, base cd5aa760 ; CMA-31, SONS-14, SONS-42, SONS-43). Équipes : T01, F15-B, C07, F39, F47. Attente de paquet : F23, F24+F25, F27-B (chaîne F26→F27), F32, F34, F38-B (F39 part avec).
 - 2026-12-08 07:58 · F15-B fini 9ab7e462 (10,49 $, cher : contexte 128 k) : LP-35, LP-41, LP-32 faits ; LP-59 garde (titre, Enregistrer, noms) ; LP-59 effets bloqué par HumanPadLivePersonasTest.kt:96 (test contraire, à mettre dans un lot PADLIVE suivant). F43 ouvert (session_014RxrDLZ3iSDw5wxovqLXdM, eq/l33-f43, base F15-B ; LP-04, LP-47, LP-02, LP-05). Équipes : T01, C07, F39, F47, F43.
+- 2026-12-08 08:03 · Paquet l33i CI 1071 rouge (6 tests : Tour11NoTechWordTest « export » ShareSheet.kt:707/1137 ; LanguagesScanTest simple_rhythm hi/zh-CN Rim/Cowbell/Zap ×4 ; PlayingRecomposeTest Mix MasterLoudness.kt:248). Lots d'origine archivés → lot de réparation L33I-R ouvert (session_014RxrDKccFfE3zhc2JbFsT7, eq/l33-l33ir = bd2d8101). Deuxième paquet rouge de suite après le cœur : la Fable (déjà ouverte) reçoit l'info. Six discussions le temps de la réparation ; pas de nouvelle ouverture au prochain « fini ».

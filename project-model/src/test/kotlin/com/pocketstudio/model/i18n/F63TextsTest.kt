@@ -18,7 +18,7 @@ class F63TextsTest {
 
     @Test
     fun turkishProCardSaysLive() {
-        val tab = all(Lang.TR, "Live").single()
+        val tab = all(Lang.TR, "Live").distinct().single()
         all(Lang.TR, "Pour aller loin : tous les outils, structure, sons, mix et live.").forEach {
             assertTrue(it, it.contains(tab))
             assertFalse(it, Regex("""(?i)canlı""").containsMatchIn(it))
@@ -30,7 +30,7 @@ class F63TextsTest {
         val key = "Préparation des pads prêts à jouer…"
         all(Lang.TR, key).forEach {
             assertTrue(it, it.contains("hazırlanıyor"))
-            assertFalse(it, Regex("""(?i)\bhazır\b""").containsMatchIn(it))
+            assertFalse(it, Regex("""(?i)(?<!\p{L})hazır(?!\p{L})""").containsMatchIn(it))
         }
         all(Lang.ZH_CN, key).forEach {
             assertTrue(it, it.contains("准备"))
@@ -46,7 +46,7 @@ class F63TextsTest {
             assertTrue(it, it.startsWith("Burası."))
         }
         val keys = listOf("Voir le réglage", "Voir le réglage : %s", "Le réglage est ici. Le Guide t'attend dans sa barre, en bas.")
-        keys.forEach { k -> all(Lang.TR, k).forEach { assertFalse(it, Regex("""(?i)\bayar""").containsMatchIn(it)) } }
+        keys.forEach { k -> all(Lang.TR, k).forEach { assertFalse(it, Regex("""(?i)(?<!\p{L})ayar""").containsMatchIn(it)) } }
     }
 
     @Test

@@ -1961,6 +1961,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      * tracks holding takes, it says so and records nothing (null).
      */
     fun micTakeTrack(): Int? {
+        // A track made for an earlier take is no longer this take's own (C01 review).
+        trackMadeForTake = null
         val p = project.value
         p.micTrackFor(lastRecordTrack, takeAnchor(p, currentRecordTarget()), p.scene)?.let { return it }
         val next = p.addAudioTrack(com.pocketstudio.model.voiceName(p)) ?: run {
@@ -2557,6 +2559,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     /** Ends the take: the song stops and the recording becomes the track's clip (Annuler possible). */
     fun stopAudioRecording() {
         val ui = _audioRecording.value ?: return
+        // Kept: the track made for the take is the user's now, never dropped by a later cancel (C01 review).
+        trackMadeForTake = null
         val handle = recordHandle
         recordHandle = 0L
         recordPoll?.cancel()

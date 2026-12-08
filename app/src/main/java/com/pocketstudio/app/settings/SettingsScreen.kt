@@ -146,7 +146,28 @@ fun SettingsScreen(s: AppSettings, version: String, actions: SettingsActions) {
                     }
                 }
             }
-            TextButton(onClick = actions.reset, modifier = Modifier.fillMaxWidth().testTag("settings_reset")) { Text(tr("Remettre les réglages par défaut")) }
+            // F57, LP-75: the reset asks first, then says what went back to its default and what stayed.
+            var asking by rememberSaveable { mutableStateOf(false) }
+            var done by rememberSaveable { mutableStateOf(false) }
+            TextButton(onClick = { asking = true }, modifier = Modifier.fillMaxWidth().testTag("settings_reset")) { Text(tr("Remettre les réglages par défaut")) }
+            if (asking) {
+                com.pocketstudio.ui.ScaledAlertDialog(
+                    onDismissRequest = { asking = false },
+                    modifier = Modifier.testTag("settings_reset_dialog"),
+                    title = { Text(tr("Remettre les réglages par défaut ?")) },
+                    text = { Text(tr("L'affichage, les noms des notes, le toucher et le son reprennent leurs réglages de départ. Ta langue, ton mode et tes effets favoris restent.")) },
+                    confirmButton = {
+                        TextButton(onClick = { asking = false; actions.reset(); done = true }, modifier = Modifier.testTag("settings_reset_confirm")) { Text(tr("Remettre")) }
+                    },
+                    dismissButton = { TextButton(onClick = { asking = false }, modifier = Modifier.testTag("settings_reset_cancel")) { Text(tr("Annuler")) } },
+                )
+            }
+            if (done) {
+                Text(
+                    tr("C'est fait : l'affichage, les noms des notes, le toucher et le son sont revenus à leurs réglages de départ."),
+                    style = MaterialTheme.typography.bodySmall, color = Neon.Acid, modifier = Modifier.testTag("settings_reset_done"),
+                )
+            }
             Text("BenStudio $version", style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
         }
     })

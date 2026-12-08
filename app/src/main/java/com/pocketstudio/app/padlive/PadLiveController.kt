@@ -265,6 +265,8 @@ class PadLiveController(private val vm: RhythmViewModel) {
             vm.setTakeAppend(p.liveTake.isNotEmpty() && p.song.isNotEmpty())
         }
         record()
+        // « Fin » (LP-09): the set is over, so the playback and the pads stop with it.
+        if (take is com.pocketstudio.app.live.TakeUi.Recording && !vm.take.value.running) vm.cutEverything()
     }
 }
 

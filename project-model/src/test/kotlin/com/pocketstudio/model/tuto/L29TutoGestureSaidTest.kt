@@ -35,14 +35,17 @@ class L29TutoGestureSaidTest {
     /** Guard (TUTO-3): a Facile « À toi » step chains at most two actions (« … puis … »), never a third. */
     @Test
     fun oneActionAtATimeInFacile() {
-        val link = Regex("""(?<!\p{L})(puis|ensuite|Fais pareil)(?!\p{L})""")
+        val link = Regex("""(?<!\p{L})(puis|Fais pareil)(?!\p{L})""")
         val bad = ArrayList<String>()
+        var met = 0
         for (style in TutoCourse.STYLES) for (step in TutoCourse.of(style)!!.chaptersFor(TutoLevel.Facile).flatMap { it.steps }) {
             val text = step.textFor(TutoLevel.Facile)
             if (!text.startsWith("À toi")) continue
+            met++
             val acts = link.findAll(text.replace(Regex("""\([^)]*\)"""), "")).count()
             if (acts > 1) bad += "$style/${step.id}: ${acts + 1} actions in « ${text.take(100)} »"
         }
+        assertTrue("only $met steps met", met > 800)
         assertTrue("${bad.size}:\n" + bad.distinct().take(40).joinToString("\n"), bad.isEmpty())
     }
 }

@@ -989,7 +989,7 @@ fun TutoPanel(
     // Lot TUTO-3, TUTOB-29: shed to the least room, the panel still lay over the grid's first row (a taller head, Arabic
     // at 200 %): one stage more (4: the squeezed row drops its bar and tightens), until a row of cells is whole above it.
     val rowBottom = TutoHints.cellsRowBottom
-    if (cellGuard && !readAll && cellShed < 4 && TutoHints.gridInSight && !rowBottom.isNaN() && rowBottom > TutoHints.panelTop + 1f) SideEffect { cellShed++ }
+    if (cellGuard && !readAll && cellShed == 3 && TutoHints.gridInSight && !rowBottom.isNaN() && rowBottom > TutoHints.panelTop + 1f) SideEffect { cellShed++ }
     val tight = cellShed >= 4
     val squeezed = cellGuard && !readAll && cellShed >= 3
     Surface(

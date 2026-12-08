@@ -133,9 +133,9 @@ object TutoKit {
 
     // Lot TUTO-3, TUTOB-27: the trade words still met bare (drill, trap, reggaeton, drum & bass, dubstep, amapiano).
     private val TRIPLET = Regex("""(?<!\p{L})[Tt]riolets?(?!\p{L})""")
-    private val DEMBOW = Regex("""(?<!\p{L})dembow(?!\p{L})""")
-    private val REESE = Regex("""(?<!\p{L})reese(?!\p{L})""")
-    private val WOBBLE = Regex("""(?<!\p{L})wobble(?!\p{L})""")
+    private val DEMBOW = Regex("""(?<!\p{L})[Dd]embow(?!\p{L})""")
+    private val REESE = Regex("""(?<!\p{L})[Rr]eese(?!\p{L})""")
+    private val WOBBLE = Regex("""(?<!\p{L})[Ww]obble(?!\p{L})""")
     private val LOG_DRUM = Regex("""(?<!\p{L})[Ll]og drum(?!\p{L})""")
     const val PLAIN_TRIPLET = "Triolet : trois coups serrés dans la place de deux."
     const val PLAIN_DEMBOW = "Dembow : le rythme de batterie qui boite du reggaeton (boum, ta-boum, ta)."

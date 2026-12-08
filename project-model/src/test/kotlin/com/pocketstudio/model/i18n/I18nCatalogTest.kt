@@ -64,7 +64,17 @@ class I18nCatalogTest {
     }
 
     private val placeholder = Regex("""%(\d+\$)?[-#+ 0,(]*\d*(\.\d+)?[sdfxc%]""")
-    private fun placeholders(s: String) = placeholder.findAll(s).map { it.value }.filter { it != "%%" }.sorted().toList()
+    /**
+     * Each placeholder with the argument it reads (« %s … %d » = « %1$s … %2$d »): a language may move an
+     * argument with %n$ (I18N-03, Hindi « “%2$s” के आस-पास %1$d सेकंड »), it still reads the same ones.
+     */
+    private fun placeholders(s: String): List<String> {
+        var next = 1
+        return placeholder.findAll(s).filter { it.value != "%%" }.map { m ->
+            val explicit = m.groupValues[1]
+            if (explicit.isNotEmpty()) m.value else "%${next++}\$" + m.value.drop(1)
+        }.sorted().toList()
+    }
 
     @Test
     fun everyTextHasItsTranslations() {

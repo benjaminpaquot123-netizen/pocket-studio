@@ -182,7 +182,10 @@ class Tour8CapturesTest {
             compose.waitForIdle()
             val host = nodes("host").single()
             val dp = host.layoutInfo.density.density
-            val formats = nodes("share_format_Wav").single().boundsInRoot.top
+            val chips = nodes("share_format_Wav").single().boundsInRoot
+            // Lot F31-B (SEA-16): with little room the M4A / WAV row scrolls with the lines instead of being pinned.
+            if (chips.height < 0.5f) continue
+            val formats = chips.top
             // The lines themselves, not the scrolling column that holds them.
             val above = host.all().drop(1).filter {
                 it.config.getOrNull(SemanticsProperties.VerticalScrollAxisRange) == null &&

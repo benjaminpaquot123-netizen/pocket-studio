@@ -42,6 +42,7 @@ class F41LastPartAbovePanelTest {
     fun end() {
         TutoTestHooks.kitOffer = true
         h.finish()
+        TutoHints.reset()
     }
 
     private fun idle(ms: Long = 50) = shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(ms))

@@ -140,7 +140,6 @@ class C09ShellTabletTest {
         assertTrue("« Fait : … » shows", shell.reached(5_000) { shell.has("done_bar") })
         shell.idle(300)
         val line = shell.bounds("done_bar")!!
-        println("CR3 line=$line bar=${shell.bounds("top_bar")} " + listOf("top_projects", "top_undo", "top_redo", "top_record", "top_song", "top_more", "top_share").joinToString { "$it=${shell.bounds(it)}" })
         listOf("top_undo", "top_redo").forEach { tag ->
             val b = shell.bounds(tag)
             assertNotNull("no $tag on the tablet's top bar", b)

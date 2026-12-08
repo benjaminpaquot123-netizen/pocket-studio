@@ -115,6 +115,52 @@ class L33Tuto2DemoEndPartTest {
         assertTrue("then the button makes the Break", hasBreak(flow.value))
     }
 
+    private fun breakStep(): Pair<MutableStateFlow<Project>, TutoController> {
+        val flow = MutableStateFlow(upTo("gabber", TutoLevel.Pro, "make_break"))
+        var before: Project? = null
+        val c = TutoController(
+            scope, "p3", flow, edit = { f -> flow.value = flow.value.f() }, store = MemoryStore(),
+            render = { FloatArray(OfflineExport.SAMPLE_RATE) { 0.1f } }, player = Quiet, debounceMs = 10,
+            demoShow = { frame -> if (frame != null) { if (before == null) before = flow.value; flow.value = frame } else { before?.let { flow.value = it }; before = null } },
+            frameMs = 20, holdMs = 400, fadeMs = 50,
+        )
+        idle()
+        c.start("gabber", TutoLevel.Pro)
+        val ch = c.ui.value!!.chapters.indexOfFirst { it.steps.any { s -> s.id == "make_break" } }
+        c.goTo(ch, c.ui.value!!.chapters[ch].steps.indexOfFirst { it.id == "make_break" })
+        idle(100)
+        assertEquals("make_break", c.ui.value!!.current.id)
+        return flow to c
+    }
+
+    /** Review: past the grace, the first touch on the card's button makes the part (the grace expires on its own). */
+    @Test
+    fun partButtonTouchedAfterTheGraceMakesThePart() {
+        val (flow, c) = breakStep()
+        assertTrue(c.showMe())
+        await("the demonstration over") { c.ui.value!!.demo == null }
+        idle(1_500)
+        c.fulfilNeed()
+        idle(50)
+        assertTrue("the Break made past the grace", hasBreak(flow.value))
+    }
+
+    /**
+     * Review: « Montre-moi » again right after the last one ended, the card's button touched during it ends it and makes
+     * the part (F036); the last demonstration's hand-over must not swallow that touch.
+     */
+    @Test
+    fun aNewDemoForgetsTheLastHandOver() {
+        val (flow, c) = breakStep()
+        assertTrue(c.showMe())
+        await("the demonstration over") { c.ui.value!!.demo == null }
+        assertTrue(c.showMe())
+        await("the new demonstration holding") { c.ui.value!!.demo == TutoDemoPhase.HOLDING }
+        c.fulfilNeed()
+        idle(50)
+        assertTrue("the Break made by a touch during the new demonstration", hasBreak(flow.value))
+    }
+
     /**
      * The same defect, said: the card's « Créer la partie » copies the Groove; with a Drop richer than the Groove, its
      * line said « copie de « Drop » » (the part with the most in it), a copy it did not make.

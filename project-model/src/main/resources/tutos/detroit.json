@@ -437,7 +437,7 @@
         },
         {
           "id": "filter",
-          "text": "À toi : automatise la « Coupure » de la piste « Accords » sur le Break : « Automatiser un réglage », « Accords », « Filtre (balayage) », « Par partie », et dessine une courbe qui monte jusqu'à la fin du Break.",
+          "text": "À toi : automatise la « Coupure » de la piste « Accords » sur le Break : « Automatiser un réglage », « Accords », « Filtre (balayage) », « Morceau », et dessine une courbe qui monte jusqu'à la fin du Break.",
           "why": "Les cordes s'ouvrent pendant le Break : le Drop 2 arrive en pleine lumière.",
           "levels": "p",
           "check": "automation:rise",

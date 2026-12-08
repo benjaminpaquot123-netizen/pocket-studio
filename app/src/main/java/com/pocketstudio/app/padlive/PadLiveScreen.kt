@@ -263,6 +263,45 @@ fun PadLiveScreen(
             .testTag("padlive"),
     ) {
         val lying = padLiveLying(maxWidth, maxHeight)
+        // Lot F15, LP-46: after a pack, a visible « Annuler » under the pads (it was only under « Plus »).
+        val packUndo = remember { PackUndo() }
+        LaunchedEffect(ui.busy, ui.pads, ui.canUndo, ui.tempoBpm) { packUndo.follow(ui.busy != null, ui.pads, ui.canUndo, ui.tempoBpm) }
+        val packOffer = packUndo.offered
+        LaunchedEffect(packOffer) {
+            if (packOffer != null) {
+                kotlinx.coroutines.delay(PACK_UNDO_MS)
+                packUndo.drop()
+            }
+        }
+        val onPack: (String) -> Unit = { packUndo.chose(it, ui.pads) }
+        val offerShown = packOffer != null && ui.busy == null
+        // Lot F15, LP-39: right after a take, « Annuler (défaire) » says what it erases and asks first.
+        val takeUndo = remember { TakeUndo() }
+        LaunchedEffect(ui.takeDone, ui.played, ui.pads, ui.message, ui.canUndo, ui.tempoBpm) { takeUndo.follow(ui) }
+        LaunchedEffect(takeUndo.placing) {
+            if (takeUndo.placing) {
+                kotlinx.coroutines.delay(TAKE_PLACING_MS)
+                takeUndo.stopPlacing()
+            }
+        }
+        var asking by remember { mutableStateOf<String?>(null) }
+        // Review: the take's note ended (another change, nothing left to undo): its question goes too.
+        LaunchedEffect(takeUndo.what) { if (takeUndo.what == null) asking = null }
+        val askUndo: () -> Unit = {
+            val what = takeUndo.what
+            if (what == null) actions.undo() else asking = what
+        }
+        asking?.let { what ->
+            TakeUndoDialog(
+                what,
+                yes = {
+                    asking = null
+                    takeUndo.clear()
+                    actions.undo()
+                },
+                keep = { asking = null },
+            )
+        }
         val side = padLiveSidePanel(maxWidth)
         val notes: @Composable () -> Unit = {
             // L22 review: the tempo banner (12 s at most) is the only note while it shows, a loading line apart:
@@ -272,22 +311,24 @@ fun PadLiveScreen(
             ui.busy?.let {
                 Text(it, style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary, modifier = Modifier.testTag("padlive_busy"))
             }
-            if (!bannerOnly && ui.busy == null) ui.message?.let { PadLiveMessage(it, actions.messageShown) }
-            if (!bannerOnly && ui.takeDone) PerfLine(ui, actions)
+            // One note at a time under the pads (NOTES_ROOM): the pack's « Annuler » first, while it lasts.
+            if (!bannerOnly && offerShown) PackUndoLine(packOffer!!.first) { packUndo.drop(); actions.undo() }
+            if (!bannerOnly && !offerShown && ui.busy == null) ui.message?.let { PadLiveMessage(it, actions.messageShown) }
+            if (!bannerOnly && !offerShown && ui.takeDone) PerfLine(ui, actions)
         }
         if (!lying) {
             Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 PadLiveBar(ui, actions, record)
-                PageRow(ui, actions)
+                PageRow(ui, actions, onPack)
                 // Audit lot 6, U21: the notes (« Perf gardée », a message) under the pads, in the room the grid leaves
                 // below them: above, they pushed the pads down and made them smaller under the playing finger.
                 // Tour 11, mo12: the pads now fill the height too, so the notes get a fixed room under them (laid over
                 // it, the grid never measured against it): showing or hiding a note never moves nor shrinks a pad.
                 Box(Modifier.fillMaxWidth().weight(1f)) {
-                    PadsGrid(ui, actions, clock, held, readLevels, levels, settings = { settingsOf = it }, Modifier.fillMaxSize(), room = NOTES_ROOM, notesShown = banner != null || ui.busy != null || ui.message != null || ui.takeDone)
+                    PadsGrid(ui, actions, clock, held, readLevels, levels, settings = { settingsOf = it }, Modifier.fillMaxSize(), room = NOTES_ROOM, notesShown = banner != null || ui.busy != null || ui.message != null || ui.takeDone || offerShown)
                     Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) { notes() }
                 }
-                PadLiveControls(ui, actions, more, toggleMore = { more = !more }, held, party = { party = true })
+                PadLiveControls(ui, actions, more, toggleMore = { more = !more }, held, party = { party = true }, undo = askUndo)
             }
         } else {
             Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -302,8 +343,8 @@ fun PadLiveScreen(
                         Modifier.width(side).fillMaxHeight().verticalScroll(rememberScrollState()).testTag("padlive_side"),
                         verticalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
-                        PageRow(ui, actions)
-                        PadLiveControls(ui, actions, more, toggleMore = { more = !more }, held, party = { party = true })
+                        PageRow(ui, actions, onPack)
+                        PadLiveControls(ui, actions, more, toggleMore = { more = !more }, held, party = { party = true }, undo = askUndo)
                     }
                 }
             }
@@ -384,10 +425,10 @@ private fun PadsGrid(
 
 /** Under (upright) or beside (lying down) the pads: the effects or the challenge, « Plus », the big red button. */
 @Composable
-private fun PadLiveControls(ui: PadLiveUi, actions: PadLiveActions, more: Boolean, toggleMore: () -> Unit, held: HeldFx, party: () -> Unit) {
+private fun PadLiveControls(ui: PadLiveUi, actions: PadLiveActions, more: Boolean, toggleMore: () -> Unit, held: HeldFx, party: () -> Unit, undo: () -> Unit = actions.undo) {
     if (ui.challenge != ChallengeUi.Off) ChallengePanel(ui.challenge, ui.pads, actions.challengeActions, best = ui.challengeStars, screenBpm = ui.tempoBpm)
     else SceneEffects(ui, actions, more, held)
-    AnimatedVisibility(more) { MoreRow(ui, actions, party = party) }
+    AnimatedVisibility(more) { MoreRow(ui, actions, party = party, undo = undo) }
     Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         // Plan of the audits, step 4, n° 7 (G8, 4A): « Tout couper » always in sight, by the thumb (it was behind « Plus »).
         StopAllButton(actions.stopAll)
@@ -860,11 +901,11 @@ private val ROW_BUTTON = 26.dp
  * « Fête » (the pads on the whole screen) and « Partager » (ma perf).
  */
 @Composable
-private fun MoreRow(ui: PadLiveUi, actions: PadLiveActions, party: () -> Unit) {
+private fun MoreRow(ui: PadLiveUi, actions: PadLiveActions, party: () -> Unit, undo: () -> Unit = actions.undo) {
     // Two rows of three (lot B3: six buttons on one row cut « Briques » in two on a 360 dp phone).
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            MoreButton(Icons.AutoMirrored.Filled.Undo, tr("Annuler (défaire)"), "padlive_undo", Modifier.weight(1f), actions.undo, enabled = ui.canUndo)
+            MoreButton(Icons.AutoMirrored.Filled.Undo, tr("Annuler (défaire)"), "padlive_undo", Modifier.weight(1f), undo, enabled = ui.canUndo)
             MoreButton(Icons.Filled.GridView, tr("Briques"), "padlive_live", Modifier.weight(1f), actions.openLive)
             MoreButton(Icons.Filled.Tune, tr("Effets"), "padlive_effects", Modifier.weight(1f), actions.effects)
         }

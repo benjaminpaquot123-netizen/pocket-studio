@@ -475,7 +475,7 @@
         {
           "id": "intro_filter",
           "levels": "p",
-          "text": "À toi : automatise le filtre du piano sur l'Intro : « Automatiser un réglage », « Mélodie », « Filtre (balayage) », « Par partie », et une courbe qui monte du début à la fin de l'Intro : le piano sort du brouillard.",
+          "text": "À toi : automatise le filtre du piano sur l'Intro : « Automatiser un réglage », « Mélodie », « Filtre (balayage) », « Morceau », et une courbe qui monte du début à la fin de l'Intro : le piano sort du brouillard.",
           "check": "automation:rise",
           "spot": "song.automation",
           "target": "lead",

@@ -392,7 +392,7 @@
         {
           "id": "intro_filter",
           "levels": "p",
-          "text": "À toi : automatise le filtre des accords sur l'Intro : « Automatiser un réglage », « Accords », « Filtre (balayage) », « Par partie », et une courbe qui monte du début à la fin de l'Intro : les accords s'ouvrent, comme si on ouvrait la porte.",
+          "text": "À toi : automatise le filtre des accords sur l'Intro : « Automatiser un réglage », « Accords », « Filtre (balayage) », « Morceau », et une courbe qui monte du début à la fin de l'Intro : les accords s'ouvrent, comme si on ouvrait la porte.",
           "check": "automation:rise",
           "spot": "song.automation",
           "target": "pad",

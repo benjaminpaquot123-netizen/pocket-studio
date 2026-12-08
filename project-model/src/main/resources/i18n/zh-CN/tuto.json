@@ -69,7 +69,7 @@
   "Mesure %2$d · %1$d case": "第 %2$d 小节 · %1$d 格",
   "Mesure %2$d · %1$d cases": "第 %2$d 小节 · %1$d 格",
   "mesure %1$d/%2$d": "第 %1$d/%2$d 小节",
-  "Motif posé ! La suite se copie :": "Pattern 放好了！后面的复制过去就行：",
+  "Motif posé ! « Copier » remplit la suite.": "Pattern 放好了！点「复制」，后面的都填好。",
   "Toutes les notes en pointillé sont posées": "所有虚线音符都放好了",
   "Encore %d note en pointillé, plus loin →": "还有 %d 个虚线音符，在后面 →",
   "Encore %d notes en pointillé, plus loin →": "还有 %d 个虚线音符，在后面 →",

@@ -589,7 +589,7 @@ fun tutoRollWhere(track: String?, bar: Int, bars: Int): String =
 fun tutoNotesStray(n: Int): String = trCount(n, "Efface %d coup ici (croix rouge)", "Efface %d coups ici (croix rouges)")
 
 /** Over the piano roll, the notes to write by hand all written: « Copier » beside it does the rest. */
-fun tutoMotifDone(): String = tr("Motif posé ! La suite se copie :")
+fun tutoMotifDone(): String = tr("Motif posé ! « Copier » remplit la suite.")
 
 /**
  * With « Accords » on, one touch writes a whole dotted chord: the line counts chords, said as such (control seats:

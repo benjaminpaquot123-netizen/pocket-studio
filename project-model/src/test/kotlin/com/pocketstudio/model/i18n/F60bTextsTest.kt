@@ -32,7 +32,7 @@ class F60bTextsTest {
     @Test
     fun thePatternPlacedLineNeverEndsOnAColon() {
         for (lang in listOf(Lang.EN, Lang.HI, Lang.JA)) {
-            val said = inLang(lang, "Motif posé ! La suite se copie :").trim()
+            val said = inLang(lang, "Motif posé ! « Copier » remplit la suite.").trim()
             assertFalse("$lang: $said", said.endsWith(":") || said.endsWith("："))
         }
     }

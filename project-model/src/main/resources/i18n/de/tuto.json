@@ -69,7 +69,7 @@
   "Mesure %2$d · %1$d case": "Takt %2$d · %1$d Kästchen",
   "Mesure %2$d · %1$d cases": "Takt %2$d · %1$d Kästchen",
   "mesure %1$d/%2$d": "Takt %1$d/%2$d",
-  "Motif posé ! La suite se copie :": "Pattern gesetzt! Der Rest wird kopiert:",
+  "Motif posé ! « Copier » remplit la suite.": "Pattern gesetzt! „Kopieren“ füllt den Rest.",
   "Toutes les notes en pointillé sont posées": "Alle gestrichelten Noten sind gesetzt",
   "Encore %d note en pointillé, plus loin →": "Noch %d gestrichelte Note, weiter hinten →",
   "Encore %d notes en pointillé, plus loin →": "Noch %d gestrichelte Noten, weiter hinten →",

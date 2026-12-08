@@ -69,7 +69,7 @@
   "Mesure %2$d · %1$d case": "Bar %2$d · %1$d cell",
   "Mesure %2$d · %1$d cases": "Bar %2$d · %1$d cells",
   "mesure %1$d/%2$d": "bar %1$d/%2$d",
-  "Motif posé ! La suite se copie :": "Pattern placed! “Copy” fills in the rest.",
+  "Motif posé ! « Copier » remplit la suite.": "Pattern placed! “Copy” fills in the rest.",
   "Toutes les notes en pointillé sont posées": "All the dotted notes are placed",
   "Encore %d note en pointillé, plus loin →": "%d more dotted note, further on →",
   "Encore %d notes en pointillé, plus loin →": "%d more dotted notes, further on →",

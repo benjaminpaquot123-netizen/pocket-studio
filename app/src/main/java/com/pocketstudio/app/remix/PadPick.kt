@@ -93,6 +93,8 @@ internal object CutVisits {
     private class Seen {
         val places = HashMap<String, Pair<com.pocketstudio.model.AutoCut, Int>>()
         val onPads = HashSet<StemSelection>()
+        /** What the last send added (a pad picker cancelled undoes only these, never an earlier real send). */
+        var added: Set<StemSelection> = emptySet()
     }
 
     private val seen = java.util.WeakHashMap<StemBoardActions, Seen>()
@@ -113,12 +115,12 @@ internal object CutVisits {
     fun onPads(actions: StemBoardActions, sels: List<StemSelection>): Boolean = of(actions)?.onPads?.let { pads -> sels.any { same(it) in pads } } == true
 
     fun sentToPads(actions: StemBoardActions, sels: List<StemSelection>) {
-        of(actions)?.onPads?.addAll(sels.map(::same))
+        of(actions)?.let { seen -> seen.added = sels.map(::same).filterTo(HashSet()) { it !in seen.onPads }; seen.onPads.addAll(seen.added) }
     }
 
     /** The pad asked for and none touched: [sels] went nowhere. */
     fun notSent(actions: StemBoardActions, sels: List<StemSelection>) {
-        of(actions)?.onPads?.removeAll(sels.map(::same).toSet())
+        of(actions)?.let { seen -> seen.onPads.removeAll(sels.map(::same).filterTo(HashSet()) { it in seen.added }); seen.added = emptySet() }
     }
 }
 

@@ -118,7 +118,7 @@ class F51CutTest {
 
     /**
      * SONS-08: « Quand j'envoie sur les pads un bout déjà envoyé, l'appli me prévient ou réutilise son pad au lieu de
-     * créer une copie. » The second « Sur les pads » of the same piece asks first; « Annuler » sends nothing, « L'envoyer
+     * créer une copie. » The second « Sur les pads » of the same piece asks first; « Annuler » sends nothing, « Envoyer
      * encore » sends it.
      */
     @Test
@@ -167,12 +167,15 @@ class F51CutTest {
         compose.waitForIdle()
         compose.onNodeWithTag("cut_piece_2", useUnmergedTree = true).apply { runCatching { performScrollTo() } }.performClick()
         compose.waitForIdle()
-        board.state.value = board.state.value.copy(message = "« Batterie 3 » est sur le pad live 1.")
-        compose.waitForIdle()
         open = false
         compose.waitForIdle()
+        // Left while away (the four-second timer of an open screen cannot have taken it).
+        board.state.value = board.state.value.copy(message = "« Batterie 3 » est sur le pad live 1.")
+        compose.mainClock.autoAdvance = false
         open = true
-        compose.waitForIdle()
+        androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications() // the clock held: tell compose by hand
+        // Half a second: far under the four seconds after which an open screen's message leaves alone.
+        repeat(30) { compose.mainClock.advanceTimeByFrame() }
         assertTrue("the mode is lost: ${text("cut_auto")}", text("cut_auto").contains("Phrases"))
         val chip = compose.onNodeWithTag("cut_stem_0", useUnmergedTree = true).fetchSemanticsNode()
         assertEquals("the stem is lost", true, chip.config.getOrNull(SemanticsProperties.Selected))
@@ -180,6 +183,7 @@ class F51CutTest {
         assertEquals("the piece chosen is lost", ToggleableState.On, tile.config.getOrNull(SemanticsProperties.ToggleableState))
         assertNull("a message from before is shown", board.state.value.message)
         assertTrue(compose.onAllNodesWithTag("cut_message", useUnmergedTree = true).fetchSemanticsNodes().isEmpty())
+        compose.mainClock.autoAdvance = true
     }
 
     /**

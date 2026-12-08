@@ -230,7 +230,8 @@ fun PadLiveScreen(
     var playSaid by remember { mutableStateOf<String?>(null) }
     val onPlay = {
         val act = actions.playOrStop(ui)
-        if (!ui.playing && !ui.soundsNow) playSaid = tr("▶ joue la musique du projet et les pads allumés. Touche un pad pour le lancer.")
+        // Review: ■ takes the note away with the music.
+        playSaid = if (!ui.playing && !ui.soundsNow) tr("▶ joue la musique du projet et les pads allumés. Touche un pad pour le lancer.") else null
         act()
     }
     var settingsOf by rememberSaveable { mutableStateOf<Int?>(null) }

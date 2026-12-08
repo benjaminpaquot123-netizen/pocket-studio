@@ -61,8 +61,12 @@ class F44FinStopsPlayTest {
         vm.togglePlay()
         vm.takeClockForTest = 5
         vm.padLive.record(vm::togglePerformance)
+        assertTrue("● while playing: armed", vm.take.value is TakeUi.Armed)
         assertTrue("● while playing: armed, the playback goes on", vm.transport.value.playing)
-        vm.togglePerformance()  // armed: cancelled, nothing left running
+        // Review: cancelling the armed take from Pad Live's ● is not « Fin »: the playback goes on.
+        vm.padLive.record(vm::togglePerformance)
+        assertFalse("cancelled", vm.take.value.running)
+        assertTrue("a cancel keeps the playback", vm.transport.value.playing)
         vm.togglePlay()
         idle(200)
     }

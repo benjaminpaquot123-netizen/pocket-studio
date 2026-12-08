@@ -166,6 +166,15 @@ class SessionScreenUi(
     val partLengths: List<Int> get() = partSteps ?: song.map { barsOf(it) * stepsPerBar }
     val partStarts: List<Int> get() = partLengths.runningFold(0) { a, b -> a + b }
 
+    /** F40 (SEA-23): the part the song step [step] is in (the song loops), -1 outside the song. */
+    fun partAt(step: Int): Int {
+        val starts = partStarts
+        val total = starts.last()
+        if (step < 0 || total <= 0 || song.isEmpty()) return -1
+        val s = step % total
+        return starts.indexOfLast { it <= s }.coerceIn(0, song.lastIndex)
+    }
+
     val stepsPerBar get() = beatsPerBar * 4
     fun barsOf(part: SongPart) = part.bars ?: ((scenes.getOrNull(part.scene)?.stepsFor(stepsPerBar) ?: stepsPerBar) / stepsPerBar * part.repeats)
 
@@ -372,14 +381,16 @@ private fun TimelineMiniMap(ui: SessionScreenUi) {
         drawRect(track)
         val rowH = size.height / rows.size
         val gap = 1.dp.toPx()
+        // F40 (SEA-23): lit where the song step is, as the part rows say it.
+        val shown = ui.partAt(ui.songStep()).takeIf { ui.playing && ui.shownSongIndex >= 0 && it >= 0 } ?: ui.shownSongIndex
         ui.song.forEachIndexed { i, part ->
             val left = size.width * starts[i] / total
             val w = (size.width * lengths.getOrElse(i) { 0 } / total - gap).coerceAtLeast(1f)
-            if (i == ui.shownSongIndex) drawRect(playing.copy(alpha = 0.18f), androidx.compose.ui.geometry.Offset(left, 0f), androidx.compose.ui.geometry.Size(w, size.height))
+            if (i == shown) drawRect(playing.copy(alpha = 0.18f), androidx.compose.ui.geometry.Offset(left, 0f), androidx.compose.ui.geometry.Size(w, size.height))
             rows.forEachIndexed { r, row ->
                 if (!part.shows(row.key)) return@forEachIndexed
                 drawRect(
-                    row.color.copy(alpha = if (i == ui.shownSongIndex) 0.95f else 0.7f),
+                    row.color.copy(alpha = if (i == shown) 0.95f else 0.7f),
                     androidx.compose.ui.geometry.Offset(left, r * rowH + gap / 2), androidx.compose.ui.geometry.Size(w, (rowH - gap).coerceAtLeast(1f)),
                 )
             }
@@ -809,11 +820,35 @@ private fun ChoiceRow(label: String, first: String, second: String, secondOn: Bo
     }
 }
 
+/** The part lit up as playing and the one said next. */
+private class SongNow(val shown: Int, val upcoming: Int)
+
+/**
+ * F40 (SEA-23): the part said playing follows the song step, read when drawn (the tester saw « joue » stay on the
+ * 2nd part while the top bar's position was in the 4th). Outside the song, or while a part taken out of it
+ * finishes (shown -1), what the screen was given stays.
+ */
+@Composable
+private fun songNow(ui: SessionScreenUi): SongNow {
+    val now by remember(ui) {
+        derivedStateOf {
+            val live = if (ui.playing && ui.shownSongIndex >= 0) ui.partAt(ui.songStep()) else -1
+            when {
+                live < 0 || live == ui.shownSongIndex -> SongNow(ui.shownSongIndex, ui.upcoming)
+                live < ui.song.lastIndex -> SongNow(live, live + 1)
+                else -> SongNow(live, if (ui.songLoops) 0 else -1)
+            }
+        }
+    }
+    return now
+}
+
 /** One line of the song: a touch plays from it; repeats; a long press or ⋮ opens its sheet (intentions, move, copy, remove). */
 @Composable
 private fun PartRow(i: Int, part: SongPart, ui: SessionScreenUi, actions: SessionActions, openSheet: () -> Unit, modifier: Modifier = Modifier) {
-    val active = i == ui.shownSongIndex
-    val next = i == ui.upcoming
+    val now = songNow(ui)
+    val active = i == now.shown
+    val next = i == now.upcoming
     val shape = RoundedCornerShape(10.dp)
     val fill = Neon.Magenta.copy(alpha = 0.22f)
     val start = ui.partStarts.getOrElse(i) { 0 }
@@ -942,8 +977,9 @@ private fun SectionRow(section: IntRange, scene: Int, ui: SessionScreenUi, actio
     var sheetOpen by rememberSaveable { mutableStateOf(false) }
     var renamePart by rememberSaveable { mutableStateOf(false) }
     val first = ui.song[section.first]
-    val active = ui.shownSongIndex in section
-    val next = ui.upcoming in section
+    val now = songNow(ui)
+    val active = now.shown in section
+    val next = now.upcoming in section
     val shape = RoundedCornerShape(10.dp)
     val bars = section.sumOf { ui.barsOf(ui.song[it]) }
     Row(

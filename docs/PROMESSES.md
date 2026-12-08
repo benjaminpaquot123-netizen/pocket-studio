@@ -83,3 +83,4 @@
 - [x] 2026-12-08 Audit Fable (effort élevé) pour finir les réparations et BenStudio Test beaucoup plus vite : FABLE-VITESSE ouvert (session_014RxrDMVKWEiASxiNv7rJNJ), puis appliquer ses mesures.
 - [x] 2026-12-08 Re-audit du rapport ACCELERER.md : annulé par Benjamin (« pas de deuxième audit sauf si tu as un doute quand tu le liras ») ; le chef lit le rapport et n'ouvre un re-audit (Fable, effort élevé) qu'en cas de doute.
 - [ ] 2026-12-08 BenStudio Test v24 avec le reste (lots A, B et le menu unique du lot C), après la v23 envoyée tout de suite ; compilée seulement au « go » de Benjamin, avec les corrections de ses rapports reçus d'ici là (dont le rapport v23 : 4 échecs)
+- [ ] 2026-12-08 compiler et envoyer la BenStudio Test v24 dès que 100 % des défauts des lots en cours sont corrigés (CI du paquet verte)

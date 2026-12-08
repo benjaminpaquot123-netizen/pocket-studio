@@ -78,7 +78,7 @@ class F35MixTest {
         choice.value = com.pocketstudio.model.TargetChoice.OFF
         compose.mainClock.advanceTimeBy(600)
         compose.waitForIdle()
-        assertTrue(textOf("loudness_chip"), "Club" !in textOf("loudness_chip") && "Streaming" !in textOf("loudness_chip"))
+        assertEquals(loudnessChipText(FloatArray(7) { NativeEngine.LOUDNESS_NONE }), textOf("loudness_chip"))
     }
 
     /** SEA-53: back on the Mix (its state kept as the tabs keep it), the page opens at its top, on the volume strips. */
@@ -140,6 +140,6 @@ class F35MixTest {
             }
         }
         assertTrue("the reduction shown moves: $readings", readings.distinct().size == 4)
-        assertTrue(readings.toString(), "6" in readings[1] && "11" in readings[2] && "3" in readings[3])
+        assertTrue(readings.toString(), readings[0].startsWith("Réduction 0") && "6" in readings[1] && "11" in readings[2] && "3" in readings[3])
     }
 }

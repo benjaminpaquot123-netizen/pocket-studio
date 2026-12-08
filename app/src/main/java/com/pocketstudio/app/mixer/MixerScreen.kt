@@ -243,7 +243,8 @@ fun MixerScreen(
     // Lot F35, SEA-53: the page's scroll is kept while another tab shows; back on the Mix (sent nowhere in particular),
     // it opens at its top, on the volume strips, not where the user left it (the master's « Détails », the export).
     val consoleTop = androidx.compose.runtime.remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
-    androidx.compose.runtime.LaunchedEffect(Unit) { if (focus == null) consoleTop.bringIntoView() }
+    // Not while the tutorial runs: its own reveal brings in the control a step names, and two requests at once cancel it.
+    androidx.compose.runtime.LaunchedEffect(Unit) { if (focus == null && !com.pocketstudio.app.tuto.TutoHints.active) consoleTop.bringIntoView() }
     val lanesOn = androidx.compose.runtime.remember(automation.lanes) {
         // Relecture T13 (as P-g11's card): a lane left empty moves nothing; one setting counts once.
         automation.lanes.filter { it.hasPoints }.distinctBy { it.target }.groupingBy { it.target.ch.takeIf { _ -> it.target.kind != com.pocketstudio.model.AutoTarget.BUS_PARAM && it.target.kind != com.pocketstudio.model.AutoTarget.LIVE } ?: -1 }.eachCount()

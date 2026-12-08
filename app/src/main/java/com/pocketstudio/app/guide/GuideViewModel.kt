@@ -95,6 +95,11 @@ data class GuideStageUi(val stage: Int, val title: String, val items: List<Guide
 data class GuideUi(
     /** True until the first analysis is in. */
     val loading: Boolean = true,
+    /**
+     * F56, DIALOG-10: the language these texts are written in. Until the Guide writes them again
+     * after a change of language, the bar shows no step rather than the old language's.
+     */
+    val lang: com.pocketstudio.model.i18n.Lang = com.pocketstudio.model.i18n.I18n.lang,
     val header: String = "",
     /** « Tu en étais à… », « Fait : … », « Reste : … ». */
     val summary: List<String> = emptyList(),
@@ -207,6 +212,8 @@ class GuideViewModel(
                     return@collectLatest  // the edit brings the project round again
                 }
                 val now = clock()
+                // F56, DIALOG-10: the language the texts below are written in (read before the analysis runs).
+                val lang = com.pocketstudio.model.i18n.I18n.lang
                 // F56, CMA-63: a solo is someone listening on purpose: its card waits for the end of the plan.
                 val read = soloWaits(p, now)
                 val r = withContext(worker) { GuideAnalyzer.analyze(read, s, now) }
@@ -221,7 +228,7 @@ class GuideViewModel(
                 analyses++
                 report = r
                 fullReport = full
-                _ui.value = uiOf(r, p, full, now, levels).copy(measuring = busy, measured = fresh)
+                _ui.value = uiOf(r, p, full, now, levels).copy(lang = lang, measuring = busy, measured = fresh)
             }
         }
     }

@@ -128,7 +128,8 @@ fun guideMark(status: GuideStatus): String = when (status) {
 fun guideStepLine(ui: GuideUi): String {
     val next = ui.next
     return when {
-        ui.loading -> ""
+        // F56, DIALOG-10: written in another language (the new one is on its way): no step meanwhile.
+        ui.loading || ui.lang != com.pocketstudio.model.i18n.I18n.lang -> ""
         next == null -> tr("Tout est fait")
         next.alert || ui.step == 0 -> tr("À corriger : %s", next.title)
         else -> next.title

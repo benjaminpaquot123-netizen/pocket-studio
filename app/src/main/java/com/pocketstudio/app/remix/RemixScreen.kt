@@ -291,16 +291,27 @@ fun RemixScreen(
     // thumb row, at the bottom of the screen, under the thumb; its card keeps the line that says what it does.
     val thumbCut = openCut.takeIf { ui.board != null && !ui.home && ui.remix.setId != null }
     val thumbSong = remixThumbSong(ui).takeIf { thumbCut == null }
-    Column(Modifier.fillMaxSize()) {
-        androidx.compose.foundation.layout.Box(Modifier.weight(1f)) {
-            RemixPanes(ui, actions, openBoard, openCut, cutSong, cutFor, pick, download, thumbSong = thumbSong?.id)
-        }
+    val thumbRow: @Composable () -> Unit = {
         RemixThumbRow(
             ui, pick, download, cut = thumbCut,
             song = thumbSong?.let { set -> ThumbSong(set.id, waiting = cutFor == set.id && ui.remix.setId == set.id) { cutSong(set) } },
         )
     }
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
+        // REMIX-R, CMA-17 (pt-BR phone at 200 %): under the app's bars the page is short; a fixed thumb row then left
+        // the songs a window of a few lines. On a short page its buttons scroll with the page, at its end.
+        val short = maxHeight < SHORT_PAGE * androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceAtLeast(1f)
+        Column(Modifier.fillMaxSize()) {
+            androidx.compose.foundation.layout.Box(Modifier.weight(1f)) {
+                RemixPanes(ui, actions, openBoard, openCut, cutSong, cutFor, pick, download, thumbSong = thumbSong?.id, tail = thumbRow.takeIf { short })
+            }
+            if (!short) thumbRow()
+        }
+    }
 }
+
+/** Under this page height (times the font's size), the thumb row scrolls with the page instead of staying under it. */
+private val SHORT_PAGE = 300.dp
 
 /** A song's « Découper ce que je veux » held by the thumb row (F53-C, SONS-60). */
 private class ThumbSong(val id: String, val waiting: Boolean, val cut: () -> Unit)
@@ -375,6 +386,8 @@ private fun RemixPanes(
     pick: () -> Unit, download: () -> Unit,
     /** F53-C, SONS-60: the song whose « Découper ce que je veux » is in the thumb row (its card keeps the line only). */
     thumbSong: String? = null,
+    /** REMIX-R, CMA-17: on a short page, the thumb row, at the end of the page's scroll. */
+    tail: (@Composable () -> Unit)? = null,
 ) {
     // On a tablet: the remix in the song and a new separation on the left, the separated songs on the right.
     // Nothing separated yet: one column at a reading width.
@@ -392,7 +405,10 @@ private fun RemixPanes(
             )
         }
     }
-    val start: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit = { RemixStart(ui, actions, openBoard, openCut, pick, download) }
+    val start: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit = {
+        RemixStart(ui, actions, openBoard, openCut, pick, download)
+    }
+    val startThenTail: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit = { start(); tail?.invoke() }
     val phoneScroll = rememberScrollState()
     androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
         val lying = com.pocketstudio.ui.twoPanes(maxWidth, maxHeight)
@@ -407,9 +423,9 @@ private fun RemixPanes(
             }
         }
         when {
-            ui.sets.isEmpty() && lying -> com.pocketstudio.ui.ReadingWidth { centred(Modifier.fillMaxSize().padding(horizontal = 6.dp), start) }
+            ui.sets.isEmpty() && lying -> com.pocketstudio.ui.ReadingWidth { centred(Modifier.fillMaxSize().padding(horizontal = 6.dp), startThenTail) }
             lying -> Row(Modifier.fillMaxSize().padding(horizontal = 6.dp)) {
-                centred(Modifier.weight(1f).fillMaxHeight(), start)
+                centred(Modifier.weight(1f).fillMaxHeight(), startThenTail)
                 centred(Modifier.weight(1f).fillMaxHeight(), cards)
             }
             // REV-89 (L23): one column and one scroll, with or without songs: the first song no longer swaps the
@@ -421,6 +437,7 @@ private fun RemixPanes(
                 ) {
                     start()
                     cards()
+                    tail?.invoke()
                 }
             }
         }

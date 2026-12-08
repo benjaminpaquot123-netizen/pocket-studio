@@ -13,6 +13,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.dp
+import com.github.takahirom.roborazzi.captureRoboImage
 import com.pocketstudio.model.i18n.I18n
 import com.pocketstudio.model.i18n.Lang
 import com.pocketstudio.ui.PocketStudioTheme
@@ -32,6 +33,7 @@ import org.robolectric.annotation.Config
  * thumb row's buttons now scroll with the page, at its end, and the page's scroll takes the whole page.
  */
 @RunWith(RobolectricTestRunner::class)
+@org.robolectric.annotation.GraphicsMode(org.robolectric.annotation.GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h640dp", fontScale = 2f)
 class RemixFullPageTest {
     @get:Rule
@@ -63,5 +65,10 @@ class RemixFullPageTest {
         compose.onNodeWithTag("cut_song_${song.id}").performScrollTo().performClick()
         assertEquals(1, cuts)
         compose.onNodeWithTag("remix_pick_thumb").performScrollTo()
+        // Looked at by hand (not compared): the page scrolled to its end, the thumb row's buttons whole.
+        compose.onNodeWithTag("page").captureRoboImage(
+            "build/remix-r/cma17_short_page_end.png",
+            roborazziOptions = com.github.takahirom.roborazzi.RoborazziOptions(taskType = com.github.takahirom.roborazzi.RoborazziTaskType.Record),
+        )
     }
 }

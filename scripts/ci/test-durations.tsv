@@ -839,6 +839,7 @@ com.pocketstudio.app.ui.T9F131BackUnfoldsTutoTest	2.9
 com.pocketstudio.app.ui.T9L11SwitchStaysWholeTest	4.4
 com.pocketstudio.app.ui.TabletSideBySideTest	0.1
 com.pocketstudio.app.ui.TempoSheetNarrowWholeTest	0.7
+com.pocketstudio.app.ui.TempoSheetSwipeScrollsTest	9.4
 com.pocketstudio.app.ui.TempoTypingStaysTest	0.0
 com.pocketstudio.app.ui.ThumbOffReadableTest	0.1
 com.pocketstudio.app.ui.ThumbUndoStaysTest	0.0

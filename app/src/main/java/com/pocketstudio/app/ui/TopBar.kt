@@ -359,7 +359,10 @@ private fun TopBarRow(ui: TopBarUi, actions: TopBarActions, onRename: () -> Unit
     val shareHere = !ui.undoAtThumb
     val rowWidth = (if (ui.undo) maxWidth else maxWidth + BUTTON) - (partRoom - BUTTON)
     // A narrow bar (the keys on a small phone at 130 %): « ▶ le morceau » goes up to the name's line, at its end.
-    val songOnTop = ui.songButton && rowWidth - songRoom - PLAY_GAP - (if (ui.redoFirst) BUTTON else 0.dp) < ALWAYS_SHOWN + PROJECT_ICON
+    // SEA-47: ↷'s 48 dp are kept for it as soon as ↶ is up here, so the first ↶ (which brings ↷) never sends
+    // « ▶ le morceau » up to the name's line, which would move ↶ from under the thumb.
+    val redoRoom = ui.redoFirst || (ui.undo && !ui.undoAtThumb)
+    val songOnTop = ui.songButton && rowWidth - songRoom - PLAY_GAP - (if (redoRoom) BUTTON else 0.dp) < ALWAYS_SHOWN + PROJECT_ICON
     val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
     fun fit(w: Dp, redoFirst: Boolean = ui.redoFirst) = topBarLayout(if (songOnTop || !ui.songButton) w else w - songRoom - PLAY_GAP, ui.scene != null, modeChip = ui.mode?.let(::modeChipRoom), redoFirst = redoFirst, fontScale = fontScale)
     // Report 0.22.1: ↶ at the thumb and no room for ↷ here: ↶ is not shown up here either, its 48 dp go to the rest

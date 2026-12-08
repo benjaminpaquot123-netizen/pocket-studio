@@ -287,3 +287,6 @@
 - 2026-12-07 10:33 UTC · Ouvert F08 (session_014RxrDLr5eh6Q71i4V1euNU, eq/l33-f08, base ccr) : barre du haut, 4 défauts (LP-68, DIALOG-18, SEA-26, LP-61 ; restent DIALOG-69, LP-77 pour un lot BARRE suivant).
 - 2026-12-07 · F08 fini (1fa5a0b47, 5,75 $) : DIALOG-18 et LP-68 (liste) tentés ; LP-68 (confirmation) et LP-61 (Plus) déjà bons ; LP-61 Mes projets → F07 ; SEA-26 bloqué (RhythmViewModel.kt:3504, 3307, 3419 → lot « coeur »). Attend un paquet.
 - 2026-12-07 10:50 UTC · Ouvert F07 (session_014RxrDJfzcHeScoJLkJ5qN2, eq/l33-f07, base ccr) : accueil, 4 défauts (DIALOG-47, LP-61 projets, SEA-28, SEA-75 ; restent SEA-18, SEA-76, SEA-77).
+- 2026-12-07 · F12 fini (96d3cde8e, coût à relever) : CMA-102, LP-16, LP-22, CMA-103 tentés. Attend un paquet.
+- 2026-12-07 10:53 UTC · Ouvert F11 (session_014RxrDNnLDkMhXQNf9cPdXK, eq/l33-f11, base ccr) : assistant, 4 défauts (DIALOG-123, DIALOG-125, DIALOG-114, DIALOG-120 ; restent DIALOG-113, DIALOG-118).
+- Paquets suivants (après l33c vert) : l33d = eq/l33-f09 + eq/l33-f10 + eq/l33-f12 ; l33e = eq/l33-f08 + eq/l33-p01c (contient P01, F17) ; puis F06 (sur p01c), F07, F11.

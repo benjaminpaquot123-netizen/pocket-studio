@@ -2,7 +2,6 @@ package com.pocketstudio.model.i18n
 
 import org.junit.After
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Test
 
 /**
@@ -24,7 +23,7 @@ class F61BTextsTest {
             tr("Tonalité : %s. Les pistes qui suivent changent avec les accords, dans toutes les parties.", "A mineur"),
         )
         val preview = tr("Tu écoutes les nouveaux accords. « Appliquer » les garde (une étape à annuler), « Annuler » remet ceux d'avant.")
-        assertFalse(preview, preview.contains("ongedaan te maken"))
+        assertEquals("Je hoort de nieuwe akkoorden. “Toepassen” bewaart ze (je kunt het in één stap ongedaan maken), “Annuleren” zet de oude terug.", preview)
         assertEquals(
             "Tik op een progressie: je hoort hem meteen, over het hele nummer, voordat je hem toepast.",
             tr("Touche une progression : tu l'entends tout de suite, sur tout le morceau, avant de l'appliquer."),

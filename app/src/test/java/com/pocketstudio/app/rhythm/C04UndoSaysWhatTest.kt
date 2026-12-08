@@ -39,7 +39,7 @@ class C04UndoSaysWhatTest {
     fun eachKindOfStepHasItsWords() {
         val p = Project()
         assertEquals(tr("le tempo"), undoneWhat(p.copy(tempoBpm = 90.0), p))
-        assertEquals(tr("le nom du projet"), undoneWhat(p.copy(name = "X"), p))
+        assertEquals(tr("le nom du morceau"), undoneWhat(p.copy(name = "X"), p))
         assertEquals(tr("le mixage"), undoneWhat(p.copy(mixer = p.mixer.copy(masterDb = -3f)), p))
         assertEquals(tr("la dernière action"), undoneWhat(p, p))
     }

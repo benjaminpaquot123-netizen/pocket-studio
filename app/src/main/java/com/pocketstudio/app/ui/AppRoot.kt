@@ -3774,7 +3774,6 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
                                             }
                                         },
                                         setMonitor = { on -> com.pocketstudio.app.settings.SettingsStore.update(context) { it.copy(monitorVoice = on) } },
-                                        hearTake = rhythmVm::hearTake,
                                         listenAlone = rhythmVm::listenToTakesAlone,
                                         holdAlone = rhythmVm::holdAlone,
                                     ),

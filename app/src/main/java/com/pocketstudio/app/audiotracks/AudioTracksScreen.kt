@@ -161,11 +161,6 @@ class AudioTracksActions(
     val punch: (Int, Int, Int) -> Unit = { _, _, _ -> },
     /** « M'entendre dans le casque » on or off. */
     val setMonitor: (Boolean) -> Unit = {},
-    /**
-     * Audit ultra round 3 (n° 25, seat C a: « Take 1 » touched, nothing heard): a take touched (track, its index in
-     * [AudioTrack.otherTakes], null for the one playing) plays on its track, and the track is heard alone to compare.
-     */
-    val hearTake: (Int, Int?) -> Unit = { _, _ -> },
     /** « ▶ Écouter seule » of a track's takes: the track alone in a loop, or everything again. */
     val listenAlone: (Int) -> Unit = {},
     /** Keeps the track heard alone going while this screen shows (see [com.pocketstudio.app.rhythm.HoldAlone]). */
@@ -474,7 +469,10 @@ private fun TakePicker(t: AudioTrack, busy: Boolean, alone: Boolean, actions: Au
             // A take and its ✕ together: a line break never parts them.
             Row(verticalAlignment = Alignment.CenterVertically) {
                 FilterChip(
-                    selected = playing, enabled = playing || !busy, onClick = { if (!busy) actions.hearTake(t.id, other.takeIf { !playing && it >= 0 }) },
+                    selected = playing, enabled = playing || !busy, onClick = {
+                        // Lot C02, CMA-85: a take touched is chosen, it does not start playing (« Écouter seule » does).
+                        if (!busy && !playing && other >= 0) actions.chooseTake(t.id, other)
+                    },
                     label = { Text(label) }, colors = chip, modifier = Modifier.testTag("audio_take_${t.id}_$number"),
                 )
                 if (!playing && other >= 0) {

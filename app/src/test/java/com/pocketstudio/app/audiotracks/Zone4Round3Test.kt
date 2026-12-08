@@ -109,7 +109,7 @@ class Zone4Round3Test {
     fun aTakeTouchedIsChosenNotPlayed() {
         val heard = mutableListOf<String>()
         val t = AudioTrack(0, "Voix", clip = clip("b.wav", 2, 8.46), previous = clip("a.wav", 1, 7.04))
-        screen(AudioTracksUi(listOf(t)), AudioTracksActions(chooseTake = { id, other -> heard += "choose $id $other" }, hearTake = { id, other -> heard += "hear $id $other" }, listenAlone = { heard += "alone $it" }))
+        screen(AudioTracksUi(listOf(t)), AudioTracksActions(chooseTake = { id, other -> heard += "choose $id $other" }, listenAlone = { heard += "alone $it" }))
         compose.onNodeWithTag("audio_take_0_1").performClick()
         compose.onNodeWithTag("audio_take_0_2").performClick()
         assertEquals("the take is chosen, never played alone", listOf("choose 0 0"), heard)

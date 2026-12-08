@@ -16,6 +16,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.AddCircle
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.FolderOpen
@@ -46,6 +48,7 @@ import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.NeonCard
 import com.pocketstudio.ui.ScaledAlertDialog
+import kotlin.math.roundToInt
 
 /*
  * The Remix from « Que veux-tu faire ? » (owner, 2026-10-29): a song is separated first, outside
@@ -278,9 +281,43 @@ fun RemixHomePage(
  */
 object SeparationProgressLink {
     /** What the link says and its bar's fraction for [state]; null: nothing to show. */
-    fun line(state: SeparationState): Pair<String, Float>? = null
+    fun line(state: SeparationState): Pair<String, Float>? {
+        fun pct(f: Float) = (f.coerceIn(0f, 1f) * 100).roundToInt()
+        if (state is SeparationState.DownloadingModel) return tr("Téléchargement du modèle… %d %%", pct(state.progress)) to state.progress.coerceIn(0f, 1f)
+        val f = SeparationBar.fraction(state) ?: return null
+        val name = when (state) {
+            is SeparationState.Decoding -> state.name
+            is SeparationState.Separating -> state.name
+            is SeparationState.Analysing -> state.name
+            else -> return null
+        }
+        return tr("Séparation de « %1\$s » : %2\$d %%", name, pct(f)) to f
+    }
 
     @Composable
     fun Show(modifier: Modifier = Modifier) {
+        val state by SeparationJob.state.collectAsStateWithLifecycle()
+        val (text, fraction) = line(state) ?: return
+        val shape = RoundedCornerShape(14.dp)
+        Column(
+            modifier.fillMaxWidth().heightIn(min = 56.dp).clip(shape).background(Neon.Surface)
+                .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = SeparationJob::requestOpen)
+                .padding(horizontal = 16.dp, vertical = 8.dp)
+                .testTag("separation_running"),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Filled.GraphicEq, contentDescription = null, tint = Neon.Cyan, modifier = Modifier.size(20.dp))
+                Text(
+                    text, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold, color = Neon.TextPrimary,
+                    maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f).padding(horizontal = 8.dp),
+                )
+                Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = tr("Ouvrir le Remix"), tint = Neon.Cyan)
+            }
+            androidx.compose.material3.LinearProgressIndicator(
+                progress = { fraction }, modifier = Modifier.fillMaxWidth(), color = Neon.Cyan, trackColor = Neon.SurfaceHigh,
+            )
+        }
     }
 }

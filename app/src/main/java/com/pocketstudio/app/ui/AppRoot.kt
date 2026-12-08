@@ -3688,6 +3688,10 @@ WithPartHeader(rhythmVm, simple, shown = !rollFirst) { partModifier ->
                                 lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) { rhythmVm.pollLive() }
                             }
                             val sessionView = structureView
+                            // SEA-18: the separation running, its progress and its way back in one touch, on « Mon morceau ».
+                            Column(Modifier.fillMaxSize()) {
+                            com.pocketstudio.app.remix.SeparationProgressLink.Show(Modifier.padding(start = 12.dp, end = 12.dp, top = 8.dp))
+                            Box(Modifier.fillMaxWidth().weight(1f)) {
                             if (simple) {
                                 sessionView(true, null)
                             } else {
@@ -3721,6 +3725,8 @@ WithPartHeader(rhythmVm, simple, shown = !rollFirst) { partModifier ->
                                         trackSound = trackSound, whatPlays = { scene -> overviewCh = -1; overviewScene = scene },
                                     )
                                 }
+                            }
+                            }
                             }
                         }
                         AppTab.Audio -> Column {

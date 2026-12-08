@@ -44,6 +44,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -429,6 +430,10 @@ private fun OtherChoices(actions: LaunchActions, hint: com.pocketstudio.ui.Scrol
     }
     // Benjamin (2026-10-24, then 2026-10-29): the Remix « mis en avant », one touch from here, a
     // showcase card of its own for those who come for it.
+    // SEA-18: a separation running shows how far it is, right over the Remix's card; a touch opens its page.
+    com.pocketstudio.app.remix.SeparationJob.state.collectAsState().value.let { job ->
+        if (com.pocketstudio.app.remix.SeparationProgressLink.line(job) != null) Counted { com.pocketstudio.app.remix.SeparationProgressLink.Show() }
+    }
     Counted { RemixCard(actions.remix) }
     // Benjamin (n° 25, 2026-11-01): « Pad Live » right under the Remix, like an app of its own.
     Counted { PadLiveCard(actions.padLive) }

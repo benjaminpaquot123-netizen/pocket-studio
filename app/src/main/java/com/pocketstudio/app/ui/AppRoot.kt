@@ -5480,7 +5480,6 @@ private fun LivePadSoundPick(
         libraryVm.refreshMine()
     }
     var kind by rememberSaveable { mutableStateOf("stab") }
-    var busy by remember { mutableStateOf(false) }
     val styleId = com.pocketstudio.app.library.styleOfProject(project.name)
     val shelves = remember(kind, packsUi.installed, styleId) {
         com.pocketstudio.app.library.shelvesOf(com.pocketstudio.app.library.libraryChoices(kind, packsUi.installed, styleId), packsUi.installed, styleId, party = true)
@@ -5532,8 +5531,8 @@ private fun LivePadSoundPick(
                     com.pocketstudio.app.library.ShelfBrowserActions(
                         preview = { libraryVm.preview(it.ref) },
                         choose = { option ->
-                            if (!busy) {
-                                busy = true
+                            // A second touch while one loads: placeOnLivePad's own guard says no.
+                            run {
                                 libraryVm.markUsed(option.ref)
                                 libraryVm.use(option.ref) { pcm ->
                                     val own = (option.ref as? com.pocketstudio.app.library.SoundRef.Mine)?.let { r -> mySounds.firstOrNull { it.id == r.id } }
@@ -5542,7 +5541,6 @@ private fun LivePadSoundPick(
                                         option.ref is com.pocketstudio.app.library.SoundRef.Kit || option.ref is com.pocketstudio.app.library.SoundRef.Party,
                                         own?.kind ?: (option.ref as? com.pocketstudio.app.library.SoundRef.Pack)?.sound?.kind,
                                     )
-                                    busy = false
                                     if (rhythmVm.placeOnLivePad(pad, pcm, name, own?.bpm ?: 0.0, hit)) close()
                                 }
                             }
@@ -5550,6 +5548,8 @@ private fun LivePadSoundPick(
                         toggleFavorite = { libraryVm.toggleFavorite(it.ref) },
                     ),
                 )
+                // A sound that could not be read says so here (« Ce son n'a pas pu être lu. »).
+                packsUi.message?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Neon.Amber, modifier = Modifier.testTag("padlive_pick_message")) }
                 Text(tr("Touche un son pour l'écouter, « Poser » pour le mettre sur %s.", com.pocketstudio.app.padlive.libraryTarget(pad)),
                     style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
                 androidx.compose.material3.OutlinedButton(onClick = more, modifier = Modifier.fillMaxWidth().testTag("padlive_pick_more")) { Text(tr("Bibliothèque de sons")) }

@@ -4257,8 +4257,9 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
     // Lot C01 (SONS-48): the four bars' line floats over the page's top, under the top bar: in the top bar it made the
     // page shorter at the take's start, and the keys moved under the finger.
     val loopGrown by rhythmVm.takeLoopGrown.collectAsStateWithLifecycle()
-    val loopSong by rhythmVm.takeLoopSong.collectAsStateWithLifecycle()
-    if (loopGrown && !showLive && !showTimeline && !showLivePads) {
+    // Lot C10 (SONS-51): the line speaks of the take under way; once it is finished, the line goes.
+    val loopTaking by rhythmVm.recording.collectAsStateWithLifecycle()
+    if (loopGrown && loopTaking && !showLive && !showTimeline && !showLivePads) {
         // Said where the eyes are during the count-in, without a window in front of the keys.
         // At least the tracks row it lies over, so no edge of it shows under the line.
         Row(
@@ -4267,11 +4268,9 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
         ) {
             // Lot 2: plain words (« boucle », « ↶ » meant nothing to a beginner); the Mode simple says only what it does.
             Text(
-                when {
-                    simple -> tr("Tu as 4 mesures pour jouer ta mélodie, puis elle recommence.")
-                    loopSong -> tr("Ta prise peut durer 4 mesures : cette partie s'allonge à 4 mesures dans le morceau aussi. ↶ Annuler la remet à 1 mesure.")
-                    else -> tr("Ta prise peut durer 4 mesures, elle ne sera pas coupée après la première. ↶ Annuler la remet à 1 mesure.")
-                },
+                // Lot C10 (SONS-51): the same plain words in Simple and Pro (the Pro ones spoke of « ↶ » and of the song's
+                // parts; a longer part shows in the song itself, and ↶ Annuler still gives the one bar back).
+                tr("Tu as 4 mesures pour jouer ta mélodie, puis elle recommence."),
                 style = MaterialTheme.typography.bodySmall, maxLines = if (landscape) 2 else 4, overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
             )

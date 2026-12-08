@@ -420,6 +420,7 @@ fun SynthScreen(
                     ChordPadsChip(chordPads) { chordPads = it }
                     OctaveControl(octave, actions)
                 }
+                if (tall && !chordPads && keyLayout == KeyLayout.Scale) notes?.actions?.setHarmony?.let { KeyChooser(harmony, english, it) }
                 Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(if (tall) 10.dp else 8.dp)) {
                     if (!simple) play?.let { PlayPanel(it, playActions, compact = true) }
                     SoundArea(Modifier) { SoundSections(patch, actions, instrument, browser, advanced, effects, simpleSound = tracks?.takeIf { simple }) { advanced = it } }
@@ -481,7 +482,8 @@ fun SynthScreen(
                     KeyboardCard(octave, octaves = uprightOctaves, height = keysHigh, actions = actions, harmony = harmony, chordKeys = chordKeys,
                         onChordKeys = { chordKeys = it }, keyOn = keyOn, keyOff = keyOff, play = play, playActions = playActions,
                         chordPads = chordPads, onChordPads = { chordPads = it },
-                        keyLayout = keyLayout, onKeyLayout = setKeyLayout, english = english, simple = true, keysAbove = true)
+                        keyLayout = keyLayout, onKeyLayout = setKeyLayout, english = english, simple = true, keysAbove = true,
+                        onHarmony = notes?.actions?.setHarmony)
                     if (notes != null) ModeSwitch(showNotes, tracks, onChange = pickMode)
                 } else {
                 if (notes != null) ModeSwitch(showNotes, tracks, onChange = pickMode)
@@ -489,7 +491,8 @@ fun SynthScreen(
                 KeyboardCard(octave, octaves = uprightOctaves, height = if (tabletUpright) 190.dp else 150.dp, actions = actions, harmony = harmony, chordKeys = chordKeys,
                     onChordKeys = { chordKeys = it }, keyOn = keyOn, keyOff = keyOff, play = play, playActions = playActions,
                     chordPads = chordPads, onChordPads = { chordPads = it }, keysModifier = trackKeyboard,
-                    keyLayout = keyLayout, onKeyLayout = setKeyLayout, english = english, simple = simple)
+                    keyLayout = keyLayout, onKeyLayout = setKeyLayout, english = english, simple = simple,
+                    onHarmony = notes?.actions?.setHarmony)
                 }
                 // The same sound sections, in the same order, as in Notes mode.
                 SoundArea(trackSounds) {
@@ -588,6 +591,8 @@ private fun KeyboardCard(
     keysAbove: Boolean = false,
     /** REV-38 (L25): what follows the keys themselves (the keyboard that follows reads them, not the whole card). */
     keysModifier: Modifier = Modifier,
+    /** SONS-38 (F17): sets the song's key from the « Gamme » keys (null: not offered). */
+    onHarmony: ((Harmony) -> Unit)? = null,
 ) {
     NeonCard(modifier = modifier) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -608,6 +613,7 @@ private fun KeyboardCard(
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 KeyLayoutChips(keyLayout, onKeyLayout, octaves)
             }
+            if (keyLayout == KeyLayout.Scale && onHarmony != null) KeyChooser(harmony, english, onHarmony)
         }
         if (simple) return@NeonCard
         Box(keysModifier) {
@@ -660,6 +666,31 @@ internal val TABLET_WIDTH = 600.dp
 
 /** Lying down, a keyboard at least this wide shows three octaves (narrower: two, keys still wide enough for a finger). */
 private val LANDSCAPE_THREE_OCTAVES = 600.dp
+
+/**
+ * SONS-38 (F17): the key the « Gamme » keys play, set right there (its root, then its scale): the
+ * same harmony as « Gamme et accords » in Notes, so the chords and the notes' grid follow it. A root
+ * picked without a scale gives its major (the keys always play a key).
+ */
+@Composable
+private fun KeyChooser(harmony: Harmony, english: Boolean, onHarmony: (Harmony) -> Unit) {
+    val colors = chipColors()
+    Text(tr("Tonique"), style = MaterialTheme.typography.bodySmall)
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        (0..11).forEach { i ->
+            FilterChip(selected = harmony.scale != Scale.Off && harmony.root == i,
+                onClick = { onHarmony(harmony.copy(root = i, scale = if (harmony.scale == Scale.Off) Scale.Major else harmony.scale)) },
+                label = { Text(com.pocketstudio.model.NoteNames.key(i, english)) }, colors = colors, modifier = Modifier.testTag("key_root_$i"))
+        }
+    }
+    Text(tr("Gamme"), style = MaterialTheme.typography.bodySmall)
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Scale.entries.filter { it != Scale.Off }.forEach { sc ->
+            FilterChip(selected = harmony.scale == sc, onClick = { onHarmony(harmony.copy(scale = sc)) },
+                label = { Text(scaleName(sc)) }, colors = colors, modifier = Modifier.testTag("key_scale_${sc.name}"))
+        }
+    }
+}
 
 /** 2 octaves / 1 octave / Gamme: the keyboard's layouts; the full piano says how many octaves it shows. */
 @Composable

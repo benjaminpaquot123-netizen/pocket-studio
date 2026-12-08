@@ -368,7 +368,7 @@
   "Écoute la réverbe (l'écho d'une grande salle) : le clap et le piano, d'abord sans, puis avec.": "听混响（大厅的回响）：拍手和钢琴，先是没有，然后加上。",
   "À toi : dans la grille de la batterie, touche le pad « Clap », puis « Effets du pad » : monte « Envoi réverbe ». Fais de même dans Mix sur la piste « Accords ». Une réverbe un peu sale, pas trop longue : celle des disques de 1990.": "轮到你：在鼓的网格里点“拍手”打击垫，再点“打击垫效果”：把“混响发送”调高。在混音里对“和弦”音轨也这样做。一个有点脏、不太长的混响：1990 年唱片的那种。",
   "Écoute la Montée : le son du piano s'ouvre petit à petit, comme si on enlevait une couverture.": "听渐强段：钢琴的声音一点点打开，就像掀开一床被子。",
-  "À toi : automatise la « Coupure » du filtre de la piste « Accords » sur la Montée : « Automatiser un réglage », « Accords », « Filtre (balayage) », « Par partie », et une courbe qui monte.": "轮到你：在渐强段上自动化“和弦”音轨滤波器的“截止”：“自动化一个参数”、“和弦”、“滤波器（扫频）”、“按段落”，然后一条上升的曲线。",
+  "À toi : automatise la « Coupure » du filtre de la piste « Accords » sur la Montée : « Automatiser un réglage », « Accords », « Filtre (balayage) », « Morceau », et une courbe qui monte.": "轮到你：在渐强段上自动化“和弦”音轨滤波器的“截止”：“自动化一个参数”、“和弦”、“滤波器（扫频）”、“歌曲”，然后一条上升的曲线。",
   "Le kick et la basse devant, le piano juste derrière, la boucle encore derrière : chaque son trouve sa place.": "底鼓和贝斯在前，钢琴紧随其后，循环再往后：每个声音都找到自己的位置。",
   "À toi : dans Mix, baisse un peu le fader des Accords et celui de la Mélodie.": "轮到你：在混音里，把和弦和旋律的推子稍微拉低一点。",
   "Repères : le kick et la Sub devant, la basse juste dessous, le clap bien présent, le piano quelques dB derrière, la boucle encore derrière. Compare au morceau d'exemple.": "参考：底鼓和 Sub 在前，贝斯紧随其后，拍手清晰，钢琴退后几个 dB，循环再往后。和示例曲子比一比。",

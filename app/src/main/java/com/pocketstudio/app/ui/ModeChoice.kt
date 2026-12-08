@@ -74,7 +74,9 @@ fun ModeStep(choose: (simple: Boolean) -> Unit, back: () -> Unit, tuto: Boolean 
     val context = LocalContext.current
     val last = remember { ProjectModes.last(context) }
     BoxWithConstraints(Modifier.fillMaxSize().testTag("mode_step"), contentAlignment = Alignment.TopCenter) {
-        val wide = maxWidth >= 600.dp
+        // Lot F08, DIALOG-18: side by side only lying down; standing (a tablet, an unfolded foldable) the two cards
+        // spread across the width put the far one out of the other hand's thumb, so they stack as on a phone.
+        val wide = maxWidth >= 600.dp && maxWidth > maxHeight
         val screen = maxHeight
         com.pocketstudio.ui.ReadingWidth(maxWidth = 760.dp) {
             // Tour 5, F d #2 (t5-04): the question at the top, the cards at the bottom, where a thumb (left or right)

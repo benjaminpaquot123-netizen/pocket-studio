@@ -325,7 +325,7 @@
         },
         {
           "id": "filter_intro",
-          "text": "À toi : automatise la « Coupure » de la 303 sur l'Intro : « Automatiser un réglage », « Acid 303 », « Coupure », « Par partie », une courbe qui monte du début à la fin.",
+          "text": "À toi : automatise la « Coupure » de la 303 sur l'Intro : « Automatiser un réglage », « Acid 303 », « Coupure », « Morceau », une courbe qui monte du début à la fin.",
           "why": "La 303 arrive fermée et s'ouvre : c'est la montée de l'Intro.",
           "levels": "p",
           "check": "automation:rise",

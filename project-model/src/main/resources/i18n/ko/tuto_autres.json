@@ -147,7 +147,7 @@
   "La réverbe (l'écho d'une salle) donne de l'espace au piano et au clap ; l'écho répète les notes de la mélodie.": "리버브(방의 울림)는 피아노와 클랩에 공간을 주고, 에코는 멜로디의 노트를 되풀이해요.",
   "À toi : dans Mix, monte « Envoi réverbe » sur la piste « Accords », puis sur le pad « Caisse ». Peu : la pop reste proche et nette.": "직접 해 보세요: 믹스에서 “코드” 트랙의 “리버브 센드”를 올리고, “스네어” 패드에서도 올리세요. 조금만: 팝은 가깝고 또렷하게 남아요.",
   "À toi : dans Mix, monte « Envoi écho » sur la piste « Mélodie » : chaque note se répète en rythme, derrière.": "직접 해 보세요: 믹스에서 “멜로디” 트랙의 “에코 센드”를 올리세요. 노트마다 뒤에서 리듬에 맞춰 되풀이돼요.",
-  "À toi : automatise le filtre de la piste « Accords » sur le Pré-refrain : « Automatiser un réglage », « Accords », « Filtre (balayage) », « Par partie », une courbe qui monte jusqu'au Refrain.": "직접 해 보세요: 프리코러스에서 “코드” 트랙의 필터를 오토메이션하세요. “설정 오토메이션”, “코드”, “필터 (스윕)”, “파트별”, 후렴까지 올라가는 곡선.",
+  "À toi : automatise le filtre de la piste « Accords » sur le Pré-refrain : « Automatiser un réglage », « Accords », « Filtre (balayage) », « Morceau », une courbe qui monte jusqu'au Refrain.": "직접 해 보세요: 프리코러스에서 “코드” 트랙의 필터를 오토메이션하세요. “설정 오토메이션”, “코드”, “필터 (스윕)”, “곡”, 후렴까지 올라가는 곡선.",
   "En pop, la voix et la mélodie sont devant ; le piano reste juste dessous pour ne pas les cacher.": "팝에서는 목소리와 멜로디가 앞에 있어요. 피아노는 가리지 않도록 바로 아래에 머물러요.",
   "À toi : baisse un peu les faders « Accords » et « Mélodie » ; si tu as chanté, la Voix passe devant tout le reste.": "직접 해 보세요: “코드”와 “멜로디” 페이더를 조금 내리세요. 노래를 불렀다면 보컬이 나머지 모두보다 앞에 와요.",
   "Le master donne au morceau le volume des plateformes d'écoute.": "마스터는 곡에 음악 플랫폼의 음량을 줘요.",

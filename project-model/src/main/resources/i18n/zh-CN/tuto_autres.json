@@ -147,7 +147,7 @@
   "La réverbe (l'écho d'une salle) donne de l'espace au piano et au clap ; l'écho répète les notes de la mélodie.": "混响（房间的回响）给钢琴和拍手空间；回声重复旋律的音符。",
   "À toi : dans Mix, monte « Envoi réverbe » sur la piste « Accords », puis sur le pad « Caisse ». Peu : la pop reste proche et nette.": "轮到你：在混音里，先把“和弦”音轨、再把“军鼓”打击垫的“混响发送”调高。一点点就好：流行乐保持贴近、清晰。",
   "À toi : dans Mix, monte « Envoi écho » sur la piste « Mélodie » : chaque note se répète en rythme, derrière.": "轮到你：在混音里，把“旋律”音轨的“回声发送”调高：每个音都在后面按节奏重复。",
-  "À toi : automatise le filtre de la piste « Accords » sur le Pré-refrain : « Automatiser un réglage », « Accords », « Filtre (balayage) », « Par partie », une courbe qui monte jusqu'au Refrain.": "轮到你：在预副歌上自动化“和弦”音轨的滤波器：“自动化一个参数”、“和弦”、“滤波器（扫频）”、“按段落”，一条一直升到副歌的曲线。",
+  "À toi : automatise le filtre de la piste « Accords » sur le Pré-refrain : « Automatiser un réglage », « Accords », « Filtre (balayage) », « Morceau », une courbe qui monte jusqu'au Refrain.": "轮到你：在预副歌上自动化“和弦”音轨的滤波器：“自动化一个参数”、“和弦”、“滤波器（扫频）”、“歌曲”，一条一直升到副歌的曲线。",
   "En pop, la voix et la mélodie sont devant ; le piano reste juste dessous pour ne pas les cacher.": "在流行乐里，人声和旋律在前；钢琴紧随其后，不去盖住它们。",
   "À toi : baisse un peu les faders « Accords » et « Mélodie » ; si tu as chanté, la Voix passe devant tout le reste.": "轮到你：把“和弦”和“旋律”的推子稍微拉低一点；如果你唱了，人声要在其他一切的前面。",
   "Le master donne au morceau le volume des plateformes d'écoute.": "母带给曲子流媒体平台的响度。",

@@ -173,7 +173,17 @@ data class TutoUi(
     val left: List<TutoStep> get() = chapters.flatMap { it.steps }.filterNot(::settled)
 
     /** Tour 6 (T9): step [s] holds nothing back (done, or in Pro an example): one rule for the end, the « Bravo » and the chapters' list. */
-    fun settled(s: TutoStep): Boolean = s.id in progress.done || (progress.level == TutoLevel.Pro && s.listening)
+    fun settled(s: TutoStep): Boolean = s.id in progress.done || (progress.level == TutoLevel.Pro && s.listening) || readBeforeShare(s)
+
+    /**
+     * Lot F06, DIALOG-65: a step ticked by hand before its chapter's share step, that one done (the song shared): its
+     * words (Pro « formats ») are said again by the share step, so sharing ends the chapter, not « il reste l'étape 1 ».
+     */
+    private fun readBeforeShare(s: TutoStep): Boolean {
+        if (!s.manual) return false
+        val steps = chapters.firstOrNull { s in it.steps }?.steps ?: return false
+        return steps.drop(steps.indexOf(s) + 1).any { it.check == "shared" && it.id in progress.done }
+    }
 
     /** Tour 6 (N23): every step of the chapter shown is settled ([settled]). */
     val chapterOver: Boolean get() = chapters[chapter].steps.all(::settled)

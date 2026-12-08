@@ -146,6 +146,44 @@ internal fun pasteBarFor(playBar: Int, targetBar: Int, left: Float, right: Float
 }
 
 /**
+ * Lot F17 (SONS-44): the bar a paste of [board] goes on, from [bar] ([pasteBarFor]'s): the first one from there where
+ * no pasted note lands on a note already written (same start, same pitch: the clean-up merged them, 5 notes pasted on
+ * the bar playing gave none more). No such bar up to [lastBar]: [bar] itself.
+ */
+internal fun freePasteBar(clip: NoteClip, board: com.pocketstudio.model.NoteClipboard, bar: Int, barTicks: Int, lastBar: Int): Int {
+    if (barTicks <= 0 || board.notes.isEmpty()) return bar
+    val taken = (clip.notes + clip.hidden).mapTo(HashSet()) { it.start to it.pitch }
+    fun free(b: Int) = board.notes.none { (b * barTicks + it.start to it.pitch) in taken }
+    return (bar..maxOf(bar, lastBar - board.bars + 1)).firstOrNull(::free) ?: bar
+}
+
+/**
+ * Lot F17 (SONS-15): a finger at [x] is on the right edge of a note drawn from [startPx] to [endPx]: within [edgePx] of
+ * its end, inside it (at most its half: a short note's start still moves it) or just past it, where the end is a line.
+ */
+internal fun onRightEdge(x: Float, startPx: Float, endPx: Float, edgePx: Float): Boolean {
+    val inner = minOf(edgePx, (endPx - startPx) / 2f)
+    return x >= endPx - inner && x <= endPx + edgePx
+}
+
+/** Lot F17 (SONS-15): the note of [pitch] whose end is just left of [x] (within [edgePx]), the finger past its edge. */
+internal fun edgeNoteAt(notes: List<Note>, x: Float, pitch: Int, stepPx: Float, edgePx: Float): Note? =
+    notes.filter { it.pitch == pitch }.firstOrNull { n ->
+        val end = n.end / TICK.toFloat() * stepPx
+        x >= end && x <= end + edgePx
+    }
+
+/**
+ * Lot F17 (SONS-33): a note drawn in Draw mode from [startTick] (on the grid) to the finger's [fingerTick]: whole
+ * [grid] steps, the one under the finger included, a step at the shortest, never past [maxTicks].
+ */
+internal fun drawnLength(startTick: Int, fingerTick: Int, grid: Int, maxTicks: Int): Int {
+    val g = grid.coerceAtLeast(1)
+    val steps = maxOf(0, Math.floorDiv(fingerTick - startTick, g)) + 1
+    return (steps * g).coerceAtMost(maxTicks - startTick).coerceAtLeast(minOf(g, maxOf(1, maxTicks - startTick)))
+}
+
+/**
  * Tour 9 (F113, seats 11, 15, 66): the dotted notes a touch is asked for. In the chords' mode a touch on a chord's
  * bottom note writes the whole chord, and the step says « the bottom dotted note of each chord »: only those are
  * aimed at (lit, brought into view); the roll lit the chord's top one. Otherwise every note of [left].
@@ -434,10 +472,13 @@ fun PianoRoll(
             }
             val stepPxNow = with(LocalDensity.current) { stepWidth.toPx() }
             // Read through a derived state: a scroll recomposes the roll only when the bar it names changes.
-            val pasteBar by remember(stepPxNow, barSteps) {
+            val pasteBar by remember(stepPxNow, barSteps, clip, board) {
                 androidx.compose.runtime.derivedStateOf {
-                    pasteBarFor(playBar, targetBar, hScroll.value.toFloat(), hScroll.value.toFloat() + hScroll.viewportSize,
-                        stepPxNow * barSteps, NoteClip.MAX_STEPS / barSteps - 1)
+                    val lastBar = NoteClip.MAX_STEPS / barSteps - 1
+                    val bar = pasteBarFor(playBar, targetBar, hScroll.value.toFloat(), hScroll.value.toFloat() + hScroll.viewportSize,
+                        stepPxNow * barSteps, lastBar)
+                    // F17 (SONS-44): never on the notes already there (merged, they were lost): the next free bar.
+                    board?.let { freePasteBar(clip, it, bar, barTicks, lastBar) } ?: bar
                 }
             }
             val paste: () -> NoteEdits.Result? = {
@@ -880,10 +921,13 @@ private fun Grid(
     var view by remember { mutableStateOf(androidx.compose.ui.unit.IntSize.Zero) }
     var lit by remember { mutableStateOf<Note?>(null) }
     val focus = com.pocketstudio.app.tuto.TutoHints.focus
-    // Tour 8, T0a: the note the touch went to while the rows fold (null: no fold under way).
-    var folding by remember { mutableStateOf<Note?>(null) }
+    // Tour 8, T0a: the rows folding (null: no fold under way), with the note the touch went to (lit once framed).
+    // Lot P01, SONS-58: a fold with no note aside (the dotted chord out of the rows in sight) is still framed after.
+    var folding by remember { mutableStateOf<Fold?>(null) }
     // Tour 9, T4: the step the rows' fold was checked for (once when a step begins, as a touch on the line checks it).
     var foldedFor by rememberSaveable { mutableStateOf<String?>(null) }
+    // Lot P01, SONS-58: the step the folded rows were framed for (framed again when the rows in sight shrink).
+    var framedFor by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(focus, view, steady != null, left.isEmpty(), step, placed) {
         if (view.width <= 0 || view.height <= 0) return@LaunchedEffect
         // Tour 6 repairs: « Je le fais » asks for the note while the roll is still under the tutorial's panel (no row in
@@ -917,7 +961,7 @@ private fun Grid(
             // rows fold so that they all fit, then the notes are framed (below), instead of going from one to the other.
             val fold = com.pocketstudio.model.tuto.TutoRollHint.folded(left, shown, barSteps, with(density) { MIN_ROW.dp.toPx() })
             if (fold != null) {
-                folding = com.pocketstudio.model.tuto.TutoRollHint.aside(aimed, shown, barSteps)
+                folding = Fold(com.pocketstudio.model.tuto.TutoRollHint.aside(aimed, shown, barSteps))
                 // A whole number of pixels a row ([rowHeight] rounds): a little under, never over the row that fits.
                 zoomBy(1f, (fold - 0.45f) / rowPx)
                 return@LaunchedEffect
@@ -942,17 +986,39 @@ private fun Grid(
             left = hScroll.value.toFloat(), right = hScroll.value.toFloat() + view.width, top = seen.start, bottom = seen.endInclusive,
             stepPx = stepPx, rowPx = rowPx, high = high,
         )
-        val to = com.pocketstudio.model.tuto.TutoRollHint.framed(left, shown, barSteps).roundToInt().coerceAtLeast(0)
+        // Lot P01-C: framed on the notes a touch aims at (a chord's bottom notes, « Accords » on), not every dotted note:
+        // the chords' top notes may stay above the rows (tour 9, T16: no arrow on the line for them).
+        val aimed = aimedNotes(left, chordMode)
+        // Lot P01, SONS-58: the rows in sight shrank meanwhile (the panel grew, 200 %): the rows fold again so that the notes fit.
+        val again = com.pocketstudio.model.tuto.TutoRollHint.refold(aimed, shown, barSteps, with(density) { MIN_ROW.dp.toPx() })
+        if (again != null) {
+            zoomBy(1f, (again - 0.45f) / rowPx)
+            return@LaunchedEffect
+        }
+        val to = com.pocketstudio.model.tuto.TutoRollHint.framed(aimed, shown, barSteps).roundToInt().coerceAtLeast(0)
         // The roll's new height is laid out a frame or two after its rows: the scroll can reach the frame then.
         repeat(3) { if (vScroll.maxValue < to) androidx.compose.runtime.withFrameNanos { } }
-        lit = gone
+        lit = gone.lit
         // Cleared last: it is a key of this effect, cleared first it cancelled the scroll above. Cleared also when a drag
         // cuts the scroll short, or the fold would stay pending and frame the notes again at the next zoom.
         try {
             vScroll.animateScrollTo(to.coerceIn(0, vScroll.maxValue))
+            framedFor = step
         } finally {
             if (folding === gone) folding = null
         }
+    }
+    // Lot P01, SONS-58: the rows folded for this step, then the rows in sight shrank (the panel grew): the notes of the
+    // time in sight cut or out of the rows are folded and framed again, as at the fold.
+    val sightRows = sight?.value?.let { ((it.endInclusive - it.start) / 8f).roundToInt() }
+    LaunchedEffect(sightRows) {
+        if (framedFor == null || framedFor != step || folding != null || left.isEmpty()) return@LaunchedEffect
+        val seen = sight?.value ?: return@LaunchedEffect
+        val now = com.pocketstudio.model.tuto.TutoRollView(
+            left = hScroll.value.toFloat(), right = hScroll.value.toFloat() + view.width, top = vScroll.value + seen.start, bottom = vScroll.value + seen.endInclusive,
+            stepPx = stepPx, rowPx = rowPx, high = high,
+        )
+        if (!com.pocketstudio.model.tuto.TutoRollHint.framedNow(aimedNotes(left, chordMode), now, barSteps)) folding = Fold(null)
     }
     // The gesture lives across zooms: it reads the latest sizes and zoom (each step multiplies the size it has now).
     val latestZoom = rememberUpdatedState(zoomBy)
@@ -1069,6 +1135,8 @@ private fun Grid(
                     .pointerInput(clip, newLength, harmony, chordMode, selectMode, selection, grid, stepPx, locked, hints) {
                         fun pitchAt(y: Float) = (high - (y / rowPx).toInt()).coerceIn(low, high)
                         fun tickAt(x: Float) = (x / stepPx * TICK).toInt().coerceIn(0, clip.ticks - 1)
+                        // F17 (SONS-15): a note's right edge is a finger's width wide, inside it and just past its end.
+                        val edgePx = maxOf(stepPx * 0.35f, 14.dp.toPx())
                         awaitEachGesture {
                             val down = awaitFirstDown(requireUnconsumed = false)
                             if (locked) return@awaitEachGesture  // a frozen track: scrolls only
@@ -1161,6 +1229,54 @@ private fun Grid(
                                 writeDotted(chord, clip, actions, hearNow)
                                 return@awaitEachGesture
                             }
+                            // F17 (SONS-15, SONS-33): in Draw mode, out of the tutorial, a finger drawn sideways from an empty
+                            // cell writes a note as long as the drag (heard, as a touch's), or, started just past a note's
+                            // end (its edge), lengthens that note. Drawn up or down, the roll scrolls; the ruler above, the
+                            // strengths' lane below and « Sélectionner » still scroll it sideways.
+                            if (found == null && selection.isEmpty() && hints.isEmpty() && !com.pocketstudio.app.tuto.TutoHints.active) {
+                                val edge = edgeNoteAt(clip.notes, down.position.x, pitchAt(down.position.y), stepPx, edgePx)
+                                val startTick = tickAt(down.position.x) / grid * grid
+                                val pitch = harmony.snap(pitchAt(down.position.y))
+                                var how = 0  // 0: not moved yet, 1: an edge drawn, 2: a note drawn
+                                var result: Note? = null
+                                while (true) {
+                                    val event = awaitPointerEvent()
+                                    // A second finger: a pinch (É8), nothing written.
+                                    if (event.changes.count { it.pressed } > 1) { drag = null; return@awaitEachGesture }
+                                    val change = event.changes.firstOrNull { it.id == down.id }
+                                    if (change == null || change.isConsumed) { drag = null; return@awaitEachGesture }
+                                    if (!change.pressed) break
+                                    val dx = change.position.x - down.position.x
+                                    val dy = change.position.y - down.position.y
+                                    if (how == 0 && (abs(dx) > slop || abs(dy) > slop)) {
+                                        if (abs(dy) > abs(dx)) return@awaitEachGesture  // up or down: the roll scrolls
+                                        how = if (edge != null) 1 else 2
+                                    }
+                                    if (how == 0) continue
+                                    val next = if (edge != null && how == 1) {
+                                        val len = snap((edge.end + dx / stepPx * TICK).roundToInt()) - edge.start
+                                        edge.copy(length = len.coerceIn(minOf(grid, edge.length), NoteClip.MAX_TICKS))
+                                    } else Note(startTick, drawnLength(startTick, tickAt(change.position.x), grid, clip.ticks), pitch)
+                                    result = next
+                                    drag = (if (how == 1) edge!! else next) to next
+                                    change.consume()
+                                }
+                                drag = null
+                                val done = result
+                                if (how != 0) {
+                                    if (how == 1 && edge != null) { if (done != null && done != edge) actions.change(edge, done) }
+                                    else if (done != null) {
+                                        if (chordMode) actions.addChord(done.start, done.length, done.pitch) else actions.add(done)
+                                    }
+                                    return@awaitEachGesture
+                                }
+                                // Not moved: a touch, as below.
+                                val up = currentEvent.changes.firstOrNull { it.id == down.id } ?: return@awaitEachGesture
+                                if ((up.position - down.position).getDistance() < slop) {
+                                    if (chordMode) actions.addChord(startTick, newLength, pitch) else actions.add(Note(startTick, newLength, pitch))
+                                }
+                                return@awaitEachGesture
+                            }
                             if (found == null) {
                                 val up = waitForUpOrCancellation() ?: return@awaitEachGesture  // a scroll took it
                                 if ((up.position - down.position).getDistance() < slop && selection.isNotEmpty()) {
@@ -1193,7 +1309,7 @@ private fun Grid(
                                 hints.filter { h -> clip.notes.none { it.pitch == h.pitch && it.start == h.start } } else emptyList()
                             val keepStill = tutoLeft.isNotEmpty()
                             down.consume()
-                            val nearEnd = down.position.x > note.end / TICK.toFloat() * stepPx - stepPx * 0.35f
+                            val nearEnd = onRightEdge(down.position.x, note.start / TICK.toFloat() * stepPx, note.end / TICK.toFloat() * stepPx, edgePx)
                             var moved = false
                             var result = note
                             while (true) {
@@ -1294,6 +1410,12 @@ private fun Grid(
                     val c = if (selected) selColor else colors.note
                     drawRoundRect(c.copy(alpha = 0.35f + 0.65f * shown.velocity), o, sz, CornerRadius(4f))
                     drawRoundRect(c, o, sz, CornerRadius(4f), style = Stroke(if (selected) 3f else 1.5f))
+                }
+                // F17 (SONS-33): the note a finger is drawing, before it lifts.
+                if (dragging != null && dragging.first !in clip.notes) {
+                    val (o, sz) = noteRect(dragging.second)
+                    drawRoundRect(colors.note.copy(alpha = 0.35f + 0.65f * dragging.second.velocity), o, sz, CornerRadius(4f))
+                    drawRoundRect(colors.note, o, sz, CornerRadius(4f), style = Stroke(1.5f))
                 }
                 // Tour 11, B1: a note written beside the tutorial's dotted ones keeps its step undone: crossed out, as the
                 // drum grid crosses out its hits to take away (the line over the grid counts them).
@@ -1525,7 +1647,7 @@ fun HarmonyPanel(harmony: Harmony, clip: NoteClip, actions: PianoRollActions, to
     ChipRow(tr("Gamme")) {
         Scale.entries.forEach { sc ->
             FilterChip(selected = harmony.scale == sc, onClick = { actions.setHarmony(harmony.copy(scale = sc)) },
-                label = { Text(tr(sc.label)) }, colors = chipColors, modifier = Modifier.testTag("scale_${sc.name}"))
+                label = { Text(scaleName(sc)) }, colors = chipColors, modifier = Modifier.testTag("scale_${sc.name}"))
         }
     }
     if (harmony.scale != Scale.Off) {
@@ -1779,3 +1901,9 @@ internal fun chordsLeft(left: List<Note>): Int = left.map { it.start }.distinct(
 internal fun bassSingleNotes(bassTrack: Boolean, trackName: String?, singleFor: String?, tutoOn: Boolean): Pair<String?, Boolean>? =
     // During the tutorial the chords stay and the track is not marked: once it is over, the bass goes to single notes.
     if (bassTrack && !tutoOn && singleFor != trackName) trackName to true else null
+
+/** Lot P01, SONS-58: a fold of the rows under way, framed once laid out; [lit] the note the touch went to, if any. */
+private class Fold(val lit: Note?)
+
+/** A scale's name in the user's language (Scale's labels are checked by ModelTextsTest). */
+internal fun scaleName(sc: Scale): String = tr(sc.label)

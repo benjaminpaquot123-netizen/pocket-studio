@@ -475,9 +475,28 @@ internal class Notes(val role: String) : TutoKind {
             // in another part counted as wrong notes, and the step written right could never be done again.
             p.allScenes.indices.map { sceneNotes(p, it, id) }.filter { it.isNotEmpty() }
                 .ifEmpty { listOf(p.track(id).notes.notes) }
+                .map { voiced(it, wanted.notes) }
                 .any { notesExact(it, mine, wanted.notes, until) && (!soft || TutoChecks.notesNuanced(it, mine)) }
         }
     } ?: false
+
+    /**
+     * F06, SONS-49 (afro house Pro: « Am7 (La Do Mi Sol) » in bar 3, the user's Am7 an octave up never counted): on a
+     * chord role, a chord written at a dotted chord's start with the same notes in another octave or order is that
+     * chord, read as the dotted voicing. Same count, same note names, no name twice; anything else stays as written.
+     */
+    private fun voiced(have: List<Note>, line: List<Note>): List<Note> {
+        if (role != "pad") return have
+        val dotted = line.groupBy { it.start }
+        val byStart = have.groupBy { it.start }
+        return have.map { n ->
+            val w = dotted[n.start] ?: return@map n
+            val mine = byStart.getValue(n.start)
+            val names = w.map { it.pitch % 12 }.toSet()
+            if (names.size != w.size || mine.size != w.size || mine.map { it.pitch % 12 }.toSet() != names) n
+            else n.copy(pitch = w.first { it.pitch % 12 == n.pitch % 12 }.pitch)
+        }
+    }
 
     /**
      * T14-TUTO-4, REV-275: the dotted notes written in a part, and one of its soft notes still too loud stacked on the
@@ -532,7 +551,8 @@ internal class Notes(val role: String) : TutoKind {
         val id = trackFor(p, role) ?: return null
         val until = step.length * NoteClip.TICKS_PER_STEP
         val allowed = wanted.notes.map { it.pitch to it.start }.toSet()
-        return id to p.track(id).notes.notes.filter { it.start < until && (it.pitch to it.start) !in allowed }
+        val have = p.track(id).notes.notes
+        return id to have.zip(voiced(have, wanted.notes)).filter { (_, v) -> v.start < until && (v.pitch to v.start) !in allowed }.map { it.first }
     }
 
     // The first 4 bars while they are not all written, then the whole line (testers, lot « tuto 4 »); a step cut to

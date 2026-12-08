@@ -64,7 +64,10 @@ class F01TypingBackTest {
         compose.onNodeWithTag("rename_project_field").assertIsNotFocused()
         assertEquals("Nouveau nom", text("rename_project_field"))
         pressBack()
-        assertTrue("the next Retour closes the bar, as before", dismissed)
+        // Lot F31, SEA-63: that Retour says the name typed is not kept yet; the one after it closes the bar.
+        assertFalse("the next Retour first says the name typed is not kept", dismissed)
+        pressBack()
+        assertTrue("then a Retour closes the bar", dismissed)
     }
 
     @Test

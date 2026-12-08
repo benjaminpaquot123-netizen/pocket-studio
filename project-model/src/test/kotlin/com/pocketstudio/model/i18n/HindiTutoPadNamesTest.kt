@@ -7,7 +7,8 @@ import org.junit.Test
 
 /**
  * Lot ECRANS-RESTES, E4 (tour 10, mo9): in Hindi the tutorials' « sur le pad « Caisse » » names the pad as the grid
- * shows it, and in the Mode simple no pad is left in English (« Rim », « Cowbell »…) or half-said.
+ * shows it, in the Mode pro and in the Mode simple (CMA-99: the Mode simple keeps the pads' names, « Rim » stays
+ * « Rim », so the steps quote them as the grid shows them, never a word no pad shows).
  */
 class HindiTutoPadNamesTest {
     @After
@@ -38,16 +39,14 @@ class HindiTutoPadNamesTest {
             seen += quoted.size
             for (q in quoted) {
                 if (shown.none { it == q }) out += "« $q » is not a pad name of $shown: $k"
-                if (everyday && q.any { it in 'A'..'Z' || it in 'a'..'z' }) out += "« $q » left in English: $k"
             }
-            for (s in shown) if (everyday && s.any { it in 'A'..'Z' || it in 'a'..'z' }) out += "pad « $s » left in English"
         }
         if (seen < 100) out += "only $seen quoted pads read"
         return out.distinct()
     }
 
     @Test
-    fun theSimpleModeSaysEveryPadInHindi() {
+    fun theSimpleModeQuotesThePadAsTheGridShowsIt() {
         val p = problems(everyday = true)
         assertTrue("${p.size}:\n" + p.take(30).joinToString("\n"), p.isEmpty())
     }

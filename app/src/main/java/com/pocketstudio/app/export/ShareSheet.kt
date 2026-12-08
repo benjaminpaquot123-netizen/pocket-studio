@@ -18,7 +18,6 @@ import androidx.compose.material3.Switch
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -43,9 +42,12 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.layoutId
 import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.positionInParent
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -437,6 +439,7 @@ fun ShareSheetContent(
     // Tour 9, F123 (seat t9-74, en, 200 %): so narrow that M4A and WAV take a line each, the pinned chips left what
     // scrolls a band where the name field showed only its label. There, M4A / WAV scroll with the rest, under the name.
     val cramped = constraints.hasBoundedHeight && maxHeight < 380.dp && maxWidth < 300.dp
+    val room = constraints
     // Tour 8, captures8: the sheet ends where « Mes fichiers » does (a 12 dp empty band lay under it, in both modes).
     Column(
         Modifier.fillMaxWidth().then(if (page) Modifier else Modifier.navigationBarsPadding()).testTag("share_sheet"),
@@ -445,251 +448,269 @@ fun ShareSheetContent(
     // Lot 6, U4 / U15 / N7 (seats A c, F a, H a, D a): the line cut by the bottom edge, right above the pinned M4A / WAV
     // row, looked covered by it. Rule 17 (« Tout défilement se voit »): the cut edge fades while more waits below (and
     // the top edge once scrolled), its band tagged for the screen scans (LayoutScan).
-    val scroll = rememberScrollState()
+    // Lot F31-B, SEA-14: a plain state, not a saved one: the tab kept per screen (AppRoot) opened again where it was
+    // left (scrolled to « Autres fichiers »), its title out of sight. Envoyer always opens at its top.
+    val scroll = remember { androidx.compose.foundation.ScrollState(0) }
     // Tour 6, control seat Ac-2 (E3, screen 40): the sheet opened with « Autres fichiers » and its « ? » cut in half by
     // the bottom edge, right above the pinned M4A / WAV row. What scrolls now ends where a line ends: its height is cut
     // down to the top of the first line that does not fit whole ([snapHeight]), so every line shows whole or not at all.
     var stops by remember { mutableStateOf(SnapStops()) }
     val topPad = if (page) 12.dp else 0.dp
-    androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth().weight(1f, fill = false).layout { measurable, c ->
-        val h = if (c.hasBoundedHeight) snapHeight(stops, topPad.roundToPx(), c.maxHeight) else c.maxHeight
-        val p = measurable.measure(c.copy(minHeight = minOf(c.minHeight, h), maxHeight = h))
-        // Tour 8, captures8: the scrollable tail is there for a sheet that scrolls; when all of it fits (nothing to
-        // scroll), the sheet ends at its last line and the tail no longer leaves an empty band above M4A / WAV.
+    // Lot F31-B, SEA-16 / SEA-70: little room (large text, a short phone, an export running) left what scrolls a band
+    // smaller than the title and the name, or than a whole line (« Autres fichiers » never read whole), and squeezed
+    // « Mes fichiers » to nothing. There, the footer scrolls with the rest instead of being pinned: everything reads
+    // whole, in order, from the title down to « Mes fichiers ». Neither the footer nor the lines depend on the mode.
+    var footerPx by remember { mutableStateOf(0) }
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val pinned = with(density) {
         val lines = stops.lines
-        val fits = lines.size >= 2 && topPad.roundToPx() + lines.last().bottom <= p.height
-        val shown = if (fits) maxOf(c.minHeight, topPad.roundToPx() + lines[lines.size - 2].bottom) else p.height
-        layout(p.width, shown) { p.place(0, 0) }
-    }) {
-    SnapColumn(
-        Modifier.fillMaxWidth().fadingVerticalEdges(scroll, SCROLL_FADE).verticalScroll(scroll).padding(horizontal = 20.dp).padding(top = topPad),
-        gap = 12.dp, onStops = { if (it != stops) stops = it },
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            // Tour 7 lot 5 D3: one title in both modes (the page said other words than the sheet).
-            // Tour 11, MISC-04: the fade alone did not say a button waited below: a hint in words, a touch on it brings
-            // the rest up. Correctif RER: on the fade's band it lay over the last line in sight. Correctif RER-2: on a line
-            // of its own under what scrolls, it took that line from it (« Rien à entendre » fell below the edge). It sits
-            // on the title's line now: it costs no line and lies over nothing. When the title and the hint do not fit side
-            // by side (large text, 200 %), the title keeps the width and the hint goes under it, instead of squeezing the
-            // title to one letter per line.
-            androidx.compose.ui.layout.Layout(content = {
-                Text(tr("Prêt à partager ?"), // Little room: the title on one line, so that the duration under the name stays in sight.
-                    style = if (short) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                MoreBelowHint(scroll)
-            }, modifier = Modifier.weight(1f)) { ms, c ->
-                val free = c.copy(minWidth = 0, minHeight = 0)
-                val hint = ms.getOrNull(1)?.measure(free)
-                if (hint == null) {
-                    val t = ms[0].measure(free)
-                    return@Layout layout(c.maxWidth, t.height) { t.placeRelative(0, 0) }
-                }
-                if (ms[0].maxIntrinsicWidth(c.maxHeight) + hint.width <= c.maxWidth) {
-                    val t = ms[0].measure(free.copy(maxWidth = c.maxWidth - hint.width))
-                    val h = maxOf(t.height, hint.height)
-                    layout(c.maxWidth, h) {
-                        t.placeRelative(0, (h - t.height) / 2)
-                        hint.placeRelative(c.maxWidth - hint.width, (h - hint.height) / 2)
-                    }
-                } else {
-                    val t = ms[0].measure(free)
-                    val gap = 4.dp.roundToPx()
-                    layout(c.maxWidth, t.height + gap + hint.height) {
-                        t.placeRelative(0, 0)
-                        hint.placeRelative(-8.dp.roundToPx(), t.height + gap) // its own 8 dp start padding: aligned on the title
-                    }
-                }
-            }
-            // Phase 36: the Mode simple's « Envoyer » tab is this page: nothing to close.
-            if (!page) IconButton(onClick = actions.close, modifier = Modifier.testTag("share_close")) {
-                Icon(Icons.Filled.Close, contentDescription = tr("Fermer"), tint = Neon.TextSecondary)
-            }
+        !room.hasBoundedHeight || lines.size < 2 || footerPx == 0 || run {
+            val gap = 12.dp.roundToPx()
+            val free = room.maxHeight - footerPx - gap
+            val tallest = lines.filter { it.whole }.maxOfOrNull { it.bottom - it.top } ?: 0
+            free >= maxOf(topPad.roundToPx() + lines[1].bottom, tallest + gap + SCROLL_FADE.roundToPx())
         }
-        // C9: the file the last export made, and its folder, right under the title (no need to look for it).
-        ui.done?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary, modifier = Modifier.testTag("share_done")) }
-        // « Partager » renames the project too (a default « Mon projet 3 » becomes the name typed): the label says so.
-        // Lot 6, U16 (seat F a #66): otherwise the label is « Nom » alone (it read « Nom du morceau envoyé », « already
-        // sent? », after a share closed without sending); the line under it says the project keeps its name.
-        // Round 2, n° 26: the name selected at the touch, what is typed replaces it.
-        // Tour 9, F122 (seats t9-02, t9-26): known before exporting, and avoidable: « Renommer aussi le projet » off,
-        // the project keeps its default name.
-        val canRename = ui.projectName?.let { ShareSong.isDefaultName(it) } == true
-        val renames = ui.renameProject && (ui.projectName?.let { shareRenamesProject(it, ui.name) || ShareSong.isDefaultName(it) } ?: true)
-        com.pocketstudio.app.ui.SelectAllTextField(
-            value = ui.name, onValueChange = actions.setName, label = { Text(if (renames) tr("Nom du morceau") else tr("Nom")) },
-            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
-            modifier = Modifier.fillMaxWidth().testTag("share_name"),
-        )
-        // Testers (lot « tuto 4 »): « Mon projet 1 » became « Mon morceau » without a word.
-        // Tour 9, F122: the sentence is the switch's own label (one line, not two): the bars under it stay whole in sight.
-        val old = ui.projectName?.let { DefaultNames.shown(it).trim() }?.takeIf { it.isNotEmpty() && it != ui.name.trim() }
-        val sentence: (@Composable (Modifier) -> Unit)? = old?.let {
-            { m: Modifier ->
-                if (renames) Text(tr("« Partager » renomme « %s » en « %s ».", it, ui.name.trim()), style = MaterialTheme.typography.bodySmall,
-                    color = Neon.TextSecondary, modifier = m.testTag("share_renames"))
-                else Text(tr("Le morceau garde son nom « %s ».", it), style = MaterialTheme.typography.bodySmall,
-                    color = Neon.TextSecondary, modifier = m.testTag("share_keeps_name"))
-            }
-        }
-        // Tour 9 (base-rouges2): the switch row is 48 dp tall; under the name it pushed « Longueur de la boucle » out of
-        // a small phone's sight (« partager » took a scroll, budget 3 touches, G1). It sits under the loop's length now;
-        // the label of the name field above still says whether the project is renamed.
-        val renameRow: @Composable () -> Unit = {
-            Row(
-                Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                    .toggleable(value = ui.renameProject, role = Role.Switch, onValueChange = actions.renameProject)
-                    .testTag("share_rename_project"),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                if (sentence != null) sentence(Modifier.weight(1f))
-                else Text(tr("Renommer aussi le morceau"), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
-                Switch(checked = ui.renameProject, onCheckedChange = null, modifier = Modifier.padding(start = 8.dp))
-            }
-        }
-        if (!canRename) sentence?.invoke(Modifier)
-        if (cramped) FormatChips(ui, actions)
-        // How long it lasts, and one last listen (the saturation is checked while it plays).
-        // Tour 8, R (seat 3a #64): one line whole or not at all; the edge cut it under the clock (hi, 130 %) and
-        // « ▶ सुनो » showed as an empty outline.
-        Row(Modifier.layoutId(WHOLE_LINE), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Column(Modifier.weight(1f)) {
-                Row(verticalAlignment = Alignment.Bottom) {
-                    Text(shareClock(ui.seconds), style = MonoStyle.copy(fontSize = 22.sp, fontWeight = FontWeight.Bold), color = Neon.Cyan,
-                        modifier = Modifier.testTag("share_duration"))
-                    // Its own column beside the clock: wrapped (130 %), its second line no longer runs into the clock.
-                    Text(
-                        // Lot UI-RESTES, CS-8 (tour 13): one count of parts, the distinct ones, the same on every screen
-                        // (the rows, « avec les reprises : 23 », read as a second number of parts).
-                        // Trap N3, T14 N16: a song whose rows repeat parts says both counts (« 8 passages · 3 parties
-                        // différentes »); the distinct count alone read as the song's length.
-                        if (ui.parts == 0) tr("une partie en boucle")
-                        else if (ui.rows > ui.parts) trCount(ui.rows, "1 passage", "%d passages") + " · " +
-                            trCount(ui.parts, "1 partie différente", "%d parties différentes")
-                        else trCount(ui.parts, "1 partie", "%d parties"),
-                        style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary, modifier = Modifier.padding(start = 10.dp).weight(1f, fill = false),
-                    )
-                }
-                // Lot 6, U2 (seat A c): the level said is the one the file will have (its target), not the one heard while
-                // it played (« streaming (−14) » said of a file aiming at −8,5). Tour 6, control seat Ac-2 (new, screen 40):
-                // Pro said what played too (« −13,0, comme la musique en streaming » under « Club »): both modes say the
-                // file's level, with the same words and the same number (E1); the reading heard stays under « détails ».
-                (ui.exportLufs ?: ui.lufs)?.let { lufs ->
-                    // Plain words first; the units (LUFS, dBTP) under « détails », for whoever knows them.
-                    var details by rememberSaveable { mutableStateOf(false) }
-                    // Tour 6, control seat Ac-3 (screen 45): beside a sentence on two lines, « détails ? » read in its middle
-                    // (« comme la musique de détails ? club »): the sentence whole, then « détails » and its « ? » under it.
-                    Text(
-                        shareSigned(tr("Volume : %s, %s", String.format(com.pocketstudio.model.i18n.I18n.lang.locale, "%.1f", lufs).replace('-', '−'), shareLevelWords(lufs, ui.exportLufs?.let { ui.target?.choice }))),
-                        style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.fillMaxWidth().testTag("share_loudness"),
-                    )
-                    if (!simple) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
-                        Text(
-                            if (details) tr("masquer") else tr("détails"), style = MaterialTheme.typography.labelSmall, color = Neon.Cyan,
-                            modifier = Modifier.clickable(role = Role.Button) { details = !details }.padding(6.dp).testTag("share_details"),
-                        )
-                        if (!simple) com.pocketstudio.ui.HelpDot(com.pocketstudio.app.help.Glossary.LUFS, about = listOf("share_details"))
-                    }
-                    if (details && !simple) {
-                        Text(
-                            // Tour 9, F121 (seat t9-22): the reading is the one heard while listening, not the file's.
-                            shareSigned(ui.lufs?.let { heard -> tr("Mesuré pendant l'écoute : %s LUFS · crête %s dBTP", LoudnessTargets.format(heard), ui.truePeakDb?.let { LoudnessTargets.format(it) } ?: "—") }
-                                ?: tr("%s LUFS · crête %s dBTP", LoudnessTargets.format(lufs), ui.truePeakDb?.let { LoudnessTargets.format(it) } ?: "—")),
-                            style = MonoStyle.copy(fontSize = 12.sp), color = Neon.TextSecondary, modifier = Modifier.testTag("share_loudness_details"),
-                        )
-                    }
-                    if (!simple) ui.lossDb?.let { com.pocketstudio.app.mixer.LossLine(it, Modifier.testTag("share_loss")) }
-                    // Lot L19 (LOT-AIDE-1): the Mode simple has no LossLine; it is told when the volume aimed at is not reached.
-                    if (simple) ui.short?.let {
-                        Text(it, style = MaterialTheme.typography.bodySmall, color = Neon.Amber, modifier = Modifier.fillMaxWidth().testTag("share_short"))
-                    }
-                }
-            }
-            OutlinedButton(onClick = actions.listen, modifier = Modifier.heightIn(min = 48.dp).testTag("share_listen")) {
-                Icon(if (ui.playing) Icons.Filled.Stop else Icons.Filled.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
-                Text(" " + if (ui.playing) tr("Arrêter") else tr("Écouter"), maxLines = 1)
-            }
-        }
-        // G1: how long the loop sent lasts, set where the song leaves (it was five levels away, under Mix › « Avancé », and
-        // out of reach in the Mode simple); the duration above follows at once.
-        ui.loop?.let { loop ->
-            Column(Modifier.testTag("share_loop")) {
-                Text(tr("Longueur de la boucle"), style = MaterialTheme.typography.bodyMedium)
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    loop.options.forEach { bars ->
-                        val label = trCount(bars, "%d mesure", "%d mesures")
-                        FilterChip(
-                            selected = loop.bars == bars, onClick = { actions.setLoopBars(bars) }, enabled = !ui.running,
-                            // The number alone on the chip (four fit a phone's line); TalkBack hears « 16 mesures ».
-                            label = { Text("$bars", color = sharePillInk(loop.bars == bars), modifier = Modifier.semantics { contentDescription = label }) },
-                            colors = sharePillColors(), modifier = Modifier.heightIn(min = 48.dp).testTag("share_bars_$bars"),
-                        )
-                    }
-                }
-            }
-        }
-        if (canRename) renameRow()
-        // Audit ultra round 3 (n° 10, seats A d 3, F b 26): the target chosen here, where the song leaves (it was only
-        // said, « se règle dans Mix », and only once set there). The same setting as Mix's. Pro keeps it above the checks.
-        // Tour 7 lot 5 D3: the same plain target chips in both modes (Pro's LUFS stay in Mix and under « détails »).
-        if (!simple || ui.checks.isEmpty()) ui.target?.let { SimpleTargetPicker(it, actions.chooseTarget, enabled = !ui.running) }
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = (if (ui.checks.isEmpty()) Modifier.layoutId(WHOLE_LINE) else Modifier).testTag("share_checks")) {
-            if (ui.checks.isEmpty()) {
-                CheckLine(Icons.Filled.CheckCircle, Neon.Acid, tr("Tout est prêt : aucun solo oublié, aucune piste coupée."), "share_check_ok", merged = true)
-            }
-            ui.checks.forEach { check -> CheckRow(check, ui, actions, simple) }
-        }
-        // Tour 6, seat A c (E1): in the Mode simple, a warning (« Rien à entendre »…) keeps its place at the top of what
-        // scrolls and the target comes under it; with nothing to fix, the target comes first, in sight when the page
-        // opens (control seat Ac-2: under « Tout est prêt » it fell below the edge on a phone): two touches, no scroll.
-        if (simple && ui.checks.isNotEmpty()) ui.target?.let { SimpleTargetPicker(it, actions.chooseTarget, enabled = !ui.running) }
-        OutlinedButton(onClick = actions.video, enabled = !ui.running, modifier = Modifier.layoutId(WHOLE_LINE).fillMaxWidth().heightIn(min = 48.dp).testTag("share_video")) {
-            Icon(Icons.Filled.Movie, contentDescription = null, modifier = Modifier.size(18.dp))
-            Text("  " + tr("Vidéo pour les réseaux · 30 s"), maxLines = 2, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-        }
-        // The formats' « ? » sits here, at the end of the line about the other formats: beside the M4A / WAV
-        // chips it did not fit a 360 dp phone and fell alone on a line of its own.
-        Row(Modifier.layoutId(WHOLE_LINE), verticalAlignment = Alignment.CenterVertically) {
-        // Chantier 2 (G3): the shared link row. Lot 2: the Mode simple has no Mix (the line takes it to the full mode).
-        com.pocketstudio.ui.LinkRow(
-            tr("Autres fichiers"), onClick = actions.otherExports, modifier = Modifier.weight(1f).testTag("share_other"), icon = Icons.Filled.LibraryMusic,
-            subtitle = if (simple) tr("Piste par piste, MIDI, FLAC… (passe en mode Pro)") else tr("Piste par piste, MIDI, FLAC… dans Mix"),
-            subtitleModifier = Modifier.testTag("share_other_where"),
-        )
-            com.pocketstudio.ui.HelpDot(com.pocketstudio.app.help.Glossary.FORMATS, about = listOf("share_format_*"))
-        }
-        // Audit ultra round 3 (n° 13, seat F d 22, 61): the project itself, to go on with it elsewhere, where one sends
-        // (it was only in Mes projets › ⋯).
-        actions.sendProject?.let { send ->
-            Row(Modifier.layoutId(WHOLE_LINE), verticalAlignment = Alignment.CenterVertically) {
-                // Tour 6, seat A c (E6): one touch here opens Android's share menu (it sends the .zip, it does not save it
-                // on its own): the line says « Partager » (the app's one verb, answer 1A), so the word matches what the touch does.
-                com.pocketstudio.ui.LinkRow(
-                    tr("Partager le morceau (.zip)"), onClick = send, modifier = Modifier.weight(1f).testTag("share_project"), icon = Icons.Filled.Archive,
-                    subtitle = tr("Pour un autre appareil ou une copie de sécurité"), enabled = !ui.running,
-                )
-                // Round 3 integration: its « ? », as the other exports' line has one (what a project file is, where it opens).
-                com.pocketstudio.ui.HelpDot(
-                    com.pocketstudio.ui.Help(tr("Partager le morceau (.zip)"), tr("Pour le reprendre sur un autre appareil : un fichier .zip avec tous ses sons, à ouvrir là-bas dans Mes projets › Importer.")),
-                    about = listOf("share_project"),
-                )
-            }
-        }
-        // Tour 6, seat A c (E3): a scrollable tail the height of the fade band, so the last line (« Autres fichiers », the
-        // « .zip » line) can scroll fully clear of the fade and never looks covered by the pinned M4A / WAV row.
-        androidx.compose.foundation.layout.Spacer(Modifier.height(SCROLL_FADE))
     }
-        if (scroll.canScrollForward) {
-            androidx.compose.foundation.layout.Box(
-                Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(SCROLL_FADE).testTag("scroll_hint_fade"),
+    val body: @Composable () -> Unit = {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                // Tour 7 lot 5 D3: one title in both modes (the page said other words than the sheet).
+                // Tour 11, MISC-04: the fade alone did not say a button waited below: a hint in words, a touch on it brings
+                // the rest up. Correctif RER: on the fade's band it lay over the last line in sight. Correctif RER-2: on a line
+                // of its own under what scrolls, it took that line from it (« Rien à entendre » fell below the edge). It sits
+                // on the title's line now: it costs no line and lies over nothing. When the title and the hint do not fit side
+                // by side (large text, 200 %), the title keeps the width and the hint goes under it, instead of squeezing the
+                // title to one letter per line.
+                androidx.compose.ui.layout.Layout(content = {
+                    Text(tr("Prêt à partager ?"), // Little room: the title on one line, so that the duration under the name stays in sight.
+                        style = if (short) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                    MoreBelowHint(scroll)
+                }, modifier = Modifier.weight(1f)) { ms, c ->
+                    val free = c.copy(minWidth = 0, minHeight = 0)
+                    val hint = ms.getOrNull(1)?.measure(free)
+                    if (hint == null) {
+                        val t = ms[0].measure(free)
+                        return@Layout layout(c.maxWidth, t.height) { t.placeRelative(0, 0) }
+                    }
+                    if (ms[0].maxIntrinsicWidth(c.maxHeight) + hint.width <= c.maxWidth) {
+                        val t = ms[0].measure(free.copy(maxWidth = c.maxWidth - hint.width))
+                        val h = maxOf(t.height, hint.height)
+                        layout(c.maxWidth, h) {
+                            t.placeRelative(0, (h - t.height) / 2)
+                            hint.placeRelative(c.maxWidth - hint.width, (h - hint.height) / 2)
+                        }
+                    } else {
+                        val t = ms[0].measure(free)
+                        val gap = 4.dp.roundToPx()
+                        layout(c.maxWidth, t.height + gap + hint.height) {
+                            t.placeRelative(0, 0)
+                            hint.placeRelative(-8.dp.roundToPx(), t.height + gap) // its own 8 dp start padding: aligned on the title
+                        }
+                    }
+                }
+                // Phase 36: the Mode simple's « Envoyer » tab is this page: nothing to close.
+                if (!page) IconButton(onClick = actions.close, modifier = Modifier.testTag("share_close")) {
+                    Icon(Icons.Filled.Close, contentDescription = tr("Fermer"), tint = Neon.TextSecondary)
+                }
+            }
+            // C9: the file the last export made, and its folder, right under the title (no need to look for it).
+            ui.done?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary, modifier = Modifier.testTag("share_done")) }
+            // « Partager » renames the project too (a default « Mon projet 3 » becomes the name typed): the label says so.
+            // Lot 6, U16 (seat F a #66): otherwise the label is « Nom » alone (it read « Nom du morceau envoyé », « already
+            // sent? », after a share closed without sending); the line under it says the project keeps its name.
+            // Round 2, n° 26: the name selected at the touch, what is typed replaces it.
+            // Tour 9, F122 (seats t9-02, t9-26): known before exporting, and avoidable: « Renommer aussi le projet » off,
+            // the project keeps its default name.
+            val canRename = ui.projectName?.let { ShareSong.isDefaultName(it) } == true
+            val renames = ui.renameProject && (ui.projectName?.let { shareRenamesProject(it, ui.name) || ShareSong.isDefaultName(it) } ?: true)
+            com.pocketstudio.app.ui.SelectAllTextField(
+                value = ui.name, onValueChange = actions.setName, label = { Text(if (renames) tr("Nom du morceau") else tr("Nom")) },
+                keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
+                modifier = Modifier.fillMaxWidth().testTag("share_name"),
             )
-        }
+            // Testers (lot « tuto 4 »): « Mon projet 1 » became « Mon morceau » without a word.
+            // Tour 9, F122: the sentence is the switch's own label (one line, not two): the bars under it stay whole in sight.
+            val old = ui.projectName?.let { DefaultNames.shown(it).trim() }?.takeIf { it.isNotEmpty() && it != ui.name.trim() }
+            val sentence: (@Composable (Modifier) -> Unit)? = old?.let {
+                { m: Modifier ->
+                    if (renames) Text(tr("« Partager » renomme « %s » en « %s ».", it, ui.name.trim()), style = MaterialTheme.typography.bodySmall,
+                        color = Neon.TextSecondary, modifier = m.testTag("share_renames"))
+                    else Text(tr("Le morceau garde son nom « %s ».", it), style = MaterialTheme.typography.bodySmall,
+                        color = Neon.TextSecondary, modifier = m.testTag("share_keeps_name"))
+                }
+            }
+            // Tour 9 (base-rouges2): the switch row is 48 dp tall; under the name it pushed « Longueur de la boucle » out of
+            // a small phone's sight (« partager » took a scroll, budget 3 touches, G1). It sits under the loop's length now;
+            // the label of the name field above still says whether the project is renamed.
+            val renameRow: @Composable () -> Unit = {
+                Row(
+                    Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                        .toggleable(value = ui.renameProject, role = Role.Switch, onValueChange = actions.renameProject)
+                        .testTag("share_rename_project"),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    if (sentence != null) sentence(Modifier.weight(1f))
+                    else Text(tr("Renommer aussi le morceau"), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+                    Switch(checked = ui.renameProject, onCheckedChange = null, modifier = Modifier.padding(start = 8.dp))
+                }
+            }
+            if (!canRename) sentence?.invoke(Modifier)
+            if (cramped) FormatChips(ui, actions)
+            // How long it lasts, and one last listen (the saturation is checked while it plays).
+            // Tour 8, R (seat 3a #64): one line whole or not at all; the edge cut it under the clock (hi, 130 %) and
+            // « ▶ सुनो » showed as an empty outline.
+            Row(Modifier.layoutId(WHOLE_LINE), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(Modifier.weight(1f)) {
+                    Row(verticalAlignment = Alignment.Bottom) {
+                        Text(shareClock(ui.seconds), style = MonoStyle.copy(fontSize = 22.sp, fontWeight = FontWeight.Bold), color = Neon.Cyan,
+                            modifier = Modifier.testTag("share_duration"))
+                        // Its own column beside the clock: wrapped (130 %), its second line no longer runs into the clock.
+                        Text(
+                            // Lot UI-RESTES, CS-8 (tour 13): one count of parts, the distinct ones, the same on every screen
+                            // (the rows, « avec les reprises : 23 », read as a second number of parts).
+                            // Trap N3, T14 N16: a song whose rows repeat parts says both counts (« 8 passages · 3 parties
+                            // différentes »); the distinct count alone read as the song's length.
+                            if (ui.parts == 0) tr("une partie en boucle")
+                            else if (ui.rows > ui.parts) trCount(ui.rows, "1 passage", "%d passages") + " · " +
+                                trCount(ui.parts, "1 partie différente", "%d parties différentes")
+                            else trCount(ui.parts, "1 partie", "%d parties"),
+                            style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary, modifier = Modifier.padding(start = 10.dp).weight(1f, fill = false),
+                        )
+                    }
+                    // Lot 6, U2 (seat A c): the level said is the one the file will have (its target), not the one heard while
+                    // it played (« streaming (−14) » said of a file aiming at −8,5). Tour 6, control seat Ac-2 (new, screen 40):
+                    // Pro said what played too (« −13,0, comme la musique en streaming » under « Club »): both modes say the
+                    // file's level, with the same words and the same number (E1); the reading heard stays under « détails ».
+                    (ui.exportLufs ?: ui.lufs)?.let { lufs ->
+                        // Plain words first; the units (LUFS, dBTP) under « détails », for whoever knows them.
+                        var details by rememberSaveable { mutableStateOf(false) }
+                        // Tour 6, control seat Ac-3 (screen 45): beside a sentence on two lines, « détails ? » read in its middle
+                        // (« comme la musique de détails ? club »): the sentence whole, then « détails » and its « ? » under it.
+                        Text(
+                            shareSigned(tr("Volume : %s, %s", String.format(com.pocketstudio.model.i18n.I18n.lang.locale, "%.1f", lufs).replace('-', '−'), shareLevelWords(lufs, ui.exportLufs?.let { ui.target?.choice }))),
+                            style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.fillMaxWidth().testTag("share_loudness"),
+                        )
+                        if (!simple) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                if (details) tr("masquer") else tr("détails"), style = MaterialTheme.typography.labelSmall, color = Neon.Cyan,
+                                modifier = Modifier.clickable(role = Role.Button) { details = !details }.padding(6.dp).testTag("share_details"),
+                            )
+                            if (!simple) com.pocketstudio.ui.HelpDot(com.pocketstudio.app.help.Glossary.LUFS, about = listOf("share_details"))
+                        }
+                        if (details && !simple) {
+                            Text(
+                                // Tour 9, F121 (seat t9-22): the reading is the one heard while listening, not the file's.
+                                shareSigned(ui.lufs?.let { heard -> tr("Mesuré pendant l'écoute : %s LUFS · crête %s dBTP", LoudnessTargets.format(heard), ui.truePeakDb?.let { LoudnessTargets.format(it) } ?: "—") }
+                                    ?: tr("%s LUFS · crête %s dBTP", LoudnessTargets.format(lufs), ui.truePeakDb?.let { LoudnessTargets.format(it) } ?: "—")),
+                                style = MonoStyle.copy(fontSize = 12.sp), color = Neon.TextSecondary, modifier = Modifier.testTag("share_loudness_details"),
+                            )
+                        }
+                        if (!simple) ui.lossDb?.let { com.pocketstudio.app.mixer.LossLine(it, Modifier.testTag("share_loss")) }
+                        // Lot L19 (LOT-AIDE-1): the Mode simple has no LossLine; it is told when the volume aimed at is not reached.
+                        if (simple) ui.short?.let {
+                            Text(it, style = MaterialTheme.typography.bodySmall, color = Neon.Amber, modifier = Modifier.fillMaxWidth().testTag("share_short"))
+                        }
+                    }
+                }
+                // Lot F31, SEA-64: the pill's rounded ends are clipped out of its touch area; the box around it takes a touch
+                // there (the button, hit first, keeps its own), so anywhere on « Écouter » plays.
+                androidx.compose.foundation.layout.Box(
+                    Modifier.pointerInput(actions.listen) { detectTapGestures(onTap = { actions.listen() }) },
+                ) {
+                    OutlinedButton(onClick = actions.listen, modifier = Modifier.heightIn(min = 48.dp).testTag("share_listen")) {
+                        Icon(if (ui.playing) Icons.Filled.Stop else Icons.Filled.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Text(" " + if (ui.playing) tr("Arrêter") else tr("Écouter"), maxLines = 1)
+                    }
+                }
+            }
+            // G1: how long the loop sent lasts, set where the song leaves (it was five levels away, under Mix › « Avancé », and
+            // out of reach in the Mode simple); the duration above follows at once.
+            ui.loop?.let { loop ->
+                Column(Modifier.testTag("share_loop")) {
+                    Text(tr("Longueur de la boucle"), style = MaterialTheme.typography.bodyMedium)
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        loop.options.forEach { bars ->
+                            val label = trCount(bars, "%d mesure", "%d mesures")
+                            FilterChip(
+                                selected = loop.bars == bars, onClick = { actions.setLoopBars(bars) }, enabled = !ui.running,
+                                // The number alone on the chip (four fit a phone's line); TalkBack hears « 16 mesures ».
+                                label = { Text("$bars", color = sharePillInk(loop.bars == bars), modifier = Modifier.semantics { contentDescription = label }) },
+                                colors = sharePillColors(), modifier = Modifier.heightIn(min = 48.dp).testTag("share_bars_$bars"),
+                            )
+                        }
+                    }
+                }
+            }
+            if (canRename) renameRow()
+            // Audit ultra round 3 (n° 10, seats A d 3, F b 26): the target chosen here, where the song leaves (it was only
+            // said, « se règle dans Mix », and only once set there). The same setting as Mix's. Pro keeps it above the checks.
+            // Tour 7 lot 5 D3: the same plain target chips in both modes (Pro's LUFS stay in Mix and under « détails »).
+            if (!simple || ui.checks.isEmpty()) ui.target?.let { SimpleTargetPicker(it, actions.chooseTarget, enabled = !ui.running) }
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = (if (ui.checks.isEmpty()) Modifier.layoutId(WHOLE_LINE) else Modifier).testTag("share_checks")) {
+                if (ui.checks.isEmpty()) {
+                    CheckLine(Icons.Filled.CheckCircle, Neon.Acid, tr("Tout est prêt : aucun solo oublié, aucune piste coupée."), "share_check_ok", merged = true)
+                }
+                ui.checks.forEach { check -> CheckRow(check, ui, actions, simple) }
+            }
+            // Tour 6, seat A c (E1): in the Mode simple, a warning (« Rien à entendre »…) keeps its place at the top of what
+            // scrolls and the target comes under it; with nothing to fix, the target comes first, in sight when the page
+            // opens (control seat Ac-2: under « Tout est prêt » it fell below the edge on a phone): two touches, no scroll.
+            if (simple && ui.checks.isNotEmpty()) ui.target?.let { SimpleTargetPicker(it, actions.chooseTarget, enabled = !ui.running) }
+            OutlinedButton(onClick = actions.video, enabled = !ui.running, modifier = Modifier.layoutId(WHOLE_LINE).fillMaxWidth().heightIn(min = 48.dp).testTag("share_video")) {
+                Icon(Icons.Filled.Movie, contentDescription = null, modifier = Modifier.size(18.dp))
+                Text("  " + tr("Vidéo pour les réseaux · 30 s"), maxLines = 2, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+            }
+            // The formats' « ? » sits here, at the end of the line about the other formats: beside the M4A / WAV
+            // chips it did not fit a 360 dp phone and fell alone on a line of its own.
+            Row(Modifier.layoutId(WHOLE_LINE), verticalAlignment = Alignment.CenterVertically) {
+            // Chantier 2 (G3): the shared link row. Lot 2: the Mode simple has no Mix (the line takes it to the full mode).
+            com.pocketstudio.ui.LinkRow(
+                tr("Autres fichiers"), onClick = actions.otherExports, modifier = Modifier.weight(1f).testTag("share_other"), icon = Icons.Filled.LibraryMusic,
+                subtitle = if (simple) tr("Piste par piste, MIDI, FLAC… (passe en mode Pro)") else tr("Piste par piste, MIDI, FLAC… dans Mix"),
+                subtitleModifier = Modifier.testTag("share_other_where"),
+            )
+                com.pocketstudio.ui.HelpDot(com.pocketstudio.app.help.Glossary.FORMATS, about = listOf("share_format_*"))
+            }
+            // Audit ultra round 3 (n° 13, seat F d 22, 61): the project itself, to go on with it elsewhere, where one sends
+            // (it was only in Mes projets › ⋯).
+            actions.sendProject?.let { send ->
+                Row(Modifier.layoutId(WHOLE_LINE), verticalAlignment = Alignment.CenterVertically) {
+                    // Tour 6, seat A c (E6): one touch here opens Android's share menu (it sends the .zip, it does not save it
+                    // on its own): the line says « Partager » (the app's one verb, answer 1A), so the word matches what the touch does.
+                    com.pocketstudio.ui.LinkRow(
+                        tr("Partager le morceau (.zip)"), onClick = send, modifier = Modifier.weight(1f).testTag("share_project"), icon = Icons.Filled.Archive,
+                        subtitle = tr("Pour un autre appareil ou une copie de sécurité"), enabled = !ui.running,
+                    )
+                    // Round 3 integration: its « ? », as the other exports' line has one (what a project file is, where it opens).
+                    com.pocketstudio.ui.HelpDot(
+                        com.pocketstudio.ui.Help(tr("Partager le morceau (.zip)"), tr("Pour le reprendre sur un autre appareil : un fichier .zip avec tous ses sons, à ouvrir là-bas dans Mes projets › Importer.")),
+                        about = listOf("share_project"),
+                    )
+                }
+            }
+            // Tour 6, seat A c (E3): a scrollable tail the height of the fade band, so the last line (« Autres fichiers », the
+            // « .zip » line) can scroll fully clear of the fade and never looks covered by the pinned M4A / WAV row.
+            androidx.compose.foundation.layout.Spacer(Modifier.height(SCROLL_FADE))
     }
+    val footer: @Composable () -> Unit = {
+    Column(Modifier.fillMaxWidth().onSizeChanged { if (it.height != footerPx) footerPx = it.height }, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         // Testers (lot « tuto 4 »): M4A or WAV stays in sight with « Partager » (a short page, the tutorial's
         // panel under it, cut the chips in half at the scroll's edge).
         if (!cramped) FormatChips(ui, actions, Modifier.padding(horizontal = 20.dp))
         ui.rightsProject?.let { com.pocketstudio.app.remix.RightsLine(it, Modifier.padding(horizontal = 20.dp, vertical = 4.dp)) }
+        // Lot F30, DIALOG-66: an export running (this sheet's, or a video's, a stems' made elsewhere) is said in words over
+        // « Partager », its progress with it, and « Partager » waits for it: a greyed button alone said nothing.
+        val elsewhere by ExportRun.state.collectAsStateWithLifecycle()
+        val busy = ui.running || elsewhere != null
+        if (busy) {
+            val percent = elsewhere?.let { " · ${(it.fraction * 100).roundToInt()} %" }.orEmpty()
+            Text(
+                tr("Un export est déjà en cours : attends qu'il finisse pour partager.") + percent,
+                style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary,
+                modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp).testTag("share_running"),
+            )
+        }
         Button(
-            onClick = actions.share, enabled = ui.name.isNotBlank() && !ui.running,
+            onClick = actions.share, enabled = ui.name.isNotBlank() && !busy,
             // Tour 10 (N23): while it exports, « Partager » still reads (4.5:1), on a grey panel instead of the dimmed orange.
             colors = androidx.compose.material3.ButtonDefaults.buttonColors(
                 disabledContainerColor = Neon.SurfaceHigh, disabledContentColor = Neon.TextPrimary,
@@ -702,6 +723,47 @@ fun ShareSheetContent(
         // G2 (recette tel-03: « bloqué » once the file was sent): the files made, right under « Partager », in sight
         // without scrolling in both modes (it was the last line of what scrolls, drawn as a plain sentence).
         MyExportsButton("share_my_exports", Modifier.padding(horizontal = 20.dp), compact = short)
+    }
+    }
+    if (pinned) {
+    androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth().weight(1f, fill = false).layout { measurable, c ->
+        val h = if (c.hasBoundedHeight) snapHeight(stops, topPad.roundToPx(), c.maxHeight) else c.maxHeight
+        val p = measurable.measure(c.copy(minHeight = minOf(c.minHeight, h), maxHeight = h))
+        // Tour 8, captures8: the scrollable tail is there for a sheet that scrolls; when all of it fits (nothing to
+        // scroll), the sheet ends at its last line and the tail no longer leaves an empty band above M4A / WAV.
+        val lines = stops.lines
+        val fits = lines.size >= 2 && topPad.roundToPx() + lines.last().bottom <= p.height
+        val shown = if (fits) maxOf(c.minHeight, topPad.roundToPx() + lines[lines.size - 2].bottom) else p.height
+        layout(p.width, shown) { p.place(0, 0) }
+    }) {
+    SnapColumn(
+        Modifier.fillMaxWidth().fadingVerticalEdges(scroll, SCROLL_FADE).verticalScroll(scroll).padding(horizontal = 20.dp).padding(top = topPad),
+        gap = 12.dp, onStops = { if (it != stops) stops = it }, content = body,
+    )
+        if (scroll.canScrollForward) {
+            androidx.compose.foundation.layout.Box(
+                Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(SCROLL_FADE).testTag("scroll_hint_fade"),
+            )
+        }
+    }
+        footer()
+    } else {
+        // The same snap as when pinned: the bottom edge ends where a line ends, never across a whole line.
+        Column(
+            Modifier.fillMaxWidth().layout { measurable, c ->
+                val h = if (c.hasBoundedHeight) snapHeight(stops, topPad.roundToPx(), c.maxHeight) else c.maxHeight
+                val p = measurable.measure(c.copy(minHeight = minOf(c.minHeight, h), maxHeight = h))
+                layout(p.width, p.height) { p.place(0, 0) }
+            }.fadingVerticalEdges(scroll, SCROLL_FADE).verticalScroll(scroll),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            SnapColumn(
+                Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(top = topPad),
+                gap = 12.dp, onStops = { if (it != stops) stops = it }, content = body,
+            )
+            footer()
+        }
+    }
     }
     }
 }
@@ -1045,6 +1107,8 @@ fun ShareSheetRoute(
     // F09, SEA-61: a FLAC picked in Mix is sent as is (M4A and WAV already reach [prefs] above), until a chip is touched.
     var picked by rememberSaveable(rhythmVm.projectId) { mutableStateOf<ExportFormat?>(null) }
     val format = shareFormat(picked, export.formatChosen, export.format, prefs.format)
+    // Lot F31, SEA-66: the format shown here is the Mix's too, so going from Simple to Pro keeps it (FLAC stays a Mix pick).
+    LaunchedEffect(format) { if (format != ExportFormat.Flac && rhythmVm.export.value.format != format) rhythmVm.setExportFormat(format) }
     val levels = shareLevels(project, loudness, hard)
     // Lot CAPTURES-SUITE, R2: in a course (the tuto drill), the target said is the course style's, the one exported.
     val courseStyle = rhythmVm.courseStyleForTest
@@ -1069,8 +1133,8 @@ fun ShareSheetRoute(
             renameProject = { renameChoice = it },
             setFormat = { picked = it; prefs.choose(it) },
             share = {
-                if (export.running) {
-                    Toast.makeText(context, tr("Un partage est déjà en cours : attends qu'il finisse."), Toast.LENGTH_SHORT).show()
+                if (export.running || ExportRun.state.value != null) {
+                    Toast.makeText(context, tr("Un export est déjà en cours : attends qu'il finisse pour partager."), Toast.LENGTH_SHORT).show()
                 } else {
                     val clean = name.trim()
                     if (renameOn && shareRenamesProject(project.name, clean)) rhythmVm.renameProject(clean)

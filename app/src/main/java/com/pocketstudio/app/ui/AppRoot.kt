@@ -243,6 +243,12 @@ internal fun NoticeDialog(
         // Coquille4 (ScreenScanTest census): the notice's sentence says what « Allonger le morceau » is for.
         // Tour 11, mo30-Remix: at a big font on a phone lying down the sentence scrolls instead of being cut.
         text = {
+            // Lot REMIX-3, DIALOG-134: the window sits at the bottom of the screen, « Compris » under the thumb.
+            val view = androidx.compose.ui.platform.LocalView.current
+            androidx.compose.runtime.SideEffect {
+                generateSequence(view.parent) { it.parent }.filterIsInstance<androidx.compose.ui.window.DialogWindowProvider>().firstOrNull()
+                    ?.window?.setGravity(android.view.Gravity.BOTTOM or android.view.Gravity.CENTER_HORIZONTAL)
+            }
             val about = if (lengthen) Modifier.semantics(properties = { set(com.pocketstudio.ui.HelpAbout, listOf("notice_lengthen")) }) else Modifier
             Text(text, modifier = about.verticalScroll(androidx.compose.foundation.rememberScrollState()))
         },

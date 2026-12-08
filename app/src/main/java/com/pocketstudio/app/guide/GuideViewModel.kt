@@ -207,9 +207,11 @@ class GuideViewModel(
                     return@collectLatest  // the edit brings the project round again
                 }
                 val now = clock()
-                val r = withContext(worker) { GuideAnalyzer.analyze(p, s, now) }
+                // F56, CMA-63: a solo is someone listening on purpose: its card waits for the end of the plan.
+                val read = soloWaits(p, now)
+                val r = withContext(worker) { GuideAnalyzer.analyze(read, s, now) }
                 // The Mode simple folds the other stages under « Aller plus loin »: they come from the whole parcours.
-                val full = if (s) withContext(worker) { GuideAnalyzer.analyze(p, false, now) } else null
+                val full = if (s) withContext(worker) { GuideAnalyzer.analyze(read, false, now) } else null
                 // The song's sound signature once (a JSON of the whole song, G5 review): both checks read it.
                 val (fresh, levels) = withContext(worker) {
                     val m = p.guide.measures
@@ -417,6 +419,15 @@ class GuideViewModel(
     @Volatile var edits = 0
         private set
 
+    /**
+     * F56, CMA-63: the solo's alert put off while it is still to decide (only for the analysis, never
+     * saved): a solo switched on is wanted, it neither leads the Guide (« À corriger ») nor takes its
+     * step back; it comes up once the rest of the plan is decided (before sharing).
+     */
+    private fun soloWaits(p: Project, now: Long): Project =
+        if (p.guide.statusOf(SOLO) != GuideStatus.TODO || p.guide.refused(SOLO)) p
+        else p.copy(guide = p.guide.withStatus(SOLO, GuideStatus.LATER, now).copy(lastUsed = p.guide.lastUsed))
+
     /** [levels]: the tracks' levels were measured on the song as it is (G4 review: the balance is heard only then). */
     private fun uiOf(r: GuideReport, p: Project, full: GuideReport? = null, now: Long = 0L, levels: Boolean = false): GuideUi {
         val undoable = p.guide.history.filter { !it.reverted }.map { it.card }.toSet()
@@ -460,7 +471,7 @@ class GuideViewModel(
         val back = p.guide.lastUsed > 0 && now - p.guide.lastUsed >= GuideAnalyzer.DAY_MS
         return GuideUi(
             loading = false, header = r.header, summary = r.summary, percent = r.percent, done = r.done, total = r.applicable, toDecide = r.toDecide,
-            next = r.next?.let(::cardUi), alerts = r.alerts.map(::cardUi), plan = plan,
+            next = r.next?.let(::cardUi), alerts = r.alerts.filter { it.card.id != SOLO || r.next?.card?.id == SOLO }.map(::cardUi), plan = plan,
             cards = (furtherCards + r.alerts + applicable).associate { it.card.id to cardUi(it) }, sheets = r.sheets, facts = r.facts, simple = r.simple,
             step = step, further = planOf(furtherCards, false), back = back,
         )
@@ -518,6 +529,8 @@ class GuideViewModel(
 
         /** « Ton morceau est prêt » (G5): the first card of a song just made. */
         const val READY = com.pocketstudio.model.guide.GuideStart.READY
+        /** F56, CMA-63: the card of a solo left on. */
+        const val SOLO = "alert.mix.solo"
 
         /** The screen [GuideOpen.spot] of a [com.pocketstudio.model.guide.GuideAction.PLAY]: the song plays ([GuideOpen.target] "drop" or "start"). */
         const val PLAY = "play"

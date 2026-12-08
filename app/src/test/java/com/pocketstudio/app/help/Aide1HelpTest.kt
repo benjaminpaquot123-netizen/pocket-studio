@@ -54,4 +54,19 @@ class Aide1HelpTest {
         compose.onNode(hasText("« Tout couper »", substring = true)).assertIsDisplayed()
         compose.onNode(hasText("Pad Live", substring = true)).assertDoesNotExist()
     }
+
+    /**
+     * CMA-96. Acceptance: « En mode Simple, l'aide des briques cite le chemin que je vois en Simple, pas « Structure >
+     * Parties » du mode Pro. » The Pro help keeps its path.
+     */
+    @Test
+    fun theBrickHelpFollowsTheMode() {
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        SettingsStore.update(context) { it.copy(simpleMode = true) }
+        val simple = Glossary.BRICK.text
+        assertFalse("Mode simple: the brick help names the Pro path: $simple", "Structure" in simple)
+        assertTrue("Mode simple: the brick help names « Mon morceau »: $simple", "Mon morceau" in simple)
+        SettingsStore.update(context) { it.copy(simpleMode = false) }
+        assertTrue("Mode Pro: the brick help keeps its path", "Structure › Parties" in Glossary.BRICK.text)
+    }
 }

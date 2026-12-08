@@ -65,7 +65,13 @@ class SoundBrowserCurrentTest {
         compose.waitForIdle()
         compose.onNodeWithTag("synth_sounds_shelf_mine").performClick()
         compose.waitForIdle()
+        // DIALOG-83 (lot F32): a sound of its own (current null) is not replaced without asking.
+        compose.mainClock.autoAdvance = false
         compose.onNodeWithTag("synth_sounds_fav_0").performClick()
+        repeat(5) { compose.mainClock.advanceTimeBy(200); org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle() }
+        compose.onNodeWithTag("synth_sounds_pick_ok").performClick()
+        repeat(5) { compose.mainClock.advanceTimeBy(200); org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle() }
+        compose.mainClock.autoAdvance = true
         org.junit.Assert.assertEquals(0, picked)
         compose.onNodeWithTag("synth_sounds_sound_remove_0").performClick()
         org.junit.Assert.assertEquals(0, removed)

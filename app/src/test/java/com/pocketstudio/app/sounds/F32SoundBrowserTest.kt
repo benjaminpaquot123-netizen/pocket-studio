@@ -1,6 +1,10 @@
 package com.pocketstudio.app.sounds
 
 import android.os.Looper
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsNode
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -8,7 +12,8 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.text.AnnotatedString
 import com.pocketstudio.app.library.ShelfBrowser
 import com.pocketstudio.app.library.ShelfBrowserActions
 import com.pocketstudio.app.library.ShelfBrowserUi
@@ -21,6 +26,7 @@ import com.pocketstudio.model.i18n.I18n
 import com.pocketstudio.model.i18n.Lang
 import com.pocketstudio.ui.PocketStudioTheme
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -135,22 +141,34 @@ class F32SoundBrowserTest {
                     deleteFavorite = { removed = it }, saveNamed = { saved = it }, nextName = "Mon son 1"))
             }
         }
-        compose.mainClock.autoAdvance = false
-        compose.onNodeWithTag("synth_sounds_save").performClick()
-        settle()
-        compose.onNodeWithTag("synth_sounds_name_field").performTextReplacement("Pluie")
-        settle()
-        compose.onNodeWithTag("synth_sounds_name_ok").performClick()
-        settle()
-        // Not kept, nothing removed: the app says the name is taken, offers to replace, the name typed still there.
-        assertEquals(null, saved)
-        assertEquals(-1, removed)
-        compose.onNodeWithTag("synth_sounds_name_field").assertTextContains("Pluie")
-        compose.onNodeWithTag("synth_sounds_name_taken").assertTextContains("Pluie", substring = true)
-        compose.onNodeWithTag("synth_sounds_name_replace").performClick()
-        settle()
-        assertEquals(1, removed)
-        assertEquals("Pluie", saved)
-        compose.mainClock.autoAdvance = true
+        // A text field in a Compose dialog never lets Compose rest under Robolectric (Tour3RenameIdleTest): no implicit
+        // wait while the window is open, frames go by instead.
+        compose.runWithoutImplicitWait {
+            // Below the folders, off the test window: touched through its action.
+            compose.runOnUiThread { node("synth_sounds_save").config[SemanticsActions.OnClick].action!!() }
+            frames()
+            compose.runOnUiThread { node("synth_sounds_name_field").config[SemanticsActions.SetText].action!!(AnnotatedString("Pluie")) }
+            frames()
+            compose.runOnUiThread { node("synth_sounds_name_ok").config[SemanticsActions.OnClick].action!!() }
+            frames()
+            // Not kept, nothing removed: the app says the name is taken, offers to replace, the name typed still there.
+            assertEquals(null, saved)
+            assertEquals(-1, removed)
+            assertEquals("Pluie", node("synth_sounds_name_field").config.getOrNull(SemanticsProperties.EditableText)?.text)
+            val said = node("synth_sounds_name_taken").config.getOrNull(SemanticsProperties.Text).orEmpty().joinToString { it.text }
+            assertTrue(said, said.contains("Pluie"))
+            compose.runOnUiThread { node("synth_sounds_name_replace").config[SemanticsActions.OnClick].action!!() }
+            frames()
+            assertEquals(1, removed)
+            assertEquals("Pluie", saved)
+        }
+    }
+
+    private fun node(tag: String): SemanticsNode =
+        compose.onAllNodesWithTag(tag).fetchSemanticsNodes(atLeastOneRootRequired = false).firstOrNull() ?: error("$tag absent")
+
+    private fun frames() = repeat(6) {
+        compose.mainClock.advanceTimeByFrame()
+        shadowOf(Looper.getMainLooper()).idle()
     }
 }

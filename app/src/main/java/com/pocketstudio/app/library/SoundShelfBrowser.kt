@@ -370,7 +370,8 @@ fun ShelfBrowser(ui: ShelfBrowserUi, actions: ShelfBrowserActions, modifier: Mod
                         if (favorites.isNotEmpty()) FolderRow(FAVORITES, tr("Favoris"), favorites.size, "${ui.tag}_favorites") { at = FAVORITES }
                         if (!ui.mine.isNullOrEmpty()) FolderRow(MINE, ui.mineTitle ?: tr("Ma bibliothèque"), ui.mine.size, "${ui.tag}_shelf_mine") { at = MINE }
                         ui.shelves.forEach { s -> FolderRow(s.title, shelfTitle(s.title), s.count, "${ui.tag}_folder_${s.id}") { at = s.id } }
-                        if (favorites.isEmpty()) Text(tr("Touche ☆ sur un son pour le retrouver dans « Favoris »."),
+                        // DIALOG-84 (lot F32): said only where the tiles have a ☆ (the ready-made synth sounds have none).
+                        if (favorites.isEmpty() && all.isNotEmpty()) Text(tr("Touche ☆ sur un son pour le retrouver dans « Favoris »."),
                             style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
                     }
                     else -> {

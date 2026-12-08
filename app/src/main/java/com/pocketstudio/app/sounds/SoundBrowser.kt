@@ -123,6 +123,7 @@ fun SoundBrowser(ui: SoundBrowserUi) {
         else -> ui.family?.takeIf { it in ui.categories } ?: ui.categories.firstOrNull()
     }
     var naming by androidx.compose.runtime.saveable.rememberSaveable(stateSaver = NameAsk.Saver) { mutableStateOf<NameAsk?>(null) }
+    var confirmPick by rememberSaveable { mutableStateOf<Int?>(null) }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.testTag(ui.tag)) {
         ShelfBrowser(
             ShelfBrowserUi(
@@ -134,7 +135,16 @@ fun SoundBrowser(ui: SoundBrowserUi) {
                 tileTag = { o -> (o.ref as? SoundRef.Preset)?.let { r -> if (r.saved) "${ui.tag}_fav_${r.index}" else "${ui.tag}_${r.index}" }.orEmpty() },
             ),
             ShelfBrowserActions(
-                choose = { o -> (o.ref as? SoundRef.Preset)?.let { r -> if (r.saved) ui.pickFavorite(r.index) else ui.pick(r.index) } },
+                // DIALOG-83 (lot F32): a kept sound over a sound neither in the list nor kept (knobs turned) asks first.
+                choose = { o ->
+                    (o.ref as? SoundRef.Preset)?.let { r ->
+                        when {
+                            !r.saved -> ui.pick(r.index)
+                            ui.extras && ui.current == null -> confirmPick = r.index
+                            else -> ui.pickFavorite(r.index)
+                        }
+                    }
+                },
                 remove = { o -> (o.ref as? SoundRef.Preset)?.takeIf { it.saved }?.let { ui.deleteFavorite(it.index) } },
             ),
         )
@@ -170,11 +180,36 @@ fun SoundBrowser(ui: SoundBrowserUi) {
             KeptNameDialog(
                 title = if (ask.index < 0) tr("Garder ce son") else tr("Renommer le son"),
                 start = ask.name, tag = ui.tag,
-                done = { name ->
+                // DIALOG-90 (lot F32): the kept sound a name is taken by (never the one renamed).
+                takenBy = { name -> ui.favorites.indexOfFirst { it.name == name }.takeIf { it >= 0 && it != ask.index } },
+                done = { name, replaced ->
                     naming = null
-                    if (ask.index < 0) ui.saveNamed?.invoke(name) else ui.rename?.invoke(ask.index, name)
+                    var renamed = ask.index
+                    if (replaced != null) {
+                        ui.deleteFavorite(replaced)
+                        if (replaced < renamed) renamed--
+                    }
+                    if (ask.index < 0) ui.saveNamed?.invoke(name) else ui.rename?.invoke(renamed, name)
                 },
                 cancel = { naming = null },
+            )
+        }
+        confirmPick?.let { i ->
+            val kept = ui.favorites.getOrNull(i)
+            if (kept == null) confirmPick = null else com.pocketstudio.ui.ScaledAlertDialog(
+                onDismissRequest = { confirmPick = null },
+                title = { Text(tr("Changer de son ?")) },
+                text = { Text(tr("Ton son actuel n'est pas gardé : le remplacer par « %s » ?", kept.name)) },
+                confirmButton = {
+                    androidx.compose.material3.TextButton(
+                        onClick = { confirmPick = null; ui.pickFavorite(i) },
+                        modifier = Modifier.heightIn(min = 48.dp).testTag("${ui.tag}_pick_ok"),
+                    ) { Text(tr("Remplacer")) }
+                },
+                dismissButton = {
+                    androidx.compose.material3.TextButton(onClick = { confirmPick = null }, modifier = Modifier.heightIn(min = 48.dp).testTag("${ui.tag}_pick_cancel")) { Text(tr("Annuler")) }
+                },
+                modifier = Modifier.testTag("${ui.tag}_pick_dialog"),
             )
         }
         if (ui.extras && ui.favorites.isEmpty()) {
@@ -193,22 +228,42 @@ private data class NameAsk(val index: Int, val name: String) {
     }
 }
 
-/** « Garder ce son » / « Renommer le son »: its name, typed (n° 35), « Garder » or « Annuler ». */
+/**
+ * « Garder ce son » / « Renommer le son »: its name, typed (n° 35), « Garder » or « Annuler ». A name taken by
+ * another kept sound ([takenBy]: its index) is said, the name typed kept, and « Remplacer » offered (DIALOG-90).
+ */
 @Composable
-private fun KeptNameDialog(title: String, start: String, tag: String, done: (String) -> Unit, cancel: () -> Unit) {
-    var text by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(start) }
+private fun KeptNameDialog(title: String, start: String, tag: String, takenBy: (String) -> Int?, done: (String, Int?) -> Unit, cancel: () -> Unit) {
+    var text by rememberSaveable { mutableStateOf(start) }
+    var clash by rememberSaveable { mutableStateOf<String?>(null) }
+    val clean = com.pocketstudio.model.Favorites.cleanName(text)
     // At the interface's size, as every window (ScaledWindowsTest).
     com.pocketstudio.ui.ScaledAlertDialog(
         onDismissRequest = cancel,
         title = { Text(title) },
         text = {
-            KeptNameField(text, { text = it }, tag)
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                KeptNameField(text, { text = it; clash = null }, tag)
+                clash?.let {
+                    Text(
+                        tr("Un son gardé s'appelle déjà « %s » : le remplacer ?", it), style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.error, modifier = Modifier.testTag("${tag}_name_taken"),
+                    )
+                }
+            }
         },
         confirmButton = {
-            androidx.compose.material3.TextButton(
-                onClick = { done(text) }, enabled = com.pocketstudio.model.Favorites.cleanName(text) != null,
-                modifier = Modifier.heightIn(min = 48.dp).testTag("${tag}_name_ok"),
-            ) { Text(tr("Garder")) }
+            if (clash != null && clash == clean) {
+                androidx.compose.material3.TextButton(
+                    onClick = { clash?.let { c -> done(c, takenBy(c)) } },
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("${tag}_name_replace"),
+                ) { Text(tr("Remplacer")) }
+            } else {
+                androidx.compose.material3.TextButton(
+                    onClick = { clean?.let { c -> if (takenBy(c) != null) clash = c else done(c, null) } }, enabled = clean != null,
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("${tag}_name_ok"),
+                ) { Text(tr("Garder")) }
+            }
         },
         dismissButton = {
             androidx.compose.material3.TextButton(onClick = cancel, modifier = Modifier.heightIn(min = 48.dp).testTag("${tag}_name_cancel")) { Text(tr("Annuler")) }

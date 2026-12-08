@@ -92,6 +92,8 @@ object I18n {
         "common", "home", "rhythm", "song", "synth", "audio", "mixer", "tools", "model", "finish", "master", "parts", "record",
         "write", "instruments", "learn", "nav", "bugreport", "guide", "a11y", "brand", "plurals", "listen", "tuto", "mixsimple", "retours",
         "remixvoix",
+        // Lot F32 (BIBLIO 2): kept sounds, asked before replacing.
+        "f32",
         // Fin 8 (2026-11-02): mute / solo icons, « Piocher dans la chanson », the tuto demos.
         "fin8",
         "remixroute",

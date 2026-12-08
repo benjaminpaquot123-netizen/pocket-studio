@@ -1315,7 +1315,6 @@ internal fun RenameSceneDialog(index: Int, current: String, onDone: (String) -> 
     )
 }
 
-/** A part's stored name as the naming field shows it: a section in the app's language (« Ritornello »), any other name as typed. */
 /** F39, SEA-10: the song's plan, consecutive repeats folded: « Intro → Couplet ×2 → Refrain ». */
 internal fun songOutlineWords(names: List<String>): String {
     val runs = mutableListOf<Pair<String, Int>>()
@@ -1327,6 +1326,7 @@ internal fun songOutlineWords(names: List<String>): String {
 internal fun copySaidText(title: String): String =
     tr("Copie de « %s » ajoutée juste après. Elle est liée : changer l'une change l'autre (« Celle-ci seulement » la rend à part).", title)
 
+/** A part's stored name as the naming field shows it: a section in the app's language (« Ritornello »), any other name as typed. */
 internal fun shownSection(stored: String): String = Scene.shownLabel(stored)
 
 /** What the naming field holds, as the part keeps it: a section said in the app's language back to its section (« Refrain »). */

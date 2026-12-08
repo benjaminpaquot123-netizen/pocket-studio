@@ -151,23 +151,47 @@ class F31bShareTabTest {
         assertEquals("« Envoyer » opened again where it was left, not at its top", 0f, after)
     }
 
+    private fun scrollBy(px: Float) {
+        compose.onAllNodes(scrolls, useUnmergedTree = true).fetchSemanticsNodes().forEach { n ->
+            n.config.getOrNull(SemanticsActions.ScrollBy)?.action?.invoke(0f, px)
+        }
+        compose.waitForIdle()
+    }
+
+    /** Scrolled from the top down, 10 px at a time (a line nearly the screen's height is whole for a few px only): each line must read whole at some point, never under M4A / WAV. */
     private fun linesReadWhole(simple: Boolean) {
         show(simple)
         val bad = mutableListOf<String>()
         sweep { at ->
-            scrollToEnd()
-            val chips = nodes().filter { it.config.getOrNull(SemanticsProperties.TestTag)?.startsWith("share_format_") == true }.map { it.boundsInRoot }
-            val lines = listOfNotNull(
-                tagged("share_other")?.let { "Autres fichiers" to it },
-                nodes().firstOrNull { it.config.getOrNull(HelpAbout)?.contains("share_format_*") == true }?.let { "its ?" to it },
-                tagged("share_project")?.let { "Partager le morceau (.zip)" to it },
-                nodes().firstOrNull { it.config.getOrNull(HelpAbout)?.contains("share_project") == true }?.let { "its ?" to it },
-            )
-            if (lines.size < 4) bad += "$at: ${lines.size} of 4 found"
-            lines.forEach { (what, n) ->
-                if (!whole(n)) bad += "$at: « $what » ${n.boundsInRoot.height.toInt()} of ${n.size.height} px in sight"
-                chips.firstOrNull { it.overlaps(full(n)) && !it.intersect(full(n)).isEmpty }?.let { bad += "$at: « $what » under M4A / WAV" }
+            scrollBy(-100_000f)
+            val seen = HashMap<String, Boolean>()
+            val under = HashSet<String>()
+            var last = -1f
+            for (step in 0 until 400) {
+                val now = compose.onAllNodes(scrolls, useUnmergedTree = true).fetchSemanticsNodes()
+                    .sumOf { it.config[SemanticsProperties.VerticalScrollAxisRange].value().toDouble() }.toFloat()
+                if (now == last) break
+                last = now
+                val chips = nodes().filter { it.config.getOrNull(SemanticsProperties.TestTag)?.startsWith("share_format_") == true }
+                    .map { it.boundsInRoot }.filter { !it.isEmpty }
+                val lines = listOfNotNull(
+                    tagged("share_other")?.let { "Autres fichiers" to it },
+                    nodes().firstOrNull { it.config.getOrNull(HelpAbout)?.contains("share_format_*") == true }?.let { "its first ?" to it },
+                    tagged("share_project")?.let { "Partager le morceau (.zip)" to it },
+                    nodes().firstOrNull { it.config.getOrNull(HelpAbout)?.contains("share_project") == true }?.let { "its second ?" to it },
+                )
+                lines.forEach { (what, n) ->
+                    // Taller than the whole screen (200 dp at 200 %): it fills the screen at some point instead.
+                    val frame = compose.onAllNodes(scrolls, useUnmergedTree = true).fetchSemanticsNodes().maxOfOrNull { it.boundsInRoot.height } ?: 0f
+                    seen[what] = (seen[what] ?: false) || whole(n) || (n.size.height > frame && n.boundsInRoot.height >= frame - 1f)
+                    val shown = n.boundsInRoot
+                    if (!shown.isEmpty && chips.any { !it.intersect(shown).isEmpty && it.intersect(shown).height > 1f }) under += what
+                }
+                scrollBy(10f)
             }
+            if (seen.size < 4) bad += "$at: ${seen.size} of 4 found"
+            seen.filterValues { !it }.keys.forEach { bad += "$at: « $it » never whole in sight" }
+            under.forEach { bad += "$at: « $it » under M4A / WAV" }
         }
         assertTrue("lines not read whole once scrolled:\n" + bad.joinToString("\n"), bad.isEmpty())
     }

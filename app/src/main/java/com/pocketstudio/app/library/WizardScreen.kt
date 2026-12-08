@@ -148,9 +148,12 @@ private class Listening(val playing: SoundRef?, val preparing: SoundRef?)
 
 private val LocalListening = staticCompositionLocalOf { Listening(null, null) }
 
-/** ▶ to hear [ref], ■ while it plays, a small wheel while it is prepared; with [label], a button. */
+/**
+ * ▶ to hear [ref], ■ while it plays, a small wheel while it is prepared; with [label], a button. [what] is what TalkBack
+ * adds to « Écouter » (lot F27-B, DIALOG-19: the styles' ▶ all said « Écouter », none said which style it plays).
+ */
 @Composable
-private fun ListenButton(ref: SoundRef, onClick: () -> Unit, modifier: Modifier = Modifier, label: String? = null) {
+private fun ListenButton(ref: SoundRef, onClick: () -> Unit, modifier: Modifier = Modifier, label: String? = null, what: String? = null) {
     val listening = LocalListening.current
     val icon: @Composable () -> Unit = {
         when (ref) {
@@ -158,7 +161,7 @@ private fun ListenButton(ref: SoundRef, onClick: () -> Unit, modifier: Modifier 
                 Modifier.size(18.dp).semantics { contentDescription = tr("Préparation de l'écoute") }, strokeWidth = 2.dp, color = Neon.Cyan,
             )
             listening.playing -> Icon(Icons.Filled.Stop, contentDescription = tr("Arrêter l'écoute"), tint = Neon.Cyan)
-            else -> Icon(Icons.Filled.PlayArrow, contentDescription = tr("Écouter"), tint = Neon.Cyan)
+            else -> Icon(Icons.Filled.PlayArrow, contentDescription = listOfNotNull(tr("Écouter"), what).joinToString(" : "), tint = Neon.Cyan)
         }
     }
     if (label == null) IconButton(onClick = onClick, modifier = modifier) { icon() }
@@ -352,7 +355,7 @@ private fun StyleCard(s: StarterWizard.Style, chosen: Boolean, expanded: Boolean
         verticalAlignment = Alignment.Top,
     ) {
         val demo = SoundRef.StyleDemo(s.id)
-        ListenButton(demo, { actions.preview(demo) }, Modifier.testTag("wizard_style_listen_${s.id}"))
+        ListenButton(demo, { actions.preview(demo) }, Modifier.testTag("wizard_style_listen_${s.id}"), what = tr(s.name))
         Column(Modifier.weight(1f).padding(top = 6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 // The name takes what the tempo leaves; the pack's tick stays right after it.

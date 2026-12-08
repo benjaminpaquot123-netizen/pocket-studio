@@ -1485,7 +1485,7 @@ private fun Grid(
             // as it is drawn: the grid under it is not drawn again at each step of the beat.
             lit?.let { h ->
                 androidx.compose.foundation.layout.Spacer(
-                    Modifier.matchParentSize().graphicsLayer().drawBehind {
+                    Modifier.matchParentSize().testTag("roll_lit").graphicsLayer().drawBehind {
                         val k = litPulse.floatValue
                         val o = Offset(h.start / TICK.toFloat() * stepPx, (high - h.pitch) * rowPx + 1f)
                         val sz = Size((h.length / TICK.toFloat() * stepPx).coerceAtLeast(4f), rowPx - 2f)

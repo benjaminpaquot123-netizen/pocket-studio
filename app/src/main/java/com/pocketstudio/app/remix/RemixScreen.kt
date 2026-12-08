@@ -416,7 +416,7 @@ private fun RemixPanes(
             // column for a new one back at its top.
             else -> com.pocketstudio.ui.ReadingWidth {
                 Column(
-                    Modifier.fillMaxSize().verticalScroll(phoneScroll).padding(12.dp),
+                    Modifier.fillMaxSize().testTag("remix_page").verticalScroll(phoneScroll).padding(12.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     start()

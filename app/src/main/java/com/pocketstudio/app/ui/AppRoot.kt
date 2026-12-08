@@ -50,6 +50,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.first
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxHeight
 import android.Manifest
@@ -124,6 +125,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.boundsInParent
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.zIndex
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.geometry.Offset
@@ -630,6 +632,17 @@ fun AppRoot() {
     var libraryCutAsk by rememberSaveable { mutableStateOf<String?>(null) }
     // Audit ultra round 2, zone 1, n° 6: opened from ⋮ › « Bibliothèque de sons » (its own name), not as a pad's « Changer le son ».
     var libraryFromMenu by rememberSaveable { mutableStateOf(false) }
+    // Lot C10 (LP-29): an empty live pad's « + » (and a pad's « Changer le son ») in Pad Live: a small chooser of
+    // sounds to hear over Pad Live, the whole library one touch further (-1: closed).
+    var livePick by rememberSaveable { mutableIntStateOf(-1) }
+    if (livePick >= 0) {
+        val pickPad = livePick
+        LivePadSoundPick(
+            pickPad, rhythmVm, libraryVm,
+            close = { libraryVm.closed(); livePick = -1 },
+            more = { libraryVm.closed(); livePick = -1; libraryLive = pickPad; libraryMine = false; showLibrary = true },
+        )
+    }
     if (showLibrary) {
         val packsUi by libraryVm.packs.collectAsStateWithLifecycle()
         val previewing by libraryVm.playing.collectAsStateWithLifecycle()
@@ -2616,6 +2629,9 @@ fun AppRoot() {
     var tutoTopEnd by remember { androidx.compose.runtime.mutableFloatStateOf(0f) }
     // Lot C01 (SONS-48): where the top bar ends in the box, for the line laid over the page's top.
     var topBarEnd by remember { androidx.compose.runtime.mutableIntStateOf(0) }
+    // Lot C09 (CMA-29, SEA-04): where the top bar's own row ends (the lines under it not counted), for « Fait : … ».
+    var topRowTop by remember { androidx.compose.runtime.mutableIntStateOf(0) }
+    var topRowHeight by remember { androidx.compose.runtime.mutableIntStateOf(-1) }
     var tutoPanelEnd by remember { androidx.compose.runtime.mutableFloatStateOf(0f) }
     Scaffold(
         // « Mes projets » is a dialog above: behind it, a plain background, so the studio never flashes
@@ -2627,7 +2643,7 @@ fun AppRoot() {
             .letDoneGoAtNextTouch(rhythmVm.done, rhythmVm::dismissDone),
         containerColor = Neon.Background,
         // One under the other (the slot alone would draw them on top of each other).
-        topBar = { Column(Modifier.onGloballyPositioned { tutoTopEnd = it.boundsInWindow().bottom; topBarEnd = it.boundsInParent().bottom.toInt() }) {
+        topBar = { Column(Modifier.onGloballyPositioned { tutoTopEnd = it.boundsInWindow().bottom; topBarEnd = it.boundsInParent().bottom.toInt(); topRowTop = it.boundsInParent().top.toInt() }) {
             if (!showLive && !showTimeline && !showLivePads) {
             val topProject by rhythmVm.project.collectAsStateWithLifecycle()
             val topTransport by rhythmVm.transport.collectAsStateWithLifecycle()
@@ -2648,6 +2664,7 @@ fun AppRoot() {
             // Tour 5, chantier 4 (2B): which of the two ▶ shows ■, « ▶ cette partie » (the part looped) or « ▶ le morceau ».
             val topLoopPart by rhythmVm.loopPart.collectAsStateWithLifecycle()
             val plays = namedPlays(topTransport.playing, topLoopPart, topProject.song.isNotEmpty())
+            Box(Modifier.onSizeChanged { topRowHeight = it.height }) {
             TopBar(
                 TopBarUi(
                     com.pocketstudio.model.DefaultNames.shown(topProject.name), topTransport.playing, topUndo && undoable, topRedo && undoable, topRecording || topTake != null,
@@ -2706,6 +2723,7 @@ fun AppRoot() {
                     more = simpleMore,
                 ),
             )
+            }
             if (recordChoice) {
                 com.pocketstudio.app.record.RecordChoiceDialog(
                     keys = { go(AppTab.Synthe); if (simple) rhythmVm.recordMelodyTake() else rhythmVm.recordTake(com.pocketstudio.app.record.TakeSource.KEYS) },
@@ -2773,20 +2791,9 @@ fun AppRoot() {
             }
             }
         } },
-        // « Fait : … Annuler » after an intention (the part sheet, a kit). It floats over the page's lower edge: a line
-        // of its own in the bottom bar (tour 6, N15, tried) took room from the page and gave it back six seconds later,
-        // and the page moved under the finger (replay t4-26: « ■ Arrêter » of a take on the keys left the screen).
-        // While a take runs it keeps away: nothing comes over the page where « ■ Arrêter » is the way out. Its message is
-        // let go then, not kept for later: after the take, its « Annuler » would undo the take, not what it names.
-        snackbarHost = {
-            val done by rhythmVm.done.collectAsStateWithLifecycle()
-            val taking = guideQuietRec || guideQuietTaking
-            LaunchedEffect(done, taking) { if (done != null && taking) rhythmVm.dismissDone() }
-            // Tour 13, T13-toast: the line keeps clear of the pages' trailing « ⋮ » column (parts, tracks), so a finger
-            // meant for the next « ⋮ » right after a change opens its sheet instead of landing on « Annuler ».
-            DoneBar(done.takeIf { !taking }, undo = rhythmVm::undoDone, dismiss = rhythmVm::dismissDone,
-                modifier = Modifier.padding(end = 56.dp))
-        },
+        // « Fait : … Annuler »: laid over the top bar after the Scaffold (lot C09). A line of its own in the bottom bar
+        // (tour 6, N15, tried) took room from the page and gave it back six seconds later, and the page moved under the
+        // finger (replay t4-26); floating over the page's foot it hid the keys and « Mes fichiers » (CMA-29, SEA-04).
         bottomBar = {
             Column(Modifier.onSizeChanged { bottomBarPx = it.height }) {
                 // SEA-63: renaming the song (a long press on its name, from any page, Envoyer too): the field and « OK » at thumb reach.
@@ -3526,7 +3533,7 @@ WithPartHeader(rhythmVm, simple, shown = !rollFirst) { partModifier ->
                                 ),
                                 // Phase 36: the tracks are the Sons space's chips, above (none here).
                                 tracks = tracksUiOf(fullProject, shownTrack, freezing, bar = false),
-                                browser = trackSoundBrowser(rhythmVm, project, favorites, trackName = fullProject.tracks.firstOrNull { it.id == shownTrack }?.name),
+                                browser = trackSoundBrowser(rhythmVm, project, favorites, track = fullProject.tracks.firstOrNull { it.id == shownTrack }),
                                 simple = simple,
                             )
                             }
@@ -4262,8 +4269,9 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
     // Lot C01 (SONS-48): the four bars' line floats over the page's top, under the top bar: in the top bar it made the
     // page shorter at the take's start, and the keys moved under the finger.
     val loopGrown by rhythmVm.takeLoopGrown.collectAsStateWithLifecycle()
-    val loopSong by rhythmVm.takeLoopSong.collectAsStateWithLifecycle()
-    if (loopGrown && !showLive && !showTimeline && !showLivePads) {
+    // Lot C10 (SONS-51): the line speaks of the take under way; once it is finished, the line goes.
+    val loopTaking by rhythmVm.recording.collectAsStateWithLifecycle()
+    if (loopGrown && loopTaking && !showLive && !showTimeline && !showLivePads) {
         // Said where the eyes are during the count-in, without a window in front of the keys.
         // At least the tracks row it lies over, so no edge of it shows under the line.
         Row(
@@ -4272,16 +4280,36 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
         ) {
             // Lot 2: plain words (« boucle », « ↶ » meant nothing to a beginner); the Mode simple says only what it does.
             Text(
-                when {
-                    simple -> tr("Tu as 4 mesures pour jouer ta mélodie, puis elle recommence.")
-                    loopSong -> tr("Ta prise peut durer 4 mesures : cette partie s'allonge à 4 mesures dans le morceau aussi. ↶ Annuler la remet à 1 mesure.")
-                    else -> tr("Ta prise peut durer 4 mesures, elle ne sera pas coupée après la première. ↶ Annuler la remet à 1 mesure.")
-                },
+                // Lot C10 (SONS-51): the same plain words in Simple and Pro (the Pro ones spoke of « ↶ » and of the song's
+                // parts; a longer part shows in the song itself, and ↶ Annuler still gives the one bar back).
+                tr("Tu as 4 mesures pour jouer ta mélodie, puis elle recommence."),
                 style = MaterialTheme.typography.bodySmall, maxLines = if (landscape) 2 else 4, overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
             )
             TextButton(onClick = rhythmVm::dismissTakeLoop) { Text(tr("Compris")) }
         }
+    }
+    // Lot C09 (CMA-29, SEA-04): « Fait : … · Annuler » lies over the top bar, its bottom on the bar's, never over the
+    // page (at the page's foot it hid the keys, « Mes fichiers », the blocks). While a take runs it keeps away and its
+    // message is let go, not kept: after the take, its « Annuler » would undo the take, not what it names.
+    run {
+        val done by rhythmVm.done.collectAsStateWithLifecycle()
+        val taking = guideQuietRec || guideQuietTaking
+        LaunchedEffect(done, taking) { if (done != null && taking) rhythmVm.dismissDone() }
+        // Live, Timeline, Live pads: no top bar to lie over; the line stays at the foot as before, touch going through.
+        val barShown = !showLive && !showTimeline && !showLivePads
+        if (barShown) DoneBar(
+            done.takeIf { !taking }, undo = rhythmVm::undoDone, dismiss = rhythmVm::dismissDone, overTopBar = true,
+            modifier = Modifier.layout { measurable, constraints ->
+                val placeable = measurable.measure(constraints)
+                val end = if (topRowHeight >= 0) topRowTop + topRowHeight else topBarEnd
+                // Taller than the row (large text): it grows down a little rather than into the status bar.
+                layout(placeable.width, placeable.height) { placeable.place(0, maxOf(end - placeable.height, topRowTop, 0)) }
+            }.windowInsetsPadding(SIDE_INSETS),
+        ) else DoneBar(
+            done.takeIf { !taking }, undo = rhythmVm::undoDone, dismiss = rhythmVm::dismissDone,
+            modifier = Modifier.align(Alignment.BottomStart).navigationBarsPadding().padding(end = 56.dp),
+        )
     }
     // Phase 36: « ? qui étiquette l'écran » over the screen, and « Voir le réglage » pointing at a control.
     if (helpLabels && !showProjects) {
@@ -4318,7 +4346,7 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
                     // asked for; Pad Live is an app of its own: ← goes back to « Que veux-tu faire ? ».
                     goHome()
                 },
-                browse = { pad -> rhythmVm.dismissSampleError(); libraryLive = pad; libraryMine = false; showLibrary = true },
+                browse = { pad -> rhythmVm.dismissSampleError(); livePick = pad },
                 // « Plus » › Briques: the Live page of the same project, Pad Live closed under it.
                 openLive = { showPadLive = false; openLive(); liveFromPadLive = true },
                 openEffects = { fxFromPadLive = true; fxChannel = it },
@@ -4978,7 +5006,7 @@ private fun WithPartHeader(vm: RhythmViewModel, simple: Boolean, shown: Boolean 
  * The sounds of the instrument track [project] is the view of (see [com.pocketstudio.model.viewOfTrack]):
  * the synth's presets, or Plaits' when the track plays that engine; the favourites; a touch applies one.
  */
-private fun trackSoundBrowser(vm: RhythmViewModel, project: com.pocketstudio.model.Project, favorites: com.pocketstudio.model.Favorites, afterPick: () -> Unit = {}, trackName: String? = null): SoundBrowserUi =
+private fun trackSoundBrowser(vm: RhythmViewModel, project: com.pocketstudio.model.Project, favorites: com.pocketstudio.model.Favorites, afterPick: () -> Unit = {}, track: com.pocketstudio.model.InstrumentTrack? = null): SoundBrowserUi =
     if (project.synthEngine == 1) {
         SoundBrowserUi(
             SoundCategories.PLAITS, SoundLibrary.PLAITS, favorites.plaits,
@@ -4990,6 +5018,7 @@ private fun trackSoundBrowser(vm: RhythmViewModel, project: com.pocketstudio.mod
             random = vm::randomPlaits,
             save = { vm.savePlaitsFavorite() },
             tag = "plaits_sounds",
+            family = track?.let { com.pocketstudio.app.sounds.familyOfTrack(it) },
             describe = { (it.sound as? PlaitsPatch)?.let(SoundLooks::describe) },
             saveNamed = { vm.savePlaitsFavorite(it) }, nextName = com.pocketstudio.model.Favorites.nextName(favorites.plaits.map { it.name }),
             keptAs = vm.keptPlaitsName(), rename = vm::renamePlaitsFavorite,
@@ -5005,7 +5034,8 @@ private fun trackSoundBrowser(vm: RhythmViewModel, project: com.pocketstudio.mod
             save = { vm.saveSynthFavorite() },
             tag = "synth_sounds",
             describe = { (it.sound as? SynthPatch)?.let(SoundLooks::describe) },
-            family = trackName?.let { com.pocketstudio.app.sounds.familyOfTrack(it) },
+            // Lot C10 (SONS-47): « Piste 2 » (its name says no family) opens on its notes' family, never the basses.
+            family = track?.let { com.pocketstudio.app.sounds.familyOfTrack(it) },
             saveNamed = { vm.saveSynthFavorite(it) }, nextName = com.pocketstudio.model.Favorites.nextName(favorites.synth.map { it.name }),
             keptAs = vm.keptSynthName(), rename = vm::renameSynthFavorite,
         )
@@ -5068,7 +5098,7 @@ internal fun SoundChooserSheet(vm: RhythmViewModel, track: Int, close: () -> Uni
                 }
                 TextButton(onClick = close, modifier = Modifier.testTag("sound_chooser_close")) { Text(tr("Fermer")) }
             }
-            com.pocketstudio.app.sounds.SoundBrowser(trackSoundBrowser(vm, project, favorites, afterPick = close, trackName = fullProject.tracks.firstOrNull { it.id == track }?.name))
+            com.pocketstudio.app.sounds.SoundBrowser(trackSoundBrowser(vm, project, favorites, afterPick = close, track = fullProject.tracks.firstOrNull { it.id == track }))
             real?.let { com.pocketstudio.app.instruments.RealInstruments(it) }
             com.pocketstudio.app.library.MySoundsOnKeys(vm, track, close)
         }
@@ -5423,4 +5453,107 @@ internal fun rememberMixerVisit(tab: AppTab): Int {
         seenTab = tab
     }
     return mixerVisit
+}
+
+/**
+ * Lot C10 (LP-29): the sounds for live pad [pad], chosen without leaving Pad Live: the families, then the shared
+ * browser opened on the first folder's sounds (a touch plays one, « Poser » puts it on the pad); « Bibliothèque de
+ * sons » opens the whole library ([more]).
+ */
+@Composable
+private fun LivePadSoundPick(
+    pad: Int,
+    rhythmVm: RhythmViewModel,
+    libraryVm: com.pocketstudio.app.library.SoundLibraryViewModel,
+    close: () -> Unit,
+    more: () -> Unit,
+) {
+    val packsUi by libraryVm.packs.collectAsStateWithLifecycle()
+    val previewing by libraryVm.playing.collectAsStateWithLifecycle()
+    val mySounds by libraryVm.mySounds.collectAsStateWithLifecycle()
+    val recents by libraryVm.recents.collectAsStateWithLifecycle()
+    val favorites by libraryVm.favorites.collectAsStateWithLifecycle()
+    val project by rhythmVm.project.collectAsStateWithLifecycle()
+    LaunchedEffect(Unit) {
+        libraryVm.dismissMessage()
+        libraryVm.refreshPacks()
+        libraryVm.refreshMine()
+    }
+    var kind by rememberSaveable { mutableStateOf("stab") }
+    val styleId = com.pocketstudio.app.library.styleOfProject(project.name)
+    val shelves = remember(kind, packsUi.installed, styleId) {
+        com.pocketstudio.app.library.shelvesOf(com.pocketstudio.app.library.libraryChoices(kind, packsUi.installed, styleId), packsUi.installed, styleId, party = true)
+    }
+    val mine = mySounds.filter { it.kind == kind }
+    val now = project.live.at(pad)?.name
+    val current = remember(kind, packsUi.installed, styleId, mine, now) {
+        now?.let { n ->
+            (com.pocketstudio.app.library.libraryChoices(kind, packsUi.installed, styleId).flatMap { it.options } +
+                mine.map { com.pocketstudio.app.library.SoundOption(com.pocketstudio.app.library.SoundRef.Mine(it.id), it.name) })
+                .firstOrNull { o -> o.name.substringBefore(" · ") == n || o.name == n }?.ref
+        }
+    }
+    ScaledDialog(onDismissRequest = close, properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)) {
+        androidx.compose.material3.Surface(
+            color = Neon.Background, shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp),
+            modifier = Modifier.fillMaxWidth().padding(12.dp).testTag("padlive_pick"),
+        ) {
+            Column(
+                Modifier.padding(12.dp).heightIn(max = (LocalConfiguration.current.screenHeightDp * 0.8f).dp).verticalScroll(androidx.compose.foundation.rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(tr("Changer le son"), style = MaterialTheme.typography.titleMedium)
+                        Text(com.pocketstudio.app.padlive.libraryTarget(pad), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+                    }
+                    TextButton(onClick = close, modifier = Modifier.testTag("padlive_pick_close")) { Text(tr("Fermer")) }
+                }
+                Row(Modifier.horizontalScroll(androidx.compose.foundation.rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    // The pad's own family first (it is the one open), the others after it.
+                    com.pocketstudio.app.library.libraryKinds(mySounds).sortedBy { it != "stab" }.forEach { k ->
+                        val look = com.pocketstudio.app.sounds.SoundLooks.of(k)
+                        com.pocketstudio.ui.FamilyChip(
+                            tr(com.pocketstudio.model.SoundPacks.KIND_LABELS.getValue(k)), look.icon, look.color, selected = kind == k,
+                            onClick = { kind = k }, modifier = Modifier.testTag("padlive_pick_kind_$k"),
+                        )
+                    }
+                }
+                com.pocketstudio.app.library.ShelfBrowser(
+                    com.pocketstudio.app.library.ShelfBrowserUi(
+                        shelves, kind, recents = recents, favorites = favorites, playing = previewing, tag = "padlive_pick",
+                        chosen = current, chosenNote = tr("✓ Sur le pad maintenant"),
+                        // Sounds to hear at once, not a list of folders' names.
+                        start = (shelves.firstOrNull { it.id != com.pocketstudio.model.PartySounds.FAMILY && it.count > 0 } ?: shelves.firstOrNull())?.id, stateKey = "padlive_pick_$kind",
+                        use = tr("Poser"),
+                        mine = mine.map { com.pocketstudio.app.library.SoundOption(com.pocketstudio.app.library.SoundRef.Mine(it.id), it.name) },
+                    ),
+                    com.pocketstudio.app.library.ShelfBrowserActions(
+                        preview = { libraryVm.preview(it.ref) },
+                        choose = { option ->
+                            // A second touch while one loads: placeOnLivePad's own guard says no.
+                            run {
+                                libraryVm.markUsed(option.ref)
+                                libraryVm.use(option.ref) { pcm ->
+                                    val own = (option.ref as? com.pocketstudio.app.library.SoundRef.Mine)?.let { r -> mySounds.firstOrNull { it.id == r.id } }
+                                    val name = own?.name ?: option.name.substringBefore(" · ")
+                                    val hit = com.pocketstudio.model.AutoTempo.isHit(
+                                        option.ref is com.pocketstudio.app.library.SoundRef.Kit || option.ref is com.pocketstudio.app.library.SoundRef.Party,
+                                        own?.kind ?: (option.ref as? com.pocketstudio.app.library.SoundRef.Pack)?.sound?.kind,
+                                    )
+                                    if (rhythmVm.placeOnLivePad(pad, pcm, name, own?.bpm ?: 0.0, hit)) close()
+                                }
+                            }
+                        },
+                        toggleFavorite = { libraryVm.toggleFavorite(it.ref) },
+                    ),
+                )
+                // A sound that could not be read says so here (« Ce son n'a pas pu être lu. »).
+                packsUi.message?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Neon.Amber, modifier = Modifier.testTag("padlive_pick_message")) }
+                Text(tr("Touche un son pour l'écouter, « Poser » pour le mettre sur %s.", com.pocketstudio.app.padlive.libraryTarget(pad)),
+                    style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+                androidx.compose.material3.OutlinedButton(onClick = more, modifier = Modifier.fillMaxWidth().testTag("padlive_pick_more")) { Text(tr("Bibliothèque de sons")) }
+            }
+        }
+    }
 }

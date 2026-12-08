@@ -105,6 +105,16 @@ fun familyOfTrack(name: String): String? {
 }
 
 /**
+ * Lot C10 (SONS-47): the family a track's sounds open on. Its name first ([familyOfTrack]); a name that says none
+ * (« Piste 2 »): its notes, low (median under C3) the basses, else the leads; never the basses for a melodic track.
+ */
+fun familyOfTrack(track: com.pocketstudio.model.InstrumentTrack): String {
+    familyOfTrack(track.name)?.let { return it }
+    val pitches = track.notes.notes.map { it.pitch }.sorted()
+    return if (pitches.isNotEmpty() && pitches[pitches.size / 2] < 48) "Basses" else "Leads"
+}
+
+/**
  * Ready-made sounds (settings, not files) in the app's one sound browser ([ShelfBrowser], 7d):
  * search, the kept ones as « Favoris », the families as folders, opened on the sound playing now;
  * a touch puts the sound on (and plays it). « Au hasard » and « Garder ce son » under it.

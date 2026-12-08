@@ -96,18 +96,15 @@ fun RecordBar(ui: RecordBarUi, actions: RecordBarActions, modifier: Modifier = M
 @Composable
 private fun IdleBar(ui: RecordBarUi, actions: RecordBarActions, modifier: Modifier, compact: Boolean) {
     Column(modifier.fillMaxWidth()) {
-    if (ui.empty) {
-        Text(
-            tr("Rien n'a été joué pendant la prise."), style = MaterialTheme.typography.bodySmall, color = Neon.Amber,
-            modifier = Modifier.padding(bottom = 4.dp).testTag("take_empty"),
-        )
-    }
     androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
     val height = if (compact) 48.dp else 56.dp
     val keepWords = " " + tr("Garder ce que je viens de jouer")
     // Tour 11, G-3 (360 dp at 130 %: « Enregistrer ma mé… », « Garder ce que je… »): side by side only while both
     // read in full on two lines at a size that reads; else « Garder ce que je viens de jouer » takes its own line.
-    val sideBySide = !ui.canKeepPlayed || run {
+    // Lot F18, SONS-48 (tour 4: « Enregistrer » moved under the finger as « Garder ce que je viens de jouer » came): the
+    // second place is always there (« Garder… » greyed while there is nothing to keep, « Rien n'a été joué » in it after
+    // an empty take), so « ● Enregistrer » and the keys under the bar never move when it changes.
+    val sideBySide = run {
         val labels = MaterialTheme.typography.labelLarge
         val measurer = androidx.compose.ui.text.rememberTextMeasurer(cacheSize = 0)
         val density = androidx.compose.ui.platform.LocalDensity.current
@@ -131,19 +128,34 @@ private fun IdleBar(ui: RecordBarUi, actions: RecordBarActions, modifier: Modifi
         }
         // Audit ultra round 1 (n° 31): the count-in beside « Enregistrer » (it was at the bottom of Réglages), on the same line.
         CountInChoice(compact = true, modifier = Modifier.heightIn(min = height))
-        if (ui.canKeepPlayed && sideBySide) KeepPlayed(ui, actions, keepWords, Modifier.weight(1f).heightIn(min = height))
+        if (sideBySide) SecondPlace(ui, actions, keepWords, Modifier.weight(1f).heightIn(min = height))
         ui.help?.let { com.pocketstudio.ui.HelpDot(it, about = listOf("record_start", "record_count_in", "keep_played")) }
     }
-    if (ui.canKeepPlayed && !sideBySide) KeepPlayed(ui, actions, keepWords, Modifier.fillMaxWidth().heightIn(min = height))
+    if (!sideBySide) SecondPlace(ui, actions, keepWords, Modifier.fillMaxWidth().heightIn(min = height))
     }
     }
+    }
+}
+
+/** Beside « ● Enregistrer » (or under it), always in its place: « Rien n'a été joué » after an empty take, else « Garder… ». */
+@Composable
+private fun SecondPlace(ui: RecordBarUi, actions: RecordBarActions, words: String, modifier: Modifier) {
+    if (ui.empty && !ui.canKeepPlayed) {
+        Box(modifier, contentAlignment = Alignment.Center) {
+            Text(
+                tr("Rien n'a été joué pendant la prise."), style = MaterialTheme.typography.bodySmall, color = Neon.Amber,
+                textAlign = TextAlign.Center, modifier = Modifier.testTag("take_empty"),
+            )
+        }
+    } else {
+        KeepPlayed(ui, actions, words, modifier)
     }
 }
 
 @Composable
 private fun KeepPlayed(ui: RecordBarUi, actions: RecordBarActions, words: String, modifier: Modifier) {
     OutlinedButton(
-        onClick = actions.keepPlayed, enabled = ui.enabled,
+        onClick = actions.keepPlayed, enabled = ui.enabled && ui.canKeepPlayed,
         contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
         modifier = modifier.testTag("keep_played"),
     ) {

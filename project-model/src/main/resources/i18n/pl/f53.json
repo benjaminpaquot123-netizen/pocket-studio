@@ -3,5 +3,8 @@
   "%1$s suivra ton tempo (%2$s), sans changer de hauteur.": "%1$s dostosuje się do twojego tempa (%2$s), bez zmiany wysokości.",
   "Ton morceau va s'allonger pour durer autant que la chanson (%s).": "Twój utwór się wydłuży, by trwać tyle co piosenka (%s).",
   "La fin de %1$s sera coupée : elle dure %2$s de plus que ton morceau.": "Koniec %1$s zostanie ucięty: trwa o %2$s dłużej niż twój utwór.",
-  "À jouer dans Sons › Batterie.": "Do grania w Dźwięki › Perkusja."
+  "À jouer dans Sons › Batterie.": "Do grania w Dźwięki › Perkusja.",
+  "encore quelques minutes": "jeszcze kilka minut",
+  "encore moins d'une minute": "jeszcze mniej niż minuta",
+  "encore environ %d min": "jeszcze około %d min"
 }

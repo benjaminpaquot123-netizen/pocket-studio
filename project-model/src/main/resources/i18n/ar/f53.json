@@ -3,5 +3,8 @@
   "%1$s suivra ton tempo (%2$s), sans changer de hauteur.": "ستتبع %1$s إيقاعك (%2$s)، دون تغيير طبقة الصوت.",
   "Ton morceau va s'allonger pour durer autant que la chanson (%s).": "ستطول مقطوعتك لتدوم بطول الأغنية (%s).",
   "La fin de %1$s sera coupée : elle dure %2$s de plus que ton morceau.": "ستُقطع نهاية %1$s: فهي أطول من مقطوعتك بـ %2$s.",
-  "À jouer dans Sons › Batterie.": "للعزف في الأصوات › الطبول."
+  "À jouer dans Sons › Batterie.": "للعزف في الأصوات › الطبول.",
+  "encore quelques minutes": "بقيت بضع دقائق",
+  "encore moins d'une minute": "بقيت أقل من دقيقة",
+  "encore environ %d min": "بقي نحو %d د"
 }

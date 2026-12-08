@@ -3,5 +3,8 @@
   "%1$s suivra ton tempo (%2$s), sans changer de hauteur.": "%1$s तुम्हारे टेम्पो (%2$s) पर चलेगा, पिच बदले बिना।",
   "Ton morceau va s'allonger pour durer autant que la chanson (%s).": "तुम्हारा ट्रैक गाने जितना लंबा होने के लिए बढ़ जाएगा (%s)।",
   "La fin de %1$s sera coupée : elle dure %2$s de plus que ton morceau.": "%1$s का अंत कट जाएगा: यह तुम्हारे ट्रैक से %2$s लंबा है।",
-  "À jouer dans Sons › Batterie.": "साउंड्स › ड्रम्स में बजाओ।"
+  "À jouer dans Sons › Batterie.": "साउंड्स › ड्रम्स में बजाओ।",
+  "encore quelques minutes": "कुछ मिनट बाकी",
+  "encore moins d'une minute": "एक मिनट से कम बाकी",
+  "encore environ %d min": "लगभग %d मिनट बाकी"
 }

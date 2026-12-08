@@ -3,5 +3,8 @@
   "%1$s suivra ton tempo (%2$s), sans changer de hauteur.": "%1$s 将跟随你的速度（%2$s），音高不变。",
   "Ton morceau va s'allonger pour durer autant que la chanson (%s).": "你的曲子会变长，和这首歌一样长（%s）。",
   "La fin de %1$s sera coupée : elle dure %2$s de plus que ton morceau.": "%1$s 的结尾会被剪掉：它比你的曲子长 %2$s。",
-  "À jouer dans Sons › Batterie.": "在 音色 › 鼓 里演奏。"
+  "À jouer dans Sons › Batterie.": "在 音色 › 鼓 里演奏。",
+  "encore quelques minutes": "还需几分钟",
+  "encore moins d'une minute": "还需不到一分钟",
+  "encore environ %d min": "还需约 %d 分钟"
 }

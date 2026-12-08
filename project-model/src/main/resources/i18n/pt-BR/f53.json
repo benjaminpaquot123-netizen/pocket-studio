@@ -3,5 +3,8 @@
   "%1$s suivra ton tempo (%2$s), sans changer de hauteur.": "%1$s vai seguir seu tempo (%2$s), sem mudar o tom.",
   "Ton morceau va s'allonger pour durer autant que la chanson (%s).": "Sua faixa vai ficar mais longa para durar o mesmo que a música (%s).",
   "La fin de %1$s sera coupée : elle dure %2$s de plus que ton morceau.": "O final de %1$s será cortado: ela dura %2$s a mais que sua faixa.",
-  "À jouer dans Sons › Batterie.": "Para tocar em Sons › Bateria."
+  "À jouer dans Sons › Batterie.": "Para tocar em Sons › Bateria.",
+  "encore quelques minutes": "faltam alguns minutos",
+  "encore moins d'une minute": "falta menos de um minuto",
+  "encore environ %d min": "faltam cerca de %d min"
 }

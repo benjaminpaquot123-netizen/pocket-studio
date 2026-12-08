@@ -462,9 +462,13 @@ private fun RemixStart(ui: RemixUi, actions: RemixActions, openBoard: () -> Unit
         if (ui.state is SeparationState.DownloadingModel) modelDownloaded = true
         when (val s = ui.state) {
             is SeparationState.DownloadingModel -> Progress(tr("Téléchargement du modèle… %d %%", (s.progress * 100).roundToInt()), s.progress, actions.cancel)
-            is SeparationState.Decoding -> Progress(tr("Lecture de « %s »…", s.name), null, actions.cancel)
-            is SeparationState.Separating -> Progress(tr("Séparation de « %s »… %d %%", s.name, (s.progress * 100).roundToInt()), s.progress, actions.cancel)
-            is SeparationState.Analysing -> Progress(tr("Tempo et tonalité de « %s »…", s.name), null, actions.cancel)
+            // REMIX-R, CMA-19: one bar from the reading to the tempo, only forward ([SeparationBar]).
+            is SeparationState.Decoding -> Progress(tr("Lecture de « %s »…", s.name), SeparationBar.fraction(s), actions.cancel)
+            is SeparationState.Separating -> Progress(
+                tr("Séparation de « %s »… %d %%", s.name, (s.progress * 100).roundToInt()) + " · " + timeLeft(s),
+                SeparationBar.fraction(s), actions.cancel,
+            )
+            is SeparationState.Analysing -> Progress(tr("Tempo et tonalité de « %s »…", s.name), SeparationBar.fraction(s), actions.cancel)
             else -> {
                 if (s is SeparationState.Failed) {
                     Text(s.message, color = Neon.Amber, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("remix_error"))
@@ -552,6 +556,16 @@ private fun ModelAskDialog(pick: Boolean, mobileData: Boolean, confirm: () -> Un
         },
         dismissButton = { TextButton(onClick = dismiss, modifier = Modifier.testTag("remix_model_ask_later")) { Text(tr("Plus tard")) } },
     )
+}
+
+/** REMIX-R, CMA-19: the model's time left, in words (« encore environ 3 min »). */
+private fun timeLeft(s: SeparationState.Separating): String {
+    val left = s.startedAt?.let { SeparationBar.secondsLeft(s.progress, android.os.SystemClock.elapsedRealtime() - it) }
+    return when {
+        left == null -> tr("encore quelques minutes")
+        left < 60.0 -> tr("encore moins d'une minute")
+        else -> tr("encore environ %d min", (left / 60.0).roundToInt())
+    }
 }
 
 @Composable

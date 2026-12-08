@@ -249,10 +249,12 @@ class SeparationService : Service() {
     }
 
     private fun separateInto(part: File, final: File, raw: AudioDecoder.RawAudio, name: String): SeparationState {
-        SeparationJob.set(SeparationState.Separating(name, 0f))
+        // REMIX-R, CMA-19: the Remix tells the time left from when the model started.
+        val startedAt = android.os.SystemClock.elapsedRealtime()
+        SeparationJob.set(SeparationState.Separating(name, 0f, startedAt))
         AppLog.add("Séparation : modèle lancé (${raw.seconds.roundToInt()} s, ${raw.channels} canaux, ${raw.sampleRate} Hz)")
         val (result, why) = work.separate(SeparationModel.file(this), raw, part) { p ->
-            SeparationJob.set(SeparationState.Separating(name, p))
+            SeparationJob.set(SeparationState.Separating(name, p, startedAt))
             progress(tr("Séparation de « %s »", name), p)
             !cancelled.get()
         }

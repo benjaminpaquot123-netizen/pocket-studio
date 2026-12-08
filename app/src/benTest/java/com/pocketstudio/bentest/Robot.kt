@@ -162,9 +162,11 @@ object Robot {
         return subset(all, passage, if (retest) retest(context) else null)
     }
 
-    /** [all] reduced to the retest's [chosen] steps (only for « Tout tester »). */
-    internal fun subset(all: List<Etape>, passage: String, chosen: Set<String>?): List<Etape> =
-        if (passage == TOUT && chosen != null) Retest.choisir(all, chosen) else all
+    /** [all] without the scenarios v23 passed, reduced to the retest's [chosen] steps (only for « Tout tester »). */
+    internal fun subset(all: List<Etape>, passage: String, chosen: Set<String>?): List<Etape> {
+        val offered = all.filter { it.name !in Scenarios.PASSES_V23 }
+        return if (passage == TOUT && chosen != null) Retest.choisir(offered, chosen) else offered
+    }
 
     private fun verdict(lines: List<Carnet.Ligne>, steps: List<Etape>, passage: String): String =
         when (passage) {

@@ -45,13 +45,14 @@ class V16BenTestTest {
     fun withoutAKeptRunTheChecksComeFirstThenEverythingElseTheScreenOffLast() {
         val choix = Retest.controlerPuisDecouvrir(ids, emptyMap())
         val joue = Robot.subset(all, Robot.TOUT, choix).map { it.name }
-        val reste = ids.filter { it !in controles && it != Retest.DERNIERE }
+        // Lot C2 (v23): the scenarios v23 passed are never played again.
+        val reste = ids.filter { it !in controles && it != Retest.DERNIERE && it !in Scenarios.PASSES_V23 }
         assertEquals(listOf("ouverture") + controles + reste + Retest.DERNIERE, joue)
     }
 
     @Test
     fun withAKeptRunTheChecksNotGreenComeFirstThenOnlyTheNeverPlayed() {
-        val neufs = ids.filter { it !in controles && it != Retest.DERNIERE }.let { listOf(it[3], it[it.size - 2]) }
+        val neufs = ids.filter { it !in controles && it != Retest.DERNIERE && it !in Scenarios.PASSES_V23 }.let { listOf(it[3], it[it.size - 2]) }
         val rouge = ids.first { it !in controles && it !in neufs && it != Retest.DERNIERE }
         val feux = ids.filter { it !in neufs && !it.startsWith("v16_") }.associateWith { Feu.VERT } +
             mapOf(rouge to Feu.ROUGE, ScenariosV15.CORRECTIFS[1] to Feu.GRIS, ScenariosV15.CORRECTIFS[2] to Feu.ROUGE, ScenariosV16.CORRECTIFS[0] to Feu.ROUGE)
@@ -63,8 +64,8 @@ class V16BenTestTest {
             "À contrôler : ${controles.size - aControler.size} vérifiés, ${aControler.size} à revoir · Jamais joués : 2",
             Retest.texteControler(ids, feux),
         )
-        // « Tout tester » keeps every step.
-        assertEquals(all, Robot.subset(all, Robot.TOUT, null))
+        // « Tout tester » keeps every step but the scenarios v23 passed (lot C2).
+        assertEquals(all.filter { it.name !in Scenarios.PASSES_V23 }, Robot.subset(all, Robot.TOUT, null))
     }
 
     @Test

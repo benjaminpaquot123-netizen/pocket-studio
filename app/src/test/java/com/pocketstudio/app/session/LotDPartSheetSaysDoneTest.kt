@@ -36,11 +36,11 @@ class LotDPartSheetSaysDoneTest {
 
     private var p by mutableStateOf(Project())
 
-    private fun show() {
-        // Two parts of their own (each its own row, the sheet held by the screen): a fill or a break adds a part.
+    private fun show(song: List<SongPart> = listOf(SongPart(0, 2), SongPart(1, 2))) {
+        // By default two parts of their own (each its own row, the sheet held by the screen): a fill or a break adds a part.
         p = Project(drums = DrumPattern(steps = 16).toggle(0, 0).toggle(0, 8)).sanitized().copySceneTo(1)
             .renameScene(0, "Intro").renameScene(1, "Refrain")
-            .let { it.copy(song = listOf(SongPart(0, 2), SongPart(1, 2))).sanitized() }
+            .let { it.copy(song = song).sanitized() }
         compose.setContent {
             PocketStudioTheme {
                 SessionScreen(
@@ -61,8 +61,8 @@ class LotDPartSheetSaysDoneTest {
         compose.onAllNodesWithTag("part_sheet").assertCountEquals(1)
     }
 
-    private fun touchSaysDone(tag: String) {
-        show()
+    private fun touchSaysDone(tag: String, song: List<SongPart>? = null) {
+        if (song == null) show() else show(song)
         val before = p
         compose.onNodeWithTag(tag).performScrollTo().performClick()
         compose.waitForIdle()
@@ -92,4 +92,13 @@ class LotDPartSheetSaysDoneTest {
         compose.onAllNodesWithTag("part_sheet").assertCountEquals(1)
         compose.onAllNodesWithTag("part_sheet_done").assertCountEquals(0)
     }
+
+    // Lot D, SectionRow: the same sentence seen from a folded row (two pieces of one part, its ⋮ opens the first's sheet).
+    private val folded = listOf(SongPart(0, 2), SongPart(0, 2), SongPart(1, 2))
+
+    @Test fun foldedVariationSaysDone() = touchSaysDone("part_variation", folded)
+
+    @Test fun foldedFillSaysDone() = touchSaysDone("part_fill", folded)
+
+    @Test fun foldedBreakSaysDone() = touchSaysDone("part_break_4", folded)
 }

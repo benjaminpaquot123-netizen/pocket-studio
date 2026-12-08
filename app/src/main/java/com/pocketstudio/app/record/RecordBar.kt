@@ -17,6 +17,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.FiberManualRecord
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Stop
+import androidx.compose.material.icons.automirrored.filled.Undo
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
@@ -65,6 +67,8 @@ class RecordBarUi(
     val empty: Boolean = false,
     /** The bar's « ? » (on the keys: where the notes go, what the count-in's figure is); null: none. */
     val help: com.pocketstudio.ui.Help? = null,
+    /** During the take: something played that « Annuler la dernière note » can take back (SONS-56). */
+    val canUndoLast: Boolean = false,
 )
 
 class RecordBarActions(
@@ -75,6 +79,8 @@ class RecordBarActions(
     val asPlayed: () -> Unit = {},
     val redo: () -> Unit = {},
     val keepPlayed: () -> Unit = {},
+    /** During the take: the last note or hit played comes off (SONS-56). */
+    val undoLast: () -> Unit = {},
 )
 
 /**
@@ -236,6 +242,16 @@ private fun RunningBar(ui: RecordBarUi, take: NoteTakeUi, actions: RecordBarActi
                 }
             }
         }
+        if (!counting) {
+            // SONS-56: the last note or hit played comes off, the take going on. Always there while it
+            // records (greyed until something is played): nothing moves under the finger.
+            IconButton(
+                onClick = actions.undoLast, enabled = ui.canUndoLast,
+                modifier = Modifier.size(48.dp).testTag("record_undo_last"),
+            ) {
+                Icon(Icons.AutoMirrored.Filled.Undo, contentDescription = tr("Annuler la dernière note jouée"))
+            }
+        }
         Button(
             onClick = actions.record,
             colors = ButtonDefaults.buttonColors(containerColor = Neon.Red, contentColor = Color.White),
@@ -331,6 +347,7 @@ fun recordBarUi(vm: com.pocketstudio.app.rhythm.RhythmViewModel, label: String, 
     val canKeep by vm.canKeepPlayed.collectAsStateWithLifecycle()
     val mic by vm.audioRecording.collectAsStateWithLifecycle()
     val live by vm.take.collectAsStateWithLifecycle()
+    val canUndoLast by vm.takeCanUndo.collectAsStateWithLifecycle()
     val project by vm.project.collectAsStateWithLifecycle()
     val session by vm.sessionUi.collectAsStateWithLifecycle()
     // Changes once a bar at most, read only by the counter.
@@ -342,6 +359,7 @@ fun recordBarUi(vm: com.pocketstudio.app.rhythm.RhythmViewModel, label: String, 
         canKeepPlayed = canKeep && source != TakeSource.ACID,
         enabled = mic == null && !live.running,
         empty = empty,
+        canUndoLast = canUndoLast,
         // Hands-on audit M5: recording on the keys, where a beginner looked for the notes.
         help = if (source == TakeSource.KEYS) com.pocketstudio.app.help.ScreenHelp.RECORD_KEYS else null,
     )
@@ -353,5 +371,5 @@ fun recordBarActions(
     melody: Boolean = false,
 ) = RecordBarActions(
     record = { if (melody) vm.recordMelodyTake() else vm.recordTake(source) }, keep = vm::keepNoteTake, inTime = vm::takeInTime, asPlayed = vm::takeAsPlayed,
-    redo = vm::redoTake, keepPlayed = { vm.keepPlayed(source) },
+    redo = vm::redoTake, keepPlayed = { vm.keepPlayed(source) }, undoLast = vm::undoLastTakeGesture,
 )

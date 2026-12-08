@@ -179,6 +179,8 @@ object I18n {
         "tour11c",
         // Tour 11, lot E: home, mode choice, sharing and guide words without « projet » or « export ».
         "tour11e",
+        // Lot C01 (SONS-56): « Annuler la dernière note jouée » during a take.
+        "c01",
     )
 
     @Volatile

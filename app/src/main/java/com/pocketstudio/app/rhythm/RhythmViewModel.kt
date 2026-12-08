@@ -9300,6 +9300,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             val mine = takeNotes[key].orEmpty()
             val replaced = project.value.sceneView(scene).track(id).notes.notes.filter { near(it) && it !in mine }
             if (replaced.isNotEmpty()) takeReplaced[key] = takeReplaced[key].orEmpty() + replaced
+            val gone = project.value.sceneView(scene).track(id).notes.notes.filter(near)
+            takeGestures += TakeGesture.Key(scene, id, note, gone, replaced)
         }
         session.editQuietly { p ->
             inScene(p, scene) { q ->
@@ -9321,7 +9323,9 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val fresh = old == null
         // A hit there before the take: its strength kept aside for « Refaire » (not one the take added).
         val where = Triple(scene, lane, step)
-        if (old != null && _noteTake.value != null && where !in takeHits && where !in takeReplacedHits) takeReplacedHits[where] = old
+        val firstReplace = old != null && _noteTake.value != null && where !in takeHits && where !in takeReplacedHits
+        if (firstReplace) takeReplacedHits[where] = old!!
+        if (_noteTake.value != null) takeGestures += TakeGesture.Pad(where, old, firstReplace)
         session.editQuietly { p ->
             inScene(p, scene) { q ->
                 val l = q.drums.lanes[lane]
@@ -9330,7 +9334,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                 q.copy(drums = q.drums.copy(lanes = q.drums.lanes.toMutableList().also { it[lane] = l.copy(hits = l.hits + (step to hit)) }))
             }
         }
-        if (fresh) hitTaken(scene, lane, step)
+        if (fresh) hitTaken(scene, lane, step) else takeCounted()
         if (playsNow(LiveSlots.DRUMS, scene) && NativeEngine.isAvailable) {
             val drums = project.value.sceneView(scene).drums
             val hits = drums.lanes[lane].hits
@@ -9460,6 +9464,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         takeHits = ArrayList()
         takeReplaced = HashMap()
         takeReplacedHits = HashMap()
+        takeGestures.clear()
+        _takeCanUndo.value = false
         takeKeys = 0
         takeDrops.clear()
         takeStartProject = project.value
@@ -9510,6 +9516,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     private fun takeEnded(before: Project?) {
         val ui = _noteTake.value ?: return
         endTakeExtras()
+        takeGestures.clear()
+        _takeCanUndo.value = false
         val notes = takeNotes.values.sumOf { it.size }
         val moves = ui.source == com.pocketstudio.app.record.TakeSource.ACID && before != null && before.automation != project.value.automation
         val report = "Prise ${ui.source.name.lowercase()} : $takeKeys touches, $notes notes, ${takeHits.size} coups" +
@@ -9675,12 +9683,68 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Round 3, n° 37: the take says what it has written so far (« Ta prise : 3 notes »), seen and heard while it records. */
     private fun takeCounted() {
-        val ui = _noteTake.value?.takeIf { it.running } ?: return
+        val ui = _noteTake.value?.takeIf { it.running }
+        _takeCanUndo.value = ui != null && takeGestures.isNotEmpty()
+        ui ?: return
         _noteTake.value = ui.copy(notes = takeNotes.values.sumOf { it.size }, hits = takeHits.size)
     }
 
     /** SONS-56: takes back the last note or hit the take recording now wrote (not written yet). */
-    fun undoLastTakeGesture() {}
+    fun undoLastTakeGesture() {
+        if (_noteTake.value?.running != true) return
+        when (val g = takeGestures.removeLastOrNull() ?: return) {
+            is TakeGesture.Key -> {
+                val key = g.scene to g.id
+                if (project.value.instrumentTracks.any { it.id == g.id } && g.scene in project.value.allScenes.indices) {
+                    session.editQuietly { p ->
+                        inScene(p, g.scene) { q ->
+                            val t = q.track(g.id)
+                            val rest = t.notes.notes.toMutableList().also { it.remove(g.note) }
+                            q.withTrack(t.copy(notes = t.notes.copy(notes = rest + g.gone.filter { it !in rest }).sanitized()))
+                        }
+                    }
+                }
+                takeNotes[key] = takeNotes[key].orEmpty().toMutableList().also { it.remove(g.note) }
+                if (g.replaced.isNotEmpty()) takeReplaced[key] = takeReplaced[key].orEmpty().toMutableList().also { l -> g.replaced.forEach { l.remove(it) } }
+                pushTakeNotes(listOf(key))
+            }
+            is TakeGesture.Pad -> {
+                val (scene, lane, step) = g.where
+                if (scene in project.value.allScenes.indices) {
+                    session.editQuietly { p ->
+                        inScene(p, scene) { q ->
+                            val l = q.drums.lanes.getOrNull(lane) ?: return@inScene q
+                            val hits = if (g.old == null) l.hits - step else l.hits + (step to g.old)
+                            q.copy(drums = q.drums.copy(lanes = q.drums.lanes.toMutableList().also { it[lane] = l.copy(hits = hits) }))
+                        }
+                    }
+                }
+                if (g.old == null) takeHits.remove(g.where)
+                if (g.firstReplace) takeReplacedHits.remove(g.where)
+                if (playsNow(LiveSlots.DRUMS, scene) && NativeEngine.isAvailable) {
+                    val drums = project.value.sceneView(scene).drums
+                    val hits = drums.lanes[lane].hits
+                    for (s in 0 until drums.engineReach) pushHitNow(lane, s, hits[s], loopOf(drums, lane))
+                }
+            }
+        }
+        _takeCanUndo.value = takeGestures.isNotEmpty()
+        takeCounted()
+    }
+
+    /** One gesture a take wrote, in the order played: what [undoLastTakeGesture] takes back. */
+    private sealed interface TakeGesture {
+        /** A note written; [gone]: the notes it took the place of; [replaced]: those of them there before the take. */
+        data class Key(val scene: Int, val id: Int, val note: Note, val gone: List<Note>, val replaced: List<Note>) : TakeGesture
+        /** A pad hit at [where]; [old]: the hit there before (null: none); [firstReplace]: it put [old] aside for « Refaire ». */
+        data class Pad(val where: Triple<Int, Int, Int>, val old: com.pocketstudio.model.Hit?, val firstReplace: Boolean) : TakeGesture
+    }
+
+    private val takeGestures = ArrayList<TakeGesture>()
+    private val _takeCanUndo = MutableStateFlow(false)
+    /** The take recording now has a gesture [undoLastTakeGesture] can take back. */
+    val takeCanUndo: StateFlow<Boolean> = _takeCanUndo.asStateFlow()
+
 
     /** A hit added by the take recording now (see [recordPad]). */
     private fun hitTaken(scene: Int, lane: Int, step: Int) {

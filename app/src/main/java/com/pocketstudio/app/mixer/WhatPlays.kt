@@ -107,6 +107,9 @@ fun laneModeText(lane: AutomationLane): String {
     return (listOf(mode) + extra).joinToString(" ")
 }
 
+/** F38-B, DIALOG-140: who plays where, each part of the song in order with the tracks lit in it. */
+fun whoPlaysWhere(p: Project): List<Pair<String, List<String>>> = emptyList()
+
 /**
  * Everything acting on the sound of [p] in scene [scene] (null: the whole song), by track, in plain
  * words: names from [strips] (the drum pads' own strips by their number); [onlyCh]: one track's.
@@ -259,6 +262,7 @@ fun WhatPlaysContent(
     groups: List<ActGroup>, scene: Int?, onlyCh: Int?, scenes: List<Pair<Int, String>>,
     setScene: (Int?) -> Unit, showAll: () -> Unit, go: (Where) -> Unit,
     canGo: (Where) -> Boolean = { true },
+    who: List<Pair<String, List<String>>> = emptyList(),
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text(

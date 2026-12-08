@@ -633,12 +633,12 @@ private fun DrumPad(name: String, color: Color, said: String = name, nameSize: a
                 else Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.14f), color.copy(alpha = 0.25f))),
                 shape,
             )
-            .combinedClickable(interactionSource = interaction, indication = null, onLongClickLabel = tr("Changer le son"), onLongClick = onHold, onClick = onHit)
-            // A pad cut (its sheet): dimmed, its hits stay.
-            .then(if (muted) Modifier.alpha(0.4f) else Modifier),
+            .combinedClickable(interactionSource = interaction, indication = null, onLongClickLabel = tr("Changer le son"), onLongClick = onHold, onClick = onHit),
         contentAlignment = Alignment.Center,
     ) {
         PadGlow(interaction, lit, color, topRest, bottomRest, bottomLit, glow, Modifier.matchParentSize())
+        // A pad cut (its sheet): its name, marks and strip dimmed (not its fill nor its light), its hits stay.
+        Box(Modifier.matchParentSize().then(if (muted) Modifier.alpha(0.4f) else Modifier), contentAlignment = Alignment.Center) {
         val panned = kotlin.math.abs(pan) > 0.05f
         // Testers (lot « tuto 4 »): « FX », « D 30 » covered the names (« Charley ouvert », « Tom médium »):
         // with badges, the name starts under them.
@@ -701,6 +701,7 @@ private fun DrumPad(name: String, color: Color, said: String = name, nameSize: a
         // The pad's colour as a strip along its bottom edge.
         Box(Modifier.align(Alignment.BottomCenter).padding(bottom = if (ratio) 6.dp else 4.dp).fillMaxWidth(0.4f).height(3.dp).clip(RoundedCornerShape(2.dp))
             .drawBehind { drawRect(color.copy(alpha = 0.6f + 0.4f * glowValue())) })
+        }
     }
 }
 

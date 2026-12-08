@@ -4285,12 +4285,19 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
         val done by rhythmVm.done.collectAsStateWithLifecycle()
         val taking = guideQuietRec || guideQuietTaking
         LaunchedEffect(done, taking) { if (done != null && taking) rhythmVm.dismissDone() }
-        DoneBar(
+        // Live, Timeline, Live pads: no top bar to lie over; the line stays at the foot as before, touch going through.
+        val barShown = !showLive && !showTimeline && !showLivePads
+        if (barShown) DoneBar(
             done.takeIf { !taking }, undo = rhythmVm::undoDone, dismiss = rhythmVm::dismissDone, overTopBar = true,
             modifier = Modifier.layout { measurable, constraints ->
                 val placeable = measurable.measure(constraints)
-                layout(placeable.width, placeable.height) { placeable.place(0, ((if (topRowHeight >= 0 && !showLive && !showTimeline && !showLivePads) topRowTop + topRowHeight else topBarEnd) - placeable.height).coerceAtLeast(0)) }
+                val end = if (topRowHeight >= 0) topRowTop + topRowHeight else topBarEnd
+                // Taller than the row (large text): it grows down a little rather than into the status bar.
+                layout(placeable.width, placeable.height) { placeable.place(0, maxOf(end - placeable.height, topRowTop, 0)) }
             }.windowInsetsPadding(SIDE_INSETS),
+        ) else DoneBar(
+            done.takeIf { !taking }, undo = rhythmVm::undoDone, dismiss = rhythmVm::dismissDone,
+            modifier = Modifier.align(Alignment.BottomStart).navigationBarsPadding().padding(end = 56.dp),
         )
     }
     // Phase 36: « ? qui étiquette l'écran » over the screen, and « Voir le réglage » pointing at a control.

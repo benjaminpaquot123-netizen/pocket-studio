@@ -58,6 +58,7 @@ class C09ShellTest {
         assertNotNull("$where: no « Fait : … »", line)
         assertNotNull("$where: no top bar", bar)
         assertTrue("$where: « Fait : … » at $line goes down over the page (top bar ends at ${bar!!.bottom})", line!!.bottom <= bar.bottom + 1f)
+        assertTrue("$where: « Fait : … » at $line goes up past the top bar at $bar", line.top >= bar.top - 1f)
         listOf("thumb_bar", "guide_bar").forEach { tag ->
             val other = shell.bounds(tag)
             assertTrue("$where: « Fait : … » at $line over $tag at $other", other == null || !other.overlaps(line))
@@ -85,6 +86,7 @@ class C09ShellTest {
         shell.idle(300)
         assertNull("« Fait : … » still there after a touch on it", h.vm.done.value)
         assertEquals("a touch on the line opened something under it", roots, compose.onAllNodes(isRoot()).fetchSemanticsNodes().size)
+        assertTrue("a touch on the line reached ▶ under it", !h.vm.transport.value.playing)
     }
 
     /** SEA-40 (garde): Morceau, « Mes pistes »: the drums' « Écouter seul » whole on screen, a real touch plays them alone. */

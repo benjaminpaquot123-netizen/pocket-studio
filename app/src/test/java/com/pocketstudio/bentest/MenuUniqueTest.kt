@@ -106,6 +106,7 @@ class MenuUniqueTest {
         assertEquals(Recette.Reponse.OUI, notes[p1[1].id]?.reponse)
         compose.onNodeWithTag("bentest_recette_geste").assertTextContains(p1[2].geste, substring = true)
         compose.onNodeWithTag("bentest_recette_non").performClick()
+        assertEquals(Recette.Reponse.NON, notes[p1[2].id]?.reponse)
         compose.onNodeWithTag("bentest_recette_passer").performClick()
         assertEquals(Recette.Reponse.PASSE, notes[p1[3].id]?.reponse)
         compose.onNodeWithTag("bentest_recette_retour").performScrollTo().performClick()

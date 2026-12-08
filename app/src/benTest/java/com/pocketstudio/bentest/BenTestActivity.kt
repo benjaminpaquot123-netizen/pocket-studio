@@ -79,7 +79,7 @@ class BenTestActivity : ComponentActivity() {
                 LaunchedEffect(Unit) { Robot.look(this@BenTestActivity) }
                 val candidats = remember(etat.running, etat.verdict) { Robot.candidats(this@BenTestActivity) }
                 // The checklist's answers, on the phone's disk after each touch: Benjamin can stop at any time.
-                var notes by remember { mutableStateOf(Robot.recette(this@BenTestActivity).lire()) }
+                var notes by remember { mutableStateOf(runCatching { Robot.recette(this@BenTestActivity).lire() }.getOrDefault(emptyMap())) }
                 BenTestScreen(
                     etat = etat,
                     candidats = candidats,
@@ -110,7 +110,8 @@ class BenTestActivity : ComponentActivity() {
                         noter = { id, r ->
                             val carnet = Robot.recette(this@BenTestActivity)
                             runCatching { carnet.noter(id, r) }
-                            notes = carnet.lire().ifEmpty { notes + (id to Recette.Note(r)) }
+                            // Last answer wins, on disk and here: a failed write or read never loses the answer on screen.
+                            notes = runCatching { carnet.lire() }.getOrDefault(notes) + (id to Recette.Note(r))
                         },
                     ),
                     notes = notes,

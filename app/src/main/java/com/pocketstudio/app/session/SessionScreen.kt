@@ -470,6 +470,8 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
         // F38, DIALOG-38: what a « Dupliquer » made, said here (the sheet is gone), until the song changes again.
         var copySaid by remember { mutableStateOf<Pair<Int, String>?>(null) }
         val copied: (Int) -> Unit = { i -> copySaid = (ui.song.size + 1) to copySaidText(ui.title(ui.song[i].scene)) }
+        // Once the song has another length than the copy left it with, the message is forgotten (not shown again later).
+        LaunchedEffect(ui.song.size) { if (copySaid?.first != ui.song.size) copySaid = null }
         val seen = HashMap<Int, Int>()
         // A part just added to a row of its own part shows open: the new part is in view, not folded away (T9 add).
         val growth = remember { SectionGrowth(ui.song.size) }

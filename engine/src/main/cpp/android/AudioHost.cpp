@@ -41,7 +41,6 @@ constexpr LatencyConfig kLatencyConfigs[] = {
 };
 constexpr int kLatencyConfigCount = static_cast<int>(sizeof(kLatencyConfigs) / sizeof(kLatencyConfigs[0]));
 constexpr int kMicWaitMs = 1000;
-constexpr int kReleaseAfterTestMs = 150;
 }  // namespace
 
 AudioHost::AudioHost()
@@ -123,7 +122,7 @@ bool AudioHost::openOutputLocked(oboe::SharingMode sharing, bool latencyTest) {
 }
 
 void AudioHost::describeLocked(const char* status) {
-    inputDescription_ = std::string(kLatencyConfigs[config_].description) + " (" + status + ")" + testOutputDescription_;
+    inputDescription_ = std::string(kLatencyConfigs[config_].description) + " (" + status + ")";
 }
 
 void AudioHost::advanceConfigLocked() { config_ = (config_ + 1) % kLatencyConfigCount; }
@@ -323,17 +322,12 @@ AudioHost::LatencyStart AudioHost::startLatencyTest() {
     const auto& config = kLatencyConfigs[config_];
 
     // 1. Speaker first, playing silence.
-    testOutputDescription_.clear();
     if (!openOutputLocked(config.outputSharing, true)) {
         describeLocked("haut-parleur refusé");
         advanceConfigLocked();
         restoreOutputLocked();
         return LatencyStart::OutputFailed;
     }
-    // C2-D4 (report v23): say which speaker path the measure really took, not only the usual one.
-    testOutputDescription_ = std::string(" ; haut-parleur du test : ") +
-                             (output_->getSharingMode() == oboe::SharingMode::Exclusive ? "exclusif" : "partagé") +
-                             (oboe::OboeExtensions::isMMapUsed(output_.get()) ? ", MMAP" : ", sans MMAP");
     engine_.prepare(output_->getSampleRate());
     fade_.reset();  // no callback yet: the first sound ramps in (no pop)
     if (output_->requestStart() != oboe::Result::OK) {
@@ -408,10 +402,6 @@ void AudioHost::finishLatencyTest(bool succeededInput) {
     closeLocked();
     // Streams are closed: no audio thread touches the meter now.
     engine_.latencyMeter().cancel();
-    // C2-D4 (report v23, Xiaomi): right after the microphone and the test's speaker close, the
-    // exclusive endpoint stays held longer than the open policy's retries (70 ms) and the usual
-    // output came back shared (192 x 2). Let the device release it before asking exclusive again.
-    std::this_thread::sleep_for(std::chrono::milliseconds(kReleaseAfterTestMs));
     restoreOutputLocked();
 }
 

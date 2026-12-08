@@ -291,13 +291,7 @@ class ToutTester(
         }
         val median = values.sorted()[values.size / 2]
         // Report 0.22.1: which microphone mode and speaker buffer took the time, so a slow phone is told from a slow path.
-        val raw = appli.latenceMode()
-        // C2-D4 (v23): a shared speaker output (no MMAP) is the phone's refusal of the fast path; the limit stays 70 ms.
-        val sortie = raw.substringAfter("; sortie", "")
-        val duTest = raw.substringAfter("haut-parleur du test : ", "").substringBefore(")").substringBefore(" ;")
-        val refuse = (sortie.isNotEmpty() && ("partagée" in sortie || "MMAP" !in sortie)) ||
-            (duTest.isNotEmpty() && ("partagé" in duTest || "sans MMAP" in duTest))
-        val mode = if (refuse) "$raw ; $MODE_RAPIDE_REFUSE" else raw
+        val mode = appli.latenceMode()
         if (mode.isNotEmpty()) carnet.add(Carnet.NOTE, step, "mode;$mode")
         feu(step, Feux.latence(median).let { it to if (it == Feu.VERT) "" else "${fmt(median)} ms" })
         seuils(step, listOfNotNull(Feux.depasseLatence(median)))
@@ -482,7 +476,6 @@ class ToutTester(
         /** A red threshold passed: « seuil;<value read against threshold> ». */
         const val SEUIL = "seuil"
         const val SON_COUPE = "son coupé : remonte le volume pour mesurer la latence"
-        const val MODE_RAPIDE_REFUSE = "ton téléphone refuse le mode rapide (sortie partagée, pas en accès direct)"
 
         /** The two heaviest styles, played cold at the start and hot at the end. */
         val LOURDS = listOf("jump_up", "dnb")

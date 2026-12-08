@@ -210,7 +210,6 @@ private:
     InputCallback inputCallback_;
     int config_ = 0;
     std::string inputDescription_ = "aucun";
-    std::string testOutputDescription_;  // C2-D4: the latency test's own speaker stream (sharing, MMAP); guarded by lock_
     std::atomic<bool> drainInput_{false};
     // The audio thread reads the microphone ring only while this is set (never input_ itself).
     std::atomic<bool> inputLive_{false};

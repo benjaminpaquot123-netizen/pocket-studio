@@ -136,6 +136,22 @@ fun guideStepLine(ui: GuideUi): String {
 }
 
 /**
+ * F04 (SEA-19): the percent shown, steady while the Guide measures the song by itself ([GuideUi.measuring]): the analyses
+ * in between keep the [held] number (no 17 % → 29 % → 22 % without a touch); it moves once the measure is in.
+ */
+internal fun steadyPercent(held: Int?, ui: GuideUi): Int = if (ui.measuring && held != null) held else ui.percent
+
+/** [steadyPercent] for one place on the screen: it keeps its last number across recompositions. */
+@Composable
+private fun rememberSteadyPercent(ui: GuideUi): Int {
+    val held = androidx.compose.runtime.remember { intArrayOf(-1) }
+    val shown = steadyPercent(held[0].takeIf { it >= 0 }, ui)
+    // Nothing held while loading (its 0 % is not a number to keep).
+    androidx.compose.runtime.SideEffect { if (!ui.loading) held[0] = shown }
+    return shown
+}
+
+/**
  * The Guide's bar (docs/PLAN-GUIDE.md §3.1), right above the spaces on every screen where the song
  * is made: « 🧭 Guide · Étape 12/34 : la basse au Drop 2 ». A touch opens the panel (the bar is
  * then its title), another folds it. Never over what is edited: it takes its own line.
@@ -143,6 +159,7 @@ fun guideStepLine(ui: GuideUi): String {
 @Composable
 fun GuideBar(ui: GuideUi, open: Boolean, toggle: () -> Unit, modifier: Modifier = Modifier) {
     val line = guideStepLine(ui)
+    val percent = rememberSteadyPercent(ui)
     val said = if (open) tr("Replier le Guide") else tr("Ouvrir le Guide")
     Row(
         modifier.fillMaxWidth()
@@ -170,7 +187,7 @@ fun GuideBar(ui: GuideUi, open: Boolean, toggle: () -> Unit, modifier: Modifier 
         )
         if (!ui.loading && ui.total > 0) {
             Text(
-                "${ui.percent} %", style = MaterialTheme.typography.labelMedium, color = Neon.TextSecondary, maxLines = 1,
+                "$percent %", style = MaterialTheme.typography.labelMedium, color = Neon.TextSecondary, maxLines = 1,
                 modifier = Modifier.padding(horizontal = 6.dp),
             )
         }
@@ -186,6 +203,7 @@ fun GuideBar(ui: GuideUi, open: Boolean, toggle: () -> Unit, modifier: Modifier 
 @Composable
 fun GuidePill(ui: GuideUi, toggle: () -> Unit, modifier: Modifier = Modifier) {
     val line = guideStepLine(ui)
+    val percent = rememberSteadyPercent(ui)
     // As the thumb's bar's other buttons: its icon over its words, whole (« Guide 34 % »).
     androidx.compose.foundation.layout.Column(
         modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(12.dp))
@@ -202,7 +220,7 @@ fun GuidePill(ui: GuideUi, toggle: () -> Unit, modifier: Modifier = Modifier) {
     ) {
         Icon(Icons.Filled.Explore, contentDescription = null, tint = Neon.Cyan, modifier = Modifier.size(22.dp))
         Text(
-            tr("Guide") + (if (!ui.loading && ui.total > 0) " ${ui.percent} %" else ""),
+            tr("Guide") + (if (!ui.loading && ui.total > 0) " $percent %" else ""),
             fontSize = 11.sp, lineHeight = 12.sp, fontWeight = FontWeight.Bold, color = Neon.Cyan, maxLines = 1, softWrap = false,
         )
     }
@@ -391,7 +409,7 @@ private fun WhereWeAre(ui: GuideUi) {
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(tr("Où on en est"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = Neon.Cyan, maxLines = 1)
-            Box(Modifier.weight(1f)) { Progress(ui.percent) }
+            Box(Modifier.weight(1f)) { Progress(rememberSteadyPercent(ui)) }
             Text(
                 tr("%d à décider", ui.toDecide), style = MaterialTheme.typography.labelMedium, color = Neon.TextSecondary,
                 maxLines = 1, modifier = Modifier.testTag("guide_progress"),

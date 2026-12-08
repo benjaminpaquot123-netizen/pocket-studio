@@ -289,6 +289,7 @@ com.pocketstudio.app.journey.JourneyPathsTest	12.9
 com.pocketstudio.app.journey.OldScreensLikeLiveTest	1.8
 com.pocketstudio.app.journey.WeekInTheLifeTest	0.2
 com.pocketstudio.app.library.ChooseSoundPreviewTest	0.0
+com.pocketstudio.app.library.Dialog125DownloadedStyleSoundsTest	6.6
 com.pocketstudio.app.library.DownloadAllTest	0.2
 com.pocketstudio.app.library.InstrumentPreviewTest	0.0
 com.pocketstudio.app.library.LibraryChoicesTest	0.1

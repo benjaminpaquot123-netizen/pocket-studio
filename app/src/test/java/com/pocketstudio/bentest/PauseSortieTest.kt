@@ -75,4 +75,29 @@ class PauseSortieTest {
         val tag = Journey(Away()).awaitAny("undo", timeoutMs = 500)
         assertEquals("undo", tag)
     }
+    /**
+     * Lot C2, D3 (v23, « Pro : l'effet radio sur une piste »): during the step the app went away and came back on BenStudio
+     * Test's own screen (its launcher task), the studio still behind; the robot found no « Annuler » and failed in 15 s.
+     * Now BenStudio Test's screen in front while the app is away brings the studio back (once per exit, never a loop).
+     */
+    @Test
+    fun theTestScreenInFrontDuringAnExitBringsTheStudioBack() {
+        var calls = 0
+        val s = Sorties(carnet()) { calls++ }
+        s.devantBanc()                 // no run: nothing
+        s.etape = "effet_radio"
+        s.devantBanc()                 // no exit: nothing
+        assertEquals(0, calls)
+        s.arret()
+        assertEquals(1, calls)
+        s.devantBanc()                 // the user came back on the test screen: the studio is brought back
+        assertEquals(2, calls)
+        s.devantBanc()                 // the fallback itself shows the test screen: no loop
+        assertEquals(2, calls)
+        s.retour()
+        s.voulue = true                // a question asked: the robot's own screen in front is wanted
+        s.arret()
+        s.devantBanc()
+        assertEquals(2, calls)
+    }
 }

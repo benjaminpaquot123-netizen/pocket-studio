@@ -109,6 +109,7 @@ KNOWN_SKIPS = {
     "com.pocketstudio.app.human.BenchAmeneesTest": 1,
     "com.pocketstudio.app.human.BenchAssistantTest": 1,
     "com.pocketstudio.app.human.BenchFlagPathsTest": 1,
+    "com.pocketstudio.app.human.F01PadLiveBackTest": 1,  # 2026-12-07, lot F01: a seat, skips outside a seat run
     "com.pocketstudio.app.human.BenchFlagTest": 1,
     "com.pocketstudio.app.human.BenchNetworkEndTest": 1,
     "com.pocketstudio.app.human.BenchPadLiveStopTest": 1,

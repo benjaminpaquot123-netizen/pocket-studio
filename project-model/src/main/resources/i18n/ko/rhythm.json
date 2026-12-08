@@ -171,5 +171,7 @@
   "Régler": "설정",
   "Touche : jouer · appui long : changer": "탭: 재생 · 길게 누르기: 바꾸기",
   "Moins de pads": "패드 줄이기",
-  "Plus de pads": "패드 늘리기"
+  "Plus de pads": "패드 늘리기",
+  "G 30, D 45 : le son du pad est placé à gauche ou à droite.": "L 30, R 45: 패드 소리가 왼쪽이나 오른쪽에 놓여 있어요.",
+  "FX : le pad a ses propres effets.": "FX: 패드에 자체 이펙트가 있어요."
 }

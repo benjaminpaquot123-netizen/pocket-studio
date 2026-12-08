@@ -7271,8 +7271,12 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         }
 
         // Lot C: « Découper la chanson » keeps its pieces in the project (its own « Annuler » undoes them).
+        // CMA-13: a setting of the user's (« Un bout » moved, a piece cut, removed or made a loop) is an undo step of
+        // its own; what the screen does alone (the first cuts, « Un bout » first placed, the ticks) stays quiet, but
+        // never in the song import's step any more for the user's settings: « Annuler » undoes the last one only.
         override fun saveCuts(cuts: com.pocketstudio.model.SongCuts) {
-            session.editQuietly { it.copy(songCuts = cuts) }
+            if (userCutSetting(project.value.songCuts, cuts)) session.edit(tag = "song-cuts") { it.copy(songCuts = cuts) }
+            else session.editQuietly { it.copy(songCuts = cuts) }
         }
     }
 
@@ -10707,6 +10711,11 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     private val _cutsBack = MutableStateFlow(0)
 
+    /** The undo or redo just made changed the song's cuts ([before]: the project before it): [cutsBack] moves on. */
+    private fun followCutsBack(before: Project) {
+        if (project.value.songCuts != before.songCuts) _cutsBack.value++
+    }
+
     /**
      * Counts the undos and redos that changed the song's cuts (CMA-13): the cut screen, which reads them only when it
      * opens, opens again on them.
@@ -10729,6 +10738,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         warnLongFxOverLimit(before)
         loadTrackFonts()
         reloadMissingSamples()
+        followCutsBack(before)
         // Audit ultra round 3, zone 1, n° 4 (seat E d 22): « “Voix 2” remplace “Tom aigu”… » stayed on screen once undone.
         stemBoardMade?.dismissMessage()
         _remixCut.value = null
@@ -10748,6 +10758,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         warnLongFxOverLimit(before)
         loadTrackFonts()
         reloadMissingSamples()
+        followCutsBack(before)
     }
 
     /** Tests (no engine there): behave as while playing, for what follows the scene heard. */
@@ -12527,4 +12538,17 @@ internal fun isMelodyName(name: String): Boolean {
     val shown = name.trim()
     val melody = tr("Mélodie")
     return shown == melody || shown.startsWith("$melody ") || words.any { w -> french == w || french.startsWith("$w ") }
+}
+
+/**
+ * CMA-13: whether [now] after [was] is a setting the user made on « Découper » (an undo step), not one the cut screen made
+ * alone: a stem first cut or its « Un bout » first placed, other first cuts asked ([com.pocketstudio.model.StemCuts.auto]
+ * changed), the pieces ticked.
+ */
+internal fun userCutSetting(was: com.pocketstudio.model.SongCuts, now: com.pocketstudio.model.SongCuts): Boolean {
+    if (was.setId != now.setId) return false
+    return now.stems.any { n ->
+        val o = was.of(n.stem) ?: return@any false
+        (o.span != null && n.span != o.span) || (n.auto == o.auto && n.pieces != o.pieces)
+    } || was.stems.any { o -> now.of(o.stem) == null }
 }

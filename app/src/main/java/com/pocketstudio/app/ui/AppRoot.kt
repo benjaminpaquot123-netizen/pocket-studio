@@ -3831,6 +3831,11 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
                             // The stem board's actions (B3, the board itself is B1's): a stretch heard alone
                             // and the Remix's « Écouter » share the preview player, never sound together.
                             val stemBoard = remember(rhythmVm, remixVm) { rhythmVm.stemBoard.beforePlay(remixVm::stop) }
+                            // CMA-13: « Annuler » or « Rétablir » changed the song's cuts: the cut screen (which reads them only
+                            // when it opens) opens again on them, never showing a piece the project no longer has.
+                            val cutsBack by rhythmVm.cutsBack.collectAsStateWithLifecycle()
+                            var cutsSeen by remember { mutableIntStateOf(cutsBack) }
+                            androidx.compose.runtime.key(cutsBack) {
                             RemixScreen(
                                 RemixUi(
                                     modelInstalled, remixState, sets, preview,
@@ -3936,9 +3941,10 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
                                     }
                                     structureView(simple, null)
                                 },
-                                cutAsked = libraryCutAsk,
-                                cutAskHandled = { libraryCutAsk = null },
+                                cutAsked = libraryCutAsk ?: project.remix.setId?.takeIf { cutsBack != cutsSeen },
+                                cutAskHandled = { libraryCutAsk = null; cutsSeen = cutsBack },
                             )
+                            }
                             }
                         }
                         AppTab.Outils -> PlusSpace(

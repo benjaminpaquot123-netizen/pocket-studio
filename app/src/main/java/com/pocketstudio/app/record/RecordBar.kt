@@ -131,7 +131,7 @@ private fun IdleBar(ui: RecordBarUi, actions: RecordBarActions, modifier: Modifi
     Row(Modifier.fillMaxWidth().testTag("record_bar"), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         Button(
             onClick = actions.record, enabled = ui.enabled,
-            colors = ButtonDefaults.buttonColors(containerColor = Neon.Red, contentColor = Color.White),
+            colors = ButtonDefaults.buttonColors(containerColor = Neon.Red, contentColor = Color.Black),
             contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
             modifier = Modifier.weight(1f).heightIn(min = height).spot("record_start", tr("Enregistrer ici")).testTag("record_start"),
         ) {
@@ -277,7 +277,7 @@ private fun RunningBar(ui: RecordBarUi, take: NoteTakeUi, actions: RecordBarActi
         }
         Button(
             onClick = actions.record,
-            colors = ButtonDefaults.buttonColors(containerColor = Neon.Red, contentColor = Color.White),
+            colors = ButtonDefaults.buttonColors(containerColor = Neon.Red, contentColor = Color.Black),
             contentPadding = ButtonDefaults.TextButtonContentPadding,
             modifier = Modifier.heightIn(min = 48.dp).testTag("record_stop"),
         ) {

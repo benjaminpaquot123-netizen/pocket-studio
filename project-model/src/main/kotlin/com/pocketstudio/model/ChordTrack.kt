@@ -185,7 +185,7 @@ object ChordTrack {
         var at = 0
         val out = LinkedHashMap<Int, List<Int>>()
         for (scene in songScenes(p)) {
-            val bars = bars(p, scene)
+            val bars = bars(p, scene).coerceAtLeast(1)
             if (bars >= n) {
                 out[scene] = degrees
                 at = 0

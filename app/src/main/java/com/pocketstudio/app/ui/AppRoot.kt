@@ -253,7 +253,8 @@ internal fun NoticeDialog(
  * else (the app just started, another project) the project opens as a start does (OpeningTab).
  */
 internal fun continueTab(current: AppTab, leftFor: String?, projectId: String?, p: Project): AppTab =
-    if (leftFor != null && leftFor == projectId) current else OpeningTab.of(p)
+    // The Live tab needs its own setup (where it was opened from): Continuer opens the start tab instead.
+    if (leftFor != null && leftFor == projectId && current != AppTab.Live) current else OpeningTab.of(p)
 
 internal fun synthBackOn(showTimeline: Boolean, guideOpen: Boolean, guideSpot: List<String>?, helpLabels: Boolean): Boolean =
     !showTimeline && !guideOpen && guideSpot == null && !helpLabels

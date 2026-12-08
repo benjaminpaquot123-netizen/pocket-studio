@@ -1,9 +1,13 @@
 {
   "Grosse caisse 1": "Bęben basowy 1",
+  "Grosse caisse 2": "Bęben basowy 2",
   "Grosse caisse studio": "Bęben basowy studyjny",
+  "Grosse caisse sèche": "Suchy bęben basowy",
   "Grondement grave": "Niskie dudnienie",
   "Claquement de mains": "Klaśnięcie",
+  "Claquements de mains": "Klaskanie",
   "Bord de caisse": "Obręcz bębna",
+  "Grosses caisses": "Bębny basowe",
   "Volume au max": "Głośność na maks",
   "BPM": "BPM",
   "Tempo : %d battements par minute": "Tempo: %d uderzeń na minutę",

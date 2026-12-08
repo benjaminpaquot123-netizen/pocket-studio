@@ -1,9 +1,13 @@
 {
   "Grosse caisse 1": "Bombo 1",
+  "Grosse caisse 2": "Bombo 2",
   "Grosse caisse studio": "Bombo de estudio",
+  "Grosse caisse sèche": "Bombo seco",
   "Grondement grave": "Retumbo grave",
   "Claquement de mains": "Palmada",
+  "Claquements de mains": "Palmadas",
   "Bord de caisse": "Aro del tambor",
+  "Grosses caisses": "Bombos",
   "Volume au max": "Volumen al máximo",
   "BPM": "BPM",
   "Tempo : %d battements par minute": "Tempo: %d golpes por minuto",

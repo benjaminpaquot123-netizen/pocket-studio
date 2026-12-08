@@ -1,9 +1,13 @@
 {
   "Grosse caisse 1": "Bass drum 1",
+  "Grosse caisse 2": "Bass drum 2",
   "Grosse caisse studio": "Studio bass drum",
+  "Grosse caisse sèche": "Tight bass drum",
   "Grondement grave": "Low rumble",
   "Claquement de mains": "Handclap",
+  "Claquements de mains": "Handclaps",
   "Bord de caisse": "Drum rim",
+  "Grosses caisses": "Bass drums",
   "Volume au max": "Max volume",
   "BPM": "BPM",
   "Tempo : %d battements par minute": "Tempo: %d beats per minute",

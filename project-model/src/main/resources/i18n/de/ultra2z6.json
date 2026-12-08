@@ -1,9 +1,13 @@
 {
   "Grosse caisse 1": "Große Trommel 1",
+  "Grosse caisse 2": "Große Trommel 2",
   "Grosse caisse studio": "Große Trommel Studio",
+  "Grosse caisse sèche": "Große Trommel trocken",
   "Grondement grave": "Tiefes Grollen",
   "Claquement de mains": "Händeklatschen",
+  "Claquements de mains": "Händeklatschen",
   "Bord de caisse": "Trommelrand",
+  "Grosses caisses": "Große Trommeln",
   "Volume au max": "Volle Lautstärke",
   "BPM": "BPM",
   "Tempo : %d battements par minute": "Tempo: %d Schläge pro Minute",

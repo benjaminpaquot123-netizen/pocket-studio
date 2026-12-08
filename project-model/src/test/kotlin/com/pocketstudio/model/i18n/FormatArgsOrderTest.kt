@@ -11,7 +11,7 @@ import org.junit.Test
  * « 15 % de filtre » is no placeholder (no space flag, as I18nCatalogTest reads them).
  */
 class FormatArgsOrderTest {
-    private val spec = Regex("""%(\d+\$)?[-#+0,(]*\d*(\.\d+)?([sdfxc])""")
+    private val spec = Regex("""%(\d+\$)?[-#+0,(]*\d*(\.\d+)?([sdfxcbSXB])""")
 
     /** Argument number → conversion (« d », « s »…), as java.util.Formatter reads them. */
     private fun args(s: String): Map<Int, Char> {
@@ -33,7 +33,8 @@ class FormatArgsOrderTest {
             I18n.table(lang).forEach { (key, value) ->
                 // A plural form may leave its count out (« one » said as a word).
                 if ('|' in key || value.isEmpty()) return@forEach
-                val reference = args(en[key]?.takeIf { it.isNotEmpty() } ?: key)
+                // English is read against the French key itself, every other language against English.
+                val reference = args(if (lang == Lang.EN) key else en[key]?.takeIf { it.isNotEmpty() } ?: key)
                 if (args(key).isEmpty()) return@forEach
                 if (args(value) != reference) problems += "${lang.code}: \"$key\" -> \"$value\" (${args(value)} ≠ $reference)"
             }

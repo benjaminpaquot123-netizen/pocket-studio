@@ -1,9 +1,13 @@
 {
   "Grosse caisse 1": "Basdrum 1",
+  "Grosse caisse 2": "Basdrum 2",
   "Grosse caisse studio": "Studiobasdrum",
+  "Grosse caisse sèche": "Strakke basdrum",
   "Grondement grave": "Laag gedreun",
   "Claquement de mains": "Handklap",
+  "Claquements de mains": "Handklappen",
   "Bord de caisse": "Trommelrand",
+  "Grosses caisses": "Basdrums",
   "Volume au max": "Volume maximaal",
   "BPM": "BPM",
   "Tempo : %d battements par minute": "Tempo: %d tellen per minuut",

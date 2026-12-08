@@ -41,8 +41,9 @@ class EverydayPadWordsTest {
                 I18n.everyday = false
                 val pro = tr(k)
                 I18n.everyday = true
-                // Hindi writes a Latin « Kick » in its own letters (« किक », mots_simples.json): the same word, not another name.
-                val expected = if (lang == Lang.HI) EverydayWords.apply(lang, pro) else pro
+                // Only a language's own script words (mots_simples.json: Hindi « किक », Spanish « bombo », Tour 9 T18) may
+                // change the trade's Latin word; the app's list never renames a pad.
+                val expected = EverydayWords.apply(lang, pro)
                 assertEquals("$lang: « $k » in the Mode simple", expected, tr(k))
             }
         }

@@ -1,9 +1,13 @@
 {
   "Grosse caisse 1": "बड़ा ढोल 1",
+  "Grosse caisse 2": "बड़ा ढोल 2",
   "Grosse caisse studio": "स्टूडियो बड़ा ढोल",
+  "Grosse caisse sèche": "सूखा बड़ा ढोल",
   "Grondement grave": "गहरी गड़गड़ाहट",
   "Claquement de mains": "ताली",
+  "Claquements de mains": "तालियाँ",
   "Bord de caisse": "ढोल का किनारा",
+  "Grosses caisses": "बड़े ढोल",
   "Volume au max": "पूरी आवाज़",
   "BPM": "BPM",
   "Tempo : %d battements par minute": "टेम्पो: %d थाप प्रति मिनट",

@@ -55,6 +55,36 @@ class F29TopBarUndoPlaceTest {
         undoStaysPut(360, ui(false), ui(true))
     }
 
+    /** Fresh review: « ▶ le morceau » used to go up to the name's line on the first ↶ (one width band), moving ↶. */
+    private fun sweepWithSong(mode: Boolean) {
+        val width = mutableStateOf(300)
+        val undone = mutableStateOf(false)
+        compose.setContent {
+            val ui = TopBarUi(
+                projectName = "Mon projet", playing = false, canUndo = true, canRedo = undone.value, redo = undone.value,
+                mode = mode, redoFirst = undone.value, songButton = true,
+            )
+            PocketStudioTheme { Box(Modifier.width(width.value.dp)) { TopBar(ui, TopBarActions()) } }
+        }
+        val moved = mutableListOf<Int>()
+        for (w in 300..480 step 4) {
+            width.value = w
+            undone.value = false
+            compose.waitForIdle()
+            val before = compose.onNodeWithTag("top_undo").getBoundsInRoot().left
+            undone.value = true
+            compose.waitForIdle()
+            if (compose.onNodeWithTag("top_undo").getBoundsInRoot().left != before) moved += w
+        }
+        assertEquals("↶ moved on the first undo at these widths (dp)", emptyList<Int>(), moved)
+    }
+
+    @Test
+    fun proUndoStaysPutWithTheSongButton() = sweepWithSong(mode = false)
+
+    @Test
+    fun simpleUndoStaysPutWithTheSongButton() = sweepWithSong(mode = true)
+
     @Test
     fun wideProKeepsUndoThenRedo() {
         val ui = TopBarUi(projectName = "Mon projet", playing = false, canUndo = true, canRedo = true, mode = false, redoFirst = true)

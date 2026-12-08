@@ -26,3 +26,16 @@ Commande : `scripts/bench/gradle-file.sh :app:testDebugUnitTest --tests 'com.poc
 Résultat : rouge à la même ligne que les CI :
 `AssertionError: no « Mes projets » on top: introPlaying=false guideSeen=false … tags=[welcome_page, welcome, …, welcome_later, …]`
 (« launched in 2205 ms, opening shown=true »).
+
+## Correction (commit « vert: rename idle », ffa43a25)
+Dans le test seulement : `pastTheStart()` regarde l'écran en boucle pendant 20 s au plus. Chaque fois que l'accueil
+est là (et que l'intro ne joue plus), il touche « Plus tard », puis il attend « Mes projets ». Le délai reste de
+20 s. Le renommage est vérifié comme avant (nouveau nom saisi, OK, puis « Révisions lofi » visible dans la liste).
+Le code de l'appli n'a pas été touché : ni AppRoot.kt ni RhythmViewModel.kt.
+
+## Vérifications
+- 5 fois de suite, BenchTutoAmeneeKitOffer > HumanRemixJourney > HumanTesterLayoutScanTruth > Tour3RenameIdle > Tour3SlowOpeningRenameIdle > Tour3StudioRenameIdle : 5/5 vert.
+- 5 fois de suite, Tour3RenameIdleTest seul : 5/5 vert.
+- `shards.py selftest` et `policy` : OK.
+- Garde transverse : 9 classes, 482 tests, vert. Le script n'est pas encore dans cette base ; il a été pris sur eq/paquet-coeur2 et lancé sans être commité.
+- Relecture neuve (sous-agent) : rien de grave. Point mineur : la nouvelle classe dure environ 10 s et n'a pas de ligne dans `scripts/ci/test-durations.tsv`, qui est hors de la liste de fichiers du lot (à ajouter par le chef si utile).

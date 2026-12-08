@@ -2646,6 +2646,12 @@ object StarterWizard {
         }
     }
 
+    /**
+     * The name the assistant announces for [part] played by [sound] (saved in French, translated at display):
+     * the name its track will get in the song.
+     */
+    fun partName(part: Part, sound: PartSound?, style: Style): String = part.title
+
     /** The names [trackName] gives the chords' track (each one saved in French, translated at display). */
     val CHORD_TRACK_NAMES = listOf("Nappe", "Piano", "Orgue", "Clavier", "Stabs", "Accords")
 

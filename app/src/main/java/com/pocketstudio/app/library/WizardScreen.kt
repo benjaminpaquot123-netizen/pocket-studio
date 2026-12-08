@@ -802,7 +802,7 @@ private fun SummaryStep(ui: WizardUi, style: StarterWizard.Style) {
                 val row = ui.parts[part]
                 val used = row?.enabled == true
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(tr(part.title), modifier = Modifier.weight(1f))
+                    Text(tr(StarterWizard.partName(part, row?.sound, style)), modifier = Modifier.weight(1f))
                     Text(if (used) tr(row!!.sound.name) else tr("pas utilisée"), style = MaterialTheme.typography.bodySmall,
                         color = if (used) Neon.TextPrimary else Neon.TextSecondary)
                 }

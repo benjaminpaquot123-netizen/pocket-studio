@@ -254,14 +254,17 @@ internal fun editAllOf(ui: TimelineUi, i: Int, actions: TimelineActions, key: St
     actions.openEditor(i, track)
 }
 
+/** F38-B, TL-DUP: part (index) is being duplicated on the timeline: its copy is said over the grid. */
+internal val LocalTimelineCopied = androidx.compose.runtime.staticCompositionLocalOf<(Int) -> Unit> { {} }
+
 /** The timeline part sheet's other actions on part [i] of [p]; [rename] opens the naming of its brick (null: none). */
-internal fun timelinePartMore(p: Project, i: Int, actions: TimelineActions, rename: (() -> Unit)?): PartMoreActions {
+internal fun timelinePartMore(p: Project, i: Int, actions: TimelineActions, rename: (() -> Unit)?, copied: (Int) -> Unit = {}): PartMoreActions {
     val full = p.song.size >= SongPart.MAX_PARTS
     return PartMoreActions(
         whatPlays = { p.song.getOrNull(i)?.let { actions.whatPlays(it.scene) } },
         moveUp = if (i > 0) ({ actions.movePart(i, i - 1) }) else null,
         moveDown = if (i < p.song.lastIndex) ({ actions.movePart(i, i + 1) }) else null,
-        duplicate = if (!full) ({ actions.duplicatePart(i) }) else null,
+        duplicate = if (!full) ({ copied(i); actions.duplicatePart(i) }) else null,
         remove = { actions.removePart(i) },
         rename = if (actions.renameScene != null) rename else null,
     )
@@ -568,6 +571,11 @@ fun TimelineScreen(
     var tallRows by rememberSaveable { mutableStateOf(false) }
     var help by remember { mutableStateOf(false) }
     val follow = rememberSaveable { mutableStateOf(true) }
+    // F38-B, TL-DUP: what a « Dupliquer » made, said over the grid (as on the Morceau tab), until the song changes again.
+    var copySaid by remember { mutableStateOf<Pair<Int, String>?>(null) }
+    val copied: (Int) -> Unit = { i -> p.song.getOrNull(i)?.let { copySaid = (p.song.size + 1) to copySaidText(p.sceneTitle(it.scene)) } }
+    LaunchedEffect(p.song.size) { if (copySaid?.first != p.song.size) copySaid = null }
+    androidx.compose.runtime.CompositionLocalProvider(LocalTimelineCopied provides copied) {
     BoxWithConstraints(Modifier.fillMaxSize().background(Neon.Background).testTag("timeline_screen")) {
         val density = LocalDensity.current
         val landscape = maxWidth > maxHeight && maxWidth >= 600.dp
@@ -653,6 +661,12 @@ fun TimelineScreen(
             }
             // Full screen is for the clips: the strip gives way there.
             if (under != null && !immersive && !embedded) under()
+            copySaid?.takeIf { it.first == p.song.size }?.let { (_, text) ->
+                Text(
+                    text, style = MaterialTheme.typography.bodySmall, color = Neon.Cyan,
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp).testTag("tl_copy_said"),
+                )
+            }
             if (p.song.isEmpty()) {
                 Column(Modifier.fillMaxWidth().padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(tr("Le morceau est vide : ajoute des parties (Structure › Parties) pour les voir ici, piste par piste."), color = Neon.TextSecondary)
@@ -673,6 +687,7 @@ fun TimelineScreen(
                 }
             }
         }
+    }
     }
     if (help) TimelineHelp(close = { help = false })
 }
@@ -1334,7 +1349,7 @@ private fun TimelineRuler(
         } else {
             PartSheet(
                 sheet, onIntent = { val next = it.sheetIndexAfter(p, i); actions.partIntent(i, it); sheetFor = if (it == PartIntent.EditAll) null else next; if (it == PartIntent.EditAll) editAllOf(ui, i, actions) }, close = { sheetFor = null },
-                more = timelinePartMore(p, i, actions) { renaming = p.song.getOrNull(i)?.scene },
+                more = timelinePartMore(p, i, actions, rename = { renaming = p.song.getOrNull(i)?.scene }, copied = LocalTimelineCopied.current),
                 project = p,
             )
         }
@@ -1734,6 +1749,7 @@ private fun ClipMenuAt(m: ClipMenu, ui: TimelineUi, actions: TimelineActions, cl
     var picking by remember { mutableStateOf<String?>(null) }
     var inserting by remember { mutableStateOf(false) }
     var sheet by remember { mutableStateOf(false) }
+    val copied = LocalTimelineCopied.current
     val sheetUi = partSheetUi(p, m.part)
     // A stem's line stands for its song (on or off in a part, opened on its card).
     val key = m.key?.let { if (Remix.stemOfKey(it) != null) SongPart.REMIX else it }
@@ -1788,7 +1804,7 @@ private fun ClipMenuAt(m: ClipMenu, ui: TimelineUi, actions: TimelineActions, cl
             )
             DropdownMenuItem(
                 text = { Text(tr("Dupliquer la partie")) }, leadingIcon = { Icon(Icons.Filled.ContentCopy, null) }, enabled = !full,
-                onClick = { close(); actions.duplicatePart(m.part) }, modifier = Modifier.testTag("tl_duplicate"),
+                onClick = { close(); copied(m.part); actions.duplicatePart(m.part) }, modifier = Modifier.testTag("tl_duplicate"),
             )
             DropdownMenuItem(
                 text = { Text(tr("Insérer une partie après…")) }, leadingIcon = { Icon(Icons.Filled.Add, null) }, enabled = !full,

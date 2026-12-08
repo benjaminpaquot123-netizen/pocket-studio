@@ -282,8 +282,8 @@ private class EnginePackMaker(private val vm: RhythmViewModel, private val fete:
         val out = ArrayList<PackSound>()
         // Audit ultra round 1, n° 5: the style with its kit and its parts (built empty, a pack had only its hits).
         val song = PadLive.packSong(pack, bpm) ?: return out
-        val plan = LivePadPlan.of(song, max = PadLive.MAX_LOOPS)
-        for (spec in plan) {
+        for (spec in packLoops(song, PadLive.MAX_LOOPS)) {
+            if (out.size >= PadLive.MAX_LOOPS) break
             val view = song.stemView(spec.key, spec.scene)
             val frames = OfflineExport.framesFor(spec.bars, song.tempoBpm, song.beatsPerBar)
             val tail = if (spec.oneShot) OfflineExport.SAMPLE_RATE * 2L else OfflineExport.SAMPLE_RATE / 2L
@@ -321,6 +321,13 @@ private class EnginePackMaker(private val vm: RhythmViewModel, private val fete:
         const val SILENT = 1e-4f
     }
 }
+
+/**
+ * Lot F43, LP-04: the loops a style's pack renders, in order, while its page's loop rows are not full ([max]): what
+ * [LivePadPlan] takes from the song.
+ */
+internal fun packLoops(song: com.pocketstudio.model.Project, max: Int): List<com.pocketstudio.model.LivePadSpec> =
+    LivePadPlan.of(song, max)
 
 /** A party sound of the app ([PartySounds]): its asset copied once to the cache (the decoder reads files), then decoded. */
 internal suspend fun partySound(app: Application, id: String): Pcm? = withContext(Dispatchers.IO) {

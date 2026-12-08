@@ -36,4 +36,16 @@ class F60bTextsTest {
             assertFalse("$lang: $said", said.endsWith(":") || said.endsWith("："))
         }
     }
+
+    /** DIALOG-122: the snare step's title of the starter assistant has its own key, translated in every language. */
+    @Test
+    fun theSnareStepTitleHasItsOwnKeyInEveryLanguage() {
+        val title = com.pocketstudio.model.StarterWizard.Role.Snare.title
+        assertNotEquals("the pad's name « Caisse claire » is not the step's title", "Caisse claire", title)
+        for (lang in Lang.entries.filter { it != Lang.FR }) {
+            assertTrue("$lang has no « $title »", I18n.table(lang).containsKey(title))
+        }
+        val hindi = inLang(Lang.HI, title)
+        assertTrue(hindi, hindi.none { it in 'A'..'Z' || it in 'a'..'z' })
+    }
 }

@@ -43,6 +43,8 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.layoutId
 import androidx.compose.ui.layout.onPlaced
@@ -604,9 +606,15 @@ fun ShareSheetContent(
                     }
                 }
             }
-            OutlinedButton(onClick = actions.listen, modifier = Modifier.heightIn(min = 48.dp).testTag("share_listen")) {
-                Icon(if (ui.playing) Icons.Filled.Stop else Icons.Filled.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
-                Text(" " + if (ui.playing) tr("Arrêter") else tr("Écouter"), maxLines = 1)
+            // Lot F31, SEA-64: the pill's rounded ends are clipped out of its touch area; the box around it takes a touch
+            // there (the button, hit first, keeps its own), so anywhere on « Écouter » plays.
+            androidx.compose.foundation.layout.Box(
+                Modifier.pointerInput(actions.listen) { detectTapGestures(onTap = { actions.listen() }) },
+            ) {
+                OutlinedButton(onClick = actions.listen, modifier = Modifier.heightIn(min = 48.dp).testTag("share_listen")) {
+                    Icon(if (ui.playing) Icons.Filled.Stop else Icons.Filled.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Text(" " + if (ui.playing) tr("Arrêter") else tr("Écouter"), maxLines = 1)
+                }
             }
         }
         // G1: how long the loop sent lasts, set where the song leaves (it was five levels away, under Mix › « Avancé », and
@@ -688,8 +696,20 @@ fun ShareSheetContent(
         // panel under it, cut the chips in half at the scroll's edge).
         if (!cramped) FormatChips(ui, actions, Modifier.padding(horizontal = 20.dp))
         ui.rightsProject?.let { com.pocketstudio.app.remix.RightsLine(it, Modifier.padding(horizontal = 20.dp, vertical = 4.dp)) }
+        // Lot F30, DIALOG-66: an export running (this sheet's, or a video's, a stems' made elsewhere) is said in words over
+        // « Partager », its progress with it, and « Partager » waits for it: a greyed button alone said nothing.
+        val elsewhere by ExportRun.state.collectAsStateWithLifecycle()
+        val busy = ui.running || elsewhere != null
+        if (busy) {
+            val percent = elsewhere?.let { " · ${(it.fraction * 100).roundToInt()} %" }.orEmpty()
+            Text(
+                tr("Un export est déjà en cours : attends qu'il finisse pour partager.") + percent,
+                style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary,
+                modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp).testTag("share_running"),
+            )
+        }
         Button(
-            onClick = actions.share, enabled = ui.name.isNotBlank() && !ui.running,
+            onClick = actions.share, enabled = ui.name.isNotBlank() && !busy,
             // Tour 10 (N23): while it exports, « Partager » still reads (4.5:1), on a grey panel instead of the dimmed orange.
             colors = androidx.compose.material3.ButtonDefaults.buttonColors(
                 disabledContainerColor = Neon.SurfaceHigh, disabledContentColor = Neon.TextPrimary,
@@ -1045,6 +1065,8 @@ fun ShareSheetRoute(
     // F09, SEA-61: a FLAC picked in Mix is sent as is (M4A and WAV already reach [prefs] above), until a chip is touched.
     var picked by rememberSaveable(rhythmVm.projectId) { mutableStateOf<ExportFormat?>(null) }
     val format = shareFormat(picked, export.formatChosen, export.format, prefs.format)
+    // Lot F31, SEA-66: the format shown here is the Mix's too, so going from Simple to Pro keeps it (FLAC stays a Mix pick).
+    LaunchedEffect(format) { if (format != ExportFormat.Flac && rhythmVm.export.value.format != format) rhythmVm.setExportFormat(format) }
     val levels = shareLevels(project, loudness, hard)
     // Lot CAPTURES-SUITE, R2: in a course (the tuto drill), the target said is the course style's, the one exported.
     val courseStyle = rhythmVm.courseStyleForTest
@@ -1069,8 +1091,8 @@ fun ShareSheetRoute(
             renameProject = { renameChoice = it },
             setFormat = { picked = it; prefs.choose(it) },
             share = {
-                if (export.running) {
-                    Toast.makeText(context, tr("Un partage est déjà en cours : attends qu'il finisse."), Toast.LENGTH_SHORT).show()
+                if (export.running || ExportRun.state.value != null) {
+                    Toast.makeText(context, tr("Un export est déjà en cours : attends qu'il finisse pour partager."), Toast.LENGTH_SHORT).show()
                 } else {
                     val clean = name.trim()
                     if (renameOn && shareRenamesProject(project.name, clean)) rhythmVm.renameProject(clean)

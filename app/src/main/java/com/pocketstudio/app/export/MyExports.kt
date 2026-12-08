@@ -109,13 +109,19 @@ object MyExports {
         return "$date · $size"
     }
 
-    /** Sends [e] again through Android's share menu; false when it could not open. */
+    /**
+     * Sends [e] again through Android's share menu; false when it could not open. Lot F30, DIALOG-26: the file goes with
+     * its own name (the send's title and its clip's label), never the phone's index number at the end of its address
+     * (« · 2 »); the menu says « le fichier », a .mid or a .zip being no song to listen to.
+     */
     fun share(context: Context, e: MyExport): Boolean = runCatching {
         val send = Intent(Intent.ACTION_SEND).putExtra(Intent.EXTRA_STREAM, e.uri).apply {
             type = e.mime ?: when (e.kind) { MyExport.Kind.Sound -> "audio/*"; MyExport.Kind.Video -> "video/mp4"; MyExport.Kind.Project -> "application/zip" }
+            putExtra(Intent.EXTRA_TITLE, e.name)
+            clipData = android.content.ClipData(e.name, arrayOf(type ?: "*/*"), android.content.ClipData.Item(e.uri))
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
-        context.startActivity(Intent.createChooser(send, chooserTitle(tr("Partager le morceau"), listOf(e.name))).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        context.startActivity(Intent.createChooser(send, chooserTitle(tr("Partager le fichier"), listOf(e.name))).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }.isSuccess
 
     /** Where these files are on the device, for the list's first line and its « ? ». */
@@ -208,6 +214,7 @@ internal fun MyExportsList(list: List<MyExport>, send: (MyExport) -> Unit) {
     val measurer = rememberTextMeasurer()
     val style = MaterialTheme.typography.bodyMedium
     val nameRoom = remember(measurer, style) { measurer.measure("0".repeat(16), style, softWrap = false, maxLines = 1).size.width }
+    val marks = remember(list) { versionMarks(list) }
     LazyColumn(Modifier.heightIn(max = 360.dp)) {
         items(list, key = { it.uri.toString() }) { e ->
             FileRow(
@@ -216,7 +223,8 @@ internal fun MyExportsList(list: List<MyExport>, send: (MyExport) -> Unit) {
                     Column {
                         FileName(e.name, style = style)
                         val kind = when (e.kind) { MyExport.Kind.Sound -> null; MyExport.Kind.Video -> tr("vidéo"); MyExport.Kind.Project -> tr("morceau") }
-                        Text(listOfNotNull(kind, MyExports.detail(e)).joinToString(" · "), style = MaterialTheme.typography.bodySmall,
+                        val version = when (marks[e.uri]) { VersionMark.Latest -> tr("dernière version"); VersionMark.Older -> tr("version d'avant"); null -> null }
+                        Text(listOfNotNull(kind, version, MyExports.detail(e)).joinToString(" · "), style = MaterialTheme.typography.bodySmall,
                             color = Neon.TextSecondary, modifier = Modifier.testTag("my_export_detail"))
                     }
                 },
@@ -225,6 +233,27 @@ internal fun MyExportsList(list: List<MyExport>, send: (MyExport) -> Unit) {
             )
         }
     }
+}
+
+/** Lot F30, SEA-57: where a song was sent more than once, its newest file and the ones made before. */
+internal enum class VersionMark { Latest, Older }
+
+/**
+ * Lot F30, SEA-57 (« aucune marque de version »): the files of one song in one format (the same name once its export time
+ * « -20261108-103000 » and Android's « (1) » are set aside, the same extension) are its versions: the newest is
+ * « dernière version », the others « version d'avant » (made before a change). A file alone has no mark.
+ */
+internal fun versionMarks(list: List<MyExport>): Map<Uri, VersionMark> =
+    list.groupBy { versionKey(it.name) }.values.filter { it.size > 1 }.flatMap { same ->
+        val newest = same.maxBy { it.addedSeconds }
+        same.map { it.uri to if (it === newest) VersionMark.Latest else VersionMark.Older }
+    }.toMap()
+
+private fun versionKey(name: String): String {
+    val dot = name.lastIndexOf('.')
+    val (stem, ext) = if (dot > 0) name.substring(0, dot) to name.substring(dot + 1) else name to ""
+    val song = stem.replace(Regex("\\s*\\(\\d+\\)$"), "").replace(Regex("-\\d{8}-\\d{6}$"), "").trim()
+    return song.lowercase() + "." + ext.lowercase()
 }
 
 /** [name] beside [send] (centred) when [nameRoom] pixels are left to it, else above it, [send] at the end. */

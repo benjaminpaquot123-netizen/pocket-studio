@@ -77,7 +77,7 @@ class DisclosureEverywhereTest {
         }
         compose.waitForIdle()
         // « Avancé » of the export card, closed: what it holds is said on it (one item changed: the rate, in « Fichier final »).
-        closed("export_advanced", "Avancé", listOf("Piste par piste", "FLAC", "MIDI", "96 kHz"))
+        closed("export_advanced", "Avancé", listOf("Piste par piste", "FLAC", "96 kHz"))
         // « Avancé : master pro », closed: the ceiling (changed here) said on it.
         closed("master_pro", "Avancé : master pro", listOf("Plafond −0,5 dB"))
         // Opened, « Fichier final » is a fold of its own, its rate and bits said on it.

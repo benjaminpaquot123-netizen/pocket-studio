@@ -225,12 +225,14 @@ internal fun MasterLoudnessPanel(
     }
     // The units (LUFS, dBTP) and the three readings under « Détails »: a beginner reads the words above.
     var details by rememberSaveable { mutableStateOf(false) }
-    TextButton(onClick = { details = !details }, modifier = Modifier.testTag("loudness_details")) {
+    // Lot F35, SEA-53: brought into view when the user opens them, not when the Mix comes back with them still open.
+    var asked by remember { mutableStateOf(false) }
+    TextButton(onClick = { details = !details; asked = details }, modifier = Modifier.testTag("loudness_details")) {
         Text(if (details) tr("Masquer les détails") else tr("Détails"), style = MaterialTheme.typography.labelMedium)
     }
     // Testers (lot « tuto 5 »): opened at the screen's bottom, the details were under the tutorial's panel: brought into view.
     val detailsInView = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
-    androidx.compose.runtime.LaunchedEffect(details) { if (details) { kotlinx.coroutines.delay(60); detailsInView.bringIntoView() } }
+    androidx.compose.runtime.LaunchedEffect(asked) { if (asked) { kotlinx.coroutines.delay(60); detailsInView.bringIntoView() } }
     if (details) {
         val detail by remember(values) { derivedStateOf { loudnessDetailsText(values()) } }
         androidx.compose.foundation.layout.Column(Modifier.bringIntoViewRequester(detailsInView)) {

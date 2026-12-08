@@ -121,11 +121,12 @@ internal fun Console(
     hint: Boolean = faderHeight >= CONSOLE_FADER_H,
     /** The pads' names as the project has them (by lane); the built-in kit's names by default. */
     padNames: (Int) -> String = { com.pocketstudio.app.rhythm.DrumKitInfo.names.getOrElse(it) { "" } },
+    modifier: Modifier = Modifier,
 ) {
     var sheetFor by rememberSaveable { mutableStateOf<Int?>(null) }
     var padsOpen by rememberSaveable { mutableStateOf(false) }
     Column(
-        Modifier.fillMaxWidth().showcasePanel(RoundedCornerShape(16.dp))
+        modifier.fillMaxWidth().showcasePanel(RoundedCornerShape(16.dp))
             .padding(vertical = 8.dp).testTag("console"),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {

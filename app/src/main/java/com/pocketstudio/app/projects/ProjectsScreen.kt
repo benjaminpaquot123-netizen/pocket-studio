@@ -192,7 +192,9 @@ fun ProjectsScreen(
             val namesFit = roomPx > 0 && listOf(wizardName, newName).all { name ->
                 measurer.measure(name, nameStyle, maxLines = 1, softWrap = false).size.width <= roomPx
             }
-            if (window.screenHeightDp < SHORT_HEIGHT_DP && namesFit) {
+            val short = window.screenHeightDp < SHORT_HEIGHT_DP
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            if (short && namesFit) {
                 // The buttons as high as the link row beside them (56 dp): one even line.
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                     Button(onClick = actions.wizard, modifier = Modifier.weight(1f).heightIn(min = 56.dp).testTag("project_wizard")) {
@@ -218,6 +220,9 @@ fun ProjectsScreen(
                 }
                 // Chantier 2 (G3): it opens Android's file picker: the shared link row.
                 com.pocketstudio.ui.LinkRow(tr("Importer un morceau (.zip)"), onClick = actions.importZip, modifier = Modifier.testTag("project_import"), icon = Icons.Filled.Unarchive)
+            }
+            // Lot F07, LP-61: « Mes fichiers » (the exports) found at once here too, as in « Plus »; its name alone on a low window.
+            com.pocketstudio.app.export.MyExportsButton("projects_my_exports", compact = short)
             }
             }
             ui.deleted?.let { (_, name) ->

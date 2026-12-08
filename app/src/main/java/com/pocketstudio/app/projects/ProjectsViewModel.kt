@@ -146,7 +146,11 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
         }
         io(tr("Liste des projets"), counts = false) {
             try {
-                if (idle) {
+                if (CurrentProject.pendingStarter(app)?.let { it in keptStarters(app) } == true) {
+                    // Lot F07, DIALOG-47: the home said it « Sauvegardé »: a project like the others, never trashed.
+                    CurrentProject.takeUnusedStarter(app, load = { null })
+                    forgetKeptStarter(app)
+                } else if (idle) {
                     val store = com.pocketstudio.app.rhythm.ProjectOpening.projectStore(app)
                     CurrentProject.takeUnusedStarter(
                         app, load = { id -> store.load(id) }, folder = { id -> store.folder(id) },
@@ -165,6 +169,25 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun refresh() = io(tr("Liste des projets"), counts = false) { refreshNow() }
+
+    /**
+     * Lot F07, DIALOG-47 (« Mes projets » without the song the home showed « Sauvegardé »): the project shown on the
+     * home's « Continuer » is kept, even the install's first one left as it was made (see [takeUnusedStarter]).
+     */
+    fun keepStarter(id: String) {
+        // Every project the home showed, not only the last: another one shown before the starter's check (up to 2 × 10 s
+        // later) must not hide it. Cleared once the starter is settled.
+        val prefs = getApplication<Application>().getSharedPreferences(KEPT_PREFS, android.content.Context.MODE_PRIVATE)
+        val kept = prefs.getStringSet(KEPT_STARTER, emptySet()).orEmpty()
+        if (id !in kept) prefs.edit().putStringSet(KEPT_STARTER, kept + id).apply()
+    }
+
+    private fun keptStarters(app: Application): Set<String> =
+        app.getSharedPreferences(KEPT_PREFS, android.content.Context.MODE_PRIVATE).getStringSet(KEPT_STARTER, emptySet()).orEmpty()
+
+    private fun forgetKeptStarter(app: Application) {
+        app.getSharedPreferences(KEPT_PREFS, android.content.Context.MODE_PRIVATE).edit().remove(KEPT_STARTER).commit()
+    }
 
     /** Live take journals and Simple/Pro records of projects gone for good (deleted, purged from the trash): never written anywhere. */
     private fun forgetGoneJournals() {
@@ -445,6 +468,9 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
     private companion object {
         /** How long a deletion waits for the last saves of a screen that closed. */
         const val CLOSING_WAIT_MS = 10_000L
+        /** Lot F07, DIALOG-47: the first project the home showed, kept (see [keepStarter]). */
+        const val KEPT_PREFS = "projects_kept"
+        const val KEPT_STARTER = "starters"
 
         /** The names ProjectCatalog.nextName gives on its own (« Mon projet », « Mon projet 7 »). */
         val APP_NAME = Regex("""Mon projet( \d+)?""")

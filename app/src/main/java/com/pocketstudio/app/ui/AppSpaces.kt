@@ -2,6 +2,7 @@ package com.pocketstudio.app.ui
 
 import com.pocketstudio.ui.ScaledBottomSheet
 
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -355,7 +356,9 @@ internal fun PlusSpace(
             Row(Modifier.fillMaxSize()) {
                 // Tour 10, MISC-13: on a phone held sideways the list ended on a card cut by the bottom edge; as on Accueil,
                 // the « ↓ n autres » chip and the fade say more stands below.
-                val hint = com.pocketstudio.ui.rememberScrollHint()
+                // Lot F08, LP-68: a plain (not saved) scroll state, so that each time Plus is opened the list starts at
+                // its top: kept where it was left, a touch meant for its first entries fell on another one.
+                val hint = com.pocketstudio.ui.rememberScrollHint(remember { ScrollState(0) })
                 com.pocketstudio.ui.ScrollHintBox(hint, Modifier.width(340.dp).fillMaxHeight()) {
                     Column(Modifier.fillMaxSize().verticalScroll(hint.scroll).padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         if (leave != null) PlusLeaveRow(leave)
@@ -378,6 +381,8 @@ internal fun PlusSpace(
                 // [FoldColumn] lets a row stand whole above the fold or start below it, never across it.
                 val perRow = if (tiles) plusTilesPerRow(minOf(this@BoxWithConstraints.maxWidth, 640.dp), androidx.compose.ui.platform.LocalDensity.current.fontScale) else 1
                 val pick: (PlusEntry) -> Unit = { e -> e.page?.let(open) ?: e.open?.invoke() }
+                // Lot F08, LP-68: not saved with the tab, the list starts at its top each time Plus is opened.
+                val listScroll = remember { ScrollState(0) }
                 // Tour 7, D3: when the rows of full tiles would not all stand above the fold (Mode simple, 360 × 780: the
                 // Recette alone on a fifth row, pushed under it, one scroll more), the tiles go compact (a smaller icon,
                 // tighter padding) so that every row stands whole above the Guide's bar.
@@ -402,7 +407,7 @@ internal fun PlusSpace(
                     }.first().measure(androidx.compose.ui.unit.Constraints(maxWidth = (c.maxWidth - 2 * pad).coerceAtLeast(0))).height else 0
                     val compact = perRow > 1 && fullHeight > (roomHeight - 24.dp).roundToPx()
                     val main = subcompose("tiles") {
-                        Box(Modifier.fillMaxSize().testTag(if (perRow == 1) "plus_tiles_list" else if (compact) "plus_tiles_compact" else "plus_tiles_full").verticalScroll(rememberScrollState()).padding(12.dp)) {
+                        Box(Modifier.fillMaxSize().testTag(if (perRow == 1) "plus_tiles_list" else if (compact) "plus_tiles_compact" else "plus_tiles_full").verticalScroll(listScroll).padding(12.dp)) {
                             FoldColumn(fold = roomHeight - 12.dp, minHeight = roomHeight - 24.dp, gap = 6.dp) {
                                 if (leave != null) PlusLeaveRow(leave) else Spacer(Modifier.height(0.dp))
                                 // Tour 5, lot « moyens »: with big text (Taille 130 %, the phone's font at 200 %) three tiles a
@@ -413,7 +418,7 @@ internal fun PlusSpace(
                     }.first().measure(c)
                     layout(main.width, main.height) { main.place(0, 0) }
                 } else {
-                    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Column(Modifier.fillMaxSize().verticalScroll(listScroll).padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         if (leave != null) PlusLeaveRow(leave)
                         entries.forEach { e -> PlusRow(e, selected = false) { pick(e) } }
                     }

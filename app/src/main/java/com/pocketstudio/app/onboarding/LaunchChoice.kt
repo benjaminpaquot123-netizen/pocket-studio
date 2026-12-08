@@ -35,6 +35,7 @@ import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Flag
 import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.Mic
+import androidx.compose.material.icons.filled.Headphones
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.School
 import androidx.compose.material3.Icon
@@ -217,6 +218,8 @@ internal fun LaunchChooser(
     val list by projectsVm.state.collectAsStateWithLifecycle()
     // Its last save, for « modifié il y a 2 h ».
     androidx.compose.runtime.LaunchedEffect(Unit) { projectsVm.refresh() }
+    // Lot F07, DIALOG-47: the project « Continuer » shows « Sauvegardé » stays in « Mes projets », even the first one.
+    androidx.compose.runtime.LaunchedEffect(vm.projectId, hasProject) { if (hasProject) projectsVm.keepStarter(vm.projectId) }
     val now = androidx.compose.runtime.remember { System.currentTimeMillis() }
     // « Reprendre Mon premier morceau » while its cards are not all decided (the Guide's reading of them, G5 review).
     val guideUi by vm.guide.ui.collectAsStateWithLifecycle()
@@ -253,6 +256,11 @@ class LaunchActions(
      * then out of the app; null: « Continuer » (a screen shown on its own, the tests of gestures).
      */
     val back: (() -> Unit)? = null,
+    /**
+     * Lot F07, SEA-28: « Écouter une démo », here too once a project exists (it was only on the first launch's page).
+     * Null: « Nouveau morceau » opened on its demos (see [com.pocketstudio.app.projects.DemoShortcut]).
+     */
+    val demo: (() -> Unit)? = null,
 )
 
 /**
@@ -277,7 +285,10 @@ fun LaunchChoice(show: Boolean, ui: LaunchUi, actions: LaunchActions, inline: Bo
         onDismissRequest = back,
         properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnClickOutside = false),
     ) {
-        Surface(color = Neon.Background, modifier = Modifier.fillMaxSize()) { LaunchScreen(ui, actions) }
+        // Lot F07, SEA-75: clear of the navigation bar here too (its last card was drawn under it).
+        Surface(color = Neon.Background, modifier = Modifier.fillMaxSize()) {
+            Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) { LaunchScreen(ui, actions) }
+        }
     }
 }
 
@@ -327,10 +338,20 @@ fun LaunchScreen(ui: LaunchUi, actions: LaunchActions) {
                     ContinueCard(ui, actions.resume, Modifier.fillMaxWidth().scrollHintItem(hint))
                     OtherChoices(actions, hint)
                 }
-                Box(Modifier.fillMaxWidth().scrollHintItem(hint), contentAlignment = Alignment.Center) {
+                // Lot F07, SEA-28: the demo stays one touch away once a project exists (the first launch's « Écouter une
+                // démo »), a link beside the Guide's so the home keeps its cards. Without its own action: « Nouveau
+                // morceau » opened on its demos.
+                FlowRow(Modifier.fillMaxWidth().scrollHintItem(hint), horizontalArrangement = Arrangement.Center) {
                     TextButton(onClick = actions.missions, modifier = Modifier.heightIn(min = 48.dp).testTag("launch_missions")) {
                         Icon(Icons.Filled.Flag, contentDescription = null, tint = Neon.Cyan, modifier = Modifier.padding(end = 6.dp).size(20.dp))
                         Text(if (ui.missionsActive) tr("Reprendre Mon premier morceau") else tr("Mon premier morceau, avec le Guide"), color = Neon.TextPrimary)
+                    }
+                    TextButton(
+                        onClick = actions.demo ?: { com.pocketstudio.app.projects.DemoShortcut.ask(); actions.newSong() },
+                        modifier = Modifier.heightIn(min = 48.dp).testTag("launch_demo"),
+                    ) {
+                        Icon(Icons.Filled.Headphones, contentDescription = null, tint = Neon.Cyan, modifier = Modifier.padding(end = 6.dp).size(20.dp))
+                        Text(tr("Écouter une démo"), color = Neon.TextPrimary)
                     }
                 }
             }
@@ -369,7 +390,8 @@ private fun ContinueCard(ui: LaunchUi, onClick: () -> Unit, modifier: Modifier) 
             }
             Text(
                 ui.name, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, color = Neon.TextPrimary,
-                maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.testTag("launch_name"),
+                // Lot F07, SEA-75: the whole name (two lines cut a long one, in Turkish « … »).
+                modifier = Modifier.testTag("launch_name"),
             )
             listOfNotNull(ui.style, ui.length).takeIf { it.isNotEmpty() }?.let {
                 Text(it.joinToString(" · "), style = MaterialTheme.typography.bodyLarge, color = Neon.TextPrimary.copy(alpha = 0.85f), modifier = Modifier.testTag("launch_details"))

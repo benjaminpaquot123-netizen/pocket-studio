@@ -214,12 +214,17 @@ class CutModel(
 
     /**
      * « Début ici » (or « Fin ici », [end]) of « Un bout » at [at], stuck by the magnet: one undo
-     * step; past the other bar the piece moves there whole (see [Cuts.spanStartHere]).
+     * step; past the other bar the piece moves there whole (see [Cuts.spanStartHere]). « Fin ici » only
+     * ever moves the end (F20-B, CMA-04): a line on or before « Début » puts « Fin » one beat (a quarter
+     * of a second without a grid) after « Début », never the whole piece.
      */
     fun setSpanEdge(end: Boolean, at: Long): Boolean {
         val now = span ?: return false
         val f = stuck(at)
-        return edit { s -> s.copy(span = if (end) Cuts.spanEndHere(now, f, frames) else Cuts.spanStartHere(now, f, frames)) }
+        if (!end) return edit { s -> s.copy(span = Cuts.spanStartHere(now, f, frames)) }
+        val shortest = max(Cuts.MIN_FRAMES, if (hasGrid) beat.toLong() else BOARD_RATE / 4L)
+        val to = if (f >= now.start + Cuts.MIN_FRAMES) f else now.start + shortest
+        return edit { s -> s.copy(span = Cuts.spanEnd(now, to, frames)) }
     }
 
     /**

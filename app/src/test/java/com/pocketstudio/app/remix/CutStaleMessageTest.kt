@@ -20,7 +20,7 @@ import java.io.File
  * Tour 8, lot R (review of decoupe2, moyen): « en es, main gauche, phone à 100 %, Mode Simple : j'arrive en « Un trozo »
  * avec un message resté d'avant et je vois la consigne en haut, sans saut. » The message lives until « OK »: the column
  * must not follow it down on arrival. A message that comes while the screen is open still brings the four buttons into
- * view (tour 7, lot 2 D3).
+ * view (tour 7, lot 2 D3). F20-B, CMA-05: the message no longer lives until « OK »; it leaves alone (see the test).
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -63,34 +63,48 @@ class CutStaleMessageTest : HumanTester("t8-r-decoupe") {
         repeat(20) { act("attends 1") }
     }
 
-    private fun send() {
+    /** Taps « En los pads » and waits (at most 20 s) for its message with « OK » under it, the work done. */
+    private fun sendAndSee() {
         val d = app.resources.displayMetrics.density
         act("glisse ${196 * d} ${600 * d} ${196 * d} ${300 * d}")
-        act("attends 1")
+        act("attends 0.5")
         tap("cut_to_pads")
-        repeat(10) { act("attends 1") }
+        repeat(40) { if (node("cut_message_ok") == null) act("attends 0.5") }
+        assertTrue("no message after « En los pads »:\n" + screenLines().joinToString("\n"), node("cut_message_ok") != null)
     }
 
+    /**
+     * F20-B, CMA-05 (its acceptance sentence wins over tour 8 R): « Le message « … est sur le pad live 1 » part tout
+     * seul. » It leaves after about four seconds, or at the next touch; « OK » still closes it sooner. Back in « Un
+     * trozo », no message from before is waiting and the instruction reads whole on top.
+     */
     @Test
-    fun staleMessageKeepsTheInstructionOnTop() {
+    fun theMessageLeavesAloneAndOkStillClosesIt() {
         assumeTrue(System.getProperty("ps.human.dir").isNullOrBlank())
         openCut()
-        send()
-        assertTrue("no message after « En los pads »:\n" + screenLines().joinToString("\n"), node("cut_message") != null)
-        // Out of the cut and back in « Un trozo »: the message is still there (it lives until « OK »).
+        sendAndSee()
+        for (t in listOf("cut_message", "cut_to_pads", "cut_to_live", "cut_to_library", "cut_to_track"))
+            assertTrue("$t cut after a new message:\n" + screenLines().joinToString("\n"), drawnEntire(t))
+        repeat(5) { act("attends 1") }
+        assertTrue("the message is still there five seconds later, untouched:\n" + screenLines().joinToString("\n"), node("cut_message") == null)
+        // « OK » still closes it at once.
+        sendAndSee()
+        tap("cut_message_ok")
+        act("attends 0.5")
+        assertTrue("« OK » did not close the message:\n" + screenLines().joinToString("\n"), node("cut_message") == null)
+        // The next touch (a scroll of the column) takes it away too.
+        sendAndSee()
+        val d = app.resources.displayMetrics.density
+        act("glisse ${196 * d} ${400 * d} ${196 * d} ${500 * d}")
+        act("attends 0.5")
+        assertTrue("the message stayed after the next touch:\n" + screenLines().joinToString("\n"), node("cut_message") == null)
+        // Out of the cut and back in « Un trozo »: nothing from before waits, the instruction is whole on top.
+        sendAndSee()
         tap("cut_close")
         repeat(5) { act("attends 1") }
         if (reachTag("cut_song_${song()}") != null) tap("cut_song_${song()}") else tap("remix_cut_thumb")
         repeat(20) { act("attends 1") }
-        assertTrue("the message from before is gone (the case is not played):\n" + screenLines().joinToString("\n"), node("cut_message") != null)
-        assertTrue("« Coloca Inicio y Fin » not whole on arrival with a message from before:\n" + screenLines().joinToString("\n"), hintWhole())
-        // A new message, while the screen is open: the column follows it down (tour 7, lot 2 D3 kept).
-        send()
-        val ok = runCatching { tap("cut_message_ok") }.isSuccess
-        assertTrue("no « OK » under the message", ok)
-        repeat(3) { act("attends 1") }
-        send()
-        for (t in listOf("cut_message", "cut_to_pads", "cut_to_live", "cut_to_library", "cut_to_track"))
-            assertTrue("$t cut after a new message:\n" + screenLines().joinToString("\n"), drawnEntire(t))
+        assertTrue("a message from before is still waiting:\n" + screenLines().joinToString("\n"), node("cut_message") == null)
+        assertTrue("« Coloca Inicio y Fin » not whole on arrival:\n" + screenLines().joinToString("\n"), hintWhole())
     }
 }

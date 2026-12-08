@@ -181,6 +181,7 @@ object I18n {
         "tour11e",
         "f15",
         "f21",
+        "f20b",
     )
 
     @Volatile

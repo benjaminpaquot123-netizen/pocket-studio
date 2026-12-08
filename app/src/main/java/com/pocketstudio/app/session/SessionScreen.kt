@@ -789,8 +789,11 @@ private fun barsLabel(bars: Int) = com.pocketstudio.app.ui.barsShort(bars)
  * A part's length on its row, always in bars first: « 8 mes.  ·  × 2 », « 32 mes. » (L28, acidcore gêne 12: « × 16 »
  * next to « 32 mes. » before). Non-breaking inside each piece.
  */
-internal fun partLengthWords(part: SongPart, bars: Int): String =
-    barsLabel(bars).replace(' ', '\u00A0') + (if (part.bars == null && part.repeats > 1) "  ·  ×\u00A0${part.repeats}" else "")
+internal fun partLengthWords(part: SongPart, bars: Int): String = lengthWords(bars, if (part.bars == null) part.repeats else null)
+
+/** F40 (SEA-20): a part's length as its row and its sheet both say it (« 4 mes. · × 2 »); [repeats] null: a part of its own length. */
+internal fun lengthWords(bars: Int, repeats: Int?): String =
+    barsLabel(bars).replace(' ', '\u00A0') + (if (repeats != null && repeats > 1) "  ·  ×\u00A0$repeats" else "")
 
 /** What − ([by] −1) or + (+1) does on a part of its own length [bars]: one bar less or more (null: its repeats change instead, or no room). */
 internal fun SongPart.lengthStep(bars: Int, by: Int): PartIntent? =

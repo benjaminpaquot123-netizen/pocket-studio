@@ -307,19 +307,18 @@ fun PartSheetContent(ui: PartSheetUi, onIntent: (PartIntent) -> Unit, close: () 
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(tr("Partie %1\$d · %2\$s", ui.index + 1, ui.title), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, modifier = Modifier.testTag("part_sheet_title"))
-                Text(
-                    com.pocketstudio.app.ui.barsShort(ui.bars) + if (ui.played > 1) "  ·  " + tr("jouée %d fois", ui.played) else "",
-                    style = MonoStyle, color = Neon.TextSecondary,
-                )
+                // F40 (SEA-20): the same words as the part's row (its length, its repeats); how many places of the song
+                // share it is said once, over « Celle-ci seulement / Toutes les N », never as « jouée N fois ».
+                Text(lengthWords(ui.bars, ui.repeats), style = MonoStyle, color = Neon.TextSecondary, modifier = Modifier.testTag("part_sheet_length"))
             }
             TextButton(onClick = close, modifier = Modifier.testTag("part_sheet_close")) { Text(tr("Fermer")) }
         }
         // What the last touch did, in the sheet (it stays open; ↶ undoes it).
         said?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = Neon.Cyan, modifier = Modifier.testTag("part_sheet_done")) }
-        // The variation: when the scene is shared, the choice is said (« jouée 3 fois : celle-ci / toutes »).
+        // The variation: when the scene is shared, the choice is said (« revient à plusieurs endroits (3) : celle-ci / toutes »).
         // CS-5: this row is always there, so every button keeps its place.
         // L28 (SYNTH-5): a part played once has no « others » to edit: no « Jouée 1 fois… Modifier : » over a greyed button.
-        if (ui.played > 1) Text(tr("Jouée %d fois dans le morceau. Modifier :", ui.played), style = MaterialTheme.typography.bodyMedium)
+        if (ui.played > 1) Text(tr("Revient à plusieurs endroits du morceau (%d). Modifier :", ui.played), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("part_sheet_places"))
         PairRow(choice(PartIntent.Variation), choice(PartIntent.EditAll), onIntent)
         val rest = choices.filter { it.intent != PartIntent.Variation && it.intent != PartIntent.EditAll }
         rest.chunked(2).forEach { row -> PairRow(row[0], row.getOrNull(1), onIntent) }

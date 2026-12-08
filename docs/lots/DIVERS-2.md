@@ -9,3 +9,5 @@ Les trois défauts étaient déjà réglés sur la base : chacun est prouvé par
 | LP-53 (gêne) | Quand une boucle joue déjà et que je touche un autre pad boucle, il attend la mesure suivante avec un anneau pâle. | Test hôte `lp53_second_loop_waits_for_the_next_bar` (état Waiting, muet jusqu'à la barre, part pile dessus) + `Lot6PadWaitingRingTest` existant (anneau pâle, « en attente »). | Le banc lit l'écran environ 1,1 s plus tard, la mesure était déjà passée. |
 
 Fin : shards selftest et policy OK, garde transverse, relecture neuve.
+
+Fin : relecture neuve faite (preuves resserrées, 49808395) ; tests ciblés verts ; shards selftest et policy OK ; garde transverse VERT (14 classes, 548 tests).

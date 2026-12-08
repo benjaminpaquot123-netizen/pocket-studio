@@ -21,3 +21,8 @@ Le travail D1/D2 déjà commencé est annulé par un commit de retour arrière (
   - les autres choix qui ajoutent une partie (Ajouter une fin, Couplet) gardent eux aussi la fiche ouverte avec « Fait ». C'est le même besoin, et aucun test ancien n'attendait la fermeture ;
   - « Fait » reste affiché jusqu'au geste suivant : il n'y a pas de minuterie, ce qui respecte « au moins 2 s » ;
   - le test Variation passait déjà avant la correction (il garde contre une régression) ; les tests Remplissage et Break, eux, prouvent la correction.
+
+## D3, ligne repliée (SessionScreen.kt, ajout de la fiche)
+- Rouge `a0ff6024` : `LotDPartSheetSaysDoneTest.folded*` (deux bouts d'une même partie repliés) : le Break depuis le ⋮ replié perdait la fiche (la ligne repliée se coupait en deux, sa fiche locale partait avec elle).
+- Vert `58591594` : la fiche de la ligne repliée est tenue par l'écran, comme celle d'une ligne simple ; elle suit sa partie (Monter/Descendre) au lieu de se fermer.
+- Tests ciblés : 10 classes (PartSheet, SessionScreen, F40/F41B/L27/SongRowsGrouped), 38 tests, 0 échec. Relecture neuve : rien.

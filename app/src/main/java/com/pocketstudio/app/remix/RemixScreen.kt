@@ -287,18 +287,44 @@ fun RemixScreen(
     }
     // Audit ultra round 1 (n° 21, a left thumb on a phone): the page's first gesture (the model, a song) at
     // the bottom too, as the studio's thumb bar; the cards above keep theirs.
+    // F53-C, SONS-60: the song just separated (else the first one) has its « Découper ce que je veux » in the
+    // thumb row, at the bottom of the screen, under the thumb; its card keeps the line that says what it does.
+    val thumbCut = openCut.takeIf { ui.board != null && !ui.home && ui.remix.setId != null }
+    val thumbSong = remixThumbSong(ui).takeIf { thumbCut == null }
     Column(Modifier.fillMaxSize()) {
-        androidx.compose.foundation.layout.Box(Modifier.weight(1f)) { RemixPanes(ui, actions, openBoard, openCut, cutSong, cutFor, pick, download) }
-        RemixThumbRow(ui, pick, download, cut = openCut.takeIf { ui.board != null && !ui.home && ui.remix.setId != null })
+        androidx.compose.foundation.layout.Box(Modifier.weight(1f)) {
+            RemixPanes(ui, actions, openBoard, openCut, cutSong, cutFor, pick, download, thumbSong = thumbSong?.id)
+        }
+        RemixThumbRow(
+            ui, pick, download, cut = thumbCut,
+            song = thumbSong?.let { set -> ThumbSong(set.id, waiting = cutFor == set.id && ui.remix.setId == set.id) { cutSong(set) } },
+        )
     }
+}
+
+/** A song's « Découper ce que je veux » held by the thumb row (F53-C, SONS-60). */
+private class ThumbSong(val id: String, val waiting: Boolean, val cut: () -> Unit)
+
+/** Whether the thumb row is shown: nothing under way and no memory problem. */
+private fun remixThumbIdle(ui: RemixUi) = ui.memoryProblem == null && ui.state !is SeparationState.DownloadingModel &&
+    ui.state !is SeparationState.Decoding && ui.state !is SeparationState.Separating && ui.state !is SeparationState.Analysing
+
+/**
+ * The song whose « Découper ce que je veux » goes to the thumb row: the one just separated, else the first one,
+ * when its card offers it (not the home's Remix, not the song already in the project with its stems in) and the
+ * thumb row is shown with the model in.
+ */
+private fun remixThumbSong(ui: RemixUi): StemSet? {
+    if (ui.home || !ui.modelInstalled || !remixThumbIdle(ui)) return null
+    val done = (ui.state as? SeparationState.Done)?.set?.id
+    val set = ui.sets.firstOrNull { it.id == done } ?: ui.sets.firstOrNull() ?: return null
+    return set.takeIf { !(ui.remix.setId == it.id && ui.board?.setId == it.id) }
 }
 
 /** The model's download, « Choisir une chanson » or (a song in the project) « Découper la chanson », at the bottom, while nothing is under way. */
 @Composable
-private fun RemixThumbRow(ui: RemixUi, pick: () -> Unit, download: () -> Unit, cut: (() -> Unit)? = null) {
-    val idle = ui.state !is SeparationState.DownloadingModel && ui.state !is SeparationState.Decoding &&
-        ui.state !is SeparationState.Separating && ui.state !is SeparationState.Analysing
-    if (!idle || ui.memoryProblem != null) return
+private fun RemixThumbRow(ui: RemixUi, pick: () -> Unit, download: () -> Unit, cut: (() -> Unit)? = null, song: ThumbSong? = null) {
+    if (!remixThumbIdle(ui)) return
     androidx.compose.foundation.layout.Box(
         Modifier.fillMaxWidth().background(Neon.Surface).padding(horizontal = 12.dp, vertical = 8.dp).testTag("remix_thumb"),
     ) {
@@ -313,11 +339,26 @@ private fun RemixThumbRow(ui: RemixUi, pick: () -> Unit, download: () -> Unit, c
                 Text(tr("Télécharger le modèle (%s)", SeparationModel.SPEC.sizeLabel), maxLines = 2, textAlign = androidx.compose.ui.text.style.TextAlign.Center, autoSize = thumbWords())
             }
         } else {
-            // Tour 7, lot 2 D3: the page's one « Choisir une chanson » (the card no longer repeats it), still found as « remix_pick ».
-            androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth().testTag("remix_pick")) {
-                Button(onClick = pick, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag("remix_pick_thumb")) {
-                    Icon(Icons.Filled.Add, contentDescription = null)
-                    Text(" " + tr("Choisir une chanson"), maxLines = 2, autoSize = thumbWords())
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                // Tour 7, lot 2 D3: the page's one « Choisir une chanson » (the card no longer repeats it), still found as « remix_pick ».
+                // F53-C, SONS-60: a song to cut below it, the page's main gesture: this one then steps back (outlined).
+                androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth().testTag("remix_pick")) {
+                    val pickModifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("remix_pick_thumb")
+                    val pickContent: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit = {
+                        Icon(Icons.Filled.Add, contentDescription = null)
+                        Text(" " + tr("Choisir une chanson"), maxLines = 2, autoSize = thumbWords())
+                    }
+                    if (song != null) androidx.compose.material3.OutlinedButton(onClick = pick, modifier = pickModifier, content = pickContent)
+                    else Button(onClick = pick, modifier = pickModifier.heightIn(min = 52.dp), content = pickContent)
+                }
+                if (song != null) {
+                    Button(
+                        onClick = song.cut, enabled = !song.waiting,
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag("cut_song_${song.id}"),
+                    ) {
+                        Icon(Icons.Filled.ContentCut, contentDescription = null)
+                        Text(" " + if (song.waiting) tr("Chargement des pistes…") else tr("Découper ce que je veux"), maxLines = 2, autoSize = thumbWords())
+                    }
                 }
             }
         }
@@ -332,6 +373,8 @@ private fun thumbWords() = com.pocketstudio.ui.WholeWordsAutoSize(11.sp, Materia
 private fun RemixPanes(
     ui: RemixUi, actions: RemixActions, openBoard: () -> Unit, openCut: () -> Unit, cutSong: (StemSet) -> Unit, cutFor: String?,
     pick: () -> Unit, download: () -> Unit,
+    /** F53-C, SONS-60: the song whose « Découper ce que je veux » is in the thumb row (its card keeps the line only). */
+    thumbSong: String? = null,
 ) {
     // On a tablet: the remix in the song and a new separation on the left, the separated songs on the right.
     // Nothing separated yet: one column at a reading width.
@@ -345,6 +388,7 @@ private fun RemixPanes(
                 // thumb row below; its card does not repeat it as « Découper ce que je veux » (one button per action).
                 cut = { cutSong(set) }.takeIf { !ui.home && !(ui.remix.setId == set.id && ui.board?.setId == set.id) },
                 cutWaiting = cutFor == set.id && ui.remix.setId == set.id,
+                cutAtThumb = set.id == thumbSong,
             )
         }
     }
@@ -839,6 +883,8 @@ private fun StemCard(
     cut: (() -> Unit)? = null,
     /** The song is going into the project for [cut]: its stems are loading. */
     cutWaiting: Boolean = false,
+    /** F53-C, SONS-60: [cut]'s button is the thumb row's; the card keeps the line saying what it does. */
+    cutAtThumb: Boolean = false,
 ) {
     var confirmDelete by rememberSaveable(set.id) { mutableStateOf(false) }
     NeonCard(modifier = Modifier.testTag("stems_${set.id}")) {
@@ -864,7 +910,7 @@ private fun StemCard(
         // Audit ultra round 1, n° 1 (three testers went to the Mode pro for nothing): cutting the song into
         // pieces for the pads is right here, first, in the Mode simple too, with no « Jouer avec le projet » before.
         if (cut != null) {
-            Button(onClick = cut, enabled = !cutWaiting, modifier = Modifier.fillMaxWidth().testTag("cut_song_${set.id}")) {
+            if (!cutAtThumb) Button(onClick = cut, enabled = !cutWaiting, modifier = Modifier.fillMaxWidth().testTag("cut_song_${set.id}")) {
                 Icon(Icons.Filled.ContentCut, contentDescription = null)
                 Text(" " + if (cutWaiting) tr("Chargement des pistes…") else tr("Découper ce que je veux"))
             }

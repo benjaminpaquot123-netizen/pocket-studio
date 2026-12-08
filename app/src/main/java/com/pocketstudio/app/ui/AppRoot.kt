@@ -1434,7 +1434,7 @@ fun AppRoot() {
     var plusFrom by rememberSaveable { mutableStateOf(AppTab.Morceau) }
     val go: (AppTab) -> Unit = { t ->
         if (tab == AppTab.Live && t != AppTab.Live) rhythmVm.leaveLiveEndingTake()
-        if (t == AppTab.Outils && tab != AppTab.Outils && tab != AppTab.Live) plusFrom = tab
+        if (t == AppTab.Outils && tab != AppTab.Outils) plusFrom = if (tab == AppTab.Live) liveFrom else tab
         tab = t
     }
     var toolPage by rememberSaveable { mutableStateOf<ToolPage?>(null) }

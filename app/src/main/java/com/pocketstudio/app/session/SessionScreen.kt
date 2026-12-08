@@ -1024,10 +1024,14 @@ private fun SectionRow(section: IntRange, scene: Int, ui: SessionScreenUi, actio
                 },
             )
         }
-        Icon(
-            if (open) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, contentDescription = null,
-            tint = Neon.TextSecondary, modifier = Modifier.padding(end = 4.dp).size(24.dp),
-        )
+        // F40 (SEA-17): the arrow opens and folds the pieces too (a picture a touch did nothing on before).
+        IconButton(onClick = toggle, modifier = Modifier.testTag("song_section_arrow_${section.first}")) {
+            Icon(
+                if (open) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore,
+                contentDescription = if (open) tr("Cacher les bouts") else tr("Voir les bouts"),
+                tint = Neon.TextSecondary, modifier = Modifier.size(24.dp),
+            )
+        }
         // Folded, the part keeps its ⋮: the sheet of its first piece (an ending, a build-up, a bar more start there).
         if (!open) IconButton(onClick = { sheetOpen = true }, modifier = Modifier.testTag("part_menu_${section.first}")) {
             Icon(Icons.Filled.MoreVert, contentDescription = tr("Plus d'actions"))

@@ -110,5 +110,7 @@
   "C'est prêt (fichiers : %d). Une copie est aussi dans Musique › BenStudio.": "Klaar (bestanden: %d). Er staat ook een kopie in Muziek › BenStudio.",
   "C'est prêt (fichiers : %d). Choisis l'appli pour les envoyer.": "Klaar (bestanden: %d). Kies de app om ze te versturen.",
   "Partager les pistes": "Sporen delen",
-  "À taper : %s": "Tik op: %s"
+  "À taper : %s": "Tik op: %s",
+  "À revoir : %s": "Nog eens: %s",
+  "coup %1$d (%2$s)": "tik %1$d (%2$s)"
 }

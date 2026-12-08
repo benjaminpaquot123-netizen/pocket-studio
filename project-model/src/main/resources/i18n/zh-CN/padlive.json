@@ -110,5 +110,7 @@
   "C'est prêt (fichiers : %d). Une copie est aussi dans Musique › BenStudio.": "完成（文件：%d）。“音乐 › BenStudio”里也有一份副本。",
   "C'est prêt (fichiers : %d). Choisis l'appli pour les envoyer.": "完成（文件：%d）。选择用来发送的应用。",
   "Partager les pistes": "分享分轨",
-  "À taper : %s": "要敲的打击垫：%s"
+  "À taper : %s": "要敲的打击垫：%s",
+  "À revoir : %s": "再练：%s",
+  "coup %1$d (%2$s)": "第%1$d下（%2$s）"
 }

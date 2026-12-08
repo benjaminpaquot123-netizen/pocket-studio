@@ -110,5 +110,7 @@
   "C'est prêt (fichiers : %d). Une copie est aussi dans Musique › BenStudio.": "Pronto (file: %d). Una copia è anche in Musica › BenStudio.",
   "C'est prêt (fichiers : %d). Choisis l'appli pour les envoyer.": "Pronto (file: %d). Scegli l’app per inviarli.",
   "Partager les pistes": "Condividi le tracce",
-  "À taper : %s": "Da toccare: %s"
+  "À taper : %s": "Da toccare: %s",
+  "À revoir : %s": "Da rivedere: %s",
+  "coup %1$d (%2$s)": "colpo %1$d (%2$s)"
 }

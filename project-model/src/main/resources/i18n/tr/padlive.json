@@ -110,5 +110,7 @@
   "C'est prêt (fichiers : %d). Une copie est aussi dans Musique › BenStudio.": "Hazır (dosya: %d). Bir kopyası da Müzik › BenStudio’da.",
   "C'est prêt (fichiers : %d). Choisis l'appli pour les envoyer.": "Hazır (dosya: %d). Göndermek için uygulamayı seç.",
   "Partager les pistes": "Kanalları paylaş",
-  "À taper : %s": "Dokun: %s"
+  "À taper : %s": "Dokun: %s",
+  "À revoir : %s": "Tekrar bak: %s",
+  "coup %1$d (%2$s)": "vuruş %1$d (%2$s)"
 }

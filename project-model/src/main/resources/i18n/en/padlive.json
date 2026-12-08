@@ -110,5 +110,7 @@
   "C'est prêt (fichiers : %d). Une copie est aussi dans Musique › BenStudio.": "Ready (files: %d). A copy is also in Music › BenStudio.",
   "C'est prêt (fichiers : %d). Choisis l'appli pour les envoyer.": "Ready (files: %d). Choose the app to send them with.",
   "Partager les pistes": "Share the tracks",
-  "À taper : %s": "Tap: %s"
+  "À taper : %s": "Tap: %s",
+  "À revoir : %s": "Go over: %s",
+  "coup %1$d (%2$s)": "hit %1$d (%2$s)"
 }

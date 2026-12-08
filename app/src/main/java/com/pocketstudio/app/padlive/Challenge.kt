@@ -429,6 +429,17 @@ internal fun ChallengePanel(
             line, style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis,
             modifier = Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }.testTag("padlive_challenge_line"),
         )
+        // F15-B, LP-35: a missed try says which hits were wrong, by their place in the rhythm and their pad (the red dots
+        // alone did not say which pad, nor which moment).
+        if (ui is ChallengeUi.Done) {
+            val missed = missedWords(ui.c, ui.result)
+            if (missed != null) {
+                Text(
+                    missed, style = MaterialTheme.typography.labelLarge, color = Neon.Red, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.fillMaxWidth().testTag("padlive_challenge_missed"),
+                )
+            }
+        }
         // Tour 6 lot 7 (« Boum boum »): the pads to tap, by their place and their sound (« A9 · Klaxon »), before and
         // during the try (only the colour of the rhythm's dots hinted at them).
         if (c != null && (ui is ChallengeUi.Ready || ui is ChallengeUi.Listening || ui is ChallengeUi.YourTurn)) {
@@ -531,6 +542,13 @@ private fun LevelList(shown: Int, best: List<Int>, pick: (Int) -> Unit) {
             }
         }
     }
+}
+
+/** The hits a scored try missed (« À revoir : coup 2 (A10) »), or null when none was. */
+internal fun missedWords(c: PadChallenge.Challenge, r: PadChallenge.Result): String? {
+    val missed = c.hits.indices.filter { !r.matched.getOrElse(it) { true } }
+    if (missed.isEmpty()) return null
+    return tr("À revoir : %s", missed.joinToString(", ") { tr("coup %1\$d (%2\$s)", it + 1, padName(c.hits[it].pad)) })
 }
 
 /** The score in plain words (said by TalkBack as it comes). */

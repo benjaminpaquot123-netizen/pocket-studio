@@ -110,5 +110,7 @@
   "C'est prêt (fichiers : %d). Une copie est aussi dans Musique › BenStudio.": "完成（ファイル：%d）。ミュージック › BenStudio にもコピーがあります。",
   "C'est prêt (fichiers : %d). Choisis l'appli pour les envoyer.": "完成（ファイル：%d）。送るアプリを選んでね。",
   "Partager les pistes": "トラックを共有",
-  "À taper : %s": "たたくパッド：%s"
+  "À taper : %s": "たたくパッド：%s",
+  "À revoir : %s": "見直し：%s",
+  "coup %1$d (%2$s)": "%1$d打目（%2$s）"
 }

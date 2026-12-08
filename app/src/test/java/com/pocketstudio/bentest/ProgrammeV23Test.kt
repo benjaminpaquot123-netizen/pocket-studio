@@ -73,6 +73,29 @@ class ProgrammeV23Test {
         assertTrue(Retest.controlerPuisDecouvrir(offerts, emptyMap()).none { it in reussisV23 })
     }
 
+    /** Chef 2026-12-08 (v23 report 2): the 12 robot steps seen green leave « Tout tester », « ouverture » stays. */
+    private val vertsRobotV23 = setOf(
+        "v19_fix_lot_aide_2", "v19_fix_fix_er2", "v19_fix_n29", "v15_fix_cs_g2_dubstep", "v15_fix_cs_g2_zero", "v15_fix_cs_g1",
+        "v15_fix_p_g12", "v15_fix_p_g15", "v15_fix_cs_9", "v15_fix_p_g7", "v15_fix_cs_7", "v16_fix_c1",
+    )
+
+    @Test
+    fun toutTesterDropsTheTwelveGreenRobotSteps() {
+        val known = (ScenariosV19.LISTE + ScenariosV15.LISTE + ScenariosV16.LISTE).map { it.id }.toSet()
+        assertTrue("unknown ids: ${vertsRobotV23 - known}", known.containsAll(vertsRobotV23))
+        Robot.dir(app).mkdirs()
+        File(Robot.dir(app), "passage.txt").writeText(Robot.TOUT)
+        for (retest in listOf(false, true)) {
+            val ids = Robot.etapes(app, Robot.TOUT, retest = retest).map { it.name }
+            assertTrue("retest=$retest: ${ids.filter { it in vertsRobotV23 }}", ids.none { it in vertsRobotV23 })
+            assertTrue("ouverture stays", "ouverture" in ids)
+        }
+        assertTrue(Robot.candidats(app).none { it.id in vertsRobotV23 })
+        // The total shown drops by as many: the subset of a list holding them is 12 shorter.
+        val avec = vertsRobotV23.map { Etape(it, it, 1_000) { "" } } + Etape("ouverture", "o", 1_000) { "" }
+        assertEquals(1, Robot.subset(avec, Robot.TOUT, null).size)
+    }
+
     @Test
     fun theHomeCountsFourToRedo() {
         compose.setContent { BenTestScreen(Robot.Etat(joues = 3), emptyList(), BenTestActions()) }

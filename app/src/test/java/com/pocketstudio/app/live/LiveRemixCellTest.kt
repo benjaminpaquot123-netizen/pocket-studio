@@ -15,6 +15,7 @@ import com.pocketstudio.model.DrumPattern
 import com.pocketstudio.model.LiveSlots
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.ProjectStore
+import com.pocketstudio.app.remix.StemRouting
 import com.pocketstudio.model.RemixCell
 import com.pocketstudio.model.Scene
 import com.pocketstudio.model.SongPart
@@ -281,6 +282,16 @@ class LiveRemixCellTest {
      * of a project with one brick: brick B is there (its cell full, launchable, kept after a save), named
      * after the piece; emptied again, the brick goes back to nothing.
      */
+    @Test
+    fun eachPieceSentToTheRemixColumnGetsItsOwnNameAndGridLabel() {
+        assertEquals("Voix", StemRouting.cellName(emptyList(), "Voix"))
+        assertEquals("Voix 2", StemRouting.cellName(listOf("Voix"), "Voix"))
+        assertEquals("Voix 3", StemRouting.cellName(listOf("Voix", "Voix 2"), "Voix"))
+        assertEquals("Basse", StemRouting.cellName(listOf("Voix"), "Basse"))
+        assertEquals("Voix · 4", LiveRemixCells.gridLabel(RemixCell(0, "a.wav", "Voix", 4, 120.0, 3, 0.0)))
+        assertEquals("Voix 2 · 4", LiveRemixCells.gridLabel(RemixCell(1, "b.wav", "Voix 2", 4, 120.0, 3, 0.0)))
+    }
+
     @Test
     fun aSecondPieceSentToTheLiveIsInBrickBWithItsOwnName() {
         val id = "remix-lp01-${System.nanoTime()}"

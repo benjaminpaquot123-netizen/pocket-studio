@@ -276,7 +276,8 @@ class StemBoardRouter(
                 launchWork(tr("%1\$s vers la case Remix de la brique %2\$s…", label, letter)) {
                     var bpm = 0.0
                     val pcm = cut(sel, fitted = false) { bpm = it } ?: return@launchWork null
-                    host.putInRemixCell(pcm, french, scene, bpm, sel.stem, sel.startFrame / StemSelection.SAMPLE_RATE.toDouble())
+                    val name = StemRouting.cellName(host.project().remix.cells.map { it.name }, french)
+                    host.putInRemixCell(pcm, name, scene, bpm, sel.stem, sel.startFrame / StemSelection.SAMPLE_RATE.toDouble())
                     tr("« %1\$s » est dans la case Remix de la brique %2\$s.", label, letter)
                 }
             }
@@ -594,6 +595,14 @@ object StemRouting {
         val re = Regex("^${Regex.escape(stem)} (\\d{1,4})$")
         return (names.mapNotNull { re.matchEntire(it)?.groupValues?.get(1)?.toIntOrNull() }.maxOrNull() ?: 0) + 1
     }
+
+    /**
+     * Lot REMIX-3 (LP-01): the name of a passage put in the Live's remix column: « Voix » for the
+     * first, then « Voix 2 », « Voix 3 »… so each brick reads its own piece.
+     */
+    fun cellName(names: List<String>, stem: String): String =
+        if (names.none { it == stem || Regex("^${Regex.escape(stem)} \\d{1,4}$").matches(it) }) stem
+        else "$stem ${maxOf(2, nextNumber(names, stem))}"
 
     /** « Voix 3 » when « Voix 1 » and « Voix 2 » are there. */
     fun nextName(names: List<String>, stem: String): String = "$stem ${nextNumber(names, stem)}"

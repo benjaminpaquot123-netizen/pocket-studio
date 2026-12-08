@@ -1287,7 +1287,7 @@ private fun GridCell(ui: LiveScreenUi, c: LiveColumn, col: Int, scene: Int, widt
         else if (c.key == SongPart.REMIX) marks.remixHold?.let { h -> { h(scene) } }
         else marks.cellHold?.let { h -> { h(LiveCell(c.key, scene)) } },
         holdLabel = if (c.key == SongPart.REMIX) tr("Choisir un passage") else tr("Vider la case"),
-        label = if (c.key == SongPart.REMIX) p.remix.cell(scene)?.label() else null,
+        label = if (c.key == SongPart.REMIX) p.remix.cell(scene)?.let(LiveRemixCells::gridLabel) else null,
         busy = c.key == SongPart.REMIX && ui.remixBusy == scene,
     ) {
         when {

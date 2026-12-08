@@ -574,8 +574,11 @@ fun TimelineScreen(
     val follow = rememberSaveable { mutableStateOf(true) }
     // F38-B, TL-DUP: what a « Dupliquer » made, said over the grid (as on the Morceau tab), until the song changes again.
     var copySaid by remember { mutableStateOf<Pair<Int, String>?>(null) }
-    val copied: (Int) -> Unit = { i -> p.song.getOrNull(i)?.let { copySaid = (p.song.size + 1) to copySaidText(p.sceneTitle(it.scene)) } }
+    val songNow by androidx.compose.runtime.rememberUpdatedState(p)
+    val copied: (Int) -> Unit = remember { { i -> songNow.song.getOrNull(i)?.let { copySaid = (songNow.song.size + 1) to copySaidText(songNow.sceneTitle(it.scene)) } } }
     LaunchedEffect(p.song.size) { if (copySaid?.first != p.song.size) copySaid = null }
+    // A copy the app refused never grows the song: drop its message so a later add cannot show it.
+    LaunchedEffect(copySaid) { if (copySaid != null && copySaid?.first != songNow.song.size) { kotlinx.coroutines.delay(1500); if (copySaid?.first != songNow.song.size) copySaid = null } }
     androidx.compose.runtime.CompositionLocalProvider(LocalTimelineCopied provides copied) {
     BoxWithConstraints(Modifier.fillMaxSize().background(Neon.Background).testTag("timeline_screen")) {
         val density = LocalDensity.current

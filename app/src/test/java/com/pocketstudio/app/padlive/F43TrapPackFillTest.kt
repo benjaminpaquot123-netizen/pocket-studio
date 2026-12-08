@@ -36,7 +36,11 @@ class F43TrapPackFillTest {
         val names = packLoops(song, PadLive.MAX_LOOPS).map { it.name } + trap.hits.map { it.name }
         Lang.entries.forEach { lang ->
             I18n.lang = lang
-            names.forEach { n -> assertTrue("$lang: « $n » is not one of the app's names", DefaultNames.isDefault(n) || DefaultNames.shownSample(n) != n) }
+            names.forEach { n ->
+                // « Batterie 2 »: another part of an app's name, numbered (translated as its name is).
+                val base = n.replace(Regex(""" \d+$"""), "")
+                assertTrue("$lang: « $n » is not one of the app's names", DefaultNames.isDefault(base) || DefaultNames.shownSample(n) != n)
+            }
         }
     }
 }

@@ -46,6 +46,8 @@ import com.pocketstudio.model.Mixer
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.Scene
 import com.pocketstudio.model.i18n.tr
+import com.pocketstudio.model.allScenes
+import com.pocketstudio.model.instrumentTracks
 import com.pocketstudio.model.i18n.trCount
 import com.pocketstudio.model.whatActs
 import com.pocketstudio.ui.Neon
@@ -108,7 +110,19 @@ fun laneModeText(lane: AutomationLane): String {
 }
 
 /** F38-B, DIALOG-140: who plays where, each part of the song in order with the tracks lit in it. */
-fun whoPlaysWhere(p: Project): List<Pair<String, List<String>>> = emptyList()
+fun whoPlaysWhere(p: Project): List<Pair<String, List<String>>> {
+    val all = p.allScenes
+    val acid = all.any { s -> s.acid.steps.take(s.acid.length.coerceAtLeast(0)).any { it.gate } }
+    val tracks = listOfNotNull(
+        com.pocketstudio.model.SongPart.DRUMS to tr("Batterie"),
+        (com.pocketstudio.model.SongPart.ACID to com.pocketstudio.model.DefaultNames.shown(com.pocketstudio.model.DefaultNames.ACID)).takeIf { acid },
+    ) + p.instrumentTracks.map { com.pocketstudio.model.SongPart.inst(it.id) to com.pocketstudio.model.DefaultNames.shown(it.name) } +
+        p.audioTracks.map { com.pocketstudio.model.SongPart.audio(it.id) to com.pocketstudio.model.DefaultNames.shown(it.name) }
+    return p.song.mapIndexed { i, part ->
+        val label = all.getOrNull(part.scene)?.label?.takeIf { it.isNotBlank() }?.let { " · " + com.pocketstudio.model.Scene.shownLabel(it) }.orEmpty()
+        "${i + 1}. " + com.pocketstudio.model.Scene.NAMES.getOrElse(part.scene) { "?" } + label to tracks.filter { part.plays(it.first) }.map { it.second }
+    }
+}
 
 /**
  * Everything acting on the sound of [p] in scene [scene] (null: the whole song), by track, in plain
@@ -206,6 +220,7 @@ fun WhatPlaysDialog(
     canGo: (Where) -> Boolean = { true },
 ) {
     val groups = androidx.compose.runtime.remember(p, strips, scene, onlyCh) { whatPlaysGroups(p, scene, strips, onlyCh) }
+    val who = androidx.compose.runtime.remember(p, onlyCh) { if (onlyCh == null) whoPlaysWhere(p) else emptyList() }
     val trackName = onlyCh?.let { ch -> strips.firstOrNull { it.ch == ch }?.name?.let { com.pocketstudio.model.DefaultNames.shown(it) } }
     ScaledAlertDialog(
         onDismissRequest = dismiss,
@@ -213,7 +228,7 @@ fun WhatPlaysDialog(
         modifier = Modifier.widthIn(max = 640.dp).fillMaxWidth().padding(horizontal = 10.dp).testTag("what_plays"),
         title = { Text(if (trackName != null) tr("Ce qui bouge sur %s", trackName) else tr("Ce qui joue")) },
         text = {
-            Column(Modifier.verticalScroll(rememberScrollState())) { WhatPlaysContent(groups, scene, onlyCh, scenes, setScene, showAll, go, canGo) }
+            Column(Modifier.verticalScroll(rememberScrollState())) { WhatPlaysContent(groups, scene, onlyCh, scenes, setScene, showAll, go, canGo, who) }
         },
         confirmButton = { TextButton(onClick = dismiss, modifier = Modifier.testTag("what_plays_close")) { Text(tr("Fermer")) } },
     )
@@ -269,6 +284,15 @@ fun WhatPlaysContent(
             tr("Tout ce qui agit sur le son : effets, envois, courbes qui bougent. « Modifier » t'emmène là où ça se règle."),
             style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
         )
+        if (who.isNotEmpty()) {
+            Text(tr("Qui joue où"), style = MaterialTheme.typography.titleSmall)
+            who.forEachIndexed { i, (part, names) ->
+                Text(
+                    part + " : " + names.joinToString(", ").ifEmpty { tr("rien n'est allumé") },
+                    style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("what_plays_who_$i"),
+                )
+            }
+        }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             FilterChip(selected = scene == null, onClick = { setScene(null) }, label = { Text(tr("Tout le morceau")) }, modifier = Modifier.testTag("what_plays_song"))
             scenes.forEach { (i, title) ->

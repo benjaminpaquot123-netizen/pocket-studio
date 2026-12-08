@@ -418,7 +418,7 @@ private fun LiveSection(live: LivePadsUi?, liveActions: LivePadsActions, actions
 private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boolean = false, rename: (Int) -> Unit = {}) {
     var inserting by rememberSaveable { mutableStateOf<Int?>(null) }
     NeonCard(accent = Neon.Magenta) {
-        SectionLabel(tr("Le morceau"), color = Neon.Magenta, help = Glossary.SONG)
+        SectionLabel(tr("Le morceau"), color = Neon.Magenta, help = Glossary.songFor(simple))
         // Tour 10, F106 (8 parts in the Mode avancé, 130 %): the room the tuto keeps over the add buttons is measured
         // from the help sentence's top, so the sentence stays whole under the top bar (72 dp cut its first line).
         var helpTop by remember { mutableStateOf<Float?>(null) }

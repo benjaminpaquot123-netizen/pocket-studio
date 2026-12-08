@@ -22,7 +22,11 @@ object Glossary {
         tr("Morceau"),
         tr("Les parties mises bout à bout, chacune répétée autant de fois que tu veux. Dans la ligne du temps, chaque carré allume ou coupe une piste dans une partie."),
     )
-    fun songFor(simple: Boolean): Help = SONG
+    /** F38-B, DIALOG-140: the Mode simple has no timeline; its help says what its card shows. */
+    fun songFor(simple: Boolean): Help = if (!simple) SONG else Help(
+        tr("Morceau"),
+        tr("Les parties de ton morceau, dans l'ordre où elles jouent, chacune répétée autant de fois que tu veux. Touche une partie pour régler sa longueur ; « Ce qui joue » montre qui joue dans chaque partie."),
+    )
     val LIVE_PADS: Help get() = Help(
         tr("Pads live"),
         tr("Des sons (boucles, coups, voix, bouts de morceau) que tu lances d'un toucher par-dessus ta musique : 4 pages de 16 pads dans Pad Live. Chaque pad joue en coup, en boucle ou tant que tu appuies ; les boucles restent calées sur le tempo, comme chez un DJ."),

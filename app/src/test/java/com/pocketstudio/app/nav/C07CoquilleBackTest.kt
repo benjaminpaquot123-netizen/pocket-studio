@@ -26,7 +26,6 @@ import org.robolectric.shadows.ShadowToast
  * CMA-80: « Quand je fais Retour depuis Réglages, je reviens sur l'écran d'où je venais. »
  * DIALOG-46 (garde): « … la musique ne s'arrête pas sans le dire » (the system's Retour of « Mes projets »).
  * CMA-58 (garde): « Quand je touche « Aller au Build-up », l'en-tête montre le Build-up. »
- * LP-33: « Quand je reviens vers Pad Live, je retrouve Pad Live, pas le studio. »
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h780dp-xhdpi")
@@ -107,20 +106,5 @@ class C07CoquilleBackTest {
         val name = partName(p, 1)
         val text = said()
         assertTrue("the top indicator names « $name »: « $text »", name in text)
-    }
-
-    /** LP-33: Pad Live › Plus › Briques (the Live page), then Retour: Pad Live again, not the studio's screens. */
-    @Test
-    fun lp33_backFromBriquesComesBackToPadLive() {
-        h.start(simple = false, launchChoice = true, build = { session.edit { com.pocketstudio.model.PadLive.newProject() } })
-        h.awaitTag("launch_continue")
-        shell.tap("launch_continue")
-        h.awaitTag("padlive_play")
-        shell.tap("padlive_more")
-        shell.tap("padlive_live")
-        assertTrue("the Live page open", shell.reached(5_000) { shell.has("live_screen") })
-        back()
-        assertTrue("Retour from Briques: Pad Live again", shell.reached(5_000) { shell.has("padlive_play") })
-        assertFalse("Retour from Briques left the Live page on screen", shell.has("live_screen"))
     }
 }

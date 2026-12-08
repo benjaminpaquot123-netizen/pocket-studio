@@ -109,4 +109,37 @@ class F35MixTest {
         compose.waitForIdle()
         compose.onNodeWithTag("strip_more_0").assertIsDisplayed()
     }
+
+    /** CMA-60: a strong compressor on the master, the music playing: the reduction shown follows the engine's readings. */
+    @Test
+    fun cma60_compressorReductionMoves() {
+        val reductions = kotlinx.coroutines.flow.MutableStateFlow(FloatArray(NativeEngine.INSERT_METERS))
+        val master = listOf(com.pocketstudio.model.Insert.of(com.pocketstudio.model.EffectType.COMPRESSOR)) +
+            List(com.pocketstudio.model.Mixer.INSERTS - 1) { com.pocketstudio.model.Insert() }
+        compose.setContent {
+            PocketStudioTheme {
+                Box(Modifier.fillMaxSize()) {
+                    MixerScreen(Project().mixer.channels, { FloatArray(NativeEngine.METERS) }, MixerActions(reductions = reductions), master = master)
+                }
+            }
+        }
+        compose.waitForIdle()
+        compose.onNodeWithTag("master_effects").performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("fx_chip_${MASTER_CHANNEL}_0").performScrollTo().performClick()
+        compose.waitForIdle()
+        val tag = "fx_gr_${MASTER_CHANNEL}_0"
+        compose.onNodeWithTag(tag).performScrollTo()
+        val readings = mutableListOf<String>()
+        for (db in listOf(0f, -6f, -11.5f, -3f)) {
+            reductions.value = FloatArray(NativeEngine.INSERT_METERS).also { it[MASTER_CHANNEL * NativeEngine.INSERTS] = db }
+            compose.mainClock.advanceTimeBy(100)
+            compose.waitForIdle()
+            readings += compose.onNodeWithTag(tag, useUnmergedTree = true).fetchSemanticsNode().let { n ->
+                n.children.mapNotNull { it.config.getOrNull(SemanticsProperties.Text)?.joinToString(" ") { t -> t.text } }.joinToString(" ")
+            }
+        }
+        assertTrue("the reduction shown moves: $readings", readings.distinct().size == 4)
+        assertTrue(readings.toString(), "6" in readings[1] && "11" in readings[2] && "3" in readings[3])
+    }
 }

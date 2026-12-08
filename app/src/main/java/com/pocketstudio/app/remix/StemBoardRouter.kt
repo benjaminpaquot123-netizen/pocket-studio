@@ -210,6 +210,9 @@ class StemBoardRouter(
             // REV-196 (L23): « → Choisir le pad »: the list of the pads, whatever is free.
             is StemDestination.Pad if dest.ask -> ask(listOf(sel))
             is StemDestination.Pad if dest.pad == null -> {
+                alreadyOnLivePad(sel, p)?.let { (pad, name) ->
+                    return say(tr("« %1\$s » est déjà sur le pad live %2\$d : pas de copie.", DefaultNames.shownSample(name), pad + 1))
+                }
                 val pad = freeLivePad(p) ?: return ask(listOf(sel))
                 toLivePad(sel, pad, p)
             }
@@ -294,6 +297,13 @@ class StemBoardRouter(
      */
     var liveTarget: Int? = null
 
+    /** Lot REMIX-3 (SONS-08): the pieces put on a live pad by « Sur les pads », with their pad and name. */
+    private val onLivePads = HashMap<StemSelection, Pair<Int, String>>()
+
+    /** The live pad [sel] already sits on (still holding it), or null. */
+    private fun alreadyOnLivePad(sel: StemSelection, p: Project): Pair<Int, String>? =
+        onLivePads[sel]?.takeIf { (pad, name) -> p.live.at(pad)?.name == name }
+
     /** The first empty live pad, or null. */
     private fun freeLivePad(p: Project): Int? = (0 until LivePads.MAX).firstOrNull { p.live.at(it) == null }
 
@@ -306,6 +316,7 @@ class StemBoardRouter(
             var bpm = 0.0
             val pcm = cut(sel, fitted = true) { bpm = it } ?: return@launchWork null
             host.putOnLivePad(pcm, name, pad, bpm)
+            onLivePads[sel] = pad to name
             tr("« %1\$s » est sur le pad live %2\$d.", DefaultNames.shownSample(name), pad + 1)
         }
     }

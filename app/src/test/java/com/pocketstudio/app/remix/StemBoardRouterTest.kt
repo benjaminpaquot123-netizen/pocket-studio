@@ -156,8 +156,8 @@ class StemBoardRouterTest {
         assertEquals("3:96000:24000:true", host.source!!.reads.single())
         assertEquals("« Voix 1 » est sur le pad live 1.", r.state.value.message)
         assertNull(r.state.value.busy)
-        // The next one is « Voix 2 », on the next empty pad.
-        r.send(sel(), StemDestination.Pad())
+        // The next one is « Voix 2 », on the next empty pad (SONS-08: another piece; the same one is not copied).
+        r.send(sel(start = 200_000, end = 210_000), StemDestination.Pad())
         assertEquals(1, host.live.last().third)
         assertEquals("Voix 2", host.live.last().second)
         assertTrue(host.pads.isEmpty())

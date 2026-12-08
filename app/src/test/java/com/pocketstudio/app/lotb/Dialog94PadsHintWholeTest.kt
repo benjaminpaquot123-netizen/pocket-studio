@@ -61,7 +61,7 @@ class Dialog94PadsHintWholeTest {
             room = h.dp
             compose.waitForIdle()
             for (tag in listOf("pads_hint", "kit_chip")) {
-                compose.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().forEach { n ->
+                compose.onAllNodesWithTag(tag).fetchSemanticsNodes().forEach { n ->
                     val c = n.layoutInfo.coordinates
                     val shown = c.boundsInWindow()
                     if (shown.height > 0f && shown.height < c.size.height - 1f) cut += "$tag at ${h}dp: ${shown.height}/${c.size.height}px"
@@ -69,6 +69,8 @@ class Dialog94PadsHintWholeTest {
             }
             h += 6
         }
+        // Whole (room enough), the line is there to read: the check above is not blind.
+        for (tag in listOf("pads_hint", "kit_chip")) assertTrue("$tag not found whole", compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty())
         assertTrue("the pads' line is cut under the panel: $cut", cut.isEmpty())
     }
 }

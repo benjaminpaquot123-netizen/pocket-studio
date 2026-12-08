@@ -284,8 +284,11 @@ fun RhythmScreen(
         if (openPad != null) padOpened()
     }
     val kit = kitName(project)
+    // DIALOG-94 (seat t9-25): the Tempo sheet closed, this line stood half under the tutorial's panel, cut mid-word;
+    // while the tutorial is on it shows whole or not at all, as the grid's rows do (T14-TUTO-4).
+    val tutoOn = com.pocketstudio.app.tuto.TutoHints.active
     val kitBar: @Composable () -> Unit = {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(Modifier.wholeInTuto(tutoOn), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             KitChip(kit, onClick = { actions.openKits(); kitSheet = true })
             // A pad only sounds: what stays in the beat is in the cells (beginners tap pads and wait).
             // SEA-87: the pads' badges (« G 30 », « D 45 », « FX ») are said in words once one shows.
@@ -353,7 +356,7 @@ fun RhythmScreen(
     val recordBesideKit = upright && record != null
     val phoneKitBar: @Composable () -> Unit = if (recordBesideKit) {
         {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(Modifier.wholeInTuto(tutoOn), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 KitChip(kit, onClick = { actions.openKits(); kitSheet = true })
                 androidx.compose.foundation.layout.Box(Modifier.weight(1f)) { record?.invoke() }
             }

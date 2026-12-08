@@ -31,6 +31,11 @@ object Glossary {
         tr("Pads live"),
         tr("Des sons (boucles, coups, voix, bouts de morceau) que tu lances d'un toucher par-dessus ta musique : 4 pages de 16 pads dans Pad Live. Chaque pad joue en coup, en boucle ou tant que tu appuies ; les boucles restent calées sur le tempo, comme chez un DJ."),
     )
+    /** AIDE-1, CMA-97: the pads card of the song's screen, not the Pad Live screen [LIVE_PADS] tells about. */
+    val LIVE_PADS_CARD: Help get() = Help(
+        tr("Pads live"),
+        tr("Des sons que tu lances par-dessus ta musique : touche un pad pour le lancer, retouche-le pour l'arrêter ; tout reste calé sur le temps. « Pads : » choisit combien de pads tu vois, touche un pad vide pour lui donner un son. « Effets » règle leurs effets, « Tout couper » les arrête tous d'un coup."),
+    )
     val LOOP: Help get() = Help(
         tr("Boucle"),
         tr("Le son recommence tout seul, calé sur le tempo, jusqu'à ce que tu l'arrêtes. « Une fois » le joue seulement une fois par toucher."),

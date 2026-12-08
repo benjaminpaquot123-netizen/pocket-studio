@@ -191,6 +191,8 @@ object I18n {
         "f41b",
         // Lot F40: a part's sheet says how many places of the song play it.
         "f40",
+        // Lot AIDE-1: the Session pads card help, the Mode simple brick help, a glossary example that could not play.
+        "aide1",
     )
 
     @Volatile

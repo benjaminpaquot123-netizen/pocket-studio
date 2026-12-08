@@ -124,7 +124,7 @@ fun LivePadsCard(ui: LivePadsUi, actions: LivePadsActions) {
     androidx.compose.runtime.LaunchedEffect(Unit) { actions.opened() }
     NeonCard(accent = Neon.Cyan, modifier = Modifier.testTag("live_pads")) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            SectionLabel(tr("Pads live"), Modifier.weight(1f), help = Glossary.LIVE_PADS)
+            SectionLabel(tr("Pads live"), Modifier.weight(1f), help = Glossary.LIVE_PADS_CARD)
             actions.effects?.let { open ->
                 TextButton(onClick = open, modifier = Modifier.testTag("live_effects")) { Text(tr("Effets")) }
             }

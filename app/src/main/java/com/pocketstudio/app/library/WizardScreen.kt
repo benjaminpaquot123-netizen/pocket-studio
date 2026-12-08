@@ -224,9 +224,15 @@ private fun WizardBody(ui: WizardUi, packs: PacksUi, playing: SoundRef?, actions
             // scrolled as far as the step before was.
             val stepScroll = rememberScrollState()
             androidx.compose.runtime.LaunchedEffect(ui.step, style?.id) { stepScroll.scrollTo(0) }
+            // F11 (DIALOG-123): the style step sits at the bottom of the screen when it fits, so its families
+            // are within the thumb's reach of a phone held in one hand (they were at the top, and nothing scrolled).
+            val styleStep = ui.current == StarterWizard.Step.Style
+            androidx.compose.foundation.layout.BoxWithConstraints(Modifier.weight(1f)) {
+            val viewport = maxHeight
             Column(
-                Modifier.weight(1f).verticalScroll(stepScroll).padding(horizontal = 12.dp, vertical = 6.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
+                Modifier.fillMaxSize().verticalScroll(stepScroll).then(if (styleStep) Modifier.heightIn(min = viewport) else Modifier)
+                    .padding(horizontal = 12.dp, vertical = 6.dp),
+                verticalArrangement = if (styleStep) Arrangement.spacedBy(12.dp, Alignment.Bottom) else Arrangement.spacedBy(12.dp),
             ) {
                 // The details are for whoever wants them: the advised choices are already made.
                 // Lot 2: a real button (a thin orange link was missed by every beginner). Benjamin
@@ -250,6 +256,14 @@ private fun WizardBody(ui: WizardUi, packs: PacksUi, playing: SoundRef?, actions
                     is StarterWizard.Step.Melodic -> PartStep(style!!, ui, packs, current.part, playing, actions)
                     StarterWizard.Step.Summary -> SummaryStep(ui, style!!)
                 }
+                // F11 (DIALOG-114): the phone's « Retour » goes to the step before, also when a line's sound
+                // folder is open (its own back handler, composed inside the step, used to take it). Composed
+                // after the step's content and keyed on the step and its lines (a line switched on brings its folder back),
+                // so it is registered last and wins.
+                androidx.compose.runtime.key(ui.step, ui.rows) {
+                    androidx.activity.compose.BackHandler(enabled = style != null && ui.step > 0) { actions.back() }
+                }
+            }
             }
             if (style != null && ui.step > 0) {
                 Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, bottom = 12.dp, top = 4.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -496,6 +510,11 @@ private fun StylePacks(style: StarterWizard.Style, packs: PacksUi, actions: Wiza
             Text(tr("Téléchargement… %d %%", (fraction * 100).roundToInt()), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
                 modifier = Modifier.testTag("wizard_style_packs_progress"))
             LinearProgressIndicator(progress = { fraction }, modifier = Modifier.fillMaxWidth(), color = Neon.Cyan, trackColor = Neon.SurfaceHigh)
+            // F11 (DIALOG-120): a download that does not move can be stopped (it once stayed at 0 % with no way out).
+            TextButton(
+                onClick = { missing.filter { it.id in packs.downloading }.forEach { actions.cancelDownload(it.id) } },
+                modifier = Modifier.heightIn(min = 48.dp).testTag("wizard_style_packs_cancel"),
+            ) { Text(tr("Annuler")) }
         } else {
             Button(onClick = { missing.forEach { actions.download(it.id) } }, modifier = Modifier.pressScale().fillMaxWidth().testTag("wizard_style_packs_download")) {
                 Text(tr("Télécharger les sons du style"))

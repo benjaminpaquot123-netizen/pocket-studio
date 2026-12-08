@@ -19,6 +19,11 @@ CLASSES=(
   T14Tuto4GridTextsWholeTest
   OpenOnPadsTest
   PlayingRecomposeTest
+  T13DoneBarSparesMenuTest
+  HomeAndPadsTest
+  ScenariosVraisEcransTest
+  BenchAmeneesTest
+  BenchTour1Test
 )
 
 if [ "${1:-}" = "--list" ]; then printf '%s\n' "${CLASSES[@]}"; exit 0; fi
@@ -30,6 +35,8 @@ for c in "${CLASSES[@]}"; do
   rm -f "$results"/TEST-*."$c".xml "$results"/TEST-*."$c"\$*.xml 2>/dev/null
 done
 
+# CAUSE-PAQUETS-ROUGES-2 (1): the language tests live in :project-model:test.
+scripts/bench/gradle-file.sh :project-model:test --tests '*KoreanRegisterTest*' --tests '*I18nCatalogTest*' >/dev/null 2>&1 || { echo "ROUGE langues (:project-model:test : KoreanRegisterTest, I18nCatalogTest)"; langues=1; }
 log="${PS_GRADLE_LOG:-/tmp/pocket-studio-garde-transverse.log}"
 start=$(date +%s)
 PS_GRADLE_LOG="$log" scripts/bench/gradle-file.sh :app:testDebugUnitTest "${args[@]}" --continue >/dev/null 2>&1
@@ -68,3 +75,6 @@ if red or missing:
 print("garde-transverse: VERT")
 sys.exit(0 if gradle == 0 else 1)
 PY
+py=$?
+[ "${langues:-0}" = 0 ] || exit 1
+exit $py

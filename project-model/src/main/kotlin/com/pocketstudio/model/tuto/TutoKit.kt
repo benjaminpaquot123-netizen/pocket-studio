@@ -103,6 +103,11 @@ object TutoKit {
         PLAIN_STAB.takeIf { STAB.containsMatchIn(text) },
         PLAIN_RIFF.takeIf { RIFF.containsMatchIn(text) },
         PLAIN_LFO.takeIf { LFO.containsMatchIn(text) },
+        PLAIN_TRIPLET.takeIf { TRIPLET.containsMatchIn(text) },
+        PLAIN_DEMBOW.takeIf { DEMBOW.containsMatchIn(text) },
+        PLAIN_REESE.takeIf { REESE.containsMatchIn(text) },
+        PLAIN_WOBBLE.takeIf { WOBBLE.containsMatchIn(text) },
+        PLAIN_LOG_DRUM.takeIf { LOG_DRUM.containsMatchIn(text) },
     )
 
     private val DECIBELS = Regex("""−\d+(,\d+)? dB""")
@@ -125,6 +130,18 @@ object TutoKit {
     const val PLAIN_STAB = "Stab : un accord court et sec, joué comme un coup."
     const val PLAIN_RIFF = "Riff : une petite phrase qui revient en boucle."
     const val PLAIN_LFO = "LFO : ce qui fait bouger le son en boucle, tout seul (un vibrato, un « wouah »)."
+
+    // Lot TUTO-3, TUTOB-27: the trade words still met bare (drill, trap, reggaeton, drum & bass, dubstep, amapiano).
+    private val TRIPLET = Regex("""(?<!\p{L})[Tt]riolets?(?!\p{L})""")
+    private val DEMBOW = Regex("""(?<!\p{L})dembow(?!\p{L})""")
+    private val REESE = Regex("""(?<!\p{L})reese(?!\p{L})""")
+    private val WOBBLE = Regex("""(?<!\p{L})wobble(?!\p{L})""")
+    private val LOG_DRUM = Regex("""(?<!\p{L})[Ll]og drum(?!\p{L})""")
+    const val PLAIN_TRIPLET = "Triolet : trois coups serrés dans la place de deux."
+    const val PLAIN_DEMBOW = "Dembow : le rythme de batterie qui boite du reggaeton (boum, ta-boum, ta)."
+    const val PLAIN_REESE = "Reese : une basse épaisse faite de deux sons un peu désaccordés qui se frottent."
+    const val PLAIN_WOBBLE = "Wobble : une basse qui oscille, « wob-wob », typique du dubstep."
+    const val PLAIN_LOG_DRUM = "Log drum : la basse percussive de l'amapiano, un « toum » grave qui rebondit."
 
     /**
      * The ready step's [text] as shown: while the style's kit is [pending] (its card offered), a text that speaks

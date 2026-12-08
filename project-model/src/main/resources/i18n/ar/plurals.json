@@ -176,6 +176,7 @@
   "Efface %d coups ici (croix rouges)|two": "امسح الضربتين هنا (علامتا × حمراوان)",
   "Efface %d coups ici (croix rouges)|few": "امسح %d ضربات هنا (علامات × حمراء)",
   "Efface %d coups ici (croix rouges)|many": "امسح %d ضربة هنا (علامات × حمراء)",
+  "Efface %d coups ici (croix rouges)|zero": "امسح %d ضربة هنا (علامات × حمراء)",
   "Cette partie joue %d fois dans le morceau : le nouveau nom change partout.|two": "هذا الجزء يُعزف مرتين في الأغنية: الاسم الجديد يتغيّر في كل مكان.",
   "Cette partie joue %d fois dans le morceau : le nouveau nom change partout.|few": "هذا الجزء يُعزف %d مرات في الأغنية: الاسم الجديد يتغيّر في كل مكان.",
   "Cette partie joue %d fois dans le morceau : le nouveau nom change partout.|many": "هذا الجزء يُعزف %d مرة في الأغنية: الاسم الجديد يتغيّر في كل مكان.",

@@ -338,10 +338,20 @@ fun LaunchScreen(ui: LaunchUi, actions: LaunchActions) {
                     ContinueCard(ui, actions.resume, Modifier.fillMaxWidth().scrollHintItem(hint))
                     OtherChoices(actions, hint)
                 }
-                Box(Modifier.fillMaxWidth().scrollHintItem(hint), contentAlignment = Alignment.Center) {
+                // Lot F07, SEA-28: the demo stays one touch away once a project exists (the first launch's « Écouter une
+                // démo »), a link beside the Guide's so the home keeps its cards. Without its own action: « Nouveau
+                // morceau » opened on its demos.
+                FlowRow(Modifier.fillMaxWidth().scrollHintItem(hint), horizontalArrangement = Arrangement.Center) {
                     TextButton(onClick = actions.missions, modifier = Modifier.heightIn(min = 48.dp).testTag("launch_missions")) {
                         Icon(Icons.Filled.Flag, contentDescription = null, tint = Neon.Cyan, modifier = Modifier.padding(end = 6.dp).size(20.dp))
                         Text(if (ui.missionsActive) tr("Reprendre Mon premier morceau") else tr("Mon premier morceau, avec le Guide"), color = Neon.TextPrimary)
+                    }
+                    TextButton(
+                        onClick = actions.demo ?: { com.pocketstudio.app.projects.DemoShortcut.ask(); actions.newSong() },
+                        modifier = Modifier.heightIn(min = 48.dp).testTag("launch_demo"),
+                    ) {
+                        Icon(Icons.Filled.Headphones, contentDescription = null, tint = Neon.Cyan, modifier = Modifier.padding(end = 6.dp).size(20.dp))
+                        Text(tr("Écouter une démo"), color = Neon.TextPrimary)
                     }
                 }
             }
@@ -438,14 +448,6 @@ private fun OtherChoices(actions: LaunchActions, hint: com.pocketstudio.ui.Scrol
                 Neon.Acid, learn, "launch_learn",
             )
         }
-    }
-    // Lot F07, SEA-28: the demo stays one touch away once a project exists (the first launch's « Écouter une démo »),
-    // last, so the Remix and Pad Live keep their place. Without its own action: « Nouveau morceau » opened on its demos.
-    Counted {
-        Choice(
-            Icons.Filled.Headphones, tr("Écouter une démo"), tr("Un morceau déjà prêt, pour découvrir ce qu'on peut faire."),
-            Neon.Cyan, actions.demo ?: { com.pocketstudio.app.projects.DemoShortcut.ask(); actions.newSong() }, "launch_demo",
-        )
     }
 }
 

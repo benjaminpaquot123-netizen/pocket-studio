@@ -1,5 +1,7 @@
 # En cours
 
+> **2026-12-08 19 h 1x** : lot A fini 05698559 (eq/lot-a-coeur) : SONS-77, LP-60, SONS-21 tentés ; CMA-85, CMA-39 déjà faits (preuves docs/lots/A-COEUR.md) ; DIALOG-80 bloqué (SoundGlossary.kt de project-model, « Ici, La mineur. » en dur) → prochain lot project-model ; écart noté : effets LiveCells.kt sur case recouverte par une prise de pads. Attend B et C2 pour le paquet. C2 : D6 élargi (pastille aussi pendant les scénarios, demande de Benjamin).
+
 > **PAUSE (2026-11-28 19 h 20, Benjamin : « Mets tout en pause »)** : chantier des sons arrêté, aucune discussion ouverte, rien d'intégré. eq/son-integration (e12457be2) non fusionnée ; sauvegarde 7a46fad10 ; fils ouverts : kicks absents et parasites dans les rendus, acidcore, sons-packs-8 (brouillon), catalogue sur sons-packs-7. Ne rien relancer sans Benjamin.
 
 > **2026-11-30 20 h 05 : une seule équipe** (Benjamin) : lots ouverts R910 (session_014RxrDLQRYNdZHu3MPn3Gme, eq/fix-rapports-0.22.1-910) et son (session_014RxrDL6zJwwwjPNPd2yEtW, eq/son-craquements, craquements puis kick). Le premier qui finit n'est pas remplacé ; ensuite une seule discussion au travail.

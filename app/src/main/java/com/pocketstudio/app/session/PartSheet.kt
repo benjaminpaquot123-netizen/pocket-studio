@@ -277,6 +277,8 @@ fun PartSheet(ui: PartSheetUi, onIntent: (PartIntent) -> Unit, close: () -> Unit
     // part down: the line goes with it). Lot D, D3: « Fait » stays said after a fill or a break too.
     var saidAt by remember { mutableStateOf<Pair<Int, String>?>(null) }
     val said = saidAt?.takeIf { it.first == ui.index }?.second
+    // Review: the line belongs to its touch; a part moved away from it forgets it (back again: nothing said).
+    LaunchedEffect(ui.index) { if (saidAt?.first != ui.index) saidAt = null }
     // Review: a choice that adds parts (« Montée avant » making room before) moves this one: its index would name
     // another part, so the sheet closes, as it did before it stayed open. A size change this sheet's own touch
     // made, with its part where the touch leaves it (fill, break: after this one), keeps it open.

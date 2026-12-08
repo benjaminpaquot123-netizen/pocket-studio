@@ -13,3 +13,11 @@ Le travail D1/D2 déjà commencé est annulé par un commit de retour arrière (
 ## À savoir (hors liste, non touché)
 - `SessionScreen.kt` : sur une rangée repliée (`SectionRow`, deux parties d'une même scène), la fiche se perd encore après Remplissage ou Break. C'est un autre chemin, hors des fichiers du lot.
 - `ScenariosV15.kt:41` : la recette CS-5 attend l'ancien comportement (lot C2).
+
+## Relecture neuve (sous-agent, diff d36c96c5..aeaf19d8)
+- Rien de grave.
+- Corrigé : un ancien « Fait » revenait quand on déplaçait la partie puis la remettait à sa place. Rouge : test `doneIsNotSaidAgainAfterAMoveAwayAndBack` ; vert : `PartSheet.kt` oublie la phrase quand la partie change de place.
+- Laissé tel quel :
+  - les autres choix qui ajoutent une partie (Ajouter une fin, Couplet) gardent eux aussi la fiche ouverte avec « Fait ». C'est le même besoin, et aucun test ancien n'attendait la fermeture ;
+  - « Fait » reste affiché jusqu'au geste suivant : il n'y a pas de minuterie, ce qui respecte « au moins 2 s » ;
+  - le test Variation passait déjà avant la correction (il garde contre une régression) ; les tests Remplissage et Break, eux, prouvent la correction.

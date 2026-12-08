@@ -1,5 +1,7 @@
 # En cours
 
+> **2026-12-08, lot B fini** : 84b6a5eb (eq/lot-b-synthe) ; CMA-89, CMA-92 déjà faits ; CMA-10, DIALOG-94, SONS-84, SONS-29 faits (tutos/gabber.json ajouté à la fiche). Gardé jusqu'à la CI du paquet. Attente : C2, D (D3 seul).
+
 > **2026-12-08, lot D réduit** : D1 (latence) et D2 (trous audio) retirés par Benjamin, à reprendre après son rapport complet v24 ; D ne fait plus que D3.
 
 > **2026-12-08, tri des discussions** : lot C archivé (fini c4284483, remplacé par C2, coût 9,12 $ : au-dessus de 2 $, déjà noté avec la taille des lots BenStudio Test). Ouvertes : A (fini, gardé jusqu'à la CI du paquet), B, C2, D, plus les quatre « à garder ». Tout le reste vu est archivé.

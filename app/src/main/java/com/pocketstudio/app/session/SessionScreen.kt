@@ -239,6 +239,11 @@ class SessionActions(
     val openTimeline: () -> Unit = {},
     /** The part sheet: an intention done on part (index), one undo step. */
     val partIntent: (Int, PartIntent) -> Unit = { _, _ -> },
+    /**
+     * F38-B, DIALOG-39: « Toutes les N » of part (index): its part's editor opens (the part's notes are those of every
+     * part playing it). Wired by the app (AppRoot), as the timeline's « Éditer ».
+     */
+    val openEditor: (Int) -> Unit = {},
     /** « Versions du morceau »: the songs Live takes put aside. */
     val openVersions: () -> Unit = {},
     /** Phase 37: « Accords du morceau ». */

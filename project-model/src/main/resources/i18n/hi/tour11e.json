@@ -15,7 +15,7 @@
  "morceau ouvert": "खुला गाना",
  "Où la mettre ? Elle tourne en boucle au tempo du morceau.": "इसे कहाँ रखें? यह गाने के टेम्पो पर लूप में बजेगी।",
  "Le tempo de ton morceau est trop loin de celui de la chanson pour la caler (de la moitié au double).": "तुम्हारे गाने का टेम्पो इंपोर्ट किए गाने के टेम्पो से बहुत दूर है, फ़िट नहीं होगा (आधे से डबल तक)।",
- "Rien à partager : chaque piste est vide ou coupée dans le mixeur.": "शेयर करने को कुछ नहीं: हर ट्रैक खाली है या मिक्सर में म्यूट है।",
+ "Rien à partager : chaque piste est vide ou coupée dans le mixeur.": "शेयर करने को कुछ नहीं: हर ट्रैक खाली है या मिक्सर में चुप है।",
  "Impossible de préparer le fichier à partager.": "शेयर करने की फ़ाइल तैयार नहीं हो सकी।",
  "Le partage MIDI a échoué : %s": "MIDI शेयर फ़ेल हुआ: %s",
  "« Créer le morceau » le crée : chaque son est sur son pad et le rythme est dans la grille.": "“गाना बनाओ” उसे बना देता है: हर साउंड अपने पैड पर है और बीट ग्रिड में है।",

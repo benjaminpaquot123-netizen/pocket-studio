@@ -168,7 +168,7 @@ private fun MidiFileCard(actions: MidiActions) {
         ) {
             Text(tr("Importer des notes"))
         }
-        Text(tr("  Un fichier MIDI (.mid)"), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+        Text(tr("  Un fichier MIDI (.mid)").trim(), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
     }
 }
 

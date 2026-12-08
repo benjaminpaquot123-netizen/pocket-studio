@@ -1969,7 +1969,30 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         }
         session.edit { next }
         pushMixer()
-        return next.audioTracks.first { t -> p.audioTracks.none { it.id == t.id } }.id
+        val id = next.audioTracks.first { t -> p.audioTracks.none { it.id == t.id } }.id
+        trackMadeForTake = MadeForTake(id, session.undoDepth, project.value)
+        return id
+    }
+
+    /** The audio track [micTakeTrack] made for the take to come: the step and the project it left. */
+    private data class MadeForTake(val id: Int, val depth: Int, val after: com.pocketstudio.model.Project)
+    private var trackMadeForTake: MadeForTake? = null
+
+    /**
+     * SONS-77: a take cancelled takes away the track made for it, while still empty. Its undo
+     * step goes with it when it is still the last one, else it comes off as a step of its own.
+     */
+    private fun dropTrackMadeForTake() {
+        val made = trackMadeForTake ?: return
+        trackMadeForTake = null
+        val track = project.value.audioTracks.firstOrNull { it.id == made.id } ?: return
+        if (track.clip != null) return
+        if (session.undoDepth == made.depth && project.value == made.after) session.undo()
+        else session.edit { it.removeAudioTrack(made.id) }
+        if (lastRecordTrack == made.id) lastRecordTrack = -1
+        pushAudio()
+        pushMixer()
+        pushAutomation()
     }
 
     private fun editAudio(id: Int, key: String? = null, transform: (AudioTrack) -> AudioTrack) {
@@ -2663,6 +2686,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         TakeVault.app.discard(handle)
         // Revue neuve (MOYEN 3): the clip the punch silenced sounds again (after the take's end).
         if (punched) pushAudio()
+        dropTrackMadeForTake()
     }
 
     /** Clip edits: a new sound file each time, so Annuler brings the previous one back. */

@@ -1420,20 +1420,30 @@ fun AppRoot() {
     // The Live page's panel shown (Effets, Acide, Pads, Notes): a MIDI controller follows it.
     var liveTab by rememberSaveable { mutableStateOf("Effets") }
     LaunchedEffect(showLive) { if (!showLive) liveImmersive = false }
-    val openLive: () -> Unit = { if (tab != AppTab.Live) liveFrom = tab; tab = AppTab.Live }
+    // Lot C07/C08, LP-33: the Live page opened from Pad Live (« Plus » › Briques): its Retour goes back to Pad Live.
+    var liveFromPadLive by rememberSaveable(key = "live_from_pad_live") { mutableStateOf(false) }
+    val openLive: () -> Unit = { if (tab != AppTab.Live) liveFrom = tab; liveFromPadLive = false; tab = AppTab.Live }
     // The live pad being set up (Morceau and the Live page's Pads share it).
     var liveEditing by rememberSaveable { mutableStateOf<Int?>(null) }
     // Leaving the Live page: the « Morceau écrit » line goes with it (its Annuler would come back
     // later, after other changes), and nothing set there stays on unseen (the Montée, what the
     // lock kept). During a take the page asks first (LiveScreen's own Back). A rotation keeps all.
-    val closeLive = { rhythmVm.leaveLive(); rhythmVm.dismissPerformance(); tab = liveFrom.takeIf { it != AppTab.Live } ?: AppTab.Morceau }
+    // Pad Live (n° 25, lot B1): the home screen's card, its « Live » project on the whole screen;
+    // [padLiveWelcome]: just opened from the card, its first hit sounds once.
+    var showPadLive by rememberSaveable(key = "pad_live") { mutableStateOf(false) }
+    val closeLive = {
+        rhythmVm.leaveLive(); rhythmVm.dismissPerformance(); tab = liveFrom.takeIf { it != AppTab.Live } ?: AppTab.Morceau
+        // LP-33: back to Pad Live when it opened the page (and its « Live » project is still the one open).
+        if (liveFromPadLive && rhythmVm.project.value.padLive.home) showPadLive = true
+        liveFromPadLive = false
+    }
     // A space chosen in the bottom bar. Leaving the Live page that way ends its take first (a take
     // never goes on unseen behind another page; it is kept as a new version of the song).
     // Tour 5, chantier 5: the screen the Plus page was opened from, its « ← Retour » goes back there
     // (lot C07, CMA-80: in Pro too, from Réglages or the Plus list).
     var plusFrom by rememberSaveable { mutableStateOf(AppTab.Morceau) }
     val go: (AppTab) -> Unit = { t ->
-        if (tab == AppTab.Live && t != AppTab.Live) rhythmVm.leaveLiveEndingTake()
+        if (tab == AppTab.Live && t != AppTab.Live) { rhythmVm.leaveLiveEndingTake(); liveFromPadLive = false }
         if (t == AppTab.Outils && tab != AppTab.Outils) plusFrom = if (tab == AppTab.Live) liveFrom else tab
         tab = t
     }
@@ -1565,9 +1575,6 @@ fun AppRoot() {
     // ends with them (written, as leaving the Live page does); above the Live page, its effects
     // and its take stay as that page shows them.
     var showLivePads by rememberSaveable { mutableStateOf(false) }
-    // Pad Live (n° 25, lot B1): the home screen's card, its « Live » project on the whole screen;
-    // [padLiveWelcome]: just opened from the card, its first hit sounds once.
-    var showPadLive by rememberSaveable(key = "pad_live") { mutableStateOf(false) }
     var padLiveWelcome by rememberSaveable(key = "pad_live_welcome") { mutableStateOf(false) }
     // Tour 6, seat A b (P5): another project opened (« Mes projets », the rebuild of the app): the « Live » project goes on in Pad
     // Live, where it is played, as « Continuer » does; any other project on its own screens.
@@ -3000,7 +3007,7 @@ fun AppRoot() {
                         generate = {
                             // A take never goes on unseen behind another page: it ends here (armed: dropped).
                             if (rhythmVm.performanceTaking) rhythmVm.togglePerformance()
-                            liveEditing = null; closeLive(); tab = AppTab.Audio; audioPage = 3
+                            liveEditing = null; liveFromPadLive = false; closeLive(); tab = AppTab.Audio; audioPage = 3
                         },
                         fromDrumPad = rhythmVm::liveFromDrumPad,
                         setBeats = rhythmVm::setLiveBeats,
@@ -4290,7 +4297,7 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
                 },
                 browse = { pad -> rhythmVm.dismissSampleError(); libraryLive = pad; libraryMine = false; showLibrary = true },
                 // « Plus » › Briques: the Live page of the same project, Pad Live closed under it.
-                openLive = { showPadLive = false; openLive() },
+                openLive = { showPadLive = false; openLive(); liveFromPadLive = true },
                 openEffects = { fxFromPadLive = true; fxChannel = it },
                 fete = libraryVm::liveStarter,
                 welcome = padLiveWelcome,

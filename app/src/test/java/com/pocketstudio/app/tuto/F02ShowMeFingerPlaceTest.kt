@@ -92,6 +92,9 @@ class F02ShowMeFingerPlaceTest {
         // Folded by « Je le fais »: unfolded, then the next step.
         if (!has("tuto_next")) { click("tuto_toggle"); run(600) }
         check(has("tuto_next")) { "F02 tags: ${tags()}" }
+        // Lot F02-C (CI 1058): a « Suivant » touched within DEMO_END_GRACE_MS of the demonstration's end is taken as the
+        // finger going for « Arrêter » (TUTOB-53) and does nothing; the user's own touch comes after that grace.
+        run(TutoController.DEMO_END_GRACE_MS + 200)
         // The first « Suivant » says the tempo is left to do, the second goes on.
         check(!has("tuto_made")) { "F02 tags: ${tags()}" }
         click("tuto_next")

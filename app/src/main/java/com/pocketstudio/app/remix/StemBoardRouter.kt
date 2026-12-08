@@ -424,9 +424,9 @@ class StemBoardRouter(
 
     /**
      * Tour 6, seat G a #14 (grave): « 6 phrases sur les pads 9 à 14 » never said those were the drums' pads (the seat looked
-     * in Live › Pads): said with the drums' tab's own words, « (Batterie · 16 pads) ».
+     * in Live › Pads). Lot F53, SONS-57: said as the way there, the tab and its chip, « Sons › Batterie ».
      */
-    private fun onDrums(): String = " (" + tr("Batterie") + " · " + tr("16 pads") + ")"
+    private fun onDrums(): String = " " + tr("À jouer dans Sons › Batterie.")
 
     /** No pad free for [pieces]: the user is asked which pad they go on ([pickPad]). */
     private fun ask(pieces: List<StemSelection>) {

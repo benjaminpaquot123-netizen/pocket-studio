@@ -197,12 +197,23 @@ internal fun Console(
     }
 }
 
+/**
+ * Lot F35, CMA-50: a strip's name as shown, a word said twice in a row once (« 808 808 », a sound's name given to a
+ * track already named after it, read « 808 »).
+ */
+internal fun stripName(name: String): String {
+    val shown = com.pocketstudio.model.DefaultNames.shown(name)
+    val words = shown.split(' ').filter { it.isNotEmpty() }
+    val kept = words.filterIndexed { i, w -> i == 0 || !w.equals(words[i - 1], ignoreCase = true) }
+    return if (kept.size == words.size) shown else kept.joinToString(" ")
+}
+
 /** One strip: colour, name (a touch: its sheet), M S, the fader and its meter, the dB, its effects. */
 @Composable
 private fun ConsoleStrip(info: StripInfo, c: Channel, meter: () -> Float, actions: MixerActions, moves: Int, open: () -> Unit, first: Boolean, faderHeight: Dp, width: Dp = CONSOLE_STRIP_W) {
     val probe = LocalFitProbe.current
     SideEffect { if (!probe) stripCompositions++ }
-    val name = com.pocketstudio.model.DefaultNames.shown(info.name)
+    val name = stripName(info.name)
     val index = info.ch
     val tint = info.color ?: Neon.Cyan
     Column(
@@ -380,7 +391,7 @@ private fun StripSheet(
     info: StripInfo, c: Channel, actions: MixerActions, moves: Int, close: () -> Unit, openMoves: () -> Unit, openCurves: () -> Unit,
     openPads: () -> Unit = {},
 ) {
-    val name = com.pocketstudio.model.DefaultNames.shown(info.name)
+    val name = stripName(info.name)
     val index = info.ch
     val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     // Tour 9 (F025): the track's name stays above what scrolls (it went out at the top, « XY… »), whole on two lines at most.

@@ -401,9 +401,8 @@ class TutoController(
         val u = _ui.value ?: return
         // L30-TUTO-2, TUTOB-53 (tour 9, t9-02): a « Suivant » touched as the demonstration hands over was the finger
         // going for « Arrêter » (the card unfolded under it): taken as that, it neither goes on nor counts as a first touch.
-        val ended = demoEnded
+        if (by > 0 && touchedAsDemoEnded(u.current.id)) return
         demoEnded = null
-        if (by > 0 && ended != null && ended.first == u.current.id && now() - ended.second < DEMO_END_GRACE_MS) return
         val flat = u.chapters.flatMap { it.steps }
         val at = flat.indexOf(u.current)
         // Tour 6 (N19, grave): an example left by « Suivant » was never counted, and the end held five of them without a
@@ -623,7 +622,9 @@ class TutoController(
      */
     private fun partMade(before: Project, after: Project, label: String, step: TutoStep): String {
         // An empty song: the button first built the course's Groove ([TutoChecks.fulfil]); the copy is of that one.
-        val source = before.allScenes.maxByOrNull { TutoChecks.bricks(it).size }?.takeIf { TutoChecks.bricks(it).isNotEmpty() }
+        // TUTO-2, TUTOB-54: the part copied is the « Groove » when there is one ([TutoChecks.rawPart]), not the richest part
+        // (a Drop holding more made it say « copie de « Drop » » of a copy of the Groove).
+        val source = before.allScenes.getOrNull(TutoChecks.grooveOf(before))?.takeIf { TutoChecks.bricks(it).isNotEmpty() }
             ?: after.allScenes.filterNot { it.label.trim().equals(label, ignoreCase = true) }.maxByOrNull { TutoChecks.bricks(it).size }
         val full = source?.let(TutoChecks::bricks).orEmpty()
         // Tour 7 (tuto3, seat d): a song of one scene « A » (no « Groove » in it): the copy is said of « A », by its name.
@@ -733,6 +734,10 @@ class TutoController(
 
     /** The step's main button ([TutoUi.need]): what it needs, made in one undo step, then its screen. */
     fun fulfilNeed() {
+        // TUTO-2, TUTOB-54 (t9-28): the finger went for the song's « + Nouvelle partie (copie de Drop) » the demonstration
+        // pointed at; the card unfolded under it and its « Créer la partie » made the Break from the Groove. Taken as that
+        // touch, it makes nothing (as « Suivant », TUTOB-53).
+        _ui.value?.let { if (touchedAsDemoEnded(it.current.id)) return }
         // Tour 9, F036: touched while « Montre-moi » ends (its result still shown), it first puts the project back as it
         // was, so the part it makes is on the real song and stays (it was read on the demonstration's and did nothing).
         endDemoNow()
@@ -847,6 +852,16 @@ class TutoController(
             }
         }
         return true
+    }
+
+    /**
+     * True (once) when a touch on the unfolded card comes right as the demonstration of [stepId] handed over: the finger
+     * was going for what it showed (TUTOB-53, TUTOB-54). Any touch forgets the hand-over.
+     */
+    private fun touchedAsDemoEnded(stepId: String): Boolean {
+        val ended = demoEnded ?: return false
+        demoEnded = null
+        return ended.first == stepId && now() - ended.second < DEMO_END_GRACE_MS
     }
 
     /** Stops « Montre-moi » at once, the project put back as it was before this returns. */

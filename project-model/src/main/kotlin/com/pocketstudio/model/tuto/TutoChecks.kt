@@ -799,7 +799,7 @@ object TutoChecks {
     fun partContent(p: Project, label: String): Scene? = sceneLabelled(p, label).takeIf { it >= 0 }?.let { sceneAt(p, it) }
 
     /** The user's main loop: the scene named Groove, else the one where the most plays. */
-    internal fun grooveOf(p: Project): Int {
+    fun grooveOf(p: Project): Int {
         val all = p.allScenes
         return sceneLabelled(p, "Groove").takeIf { it >= 0 } ?: all.indices.maxByOrNull { bricks(all[it]).size } ?: 0
     }

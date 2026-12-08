@@ -17,6 +17,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -863,7 +864,8 @@ private fun PartRow(i: Int, part: SongPart, ui: SessionScreenUi, actions: Sessio
         measurer.measure(name, androidx.compose.ui.text.TextStyle(fontSize = 18.sp, fontWeight = FontWeight.Bold), maxLines = 1, softWrap = false).size.width.toDp()
     } }
     // ▶ (48), the column's padding (14), the three buttons (3 × 48) and a little air.
-    val stacked = nameWidth > maxWidth - 48.dp - 14.dp - 144.dp - 4.dp
+    // F40 (SEA-15): a repeated part's count (« × 2 ») sits between − and +.
+    val stacked = nameWidth > maxWidth - 48.dp - 14.dp - 144.dp - (if (part.bars == null) REPEATS_WIDTH else 0.dp) - 4.dp
     val lengthStep = com.pocketstudio.app.tuto.TutoHints.active && com.pocketstudio.app.tuto.TutoHints.partLength
     Column(
         modifier = Modifier.fillMaxWidth().clip(shape)
@@ -1037,6 +1039,9 @@ private fun SectionRow(section: IntRange, scene: Int, ui: SessionScreenUi, actio
 }
 
 /** A part's −, + (its repeats, or a bar of its own length) and ⋮ (its sheet). */
+/** F40 (SEA-15): the room the repeats count takes between − and +. */
+private val REPEATS_WIDTH = 28.dp
+
 @Composable
 private fun PartButtons(i: Int, part: SongPart, bars: Int, actions: SessionActions, open: () -> Unit) {
     if (part.bars != null) {
@@ -1047,6 +1052,12 @@ private fun PartButtons(i: Int, part: SongPart, bars: Int, actions: SessionActio
         IconButton(onClick = { more?.let { actions.partIntent(i, it) } }, enabled = more != null) { Icon(Icons.Filled.Add, contentDescription = tr("Une mesure de plus")) }
     } else {
         IconButton(onClick = { actions.setRepeats(i, part.repeats - 1) }, enabled = part.repeats > 1) { Icon(Icons.Filled.Remove, contentDescription = tr("Une fois de moins")) }
+        // F40 (SEA-15): « + » alone did not say it adds a repeat; the count between − and + does.
+        Text(
+            "×\u00A0${part.repeats}", style = MonoStyle, color = Neon.TextPrimary, maxLines = 1, softWrap = false,
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+            modifier = Modifier.widthIn(min = REPEATS_WIDTH).testTag("part_repeats_$i"),
+        )
         IconButton(onClick = { actions.setRepeats(i, part.repeats + 1) }, enabled = part.repeats < SongPart.MAX_REPEATS) { Icon(Icons.Filled.Add, contentDescription = tr("Une fois de plus")) }
     }
     IconButton(onClick = open, modifier = Modifier.testTag("part_menu_$i")) { Icon(Icons.Filled.MoreVert, contentDescription = tr("Plus d'actions")) }

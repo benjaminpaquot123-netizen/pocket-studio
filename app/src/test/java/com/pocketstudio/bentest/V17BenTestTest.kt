@@ -6,6 +6,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -138,7 +139,8 @@ class V17EcranTest {
         compose.setContent { BenTestScreen(Robot.Etat(interrompu = point.label, joues = point.joues, passage = Robot.TOUT), emptyList(), BenTestActions()) }
         compose.onNodeWithTag("bentest_joues").assertTextEquals("83 tests déjà joués")
         compose.onNodeWithTag("bentest_reprendre").assertExists()
-        compose.onNodeWithTag("bentest_envoyer_maintenant").assertExists()
+        // Lot C (MenuUniqueTest.oneReportButtonInEveryState): was bentest_envoyer_maintenant.
+        compose.onNodeWithTag("bentest_generer_rapport").assertExists()
     }
 
     /** V2: the report can go during a run, the run going on. */
@@ -146,18 +148,19 @@ class V17EcranTest {
     fun theReportCanBeSentDuringARun() {
         var sent = 0
         compose.setContent { BenTestScreen(Robot.Etat(running = true, step = "Test 5", numero = 5, total = 30), emptyList(), BenTestActions(send = { sent++ })) }
-        compose.onNodeWithTag("bentest_envoyer_maintenant").performClick()
+        // Lot C (MenuUniqueTest.oneReportButtonInEveryState): was bentest_envoyer_maintenant.
+        compose.onNodeWithTag("bentest_generer_rapport").performScrollTo().performClick()
         assertEquals(1, sent)
     }
 
-    /** V3: between two parts, the part's report and the next part. */
+    /** V3: between two parts, the report (lot C: the one « Générer le rapport », was bentest_envoyer_partie) and the next part. */
     @Test
     fun aPartOverOffersItsReportAndTheNextPart() {
         var sent = 0
         var resumed = 0
         compose.setContent { BenTestScreen(Robot.Etat(partieFinie = "Partie 1 sur 8 finie", joues = 30, passage = Robot.TOUT), emptyList(), BenTestActions(send = { sent++ }, resume = { resumed++ })) }
         compose.onNodeWithTag("bentest_partie_finie").assertTextEquals("Partie 1 sur 8 finie")
-        compose.onNodeWithTag("bentest_envoyer_partie").performClick()
+        compose.onNodeWithTag("bentest_generer_rapport").performScrollTo().performClick()
         compose.onNodeWithTag("bentest_partie_suivante").performClick()
         assertEquals(1 to 1, sent to resumed)
         compose.onNodeWithTag("bentest_tout").assertDoesNotExist()

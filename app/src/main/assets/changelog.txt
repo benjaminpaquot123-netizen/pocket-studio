@@ -1,5 +1,5 @@
-BenStudio Test v22 : le son et le robot remis d'aplomb. Léodagan : « Moi, j'étais sûr qu'ils reviendraient crevés ; ils sont vivants, un succès. Mieux, une surprise. »
-- Plus que les tests encore à faire ou pas encore verts, avec des titres clairs partout.
-- Boom bap, mélodie drum'n'bass, jungle et drop drum'n'bass retravaillés.
-- Le robot ouvre les effets par le bouton FX et écoute 2 minutes sans tourner en rond.
-- Moteur : décalage de fréquence réparé, moins de pics de charge.
+BenStudio Test v23 : la recette finale. Karadoc : « Du passé faisons table en marbre. »
+- Un seul menu à l'entrée, plus de vieux menus.
+- La recette de la reprise : un contrôle par correction, par parties de 50.
+- Tu t'arrêtes quand tu veux, la suite reprend où tu en étais.
+- Un seul bouton en bas : « Générer le rapport ».

@@ -43,7 +43,7 @@ class MenusV19Test {
     @Test
     fun theHomeSaysWhyWhatIsLeftAndHasOneMainButton() {
         compose.setContent { BenTestScreen(Robot.Etat(), emptyList(), BenTestActions()) }
-        compose.onNodeWithTag("bentest_titre").assertTextContains("BenStudio Test v20")
+        compose.onNodeWithTag("bentest_titre").assertTextContains(BenTestVersion.TITRE) // lot C: was « BenStudio Test v20 »
         compose.onNodeWithTag("bentest_pourquoi").assertTextContains("robot", substring = true)
         compose.onNodeWithTag("bentest_pourquoi").assertTextContains("rapport", substring = true)
         compose.onNodeWithTag("bentest_reste").assertExists()
@@ -59,8 +59,8 @@ class MenusV19Test {
         autres.forEach { compose.onNodeWithTag(it).assertExists() }
         partis.forEach { compose.onNodeWithTag(it).assertDoesNotExist() }
         noOldVersion()
-        // The report and the fresh start stay, at the bottom.
-        compose.onNodeWithTag("bentest_envoyer_maintenant").assertExists()
+        // The report stays, at the bottom (lot C, MenuUniqueTest: « Générer le rapport » replaces bentest_envoyer_maintenant).
+        compose.onNodeWithTag("bentest_generer_rapport").assertExists()
     }
 
     /** Once something was played, « Tout recommencer » is at the home's bottom and asks first. */

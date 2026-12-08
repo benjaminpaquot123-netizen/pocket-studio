@@ -102,6 +102,8 @@ object Robot {
 
     fun dir(context: Context) = File(context.filesDir, "bentest")
     fun carnet(context: Context) = Carnet(File(dir(context), "carnet.tsv"))
+    /** The reprise totale's checklist answers (lot C): « Tout recommencer » never empties it. */
+    fun recette(context: Context) = Recette.Carnet(File(dir(context), "recette.tsv"))
     private fun captures(context: Context) = File(dir(context), "captures")
 
     /** « Écoute au micro »: the 2 s extracts around an anomaly (nothing else of the microphone is kept). */
@@ -410,6 +412,8 @@ object Robot {
             part("carnet.tsv") { if (c.file.isFile) c.file.readText() else "" }
             part("journal.json") { runCatching { JournalJson.current(about) }.getOrDefault("{}") }
             part("plantage.txt") { CrashReporter.pendingCrash() }
+            // Lot C: every recette part begun, even unfinished, goes with the one « Générer le rapport ».
+            part("recette.md") { Recette.rapport(recette(context).lire()) }
         }
         val pictures = captures(context).listFiles()?.sortedBy { it.name }?.map { "captures/${it.name}" to it }.orEmpty() +
             sons(context).listFiles()?.sortedBy { it.name }?.map { "sons/${it.name}" to it }.orEmpty()

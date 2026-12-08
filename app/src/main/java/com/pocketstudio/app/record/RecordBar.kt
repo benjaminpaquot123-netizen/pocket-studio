@@ -128,7 +128,8 @@ private fun IdleBar(ui: RecordBarUi, actions: RecordBarActions, modifier: Modifi
     // so « ● Enregistrer » does not move.
     // Lot CŒUR-R, RECBAR-48 (de and ar at 200 % on a narrow phone: « Akkord-Pads » cut, the square's 48 dp taken from
     // « ● Enregistrer »): the square (or its room) stays in the row only while « ● Enregistrer » still reads in full
-    // beside it; else the second place goes back to its own line, always there, as before C02-R.
+    // beside it on one line at its own size, and never with large text (ar at 200 %: the steps' head was cut);
+    // else the second place goes back to its own line, always there, as before C02-R.
     val squareFits = sideBySide || run {
         val labels = MaterialTheme.typography.labelLarge
         val measurer = androidx.compose.ui.text.rememberTextMeasurer(cacheSize = 0)
@@ -136,7 +137,11 @@ private fun IdleBar(ui: RecordBarUi, actions: RecordBarActions, modifier: Modifi
         val countIn = measurer.measure(" 1", labels).size.width.let { with(density) { it.toDp() } } + 16.dp + 18.dp
         val help = if (ui.help != null) 48.dp + 8.dp else 0.dp
         val button = maxWidth - countIn - help - 48.dp - 16.dp - BUTTON_ICON_ROOM
-        sharedWholeWordsSize(listOf(" " + ui.label to labels.copy(fontWeight = FontWeight.SemiBold)), button, IDLE_READS) != null
+        val px = with(density) { button.roundToPx() }
+        density.fontScale < LARGE_TEXT && px > 0 && !measurer.measure(
+            " " + ui.label, labels.copy(fontWeight = FontWeight.SemiBold), maxLines = 1, softWrap = false,
+            constraints = androidx.compose.ui.unit.Constraints(maxWidth = px),
+        ).hasVisualOverflow
     }
     val ownLine = !sideBySide && (ui.canKeepPlayed || !squareFits)
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -210,6 +215,9 @@ private val BUTTON_ICON_ROOM = 16.dp + 24.dp + 18.dp
 
 /** The record bar's words read at this size or larger (12 sp of 14), or take a line of their own. */
 private const val IDLE_READS = 12f
+
+/** Lot CŒUR-R, RECBAR-48: from this text size up, the second place keeps its own line (no square in the row). */
+private const val LARGE_TEXT = 1.5f
 
 /** A text button's padding (12 dp each side), beside the words. */
 private val BUTTON_TEXT_ROOM = 24.dp

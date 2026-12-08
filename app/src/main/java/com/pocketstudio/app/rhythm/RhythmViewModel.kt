@@ -8981,6 +8981,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      * (said) when it would need more long effects than the engine holds.
      */
     fun auditionFx(ch: Int, presetId: String?) {
+        // Let go after the strip shown changed under the finger: the strip actually heard comes back (and its ▶ stops).
+        if (presetId == null) _auditioning.value?.first?.let { held -> if (held != ch) return auditionFx(held, null) }
         if (ch !in 0 until Mixer.CHANNELS || ch == MASTER) return
         val saved = project.value.mixer.channels.getOrNull(ch) ?: return
         val preset = presetId?.let { FxPresets.byId(it) ?: return }
@@ -8999,8 +9001,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         // DIALOG-05: the song stopped, holding plays it so the ambience is heard; letting go stops it again.
         if (preset != null) {
             if (!_transport.value.playing) {
-                auditionStartedPlay = true
                 togglePlay()
+                auditionStartedPlay = true
             }
         } else if (auditionStartedPlay) {
             auditionStartedPlay = false
@@ -9008,7 +9010,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    /** The song started by holding an ambience ([auditionFx]): letting go stops it. */
+    /** The song started by holding an ambience ([auditionFx]): letting go stops it, unless ▶ or ■ was touched since. */
     private var auditionStartedPlay = false
 
     private fun pushHeard(ch: Int, heard: com.pocketstudio.model.Channel) {
@@ -10108,6 +10110,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      * « ⟳ Partie » loops the scene shown ([listensToSong]); without a song, the scene shown.
      */
     fun togglePlay() {
+        auditionStartedPlay = false
         // A few lines a minute at most: what ▶ found, for a bug report saying « ▶ does nothing ».
         AppLog.add(if (_transport.value.playing) "■ (arrêt)" else "▶ (moteur ${if (NativeEngine.isNative) "natif, pas ${NativeEngine.currentStep()}" else if (NativeEngine.isAvailable) "de test" else "absent"})")
         if (_transport.value.playing) toggleTransport(songStep = aloneSongStep()) else startPlaying(null)

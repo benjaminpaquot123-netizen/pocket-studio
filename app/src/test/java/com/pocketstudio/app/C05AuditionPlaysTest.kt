@@ -3,6 +3,7 @@ package com.pocketstudio.app
 import android.app.Application
 import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.app.rhythm.RhythmViewModel
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -37,6 +38,34 @@ class C05AuditionPlaysTest {
         vm.auditionFx(2, "cathedral")
         vm.auditionFx(2, null)
         assertTrue("already playing: letting go does not stop the song", vm.transport.value.playing)
+        vm.togglePlay()
+    }
+
+    @Test
+    fun lettingGoOnAnotherStripStillStopsWhatTheHoldStarted() {
+        File(app.filesDir, "projects").deleteRecursively()
+        val vm = RhythmViewModel(app)
+        vm.auditionFx(2, "cathedral")
+        vm.auditionFx(3, null)
+        assertFalse("the strip changed under the finger: still stopped on letting go", vm.transport.value.playing)
+        assertEquals(null, vm.auditioning.value)
+        // A later hold over the user's own song does not stop it.
+        vm.togglePlay()
+        vm.auditionFx(2, "cathedral")
+        vm.auditionFx(2, null)
+        assertTrue(vm.transport.value.playing)
+        vm.togglePlay()
+    }
+
+    @Test
+    fun theUsersOwnPlayDuringAHoldIsKept() {
+        File(app.filesDir, "projects").deleteRecursively()
+        val vm = RhythmViewModel(app)
+        vm.auditionFx(2, "cathedral")
+        vm.togglePlay()
+        vm.togglePlay()
+        vm.auditionFx(2, null)
+        assertTrue("■ then ▶ by the user while holding: the song goes on", vm.transport.value.playing)
         vm.togglePlay()
     }
 }

@@ -13,6 +13,7 @@ import com.pocketstudio.model.Scene
 import com.pocketstudio.model.SongPart
 import com.pocketstudio.ui.PocketStudioTheme
 import org.junit.After
+import org.junit.Before
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -32,6 +33,7 @@ class F53cBackToRemixTest {
     @get:Rule
     val rule = createComposeRule()
 
+    @Before
     @After
     fun reset() {
         SeparationJob.set(SeparationState.Idle)

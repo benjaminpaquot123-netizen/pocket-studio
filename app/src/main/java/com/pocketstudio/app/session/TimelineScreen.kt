@@ -258,12 +258,12 @@ internal fun editAllOf(ui: TimelineUi, i: Int, actions: TimelineActions, key: St
 internal val LocalTimelineCopied = androidx.compose.runtime.staticCompositionLocalOf<(Int) -> Unit> { {} }
 
 /** The timeline part sheet's other actions on part [i] of [p]; [rename] opens the naming of its brick (null: none). */
-internal fun timelinePartMore(p: Project, i: Int, actions: TimelineActions, rename: (() -> Unit)?, copied: (Int) -> Unit = {}, insertAfter: (() -> Unit)? = null): PartMoreActions {
+internal fun timelinePartMore(p: Project, i: Int, actions: TimelineActions, rename: (() -> Unit)?, copied: (Int) -> Unit = {}, insertAfter: (() -> Unit)? = null, moves: Boolean = true): PartMoreActions {
     val full = p.song.size >= SongPart.MAX_PARTS
     return PartMoreActions(
         whatPlays = { p.song.getOrNull(i)?.let { actions.whatPlays(it.scene) } },
-        moveUp = if (i > 0) ({ actions.movePart(i, i - 1) }) else null,
-        moveDown = if (i < p.song.lastIndex) ({ actions.movePart(i, i + 1) }) else null,
+        moveUp = if (moves && i > 0) ({ actions.movePart(i, i - 1) }) else null,
+        moveDown = if (moves && i < p.song.lastIndex) ({ actions.movePart(i, i + 1) }) else null,
         duplicate = if (!full) ({ copied(i); actions.duplicatePart(i) }) else null,
         // F41-B (SEA-50): the same sheet as the Morceau list's: insert after, and a greyed action says why.
         insertAfter = if (!full) insertAfter else null,
@@ -1898,6 +1898,8 @@ private fun ClipMenuAt(m: ClipMenu, ui: TimelineUi, actions: TimelineActions, cl
             more = timelinePartMore(
                 p, m.part, actions, rename = { sheet = false; renaming = part.scene }, copied = copied,
                 insertAfter = { sheet = false; inserting = true },
+                // The menu stays on the part it was opened on: a move there would leave the sheet on its neighbour.
+                moves = false,
             ),
             project = p,
         )

@@ -1082,7 +1082,7 @@ fun ShareSheetRoute(
             setFormat = { picked = it; prefs.choose(it) },
             share = {
                 if (export.running || ExportRun.state.value != null) {
-                    Toast.makeText(context, tr("Un partage est déjà en cours : attends qu'il finisse."), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, tr("Un export est déjà en cours : attends qu'il finisse pour partager."), Toast.LENGTH_SHORT).show()
                 } else {
                     val clean = name.trim()
                     if (renameOn && shareRenamesProject(project.name, clean)) rhythmVm.renameProject(clean)

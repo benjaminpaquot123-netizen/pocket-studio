@@ -170,9 +170,31 @@ object ChordTrack {
     }
 
     /** The whole song (every scene it plays) on [progression], one chord a bar, in the key. */
-    fun withProgression(p: Project, progression: Progression, followers: Set<Int> = followers(p)): Project {
-        val degrees = degreesOf(p, progression)
-        return withChordsOf(p, songScenes(p).associateWith { degrees }, followers)
+    fun withProgression(p: Project, progression: Progression, followers: Set<Int> = followers(p)): Project =
+        withChordsOf(p, progressionChords(p, degreesOf(p, progression)), followers)
+
+    /**
+     * The chords each song scene takes from a progression [degrees] (one per bar): a scene as long as
+     * it starts it over; scenes shorter than it go on through it in the song's order (DIALOG-71: two
+     * 1-bar parts on Do Sol La m Fa get Do then Sol, not Do twice), again from the start after a
+     * scene that holds it whole.
+     */
+    fun progressionChords(p: Project, degrees: List<Int>): Map<Int, List<Int>> {
+        if (degrees.isEmpty()) return emptyMap()
+        val n = degrees.size
+        var at = 0
+        val out = LinkedHashMap<Int, List<Int>>()
+        for (scene in songScenes(p)) {
+            val bars = bars(p, scene)
+            if (bars >= n) {
+                out[scene] = degrees
+                at = 0
+            } else {
+                out[scene] = List(bars) { degrees[(at + it) % n] }
+                at = (at + bars) % n
+            }
+        }
+        return out
     }
 
     /** The chords as written: the shortest cycle that repeats into them (I V vi IV, not twice over). */

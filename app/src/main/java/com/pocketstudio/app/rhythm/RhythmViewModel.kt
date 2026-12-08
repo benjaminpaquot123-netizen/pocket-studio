@@ -11092,7 +11092,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     fun tryProgression(progression: Progression) {
         val p = chordBase
         val degrees = com.pocketstudio.model.ChordTrack.degreesOf(p, progression)
-        tryChords(ChordTry(com.pocketstudio.model.ChordTrack.songScenes(p).associateWith { degrees }, _chordTry.value?.follows.orEmpty(), progression))
+        tryChords(ChordTry(com.pocketstudio.model.ChordTrack.progressionChords(p, degrees), _chordTry.value?.follows.orEmpty(), progression))
     }
 
     /** One bar's chord of scene [scene] changed to [degree] (the other chords tried stay). */
@@ -11129,7 +11129,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val p = project.value
         val english = com.pocketstudio.app.settings.SettingsStore.state.value.englishNotes
         // Lot 6, U14 (seat F a, screen 30): the chords the song got, not the whole progression: parts shorter than it
-        // only take its first chords (two 1-bar parts on Do Sol La m Fa: Do).
+        // go on through it in turn (DIALOG-71: two 1-bar parts on Do Sol La m Fa: Do Sol).
         val placed = com.pocketstudio.model.ChordTrack.songScenes(p).flatMap { com.pocketstudio.model.ChordTrack.chordsOf(p, it) }.toSet()
         val names = tried?.progression?.let { pr ->
             val degrees = com.pocketstudio.model.ChordTrack.degreesOf(p, pr)

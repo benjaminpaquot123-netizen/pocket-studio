@@ -15,4 +15,7 @@ tour11e.json hi/zh-CN : la ligne en moins vient de I18N-01 (clé orpheline retir
 ## Vérifs
 - Ciblés : `:project-model:test` + Tour11NoTechWordTest, LanguagesScanTest, PlayingRecomposeTest, F30*, F31*, I18n*, Hindi*, EverydayPad* : 2752 tests, 0 rouge.
 - `shards.py selftest` et `policy` OK ; `scripts/bench/selftest.sh --cas` vert.
-- Relecture neuve (sous-agent) : voir ci-dessous.
+- Relecture neuve (sous-agent, à l'aveugle sur bd2d8101..7182a666) : aucun défaut. Clé f30 identique dans les 14 langues, JSON valides, ancienne clé plus utilisée nulle part ; mots_simples sans effet en Mode pro ; TargetVsHeardLine garde les mêmes conditions et le même texte (F31TargetTest inchangé).
+
+## Hors lot, à signaler au chef
+- « Un export est déjà en cours : attends qu'il finisse. » s'affiche encore dans `padlive/PerfShare.kt:141` (partage des pistes du Pad Live) et `export/video/VideoExport.kt:122`. Ce n'est pas une régression et ces fichiers sont interdits à ce lot. Un prochain lot pourrait les corriger si la règle « jamais le mot export » les couvre.

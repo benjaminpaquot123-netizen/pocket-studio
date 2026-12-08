@@ -349,6 +349,7 @@ class I18nCatalogTest {
             "LibraryScreen.kt: queue.current",
             "LibraryScreen.kt: hit.pack.name",
             "SoundLibraryViewModel.kt: SoundPacks.KIND_LABELS[kind] ?: kind",
+            "AppRoot.kt: com.pocketstudio.model.SoundPacks.KIND_LABELS.getValue(k)",  // a pack kind (SoundPacks.KIND_LABELS, checked by ModelTextsTest)
             "SoundLibraryViewModel.kt: SoundPacks.KIND_LABELS[role.packKind] ?: role.title",
             "SoundLibraryViewModel.kt: sound.name",
             "SoundLooks.kt: it",

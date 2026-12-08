@@ -111,4 +111,13 @@ class ExportFreshTargetKeptTest {
         assertEquals("Annuler went past the target, onto the song's own last edit", 0, vm.project.value.song.size)
         assertEquals(TargetChoice.STREAMING, com.pocketstudio.model.LoudnessTargets.choiceOf(vm.project.value.mixer))
     }
+
+    @Test
+    fun aTargetChosenAfterTheExportIsUndoneByAnnuler() {
+        val vm = exportedWithATarget()
+        vm.chooseLoudnessTarget(TargetChoice.CLUB)
+        vm.undo()
+        assertEquals("Club came after the file: Annuler takes it back to the export's « Streaming »", TargetChoice.STREAMING, com.pocketstudio.model.LoudnessTargets.choiceOf(vm.project.value.mixer))
+        assertEquals("the song's own edit is still there", 1, vm.project.value.song.size)
+    }
 }

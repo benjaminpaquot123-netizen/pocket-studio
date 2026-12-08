@@ -10747,12 +10747,24 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val before = project.value
         // Lot C03, SEA-60: the file just exported aims at the target chosen before it; Annuler keeps that target, and a
         // step that only chose it is gone through to the song's own last edit.
-        val exported = before.mixer.takeIf { _export.value.files.isNotEmpty() && !_export.value.staleFor(before) }
+        // A target chosen after the export (the file aims at another) is a plain step: Annuler takes it back to the
+        // export's own target, never further than that step.
+        val e = _export.value
+        val fresh = e.files.isNotEmpty() && !e.staleFor(before)
+        val choice = com.pocketstudio.model.LoudnessTargets.choiceOf(before.mixer)
+        val sameTarget = choice == e.targetChoice &&
+            (choice != com.pocketstudio.model.TargetChoice.FREE || before.mixer.pro?.targetLufs?.toDouble() == e.targetLufs)
+        val exported = before.mixer.takeIf { fresh && sameTarget }
         // A scene move undone: the scene playing goes on from its old place (not the one now there).
         var tag = session.undo()
         if (exported != null) {
             while (session.canUndo.value && ExportUi.withTargetOf(project.value, exported) == ExportUi.withTargetOf(before, exported)) tag = session.undo()
             if (ExportUi.withTargetOf(project.value, exported) != project.value) session.editQuietly { ExportUi.withTargetOf(it, exported) }
+        } else if (fresh && e.targetChoice != com.pocketstudio.model.TargetChoice.OFF) {
+            val back = com.pocketstudio.model.LoudnessTargets.choose(project.value.mixer, e.targetChoice, e.targetLufs?.toFloat())
+            // Only when the step undone changed nothing but the target (it was fused with the choices before the export).
+            if (ExportUi.withTargetOf(project.value, back) == ExportUi.withTargetOf(before, back) && project.value.mixer != back)
+                session.editQuietly { ExportUi.withTargetOf(it, back) }
         }
         val move = tag as? SceneMove
         move?.let { followSceneMove(it::back) }

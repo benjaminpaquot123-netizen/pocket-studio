@@ -9,6 +9,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.Dp
 import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.model.PackEntry
@@ -80,7 +81,7 @@ class F11WizardTest {
         compose.waitForIdle()
         compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
         compose.waitForIdle()
-        assertEquals("one step back", before - 1, vm.wizard.value.step)
+        assertEquals("one step back (folder handler took it: $folderClosed)", before - 1, vm.wizard.value.step)
         assertTrue("the folder handler did not take it", !folderClosed)
     }
 
@@ -105,7 +106,7 @@ class F11WizardTest {
         }
         compose.waitForIdle()
         compose.onNodeWithTag("wizard_style_packs_progress").assertExists()
-        compose.onNodeWithTag("wizard_style_packs_cancel").performClick()
+        compose.onNodeWithTag("wizard_style_packs_cancel").performScrollTo().performClick()
         assertEquals(ids.toSet(), cancelled.toSet())
     }
 }

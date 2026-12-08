@@ -196,30 +196,26 @@ class BenchRecetteTest : HumanTester("recette") {
     }
 
     /**
-     * T5-Fc-31, the seat's own route (F c #29-#32): a demo playing, « Le beat de départ » touched; the page stays under the
-     * « Simple ou Pro ? » step (NewProjectPage's pending), so its DisposableEffect has not run: the code keeps the demo
-     * playing there and stops it once a mode is chosen (the page left). Not the bench: what the app's code does on that
-     * route, which tel-16 (« Retour ») never took.
+     * T5-Fc-31, the seat's own route (F c #29-#32): a demo playing, « Le beat de départ » touched; the « Simple ou Pro ? »
+     * step takes the list's place, so the list is left and the demo stops there (lot F25, DIALOG-31, 28c2b859d), not
+     * only once a mode is chosen. Replaces theDemoGoesOnUnderTheModeStepUntilAModeIsChosen (lot P13-R), which kept the
+     * demo playing under the step.
      */
     @Test
-    fun theDemoGoesOnUnderTheModeStepUntilAModeIsChosen() {
+    fun theDemoStopsAtTheModeStepAsTheListIsLeft() {
         demoPlaying()
         // Tour 5, chantier 5 (Benjamin's answer 3A): a mode chosen once, a new song no longer asks it. The step is still
-        // there on a phone where none was chosen yet (a project from before 2026-10-29): that phone's route, T5-Fc-31
-        // left as it was (non-tranché).
+        // there on a phone where none was chosen yet (a project from before 2026-10-29): that phone's route.
         androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>()
             .getSharedPreferences("project_modes", 0).edit().remove("last").commit()
-        val before = BenchAudioTrack.cutsBeforeTheEnd()
+        // R.1 review (G1): the page's own stop counted, not the demo's natural end.
+        val cuts = BenchAudioTrack.cutsThrough(STOP_DEMO)
         tap("starter_starter")
         waitFor("« Simple ou Pro ? »") { centerOf("mode_card_simple") != null }
-        assertTrue("the app's code keeps the demo under the mode step (T5-Fc-31 fixed in the app if this fails)", demoHeard())
-        assertEquals("nothing cut the demo on the way to the mode step", before, BenchAudioTrack.cutsBeforeTheEnd())
-        // R.1 review (G1): as above, the page's own stop counted, not the demo's natural end (nor the library's ViewModel
-        // cleared as the new project opens, which also cuts it).
-        val byPage = BenchAudioTrack.cutsThrough(STOP_DEMO)
+        assertTrue("the app stopped the demo as the list was left for the mode step (DIALOG-31)", BenchAudioTrack.cutsThrough(STOP_DEMO) > cuts)
+        assertFalse("the demo stopped under the mode step\n" + screenLines().joinToString("\n"), demoHeard())
         tap("mode_card_simple")
-        assertTrue("the app stopped the demo as the page was left (not its natural end)", BenchAudioTrack.cutsThrough(STOP_DEMO) > byPage)
-        assertFalse("the demo stops once the page is left\n" + screenLines().joinToString("\n"), demoHeard())
+        assertFalse("the demo stays stopped once a mode is chosen\n" + screenLines().joinToString("\n"), demoHeard())
     }
 
     private companion object {

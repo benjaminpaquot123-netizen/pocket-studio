@@ -147,7 +147,7 @@ NavScreenshotTest.sonsSynth	HELP	61	tour 1 (2026-11-04, intégration) : la barre
 NavScreenshotTest.sonsSynth	TARGET	24	premier passage 2026-11-04 : cible sous 48 dp au toucher ou 24 dp vue, à revoir écran par écran
 NavScreenshotTest.sonsSynth	CONTRAST	2	premier passage 2026-11-04 : texte sous WCAG AA, à revoir (plusieurs déjà listés Moyen dans AUDIT-1)
 NavScreenshotTest.sonsSynthTake	HELP	62	tour 1 (2026-11-04, intégration) : la barre du pouce (n° 21) : ↶, ↷, ▶, tempo, ⋯ ou Partager, les actions de la barre du haut (elle non plus sans « ? »), chacune avec son mot sous l'icône ; premier passage 2026-11-04 : pas encore trié « évident / à expliquer » (agent léger du tour 0, AUDIT-ULTRA §1)
-NavScreenshotTest.sonsSynthTake	TARGET	10	premier passage 2026-11-04 : cible sous 48 dp au toucher ou 24 dp vue, à revoir écran par écran
+NavScreenshotTest.sonsSynthTake	TARGET	24	lot C02-R (2026-12-08) : depuis C01 (SONS-48) le bandeau des 4 mesures flotte sur la page au lieu de la pousser, le clavier de 2 octaves entre donc en entier dans la capture : ses 24 touches (blanches 23 dp, noires 16 dp vues, 48 dp au toucher en hauteur) comptent ; premier passage 2026-11-04 : cible sous 48 dp au toucher ou 24 dp vue, à revoir écran par écran
 NavScreenshotTest.sonsSynthTake	CONTRAST	2	premier passage 2026-11-04 : texte sous WCAG AA, à revoir (plusieurs déjà listés Moyen dans AUDIT-1)
 NavScreenshotTest.sonsVoice	HELP	32	tour 1 (2026-11-04, intégration) : la barre du pouce (n° 21) : ↶, ↷, ▶, tempo, ⋯ ou Partager, les actions de la barre du haut (elle non plus sans « ? »), chacune avec son mot sous l'icône ; premier passage 2026-11-04 : pas encore trié « évident / à expliquer » (agent léger du tour 0, AUDIT-ULTRA §1)
 NavScreenshotTest.structure	HELP	43	tour 1 (2026-11-04, intégration) : la barre du pouce (n° 21) : ↶, ↷, ▶, tempo, ⋯ ou Partager, les actions de la barre du haut (elle non plus sans « ? »), chacune avec son mot sous l'icône ; premier passage 2026-11-04 : pas encore trié « évident / à expliquer » (agent léger du tour 0, AUDIT-ULTRA §1)
@@ -185,7 +185,7 @@ RecordScreenshotTest.liveVersions	CONTRAST	1	premier passage 2026-11-04 : texte 
 RecordScreenshotTest.recordBar	HELP	38	premier passage 2026-11-04 : pas encore trié « évident / à expliquer » (agent léger du tour 0, AUDIT-ULTRA §1)
 RecordScreenshotTest.recordBar	TARGET	24	premier passage 2026-11-04 : cible sous 48 dp au toucher ou 24 dp vue, à revoir écran par écran
 RecordScreenshotTest.recordBar	CONTRAST	1	premier passage 2026-11-04 : texte sous WCAG AA, à revoir (plusieurs déjà listés Moyen dans AUDIT-1)
-RecordScreenshotTest.recordStates	HELP	9	premier passage 2026-11-04 : pas encore trié « évident / à expliquer » (agent léger du tour 0, AUDIT-ULTRA §1)
+RecordScreenshotTest.recordStates	HELP	10	lot C02-R (2026-12-08) : C01 ajoute ↶ (record_undo_last, SONS-56) et « Garder » toujours là (SONS-48) ; la capture construit ses barres sans aide (help = null), donc sans « ? » : dans l'appli le « ? » de la barre les explique ; premier passage 2026-11-04 : pas encore trié « évident / à expliquer » (agent léger du tour 0, AUDIT-ULTRA §1)
 RecordScreenshotTest.recordStates	CONTRAST	3	premier passage 2026-11-04 : texte sous WCAG AA, à revoir (plusieurs déjà listés Moyen dans AUDIT-1)
 RecordScreenshotTest.takeDone	HELP	39	premier passage 2026-11-04 : pas encore trié « évident / à expliquer » (agent léger du tour 0, AUDIT-ULTRA §1)
 RecordScreenshotTest.takeDone	TARGET	18	premier passage 2026-11-04 : cible sous 48 dp au toucher ou 24 dp vue, à revoir écran par écran

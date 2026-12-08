@@ -1014,7 +1014,8 @@ private fun Key(
             .clip(shape)
             .background(face)
             .border(1.dp, if (isBlack) Color.Black.copy(alpha = 0.6f) else Color.Black.copy(alpha = 0.22f), shape)
-            .playable(com.pocketstudio.app.acid.noteName(note, com.pocketstudio.app.settings.observedSettings().englishNotes) + " " + (note / 12 - 1), enabled = !locked, start = { onNoteOn(note, 0.8f) }, stop = { onNoteOff(note) })
+            // SEA-19: the octave said is counted as the selector counts it (« Octave 3 » plays « Do 3 »).
+            .playable(com.pocketstudio.app.settings.observedSettings().englishNotes.let { en -> com.pocketstudio.app.acid.noteName(note, en) + " " + com.pocketstudio.model.NoteNames.octave(note, en) }, enabled = !locked, start = { onNoteOn(note, 0.8f) }, stop = { onNoteOff(note) })
             .pointerInput(note, locked) {
                 if (locked) return@pointerInput
                 detectTapGestures(onPress = { at ->

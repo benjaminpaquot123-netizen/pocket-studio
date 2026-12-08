@@ -233,7 +233,9 @@ fun WelcomeScreen(actions: WelcomeActions, simple: Boolean = true) {
             // Audit ultra round 2, n° 21 (seat B b, a guitarist: « aucune carte ne parle d'enregistrer »).
             { Choice(
                 Icons.Filled.Mic, tr("Enregistrer ma voix ou ma guitare"),
-                tr("Le micro enregistre par-dessus ta musique, pile en rythme."),
+                // Lot F24, DIALOG-109 (« incompris »: a verse seemed to need the song built first).
+                tr("Le micro enregistre par-dessus ta musique, pile en rythme.") + " " +
+                    tr("Un couplet entier d'un coup, sans construire le morceau avant."),
                 Neon.Cyan, onClick = actions.voice, tag = "welcome_voice",
             ) },
             // Audit ultra round 2, zone 1, n° 3: the challenges as a picture (a child who cannot read looks for a star).

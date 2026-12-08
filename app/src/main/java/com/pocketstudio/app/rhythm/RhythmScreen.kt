@@ -18,6 +18,7 @@ import androidx.compose.foundation.gestures.horizontalDrag
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.runtime.rememberUpdatedState
@@ -287,8 +288,13 @@ fun RhythmScreen(
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             KitChip(kit, onClick = { actions.openKits(); kitSheet = true })
             // A pad only sounds: what stays in the beat is in the cells (beginners tap pads and wait).
+            // SEA-87: the pads' badges (« G 30 », « D 45 », « FX ») are said in words once one shows.
+            val panned = project.drums.lanes.take(16).any { kotlin.math.abs(it.pan) > 0.05f }
+            val fx = (0 until minOf(16, project.drums.lanes.size)).any { project.mixer.channels.getOrNull(com.pocketstudio.model.Mixer.padChannel(it))?.hasOwnFx() == true }
+            val badges = (if (panned) " " + tr("G\u00A030, D\u00A045 : le son du pad est placé à gauche ou à droite.") else "") +
+                (if (fx) " " + tr("FX : le pad a ses propres effets.") else "")
             com.pocketstudio.ui.WholeWordsText(
-                tr("Les pads sonnent, les cases gardent les coups. Appui long : changer le son."),
+                tr("Les pads sonnent, les cases gardent les coups. Appui long : changer le son.") + badges,
                 // Tour 9, F050: read in full (three lines at most cut its end at 100 % on a 360 dp phone), and
                 // no word split over two lines at 200 % beside the kit's chip.
                 style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = 6,
@@ -341,6 +347,18 @@ fun RhythmScreen(
     val upright = tablet && !landscape && !com.pocketstudio.ui.twoPanes(maxWidth, maxHeight)
     val cellMax = if (upright) UPRIGHT_CELL else 110.dp
     val uprightPad = if (upright) ((maxHeight - UPRIGHT_ROOM) / 4).coerceIn(minPad, TABLET_COLUMN_PAD_HEIGHT) else null
+    // Lot C02-R: since lot C01 the pads' record bar is always there; upright on a tablet its own line
+    // pushed the second row of steps under the fold (the pads were already at 48 dp on the glass).
+    // There it takes the place of the line that explains pads and cells, beside « Kit ▾ ».
+    val recordBesideKit = upright && record != null
+    val phoneKitBar: @Composable () -> Unit = if (recordBesideKit) {
+        {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                KitChip(kit, onClick = { actions.openKits(); kitSheet = true })
+                androidx.compose.foundation.layout.Box(Modifier.weight(1f)) { record?.invoke() }
+            }
+        }
+    } else kitBar
     com.pocketstudio.ui.AdaptivePanes(
         Modifier,
         spacing = 8.dp,
@@ -359,8 +377,8 @@ fun RhythmScreen(
         // The phone keeps its order: the steps right under lower pads, the first row of cells on screen.
         phone = {
             header(showGrid)
-            PadGrid(project, transport.selectedPad, live, playPad, compact = true, onHold = hold, kitBar = kitBar, fitHeight = fitPad ?: uprightPad)
-            record?.invoke()
+            PadGrid(project, transport.selectedPad, live, playPad, compact = true, onHold = hold, kitBar = phoneKitBar, fitHeight = fitPad ?: uprightPad)
+            if (!recordBesideKit) record?.invoke()
             steps(cellMax)
             PadSoundCard(project, transport.selectedPad, padSound, actions, simple, settings = { sheetOf(transport.selectedPad) })
             GrooveCard(project, transport, actions, simple)
@@ -419,6 +437,7 @@ private val LYING_ROOM = 24.dp + 24.dp + 48.dp + 8.dp
 
 /** Upright on a tablet, under the pads: the kit's line, the steps' card with its title and two rows of cells. */
 private val UPRIGHT_ROOM = 316.dp
+
 
 /** A step cell's height at most on an upright tablet. */
 private val UPRIGHT_CELL = 50.dp
@@ -797,6 +816,19 @@ private fun StepGrid(
         }
         padHandled = padPlayed
     }
+    // Lot TUTO-4, TUTOA-13 (tour 9, t9-21, t9-25: « le sélecteur de mesure caché sous l'en-tête »): the tuto scrolls its cells
+    // into view, then its « 2 mesures » makes the bar pages appear over them, under « Partie : A »; a page turned by the tuto
+    // left them there too. The cells come into view again with the bar choice over them, once it is there.
+    val spots = com.pocketstudio.app.learn.LocalSpots.current
+    // Only while this pad has cells left, keyed on the page chosen (not the one followed in play): a song played or a pad
+    // other than the tuto's never pulls the page back to the grid.
+    val reveal = tutoActive && bars > 1 && tutoLeft.isNotEmpty()
+    LaunchedEffect(reveal, chosenBar) {
+        if (reveal && spots != null) {
+            androidx.compose.runtime.withFrameNanos { }
+            com.pocketstudio.app.learn.revealTargets(spots, listOf("step_cells"))
+        }
+    }
     val chipColors = pillColors()
     NeonCard {
         // The sound on the pad now (« Kick de ma voix ») and the section being edited (the top bar
@@ -887,7 +919,10 @@ private fun StepGrid(
         val loopSteps = project.drums.steps
         // T14-TUTO-4, N26: one text « 1 → » in a right-to-left line is drawn « → 1 » (the bidi order): the grid reads
         // left to right, so its mark is laid out left to right too, cell 1 first and the arrow after it.
-        if (rtl) androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Ltr) {
+        // Lot TUTO-3, TUTOB-29 (RhythmHeadTutoTest, ar at 200 %): with the tutorial's panel folded over the screen, this
+        // row was the one that pushed every cell under it; the tutorial's own line already points at the cell to touch.
+        val roomForTheMark = !tutoActive || androidx.compose.ui.platform.LocalDensity.current.fontScale < com.pocketstudio.app.tuto.TUTO_LINE_BIG_FONT
+        if (rtl && roomForTheMark) androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Ltr) {
             Row(Modifier.fillMaxWidth().spot("grid_reading_dir").testTag("grid_reading_dir").wholeInTuto(tutoActive), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text("1", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = Neon.Cyan, modifier = Modifier.testTag("grid_reading_one"))
                 Text("→", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = Neon.Cyan, modifier = Modifier.testTag("grid_reading_arrow"))
@@ -950,7 +985,10 @@ private fun StepGrid(
             )
         }
         for (row in 0 until 2) {
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            // Lot TUTO-3, TUTOB-29 (RhythmHeadTutoTest, ar at 200 %): the tutorial's panel knows where the first row ends.
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp), modifier = if (row == 0 && tutoActive) Modifier.onGloballyPositioned { c ->
+                com.pocketstudio.app.tuto.TutoHints.cellsRowBottom = c.positionInWindow().y + c.size.height
+            } else Modifier) {
                 for (col in 0 until per / 2) {
                     val step = bar * per + row * (per / 2) + col
                     StepCellPlaying(step, padPlayStep) { playing ->

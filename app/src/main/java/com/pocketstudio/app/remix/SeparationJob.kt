@@ -14,7 +14,8 @@ sealed interface SeparationState {
     /** [name]: the song waiting for the model (lot F52, DIALOG-57), null for the download alone. */
     data class DownloadingModel(val progress: Float, val name: String? = null) : SeparationState
     data class Decoding(val name: String) : SeparationState
-    data class Separating(val name: String, val progress: Float) : SeparationState
+    /** [startedAt]: when the model started ([android.os.SystemClock.elapsedRealtime]); null: not known. */
+    data class Separating(val name: String, val progress: Float, val startedAt: Long? = null) : SeparationState
     data class Analysing(val name: String) : SeparationState
     data class Done(val set: StemSet) : SeparationState
     data class Failed(val message: String) : SeparationState
@@ -36,6 +37,34 @@ sealed interface SeparationState {
     }
 
     val busy get() = this is DownloadingModel || this is Decoding || this is Separating || this is Analysing
+}
+
+/**
+ * REMIX-R, CMA-19: a song's separation is one bar, from its reading to its tempo, only forward: the reading takes the
+ * first [MODEL_FROM], the model up to [MODEL_TO], the tempo and key the rest; and the model's part says the time left.
+ */
+object SeparationBar {
+    const val MODEL_FROM = 0.05f
+    const val MODEL_TO = 0.95f
+    /** The tempo and key after the model, a few seconds on a phone. */
+    private const val ANALYSIS_SECONDS = 5.0
+    /** Under this much of the model done, a guess of the time left would be a wild one. */
+    private const val FIRST_GUESS = 0.03f
+
+    /** Where the one bar stands for [state] (null: not a song's separation). */
+    fun fraction(state: SeparationState): Float? = when (state) {
+        is SeparationState.Decoding -> MODEL_FROM / 2
+        is SeparationState.Separating -> MODEL_FROM + (MODEL_TO - MODEL_FROM) * state.progress.coerceIn(0f, 1f)
+        is SeparationState.Analysing -> (MODEL_TO + 1f) / 2
+        else -> null
+    }
+
+    /** Seconds still to wait once [progress] of the model took [elapsedMs]; null before an honest guess. */
+    fun secondsLeft(progress: Float, elapsedMs: Long): Double? {
+        if (!(progress >= FIRST_GUESS) || elapsedMs <= 0L) return null
+        val p = progress.coerceAtMost(1f).toDouble()
+        return elapsedMs / 1000.0 * (1.0 - p) / p + ANALYSIS_SECONDS
+    }
 }
 
 /** Process-wide state shared by [SeparationService] (writer) and the UI (reader). */

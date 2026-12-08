@@ -131,3 +131,4 @@ Voir `docs/audits/ultra/EN-COURS.md`, même rubrique.
 - 2026-12-08 13 h 3x : paquet 10 ENTRÉ (CI 1080 verte au rejeu) : F52, F58, F50 et P10-R « tentés ».
 - 2026-12-08 : paquet 12 entré (CI 1086 verte sur 465ce86a).
 - 2026-12-08 : DIVERS-2 entré (CI 1088 verte au rejeu sur db231f0f).
+- 2026-12-08 : paquet 13 entré (CI 1091 verte sur 1f4d025e) : cœur 3, chaîne tuto 1 à 4 « tentés ».

@@ -80,6 +80,15 @@ abstract class Tour3RenameIdleBase(private val theme: String, private val slowOp
 
     private fun shown(tag: String) = compose.onAllNodesWithTag(tag).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()
 
+    /** Waits for [ok]; on a timeout, fails naming every tag on screen (a red says where it stood). */
+    private fun waitOrSay(ms: Long, ok: () -> Boolean) {
+        runCatching { compose.waitUntil(ms) { ok() } }.onFailure {
+            val tags = compose.onAllNodes(androidx.compose.ui.test.SemanticsMatcher("tagged") { n -> SemanticsProperties.TestTag in n.config })
+                .fetchSemanticsNodes(atLeastOneRootRequired = false).map { n -> n.config[SemanticsProperties.TestTag] }
+            throw AssertionError("Tour3RenameIdleTest: waited $ms ms; tags shown: $tags", it)
+        }
+    }
+
     @Test
     fun aProjectRenamedInSimpleModeKeepsItsNewName() = renameAProject(simple = true, theme = theme)
 

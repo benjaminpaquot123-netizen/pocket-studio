@@ -34,7 +34,7 @@ class L29TutoNotesCountTest {
                 for (s in course.chaptersFor(level).flatMap { it.steps }) {
                     val done = TutoChecks.done(s, p, target)
                     val said = said(s.textFor(level))
-                    // « Copier » offered first (« Motif posé ! La suite se copie »): the count is read once it is done.
+                    // « Copier » offered first (« Motif posé ! « Copier » remplit la suite. »): the count is read once it is done.
                     var q = p
                     repeat(4) {
                         val need = TutoChecks.need(s, q, target)

@@ -77,7 +77,8 @@ import kotlin.math.roundToInt
  *
  * Owner (2026-10-29): no new project without « Simple ou Pro ? ». Each way to start goes through
  * [com.pocketstudio.app.ui.ModeStep] first (Retour comes back here); for « J'apprends » the mode
- * is also the tutorial's level (Simple: Facile), asked once. The demos only play: no step.
+ * is also the tutorial's level (Simple: Facile), asked once. A demo's ▶ only plays it; touching the
+ * demo itself opens it as a song (lot F25, DIALOG-33), through the same step.
  * Benjamin's answer 3A (tour 5, chantier 5): only until a mode was chosen once; then a new song
  * takes the last choice (« J'apprends » still asks, for its level).
  */
@@ -99,6 +100,9 @@ internal fun NewProjectPage(
     // The way to start touched, waiting for « Simple ou Pro ? » (kept through a rotation): see [startOf].
     var pending by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
     var learning by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    // Lot F25, DIALOG-31: a way to start touched leaves the list (« Simple ou Pro ? », the tutorial's choice, the song
+    // itself): a demo being listened to stops there, not only when the page closes.
+    androidx.compose.runtime.LaunchedEffect(pending != null) { if (pending != null) actions.stopDemo() }
     // Before the steps below: « Autres façons de commencer » stays open on the way back from them.
     // Lot F07, SEA-28: the home's « Écouter une démo » opens the page on its demos.
     var others by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(DemoShortcut.take()) }
@@ -404,7 +408,7 @@ private fun OtherStarts(starters: List<ProjectStarter>, quick: QuickUi, actions:
         inGroup.forEach { (i, s) ->
             if (group == StarterGroup.Demo) {
                 // The demos keep the order of Demos.ALL: their position in the group is their index there.
-                DemoRow(s, demo, quick, actions)
+                DemoRow(s, demo, quick, actions, !busy) { ask(START_STARTER + i) }
                 demo++
             } else {
                 StarterRow(s, Icons.Filled.GraphicEq, !busy) { ask(START_STARTER + i) }
@@ -447,16 +451,17 @@ private fun StarterRow(title: String, description: String, tag: String, icon: Im
 /**
  * A demo: a play button on its left that only plays it (no project is created or opened), its
  * name and a line. ▶ plays, ■ stops, a wheel while it is prepared; green is for what plays.
+ * Lot F25, DIALOG-33: the rest of the card opens the demo as a song ([open]), its chevron says so.
  */
 @Composable
-private fun DemoRow(s: ProjectStarter, index: Int, quick: QuickUi, actions: ProjectsActions) {
+private fun DemoRow(s: ProjectStarter, index: Int, quick: QuickUi, actions: ProjectsActions, enabled: Boolean, open: () -> Unit) {
     val playing = quick.demoPlaying == index
     val preparing = quick.demoPreparing == index
     val ink = if (playing) Neon.Acid else Neon.Cyan
     Card(
         colors = CardDefaults.cardColors(containerColor = Neon.SurfaceHigh),
         border = if (playing) BorderStroke(1.5.dp, Neon.Acid) else null,
-        modifier = Modifier.fillMaxWidth().testTag("starter_${s.tag}"),
+        modifier = Modifier.fillMaxWidth().clickable(enabled = enabled, onClick = open).testTag("starter_${s.tag}"),
     ) {
         Row(Modifier.padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(
@@ -475,6 +480,7 @@ private fun DemoRow(s: ProjectStarter, index: Int, quick: QuickUi, actions: Proj
                 Text(tr(s.title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                 Text(tr(s.description), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
             }
+            Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, tint = Neon.TextSecondary, modifier = Modifier.padding(end = 4.dp))
         }
     }
 }

@@ -293,7 +293,7 @@ class ScenariosTour10(
 
         /** The recipe's steps (a test checks every recipe uses only these). */
         val OPS = setOf(
-            "grand", "tablette", "fr", "studio", "choix", "simple", "tap", "tapsi", "unde", "pause", "paysage", "debout", "retour",
+            "grand", "tablette", "fr", "studio", "choix", "simple", "tap", "tapsi", "long", "unde", "pause", "paysage", "debout", "retour",
             "jouer", "arreter", "jouerarreter", "charge", "propre", "sonne", "arret", "tampon0", "tampon", "scen", "cretes",
             "vu", "pasvu", "vuexp", "pasvuexp", "seules", "memo", "change", "egal", "sansmots",
         )

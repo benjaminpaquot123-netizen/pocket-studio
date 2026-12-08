@@ -353,13 +353,16 @@ private fun RemixPanes(
     // Nothing separated yet: one column at a reading width.
     // Tour 10, T10 (Remix): on a lying tablet the columns are short; they sit centred in the screen's height instead
     // of leaving a band of empty background under them.
+    // Lot F52, CMA-16 (tour 6, Ba-2 #51: « ✂ Cortar lo que quiero » under « ✂ Cortar la canción »): while the thumb row
+    // cuts the project's song, no other card repeats a ✂; another song goes in by « Jouer avec mon morceau », then the ✂.
+    val thumbCuts = ui.board != null && !ui.home && ui.remix.setId != null
     val cards: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit = {
         ui.sets.forEach { set ->
             StemCard(
                 set, ui.preview?.takeIf { it.setId == set.id }, !ui.home && ui.remix.setId == set.id, actions, projectLine(ui).takeIf { !ui.home }, ui.home,
                 // Control Ba-2 (A8): the song in the project with its stems in gets « Découper la chanson » from the
                 // thumb row below; its card does not repeat it as « Découper ce que je veux » (one button per action).
-                cut = { cutSong(set) }.takeIf { !ui.home && !(ui.remix.setId == set.id && ui.board?.setId == set.id) },
+                cut = { cutSong(set) }.takeIf { !ui.home && !thumbCuts && !(ui.remix.setId == set.id && ui.board?.setId == set.id) },
                 cutWaiting = cutFor == set.id && ui.remix.setId == set.id,
             )
         }

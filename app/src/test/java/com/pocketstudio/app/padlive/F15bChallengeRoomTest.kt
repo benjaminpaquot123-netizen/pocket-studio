@@ -11,6 +11,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.text.TextLayoutResult
 import com.pocketstudio.model.LiveClip
 import com.pocketstudio.model.LivePads
+import com.pocketstudio.model.LiveStarter
 import com.pocketstudio.model.PadChallenge
 import com.pocketstudio.model.PadLive
 import com.pocketstudio.model.i18n.I18n
@@ -84,5 +85,29 @@ class F15bChallengeRoomTest {
             if (cut("padlive_challenge_title")) problems += "${l.code} $level"
         }
         assertTrue("titles cut: $problems", problems.isEmpty())
+    }
+
+    /** The effects under the challenge take little room: the pads' names (the starter's, long ones) stay whole. */
+    @Test
+    fun thePadsKeepTheirWholeNamesUnderTheChallenge() {
+        val starter = PadLive.placed(LivePads(), 0, LiveStarter.PADS.mapIndexed { i, p -> LiveClip("s$i.wav", p.name, if (p.oneShot) 1 else p.beats, p.oneShot, p.gain) })
+        val c = PadChallenge.make(2, PadChallenge.shotsOf(starter, 0), 124.0)!!
+        compose.setContent {
+            PocketStudioTheme {
+                PadLiveScreen(
+                    PadLiveUi(starter, List(LivePads.ALL) { 0 }, page = 0, pack = "fete", playing = false, tempoBpm = 124.0, beatsPerBar = 4, riserBars = 4, challenge = ChallengeUi.YourTurn(c, 1)),
+                    PadLiveActions(), clockOf = { -1 }, still = true,
+                )
+            }
+        }
+        compose.waitForIdle()
+        val problems = (0 until LiveStarter.PADS.size).filter { pad ->
+            val node = compose.onNodeWithTag("padlive_name_$pad", useUnmergedTree = true).fetchSemanticsNode()
+            val results = ArrayList<TextLayoutResult>()
+            node.config.getOrNull(SemanticsActions.GetTextLayoutResult)?.action?.invoke(results)
+            val r = results.first()
+            !com.pocketstudio.ui.WholeWordsAutoSize.fits(r, r.layoutInput.text.text)
+        }.map { LiveStarter.PADS[it].name }
+        assertTrue("names cut: $problems", problems.isEmpty())
     }
 }

@@ -110,5 +110,10 @@
   "C'est prêt (fichiers : %d). Une copie est aussi dans Musique › BenStudio.": "Klaar (bestanden: %d). Er staat ook een kopie in Muziek › BenStudio.",
   "C'est prêt (fichiers : %d). Choisis l'appli pour les envoyer.": "Klaar (bestanden: %d). Kies de app om ze te versturen.",
   "Partager les pistes": "Sporen delen",
-  "À taper : %s": "Tik op: %s"
+  "À taper : %s": "Tik op: %s",
+  "À revoir : %s": "Nog eens: %s",
+  "coup %1$d (%2$s)": "tik %1$d (%2$s)",
+  "à taper maintenant": "nu tikken",
+  "▶ joue la musique du projet et les pads allumés. Touche un pad pour le lancer.": "▶ speelt de muziek van het project en de verlichte pads. Tik op een pad om hem te starten.",
+  "▶ : lance la musique du projet et les pads allumés, en rythme. ■ arrête tout.": "▶: start de muziek van het project en de verlichte pads, in de maat. ■ stopt alles."
 }

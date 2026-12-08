@@ -271,6 +271,7 @@ com.pocketstudio.app.human.Tour3AppProofTest	0.1
 com.pocketstudio.app.human.Tour3NameFieldIdleTest	0.1
 com.pocketstudio.app.human.Tour3RenameEffectsIdleTest	0.0
 com.pocketstudio.app.human.Tour3RenameIdleTest	0.2
+com.pocketstudio.app.human.Tour3SlowOpeningRenameIdleTest	10.0
 com.pocketstudio.app.human.Tour3StudioRenameIdleTest	0.1
 com.pocketstudio.app.human.Tour4AppProofTest	0.6
 com.pocketstudio.app.human.Tour5AppProof2Test	0.1

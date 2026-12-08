@@ -60,9 +60,10 @@ class F56GuideLanguageTest {
         val meanwhile = guideStepLine(guide.ui.value)
         assert(meanwhile.none { it in '\uAC00'..'\uD7A3' }) { "the bar stays Korean meanwhile: $meanwhile" }
         guide.setLanguage(Lang.EN)
-        await("the bar in English") { guideStepLine(guide.ui.value) != korean }
+        await("the bar in English") { guide.ui.value.lang == Lang.EN && guideStepLine(guide.ui.value).isNotEmpty() }
         assertEquals(id, guide.ui.value.next!!.id)
         val english = guideStepLine(guide.ui.value)
+        assert(english.isNotEmpty()) { "the bar stays empty" }
         assertNotEquals(korean, english)
         assert(english.none { it in '가'..'힣' }) { "still Korean: $english" }
     }

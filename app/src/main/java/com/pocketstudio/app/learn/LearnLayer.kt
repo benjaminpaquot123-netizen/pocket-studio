@@ -1,6 +1,13 @@
 package com.pocketstudio.app.learn
 
 import com.pocketstudio.ui.ScaledDialog
+import com.pocketstudio.ui.ScaledAlertDialog
+import com.pocketstudio.ui.Neon
+import com.pocketstudio.model.i18n.tr
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -76,6 +83,18 @@ fun LearnLayer(content: @Composable () -> Unit) {
             ScaledDialog(onDismissRequest = close, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
                 GlossaryPage(q, playing, GlossaryActions(search = { query = it }, toggle = learnVm::toggle, close = close))
             }
+        }
+        // AIDE-1, DIALOG-09: an example that could not play says so, instead of its ▶ going quiet.
+        val failed by learnVm.failed.collectAsStateWithLifecycle()
+        if (failed != null) {
+            ScaledAlertDialog(
+                onDismissRequest = learnVm::dismissFailure,
+                confirmButton = { TextButton(onClick = learnVm::dismissFailure) { Text(tr("Compris")) } },
+                title = { Text(tr("L'exemple n'a pas pu jouer")) },
+                text = { Text(tr("Le son de cet exemple n'a pas pu démarrer. Réessaie dans un instant.")) },
+                containerColor = Neon.Surface,
+                modifier = Modifier.testTag("learn_play_failed"),
+            )
         }
     }
 }

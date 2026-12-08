@@ -1,4 +1,6 @@
 {
   "Une boucle de batterie, de basse et de notes. Dans Mon morceau, chaque partie joue une brique (le refrain peut rejouer celle du couplet) ; changer une brique change toutes les parties qui la jouent.": "드럼, 베이스, 노트로 된 루프예요. “내 곡”에서 각 파트는 블록 하나를 연주해요(후렴이 벌스의 블록을 다시 연주할 수도 있어요). 블록을 바꾸면 그 블록을 연주하는 모든 파트가 바뀌어요.",
-  "Des sons que tu lances par-dessus ta musique : touche un pad pour le lancer, retouche-le pour l'arrêter ; tout reste calé sur le temps. « Pads : » choisit combien de pads tu vois, touche un pad vide pour lui donner un son. « Effets » règle leurs effets, « Tout couper » les arrête tous d'un coup.": "음악 위에 띄우는 소리예요. 패드를 탭하면 시작하고, 다시 탭하면 멈춰요. 모든 게 박자에 맞춰져요. “패드:”는 보이는 패드 수를 고르고, 빈 패드를 탭하면 소리를 넣을 수 있어요. “이펙트”는 이펙트를 조절하고, “모두 정지”는 한 번에 모두 멈춰요."
+  "Des sons que tu lances par-dessus ta musique : touche un pad pour le lancer, retouche-le pour l'arrêter ; tout reste calé sur le temps. « Pads : » choisit combien de pads tu vois, touche un pad vide pour lui donner un son. « Effets » règle leurs effets, « Tout couper » les arrête tous d'un coup.": "음악 위에 띄우는 소리예요. 패드를 탭하면 시작하고, 다시 탭하면 멈춰요. 모든 게 박자에 맞춰져요. “패드:”는 보이는 패드 수를 고르고, 빈 패드를 탭하면 소리를 넣을 수 있어요. “이펙트”는 이펙트를 조절하고, “모두 정지”는 한 번에 모두 멈춰요.",
+  "L'exemple n'a pas pu jouer": "예시를 재생하지 못했어요",
+  "Le son de cet exemple n'a pas pu démarrer. Réessaie dans un instant.": "이 예시의 소리를 시작하지 못했어요. 잠시 후 다시 해 보세요."
 }

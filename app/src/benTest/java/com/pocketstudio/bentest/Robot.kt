@@ -144,7 +144,7 @@ object Robot {
         File(context.cacheDir, "exports").listFiles { f -> f.name.startsWith("rapport-benstudio-test-") && f.name.endsWith(".zip") }?.toList().orEmpty()
 
     /** The steps' names and labels (the work is only done by a run). */
-    private fun etapes(context: Context, passage: String = passage(context), retest: Boolean = true): List<Etape> {
+    internal fun etapes(context: Context, passage: String = passage(context), retest: Boolean = true): List<Etape> {
         val j = Journey(InAppDriver(LooperMainThread()))
         val all = when (passage) {
             // The checklist and a retest offer every scenario too.

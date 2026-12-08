@@ -1,5 +1,7 @@
 # En cours
 
+> **2026-12-08, lot D réduit** : D1 (latence) et D2 (trous audio) retirés par Benjamin, à reprendre après son rapport complet v24 ; D ne fait plus que D3.
+
 > **2026-12-08, tri des discussions** : lot C archivé (fini c4284483, remplacé par C2, coût 9,12 $ : au-dessus de 2 $, déjà noté avec la taille des lots BenStudio Test). Ouvertes : A (fini, gardé jusqu'à la CI du paquet), B, C2, D, plus les quatre « à garder ». Tout le reste vu est archivé.
 > **2026-12-08 19 h 2x** : Benjamin : « Tu peux lancer la réparation pour tout finalement. Ouvre des discussions ». Ouvert lot D session_014RxrDNJW9ezFtg1u5ne1rt (eq/lot-d-moteur depuis ccr ; D1 latence partagé→exclusif, D2 11 styles « sans trou », D3 fiche de partie « Fait » ; fichiers engine/**, PartSheet.kt). C2 : D4 latence retiré (→ D), D7 ajouté (non concluants robot open_timeline, top_scene_text). Au travail : B, C2, D ; A fini en attente du paquet.
 

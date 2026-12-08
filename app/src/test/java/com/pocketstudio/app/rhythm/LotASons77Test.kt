@@ -31,4 +31,13 @@ class LotASons77Test {
         vm.recordAudio(id!!)  // no native engine under Robolectric: the take never starts
         assertEquals(before, vm.project.value.audioTracks.map { it.id })
     }
+
+    @Test
+    fun aRefusedMicrophoneLeavesNoEmptyTrack() {
+        val vm = freshVm()
+        val before = vm.project.value.audioTracks.map { it.id }
+        assertNotNull(vm.micTakeTrack())
+        vm.micTakeRefused()  // the permission dialog said no
+        assertEquals(before, vm.project.value.audioTracks.map { it.id })
+    }
 }

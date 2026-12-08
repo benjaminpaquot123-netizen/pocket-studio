@@ -2017,13 +2017,16 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     private data class MadeForTake(val id: Int, val depth: Int, val after: com.pocketstudio.model.Project)
     private var trackMadeForTake: MadeForTake? = null
 
+    /** Lot A, SONS-77: the microphone refused for the ● take: the track made for it goes. */
+    fun micTakeRefused() = dropTrackMadeForTake()
+
     /**
      * SONS-77: a take cancelled takes away the track made for it, while still empty. Its undo
      * step goes with it when it is still the last one, else it comes off as a step of its own.
      */
-    private fun dropTrackMadeForTake() {
-        val made = trackMadeForTake ?: return
-        trackMadeForTake = null
+    private fun dropTrackMadeForTake(made: MadeForTake? = trackMadeForTake) {
+        if (made == null) return
+        if (trackMadeForTake == made) trackMadeForTake = null
         val track = project.value.audioTracks.firstOrNull { it.id == made.id } ?: return
         if (track.clip != null) return
         if (session.undoDepth == made.depth && project.value == made.after) session.undo()
@@ -2422,6 +2425,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         // Audit ultra round 1 (n° 29): never a silent « Enregistrer »: why, and what to do.
         if (!NativeEngine.isAvailable) {
             _notice.value = tr("Le moteur audio n'a pas démarré : ferme l'appli puis rouvre-la.")
+            // Lot A, SONS-77: the take never starts: no empty track made for it stays.
+            dropTrackMadeForTake()
             return
         }
         if (_recording.value) stopRecordingTake()
@@ -2596,7 +2601,9 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     /** Ends the take: the song stops and the recording becomes the track's clip (Annuler possible). */
     fun stopAudioRecording() {
         val ui = _audioRecording.value ?: return
-        // Kept: the track made for the take is the user's now, never dropped by a later cancel (C01 review).
+        // Kept: the track made for the take is the user's now, never dropped by a later cancel (C01 review);
+        // only a take that gives nothing takes it away (lot A, SONS-77).
+        val made = trackMadeForTake
         trackMadeForTake = null
         val handle = recordHandle
         recordHandle = 0L
@@ -2612,12 +2619,14 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         // Revue neuve (MOYEN 3): the clip the punch silenced sounds again whatever becomes of the take
         // (too short, silent, lost, failed); a punch kept is pushed again once placed.
         if (punch != null) pushAudio()
-        if (request == null) return
+        if (request == null) { dropTrackMadeForTake(made); return }
         // Written into the project outside this screen: closing the app now keeps the take.
         val written = TakeVault.app.finish(request)
         _takeSaving.value = true
         takeJob = audioJob(tr("Écriture de la prise…"), always = true) {
-            when (val r = written.await()) {
+            val r = written.await()
+            if (r !is TakeVault.Outcome.Saved) dropTrackMadeForTake(made)
+            when (r) {
                 is TakeVault.Outcome.Saved -> if (punch != null) placePunch(r, punch, request.bpm) else placeTake(r, request.latencyFrames)
                 TakeVault.Outcome.Nothing -> Unit  // stopped during the count-in: nothing was recorded
                 TakeVault.Outcome.TooShort -> throw UserMessage(tr("La prise est trop courte ou le micro n'a rien donné."))

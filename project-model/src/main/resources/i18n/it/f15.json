@@ -1,4 +1,9 @@
 {
   "La prise part avec la musique : appuie sur ▶ Jouer ou lance une boucle.": "La ripresa parte con la musica: premi ▶ Suona o avvia un loop.",
-  "Pads du pack %s": "Pad del pack %s"
+  "Pads du pack %s": "Pad del pack %s",
+  "Annuler efface ta perf (%s) du morceau.": "Annulla cancella la tua perf (%s) dal brano.",
+  "Annuler retire ta prise de sa brique du Live.": "Annulla toglie la tua ripresa dal suo blocco del Live.",
+  "Annuler retire ta prise du pad %s.": "Annulla toglie la tua ripresa dal pad %s.",
+  "Annuler ta prise ?": "Annullare la ripresa?",
+  "Oui, annuler": "Sì, annulla"
 }

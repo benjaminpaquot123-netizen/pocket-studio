@@ -1,4 +1,9 @@
 {
   "La prise part avec la musique : appuie sur ▶ Jouer ou lance une boucle.": "De opname start met de muziek: tik op ▶ Afspelen of start een loop.",
-  "Pads du pack %s": "Pads uit pack %s"
+  "Pads du pack %s": "Pads uit pack %s",
+  "Annuler efface ta perf (%s) du morceau.": "Ongedaan maken wist je perf (%s) uit het nummer.",
+  "Annuler retire ta prise de sa brique du Live.": "Ongedaan maken haalt je opname uit haar Live-blok.",
+  "Annuler retire ta prise du pad %s.": "Ongedaan maken haalt je opname van pad %s.",
+  "Annuler ta prise ?": "Je opname ongedaan maken?",
+  "Oui, annuler": "Ja, ongedaan maken"
 }

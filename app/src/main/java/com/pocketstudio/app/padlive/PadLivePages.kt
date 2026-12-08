@@ -252,3 +252,87 @@ internal fun PackUndoLine(pack: String, undo: () -> Unit) {
         }
     }
 }
+
+/**
+ * Lot F15, LP-39: what the next undo step erases when it is a take just made (a Live perf, a take put on a pad or in a
+ * brick); null otherwise. Another change after the take (pads, tempo) or nothing left to undo ends it: Annuler then
+ * undoes that change as before.
+ */
+@androidx.compose.runtime.Stable
+internal class TakeUndo {
+    var what by mutableStateOf<String?>(null)
+        private set
+
+    /** A take just left its sheet: its place (a pad, a brick) is on its way. */
+    var placing by mutableStateOf(false)
+        private set
+    private var placingFrom: LivePads? = null
+    private var pads: LivePads? = null
+    private var tempo = 0.0
+    private var wasTakeDone = false
+    private var wasDone = false
+
+    fun follow(ui: PadLiveUi) {
+        val done = ui.played is PlayedTakeUi.Done
+        when {
+            ui.takeDone && !wasTakeDone -> note(tr("Annuler efface ta perf (%s) du morceau.", "%d:%02d".format(ui.perfSeconds / 60, ui.perfSeconds % 60)), ui)
+            wasDone && !done -> {
+                placing = true
+                placingFrom = ui.pads
+            }
+            placing && ui.message == tr("Ta prise est dans une brique du Live (Plus › Briques).") -> {
+                stopPlacing()
+                note(tr("Annuler retire ta prise de sa brique du Live."), ui)
+            }
+            placing && ui.pads != placingFrom && ui.canUndo -> {
+                val pad = (0 until LivePads.ALL).firstOrNull { ui.pads.at(it) != placingFrom?.at(it) && ui.pads.at(it) != null }
+                stopPlacing()
+                if (pad != null) note(tr("Annuler retire ta prise du pad %s.", PadLive.PAGE_NAMES[PadLive.pageOf(pad)] + (pad % PadLive.PAGE_SIZE + 1)), ui)
+                else clear()
+            }
+            what != null && (ui.pads != pads || ui.tempoBpm != tempo || !ui.canUndo) -> clear()
+        }
+        wasTakeDone = ui.takeDone
+        wasDone = done
+    }
+
+    private fun note(said: String, ui: PadLiveUi) {
+        what = said
+        pads = ui.pads
+        tempo = ui.tempoBpm
+    }
+
+    fun stopPlacing() {
+        placing = false
+        placingFrom = null
+    }
+
+    fun clear() {
+        what = null
+        pads = null
+    }
+}
+
+/** Lot F15, LP-39: how long a take's place (its pad, its brick) is awaited once its sheet closed. */
+internal const val TAKE_PLACING_MS = 10_000L
+
+/** Lot F15, LP-39: « Annuler ta prise ? », what goes, « Oui, annuler » / « Garder ». */
+@Composable
+internal fun TakeUndoDialog(what: String, yes: () -> Unit, keep: () -> Unit) {
+    com.pocketstudio.ui.ScaledAlertDialog(
+        onDismissRequest = keep,
+        modifier = Modifier.testTag("padlive_undo_confirm"),
+        title = { Text(tr("Annuler ta prise ?")) },
+        text = { Text(what, modifier = Modifier.testTag("padlive_undo_what")) },
+        confirmButton = {
+            androidx.compose.material3.TextButton(onClick = yes, modifier = Modifier.heightIn(min = 48.dp).testTag("padlive_undo_yes")) {
+                Text(tr("Oui, annuler"), color = Neon.Amber, fontWeight = FontWeight.Bold)
+            }
+        },
+        dismissButton = {
+            androidx.compose.material3.TextButton(onClick = keep, modifier = Modifier.heightIn(min = 48.dp).testTag("padlive_undo_keep")) {
+                Text(tr("Garder"))
+            }
+        },
+    )
+}

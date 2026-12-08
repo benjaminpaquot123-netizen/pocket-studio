@@ -1,4 +1,9 @@
 {
   "La prise part avec la musique : appuie sur ▶ Jouer ou lance une boucle.": "A gravação começa com a música: toque em ▶ Tocar ou inicie um loop.",
-  "Pads du pack %s": "Pads do pack %s"
+  "Pads du pack %s": "Pads do pack %s",
+  "Annuler efface ta perf (%s) du morceau.": "Desfazer apaga sua performance (%s) da música.",
+  "Annuler retire ta prise de sa brique du Live.": "Desfazer tira sua gravação do bloco do Live.",
+  "Annuler retire ta prise du pad %s.": "Desfazer tira sua gravação do pad %s.",
+  "Annuler ta prise ?": "Desfazer sua gravação?",
+  "Oui, annuler": "Sim, desfazer"
 }

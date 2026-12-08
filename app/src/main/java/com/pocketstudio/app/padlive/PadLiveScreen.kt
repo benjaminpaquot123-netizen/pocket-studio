@@ -275,6 +275,31 @@ fun PadLiveScreen(
         }
         val onPack: (String) -> Unit = { packUndo.chose(it, ui.pads) }
         val offerShown = packOffer != null && ui.busy == null
+        // Lot F15, LP-39: right after a take, « Annuler (défaire) » says what it erases and asks first.
+        val takeUndo = remember { TakeUndo() }
+        LaunchedEffect(ui.takeDone, ui.played, ui.pads, ui.message, ui.canUndo, ui.tempoBpm) { takeUndo.follow(ui) }
+        LaunchedEffect(takeUndo.placing) {
+            if (takeUndo.placing) {
+                kotlinx.coroutines.delay(TAKE_PLACING_MS)
+                takeUndo.stopPlacing()
+            }
+        }
+        var asking by remember { mutableStateOf<String?>(null) }
+        val askUndo: () -> Unit = {
+            val what = takeUndo.what
+            if (what == null) actions.undo() else asking = what
+        }
+        asking?.let { what ->
+            TakeUndoDialog(
+                what,
+                yes = {
+                    asking = null
+                    takeUndo.clear()
+                    actions.undo()
+                },
+                keep = { asking = null },
+            )
+        }
         val side = padLiveSidePanel(maxWidth)
         val notes: @Composable () -> Unit = {
             // L22 review: the tempo banner (12 s at most) is the only note while it shows, a loading line apart:
@@ -301,7 +326,7 @@ fun PadLiveScreen(
                     PadsGrid(ui, actions, clock, held, readLevels, levels, settings = { settingsOf = it }, Modifier.fillMaxSize(), room = NOTES_ROOM, notesShown = banner != null || ui.busy != null || ui.message != null || ui.takeDone || offerShown)
                     Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) { notes() }
                 }
-                PadLiveControls(ui, actions, more, toggleMore = { more = !more }, held, party = { party = true })
+                PadLiveControls(ui, actions, more, toggleMore = { more = !more }, held, party = { party = true }, undo = askUndo)
             }
         } else {
             Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -317,7 +342,7 @@ fun PadLiveScreen(
                         verticalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
                         PageRow(ui, actions, onPack)
-                        PadLiveControls(ui, actions, more, toggleMore = { more = !more }, held, party = { party = true })
+                        PadLiveControls(ui, actions, more, toggleMore = { more = !more }, held, party = { party = true }, undo = askUndo)
                     }
                 }
             }
@@ -398,10 +423,10 @@ private fun PadsGrid(
 
 /** Under (upright) or beside (lying down) the pads: the effects or the challenge, « Plus », the big red button. */
 @Composable
-private fun PadLiveControls(ui: PadLiveUi, actions: PadLiveActions, more: Boolean, toggleMore: () -> Unit, held: HeldFx, party: () -> Unit) {
+private fun PadLiveControls(ui: PadLiveUi, actions: PadLiveActions, more: Boolean, toggleMore: () -> Unit, held: HeldFx, party: () -> Unit, undo: () -> Unit = actions.undo) {
     if (ui.challenge != ChallengeUi.Off) ChallengePanel(ui.challenge, ui.pads, actions.challengeActions, best = ui.challengeStars, screenBpm = ui.tempoBpm)
     else SceneEffects(ui, actions, more, held)
-    AnimatedVisibility(more) { MoreRow(ui, actions, party = party) }
+    AnimatedVisibility(more) { MoreRow(ui, actions, party = party, undo = undo) }
     Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         // Plan of the audits, step 4, n° 7 (G8, 4A): « Tout couper » always in sight, by the thumb (it was behind « Plus »).
         StopAllButton(actions.stopAll)
@@ -874,11 +899,11 @@ private val ROW_BUTTON = 26.dp
  * « Fête » (the pads on the whole screen) and « Partager » (ma perf).
  */
 @Composable
-private fun MoreRow(ui: PadLiveUi, actions: PadLiveActions, party: () -> Unit) {
+private fun MoreRow(ui: PadLiveUi, actions: PadLiveActions, party: () -> Unit, undo: () -> Unit = actions.undo) {
     // Two rows of three (lot B3: six buttons on one row cut « Briques » in two on a 360 dp phone).
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            MoreButton(Icons.AutoMirrored.Filled.Undo, tr("Annuler (défaire)"), "padlive_undo", Modifier.weight(1f), actions.undo, enabled = ui.canUndo)
+            MoreButton(Icons.AutoMirrored.Filled.Undo, tr("Annuler (défaire)"), "padlive_undo", Modifier.weight(1f), undo, enabled = ui.canUndo)
             MoreButton(Icons.Filled.GridView, tr("Briques"), "padlive_live", Modifier.weight(1f), actions.openLive)
             MoreButton(Icons.Filled.Tune, tr("Effets"), "padlive_effects", Modifier.weight(1f), actions.effects)
         }

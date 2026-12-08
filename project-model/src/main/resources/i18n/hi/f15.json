@@ -1,4 +1,9 @@
 {
   "La prise part avec la musique : appuie sur ▶ Jouer ou lance une boucle.": "रिकॉर्डिंग संगीत के साथ शुरू होती है: ▶ बजाओ दबाएँ या कोई लूप शुरू करें।",
-  "Pads du pack %s": "%s पैक के पैड"
+  "Pads du pack %s": "%s पैक के पैड",
+  "Annuler efface ta perf (%s) du morceau.": "पूर्ववत करने से आपका परफ़ॉर्मेंस (%s) गाने से मिट जाएगा।",
+  "Annuler retire ta prise de sa brique du Live.": "पूर्ववत करने से आपकी रिकॉर्डिंग Live के ब्लॉक से हट जाएगी।",
+  "Annuler retire ta prise du pad %s.": "पूर्ववत करने से आपकी रिकॉर्डिंग पैड %s से हट जाएगी।",
+  "Annuler ta prise ?": "अपनी रिकॉर्डिंग पूर्ववत करें?",
+  "Oui, annuler": "हाँ, पूर्ववत करें"
 }

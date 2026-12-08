@@ -1,4 +1,9 @@
 {
   "La prise part avec la musique : appuie sur ▶ Jouer ou lance une boucle.": "録音は音楽と一緒に始まります：▶ 再生を押すか、ループを始めてください。",
-  "Pads du pack %s": "パック %s のパッド"
+  "Pads du pack %s": "パック %s のパッド",
+  "Annuler efface ta perf (%s) du morceau.": "元に戻すと、曲からあなたの演奏（%s）が消えます。",
+  "Annuler retire ta prise de sa brique du Live.": "元に戻すと、録音が Live のブロックから消えます。",
+  "Annuler retire ta prise du pad %s.": "元に戻すと、録音がパッド %s から消えます。",
+  "Annuler ta prise ?": "録音を元に戻しますか？",
+  "Oui, annuler": "はい、元に戻す"
 }

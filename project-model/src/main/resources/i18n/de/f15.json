@@ -1,4 +1,9 @@
 {
   "La prise part avec la musique : appuie sur ▶ Jouer ou lance une boucle.": "Die Aufnahme startet mit der Musik: Tippe auf ▶ Spielen oder starte eine Schleife.",
-  "Pads du pack %s": "Pads aus dem Pack %s"
+  "Pads du pack %s": "Pads aus dem Pack %s",
+  "Annuler efface ta perf (%s) du morceau.": "Rückgängig löscht deine Perf (%s) aus dem Song.",
+  "Annuler retire ta prise de sa brique du Live.": "Rückgängig entfernt deine Aufnahme aus ihrem Live-Baustein.",
+  "Annuler retire ta prise du pad %s.": "Rückgängig entfernt deine Aufnahme von Pad %s.",
+  "Annuler ta prise ?": "Aufnahme rückgängig machen?",
+  "Oui, annuler": "Ja, rückgängig"
 }

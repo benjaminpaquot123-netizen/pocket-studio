@@ -1,4 +1,9 @@
 {
   "La prise part avec la musique : appuie sur ▶ Jouer ou lance une boucle.": "录制随音乐开始：按 ▶ 播放，或启动一个循环。",
-  "Pads du pack %s": "%s 音色包的打击垫"
+  "Pads du pack %s": "%s 音色包的打击垫",
+  "Annuler efface ta perf (%s) du morceau.": "撤销会从歌曲中删除你的演奏（%s）。",
+  "Annuler retire ta prise de sa brique du Live.": "撤销会把你的录音从 Live 方块中移除。",
+  "Annuler retire ta prise du pad %s.": "撤销会把你的录音从打击垫 %s 上移除。",
+  "Annuler ta prise ?": "撤销你的录音？",
+  "Oui, annuler": "是，撤销"
 }

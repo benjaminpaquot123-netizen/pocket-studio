@@ -116,16 +116,10 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-08 · paquet 9 : CI 1070 rouge (Unit tests (shard 5/6), Unit tests (shard 3/6), Unit tests (shard 6/6), Unit tests (shard 1/6), Build, unit tests, screenshots) ; juge 166 (avant 166) ; captures 98 périmées
-  - tête : cec7adb1 · paquet suivant : fermé tant que ce n'est pas vert
-  - CI 1070 : Unit tests (shard 5/6) : rouge
-  - CI 1070 : Unit tests (shard 3/6) : rouge
-  - CI 1070 : Unit tests (shard 6/6) : rouge
-  - CI 1070 : Unit tests (shard 1/6) : rouge
-  - CI 1070 : Build, unit tests, screenshots : rouge
-  - CI 1070 : Publish APK : sauté
+- 2026-12-08 · paquet 9 : CI 1069 verte ; juge 166 (avant 166) ; captures 49 périmées
+  - tête : caa0c866 · paquet suivant : fermé tant que ce n'est pas vert
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
-  - captures 98 périmées (travail « Build, unit tests, screenshots »)
+  - captures 49 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
 - 17 h 3z : L27 SESSION FINI 55285fcc (6,57 $, archivée) ; tenté CAPTURES-3/4, MODELE-3/4, SESSION-SYNTH-3 partiel ; bloqués MODELE-1/2 et Couplet PartIntents (→ L30), SORTIE-6, AUDIT-1-4, RET-206c, SYNTH-3 AppRoot:3009 (→ L17). Ajouté au paquet lv (8ed3c4e83 = ccr + L21 + L05 + L27, CI en attente d'une place). Ouvert L30 MODELE session_014RxrDNwzephCfK2N8GLnaA (eq/l30-modele, depuis eq/l27-session).
 - 17 h 4x : paquet er CI 946 ROUGE : ScenariosVraisEcransTabletteTest#theSongIsLeftWhilePlayingForAnotherProjectThenComesBackIntact (autre projet absent de « Mes projets ») + 53 captures du guide changées → extrait envoyé à L17 (bâti sur er). Une place de CI libérée → paquet lv lancé.
@@ -352,3 +346,4 @@
 - 2026-12-08 07:18 · F27 fini e0b85ac1 (5,35 $) : DIALOG-92, 93, 94 non reproduits = garde F27TempoSheetTest ; DIALOG-98 bloqué (AppSpaces.kt:317). F27-B ouvert (session_014RxrDKhCKYxPkkqCm4ugFK, eq/l33-f27b sur F27) : DIALOG-98, SEA-32, CMA-43, DIALOG-19. Équipes : I18R, C05, F38, F15-B, F27-B.
 - 2026-12-08 07:22 · Paquet cœur cec7adb1 CI 1070 rouge (run 47997236543) : 6 rouges (Tour11NoTechWord, LanguagesScan de 2.0, RhythmHeadTuto ar, Tour3StudioRenameIdle encore, OpenOnPads pad_0, T14Tuto4GridTexts ar). Deux paquets rouges de suite (l33h 1069, cœur 1070) → règle de Benjamin : Fable ouvert (session_014RxrDMH2pxjcwDKWPV3G7G, eq/fable-cause-1), analyse de cause seulement. Équipes gardées (5).
 - 07:23 (heure belge) : F38 fini f029eda8 (7,55 $, archivé ; DIALOG-38/40 tentés, SEA-08 garde, CMA-84 part Session). F38-B ouvert : session_014RxrDL9b4vJgriCoj4dDf8, eq/l33-f38b (DIALOG-39, DIALOG-140, SEA-31, TL-DUP TimelineScreen.kt:254).
+- 07:30 (heure belge) : paquet l33h CI 1069 VERTE à la relance (juge 166/166 ; 49 captures périmées non bloquantes, même lot CAPTURES à prévoir) → entré (7bb54c284).

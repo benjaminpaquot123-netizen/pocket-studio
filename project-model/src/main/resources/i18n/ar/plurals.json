@@ -182,5 +182,9 @@
   "Cette partie joue %d fois dans le morceau : le nouveau nom change partout.|many": "هذا الجزء يُعزف %d مرة في الأغنية: الاسم الجديد يتغيّر في كل مكان.",
   "+ gris : une partie se répète %d fois au plus. Pour plus, ajoute-la encore une fois.|two": "+ رمادي: يتكرر الجزء مرتين على الأكثر. للمزيد، أضِفه مرة أخرى.",
   "+ gris : une partie se répète %d fois au plus. Pour plus, ajoute-la encore une fois.|few": "+ رمادي: يتكرر الجزء %d مرات على الأكثر. للمزيد، أضِفه مرة أخرى.",
-  "+ gris : une partie se répète %d fois au plus. Pour plus, ajoute-la encore une fois.|many": "+ رمادي: يتكرر الجزء %d مرة على الأكثر. للمزيد، أضِفه مرة أخرى."
+  "+ gris : une partie se répète %d fois au plus. Pour plus, ajoute-la encore une fois.|many": "+ رمادي: يتكرر الجزء %d مرة على الأكثر. للمزيد، أضِفه مرة أخرى.",
+  "Pour débuter : %d onglets, de gros boutons et des mots de tous les jours.|zero": "للبداية: %d تبويب وأزرار كبيرة وكلمات يومية.",
+  "Pour débuter : %d onglets, de gros boutons et des mots de tous les jours.|two": "للبداية: تبويبان وأزرار كبيرة وكلمات يومية.",
+  "Pour débuter : %d onglets, de gros boutons et des mots de tous les jours.|few": "للبداية: %d تبويبات وأزرار كبيرة وكلمات يومية.",
+  "Pour débuter : %d onglets, de gros boutons et des mots de tous les jours.|many": "للبداية: %d تبويبًا وأزرار كبيرة وكلمات يومية."
 }

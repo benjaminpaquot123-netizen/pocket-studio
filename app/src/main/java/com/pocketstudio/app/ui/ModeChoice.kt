@@ -62,7 +62,7 @@ import com.pocketstudio.ui.WholeWordsAutoSize
 fun modeName(simple: Boolean): String = if (simple) tr("Simple") else tr("Pro")
 
 /** Simple mode in a few words, with its tabs counted (audit ultra tour 0, seat b: it said 4, the bar shows [SimpleTab]'s 5). */
-fun simpleModeBlurb(): String = tr("Pour débuter : %d onglets, de gros boutons et des mots de tous les jours.", SimpleTab.entries.size)
+fun simpleModeBlurb(): String = com.pocketstudio.model.i18n.trCount(SimpleTab.entries.size, "Pour débuter : %d onglets, de gros boutons et des mots de tous les jours.", "Pour débuter : %d onglets, de gros boutons et des mots de tous les jours.")
 
 /**
  * The step every new project goes through (owner, 2026-10-29): « Simple ou Pro ? », two big

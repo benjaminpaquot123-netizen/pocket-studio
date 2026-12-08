@@ -120,5 +120,7 @@
   "Cette partie joue %d fois dans le morceau : le nouveau nom change partout.|few": "Ta część gra w utworze tyle razy: %d. Nowa nazwa zmieni się wszędzie.",
   "Cette partie joue %d fois dans le morceau : le nouveau nom change partout.|many": "Ta część gra w utworze tyle razy: %d. Nowa nazwa zmieni się wszędzie.",
   "+ gris : une partie se répète %d fois au plus. Pour plus, ajoute-la encore une fois.|few": "Szary +: część powtarza się najwyżej tyle razy: %d. Aby było więcej, dodaj ją jeszcze raz.",
-  "+ gris : une partie se répète %d fois au plus. Pour plus, ajoute-la encore une fois.|many": "Szary +: część powtarza się najwyżej tyle razy: %d. Aby było więcej, dodaj ją jeszcze raz."
+  "+ gris : une partie se répète %d fois au plus. Pour plus, ajoute-la encore une fois.|many": "Szary +: część powtarza się najwyżej tyle razy: %d. Aby było więcej, dodaj ją jeszcze raz.",
+  "Pour débuter : %d onglets, de gros boutons et des mots de tous les jours.|few": "Na początek: %d zakładki, duże przyciski i zwykłe słowa.",
+  "Pour débuter : %d onglets, de gros boutons et des mots de tous les jours.|many": "Na początek: %d zakładek, duże przyciski i zwykłe słowa."
 }

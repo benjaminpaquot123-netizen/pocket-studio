@@ -1,5 +1,5 @@
 {
-  "%d secondes autour de « %s »": "“%s” के आस-पास %d सेकंड",
+  "%d secondes autour de « %s »": "“%2$s” के आस-पास %1$d सेकंड",
   "%d secondes de ta partie en boucle": "तुम्हारे लूप वाले पार्ट के %d सेकंड",
   "%s : envoi réverbe": "%s: Reverb सेंड",
   "%s : gauche / droite": "%s: बाएँ / दाएँ",

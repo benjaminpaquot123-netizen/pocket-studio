@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -237,7 +238,11 @@ fun SimpleMixScreen(
         val strips = rememberScrollState()
         // The tab sits beside the strips, never over them: it covers no control and the row's own end stays faded.
         Row(verticalAlignment = Alignment.CenterVertically) {
-        Row(Modifier.weight(1f).fadingEdges(strips).horizontalScroll(strips), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        // F64 (CMA-74, seats t9-16, t9-40): every column as tall as the tallest, « Sortie » ending on the tracks' line.
+        Row(
+            Modifier.weight(1f).fadingEdges(strips).horizontalScroll(strips).height(androidx.compose.foundation.layout.IntrinsicSize.Max),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
             ui.tracks.forEach { t ->
                 val trackAlone = alone != null && alone == AloneTarget.ofSongKey(t.key)
                 if (t.pads.isNotEmpty()) {
@@ -352,7 +357,7 @@ private fun rememberHeadLook(heads: List<Pair<String, Dp>>): HeadLook {
 @Composable
 private fun MixStrip(t: SimpleTrack, alone: Boolean, meters: () -> FloatArray, actions: SimpleMixActions, head: Boolean = true) {
     Column(
-        Modifier.width(STRIP_W).consoleStrip(RoundedCornerShape(12.dp), 0.45f).padding(6.dp)
+        Modifier.width(STRIP_W).fillMaxHeight().consoleStrip(RoundedCornerShape(12.dp), 0.45f).padding(6.dp)
             .spot("mix_strip_${t.ch}").testTag("mix_strip_${t.ch}"),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
@@ -382,7 +387,7 @@ private fun DrumsGroup(
     meters: () -> FloatArray, actions: SimpleMixActions,
 ) {
     Column(
-        Modifier.consoleStrip(RoundedCornerShape(12.dp), 0.45f).padding(6.dp).spot("mix_strip_${t.ch}").testTag("mix_strip_${t.ch}"),
+        Modifier.fillMaxHeight().consoleStrip(RoundedCornerShape(12.dp), 0.45f).padding(6.dp).spot("mix_strip_${t.ch}").testTag("mix_strip_${t.ch}"),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Box(
@@ -429,7 +434,7 @@ private fun DrumsGroup(
 private fun OutputStrip(masterDb: Float, meters: () -> FloatArray, words: () -> OutputWords, setDb: (Float) -> Unit) {
     Column(
         // A little wider than a track's strip: « Przesterowuje », « Es übersteuert » whole at a big font size (R1).
-        Modifier.width(STRIP_W + 16.dp).consoleStrip(RoundedCornerShape(12.dp), 0.7f, outline = true).padding(6.dp).testTag("mix_out"),
+        Modifier.width(STRIP_W + 16.dp).fillMaxHeight().consoleStrip(RoundedCornerShape(12.dp), 0.7f, outline = true).padding(6.dp).testTag("mix_out"),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         StripHead(tr("Sortie"), Neon.TextSecondary)
@@ -438,7 +443,8 @@ private fun OutputStrip(masterDb: Float, meters: () -> FloatArray, words: () -> 
             masterPosition(masterDb), { setDb((masterDbAt(it) * 2f).let(Math::round) / 2f) }, { setDb(0f) }, { meters().getOrElse(Mixer.MASTER) { 0f } },
             tr("Volume de sortie"), db, "mix_out_fader", top = null, bottom = null, height = FADER_H,
         )
-        OutputWordsText(words)
+        // The words in the room left under the fader (the tracks have their level, M and ▶ there).
+        Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) { OutputWordsText(words) }
     }
 }
 

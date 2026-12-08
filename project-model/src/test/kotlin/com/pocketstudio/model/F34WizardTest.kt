@@ -41,8 +41,11 @@ class F34WizardTest {
             val song = DropVariationTest.song(style)
             val tracks = song.instrumentTracks.map { it.name }
             for (part in parts) {
-                val name = StarterWizard.partName(part, StarterWizard.soundsFor(part, style).first(), style)
-                if (name !in tracks) bad += "${style.id}: $name not in $tracks"
+                val sound = StarterWizard.soundsFor(part, style).first()
+                val name = StarterWizard.partName(part, sound, style)
+                // An 808 style's bass has no track: it plays on the « Basse 808 » pad, and is announced so.
+                val where = if (part == StarterWizard.Part.Bass && StudioDrums.bassOn808(style, sound)) listOf(StarterWizard.Role.Bass808.title) else tracks
+                if (name !in where) bad += "${style.id}: $name not in $where"
             }
         }
         assertTrue(bad.joinToString("\n"), bad.isEmpty())

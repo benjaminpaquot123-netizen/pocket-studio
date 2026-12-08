@@ -1427,6 +1427,8 @@ fun AppRoot() {
     LaunchedEffect(showLive) { if (!showLive) liveImmersive = false }
     // Lot C07/C08, LP-33: the Live page opened from Pad Live (« Plus » › Briques): its Retour goes back to Pad Live.
     var liveFromPadLive by rememberSaveable(key = "live_from_pad_live") { mutableStateOf(false) }
+    // Any way off the Live page (not only Retour or the bottom bar) ends it: a later Live page is not Pad Live's.
+    LaunchedEffect(showLive) { if (!showLive) liveFromPadLive = false }
     val openLive: () -> Unit = { if (tab != AppTab.Live) liveFrom = tab; liveFromPadLive = false; tab = AppTab.Live }
     // The live pad being set up (Morceau and the Live page's Pads share it).
     var liveEditing by rememberSaveable { mutableStateOf<Int?>(null) }

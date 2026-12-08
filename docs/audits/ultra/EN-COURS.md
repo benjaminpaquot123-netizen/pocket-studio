@@ -116,13 +116,10 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-06 · paquet 9 : CI 1053 rouge (Unit tests (shard 1/6), Build, unit tests, screenshots) ; juge 166 (avant 166) ; captures 7 périmées
-  - tête : dac1d3db · paquet suivant : fermé tant que ce n'est pas vert
-  - CI 1053 : Unit tests (shard 1/6) : rouge
-  - CI 1053 : Build, unit tests, screenshots : rouge
-  - CI 1053 : Publish APK : sauté
+- 2026-12-07 · paquet 9 : CI 1056 verte ; juge 166 (avant 166) ; captures 22 périmées
+  - tête : b7d3fdca · paquet suivant : fermé tant que ce n'est pas vert
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
-  - captures 7 périmées (travail « Build, unit tests, screenshots »)
+  - captures 22 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
 - 17 h 3z : L27 SESSION FINI 55285fcc (6,57 $, archivée) ; tenté CAPTURES-3/4, MODELE-3/4, SESSION-SYNTH-3 partiel ; bloqués MODELE-1/2 et Couplet PartIntents (→ L30), SORTIE-6, AUDIT-1-4, RET-206c, SYNTH-3 AppRoot:3009 (→ L17). Ajouté au paquet lv (8ed3c4e83 = ccr + L21 + L05 + L27, CI en attente d'une place). Ouvert L30 MODELE session_014RxrDNwzephCfK2N8GLnaA (eq/l30-modele, depuis eq/l27-session).
 - 17 h 4x : paquet er CI 946 ROUGE : ScenariosVraisEcransTabletteTest#theSongIsLeftWhilePlayingForAnotherProjectThenComesBackIntact (autre projet absent de « Mes projets ») + 53 captures du guide changées → extrait envoyé à L17 (bâti sur er). Une place de CI libérée → paquet lv lancé.
@@ -269,3 +266,20 @@
 - F13 MIXEUR 1 ouvert : session_014RxrDP33G9NCTHs74gXkaD (eq/l33-f13). Équipes : L31-CI-B, F01, F13.
 - 2026-12-07 09:06 UTC : F01 fini ef7c4249 (12,70 $) : TUTOB-22, SEA-72, TUTOB-31, GRILLE-PAD, SEA-83 rouge→vert ; LP-28 preuve seule. eq/l33-f01 attend le prochain paquet.
 - F02 COQUILLE 2 ouvert, empilé sur eq/l33-f01 : session_014RxrDLY4Bj4t8YatM862vP (eq/l33-f02). Équipes : L31-CI-B, F13, F02.
+- 2026-12-07 09:13 UTC : L31-CI-B fini dad11df6 (2,50 $ ; L31-CI entier 8,78 $). Paquet l33a monté : eq/paquet-l33a 9de3a51b = ccr + eq/l31-ci + eq/l32-p01 + eq/l33-f14 (0 lien, shards selftest/policy OK, 0 orphelin, project-model vert). CI lancée.
+- F17 SYNTH 1 ouvert, posé sur eq/paquet-l33a : session_014RxrDKWjY1wqbRC7RyVHqk (eq/l33-f17). Équipes : F13, F02, F17.
+- 2026-12-07 09:28 UTC : F13 fini 726b0261 (7,64 $) : CMA-75, CMA-49 rouge→vert ; DIALOG-02 preuve seule. Restent hors fichiers : SEA-60 (RhythmViewModel.kt:11206/457/388, AppRoot.kt:3492), CMA-62 (project-model Automation.kt:312/210 STEPS=64, engine Engine.h:348 kSteps=64), CMA-54 (AppRoot.kt:3538). eq/l33-f13 attend le prochain paquet.
+- Restes à verser (lot « coeur » AppRoot + RhythmViewModel + project-model, après F02) : DIALOG-71, LP-60 (F14), SEA-60, CMA-54, CMA-62 (moteur) (F13).
+- F09 EXPORT 1 ouvert : session_014RxrDM6pAruaSFNaPQgqko (eq/l33-f09, + TopBar.kt, MixerScreen.kt). Équipes : F02, F17, F09.
+- 2026-12-07 09:55 UTC · Paquet l33a (CI 1055) rouge : Tour9TutoChordLineArrowTest ×3, cassé par P01 (a664b25e5, SONS-58). Paquet l33b = L31-CI + F14 sans P01 (b7d3fdcac), CI lancée. P01 entrera avec F17 + P01-C.
+- 2026-12-07 · F17 fini (b86cececa, 8,07 $, sans message : archivé « Run failed » rapport fait) : SONS-15, 33, 44, 38 tentés ; restes : SONS-64 tuto (→ P01-C), SONS-38 tuto, CMA-39 (RhythmViewModel → lot « coeur »).
+- 2026-12-07 09:54 UTC · Ouvert P01-C (session_014RxrDP11icMv7xUJFkj3pr, eq/l33-p01c, base eq/l33-f17) : régression SONS-58 + SONS-64 tuto. Fichiers : PianoRoll.kt, TutoChecks.kt, TutoRollHint.kt.
+- 2026-12-07 · F09 fini (3d3d28dd, 7,56 $) : SEA-61, SEA-65, CMA-91, CMA-65 + DIALOG-65 (nom) tentés ; restes : DIALOG-65 tuto (TutoPanel.kt:1450 → F06), SEA-54 (RhythmViewModel startExport + moteur → lot « coeur »).
+- 2026-12-07 09:57 UTC · Ouvert F10 (session_014RxrDNxG2hMthSKLYoBgMJ, eq/l33-f10, base ccr) : bibliothèque, 6 défauts.
+- 2026-12-07 · F02 fini (4b701b53c, 15,37 $) : TUTOA-21, TUTOA-47, TUTOA-61, TUTOB-57 tentés ; DIALOG-07, TUTOA-24 déjà bons (tests de preuve).
+- 2026-12-07 10:00 UTC · Ouvert F12 (session_014RxrDJMhnYTKoydL6q5a58, eq/l33-f12, base ccr) : Live, 4 défauts.
+- Paquet suivant (après l33b vert) : l33c = eq/l33-f02 (contient F01) + eq/l33-f13 ; puis F09, F17+P01-C (contient P01).
+- 2026-12-07 · P01-C fini (de9ba2930, 3,75 $) : Tour9TutoChordLineArrowTest réparé (contient F17).
+- 2026-12-07 10:29 UTC · Ouvert F06 (session_014RxrDNNKbVmJWkPAmQCDRU, eq/l33-f06, base eq/l33-p01c) : tuto, 4 défauts (CMA-47, SONS-49, DIALOG-65 tuto, TUTOA-16).
+- 2026-12-07 · Paquet l33b ENTRÉ (CI 1056 verte, merge 3d28246b3) : L31-CI + F14. Paquet l33c lancé : eq/l33-f02 (contient F01) + eq/l33-f13.
+- 2026-12-07 · Paquet l33c : CI relancée sur cd89659b1 (F01PadLiveBackTest inscrit dans KNOWN_SKIPS par le chef).

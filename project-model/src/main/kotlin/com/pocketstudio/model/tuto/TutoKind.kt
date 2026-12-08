@@ -904,8 +904,10 @@ internal object DrumFill : TutoKind {
         val hits = lanes.flatMap { l -> l.hits.filterKeys { it in window }.values }
         // Lot F23, DIALOG-58 (drill: « appui long sur le dernier coup »): the roll counts on the bar's last hit too,
         // even when it sits before the last beat; an earlier hit is not the one the words ask.
-        val last = lastHit(lanes.map { it.hits }, end, p.stepsPerBar)
-        val rolled = lanes.flatMap { l -> l.hits.filterKeys { it in window || it == last }.values }
+        val rolled = lanes.flatMap { l ->
+            val last = lastHit(listOf(l.hits), end, p.stepsPerBar)
+            l.hits.filterKeys { it in window || it == last }.values
+        }
         // A roll as long as the words ask (×3 by default; a part that already rolls ×3 does not tick a « ×4 »); a tom
         // fill (a pad the part does not build up, a step that asks no « Roulement »): 3 hits or more in that beat.
         val ramp = rampOf(step)

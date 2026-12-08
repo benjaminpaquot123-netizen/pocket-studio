@@ -83,6 +83,10 @@ class L03RollTest {
         show(board = NoteClipboard(one, bars = 1, fromBar = 3), selection = setOf(there.first()))
         val said = compose.onAllNodesWithTag("paste_replaces", useUnmergedTree = true).fetchSemanticsNodes()
         assertTrue("the paste on bar 1 takes the place of 2 notes, unsaid", said.isNotEmpty())
+        for (w in listOf("remplace 2 notes", "mes. 1")) {
+            val found = compose.onAllNodesWithText(w, substring = true, useUnmergedTree = true).fetchSemanticsNodes()
+            assertTrue("the paste does not say « $w »", found.isNotEmpty())
+        }
     }
 
     private fun helpSays(vararg words: String) {

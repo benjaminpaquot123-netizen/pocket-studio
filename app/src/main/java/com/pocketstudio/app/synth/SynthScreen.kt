@@ -665,8 +665,13 @@ internal fun notesRollHeight(maxHeight: androidx.compose.ui.unit.Dp, landscape: 
         // Room left for the keyboard under it (once the tools above are scrolled away)…
         // Audit ultra round 2, n° 27 (seat B c, a foldable opened: 300 dp of grid, about 450 px of 1243): … when both
         // fit; else the grid takes the screen as lying down (the keyboard under it, a scroll away).
-        tabletUpright -> if (maxHeight - 480.dp >= 300.dp) (maxHeight - 480.dp).coerceAtMost(640.dp) else (maxHeight - 64.dp).coerceAtLeast(300.dp)
-        else -> 380.dp
+        // L03 (SONS-40, tour 9: « rouleau très petit, notes hors vue »): the keyboard under it only when the grid keeps an
+        // octave and more of 28 dp rows (16); 300 dp left 10 rows on a tablet.
+        tabletUpright -> if (maxHeight - 480.dp >= 448.dp) (maxHeight - 480.dp).coerceAtMost(640.dp) else (maxHeight - 64.dp).coerceAtLeast(300.dp)
+        // L03 (SONS-40): a phone's grid grows with the screen (380 dp: 19 rows, a bass's notes out of sight), the tools
+        // above it a scroll away, 200 dp kept for the floating keyboard over it; two octaves of 20 dp rows on a tall
+        // phone, never under the old 380 dp.
+        else -> (maxHeight - 200.dp).coerceIn(380.dp, 600.dp)
     }
 
 /** From this width a screen held upright is a tablet's (an 8.7" one is 600 dp wide). */

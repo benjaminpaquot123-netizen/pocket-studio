@@ -167,8 +167,9 @@ private fun landsOnNotes(clip: NoteClip, board: com.pocketstudio.model.NoteClipb
 /**
  * Lot F47 (SONS-42, SONS-43): the bar a paste goes on while the roll stands still, from [bar] ([pasteBarFor]'s, in
  * sight): itself when the pasted notes land on none there, else the first such bar in sight ([left] to [right] pixels,
- * [barPx] a bar), else [bar] all the same ([pasteReplacing] then takes the place of the notes there). Never a free bar
- * far out of sight: at bar 2, the edit bar offered « Coller mes. 6 » (seat t9-27), and the ruler lit another bar.
+ * [barPx] a bar), else [bar] all the same ([pasteReplacing] then takes the place of the notes there). A free bar far
+ * out of sight only for L03's case below (the copied bar pasted on itself would add no note): at bar 2, the edit bar
+ * offered « Coller mes. 6 » (seat t9-27), and the ruler lit another bar.
  */
 internal fun pasteBarInSight(clip: NoteClip, board: com.pocketstudio.model.NoteClipboard, bar: Int, left: Float, right: Float,
     barPx: Float, barTicks: Int, lastBar: Int): Int {
@@ -1606,8 +1607,6 @@ private fun ChipRow(label: String, help: Help? = null, content: @Composable () -
 @Composable
 internal fun isTablet(): Boolean = androidx.compose.ui.platform.LocalConfiguration.current.smallestScreenWidthDp >= 600
 
-/** A row of tools: one line that scrolls on a phone, wrapped lines on a tablet ([wrap]). */
-@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 /**
  * L03 (SONS-37): a « ? » first in the tool rows says what In time, 100 %, Paste, Legato, Humanize, Back in time and
  * As played do (their names alone did not say it).
@@ -1628,6 +1627,8 @@ private fun RollToolsHelp() {
     }
 }
 
+/** A row of tools: one line that scrolls on a phone, wrapped lines on a tablet ([wrap]). */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 private fun ToolRow(wrap: Boolean, spacing: androidx.compose.ui.unit.Dp = 6.dp, content: @Composable () -> Unit) {
     if (wrap) {

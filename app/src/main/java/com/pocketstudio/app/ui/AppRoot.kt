@@ -5082,10 +5082,10 @@ internal fun ghostNotes(p: Project, shown: Int): List<com.pocketstudio.model.Not
 internal fun acidPlays(p: Project): Boolean = p.allScenes.any { s -> s.acid.steps.take(s.acid.length.coerceAtLeast(0)).any { it.gate } }
 
 /**
- * « Mes pistes » of the Mode simple: the drums, the acid when it plays, every instrument and
+ * « Mes pistes » of the Mode simple: the drums, the acid when it plays (always at the [mix]), every instrument and
  * audio track, in everyday words, each with its mixer channel.
  */
-internal fun simpleTracks(p: Project, hideFirst: Boolean = false): List<SimpleTrack> {
+internal fun simpleTracks(p: Project, hideFirst: Boolean = false, mix: Boolean = false): List<SimpleTrack> {
     val channels = p.mixer.channels
     fun track(key: String, ch: Int, name: String, color: Color, pads: List<SimplePad> = emptyList()): SimpleTrack {
         val c = channels.getOrNull(ch) ?: com.pocketstudio.model.Channel()
@@ -5105,7 +5105,8 @@ internal fun simpleTracks(p: Project, hideFirst: Boolean = false): List<SimpleTr
     val firstHidden = hideFirst || p.firstTrackDeleted || (remix && com.pocketstudio.model.tuto.TutoChecks.blankFirst(p))
     return listOfNotNull(
         if (drumsEmpty) null else track(com.pocketstudio.model.SongPart.DRUMS, 0, tr("Batterie"), com.pocketstudio.app.live.DRUMS_COLOR, pads),
-        if (acidPlays) track(com.pocketstudio.model.SongPart.ACID, 1, tr("Acid 303"), com.pocketstudio.app.acid.AcidLook.Track) else null,
+        // CMA-38: the Mix shows every track, the 303 too before it plays a step.
+        if (acidPlays || mix) track(com.pocketstudio.model.SongPart.ACID, 1, tr("Acid 303"), com.pocketstudio.app.acid.AcidLook.Track) else null,
     ) + p.instrumentTracks.filter { !(firstHidden && it.id == 0) }.map { t ->
         track(com.pocketstudio.model.SongPart.inst(t.id), com.pocketstudio.model.InstrumentTrack.mixerChannel(t.id), com.pocketstudio.model.DefaultNames.shown(t.name), com.pocketstudio.ui.trackColor(t.color))
     } + p.audioTracks.map { t ->
@@ -5143,7 +5144,7 @@ private fun SimpleMixTab(vm: RhythmViewModel) {
     // Tour 5 « mixwake »: built again only when what it shows changes. « Ça sature » coming and going with the music
     // (read above for the tip) composed this tab again, and a new SimpleMixUi composed every strip again with it.
     val ui = remember(project, looping, alone, tip) {
-        val tracks = simpleTracks(project)
+        val tracks = simpleTracks(project, mix = true)
         com.pocketstudio.app.mixer.SimpleMixUi(
             projectName = com.pocketstudio.model.DefaultNames.shown(project.name),
             tracks = tracks,

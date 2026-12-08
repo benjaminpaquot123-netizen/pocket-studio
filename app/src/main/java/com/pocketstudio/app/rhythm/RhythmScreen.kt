@@ -816,6 +816,19 @@ private fun StepGrid(
         }
         padHandled = padPlayed
     }
+    // Lot TUTO-4, TUTOA-13 (tour 9, t9-21, t9-25: « le sélecteur de mesure caché sous l'en-tête »): the tuto scrolls its cells
+    // into view, then its « 2 mesures » makes the bar pages appear over them, under « Partie : A »; a page turned by the tuto
+    // left them there too. The cells come into view again with the bar choice over them, once it is there.
+    val spots = com.pocketstudio.app.learn.LocalSpots.current
+    // Only while this pad has cells left, keyed on the page chosen (not the one followed in play): a song played or a pad
+    // other than the tuto's never pulls the page back to the grid.
+    val reveal = tutoActive && bars > 1 && tutoLeft.isNotEmpty()
+    LaunchedEffect(reveal, chosenBar) {
+        if (reveal && spots != null) {
+            androidx.compose.runtime.withFrameNanos { }
+            com.pocketstudio.app.learn.revealTargets(spots, listOf("step_cells"))
+        }
+    }
     val chipColors = pillColors()
     NeonCard {
         // The sound on the pad now (« Kick de ma voix ») and the section being edited (the top bar

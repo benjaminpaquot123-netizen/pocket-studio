@@ -50,6 +50,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
@@ -108,6 +112,9 @@ private val CHIP_ORDER = listOf(3, 0, 1, 2)
 /** Where « Un bout » is shown across the curve (0.5: the middle): a little left, its « Fin » bar nearer a left thumb. */
 private const val SPAN_CENTRE = 0.4
 
+/** F20-B, CMA-05: how long a message after a send stays on its own (about four seconds, read twice over). */
+internal const val MESSAGE_SHOWN_MS = 4_000L
+
 @Composable
 fun CutScreen(
     ui: StemBoardUi,
@@ -129,6 +136,14 @@ fun CutScreen(
     val scope = rememberCoroutineScope()
     var finding by remember { mutableStateOf(false) }
     var note by remember { mutableStateOf<String?>(null) }
+    // F20-B, CMA-05 (its acceptance sentence wins over tour 8 R): a message after a send leaves alone after a few
+    // seconds, or at the end of the next touch; « OK » still closes it sooner. A work under way (busy) stays.
+    LaunchedEffect(message, busy) {
+        if (message != null && busy == null) {
+            kotlinx.coroutines.delay(MESSAGE_SHOWN_MS)
+            actions.dismissMessage()
+        }
+    }
 
     /** Auto cuts [mode] on the part shown (the whole song when nothing is zoomed). */
     fun autoCut(mode: AutoCut, whole: Boolean = false) {
@@ -204,7 +219,18 @@ fun CutScreen(
     }
 
     CompositionLocalProvider(LocalFolding provides false) {
-        androidx.compose.foundation.layout.BoxWithConstraints(modifier.fillMaxSize().background(Neon.Background).testTag("cut_screen")) {
+        androidx.compose.foundation.layout.BoxWithConstraints(modifier.fillMaxSize().background(Neon.Background).testTag("cut_screen")
+            .pointerInput(actions) {
+                // The next touch, once lifted, takes the message away (never consumed: the touch does its own work too).
+                awaitEachGesture {
+                    awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+                    do {
+                        val e = awaitPointerEvent(PointerEventPass.Initial)
+                    } while (e.changes.any { it.pressed })
+                    val w = work.value
+                    if (w.message != null && w.busy == null) actions.dismissMessage()
+                }
+            }) {
             // The phone turned (little height): the curve on the left, the buttons on the right.
             val wide = maxWidth > maxHeight && maxHeight < 560.dp
             // Audit ultra round 3, zone 1, n° 9 (seat B c, Mode simple, phone): under the app's bars the curve had ~250 dp;

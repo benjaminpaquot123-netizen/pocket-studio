@@ -278,7 +278,7 @@ fun MixerScreen(
         NeonCard(Modifier.bringIntoViewRequester(masterCard).spot("mixer_master"), accent = if (focus == Where.Master) Neon.Amber else Neon.Cyan) {
             SectionLabel(tr("Sortie générale"), help = Glossary.MASTER)
             // How loud it is, in a word and a number; the units are under « Détails » (MasterLoudnessPanel).
-            LoudnessChip(loudness)
+            LoudnessChip(loudness, aim = chipAim(target, styleLufs, freeLufs, styleName))
             // What goes into the limiter (red above −1 dBFS, where it starts to work), not what is left after it.
             MasterMeter { meters().getOrElse(MASTER_IN_METER) { 0f } }
             MasterGain(masterDb, actions.setMasterDb)

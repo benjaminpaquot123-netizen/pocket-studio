@@ -41,11 +41,17 @@ internal fun loudnessText(value: Float): String =
     if (value <= NativeEngine.LOUDNESS_NONE + 1f || !value.isFinite()) "—" else LoudnessTargets.format(value.toDouble())
 
 /** « Volume −8,1 LUFS · fort, comme en club »: the master's short-term loudness, in a number with its unit (REV-249) and in words. */
-internal fun loudnessChipText(values: FloatArray): String {
+internal fun loudnessChipText(values: FloatArray, aim: String? = null): String {
     val lufs = values.getOrElse(NativeEngine.LOUDNESS_SHORT_TERM) { NativeEngine.LOUDNESS_NONE }
     val text = loudnessText(lufs)
+    // Lot F35, SEA-67-bis: with a target, the chip names it and its level (« visé : Club · −8 LUFS »), read or not yet.
+    if (aim != null) return if (text == "—") tr("Volume : — · visé : %s", aim) else tr("Volume %1\$s LUFS · visé : %2\$s", text, aim)
     return if (text == "—") tr("Volume : —") else tr("Volume %1\$s · %2\$s", "$text LUFS", Loudness.describe(lufs.toDouble()))
 }
+
+/** The target the chip names (« Club · −8 LUFS », « Auto (Techno) · −9 LUFS »), null without one. */
+internal fun chipAim(choice: TargetChoice, styleLufs: Float, freeLufs: Float?, styleName: String?): String? =
+    if (choice == TargetChoice.OFF) null else targetChipLabel(choice, LoudnessTargets.shown(choice, styleLufs, freeLufs), styleName)
 
 /** « −8,1 LUFS · TP −1,2 dBTP »: the master's short-term loudness and its true peak since ▶, each with its unit (REV-249). */
 internal fun loudnessDetailsText(values: FloatArray): String {
@@ -77,9 +83,9 @@ class PeakHold(private val readings: Int = 20) {
  * [PeakHold] in the ViewModel): a clip light. [values] is read when the text changes, not at each reading.
  */
 @Composable
-internal fun LoudnessChip(values: () -> FloatArray, modifier: Modifier = Modifier) {
+internal fun LoudnessChip(values: () -> FloatArray, modifier: Modifier = Modifier, aim: String? = null) {
     // Tour 5 « mixwake »: a new text 4 times a second at most (not at each reading), drawn in a layer of its own.
-    val text by com.pocketstudio.ui.rememberChangesEvery(NUMBER_EVERY_MS, values) { loudnessChipText(values()) }
+    val text by com.pocketstudio.ui.rememberChangesEvery(NUMBER_EVERY_MS, values, aim) { loudnessChipText(values(), aim) }
     val hot by com.pocketstudio.ui.rememberChangesOf(values) { values().getOrElse(NativeEngine.LOUDNESS_RECENT_PEAK) { -100f } > -1f }
     Text(
         text, style = MonoStyle, color = if (hot) Neon.Amber else Neon.Cyan,

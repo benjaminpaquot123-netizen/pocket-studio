@@ -65,6 +65,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -268,6 +269,7 @@ fun SessionScreen(
         spacing = 12.dp,
         first = {
             top?.invoke()
+            if (!arrangeOnly) RemixBack(ui)
             if (entries) LiveEntry(actions.openLive)
             if (entries) TimelineEntry(ui, actions)
             SongCard(ui, actions, simple, rename = { renaming = it })
@@ -284,6 +286,7 @@ fun SessionScreen(
         // A phone keeps its order: the ways to Live and to the timeline, the song, the scenes, then the live tools.
         phone = {
             top?.invoke()
+            if (!arrangeOnly) RemixBack(ui)
             if (entries) LiveEntry(actions.openLive)
             if (entries) TimelineEntry(ui, actions)
             // The Mode simple: the tracks first (their sounds and volumes, what a beginner changes), then the parts.
@@ -296,6 +299,33 @@ fun SessionScreen(
         },
     )
     renaming?.let { i -> RenameSceneDialog(i, ui.label(i), onDone = { label -> actions.rename(i, label); renaming = null }, onDismiss = { renaming = null }) }
+}
+
+/**
+ * F53-C, CMA-09: the way back to the Remix under way (a song in this project, or a separation running), on top of
+ * « Ma chanson »; it opens the Remix page as the separation's notification does. No remix: nothing.
+ */
+@Composable
+private fun RemixBack(ui: SessionScreenUi) {
+    val job by com.pocketstudio.app.remix.SeparationJob.state.collectAsState()
+    val inSong = ui.rows.firstOrNull { it.key == com.pocketstudio.model.SongPart.REMIX || com.pocketstudio.model.Remix.stemOfKey(it.key) != null }
+    val name = when (val s = job) {
+        is com.pocketstudio.app.remix.SeparationState.Decoding -> s.name
+        is com.pocketstudio.app.remix.SeparationState.Separating -> s.name
+        is com.pocketstudio.app.remix.SeparationState.Analysing -> s.name
+        is com.pocketstudio.app.remix.SeparationState.Done -> s.set.name
+        is com.pocketstudio.app.remix.SeparationState.DownloadingModel -> ""
+        else -> inSong?.name ?: return
+    }
+    val label = if (name.isBlank()) tr("Remix") else tr("Remix · %s", name)
+    OutlinedButton(
+        onClick = com.pocketstudio.app.remix.SeparationJob::requestOpen,
+        modifier = Modifier.pressScale().fillMaxWidth().heightIn(min = 48.dp).testTag("session_back_remix"),
+    ) {
+        Icon(Icons.Filled.GraphicEq, contentDescription = null, tint = Neon.Magenta)
+        Text(label, Modifier.weight(1f).padding(horizontal = 8.dp), maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
+    }
 }
 
 /** The way to the Live page: one wide button, on top. */

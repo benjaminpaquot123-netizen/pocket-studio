@@ -649,6 +649,9 @@ internal fun nextStep(card: GuideCardUi, choices: List<GuideOptionUi>, opens: Li
         canAlone && !alone -> tr("À toi : écoute ce son tout seul, puis décide.")
         canAlone && first != null -> tr("À toi : il te plaît ? Touche « %s ».", first.label)
         first != null -> tr("À toi : touche « %s ».", first.label)
+        // F57, TUTOA-44: arranging the parts says the gesture after the screen (its card's « why » alone was missed).
+        card.id == "start.arrange" && opens.isNotEmpty() ->
+            tr("À toi : touche « %s », puis garde le doigt sur une partie pour lui ajouter un Fill, un Break ou une Montée.", opens.first().label)
         opens.isNotEmpty() -> tr("À toi : touche « %s ».", opens.first().label)
         else -> null
     }

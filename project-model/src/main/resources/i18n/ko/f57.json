@@ -1,5 +1,6 @@
 {
   "Remettre les réglages par défaut ?": "설정을 기본값으로 되돌릴까요?",
   "L'affichage, les noms des notes, le toucher et le son reprennent leurs réglages de départ. Ta langue, ton mode et tes effets favoris restent.": "화면, 음 이름, 터치, 소리가 처음 설정으로 돌아가요. 언어, 모드, 즐겨찾는 효과는 그대로예요.",
-  "C'est fait : l'affichage, les noms des notes, le toucher et le son sont revenus à leurs réglages de départ.": "완료했어요: 화면, 음 이름, 터치, 소리가 처음 설정으로 돌아갔어요."
+  "C'est fait : l'affichage, les noms des notes, le toucher et le son sont revenus à leurs réglages de départ.": "완료했어요: 화면, 음 이름, 터치, 소리가 처음 설정으로 돌아갔어요.",
+  "À toi : touche « %s », puis garde le doigt sur une partie pour lui ajouter un Fill, un Break ou une Montée.": "이제 해 볼 차례예요: “%s”을(를) 누르고, 파트를 길게 눌러 필인, 브레이크, 빌드업을 넣어 보세요."
 }

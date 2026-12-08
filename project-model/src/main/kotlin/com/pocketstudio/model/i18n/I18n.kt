@@ -204,6 +204,8 @@ object I18n {
         // Lot F24: the welcome's microphone card (a whole verse, nothing built first).
         "f24",
         "f51",
+        // Lot F52: the Remix parts' state for TalkBack, the model's download that names the song.
+        "f52",
     )
 
     @Volatile

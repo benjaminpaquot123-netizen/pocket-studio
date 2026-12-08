@@ -26,6 +26,10 @@ import androidx.compose.material.icons.filled.ContentCut
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.runtime.remember
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.drawText
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Delete
@@ -257,11 +261,23 @@ fun RemixScreen(
     var modelAsk by rememberSaveable { mutableStateOf<String?>(null) }
     val context = androidx.compose.ui.platform.LocalContext.current
     val pick: () -> Unit = { if (ui.modelInstalled) actions.pickSong() else modelAsk = MODEL_ASK_PICK }
-    val download: () -> Unit = { if (onMobileData(context)) modelAsk = MODEL_ASK_DOWNLOAD else actions.downloadModel() }
+    // Lot F52, DIALOG-57: the download alone opens the song's choice once the model is in (not after a cancel or a failure).
+    // 0: nothing asked; 1: download asked; 2: the download was seen under way (only a real download ends in the choice).
+    var pickWhenReady by rememberSaveable { mutableStateOf(0) }
+    val downloadThenPick: () -> Unit = { pickWhenReady = 1; actions.downloadModel() }
+    val download: () -> Unit = { if (onMobileData(context)) modelAsk = MODEL_ASK_DOWNLOAD else downloadThenPick() }
+    androidx.compose.runtime.LaunchedEffect(pickWhenReady, ui.modelInstalled, ui.state) {
+        if (pickWhenReady == 0) return@LaunchedEffect
+        when {
+            ui.state is SeparationState.Failed || ui.state is SeparationState.Cancelled -> pickWhenReady = 0
+            ui.state is SeparationState.DownloadingModel -> pickWhenReady = 2
+            pickWhenReady == 2 && ui.modelInstalled && ui.state == SeparationState.Idle -> { pickWhenReady = 0; actions.pickSong() }
+        }
+    }
     modelAsk?.let { asked ->
         ModelAskDialog(
             pick = asked == MODEL_ASK_PICK, mobileData = onMobileData(context),
-            confirm = { modelAsk = null; if (asked == MODEL_ASK_PICK) actions.pickSong() else actions.downloadModel() },
+            confirm = { modelAsk = null; if (asked == MODEL_ASK_PICK) actions.pickSong() else downloadThenPick() },
             dismiss = { modelAsk = null },
         )
     }
@@ -393,13 +409,16 @@ private fun RemixPanes(
     // Nothing separated yet: one column at a reading width.
     // Tour 10, T10 (Remix): on a lying tablet the columns are short; they sit centred in the screen's height instead
     // of leaving a band of empty background under them.
+    // Lot F52, CMA-16 (tour 6, Ba-2 #51: « ✂ Cortar lo que quiero » under « ✂ Cortar la canción »): while the thumb row
+    // cuts the project's song, no other card repeats a ✂; another song goes in by « Jouer avec mon morceau », then the ✂.
+    val thumbCuts = ui.board != null && !ui.home && ui.remix.setId != null
     val cards: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit = {
         ui.sets.forEach { set ->
             StemCard(
                 set, ui.preview?.takeIf { it.setId == set.id }, !ui.home && ui.remix.setId == set.id, actions, projectLine(ui).takeIf { !ui.home }, ui.home,
                 // Control Ba-2 (A8): the song in the project with its stems in gets « Découper la chanson » from the
                 // thumb row below; its card does not repeat it as « Découper ce que je veux » (one button per action).
-                cut = { cutSong(set) }.takeIf { !ui.home && !(ui.remix.setId == set.id && ui.board?.setId == set.id) },
+                cut = { cutSong(set) }.takeIf { !ui.home && !thumbCuts && !(ui.remix.setId == set.id && ui.board?.setId == set.id) },
                 cutWaiting = cutFor == set.id && ui.remix.setId == set.id,
                 cutAtThumb = set.id == thumbSong,
             )
@@ -461,7 +480,11 @@ private fun RemixStart(ui: RemixUi, actions: RemixActions, openBoard: () -> Unit
         var modelDownloaded by rememberSaveable { mutableStateOf(false) }
         if (ui.state is SeparationState.DownloadingModel) modelDownloaded = true
         when (val s = ui.state) {
-            is SeparationState.DownloadingModel -> Progress(tr("Téléchargement du modèle… %d %%", (s.progress * 100).roundToInt()), s.progress, actions.cancel)
+            is SeparationState.DownloadingModel -> Progress(
+                s.name?.let { tr("Téléchargement du modèle pour « %s »… %d %%", it, (s.progress * 100).roundToInt()) }
+                    ?: tr("Téléchargement du modèle… %d %%", (s.progress * 100).roundToInt()),
+                s.progress, actions.cancel,
+            )
             // REMIX-R, CMA-19: one bar from the reading to the tempo, only forward ([SeparationBar]).
             is SeparationState.Decoding -> Progress(tr("Lecture de « %s »…", s.name), SeparationBar.fraction(s), actions.cancel)
             is SeparationState.Separating -> Progress(
@@ -518,7 +541,7 @@ private fun RemixStart(ui: RemixUi, actions: RemixActions, openBoard: () -> Unit
                 }
                 Text(
                     tr("%d minutes au maximum. Les %d dernières chansons séparées sont gardées, et celles qu'un de tes morceaux utilise.", SeparationService.MAX_SECONDS / 60, StemStore.KEEP),
-                    style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
+                    style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.testTag("remix_keep"),
                 )
             }
         }
@@ -545,13 +568,14 @@ private fun ModelAskDialog(pick: Boolean, mobileData: Boolean, confirm: () -> Un
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(tr("Pour séparer une chanson, l'appli télécharge d'abord son modèle : %s, une seule fois.", size))
+                Text(tr("Ensuite, l'appli sépare ta chanson en batterie, basse, voix et le reste : de quoi faire ton remix."))
                 if (mobileData) Text(tr("Tu n'es pas en Wi-Fi : ces %s seront pris sur ton forfait mobile.", size), color = Neon.Amber)
                 else Text(tr("Tu es en Wi-Fi."), color = Neon.TextSecondary)
             }
         },
         confirmButton = {
             Button(onClick = confirm, modifier = Modifier.testTag("remix_model_ask_ok")) {
-                Text(if (pick) tr("Télécharger, puis choisir la chanson") else tr("Télécharger"))
+                Text(if (pick) tr("Choisir la chanson, puis télécharger le modèle") else tr("Télécharger"))
             }
         },
         dismissButton = { TextButton(onClick = dismiss, modifier = Modifier.testTag("remix_model_ask_later")) { Text(tr("Plus tard")) } },
@@ -1001,10 +1025,13 @@ private fun StemCard(
                     border = androidx.compose.foundation.BorderStroke(1.dp, if (on) Neon.Acid else Neon.Outline),
                     shape = RoundedCornerShape(10.dp),
                     contentPadding = androidx.compose.foundation.layout.PaddingValues(2.dp),
-                    modifier = Modifier.weight(1f).height(56.dp).testTag("stem_${set.id}_$stem"),
+                    // Lot F52, DIALOG-54: TalkBack says whether the part plays (« Active ») or is muted (« Coupée »).
+                    modifier = Modifier.weight(1f).height(56.dp).testTag("stem_${set.id}_$stem").semantics {
+                        role = Role.Switch
+                        stateDescription = if (on) tr("Active") else tr("Coupée")
+                    },
                 ) {
-                    Text(StemStore.label(stem), fontSize
- = 13.sp, maxLines = 1, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                    Text(StemStore.label(stem), fontSize = 13.sp, maxLines = 1, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
                 }
             }
         }

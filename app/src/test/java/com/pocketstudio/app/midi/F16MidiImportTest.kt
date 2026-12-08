@@ -25,7 +25,7 @@ class F16MidiImportTest {
     @Test
     fun theMidiPageHasAButtonToImportAMidiFile() {
         compose.setContent { PocketStudioTheme { MidiScreen(MidiUi(), MidiActions()) } }
-        compose.onNodeWithText("Fichier MIDI").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Fichier MIDI", ignoreCase = true, useUnmergedTree = true).performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("midi_import").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Importer des notes", useUnmergedTree = true).assertIsDisplayed()
     }

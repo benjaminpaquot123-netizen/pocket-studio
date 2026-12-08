@@ -48,6 +48,8 @@ class MidiActions(
     val scanBluetooth: () -> Unit = {},
     val setFollowClock: (Boolean) -> Unit = {},
     val setSendClock: (Boolean) -> Unit = {},
+    /** « Importer des notes »: a MIDI file's notes into the current scene (null: the song's own view model does it). */
+    val importMidi: ((android.net.Uri) -> Unit)? = null,
 )
 
 /** MIDI learn: knobs already mapped, settings that can be, the one waiting for a knob. */
@@ -110,6 +112,7 @@ fun MidiScreen(
                     style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
                 )
             }
+            MidiFileCard(actions)
             controller?.invoke()
             NeonCard {
                 SectionLabel(tr("Horloge"))
@@ -135,6 +138,37 @@ fun MidiScreen(
             autoKnobs?.invoke()
             LearnCard(learn)
         }
+    }
+}
+
+/**
+ * F16, LP-62: a MIDI file imported from the MIDI page too (it was only in the Synthé's « Importer des notes »), with or
+ * without a keyboard: its notes go into the current scene (piano roll, drum pads, tempo), as from the Synthé.
+ */
+@Composable
+private fun MidiFileCard(actions: MidiActions) {
+    val owner = androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner.current
+    val pick = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.OpenDocument(),
+    ) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        val import = actions.importMidi
+        if (import != null) {
+            import(uri)
+        } else if (owner != null) {
+            // The same view model as the app's (one store, no navigation graph): the import lands in the song shown.
+            androidx.lifecycle.ViewModelProvider(owner)[com.pocketstudio.app.rhythm.RhythmViewModel::class.java].importMidi(uri)
+        }
+    }
+    NeonCard {
+        SectionLabel(tr("Fichier MIDI"))
+        OutlinedButton(
+            onClick = { pick.launch(arrayOf("audio/midi", "audio/x-midi", "application/x-midi", "application/octet-stream")) },
+            modifier = Modifier.fillMaxWidth().testTag("midi_import"),
+        ) {
+            Text(tr("Importer des notes"))
+        }
+        Text(tr("  Un fichier MIDI (.mid)"), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
     }
 }
 

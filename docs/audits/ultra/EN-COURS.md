@@ -116,12 +116,8 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-08 · paquet 9 : CI 1071 rouge (Unit tests (shard 3/6), Unit tests (shard 1/6), Build, unit tests, screenshots) ; juge 166 (avant 166) ; captures 78 périmées
-  - tête : bd2d8101 · paquet suivant : fermé tant que ce n'est pas vert
-  - CI 1071 : Unit tests (shard 3/6) : rouge
-  - CI 1071 : Unit tests (shard 1/6) : rouge
-  - CI 1071 : Build, unit tests, screenshots : rouge
-  - CI 1071 : Publish APK : sauté
+- 2026-12-08 · paquet 9 : CI 1072 verte ; juge 166 (avant 166) ; captures 78 périmées
+  - tête : 5c1a1391 · paquet suivant : fermé tant que ce n'est pas vert
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
   - captures 78 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
@@ -367,3 +363,4 @@
 - 08:40 · F40 fini 7b53ef02 (7,31 $) : SEA-15, SEA-20, SEA-23, SEA-17 (flèche de la liste) faits ; bloqués : SEA-17 carte Mes pistes (AppSpaces.kt:609 + Components.kt foldToggle, lot BARRE suivant), clés orphelines parts.json ; rouge connu CountWordsTest depuis F39 909f3783. F41 ouvert (session_014RxrDKuvJK5PxrMC2ZBXSV, eq/l33-f41, base F40 ; CHAINE-VERTE (f38b dans AREAS, CountWordsTest, orphelines), SEA-33, SEA-34, SEA-68 ; reste F41 : SEA-85, TUTOB-54, SEA-50, SEA-51, DIALOG-35). Équipes : C08, CŒUR-R, F48, F44, F41.
 - 08:44 · F48 fini 4aa19112 (5,75 $) : SONS-53 fait ; TUTOB-47 garde (reste dans TutoChecks.kt:2901, lot tuto) ; CMA-37 garde (réglé par F112) ; CMA-29 bloqué (AppRoot.kt:2756 snackbarHost + DoneBar.kt:45, lot coquille). Leçon : une base d'avant le rangement de CAUSE-PAQUETS-ROUGES.md ne voit pas la liste → les fiches donnent le chemin par l'intégration. F49 ouvert (session_014RxrDMJnFNM1aww9s1LG9g, eq/l33-f49, base F48 ; SONS-36, SONS-51, DIALOG-103, SONS-47 ; reste F48 : SONS-32, SONS-35). Équipes : C08, CŒUR-R, F44, F41, F49.
 - 08:50 · C08 fini 244cfe5d (6,50 $) : LP-33, SEA-02, SEA-03 faits ; DIALOG-39 onglet Morceau garde. Paquet cœur : attend CŒUR-R. C09 ouvert (session_014RxrDNJBoWCymt6TKjFYik, eq/l33-c09, base C08 ; CMA-29, SEA-04, SONS-87, SEA-40 ; AppRoot.kt, DoneBar.kt). Équipes : CŒUR-R, F44, F41, F49, C09.
+- 08:56 · Paquet l33i vert (CI 1072, tête 5c1a1391) : entré dans l'intégration (F30, F31, F31-B, I18R, L33I-R). CŒUR-R fini 7f936e93 (4,42 $) : NOTECH-C04, RECBAR-48, OPENPADS-SEA80, RENAME-IDLE, garde-transverse.sh faits ; C04UndoSaysWhatTest:42 réglé au paquet. Paquet cœur 2 (C05→C08 + CŒUR-R + intégration) : eq/paquet-coeur2, CI lancée. Équipes : F44, F41, F49, C09 (+1 à ouvrir).

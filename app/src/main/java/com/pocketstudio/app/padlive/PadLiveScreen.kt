@@ -726,10 +726,11 @@ private fun PadLivePad(
                         if (waitForUpOrCancellation() != null) emptyNow()
                         return@awaitEachGesture
                     }
-                    // The corner's word (its settings) is read here, from the pad's own touch: a small
+                    // The settings button (top left) is read here, from the pad's own touch: a small
                     // clickable there got the 48 dp touch room of its own and reached the pad's middle.
+                    // LP-51 (F45-B): only that small button; the rest of the top plays the pad, word included.
                     val corner = padCorner(size.width.toDp(), size.height.toDp())
-                    if (down.position.x >= size.width - corner.first.toPx() && down.position.y <= corner.second.toPx()) {
+                    if (down.position.x <= corner.first.toPx() && down.position.y <= corner.second.toPx()) {
                         if (waitForUpOrCancellation() != null) settingsNow()
                         return@awaitEachGesture
                     }
@@ -761,13 +762,13 @@ private fun PadLivePad(
             Text("+", Modifier.align(Alignment.Center), color = Neon.TextSecondary.copy(alpha = 0.55f), fontSize = 26.sp, fontWeight = FontWeight.Light)
             return@Box
         }
-        // How it plays, in the corner: a touch there opens its settings (read by the pad's own touch above).
-        // Audit ultra round 1, n° 7: on a phone lying down the pads are low, and the corner reached their
-        // middle (a touch to play opened the settings): at most a third of the pad's height ([padCorner]).
+        // Its settings: a small button of its own, top left, that shows (read by the pad's own touch above).
+        // LP-51 (F45-B): the whole top right corner opened them, a touch on the top of a pad played nothing.
+        // Audit ultra round 1, n° 7: never down to the middle of a low pad ([padCorner]).
         BoxWithConstraints(Modifier.matchParentSize()) {
         val corner = padCorner(maxWidth, maxHeight)
         Box(
-            Modifier.align(Alignment.TopEnd).size(width = corner.first, height = corner.second)
+            Modifier.align(Alignment.TopStart).size(width = corner.first, height = corner.second)
                 // Round 3, n° 7: a spoken name, not only an action label (TalkBack read « bouton », 16 times a page).
                 .semantics {
                     contentDescription = tr("Réglages du pad") + ", " + tr("pad %s", padName(pad))
@@ -775,14 +776,21 @@ private fun PadLivePad(
                     onClick(tr("Réglages du pad")) { settings(); true }
                 }
                 .testTag("padlive_mode_$pad"),
-        )
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                Icons.Filled.Tune, contentDescription = null, tint = Neon.TextPrimary,
+                modifier = Modifier.size(minOf(18.dp, corner.first - 6.dp, corner.second - 6.dp).coerceAtLeast(8.dp))
+                    .clip(RoundedCornerShape(5.dp)).background(com.pocketstudio.ui.PadWordScrim).padding(2.dp),
+            )
+        }
         // Audit stage 1: one line that gets smaller (« przytrzymaj », « uderzenie · 1 » lost their end, word by word).
         // Relecture tour 1 (intégration): drawn over the pad's width, not the touch corner's alone (« coup · 1 » was « coup… »);
         // the corner (its touch, read above) stays where it was, under the word's end.
         com.pocketstudio.ui.FitText(
             modeWord(PadLive.modeOf(clip)) + if (clip.group > 0) " · ${clip.group}" else "",
             // On a dark veil: readable (WCAG AA) over the pad's light top too (audit stages 1 and 5: 2.2 to 3.4:1 before).
-            Modifier.align(Alignment.TopEnd).widthIn(max = (maxWidth - 12.dp).coerceAtLeast(corner.first))
+            Modifier.align(Alignment.TopEnd).widthIn(max = (maxWidth - corner.first - 6.dp).coerceAtLeast(24.dp))
                 .padding(top = 4.dp, end = 6.dp).clip(RoundedCornerShape(6.dp)).background(com.pocketstudio.ui.PadWordScrim)
                 .padding(horizontal = 4.dp).testTag("padlive_word_$pad"),
             MaterialTheme.typography.labelSmall, color = Neon.TextPrimary, min = 8.sp, textAlign = androidx.compose.ui.text.style.TextAlign.End,
@@ -804,9 +812,12 @@ private fun PadLivePad(
     }
 }
 
-/** The corner of a pad [w] × [h] whose touch opens its settings: never down to its middle (audit ultra round 1, n° 7). */
+/**
+ * The small top left button of a pad [w] × [h] whose touch opens its settings: never down to its middle
+ * (audit ultra round 1, n° 7), never the whole top (LP-51: the top of a pad plays it).
+ */
 internal fun padCorner(w: androidx.compose.ui.unit.Dp, h: androidx.compose.ui.unit.Dp): Pair<androidx.compose.ui.unit.Dp, androidx.compose.ui.unit.Dp> =
-    minOf(64.dp, w * 0.6f) to minOf(36.dp, h * 0.32f)
+    minOf(28.dp, w * 0.3f) to minOf(28.dp, h * 0.3f)
 
 /** A pad's mode in one small word (the mockup's « boucle », « coup », « tenir »). */
 internal fun modeWord(mode: PadMode): String = when (mode) {
@@ -893,7 +904,7 @@ internal fun riserWords(bars: Int): String = com.pocketstudio.model.i18n.trCount
  * (window coordinates, null: let go) and its place across the button (0..1).
  */
 @Composable
-private fun HeldEffect(
+internal fun HeldEffect(
     title: String,
     line: String,
     tag: String,
@@ -1061,18 +1072,18 @@ private fun MoreRow(ui: PadLiveUi, actions: PadLiveActions, party: () -> Unit, u
  * the pads, the music and its bars stop (RhythmViewModel.cutEverything).
  */
 @Composable
-private fun StopAllButton(stop: () -> Unit) {
+internal fun StopAllButton(stop: () -> Unit, tag: String = "padlive_stop_all") {
     val shape = RoundedCornerShape(16.dp)
     Column(
         Modifier.width(STOP_ALL_WIDTH).heightIn(min = 52.dp).clip(shape).background(Neon.Red)
             .clickable(role = Role.Button, onClick = stop).padding(horizontal = 4.dp, vertical = 4.dp)
-            .testTag("padlive_stop_all"),
+            .testTag(tag),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
         Icon(Icons.Filled.Stop, contentDescription = null, tint = Color.Black, modifier = Modifier.size(22.dp))
         com.pocketstudio.ui.FitText(
-            tr("Tout couper"), Modifier.fillMaxWidth().testTag("padlive_stop_all_words"), MaterialTheme.typography.labelSmall,
+            tr("Tout couper"), Modifier.fillMaxWidth().testTag("${tag}_words"), MaterialTheme.typography.labelSmall,
             color = Color.Black, maxLines = 2, min = 8.sp, textAlign = androidx.compose.ui.text.style.TextAlign.Center,
         )
     }

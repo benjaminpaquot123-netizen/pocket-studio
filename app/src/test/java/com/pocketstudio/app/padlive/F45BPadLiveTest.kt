@@ -71,6 +71,7 @@ class F45BPadLiveTest {
             }
         }
         // The settings keep their own small button on the pad (it replaces the corner's word of PadLiveLyingTapTest).
+        done.clear()
         compose.onNodeWithTag("padlive_mode_1").performTouchInput { down(center); up() }
         compose.waitForIdle()
         compose.onNodeWithTag("padlive_settings").assertExists()

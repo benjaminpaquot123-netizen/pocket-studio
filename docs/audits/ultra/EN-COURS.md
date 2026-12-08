@@ -116,8 +116,8 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-08 · paquet 9 : CI 1063 verte ; juge 166 (avant 166) ; captures 48 périmées
-  - tête : d0e0a3ba · paquet suivant : fermé tant que ce n'est pas vert
+- 2026-12-08 · paquet 9 : CI 1065 verte ; juge 166 (avant 166) ; captures 48 périmées
+  - tête : 6f03168f · paquet suivant : fermé tant que ce n'est pas vert
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
   - captures 48 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
@@ -318,3 +318,7 @@
 - 2026-12-08 03:28 UTC · F21 fini 050db4e4d (coût 5,91 $) : DIALOG-73, DIALOG-53, DIALOG-52 tentés ; CMA-08 non reproduit (garde F21SongNotEmptyAfterRemixTest) ; reste mineur SeparationService.kt:279 (annuler tout à la fin → « terminé »). Attend un paquet (avec C02, F20-B). F22 RYTHME 1 ouvert (session_014RxrDPAfA5ajbXFjkDHgPB, eq/l33-f22, base 406b89f86 ; DIALOG-58, TUTOA-53, SONS-19, SONS-22 ; restent SONS-18, SONS-79). Ouvertes : C02, F20-B, F22.
 - 2026-12-08 · Paquet l33f CI 1063 VERTE (juge 166/166 ; 48 captures périmées non bloquantes → un lot CAPTURES de réenregistrement à prévoir) → entré par le portail.
 - 2026-12-08 03:42 UTC : F22 fini 3542ae61 (4,85 $ ; SONS-19 tenté, TUTOA-53 et SONS-22 non reproduits ; DIALOG-58 bloqué tuto → F23). F23 ouvert (TUTO 2 : TUTOB-66, TUTOB-33, DIALOG-58), session_014RxrDP3ubEBuwVa2WWAf4C, eq/l33-f23. Attente de paquet : F21, F22.
+- 2026-12-08 03:46 UTC : C02 fini fa06539b (8,15 $ ; DIALOG-131, CMA-85, CMA-86, CMA-87 tentés). Paquet l33g (C02 + F21 + F22, intégration d3352ab67+) construit à 002cab304, CI lancée. C03 ouvert (cœur : CMA-13, SEA-26, LP-60, SEA-60), session_014RxrDN8Rg3HKXspMhKRLGZ, eq/l33-c03 (base C02). DIALOG-71 (ChordTrack.kt + VM) → C04.
+- 2026-12-08 04:05 UTC : F23 fini 8de70585 (6,44 $ ; DIALOG-58, TUTOB-66 tentés ; TUTOB-33 reste A bloqué : traductions tuto_techno.json). Attente de paquet : F23 (tuto : balayage tuto-sweep avant entrée). F24 ouvert (ACCUEIL 2 : SEA-78, SEA-80, DIALOG-109, DIALOG-30), session_014RxrDL59RspEk4ovuqbdrW, eq/l33-f24. Reste F24-B : DIALOG-31, DIALOG-32.
+- 2026-12-08 04:06 UTC : F20-B fini 405c8e40 (9,19 $ ; au paquet, ajouter KNOWN_SKIPS "com.pocketstudio.app.remix.CutF20bThumbTest": 3). Attente de paquet : F20-B, F23. F28 ouvert (BARRE 4 : CMA-45, DIALOG-100, DIALOG-59, DIALOG-61), session_014RxrDP2dx9UbouP6jFZB84, eq/l33-f28. F26/F27 attendent la fin de C03 (ThumbBar.kt).
+- 2026-12-08 04:2x UTC : l33d CI 1065 verte, entré (1e2e617a8). l33g : intégration fusionnée, CI relancée.

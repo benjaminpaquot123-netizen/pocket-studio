@@ -282,8 +282,21 @@ internal fun shelfSearch(shelves: List<SoundShelf>, query: String): List<SoundOp
         val name = o.name.substringBefore(" · ")
         val pack = o.name.substringAfter(" · ", "")
         // Round 3, n° 33: as the app shows it, its everyday word too, accents not counted.
-        nameFound(q, name) || listOf(pack, tr(pack)).any { q in it.lowercase() }
+        nameFound(q, name) || listOf(pack, tr(pack)).any { q in it.lowercase() } || describedAs(q, name)
     }
+}
+
+/**
+ * DIALOG-78 (lot F10): a sound found by what its instrument is made of, in the language (« keman », the violins in
+ * Turkish, finds « Cordes »), from the instrument's own description.
+ */
+private fun describedAs(query: String, name: String): Boolean {
+    val entry = com.pocketstudio.model.MultiInstruments.KNOWN.firstOrNull { it.name == name } ?: return false
+    val words = com.pocketstudio.model.PackSearch.fold(query).split(' ').filter { it.isNotBlank() }
+    // The entry's description (MultiInstruments.KNOWN, checked by ModelTextsTest), searched as it reads in every language.
+    val title = entry.description
+    val text = listOf(title, tr(title)).joinToString(" ") { com.pocketstudio.model.PackSearch.fold(it) }
+    return words.isNotEmpty() && words.all { it in text }
 }
 
 class ShelfBrowserActions(

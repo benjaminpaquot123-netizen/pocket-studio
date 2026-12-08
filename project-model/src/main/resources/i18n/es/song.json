@@ -401,5 +401,7 @@
   "Le micro ne répond pas : réessaie.": "El micro no responde: inténtalo otra vez.",
   "Vider la case": "Vaciar la casilla",
   "Annuler possible": "Se puede deshacer",
-  "− / + : répétitions. Gris : durée fixée (conseillée ou Live) ou 1 seule fois.": "− / + : repeticiones. Gris: duración fija (sugerida o Live) o 1 sola vez."
+  "− / + : répétitions. Gris : durée fixée (conseillée ou Live) ou 1 seule fois.": "− / + : repeticiones. Gris: duración fija (sugerida o Live) o 1 sola vez.",
+  "Le morceau écrit par la prise et sa piste « Pads live » seront effacés.": "Se borrarán la canción escrita por la toma y su pista “Pads live”.",
+  "Touche ● pour enregistrer ta prise.": "Toca ● para grabar tu toma."
 }

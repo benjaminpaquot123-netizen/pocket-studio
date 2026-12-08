@@ -13,6 +13,8 @@ object LiveSlots {
     /** + audio track id (0..3). */
     const val AUDIO = 10
     const val REMIX = 14
+    /** The remix's strip in Mix. */
+    const val REMIX_CHANNEL = 3
     /** + audio track id - 4 (4..7): after the remix, so the slots of takes saved before stay. */
     const val AUDIO2 = 15
     const val COUNT = 19
@@ -193,6 +195,23 @@ fun Project.cellHasContent(key: String, scene: Int): Boolean {
         else -> false
     }
 }
+
+/**
+ * Lot F12 (LP-16): a brick of the remix column with no passage while other bricks have one: shown
+ * « vide », a touch picks its passage (it never plays the whole song by surprise).
+ */
+fun Project.remixCellEmpty(scene: Int): Boolean =
+    remix.setId != null && remix.cells.isNotEmpty() && remix.cell(scene) == null
+
+/**
+ * Lot F12 (CMA-102, LP-16): the remix is silent because of Mix (its strip muted, or every part of
+ * the song muted, as « muette, pour la découper » puts it): a cell launched from Live gives it back.
+ */
+fun Project.remixCutInMix(): Boolean =
+    remix.setId != null && (
+        mixer.channels.getOrNull(LiveSlots.REMIX_CHANNEL)?.mute == true ||
+            (remix.stems.isNotEmpty() && remix.stems.all { it.mute })
+        )
 
 private fun Project.notesOf(s: Scene, id: Int): NoteClip? = when {
     id == 0 -> s.synthNotes

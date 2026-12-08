@@ -191,6 +191,8 @@ object I18n {
         "f41b",
         // Lot F40: a part's sheet says how many places of the song play it.
         "f40",
+        // Lot F52: the Remix parts' state for TalkBack, the model's download that names the song.
+        "f52",
     )
 
     @Volatile

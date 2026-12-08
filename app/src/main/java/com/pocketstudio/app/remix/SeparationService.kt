@@ -102,7 +102,8 @@ class SeparationService : Service() {
                     .apply { acquire(4 * 60 * 60 * 1000L) }
                 scope.launch {
                     val end = try {
-                        ensureModel()
+                        // Lot F52, DIALOG-57: the model's progress names the song waiting for it.
+                        ensureModel(if (intent.action == ACTION_SEPARATE && uri != null) name else null)
                         if (intent.action == ACTION_SEPARATE && uri != null) separate(uri, name) else SeparationState.Idle
                     } catch (_: VerifiedDownload.CancelledException) {
                         SeparationState.Idle
@@ -170,12 +171,12 @@ class SeparationService : Service() {
         stopSelf()
     }
 
-    private fun ensureModel() {
+    private fun ensureModel(song: String? = null) {
         if (SeparationModel.isInstalled(this)) return
-        SeparationJob.set(SeparationState.DownloadingModel(0f))
+        SeparationJob.set(SeparationState.DownloadingModel(0f, song))
         // A cut connection keeps what came: the next try asks for the rest only (174 MB).
         VerifiedDownload.fetch(SeparationModel.SPEC, SeparationModel.file(this), { p ->
-            SeparationJob.set(SeparationState.DownloadingModel(p))
+            SeparationJob.set(SeparationState.DownloadingModel(p, song))
             progress(tr("Téléchargement du modèle"), p)
         }, cancelled::get, resume = true)
     }

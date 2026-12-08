@@ -1914,3 +1914,4 @@
 - 2026-12-08 : REMIX-R a coûté 8,63 $ (au-dessus de 2 $) : lots de 4 gardés, base = tête de la chaîne qui tient les fichiers ; retour arrière : lots de 3.
 - 2026-12-08 : L02 a coûté 2,66 $ pour 4 gardes seulement : trier contre l'intégration avant d'ouvrir un lot (défauts déjà faits à retirer) ; retour arrière : aucun.
 - 2026-12-08 : TUTO-2 a coûté 6,91 $ (au-dessus de 2 $) : lots de 4 gardés, défauts tuto triés par nombre de signalements ; retour arrière : lots de 3.
+- 2026-12-08 · Deux vrais paquets rouges de suite (12 CI 1078, cœur 3 CI 1082) : Fable ouvert selon la consigne de Benjamin (session_014RxrDND1m6aQD2qrphwZCC). DIVERS-1 a coûté 6,47 $ (> 2 $) : 3 défauts sur 4 non reproduits, coût de la garde transverse ; trier contre l'intégration avant d'ouvrir. Retour arrière : aucun.

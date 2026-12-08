@@ -488,6 +488,16 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
         // How much of the last part is on the screen (Tour 11, G2c, below).
         var lastShown by remember { mutableStateOf(0f) }
         val lastModifier = Modifier.bringIntoViewRequester(lastRow).onGloballyPositioned { lastShown = it.boundsInRoot().height }
+        // F41, SEA-34 (seat t9-18, detroit ch. 9 « song_phrases », foldable): at the tuto's lengths step the rows were
+        // under its panel, the last one (Fin) out of reach without scrolling. Once the step's own reveal has settled,
+        // the last part's row (with its − / +) is brought into the view the panel leaves.
+        val lengthsStep = com.pocketstudio.app.tuto.TutoHints.active && com.pocketstudio.app.tuto.TutoHints.partLength
+        LaunchedEffect(lengthsStep, ui.song.isEmpty()) {
+            if (lengthsStep && ui.song.isNotEmpty()) {
+                kotlinx.coroutines.delay(LENGTHS_SETTLE_MS)
+                runCatching { lastRow.bringIntoView() }
+            }
+        }
         // C4: the pieces a part was written in (« Groove 2 », « Drop + », a mixed piece) show as one row, folded.
         val labels = ui.scenes.map { it?.label.orEmpty() }
         // L27 (MODELE-4): a folded row is known by its part and which of that part's rows it is, never by its number:
@@ -1453,3 +1463,5 @@ private fun ScenePickerDialog(title: String, ui: SessionScreenUi, onPick: (Int) 
 
 /** F106: the Structure's help sentence, named for the tuto's missions. */
 private const val SONG_HELP_SPOT = "song_help"
+/** F41, SEA-34: after the tuto's reveal (400 ms) has settled. */
+private const val LENGTHS_SETTLE_MS = 600L

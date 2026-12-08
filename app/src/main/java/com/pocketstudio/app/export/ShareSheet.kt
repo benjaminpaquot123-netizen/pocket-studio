@@ -688,8 +688,20 @@ fun ShareSheetContent(
         // panel under it, cut the chips in half at the scroll's edge).
         if (!cramped) FormatChips(ui, actions, Modifier.padding(horizontal = 20.dp))
         ui.rightsProject?.let { com.pocketstudio.app.remix.RightsLine(it, Modifier.padding(horizontal = 20.dp, vertical = 4.dp)) }
+        // Lot F30, DIALOG-66: an export running (this sheet's, or a video's, a stems' made elsewhere) is said in words over
+        // « Partager », its progress with it, and « Partager » waits for it: a greyed button alone said nothing.
+        val elsewhere by ExportRun.state.collectAsStateWithLifecycle()
+        val busy = ui.running || elsewhere != null
+        if (busy) {
+            val percent = elsewhere?.let { " · ${(it.fraction * 100).roundToInt()} %" }.orEmpty()
+            Text(
+                tr("Un export est déjà en cours : attends qu'il finisse pour partager.") + percent,
+                style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary,
+                modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp).testTag("share_running"),
+            )
+        }
         Button(
-            onClick = actions.share, enabled = ui.name.isNotBlank() && !ui.running,
+            onClick = actions.share, enabled = ui.name.isNotBlank() && !busy,
             // Tour 10 (N23): while it exports, « Partager » still reads (4.5:1), on a grey panel instead of the dimmed orange.
             colors = androidx.compose.material3.ButtonDefaults.buttonColors(
                 disabledContainerColor = Neon.SurfaceHigh, disabledContentColor = Neon.TextPrimary,
@@ -1069,7 +1081,7 @@ fun ShareSheetRoute(
             renameProject = { renameChoice = it },
             setFormat = { picked = it; prefs.choose(it) },
             share = {
-                if (export.running) {
+                if (export.running || ExportRun.state.value != null) {
                     Toast.makeText(context, tr("Un partage est déjà en cours : attends qu'il finisse."), Toast.LENGTH_SHORT).show()
                 } else {
                     val clean = name.trim()

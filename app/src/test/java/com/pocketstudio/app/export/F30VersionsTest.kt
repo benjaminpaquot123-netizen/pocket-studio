@@ -46,4 +46,16 @@ class F30VersionsTest {
         assertFalse("alone: ${details[1]}", details[1].contains("version"))
         assertTrue("older: ${details[2]}", details[2].contains("version d'avant"))
     }
+
+    @Test
+    fun anM4aAndAWavOfTheSameMomentAreNotVersions() {
+        val marks = versionMarks(listOf(
+            file("Beat-20261108-104500.m4a", 1, 2), file("Beat-20261108-104500.wav", 2, 2),
+            file("Beat-20261108-103000.m4a", 3, 1), file("Beat (1).m4a", 4, 0),
+        ))
+        assertEquals(VersionMark.Latest, marks[Uri.parse("content://media/external/audio/media/1")])
+        assertEquals(null, marks[Uri.parse("content://media/external/audio/media/2")])
+        assertEquals(VersionMark.Older, marks[Uri.parse("content://media/external/audio/media/3")])
+        assertEquals(VersionMark.Older, marks[Uri.parse("content://media/external/audio/media/4")])
+    }
 }

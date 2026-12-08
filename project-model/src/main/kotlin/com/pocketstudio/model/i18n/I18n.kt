@@ -201,6 +201,7 @@ object I18n {
         "f40",
         // Lot F24: the welcome's microphone card (a whole verse, nothing built first).
         "f24",
+        "f51",
     )
 
     @Volatile

@@ -57,4 +57,45 @@ class F40SongTest {
         compose.setContent { PocketStudioTheme { PartSheetContent(ui, onIntent = {}, close = {}) } }
         assertEquals(partLengthWords(p.song[1], ui.bars), text("part_sheet_length"))
     }
+
+    private fun showList(p: Project, songIndex: Int, step: Int, upcoming: Int = -1) = compose.setContent {
+        PocketStudioTheme {
+            SessionScreen(
+                SessionScreenUi(
+                    scenes = List(Scene.MAX) { p.allScenes.getOrNull(it) }, current = 0, pending = null, song = p.song, songIndex = songIndex, playing = true, tempoBpm = 120.0,
+                    upcoming = upcoming, songStep = { step }, sheetOf = { partSheetUi(p, it) }, project = { p },
+                ),
+                SessionActions(),
+                arrangeOnly = true,
+            )
+        }
+    }
+
+    private fun rowSays(i: Int): String =
+        compose.onNodeWithTag("part_open_$i").fetchSemanticsNode().config.getOrNull(SemanticsProperties.Text)?.joinToString(" ") { it.text }.orEmpty()
+
+    /**
+     * SEA-23: « Quand le morceau joue, l'étiquette « en lecture » suit la partie qui joue vraiment. »
+     * The song position (« mes. 6 / 7 » in the top bar) is in the 4th part while the part said playing stayed the 2nd.
+     */
+    @Test
+    fun thePlayingLabelFollowsTheSongPosition() {
+        val p = song(SongPart(0, 1), SongPart(1, 2), SongPart(2, 2), SongPart(1, 2))
+        // Starts: 0, 16, 48, 80 (one bar of 16 steps a time); step 85 is in the 4th part.
+        showList(p, songIndex = 1, step = 85, upcoming = 2)
+        val playing = com.pocketstudio.model.i18n.tr("joue")
+        assert(rowSays(3).contains(playing)) { "the 4th part plays: ${rowSays(3)}" }
+        assert(!rowSays(1).contains(playing)) { "the 2nd part no longer plays: ${rowSays(1)}" }
+        assert(!rowSays(2).contains(com.pocketstudio.model.i18n.tr("ensuite"))) { "the 3rd part is over, not next: ${rowSays(2)}" }
+    }
+
+    /** SEA-23: the song position and the part said playing agree: nothing changes. */
+    @Test
+    fun thePlayingLabelStaysWhenThePositionAgrees() {
+        val p = song(SongPart(0, 1), SongPart(1, 2), SongPart(2, 2), SongPart(1, 2))
+        showList(p, songIndex = 1, step = 20, upcoming = 2)
+        val playing = com.pocketstudio.model.i18n.tr("joue")
+        assert(rowSays(1).contains(playing)) { rowSays(1) }
+        assert(rowSays(2).contains(com.pocketstudio.model.i18n.tr("ensuite"))) { rowSays(2) }
+    }
 }

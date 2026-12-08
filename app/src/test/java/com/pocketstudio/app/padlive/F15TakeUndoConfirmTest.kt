@@ -87,6 +87,42 @@ class F15TakeUndoConfirmTest {
         assertEquals(0, undone)
     }
 
+    /** Review: a take put in a brick says Ready and the brick message in the same frame; Annuler still asks. */
+    @Test
+    fun afterATakeInABrickAnnulerSaysTheBrick() {
+        var shown by mutableStateOf(ui())
+        var undone = 0
+        compose.setContent { PocketStudioTheme { PadLiveScreen(shown, PadLiveActions(undo = { undone++ }), clockOf = { -1 }, still = true) } }
+        shown = ui(played = PlayedTakeUi.Done(2))
+        compose.waitForIdle()
+        shown = ui(message = "Ta prise est dans une brique du Live (Plus › Briques).")
+        compose.waitForIdle()
+        shown = ui()
+        compose.waitForIdle()
+        undoFromMore()
+        val said = compose.onNodeWithTag("padlive_undo_what", useUnmergedTree = true).fetchSemanticsNode().config
+            .first { it.key.name == "Text" }.value.toString()
+        assertTrue("names the brick: $said", said.contains("brique"))
+        assertEquals(0, undone)
+    }
+
+    /** Review: a pack picked after a take was dropped changes many pads; that is not « ta prise du pad ». */
+    @Test
+    fun aPackAfterATakeIsNotTheTake() {
+        var shown by mutableStateOf(ui())
+        var undone = 0
+        compose.setContent { PocketStudioTheme { PadLiveScreen(shown, PadLiveActions(undo = { undone++ }), clockOf = { -1 }, still = true) } }
+        shown = ui(played = PlayedTakeUi.Done(2))
+        compose.waitForIdle()
+        shown = ui()
+        compose.waitForIdle()
+        shown = ui(pads = PadLive.placed(LivePads(), 0, listOf(LiveClip("a.wav", "A", 4), LiveClip("b.wav", "B", 4), LiveClip("c.wav", "C", 4))))
+        compose.waitForIdle()
+        undoFromMore()
+        compose.onNodeWithTag("padlive_undo_confirm").assertDoesNotExist()
+        assertEquals(1, undone)
+    }
+
     /** No take just made: Annuler undoes at once, as before. */
     @Test
     fun withoutATakeAnnulerUndoesAtOnce() {

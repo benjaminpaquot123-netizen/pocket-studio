@@ -361,7 +361,16 @@ private fun TrackCard(t: AudioTrack, ui: AudioTracksUi, actions: AudioTracksActi
     var menu by rememberSaveable(t.id) { mutableStateOf(false) }
     var renaming by rememberSaveable(t.id) { mutableStateOf(false) }
     var colouring by rememberSaveable(t.id) { mutableStateOf(false) }
-    NeonCard(modifier = Modifier.testTag("audio_track_${t.id}")) {
+    // Lot C02, CMA-86: the track touched in « Mon morceau » is brought into sight as the page opens.
+    val inSight = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+    if (ui.shownTrack == t.id) {
+        androidx.compose.runtime.LaunchedEffect(t.id) {
+            androidx.compose.runtime.withFrameNanos { }  // placed first (the cards are laid out by a subcomposition)
+            inSight.bringIntoView()
+            actions.trackShown()
+        }
+    }
+    NeonCard(modifier = Modifier.bringIntoViewRequester(inSight).testTag("audio_track_${t.id}")) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Box(Modifier.size(12.dp).background(color, CircleShape))
             Text(shownName, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)

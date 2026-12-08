@@ -1326,6 +1326,8 @@ fun AppRoot() {
     }
     var liveImportPad by rememberSaveable { mutableIntStateOf(0) }
     var audioPage by rememberSaveable { mutableIntStateOf(0) }
+    // Lot C02, CMA-86: the audio track touched (« Mon morceau », the timeline), brought into sight on its page.
+    var audioShown by rememberSaveable { mutableStateOf<Int?>(null) }
     var analyserOn by rememberSaveable { mutableStateOf(false) }
     var audioRecordTrack by rememberSaveable { mutableIntStateOf(0) }
     // Audit final (03 M5, 15): « Refaire mes. X-Y » asked for the microphone first ("track,from,to"), then redone.
@@ -1615,7 +1617,7 @@ fun AppRoot() {
             key == com.pocketstudio.model.SongPart.DRUMS -> { rhythmVm.refreshPacks(); kitSheetOpen = true }
             key == com.pocketstudio.model.SongPart.ACID -> acidSheetOpen = true
             key.startsWith("inst:") -> key.removePrefix("inst:").toIntOrNull()?.let { rhythmVm.selectTrack(it); soundChooserTrack = it }
-            key.startsWith("audio:") -> { go(AppTab.Audio); audioPage = 0 }
+            key.startsWith("audio:") -> { audioShown = key.removePrefix("audio:").toIntOrNull(); go(AppTab.Audio); audioPage = 0 }
         }
     }
     if (kitSheetOpen) {
@@ -1909,7 +1911,7 @@ fun AppRoot() {
                     notesRequest++
                     go(AppTab.Synthe)
                 }
-                key.startsWith("audio:") -> { go(AppTab.Audio); audioPage = 0 }
+                key.startsWith("audio:") -> { audioShown = key.removePrefix("audio:").toIntOrNull(); go(AppTab.Audio); audioPage = 0 }
                 // Step 5a: the song and its stems open on its card (Sons › Chanson).
                 key == com.pocketstudio.model.SongPart.REMIX || com.pocketstudio.model.Remix.stemOfKey(key) != null -> openRemix()
             }
@@ -3726,8 +3728,10 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
                                         aloneTrack = project.audioTracks.firstOrNull { t ->
                                             takesAlone?.target == com.pocketstudio.app.rhythm.AloneTarget.ofSongKey(com.pocketstudio.model.SongPart.audio(t.id))
                                         }?.id,
+                                        shownTrack = audioShown,
                                     ),
                                     AudioTracksActions(
+                                        trackShown = { audioShown = null },
                                         add = rhythmVm::addAudioTrack,
                                         effects = { id -> fxChannel = com.pocketstudio.model.AudioTrack.mixerChannel(id) },
                                         remove = rhythmVm::removeAudioTrack,

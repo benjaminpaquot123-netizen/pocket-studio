@@ -1911,3 +1911,4 @@
 - 2026-12-08 : P12-R à 4,71 $ (> 2 $) : lot de réparation de paquet, coût dû aux tests du banc ; taille des lots gardée à 4. FREQSHIFT (ratio de coût moteur_v21 à 0,6) : on ne baisse pas le seuil ; s'il rougit sur la CI du paquet 12, lot moteur pour un décaleur plus rapide. Retour arrière : seuil 0,7 si le lot échoue trois fois.
 - 2026-12-08 : F53-C 7,44 $ et REMIX-R perdu 3,45 $ (> 2 $) : lots gardés à 4 défauts ; garde d'ouverture ajoutée (ERREURS-PASSEES).
 - 2026-12-08 : SEA-R 8,76 $ (> 2 $, contexte 118 k) : lots gardés à 4 défauts ; les lots suivants s'ouvrent sur la tête de la chaîne qui tient leurs fichiers plutôt qu'en parallèle.
+- 2026-12-08 : REMIX-R a coûté 8,63 $ (au-dessus de 2 $) : lots de 4 gardés, base = tête de la chaîne qui tient les fichiers ; retour arrière : lots de 3.

@@ -85,8 +85,6 @@ class CountWordsTest {
         "%1\$d / %2\$d images ajoutées. « Prendre une capture » : va sur l'écran à montrer, puis touche 📸." to "the images' limit after the slash",
         "%1\$d / %2\$d images : c'est le maximum." to "the images' limit after the slash",
         "%d mesures" to "the song import's length, 4 to 64 bars (SongImportSheet); everywhere else through trCount",
-        "Jouée %d fois dans le morceau. Modifier :" to "said for 2 or more (ui.played > 1)",
-        "jouée %d fois" to "said for 2 or more (ui.played > 1)",
         "Une touche, un morceau complet de %1\$d à %2\$d minutes selon le style, prêt à écouter." to "a range (2 minutes or more)",
         "il y a %d jours" to "said for 2 days or more (1 has its own text)",
         "%d son(s) du projet ne sont plus sur l'appareil : le .zip part sans eux." to "written with (s)",

@@ -252,9 +252,11 @@ class PlayingRecomposeTest {
         /**
          * Before (2026-11-12): 2296 on Sons, 1934 on Mix (the whole drum screen at each step, the loudness panel at each
          * reading). Mix then 374 (tour 5 « mixwake »): the loudness chip and the limiter's line, a new text at each
-         * reading; a number shown 20 times a second cannot be read, 4 times is enough.
+         * reading; a number shown 20 times a second cannot be read, 4 times is enough. C2-D5 Sons: 257 (every cell the
+         * playhead passed, every pad's name and fill when it lit), then 150 (only the cells with a hit, only the pad's
+         * light).
          */
-        const val SONS_MAX = 400
+        const val SONS_MAX = 180
         const val MIX_MAX = 120
         /**
          * The Mode simple's Mix (tour 5 « mixwake »): 2995 before, every strip composed again whenever « Ça sature »

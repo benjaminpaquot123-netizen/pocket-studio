@@ -13,3 +13,6 @@
 - Mineur : couché + tuto, la tête de la grille (avec « Tous les pads ») s'efface ; aucun chapitre du tuto ne vise `all_pads` (vérifié par grep).
 - Mineur : « Retirer » décoche tous les bouts choisis, une sauvegarde par bout ; une case seule se décoche toujours sur sa tuile.
 - CMA-89 et CMA-92 : tests-preuves « déjà fait », sans code changé.
+
+## Tests de fin
+Tests ciblés verts ; garde-transverse VERT (14 classes, 548 tests) ; `:project-model:test` vert ; selftest vert (383 verts, 0 rouge) ; tuto-sweep : 0 chapitre bloqué, 3 graves `velocite-non-verifiee` déjà connus (afro_house, disco, liquid_dnb), aucun neuf.

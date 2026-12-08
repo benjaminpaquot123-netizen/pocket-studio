@@ -612,7 +612,7 @@ internal fun padVoiceName(kind: Int): String = when (kind) {
 private fun DrumPad(name: String, color: Color, said: String = name, nameSize: androidx.compose.ui.unit.TextUnit = androidx.compose.ui.unit.TextUnit.Unspecified, selected: Boolean, lit: () -> Boolean, hasHits: Boolean, hasFx: Boolean, onHit: () -> Unit, modifier: Modifier, ratio: Boolean = true, muted: Boolean = false, onHold: () -> Unit = {}, pan: Float = 0f) {
     val shape = RoundedCornerShape(14.dp)
     val interaction = remember { MutableInteractionSource() }
-    // C2-D5 Sons: the pad's light lives in its own scope ([PadGlow]); the fade it makes is shared here, read only where
+    // C2-D5 Sons: the pad's light lives in its own scope ([OwnScope]); the fade it makes is shared here, read only where
     // drawn (its name, its strip), so a pad lighting composes that small scope, not the pad with its name.
     val glow = remember { arrayOfNulls<androidx.compose.runtime.State<Float>>(1) }
     val glowValue = { glow[0]?.value ?: 0f }
@@ -636,7 +636,25 @@ private fun DrumPad(name: String, color: Color, said: String = name, nameSize: a
             .combinedClickable(interactionSource = interaction, indication = null, onLongClickLabel = tr("Changer le son"), onLongClick = onHold, onClick = onHit),
         contentAlignment = Alignment.Center,
     ) {
-        PadGlow(interaction, lit, color, topRest, bottomRest, bottomLit, glow, Modifier.matchParentSize())
+        // The pad's fill and light, in a scope of their own: composed again only when the pad lights, goes out or is
+        // pressed. Lights at once, fades in a quarter second; the fade is read only where drawn and handed to the pad
+        // through [glow] (its name, its strip), so it draws again at each frame without composing (tour 5 « jank »).
+        OwnScope {
+            val pressed by interaction.collectIsPressedAsState()
+            // Composed again only when this pad lights or goes out, not at each reading of the engine.
+            val on by com.pocketstudio.ui.rememberChangesOf(read = lit)
+            val glowState = com.pocketstudio.ui.rememberMovingFade(if (on || pressed) 1f else 0f, 0, 260) // report 0.22.1: ~30 steps a second
+            glow[0] = glowState
+            val light = com.pocketstudio.ui.rememberPadLight()
+            Box(
+                Modifier.matchParentSize()
+                    .drawBehind {
+                        val g = glowState.value
+                        drawRect(Brush.verticalGradient(listOf(lerp(topRest, color, g), lerp(bottomRest, bottomLit, g))))
+                    }
+                    .padLight(light, color, playing = on, corner = 14.dp),
+            )
+        }
         // A pad cut (its sheet): its name, marks and strip dimmed (not its fill nor its light), its hits stay.
         Box(Modifier.matchParentSize().then(if (muted) Modifier.alpha(0.4f) else Modifier), contentAlignment = Alignment.Center) {
         val panned = kotlin.math.abs(pan) > 0.05f
@@ -706,30 +724,11 @@ private fun DrumPad(name: String, color: Color, said: String = name, nameSize: a
 }
 
 /**
- * A pad's fill and light, in a scope of their own: composed again only when the pad lights, goes out or is
- * pressed. Lights at once, fades in a quarter second; the fade is read only where drawn and handed to the pad
- * through [glow] (its name, its strip), so it draws again at each frame without composing (tour 5 « jank »).
+ * [content] in a scope of its own: a state it reads composes it again, not the composable around it (C2-D5 Sons:
+ * a pad lighting composes its fill and light, not its name).
  */
 @Composable
-private fun PadGlow(
-    interaction: MutableInteractionSource, lit: () -> Boolean, color: Color, topRest: Color, bottomRest: Color, bottomLit: Color,
-    glow: Array<androidx.compose.runtime.State<Float>?>, modifier: Modifier,
-) {
-    val pressed by interaction.collectIsPressedAsState()
-    // Composed again only when this pad lights or goes out, not at each reading of the engine.
-    val on by com.pocketstudio.ui.rememberChangesOf(read = lit)
-    val glowState = com.pocketstudio.ui.rememberMovingFade(if (on || pressed) 1f else 0f, 0, 260) // report 0.22.1: ~30 steps a second
-    glow[0] = glowState
-    val light = com.pocketstudio.ui.rememberPadLight()
-    Box(
-        modifier
-            .drawBehind {
-                val g = glowState.value
-                drawRect(Brush.verticalGradient(listOf(lerp(topRest, color, g), lerp(bottomRest, bottomLit, g))))
-            }
-            .padLight(light, color, playing = on, corner = 14.dp),
-    )
-}
+private fun OwnScope(content: @Composable () -> Unit) = content()
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable

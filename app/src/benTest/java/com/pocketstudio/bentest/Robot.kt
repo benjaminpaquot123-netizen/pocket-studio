@@ -357,6 +357,11 @@ object Robot {
     private var sorties: Sorties? = null
 
     /** The robot itself takes the studio out of the front (a scenario's background, its closing): not an exit to note. */
+    /** Tests only: the robot's state as a run would leave it (C2-D6). */
+    internal fun etatEssai(e: Etat) {
+        _etat.value = e
+    }
+
     internal fun sortieVoulue(on: Boolean) {
         sorties?.voulue = on
     }

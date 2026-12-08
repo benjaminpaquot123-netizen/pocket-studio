@@ -354,7 +354,7 @@ private fun RecetteCarte(parties: List<List<Recette.Controle>>, notes: Map<Strin
 
 /** One checklist control at a time (lot C): the gesture, what should happen, ✅ ❌ or « Passer », kept after each touch. */
 @Composable
-private fun RecetteEcran(
+internal fun RecetteEcran(
     index: Int, parties: List<List<Recette.Controle>>, notes: Map<String, Recette.Note>,
     noter: (String, Recette.Reponse) -> Unit, ouvrir: (Int) -> Unit, retour: () -> Unit,
 ) {

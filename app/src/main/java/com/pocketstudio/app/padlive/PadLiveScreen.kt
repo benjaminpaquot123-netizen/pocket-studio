@@ -429,11 +429,8 @@ private fun PadsGrid(
 /** Under (upright) or beside (lying down) the pads: the effects or the challenge, « Plus », the big red button. */
 @Composable
 private fun PadLiveControls(ui: PadLiveUi, actions: PadLiveActions, more: Boolean, toggleMore: () -> Unit, held: HeldFx, party: () -> Unit, undo: () -> Unit = actions.undo) {
-    // F15-B, LP-59: the challenge open, the live effects stay under it (their row alone, without its heading).
-    if (ui.challenge != ChallengeUi.Off) {
-        ChallengePanel(ui.challenge, ui.pads, actions.challengeActions, best = ui.challengeStars, screenBpm = ui.tempoBpm)
-        SceneEffects(ui, actions, more = false, held = held, heading = false)
-    } else SceneEffects(ui, actions, more, held)
+    if (ui.challenge != ChallengeUi.Off) ChallengePanel(ui.challenge, ui.pads, actions.challengeActions, best = ui.challengeStars, screenBpm = ui.tempoBpm)
+    else SceneEffects(ui, actions, more, held)
     AnimatedVisibility(more) { MoreRow(ui, actions, party = party, undo = undo) }
     Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         // Plan of the audits, step 4, n° 7 (G8, 4A): « Tout couper » always in sight, by the thumb (it was behind « Plus »).
@@ -704,7 +701,7 @@ internal fun modeWord(mode: PadMode): String = when (mode) {
  * « Plus », Montée (over the project's riser length), Chute and Bégaie too. Let go: everything comes back.
  */
 @Composable
-private fun SceneEffects(ui: PadLiveUi, actions: PadLiveActions, more: Boolean, held: HeldFx, heading: Boolean = true) {
+private fun SceneEffects(ui: PadLiveUi, actions: PadLiveActions, more: Boolean, held: HeldFx) {
     val heldMove: (HeldKind, androidx.compose.ui.geometry.Offset?, Float) -> Unit = { kind, at, across ->
         when (val c = held.move(kind, at, across)) {
             is HeldFx.Change.Filter -> {
@@ -721,7 +718,7 @@ private fun SceneEffects(ui: PadLiveUi, actions: PadLiveActions, more: Boolean, 
         }
     }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        if (heading) Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text(tr("EFFETS LIVE"), style = MaterialTheme.typography.labelMedium, color = Neon.TextSecondary)
             com.pocketstudio.ui.HelpDot(
                 com.pocketstudio.app.help.ScreenHelp.PADLIVE_EFFECTS,

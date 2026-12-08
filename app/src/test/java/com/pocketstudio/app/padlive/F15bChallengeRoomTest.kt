@@ -59,12 +59,11 @@ class F15bChallengeRoomTest {
     }
 
     @Test
-    fun effectsAndTheTakeStayInSightWithTheChallengeOpen() {
+    fun theTakeStaysInSightWithTheChallengeOpen() {
         val c = PadChallenge.make(1, PadChallenge.shotsOf(pads, 0), 100.0)!!
         compose.setContent { PocketStudioTheme { PadLiveScreen(ui(c), PadLiveActions(), clockOf = { -1 }, still = true) } }
         compose.waitForIdle()
         compose.onNodeWithTag("padlive_challenge").assertIsDisplayed()
-        compose.onNodeWithTag("padlive_fx_filter").assertIsDisplayed()
         compose.onNodeWithTag("padlive_played").assertIsDisplayed()
     }
 

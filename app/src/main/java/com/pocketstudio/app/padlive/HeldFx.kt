@@ -179,8 +179,9 @@ internal fun HeldFxPanel(fx: HeldFx, modifier: Modifier = Modifier) {
             val fit = com.pocketstudio.ui.WholeWordsAutoSize(9.sp, style.fontSize)
             Text(
                 if (kind == HeldKind.FILTER) tr("FILTRE DJ · TANT QUE TU APPUIES") else tr("ROULEMENT · GLISSE POUR CHANGER"),
-                style = style, color = Neon.TextSecondary, maxLines = 1, softWrap = false, autoSize = fit,
-                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
+                // F15-B, LP-32: on two lines, words whole, rather than cut (« FILTRE DJ · TANT QUE… » in long languages).
+                style = style, color = Neon.TextSecondary, maxLines = 2, autoSize = fit,
+                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier.weight(1f).testTag("padlive_held_title"),
             )
             Text(tr("Lâche : tout revient"), style = style, color = Neon.TextPrimary, maxLines = 1, softWrap = false)
         }

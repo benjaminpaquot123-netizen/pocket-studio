@@ -731,7 +731,12 @@ private fun SceneEffects(ui: PadLiveUi, actions: PadLiveActions, more: Boolean, 
             Text(tr("Appuie et maintiens"), style = MaterialTheme.typography.labelMedium, color = Neon.TextPrimary)
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            HeldEffect(tr("Filtre"), tr("grave ↔ aigu"), "filter", Modifier.weight(1f), track = { at, x -> heldMove(HeldKind.FILTER, at, x) }) {}
+            // F15-B, LP-32: held, the filter's button shows where it stands (its percent and a bar), not only its colour.
+            val filtering = held.kind == HeldKind.FILTER
+            HeldEffect(
+                tr("Filtre"), if (filtering) "${kotlin.math.round(held.cutoff * 100).toInt()} %" else tr("grave ↔ aigu"), "filter", Modifier.weight(1f),
+                progress = held.cutoff.takeIf { filtering }, track = { at, x -> heldMove(HeldKind.FILTER, at, x) },
+            ) {}
             HeldEffect(tr("Écho"), tr("en sortie"), "echo", Modifier.weight(1f), hold = actions.echo)
             HeldEffect(tr("Roulement"), HeldFx.divisionWords(held.division), "roll", Modifier.weight(1f), track = { at, x -> heldMove(HeldKind.ROLL, at, x) }) {}
         }

@@ -1,6 +1,5 @@
 package com.pocketstudio.model.tuto
 
-import com.pocketstudio.model.allScenes
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -26,16 +25,13 @@ class F23DrillFillLastHitTest {
     private fun rolled(p: com.pocketstudio.model.Project, step: TutoStep, pick: (List<Int>) -> Int): com.pocketstudio.model.Project {
         val lane = TutoChecks.laneOf(TutoChecks.fillRole(step))
         val label = step.part.split(',').first().trim()
-        return p.copy(scenes = p.scenes.map { sc ->
-            if (sc.label != label) sc else {
-                val l = sc.drums.lanes[lane]
-                val bar = p.stepsPerBar
-                val at = pick(l.hits.keys.filter { it >= sc.drums.steps - bar }.sorted())
-                sc.copy(drums = sc.drums.copy(lanes = sc.drums.lanes.toMutableList().also {
-                    it[lane] = l.copy(hits = l.hits + (at to l.hits.getValue(at).copy(repeats = 4)))
-                }))
-            }
-        })
+        return TutoChecks.inScene(p, label) { q ->
+            val l = q.drums.lanes[lane]
+            val at = pick(l.hits.keys.filter { it >= q.drums.steps - q.stepsPerBar }.sorted())
+            q.copy(drums = q.drums.copy(lanes = q.drums.lanes.toMutableList().also {
+                it[lane] = l.copy(hits = l.hits + (at to l.hits.getValue(at).copy(repeats = 4)))
+            }))
+        }!!
     }
 
     @Test
@@ -57,8 +53,8 @@ class F23DrillFillLastHitTest {
         val shown = TutoChecks.show(step, p, target, TutoLevel.Pro)!!
         val lane = TutoChecks.laneOf(TutoChecks.fillRole(step))
         val label = step.part.split(',').first().trim()
-        val before = p.allScenes.first { it.label == label }.drums.lanes[lane].hits.keys
-        val after = shown.allScenes.first { it.label == label }.drums.lanes[lane].hits
+        val before = TutoChecks.sceneAt(p, TutoChecks.sceneLabelled(p, label)).drums.lanes[lane].hits.keys
+        val after = TutoChecks.sceneAt(shown, TutoChecks.sceneLabelled(shown, label)).drums.lanes[lane].hits
         val roll = after.filterValues { it.repeats >= 3 }.keys
         assertTrue("the demo rolls a hit the bar already had: $roll vs $before", roll.isNotEmpty() && roll.all { it in before })
         assertTrue(TutoChecks.done(step, shown, target))

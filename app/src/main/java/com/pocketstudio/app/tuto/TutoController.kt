@@ -625,7 +625,11 @@ class TutoController(
         // TUTO-2, TUTOB-54: the part copied is the « Groove » when there is one ([TutoChecks.rawPart]), not the richest part
         // (a Drop holding more made it say « copie de « Drop » » of a copy of the Groove).
         val source = before.allScenes.getOrNull(TutoChecks.grooveOf(before))?.takeIf { TutoChecks.bricks(it).isNotEmpty() }
-            ?: after.allScenes.filterNot { it.label.trim().equals(label, ignoreCase = true) }.maxByOrNull { TutoChecks.bricks(it).size }
+            ?: after.allScenes.filterNot { it.label.trim().equals(label, ignoreCase = true) }.let { rest ->
+                // An empty Groove first rebuilt ([TutoChecks.fulfil]): that Groove is the copy's source, not a richer Drop.
+                rest.firstOrNull { it.label.trim().equals("Groove", ignoreCase = true) && TutoChecks.bricks(it).isNotEmpty() }
+                    ?: rest.maxByOrNull { TutoChecks.bricks(it).size }
+            }
         val full = source?.let(TutoChecks::bricks).orEmpty()
         // Tour 7 (tuto3, seat d): a song of one scene « A » (no « Groove » in it): the copy is said of « A », by its name.
         val from = source?.let { it.label.trim().ifEmpty { it.name } }?.takeUnless { it.equals("Groove", ignoreCase = true) }
@@ -797,6 +801,8 @@ class TutoController(
         pauseMusic()
         // Folded: the demonstration is seen where it happens (its caption on the folded line).
         _ui.value = u.copy(demo = TutoDemoPhase.SHOWING, bravo = false, demoCells = null, fade = 0f, open = false)
+        // A new demonstration forgets the last one's hand-over: a touch during it ends it ([fulfilNeed]), never swallowed.
+        demoEnded = null
         demoJob = scope.launch {
             var restored = false
             try {
@@ -844,7 +850,8 @@ class TutoController(
                 val back = step.manual || step.spot.isEmpty() || _ui.value?.need != null
                 if (_ui.value?.demo != null) _ui.value = _ui.value?.let { it.copy(demo = null, demoCells = null, fade = 0f, gesture = 0, gestureCell = null, gestureDrag = null, open = it.open || (back && it.current.id == step.id)) }
                 // TUTOB-53 (t9-02): the line's « Arrêter » became the unfolded card's « Suivant » under the finger.
-                if (_ui.value?.current?.id == step.id) demoEnded = step.id to now()
+                // Not when its own card's button ended it ([endDemoNow], F036): the next touch there is meant (TUTOB-54 review).
+                if (_ui.value?.current?.id == step.id && demoJob === coroutineContext[Job]) demoEnded = step.id to now()
                 // CMA-70: handed over (the whole demonstration seen): its folded line keeps « Je le fais ».
                 if (restored && _ui.value?.current?.id == step.id) _ui.value = _ui.value?.copy(shown = step.id)
                 if (demoJob === coroutineContext[Job]) demoJob = null

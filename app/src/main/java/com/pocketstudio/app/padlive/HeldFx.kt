@@ -182,7 +182,9 @@ internal fun HeldFxPanel(fx: HeldFx, modifier: Modifier = Modifier) {
             // only a title too long even then goes over two lines, words whole, rather than being cut.
             androidx.compose.foundation.layout.BoxWithConstraints(Modifier.weight(1f)) {
                 val measurer = androidx.compose.ui.text.rememberTextMeasurer()
-                val oneLine = measurer.measure(title, style.copy(fontSize = 9.sp), softWrap = false, maxLines = 1).size.width <= constraints.maxWidth
+                val oneLine = androidx.compose.runtime.remember(title, style, constraints.maxWidth) {
+                    measurer.measure(title, style.copy(fontSize = 9.sp), softWrap = false, maxLines = 1).size.width <= constraints.maxWidth
+                }
                 Text(
                     title, style = style, color = Neon.TextSecondary, maxLines = if (oneLine) 1 else 2, softWrap = !oneLine, autoSize = fit,
                     overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier.testTag("padlive_held_title"),

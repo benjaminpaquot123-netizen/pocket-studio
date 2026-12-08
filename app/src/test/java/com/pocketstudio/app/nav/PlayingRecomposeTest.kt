@@ -211,6 +211,21 @@ class PlayingRecomposeTest {
         assertTrue("draw in the layer of what holds them: $shared", shared.isEmpty())
     }
 
+    /**
+     * C2-D5 (BenStudio Test v23: 38 % slow frames on Structure): the song's progress line and the playing part's fill
+     * read the step when drawn, but in the layer of the whole song card, so each step recorded all its rows and texts
+     * again. Each draws in a layer of its own.
+     */
+    @Test
+    fun structurePartsDrawTheStepInTheirOwnLayers() {
+        h.start()
+        tap("tab_Structure")
+        tap("structure_parts")
+        check("Structure", playing(), max = STRUCTURE_MAX)
+        assertOwnLayers("song_progress")
+        assertOwnLayers(prefix = "part_fill_")
+    }
+
     @Test
     fun projectsComposeLittleWhilePlaying() {
         h.start()
@@ -244,5 +259,6 @@ class PlayingRecomposeTest {
          */
         const val SIMPLE_MIX_MAX = 160
         const val PROJECTS_MAX = 0
+        const val STRUCTURE_MAX = 400
     }
 }

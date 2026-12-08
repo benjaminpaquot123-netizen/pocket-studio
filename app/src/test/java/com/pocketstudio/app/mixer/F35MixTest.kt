@@ -13,6 +13,7 @@ import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.model.Project
 import com.pocketstudio.ui.PocketStudioTheme
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -42,5 +43,40 @@ class F35MixTest {
         compose.waitForIdle()
         compose.onNodeWithTag("strip_sheet_title").assertExists()
         assertEquals("the sheet's title reads its name once", "808", textOf("strip_sheet_title"))
+    }
+
+    /** SEA-67-bis: the volume chip near the master names the target chosen (Club, Streaming…) and the level it aims at. */
+    @Test
+    fun sea67bis_loudnessChipShowsTheTarget() {
+        val choice = androidx.compose.runtime.mutableStateOf(com.pocketstudio.model.TargetChoice.CLUB)
+        val reading = androidx.compose.runtime.mutableStateOf(-10f)
+        val style = -9f
+        compose.setContent {
+            PocketStudioTheme {
+                Box(Modifier.fillMaxSize()) {
+                    MixerScreen(
+                        Project().mixer.channels, { FloatArray(NativeEngine.METERS) }, MixerActions(),
+                        loudness = { FloatArray(7) { i -> if (i == NativeEngine.LOUDNESS_SHORT_TERM || i == NativeEngine.LOUDNESS_MOMENTARY) reading.value else NativeEngine.LOUDNESS_NONE } },
+                        target = choice.value, styleLufs = style,
+                    )
+                }
+            }
+        }
+        for (c in listOf(com.pocketstudio.model.TargetChoice.CLUB, com.pocketstudio.model.TargetChoice.STREAMING)) {
+            for (r in listOf(-10f, NativeEngine.LOUDNESS_NONE)) {
+                choice.value = c
+                reading.value = r
+                compose.mainClock.advanceTimeBy(600)
+                compose.waitForIdle()
+                val aim = targetChipLabel(c, com.pocketstudio.model.LoudnessTargets.shown(c, style, null), null)
+                val chip = textOf("loudness_chip")
+                assertTrue("$c, reading $r: the chip « $chip » names the target « $aim »", aim in chip)
+            }
+        }
+        // Without a target, the chip says the volume alone.
+        choice.value = com.pocketstudio.model.TargetChoice.OFF
+        compose.mainClock.advanceTimeBy(600)
+        compose.waitForIdle()
+        assertTrue(textOf("loudness_chip"), "Club" !in textOf("loudness_chip") && "Streaming" !in textOf("loudness_chip"))
     }
 }

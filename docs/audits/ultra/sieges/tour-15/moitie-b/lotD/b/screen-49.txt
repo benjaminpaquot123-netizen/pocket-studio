@@ -1,0 +1,18 @@
+Écran 49 (588x1278)
+icône ← «  Atrás » @ 78,36
+texte « Remix » @ 195,36
+titre « SEPARAR UNA CANCIÓN » @ 246,136
+bouton « ? » @ 428,136
+texte « 7 minutos como máximo. Se guardan las 3 últimas canciones separadas, y las que usa alguna de tus canciones. » @ 294,225
+titre « Ma chanson préférée » @ 203,363
+icône (poubelle) @ 510,381
+texte « 0:40 · 120 BPM · La menor » @ 200,399
+bouton (étincelles) « Hacer un tema con esta canción » @ 294,482
+texte « Otras opciones… » @ 294,583
+bouton ■ «  Detener » @ 155,667
+texte « 0:05 / 0:40 » @ 413,667
+bouton « Batería » [état « Activa »] @ 102,775
+bouton « Bajo » [état « Activa »] @ 230,775
+bouton « Resto » [état « Activa »] @ 358,775
+bouton « Voz » [état « Silenciada »] @ 486,775
+bouton + «  Elegir una canción » @ 294,1227

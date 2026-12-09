@@ -1,0 +1,284 @@
+Écran 32 (588x1278)
+icône (dossier ouvert) ✓ « Remix » @ 160,42
+bouton « Simple » @ 366,42
+icône ● @ 456,42
+bouton ▶ « esta parte » @ 535,42
+bouton « 120 Tempo » @ 60,123
+bouton « ? » @ 543,123
+icône « Parte: A » ▾ @ 89,198
+bouton ● «  Grabar mis pads » [coupé] @ 202,243
+icône (chronomètre) «  1 » [coupé] @ 442,243
+icône (horloge et flèche) [désactivé, coupé] @ 534,240
+titre « PASOS: TODOS LOS PADS » @ 256,310
+bouton « ? » @ 447,310
+bouton « Todos los pads » [sélectionné] @ 168,369
+texte « Bombo » @ 96,434
+bouton @ 163,433
+bouton @ 187,433
+bouton @ 211,433
+bouton @ 235,433
+bouton @ 260,433
+bouton @ 285,433
+bouton @ 310,433
+bouton @ 335,433
+bouton @ 360,433
+bouton @ 385,433
+bouton @ 410,433
+bouton @ 435,433
+bouton @ 460,433
+bouton @ 485,433
+bouton @ 510,433
+bouton @ 535,433
+texte « Bombo 2 » @ 96,470
+bouton @ 163,469
+bouton @ 187,469
+bouton @ 211,469
+bouton @ 235,469
+bouton @ 260,469
+bouton @ 285,469
+bouton @ 310,469
+bouton @ 335,469
+bouton @ 360,469
+bouton @ 385,469
+bouton @ 410,469
+bouton @ 435,469
+bouton @ 460,469
+bouton @ 485,469
+bouton @ 510,469
+bouton @ 535,469
+texte « Caja » @ 96,506
+bouton @ 163,505
+bouton @ 187,505
+bouton @ 211,505
+bouton @ 235,505
+bouton @ 260,505
+bouton @ 285,505
+bouton @ 310,505
+bouton @ 335,505
+bouton @ 360,505
+bouton @ 385,505
+bouton @ 410,505
+bouton @ 435,505
+bouton @ 460,505
+bouton @ 485,505
+bouton @ 510,505
+bouton @ 535,505
+texte « Caja 2 » @ 96,542
+bouton @ 163,541
+bouton @ 187,541
+bouton @ 211,541
+bouton @ 235,541
+bouton @ 260,541
+bouton @ 285,541
+bouton @ 310,541
+bouton @ 335,541
+bouton @ 360,541
+bouton @ 385,541
+bouton @ 410,541
+bouton @ 435,541
+bouton @ 460,541
+bouton @ 485,541
+bouton @ 510,541
+bouton @ 535,541
+texte « Palmada » @ 96,578
+bouton @ 163,577
+bouton @ 187,577
+bouton @ 211,577
+bouton @ 235,577
+bouton @ 260,577
+bouton @ 285,577
+bouton @ 310,577
+bouton @ 335,577
+bouton @ 360,577
+bouton @ 385,577
+bouton @ 410,577
+bouton @ 435,577
+bouton @ 460,577
+bouton @ 485,577
+bouton @ 510,577
+bouton @ 535,577
+texte « Hi-hat » @ 96,614
+bouton @ 163,613
+bouton @ 187,613
+bouton @ 211,613
+bouton @ 235,613
+bouton @ 260,613
+bouton @ 285,613
+bouton @ 310,613
+bouton @ 335,613
+bouton @ 360,613
+bouton @ 385,613
+bouton @ 410,613
+bouton @ 435,613
+bouton @ 460,613
+bouton @ 485,613
+bouton @ 510,613
+bouton @ 535,613
+texte « Hi-hat abierto » @ 96,650
+bouton @ 163,649
+bouton @ 187,649
+bouton @ 211,649
+bouton @ 235,649
+bouton @ 260,649
+bouton @ 285,649
+bouton @ 310,649
+bouton @ 335,649
+bouton @ 360,649
+bouton @ 385,649
+bouton @ 410,649
+bouton @ 435,649
+bouton @ 460,649
+bouton @ 485,649
+bouton @ 510,649
+bouton @ 535,649
+texte « Tom grave » @ 96,686
+bouton @ 163,685
+bouton @ 187,685
+bouton @ 211,685
+bouton @ 235,685
+bouton @ 260,685
+bouton @ 285,685
+bouton @ 310,685
+bouton @ 335,685
+bouton @ 360,685
+bouton @ 385,685
+bouton @ 410,685
+bouton @ 435,685
+bouton @ 460,685
+bouton @ 485,685
+bouton @ 510,685
+bouton @ 535,685
+texte « Tom medio » @ 96,722
+bouton @ 163,721
+bouton @ 187,721
+bouton @ 211,721
+bouton @ 235,721
+bouton @ 260,721
+bouton @ 285,721
+bouton @ 310,721
+bouton @ 335,721
+bouton @ 360,721
+bouton @ 385,721
+bouton @ 410,721
+bouton @ 435,721
+bouton @ 460,721
+bouton @ 485,721
+bouton @ 510,721
+bouton @ 535,721
+texte « Tom agudo » @ 96,758
+bouton @ 163,757
+bouton @ 187,757
+bouton @ 211,757
+bouton @ 235,757
+bouton @ 260,757
+bouton @ 285,757
+bouton @ 310,757
+bouton @ 335,757
+bouton @ 360,757
+bouton @ 385,757
+bouton @ 410,757
+bouton @ 435,757
+bouton @ 460,757
+bouton @ 485,757
+bouton @ 510,757
+bouton @ 535,757
+texte « Rim » @ 96,794
+bouton @ 163,793
+bouton @ 187,793
+bouton @ 211,793
+bouton @ 235,793
+bouton @ 260,793
+bouton @ 285,793
+bouton @ 310,793
+bouton @ 335,793
+bouton @ 360,793
+bouton @ 385,793
+bouton @ 410,793
+bouton @ 435,793
+bouton @ 460,793
+bouton @ 485,793
+bouton @ 510,793
+bouton @ 535,793
+texte « Cowbell » @ 96,830
+bouton @ 163,829
+bouton @ 187,829
+bouton @ 211,829
+bouton @ 235,829
+bouton @ 260,829
+bouton @ 285,829
+bouton @ 310,829
+bouton @ 335,829
+bouton @ 360,829
+bouton @ 385,829
+bouton @ 410,829
+bouton @ 435,829
+bouton @ 460,829
+bouton @ 485,829
+bouton @ 510,829
+bouton @ 535,829
+texte « Platillo » @ 96,866
+bouton @ 163,865
+bouton @ 187,865
+bouton @ 211,865
+bouton @ 235,865
+bouton @ 260,865
+bouton @ 285,865
+bouton @ 310,865
+bouton @ 335,865
+bouton @ 360,865
+bouton @ 385,865
+bouton @ 410,865
+bouton @ 435,865
+bouton @ 460,865
+bouton @ 485,865
+bouton @ 510,865
+bouton @ 535,865
+texte « Shaker » @ 96,902
+bouton @ 163,901
+bouton @ 187,901
+bouton @ 211,901
+bouton @ 235,901
+bouton @ 260,901
+bouton @ 285,901
+bouton @ 310,901
+bouton @ 335,901
+bouton @ 360,901
+bouton @ 385,901
+bouton @ 410,901
+bouton @ 435,901
+bouton @ 460,901
+bouton @ 485,901
+bouton @ 510,901
+bouton @ 535,901
+texte « Conga » @ 96,937
+bouton @ 163,936
+bouton @ 187,936
+bouton @ 211,936
+bouton @ 235,936
+bouton @ 260,936
+bouton @ 285,936
+bouton @ 310,936
+bouton @ 335,936
+bouton @ 360,936
+bouton @ 385,936
+bouton @ 410,936
+bouton @ 435,936
+bouton @ 460,936
+bouton @ 485,936
+bouton @ 510,936
+bouton @ 535,936
+bouton (boussole) « Guía  · Pon un ritmo 7 % » ⌃ [état « plegado »] @ 294,988
+icône ↶ « Deshacer » @ 72,1061
+image ↷ @ 185,1048
+bouton ▶ « la canción » @ 304,1061
+texte « 120 Tempo » @ 424,1061
+icône ⋮ « Más » @ 527,1061
+onglet (lignes et note) « Mi canción » @ 54,1158
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 174,1158
+onglet (touches de piano) « Teclado » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Compartir » @ 534,1158
+texte « ●  REC » @ 356,1248
+texte « ✎  Anotar » @ 454,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 160,1248

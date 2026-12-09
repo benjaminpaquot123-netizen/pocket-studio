@@ -1,0 +1,39 @@
+Écran 54 (588x1278)
+icône (dossier ouvert) ✓ « Remix » @ 160,42
+bouton « Simple » @ 366,42
+icône ● @ 456,42
+bouton ■ « esta parte » @ 535,42
+bouton « 120 Tempo » @ 60,123
+icône (flèches en boucle) « A en bucle compás 1/11 » [désactivé] @ 277,123
+bouton « ? » @ 543,123
+texte « Mix » @ 51,198
+texte «  · Remix » @ 137,198
+bouton « ? » @ 212,198
+bouton « ▶ Parte en bucle » @ 156,267
+bouton « ? » @ 316,267
+bouton « ↺ Todo a cero » @ 137,348
+texte « Te toca: sube lo que debe oírse, baja lo que molesta. Toca ▶ para escuchar una pista sola. » @ 297,469
+texte « Acid 303 » @ 75,600
+curseur [état « Normal », à 80 %, poignée @ 75,700] @ 75,783
+texte « Normal » [coupé] @ 75,941
+texte « Voz 1 » @ 198,600
+curseur [état « Normal », à 80 %, poignée @ 198,700] @ 198,783
+texte « Normal » [coupé] @ 198,941
+texte « Salida » @ 333,600
+curseur [état « −6 », à 60 %, poignée @ 333,755] @ 333,783
+texte « Pulsa ▶ » [coupé] @ 333,941
+bouton (boussole) « Guía  · Pon un ritmo 7 % » ⌃ [état « plegado »] @ 294,988
+icône ↶ « Deshacer » @ 72,1061
+image ↷ @ 185,1048
+bouton ■ « la canción » @ 304,1061
+texte « 120 Tempo » @ 424,1061
+icône ⋮ « Más » @ 527,1061
+onglet (lignes et note) « Mi canción » @ 54,1158
+onglet (quatre carrés) « Ritmo » @ 174,1158
+onglet (touches de piano) « Teclado » @ 294,1158
+onglet (curseurs) « Mix » [sélectionné] @ 414,1158
+onglet (trois points reliés) « Compartir » @ 534,1158
+texte « ●  REC » @ 356,1248
+texte « ✎  Anotar » @ 454,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 160,1248

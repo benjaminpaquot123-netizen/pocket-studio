@@ -3,3 +3,497 @@
 #1 ROUTE welcome | MODE simple | EMPREINTE 517756888b | project=projet-1 no tuto
 #1 SON Son : rien ne joue.
 #1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 482 1164
+#1 DOIGT scroll_hint « ↓ 5 más »
+#2 ROUTE welcome | MODE simple | EMPREINTE c3d0789058 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > glisse 294 1000 294 300
+#2 DOIGT welcome_empty « Empezar de cero »
+#3 ROUTE welcome | MODE simple | EMPREINTE 7431b7994d | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 294 703
+#3 DOIGT welcome_remix « Extraer la voz de una canción »
+#4 ROUTE mode_step | MODE simple | EMPREINTE 8250ee832c | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 294 794
+#4 DOIGT mode_card_simple « Simple »
+#5 ROUTE ? | MODE simple | EMPREINTE c1616aa282 | project=p-b572a7de no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 294 665
+#5 DOIGT remix_pick « Elegir una canción »
+#6 ROUTE dialogue:remix_model_ask | MODE simple | EMPREINTE 88e7342b2c | project=p-b572a7de no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 294 853
+#6 DOIGT remix_model_ask_ok « Elegir la canción y luego descargar el m »
+#7 ROUTE remix_page | MODE simple | EMPREINTE e9ff4ef0be | project=p-b572a7de no tuto
+#7 SON Son : rien ne joue.
+#7 > attends 60
+#8 ROUTE ? | MODE simple | EMPREINTE bebba9d9e1 | project=p-b572a7de no tuto
+#8 SON Son : rien ne joue.
+#8 > touche 294 901
+#8 DOIGT cut_song_3a02635f77d71cd9a979f25b «  Cortar lo que quiero »
+#9 ROUTE cut_screen | MODE simple | EMPREINTE 7cf9928c7a | project=p-b572a7de no tuto
+#9 SON Son : rien ne joue.
+#9 > touche 42 288
+#9 DOIGT cut_close
+#10 ROUTE ? | MODE simple | EMPREINTE 20a62cb0d3 | project=p-b572a7de no tuto
+#10 SON Son : rien ne joue.
+#10 LAYOUT CUT « 0:00 / 0:40 · inicio » lines dropped (more lines than room)
+#10 LAYOUT CONTRAST « CANCIÓN: MA CHANSON PRÉFÉRÉE » 3.41:1 (needs 4.5:1, 12 sp)
+#10 > touche 294 556
+#10 DOIGT remix_open_board «  Abrir el tablero de pistas »
+#11 ROUTE board | MODE simple | EMPREINTE c65e006d9c | project=p-b572a7de no tuto
+#11 SON Son : rien ne joue.
+#11 LAYOUT CUT « Tablero de pistas » ellipsized (« … »)
+#11 LAYOUT CUT « Ma chanson préférée · 120 BPM » ellipsized (« … »)
+#11 > glisse 150 715 350 715
+#11 DOIGT rien
+#12 ROUTE board | MODE simple | EMPREINTE 3c91efd2e3 | project=p-b572a7de no tuto
+#12 SON Son : rien ne joue.
+#12 LAYOUT CUT « Voz · 0:08.5 → 0:24.5 » ellipsized (« … »)
+#12 > glisse 294 900 294 500
+#12 DOIGT rien
+#13 ROUTE board | MODE simple | EMPREINTE b7769585a0 | project=p-b572a7de no tuto
+#13 SON Son : rien ne joue.
+#13 > glisse 294 820 294 940
+#13 DOIGT rien
+#14 ROUTE board | MODE simple | EMPREINTE fe7b7066ff | project=p-b572a7de no tuto
+#14 SON Son : rien ne joue.
+#14 > touche 100 818
+#14 DOIGT board_to_pad « → Pad »
+#15 ROUTE board | MODE simple | EMPREINTE fe7b7066ff | project=p-b572a7de no tuto
+#15 SON Son : rien ne joue.
+#15 > touche 174 1158
+#15 DOIGT tab_simple_Rythme « Ritmo »
+#16 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 8e9bb96652 | project=p-b572a7de no tuto
+#16 SON Son : rien ne joue.
+#16 > retour
+#16 RETOUR
+#17 ROUTE launch | MODE simple | EMPREINTE b5adafe496 | project=p-b572a7de no tuto
+#17 SON Son : rien ne joue.
+#17 > touche 294 971
+#17 DOIGT launch_remix « Remix »
+#18 ROUTE dialogue:remix_home | MODE simple | EMPREINTE 7cd6b63c04 | project=p-b572a7de no tuto
+#18 SON Son : rien ne joue.
+#18 > touche 78 36
+#18 DOIGT remix_home_back «  Atrás »
+#19 ROUTE launch | MODE simple | EMPREINTE b5adafe496 | project=p-b572a7de no tuto
+#19 SON Son : rien ne joue.
+#19 > touche 294 327
+#19 DOIGT launch_continue « Continuar »
+#20 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 8e9bb96652 | project=p-b572a7de no tuto
+#20 SON Son : rien ne joue.
+#20 > touche 420 912
+#20 DOIGT all_pads « Todos los pads »
+#21 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 9630582320 | project=p-b572a7de no tuto
+#21 SON Son : rien ne joue.
+#21 > glisse 294 900 294 300
+#21 DOIGT fold_Pas « PASOS: TODOS LOS PADS »
+#22 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE d37b1f812d | project=p-b572a7de no tuto
+#22 SON Son : rien ne joue.
+#22 LAYOUT CUT « Hi-hat abierto » ellipsized (« … »)
+#22 LAYOUT CUT « Tom grave » ellipsized (« … »)
+#22 LAYOUT CUT « Tom medio » ellipsized (« … »)
+#22 LAYOUT CUT « Tom agudo » ellipsized (« … »)
+#22 LAYOUT TARGET « Bombo, Paso 1 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Bombo, Paso 2 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Bombo, Paso 3 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Bombo, Paso 4 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Bombo, Paso 5 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Bombo, Paso 6 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Bombo, Paso 7 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Bombo, Paso 8 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Bombo, Paso 9 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Bombo, Paso 10 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Bombo, Paso 11 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Bombo, Paso 12 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Bombo, Paso 13 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Bombo, Paso 14 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Bombo, Paso 15 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Bombo, Paso 16 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Bombo 2, Paso 1 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Bombo 2, Paso 2 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Bombo 2, Paso 3 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Bombo 2, Paso 4 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Bombo 2, Paso 5 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Bombo 2, Paso 6 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Bombo 2, Paso 7 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Bombo 2, Paso 8 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Bombo 2, Paso 9 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Bombo 2, Paso 10 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Bombo 2, Paso 11 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Bombo 2, Paso 12 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Bombo 2, Paso 13 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Bombo 2, Paso 14 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Bombo 2, Paso 15 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Bombo 2, Paso 16 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Caja, Paso 1 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Caja, Paso 2 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Caja, Paso 3 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Caja, Paso 4 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Caja, Paso 5 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Caja, Paso 6 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Caja, Paso 7 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Caja, Paso 8 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Caja, Paso 9 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Caja, Paso 10 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Caja, Paso 11 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Caja, Paso 12 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Caja, Paso 13 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Caja, Paso 14 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Caja, Paso 15 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Caja, Paso 16 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Caja 2, Paso 1 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Caja 2, Paso 2 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Caja 2, Paso 3 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Caja 2, Paso 4 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Caja 2, Paso 5 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Caja 2, Paso 6 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Caja 2, Paso 7 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Caja 2, Paso 8 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Caja 2, Paso 9 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Caja 2, Paso 10 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Caja 2, Paso 11 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Caja 2, Paso 12 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Caja 2, Paso 13 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Caja 2, Paso 14 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Caja 2, Paso 15 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Caja 2, Paso 16 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Palmada, Paso 1 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Palmada, Paso 2 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Palmada, Paso 3 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Palmada, Paso 4 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Palmada, Paso 5 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Palmada, Paso 6 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Palmada, Paso 7 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Palmada, Paso 8 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Palmada, Paso 9 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Palmada, Paso 10 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Palmada, Paso 11 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Palmada, Paso 12 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Palmada, Paso 13 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Palmada, Paso 14 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Palmada, Paso 15 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Palmada, Paso 16 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Hi-hat, Paso 1 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Hi-hat, Paso 2 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Hi-hat, Paso 3 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Hi-hat, Paso 4 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Hi-hat, Paso 5 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Hi-hat, Paso 6 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Hi-hat, Paso 7 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Hi-hat, Paso 8 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Hi-hat, Paso 9 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Hi-hat, Paso 10 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Hi-hat, Paso 11 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Hi-hat, Paso 12 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Hi-hat, Paso 13 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Hi-hat, Paso 14 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Hi-hat, Paso 15 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Hi-hat, Paso 16 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Hi-hat abierto, Paso 1 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Hi-hat abierto, Paso 2 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Hi-hat abierto, Paso 3 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Hi-hat abierto, Paso 4 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Hi-hat abierto, Paso 5 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Hi-hat abierto, Paso 6 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Hi-hat abierto, Paso 7 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Hi-hat abierto, Paso 8 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Hi-hat abierto, Paso 9 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Hi-hat abierto, Paso 10 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Hi-hat abierto, Paso 11 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Hi-hat abierto, Paso 12 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Hi-hat abierto, Paso 13 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Hi-hat abierto, Paso 14 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Hi-hat abierto, Paso 15 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Hi-hat abierto, Paso 16 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Tom grave, Paso 1 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Tom grave, Paso 2 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Tom grave, Paso 3 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Tom grave, Paso 4 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Tom grave, Paso 5 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Tom grave, Paso 6 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Tom grave, Paso 7 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Tom grave, Paso 8 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Tom grave, Paso 9 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Tom grave, Paso 10 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Tom grave, Paso 11 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Tom grave, Paso 12 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Tom grave, Paso 13 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Tom grave, Paso 14 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Tom grave, Paso 15 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Tom grave, Paso 16 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Tom medio, Paso 1 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Tom medio, Paso 2 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Tom medio, Paso 3 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Tom medio, Paso 4 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Tom medio, Paso 5 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Tom medio, Paso 6 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Tom medio, Paso 7 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Tom medio, Paso 8 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Tom medio, Paso 9 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Tom medio, Paso 10 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Tom medio, Paso 11 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Tom medio, Paso 12 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Tom medio, Paso 13 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Tom medio, Paso 14 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Tom medio, Paso 15 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Tom medio, Paso 16 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Tom agudo, Paso 1 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Tom agudo, Paso 2 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Tom agudo, Paso 3 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Tom agudo, Paso 4 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Tom agudo, Paso 5 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Tom agudo, Paso 6 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Tom agudo, Paso 7 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Tom agudo, Paso 8 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Tom agudo, Paso 9 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Tom agudo, Paso 10 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Tom agudo, Paso 11 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Tom agudo, Paso 12 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Tom agudo, Paso 13 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Tom agudo, Paso 14 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Tom agudo, Paso 15 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Tom agudo, Paso 16 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Rim, Paso 1 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Rim, Paso 2 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Rim, Paso 3 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Rim, Paso 4 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Rim, Paso 5 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Rim, Paso 6 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Rim, Paso 7 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Rim, Paso 8 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Rim, Paso 9 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Rim, Paso 10 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Rim, Paso 11 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Rim, Paso 12 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Rim, Paso 13 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Rim, Paso 14 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Rim, Paso 15 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Rim, Paso 16 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Cowbell, Paso 1 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Cowbell, Paso 2 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Cowbell, Paso 3 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Cowbell, Paso 4 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Cowbell, Paso 5 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Cowbell, Paso 6 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Cowbell, Paso 7 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Cowbell, Paso 8 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Cowbell, Paso 9 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Cowbell, Paso 10 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Cowbell, Paso 11 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Cowbell, Paso 12 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Cowbell, Paso 13 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Cowbell, Paso 14 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Cowbell, Paso 15 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Cowbell, Paso 16 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Platillo, Paso 1 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Platillo, Paso 2 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Platillo, Paso 3 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Platillo, Paso 4 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Platillo, Paso 5 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Platillo, Paso 6 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Platillo, Paso 7 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Platillo, Paso 8 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Platillo, Paso 9 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Platillo, Paso 10 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Platillo, Paso 11 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Platillo, Paso 12 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Platillo, Paso 13 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Platillo, Paso 14 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Platillo, Paso 15 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Platillo, Paso 16 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Shaker, Paso 1 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Shaker, Paso 2 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Shaker, Paso 3 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Shaker, Paso 4 » 14 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Shaker, Paso 5 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Shaker, Paso 6 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Shaker, Paso 7 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Shaker, Paso 8 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Shaker, Paso 9 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Shaker, Paso 10 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Shaker, Paso 11 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Shaker, Paso 12 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Shaker, Paso 13 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Shaker, Paso 14 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Shaker, Paso 15 » 15 x 22 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Shaker, Paso 16 » 15 x 22 dp (touch 48 x 48)
+#22 > touche 54 1158
+#22 DOIGT tab_simple_Morceau « Mi canción »
+#23 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE fb7879dbf5 | project=p-b572a7de no tuto
+#23 SON Son : rien ne joue.
+#23 LAYOUT CUT « Remix · Ma chanson préférée » ellipsized (« … »)
+#23 > touche 294 216
+#23 DOIGT session_back_remix « Remix · Ma chanson préférée »
+#24 ROUTE ? | MODE simple | EMPREINTE 20a62cb0d3 | project=p-b572a7de no tuto
+#24 SON Son : rien ne joue.
+#24 > touche 294 556
+#24 DOIGT remix_open_board «  Abrir el tablero de pistas »
+#25 ROUTE board | MODE simple | EMPREINTE c65e006d9c | project=p-b572a7de no tuto
+#25 SON Son : rien ne joue.
+#25 > glisse 150 715 300 715
+#25 DOIGT rien
+#26 ROUTE board | MODE simple | EMPREINTE 3c91efd2e3 | project=p-b572a7de no tuto
+#26 SON Son : rien ne joue.
+#26 LAYOUT CUT « Voz · 0:08.5 → 0:20.5 » ellipsized (« … »)
+#26 > glisse 294 920 294 780
+#26 DOIGT rien
+#27 ROUTE board | MODE simple | EMPREINTE 0f70ca6a29 | project=p-b572a7de no tuto
+#27 SON Son : rien ne joue.
+#27 > glisse 294 920 294 800
+#27 DOIGT rien
+#28 ROUTE board | MODE simple | EMPREINTE 8ea9a8e015 | project=p-b572a7de no tuto
+#28 SON Son : rien ne joue.
+#28 LAYOUT CONTRAST « Ninguno » 3.45:1 (needs 4.5:1, 14 sp)
+#28 > touche 284 860
+#28 DOIGT board_to_pad_pick « → Elegir el pad »
+#29 ROUTE dialogue:pad_pick | MODE simple | EMPREINTE ff2c8b315c | project=p-b572a7de no tuto
+#29 SON Son : rien ne joue.
+#29 LAYOUT CONTRAST « El sonido del pad tocado se reemplaza (la flecha atrás lo devuelve). » 3.72:1 (needs 4.5:1, 13 sp)
+#29 LAYOUT CONTRAST « 3 » 1.34:1 (needs 4.5:1, 14 sp)
+#29 LAYOUT CONTRAST « 4 » 1.34:1 (needs 4.5:1, 14 sp)
+#29 LAYOUT CONTRAST « Palmada » 1.89:1 (needs 4.5:1, 12 sp)
+#29 LAYOUT CONTRAST « Hi-hat » 1.89:1 (needs 4.5:1, 12 sp)
+#29 LAYOUT CONTRAST « 7 » 2.47:1 (needs 4.5:1, 14 sp)
+#29 LAYOUT CONTRAST « Tom medio » 2.80:1 (needs 4.5:1, 12 sp)
+#29 LAYOUT CONTRAST « 10 » 2.76:1 (needs 4.5:1, 14 sp)
+#29 LAYOUT CONTRAST « Tom agudo » 2.68:1 (needs 4.5:1, 12 sp)
+#29 LAYOUT CONTRAST « 11 » 2.59:1 (needs 4.5:1, 14 sp)
+#29 LAYOUT CONTRAST « Rim » 2.74:1 (needs 4.5:1, 12 sp)
+#29 LAYOUT CONTRAST « 12 » 2.52:1 (needs 4.5:1, 14 sp)
+#29 LAYOUT CONTRAST « Cowbell » 2.64:1 (needs 4.5:1, 12 sp)
+#29 LAYOUT CONTRAST « 14 » 2.59:1 (needs 4.5:1, 14 sp)
+#29 LAYOUT CONTRAST « Shaker » 3.00:1 (needs 4.5:1, 12 sp)
+#29 LAYOUT CONTRAST « 15 » 2.50:1 (needs 4.5:1, 14 sp)
+#29 LAYOUT CONTRAST « Conga » 3.11:1 (needs 4.5:1, 12 sp)
+#29 LAYOUT CONTRAST « 16 » 2.57:1 (needs 4.5:1, 14 sp)
+#29 LAYOUT CONTRAST « Zap » 3.00:1 (needs 4.5:1, 12 sp)
+#29 LAYOUT CONTRAST « Cancelar » 1.92:1 (needs 4.5:1, 14 sp)
+#29 > touche 491 836
+#29 DOIGT pad_pick_15 « Pad 16: Zap »
+#30 ROUTE board | MODE simple | EMPREINTE ba6a1d1760 | project=p-b572a7de no tuto
+#30 SON Son : rien ne joue.
+#30 > touche 349 915
+#30 DOIGT board_to_track « → Pista »
+#31 ROUTE board | MODE simple | EMPREINTE 8ea9a8e015 | project=p-b572a7de no tuto
+#31 SON Son : rien ne joue.
+#31 > touche 174 1158
+#31 DOIGT tab_simple_Rythme « Ritmo »
+#32 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE d37b1f812d | project=p-b572a7de no tuto
+#32 SON Son : rien ne joue.
+#32 > glisse 294 300 294 900
+#32 DOIGT fold_Pas « PASOS: TODOS LOS PADS »
+#33 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 7beed09e0e | project=p-b572a7de no tuto
+#33 SON Son : rien ne joue.
+#33 > touche 504 564
+#33 DOIGT pad_15 « Voz 1 »
+#34 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE e29e092f2f | project=p-b572a7de no tuto
+#34 SON Son : le pad « Voz 1 » sonne.
+#34 > touche 54 1158
+#34 DOIGT tab_simple_Morceau « Mi canción »
+#35 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 2e1db8d381 | project=p-b572a7de no tuto
+#35 SON Son : rien ne joue.
+#35 > touche 304 1061
+#35 DOIGT thumb_play « Reproducir la canción »
+#36 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 61982f1a25 | project=p-b572a7de no tuto
+#36 SON Son : la musique du projet joue en boucle ; la chanson « Ma chanson préférée » est dans le projet, mais toutes ses parties sont coupées.
+#36 > touche 294 216
+#36 DOIGT session_back_remix « Remix · Ma chanson préférée »
+#37 ROUTE board | MODE simple | EMPREINTE 5e58eca30c | project=p-b572a7de no tuto
+#37 SON Son : la musique du projet joue en boucle ; la chanson « Ma chanson préférée » est dans le projet, mais toutes ses parties sont coupées.
+#37 > touche 294 831
+#37 DOIGT board_chop «  Cortar la voz en frases »
+#38 ROUTE board | MODE simple | EMPREINTE a8179a65fa | project=p-b572a7de no tuto
+#38 SON Son : la musique du projet joue en boucle ; la chanson « Ma chanson préférée » est dans le projet, mais toutes ses parties sont coupées.
+#38 > glisse 420 715 530 715
+#38 DOIGT rien
+#39 ROUTE board | MODE simple | EMPREINTE 926f2027ba | project=p-b572a7de no tuto
+#39 SON Son : la musique du projet joue en boucle ; la chanson « Ma chanson préférée » est dans le projet, mais toutes ses parties sont coupées.
+#39 > touche 100 860
+#39 DOIGT board_to_pad « → Pad »
+#40 ROUTE board | MODE simple | EMPREINTE c3e803ff3b | project=p-b572a7de no tuto
+#40 SON Son : la musique du projet joue en boucle ; la chanson « Ma chanson préférée » est dans le projet, mais toutes ses parties sont coupées.
+#40 > glisse 294 920 294 790
+#40 DOIGT board_to_track « → Pista »
+#41 ROUTE board | MODE simple | EMPREINTE 31dea832f7 | project=p-b572a7de no tuto
+#41 SON Son : la musique du projet joue en boucle ; la chanson « Ma chanson préférée » est dans le projet, mais toutes ses parties sont coupées.
+#41 > glisse 294 920 294 790
+#41 DOIGT rien
+#42 ROUTE board | MODE simple | EMPREINTE fcd19dabfa | project=p-b572a7de no tuto
+#42 SON Son : la musique du projet joue en boucle ; la chanson « Ma chanson préférée » est dans le projet, mais toutes ses parties sont coupées.
+#42 > glisse 294 920 294 790
+#42 DOIGT board_chop «  Cortar la voz en frases »
+#43 ROUTE board | MODE simple | EMPREINTE 2bc8f12200 | project=p-b572a7de no tuto
+#43 SON Son : la musique du projet joue en boucle ; la chanson « Ma chanson préférée » est dans le projet, mais toutes ses parties sont coupées.
+#43 > touche 414 1158
+#43 DOIGT tab_simple_Mix « Mix »
+#44 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 8cbc2f7ecf | project=p-b572a7de no tuto
+#44 SON Son : la musique du projet joue en boucle ; la chanson « Ma chanson préférée » est dans le projet, mais toutes ses parties sont coupées.
+#44 LAYOUT CONTRAST « Salida » 4.22:1 (needs 4.5:1, 13 sp)
+#44 > retour
+#44 RETOUR
+#45 ROUTE launch | MODE simple | EMPREINTE 2a1ce5261e | project=p-b572a7de no tuto
+#45 SON Son : rien ne joue.
+#45 > touche 294 971
+#45 DOIGT launch_remix « Remix »
+#46 ROUTE dialogue:remix_home | MODE simple | EMPREINTE 7cd6b63c04 | project=p-b572a7de no tuto
+#46 SON Son : rien ne joue.
+#46 > touche 102 829
+#46 DOIGT stem_3a02635f77d71cd9a979f25b_drums « Batería »
+#47 ROUTE dialogue:remix_home | MODE simple | EMPREINTE b03968acce | project=p-b572a7de no tuto
+#47 SON Son : le Remix fait écouter « Ma chanson préférée » : la batterie seule (0:01 / 0:40).
+#47 > touche 230 775
+#47 DOIGT stem_3a02635f77d71cd9a979f25b_bass « Bajo »
+#48 ROUTE dialogue:remix_home | MODE simple | EMPREINTE 582d776d4b | project=p-b572a7de no tuto
+#48 SON Son : le Remix fait écouter « Ma chanson préférée » : la batterie et la basse (0:03 / 0:40).
+#48 > touche 358 775
+#48 DOIGT stem_3a02635f77d71cd9a979f25b_other « Resto »
+#49 ROUTE dialogue:remix_home | MODE simple | EMPREINTE b862772332 | project=p-b572a7de no tuto
+#49 SON Son : le Remix fait écouter « Ma chanson préférée » : la batterie, la basse et les autres sons (0:05 / 0:40).
+#49 > touche 294 583
+#49 DOIGT use_3a02635f77d71cd9a979f25b « Otras opciones… »
+#50 ROUTE dialogue:remix_dest | MODE simple | EMPREINTE 5a1975eaaa | project=p-b572a7de no tuto
+#50 SON Son : rien ne joue.
+#50 > touche 472 1052
+#50 DOIGT remix_dest_back « Cancelar »
+#51 ROUTE dialogue:remix_home | MODE simple | EMPREINTE 00ec73a1fa | project=p-b572a7de no tuto
+#51 SON Son : rien ne joue.
+#51 > touche 78 36
+#51 DOIGT remix_home_back «  Atrás »
+#52 ROUTE launch | MODE simple | EMPREINTE e034842635 | project=p-b572a7de no tuto
+#52 SON Son : rien ne joue.
+#52 > touche 294 327
+#52 DOIGT launch_continue « Continuar »
+#53 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 3c9fda8bb4 | project=p-b572a7de no tuto
+#53 SON Son : rien ne joue.
+#53 > touche 304 1061
+#53 DOIGT thumb_play « Reproducir la canción »
+#54 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE f00cf247be | project=p-b572a7de no tuto
+#54 SON Son : la musique du projet joue en boucle ; la chanson « Ma chanson préférée » est dans le projet, mais toutes ses parties sont coupées.
+#54 > touche 54 1158
+#54 DOIGT tab_simple_Morceau « Mi canción »
+#55 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 5775725008 | project=p-b572a7de no tuto
+#55 SON Son : la musique du projet joue en boucle ; la chanson « Ma chanson préférée » est dans le projet, mais toutes ses parties sont coupées.
+#55 > touche 294 216
+#55 DOIGT session_back_remix « Remix · Ma chanson préférée »
+#56 ROUTE ? | MODE simple | EMPREINTE c5e5c42444 | project=p-b572a7de no tuto
+#56 SON Son : la musique du projet joue en boucle ; la chanson « Ma chanson préférée » est dans le projet, mais toutes ses parties sont coupées.
+#56 LAYOUT CUT « 0:05 / 0:40 » lines dropped (more lines than room)
+#56 > glisse 294 350 294 900
+#56 DOIGT rien
+#57 ROUTE ? | MODE simple | EMPREINTE 43b49fff1f | project=p-b572a7de no tuto
+#57 SON Son : la musique du projet joue en boucle ; la chanson « Ma chanson préférée » est dans le projet, mais toutes ses parties sont coupées.
+#57 LAYOUT CUT « 0:07 / 0:40 » lines dropped (more lines than room)
+#57 > glisse 294 900 294 400
+#57 DOIGT remix_cut_thumb «  Cortar la canción »
+#58 ROUTE ? | MODE simple | EMPREINTE 0d7e7b4a44 | project=p-b572a7de no tuto
+#58 SON Son : la musique du projet joue en boucle ; la chanson « Ma chanson préférée » est dans le projet, mais toutes ses parties sont coupées.
+#58 LAYOUT CUT « 0:10 / 0:40 » lines dropped (more lines than room)
+#58 > touche 527 1061
+#58 DOIGT thumb_more « Más opciones »
+#59 ROUTE plus | MODE simple | EMPREINTE 43b4cab145 | project=p-b572a7de no tuto
+#59 SON Son : la musique du projet joue en boucle ; la chanson « Ma chanson préférée » est dans le projet, mais toutes ses parties sont coupées.
+#59 > fin
+#59 BENCH-VERDICT ok where=seat.fin
+#59 FIN : fin

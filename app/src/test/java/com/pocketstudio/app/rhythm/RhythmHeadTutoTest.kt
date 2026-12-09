@@ -8,6 +8,14 @@ import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.app.human.BenchWindows
 import com.pocketstudio.app.human.HumanTester
 import com.pocketstudio.app.human.SeatOptions
+import com.pocketstudio.app.library.IndexState
+import com.pocketstudio.app.library.PacksUi
+import com.pocketstudio.app.tuto.TutoTestHooks
+import com.pocketstudio.model.PackEntry
+import com.pocketstudio.model.PackIndex
+import com.pocketstudio.model.tuto.TutoTarget
+import kotlinx.coroutines.flow.MutableStateFlow
+import org.junit.After
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -35,9 +43,20 @@ class RhythmHeadTutoTest(private val lang: String) : HumanTester("rhythm-tete") 
             .fetchSemanticsNodes().count { n -> shownWhole(n) && BenchWindows.drawnBounds(n, m).bottom <= panelTop }
     }
 
+    @After
+    fun noCatalogue() {
+        TutoTestHooks.packs = null
+    }
+
     @Test
     fun cellsInSightAt200() {
         val o = SeatOptions.parse(mapOf("lang" to lang, "device" to "phone360", "font" to "200", "mode" to "pro", "amenee" to "tuto:techno:3")).first
+        // Lot I (I3): the packs' catalogue is pinned, with techno's packs (as on a phone online): its kit card is there from
+        // the start. Left to the network, it came in real time, now and then right after the touch on « Chapitres », and
+        // took the panel's head with that button: 120 s of waiting for a list that could not come.
+        val s = TutoTarget.of("techno")!!.style
+        val ids = (s.lines.filter { it.voice == null }.mapNotNull { s.kit[it.role] } + s.id).distinct()
+        TutoTestHooks.packs = MutableStateFlow(PacksUi(IndexState.Ready(PackIndex(ids.map { PackEntry(it, "Pack $it", "$it.zip", "a".repeat(64), 1_500_000, 12) }))))
         begin(o)
         val dir = File("build/rhythm-tete").apply { mkdirs() }
         amenee("tuto:techno:3", File(dir, "$lang-journal.txt"))

@@ -1,5 +1,7 @@
 # En cours
 
+> **2026-12-09 01 h xx** : paquet v24b ENTRÉ (CI 1096 verte à la relance sur 1639bc966 ; 2 instables notés) : lot E fini c528c7e34 (DIALOG-80, texte de la gamme sans « La mineur » en dur), archivé. Tous les défauts des lots en cours sont tentés : BenStudio Test v24 compilée et envoyée (« go » de Benjamin). Ensuite : rien avant son rapport complet v24.
+
 > **2026-12-08 23 h 2x** : lot E ouvert (session_014RxrDLJT8RWbUsoWwjs3WX, eq/lot-e-gamme depuis 025170ff2) : DIALOG-80 seul, SoundGlossary.kt (+ learn.json, appelants si besoin). Ensuite paquet v24b, puis la BenStudio Test v24.
 
 > **2026-12-08 23 h 3x** : paquet v24 ENTRÉ (CI 1095 verte sur 2c3153135 ; 57 captures périmées, avertissement) : lots A (7d43d775, 10,57 $), B (d58744d0, 22,56 $), C2 (41b5162ce, 30,52 $), D (d013ce64, 9,88 $), archivés. CI 1094 rouge avant : version v23 du test (chef), padLight (C2), voix moteur absent (A), double appui « Créer la piste basse » (B, PianoRoll). Reste avant la v24 : DIALOG-80 (bloqué par A, SoundGlossary.kt de project-model) → lot E. Ensuite : compiler la BenStudio Test v24 (« go » de Benjamin).

@@ -1,0 +1,51 @@
+Écran 37 (588x1278)
+icône (dossier ouvert) ✓ « Lo-fi hip-hop » @ 413,42
+bouton « بسيط » @ 201,42
+icône ● @ 119,42
+bouton ▶ « هذا الجزء » @ 46,42
+bouton « 84 السرعة » @ 539,126
+icône « لازمة المازورة 5/72 » ▾ @ 418,126
+bouton « ? » @ 45,126
+texte « المكس » @ 525,212
+texte «  · Lo-fi hip-hop » @ 380,212
+bouton « ? » @ 257,212
+bouton « ▶ تكرار الجزء » @ 473,289
+bouton « ? » @ 354,289
+bouton « ↺ إعادة الكل » @ 227,289
+texte « دورك: ارفع ما يجب أن يُسمع، واخفض ما يزعج. المس ▶ لتسمع مسارًا وحده. » @ 291,395
+bouton « الطبول ▸ » [état « مغلق »] @ 513,503
+curseur [état « عادي », à 80 %, poignée @ 504,597] @ 504,680
+texte « عادي » @ 504,847
+bouton (haut-parleur et ondes) [coupé, allumé, état « يعمل »] @ 533,903
+bouton ▶ @ 476,903
+texte « Acid 303 » @ 372,503
+curseur [état « عادي », à 80 %, poignée @ 372,597] @ 372,680
+texte « عادي » @ 372,847
+bouton (haut-parleur et ondes) [coupé, allumé, état « يعمل »] @ 395,903
+bouton ▶ @ 344,903
+texte « باص » @ 249,503
+curseur [état « عادي », à 80 %, poignée @ 249,597] @ 249,680
+texte « عادي » @ 249,847
+bouton (haut-parleur et ondes) [coupé, allumé, état « يعمل »] @ 272,903
+bouton ▶ @ 221,903
+texte « باد » @ 126,503
+curseur [état « عادي », à 80 %, poignée @ 126,597] @ 126,680
+texte « عادي » @ 126,847
+bouton (haut-parleur et ondes) [coupé, allumé, état « يعمل »] @ 149,903
+bouton ▶ @ 98,903
+bouton › @ 42,722
+bouton (boussole) « المرشد  · تغيير صوت 29 % » ⌃ [état « مطويّ »] @ 294,966
+bouton ▶ « الأغنية » @ 300,1044
+texte « 84 السرعة » @ 186,1044
+icône ↶ « تراجع » @ 516,1044
+image ↷ @ 408,1026
+icône ⋮ « المزيد » @ 72,1044
+onglet (lignes et note) « أغنيتي » @ 534,1152
+onglet (quatre carrés) « الإيقاع » @ 414,1152
+onglet (touches de piano) « لوحة المفاتيح » @ 294,1152
+onglet (curseurs) « المكس » [sélectionné] @ 174,1152
+onglet (trois points reliés) « مشاركة » @ 54,1152
+texte « ●  REC » @ 228,1248
+texte « ✎  دوّن » @ 132,1248
+texte « ⋯ » @ 48,1248
+texte « وضع الملاحظات » @ 426,1248

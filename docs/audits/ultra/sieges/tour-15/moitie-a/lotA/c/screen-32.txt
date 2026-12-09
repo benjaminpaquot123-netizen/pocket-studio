@@ -1,0 +1,52 @@
+Écran 32 (588x1278)
+icône (dossier ouvert) ✓ « Lo-fi hip-hop » @ 413,42
+bouton « بسيط » @ 201,42
+icône ● @ 119,42
+bouton ■ « هذا الجزء » @ 46,42
+bouton « 84 السرعة » @ 539,126
+icône (flèches en boucle) « N تكرار المازورة 3/8 » ▾ @ 383,126
+bouton (flèches en boucle) [allumé, état « يعمل »] @ 126,126
+bouton « ? » @ 45,126
+texte « المكس » @ 525,217
+texte «  · Lo-fi hip-hop » @ 380,217
+bouton « ? » @ 257,217
+bouton « ■ إيقاف » [sélectionné] @ 141,216
+bouton « ? » @ 49,216
+bouton « ↺ إعادة الكل » @ 477,298
+texte « دورك: ارفع ما يجب أن يُسمع، واخفض ما يزعج. المس ▶ لتسمع مسارًا وحده. » @ 291,404
+bouton « الطبول ▸ » [état « مغلق »] @ 513,512
+curseur [état « عادي », à 80 %, poignée @ 504,606] @ 504,689
+texte « عادي » @ 504,856
+bouton (haut-parleur et ondes) [coupé, allumé, état « يعمل »] @ 533,907
+bouton ▶ [coupé] @ 476,907
+texte « Acid 303 » @ 372,512
+curseur [état « عادي », à 80 %, poignée @ 372,606] @ 372,689
+texte « عادي » @ 372,856
+bouton (haut-parleur et ondes) [coupé, allumé, état « يعمل »] @ 395,907
+bouton ▶ [coupé] @ 344,907
+texte « باص » @ 249,512
+curseur [état « عادي », à 80 %, poignée @ 249,606] @ 249,689
+texte « عادي » @ 249,856
+bouton (haut-parleur et ondes) [coupé, allumé, état « يعمل »] @ 272,907
+bouton ▶ [coupé] @ 221,907
+texte « باد » @ 126,512
+curseur [état « عادي », à 80 %, poignée @ 126,606] @ 126,689
+texte « عادي » @ 126,856
+bouton (haut-parleur et ondes) [coupé, allumé, état « يعمل »] @ 149,907
+bouton ▶ [coupé] @ 98,907
+bouton › @ 42,731
+bouton (boussole) « المرشد  · تغيير صوت 29 % » ⌃ [état « مطويّ »] @ 294,966
+bouton ▶ « الأغنية » @ 300,1044
+texte « 84 السرعة » @ 186,1044
+icône ↶ « تراجع » @ 516,1044
+image ↷ @ 408,1026
+icône ⋮ « المزيد » @ 72,1044
+onglet (lignes et note) « أغنيتي » @ 534,1152
+onglet (quatre carrés) « الإيقاع » @ 414,1152
+onglet (touches de piano) « لوحة المفاتيح » @ 294,1152
+onglet (curseurs) « المكس » [sélectionné] @ 174,1152
+onglet (trois points reliés) « مشاركة » @ 54,1152
+texte « ●  REC » @ 228,1248
+texte « ✎  دوّن » @ 132,1248
+texte « ⋯ » @ 48,1248
+texte « وضع الملاحظات » @ 426,1248

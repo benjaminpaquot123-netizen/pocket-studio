@@ -1,0 +1,36 @@
+Écran 42 (588x1278)
+icône (dossier ouvert) ✓ « Lo-fi hip-hop » @ 413,42
+bouton « بسيط » @ 201,42
+icône ● @ 119,42
+bouton ▶ « هذا الجزء » @ 46,42
+bouton « 84 السرعة » @ 539,126
+icône « لازمة المازورة 6/72 » ▾ @ 418,126
+bouton « ? » @ 45,126
+texte « جاهز للمشاركة؟ » @ 451,218
+bouton « ↓ المزيد في الأسفل » @ 154,217
+champ « الاسم » contenu « Lo-fi hip-hop » @ 294,323
+icône ✕ @ 66,331
+texte « 18 مقطعًا · 8 أجزاء مختلفة » @ 336,441
+texte « 3:26 » @ 517,463
+bouton ■ «  إيقاف » @ 115,481
+texte « المستوى: ⁦−12.0⁩، مستوى الصوت المعتاد لأسلوبك » @ 385,526
+bouton « M4A · للمشاركة » [sélectionné] @ 443,627
+bouton « WAV · أعلى جودة » @ 191,627
+bouton (trois points reliés) «   مشاركة » @ 294,723
+bouton (dossier) « ملفاتي اعثر عليها وشاركها: M4A، WAV، فيديو، ‎.zip » › @ 316,856
+bouton « ? » @ 52,856
+bouton (boussole) « المرشد  · تغيير صوت 29 % » ⌃ [état « مطويّ »] @ 294,966
+bouton ■ « الأغنية » @ 300,1044
+texte « 84 السرعة » @ 186,1044
+icône ↶ « تراجع » @ 516,1044
+icône ↷ « إعادة » @ 408,1044
+icône ⋮ « المزيد » @ 72,1044
+onglet (lignes et note) « أغنيتي » @ 534,1152
+onglet (quatre carrés) « الإيقاع » @ 414,1152
+onglet (touches de piano) « لوحة المفاتيح » @ 294,1152
+onglet (curseurs) « المكس » @ 174,1152
+onglet (trois points reliés) « مشاركة » [sélectionné] @ 54,1152
+texte « ●  REC » @ 228,1248
+texte « ✎  دوّن » @ 132,1248
+texte « ⋯ » @ 48,1248
+texte « وضع الملاحظات » @ 426,1248

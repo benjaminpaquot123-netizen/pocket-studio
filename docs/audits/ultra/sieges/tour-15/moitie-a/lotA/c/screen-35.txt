@@ -1,0 +1,34 @@
+Écran 35 (588x1278)
+icône (dossier ouvert) ✓ « Lo-fi hip-hop » @ 413,42
+bouton « بسيط » @ 201,42
+icône ● @ 119,42
+bouton ▶ « هذا الجزء » @ 46,42
+bouton « 84 السرعة » @ 539,126
+icône « لازمة المازورة 5/72 » ▾ @ 418,126
+bouton « ? » @ 45,126
+icône ← « رجوع  · المزيد » @ 294,222
+bouton (maison) « الرئيسية » @ 434,315
+bouton (dossier ouvert) « مشاريعي » @ 154,315
+bouton (dossier) « ملفاتي » @ 434,439
+bouton (micro) « سجّل صوتي » @ 154,439
+bouton (notes sur une pile) « مكتبة الأصوات » @ 434,563
+bouton ★ « مكتبتي » @ 154,563
+bouton (disque) « ريمكس » @ 434,687
+bouton (? dans un rond) « المساعدة » @ 154,687
+bouton (roue dentée) « الإعدادات » @ 434,832
+bouton (interrupteur) « الانتقال إلى وضع المحترف » @ 154,832
+bouton (boussole) « المرشد  · تغيير صوت 29 % » ⌃ [état « مطويّ »] @ 294,966
+bouton ▶ « الأغنية » @ 300,1044
+texte « 84 السرعة » @ 186,1044
+icône ↶ « تراجع » @ 516,1044
+image ↷ @ 408,1026
+icône ⋮ « المزيد » @ 72,1044
+onglet (lignes et note) « أغنيتي » @ 534,1152
+onglet (quatre carrés) « الإيقاع » @ 414,1152
+onglet (touches de piano) « لوحة المفاتيح » @ 294,1152
+onglet (curseurs) « المكس » @ 174,1152
+onglet (trois points reliés) « مشاركة » @ 54,1152
+texte « ●  REC » @ 228,1248
+texte « ✎  دوّن » @ 132,1248
+texte « ⋯ » @ 48,1248
+texte « وضع الملاحظات » @ 426,1248

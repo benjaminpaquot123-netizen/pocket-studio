@@ -36,8 +36,10 @@ struct OutputOpenPolicy {
     template <typename EnableMMap, typename Open, typename Close, typename Sleep, typename Log>
     static Outcome open(bool wantExclusive, EnableMMap&& enableMMap, Open&& open, Close&& close, Sleep&& sleepMs,
                         Log&& log) {
-        (void)enableMMap;
         Outcome out;
+        if (wantExclusive && !enableMMap()) {
+            log("output: MMAP not available, exclusive cannot be granted; attempt, retries", 0, kRetries);
+        }
         out.got = open(wantExclusive);
         out.attempts = 1;
         if (!wantExclusive) return out;
@@ -77,8 +79,10 @@ struct OutputOpenPolicy {
     }
 
     // Same, knowing whether the output opened exclusive.
+    // An exclusive MMAP output measures with a single burst (the smallest safe buffer: an
+    // underrun still grows it through BufferTuner); a shared one keeps the user's setting.
     static int burstsAtOpen(int tunedBursts, int userBursts, bool latencyTest, bool exclusive) {
-        (void)exclusive;
+        if (latencyTest && exclusive) return 1;
         return burstsAtOpen(tunedBursts, userBursts, latencyTest);
     }
 };
@@ -199,6 +203,7 @@ private:
     void closeLocked();
     void restoreOutputLocked();
     void describeLocked(const char* status);
+    void noteGrantedLocked();
     void advanceConfigLocked();
     // Opens and starts the output (and a take's microphone) after a disconnect; false when it failed.
     bool reopenOutputLocked();
@@ -225,6 +230,7 @@ private:
     InputCallback inputCallback_;
     int config_ = 0;
     std::string inputDescription_ = "aucun";
+    std::string grantedDescription_;  // what the latency test's streams really got
     std::atomic<bool> drainInput_{false};
     // The audio thread reads the microphone ring only while this is set (never input_ itself).
     std::atomic<bool> inputLive_{false};

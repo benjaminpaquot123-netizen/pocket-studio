@@ -92,8 +92,16 @@ bool AudioHost::openOutputLocked(oboe::SharingMode sharing, bool latencyTest) {
     // MOTEUR-V21 E1: AAudio hands a shared stream without an error when exclusive is refused
     // (endpoint still held by the stream just closed): try again a few ms later, and say why in
     // the log when the output stays shared. Never in the audio callback: streams open here.
+    // Lot F F1: AAudio grants exclusive only on the MMAP path, and a phone's MMAP policy may keep
+    // it off until the app asks (Xiaomi, Android 17: the latency test came back shared, 85 ms).
+    // Turn it on before an exclusive open; without MMAP the output stays shared and the log says so.
+    const auto enableMMap = [] {
+        if (!oboe::OboeExtensions::isMMapSupported()) return false;
+        if (!oboe::OboeExtensions::isMMapEnabled()) oboe::OboeExtensions::setMMapEnabled(true);
+        return oboe::OboeExtensions::isMMapEnabled();
+    };
     const auto outcome = OutputOpenPolicy::open(
-        sharing == oboe::SharingMode::Exclusive, openOnce,
+        sharing == oboe::SharingMode::Exclusive, enableMMap, openOnce,
         [this] {
             if (!output_) return;
             output_->close();
@@ -107,8 +115,11 @@ bool AudioHost::openOutputLocked(oboe::SharingMode sharing, bool latencyTest) {
     }
     // Two bursts is the usual sweet spot between latency and glitch safety (user setting),
     // grown by info() after underruns (tunedBursts_), kept across reopens; the latency test
-    // measures with the user's setting and leaves the learned size for the next usual output.
-    const int bursts = OutputOpenPolicy::burstsAtOpen(tunedBursts_, bufferBursts_, latencyTest);
+    // measures with one burst on an exclusive MMAP output (the user's setting when shared) and
+    // leaves the learned size for the next usual output.
+    const bool exclusiveMMap = outcome.got == OutputOpenPolicy::Exclusive &&
+                               oboe::OboeExtensions::isMMapUsed(output_.get());
+    const int bursts = OutputOpenPolicy::burstsAtOpen(tunedBursts_, bufferBursts_, latencyTest, exclusiveMMap);
     if (!latencyTest) tunedBursts_ = bursts;
     output_->setBufferSizeInFrames(output_->getFramesPerBurst() * bursts);
     output_->setPerformanceHintEnabled(true);
@@ -122,7 +133,28 @@ bool AudioHost::openOutputLocked(oboe::SharingMode sharing, bool latencyTest) {
 }
 
 void AudioHost::describeLocked(const char* status) {
-    inputDescription_ = std::string(kLatencyConfigs[config_].description) + " (" + status + ")";
+    inputDescription_ = std::string(kLatencyConfigs[config_].description) + " (" + status;
+    if (!grantedDescription_.empty()) inputDescription_ += " ; " + grantedDescription_;
+    inputDescription_ += ")";
+}
+
+// What the phone really granted to the latency test's streams (the config name is only what was
+// asked): the report then says when exclusive was refused and the output fell back to shared.
+void AudioHost::noteGrantedLocked() {
+    grantedDescription_.clear();
+    if (output_) {
+        char line[128];
+        const bool exclusive = output_->getSharingMode() == oboe::SharingMode::Exclusive;
+        const int burst = output_->getFramesPerBurst();
+        snprintf(line, sizeof(line), "sortie du test %s%s, %d x %d", exclusive ? "exclusive" : "partagée (exclusif refusé)",
+                 oboe::OboeExtensions::isMMapUsed(output_.get()) ? " MMAP" : "", burst,
+                 burst > 0 ? output_->getBufferSizeInFrames() / burst : 0);
+        grantedDescription_ = line;
+    }
+    if (input_) {
+        if (!grantedDescription_.empty()) grantedDescription_ += ", ";
+        grantedDescription_ += input_->getSharingMode() == oboe::SharingMode::Exclusive ? "micro exclusif" : "micro partagé";
+    }
 }
 
 void AudioHost::advanceConfigLocked() { config_ = (config_ + 1) % kLatencyConfigCount; }
@@ -317,6 +349,7 @@ AudioHost::LatencyStart AudioHost::startLatencyTest() {
     std::lock_guard<std::mutex> guard(lock_);
     // The app went to the background meanwhile: never open the mic behind the user's back.
     if (!wantRunning_) return LatencyStart::NotForeground;
+    grantedDescription_.clear();
     closeLocked();
     testInterrupted_.store(false, std::memory_order_release);
     const auto& config = kLatencyConfigs[config_];
@@ -328,6 +361,7 @@ AudioHost::LatencyStart AudioHost::startLatencyTest() {
         restoreOutputLocked();
         return LatencyStart::OutputFailed;
     }
+    noteGrantedLocked();
     engine_.prepare(output_->getSampleRate());
     fade_.reset();  // no callback yet: the first sound ramps in (no pop)
     if (output_->requestStart() != oboe::Result::OK) {
@@ -347,6 +381,7 @@ AudioHost::LatencyStart AudioHost::startLatencyTest() {
         restoreOutputLocked();
         return LatencyStart::MicUnavailable;
     }
+    noteGrantedLocked();
 
     // 3. Wait until the microphone really delivers (some phones need a moment, or reroute).
     for (int waited = 0; waited < kMicWaitMs && inputCallback_.frames() < kSampleRate / 20; waited += 10) {

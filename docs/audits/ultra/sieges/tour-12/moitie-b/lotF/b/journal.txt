@@ -344,3 +344,25 @@
 #63 DOIGT step_12 « Pas 13 »
 #64 ROUTE tab_Sons | MODE pro | EMPREINTE 53d3366387 | project=p-7dcc9d0e tuto=dnb/Pro active=true step=hat_do done=8 chapters=1,2,3 playing=false
 #64 SON Son : rien ne joue.
+#64 > glisse 300 300 300 450
+#64 DOIGT step_4 « Pas 5 »
+#65 ROUTE tab_Sons | MODE pro | EMPREINTE e3e76e6ddf | project=p-7dcc9d0e tuto=dnb/Pro active=true step=hat_do done=8 chapters=1,2,3 playing=false
+#65 SON Son : rien ne joue.
+#65 > touche 411 343
+#65 DOIGT tuto_bar_go « Mesure 2 · 7 cases → »
+#66 ROUTE tab_Sons | MODE pro | EMPREINTE 4616ff069e | project=p-7dcc9d0e tuto=dnb/Pro active=true step=hat_do done=8 chapters=1,2,3 playing=false
+#66 SON Son : rien ne joue.
+#66 > touche 70 357
+#66 DOIGT step_16 « Pas 1 »
+#67 ROUTE tab_Sons | MODE pro | EMPREINTE b517958f30 | project=p-7dcc9d0e tuto=dnb/Pro active=true step=hat_do done=8 chapters=1,2,3 playing=false
+#67 SON Son : rien ne joue.
+#67 > touche 197 358
+#67 DOIGT step_18 « Pas 3 »
+#68 ROUTE tab_Sons | MODE pro | EMPREINTE 7f3408f447 | project=p-7dcc9d0e tuto=dnb/Pro active=true step=hat_do done=8 chapters=1,2,3 playing=false
+#68 SON Son : rien ne joue.
+#68 > touche 325 358
+#68 DOIGT step_20 « Pas 5 »
+#69 ROUTE tab_Sons | MODE pro | EMPREINTE 95d297588e | project=p-7dcc9d0e tuto=dnb/Pro active=true step=hat_do done=8 chapters=1,2,3 playing=false
+#69 SON Son : rien ne joue.
+#69 > touche 453 358
+#69 DOIGT step_22 « Pas 7 »

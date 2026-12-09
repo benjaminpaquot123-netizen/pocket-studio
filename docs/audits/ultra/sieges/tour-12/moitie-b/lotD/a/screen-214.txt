@@ -1,0 +1,7 @@
+Écran 214 (588x1278)
+texte « 分享我的歌 · 我的歌曲-歌曲-20261209-153031.m4a » @ 294,460
+bouton « WhatsApp » @ 294,548
+bouton « Messages » @ 294,620
+bouton « Gmail » @ 294,692
+bouton « Drive » @ 294,764
+bouton « Files » @ 294,836

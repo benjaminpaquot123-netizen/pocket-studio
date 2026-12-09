@@ -1,0 +1,61 @@
+Écran 177 (588x1278)
+icône (dossier ouvert) ✓ « 我的项目 1 已保存 » @ 185,42
+bouton « 简单 » @ 398,42
+icône ● @ 471,42
+bouton ▶ « 这个段落 » @ 543,42
+bouton « 122  速度 » @ 70,114
+icône « 前奏 第 1/48 小节 » ▾ @ 225,114
+bouton « ? » @ 543,114
+icône ▶ [coupé] @ 78,168
+texte « D · 高潮 8 小节 » [coupé] @ 192,168
+icône − [désactivé, coupé] @ 306,162
+texte « × 1 » [coupé] @ 372,153
+icône + [coupé] @ 438,162
+icône ⋮ [coupé] @ 510,162
+icône ▶ @ 78,246
+texte « E · 间奏 8 小节 » @ 192,246
+icône − [désactivé] @ 306,246
+icône + @ 438,246
+icône ⋮ @ 510,246
+texte « × 1 » @ 372,246
+icône ▶ @ 78,342
+texte « C · 渐强段 4 小节 » @ 192,342
+icône − [désactivé] @ 306,342
+icône + @ 438,342
+icône ⋮ @ 510,342
+texte « × 1 » @ 372,342
+icône ▶ @ 78,438
+texte « F · 高潮 2 8 小节 » @ 192,438
+icône − [désactivé] @ 306,438
+icône + @ 438,438
+icône ⋮ @ 510,438
+texte « × 1 » @ 372,438
+icône ▶ @ 78,534
+texte « G · 结束 8 小节 » @ 192,534
+icône − [désactivé] @ 306,534
+icône + @ 438,534
+icône ⋮ @ 510,534
+texte « × 1 » @ 372,534
+icône (liste) « 章节 » @ 459,624
+texte « 排列你的段落 第 11/15 章 · 第 2/2 步 · 1/2 · 简单 » @ 222,624
+icône ⌄ @ 531,624
+texte « 轮到你了：点“使用推荐时长”。 » @ 188,705
+texte « ▸ 为什么？ » @ 294,747
+bouton ⊕ «   使用推荐时长 » @ 294,813
+bouton (œil) «  示范给我看 » @ 294,897
+icône ← «  上一步 » @ 87,978
+icône « 下一步  » → @ 500,978
+icône ↶ « 撤销 » @ 72,1062
+image ↷ @ 180,1050
+bouton ▶ « 歌曲 » @ 288,1062
+texte « 122 速度 » @ 402,1062
+icône ⋮ « 更多 » @ 516,1062
+onglet (lignes et note) « 我的歌曲 » [sélectionné] @ 54,1158
+onglet (quatre carrés) « 节奏 » @ 174,1158
+onglet (touches de piano) « 键盘 » @ 294,1158
+onglet (curseurs) « 混音 » @ 414,1158
+onglet (trois points reliés) « 分享 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  记一笔 » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « 反馈模式 » @ 162,1248

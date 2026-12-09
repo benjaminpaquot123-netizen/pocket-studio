@@ -778,3 +778,301 @@
 #152 SON Son : rien ne joue.
 #152 LAYOUT CONTRAST « 间奏 » 3.78:1 (needs 4.5:1, 12 sp)
 #152 LAYOUT CONTRAST « 16 » 2.53:1 (needs 4.5:1, 12 sp)
+#152 > touche 294 894
+#152 DOIGT tuto_listen «  听示例 »
+#153 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE b4c5b9657b | project=p-e1411e92 tuto=house/Facile active=true step=map_break done=23 chapters=1,2,3,4,5,6,7,8 playing=false
+#153 SON Son : l'exemple du tuto joue (encore 3 s).
+#153 > touche 500 978
+#153 DOIGT tuto_next « 下一步  »
+#154 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE b72e45f107 | project=p-e1411e92 tuto=house/Facile active=true step=map_phrases done=24 chapters=1,2,3,4,5,6,7,8 playing=false
+#154 SON Son : rien ne joue.
+#154 LAYOUT CONTRAST « 8 » 3.56:1 (needs 4.5:1, 12 sp)
+#154 LAYOUT CONTRAST « 16 » 3.82:1 (needs 4.5:1, 12 sp)
+#154 LAYOUT CONTRAST « 16 » 4.28:1 (needs 4.5:1, 12 sp)
+#154 > touche 294 894
+#154 DOIGT tuto_mark «   明白了 »
+#155 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE e4580a8173 | project=p-e1411e92 tuto=house/Facile active=true step=map_phrases done=25 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#155 SON Son : rien ne joue.
+#155 > touche 405 978
+#155 DOIGT tuto_next_big « 下一章  »
+#156 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE e61e4f6fff | project=p-e1411e92 tuto=house/Facile active=true step=make_intro done=25 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#156 SON Son : rien ne joue.
+#156 > touche 294 813
+#156 DOIGT tuto_need «   创建段落“前奏” »
+#157 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 14a8eb1f95 | project=p-e1411e92 tuto=house/Facile active=true step=make_intro done=26 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#157 SON Son : rien ne joue.
+#157 > touche 503 978
+#157 DOIGT tuto_next_big « 下一步  »
+#158 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 43e1516b83 | project=p-e1411e92 tuto=house/Facile active=true step=make_montee done=26 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#158 SON Son : rien ne joue.
+#158 > touche 294 813
+#158 DOIGT tuto_need «   创建段落“渐强段” »
+#159 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE c337f36267 | project=p-e1411e92 tuto=house/Facile active=true step=make_montee done=27 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#159 SON Son : rien ne joue.
+#159 > touche 503 978
+#159 DOIGT tuto_next_big « 下一步  »
+#160 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE e6a86a77f8 | project=p-e1411e92 tuto=house/Facile active=true step=make_drop done=27 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#160 SON Son : rien ne joue.
+#160 > touche 294 813
+#160 DOIGT tuto_need «   创建段落“高潮” »
+#161 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 0e1a91690e | project=p-e1411e92 tuto=house/Facile active=true step=make_drop done=28 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#161 SON Son : rien ne joue.
+#161 > touche 503 978
+#161 DOIGT tuto_next_big « 下一步  »
+#162 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE a579d60757 | project=p-e1411e92 tuto=house/Facile active=true step=make_break done=28 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#162 SON Son : rien ne joue.
+#162 > touche 294 813
+#162 DOIGT tuto_need «   创建段落“间奏” »
+#163 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE c14f94b95c | project=p-e1411e92 tuto=house/Facile active=true step=make_break done=29 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#163 SON Son : rien ne joue.
+#163 > touche 503 978
+#163 DOIGT tuto_next_big « 下一步  »
+#164 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 53414fe82d | project=p-e1411e92 tuto=house/Facile active=true step=make_drop2 done=29 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#164 SON Son : rien ne joue.
+#164 > touche 294 813
+#164 DOIGT tuto_need «   创建段落“高潮 2” »
+#165 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 96dbb36b00 | project=p-e1411e92 tuto=house/Facile active=true step=make_drop2 done=30 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#165 SON Son : rien ne joue.
+#165 > touche 503 978
+#165 DOIGT tuto_next_big « 下一步  »
+#166 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 2bba9b3c11 | project=p-e1411e92 tuto=house/Facile active=true step=make_fin done=30 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#166 SON Son : rien ne joue.
+#166 > touche 294 813
+#166 DOIGT tuto_need «   创建段落“结束” »
+#167 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 28f0da3e40 | project=p-e1411e92 tuto=house/Facile active=true step=make_fin done=31 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#167 SON Son : rien ne joue.
+#167 > touche 483 978
+#167 DOIGT tuto_next_big « 下一章  »
+#168 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 351aae1e51 | project=p-e1411e92 tuto=house/Facile active=true step=song_order done=31 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#168 SON Son : rien ne joue.
+#168 > touche 294 813
+#168 DOIGT tuto_do «   我来做 »
+#169 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 7a7c9668a9 | project=p-e1411e92 tuto=house/Facile active=true step=song_order done=31 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#169 SON Son : rien ne joue.
+#169 LAYOUT CUT « 轮到你：在“我的歌曲”里的“添加”下面，按顺序点 前奏、渐强段、高潮、间奏、渐强段、高潮 2 和 结束。每个段落的时长下一步再定。 » ellipsized (« … »)
+#169 LAYOUT CONTRAST « + A · 律动 » 3.33:1 (needs 4.5:1, 14 sp)
+#169 LAYOUT CONTRAST « + B · 前奏 » 3.33:1 (needs 4.5:1, 14 sp)
+#169 LAYOUT CONTRAST « + C · 渐强段 » 3.42:1 (needs 4.5:1, 14 sp)
+#169 LAYOUT CONTRAST « + D · 高潮 » 3.42:1 (needs 4.5:1, 14 sp)
+#169 LAYOUT CONTRAST « + E · 间奏 » 3.49:1 (needs 4.5:1, 14 sp)
+#169 LAYOUT CONTRAST « + F · 高潮 2 » 3.49:1 (needs 4.5:1, 14 sp)
+#169 LAYOUT CONTRAST « + G · 结束 » 3.49:1 (needs 4.5:1, 14 sp)
+#169 LAYOUT CONTRAST « + 新段落（复制 G · 结束） » 4.25:1 (needs 4.5:1, 14 sp)
+#169 LAYOUT CONTRAST « + 新的空段落 » 4.37:1 (needs 4.5:1, 14 sp)
+#169 > touche 302 344
+#169 DOIGT add_part_1 « + B · 前奏 »
+#170 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE aea92b7c2e | project=p-e1411e92 tuto=house/Facile active=true step=song_order done=31 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#170 SON Son : rien ne joue.
+#170 LAYOUT CONTRAST « + A · 律动 » 3.47:1 (needs 4.5:1, 14 sp)
+#170 LAYOUT CONTRAST « + B · 前奏 » 3.52:1 (needs 4.5:1, 14 sp)
+#170 LAYOUT CONTRAST « + C · 渐强段 » 3.49:1 (needs 4.5:1, 14 sp)
+#170 LAYOUT CONTRAST « + D · 高潮 » 3.49:1 (needs 4.5:1, 14 sp)
+#170 LAYOUT CONTRAST « + G · 结束 » 3.53:1 (needs 4.5:1, 14 sp)
+#170 LAYOUT CONTRAST « + 新段落（复制 G · 结束） » 4.30:1 (needs 4.5:1, 14 sp)
+#170 > touche 136 426
+#170 DOIGT add_part_2 « + C · 渐强段 »
+#171 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE ec9455b044 | project=p-e1411e92 tuto=house/Facile active=true step=song_order done=31 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#171 SON Son : rien ne joue.
+#171 LAYOUT OVERLAP « 8 小节 » over the touchable « 速度：每分钟 122 拍 修改速度 » (3 x 4 dp)
+#171 LAYOUT OVERLAP « 8 小节 » over the touchable « 从某个段落开始播放 » (32 x 4 dp)
+#171 > touche 324 426
+#171 DOIGT add_part_3 « + D · 高潮 »
+#172 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE c85a914c28 | project=p-e1411e92 tuto=house/Facile active=true step=song_order done=31 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#172 SON Son : rien ne joue.
+#172 LAYOUT OVERLAP « 4 小节 » over the touchable « 速度：每分钟 122 拍 修改速度 » (3 x 4 dp)
+#172 LAYOUT OVERLAP « 4 小节 » over the touchable « 从某个段落开始播放 » (32 x 4 dp)
+#172 LAYOUT CONTRAST « + C · 渐强段 » 4.43:1 (needs 4.5:1, 14 sp)
+#172 > touche 125 508
+#172 DOIGT add_part_4 « + E · 间奏 »
+#173 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 56b6bbd8fc | project=p-e1411e92 tuto=house/Facile active=true step=song_order done=31 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#173 SON Son : rien ne joue.
+#173 LAYOUT CONTRAST « + D · 高潮 » 4.44:1 (needs 4.5:1, 14 sp)
+#173 LAYOUT CONTRAST « + E · 间奏 » 4.38:1 (needs 4.5:1, 14 sp)
+#173 > touche 136 426
+#173 DOIGT add_part_2 « + C · 渐强段 »
+#174 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 4a5ee5ab61 | project=p-e1411e92 tuto=house/Facile active=true step=song_order done=31 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#174 SON Son : rien ne joue.
+#174 > touche 308 508
+#174 DOIGT add_part_5 « + F · 高潮 2 »
+#175 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE e13ea95a2a | project=p-e1411e92 tuto=house/Facile active=true step=song_order done=31 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#175 SON Son : rien ne joue.
+#175 > touche 126 590
+#175 DOIGT add_part_6 « + G · 结束 »
+#176 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 0513437f0b | project=p-e1411e92 tuto=house/Facile active=true step=song_order done=32 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#176 SON Son : rien ne joue.
+#176 > touche 294 977
+#176 DOIGT tuto_next_folded « 成功 »
+#177 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 9a45112b6e | project=p-e1411e92 tuto=house/Facile active=true step=song_phrases done=32 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#177 SON Son : rien ne joue.
+#177 LAYOUT OVERLAP « D · 高潮 » over the touchable « 速度：每分钟 122 拍 修改速度 » (3 x 4 dp)
+#177 LAYOUT OVERLAP « D · 高潮 » over the touchable « 从某个段落开始播放 » (54 x 4 dp)
+#177 > touche 294 813
+#177 DOIGT tuto_need «   使用推荐时长 »
+#178 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE f674428b12 | project=p-e1411e92 tuto=house/Facile active=true step=song_phrases done=33 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#178 SON Son : rien ne joue.
+#178 LAYOUT OVERLAP « 点击更换整首歌的和弦。 » over the touchable « 速度：每分钟 122 拍 修改速度 » (49 x 4 dp)
+#178 LAYOUT OVERLAP « 点击更换整首歌的和弦。 » over the touchable « 从某个段落开始播放 » (85 x 4 dp)
+#178 > touche 405 978
+#178 DOIGT tuto_next_big « 下一章  »
+#179 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE d4507c8cd7 | project=p-e1411e92 tuto=house/Facile active=true step=gap done=33 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#179 SON Son : rien ne joue.
+#179 > touche 294 813
+#179 DOIGT tuto_need «   进入段落“渐强段” »
+#180 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 11577324eb | project=p-e1411e92 tuto=house/Facile active=true step=gap done=33 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#180 SON Son : rien ne joue.
+#180 LAYOUT CUT « 轮到你：在“渐强段”段落的最后一小节，清除最后一拍上的打击（点每个红叉）：在高潮之前正好空一拍。 » ellipsized (« … »)
+#180 > touche 325 379
+#180 DOIGT step_60 « 第 13 步 »
+#181 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE db601c630c | project=p-e1411e92 tuto=house/Facile active=true step=gap done=33 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#181 SON Son : rien ne joue.
+#181 > touche 389 379
+#181 DOIGT step_61 « 第 14 步 »
+#182 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 500ea595f4 | project=p-e1411e92 tuto=house/Facile active=true step=gap done=33 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#182 SON Son : rien ne joue.
+#182 > touche 517 379
+#182 DOIGT step_63 « 第 16 步 »
+#183 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 1627c6a588 | project=p-e1411e92 tuto=house/Facile active=true step=gap done=33 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#183 SON Son : rien ne joue.
+#183 > touche 215 230
+#183 DOIGT rien (texte « → 开镲 · 删掉这里的 1 下（红叉） »)
+#184 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE d8ef350249 | project=p-e1411e92 tuto=house/Facile active=true step=gap done=33 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#184 SON Son : rien ne joue.
+#184 > touche 453 379
+#184 DOIGT step_62 « 第 15 步 »
+#185 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 05cb098b02 | project=p-e1411e92 tuto=house/Facile active=true step=gap done=33 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#185 SON Son : rien ne joue.
+#185 > touche 215 230
+#185 DOIGT rien (texte « → 鼓边 · 删掉这里的 1 下（红叉） »)
+#186 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE b279bc63eb | project=p-e1411e92 tuto=house/Facile active=true step=gap done=33 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#186 SON Son : rien ne joue.
+#186 > touche 453 379
+#186 DOIGT step_62 « 第 15 步 »
+#187 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 6706b92cea | project=p-e1411e92 tuto=house/Facile active=true step=gap done=34 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#187 SON Son : rien ne joue.
+#187 > touche 294 977
+#187 DOIGT tuto_next_folded « 成功 »
+#188 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE d6835f9de7 | project=p-e1411e92 tuto=house/Facile active=true step=crash done=34 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#188 SON Son : rien ne joue.
+#188 > touche 294 813
+#188 DOIGT tuto_need «   进入段落“高潮” »
+#189 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 92f876c1e8 | project=p-e1411e92 tuto=house/Facile active=true step=crash done=34 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#189 SON Son : rien ne joue.
+#189 > touche 70 299
+#189 DOIGT step_0 « 第 1 步 »
+#190 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE c4af7b36dd | project=p-e1411e92 tuto=house/Facile active=true step=crash done=34 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#190 SON Son : rien ne joue.
+#190 > touche 294 977
+#190 DOIGT tuto_need_folded « 进入段落“高潮 2” »
+#191 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 21e97e65f9 | project=p-e1411e92 tuto=house/Facile active=true step=crash done=34 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#191 SON Son : rien ne joue.
+#191 LAYOUT CONTRAST « 1 » 3.28:1 (needs 4.5:1, 12 sp)
+#191 > touche 70 299
+#191 DOIGT step_0 « 第 1 步 »
+#192 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE d7810dc2b0 | project=p-e1411e92 tuto=house/Facile active=true step=crash done=35 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#192 SON Son : rien ne joue.
+#192 > touche 294 977
+#192 DOIGT tuto_next_folded « 成功 »
+#193 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE dd7eaae27e | project=p-e1411e92 tuto=house/Facile active=true step=variation done=35 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#193 SON Son : rien ne joue.
+#193 > touche 294 813
+#193 DOIGT tuto_do «   我来做 »
+#194 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 269da31829 | project=p-e1411e92 tuto=house/Facile active=true step=variation done=35 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#194 SON Son : rien ne joue.
+#194 > touche 70 299
+#194 DOIGT step_0 « 第 1 步 »
+#195 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE f6e701721f | project=p-e1411e92 tuto=house/Facile active=true step=variation done=35 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#195 SON Son : rien ne joue.
+#195 > touche 325 300
+#195 DOIGT step_4 « 第 5 步 »
+#196 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE a53254df73 | project=p-e1411e92 tuto=house/Facile active=true step=variation done=35 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#196 SON Son : rien ne joue.
+#196 > touche 70 378
+#196 DOIGT step_8 « 第 9 步 »
+#197 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE beeb998f4c | project=p-e1411e92 tuto=house/Facile active=true step=variation done=35 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#197 SON Son : rien ne joue.
+#197 > touche 325 379
+#197 DOIGT step_12 « 第 13 步 »
+#198 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 4a880f4a89 | project=p-e1411e92 tuto=house/Facile active=true step=variation done=36 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#198 SON Son : rien ne joue.
+#198 > touche 504 977
+#198 DOIGT tuto_chapter_next_folded « 下一章 »
+#199 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 84c9b8bde9 | project=p-e1411e92 tuto=house/Facile active=true step=reverb_hear done=36 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#199 SON Son : rien ne joue.
+#199 > touche 294 894
+#199 DOIGT tuto_listen «  听示例 »
+#200 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE e6e152ce7f | project=p-e1411e92 tuto=house/Facile active=true step=reverb_hear done=36 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#200 SON Son : l'exemple du tuto joue (encore 7 s).
+#200 > touche 500 978
+#200 DOIGT tuto_next « 下一步  »
+#201 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 3ff30b736a | project=p-e1411e92 tuto=house/Facile active=true step=riser_hear done=37 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#201 SON Son : rien ne joue.
+#201 > touche 294 894
+#201 DOIGT tuto_listen «  听示例 »
+#202 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 6e0724b2a4 | project=p-e1411e92 tuto=house/Facile active=true step=riser_hear done=37 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#202 SON Son : l'exemple du tuto joue (encore 3 s).
+#202 > touche 500 978
+#202 DOIGT tuto_next « 下一步  »
+#203 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 9ba08618b7 | project=p-e1411e92 tuto=house/Facile active=true step=riser_hear done=38 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#203 SON Son : l'exemple du tuto joue (encore 2 s).
+#203 > touche 483 978
+#203 DOIGT tuto_next_big « 下一章  »
+#204 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 2c8dfba69c | project=p-e1411e92 tuto=house/Facile active=true step=levels done=38 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#204 SON Son : rien ne joue.
+#204 > touche 294 813
+#204 DOIGT tuto_do «   我来做 »
+#205 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE b1b20b0296 | project=p-e1411e92 tuto=house/Facile active=true step=levels done=38 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#205 SON Son : rien ne joue.
+#205 LAYOUT CONTRAST « Acid 303 » 4.36:1 (needs 4.5:1, 13 sp)
+#205 LAYOUT CONTRAST « 和弦 » 3.96:1 (needs 4.5:1, 13 sp)
+#205 > glisse 462 382 462 440
+#205 DOIGT mix_fader_5 « 和弦 的音量 »
+#206 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE bf1472f637 | project=p-e1411e92 tuto=house/Facile active=true step=levels done=38 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#206 SON Son : rien ne joue.
+#206 > touche 546 496
+#206 DOIGT mix_more_right « 查看其他音轨 »
+#207 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE f9da6e3875 | project=p-e1411e92 tuto=house/Facile active=true step=levels done=38 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#207 SON Son : rien ne joue.
+#207 LAYOUT CONTRAST « Acid 303 » 3.78:1 (needs 4.5:1, 13 sp)
+#207 LAYOUT CONTRAST « 输出 » 4.03:1 (needs 4.5:1, 13 sp)
+#207 > glisse 366 382 366 440
+#207 DOIGT mix_fader_6 « 旋律 的音量 »
+#208 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 82d132fff5 | project=p-e1411e92 tuto=house/Facile active=true step=levels done=39 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#208 SON Son : rien ne joue.
+#208 > touche 504 977
+#208 DOIGT tuto_chapter_next_folded « 下一章 »
+#209 ROUTE tab_simple_Mix | MODE simple | EMPREINTE dd9c7689f9 | project=p-e1411e92 tuto=house/Facile active=true step=share done=39 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#209 SON Son : rien ne joue.
+#209 LAYOUT CONTRAST « Acid 303 » 3.85:1 (needs 4.5:1, 13 sp)
+#209 LAYOUT CONTRAST « 输出 » 4.08:1 (needs 4.5:1, 13 sp)
+#209 > touche 294 894
+#209 DOIGT tuto_do «   我来做 »
+#210 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 81db8d2dc3 | project=p-e1411e92 tuto=house/Facile active=true step=share done=39 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#210 SON Son : rien ne joue.
+#210 LAYOUT CUT « 轮到你：点“分享”：你的曲子变成一个声音文件。“音量”：−14 和流媒体一样响。“一切就绪”：没有音轨还开着独奏（只有它在响）或被静音。 » ellipsized (« … »)
+#210 > touche 294 686
+#210 DOIGT share_go «   分享 »
+#211 ROUTE dialogue:share_progress | MODE simple | EMPREINTE ea3717ab41 | project=p-e1411e92 tuto=house/Facile active=true step=share done=39 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#211 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#211 LAYOUT CONTRAST « 取消 » 4.20:1 (needs 4.5:1, 14 sp)
+#211 > attends 20
+#212 ROUTE dialogue:share_progress | MODE simple | EMPREINTE 526de6b9d9 | project=p-e1411e92 tuto=house/Facile active=true step=share done=39 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#212 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#212 > attends 20
+#213 ROUTE dialogue:share_progress | MODE simple | EMPREINTE 526de6b9d9 | project=p-e1411e92 tuto=house/Facile active=true step=share done=39 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#213 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#213 > attends 40
+#213 PARTAGE 我的歌曲-歌曲-20261209-153031.m4a
+#214 ROUTE dialogue:« 分享我的歌 · 我的歌曲-歌曲-20261209-15303 » | MODE simple | EMPREINTE 194d94a1b8 | project=p-e1411e92 tuto=house/Facile active=true step=share done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#214 SON Son : rien ne joue.
+#214 > touche 294 836
+#214 DOIGT vue « Files »
+#215 ROUTE dialogue:share_bilan | MODE simple | EMPREINTE dbaf04bca5 | project=p-e1411e92 tuto=house/Facile active=true step=share done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#215 SON Son : rien ne joue.
+#215 LAYOUT CONTRAST « M4A 文件：体积小，所有设备都能播放。 » 4.27:1 (needs 4.5:1, 13 sp)
+#215 > touche 508 794
+#215 DOIGT share_bilan_ok « 好 »
+#216 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE b459631127 | project=p-e1411e92 tuto=house/Facile active=true step=share done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#216 SON Son : rien ne joue.
+#216 > fin
+#216 BENCH-VERDICT ok where=seat.fin
+#216 FIN : fin

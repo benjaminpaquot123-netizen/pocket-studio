@@ -1,0 +1,50 @@
+Écran 208 (588x1278)
+icône (dossier ouvert) ✓ « 我的项目 1 已保存 » @ 185,42
+bouton « 简单 » @ 398,42
+icône ● @ 471,42
+bouton ▶ « 这个段落 » @ 543,42
+bouton « 122  速度 » @ 70,114
+icône « 高潮 2 第 65/96 小节 » ▾ @ 232,114
+bouton « ? » @ 543,114
+texte « 轮到你了：把该听清的调大，把碍事的调小。点 ▶ 单独听一条音轨。 » @ 297,194
+texte « Acid 303 » [coupé] @ 29,288
+curseur [coupé, état « 正常 », à 80 %, poignée @ 31,382] @ 31,465
+bouton ▶ [coupé] @ 31,678
+texte « 贝斯 » @ 120,288
+curseur [état « 正常 », à 80 %, poignée @ 120,382] @ 120,465
+texte « 正常 » @ 120,625
+bouton (haut-parleur et ondes) [allumé, état « 开 »] @ 94,690
+bouton ▶ @ 145,678
+texte « 和弦 » @ 243,288
+curseur [état « −5 », à 59 %, poignée @ 243,437] @ 243,465
+texte « −5 » @ 243,622
+bouton (haut-parleur et ondes) [allumé, état « 开 »] @ 217,684
+bouton ▶ @ 268,672
+texte « 旋律 » @ 366,288
+curseur [état « −5 », à 59 %, poignée @ 366,437] @ 366,465
+texte « −5 » @ 366,622
+bouton (haut-parleur et ondes) [allumé, état « 开 »] @ 340,684
+bouton ▶ @ 391,672
+texte « 输出 » @ 501,288
+curseur [état « −6 », à 60 %, poignée @ 501,437] @ 501,465
+texte « 按 ▶ » @ 501,642
+texte « 暂时没有建议：相信你的耳朵。 » @ 180,787
+icône (liste) « 章节 » @ 459,878
+texte « 混音：音量 第 14/15 章 · 已完成 · 简单 » @ 222,878
+icône ⌃ @ 531,878
+icône (coupe) « 太棒了，本章完成！ » @ 231,977
+icône « 下一章 » → @ 504,977
+icône ↶ « 撤销 » @ 72,1062
+image ↷ @ 180,1050
+bouton ▶ « 歌曲 » @ 288,1062
+texte « 122 速度 » @ 402,1062
+icône ⋮ « 更多 » @ 516,1062
+onglet (lignes et note) « 我的歌曲 » @ 54,1158
+onglet (quatre carrés) « 节奏 » @ 174,1158
+onglet (touches de piano) « 键盘 » @ 294,1158
+onglet (curseurs) « 混音 » [sélectionné] @ 414,1158
+onglet (trois points reliés) « 分享 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  记一笔 » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « 反馈模式 » @ 162,1248

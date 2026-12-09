@@ -1,0 +1,41 @@
+Écran 20 (588x1278)
+icône (dossier ouvert) ✓ « House Saved » @ 186,42
+texte « Pro » @ 399,42
+icône ● @ 471,42
+bouton ▶ « this part » @ 543,42
+bouton « 122  BPM » @ 73,114
+icône « Drop bar 40/96 » ▾ @ 220,114
+bouton (flèches en boucle) [état « off »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+bouton « With the master output's effects » @ 230,193
+texte « In M4A and FLAC the limiter stays on: without it the peaks would be clipped. Choose WAV to do without it. » @ 294,268
+bouton « Final file 48 kHz · 256 kb/s » ⌃ @ 272,344
+bouton « ? » @ 524,344
+texte « File sample rate » @ 120,409
+bouton « 44.1 kHz » @ 110,472
+bouton « 48 kHz » [sélectionné] @ 249,472
+texte « Range exported » @ 121,535
+bouton « The whole song » @ 148,598
+bouton « Part 1 » [sélectionné] @ 316,598
+bouton « A selection » @ 460,598
+bouton « Without the sends (reverb and echo apart) » @ 282,682
+bouton « ? » @ 63,748
+texte « Every track has the same length and starts at the beginning: laid out in another program, they give back the mix. » @ 294,822
+texte « File info » @ 81,890
+champ « Artist » contenu «  » [coupé] @ 294,935
+bouton (boussole) « Guide  · The kick: sound, pattern, where it plays 26 % » ⌃ [état « folded »] @ 294,990
+icône ↶ « Undo » [désactivé] @ 72,1062
+icône ↷ « Redo » [désactivé] @ 180,1062
+bouton ■ « the song » @ 288,1062
+texte « 122 Tempo » @ 402,1062
+icône (trois points reliés) « Share » @ 516,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sounds » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « More » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

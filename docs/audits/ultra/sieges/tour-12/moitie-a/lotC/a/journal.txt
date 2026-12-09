@@ -1,0 +1,296 @@
+#0 SIEGE lang=ko device=phone font=100 mode=pro theme=- fresh=non gestes.max=250 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=8.5 simule_s=2.4 jvm_s=18.3 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE cc4aa0ed9b | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 498 1164
+#1 DOIGT scroll_hint « ↓ 4개 더 »
+#2 ROUTE launch | MODE pro | EMPREINTE b024321323 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > glisse 294 1000 294 300
+#2 DOIGT launch_padlive « Pad Live »
+#3 ROUTE launch | MODE pro | EMPREINTE a42f2907ea | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 294 1005
+#3 DOIGT launch_learn « 배울래요 »
+#4 ROUTE dialogue:mode_step | MODE pro | EMPREINTE 8a2f1230ee | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 294 1022
+#4 DOIGT mode_card_pro « 프로 »
+#5 ROUTE dialogue:tuto_chooser | MODE pro | EMPREINTE fee7cbbe43 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > glisse 294 1100 294 300
+#5 DOIGT tuto_style_trance « Trance »
+#6 ROUTE dialogue:tuto_chooser | MODE pro | EMPREINTE eaddba3399 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 294 983
+#6 DOIGT tuto_style_dnb « Drum & bass »
+#7 ROUTE tab_Sons | MODE pro | EMPREINTE e600ea4c38 | project=p-cf9f402c tuto=dnb/Pro active=true step=ref done=0 chapters=- playing=false
+#7 SON Son : rien ne joue.
+#7 LAYOUT CONTRAST « 심벌 » 1.60:1 (needs 4.5:1, 14 sp)
+#7 LAYOUT CONTRAST « 셰이커 » 2.46:1 (needs 4.5:1, 14 sp)
+#7 LAYOUT TARGET « ▸ 왜요? » 364 x 21 dp (touch 364 x 48)
+#7 > touche 294 894
+#7 DOIGT tuto_listen «  예시 듣기 »
+#8 ROUTE tab_Sons | MODE pro | EMPREINTE 0d0dd67b21 | project=p-cf9f402c tuto=dnb/Pro active=true step=ref done=0 chapters=- playing=false
+#8 SON Son : l'exemple du tuto joue (encore 7 s).
+#8 > touche 513 978
+#8 DOIGT tuto_next « 다음  »
+#9 ROUTE tab_Sons | MODE pro | EMPREINTE e266ce57c5 | project=p-cf9f402c tuto=dnb/Pro active=true step=tempo done=1 chapters=- playing=false
+#9 SON Son : rien ne joue.
+#9 > touche 73 114
+#9 DOIGT top_tempo « 템포: 120 BPM »
+#10 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE 1e079ac190 | project=p-cf9f402c tuto=dnb/Pro active=true step=tempo done=1 chapters=- playing=false
+#10 SON Son : rien ne joue.
+#10 LAYOUT OVERLAP « 템포 » over the touchable « 시트 닫기 » (40 x 33 dp)
+#10 LAYOUT OVERLAP « ? » over the touchable « 시트 닫기 » (7 x 15 dp)
+#10 LAYOUT OVERLAP « 닫기 » over the touchable « 시트 닫기 » (25 x 21 dp)
+#10 LAYOUT OVERLAP « 120 » over the touchable « 시트 닫기 » (86 x 53 dp)
+#10 LAYOUT OVERLAP «  BPM » over the touchable « 시트 닫기 » (39 x 24 dp)
+#10 LAYOUT OVERLAP « 40~300 사이 » over the touchable « 시트 닫기 » (83 x 21 dp)
+#10 LAYOUT OVERLAP « 70 » over the touchable « 시트 닫기 » (21 x 19 dp)
+#10 LAYOUT OVERLAP « 90 » over the touchable « 시트 닫기 » (21 x 19 dp)
+#10 LAYOUT OVERLAP « 120 » over the touchable « 시트 닫기 » (32 x 19 dp)
+#10 LAYOUT OVERLAP « 140 » over the touchable « 시트 닫기 » (32 x 19 dp)
+#10 LAYOUT OVERLAP « 174 » over the touchable « 시트 닫기 » (32 x 19 dp)
+#10 LAYOUT OVERLAP « ½ » over the touchable « 시트 닫기 » (14 x 24 dp)
+#10 LAYOUT OVERLAP « ×2 » over the touchable « 시트 닫기 » (21 x 24 dp)
+#10 LAYOUT OVERLAP « 1 » over the touchable « 시트 닫기 » (14 x 27 dp)
+#10 LAYOUT OVERLAP « 2 » over the touchable « 시트 닫기 » (14 x 27 dp)
+#10 LAYOUT OVERLAP « 3 » over the touchable « 시트 닫기 » (14 x 27 dp)
+#10 LAYOUT OVERLAP « 4 » over the touchable « 시트 닫기 » (14 x 27 dp)
+#10 LAYOUT OVERLAP « 5 » over the touchable « 시트 닫기 » (14 x 27 dp)
+#10 LAYOUT OVERLAP « 6 » over the touchable « 시트 닫기 » (14 x 27 dp)
+#10 LAYOUT OVERLAP « 7 » over the touchable « 시트 닫기 » (14 x 27 dp)
+#10 LAYOUT OVERLAP « 8 » over the touchable « 시트 닫기 » (14 x 27 dp)
+#10 LAYOUT OVERLAP « 9 » over the touchable « 시트 닫기 » (14 x 27 dp)
+#10 LAYOUT OVERLAP « 0 » over the touchable « 시트 닫기 » (14 x 27 dp)
+#10 LAYOUT OVERLAP « 확인 » over the touchable « 시트 닫기 » (40 x 33 dp)
+#10 LAYOUT OVERLAP « 박자에 맞춰 탭 » over the touchable « 시트 닫기 » (96 x 24 dp)
+#10 LAYOUT OVERLAP « 박마다 여기를 탭하세요. 템포가 따라와요. » over the touchable « 시트 닫기 » (215 x 19 dp)
+#10 > touche 460 678
+#10 DOIGT tempo_preset_174 « 174 »
+#11 ROUTE tab_Sons | MODE pro | EMPREINTE 26e261bcc9 | project=p-cf9f402c tuto=dnb/Pro active=true step=tempo done=2 chapters=- playing=false
+#11 SON Son : rien ne joue.
+#11 > touche 414 978
+#11 DOIGT tuto_next_big « 다음 단계  »
+#12 ROUTE tab_Sons | MODE pro | EMPREINTE 6210ae5657 | project=p-cf9f402c tuto=dnb/Pro active=true step=key done=2 chapters=- playing=false
+#12 SON Son : rien ne joue.
+#12 > touche 433 897
+#12 DOIGT tuto_show «  보여 주세요 »
+#13 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE dbe0554385 | project=p-cf9f402c tuto=dnb/Pro active=true step=key done=2 chapters=- playing=false
+#13 SON Son : rien ne joue.
+#13 LAYOUT OVERLAP « 곡의 키 » over the touchable « 시트 닫기 » (65 x 33 dp)
+#13 LAYOUT OVERLAP « 곡의 키: 없음 » over the touchable « 시트 닫기 » (75 x 21 dp)
+#13 LAYOUT OVERLAP « 스케일 » over the touchable « 시트 닫기 » (38 x 21 dp)
+#13 LAYOUT OVERLAP « 메이저 » over the touchable « 시트 닫기 » (44 x 24 dp)
+#13 LAYOUT OVERLAP « 마이너 » over the touchable « 시트 닫기 » (44 x 24 dp)
+#13 LAYOUT OVERLAP « 도리안 » over the touchable « 시트 닫기 » (44 x 24 dp)
+#13 LAYOUT OVERLAP « 마이너 펜타 » over the touchable « 시트 닫기 » (78 x 24 dp)
+#13 LAYOUT OVERLAP « 메이저 펜타 » over the touchable « 시트 닫기 » (78 x 24 dp)
+#13 LAYOUT OVERLAP « 블루스 » over the touchable « 시트 닫기 » (44 x 24 dp)
+#13 LAYOUT OVERLAP « 프리지안 » over the touchable « 시트 닫기 » (59 x 24 dp)
+#13 LAYOUT OVERLAP « 하모닉 마이너 » over the touchable « 시트 닫기 » (93 x 24 dp)
+#13 LAYOUT OVERLAP « 키 » over the touchable « 시트 닫기 » (13 x 21 dp)
+#13 LAYOUT OVERLAP « C » over the touchable « 시트 닫기 » (12 x 24 dp)
+#13 LAYOUT OVERLAP « C♯ » over the touchable « 시트 닫기 » (21 x 24 dp)
+#13 LAYOUT OVERLAP « D » over the touchable « 시트 닫기 » (11 x 24 dp)
+#13 LAYOUT OVERLAP « E♭ » over the touchable « 시트 닫기 » (15 x 24 dp)
+#13 LAYOUT OVERLAP « E » over the touchable « 시트 닫기 » (9 x 24 dp)
+#13 LAYOUT OVERLAP « F » over the touchable « 시트 닫기 » (9 x 24 dp)
+#13 LAYOUT OVERLAP « F♯ » over the touchable « 시트 닫기 » (18 x 24 dp)
+#13 LAYOUT OVERLAP « G » over the touchable « 시트 닫기 » (12 x 24 dp)
+#13 LAYOUT OVERLAP « A♭ » over the touchable « 시트 닫기 » (17 x 24 dp)
+#13 LAYOUT OVERLAP « A » over the touchable « 시트 닫기 » (11 x 24 dp)
+#13 LAYOUT OVERLAP « B♭ » over the touchable « 시트 닫기 » (16 x 24 dp)
+#13 LAYOUT OVERLAP « B » over the touchable « 시트 닫기 » (11 x 24 dp)
+#13 LAYOUT OVERLAP « 성공! 곡의 색깔을 골랐어요. » over the touchable « 시트 닫기 » (183 x 24 dp)
+#13 LAYOUT OVERLAP « 튜토리얼로 돌아가기 » over the touchable « 시트 닫기 » (118 x 21 dp)
+#13 > attends 4
+#14 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE cffa3b95fa | project=p-cf9f402c tuto=dnb/Pro active=true step=key done=2 chapters=- playing=false
+#14 SON Son : rien ne joue.
+#14 LAYOUT OVERLAP « 곡의 키: F · 마이너 » over the touchable « 시트 닫기 » (108 x 21 dp)
+#14 > attends 3
+#15 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE cffa3b95fa | project=p-cf9f402c tuto=dnb/Pro active=true step=key done=2 chapters=- playing=false
+#15 SON Son : rien ne joue.
+#15 > touche 520 454
+#15 DOIGT tuto_key_close « 닫기 »
+#16 ROUTE tab_Sons | MODE pro | EMPREINTE 973f65c177 | project=p-cf9f402c tuto=dnb/Pro active=true step=key done=2 chapters=- playing=false
+#16 SON Son : rien ne joue.
+#16 LAYOUT CONTRAST « 정지 » 3.91:1 (needs 4.5:1, 14 sp)
+#16 > attends 3
+#17 ROUTE tab_Sons | MODE pro | EMPREINTE 39d7f853f5 | project=p-cf9f402c tuto=dnb/Pro active=true step=key done=2 chapters=- playing=false
+#17 SON Son : rien ne joue.
+#17 LAYOUT CUT « 직접 해 보세요: 키를 F 마이너로 맞추세요. 스케일 “마이너”, 으뜸음 “F”: 서브의 낮은 F(44 Hz)가 사운드 시스템이 가장 잘 울리는 곳에 떨어져요. 여기서는 “직접 할게요”로 “곡의 키” 시트가 열리고, 튜토리얼 밖에서는 트랙마다 피아노 롤 아래 “스케일과 코드”에서 맞춰요. » ellipsized (« … »)
+#17 > touche 472 978
+#17 DOIGT tuto_demo_do «  직접 해볼게요 »
+#18 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE dbe0554385 | project=p-cf9f402c tuto=dnb/Pro active=true step=key done=2 chapters=- playing=false
+#18 SON Son : rien ne joue.
+#18 > touche 84 662
+#18 DOIGT tuto_scale_Major « 메이저 »
+#19 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE d1b1b66e8c | project=p-cf9f402c tuto=dnb/Pro active=true step=key done=2 chapters=- playing=false
+#19 SON Son : rien ne joue.
+#19 > touche 505 957
+#19 DOIGT tuto_root_5 « F »
+#20 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE 0f2d4b41ab | project=p-cf9f402c tuto=dnb/Pro active=true step=key done=2 chapters=- playing=false
+#20 SON Son : rien ne joue.
+#20 LAYOUT OVERLAP « 곡의 키: F · 메이저 » over the touchable « 시트 닫기 » (108 x 21 dp)
+#20 > touche 520 454
+#20 DOIGT tuto_key_close « 닫기 »
+#21 ROUTE tab_Sons | MODE pro | EMPREINTE 39d7f853f5 | project=p-cf9f402c tuto=dnb/Pro active=true step=key done=2 chapters=- playing=false
+#21 SON Son : rien ne joue.
+#21 > touche 472 978
+#21 DOIGT tuto_demo_do «  직접 해볼게요 »
+#22 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE 25f3b88f13 | project=p-cf9f402c tuto=dnb/Pro active=true step=key done=2 chapters=- playing=false
+#22 SON Son : rien ne joue.
+#22 > touche 213 662
+#22 DOIGT tuto_scale_Minor « 마이너 »
+#23 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE f7c4376b8e | project=p-cf9f402c tuto=dnb/Pro active=true step=key done=2 chapters=- playing=false
+#23 SON Son : rien ne joue.
+#23 > touche 505 957
+#23 DOIGT tuto_root_5 « F »
+#24 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE e09dec24c4 | project=p-cf9f402c tuto=dnb/Pro active=true step=key done=3 chapters=1 playing=false
+#24 SON Son : rien ne joue.
+#24 > touche 294 1203
+#24 DOIGT tuto_key_continue « 튜토리얼로 돌아가기 »
+#25 ROUTE tab_Sons | MODE pro | EMPREINTE 55f6bc2700 | project=p-cf9f402c tuto=dnb/Pro active=true step=key done=3 chapters=1 playing=false
+#25 SON Son : rien ne joue.
+#25 > touche 495 977
+#25 DOIGT tuto_chapter_next_folded « 다음 챕터 »
+#26 ROUTE tab_Sons | MODE pro | EMPREINTE d055145fd6 | project=p-cf9f402c tuto=dnb/Pro active=true step=ready done=3 chapters=1 playing=false
+#26 SON Son : rien ne joue.
+#26 > touche 294 894
+#26 DOIGT tuto_mark «   알겠어요 »
+#27 ROUTE tab_Sons | MODE pro | EMPREINTE 841bba54f8 | project=p-cf9f402c tuto=dnb/Pro active=true step=kick_hear done=4 chapters=1 playing=false
+#27 SON Son : rien ne joue.
+#27 > touche 513 978
+#27 DOIGT tuto_next « 다음  »
+#28 ROUTE tab_Sons | MODE pro | EMPREINTE cd318f7af3 | project=p-cf9f402c tuto=dnb/Pro active=true step=kick_do done=5 chapters=1 playing=false
+#28 SON Son : rien ne joue.
+#28 LAYOUT CONTRAST « 모든 패드 » 1.26:1 (needs 4.5:1, 14 sp)
+#28 LAYOUT CONTRAST « 1 » 3.95:1 (needs 4.5:1, 12 sp)
+#28 > touche 70 385
+#28 DOIGT step_0 « 스텝 1 »
+#29 ROUTE tab_Sons | MODE pro | EMPREINTE 0227fe6475 | project=p-cf9f402c tuto=dnb/Pro active=true step=kick_do done=5 chapters=1 playing=false
+#29 SON Son : rien ne joue.
+#29 > touche 197 465
+#29 DOIGT step_10 « 스텝 11 »
+#30 ROUTE tab_Sons | MODE pro | EMPREINTE c54eb22670 | project=p-cf9f402c tuto=dnb/Pro active=true step=kick_do done=5 chapters=1 playing=false
+#30 SON Son : rien ne joue.
+#30 > attends 2
+#31 ROUTE tab_Sons | MODE pro | EMPREINTE c54eb22670 | project=p-cf9f402c tuto=dnb/Pro active=true step=kick_do done=5 chapters=1 playing=false
+#31 SON Son : rien ne joue.
+#31 > touche 294 813
+#31 DOIGT tuto_need «   2마디로 바꾸기 »
+#32 ROUTE tab_Sons | MODE pro | EMPREINTE 5fe7d5b81b | project=p-cf9f402c tuto=dnb/Pro active=true step=kick_do done=6 chapters=1 playing=false
+#32 SON Son : rien ne joue.
+#32 > touche 60 975
+#32 DOIGT tuto_prev « 이전 »
+#33 ROUTE tab_Sons | MODE pro | EMPREINTE 7cd98a33af | project=p-cf9f402c tuto=dnb/Pro active=true step=kick_hear done=6 chapters=1 playing=false
+#33 SON Son : rien ne joue.
+#33 LAYOUT CONTRAST « 모든 패드 » 1.22:1 (needs 4.5:1, 14 sp)
+#33 > touche 492 975
+#33 DOIGT tuto_next_big « 다음 단계  »
+#34 ROUTE tab_Sons | MODE pro | EMPREINTE 98d57c0335 | project=p-cf9f402c tuto=dnb/Pro active=true step=kick_do done=6 chapters=1 playing=false
+#34 SON Son : rien ne joue.
+#34 > touche 492 975
+#34 DOIGT tuto_next_big « 다음 단계  »
+#35 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 071343efd4 | project=p-cf9f402c tuto=dnb/Pro active=true step=kick_sound done=6 chapters=1 playing=false
+#35 SON Son : rien ne joue.
+#35 > touche 294 813
+#35 DOIGT tuto_mark «   알겠어요 »
+#36 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 4be8226e41 | project=p-cf9f402c tuto=dnb/Pro active=true step=kick_sound done=7 chapters=1,2 playing=false
+#36 SON Son : rien ne joue.
+#36 > touche 492 978
+#36 DOIGT tuto_next_big « 다음 챕터  »
+#37 ROUTE tab_Sons | MODE pro | EMPREINTE b419fd3931 | project=p-cf9f402c tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#37 SON Son : rien ne joue.
+#37 LAYOUT CONTRAST « 스네어 · 여기 점선 칸이 4개 남았어요 » 1.87:1 (needs 3.0:1, 14 sp)
+#37 LAYOUT CONTRAST « 2 » 3.06:1 (needs 4.5:1, 12 sp)
+#37 > touche 325 369
+#37 DOIGT step_4 « 스텝 5 »
+#38 ROUTE tab_Sons | MODE pro | EMPREINTE a51579a1b6 | project=p-cf9f402c tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#38 SON Son : rien ne joue.
+#38 LAYOUT CONTRAST « 스네어 · 여기 점선 칸이 3개 남았어요 » 1.87:1 (needs 3.0:1, 14 sp)
+#38 > touche 517 369
+#38 DOIGT step_7 « 스텝 8 »
+#39 ROUTE tab_Sons | MODE pro | EMPREINTE 148fa22eb1 | project=p-cf9f402c tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#39 SON Son : rien ne joue.
+#39 LAYOUT CONTRAST « 스네어 · 여기 점선 칸이 2개 남았어요 » 1.87:1 (needs 3.0:1, 14 sp)
+#39 > touche 133 447
+#39 DOIGT step_9 « 스텝 10 »
+#40 ROUTE tab_Sons | MODE pro | EMPREINTE 51f6004971 | project=p-cf9f402c tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#40 SON Son : rien ne joue.
+#40 LAYOUT CONTRAST « 스네어 · 여기 점선 칸이 1개 남았어요 » 1.87:1 (needs 3.0:1, 14 sp)
+#40 LAYOUT CONTRAST « 4 » 3.09:1 (needs 4.5:1, 12 sp)
+#40 > touche 325 448
+#40 DOIGT step_12 « 스텝 13 »
+#41 ROUTE tab_Sons | MODE pro | EMPREINTE f61f52d819 | project=p-cf9f402c tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#41 SON Son : rien ne joue.
+#41 LAYOUT CONTRAST « 스네어 » 1.87:1 (needs 3.0:1, 14 sp)
+#41 > touche 458 240
+#41 DOIGT tuto_bar_go « 2마디 · 5칸 → »
+#42 ROUTE tab_Sons | MODE pro | EMPREINTE bd91d1f63a | project=p-cf9f402c tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#42 SON Son : rien ne joue.
+#42 > touche 197 306
+#42 DOIGT step_18 « 스텝 3 »
+#43 ROUTE tab_Sons | MODE pro | EMPREINTE 029c9fe827 | project=p-cf9f402c tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#43 SON Son : rien ne joue.
+#43 LAYOUT CONTRAST « 2 » 3.04:1 (needs 4.5:1, 12 sp)
+#43 > touche 325 306
+#43 DOIGT step_20 « 스텝 5 »
+#44 ROUTE tab_Sons | MODE pro | EMPREINTE f376947e17 | project=p-cf9f402c tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#44 SON Son : rien ne joue.
+#44 > touche 517 306
+#44 DOIGT step_23 « 스텝 8 »
+#45 ROUTE tab_Sons | MODE pro | EMPREINTE fbeca18c5d | project=p-cf9f402c tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#45 SON Son : rien ne joue.
+#45 > touche 325 385
+#45 DOIGT step_28 « 스텝 13 »
+#46 ROUTE tab_Sons | MODE pro | EMPREINTE cf0d0edd62 | project=p-cf9f402c tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#46 SON Son : rien ne joue.
+#46 > touche 453 385
+#46 DOIGT step_30 « 스텝 15 »
+#47 ROUTE tab_Sons | MODE pro | EMPREINTE 676be7404c | project=p-cf9f402c tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#47 SON Son : rien ne joue.
+#47 > appui-long 197 306
+#47 DOIGT step_18 « 스텝 3 »
+#48 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 91cbc3b260 | project=p-cf9f402c tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#48 SON Son : rien ne joue.
+#48 > touche 378 475
+#48 DOIGT roll_force_2 « 부드럽게 »
+#49 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 2c073e1f48 | project=p-cf9f402c tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#49 SON Son : rien ne joue.
+#49 > touche 503 397
+#49 DOIGT roll_close
+#50 ROUTE tab_Sons | MODE pro | EMPREINTE 7421ad1d4b | project=p-cf9f402c tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#50 SON Son : rien ne joue.
+#50 > appui-long 517 306
+#50 DOIGT step_23 « 스텝 8 »
+#51 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 2b9308c9f8 | project=p-cf9f402c tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#51 SON Son : rien ne joue.
+#51 > touche 378 475
+#51 DOIGT roll_force_2 « 부드럽게 »
+#52 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 8c7f5f04c6 | project=p-cf9f402c tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#52 SON Son : rien ne joue.
+#52 > touche 503 397
+#52 DOIGT rien
+#53 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 8c7f5f04c6 | project=p-cf9f402c tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#53 SON Son : rien ne joue.
+#53 > appui-long 453 385
+#53 DOIGT rien (texte « 히트 8 »)
+#54 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 8c7f5f04c6 | project=p-cf9f402c tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#54 SON Son : rien ne joue.
+#54 RIEN NE CHANGE (3 écrans identiques)
+#54 > touche 378 475
+#54 DOIGT roll_force_2 « 부드럽게 »
+#55 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 8c7f5f04c6 | project=p-cf9f402c tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#55 SON Son : rien ne joue.
+#55 > touche 503 397
+#55 DOIGT rien
+#56 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 8c7f5f04c6 | project=p-cf9f402c tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#56 SON Son : rien ne joue.
+#56 RIEN NE CHANGE (5 écrans identiques)
+#56 BENCH-FLAG where=seat.rien-ne-change want="un écran qui change" saw="5 écrans identiques" waited=173568 screen=dialogue:roll_menu
+#56 BENCH-VERDICT fail where=seat.rien-ne-change why="rien ne change (5 écrans identiques)"
+#56 FIN : rien ne change (5 écrans identiques)

@@ -1,0 +1,10 @@
+launch
+dialogue:new_project
+dialogue:mode_step
+timeline_screen/tab_Structure
+dialogue:share_sheet
+dialogue:« WAV, FLAC, M4A »
+mixer/tab_Mix
+dialogue:« Track by track »
+dialogue:« Final file »
+dialogue:« With or without the sends »

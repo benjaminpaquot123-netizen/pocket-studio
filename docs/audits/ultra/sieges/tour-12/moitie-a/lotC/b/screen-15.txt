@@ -1,0 +1,4 @@
+Écran 15 (588x1278)
+texte « Final file » @ 109,513
+texte « How the file is made: rate and bits (48 kHz, 24 bits is almost always enough), the part exported, the fades and silences at the start and end, and the info (artist, cover). » @ 294,621
+texte « Got it » @ 506,753

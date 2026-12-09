@@ -1,0 +1,56 @@
+Écran 30 (588x1278)
+icône (dossier ouvert) ✓ « 내 프로젝트 1 저장됨 » @ 147,42
+texte « 프로 » @ 321,42
+bouton « A » ▾ @ 396,42
+icône ● @ 471,42
+bouton ▶ « 이 파트 » @ 543,42
+bouton « 174  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « 드럼 16패드 » [sélectionné] @ 68,183
+onglet « 보컬 마이크 » @ 188,183
+onglet « 리믹스 분리 » @ 308,183
+bouton + «  트랙 » @ 446,183
+image ▾ @ 0,0
+bouton « 모든 패드 » [coupé] @ 480,232
+texte « 킥 » @ 67,301
+bouton « 1 » [état « 히트, 세기 100 % »] @ 70,385
+bouton [état « 비어 있음 »] @ 133,385
+bouton [état « 비어 있음 »] @ 197,386
+bouton [état « 비어 있음 »] @ 261,386
+bouton « 2 » [état « 비어 있음 »] @ 325,386
+bouton [état « 비어 있음 »] @ 389,386
+bouton [état « 비어 있음 »] @ 453,386
+bouton [état « 비어 있음 »] @ 517,386
+bouton « 3 » [état « 비어 있음 »] @ 70,464
+bouton [état « 비어 있음 »] @ 133,464
+bouton [état « 히트, 세기 100 % »] @ 197,465
+bouton [état « 비어 있음 »] @ 261,465
+bouton « 4 » [état « 비어 있음 »] @ 325,465
+bouton [état « 비어 있음 »] @ 389,465
+bouton [état « 비어 있음 »] @ 453,465
+bouton [état « 비어 있음 »] @ 517,465
+texte « 킥 2/17장 · 3/4단계 · 1/2 · 프로 » @ 222,550
+icône (liste) « 챕터 » @ 459,550
+icône ⌄ @ 531,550
+texte « 예시를 듣지 않고 건너뛰었어요. » @ 156,628
+texte « 직접 해 보세요: 킥 패드에서 점선 칸을 탭하세요. two-step, 마디마다 1스텝과 11스텝. » @ 294,689
+texte « ▸ 왜요? » @ 294,749
+bouton ⊕ «   2마디로 바꾸기 » @ 294,813
+bouton ▶ «  예시 듣기 » @ 154,897
+bouton (œil) «  보여 주세요 » @ 433,897
+icône ← «  이전 » @ 75,978
+icône « 다음  » → @ 513,978
+icône ↶ « 실행 취소 » @ 72,1062
+icône ↷ « 다시 실행 » [désactivé] @ 180,1062
+bouton ▶ « 곡 » @ 288,1062
+texte « 174 템포 » @ 402,1062
+icône (trois points reliés) « 공유 » @ 516,1062
+onglet (ligne brisée et points) « 구성 » @ 54,1158
+onglet (touches de piano) « 사운드 » [sélectionné] @ 174,1158
+onglet (curseurs) « 믹스 » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « 더보기 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  메모 » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « 피드백 모드 » @ 162,1248

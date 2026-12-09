@@ -1,0 +1,8 @@
+launch
+dialogue:mode_step
+dialogue:tuto_chooser
+tab_Sons
+dialogue:tempo_sheet
+dialogue:tuto_key_sheet
+tuto_panel/tab_Sons
+dialogue:roll_menu

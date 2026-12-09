@@ -1,0 +1,4 @@
+Écran 18 (588x1278)
+texte « With or without the sends » @ 256,528
+texte « With the sends, each track keeps its reverb and echo. Without, they are in separate files: you set them yourself in the other software. » @ 294,621
+texte « Got it » @ 506,738

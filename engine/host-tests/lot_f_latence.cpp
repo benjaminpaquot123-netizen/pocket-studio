@@ -1,9 +1,10 @@
 // Lot F, F1 (BenStudio Test v24, Xiaomi 2611FPNFAG, Android 17): the latency test measured
-// 85 ms round trip with the output shared (192 x 2 frames). AAudio grants exclusive only on the
-// MMAP path, and the engine never turned MMAP on: on a phone whose MMAP policy is "auto/off by
-// default" every exclusive request quietly came back shared. The open policy must turn MMAP on
-// before an exclusive open, and the latency test must measure with one burst when it got
-// exclusive (underruns still grow the buffer through BufferTuner).
+// 85 ms round trip with the output reported shared (192 x 2 frames). AAudio grants exclusive
+// only on the MMAP path: the open policy makes sure MMAP is on before an exclusive open (a
+// policy-level model; on the phone Oboe usually has it on already, so the real cause is checked
+// there through the report, which now says what the test's streams were really granted). The
+// latency test measures with one burst when it got exclusive; info() tunes that test buffer
+// from one burst (BufferTuner::next(1, ...) below is the call it makes), never the usual one.
 // The policy lives at the top of android/AudioHost.h, free of Android (PS_OUTPUT_POLICY_ONLY).
 
 #define PS_OUTPUT_POLICY_ONLY

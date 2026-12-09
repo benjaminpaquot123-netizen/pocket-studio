@@ -92,9 +92,10 @@ bool AudioHost::openOutputLocked(oboe::SharingMode sharing, bool latencyTest) {
     // MOTEUR-V21 E1: AAudio hands a shared stream without an error when exclusive is refused
     // (endpoint still held by the stream just closed): try again a few ms later, and say why in
     // the log when the output stays shared. Never in the audio callback: streams open here.
-    // Lot F F1: AAudio grants exclusive only on the MMAP path, and a phone's MMAP policy may keep
-    // it off until the app asks (Xiaomi, Android 17: the latency test came back shared, 85 ms).
-    // Turn it on before an exclusive open; without MMAP the output stays shared and the log says so.
+    // Lot F F1: AAudio grants exclusive only on the MMAP path (Xiaomi, Android 17: the latency
+    // test reported shared, 85 ms). Make sure the app has not left MMAP off before an exclusive
+    // open; without MMAP the output stays shared, the log says so and the latency report shows
+    // what was really granted (noteGrantedLocked).
     const auto enableMMap = [] {
         if (!oboe::OboeExtensions::isMMapSupported()) return false;
         if (!oboe::OboeExtensions::isMMapEnabled()) oboe::OboeExtensions::setMMapEnabled(true);
@@ -121,6 +122,11 @@ bool AudioHost::openOutputLocked(oboe::SharingMode sharing, bool latencyTest) {
                                oboe::OboeExtensions::isMMapUsed(output_.get());
     const int bursts = OutputOpenPolicy::burstsAtOpen(tunedBursts_, bufferBursts_, latencyTest, exclusiveMMap);
     if (!latencyTest) tunedBursts_ = bursts;
+    // The test's own output tunes its own buffer (from what it opened with) and never teaches
+    // the usual output: its underruns grow testBursts_, not tunedBursts_.
+    testOutput_ = latencyTest;
+    testBursts_ = bursts;
+    testFloorBursts_ = bursts;
     output_->setBufferSizeInFrames(output_->getFramesPerBurst() * bursts);
     output_->setPerformanceHintEnabled(true);
     outputOpenedMs_ = steadyNowMs();
@@ -146,7 +152,10 @@ void AudioHost::noteGrantedLocked() {
         char line[128];
         const bool exclusive = output_->getSharingMode() == oboe::SharingMode::Exclusive;
         const int burst = output_->getFramesPerBurst();
-        snprintf(line, sizeof(line), "sortie du test %s%s, %d x %d", exclusive ? "exclusive" : "partagée (exclusif refusé)",
+        snprintf(line, sizeof(line), "sortie du test %s%s, %d x %d",
+                 exclusive ? "exclusive" : (kLatencyConfigs[config_].outputSharing == oboe::SharingMode::Exclusive
+                                                ? "partagée (exclusif refusé)"
+                                                : "partagée"),
                  oboe::OboeExtensions::isMMapUsed(output_.get()) ? " MMAP" : "", burst,
                  burst > 0 ? output_->getBufferSizeInFrames() / burst : 0);
         grantedDescription_ = line;
@@ -637,12 +646,16 @@ StreamInfo AudioHost::info() {
         // MOTEUR-V21 E1: the underruns of a stream's first moments are its start, not a short
         // buffer (each latency measure reopened the streams and grew the buffer 2 -> 5 bursts).
         const int newXruns = OutputOpenPolicy::countableXruns(lastXruns_ - tunedXruns_, nowMs - outputOpenedMs_);
-        const int wanted = BufferTuner::next(tunedBursts_, newXruns, nowMs, quietSince,
-                                             bufferBursts_, info.bufferCapacity / info.framesPerBurst);
-        if (wanted != tunedBursts_) {
+        // Lot F: the latency test's output tunes from the buffer it really opened with (one burst
+        // when exclusive), so an underrun there grows that buffer and leaves the usual one alone.
+        int& current = testOutput_ ? testBursts_ : tunedBursts_;
+        const int floor = testOutput_ ? testFloorBursts_ : bufferBursts_;
+        const int wanted = BufferTuner::next(current, newXruns, nowMs, quietSince, floor,
+                                             info.bufferCapacity / info.framesPerBurst);
+        if (wanted != current) {
             auto set = output_->setBufferSizeInFrames(info.framesPerBurst * wanted);
             if (set) {
-                tunedBursts_ = wanted;
+                current = wanted;
                 tunedQuietSinceMs_ = quietSince;
                 info.bufferSize = set.value();
             }

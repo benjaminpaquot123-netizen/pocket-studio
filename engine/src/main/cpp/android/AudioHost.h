@@ -231,6 +231,9 @@ private:
     int config_ = 0;
     std::string inputDescription_ = "aucun";
     std::string grantedDescription_;  // what the latency test's streams really got
+    bool testOutput_ = false;         // the open output is the latency test's own
+    int testBursts_ = 1;              // its buffer in bursts, tuned by info() after underruns
+    int testFloorBursts_ = 1;         // what it opened with
     std::atomic<bool> drainInput_{false};
     // The audio thread reads the microphone ring only while this is set (never input_ itself).
     std::atomic<bool> inputLive_{false};

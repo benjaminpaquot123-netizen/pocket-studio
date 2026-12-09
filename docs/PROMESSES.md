@@ -89,3 +89,4 @@
 - [ ] 2026-12-09 : après le rapport complet de Benjamin sur tous les scénarios et les corrections, écrire les prochains scénarios ciblés sur ce rapport (les 11 supprimés ne reviennent pas).
 - [ ] 2026-12-09 : tour 12 de testeurs IA (16 sièges, 15 langues, niveaux 0 à 4, Simple et Pro), puis tri et corrections. État : sièges en cours.
 - [ ] 2026-12-09 : rapport v25 et tour 12 triés par catégorie et classés (base dans docs/audits/ultra/tri-v25/), sans rien réparer, sauf le domino de la fenêtre du tuto (lot R). État : tri et lot R en cours.
+- [ ] 2026-12-09 : BenStudio Test v26 sans les 5 scénarios réussis en v25 (grille sur le pad, retour du Pad Live, tuto en cours annoncé, Enregistrer en paysage, 3 rangées de pads en paysage) ; les 7 ratés et tous les autres restent : 107 scénarios. État : à faire avec la v26.

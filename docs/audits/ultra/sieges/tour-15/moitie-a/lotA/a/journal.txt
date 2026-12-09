@@ -1,0 +1,199 @@
+#0 SIEGE lang=fr device=phone font=100 mode=simple theme=- fresh=non gestes.max=150 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=10.8 simule_s=2.4 jvm_s=22.9 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE 3ce4633fb7 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 294 426
+#1 DOIGT welcome_guided « Fais-moi un morceau »
+#2 ROUTE mode_step | MODE simple | EMPREINTE 84dbc93672 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 294 812
+#2 DOIGT mode_card_simple « Simple »
+#3 ROUTE dialogue:wizard | MODE simple | EMPREINTE b960cb4452 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 LAYOUT CONTRAST « ? » 4.26:1 (needs 4.5:1, 12 sp)
+#3 LAYOUT CONTRAST « Supprimer » 4.24:1 (needs 4.5:1, 14 sp)
+#3 LAYOUT CONTRAST « Supprimer » 4.44:1 (needs 4.5:1, 14 sp)
+#3 > touche 294 744
+#3 DOIGT wizard_family_Hip-hop « Hip-hop »
+#4 ROUTE dialogue:wizard | MODE simple | EMPREINTE d3221023b5 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT CUT « Le rap d'aujourd'hui, né à Atlanta : une 808 qui fait trembler, des hi-hats qui roulent très vite, un clap lourd et une mélodie qui tourne. » ellipsized (« … »)
+#4 LAYOUT CUT « La trap version sombre, de Londres à Paris : une 808 qui glisse, une caisse claire décalée et des hi-hats qui sautillent. » ellipsized (« … »)
+#4 LAYOUT CUT « Le son des vidéos de drift : une mélodie de cowbell qui tourne en boucle, une 808 saturée qui gronde et une batterie qui cogne fort. » ellipsized (« … »)
+#4 > touche 57 1167
+#4 DOIGT wizard_style_listen_phonk
+#5 ROUTE dialogue:wizard | MODE simple | EMPREINTE 1613c4f3a4 | project=projet-1 no tuto
+#5 SON Son : l'assistant fait écouter un extrait du style « Phonk ».
+#5 > touche 300 1197
+#5 DOIGT wizard_style_phonk « Phonk »
+#6 ROUTE dialogue:wizard | MODE simple | EMPREINTE d32f4a3d96 | project=projet-1 no tuto
+#6 SON Son : l'assistant fait écouter un extrait du style « Phonk ».
+#6 > glisse 294 1000 294 500
+#6 DOIGT wizard_style_drill « Drill »
+#7 ROUTE dialogue:wizard | MODE simple | EMPREINTE 0e3ae5e9be | project=projet-1 no tuto
+#7 SON Son : l'assistant fait écouter un extrait du style « Phonk ».
+#7 LAYOUT CUT « Le rap à l'ancienne de New York : une boucle de piano jazz, un kick rond, une caisse claire qui claque et un groove qui balance. » ellipsized (« … »)
+#7 > touche 322 820
+#7 DOIGT wizard_style_play_phonk «  Créer et écouter »
+#8 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE caed6f56bc | project=p-e3647098 no tuto
+#8 SON Son : le morceau joue (partie « A »).
+#8 > touche 262 114
+#8 DOIGT top_position « Intro »
+#9 ROUTE dialogue:play_from_menu | MODE simple | EMPREINTE 1238bf1291 | project=p-e3647098 no tuto
+#9 SON Son : le morceau joue (partie « A »).
+#9 > touche 349 234
+#9 DOIGT play_from_1 « 2 · Refrain »
+#10 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 33c525e3cc | project=p-e3647098 no tuto
+#10 SON Son : le morceau joue (partie « A »).
+#10 LAYOUT CONTRAST « POUR COMMENCER » 4.30:1 (needs 4.5:1, 12 sp)
+#10 LAYOUT CONTRAST « ↗ » 2.34:1 (needs 4.5:1, 14 sp)
+#10 LAYOUT CONTRAST « Une autre batterie » 2.64:1 (needs 4.5:1, 14 sp)
+#10 > touche 456 42
+#10 DOIGT top_record
+#11 ROUTE dialogue:record_choice | MODE simple | EMPREINTE 7678d40da1 | project=p-e3647098 no tuto
+#11 SON Son : le morceau joue (partie « A »).
+#11 > touche 493 867
+#11 DOIGT record_choice_cancel « Annuler »
+#12 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 33c525e3cc | project=p-e3647098 no tuto
+#12 SON Son : le morceau joue (partie « A »).
+#12 > touche 534 1158
+#12 DOIGT tab_simple_Envoyer « Partager »
+#13 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 1fd62cc24f | project=p-e3647098 no tuto
+#13 SON Son : le morceau joue (partie « A »).
+#13 > touche 294 791
+#13 DOIGT share_go «   Partager »
+#14 ROUTE dialogue:share_progress | MODE simple | EMPREINTE 13849f49b7 | project=p-e3647098 no tuto
+#14 SON Son : le morceau joue (partie « A ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#14 > retour
+#14 RETOUR
+#15 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE df5b063b20 | project=p-e3647098 no tuto
+#15 SON Son : le morceau joue (partie « A ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#15 > attends 15
+#16 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 87b9fc3069 | project=p-e3647098 no tuto
+#16 SON Son : le morceau joue (partie « C ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#16 > attends 40
+#17 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE ceff660746 | project=p-e3647098 no tuto
+#17 SON Son : le morceau joue (partie « F ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#17 > attends 60
+#18 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 108125af42 | project=p-e3647098 no tuto
+#18 SON Son : le morceau joue (partie « E ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#18 > touche 54 1158
+#18 DOIGT tab_simple_Morceau « Mon morceau »
+#19 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 13a5ec078d | project=p-e3647098 no tuto
+#19 SON Son : le morceau joue (partie « E ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#19 > touche 534 1158
+#19 DOIGT tab_simple_Envoyer « Partager »
+#20 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 3a4994cd52 | project=p-e3647098 no tuto
+#20 SON Son : le morceau joue (partie « E »).
+#20 > touche 294 791
+#20 DOIGT share_go «   Partager »
+#21 ROUTE dialogue:share_progress | MODE simple | EMPREINTE 44e6528fd5 | project=p-e3647098 no tuto
+#21 SON Son : le morceau joue (partie « E ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#21 > attends 20
+#22 ROUTE dialogue:share_progress | MODE simple | EMPREINTE d5f42dd960 | project=p-e3647098 no tuto
+#22 SON Son : le morceau joue (partie « B ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#22 LAYOUT CONTRAST «   100 % » 4.24:1 (needs 4.5:1, 14 sp)
+#22 > attends 10
+#23 ROUTE dialogue:share_progress | MODE simple | EMPREINTE d5f42dd960 | project=p-e3647098 no tuto
+#23 SON Son : le morceau joue (partie « B ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#23 > attends 60
+#24 ROUTE dialogue:share_progress | MODE simple | EMPREINTE 75f7bce8c7 | project=p-e3647098 no tuto
+#24 SON Son : le morceau joue (partie « C ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#24 > attends 60
+#25 ROUTE dialogue:share_progress | MODE simple | EMPREINTE 96e21d968c | project=p-e3647098 no tuto
+#25 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#25 > attends 90
+#26 ROUTE dialogue:share_progress | MODE simple | EMPREINTE 96e21d968c | project=p-e3647098 no tuto
+#26 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#26 > touche 475 748
+#26 DOIGT share_cancel « Annuler »
+#27 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 64aba447ba | project=p-e3647098 no tuto
+#27 SON Son : rien ne joue.
+#27 > touche 487 183
+#27 DOIGT share_more_below « La suite »
+#28 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE c2cc7cb0ff | project=p-e3647098 no tuto
+#28 SON Son : rien ne joue.
+#28 LAYOUT OVERLAP « Auto (style) » over the touchable « Tempo : 130 battements par minute Change » (69 x 4 dp)
+#28 LAYOUT OVERLAP « Auto (style) » over the touchable « Jouer depuis une partie » (4 x 4 dp)
+#28 LAYOUT OVERLAP « Désactivée » over the touchable « Jouer depuis une partie » (75 x 4 dp)
+#28 LAYOUT CONTRAST « Auto (style) » 2.18:1 (needs 4.5:1, 14 sp)
+#28 LAYOUT CONTRAST « Désactivée » 1.32:1 (needs 4.5:1, 14 sp)
+#28 LAYOUT CONTRAST « ? » 1.42:1 (needs 4.5:1, 12 sp)
+#28 > touche 294 311
+#28 DOIGT share_video «   Vidéo pour les réseaux · 30 s »
+#29 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE e1fcada568 | project=p-e3647098 no tuto
+#29 SON Son : rien ne joue.
+#29 LAYOUT OVERLAP « Vidéo pour les réseaux » over the touchable « Fermer la feuille » (243 x 28 dp)
+#29 LAYOUT OVERLAP « 30 secondes autour de « Refrain » » over the touchable « Fermer la feuille » (155 x 40 dp)
+#29 LAYOUT OVERLAP « En vertical (9:16) pour les stories, TikTok ou Reels : la forme d'onde, le nom des parties, ton titre. » over the touchable « Fermer la feuille » (226 x 60 dp)
+#29 LAYOUT OVERLAP « Une copie va dans Films › BenStudio. » over the touchable « Fermer la feuille » (225 x 18 dp)
+#29 LAYOUT OVERLAP « Quelle partie ? » over the touchable « Fermer la feuille » (95 x 20 dp)
+#29 LAYOUT OVERLAP « 1. Intro » over the touchable « Fermer la feuille » (46 x 20 dp)
+#29 LAYOUT OVERLAP « 2. Refrain » over the touchable « Fermer la feuille » (66 x 20 dp)
+#29 LAYOUT OVERLAP « 3. Refrain » over the touchable « Fermer la feuille » (66 x 20 dp)
+#29 LAYOUT OVERLAP « 4. Refrain » over the touchable « Fermer la feuille » (42 x 20 dp)
+#29 LAYOUT OVERLAP « 15 s » over the touchable « Fermer la feuille » (26 x 20 dp)
+#29 LAYOUT OVERLAP « 30 s » over the touchable « Fermer la feuille » (30 x 20 dp)
+#29 LAYOUT OVERLAP « 60 s » over the touchable « Fermer la feuille » (30 x 20 dp)
+#29 LAYOUT OVERLAP «   Créer la vidéo » over the touchable « Fermer la feuille » (117 x 24 dp)
+#29 LAYOUT OVERLAP « Moins d'une minute, en général. » over the touchable « Fermer la feuille » (193 x 18 dp)
+#29 > touche 294 1173
+#29 DOIGT video_create «   Créer la vidéo »
+#30 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE d9e22a412f | project=p-e3647098 no tuto
+#30 SON Son : rien ne joue.
+#30 LAYOUT OVERLAP « Annuler » over the touchable « Fermer la feuille » (54 x 20 dp)
+#30 > attends 40
+#31 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE ab3b9e79aa | project=p-e3647098 no tuto
+#31 SON Son : rien ne joue.
+#31 LAYOUT OVERLAP « Je fabrique le son de ta vidéo : 40 %. » over the touchable « Fermer la feuille » (249 x 20 dp)
+#31 > attends 90
+#32 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE 4656f6a616 | project=p-e3647098 no tuto
+#32 SON Son : rien ne joue.
+#32 LAYOUT OVERLAP « Je monte les images de ta vidéo : 46 %. » over the touchable « Fermer la feuille » (265 x 20 dp)
+#32 > attends 120
+#33 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE 10ed297ba7 | project=p-e3647098 no tuto
+#33 SON Son : rien ne joue.
+#33 LAYOUT OVERLAP « Je monte les images de ta vidéo : 78 %. » over the touchable « Fermer la feuille » (264 x 20 dp)
+#33 > attends 90
+#34 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE 2738d7ebcf | project=p-e3647098 no tuto
+#34 SON Son : rien ne joue.
+#34 LAYOUT OVERLAP « Je monte les images de ta vidéo : 100 %. » over the touchable « Fermer la feuille » (271 x 20 dp)
+#34 > attends 30
+#34 PARTAGE Phonk-video-20261209-175627.mp4
+#35 ROUTE dialogue:« Partager la vidéo · Phonk-vide » | MODE simple | EMPREINTE e1b8a2c9eb | project=p-e3647098 no tuto
+#35 SON Son : rien ne joue.
+#35 > touche 294 543
+#35 DOIGT vue « WhatsApp »
+#36 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE d0d0f23a92 | project=p-e3647098 no tuto
+#36 SON Son : rien ne joue.
+#36 LAYOUT OVERLAP « Ta vidéo est prête. » over the touchable « Fermer la feuille » (123 x 20 dp)
+#36 LAYOUT OVERLAP «   Partager la vidéo » over the touchable « Fermer la feuille » (142 x 24 dp)
+#36 LAYOUT OVERLAP « En refaire une » over the touchable « Fermer la feuille » (94 x 20 dp)
+#36 > touche 522 667
+#36 DOIGT video_close
+#37 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE c2cc7cb0ff | project=p-e3647098 no tuto
+#37 SON Son : rien ne joue.
+#37 > touche 294 791
+#37 DOIGT share_go «   Partager »
+#38 ROUTE dialogue:share_progress | MODE simple | EMPREINTE c788b7aecb | project=p-e3647098 no tuto
+#38 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#38 > attends 120
+#39 ROUTE dialogue:share_progress | MODE simple | EMPREINTE 96e21d968c | project=p-e3647098 no tuto
+#39 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#39 > attends 120
+#40 ROUTE dialogue:share_progress | MODE simple | EMPREINTE 96e21d968c | project=p-e3647098 no tuto
+#40 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#40 > attends 180
+#41 ROUTE dialogue:share_progress | MODE simple | EMPREINTE 96e21d968c | project=p-e3647098 no tuto
+#41 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#41 > touche 475 748
+#41 DOIGT share_cancel « Annuler »
+#42 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 38b9c30fc8 | project=p-e3647098 no tuto
+#42 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#42 > attends 10
+#43 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 38b9c30fc8 | project=p-e3647098 no tuto
+#43 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#43 > fin
+#43 BENCH-VERDICT ok where=seat.fin
+#43 FIN : fin

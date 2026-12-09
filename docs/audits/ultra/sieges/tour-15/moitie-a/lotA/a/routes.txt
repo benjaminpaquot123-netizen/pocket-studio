@@ -1,0 +1,11 @@
+welcome
+mode_step
+dialogue:wizard
+simple_tracks/tab_simple_Morceau
+dialogue:play_from_menu
+tab_simple_Morceau
+dialogue:record_choice
+share_sheet/tab_simple_Envoyer
+dialogue:share_progress
+dialogue:video_sheet
+dialogue:« Partager la vidéo · Phonk-vide »

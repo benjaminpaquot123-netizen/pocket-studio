@@ -1,0 +1,19 @@
+Écran 9 (588x1278)
+texte « Jouer depuis… » @ 265,33
+icône ▶ « Tout le morceau, du début » @ 349,90
+texte « 1 · Intro » @ 349,162
+texte « 2 · Refrain » @ 349,234
+texte « 3 · Refrain » @ 349,306
+texte « 4 · Refrain » @ 349,378
+texte « 5 · Refrain 2 » @ 349,450
+texte « 6 · Refrain 2 » @ 349,522
+texte « 7 · Couplet » @ 349,594
+texte « 8 · Couplet 2 » @ 349,666
+texte « 9 · Couplet 3 » @ 349,738
+texte « 10 · Refrain 3 » @ 349,810
+texte « 11 · Refrain 3 » @ 349,882
+texte « 12 · Refrain 3 » @ 349,954
+texte « 13 · Refrain 2 » @ 349,1026
+texte « 14 · Refrain 2 » @ 349,1098
+texte « 15 · Couplet » @ 349,1170
+texte « 16 · Couplet » [coupé] @ 349,1236

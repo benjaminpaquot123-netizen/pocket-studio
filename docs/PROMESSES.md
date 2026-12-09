@@ -88,3 +88,4 @@
 - [x] 2026-12-09 : quand le robot BenStudio Test est fini (lot H2), faire auditer la méthode du robot par Fable (effort élevé), en moins de 15 minutes (réduit par Benjamin, 2026-12-09), pour prouver qu'elle marchera sans 36 allers-retours de débogage. · tenu le 2026-12-09 (audit Fable fait, bloquants traités par le lot H3)
 - [ ] 2026-12-09 : après le rapport complet de Benjamin sur tous les scénarios et les corrections, écrire les prochains scénarios ciblés sur ce rapport (les 11 supprimés ne reviennent pas).
 - [ ] 2026-12-09 : tour 12 de testeurs IA (16 sièges, 15 langues, niveaux 0 à 4, Simple et Pro), puis tri et corrections. État : sièges en cours.
+- [ ] 2026-12-09 : rapport v25 et tour 12 triés par catégorie et classés (base dans docs/audits/ultra/tri-v25/), sans rien réparer, sauf le domino de la fenêtre du tuto (lot R). État : tri et lot R en cours.

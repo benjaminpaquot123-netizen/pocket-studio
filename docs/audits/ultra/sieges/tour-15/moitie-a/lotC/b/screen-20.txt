@@ -1,0 +1,36 @@
+Écran 20 (588x1278)
+icône (dossier ouvert) ✓ « My first beat Saved » @ 186,42
+texte « Pro » @ 399,42
+icône ● @ 471,42
+bouton ▶ « this part » @ 543,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+bouton « 16 bits » @ 99,192
+bouton « 24 bits » @ 226,192
+bouton « 32-bit float » [sélectionné] @ 377,192
+bouton « Without the sends (reverb and echo apart) » [sélectionné] @ 282,276
+bouton « ? » @ 63,342
+texte « Every track has the same length and starts at the beginning: laid out in another program, they give back the mix. » @ 294,416
+texte « File info » @ 81,484
+champ « Artist » contenu «  » @ 294,560
+texte « Title, tempo and key come from the project. » @ 240,634
+bouton « Pick a cover » @ 140,696
+bouton « Make one file per track » @ 294,780
+bouton (dossier) « My files Find and share: M4A, WAV, video, .zip » › @ 272,870
+bouton « ? » @ 524,870
+bouton (boussole) « Guide  · Add a melody 23 % » ⌃ [état « folded »] @ 294,990
+icône ↶ « Undo » [désactivé] @ 72,1062
+icône ↷ « Redo » [désactivé] @ 180,1062
+bouton ▶ « the song » @ 288,1062
+texte « 120 Tempo » @ 402,1062
+icône (trois points reliés) « Share » @ 516,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sounds » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « More » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

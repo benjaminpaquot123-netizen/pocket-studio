@@ -1,0 +1,9 @@
+launch
+rhythm/tab_Sons
+dialogue:share_sheet
+mixer/tab_Mix
+dialogue:« Track by track »
+dialogue:« Final file »
+dialogue:« With or without the sends »
+dialogue:my_exports
+dialogue:« WAV, FLAC, M4A »

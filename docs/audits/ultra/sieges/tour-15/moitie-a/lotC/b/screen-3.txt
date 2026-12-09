@@ -1,0 +1,31 @@
+Écran 3 (588x1278)
+dessin @ 294,36
+texte « Ready to share? » @ 157,108
+icône ✕ @ 522,108
+bouton « ↓ More below » @ 395,108
+champ « Name » contenu « My first beat » @ 294,211
+icône ✕ @ 522,218
+bouton ▶ «  Listen » @ 474,314
+texte « 0:16 » @ 66,314
+texte « a looping part » @ 186,319
+texte « Loop length » @ 89,383
+bouton « 4 » @ 66,434
+bouton « 8 » [sélectionné] @ 150,434
+bouton « 16 » @ 234,434
+bouton « 32 » @ 320,434
+interrupteur « Rename the song too » [non coché] @ 294,524
+bouton « Streaming » @ 276,614
+bouton « Club » @ 410,614
+texte « Target loudness » @ 110,614
+bouton « Auto (style) » @ 114,695
+bouton « Off » [sélectionné] @ 248,695
+bouton « ? » @ 319,695
+image (i dans un rond) @ 45,766
+texte « No song yet: your part goes out as a loop (8 bars). » @ 316,779
+bouton « Edit the song » @ 178,857
+bouton (clap de cinéma) «   Video for social media · 30 s » @ 294,947
+bouton « M4A · for sharing » [sélectionné] @ 144,1038
+bouton « WAV · max quality » @ 387,1038
+bouton (trois points reliés) «   Share » @ 294,1134
+bouton (dossier) « My files Find and share: M4A, WAV, video, .zip » › @ 272,1236
+bouton « ? » @ 536,1236

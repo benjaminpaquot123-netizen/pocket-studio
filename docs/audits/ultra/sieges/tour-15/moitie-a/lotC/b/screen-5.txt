@@ -1,0 +1,30 @@
+Écran 5 (588x1278)
+dessin @ 294,36
+texte « 0:16 » [coupé] @ 66,74
+texte « a looping part » [coupé] @ 186,74
+bouton ▶ «  Listen » [coupé] @ 474,82
+texte « Loop length » @ 89,126
+bouton « 4 » @ 66,177
+bouton « 8 » [sélectionné] @ 150,177
+bouton « 16 » @ 234,177
+bouton « 32 » @ 320,177
+interrupteur « Rename the song too » [non coché] @ 294,267
+bouton « Streaming » @ 276,357
+bouton « Club » @ 410,357
+texte « Target loudness » @ 110,357
+bouton « Auto (style) » @ 114,438
+bouton « Off » [sélectionné] @ 248,438
+bouton « ? » @ 319,438
+image (i dans un rond) @ 45,509
+texte « No song yet: your part goes out as a loop (8 bars). » @ 316,522
+bouton « Edit the song » @ 178,600
+bouton (clap de cinéma) «   Video for social media · 30 s » @ 294,690
+bouton (notes sur une pile) « More files Track by track, MIDI, FLAC… in Mix » › @ 272,786
+bouton « ? » @ 536,786
+bouton (boîte, flèche vers le bas) « Share the song (.zip) For another device or a backup copy » › @ 272,888
+bouton « ? » @ 536,888
+bouton « M4A · for sharing » [sélectionné] @ 144,1038
+bouton « WAV · max quality » @ 387,1038
+bouton (trois points reliés) «   Share » @ 294,1134
+bouton (dossier) « My files Find and share: M4A, WAV, video, .zip » › @ 272,1236
+bouton « ? » @ 536,1236

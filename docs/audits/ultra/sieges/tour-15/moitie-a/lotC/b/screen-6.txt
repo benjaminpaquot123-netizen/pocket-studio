@@ -1,0 +1,46 @@
+Écran 6 (588x1278)
+icône (dossier ouvert) ✓ « My first beat Saved » @ 186,42
+texte « Pro » @ 399,42
+icône ● @ 471,42
+bouton ▶ « this part » @ 543,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+titre « MORE FILES » @ 127,186
+bouton (touches de piano) « Make the MIDI file of the notes » › @ 294,258
+texte « What » @ 68,327
+bouton « The whole song » @ 148,390
+bouton « The looping part » [sélectionné] @ 373,390
+texte « The current part, played over 8 bars. » @ 209,451
+texte « Loop length » @ 101,492
+bouton « 1 bar » @ 90,555
+bouton « 2 » @ 184,555
+bouton « 4 » @ 265,555
+bouton « 8 » [sélectionné] @ 346,555
+bouton « 16 » @ 427,555
+texte « Format » @ 77,625
+bouton « ? » @ 133,624
+bouton « M4A · for sharing » [sélectionné] @ 156,694
+bouton « WAV · max quality » @ 396,694
+texte « About ten times smaller, plays on every device: for sharing. » @ 294,769
+bouton « ? » @ 223,829
+texte « Target loudness » @ 122,830
+bouton « Streaming · −14 LUFS » @ 176,893
+bouton « Club · −8 LUFS » @ 419,893
+bouton « Auto (style) · −9 LUFS » [coupé] @ 178,952
+bouton « Off » [coupé, sélectionné] @ 364,952
+bouton (boussole) « Guide  · Add a melody 23 % » ⌃ [état « folded »] @ 294,990
+icône ↶ « Undo » [désactivé] @ 72,1062
+icône ↷ « Redo » [désactivé] @ 180,1062
+bouton ▶ « the song » @ 288,1062
+texte « 120 Tempo » @ 402,1062
+icône (trois points reliés) « Share » @ 516,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sounds » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « More » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

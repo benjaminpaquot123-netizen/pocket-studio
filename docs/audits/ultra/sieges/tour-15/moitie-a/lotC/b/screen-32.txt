@@ -1,0 +1,43 @@
+Écran 32 (588x1278)
+icône (dossier ouvert) ✓ « My first beat Saved » @ 186,42
+texte « Pro » @ 399,42
+icône ● @ 471,42
+bouton ▶ « this part » @ 543,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+texte « What » [coupé] @ 68,156
+bouton « The whole song » @ 148,217
+bouton « The looping part » @ 373,217
+texte « One file per track (drums, acid, synth, remix) to reuse elsewhere. Empty or muted tracks are skipped. Over 8 bars. » @ 294,305
+texte « No file: Synth (empty). » @ 144,371
+texte « Loop length » @ 101,412
+bouton « 1 bar » @ 90,475
+bouton « 2 » @ 184,475
+bouton « 4 » @ 265,475
+bouton « 8 » [sélectionné] @ 346,475
+bouton « 16 » @ 427,475
+texte « Format » @ 77,545
+bouton « ? » @ 133,544
+bouton « M4A · for sharing » @ 156,614
+bouton « WAV · max quality » @ 396,614
+texte « FLAC: exactly the same quality as WAV, much smaller (often half). » @ 294,689
+bouton « Advanced Track by track · FLAC · 48 kHz · 24 bits » ⌃ @ 294,765
+bouton « Track by track » [sélectionné] @ 138,851
+bouton « ? » @ 265,836
+bouton « FLAC (lossless, light) » [sélectionné] @ 176,931
+bouton (boussole) « Guide  · Add a melody 23 % » ⌃ [état « folded »] @ 294,990
+icône ↶ « Undo » [désactivé] @ 72,1062
+icône ↷ « Redo » [désactivé] @ 180,1062
+bouton ▶ « the song » @ 288,1062
+texte « 120 Tempo » @ 402,1062
+icône (trois points reliés) « Share » @ 516,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sounds » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « More » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

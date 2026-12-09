@@ -1,0 +1,184 @@
+#0 SIEGE lang=en device=phone font=100 mode=pro theme=- fresh=non gestes.max=150 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=8.0 simule_s=2.4 jvm_s=16.2 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE f58523866b | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 294 294
+#1 DOIGT launch_continue « Keep going »
+#2 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 91f4d41c12 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 516 1062
+#2 DOIGT thumb_share « Share my song »
+#2 DIALOGUE 0.9 s
+#3 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 17d8d7c1b9 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 LAYOUT OVERLAP « Ready to share? » over the touchable « Close sheet » (169 x 28 dp)
+#3 LAYOUT OVERLAP « ↓ More below » over the touchable « Close sheet » (77 x 17 dp)
+#3 LAYOUT OVERLAP « Name » over the touchable « Close sheet » (36 x 18 dp)
+#3 LAYOUT OVERLAP « 0:16 » over the touchable « Close sheet » (48 x 27 dp)
+#3 LAYOUT OVERLAP « a looping part » over the touchable « Close sheet » (92 x 20 dp)
+#3 LAYOUT OVERLAP «  Listen » over the touchable « Close sheet » (45 x 20 dp)
+#3 LAYOUT OVERLAP « Loop length » over the touchable « Close sheet » (79 x 20 dp)
+#3 LAYOUT OVERLAP « 4 » over the touchable « Close sheet » (9 x 20 dp)
+#3 LAYOUT OVERLAP « 8 » over the touchable « Close sheet » (9 x 20 dp)
+#3 LAYOUT OVERLAP « 16 » over the touchable « Close sheet » (15 x 20 dp)
+#3 LAYOUT OVERLAP « 32 » over the touchable « Close sheet » (17 x 20 dp)
+#3 LAYOUT OVERLAP « Rename the song too » over the touchable « Close sheet » (140 x 20 dp)
+#3 LAYOUT OVERLAP « Target loudness » over the touchable « Close sheet » (106 x 20 dp)
+#3 LAYOUT OVERLAP « Streaming » over the touchable « Close sheet » (70 x 20 dp)
+#3 LAYOUT OVERLAP « Club » over the touchable « Close sheet » (32 x 20 dp)
+#3 LAYOUT OVERLAP « Auto (style) » over the touchable « Close sheet » (80 x 20 dp)
+#3 LAYOUT OVERLAP « Off » over the touchable « Close sheet » (21 x 20 dp)
+#3 LAYOUT OVERLAP « ? » over the touchable « Close sheet » (7 x 15 dp)
+#3 LAYOUT OVERLAP « No song yet: your part goes out as a loop (8 bars). » over the touchable « Close sheet » (294 x 40 dp)
+#3 LAYOUT OVERLAP « Edit the song » over the touchable « Close sheet » (89 x 20 dp)
+#3 LAYOUT OVERLAP « M4A · for sharing » over the touchable « Close sheet » (119 x 20 dp)
+#3 LAYOUT OVERLAP « WAV · max quality » over the touchable « Close sheet » (123 x 20 dp)
+#3 LAYOUT OVERLAP «   Share » over the touchable « Close sheet » (54 x 24 dp)
+#3 LAYOUT OVERLAP « My files » over the touchable « Close sheet » (54 x 20 dp)
+#3 LAYOUT OVERLAP « Find and share: M4A, WAV, video, .zip » over the touchable « Close sheet » (229 x 18 dp)
+#3 > glisse 294 1000 294 400
+#3 DOIGT rien
+#3 DIALOGUE 0.3 s
+#4 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 17d8d7c1b9 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 395 108
+#4 DOIGT share_more_below « More below »
+#4 DIALOGUE 0.3 s
+#5 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 3dedb0e6d2 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 LAYOUT OVERLAP « 0:16 » over the touchable « Close sheet » (48 x 3 dp)
+#5 LAYOUT OVERLAP « a looping part » over the touchable « Close sheet » (92 x 3 dp)
+#5 LAYOUT OVERLAP «   Video for social media · 30 s » over the touchable « Close sheet » (159 x 20 dp)
+#5 LAYOUT OVERLAP « More files » over the touchable « Close sheet » (67 x 20 dp)
+#5 LAYOUT OVERLAP « Track by track, MIDI, FLAC… in Mix » over the touchable « Close sheet » (210 x 18 dp)
+#5 LAYOUT OVERLAP « Share the song (.zip) » over the touchable « Close sheet » (140 x 20 dp)
+#5 LAYOUT OVERLAP « For another device or a backup copy » over the touchable « Close sheet » (222 x 18 dp)
+#5 > touche 272 786
+#5 DOIGT share_other « More files »
+#5 DIALOGUE 0.8 s
+#6 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE a55eb6f608 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > glisse 294 800 294 300
+#6 DOIGT rien
+#7 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE b4156a4ae5 | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 LAYOUT OVERLAP « Format » over the touchable « Tempo: 120 BPM Change the tempo » (46 x 4 dp)
+#7 > touche 396 206
+#7 DOIGT export_format_Wav « WAV · max quality »
+#8 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 9a406a0c8f | project=projet-1 no tuto
+#8 SON Son : rien ne joue.
+#8 > touche 294 730
+#8 DOIGT export_advanced « Advanced »
+#9 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE fad33d8d4d | project=projet-1 no tuto
+#9 SON Son : rien ne joue.
+#9 LAYOUT CONTRAST « Track by track · FLAC · 48 kHz · 24 bits » 3.83:1 (needs 4.5:1, 13 sp)
+#9 > touche 138 816
+#9 DOIGT export_what_Stems « Track by track »
+#10 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 2a3891aa68 | project=projet-1 no tuto
+#10 SON Son : rien ne joue.
+#10 LAYOUT OVERLAP « 1 bar » over the touchable « Tempo: 120 BPM Change the tempo » (32 x 3 dp)
+#10 > touche 265 494
+#10 DOIGT help_Track by track « What is “Track by track”? »
+#10 AIDE help_Track
+#11 ROUTE dialogue:« Track by track » | MODE pro | EMPREINTE 68253f73ce | project=projet-1 no tuto
+#11 SON Son : rien ne joue.
+#11 > touche 506 723
+#11 DOIGT #1917 « Got it »
+#12 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 2a3891aa68 | project=projet-1 no tuto
+#12 SON Son : rien ne joue.
+#12 > touche 272 822
+#12 DOIGT export_final « Final file »
+#13 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 0030a1d874 | project=projet-1 no tuto
+#13 SON Son : rien ne joue.
+#13 LAYOUT CONTRAST « 48 kHz · 32-bit float » 3.83:1 (needs 4.5:1, 13 sp)
+#13 > touche 524 822
+#13 DOIGT help_Final file « What is “Final file”? »
+#13 AIDE help_Final
+#14 ROUTE dialogue:« Final file » | MODE pro | EMPREINTE 62ad56890d | project=projet-1 no tuto
+#14 SON Son : rien ne joue.
+#14 > touche 506 753
+#14 DOIGT #1988 « Got it »
+#15 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 0030a1d874 | project=projet-1 no tuto
+#15 SON Son : rien ne joue.
+#15 > glisse 294 850 294 350
+#15 DOIGT export_final « Final file »
+#16 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 202cbd46a5 | project=projet-1 no tuto
+#16 SON Son : rien ne joue.
+#16 > touche 63 738
+#16 DOIGT help_With or without the sends « What is “With or without the sends”? »
+#16 AIDE help_With
+#17 ROUTE dialogue:« With or without the sends » | MODE pro | EMPREINTE 59a31c42de | project=projet-1 no tuto
+#17 SON Son : rien ne joue.
+#17 > touche 506 738
+#17 DOIGT #2002 « Got it »
+#18 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 202cbd46a5 | project=projet-1 no tuto
+#18 SON Son : rien ne joue.
+#18 > glisse 294 850 294 350
+#18 DOIGT rien (texte « Every track has the same length and star »)
+#19 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 2cdc85dc4f | project=projet-1 no tuto
+#19 SON Son : rien ne joue.
+#19 > touche 282 276
+#19 DOIGT export_stems_dry « Without the sends (reverb and echo apart »
+#20 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 70b99143a7 | project=projet-1 no tuto
+#20 SON Son : rien ne joue.
+#20 > touche 294 780
+#20 DOIGT export « Make one file per track »
+#21 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 283111d1dc | project=projet-1 no tuto
+#21 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#21 LAYOUT OVERLAP « Bits » over the touchable « Tempo: 120 BPM Change the tempo » (25 x 4 dp)
+#21 > attends 20
+#22 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 460000a9f9 | project=projet-1 no tuto
+#22 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#22 > attends 20
+#23 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 4b8b42a823 | project=projet-1 no tuto
+#23 SON Son : rien ne joue.
+#23 LAYOUT OVERLAP « 16 bits » over the touchable « Tempo: 120 BPM Change the tempo » (44 x 4 dp)
+#23 > touche 272 870
+#23 DOIGT rien
+#24 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 4b8b42a823 | project=projet-1 no tuto
+#24 SON Son : rien ne joue.
+#24 > glisse 294 850 294 450
+#24 DOIGT rien (texte « Saved in Music › BenStudio: My-first-bea »)
+#25 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE ddc05d377d | project=projet-1 no tuto
+#25 SON Son : rien ne joue.
+#25 > touche 272 870
+#25 DOIGT export_my_exports « My files »
+#26 ROUTE dialogue:my_exports | MODE pro | EMPREINTE ffc0d82aea | project=projet-1 no tuto
+#26 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#26 LAYOUT CONTRAST « Sounds are in Music › BenStudio, videos in Movies › BenStudio, .zip files in Documents › BenStudio, on this device. Newest first. » 2.67:1 (needs 4.5:1, 13 sp)
+#26 LAYOUT CONTRAST « Dec 9, 2026, 6:48 PM · 6.3 MB » 2.45:1 (needs 4.5:1, 13 sp)
+#26 LAYOUT CONTRAST « My-first-beat-02-acid-303-20261209-
+184823.wav » 3.35:1 (needs 4.5:1, 14 sp)
+#26 LAYOUT CONTRAST « Share » 3.35:1 (needs 4.5:1, 14 sp)
+#26 > touche 504 838
+#26 DOIGT my_exports_close « Close »
+#27 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE ddc05d377d | project=projet-1 no tuto
+#27 SON Son : rien ne joue.
+#27 > glisse 294 300 294 1000
+#27 DOIGT rien
+#28 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 9fde0c38ba | project=projet-1 no tuto
+#28 SON Son : rien ne joue.
+#28 LAYOUT OVERLAP « Track by track » over the touchable « Tempo: 120 BPM Change the tempo » (47 x 4 dp)
+#28 > glisse 294 300 294 1000
+#28 DOIGT export_stems_master « With the master output's effects »
+#29 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE d7d2b500c5 | project=projet-1 no tuto
+#29 SON Son : rien ne joue.
+#29 LAYOUT OVERLAP « What » over the touchable « Tempo: 120 BPM Change the tempo » (35 x 4 dp)
+#29 > touche 176 905
+#29 DOIGT export_format_Flac « FLAC (lossless, light) »
+#30 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 855dde19df | project=projet-1 no tuto
+#30 SON Son : rien ne joue.
+#30 > touche 133 544
+#30 DOIGT help_WAV, FLAC, M4A « What is “WAV, FLAC, M4A”? »
+#30 AIDE help_WAV
+#31 ROUTE dialogue:« WAV, FLAC, M4A » | MODE pro | EMPREINTE 692ca1895b | project=projet-1 no tuto
+#31 SON Son : rien ne joue.
+#31 > touche 506 753
+#31 DOIGT #2090 « Got it »
+#32 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 855dde19df | project=projet-1 no tuto
+#32 SON Son : rien ne joue.
+#32 > glisse 294 850 294 350
+#32 DOIGT rien
+#33 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 5664b631cc | project=projet-1 no tuto
+#33 SON Son : rien ne joue.

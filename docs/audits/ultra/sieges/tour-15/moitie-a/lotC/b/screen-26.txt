@@ -1,0 +1,12 @@
+Écran 26 (588x1278)
+texte « My files » @ 105,427
+texte « Sounds are in Music › BenStudio, videos in Movies › BenStudio, .zip files in Documents › BenStudio, on this device. Newest first. » @ 294,515
+texte « My-first-beat-01-drums-20261209-
+184821.wav » @ 214,604
+texte « Share » @ 503,617
+texte « Dec 9, 2026, 6:48 PM · 6.3 MB » @ 173,647
+texte « My-first-beat-02-acid-303-20261209-
+184823.wav » @ 230,703
+texte « Share » @ 503,716
+texte « Dec 9, 2026, 6:48 PM · 6.3 MB » @ 173,746
+texte « Close » @ 504,838

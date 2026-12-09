@@ -1,0 +1,43 @@
+Écran 125 (588x1278)
+dessin @ 294,36
+texte « Sub » @ 248,108
+texte « Fermer » @ 509,108
+bouton « Muet » @ 74,189
+bouton « Solo » @ 185,189
+texte « Volume » @ 253,258
+texte « +0,0 dB » @ 523,258
+curseur [état « +0,0 dB », à 80 %, poignée @ 452,327] @ 294,327
+texte « Place » @ 55,400
+bouton « ? » @ 107,399
+texte « Centre » @ 530,399
+curseur [état « Centre », à 50 %, poignée @ 294,472] @ 294,472
+bouton (barres de son) «  Ce qui joue » @ 156,559
+bouton (courbe) «  Courbes » @ 432,559
+texte « Effets » @ 53,625
+texte « Effets en place : 1 sur 8 » @ 142,670
+icône ⏻ @ 312,727
+icône ⌃ [désactivé] @ 384,727
+icône ⌄ [désactivé] @ 456,727
+icône ✕ @ 528,727
+bouton « 1. Pompe » @ 150,727
+bouton + «   Ajouter un effet » @ 294,805
+texte « Ambiances toutes prêtes » @ 152,878
+bouton « ? » @ 301,877
+bouton « Pour : Sub » [sélectionné] @ 102,947
+bouton ★ « Favoris » @ 263,947
+bouton « Ambiance » @ 422,947
+bouton « Couleur » [coupé] @ 536,947
+bouton « Acide » @ 145,1031
+bouton « Techno » @ 271,1031
+bouton « DnB » @ 389,1031
+bouton « Dubstep » [coupé] @ 504,1031
+texte « Style : » @ 53,1031
+bouton « Basse grasse » @ 117,1115
+bouton « Growl » @ 275,1115
+bouton « Wob dubstep » @ 431,1115
+bouton « Reese DnB » @ 103,1187
+bouton « Pompe EDM » @ 279,1187
+bouton « Pompe » [sélectionné] @ 435,1187
+bouton « Croustillant » [coupé] @ 108,1256
+bouton « Distorsion » [coupé] @ 280,1256
+bouton « Sans effet » [coupé] @ 443,1256

@@ -1,0 +1,68 @@
+Écran 98 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 139,42
+texte « Pro » @ 306,42
+bouton « A » ▾ @ 381,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 174  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Batterie 16 pads » [sélectionné] @ 81,183
+onglet « Voix Micro » @ 215,183
+onglet « Remix Séparer » @ 345,183
+bouton + «  Piste » @ 493,183
+image → @ 577,184
+image ▾ @ 0,0
+texte « Mesure 2/2 » [coupé] @ 112,229
+texte « Cymbale » @ 104,251
+bouton « 1 » [état « vide »] @ 70,321
+bouton [état « vide »] @ 133,321
+bouton [état « coup, force 100 % »] @ 197,322
+bouton [état « vide »] @ 261,322
+bouton « 2 » [état « vide »] @ 325,322
+bouton [état « vide »] @ 389,322
+bouton [état « coup, force 100 % »] @ 453,322
+bouton [état « vide »] @ 517,322
+bouton « 3 » [état « vide »] @ 70,400
+bouton [état « vide »] @ 133,400
+bouton [état « coup, force 100 % »] @ 197,401
+bouton [état « vide »] @ 261,401
+bouton « 4 » [état « vide »] @ 325,401
+bouton [état « vide »] @ 389,401
+bouton [état « coup, force 100 % »] @ 453,401
+bouton [état « vide »] @ 517,401
+bouton « Coups » [sélectionné] @ 100,486
+bouton « Roulements » @ 249,486
+bouton « Place » @ 394,486
+bouton « Hauteur » [coupé] @ 499,486
+texte « Remplir » @ 77,570
+texte « tout » @ 152,570
+texte « 1/2 » @ 227,570
+texte « 1/4 » @ 302,570
+texte « Décalage » @ 95,642
+texte « ⇠ » @ 179,642
+texte « ⇢ » @ 254,642
+texte « Effacer » @ 342,642
+texte « Charleys, percussions et ride Chapitre 4/17 · Étape 4/5 · Pro » @ 207,756
+icône (liste) « Chapitres » @ 444,756
+icône ⌄ @ 531,756
+image (coupe) @ 57,873
+texte « Bravo, c'est réussi ! » @ 192,846
+texte « Écoute ton résultat, puis touche « Étape suivante » quand tu veux. » @ 319,888
+icône ← « Précédent » @ 60,975
+bouton ▶ «  Écouter ton résultat » @ 181,975
+bouton ▶ «  Écouter l'exemple » @ 337,975
+bouton → « Étape suivante  » @ 493,975
+icône ↶ « Annuler » @ 69,1062
+icône ↷ « Rétablir » [désactivé] @ 175,1062
+bouton ▶ « le morceau » @ 288,1062
+texte « 174 Tempo » @ 407,1062
+icône (trois points reliés) « Partager » @ 519,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

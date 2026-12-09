@@ -1,0 +1,40 @@
+Écran 198 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 178,42
+texte « Pro » @ 384,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 174  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Ligne du temps » [désactivé] @ 116,186
+onglet « Parties » [sélectionné] @ 259,186
+titre « LE MORCEAU » @ 154,237
+bouton « ? » @ 245,237
+texte « La ligne du temps met tes parties dans l'ordre, chacune avec sa durée en mesures. Ajoute-les dans l'ordre. » @ 294,310
+texte « Ajouter : » @ 83,378
+bouton « + A · Groove » @ 141,441
+bouton « + B · Intro » @ 336,441
+bouton « + C · Montée » @ 143,522
+bouton « + D · Drop » @ 340,522
+bouton « + E · Break » @ 133,603
+bouton « + F · Drop 2 » @ 328,603
+bouton « + G · Fin » @ 121,684
+bouton « + Nouvelle partie (copie de G · Fin) » @ 255,765
+bouton « + Nouvelle partie vide » [coupé] @ 190,820
+icône (liste) « Chapitres » @ 444,879
+texte « Range tes parties Chapitre 12/17 · Étape 1/2 · Pro » @ 207,879
+icône ⌃ @ 531,879
+icône « À toi : dans « Structure », sous « Ajouter », touche dans l'ordre les boutons qui finissent par Intro, Montée, Drop, Break, Montée, Drop 2 et Fin (par exemple « + B · Intro »). Les durées ne sont pas encore les bonnes : l'étape suivante les règle. Lire » ⌃ @ 294,978
+icône ↶ « Annuler » @ 69,1062
+icône ↷ « Rétablir » [désactivé] @ 175,1062
+bouton ▶ « le morceau » @ 288,1062
+texte « 174 Tempo » @ 407,1062
+icône (trois points reliés) « Partager » @ 519,1062
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

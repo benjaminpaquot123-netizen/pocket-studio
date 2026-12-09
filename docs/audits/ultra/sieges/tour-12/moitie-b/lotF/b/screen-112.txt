@@ -1,0 +1,58 @@
+Écran 112 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 139,42
+texte « Pro » @ 306,42
+bouton « A » ▾ @ 381,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 174  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Batterie 16 pads » [coupé] @ 28,186
+onglet « Voix Micro » @ 99,186
+onglet « Remix Séparer » @ 229,186
+bouton « Basse Synthé » ⋮ @ 380,186
+icône ♪ « Son » @ 516,186
+image ← @ 10,187
+image → @ 577,187
+texte « Partie : A » @ 67,249
+bouton « Accords » @ 109,321
+bouton « Basse en fantôme » @ 296,321
+texte « En rythme 50 % » [coupé] @ 480,321
+texte « Basse · mesure 2/8 » @ 241,378
+texte « Motif posé ! « Copier » remplit la suite. » @ 241,420
+bouton « Copier » @ 478,408
+texte « mes. » @ 69,471
+bouton « 2 » @ 321,483
+dessin « Sol♭2 » [coupé] @ 69,523
+dessin « Fa2 » @ 69,541
+dessin « Mi2 » @ 69,563
+dessin « Mi♭2 » @ 69,585
+dessin « Ré2 » @ 69,607
+dessin « Ré♭2 » @ 69,629
+texte « Do2 » @ 69,651
+dessin « Si1 » @ 69,673
+dessin « Si♭1 » @ 69,695
+dessin « La1 » @ 69,717
+dessin « La♭1 » @ 69,739
+dessin « Sol1 » @ 69,761
+dessin « Sol♭1 » @ 69,783
+dessin « Fa1 » @ 69,805
+dessin « Mi1 » [coupé] @ 69,823
+dessin « Grille des notes : 5 notes » [coupé] @ 321,673
+icône (liste) « Chapitres » @ 444,879
+texte « La basse Chapitre 5/17 · Étape 2/2 · 2/2 · Pro » @ 207,879
+icône ⌃ @ 531,879
+icône « Exemple passé sans l'écouter. Lire » ⌃ @ 294,978
+icône ↶ « Annuler » @ 69,1062
+icône ↷ « Rétablir » [désactivé] @ 175,1062
+bouton ▶ « le morceau » @ 288,1062
+texte « 174 Tempo » @ 407,1062
+icône (trois points reliés) « Partager » @ 519,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

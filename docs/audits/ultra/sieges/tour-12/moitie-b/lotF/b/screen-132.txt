@@ -1,0 +1,37 @@
+Écran 132 (588x1278)
+dessin @ 294,36
+texte « Basse » @ 248,108
+texte « Fermer » @ 509,108
+bouton + « Bitcrusher » [coupé] @ 114,155
+bouton + « EQ paramétrique » [coupé] @ 335,155
+bouton + « Vieux vinyle » @ 123,209
+bouton + « Talkie-walkie » @ 338,209
+bouton + « Distorsion » @ 114,284
+bouton + « Basse audible » @ 321,284
+texte « Filtres & mouvement » @ 129,344
+bouton + « Chorus » @ 98,404
+bouton + « Filtre » @ 243,404
+bouton + « Flanger » @ 390,404
+bouton + « Phaser » @ 96,479
+bouton + « Trémolo » @ 257,479
+bouton + « Wah-wah » @ 431,479
+bouton + « Auto-pan » @ 109,554
+bouton + « Wobble » @ 279,554
+texte « Espace » @ 62,614
+bouton + « Élargisseur » @ 119,674
+bouton + « Écho » @ 285,674
+bouton + « Écho ping-pong » @ 143,749
+bouton + « Réverbe » @ 349,749
+texte « Dynamique » @ 83,809
+bouton + « Compresseur » @ 130,869
+bouton + « Pompe » @ 317,869
+bouton + « Noise gate » @ 115,944
+bouton + « OTT multibande » @ 335,944
+bouton + « Écrêteur doux » @ 132,1019
+texte « Créatifs » @ 65,1079
+bouton + « Robot » @ 91,1139
+bouton + « Hachoir » @ 244,1139
+bouton + « Décalage de fréquence » @ 178,1214
+bouton + « Arrêt de bande » @ 452,1214
+texte « Ambiances toutes prêtes » [coupé] @ 152,1275
+bouton « ? » [coupé] @ 301,1271

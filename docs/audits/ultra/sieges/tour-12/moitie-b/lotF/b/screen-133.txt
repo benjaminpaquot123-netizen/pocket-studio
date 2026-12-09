@@ -1,0 +1,43 @@
+Écran 133 (588x1278)
+— au-dessus : dialogue —
+image (rond coché) @ 185,48
+texte « Bravo, c'est réussi ! » @ 314,48
+— dessous —
+dessin @ 294,36
+texte « Basse » @ 248,108
+texte « Fermer » @ 509,108
+icône ⏻ @ 312,189
+icône ⌃ @ 384,189
+icône ⌄ [désactivé] @ 456,189
+icône ✕ @ 528,189
+bouton « 4. Pompe » [sélectionné] @ 150,189
+texte « Profondeur » @ 266,246
+texte « 70 % » @ 536,246
+curseur [état « 70 % », à 70 %, poignée @ 399,297] @ 294,297
+texte « Relâche » @ 254,348
+texte « 135 ms » @ 524,348
+curseur [état « 135 ms », à 40 %, poignée @ 241,399] @ 294,399
+texte « Déclenche » @ 221,450
+texte « Grosse caisse » @ 491,450
+curseur [état « Grosse caisse », à 0 %, poignée @ 30,501] @ 294,501
+texte « Réagit à » @ 185,552
+texte « Les coups de la grille » @ 455,552
+curseur [état « Les coups de la grille », à 0 %, poignée @ 30,603] @ 294,603
+bouton ✕ «   Fermer la liste des effets » @ 294,681
+texte « Touche les effets voulus, ils s'ajoutent à la suite, dans l'ordre. » @ 294,750
+texte « Distorsion & couleur » @ 129,801
+bouton + « Égaliseur » @ 109,861
+bouton + « Saturation » @ 293,861
+bouton + « Bitcrusher » @ 114,936
+bouton + « EQ paramétrique » @ 335,936
+bouton + « Vieux vinyle » @ 123,1011
+bouton + « Talkie-walkie » @ 338,1011
+bouton + « Distorsion » @ 114,1086
+bouton + « Basse audible » @ 321,1086
+texte « Filtres & mouvement » @ 129,1146
+bouton + « Chorus » @ 98,1206
+bouton + « Filtre » @ 243,1206
+bouton + « Flanger » @ 390,1206
+bouton + « Phaser » [coupé] @ 96,1267
+bouton + « Trémolo » [coupé] @ 257,1267
+bouton + « Wah-wah » [coupé] @ 431,1267

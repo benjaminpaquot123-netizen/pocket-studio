@@ -1,0 +1,39 @@
+Écran 124 (588x1278)
+dessin @ 294,36
+texte « Sub » @ 248,108
+texte « Fermer » @ 509,108
+bouton « Muet » @ 74,189
+bouton « Solo » @ 185,189
+texte « Volume » @ 253,258
+texte « +0,0 dB » @ 523,258
+curseur [état « +0,0 dB », à 80 %, poignée @ 452,327] @ 294,327
+texte « Place » @ 55,400
+bouton « ? » @ 107,399
+texte « Centre » @ 530,399
+curseur [état « Centre », à 50 %, poignée @ 294,472] @ 294,472
+bouton (barres de son) «  Ce qui joue » @ 156,559
+bouton (courbe) «  Courbes » @ 432,559
+texte « Effets » @ 53,625
+texte « Effets en place : 0 sur 8 » @ 144,670
+texte « Aucun pour l'instant : ajoute un effet, ou touche une ambiance toute prête. » @ 294,718
+bouton + «   Ajouter un effet » @ 294,787
+texte « Ambiances toutes prêtes » @ 152,860
+bouton « ? » @ 301,859
+bouton « Pour : Sub » [sélectionné] @ 102,929
+bouton ★ « Favoris » @ 263,929
+bouton « Ambiance » @ 422,929
+bouton « Couleur » [coupé] @ 536,929
+bouton « Acide » @ 145,1013
+bouton « Techno » @ 271,1013
+bouton « DnB » @ 389,1013
+bouton « Dubstep » [coupé] @ 504,1013
+texte « Style : » @ 53,1013
+bouton « Basse grasse » @ 117,1097
+bouton « Growl » @ 275,1097
+bouton « Wob dubstep » @ 431,1097
+bouton « Reese DnB » @ 103,1169
+bouton « Pompe EDM » @ 279,1169
+bouton « Pompe » @ 435,1169
+bouton « Croustillant » @ 108,1241
+bouton « Distorsion » @ 280,1241
+bouton « Sans effet » [sélectionné] @ 443,1241

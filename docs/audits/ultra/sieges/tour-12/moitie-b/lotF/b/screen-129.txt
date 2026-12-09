@@ -1,0 +1,5 @@
+Écran 129 (588x1278)
+texte « Remplacer tes effets ? » @ 227,543
+texte « Cette ambiance remplace les effets que tu as réglés sur cette piste. » @ 294,621
+texte « Annuler » @ 335,723
+texte « Remplacer » @ 479,723

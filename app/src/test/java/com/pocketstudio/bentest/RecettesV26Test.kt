@@ -175,4 +175,24 @@ class RecettesV26Test {
         assertEquals(1, issues.count { it == "raté" })
         assertEquals(14, carnet.lines().count { it.kind == Carnet.NOTE && it.text.startsWith("${Feux.GARDE} : ") })
     }
+
+    /** Review: the engine writes the gap with a decimal comma (Ecoute), still the guard's cut. */
+    @Test
+    fun ecartAvecVirguleResteLaGarde() {
+        assertTrue(Feux.coupeParGarde("« style:techno » : pire bloc vrai 92 %, plus long écart 3,2 blocs (≈ 17,1 ms ; tampon 2 blocs de 5,3 ms) [écran : tab_Structure]"))
+    }
+
+    /** Review: a real dropout light beside the CPU one is never hidden by the guard's message. */
+    @Test
+    fun decrochageACoteDeLaGardeResteRate() {
+        val carnet = Carnet(File(tmp.root, "c.tsv"))
+        val why = "« style:techno » : pire bloc vrai 92 %"
+        passage(carnet) { c ->
+            c.add(Carnet.FEU, "", "${Feu.ORANGE.mot};pire bloc vrai 92 %")
+            c.add(Carnet.FEU, "", "${Feu.ROUGE.mot};3 décrochages")
+            c.add(Carnet.FEU, "", "${Feu.ROUGE.mot};$why [écran : tab_Structure]")
+            throw IllegalStateException(why)
+        }.run()
+        assertEquals(listOf("Test 1 sur 1 : raté"), compteur(carnet))
+    }
 }

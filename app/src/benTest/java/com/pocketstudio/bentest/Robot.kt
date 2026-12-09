@@ -356,6 +356,12 @@ object Robot {
     @Volatile
     private var sorties: Sorties? = null
 
+    /** Lot H1: the home's state once « Retour au menu » is touched. */
+    internal fun auMenu(e: Etat): Etat = e
+
+    /** Lot H1: the home stays the menu while the logbook has [lignes] lines, as at the touch ([marque]). */
+    internal fun resteAuMenu(marque: Int?, lignes: Int): Boolean = false
+
     /** Tests only: the robot's state as a run would leave it (C2-D6). */
     internal fun etatEssai(e: Etat) {
         _etat.value = e

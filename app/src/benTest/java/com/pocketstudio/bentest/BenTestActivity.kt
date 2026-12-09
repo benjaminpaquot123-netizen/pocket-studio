@@ -172,6 +172,8 @@ class BenTestActions(
     val resume: () -> Unit = {},
     val answer: (Boolean) -> Unit = {},
     val reset: () -> Unit = {},
+    /** « Retour au menu » (lot H1): the home again, nothing erased. */
+    val menu: () -> Unit = {},
     /** « Générer le rapport »: the one report button, every state (lot C). */
     val send: () -> Unit = {},
     /** A checklist answer (lot C). */

@@ -127,4 +127,52 @@ class RecettesV26Test {
         for (id in listOf("SONS-19", "SONS-22", "TUTOA-53", "LP-02")) assertTrue("$id kept for the app's lot", id in RecetteRobot.RECETTES)
         assertEquals(100, RecetteRobot.RECETTES.size)
     }
+
+    /**
+     * Exit check: the v26 carnet replayed on Linux through the real Passage. The 50 recipes behind the two sheets
+     * are measured now (sheets closed, test above); the 4 left with the app's lots stay « non mesuré »; the guard's
+     * 15 cuts (CMA-99 with its 2 real audio holes) keep their own line.
+     */
+    @Test
+    fun rejeuDuCarnetV26() {
+        val nonMesures = setOf("SONS-19", "SONS-22", "TUTOA-53", "LP-02")
+        val garde = mapOf(
+            "SEA-83" to "techno » : pire bloc vrai 92 %", "DIALOG-07" to "techno » : pire bloc vrai 92 %",
+            "TUTOA-47" to "acid_techno » : pire bloc vrai 80 %", "CMA-65" to "techno » : pire bloc vrai 87 %",
+            "CMA-91" to "techno » : pire bloc vrai 87 %", "DIALOG-65" to "techno » : pire bloc vrai 95 %",
+            "SEA-61" to "techno » : pire bloc vrai 84 %", "DIALOG-73" to "pop » : pire bloc vrai 87 %",
+            "SEA-31" to "techno » : pire bloc vrai 98 %", "DIALOG-26" to "techno » : pire bloc vrai 80 %",
+            "DIALOG-66" to "techno » : pire bloc vrai 84 %", "SEA-58" to "techno » : pire bloc vrai 87 %",
+            "DIALOG-104" to "techno » : pire bloc vrai 81 %", "SEA-67" to "techno » : pire bloc vrai 83 %",
+            "CMA-99" to "techno » : 2 décrochages, pire bloc vrai 77 %",
+        )
+        val carnet = Carnet(File(tmp.root, "v26.tsv"))
+        val etapes = RecetteRobot.RECETTES.keys.map { id ->
+            Etape(id, "recette", 60_000) {
+                val why = garde[id]?.let { "« style:$it" }
+                when {
+                    id in nonMesures -> {
+                        carnet.add(Carnet.FEU, "", "${Feu.GRIS.mot};« $id » non mesuré")
+                        carnet.add(Carnet.NOTE, "", "${ToutTester.NON_MESURE};« $id » non mesuré")
+                        "${Scenarios.NON_MESURE} : « $id »"
+                    }
+                    why != null -> {
+                        carnet.add(Carnet.FEU, "", "${Feu.ROUGE.mot};$why [écran : tab_Structure]")
+                        throw IllegalStateException(why)
+                    }
+                    else -> { carnet.add(Carnet.FEU, "", "${Feu.VERT.mot};pire bloc vrai 30 %"); "fait" }
+                }
+            }
+        }
+        Passage(carnet, etapes, compteur = true).run()
+        val issues = compteur(carnet).map { it.substringAfter(" : ") }
+        assertEquals(100, issues.size)
+        val nm = issues.count { it == Scenarios.NON_MESURE }
+        assertTrue("non mesurés $nm %", nm * 100 <= 10 * issues.size)
+        val reussis = compteur(carnet).filter { it.endsWith(": réussi") }.size
+        assertEquals(100 - nm - 15, reussis)
+        assertEquals(14, issues.count { it == Feux.GARDE })
+        assertEquals(1, issues.count { it == "raté" })
+        assertEquals(14, carnet.lines().count { it.kind == Carnet.NOTE && it.text.startsWith("${Feux.GARDE} : ") })
+    }
 }

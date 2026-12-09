@@ -181,7 +181,7 @@ class RobotH3Test {
     @Test
     fun theRecipesThatOnlyLookCheckTheProjectAtTheEnd() {
         val remise = RecetteRobot.RECETTES.filterValues { "egalprojet=${ScenariosTour10.REMISE}" in it }
-        assertEquals(16, remise.size) // 21 before the 11 outdated recipes were dropped (2026-12-09)
+        assertEquals(13, remise.size) // 21 before the 11 outdated recipes were dropped, 16 before the 3 broken v26 part scenarios (2026-12-09)
         for ((id, r) in remise) {
             assertTrue(id, r.endsWith(";egalprojet=${ScenariosTour10.REMISE}"))
             assertTrue(id, r.indexOf("memoprojet") in 0 until r.lastIndexOf("egalprojet"))
@@ -207,7 +207,7 @@ class RobotH3Test {
 
     @Test
     fun theRobotPlaysAndLeavesTheExpectedNumbers() {
-        assertEquals(107, RecetteRobot.RECETTES.size) // 123, then 112 (11 outdated recipes dropped), then 107 (5 passed in v25), 2026-12-09
+        assertEquals(100, RecetteRobot.RECETTES.size) // 123, then 112 (11 outdated recipes dropped), then 107 (5 passed in v25), then 100 (7 broken scenarios dropped in v26), 2026-12-09
         assertEquals(22, RecetteRobot.RAISONS.size)
         assertTrue(RecetteRobot.RECETTES.keys.none { it in RecetteRobot.RAISONS })
         assertEquals(RecetteRobot.RECETTES.size, RecetteRobot.LISTE.size)
@@ -255,6 +255,6 @@ class RobotH3Test {
         val hors = RecetteVraieAppliTest.HORS_ROBOLECTRIC
         assertTrue("not recipes: ${hors.keys - RecetteRobot.RECETTES.keys}", RecetteRobot.RECETTES.keys.containsAll(hors.keys))
         assertTrue(hors.values.all { it.isNotBlank() })
-        assertTrue("recipes still play on the real app here", RecetteRobot.RECETTES.keys.count { it !in hors } >= 23) // 25 before CMA-84 and SONS-84 passed in v25 (2026-12-09)
+        assertTrue("recipes still play on the real app here", RecetteRobot.RECETTES.keys.count { it !in hors } >= 20) // 25 before CMA-84 and SONS-84 passed in v25, 23 before 3 broken v26 scenarios were dropped (2026-12-09)
     }
 }

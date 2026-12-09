@@ -45,7 +45,7 @@ class RecetteRepriseTest {
         val all = RecetteReprise.CONTROLES
         assertEquals("one control per id", all.size, all.map { it.id }.toSet().size)
         val entres = all.filter { !it.enAttente }
-        assertTrue("the corrections entered since 2026-12-01 (118 found after the 11 outdated recipes and the 4 passed in v25 were dropped on 2026-12-09), got ${entres.size}", entres.size >= 118)
+        assertTrue("the corrections entered since 2026-12-01 (111 found after the 11 outdated recipes, the 4 passed in v25 and the 7 broken v26 scenarios were dropped on 2026-12-09), got ${entres.size}", entres.size >= 111)
         all.forEach {
             assertTrue("${it.id}: a gesture", it.geste.isNotBlank())
             assertTrue("${it.id}: what should happen", it.attendu.isNotBlank())

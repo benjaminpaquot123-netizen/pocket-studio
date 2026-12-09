@@ -31,3 +31,16 @@ Rapport : BenStudio Test v25, commit testé 3c6abd3a5 (téléphone de Benjamin).
 
 Scénarios débloqués attendus : les 82 « touché sous une autre fenêtre », à partir de
 `t10_rec_tutob_57`.
+
+## Relecture neuve (sous-agent, code seul)
+
+Rien de grave : la boucle de fermeture est bornée (4 essais au plus), aucun retour n'est
+pressé sur un studio dégagé, la règle « touché sous une autre fenêtre » est intacte, et les
+petites fenêtres (pastille, bulles) ne sont pas prises pour un dialogue. Points mineurs
+laissés tels quels :
+- `tuto_chooser` existe aussi dans la page Nouveau projet. Le refermer là est sans danger,
+  mais la note du carnet dit alors « par-dessus le studio ».
+- Le seuil réel de `sousUneFenetre` (au moins deux repères, tous couverts) n'a pas de test
+  unitaire : le faux téléphone le simule.
+- La fermeture dans la boucle `avant()` n'est pas testée seule, parce que `avantEtape`
+  ferme le dialogue avant elle.

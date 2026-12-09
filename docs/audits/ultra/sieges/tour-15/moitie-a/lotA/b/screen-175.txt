@@ -1,0 +1,53 @@
+Écran 175 (588x1278)
+icône (dossier ouvert) ✓ « マイプロジェクト 1 保存しました » @ 165,42
+bouton « シンプル » @ 375,42
+icône ● @ 465,42
+bouton ▶ « このパート » @ 540,42
+bouton « 132  テンポ » @ 79,114
+icône « ドロップ 小節 33/128 » ▾ @ 244,114
+bouton « ? » @ 543,114
+texte « あなたの番：聞かせたい音を上げ、邪魔な音を下げよう。▶でトラックを単独で聴けます。 » [coupé] @ 297,151
+curseur [coupé, état « ふつう », à 80 %, poignée @ 19,316] @ 19,399
+bouton ▶ [coupé] @ 21,612
+texte « Acid 303 » @ 105,222
+curseur [état « ふつう », à 80 %, poignée @ 105,316] @ 105,399
+texte « ふつう » @ 105,559
+bouton (haut-parleur et ondes) [allumé, état « オン »] @ 79,624
+bouton ▶ @ 130,612
+texte « ベース » @ 228,222
+curseur [état « ふつう », à 80 %, poignée @ 228,316] @ 228,399
+texte « ふつう » @ 228,559
+bouton (haut-parleur et ondes) [allumé, état « オン »] @ 202,624
+bouton ▶ @ 253,612
+texte « コード » @ 351,222
+curseur [état « −7 », à 53 %, poignée @ 351,389] @ 351,399
+texte « −7 » @ 351,556
+bouton (haut-parleur et ondes) [allumé, état « オン »] @ 325,618
+bouton ▶ @ 376,606
+texte « メロディ » @ 474,222
+curseur [état « −7 », à 53 %, poignée @ 474,389] @ 474,399
+texte « −7 » @ 474,556
+bouton (haut-parleur et ondes) [allumé, état « オン »] @ 448,618
+bouton ▶ @ 499,606
+bouton › @ 546,430
+texte « ⚠️ 「リム」が他を覆っています。 » @ 194,721
+bouton « 少し下げる » @ 107,782
+icône (liste) « チャプター » @ 444,878
+texte « ミックス：音量 チャプター 14/15 · 完了 · かんたん » @ 207,878
+icône ⌃ @ 531,878
+icône (coupe) « よくできました、章クリア！ » @ 231,977
+icône « 次の章 » → @ 504,977
+icône ↶ « 元に戻す » @ 72,1062
+image ↷ @ 180,1050
+bouton ▶ « 曲 » @ 288,1062
+texte « 132 テンポ » @ 402,1062
+icône ⋮ « その他 » @ 516,1062
+onglet (lignes et note) « マイソング » @ 54,1158
+onglet (quatre carrés) « リズム » @ 174,1158
+onglet (touches de piano) « 鍵盤 » @ 294,1158
+onglet (curseurs) « ミックス » [sélectionné] @ 414,1158
+onglet (trois points reliés) « シェア » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

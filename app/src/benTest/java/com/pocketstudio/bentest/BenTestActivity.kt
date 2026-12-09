@@ -80,6 +80,8 @@ class BenTestActivity : ComponentActivity() {
                 val candidats = remember(etat.running, etat.verdict) { Robot.candidats(this@BenTestActivity) }
                 // The checklist's answers, on the phone's disk after each touch: Benjamin can stop at any time.
                 var notes by remember { mutableStateOf(runCatching { Robot.recette(this@BenTestActivity).lire() }.getOrDefault(emptyMap())) }
+                // Lot H, H2: the robot's answers on the recette appear once its run ends.
+                LaunchedEffect(etat.running) { if (!etat.running) runCatching { notes = Robot.recette(this@BenTestActivity).lire() } }
                 BenTestScreen(
                     etat = etat,
                     candidats = candidats,
@@ -91,6 +93,7 @@ class BenTestActivity : ComponentActivity() {
                         startScenarios = { Robot.start(application, Robot.SCENARIOS, paquet = Scenarios.RAPIDE) },
                         startScenariosComplets = { Robot.start(application, Robot.SCENARIOS, paquet = Scenarios.COMPLET) },
                         startRates = { Robot.start(application, Robot.SCENARIOS, paquet = Scenarios.RATES) },
+                        startRecette = { Robot.start(application, Robot.SCENARIOS, paquet = RecetteRobot.PAQUET) },
                         startPartie1 = { Robot.start(application, Robot.SCENARIOS, paquet = Scenarios.PARTIE_1) },
                         startPartie2 = { Robot.start(application, Robot.SCENARIOS, paquet = Scenarios.PARTIE_2) },
                         startRetest = { ids -> Robot.start(application, Robot.TOUT, ids) },
@@ -157,6 +160,8 @@ class BenTestActions(
     val startScenariosComplets: () -> Unit = {},
     /** « Refaire les ratés »: only the scenarios failed or not measured last time. */
     val startRates: () -> Unit = {},
+    /** Lot H, H2: « Lancer la recette par le robot »: the recette's controls it judges alone. */
+    val startRecette: () -> Unit = {},
     /** « Partie 1 »: every bug fixed since 0.22.1, replayed. */
     val startPartie1: () -> Unit = {},
     /** « Partie 2 »: zones the earlier packs did not cover, one at least per level. */
@@ -304,7 +309,7 @@ fun BenTestScreen(
                     ) { Text(if (n > 0) "Retester $n étape" + (if (n > 1) "s" else "") else "Coche au moins une étape") }
                     OutlinedButton(onClick = { liste = false }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("bentest_retest_retour")) { Text("Retour") }
                 } else if (libre) {
-                    RecetteCarte(recette, notes, ouvrir = { partieOuverte = it })
+                    RecetteCarte(recette, notes, ouvrir = { partieOuverte = it }, robot = actions.startRecette)
                     Accueil(etat, actions, candidats, rates, ouvert = autres, ouvrir = { autres = !autres }, micro = { micro = true }, liste = { liste = true })
                 }
                 if (!libre || accueil) {
@@ -341,7 +346,7 @@ fun BenTestScreen(
 
 /** The home's checklist card (lot C): one row per part of 50 at most, how far each went. */
 @Composable
-private fun RecetteCarte(parties: List<List<Recette.Controle>>, notes: Map<String, Recette.Note>, ouvrir: (Int) -> Unit) {
+internal fun RecetteCarte(parties: List<List<Recette.Controle>>, notes: Map<String, Recette.Note>, ouvrir: (Int) -> Unit, robot: () -> Unit = {}) {
     CompositionLocalProvider(LocalFolding provides false) {
         NeonCard(Modifier.testTag("bentest_recette")) {
             SectionLabel("Recette de la reprise")
@@ -349,6 +354,11 @@ private fun RecetteCarte(parties: List<List<Recette.Controle>>, notes: Map<Strin
                 "Un contrôle à la fois : le geste, puis ce que tu dois voir. Arrête-toi quand tu veux, tu reprends où tu en étais.",
                 color = Neon.TextSecondary, style = MaterialTheme.typography.bodySmall,
             )
+            // Lot H, H2: how many the robot plays alone, and its button.
+            Text(RecetteRobot.resume(parties.flatten()), color = Neon.TextPrimary, modifier = Modifier.testTag("bentest_recette_auto"))
+            Button(onClick = robot, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("bentest_recette_robot")) {
+                Text("Lancer la recette par le robot")
+            }
             parties.indices.forEach { i ->
                 val fini = Recette.faits(parties[i], notes) == parties[i].size
                 OutlinedButton(onClick = { ouvrir(i) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("bentest_recette_partie_${i + 1}")) {
@@ -366,10 +376,17 @@ internal fun RecetteEcran(
     noter: (String, Recette.Reponse) -> Unit, ouvrir: (Int) -> Unit, retour: () -> Unit,
 ) {
     val p = parties[index]
-    val c = Recette.prochain(p, notes)
+    // Lot H, H2: the robot's controls are not Benjamin's to answer: the next one is the next he judges.
+    val c = Recette.prochain(p.filterNot { RecetteRobot.automatique(it) }, notes)
+    val auRobot = p.count { RecetteRobot.automatique(it) && it.id !in notes }
     Text("Recette · partie ${index + 1} sur ${parties.size}", style = MaterialTheme.typography.titleMedium, color = Neon.TextPrimary, modifier = Modifier.testTag("bentest_recette_titre"))
     if (c == null) {
-        Text("Partie finie : ${p.size} sur ${p.size}. Ses réponses iront dans le rapport.", color = Neon.Acid, modifier = Modifier.testTag("bentest_recette_partie_finie"))
+        if (auRobot == 0) {
+            Text("Partie finie : ${p.size} sur ${p.size}. Ses réponses iront dans le rapport.", color = Neon.Acid, modifier = Modifier.testTag("bentest_recette_partie_finie"))
+        } else Text(
+            "Partie finie pour toi : ${Recette.faits(p, notes)} sur ${p.size}. Le robot doit encore jouer ${pluriel(auRobot, "contrôle")} : « Lancer la recette par le robot » au menu.",
+            color = Neon.Acid, modifier = Modifier.testTag("bentest_recette_attend_robot"),
+        )
         if (index + 1 < parties.size) Button(onClick = { ouvrir(index + 1) }, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("bentest_recette_suivante")) {
             Text("Commencer la partie ${index + 2}")
         }
@@ -389,6 +406,7 @@ internal fun RecetteEcran(
             SectionLabel("Ce que tu dois voir")
             Text(c.attendu, color = Neon.TextPrimary, modifier = Modifier.testTag("bentest_recette_attendu"))
         }
+        RecetteRobot.raison(c)?.let { Text("Ici le robot ne peut pas juger : $it.", color = Neon.TextSecondary, modifier = Modifier.testTag("bentest_recette_raison")) }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Button(onClick = { noter(c.id, Recette.Reponse.OUI) }, modifier = Modifier.heightIn(min = 56.dp).weight(1f).testTag("bentest_recette_oui")) { Text("✅ Ça marche") }
             Button(onClick = { noter(c.id, Recette.Reponse.NON) }, modifier = Modifier.heightIn(min = 56.dp).weight(1f).testTag("bentest_recette_non")) { Text("❌ Ça ne marche pas") }

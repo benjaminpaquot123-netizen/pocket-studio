@@ -7,7 +7,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.performScrollTo
+import java.io.File
+import java.nio.file.Files
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -21,6 +24,7 @@ import org.robolectric.annotation.Config
 /**
  * Lot H (Benjamin's v24 run, 2026-12-09):
  * - H1 « Pour revenir au menu principal je dois cliquer sur Tout recommencer, pas le choix. »
+ * - H2 « le robot ne joue pas les scénarios / la recette »: the controls it can judge alone are played and judged by it.
  * - H3 in « tout tester »'s report, steps with a red light were marked « ✅ réussie ».
  */
 @RunWith(RobolectricTestRunner::class)
@@ -89,5 +93,113 @@ class LotHBenTestTest {
         assertTrue(Robot.resteAuMenu(marque = 12, lignes = 12))
         assertFalse(Robot.resteAuMenu(marque = 12, lignes = 13))
         assertFalse(Robot.resteAuMenu(marque = null, lignes = 12))
+    }
+
+    /** H2: every control is either played by the robot or says why Benjamin keeps it; at least ten are automatic. */
+    @Test
+    fun everyControlIsTheRobotsOrSaysWhy() {
+        val all = RecetteReprise.CONTROLES
+        for (c in all) {
+            if (RecetteRobot.automatique(c)) assertNull(c.id, RecetteRobot.raison(c))
+            else assertFalse(c.id, RecetteRobot.raison(c).isNullOrBlank())
+        }
+        assertTrue(RecetteRobot.combien() >= 10)
+        assertEquals(RecetteRobot.combien(), RecetteRobot.LISTE.size)
+        assertTrue(RecetteRobot.resume(), RecetteRobot.resume().startsWith("${RecetteRobot.combien()} contrôles sur ${all.size}"))
+        // Every robot recipe names a real control.
+        assertTrue(RecetteRobot.RECETTES.keys.all { id -> all.any { it.id == id } })
+    }
+
+    /** H2: the recette's scenarios run in « Tout tester » and in their own pack, through tour 10's recipe player. */
+    @Test
+    fun theRecetteScenariosAreInTheRobotsPacks() {
+        val ids = RecetteRobot.LISTE.map { it.id }
+        assertTrue(RecetteRobot.PAQUET in Scenarios.PAQUETS)
+        assertEquals(ids, Scenarios.liste(RecetteRobot.PAQUET).map { it.id })
+        assertTrue(Scenarios.TOUTES.map { it.id }.containsAll(ids))
+        assertEquals(ids.size, ids.toSet().size)
+        for (s in RecetteRobot.LISTE) {
+            assertTrue(s.id, s.id.startsWith("t10_") && s.geste.orEmpty().startsWith(ScenariosTour10.PREFIXE))
+            assertEquals(s.code, RecetteRobot.controle(s.id))
+            for (op in s.geste.orEmpty().removePrefix(ScenariosTour10.PREFIXE).split(';').filter { it.isNotBlank() }) {
+                assertTrue("${s.id}: $op", op.substringBefore('=') in ScenariosTour10.OPS)
+            }
+        }
+    }
+
+    /** H2: every tag a recipe waits for or touches exists in the app (a renamed tag would fail every run). */
+    @Test
+    fun theRecipesTagsExistInTheApp() {
+        val root = File("src/main/java")
+        val text = root.walkTopDown().filter { it.extension == "kt" }.joinToString("\n") { String(Files.readAllBytes(it.toPath())) }
+        val dynamic = Regex("^(plus|tab)_[A-Za-z]+$")
+        for ((id, recette) in RecetteRobot.RECETTES) {
+            for (op in recette.split(';')) {
+                val nom = op.substringBefore('=')
+                if (nom !in setOf("vu", "pasvu", "tap", "tapsi", "unde")) continue
+                for (tag in op.substringAfter('=').substringBefore('@').split(',')) {
+                    if (dynamic.matches(tag)) continue
+                    assertTrue("$id: « $tag »", "\"$tag\"" in text)
+                }
+            }
+        }
+    }
+
+    /** H2: the robot's lights land in the recette: green = OK, red = not OK with the reason, grey = nothing; the last wins. */
+    @Test
+    fun theRobotsLightsLandInTheRecette() {
+        val dir = Files.createTempDirectory("recette").toFile()
+        val carnet = Recette.Carnet(File(dir, "recette.txt"))
+        val a = RecetteRobot.scenarioId("SEA-28")
+        val b = RecetteRobot.scenarioId("LP-47")
+        val c = RecetteRobot.scenarioId("LP-61")
+        RecetteRobot.reporter(
+            listOf(
+                l(Carnet.FEU, a, "rouge;d'abord raté"), l(Carnet.FEU, a, "vert;launch_continue là"),
+                l(Carnet.FEU, b, "rouge;« padlive_pack » n'apparaît pas"),
+                l(Carnet.FEU, c, "gris;pas le bon écran"),
+                l(Carnet.FEU, "autre_etape", "vert;rien à voir"),
+            ),
+            carnet,
+        )
+        val n = carnet.lire()
+        assertEquals(Recette.Reponse.OUI, n["SEA-28"]?.reponse)
+        assertEquals(Recette.Reponse.NON, n["LP-47"]?.reponse)
+        assertTrue(n["LP-47"]!!.texte, "padlive_pack" in n["LP-47"]!!.texte)
+        assertNull(n["LP-61"])
+        assertEquals(2, n.size)
+    }
+
+    /** H2 on the menu: the recette card says how many the robot plays and starts it in one touch. */
+    @Test
+    fun theMenuSaysHowManyAreAutomaticAndStartsThem() {
+        var started = 0
+        compose.setContent { RecetteCarte(Recette.parties(), emptyMap(), ouvrir = {}, robot = { started++ }) }
+        compose.onNodeWithTag("bentest_recette_auto").assertTextContains("${RecetteRobot.combien()} contrôles sur", substring = true)
+        compose.onNodeWithTag("bentest_recette_robot").performClick()
+        assertEquals(1, started)
+    }
+
+    /** H2 in a part: the robot's controls are skipped, a manual one says why the robot can't, the end says what's left to it. */
+    @Test
+    fun aPartSkipsTheRobotsControlsAndSaysWhy() {
+        val parties = Recette.parties()
+        val p1 = parties[0]
+        assertFalse(RecetteRobot.automatique(p1[0]))
+        assertTrue(RecetteRobot.automatique(p1[1]))
+        val notes = mapOf(p1[0].id to Recette.Note(Recette.Reponse.OUI))
+        compose.setContent { RecetteEcran(0, parties, notes, noter = { _, _ -> }, ouvrir = {}, retour = {}) }
+        compose.onNodeWithTag("bentest_recette_geste").assertTextContains(p1[2].geste, substring = true)
+        compose.onNodeWithTag("bentest_recette_raison").assertTextContains("le robot ne peut pas juger", substring = true)
+    }
+
+    @Test
+    fun aPartDoneByHandWaitsForTheRobot() {
+        val parties = Recette.parties()
+        val p1 = parties[0]
+        val notes = p1.filterNot { RecetteRobot.automatique(it) }.associate { it.id to Recette.Note(Recette.Reponse.OUI) }
+        compose.setContent { RecetteEcran(0, parties, notes, noter = { _, _ -> }, ouvrir = {}, retour = {}) }
+        compose.onNodeWithTag("bentest_recette_attend_robot").assertTextContains("Le robot doit encore jouer", substring = true)
+        compose.onNodeWithTag("bentest_recette_partie_finie").assertDoesNotExist()
     }
 }

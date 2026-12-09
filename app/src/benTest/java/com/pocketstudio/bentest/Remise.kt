@@ -12,6 +12,8 @@ class Remise(
     private val appli: Appli,
     private val carnet: Carnet,
     private val essai: EssaiEclair,
+    /** True while another window (a dialog) covers the studio's own tags: a finger would not reach them. */
+    private val couvert: () -> Boolean = { false },
 ) {
     /** Before each test ([Passage]'s « avant »): [rate] when the one before failed, [lignes] the logbook so far. */
     fun avantEtape(step: String, rate: Boolean, lignes: List<Carnet.Ligne>) {

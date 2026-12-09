@@ -108,3 +108,44 @@ Source : CI 1097 (run 48267147858, job « Build, unit tests, screenshots », com
 | changed | nav/rhythm_scrolled_under_part.png | 3.01 |
 | changed | tour9_l5a_acid_ar_simple_100.png | 0.79 |
 | changed | tour9_l5a_acid_ar_pro_100.png | 1.52 |
+
+L'écart est la part des pixels qui changent, en %.
+
+## Vert : causes (chaque changement regardé en entier)
+
+Chaque capture réenregistrée vient d'un lot déjà entré. 87 enregistrements locaux sont identiques au pixel près à l'« actual » de la CI 1097.
+
+| Lot entré (commit) | Ce qui change | Captures |
+|---|---|---|
+| b4b27a25 (+ 41b5162c, 59e8be8a) | halo et bords des pads | drum_poly_chance*, *rhythm*, nav/*, scale130/*, tabA11/*, tablet*/*, tour6 shell_guide, tour7 guide2, tour9 l5a |
+| c4e6f5b2f (LP-47) | bouton pack : icône + nom (icône seule si trop étroit) | padlive*, sizes/compact_padlive, sizes/medium_padlive |
+| ba828a051 (LP-35) | « À revoir : coup 4 » | padlive_challenge_done |
+| 3b9bf4520 (LP-32) | « Filtre 78 % » | padlive_filter |
+| 211b1cd2 (SEA-18) | « encore quelques minutes » | remix, tablet*/remix, land_remix |
+| a7cc049f (CMA-10) | « Retirer » sur les morceaux découpés | sizes/*_cut_structure |
+| 6fe89e304 (F60-B) | « Fréquence du fichier / flux » | studio_playing, studio_stopped, t13_stems_file*, masterpro_file* |
+| 1b52eb86f | carte micro de l'accueil | tablet/welcome, nav_welcome_mode, land_welcome, land_nav_welcome_mode |
+| 92cf88c65 (SEA-29) | hindi de tous les jours (आवाज़…) | i18n/hi_* |
+| fc193d197 (SEA-87) | l'aide des pads dit ce que veulent dire G/D et FX | tour6/shell_tuto_quit_simple_100 |
+| (identique à la CI) | rangée des pistes décalée de quelques pixels | i18n/ar_live_fx |
+
+## Défauts vus (non réenregistrés, ils restent rouges exprès)
+
+- sizes/large_padlive.png : bouton pack coupé en « Pa.. ».
+- sizes/expanded_padlive.png : icône suivie de « .. ».
+- sizes/xlarge_padlive.png : « Pack :... » coupé alors qu'il y a la place (l'ancienne capture montrait « Pack : Fête »).
+
+## Douteux (réenregistrés, à surveiller)
+
+- tablet/land_welcome et land_nav_welcome_mode : la carte micro pousse la suite sous l'écran, avec l'indice « ↓ La suite ».
+- sizes/compact_cut_structure : les cartes n'affichent plus la durée des morceaux.
+- nav/help_labels_sons : des étiquettes se chevauchent, avant comme après (défaut déjà là).
+
+## Instables ou propres à la machine locale (non réenregistrées)
+
+- tour9_l6_{360dp,411dp,360dp_200pc_ar}_scene_menu_rename : ne diffèrent que par un point d'effet de toucher, et l'enregistrement local diffère aussi de la CI.
+- i18n/ja_mixer, tabA11/130_nav_simple_song, tablet/nav_plus : changent en local mais pas en CI.
+
+## Sorties sans référence (normal, non commitées)
+
+c02_voice_row.png (C02VoiceTrackTest) et c2/pastille_* (bentest/PastilleTest) s'écrivent dans build/outputs, sans capture de référence.

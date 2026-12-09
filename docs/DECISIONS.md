@@ -1961,3 +1961,5 @@
 - 2026-12-09 : plan Fable de débogage (eq/plan-debogage 40a054a4) adopté ; étape 1 faite : liste gelée (tri v26 + K3), sièges IA et grands tris suspendus jusqu'à la clôture ; plan coûté 10,16 $. Propositions de méthode (seuil 5 $, EN-COURS en tableau) à appliquer après le paquet 1. Retour arrière : reprendre la file d'avant.
 - 2026-12-09 : consigne de Benjamin : « continuer la réparation en 3 discussions maximum ; s'il y en a plus, attendre qu'une ferme, pour ne pas user trop de quota jusqu'à mardi prochain ». Plafond strict 3 discussions au travail (chef en plus) ; un lot suivant n'ouvre qu'à la fermeture d'un autre. Retour arrière : sur ordre de Benjamin.
 
+- 2026-12-09 : Benjamin précise : « voire 2 discussions ». Plafond strict 2 discussions au travail (chef en plus) jusqu'à mardi prochain. Le lot libre (tour 15) finit sans relève ; R2 et Moteur seul continuent ; K3 attend la fermeture de l'un des deux. Retour arrière : sur ordre de Benjamin.
+

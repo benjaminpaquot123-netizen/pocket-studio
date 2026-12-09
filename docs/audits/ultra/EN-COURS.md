@@ -1,5 +1,7 @@
 # En cours
 
+> **2026-12-09 09 h 1x** : lot F fini 25e83694 (eq/lot-f-latence, tenté, MMAP + rapport qui dit le vrai mode) mais MIS DE CÔTÉ : Benjamin « La latence tu stop ça attendra que j'ai fais tout les scénario pour avoir plus de data ». Le paquet ne prend que G et H ; eq/lot-f-latence gardée telle quelle.
+
 > **2026-12-09 08 h 4x** : Benjamin lève le gel pour le rapport v24 (« Analyse le rapport deux réussis deux raté corrige. Et lance une autre discussion pour que benstudio test soit réglé dans le menu ainsi que les scénario se fasse tout seul »). Ouverts depuis 1e3f05408 : lot F latence (session_014RxrDKS227wFGzfWWcgbM1, eq/lot-f-latence, AudioHost.cpp/.h, latency/*), lot G images lentes Sons/Mix/Live (session_014RxrDJSMq5tZGc5kV5BAa4, eq/lot-g-images, sounds/ mixer/ live/), lot H BenStudio Test menu + robot (session_014RxrDMiZj7jJGr7EB6EoRf, eq/lot-h-bentest, app/src/benTest/**). Un paquet F+G+H.
 
 > **2026-12-09 01 h xx** : paquet v24b ENTRÉ (CI 1096 verte à la relance sur 1639bc966 ; 2 instables notés) : lot E fini c528c7e34 (DIALOG-80, texte de la gamme sans « La mineur » en dur), archivé. Tous les défauts des lots en cours sont tentés : BenStudio Test v24 compilée et envoyée (« go » de Benjamin). Ensuite : rien avant son rapport complet v24.

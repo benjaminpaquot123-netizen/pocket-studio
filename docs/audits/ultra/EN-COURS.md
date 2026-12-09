@@ -157,6 +157,7 @@
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
 - 2026-12-09 · paquet 9 : CI 1098 verte ; juge 166 (avant 166) ; captures 11 périmées
+- 2026-12-09 · paquet v26 : CI 1099 rouge (Engine tests Linux, master_cpu_budget 145 > 130) puis verte à la relance ; juge 166 (avant 166) ; captures 13 périmées ; entré. Tour 12 moitié A finie (e4423dea, archivée), rapport au tri.
   - tête : 0c7423ee · paquet suivant : fermé tant que ce n'est pas vert
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
   - captures 11 périmées (travail « Build, unit tests, screenshots »)

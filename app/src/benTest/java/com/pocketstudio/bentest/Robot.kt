@@ -283,7 +283,10 @@ object Robot {
             // A scenario the app died in: its clues (the ones taken as it died, else the screen now).
             val clues = if (which == SCENARIOS) Scenarios(Journey(driver), NativeSonde, appli, c, shots, ecran = driver::ecran, saisir = driver::saisir, regler = driver::regler, paquet = paquet(app), enHaut = driver::enHaut, texte = driver::texte, taillePolice = driver::taillePolice, textes = driver::textes, bornes = driver::bornes, coche = driver::coche) else null
             // v18 (W2, W3): before each test the feedback bubble is put away, and after a failure the robot goes back to the studio.
-            val remise = Remise(Journey(driver), appli, c, EssaiEclair(Journey(driver), NativeSonde, appli, c, shots, ecran = driver::ecran))
+            val remise = Remise(
+                Journey(driver), appli, c, EssaiEclair(Journey(driver), NativeSonde, appli, c, shots, ecran = driver::ecran),
+                couvert = { driver.sousUneFenetre(Remise.ANCRES) },
+            )
             // The bubble as Benjamin left it, kept on file so a run picked up after a crash still gives it back.
             val bulleFile = File(dir(app), "bulle.txt")
             if (!bulleFile.isFile) runCatching { bulleFile.parentFile?.mkdirs(); bulleFile.writeText(SettingsStore.state.value.retoursMode.toString()) }

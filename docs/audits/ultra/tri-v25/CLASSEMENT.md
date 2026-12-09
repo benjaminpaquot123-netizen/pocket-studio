@@ -59,7 +59,7 @@ Règle de priorité : gravité d'abord (bloquant > grave > moyen > gêne), puis 
 
 ## Tour 12, moitié A : priorités et lots
 
-Source : `BASE.md` § Tour 12, moitié A (50 défauts : 0 bloquant, 0 grave, 16 moyens, 34 gênes). La moitié B n'est pas encore arrivée : ses défauts s'ajouteront aux mêmes lots.
+Source : `BASE.md` § Tour 12, moitié A (50 défauts : 0 bloquant, 0 grave, 16 moyens, 34 gênes). La moitié B n'était pas arrivée à 18:10 (heure belge) : tri fini sans elle ; ses défauts s'ajouteront aux mêmes lots.
 
 ### Priorités des moyens (les gênes suivent, rangées par lot)
 

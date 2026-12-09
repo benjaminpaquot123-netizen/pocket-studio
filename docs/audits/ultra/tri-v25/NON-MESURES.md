@@ -203,4 +203,4 @@ La garde CPU du robot a coupé ces recettes sur l'écran Structure, morceau en l
 
 ## 6. Tour 12, moitié B
 
-En attente de `docs/audits/ultra/sieges/tour-12/moitie-b/RAPPORT.md`.
+Non triée : `RAPPORT.md` absent de `eq/tour-12-b` à 18:10 (heure belge). Les 8 sièges Da à Fb (lots D à F) ne sont pas dans ce tri.

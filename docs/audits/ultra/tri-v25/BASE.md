@@ -128,4 +128,4 @@ Liens avec v25 : T12-46 (amenée du kit du tuto) touche le même chapitre que V2
 
 ## Tour 12, moitié B
 
-En attente de `docs/audits/ultra/sieges/tour-12/moitie-b/RAPPORT.md` (branche `eq/tour-12-b`).
+Absente à la limite de 18:10 (heure belge, 2026-12-09) : la branche `eq/tour-12-b` n'a que les fiches des sièges (Da à Fb) et le lot D en cours, pas de `RAPPORT.md`. Tri fini sans elle ; ses défauts seront à fondre ici (T12-51 et suivants) par un tri suivant.

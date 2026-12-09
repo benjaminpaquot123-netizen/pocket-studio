@@ -240,7 +240,7 @@ object Ecoute {
         }
 
         /** The buffer grew while no dropout was counted: the dropout count is wrong. */
-        fun compteFaux(): Boolean = fin.flux.tamponMax > fin.flux.tamponDepart && fin.flux.xruns - debut.flux.xruns <= 0
+        fun compteFaux(): Boolean = fin.flux.tamponMax > debut.flux.tamponMax && fin.flux.xruns - debut.flux.xruns <= 0
 
         fun reouverture(): Boolean = fin.flux.reouvertures > debut.flux.reouvertures
 
@@ -255,7 +255,7 @@ object Ecoute {
             add("Flux à la fin : ${fin.flux.text()}")
             add("Téléphone au début : ${debut.telephone?.text() ?: "inconnu"}")
             add("Téléphone à la fin : ${fin.telephone?.text() ?: "inconnu"}")
-            if (compteFaux()) add("Compte faux : le tampon a grandi (${fin.flux.tamponDepart} → ${fin.flux.tamponMax}) sans coupure comptée")
+            if (compteFaux()) add("Compte faux : le tampon a grandi pendant l'écoute (${debut.flux.tamponMax} → ${fin.flux.tamponMax}) sans coupure comptée")
             if (reouverture()) add("Flux rouvert pendant l'écoute : coupures non jugées")
         }
 
@@ -277,6 +277,9 @@ object Ecoute {
 
         @Volatile
         var publier: ((Sondes) -> Unit)? = null
+
+        /** The clock the listens stamp their reads with; the robot's readings must use the same one. */
+        fun maintenant(): Long = System.currentTimeMillis()
 
         fun noter(s: Sondage) = synchronized(notes) {
             notes += s

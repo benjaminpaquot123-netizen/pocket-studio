@@ -507,7 +507,7 @@ object NativeSonde : Sonde {
     /** Lot sondes (S1 to S5): the engine's probes, at most 4 times a second; the phone's state at most once a second (the thermal headroom is NaN when asked more often). */
     @Synchronized
     private fun sonder(s: com.pocketstudio.engine.StreamInfo) {
-        val now = android.os.SystemClock.elapsedRealtime()
+        val now = Ecoute.Registre.maintenant()
         if (!Ecoute.Registre.aLire(now, lastProbe)) return
         lastProbe = now
         if (!cpuOn) {

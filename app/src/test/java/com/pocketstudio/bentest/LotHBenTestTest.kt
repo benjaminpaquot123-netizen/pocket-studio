@@ -1,6 +1,9 @@
 package com.pocketstudio.bentest
 
 import androidx.activity.ComponentActivity
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
@@ -61,12 +64,14 @@ class LotHBenTestTest {
     /** H1: the same in a part over and in a run stopped in a test. */
     @Test
     fun theMenuIsThereOnAPartOverAndAStoppedRun() {
-        for (e in listOf(Robot.Etat(partieFinie = "Partie 1", joues = 50), Robot.Etat(interrompu = "Étape B", joues = 2))) {
-            var menu = 0
-            compose.setContent { BenTestScreen(e, emptyList(), BenTestActions(menu = { menu++ })) }
-            compose.onNodeWithTag("bentest_retour_menu").performScrollTo().performClick()
-            assertEquals(1, menu)
-        }
+        var e by mutableStateOf(Robot.Etat(partieFinie = "Partie 1", joues = 50))
+        var menu = 0
+        compose.setContent { BenTestScreen(e, emptyList(), BenTestActions(menu = { menu++ })) }
+        compose.onNodeWithTag("bentest_retour_menu").performScrollTo().performClick()
+        e = Robot.Etat(interrompu = "Étape B", joues = 2)
+        compose.waitForIdle()
+        compose.onNodeWithTag("bentest_retour_menu").performScrollTo().performClick()
+        assertEquals(2, menu)
     }
 
     /** H1: the robot's home after « Retour au menu »: no verdict, no part over, nothing stopped; what was played stays. */

@@ -106,6 +106,7 @@ class BenTestActivity : ComponentActivity() {
                         resume = { Robot.start(application) },
                         answer = Robot::answer,
                         reset = { Robot.reset(this) },
+                        menu = { Robot.retourMenu(this) },
                         send = ::send,
                         noter = { id, r ->
                             val carnet = Robot.recette(this@BenTestActivity)
@@ -313,7 +314,11 @@ fun BenTestScreen(
                         if (etat.joues > 0 || etat.aRejouer > 0) OutlinedButton(onClick = { effacer = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("bentest_recommencer")) {
                             Text("Tout recommencer", style = MaterialTheme.typography.bodyMedium)
                         }
-                    } else OutlinedButton(onClick = { effacer = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("bentest_recommencer")) { Text("Tout recommencer") }
+                    } else {
+                        // H1: the home again in one touch, nothing erased.
+                        OutlinedButton(onClick = actions.menu, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("bentest_retour_menu")) { Text("Retour au menu") }
+                        OutlinedButton(onClick = { effacer = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("bentest_recommencer")) { Text("Tout recommencer") }
+                    }
                     // V5: the logbook is never lost by one touch.
                     if (effacer) androidx.compose.material3.AlertDialog(
                         onDismissRequest = { effacer = false },

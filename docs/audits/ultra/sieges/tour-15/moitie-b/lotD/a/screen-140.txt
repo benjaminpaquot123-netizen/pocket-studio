@@ -1,0 +1,61 @@
+Écran 140 (588x1278)
+icône (dossier ouvert) ✓ « 我的项目 1 已保存 » @ 185,42
+bouton « 简单 » @ 398,42
+icône ● @ 471,42
+bouton ▶ « 这个段落 » @ 543,42
+bouton « 132  速度 » @ 70,114
+icône « 渐强段 第 77/128 小节 » ▾ @ 239,114
+bouton « ? » @ 543,114
+icône « 段落：F · 渐强段 » ▾ @ 112,180
+image ▾ @ 0,0
+texte « 小节 » [coupé] @ 63,221
+bouton « ? » [coupé] @ 105,224
+texte « ◀ » [coupé] @ 172,228
+bouton « 1 » [coupé] @ 253,225
+bouton « 2 » [coupé] @ 334,225
+bouton « 3 » [coupé] @ 415,225
+bouton « 4 » [coupé, sélectionné] @ 496,225
+texte « ▶ » [désactivé] @ 78,292
+bouton « 跟随 » @ 169,292
+texte « 第 4/4 小节 » @ 109,360
+texte « 镲片 » @ 79,389
+bouton « 1 » [état « 空 »] @ 70,459
+bouton [état « 空 »] @ 133,459
+bouton [état « 空 »] @ 197,460
+bouton [état « 空 »] @ 261,460
+bouton « 2 » [état « 空 »] @ 325,460
+bouton [état « 空 »] @ 389,460
+bouton [état « 空 »] @ 453,460
+bouton [état « 空 »] @ 517,460
+bouton « 3 » [état « 空 »] @ 70,538
+bouton [état « 空 »] @ 133,538
+bouton [état « 空 »] @ 197,539
+bouton [état « 空 »] @ 261,539
+bouton « 4 » [état « 空 »] @ 325,539
+bouton [état « 空 »] @ 389,539
+bouton [état « 空 »] @ 453,539
+bouton [état « 空 »] @ 517,539
+icône (liste) « 章节 » @ 459,624
+texte « 过渡：从一段到下一段 第 12/15 章 · 第 2/2 步 · 1/2 · 简单 » @ 222,624
+icône ⌄ @ 531,624
+texte « 轮到你了：点“进入段落高潮”。 » @ 188,705
+texte « ▸ 为什么？ » @ 294,747
+bouton ⊕ «   进入段落“高潮” » @ 294,813
+bouton ▶ «  听示例 » @ 154,897
+bouton (œil) «  示范给我看 » @ 433,897
+icône ← «  上一步 » @ 87,978
+icône « 下一步  » → @ 500,978
+icône ↶ « 撤销 » @ 72,1062
+image ↷ @ 180,1050
+bouton ▶ « 歌曲 » @ 288,1062
+texte « 132 速度 » @ 402,1062
+icône ⋮ « 更多 » @ 516,1062
+onglet (lignes et note) « 我的歌曲 » @ 54,1158
+onglet (quatre carrés) « 节奏 » [sélectionné] @ 174,1158
+onglet (touches de piano) « 键盘 » @ 294,1158
+onglet (curseurs) « 混音 » @ 414,1158
+onglet (trois points reliés) « 分享 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  记一笔 » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « 反馈模式 » @ 162,1248

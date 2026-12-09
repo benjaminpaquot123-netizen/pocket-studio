@@ -1,0 +1,45 @@
+Écran 125 (588x1278)
+icône (dossier ouvert) ✓ « 我的项目 1 已保存 » @ 185,42
+bouton « 简单 » @ 398,42
+icône ● @ 471,42
+bouton ▶ « 这个段落 » @ 543,42
+bouton « 132  速度 » @ 70,114
+icône « 前奏 第 1/8 小节 » ▾ @ 218,114
+bouton « ? » @ 543,114
+bouton « 歌曲和弦 B · 前奏 Fm  Fm  Fm  Fm  Fm  Fm  Fm  Fm 点击更换整首歌的和弦。 » [coupé] @ 294,150
+icône ▶ @ 78,211
+texte « B · 前奏 8 小节 » @ 192,211
+icône − [désactivé] @ 306,211
+icône + @ 438,211
+icône ⋮ @ 510,211
+texte « × 1 » @ 372,211
+texte « 添加： » @ 73,280
+bouton « + A · 律动 » @ 126,344
+bouton « + B · 前奏 » @ 302,344
+bouton « + C · 前奏 2 » @ 135,426
+bouton « + D · 高潮 » @ 321,426
+bouton « + E · 间奏 » @ 125,508
+bouton « + F · 渐强段 » @ 310,508
+bouton « + G · 高潮 2 » @ 135,590
+bouton « + H · 结束 » @ 322,590
+bouton « + 新段落（复制 H · 结束） » @ 203,672
+bouton « + 新的空段落 » @ 141,753
+texte « − / + ：重复次数。灰色：时长固定（建议或Live）或仅1次。 » [coupé] @ 294,815
+icône (liste) « 章节 » @ 459,878
+texte « 排列你的段落 第 11/15 章 · 第 1/2 步 · 简单 » @ 222,878
+icône ⌃ @ 531,878
+icône « 还差：前奏 2、高潮、间奏、渐强段、高潮 2、结束。 阅读 » ⌃ @ 294,977
+icône ↶ « 撤销 » @ 72,1062
+image ↷ @ 180,1050
+bouton ▶ « 歌曲 » @ 288,1062
+texte « 132 速度 » @ 402,1062
+icône ⋮ « 更多 » @ 516,1062
+onglet (lignes et note) « 我的歌曲 » [sélectionné] @ 54,1158
+onglet (quatre carrés) « 节奏 » @ 174,1158
+onglet (touches de piano) « 键盘 » @ 294,1158
+onglet (curseurs) « 混音 » @ 414,1158
+onglet (trois points reliés) « 分享 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  记一笔 » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « 反馈模式 » @ 162,1248

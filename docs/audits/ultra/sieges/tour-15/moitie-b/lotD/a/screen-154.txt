@@ -1,0 +1,40 @@
+Écran 154 (588x1278)
+icône (dossier ouvert) ✓ « 我的项目 1 已保存 » @ 185,42
+bouton « 简单 » @ 398,42
+icône ● @ 471,42
+bouton ▶ « 这个段落 » @ 543,42
+bouton « 132  速度 » @ 70,114
+icône « 高潮 第 33/128 小节 » ▾ @ 239,114
+bouton « ? » @ 543,114
+texte « 准备好分享了吗？ » @ 126,180
+bouton « ↓ 下面还有 » @ 485,180
+champ « 名称 » contenu « 我的歌曲 » @ 294,266
+icône ✕ @ 522,273
+texte « 3:53 » @ 66,353
+texte « 7 个段落 » @ 157,357
+bouton ▶ «  试听 » @ 484,381
+texte « 音量：−13.4，与流媒体音乐相当（−14 LUFS，Spotify 和 YouTube 的音量） » @ 214,400
+interrupteur « 歌曲保留名称“我的项目 1”。 » [non coché] @ 294,482
+bouton « M4A · 适合分享 » [sélectionné] @ 130,590
+bouton « WAV · 最高品质 » @ 342,590
+bouton (trois points reliés) «   分享 » @ 294,686
+bouton (dossier) « 我的文件 » › @ 272,788
+bouton « ? » @ 536,788
+icône (liste) « 章节 » @ 459,878
+texte « 分享你的曲子 第 15/15 章 · 第 1/1 步 · 简单 » @ 222,878
+icône ⌃ @ 531,878
+icône « 轮到你：点“分享”：应用会做出音频文件。“M4A”：轻便，发给朋友；“WAV”：录音室音质。“音量”告诉你响不响（“−14”：和流媒体一样）。“一切就绪”：没有音轨忘在独奏（只有它）或静音上。 阅读 » ⌃ @ 294,977
+icône ↶ « 撤销 » @ 72,1062
+image ↷ @ 180,1050
+bouton ▶ « 歌曲 » @ 288,1062
+texte « 132 速度 » @ 402,1062
+icône ⋮ « 更多 » @ 516,1062
+onglet (lignes et note) « 我的歌曲 » @ 54,1158
+onglet (quatre carrés) « 节奏 » @ 174,1158
+onglet (touches de piano) « 键盘 » @ 294,1158
+onglet (curseurs) « 混音 » @ 414,1158
+onglet (trois points reliés) « 分享 » [sélectionné] @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  记一笔 » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « 反馈模式 » @ 162,1248

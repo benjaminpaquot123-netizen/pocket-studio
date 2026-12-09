@@ -1,0 +1,47 @@
+{
+  "siege": "a",
+  "niveau": "0",
+  "options": {
+    "lang": "zh-CN",
+    "device": "phone",
+    "font": "100",
+    "mode": "simple",
+    "gestes.max": "250",
+    "mission": "tuto-facile",
+    "timeout.minutes": "30",
+    "niveau": "0"
+  },
+  "mesures": {
+    "gestes": 155,
+    "images": 13,
+    "gestes_premier_son": 4,
+    "gestes_premier_partage": 153,
+    "touchers_a_vide": 22,
+    "touchers_desactives": 0,
+    "retours": 1,
+    "retours_immediats": 1,
+    "ecrans": 160,
+    "ecrans_revisites": 7,
+    "defilements_sans_toucher": 1,
+    "appels_aide": 0,
+    "abandon": null,
+    "gels": 0,
+    "moteur_absent": 0,
+    "refus_pouce": 0,
+    "constats_layout": 209,
+    "plantage": false,
+    "fin": "fin",
+    "premier_ecran_s": {
+      "reel": 10.2,
+      "simule": 2.4,
+      "jvm": 21.4,
+      "travail_de_fond": false,
+      "vide": false,
+      "attente_banc": 0.0,
+      "verdict": "-"
+    }
+  },
+  "mission": "tuto-facile",
+  "resultat": "reussie",
+  "pourquoi": "« techno » en Facile : 46 étape(s), 15 chapitre(s) entier(s) sur 15, Bravo"
+}

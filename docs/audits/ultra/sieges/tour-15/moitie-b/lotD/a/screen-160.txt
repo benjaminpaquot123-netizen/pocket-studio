@@ -1,0 +1,41 @@
+Écran 160 (588x1278)
+icône (dossier ouvert) ✓ « 我的项目 1 已保存 » @ 185,42
+bouton « 简单 » @ 398,42
+icône ● @ 471,42
+bouton ▶ « 这个段落 » @ 543,42
+bouton « 132  速度 » @ 70,114
+icône « 高潮 第 33/128 小节 » ▾ @ 239,114
+bouton « ? » @ 543,114
+texte « 准备好分享了吗？ » @ 126,180
+bouton « ↓ 下面还有 » @ 485,180
+texte « 已保存到 音乐 › BenStudio：
+⁨我的歌曲-歌曲-20261209-181927.m4a⁩ » @ 294,247
+champ « 名称 » contenu « 我的歌曲 » @ 294,345
+icône ✕ @ 522,352
+texte « 3:53 » @ 66,432
+texte « 7 个段落 » @ 157,436
+bouton ▶ «  试听 » @ 484,460
+texte « 音量：−13.4，与流媒体音乐相当（−14 LUFS，Spotify 和 YouTube 的音量） » @ 214,479
+interrupteur « 歌曲保留名称“我的项目 1”。 » [coupé, non coché] @ 294,556
+texte « 分享你的曲子 教程完成：太棒了！ · 简单 » @ 222,636
+icône (liste) « 章节 » @ 459,636
+icône ⌄ @ 531,636
+image (coupe) @ 42,735
+texte « 太棒了，你的曲子完成了！你可以全部重听，继续修改。 » @ 321,735
+bouton ▶ «  听我的歌 » @ 294,816
+bouton ↺ «  重新开始教程 » @ 294,897
+bouton ✕ «  关闭教程 » @ 294,978
+icône ↶ « 撤销 » @ 72,1062
+image ↷ @ 180,1050
+bouton ▶ « 歌曲 » @ 288,1062
+texte « 132 速度 » @ 402,1062
+icône ⋮ « 更多 » @ 516,1062
+onglet (lignes et note) « 我的歌曲 » @ 54,1158
+onglet (quatre carrés) « 节奏 » @ 174,1158
+onglet (touches de piano) « 键盘 » @ 294,1158
+onglet (curseurs) « 混音 » @ 414,1158
+onglet (trois points reliés) « 分享 » [sélectionné] @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  记一笔 » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « 反馈模式 » @ 162,1248

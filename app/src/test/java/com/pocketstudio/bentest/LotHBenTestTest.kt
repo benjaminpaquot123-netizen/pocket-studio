@@ -132,17 +132,26 @@ class LotHBenTestTest {
     fun theRecipesTagsExistInTheApp() {
         val root = File("src/main/java")
         val text = root.walkTopDown().filter { it.extension == "kt" }.joinToString("\n") { String(Files.readAllBytes(it.toPath())) }
-        val dynamic = Regex("^(plus|tab)_[A-Za-z]+$")
+        // Review fix: the built tags are checked too: plus_<key> only for an entry without a page (AppSpaces: a page's
+        // entry is tool_<page>), tool_<page> for an entry opening that page, tab_<key> for a key the app names.
+        val plus = Regex("PlusEntry\\(\"([A-Za-z]+)\"[^\\n]*").findAll(text).filter { "page =" !in it.value }.map { it.groupValues[1] }.toSet()
+        val pages = Regex("page = ToolPage\\.([A-Za-z]+)").findAll(text).map { it.groupValues[1] }.toSet()
         for ((id, recette) in RecetteRobot.RECETTES) {
             for (op in recette.split(';')) {
                 val nom = op.substringBefore('=')
                 if (nom !in setOf("vu", "pasvu", "tap", "tapsi", "unde")) continue
                 for (tag in op.substringAfter('=').substringBefore('@').split(',')) {
-                    if (dynamic.matches(tag)) continue
-                    assertTrue("$id: « $tag »", "\"$tag\"" in text)
+                    val ok = when {
+                        tag.startsWith("plus_") -> tag.removePrefix("plus_") in plus
+                        tag.startsWith("tool_") -> tag.removePrefix("tool_") in pages
+                        tag.startsWith("tab_") -> "\"${tag.removePrefix("tab_")}\"" in text
+                        else -> "\"$tag\"" in text
+                    }
+                    assertTrue("$id: « $tag »", ok)
                 }
             }
         }
+        assertTrue("plus_Midi is built as tool_Midi", "Midi" !in plus && "Midi" in pages)
     }
 
     /** H2: the robot's lights land in the recette: green = OK, red = not OK with the reason, grey = nothing; the last wins. */
@@ -168,6 +177,30 @@ class LotHBenTestTest {
         assertTrue(n["LP-47"]!!.texte, "padlive_pack" in n["LP-47"]!!.texte)
         assertNull(n["LP-61"])
         assertEquals(2, n.size)
+    }
+
+    /** Review fix: a hand answer stays; a robot's earlier answer is replaced by its new light. */
+    @Test
+    fun theRobotNeverOverwritesAHandAnswer() {
+        val dir = Files.createTempDirectory("recette").toFile()
+        val carnet = Recette.Carnet(File(dir, "recette.txt"))
+        carnet.noter("SEA-28", Recette.Reponse.NON)
+        carnet.noter("LP-47", Recette.Reponse.NON, "robot : raté")
+        RecetteRobot.reporter(
+            listOf(l(Carnet.FEU, RecetteRobot.scenarioId("SEA-28"), "vert;ok"), l(Carnet.FEU, RecetteRobot.scenarioId("LP-47"), "vert;ok")),
+            carnet,
+        )
+        val n = carnet.lire()
+        assertEquals(Recette.Reponse.NON, n["SEA-28"]?.reponse)
+        assertEquals(Recette.Reponse.OUI, n["LP-47"]?.reponse)
+    }
+
+    /** Review fix: only this run's lights are reported (the robot's logbook keeps every run since « Effacer »). */
+    @Test
+    fun onlyThisRunsLightsAreReported() {
+        val robot = File("src/benTest/java/com/pocketstudio/bentest/Robot.kt").readText()
+        assertTrue(Regex("""val debut = c\.lines\(\)\.size[\s\S]*passage\.run""").containsMatchIn(robot))
+        assertTrue("RecetteRobot.reporter(c.lines().drop(debut)" in robot)
     }
 
     /** H2 on the menu: the recette card says how many the robot plays and starts it in one touch. */
@@ -201,5 +234,9 @@ class LotHBenTestTest {
         compose.setContent { RecetteEcran(0, parties, notes, noter = { _, _ -> }, ouvrir = {}, retour = {}) }
         compose.onNodeWithTag("bentest_recette_attend_robot").assertTextContains("Le robot doit encore jouer", substring = true)
         compose.onNodeWithTag("bentest_recette_partie_finie").assertDoesNotExist()
+        // Review fix: a control the robot could not judge can be answered by hand.
+        compose.onNodeWithTag("bentest_recette_a_la_main").performClick()
+        val premier = p1.first { RecetteRobot.automatique(it) }
+        compose.onNodeWithTag("bentest_recette_geste").assertTextContains(premier.geste, substring = true)
     }
 }

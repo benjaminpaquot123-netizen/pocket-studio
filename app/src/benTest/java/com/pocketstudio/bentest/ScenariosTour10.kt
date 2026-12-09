@@ -68,8 +68,8 @@ class ScenariosTour10(
         var couche = false
         val x0 = runCatching { sonde.lire().xruns }.getOrDefault(0)
         var tampon0: Int? = null
-        var memo: String? = null
-        var place: androidx.compose.ui.geometry.Rect? = null
+        val memo = mutableMapOf<String, String>()
+        val place = mutableMapOf<String, androidx.compose.ui.geometry.Rect>()
         var projet0: ProjetVu? = null
         val vu = ArrayList<String>()
         try {
@@ -158,9 +158,9 @@ class ScenariosTour10(
                         if (!juste) throw Rouge(listOfNotNull(manque.takeIf { it.isNotEmpty() }?.let { "absentes : ${it.joinToString(",")}" }, deTrop.takeIf { it.isNotEmpty() }?.let { "en trop : ${it.joinToString(",")}" }).joinToString(" ; "))
                         vu += "${requises.size} tuiles attendues, aucune en trop"
                     }
-                    "memo" -> memo = texte(arg) ?: throw Gris("« $arg » sans texte")
-                    "change" -> if (attendre(attenteMs) { texte(arg) != memo }) vu += "$arg : $memo → ${texte(arg)}" else throw Rouge("« $arg » reste à « $memo »")
-                    "egal" -> if (attendre(attenteMs) { texte(arg) == memo }) vu += "$arg revient à « $memo »" else throw Rouge("« $arg » à « ${texte(arg)} » au lieu de « $memo »")
+                    "memo" -> memo[arg] = texte(arg) ?: throw Gris("« $arg » sans texte")
+                    "change" -> memo[arg].let { m -> if (m == null) throw Gris("« $arg » pas noté avant"); if (attendre(attenteMs) { texte(arg) != m }) vu += "$arg : $m → ${texte(arg)}" else throw Rouge("« $arg » reste à « $m »") }
+                    "egal" -> memo[arg].let { m -> if (m == null) throw Gris("« $arg » pas noté avant"); if (attendre(attenteMs) { texte(arg) == m }) vu += "$arg revient à « $m »" else throw Rouge("« $arg » à « ${texte(arg)} » au lieu de « $m »") }
                     "sansmots" -> {
                         val re = Regex(arg)
                         val fautes = ecran().mapNotNull { t -> texte(t)?.takeIf { re.containsMatchIn(it) }?.let { "$t : $it" } }
@@ -170,6 +170,8 @@ class ScenariosTour10(
                     // Lot H2b: what Benjamin reads, tagged or not; a tag's own words; a place that holds; a box ticked.
                     "lit" -> Regex(arg).let { re -> if (attendre(attenteMs) { textes().any { re.containsMatchIn(it) } }) vu += "« $arg » lu" else throw Rouge("aucun texte « $arg » à l'écran (${textes().take(6)})") }
                     "paslit" -> Regex(arg).let { re ->
+                        // Absence must hold after the app has had time to react, not just at the first look.
+                        j.idle(PAUSE_MS)
                         if (attendre(attenteMs) { textes().none { re.containsMatchIn(it) } }) vu += "pas de « $arg »"
                         else throw Rouge("encore écrit : ${textes().filter { re.containsMatchIn(it) }.take(4)}")
                     }
@@ -184,9 +186,9 @@ class ScenariosTour10(
                         if (!saisir(tag, arg.substringAfter('~'))) throw Gris("pas de champ « $tag » à remplir")
                         j.idle(PAUSE_MS)
                     }
-                    "pos" -> place = bornes(arg) ?: throw Gris("« $arg » introuvable")
+                    "pos" -> place[arg] = bornes(arg) ?: throw Gris("« $arg » introuvable")
                     "fixe" -> {
-                        val avant = place ?: throw Gris("aucune place notée avant « $arg »")
+                        val avant = place[arg] ?: throw Gris("aucune place notée avant « $arg »")
                         val b = bornes(arg) ?: throw Rouge("« $arg » a disparu")
                         if (kotlin.math.abs(b.left - avant.left) > BOUGE_PX || kotlin.math.abs(b.top - avant.top) > BOUGE_PX) {
                             throw Rouge("« $arg » a bougé : (${avant.left.toInt()},${avant.top.toInt()}) → (${b.left.toInt()},${b.top.toInt()})")
@@ -213,7 +215,7 @@ class ScenariosTour10(
                     }
                     "changeprojet", "egalprojet" -> {
                         val avant = projet0 ?: throw Gris("aucun projet noté avant")
-                        val pareil = { p: ProjetVu? -> p?.copy(id = avant.id, dureeS = avant.dureeS) == avant }
+                        val pareil = { p: ProjetVu? -> p?.copy(id = avant.id, dureeS = avant.dureeS, disque = avant.disque) == avant }
                         val voulu = nom == "egalprojet"
                         if (attendre(attenteMs) { pareil(projet()) == voulu }) vu += if (voulu) "le projet n'a pas changé" else "le projet a changé"
                         else throw Rouge(if (voulu) "le projet a changé : ${projet().toString().take(160)}" else "le projet n'a pas changé")

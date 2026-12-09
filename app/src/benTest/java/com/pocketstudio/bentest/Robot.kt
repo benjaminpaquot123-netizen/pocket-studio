@@ -613,7 +613,7 @@ private class AppliReelle(private val app: Application, private val main: MainTh
             id, p.name, p.song.size, effets(p), disk?.let(::disque),
             tempo = p.tempoBpm, muets = p.mixer.channels.map { it.mute }, solos = p.mixer.channels.map { it.solo },
             volumes = p.mixer.channels.map { it.volume }, pans = p.mixer.channels.map { it.pan }, montee = ProjetVu.montee(p), pads = ProjetVu.pads(p),
-            mesuresAvant = ProjetVu.mesuresAvant(p), dureeS = ProjetVu.duree(p),
+            mesuresAvant = ProjetVu.mesuresAvant(p), dureeS = ProjetVu.duree(p), padLive = p.padLive.toString(),
         )
     }
 

@@ -153,7 +153,10 @@ class LotHBenTestTest {
         // A template with under 3 letters of its own (« "${tag}_$i" ») would match anything: left out.
         val gabarits = Regex("\"([A-Za-z0-9_.]*\\$[^\"\\s]*)\"").findAll(text).map { m ->
             m.groupValues[1].split(Regex("\\$\\{[^}]*\\}|\\$[A-Za-z_][A-Za-z0-9_]*"))
-        }.filter { bouts -> bouts.sumOf { it.count(Char::isLetter) } >= 3 }.map { bouts -> Regex(bouts.joinToString(".+") { Regex.escape(it) }) }.toList()
+        }.filter { bouts -> bouts.sumOf { it.count(Char::isLetter) } >= 3 }.map { bouts ->
+            // A leading variable is a handed-in prefix (« synth_sounds »); any other is one word, or a lower-case id (« acid_techno »).
+            Regex(bouts.mapIndexed { k, it -> (if (k == 0) "" else if (k == 1 && bouts[0].isEmpty()) ".+" else "[^_]+(?:_[a-z][a-z0-9]*)*") + Regex.escape(it) }.joinToString(""))
+        }.toList()
         val manquants = mutableListOf<String>()
         for ((id, recette) in RecetteRobot.RECETTES) {
             for (op in recette.split(';')) {
@@ -166,8 +169,8 @@ class LotHBenTestTest {
                         tag.startsWith(InAppDriver.TEXTE) -> tag.removePrefix(InAppDriver.TEXTE) in text
                         tag.startsWith("tab_simple_") -> "NavEntry(\"simple_${'$'}{st.name}\"" in text && "    ${tag.removePrefix("tab_simple_")}(Icons." in text
                         tag.startsWith("tab_") -> "\"${tag.removePrefix("tab_")}\"" in text
-                        // A row built from a tag handed in (« "${'$'}{keyTag}_${'$'}note" » with keyTag = "key", a menu's "${'$'}{tag}_${'$'}i").
-                        Regex("(.+)_\\d+").matches(tag) && listOf("tag = \"", "Tag: String = \"").any { "$it${tag.substringBeforeLast('_')}\"" in text } -> true
+                        // A row built from a tag handed in (« "${'$'}{keyTag}_${'$'}note" » with keyTag = "key", a menu's "${'$'}{tag}_${'$'}i", a shelf's "${'$'}{ui.tag}_sound" then its "${'$'}{tag}_${'$'}i").
+                        Regex("(.+)_\\d+").matches(tag) && tag.substringBeforeLast('_').let { pre -> listOf("tag = \"", "Tag: String = \"").any { "$it$pre\"" in text } || gabarits.any { g -> g.matches(pre) } } -> true
                         else -> "\"$tag\"" in text || gabarits.any { it.matches(tag) }
                     }
                     if (!ok) manquants += "$id: « $tag »"

@@ -118,10 +118,12 @@ class InAppDriver(
     }.also { if (it) main.pause(FRAME_MS * 4) }
 
     /** Every vertical list of the top window back at its top (its own accessibility action, as TalkBack's scroll). */
-    /** The text of the node tagged [tag] (its words, else its description); null: no such node. */
+    /** The text of the node tagged [tag] (its words, else a field's typed text, else its description); null: no such node. */
     fun texte(tag: String): String? = main.run {
         fun read(merged: Boolean) = tagged(tag, merged).lastOrNull()?.node?.config?.let { c ->
-            c.getOrNull(SemanticsProperties.Text)?.joinToString(" ") { it.text } ?: c.getOrNull(SemanticsProperties.ContentDescription)?.joinToString(" ")
+            c.getOrNull(SemanticsProperties.Text)?.joinToString(" ") { it.text }
+                ?: c.getOrNull(SemanticsProperties.EditableText)?.text
+                ?: c.getOrNull(SemanticsProperties.ContentDescription)?.joinToString(" ")
         }
         // A tagged Text inside a clickable row (the scene chip's top_scene_text) is merged into the row: its tag
         // only shows in the unmerged tree.

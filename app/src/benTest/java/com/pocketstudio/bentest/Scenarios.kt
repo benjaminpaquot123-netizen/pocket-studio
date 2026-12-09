@@ -2614,6 +2614,8 @@ data class ProjetVu(
     val mesuresAvant: List<Int> = emptyList(),
     /** The song's length in seconds, played once from the start (0: not read). */
     val dureeS: Double = 0.0,
+    /** Pad Live's set (its packs, pads and takes) as plain text, so a change to it shows (empty: not read). */
+    val padLive: String = "",
 ) {
     data class Disque(
         val nom: String, val parties: Int, val effets: List<List<String>>,

@@ -38,6 +38,8 @@ object Reprise {
             Carnet.PLANTAGE -> end.text.isBlank()
             Carnet.ECHEC -> {
                 val t = end.text
+                // Lot H3 (B2): a robot recipe past its time budget is the robot's (its budget), not the app's.
+                (step.startsWith(RecetteRobot.PREFIXE_ID) && (t.startsWith("trop longue") || ScenariosTour10.TROP_LONGUE in t)) ||
                 "hors de sa liste" in t || "touché sous une autre fenêtre" in t ||
                     // A mark missing right after another test failed: the screen was left wrong (a cascade).
                     // The test's own earlier try (a robot failure played again at once, v21) is no cascade: the miss is the app's.

@@ -121,8 +121,9 @@ class InAppDriver(
     /** The text of the node tagged [tag] (its words, else a field's typed text, else its description); null: no such node. */
     fun texte(tag: String): String? = main.run {
         fun read(merged: Boolean) = tagged(tag, merged).lastOrNull()?.node?.config?.let { c ->
-            c.getOrNull(SemanticsProperties.Text)?.joinToString(" ") { it.text }
-                ?: c.getOrNull(SemanticsProperties.EditableText)?.text
+            // A text field's value first: its merged node also carries the label and the counter as Text (lot H3).
+            c.getOrNull(SemanticsProperties.EditableText)?.text
+                ?: c.getOrNull(SemanticsProperties.Text)?.joinToString(" ") { it.text }
                 ?: c.getOrNull(SemanticsProperties.ContentDescription)?.joinToString(" ")
         }
         // A tagged Text inside a clickable row (the scene chip's top_scene_text) is merged into the row: its tag

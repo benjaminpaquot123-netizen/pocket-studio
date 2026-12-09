@@ -72,6 +72,7 @@ class Scenarios(
         retour = { appli.retour() }, orienter = { appli.orienter(it) },
         deleguer = { id, g -> (travail(Scenario(id, "", NIVEAU_MESURE, 0, geste = g)) ?: error("geste inconnu : $g"))() },
         textes = textes, bornes = bornes, coche = coche, saisir = saisir, projet = { appli.projet() },
+        instantane = { appli.instantane() }, remettre = { appli.remettre(it) },
     )
 
     /** Each scenario's work (its gestures and its oracle), by its id. */

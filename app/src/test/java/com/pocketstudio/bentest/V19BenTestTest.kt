@@ -71,10 +71,10 @@ class V19BenTestTest {
         assertEquals(emptyList<Pair<String, String>>(), named.filter { it.second !in known })
     }
 
-    /** All the app's sources (screens and modules), where a tag must be written. */
+    /** All the app's sources (screens and modules) and the guide's card files (« guide_card_start.bassline »), where a tag must be written. */
     private val mainText: String by lazy {
         listOf("app/src/main", "ui-components/src/main", "project-model/src/main").map { File(root, it) }.filter { it.isDirectory }
-            .flatMap { d -> d.walkTopDown().filter { it.isFile && it.extension == "kt" }.toList() }
+            .flatMap { d -> d.walkTopDown().filter { it.isFile && (it.extension == "kt" || (it.extension == "json" && it.parentFile.name == "guides")) }.toList() }
             .joinToString("\n") { it.readText() }
     }
 
@@ -83,17 +83,27 @@ class V19BenTestTest {
      * template's last word (« tab_Sons », « help_Pad Live ») must itself be a word of the app (a literal or an enum name), so « tab_Bidule » fails.
      */
     private fun inApp(tag: String): Boolean {
+        if (tag.startsWith("texte:")) return mainText.contains(tag.removePrefix("texte:"))
         if (mainText.contains("\"$tag\"")) return true
         return tag.indices.filter { tag[it] == '_' }.any { i ->
             val rest = tag.substring(i + 1).substringAfterLast('_')
-            mainText.contains("\"${tag.substring(0, i + 1)}$") && (rest.isEmpty() || rest.all { it.isDigit() || it == '_' } || Regex("(?<![A-Za-z0-9_])" + Regex.escape(rest) + "(?![A-Za-z0-9_])").containsMatchIn(mainText))
+            val after = tag.substring(i + 1)
+            val fixedStart = mainText.contains("\"${tag.substring(0, i + 1)}$") && (rest.isEmpty() || rest.all { it.isDigit() || it == '_' } ||
+                mainText.contains("\"$rest\"") || Regex("(?<![A-Za-z0-9_])" + Regex.escape(rest) + "(?![A-Za-z0-9_])").containsMatchIn(mainText))
+            // « "${tag}_$i" » with tag = "cut_auto », « "${ui.tag}_browser" » with tag = "synth_sounds".
+            val fixedEnd = mainText.contains("\"${tag.substring(0, i)}\"") &&
+                (mainText.contains("}_$after\"") || (after.all { it.isDigit() } && Regex("\\}_\\$[a-zA-Z]+\"").containsMatchIn(mainText)))
+            fixedStart || fixedEnd
         }
     }
 
     @Test
     fun everyScreenTagARecipeTouchesOrLooksForIsInTodaysApp() {
-        val ops = setOf("tap", "tapsi", "unde", "vu", "pasvu", "memo", "change", "egal")
+        val ops = setOf("tap", "tapsi", "unde", "vu", "pasvu", "memo", "change", "egal", "long", "pos", "fixe", "coche", "pascoche")
+        // « texte=tag~words », « saisir=tag~value », « grissi=tag~words »: the tag is before the « ~ ».
+        val withText = setOf("texte", "saisir", "grissi")
         val named = scenarios.flatMap { s -> recipeOps(s).filter { it.first in ops }.flatMap { (_, a) -> a.split(',').map { s.id to it.replace(Regex("@\\d+$"), "") } } } +
+            scenarios.flatMap { s -> recipeOps(s).filter { it.first in withText }.map { s.id to it.second.substringBefore('~').replace(Regex("@\\d+$"), "") } } +
             scenarios.flatMap { s -> recipeOps(s).filter { it.first == "vuexp" || it.first == "pasvuexp" }.map { s.id to it.second.removePrefix("^") }.filter { (_, t) -> Regex("^[a-z][A-Za-z0-9_]*_$").matches(t) } }
         assertTrue("the recipes name tags", named.size > 100)
         val gone = named.filter { !inApp(it.second) }.distinct()
@@ -151,7 +161,7 @@ class V19BenTestTest {
         val TAG_STYLE = Regex("^(?:wizard_style_choose_|wizard_style_|one_touch_)([a-z_0-9]+)$")
 
         /** Tags shaped like a style tag that hold the whole row (« one_touch_styles »). */
-        val TAG_NOT_STYLE = setOf("styles")
+        val TAG_NOT_STYLE = setOf("styles", "packs_download", "packs_cancel", "packs_progress")
 
         /** Tags BenStudio Test's own screens carry (not the app's). */
         val ROBOT_OWN = emptySet<String>()

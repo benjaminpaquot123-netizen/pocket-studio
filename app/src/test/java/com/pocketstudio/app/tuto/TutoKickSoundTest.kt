@@ -182,6 +182,9 @@ class TutoKickSoundTest {
 
     @Test
     fun theKickStepNowSaysShowsAndTicks() {
+        // Lot I (I2, CI 1096): the catalogue is pinned, as in Karim's tests; left to the network, the kit card came at any
+        // moment (or never) and « Kit ▾ » was read cut by the panel now and then.
+        catalogue(withTheStylesPacks = true)
         atTheKickStep()
         // The tutorial starts on the drum & bass kit: its short dry kick, said on « Kit ▾ ».
         assertTrue(StudioDrums.isDnbKick(p().padVoices[0]))

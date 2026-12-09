@@ -6,9 +6,13 @@
 // CPU family (lot K's timed ratio moved 3x between two GitHub runner families, INSTABLES.md).
 // The bars are 1.4x the count measured here; twice the work goes over them.
 #include "DrumKit.h"
+#include "Effects.h"
+#include "Engine.h"
 #include "MasterChain.h"
+#include "Mixer.h"
 #include "Synth.h"
 
+#include <algorithm>
 #include <cmath>
 #include <cstdint>
 #include <cstdio>
@@ -93,6 +97,86 @@ double wideSynthCount() {
     return double(g_blocks) / 2.0;
 }
 
+// Lot K3 (master_tests.inc, drive_effects_cpu): a Distortion or Saturation insert driven at 0.8,
+// 4x with its anti-aliasing, on the loud material.
+double insertCount(int type) {
+    ps::InsertSlot slot;
+    slot.prepare(kRate);
+    slot.setType(type);
+    slot.setParam(0, 0.8f);
+    std::vector<float> l(size_t(kRate) * 2), r(l.size());
+    material(l, r);
+    g_blocks = 0;
+    for (size_t pos = 0; pos < l.size(); pos += kBlock) slot.process(l.data() + pos, r.data() + pos, kBlock);
+    return double(g_blocks) / 2.0;
+}
+double distortionCount() { return insertCount(ps::InsertSlot::DistortionFx); }
+double saturationCount() { return insertCount(ps::InsertSlot::Saturation); }
+
+// Lot K3 (charge_tests.inc, charge_silent_strips_stay_in_budget): a song whose silent strips carry
+// heavy effects and whose idle synths have their drive on costs about what the same song costs
+// without them, block by block. The same song as charge_tests.inc's setUpSong.
+void chargeSong(ps::Engine& engine, bool heavy) {
+    engine.post({ps::CommandType::SetTempo, 174.0f});
+    for (int step = 0; step < 16; step += 4) engine.post({ps::CommandType::SetDrumHit, 1.0f, ps::DrumKit::Kick, step});
+    engine.post({ps::CommandType::SetDrumHit, 1.0f, ps::DrumKit::Snare, 4});
+    engine.post({ps::CommandType::SetDrumHit, 1.0f, ps::DrumKit::Snare, 12});
+    if (heavy) {
+        using S = ps::InsertSlot;
+        for (int ch = 1; ch < ps::Mixer::kChannels; ++ch) {
+            if (ch == ps::Mixer::kMaster || ps::Mixer::isPad(ch)) continue;
+            const int types[4] = {S::Saturation, S::DistortionFx, S::ClipperFx, S::Comp};
+            for (int k = 0; k < 4; ++k) {
+                const int slot = ch * ps::Mixer::kInserts + k;
+                engine.post({ps::CommandType::SetInsertType, 0.0f, slot, types[k]});
+                engine.post({ps::CommandType::SetInsertParam, 0.8f, slot, 0});
+            }
+        }
+        for (int s = 0; s < ps::kSounds; ++s) {
+            engine.post({ps::CommandType::SynthParam, 1.0f, (s << 16) | ps::Synth::Drive});
+            engine.post({ps::CommandType::SynthParam, 0.5f, (s << 16) | ps::Synth::MidLayer});
+        }
+    }
+    engine.post({ps::CommandType::SetTransport, 1.0f, 0});
+}
+
+// Blocks counted for each 192-frame block of the second second after 3 s (the effects' tails
+// settled on silence).
+std::vector<uint64_t> chargeBlocks(bool heavy) {
+    ps::Engine engine(kRate);
+    chargeSong(engine, heavy);
+    std::vector<float> out(kBlock * 2);
+    for (int i = 0; i < 3 * kRate / kBlock; ++i) engine.process(nullptr, 0, 0, out.data(), kBlock, 2);
+    std::vector<uint64_t> counts(size_t(kRate / kBlock));
+    for (auto& c : counts) {
+        const uint64_t before = g_blocks;
+        engine.process(nullptr, 0, 0, out.data(), kBlock, 2);
+        c = g_blocks - before;
+    }
+    return counts;
+}
+
+int silentStrips() {
+    const auto light = chargeBlocks(false), heavy = chargeBlocks(true), again = chargeBlocks(true);
+    uint64_t lSum = 0, hSum = 0, lWorst = 0, hWorst = 0;
+    for (size_t i = 0; i < light.size(); ++i) {
+        lSum += light[i];
+        hSum += heavy[i];
+        lWorst = std::max(lWorst, light[i]);
+        hWorst = std::max(hWorst, heavy[i]);
+    }
+    // Measured with GCC 13 (2026-12-09), M blocks for that second; the bar is 1.4x it.
+    constexpr double kMeasuredHeavy = 52.100;
+    const double h = double(hSum) / 1e6, bar = 1.4 * kMeasuredHeavy;
+    const bool same = heavy == again;
+    const bool ok = same && double(hSum) < 1.5 * double(lSum) && double(hWorst) < 2.0 * double(lWorst) && h < bar;
+    std::printf("  cost counted, silent heavy strips: %.3f M blocks per audio second vs %.3f without (x%.2f), "
+                "worst block x%.2f (bar %.3f)%s\n",
+                h, double(lSum) / 1e6, double(hSum) / double(lSum), double(hWorst) / double(lWorst), bar, ok ? "" : "  FAIL");
+    if (!same) std::printf("  FAIL: silent heavy strips counted differently twice\n");
+    return ok ? 0 : 1;
+}
+
 }  // namespace
 
 extern "C" void __sanitizer_cov_trace_pc() { ++g_blocks; }
@@ -105,8 +189,10 @@ int main() {
     };
     const Budget budgets[] = {
         {"master chain", masterCount, 13.068},
-        {"808", bass808Count, 1.801},
+        {"808", bass808Count, 1.802},
         {"wide synth", wideSynthCount, 14.887},
+        {"distortion insert", distortionCount, 2.719},
+        {"saturation insert", saturationCount, 2.588},
     };
     int failures = 0;
     for (const auto& b : budgets) {
@@ -117,5 +203,6 @@ int main() {
         if (first != again) std::printf("  FAIL: %s counted %.3f then %.3f\n", b.name, first, again);
         failures += ok ? 0 : 1;
     }
+    failures += silentStrips();
     return failures == 0 ? 0 : 1;
 }

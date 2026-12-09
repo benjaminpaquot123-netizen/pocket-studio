@@ -3,7 +3,8 @@
 // time (a pad between its hits, a layer, a part that waits for its scene) and the engine ran every one
 // of them on silence anyway. This test holds the budget: a song whose silent strips carry heavy
 // effects (driven, oversampled) and whose idle synths have their drive on costs about what the same
-// song costs without them, block by block. Machine-independent: the two are timed side by side.
+// song costs without them, block by block. Timed here for the record; judged in cost_count.cpp,
+// where the work is counted (lot K3: the clock went red on a loaded machine).
 // Included by engine_tests.cpp (kept apart to ease merging).
 
 namespace charge {
@@ -78,8 +79,8 @@ void testSilentStripsStayInBudget() {
                 100 * hSum / blocks / budget, 100 * lSum / blocks / budget, 100 * hWorst / budget, 100 * lWorst / budget,
                 hSum / lSum, hWorst / lWorst);
     // The silent strips and idle synths cost next to nothing: the song stays in its budget.
-    CHECK(hSum < 1.5 * lSum);
-    CHECK(hWorst < 2.0 * lWorst + 0.02 * budget);
+    // Lot K3: indicative only; the verdict is the counted cost (cost_count.cpp, silent heavy strips:
+    // the same bounds on blocks run instead of seconds).
 }
 
 // Waking: the first hit after seconds of silence goes through its strip's effects at once (none of

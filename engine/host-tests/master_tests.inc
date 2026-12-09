@@ -684,8 +684,8 @@ void testDriveEffectsCpu() {
         const double load = std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count() / 10.0;
         std::printf("  %s: %.2f %% of a core\n", type == ps::InsertSlot::Saturation ? "saturation" : "distortion", 100.0 * load);
         // son.md asks an insert under 1 % of a phone's core: about 0.4 % (saturation) and 0.8 %
-        // (distortion, hot) here; the bound only catches a regression (shared machines vary).
-        CHECK_TIMING(load < 0.015 * kSlowBuild);
+        // (distortion, hot) here. Lot K3: indicative only; the verdict is the counted cost
+        // (cost_count.cpp, distortion and saturation inserts).
     }
 }
 

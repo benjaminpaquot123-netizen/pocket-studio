@@ -101,7 +101,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.draw.scale
 import androidx.compose.runtime.remember
 import androidx.compose.foundation.shape.CircleShape
@@ -625,7 +624,9 @@ private fun DrumPad(name: String, color: Color, said: String = name, nameSize: a
     Box(
         modifier
             .then(if (ratio) Modifier.aspectRatioAtMost(1.2f, 150.dp) else Modifier)
-            .shadow(if (selected) 8.dp else 3.dp, shape, ambientColor = color, spotColor = color)
+            // Lot G, G1: the coloured halo painted (a few soft rings), not a blurred shadow the GPU renders again
+            // at every frame a pad lights (BenStudio Test v24: 69 % slow frames on Sons while playing).
+            .padHalo(if (selected) 8.dp else 3.dp, 14.dp, color)
             .clip(shape)
             .border(
                 if (selected) 2.dp else 1.dp,
@@ -693,7 +694,7 @@ private fun DrumPad(name: String, color: Color, said: String = name, nameSize: a
         if (hasHits) {
             Box(
                 Modifier.align(Alignment.TopEnd).padding(7.dp).size(7.dp)
-                    .shadow(4.dp, CircleShape, ambientColor = color, spotColor = color)
+                    .padHalo(4.dp, 3.5.dp, color)
                     .clip(CircleShape).background(lerp(color, Color.White, 0.2f)),
             )
         }
@@ -722,6 +723,30 @@ private fun DrumPad(name: String, color: Color, said: String = name, nameSize: a
         }
     }
 }
+
+/**
+ * Lot G, G1: the soft coloured light a pad (or its LED) casts around it, painted as [HALO_RINGS] rounded rings that
+ * grow by [elevation] and fade out, a little lower than the pad (the light falls down, as its shadow did). Drawn
+ * once and kept in the pad's drawing: nothing blurred, nothing the GPU renders again when the pad lights.
+ */
+private fun Modifier.padHalo(elevation: androidx.compose.ui.unit.Dp, corner: androidx.compose.ui.unit.Dp, color: Color): Modifier =
+    drawBehind {
+        val e = elevation.toPx()
+        val r = corner.toPx()
+        val drop = e * 0.25f
+        for (i in 1..HALO_RINGS) {
+            val grow = e * i / HALO_RINGS
+            drawRoundRect(
+                color.copy(alpha = HALO_ALPHA * (HALO_RINGS + 1 - i) / HALO_RINGS),
+                topLeft = androidx.compose.ui.geometry.Offset(-grow, -grow + drop),
+                size = androidx.compose.ui.geometry.Size(size.width + 2 * grow, size.height + 2 * grow),
+                cornerRadius = androidx.compose.ui.geometry.CornerRadius(r + grow),
+            )
+        }
+    }
+
+private const val HALO_RINGS = 4
+private const val HALO_ALPHA = 0.06f
 
 /**
  * [content] in a scope of its own: a state it reads composes it again, not the composable around it (C2-D5 Sons:

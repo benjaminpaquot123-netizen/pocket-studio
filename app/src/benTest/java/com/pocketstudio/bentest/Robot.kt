@@ -308,6 +308,8 @@ object Robot {
                     _etat.update { it.copy(step = e.label, numero = passage.numero(e), total = passage.total) }
                 }
             }.onFailure { c.add(Carnet.NOTE, "robot", "arrêt : $it") }
+            // Lot H, H2: the recette's controls the robot judged get its answer (green OK, red not OK).
+            if (which == TOUT || which == SCENARIOS) runCatching { RecetteRobot.reporter(c.lines(), recette(app)) }
             if (bulle) runCatching { main.run { SettingsStore.update(app) { it.copy(retoursMode = true) } } }
             if (passage.finished()) bulleFile.delete()
             Garde.etape(null)

@@ -42,7 +42,7 @@ object RecetteRobot {
     val LISTE: List<Scenarios.Scenario>
         get() = RecetteReprise.CONTROLES.filter { it.id in RECETTES && !it.enAttente }.map { c ->
             Scenarios.Scenario(
-                scenarioId(c.id), "Recette ${c.id} : ${c.attendu}", Scenarios.NIVEAU_MESURE, 90_000, 30,
+                scenarioId(c.id), "Recette : ${c.attendu}", Scenarios.NIVEAU_MESURE, 90_000, 30,
                 c.attendu, ScenariosTour10.PREFIXE + RECETTES.getValue(c.id), c.id,
             )
         }

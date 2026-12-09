@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.pocketstudio.app.human.Tour3SlowOpeningRenameIdleTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-09T15:32:18.521Z" hostname="vm" time="7.122">
+<testsuite name="com.pocketstudio.app.human.Tour3SlowOpeningRenameIdleTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-09T15:51:21.249Z" hostname="vm" time="7.002">
   <properties/>
-  <testcase name="aProjectRenamedInSimpleModeKeepsItsNewName" classname="com.pocketstudio.app.human.Tour3SlowOpeningRenameIdleTest" time="7.115"/>
-  <system-out><![CDATA[Tour3RenameIdleTest(Night): launched in 112 ms, 3 workers, opening shown=true
-Tour3RenameIdleTest(Night): renamed in 7033 ms
+  <testcase name="aProjectRenamedInSimpleModeKeepsItsNewName" classname="com.pocketstudio.app.human.Tour3SlowOpeningRenameIdleTest" time="6.991"/>
+  <system-out><![CDATA[Tour3RenameIdleTest(Night): launched in 122 ms, 4 workers, opening shown=true
+Tour3RenameIdleTest(Night): renamed in 6919 ms
 ]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

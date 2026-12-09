@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.pocketstudio.app.human.BenchTour1Test" tests="13" skipped="1" failures="0" errors="0" timestamp="2026-12-09T15:15:30.181Z" hostname="vm" time="44.521">
+<testsuite name="com.pocketstudio.app.human.BenchTour1Test" tests="13" skipped="1" failures="0" errors="0" timestamp="2026-12-09T15:45:19.649Z" hostname="vm" time="46.35">
   <properties/>
-  <testcase name="theLiveMetersRead" classname="com.pocketstudio.app.human.BenchTour1Test" time="1.357"/>
-  <testcase name="aKeptPerformanceIsHeard" classname="com.pocketstudio.app.human.BenchTour1Test" time="2.484"/>
-  <testcase name="theMicrophoneHearsAVoice" classname="com.pocketstudio.app.human.BenchTour1Test" time="1.826"/>
-  <testcase name="theSongGoesOnAfterAnotherGesture" classname="com.pocketstudio.app.human.BenchTour1Test" time="2.793"/>
-  <testcase name="notesAddedInThePianoRollAreNotNothingChanges" classname="com.pocketstudio.app.human.BenchTour1Test" time="6.042"/>
-  <testcase name="theVideoIsMade" classname="com.pocketstudio.app.human.BenchTour1Test" time="7.325"/>
-  <testcase name="theMixTabsExportRenders" classname="com.pocketstudio.app.human.BenchTour1Test" time="3.568"/>
-  <testcase name="theMicrophoneRecordsFromTheCardAndTheTopDotInPro" classname="com.pocketstudio.app.human.BenchTour1Test" time="3.803"/>
-  <testcase name="anAudioTrackTakeRecords" classname="com.pocketstudio.app.human.BenchTour1Test" time="2.42"/>
-  <testcase name="padsPlayedThroughTheEngineAreHeard" classname="com.pocketstudio.app.human.BenchTour1Test" time="1.227"/>
-  <testcase name="theMicrophoneRecordsFromTheTopDotAndTheCardInSimple" classname="com.pocketstudio.app.human.BenchTour1Test" time="3.095"/>
-  <testcase name="nothingChangesIgnoresLooksAndLongWork" classname="com.pocketstudio.app.human.BenchTour1Test" time="8.536"/>
-  <testcase name="drive" classname="com.pocketstudio.app.human.BenchTour1Test" time="0.04">
+  <testcase name="theLiveMetersRead" classname="com.pocketstudio.app.human.BenchTour1Test" time="1.365"/>
+  <testcase name="aKeptPerformanceIsHeard" classname="com.pocketstudio.app.human.BenchTour1Test" time="2.696"/>
+  <testcase name="theMicrophoneHearsAVoice" classname="com.pocketstudio.app.human.BenchTour1Test" time="1.832"/>
+  <testcase name="theSongGoesOnAfterAnotherGesture" classname="com.pocketstudio.app.human.BenchTour1Test" time="2.903"/>
+  <testcase name="notesAddedInThePianoRollAreNotNothingChanges" classname="com.pocketstudio.app.human.BenchTour1Test" time="6.529"/>
+  <testcase name="theVideoIsMade" classname="com.pocketstudio.app.human.BenchTour1Test" time="7.301"/>
+  <testcase name="theMixTabsExportRenders" classname="com.pocketstudio.app.human.BenchTour1Test" time="3.968"/>
+  <testcase name="theMicrophoneRecordsFromTheCardAndTheTopDotInPro" classname="com.pocketstudio.app.human.BenchTour1Test" time="3.953"/>
+  <testcase name="anAudioTrackTakeRecords" classname="com.pocketstudio.app.human.BenchTour1Test" time="2.3"/>
+  <testcase name="padsPlayedThroughTheEngineAreHeard" classname="com.pocketstudio.app.human.BenchTour1Test" time="1.169"/>
+  <testcase name="theMicrophoneRecordsFromTheTopDotAndTheCardInSimple" classname="com.pocketstudio.app.human.BenchTour1Test" time="3.18"/>
+  <testcase name="nothingChangesIgnoresLooksAndLongWork" classname="com.pocketstudio.app.human.BenchTour1Test" time="9.105"/>
+  <testcase name="drive" classname="com.pocketstudio.app.human.BenchTour1Test" time="0.044">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)

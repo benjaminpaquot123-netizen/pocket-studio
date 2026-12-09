@@ -1,22 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.pocketstudio.app.human.BenchAmeneesTest" tests="16" skipped="1" failures="0" errors="0" timestamp="2026-12-09T15:34:19.891Z" hostname="vm" time="48.364">
+<testsuite name="com.pocketstudio.app.human.BenchAmeneesTest" tests="16" skipped="1" failures="0" errors="0" timestamp="2026-12-09T15:53:14.606Z" hostname="vm" time="49.361">
   <properties/>
-  <testcase name="remixStartsOnTheRemixPage" classname="com.pocketstudio.app.human.BenchAmeneesTest" time="2.068"/>
-  <testcase name="aMidImportedPutsItsNotesIn" classname="com.pocketstudio.app.human.BenchAmeneesTest" time="4.493"/>
-  <testcase name="fourTapsOnAnotherPadAreFourTouchesAndHeardFourTimes" classname="com.pocketstudio.app.human.BenchAmeneesTest" time="2.962"/>
-  <testcase name="padLiveLightsStopsAndRecordsAsOnAPhone" classname="com.pocketstudio.app.human.BenchAmeneesTest" time="5.246"/>
-  <testcase name="firstSongStartsInAnEmptyProjectInSimpleMode" classname="com.pocketstudio.app.human.BenchAmeneesTest" time="1.306"/>
-  <testcase name="livePadsLightGoOutAndAreHeardAsPadLivesDo" classname="com.pocketstudio.app.human.BenchAmeneesTest" time="3.273"/>
-  <testcase name="aTappedRhythmIsScored" classname="com.pocketstudio.app.human.BenchAmeneesTest" time="2.954"/>
-  <testcase name="tutoAnchorAtChapterNineSwipesForNothing" classname="com.pocketstudio.app.human.BenchAmeneesTest" time="3.496"/>
-  <testcase name="tutoAnchorStartsWithTheSkippedChaptersBuilt" classname="com.pocketstudio.app.human.BenchAmeneesTest" time="3.534"/>
-  <testcase name="aTapDuringTheExampleIsNotCounted" classname="com.pocketstudio.app.human.BenchAmeneesTest" time="3.695"/>
-  <testcase name="aTappedRhythmAtNinetyBpmIsScored" classname="com.pocketstudio.app.human.BenchAmeneesTest" time="2.989"/>
-  <testcase name="padLiveStartsWithItsPadsReady" classname="com.pocketstudio.app.human.BenchAmeneesTest" time="1.772"/>
-  <testcase name="tutoAnchorLandsOnItsChapterWhenItsRowIsCut" classname="com.pocketstudio.app.human.BenchAmeneesTest" time="3.152"/>
-  <testcase name="aPackFillsThePageShown" classname="com.pocketstudio.app.human.BenchAmeneesTest" time="3.516"/>
-  <testcase name="aZipImportedOutsideRemixAddsAProject" classname="com.pocketstudio.app.human.BenchAmeneesTest" time="3.788"/>
-  <testcase name="drive" classname="com.pocketstudio.app.human.BenchAmeneesTest" time="0.09">
+  <testcase name="remixStartsOnTheRemixPage" classname="com.pocketstudio.app.human.BenchAmeneesTest" time="1.923"/>
+  <testcase name="aMidImportedPutsItsNotesIn" classname="com.pocketstudio.app.human.BenchAmeneesTest" time="4.591"/>
+  <testcase name="fourTapsOnAnotherPadAreFourTouchesAndHeardFourTimes" classname="com.pocketstudio.app.human.BenchAmeneesTest" time="2.932"/>
+  <testcase name="padLiveLightsStopsAndRecordsAsOnAPhone" classname="com.pocketstudio.app.human.BenchAmeneesTest" time="5.12"/>
+  <testcase name="firstSongStartsInAnEmptyProjectInSimpleMode" classname="com.pocketstudio.app.human.BenchAmeneesTest" time="1.336"/>
+  <testcase name="livePadsLightGoOutAndAreHeardAsPadLivesDo" classname="com.pocketstudio.app.human.BenchAmeneesTest" time="3.422"/>
+  <testcase name="aTappedRhythmIsScored" classname="com.pocketstudio.app.human.BenchAmeneesTest" time="2.869"/>
+  <testcase name="tutoAnchorAtChapterNineSwipesForNothing" classname="com.pocketstudio.app.human.BenchAmeneesTest" time="3.705"/>
+  <testcase name="tutoAnchorStartsWithTheSkippedChaptersBuilt" classname="com.pocketstudio.app.human.BenchAmeneesTest" time="3.455"/>
+  <testcase name="aTapDuringTheExampleIsNotCounted" classname="com.pocketstudio.app.human.BenchAmeneesTest" time="3.891"/>
+  <testcase name="aTappedRhythmAtNinetyBpmIsScored" classname="com.pocketstudio.app.human.BenchAmeneesTest" time="3.264"/>
+  <testcase name="padLiveStartsWithItsPadsReady" classname="com.pocketstudio.app.human.BenchAmeneesTest" time="1.853"/>
+  <testcase name="tutoAnchorLandsOnItsChapterWhenItsRowIsCut" classname="com.pocketstudio.app.human.BenchAmeneesTest" time="3.191"/>
+  <testcase name="aPackFillsThePageShown" classname="com.pocketstudio.app.human.BenchAmeneesTest" time="3.801"/>
+  <testcase name="aZipImportedOutsideRemixAddsAProject" classname="com.pocketstudio.app.human.BenchAmeneesTest" time="3.925"/>
+  <testcase name="drive" classname="com.pocketstudio.app.human.BenchAmeneesTest" time="0.055">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -85,28 +85,28 @@
 </skipped>
   </testcase>
   <system-out><![CDATA[at the pulse: 3 star(s) (bpm 120.0, every 500 ms)
-15:34:40.459 Défi : aucun pad « coup » (Preparing)
-15:34:40.459 Défi : aucun pad « coup » (Preparing)
-15:34:41.207 Défi 1 prêt
-15:34:41.603 Défi 1 : 4/4, 3 étoile(s)
-touches during the example: done 3254 ms after « Écouter » (example 3000 ms)
+15:53:35.251 Défi : aucun pad « coup » (Preparing)
+15:53:35.254 Défi : aucun pad « coup » (Preparing)
+15:53:35.833 Défi 1 prêt
+15:53:36.259 Défi 1 : 4/4, 3 étoile(s)
+touches during the example: done 3193 ms after « Écouter » (example 3000 ms)
 during the example: 0 star(s) (bpm 80.0, every 750 ms)
-15:34:50.502 Défi : aucun pad « coup » (Preparing)
-15:34:50.503 Défi : aucun pad « coup » (Preparing)
-15:34:51.067 Défi 1 prêt
-15:34:51.436 Défi 1 prêt
+15:53:45.360 Défi : aucun pad « coup » (Preparing)
+15:53:45.365 Défi : aucun pad « coup » (Preparing)
+15:53:45.991 Défi 1 prêt
+15:53:46.399 Défi 1 prêt
 after the example: 3 star(s) (bpm 80.0, every 750 ms)
-15:34:50.502 Défi : aucun pad « coup » (Preparing)
-15:34:50.503 Défi : aucun pad « coup » (Preparing)
-15:34:51.067 Défi 1 prêt
-15:34:51.436 Défi 1 prêt
-15:34:52.351 Défi 1 : 4/4, 3 étoile(s)
+15:53:45.360 Défi : aucun pad « coup » (Preparing)
+15:53:45.365 Défi : aucun pad « coup » (Preparing)
+15:53:45.991 Défi 1 prêt
+15:53:46.399 Défi 1 prêt
+15:53:47.302 Défi 1 : 4/4, 3 étoile(s)
 at 90 BPM: 3 star(s) (bpm 90.0, every 666 ms)
-15:34:54.055 Défi : aucun pad « coup » (Preparing)
-15:34:54.055 Défi : aucun pad « coup » (Preparing)
-15:34:54.543 Défi 1 prêt
-15:34:54.899 Défi 1 prêt
-15:34:55.335 Défi 1 : 4/4, 3 étoile(s)
+15:53:49.021 Défi : aucun pad « coup » (Preparing)
+15:53:49.022 Défi : aucun pad « coup » (Preparing)
+15:53:49.720 Défi 1 prêt
+15:53:50.097 Défi 1 prêt
+15:53:50.522 Défi 1 : 4/4, 3 étoile(s)
 ]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

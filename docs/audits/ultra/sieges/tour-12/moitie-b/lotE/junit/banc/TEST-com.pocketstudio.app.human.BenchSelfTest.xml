@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.pocketstudio.app.human.BenchSelfTest" tests="12" skipped="1" failures="0" errors="0" timestamp="2026-12-09T15:12:32.968Z" hostname="vm" time="32.392">
+<testsuite name="com.pocketstudio.app.human.BenchSelfTest" tests="12" skipped="1" failures="0" errors="0" timestamp="2026-12-09T15:42:19.743Z" hostname="vm" time="32.694">
   <properties/>
-  <testcase name="aPadLiveLineSaysThePadsLightAsDrawn" classname="com.pocketstudio.app.human.BenchSelfTest" time="2.22"/>
-  <testcase name="aBenchExceptionKeepsTheScreenErrorsAndTheStalls" classname="com.pocketstudio.app.human.BenchSelfTest" time="0.917"/>
-  <testcase name="aTestExceptionIsNeverTheAppsCrash" classname="com.pocketstudio.app.human.BenchSelfTest" time="1.826"/>
-  <testcase name="everyIconOfTheAppHasItsShape" classname="com.pocketstudio.app.human.BenchSelfTest" time="0.111"/>
-  <testcase name="aBlankFirstScreenWithTheBenchAtRestIsShownAsItIs" classname="com.pocketstudio.app.human.BenchSelfTest" time="9.024"/>
-  <testcase name="aBlankFirstScreenIsWaitedForOnlyWhenTheBenchIsBusy" classname="com.pocketstudio.app.human.BenchSelfTest" time="12.249"/>
-  <testcase name="chipsTogglesAndDrawnMarksAreWrittenAsDrawn" classname="com.pocketstudio.app.human.BenchSelfTest" time="1.546"/>
-  <testcase name="reachTagTouchesAVisibleElementInPlace" classname="com.pocketstudio.app.human.BenchSelfTest" time="0.456"/>
-  <testcase name="theScreenInTextSaysWhatIsCutNotAnArrowTheAppDoesNotDraw" classname="com.pocketstudio.app.human.BenchSelfTest" time="0.459"/>
-  <testcase name="theAppsClockStandsStillWhileTheTesterReads" classname="com.pocketstudio.app.human.BenchSelfTest" time="2.112"/>
-  <testcase name="theScreenInTextWritesWhatIsDrawnNotTalkBacksNames" classname="com.pocketstudio.app.human.BenchSelfTest" time="1.425"/>
-  <testcase name="drive" classname="com.pocketstudio.app.human.BenchSelfTest" time="0.041">
+  <testcase name="aPadLiveLineSaysThePadsLightAsDrawn" classname="com.pocketstudio.app.human.BenchSelfTest" time="2.297"/>
+  <testcase name="aBenchExceptionKeepsTheScreenErrorsAndTheStalls" classname="com.pocketstudio.app.human.BenchSelfTest" time="0.961"/>
+  <testcase name="aTestExceptionIsNeverTheAppsCrash" classname="com.pocketstudio.app.human.BenchSelfTest" time="1.903"/>
+  <testcase name="everyIconOfTheAppHasItsShape" classname="com.pocketstudio.app.human.BenchSelfTest" time="0.095"/>
+  <testcase name="aBlankFirstScreenWithTheBenchAtRestIsShownAsItIs" classname="com.pocketstudio.app.human.BenchSelfTest" time="9.029"/>
+  <testcase name="aBlankFirstScreenIsWaitedForOnlyWhenTheBenchIsBusy" classname="com.pocketstudio.app.human.BenchSelfTest" time="12.254"/>
+  <testcase name="chipsTogglesAndDrawnMarksAreWrittenAsDrawn" classname="com.pocketstudio.app.human.BenchSelfTest" time="1.573"/>
+  <testcase name="reachTagTouchesAVisibleElementInPlace" classname="com.pocketstudio.app.human.BenchSelfTest" time="0.464"/>
+  <testcase name="theScreenInTextSaysWhatIsCutNotAnArrowTheAppDoesNotDraw" classname="com.pocketstudio.app.human.BenchSelfTest" time="0.464"/>
+  <testcase name="theAppsClockStandsStillWhileTheTesterReads" classname="com.pocketstudio.app.human.BenchSelfTest" time="2.15"/>
+  <testcase name="theScreenInTextWritesWhatIsDrawnNotTalkBacksNames" classname="com.pocketstudio.app.human.BenchSelfTest" time="1.459"/>
+  <testcase name="drive" classname="com.pocketstudio.app.human.BenchSelfTest" time="0.038">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)

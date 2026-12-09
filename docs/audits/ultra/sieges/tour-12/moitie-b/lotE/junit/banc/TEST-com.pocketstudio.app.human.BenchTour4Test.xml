@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.pocketstudio.app.human.BenchTour4Test" tests="6" skipped="1" failures="0" errors="0" timestamp="2026-12-09T15:16:19.113Z" hostname="vm" time="18.139">
+<testsuite name="com.pocketstudio.app.human.BenchTour4Test" tests="6" skipped="1" failures="0" errors="0" timestamp="2026-12-09T15:46:10.427Z" hostname="vm" time="17.889">
   <properties/>
-  <testcase name="howMuchOfTheKeyboardIsShown" classname="com.pocketstudio.app.human.BenchTour4Test" time="3.136"/>
-  <testcase name="liveStopsReachTheirLaunchLineOnTheBench" classname="com.pocketstudio.app.human.BenchTour4Test" time="2.942"/>
-  <testcase name="renameAfterTheClearButton" classname="com.pocketstudio.app.human.BenchTour4Test" time="3.622"/>
-  <testcase name="theClearButtonKeepsTheFieldsFocus" classname="com.pocketstudio.app.human.BenchTour4Test" time="4.114"/>
-  <testcase name="aMelodyTakeOnTheBenchKeepsItsKeys" classname="com.pocketstudio.app.human.BenchTour4Test" time="4.272"/>
-  <testcase name="drive" classname="com.pocketstudio.app.human.BenchTour4Test" time="0.041">
+  <testcase name="howMuchOfTheKeyboardIsShown" classname="com.pocketstudio.app.human.BenchTour4Test" time="2.966"/>
+  <testcase name="liveStopsReachTheirLaunchLineOnTheBench" classname="com.pocketstudio.app.human.BenchTour4Test" time="3.13"/>
+  <testcase name="renameAfterTheClearButton" classname="com.pocketstudio.app.human.BenchTour4Test" time="3.74"/>
+  <testcase name="theClearButtonKeepsTheFieldsFocus" classname="com.pocketstudio.app.human.BenchTour4Test" time="4.072"/>
+  <testcase name="aMelodyTakeOnTheBenchKeepsItsKeys" classname="com.pocketstudio.app.human.BenchTour4Test" time="3.938"/>
+  <testcase name="drive" classname="com.pocketstudio.app.human.BenchTour4Test" time="0.038">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)

@@ -1,22 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.pocketstudio.app.human.BenchEngineTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-09T15:10:38.085Z" hostname="vm" time="16.512">
+<testsuite name="com.pocketstudio.app.human.BenchEngineTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-09T15:40:22.709Z" hostname="vm" time="16.597">
   <properties/>
-  <testcase name="thePlayHeadMovesWithTheTempo" classname="com.pocketstudio.app.human.BenchEngineTest" time="3.838"/>
-  <testcase name="theGridsHeadTurnsWithTheDrumsUnderALongMelody" classname="com.pocketstudio.app.human.BenchEngineTest" time="0.204"/>
-  <testcase name="aKnobMovedWithAutomationRecordWritesAPoint" classname="com.pocketstudio.app.human.BenchEngineTest" time="0.161"/>
-  <testcase name="aMicTakeLeftRunningIsKeptWhenTheSongEnds" classname="com.pocketstudio.app.human.BenchEngineTest" time="0.603"/>
-  <testcase name="aThreeMinuteRenderLastsThreeMinutes" classname="com.pocketstudio.app.human.BenchEngineTest" time="1.348"/>
-  <testcase name="anM4aIsMadeAndShared" classname="com.pocketstudio.app.human.BenchEngineTest" time="1.672"/>
-  <testcase name="anExportSizeIsSaidToBeTheBenchs" classname="com.pocketstudio.app.human.BenchEngineTest" time="1.41"/>
-  <testcase name="aWavIsMadeAndShared" classname="com.pocketstudio.app.human.BenchEngineTest" time="1.336"/>
-  <testcase name="aRenderLastsWhatIsAskedAndSoundsLikeItsProject" classname="com.pocketstudio.app.human.BenchEngineTest" time="0.19"/>
-  <testcase name="thePlayHeadReadsTheEnginesClock" classname="com.pocketstudio.app.human.BenchEngineTest" time="0.092"/>
-  <testcase name="exportProfile" classname="com.pocketstudio.app.human.BenchEngineTest" time="5.506"/>
-  <testcase name="aKnobMovedWhileTheSongPlaysWritesOnTheSongsBar" classname="com.pocketstudio.app.human.BenchEngineTest" time="0.04"/>
-  <system-out><![CDATA[PROFIL 4.7 : Wav 4.0 s de morceau : 1308 ms réelles, 1536192 octets
-PROFIL 4.7 : M4a 4.0 s de morceau : 1322 ms réelles, 757760 octets
-PROFIL 4.7 : Wav 16.0 s de morceau : 1418 ms réelles, 6144192 octets
-PROFIL 4.7 : M4a 16.0 s de morceau : 1436 ms réelles, 3061760 octets
+  <testcase name="thePlayHeadMovesWithTheTempo" classname="com.pocketstudio.app.human.BenchEngineTest" time="4.064"/>
+  <testcase name="theGridsHeadTurnsWithTheDrumsUnderALongMelody" classname="com.pocketstudio.app.human.BenchEngineTest" time="0.144"/>
+  <testcase name="aKnobMovedWithAutomationRecordWritesAPoint" classname="com.pocketstudio.app.human.BenchEngineTest" time="0.119"/>
+  <testcase name="aMicTakeLeftRunningIsKeptWhenTheSongEnds" classname="com.pocketstudio.app.human.BenchEngineTest" time="0.59"/>
+  <testcase name="aThreeMinuteRenderLastsThreeMinutes" classname="com.pocketstudio.app.human.BenchEngineTest" time="1.406"/>
+  <testcase name="anM4aIsMadeAndShared" classname="com.pocketstudio.app.human.BenchEngineTest" time="1.686"/>
+  <testcase name="anExportSizeIsSaidToBeTheBenchs" classname="com.pocketstudio.app.human.BenchEngineTest" time="1.397"/>
+  <testcase name="aWavIsMadeAndShared" classname="com.pocketstudio.app.human.BenchEngineTest" time="1.322"/>
+  <testcase name="aRenderLastsWhatIsAskedAndSoundsLikeItsProject" classname="com.pocketstudio.app.human.BenchEngineTest" time="0.188"/>
+  <testcase name="thePlayHeadReadsTheEnginesClock" classname="com.pocketstudio.app.human.BenchEngineTest" time="0.094"/>
+  <testcase name="exportProfile" classname="com.pocketstudio.app.human.BenchEngineTest" time="5.443"/>
+  <testcase name="aKnobMovedWhileTheSongPlaysWritesOnTheSongsBar" classname="com.pocketstudio.app.human.BenchEngineTest" time="0.039"/>
+  <system-out><![CDATA[PROFIL 4.7 : Wav 4.0 s de morceau : 1306 ms réelles, 1536192 octets
+PROFIL 4.7 : M4a 4.0 s de morceau : 1326 ms réelles, 757760 octets
+PROFIL 4.7 : Wav 16.0 s de morceau : 1351 ms réelles, 6144192 octets
+PROFIL 4.7 : M4a 16.0 s de morceau : 1432 ms réelles, 3061760 octets
 ]]></system-out>
   <system-err><![CDATA[banc : export factice (son d'essai, pas le morceau) : -Pbench.render=<ps_render> pour rendre le morceau
 banc : export factice (son d'essai, pas le morceau) : -Pbench.render=<ps_render> pour rendre le morceau

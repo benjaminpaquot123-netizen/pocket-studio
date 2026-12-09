@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.pocketstudio.app.human.BenchSeatOptionsTest" tests="9" skipped="1" failures="0" errors="0" timestamp="2026-12-09T15:12:30.630Z" hostname="vm" time="2.331">
+<testsuite name="com.pocketstudio.app.human.BenchSeatOptionsTest" tests="9" skipped="1" failures="0" errors="0" timestamp="2026-12-09T15:42:17.245Z" hostname="vm" time="2.491">
   <properties/>
-  <testcase name="anEnglishSeatReadsTheLibrariesPlainWords" classname="com.pocketstudio.app.human.BenchSeatOptionsTest" time="0.508"/>
-  <testcase name="aSeatThatDoesNotReadSeesBarsAndNoNames" classname="com.pocketstudio.app.human.BenchSeatOptionsTest" time="0.454"/>
-  <testcase name="aTagOutOfTheThumbsReachIsTouchedInsideTheReach" classname="com.pocketstudio.app.human.BenchSeatOptionsTest" time="0.044"/>
-  <testcase name="aProSeatIsInPro" classname="com.pocketstudio.app.human.BenchSeatOptionsTest" time="0.597"/>
-  <testcase name="aTagCoveredByAnotherElementIsTouchedWhereItShows" classname="com.pocketstudio.app.human.BenchSeatOptionsTest" time="0.037"/>
-  <testcase name="aTagClippedByItsScrollingParentIsTouchedOnItsShownPart" classname="com.pocketstudio.app.human.BenchSeatOptionsTest" time="0.037"/>
-  <testcase name="anArabicSeatOnATabletAt130" classname="com.pocketstudio.app.human.BenchSeatOptionsTest" time="0.574"/>
+  <testcase name="anEnglishSeatReadsTheLibrariesPlainWords" classname="com.pocketstudio.app.human.BenchSeatOptionsTest" time="0.482"/>
+  <testcase name="aSeatThatDoesNotReadSeesBarsAndNoNames" classname="com.pocketstudio.app.human.BenchSeatOptionsTest" time="0.488"/>
+  <testcase name="aTagOutOfTheThumbsReachIsTouchedInsideTheReach" classname="com.pocketstudio.app.human.BenchSeatOptionsTest" time="0.039"/>
+  <testcase name="aProSeatIsInPro" classname="com.pocketstudio.app.human.BenchSeatOptionsTest" time="0.604"/>
+  <testcase name="aTagCoveredByAnotherElementIsTouchedWhereItShows" classname="com.pocketstudio.app.human.BenchSeatOptionsTest" time="0.045"/>
+  <testcase name="aTagClippedByItsScrollingParentIsTouchedOnItsShownPart" classname="com.pocketstudio.app.human.BenchSeatOptionsTest" time="0.044"/>
+  <testcase name="anArabicSeatOnATabletAt130" classname="com.pocketstudio.app.human.BenchSeatOptionsTest" time="0.702"/>
   <testcase name="aTagPartlyOffTheScreenIsTouchedOnTheScreen" classname="com.pocketstudio.app.human.BenchSeatOptionsTest" time="0.04"/>
-  <testcase name="drive" classname="com.pocketstudio.app.human.BenchSeatOptionsTest" time="0.036">
+  <testcase name="drive" classname="com.pocketstudio.app.human.BenchSeatOptionsTest" time="0.041">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)

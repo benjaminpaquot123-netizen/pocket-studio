@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" tests="148" skipped="74" failures="0" errors="0" timestamp="2026-12-09T15:16:43.469Z" hostname="vm" time="220.803">
+<testsuite name="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" tests="148" skipped="74" failures="0" errors="0" timestamp="2026-12-09T15:46:34.541Z" hostname="vm" time="224.458">
   <properties/>
-  <testcase name="theSkippedChaptersAreTicked[techno Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.711"/>
-  <testcase name="drive[techno Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.04">
+  <testcase name="theSkippedChaptersAreTicked[techno Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.766"/>
+  <testcase name="drive[techno Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.045">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -70,7 +70,7 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[techno Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.995"/>
+  <testcase name="theSkippedChaptersAreTicked[techno Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.906"/>
   <testcase name="drive[techno Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.037">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
@@ -139,8 +139,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[detroit Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.801"/>
-  <testcase name="drive[detroit Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.042">
+  <testcase name="theSkippedChaptersAreTicked[detroit Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.854"/>
+  <testcase name="drive[detroit Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.041">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -208,8 +208,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[detroit Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.926"/>
-  <testcase name="drive[detroit Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.039">
+  <testcase name="theSkippedChaptersAreTicked[detroit Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.95"/>
+  <testcase name="drive[detroit Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.042">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -277,8 +277,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[acid_techno Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.477"/>
-  <testcase name="drive[acid_techno Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.039">
+  <testcase name="theSkippedChaptersAreTicked[acid_techno Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.538"/>
+  <testcase name="drive[acid_techno Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.042">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -346,8 +346,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[acid_techno Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.992"/>
-  <testcase name="drive[acid_techno Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.036">
+  <testcase name="theSkippedChaptersAreTicked[acid_techno Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.927"/>
+  <testcase name="drive[acid_techno Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.037">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -415,8 +415,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[hard_techno Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.752"/>
-  <testcase name="drive[hard_techno Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.037">
+  <testcase name="theSkippedChaptersAreTicked[hard_techno Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.879"/>
+  <testcase name="drive[hard_techno Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.041">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -484,8 +484,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[hard_techno Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.915"/>
-  <testcase name="drive[hard_techno Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.035">
+  <testcase name="theSkippedChaptersAreTicked[hard_techno Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.021"/>
+  <testcase name="drive[hard_techno Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.041">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -553,8 +553,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[industrial_techno Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.876"/>
-  <testcase name="drive[industrial_techno Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.041">
+  <testcase name="theSkippedChaptersAreTicked[industrial_techno Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.756"/>
+  <testcase name="drive[industrial_techno Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.038">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -622,8 +622,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[industrial_techno Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.864"/>
-  <testcase name="drive[industrial_techno Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.037">
+  <testcase name="theSkippedChaptersAreTicked[industrial_techno Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.008"/>
+  <testcase name="drive[industrial_techno Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.04">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -691,8 +691,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[retro_techno Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.707"/>
-  <testcase name="drive[retro_techno Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.044">
+  <testcase name="theSkippedChaptersAreTicked[retro_techno Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.761"/>
+  <testcase name="drive[retro_techno Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.045">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -760,8 +760,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[retro_techno Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.026"/>
-  <testcase name="drive[retro_techno Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.041">
+  <testcase name="theSkippedChaptersAreTicked[retro_techno Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.947"/>
+  <testcase name="drive[retro_techno Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.045">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -829,8 +829,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[acidcore Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.484"/>
-  <testcase name="drive[acidcore Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.035">
+  <testcase name="theSkippedChaptersAreTicked[acidcore Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.52"/>
+  <testcase name="drive[acidcore Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.041">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -898,8 +898,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[acidcore Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.889"/>
-  <testcase name="drive[acidcore Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.036">
+  <testcase name="theSkippedChaptersAreTicked[acidcore Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.106"/>
+  <testcase name="drive[acidcore Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.048">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -967,8 +967,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[trance Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.742"/>
-  <testcase name="drive[trance Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.037">
+  <testcase name="theSkippedChaptersAreTicked[trance Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.8"/>
+  <testcase name="drive[trance Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.042">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -1036,8 +1036,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[trance Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.941"/>
-  <testcase name="drive[trance Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.04">
+  <testcase name="theSkippedChaptersAreTicked[trance Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.02"/>
+  <testcase name="drive[trance Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.042">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -1105,7 +1105,7 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[house Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.684"/>
+  <testcase name="theSkippedChaptersAreTicked[house Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.7"/>
   <testcase name="drive[house Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.038">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
@@ -1174,8 +1174,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[house Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.099"/>
-  <testcase name="drive[house Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.044">
+  <testcase name="theSkippedChaptersAreTicked[house Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.048"/>
+  <testcase name="drive[house Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.039">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -1243,8 +1243,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[deep_house Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.863"/>
-  <testcase name="drive[deep_house Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.038">
+  <testcase name="theSkippedChaptersAreTicked[deep_house Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.86"/>
+  <testcase name="drive[deep_house Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.039">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -1312,8 +1312,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[deep_house Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.178"/>
-  <testcase name="drive[deep_house Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.037">
+  <testcase name="theSkippedChaptersAreTicked[deep_house Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.196"/>
+  <testcase name="drive[deep_house Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.04">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -1381,8 +1381,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[tech_house Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.947"/>
-  <testcase name="drive[tech_house Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.04">
+  <testcase name="theSkippedChaptersAreTicked[tech_house Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.965"/>
+  <testcase name="drive[tech_house Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.056">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -1450,8 +1450,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[tech_house Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.146"/>
-  <testcase name="drive[tech_house Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.036">
+  <testcase name="theSkippedChaptersAreTicked[tech_house Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.255"/>
+  <testcase name="drive[tech_house Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.049">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -1519,8 +1519,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[acid_house Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.66"/>
-  <testcase name="drive[acid_house Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.04">
+  <testcase name="theSkippedChaptersAreTicked[acid_house Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.905"/>
+  <testcase name="drive[acid_house Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.042">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -1588,8 +1588,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[acid_house Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.897"/>
-  <testcase name="drive[acid_house Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.036">
+  <testcase name="theSkippedChaptersAreTicked[acid_house Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.981"/>
+  <testcase name="drive[acid_house Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.038">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -1657,8 +1657,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[uk_garage Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.875"/>
-  <testcase name="drive[uk_garage Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.052">
+  <testcase name="theSkippedChaptersAreTicked[uk_garage Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.94"/>
+  <testcase name="drive[uk_garage Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.038">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -1726,8 +1726,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[uk_garage Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.184"/>
-  <testcase name="drive[uk_garage Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.037">
+  <testcase name="theSkippedChaptersAreTicked[uk_garage Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.207"/>
+  <testcase name="drive[uk_garage Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.036">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -1795,8 +1795,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[dnb Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.123"/>
-  <testcase name="drive[dnb Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.038">
+  <testcase name="theSkippedChaptersAreTicked[dnb Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.994"/>
+  <testcase name="drive[dnb Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.04">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -1864,7 +1864,7 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[dnb Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.045"/>
+  <testcase name="theSkippedChaptersAreTicked[dnb Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.122"/>
   <testcase name="drive[dnb Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.038">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
@@ -1933,8 +1933,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[jump_up Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.879"/>
-  <testcase name="drive[jump_up Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.035">
+  <testcase name="theSkippedChaptersAreTicked[jump_up Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.058"/>
+  <testcase name="drive[jump_up Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.038">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -2002,8 +2002,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[jump_up Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.067"/>
-  <testcase name="drive[jump_up Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.038">
+  <testcase name="theSkippedChaptersAreTicked[jump_up Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.153"/>
+  <testcase name="drive[jump_up Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.039">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -2071,8 +2071,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[dubstep Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.968"/>
-  <testcase name="drive[dubstep Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.037">
+  <testcase name="theSkippedChaptersAreTicked[dubstep Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.083"/>
+  <testcase name="drive[dubstep Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.041">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -2140,8 +2140,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[dubstep Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.069"/>
-  <testcase name="drive[dubstep Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.036">
+  <testcase name="theSkippedChaptersAreTicked[dubstep Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.133"/>
+  <testcase name="drive[dubstep Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.038">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -2209,8 +2209,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[minimal Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.886"/>
-  <testcase name="drive[minimal Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.039">
+  <testcase name="theSkippedChaptersAreTicked[minimal Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.888"/>
+  <testcase name="drive[minimal Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.036">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -2278,8 +2278,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[minimal Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.249"/>
-  <testcase name="drive[minimal Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.043">
+  <testcase name="theSkippedChaptersAreTicked[minimal Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.132"/>
+  <testcase name="drive[minimal Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.041">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -2347,8 +2347,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[gabber Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.925"/>
-  <testcase name="drive[gabber Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.042">
+  <testcase name="theSkippedChaptersAreTicked[gabber Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.89"/>
+  <testcase name="drive[gabber Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.037">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -2416,7 +2416,7 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[gabber Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.129"/>
+  <testcase name="theSkippedChaptersAreTicked[gabber Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.109"/>
   <testcase name="drive[gabber Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.039">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
@@ -2485,8 +2485,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[afro_house Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.836"/>
-  <testcase name="drive[afro_house Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.037">
+  <testcase name="theSkippedChaptersAreTicked[afro_house Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.954"/>
+  <testcase name="drive[afro_house Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.039">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -2554,8 +2554,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[afro_house Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.081"/>
-  <testcase name="drive[afro_house Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.034">
+  <testcase name="theSkippedChaptersAreTicked[afro_house Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.151"/>
+  <testcase name="drive[afro_house Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.038">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -2623,8 +2623,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[speed_garage Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.811"/>
-  <testcase name="drive[speed_garage Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.035">
+  <testcase name="theSkippedChaptersAreTicked[speed_garage Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.878"/>
+  <testcase name="drive[speed_garage Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.036">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -2692,8 +2692,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[speed_garage Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.18"/>
-  <testcase name="drive[speed_garage Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.035">
+  <testcase name="theSkippedChaptersAreTicked[speed_garage Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.313"/>
+  <testcase name="drive[speed_garage Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.041">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -2761,8 +2761,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[amapiano Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.853"/>
-  <testcase name="drive[amapiano Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.035">
+  <testcase name="theSkippedChaptersAreTicked[amapiano Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.869"/>
+  <testcase name="drive[amapiano Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.039">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -2830,8 +2830,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[amapiano Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.201"/>
-  <testcase name="drive[amapiano Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.043">
+  <testcase name="theSkippedChaptersAreTicked[amapiano Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.137"/>
+  <testcase name="drive[amapiano Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.038">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -2899,8 +2899,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[disco Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.858"/>
-  <testcase name="drive[disco Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.037">
+  <testcase name="theSkippedChaptersAreTicked[disco Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.953"/>
+  <testcase name="drive[disco Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.055">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -2968,8 +2968,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[disco Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.041"/>
-  <testcase name="drive[disco Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.036">
+  <testcase name="theSkippedChaptersAreTicked[disco Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.114"/>
+  <testcase name="drive[disco Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.037">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -3037,8 +3037,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[liquid_dnb Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.834"/>
-  <testcase name="drive[liquid_dnb Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.035">
+  <testcase name="theSkippedChaptersAreTicked[liquid_dnb Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.866"/>
+  <testcase name="drive[liquid_dnb Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.036">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -3106,8 +3106,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[liquid_dnb Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.039"/>
-  <testcase name="drive[liquid_dnb Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.043">
+  <testcase name="theSkippedChaptersAreTicked[liquid_dnb Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.132"/>
+  <testcase name="drive[liquid_dnb Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.036">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -3175,8 +3175,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[neurofunk Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.844"/>
-  <testcase name="drive[neurofunk Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.036">
+  <testcase name="theSkippedChaptersAreTicked[neurofunk Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.923"/>
+  <testcase name="drive[neurofunk Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.037">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -3244,8 +3244,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[neurofunk Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.077"/>
-  <testcase name="drive[neurofunk Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.034">
+  <testcase name="theSkippedChaptersAreTicked[neurofunk Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.115"/>
+  <testcase name="drive[neurofunk Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.04">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -3313,8 +3313,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[jungle Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.787"/>
-  <testcase name="drive[jungle Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.034">
+  <testcase name="theSkippedChaptersAreTicked[jungle Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.143"/>
+  <testcase name="drive[jungle Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.038">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -3382,8 +3382,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[jungle Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.105"/>
-  <testcase name="drive[jungle Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.037">
+  <testcase name="theSkippedChaptersAreTicked[jungle Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.095"/>
+  <testcase name="drive[jungle Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.04">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -3451,8 +3451,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[riddim Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.788"/>
-  <testcase name="drive[riddim Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.035">
+  <testcase name="theSkippedChaptersAreTicked[riddim Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.899"/>
+  <testcase name="drive[riddim Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.041">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -3520,8 +3520,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[riddim Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.059"/>
-  <testcase name="drive[riddim Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.078">
+  <testcase name="theSkippedChaptersAreTicked[riddim Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.154"/>
+  <testcase name="drive[riddim Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.038">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -3589,8 +3589,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[trap Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.816"/>
-  <testcase name="drive[trap Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.035">
+  <testcase name="theSkippedChaptersAreTicked[trap Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.888"/>
+  <testcase name="drive[trap Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.038">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -3658,7 +3658,7 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[trap Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.981"/>
+  <testcase name="theSkippedChaptersAreTicked[trap Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.074"/>
   <testcase name="drive[trap Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.037">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
@@ -3727,8 +3727,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[drill Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.792"/>
-  <testcase name="drive[drill Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.035">
+  <testcase name="theSkippedChaptersAreTicked[drill Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.889"/>
+  <testcase name="drive[drill Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.039">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -3796,8 +3796,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[drill Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.049"/>
-  <testcase name="drive[drill Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.035">
+  <testcase name="theSkippedChaptersAreTicked[drill Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.082"/>
+  <testcase name="drive[drill Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.034">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -3865,8 +3865,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[phonk Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.814"/>
-  <testcase name="drive[phonk Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.038">
+  <testcase name="theSkippedChaptersAreTicked[phonk Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.852"/>
+  <testcase name="drive[phonk Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.039">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -3934,8 +3934,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[phonk Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.997"/>
-  <testcase name="drive[phonk Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.082">
+  <testcase name="theSkippedChaptersAreTicked[phonk Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.274"/>
+  <testcase name="drive[phonk Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.042">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -4003,8 +4003,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[boom_bap Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.886"/>
-  <testcase name="drive[boom_bap Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.041">
+  <testcase name="theSkippedChaptersAreTicked[boom_bap Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.862"/>
+  <testcase name="drive[boom_bap Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.039">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -4072,8 +4072,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[boom_bap Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.003"/>
-  <testcase name="drive[boom_bap Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.037">
+  <testcase name="theSkippedChaptersAreTicked[boom_bap Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.074"/>
+  <testcase name="drive[boom_bap Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.039">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -4141,8 +4141,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[grime Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.904"/>
-  <testcase name="drive[grime Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.038">
+  <testcase name="theSkippedChaptersAreTicked[grime Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.861"/>
+  <testcase name="drive[grime Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.039">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -4210,8 +4210,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[grime Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.048"/>
-  <testcase name="drive[grime Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.036">
+  <testcase name="theSkippedChaptersAreTicked[grime Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.071"/>
+  <testcase name="drive[grime Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.04">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -4279,8 +4279,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[jersey_club Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.784"/>
-  <testcase name="drive[jersey_club Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.034">
+  <testcase name="theSkippedChaptersAreTicked[jersey_club Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.86"/>
+  <testcase name="drive[jersey_club Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.048">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -4348,8 +4348,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[jersey_club Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.014"/>
-  <testcase name="drive[jersey_club Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.046">
+  <testcase name="theSkippedChaptersAreTicked[jersey_club Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.119"/>
+  <testcase name="drive[jersey_club Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.043">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -4417,8 +4417,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[lofi Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.777"/>
-  <testcase name="drive[lofi Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.038">
+  <testcase name="theSkippedChaptersAreTicked[lofi Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.894"/>
+  <testcase name="drive[lofi Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.042">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -4486,8 +4486,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[lofi Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.033"/>
-  <testcase name="drive[lofi Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.04">
+  <testcase name="theSkippedChaptersAreTicked[lofi Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.07"/>
+  <testcase name="drive[lofi Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.037">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -4555,8 +4555,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[reggaeton Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.898"/>
-  <testcase name="drive[reggaeton Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.048">
+  <testcase name="theSkippedChaptersAreTicked[reggaeton Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.925"/>
+  <testcase name="drive[reggaeton Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.054">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -4624,8 +4624,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[reggaeton Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.382"/>
-  <testcase name="drive[reggaeton Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.048">
+  <testcase name="theSkippedChaptersAreTicked[reggaeton Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.192"/>
+  <testcase name="drive[reggaeton Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.041">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -4693,8 +4693,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[afrobeats Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.88"/>
-  <testcase name="drive[afrobeats Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.038">
+  <testcase name="theSkippedChaptersAreTicked[afrobeats Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.935"/>
+  <testcase name="drive[afrobeats Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.04">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -4762,8 +4762,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[afrobeats Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.159"/>
-  <testcase name="drive[afrobeats Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.035">
+  <testcase name="theSkippedChaptersAreTicked[afrobeats Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.177"/>
+  <testcase name="drive[afrobeats Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.04">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -4831,8 +4831,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[synthwave Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.933"/>
-  <testcase name="drive[synthwave Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.044">
+  <testcase name="theSkippedChaptersAreTicked[synthwave Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.916"/>
+  <testcase name="drive[synthwave Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.036">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -4900,8 +4900,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[synthwave Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.263"/>
-  <testcase name="drive[synthwave Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.034">
+  <testcase name="theSkippedChaptersAreTicked[synthwave Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.222"/>
+  <testcase name="drive[synthwave Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.038">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -4969,8 +4969,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[pop Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.891"/>
-  <testcase name="drive[pop Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.035">
+  <testcase name="theSkippedChaptersAreTicked[pop Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="2.912"/>
+  <testcase name="drive[pop Facile]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.038">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)
@@ -5038,8 +5038,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </skipped>
   </testcase>
-  <testcase name="theSkippedChaptersAreTicked[pop Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.046"/>
-  <testcase name="drive[pop Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.035">
+  <testcase name="theSkippedChaptersAreTicked[pop Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="3.072"/>
+  <testcase name="drive[pop Pro]" classname="com.pocketstudio.app.human.BenchTutoAnchorTicksTest" time="0.036">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)

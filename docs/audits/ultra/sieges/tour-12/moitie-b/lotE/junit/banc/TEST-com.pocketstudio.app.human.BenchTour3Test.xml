@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.pocketstudio.app.human.BenchTour3Test" tests="3" skipped="1" failures="0" errors="0" timestamp="2026-12-09T15:16:14.708Z" hostname="vm" time="4.399">
+<testsuite name="com.pocketstudio.app.human.BenchTour3Test" tests="3" skipped="1" failures="0" errors="0" timestamp="2026-12-09T15:46:06.003Z" hostname="vm" time="4.418">
   <properties/>
-  <testcase name="padLiveRowsStartAndStopAndStopAllCutsThem" classname="com.pocketstudio.app.human.BenchTour3Test" time="2.042"/>
-  <testcase name="theSongPlaysFromAPartAndFromItsStart" classname="com.pocketstudio.app.human.BenchTour3Test" time="2.314"/>
-  <testcase name="drive" classname="com.pocketstudio.app.human.BenchTour3Test" time="0.04">
+  <testcase name="padLiveRowsStartAndStopAndStopAllCutsThem" classname="com.pocketstudio.app.human.BenchTour3Test" time="2.071"/>
+  <testcase name="theSongPlaysFromAPartAndFromItsStart" classname="com.pocketstudio.app.human.BenchTour3Test" time="2.302"/>
+  <testcase name="drive" classname="com.pocketstudio.app.human.BenchTour3Test" time="0.041">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)

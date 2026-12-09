@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.pocketstudio.app.human.BenchAmeneeLateKitCardTest" tests="4" skipped="1" failures="0" errors="0" timestamp="2026-12-09T15:33:20.518Z" hostname="vm" time="39.619">
+<testsuite name="com.pocketstudio.app.human.BenchAmeneeLateKitCardTest" tests="4" skipped="1" failures="0" errors="0" timestamp="2026-12-09T15:52:18.350Z" hostname="vm" time="38.084">
   <properties/>
-  <testcase name="reggaetonChapter8OnPhone360" classname="com.pocketstudio.app.human.BenchAmeneeLateKitCardTest" time="24.461"/>
-  <testcase name="liquidDnbChapter12OnPhone360" classname="com.pocketstudio.app.human.BenchAmeneeLateKitCardTest" time="8.115"/>
-  <testcase name="theKitCardComingUnderTheFingerDoesNotRefuseTheAmenee" classname="com.pocketstudio.app.human.BenchAmeneeLateKitCardTest" time="5.355"/>
-  <testcase name="drive" classname="com.pocketstudio.app.human.BenchAmeneeLateKitCardTest" time="0.075">
+  <testcase name="reggaetonChapter8OnPhone360" classname="com.pocketstudio.app.human.BenchAmeneeLateKitCardTest" time="23.088"/>
+  <testcase name="liquidDnbChapter12OnPhone360" classname="com.pocketstudio.app.human.BenchAmeneeLateKitCardTest" time="8.244"/>
+  <testcase name="theKitCardComingUnderTheFingerDoesNotRefuseTheAmenee" classname="com.pocketstudio.app.human.BenchAmeneeLateKitCardTest" time="5.28"/>
+  <testcase name="drive" classname="com.pocketstudio.app.human.BenchAmeneeLateKitCardTest" time="0.103">
     <skipped message="org.junit.AssumptionViolatedException: only with -Phuman.dir" type="org.junit.AssumptionViolatedException">org.junit.AssumptionViolatedException: only with -Phuman.dir
 	at org.junit.Assume.assumeTrue(Assume.java:68)
 	at com.pocketstudio.app.human.HumanTester.drive(HumanTester.kt:206)

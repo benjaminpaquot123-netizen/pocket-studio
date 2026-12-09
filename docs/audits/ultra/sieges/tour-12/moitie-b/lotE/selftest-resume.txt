@@ -449,4 +449,4 @@ vert : Tour3RenameIdleTest#aProjectRenamedInSimpleModeKeepsItsNewName
 vert : Tour3SlowOpeningRenameIdleTest#aProjectRenamedInSimpleModeKeepsItsNewName
 vert : Tour3StudioRenameIdleTest#aProjectRenamedInSimpleModeKeepsItsNewName
 machine : 52 Go disque, 15 Go mémoire, 0 démon(s), 0 orphelin
-code testé : c06495cf21f2a131ea690b2ac886d3bf1beff391
+code testé : 71e158903ecb4526d23bdc1cff57b097acf54846

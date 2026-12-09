@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.pocketstudio.app.human.BenchFlagsTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-09T15:11:08.864Z" hostname="vm" time="0.002">
+<testsuite name="com.pocketstudio.app.human.BenchFlagsTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-09T15:40:53.654Z" hostname="vm" time="0.003">
   <properties/>
-  <testcase name="aFlagIsOneLineOfKeyValuePairsReadBackAsWritten" classname="com.pocketstudio.app.human.BenchFlagsTest" time="0.001"/>
+  <testcase name="aFlagIsOneLineOfKeyValuePairsReadBackAsWritten" classname="com.pocketstudio.app.human.BenchFlagsTest" time="0.002"/>
   <testcase name="eachEndOfASeatHasItsVerdict" classname="com.pocketstudio.app.human.BenchFlagsTest" time="0.0"/>
   <testcase name="aValueNeverBreaksTheLine" classname="com.pocketstudio.app.human.BenchFlagsTest" time="0.0"/>
   <testcase name="aVerdictSaysOkOrFailWithThePlace" classname="com.pocketstudio.app.human.BenchFlagsTest" time="0.0"/>

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.pocketstudio.app.human.BenchFlagFingerTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-09T15:10:54.600Z" hostname="vm" time="0.165">
+<testsuite name="com.pocketstudio.app.human.BenchFlagFingerTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-09T15:40:39.309Z" hostname="vm" time="0.165">
   <properties/>
-  <testcase name="aCoveredFingerLeavesItsFlag" classname="com.pocketstudio.app.human.BenchFlagFingerTest" time="0.067"/>
-  <testcase name="aFingerOnAFreeTargetLeavesNoFlag" classname="com.pocketstudio.app.human.BenchFlagFingerTest" time="0.056"/>
-  <testcase name="aFlagIsOneLineThatReadsBack" classname="com.pocketstudio.app.human.BenchFlagFingerTest" time="0.039"/>
+  <testcase name="aCoveredFingerLeavesItsFlag" classname="com.pocketstudio.app.human.BenchFlagFingerTest" time="0.082"/>
+  <testcase name="aFingerOnAFreeTargetLeavesNoFlag" classname="com.pocketstudio.app.human.BenchFlagFingerTest" time="0.042"/>
+  <testcase name="aFlagIsOneLineThatReadsBack" classname="com.pocketstudio.app.human.BenchFlagFingerTest" time="0.038"/>
   <system-out><![CDATA[BenchPristine: Compose's state pump revived before BenchFlagFingerTest.aCoveredFingerLeavesItsFlag
 BenchPristine: Compose's state pump revived before BenchFlagFingerTest.aFingerOnAFreeTargetLeavesNoFlag
 BenchPristine: Compose's state pump revived before BenchFlagFingerTest.aFlagIsOneLineThatReadsBack

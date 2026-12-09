@@ -110,4 +110,21 @@ class RecettesV26Test {
         assertFalse(Feux.coupeParGarde("pire bloc vrai 92 %"))
         assertTrue(Feux.coupeParGarde("« style:house » : pire bloc vrai 77 %, plus long écart 3 blocs [écran : tab_Structure]"))
     }
+
+    /**
+     * V26-04, 05, 07, 09: the scenario itself is broken on the phone (police never set, Simple never reached,
+     * `part_open_0` and `tuto_do` never found while the app's own tests see them): Benjamin, « supprime-les ».
+     * V26-06 (step grid under the Guide bar, T12-18) and V26-08 (pad without a name, T12-84) are the app's: kept.
+     */
+    @Test
+    fun scenariosCassesV26SontSupprimes() {
+        val casses = listOf("SEA-16", "SEA-63", "SEA-70", "DIALOG-38", "DIALOG-62", "SEA-34", "SONS-49")
+        val controles = RecetteReprise.CONTROLES.map { it.id }
+        for (id in casses) {
+            assertFalse("$id still played", id in RecetteRobot.RECETTES)
+            assertFalse("$id still listed", id in controles)
+        }
+        for (id in listOf("SONS-19", "SONS-22", "TUTOA-53", "LP-02")) assertTrue("$id kept for the app's lot", id in RecetteRobot.RECETTES)
+        assertEquals(100, RecetteRobot.RECETTES.size)
+    }
 }

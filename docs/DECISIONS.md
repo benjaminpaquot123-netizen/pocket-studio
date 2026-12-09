@@ -1952,3 +1952,5 @@
 - 2026-12-09 : tour 15 de testeurs IA (demande de Benjamin) joué sur v26 (ec08163f2), mêmes 16 sièges qu'au tour 12 pour comparer, plus 12 sièges « libre » dont 7 par Remix ; le lot libre attend la 3e place (règle des 3 discussions). Retour arrière : ouvrir le lot libre tout de suite en 4e discussion.
 - 2026-12-09 : lot K2 à 4,70 $ (au-dessus de 2 $) : la preuve « 10/10 sous 4 boucles » a fait courir le lot sur des rouges hors liste ; les lots banc suivants prennent une liste d'emblée de tous les tests chronométrés (K3 : loadburst + charge_silent_strips) ; retour arrière : revenir aux lots d'un seul test
 - 2026-12-09 : tri du rapport v26 ouvert pendant la vague du tour 15 (4 discussions au lieu de 3) : lecture seule de documents, Benjamin attend ses explications ; même façon que le tri v25. Retour arrière : le mettre en file après la vague.
+
+- 2026-12-09 : audit Fable IA vs GSM ouvert pendant la vague (3 discussions au travail) à la demande de Benjamin ; lecture seule, aucun code. Retour arrière : l'archiver.

@@ -39,6 +39,16 @@ class ScenariosTour10(
     private val langue: () -> String = { Locale.getDefault().language },
     /** How long a reading on the screen waits for its answer. */
     private val attenteMs: Long = 3_000,
+    /** Every text the screen shows, tagged or not ([InAppDriver.textes]); lot H2b. */
+    private val textes: () -> List<String> = { emptyList() },
+    /** Where the node tagged [tag] is ([InAppDriver.bornes]); null: none. */
+    private val bornes: (String) -> androidx.compose.ui.geometry.Rect? = { null },
+    /** Whether the node tagged [tag] is checked or selected ([InAppDriver.coche]); null: it says neither. */
+    private val coche: (String) -> Boolean? = { null },
+    /** Types a text in the field tagged [tag] ([InAppDriver.saisir]); false: no such field. */
+    private val saisir: (String, String) -> Boolean = { _, _ -> false },
+    /** The open project as the app holds it ([Appli.projet]); null: not readable here. */
+    private val projet: () -> ProjetVu? = { null },
 ) {
     /** The phone cannot play this: a grey light, not a red one. */
     private class Gris(why: String) : Exception(why)
@@ -59,6 +69,8 @@ class ScenariosTour10(
         val x0 = runCatching { sonde.lire().xruns }.getOrDefault(0)
         var tampon0: Int? = null
         var memo: String? = null
+        var place: androidx.compose.ui.geometry.Rect? = null
+        var projet0: ProjetVu? = null
         val vu = ArrayList<String>()
         try {
             for (op in recette.removePrefix(PREFIXE).split(';').filter { it.isNotBlank() }) {
@@ -154,6 +166,57 @@ class ScenariosTour10(
                         val fautes = ecran().mapNotNull { t -> texte(t)?.takeIf { re.containsMatchIn(it) }?.let { "$t : $it" } }
                         if (fautes.isNotEmpty()) throw Rouge("mots à revoir : ${fautes.take(6).joinToString(" | ")}")
                         vu += "aucun de « $arg »"
+                    }
+                    // Lot H2b: what Benjamin reads, tagged or not; a tag's own words; a place that holds; a box ticked.
+                    "lit" -> Regex(arg).let { re -> if (attendre(attenteMs) { textes().any { re.containsMatchIn(it) } }) vu += "« $arg » lu" else throw Rouge("aucun texte « $arg » à l'écran (${textes().take(6)})") }
+                    "paslit" -> Regex(arg).let { re ->
+                        if (attendre(attenteMs) { textes().none { re.containsMatchIn(it) } }) vu += "pas de « $arg »"
+                        else throw Rouge("encore écrit : ${textes().filter { re.containsMatchIn(it) }.take(4)}")
+                    }
+                    "texte" -> {
+                        val tag = arg.substringBefore('~')
+                        val re = Regex(arg.substringAfter('~'))
+                        if (attendre(attenteMs) { texte(tag)?.let { re.containsMatchIn(it) } == true }) vu += "$tag : « ${texte(tag)} »"
+                        else throw Rouge("« $tag » dit « ${texte(tag)} », pas « ${re.pattern} »")
+                    }
+                    "saisir" -> {
+                        val tag = arg.substringBefore('~')
+                        if (!saisir(tag, arg.substringAfter('~'))) throw Gris("pas de champ « $tag » à remplir")
+                        j.idle(PAUSE_MS)
+                    }
+                    "pos" -> place = bornes(arg) ?: throw Gris("« $arg » introuvable")
+                    "fixe" -> {
+                        val avant = place ?: throw Gris("aucune place notée avant « $arg »")
+                        val b = bornes(arg) ?: throw Rouge("« $arg » a disparu")
+                        if (kotlin.math.abs(b.left - avant.left) > BOUGE_PX || kotlin.math.abs(b.top - avant.top) > BOUGE_PX) {
+                            throw Rouge("« $arg » a bougé : (${avant.left.toInt()},${avant.top.toInt()}) → (${b.left.toInt()},${b.top.toInt()})")
+                        }
+                        vu += "$arg reste en place"
+                    }
+                    "coche", "pascoche" -> {
+                        val voulu = nom == "coche"
+                        if (attendre(attenteMs) { coche(arg) == voulu }) vu += "$arg ${if (voulu) "coché" else "décoché"}"
+                        else throw (if (coche(arg) == null) Gris("« $arg » ne dit pas s'il est coché") else Rouge("« $arg » ${if (voulu) "pas coché" else "encore coché"}"))
+                    }
+                    // The project as the app holds it: its fields read as text (« parties=3 », « tempo=128.0 »…).
+                    "projet" -> Regex(arg).let { re ->
+                        if (projet() == null) throw Gris("le projet ne se lit pas ici")
+                        if (attendre(attenteMs) { projet()?.let { re.containsMatchIn(it.toString()) } == true }) vu += "projet : « $arg »"
+                        else throw Rouge("le projet ne dit pas « $arg » (${projet().toString().take(160)})")
+                    }
+                    "memoprojet" -> projet0 = projet() ?: throw Gris("le projet ne se lit pas ici")
+                    "parties" -> {
+                        val avant = projet0 ?: throw Gris("aucun projet noté avant")
+                        val voulu = avant.parties + arg.toInt()
+                        if (attendre(attenteMs) { projet()?.parties == voulu }) vu += "parties : ${avant.parties} → $voulu"
+                        else throw Rouge("${projet()?.parties} partie(s), $voulu attendue(s)")
+                    }
+                    "changeprojet", "egalprojet" -> {
+                        val avant = projet0 ?: throw Gris("aucun projet noté avant")
+                        val pareil = { p: ProjetVu? -> p?.copy(id = avant.id, dureeS = avant.dureeS) == avant }
+                        val voulu = nom == "egalprojet"
+                        if (attendre(attenteMs) { pareil(projet()) == voulu }) vu += if (voulu) "le projet n'a pas changé" else "le projet a changé"
+                        else throw Rouge(if (voulu) "le projet a changé : ${projet().toString().take(160)}" else "le projet n'a pas changé")
                     }
                     else -> error("étape de recette inconnue : $op")
                 }
@@ -287,6 +350,9 @@ class ScenariosTour10(
         private val ATTENTE = Regex("(.+)@(\\d+)")
         private val GROUPE = Regex("song_section_open_(\\d+)")
         private const val PAUSE_MS = 600L
+
+        /** How far (px) a button may drift and still be « in place ». */
+        private const val BOUGE_PX = 4f
         private const val ROTATION_MS = 1_500L
         /** The last pad's peak may be lower than its loudest neighbour's, not under this share of it. */
         private const val PAD_RAPPORT = 0.25f
@@ -296,6 +362,7 @@ class ScenariosTour10(
             "grand", "tablette", "fr", "studio", "choix", "simple", "tap", "tapsi", "long", "unde", "pause", "paysage", "debout", "retour",
             "jouer", "arreter", "jouerarreter", "charge", "propre", "sonne", "arret", "tampon0", "tampon", "scen", "cretes",
             "vu", "pasvu", "vuexp", "pasvuexp", "seules", "memo", "change", "egal", "sansmots",
+            "lit", "paslit", "texte", "saisir", "pos", "fixe", "coche", "pascoche", "projet", "memoprojet", "parties", "changeprojet", "egalprojet",
         )
 
         private fun ctrl(code: String, suffixe: String, label: String, oracle: String, estimeS: Int, recette: String) = Scenario(

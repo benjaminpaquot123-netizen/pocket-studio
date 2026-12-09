@@ -48,7 +48,7 @@ object RecetteRobot {
 
     /** The recette's automatic controls as scenarios. */
     val LISTE: List<Scenarios.Scenario>
-        get() = RecetteReprise.CONTROLES.filter { it.id in RECETTES && !it.enAttente }.map { c ->
+        get() = RecetteReprise.CONTROLES.filter { it.id in RECETTES }.map { c ->
             Scenarios.Scenario(
                 scenarioId(c.id), "Recette : ${c.attendu}", Scenarios.NIVEAU_MESURE, 90_000, 30,
                 c.attendu, ScenariosTour10.PREFIXE + RECETTES.getValue(c.id), c.id,
@@ -56,7 +56,7 @@ object RecetteRobot {
         }
 
     /** Whether the robot plays [c] itself. */
-    fun automatique(c: Recette.Controle): Boolean = !c.enAttente && c.id in RECETTES
+    fun automatique(c: Recette.Controle): Boolean = c.id in RECETTES
 
     /** How many of [controles] the robot plays. */
     fun combien(controles: List<Recette.Controle> = RecetteReprise.CONTROLES): Int = controles.count { automatique(it) }

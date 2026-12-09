@@ -198,6 +198,35 @@ class InAppDriver(
         out.toList()
     }
 
+    /**
+     * Every text the screen shows (each node's words, else its description), top window first: what Benjamin reads,
+     * tagged or not (lot H2b: the recette's checks read by the robot).
+     */
+    fun textes(): List<String> = main.run {
+        val out = LinkedHashSet<String>()
+        for (r in roots().asReversed()) {
+            for (n in shown(r.semanticsOwner.getAllSemanticsNodes(mergingEnabled = false))) {
+                if (hidden(n)) continue
+                val b = n.boundsInWindow
+                if (b.width <= 0f || b.height <= 0f) continue
+                n.config.getOrNull(SemanticsProperties.Text)?.forEach { if (it.text.isNotBlank()) out += it.text }
+                n.config.getOrNull(SemanticsProperties.EditableText)?.text?.takeIf { it.isNotBlank() }?.let { out += it }
+                n.config.getOrNull(SemanticsProperties.ContentDescription)?.forEach { if (it.isNotBlank()) out += it }
+            }
+        }
+        out.toList()
+    }
+
+    /** Where the node tagged [tag] is (the last one when several), null: none on screen. */
+    fun bornes(tag: String): Rect? = main.run { tagged(tag, false).lastOrNull()?.node?.boundsInWindow }
+
+    /** Whether the node tagged [tag] is checked or selected (a box, a switch, a chip); null: it says neither. */
+    fun coche(tag: String): Boolean? = main.run {
+        val c = (tagged(tag, true).lastOrNull() ?: tagged(tag, false).lastOrNull())?.node?.config ?: return@run null
+        c.getOrNull(SemanticsProperties.ToggleableState)?.let { it == androidx.compose.ui.state.ToggleableState.On }
+            ?: c.getOrNull(SemanticsProperties.Selected)
+    }
+
     /** True when an ancestor (or [n]) clears its semantics: the app hides it (a covered screen), no one reads it. */
     private fun hidden(n: androidx.compose.ui.semantics.SemanticsNode): Boolean {
         var p: androidx.compose.ui.semantics.SemanticsNode? = n

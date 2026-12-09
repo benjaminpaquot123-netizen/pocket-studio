@@ -152,8 +152,8 @@ class LotHBenTestTest {
         for ((id, recette) in RecetteRobot.RECETTES) {
             for (op in recette.split(';')) {
                 val nom = op.substringBefore('=')
-                if (nom !in setOf("vu", "pasvu", "tap", "tapsi", "unde")) continue
-                for (tag in op.substringAfter('=').substringBefore('@').split(',')) {
+                if (nom !in setOf("vu", "pasvu", "tap", "tapsi", "unde", "long", "texte", "saisir", "pos", "fixe", "coche", "pascoche", "memo", "change", "egal")) continue
+                for (tag in op.substringAfter('=').substringBefore('@').substringBefore('~').split(',')) {
                     val ok = when {
                         tag.startsWith("plus_") -> tag.removePrefix("plus_") in plus
                         tag.startsWith("tool_") -> tag.removePrefix("tool_") in pages

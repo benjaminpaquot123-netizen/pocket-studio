@@ -1,0 +1,7 @@
+Écran 6 (588x1278)
+texte « Primero, el modelo de separación » @ 294,335
+texte « Para separar una canción, la app descarga primero su modelo: 174 MB, una sola vez. » @ 294,473
+texte « Después, la app separa tu canción en batería, bajo, voz y el resto: todo para tu remix. » @ 294,608
+texte « No estás con wifi: estos 174 MB saldrán de tus datos móviles. » @ 294,723
+bouton « Elegir la canción y luego descargar el modelo » @ 294,853
+texte « Más tarde » @ 465,926

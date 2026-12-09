@@ -1,0 +1,10 @@
+welcome
+mode_step
+dialogue:tuto_chooser
+tab_simple_Rythme
+tuto_panel/tab_simple_Rythme
+dialogue:tempo_sheet
+dialogue:tuto_key_sheet
+tab_simple_Clavier
+tab_simple_Morceau
+tuto_panel/tab_simple_Morceau

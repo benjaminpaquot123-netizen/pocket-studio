@@ -1,0 +1,14 @@
+welcome
+mode_step
+?
+dialogue:remix_model_ask
+remix_page
+cut_screen
+board
+rhythm/tab_simple_Rythme
+launch
+session/tab_simple_Morceau
+simple_mix/tab_simple_Mix
+dialogue:effects_box_3
+dialogue:what_plays
+padlive

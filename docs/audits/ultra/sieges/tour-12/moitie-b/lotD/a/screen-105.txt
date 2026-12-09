@@ -1,0 +1,54 @@
+Écran 105 (588x1278)
+icône (dossier ouvert) ✓ « 我的项目 1 已保存 » @ 185,42
+bouton « 简单 » @ 398,42
+icône ● @ 471,42
+bouton ▶ « 这个段落 » @ 543,42
+bouton « 122  速度 » @ 70,114
+bouton « ? » @ 543,114
+bouton « 贝斯 圆润贝斯 » @ 73,186
+bouton « 和弦 Hoover » ⋮ @ 219,186
+icône ♪ « 音色 » @ 356,186
+bouton + «  音轨 » @ 491,186
+icône « 段落：A » ▾ @ 73,264
+bouton « 和弦 · 第 3/8 小节 → 要点的虚线和弦：8 » @ 294,336
+texte « 小节 » @ 69,395
+bouton « 3 » @ 321,405
+dessin « G♯4 » [coupé] @ 69,441
+dessin « G4 » @ 69,454
+dessin « F♯4 » @ 69,475
+dessin « F4 » @ 69,496
+dessin « E4 » @ 69,517
+dessin « D♯4 » @ 69,538
+dessin « D4 » @ 69,559
+dessin « C♯4 » @ 69,580
+texte « C4 » @ 69,601
+dessin « B3 » @ 69,622
+dessin « A♯3 » @ 69,643
+dessin « A3 » @ 69,664
+dessin « G♯3 » @ 69,685
+dessin « G3 » @ 69,706
+dessin « F♯3 » @ 69,727
+dessin « F3 » @ 69,748
+dessin « E3 » @ 69,769
+dessin « D♯3 » @ 69,790
+dessin « D3 » @ 69,811
+dessin « C♯3 » [coupé] @ 69,826
+dessin « 音符网格：42 个音符 » [coupé] @ 321,634
+icône (liste) « 章节 » @ 459,878
+texte « 钢琴 第 6/15 章 · 第 3/3 步 · 2/2 · 简单 » @ 222,878
+icône ⌃ @ 531,878
+icône « 轮到你：做第 3 和第 4 小节：另一个和弦，D 和弦。 阅读 » ⌃ @ 294,977
+icône ↶ « 撤销 » @ 72,1062
+image ↷ @ 180,1050
+bouton ▶ « 歌曲 » @ 288,1062
+texte « 122 速度 » @ 402,1062
+icône ⋮ « 更多 » @ 516,1062
+onglet (lignes et note) « 我的歌曲 » @ 54,1158
+onglet (quatre carrés) « 节奏 » @ 174,1158
+onglet (touches de piano) « 键盘 » [sélectionné] @ 294,1158
+onglet (curseurs) « 混音 » @ 414,1158
+onglet (trois points reliés) « 分享 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  记一笔 » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « 反馈模式 » @ 162,1248

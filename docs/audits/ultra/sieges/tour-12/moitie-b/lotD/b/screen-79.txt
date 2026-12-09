@@ -1,0 +1,13 @@
+Écran 79 (588x1278)
+texte « BenStudio » @ 169,78
+texte « ¿Qué quieres hacer? » @ 240,146
+bouton ✓ « Continuar Simple Remix Bucle de 15 comp. Guardado hace 1 min » → @ 294,327
+bouton (étincelles) « Nueva canción Un estilo con un toque, o “Hazme un tema”. » → @ 294,564
+bouton (dossier ouvert) « Mis proyectos Abrir otra canción, copiarla o renombrarla. » → @ 294,757
+bouton (quatre vagues) « Remix Separación de pistas: batería, bajo, voz y el resto. » → @ 294,971
+bouton (quatre vagues) → « Pad Live NUEVO Pads listos para tocar, tus sonidos, efectos live. Suena enseguida. » [coupé] @ 294,1111
+bouton « ↓ 5 más » @ 482,1164
+texte « ●  REC » @ 356,1248
+texte « ✎  Anotar » @ 454,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 160,1248

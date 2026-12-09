@@ -1,0 +1,52 @@
+Écran 103 (588x1278)
+icône (dossier ouvert) ✓ « 我的项目 1 已保存 » @ 185,42
+bouton « 简单 » @ 398,42
+icône ● @ 471,42
+bouton ▶ « 这个段落 » @ 543,42
+bouton « 122  速度 » @ 70,114
+bouton « ? » @ 543,114
+bouton « 贝斯 圆润贝斯 » @ 73,186
+bouton « 和弦 Hoover » ⋮ @ 219,186
+icône ♪ « 音色 » @ 356,186
+bouton + «  音轨 » @ 491,186
+icône « 段落：A » ▾ @ 73,264
+texte « 和弦 · 第 1/8 小节 » @ 250,314
+bouton « 复制 » @ 487,345
+texte « 节奏型 放好了！点「复制」，后面的都填好。 » @ 250,358
+texte « 小节 » @ 69,412
+bouton « 1 » @ 321,422
+dessin « G♯4 » [coupé] @ 69,458
+dessin « G4 » @ 69,471
+dessin « F♯4 » @ 69,492
+dessin « F4 » @ 69,513
+dessin « E4 » @ 69,534
+dessin « D♯4 » @ 69,555
+dessin « D4 » @ 69,576
+dessin « C♯4 » @ 69,597
+texte « C4 » @ 69,618
+dessin « B3 » @ 69,639
+dessin « A♯3 » @ 69,660
+dessin « A3 » [coupé] @ 69,676
+dessin « 音符网格：16 个音符 » [coupé] @ 321,568
+texte « 轮到你：做第 3 和第 4 小节：另一个和弦，D 和弦。 » @ 294,729
+texte « • 小节：节奏转一圈，四拍；数“1、2、3、4”。 » @ 223,788
+texte « • 和弦：一起弹的几个音。 » @ 135,819
+bouton ▶ «  听示例 » @ 154,897
+bouton (œil) «  示范给我看 » @ 433,897
+icône ← «  上一步 » @ 87,978
+icône (liste) « 章节 » @ 294,978
+icône « 下一步  » → @ 500,978
+icône ↶ « 撤销 » @ 72,1062
+image ↷ @ 180,1050
+bouton ▶ « 歌曲 » @ 288,1062
+texte « 122 速度 » @ 402,1062
+icône ⋮ « 更多 » @ 516,1062
+onglet (lignes et note) « 我的歌曲 » @ 54,1158
+onglet (quatre carrés) « 节奏 » @ 174,1158
+onglet (touches de piano) « 键盘 » [sélectionné] @ 294,1158
+onglet (curseurs) « 混音 » @ 414,1158
+onglet (trois points reliés) « 分享 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  记一笔 » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « 反馈模式 » @ 162,1248

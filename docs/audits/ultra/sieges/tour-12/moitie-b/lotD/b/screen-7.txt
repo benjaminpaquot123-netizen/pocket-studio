@@ -1,0 +1,29 @@
+Écran 7 (588x1278)
+icône (dossier ouvert) ✓ « Remix » @ 160,42
+bouton « Simple » @ 366,42
+icône ● @ 456,42
+bouton ▶ « esta parte » @ 535,42
+bouton « 120 Tempo » @ 60,123
+bouton « ? » @ 543,123
+icône ← «  Mi canción » @ 116,198
+texte « Remix » @ 271,198
+titre « SEPARAR UNA CANCIÓN » @ 246,298
+bouton « ? » @ 428,298
+texte « Elige una canción del dispositivo: la app la separa en batería, bajo, voz y el resto. Tarda unos minutos; puedes apagar la pantalla. » @ 294,415
+texte « Descargando el modelo para “Ma chanson préférée”… 1 % » @ 294,555
+bouton « Cancelar » @ 294,679
+bouton (boussole) « Guía  · Pon un ritmo 0 % » ⌃ [état « plegado »] @ 294,988
+icône ↶ « Deshacer » [désactivé] @ 72,1061
+image ↷ @ 185,1048
+bouton ▶ « la canción » @ 304,1061
+texte « 120 Tempo » @ 424,1061
+icône ⋮ « Más » @ 527,1061
+onglet (lignes et note) « Mi canción » @ 54,1158
+onglet (quatre carrés) « Ritmo » @ 174,1158
+onglet (touches de piano) « Teclado » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Compartir » @ 534,1158
+texte « ●  REC » @ 356,1248
+texte « ✎  Anotar » @ 454,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 160,1248

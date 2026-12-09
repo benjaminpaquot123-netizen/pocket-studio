@@ -1,0 +1,62 @@
+Écran 60 (588x1278)
+icône (dossier ouvert) ✓ « 我的项目 1 已保存 » @ 185,42
+bouton « 简单 » @ 398,42
+icône ● @ 471,42
+bouton ▶ « 这个段落 » @ 543,42
+bouton « 122  速度 » @ 70,114
+bouton « ? » @ 543,114
+icône « 段落：A » ▾ @ 73,180
+image ▾ @ 0,0
+texte « 踩镲 · 这里还有 6 个虚线格子 » @ 195,230
+bouton « 1 » [état « 打击，力度 100% »] @ 70,299
+bouton [état « 打击，力度 100% »] @ 133,299
+bouton [état « 空 »] @ 197,300
+bouton [état « 打击，力度 100% »] @ 261,300
+bouton « 2 » [état « 打击，力度 100% »] @ 325,300
+bouton [état « 打击，力度 100% »] @ 389,300
+bouton [état « 空 »] @ 453,300
+bouton [état « 打击，力度 100% »] @ 517,300
+bouton « 3 » [état « 空，虚线：点一下 »] @ 70,378
+bouton [état « 空，虚线：点一下 »] @ 133,378
+bouton [état « 空 »] @ 197,379
+bouton [état « 空，虚线：点一下 »] @ 261,379
+bouton « 4 » [état « 空，虚线：点一下 »] @ 325,379
+bouton [état « 空，虚线：点一下 »] @ 389,379
+bouton [état « 空 »] @ 453,379
+bouton [état « 空，虚线：点一下 »] @ 517,379
+texte « 全部 » @ 121,464
+texte « 1/2 » @ 196,464
+texte « 1/4 » @ 271,464
+texte « ⇠ » @ 398,464
+texte « ⇢ » @ 473,464
+texte « 填充 » @ 62,464
+texte « 偏移 » @ 339,464
+texte « 清除 » @ 78,536
+texte « 清空 · 第 2 小节 » @ 203,536
+texte « 点一格添加打击，滑动手指可以一次画好几格。长按一个打击：力度和滚奏（×2 到 ×8）。 » @ 294,611
+bouton « 1 小节 » @ 146,687
+bouton « 2 » [sélectionné] @ 244,687
+bouton « 3 » @ 325,687
+bouton « 4 » @ 406,687
+texte « 长度 » @ 63,687
+titre « 打击垫音色 » @ 136,804
+bouton « ? » @ 208,804
+icône (liste) « 章节 » @ 459,878
+texte « 踩镲和鼓边 第 4/15 章 · 第 2/4 步 · 简单 » @ 222,878
+icône ⌃ @ 531,878
+texte « 轮到你：在“踩镲”打击垫上，点虚线格子：一层细密的快节奏。 » @ 294,977
+icône (doigt qui touche) «  我来做 » @ 500,978
+icône ↶ « 撤销 » @ 72,1062
+image ↷ @ 180,1050
+bouton ▶ « 歌曲 » @ 288,1062
+texte « 122 速度 » @ 402,1062
+icône ⋮ « 更多 » @ 516,1062
+onglet (lignes et note) « 我的歌曲 » @ 54,1158
+onglet (quatre carrés) « 节奏 » [sélectionné] @ 174,1158
+onglet (touches de piano) « 键盘 » @ 294,1158
+onglet (curseurs) « 混音 » @ 414,1158
+onglet (trois points reliés) « 分享 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  记一笔 » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « 反馈模式 » @ 162,1248

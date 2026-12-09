@@ -1,0 +1,54 @@
+Écran 138 (588x1278)
+icône (dossier ouvert) ✓ « 我的项目 1 已保存 » @ 185,42
+bouton « 简单 » @ 398,42
+icône ● @ 471,42
+bouton ■ « 这个段落 » @ 543,42
+bouton « 122  速度 » @ 70,114
+icône (flèches en boucle) « A 循环中 第 1/8 小节 » [désactivé] @ 236,114
+bouton « ? » @ 543,114
+bouton « 贝斯 圆润贝斯 » @ 73,186
+bouton « 和弦 Hoover » @ 201,186
+bouton « 旋律 琶音 » ⋮ @ 330,186
+icône ♪ « 音色 » @ 454,186
+bouton «  音轨 » + [coupé] @ 541,186
+image → @ 577,187
+icône « 段落：A » ▾ @ 73,264
+dessin « D♯5 » [coupé] @ 69,303
+dessin « D5 » @ 69,313
+dessin « C♯5 » @ 69,326
+dessin « C5 » @ 69,339
+dessin « B4 » @ 69,352
+dessin « A♯4 » @ 69,365
+dessin « A4 » @ 69,378
+dessin « G♯4 » @ 69,391
+dessin « G4 » @ 69,404
+dessin « F♯4 » @ 69,417
+dessin « F4 » @ 69,430
+dessin « E4 » @ 69,443
+dessin « D♯4 » @ 69,456
+dessin « D4 » @ 69,469
+dessin « C♯4 » [coupé] @ 69,480
+dessin « 音符网格：64 个音符 » [coupé] @ 321,392
+texte « 你的第一段：律动，你的基本循环 第 8/15 章 · 第 1/2 步 · 简单 » @ 222,532
+icône (liste) « 章节 » @ 459,532
+icône ⌄ @ 531,532
+texte « 已听过你的结果。现在听一下示例，完成这一步。 » @ 252,610
+texte « 把你的循环听几秒，然后听示例。 » @ 201,653
+bouton ■ «   停止 » @ 294,813
+bouton ▶ «  听示例 » @ 294,897
+icône ← «  上一步 » @ 87,978
+icône « 下一步  » → @ 500,978
+icône ↶ « 撤销 » @ 72,1062
+image ↷ @ 180,1050
+bouton ■ « 歌曲 » @ 288,1062
+texte « 122 速度 » @ 402,1062
+icône ⋮ « 更多 » @ 516,1062
+onglet (lignes et note) « 我的歌曲 » @ 54,1158
+onglet (quatre carrés) « 节奏 » @ 174,1158
+onglet (touches de piano) « 键盘 » [sélectionné] @ 294,1158
+onglet (curseurs) « 混音 » @ 414,1158
+onglet (trois points reliés) « 分享 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  记一笔 » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « 反馈模式 » @ 162,1248

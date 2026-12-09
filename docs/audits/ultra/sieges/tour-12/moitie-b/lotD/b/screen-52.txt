@@ -1,0 +1,25 @@
+Écran 52 (588x1278)
+texte « Efectos · Ma chanson préférée » @ 294,89
+texte « Efectos en uso: 0 de 8 » @ 203,186
+texte « Ninguno por ahora: añade un efecto o toca un ambiente ya listo. » @ 294,249
+bouton + «   Añadir un efecto » @ 294,327
+texte « Ambientes ya listos » @ 184,400
+bouton « ? » @ 339,400
+bouton « Para: Audio » [sélectionné] @ 154,471
+bouton ★ « Favoritos » @ 365,471
+bouton « Ambiente » [coupé] @ 505,471
+texte « Estilo: » @ 87,555
+bouton « Ácido » @ 196,555
+bouton « Techno » @ 344,555
+bouton « DnB » @ 480,555
+bouton « Voz rap » @ 127,639
+bouton « Voz clara » @ 299,639
+bouton « Habitación pequeña » @ 212,711
+bouton « Dub profundo » @ 169,783
+bouton « Radio vieja » @ 394,783
+bouton « Teléfono » @ 135,855
+bouton « Gran catedral » @ 345,855
+bouton « Sin efecto » [sélectionné] @ 144,927
+texte « El sonido tal cual: sin efectos, macros en reposo. » @ 294,1011
+texte « Mantén el dedo en un ambiente para escucharlo; suelta y vuelve tu sonido. » @ 294,1095
+texte « Cerrar » @ 474,1206

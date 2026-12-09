@@ -1,0 +1,62 @@
+Écran 9 (588x1278)
+icône (dossier ouvert) ✓ « Il mio progetto 1 Salvato » @ 137,42
+texte « Pro » @ 302,42
+bouton « A » ▾ @ 377,42
+icône ● @ 452,42
+bouton ▶ « questa parte » @ 533,42
+bouton « 100  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Batteria 16 pad » [sélectionné] @ 81,183
+onglet « Voce Microfono » @ 236,183
+onglet « Remix Separa » @ 384,183
+bouton « Synth » @ 505,183
+bouton + «  Traccia » [coupé] @ 566,183
+image → @ 577,184
+texte « Parte: A » @ 61,243
+bouton « Kick » @ 84,324
+bouton « Kick 2 » @ 224,324
+bouton « Rullante » @ 364,324
+bouton « Rullante 2 » @ 504,324
+bouton « Clap » @ 84,414
+bouton « Hi-hat » @ 224,414
+bouton « Hi-hat aperto » @ 364,414
+bouton « Tom grave » @ 504,414
+bouton « Tom medio » @ 84,504
+bouton « Tom acuto » @ 224,504
+bouton « Rim » @ 364,504
+bouton « Cowbell » @ 504,504
+bouton « Piatto » @ 84,594
+bouton « Shaker » @ 224,594
+bouton « Conga » @ 364,594
+bouton « Zap » @ 504,594
+bouton « Kit: Classico » ▾ @ 121,683
+texte « I pad suonano, le caselle tengono i colpi. Pressione lunga: cambia il suono. » @ 403,682
+bouton ● «  Registra i miei pad » @ 202,771
+icône (chronomètre) «  1 » @ 442,771
+icône (horloge et flèche) [désactivé] @ 534,771
+titre « PASSI: KICK » @ 149,878
+bouton « ? » @ 235,878
+bouton « Tutti i pad » @ 470,879
+bouton « 1 » [coupé, état « vuoto »] @ 70,940
+bouton [coupé, état « vuoto »] @ 133,940
+bouton [coupé, état « vuoto »] @ 197,940
+bouton [coupé, état « vuoto »] @ 261,940
+bouton « 2 » [coupé, état « vuoto »] @ 325,940
+bouton [coupé, état « vuoto »] @ 389,940
+bouton [coupé, état « vuoto »] @ 453,940
+bouton [coupé, état « vuoto »] @ 517,940
+bouton (boussole) « Guida  · Metti un ritmo 5 % » ⌃ [état « chiuso »] @ 294,990
+icône ↶ « Annulla » @ 72,1062
+icône ↷ « Ripristina » [désactivé] @ 180,1062
+bouton ▶ « il brano » @ 288,1062
+texte « 100 Tempo » @ 402,1062
+icône (trois points reliés) « Condividi » @ 516,1062
+onglet (ligne brisée et points) « Struttura » @ 54,1158
+onglet (touches de piano) « Suoni » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Altro » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

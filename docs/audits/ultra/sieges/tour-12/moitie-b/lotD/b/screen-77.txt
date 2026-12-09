@@ -1,0 +1,38 @@
+Écran 77 (588x1278)
+icône (dossier ouvert) ✓ « Remix » @ 160,42
+bouton « Simple » @ 366,42
+icône ● @ 456,42
+bouton ▶ « esta parte » @ 535,42
+bouton « 120 Tempo » @ 60,123
+bouton « ? » @ 543,123
+icône ← «  Mi canción » @ 116,198
+texte « Remix » @ 271,198
+titre « CANCIÓN: MA CHANSON PRÉFÉRÉE » @ 294,308
+bouton ▶ «  Reproducir » @ 174,388
+texte « Efectos » @ 475,388
+texte « 0:00 / 0:40 · inicio » @ 356,388
+texte « Tonalidad: tu canción en La menor, la canción importada en La menor » @ 294,472
+bouton (barres de son) «  Abrir el tablero de pistas » @ 294,556
+texte « Empezar desde el compás 1 de la canción » @ 222,645
+icône − [désactivé] @ 438,645
+icône + @ 510,645
+texte « Hacia el pad: » @ 120,734
+bouton « 1 comp. » [sélectionné] @ 285,734
+bouton « 2 comp. » @ 450,734
+bouton « 4 comp. » @ 122,815
+bouton ✂ «  Cortar la canción » @ 294,901
+bouton (boussole) « Guía  · Pon un ritmo 7 % » ⌃ [état « plegado »] @ 294,988
+icône ↶ « Deshacer » @ 72,1061
+image ↷ @ 185,1048
+bouton ▶ « la canción » @ 304,1061
+texte « 120 Tempo » @ 424,1061
+icône ⋮ « Más » @ 527,1061
+onglet (lignes et note) « Mi canción » @ 54,1158
+onglet (quatre carrés) « Ritmo » @ 174,1158
+onglet (touches de piano) « Teclado » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Compartir » @ 534,1158
+texte « ●  REC » @ 356,1248
+texte « ✎  Anotar » @ 454,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 160,1248

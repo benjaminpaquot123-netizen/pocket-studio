@@ -1,0 +1,67 @@
+Écran 128 (588x1278)
+icône (dossier ouvert) ✓ « 我的项目 1 已保存 » @ 185,42
+bouton « 简单 » @ 398,42
+icône ● @ 471,42
+bouton ▶ « 这个段落 » @ 543,42
+bouton « 122  速度 » @ 70,114
+bouton « ? » @ 543,114
+bouton « 贝斯 圆润贝斯 » @ 73,186
+bouton « 和弦 Hoover » @ 201,186
+bouton « 旋律 琶音 » ⋮ @ 330,186
+icône ♪ « 音色 » @ 454,186
+bouton «  音轨 » + [coupé] @ 541,186
+image → @ 577,187
+icône « 段落：A » ▾ @ 73,264
+bouton « 旋律 · 第 2/8 小节 还有 7 个虚线音符要点 » @ 294,336
+texte « 小节 » @ 69,395
+bouton « 2 » @ 321,405
+dessin « F♯5 » [coupé] @ 69,441
+dessin « F5 » @ 69,451
+dessin « E5 » @ 69,464
+dessin « D♯5 » @ 69,477
+dessin « D5 » @ 69,490
+dessin « C♯5 » @ 69,503
+dessin « C5 » @ 69,516
+dessin « B4 » @ 69,529
+dessin « A♯4 » @ 69,542
+dessin « A4 » @ 69,555
+dessin « G♯4 » @ 69,568
+dessin « G4 » @ 69,581
+dessin « F♯4 » @ 69,594
+dessin « F4 » @ 69,607
+dessin « E4 » @ 69,620
+dessin « D♯4 » @ 69,633
+dessin « D4 » @ 69,646
+dessin « C♯4 » @ 69,659
+dessin « C4 » @ 69,672
+dessin « B3 » @ 69,685
+dessin « A♯3 » @ 69,698
+dessin « A3 » @ 69,711
+dessin « G♯3 » @ 69,724
+dessin « G3 » @ 69,737
+dessin « F♯3 » @ 69,750
+dessin « F3 » @ 69,763
+dessin « E3 » @ 69,776
+dessin « D♯3 » @ 69,789
+dessin « D3 » @ 69,802
+dessin « C♯3 » @ 69,815
+dessin « C3 » [coupé] @ 69,826
+dessin « 音符网格：9 个音符 » [coupé] @ 321,634
+icône (liste) « 章节 » @ 459,878
+texte « 小循环 第 7/15 章 · 第 2/2 步 · 简单 » @ 222,878
+icône ⌃ @ 531,878
+icône « 轮到你：写第 2 小节的 8 个音。 阅读 » ⌃ @ 294,977
+icône ↶ « 撤销 » @ 72,1062
+image ↷ @ 180,1050
+bouton ▶ « 歌曲 » @ 288,1062
+texte « 122 速度 » @ 402,1062
+icône ⋮ « 更多 » @ 516,1062
+onglet (lignes et note) « 我的歌曲 » @ 54,1158
+onglet (quatre carrés) « 节奏 » @ 174,1158
+onglet (touches de piano) « 键盘 » [sélectionné] @ 294,1158
+onglet (curseurs) « 混音 » @ 414,1158
+onglet (trois points reliés) « 分享 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  记一笔 » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « 反馈模式 » @ 162,1248

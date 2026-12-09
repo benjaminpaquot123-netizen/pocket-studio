@@ -1,0 +1,70 @@
+Écran 10 (588x1278)
+icône (dossier ouvert) ✓ « Il mio progetto 1 Salvato » @ 137,42
+texte « Pro » @ 302,42
+bouton « A » ▾ @ 377,42
+icône ● @ 452,42
+bouton ▶ « questa parte » @ 533,42
+bouton « 100  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Batteria 16 pad » [sélectionné] @ 81,183
+onglet « Voce Microfono » @ 236,183
+onglet « Remix Separa » @ 384,183
+bouton « Synth » @ 505,183
+bouton + «  Traccia » [coupé] @ 566,183
+image → @ 577,184
+texte « Parte: A » @ 61,243
+bouton ● «  Registra i miei pad » [coupé] @ 202,291
+icône (chronomètre) «  1 » [coupé] @ 442,291
+icône (horloge et flèche) [désactivé, coupé] @ 534,288
+titre « PASSI: KICK » @ 149,390
+bouton « ? » @ 235,390
+bouton « Tutti i pad » @ 470,391
+bouton « 1 » [état « vuoto »] @ 70,474
+bouton [état « vuoto »] @ 133,474
+bouton [état « vuoto »] @ 197,475
+bouton [état « vuoto »] @ 261,475
+bouton « 2 » [état « vuoto »] @ 325,475
+bouton [état « vuoto »] @ 389,475
+bouton [état « vuoto »] @ 453,475
+bouton [état « vuoto »] @ 517,475
+bouton « 3 » [état « vuoto »] @ 70,553
+bouton [état « vuoto »] @ 133,553
+bouton [état « vuoto »] @ 197,554
+bouton [état « vuoto »] @ 261,554
+bouton « 4 » [état « vuoto »] @ 325,554
+bouton [état « vuoto »] @ 389,554
+bouton [état « vuoto »] @ 453,554
+bouton [état « vuoto »] @ 517,554
+bouton « Colpi » [sélectionné] @ 93,639
+bouton « Rullate » @ 211,639
+bouton « Pan » @ 321,639
+bouton « Pitch » @ 423,639
+bouton « Velocity » [coupé] @ 513,639
+texte « tutto » @ 145,723
+texte « 1/2 » @ 221,723
+texte « 1/4 » @ 296,723
+texte « Riempi » @ 74,723
+texte « ⇠ » [désactivé] @ 211,795
+texte « ⇢ » [désactivé] @ 286,795
+texte « Cancella » [désactivé] @ 382,795
+texte « Spostamento » @ 111,795
+texte « Tocca una casella per aggiungere un colpo, fai scorrere il dito per dipingerne diversi. Pressione lunga su un colpo: forza e rullate (×2 a ×8). » @ 294,883
+bouton « 1 battuta » [coupé, sélectionné] @ 228,951
+bouton « 2 » [coupé] @ 341,951
+bouton « 3 » [coupé] @ 422,951
+bouton « 4 » [coupé] @ 503,951
+bouton (boussole) « Guida  · Metti un ritmo 5 % » ⌃ [état « chiuso »] @ 294,990
+icône ↶ « Annulla » @ 72,1062
+icône ↷ « Ripristina » [désactivé] @ 180,1062
+bouton ▶ « il brano » @ 288,1062
+texte « 100 Tempo » @ 402,1062
+icône (trois points reliés) « Condividi » @ 516,1062
+onglet (ligne brisée et points) « Struttura » @ 54,1158
+onglet (touches de piano) « Suoni » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Altro » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

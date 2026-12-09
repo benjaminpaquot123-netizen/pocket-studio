@@ -1,0 +1,63 @@
+Écran 48 (588x1278)
+icône (dossier ouvert) ✓ « 我的项目 1 已保存 » @ 185,42
+bouton « 简单 » @ 398,42
+icône ● @ 471,42
+bouton ▶ « 这个段落 » @ 543,42
+bouton « 122  速度 » @ 70,114
+bouton « ? » @ 543,114
+icône « 段落：A » ▾ @ 73,180
+image ▾ @ 0,0
+texte « 踩镲 · 这里还有 12 个虚线格子 » [coupé] @ 199,224
+texte « 第 2 小节 · 12 格 → » @ 432,274
+bouton « 1 » [état « 空，虚线：点一下 »] @ 70,357
+bouton [état « 空，虚线：点一下 »] @ 133,357
+bouton [état « 空 »] @ 197,358
+bouton [état « 空，虚线：点一下 »] @ 261,358
+bouton « 2 » [état « 空，虚线：点一下 »] @ 325,358
+bouton [état « 空，虚线：点一下 »] @ 389,358
+bouton [état « 空 »] @ 453,358
+bouton [état « 空，虚线：点一下 »] @ 517,358
+bouton « 3 » [état « 空，虚线：点一下 »] @ 70,436
+bouton [état « 空，虚线：点一下 »] @ 133,436
+bouton [état « 空 »] @ 197,437
+bouton [état « 空，虚线：点一下 »] @ 261,437
+bouton « 4 » [état « 空，虚线：点一下 »] @ 325,437
+bouton [état « 空，虚线：点一下 »] @ 389,437
+bouton [état « 空 »] @ 453,437
+bouton [état « 空，虚线：点一下 »] @ 517,437
+texte « 全部 » @ 121,522
+texte « 1/2 » @ 196,522
+texte « 1/4 » @ 271,522
+texte « ⇠ » [désactivé] @ 398,522
+texte « ⇢ » [désactivé] @ 473,522
+texte « 填充 » @ 62,522
+texte « 偏移 » @ 339,522
+texte « 清除 » [désactivé] @ 78,594
+texte « 清空 · 第 1 小节 » [désactivé] @ 201,594
+texte « 点一格添加打击，滑动手指可以一次画好几格。长按一个打击：力度和滚奏（×2 到 ×8）。 » @ 294,669
+texte « 长度 » @ 63,745
+bouton « 1 小节 » @ 146,745
+bouton « 2 » [sélectionné] @ 244,745
+bouton « 3 » @ 325,745
+bouton « 4 » @ 406,745
+icône (liste) « 章节 » @ 459,878
+texte « 踩镲和鼓边 第 4/15 章 · 第 2/4 步 · 简单 » @ 222,878
+icône ⌃ @ 531,878
+image (œil) @ 51,978
+texte « 停止 » @ 523,978
+texte « 看，我来做… » @ 279,977
+icône ↶ « 撤销 » @ 72,1062
+image ↷ @ 180,1050
+bouton ▶ « 歌曲 » @ 288,1062
+texte « 122 速度 » @ 402,1062
+icône ⋮ « 更多 » @ 516,1062
+onglet (lignes et note) « 我的歌曲 » @ 54,1158
+onglet (quatre carrés) « 节奏 » [sélectionné] @ 174,1158
+onglet (touches de piano) « 键盘 » @ 294,1158
+onglet (curseurs) « 混音 » @ 414,1158
+onglet (trois points reliés) « 分享 » @ 534,1158
+image (doigt qui touche) @ 303,423
+texte « ●  REC » @ 360,1248
+texte « ✎  记一笔 » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « 反馈模式 » @ 162,1248

@@ -1,0 +1,377 @@
+#0 SIEGE lang=es device=phone font=130 mode=simple theme=- fresh=non gestes.max=150 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=11.0 simule_s=2.4 jvm_s=22.2 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE 517756888b | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 482 1164
+#1 DOIGT scroll_hint « ↓ 5 más »
+#2 ROUTE welcome | MODE simple | EMPREINTE c3d0789058 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > glisse 294 1000 294 400
+#2 DOIGT welcome_empty « Empezar de cero »
+#3 ROUTE welcome | MODE simple | EMPREINTE ce0be58916 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 294 803
+#3 DOIGT welcome_remix « Extraer la voz de una canción »
+#4 ROUTE mode_step | MODE simple | EMPREINTE 8250ee832c | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 294 794
+#4 DOIGT mode_card_simple « Simple »
+#5 ROUTE ? | MODE simple | EMPREINTE c1616aa282 | project=p-c7bcdf27 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 294 665
+#5 DOIGT remix_pick « Elegir una canción »
+#6 ROUTE dialogue:remix_model_ask | MODE simple | EMPREINTE 88e7342b2c | project=p-c7bcdf27 no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 294 853
+#6 DOIGT remix_model_ask_ok « Elegir la canción y luego descargar el m »
+#7 ROUTE remix_page | MODE simple | EMPREINTE e9ff4ef0be | project=p-c7bcdf27 no tuto
+#7 SON Son : rien ne joue.
+#7 > attends 60
+#8 ROUTE ? | MODE simple | EMPREINTE bebba9d9e1 | project=p-c7bcdf27 no tuto
+#8 SON Son : rien ne joue.
+#8 > touche 294 901
+#8 DOIGT cut_song_3a02635f77d71cd9a979f25b «  Cortar lo que quiero »
+#9 ROUTE cut_screen | MODE simple | EMPREINTE 7cf9928c7a | project=p-c7bcdf27 no tuto
+#9 SON Son : rien ne joue.
+#9 > touche 42 288
+#9 DOIGT cut_close
+#10 ROUTE ? | MODE simple | EMPREINTE 20a62cb0d3 | project=p-c7bcdf27 no tuto
+#10 SON Son : rien ne joue.
+#10 LAYOUT CUT « 0:00 / 0:40 · inicio » lines dropped (more lines than room)
+#10 LAYOUT CONTRAST « CANCIÓN: MA CHANSON PRÉFÉRÉE » 3.41:1 (needs 4.5:1, 12 sp)
+#10 > touche 294 556
+#10 DOIGT remix_open_board «  Abrir el tablero de pistas »
+#11 ROUTE board | MODE simple | EMPREINTE c65e006d9c | project=p-c7bcdf27 no tuto
+#11 SON Son : rien ne joue.
+#11 LAYOUT CUT « Tablero de pistas » ellipsized (« … »)
+#11 LAYOUT CUT « Ma chanson préférée · 120 BPM » ellipsized (« … »)
+#11 > glisse 220 715 400 715
+#11 DOIGT rien
+#12 ROUTE board | MODE simple | EMPREINTE c5a39b1326 | project=p-c7bcdf27 no tuto
+#12 SON Son : rien ne joue.
+#12 LAYOUT CUT « Voz · 0:14.0 → 0:28.5 » ellipsized (« … »)
+#12 > glisse 294 900 294 500
+#12 DOIGT rien
+#13 ROUTE board | MODE simple | EMPREINTE b7769585a0 | project=p-c7bcdf27 no tuto
+#13 SON Son : rien ne joue.
+#13 > glisse 294 820 294 900
+#13 DOIGT rien
+#14 ROUTE board | MODE simple | EMPREINTE 4888dfb4ac | project=p-c7bcdf27 no tuto
+#14 SON Son : rien ne joue.
+#14 LAYOUT CONTRAST « → Elegir el pad » 1.33:1 (needs 4.5:1, 14 sp)
+#14 > glisse 294 820 294 880
+#14 DOIGT rien
+#15 ROUTE board | MODE simple | EMPREINTE 0986408862 | project=p-c7bcdf27 no tuto
+#15 SON Son : rien ne joue.
+#15 > touche 100 824
+#15 DOIGT board_to_pad « → Pad »
+#16 ROUTE board | MODE simple | EMPREINTE 0986408862 | project=p-c7bcdf27 no tuto
+#16 SON Son : rien ne joue.
+#16 > touche 174 1158
+#16 DOIGT tab_simple_Rythme « Ritmo »
+#17 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 8e9bb96652 | project=p-c7bcdf27 no tuto
+#17 SON Son : rien ne joue.
+#17 > retour
+#17 RETOUR
+#18 ROUTE launch | MODE simple | EMPREINTE b5adafe496 | project=p-c7bcdf27 no tuto
+#18 SON Son : rien ne joue.
+#18 > touche 294 327
+#18 DOIGT launch_continue « Continuar »
+#19 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 8e9bb96652 | project=p-c7bcdf27 no tuto
+#19 SON Son : rien ne joue.
+#19 > touche 54 1158
+#19 DOIGT tab_simple_Morceau « Mi canción »
+#20 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE fb7879dbf5 | project=p-c7bcdf27 no tuto
+#20 SON Son : rien ne joue.
+#20 LAYOUT CUT « Remix · Ma chanson préférée » ellipsized (« … »)
+#20 > touche 294 216
+#20 DOIGT session_back_remix « Remix · Ma chanson préférée »
+#21 ROUTE ? | MODE simple | EMPREINTE 20a62cb0d3 | project=p-c7bcdf27 no tuto
+#21 SON Son : rien ne joue.
+#21 > touche 294 556
+#21 DOIGT remix_open_board «  Abrir el tablero de pistas »
+#22 ROUTE board | MODE simple | EMPREINTE c65e006d9c | project=p-c7bcdf27 no tuto
+#22 SON Son : rien ne joue.
+#22 > glisse 220 715 400 715
+#22 DOIGT rien
+#23 ROUTE board | MODE simple | EMPREINTE c5a39b1326 | project=p-c7bcdf27 no tuto
+#23 SON Son : rien ne joue.
+#23 > glisse 294 900 294 500
+#23 DOIGT rien
+#24 ROUTE board | MODE simple | EMPREINTE b7769585a0 | project=p-c7bcdf27 no tuto
+#24 SON Son : rien ne joue.
+#24 > glisse 294 820 294 900
+#24 DOIGT rien
+#25 ROUTE board | MODE simple | EMPREINTE 4888dfb4ac | project=p-c7bcdf27 no tuto
+#25 SON Son : rien ne joue.
+#25 > touche 284 806
+#25 DOIGT rien
+#26 ROUTE board | MODE simple | EMPREINTE 4888dfb4ac | project=p-c7bcdf27 no tuto
+#26 SON Son : rien ne joue.
+#26 > touche 349 854
+#26 DOIGT board_to_track « → Pista »
+#27 ROUTE board | MODE simple | EMPREINTE 4888dfb4ac | project=p-c7bcdf27 no tuto
+#27 SON Son : rien ne joue.
+#27 > touche 54 1158
+#27 DOIGT tab_simple_Morceau « Mi canción »
+#28 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 2e1db8d381 | project=p-c7bcdf27 no tuto
+#28 SON Son : rien ne joue.
+#28 > touche 174 1158
+#28 DOIGT tab_simple_Rythme « Ritmo »
+#29 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 8e9bb96652 | project=p-c7bcdf27 no tuto
+#29 SON Son : rien ne joue.
+#29 > touche 420 912
+#29 DOIGT all_pads « Todos los pads »
+#30 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 9630582320 | project=p-c7bcdf27 no tuto
+#30 SON Son : rien ne joue.
+#30 > touche 54 1158
+#30 DOIGT tab_simple_Morceau « Mi canción »
+#31 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 2e1db8d381 | project=p-c7bcdf27 no tuto
+#31 SON Son : rien ne joue.
+#31 > touche 294 216
+#31 DOIGT session_back_remix « Remix · Ma chanson préférée »
+#32 ROUTE board | MODE simple | EMPREINTE 13409ec38c | project=p-c7bcdf27 no tuto
+#32 SON Son : rien ne joue.
+#32 > touche 294 556
+#32 DOIGT rien
+#33 ROUTE board | MODE simple | EMPREINTE 13409ec38c | project=p-c7bcdf27 no tuto
+#33 SON Son : rien ne joue.
+#33 > glisse 220 715 400 715
+#33 DOIGT rien
+#34 ROUTE board | MODE simple | EMPREINTE 4888dfb4ac | project=p-c7bcdf27 no tuto
+#34 SON Son : rien ne joue.
+#34 > glisse 294 900 294 500
+#34 DOIGT rien
+#35 ROUTE board | MODE simple | EMPREINTE 42952cd834 | project=p-c7bcdf27 no tuto
+#35 SON Son : rien ne joue.
+#35 > glisse 294 820 294 880
+#35 DOIGT rien (texte « “Voz 1” está en una nueva pista de audio »)
+#36 ROUTE board | MODE simple | EMPREINTE 48678413ac | project=p-c7bcdf27 no tuto
+#36 SON Son : rien ne joue.
+#36 > touche 502 897
+#36 DOIGT board_message_ok « OK »
+#37 ROUTE board | MODE simple | EMPREINTE 9ce69c29c3 | project=p-c7bcdf27 no tuto
+#37 SON Son : rien ne joue.
+#37 > touche 294 874
+#37 DOIGT board_chop «  Cortar la voz en frases »
+#38 ROUTE board | MODE simple | EMPREINTE c44d1616e3 | project=p-c7bcdf27 no tuto
+#38 SON Son : rien ne joue.
+#38 > touche 174 1158
+#38 DOIGT tab_simple_Rythme « Ritmo »
+#39 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 58a70bbe24 | project=p-c7bcdf27 no tuto
+#39 SON Son : rien ne joue.
+#39 LAYOUT CONTRAST « Voz 1 » 4.27:1 (needs 4.5:1, 13 sp)
+#39 > touche 84 474
+#39 DOIGT pad_8 « Voz 1 »
+#40 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 62760d7c6d | project=p-c7bcdf27 no tuto
+#40 SON Son : le pad « Voz 1 » sonne.
+#40 > touche 304 1061
+#40 DOIGT thumb_play « Reproducir la canción »
+#41 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE f3bdb960ca | project=p-c7bcdf27 no tuto
+#41 SON Son : la musique du projet joue en boucle ; la chanson « Ma chanson préférée » est dans le projet, mais toutes ses parties sont coupées.
+#41 > touche 304 1061
+#41 DOIGT thumb_play « Detener »
+#42 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 58a70bbe24 | project=p-c7bcdf27 no tuto
+#42 SON Son : rien ne joue.
+#42 > touche 54 1158
+#42 DOIGT tab_simple_Morceau « Mi canción »
+#43 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 2e1db8d381 | project=p-c7bcdf27 no tuto
+#43 SON Son : rien ne joue.
+#43 > touche 294 216
+#43 DOIGT session_back_remix « Remix · Ma chanson préférée »
+#44 ROUTE board | MODE simple | EMPREINTE d3db0bec00 | project=p-c7bcdf27 no tuto
+#44 SON Son : rien ne joue.
+#44 > touche 502 849
+#44 DOIGT board_message_ok « OK »
+#45 ROUTE board | MODE simple | EMPREINTE e4b9eaf591 | project=p-c7bcdf27 no tuto
+#45 SON Son : rien ne joue.
+#45 > touche 54 293
+#45 DOIGT board_close
+#46 ROUTE ? | MODE simple | EMPREINTE 20a62cb0d3 | project=p-c7bcdf27 no tuto
+#46 SON Son : rien ne joue.
+#46 > glisse 294 850 294 350
+#46 DOIGT rien
+#47 ROUTE ? | MODE simple | EMPREINTE 20a62cb0d3 | project=p-c7bcdf27 no tuto
+#47 SON Son : rien ne joue.
+#47 > touche 414 1158
+#47 DOIGT tab_simple_Mix « Mix »
+#48 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 3c9fda8bb4 | project=p-c7bcdf27 no tuto
+#48 SON Son : rien ne joue.
+#48 LAYOUT CONTRAST « Salida » 4.22:1 (needs 4.5:1, 13 sp)
+#48 > touche 54 1158
+#48 DOIGT tab_simple_Morceau « Mi canción »
+#49 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 2e1db8d381 | project=p-c7bcdf27 no tuto
+#49 SON Son : rien ne joue.
+#49 > touche 294 216
+#49 DOIGT session_back_remix « Remix · Ma chanson préférée »
+#50 ROUTE ? | MODE simple | EMPREINTE 20a62cb0d3 | project=p-c7bcdf27 no tuto
+#50 SON Son : rien ne joue.
+#50 > touche 174 388
+#50 DOIGT remix_play «  Reproducir »
+#51 ROUTE ? | MODE simple | EMPREINTE e055f156bc | project=p-c7bcdf27 no tuto
+#51 SON Son : la musique du projet joue en boucle ; la chanson « Ma chanson préférée » est dans le projet, mais toutes ses parties sont coupées.
+#51 LAYOUT CUT « 0:01 / 0:40 » lines dropped (more lines than room)
+#51 > touche 475 388
+#51 DOIGT remix_effects « Efectos »
+#52 ROUTE dialogue:effects_box_3 | MODE simple | EMPREINTE 7365f81a6d | project=p-c7bcdf27 no tuto
+#52 SON Son : la musique du projet joue en boucle ; la chanson « Ma chanson préférée » est dans le projet, mais toutes ses parties sont coupées.
+#52 LAYOUT CONTRAST « Efectos en uso: 0 de 8 » 3.63:1 (needs 4.5:1, 14 sp)
+#52 LAYOUT CONTRAST « Ambientes ya listos » 3.63:1 (needs 4.5:1, 14 sp)
+#52 LAYOUT CONTRAST « ? » 3.84:1 (needs 4.5:1, 12 sp)
+#52 LAYOUT CONTRAST « Cerrar » 3.63:1 (needs 4.5:1, 14 sp)
+#52 > touche 474 1206
+#52 DOIGT fx_close « Cerrar »
+#53 ROUTE ? | MODE simple | EMPREINTE a1482a0a7a | project=p-c7bcdf27 no tuto
+#53 SON Son : la musique du projet joue en boucle ; la chanson « Ma chanson préférée » est dans le projet, mais toutes ses parties sont coupées.
+#53 LAYOUT CUT « 0:05 / 0:40 » lines dropped (more lines than room)
+#53 > touche 155 388
+#53 DOIGT remix_play «  Detener »
+#54 ROUTE ? | MODE simple | EMPREINTE 20a62cb0d3 | project=p-c7bcdf27 no tuto
+#54 SON Son : rien ne joue.
+#54 > touche 294 308
+#54 DOIGT fold_Dans le projet « CANCIÓN: MA CHANSON PRÉFÉRÉE »
+#55 ROUTE ? | MODE simple | EMPREINTE 21c37cdb25 | project=p-c7bcdf27 no tuto
+#55 SON Son : rien ne joue.
+#55 LAYOUT CONTRAST « CANCIÓN: MA CHANSON PRÉFÉRÉE » 3.08:1 (needs 4.5:1, 12 sp)
+#55 > glisse 294 820 294 400
+#55 DOIGT rien
+#56 ROUTE ? | MODE simple | EMPREINTE a6ecd9c6d2 | project=p-c7bcdf27 no tuto
+#56 SON Son : rien ne joue.
+#56 > touche 102 766
+#56 DOIGT stem_3a02635f77d71cd9a979f25b_drums « Batería »
+#57 ROUTE ? | MODE simple | EMPREINTE 8b1ef4d753 | project=p-c7bcdf27 no tuto
+#57 SON Son : le Remix fait écouter « Ma chanson préférée » : la batterie seule (0:01 / 0:40).
+#57 > touche 230 766
+#57 DOIGT stem_3a02635f77d71cd9a979f25b_bass « Bajo »
+#58 ROUTE ? | MODE simple | EMPREINTE da0c7ab88d | project=p-c7bcdf27 no tuto
+#58 SON Son : le Remix fait écouter « Ma chanson préférée » : la batterie et la basse (0:03 / 0:40).
+#58 > touche 358 766
+#58 DOIGT stem_3a02635f77d71cd9a979f25b_other « Resto »
+#59 ROUTE ? | MODE simple | EMPREINTE 64540eb2fc | project=p-c7bcdf27 no tuto
+#59 SON Son : le Remix fait écouter « Ma chanson préférée » : la batterie, la basse et les autres sons (0:05 / 0:40).
+#59 > touche 304 1061
+#59 DOIGT thumb_play « Reproducir la canción »
+#60 ROUTE ? | MODE simple | EMPREINTE fb120febec | project=p-c7bcdf27 no tuto
+#60 SON Son : la musique du projet joue en boucle ; la chanson « Ma chanson préférée » est dans le projet, mais toutes ses parties sont coupées.
+#60 > touche 304 1061
+#60 DOIGT thumb_play « Detener »
+#61 ROUTE ? | MODE simple | EMPREINTE c0f8e181c8 | project=p-c7bcdf27 no tuto
+#61 SON Son : rien ne joue.
+#61 > touche 163 712
+#61 DOIGT listen_3a02635f77d71cd9a979f25b «  Escuchar »
+#62 ROUTE ? | MODE simple | EMPREINTE 64540eb2fc | project=p-c7bcdf27 no tuto
+#62 SON Son : le Remix fait écouter « Ma chanson préférée » : la batterie, la basse et les autres sons (0:01 / 0:40).
+#62 > touche 174 1158
+#62 DOIGT tab_simple_Rythme « Ritmo »
+#63 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 58a70bbe24 | project=p-c7bcdf27 no tuto
+#63 SON Son : rien ne joue.
+#63 > touche 84 474
+#63 DOIGT pad_8 « Voz 1 »
+#64 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 62760d7c6d | project=p-c7bcdf27 no tuto
+#64 SON Son : le pad « Voz 1 » sonne.
+#64 > touche 54 1158
+#64 DOIGT tab_simple_Morceau « Mi canción »
+#65 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 2e1db8d381 | project=p-c7bcdf27 no tuto
+#65 SON Son : rien ne joue.
+#65 > touche 294 925
+#65 DOIGT song_what_plays «   Lo que suena en la canción »
+#66 ROUTE dialogue:what_plays | MODE simple | EMPREINTE 1e19f976cc | project=p-c7bcdf27 no tuto
+#66 SON Son : rien ne joue.
+#66 LAYOUT CONTRAST « Toda la canción » 1.89:1 (needs 4.5:1, 14 sp)
+#66 LAYOUT CONTRAST « A » 1.89:1 (needs 4.5:1, 14 sp)
+#66 LAYOUT CONTRAST « Editar » 2.26:1 (needs 4.5:1, 14 sp)
+#66 > touche 474 894
+#66 DOIGT what_plays_close « Cerrar »
+#67 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 2e1db8d381 | project=p-c7bcdf27 no tuto
+#67 SON Son : rien ne joue.
+#67 > touche 294 216
+#67 DOIGT session_back_remix « Remix · Ma chanson préférée »
+#68 ROUTE ? | MODE simple | EMPREINTE 16bea7bc60 | project=p-c7bcdf27 no tuto
+#68 SON Son : rien ne joue.
+#68 > touche 294 391
+#68 DOIGT remix_open_board «  Abrir el tablero de pistas »
+#69 ROUTE board | MODE simple | EMPREINTE c65e006d9c | project=p-c7bcdf27 no tuto
+#69 SON Son : rien ne joue.
+#69 > glisse 220 715 400 715
+#69 DOIGT rien
+#70 ROUTE board | MODE simple | EMPREINTE c5a39b1326 | project=p-c7bcdf27 no tuto
+#70 SON Son : rien ne joue.
+#70 > glisse 294 900 294 500
+#70 DOIGT rien
+#71 ROUTE board | MODE simple | EMPREINTE b7769585a0 | project=p-c7bcdf27 no tuto
+#71 SON Son : rien ne joue.
+#71 > glisse 294 820 294 880
+#71 DOIGT rien
+#72 ROUTE board | MODE simple | EMPREINTE b003ab7e96 | project=p-c7bcdf27 no tuto
+#72 SON Son : rien ne joue.
+#72 > glisse 294 820 294 870
+#72 DOIGT board_to_track « → Pista »
+#73 ROUTE board | MODE simple | EMPREINTE 14724feb0a | project=p-c7bcdf27 no tuto
+#73 SON Son : rien ne joue.
+#73 > touche 100 815
+#73 DOIGT board_to_pad « → Pad »
+#74 ROUTE board | MODE simple | EMPREINTE 14724feb0a | project=p-c7bcdf27 no tuto
+#74 SON Son : rien ne joue.
+#74 > glisse 294 900 294 500
+#74 DOIGT board_to_track « → Pista »
+#75 ROUTE board | MODE simple | EMPREINTE 1e79272eb8 | project=p-c7bcdf27 no tuto
+#75 SON Son : rien ne joue.
+#75 > touche 502 869
+#75 DOIGT board_message_ok « OK »
+#76 ROUTE board | MODE simple | EMPREINTE 9ce69c29c3 | project=p-c7bcdf27 no tuto
+#76 SON Son : rien ne joue.
+#76 > retour
+#76 RETOUR
+#77 ROUTE ? | MODE simple | EMPREINTE 20a62cb0d3 | project=p-c7bcdf27 no tuto
+#77 SON Son : rien ne joue.
+#77 > retour
+#77 RETOUR
+#78 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 2e1db8d381 | project=p-c7bcdf27 no tuto
+#78 SON Son : rien ne joue.
+#78 > retour
+#78 RETOUR
+#79 ROUTE launch | MODE simple | EMPREINTE d6e7bd7777 | project=p-c7bcdf27 no tuto
+#79 SON Son : rien ne joue.
+#79 > touche 294 1100
+#79 DOIGT launch_padlive « Pad Live »
+#80 ROUTE padlive | MODE simple | EMPREINTE 4143073afb | project=p-c349f06e no tuto
+#80 SON Son : rien ne joue.
+#80 LAYOUT CUT « Pack… » ellipsized (« … »)
+#80 LAYOUT CUT « grave ↔ agudo » ellipsized (« … »)
+#80 LAYOUT OVERLAP « ? » over « Preparando los pads listos para tocar… » (9 x 18 dp)
+#80 LAYOUT OVERLAP « 124 » over « Redoble » (27 x 17 dp)
+#80 LAYOUT OVERLAP « 124 » over « 1/16 » (27 x 14 dp)
+#80 LAYOUT OVERLAP « Tempo » over « 1/16 » (32 x 7 dp)
+#80 LAYOUT OVERLAP « 124 » over the touchable « Redoble · 1/16 » (34 x 31 dp)
+#80 LAYOUT OVERLAP « Tempo » over the touchable « Redoble · 1/16 » (43 x 15 dp)
+#80 LAYOUT OVERLAP « Más » over the touchable « Redoble · 1/16 » (28 x 17 dp)
+#80 LAYOUT OVERLAP « REC » over the touchable « Reproducir esta parte Reproducir esta pa » (33 x 20 dp)
+#80 LAYOUT OVERLAP « A » over the touchable « Cambiar de parte » (15 x 23 dp)
+#80 LAYOUT OVERLAP « B » over the touchable « Cambiar de parte » (13 x 23 dp)
+#80 LAYOUT OVERLAP « C » over the touchable « Cambiar de parte » (4 x 23 dp)
+#80 LAYOUT OVERLAP « + » over the touchable « Cuenta atrás: 1 compás » (18 x 22 dp)
+#80 LAYOUT OVERLAP « Preparando los pads listos para tocar… » over the touchable « Plegar » (160 x 27 dp)
+#80 LAYOUT OVERLAP « Preparando los pads listos para tocar… » over the touchable « ¿Qué es “Paso”? » (30 x 23 dp)
+#80 LAYOUT OVERLAP « EFECTOS LIVE » over the touchable « Abrir la Guía plegado » (119 x 19 dp)
+#80 LAYOUT OVERLAP « ? » over the touchable « Abrir la Guía plegado » (9 x 17 dp)
+#80 LAYOUT OVERLAP « Pulsa y mantén » over the touchable « Abrir la Guía plegado » (126 x 19 dp)
+#80 LAYOUT OVERLAP « Filtro » over the touchable « Abrir la Guía plegado » (46 x 9 dp)
+#80 LAYOUT OVERLAP « Filtro » over the touchable « Deshacer » (46 x 17 dp)
+#80 LAYOUT OVERLAP « grave ↔ agudo » over the touchable « Deshacer » (61 x 16 dp)
+#80 LAYOUT OVERLAP « grave ↔ agudo » over the touchable « Rehacer » (26 x 16 dp)
+#80 LAYOUT OVERLAP « Eco » over the touchable « Abrir la Guía plegado » (33 x 10 dp)
+#80 LAYOUT OVERLAP « Eco » over the touchable « Rehacer » (7 x 17 dp)
+#80 LAYOUT OVERLAP « Eco » over the touchable « Reproducir la canción Reproducir la canc » (17 x 17 dp)
+#80 LAYOUT OVERLAP « a la salida » over the touchable « Rehacer » (7 x 21 dp)
+#80 LAYOUT OVERLAP « a la salida » over the touchable « Reproducir la canción Reproducir la canc » (66 x 21 dp)
+#80 LAYOUT OVERLAP « Redoble » over the touchable « Abrir la Guía plegado » (75 x 10 dp)
+#80 LAYOUT OVERLAP « Redoble » over the touchable « Tempo: 124 golpes por minuto Cambiar el  » (42 x 17 dp)
+#80 LAYOUT OVERLAP « Redoble » over the touchable « Más opciones » (24 x 17 dp)
+#80 LAYOUT OVERLAP « 1/16 » over the touchable « Tempo: 124 golpes por minuto Cambiar el  » (32 x 21 dp)
+#80 > attends 10
+#81 ROUTE padlive | MODE simple | EMPREINTE e29eca2c9d | project=p-c349f06e no tuto
+#81 SON Son : rien ne joue.
+#81 > fin
+#81 BENCH-VERDICT ok where=seat.fin
+#81 FIN : fin

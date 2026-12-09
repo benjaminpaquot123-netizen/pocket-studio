@@ -1,0 +1,69 @@
+Écran 24 (588x1278)
+icône (dossier ouvert) ✓ « Il mio progetto 1 Salvato » @ 137,42
+texte « Pro » @ 302,42
+bouton « A » ▾ @ 377,42
+icône ● @ 452,42
+bouton ▶ « questa parte » @ 533,42
+bouton « 100  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Batteria 16 pad » [sélectionné] @ 81,183
+onglet « Voce Microfono » @ 236,183
+onglet « Remix Separa » @ 384,183
+bouton « Synth » @ 505,183
+bouton + «  Traccia » [coupé] @ 566,183
+image → @ 577,184
+texte « Parte: A » @ 61,243
+bouton (horloge et flèche) «  Tieni quello che ho appena suonato » [coupé] @ 294,283
+titre « PASSI: TOM ACUTO » @ 187,374
+bouton « ? » @ 311,374
+bouton « Tutti i pad » @ 470,375
+bouton « 1 » [état « vuoto »] @ 70,458
+bouton [état « vuoto »] @ 133,458
+bouton [état « vuoto »] @ 197,459
+bouton [état « vuoto »] @ 261,459
+bouton « 2 » [état « vuoto »] @ 325,459
+bouton [état « vuoto »] @ 389,459
+bouton [état « vuoto »] @ 453,459
+bouton [état « vuoto »] @ 517,459
+bouton « 3 » [état « vuoto »] @ 70,537
+bouton [état « vuoto »] @ 133,537
+bouton [état « vuoto »] @ 197,538
+bouton [état « vuoto »] @ 261,538
+bouton « 4 » [état « vuoto »] @ 325,538
+bouton [état « vuoto »] @ 389,538
+bouton [état « vuoto »] @ 453,538
+bouton [état « vuoto »] @ 517,538
+bouton « Colpi » [sélectionné] @ 93,623
+bouton « Rullate » @ 211,623
+bouton « Pan » @ 321,623
+bouton « Pitch » @ 423,623
+bouton « Velocity » [coupé] @ 513,623
+texte « tutto » @ 145,707
+texte « 1/2 » @ 221,707
+texte « 1/4 » @ 296,707
+texte « Riempi » @ 74,707
+texte « ⇠ » [désactivé] @ 211,779
+texte « ⇢ » [désactivé] @ 286,779
+texte « Cancella » [désactivé] @ 382,779
+texte « Spostamento » @ 111,779
+texte « Tocca una casella per aggiungere un colpo, fai scorrere il dito per dipingerne diversi. Pressione lunga su un colpo: forza e rullate (×2 a ×8). » @ 294,867
+bouton « 1 battuta » [coupé, sélectionné] @ 228,943
+bouton « 2 » [coupé] @ 341,943
+bouton « 3 » [coupé] @ 422,943
+bouton « 4 » [coupé] @ 503,943
+texte « Lunghezza » [coupé] @ 96,947
+bouton (boussole) « Guida  · Aggiungi un basso 17 % » ⌃ [état « chiuso »] @ 294,990
+icône ↶ « Annulla » @ 72,1062
+icône ↷ « Ripristina » [désactivé] @ 180,1062
+bouton ▶ « il brano » @ 288,1062
+texte « 100 Tempo » @ 402,1062
+icône (trois points reliés) « Condividi » @ 516,1062
+onglet (ligne brisée et points) « Struttura » @ 54,1158
+onglet (touches de piano) « Suoni » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Altro » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

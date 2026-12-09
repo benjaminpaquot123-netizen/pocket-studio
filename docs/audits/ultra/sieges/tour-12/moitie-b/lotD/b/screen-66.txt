@@ -1,0 +1,11 @@
+Écran 66 (588x1278)
+texte « Lo que suena » @ 174,373
+texte « Todo lo que actúa sobre el sonido: efectos, envíos, curvas que se mueven. “Editar” te lleva a donde se ajusta. » @ 294,478
+bouton « Toda la canción » [sélectionné] @ 181,583
+bouton « A » @ 357,583
+texte « Salida general » @ 303,657
+image (curseurs) @ 81,754
+texte « Volumen general » @ 226,718
+bouton « Editar » @ 454,754
+texte « -6,0 dB en la salida general. » @ 237,777
+texte « Cerrar » @ 474,894

@@ -1,0 +1,63 @@
+Écran 24 (588x1278)
+icône (dossier ouvert) ✓ « 我的项目 1 已保存 » @ 185,42
+bouton « 简单 » @ 398,42
+icône ● @ 471,42
+bouton ▶ « 这个段落 » @ 543,42
+bouton « 122  速度 » @ 70,114
+bouton « ? » @ 543,114
+icône « 段落：A » ▾ @ 73,180
+image ▾ @ 0,0
+bouton « 所有打击垫 » [coupé] @ 468,228
+texte « 小节 » @ 63,300
+bouton « ? » @ 105,300
+texte « ◀ » [désactivé] @ 172,300
+bouton « 1 » [sélectionné] @ 253,300
+bouton « 2 » @ 334,300
+texte « ▶ » @ 415,300
+bouton « 跟随 » @ 88,381
+texte « 第 2 小节 · 5 格 → » @ 437,465
+texte « 第 1/2 小节 » @ 106,449
+texte « 录音棚底鼓 » @ 110,478
+bouton « 1 » [état « 打击，力度 100% »] @ 70,548
+bouton [état « 空 »] @ 133,548
+bouton [état « 空 »] @ 197,549
+bouton [état « 空 »] @ 261,549
+bouton « 2 » [état « 打击，力度 100% »] @ 325,549
+bouton [état « 空 »] @ 389,549
+bouton [état « 空 »] @ 453,549
+bouton [état « 空 »] @ 517,549
+bouton « 3 » [état « 打击，力度 100% »] @ 70,627
+bouton [état « 空 »] @ 133,627
+bouton [état « 空 »] @ 197,628
+bouton [état « 空 »] @ 261,628
+bouton « 4 » [état « 打击，力度 100% »] @ 325,628
+bouton [état « 空 »] @ 389,628
+bouton [état « 空 »] @ 453,628
+bouton [état « 空 »] @ 517,628
+texte « 全部 » @ 121,713
+texte « 1/2 » @ 196,713
+texte « 1/4 » @ 271,713
+texte « ⇠ » @ 398,713
+texte « ⇢ » @ 473,713
+texte « 填充 » @ 62,713
+texte « 偏移 » @ 339,713
+texte « 清除 » @ 78,785
+texte « 清空 · 第 1 小节 » @ 201,785
+icône (liste) « 章节 » @ 459,878
+texte « 底鼓：大鼓 第 2/15 章 · 第 2/2 步 · 2/2 · 简单 » @ 222,878
+icône ⌃ @ 531,878
+icône « 轮到你：在“录音棚底鼓”打击垫上，点 2 个小节的虚线格子。 阅读 » ⌃ @ 294,977
+icône ↶ « 撤销 » @ 72,1062
+image ↷ @ 180,1050
+bouton ▶ « 歌曲 » @ 288,1062
+texte « 122 速度 » @ 402,1062
+icône ⋮ « 更多 » @ 516,1062
+onglet (lignes et note) « 我的歌曲 » @ 54,1158
+onglet (quatre carrés) « 节奏 » [sélectionné] @ 174,1158
+onglet (touches de piano) « 键盘 » @ 294,1158
+onglet (curseurs) « 混音 » @ 414,1158
+onglet (trois points reliés) « 分享 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  记一笔 » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « 反馈模式 » @ 162,1248

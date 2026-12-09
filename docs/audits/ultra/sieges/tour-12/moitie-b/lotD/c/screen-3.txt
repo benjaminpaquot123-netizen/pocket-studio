@@ -1,0 +1,6 @@
+Écran 3 (588x1278)
+icône ← @ 54,188
+texte « Semplice o Pro? » @ 330,188
+texte « Come vuoi vedere questo brano? Puoi cambiare quando vuoi con l'etichetta in alto. » @ 294,278
+bouton « Semplice Per iniziare: 5 schede, pulsanti grandi e parole di tutti i giorni. » @ 294,809
+bouton « Pro Per andare oltre: tutti gli strumenti, struttura, suoni, mix e live. » @ 294,1022

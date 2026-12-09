@@ -1,0 +1,52 @@
+Écran 19 (588x1278)
+icône (dossier ouvert) ✓ « 我的项目 1 已保存 » @ 185,42
+bouton « 简单 » @ 398,42
+icône ● @ 471,42
+bouton ▶ « 这个段落 » @ 543,42
+bouton « 122  速度 » @ 70,114
+bouton « ? » @ 543,114
+icône « 段落：A » ▾ @ 73,180
+image ▾ @ 0,0
+bouton « 所有打击垫 » [coupé] @ 468,228
+texte « 录音棚底鼓 · 这里还有 4 个虚线格子 » @ 226,299
+bouton « 1 » [état « 空，虚线：点一下 »] @ 70,383
+bouton [état « 空 »] @ 133,383
+bouton [état « 空 »] @ 197,384
+bouton [état « 空 »] @ 261,384
+bouton « 2 » [état « 空，虚线：点一下 »] @ 325,384
+bouton [état « 空 »] @ 389,384
+bouton [état « 空 »] @ 453,384
+bouton [état « 空 »] @ 517,384
+bouton « 3 » [état « 空，虚线：点一下 »] @ 70,462
+bouton [état « 空 »] @ 133,462
+bouton [état « 空 »] @ 197,463
+bouton [état « 空 »] @ 261,463
+bouton « 4 » [état « 空，虚线：点一下 »] @ 325,463
+bouton [état « 空 »] @ 389,463
+bouton [état « 空 »] @ 453,463
+bouton [état « 空 »] @ 517,463
+texte « 填充 » @ 62,548
+icône (liste) « 章节 » @ 459,624
+texte « 底鼓：大鼓 第 2/15 章 · 第 2/2 步 · 1/2 · 简单 » @ 222,624
+icône ⌄ @ 531,624
+texte « 轮到你了：点“改为 2 小节”。 » @ 178,705
+texte « ▸ 为什么？ » @ 294,747
+bouton ⊕ «   改为 2 小节 » @ 294,813
+bouton ▶ «  听示例 » @ 154,897
+bouton (œil) «  示范给我看 » @ 433,897
+icône ← «  上一步 » @ 87,978
+icône « 下一步  » → @ 500,978
+icône ↶ « 撤销 » @ 72,1062
+image ↷ @ 180,1050
+bouton ▶ « 歌曲 » @ 288,1062
+texte « 122 速度 » @ 402,1062
+icône ⋮ « 更多 » @ 516,1062
+onglet (lignes et note) « 我的歌曲 » @ 54,1158
+onglet (quatre carrés) « 节奏 » [sélectionné] @ 174,1158
+onglet (touches de piano) « 键盘 » @ 294,1158
+onglet (curseurs) « 混音 » @ 414,1158
+onglet (trois points reliés) « 分享 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  记一笔 » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « 反馈模式 » @ 162,1248

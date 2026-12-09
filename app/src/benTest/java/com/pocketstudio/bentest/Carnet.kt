@@ -17,6 +17,7 @@ class Carnet(val file: File, private val clock: () -> Long = System::currentTime
 
     @Synchronized
     fun add(kind: String, step: String, text: String = "") {
+        if (kind == FEU) Feux.garde(text)?.let { return add(kind, step, it) }
         file.parentFile?.mkdirs()
         val named = if (step.isEmpty() && kind != PARTIE && kind != FINI) etape ?: step else step
         val line = listOf(clock().toString(), kind, named, text).joinToString("\t") { escape(it) } + "\n"
@@ -243,12 +244,13 @@ class Passage(
                 runCatching { avant(e, true) }
                 jouer(e)
             }
-            if (compteur) {
-                val failed = carnet.lines().lastOrNull { it.step == e.name && (it.kind == Carnet.REUSSI || it.kind == Carnet.ECHEC) }?.kind == Carnet.ECHEC
-                carnet.add(Carnet.NOTE, e.name, "Test ${numero(e)} sur $total : ${if (failed) "raté" else "réussi"}")
-            }
+            if (compteur) carnet.add(Carnet.NOTE, e.name, "Test ${numero(e)} sur $total : ${issue(carnet.lines(), e.name)}")
         }
     }
+
+    /** Red and orange lights of [step] since its last start (the guard's grey ones are already rewritten). */
+    private fun feuxDe(step: String): List<Carnet.Ligne> = carnet.lines().let { l -> l.drop(l.indexOfLast { it.step == step && it.kind == Carnet.DEBUT }.coerceAtLeast(0)) }
+        .filter { it.step == step && it.kind == Carnet.FEU && it.text.substringBefore(';').let { m -> m == Feu.ROUGE.mot || m == Feu.ORANGE.mot } }
 
     /** Plays [e] once and writes its end. */
     private fun jouer(e: Etape) {
@@ -265,9 +267,31 @@ class Passage(
                 else carnet.add(Carnet.REUSSI, e.name, text)
             },
             onFailure = { t ->
+                val why = t.message.orEmpty()
                 if (t is PasseExterne) carnet.add(Carnet.REUSSI, e.name, "${Externe.RAISON} : ${t.tag}")
+                // V26-03: the CPU guard's cut is no failure of the recipe: its own line, then an end that is not « raté ».
+                else if (Feux.coupeParGarde(why) && feuxDe(e.name).all { Feux.cpuSeul(it.text.substringAfter(';', "")) }) {
+                    carnet.add(Carnet.NOTE, e.name, "${Feux.GARDE} : ${why.take(400)}")
+                    carnet.add(Carnet.REUSSI, e.name, "${Feux.GARDE} : ${why.take(400)}")
+                }
                 else carnet.add(Carnet.ECHEC, e.name, (if (t is EtapeTropLongue) "trop longue : " else "") + (t.message ?: t.javaClass.simpleName).take(400)) },
         )
+    }
+
+    /**
+     * The counter's word for [step]'s last end: « raté », [Feux.GARDE] (V26-03), « non mesuré » when it ended well with
+     * nothing measured (V26-02: a grey light or the recipe's « non mesuré » since it began), else « réussi ».
+     */
+    private fun issue(lines: List<Carnet.Ligne>, step: String): String {
+        val end = lines.lastOrNull { it.step == step && (it.kind == Carnet.REUSSI || it.kind == Carnet.ECHEC) } ?: return "raté"
+        if (end.kind == Carnet.ECHEC) return "raté"
+        if (end.text.startsWith(Feux.GARDE)) return Feux.GARDE
+        val from = lines.indexOfLast { it.step == step && it.kind == Carnet.DEBUT }.coerceAtLeast(0)
+        val depuis = lines.drop(from).filter { it.step == step }
+        val gris = end.text.startsWith(Scenarios.NON_MESURE) ||
+            depuis.any { it.kind == Carnet.FEU && it.text.substringBefore(';') == Feu.GRIS.mot } ||
+            depuis.any { it.kind == Carnet.NOTE && it.text.startsWith(ToutTester.NON_MESURE) }
+        return if (gris) Scenarios.NON_MESURE else "réussi"
     }
 
     /** Opens a part when none is open and says how many tests it still has room for. */

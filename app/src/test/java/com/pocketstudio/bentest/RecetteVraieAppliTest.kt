@@ -111,14 +111,12 @@ class RecetteVraieAppliTest(private val id: String) {
         /** The recipes Robolectric cannot play to the end, each with its precise reason (the phone plays them). */
         val HORS_ROBOLECTRIC: Map<String, String> = mapOf(
             "SEA-83" to WIZ, "DIALOG-07" to WIZ, "TUTOA-47" to WIZ, "SEA-31" to WIZ, "CMA-65" to WIZ, "CMA-91" to WIZ, "DIALOG-65" to WIZ, "SEA-61" to WIZ, "DIALOG-26" to WIZ, "DIALOG-66" to WIZ, "SEA-57" to WIZ, "SEA-58" to WIZ, "SEA-67" to WIZ, "CMA-92" to WIZ,
-            "GRILLE-PAD" to TUTO, "TUTOB-31" to TUTO, "TUTOA-21" to TUTO, "TUTOA-24" to TUTO, "TUTOA-61" to TUTO, "TUTOB-57" to TUTO, "CMA-47" to TUTO, "SONS-49" to TUTO, "TUTOA-16" to TUTO, "DIALOG-94" to TUTO,
-            "LP-28" to PADLIVE, "LP-47" to PADLIVE, "DIALOG-17" to PADLIVE,
+            "TUTOB-31" to TUTO, "TUTOA-21" to TUTO, "TUTOA-24" to TUTO, "TUTOB-57" to TUTO, "CMA-47" to TUTO, "TUTOA-16" to TUTO, "DIALOG-94" to TUTO,
+            "LP-47" to PADLIVE, "DIALOG-17" to PADLIVE,
             "LP-12" to PADLIVE, "LP-29" to PADLIVE, "LP-48" to PADLIVE, "LP-53" to PADLIVE,
             "SEA-64" to SON,
             "SEA-72" to GUIDE,
-            "SEA-16" to POLICE,
             "SEA-01" to BORNES, "SONS-19" to BORNES, "SONS-22" to BORNES, "TUTOA-53" to BORNES,
-            "SEA-70" to PARTAGE,
             "LP-03" to PADLIVE, "LP-35" to PADLIVE, "LP-36" to PADLIVE, "LP-39" to PADLIVE, "LP-46" to PADLIVE, "LP-02" to PADLIVE, "LP-04" to PADLIVE, "LP-05" to PADLIVE, "LP-32" to PADLIVE, "LP-09" to PADLIVE,
             "CMA-103" to SON, "LP-22" to SON, "DIALOG-16" to SON, "CMA-85" to SON, "CMA-89" to SON, "SONS-77" to SON,
             "DIALOG-78" to WIZ, "DIALOG-02" to WIZ, "DIALOG-104" to WIZ, "CMA-99" to WIZ, "DIALOG-73" to WIZ,
@@ -127,17 +125,13 @@ class RecetteVraieAppliTest(private val id: String) {
             "SONS-21" to PROJET, "SONS-33" to PROJET, "SONS-44" to PROJET, "SONS-42" to PROJET, "SONS-43" to PROJET, "SONS-53" to PROJET, "CMA-39" to PROJET,
             "CMA-04" to REMIX, "CMA-05" to REMIX, "CMA-06" to REMIX, "CMA-13" to REMIX, "CMA-08" to REMIX, "CMA-11" to REMIX, "CMA-14" to REMIX,
             "CMA-10" to REMIX, "CMA-16" to REMIX, "CMA-17" to REMIX, "DIALOG-53" to REMIX, "DIALOG-57" to REMIX, "DIALOG-54" to REMIX,
-            "DIALOG-62" to IDLE,
         )
         private const val WIZ = "the assistant's song generation never ends under Robolectric (no engine, no render thread)"
         private const val TUTO = "the tutorial panel needs the tutorial's assets and timers, absent here"
         private const val PADLIVE = "the Pad Live screen needs the engine's live session, absent here"
         private const val SON = "it listens to or records the engine's real output"
         private const val GUIDE = "the guided-song cards and the style packs need the downloaded packs"
-        private const val POLICE = "it reads the phone's system font size"
         private const val BORNES = "the node's window bounds read empty under Robolectric (« pos »/« fixe »)"
-        private const val IDLE = "an endless animation: Compose never gets idle under Robolectric"
-        private const val PARTAGE = "it opens another app (the share sheet)"
         private const val REMIX = "the remix screen needs a downloaded song, absent here"
         private const val PROJET = "it reads notes of a song the test's empty project does not have (piano roll, acid line)"
 

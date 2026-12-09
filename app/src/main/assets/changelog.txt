@@ -1,5 +1,4 @@
-BenStudio Test v25 : le robot fait le boulot. Urgan : « Bonne proposition fait force de respect. »
-- Le robot joue et juge tout seul 112 contrôles sur 134.
-- Retour au menu sans tout recommencer.
-- Le verdict du rapport suit enfin le feu.
-- Sons, Mix et Live plus fluides.
+BenStudio Test v26 : on ne refait pas ce qui marche. Karadoc : « On tombe sur le fric, comme ça, du premier coup ! On s'est même pas fait un cor au pied ! »
+- Les 5 contrôles réussis en v25 sont rangés.
+- Il en reste 129, dont 107 joués par le robot.
+- Les 7 ratés de la v25 sont toujours là, pour revoir s'ils passent.

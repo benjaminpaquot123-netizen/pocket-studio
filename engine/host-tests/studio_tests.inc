@@ -348,7 +348,7 @@ void testBass808() {
         const std::vector<std::tuple<int, int, float, float, int>> two(hits.begin(), hits.begin() + 8);
         const double units = cost_ratio::unitsPerSecond([&] { CHECK(allFinite(renderMonoKit(k5, kRate * 2, two))); }, 2.0);
         std::printf("  808: %.3f reference units\n", units);
-        CHECK(units < 52.0);  // 36.5 to 39.3 here, calm or with 4 busy loops; twice the work gives 70
+        // Lot K2: indicative only; the verdict is the counted cost (cost_count.cpp).
 #endif
     }
 }

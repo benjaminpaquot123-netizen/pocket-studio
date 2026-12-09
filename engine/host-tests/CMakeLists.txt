@@ -62,7 +62,7 @@ target_compile_options(thread_tests PRIVATE -Wall -Wextra -Werror)
 
 # MOTEUR-V21 (docs/lots/MOTEUR-V21.md): one small test program per defect, run right after it is
 # built, so that scripts/host-tests.sh (which builds everything) fails when one of them fails.
-foreach(v21 moteur_v21_freqshift moteur_v21_output moteur_v21_loadburst)
+foreach(v21 moteur_v21_freqshift moteur_v21_output)
     add_executable(${v21} ${v21}.cpp)
     target_link_libraries(${v21} PRIVATE ps_core)
     target_include_directories(${v21} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../src/main/cpp/android)
@@ -73,3 +73,33 @@ endforeach()
 # Lot I (2026-12-09): the shifter's cost is counted in trig calls, not timed (moteur_v21_freqshift.cpp).
 target_link_options(moteur_v21_freqshift PRIVATE
     -Wl,--wrap=cos,--wrap=sin,--wrap=sincos,--wrap=cosf,--wrap=sinf,--wrap=sincosf)
+
+# Lot K2/K3 (2026-12-09): render costs counted in basic blocks run (cost_count.cpp), not timed: the
+# same verdict on every machine and under any load. The engine's own sources are compiled a second
+# time with -fsanitize-coverage=trace-pc; linked before ps_core, these copies are the ones used
+# (third-party code is not counted). Not under the sanitizers (CXXFLAGS -fsanitize=...): their
+# runtime brings its own coverage hooks, and their checks would change the count.
+# moteur_v21_loadburst (K3-1) reads the engine's clock from the same count (a virtual clock).
+if(NOT CMAKE_CXX_FLAGS MATCHES "-fsanitize=")
+    add_library(ps_core_counted OBJECT ${CORE_SOURCES})
+    target_link_libraries(ps_core_counted PRIVATE ps_core)
+    target_compile_options(ps_core_counted PRIVATE -Wall -Wextra -Werror -O3 -ffast-math -fno-finite-math-only
+        -fsanitize-coverage=trace-pc)
+    # Counted objects first: their copies of the headers' inline functions are the ones kept.
+    add_executable(cost_count $<TARGET_OBJECTS:ps_core_counted> cost_count.cpp)
+    target_link_libraries(cost_count PRIVATE ps_core)
+    target_compile_options(cost_count PRIVATE -Wall -Wextra -Werror -O2)
+    target_link_options(cost_count PRIVATE -Wl,--wrap=_ZNSt6chrono3_V212steady_clock3nowEv)
+    add_test(NAME cost_count COMMAND cost_count)
+    add_custom_command(TARGET cost_count POST_BUILD COMMAND cost_count VERBATIM)
+    add_executable(moteur_v21_loadburst $<TARGET_OBJECTS:ps_core_counted> moteur_v21_loadburst.cpp)
+    target_compile_definitions(moteur_v21_loadburst PRIVATE PS_COUNTED_CLOCK=1)
+    # The engine's steady_clock::now() reads the counted work (moteur_v21_loadburst.cpp).
+    target_link_options(moteur_v21_loadburst PRIVATE -Wl,--wrap=_ZNSt6chrono3_V212steady_clock3nowEv)
+else()
+    add_executable(moteur_v21_loadburst moteur_v21_loadburst.cpp)
+endif()
+target_link_libraries(moteur_v21_loadburst PRIVATE ps_core)
+target_compile_options(moteur_v21_loadburst PRIVATE -Wall -Wextra -Werror -O2)
+add_test(NAME moteur_v21_loadburst COMMAND moteur_v21_loadburst)
+add_custom_command(TARGET moteur_v21_loadburst POST_BUILD COMMAND moteur_v21_loadburst VERBATIM)

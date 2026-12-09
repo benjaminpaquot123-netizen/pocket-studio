@@ -322,3 +322,18 @@
 #58 LAYOUT CONTRAST « Acid 303 » 4.42:1 (needs 4.5:1, 13 sp)
 #58 > touche 54 1158
 #58 DOIGT tab_simple_Morceau « Mijn nummer »
+#59 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 8dfe4fc762 | project=p-47ffac60 no tuto
+#59 SON Son : le morceau joue (partie « F »).
+#59 LAYOUT CONTRAST « 8 maten  ·  speelt » 3.03:1 (needs 4.5:1, 14 sp)
+#59 > glisse 294 900 294 200
+#59 DOIGT add_part_6 « + G »
+#60 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 2da47477b8 | project=p-47ffac60 no tuto
+#60 SON Son : le morceau joue (partie « G »).
+#60 LAYOUT OVERLAP « F » over the touchable « Tempo: 120 tellen per minuut Tempo wijzi » (11 x 4 dp)
+#60 LAYOUT CONTRAST « 8 maten  ·  speelt » 4.40:1 (needs 4.5:1, 14 sp)
+#60 > glisse 294 900 294 400
+#60 DOIGT song_what_plays «   Wat speelt in G »
+#61 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 1ac40a9ccf | project=p-47ffac60 no tuto
+#61 SON Son : le morceau joue (partie « G »).
+#61 > touche 294 876
+#61 DOIGT song_what_plays «   Wat speelt in G »

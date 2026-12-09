@@ -1,0 +1,71 @@
+Écran 59 (588x1278)
+icône (dossier ouvert) ✓ « Mijn project 1 Opgeslagen » @ 168,42
+bouton « Eenvoudig » @ 381,42
+icône ● @ 471,42
+bouton ▶ « dit deel » @ 543,42
+bouton « 120  Tempo » @ 83,114
+icône « F maat 48/64 » ▾ @ 249,114
+bouton « ? » @ 543,114
+icône ▶ [coupé] @ 78,149
+texte « B 8 maten » [coupé] @ 192,149
+icône ▶ @ 78,209
+texte « C 8 maten » @ 192,209
+icône − [désactivé] @ 306,209
+icône + @ 438,209
+icône ⋮ @ 510,209
+texte « × 1 » @ 372,209
+icône ▶ @ 78,305
+texte « D 8 maten » @ 192,305
+icône − [désactivé] @ 306,305
+icône + @ 438,305
+icône ⋮ @ 510,305
+texte « × 1 » @ 372,305
+icône ▶ @ 78,401
+texte « E 8 maten » @ 192,401
+icône − [désactivé] @ 306,401
+icône + @ 438,401
+icône ⋮ @ 510,401
+texte « × 1 » @ 372,401
+icône ▶ @ 78,498
+texte « F 8 maten  ·  speelt » @ 192,498
+icône − [désactivé] @ 306,498
+icône + @ 438,498
+icône ⋮ @ 510,498
+texte « × 1 » @ 372,498
+icône ▶ @ 78,596
+texte « G 8 maten  ·  hierna » @ 192,596
+icône − [désactivé] @ 306,596
+icône + @ 438,596
+icône ⋮ @ 510,596
+texte « × 1 » @ 372,596
+icône ▶ @ 78,693
+texte « H 8 maten » @ 192,693
+icône − [désactivé] @ 306,693
+icône + @ 438,693
+icône ⋮ @ 510,693
+texte « × 1 » @ 372,693
+texte « Toevoegen: » @ 100,762
+bouton « + A » @ 96,825
+bouton « + B » @ 212,825
+bouton « + C » @ 329,825
+bouton « + D » @ 446,825
+bouton « + E » @ 95,906
+bouton « + F » @ 209,906
+bouton « + G » @ 325,906
+bouton « + H » @ 443,906
+bouton « + Nieuw deel (kopie van F) » [coupé] @ 214,952
+bouton (boussole) « Gids  · Haal dingen weg om het verlangen op te bouwen 53 % » ⌃ [état « ingeklapt »] @ 294,990
+icône ↶ « Ongedaan maken » @ 80,1062
+image ↷ @ 196,1052
+bouton ■ « het nummer » @ 306,1062
+texte « 120 Tempo » @ 423,1062
+icône ⋮ « Meer » @ 526,1062
+onglet (lignes et note) « Mijn nummer » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Ritme » @ 174,1158
+onglet (touches de piano) « Klavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Delen » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noteren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedbackmodus » @ 162,1248

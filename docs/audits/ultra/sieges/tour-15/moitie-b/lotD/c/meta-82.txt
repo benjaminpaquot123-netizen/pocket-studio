@@ -1,0 +1,2 @@
+route=dialogue:song_chords_sheet
+nouvelle=1

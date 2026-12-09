@@ -1,0 +1,42 @@
+Écran 96 (588x1278)
+icône (dossier ouvert) ✓ « 我的项目 1 已保存 » @ 185,42
+bouton « 简单 » @ 398,42
+icône ● @ 471,42
+bouton ■ « 这个段落 » @ 543,42
+bouton « 132  速度 » @ 70,114
+icône (flèches en boucle) « A 循环中 第 1/8 小节 » [désactivé] @ 236,114
+bouton « ? » @ 543,114
+bouton « 贝斯 Plaits » @ 62,186
+bouton « 和弦 短音色 » @ 173,186
+bouton « 旋律 滤波旋律 » ⋮ @ 313,186
+icône ♪ « 音色 » @ 453,186
+bouton «  音轨 » + [coupé] @ 540,186
+image → @ 577,187
+icône « 段落：A » ▾ @ 73,264
+dessin « B♭5 » @ 69,304
+dessin « A5 » @ 69,313
+dessin « 音符网格：28 个音符 » [coupé] @ 321,309
+texte « 你的第一段：律动，你的基本循环 第 8/15 章 · 第 1/2 步 · 简单 » @ 222,366
+icône (liste) « 章节 » @ 459,366
+icône ⌄ @ 531,366
+texte « 已听过你的结果。现在听一下示例，完成这一步。 » @ 252,444
+texte « 先听几秒你的循环，再听示例：这就是你的“律动”（乐手们把让人想动起来的循环叫做律动）。这个不停的底鼓和这段转个不停的 乐句，就是 techno。
+乐句：一小段反复出现的乐句。 » @ 294,559
+bouton ■ «   停止 » @ 294,813
+bouton ▶ «  听示例 » @ 294,897
+icône ← «  上一步 » @ 87,978
+icône « 下一步  » → @ 500,978
+icône ↶ « 撤销 » @ 72,1062
+image ↷ @ 180,1050
+bouton ■ « 歌曲 » @ 288,1062
+texte « 132 速度 » @ 402,1062
+icône ⋮ « 更多 » @ 516,1062
+onglet (lignes et note) « 我的歌曲 » @ 54,1158
+onglet (quatre carrés) « 节奏 » @ 174,1158
+onglet (touches de piano) « 键盘 » [sélectionné] @ 294,1158
+onglet (curseurs) « 混音 » @ 414,1158
+onglet (trois points reliés) « 分享 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  记一笔 » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « 反馈模式 » @ 162,1248

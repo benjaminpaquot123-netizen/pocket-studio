@@ -1,0 +1,73 @@
+Écran 55 (588x1278)
+icône (dossier ouvert) ✓ « Il mio progetto 1 Salvato » @ 137,42
+texte « Pro » @ 302,42
+bouton « A » ▾ @ 377,42
+icône ● @ 452,42
+bouton ■ « questa parte » @ 533,42
+bouton « 100  BPM » @ 73,114
+icône (flèches en boucle) « A in loop batt. 3/4 » [désactivé] @ 235,114
+bouton « ? » @ 543,114
+onglet « Voce Microfono » [coupé] @ 52,186
+onglet « Remix Separa » @ 154,186
+bouton « Synth » ⋮ @ 296,186
+icône ♪ « Suono » @ 441,186
+bouton « Basso rotondo » [coupé] @ 540,186
+image ← @ 10,187
+image → @ 577,187
+texte « Parte: A » @ 61,249
+bouton « Tastiera » [sélectionné] @ 84,324
+bouton « Note » @ 208,324
+icône (poubelle et traits) «  Svuota » @ 499,324
+texte « La tua take: 4 note » @ 125,405
+bouton « Tieni » @ 108,468
+bouton « Rimetti a tempo » @ 294,468
+bouton « Rifai » @ 479,468
+titre « TASTIERA » @ 137,594
+bouton « ? » @ 211,594
+icône − @ 352,594
+icône + @ 510,594
+texte « Ottava 3 » @ 431,594
+bouton « Accordi » @ 106,678
+bouton « Pad accordi » @ 265,678
+bouton « 2 ottave » [sélectionné] @ 107,762
+bouton « 1 ottava » @ 245,762
+bouton « Scala » @ 371,762
+bouton « Do » [coupé] @ 60,882
+bouton @ 77,878
+bouton [coupé] @ 96,882
+bouton @ 113,878
+bouton [coupé] @ 132,882
+bouton [coupé] @ 168,882
+bouton @ 185,878
+bouton [coupé] @ 204,882
+bouton @ 221,878
+bouton [coupé] @ 240,882
+bouton @ 257,878
+bouton [coupé] @ 276,882
+bouton « Do » [coupé] @ 312,882
+bouton @ 329,878
+bouton [coupé] @ 348,882
+bouton @ 365,878
+bouton [coupé] @ 384,882
+bouton [coupé] @ 420,882
+bouton @ 437,878
+bouton [coupé] @ 456,882
+bouton @ 473,878
+bouton [coupé] @ 492,882
+bouton @ 509,878
+bouton [coupé] @ 528,882
+bouton (boussole) « Guida  · Fai una seconda parte 31 % » ⌃ [état « chiuso »] @ 294,990
+icône ↶ « Annulla » @ 72,1062
+icône ↷ « Ripristina » [désactivé] @ 180,1062
+bouton ■ « il brano » @ 288,1062
+texte « 100 Tempo » @ 402,1062
+icône (trois points reliés) « Condividi » @ 516,1062
+onglet (ligne brisée et points) « Struttura » @ 54,1158
+onglet (touches de piano) « Suoni » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Altro » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

@@ -1,0 +1,22 @@
+Écran 37 (588x1278)
+icône ✕ @ 534,528
+texte « 第 16 下 » @ 261,528
+texte « 力度 » @ 47,606
+bouton « 强 » [sélectionné] @ 117,606
+bouton « 中 » @ 195,606
+bouton « 柔和 » @ 283,606
+texte « 第 16 下的时值偏移 » @ 265,663
+texte « +0 ms » @ 537,663
+curseur [état « +0 ms », à 50 %, poignée @ 297,721] @ 297,721
+texte « 滚奏 » @ 47,799
+bouton « ×1 » [sélectionné] @ 117,799
+bouton « ×2 » @ 198,799
+bouton « ×3 » @ 281,799
+bouton « ×4 » @ 365,799
+bouton « ×6 » @ 448,799
+bouton « ×8 » @ 531,799
+texte « 三连音 » @ 57,856
+bouton « 2 格 3 下 » [désactivé] @ 91,914
+bouton « ↗ 上升 » [désactivé] @ 81,992
+bouton « 均匀 » [désactivé, sélectionné] @ 190,992
+bouton « ↘ 下降 » [désactivé] @ 298,992

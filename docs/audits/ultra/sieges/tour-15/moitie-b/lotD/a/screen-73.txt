@@ -1,0 +1,73 @@
+Écran 73 (588x1278)
+icône (dossier ouvert) ✓ « 我的项目 1 已保存 » @ 185,42
+bouton « 简单 » @ 398,42
+icône ● @ 471,42
+bouton ▶ « 这个段落 » @ 543,42
+bouton « 132  速度 » @ 70,114
+bouton « ? » @ 543,114
+bouton « 贝斯 Plaits » @ 62,186
+bouton « 和弦 短音色 » ⋮ @ 191,186
+icône ♪ « 音色 » @ 322,186
+bouton + «  音轨 » @ 457,186
+icône « 段落：A » ▾ @ 73,264
+bouton « ✏ 绘制 » [coupé, sélectionné] @ 101,304
+bouton « ⬚ 选择 » [coupé] @ 226,304
+bouton « 查看全部 » [coupé] @ 359,304
+texte « − » [coupé] @ 515,307
+texte « − » @ 134,366
+texte « + » @ 283,366
+texte « 循环 » @ 62,366
+texte « 8 小节 » @ 209,366
+texte «   音符 » @ 361,366
+bouton « 1/16 » @ 439,366
+bouton « 1/8 » [coupé, sélectionné] @ 519,366
+bouton « 和弦 » [sélectionné] @ 88,447
+bouton « 幽灵贝斯 » @ 204,447
+texte « 对齐 50% » @ 340,447
+texte « 100% » @ 458,447
+texte « 清除 » [coupé] @ 527,447
+bouton « 和弦 · 第 1/8 小节 所有虚线音符都放好了 » @ 294,528
+texte « 小节 » @ 69,587
+bouton « 1 » @ 321,597
+dessin « C5 » [coupé] @ 69,634
+dessin « B4 » @ 69,642
+dessin « B♭4 » @ 69,651
+dessin « A4 » @ 69,660
+dessin « A♭4 » @ 69,669
+dessin « G4 » @ 69,678
+dessin « G♭4 » @ 69,687
+dessin « F4 » @ 69,696
+dessin « E4 » @ 69,705
+dessin « E♭4 » @ 69,714
+dessin « D4 » @ 69,723
+dessin « D♭4 » @ 69,732
+dessin « C4 » @ 69,741
+dessin « B3 » @ 69,750
+dessin « B♭3 » @ 69,759
+dessin « A3 » @ 69,768
+dessin « A♭3 » @ 69,777
+dessin « G3 » @ 69,786
+dessin « G♭3 » @ 69,795
+dessin « F3 » @ 69,804
+dessin « E3 » @ 69,813
+dessin « E♭3 » @ 69,822
+dessin « D3 » [coupé] @ 69,828
+dessin « 音符网格：6 个音符 » [coupé] @ 321,730
+icône (liste) « 章节 » @ 459,878
+texte « 短促和弦（短短一下的和弦） 第 6/15 章 · 第 1/3 步 · 2/2 · 简单 » @ 222,878
+icône ⌃ @ 531,878
+icône (rond coché) « 成功 下一步 » → @ 294,977
+icône ↶ « 撤销 » @ 72,1062
+image ↷ @ 180,1050
+bouton ▶ « 歌曲 » @ 288,1062
+texte « 132 速度 » @ 402,1062
+icône ⋮ « 更多 » @ 516,1062
+onglet (lignes et note) « 我的歌曲 » @ 54,1158
+onglet (quatre carrés) « 节奏 » @ 174,1158
+onglet (touches de piano) « 键盘 » [sélectionné] @ 294,1158
+onglet (curseurs) « 混音 » @ 414,1158
+onglet (trois points reliés) « 分享 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  记一笔 » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « 反馈模式 » @ 162,1248

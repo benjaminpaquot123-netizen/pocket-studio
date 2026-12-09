@@ -1,0 +1,291 @@
+Écran 18 (588x1278)
+icône (dossier ouvert) ✓ « Il mio progetto 1 Salvato » @ 137,42
+texte « Pro » @ 302,42
+bouton « A » ▾ @ 377,42
+icône ● @ 452,42
+bouton ▶ « questa parte » @ 533,42
+bouton « 100  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Batteria 16 pad » [sélectionné] @ 81,183
+onglet « Voce Microfono » @ 236,183
+onglet « Remix Separa » @ 384,183
+bouton « Synth » @ 505,183
+bouton + «  Traccia » [coupé] @ 566,183
+image → @ 577,184
+texte « Parte: A » @ 61,243
+bouton ● «  Registra i miei pad » [coupé] @ 202,291
+icône (chronomètre) «  1 » [coupé] @ 442,291
+icône (horloge et flèche) [désactivé, coupé] @ 534,288
+titre « PASSI: TUTTI I PAD » @ 186,390
+bouton « ? » @ 308,390
+bouton « Tutti i pad » [sélectionné] @ 470,391
+texte « Kick » @ 96,456
+bouton [sélectionné] @ 163,455
+bouton @ 187,455
+bouton @ 211,455
+bouton @ 235,455
+bouton [sélectionné] @ 260,455
+bouton @ 285,455
+bouton @ 310,455
+bouton @ 335,455
+bouton [sélectionné] @ 360,455
+bouton @ 385,455
+bouton @ 410,455
+bouton @ 435,455
+bouton [sélectionné] @ 460,455
+bouton @ 485,455
+bouton @ 510,455
+bouton @ 535,455
+texte « Kick 2 » @ 96,492
+bouton @ 163,491
+bouton @ 187,491
+bouton @ 211,491
+bouton @ 235,491
+bouton @ 260,491
+bouton @ 285,491
+bouton @ 310,491
+bouton @ 335,491
+bouton @ 360,491
+bouton @ 385,491
+bouton @ 410,491
+bouton @ 435,491
+bouton @ 460,491
+bouton @ 485,491
+bouton @ 510,491
+bouton @ 535,491
+texte « Rullante » @ 96,528
+bouton @ 163,527
+bouton @ 187,527
+bouton @ 211,527
+bouton @ 235,527
+bouton [sélectionné] @ 260,527
+bouton @ 285,527
+bouton @ 310,527
+bouton @ 335,527
+bouton @ 360,527
+bouton @ 385,527
+bouton @ 410,527
+bouton @ 435,527
+bouton [sélectionné] @ 460,527
+bouton @ 485,527
+bouton @ 510,527
+bouton @ 535,527
+texte « Rullante 2 » @ 96,564
+bouton @ 163,563
+bouton @ 187,563
+bouton @ 211,563
+bouton @ 235,563
+bouton @ 260,563
+bouton @ 285,563
+bouton @ 310,563
+bouton @ 335,563
+bouton @ 360,563
+bouton @ 385,563
+bouton @ 410,563
+bouton @ 435,563
+bouton @ 460,563
+bouton @ 485,563
+bouton @ 510,563
+bouton @ 535,563
+texte « Clap » @ 96,600
+bouton @ 163,599
+bouton @ 187,599
+bouton @ 211,599
+bouton @ 235,599
+bouton @ 260,599
+bouton @ 285,599
+bouton @ 310,599
+bouton @ 335,599
+bouton @ 360,599
+bouton @ 385,599
+bouton @ 410,599
+bouton @ 435,599
+bouton @ 460,599
+bouton @ 485,599
+bouton @ 510,599
+bouton @ 535,599
+texte « Hi-hat » @ 96,636
+bouton @ 163,635
+bouton @ 187,635
+bouton @ 211,635
+bouton @ 235,635
+bouton @ 260,635
+bouton @ 285,635
+bouton @ 310,635
+bouton @ 335,635
+bouton @ 360,635
+bouton @ 385,635
+bouton @ 410,635
+bouton @ 435,635
+bouton @ 460,635
+bouton @ 485,635
+bouton @ 510,635
+bouton @ 535,635
+texte « Hi-hat aperto » @ 96,672
+bouton @ 163,671
+bouton @ 187,671
+bouton @ 211,671
+bouton @ 235,671
+bouton @ 260,671
+bouton @ 285,671
+bouton @ 310,671
+bouton @ 335,671
+bouton @ 360,671
+bouton @ 385,671
+bouton @ 410,671
+bouton @ 435,671
+bouton @ 460,671
+bouton @ 485,671
+bouton @ 510,671
+bouton @ 535,671
+texte « Tom grave » @ 96,708
+bouton @ 163,707
+bouton @ 187,707
+bouton @ 211,707
+bouton @ 235,707
+bouton @ 260,707
+bouton @ 285,707
+bouton @ 310,707
+bouton @ 335,707
+bouton @ 360,707
+bouton @ 385,707
+bouton @ 410,707
+bouton @ 435,707
+bouton @ 460,707
+bouton @ 485,707
+bouton @ 510,707
+bouton @ 535,707
+texte « Tom medio » @ 96,744
+bouton @ 163,743
+bouton @ 187,743
+bouton @ 211,743
+bouton @ 235,743
+bouton @ 260,743
+bouton @ 285,743
+bouton @ 310,743
+bouton @ 335,743
+bouton @ 360,743
+bouton @ 385,743
+bouton @ 410,743
+bouton @ 435,743
+bouton @ 460,743
+bouton @ 485,743
+bouton @ 510,743
+bouton @ 535,743
+texte « Tom acuto » @ 96,780
+bouton @ 163,779
+bouton @ 187,779
+bouton @ 211,779
+bouton @ 235,779
+bouton @ 260,779
+bouton @ 285,779
+bouton @ 310,779
+bouton @ 335,779
+bouton @ 360,779
+bouton @ 385,779
+bouton @ 410,779
+bouton @ 435,779
+bouton @ 460,779
+bouton @ 485,779
+bouton @ 510,779
+bouton @ 535,779
+texte « Rim » @ 96,816
+bouton @ 163,815
+bouton @ 187,815
+bouton @ 211,815
+bouton @ 235,815
+bouton @ 260,815
+bouton @ 285,815
+bouton @ 310,815
+bouton @ 335,815
+bouton @ 360,815
+bouton @ 385,815
+bouton @ 410,815
+bouton @ 435,815
+bouton @ 460,815
+bouton @ 485,815
+bouton @ 510,815
+bouton @ 535,815
+texte « Cowbell » @ 96,852
+bouton @ 163,851
+bouton @ 187,851
+bouton @ 211,851
+bouton @ 235,851
+bouton @ 260,851
+bouton @ 285,851
+bouton @ 310,851
+bouton @ 335,851
+bouton @ 360,851
+bouton @ 385,851
+bouton @ 410,851
+bouton @ 435,851
+bouton @ 460,851
+bouton @ 485,851
+bouton @ 510,851
+bouton @ 535,851
+texte « Piatto » @ 96,888
+bouton @ 163,887
+bouton @ 187,887
+bouton @ 211,887
+bouton @ 235,887
+bouton @ 260,887
+bouton @ 285,887
+bouton @ 310,887
+bouton @ 335,887
+bouton @ 360,887
+bouton @ 385,887
+bouton @ 410,887
+bouton @ 435,887
+bouton @ 460,887
+bouton @ 485,887
+bouton @ 510,887
+bouton @ 535,887
+texte « Shaker » @ 96,924
+bouton @ 163,923
+bouton @ 187,923
+bouton @ 211,923
+bouton @ 235,923
+bouton @ 260,923
+bouton @ 285,923
+bouton @ 310,923
+bouton @ 335,923
+bouton @ 360,923
+bouton @ 385,923
+bouton @ 410,923
+bouton @ 435,923
+bouton @ 460,923
+bouton @ 485,923
+bouton @ 510,923
+bouton @ 535,923
+texte « Conga » [coupé] @ 96,951
+bouton [coupé] @ 163,948
+bouton [coupé] @ 187,948
+bouton [coupé] @ 211,948
+bouton [coupé] @ 235,948
+bouton [coupé] @ 260,948
+bouton [coupé] @ 285,948
+bouton [coupé] @ 310,948
+bouton [coupé] @ 335,948
+bouton [coupé] @ 360,948
+bouton [coupé] @ 385,948
+bouton [coupé] @ 410,948
+bouton [coupé] @ 435,948
+bouton [coupé] @ 460,948
+bouton [coupé] @ 485,948
+bouton [coupé] @ 510,948
+bouton [coupé] @ 535,948
+bouton (boussole) « Guida  · Aggiungi un basso 17 % » ⌃ [état « chiuso »] @ 294,990
+icône ↶ « Annulla » @ 72,1062
+icône ↷ « Ripristina » [désactivé] @ 180,1062
+bouton ▶ « il brano » @ 288,1062
+texte « 100 Tempo » @ 402,1062
+icône (trois points reliés) « Condividi » @ 516,1062
+onglet (ligne brisée et points) « Struttura » @ 54,1158
+onglet (touches de piano) « Suoni » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Altro » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

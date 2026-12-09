@@ -1,0 +1,57 @@
+Écran 69 (588x1278)
+icône (dossier ouvert) ✓ « 我的项目 1 已保存 » @ 185,42
+bouton « 简单 » @ 398,42
+icône ● @ 471,42
+bouton ▶ « 这个段落 » @ 543,42
+bouton « 132  速度 » @ 70,114
+bouton « ? » @ 543,114
+bouton « 贝斯 Plaits » ⋮ @ 80,186
+icône ♪ « 音色 » @ 210,186
+bouton + «  音轨 » @ 345,186
+icône « 段落：A » ▾ @ 73,264
+texte « 对齐 50% » @ 340,351
+texte « 100% » @ 458,351
+texte « 清除 » [coupé] @ 527,351
+bouton « 和弦 » @ 88,351
+bouton « 幽灵贝斯 » @ 204,351
+texte « 小节 » @ 69,410
+bouton « 4 » @ 321,420
+dessin « E♭6 » [coupé] @ 69,454
+dessin « D6 » @ 69,460
+dessin « D♭6 » @ 69,469
+dessin « C6 » @ 69,478
+dessin « B5 » @ 69,487
+dessin « B♭5 » @ 69,496
+dessin « A5 » @ 69,505
+dessin « A♭5 » @ 69,514
+dessin « G5 » @ 69,523
+dessin « G♭5 » @ 69,532
+dessin « F5 » @ 69,541
+dessin « E5 » @ 69,550
+dessin « E♭5 » @ 69,559
+dessin « D5 » @ 69,568
+dessin « D♭5 » [coupé] @ 69,574
+dessin « 音符网格：64 个音符 » [coupé] @ 321,514
+icône (liste) « 章节 » @ 459,624
+texte « 短促和弦（短短一下的和弦） 第 6/15 章 · 第 1/3 步 · 1/2 · 简单 » @ 222,624
+icône ⌄ @ 531,624
+texte « 轮到你了：点“创建和弦音轨”。 » @ 188,705
+bouton ⊕ «   创建和弦音轨 » @ 294,813
+bouton ▶ «  听示例 » @ 154,897
+bouton (œil) «  示范给我看 » @ 433,897
+icône ← «  上一步 » @ 87,978
+icône « 下一步  » → @ 500,978
+icône ↶ « 撤销 » @ 72,1062
+image ↷ @ 180,1050
+bouton ▶ « 歌曲 » @ 288,1062
+texte « 132 速度 » @ 402,1062
+icône ⋮ « 更多 » @ 516,1062
+onglet (lignes et note) « 我的歌曲 » @ 54,1158
+onglet (quatre carrés) « 节奏 » @ 174,1158
+onglet (touches de piano) « 键盘 » [sélectionné] @ 294,1158
+onglet (curseurs) « 混音 » @ 414,1158
+onglet (trois points reliés) « 分享 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  记一笔 » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « 反馈模式 » @ 162,1248

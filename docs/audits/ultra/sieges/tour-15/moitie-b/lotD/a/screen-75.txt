@@ -1,0 +1,66 @@
+Écran 75 (588x1278)
+icône (dossier ouvert) ✓ « 我的项目 1 已保存 » @ 185,42
+bouton « 简单 » @ 398,42
+icône ● @ 471,42
+bouton ▶ « 这个段落 » @ 543,42
+bouton « 132  速度 » @ 70,114
+bouton « ? » @ 543,114
+bouton « 贝斯 Plaits » @ 62,186
+bouton « 和弦 短音色 » ⋮ @ 191,186
+icône ♪ « 音色 » @ 322,186
+bouton + «  音轨 » @ 457,186
+icône « 段落：A » ▾ @ 73,264
+bouton « 和弦 · 第 1/8 小节 所有虚线音符都放好了 » @ 294,336
+texte « 小节 » @ 69,395
+bouton « 1 » @ 321,405
+dessin « B♭3 » [coupé] @ 69,439
+dessin « A3 » @ 69,445
+dessin « A♭3 » @ 69,454
+dessin « G3 » @ 69,463
+dessin « G♭3 » @ 69,472
+dessin « F3 » @ 69,481
+dessin « E3 » @ 69,490
+dessin « E♭3 » @ 69,499
+dessin « D3 » @ 69,508
+dessin « D♭3 » @ 69,517
+dessin « C3 » @ 69,526
+dessin « B2 » @ 69,535
+dessin « B♭2 » @ 69,544
+dessin « A2 » @ 69,553
+dessin « A♭2 » @ 69,562
+dessin « G2 » @ 69,571
+dessin « G♭2 » @ 69,580
+dessin « F2 » @ 69,589
+dessin « E2 » @ 69,598
+dessin « E♭2 » @ 69,607
+dessin « D2 » @ 69,616
+dessin « D♭2 » @ 69,625
+dessin « C2 » @ 69,634
+dessin « B1 » @ 69,643
+dessin « B♭1 » @ 69,652
+dessin « A1 » [coupé] @ 69,657
+dessin « 音符网格：18 个音符 » [coupé] @ 321,548
+texte « 短促和弦（短短一下的和弦） 第 6/15 章 · 第 2/3 步 · 2/2 · 简单 » @ 222,706
+icône (liste) « 章节 » @ 459,706
+icône ⌄ @ 531,706
+image (coupe) @ 57,811
+texte « 太棒了，成功了！ » @ 174,796
+texte « 听听你的成果，准备好了就点“下一步”。 » @ 261,826
+bouton ▶ «  听你的成果 » @ 154,897
+bouton ▶ «  听示例 » @ 433,897
+icône ← «  上一步 » @ 87,978
+bouton « 下一步  » → @ 503,978
+icône ↶ « 撤销 » @ 72,1062
+image ↷ @ 180,1050
+bouton ▶ « 歌曲 » @ 288,1062
+texte « 132 速度 » @ 402,1062
+icône ⋮ « 更多 » @ 516,1062
+onglet (lignes et note) « 我的歌曲 » @ 54,1158
+onglet (quatre carrés) « 节奏 » @ 174,1158
+onglet (touches de piano) « 键盘 » [sélectionné] @ 294,1158
+onglet (curseurs) « 混音 » @ 414,1158
+onglet (trois points reliés) « 分享 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  记一笔 » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « 反馈模式 » @ 162,1248

@@ -1,0 +1,28 @@
+Écran 14 (588x1278)
+dessin @ 294,382
+texte « 歌曲调性 » @ 250,454
+texte « 关闭 » @ 520,454
+texte « 曲子的调：无 » @ 87,535
+texte « 音阶 » @ 45,595
+bouton « 大调 » @ 75,662
+bouton « 小调 » @ 186,662
+bouton « 多利亚 » @ 309,662
+bouton « 小调五声 » @ 456,662
+bouton « 大调五声 » @ 99,743
+bouton « Blues » @ 242,743
+bouton ✓ « 弗里几亚 » [sélectionné] @ 386,743
+bouton « 和声小调 » @ 99,824
+texte « 主音 » @ 45,890
+bouton « C » @ 63,957
+bouton « C♯ » @ 153,957
+bouton « D » @ 244,957
+bouton « E♭ » @ 331,957
+bouton « E » @ 418,957
+bouton « F » @ 505,957
+bouton « F♯ » @ 64,1038
+bouton « G » @ 153,1038
+bouton « A♭ » @ 241,1038
+bouton « A » @ 329,1038
+bouton « B♭ » @ 416,1038
+bouton « B » @ 503,1038
+image (rond coché) @ 58,1119

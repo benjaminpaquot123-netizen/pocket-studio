@@ -1,0 +1,11 @@
+launch
+dialogue:new_project
+dialogue:mode_step
+rhythm/tab_Sons
+dialogue:tempo_sheet
+dialogue:track_add_sheet
+synth/tab_Sons
+dialogue:roll_note_menu
+dialogue:track_menu_sheet
+session/tab_Structure
+dialogue:song_chords_sheet

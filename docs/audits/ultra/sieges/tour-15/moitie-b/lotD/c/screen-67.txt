@@ -1,0 +1,4 @@
+Écran 67 (588x1278)
+texte « Copia la nota » @ 429,842
+texte « Duplica » @ 429,914
+texte « Elimina la nota » @ 429,986

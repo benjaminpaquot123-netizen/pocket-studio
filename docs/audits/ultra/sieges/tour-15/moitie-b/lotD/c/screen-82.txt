@@ -1,0 +1,24 @@
+Écran 82 (588x1278)
+dessin @ 294,108
+texte « Accordi del brano » @ 164,165
+texte « Tonalità: Do maggiore. Le tracce che seguono cambiano con gli accordi, in tutte le parti. » @ 294,231
+bouton « Applica a tutto il brano » [désactivé] @ 218,312
+bouton « Chiudi » @ 494,312
+texte « Tocca una progressione: la senti subito, su tutto il brano, prima di applicarla. » @ 294,390
+texte « Progressione per tutto il brano » @ 177,447
+bouton « I–V–vi–IV  ·  Do Sol La m Fa » @ 184,513
+bouton « vi–IV–I–V  ·  La m Fa Do Sol » @ 184,594
+bouton « ii–V–I–I  ·  Re m Sol Do Do » @ 177,675
+bouton « I–vi–iii–V  ·  Do La m Mi m Sol » @ 196,756
+bouton « I–IV–V–I  ·  Do Fa Sol Do » @ 168,837
+texte « Parte per parte (una casella = una battuta) » @ 235,903
+texte « A  ·  trovati nelle tue note » @ 150,948
+bouton « Fa » @ 66,1005
+bouton « Fa » @ 156,1005
+bouton « Fa » @ 246,1005
+bouton « Fa » @ 336,1005
+texte « Tracce che seguono gli accordi » @ 182,1071
+texte « Le tracce di “Fammi un brano” seguono; le note che hai scritto restano, a meno che tu non lo chieda qui. » @ 294,1128
+bouton « Synth » @ 78,1206
+bouton « Basso » @ 198,1206
+bouton « Accordi » @ 328,1206

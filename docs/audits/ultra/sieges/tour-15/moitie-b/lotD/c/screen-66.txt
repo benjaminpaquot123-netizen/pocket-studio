@@ -1,0 +1,53 @@
+Écran 66 (588x1278)
+icône (dossier ouvert) ✓ « Il mio progetto 1 Salvato » @ 137,42
+texte « Pro » @ 302,42
+bouton « A » ▾ @ 377,42
+icône ● @ 452,42
+bouton ▶ « questa parte » @ 533,42
+bouton « 100  BPM » @ 73,114
+bouton « ? » @ 543,114
+bouton « Basso rotondo » [coupé] @ 38,186
+bouton « Accordi Pad » ⋮ @ 146,186
+icône ♪ « Suono » @ 301,186
+bouton « Effetti » @ 441,186
+bouton «  Traccia » + [coupé] @ 542,186
+image ← @ 10,187
+image → @ 577,187
+texte « Parte: A » @ 61,249
+texte « Loop » [coupé] @ 65,274
+texte « − » [désactivé, coupé] @ 141,282
+texte « 1 batt. » [coupé] @ 216,274
+texte « + » [coupé] @ 290,282
+texte «   Nota » [coupé] @ 370,274
+bouton « 1/16 » [coupé] @ 450,279
+bouton « 1/8 » [coupé, sélectionné] @ 525,279
+bouton « Accordi » @ 106,345
+bouton « Basso fantasma » @ 281,345
+texte « A tempo 50% » [coupé] @ 468,345
+texte « batt. » @ 69,402
+bouton « 1 » @ 321,414
+dessin « Mi4 » @ 69,477
+dessin « Re#4 » @ 69,537
+dessin « Re4 » @ 69,597
+dessin « Do#4 » @ 69,657
+texte « Do4 » @ 69,717
+dessin « Si3 » @ 69,777
+dessin « La#3 » @ 69,837
+dessin « La3 » @ 69,897
+dessin « Sol#3 » [coupé] @ 69,940
+dessin « Griglia delle note: 6 note » [coupé] @ 321,700
+bouton (boussole) « Guida  · Fai una seconda parte 29 % » ⌃ [état « chiuso »] @ 294,990
+icône ↶ « Annulla » @ 72,1062
+icône ↷ « Ripristina » [désactivé] @ 180,1062
+bouton ▶ « il brano » @ 288,1062
+texte « 100 Tempo » @ 402,1062
+icône (trois points reliés) « Condividi » @ 516,1062
+onglet (ligne brisée et points) « Struttura » @ 54,1158
+onglet (touches de piano) « Suoni » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Altro » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

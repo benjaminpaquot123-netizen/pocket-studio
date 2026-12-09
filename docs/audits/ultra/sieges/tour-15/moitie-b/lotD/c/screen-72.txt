@@ -1,0 +1,10 @@
+Écran 72 (588x1278)
+texte « Scheda della traccia (layer, cronologia) » @ 275,267
+texte « Cambia il suono » @ 275,339
+texte « Regola il suono (filtro, inviluppo…) » @ 275,411
+texte « Rinomina » @ 275,483
+texte « Colore » @ 275,555
+texte « Duplica » @ 275,627
+texte « Svuota nella parte A » @ 275,699
+texte « Congela la traccia (render audio, meno CPU) » @ 275,771
+texte « Elimina (si può annullare) » @ 275,843

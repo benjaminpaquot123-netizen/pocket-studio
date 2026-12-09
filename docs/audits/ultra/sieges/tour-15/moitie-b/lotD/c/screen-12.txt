@@ -1,0 +1,48 @@
+Écran 12 (588x1278)
+icône (dossier ouvert) ✓ « Il mio progetto 1 Salvato » @ 137,42
+texte « Pro » @ 302,42
+bouton « A » ▾ @ 377,42
+icône ● @ 452,42
+bouton ▶ « questa parte » @ 533,42
+bouton « 100  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Batteria 16 pad » [sélectionné] @ 81,183
+onglet « Voce Microfono » @ 236,183
+onglet « Remix Separa » @ 384,183
+bouton « Synth » @ 505,183
+bouton + «  Traccia » [coupé] @ 566,183
+image → @ 577,184
+texte « Parte: A » @ 61,243
+bouton ▾ « Kit: Classico » [coupé] @ 121,272
+texte « I pad suonano, le caselle tengono i colpi. Pressione lunga: cambia il suono. » [coupé] @ 403,274
+bouton ● «  Registra i miei pad » @ 202,333
+icône (chronomètre) «  1 » @ 442,333
+icône (horloge et flèche) [désactivé] @ 534,333
+titre « PASSI: KICK » @ 149,440
+bouton « ? » @ 235,440
+bouton « Tutti i pad » @ 470,441
+titre « SUONO DEL PAD » @ 171,543
+bouton « ? » @ 279,543
+texte « Kick (sintetizzato) » @ 294,592
+bouton (notes sur une pile) «  Cambia il suono » @ 294,655
+bouton (curseurs) «  Impostazioni del pad » @ 294,739
+bouton (curseurs) « Effetti del pad » @ 165,823
+bouton « Tutta la batteria » @ 423,823
+texte « Volume del pad » @ 269,886
+texte « 80% » @ 521,886
+curseur [coupé, état « 80% », à 80 %, poignée @ 441,941] @ 294,941
+bouton (boussole) « Guida  · Aggiungi un basso 14 % » ⌃ [état « chiuso »] @ 294,990
+icône ↶ « Annulla » @ 72,1062
+icône ↷ « Ripristina » [désactivé] @ 180,1062
+bouton ▶ « il brano » @ 288,1062
+texte « 100 Tempo » @ 402,1062
+icône (trois points reliés) « Condividi » @ 516,1062
+onglet (ligne brisée et points) « Struttura » @ 54,1158
+onglet (touches de piano) « Suoni » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Altro » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

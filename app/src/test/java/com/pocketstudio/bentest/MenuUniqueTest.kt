@@ -89,10 +89,13 @@ class MenuUniqueTest {
         assertEquals(5, sent)
     }
 
-    /** D2 and D3 on the screen: a part opens on its first control not done; ✅ goes to the next; « Retour au menu » keeps it. */
+    /**
+     * D2 and D3 on the screen: a part opens on its first control not done; ✅ goes to the next; « Retour au menu » keeps it.
+     * Lot H, H2 replaces « the next control » with « the next control Benjamin judges »: the robot's own are skipped.
+     */
     @Test
     fun aPartShowsTheGestureAndWhatShouldHappen() {
-        val p1 = Recette.parties()[0]
+        val p1 = Recette.parties()[0].filterNot { RecetteRobot.automatique(it) }
         val notes = mutableMapOf<String, Recette.Note>(p1[0].id to Recette.Note(Recette.Reponse.OUI))
         var vues by mutableStateOf(notes.toMap())
         compose.setContent {

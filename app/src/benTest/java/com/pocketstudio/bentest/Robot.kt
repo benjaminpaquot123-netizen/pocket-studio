@@ -112,6 +112,7 @@ object Robot {
 
     /** Which run the logbook holds (kept beside it: a run picked up after a crash is the same one). */
     private fun passageFile(context: Context) = File(dir(context), "passage.txt")
+    private fun menuFile(context: Context) = File(dir(context), "menu.txt")
     /** « Scénarios »: the pack chosen (rapides: the first 31; complets: all of them). */
     private fun paquetFile(context: Context) = File(dir(context), "paquet.txt")
     fun paquet(context: Context): String = runCatching { paquetFile(context).readText().trim() }.getOrNull()?.takeIf { it in Scenarios.PAQUETS } ?: Scenarios.RAPIDE
@@ -184,7 +185,9 @@ object Robot {
         val passage = passage(context)
         val steps = etapes(context, passage)
         val point = Progression.de(lines, steps)
-        _etat.value = etatDe(point, lines, steps, passage, nExtraits(context))
+        val etat = etatDe(point, lines, steps, passage, nExtraits(context))
+        val marque = runCatching { menuFile(context).readText().trim().toInt() }.getOrNull()
+        _etat.value = if (resteAuMenu(marque, lines.size)) auMenu(etat) else etat
     }
 
     /**
@@ -297,6 +300,7 @@ object Robot {
                 raisonPlantage = { since -> derniereSortie(app, since) },
             )
             Garde.installer(app, shots)
+            val debut = c.lines().size
             runCatching {
                 passage.run { e ->
                     Garde.etape(e.name, e.maxMs)
@@ -305,6 +309,8 @@ object Robot {
                     _etat.update { it.copy(step = e.label, numero = passage.numero(e), total = passage.total) }
                 }
             }.onFailure { c.add(Carnet.NOTE, "robot", "arrêt : $it") }
+            // Lot H, H2: the recette's controls the robot judged get its answer (green OK, red not OK).
+            if (which == TOUT || which == SCENARIOS) runCatching { RecetteRobot.reporter(c.lines().drop(debut), recette(app)) }
             if (bulle) runCatching { main.run { SettingsStore.update(app) { it.copy(retoursMode = true) } } }
             if (passage.finished()) bulleFile.delete()
             Garde.etape(null)
@@ -334,6 +340,7 @@ object Robot {
         if (_etat.value.running) return
         carnet(context).clear()
         passageFile(context).delete()
+        menuFile(context).delete()
         paquetFile(context).delete()
         retestFile(context).delete()
         captures(context).deleteRecursively()
@@ -355,6 +362,22 @@ object Robot {
 
     @Volatile
     private var sorties: Sorties? = null
+
+    /** Lot H1: the home's state once « Retour au menu » is touched. */
+    internal fun auMenu(e: Etat): Etat = e.copy(verdict = null, partieFinie = null, interrompu = null)
+
+    /** Lot H1: the home stays the menu while the logbook has [lignes] lines, as at the touch ([marque]). */
+    internal fun resteAuMenu(marque: Int?, lignes: Int): Boolean = marque != null && marque == lignes
+
+    /**
+     * Lot H1 (« Retour au menu »): the home again, in one touch; the logbook, the reports and the checklist's answers
+     * stay. The logbook's length is kept so the screen opened again is still the menu, until a new run writes in it.
+     */
+    fun retourMenu(context: Context) {
+        if (_etat.value.running) return
+        runCatching { dir(context).mkdirs(); menuFile(context).writeText(carnet(context).lines().size.toString()) }
+        _etat.update { auMenu(it) }
+    }
 
     /** Tests only: the robot's state as a run would leave it (C2-D6). */
     internal fun etatEssai(e: Etat) {

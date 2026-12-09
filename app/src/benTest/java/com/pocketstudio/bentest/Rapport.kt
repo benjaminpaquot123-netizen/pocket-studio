@@ -68,10 +68,13 @@ object Rapport {
     fun bilan(lines: List<Carnet.Ligne>, etapes: List<Etape>): Bilan {
         fun last(step: String) = lines.lastOrNull { it.step == step && it.kind in ENDS }?.kind
         val gris = feux(lines, etapes).filterValues { it == Feu.GRIS }.keys
-        val passed = etapes.filter { last(it.name) == Carnet.REUSSI }
+        // H3: a step that ended with a red light counts as failed, never as passed.
+        val rouges = feux(lines, etapes).filterValues { it == Feu.ROUGE }.keys
+        val passed = etapes.filter { last(it.name) == Carnet.REUSSI && it.name !in rouges }
+        val redPassed = etapes.count { last(it.name) == Carnet.REUSSI && it.name in rouges }
         val robot = etapes.filter { last(it.name).let { k -> k == Carnet.ECHEC || k == Carnet.PLANTAGE } && Reprise.causeRobot(lines, it.name) }.map { it.name }.toSet()
         val ends = etapes.filter { it.name !in robot }.map { last(it.name) }
-        return Bilan(passed.count { it.name !in gris }, ends.count { it == Carnet.ECHEC }, ends.count { it == Carnet.PLANTAGE }, ends.count { it == null }, passed.count { it.name in gris }, robot.size)
+        return Bilan(passed.count { it.name !in gris }, ends.count { it == Carnet.ECHEC } + redPassed, ends.count { it == Carnet.PLANTAGE }, ends.count { it == null }, passed.count { it.name in gris }, robot.size)
     }
 
     /**
@@ -179,7 +182,8 @@ object Rapport {
             val begin = lines.lastOrNull { it.step == e.name && it.kind == Carnet.DEBUT }
             val end = lines.lastOrNull { it.step == e.name && it.kind in ENDS }
             val result = when (end?.kind) {
-                Carnet.REUSSI -> if (feux[e.name] == Feu.GRIS) "⚪ non concluant" else "✅ réussie"
+                // H3: the result follows the light; a step that ended with a red light failed.
+                Carnet.REUSSI -> when (feux[e.name]) { Feu.GRIS -> "⚪ non concluant"; Feu.ROUGE -> "❌ ratée"; else -> "✅ réussie" }
                 Carnet.ECHEC -> if (feux[e.name] == Feu.GRIS) "⚪ $ROBOT" else "❌ ratée"
                 Carnet.PLANTAGE -> if (feux[e.name] == Feu.GRIS) "⚪ $ROBOT" else "💥 plantage"
                 else -> "pas faite"

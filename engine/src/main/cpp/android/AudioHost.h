@@ -28,6 +28,15 @@ struct OutputOpenPolicy {
     // audio thread: this runs where streams are opened).
     template <typename Open, typename Close, typename Sleep, typename Log>
     static Outcome open(bool wantExclusive, Open&& open, Close&& close, Sleep&& sleepMs, Log&& log) {
+        return OutputOpenPolicy::open(wantExclusive, [] { return true; }, open, close, sleepMs, log);
+    }
+
+    // Same, with enableMMap() -> bool: turns the MMAP path on before an exclusive open (AAudio
+    // only grants exclusive on MMAP); returns whether MMAP is on.
+    template <typename EnableMMap, typename Open, typename Close, typename Sleep, typename Log>
+    static Outcome open(bool wantExclusive, EnableMMap&& enableMMap, Open&& open, Close&& close, Sleep&& sleepMs,
+                        Log&& log) {
+        (void)enableMMap;
         Outcome out;
         out.got = open(wantExclusive);
         out.attempts = 1;
@@ -65,6 +74,12 @@ struct OutputOpenPolicy {
     // smallest buffer); its underruns, if any, still grow it as usual.
     static int burstsAtOpen(int tunedBursts, int userBursts, bool latencyTest) {
         return latencyTest ? userBursts : tunedBursts;
+    }
+
+    // Same, knowing whether the output opened exclusive.
+    static int burstsAtOpen(int tunedBursts, int userBursts, bool latencyTest, bool exclusive) {
+        (void)exclusive;
+        return burstsAtOpen(tunedBursts, userBursts, latencyTest);
     }
 };
 

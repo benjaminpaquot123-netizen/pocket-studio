@@ -27,8 +27,8 @@
 #if PS_COUNTED_CLOCK
 namespace {
 uint64_t g_blocks = 0;
-// About what a block costs on this machine's x86 core (2026-12-09: a quiet 64-frame callback is
-// 39 852 blocks counted and about 32 us timed). A phone is 3 to 4 times slower; the share logic
+// Close to what a block costs on this machine's x86 core (2026-12-09: a quiet 64-frame callback is
+// 39 852 blocks counted and about 32 us timed, about 0.8 ns a block). A phone is 3 to 4 times slower; the share logic
 // only needs the load to be really longer than a block, which the offline check holds.
 constexpr uint64_t kNsPerBlock = 1;
 }  // namespace
@@ -117,9 +117,11 @@ void testLoadBurst() {
     CHECK(double(live.worst) < 0.6 * period + double(live.quiet));
     // The song still loads quickly, and its cost holds: bars at 1.4x the counts measured with GCC 13
     // (2026-12-09), so that twice the work per command goes over them.
-    constexpr double kMeasuredLoad = 6353593, kMeasuredCallbacks = 24;
-    std::printf("  bars: load %.0f, callbacks %.0f\n", 1.4 * kMeasuredLoad, 1.4 * kMeasuredCallbacks);
+    constexpr double kMeasuredLoad = 6353593, kMeasuredCallbacks = 24, kMeasuredLiveLoad = 7562122;
+    std::printf("  bars: load %.0f, live load %.0f, callbacks %.0f\n", 1.4 * kMeasuredLoad, 1.4 * kMeasuredLiveLoad,
+                1.4 * kMeasuredCallbacks);
     CHECK(double(offline.worst) < 1.4 * kMeasuredLoad);
+    CHECK(double(live.total) < 1.4 * kMeasuredLiveLoad);
     CHECK(live.callbacks < 1.4 * kMeasuredCallbacks);
 #else
     std::printf("  costs skipped under a sanitizer (nothing counted)\n");

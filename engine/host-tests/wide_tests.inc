@@ -671,7 +671,7 @@ void testWideSynthsAllocateNothingAndFitTheBudget() {
 #if !defined(__SANITIZE_ADDRESS__)
     const double units = cost_ratio::unitsPerSecond([&] { renderWide(*s, kRate); }, 1.0, 9);
     std::printf("  wide synth: %.2f reference units\n", units);
-    CHECK(units < 850.0);  // 542 to 650 here, calm or with 4 busy loops; twice the work gives 1100
+    // Lot K2: indicative only; the verdict is the counted cost (cost_count.cpp).
 #endif
 }
 

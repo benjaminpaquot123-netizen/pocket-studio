@@ -338,7 +338,7 @@ void testMasterCpuBudget() {
         },
         2.0);
     std::printf("  master chain: %.3f reference units\n", units);
-    CHECK(units < 130.0);  // 94 to 99 here, calm or with 4 busy loops; twice the work gives 190
+    // Lot K2: indicative only; the verdict is the counted cost (cost_count.cpp).
 #endif
 }
 

@@ -73,3 +73,20 @@ endforeach()
 # Lot I (2026-12-09): the shifter's cost is counted in trig calls, not timed (moteur_v21_freqshift.cpp).
 target_link_options(moteur_v21_freqshift PRIVATE
     -Wl,--wrap=cos,--wrap=sin,--wrap=sincos,--wrap=cosf,--wrap=sinf,--wrap=sincosf)
+
+# Lot K2 (2026-12-09): the cost of the master chain, the 808 and the wide synth, counted in basic
+# blocks run (cost_count.cpp), not timed: the same verdict on every machine and under any load.
+# Their sources are compiled a second time with -fsanitize-coverage=trace-pc; linked before
+# ps_core, these copies are the ones used. Not under the sanitizers (CXXFLAGS -fsanitize=...): their
+# runtime brings its own coverage hooks, and their checks would change the count.
+if(NOT CMAKE_CXX_FLAGS MATCHES "-fsanitize=")
+    add_library(ps_cost_counted OBJECT ${CORE_DIR}/MasterChain.cpp ${CORE_DIR}/DrumKit.cpp ${CORE_DIR}/Synth.cpp)
+    target_link_libraries(ps_cost_counted PRIVATE ps_core)
+    target_compile_options(ps_cost_counted PRIVATE -Wall -Wextra -Werror -O3 -ffast-math -fno-finite-math-only
+        -fsanitize-coverage=trace-pc)
+    add_executable(cost_count cost_count.cpp $<TARGET_OBJECTS:ps_cost_counted>)
+    target_link_libraries(cost_count PRIVATE ps_core)
+    target_compile_options(cost_count PRIVATE -Wall -Wextra -Werror -O2)
+    add_test(NAME cost_count COMMAND cost_count)
+    add_custom_command(TARGET cost_count POST_BUILD COMMAND cost_count VERBATIM)
+endif()

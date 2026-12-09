@@ -1,0 +1,10 @@
+First read and follow docs/audits/ultra/sieges/tour-12/moitie-b/consignes-testeur.md (method v2) and write your report with EXACTLY its template.
+SEAT=docs/audits/ultra/sieges/tour-12/moitie-b/lotE/a (seat a, lot E; lang nl, device phone, font 100, mode simple, options -, mission projet-vide, budget 150 gestures).
+Profile (id t12-Ea): part d un projet vide. Act as this person (habits, patience, vocabulary).
+Mission projet-vide; its 3 goals (ids, the bench checks them): pistes (6 pistes qui jouent), parties (8 parties remplies), export (un fichier exporté).
+Promises to check, one « promesse: » line each in your report, with its id (one line per id, never twice):
+  - id=P022 | « ▶ Jouer et arrêter, sur tous les écrans. » / « ▶ joue tout le morceau ; « ⟳ Boucler » boucle la partie affichée. » / « ▶ joue tout le morceau, de l'Intro à la fin, sur tous les écrans. »
+  - id=P099 | « Fichier final : … la partie exportée, les fondus et silences au début et à la fin… »
+  - id=P104 | « C'est prêt : [fichier], une copie est aussi dans Musique › BenStudio. »
+Your report docs/audits/ultra/sieges/tour-12/moitie-b/lotE/a/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
+Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.

@@ -1,0 +1,11 @@
+First read and follow docs/audits/ultra/sieges/tour-12/moitie-b/consignes-testeur.md (method v2) and write your report with EXACTLY its template.
+SEAT=docs/audits/ultra/sieges/tour-12/moitie-b/lotD/c (seat c, lot D; lang it, device phone, font 100, mode pro, options -, mission boucle-imposee, budget 150 gestures).
+Profile (id t12-Dc): confirmé, recopie une boucle donnée. Act as this person (habits, patience, vocabulary).
+Mission boucle-imposee; its 3 goals (ids, the bench checks them): rythme (la batterie de la fiche), basse (la ligne de basse de la fiche), accords (les accords de la fiche).
+The loop to rebuild (say it to yourself as a musician would read it): Tempo 100. Grosse caisse sur les temps 1, 2, 3, 4 ; caisse claire sur 2 et 4 ; charleston sur chaque croche. Basse : do grave au pas 1, encore do au pas 7, sol au pas 9, fa au pas 13. Accords : do majeur au pas 1, la mineur au pas 9.
+Promises to check, one « promesse: » line each in your report, with its id (one line per id, never twice):
+  - id=P021 | « ● Enregistrer : ce que tu joues (clavier, pads, clavier MIDI) s'écrit en rythme. »
+  - id=P022 | « ▶ Jouer et arrêter, sur tous les écrans. » / « ▶ joue tout le morceau ; « ⟳ Boucler » boucle la partie affichée. » / « ▶ joue tout le morceau, de l'Intro à la fin, sur tous les écrans. »
+  - id=P058 | « « Accords » pose la triade d'un toucher » / « « Copier sur les mesures suivantes » : les accords suivent tout seuls »
+Your report docs/audits/ultra/sieges/tour-12/moitie-b/lotD/c/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
+Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.

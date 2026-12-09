@@ -1,0 +1,8 @@
+lang=es
+device=phone
+font=130
+mode=simple
+gestes.max=150
+mission=remix-voix
+timeout.minutes=30
+niveau=1

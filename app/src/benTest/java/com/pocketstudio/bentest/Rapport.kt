@@ -44,7 +44,11 @@ object Rapport {
             null -> null
             // v21 (D2): a window left open by the robot is not the app's red.
             Carnet.ECHEC, Carnet.PLANTAGE -> if (Reprise.causeRobot(lines, e.name)) Feu.GRIS else Feu.ROUGE
-            else -> if (faussee(lines, e.name)) Feu.GRIS else Feu.pire(lumieres(lines, e.name).map { it.first })
+            else -> if (faussee(lines, e.name)) Feu.GRIS else lumieres(lines, e.name).let { l ->
+                // R2-bis: a CPU-only orange the recipe kept (V26-03b) never hides a grey (unmeasured) end.
+                val gris = l.any { it.first == Feu.GRIS }
+                Feu.pire(l.filterNot { gris && it.first == Feu.ORANGE && Feux.chargeSeule(it.second) }.map { it.first })
+            }
         }
     }
 

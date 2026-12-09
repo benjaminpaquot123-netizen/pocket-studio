@@ -248,6 +248,10 @@ class Passage(
         }
     }
 
+    /** Red and orange lights of [step] since its last start (the guard's grey ones are already rewritten). */
+    private fun feuxDe(step: String): List<Carnet.Ligne> = carnet.lines().let { l -> l.drop(l.indexOfLast { it.step == step && it.kind == Carnet.DEBUT }.coerceAtLeast(0)) }
+        .filter { it.step == step && it.kind == Carnet.FEU && it.text.substringBefore(';').let { m -> m == Feu.ROUGE.mot || m == Feu.ORANGE.mot } }
+
     /** Plays [e] once and writes its end. */
     private fun jouer(e: Etape) {
         carnet.add(Carnet.DEBUT, e.name)
@@ -266,7 +270,7 @@ class Passage(
                 val why = t.message.orEmpty()
                 if (t is PasseExterne) carnet.add(Carnet.REUSSI, e.name, "${Externe.RAISON} : ${t.tag}")
                 // V26-03: the CPU guard's cut is no failure of the recipe: its own line, then an end that is not « raté ».
-                else if (Feux.coupeParGarde(why)) {
+                else if (Feux.coupeParGarde(why) && feuxDe(e.name).all { Feux.cpuSeul(it.text.substringAfter(';', "")) }) {
                     carnet.add(Carnet.NOTE, e.name, "${Feux.GARDE} : ${why.take(400)}")
                     carnet.add(Carnet.REUSSI, e.name, "${Feux.GARDE} : ${why.take(400)}")
                 }

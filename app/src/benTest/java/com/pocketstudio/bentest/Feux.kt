@@ -24,7 +24,14 @@ object Feux {
     /** V26-03: [text] is the CPU guard's cut (worst block or longest gap only); a dropout, a NaN or an alert stays the app's red. */
     fun coupeParGarde(text: String): Boolean {
         val dit = COUPURE.find(text.trim())?.groupValues?.get(1) ?: return false
-        val parts = dit.split(',').map { it.trim() }.filter { it.isNotEmpty() }
+        return cpuSeul(dit)
+    }
+
+    /** [why] (« geste » : prefix and [écran…] suffix allowed) only says the worst block or the longest gap. */
+    fun cpuSeul(why: String): Boolean {
+        val dit = why.trim().replaceFirst(Regex("^« [^»]+ » : "), "").substringBefore('[')
+        // ", " only: the gap is written with a decimal comma (« 3,2 blocs »).
+        val parts = dit.split(Regex(",\\s+")).map { it.trim() }.filter { it.isNotEmpty() }
         return parts.isNotEmpty() && parts.all { p ->
             // Over 150 % the worst block is the app's red (style's own threshold), never the guard's.
             p.startsWith("plus long écart") || Regex("^pire bloc vrai ([0-9]+)").find(p)?.groupValues?.get(1)?.toIntOrNull()?.let { it <= 150 } == true

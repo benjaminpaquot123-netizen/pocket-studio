@@ -71,10 +71,10 @@ class V19BenTestTest {
         assertEquals(emptyList<Pair<String, String>>(), named.filter { it.second !in known })
     }
 
-    /** All the app's sources (screens and modules), where a tag must be written. */
+    /** All the app's sources (screens and modules) and the guide's card files (« guide_card_start.bassline »), where a tag must be written. */
     private val mainText: String by lazy {
         listOf("app/src/main", "ui-components/src/main", "project-model/src/main").map { File(root, it) }.filter { it.isDirectory }
-            .flatMap { d -> d.walkTopDown().filter { it.isFile && it.extension == "kt" }.toList() }
+            .flatMap { d -> d.walkTopDown().filter { it.isFile && (it.extension == "kt" || (it.extension == "json" && it.parentFile.name == "guides")) }.toList() }
             .joinToString("\n") { it.readText() }
     }
 

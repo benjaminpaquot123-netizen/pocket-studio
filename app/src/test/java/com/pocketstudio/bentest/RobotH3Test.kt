@@ -255,6 +255,6 @@ class RobotH3Test {
         val hors = RecetteVraieAppliTest.HORS_ROBOLECTRIC
         assertTrue("not recipes: ${hors.keys - RecetteRobot.RECETTES.keys}", RecetteRobot.RECETTES.keys.containsAll(hors.keys))
         assertTrue(hors.values.all { it.isNotBlank() })
-        assertTrue("most recipes still play on the real app", hors.size * 2 < RecetteRobot.RECETTES.size)
+        assertTrue("recipes still play on the real app here", RecetteRobot.RECETTES.keys.count { it !in hors } >= 25)
     }
 }

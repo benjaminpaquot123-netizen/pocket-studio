@@ -1,6 +1,6 @@
 # En cours
 
-> **2026-12-09 09 h 3x** : Benjamin : après le travail des robots (H2 fini), audit de la méthode du robot par Fable, effort élevé, fiche courte, limite stricte 30 minutes (« il faut pas que ça dure même une demi-heure »). Lecture et verdict seulement, aucun code.
+> **2026-12-09 09 h 3x** : Benjamin : après le travail des robots (H2 fini), audit de la méthode du robot par Fable, effort élevé, fiche courte, limite stricte 15 minutes (Benjamin : « réduis l'audit fable à 15 minutes max »). Lecture et verdict seulement, aucun code.
 
 > **2026-12-09 09 h 2x** : pour aller plus vite (Benjamin : « rajoute encore une discussion ou deux pour accélérer »), ouverts depuis 69517477f (paquet v25 = ccr + G + H, CI en cours) : lot I banc instables (session_014RxrDK4gs4HitcYWqY8tBh, eq/lot-i-instables : moteur_v21_freqshift, TutoKickSoundTest, RhythmHeadTutoTest[de] ; tests seulement) et lot J captures (session_014RxrDNJa7veQFR2aQWN4Jz, eq/lot-j-captures : app/screenshots/** seulement). Au travail aussi : lot H2 robot (session_014RxrDLfuU4HHYvHnXySjXp, eq/lot-h2-robot, app/src/benTest/**, plus aucune capture). Coûts : F 4,20 $, G 9,30 $, H ~13,6 $.
 

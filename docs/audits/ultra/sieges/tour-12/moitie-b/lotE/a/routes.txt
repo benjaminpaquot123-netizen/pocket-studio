@@ -20,3 +20,6 @@ mixer/tab_Mix
 dialogue:« Eindbestand »
 dialogue:mode_switch
 simple_mix/tab_simple_Mix
+dialogue:what_plays
+tab_simple_Clavier
+dialogue:play_from_menu

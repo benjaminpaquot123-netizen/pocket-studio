@@ -1,0 +1,11 @@
+Écran 69 (588x1278)
+texte « Afspelen vanaf… » @ 274,177
+icône ▶ « Het hele nummer, vanaf het begin » @ 377,234
+texte « 1 · A » @ 377,306
+texte « 2 · B » @ 377,378
+texte « 3 · C » @ 377,450
+texte « 4 · D » @ 377,522
+texte « 5 · E » @ 377,594
+texte « 6 · F » @ 377,666
+texte « 7 · G » @ 377,738
+texte « 8 · H » @ 377,810

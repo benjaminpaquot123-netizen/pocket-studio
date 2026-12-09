@@ -1,0 +1,57 @@
+Écran 71 (588x1278)
+icône (dossier ouvert) ✓ « Mijn project 1 Opgeslagen » @ 168,42
+bouton « Eenvoudig » @ 381,42
+icône ● @ 471,42
+bouton ▶ « dit deel » @ 543,42
+bouton « 120  Tempo » @ 83,114
+icône « A maat 2/64 » ▾ @ 242,114
+bouton « ? » @ 543,114
+icône « Deel: A » ▾ @ 71,180
+texte « Het nummer speelt: raak het raster aan en dit deel blijft onder je vingers, in een lus. » @ 294,237
+bouton « Kick » @ 84,330
+bouton « Kick 2 » @ 224,330
+bouton « Snare » @ 364,330
+bouton « Snare 2 » @ 504,330
+bouton « Clap » @ 84,420
+bouton « Hi-hat » @ 224,420
+bouton « Open hi-hat » @ 364,420
+bouton « Lage tom » @ 504,420
+bouton « Midtom » @ 84,510
+bouton « Hoge tom » @ 224,510
+bouton « Rim » @ 364,510
+bouton « Koebel » @ 504,510
+bouton « Bekken » @ 84,600
+bouton « Shaker » @ 224,600
+bouton « Conga » @ 364,600
+bouton « Zap » @ 504,600
+bouton « Kit: Klassiek » ▾ @ 121,689
+texte « Pads klinken, vakjes bewaren de slagen. Lang drukken: klank wijzigen. » @ 403,688
+bouton ● «  Mijn pads opnemen » @ 128,783
+icône (chronomètre) «  1 » @ 293,783
+bouton (horloge et flèche) «  Bewaar wat ik net speelde » [désactivé] @ 459,783
+titre « VAKJES: KICK · A » @ 177,896
+bouton « ? » @ 291,896
+bouton « Alle pads » @ 473,897
+bouton « 1 » [coupé, état « slag, kracht 100 % »] @ 70,949
+bouton [coupé, état « leeg »] @ 133,949
+bouton [coupé, état « leeg »] @ 197,949
+bouton [coupé, état « leeg »] @ 261,949
+bouton « 2 » [coupé, état « slag, kracht 100 % »] @ 325,949
+bouton [coupé, état « leeg »] @ 389,949
+bouton [coupé, état « leeg »] @ 453,949
+bouton [coupé, état « leeg »] @ 517,949
+bouton (boussole) « Gids  · Haal dingen weg om het verlangen op te bouwen 53 % » ⌃ [état « ingeklapt »] @ 294,990
+icône ↶ « Ongedaan maken » @ 80,1062
+image ↷ @ 196,1052
+bouton ■ « het nummer » @ 306,1062
+texte « 120 Tempo » @ 423,1062
+icône ⋮ « Meer » @ 526,1062
+onglet (lignes et note) « Mijn nummer » @ 54,1158
+onglet (quatre carrés) « Ritme » [sélectionné] @ 174,1158
+onglet (touches de piano) « Klavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Delen » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noteren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedbackmodus » @ 162,1248

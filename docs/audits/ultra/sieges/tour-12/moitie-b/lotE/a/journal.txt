@@ -337,3 +337,52 @@
 #61 SON Son : le morceau joue (partie « G »).
 #61 > touche 294 876
 #61 DOIGT song_what_plays «   Wat speelt in G »
+#62 ROUTE dialogue:what_plays | MODE simple | EMPREINTE 04246cb313 | project=p-47ffac60 no tuto
+#62 SON Son : le morceau joue (partie « G »).
+#62 LAYOUT CONTRAST « Sluiten » 3.63:1 (needs 4.5:1, 14 sp)
+#62 > touche 482 1206
+#62 DOIGT what_plays_close « Sluiten »
+#63 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 60fd4dc5a3 | project=p-47ffac60 no tuto
+#63 SON Son : le morceau joue (partie « G »).
+#63 > touche 294 1158
+#63 DOIGT tab_simple_Clavier « Klavier »
+#64 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 369c008de8 | project=p-47ffac60 no tuto
+#64 SON Son : le morceau joue (partie « G »).
+#64 > glisse 100 186 500 186
+#64 DOIGT track_2 « Melodie »
+#65 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE c6369d85d0 | project=p-47ffac60 no tuto
+#65 SON Son : le morceau joue (partie « G »).
+#65 > touche 223 186
+#65 DOIGT track_0 « Synth »
+#66 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE ccfa713801 | project=p-47ffac60 no tuto
+#66 SON Son : le morceau joue (partie « G »).
+#66 > touche 175 501
+#66 DOIGT record_start «  Mijn melodie opnemen »
+#67 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE dc4c08fb5e | project=p-47ffac60 no tuto
+#67 SON Son : le morceau joue (partie « G »).
+#67 > touche 474 501
+#67 DOIGT record_stop «  Stoppen »
+#68 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 3edca5ef25 | project=p-47ffac60 no tuto
+#68 SON Son : le morceau joue (partie « H »).
+#68 > touche 249 114
+#68 DOIGT top_position « H »
+#69 ROUTE dialogue:play_from_menu | MODE simple | EMPREINTE 6eeccaeba3 | project=p-47ffac60 no tuto
+#69 SON Son : le morceau joue (partie « H »).
+#69 LAYOUT CUT « Het hele nummer, vanaf het begin » ellipsized (« … »)
+#69 > touche 377 234
+#69 DOIGT play_from_whole « Het hele nummer, vanaf het begin »
+#70 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE a397c7d157 | project=p-47ffac60 no tuto
+#70 SON Son : le morceau joue (partie « A »).
+#70 > touche 174 1158
+#70 DOIGT tab_simple_Rythme « Ritme »
+#71 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 16ca3ca48c | project=p-47ffac60 no tuto
+#71 SON Son : le morceau joue (partie « A »).
+#71 > glisse 294 800 294 300
+#71 DOIGT record_count_in « Aftellen: 1 maat »
+#72 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE fe72cfeea2 | project=p-47ffac60 no tuto
+#72 SON Son : le morceau joue (partie « A »).
+#72 LAYOUT CONTRAST «  1 » 3.56:1 (needs 4.5:1, 14 sp)
+#72 LAYOUT CONTRAST « ⇠ » 4.34:1 (needs 4.5:1, 14 sp)
+#72 > fin
+#72 BENCH-VERDICT ok where=seat.fin
+#72 FIN : fin

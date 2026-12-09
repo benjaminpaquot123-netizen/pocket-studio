@@ -1,0 +1,27 @@
+Écran 62 (588x1278)
+texte « Wat speelt » @ 143,60
+texte « Alles wat op het geluid werkt: effecten, sends, bewegende curves. „Bewerken” brengt je waar het ingesteld wordt. » @ 294,148
+texte « Wie speelt waar » @ 132,219
+texte « 1. A : Drums, Acid 303, Synth, Melodie, Melodie, Melodie, Mijn melodie » @ 294,279
+texte « 2. B : Drums, Acid 303, Synth, Melodie, Melodie, Melodie, Mijn melodie » @ 294,354
+texte « 3. C : Drums, Acid 303, Synth, Melodie, Melodie, Melodie, Mijn melodie » @ 294,429
+texte « 4. D : Drums, Acid 303, Synth, Melodie, Melodie, Melodie, Mijn melodie » @ 294,504
+texte « 5. E : Drums, Acid 303, Synth, Melodie, Melodie, Melodie, Mijn melodie » @ 294,579
+texte « 6. F : Drums, Acid 303, Synth, Melodie, Melodie, Melodie, Mijn melodie » @ 294,654
+texte « 7. G : Drums, Acid 303, Synth, Melodie, Melodie, Melodie, Mijn melodie » @ 294,729
+texte « 8. H : Drums, Acid 303, Synth, Melodie, Melodie, Melodie, Mijn melodie » @ 294,804
+bouton « Het hele nummer » @ 163,885
+bouton « A » @ 320,885
+bouton « B » @ 401,885
+bouton « C » @ 482,885
+bouton « D » @ 87,963
+bouton « E » @ 168,963
+bouton « F » @ 249,963
+bouton « G » [sélectionné] @ 330,963
+bouton « H » @ 411,963
+texte « Hoofduitgang » @ 303,1032
+image (curseurs) @ 81,1110
+texte « Hoofdvolume » @ 183,1083
+bouton « Bewerken » [coupé] @ 443,1104
+texte « -6,0 dB op de hoofduitgang. » [coupé] @ 226,1117
+texte « Sluiten » @ 482,1206

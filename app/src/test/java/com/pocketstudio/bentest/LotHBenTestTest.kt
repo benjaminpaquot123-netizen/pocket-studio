@@ -143,12 +143,18 @@ class LotHBenTestTest {
     /** H2: every tag a recipe waits for or touches exists in the app (a renamed tag would fail every run). */
     @Test
     fun theRecipesTagsExistInTheApp() {
-        val root = File("src/main/java")
-        val text = root.walkTopDown().filter { it.extension == "kt" }.joinToString("\n") { String(Files.readAllBytes(it.toPath())) }
+        // The app and the shared ui module (HelpDot's « help_<term> » is built there).
+        val text = listOf(File("src/main/java"), File("../ui-components/src/main/java")).flatMap { it.walkTopDown().toList() }.filter { it.extension == "kt" }.joinToString("\n") { String(Files.readAllBytes(it.toPath())) }
         // Review fix: the built tags are checked too: plus_<key> only for an entry without a page (AppSpaces: a page's
         // entry is tool_<page>), tool_<page> for an entry opening that page, tab_<key> for a key the app names.
         val plus = Regex("PlusEntry\\(\"([A-Za-z]+)\"[^\\n]*").findAll(text).filter { "page =" !in it.value }.map { it.groupValues[1] }.toSet()
         val pages = Regex("page = ToolPage\\.([A-Za-z]+)").findAll(text).map { it.groupValues[1] }.toSet()
+        // Tags built at runtime (« "padlive_pad_$i" », « "step_${s.index}" »): each template literal becomes a pattern.
+        // A template with under 3 letters of its own (« "${tag}_$i" ») would match anything: left out.
+        val gabarits = Regex("\"([A-Za-z0-9_.]*\\$[^\"\\s]*)\"").findAll(text).map { m ->
+            m.groupValues[1].split(Regex("\\$\\{[^}]*\\}|\\$[A-Za-z_][A-Za-z0-9_]*"))
+        }.filter { bouts -> bouts.sumOf { it.count(Char::isLetter) } >= 3 }.map { bouts -> Regex(bouts.joinToString(".+") { Regex.escape(it) }) }.toList()
+        val manquants = mutableListOf<String>()
         for ((id, recette) in RecetteRobot.RECETTES) {
             for (op in recette.split(';')) {
                 val nom = op.substringBefore('=')
@@ -157,13 +163,18 @@ class LotHBenTestTest {
                     val ok = when {
                         tag.startsWith("plus_") -> tag.removePrefix("plus_") in plus
                         tag.startsWith("tool_") -> tag.removePrefix("tool_") in pages
+                        tag.startsWith(InAppDriver.TEXTE) -> tag.removePrefix(InAppDriver.TEXTE) in text
+                        tag.startsWith("tab_simple_") -> "NavEntry(\"simple_${'$'}{st.name}\"" in text && "    ${tag.removePrefix("tab_simple_")}(Icons." in text
                         tag.startsWith("tab_") -> "\"${tag.removePrefix("tab_")}\"" in text
-                        else -> "\"$tag\"" in text
+                        // A row built from a tag handed in (« "${'$'}{keyTag}_${'$'}note" » with keyTag = "key", a menu's "${'$'}{tag}_${'$'}i").
+                        Regex("(.+)_\\d+").matches(tag) && listOf("tag = \"", "Tag: String = \"").any { "$it${tag.substringBeforeLast('_')}\"" in text } -> true
+                        else -> "\"$tag\"" in text || gabarits.any { it.matches(tag) }
                     }
-                    assertTrue("$id: « $tag »", ok)
+                    if (!ok) manquants += "$id: « $tag »"
                 }
             }
         }
+        assertEquals(emptyList<String>(), manquants)
         assertTrue("plus_Midi is built as tool_Midi", "Midi" !in plus && "Midi" in pages)
     }
 
@@ -230,12 +241,16 @@ class LotHBenTestTest {
     @Test
     fun aPartSkipsTheRobotsControlsAndSaysWhy() {
         val parties = Recette.parties()
-        val p1 = parties[0]
-        assertFalse(RecetteRobot.automatique(p1[0]))
-        assertTrue(RecetteRobot.automatique(p1[1]))
-        val notes = mapOf(p1[0].id to Recette.Note(Recette.Reponse.OUI))
-        compose.setContent { RecetteEcran(0, parties, notes, noter = { _, _ -> }, ouvrir = {}, retour = {}) }
-        compose.onNodeWithTag("bentest_recette_geste").assertTextContains(p1[2].geste, substring = true)
+        // H2: most controls are the robot's now; a part with two of Benjamin's and a robot's one between them.
+        val k = parties.indexOfFirst { p ->
+            val main = p.filterNot { RecetteRobot.automatique(it) }
+            main.size >= 2 && p.subList(p.indexOf(main[0]), p.indexOf(main[1])).any { RecetteRobot.automatique(it) }
+        }
+        assertTrue(k >= 0)
+        val main = parties[k].filterNot { RecetteRobot.automatique(it) }
+        val notes = mapOf(main[0].id to Recette.Note(Recette.Reponse.OUI))
+        compose.setContent { RecetteEcran(k, parties, notes, noter = { _, _ -> }, ouvrir = {}, retour = {}) }
+        compose.onNodeWithTag("bentest_recette_geste").assertTextContains(main[1].geste, substring = true)
         compose.onNodeWithTag("bentest_recette_raison").assertTextContains("le robot ne peut pas juger", substring = true)
     }
 

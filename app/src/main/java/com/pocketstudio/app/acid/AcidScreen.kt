@@ -405,7 +405,7 @@ private fun StepEditor(acid: AcidPattern, index: Int, actions: AcidActions, engl
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(tr("Note de base"), Modifier.weight(1f))
             IconButton(onClick = { actions.shiftRoot(-1) }) { Icon(Icons.Filled.Remove, contentDescription = tr("Base plus grave")) }
-            Text(noteName(acid.root, english), style = MonoStyle, color = Neon.Cyan)
+            Text(noteName(acid.root, english), Modifier.testTag("acid_root"), style = MonoStyle, color = Neon.Cyan)
             IconButton(onClick = { actions.shiftRoot(1) }) { Icon(Icons.Filled.Add, contentDescription = tr("Base plus aiguë")) }
         }
     }

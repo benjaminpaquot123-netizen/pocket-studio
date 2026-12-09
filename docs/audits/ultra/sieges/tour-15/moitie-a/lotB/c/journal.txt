@@ -371,3 +371,6 @@
 #50 DOIGT track_sound_0 « Trocar o som de Saw Escura Bia »
 #51 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE e557688cdf | project=p-14a8ff93 no tuto
 #51 SON Son : rien ne joue.
+#51 > fin
+#51 BENCH-VERDICT ok where=seat.fin
+#51 FIN : fin

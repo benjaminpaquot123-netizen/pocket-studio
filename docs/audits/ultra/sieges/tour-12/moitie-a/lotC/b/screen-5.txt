@@ -1,0 +1,29 @@
+Écran 5 (588x1278)
+dessin @ 294,64
+icône ✕ @ 522,136
+texte « Ready to share? » @ 157,136
+bouton « ↓ More below » @ 395,136
+champ « Name » contenu « House » @ 294,239
+icône ✕ @ 522,246
+texte « 19 passages · 10 different parts » @ 255,336
+texte « 3:09 » @ 66,346
+bouton ■ «  Stop » @ 481,385
+texte « Volume: −8.0, the usual volume of your style » @ 211,393
+texte « details » @ 307,442
+bouton « ? » @ 371,441
+interrupteur « Rename the song too » [non coché] @ 294,517
+bouton « Streaming » @ 276,607
+bouton « Club » @ 410,607
+texte « Target loudness » @ 110,607
+bouton « Auto (style) » [sélectionné] @ 114,688
+bouton « Off » @ 248,688
+bouton « ? » @ 319,688
+texte (rond coché) « All set: no solo left on, no track muted. » @ 294,758
+bouton (clap de cinéma) «   Video for social media · 30 s » @ 294,828
+bouton (notes sur une pile) « More files Track by track, MIDI, FLAC… in Mix » › @ 272,924
+bouton « ? » @ 536,924
+bouton « M4A · for sharing » [sélectionné] @ 144,1038
+bouton « WAV · max quality » @ 387,1038
+bouton (trois points reliés) «   Share » @ 294,1134
+bouton (dossier) « My files Find and share: M4A, WAV, video, .zip » › @ 272,1236
+bouton « ? » @ 536,1236

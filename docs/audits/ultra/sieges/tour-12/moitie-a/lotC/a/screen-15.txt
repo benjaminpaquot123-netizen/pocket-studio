@@ -1,0 +1,28 @@
+Écran 15 (588x1278)
+dessin @ 294,382
+texte « 곡의 키 » @ 250,454
+texte « 닫기 » @ 520,454
+texte « 곡의 키: F · 마이너 » @ 105,535
+texte « 스케일 » @ 52,595
+bouton « 메이저 » @ 84,662
+bouton ✓ « 마이너 » [sélectionné] @ 213,662
+bouton « 도리안 » @ 342,662
+bouton « 마이너 펜타 » @ 109,743
+bouton « 메이저 펜타 » @ 289,743
+bouton « 블루스 » @ 444,743
+bouton « 프리지안 » @ 95,824
+bouton « 하모닉 마이너 » @ 271,824
+texte « 키 » @ 33,890
+bouton « C » @ 63,957
+bouton « C♯ » @ 153,957
+bouton « D » @ 244,957
+bouton « E♭ » @ 331,957
+bouton « E » @ 418,957
+bouton ✓ « F » [sélectionné] @ 505,957
+bouton « F♯ » @ 64,1038
+bouton « G » @ 153,1038
+bouton « A♭ » @ 241,1038
+bouton « A » @ 329,1038
+bouton « B♭ » @ 416,1038
+bouton « B » @ 503,1038
+image (rond coché) @ 58,1119

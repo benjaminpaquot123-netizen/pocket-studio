@@ -1,0 +1,4 @@
+Écran 12 (588x1278)
+texte « Track by track » @ 160,543
+texte « One file per track (drums, bass, synth…), to carry on the song in other software. » @ 294,621
+texte « Got it » @ 506,723

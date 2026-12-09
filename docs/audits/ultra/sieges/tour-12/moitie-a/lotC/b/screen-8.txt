@@ -1,0 +1,43 @@
+Écran 8 (588x1278)
+icône (dossier ouvert) ✓ « House Saved » @ 186,42
+texte « Pro » @ 399,42
+icône ● @ 471,42
+bouton ▶ « this part » @ 543,42
+bouton « 122  BPM » @ 73,114
+icône « Build-up bar 28/96 » ▾ @ 220,114
+bouton (flèches en boucle) [état « off »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+titre « MORE FILES » @ 127,186
+bouton (touches de piano) « Make the MIDI file of the notes (whole song) » › @ 294,258
+texte « What » @ 68,327
+bouton « The whole song » [sélectionné] @ 148,390
+bouton « The looping part » @ 373,390
+texte « Every part of Structure, in order. » @ 187,451
+texte « Format » @ 77,499
+bouton « ? » @ 133,498
+bouton « M4A · for sharing » [sélectionné] @ 156,568
+bouton « WAV · max quality » @ 396,568
+texte « About ten times smaller, plays on every device: for sharing. » @ 294,643
+bouton « ? » @ 223,703
+texte « Target loudness » @ 122,704
+bouton « Streaming · −14 LUFS » @ 176,767
+bouton « Club · −8 LUFS » @ 419,767
+bouton « Auto (House) · −8 LUFS » [sélectionné] @ 186,848
+bouton « Off » @ 380,848
+texte « The loudness of songs in this style (−8 LUFS), measured on the loudest passage. The output rises or falls gently to get there; the export gets as close as it can without crushing the sound. » [coupé] @ 294,922
+bouton (boussole) « Guide  · The kick: sound, pattern, where it plays 26 % » ⌃ [état « folded »] @ 294,990
+icône ↶ « Undo » [désactivé] @ 72,1062
+icône ↷ « Redo » [désactivé] @ 180,1062
+bouton ■ « the song » @ 288,1062
+texte « 122 Tempo » @ 402,1062
+icône (trois points reliés) « Share » @ 516,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sounds » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « More » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

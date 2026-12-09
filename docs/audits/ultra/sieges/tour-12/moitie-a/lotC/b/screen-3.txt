@@ -1,0 +1,6 @@
+Écran 3 (588x1278)
+icône ← @ 54,203
+texte « Simple or Pro? » @ 330,203
+texte « How do you want to see this song? You can change any time with the chip at the top. » @ 294,293
+bouton « Simple To get started: 5 tabs, big buttons and everyday words. » @ 294,824
+bouton « Pro To go further: every tool, structure, sounds, mix and live. » @ 294,1022

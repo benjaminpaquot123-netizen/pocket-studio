@@ -102,6 +102,11 @@ struct StreamInfo {
     bool running = false;
     // Times the output stream was reopened after Oboe closed it (headphones, Bluetooth, reroute).
     int restarts = 0;
+    // Lot sondes: the buffer set when the output opened and the largest seen since (grown only by
+    // the underrun tuning), and the output device's id (0: unknown) for the robot's report.
+    int startBufferSize = 0;
+    int maxBufferSize = 0;
+    int deviceId = 0;
 };
 
 // Input-stream callback: pushes microphone samples (first channel) into a lock-free ring
@@ -230,6 +235,8 @@ private:
     int xrunBase_ = 0;
     int lastXruns_ = 0;
     int restarts_ = 0;  // guarded by lock_; see StreamInfo::restarts
+    int startBuffer_ = 0;  // guarded by lock_; see StreamInfo::startBufferSize
+    int maxBuffer_ = 0;    // guarded by lock_; see StreamInfo::maxBufferSize
     // Revival (audit 13 M3): a thread that retries the output with a growing delay once the quick
     // retries of the error callback failed. reviveWanted_ and quitting_ guarded by lock_.
     std::thread reviver_;

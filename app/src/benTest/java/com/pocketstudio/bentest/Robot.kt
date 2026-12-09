@@ -112,6 +112,7 @@ object Robot {
 
     /** Which run the logbook holds (kept beside it: a run picked up after a crash is the same one). */
     private fun passageFile(context: Context) = File(dir(context), "passage.txt")
+    private fun menuFile(context: Context) = File(dir(context), "menu.txt")
     /** « Scénarios »: the pack chosen (rapides: the first 31; complets: all of them). */
     private fun paquetFile(context: Context) = File(dir(context), "paquet.txt")
     fun paquet(context: Context): String = runCatching { paquetFile(context).readText().trim() }.getOrNull()?.takeIf { it in Scenarios.PAQUETS } ?: Scenarios.RAPIDE
@@ -184,7 +185,9 @@ object Robot {
         val passage = passage(context)
         val steps = etapes(context, passage)
         val point = Progression.de(lines, steps)
-        _etat.value = etatDe(point, lines, steps, passage, nExtraits(context))
+        val etat = etatDe(point, lines, steps, passage, nExtraits(context))
+        val marque = runCatching { menuFile(context).readText().trim().toInt() }.getOrNull()
+        _etat.value = if (resteAuMenu(marque, lines.size)) auMenu(etat) else etat
     }
 
     /**
@@ -259,9 +262,10 @@ object Robot {
             val all = when (which) {
                 TOUT -> ToutTester(Journey(driver), NativeSonde, appli, c, shots, ecran = driver::ecran).etapes().let { tout ->
                     // The v19 checks run first (lot BENTEST-V19); a retest may have chosen scenarios: they run in the same list.
-                    val scen = Scenarios(Journey(driver), NativeSonde, appli, c, shots, ecran = driver::ecran, saisir = driver::saisir, regler = driver::regler, paquet = Scenarios.TOUS, enHaut = driver::enHaut, texte = driver::texte, taillePolice = driver::taillePolice).etapes()
+                    val scen = Scenarios(Journey(driver), NativeSonde, appli, c, shots, ecran = driver::ecran, saisir = driver::saisir, regler = driver::regler, paquet = Scenarios.TOUS, enHaut = driver::enHaut, texte = driver::texte, taillePolice = driver::taillePolice, textes = driver::textes, bornes = driver::bornes, coche = driver::coche).etapes()
                     val v19 = Retest.v19EnTete(tout, scen)
-                    if (retest(app) == null) v19 else Retest.avecScenarios(v19, scen)
+                    // Lot H3 (G3): the recette's recipes are played too, after the rest.
+                    RecetteRobot.avecRecettes(if (retest(app) == null) v19 else Retest.avecScenarios(v19, scen), scen)
                 }
                 OREILLE -> {
                     val essai = EssaiEclair(Journey(driver), NativeSonde, appli, c, shots, ecran = driver::ecran)
@@ -271,13 +275,13 @@ object Robot {
                     val essai = EssaiEclair(Journey(driver), NativeSonde, appli, c, shots, ecran = driver::ecran)
                     EcouteMicro(Pose(essai, Journey(driver)), MicroReel(app), HautParleurReel(app), c, sons(app), ailleurs = appli::sonAilleurs).etapes()
                 }
-                SCENARIOS -> Scenarios(Journey(driver), NativeSonde, appli, c, shots, ecran = driver::ecran, saisir = driver::saisir, regler = driver::regler, paquet = paquet(app), enHaut = driver::enHaut, texte = driver::texte, taillePolice = driver::taillePolice).etapes()
+                SCENARIOS -> Scenarios(Journey(driver), NativeSonde, appli, c, shots, ecran = driver::ecran, saisir = driver::saisir, regler = driver::regler, paquet = paquet(app), enHaut = driver::enHaut, texte = driver::texte, taillePolice = driver::taillePolice, textes = driver::textes, bornes = driver::bornes, coche = driver::coche).etapes()
                 GUIDES -> Epreuves(Journey(driver), NativeSonde, appli, c, shots, ecran = driver::ecran).guides()
                 else -> EssaiEclair(Journey(driver), NativeSonde, appli, c, shots, ecran = driver::ecran).etapes()
             }
             val steps = subset(all, which, retest(app))
             // A scenario the app died in: its clues (the ones taken as it died, else the screen now).
-            val clues = if (which == SCENARIOS) Scenarios(Journey(driver), NativeSonde, appli, c, shots, ecran = driver::ecran, saisir = driver::saisir, regler = driver::regler, paquet = paquet(app), enHaut = driver::enHaut, texte = driver::texte, taillePolice = driver::taillePolice) else null
+            val clues = if (which == SCENARIOS) Scenarios(Journey(driver), NativeSonde, appli, c, shots, ecran = driver::ecran, saisir = driver::saisir, regler = driver::regler, paquet = paquet(app), enHaut = driver::enHaut, texte = driver::texte, taillePolice = driver::taillePolice, textes = driver::textes, bornes = driver::bornes, coche = driver::coche) else null
             // v18 (W2, W3): before each test the feedback bubble is put away, and after a failure the robot goes back to the studio.
             val remise = Remise(Journey(driver), appli, c, EssaiEclair(Journey(driver), NativeSonde, appli, c, shots, ecran = driver::ecran))
             // The bubble as Benjamin left it, kept on file so a run picked up after a crash still gives it back.
@@ -297,6 +301,7 @@ object Robot {
                 raisonPlantage = { since -> derniereSortie(app, since) },
             )
             Garde.installer(app, shots)
+            val debut = c.lines().size
             runCatching {
                 passage.run { e ->
                     Garde.etape(e.name, e.maxMs)
@@ -305,6 +310,8 @@ object Robot {
                     _etat.update { it.copy(step = e.label, numero = passage.numero(e), total = passage.total) }
                 }
             }.onFailure { c.add(Carnet.NOTE, "robot", "arrêt : $it") }
+            // Lot H, H2: the recette's controls the robot judged get its answer (green OK, red not OK).
+            if (which == TOUT || which == SCENARIOS) runCatching { RecetteRobot.reporter(c.lines().drop(debut), recette(app)) }
             if (bulle) runCatching { main.run { SettingsStore.update(app) { it.copy(retoursMode = true) } } }
             if (passage.finished()) bulleFile.delete()
             Garde.etape(null)
@@ -334,6 +341,7 @@ object Robot {
         if (_etat.value.running) return
         carnet(context).clear()
         passageFile(context).delete()
+        menuFile(context).delete()
         paquetFile(context).delete()
         retestFile(context).delete()
         captures(context).deleteRecursively()
@@ -355,6 +363,22 @@ object Robot {
 
     @Volatile
     private var sorties: Sorties? = null
+
+    /** Lot H1: the home's state once « Retour au menu » is touched. */
+    internal fun auMenu(e: Etat): Etat = e.copy(verdict = null, partieFinie = null, interrompu = null)
+
+    /** Lot H1: the home stays the menu while the logbook has [lignes] lines, as at the touch ([marque]). */
+    internal fun resteAuMenu(marque: Int?, lignes: Int): Boolean = marque != null && marque == lignes
+
+    /**
+     * Lot H1 (« Retour au menu »): the home again, in one touch; the logbook, the reports and the checklist's answers
+     * stay. The logbook's length is kept so the screen opened again is still the menu, until a new run writes in it.
+     */
+    fun retourMenu(context: Context) {
+        if (_etat.value.running) return
+        runCatching { dir(context).mkdirs(); menuFile(context).writeText(carnet(context).lines().size.toString()) }
+        _etat.update { auMenu(it) }
+    }
 
     /** Tests only: the robot's state as a run would leave it (C2-D6). */
     internal fun etatEssai(e: Etat) {
@@ -590,9 +614,21 @@ private class AppliReelle(private val app: Application, private val main: MainTh
             id, p.name, p.song.size, effets(p), disk?.let(::disque),
             tempo = p.tempoBpm, muets = p.mixer.channels.map { it.mute }, solos = p.mixer.channels.map { it.solo },
             volumes = p.mixer.channels.map { it.volume }, pans = p.mixer.channels.map { it.pan }, montee = ProjetVu.montee(p), pads = ProjetVu.pads(p),
-            mesuresAvant = ProjetVu.mesuresAvant(p), dureeS = ProjetVu.duree(p),
+            mesuresAvant = ProjetVu.mesuresAvant(p), dureeS = ProjetVu.duree(p), padLive = p.padLive.toString(),
         )
     }
+
+    override fun instantane(): Any? = main.run {
+        val a = tracker.studio as? ComponentActivity ?: return@run null
+        ViewModelProvider(a)[RhythmViewModel::class.java].project.value
+    }
+
+    override fun remettre(projet: Any): Boolean = main.run {
+        val a = tracker.studio as? ComponentActivity ?: return@run null
+        val p = projet as? Project ?: return@run null
+        ViewModelProvider(a)[RhythmViewModel::class.java].session.edit { p }
+        true
+    } == true
 
     private fun effets(of: Project) = of.mixer.channels.map { ch -> ch.inserts.filter { it.effect != EffectType.NONE }.map { it.effect.name } }
 

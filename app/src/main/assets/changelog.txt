@@ -1,5 +1,5 @@
-BenStudio Test v24 : la reprise de la reprise. Yvain : « Vous pouvez pas savoir comment on est trop jouasse d'être là ! »
-- Les tests déjà réussis ne reviennent plus : il ne reste que ce qui compte.
-- Un compteur sur toute la partie, scénarios compris.
-- Le robot se met en pause quand tu quittes l'appli, et repart quand tu reviens.
-- Des sons et des pads plus légers pendant la lecture.
+BenStudio Test v25 : le robot fait le boulot. Urgan : « Bonne proposition fait force de respect. »
+- Le robot joue et juge tout seul 112 contrôles sur 134.
+- Retour au menu sans tout recommencer.
+- Le verdict du rapport suit enfin le feu.
+- Sons, Mix et Live plus fluides.

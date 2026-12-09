@@ -45,7 +45,7 @@ class RecetteRepriseTest {
         val all = RecetteReprise.CONTROLES
         assertEquals("one control per id", all.size, all.map { it.id }.toSet().size)
         val entres = all.filter { !it.enAttente }
-        assertTrue("the corrections entered since 2026-12-01 (133 found), got ${entres.size}", entres.size >= 133)
+        assertTrue("the corrections entered since 2026-12-01 (122 found after the 11 outdated recipes were dropped on 2026-12-09), got ${entres.size}", entres.size >= 122)
         all.forEach {
             assertTrue("${it.id}: a gesture", it.geste.isNotBlank())
             assertTrue("${it.id}: what should happen", it.attendu.isNotBlank())
@@ -105,12 +105,12 @@ class RecetteRepriseTest {
     }
 
     /**
-     * D5 (v24 since the paquet of 2026-12-08): v24 installs over v23; the changelog is five lines at most, French, with a real Kaamelott line not used before.
+     * D5 (v25 since 2026-12-09): v25 installs over v24; the changelog is five lines at most, French, with a real Kaamelott line not used before.
      * Replaces V19BenTestTest.versionAndChangelog (« BenStudio Test v22 »).
      */
     @Test
     fun versionAndChangelog() {
-        assertEquals("BenStudio Test v24", BenTestVersion.TITRE)
+        assertEquals("BenStudio Test v25", BenTestVersion.TITRE)
         val gradle = File(app, "build.gradle.kts").readText()
         val code = Regex("if \\(benTest && envVersionCode == null\\) versionCode = (\\d+)").find(gradle)!!.groupValues[1].toInt()
         assertTrue("the benTest version code goes up to v${BenTestVersion.NUMERO}", code in 22..BenTestVersion.NUMERO)
@@ -118,7 +118,7 @@ class RecetteRepriseTest {
         val lines = log.lines().filter { it.isNotBlank() }
         assertTrue(lines.size <= 5)
         assertTrue(lines.first().startsWith(BenTestVersion.TITRE))
-        val used = listOf("Je suis le Roi Arthur", "Fort heureusement", "C'est pas faux", "La patience est un plat", "Salut, Sire", "J'arrive quand j'arrive", "ils reviendraient crevés", "Du passé faisons table en marbre")
+        val used = listOf("Je suis le Roi Arthur", "Fort heureusement", "C'est pas faux", "La patience est un plat", "Salut, Sire", "J'arrive quand j'arrive", "ils reviendraient crevés", "Du passé faisons table en marbre", "trop jouasse")
         assertTrue(used.none { log.contains(it) })
         val quote = Regex("«([^»]+)»").find(lines.first())!!.groupValues[1].trim()
         assertTrue("the line is a real one from docs/KAAMELOTT.md", File(root, "docs/KAAMELOTT.md").readText().contains(quote))

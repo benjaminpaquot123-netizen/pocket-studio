@@ -5,6 +5,11 @@ package com.pocketstudio.bentest
  * its own (a screen's state, a sheet that opens, a text shown, a sound measured), played as tour 10 recipes, and the
  * reason the others stay in Benjamin's hands (an ear, the eyes, TalkBack, one of his songs…). Every tag a recipe names
  * exists in app/src/main (LotHBenTestTest checks it). The lights land in the recette's logbook (see [reporter]).
+ *
+ * Fresh review (lot H2), known limits kept for a later lot: « Tout tester » without a retest plays only the v19 fixes, so
+ * the recette recipes run from the card's button or a ticked retest; some recipes check less than their sentence (SEA-75
+ * the name field only, LP-68 not the list's top, LP-59 not the effects, LP-41 the cue's presence not its rhythm,
+ * DIALOG-47 a non-empty list, which reads red on a phone with no project); a hand answer always wins over the robot.
  */
 object RecetteRobot {
     /** The pack « Tout tester » and the recette card start. */

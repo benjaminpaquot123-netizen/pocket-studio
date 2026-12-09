@@ -1,0 +1,42 @@
+Écran 81 (588x1278)
+icône (dossier ouvert) ✓ « Mijn project 1 Opgeslagen » @ 186,42
+texte « Pro » @ 399,42
+icône ● @ 471,42
+bouton ▶ « dit deel » @ 543,42
+bouton « 120  BPM » @ 73,114
+icône « B maat 9/64 » ▾ @ 221,114
+bouton (flèches en boucle) [état « uit »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+bouton « Eindbestand 48 kHz · 256 kb/s » ⌃ [coupé] @ 272,170
+bouton « ? » [coupé] @ 524,162
+texte « Samplefrequentie van het bestand » @ 211,223
+bouton « 44,1 kHz » @ 110,286
+bouton « 48 kHz » [sélectionné] @ 249,286
+texte « Geëxporteerd bereik » @ 144,349
+bouton « Het hele nummer » [sélectionné] @ 154,412
+bouton « Een deel » @ 343,412
+bouton « Een selectie » @ 128,493
+texte « Begin en einde » @ 115,556
+bouton « Geen fade-in » @ 133,619
+bouton « Fade-in 0,5 s » @ 326,619
+bouton « Fade-in 2 s » [sélectionné] @ 124,700
+bouton « Stiltes wegknippen » @ 338,700
+bouton « Stilte aan het einde 0,5 s » @ 192,781
+bouton « Stilte aan het einde 2 s » @ 182,862
+texte « “Stiltes wegknippen”: het bestand begint bij het eerste geluid en stopt bij het laatste (de galmstaart blijft). » [coupé] @ 294,932
+bouton (boussole) « Gids  · De stijl, het tempo en de toonsoort 50 % » ⌃ [état « ingeklapt »] @ 294,990
+icône ↶ « Ongedaan maken » @ 80,1062
+icône ↷ « Opnieuw » [désactivé] @ 196,1062
+bouton ▶ « het nummer » @ 306,1062
+texte « 120 Tempo » @ 423,1062
+icône (trois points reliés) « Delen » @ 526,1062
+onglet (ligne brisée et points) « Structuur » @ 54,1158
+onglet (touches de piano) « Klanken » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Meer » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noteren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedbackmodus » @ 162,1248

@@ -16,3 +16,7 @@ dialogue:« Mijn bestanden »
 dialogue:share_progress
 dialogue:« Mijn nummer delen · Mijn-numme »
 dialogue:share_bilan
+mixer/tab_Mix
+dialogue:« Eindbestand »
+timeline_screen/tab_Structure
+synth/tab_Sons

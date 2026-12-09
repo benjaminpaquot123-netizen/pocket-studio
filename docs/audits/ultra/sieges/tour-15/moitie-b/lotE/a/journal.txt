@@ -610,3 +610,91 @@ Geluiden staan in Muziek › BenStudio, video's in Films › BenStudio, .zip-bes
 #72 LAYOUT CONTRAST « Auto (stijl) » 1.63:1 (needs 4.5:1, 14 sp)
 #72 LAYOUT CONTRAST « Uit » 2.26:1 (needs 4.5:1, 14 sp)
 #72 LAYOUT CONTRAST « ? » 1.62:1 (needs 4.5:1, 12 sp)
+#72 > touche 272 420
+#72 DOIGT share_other « Meer bestanden »
+#73 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE de141a316d | project=p-96ee1667 no tuto
+#73 SON Son : rien ne joue.
+#73 > glisse 294 900 294 300
+#73 DOIGT rien (texte « Het volume blijft zoals je het instelt;  »)
+#74 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 5790abdf68 | project=p-96ee1667 no tuto
+#74 SON Son : rien ne joue.
+#74 LAYOUT CONTRAST « Doel: geen (Doelvolume uit) » 1.26:1 (needs 4.5:1, 13 sp)
+#74 > glisse 294 900 294 400
+#74 DOIGT rien
+#75 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 7fd6107583 | project=p-96ee1667 no tuto
+#75 SON Son : rien ne joue.
+#75 > touche 294 270
+#75 DOIGT export_advanced « Geavanceerd »
+#76 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE a2c94787a1 | project=p-96ee1667 no tuto
+#76 SON Son : rien ne joue.
+#76 > touche 524 696
+#76 DOIGT help_Eindbestand « Wat is ‘Eindbestand’? »
+#76 AIDE help_Eindbestand
+#77 ROUTE dialogue:« Eindbestand » | MODE pro | EMPREINTE 0f13c2e2e6 | project=p-96ee1667 no tuto
+#77 SON Son : rien ne joue.
+#77 LAYOUT CONTRAST « Begrepen » 2.41:1 (needs 4.5:1, 14 sp)
+#77 > touche 484 753
+#77 DOIGT #5471 « Begrepen »
+#78 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE a2c94787a1 | project=p-96ee1667 no tuto
+#78 SON Son : rien ne joue.
+#78 > touche 272 696
+#78 DOIGT export_final « Eindbestand »
+#79 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 49f8461c59 | project=p-96ee1667 no tuto
+#79 SON Son : rien ne joue.
+#79 > glisse 294 900 294 350
+#79 DOIGT rien
+#80 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE df97fdaa2b | project=p-96ee1667 no tuto
+#80 SON Son : rien ne joue.
+#80 LAYOUT OVERLAP « Eindbestand » over the touchable « Tempo: 120 BPM Tempo wijzigen » (51 x 4 dp)
+#80 LAYOUT OVERLAP « Eindbestand » over the touchable « Afspelen vanaf een deel » (27 x 4 dp)
+#80 > touche 124 700
+#80 DOIGT export_fade_in_2000 « Fade-in 2 s »
+#81 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 92514b528d | project=p-96ee1667 no tuto
+#81 SON Son : rien ne joue.
+#81 > touche 182 862
+#81 DOIGT export_end_silence_2000 « Stilte aan het einde 2 s »
+#82 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE c7d9bad068 | project=p-96ee1667 no tuto
+#82 SON Son : rien ne joue.
+#82 > glisse 294 900 294 400
+#82 DOIGT rien
+#83 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 958dc169da | project=p-96ee1667 no tuto
+#83 SON Son : rien ne joue.
+#83 > touche 294 880
+#83 DOIGT export « Bestand van het nummer maken »
+#84 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE ab4f85afe6 | project=p-96ee1667 no tuto
+#84 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#84 > attends 20
+#85 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE ab4f85afe6 | project=p-96ee1667 no tuto
+#85 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#85 > attends 30
+#86 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 994aac4795 | project=p-96ee1667 no tuto
+#86 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#86 > attends 30
+#87 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 7f4224d291 | project=p-96ee1667 no tuto
+#87 SON Son : rien ne joue.
+#87 LAYOUT OVERLAP « Bestandsinfo » over the touchable « Tempo: 120 BPM Tempo wijzigen » (63 x 4 dp)
+#87 LAYOUT OVERLAP « Bestandsinfo » over the touchable « Afspelen vanaf een deel » (17 x 4 dp)
+#87 > touche 54 1158
+#87 DOIGT tab_Structure « Structuur »
+#88 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE fbe51878b2 | project=p-96ee1667 no tuto
+#88 SON Son : rien ne joue.
+#88 > touche 380 570
+#88 DOIGT rien
+#89 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE fbe51878b2 | project=p-96ee1667 no tuto
+#89 SON Son : rien ne joue.
+#89 > touche 174 1158
+#89 DOIGT tab_Sons « Klanken »
+#90 ROUTE synth/tab_Sons | MODE pro | EMPREINTE a7d3aebc09 | project=p-96ee1667 no tuto
+#90 SON Son : rien ne joue.
+#90 > glisse 100 186 540 186
+#90 DOIGT track_1 « Melodie »
+#91 ROUTE synth/tab_Sons | MODE pro | EMPREINTE a2d7afe6c5 | project=p-96ee1667 no tuto
+#91 SON Son : rien ne joue.
+#91 > touche 354 186
+#91 DOIGT track_0 « Synth »
+#92 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 79fad95f69 | project=p-96ee1667 no tuto
+#92 SON Son : rien ne joue.
+#92 > touche 203 324
+#92 DOIGT mode_notes « Noten »
+#93 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 9ca66b04ed | project=p-96ee1667 no tuto
+#93 SON Son : rien ne joue.

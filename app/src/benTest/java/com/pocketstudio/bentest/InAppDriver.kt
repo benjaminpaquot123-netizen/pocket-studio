@@ -259,6 +259,18 @@ class InAppDriver(
         }
     }
 
+    /**
+     * True when at least two of [tags] show and every one sits under another window (v25, R1: the tutos' chooser left
+     * open over the studio, 82 tests failed under it). One covered alone is no dialog: a small window over a corner.
+     */
+    fun sousUneFenetre(tags: Collection<String>): Boolean = main.run {
+        val found = tags.mapNotNull { tagged(it, merged = true).lastOrNull() }
+        found.size >= 2 && found.all { f ->
+            val c = f.node.boundsInWindow.center
+            covered(f.root.view.rootView, c.x, c.y)
+        }
+    }
+
     override fun idle(ms: Long) {
         // The app went to the background (lot C2, D2): the robot pauses until it is back, and that time is not the step's.
         val waited = attente()

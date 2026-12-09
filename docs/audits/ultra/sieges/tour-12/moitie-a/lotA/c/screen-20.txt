@@ -1,0 +1,45 @@
+Écran 20 (588x1278)
+icône (dossier ouvert) ✓ « Lo-fi hip-hop » @ 413,42
+bouton « بسيط » @ 201,42
+icône ● @ 119,42
+bouton ▶ « هذا الجزء » @ 46,42
+bouton « 84 السرعة » @ 539,126
+icône « مقطع المازورة 13/72 » ▾ @ 415,126
+bouton « ? » @ 45,126
+icône « الجزء: N » ▾ @ 508,204
+bouton « طبل كبير 4 » @ 504,300
+bouton « طبل كبير 2 » @ 363,300
+bouton « سنير 4 FX » @ 223,300
+bouton « Impact FX R 40 » @ 83,300
+bouton « تصفيق » @ 504,390
+bouton « هاي هات 10 L 30 » @ 363,390
+bouton « هاي هات مفتوح R 30 » @ 223,390
+bouton « توم منخفض » @ 83,390
+bouton « توم متوسط R 45 » @ 504,480
+bouton « تصفيق » @ 363,480
+bouton « شيكر R 50 » @ 223,480
+bouton « كاوبل » @ 83,480
+bouton « صنج FX R 40 » @ 504,570
+bouton « شيكر L 50 » @ 363,570
+bouton « كونغا » @ 223,570
+bouton « زاب » @ 83,570
+texte « البادات تُصدر الصوت، والخانات تحفظ الضربات. ضغطة مطوّلة: تغيير الصوت. L 30، R 45: صوت اللوحة موضوع إلى اليسار أو اليمين. FX: للوحة مؤثراتها الخاصة. » @ 167,730
+bouton « الطقم: مخصّص » ▾ @ 449,730
+bouton ● «  سجّل البادات » [coupé] @ 460,892
+bouton (horloge et flèche) «  احفظ ما عزفته للتو » [désactivé, coupé] @ 128,892
+icône (chronomètre) «  1 » [coupé] @ 294,902
+bouton (boussole) « المرشد  · تغيير صوت 29 % » ⌃ [état « مطويّ »] @ 294,966
+bouton ▶ « الأغنية » @ 300,1044
+texte « 84 السرعة » @ 186,1044
+icône ↶ « تراجع » @ 516,1044
+image ↷ @ 408,1026
+icône ⋮ « المزيد » @ 72,1044
+onglet (lignes et note) « أغنيتي » @ 534,1152
+onglet (quatre carrés) « الإيقاع » [sélectionné] @ 414,1152
+onglet (touches de piano) « لوحة المفاتيح » @ 294,1152
+onglet (curseurs) « المكس » @ 174,1152
+onglet (trois points reliés) « مشاركة » @ 54,1152
+texte « ●  REC » @ 228,1248
+texte « ✎  دوّن » @ 132,1248
+texte « ⋯ » @ 48,1248
+texte « وضع الملاحظات » @ 426,1248

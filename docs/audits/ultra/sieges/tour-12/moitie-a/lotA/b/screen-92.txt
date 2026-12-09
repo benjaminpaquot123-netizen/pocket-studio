@@ -1,0 +1,47 @@
+Écran 92 (588x1278)
+icône (dossier ouvert) ✓ « マイプロジェクト 1 保存しました » @ 165,42
+bouton « シンプル » @ 375,42
+icône ● @ 465,42
+bouton ▶ « このパート » @ 540,42
+bouton « 132  テンポ » @ 79,114
+bouton « ? » @ 543,114
+bouton « ベース Plaits » @ 66,186
+bouton « コード 短い音 » ⋮ @ 203,186
+icône ♪ « 音 » @ 328,186
+bouton + «  トラック » @ 476,186
+icône « パート：A » ▾ @ 84,264
+texte « リズム補正 50% » @ 413,351
+texte « 100% » [coupé] @ 530,351
+bouton « コード » [sélectionné] @ 98,351
+bouton « ベースの影 » @ 235,351
+texte « 小節 » @ 69,410
+bouton « 4 » @ 321,420
+dessin « G4 » [coupé] @ 69,458
+dessin « G♭4 » @ 69,470
+dessin « F4 » [coupé] @ 69,482
+dessin « ノートグリッド：48 ノート » [coupé] @ 321,470
+texte « リフ チャプター 7/15 · ステップ 2/3 · 1/2 · かんたん » @ 207,543
+icône (liste) « チャプター » @ 444,543
+icône ⌄ @ 531,543
+texte « お手本を聴かずにスキップしました。 » @ 199,628
+texte « あなたの番：「メロディトラックを作る」をタップ。 » @ 294,689
+texte « ▸ なぜ？ » @ 294,749
+bouton ⊕ «   メロディトラックを作る » @ 294,813
+bouton ▶ «  例を聴く » @ 154,897
+bouton (œil) «  見せて » @ 433,897
+icône ← «  前へ » @ 77,978
+icône « 次へ  » → @ 511,978
+icône ↶ « 元に戻す » @ 72,1062
+image ↷ @ 180,1050
+bouton ▶ « 曲 » @ 288,1062
+texte « 132 テンポ » @ 402,1062
+icône ⋮ « その他 » @ 516,1062
+onglet (lignes et note) « マイソング » @ 54,1158
+onglet (quatre carrés) « リズム » @ 174,1158
+onglet (touches de piano) « 鍵盤 » [sélectionné] @ 294,1158
+onglet (curseurs) « ミックス » @ 414,1158
+onglet (trois points reliés) « シェア » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

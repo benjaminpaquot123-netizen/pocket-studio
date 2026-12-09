@@ -1,0 +1,14 @@
+welcome
+mode_step
+dialogue:wizard
+tab_simple_Morceau
+dialogue:play_from_menu
+simple_tracks/tab_simple_Morceau
+session/tab_simple_Morceau
+dialogue:mode_switch
+tab_simple_Rythme
+dialogue:part_header_menu
+rhythm/tab_simple_Rythme
+launch
+tab_simple_Clavier
+simple_mix/tab_simple_Mix

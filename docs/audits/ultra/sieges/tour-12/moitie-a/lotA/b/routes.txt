@@ -1,0 +1,20 @@
+welcome
+mode_step
+dialogue:tuto_chooser
+tab_simple_Rythme
+dialogue:tempo_sheet
+tuto_panel/tab_simple_Rythme
+dialogue:tuto_key_sheet
+dialogue:roll_menu
+tab_simple_Clavier
+tuto_panel/tab_simple_Clavier
+tab_simple_Morceau
+tuto_panel/tab_simple_Morceau
+session/tab_simple_Morceau
+simple_mix/tab_simple_Mix
+tuto_panel/tab_simple_Mix
+share_sheet/tab_simple_Envoyer
+dialogue:share_progress
+dialogue:« 曲をシェア · マイソング-曲-20261209-15495 »
+dialogue:share_bilan
+tab_simple_Envoyer

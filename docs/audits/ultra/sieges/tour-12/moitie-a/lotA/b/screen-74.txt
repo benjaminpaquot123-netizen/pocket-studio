@@ -1,0 +1,45 @@
+Écran 74 (588x1278)
+icône (dossier ouvert) ✓ « マイプロジェクト 1 保存しました » @ 165,42
+bouton « シンプル » @ 375,42
+icône ● @ 465,42
+bouton ▶ « このパート » @ 540,42
+bouton « 132  テンポ » @ 79,114
+bouton « ? » @ 543,114
+bouton « ベース Plaits » ⋮ @ 84,186
+icône ♪ « 音 » @ 209,186
+bouton + «  トラック » @ 357,186
+icône « パート：A » ▾ @ 84,264
+bouton « ベース · 小節 4/8 点線のノートがあと 2 個、もっと上 ↑ ここをタップ » @ 294,344
+texte « 小節 » @ 69,412
+bouton « 4 » @ 321,422
+dessin « F2 » [coupé] @ 69,467
+dessin « E2 » @ 69,494
+dessin « E♭2 » @ 69,524
+dessin « D2 » @ 69,554
+dessin « D♭2 » @ 69,584
+texte « C2 » @ 69,614
+dessin « B1 » @ 69,644
+dessin « B♭1 » [coupé] @ 69,670
+dessin « ノートグリッド：30 ノート » [coupé] @ 321,568
+texte « あなたの番：4小節目のノート（最後は1段上がって、上に跳ぶ）をタップして、もう一度「コピー」。 » [coupé] @ 294,700
+icône « 続きを読む » ⌄ @ 294,741
+bouton (doigt qui touche) «   自分でやる » @ 294,813
+bouton ▶ «  例を聴く » @ 154,897
+bouton (œil) «  見せて » @ 433,897
+icône ← «  前へ » @ 77,978
+icône (liste) « チャプター » @ 294,978
+icône « 次へ  » → @ 511,978
+icône ↶ « 元に戻す » @ 72,1062
+image ↷ @ 180,1050
+bouton ▶ « 曲 » @ 288,1062
+texte « 132 テンポ » @ 402,1062
+icône ⋮ « その他 » @ 516,1062
+onglet (lignes et note) « マイソング » @ 54,1158
+onglet (quatre carrés) « リズム » @ 174,1158
+onglet (touches de piano) « 鍵盤 » [sélectionné] @ 294,1158
+onglet (curseurs) « ミックス » @ 414,1158
+onglet (trois points reliés) « シェア » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

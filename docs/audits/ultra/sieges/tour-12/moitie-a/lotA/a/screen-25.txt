@@ -1,0 +1,10 @@
+Écran 25 (588x1278)
+texte « C'est prêt » @ 121,460
+texte « Trap-morceau-20261209-154443.m4a, une copie est aussi dans Musique › BenStudio. » @ 294,538
+texte « Durée : 2 min 58 s » @ 119,587
+texte « Niveau : moins fort que la cible · Auto (style) » @ 237,620
+texte « Volume · −9,6 » @ 99,653
+texte « Pas de saturation. » @ 118,686
+texte « Fichier M4A : léger, lu par tous les appareils. » @ 238,719
+texte « Voir mes fichiers » @ 347,805
+texte « OK » @ 508,805

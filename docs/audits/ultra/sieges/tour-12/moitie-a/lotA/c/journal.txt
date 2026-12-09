@@ -1,0 +1,138 @@
+#0 SIEGE lang=ar device=phone font=130 mode=simple theme=- fresh=non gestes.max=150 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=11.1 simule_s=2.4 jvm_s=23.6 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE c77c9f45c2 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 294 432
+#1 DOIGT welcome_guided « اصنع لي مقطوعة »
+#2 ROUTE mode_step | MODE simple | EMPREINTE 4b3daa8def | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 294 787
+#2 DOIGT mode_card_simple « بسيط »
+#3 ROUTE dialogue:wizard | MODE simple | EMPREINTE 3974f904cf | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 LAYOUT CONTRAST « ? » 4.26:1 (needs 4.5:1, 12 sp)
+#3 LAYOUT CONTRAST « حذف » 4.24:1 (needs 4.5:1, 14 sp)
+#3 LAYOUT CONTRAST « حذف » 4.44:1 (needs 4.5:1, 14 sp)
+#3 LAYOUT CONTRAST « حذف » 4.34:1 (needs 4.5:1, 14 sp)
+#3 > touche 294 455
+#3 DOIGT wizard_family_calm « هادئ (Chill، Lo-fi) »
+#4 ROUTE dialogue:wizard | MODE simple | EMPREINTE ef8e62f8d4 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT CUT « الـHip-hop اللطيف في فيديوهات «Lofi Girl»، مثالي للمذاكرة: كوردات جاز على بيانو كهربائي، طبول ناعمة وطقطقة أسطوانة قديمة. » ellipsized (« … »)
+#4 LAYOUT CUT « للمرجع: Ben Böhmer – Beyond Beliefs (2019) » ellipsized (« … »)
+#4 LAYOUT CUT « صوت الثمانينيات العائد إلى الموضة (Stranger Things، Blinding Lights): سنير ضخم بصدى، باص ينبض بلا توقف ونوتات سينث تدور في حلقة. » ellipsized (« … »)
+#4 > touche 294 640
+#4 DOIGT wizard_style_lofi « Lo-fi hip-hop »
+#5 ROUTE dialogue:wizard | MODE simple | EMPREINTE febda2bd7e | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 265 740
+#5 DOIGT wizard_style_play_lofi «  أنشئ واستمع »
+#6 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE eb26fa3124 | project=p-1986889d no tuto
+#6 SON Son : le morceau joue (partie « A »).
+#6 > touche 418 126
+#6 DOIGT top_position « مقدمة »
+#7 ROUTE dialogue:play_from_menu | MODE simple | EMPREINTE 17097616f2 | project=p-1986889d no tuto
+#7 SON Son : le morceau joue (partie « A »).
+#7 > touche 304 466
+#7 DOIGT play_from_4 « 5 · مقطع »
+#8 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 44f24ed2f0 | project=p-1986889d no tuto
+#8 SON Son : le morceau joue (partie « A »).
+#8 LAYOUT CUT « مقطع: بعد ذلك » lines cut (taller than its box) + drawn past its parent's edge (down, 19 dp shown of 29)
+#8 LAYOUT CONTRAST « البداية » 4.24:1 (needs 4.5:1, 12 sp)
+#8 > touche 294 972
+#8 DOIGT guide_more_below « ↓ المزيد في الأسفل »
+#9 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 4b2e04e0af | project=p-1986889d no tuto
+#9 SON Son : le morceau joue (partie « A »).
+#9 LAYOUT CONTRAST « ↗ » 3.43:1 (needs 4.5:1, 14 sp)
+#9 LAYOUT CONTRAST « طقم طبول آخر » 3.97:1 (needs 4.5:1, 14 sp)
+#9 > touche 294 468
+#9 DOIGT guide_bar « المرشد »
+#10 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE e31a4a762e | project=p-1986889d no tuto
+#10 SON Son : le morceau joue (partie « A »).
+#10 > glisse 300 850 300 250
+#10 DOIGT rien
+#11 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE c520232dd1 | project=p-1986889d no tuto
+#11 SON Son : le morceau joue (partie « A »).
+#11 LAYOUT CONTRAST « ? » 4.33:1 (needs 4.5:1, 12 sp)
+#11 > glisse 300 850 300 300
+#11 DOIGT rien
+#12 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 87a34be039 | project=p-1986889d no tuto
+#12 SON Son : le morceau joue (partie « B »).
+#12 LAYOUT CUT « سي♭  فا  ري m  صول m  سي♭  فا  ري m  صول m » ellipsized (« … »)
+#12 > touche 201 42
+#12 DOIGT top_mode « الوضع بسيط. المس لتغيير الوضع. »
+#13 ROUTE dialogue:mode_switch | MODE simple | EMPREINTE 3d4b3da570 | project=p-1986889d no tuto
+#13 SON Son : le morceau joue (partie « B »).
+#13 > touche 95 1002
+#13 DOIGT mode_switch_close « إغلاق »
+#14 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE b892db5a3e | project=p-1986889d no tuto
+#14 SON Son : le morceau joue (partie « B »).
+#14 > touche 414 1152
+#14 DOIGT tab_simple_Rythme « الإيقاع »
+#15 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 5f4e9359bb | project=p-1986889d no tuto
+#15 SON Son : le morceau joue (partie « B »).
+#15 > touche 468 204
+#15 DOIGT part_header_pick « الجزء: B · مقطع »
+#16 ROUTE dialogue:part_header_menu | MODE simple | EMPREINTE 30dda66989 | project=p-1986889d no tuto
+#16 SON Son : le morceau joue (partie « B »).
+#16 > touche 369 1116
+#16 DOIGT part_new « + جزء جديد (نسخة من B · مقطع) »
+#17 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE a9cf8a400f | project=p-1986889d no tuto
+#17 SON Son : la musique du projet joue en boucle.
+#17 LAYOUT CONTRAST «  سجّل البادات » 3.09:1 (needs 4.5:1, 14 sp)
+#17 > touche 504 344
+#17 DOIGT pad_0 « طبل كبير 4 »
+#18 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 194fdcd8ce | project=p-1986889d no tuto
+#18 SON Son : la musique du projet joue en boucle ; le pad « طبل كبير 4 » sonne.
+#18 > retour
+#18 RETOUR
+#19 ROUTE launch | MODE simple | EMPREINTE 906dfb13a6 | project=p-1986889d no tuto
+#19 SON Son : rien ne joue.
+#19 > touche 294 378
+#19 DOIGT launch_continue « متابعة »
+#20 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 775c903890 | project=p-1986889d no tuto
+#20 SON Son : rien ne joue.
+#20 > glisse 300 850 300 450
+#20 DOIGT rien
+#21 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 14fc2b25f2 | project=p-1986889d no tuto
+#21 SON Son : rien ne joue.
+#21 > touche 389 924
+#21 DOIGT step_5 « الخطوة 6 »
+#22 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 6313a2e58c | project=p-1986889d no tuto
+#22 SON Son : rien ne joue.
+#22 > touche 294 1152
+#22 DOIGT tab_simple_Clavier « لوحة المفاتيح »
+#23 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 8865760759 | project=p-1986889d no tuto
+#23 SON Son : rien ne joue.
+#23 LAYOUT CUT « Nappe 1 · Sélection Drill » ellipsized (« … »)
+#23 LAYOUT TARGET « دو 3 دو تشغيل » 23 x 150 dp (touch 48 x 150)
+#23 LAYOUT TARGET « ري 3 تشغيل » 23 x 150 dp (touch 48 x 150)
+#23 LAYOUT TARGET « مي 3 تشغيل » 23 x 150 dp (touch 48 x 150)
+#23 LAYOUT TARGET « فا 3 تشغيل » 23 x 150 dp (touch 48 x 150)
+#23 LAYOUT TARGET « صول 3 تشغيل » 23 x 150 dp (touch 48 x 150)
+#23 LAYOUT TARGET « لا 3 تشغيل » 23 x 150 dp (touch 48 x 150)
+#23 LAYOUT TARGET « دو 4 دو تشغيل » 23 x 150 dp (touch 48 x 150)
+#23 LAYOUT TARGET « ري 4 تشغيل » 23 x 150 dp (touch 48 x 150)
+#23 LAYOUT TARGET « مي 4 تشغيل » 23 x 150 dp (touch 48 x 150)
+#23 LAYOUT TARGET « فا 4 تشغيل » 23 x 150 dp (touch 48 x 150)
+#23 LAYOUT TARGET « صول 4 تشغيل » 23 x 150 dp (touch 48 x 150)
+#23 LAYOUT TARGET « لا 4 تشغيل » 23 x 150 dp (touch 48 x 150)
+#23 LAYOUT TARGET « لا# 3 تشغيل » 17 x 91 dp (touch 48 x 91)
+#23 LAYOUT TARGET « لا# 4 تشغيل » 17 x 91 dp (touch 48 x 91)
+#23 > touche 310 597
+#23 DOIGT key_72 « دو 4 »
+#24 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 31700ec885 | project=p-1986889d no tuto
+#24 SON Son : 1 note du synthé.
+#24 > touche 174 1152
+#24 DOIGT tab_simple_Mix « المكس »
+#25 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 90bbcf0f96 | project=p-1986889d no tuto
+#25 SON Son : rien ne joue.
+#25 LAYOUT CONTRAST « Acid 303 » 4.42:1 (needs 4.5:1, 10 sp)
+#25 > touche 300 1044
+#25 DOIGT thumb_play « تشغيل الأغنية »
+#26 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 300299369a | project=p-1986889d no tuto
+#26 SON Son : le morceau joue (partie « B »).
+#26 > fin
+#26 BENCH-VERDICT ok where=seat.fin
+#26 FIN : fin

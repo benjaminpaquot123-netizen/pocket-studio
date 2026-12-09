@@ -1,0 +1,43 @@
+Écran 6 (588x1278)
+icône (dossier ouvert) « Lo-fi hip-hop » @ 413,42
+bouton « بسيط » @ 201,42
+icône ● @ 119,42
+bouton ▶ « هذا الجزء » @ 46,42
+bouton « 84 السرعة » @ 539,126
+icône « مقدمة المازورة 1/64 » ▾ @ 418,126
+bouton « ? » @ 45,126
+titre « مساراتي » @ 485,230
+texte « المس اسم مسار لتغيير صوته؛ ▶ للاستماع إليه منفردًا. » @ 306,284
+bouton « الطبول تغيير الصوت » › @ 404,373
+bouton ▶ « اسمعه
+وحده » @ 188,374
+icône (curseurs) @ 78,374
+bouton « باص تغيير الصوت » › @ 404,510
+bouton ▶ « اسمعه
+وحده » @ 188,511
+icône (curseurs) @ 78,511
+bouton « باد تغيير الصوت » › @ 404,647
+bouton ▶ « اسمعه
+وحده » @ 188,648
+icône (curseurs) @ 78,648
+bouton « اللحن تغيير الصوت » › [coupé] @ 404,763
+bouton ▶ « اسمعه
+وحده » [coupé] @ 188,769
+icône (curseurs) [coupé] @ 78,776
+bouton (boussole) « المرشد » ⌄ [état « مفتوح »] @ 294,834
+texte « المرشد يقرأ أغنيتك… » @ 455,902
+bouton « ↓ المزيد في الأسفل » @ 294,972
+bouton ■ « الأغنية » @ 300,1044
+texte « 84 السرعة » @ 186,1044
+icône ↶ « تراجع » [désactivé] @ 516,1044
+image ↷ @ 408,1026
+icône ⋮ « المزيد » @ 72,1044
+onglet (lignes et note) « أغنيتي » [sélectionné] @ 534,1152
+onglet (quatre carrés) « الإيقاع » @ 414,1152
+onglet (touches de piano) « لوحة المفاتيح » @ 294,1152
+onglet (curseurs) « المكس » @ 174,1152
+onglet (trois points reliés) « مشاركة » @ 54,1152
+texte « ●  REC » @ 228,1248
+texte « ✎  دوّن » @ 132,1248
+texte « ⋯ » @ 48,1248
+texte « وضع الملاحظات » @ 426,1248

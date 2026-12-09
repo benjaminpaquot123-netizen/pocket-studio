@@ -1,0 +1,61 @@
+Écran 108 (588x1278)
+icône (dossier ouvert) ✓ « マイプロジェクト 1 保存しました » @ 165,42
+bouton « シンプル » @ 375,42
+icône ● @ 465,42
+bouton ▶ « このパート » @ 540,42
+bouton « 132  テンポ » @ 79,114
+bouton « ? » @ 543,114
+bouton « ベース Plaits » [coupé] @ 62,186
+bouton « コード 短い音 » @ 167,186
+bouton « メロディ フィルターのかかったメロディ » ⋮ @ 351,186
+icône ♪ « 音 » @ 523,186
+image ← @ 10,187
+image → @ 577,187
+icône « パート：A » ▾ @ 84,264
+texte « 小節 » @ 69,314
+bouton « 2 » @ 321,324
+dessin « E♭6 » [coupé] @ 69,358
+dessin « D6 » @ 69,364
+dessin « D♭6 » @ 69,373
+dessin « C6 » @ 69,382
+dessin « B5 » @ 69,391
+dessin « B♭5 » @ 69,400
+dessin « A5 » @ 69,409
+dessin « A♭5 » @ 69,418
+dessin « G5 » @ 69,427
+dessin « G♭5 » @ 69,436
+dessin « F5 » @ 69,445
+dessin « E5 » @ 69,454
+dessin « E♭5 » @ 69,463
+dessin « D5 » @ 69,472
+dessin « D♭5 » @ 69,481
+dessin « C5 » @ 69,490
+dessin « B4 » @ 69,499
+dessin « B♭4 » @ 69,508
+dessin « A4 » @ 69,517
+dessin « A♭4 » [coupé] @ 69,525
+dessin « ノートグリッド：28 ノート » [coupé] @ 321,443
+texte « 最初のパート：グルーヴ、基本のループ チャプター 8/15 · ステップ 2/2 · 1/2 · かんたん » @ 207,583
+icône (liste) « チャプター » @ 444,584
+icône ⌄ @ 531,584
+texte « あなたの番：「パートにグルーヴと名前を付ける」をタップ。 » @ 294,689
+texte « ▸ なぜ？ » @ 294,749
+bouton ⊕ «   パートに「グルーヴ」と名前を付ける » @ 294,813
+bouton ▶ «  例を聴く » @ 154,897
+bouton (œil) «  見せて » @ 433,897
+icône ← «  前へ » @ 77,978
+icône « 次へ  » → @ 511,978
+icône ↶ « 元に戻す » @ 72,1062
+image ↷ @ 180,1050
+bouton ▶ « 曲 » @ 288,1062
+texte « 132 テンポ » @ 402,1062
+icône ⋮ « その他 » @ 516,1062
+onglet (lignes et note) « マイソング » @ 54,1158
+onglet (quatre carrés) « リズム » @ 174,1158
+onglet (touches de piano) « 鍵盤 » [sélectionné] @ 294,1158
+onglet (curseurs) « ミックス » @ 414,1158
+onglet (trois points reliés) « シェア » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

@@ -1,0 +1,22 @@
+Écran 43 (588x1278)
+icône ✕ @ 534,528
+texte « ヒット 16 » @ 258,528
+texte « ベロシティ » @ 71,606
+bouton « 強め » [sélectionné] @ 182,606
+bouton « ふつう » @ 290,606
+bouton « ソフト » @ 409,606
+texte « ヒット 16 のタイミング » @ 261,663
+texte « +0 ms » @ 537,663
+curseur [état « +0 ms », à 50 %, poignée @ 294,721] @ 294,721
+texte « ロール » @ 50,799
+bouton « ×1 » [sélectionné] @ 131,799
+bouton « ×2 » @ 212,799
+bouton « ×3 » @ 295,799
+bouton « ×4 » @ 379,799
+bouton « ×6 » @ 462,799
+bouton « ×8 » @ 56,871
+texte « 3連符 » @ 46,928
+bouton « 2マスに3打 » [désactivé] @ 98,986
+bouton « ↗ 上昇 » [désactivé] @ 74,1064
+bouton « 均等 » [désactivé, sélectionné] @ 183,1064
+bouton « ↘ 下降 » [désactivé] @ 291,1064

@@ -1,0 +1,11 @@
+welcome
+mode_step
+dialogue:wizard
+simple_tracks/tab_simple_Morceau
+dialogue:record_choice
+tab_simple_Morceau
+dialogue:play_from_menu
+share_sheet/tab_simple_Envoyer
+dialogue:share_progress
+dialogue:« Partager mon morceau · Trap-mo »
+dialogue:share_bilan

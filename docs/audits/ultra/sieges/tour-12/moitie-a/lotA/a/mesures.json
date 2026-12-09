@@ -1,0 +1,47 @@
+{
+  "siege": "a",
+  "niveau": "0",
+  "options": {
+    "lang": "fr",
+    "device": "phone",
+    "font": "100",
+    "mode": "simple",
+    "gestes.max": "150",
+    "mission": "premier-morceau",
+    "timeout.minutes": "30",
+    "niveau": "0"
+  },
+  "mesures": {
+    "gestes": 20,
+    "images": 2,
+    "gestes_premier_son": 5,
+    "gestes_premier_partage": 14,
+    "touchers_a_vide": 0,
+    "touchers_desactives": 0,
+    "retours": 1,
+    "retours_immediats": 1,
+    "ecrans": 32,
+    "ecrans_revisites": 6,
+    "defilements_sans_toucher": 0,
+    "appels_aide": 0,
+    "abandon": null,
+    "gels": 0,
+    "moteur_absent": 0,
+    "refus_pouce": 0,
+    "constats_layout": 28,
+    "plantage": false,
+    "fin": "fin",
+    "premier_ecran_s": {
+      "reel": 10.7,
+      "simule": 2.4,
+      "jvm": 22.3,
+      "travail_de_fond": false,
+      "vide": false,
+      "attente_banc": 0.0,
+      "verdict": "-"
+    }
+  },
+  "mission": "premier-morceau",
+  "resultat": "reussie",
+  "pourquoi": "« Trap » : 26 parties, 178 s ; partagé : Trap-morceau-20261209-154443.m4a"
+}

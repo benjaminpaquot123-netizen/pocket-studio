@@ -1,0 +1,43 @@
+Écran 11 (588x1278)
+icône (dossier ouvert) ✓ « Lo-fi hip-hop » @ 413,42
+bouton « بسيط » @ 201,42
+icône ● @ 119,42
+bouton ▶ « هذا الجزء » @ 46,42
+bouton « 84 السرعة » @ 539,126
+icône « مقدمة مقطع: بعد ذلك » ▾ @ 398,126
+bouton « ? » @ 45,126
+bouton « اللحن تغيير الصوت » › [coupé] @ 404,210
+bouton ▶ « اسمعه
+وحده » [coupé] @ 188,205
+icône (curseurs) @ 78,197
+bouton « لحن مضاد تغيير الصوت » › @ 404,333
+bouton ▶ « اسمعه
+وحده » @ 188,334
+icône (curseurs) @ 78,334
+bouton « Doublure تغيير الصوت » › @ 404,466
+bouton ▶ « اسمعه
+وحده » @ 188,467
+icône (curseurs) @ 78,467
+bouton « Texture تغيير الصوت » › @ 404,595
+bouton ▶ « اسمعه
+وحده » @ 188,596
+icône (curseurs) @ 78,596
+titre « الأغنية » @ 470,735
+bouton « ? » @ 416,735
+texte « اضغط على جزء لضبط طوله؛ ▶ يعزفه بعد الجزء الحالي مباشرة. » @ 294,810
+texte « المخطط: مقدمة → لازمة ×3 → مقطع → مقطع 2 → مقطع 3 → لازمة ×3 → مقطع → مقطع 2 → مقطع 3 → لازمة 2 ×3 → النهاية » [coupé] @ 294,896
+bouton (boussole) « المرشد  · تغيير صوت 21 % » ⌃ [état « مطويّ »] @ 294,966
+bouton ■ « الأغنية » @ 300,1044
+texte « 84 السرعة » @ 186,1044
+icône ↶ « تراجع » [désactivé] @ 516,1044
+image ↷ @ 408,1026
+icône ⋮ « المزيد » @ 72,1044
+onglet (lignes et note) « أغنيتي » [sélectionné] @ 534,1152
+onglet (quatre carrés) « الإيقاع » @ 414,1152
+onglet (touches de piano) « لوحة المفاتيح » @ 294,1152
+onglet (curseurs) « المكس » @ 174,1152
+onglet (trois points reliés) « مشاركة » @ 54,1152
+texte « ●  REC » @ 228,1248
+texte « ✎  دوّن » @ 132,1248
+texte « ⋯ » @ 48,1248
+texte « وضع الملاحظات » @ 426,1248

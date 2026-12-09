@@ -1,0 +1,149 @@
+#0 SIEGE lang=fr device=phone font=100 mode=simple theme=- fresh=non gestes.max=150 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=10.7 simule_s=2.4 jvm_s=22.3 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE 3ce4633fb7 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 294 426
+#1 DOIGT welcome_guided « Fais-moi un morceau »
+#2 ROUTE mode_step | MODE simple | EMPREINTE 84dbc93672 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 294 812
+#2 DOIGT mode_card_simple « Simple »
+#3 ROUTE dialogue:wizard | MODE simple | EMPREINTE b960cb4452 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 LAYOUT CONTRAST « ? » 4.26:1 (needs 4.5:1, 12 sp)
+#3 LAYOUT CONTRAST « Supprimer » 4.24:1 (needs 4.5:1, 14 sp)
+#3 LAYOUT CONTRAST « Supprimer » 4.44:1 (needs 4.5:1, 14 sp)
+#3 > touche 294 744
+#3 DOIGT wizard_family_Hip-hop « Hip-hop »
+#4 ROUTE dialogue:wizard | MODE simple | EMPREINTE d3221023b5 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT CUT « Le rap d'aujourd'hui, né à Atlanta : une 808 qui fait trembler, des hi-hats qui roulent très vite, un clap lourd et une mélodie qui tourne. » ellipsized (« … »)
+#4 LAYOUT CUT « La trap version sombre, de Londres à Paris : une 808 qui glisse, une caisse claire décalée et des hi-hats qui sautillent. » ellipsized (« … »)
+#4 LAYOUT CUT « Le son des vidéos de drift : une mélodie de cowbell qui tourne en boucle, une 808 saturée qui gronde et une batterie qui cogne fort. » ellipsized (« … »)
+#4 > touche 294 873
+#4 DOIGT wizard_style_trap « Trap »
+#5 ROUTE dialogue:wizard | MODE simple | EMPREINTE 78d50b9578 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 322 984
+#5 DOIGT wizard_style_play_trap «  Créer et écouter »
+#6 ROUTE dialogue:wizard | MODE simple | EMPREINTE 3835afca7c | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 LAYOUT CONTRAST « Complet » 4.44:1 (needs 4.5:1, 16 sp)
+#6 LAYOUT CONTRAST « Sombre / épique » 4.24:1 (needs 4.5:1, 16 sp)
+#6 LAYOUT CONTRAST « Des accords mineurs : mystérieux, intenses ou un peu tristes. » 1.88:1 (needs 4.5:1, 13 sp)
+#6 > attends 5
+#7 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 2b7a3fb4e1 | project=p-746d9602 no tuto
+#7 SON Son : le morceau joue (partie « A »).
+#7 > touche 456 42
+#7 DOIGT top_record
+#8 ROUTE dialogue:record_choice | MODE simple | EMPREINTE 7678d40da1 | project=p-746d9602 no tuto
+#8 SON Son : le morceau joue (partie « A »).
+#8 > touche 493 867
+#8 DOIGT record_choice_cancel « Annuler »
+#9 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE af28d5ec7c | project=p-746d9602 no tuto
+#9 SON Son : le morceau joue (partie « A »).
+#9 LAYOUT CONTRAST « POUR COMMENCER » 4.30:1 (needs 4.5:1, 12 sp)
+#9 LAYOUT CONTRAST « ↗ » 2.34:1 (needs 4.5:1, 14 sp)
+#9 LAYOUT CONTRAST « Une autre batterie » 2.64:1 (needs 4.5:1, 14 sp)
+#9 > touche 262 114
+#9 DOIGT top_position « Intro »
+#10 ROUTE dialogue:play_from_menu | MODE simple | EMPREINTE 1238bf1291 | project=p-746d9602 no tuto
+#10 SON Son : le morceau joue (partie « A »).
+#10 > touche 349 594
+#10 DOIGT play_from_6 « 7 · Couplet »
+#11 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE e61abf7af9 | project=p-746d9602 no tuto
+#11 SON Son : le morceau joue (partie « A »).
+#11 > touche 534 1158
+#11 DOIGT tab_simple_Envoyer « Partager »
+#12 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 3654f0b71b | project=p-746d9602 no tuto
+#12 SON Son : le morceau joue (partie « A »).
+#12 > touche 294 791
+#12 DOIGT share_go «   Partager »
+#13 ROUTE dialogue:share_progress | MODE simple | EMPREINTE 13849f49b7 | project=p-746d9602 no tuto
+#13 SON Son : le morceau joue (partie « A ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#13 > retour
+#13 RETOUR
+#14 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE fcb46f337d | project=p-746d9602 no tuto
+#14 SON Son : le morceau joue (partie « A ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#14 > attends 10
+#15 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE a6d2d9a5e0 | project=p-746d9602 no tuto
+#15 SON Son : le morceau joue (partie « B ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#15 > attends 30
+#16 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE fc3cc2031a | project=p-746d9602 no tuto
+#16 SON Son : le morceau joue (partie « E ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#16 > attends 60
+#17 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 89a5cbf9f9 | project=p-746d9602 no tuto
+#17 SON Son : le morceau joue (partie « B ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#17 > touche 470 395
+#17 DOIGT share_listen «  Arrêter »
+#18 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 018a1c81fa | project=p-746d9602 no tuto
+#18 SON Son : rien ne joue.
+#18 > touche 294 791
+#18 DOIGT share_go «   Partager »
+#19 ROUTE dialogue:share_progress | MODE simple | EMPREINTE c788b7aecb | project=p-746d9602 no tuto
+#19 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#19 > attends 10
+#20 ROUTE dialogue:share_progress | MODE simple | EMPREINTE 96e21d968c | project=p-746d9602 no tuto
+#20 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#20 LAYOUT CONTRAST «   100 % » 4.24:1 (needs 4.5:1, 14 sp)
+#20 > attends 5
+#21 ROUTE dialogue:share_progress | MODE simple | EMPREINTE 96e21d968c | project=p-746d9602 no tuto
+#21 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#21 > attends 30
+#22 ROUTE dialogue:share_progress | MODE simple | EMPREINTE 96e21d968c | project=p-746d9602 no tuto
+#22 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#22 > attends 60
+#23 ROUTE dialogue:share_progress | MODE simple | EMPREINTE 96e21d968c | project=p-746d9602 no tuto
+#23 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#23 > attends 120
+#23 PARTAGE Trap-morceau-20261209-154443.m4a
+#24 ROUTE dialogue:« Partager mon morceau · Trap-mo » | MODE simple | EMPREINTE 5dac44c26b | project=p-746d9602 no tuto
+#24 SON Son : rien ne joue.
+#24 > touche 294 543
+#24 DOIGT vue « WhatsApp »
+#25 ROUTE dialogue:share_bilan | MODE simple | EMPREINTE e7f6d6b3a1 | project=p-746d9602 no tuto
+#25 SON Son : rien ne joue.
+#25 LAYOUT CONTRAST « Pas de saturation. » 3.56:1 (needs 4.5:1, 13 sp)
+#25 LAYOUT CONTRAST « Fichier M4A : léger, lu par tous les appareils. » 4.20:1 (needs 4.5:1, 13 sp)
+#25 LAYOUT CONTRAST « Voir mes fichiers » 4.27:1 (needs 4.5:1, 14 sp)
+#25 LAYOUT CONTRAST « OK » 4.27:1 (needs 4.5:1, 14 sp)
+#25 > touche 508 805
+#25 DOIGT share_bilan_ok « OK »
+#26 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE fc1fee3a5c | project=p-746d9602 no tuto
+#26 SON Son : rien ne joue.
+#26 > touche 487 183
+#26 DOIGT share_more_below « La suite »
+#27 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 54c0a6a574 | project=p-746d9602 no tuto
+#27 SON Son : rien ne joue.
+#27 LAYOUT OVERLAP « Auto (style) » over the touchable « Tempo : 140 battements par minute Change » (69 x 4 dp)
+#27 LAYOUT OVERLAP « Auto (style) » over the touchable « Jouer depuis une partie » (4 x 4 dp)
+#27 LAYOUT OVERLAP « Désactivée » over the touchable « Jouer depuis une partie » (75 x 4 dp)
+#27 LAYOUT CONTRAST « Auto (style) » 1.71:1 (needs 4.5:1, 14 sp)
+#27 LAYOUT CONTRAST « ? » 1.28:1 (needs 4.5:1, 12 sp)
+#27 > touche 288 1062
+#27 DOIGT thumb_play « Jouer le morceau »
+#28 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE fe80e920c7 | project=p-746d9602 no tuto
+#28 SON Son : le morceau joue (partie « B »).
+#28 > touche 294 788
+#28 DOIGT share_go «   Partager »
+#29 ROUTE dialogue:share_progress | MODE simple | EMPREINTE 24e62a7b89 | project=p-746d9602 no tuto
+#29 SON Son : le morceau joue (partie « B ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#29 LAYOUT CONTRAST « Annuler » 1.34:1 (needs 4.5:1, 14 sp)
+#29 > attends 20
+#30 ROUTE dialogue:share_progress | MODE simple | EMPREINTE 4856a11c17 | project=p-746d9602 no tuto
+#30 SON Son : le morceau joue (partie « G ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#30 > touche 475 748
+#30 DOIGT share_cancel « Annuler »
+#31 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE a89421499e | project=p-746d9602 no tuto
+#31 SON Son : le morceau joue (partie « G ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#31 LAYOUT OVERLAP « Tout est prêt : aucun solo oublié, aucune piste coupée. » over the touchable « Tempo : 140 battements par minute Change » (55 x 4 dp)
+#31 LAYOUT OVERLAP « Tout est prêt : aucun solo oublié, aucune piste coupée. » over the touchable « Jouer depuis une partie » (137 x 4 dp)
+#31 LAYOUT OVERLAP « Tout est prêt : aucun solo oublié, aucune piste coupée. » over the touchable « Étiqueter l'écran » (16 x 4 dp)
+#31 LAYOUT CONTRAST « Tout est prêt : aucun solo oublié, aucune piste coupée. » 2.20:1 (needs 4.5:1, 14 sp)
+#31 > attends 60
+#32 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 92704bdbf9 | project=p-746d9602 no tuto
+#32 SON Son : le morceau joue (partie « B ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#32 > fin
+#32 BENCH-VERDICT ok where=seat.fin
+#32 FIN : fin

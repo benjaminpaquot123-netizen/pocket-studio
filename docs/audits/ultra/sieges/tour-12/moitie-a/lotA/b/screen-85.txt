@@ -1,0 +1,50 @@
+Écran 85 (588x1278)
+icône (dossier ouvert) ✓ « マイプロジェクト 1 保存しました » @ 165,42
+bouton « シンプル » @ 375,42
+icône ● @ 465,42
+bouton ▶ « このパート » @ 540,42
+bouton « 132  テンポ » @ 79,114
+bouton « ? » @ 543,114
+bouton « ベース Plaits » @ 66,186
+bouton « コード 短い音 » ⋮ @ 203,186
+icône ♪ « 音 » @ 328,186
+bouton + «  トラック » @ 476,186
+icône « パート：A » ▾ @ 84,264
+texte « リズム補正 50% » @ 413,351
+texte « 100% » [coupé] @ 530,351
+bouton « コード » [sélectionné] @ 98,351
+bouton « ベースの影 » @ 235,351
+bouton « コード · 小節 1/8 点線のノートはすべて置けたよ » @ 294,432
+texte « 小節 » @ 69,491
+bouton « 1 » @ 321,501
+dessin « A♭3 » [coupé] @ 69,541
+dessin « G3 » @ 69,556
+dessin « G♭3 » @ 69,573
+dessin « F3 » @ 69,590
+dessin « E3 » @ 69,607
+dessin « E♭3 » [coupé] @ 69,616
+dessin « ノートグリッド：18 ノート » [coupé] @ 321,575
+texte « スタブ（短いコード） チャプター 6/15 · ステップ 2/3 · 2/2 · かんたん » @ 207,672
+icône (liste) « チャプター » @ 444,672
+icône ⌄ @ 531,672
+image (coupe) @ 57,797
+texte « よくできました、成功！ » @ 205,769
+texte « 結果を聴いて、好きなときに「次のステップ」をタップしてね。 » @ 319,812
+bouton ▶ «  結果を聴く » @ 154,897
+bouton ▶ «  例を聴く » @ 433,897
+icône ← «  前へ » @ 77,978
+bouton « 次のステップ  » → @ 472,978
+icône ↶ « 元に戻す » @ 72,1062
+image ↷ @ 180,1050
+bouton ▶ « 曲 » @ 288,1062
+texte « 132 テンポ » @ 402,1062
+icône ⋮ « その他 » @ 516,1062
+onglet (lignes et note) « マイソング » @ 54,1158
+onglet (quatre carrés) « リズム » @ 174,1158
+onglet (touches de piano) « 鍵盤 » [sélectionné] @ 294,1158
+onglet (curseurs) « ミックス » @ 414,1158
+onglet (trois points reliés) « シェア » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

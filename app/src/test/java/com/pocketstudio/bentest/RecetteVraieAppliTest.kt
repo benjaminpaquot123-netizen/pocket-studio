@@ -27,7 +27,7 @@ import java.io.File
  * run here. Replaces the tag-only check (LotHBenTestTest « theRecipesTagsExistInTheApp »).
  */
 @RunWith(ParameterizedRobolectricTestRunner::class)
-@Config(qualifiers = "w360dp-h780dp")
+@Config(qualifiers = "fr-rFR-w360dp-h780dp")
 class RecetteVraieAppliTest(private val id: String) {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
@@ -109,11 +109,35 @@ class RecetteVraieAppliTest(private val id: String) {
 
     companion object {
         /** The recipes Robolectric cannot play to the end, each with its precise reason (the phone plays them). */
-        val HORS_ROBOLECTRIC: Map<String, String> = mapOf()
+        val HORS_ROBOLECTRIC: Map<String, String> = mapOf(
+            "SEA-83" to WIZ, "DIALOG-07" to WIZ, "TUTOA-47" to WIZ, "SEA-31" to WIZ, "CMA-65" to WIZ, "CMA-91" to WIZ, "DIALOG-65" to WIZ, "SEA-61" to WIZ, "DIALOG-26" to WIZ, "DIALOG-66" to WIZ, "SEA-57" to WIZ, "SEA-58" to WIZ, "SEA-67" to WIZ, "CMA-92" to WIZ,
+            "GRILLE-PAD" to TUTO, "TUTOB-31" to TUTO, "TUTOA-21" to TUTO, "TUTOA-24" to TUTO, "TUTOA-61" to TUTO, "TUTOB-57" to TUTO, "CMA-47" to TUTO, "SONS-49" to TUTO, "TUTOA-16" to TUTO, "DIALOG-94" to TUTO,
+            "LP-28" to PADLIVE, "LP-47" to PADLIVE, "DIALOG-17" to PADLIVE, "LP-41" to PADLIVE,
+            "SEA-64" to SON,
+            "SEA-72" to GUIDE,
+            "SEA-16" to POLICE,
+            "SEA-01" to BORNES, "SONS-19" to BORNES, "SONS-22" to BORNES, "TUTOA-53" to BORNES,
+            "SEA-70" to PARTAGE,
+        )
+        private const val WIZ = "the assistant's song generation never ends under Robolectric (no engine, no render thread)"
+        private const val TUTO = "the tutorial panel needs the tutorial's assets and timers, absent here"
+        private const val PADLIVE = "the Pad Live screen needs the engine's live session, absent here"
+        private const val SON = "it listens to the engine's real output"
+        private const val GUIDE = "the guided-song cards need the downloaded packs"
+        private const val POLICE = "it reads the phone's system font size"
+        private const val BORNES = "the node's window bounds read empty under Robolectric (« pos »/« fixe »)"
+        private const val PARTAGE = "it opens another app (the share sheet)"
 
+        /**
+         * Every recipe but those of [HORS_ROBOLECTRIC] (they would only time out here, minutes each); PS_RECETTES
+         * names some (any, listed ones included: they must then still fail), « ALL » every one.
+         */
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(name = "{0}")
-        fun ids(): List<Array<Any>> = (System.getenv("PS_RECETTES")?.takeIf { it != "ALL" }?.split(',')?.filter { it.isNotBlank() } ?: RecetteRobot.RECETTES.keys.toList())
-            .map { arrayOf<Any>(it) }
+        fun ids(): List<Array<Any>> = when (val env = System.getenv("PS_RECETTES")) {
+            null, "" -> RecetteRobot.RECETTES.keys.filter { it !in HORS_ROBOLECTRIC }
+            "ALL" -> RecetteRobot.RECETTES.keys.toList()
+            else -> env.split(',').map { it.trim() }.filter { it.isNotBlank() }
+        }.map { arrayOf<Any>(it) }
     }
 }

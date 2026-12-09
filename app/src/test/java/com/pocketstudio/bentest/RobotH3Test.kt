@@ -249,4 +249,12 @@ class RobotH3Test {
         assertFalse(File(Robot.dir(context), "menu.txt").exists())
         assertEquals("Étape a", Robot.etat.value.step)
     }
+
+    @Test
+    fun everyRecipeLeftOutOfRobolectricIsARealRecipeWithAReason() {
+        val hors = RecetteVraieAppliTest.HORS_ROBOLECTRIC
+        assertTrue("not recipes: ${hors.keys - RecetteRobot.RECETTES.keys}", RecetteRobot.RECETTES.keys.containsAll(hors.keys))
+        assertTrue(hors.values.all { it.isNotBlank() })
+        assertTrue("most recipes still play on the real app", hors.size * 2 < RecetteRobot.RECETTES.size)
+    }
 }

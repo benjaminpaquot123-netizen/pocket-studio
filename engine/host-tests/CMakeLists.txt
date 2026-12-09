@@ -84,7 +84,8 @@ if(NOT CMAKE_CXX_FLAGS MATCHES "-fsanitize=")
     target_link_libraries(ps_cost_counted PRIVATE ps_core)
     target_compile_options(ps_cost_counted PRIVATE -Wall -Wextra -Werror -O3 -ffast-math -fno-finite-math-only
         -fsanitize-coverage=trace-pc)
-    add_executable(cost_count cost_count.cpp $<TARGET_OBJECTS:ps_cost_counted>)
+    # Counted objects first: their copies of the headers' inline functions are the ones kept.
+    add_executable(cost_count $<TARGET_OBJECTS:ps_cost_counted> cost_count.cpp)
     target_link_libraries(cost_count PRIVATE ps_core)
     target_compile_options(cost_count PRIVATE -Wall -Wextra -Werror -O2)
     add_test(NAME cost_count COMMAND cost_count)

@@ -341,8 +341,15 @@ void testBass808() {
         const auto ten = renderMonoKit(k5, kRate * 10, hits);
         const double load = (threadSeconds() - t0) / 10.0;
         CHECK(allFinite(ten));
+        // Lot K: the budget is read against a reference timed in the same pass (cost_ratio.h),
+        // not against the clock alone (1 % of a core: 0.84 to 1.11 % here, calm or loaded).
         std::printf("  808: %.2f %% of a core\n", 100.0 * load);
-        CHECK_TIMING(load < 0.01);
+#if !defined(__SANITIZE_ADDRESS__)
+        const std::vector<std::tuple<int, int, float, float, int>> two(hits.begin(), hits.begin() + 8);
+        const double units = cost_ratio::unitsPerSecond([&] { CHECK(allFinite(renderMonoKit(k5, kRate * 2, two))); }, 2.0);
+        std::printf("  808: %.3f reference units\n", units);
+        CHECK(units < 52.0);  // 36.5 to 39.3 here, calm or with 4 busy loops; twice the work gives 70
+#endif
     }
 }
 

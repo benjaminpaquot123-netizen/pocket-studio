@@ -1,0 +1,47 @@
+{
+  "siege": "a",
+  "niveau": "2",
+  "options": {
+    "lang": "nl",
+    "device": "phone",
+    "font": "100",
+    "mode": "simple",
+    "gestes.max": "150",
+    "mission": "projet-vide",
+    "timeout.minutes": "30",
+    "niveau": "2"
+  },
+  "mesures": {
+    "gestes": 86,
+    "images": 2,
+    "gestes_premier_son": 5,
+    "gestes_premier_partage": 66,
+    "touchers_a_vide": 16,
+    "touchers_desactives": 0,
+    "retours": 0,
+    "retours_immediats": 0,
+    "ecrans": 93,
+    "ecrans_revisites": 10,
+    "defilements_sans_toucher": 1,
+    "appels_aide": 2,
+    "abandon": null,
+    "gels": 0,
+    "moteur_absent": 0,
+    "refus_pouce": 0,
+    "constats_layout": 330,
+    "plantage": false,
+    "fin": "fin",
+    "premier_ecran_s": {
+      "reel": 9.6,
+      "simule": 2.4,
+      "jvm": 19.9,
+      "travail_de_fond": false,
+      "vide": false,
+      "attente_banc": 0.0,
+      "verdict": "-"
+    }
+  },
+  "mission": "projet-vide",
+  "resultat": "reussie",
+  "pourquoi": "« Mon projet 1 » : 6 pistes, 8 parties ; exporté : Mijn-nummer-20261209-184855.m4a"
+}

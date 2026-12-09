@@ -698,3 +698,6 @@ Geluiden staan in Muziek › BenStudio, video's in Films › BenStudio, .zip-bes
 #92 DOIGT mode_notes « Noten »
 #93 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 9ca66b04ed | project=p-96ee1667 no tuto
 #93 SON Son : rien ne joue.
+#93 > fin
+#93 BENCH-VERDICT ok where=seat.fin
+#93 FIN : fin

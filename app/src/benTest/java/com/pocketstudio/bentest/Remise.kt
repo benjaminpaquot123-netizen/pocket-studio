@@ -20,13 +20,16 @@ class Remise(
         // v19 (FIX-PADLIVE): a screen a test opened late (Pad Live's slow first launch) lands after it, failed or not.
         val ferme = fermerPleinEcran(step)
         // v21 (D1): a sheet a test left open (Partager) covers the studio, whose tags the robot still reads.
+        // v25 (R1): a dialog a test left open in its own window (the tutos' chooser, after a green test) covers the studio.
+        val fenetre = runCatching { fermerFenetres(j, couvert) { appli.retour() } }.getOrNull()
+        if (fenetre != null) carnet.add(Carnet.NOTE, step, "fenêtre « $fenetre » restée ouverte par-dessus le studio : elle est refermée")
         val feuille = runCatching { fermerFeuilles(j) { appli.retour() } }.getOrNull()
         if (feuille != null) carnet.add(Carnet.NOTE, step, "feuille « $feuille » restée ouverte : elle est refermée")
         val cible = cascade(lignes)
         when {
             cible != null -> aZero(step, cible)
             // Pad Live's ← goes home: the test after it starts in the studio, as after a failure.
-            rate || ferme || feuille != null -> avant(step)
+            rate || ferme || fenetre != null || feuille != null -> avant(step)
         }
     }
 
@@ -89,7 +92,9 @@ class Remise(
                 runCatching { essai.fermerAssistant() }
                 // v21 (D1): the studio's tags are read under a sheet; ready only once no sheet covers them.
                 runCatching { fermerFeuilles(j) { appli.retour() } }
-                if (PRET.any { j.exists(it) } && feuilleOuverte(j) == null) break
+                // v25 (R1): the studio's tags are read under a dialog's window too (the tutos' chooser): ready only once none covers them.
+                runCatching { fermerFenetres(j, couvert) { appli.retour() } }
+                if (PRET.any { j.exists(it) } && feuilleOuverte(j) == null && fenetreOuverte(j, couvert) == null) break
                 appli.retour()
                 j.idle(800)
             }
@@ -156,6 +161,40 @@ class Remise(
                 val bouton = FEUILLES[feuille].orEmpty().firstOrNull { j.exists(it) }
                 if (bouton != null) runCatching { j.tap(bouton, 2_000) }.onFailure { retour() } else retour()
                 runCatching { j.awaitGone(feuille, 2_000) }
+            }
+            return premiere
+        }
+
+        /**
+         * v25 (R1): the dialogs drawn in their own window over the studio, each with the buttons that close it (none:
+         * the phone's « retour »). Any other window that covers the studio's [ANCRES] is closed by « retour » too.
+         */
+        val FENETRES: Map<String, List<String>> = linkedMapOf(
+            "tuto_chooser" to listOf("tuto_chooser_back"),
+        )
+
+        /** The studio's own controls a dialog over it covers (the ones v25's 82 failures touched under the chooser). */
+        val ANCRES = listOf("top_projects", "tab_Sons", "tab_Structure", "tab_Plus", "tab_Live", "tab_Mix", "space_bar")
+
+        /** What the logbook calls a window over the studio the robot knows no tag of. */
+        const val INCONNUE = "sans repère connu"
+
+        /** The window open over the studio ([FENETRES]' tag, else [INCONNUE] when [couvert]), else null. */
+        fun fenetreOuverte(j: Journey, couvert: () -> Boolean): String? =
+            FENETRES.keys.firstOrNull { j.exists(it) } ?: INCONNUE.takeIf { runCatching(couvert).getOrDefault(false) }
+
+        /**
+         * Closes the windows open over the studio as a finger would (its own close button, else [retour]); the first one
+         * met, else null. Throws nothing on a window that stays: the step after says what it sees.
+         */
+        fun fermerFenetres(j: Journey, couvert: () -> Boolean, retour: () -> Unit): String? {
+            var premiere: String? = null
+            for (i in 0 until ESSAIS + 1) {
+                val fenetre = fenetreOuverte(j, couvert) ?: return premiere
+                if (premiere == null) premiere = fenetre
+                val bouton = FENETRES[fenetre].orEmpty().firstOrNull { j.exists(it) }
+                if (bouton != null) runCatching { j.tap(bouton, 2_000) }.onFailure { retour() } else retour()
+                if (fenetre in FENETRES) runCatching { j.awaitGone(fenetre, 2_000) } else j.idle(800)
             }
             return premiere
         }

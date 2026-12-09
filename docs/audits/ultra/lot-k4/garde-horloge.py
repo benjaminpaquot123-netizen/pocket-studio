@@ -18,6 +18,7 @@ CLOCK = re.compile(r"threadSeconds\(\)|steady_clock::now\(\)|cpuSeconds\(\)|\ben
 ASSIGN = re.compile(r"(?:^|[\s,(])([A-Za-z_]\w*)(?:\[[^\]]*\])?\s*=(?!=)\s*(.*)")
 FUNC = re.compile(r"^(?:static\s+)?(?:inline\s+)?[\w:<>,\s\*&]+\s+[\w:]+\([^;]*\)\s*(?:const\s*)?\{\s*$")
 BANNED = re.compile(r"\bCHECK_TIMING\b|\bmachineOverloaded\b|\bgetloadavg\b")
+LAMBDA = re.compile(r"\bauto\s+([A-Za-z_]\w*)\s*=\s*\[")
 PLAIN_CHECK = re.compile(r"\bCHECK\((.*)")
 
 bad = []
@@ -36,8 +37,15 @@ for path in sorted(list(root.glob("*.cpp")) + list(root.glob("*.inc")) + list(ro
         changed = True
         while changed:
             changed = False
+            lam = None
             for _, line in scope:
                 code = line.split("//")[0]
+                lm = LAMBDA.search(code)
+                if lm:
+                    lam = lm.group(1)
+                if lam and lam not in timed and re.search(r"\breturn\b", code) and CLOCK.search(code):
+                    timed.add(lam)  # a lambda returning a clock reading: its calls are timed
+                    changed = True
                 for m in ASSIGN.finditer(code):
                     name, rhs = m.group(1), re.split(r",\s*[A-Za-z_]\w*\s*=(?!=)", m.group(2))[0]
                     if name in timed:

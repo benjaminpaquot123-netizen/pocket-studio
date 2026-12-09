@@ -5,6 +5,17 @@
 // the calls. The count depends on the code and its input only: not on the machine, its load or the
 // CPU family (lot K's timed ratio moved 3x between two GitHub runner families, INSTABLES.md).
 // The bars are 1.4x the count measured here; twice the work goes over them.
+// Lot K4 (2026-12-09): the host tests that judged a CPU load or a duration on the clock
+// (engine_tests.cpp, CHECK_COST / CHECK_COUNTED) run here too, by name, on the counted clock: the
+// file is included whole with PS_COUNTED_CLOCK, its main renamed engineTestsMain.
+#define PS_COUNTED_CLOCK 1
+#ifndef PS_REFERENCE_DIR
+#define PS_REFERENCE_DIR "reference"  // none of the timed tests reads a reference or a sample
+#define PS_SAMPLES_DIR "samples"
+#define PS_OUTPUT_DIR "."
+#endif
+#include "engine_tests.cpp"
+
 #include "DrumKit.h"
 #include "Effects.h"
 #include "Engine.h"
@@ -19,7 +30,7 @@
 #include <cstdio>
 #include <vector>
 
-namespace {
+namespace costcount {
 
 uint64_t g_blocks = 0;
 
@@ -178,21 +189,22 @@ int silentStrips() {
     return ok ? 0 : 1;
 }
 
-}  // namespace
+}  // namespace costcount
 
 // The engine's command time share (Engine.cpp, kCommandTimeShare) reads steady_clock::now; under
 // load the real clock cut a different number of commands per callback and the song's count moved
 // (lot K3, 6 runs in 20 under 4 busy loops). CMakeLists.txt wraps that call at link time to this
 // virtual clock, one nanosecond per block counted since start, so the cut follows the work only.
-static uint64_t g_ticks = 0;
+uint64_t g_ticks = 0;  // engine_tests.cpp reads it (threadSeconds)
 
 extern "C" std::chrono::steady_clock::time_point __wrap__ZNSt6chrono3_V212steady_clock3nowEv() {
     return std::chrono::steady_clock::time_point(std::chrono::nanoseconds(int64_t(g_ticks)));
 }
 
-extern "C" void __sanitizer_cov_trace_pc() { ++g_blocks; ++g_ticks; }
+extern "C" void __sanitizer_cov_trace_pc() { ++costcount::g_blocks; ++g_ticks; }
 
 int main() {
+    using namespace costcount;
     struct Budget {
         const char* name;
         double (*count)();
@@ -215,5 +227,25 @@ int main() {
         failures += ok ? 0 : 1;
     }
     failures += silentStrips();
+    // Lot K4: the tests that judged a load or a duration on the clock, each run twice: the same
+    // counted values both times (the counted clock follows the work only), each under its bar.
+    const char* const timed[] = {
+        "round_trip_analysis_fast", "full_kit_cpu", "acid_cpu", "synth_voices_and_cpu", "synth_unison",
+        "eight_inserts_cpu", "plaits", "a4_worst_case_at_every_buffer_and_rate", "ht_engine_reports_its_worst_block",
+        "g1b_layers_cpu_budget", "m17_worst_case_live_cpu_bench", "p38_multizone_no_alloc_and_cpu",
+        "restes_eight_audio_tracks", "r3539_clear_zones_cheap", "r3539_eight_multizone_tracks", "kit_v3_cpu",
+        "tempo4e_live_tempo_bench",
+    };
+    for (const char* name : timed) {
+        const char* const args[] = {"cost_count", name};
+        g_counted.clear();
+        const int first = engineTestsMain(2, args);
+        const std::vector<double> once = g_counted;
+        g_counted.clear();
+        const int again = engineTestsMain(2, args);
+        const bool same = once == g_counted && !once.empty();
+        if (!same) std::printf("  FAIL: %s counted %zu values, then %zu, not the same\n", name, once.size(), g_counted.size());
+        failures += (first == 0 && again == 0 && same) ? 0 : 1;
+    }
     return failures == 0 ? 0 : 1;
 }

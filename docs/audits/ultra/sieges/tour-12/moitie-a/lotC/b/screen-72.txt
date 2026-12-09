@@ -1,0 +1,25 @@
+Écran 72 (588x1278)
+texte « My files » @ 105,256
+texte « Sounds are in Music › BenStudio, videos in Movies › BenStudio, .zip files in Documents › BenStudio, on this device. Newest first. » @ 294,344
+texte « House-01-drums-20261209-161750.wav » @ 237,425
+texte « Share » @ 503,439
+texte « Dec 9, 2026, 4:20 PM · 69.8 MB » @ 180,453
+texte « House-02-bass-20261209-161813.wav » @ 230,509
+texte « Share » @ 503,523
+texte « Dec 9, 2026, 4:20 PM · 69.8 MB » @ 180,537
+texte « Share » @ 503,607
+texte « House-03-stabs-20261209-161837.wav » @ 234,593
+texte « Dec 9, 2026, 4:20 PM · 69.8 MB » @ 180,621
+texte « House-04-lead-20261209-161857.wav » @ 228,677
+texte « Share » @ 503,691
+texte « Dec 9, 2026, 4:20 PM · 69.8 MB » @ 180,705
+texte « House-05-doublure-20261209-161918
+.wav » @ 227,769
+texte « Share » @ 503,782
+texte « Dec 9, 2026, 4:20 PM · 69.8 MB » @ 180,812
+texte « House-06-riser-20261209-161938.wav » @ 230,860
+texte « Share » @ 503,874
+texte « Dec 9, 2026, 4:20 PM · 69.8 MB » @ 180,888
+texte « House-07-vocals-20261209-162000.wav » [coupé] @ 242,933
+texte « Share » [coupé] @ 503,929
+texte « Close » @ 504,1009

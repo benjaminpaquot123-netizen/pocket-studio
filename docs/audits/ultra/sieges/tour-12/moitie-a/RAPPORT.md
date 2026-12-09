@@ -15,7 +15,10 @@ Gravités (vocabulaire des sièges) : `bloquant` / `grave` (mission impossible),
 | Ba | de | 2 | pro | mon-morceau | 3/3 (son, mélodie, structure) |
 | Bb | hi | 1 | simple | voix | 3/3 (prise, écoute `banc?: son`, garde) |
 | Bc | pt-BR (tablette 8) | 3 | pro | synthe | 3/3 (son, règle, garde) |
-@@C@@
+| Ca | ko | 3 | pro | tuto-pro | 1/3 (chap. 1 oui ; chap. 3 et bravo non : siège fermé par le banc, faute du siège) |
+| Cb | en | 4 | pro | pistes-separees | 3/3 (fichiers, format, durée) |
+
+Totaux : 8 sièges joués, buts 22/24 (7 sièges sur 8 ont tout atteint), défauts 0 grave / 15 moyens (contourne) / 35 finitions, langues fr, ja, ar, de, hi, pt-BR, ko, en.
 
 ## Aa : fr, niveau 0, simple, premier-morceau
 
@@ -110,7 +113,40 @@ Défauts :
 
 Textes faux (pt-BR) : « Som de: Synth ».
 Incident banc : Bc a passé grep, head, cat et rm sur les sorties de human-act dans son dossier de siège (« Broken pipe »).
-@@CDETAIL@@
+
+## Ca : ko, niveau 3, pro, tuto-pro
+
+Buts : chap. 1 oui (écran 25) ; chap. 3 non, bravo non. Le banc a fermé le siège à l'écran 56, au milieu du 3e chapitre (« 스네어 »), après 5 écrans identiques. Le siège a enchaîné des touches à l'aveugle sur l'ancienne place du ✕ d'une bulle : c'est sa faute, pas un gel de l'appli. Pas de relance (ce n'est pas un gel de l'appli) ; le chef décide s'il faut rejouer le tuto Pro.
+Promesses : P056 tenue (écran 26, compresseur du bus non vérifié) ; P059 tenue (écran 11) ; P062 tenue (écran 14).
+Hésitations (le tuto compte toute hésitation comme défaut) : « 배울래요 » caché sous « ↓ 4개 더 » (écrans 2-3) ; quoi faire après les 2 cases du kick (écran 31) ; ghost notes à 35 % (écran 47).
+
+Défauts :
+- contourne-15 : les ghost notes (« o, 35% ») se posent à 100 %, il faut les adoucir une par une ; la consigne de départ est coupée (« 계속 읽기 »). Acceptation : « les cases des notes douces se posent déjà douces, ou la consigne me le dit avant que je tape ».
+- contourne-1 (P059) : après les 2 cases du kick, plus de compteur ni de message ; il faut deviner « 2마디로 바꾸기 ». Acceptation : « après la dernière case, le tuto me dit la suite de l'étape ».
+- finition : un mauvais choix (F 메이저 au lieu de F 마이너) ne donne aucun message. Acceptation : « si je me trompe de gamme, le tuto me dit laquelle il faut ».
+- finition : la feuille « 곡의 키 » rouverte ne marque ni F ni 메이저 ; l'en-tête reste « F · 메이저 » après 마이너. Acceptation : « la feuille montre ce qui est choisi et l'en-tête suit mon choix ».
+- finition (P059) : après un retour puis « 다음 단계 », le tuto dit que le morceau « avait déjà » ce qu'il fallait, alors que c'est moi qui l'ai fait. Acceptation : « une étape que j'ai faite est marquée comme faite par moi ».
+
+Textes faux (ko) : « two-step » au lieu de « 투스텝 » (écran 28).
+Incidents banc : siège fermé à l'écran 56 (5 écrans identiques) ; le siège a lu 2 de ses captures et utilisé grep, cat, ls et tail sur ses sorties et un fichier temporaire (effacé).
+
+## Cb : en, niveau 4, pro, pistes-separees
+
+Buts : fichiers oui, format oui, durée oui (8 WAV de même taille, donc même longueur depuis le début).
+Promesses : P100 tenue (variante « sans les envois » non exportée ; la réverbe par piste ne se vérifie pas au banc) ; P101 tenue (écrans 11, 23) ; P099 tenue pour un fichier seul (écrans 15, 78-79).
+Hésitations : « More files » ne dit pas qu'il mène au piste par piste (écran 5) ; l'option est cachée sous « Advanced » (écran 10) ; rien sur l'accueil ne montre l'export en cours (écran 31).
+
+Défauts :
+- finition : pendant l'export, un retour revient à l'accueil avec « ■ Stopped · Your song is saved. » alors que l'export continue. Acceptation : « si je quitte pendant l'export, on me dit qu'il continue en arrière-plan ».
+- finition : piste « Doublure » en français, reprise dans le nom du fichier. Acceptation : « les noms de pistes et de fichiers sont en anglais ».
+- finition : l'aide cite « drums, acid, synth, remix », qui ne sont pas les pistes du morceau. Acceptation : « l'exemple cite mes pistes ou reste générique ».
+- finition : le résumé « Advanced » affiche FLAC alors que WAV est choisi. Acceptation : « le résumé dit le format choisi ».
+- finition : la liste « Newest first » met le plus ancien en haut, et toutes les heures disent 4:20 PM. Acceptation : « le plus récent est en haut, chacun avec sa vraie heure ».
+- finition (P101) : en décochant « Track by track », les bits passent sans rien dire de 32-bit float à 24 bits. Acceptation : « si les bits changent, un mot me le dit ».
+- finition (P099) : en piste par piste, l'aide promet fondus et silences, qui n'y sont pas. Acceptation : « l'aide dit ce qui est proposé en piste par piste ».
+
+Textes faux (en) : Doublure ; « drums, acid, synth, remix ».
+Incident banc : l'export des 8 pistes avance au temps réel du banc (environ 40 « attends », environ 2400 s) (`banc?: temps`).
 
 ## Incidents du banc (tous lots)
 
@@ -119,4 +155,7 @@ Incident banc : Bc a passé grep, head, cat et rm sur les sorties de human-act d
 - Vue texte : lignes doublées et notes pointées absentes (Ab).
 - Écran vide jusqu'à `attends 5` (Bb).
 - Un siège a lancé des commandes shell sur ses sorties (Bc) : la consigne « human-act seulement » n'a pas été tenue entièrement.
-@@CINC@@
+- Siège Ca fermé à l'écran 56 sur « 5 écrans identiques » : gestes à l'aveugle du siège, pas un gel de l'appli. Il manque chap. 3 et bravo du tuto Pro.
+- Siège Ca : la consigne « human-act seulement » n'a pas été tenue (lecture de captures, grep, cat, ls, tail).
+- Export piste par piste au temps réel (environ 2400 s, Cb).
+- Les trois lots : sortie-de-siege « 0 fichier(s) hors des sièges », mesures.json produit pour chaque siège, rc=0.

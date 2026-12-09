@@ -239,3 +239,109 @@
 #53 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE c8c1f4d87b | project=p-c2e2fb26 no tuto
 #53 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
 #53 > attends 180
+#54 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE a4daab9eeb | project=p-c2e2fb26 no tuto
+#54 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#54 > attends 180
+#55 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE a4daab9eeb | project=p-c2e2fb26 no tuto
+#55 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#55 > attends 180
+#56 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE a4daab9eeb | project=p-c2e2fb26 no tuto
+#56 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#56 > attends 180
+#57 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 839dede20b | project=p-c2e2fb26 no tuto
+#57 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#57 > attends 180
+#58 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 270c41f1a7 | project=p-c2e2fb26 no tuto
+#58 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#58 > attends 180
+#59 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 2eb38a4917 | project=p-c2e2fb26 no tuto
+#59 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#59 > attends 180
+#60 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 2eb38a4917 | project=p-c2e2fb26 no tuto
+#60 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#60 > attends 180
+#61 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 2eb38a4917 | project=p-c2e2fb26 no tuto
+#61 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#61 > attends 180
+#62 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 5db4885520 | project=p-c2e2fb26 no tuto
+#62 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#62 > attends 180
+#63 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 5db4885520 | project=p-c2e2fb26 no tuto
+#63 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#63 > attends 180
+#64 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE dc03e8f05c | project=p-c2e2fb26 no tuto
+#64 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#64 > attends 180
+#65 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE dc03e8f05c | project=p-c2e2fb26 no tuto
+#65 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#65 > attends 60
+#66 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE dc03e8f05c | project=p-c2e2fb26 no tuto
+#66 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#66 > attends 60
+#67 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE dc03e8f05c | project=p-c2e2fb26 no tuto
+#67 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#67 > attends 60
+#68 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE dc03e8f05c | project=p-c2e2fb26 no tuto
+#68 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#68 > attends 60
+#69 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE dc03e8f05c | project=p-c2e2fb26 no tuto
+#69 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#69 > attends 60
+#70 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 4c6c5f3c98 | project=p-c2e2fb26 no tuto
+#70 SON Son : rien ne joue.
+#70 > glisse 294 850 294 500
+#70 DOIGT rien (texte « Saved in Music › BenStudio: House-01-dru »)
+#71 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 99006a5682 | project=p-c2e2fb26 no tuto
+#71 SON Son : rien ne joue.
+#71 > touche 272 870
+#71 DOIGT export_my_exports « My files »
+#72 ROUTE dialogue:my_exports | MODE pro | EMPREINTE 311aa03f7d | project=p-c2e2fb26 no tuto
+#72 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#72 LAYOUT CONTRAST « House-01-drums-20261209-161750.wav » 1.91:1 (needs 4.5:1, 14 sp)
+#72 LAYOUT CONTRAST « House-02-bass-20261209-161813.wav » 3.29:1 (needs 4.5:1, 14 sp)
+#72 LAYOUT CONTRAST « Share » 2.41:1 (needs 4.5:1, 14 sp)
+#72 LAYOUT CONTRAST « Close » 1.80:1 (needs 4.5:1, 14 sp)
+#72 > touche 504 1009
+#72 DOIGT my_exports_close « Close »
+#73 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 99006a5682 | project=p-c2e2fb26 no tuto
+#73 SON Son : rien ne joue.
+#73 > glisse 294 300 294 800
+#73 DOIGT rien (texte « Without the master output's effects or l »)
+#74 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 0ebd531602 | project=p-c2e2fb26 no tuto
+#74 SON Son : rien ne joue.
+#74 LAYOUT OVERLAP « One file per track (drums, acid, synth, remix) to reuse elsewhere. Empty or muted tracks are skipped. Over the whole song. » over the touchable « Tempo: 122 BPM Change the tempo » (63 x 4 dp)
+#74 LAYOUT OVERLAP « One file per track (drums, acid, synth, remix) to reuse elsewhere. Empty or muted tracks are skipped. Over the whole song. » over the touchable « Play from a part » (99 x 4 dp)
+#74 LAYOUT OVERLAP « One file per track (drums, acid, synth, remix) to reuse elsewhere. Empty or muted tracks are skipped. Over the whole song. » over the touchable « Loop the part instead of playing the son » (48 x 4 dp)
+#74 LAYOUT OVERLAP « One file per track (drums, acid, synth, remix) to reuse elsewhere. Empty or muted tracks are skipped. Over the whole song. » over the touchable « Label the screen » (12 x 4 dp)
+#74 > touche 138 530
+#74 DOIGT export_what_Stems « Track by track »
+#75 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 80f42c1291 | project=p-c2e2fb26 no tuto
+#75 SON Son : rien ne joue.
+#75 LAYOUT OVERLAP « Format » over the touchable « Tempo: 122 BPM Change the tempo » (46 x 4 dp)
+#75 LAYOUT CONTRAST « Track by track » 4.33:1 (needs 4.5:1, 14 sp)
+#75 > glisse 294 850 294 450
+#75 DOIGT rien
+#76 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE c02fa3551a | project=p-c2e2fb26 no tuto
+#76 SON Son : rien ne joue.
+#76 LAYOUT OVERLAP « The loudness of songs in this style (−8 LUFS), measured on the loudest passage. The output rises or falls gently to get there; the export gets as close as it can without crushing the sound. » over the touchable « Tempo: 122 BPM Change the tempo » (63 x 4 dp)
+#76 LAYOUT OVERLAP « The loudness of songs in this style (−8 LUFS), measured on the loudest passage. The output rises or falls gently to get there; the export gets as close as it can without crushing the sound. » over the touchable « Play from a part » (99 x 4 dp)
+#76 LAYOUT OVERLAP « The loudness of songs in this style (−8 LUFS), measured on the loudest passage. The output rises or falls gently to get there; the export gets as close as it can without crushing the sound. » over the touchable « Loop the part instead of playing the son » (48 x 4 dp)
+#76 LAYOUT OVERLAP « The loudness of songs in this style (−8 LUFS), measured on the loudest passage. The output rises or falls gently to get there; the export gets as close as it can without crushing the sound. » over the touchable « Label the screen » (15 x 4 dp)
+#76 > touche 272 750
+#76 DOIGT export_final « Final file »
+#77 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 4a2a0275cc | project=p-c2e2fb26 no tuto
+#77 SON Son : rien ne joue.
+#77 LAYOUT CONTRAST « 48 kHz · 24 bits » 3.83:1 (needs 4.5:1, 13 sp)
+#77 > glisse 294 850 294 400
+#77 DOIGT rien
+#78 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE a3291c2621 | project=p-c2e2fb26 no tuto
+#78 SON Son : rien ne joue.
+#78 LAYOUT OVERLAP « FLAC (lossless, light) » over the touchable « Tempo: 122 BPM Change the tempo » (47 x 4 dp)
+#78 LAYOUT OVERLAP « FLAC (lossless, light) » over the touchable « Play from a part » (93 x 4 dp)
+#78 > glisse 294 850 294 450
+#78 DOIGT rien
+#79 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 33b47145de | project=p-c2e2fb26 no tuto
+#79 SON Son : rien ne joue.
+#79 > fin
+#79 BENCH-VERDICT ok where=seat.fin
+#79 FIN : fin

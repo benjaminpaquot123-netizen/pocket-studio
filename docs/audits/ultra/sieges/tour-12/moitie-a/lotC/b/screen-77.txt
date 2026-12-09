@@ -1,0 +1,42 @@
+Écran 77 (588x1278)
+icône (dossier ouvert) ✓ « House Saved » @ 186,42
+texte « Pro » @ 399,42
+icône ● @ 471,42
+bouton ▶ « this part » @ 543,42
+bouton « 122  BPM » @ 73,114
+icône « Break bar 49/96 » ▾ @ 220,114
+bouton (flèches en boucle) [état « off »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+texte « The loudness of songs in this style (−8 LUFS), measured on the loudest passage. The output rises or falls gently to get there; the export gets as close as it can without crushing the sound. » @ 294,193
+texte « Fade-out » @ 87,269
+bouton « None » @ 94,332
+bouton « Short (3 s) » [sélectionné] @ 233,332
+bouton « Long (8 s) » @ 397,332
+bouton « Advanced Track by track · FLAC · 48 kHz · 24 bits » ⌃ @ 294,417
+bouton « ? » @ 265,488
+bouton « Track by track » @ 138,503
+bouton « FLAC (lossless, light) » @ 176,584
+bouton « No limiter (for mastering) » @ 195,665
+bouton « Final file 48 kHz · 24 bits » ⌃ @ 272,750
+bouton « ? » @ 524,750
+texte « File sample rate » @ 120,815
+bouton « 44.1 kHz » @ 110,878
+bouton « 48 kHz » [sélectionné] @ 249,878
+bouton « 96 kHz » @ 379,878
+texte « Bits » @ 60,940
+bouton (boussole) « Guide  · The kick: sound, pattern, where it plays 26 % » ⌃ [état « folded »] @ 294,990
+icône ↶ « Undo » [désactivé] @ 72,1062
+icône ↷ « Redo » [désactivé] @ 180,1062
+bouton ▶ « the song » @ 288,1062
+texte « 122 Tempo » @ 402,1062
+icône (trois points reliés) « Share » @ 516,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sounds » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « More » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

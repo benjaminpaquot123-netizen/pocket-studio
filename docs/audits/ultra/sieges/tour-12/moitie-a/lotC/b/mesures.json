@@ -1,0 +1,47 @@
+{
+  "siege": "b",
+  "niveau": "4",
+  "options": {
+    "lang": "en",
+    "device": "phone",
+    "font": "100",
+    "mode": "pro",
+    "gestes.max": "150",
+    "mission": "pistes-separees",
+    "timeout.minutes": "30",
+    "niveau": "4"
+  },
+  "mesures": {
+    "gestes": 39,
+    "images": 1,
+    "gestes_premier_son": 3,
+    "gestes_premier_partage": null,
+    "touchers_a_vide": 9,
+    "touchers_desactives": 0,
+    "retours": 1,
+    "retours_immediats": 0,
+    "ecrans": 79,
+    "ecrans_revisites": 9,
+    "defilements_sans_toucher": 4,
+    "appels_aide": 5,
+    "abandon": null,
+    "gels": 0,
+    "moteur_absent": 0,
+    "refus_pouce": 0,
+    "constats_layout": 58,
+    "plantage": false,
+    "fin": "fin",
+    "premier_ecran_s": {
+      "reel": 8.3,
+      "simule": 2.4,
+      "jvm": 18.3,
+      "travail_de_fond": false,
+      "vide": false,
+      "attente_banc": 0.0,
+      "verdict": "-"
+    }
+  },
+  "mission": "pistes-separees",
+  "resultat": "non",
+  "pourquoi": "aucun fichier audio exporté ; manque : fichiers, format, même durée, une par piste"
+}

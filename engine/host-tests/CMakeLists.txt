@@ -103,3 +103,10 @@ target_link_libraries(moteur_v21_loadburst PRIVATE ps_core)
 target_compile_options(moteur_v21_loadburst PRIVATE -Wall -Wextra -Werror -O2)
 add_test(NAME moteur_v21_loadburst COMMAND moteur_v21_loadburst)
 add_custom_command(TARGET moteur_v21_loadburst POST_BUILD COMMAND moteur_v21_loadburst VERBATIM)
+
+# Lot sondes (2026-12-09): the callback's probes (time-share bins, frames range, CPU time), run after build.
+add_executable(callback_probes callback_probes.cpp)
+target_link_libraries(callback_probes PRIVATE ps_core)
+target_compile_options(callback_probes PRIVATE -Wall -Wextra -Werror -O2)
+add_test(NAME callback_probes COMMAND callback_probes)
+add_custom_command(TARGET callback_probes POST_BUILD COMMAND callback_probes VERBATIM)

@@ -6,6 +6,7 @@
 #include <algorithm>
 #include <cmath>
 #include <limits>
+#include <time.h>
 
 namespace ps {
 
@@ -1690,6 +1691,9 @@ void Engine::process(const float* input, int numInputFrames, int inputChannels,
     DenormalGuard denormals;
     // A clock read (no lock, no allocation): how long this callback takes, for cpuLoad().
     const auto started = std::chrono::steady_clock::now();
+    const bool cpuProbe = cpuProbe_.load(std::memory_order_relaxed);
+    timespec cpuStarted{};
+    if (cpuProbe) clock_gettime(CLOCK_THREAD_CPUTIME_ID, &cpuStarted);
     Command command;
     int budget = commandBudget_ > 0 ? commandBudget_ : std::numeric_limits<int>::max();
     // MOTEUR-V21 E3: a live stream also stops once the commands have used their share of the
@@ -1805,7 +1809,12 @@ void Engine::process(const float* input, int numInputFrames, int inputChannels,
     if (numFrames > 0 && sampleRate_ > 0) {
         const float lasted = static_cast<float>(numFrames) / static_cast<float>(sampleRate_);
         const float took = std::chrono::duration<float>(std::chrono::steady_clock::now() - started).count();
-        load_.add(took, lasted, std::chrono::duration<double>(started.time_since_epoch()).count());
+        float cpuTook = -1.0f;
+        timespec cpuEnded{};
+        if (cpuProbe && clock_gettime(CLOCK_THREAD_CPUTIME_ID, &cpuEnded) == 0)
+            cpuTook = static_cast<float>(static_cast<int64_t>(cpuEnded.tv_sec - cpuStarted.tv_sec) * 1000000000LL +
+                                         (cpuEnded.tv_nsec - cpuStarted.tv_nsec)) * 1e-9f;
+        load_.add(took, lasted, std::chrono::duration<double>(started.time_since_epoch()).count(), numFrames, cpuTook);
     }
 }
 

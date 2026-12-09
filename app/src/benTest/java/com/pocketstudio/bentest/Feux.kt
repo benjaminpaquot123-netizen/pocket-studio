@@ -46,15 +46,20 @@ object Feux {
         return "${Feu.GRIS.mot};$GARDE : $why"
     }
 
+    /**
+     * V26-03b: [why] only says the load, a true worst block in [blocVrai]'s orange band (70-150 %): information on the
+     * gesture's line, never a failure of the recipe that delegated it (a gap, an alert or a dropout is another cause).
+     */
+    fun chargeSeule(why: String): Boolean {
+        val parts = why.trim().substringBefore('[').split(Regex(",\\s+")).map { it.trim() }.filter { it.isNotEmpty() }
+        return parts.isNotEmpty() && parts.all { p ->
+            Regex("^pire bloc vrai ([0-9]+) %$").find(p)?.groupValues?.get(1)?.toIntOrNull()?.let { blocVrai(it / 100f) == Feu.ORANGE } == true
+        }
+    }
+
     fun decrochages(n: Int): Feu = when {
         n <= 0 -> Feu.VERT
         n <= 2 -> Feu.ORANGE
-        else -> Feu.ROUGE
-    }
-
-    fun pireBloc(cpu: Float): Feu = when {
-        cpu < 0.5f -> Feu.VERT
-        cpu <= 0.8f -> Feu.ORANGE
         else -> Feu.ROUGE
     }
 

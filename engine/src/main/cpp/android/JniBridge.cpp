@@ -1030,6 +1030,28 @@ JNIEXPORT void JNICALL Java_com_pocketstudio_engine_NativeEngine_healthMeters(JN
     if (n > 0) env->SetFloatArrayRegion(out, 0, n, values);
 }
 
+// The bentest robot's probes (lot sondes; read at most 4 times a second, by the robot only): fills
+// `out` with the six cumulative time-share bins (CallbackLoad::bin), then, taken since the last
+// call, the worst block, its thread CPU share (-1: not measured), the smallest and the largest
+// numFrames (0: no callback). Atomics only.
+JNIEXPORT void JNICALL Java_com_pocketstudio_engine_NativeEngine_callbackProbes(JNIEnv* env, jobject, jdoubleArray out) {
+    auto& e = host().engine();
+    const auto p = e.takeProbe();
+    jdouble values[ps::CallbackLoad::kBins + 4];
+    for (int i = 0; i < ps::CallbackLoad::kBins; ++i) values[i] = static_cast<jdouble>(e.loadBin(i));
+    values[ps::CallbackLoad::kBins] = p.worstBlock;
+    values[ps::CallbackLoad::kBins + 1] = p.worstCpu;
+    values[ps::CallbackLoad::kBins + 2] = p.minFrames;
+    values[ps::CallbackLoad::kBins + 3] = p.maxFrames;
+    const int n = std::min(static_cast<int>(sizeof(values) / sizeof(values[0])), static_cast<int>(env->GetArrayLength(out)));
+    if (n > 0) env->SetDoubleArrayRegion(out, 0, n, values);
+}
+
+// Turns the thread CPU time of each callback on or off (the bentest robot's probe only).
+JNIEXPORT void JNICALL Java_com_pocketstudio_engine_NativeEngine_setCpuProbe(JNIEnv*, jobject, jboolean on) {
+    host().engine().setCpuProbe(on == JNI_TRUE);
+}
+
 // Fills `out` (16 ints) with how many times each drum lane has fired, for pad lights.
 JNIEXPORT void JNICALL Java_com_pocketstudio_engine_NativeEngine_laneTriggers(JNIEnv* env, jobject, jintArray out) {
     jint values[ps::Engine::kLanes];
@@ -1057,6 +1079,9 @@ JNIEXPORT jdoubleArray JNICALL Java_com_pocketstudio_engine_NativeEngine_nativeS
         static_cast<double>(h.engine().takePeak()),
         h.engine().hasNonFinite() ? 1.0 : 0.0,
         static_cast<double>(info.restarts),
+        static_cast<double>(info.startBufferSize),
+        static_cast<double>(info.maxBufferSize),
+        static_cast<double>(info.deviceId),
     };
     const jsize count = sizeof(values) / sizeof(values[0]);
     jdoubleArray array = env->NewDoubleArray(count);

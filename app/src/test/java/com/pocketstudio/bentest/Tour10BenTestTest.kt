@@ -266,6 +266,32 @@ class Tour10BenTestTest {
         assertEquals(listOf(Feu.ROUGE), feux(c, "b"))
     }
 
+    /**
+     * V26-03b: a delegated gesture whose only orange is the CPU load (true worst block 70-150 %) no longer fails the
+     * recipe: it keeps its own verdict and the load stays orange on its line. Replaces the « orange is red » rule of
+     * [aDelegatedScenarioKeepsItsOwnLight] for that one cause; any other orange, or a red, stays red.
+     */
+    @Test
+    fun aDelegatedCpuOrangeAloneKeepsTheRecipesVerdict() {
+        val c = Carnet(File(tmp.root, "c.tsv"))
+        val e = Ecran(mutableSetOf())
+        val charge = joueur(e, c, deleguer = { s, _ -> c.add(Carnet.FEU, s, "orange;pire bloc vrai 92 %"); "fait" })
+        assertTrue(charge.jouerRecette("cpu", "scen=style:techno").startsWith("vérifié"))
+        assertEquals(listOf(Feu.ORANGE, Feu.VERT), feux(c, "cpu"))
+        assertTrue(c.lines().any { it.kind == Carnet.FEU && it.step == "cpu" && it.text == "orange;pire bloc vrai 92 %" })
+        // Another cause beside the load, a gap, a red block: still red (a gap stays the guard's cut, as before).
+        val attendus = mapOf(
+            "orange;pire bloc vrai 92 %, plus long écart 3 blocs" to Feu.GRIS, "orange;plus long écart 3 blocs" to Feu.GRIS,
+            "rouge;pire bloc vrai 160 %" to Feu.ROUGE, "orange;lent" to Feu.ROUGE,
+        )
+        for ((why, feu) in attendus) {
+            val step = "x" + why.hashCode()
+            val autre = joueur(e, c, deleguer = { s, _ -> c.add(Carnet.FEU, s, why); "fait" })
+            assertTrue(why, runCatching { autre.jouerRecette(step, "scen=style:techno") }.isFailure)
+            assertEquals(why, feu, feux(c, step).last())
+        }
+    }
+
     @Test
     fun theTempoTextChangesAndComesBack() {
         val c = Carnet(File(tmp.root, "c.tsv"))

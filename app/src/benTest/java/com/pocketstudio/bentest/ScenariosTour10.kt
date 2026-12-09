@@ -289,13 +289,14 @@ class ScenariosTour10(
 
     /**
      * A known scenario played inside the check: it writes its own light under the same step, so that light is read
-     * back (grey stays grey, red or orange is red); its failure is red.
+     * back (grey stays grey, red or orange is red); its failure is red. V26-03b: an orange that only says the load
+     * ([Feux.chargeSeule], worst block 70-150 %) stays orange on its own line and the recipe keeps its own verdict.
      */
     private fun delegue(step: String, geste: String): String {
         val avant = carnet.lines().size
         val dit = runCatching { deleguer(step, geste) }.getOrElse { throw Rouge("« $geste » : ${it.message}") }
         val siens = carnet.lines().drop(avant).filter { it.kind == Carnet.FEU && it.step == step }.map { Feu.of(it.text.substringBefore(';')) to it.text.substringAfter(';') }
-        siens.firstOrNull { it.first == Feu.ROUGE || it.first == Feu.ORANGE }?.let { throw Rouge("« $geste » : ${it.second}") }
+        siens.firstOrNull { it.first == Feu.ROUGE || it.first == Feu.ORANGE && !Feux.chargeSeule(it.second) }?.let { throw Rouge("« $geste » : ${it.second}") }
         if (dit.startsWith("non mesuré") || siens.any { it.first == Feu.GRIS }) throw Gris("« $geste » non mesuré : ${dit.take(120)}")
         return dit
     }
@@ -352,6 +353,7 @@ class ScenariosTour10(
             if (l.nonFinite) throw Rouge("le son contient des valeurs fausses (NaN)")
             j.idle(250)
         } while (System.currentTimeMillis() < end)
+        // Kept at 100 % (a block over its own time): the rule « at most 1 % of blocks at 50 % or more » is only indicative in v27, and « worst block ≤ 70 % » left the stop criterion (lot R2-bis).
         if (pire >= 1f) throw Rouge("un bloc coûte ${(pire * 100).toInt()} % du temps disponible")
         return "pire bloc ${(pire * 100).toInt()} %"
     }

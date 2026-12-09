@@ -54,3 +54,97 @@
 #8 SON Son : le morceau joue (partie « A »).
 #8 > touche 471 42
 #8 DOIGT top_record
+#9 ROUTE dialogue:record_choice | MODE simple | EMPREINTE 47964b9c9e | project=p-64acc3aa no tuto
+#9 SON Son : le morceau joue (partie « A »).
+#9 LAYOUT CONTRAST «   कीबोर्ड पर एक धुन » 2.40:1 (needs 4.5:1, 14 sp)
+#9 LAYOUT CONTRAST «   काउंट-इन: 1 बार » 1.82:1 (needs 4.5:1, 14 sp)
+#9 > touche 294 490
+#9 DOIGT record_choice_mic «   माइक: तुम्हारी आवाज़, गिटार, कोई वाद्य »
+#10 ROUTE audio_tracks | MODE simple | EMPREINTE f582350a22 | project=p-64acc3aa no tuto
+#10 SON Son : le morceau joue (partie « A »).
+#10 > attends 3
+#11 ROUTE audio_tracks | MODE simple | EMPREINTE 4938bac38a | project=p-64acc3aa no tuto
+#11 SON Son : le morceau joue (partie « A »).
+#11 > attends 8
+#12 ROUTE audio_tracks | MODE simple | EMPREINTE a744ac0f37 | project=p-64acc3aa no tuto
+#12 SON Son : le morceau joue (partie « C »).
+#12 > retour
+#12 RETOUR
+#13 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 9c9eeb7650 | project=p-64acc3aa no tuto
+#13 SON Son : le morceau joue (partie « C »).
+#13 > touche 168 916
+#13 DOIGT simple_track_audio:0 « ऑडियो 1 »
+#14 ROUTE audio_track_0 | MODE simple | EMPREINTE e36be3cfd9 | project=p-64acc3aa no tuto
+#14 SON Son : le morceau joue (partie « C »).
+#14 > touche 294 735
+#14 DOIGT audio_stop « रोको और रखो »
+#15 ROUTE audio_tracks | MODE simple | EMPREINTE 6f9dd5d2c5 | project=p-64acc3aa no tuto
+#15 SON Son : rien ne joue.
+#15 > glisse 294 900 294 500
+#15 DOIGT audio_record_0 «  नया टेक »
+#16 ROUTE audio_tracks | MODE simple | EMPREINTE 7252d77006 | project=p-64acc3aa no tuto
+#16 SON Son : rien ne joue.
+#16 > touche 288 1062
+#16 DOIGT thumb_play « गाना बजाओ »
+#17 ROUTE ? | MODE simple | EMPREINTE d43ee9b1d6 | project=p-64acc3aa no tuto
+#17 SON Son : le morceau joue (partie « A »).
+#17 > attends 4
+#18 ROUTE ? | MODE simple | EMPREINTE 5823b0e29c | project=p-64acc3aa no tuto
+#18 SON Son : le morceau joue (partie « A »).
+#18 > touche 77 204
+#18 DOIGT remix_back «  मेरा गाना »
+#19 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 96512db35b | project=p-64acc3aa no tuto
+#19 SON Son : le morceau joue (partie « A »).
+#19 > touche 384 916
+#19 DOIGT simple_alone_audio:0 « “ऑडियो 1” को अकेले, बार-बार सुनो »
+#20 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 09de3949a1 | project=p-64acc3aa no tuto
+#20 SON Son : la musique du projet joue en boucle.
+#20 > touche 414 916
+#20 DOIGT simple_alone_audio:0 « रोको »
+#21 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE a597bfaa86 | project=p-64acc3aa no tuto
+#21 SON Son : la musique du projet joue en boucle.
+#21 > retour
+#21 RETOUR
+#22 ROUTE launch | MODE simple | EMPREINTE 6f1ab2f016 | project=p-64acc3aa no tuto
+#22 SON Son : rien ne joue.
+#22 > touche 294 298
+#22 DOIGT launch_continue « आगे बढ़ो »
+#23 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE c5ce1681a2 | project=p-64acc3aa no tuto
+#23 SON Son : rien ne joue.
+#23 > touche 168 914
+#23 DOIGT simple_track_audio:0 « ऑडियो 1 »
+#24 ROUTE audio_tracks | MODE simple | EMPREINTE 4a92bd04c8 | project=p-64acc3aa no tuto
+#24 SON Son : rien ne joue.
+#24 > touche 294 456
+#24 DOIGT audio_record_0 «  नया टेक »
+#25 ROUTE audio_track_0 | MODE simple | EMPREINTE 0e7e192749 | project=p-64acc3aa no tuto
+#25 SON Son : le morceau joue (partie « A »).
+#25 > touche 294 711
+#25 DOIGT audio_cancel « रद्द करो »
+#26 ROUTE audio_tracks | MODE simple | EMPREINTE 6967cf31e5 | project=p-64acc3aa no tuto
+#26 SON Son : rien ne joue.
+#26 LAYOUT CONTRAST « पार्ट A · इंट्रो » 4.18:1 (needs 4.5:1, 14 sp)
+#26 > glisse 294 850 294 450
+#26 DOIGT audio_import_0 « साउंड फ़ाइल »
+#27 ROUTE audio_tracks | MODE simple | EMPREINTE f4e9d33a61 | project=p-64acc3aa no tuto
+#27 SON Son : rien ne joue.
+#27 > touche 440 330
+#27 DOIGT rien
+#28 ROUTE audio_tracks | MODE simple | EMPREINTE f4e9d33a61 | project=p-64acc3aa no tuto
+#28 SON Son : rien ne joue.
+#28 > glisse 294 500 294 800
+#28 DOIGT audio_import_0 « साउंड फ़ाइल »
+#29 ROUTE audio_tracks | MODE simple | EMPREINTE 9d3f83e7e1 | project=p-64acc3aa no tuto
+#29 SON Son : rien ne joue.
+#29 > touche 440 596
+#29 DOIGT help_ऑडियो ट्रैक « “ऑडियो ट्रैक” क्या है? »
+#29 AIDE help_
+#30 ROUTE dialogue:« ऑडियो ट्रैक » | MODE simple | EMPREINTE e640668d17 | project=p-64acc3aa no tuto
+#30 SON Son : rien ne joue.
+#30 > touche 491 739
+#30 DOIGT #4843 « समझ गया »
+#31 ROUTE audio_tracks | MODE simple | EMPREINTE 9d3f83e7e1 | project=p-64acc3aa no tuto
+#31 SON Son : rien ne joue.
+#31 > fin
+#31 BENCH-VERDICT ok where=seat.fin
+#31 FIN : fin

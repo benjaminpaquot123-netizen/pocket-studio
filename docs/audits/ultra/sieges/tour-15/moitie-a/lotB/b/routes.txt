@@ -4,3 +4,8 @@ launch
 dialogue:new_project
 dialogue:mode_step
 simple_tracks/tab_simple_Morceau
+dialogue:record_choice
+audio_tracks
+audio_track_0
+?
+dialogue:« ऑडियो ट्रैक »

@@ -1,14 +1,13 @@
 // MOTEUR-V21 E2 (docs/lots/MOTEUR-V21.md): the frequency shifter's worst block on the phone was
 // 179 % of the block's time. Its oscillator called std::cos and std::sin (double) on every sample.
 // This test keeps the old per-sample oscillator as the reference: the shifter must sound the same
-// (render compared sample by sample) and cost much less than the reference on the same blocks.
+// (render compared sample by sample) and no longer evaluate cos and sin on every sample (counted).
 // Built and run by the host-tests build (CMakeLists.txt, POST_BUILD), so host-tests.sh runs it.
 
 #include "Effects.h"
 
 #include <algorithm>
 #include <array>
-#include <chrono>
 #include <cmath>
 #include <cstddef>
 #include <cstdio>
@@ -18,6 +17,7 @@
 namespace {
 
 int g_failures = 0;
+long g_trigCalls = 0;  // single-threaded program: a plain counter
 #define CHECK(cond)                                                              \
     do {                                                                         \
         if (!(cond)) {                                                           \
@@ -148,72 +148,64 @@ void testSameSound() {
     }
 }
 
-// Cost: the new shifter against the reference on the same 192-frame blocks. Each block is timed for
-// both, back to back (order swapped every block), and the test reads the median of the per-block
-// ratios: a preemption or a busy neighbour slows a few blocks, not the median, so the measure no longer
-// follows the machine's load; a new shifter as slow as the reference still puts the median near 100 %.
-// The oscillator was most of the shifter's cost.
+// Cost (lot I, 2026-12-09): the per-sample std::cos and std::sin were most of the shifter's cost, so
+// the test counts them instead of timing them. Timing the new shifter against the reference put the
+// median ratio at 58 to 61 % against a 60 % bar, on a quiet machine as on a busy runner (red one run in
+// two, docs/audits/ultra/INSTABLES.md): a verdict that followed the clock, not the code. The count is
+// exact: this program is linked with --wrap for cos, sin, sincos and their float forms (CMakeLists.txt),
+// so every call from ps_core or from this file goes through the counters below. The reference first
+// proves the counter sees the calls (2 per sample, or one sincos per sample when the compiler merges
+// them); the new shifter must then evaluate them a fixed few times per block, whatever its size.
 void testCost() {
-#if defined(__SANITIZE_ADDRESS__) || defined(__SANITIZE_THREAD__)
-    std::printf("  cost skipped under a sanitizer\n");
-#else
-    constexpr int kBlock = 192, kBlocks = 20000;
-    std::vector<float> inL(kBlock), inR(kBlock), l(kBlock), r(kBlock);
-    makeInput(inL, inR);
-    ps::FreqShifter fx;
-    fx.prepare(static_cast<float>(kRate));
-    fx.setParam(0, 0.7f);
-    fx.setParam(1, 0.0f);  // the effect's default: no feedback (with it, the loop is serial anyway)
-    RefShifter ref;
-    ref.p = {0.7f, 0.0f, 0.5f, 0.0f};
-    using Clock = std::chrono::steady_clock;
-    auto timeNew = [&] {
-        std::copy(inL.begin(), inL.end(), l.begin());
-        std::copy(inR.begin(), inR.end(), r.begin());
-        auto t0 = Clock::now();
-        fx.process(l.data(), r.data(), kBlock);
-        return std::chrono::duration<double, std::micro>(Clock::now() - t0).count();
-    };
-    auto timeRef = [&] {
-        std::copy(inL.begin(), inL.end(), l.begin());
-        std::copy(inR.begin(), inR.end(), r.begin());
-        auto t0 = Clock::now();
-        ref.process(l.data(), r.data(), kBlock);
-        return std::chrono::duration<double, std::micro>(Clock::now() - t0).count();
-    };
-    for (int b = 0; b < 500; ++b) { timeNew(); timeRef(); }  // warm caches and clocks
-    std::vector<double> ratios, news, refs;
-    ratios.reserve(kBlocks);
-    news.reserve(kBlocks);
-    refs.reserve(kBlocks);
-    for (int b = 0; b < kBlocks; ++b) {
-        double tNew, tRef;
-        if (b & 1) {
-            tRef = timeRef();
-            tNew = timeNew();
-        } else {
-            tNew = timeNew();
-            tRef = timeRef();
+    constexpr int kBlocks = 50;
+    const int sizes[] = {192, 1, 37, 480, 4096};
+    std::vector<float> l, r;
+    for (int n : sizes) {
+        std::vector<float> inL(static_cast<size_t>(n)), inR(static_cast<size_t>(n));
+        makeInput(inL, inR);
+        ps::FreqShifter fx;
+        fx.prepare(static_cast<float>(kRate));
+        fx.setParam(0, 0.7f);
+        fx.setParam(1, 0.0f);
+        RefShifter ref;
+        ref.p = {0.7f, 0.0f, 0.5f, 0.0f};
+        long refCalls = 0, newCalls = 0;
+        for (int b = 0; b < kBlocks; ++b) {
+            l = inL;
+            r = inR;
+            const long t0 = g_trigCalls;
+            ref.process(l.data(), r.data(), n);
+            refCalls += g_trigCalls - t0;
+            l = inL;
+            r = inR;
+            const long t1 = g_trigCalls;
+            fx.process(l.data(), r.data(), n);
+            newCalls += g_trigCalls - t1;
         }
-        if (tRef <= 0.0) continue;
-        ratios.push_back(tNew / tRef);
-        news.push_back(tNew);
-        refs.push_back(tRef);
+        std::printf("  %4d-frame blocks: %.1f trig calls per block now, %.1f with cos and sin per sample\n", n,
+                    static_cast<double>(newCalls) / kBlocks, static_cast<double>(refCalls) / kBlocks);
+        CHECK(refCalls >= static_cast<long>(kBlocks) * n);  // the counter sees the per-sample calls
+        CHECK(newCalls <= 4L * kBlocks);                   // a few per block, not per sample
     }
-    auto median = [](std::vector<double>& v) {
-        std::nth_element(v.begin(), v.begin() + static_cast<std::ptrdiff_t>(v.size() / 2), v.end());
-        return v[v.size() / 2];
-    };
-    CHECK(ratios.size() > kBlocks / 2);
-    if (ratios.empty()) return;
-    const double ratio = median(ratios);
-    std::printf("  192-frame block (median): %.2f us now, %.2f us with cos and sin per sample (median ratio %.0f %%)\n",
-                median(news), median(refs), 100.0 * ratio);
-    CHECK(ratio < 0.6);
-#endif
 }
 
 }  // namespace
+
+// The linker sends every cos, sin and sincos call here (--wrap, CMakeLists.txt); counted, then the real one.
+extern "C" {
+double __real_cos(double);
+double __real_sin(double);
+void __real_sincos(double, double*, double*);
+float __real_cosf(float);
+float __real_sinf(float);
+void __real_sincosf(float, float*, float*);
+double __wrap_cos(double x) { ++g_trigCalls; return __real_cos(x); }
+double __wrap_sin(double x) { ++g_trigCalls; return __real_sin(x); }
+void __wrap_sincos(double x, double* s, double* c) { ++g_trigCalls; __real_sincos(x, s, c); }
+float __wrap_cosf(float x) { ++g_trigCalls; return __real_cosf(x); }
+float __wrap_sinf(float x) { ++g_trigCalls; return __real_sinf(x); }
+void __wrap_sincosf(float x, float* s, float* c) { ++g_trigCalls; __real_sincosf(x, s, c); }
+}
 
 int main() {
     std::printf("moteur_v21_freqshift\n");

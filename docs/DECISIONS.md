@@ -1954,3 +1954,4 @@
 - 2026-12-09 : tri du rapport v26 ouvert pendant la vague du tour 15 (4 discussions au lieu de 3) : lecture seule de documents, Benjamin attend ses explications ; même façon que le tri v25. Retour arrière : le mettre en file après la vague.
 
 - 2026-12-09 : audit Fable IA vs GSM ouvert pendant la vague (3 discussions au travail) à la demande de Benjamin ; lecture seule, aucun code. Retour arrière : l'archiver.
+- 2026-12-09 : audit Fable IA/GSM a coûté 6,32 $ (> 2 $) : audits Fable gardés à une seule question fermée et un livrable de 12 lignes. Seuils de l'audit (non mesurés ≤ 10 %, zéro réussi sans mesure) adoptés comme condition pour se fier au robot ; retour arrière : retirer cette ligne.

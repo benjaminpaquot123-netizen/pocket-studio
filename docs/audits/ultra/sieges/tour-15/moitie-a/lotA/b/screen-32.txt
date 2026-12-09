@@ -1,0 +1,58 @@
+Écran 32 (588x1278)
+icône (dossier ouvert) ✓ « マイプロジェクト 1 保存しました » @ 165,42
+bouton « シンプル » @ 375,42
+icône ● @ 465,42
+bouton ▶ « このパート » @ 540,42
+bouton « 132  テンポ » @ 79,114
+bouton « ? » @ 543,114
+icône « パート：A » ▾ @ 84,180
+image ▾ @ 0,0
+texte « ランブル » @ 99,273
+bouton « 1 » [état « ヒット、強さ 100 % »] @ 70,357
+bouton [état « 空 »] @ 133,357
+bouton [état « 空 »] @ 197,358
+bouton [état « 空 »] @ 261,358
+bouton « 2 » [état « ヒット、強さ 100 % »] @ 325,358
+bouton [état « 空 »] @ 389,358
+bouton [état « 空 »] @ 453,358
+bouton [état « 空 »] @ 517,358
+bouton « 3 » [état « ヒット、強さ 100 % »] @ 70,436
+bouton [état « 空 »] @ 133,436
+bouton [état « 空 »] @ 197,437
+bouton [état « 空 »] @ 261,437
+bouton « 4 » [état « ヒット、強さ 100 % »] @ 325,437
+bouton [état « 空 »] @ 389,437
+bouton [état « 空 »] @ 453,437
+bouton [état « 空 »] @ 517,437
+texte « すべて » @ 147,522
+texte « 1/2 » @ 229,522
+texte « 1/4 » @ 304,522
+texte « 埋める » @ 71,522
+texte « ⇠ » @ 149,594
+texte « ⇢ » @ 224,594
+texte « 消去 » @ 299,594
+texte « シフト » @ 80,594
+icône (liste) « チャプター » @ 444,679
+texte « キックとうなり チャプター 2/15 · 完了 · かんたん » @ 207,679
+icône ⌄ @ 531,679
+image (coupe) @ 57,797
+texte « よくできました、章クリア！ » @ 226,769
+texte « 今の曲を聴いてから、次の章へ進もう：「クラップ」。 » @ 319,812
+bouton ▶ «  自分の曲を聴く » @ 154,897
+bouton ▶ «  例を聴く » @ 433,897
+icône ← «  前へ » @ 77,978
+bouton « 次の章  » → @ 503,978
+icône ↶ « 元に戻す » @ 72,1062
+image ↷ @ 180,1050
+bouton ▶ « 曲 » @ 288,1062
+texte « 132 テンポ » @ 402,1062
+icône ⋮ « その他 » @ 516,1062
+onglet (lignes et note) « マイソング » @ 54,1158
+onglet (quatre carrés) « リズム » [sélectionné] @ 174,1158
+onglet (touches de piano) « 鍵盤 » @ 294,1158
+onglet (curseurs) « ミックス » @ 414,1158
+onglet (trois points reliés) « シェア » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

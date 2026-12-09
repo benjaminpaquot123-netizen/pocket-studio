@@ -1,5 +1,7 @@
 # En cours
 
+> **2026-12-09 10 h 0x** : audit Fable du robot (13 min, 3,14 $, archivé) : NON en l'état, 3 bloquants (recettes jamais jouées par un test, temps trop courts → faux rouges, tapsi sans attente → faux verts) + 5 gênants. Lot H3 ouvert (session_014RxrDJQfPArKgk8HYjAFgT, eq/lot-h3-robot depuis a4debc0d). La v25 attend H3. Lot J fini 62417bcf (90 captures, défauts vus : padlive coupé en sizes large/expanded/xlarge (LP-47), accueil tablette paysage, compact_cut_structure sans durée, help_labels_sons chevauchement → prochain lot écrans). H2 21,7 $+.
+
 > **2026-12-09 10 h 0x** : paquet v25 (69517477f) CI 1097 ROUGE 2 fois sur 2 : seul TutoKickSoundTest#theKickStepNowSaysShowsAndTicks, même rang, après TutoFingerDragTest (fuite d'état entre classes) → lot I (I2). Le paquet entrera avec I. H2 fini a4debc0d (127/145 joués par le robot). Audit Fable ouvert (session_014RxrDP9C6otURLefUhq7pS, 15 min). BenStudio Test v25 en préparation en local (décision du jour : sans attendre la CI).
 
 > **2026-12-09 09 h 3x** : Benjamin : après le travail des robots (H2 fini), audit de la méthode du robot par Fable, effort élevé, fiche courte, limite stricte 15 minutes (Benjamin : « réduis l'audit fable à 15 minutes max »). Lecture et verdict seulement, aucun code.

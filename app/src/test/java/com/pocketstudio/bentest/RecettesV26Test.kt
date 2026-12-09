@@ -106,5 +106,8 @@ class RecettesV26Test {
         p.run()
         assertEquals(listOf("Test 1 sur 1 : raté"), compteur(carnet))
         assertEquals(1, Rapport.bilan(carnet.lines(), p.etapes).ratees)
+        assertFalse(Feux.coupeParGarde("« style:techno » : pire bloc vrai 160 %"))
+        assertFalse(Feux.coupeParGarde("pire bloc vrai 92 %"))
+        assertTrue(Feux.coupeParGarde("« style:house » : pire bloc vrai 77 %, plus long écart 3 blocs [écran : tab_Structure]"))
     }
 }

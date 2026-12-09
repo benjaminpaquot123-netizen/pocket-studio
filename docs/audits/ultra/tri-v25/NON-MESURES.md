@@ -190,3 +190,17 @@ La garde CPU du robot a coupé ces recettes sur l'écran Structure, morceau en l
 2. Après V25-04 (garde CPU qui ne coupe plus une recette sans rapport) : les 3 du § 3.
 3. Après V25-07 : SEA-16 en grande police.
 4. Les 3 recettes du kit du tuto (TUTOB-31, TUTOA-21, TUTOA-24) et SEA-72 se rejouent après leur tranchage (V25-05, V25-06).
+
+## 5. Tour 12, moitié A : non mesuré
+
+| quoi | pourquoi | à rejouer |
+| --- | --- | --- |
+| Tuto Pro, chapitre 3 et écran de bravo (siège Ca, ko) | Siège fermé à l'écran 56, avant la fin | Un siège tuto-pro neuf, après le lot tuto |
+| P056 : compresseur du bus | Aucun siège n'a pu le vérifier | Un siège confirmé ou pro avec un but « mix » |
+| P100 : réverbe par piste | Aucun siège n'a pu le vérifier | Même siège que P056 |
+| T12-02, 21, 22, 36, 49, 50 et T12-01 (côté Aa) | Le siège soupçonne le banc (`banc?`) : défaut de l'appli non prouvé | Test sans banc (test ciblé de l'appli) avant d'ouvrir le lot |
+| T12-35 (☆ des favoris) | Le rapport compte P086 « tenue » mais Bc ne voit pas de ☆ | Test ciblé de l'écran des sons sur tablette |
+
+## 6. Tour 12, moitié B
+
+En attente de `docs/audits/ultra/sieges/tour-12/moitie-b/RAPPORT.md`.

@@ -1,0 +1,2 @@
+route=dialogue:perf_share
+nouvelle=1

@@ -1,0 +1,6 @@
+Écran 31 (588x1278)
+texte « Şarkını hazırlıyorum… » @ 228,517
+texte « Ses hazırlanıyor, sonra M4A'ya sıkıştırılıyor. » @ 250,580
+texte «   %29 » @ 522,622
+texte « Sonra göndermek için uygulamayı seç. » @ 213,662
+bouton « İptal » @ 493,748

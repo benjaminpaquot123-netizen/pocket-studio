@@ -1,0 +1,27 @@
+Écran 27 (588x1278)
+bouton ✕ @ 54,54
+bouton ■ @ 534,54
+onglet « A » [sélectionné] @ 177,54
+onglet « B » @ 255,54
+onglet « C » @ 333,54
+onglet « D » @ 411,54
+bouton « Kick döngüsü » [allumé] @ 79,239
+bouton « Clap » @ 222,239
+bouton « Acid 303 döngüsü » @ 365,239
+bouton « Bas döngüsü » @ 508,239
+bouton « Korna » @ 79,517
+bouton « Lazer » @ 222,517
+bouton « Siren » @ 365,517
+bouton « Bağırış “Go go go!” » @ 508,517
+bouton « Kick » @ 79,795
+bouton « Trampet » @ 222,795
+bouton « Hi-hat » @ 365,795
+bouton « Açık hi-hat » @ 508,795
+bouton « Yükseliş » @ 79,1072
+bouton « Darbe » @ 222,1072
+bouton « Düşüş » @ 365,1072
+bouton « “Go!” » @ 508,1072
+texte « ●  REC » @ 360,1248
+texte « ✎  Not al » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Geri bildirim modu » @ 162,1248

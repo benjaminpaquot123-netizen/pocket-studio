@@ -1,0 +1,14 @@
+Écran 3 (588x1278)
+texte « BenStudio » @ 242,44
+texte « Müzik stüdyon, cebinde. » @ 259,89
+texte « Hoş geldin! Müziğini cihazında yap. Nereden başlayalım? » @ 294,164
+bouton (étincelles) « Bana bir parça yap Uygulama besteler, sen dinler ve değiştirirsin. » @ 294,302
+bouton (chapeau de diplômé) « Öğreniyorum Bütün parçayı adım adım kendin yaparsın: ben anlatırım ve kontrol ederim. » @ 294,497
+bouton (casque) « Bir demo dinle Hazır bir şarkı, neler yapabileceğini keşfetmek için. » @ 294,692
+bouton + « Sıfırdan başla Henüz nota yok: bir davul ve bir synth seninkileri bekliyor. » @ 294,872
+bouton (tête qui parle) « Bir şarkıdan vokali çıkar Telefondan bir şarkı seç: uygulama vokali, davulu, bası ve geri kalanı ayırır. » @ 294,1067
+bouton (quatre vagues) → « Pad Live YENİ Çalmaya hazır padler, senin seslerin, canlı efektler. Hemen ses verir. » [coupé] @ 294,1201
+texte « ●  REC » @ 360,1248
+texte « ✎  Not al » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Geri bildirim modu » @ 162,1248

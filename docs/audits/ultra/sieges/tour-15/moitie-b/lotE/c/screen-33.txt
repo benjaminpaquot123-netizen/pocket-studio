@@ -1,0 +1,9 @@
+Écran 33 (588x1278)
+texte « Hazır » @ 83,477
+texte « Live-şarkı-20261209-184757.m4a, bir kopyası da Müzik › BenStudio içinde. » @ 294,555
+texte « Süre: 14 sn » @ 86,604
+texte « Seviye: streaming müziği gibi (−14) » @ 198,637
+texte « Doyma yok. » @ 90,670
+texte « M4A dosyası: hafif, her cihazda çalar. » @ 207,703
+texte « Dosyalarımı gör » @ 327,789
+texte « Tamam » @ 495,789

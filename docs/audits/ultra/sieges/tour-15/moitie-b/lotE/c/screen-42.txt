@@ -1,0 +1,88 @@
+Écran 42 (588x1278)
+icône ← @ 42,42
+bouton ▶ @ 123,42
+icône − @ 207,42
+texte « 124 Tempo » @ 282,42
+icône + @ 357,42
+texte « ■ Durduruldu » @ 447,42
+texte « REC » @ 540,42
+texte « A ölçü 1/7 » [désactivé] @ 81,114
+bouton « ? » @ 543,114
+texte « Dinle » @ 444,186
+icône ✕ @ 537,186
+texte « Şarkı yazıldı: 1 bölüm, 0 ayar » @ 201,186
+bouton « Başlatma noktası 1 ölçü » @ 150,270
+bouton « ? » @ 310,270
+icône − @ 139,345
+icône + @ 227,345
+texte « Kutular » @ 65,345
+texte « 8 » @ 183,345
+texte « Davul » @ 130,413
+bouton (haut-parleur et ondes) [allumé, état « açık »] @ 130,468
+texte « Acid 303 » @ 229,413
+bouton (haut-parleur et ondes) [allumé, état « açık »] @ 229,468
+texte « Synth » @ 328,413
+bouton (haut-parleur et ondes) [allumé, état « açık »] @ 328,468
+texte « Pads live » @ 427,413
+bouton (haut-parleur et ondes) [allumé, état « açık »] @ 427,468
+texte « Ses 2 » @ 526,413
+bouton (haut-parleur et ondes) [allumé, état « açık »] @ 526,468
+bouton « ? » @ 45,447
+bouton « A » @ 45,543
+dessin @ 130,543
+dessin « Acid 303 · A · boş » @ 229,543
+dessin @ 328,543
+dessin @ 427,543
+dessin « Ses 2 · A · hazır » @ 526,543
+bouton « B » @ 45,609
+dessin @ 130,609
+dessin « Acid 303 · B · boş » @ 229,609
+dessin @ 328,609
+dessin @ 427,609
+dessin « Ses 2 · B · boş » @ 526,609
+bouton « C » @ 45,675
+dessin @ 130,675
+dessin « Acid 303 · C · boş » @ 229,675
+dessin @ 328,675
+dessin @ 427,675
+dessin « Ses 2 · C · boş » @ 526,675
+bouton « D » @ 45,741
+dessin @ 130,741
+dessin « Acid 303 · D · boş » @ 229,741
+dessin @ 328,741
+dessin @ 427,741
+dessin « Ses 2 · D · boş » @ 526,741
+bouton « E » @ 45,807
+dessin @ 130,807
+dessin « Acid 303 · E · boş » @ 229,807
+dessin @ 328,807
+dessin @ 427,807
+dessin « Ses 2 · E · boş » @ 526,807
+bouton « F » @ 45,873
+dessin @ 130,873
+dessin « Acid 303 · F · boş » @ 229,873
+dessin @ 328,873
+dessin @ 427,873
+dessin « Ses 2 · F · boş » @ 526,873
+bouton « ■ Tümü » @ 45,945
+bouton « ■ » @ 130,945
+bouton « ■ » @ 229,945
+bouton « ■ » @ 328,945
+bouton « ■ » @ 427,945
+bouton « ■ » @ 526,945
+icône (quatre carrés) « Bloklar » [sélectionné] @ 61,1044
+icône (neuf points) « Pad'ler » @ 142,1044
+icône (étincelles) « Efektler » @ 223,1044
+icône ♪ « Notalar » @ 303,1044
+icône (barres de son) « Acid 303 » @ 383,1044
+icône (quatre coins) @ 459,1044
+icône ⌃ @ 531,1044
+onglet (lignes et note) « Şarkım » @ 54,1158
+onglet (quatre carrés) « Ritim » @ 174,1158
+onglet (touches de piano) « Klavye » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Paylaş » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Not al » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Geri bildirim modu » @ 162,1248

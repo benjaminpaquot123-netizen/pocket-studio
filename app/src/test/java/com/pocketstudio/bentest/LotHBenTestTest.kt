@@ -111,6 +111,18 @@ class LotHBenTestTest {
         assertTrue(RecetteRobot.RECETTES.keys.all { id -> all.any { it.id == id } })
     }
 
+    /**
+     * H2b: every control read from the screen, the project or the rendered sound is the robot's; Benjamin keeps at
+     * most 25 of the 145 (the ear or a matter of taste), each with its reason.
+     */
+    @Test
+    fun benjaminKeepsAtMostTwentyFiveControls() {
+        val humains = RecetteReprise.CONTROLES.filterNot { RecetteRobot.automatique(it) }
+        for (c in humains) assertFalse(c.id, RecetteRobot.raison(c).isNullOrBlank())
+        assertTrue("${humains.size} contrôles à Benjamin : ${humains.map { it.id }}", humains.size <= 25)
+        assertEquals(RecetteReprise.CONTROLES.size - humains.size, RecetteRobot.combien())
+    }
+
     /** H2: the recette's scenarios run in « Tout tester » and in their own pack, through tour 10's recipe player. */
     @Test
     fun theRecetteScenariosAreInTheRobotsPacks() {

@@ -483,10 +483,59 @@ object NativeSonde : Sonde {
         val lane = runCatching { com.pocketstudio.app.report.HealthMonitor.probe?.invoke()?.masterLane }.getOrNull()
         val fresh = com.pocketstudio.app.report.HealthMonitor.samples.snapshot().filter { it.atMs > lastAt }
         fresh.maxOfOrNull { it.atMs }?.let { lastAt = it }
+        runCatching { sonder(s) }
         return Sonde.Lecture(
             s.xruns, NativeEngine.cpuLoadNow(), peak, s.nonFinite, s.running, playing = NativeEngine.currentStep() >= 0, lufs = lufs, drive = drive, lane = lane,
             cpuWorst = fresh.maxOfOrNull { it.cpuWorst } ?: 0f, gapWorst = fresh.maxOfOrNull { it.gapWorst } ?: 0f,
             burst = s.framesPerBurst, buffer = s.bufferSize, rate = s.sampleRate,
+        )
+    }
+
+    /** Lot sondes (S4, S5): the phone's state and the output's kind, given by the real app (null: unknown). */
+    @Volatile
+    var telephone: (() -> Ecoute.Telephone?)? = null
+
+    @Volatile
+    var sortie: ((Int) -> String)? = null
+
+    private var lastProbe = 0L
+    private var lastPhoneAt = 0L
+    private var phone: Ecoute.Telephone? = null
+    private var cpuOn = false
+    private val probes = DoubleArray(NativeEngine.PROBES)
+
+    /** Lot sondes (S1 to S5): the engine's probes, at most 4 times a second; the phone's state at most once a second (the thermal headroom is NaN when asked more often). */
+    @Synchronized
+    private fun sonder(s: com.pocketstudio.engine.StreamInfo) {
+        val now = android.os.SystemClock.elapsedRealtime()
+        if (!Ecoute.Registre.aLire(now, lastProbe)) return
+        lastProbe = now
+        if (!cpuOn) {
+            NativeEngine.setCpuProbe(true)
+            cpuOn = true
+        }
+        NativeEngine.callbackProbes(probes)
+        if (lastPhoneAt <= 0L || now - lastPhoneAt >= 1_000L) {
+            lastPhoneAt = now
+            phone = runCatching { telephone?.invoke() }.getOrNull()
+        }
+        val b = Ecoute.BINS.size
+        Ecoute.Registre.noter(
+            Ecoute.Sondage(
+                ms = now,
+                parts = (0 until b).map { probes[it].toLong() },
+                pire = probes[b].toFloat(),
+                pireCpu = probes[b + 1].toFloat(),
+                framesMin = probes[b + 2].toInt(),
+                framesMax = probes[b + 3].toInt(),
+                flux = Ecoute.Flux(
+                    exclusif = s.exclusive, mmap = s.mmap, bloc = s.framesPerBurst, tampon = s.bufferSize,
+                    tamponDepart = s.startBufferSize, tamponMax = s.maxBufferSize, frequence = s.sampleRate,
+                    sortie = runCatching { sortie?.invoke(s.deviceId) }.getOrNull() ?: "inconnue",
+                    reouvertures = s.restarts, xruns = s.xruns,
+                ),
+                telephone = phone,
+            ),
         )
     }
 }
@@ -570,6 +619,39 @@ internal class Tracker : Application.ActivityLifecycleCallbacks {
 
 /** [Appli] on the phone. */
 private class AppliReelle(private val app: Application, private val main: MainThread, private val tracker: Tracker) : Appli {
+    init {
+        // Lot sondes: the probes read the phone and the output through the real app; each listen's line goes in the robot's logbook.
+        NativeSonde.telephone = ::telephone
+        NativeSonde.sortie = ::sortie
+        Ecoute.Registre.publier = { Robot.carnet(app).add(Carnet.MESURE, "", it.ligne()) }
+    }
+
+    private fun telephone(): Ecoute.Telephone {
+        val battery = runCatching { app.registerReceiver(null, android.content.IntentFilter(Intent.ACTION_BATTERY_CHANGED)) }.getOrNull()
+        val level = battery?.getIntExtra(android.os.BatteryManager.EXTRA_LEVEL, -1) ?: -1
+        val scale = battery?.getIntExtra(android.os.BatteryManager.EXTRA_SCALE, -1) ?: -1
+        val plugged = battery?.getIntExtra(android.os.BatteryManager.EXTRA_PLUGGED, -1) ?: -1
+        return Ecoute.Telephone(
+            chaleur = chaleur(),
+            batteriePct = if (level >= 0 && scale > 0) level * 100 / scale else null,
+            enCharge = if (plugged >= 0) plugged != 0 else null,
+            economie = economieEnergie(),
+        )
+    }
+
+    /** The output device's kind from its id. */
+    private fun sortie(id: Int): String = runCatching {
+        val d = app.getSystemService(android.media.AudioManager::class.java).getDevices(android.media.AudioManager.GET_DEVICES_OUTPUTS).firstOrNull { it.id == id }
+        when (d?.type) {
+            null -> "inconnue"
+            android.media.AudioDeviceInfo.TYPE_BUILTIN_SPEAKER, android.media.AudioDeviceInfo.TYPE_BUILTIN_EARPIECE -> "haut-parleur"
+            android.media.AudioDeviceInfo.TYPE_WIRED_HEADPHONES, android.media.AudioDeviceInfo.TYPE_WIRED_HEADSET,
+            android.media.AudioDeviceInfo.TYPE_USB_HEADSET, android.media.AudioDeviceInfo.TYPE_USB_DEVICE -> "fil"
+            android.media.AudioDeviceInfo.TYPE_BLUETOOTH_A2DP, android.media.AudioDeviceInfo.TYPE_BLUETOOTH_SCO,
+            android.media.AudioDeviceInfo.TYPE_BLE_HEADSET, android.media.AudioDeviceInfo.TYPE_BLE_SPEAKER -> "Bluetooth"
+            else -> "autre (${d.type})"
+        }
+    }.getOrDefault("inconnue")
     override fun ouvrirStudio() {
         // REORDER_TO_FRONT: the studio's activity over BenStudio Test's own screen in the same task (2026-11-22: after
         // Benjamin left the app and came back, NEW_TASK alone brought the task back with the robot's screen on top).

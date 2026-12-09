@@ -453,8 +453,8 @@ void testRoundTripAnalysisIsFast() {
         const double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
         best = std::min(best, ms);
     }
-    // The plain sum, timed on this machine: the analysis must be several times faster (a ratio,
-    // so a slow CI machine never fails it) and find the same lag.
+    // The plain sum, timed for the record (its speed is judged on the counted clock below): it must
+    // find the same lag.
     const auto& burst = meter.burst();
     const int start = meter.burstStartFrame();
     const int last = meter.recordLength() - static_cast<int>(burst.size());
@@ -4897,7 +4897,7 @@ void testEightInsertsCpuWorstCase() {
     };
     const float idle = loadOf(false), loaded = loadOf(true);
     std::printf("  engine load: %.1f %% without effects, %.1f %% with 40 heavy ones\n", idle * 100.0, loaded * 100.0);
-    CHECK_COUNTED(idle > 0.0f);
+    CHECK(idle > 0.0f);
     CHECK_COST(idle, 0.024847);
     CHECK_COUNTED(loaded > idle * 1.5f);  // the engine's own clock: counted under engine_tests_counted
 }
@@ -5480,7 +5480,7 @@ void testPlaitsVoices() {
         float pk = 0.0f;
         bool finite = true;
         for (float v : buf) { pk = std::max(pk, std::fabs(v)); finite &= std::isfinite(v); }
-        if (!finite || pk < 1e-3f || pk > 3.0f || load > 0.12) std::printf("  model %d: peak %.3f load %.0f %% finite %d\n", model, pk, load * 100, finite);
+        if (!finite || pk < 1e-3f || pk > 3.0f || load > 0.12 /* timed build */) std::printf("  model %d: peak %.3f load %.0f %% finite %d\n", model, pk, load * 100, finite);
         CHECK(finite && pk > 1e-3f && pk < 3.0f);
 #if !defined(__SANITIZE_ADDRESS__)
         CHECK_COST(load, 0.000321);  // the heaviest model counted; was load < 0.12 timed: heavy models are capped in voices: any model stays cheap here
@@ -8298,7 +8298,10 @@ void testCommandBudgetPerCallback() {
 
 #if defined(PS_COUNTED_CLOCK)
 // counted_clock.cpp includes this file and runs the timed tests by name on its counted clock.
+int g_testsRun = 0;  // tests run by the last call: a timed name that matches no test fails there
 int engineTestsMain(int argc, const char* const* argv) {
+    g_failures = 0;
+    g_testsRun = 0;
 #else
 int main(int argc, char** argv) {
 #endif
@@ -8544,6 +8547,9 @@ int main(int argc, char** argv) {
     for (const auto& t : tests) {
         if (only && std::strcmp(only, t.name) != 0) continue;
         const int before = g_failures;
+#if defined(PS_COUNTED_CLOCK)
+        ++g_testsRun;
+#endif
         t.fn();
         // A test registered as « known_defect_<id> » asserts TODAY's defective behaviour (docs/audits/ultra/verdicts.tsv,
         // column garde_id; scripts/bench/verifie-chantier.py reads the name). It says so, green or red.

@@ -1,8 +1,8 @@
 // Lot K4 (2026-12-09): the host tests that judged a CPU load or a duration on the wall clock
 // (engine_tests.cpp, CHECK_COST / CHECK_COUNTED) are judged here on a counted clock instead: the
 // engine's own sources are compiled with -fsanitize-coverage=trace-pc (ps_core_counted) and every
-// basic block they run advances the clock by one nanosecond. threadSeconds() and the engine's
-// steady_clock::now() (wrapped at link time) both read it, so a load or a duration follows the work
+// basic block they run advances the clock: one nanosecond for the engine's steady_clock::now()
+// (wrapped at link time), 2^-30 s for threadSeconds() (exact in a double). Both read it, so a load or a duration follows the work
 // only: the same verdict on every machine and under any load. The bars are 1.4x the counted value.
 // engine_tests.cpp is included whole with PS_COUNTED_CLOCK (its main renamed engineTestsMain).
 // CMakeLists.txt links this file as a library after the counted objects, so that their copies of
@@ -34,12 +34,14 @@ int main(int argc, char** argv) {
         "restes_eight_audio_tracks", "r3539_clear_zones_cheap", "r3539_eight_multizone_tracks", "kit_v3_cpu",
         "tempo4e_live_tempo_bench",
     };
-    int failures = 0;
+    int failures = 0, judged = 0;
     for (const char* name : timed) {
         if (argc > 1 && std::string(argv[1]) != name) continue;  // one test by name (measuring a bar)
         const char* const args[] = {"engine_tests_counted", name};
         g_counted.clear();
         const int first = engineTestsMain(2, args);
+        if (g_testsRun != 1) std::printf("  FAIL: %s is not a test (renamed?): nothing judged\n", name);
+        const bool ran = g_testsRun == 1;
         const std::vector<double> once = g_counted;
         g_counted.clear();
         const int again = engineTestsMain(2, args);
@@ -50,7 +52,12 @@ int main(int argc, char** argv) {
             for (size_t i = 0; i < once.size() && i < g_counted.size(); ++i)
                 if (once[i] != g_counted[i]) std::printf("    #%zu: %.17g then %.17g\n", i, once[i], g_counted[i]);
         }
-        failures += (first == 0 && again == 0 && same) ? 0 : 1;
+        failures += (ran && first == 0 && again == 0 && same) ? 0 : 1;
+        ++judged;
+    }
+    if (judged == 0) {  // a name that is not a timed test (or an option): say so, never a silent pass
+        std::printf("engine_tests_counted: %s is not a timed test, nothing judged here\n", argc > 1 ? argv[1] : "?");
+        return 0;
     }
     std::printf(failures == 0 ? "engine_tests_counted: all timed tests judged on counted work\n"
                               : "engine_tests_counted: %d timed test(s) failed\n", failures);

@@ -80,7 +80,7 @@ static std::atomic<int> g_allocations{0};
 #endif
 
 #if defined(PS_COUNTED_CLOCK)
-extern uint64_t g_ticks;  // cost_count.cpp: blocks run since start (the counted clock)
+extern uint64_t g_ticks;  // counted_clock.cpp: blocks run since start (the counted clock)
 #endif
 
 namespace {
@@ -98,7 +98,7 @@ bool g_updateReferences = false;
 
 // Lot K4 (2026-12-09): no test here judges a duration read on a clock. Even a thread's CPU time
 // stretches when a busy CI runner shares its core (caches, memory bus, clocks down): a bound on it
-// said « slow machine », not « costly code ». cost_count.cpp builds this file a second time with
+// said « slow machine », not « costly code ». counted_clock.cpp builds this file a second time with
 // PS_COUNTED_CLOCK on the engine compiled with -fsanitize-coverage=trace-pc: there the clocks read
 // the basic blocks run (one nanosecond per block, steady_clock::now() wrapped at link time), so the
 // same work reads the same time on every machine and under any load, and the cost bounds below are
@@ -107,7 +107,7 @@ bool g_updateReferences = false;
 // One "second" is 2^30 blocks: a power of two, so every reading and every difference of two readings
 // is exact in a double, the same bits wherever the count started (1e-9 rounded differently).
 double threadSeconds() { return static_cast<double>(g_ticks) / 1073741824.0; }
-// Every counted cost, in the order measured: cost_count runs the tests twice and compares them.
+// Every counted cost, in the order measured: engine_tests_counted runs the tests twice and compares them.
 std::vector<double> g_counted;
 // A cost bound: 1.4x the count measured with GCC 13 (twice the work goes over it).
 #define CHECK_COST(value, measured)                                                                    \
@@ -129,7 +129,7 @@ double threadSeconds() {
 #define CHECK_COST(value, measured) ((void)(value), (void)(measured))
 #define CHECK_COUNTED(cond)                                                                            \
     do {                                                                                               \
-        if (!(cond)) std::printf("  indicative only, judged on counted work (cost_count): %s\n", #cond); \
+        if (!(cond)) std::printf("  indicative only, judged on counted work (engine_tests_counted): %s\n", #cond); \
     } while (0)
 #endif
 
@@ -479,7 +479,7 @@ void testRoundTripAnalysisIsFast() {
     CHECK(r.latencyFrames == delay);
     CHECK(plainLag == delay);
     CHECK(r.confidence > 20.0);
-    // The speed claim: the analysis's counted work (cost_count), not a ratio of two clock readings.
+    // The speed claim: the analysis's counted work (engine_tests_counted), not a ratio of two clock readings.
     CHECK_COST(best, 3.293126);
 }
 
@@ -4899,7 +4899,7 @@ void testEightInsertsCpuWorstCase() {
     std::printf("  engine load: %.1f %% without effects, %.1f %% with 40 heavy ones\n", idle * 100.0, loaded * 100.0);
     CHECK_COUNTED(idle > 0.0f);
     CHECK_COST(idle, 0.024847);
-    CHECK_COUNTED(loaded > idle * 1.5f);  // the engine's own clock: counted under cost_count
+    CHECK_COUNTED(loaded > idle * 1.5f);  // the engine's own clock: counted under engine_tests_counted
 }
 
 void testAutomationClips() {
@@ -8297,7 +8297,7 @@ void testCommandBudgetPerCallback() {
 #include "lp53_tests.inc"
 
 #if defined(PS_COUNTED_CLOCK)
-// cost_count.cpp includes this file and runs the timed tests by name on its counted clock.
+// counted_clock.cpp includes this file and runs the timed tests by name on its counted clock.
 int engineTestsMain(int argc, const char* const* argv) {
 #else
 int main(int argc, char** argv) {

@@ -7,3 +7,4 @@ dialogue:« Final file »
 dialogue:« With or without the sends »
 dialogue:my_exports
 dialogue:« WAV, FLAC, M4A »
+dialogue:strip_sheet

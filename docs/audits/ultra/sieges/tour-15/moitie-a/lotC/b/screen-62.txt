@@ -1,0 +1,24 @@
+Écran 62 (588x1278)
+texte « My files » @ 105,279
+texte « Sounds are in Music › BenStudio, videos in Movies › BenStudio, .zip files in Documents › BenStudio, on this device. Newest first. » @ 294,367
+texte « My-first-beat-01-drums-20261209-
+184956.wav » @ 214,456
+texte « Share » @ 503,469
+texte « latest version · Dec 9, 2026, 6:50 PM · 7.0 MB » @ 240,499
+texte « My-first-beat-02-acid-303-20261209-
+184958.wav » @ 230,555
+texte « Share » @ 503,568
+texte « latest version · Dec 9, 2026, 6:50 PM · 7.0 MB » @ 240,598
+texte « My-first-beat-03-reverb-20261209-
+185001.wav » @ 217,654
+texte « Share » @ 503,667
+texte « Dec 9, 2026, 6:50 PM · 7.0 MB » @ 172,697
+texte « My-first-beat-01-drums-20261209-
+184821.wav » @ 214,753
+texte « Share » @ 503,766
+texte « older version · Dec 9, 2026, 6:48 PM · 6.3 MB » @ 240,796
+texte « My-first-beat-02-acid-303-20261209-
+184823.wav » @ 230,852
+texte « Share » @ 503,865
+texte « older version · Dec 9, 2026, 6:48 PM · 6.3 MB » @ 240,895
+texte « Close » @ 504,987

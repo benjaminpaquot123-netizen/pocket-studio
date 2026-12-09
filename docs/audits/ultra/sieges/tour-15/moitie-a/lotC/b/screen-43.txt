@@ -1,0 +1,38 @@
+Écran 43 (588x1278)
+dessin @ 294,36
+texte « Drums » @ 255,108
+texte « Close » @ 516,108
+bouton « Muted » @ 81,189
+bouton « Solo » @ 198,189
+texte « Volume » @ 253,258
+texte « +0.0 dB » @ 523,258
+curseur [état « +0.0 dB », à 80 %, poignée @ 452,327] @ 294,327
+texte « Pan » @ 45,400
+bouton « ? » @ 87,399
+texte « Centre » @ 530,399
+curseur [état « Centre », à 50 %, poignée @ 294,472] @ 294,472
+bouton (barres de son) «  What's playing » @ 156,559
+bouton (courbe) «  Curves » @ 432,559
+bouton (étincelles) «  Pad effects » @ 294,646
+texte « Effects » @ 59,712
+texte « Effects in place: 0 of 8 » @ 138,757
+texte « None yet: add an effect, or tap a ready-made vibe. » @ 254,791
+bouton + «   Add an effect » @ 294,847
+bouton « ? » @ 237,919
+texte « Ready-made vibes » @ 120,920
+bouton « For: Drums » [sélectionné] @ 105,989
+bouton ★ « Favourites » @ 285,989
+bouton « Ambience » @ 461,989
+bouton « Colour » [coupé] @ 555,989
+texte « Style: » @ 50,1073
+bouton « Acid » @ 134,1073
+bouton « Techno » @ 254,1073
+bouton « DnB » @ 372,1073
+bouton « Dubstep » @ 494,1073
+bouton « Punch » @ 81,1157
+bouton « EDM pump » @ 228,1157
+bouton « Crunchy » @ 386,1157
+bouton « Lo-Fi Tape » @ 103,1229
+bouton « Small room » @ 273,1229
+bouton « No effect » [sélectionné] @ 436,1229
+texte « The sound as it is: no more effects, macros at rest. » [coupé] @ 294,1277

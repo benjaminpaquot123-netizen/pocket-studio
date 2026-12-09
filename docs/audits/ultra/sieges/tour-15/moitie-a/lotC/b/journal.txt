@@ -182,3 +182,193 @@
 #32 DOIGT rien
 #33 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 5664b631cc | project=projet-1 no tuto
 #33 SON Son : rien ne joue.
+#33 > touche 156 147
+#33 DOIGT export_format_M4a « M4A · for sharing »
+#34 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 370496c189 | project=projet-1 no tuto
+#34 SON Son : rien ne joue.
+#34 > touche 396 147
+#34 DOIGT export_format_Wav « WAV · max quality »
+#35 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 66094dcad7 | project=projet-1 no tuto
+#35 SON Son : rien ne joue.
+#35 > touche 99 903
+#35 DOIGT export_bits_16 « 16 bits »
+#36 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 5e95e6ab90 | project=projet-1 no tuto
+#36 SON Son : rien ne joue.
+#36 LAYOUT CONTRAST « Track by track · FLAC · 48 kHz · 16 bits » 3.63:1 (needs 4.5:1, 13 sp)
+#36 LAYOUT CONTRAST « 48 kHz · 16 bits » 3.63:1 (needs 4.5:1, 13 sp)
+#36 > touche 377 903
+#36 DOIGT export_bits_32 « 32-bit float »
+#37 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 66094dcad7 | project=projet-1 no tuto
+#37 SON Son : rien ne joue.
+#37 > glisse 294 250 294 950
+#37 DOIGT export_advanced « Advanced »
+#38 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE e8691dd49e | project=projet-1 no tuto
+#38 SON Son : rien ne joue.
+#38 > glisse 294 250 294 950
+#38 DOIGT export_midi « Make the MIDI file of the notes »
+#39 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE cecd677e8f | project=projet-1 no tuto
+#39 SON Son : rien ne joue.
+#39 > glisse 294 250 294 950
+#39 DOIGT rien (texte « Shared by every channel: set how much ea »)
+#40 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE bbb8267d1f | project=projet-1 no tuto
+#40 SON Son : rien ne joue.
+#40 > glisse 294 250 294 1000
+#40 DOIGT loudness_target_AUTO « Auto (style) · −9 LUFS »
+#41 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 39ca16c7a3 | project=projet-1 no tuto
+#41 SON Son : rien ne joue.
+#41 > glisse 294 250 294 1000
+#41 DOIGT automation_add «  Automate a setting »
+#42 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 8a346f7589 | project=projet-1 no tuto
+#42 SON Son : rien ne joue.
+#42 LAYOUT OVERLAP « Drums » over the touchable « Tempo: 120 BPM Change the tempo » (43 x 4 dp)
+#42 > touche 84 164
+#42 DOIGT strip_more_0 « Drums »
+#43 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE cb48868371 | project=projet-1 no tuto
+#43 SON Son : rien ne joue.
+#43 LAYOUT OVERLAP « Drums » over the touchable « Close sheet » (70 x 28 dp)
+#43 LAYOUT OVERLAP « Close » over the touchable « Close sheet » (39 x 20 dp)
+#43 LAYOUT OVERLAP « Muted » over the touchable « Close sheet » (43 x 20 dp)
+#43 LAYOUT OVERLAP « Solo » over the touchable « Close sheet » (31 x 20 dp)
+#43 LAYOUT OVERLAP « Volume » over the touchable « Close sheet » (57 x 24 dp)
+#43 LAYOUT OVERLAP « +0.0 dB » over the touchable « Close sheet » (54 x 17 dp)
+#43 LAYOUT OVERLAP « Pan » over the touchable « Close sheet » (28 x 24 dp)
+#43 LAYOUT OVERLAP « Centre » over the touchable « Close sheet » (45 x 17 dp)
+#43 LAYOUT OVERLAP «  What's playing » over the touchable « Close sheet » (105 x 20 dp)
+#43 LAYOUT OVERLAP «  Curves » over the touchable « Close sheet » (52 x 20 dp)
+#43 LAYOUT OVERLAP «  Pad effects » over the touchable « Close sheet » (80 x 20 dp)
+#43 LAYOUT OVERLAP « Effects » over the touchable « Close sheet » (47 x 20 dp)
+#43 LAYOUT OVERLAP « Effects in place: 0 of 8 » over the touchable « Close sheet » (152 x 20 dp)
+#43 LAYOUT OVERLAP « None yet: add an effect, or tap a ready-made vibe. » over the touchable « Close sheet » (306 x 18 dp)
+#43 LAYOUT OVERLAP «   Add an effect » over the touchable « Close sheet » (97 x 20 dp)
+#43 LAYOUT OVERLAP « Ready-made vibes » over the touchable « Close sheet » (127 x 20 dp)
+#43 LAYOUT OVERLAP « For: Drums » over the touchable « Close sheet » (75 x 20 dp)
+#43 LAYOUT OVERLAP « Favourites » over the touchable « Close sheet » (71 x 20 dp)
+#43 LAYOUT OVERLAP « Ambience » over the touchable « Close sheet » (69 x 20 dp)
+#43 LAYOUT OVERLAP « Style: » over the touchable « Close sheet » (34 x 18 dp)
+#43 LAYOUT OVERLAP « Acid » over the touchable « Close sheet » (31 x 20 dp)
+#43 LAYOUT OVERLAP « Techno » over the touchable « Close sheet » (51 x 20 dp)
+#43 LAYOUT OVERLAP « DnB » over the touchable « Close sheet » (28 x 20 dp)
+#43 LAYOUT OVERLAP « Dubstep » over the touchable « Close sheet » (57 x 20 dp)
+#43 LAYOUT OVERLAP « Punch » over the touchable « Close sheet » (44 x 20 dp)
+#43 LAYOUT OVERLAP « EDM pump » over the touchable « Close sheet » (74 x 20 dp)
+#43 LAYOUT OVERLAP « Crunchy » over the touchable « Close sheet » (58 x 20 dp)
+#43 LAYOUT OVERLAP « Lo-Fi Tape » over the touchable « Close sheet » (73 x 20 dp)
+#43 LAYOUT OVERLAP « Small room » over the touchable « Close sheet » (77 x 20 dp)
+#43 LAYOUT OVERLAP « No effect » over the touchable « Close sheet » (62 x 20 dp)
+#43 > glisse 294 1100 294 300
+#43 DOIGT rien
+#44 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 11470d076c | project=projet-1 no tuto
+#44 SON Son : rien ne joue.
+#44 LAYOUT OVERLAP « The sound as it is: no more effects, macros at rest. » over the touchable « Close sheet » (303 x 18 dp)
+#44 LAYOUT OVERLAP « Keep your finger on a vibe to hear it; let go and your sound comes back. » over the touchable « Close sheet » (355 x 36 dp)
+#44 LAYOUT OVERLAP « XY pad, up-down: » over the touchable « Close sheet » (110 x 18 dp)
+#44 LAYOUT OVERLAP « Space » over the touchable « Close sheet » (43 x 20 dp)
+#44 LAYOUT OVERLAP « Dirt » over the touchable « Close sheet » (25 x 20 dp)
+#44 LAYOUT OVERLAP « Motion » over the touchable « Close sheet » (48 x 20 dp)
+#44 LAYOUT OVERLAP « ↑ Distant » over the touchable « Close sheet » (63 x 16 dp)
+#44 LAYOUT OVERLAP « ← Dark » over the touchable « Close sheet » (45 x 16 dp)
+#44 LAYOUT OVERLAP « ↓ Dry » over the touchable « Close sheet » (37 x 16 dp)
+#44 LAYOUT OVERLAP « Bright → » over the touchable « Close sheet » (55 x 16 dp)
+#44 LAYOUT OVERLAP « Slide your finger to mangle the sound live. Double tap: back to the original sound. » over the touchable « Close sheet » (328 x 36 dp)
+#44 LAYOUT OVERLAP « Colour » over the touchable « Close sheet » (39 x 24 dp)
+#44 LAYOUT OVERLAP « Neutral » over the touchable « Close sheet » (14 x 11 dp)
+#44 LAYOUT OVERLAP « Dirt » over the touchable « Close sheet » (21 x 24 dp)
+#44 LAYOUT OVERLAP « 0 » over the touchable « Close sheet » (7 x 11 dp)
+#44 LAYOUT OVERLAP « Motion » over the touchable « Close sheet » (40 x 24 dp)
+#44 LAYOUT OVERLAP « Space » over the touchable « Close sheet » (37 x 24 dp)
+#44 > glisse 294 1000 294 200
+#44 DOIGT rien
+#45 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE d95d4f7b2d | project=projet-1 no tuto
+#45 SON Son : rien ne joue.
+#45 LAYOUT OVERLAP « Tap a vibe to try it: you can always go back with Undo. » over the touchable « Close sheet » (331 x 18 dp)
+#45 LAYOUT OVERLAP « Neutral » over the touchable « Close sheet » (14 x 14 dp)
+#45 LAYOUT OVERLAP « 0 » over the touchable « Close sheet » (7 x 14 dp)
+#45 LAYOUT OVERLAP « 100% » over the touchable « Close sheet » (29 x 14 dp)
+#45 LAYOUT OVERLAP « Shared reverb and echo » over the touchable « Close sheet » (161 x 9 dp)
+#45 > glisse 560 1271 560 500
+#45 DOIGT rien
+#46 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE c4960dc94b | project=projet-1 no tuto
+#46 SON Son : rien ne joue.
+#46 LAYOUT OVERLAP « Tap a vibe to try it: you can always go back with Undo. » over the touchable « Close sheet » (331 x 9 dp)
+#46 LAYOUT OVERLAP « Shared reverb and echo » over the touchable « Close sheet » (161 x 20 dp)
+#46 LAYOUT OVERLAP « reverb send » over the touchable « Close sheet » (79 x 20 dp)
+#46 LAYOUT OVERLAP « 0% » over the touchable « Close sheet » (23 x 17 dp)
+#46 LAYOUT OVERLAP « echo send » over the touchable « Close sheet » (69 x 20 dp)
+#46 > glisse 30 1074 300 1074
+#46 DOIGT send_0_0 « reverb send »
+#47 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE f3f8af158e | project=projet-1 no tuto
+#47 SON Son : rien ne joue.
+#47 LAYOUT OVERLAP « 48% » over the touchable « Close sheet » (33 x 17 dp)
+#47 > touche 516 108
+#47 DOIGT strip_sheet_close « Close »
+#48 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 9f9935dc78 | project=projet-1 no tuto
+#48 SON Son : rien ne joue.
+#48 > glisse 294 950 294 150
+#48 DOIGT rien (texte « Make a setting move on its own: pick it, »)
+#49 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE d514490037 | project=projet-1 no tuto
+#49 SON Son : rien ne joue.
+#49 LAYOUT OVERLAP « Make a setting move on its own: pick it, then draw its curve (with your finger, or a line in two taps). » over the touchable « Tempo: 120 BPM Change the tempo » (63 x 4 dp)
+#49 LAYOUT OVERLAP « Make a setting move on its own: pick it, then draw its curve (with your finger, or a line in two taps). » over the touchable « Label the screen » (9 x 4 dp)
+#49 > glisse 294 950 294 150
+#49 DOIGT loudness_target_AUTO « Auto (style) · −9 LUFS »
+#50 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE f76c84af6f | project=projet-1 no tuto
+#50 SON Son : rien ne joue.
+#50 > glisse 30 950 30 150
+#50 DOIGT rien
+#51 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE aa06e0a897 | project=projet-1 no tuto
+#51 SON Son : rien ne joue.
+#51 > touche 373 910
+#51 DOIGT export_what_Loop « The looping part »
+#52 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE bcce975424 | project=projet-1 no tuto
+#52 SON Son : rien ne joue.
+#52 > glisse 30 950 30 150
+#52 DOIGT rien
+#53 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE b574344100 | project=projet-1 no tuto
+#53 SON Son : rien ne joue.
+#53 > glisse 30 950 30 400
+#53 DOIGT rien
+#54 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE e4e41b530a | project=projet-1 no tuto
+#54 SON Son : rien ne joue.
+#54 LAYOUT OVERLAP « Auto (style) · −9 LUFS » over the touchable « Tempo: 120 BPM Change the tempo » (47 x 4 dp)
+#54 LAYOUT CONTRAST « 48 kHz · 32-bit float » 3.63:1 (needs 4.5:1, 13 sp)
+#54 > touche 138 498
+#54 DOIGT export_what_Stems « Track by track »
+#55 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE b58411c973 | project=projet-1 no tuto
+#55 SON Son : rien ne joue.
+#55 > glisse 30 900 30 400
+#55 DOIGT rien
+#56 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 4a5e17632b | project=projet-1 no tuto
+#56 SON Son : rien ne joue.
+#56 LAYOUT OVERLAP « 44.1 kHz » over the touchable « Tempo: 120 BPM Change the tempo » (47 x 4 dp)
+#56 > touche 294 858
+#56 DOIGT export « Make one file per track »
+#57 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 1cb939aaca | project=projet-1 no tuto
+#57 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#57 > retour
+#57 RETOUR
+#58 ROUTE launch | MODE pro | EMPREINTE 6d28752295 | project=projet-1 no tuto
+#58 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#58 > touche 294 294
+#58 DOIGT launch_continue « Keep going »
+#59 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 1b0894f5e0 | project=projet-1 no tuto
+#59 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#59 > attends 15
+#60 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 1e5b9d68ef | project=projet-1 no tuto
+#60 SON Son : rien ne joue.
+#60 LAYOUT OVERLAP « 1 bar » over the touchable « Tempo: 120 BPM Change the tempo » (32 x 4 dp)
+#60 > glisse 30 900 30 400
+#60 DOIGT rien
+#61 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 0ebd61c566 | project=projet-1 no tuto
+#61 SON Son : rien ne joue.
+#61 > touche 272 870
+#61 DOIGT export_my_exports « My files »
+#62 ROUTE dialogue:my_exports | MODE pro | EMPREINTE f41fcfe8be | project=projet-1 no tuto
+#62 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#62 LAYOUT CONTRAST « latest version · Dec 9, 2026, 6:50 PM · 7.0 MB » 1.91:1 (needs 4.5:1, 13 sp)
+#62 > touche 504 987
+#62 DOIGT my_exports_close « Close »
+#63 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 0ebd61c566 | project=projet-1 no tuto
+#63 SON Son : rien ne joue.
+#63 > fin
+#63 BENCH-VERDICT ok where=seat.fin
+#63 FIN : fin

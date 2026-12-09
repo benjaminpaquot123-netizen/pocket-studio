@@ -193,3 +193,93 @@
 #33 ROUTE tab_Sons | MODE pro | EMPREINTE a51579a1b6 | project=p-94fa359e tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
 #33 SON Son : rien ne joue.
 #33 LAYOUT CONTRAST « 스네어 · 여기 점선 칸이 3개 남았어요 » 1.87:1 (needs 3.0:1, 14 sp)
+#33 > touche 517 369
+#33 DOIGT step_7 « 스텝 8 »
+#34 ROUTE tab_Sons | MODE pro | EMPREINTE 148fa22eb1 | project=p-94fa359e tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#34 SON Son : rien ne joue.
+#34 LAYOUT CONTRAST « 스네어 · 여기 점선 칸이 2개 남았어요 » 1.87:1 (needs 3.0:1, 14 sp)
+#34 > touche 133 447
+#34 DOIGT step_9 « 스텝 10 »
+#35 ROUTE tab_Sons | MODE pro | EMPREINTE 51f6004971 | project=p-94fa359e tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#35 SON Son : rien ne joue.
+#35 LAYOUT CONTRAST « 스네어 · 여기 점선 칸이 1개 남았어요 » 1.87:1 (needs 3.0:1, 14 sp)
+#35 LAYOUT CONTRAST « 4 » 3.09:1 (needs 4.5:1, 12 sp)
+#35 > touche 325 448
+#35 DOIGT step_12 « 스텝 13 »
+#36 ROUTE tab_Sons | MODE pro | EMPREINTE f61f52d819 | project=p-94fa359e tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#36 SON Son : rien ne joue.
+#36 LAYOUT CONTRAST « 스네어 » 1.87:1 (needs 3.0:1, 14 sp)
+#36 > touche 458 240
+#36 DOIGT tuto_bar_go « 2마디 · 5칸 → »
+#37 ROUTE tab_Sons | MODE pro | EMPREINTE bd91d1f63a | project=p-94fa359e tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#37 SON Son : rien ne joue.
+#37 > retour
+#37 RETOUR
+#38 ROUTE launch | MODE pro | EMPREINTE 507e5871e5 | project=p-94fa359e tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#38 SON Son : rien ne joue.
+#38 > touche 294 305
+#38 DOIGT launch_continue « 계속 »
+#39 ROUTE tab_Sons | MODE pro | EMPREINTE 6f699a0f7c | project=p-94fa359e tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#39 SON Son : rien ne joue.
+#39 > touche 197 369
+#39 DOIGT step_18 « 스텝 3 »
+#40 ROUTE tab_Sons | MODE pro | EMPREINTE 317063ccc1 | project=p-94fa359e tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#40 SON Son : rien ne joue.
+#40 LAYOUT CONTRAST « 2 » 3.04:1 (needs 4.5:1, 12 sp)
+#40 > touche 325 369
+#40 DOIGT step_20 « 스텝 5 »
+#41 ROUTE tab_Sons | MODE pro | EMPREINTE c51c9f43e6 | project=p-94fa359e tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#41 SON Son : rien ne joue.
+#41 > touche 517 369
+#41 DOIGT step_23 « 스텝 8 »
+#42 ROUTE tab_Sons | MODE pro | EMPREINTE 5220bfdaf1 | project=p-94fa359e tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#42 SON Son : rien ne joue.
+#42 > touche 325 448
+#42 DOIGT step_28 « 스텝 13 »
+#43 ROUTE tab_Sons | MODE pro | EMPREINTE f070b85b46 | project=p-94fa359e tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#43 SON Son : rien ne joue.
+#43 > touche 453 448
+#43 DOIGT step_30 « 스텝 15 »
+#44 ROUTE tab_Sons | MODE pro | EMPREINTE 057246e6c9 | project=p-94fa359e tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#44 SON Son : rien ne joue.
+#44 > appui-long 197 369
+#44 DOIGT step_18 « 스텝 3 »
+#45 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 54c67a3b0c | project=p-94fa359e tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#45 SON Son : rien ne joue.
+#45 > touche 378 538
+#45 DOIGT roll_force_2 « 부드럽게 »
+#46 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 2083321aa9 | project=p-94fa359e tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#46 SON Son : rien ne joue.
+#46 > touche 503 460
+#46 DOIGT roll_close
+#47 ROUTE tab_Sons | MODE pro | EMPREINTE 594d2357d7 | project=p-94fa359e tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#47 SON Son : rien ne joue.
+#47 > appui-long 517 369
+#47 DOIGT step_23 « 스텝 8 »
+#48 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 986505b5c3 | project=p-94fa359e tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#48 SON Son : rien ne joue.
+#48 > touche 378 538
+#48 DOIGT roll_force_2 « 부드럽게 »
+#49 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 309a11c2c7 | project=p-94fa359e tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#49 SON Son : rien ne joue.
+#49 > touche 503 460
+#49 DOIGT rien
+#50 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 309a11c2c7 | project=p-94fa359e tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#50 SON Son : rien ne joue.
+#50 > appui-long 453 448
+#50 DOIGT rien (texte « 히트 8 »)
+#51 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 309a11c2c7 | project=p-94fa359e tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#51 SON Son : rien ne joue.
+#51 RIEN NE CHANGE (3 écrans identiques)
+#51 > touche 378 538
+#51 DOIGT roll_force_2 « 부드럽게 »
+#52 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 309a11c2c7 | project=p-94fa359e tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#52 SON Son : rien ne joue.
+#52 > touche 503 460
+#52 DOIGT rien
+#53 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 309a11c2c7 | project=p-94fa359e tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#53 SON Son : rien ne joue.
+#53 RIEN NE CHANGE (5 écrans identiques)
+#53 BENCH-FLAG where=seat.rien-ne-change want="un écran qui change" saw="5 écrans identiques" waited=122222 screen=dialogue:roll_menu
+#53 BENCH-VERDICT fail where=seat.rien-ne-change why="rien ne change (5 écrans identiques)"
+#53 FIN : rien ne change (5 écrans identiques)

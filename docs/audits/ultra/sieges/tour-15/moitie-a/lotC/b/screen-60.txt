@@ -1,0 +1,43 @@
+Écran 60 (588x1278)
+icône (dossier ouvert) ✓ « My first beat Saved » @ 186,42
+texte « Pro » @ 399,42
+icône ● @ 471,42
+bouton ▶ « this part » @ 543,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+bouton « 1 bar » [coupé] @ 90,157
+bouton « 2 » [coupé] @ 184,157
+bouton « 4 » [coupé] @ 265,157
+bouton « 8 » [coupé, sélectionné] @ 346,157
+bouton « 16 » [coupé] @ 427,157
+bouton « ? » @ 133,215
+texte « Format » @ 77,216
+bouton « M4A · for sharing » @ 156,285
+bouton « WAV · max quality » [sélectionné] @ 396,285
+texte « Studio quality, opens in any software. The biggest. » @ 272,346
+bouton « Advanced Track by track · FLAC · 48 kHz · 32-bit float » ⌃ @ 294,409
+bouton « ? » @ 265,480
+bouton « Track by track » [sélectionné] @ 138,495
+bouton « FLAC (lossless, light) » @ 176,576
+bouton « With the master output's effects » @ 230,657
+texte « Without the master output's effects or limiter: added back together, the tracks give you the mix again. » @ 294,732
+bouton « Final file 48 kHz · 32-bit float » ⌄ @ 272,808
+bouton « ? » @ 524,808
+bouton « Make one file per track » @ 294,894
+texte « Saved in Music › BenStudio: My-first-beat-01-drums-20261209-184956.wav, My-first-beat-02-acid-303-20261209-184958.wav, My-first-beat-03-reverb-20261209-185001.wav » [coupé] @ 294,948
+bouton (boussole) « Guide  · Add a melody 23 % » ⌃ [état « folded »] @ 294,990
+icône ↶ « Undo » @ 72,1062
+icône ↷ « Redo » [désactivé] @ 180,1062
+bouton ▶ « the song » @ 288,1062
+texte « 120 Tempo » @ 402,1062
+icône (trois points reliés) « Share » @ 516,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sounds » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « More » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

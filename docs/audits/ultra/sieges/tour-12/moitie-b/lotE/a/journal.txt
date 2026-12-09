@@ -1,0 +1,324 @@
+#0 SIEGE lang=nl device=phone font=100 mode=simple theme=- fresh=non gestes.max=150 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=13.7 simule_s=2.4 jvm_s=27.1 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE cb4d7be58f | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 294 1008
+#1 DOIGT welcome_empty « Vanaf nul beginnen »
+#2 ROUTE mode_step | MODE simple | EMPREINTE 44ec569e63 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 294 779
+#2 DOIGT mode_card_simple « Eenvoudig »
+#3 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 5e062261d5 | project=p-47ffac60 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 70 922
+#3 DOIGT step_0 « Vakje 1 »
+#4 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE c7c1bca40f | project=p-47ffac60 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 325 922
+#4 DOIGT step_4 « Vakje 5 »
+#5 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE f9c01866c8 | project=p-47ffac60 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 54 1158
+#5 DOIGT tab_simple_Morceau « Mijn nummer »
+#6 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 78c9b39693 | project=p-47ffac60 no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 526 1062
+#6 DOIGT thumb_more « Meer keuzes »
+#7 ROUTE plus | MODE simple | EMPREINTE 3f6ef241e1 | project=p-47ffac60 no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 294 990
+#7 DOIGT guide_bar « Gids »
+#8 ROUTE ? | MODE simple | EMPREINTE e5814225cf | project=p-47ffac60 no tuto
+#8 SON Son : rien ne joue.
+#8 LAYOUT CONTRAST « OM TE BEGINNEN » 4.30:1 (needs 4.5:1, 12 sp)
+#8 > touche 294 843
+#8 DOIGT guide_open_acid « Instelling bekijken: Een Acid 303-lijn g »
+#9 ROUTE dialogue:acid_sound_sheet | MODE simple | EMPREINTE a5df89b779 | project=p-47ffac60 no tuto
+#9 SON Son : rien ne joue.
+#9 LAYOUT OVERLAP « Geluid van: Acid 303 » over the touchable « Blad sluiten » (221 x 28 dp)
+#9 LAYOUT OVERLAP « Tik op een geluid: het vervangt het geluid van dit spoor in het hele nummer. » over the touchable « Blad sluiten » (277 x 36 dp)
+#9 LAYOUT OVERLAP « Sluiten » over the touchable « Blad sluiten » (48 x 20 dp)
+#9 LAYOUT OVERLAP « Klassiekers » over the touchable « Blad sluiten » (90 x 24 dp)
+#9 LAYOUT OVERLAP « Basis-acid » over the touchable « Blad sluiten » (73 x 17 dp)
+#9 LAYOUT OVERLAP « Helder » over the touchable « Blad sluiten » (40 x 16 dp)
+#9 LAYOUT OVERLAP « Squelchy » over the touchable « Blad sluiten » (63 x 17 dp)
+#9 LAYOUT OVERLAP « Helder · scherp » over the touchable « Blad sluiten » (92 x 16 dp)
+#9 LAYOUT OVERLAP « Da Funk » over the touchable « Blad sluiten » (54 x 17 dp)
+#9 LAYOUT OVERLAP « Hol » over the touchable « Blad sluiten » (20 x 16 dp)
+#9 LAYOUT OVERLAP « Willekeurig » over the touchable « Blad sluiten » (79 x 20 dp)
+#9 LAYOUT OVERLAP « Bewaar dit geluid » over the touchable « Blad sluiten » (119 x 20 dp)
+#9 LAYOUT OVERLAP « ‘Bewaar dit geluid’ zet het bij je favorieten, voor al je projecten. » over the touchable « Blad sluiten » (317 x 36 dp)
+#9 LAYOUT CONTRAST « Helder » 3.54:1 (needs 4.5:1, 12 sp)
+#9 > touche 509 660
+#9 DOIGT acid_sound_close « Sluiten »
+#10 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE 018cddca37 | project=p-47ffac60 no tuto
+#10 SON Son : rien ne joue.
+#10 > touche 367 183
+#10 DOIGT track_add «  Spoor »
+#11 ROUTE dialogue:track_add_sheet | MODE simple | EMPREINTE 8830bf8390 | project=p-47ffac60 no tuto
+#11 SON Son : rien ne joue.
+#11 LAYOUT CONTRAST « De lage noten onder de drums » 2.09:1 (needs 4.5:1, 12 sp)
+#11 > touche 294 197
+#11 DOIGT track_add_write «   Schrijf een melodie voor me »
+#12 ROUTE dialogue:notice_close | MODE simple | EMPREINTE 1fe06a071f | project=p-47ffac60 no tuto
+#12 SON Son : rien ne joue.
+#12 > touche 484 1206
+#12 DOIGT notice_close « Begrepen »
+#13 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE fda5bc3e92 | project=p-47ffac60 no tuto
+#13 SON Son : rien ne joue.
+#13 > touche 294 489
+#13 DOIGT acid_generate « Schrijf een lijn voor me »
+#14 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE fda5bc3e92 | project=p-47ffac60 no tuto
+#14 SON Son : rien ne joue.
+#14 > touche 493 183
+#14 DOIGT track_add «  Spoor »
+#15 ROUTE dialogue:track_add_sheet | MODE simple | EMPREINTE 8830bf8390 | project=p-47ffac60 no tuto
+#15 SON Son : rien ne joue.
+#15 > touche 294 197
+#15 DOIGT track_add_write «   Schrijf een melodie voor me »
+#16 ROUTE dialogue:notice_close | MODE simple | EMPREINTE 1fe06a071f | project=p-47ffac60 no tuto
+#16 SON Son : rien ne joue.
+#16 > touche 484 1206
+#16 DOIGT notice_close « Begrepen »
+#17 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE df7cc6cb4b | project=p-47ffac60 no tuto
+#17 SON Son : rien ne joue.
+#17 > touche 560 183
+#17 DOIGT track_add «  Spoor »
+#18 ROUTE dialogue:track_add_sheet | MODE simple | EMPREINTE 8830bf8390 | project=p-47ffac60 no tuto
+#18 SON Son : rien ne joue.
+#18 > touche 294 197
+#18 DOIGT track_add_write «   Schrijf een melodie voor me »
+#19 ROUTE dialogue:notice_close | MODE simple | EMPREINTE 1fe06a071f | project=p-47ffac60 no tuto
+#19 SON Son : rien ne joue.
+#19 > touche 484 1206
+#19 DOIGT notice_close « Begrepen »
+#20 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE 25ef5931b4 | project=p-47ffac60 no tuto
+#20 SON Son : rien ne joue.
+#20 > touche 223 183
+#20 DOIGT track_0 « Synth »
+#21 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE b379c20d58 | project=p-47ffac60 no tuto
+#21 SON Son : rien ne joue.
+#21 LAYOUT TARGET « C 4 C Afspelen » 21 x 150 dp (touch 48 x 150)
+#21 LAYOUT TARGET « D 4 Afspelen » 21 x 150 dp (touch 48 x 150)
+#21 LAYOUT TARGET « E 4 Afspelen » 21 x 150 dp (touch 48 x 150)
+#21 LAYOUT TARGET « F 4 Afspelen » 21 x 150 dp (touch 48 x 150)
+#21 LAYOUT TARGET « G 4 Afspelen » 21 x 150 dp (touch 48 x 150)
+#21 LAYOUT TARGET « A 4 Afspelen » 21 x 150 dp (touch 48 x 150)
+#21 LAYOUT TARGET « B 4 Afspelen » 21 x 150 dp (touch 48 x 150)
+#21 LAYOUT TARGET « C 5 C Afspelen » 21 x 150 dp (touch 48 x 150)
+#21 LAYOUT TARGET « D 5 Afspelen » 21 x 150 dp (touch 48 x 150)
+#21 LAYOUT TARGET « E 5 Afspelen » 21 x 150 dp (touch 48 x 150)
+#21 LAYOUT TARGET « F 5 Afspelen » 21 x 150 dp (touch 48 x 150)
+#21 LAYOUT TARGET « G 5 Afspelen » 21 x 150 dp (touch 48 x 150)
+#21 LAYOUT TARGET « A 5 Afspelen » 21 x 150 dp (touch 48 x 150)
+#21 LAYOUT TARGET « B 5 Afspelen » 21 x 150 dp (touch 48 x 150)
+#21 LAYOUT TARGET « C# 4 Afspelen » 15 x 91 dp (touch 48 x 91)
+#21 LAYOUT TARGET « D# 4 Afspelen » 15 x 91 dp (touch 48 x 91)
+#21 LAYOUT TARGET « F# 4 Afspelen » 15 x 91 dp (touch 48 x 91)
+#21 LAYOUT TARGET « G# 4 Afspelen » 15 x 91 dp (touch 48 x 91)
+#21 LAYOUT TARGET « A# 4 Afspelen » 15 x 91 dp (touch 48 x 91)
+#21 LAYOUT TARGET « C# 5 Afspelen » 15 x 91 dp (touch 48 x 91)
+#21 LAYOUT TARGET « D# 5 Afspelen » 15 x 91 dp (touch 48 x 91)
+#21 LAYOUT TARGET « F# 5 Afspelen » 15 x 91 dp (touch 48 x 91)
+#21 LAYOUT TARGET « G# 5 Afspelen » 15 x 91 dp (touch 48 x 91)
+#21 LAYOUT TARGET « A# 5 Afspelen » 15 x 91 dp (touch 48 x 91)
+#21 > touche 175 447
+#21 DOIGT record_start «  Mijn melodie opnemen »
+#22 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE f557ea3dd3 | project=p-47ffac60 no tuto
+#22 SON Son : la musique du projet joue en boucle.
+#22 > tape 60 742 4 500
+#22 DOIGT key_60 « C 4 »
+#23 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 8d1ea2ac5e | project=p-47ffac60 no tuto
+#23 SON Son : la musique du projet joue en boucle ; 4 notes du synthé.
+#23 > touche 474 455
+#23 DOIGT record_stop «  Stoppen »
+#24 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 1a3914fa01 | project=p-47ffac60 no tuto
+#24 SON Son : la musique du projet joue en boucle.
+#24 LAYOUT CONTRAST « In de maat zetten » 3.63:1 (needs 4.5:1, 14 sp)
+#24 > touche 108 504
+#24 DOIGT take_keep « Houden »
+#25 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 09aa787aa6 | project=p-47ffac60 no tuto
+#25 SON Son : la musique du projet joue en boucle.
+#25 > touche 54 1158
+#25 DOIGT tab_simple_Morceau « Mijn nummer »
+#26 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 6ffe35ba29 | project=p-47ffac60 no tuto
+#26 SON Son : la musique du projet joue en boucle.
+#26 > glisse 294 850 294 350
+#26 DOIGT simple_track_inst:3 « Melodie »
+#27 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 3f57928022 | project=p-47ffac60 no tuto
+#27 SON Son : la musique du projet joue en boucle.
+#27 > touche 333 821
+#27 DOIGT add_part_new_copy « + Nieuw deel (kopie van A) »
+#28 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 9dd76b4d22 | project=p-47ffac60 no tuto
+#28 SON Son : la musique du projet joue en boucle.
+#28 > touche 216 902
+#28 DOIGT add_part_new_copy « + Nieuw deel (kopie van B) »
+#29 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 9c9675ce07 | project=p-47ffac60 no tuto
+#29 SON Son : la musique du projet joue en boucle.
+#29 LAYOUT CUT «  · Haal dingen weg om het verlangen op te bouwen » ellipsized (« … »)
+#29 LAYOUT OVERLAP « Plan: A → B → C » over the touchable « Tempo: 120 tellen per minuut Tempo wijzi » (77 x 4 dp)
+#29 LAYOUT OVERLAP « Plan: A → B → C » over the touchable « Afspelen vanaf een deel » (25 x 4 dp)
+#29 > touche 215 894
+#29 DOIGT add_part_new_copy « + Nieuw deel (kopie van C) »
+#30 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 120a392f00 | project=p-47ffac60 no tuto
+#30 SON Son : la musique du projet joue en boucle.
+#30 > touche 216 894
+#30 DOIGT add_part_new_copy « + Nieuw deel (kopie van C) »
+#31 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE ecf517d579 | project=p-47ffac60 no tuto
+#31 SON Son : la musique du projet joue en boucle.
+#31 LAYOUT OVERLAP « Em  Em  Em  Em  Em  Em  Em  Am » over the touchable « Tempo: 120 tellen per minuut Tempo wijzi » (67 x 4 dp)
+#31 LAYOUT OVERLAP « Em  Em  Em  Em  Em  Em  Em  Am » over the touchable « Afspelen vanaf een deel » (149 x 4 dp)
+#31 > touche 331 894
+#31 DOIGT add_part_new_copy « + Nieuw deel (kopie van D) »
+#32 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 273805eec5 | project=p-47ffac60 no tuto
+#32 SON Son : la musique du projet joue en boucle.
+#32 > touche 214 940
+#32 DOIGT add_part_new_copy « + Nieuw deel (kopie van F) »
+#33 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 1a07e1bba8 | project=p-47ffac60 no tuto
+#33 SON Son : la musique du projet joue en boucle.
+#33 > touche 216 940
+#33 DOIGT add_part_new_copy « + Nieuw deel (kopie van G) »
+#34 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE f993bc6954 | project=p-47ffac60 no tuto
+#34 SON Son : la musique du projet joue en boucle.
+#34 > touche 306 1062
+#34 DOIGT thumb_play « Stoppen »
+#35 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 25f1a72929 | project=p-47ffac60 no tuto
+#35 SON Son : rien ne joue.
+#35 > touche 306 1062
+#35 DOIGT thumb_play « Nummer afspelen »
+#36 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 07d90fb600 | project=p-47ffac60 no tuto
+#36 SON Son : le morceau joue (partie « A »).
+#36 LAYOUT OVERLAP « 8 maten  ·  hierna » over the touchable « Tempo: 120 tellen per minuut Tempo wijzi » (21 x 4 dp)
+#36 LAYOUT OVERLAP « 8 maten  ·  hierna » over the touchable « Afspelen vanaf een deel » (41 x 4 dp)
+#36 > attends 20
+#37 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 2ffeee434e | project=p-47ffac60 no tuto
+#37 SON Son : le morceau joue (partie « B »).
+#37 LAYOUT OVERLAP « 8 maten  ·  speelt » over the touchable « Tempo: 120 tellen per minuut Tempo wijzi » (21 x 4 dp)
+#37 LAYOUT OVERLAP « 8 maten  ·  speelt » over the touchable « Afspelen vanaf een deel » (41 x 4 dp)
+#37 LAYOUT CONTRAST « 8 maten  ·  speelt » 2.99:1 (needs 4.5:1, 14 sp)
+#37 > touche 534 1158
+#37 DOIGT tab_simple_Envoyer « Delen »
+#38 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 8db11c218d | project=p-47ffac60 no tuto
+#38 SON Son : le morceau joue (partie « B »).
+#38 > touche 453 183
+#38 DOIGT share_more_below « Verder omlaag »
+#39 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 7e7af10382 | project=p-47ffac60 no tuto
+#39 SON Son : le morceau joue (partie « B »).
+#39 LAYOUT OVERLAP « Alles klaar: geen vergeten solo, geen gedempt spoor. » over the touchable « Tempo: 120 tellen per minuut Tempo wijzi » (55 x 4 dp)
+#39 LAYOUT OVERLAP « Alles klaar: geen vergeten solo, geen gedempt spoor. » over the touchable « Afspelen vanaf een deel » (110 x 4 dp)
+#39 LAYOUT OVERLAP « Alles klaar: geen vergeten solo, geen gedempt spoor. » over the touchable « Het scherm labelen » (18 x 4 dp)
+#39 LAYOUT CONTRAST « Alles klaar: geen vergeten solo, geen gedempt spoor. » 1.52:1 (needs 4.5:1, 14 sp)
+#39 > touche 294 717
+#39 DOIGT share_go «   Delen »
+#40 ROUTE dialogue:share_progress | MODE simple | EMPREINTE 54efeb2102 | project=p-47ffac60 no tuto
+#40 SON Son : le morceau joue (partie « B ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#40 LAYOUT CONTRAST « Annuleren » 1.34:1 (needs 4.5:1, 14 sp)
+#40 > attends 10
+#41 ROUTE dialogue:share_progress | MODE simple | EMPREINTE 22b00fa17f | project=p-47ffac60 no tuto
+#41 SON Son : le morceau joue (partie « C ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#41 > attends 20
+#41 PARTAGE Mijn-nummer-20261209-161459.m4a
+#42 ROUTE dialogue:« Mijn nummer delen · Mijn-numme » | MODE simple | EMPREINTE 4491b7febf | project=p-47ffac60 no tuto
+#42 SON Son : le morceau joue (partie « D »).
+#42 > retour
+#42 RETOUR
+#43 ROUTE dialogue:share_bilan | MODE simple | EMPREINTE 37f8380c91 | project=p-47ffac60 no tuto
+#43 SON Son : le morceau joue (partie « E »).
+#43 LAYOUT CONTRAST « Duur: 2 min 8 s » 2.29:1 (needs 4.5:1, 13 sp)
+#43 LAYOUT CONTRAST « M4A-bestand: licht, speelt op elk apparaat. » 1.97:1 (needs 4.5:1, 13 sp)
+#43 LAYOUT CONTRAST « Mijn bestanden bekijken » 1.35:1 (needs 4.5:1, 14 sp)
+#43 LAYOUT CONTRAST « OK » 1.36:1 (needs 4.5:1, 14 sp)
+#43 > touche 508 789
+#43 DOIGT share_bilan_ok « OK »
+#44 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 7817845582 | project=p-47ffac60 no tuto
+#44 SON Son : le morceau joue (partie « E »).
+#44 LAYOUT OVERLAP « Auto (stijl) » over the touchable « Tempo: 120 tellen per minuut Tempo wijzi » (69 x 4 dp)
+#44 LAYOUT OVERLAP « Uit » over the touchable « Afspelen vanaf een deel » (19 x 4 dp)
+#44 LAYOUT OVERLAP « ? » over the touchable « Afspelen vanaf een deel » (7 x 4 dp)
+#44 LAYOUT CONTRAST « Auto (stijl) » 1.63:1 (needs 4.5:1, 14 sp)
+#44 LAYOUT CONTRAST « Uit » 2.26:1 (needs 4.5:1, 14 sp)
+#44 LAYOUT CONTRAST « ? » 1.62:1 (needs 4.5:1, 12 sp)
+#44 > touche 543 114
+#44 DOIGT help_labels_button « Het scherm labelen »
+#44 AIDE help_labels_button
+#45 ROUTE help_labels | MODE simple | EMPREINTE a939bfc838 | project=p-47ffac60 no tuto
+#45 SON Son : le morceau joue (partie « E »).
+#45 LAYOUT OVERLAP « Tempo » over « Spelen, opnemen » (35 x 13 dp)
+#45 LAYOUT OVERLAP « De Gids: hoe ver je nummer is » over « Bestand of video » (108 x 18 dp)
+#45 LAYOUT OVERLAP « Onderdelen en sporen » over the touchable « Ongedaan maken » (81 x 36 dp)
+#45 LAYOUT OVERLAP « Ritme » over the touchable « Stoppen Stoppen » (29 x 18 dp)
+#45 LAYOUT OVERLAP « Spelen, opnemen » over the touchable « Tempo: 120 tellen per minuut Tempo wijzi » (64 x 18 dp)
+#45 LAYOUT OVERLAP « Spelen, opnemen » over the touchable « Meer keuzes » (29 x 18 dp)
+#45 LAYOUT OVERLAP « Volumes » over the touchable « Tempo: 120 tellen per minuut Tempo wijzi » (53 x 16 dp)
+#45 LAYOUT OVERLAP « De labels verbergen » over the touchable « De Gids openen ingeklapt » (118 x 9 dp)
+#45 LAYOUT OVERLAP « 🐞 Een bug melden » over the touchable « De Gids openen ingeklapt » (110 x 9 dp)
+#45 LAYOUT CONTRAST « Delen » 3.62:1 (needs 4.5:1, 13 sp)
+#45 > touche 167 968
+#45 DOIGT help_labels_hide « De labels verbergen »
+#45 AIDE help_labels_hide
+#46 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE afc0e497f1 | project=p-47ffac60 no tuto
+#46 SON Son : le morceau joue (partie « E »).
+#46 > touche 536 420
+#46 DOIGT help_WAV, FLAC, M4A « Wat is ‘WAV, FLAC, M4A’? »
+#46 AIDE help_WAV
+#47 ROUTE dialogue:« WAV, FLAC, M4A » | MODE simple | EMPREINTE fb6ac552ef | project=p-47ffac60 no tuto
+#47 SON Son : le morceau joue (partie « E »).
+#47 > touche 484 753
+#47 DOIGT #3709 « Begrepen »
+#48 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 1c05d9b0ef | project=p-47ffac60 no tuto
+#48 SON Son : le morceau joue (partie « E »).
+#48 > touche 272 420
+#48 DOIGT share_other « Meer bestanden »
+#49 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 5220fe9530 | project=p-47ffac60 no tuto
+#49 SON Son : le morceau joue (partie « E »).
+#49 > glisse 294 850 294 250
+#49 DOIGT export_target_AUTO « Auto (stijl) · −9 LUFS »
+#50 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 1ff47f8ad8 | project=p-47ffac60 no tuto
+#50 SON Son : le morceau joue (partie « E »).
+#50 LAYOUT CONTRAST « Doel: geen (Doelvolume uit) » 1.26:1 (needs 4.5:1, 13 sp)
+#50 > touche 294 531
+#50 DOIGT export_advanced « Geavanceerd »
+#51 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE fb44bd1f2d | project=p-47ffac60 no tuto
+#51 SON Son : le morceau joue (partie « F »).
+#51 LAYOUT CONTRAST « Spoor per spoor · FLAC · 48 kHz · 256 kb/s » 3.83:1 (needs 4.5:1, 13 sp)
+#51 > touche 524 940
+#51 DOIGT help_Eindbestand « Wat is ‘Eindbestand’? »
+#51 AIDE help_Eindbestand
+#52 ROUTE dialogue:« Eindbestand » | MODE pro | EMPREINTE 4fdb67c8a2 | project=p-47ffac60 no tuto
+#52 SON Son : le morceau joue (partie « F »).
+#52 > touche 484 753
+#52 DOIGT #4774 « Begrepen »
+#53 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE b9e0b8a998 | project=p-47ffac60 no tuto
+#53 SON Son : le morceau joue (partie « F »).
+#53 > glisse 294 850 294 450
+#53 DOIGT rien (texte « In M4A en FLAC blijft de limiter aan: zo »)
+#54 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 83ee521054 | project=p-47ffac60 no tuto
+#54 SON Son : le morceau joue (partie « F »).
+#54 LAYOUT OVERLAP « Spoor per spoor · FLAC · 48 kHz · 256 kb/s » over the touchable « Tempo: 120 BPM Tempo wijzigen » (51 x 3 dp)
+#54 LAYOUT OVERLAP « Spoor per spoor · FLAC · 48 kHz · 256 kb/s » over the touchable « Afspelen vanaf een deel » (110 x 3 dp)
+#54 LAYOUT OVERLAP « Spoor per spoor · FLAC · 48 kHz · 256 kb/s » over the touchable « Het deel herhalen in plaats van het numm » (14 x 3 dp)
+#54 > touche 272 569
+#54 DOIGT export_final « Eindbestand »
+#55 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE e6fa1e58fb | project=p-47ffac60 no tuto
+#55 SON Son : le morceau joue (partie « F »).
+#55 LAYOUT CONTRAST « 48 kHz · 256 kb/s » 3.83:1 (needs 4.5:1, 13 sp)
+#55 > glisse 294 900 294 350
+#55 DOIGT rien
+#56 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 4d72110968 | project=p-47ffac60 no tuto
+#56 SON Son : le morceau joue (partie « F »).
+#56 LAYOUT OVERLAP « 44,1 kHz » over the touchable « Tempo: 120 BPM Tempo wijzigen » (47 x 4 dp)
+#56 LAYOUT OVERLAP « 44,1 kHz » over the touchable « Afspelen vanaf een deel » (5 x 4 dp)
+#56 LAYOUT OVERLAP « 48 kHz » over the touchable « Afspelen vanaf een deel » (49 x 4 dp)
+#56 > touche 399 42
+#56 DOIGT top_mode « Modus Pro. Tik om van modus te wisselen. »
+#57 ROUTE dialogue:mode_switch | MODE pro | EMPREINTE bac5812e68 | project=p-47ffac60 no tuto
+#57 SON Son : le morceau joue (partie « F »).
+#57 LAYOUT CONTRAST « Nu actief » 1.63:1 (needs 4.5:1, 13 sp)
+#57 > touche 294 585
+#57 DOIGT mode_card_simple « Eenvoudig »
+#58 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE ef61c68067 | project=p-47ffac60 no tuto
+#58 SON Son : le morceau joue (partie « F »).
+#58 LAYOUT CONTRAST « Acid 303 » 4.42:1 (needs 4.5:1, 13 sp)
+#58 > touche 54 1158
+#58 DOIGT tab_simple_Morceau « Mijn nummer »

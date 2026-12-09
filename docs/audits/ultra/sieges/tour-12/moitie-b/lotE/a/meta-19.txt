@@ -1,0 +1,2 @@
+route=dialogue:notice_close
+nouvelle=0

@@ -1,0 +1,12 @@
+welcome
+padlive
+dialogue:padlive_take_sheet
+dialogue:notice_close
+padlive_party
+live_grid
+dialogue:perf_share
+dialogue:share_progress
+dialogue:« Şarkımı paylaş · Live-şarkı-20 »
+dialogue:share_bilan
+dialogue:« Çaldığımı kaydet »
+dialogue:« Diğer »

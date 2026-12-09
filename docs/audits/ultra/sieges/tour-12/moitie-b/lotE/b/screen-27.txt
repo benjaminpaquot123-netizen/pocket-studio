@@ -1,0 +1,7 @@
+Écran 27 (900x1509)
+texte « Udostępnij plik · Bit-streaming-pętla-20261209-161327.wav · 1 » @ 450,575
+bouton « WhatsApp » @ 450,642
+bouton « Messages » @ 450,714
+bouton « Gmail » @ 450,786
+bouton « Drive » @ 450,858
+bouton « Files » @ 450,930

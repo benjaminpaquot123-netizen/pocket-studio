@@ -1,0 +1,12 @@
+launch
+rhythm/tab_Sons
+dialogue:share_sheet
+dialogue:share_progress
+dialogue:« Udostępnij mój utwór · Bit-str »
+dialogue:share_bilan
+dialogue:« Głośność docelowa »
+dialogue:« Udostępnij mój utwór · Mój-pie »
+dialogue:my_exports
+dialogue:« Udostępnij plik · Bit-streamin »
+plus/tab_Plus
+mixer/tab_Mix

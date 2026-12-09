@@ -1,0 +1,16 @@
+Écran 46 (900x1509)
+texte « Moje pliki » @ 149,487
+texte « Dźwięki są w Muzyka › BenStudio, wideo w Filmy › BenStudio, pliki .zip w Dokumenty › BenStudio, na tym urządzeniu. Najnowsze najpierw. » @ 450,562
+texte « Udostępnij » @ 759,643
+texte « Mój-pierwszy-bit-pętla-klub-20261209-161456.flac » @ 323,629
+texte « 9 gru 2026, 16:15 · 1,4 MB » @ 182,657
+texte « Mój-pierwszy-bit-pętla-klub-20261209-161431.m4a » @ 325,713
+texte « Udostępnij » @ 759,727
+texte « 9 gru 2026, 16:14 · 2,9 MB » @ 184,741
+texte « Mój-pierwszy-bit-pętla-klub-20261209-161402.wav » @ 325,797
+texte « Udostępnij » @ 759,811
+texte « 9 gru 2026, 16:14 · 4,4 MB » @ 184,825
+texte « Udostępnij » @ 759,895
+texte « Bit-streaming-pętla-20261209-161327.wav » @ 278,881
+texte « 9 gru 2026, 16:13 · 4,4 MB » @ 184,909
+texte « Zamknij » @ 774,1009

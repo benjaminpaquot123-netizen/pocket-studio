@@ -1,0 +1,13 @@
+Écran 15 (588x1278)
+texte « Een spoor toevoegen » @ 199,122
+bouton (étincelles) «   Schrijf een melodie voor me » @ 294,197
+texte « Een Melodie-spoor met 4 maten al geschreven in de toonsoort van het nummer. Met ongedaan maken haal je het weg. » @ 294,291
+bouton (vagues) « Acid 303 De piepende bas van acid house, vakje voor vakje » @ 294,399
+texte « Of een spoor om zelf te vullen, met het juiste geluid: » @ 287,481
+bouton (éclair) « Melodie Een hoog geluid voor een melodietje » @ 294,557
+bouton (nuage) « Akkoorden Aangehouden akkoorden voor de sfeer » @ 294,656
+bouton (vagues) « Bas De lage noten onder de drums » @ 294,755
+bouton (vagues) « 808-bas De trapbas die van noot naar noot glijdt » @ 294,854
+bouton (points épars) « Arpeggio Houd een akkoord vast: de noten één voor één » @ 294,953
+texte « Leeg spoor (basisgeluid) » @ 294,1051
+texte « Annuleren » @ 294,1141

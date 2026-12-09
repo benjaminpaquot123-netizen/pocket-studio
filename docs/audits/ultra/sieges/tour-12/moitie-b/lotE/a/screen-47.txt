@@ -1,0 +1,4 @@
+Écran 47 (588x1278)
+texte « WAV, FLAC, M4A » @ 185,513
+texte « WAV: studiokwaliteit, speelt overal af, maar groot. FLAC: precies dezelfde kwaliteit, veel kleiner (vaak de helft). M4A: ongeveer tien keer kleiner, om te delen. » @ 294,621
+texte « Begrepen » @ 484,753

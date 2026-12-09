@@ -1,0 +1,13 @@
+Écran 9 (588x1278)
+dessin @ 294,576
+texte « Geluid van: Acid 303 » @ 190,633
+texte « Sluiten » @ 509,660
+texte « Tik op een geluid: het vervangt het geluid van dit spoor in het hele nummer. » @ 239,681
+icône ← @ 60,759
+texte « Klassiekers » @ 330,759
+bouton (vagues) (dents de scie) « Basis-acid Helder » [sélectionné] @ 294,850
+bouton (vagues) (dents de scie) « Squelchy Helder · scherp » @ 294,949
+bouton (vagues) (créneaux) « Da Funk Hol » @ 294,1048
+bouton (dé) « Willekeurig » @ 156,1140
+bouton ★ « Bewaar dit geluid » @ 432,1140
+texte « ‘Bewaar dit geluid’ zet het bij je favorieten, voor al je projecten. » @ 294,1215

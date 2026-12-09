@@ -1,0 +1,13 @@
+Écran 37 (588x1278)
+dessin @ 294,465
+texte « Performansımı paylaş » @ 258,537
+icône ✕ @ 522,537
+texte « Performansın: 0:09 · çalınan pad: 5 » @ 203,606
+texte « Ses » @ 72,678
+texte « Efektlerinle tek dosya, paylaşmaya hazır. » @ 237,721
+bouton « M4A · paylaşmak için » [sélectionné] @ 185,783
+bouton « WAV · en yüksek kalite » @ 191,855
+bouton (trois points reliés) «   Sesi paylaş » @ 294,942
+texte « Ayrı kanallar » @ 125,1059
+texte « Çalınan her pad için bir WAV dosyası, başka bir uygulamada düzenlemek için. » @ 294,1116
+bouton (notes sur une pile) «   Kanalları paylaş » @ 294,1194

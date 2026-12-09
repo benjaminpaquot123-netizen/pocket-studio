@@ -1,0 +1,69 @@
+Écran 5 (588x1278)
+icône ← @ 51,45
+texte « Pad Live » @ 121,45
+bouton ▶ @ 237,45
+icône − @ 315,45
+texte « 124 Tempo » @ 381,45
+icône + @ 447,45
+texte « REC » @ 528,45
+bouton « ? » @ 179,45
+onglet « A » [sélectionné] @ 51,135
+onglet « B » @ 108,135
+onglet « C » @ 165,135
+onglet « D » @ 222,135
+bouton (notes sur une pile) [désactivé] @ 296,135
+bouton ★ « Meydan okuma » @ 481,135
+bouton « ? » @ 359,135
+bouton @ 77,267
+texte « + » @ 77,268
+bouton @ 205,267
+texte « + » @ 205,268
+bouton @ 333,267
+texte « + » @ 333,268
+bouton @ 461,267
+texte « + » @ 461,268
+bouton @ 77,436
+texte « + » @ 77,437
+bouton @ 205,436
+texte « + » @ 205,437
+bouton @ 333,436
+texte « + » @ 333,437
+bouton @ 461,436
+texte « + » @ 461,437
+bouton @ 77,605
+texte « + » @ 77,606
+bouton @ 205,605
+texte « + » @ 205,606
+bouton @ 333,605
+texte « + » @ 333,606
+bouton @ 461,605
+texte « + » @ 461,606
+bouton @ 77,774
+texte « + » @ 77,775
+bouton @ 205,774
+texte « + » @ 205,775
+bouton @ 333,774
+texte « + » @ 333,775
+bouton @ 461,774
+texte « + » @ 461,775
+texte « Çalmaya hazır pad'ler hazırlanıyor… » @ 195,923
+bouton « ? » @ 203,974
+texte « CANLI EFEKTLER » @ 100,974
+texte « Bas ve basılı tut » @ 494,974
+bouton @ 106,1053
+texte « Filtre » @ 106,1041
+texte « pes ↔ tiz » @ 106,1068
+bouton @ 294,1053
+texte « Eko » @ 294,1041
+texte « çıkışta » @ 294,1068
+bouton @ 482,1053
+texte « Roll » @ 482,1041
+texte « 1/16 » @ 482,1068
+bouton ■ « Hepsini durdur » @ 66,1159
+bouton « Çaldığımı kaydet » @ 235,1152
+bouton ⋯ « Diğer » @ 491,1152
+bouton « ? » @ 378,1159
+texte « ●  REC » @ 360,1248
+texte « ✎  Not al » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Geri bildirim modu » @ 162,1248

@@ -1,0 +1,36 @@
+Écran 7 (588x1278)
+icône (dossier ouvert) ✓ « Mijn project 1 Opgeslagen » @ 168,42
+bouton « Eenvoudig » @ 381,42
+icône ● @ 471,42
+bouton ▶ « dit deel » @ 543,42
+bouton « 120  Tempo » @ 83,114
+bouton « ? » @ 543,114
+icône ← « Terug  · Meer » @ 294,198
+bouton (maison) « Start » @ 107,378
+bouton (dossier ouvert) « Mijn projecten » @ 294,378
+bouton (dossier) « Mijn bestanden » @ 481,378
+bouton (micro) « Mijn stem opnemen » @ 107,504
+bouton (notes sur une pile) « Geluidenbibliotheek » @ 294,504
+bouton ★ « Mijn bibliotheek » @ 481,504
+bouton (disque) « Remix » @ 107,630
+bouton (? dans un rond) « Hulp » @ 294,630
+bouton (roue dentée) « Instellingen » @ 481,630
+bouton (interrupteur) « Naar de Pro-modus » @ 107,756
+bouton (neuf points) « Live: live spelen » @ 294,756
+bouton (insecte) « Een bug melden » @ 481,756
+bouton (liste cochée) « Testlijst » @ 107,882
+bouton (boussole) « Gids  · Voeg een bas toe 13 % » ⌃ [état « ingeklapt »] @ 294,990
+icône ↶ « Ongedaan maken » @ 80,1062
+image ↷ @ 196,1052
+bouton ▶ « het nummer » @ 306,1062
+texte « 120 Tempo » @ 423,1062
+icône ⋮ « Meer » @ 526,1062
+onglet (lignes et note) « Mijn nummer » @ 54,1158
+onglet (quatre carrés) « Ritme » @ 174,1158
+onglet (touches de piano) « Klavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Delen » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noteren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedbackmodus » @ 162,1248

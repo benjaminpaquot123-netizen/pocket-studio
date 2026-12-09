@@ -1,0 +1,4 @@
+Écran 52 (588x1278)
+texte « Eindbestand » @ 144,513
+texte « Hoe het bestand gemaakt wordt: samplefrequentie en bits (48 kHz, 24 bits is bijna altijd genoeg), het geëxporteerde deel, de fades en stiltes aan begin en eind, en de info (artiest, hoes). » @ 294,621
+texte « Begrepen » @ 484,753

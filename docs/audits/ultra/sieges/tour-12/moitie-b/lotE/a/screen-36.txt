@@ -1,0 +1,74 @@
+Écran 36 (588x1278)
+icône (dossier ouvert) ✓ « Mijn project 1 Opgeslagen » @ 168,42
+bouton « Eenvoudig » @ 381,42
+icône ● @ 471,42
+bouton ▶ « dit deel » @ 543,42
+bouton « 120  Tempo » @ 83,114
+icône « A maat 1/64 » ▾ @ 242,114
+bouton « ? » @ 543,114
+icône ▶ [coupé] @ 78,151
+texte « B 8 maten  ·  hierna » [coupé] @ 192,151
+icône − [désactivé, coupé] @ 306,145
+icône + [coupé] @ 438,145
+icône ⋮ [coupé] @ 510,145
+icône ▶ @ 78,213
+texte « C 8 maten » @ 192,213
+icône − [désactivé] @ 306,213
+icône + @ 438,213
+icône ⋮ @ 510,213
+texte « × 1 » @ 372,213
+icône ▶ @ 78,309
+texte « D 8 maten » @ 192,309
+icône − [désactivé] @ 306,309
+icône + @ 438,309
+icône ⋮ @ 510,309
+texte « × 1 » @ 372,309
+icône ▶ @ 78,405
+texte « E 8 maten » @ 192,405
+icône − [désactivé] @ 306,405
+icône + @ 438,405
+icône ⋮ @ 510,405
+texte « × 1 » @ 372,405
+icône ▶ @ 78,501
+texte « F 8 maten » @ 192,501
+icône − [désactivé] @ 306,501
+icône + @ 438,501
+icône ⋮ @ 510,501
+texte « × 1 » @ 372,501
+icône ▶ @ 78,597
+texte « G 8 maten » @ 192,597
+icône − [désactivé] @ 306,597
+icône + @ 438,597
+icône ⋮ @ 510,597
+texte « × 1 » @ 372,597
+icône ▶ @ 78,693
+texte « H 8 maten » @ 192,693
+icône − [désactivé] @ 306,693
+icône + @ 438,693
+icône ⋮ @ 510,693
+texte « × 1 » @ 372,693
+texte « Toevoegen: » @ 100,762
+bouton « + A » @ 96,825
+bouton « + B » @ 212,825
+bouton « + C » @ 329,825
+bouton « + D » @ 446,825
+bouton « + E » @ 95,906
+bouton « + F » @ 209,906
+bouton « + G » @ 325,906
+bouton « + H » @ 443,906
+bouton « + Nieuw deel (kopie van A) » [coupé] @ 216,952
+bouton (boussole) « Gids  · Haal dingen weg om het verlangen op te bouwen 47 % » ⌃ [état « ingeklapt »] @ 294,990
+icône ↶ « Ongedaan maken » @ 80,1062
+image ↷ @ 196,1052
+bouton ■ « het nummer » @ 306,1062
+texte « 120 Tempo » @ 423,1062
+icône ⋮ « Meer » @ 526,1062
+onglet (lignes et note) « Mijn nummer » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Ritme » @ 174,1158
+onglet (touches de piano) « Klavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Delen » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noteren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedbackmodus » @ 162,1248

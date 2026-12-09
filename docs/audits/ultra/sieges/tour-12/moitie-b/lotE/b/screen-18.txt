@@ -1,0 +1,38 @@
+Écran 18 (900x1509)
+dessin @ 450,114
+icône ✕ @ 834,186
+texte « Gotowe do udostępnienia? » @ 242,186
+bouton « ↓ Niżej » @ 741,186
+texte « Zapisano w Muzyka › BenStudio:
+⁨Bit-streaming-pętla-20261209-161327.wav⁩ » @ 450,270
+champ « Nazwa » contenu « Mój pierwszy bit » @ 450,367
+icône ✕ @ 834,374
+texte « 0:16 » @ 66,454
+texte « część w pętli » @ 182,459
+bouton ▶ «  Słuchaj » @ 778,503
+texte « Głośność: −14,0, jak muzyka w streamingu (−14 LUFS, poziom Spotify i YouTube) » @ 352,501
+texte « szczegóły » @ 573,550
+bouton « ? » @ 653,549
+texte « Długość pętli » @ 94,604
+bouton « 4 » @ 66,655
+bouton « 8 » [sélectionné] @ 150,655
+bouton « 16 » @ 234,655
+bouton « 32 » @ 320,655
+interrupteur « Zmień też nazwę utworu » [non coché] @ 450,745
+bouton « Streaming » [sélectionné] @ 312,835
+bouton « Klub » @ 446,835
+bouton « Auto (styl) » @ 583,835
+bouton « Wył. » @ 719,835
+texte « Głośność docelowa » @ 128,835
+bouton « ? » @ 797,835
+image (i dans un rond) @ 45,906
+texte « Nie ma jeszcze utworu: twoja część wyjdzie jako pętla (8 taktów). » @ 472,904
+bouton « Edytuj utwór » @ 177,969
+bouton (clap de cinéma) «   Wideo do social mediów · 30 s » @ 450,1059
+bouton (notes sur une pile) « Inne pliki Ścieżka po ścieżce, MIDI, FLAC… w Miksie » › @ 428,1155
+bouton « ? » @ 848,1155
+bouton « M4A · do udostępniania » @ 176,1269
+bouton « WAV · maks. jakość » [sélectionné] @ 460,1269
+bouton (trois points reliés) «   Udostępnij » @ 450,1365
+bouton (dossier) « Moje pliki Znajdź i udostępnij: M4A, WAV, wideo, .zip » › @ 428,1467
+bouton « ? » @ 848,1467

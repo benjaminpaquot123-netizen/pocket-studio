@@ -1,0 +1,15 @@
+Écran 1 (588x1278)
+bouton « 🇳🇱   Nederlands » ⌄ @ 442,78
+texte « BenStudio » @ 242,168
+texte « Je muziekstudio, in je broekzak. » @ 298,213
+texte « Welkom! Maak je eigen muziek op je apparaat. Waar beginnen we mee? » @ 294,288
+bouton (étincelles) « Maak een nummer voor me De app componeert, jij luistert en past aan. » @ 294,447
+bouton (chapeau de diplômé) « Ik leer Je maakt het hele nummer zelf, stap voor stap: ik leg uit en ik controleer. » @ 294,648
+bouton (casque) « Een demo beluisteren Een kant-en-klaar nummer, om te ontdekken wat je kunt doen. » @ 294,828
+bouton + « Vanaf nul beginnen Nog geen noten: een drumstel en een synth wachten op de jouwe. » @ 294,1008
+bouton « De zang uit een nummer halen Kies een nummer op je telefoon: de app scheidt zang, drums, bas en de rest. » (tête qui parle) [coupé] @ 294,1116
+bouton « ↓ nog 4 » @ 498,1164
+texte « ●  REC » @ 360,1248
+texte « ✎  Noteren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedbackmodus » @ 162,1248

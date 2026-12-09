@@ -1,0 +1,70 @@
+Écran 22 (588x1278)
+icône (dossier ouvert) ✓ « Mijn project 1 Opgeslagen » @ 168,42
+bouton « Eenvoudig » @ 381,42
+bouton ● @ 471,42
+bouton ■ « dit deel » @ 543,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « A in een lus maat 1/8 » [désactivé] @ 272,114
+bouton « ? » @ 543,114
+bouton « Melodie » [coupé] @ 46,186
+bouton « Melodie » @ 143,186
+bouton « Melodie » @ 278,186
+bouton « Mijn melodie » ⋮ @ 458,186
+image ← @ 10,187
+image → @ 577,187
+icône « Deel: A » ▾ @ 71,264
+bouton « Klavier » [sélectionné] @ 78,354
+bouton « Noten » @ 203,354
+icône (poubelle et traits) «  Wissen » [désactivé] @ 497,354
+texte « Klaar? » @ 148,429
+texte « 2 » @ 66,456
+bouton ■ «  Stoppen » @ 474,456
+texte « De opname begint na het aftellen. » @ 246,474
+icône − @ 350,582
+icône + @ 510,582
+texte « Octaaf 4 » @ 430,582
+titre « KLAVIER » @ 130,582
+bouton « ? » @ 197,582
+bouton « C » @ 60,742
+bouton @ 77,698
+bouton @ 96,742
+bouton @ 113,698
+bouton @ 132,742
+bouton @ 168,742
+bouton @ 185,698
+bouton @ 204,742
+bouton @ 221,698
+bouton @ 240,742
+bouton @ 257,698
+bouton @ 276,742
+bouton « C » @ 312,742
+bouton @ 329,698
+bouton @ 348,742
+bouton @ 365,698
+bouton @ 384,742
+bouton @ 420,742
+bouton @ 437,698
+bouton @ 456,742
+bouton @ 473,698
+bouton @ 492,742
+bouton @ 509,698
+bouton @ 528,742
+bouton « Akkoorden » @ 122,903
+bouton « Akkoordpads » @ 305,903
+bouton « 2 octaven » [sélectionné] @ 116,987
+bouton « 1 octaaf » @ 264,987
+bouton « Toonladder » @ 421,987
+icône ↶ « Ongedaan maken » [désactivé] @ 80,1062
+image ↷ @ 196,1052
+bouton ■ « het nummer » @ 306,1062
+texte « 120 Tempo » @ 423,1062
+icône ⋮ « Meer » @ 526,1062
+onglet (lignes et note) « Mijn nummer » @ 54,1158
+onglet (quatre carrés) « Ritme » @ 174,1158
+onglet (touches de piano) « Klavier » [sélectionné] @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Delen » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noteren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedbackmodus » @ 162,1248

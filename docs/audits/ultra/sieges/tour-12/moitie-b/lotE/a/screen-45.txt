@@ -1,0 +1,19 @@
+Écran 45 (588x1278)
+texte « De Gids: hoe ver je nummer is » @ 101,27
+texte « Bestand of video » @ 82,13
+texte « Opnemen » @ 449,99
+texte « Mijn projecten » @ 168,171
+texte « Dit deel afspelen » @ 496,179
+texte « Tempo » @ 84,211
+texte « Vanaf een deel spelen » @ 249,249
+texte « Delen » @ 294,855
+bouton « De labels verbergen » @ 167,968
+bouton « 🐞 Een bug melden » @ 428,968
+texte « Volumes » @ 414,1036
+texte « Onderdelen en sporen » @ 112,1063
+texte « Ritme » @ 269,1076
+texte « Spelen, opnemen » @ 445,1076
+texte « ●  REC » @ 360,1248
+texte « ✎  Noteren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedbackmodus » @ 162,1248

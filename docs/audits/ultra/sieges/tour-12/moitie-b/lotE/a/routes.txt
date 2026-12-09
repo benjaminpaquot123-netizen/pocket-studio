@@ -1,0 +1,22 @@
+welcome
+mode_step
+rhythm/tab_simple_Rythme
+session/tab_simple_Morceau
+plus
+?
+dialogue:acid_sound_sheet
+acid/tab_simple_Clavier
+dialogue:track_add_sheet
+dialogue:notice_close
+synth/tab_simple_Clavier
+simple_tracks/tab_simple_Morceau
+share_sheet/tab_simple_Envoyer
+dialogue:share_progress
+dialogue:« Mijn nummer delen · Mijn-numme »
+dialogue:share_bilan
+help_labels
+dialogue:« WAV, FLAC, M4A »
+mixer/tab_Mix
+dialogue:« Eindbestand »
+dialogue:mode_switch
+simple_mix/tab_simple_Mix

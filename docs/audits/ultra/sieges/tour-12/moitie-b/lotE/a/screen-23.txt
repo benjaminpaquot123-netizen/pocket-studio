@@ -1,0 +1,71 @@
+Écran 23 (588x1278)
+icône (dossier ouvert) ✓ « Mijn project 1 Opgeslagen » @ 168,42
+bouton « Eenvoudig » @ 381,42
+bouton ● @ 471,42
+bouton ■ « dit deel » @ 543,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « A in een lus maat 2/8 » [désactivé] @ 272,114
+bouton « ? » @ 543,114
+bouton « Melodie » [coupé] @ 46,186
+bouton « Melodie » @ 143,186
+bouton « Melodie » @ 278,186
+bouton « Mijn melodie » ⋮ @ 458,186
+image ← @ 10,187
+image → @ 577,187
+icône « Deel: A » ▾ @ 71,264
+bouton « Klavier » [sélectionné] @ 78,354
+bouton « Noten » @ 203,354
+icône (poubelle et traits) «  Wissen » @ 497,354
+texte « Opname » @ 124,429
+icône ↶ @ 346,455
+bouton ■ «  Stoppen » @ 474,455
+texte « A · maat 2/8 » @ 138,459
+texte « Je opname: 3 noten » @ 165,485
+icône − @ 350,580
+icône + @ 510,580
+texte « Octaaf 4 » @ 430,580
+titre « KLAVIER » @ 130,580
+bouton « ? » @ 197,580
+bouton « C » @ 60,740
+bouton @ 77,696
+bouton @ 96,740
+bouton @ 113,696
+bouton @ 132,740
+bouton @ 168,740
+bouton @ 185,696
+bouton @ 204,740
+bouton @ 221,696
+bouton @ 240,740
+bouton @ 257,696
+bouton @ 276,740
+bouton « C » @ 312,740
+bouton @ 329,696
+bouton @ 348,740
+bouton @ 365,696
+bouton @ 384,740
+bouton @ 420,740
+bouton @ 437,696
+bouton @ 456,740
+bouton @ 473,696
+bouton @ 492,740
+bouton @ 509,696
+bouton @ 528,740
+bouton « Akkoorden » @ 122,901
+bouton « Akkoordpads » @ 305,901
+bouton « 2 octaven » [sélectionné] @ 116,985
+bouton « 1 octaaf » @ 264,985
+bouton « Toonladder » @ 421,985
+icône ↶ « Ongedaan maken » [désactivé] @ 80,1062
+image ↷ @ 196,1052
+bouton ■ « het nummer » @ 306,1062
+texte « 120 Tempo » @ 423,1062
+icône ⋮ « Meer » @ 526,1062
+onglet (lignes et note) « Mijn nummer » @ 54,1158
+onglet (quatre carrés) « Ritme » @ 174,1158
+onglet (touches de piano) « Klavier » [sélectionné] @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Delen » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noteren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedbackmodus » @ 162,1248

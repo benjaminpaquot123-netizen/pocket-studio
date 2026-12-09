@@ -1,0 +1,53 @@
+Écran 39 (900x1509)
+icône (dossier ouvert) ✓ « Mój pierwszy bit Zapisano » @ 270,42
+texte « Pro » @ 567,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ▶ « ta część » @ 855,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 855,114
+image (courbe) @ 0,0
+bouton (touches de piano) « Utwórz plik MIDI z nutami » › @ 450,187
+texte « Co » @ 56,256
+bouton « Cały utwór » @ 122,319
+bouton « Część w pętli » [sélectionné] @ 304,319
+texte « Bieżąca część, grana przez 8 taktów. » @ 212,380
+texte « Długość pętli » @ 106,421
+bouton « 1 takt » @ 93,484
+bouton « 2 » @ 189,484
+bouton « 4 » @ 270,484
+bouton « 8 » [sélectionné] @ 351,484
+bouton « 16 » @ 432,484
+texte « Format » @ 77,554
+bouton « ? » @ 133,553
+bouton « M4A · do udostępniania » [sélectionné] @ 188,623
+bouton « WAV · maks. jakość » @ 469,623
+texte « Około dziesięć razy mniejszy, gra na każdym urządzeniu: do udostępniania. » @ 389,684
+texte « Głośność docelowa » @ 140,732
+bouton « ? » @ 259,731
+bouton « Streaming · −14 LUFS » @ 176,795
+bouton « Klub · −8 LUFS » [sélectionné] @ 419,795
+bouton « Auto (styl) · −9 LUFS » @ 658,795
+bouton « Wył. » @ 90,876
+texte « Głośno, jak w klubie (−8 LUFS), mierzone na najgłośniejszym fragmencie. Wyjście łagodnie rośnie, by tam dojść; eksport zbliża się, jak tylko może, nie zgniatając dźwięku. » @ 450,945
+texte « Fade-out » @ 87,999
+bouton « Brak » [sélectionné] @ 90,1062
+bouton « Krótko (3 s) » @ 231,1062
+bouton « Długo (8 s) » @ 406,1062
+bouton « Zaawansowane Ścieżka po ścieżce · FLAC · 48 kHz · 256 kb/s » ⌄ @ 450,1147
+bouton (boussole) « Przewodnik  · Dodaj melodię 31 % » ⌃ [état « zwinięte »] @ 450,1221
+icône ↶ « Cofnij » @ 123,1293
+icône ↷ « Ponów » [désactivé] @ 281,1293
+bouton ▶ « utwór » @ 440,1293
+texte « 120 Tempo » @ 604,1293
+icône (trois points reliés) « Udostępnij » @ 773,1293
+onglet (ligne brisée et points) « Struktura » @ 85,1389
+onglet (touches de piano) « Dźwięki » @ 268,1389
+onglet (curseurs) « Miks » [sélectionné] @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Więcej » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Zanotuj » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Tryb uwag » @ 318,1479

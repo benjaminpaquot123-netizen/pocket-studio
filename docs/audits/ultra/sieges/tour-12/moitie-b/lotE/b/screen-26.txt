@@ -1,0 +1,10 @@
+Écran 26 (900x1509)
+texte « Moje pliki » @ 149,571
+texte « Dźwięki są w Muzyka › BenStudio, wideo w Filmy › BenStudio, pliki .zip w Dokumenty › BenStudio, na tym urządzeniu. Najnowsze najpierw. » @ 450,646
+texte « Mój-pierwszy-bit-pętla-klub-20261209-161402.wav » @ 325,713
+texte « Udostępnij » @ 759,727
+texte « 9 gru 2026, 16:14 · 4,4 MB » @ 184,741
+texte « Bit-streaming-pętla-20261209-161327.wav » @ 278,797
+texte « Udostępnij » @ 759,811
+texte « 9 gru 2026, 16:13 · 4,4 MB » @ 184,825
+texte « Zamknij » @ 774,925

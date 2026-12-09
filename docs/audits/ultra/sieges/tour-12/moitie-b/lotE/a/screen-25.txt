@@ -1,0 +1,71 @@
+Écran 25 (588x1278)
+icône (dossier ouvert) ✓ « Mijn project 1 Opgeslagen » @ 168,42
+bouton « Eenvoudig » @ 381,42
+icône ● @ 471,42
+bouton ■ « dit deel » @ 543,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « A in een lus maat 3/8 » [désactivé] @ 272,114
+bouton « ? » @ 543,114
+bouton « Melodie » [coupé] @ 46,186
+bouton « Melodie » @ 143,186
+bouton « Melodie » @ 278,186
+bouton « Mijn melodie » ⋮ @ 458,186
+image ← @ 10,187
+image → @ 577,187
+icône « Deel: A » ▾ @ 71,264
+bouton « Klavier » [sélectionné] @ 78,354
+bouton « Noten » @ 203,354
+icône (poubelle et traits) «  Wissen » @ 497,354
+bouton ● «  Mijn melodie opnemen » @ 175,447
+icône (chronomètre) «  1 » @ 387,447
+icône (horloge et flèche) [désactivé] @ 479,447
+bouton « ? » @ 548,447
+icône − @ 350,564
+icône + @ 510,564
+texte « Octaaf 4 » @ 430,564
+titre « KLAVIER » @ 130,564
+bouton « ? » @ 197,564
+bouton « C » @ 60,724
+bouton @ 77,680
+bouton @ 96,724
+bouton @ 113,680
+bouton @ 132,724
+bouton @ 168,724
+bouton @ 185,680
+bouton @ 204,724
+bouton @ 221,680
+bouton @ 240,724
+bouton @ 257,680
+bouton @ 276,724
+bouton « C » @ 312,724
+bouton @ 329,680
+bouton @ 348,724
+bouton @ 365,680
+bouton @ 384,724
+bouton @ 420,724
+bouton @ 437,680
+bouton @ 456,724
+bouton @ 473,680
+bouton @ 492,724
+bouton @ 509,680
+bouton @ 528,724
+bouton « Akkoorden » @ 122,885
+bouton « Akkoordpads » @ 305,885
+bouton « 2 octaven » [coupé, sélectionné] @ 116,949
+bouton « 1 octaaf » [coupé] @ 264,949
+bouton « Toonladder » [coupé] @ 421,949
+bouton (boussole) « Gids  · Maak een tweede deel 35 % » ⌃ [état « ingeklapt »] @ 294,990
+icône ↶ « Ongedaan maken » @ 80,1062
+image ↷ @ 196,1052
+bouton ■ « het nummer » @ 306,1062
+texte « 120 Tempo » @ 423,1062
+icône ⋮ « Meer » @ 526,1062
+onglet (lignes et note) « Mijn nummer » @ 54,1158
+onglet (quatre carrés) « Ritme » @ 174,1158
+onglet (touches de piano) « Klavier » [sélectionné] @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Delen » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noteren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedbackmodus » @ 162,1248

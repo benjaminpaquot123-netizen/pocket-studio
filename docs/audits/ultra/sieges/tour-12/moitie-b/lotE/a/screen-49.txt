@@ -1,0 +1,43 @@
+Écran 49 (588x1278)
+icône (dossier ouvert) ✓ « Mijn project 1 Opgeslagen » @ 186,42
+texte « Pro » @ 399,42
+icône ● @ 471,42
+bouton ▶ « dit deel » @ 543,42
+bouton « 120  BPM » @ 73,114
+icône « E maat 38/64 » ▾ @ 228,114
+bouton (flèches en boucle) [état « uit »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+titre « MEER BESTANDEN » @ 160,186
+bouton (touches de piano) « MIDI-bestand van de noten maken (heel het nummer) » › @ 294,258
+texte « Wat » @ 61,327
+bouton « Het hele nummer » [sélectionné] @ 154,390
+bouton « Het deel als loop » @ 385,390
+texte « Alle delen uit Structuur, op volgorde. » @ 207,451
+texte « Formaat » @ 83,499
+bouton « ? » @ 145,498
+bouton « M4A · om te delen » [sélectionné] @ 159,568
+bouton « WAV · max. kwaliteit » @ 414,568
+texte « Ongeveer tien keer kleiner, speelt op elk apparaat: om te delen. » @ 294,643
+bouton « ? » @ 180,703
+texte « Doelvolume » @ 100,704
+bouton « Streaming · −14 LUFS » @ 176,767
+bouton « Club · −8 LUFS » @ 419,767
+bouton « Auto (stijl) · −9 LUFS » @ 172,848
+bouton « Uit » [sélectionné] @ 351,848
+texte « Het volume blijft zoals je het instelt; de uitgang wordt alleen beschermd tegen vervorming. » @ 294,917
+bouton (boussole) « Gids  · De stijl, het tempo en de toonsoort 42 % » ⌃ [état « ingeklapt »] @ 294,990
+icône ↶ « Ongedaan maken » @ 80,1062
+icône ↷ « Opnieuw » [désactivé] @ 196,1062
+bouton ■ « het nummer » @ 306,1062
+texte « 120 Tempo » @ 423,1062
+icône (trois points reliés) « Delen » @ 526,1062
+onglet (ligne brisée et points) « Structuur » @ 54,1158
+onglet (touches de piano) « Klanken » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Meer » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noteren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedbackmodus » @ 162,1248

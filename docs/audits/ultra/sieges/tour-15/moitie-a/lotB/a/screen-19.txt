@@ -1,0 +1,19 @@
+Écran 19 (588x1278)
+texte « Teil zum Bearbeiten » @ 292,33
+texte « A · Intro » @ 299,90
+texte « B · Groove » @ 299,162
+texte « C · Drop » @ 299,234
+texte « D · Break » @ 299,306
+texte « E · Intro 2 » @ 299,378
+texte « F · Build-up » @ 299,450
+icône ✓ « G · Build-up 2 » @ 299,522
+texte « H · Drop 2 » @ 299,594
+texte « I · Drop 3 » @ 299,666
+texte « J · Ende » @ 299,738
+texte « K · Crash » @ 299,810
+texte « L · Crash » @ 299,882
+texte « M · Fill » @ 299,954
+texte « N · Fill » @ 299,1026
+texte « O · Fill » @ 299,1098
+texte « P · Fill » @ 299,1170
+texte « Q · Fill » [coupé] @ 299,1236

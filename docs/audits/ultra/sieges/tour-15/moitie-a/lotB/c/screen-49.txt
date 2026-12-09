@@ -1,0 +1,20 @@
+Écran 49 (900x1509)
+texte « Tocar esta parte » @ 79,13
+texte « Meus projetos » @ 228,91
+texte « Parte em edição » @ 446,90
+texte « Desfazer » @ 634,99
+texte « Gravar » @ 770,99
+texte « Suas faixas » @ 450,243
+texte « Andamento » @ 73,251
+texte « O Guia: em que pé está sua música » @ 453,1083
+bouton « Esconder as etiquetas » @ 328,1199
+bouton « 🐞 Relatar um bug » @ 595,1199
+texte « Ordem das partes » @ 97,1307
+texte « Suas faixas » @ 269,1307
+texte « Volumes » @ 451,1307
+texte « Tocar ao vivo » @ 633,1307
+texte « Projetos, ajuda » @ 815,1307
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentários » @ 318,1479

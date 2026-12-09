@@ -3,3 +3,10 @@ rhythm/tab_Sons
 synth/tab_Sons
 dialogue:sound_chooser
 dialogue:track_menu_sheet
+dialogue:synth_sounds_name_dialog
+dialogue:notice_close
+dialogue:track_sheet
+dialogue:projects
+dialogue:new_project
+dialogue:mode_step
+help_labels

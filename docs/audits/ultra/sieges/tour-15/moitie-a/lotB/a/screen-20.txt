@@ -1,0 +1,60 @@
+Écran 20 (588x1278)
+icône (dossier ouvert) ✓ « Deep House Gespeichert » @ 144,42
+texte « Pro » @ 315,42
+bouton « C » ▾ @ 390,42
+icône ● @ 465,42
+bouton ▶ « dieser Teil » @ 540,42
+bouton « 120  BPM » @ 73,114
+icône « Drop Takt 33/96 » ▾ @ 225,114
+bouton (flèches en boucle) [état « aus »] @ 462,114
+bouton « ? » @ 543,114
+bouton « Stabs Stab 1 · Sélection House » [coupé] @ 101,186
+bouton « Lead Rechteck-Lead » ⋮ @ 305,186
+icône ♪ « Sound » @ 493,186
+bouton « Gegenstimme Pluck » [coupé] @ 566,186
+image ← @ 10,187
+image → @ 577,187
+texte « Teil: C · Drop » @ 85,249
+bouton « Tastatur » @ 85,324
+bouton « Noten » [sélectionné] @ 216,324
+icône (poubelle et traits) «  Leeren » @ 500,324
+texte « Sound der Spur einstellen ↓ » @ 181,411
+bouton ● «  Meine Melodie aufnehmen » @ 175,504
+icône (chronomètre) «  1 » @ 387,504
+icône (horloge et flèche) [désactivé] @ 479,504
+bouton « ? » @ 548,504
+bouton « ✏ Zeichnen » [sélectionné] @ 128,621
+bouton « ⬚ Auswählen » @ 317,621
+bouton « Alle zeigen » [coupé] @ 482,621
+texte « − » @ 141,702
+texte « + » @ 304,702
+bouton « 1/16 » @ 464,702
+bouton « 1/8 » [coupé, sélectionné] @ 532,702
+texte « Loop » @ 65,702
+texte « 8 Takte » @ 223,702
+texte «   Note » @ 384,702
+texte « Im Takt 50 % » @ 438,783
+texte « 100 % » [coupé] @ 536,783
+bouton « Akkorde » @ 109,783
+bouton « Ghost-Bass » @ 264,783
+texte « Takt » @ 69,840
+bouton « 1 » @ 321,852
+dessin « E5 » @ 69,900
+dessin « E♭5 » @ 69,930
+dessin « D5 » [coupé] @ 69,949
+dessin « Notenraster: 6 Noten » [coupé] @ 321,919
+bouton (boussole) « Guide  · Die Kick: Sound, Pattern, wo sie spielt 26 % » ⌃ [état « eingeklappt »] @ 294,990
+icône ↶ « Rückgängig » @ 73,1062
+icône ↷ « Wiederholen » [désactivé] @ 195,1062
+bouton ▶ « der Song » @ 309,1062
+texte « 120 Tempo » @ 416,1062
+icône (trois points reliés) « Teilen » @ 523,1062
+onglet (ligne brisée et points) « Struktur » @ 54,1158
+onglet (touches de piano) « Sounds » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Mehr » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Notieren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback-Modus » @ 162,1248

@@ -1,0 +1,94 @@
+Écran 17 (900x1509)
+icône (dossier ouvert) ✓ « Minha primeira batida Salvo » @ 228,42
+texte « Pro » @ 484,42
+bouton « A » ▾ @ 559,42
+icône ↶ @ 634,42
+icône ↷ [désactivé] @ 706,42
+icône ● @ 778,42
+bouton ▶ « esta parte » @ 852,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 855,114
+onglet « Bateria 16 pads » [coupé] @ 56,186
+onglet « Acid 303 Loop ácido » @ 180,186
+onglet « Voz Microfone » @ 347,186
+onglet « Remix Separar » @ 499,186
+bouton « Supersaw Synth » ⋮ @ 668,186
+icône ♪ « Som » @ 825,186
+image ← @ 10,187
+image → @ 889,187
+texte « Parte: A » @ 61,249
+texte « “Guardar este som” o salva nos seus favoritos, para todos os seus projetos. » [coupé] @ 384,278
+titre « AJUSTES DO SOM » @ 158,367
+texte « Forma de onda » @ 117,412
+bouton (dents de scie) « Serra » @ 107,475
+bouton (créneaux) « Quadrada » @ 270,475
+bouton (zigzag) « Triângulo » [sélectionné] @ 454,475
+dessin @ 240,538
+texte « Corte » @ 70,538
+texte « 462 Hz » @ 400,538
+dessin @ 660,538
+texte « Ressonância » @ 525,538
+texte « 24% » @ 833,538
+curseur [état « 462 Hz », à 46 %, poignée @ 225,601] @ 240,601
+curseur [état « 24% », à 23 %, poignée @ 558,601] @ 660,601
+dessin @ 240,664
+texte « Envelope do filtro » @ 130,664
+texte « 6% » @ 420,664
+dessin @ 660,664
+texte « Ataque » @ 497,664
+texte « 1 ms » @ 832,664
+curseur [état « 6% », à 5 %, poignée @ 69,727] @ 240,727
+curseur [état « 1 ms », à 0 %, poignée @ 468,727] @ 660,727
+dessin @ 240,790
+texte « Release » @ 81,790
+texte « 6 ms » @ 412,790
+dessin @ 660,790
+texte « Espessura (detune) » @ 558,790
+texte « 29% » @ 833,790
+curseur [état « 6 ms », à 21 %, poignée @ 132,853] @ 240,853
+curseur [état « 29% », à 29 %, poignée @ 580,853] @ 660,853
+image (touches de piano) @ 22,945
+icône − @ 611,945
+icône + @ 768,945
+texte « Oitava 3 » @ 689,945
+icône ⌄ @ 840,945
+texte «   Teclado » @ 313,945
+bouton « Dó » @ 54,1071
+bouton @ 84,1036
+bouton @ 115,1071
+bouton @ 145,1036
+bouton @ 176,1071
+bouton @ 237,1071
+bouton @ 267,1036
+bouton @ 298,1071
+bouton @ 328,1036
+bouton @ 359,1071
+bouton @ 389,1036
+bouton @ 420,1071
+bouton « Dó » @ 481,1071
+bouton @ 510,1036
+bouton @ 542,1071
+bouton @ 571,1036
+bouton @ 603,1071
+bouton @ 664,1071
+bouton @ 693,1036
+bouton @ 725,1071
+bouton @ 754,1036
+bouton @ 786,1071
+bouton @ 815,1036
+bouton @ 846,1071
+bouton (boussole) « Guia  · Adicione uma melodia 23 % » ⌃ [état « recolhido »] @ 450,1221
+icône ↶ « Desfazer » @ 118,1293
+icône ↷ « Refazer » [désactivé] @ 272,1293
+bouton ▶ « a música » @ 426,1293
+texte « 120 Andamento » @ 591,1293
+icône (trois points reliés) « Compartilhar » @ 768,1293
+onglet (ligne brisée et points) « Estrutura » @ 85,1389
+onglet (touches de piano) « Sons » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Mais » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentários » @ 318,1479

@@ -1,0 +1,11 @@
+Écran 38 (900x1509)
+icône (maison) «  Início » @ 85,54
+texte « Meus projetos » @ 517,54
+bouton (étincelles) «   Faça uma música pra mim » @ 450,147
+bouton + «   Nova música: estilo, demo ou vazio » @ 450,243
+bouton (boîte, flèche vers le haut) « Importar uma música (.zip) » › @ 450,339
+bouton (dossier) « Meus arquivos Encontrar e compartilhar: M4A, WAV, vídeo, .zip » › @ 428,438
+bouton « ? » @ 860,438
+bouton « Minha primeira batida ABERTO agora mesmo · 120 BPM · Loop de 1 comp. » @ 450,577
+icône ⋮ @ 846,578
+icône (trois points reliés) « Compartilhar minha música » @ 222,609

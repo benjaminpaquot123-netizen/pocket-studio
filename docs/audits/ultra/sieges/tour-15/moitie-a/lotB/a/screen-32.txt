@@ -1,0 +1,55 @@
+Écran 32 (588x1278)
+icône (dossier ouvert) ✓ « Deep House Gespeichert » @ 183,42
+texte « Pro » @ 393,42
+icône ● @ 465,42
+bouton ▶ « dieser Teil » @ 540,42
+bouton « 120  BPM » @ 73,114
+icône « Build-up Takt 29/100 » ▾ @ 232,114
+bouton (flèches en boucle) [état « aus »] @ 462,114
+bouton « ? » @ 543,114
+onglet « Timeline » @ 91,186
+onglet « Teile » [sélectionné] @ 206,186
+bouton « Song-Akkorde E · Intro 2, S · Break, J · Ende Fm  Fm  Fm  Fm  Fm  Fm  Fm  Fm A · Intro, B · Groove, C · Drop, H · Drop 2, D · Break, I · Drop 3 Fm  Fm  B  B  Fm  Fm  B  B F · Build-up, G · Build-up 2 Fm  Fm  B  B Tippe, um die Akkorde des ganzen Songs zu ändern. » [coupé] @ 294,288
+icône ▶ @ 78,415
+texte « E · Intro 2 7 Takte » @ 222,415
+icône − @ 366,415
+icône + @ 438,415
+icône ⋮ @ 510,415
+icône ▶ @ 78,511
+texte « S · Break 4 Takte » @ 222,511
+icône − @ 366,511
+icône + @ 438,511
+icône ⋮ @ 510,511
+icône ▶ @ 78,608
+texte « A · Intro 9 Takte  ·  Stücke zeigen (3) » @ 258,608
+icône ⌄ @ 438,608
+icône ⋮ @ 510,608
+icône ▶ @ 78,705
+texte « B · Groove 8 Takte » @ 192,705
+icône − [désactivé] @ 306,705
+icône + @ 438,705
+icône ⋮ @ 510,705
+texte « × 1 » @ 372,705
+icône ▶ @ 78,802
+texte « F · Build-up 8 Takte  ·  Stücke zeigen (2) » @ 258,802
+icône ⌄ @ 438,802
+icône ⋮ @ 510,802
+icône ▶ @ 78,900
+texte « C · Drop 16 Takte  ·  Stücke zeigen (5) » @ 258,900
+icône ⌄ @ 438,900
+icône ⋮ @ 510,900
+bouton (boussole) « Guide  · Die Länge und das 8-Takt-Raster 26 % » ⌃ [état « eingeklappt »] @ 294,990
+icône ↶ « Rückgängig » @ 73,1062
+icône ↷ « Wiederholen » [désactivé] @ 195,1062
+bouton ▶ « der Song » @ 309,1062
+texte « 120 Tempo » @ 416,1062
+icône (trois points reliés) « Teilen » @ 523,1062
+onglet (ligne brisée et points) « Struktur » [sélectionné] @ 54,1158
+onglet (touches de piano) « Sounds » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Mehr » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Notieren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback-Modus » @ 162,1248

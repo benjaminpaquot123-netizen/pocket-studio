@@ -56,3 +56,244 @@
 #9 LAYOUT CUT « 808 1 · Sélection House » ellipsized (« … »)
 #9 > touche 294 990
 #9 DOIGT guide_bar « Guide »
+#10 ROUTE tab_Sons | MODE pro | EMPREINTE be6f3aed85 | project=p-48f35b17 no tuto
+#10 SON Son : rien ne joue.
+#10 LAYOUT CONTRAST « EINSTIEG » 4.30:1 (needs 4.5:1, 12 sp)
+#10 > touche 294 858
+#10 DOIGT guide_option_drop « Anhören »
+#11 ROUTE tab_Sons | MODE pro | EMPREINTE 61b7f1c326 | project=p-48f35b17 no tuto
+#11 SON Son : le morceau joue (partie « F »).
+#11 LAYOUT CONTRAST « Offene Hi-Hat » 3.85:1 (needs 4.5:1, 14 sp)
+#11 LAYOUT CONTRAST « KAPITEL 1 · SOUNDS UND PATTERNS » 4.30:1 (needs 4.5:1, 12 sp)
+#11 > glisse 500 183 100 183
+#11 DOIGT track_0 « Bass »
+#12 ROUTE tab_Sons | MODE pro | EMPREINTE e68e86c32e | project=p-48f35b17 no tuto
+#12 SON Son : le morceau joue (partie « F »).
+#12 LAYOUT CUT « Stab 1 · Sélection House » ellipsized (« … »)
+#12 > glisse 500 183 200 183
+#12 DOIGT track_1 « Stabs »
+#13 ROUTE tab_Sons | MODE pro | EMPREINTE 3a16c517fc | project=p-48f35b17 no tuto
+#13 SON Son : le morceau joue (partie « F »).
+#13 LAYOUT CUT « Voix 1 · Voix découpées » ellipsized (« … »)
+#13 > touche 396 183
+#13 DOIGT track_2 « Lead »
+#14 ROUTE tab_Sons | MODE pro | EMPREINTE e63010fdb5 | project=p-48f35b17 no tuto
+#14 SON Son : le morceau joue (partie « G »).
+#14 LAYOUT CUT «  · Die Kick: Sound, Pattern, wo sie spielt » ellipsized (« … »)
+#14 LAYOUT TARGET « D# 4 Spielen » 15 x 91 dp (touch 48 x 91)
+#14 LAYOUT TARGET « G# 4 Spielen » 15 x 91 dp (touch 48 x 91)
+#14 LAYOUT TARGET « A# 4 Spielen » 15 x 91 dp (touch 48 x 91)
+#14 LAYOUT TARGET « D# 5 Spielen » 15 x 91 dp (touch 48 x 91)
+#14 LAYOUT TARGET « G# 5 Spielen » 15 x 91 dp (touch 48 x 91)
+#14 LAYOUT TARGET « A# 5 Spielen » 15 x 91 dp (touch 48 x 91)
+#14 > touche 503 186
+#14 DOIGT track_sound_2 « Sound von Lead ändern »
+#15 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE b561df1aad | project=p-48f35b17 no tuto
+#15 SON Son : le morceau joue (partie « G »).
+#15 LAYOUT OVERLAP « Sound von: Lead » over the touchable « Tabelle schließen » (178 x 28 dp)
+#15 LAYOUT OVERLAP « Tippe auf einen Sound: Er ersetzt den Sound dieser Spur im ganzen Song. » over the touchable « Tabelle schließen » (228 x 36 dp)
+#15 LAYOUT OVERLAP « Schließen » over the touchable « Tabelle schließen » (69 x 20 dp)
+#15 LAYOUT OVERLAP « Leads » over the touchable « Tabelle schließen » (47 x 24 dp)
+#15 LAYOUT OVERLAP « Lead » over the touchable « Tabelle schließen » (33 x 17 dp)
+#15 LAYOUT OVERLAP « Säge · gehalten » over the touchable « Tabelle schließen » (93 x 16 dp)
+#15 LAYOUT OVERLAP « Rechteck-Lead » over the touchable « Tabelle schließen » (101 x 17 dp)
+#15 LAYOUT OVERLAP « Rechteck · gehalten » over the touchable « Tabelle schließen » (120 x 16 dp)
+#15 LAYOUT OVERLAP « Acid-Lead » over the touchable « Tabelle schließen » (70 x 17 dp)
+#15 LAYOUT OVERLAP « Supersaw » over the touchable « Tabelle schließen » (68 x 17 dp)
+#15 LAYOUT OVERLAP « Säge · 7 Stimmen · gehalten » over the touchable « Tabelle schließen » (166 x 16 dp)
+#15 LAYOUT OVERLAP « Trance-Lead » over the touchable « Tabelle schließen » (86 x 17 dp)
+#15 LAYOUT OVERLAP « Säge · 4 Stimmen · gehalten » over the touchable « Tabelle schließen » (167 x 16 dp)
+#15 LAYOUT OVERLAP « Hoover » over the touchable « Tabelle schließen » (49 x 17 dp)
+#15 LAYOUT OVERLAP « Zufällig » over the touchable « Tabelle schließen » (53 x 20 dp)
+#15 LAYOUT OVERLAP « Diesen Sound behalten » over the touchable « Tabelle schließen » (95 x 40 dp)
+#15 LAYOUT OVERLAP « „Diesen Sound behalten“ legt ihn in deine Favoriten, für alle deine Projekte. » over the touchable « Tabelle schließen » (359 x 36 dp)
+#15 LAYOUT OVERLAP « ECHTE INSTRUMENTE » over the touchable « Tabelle schließen » (150 x 16 dp)
+#15 LAYOUT OVERLAP « Note für Note aufgenommen. Nur einmal herunterladen (WLAN empfohlen); bis dahin spielt die Spur einen Synth-Sound. » over the touchable « Tabelle schließen » (332 x 54 dp)
+#15 LAYOUT OVERLAP « Flügel » over the touchable « Tabelle schließen » (41 x 17 dp)
+#15 LAYOUT OVERLAP « Herunterzuladen: 11 MB » over the touchable « Tabelle schließen » (141 x 16 dp)
+#15 > touche 294 409
+#15 DOIGT synth_sounds_17 « Rechteck-Lead »
+#16 ROUTE tab_Sons | MODE pro | EMPREINTE 9f5c6a4c3d | project=p-48f35b17 no tuto
+#16 SON Son : le morceau joue (partie « G »).
+#16 LAYOUT OVERLAP « Deep House » over « Neuer Sound: Rechteck-Lead » (92 x 11 dp)
+#16 LAYOUT OVERLAP « Gespeichert » over « Neuer Sound: Rechteck-Lead » (76 x 9 dp)
+#16 LAYOUT OVERLAP « Pro » over « Neuer Sound: Rechteck-Lead » (24 x 20 dp)
+#16 LAYOUT OVERLAP « G » over « Neuer Sound: Rechteck-Lead » (4 x 20 dp)
+#16 LAYOUT OVERLAP « Deep House » over the touchable « Schließen » (94 x 19 dp)
+#16 LAYOUT OVERLAP « Gespeichert » over the touchable « Schließen » (76 x 18 dp)
+#16 LAYOUT OVERLAP « Pro » over the touchable « Schließen » (24 x 20 dp)
+#16 LAYOUT OVERLAP « G » over the touchable « Schließen » (11 x 20 dp)
+#16 LAYOUT OVERLAP « dieser Teil » over the touchable « Schließen » (44 x 13 dp)
+#16 LAYOUT OVERLAP « Neuer Sound: Rechteck-Lead » over the touchable « Modus Pro. Tippen, um den Modus zu wechs » (48 x 20 dp)
+#16 LAYOUT OVERLAP « Neuer Sound: Rechteck-Lead » over the touchable « Aktueller Teil: G · Build-up 2. Tippen,  » (14 x 20 dp)
+#16 LAYOUT OVERLAP « Abbrechen » over the touchable « Diesen Teil abspielen Diesen Teil abspie » (29 x 20 dp)
+#16 LAYOUT CONTRAST « Abbrechen » 3.63:1 (needs 4.5:1, 14 sp)
+#16 LAYOUT LABEL « done_bar » touchable without text nor description
+#16 > touche 216 378
+#16 DOIGT mode_notes « Noten »
+#17 ROUTE tab_Sons | MODE pro | EMPREINTE e6d9616a6f | project=p-48f35b17 no tuto
+#17 SON Son : le morceau joue (partie « G »).
+#17 > touche 309 1062
+#17 DOIGT thumb_play « Stoppen »
+#18 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 37e0e23452 | project=p-48f35b17 no tuto
+#18 SON Son : rien ne joue.
+#18 LAYOUT TARGET « E5 Spielen » 36 x 20 dp (touch 48 x 48)
+#18 LAYOUT TARGET « E♭5 Spielen » 36 x 20 dp (touch 48 x 48)
+#18 > touche 390 42
+#18 DOIGT top_scene « Aktueller Teil: G · Build-up 2. Tippen,  »
+#19 ROUTE dialogue:scene_menu | MODE pro | EMPREINTE 98698e0ca6 | project=p-48f35b17 no tuto
+#19 SON Son : rien ne joue.
+#19 > touche 299 234
+#19 DOIGT scene_pick_2 « C · Drop »
+#20 ROUTE synth/tab_Sons | MODE pro | EMPREINTE a4d9976321 | project=p-48f35b17 no tuto
+#20 SON Son : rien ne joue.
+#20 > glisse 294 800 294 350
+#20 DOIGT dans:synth « Ghost-Bass »
+#21 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 4a39faf4db | project=p-48f35b17 no tuto
+#21 SON Son : rien ne joue.
+#21 LAYOUT TARGET « D5 Spielen » 36 x 20 dp (touch 48 x 48)
+#21 LAYOUT TARGET « D♭5 Spielen » 36 x 20 dp (touch 48 x 48)
+#21 LAYOUT TARGET « C5 C5 Spielen » 36 x 20 dp (touch 48 x 48)
+#21 LAYOUT TARGET « H4 Spielen » 36 x 20 dp (touch 48 x 48)
+#21 LAYOUT TARGET « B4 Spielen » 36 x 20 dp (touch 48 x 48)
+#21 LAYOUT TARGET « A4 Spielen » 36 x 20 dp (touch 48 x 48)
+#21 LAYOUT TARGET « A♭4 Spielen » 36 x 20 dp (touch 48 x 48)
+#21 LAYOUT TARGET « G4 Spielen » 36 x 20 dp (touch 48 x 48)
+#21 LAYOUT TARGET « G♭4 Spielen » 36 x 20 dp (touch 48 x 48)
+#21 LAYOUT TARGET « F4 Spielen » 36 x 20 dp (touch 48 x 48)
+#21 LAYOUT TARGET « E4 Spielen » 36 x 20 dp (touch 48 x 48)
+#21 LAYOUT TARGET « E♭4 Spielen » 36 x 20 dp (touch 48 x 48)
+#21 LAYOUT TARGET « D4 Spielen » 36 x 20 dp (touch 48 x 48)
+#21 LAYOUT TARGET « D♭4 Spielen » 36 x 20 dp (touch 48 x 48)
+#21 > touche 125 732
+#21 DOIGT rien
+#22 ROUTE synth/tab_Sons | MODE pro | EMPREINTE a3f30304cb | project=p-48f35b17 no tuto
+#22 SON Son : 1 note du synthé.
+#22 > touche 237 642
+#22 DOIGT rien
+#23 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 3ee158fb38 | project=p-48f35b17 no tuto
+#23 SON Son : 1 note du synthé.
+#23 > touche 264 345
+#23 DOIGT dans:synth « Ghost-Bass »
+#24 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 746d6400cd | project=p-48f35b17 no tuto
+#24 SON Son : rien ne joue.
+#24 > touche 264 345
+#24 DOIGT dans:synth « Ghost-Bass »
+#25 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 0621df9d2e | project=p-48f35b17 no tuto
+#25 SON Son : rien ne joue.
+#25 LAYOUT CONTRAST « Ghost-Bass » 4.26:1 (needs 4.5:1, 14 sp)
+#25 > touche 54 1158
+#25 DOIGT tab_Structure « Struktur »
+#26 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 84043fc95d | project=p-48f35b17 no tuto
+#26 SON Son : rien ne joue.
+#26 > appui-long 300 245
+#26 DOIGT rien
+#26 DIALOGUE 0.6 s
+#27 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 2c73b604f9 | project=p-48f35b17 no tuto
+#27 SON Son : rien ne joue.
+#27 LAYOUT OVERLAP « Teil 1 · E · Intro 2 » over the touchable « Tabelle schließen » (167 x 28 dp)
+#27 LAYOUT OVERLAP « 8 Takte » over the touchable « Tabelle schließen » (51 x 17 dp)
+#27 LAYOUT OVERLAP « Variation » over the touchable « Tabelle schließen » (61 x 20 dp)
+#27 LAYOUT OVERLAP « Alle Teile » over the touchable « Tabelle schließen » (62 x 20 dp)
+#27 LAYOUT OVERLAP « Fill am Ende » over the touchable « Tabelle schließen » (82 x 20 dp)
+#27 LAYOUT OVERLAP « Break danach · 4 Takte » over the touchable « Tabelle schließen » (114 x 40 dp)
+#27 LAYOUT OVERLAP « Break danach · 8 Takte » over the touchable « Tabelle schließen » (113 x 40 dp)
+#27 LAYOUT OVERLAP « Build-up davor · 4 Takte » over the touchable « Tabelle schließen » (123 x 40 dp)
+#27 LAYOUT OVERLAP « Build-up davor · 8 Takte » over the touchable « Tabelle schließen » (122 x 40 dp)
+#27 LAYOUT OVERLAP « Fade-in » over the touchable « Tabelle schließen » (52 x 20 dp)
+#27 LAYOUT OVERLAP « Fade-out » over the touchable « Tabelle schließen » (62 x 20 dp)
+#27 LAYOUT OVERLAP « Ende hinzufügen » over the touchable « Tabelle schließen » (116 x 20 dp)
+#27 LAYOUT OVERLAP « Eine Strophe hinzufügen » over the touchable « Tabelle schließen » (87 x 40 dp)
+#27 LAYOUT OVERLAP « Energie: 3 » over the touchable « Tabelle schließen » (68 x 20 dp)
+#27 LAYOUT OVERLAP « 1 · Pads » over the touchable « Tabelle schließen » (52 x 20 dp)
+#27 LAYOUT OVERLAP « 2 · + Bass » over the touchable « Tabelle schließen » (67 x 20 dp)
+#27 LAYOUT OVERLAP « 3 · + Drums » over the touchable « Tabelle schließen » (78 x 20 dp)
+#27 LAYOUT OVERLAP « 4 · Vollgas » over the touchable « Tabelle schließen » (72 x 20 dp)
+#27 LAYOUT OVERLAP « Länge » over the touchable « Tabelle schließen » (41 x 20 dp)
+#27 LAYOUT OVERLAP « ×2 » over the touchable « Tabelle schließen » (18 x 20 dp)
+#27 LAYOUT OVERLAP « Takte » over the touchable « Tabelle schließen » (33 x 18 dp)
+#27 LAYOUT OVERLAP « OK » over the touchable « Tabelle schließen » (21 x 20 dp)
+#27 LAYOUT OVERLAP « Teil » over the touchable « Tabelle schließen » (24 x 20 dp)
+#27 LAYOUT OVERLAP « Umbenennen » over the touchable « Tabelle schließen » (91 x 20 dp)
+#27 LAYOUT OVERLAP « Nach oben » over the touchable « Tabelle schließen » (73 x 20 dp)
+#27 LAYOUT OVERLAP « Nach unten » over the touchable « Tabelle schließen » (78 x 11 dp)
+#27 LAYOUT OVERLAP « Duplizieren » over the touchable « Tabelle schließen » (78 x 11 dp)
+#27 > touche 156 300
+#27 DOIGT part_fill « Fill am Ende »
+#27 DIALOGUE 0.3 s
+#28 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 7b5e626bff | project=p-48f35b17 no tuto
+#28 SON Son : rien ne joue.
+#28 LAYOUT OVERLAP « Erledigt: Fill am Ende von E · Intro 2 » over the touchable « Modus Pro. Tippen, um den Modus zu wechs » (5 x 40 dp)
+#28 LAYOUT OVERLAP « 7 Takte » over the touchable « Tabelle schließen » (51 x 17 dp)
+#28 LAYOUT OVERLAP « Erledigt: Fill am Ende von E · Intro 2 » over the touchable « Tabelle schließen » (234 x 20 dp)
+#28 LAYOUT OVERLAP « Kommt an mehreren Stellen im Song vor (2). Ändern: » over the touchable « Tabelle schließen » (346 x 20 dp)
+#28 LAYOUT OVERLAP « Nur dieser » over the touchable « Tabelle schließen » (71 x 20 dp)
+#28 LAYOUT OVERLAP « Alle 2 » over the touchable « Tabelle schließen » (39 x 20 dp)
+#28 > touche 432 390
+#28 DOIGT part_break_4 « Break danach · 4 Takte »
+#28 DIALOGUE 0.3 s
+#29 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE e904142118 | project=p-48f35b17 no tuto
+#29 SON Son : rien ne joue.
+#29 LAYOUT OVERLAP « Erledigt: Break von 4 Takten nach E · Intro 2 » over the touchable « Modus Pro. Tippen, um den Modus zu wechs » (6 x 40 dp)
+#29 LAYOUT OVERLAP « Erledigt: Break von 4 Takten nach E · Intro 2 » over the touchable « Tabelle schließen » (292 x 20 dp)
+#29 > retour
+#29 RETOUR
+#29 DIALOGUE 0.3 s
+#30 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 4e0dd7e220 | project=p-48f35b17 no tuto
+#30 SON Son : rien ne joue.
+#30 LAYOUT OVERLAP « Deep House » over « Erledigt: Break von 4 Takten nach E · Intro 2 » (92 x 19 dp)
+#30 LAYOUT OVERLAP « Gespeichert » over « Erledigt: Break von 4 Takten nach E · Intro 2 » (76 x 18 dp)
+#30 > touche 194 183
+#30 DOIGT structure_parts « Teile »
+#31 ROUTE session/tab_Structure | MODE pro | EMPREINTE 243cb8b015 | project=p-48f35b17 no tuto
+#31 SON Son : rien ne joue.
+#31 LAYOUT CUT « Plan: Intro 2 → Break → Intro 2 → Intro ×2 → Groove → Build-up → Build-up 2 → Drop ×3 → Drop 2 ×2 → Break ×2 → Build-up → Build-up 2 → Drop ×3 → Drop 3 ×2 → Intro → Ende » ellipsized (« … »)
+#31 LAYOUT CONTRAST « ? » 4.33:1 (needs 4.5:1, 12 sp)
+#31 > glisse 294 850 294 300
+#31 DOIGT song_chords « Song-Akkorde »
+#32 ROUTE session/tab_Structure | MODE pro | EMPREINTE 96a766414a | project=p-48f35b17 no tuto
+#32 SON Son : rien ne joue.
+#32 > appui-long 200 900
+#32 DOIGT song_section_open_8 « C · Drop »
+#33 ROUTE session/tab_Structure | MODE pro | EMPREINTE 0dcdc4e25f | project=p-48f35b17 no tuto
+#33 SON Son : rien ne joue.
+#33 > touche 91 186
+#33 DOIGT structure_timeline « Timeline »
+#34 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 05ac292f86 | project=p-48f35b17 no tuto
+#34 SON Son : rien ne joue.
+#34 > appui-long 565 245
+#34 DOIGT rien
+#34 DIALOGUE 0.3 s
+#35 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 1373b83910 | project=p-48f35b17 no tuto
+#35 SON Son : rien ne joue.
+#35 LAYOUT OVERLAP « Teil 4 · A · Intro » over the touchable « Tabelle schließen » (157 x 28 dp)
+#35 LAYOUT OVERLAP « Kommt an mehreren Stellen im Song vor (3). Ändern: » over the touchable « Tabelle schließen » (346 x 20 dp)
+#35 LAYOUT OVERLAP « Alle 3 » over the touchable « Tabelle schließen » (39 x 20 dp)
+#35 > touche 432 444
+#35 DOIGT part_buildup_4 « Build-up davor · 4 Takte »
+#35 DIALOGUE 0.3 s
+#36 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE d516482b81 | project=p-48f35b17 no tuto
+#36 SON Son : rien ne joue.
+#36 LAYOUT OVERLAP « Erledigt: Build-up von 4 Takten vor A · Intro » over the touchable « Modus Pro. Tippen, um den Modus zu wechs » (23 x 40 dp)
+#36 LAYOUT OVERLAP « Teil 5 · A · Intro » over the touchable « Tabelle schließen » (156 x 28 dp)
+#36 LAYOUT OVERLAP « Erledigt: Build-up von 4 Takten vor A · Intro » over the touchable « Tabelle schließen » (287 x 20 dp)
+#36 > touche 493 108
+#36 DOIGT part_sheet_close « Schließen »
+#36 DIALOGUE 0.2 s
+#37 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 55e26411c1 | project=p-48f35b17 no tuto
+#37 SON Son : rien ne joue.
+#37 LAYOUT OVERLAP « Deep House » over « Erledigt: Build-up von 4 Takten vor A · Intro » (92 x 19 dp)
+#37 LAYOUT OVERLAP « Gespeichert » over « Erledigt: Build-up von 4 Takten vor A · Intro » (76 x 18 dp)
+#37 LAYOUT OVERLAP « Pro » over « Erledigt: Build-up von 4 Takten vor A · Intro » (11 x 20 dp)
+#37 > retour
+#37 RETOUR
+#38 ROUTE launch | MODE pro | EMPREINTE 2b61d89d96 | project=p-48f35b17 no tuto
+#38 SON Son : rien ne joue.
+#38 LAYOUT OVERLAP « BenStudio » over the touchable « Schließen » (89 x 28 dp)
+#38 > touche 294 294
+#38 DOIGT launch_continue « Weiter »
+#39 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 55e26411c1 | project=p-48f35b17 no tuto
+#39 SON Son : rien ne joue.
+#39 > fin
+#39 BENCH-VERDICT ok where=seat.fin
+#39 FIN : fin

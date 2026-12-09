@@ -1,0 +1,6 @@
+Écran 28 (900x1509)
+texte « Guardar este som » @ 219,639
+champ « Nome do som » contenu « Saw Escura Bia » @ 450,736
+icône ✕ @ 798,743
+texte « Cancelar » @ 637,857
+texte « Guardar » @ 774,857

@@ -1,0 +1,48 @@
+Écran 11 (588x1278)
+icône (dossier ouvert) ✓ « Deep House Gespeichert » @ 144,42
+texte « Pro » @ 315,42
+bouton « F » ▾ @ 390,42
+icône ● @ 465,42
+bouton ▶ « dieser Teil » @ 540,42
+bouton « 120  BPM » @ 73,114
+icône « Build-up Takt 25/96 » ▾ @ 225,114
+bouton (flèches en boucle) [état « aus »] @ 462,114
+bouton « ? » @ 543,114
+onglet « Drums 16 Pads » [sélectionné] @ 76,183
+onglet « Vocals Mikrofon » @ 221,183
+onglet « Remix Trennen » @ 368,183
+bouton « Bass 808 1 · Sélection House » [coupé] @ 506,183
+image → @ 577,184
+texte « Teil: F · Build-up » @ 103,243
+texte « Der Song läuft: Tippe auf das Raster und dieser Teil bleibt im Loop unter deinen Fingern. » @ 294,285
+bouton « Kick 1 » @ 84,378
+bouton « Kick 2 » @ 224,378
+bouton « Snare » @ 364,378
+bouton « Impact FX R 40 » @ 504,378
+bouton « Clap 1 FX » [coupé] @ 84,441
+bouton « Hi-Hat 2 L 30 » [coupé] @ 224,441
+bouton « Offene Hi-Hat R 30 » [coupé] @ 364,441
+bouton « Tiefes Tom » [coupé] @ 504,441
+bouton (boussole) « Guide  · Die Kick: Sound, Pattern, wo sie spielt 26 % » ⌄ [état « offen »] @ 294,492
+texte « KAPITEL 1 · SOUNDS UND PATTERNS » @ 294,570
+texte « Die Kick: Sound, Pattern, wo sie spielt » @ 294,636
+texte « Eine runde Bassdrum auf jedem Schlag, präsent, aber nie aggressiv. » @ 294,720
+texte « → » @ 61,786
+texte « Du bist dran: Hör dir diesen Klang allein an, dann entscheide. » @ 187,837
+bouton ▶ « Allein anhören » @ 425,837
+bouton « Diesen Sound behalten » [coupé] @ 294,943
+bouton « ↓ Weiter unten » @ 294,996
+icône ↶ « Rückgängig » [désactivé] @ 73,1062
+icône ↷ « Wiederholen » [désactivé] @ 195,1062
+bouton ■ « der Song » @ 309,1062
+texte « 120 Tempo » @ 416,1062
+icône (trois points reliés) « Teilen » @ 523,1062
+onglet (ligne brisée et points) « Struktur » @ 54,1158
+onglet (touches de piano) « Sounds » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Mehr » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Notieren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback-Modus » @ 162,1248

@@ -1,0 +1,32 @@
+Écran 35 (588x1278)
+dessin @ 294,36
+texte « Teil 4 · A · Intro » @ 142,96
+texte « Schließen » @ 493,108
+texte « 7 Takte » @ 62,129
+texte « Kommt an mehreren Stellen im Song vor (3). Ändern: » @ 284,174
+bouton (étincelles) « Nur dieser » @ 156,246
+bouton (crayon) « Alle 3 » @ 432,246
+bouton (barres de son) « Fill am Ende » @ 156,345
+bouton ❚❚ « Break danach · 4 Takte » @ 432,345
+bouton ❚❚ « Break danach · 8 Takte » @ 156,444
+bouton (courbe qui monte) « Build-up davor · 4 Takte » @ 432,444
+bouton (courbe qui monte) « Build-up davor · 8 Takte » @ 156,543
+bouton (haut-parleur et ondes) « Fade-in » @ 432,543
+bouton (haut-parleur et une onde) « Fade-out » @ 156,642
+bouton (drapeau) « Ende hinzufügen » @ 432,642
+bouton + « Eine Strophe hinzufügen » @ 156,741
+texte « Energie: 3 » @ 75,813
+bouton « 1 · Pads » @ 87,879
+bouton « 2 · + Bass » @ 235,879
+bouton « 3 · + Drums » [sélectionné] @ 402,879
+bouton « 4 · Vollgas » @ 103,960
+texte « Länge » @ 55,1026
+champ « Takte » contenu « 7 » @ 364,1105
+icône ✕ @ 411,1112
+icône − @ 60,1105
+icône + @ 141,1105
+texte « ×2 » @ 229,1105
+texte « OK » [désactivé] @ 499,1105
+texte « Teil » @ 42,1184
+icône (crayon) « Umbenennen » [coupé] @ 127,1246
+icône ↑ « Nach oben » [coupé] @ 327,1246

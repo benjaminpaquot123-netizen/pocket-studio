@@ -1,0 +1,25 @@
+Écran 35 (900x1509)
+dessin @ 450,36
+texte « Ficha: Supersaw » @ 156,93
+texte « Fechar » @ 822,120
+texte « Som, quando, quais efeitos, quantas vezes, em outros lugares: tudo sobre esta faixa. » @ 396,141
+titre « SOM » @ 95,228
+bouton ▶ « Ouvir sozinha » @ 735,294
+texte « Supersaw » @ 327,294
+bouton « Trocar o som » @ 152,378
+bouton « Camadas (1/4 sons) » @ 407,378
+titre « QUANDO » @ 116,498
+texte « Ainda não há música: a faixa toca no loop. » @ 258,543
+texte « O estilo recomenda: Um som mais agudo que toca o pedaço que gruda. » @ 375,583
+titre « QUAL EFEITO E QUANTO » @ 197,681
+texte « Nenhum efeito: o som passa como está. » @ 247,726
+texte « Envios: reverb 0%, eco 0% » @ 183,768
+bouton « Ajustar os efeitos » @ 174,831
+titre « QUANTAS VEZES » @ 158,951
+texte « Uma só cadeia para a música inteira. » @ 231,996
+texte « Nenhuma curva a faz mexer. » @ 178,1036
+titre « EM OUTRO LUGAR? » @ 170,1134
+texte « ↗ Guardar este som nos meus favoritos » @ 450,1200
+texte « ↗ Copiar esta cadeia para… » @ 450,1284
+titre « HISTÓRICO » @ 128,1404
+texte « Nada ainda: cada escolha feita aqui ou pelo Guia fica registrada aqui, e volta com um gesto. » @ 450,1464

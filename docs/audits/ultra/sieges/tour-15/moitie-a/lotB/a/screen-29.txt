@@ -1,0 +1,33 @@
+Écran 29 (588x1278)
+dessin @ 294,36
+texte « Teil 1 · E · Intro 2 » @ 150,96
+texte « Schließen » @ 493,108
+texte « 7 Takte » @ 62,129
+texte « Erledigt: Break von 4 Takten nach E · Intro 2 » @ 243,174
+texte « Kommt an mehreren Stellen im Song vor (2). Ändern: » @ 284,219
+bouton (étincelles) « Nur dieser » @ 156,291
+bouton (crayon) « Alle 2 » @ 432,291
+bouton (barres de son) « Fill am Ende » @ 156,390
+bouton ❚❚ « Break danach · 4 Takte » @ 432,390
+bouton ❚❚ « Break danach · 8 Takte » @ 156,489
+bouton (courbe qui monte) « Build-up davor · 4 Takte » [désactivé] @ 432,489
+bouton (courbe qui monte) « Build-up davor · 8 Takte » [désactivé] @ 156,588
+bouton (haut-parleur et ondes) « Fade-in » @ 432,588
+bouton (haut-parleur et une onde) « Fade-out » @ 156,687
+bouton (drapeau) « Ende hinzufügen » @ 432,687
+bouton + « Eine Strophe hinzufügen » @ 156,786
+texte « Energie: 3 » @ 75,858
+bouton « 1 · Pads » @ 87,924
+bouton « 2 · + Bass » @ 235,924
+bouton « 3 · + Drums » [sélectionné] @ 402,924
+bouton « 4 · Vollgas » @ 103,1005
+texte « Länge » @ 55,1071
+champ « Takte » contenu « 7 » @ 364,1150
+icône ✕ @ 411,1157
+icône − @ 60,1150
+icône + @ 141,1150
+texte « ×2 » @ 229,1150
+texte « OK » [désactivé] @ 499,1150
+texte « Teil » @ 42,1229
+icône (crayon) « Umbenennen » [coupé] @ 127,1268
+icône ↑ « Nach oben » [désactivé, coupé] @ 327,1268

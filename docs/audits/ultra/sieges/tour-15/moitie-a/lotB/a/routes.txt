@@ -4,3 +4,9 @@ dialogue:mode_step
 dialogue:wizard
 timeline_screen/tab_Structure
 rhythm/tab_Sons
+tab_Sons
+dialogue:sound_chooser
+synth/tab_Sons
+dialogue:scene_menu
+dialogue:part_sheet
+session/tab_Structure

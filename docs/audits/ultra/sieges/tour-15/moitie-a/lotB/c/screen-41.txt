@@ -1,0 +1,75 @@
+Écran 41 (900x1509)
+icône (dossier ouvert) ✓ « Meu projeto 1 Salvo » @ 228,42
+texte « Pro » @ 484,42
+bouton « A » ▾ @ 559,42
+icône ↶ [désactivé] @ 634,42
+icône ↷ [désactivé] @ 706,42
+icône ● @ 778,42
+bouton ▶ « esta parte » @ 852,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 855,114
+onglet « Bateria 16 pads » [sélectionné] @ 77,183
+onglet « Voz Microfone » @ 228,183
+onglet « Remix Separar » @ 380,183
+bouton « Synth » @ 506,183
+bouton + «  Faixa » @ 647,183
+texte « Parte: A » @ 61,243
+bouton « Kick » @ 123,338
+bouton « Kick 2 » @ 341,338
+bouton « Caixa » @ 559,338
+bouton « Caixa 2 » @ 777,338
+bouton « Clap » @ 123,456
+bouton « Hi-hat » @ 341,456
+bouton « Hi-hat aberto » @ 559,456
+bouton « Tom grave » @ 777,456
+bouton « Tom médio » @ 123,574
+bouton « Tom agudo » @ 341,574
+bouton « Rim » @ 559,574
+bouton « Cowbell » @ 777,574
+bouton « Prato » @ 123,692
+bouton « Shaker » @ 341,692
+bouton « Conga » @ 559,692
+bouton « Zap » @ 777,692
+bouton ● «  Gravar meus pads » @ 370,796
+bouton (horloge et flèche) «  Guardar o que acabei de tocar » [désactivé] @ 748,796
+icône (chronomètre) «  1 » @ 559,796
+bouton « Kit: Clássico » ▾ @ 121,796
+titre « PASSOS: KICK » @ 161,909
+bouton « ? » @ 258,909
+bouton « Todos os pads » @ 758,910
+bouton « 1 » [état « vazio »] @ 90,995
+bouton [état « vazio »] @ 192,995
+bouton [état « vazio »] @ 294,995
+bouton [état « vazio »] @ 397,995
+bouton « 2 » [état « vazio »] @ 500,995
+bouton [état « vazio »] @ 603,995
+bouton [état « vazio »] @ 706,995
+bouton [état « vazio »] @ 809,995
+bouton « 3 » [état « vazio »] @ 90,1076
+bouton [état « vazio »] @ 192,1076
+bouton [état « vazio »] @ 294,1076
+bouton [état « vazio »] @ 397,1076
+bouton « 4 » [état « vazio »] @ 500,1076
+bouton [état « vazio »] @ 603,1076
+bouton [état « vazio »] @ 706,1076
+bouton [état « vazio »] @ 809,1076
+bouton « Batidas » [sélectionné] @ 105,1161
+bouton « Rufos » @ 229,1161
+bouton « Pan » @ 334,1161
+bouton « Altura » @ 440,1161
+bouton « Intensidade » @ 587,1161
+bouton (boussole) « Guia  · Crie a base 5 % » ⌃ [état « recolhido »] @ 450,1221
+icône ↶ « Desfazer » [désactivé] @ 118,1293
+icône ↷ « Refazer » [désactivé] @ 272,1293
+bouton ▶ « a música » @ 426,1293
+texte « 120 Andamento » @ 591,1293
+icône (trois points reliés) « Compartilhar » @ 768,1293
+onglet (ligne brisée et points) « Estrutura » @ 85,1389
+onglet (touches de piano) « Sons » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Mais » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentários » @ 318,1479

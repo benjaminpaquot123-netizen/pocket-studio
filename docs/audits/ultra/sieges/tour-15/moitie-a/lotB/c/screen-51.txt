@@ -1,0 +1,30 @@
+Écran 51 (900x1509)
+dessin @ 450,395
+texte « Som de: Synth » @ 141,454
+texte « Fechar » @ 822,467
+texte « Toque num som: ele substitui o desta faixa na música inteira. » @ 301,488
+icône ← @ 60,554
+texte « Favoritos » @ 486,554
+bouton ★ (dents de scie) « Saw Escura Bia Serra · 7 vozes · sustentado » [sélectionné] @ 234,651
+icône ✕ @ 396,651
+bouton (dé) « Aleatório » @ 234,748
+bouton ★ « Já está nos favoritos » @ 666,748
+texte « Renomear “Saw Escura Bia” » @ 450,832
+titre « INSTRUMENTOS REAIS » @ 158,895
+texte « Gravados nota por nota. Para baixar uma vez só (Wi-Fi recomendado); enquanto isso, a faixa toca um som de synth. » @ 450,946
+bouton (touches de piano) « Piano de cauda Para baixar: 11 MB » @ 234,1033
+icône ▶ @ 396,1033
+bouton (touches de piano) « Piano de concerto Para baixar: 16 MB » @ 666,1033
+icône ▶ @ 828,1033
+bouton (vagues) « Cordas Para baixar: 9 MB » @ 234,1141
+icône ▶ @ 396,1141
+bouton (vagues) « Cordas pizzicato Para baixar: 2 MB » @ 666,1141
+icône ▶ @ 828,1141
+bouton (mégaphone) « Metais Para baixar: 6 MB » @ 234,1249
+icône ▶ @ 396,1249
+bouton (souffle) « Madeiras Para baixar: 7 MB » @ 666,1249
+icône ▶ @ 828,1249
+bouton ♪ « Harpa Para baixar: 4 MB » @ 234,1357
+icône ▶ @ 396,1357
+bouton (barres de son) « Baixo 808 Desliza de uma nota para outra, nada para baixar » @ 666,1358
+texte « Gravações: Salamander Grand Piano V3 (Alexander Holm, CC BY 3.0), Splendid Grand Piano (Akai, domínio público), VS Chamber Orchestra (Versilian Studios, CC0). » @ 450,1446

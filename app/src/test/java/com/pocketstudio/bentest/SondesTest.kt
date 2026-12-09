@@ -87,6 +87,24 @@ class SondesTest {
     }
 
     @Test
+    fun aBufferGrownBeforeTheListenIsNoWrongCount() {
+        Ecoute.Registre.noter(sondage(500, listOf(0, 0, 0, 0, 0, 0), f = flux.copy(tamponMax = 384)))
+        val s = Ecoute.Registre.run {
+            noter(sondage(1000, listOf(100, 0, 0, 0, 0, 0), f = flux.copy(tamponMax = 384)))
+            noter(sondage(3000, listOf(1000, 0, 0, 0, 0, 0), f = flux.copy(tamponMax = 384)))
+            Ecoute.bilan(lus(1000, 8), 0).sondes!!
+        }
+        assertFalse("the buffer grew in an earlier listen, not in this one", s.compteFaux())
+    }
+
+    /** The robot's readings and the listens' reads are stamped with the same clock (else no listen ever finds its probes). */
+    @Test
+    fun theProbesUseTheListensClock() {
+        val now = System.currentTimeMillis()
+        assertTrue(kotlin.math.abs(Ecoute.Registre.maintenant() - now) < 5_000L)
+    }
+
+    @Test
     fun aReopenedStreamLeavesTheDropoutsUnjudged() {
         val s = ecoute(listOf(1000, 0, 0, 0, 0, 0), fluxFin = flux.copy(reouvertures = 1)).sondes!!
         assertTrue(s.reouverture())

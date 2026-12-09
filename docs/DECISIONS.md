@@ -1955,3 +1955,4 @@
 
 - 2026-12-09 : audit Fable IA vs GSM ouvert pendant la vague (3 discussions au travail) à la demande de Benjamin ; lecture seule, aucun code. Retour arrière : l'archiver.
 - 2026-12-09 : audit Fable IA/GSM a coûté 6,32 $ (> 2 $) : audits Fable gardés à une seule question fermée et un livrable de 12 lignes. Seuils de l'audit (non mesurés ≤ 10 %, zéro réussi sans mesure) adoptés comme condition pour se fier au robot ; retour arrière : retirer cette ligne.
+- 2026-12-09 : idée de Benjamin « Moteur seul » retenue (BenStudio Test joue un morceau fixe directement dans le moteur, sans écran ; ne remplace pas les tests par les écrans) ; placée par le plan Fable de débogage. Retour arrière : la retirer du plan.

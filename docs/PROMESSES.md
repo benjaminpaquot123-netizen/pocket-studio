@@ -92,3 +92,4 @@
 - [x] 2026-12-09 : BenStudio Test v26 sans les 5 scénarios réussis en v25 (grille sur le pad, retour du Pad Live, tuto en cours annoncé, Enregistrer en paysage, 3 rangées de pads en paysage) ; les 7 ratés et tous les autres restent : 107 scénarios. · tenu le 2026-12-09 (v26 envoyée, 1cb4fdb9e sur eq/bentest-v26 : 129 contrôles, 107 au robot ; entre dans l'intégration après la vague du tour 15).
 - [ ] 2026-12-09 : moteur_v21_loadburst passe au compteur de travail comme les tests de K2 (fini les chronos qui dépendent de la machine GitHub). État : après K2.
 - [ ] 2026-12-09 : tour 15 de testeurs IA : les mêmes 16 sièges que le tour 12 sur la v26, plus 12 sièges en roue libre (débutant, moyen, pro), Remix en priorité. État : moitiés A et B en cours, lot libre après K2.
+- [ ] 2026-12-09 : plan Fable pour déboguer plus vite, expliqué à Benjamin dès qu'il est fini.

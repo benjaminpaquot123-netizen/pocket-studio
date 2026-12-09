@@ -12,23 +12,26 @@ import java.util.Locale
 object Rapport {
     /** [nonConcluantes]: ended without a failure, but their last light is grey (not measured): never counted as passed (RV-R4). */
     /** [robot]: failed because of the robot, not the app (v21, D2): never in [ratees] nor [plantages]. */
-    data class Bilan(val reussies: Int, val ratees: Int, val plantages: Int, val restantes: Int, val nonConcluantes: Int = 0, val robot: Int = 0) {
+    /** [garde]: cut by the CPU guard (V26-03, lot R2-bis): its own count, never among [nonConcluantes]. */
+    data class Bilan(val reussies: Int, val ratees: Int, val plantages: Int, val restantes: Int, val nonConcluantes: Int = 0, val robot: Int = 0, val garde: Int = 0) {
         fun verdict(): String = buildList {
             add("$reussies réussie" + if (reussies > 1) "s" else "")
             add("$ratees ratée" + if (ratees > 1) "s" else "")
             add("$plantages plantage" + if (plantages > 1) "s" else "")
             if (robot > 0) add("$robot ratée" + (if (robot > 1) "s" else "") + " à cause du robot")
+            if (garde > 0) add("$garde coupée" + (if (garde > 1) "s" else "") + " par la garde")
             if (nonConcluantes > 0) add("$nonConcluantes non concluante" + if (nonConcluantes > 1) "s" else "")
             if (restantes > 0) add("$restantes pas faite" + if (restantes > 1) "s" else "")
         }.joinToString(", ")
     }
 
     /** « 34 verts, 2 oranges, 1 rouge » (and the inconclusive, the steps not done). */
-    data class BilanFeux(val verts: Int, val oranges: Int, val rouges: Int, val gris: Int, val restantes: Int) {
+    data class BilanFeux(val verts: Int, val oranges: Int, val rouges: Int, val gris: Int, val restantes: Int, val garde: Int = 0) {
         fun verdict(): String = buildList {
             add("$verts vert" + if (verts > 1) "s" else "")
             add("$oranges orange" + if (oranges > 1) "s" else "")
             add("$rouges rouge" + if (rouges > 1) "s" else "")
+            if (garde > 0) add("$garde coupée" + (if (garde > 1) "s" else "") + " par la garde")
             if (gris > 0) add("$gris non concluante" + if (gris > 1) "s" else "")
             if (restantes > 0) add("$restantes pas faite" + if (restantes > 1) "s" else "")
         }.joinToString(", ")
@@ -46,9 +49,15 @@ object Rapport {
     }
 
     fun bilanFeux(lines: List<Carnet.Ligne>, etapes: List<Etape>): BilanFeux {
-        val f = feux(lines, etapes).values
-        return BilanFeux(f.count { it == Feu.VERT }, f.count { it == Feu.ORANGE }, f.count { it == Feu.ROUGE }, f.count { it == Feu.GRIS }, f.count { it == null })
+        val all = feux(lines, etapes)
+        val garde = etapes.count { gardee(lines, it.name) }
+        val f = all.filterKeys { !gardee(lines, it) }.values
+        return BilanFeux(f.count { it == Feu.VERT }, f.count { it == Feu.ORANGE }, f.count { it == Feu.ROUGE }, f.count { it == Feu.GRIS }, f.count { it == null }, garde)
     }
+
+    /** V26-03 (lot R2-bis): [step] ended « coupé par la garde » (the CPU guard's cut, written by Passage): its own line. */
+    private fun gardee(lines: List<Carnet.Ligne>, step: String): Boolean =
+        lines.lastOrNull { it.step == step && it.kind in ENDS }?.let { it.kind == Carnet.REUSSI && it.text.startsWith(Feux.GARDE) } == true
 
     /** [step] lost its timing to an exit from the app: its lights do not count. */
     private fun faussee(lines: List<Carnet.Ligne>, step: String): Boolean {
@@ -74,7 +83,11 @@ object Rapport {
         val redPassed = etapes.count { last(it.name) == Carnet.REUSSI && it.name in rouges }
         val robot = etapes.filter { last(it.name).let { k -> k == Carnet.ECHEC || k == Carnet.PLANTAGE } && Reprise.causeRobot(lines, it.name) }.map { it.name }.toSet()
         val ends = etapes.filter { it.name !in robot }.map { last(it.name) }
-        return Bilan(passed.count { it.name !in gris }, ends.count { it == Carnet.ECHEC } + redPassed, ends.count { it == Carnet.PLANTAGE }, ends.count { it == null }, passed.count { it.name in gris }, robot.size)
+        val garde = passed.filter { gardee(lines, it.name) }.map { it.name }.toSet()
+        return Bilan(
+            passed.count { it.name !in gris && it.name !in garde }, ends.count { it == Carnet.ECHEC } + redPassed, ends.count { it == Carnet.PLANTAGE }, ends.count { it == null },
+            passed.count { it.name in gris && it.name !in garde }, robot.size, garde.size,
+        )
     }
 
     /**
@@ -99,6 +112,7 @@ object Rapport {
         val robot = ArrayList<Etape>()
         val ailleurs = ArrayList<Etape>()
         val gris = ArrayList<Etape>()
+        val garde = ArrayList<Etape>()
         var restantes = 0
         for (e in etapes) {
             val end = lines.lastOrNull { it.step == e.name && it.kind in ENDS }?.kind
@@ -110,6 +124,7 @@ object Rapport {
                     else -> aConfirmer += e
                 }
                 feux[e.name] == Feu.ROUGE -> bugs += e
+                gardee(lines, e.name) -> garde += e
                 feux[e.name] == Feu.GRIS -> (if (pourquoi(lines, e.name).orEmpty().contains(SortieSon.AILLEURS)) ailleurs else gris) += e
                 feux[e.name] == Feu.ORANGE -> { verts += e; oranges += e }
                 else -> verts += e
@@ -131,6 +146,7 @@ object Rapport {
                 cites(bugs) + ".",
         ) + listOfNotNull(
             aConfirmer.takeIf { it.isNotEmpty() }?.let { n(it.size, "rouge à confirmer", "rouges à confirmer") + " (raté une seule fois, peut-être pas l'appli)" + cites(it) + "." },
+            garde.takeIf { it.isNotEmpty() }?.let { n(it.size, "coupé", "coupés") + " par la garde (la charge du téléphone, pas un bug de l'appli)" + cites(it) + "." },
         ) + listOf(
             n(cote, "mis de côté", "mis de côté") + (
                 if (cote > 0) {
@@ -183,13 +199,13 @@ object Rapport {
             val end = lines.lastOrNull { it.step == e.name && it.kind in ENDS }
             val result = when (end?.kind) {
                 // H3: the result follows the light; a step that ended with a red light failed.
-                Carnet.REUSSI -> when (feux[e.name]) { Feu.GRIS -> "⚪ non concluant"; Feu.ROUGE -> "❌ ratée"; else -> "✅ réussie" }
+                Carnet.REUSSI -> if (gardee(lines, e.name)) "$CISEAUX ${Feux.GARDE}" else when (feux[e.name]) { Feu.GRIS -> "⚪ non concluant"; Feu.ROUGE -> "❌ ratée"; else -> "✅ réussie" }
                 Carnet.ECHEC -> if (feux[e.name] == Feu.GRIS) "⚪ $ROBOT" else "❌ ratée"
                 Carnet.PLANTAGE -> if (feux[e.name] == Feu.GRIS) "⚪ $ROBOT" else "💥 plantage"
                 else -> "pas faite"
             }
             val took = if (begin != null && end != null && end.kind != Carnet.PLANTAGE) "${(end.atMs - begin.atMs) / 1000} s" else ""
-            val light = if (tout) " ${feux[e.name]?.let { f -> PASTILLES.getValue(f) + " " + f.mot + (pourquoi(lines, e.name)?.let { " ($it)" } ?: "") } ?: ""} |" else ""
+            val light = if (!tout) "" else if (gardee(lines, e.name)) " $CISEAUX ${pourquoi(lines, e.name) ?: Feux.GARDE} |" else " ${feux[e.name]?.let { f -> PASTILLES.getValue(f) + " " + f.mot + (pourquoi(lines, e.name)?.let { " ($it)" } ?: "") } ?: ""} |"
             appendLine("| ${e.label} |$light $result | $took | ${end?.text.orEmpty().replace("|", "/").replace("\n", " ")} |")
         }
         QuestionsOreille.section(lines, etapes).takeIf { it.isNotEmpty() }?.let { appendLine(); append(it) }
@@ -235,6 +251,9 @@ object Rapport {
 
     /** Why a test the robot failed is grey. */
     const val ROBOT = "raté à cause du robot"
+
+    /** The guard's cut in the table (neither a grey nor an orange). */
+    private const val CISEAUX = "✂️"
 
     private val PASTILLES = mapOf(Feu.VERT to "🟢", Feu.ORANGE to "🟠", Feu.ROUGE to "🔴", Feu.GRIS to "⚪")
 

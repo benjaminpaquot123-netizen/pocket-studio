@@ -279,12 +279,16 @@ class Tour10BenTestTest {
         assertTrue(charge.jouerRecette("cpu", "scen=style:techno").startsWith("vérifié"))
         assertEquals(listOf(Feu.ORANGE, Feu.VERT), feux(c, "cpu"))
         assertTrue(c.lines().any { it.kind == Carnet.FEU && it.step == "cpu" && it.text == "orange;pire bloc vrai 92 %" })
-        // Another cause beside the load, a gap alone, a red block: still red.
-        for (why in listOf("orange;pire bloc vrai 92 %, plus long écart 3 blocs", "orange;plus long écart 3 blocs", "rouge;pire bloc vrai 160 %", "orange;lent")) {
+        // Another cause beside the load, a gap, a red block: still red (a gap stays the guard's cut, as before).
+        val attendus = mapOf(
+            "orange;pire bloc vrai 92 %, plus long écart 3 blocs" to Feu.GRIS, "orange;plus long écart 3 blocs" to Feu.GRIS,
+            "rouge;pire bloc vrai 160 %" to Feu.ROUGE, "orange;lent" to Feu.ROUGE,
+        )
+        for ((why, feu) in attendus) {
             val step = "x" + why.hashCode()
             val autre = joueur(e, c, deleguer = { s, _ -> c.add(Carnet.FEU, s, why); "fait" })
             assertTrue(why, runCatching { autre.jouerRecette(step, "scen=style:techno") }.isFailure)
-            assertEquals(why, Feu.ROUGE, feux(c, step).last())
+            assertEquals(why, feu, feux(c, step).last())
         }
     }
 

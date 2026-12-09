@@ -1,0 +1,50 @@
+Écran 144 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 139,42
+texte « Pro » @ 306,42
+bouton « A » ▾ @ 381,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 174  BPM » @ 73,114
+bouton « ? » @ 543,114
+bouton « Basse Synthé » @ 76,186
+bouton « Sub pur » @ 182,186
+bouton « Accords Nappe chaude » ⋮ @ 345,186
+icône ♪ « Son » @ 516,186
+image ← @ 10,187
+image → @ 577,187
+texte « Partie : A » @ 67,249
+dessin « Si2 » [coupé] @ 69,283
+dessin « Si♭2 » @ 69,301
+dessin « La2 » @ 69,323
+dessin « La♭2 » @ 69,345
+dessin « Sol2 » @ 69,367
+dessin « Sol♭2 » @ 69,389
+dessin « Fa2 » @ 69,411
+dessin « Mi2 » @ 69,433
+dessin « Mi♭2 » @ 69,455
+dessin « Ré2 » [coupé] @ 69,468
+dessin « Grille des notes : 24 notes » [coupé] @ 321,373
+icône (liste) « Chapitres » @ 444,519
+texte « Le riff Chapitre 8/17 · Étape 2/3 · 1/2 · Pro » @ 207,519
+icône ⌄ @ 531,519
+texte « À toi : crée la piste Mélodie (un « Supersaw ») et écris son riff : mesures 1 et 2 dans le piano roll, puis « Copier sur les mesures suivantes » : la réponse suit la grille, sur Ré♭ et Mi♭. » @ 294,654
+texte « ▸ Pourquoi ? » @ 294,750
+bouton ⊕ «   Créer la piste Mélodie » @ 294,813
+bouton ▶ «  Écouter l'exemple » @ 154,897
+bouton (œil) «  Montre-moi » @ 433,897
+icône ← «  Précédent » @ 107,978
+icône « Suivant  » → @ 493,978
+icône ↶ « Annuler » @ 69,1062
+icône ↷ « Rétablir » [désactivé] @ 175,1062
+bouton ▶ « le morceau » @ 288,1062
+texte « 174 Tempo » @ 407,1062
+icône (trois points reliés) « Partager » @ 519,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

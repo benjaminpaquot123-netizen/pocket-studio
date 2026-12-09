@@ -1,0 +1,41 @@
+Écran 247 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 178,42
+texte « Pro » @ 384,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 174  BPM » @ 73,114
+icône « Montée mes. 25/128 » ▾ @ 235,114
+bouton (flèches en boucle) [état « désactivé »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+bouton « Streaming · −14 LUFS » [désactivé, coupé] @ 176,148
+bouton « Club · −7,5 LUFS » [désactivé, coupé, sélectionné] @ 427,148
+bouton « Auto (Drum & bass) · −7,5 LUFS » [désactivé] @ 226,210
+bouton « Désactivée » [désactivé] @ 123,291
+texte « Fort, comme en club (−7,5 LUFS), mesuré sur le passage le plus fort. Ton style sonne déjà aussi fort : ici, Club et Auto visent le même volume. » @ 294,373
+texte « Fondu de fin » @ 104,441
+bouton « Aucun » [désactivé] @ 100,504
+bouton « Court (3 s) » [désactivé, sélectionné] @ 246,504
+bouton « Long (8 s) » [désactivé] @ 410,504
+bouton « Avancé Piste par piste · FLAC · 48 kHz · 256 kb/s » ⌄ @ 294,589
+texte « Fabrication du son · 100 % » @ 174,654
+dessin « Fabrication du son · 100 % » [à 100 %] @ 294,693
+bouton « Annuler » @ 294,753
+icône (liste) « Chapitres » @ 444,879
+texte « Exporte ton morceau Chapitre 17/17 · Étape 2/2 · Pro » @ 207,879
+icône ⌃ @ 531,879
+icône « À toi : exporte ton morceau et partage-le. Lire » ⌃ @ 294,978
+icône ↶ « Annuler » @ 69,1062
+icône ↷ « Rétablir » [désactivé] @ 175,1062
+bouton ▶ « le morceau » @ 288,1062
+texte « 174 Tempo » @ 407,1062
+icône (trois points reliés) « Partager » @ 519,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

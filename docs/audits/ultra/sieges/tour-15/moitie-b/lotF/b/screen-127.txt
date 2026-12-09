@@ -1,0 +1,59 @@
+Écran 127 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 139,42
+texte « Pro » @ 306,42
+bouton « A » ▾ @ 381,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 174  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Voix Micro » [coupé] @ 40,186
+onglet « Remix Séparer » @ 133,186
+bouton « Basse Synthé » @ 266,186
+bouton « Sub pur » ⋮ @ 394,186
+icône ♪ « Son » @ 516,186
+image ← @ 10,187
+image → @ 577,187
+texte « Partie : A » @ 67,249
+dessin « Fa1 » [coupé] @ 69,273
+dessin « Mi1 » @ 69,288
+dessin « Mi♭1 » @ 69,310
+dessin « Ré1 » @ 69,332
+dessin « Ré♭1 » @ 69,354
+texte « Do1 » @ 69,376
+dessin « Si0 » @ 69,398
+dessin « Si♭0 » @ 69,420
+dessin « La0 » @ 69,442
+dessin « La♭0 » @ 69,464
+dessin « Sol0 » @ 69,486
+dessin « Sol♭0 » @ 69,508
+dessin « Fa0 » @ 69,530
+dessin « Mi0 » @ 69,552
+dessin « Mi♭0 » @ 69,574
+dessin « Ré0 » @ 69,596
+dessin « Ré♭0 » @ 69,618
+texte « Do0 » @ 69,640
+dessin « Grille des notes : 20 notes » [coupé] @ 321,460
+icône (liste) « Chapitres » @ 444,699
+texte « Le son de la basse Chapitre 6/17 · Étape 2/3 · 2/2 · Pro » @ 207,699
+icône ⌄ @ 531,699
+image (coupe) @ 57,816
+texte « Bravo, c'est réussi ! » @ 192,789
+texte « Écoute ton résultat, puis touche « Étape suivante » quand tu veux. » @ 319,831
+icône ← « Précédent » @ 60,975
+bouton ▶ «  Écouter ton résultat » @ 181,975
+bouton ▶ «  Écouter l'exemple » @ 337,975
+bouton → « Étape suivante  » @ 493,975
+icône ↶ « Annuler » @ 69,1062
+icône ↷ « Rétablir » [désactivé] @ 175,1062
+bouton ▶ « le morceau » @ 288,1062
+texte « 174 Tempo » @ 407,1062
+icône (trois points reliés) « Partager » @ 519,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

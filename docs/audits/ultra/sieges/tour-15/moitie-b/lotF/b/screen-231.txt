@@ -1,0 +1,53 @@
+Écran 231 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 178,42
+texte « Pro » @ 384,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 174  BPM » @ 73,114
+icône « Montée mes. 25/128 » ▾ @ 235,114
+bouton (flèches en boucle) [état « désactivé »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+texte « Glisse un fader pour le volume ; touche le nom d'une piste pour ses effets et ses courbes. » [coupé] @ 294,165
+texte « Basse » [coupé] @ 46,244
+bouton (haut-parleur et ondes) [coupé, allumé, état « activé »] @ 19,327
+bouton (casque) [état « désactivé »] @ 51,327
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 42,410] @ 42,477
+texte « Sub » @ 144,244
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 117,327
+bouton (casque) [état « désactivé »] @ 171,327
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 144,410] @ 144,477
+texte « Accords » @ 264,244
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 237,327
+bouton (casque) [état « désactivé »] @ 291,327
+curseur [coupé, état « -4,9 dB », à 60 %, poignée @ 264,454] @ 264,477
+texte « Mélodie » @ 384,244
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 357,327
+bouton (casque) [état « désactivé »] @ 411,327
+curseur [coupé, état « -4,9 dB », à 60 %, poignée @ 384,454] @ 384,477
+texte « Remix » @ 504,244
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 477,327
+bouton (casque) [état « désactivé »] @ 531,327
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 504,410] @ 504,477
+texte « Le mix Chapitre 15/17 · Étape 2/3 · Pro » @ 207,636
+icône (liste) « Chapitres » @ 444,636
+icône ⌄ @ 531,636
+texte « Repère : pendant le Drop, les vu-mètres du Mixeur ne doivent pas rester dans le rouge. Si une piste rougit, baisse son fader. » @ 294,753
+texte « ▸ Pourquoi ? » @ 294,831
+bouton ✓ «   J'ai compris » @ 294,894
+icône ← «  Précédent » @ 107,978
+icône « Suivant  » → @ 493,978
+icône ↶ « Annuler » @ 69,1062
+icône ↷ « Rétablir » [désactivé] @ 175,1062
+bouton ▶ « le morceau » @ 288,1062
+texte « 174 Tempo » @ 407,1062
+icône (trois points reliés) « Partager » @ 519,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

@@ -1,0 +1,57 @@
+Écran 110 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 139,42
+texte « Pro » @ 306,42
+bouton « A » ▾ @ 381,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 174  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Batterie 16 pads » [coupé] @ 28,186
+onglet « Voix Micro » @ 99,186
+onglet « Remix Séparer » @ 229,186
+bouton « Basse Synthé » ⋮ @ 380,186
+icône ♪ « Son » @ 516,186
+image ← @ 10,187
+image → @ 577,187
+texte « Partie : A » @ 67,249
+bouton « Accords » @ 109,321
+bouton « Basse en fantôme » @ 296,321
+texte « En rythme 50 % » [coupé] @ 480,321
+bouton « Basse · mesure 2/8 Encore 2 notes en pointillé à toucher » @ 294,402
+texte « mes. » @ 69,459
+bouton « 2 » @ 321,471
+dessin « Sol♭2 » [coupé] @ 69,511
+dessin « Fa2 » @ 69,529
+dessin « Mi2 » @ 69,551
+dessin « Mi♭2 » @ 69,573
+dessin « Ré2 » @ 69,595
+dessin « Ré♭2 » @ 69,617
+texte « Do2 » @ 69,639
+dessin « Si1 » @ 69,661
+dessin « Si♭1 » @ 69,683
+dessin « La1 » @ 69,705
+dessin « La♭1 » @ 69,727
+dessin « Sol1 » @ 69,749
+dessin « Sol♭1 » @ 69,771
+dessin « Fa1 » @ 69,793
+dessin « Mi1 » @ 69,815
+dessin « Mi♭1 » [coupé] @ 69,828
+dessin « Grille des notes : 3 notes » [coupé] @ 321,667
+icône (liste) « Chapitres » @ 444,879
+texte « La basse Chapitre 5/17 · Étape 2/2 · 2/2 · Pro » @ 207,879
+icône ⌃ @ 531,879
+icône « À toi : crée la piste Basse (son « Basse reese », effet « Pompe » déjà sur sa tranche). Écris les mesures 1 et 2 dans le piano roll (Fa tenu, puis Fa et le saut d'octave), puis « Copier sur les mesures suivantes » : les mesures 3 et 4 descendent sur Ré♭ et Mi♭, les accords VI et VII. Lire » ⌃ @ 294,978
+icône ↶ « Annuler » @ 69,1062
+icône ↷ « Rétablir » [désactivé] @ 175,1062
+bouton ▶ « le morceau » @ 288,1062
+texte « 174 Tempo » @ 407,1062
+icône (trois points reliés) « Partager » @ 519,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

@@ -1,0 +1,43 @@
+Écran 211 (588x1278)
+dessin @ 294,36
+texte « Batterie » @ 248,108
+texte « Fermer » @ 509,108
+bouton « Muet » @ 74,189
+bouton « Solo » @ 185,189
+texte « Volume » @ 253,258
+texte « +0,0 dB » @ 523,258
+curseur [état « +0,0 dB », à 80 %, poignée @ 452,327] @ 294,327
+texte « Place » @ 55,400
+bouton « ? » @ 107,399
+texte « Centre » @ 530,399
+curseur [état « Centre », à 50 %, poignée @ 294,472] @ 294,472
+bouton (barres de son) «  Ce qui joue » @ 156,559
+bouton (courbe) «  Courbes » @ 432,559
+bouton (étincelles) «  Effets du pad » @ 294,646
+texte « Effets » @ 53,712
+texte « Effets en place : 3 sur 8 » @ 144,757
+bouton « 1. Compresseur » @ 294,814
+icône ⏻ @ 312,886
+icône ⌃ [désactivé] @ 384,886
+icône ⌄ @ 456,886
+icône ✕ @ 528,886
+texte « Joue dans : » @ 77,964
+bouton « Tout » [sélectionné] @ 186,964
+bouton « B · Intro » @ 307,964
+bouton « C · Montée » @ 459,964
+bouton « D · Drop » [coupé] @ 556,964
+bouton « 2. Saturation » @ 150,1042
+icône ⏻ @ 312,1042
+icône ⌃ @ 384,1042
+icône ⌄ @ 456,1042
+icône ✕ @ 528,1042
+bouton « Tout » [sélectionné] @ 186,1120
+bouton « B · Intro » @ 307,1120
+bouton « C · Montée » @ 459,1120
+bouton « D · Drop » [coupé] @ 556,1120
+texte « Joue dans : » @ 77,1120
+bouton « 3. Écrêteur doux » @ 294,1198
+icône ⏻ [coupé] @ 312,1259
+icône ⌃ [coupé] @ 384,1259
+icône ⌄ [désactivé, coupé] @ 456,1259
+icône ✕ [coupé] @ 528,1259

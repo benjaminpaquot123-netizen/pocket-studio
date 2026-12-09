@@ -1,0 +1,48 @@
+Écran 156 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 139,42
+texte « Pro » @ 306,42
+bouton « A » ▾ @ 381,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 174  BPM » @ 73,114
+bouton « ? » @ 543,114
+bouton « Sub pur » [coupé] @ 53,186
+bouton « Accords Nappe chaude » @ 187,186
+bouton « Mélodie Pluck » ⋮ @ 372,186
+icône ♪ « Son » @ 516,186
+image ← @ 10,187
+image → @ 577,187
+texte « Partie : A » @ 67,249
+dessin « Sol4 » [coupé] @ 69,279
+dessin « Sol♭4 » @ 69,293
+dessin « Fa4 » @ 69,315
+dessin « Mi4 » @ 69,337
+dessin « Mi♭4 » @ 69,359
+dessin « Ré4 » @ 69,381
+dessin « Ré♭4 » @ 69,403
+texte « Do4 » @ 69,425
+dessin « Si3 » [coupé] @ 69,444
+dessin « Grille des notes : 32 notes » [coupé] @ 321,364
+icône (liste) « Chapitres » @ 444,501
+texte « Le riff Chapitre 8/17 · Étape 3/3 · Pro » @ 207,501
+icône ⌄ @ 531,501
+texte « À toi : dans Mix, touche le nom de la piste « Mélodie », puis monte « Envoi écho » : chaque note se répète en rythme, le riff paraît plus large. » @ 294,636
+bouton (doigt qui touche) «   Y aller » @ 294,813
+bouton ▶ «  Écouter l'exemple » @ 154,897
+bouton (œil) «  Montre-moi » @ 433,897
+icône ← «  Précédent » @ 107,978
+icône « Suivant  » → @ 493,978
+icône ↶ « Annuler » @ 69,1062
+icône ↷ « Rétablir » [désactivé] @ 175,1062
+bouton ▶ « le morceau » @ 288,1062
+texte « 174 Tempo » @ 407,1062
+icône (trois points reliés) « Partager » @ 519,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

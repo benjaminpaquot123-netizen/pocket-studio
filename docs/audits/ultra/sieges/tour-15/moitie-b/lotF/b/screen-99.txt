@@ -1,0 +1,56 @@
+Écran 99 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 139,42
+texte « Pro » @ 306,42
+bouton « A » ▾ @ 381,42
+icône ● @ 456,42
+bouton ■ « cette partie » @ 535,42
+bouton « 174  BPM » @ 73,114
+icône (flèches en boucle) « A en boucle mes. 1/2 » [désactivé] @ 252,114
+bouton « ? » @ 543,114
+onglet « Batterie 16 pads » [sélectionné] @ 81,183
+onglet « Voix Micro » @ 215,183
+onglet « Remix Séparer » @ 345,183
+bouton + «  Piste » @ 493,183
+image → @ 577,184
+image ▾ @ 0,0
+texte « Cymbale » @ 104,236
+bouton « 1 » [état « vide »] @ 70,305
+bouton [état « vide »] @ 133,305
+bouton [état « coup, force 100 % »] @ 197,306
+bouton [état « vide »] @ 261,306
+bouton « 2 » [état « vide »] @ 325,306
+bouton [état « vide »] @ 389,306
+bouton [état « coup, force 100 % »] @ 453,306
+bouton [état « vide »] @ 517,306
+bouton « 3 » [état « vide »] @ 70,383
+bouton [état « vide »] @ 133,383
+bouton [état « coup, force 100 % »] @ 197,383
+bouton [état « vide »] @ 261,383
+bouton « 4 » [état « vide »] @ 325,383
+bouton [état « vide »] @ 389,383
+bouton [état « coup, force 100 % »] @ 453,383
+bouton [état « vide »] @ 517,383
+icône (liste) « Chapitres » @ 444,465
+texte « Charleys, percussions et ride Chapitre 4/17 · Étape 5/5 · Pro » @ 207,465
+icône ⌄ @ 531,465
+texte « Ton résultat est entendu. Écoute maintenant l'exemple pour finir l'étape. » @ 294,558
+texte « Écoute toute ta batterie quelques secondes, puis celle de l'exemple. » @ 294,633
+texte « ▸ Pourquoi ? » @ 294,693
+bouton ■ «   Arrêter » @ 294,813
+bouton ▶ «  Écouter l'exemple » @ 294,897
+icône ← «  Précédent » @ 107,978
+icône « Suivant  » → @ 493,978
+icône ↶ « Annuler » @ 69,1062
+icône ↷ « Rétablir » [désactivé] @ 175,1062
+bouton ■ « le morceau » @ 288,1062
+texte « 174 Tempo » @ 407,1062
+icône (trois points reliés) « Partager » @ 519,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

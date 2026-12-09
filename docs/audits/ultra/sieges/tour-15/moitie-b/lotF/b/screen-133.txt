@@ -1,0 +1,37 @@
+Écran 133 (588x1278)
+dessin @ 294,36
+texte « Basse » @ 248,108
+texte « Fermer » @ 509,108
+bouton « Muet » @ 74,189
+bouton « Solo » @ 185,189
+texte « Volume » @ 253,258
+texte « +0,0 dB » @ 523,258
+curseur [état « +0,0 dB », à 80 %, poignée @ 452,327] @ 294,327
+texte « Place » @ 55,400
+bouton « ? » @ 107,399
+texte « Centre » @ 530,399
+curseur [état « Centre », à 50 %, poignée @ 294,472] @ 294,472
+bouton (barres de son) «  Ce qui joue » @ 156,559
+bouton (courbe) «  Courbes » @ 432,559
+texte « Effets » @ 53,625
+texte « Effets en place : 3 sur 8 » @ 144,670
+icône ⏻ @ 312,727
+icône ⌃ [désactivé] @ 384,727
+icône ⌄ @ 456,727
+icône ✕ @ 528,727
+bouton « 1. Distorsion » @ 150,727
+bouton « 2. OTT multibande » @ 294,805
+icône ⏻ @ 312,877
+icône ⌃ @ 384,877
+icône ⌄ @ 456,877
+icône ✕ @ 528,877
+bouton « 3. EQ paramétrique » @ 294,955
+icône ⏻ @ 312,1027
+icône ⌃ @ 384,1027
+icône ⌄ [désactivé] @ 456,1027
+icône ✕ @ 528,1027
+bouton ✕ «   Fermer la liste des effets » @ 294,1105
+texte « Touche les effets voulus, ils s'ajoutent à la suite, dans l'ordre. » @ 294,1174
+texte « Distorsion & couleur » @ 129,1225
+bouton + « Égaliseur » [coupé] @ 109,1269
+bouton + « Saturation » [coupé] @ 293,1269

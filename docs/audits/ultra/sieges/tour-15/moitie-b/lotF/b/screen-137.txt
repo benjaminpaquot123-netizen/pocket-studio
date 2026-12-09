@@ -1,0 +1,50 @@
+Écran 137 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 178,42
+texte « Pro » @ 384,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 174  BPM » @ 73,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+bouton « ? » @ 148,195
+icône (étincelles) «  Effets du pad » @ 456,196
+texte « Volumes » @ 81,196
+texte « Glisse un fader pour le volume ; touche le nom d'une piste pour ses effets et ses courbes. » @ 294,250
+texte « Batterie » @ 84,335
+bouton (haut-parleur et ondes) [coupé, allumé, état « activé »] @ 57,411
+bouton (casque) [coupé, état « désactivé »] @ 111,411
+texte « Acid 303 » @ 204,335
+bouton (haut-parleur et ondes) [coupé, allumé, état « activé »] @ 177,411
+bouton (casque) [coupé, état « désactivé »] @ 231,411
+texte « Basse » @ 324,335
+bouton (haut-parleur et ondes) [coupé, allumé, état « activé »] @ 297,411
+bouton (casque) [coupé, état « désactivé »] @ 351,411
+texte « Sub » @ 444,335
+bouton (haut-parleur et ondes) [coupé, allumé, état « activé »] @ 417,411
+bouton (casque) [coupé, état « désactivé »] @ 471,411
+texte « Remix » [coupé] @ 517,335
+bouton (haut-parleur et ondes) [coupé, allumé, état « activé »] @ 517,411
+icône (liste) « Chapitres » @ 444,483
+texte « Les accords Chapitre 7/17 · Étape 1/2 · 1/2 · Pro » @ 207,483
+icône ⌄ @ 531,483
+texte « À toi : crée la piste Accords (une nappe). « Accords » pose la triade d'un toucher : Fa mineur à la mesure 1, puis « Copier sur les mesures suivantes » : Fa m, Fa m, Ré♭, Mi♭ (i i VI VII). » @ 294,636
+texte « ▸ Pourquoi ? » @ 294,750
+bouton ⊕ «   Créer la piste Accords » @ 294,813
+bouton ▶ «  Écouter l'exemple » @ 154,897
+bouton (œil) «  Montre-moi » @ 433,897
+icône ← «  Précédent » @ 107,978
+icône « Suivant  » → @ 493,978
+icône ↶ « Annuler » @ 69,1062
+icône ↷ « Rétablir » [désactivé] @ 175,1062
+bouton ▶ « le morceau » @ 288,1062
+texte « 174 Tempo » @ 407,1062
+icône (trois points reliés) « Partager » @ 519,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

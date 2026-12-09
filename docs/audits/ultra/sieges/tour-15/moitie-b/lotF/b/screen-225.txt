@@ -1,0 +1,53 @@
+Écran 225 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 178,42
+texte « Pro » @ 384,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 174  BPM » @ 73,114
+icône « Montée mes. 25/128 » ▾ @ 235,114
+bouton (flèches en boucle) [état « désactivé »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+icône ← [désactivé] @ 90,182
+icône → @ 283,182
+texte « mes. 1 à 64 » @ 186,182
+texte « Dessine au doigt ; deux touches rapides effacent un point. « Lisser » adoucit un trait tremblé, « Annuler » le défait. » @ 294,281
+texte « 18,0 kHz » @ 94,355
+texte « 849 Hz » @ 97,445
+texte « 40 Hz » @ 103,536
+texte « mesure » @ 93,586
+texte « 1 » @ 145,584
+texte « 9 » @ 197,584
+texte « 17 » @ 250,584
+texte « 25 » @ 302,584
+texte « 33 » @ 352,584
+texte « 41 » @ 400,584
+texte « 49 » @ 451,584
+texte « 57 » @ 500,584
+texte « partie » @ 93,617
+texte « B · Intro » @ 183,617
+texte « C · Montée » @ 315,617
+texte « D · Drop » @ 381,617
+titre « SORTIE GÉNÉRALE » @ 182,728
+bouton « ? » @ 301,728
+texte « Volume : — » @ 294,774
+texte « Volume général » [coupé] @ 253,830
+icône (liste) « Chapitres » @ 444,879
+texte « Les effets Chapitre 14/17 · Fait · Pro » @ 207,879
+icône ⌃ @ 531,879
+icône (coupe) « Bravo, chapitre fini ! » @ 176,978
+icône « Chapitre suivant » → @ 449,978
+icône ↶ « Annuler » @ 69,1062
+icône ↷ « Rétablir » [désactivé] @ 175,1062
+bouton ▶ « le morceau » @ 288,1062
+texte « 174 Tempo » @ 407,1062
+icône (trois points reliés) « Partager » @ 519,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

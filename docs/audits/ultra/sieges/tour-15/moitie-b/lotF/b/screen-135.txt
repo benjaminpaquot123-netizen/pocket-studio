@@ -1,0 +1,44 @@
+Écran 135 (588x1278)
+— au-dessus : dialogue —
+image (rond coché) @ 185,48
+texte « Bravo, c'est réussi ! » @ 314,48
+— dessous —
+dessin @ 294,36
+texte « Basse » @ 248,108
+texte « Fermer » @ 509,108
+icône ⏻ @ 312,189
+icône ⌃ @ 384,189
+icône ⌄ @ 456,189
+icône ✕ @ 528,189
+bouton « 4. Pompe » [sélectionné] @ 150,267
+icône ⏻ @ 312,267
+icône ⌃ @ 384,267
+icône ⌄ [désactivé] @ 456,267
+icône ✕ @ 528,267
+texte « Profondeur » @ 266,324
+texte « 70 % » @ 536,324
+curseur [état « 70 % », à 70 %, poignée @ 399,375] @ 294,375
+texte « Relâche » @ 254,426
+texte « 135 ms » @ 524,426
+curseur [état « 135 ms », à 40 %, poignée @ 241,477] @ 294,477
+texte « Déclenche » @ 221,528
+texte « Grosse caisse » @ 491,528
+curseur [état « Grosse caisse », à 0 %, poignée @ 30,579] @ 294,579
+texte « Réagit à » @ 185,630
+texte « Les coups de la grille » @ 455,630
+curseur [état « Les coups de la grille », à 0 %, poignée @ 30,681] @ 294,681
+bouton ✕ «   Fermer la liste des effets » @ 294,759
+texte « Touche les effets voulus, ils s'ajoutent à la suite, dans l'ordre. » @ 294,828
+texte « Distorsion & couleur » @ 129,879
+bouton + « Égaliseur » @ 109,939
+bouton + « Saturation » @ 293,939
+bouton + « Bitcrusher » @ 114,1014
+bouton + « EQ paramétrique » @ 335,1014
+bouton + « Vieux vinyle » @ 123,1089
+bouton + « Talkie-walkie » @ 338,1089
+bouton + « Distorsion » @ 114,1164
+bouton + « Basse audible » @ 321,1164
+texte « Filtres & mouvement » @ 129,1224
+bouton + « Chorus » [coupé] @ 98,1269
+bouton + « Filtre » [coupé] @ 243,1269
+bouton + « Flanger » [coupé] @ 390,1269

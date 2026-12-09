@@ -1,42 +1,270 @@
-Starting a Gradle Daemon, 4 stopped Daemons could not be reused, use --status for details
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=36781 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=
+Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock
+Starting a Gradle Daemon, 7 stopped Daemons could not be reused, use --status for details
 Calculating task graph as no cached configuration is available for tasks: :app:testDebugUnitTest --tests com.pocketstudio.app.human.HumanTesterA --tests com.pocketstudio.app.human.HumanTesterB --tests com.pocketstudio.app.human.HumanTesterC --rerun
+> Task :app:preBuild UP-TO-DATE
+> Task :project-model:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugBuildConfig UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :engine:preBuild UP-TO-DATE
+> Task :engine:preDebugBuild UP-TO-DATE
+> Task :engine:processDebugNavigationResources UP-TO-DATE
+> Task :separation:preBuild UP-TO-DATE
+> Task :separation:preDebugBuild UP-TO-DATE
+> Task :project-model:processResources UP-TO-DATE
+> Task :ui-components:preBuild UP-TO-DATE
+> Task :ui-components:preDebugBuild UP-TO-DATE
+> Task :separation:processDebugNavigationResources UP-TO-DATE
+> Task :ui-components:processDebugNavigationResources UP-TO-DATE
+> Task :engine:generateDebugResources UP-TO-DATE
+> Task :engine:packageDebugResources UP-TO-DATE
+> Task :engine:parseDebugLocalResources UP-TO-DATE
+> Task :project-model:compileKotlin UP-TO-DATE
+> Task :project-model:compileJava NO-SOURCE
+> Task :engine:generateDebugRFile UP-TO-DATE
+> Task :project-model:classes UP-TO-DATE
+> Task :project-model:jar UP-TO-DATE
+> Task :engine:javaPreCompileDebug UP-TO-DATE
+> Task :separation:generateDebugResources UP-TO-DATE
+> Task :separation:packageDebugResources UP-TO-DATE
+> Task :separation:parseDebugLocalResources UP-TO-DATE
+> Task :separation:generateDebugRFile UP-TO-DATE
+> Task :engine:compileDebugKotlin UP-TO-DATE
+> Task :engine:compileDebugJavaWithJavac NO-SOURCE
+> Task :engine:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :separation:compileDebugKotlin UP-TO-DATE
+> Task :separation:javaPreCompileDebug UP-TO-DATE
+> Task :ui-components:generateDebugResources UP-TO-DATE
+> Task :ui-components:packageDebugResources UP-TO-DATE
+> Task :separation:compileDebugJavaWithJavac NO-SOURCE
+> Task :ui-components:parseDebugLocalResources UP-TO-DATE
+> Task :separation:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :ui-components:javaPreCompileDebug UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :engine:writeDebugAarMetadata UP-TO-DATE
+> Task :ui-components:generateDebugRFile UP-TO-DATE
+> Task :separation:writeDebugAarMetadata UP-TO-DATE
+> Task :app:processDebugNavigationResources UP-TO-DATE
+> Task :ui-components:writeDebugAarMetadata UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:generateDebugRFile UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:compileDebugNavigationResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :engine:extractDeepLinksDebug UP-TO-DATE
+> Task :engine:processDebugManifest UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :ui-components:compileDebugKotlin UP-TO-DATE
+> Task :separation:extractDeepLinksDebug UP-TO-DATE
+> Task :ui-components:compileDebugJavaWithJavac NO-SOURCE
+> Task :ui-components:extractDeepLinksDebug UP-TO-DATE
+> Task :separation:processDebugManifest UP-TO-DATE
+> Task :ui-components:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :engine:mapDebugSourceSetPaths UP-TO-DATE
+> Task :ui-components:processDebugManifest UP-TO-DATE
+> Task :engine:compileDebugLibraryResources UP-TO-DATE
+> Task :separation:mapDebugSourceSetPaths UP-TO-DATE
+> Task :separation:compileDebugLibraryResources UP-TO-DATE
+> Task :ui-components:mapDebugSourceSetPaths UP-TO-DATE
+> Task :ui-components:compileDebugLibraryResources UP-TO-DATE
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :app:defaultSounds UP-TO-DATE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :engine:generateDebugAssets UP-TO-DATE
+> Task :engine:mergeDebugAssets UP-TO-DATE
+> Task :separation:generateDebugAssets UP-TO-DATE
+> Task :separation:mergeDebugAssets UP-TO-DATE
+> Task :ui-components:generateDebugAssets UP-TO-DATE
+> Task :ui-components:mergeDebugAssets UP-TO-DATE
+> Task :app:compileDebugKotlin UP-TO-DATE
+> Task :app:compileDebugJavaWithJavac UP-TO-DATE
+> Task :app:mergeDebugAssets UP-TO-DATE
+> Task :engine:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :engine:processDebugJavaRes UP-TO-DATE
+> Task :separation:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :app:processDebugJavaRes UP-TO-DATE
+> Task :separation:processDebugJavaRes UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :ui-components:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :ui-components:processDebugJavaRes UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:mergeDebugUnitTestManifest UP-TO-DATE
+> Task :app:processDebugUnitTestManifest UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :app:bundleDebugClassesToCompileJar UP-TO-DATE
+> Task :app:packageDebugUnitTestForUnitTest UP-TO-DATE
+> Task :app:bundleDebugClassesToRuntimeJar UP-TO-DATE
+> Task :app:generateDebugUnitTestConfig UP-TO-DATE
+> Task :app:compileDebugUnitTestKotlin UP-TO-DATE
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processDebugUnitTestJavaRes UP-TO-DATE
 
-[Incubating] Problems report is available at: file:///home/user/fx-int/build/reports/problems/problems-report.html
+> Task :app:benchRenderConfigure
+-- The C compiler identification is GNU 13.3.0
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Engine submodules missing: git submodule update --init --depth=1 -- engine/third_party
+Submodule 'engine/third_party/DaisySP' (https://github.com/electro-smith/DaisySP) registered for path 'engine/third_party/DaisySP'
+Submodule 'engine/third_party/Open303' (https://github.com/RobinSchmidt/Open303) registered for path 'engine/third_party/Open303'
+Submodule 'engine/third_party/TinySoundFont' (https://github.com/schellingb/TinySoundFont) registered for path 'engine/third_party/TinySoundFont'
+Submodule 'engine/third_party/libsamplerate' (https://github.com/libsndfile/libsamplerate) registered for path 'engine/third_party/libsamplerate'
+Submodule 'engine/third_party/signalsmith-linear' (https://github.com/Signalsmith-Audio/linear) registered for path 'engine/third_party/signalsmith-linear'
+Submodule 'engine/third_party/signalsmith-stretch' (https://github.com/Signalsmith-Audio/signalsmith-stretch) registered for path 'engine/third_party/signalsmith-stretch'
+Cloning into '/home/user/fx-int/engine/third_party/DaisySP'...
+Cloning into '/home/user/fx-int/engine/third_party/Open303'...
+Cloning into '/home/user/fx-int/engine/third_party/TinySoundFont'...
+Cloning into '/home/user/fx-int/engine/third_party/libsamplerate'...
+Cloning into '/home/user/fx-int/engine/third_party/signalsmith-linear'...
+Cloning into '/home/user/fx-int/engine/third_party/signalsmith-stretch'...
+Submodule path 'engine/third_party/DaisySP': checked out '2c72eaf9eac5fc0dca1919d65d606da907832618'
+Submodule path 'engine/third_party/Open303': checked out '313bf0d9ade7c1dcb6b3a74f5ea1780a29d70074'
+From https://github.com/schellingb/TinySoundFont
+ * branch            853a0a171759f1ddba0de1442133a75912bbeffa -> FETCH_HEAD
+Submodule path 'engine/third_party/TinySoundFont': checked out '853a0a171759f1ddba0de1442133a75912bbeffa'
+From https://github.com/libsndfile/libsamplerate
+ * branch            c96f5e3de9c4488f4e6c97f59f5245f22fda22f7 -> FETCH_HEAD
+Submodule path 'engine/third_party/libsamplerate': checked out 'c96f5e3de9c4488f4e6c97f59f5245f22fda22f7'
+From https://github.com/Signalsmith-Audio/linear
+ * branch            de55e6a50ffcf6f8f43f649692d94691c7025151 -> FETCH_HEAD
+Submodule path 'engine/third_party/signalsmith-linear': checked out 'de55e6a50ffcf6f8f43f649692d94691c7025151'
+From https://github.com/Signalsmith-Audio/signalsmith-stretch
+ * branch            a670068d9aeb64913331d5cc29337b19a457a7df -> FETCH_HEAD
+Submodule path 'engine/third_party/signalsmith-stretch': checked out 'a670068d9aeb64913331d5cc29337b19a457a7df'
+-- Configuring done (9.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/user/fx-int/build/bench-tools
 
-FAILURE: Build failed with an exception.
+> Task :app:benchRenderTool
+[  0%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/src/main/cpp/core/AudioTracks.cpp.o
+[  1%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/src/main/cpp/core/ClipLauncher.cpp.o
+[  3%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/src/main/cpp/core/Analysis.cpp.o
+[  2%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/src/main/cpp/core/AcidTrack.cpp.o
+[  4%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/src/main/cpp/core/DrumKit.cpp.o
+[  5%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/src/main/cpp/core/Effects.cpp.o
+[  6%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/src/main/cpp/core/Engine.cpp.o
+[  6%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/src/main/cpp/core/ExtraEffects.cpp.o
+[  8%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/src/main/cpp/core/FreeKicks.cpp.o
+[  9%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/src/main/cpp/core/LiveEffects.cpp.o
+[ 10%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/src/main/cpp/core/MasterChain.cpp.o
+[ 11%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/src/main/cpp/core/Mixer.cpp.o
+[ 11%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/src/main/cpp/core/MultiSampler.cpp.o
+[ 12%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/src/main/cpp/core/NoteTrack.cpp.o
+[ 13%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/src/main/cpp/core/OfflineRenderer.cpp.o
+[ 15%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/src/main/cpp/core/OnsetDetector.cpp.o
+[ 16%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/src/main/cpp/core/PlaitsSynth.cpp.o
+[ 16%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/src/main/cpp/core/PlateReverb.cpp.o
+[ 17%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/src/main/cpp/core/RoundTripMeter.cpp.o
+[ 18%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/src/main/cpp/core/Sample.cpp.o
+[ 19%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/src/main/cpp/core/SampleInstrument.cpp.o
+[ 19%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/src/main/cpp/core/Sampler.cpp.o
+[ 20%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/src/main/cpp/core/SoundFontPlayer.cpp.o
+[ 22%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/src/main/cpp/core/SpeakerKick.cpp.o
+[ 23%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/src/main/cpp/core/StemPlayer.cpp.o
+[ 24%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/src/main/cpp/core/Synth.cpp.o
+[ 24%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/src/main/cpp/core/TimeStretch.cpp.o
+[ 25%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/src/main/cpp/core/WavWriter.cpp.o
+[ 26%] Building C object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/src/main/cpp/core/ps_rand.c.o
+[ 27%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/DaisySP/Source/Drums/analogbassdrum.cpp.o
+[ 29%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/DaisySP/Source/Drums/analogsnaredrum.cpp.o
+[ 29%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/DaisySP/Source/Drums/hihat.cpp.o
+[ 30%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/DaisySP/Source/Drums/synthbassdrum.cpp.o
+[ 31%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/DaisySP/Source/Drums/synthsnaredrum.cpp.o
+[ 32%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/DaisySP/Source/Filters/svf.cpp.o
+[ 33%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/DaisySP/Source/Filters/ladder.cpp.o
+[ 33%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/DaisySP/Source/Control/adsr.cpp.o
+[ 34%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/DaisySP/Source/Synthesis/oscillator.cpp.o
+[ 36%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/DaisySP/Source/Effects/chorus.cpp.o
+[ 37%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/DaisySP/Source/Effects/overdrive.cpp.o
+[ 38%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/Open303/Source/DSPCode/GlobalFunctions.cpp.o
+[ 38%] Building C object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/Open303/Source/DSPCode/fft4g.c.o
+[ 39%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/Open303/Source/DSPCode/rosic_AcidPattern.cpp.o
+[ 40%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/Open303/Source/DSPCode/rosic_AcidSequencer.cpp.o
+[ 41%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/Open303/Source/DSPCode/rosic_AnalogEnvelope.cpp.o
+[ 43%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/Open303/Source/DSPCode/rosic_BiquadFilter.cpp.o
+[ 43%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/Open303/Source/DSPCode/rosic_BlendOscillator.cpp.o
+[ 44%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/Open303/Source/DSPCode/rosic_Complex.cpp.o
+[ 45%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/Open303/Source/DSPCode/rosic_DecayEnvelope.cpp.o
+[ 46%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/Open303/Source/DSPCode/rosic_EllipticQuarterBandFilter.cpp.o
+[ 47%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/Open303/Source/DSPCode/rosic_FourierTransformerRadix2.cpp.o
+[ 47%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/Open303/Source/DSPCode/rosic_FunctionTemplates.cpp.o
+[ 48%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/Open303/Source/DSPCode/rosic_LeakyIntegrator.cpp.o
+[ 50%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/Open303/Source/DSPCode/rosic_NumberManipulations.cpp.o
+[ 51%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/Open303/Source/DSPCode/rosic_MidiNoteEvent.cpp.o
+[ 51%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/Open303/Source/DSPCode/rosic_OnePoleFilter.cpp.o
+[ 52%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/Open303/Source/DSPCode/rosic_Open303.cpp.o
+[ 53%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/Open303/Source/DSPCode/rosic_RealFunctions.cpp.o
+[ 54%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/Open303/Source/DSPCode/rosic_TeeBeeFilter.cpp.o
+[ 55%] Building CXX object core/CMakeFiles/ps_core.dir/open303_patched/rosic_MipMappedWaveTable.cpp.o
+[ 55%] Building C object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/libsamplerate/src/samplerate.c.o
+[ 56%] Building C object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/libsamplerate/src/src_sinc.c.o
+[ 58%] Building C object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/libsamplerate/src/src_linear.c.o
+[ 59%] Building C object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/libsamplerate/src/src_zoh.c.o
+[ 60%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/mutable/plaits/dsp/chords/chord_bank.cc.o
+[ 60%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/mutable/plaits/dsp/engine/additive_engine.cc.o
+[ 61%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/mutable/plaits/dsp/engine/bass_drum_engine.cc.o
+[ 62%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/mutable/plaits/dsp/engine/chord_engine.cc.o
+[ 63%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/mutable/plaits/dsp/engine/fm_engine.cc.o
+[ 65%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/mutable/plaits/dsp/engine/grain_engine.cc.o
+[ 65%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/mutable/plaits/dsp/engine/hi_hat_engine.cc.o
+[ 66%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/mutable/plaits/dsp/engine/modal_engine.cc.o
+[ 67%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/mutable/plaits/dsp/engine/noise_engine.cc.o
+[ 68%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/mutable/plaits/dsp/engine/particle_engine.cc.o
+[ 69%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/mutable/plaits/dsp/engine/snare_drum_engine.cc.o
+[ 69%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/mutable/plaits/dsp/engine/speech_engine.cc.o
+[ 70%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/mutable/plaits/dsp/engine/string_engine.cc.o
+[ 72%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/mutable/plaits/dsp/engine/swarm_engine.cc.o
+[ 73%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/mutable/plaits/dsp/engine/virtual_analog_engine.cc.o
+[ 74%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/mutable/plaits/dsp/engine/waveshaping_engine.cc.o
+[ 74%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/mutable/plaits/dsp/engine/wavetable_engine.cc.o
+[ 75%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/mutable/plaits/dsp/engine2/chiptune_engine.cc.o
+[ 76%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/mutable/plaits/dsp/engine2/phase_distortion_engine.cc.o
+[ 77%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/mutable/plaits/dsp/engine2/six_op_engine.cc.o
+[ 77%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/mutable/plaits/dsp/engine2/string_machine_engine.cc.o
+[ 79%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/mutable/plaits/dsp/engine2/virtual_analog_vcf_engine.cc.o
+[ 80%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/mutable/plaits/dsp/engine2/wave_terrain_engine.cc.o
+[ 81%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/mutable/plaits/dsp/fm/algorithms.cc.o
+[ 82%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/mutable/plaits/dsp/fm/dx_units.cc.o
+[ 82%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/mutable/plaits/dsp/physical_modelling/modal_voice.cc.o
+[ 83%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/mutable/plaits/dsp/physical_modelling/resonator.cc.o
+[ 84%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/mutable/plaits/dsp/physical_modelling/string.cc.o
+[ 86%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/mutable/plaits/dsp/physical_modelling/string_voice.cc.o
+[ 87%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/mutable/plaits/dsp/speech/lpc_speech_synth.cc.o
+[ 87%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/mutable/plaits/dsp/speech/lpc_speech_synth_controller.cc.o
+[ 88%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/mutable/plaits/dsp/speech/lpc_speech_synth_phonemes.cc.o
+[ 89%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/mutable/plaits/dsp/speech/lpc_speech_synth_words.cc.o
+[ 90%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/mutable/plaits/dsp/speech/naive_speech_synth.cc.o
+[ 91%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/mutable/plaits/dsp/speech/sam_speech_synth.cc.o
+[ 91%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/mutable/plaits/dsp/voice.cc.o
+[ 93%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/mutable/plaits/resources.cc.o
+[ 94%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/mutable/stmlib/dsp/atan.cc.o
+[ 95%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/mutable/stmlib/dsp/units.cc.o
+[ 96%] Building CXX object core/CMakeFiles/ps_core.dir/home/user/fx-int/engine/third_party/mutable/stmlib/utils/random.cc.o
+[ 96%] Building CXX object core/CMakeFiles/ps_core.dir/freekicks_data.cpp.o
+[ 97%] Linking CXX static library libps_core.a
+[ 97%] Built target ps_core
+[ 98%] Building CXX object CMakeFiles/ps_render.dir/ps_render.cpp.o
+[100%] Linking CXX executable ps_render
+[100%] Built target ps_render
 
-* What went wrong:
-A problem occurred configuring project ':engine'.
-> SDK location not found. Define a valid SDK location with an ANDROID_HOME environment variable or by setting the sdk.dir path in your project's local properties file at '/home/user/fx-int/local.properties'.
-
-* Try:
-> Run with --stacktrace option to get the stack trace.
-> Run with --info or --debug option to get more log output.
-> Run with --scan to get full insights from a Build Scan (powered by Develocity).
-> Get more help at https://help.gradle.org.
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-For more on this, please refer to https://docs.gradle.org/9.8.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-
-BUILD FAILED in 9s
-Configuration cache entry stored.
-sortie de siège : 0 fichier(s) hors des sièges
-K location with an ANDROID_HOME environment variable or by setting the sdk.dir path in your project's local properties file at '/home/user/fx-int/local.properties'.
-
-* Try:
-> Run with --stacktrace option to get the stack trace.
-> Run with --info or --debug option to get more log output.
-> Run with --scan to get full insights from a Build Scan (powered by Develocity).
-> Get more help at https://help.gradle.org.
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-For more on this, please refer to https://docs.gradle.org/9.8.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-
-BUILD FAILED in 9s
-Configuration cache entry stored.
+> Task :app:testDebugUnitTest
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=36781 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=
+Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=36781 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=
+Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=36781 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=
+Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock

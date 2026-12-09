@@ -1,0 +1,119 @@
+package com.pocketstudio.bentest
+
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import com.pocketstudio.app.journey.ComposeRuleDriver
+import com.pocketstudio.app.journey.Journey
+import com.pocketstudio.app.journey.JourneyDriver
+import com.pocketstudio.app.nav.AppHarness
+import com.pocketstudio.app.rhythm.ProjectOpening
+import com.pocketstudio.model.EffectType
+import com.pocketstudio.model.Project
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.TemporaryFolder
+import org.junit.runner.RunWith
+import org.robolectric.ParameterizedRobolectricTestRunner
+import org.robolectric.annotation.Config
+import java.io.File
+
+/**
+ * Lot H3, B1: every recipe of the recette pack ([RecetteRobot.PAQUET]) played by the robot's own code (the
+ * in-app driver, [Scenarios], [ScenariosTour10.jouerRecette]) against the real app's screens, as on the phone,
+ * and judged by its logbook: each one ends green, or is listed in [HORS_ROBOLECTRIC] with the reason it cannot
+ * run here. Replaces the tag-only check (LotHBenTestTest « theRecipesTagsExistInTheApp »).
+ */
+@RunWith(ParameterizedRobolectricTestRunner::class)
+@Config(qualifiers = "w360dp-h780dp")
+class RecetteVraieAppliTest(private val id: String) {
+    @get:Rule
+    val compose = createAndroidComposeRule<ComponentActivity>()
+
+    @get:Rule
+    val tmp = TemporaryFolder()
+
+    private val h = AppHarness(compose)
+
+    private val here = object : MainThread {
+        override fun <T> run(block: () -> T): T = block()
+        override fun pause(ms: Long) {
+            runCatching { compose.mainClock.advanceTimeBy(ms) }
+            ComposeRuleDriver(compose).idle(minOf(ms, 200L))
+        }
+    }
+    private val driver = InAppDriver(here)
+
+    @After
+    fun back() = h.finish()
+
+    /** The phone: the real screens through the in-app driver; the engine made up from the ▶ touched (no engine here). */
+    private inner class Telephone(private val d: InAppDriver) : JourneyDriver by d, Sonde, Appli {
+        var playing = false
+        override fun click(tag: String) {
+            if (tag in setOf("thumb_play", "top_song", "live_play", "padlive_play")) playing = !playing
+            if (tag.startsWith("live_pad_") || tag.startsWith("part_play_")) playing = true
+            if (tag == "live_stop_all") playing = false
+            d.click(tag)
+        }
+        override fun lire() = Sonde.Lecture(0, 0.2f, if (playing) 0.5f else 0f, false, true, playing, cpuWorst = 0.3f, gapWorst = 1f)
+        override fun ouvrirStudio() = Unit
+        override fun export() = Appli.ExportVu(false, emptyList(), null)
+        override fun capture(file: File) = false
+        override fun demander(question: String, maxMs: Long): Boolean? = null
+        override fun retour() {
+            compose.activity.onBackPressedDispatcher.onBackPressed()
+            compose.waitForIdle()
+        }
+        override fun projetId(): String? = h.vm.projectId
+        override fun projets(): Map<String, ProjetVu.Disque> {
+            val store = ProjectOpening.projectStore(h.app)
+            return store.list().mapNotNull { id -> store.load(id)?.let { id to ProjetVu.Disque(it.name, it.song.size, emptyList()) } }.toMap()
+        }
+        override fun projet(): ProjetVu {
+            val p = h.vm.project.value
+            fun effets(of: Project) = of.mixer.channels.map { ch -> ch.inserts.filter { it.effect != EffectType.NONE }.map { it.effect.name } }
+            val disk = runCatching { ProjectOpening.projectStore(h.app).load(h.vm.projectId) }.getOrNull()
+            return ProjetVu(
+                h.vm.projectId, p.name, p.song.size, effets(p), disk?.let { ProjetVu.Disque(it.name, it.song.size, effets(it), montee = ProjetVu.montee(it)) },
+                tempo = p.tempoBpm, montee = ProjetVu.montee(p), pads = ProjetVu.pads(p), mesuresAvant = ProjetVu.mesuresAvant(p),
+            )
+        }
+    }
+
+    @Test
+    fun theRecipeEndsGreenOnTheRealApp() {
+        h.start()
+        val t = Telephone(driver)
+        val carnet = Carnet(tmp.newFile())
+        val s = Scenarios(
+            Journey(t), t, t, carnet, tmp.newFolder(), ecran = driver::ecran, saisir = driver::saisir, regler = driver::regler,
+            paquet = RecetteRobot.PAQUET, enHaut = driver::enHaut, texte = driver::texte, taillePolice = driver::taillePolice,
+            textes = driver::textes, bornes = driver::bornes, coche = driver::coche,
+            ecouteMs = 1_000, decrochagesMs = 1_000, sauvegardeMs = 20_000, liveMs = 5_000, liveEcouteMs = 1_000, effetEcouteMs = 1_000, styleEcouteMs = 1_000, courtMs = 1_000,
+        )
+        val step = RecetteRobot.scenarioId(id)
+        val etape = s.etapes().single { it.name == step }
+        driver.deadlineMs = System.currentTimeMillis() + etape.maxMs
+        val err = runCatching { etape.work(driver.deadlineMs) }.exceptionOrNull()
+        val feu = carnet.lines().lastOrNull { it.kind == Carnet.FEU && it.step == step }?.text
+        val why = HORS_ROBOLECTRIC[id]
+        if (why != null) {
+            assertTrue("$id is listed as not runnable here ($why) but ended green: take it off the list", feu?.startsWith("vert") != true)
+            return
+        }
+        assertTrue("$id: $feu ${err ?: ""}", feu?.startsWith("vert") == true)
+    }
+
+    companion object {
+        /** The recipes Robolectric cannot play to the end, each with its precise reason (the phone plays them). */
+        val HORS_ROBOLECTRIC: Map<String, String> = mapOf()
+
+        @JvmStatic
+        @ParameterizedRobolectricTestRunner.Parameters(name = "{0}")
+        fun ids(): List<Array<Any>> = (System.getenv("PS_RECETTES")?.takeIf { it != "ALL" }?.split(',')?.filter { it.isNotBlank() } ?: RecetteRobot.RECETTES.keys.toList())
+            .map { arrayOf<Any>(it) }
+    }
+}

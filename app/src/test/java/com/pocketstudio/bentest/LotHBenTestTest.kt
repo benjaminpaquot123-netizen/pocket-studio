@@ -123,7 +123,7 @@ class LotHBenTestTest {
         assertEquals(RecetteReprise.CONTROLES.size - humains.size, RecetteRobot.combien())
     }
 
-    /** H2: the recette's scenarios run in « Tout tester » and in their own pack, through tour 10's recipe player. */
+    /** H2: the recette's scenarios run in their own pack, through tour 10's recipe player (« Tout tester » too: RobotH3Test). */
     @Test
     fun theRecetteScenariosAreInTheRobotsPacks() {
         val ids = RecetteRobot.LISTE.map { it.id }
@@ -138,47 +138,6 @@ class LotHBenTestTest {
                 assertTrue("${s.id}: $op", op.substringBefore('=') in ScenariosTour10.OPS)
             }
         }
-    }
-
-    /** H2: every tag a recipe waits for or touches exists in the app (a renamed tag would fail every run). */
-    @Test
-    fun theRecipesTagsExistInTheApp() {
-        // The app and the shared ui module (HelpDot's « help_<term> » is built there).
-        val text = listOf(File("src/main/java"), File("../ui-components/src/main/java")).flatMap { it.walkTopDown().toList() }.filter { it.extension == "kt" }.joinToString("\n") { String(Files.readAllBytes(it.toPath())) }
-        // Review fix: the built tags are checked too: plus_<key> only for an entry without a page (AppSpaces: a page's
-        // entry is tool_<page>), tool_<page> for an entry opening that page, tab_<key> for a key the app names.
-        val plus = Regex("PlusEntry\\(\"([A-Za-z]+)\"[^\\n]*").findAll(text).filter { "page =" !in it.value }.map { it.groupValues[1] }.toSet()
-        val pages = Regex("page = ToolPage\\.([A-Za-z]+)").findAll(text).map { it.groupValues[1] }.toSet()
-        // Tags built at runtime (« "padlive_pad_$i" », « "step_${s.index}" »): each template literal becomes a pattern.
-        // A template with under 3 letters of its own (« "${tag}_$i" ») would match anything: left out.
-        val gabarits = Regex("\"([A-Za-z0-9_.]*\\$[^\"\\s]*)\"").findAll(text).map { m ->
-            m.groupValues[1].split(Regex("\\$\\{[^}]*\\}|\\$[A-Za-z_][A-Za-z0-9_]*"))
-        }.filter { bouts -> bouts.sumOf { it.count(Char::isLetter) } >= 3 }.map { bouts ->
-            // A leading variable is a handed-in prefix (« synth_sounds »); any other is one word, or a lower-case id (« acid_techno »).
-            Regex(bouts.mapIndexed { k, it -> (if (k == 0) "" else if (k == 1 && bouts[0].isEmpty()) ".+" else "[^_]+(?:_[a-z][a-z0-9]*)*") + Regex.escape(it) }.joinToString(""))
-        }.toList()
-        val manquants = mutableListOf<String>()
-        for ((id, recette) in RecetteRobot.RECETTES) {
-            for (op in recette.split(';')) {
-                val nom = op.substringBefore('=')
-                if (nom !in setOf("vu", "pasvu", "tap", "tapsi", "unde", "long", "texte", "saisir", "pos", "fixe", "coche", "pascoche", "memo", "change", "egal")) continue
-                for (tag in op.substringAfter('=').substringBefore('@').substringBefore('~').split(',')) {
-                    val ok = when {
-                        tag.startsWith("plus_") -> tag.removePrefix("plus_") in plus
-                        tag.startsWith("tool_") -> tag.removePrefix("tool_") in pages
-                        tag.startsWith(InAppDriver.TEXTE) -> tag.removePrefix(InAppDriver.TEXTE) in text
-                        tag.startsWith("tab_simple_") -> "NavEntry(\"simple_${'$'}{st.name}\"" in text && "    ${tag.removePrefix("tab_simple_")}(Icons." in text
-                        tag.startsWith("tab_") -> "\"${tag.removePrefix("tab_")}\"" in text
-                        // A row built from a tag handed in (« "${'$'}{keyTag}_${'$'}note" » with keyTag = "key", a menu's "${'$'}{tag}_${'$'}i", a shelf's "${'$'}{ui.tag}_sound" then its "${'$'}{tag}_${'$'}i").
-                        Regex("(.+)_\\d+").matches(tag) && tag.substringBeforeLast('_').let { pre -> listOf("tag = \"", "Tag: String = \"").any { "$it$pre\"" in text } || gabarits.any { g -> g.matches(pre) } } -> true
-                        else -> "\"$tag\"" in text || gabarits.any { it.matches(tag) }
-                    }
-                    if (!ok) manquants += "$id: « $tag »"
-                }
-            }
-        }
-        assertEquals(emptyList<String>(), manquants)
-        assertTrue("plus_Midi is built as tool_Midi", "Midi" !in plus && "Midi" in pages)
     }
 
     /** H2: the robot's lights land in the recette: green = OK, red = not OK with the reason, grey = nothing; the last wins. */

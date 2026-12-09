@@ -83,10 +83,17 @@ class V19BenTestTest {
      * template's last word (« tab_Sons », « help_Pad Live ») must itself be a word of the app (a literal or an enum name), so « tab_Bidule » fails.
      */
     private fun inApp(tag: String): Boolean {
+        if (tag.startsWith("texte:")) return mainText.contains(tag.removePrefix("texte:"))
         if (mainText.contains("\"$tag\"")) return true
         return tag.indices.filter { tag[it] == '_' }.any { i ->
             val rest = tag.substring(i + 1).substringAfterLast('_')
-            mainText.contains("\"${tag.substring(0, i + 1)}$") && (rest.isEmpty() || rest.all { it.isDigit() || it == '_' } || Regex("(?<![A-Za-z0-9_])" + Regex.escape(rest) + "(?![A-Za-z0-9_])").containsMatchIn(mainText))
+            val after = tag.substring(i + 1)
+            val fixedStart = mainText.contains("\"${tag.substring(0, i + 1)}$") && (rest.isEmpty() || rest.all { it.isDigit() || it == '_' } ||
+                mainText.contains("\"$rest\"") || Regex("(?<![A-Za-z0-9_])" + Regex.escape(rest) + "(?![A-Za-z0-9_])").containsMatchIn(mainText))
+            // « "${tag}_$i" » with tag = "cut_auto », « "${ui.tag}_browser" » with tag = "synth_sounds".
+            val fixedEnd = mainText.contains("\"${tag.substring(0, i)}\"") &&
+                (mainText.contains("}_$after\"") || (after.all { it.isDigit() } && Regex("\\}_\\$[a-zA-Z]+\"").containsMatchIn(mainText)))
+            fixedStart || fixedEnd
         }
     }
 
@@ -151,7 +158,7 @@ class V19BenTestTest {
         val TAG_STYLE = Regex("^(?:wizard_style_choose_|wizard_style_|one_touch_)([a-z_0-9]+)$")
 
         /** Tags shaped like a style tag that hold the whole row (« one_touch_styles »). */
-        val TAG_NOT_STYLE = setOf("styles")
+        val TAG_NOT_STYLE = setOf("styles", "packs_download", "packs_cancel", "packs_progress")
 
         /** Tags BenStudio Test's own screens carry (not the app's). */
         val ROBOT_OWN = emptySet<String>()

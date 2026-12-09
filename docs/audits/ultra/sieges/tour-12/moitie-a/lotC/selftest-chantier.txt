@@ -1,42 +1,24 @@
-résumé refusé : pas de tampon à côté (selftest.ok) (/home/user/pocket-studio/docs/audits/ultra/sieges/tour-12/moitie-a/lotC/selftest-resume.txt) : aucune garde n'y est verte
-T4-19 : garde BenchTour4Test#renameAfterTheClearButton pas verte dans le dernier selftest
 T4-19 : « corrigé », commit d3eccff introuvable
-T4-16 : garde BenchRecetteTest#simpleSongCounterFollowsTheEnginePastTheFirstPart pas verte dans le dernier selftest
 T4-01 : « corrigé », commit c423455d introuvable
-T4-17 : garde BenchPlayThenTabsTest#theBarCounterGoesOnWhileTheSongPlays pas verte dans le dernier selftest
 T4-17 : « corrigé », commit ffd58ce introuvable
-T5-Dc-4 : garde BenchTour4Test#theClearButtonKeepsTheFieldsFocus pas verte dans le dernier selftest
-T5-Fb-73 : garde BenchRecetteTest#proPartPickedWhilePlayingTakesOver pas verte dans le dernier selftest
 T5-Cc-27 : « corrigé », commit 0d049be introuvable
 T5-Cd-83 : « corrigé », commit f3c283e introuvable
 T5-Cd-68 : « corrigé », commit f3c283e introuvable
-T5-Ac-61 : garde BenchTour4Test#theClearButtonKeepsTheFieldsFocus pas verte dans le dernier selftest
 T5-Cc-41a : « corrigé », commit f3c283e introuvable
 T5-Ca-14 : garde_id T5-DEFI-COULEURS porté par aucune de ses preuves (@KnownDefect("T5-DEFI-COULEURS") ou test moteur known_defect_t5_defi_couleurs)
 T5-Ca-14 : « corrigé », commit 3d30f11d introuvable
 T5-Ad-13 : verdict « banc » sans garde Bench*
 T5-Ec-28 : « corrigé », commit e0be831a introuvable
 T5-Cc-30 : « corrigé », commit 2e6e828 introuvable
-T5-Db-16 : garde BenchTour4Test#theClearButtonKeepsTheFieldsFocus pas verte dans le dernier selftest
 T5-Ca-1 : verdict « appli » dont la preuve n'est ni @KnownDefect ni un essai ❌ daté (un test vert ne prouve pas un défaut ouvert)
-T5-Fa-5 : garde BenchPlayThenTabsTest#theBarCounterGoesOnWhileTheSongPlays pas verte dans le dernier selftest
 T5-Fa-11 : « corrigé », commit 88e36490 introuvable
 T5-Aa-43 : « corrigé », commit 88e36490 introuvable
-T5-Fc-8 : garde BenchPlayThenTabsTest#theBarCounterGoesOnWhileTheSongPlays pas verte dans le dernier selftest
 T5-Fc-8 : « corrigé », commit ffd58ce introuvable
 T5-Ec-61 : « corrigé », commit 2e6e828 introuvable
-T5-Cc-41b : garde BenchEngineTest#anExportSizeIsSaidToBeTheBenchs pas verte dans le dernier selftest
-T5-Ca-32 : garde BenchAmeneesTest#aTappedRhythmIsScored pas verte dans le dernier selftest
 T5-Ca-32 : « corrigé », commit 0f5efde introuvable
 T5-Ed-40 : « corrigé », commit 9aaaccf8 introuvable
-T5-Ab-14 : garde BenchRecetteTest#simpleSongCounterFollowsTheEnginePastTheFirstPart pas verte dans le dernier selftest
-T5-Ab-14 : garde BenchRecetteTest#simpleSongPlaysToItsEndAndStopsThere pas verte dans le dernier selftest
-T5-Ab-27 : garde BenchSongClockTest#aMicTakeEndsWithTheSongsEnd pas verte dans le dernier selftest
-T5-Ab-27 : garde BenchSongClockTest#aTakeArmedIsKeptWhenTheSongEnds pas verte dans le dernier selftest
-T5-Ab-27 : garde BenchEngineTest#aMicTakeLeftRunningIsKeptWhenTheSongEnds pas verte dans le dernier selftest
 T5-Ab-27 : « corrigé », commit 87b6693 introuvable
 T5-Ab-27 : « corrigé », commit 2e650ca introuvable
-T5-Ed-11 : garde BenchPadLiveStopTest#padLivesStopAllIsInSightAndStopsTheTempoToo pas verte dans le dernier selftest
 T5-Ed-11 : « corrigé », commit e6531060 introuvable
 T5-DEFI-TENDANCE : garde_id T5-DEFI-TENDANCE porté par aucune de ses preuves (@KnownDefect("T5-DEFI-TENDANCE") ou test moteur known_defect_t5_defi_tendance)
 T5-DEFI-TENDANCE : « corrigé » absent de base.tsv (padlive_challenge|padlive_challenge_go|incompris)
@@ -44,9 +26,7 @@ T5-DEFI-TENDANCE : « corrigé », commit 3d30f11d introuvable
 T5-DEFI-ECOUTE : garde_id T5-DEFI-ECOUTE porté par aucune de ses preuves (@KnownDefect("T5-DEFI-ECOUTE") ou test moteur known_defect_t5_defi_ecoute)
 T5-DEFI-ECOUTE : « corrigé » absent de base.tsv (padlive_challenge|padlive_challenge_listen|rien)
 T5-DEFI-ECOUTE : « corrigé », commit 3d30f11d introuvable
-T5-PADRETRIG : garde BenchPadLiveTest#aHitRetouchedSoundsAtOnce pas verte dans le dernier selftest
 T5-PADRETRIG : « corrigé », commit 16f520d7 introuvable
-T5-PREMIER-ECRAN : garde BenchSelfTest#aBlankFirstScreenIsWaitedForOnlyWhenTheBenchIsBusy pas verte dans le dernier selftest
 T5-AUTO-OPTION : « corrigé », commit a53e385e introuvable
 T5-VOIR-REGLAGE : garde_id CACHE-B20 porté par aucune de ses preuves (@KnownDefect("CACHE-B20") ou test moteur known_defect_cache_b20)
 T5-VOIR-REGLAGE : « corrigé » absent de base.tsv (mixer_automation|auto_show|reglage-hors-vue)
@@ -429,4 +409,4 @@ scripts/bench/juge-ecarts-voulus.tsv, ligne 273 : fa22bdff6 introuvable
 scripts/bench/juge-ecarts-voulus.tsv, ligne 274 : 8f7493ae7 introuvable
 scripts/bench/juge-ecarts-voulus.tsv, ligne 275 : 8ee635e44 introuvable
 scripts/bench/juge-ecarts-voulus.tsv, ligne 276 : ea294587a introuvable
-chantier : 431 écarts
+chantier : 411 écarts

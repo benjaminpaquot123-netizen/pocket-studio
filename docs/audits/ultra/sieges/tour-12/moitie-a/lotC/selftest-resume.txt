@@ -1,5 +1,4 @@
-326 verts, 1 rouges, 0 en quarantaine, 110 sautés
-rouge : BenchTutoAmeneeKitOfferTest#theChapterIsReached[fr pro] : java.lang.AssertionError: fr pro: amenée tuto:techno:3 : le tuto n'est jamais venu
+327 verts, 0 rouges, 0 en quarantaine, 110 sautés
 sauté : BenchAmeneeLateKitCardTest#drive : org.junit.AssumptionViolatedException: only with -Phuman.dir
 sauté : BenchAmeneesProfilesTest#drive[premier-morceau lang=en device=phone font=100 mode=pro] : org.junit.AssumptionViolatedException: only with -Phuman.dir
 sauté : BenchAmeneesProfilesTest#drive[premier-morceau lang=ko device=phone font=100 mode=pro] : org.junit.AssumptionViolatedException: only with -Phuman.dir
@@ -288,6 +287,7 @@ vert : BenchTour4Test#liveStopsReachTheirLaunchLineOnTheBench
 vert : BenchTour4Test#renameAfterTheClearButton
 vert : BenchTour4Test#theClearButtonKeepsTheFieldsFocus
 vert : BenchTour4Test#aMelodyTakeOnTheBenchKeepsItsKeys
+vert : BenchTutoAmeneeKitOfferTest#theChapterIsReached[fr pro]
 vert : BenchTutoAmeneeKitOfferTest#theChapterIsReached[ja simple]
 vert : BenchTutoAnchorTicksTest#theSkippedChaptersAreTicked[techno Facile]
 vert : BenchTutoAnchorTicksTest#theSkippedChaptersAreTicked[techno Pro]
@@ -437,4 +437,4 @@ vert : Tour3RenameIdleTest#aProjectRenamedInSimpleModeKeepsItsNewName
 vert : Tour3SlowOpeningRenameIdleTest#aProjectRenamedInSimpleModeKeepsItsNewName
 vert : Tour3StudioRenameIdleTest#aProjectRenamedInSimpleModeKeepsItsNewName
 machine : 53 Go disque, 15 Go mémoire, 0 démon(s), 0 orphelin
-code testé : c06495cf21f2a131ea690b2ac886d3bf1beff391
+code testé : 71e158903ecb4526d23bdc1cff57b097acf54846

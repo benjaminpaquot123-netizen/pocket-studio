@@ -265,3 +265,32 @@
 #47 DOIGT drum_page_0 « 1 »
 #48 ROUTE tab_Sons | MODE pro | EMPREINTE 8b9df7fe8b | project=p-61831221 tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
 #48 SON Son : rien ne joue.
+#48 > appui-long 517 594
+#48 DOIGT step_7 « Pas 8 »
+#49 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 75d122da7b | project=p-61831221 tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#49 SON Son : rien ne joue.
+#49 > touche 359 204
+#49 DOIGT rien
+#50 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 75d122da7b | project=p-61831221 tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#50 SON Son : rien ne joue.
+#50 > touche 534 126
+#50 DOIGT rien
+#51 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 75d122da7b | project=p-61831221 tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#51 SON Son : rien ne joue.
+#51 RIEN NE CHANGE (3 écrans identiques)
+#51 > appui-long 133 672
+#51 DOIGT rien
+#52 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 75d122da7b | project=p-61831221 tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#52 SON Son : rien ne joue.
+#52 > touche 359 255
+#52 DOIGT roll_force_2 « Doux »
+#53 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE dd92b50742 | project=p-61831221 tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#53 SON Son : rien ne joue.
+#53 > touche 534 177
+#53 DOIGT roll_close
+#54 ROUTE tab_Sons | MODE pro | EMPREINTE d8440f4e78 | project=p-61831221 tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#54 SON Son : rien ne joue.
+#54 > appui-long 133 672
+#54 DOIGT step_9 « Pas 10 »
+#55 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE e7635a2b20 | project=p-61831221 tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#55 SON Son : rien ne joue.

@@ -1,0 +1,29 @@
+Écran 50 (588x1278)
+icône ✕ @ 534,177
+texte « Coup 8 » @ 258,177
+bouton « Fort » [sélectionné] @ 133,255
+bouton « Moyen » @ 243,255
+bouton « Doux » @ 359,255
+texte « Force » @ 47,255
+texte « Décalage du coup 8 » @ 261,312
+texte « +0 ms » @ 537,312
+curseur [état « +0 ms », à 50 %, poignée @ 294,369] @ 294,369
+bouton « ×1 » [sélectionné] @ 177,447
+bouton « ×2 » @ 258,447
+bouton « ×3 » @ 341,447
+bouton « ×4 » @ 425,447
+bouton « ×6 » @ 508,447
+texte « Roulement » @ 73,447
+bouton « ×8 » @ 56,519
+texte « Triolet » @ 51,576
+bouton « 3 sur 2 cases » @ 111,633
+bouton « 6 sur le temps » @ 306,633
+bouton « ↗ Montant » [désactivé] @ 96,711
+bouton « Égal » [désactivé, sélectionné] @ 227,711
+bouton « ↘ Descendant » [désactivé] @ 376,711
+texte « Tout le temps en ×2 (rafale de 1/32) » @ 217,789
+bouton « 100 % » [sélectionné] @ 254,867
+bouton « 75 % » @ 367,867
+bouton « 50 % » @ 475,867
+texte « Chance de jouer » @ 102,867
+bouton « 25 % » @ 69,939

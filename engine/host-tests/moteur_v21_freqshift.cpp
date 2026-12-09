@@ -186,6 +186,7 @@ void testCost() {
                     static_cast<double>(newCalls) / kBlocks, static_cast<double>(refCalls) / kBlocks);
         CHECK(refCalls >= static_cast<long>(kBlocks) * n);  // the counter sees the per-sample calls
         CHECK(newCalls <= 4L * kBlocks);                   // a few per block, not per sample
+        CHECK(newCalls >= kBlocks);                        // the counter sees ps_core's own calls (2 per block today)
     }
 }
 

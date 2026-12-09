@@ -1,5 +1,7 @@
 # En cours
 
+> **2026-12-09 10 h 0x** : paquet v25 (69517477f) CI 1097 ROUGE 2 fois sur 2 : seul TutoKickSoundTest#theKickStepNowSaysShowsAndTicks, même rang, après TutoFingerDragTest (fuite d'état entre classes) → lot I (I2). Le paquet entrera avec I. H2 fini a4debc0d (127/145 joués par le robot). Audit Fable ouvert (session_014RxrDP9C6otURLefUhq7pS, 15 min). BenStudio Test v25 en préparation en local (décision du jour : sans attendre la CI).
+
 > **2026-12-09 09 h 3x** : Benjamin : après le travail des robots (H2 fini), audit de la méthode du robot par Fable, effort élevé, fiche courte, limite stricte 15 minutes (Benjamin : « réduis l'audit fable à 15 minutes max »). Lecture et verdict seulement, aucun code.
 
 > **2026-12-09 09 h 2x** : pour aller plus vite (Benjamin : « rajoute encore une discussion ou deux pour accélérer »), ouverts depuis 69517477f (paquet v25 = ccr + G + H, CI en cours) : lot I banc instables (session_014RxrDK4gs4HitcYWqY8tBh, eq/lot-i-instables : moteur_v21_freqshift, TutoKickSoundTest, RhythmHeadTutoTest[de] ; tests seulement) et lot J captures (session_014RxrDNJa7veQFR2aQWN4Jz, eq/lot-j-captures : app/screenshots/** seulement). Au travail aussi : lot H2 robot (session_014RxrDLfuU4HHYvHnXySjXp, eq/lot-h2-robot, app/src/benTest/**, plus aucune capture). Coûts : F 4,20 $, G 9,30 $, H ~13,6 $.

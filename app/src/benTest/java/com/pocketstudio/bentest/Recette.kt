@@ -62,6 +62,11 @@ object Recette {
 
     /** The answers on the phone's disk: one line per answer, the last one for an id wins. */
     class Carnet(val file: File) {
+        private companion object {
+            /** A line that takes an answer back. */
+            const val EFFACE = "efface"
+        }
+
         @Synchronized
         fun noter(id: String, reponse: Reponse, texte: String = "") {
             file.parentFile?.mkdirs()
@@ -72,12 +77,26 @@ object Recette {
             }
         }
 
+        /** Lot H3 (G2): forgets [id]'s answer (a grey robot light takes back the robot's earlier one). */
+        @Synchronized
+        fun effacer(id: String) {
+            file.parentFile?.mkdirs()
+            FileOutputStream(file, true).use { out ->
+                out.write("${id.replace('\t', ' ')}\t$EFFACE\t\n".toByteArray(Charsets.UTF_8))
+                runCatching { out.fd.sync() }
+            }
+        }
+
         @Synchronized
         fun lire(): Map<String, Note> {
             if (!file.isFile) return emptyMap()
             val out = LinkedHashMap<String, Note>()
             file.readText(Charsets.UTF_8).lineSequence().filter { it.isNotBlank() }.forEach { l ->
                 val parts = l.split('\t')
+                if (parts.getOrNull(1) == EFFACE) {
+                    out.remove(parts[0])
+                    return@forEach
+                }
                 val r = parts.getOrNull(1)?.let(Reponse::de) ?: return@forEach
                 out[parts[0]] = Note(r, parts.getOrElse(2) { "" })
             }

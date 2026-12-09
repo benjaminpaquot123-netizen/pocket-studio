@@ -38,6 +38,12 @@ interface Appli {
     /** The open project, in memory and read back from its file (« Scénarios »); null when it cannot be read. */
     fun projet(): ProjetVu? = null
 
+    /** The open project itself, to put back with [remettre] (lot H3, G5); null when not possible here. */
+    fun instantane(): Any? = null
+
+    /** Puts back a project [instantane] gave, as one step « Annuler » takes back; false when not possible here. */
+    fun remettre(projet: Any): Boolean = false
+
     /** Android's « retour » on the studio (a full-screen view, the Live's pads, a dialog close by it). Default: nothing. */
     fun retour() = Unit
 

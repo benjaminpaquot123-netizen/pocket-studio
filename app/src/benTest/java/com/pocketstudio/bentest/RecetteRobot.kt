@@ -4,12 +4,11 @@ package com.pocketstudio.bentest
  * Lot H, H2 (Benjamin's v24 feedback: « le robot ne joue pas la recette »): the recette's controls the robot can judge on
  * its own (a screen's state, a sheet that opens, a text shown, a sound measured), played as tour 10 recipes, and the
  * reason the others stay in Benjamin's hands (an ear, the eyes, TalkBack, one of his songs…). Every tag a recipe names
- * exists in app/src/main (LotHBenTestTest checks it). The lights land in the recette's logbook (see [reporter]).
+ * is played against the real app under Robolectric (RecetteVraieAppliTest, lot H3). The lights land in the recette's
+ * logbook (see [reporter]); a hand answer always wins over the robot.
  *
- * Fresh review (lot H2), known limits kept for a later lot: « Tout tester » without a retest plays only the v19 fixes, so
- * the recette recipes run from the card's button or a ticked retest; some recipes check less than their sentence (SEA-75
- * the name field only, LP-68 not the list's top, LP-59 not the effects, LP-41 the cue's presence not its rhythm,
- * DIALOG-47 a non-empty list, which reads red on a phone with no project); a hand answer always wins over the robot.
+ * Lot H3: « Tout tester » plays these recipes too (after the v19 fixes); each recipe has its own time budget ([maxMs]); a
+ * recipe that changes the project checks it is back as it was (memoprojet … egalprojet).
  */
 object RecetteRobot {
     /** The pack « Tout tester » and the recette card start. */
@@ -18,7 +17,7 @@ object RecetteRobot {
     /** How the robot's answers start in the recette's logbook (a hand answer never does). */
     const val ROBOT = "robot : "
 
-    private const val PREFIXE_ID = "t10_rec_"
+    const val PREFIXE_ID = "t10_rec_"
     private const val PLUS = "unde=tab_Plus,top_more,thumb_more"
     private const val PARTAGER = "unde=top_share,thumb_share"
     private const val PAD_LIVE = "choix;tap=launch_padlive;vu=padlive_title@30000"
@@ -28,15 +27,11 @@ object RecetteRobot {
     val RECETTES: Map<String, String> = linkedMapOf(
         "LP-28" to "$PAD_LIVE;tap=padlive_back;pasvu=padlive_title@5000;vu=launch;tap=launch_padlive;vu=padlive_title@30000;retour;pasvu=padlive_title@5000;vu=launch",
         "SEA-28" to "studio;choix;vu=launch_continue;vu=launch_demo",
-        "SEA-75" to "studio;choix;vu=launch_continue;vu=launch_name",
-        "DIALOG-47" to "studio;tap=top_projects;vu=projects;pasvu=projects_empty;retour;pasvu=projects",
+        "DIALOG-47" to "studio;tap=top_projects;vu=projects;grissi=projects_empty~aucun projet sauvegardé sur ce téléphone;retour;pasvu=projects",
         "LP-47" to "$PAD_LIVE;vu=padlive_pack;vu=padlive_pack_icon;$PAD_LIVE_FIN",
-        "LP-59" to "$PAD_LIVE;tap=padlive_challenge_open;vu=padlive_challenge_title;vu=padlive_rec;$PAD_LIVE_FIN",
-        "LP-41" to "$PAD_LIVE;tap=padlive_challenge_open;vu=padlive_challenge_dots;vu=padlive_challenge_cue@5000;$PAD_LIVE_FIN",
         "LP-61" to "studio;$PLUS;vu=plus_files",
-        "SEA-65" to "studio;$PLUS;tap=plus_files;vu=my_exports;tapsi=my_exports_close",
-        "LP-68" to "studio;$PLUS;tap=plus_mode;vu=mode_switch;tapsi=mode_switch_close;pasvu=mode_switch",
-        "SEA-64" to "studio;$PARTAGER;vu=share_sheet;tap=share_listen;sonne;arreter;tapsi=share_close",
+        "SEA-65" to "studio;memoprojet;$PLUS;tap=plus_files;vu=my_exports;tapsi=my_exports_close;egalprojet=remise",
+        "SEA-64" to "studio;memoprojet;$PARTAGER;vu=share_sheet;tap=share_listen;sonne;arreter;tapsi=share_close;egalprojet=remise",
         "LP-62" to "studio;$PLUS;unde=tool_Midi;vuexp=^(midi_import|import_midi)$",
         "GRILLE-PAD" to "choix;tap=launch_learn;tapsi=mode_card_pro;tapsi=tuto_level_pro;vu=tuto_chooser@10000;tap=tuto_style_acid_techno;vu=tuto_panel@60000;tap=tuto_chapters;tap=tuto_chapter_1;unde=tuto_mark,tuto_next;tap=tuto_do;vu=tuto_grid_line@10000;pasvu=tuto_pad_go;texte=tuto_grid_status~Kick",
         "SEA-72" to "simple;choix;tap=launch_new;tap=start_empty;tapsi=guide_bar;vu=guide_card_start.bassline@30000;pasvu=guide_card_status;tap=guide_open_acid;vu=acid_generate@15000;retour;vuexp=^guide_card_status$|^guide_card_(?!start\\.bassline)",
@@ -59,7 +54,7 @@ object RecetteRobot {
         "DIALOG-94" to "choix;tap=launch_learn;tapsi=mode_card_pro;tapsi=tuto_level_pro;vu=tuto_chooser@10000;tap=tuto_style_techno;vu=tuto_panel@60000;tap=top_tempo;vu=tempo_sheet@5000;vu=tempo_display;vu=tempo_minus;vu=tempo_plus;vu=tempo_close;lit=BPM",
         "DIALOG-80" to "choix;tap=launch_new;tap=starter_wizard;tapsi=mode_card_pro;vu=wizard@15000;tap=wizard_style_techno;tap=wizard_style_choose_techno;tap=wizard_mood_happy;coche=wizard_mood_happy;tap=wizard_mood_details;texte=wizard_mood_theory~Gamme .+ (majeure|dorien)",
         "CMA-65" to "studio;scen=style:techno;tap=tab_Mix;vu=mixer;tap=export_what_Loop;tap=export_fade_None;tap=export_what_Song;coche=export_fade_None",
-        "CMA-91" to "studio;scen=style:techno;scen=muet:1;scen=muet:2;$PARTAGER;vu=share_sheet;texte=share_check_muted~,|et ;tapsi=share_close",
+        "CMA-91" to "studio;scen=style:techno;scen=muet:1;scen=muet:2;memoprojet;$PARTAGER;vu=share_sheet;texte=share_check_muted~,|et ;tapsi=share_close;egalprojet=remise",
         "DIALOG-65" to "studio;scen=style:techno;memoprojet;$PARTAGER;vu=share_sheet;texte=share_keeps_name~garde son nom;pascoche=share_rename_project;tap=share_go;pause=3000;retour;egalprojet",
         "SEA-61" to "studio;scen=style:techno;tap=tab_Mix;tap=export_format_Wav;$PARTAGER;vu=share_sheet;coche=share_format_Wav;texte=share_duration~\\d+:\\d\\d",
         "DIALOG-16" to "studio;$PLUS;tap=plus_library;vu=library;tap=library_folder_Fête;pos=library_sound_1;tap=library_sound_0;sonne;fixe=library_sound_1",
@@ -79,39 +74,39 @@ object RecetteRobot {
         "SEA-67" to "studio;scen=style:techno;$PARTAGER;vu=share_sheet;tap=share_target_CLUB;texte=share_loudness~[Cc]lub;tap=share_target_STREAMING;texte=share_loudness~[Ss]treaming;tapsi=share_close;simple;tap=tab_simple_Envoyer;tap=share_target_CLUB;texte=share_loudness~[Cc]lub",
         "SEA-70" to "simple;tap=tab_simple_Envoyer;tap=share_my_exports;vu=my_exports;tapsi=my_exports_close;vu=share_sheet",
         "CMA-99" to "fr;studio;scen=style:techno;tap=tab_Sons;memo=pad_0;memo=pad_1;simple;tap=tab_simple_Rythme;egal=pad_0;egal=pad_1",
-        "CMA-89" to "studio;$PLUS;tap=plus_voice;vu=audio_record_0;pos=audio_track_0;tap=audio_record_0;vu=audio_recording;fixe=audio_track_0;tap=audio_stop",
+        "CMA-89" to "studio;memoprojet;$PLUS;tap=plus_voice;vu=audio_record_0;pos=audio_track_0;tap=audio_record_0;vu=audio_recording;fixe=audio_track_0;tap=audio_stop;egalprojet=remise",
         "CMA-85" to "studio;$PLUS;tap=plus_voice;tap=audio_record_0;vu=audio_recording;pause=2000;tap=audio_stop;tap=audio_record_0;vu=audio_recording;pause=2000;tap=audio_stop;vu=audio_take_0_1@10000;arreter;pos=audio_take_0_2;pos=audio_record_0;tap=audio_take_0_1;coche=audio_take_0_1;arret;fixe=audio_take_0_2;fixe=audio_record_0",
         "CMA-92" to "studio;scen=style:techno;$PLUS;tap=plus_voice;tap=audio_record_0;vu=audio_recording;pause=2000;tap=audio_stop;tap=audio_record_0;vu=audio_recording;pause=2000;tap=audio_stop;vu=audio_take_0_1@10000;jouer;sonne;tap=audio_take_0_1;pause=4000;sonne;arreter",
         "DIALOG-34" to "studio;tap=tab_Structure;tap=structure_parts;memoprojet;tap=add_part_0;parties=1;unde=top_undo,thumb_undo;egalprojet",
-        "DIALOG-37" to "studio;tap=tab_Structure;tap=structure_parts;tap=part_open_0;vu=part_sheet;saisir=part_bars_field~7;tap=part_bars_ok;texte=part_sheet_length~^7;tap=part_sheet_close;tap=part_open_1;vu=part_sheet;saisir=part_bars_field~7;tap=part_bars_ok;texte=part_sheet_length~^7;tap=part_sheet_close;unde=top_undo,thumb_undo;unde=top_undo,thumb_undo",
-        "DIALOG-71" to "studio;tap=tab_Structure;tap=structure_parts;vu=song_chords;memo=song_chords;tap=song_chords;vu=song_chords_sheet;tap=song_progression_Jazz;tap=song_chords_apply;pasvu=song_chords_sheet;change=song_chords;unde=top_undo,thumb_undo",
-        "SEA-01" to "studio;tap=tab_Structure;tap=structure_parts;pos=add_part_1;tap=add_part_0;fixe=add_part_1;unde=top_undo,thumb_undo",
-        "SEA-05" to "studio;tap=tab_Structure;tap=structure_parts;jouer;sonne;tap=part_open_0;tap=part_down_0;tap=part_sheet_close;tap=structure_timeline;vu=timeline_grid;arreter;arret;jouer;sonne;arreter;arret;unde=top_undo,thumb_undo",
+        "DIALOG-37" to "studio;memoprojet;tap=tab_Structure;tap=structure_parts;tap=part_open_0;vu=part_sheet;saisir=part_bars_field~7;tap=part_bars_ok;texte=part_sheet_length~^7;tap=part_sheet_close;tap=part_open_1;vu=part_sheet;saisir=part_bars_field~7;tap=part_bars_ok;texte=part_sheet_length~^7;tap=part_sheet_close;unde=top_undo,thumb_undo;unde=top_undo,thumb_undo;egalprojet=remise",
+        "DIALOG-71" to "studio;memoprojet;tap=tab_Structure;tap=structure_parts;vu=song_chords;memo=song_chords;tap=song_chords;vu=song_chords_sheet;tap=song_progression_Jazz;tap=song_chords_apply;pasvu=song_chords_sheet;change=song_chords;unde=top_undo,thumb_undo;egalprojet=remise",
+        "SEA-01" to "studio;memoprojet;tap=tab_Structure;tap=structure_parts;pos=add_part_1;tap=add_part_0;fixe=add_part_1;unde=top_undo,thumb_undo;egalprojet=remise",
+        "SEA-05" to "studio;memoprojet;tap=tab_Structure;tap=structure_parts;jouer;sonne;tap=part_open_0;tap=part_down_0;tap=part_sheet_close;tap=structure_timeline;vu=timeline_grid;arreter;arret;jouer;sonne;arreter;arret;unde=top_undo,thumb_undo;egalprojet=remise",
         "SONS-19" to "studio;tap=tab_Sons;tap=sons_Rythme;vu=rhythm;jouer;pos=step_cells;tap=pad_0;pause=500;fixe=step_cells;arreter",
         "SONS-22" to "studio;tap=tab_Sons;tap=sons_Rythme;vu=rhythm;pos=step_cells;tap=pad_1;fixe=step_cells;vu=step_cells",
-        "TUTOA-53" to "studio;tap=tab_Sons;tap=sons_Rythme;vu=rhythm;pos=step_cells;memo=step_9;tap=step_9;fixe=step_cells;change=step_9;tap=step_9",
+        "TUTOA-53" to "studio;memoprojet;tap=tab_Sons;tap=sons_Rythme;vu=rhythm;pos=step_cells;memo=step_9;tap=step_9;fixe=step_cells;change=step_9;tap=step_9;egalprojet=remise",
         "CMA-84" to "studio;paysage;tap=tab_Structure;vu=top_record;debout",
-        "DIALOG-140" to "fr;simple;tap=tab_simple_Morceau;tap=help_Morceau;lit=Touche une partie pour régler sa longueur;lit=Ce qui joue;paslit=ligne du temps;retour",
-        "DIALOG-38" to "studio;tap=tab_Structure;tap=structure_parts;tap=part_open_0;tap=part_duplicate_0;vu=part_copy_said;texte=part_copy_said~liée;unde=top_undo,thumb_undo",
-        "DIALOG-39" to "studio;tap=tab_Structure;tap=structure_parts;tap=part_open_0;tap=part_duplicate_0;tap=part_open_0;vu=part_sheet;tap=part_edit_all;pasvu=part_sheet;vu=rhythm@5000;unde=top_undo,thumb_undo",
-        "SEA-08" to "studio;tap=tab_Structure;tap=structure_parts;tap=part_open_0;vu=part_sheet;tap=part_variation;vu=part_sheet;vu=part_bars_field;unde=top_undo,thumb_undo",
-        "DIALOG-62" to "studio;tap=tab_Structure;tap=structure_parts;tap=part_open_0;tap=part_duplicate_0;tap=part_open_0;vu=part_sheet;tap=part_rename_0;vu=scene_name_field;vu=scene_name_everywhere;retour;unde=top_undo,thumb_undo",
-        "SEA-02" to "studio;tap=tab_Structure;tap=structure_parts;tap=add_part_0;coche=structure_parts;unde=top_undo,thumb_undo",
+        "DIALOG-140" to "fr;simple;memoprojet;tap=tab_simple_Morceau;tap=help_Morceau;lit=Touche une partie pour régler sa longueur;lit=Ce qui joue;paslit=ligne du temps;retour;egalprojet=remise",
+        "DIALOG-38" to "studio;memoprojet;tap=tab_Structure;tap=structure_parts;tap=part_open_0;tap=part_duplicate_0;vu=part_copy_said;texte=part_copy_said~liée;unde=top_undo,thumb_undo;egalprojet=remise",
+        "DIALOG-39" to "studio;memoprojet;tap=tab_Structure;tap=structure_parts;tap=part_open_0;tap=part_duplicate_0;tap=part_open_0;vu=part_sheet;tap=part_edit_all;pasvu=part_sheet;vu=rhythm@5000;unde=top_undo,thumb_undo;egalprojet=remise",
+        "SEA-08" to "studio;memoprojet;tap=tab_Structure;tap=structure_parts;tap=part_open_0;vu=part_sheet;tap=part_variation;vu=part_sheet;vu=part_bars_field;unde=top_undo,thumb_undo;egalprojet=remise",
+        "DIALOG-62" to "studio;memoprojet;tap=tab_Structure;tap=structure_parts;tap=part_open_0;tap=part_duplicate_0;tap=part_open_0;vu=part_sheet;tap=part_rename_0;vu=scene_name_field;vu=scene_name_everywhere;retour;unde=top_undo,thumb_undo;egalprojet=remise",
+        "SEA-02" to "studio;memoprojet;tap=tab_Structure;tap=structure_parts;tap=add_part_0;coche=structure_parts;unde=top_undo,thumb_undo;egalprojet=remise",
         "SEA-10" to "studio;tap=tab_Structure;tap=structure_parts;vu=song_outline;texte=song_outline~→",
         "SEA-11" to "studio;tap=tab_Structure;tap=structure_parts;vu=part_repeats_0;paslit=Une fois de plus",
         "SEA-15" to "studio;tap=tab_Structure;tap=structure_parts;texte=part_repeats_0~^×",
-        "SEA-17" to "studio;tap=tab_Structure;tap=structure_parts;vuexp=^song_section_arrow_\\d+$;tap=song_section_arrow_0;lit=Cacher les bouts;tap=song_section_arrow_0",
-        "SEA-20" to "studio;tap=tab_Structure;tap=structure_parts;paslit=×\\u00A01\\b;tap=part_open_0;vu=part_sheet;texte=part_sheet_length~mesure;paslit=×\\u00A01\\b;tap=part_sheet_close",
+        "SEA-17" to "studio;memoprojet;tap=tab_Structure;tap=structure_parts;vuexp=^song_section_arrow_\\d+$;tap=song_section_arrow_0;lit=Cacher les bouts;tap=song_section_arrow_0;egalprojet=remise",
+        "SEA-20" to "studio;memoprojet;tap=tab_Structure;tap=structure_parts;paslit=×\\u00A01\\b;tap=part_open_0;vu=part_sheet;texte=part_sheet_length~mesure;paslit=×\\u00A01\\b;tap=part_sheet_close;egalprojet=remise",
         "SEA-23" to "studio;tap=tab_Structure;tap=structure_parts;jouer;vuexp=^part_fill_\\d+$;lit=joue;arreter",
-        "SEA-33" to "studio;tap=tab_Structure;tap=structure_parts;memoprojet;long=add_part_0;vu=add_part_menu;vu=add_part_menu_rename;egalprojet;retour",
-        "SEA-34" to "studio;tap=tab_Structure;tap=structure_parts;tap=part_open_0;vu=part_sheet;vu=part_longer;tap=part_longer;vu=part_sheet;tap=part_sheet_close;unde=top_undo,thumb_undo",
+        "SEA-33" to "studio;tap=tab_Structure;tap=structure_parts;memoprojet;long=add_part_0;vu=add_part_menu;vu=add_part_menu_rename;egalprojet;retour;egalprojet=remise",
+        "SEA-34" to "studio;memoprojet;tap=tab_Structure;tap=structure_parts;tap=part_open_0;vu=part_sheet;vu=part_longer;tap=part_longer;vu=part_sheet;tap=part_sheet_close;unde=top_undo,thumb_undo;egalprojet=remise",
         "SEA-50" to "studio;tap=tab_Structure;tap=structure_timeline;vu=timeline_grid;long=timeline_grid;tap=tl_part_sheet;vu=part_sheet;vuexp=^part_rename_\\d+$;vuexp=^part_insert_\\d+$",
         "SEA-51" to "studio;tap=tab_Structure;tap=structure_timeline;vu=timeline_grid;tap=timeline_fit;coche=timeline_fit",
         "SEA-68" to "studio;tap=tab_Structure;tap=structure_parts;jouer;paslit=Ton morceau est vide;arreter",
         "SEA-85" to "studio;tap=tab_Structure;tap=structure_parts;lit=^\\+ [A-H] · ;paslit=mélange",
-        "TUTOB-54" to "studio;tap=tab_Structure;tap=structure_parts;vu=add_part_new_copy;texte=add_part_new_copy~copie de;tap=add_part_new_copy;lit=copie de|Copie de;unde=top_undo,thumb_undo",
+        "TUTOB-54" to "studio;memoprojet;tap=tab_Structure;tap=structure_parts;vu=add_part_new_copy;texte=add_part_new_copy~copie de;tap=add_part_new_copy;lit=copie de|Copie de;unde=top_undo,thumb_undo;egalprojet=remise",
         "SONS-84" to "studio;paysage;tap=tab_Sons;tap=sons_Rythme;vu=rhythm;vu=pad_8;vu=pad_11;vu=step_0;vu=step_15;debout",
-        "CMA-103" to "studio;tap=tab_Live;vu=live_screen;pos=live_pad_drums_0;tap=live_record;fixe=live_pad_drums_0;lit=· joue;sonne;tap=live_record",
+        "CMA-103" to "studio;memoprojet;tap=tab_Live;vu=live_screen;pos=live_pad_drums_0;tap=live_record;fixe=live_pad_drums_0;lit=· joue;sonne;tap=live_record;egalprojet=remise",
         "LP-22" to "studio;tap=tab_Live;vu=live_screen;tap=live_record;vu=live_take_clock@8000;pause=3000;tap=live_take_end;vu=live_take_done@15000;memoprojet;tap=live_take_undo;vu=live_take_undo_dialog;lit=Pads live;tap=live_take_undo_keep;pasvu=live_take_undo_dialog;egalprojet",
         "LP-03" to "$PAD_LIVE;tap=padlive_pack;tap=padlive_pack_trap;tap=padlive_challenge_open;vu=padlive_challenge_title;vu=padlive_challenge_go@30000;paslit=Il faut des pads;$PAD_LIVE_FIN",
         "LP-35" to "$PAD_LIVE;tap=padlive_challenge_open;vu=padlive_challenge_go@30000;tap=padlive_challenge_go;tap=padlive_pad_1;pause=500;tap=padlive_challenge_finish;vu=padlive_challenge_missed@5000;texte=padlive_challenge_missed~coup \\d+ \\(;$PAD_LIVE_FIN",
@@ -150,7 +145,7 @@ object RecetteRobot {
         "CMA-31" to "choix;tap=launch_learn;tapsi=mode_card_simple;tap=tuto_style_techno;vu=tuto_panel@20000;tap=tuto_chapters;tap=tuto_chapter_4;tapsi=tab_simple_Clavier;tapsi=mode_notes;vu=roll_lit@15000;memo=tuto_notes_left_text;tap=roll_lit;change=tuto_notes_left_text",
         "SONS-29" to "choix;tap=launch_learn;tapsi=mode_card_simple;tap=tuto_style_techno;vu=tuto_panel@20000;tap=tuto_chapters;tap=tuto_chapter_5;tapsi=tab_simple_Clavier;tapsi=mode_notes;vu=roll_lit@15000;texte=tuto_roll_where~2;memo=tuto_notes_left_text;tap=roll_lit;change=tuto_notes_left_text",
         "SONS-53" to "simple;tap=tab_simple_Clavier;tap=record_start;tapsi=record_choice_keys;vu=record_stop@6000;tapsi=key_60;tapsi=key_62;tapsi=key_64;pause=1500;tap=record_stop;tapsi=take_keep;tap=mode_notes;vu=piano_roll;texte=piano_roll~[1-9]\\d* notes?",
-        "SONS-77" to "simple;tap=tab_simple_Clavier;memoprojet;tap=record_start;tapsi=record_choice_mic;pause=1500;tapsi=record_stop;retour;pause=800;egalprojet",
+        "SONS-77" to "simple;tap=tab_simple_Clavier;memoprojet;tap=record_start;tapsi=record_choice_mic;vu=record_stop@6000;pause=1500;tap=record_stop;retour;pause=800;egalprojet",
         "CMA-39" to "simple;tap=tab_simple_Clavier;texte=simple_sound_name~Marimba;tap=record_start;tapsi=record_choice_keys;vu=record_stop@6000;tapsi=key_60;tapsi=key_62;pause=1000;tap=record_stop;tapsi=take_keep;texte=simple_sound_name~Marimba;jouer;sonne;arreter",
         "SONS-36" to "simple;tap=tab_simple_Clavier;tap=mode_notes;vu=piano_roll;tap=synth_to_sound;pause=1000;vu=sound_area_title;pasvu=notes_keyboard;pasvu=synth_keys_first",
     )
@@ -165,10 +160,50 @@ object RecetteRobot {
     val LISTE: List<Scenarios.Scenario>
         get() = RecetteReprise.CONTROLES.filter { it.id in RECETTES }.map { c ->
             Scenarios.Scenario(
-                scenarioId(c.id), "Recette : ${c.attendu}", Scenarios.NIVEAU_MESURE, 90_000, 30,
+                scenarioId(c.id), "Recette : ${c.attendu}", Scenarios.NIVEAU_MESURE, maxMs(RECETTES.getValue(c.id)), 30,
                 c.attendu, ScenariosTour10.PREFIXE + RECETTES.getValue(c.id), c.id,
             )
         }
+
+    /** Lot H3 (B2): what a recipe may take beyond the sum of its waits (the clean-up back to the studio, a slow phone). */
+    const val MARGE_MS = 60_000L
+
+    /**
+     * Lot H3 (B2): a recipe's longest time: the sum of the longest wait of each of its ops plus [MARGE_MS], so a recipe
+     * whose waits all run out (a 30 s Pad Live opening, a 10 s first touch) still ends before its budget.
+     */
+    fun maxMs(recette: String): Long = MARGE_MS + recette.split(';').filter { it.isNotBlank() }.sumOf { attenteMax(it) }
+
+    /** The longest [op] can wait (see [ScenariosTour10.jouerRecette]). */
+    private fun attenteMax(op: String): Long {
+        val nom = op.substringBefore('=')
+        val arg = op.substringAfter('=', "")
+        val toucher = ScenariosTour10.ECRAN_NEUF_MS + ScenariosTour10.PAUSE_MS
+        val defaut = 3_000L
+        Regex("@(\\d+)$").find(arg)?.let { return it.groupValues[1].toLong() }
+        return when (nom) {
+            "pause", "charge", "tampon" -> arg.toLongOrNull() ?: defaut
+            "studio", "choix", "simple" -> 3 * toucher
+            "tap", "unde", "long" -> toucher
+            "tapsi" -> ScenariosTour10.TAPSI_MS + toucher
+            "retour" -> ScenariosTour10.PAUSE_MS
+            "paysage", "debout" -> ScenariosTour10.ROTATION_MS
+            "jouerarreter" -> (arg.toLongOrNull() ?: 1) * 1_000
+            "scen" -> SCEN_MS
+            "cretes" -> arg.split(',').size * SCEN_MS
+            "arret" -> 5_000
+            else -> defaut
+        }
+    }
+
+    /** A gesture of [Scenarios] played inside a recipe (« scen=… », a pad of « cretes=… »). */
+    private const val SCEN_MS = 60_000L
+
+    /** Lot H3 (G3): [tout] (« Tout tester »'s list) followed by the recette's recipes of [scenarios] it does not hold yet. */
+    fun avecRecettes(tout: List<Etape>, scenarios: List<Etape>): List<Etape> {
+        val ids = tout.map { it.name }.toSet()
+        return tout + scenarios.filter { controle(it.name) != null && it.name !in ids }
+    }
 
     /** Whether the robot plays [c] itself. */
     fun automatique(c: Recette.Controle): Boolean = c.id in RECETTES
@@ -200,6 +235,11 @@ object RecetteRobot {
         "DIALOG-52" to "il faut ton pouce et une vraie chanson d'une autre appli",
         "CMA-37" to "il faut ton doigt pour glisser la liste vers le haut",
         "DIALOG-103" to "il faut tes yeux sur la première piste, qui change à chaque projet",
+        // Lot H3 (G4): the robot checked only part of these sentences; the rest needs Benjamin's eyes.
+        "SEA-75" to "il faut tes yeux pour voir la phrase d'aide entière et rien sous la barre du bas",
+        "LP-68" to "il faut tes yeux pour voir que la liste commence en haut",
+        "LP-59" to "il faut tes yeux pour voir les effets et le titre entier du défi",
+        "LP-41" to "il faut tes yeux pour suivre le pad qui s'allume au rythme",
     )
 
     /** Why Benjamin keeps [c] (null when the robot plays it). */
@@ -224,7 +264,7 @@ object RecetteRobot {
 
     /**
      * Copies the robot's lights on the recette's scenarios into the recette's logbook: green = OK, red = not OK (with the
-     * reason), grey = nothing (Benjamin keeps the control). The last light of each step counts. [lines] are this run's
+     * reason), grey = the robot's earlier answer is taken back (Benjamin keeps the control). The last light of each step counts. [lines] are this run's
      * only (the caller drops the older ones); an answer Benjamin gave by hand is never overwritten by the robot.
      */
     fun reporter(lines: List<Carnet.Ligne>, recette: Recette.Carnet) {
@@ -243,7 +283,8 @@ object RecetteRobot {
             when (feu) {
                 Feu.VERT -> recette.noter(id, Recette.Reponse.OUI, "$ROBOT${why.ifBlank { "vérifié" }}")
                 Feu.ROUGE -> recette.noter(id, Recette.Reponse.NON, "$ROBOT${why.ifBlank { "raté" }}")
-                else -> {}
+                // Lot H3 (G2): not measured this time: the robot's older answer no longer holds, Benjamin keeps it.
+                else -> if (avant != null) recette.effacer(id)
             }
         }
     }

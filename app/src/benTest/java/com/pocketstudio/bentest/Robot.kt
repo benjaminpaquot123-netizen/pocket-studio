@@ -264,7 +264,8 @@ object Robot {
                     // The v19 checks run first (lot BENTEST-V19); a retest may have chosen scenarios: they run in the same list.
                     val scen = Scenarios(Journey(driver), NativeSonde, appli, c, shots, ecran = driver::ecran, saisir = driver::saisir, regler = driver::regler, paquet = Scenarios.TOUS, enHaut = driver::enHaut, texte = driver::texte, taillePolice = driver::taillePolice, textes = driver::textes, bornes = driver::bornes, coche = driver::coche).etapes()
                     val v19 = Retest.v19EnTete(tout, scen)
-                    if (retest(app) == null) v19 else Retest.avecScenarios(v19, scen)
+                    // Lot H3 (G3): the recette's recipes are played too, after the rest.
+                    RecetteRobot.avecRecettes(if (retest(app) == null) v19 else Retest.avecScenarios(v19, scen), scen)
                 }
                 OREILLE -> {
                     val essai = EssaiEclair(Journey(driver), NativeSonde, appli, c, shots, ecran = driver::ecran)
@@ -616,6 +617,18 @@ private class AppliReelle(private val app: Application, private val main: MainTh
             mesuresAvant = ProjetVu.mesuresAvant(p), dureeS = ProjetVu.duree(p), padLive = p.padLive.toString(),
         )
     }
+
+    override fun instantane(): Any? = main.run {
+        val a = tracker.studio as? ComponentActivity ?: return@run null
+        ViewModelProvider(a)[RhythmViewModel::class.java].project.value
+    }
+
+    override fun remettre(projet: Any): Boolean = main.run {
+        val a = tracker.studio as? ComponentActivity ?: return@run null
+        val p = projet as? Project ?: return@run null
+        ViewModelProvider(a)[RhythmViewModel::class.java].session.edit { p }
+        true
+    } == true
 
     private fun effets(of: Project) = of.mixer.channels.map { ch -> ch.inserts.filter { it.effect != EffectType.NONE }.map { it.effect.name } }
 

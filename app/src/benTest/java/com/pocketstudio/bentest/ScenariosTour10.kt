@@ -49,6 +49,10 @@ class ScenariosTour10(
     private val saisir: (String, String) -> Boolean = { _, _ -> false },
     /** The open project as the app holds it ([Appli.projet]); null: not readable here. */
     private val projet: () -> ProjetVu? = { null },
+    /** The open project itself, to put back later ([Appli.instantane]); null: not possible here. Lot H3 (G5). */
+    private val instantane: () -> Any? = { null },
+    /** Puts back a project [instantane] gave; false: not possible here. Lot H3 (G5). */
+    private val remettre: (Any) -> Boolean = { false },
 ) {
     /** The phone cannot play this: a grey light, not a red one. */
     private class Gris(why: String) : Exception(why)
@@ -71,7 +75,9 @@ class ScenariosTour10(
         val memo = mutableMapOf<String, String>()
         val place = mutableMapOf<String, androidx.compose.ui.geometry.Rect>()
         var projet0: ProjetVu? = null
+        var instantane0: Any? = null
         val vu = ArrayList<String>()
+        ecranNeuf = false
         try {
             for (op in recette.removePrefix(PREFIXE).split(';').filter { it.isNotBlank() }) {
                 val nom = op.substringBefore('=')
@@ -80,30 +86,35 @@ class ScenariosTour10(
                     "grand" -> echellePolice().let { if (it == null || it < GRANDE_POLICE) throw Gris(grandePolice(it)) }
                     "tablette" -> largeurDp().let { if (it == null || it < TABLETTE_DP) throw Gris("écran de ${it ?: "?"} dp, pas une tablette") }
                     "fr" -> langue().let { if (it != "fr") throw Gris("téléphone en « $it », pas en français") }
-                    "studio" -> aller("le studio") { auStudio() }
-                    "choix" -> aller("l'accueil") { auChoix() }
+                    "studio" -> { aller("le studio") { auStudio() }; ecranNeuf = true }
+                    "choix" -> { aller("l'accueil") { auChoix() }; ecranNeuf = true }
                     "simple" -> aller("le mode Simple") {
                         auStudio()
                         j.tap("top_mode", attenteMs)
                         j.tap("mode_card_simple", attenteMs)
                         j.await("tab_simple_Morceau", attenteMs)
+                        ecranNeuf = true
                     }
                     "tap" -> toucher(arg)
-                    "tapsi" -> if (j.exists(arg)) toucher(arg)
+                    // Lot H3 (B3): an optional button slow to come (a dialog opening) is waited for up to a second.
+                    "tapsi" -> if (attendre(TAPSI_MS) { j.exists(arg) }) toucher(arg)
                     "long" -> {
-                        runCatching { j.longPress(arg, attenteMs) }.onFailure { throw Gris("« $arg » introuvable (${it.message?.take(80)})") }
+                        runCatching { j.longPress(arg, attenteToucher()) }.onFailure { if (it is EtapeTropLongue) throw it; throw Gris("« $arg » introuvable (${it.message?.take(80)})") }
                         j.idle(PAUSE_MS)
                     }
                     "unde" -> {
                         val tags = arg.split(',')
-                        val t = tags.firstOrNull { j.exists(it) } ?: runCatching { j.awaitAny(*tags.toTypedArray(), timeoutMs = attenteMs) }.getOrNull()
+                        val t = tags.firstOrNull { j.exists(it) } ?: runCatching { j.awaitAny(*tags.toTypedArray(), timeoutMs = attenteToucher()) }
+                            .onFailure { if (it is EtapeTropLongue) throw it }.getOrNull()
                             ?: throw Gris("ni ${tags.joinToString(" ni ")} à l'écran")
                         toucher(t)
                     }
+                    // Lot H3 (G4): « tag~why »: the phone is not in the state the check needs (no project yet): grey.
+                    "grissi" -> if (j.exists(arg.substringBefore('~'))) throw Gris(arg.substringAfter('~'))
                     "pause" -> j.idle(arg.toLong())
                     "paysage" -> { orienter(true); couche = true; j.idle(ROTATION_MS) }
                     "debout" -> { orienter(false); couche = true; j.idle(ROTATION_MS) }
-                    "retour" -> { retour(); j.idle(PAUSE_MS) }
+                    "retour" -> { retour(); j.idle(PAUSE_MS); ecranNeuf = true }
                     "jouer" -> runCatching { jouer() }.onFailure { throw Rouge("la lecture ne part pas : ${it.message}") }
                     "arreter" -> arreter()
                     "jouerarreter" -> repeat(arg.toInt()) { i ->
@@ -132,7 +143,7 @@ class ScenariosTour10(
                         }
                         vu += "le tampon revient à ${sonde.lire().buffer} trames"
                     }
-                    "scen" -> vu += delegue(step, arg).take(120)
+                    "scen" -> { vu += delegue(step, arg).take(120); ecranNeuf = true }
                     "cretes" -> vu += cretes(step, arg)
                     "vu" -> attente(arg).let { (tag, ms) -> if (attendre(ms) { j.exists(tag) }) vu += "$tag là" else throw Rouge("« $tag » n'apparaît pas") }
                     "pasvu" -> attente(arg).let { (tag, ms) -> if (attendre(ms) { !j.exists(tag) }) vu += "$tag absent" else throw Rouge("« $tag » est encore à l'écran") }
@@ -186,10 +197,12 @@ class ScenariosTour10(
                         if (!saisir(tag, arg.substringAfter('~'))) throw Gris("pas de champ « $tag » à remplir")
                         j.idle(PAUSE_MS)
                     }
-                    "pos" -> place[arg] = bornes(arg) ?: throw Gris("« $arg » introuvable")
+                    // Lot H3 (SEA-01): a node a list hides has clipped (empty) bounds: its place does not read, grey.
+                    "pos" -> place[arg] = (bornes(arg) ?: throw Gris("« $arg » introuvable")).also { if (it.isEmpty) throw Gris(horsEcran(arg)) }
                     "fixe" -> {
                         val avant = place[arg] ?: throw Gris("aucune place notée avant « $arg »")
                         val b = bornes(arg) ?: throw Rouge("« $arg » a disparu")
+                        if (b.isEmpty) throw Gris(horsEcran(arg))
                         if (kotlin.math.abs(b.left - avant.left) > BOUGE_PX || kotlin.math.abs(b.top - avant.top) > BOUGE_PX) {
                             throw Rouge("« $arg » a bougé : (${avant.left.toInt()},${avant.top.toInt()}) → (${b.left.toInt()},${b.top.toInt()})")
                         }
@@ -206,7 +219,10 @@ class ScenariosTour10(
                         if (attendre(attenteMs) { projet()?.let { re.containsMatchIn(it.toString()) } == true }) vu += "projet : « $arg »"
                         else throw Rouge("le projet ne dit pas « $arg » (${projet().toString().take(160)})")
                     }
-                    "memoprojet" -> projet0 = projet() ?: throw Gris("le projet ne se lit pas ici")
+                    "memoprojet" -> {
+                        projet0 = projet() ?: throw Gris("le projet ne se lit pas ici")
+                        instantane0 = instantane()
+                    }
                     "parties" -> {
                         val avant = projet0 ?: throw Gris("aucun projet noté avant")
                         val voulu = avant.parties + arg.toInt()
@@ -218,7 +234,12 @@ class ScenariosTour10(
                         val pareil = { p: ProjetVu? -> p?.copy(id = avant.id, dureeS = avant.dureeS, disque = avant.disque) == avant }
                         val voulu = nom == "egalprojet"
                         if (attendre(attenteMs) { pareil(projet()) == voulu }) vu += if (voulu) "le projet n'a pas changé" else "le projet a changé"
-                        else throw Rouge(if (voulu) "le projet a changé : ${projet().toString().take(160)}" else "le projet n'a pas changé")
+                        // Lot H3 (G5): « egalprojet=remise » closes a recipe that only looks: a change is the robot's
+                        // doing (a stray touch), grey, and the project noted at « memoprojet » is put back.
+                        else if (voulu && arg == REMISE) {
+                            val remis = instantane0?.let { s -> runCatching { remettre(s) }.getOrDefault(false) } == true
+                            throw Gris("le projet n'est pas revenu comme avant${if (remis) " : il est remis" else " et ne peut pas être remis ici"}")
+                        } else throw Rouge(if (voulu) "le projet a changé : ${projet().toString().take(160)}" else "le projet n'a pas changé")
                     }
                     else -> error("étape de recette inconnue : $op")
                 }
@@ -228,6 +249,12 @@ class ScenariosTour10(
             return "vérifié : $pourquoi"
         } catch (g: Gris) {
             val why = g.message ?: "?"
+            feu(step, Feu.GRIS to why)
+            carnet.add(Carnet.NOTE, step, "${ToutTester.NON_MESURE};$why")
+            return "non mesuré : $why"
+        } catch (t: EtapeTropLongue) {
+            // Lot H3 (B2): the step's time ran out: the robot's doing (a recipe longer than its budget), never red.
+            val why = "$TROP_LONGUE : ${t.message ?: "?"}".take(400)
             feu(step, Feu.GRIS to why)
             carnet.add(Carnet.NOTE, step, "${ToutTester.NON_MESURE};$why")
             return "non mesuré : $why"
@@ -254,7 +281,7 @@ class ScenariosTour10(
 
     /** A screen the recipe starts from; not reached: grey (the step before left the app elsewhere). */
     private fun aller(ou: String, go: () -> Unit) {
-        runCatching(go).onFailure { throw Gris("$ou ne s'ouvre pas (${it.message?.take(80)})") }
+        runCatching(go).onFailure { if (it is EtapeTropLongue) throw it; throw Gris("$ou ne s'ouvre pas (${it.message?.take(80)})") }
         j.idle(PAUSE_MS)
     }
 
@@ -285,11 +312,18 @@ class ScenariosTour10(
         return "crêtes $txt"
     }
 
+    /** Lot H3 (G1): true right after the screen changed (a way to a screen, a touch, back): the next touch waits longer. */
+    private var ecranNeuf = false
+
+    /** How long a touch waits for its button: [ECRAN_NEUF_MS] for the first one on a new screen, else [attenteMs]. */
+    private fun attenteToucher(): Long = if (ecranNeuf) maxOf(attenteMs, ECRAN_NEUF_MS) else attenteMs
+
     /** A touch; a button the robot cannot find is grey: the check did not run, it did not fail. */
     private fun toucher(tag: String) {
         deplier(tag)
-        runCatching { j.tap(tag, attenteMs) }.onFailure { throw Gris("« $tag » introuvable (${it.message?.take(80)})") }
+        runCatching { j.tap(tag, attenteToucher()) }.onFailure { if (it is EtapeTropLongue) throw it; throw Gris("« $tag » introuvable (${it.message?.take(80)})") }
         j.idle(PAUSE_MS)
+        ecranNeuf = true
     }
 
     /**
@@ -329,7 +363,7 @@ class ScenariosTour10(
     private fun attendre(ms: Long, ok: () -> Boolean): Boolean {
         val end = System.currentTimeMillis() + ms
         while (true) {
-            if (runCatching(ok).getOrDefault(false)) return true
+            if (runCatching(ok).getOrElse { if (it is EtapeTropLongue) throw it; false }) return true
             if (System.currentTimeMillis() >= end) return false
             j.idle(100)
             Thread.sleep(10)
@@ -340,6 +374,18 @@ class ScenariosTour10(
 
     companion object {
         const val PREFIXE = "t10|"
+        /** Lot H3 (G1): the first touch on a new screen waits this long before calling the button missing. */
+        const val ECRAN_NEUF_MS = 10_000L
+        /** Lot H3 (B3): how long an optional touch (tapsi) waits for its button. */
+        const val TAPSI_MS = 1_000L
+
+        /** Why a place cannot be read: the node is out of its list's view. */
+        fun horsEcran(tag: String) = "« $tag » est hors de l'écran : sa place ne se lit pas"
+
+        /** « egalprojet=remise »: a change is grey and the project is put back (lot H3, G5). */
+        const val REMISE = "remise"
+        /** Lot H3 (B2): the grey reason of a step that ran out of time; [Reprise.causeRobot] reads it as the robot's. */
+        const val TROP_LONGUE = "à cause du robot : étape trop longue"
         const val GRANDE_POLICE = 1.3f
         const val TABLETTE_DP = 600
 
@@ -351,11 +397,11 @@ class ScenariosTour10(
         private val PARTIE = Regex("part_(?:open|play)_(\\d+)")
         private val ATTENTE = Regex("(.+)@(\\d+)")
         private val GROUPE = Regex("song_section_open_(\\d+)")
-        private const val PAUSE_MS = 600L
+        const val PAUSE_MS = 600L
 
         /** How far (px) a button may drift and still be « in place ». */
         private const val BOUGE_PX = 4f
-        private const val ROTATION_MS = 1_500L
+        const val ROTATION_MS = 1_500L
         /** The last pad's peak may be lower than its loudest neighbour's, not under this share of it. */
         private const val PAD_RAPPORT = 0.25f
 
@@ -364,7 +410,7 @@ class ScenariosTour10(
             "grand", "tablette", "fr", "studio", "choix", "simple", "tap", "tapsi", "long", "unde", "pause", "paysage", "debout", "retour",
             "jouer", "arreter", "jouerarreter", "charge", "propre", "sonne", "arret", "tampon0", "tampon", "scen", "cretes",
             "vu", "pasvu", "vuexp", "pasvuexp", "seules", "memo", "change", "egal", "sansmots",
-            "lit", "paslit", "texte", "saisir", "pos", "fixe", "coche", "pascoche", "projet", "memoprojet", "parties", "changeprojet", "egalprojet",
+            "lit", "paslit", "texte", "saisir", "pos", "fixe", "coche", "pascoche", "projet", "memoprojet", "parties", "changeprojet", "egalprojet", "grissi",
         )
 
         private fun ctrl(code: String, suffixe: String, label: String, oracle: String, estimeS: Int, recette: String) = Scenario(

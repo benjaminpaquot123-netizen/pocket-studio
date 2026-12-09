@@ -201,6 +201,11 @@ La garde CPU du robot a coupé ces recettes sur l'écran Structure, morceau en l
 | T12-02, 21, 22, 36, 49, 50 et T12-01 (côté Aa) | Le siège soupçonne le banc (`banc?`) : défaut de l'appli non prouvé | Test sans banc (test ciblé de l'appli) avant d'ouvrir le lot |
 | T12-35 (☆ des favoris) | Le rapport compte P086 « tenue » mais Bc ne voit pas de ☆ | Test ciblé de l'écran des sons sur tablette |
 
-## 6. Tour 12, moitié B
+## 6. Tour 12, moitié B : non mesuré
 
-Non triée : `RAPPORT.md` absent de `eq/tour-12-b` à 18:10 (heure belge). Les 8 sièges Da à Fb (lots D à F) ne sont pas dans ce tri.
+| quoi | pourquoi | à rejouer |
+| --- | --- | --- |
+| Tuto Pro, chapitres 15 à 17 et P061 (siège Fb, fr) | Budget de gestes épuisé au chapitre 14/17 | Un siège tuto-pro neuf, avec un budget plus grand, après les lots tuto |
+| Buts de Dc et Ec | Le siège dit 3/3, seat-metrics dit « partielle » (T12-88) | Relire leurs mesures après le lot banc des sièges |
+| Buts de Ea | Notés par le siège lui-même, `mesures.json` absent au moment du rapport (T12-88) | Idem |
+| T12-49 côté Da (partage figé 80 s) | Banc ou appli, non tranché | Test sans banc, comme pour la moitié A |

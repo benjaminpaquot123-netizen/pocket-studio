@@ -59,7 +59,7 @@ Règle de priorité : gravité d'abord (bloquant > grave > moyen > gêne), puis 
 
 ## Tour 12, moitié A : priorités et lots
 
-Source : `BASE.md` § Tour 12, moitié A (50 défauts : 0 bloquant, 0 grave, 16 moyens, 34 gênes). La moitié B n'était pas arrivée à 18:10 (heure belge) : tri fini sans elle ; ses défauts s'ajouteront aux mêmes lots.
+Source : `BASE.md` § Tour 12, moitié A (50 défauts : 0 bloquant, 0 grave, 16 moyens, 34 gênes). La moitié B (T12-51 à 89) est rangée au § suivant ; les lots ci-dessous comptent les deux moitiés.
 
 ### Priorités des moyens (les gênes suivent, rangées par lot)
 
@@ -84,25 +84,49 @@ Source : `BASE.md` § Tour 12, moitié A (50 défauts : 0 bloquant, 0 grave, 16 
 
 Gênes les plus partagées : T12-25 (noms français, 4 sièges), T12-26 (textes faux, 6 sièges), T12-13 (tuto muet après une erreur, 2 sièges), T12-49 (exports lents au banc, 3 sièges).
 
-### Lots proposés (v25 + tour 12, moitié A)
+### Priorités de la moitié B (graves et moyens)
+
+| rang | id | catégorie | siège | facilité | pourquoi |
+| --- | --- | --- | --- | --- | --- |
+| 1 | T12-53 | son-moteur | Db | moyenne | Grave : « Jouer la chanson » ignore les pistes séparées réglées : le remix entendu n'est pas celui qu'on a fait. |
+| 2 | T12-51 | export | Db | moyenne | Grave : « → Pad » sans retour, le pad reste vide (P120 non tenue). |
+| 3 | T12-52 | interface-écran | Db | facile | Grave : interrupteurs des pistes séparées cachés (police 130). |
+| 4 | T12-72 | sauvegarde-projet | Ea | moyenne | Moyen vu deux fois : l'enregistrement part sur la mauvaise piste. |
+| 5 | T12-82 | interface-écran | Fa | moyenne | Pads du défi réduits à 30 px, illisibles. |
+| 6 | T12-71 | son-moteur | Dc | facile | Timeline vide qui boucle sans fin malgré « À la fin : arrêter » (P022). |
+| 7 | T12-56 | interface-écran | Db | moyenne | Pad Live figé sur « Préparation… ». |
+| 8 | T12-54 | son-moteur | Db | moyenne | Changer d'onglet coupe le Remix. |
+| 9 | T12-68 | sauvegarde-projet | Dc | facile | La boucle change de longueur sans rien dire à l'enregistrement. |
+| 10 | T12-67 | interface-écran | Dc | facile | Mauvais accords proposés (même feuille que T12-17). |
+| 11 | T12-62 | tuto | Fb | moyenne | Montée : grille cachée, étape non validée. |
+| 12 | T12-58 | tuto | Da | facile | Étape « mesure 2 » qui force « Copier ». |
+| 13 | T12-59, 60, 61 | tuto | Da, Fb | facile | Vue qui saute, lien qui reste, tranche introuvable. |
+| 14 | T12-55, 57, 69, 70, 78 | interface / export | Db, Dc, Eb | facile | Carte qui cache, message hors écran, Stop, sélection de la nouvelle piste, ✕ du nom. |
+| 15 | T12-87, 88 | robot-banc | Da, Db, Dc, Ec, Ea | moyenne | Banc lent au démarrage (600 s) et verdicts siège/banc différents : à fiabiliser avant le tour suivant. |
+
+### Lots proposés (v25 + tour 12 complet, 97 défauts)
 
 | lot | zone et fichiers | défauts | nombre | état |
 | --- | --- | --- | --- | --- |
 | R (robot du banc) | `B/` bentest (voir § 2) | V25-01, 02, 04, 07 | 4 | ouvert (lot R) ; ne pas y mêler `T/human/` |
-| banc des sièges | `T/human/HumanTester.kt`, `scripts/human-tester.sh`, sortie de siège, horloge du banc | T12-46 (registre), 47, 48, 49, 50 | 5 | en fin de liste ; T12-49 se tranche d'abord (banc ou export) |
-| export | `A/export/ShareSongUi.kt`, `ShareSong.kt`, `ShareSheet.kt`, `ExportService.kt`, `ExportOptions.kt`, `ExportCheck.kt`, `MyExports.kt` | T12-01, 02, 41, 42, 43, 44, 45 | 7 | plein ; T12-03 (⤴ dans `A/ui/TopBar.kt`) va au lot coquille |
-| tuto | `A/tuto/TutoPanel.kt`, `TutoController.kt`, `TutoReadability.kt`, `TutoResume.kt`, `A/rhythm/RhythmScreen.kt` (notes douces) | V25-05, T12-06 à 16 | 12 | plein ; un seul lot tuto à la fois, après le balayage du robot |
-| guide | `A/guide/GuidePanel.kt`, `GuideNav.kt`, `GuideGlow.kt`, `GuideViewModel.kt`, `GuideChecks.kt`, `A/ui/DoneBar.kt` | V25-06, T12-04, 18, 19, 20, 21 | 6 | plein ; T12-18 touche aussi `A/ui/AppRoot.kt` : à coordonner avec le lot coquille |
-| coquille et écrans | `A/ui/AppRoot.kt`, `TopBar.kt`, `AppSpaces.kt`, `Spaces.kt`, `TempoSheet.kt`, `NameField.kt`, `UnderTopBar.kt`, `A/onboarding/Welcome.kt`, `A/session/PartSheet.kt`, feuille de tonalité | V25-08, T12-03, 17, 22, 23, 27, 29, 30, 36 | 9 | plein |
-| synthé, sons, mix, voix | `A/synth/SynthScreen.kt`, `PianoRoll.kt`, `A/library/SoundShelfBrowser.kt`, `A/mixer/MixerScreen.kt`, `SimpleMix.kt`, panoramique, `A/record/RecordBar.kt`, `Takes.kt`, `A/audiotracks/AudioTracksScreen.kt` | T12-28, 31, 32, 33, 34, 35, 37, 38, 40 | 9 | plein ; T12-37/38 touchent la sauvegarde : test rouge obligatoire |
-| langues | `I/<langue>/`, `M/SoundLibrary.kt`, générateur de `M/StyleRecipes.kt`, `A/ui/Plurals.kt`, aide (`A/help/`) | T12-24, 25, 26, 39 | 4 | à remplir avec la moitié B (langues es, it, etc.) |
-| son | `C/` moteur, `A/mixer/MasterLoudness.kt`, `A/export/Loudness.kt` | V25-03, T12-05 | 2 | trop petit ; T12-05 se tranche d'abord (banc ou appli) |
+| remix et Pad Live | `A/remix/StemBoardScreen.kt`, `StemBoard.kt`, `StemBoardModel.kt`, `StemBoardRouter.kt`, `PadPick.kt`, `RemixViewModel.kt`, `RemixScreen.kt`, `A/padlive/PadLiveController.kt`, `PadLiveScreen.kt`, `Challenge.kt`, `PadSound.kt`, `PadLiveA11y.kt` | T12-51 à 57, 82, 83, 84 | 10 | plein ; les 3 graves de la moitié B : à ouvrir en premier |
+| export | `A/export/ShareSongUi.kt`, `ShareSong.kt`, `ShareSheet.kt`, `ExportService.kt`, `ExportOptions.kt`, `ExportCheck.kt`, `MyExports.kt`, `TargetReach.kt` | T12-01, 02, 41 à 45, 77 à 81 | 12 | plein |
+| guide | `A/guide/GuidePanel.kt`, `GuideNav.kt`, `GuideGlow.kt`, `GuideViewModel.kt`, `GuideChecks.kt`, `A/ui/DoneBar.kt` | V25-06, T12-04, 18 à 21, 74 | 7 | plein ; T12-18 touche aussi `A/ui/AppRoot.kt` (lot coquille) |
+| tuto 1 | `A/tuto/TutoPanel.kt`, `TutoController.kt`, `TutoReadability.kt`, `TutoResume.kt`, `A/rhythm/RhythmScreen.kt` | V25-05, T12-06 à 16 | 12 | un seul lot tuto à la fois, après le balayage du robot |
+| tuto 2 | mêmes fichiers que tuto 1, textes `I/fr/` du tuto | T12-58 à 66 | 9 | après tuto 1 (même zone) |
+| coquille et écrans | `A/ui/AppRoot.kt`, `TopBar.kt`, `AppSpaces.kt`, `Spaces.kt`, `TempoSheet.kt`, `NameField.kt`, `UnderTopBar.kt`, `A/onboarding/Welcome.kt`, `A/session/PartSheet.kt`, `SessionScreen.kt`, feuille de tonalité, `A/help/`, carte Pad Live de l'accueil | V25-08, T12-03, 17, 22, 23, 27, 29, 30, 36, 67, 70, 75, 76, 85 | 14 | plein |
+| synthé, sons, mix, voix | `A/synth/SynthScreen.kt`, `PianoRoll.kt`, `A/library/SoundShelfBrowser.kt`, `A/mixer/MixerScreen.kt`, `SimpleMix.kt`, panoramique, `A/record/RecordBar.kt`, `RecordChoice.kt`, `Takes.kt`, `A/audiotracks/AudioTracksScreen.kt` | T12-28, 31 à 35, 37, 38, 40, 68, 69, 72, 73 | 13 | plein ; T12-37, 38, 68, 72 touchent l'enregistrement : test rouge obligatoire |
+| langues | `I/<langue>/`, `M/SoundLibrary.kt`, générateur de `M/StyleRecipes.kt`, `A/ui/Plurals.kt` | T12-24, 25, 26, 39, 86 | 5 | petit ; en fin de liste, ou joint à un lot texte |
+| son | `C/` moteur (`C/Sequencer.h` pour la fin du morceau), `A/playback/`, `A/mixer/MasterLoudness.kt`, `A/export/Loudness.kt` | V25-03, T12-05, 71 | 3 | petit ; T12-71 peut ouvrir le lot (facile), V25-03 se mesure d'abord |
+| banc des sièges | `T/human/HumanTester.kt`, `scripts/human-tester.sh`, seat-metrics, sortie de siège, `scripts/bench/selftest.sh` | T12-46 (déjà dans `INSTABLES.md`), 47 à 50, 87, 88, 89 | 8 | à faire avant le prochain tour de sièges |
 
-Fichiers partagés à surveiller (un fichier = un seul lot) : `A/synth/SynthScreen.kt` (lot synthé ; T12-25 « Doublure » se corrige par les textes, pas dans ce fichier), `A/ui/AppRoot.kt` (lot coquille ; T12-18 y passe par le lot coquille), `A/export/Loudness.kt` (lot son, pas lot export).
+Total des lots : 97 = 4 + 10 + 12 + 7 + 12 + 9 + 14 + 13 + 5 + 3 + 8.
+
+Fichiers partagés à surveiller (un fichier = un seul lot) : `A/ui/AppRoot.kt` (lot coquille ; T12-18 y passe par lui), `A/session/SessionScreen.kt` (lot coquille ; T12-29, 70, 76), `A/synth/SynthScreen.kt` (lot synthé ; T12-25 « Doublure » se corrige par les textes), `A/export/Loudness.kt` (lot son, pas export), `A/record/*` (lot synthé-voix seulement), feuille de tonalité (T12-17 et 67 ensemble, lot coquille).
 
 ### Ordre conseillé (mis à jour)
 
 1. Lot R, puis rejeu BenStudio Test (inchangé).
-2. Le chef inscrit T12-46 à `INSTABLES.md` (une ligne) et ouvre son lot banc.
-3. Lots appli pleins, sur des zones qui ne se touchent pas : guide et export d'abord (moyens partagés par 2 sièges), puis tuto, coquille, synthé-sons-mix-voix.
-4. Langues quand la moitié B est triée ; son et banc des sièges en fin de liste.
+2. Banc des sièges avant le prochain tour de sièges (démarrage à 600 s, verdicts siège/banc).
+3. Lots appli pleins sur des zones qui ne se touchent pas : remix et Pad Live (3 graves) et guide d'abord, puis export, coquille, synthé-voix, tuto 1 puis tuto 2.
+4. Langues et son en fin de liste (lots de 4 permis quand il reste moins de 15 défauts ouverts).

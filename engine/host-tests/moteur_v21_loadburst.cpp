@@ -8,14 +8,35 @@
 // out again (each stops its voices), 1024 of them take longer than a whole 64-frame block here,
 // as a song load does on a 192-frame block of the phone.
 
+// Lot K3 (2026-12-09): nothing here is timed any more. The engine is the counted copy
+// (CMakeLists.txt, ps_core_counted: -fsanitize-coverage=trace-pc), every basic block it runs adds
+// one to g_blocks, and its steady_clock::now() is wrapped to read that count as time
+// (kNsPerBlock each). The engine's own time share (Engine.cpp, kCommandTimeShare) then cuts the
+// commands on counted work, and the verdict is the same on any machine, loaded or not.
+
 #include "Effects.h"
 #include "Engine.h"
 #include "Mixer.h"
 
 #include <algorithm>
 #include <chrono>
+#include <cstdint>
 #include <cstdio>
 #include <vector>
+
+#if PS_COUNTED_CLOCK
+namespace {
+uint64_t g_blocks = 0;
+// Close to what a block costs on this machine's x86 core (2026-12-09: a quiet 64-frame callback is
+// 39 852 blocks counted and about 32 us timed, about 0.8 ns a block). A phone is 3 to 4 times slower; the share logic
+// only needs the load to be really longer than a block, which the offline check holds.
+constexpr uint64_t kNsPerBlock = 1;
+}  // namespace
+extern "C" void __sanitizer_cov_trace_pc() { ++g_blocks; }
+extern "C" std::chrono::steady_clock::time_point __wrap__ZNSt6chrono3_V212steady_clock3nowEv() {
+    return std::chrono::steady_clock::time_point(std::chrono::nanoseconds(int64_t(g_blocks * kNsPerBlock)));
+}
+#endif
 
 namespace {
 
@@ -31,13 +52,18 @@ int g_failures = 0;
 constexpr int kRate = 48000;
 constexpr int kBlock = 64;  // 1.33 ms
 
-using Clock = std::chrono::steady_clock;
+#if PS_COUNTED_CLOCK
+uint64_t work() { return g_blocks; }
+#else
+uint64_t work() { return 0; }  // under the sanitizers: nothing counted, the cost checks are skipped
+#endif
 
-// A song load: costly commands, then the transport. Returns the worst callback (us) and how
-// many callbacks it took for everything to be applied.
+// A song load: costly commands, then the transport. The worst callback and the quiet one in
+// counted blocks, and how many callbacks it took for everything to be applied.
 struct Burst {
-    double worstUs = 0.0;
-    double quietUs = 0.0;
+    uint64_t worst = 0;
+    uint64_t quiet = 0;
+    uint64_t total = 0;  // the whole load, every callback
     int callbacks = 0;
     bool playing = false;
 };
@@ -49,9 +75,9 @@ Burst load(bool live) {
     std::vector<float> out(2 * kBlock);
     Burst b;
     for (int i = 0; i < 200; ++i) {  // warm up, then the cost of a callback with nothing to apply
-        const auto t0 = Clock::now();
+        const uint64_t w0 = work();
         e.process(nullptr, 0, 0, out.data(), kBlock, 2);
-        if (i >= 100) b.quietUs = std::max(b.quietUs, std::chrono::duration<double, std::micro>(Clock::now() - t0).count());
+        if (i >= 100) b.quiet = std::max(b.quiet, work() - w0);
     }
     int posted = 0;
     for (int i = 0; i < 4000; ++i)  // instruments put in use and out again (each stops its voices)
@@ -59,9 +85,10 @@ Burst load(bool live) {
     posted += e.post({CommandType::SetPlaying, 1.0f}) ? 1 : 0;
     CHECK(posted == 4001);
     while (!e.isPlaying() && b.callbacks < 100000) {
-        const auto t0 = Clock::now();
+        const uint64_t w0 = work();
         e.process(nullptr, 0, 0, out.data(), kBlock, 2);
-        b.worstUs = std::max(b.worstUs, std::chrono::duration<double, std::micro>(Clock::now() - t0).count());
+        b.worst = std::max(b.worst, work() - w0);
+        b.total += work() - w0;
         ++b.callbacks;
     }
     b.playing = e.isPlaying();
@@ -69,28 +96,35 @@ Burst load(bool live) {
 }
 
 void testLoadBurst() {
-    const double periodUs = 1e6 * kBlock / kRate;
     const Burst offline = load(false);
-    std::printf("  everything in one callback: %.0f us (block %.0f us)\n", offline.worstUs, periodUs);
+    const Burst live = load(true);
     CHECK(offline.callbacks == 1);
     CHECK(offline.playing);
-    // Best of three live runs: a single run can catch the host's scheduler (shared CI machine).
-    Burst live = load(true);
-    for (int run = 1; run < 3 && live.worstUs >= 0.6 * periodUs + live.quietUs; ++run) {
-        const Burst again = load(true);
-        if (again.worstUs - again.quietUs < live.worstUs - live.quietUs) live = again;
-    }
-    std::printf("  live: worst callback %.0f us over %d callbacks (quiet %.0f us)\n", live.worstUs, live.callbacks,
-                live.quietUs);
     CHECK(live.playing);  // everything applied in the end, the transport last
-#if defined(__SANITIZE_ADDRESS__) || defined(__SANITIZE_THREAD__)
-    std::printf("  time share skipped under a sanitizer\n");
-#else
+#if PS_COUNTED_CLOCK
+    const double period = 1e9 * kBlock / kRate / double(kNsPerBlock);  // a block's time, in counted blocks
+    std::printf("  everything in one callback: %llu blocks counted (%.2f periods)\n",
+                static_cast<unsigned long long>(offline.worst), double(offline.worst) / period);
+    std::printf("  live: worst callback %llu blocks (%.2f periods) over %d callbacks, quiet %llu, load %llu\n",
+                static_cast<unsigned long long>(live.worst), double(live.worst) / period, live.callbacks,
+                static_cast<unsigned long long>(live.quiet), static_cast<unsigned long long>(live.total));
+    // Counted, so the same on every pass.
+    const Burst again = load(true);
+    CHECK(again.worst == live.worst && again.callbacks == live.callbacks && again.total == live.total);
     // The simulated load must really be too long for a block, or the test proves nothing.
-    CHECK(offline.worstUs > 2.0 * periodUs);
-    // Commands keep to their share (a quarter of the block, plus the one command that ends it).
-    CHECK(live.worstUs < 0.6 * periodUs + live.quietUs);
-    CHECK(live.callbacks < 2000);  // and the song still loads quickly (well under a second here)
+    CHECK(double(offline.worst) > 2.0 * period);
+    // Commands keep to their share (a fifth of the block, plus the commands that end it).
+    CHECK(double(live.worst) < 0.6 * period + double(live.quiet));
+    // The song still loads quickly, and its cost holds: bars at 1.4x the counts measured with GCC 13
+    // (2026-12-09), so that twice the work per command goes over them.
+    constexpr double kMeasuredLoad = 6353593, kMeasuredCallbacks = 24, kMeasuredLiveLoad = 7562122;
+    std::printf("  bars: load %.0f, live load %.0f, callbacks %.0f\n", 1.4 * kMeasuredLoad, 1.4 * kMeasuredLiveLoad,
+                1.4 * kMeasuredCallbacks);
+    CHECK(double(offline.worst) < 1.4 * kMeasuredLoad);
+    CHECK(double(live.total) < 1.4 * kMeasuredLiveLoad);
+    CHECK(live.callbacks < 1.4 * kMeasuredCallbacks);
+#else
+    std::printf("  costs skipped under a sanitizer (nothing counted)\n");
 #endif
 }
 

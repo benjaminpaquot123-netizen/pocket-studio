@@ -67,7 +67,7 @@ class RobotH3Test {
         assertEquals(RecetteRobot.MARGE_MS + ScenariosTour10.TAPSI_MS + toucher, RecetteRobot.maxMs("tapsi=a"))
         assertEquals(RecetteRobot.MARGE_MS + 60_000 + 3 * toucher, RecetteRobot.maxMs("studio;scen=style:techno"))
         // The Pad Live opening (30 s) and the 10 s first touches all fit: the old flat 90 s did not.
-        val padLive = RecetteRobot.RECETTES.getValue("LP-28")
+        val padLive = RecetteRobot.RECETTES.getValue("LP-47")
         assertTrue(RecetteRobot.maxMs(padLive) > 90_000)
         for (s in RecetteRobot.LISTE) assertEquals(s.id, RecetteRobot.maxMs(RecetteRobot.RECETTES.getValue(s.code)), s.maxMs)
     }
@@ -118,16 +118,16 @@ class RobotH3Test {
     @Test
     fun aGreyLightTakesBackTheRobotsAnswerNeverAHandOne() {
         val r = Recette.Carnet(File(tmp.newFolder(), "recette.tsv"))
-        r.noter("LP-28", Recette.Reponse.OUI, "${RecetteRobot.ROBOT}vérifié")
+        r.noter("LP-47", Recette.Reponse.OUI, "${RecetteRobot.ROBOT}vérifié")
         r.noter("SEA-28", Recette.Reponse.NON, "à la main")
-        val gris = listOf("LP-28", "SEA-28").map { Carnet.Ligne(0, Carnet.FEU, RecetteRobot.scenarioId(it), "${Feu.GRIS.mot};pas de bouton") }
+        val gris = listOf("LP-47", "SEA-28").map { Carnet.Ligne(0, Carnet.FEU, RecetteRobot.scenarioId(it), "${Feu.GRIS.mot};pas de bouton") }
         RecetteRobot.reporter(gris, r)
         val lu = r.lire()
-        assertNull(lu["LP-28"])
+        assertNull(lu["LP-47"])
         assertEquals(Recette.Note(Recette.Reponse.NON, "à la main"), lu["SEA-28"])
         // A green afterwards answers again.
-        RecetteRobot.reporter(listOf(Carnet.Ligne(1, Carnet.FEU, RecetteRobot.scenarioId("LP-28"), "${Feu.VERT.mot};")), r)
-        assertEquals(Recette.Reponse.OUI, r.lire()["LP-28"]?.reponse)
+        RecetteRobot.reporter(listOf(Carnet.Ligne(1, Carnet.FEU, RecetteRobot.scenarioId("LP-47"), "${Feu.VERT.mot};")), r)
+        assertEquals(Recette.Reponse.OUI, r.lire()["LP-47"]?.reponse)
     }
 
     // ---- G3: « Tout tester » plays the recipes -------------------------------------------------------------------
@@ -135,7 +135,7 @@ class RobotH3Test {
     @Test
     fun everythingAddsTheRecipesOnceAfterTheRest() {
         fun e(n: String) = Etape(n, n, 1_000) { "ok" }
-        val lp = RecetteRobot.scenarioId("LP-28")
+        val lp = RecetteRobot.scenarioId("LP-47")
         val sea = RecetteRobot.scenarioId("SEA-28")
         val out = RecetteRobot.avecRecettes(listOf(e("ouverture"), e(lp)), listOf(e(lp), e(sea), e("autre")))
         assertEquals(listOf("ouverture", lp, sea), out.map { it.name })
@@ -207,7 +207,7 @@ class RobotH3Test {
 
     @Test
     fun theRobotPlaysAndLeavesTheExpectedNumbers() {
-        assertEquals(112, RecetteRobot.RECETTES.size) // 123 before the 11 outdated recipes were dropped (2026-12-09)
+        assertEquals(107, RecetteRobot.RECETTES.size) // 123, then 112 (11 outdated recipes dropped), then 107 (5 passed in v25), 2026-12-09
         assertEquals(22, RecetteRobot.RAISONS.size)
         assertTrue(RecetteRobot.RECETTES.keys.none { it in RecetteRobot.RAISONS })
         assertEquals(RecetteRobot.RECETTES.size, RecetteRobot.LISTE.size)
@@ -255,6 +255,6 @@ class RobotH3Test {
         val hors = RecetteVraieAppliTest.HORS_ROBOLECTRIC
         assertTrue("not recipes: ${hors.keys - RecetteRobot.RECETTES.keys}", RecetteRobot.RECETTES.keys.containsAll(hors.keys))
         assertTrue(hors.values.all { it.isNotBlank() })
-        assertTrue("recipes still play on the real app here", RecetteRobot.RECETTES.keys.count { it !in hors } >= 25)
+        assertTrue("recipes still play on the real app here", RecetteRobot.RECETTES.keys.count { it !in hors } >= 23) // 25 before CMA-84 and SONS-84 passed in v25 (2026-12-09)
     }
 }

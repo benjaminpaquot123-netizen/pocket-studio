@@ -111,8 +111,8 @@ class RecetteVraieAppliTest(private val id: String) {
         /** The recipes Robolectric cannot play to the end, each with its precise reason (the phone plays them). */
         val HORS_ROBOLECTRIC: Map<String, String> = mapOf(
             "SEA-83" to WIZ, "DIALOG-07" to WIZ, "TUTOA-47" to WIZ, "SEA-31" to WIZ, "CMA-65" to WIZ, "CMA-91" to WIZ, "DIALOG-65" to WIZ, "SEA-61" to WIZ, "DIALOG-26" to WIZ, "DIALOG-66" to WIZ, "SEA-57" to WIZ, "SEA-58" to WIZ, "SEA-67" to WIZ, "CMA-92" to WIZ,
-            "GRILLE-PAD" to TUTO, "TUTOB-31" to TUTO, "TUTOA-21" to TUTO, "TUTOA-24" to TUTO, "TUTOA-61" to TUTO, "TUTOB-57" to TUTO, "CMA-47" to TUTO, "SONS-49" to TUTO, "TUTOA-16" to TUTO, "DIALOG-94" to TUTO,
-            "LP-28" to PADLIVE, "LP-47" to PADLIVE, "DIALOG-17" to PADLIVE,
+            "TUTOB-31" to TUTO, "TUTOA-21" to TUTO, "TUTOA-24" to TUTO, "TUTOB-57" to TUTO, "CMA-47" to TUTO, "SONS-49" to TUTO, "TUTOA-16" to TUTO, "DIALOG-94" to TUTO,
+            "LP-47" to PADLIVE, "DIALOG-17" to PADLIVE,
             "LP-12" to PADLIVE, "LP-29" to PADLIVE, "LP-48" to PADLIVE, "LP-53" to PADLIVE,
             "SEA-64" to SON,
             "SEA-72" to GUIDE,

@@ -7,8 +7,6 @@ package com.pocketstudio.bentest
  */
 object RecetteReprise {
     val CONTROLES: List<Recette.Controle> = listOf(
-        Recette.Controle("GRILLE-PAD", "F01", "Coquille (AppRoot)", "gêne", "Quand la consigne du tuto nomme un pad", "La grille s'ouvre sur ce pad."),
-        Recette.Controle("LP-28", "F01", "Coquille (AppRoot)", "grave", "Quand je touche la flèche retour de Pad Live", "Je reviens à l'accueil d'où je venais, et le retour du téléphone marche ensuite."),
         Recette.Controle("SEA-72", "F01", "Coquille (AppRoot)", "grave", "Quand le tuto me dit de générer la ligne Acid", "Le bouton nommé existe et l'étape ne se coche qu'une fois la ligne générée."),
         Recette.Controle("SEA-83", "F01", "Coquille (AppRoot)", "grave", "Quand je fais Retour avec le clavier ouvert sur le nom", "Seul le clavier se ferme : je reste dans le projet, la musique et le nom tapé restent."),
         Recette.Controle("TUTOB-31", "F01", "Coquille (AppRoot)", "gêne", "Quand le tuto me propose un kit", "Je vois le même nom de kit sur le bouton Kit."),
@@ -16,7 +14,6 @@ object RecetteReprise {
         Recette.Controle("TUTOA-21", "F02", "Coquille (AppRoot)", "grave", "Quand je télécharge le kit du tuto", "Je vois la progression jusqu'au bout puis le nouveau kit, ou un message si ça échoue."),
         Recette.Controle("TUTOA-24", "F02", "Coquille (AppRoot)", "gêne", "Quand le chapitre 2 annonce un kit", "J'ai le kit entier annoncé, pas quatre pads seulement."),
         Recette.Controle("TUTOA-47", "F02", "Coquille (AppRoot)", "grave", "Quand le guide me fait changer le son de la mélodie", "Il ouvre la feuille de la piste Mélodie et mon choix va sur elle."),
-        Recette.Controle("TUTOA-61", "F02", "Coquille (AppRoot)", "gêne", "Quand je lance un tuto alors qu'un autre est en cours", "L'appli me prévient et me dit quel projet a un tuto."),
         Recette.Controle("TUTOB-57", "F02", "Coquille (AppRoot)", "gêne", "Quand je touche Montre-moi", "Je vois le doigt aller sur le bon réglage ou bouton."),
         Recette.Controle("CMA-47", "F06", "Tuto", "grave", "Va dans « Tuto » et regarde", "Dans l'étape des courbes, le tuto parle de parties qui existent et valide quand j'ai dessiné la courbe."),
         Recette.Controle("SONS-49", "F06", "Tuto", "grave", "Quand le tuto demande un Am7 en mesure 3", "Les pointillés forment un Am7 et mon Am7 compte."),
@@ -89,7 +86,6 @@ object RecetteReprise {
         Recette.Controle("SEA-67", "F31", "Export et partage", "gêne", "Quand je choisis une cible de volume (Club, Streaming…)", "Le texte et le niveau affichés correspondent à cette cible, en Simple comme en Pro."),
         Recette.Controle("SEA-70", "F31", "Export et partage", "gêne", "Quand je suis en Simple sur Envoyer", "Je peux faire défiler jusqu'à « Mes exports »."),
         Recette.Controle("CMA-99", "F33", "Bibliothèque de sons", "gêne", "Va dans « Bibliothèque de sons » et regarde", "Les pads gardent le même nom en Mode simple et en Pro."),
-        Recette.Controle("CMA-84", "F38", "Morceau, parties, timeline", "gêne", "Va dans « Morceau, parties, timeline » et regarde", "En paysage, l'écran du projet utilise toute la place et « Enregistrer » est visible."),
         Recette.Controle("DIALOG-140", "F38", "Morceau, parties, timeline", "gêne", "Quand je lis l'aide « Morceau » en Simple", "Elle décrit ce que je vois (et « Ce qui joue » montre qui joue où)."),
         Recette.Controle("DIALOG-38", "F38", "Morceau, parties, timeline", "gêne", "Quand je duplique une partie", "Un message parle de cette copie (et dit si elle est liée), sans toast périmé qui cache le bouton."),
         Recette.Controle("DIALOG-40", "F38", "Morceau, parties, timeline", "gêne", "Quand je renomme une partie en italien", "Le champ montre son nom actuel dans ma langue (« Ritornello »), pas « Refrain »."),
@@ -134,7 +130,6 @@ object RecetteReprise {
         Recette.Controle("CMA-89", "F19", "Pistes audio", "gêne", "Quand je touche le bouton d'enregistrement", "L'enregistrement démarre (la page ne bouge pas sous mon doigt).", enAttente = true),
         Recette.Controle("SONS-77", "F18", "Piano roll, synthé, enregistrement", "gêne", "Quand j'annule une prise micro", "Aucune piste vide ne reste.", enAttente = true),
         Recette.Controle("CMA-10", "F20", "Découpe", "gêne", "Quand j'ai choisi des morceaux", "Je vois comment en retirer un (bouton « Retirer » ou retoucher le morceau).", enAttente = true),
-        Recette.Controle("SONS-84", "F54", "Rythme", "gêne", "Va dans « Rythme » et regarde", "Téléphone couché, je vois les 3 rangées de pads et les pas sans faire défiler.", enAttente = true),
         Recette.Controle("SONS-29", "F18", "Piano roll, synthé, enregistrement", "gêne", "Quand le tuto montre l'accord pointillé de la mesure 2", "Il est au même temps qu'en mesure 1 et mon toucher ne pose pas d'accord parasite.", enAttente = true),
         Recette.Controle("DIALOG-94", "F27", "Barre du haut et lecture", "gêne", "Quand le tuto est ouvert", "Je peux lire les textes de la feuille Tempo.", enAttente = true),
         Recette.Controle("DIALOG-80", "F03", "Coquille (AppRoot)", "gêne", "Quand j'ai choisi une ambiance joyeuse", "La gamme annoncée et le clavier vont avec.", enAttente = true),
@@ -144,5 +139,5 @@ object RecetteReprise {
     )
 
     /** The 12 gênes waiting for their values (the fiche's list). */
-    val EN_ATTENTE: List<String> = listOf("CMA-85", "CMA-92", "CMA-89", "SONS-77", "CMA-10", "SONS-84", "SONS-29", "DIALOG-94", "DIALOG-80", "LP-60", "CMA-39", "SONS-21")
+    val EN_ATTENTE: List<String> = listOf("CMA-85", "CMA-92", "CMA-89", "SONS-77", "CMA-10", "SONS-29", "DIALOG-94", "DIALOG-80", "LP-60", "CMA-39", "SONS-21")
 }

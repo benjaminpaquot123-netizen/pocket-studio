@@ -25,7 +25,6 @@ object RecetteRobot {
 
     /** The controls the robot plays, by id: their recipe (ops of [ScenariosTour10.jouerRecette]). */
     val RECETTES: Map<String, String> = linkedMapOf(
-        "LP-28" to "$PAD_LIVE;tap=padlive_back;pasvu=padlive_title@5000;vu=launch;tap=launch_padlive;vu=padlive_title@30000;retour;pasvu=padlive_title@5000;vu=launch",
         "SEA-28" to "studio;choix;vu=launch_continue;vu=launch_demo",
         "DIALOG-47" to "studio;tap=top_projects;vu=projects;grissi=projects_empty~aucun projet sauvegardé sur ce téléphone;retour;pasvu=projects",
         "LP-47" to "$PAD_LIVE;vu=padlive_pack;vu=padlive_pack_icon;$PAD_LIVE_FIN",
@@ -33,7 +32,6 @@ object RecetteRobot {
         "SEA-65" to "studio;memoprojet;$PLUS;tap=plus_files;vu=my_exports;tapsi=my_exports_close;egalprojet=remise",
         "SEA-64" to "studio;memoprojet;$PARTAGER;vu=share_sheet;tap=share_listen;sonne;arreter;tapsi=share_close;egalprojet=remise",
         "LP-62" to "studio;$PLUS;unde=tool_Midi;vuexp=^(midi_import|import_midi)$",
-        "GRILLE-PAD" to "choix;tap=launch_learn;tapsi=mode_card_pro;tapsi=tuto_level_pro;vu=tuto_chooser@10000;tap=tuto_style_acid_techno;vu=tuto_panel@60000;tap=tuto_chapters;tap=tuto_chapter_1;unde=tuto_mark,tuto_next;tap=tuto_do;vu=tuto_grid_line@10000;pasvu=tuto_pad_go;texte=tuto_grid_status~Kick",
         "SEA-72" to "simple;choix;tap=launch_new;tap=start_empty;tapsi=guide_bar;vu=guide_card_start.bassline@30000;pasvu=guide_card_status;tap=guide_open_acid;vu=acid_generate@15000;retour;vuexp=^guide_card_status$|^guide_card_(?!start\\.bassline)",
         "SEA-83" to "scen=style:techno;jouer;sonne;long=top_projects;vu=rename_project_bar@5000;saisir=rename_project_field~Mon titre;retour;vu=top_bar;vu=rename_project_bar;texte=rename_project_field~Mon titre;sonne",
         "TUTOB-31" to "choix;tap=launch_learn;tapsi=mode_card_pro;tapsi=tuto_level_pro;vu=tuto_chooser@10000;tap=tuto_style_techno;vu=tuto_panel@60000;tap=tuto_chapters;tap=tuto_chapter_1;vu=tuto_kit@15000;lit=kit Techno;tap=tuto_kit_download;pasvu=tuto_kit@180000;tapsi=tuto_do;texte=kit_chip~^Techno",
@@ -41,7 +39,6 @@ object RecetteRobot {
         "TUTOA-21" to "choix;tap=launch_learn;tapsi=mode_card_pro;tapsi=tuto_level_pro;vu=tuto_chooser@10000;tap=tuto_style_techno;vu=tuto_panel@60000;tap=tuto_chapters;tap=tuto_chapter_1;vu=tuto_kit@15000;tap=tuto_kit_download;vuexp=^tuto_kit_(progress|error)$;pasvu=tuto_kit_progress@180000;tapsi=tuto_do;vuexp=^(tuto_kit_error|kit_chip)$",
         "TUTOA-24" to "choix;tap=launch_learn;tapsi=mode_card_pro;tapsi=tuto_level_pro;vu=tuto_chooser@10000;tap=tuto_style_techno;vu=tuto_panel@60000;tap=tuto_chapters;tap=tuto_chapter_1;vu=tuto_kit@15000;tap=tuto_kit_download;pasvu=tuto_kit@180000;tapsi=tuto_do;texte=kit_chip~^Techno;paslit=Perso;vu=pad_sound_name",
         "TUTOA-47" to "scen=style:acid_techno;tapsi=guide_bar;vu=guide_card_start.sound@20000;tap=guide_open_melody;vu=sound_chooser@10000;texte=sound_chooser_title~Mélodie|303",
-        "TUTOA-61" to "choix;tap=launch_learn;tapsi=mode_card_pro;tapsi=tuto_level_pro;vu=tuto_chooser@10000;tap=tuto_style_techno;vu=tuto_panel@60000;choix;tap=launch_learn;tapsi=mode_card_pro;tapsi=tuto_level_pro;vu=tuto_under_way@10000;lit=Tuto Techno \\(Pro\\) en cours dans le morceau « .+ »",
         "TUTOB-57" to "choix;tap=launch_learn;tapsi=mode_card_pro;tapsi=tuto_level_pro;vu=tuto_chooser@10000;tap=tuto_style_acid_techno;vu=tuto_panel@60000;tap=tuto_chapters;tap=tuto_chapter_1;unde=tuto_mark,tuto_next;tap=tuto_show;vu=tuto_finger@5000;vu=tuto_finger_tip",
         "CMA-47" to "choix;tap=launch_learn;tapsi=mode_card_pro;tapsi=tuto_level_pro;vu=tuto_chooser@10000;tap=tuto_style_acid_techno;vu=tuto_panel@60000;tap=tuto_chapters;tap=tuto_chapter_8;texte=tuto_text~Drop;texte=tuto_text~Morceau;paslit=Par partie;tap=tuto_do;vu=automate_sheet@10000;lit=Drop;tap=tuto_show;vu=tuto_step_done@30000",
         "SONS-49" to "choix;tap=launch_learn;tapsi=mode_card_pro;tapsi=tuto_level_pro;vu=tuto_chooser@10000;tap=tuto_style_afro_house;vu=tuto_panel@60000;tap=tuto_chapters;tap=tuto_chapter_3;texte=tuto_text~Am7;tap=tuto_do;vu=piano_roll@10000;texte=tuto_notes_left_text~Accords en pointillé à toucher;tap=tuto_show;vu=tuto_step_done@30000",
@@ -83,7 +80,6 @@ object RecetteRobot {
         "SONS-19" to "studio;tap=tab_Sons;tap=sons_Rythme;vu=rhythm;jouer;pos=step_cells;tap=pad_0;pause=500;fixe=step_cells;arreter",
         "SONS-22" to "studio;tap=tab_Sons;tap=sons_Rythme;vu=rhythm;pos=step_cells;tap=pad_1;fixe=step_cells;vu=step_cells",
         "TUTOA-53" to "studio;memoprojet;tap=tab_Sons;tap=sons_Rythme;vu=rhythm;pos=step_cells;memo=step_9;tap=step_9;fixe=step_cells;change=step_9;tap=step_9;egalprojet=remise",
-        "CMA-84" to "studio;paysage;tap=tab_Structure;vu=top_record;debout",
         "DIALOG-140" to "fr;simple;memoprojet;tap=tab_simple_Morceau;tap=help_Morceau;lit=Touche une partie pour régler sa longueur;lit=Ce qui joue;paslit=ligne du temps;retour;egalprojet=remise",
         "DIALOG-38" to "studio;memoprojet;tap=tab_Structure;tap=structure_parts;tap=part_open_0;tap=part_duplicate_0;vu=part_copy_said;texte=part_copy_said~liée;unde=top_undo,thumb_undo;egalprojet=remise",
         "DIALOG-62" to "studio;memoprojet;tap=tab_Structure;tap=structure_parts;tap=part_open_0;tap=part_duplicate_0;tap=part_open_0;vu=part_sheet;tap=part_rename_0;vu=scene_name_field;vu=scene_name_everywhere;retour;unde=top_undo,thumb_undo;egalprojet=remise",
@@ -94,7 +90,6 @@ object RecetteRobot {
         "SEA-34" to "studio;memoprojet;tap=tab_Structure;tap=structure_parts;tap=part_open_0;vu=part_sheet;vu=part_longer;tap=part_longer;vu=part_sheet;tap=part_sheet_close;unde=top_undo,thumb_undo;egalprojet=remise",
         "SEA-51" to "studio;tap=tab_Structure;tap=structure_timeline;vu=timeline_grid;tap=timeline_fit;coche=timeline_fit",
         "SEA-68" to "studio;tap=tab_Structure;tap=structure_parts;jouer;paslit=Ton morceau est vide;arreter",
-        "SONS-84" to "studio;paysage;tap=tab_Sons;tap=sons_Rythme;vu=rhythm;vu=pad_8;vu=pad_11;vu=step_0;vu=step_15;debout",
         "CMA-103" to "studio;memoprojet;tap=tab_Live;vu=live_screen;pos=live_pad_drums_0;tap=live_record;fixe=live_pad_drums_0;lit=· joue;sonne;tap=live_record;egalprojet=remise",
         "LP-22" to "studio;tap=tab_Live;vu=live_screen;tap=live_record;vu=live_take_clock@8000;pause=3000;tap=live_take_end;vu=live_take_done@15000;memoprojet;tap=live_take_undo;vu=live_take_undo_dialog;lit=Pads live;tap=live_take_undo_keep;pasvu=live_take_undo_dialog;egalprojet",
         "LP-03" to "$PAD_LIVE;tap=padlive_pack;tap=padlive_pack_trap;tap=padlive_challenge_open;vu=padlive_challenge_title;vu=padlive_challenge_go@30000;paslit=Il faut des pads;$PAD_LIVE_FIN",

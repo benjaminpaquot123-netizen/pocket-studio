@@ -42,4 +42,18 @@ class RapportGardeTest {
         assertTrue(bref.toString(), bref.contains("1 coupé par la garde (la charge du téléphone, pas un bug de l'appli) : Test garde."))
         assertTrue(bref.toString(), bref.contains("1 mis de côté, ce n'est pas l'appli : 1 non concluant."))
     }
+
+    /** Review R2-bis: a CPU-only orange kept by the recipe never hides a grey (unmeasured) end: it stays non concluant. */
+    @Test
+    fun aKeptCpuOrangeNeverHidesTheGrey() {
+        val c = Carnet(File(tmp.root, "c2.tsv"))
+        c.add(Carnet.DEBUT, "gris"); c.add(Carnet.FEU, "gris", Feu.ORANGE.mot + ";pire bloc vrai 92 %")
+        c.add(Carnet.FEU, "gris", Feu.GRIS.mot + ";aucun projet noté avant"); c.add(Carnet.REUSSI, "gris", "passée")
+        val lines = c.lines()
+        assertEquals(Feu.GRIS, Rapport.feux(lines, etapes)["gris"])
+        assertEquals(1, Rapport.bilan(lines, etapes).nonConcluantes)
+        // Another orange beside the grey still shows.
+        c.add(Carnet.DEBUT, "vert"); c.add(Carnet.FEU, "vert", Feu.ORANGE.mot + ";lent"); c.add(Carnet.FEU, "vert", Feu.GRIS.mot + ";x"); c.add(Carnet.REUSSI, "vert", "ok")
+        assertEquals(Feu.ORANGE, Rapport.feux(c.lines(), etapes)["vert"])
+    }
 }

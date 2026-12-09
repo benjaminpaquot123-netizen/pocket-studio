@@ -82,7 +82,10 @@ class BenTestActivity : ComponentActivity() {
                 var notes by remember { mutableStateOf(runCatching { Robot.recette(this@BenTestActivity).lire() }.getOrDefault(emptyMap())) }
                 // Lot H, H2: the robot's answers on the recette appear once its run ends.
                 LaunchedEffect(etat.running) { if (!etat.running) runCatching { notes = Robot.recette(this@BenTestActivity).lire() } }
-                BenTestScreen(
+                // « Moteur seul »: the engine alone, its own screen over the menu while it plays and after.
+                val moteurSeul by MoteurSeul.etat.collectAsStateWithLifecycle()
+                if (moteurSeul.visible) MoteurSeulEcran(moteurSeul, retour = MoteurSeul::fermer)
+                else BenTestScreen(
                     etat = etat,
                     candidats = candidats,
                     granted = PERMISSIONS.map { (p, label) -> Triple(p, label, granted[p] == true) },
@@ -106,6 +109,7 @@ class BenTestActivity : ComponentActivity() {
                                 lancer = { Robot.start(application, Robot.MICRO) },
                             )
                         },
+                        startMoteurSeul = { MoteurSeul.lancer(this@BenTestActivity, lifecycleScope, versionMoteurSeul()) },
                         resume = { Robot.start(application) },
                         answer = Robot::answer,
                         reset = { Robot.reset(this) },
@@ -134,6 +138,13 @@ class BenTestActivity : ComponentActivity() {
         if (intent?.getBooleanExtra(Garde.REPRENDRE, false) != true) return
         intent.removeExtra(Garde.REPRENDRE)
         Robot.start(application)
+    }
+
+    /** « v26 abc1234 »: the build's number and its short commit, for « Moteur seul »'s report lines. */
+    private fun versionMoteurSeul(): String {
+        val id = resources.getIdentifier("bentest_commit", "string", packageName)
+        val commit = if (id != 0) getString(id).take(7) else ""
+        return listOf("v${BenTestVersion.NUMERO}", commit).filter { it.isNotBlank() }.joinToString(" ")
     }
 
     private fun send() {
@@ -174,6 +185,8 @@ class BenTestActions(
     val startGuides: () -> Unit = {},
     /** « Écoute au micro » (T1b), once its sentence is read: the microphone asked for if needed, then the run. */
     val startMicro: () -> Unit = {},
+    /** « Moteur seul »: 3 fixed songs straight into the engine, no app screen. */
+    val startMoteurSeul: () -> Unit = {},
     /** « Reprendre »: the run the logbook holds. */
     val resume: () -> Unit = {},
     val answer: (Boolean) -> Unit = {},
@@ -472,6 +485,7 @@ private fun Accueil(
                 AutreTest("Questions à l'oreille", "Tu réponds ✅ ou ❌ à ce que tu entends, 10 minutes.", "bentest_oreille", actions.startOreille)
                 AutreTest("Tests guidés", "Avec toi : casque, économie d'énergie, 5 minutes.", "bentest_guides", actions.startGuides)
                 AutreTest("Écoute au micro", "Le micro écoute le haut-parleur, pièce calme, 5 minutes.", "bentest_micro", micro)
+                AutreTest("Moteur seul", "3 morceaux de 40 s joués droit dans le moteur, sans écran de l'appli.", "bentest_moteur_seul", actions.startMoteurSeul)
                 AutreTest("Essai éclair", "3 morceaux, 1 export, 1 question, 5 minutes.", "bentest_lancer", actions.start)
                 AutreTest("Retester les corrections", "Tu coches toi-même les étapes à refaire.", "bentest_retest", liste)
             }

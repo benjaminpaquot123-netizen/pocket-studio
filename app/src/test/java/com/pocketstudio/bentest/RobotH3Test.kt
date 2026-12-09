@@ -181,7 +181,7 @@ class RobotH3Test {
     @Test
     fun theRecipesThatOnlyLookCheckTheProjectAtTheEnd() {
         val remise = RecetteRobot.RECETTES.filterValues { "egalprojet=${ScenariosTour10.REMISE}" in it }
-        assertEquals(21, remise.size)
+        assertEquals(16, remise.size) // 21 before the 11 outdated recipes were dropped (2026-12-09)
         for ((id, r) in remise) {
             assertTrue(id, r.endsWith(";egalprojet=${ScenariosTour10.REMISE}"))
             assertTrue(id, r.indexOf("memoprojet") in 0 until r.lastIndexOf("egalprojet"))
@@ -207,7 +207,7 @@ class RobotH3Test {
 
     @Test
     fun theRobotPlaysAndLeavesTheExpectedNumbers() {
-        assertEquals(123, RecetteRobot.RECETTES.size)
+        assertEquals(112, RecetteRobot.RECETTES.size) // 123 before the 11 outdated recipes were dropped (2026-12-09)
         assertEquals(22, RecetteRobot.RAISONS.size)
         assertTrue(RecetteRobot.RECETTES.keys.none { it in RecetteRobot.RAISONS })
         assertEquals(RecetteRobot.RECETTES.size, RecetteRobot.LISTE.size)

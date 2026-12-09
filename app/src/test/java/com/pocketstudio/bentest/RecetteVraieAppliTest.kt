@@ -128,11 +128,6 @@ class RecetteVraieAppliTest(private val id: String) {
             "CMA-04" to REMIX, "CMA-05" to REMIX, "CMA-06" to REMIX, "CMA-13" to REMIX, "CMA-08" to REMIX, "CMA-11" to REMIX, "CMA-14" to REMIX,
             "CMA-10" to REMIX, "CMA-16" to REMIX, "CMA-17" to REMIX, "DIALOG-53" to REMIX, "DIALOG-57" to REMIX, "DIALOG-54" to REMIX,
             "DIALOG-62" to IDLE,
-            // Recipes the current screens contradict (later fixes changed them, e.g. F40 shows « × 1 »): to rewrite
-            // on the phone, reported to the chef with lot H3.
-            "SEA-11" to RECETTE, "SEA-17" to RECETTE, "SEA-20" to RECETTE, "SEA-23" to RECETTE, "SEA-50" to RECETTE,
-            "SEA-85" to RECETTE, "TUTOB-54" to RECETTE, "DIALOG-39" to RECETTE, "SEA-08" to RECETTE,
-            "DIALOG-114" to RECETTE, "DIALOG-81" to RECETTE,
         )
         private const val WIZ = "the assistant's song generation never ends under Robolectric (no engine, no render thread)"
         private const val TUTO = "the tutorial panel needs the tutorial's assets and timers, absent here"
@@ -142,7 +137,6 @@ class RecetteVraieAppliTest(private val id: String) {
         private const val POLICE = "it reads the phone's system font size"
         private const val BORNES = "the node's window bounds read empty under Robolectric (« pos »/« fixe »)"
         private const val IDLE = "an endless animation: Compose never gets idle under Robolectric"
-        private const val RECETTE = "the recipe disagrees with the current screen: to rewrite (reported with lot H3)"
         private const val PARTAGE = "it opens another app (the share sheet)"
         private const val REMIX = "the remix screen needs a downloaded song, absent here"
         private const val PROJET = "it reads notes of a song the test's empty project does not have (piano roll, acid line)"

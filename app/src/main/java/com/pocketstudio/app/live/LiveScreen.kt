@@ -65,6 +65,7 @@ import kotlinx.coroutines.launch
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.State
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.layout.onSizeChanged
@@ -1022,33 +1023,48 @@ private fun TakeChoice(label: String, selected: Boolean, tag: String, ghost: Boo
 @Composable
 private fun Counter(ui: LiveScreenUi) {
     val p = ui.project
-    // The only part of the bar that follows the clock (it alone recomposes, 30 times a second).
-    val step = ui.clockOf()
-    val waiting = ui.grid?.hasPending == true
-    // Waiting: the frame counts down to the first launch line armed (each keeps the quantum it was armed with).
-    val q = ui.grid?.let { g -> nextLaunchQuantum(g, step, p.liveQuantumSteps) } ?: p.liveQuantumSteps
-    val ring = if (step < 0) 0f else (step % q) / q.toFloat()
-    val bar = step / p.stepsPerBar + 1
-    val beat = step % p.stepsPerBar / 4 + 1
+    val clockOf by rememberUpdatedState(ui.clockOf)
+    val perBar = p.stepsPerBar
+    // Lot G, G3 (38 % slow frames on the Live while playing): composed again only when bar.beat changes (once a beat,
+    // its texts fitted again), never at each 16th; the ring follows the clock in drawing only.
+    val shown by remember(perBar) {
+        derivedStateOf {
+            val s = clockOf()
+            if (s < 0) -1L else ((s / perBar + 1).toLong() shl 32) or (s % perBar / 4 + 1).toLong()
+        }
+    }
+    val stopped = shown < 0
+    val bar = (shown shr 32).toInt()
+    val beat = shown.toInt()
+    val grid = ui.grid
+    val waiting = grid?.hasPending == true
+    val quantum = p.liveQuantumSteps
     // Report 0.22.1: stopped, « – » over « mesure » read as a « − mesure » button; stopped, it says « ■ Arrêté ».
-    val text = if (step < 0) "■" else "$bar.$beat"
+    val text = if (stopped) "■" else "$bar.$beat"
     val unit = tr("mesure")
-    val under = if (step < 0) tr("Arrêté") else unit
-    val said = if (step < 0) unit.replaceFirstChar { it.titlecase() } + " · " + tr("Arrêté") else tr("Mesure %d", bar) + " · " + tr("temps") + " " + beat
+    val under = if (stopped) tr("Arrêté") else unit
+    val said = if (stopped) unit.replaceFirstChar { it.titlecase() } + " · " + tr("Arrêté") else tr("Mesure %d", bar) + " · " + tr("temps") + " " + beat
     val accent = if (waiting) Neon.Cyan else Neon.Outline
     val track = Neon.SurfaceHigh
     Column(
         // Tour 9 L11 (N3): wider with a big text size (its figures stay readable, never shrunk to nothing), taller if need be.
         Modifier.width(COUNTER_W * androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceIn(1f, COUNTER_GROWTH)).heightIn(min = 48.dp)
-            .drawBehind {
+            .drawWithCache {
                 val stroke = 3.dp.toPx()
                 val frame = counterFrame(stroke / 2, stroke / 2, size.width - stroke, size.height - stroke, 12.dp.toPx())
-                drawPath(frame, track, style = Stroke(stroke))
-                if (ring > 0f) {
-                    val measure = androidx.compose.ui.graphics.PathMeasure().apply { setPath(frame, false) }
-                    val done = androidx.compose.ui.graphics.Path()
-                    measure.getSegment(0f, measure.length * ring, done, true)
-                    drawPath(done, accent, style = Stroke(stroke, cap = StrokeCap.Round))
+                val measure = androidx.compose.ui.graphics.PathMeasure().apply { setPath(frame, false) }
+                val done = androidx.compose.ui.graphics.Path()
+                onDrawBehind {
+                    drawPath(frame, track, style = Stroke(stroke))
+                    // Waiting: the frame counts down to the first launch line armed (each keeps the quantum it was armed with).
+                    val step = clockOf()
+                    val q = grid?.let { g -> nextLaunchQuantum(g, step, quantum) } ?: quantum
+                    val ring = if (step < 0) 0f else (step % q) / q.toFloat()
+                    if (ring > 0f) {
+                        done.reset()
+                        measure.getSegment(0f, measure.length * ring, done, true)
+                        drawPath(done, accent, style = Stroke(stroke, cap = StrokeCap.Round))
+                    }
                 }
             }
             .semantics(mergeDescendants = true) { contentDescription = said }
@@ -1058,7 +1074,7 @@ private fun Counter(ui: LiveScreenUi) {
         verticalArrangement = Arrangement.Center,
     ) {
         com.pocketstudio.ui.FitText(
-            text, style = MonoStyle.copy(fontSize = 16.sp, fontWeight = FontWeight.Bold, lineHeight = 18.sp), color = if (step < 0) Neon.TextSecondary else Neon.TextPrimary, maxLines = 1,
+            text, style = MonoStyle.copy(fontSize = 16.sp, fontWeight = FontWeight.Bold, lineHeight = 18.sp), color = if (stopped) Neon.TextSecondary else Neon.TextPrimary, maxLines = 1,
         )
         // Without the small labels' wide spacing: « compasso », « Schlag » fit at a big font size.
         com.pocketstudio.ui.FitText(

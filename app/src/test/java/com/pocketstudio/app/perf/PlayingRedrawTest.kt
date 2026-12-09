@@ -189,7 +189,7 @@ class PlayingRedrawTest {
         h.start()
         tap("tab_Mix")
         compose.onNodeWithTag("mixer").assertExists()
-        check("Mix", playing(), MAX_SHARE)
+        check("Mix", playing(), MIX_MAX)
     }
 
     @Test
@@ -214,5 +214,8 @@ class PlayingRedrawTest {
 
     companion object {
         const val MAX_SHARE = 0.10
+
+        /** The Mix at 4 % once its meters and numbers stopped recording the faders and the card: a margin, never the 10 % a card laid out again 4 times a second costs. */
+        const val MIX_MAX = 0.06
     }
 }

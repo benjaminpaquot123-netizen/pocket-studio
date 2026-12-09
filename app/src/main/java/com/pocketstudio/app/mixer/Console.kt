@@ -58,6 +58,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
@@ -69,6 +70,7 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -302,7 +304,9 @@ internal fun VerticalFader(
     val peak = com.pocketstudio.ui.rememberPeakHold { (meter() / 0.89f).coerceIn(0f, 1f) }
     val dim = Neon.TextSecondary
     val cap = Neon.TextPrimary
-    Canvas(
+    // Where the meter's column starts inside its own layer (a layer sits on whole pixels, the column may not).
+    val meterFrac = remember { floatArrayOf(0f) }
+    Box(
         modifier.width(56.dp).height(height)
             .onSizeChanged { travel[0] = it.height.toFloat().coerceAtLeast(1f) }
             .capDrag(
@@ -317,28 +321,45 @@ internal fun VerticalFader(
                 setProgress { v -> change(v.coerceIn(0f, 1f)); true }
             }
             .testTag(tag)
-            // Its meter redraws it at each frame: in a layer of its own, the console around it is not recorded again.
+            // In a layer of its own, the console around it is not recorded again when the fader moves.
             .graphicsLayer(),
     ) {
-        travel[0] = size.height.coerceAtLeast(1f)
-        val trackX = size.width * 0.42f
-        val trackW = 6.dp.toPx()
-        drawFaderSlot(trackX, 0f, trackW, size.height, off)
-        val y = (1f - value) * size.height
-        drawRoundRect(accent.copy(alpha = 0.55f), Offset(trackX - trackW / 2f, y), Size(trackW, size.height - y), CornerRadius(trackW / 2f))
-        // 0 dB marked on the travel.
-        val unity = (1f - 0.8f) * size.height
-        drawLine(dim.copy(alpha = 0.6f), Offset(trackX - 10.dp.toPx(), unity), Offset(trackX + 10.dp.toPx(), unity), 1.dp.toPx())
-        // The meter: a thin column to the right, green, amber, red from the bottom (the app's LevelBar:
-        // a gradient, its top in fine pixels, its peak held).
-        val mx = size.width * 0.80f
-        val mw = 5.dp.toPx()
-        drawRoundRect(off, Offset(mx, 0f), Size(mw, size.height), CornerRadius(2.dp.toPx()))
-        bar.draw(this, (meter() / 0.89f).coerceIn(0f, 1f), Offset(mx, 0f), Size(mw, size.height), vertical = true, peak = peak.floatValue)
-        // The cap, wide enough for a thumb to see where it is.
-        val capH = 14.dp.toPx()
-        val capW = 30.dp.toPx()
-        drawFaderCap(trackX, y, capW, capH, cap, CAP_MARK, 1.5.dp.toPx())
+        // The fader's body: still while the song plays (Lot G, G2: the meter used to record it again 20 times a second).
+        Canvas(Modifier.matchParentSize()) {
+            travel[0] = size.height.coerceAtLeast(1f)
+            val trackX = size.width * 0.42f
+            val trackW = 6.dp.toPx()
+            drawFaderSlot(trackX, 0f, trackW, size.height, off)
+            val y = (1f - value) * size.height
+            drawRoundRect(accent.copy(alpha = 0.55f), Offset(trackX - trackW / 2f, y), Size(trackW, size.height - y), CornerRadius(trackW / 2f))
+            // 0 dB marked on the travel.
+            val unity = (1f - 0.8f) * size.height
+            drawLine(dim.copy(alpha = 0.6f), Offset(trackX - 10.dp.toPx(), unity), Offset(trackX + 10.dp.toPx(), unity), 1.dp.toPx())
+            // The meter's well: a thin column to the right.
+            drawRoundRect(off, Offset(size.width * 0.80f, 0f), Size(5.dp.toPx(), size.height), CornerRadius(2.dp.toPx()))
+            // The cap, wide enough for a thumb to see where it is.
+            val capH = 14.dp.toPx()
+            val capW = 30.dp.toPx()
+            drawFaderCap(trackX, y, capW, capH, cap, CAP_MARK, 1.5.dp.toPx())
+        }
+        // The meter, in a small layer of its own: what it reads at each frame records only its column. Green, amber,
+        // red from the bottom (the app's LevelBar: a gradient, its top in fine pixels, its peak held).
+        Canvas(
+            Modifier.matchParentSize()
+                .layout { measurable, constraints ->
+                    val w = constraints.maxWidth
+                    val h = constraints.maxHeight
+                    val mx = w * 0.80f
+                    val x0 = kotlin.math.floor(mx).toInt()
+                    val cw = (kotlin.math.ceil(mx + 5.dp.toPx()).toInt() - x0).coerceAtLeast(1)
+                    meterFrac[0] = mx - x0
+                    val p = measurable.measure(Constraints.fixed(cw, h))
+                    layout(w, h) { p.place(x0, 0) }
+                }
+                .graphicsLayer(),
+        ) {
+            bar.draw(this, (meter() / 0.89f).coerceIn(0f, 1f), Offset(meterFrac[0], 0f), Size(5.dp.toPx(), size.height), vertical = true, peak = peak.floatValue)
+        }
     }
 }
 

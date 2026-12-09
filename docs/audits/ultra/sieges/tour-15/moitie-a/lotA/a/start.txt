@@ -1,0 +1,8 @@
+lang=fr
+device=phone
+font=100
+mode=simple
+gestes.max=150
+mission=premier-morceau
+timeout.minutes=30
+niveau=0

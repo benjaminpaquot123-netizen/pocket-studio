@@ -1,0 +1,10 @@
+First read and follow docs/audits/ultra/sieges/tour-15/moitie-a/consignes-testeur.md (method v2) and write your report with EXACTLY its template.
+SEAT=docs/audits/ultra/sieges/tour-15/moitie-a/lotA/a (seat a, lot A; lang fr, device phone, font 100, mode simple, options -, mission premier-morceau, budget 150 gestures).
+Profile (id t15-Aa): Niveau 0, curieuse : lycéenne, jamais fait de musique, veut « un son pour ma story, vite ». Téléphone, police 100 %, Mode simple. Promesses : pour chacune, oui ou non avec le numéro d'écran. Deux maladresses à faire (un mauvais bouton, un retour en arrière au mauvais moment) : note si l'appli t'aide à t'en sortir. Act as this person (habits, patience, vocabulary).
+Mission premier-morceau; its 3 goals (ids, the bench checks them): son (un son joue), partie (une 2e partie existe), partage (un fichier est partagé).
+Promises to check, one « promesse: » line each in your report, with its id (one line per id, never twice):
+  - id=P046 | « Une touche, un morceau complet de 2 à 6 minutes selon le style, prêt à écouter. »
+  - id=P039 | « Partager : les vérifications, puis le fichier. » / « Tout est fait : ton morceau est prêt à partager. »
+  - id=P027 | « Pour partager : ⤴ tout en haut à droite, sur chaque écran. »
+Your report docs/audits/ultra/sieges/tour-15/moitie-a/lotA/a/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
+Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.

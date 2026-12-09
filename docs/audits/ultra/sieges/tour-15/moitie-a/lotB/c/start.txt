@@ -1,0 +1,8 @@
+lang=pt-BR
+device=tablet8
+font=100
+mode=pro
+gestes.max=150
+mission=synthe
+timeout.minutes=30
+niveau=3

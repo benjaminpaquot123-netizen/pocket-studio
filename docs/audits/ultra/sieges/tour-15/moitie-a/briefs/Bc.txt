@@ -1,0 +1,10 @@
+First read and follow docs/audits/ultra/sieges/tour-15/moitie-a/consignes-testeur.md (method v2) and write your report with EXACTLY its template.
+SEAT=docs/audits/ultra/sieges/tour-15/moitie-a/lotB/c (seat c, lot B; lang pt-BR, device tablet8, font 100, mode pro, options -, mission synthe, budget 150 gestures).
+Profile (id t15-Bc): Niveau 3, confirmée brésilienne sur tablette 8 pouces : règle son propre son de synthé et le garde. Police 100 %, Mode Pro. Promesses : pour chacune, oui ou non avec le numéro d'écran. Deux maladresses à faire (un mauvais bouton, un retour en arrière au mauvais moment) : note si l'appli t'aide à t'en sortir. Act as this person (habits, patience, vocabulary).
+Mission synthe; its 3 goals (ids, the bench checks them): son (un son de synthé choisi), regle (un réglage changé et entendu), garde (le son gardé sous un nom).
+Promises to check, one « promesse: » line each in your report, with its id (one line per id, never twice):
+  - id=P090 | « Le son est créé sur l'appareil, sans internet. » / « Elle glisse d'une note à l'autre, rien à télécharger »
+  - id=P086 | « « %s » est dans ta bibliothèque : tu le retrouves dans « Changer le son », pour tous tes projets. »
+  - id=P020 | « ↶ ↷ Annuler et rétablir : on peut toujours revenir en arrière. » / « Une erreur ? ↶ répare tout, autant de fois que tu veux. »
+Your report docs/audits/ultra/sieges/tour-15/moitie-a/lotB/c/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
+Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.

@@ -1,0 +1,10 @@
+First read and follow docs/audits/ultra/sieges/tour-15/moitie-a/consignes-testeur.md (method v2) and write your report with EXACTLY its template.
+SEAT=docs/audits/ultra/sieges/tour-15/moitie-a/lotC/b (seat b, lot C; lang en, device phone, font 100, mode pro, options -, mission pistes-separees, budget 150 gestures).
+Profile (id t15-Cb): Niveau 4, producteur anglophone pro : « les pistes séparées pour mon logiciel », un fichier par instrument. Téléphone, police 100 %, Mode Pro. Promesses : pour chacune, oui ou non avec le numéro d'écran. Deux maladresses à faire (un mauvais bouton, un retour en arrière au mauvais moment) : note si l'appli t'aide à t'en sortir. Act as this person (habits, patience, vocabulary).
+Mission pistes-separees; its 3 goals (ids, the bench checks them): fichiers (un fichier audio par piste qui joue), format (.wav ou .flac), duree (tous de la même durée).
+Promises to check, one « promesse: » line each in your report, with its id (one line per id, never twice):
+  - id=P100 | « Avec les envois, chaque piste garde sa réverbe et son écho. Sans, ils sont dans des fichiers à part » / « remises ensemble, les pistes redonnent le mix »
+  - id=P101 | « En M4A et en FLAC, le limiteur reste en place : sans lui, les pointes seraient écrêtées. Choisis WAV pour t'en passer. » / « En WAV, fichier 32 bits flottants : rien n'est écrêté. »
+  - id=P099 | « Fichier final : … la partie exportée, les fondus et silences au début et à la fin… »
+Your report docs/audits/ultra/sieges/tour-15/moitie-a/lotC/b/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
+Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.
